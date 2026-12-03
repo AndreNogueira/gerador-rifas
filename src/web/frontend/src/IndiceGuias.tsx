@@ -58,6 +58,9 @@ export function IndiceGuias() {
           <Ligacao para="/" className="botao" data-testid="indice-gerador">
             {t("app_nome")}
           </Ligacao>
+          <Ligacao para="/glossario-de-rifas" className="botao secundario" data-testid="indice-glossario">
+            {t("web_glossario")}
+          </Ligacao>
         </p>
       </article>
     </div>

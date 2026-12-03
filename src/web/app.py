@@ -20,7 +20,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTex
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import VERSAO, admin, api_v1, changelog, config, guias, observabilidade, rotas, rotas_ajuda, rotas_editor, rotas_galeria, rotas_listas, rotas_opiniao, rotas_precario, rotas_vales, rotas_verificar, seo, textos_legais
+from . import VERSAO, admin, api_v1, changelog, config, glossario, guias, observabilidade, rotas, rotas_ajuda, rotas_editor, rotas_galeria, rotas_listas, rotas_opiniao, rotas_precario, rotas_vales, rotas_verificar, seo, textos_legais
 from .chaves_api import Chaves
 from .assets_remotos import AssetsRemotos
 from .limites import Limitador
@@ -178,6 +178,17 @@ class GuiaTexto(BaseModel):
     passos: list[PassoGuia]
     dicas: list[str]
     fim: str
+
+
+class TermoGlossario(BaseModel):
+    termo: str
+    definicao: str
+
+
+class GlossarioTexto(BaseModel):
+    titulo: str
+    intro: str
+    termos: list[TermoGlossario]
 
 
 class Publico(BaseModel):
@@ -367,6 +378,13 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
         resposta.headers["Cache-Control"] = "public, max-age=300"
         resposta.headers["Vary"] = "X-Lingua, Accept-Language"
         return GuiaTexto(**guias.guia(nome, lg))
+
+    @app.get("/api/glossario", response_model=GlossarioTexto, tags=["sistema"])
+    def glossario_api(resposta: Response, lg: str = Depends(rotas.lingua)) -> GlossarioTexto:
+        """O glossário de termos da rifa (titulo, intro, termos) na lingua do pedido (X-Lingua)."""
+        resposta.headers["Cache-Control"] = "public, max-age=300"
+        resposta.headers["Vary"] = "X-Lingua, Accept-Language"
+        return GlossarioTexto(**glossario.dados(lg))
 
     @app.get("/api/linguas", response_model=Linguas, tags=["textos"])
     def linguas(accept_language: str | None = Header(default=None)) -> Linguas:

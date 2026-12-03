@@ -4463,6 +4463,13 @@ CHAVES: dict[str, dict[str, str]] = {
         "ro": "Cifre 0–9", "el": "Ψηφία 0–9", "ru": "Цифры 0–9", "tr": "Rakamlar 0–9", "zh": "数字 0–9",
         "ja": "数字 0–9", "ko": "숫자 0–9", "hi": "अंक 0–9",
     },
+    # rótulo do menu «Ajuda» e título da página `/glossario-de-rifas` (ver `web/glossario.py`)
+    "web_glossario": {
+        "pt": "Glossário", "en": "Glossary", "es": "Glosario", "fr": "Glossaire", "de": "Glossar",
+        "it": "Glossario", "nl": "Woordenlijst", "pl": "Słownik", "sv": "Ordlista", "cs": "Slovník",
+        "ro": "Glosar", "el": "Γλωσσάρι", "ru": "Глоссарий", "tr": "Sözlük", "zh": "术语表",
+        "ja": "用語集", "ko": "용어 사전", "hi": "शब्दावली",
+    },
 }
 
 

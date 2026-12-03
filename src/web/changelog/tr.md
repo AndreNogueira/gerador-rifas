@@ -2,6 +2,11 @@
 
 `../CHANGELOG.md` dosyasının çevrilmiş özeti: aynı sürümler, bölümler ve maddeler, daha kısa. Tam metin Portekizcedir.
 
+## 3.99.0 — 2026-12-03
+
+### Yeni
+- **Yeni çekiliş terimleri sözlüğü** (`/glossario-de-rifas`): sitedeki ve oluşturucudaki terimleri sade bir dille açıklayan bir başvuru sayfası — seri ve önek, koçan, taşma payı, kontrol çizelgesi, doğrulanabilir çekiliş ve tohumu, tasarım galerisi, şablon, kesim işaretleri, doğrulama QR kodu, atlanacak numara, sayfa ve bilet, API toplu işi, fiyat listesi, fiş kuponu, rakamlar dosyası, teslim fişleri ve şablon düzenleyici. «Yardım» menüsünden ve «Nasıl yapılır» dizininden bağlantılı.
+
 ## 3.98.0 — 2026-11-28
 
 ### İyileştirildi

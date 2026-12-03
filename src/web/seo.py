@@ -22,7 +22,7 @@ from pathlib import Path
 from core import i18n, tutorial
 from fastapi import Request
 
-from . import VERSAO, changelog, config, guias, textos_legais
+from . import VERSAO, changelog, config, glossario, guias, textos_legais
 from .seo_textos import LOCALE_OG, sobreposto, texto
 
 NOME = "Gerador de Rifas"           # o nome em portugues; em cada lingua vem de `app_nome` (ver `_app`)
@@ -80,6 +80,7 @@ def _corpo_inicio(lg: str) -> str:
     # que sem isto não tinha nenhuma ligação de entrada a partir da página inicial
     indice_html = f'<li><a href="{_l(lg, guias.INDICE)}">{html.escape(_nome_pagina("web_comofazer_titulo")(lg))}</a></li>'
     guias_html = indice_html + "".join(f'<li><a href="{_l(lg, caminho)}">{html.escape(guias.guia(nome, lg)["titulo"])}</a></li>' for nome, caminho in guias.CAMINHOS.items())
+    guias_html += f'<li><a href="{_l(lg, "/glossario-de-rifas")}">{html.escape(glossario.dados(lg)["titulo"])}</a></li>'
     return (
         f"<h1>{html.escape(_app(lg))}</h1><p>{html.escape(texto('intro', lg))}</p>"
         f"<h2>{html.escape(texto('como', lg))}</h2><ol>{passos}</ol>"
@@ -190,7 +191,15 @@ def _corpo_guia(nome: str) -> Callable[[str], str]:
 
 def _corpo_comofazer(lg: str) -> str:
     return (f"<h1>{html.escape(i18n.traduzir('web_comofazer_titulo', lg))}</h1><p>{html.escape(i18n.traduzir('web_comofazer_intro', lg))}</p>"
-            f"{_lista_de_guias(lg)}{_voltar(lg)}")
+            f"{_lista_de_guias(lg)}"
+            f'<p><a href="{_l(lg, "/glossario-de-rifas")}">{html.escape(glossario.dados(lg)["titulo"])}</a></p>{_voltar(lg)}')
+
+
+def _corpo_glossario(lg: str) -> str:
+    g = glossario.dados(lg)
+    itens = "".join(f"<dt>{html.escape(t['termo'])}</dt><dd>{html.escape(t['definicao'])}</dd>" for t in g["termos"])
+    return (f"<h1>{html.escape(g['titulo'])}</h1><p>{html.escape(g['intro'])}</p><dl>{itens}</dl>"
+            f'<p><a href="{_l(lg, guias.INDICE)}">{html.escape(i18n.traduzir("web_comofazer_titulo", lg))}</a></p>{_voltar(lg)}')
 
 
 def _corpo_changelog(lg: str) -> str:
@@ -256,6 +265,7 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina(guias.CAMINHOS["numerar"], "d_guia_numerar", _corpo_guia("numerar"), lambda lg: guias.guia("numerar", lg)["titulo"]),
     Pagina(guias.CAMINHOS["sorteio"], "d_guia_sorteio", _corpo_guia("sorteio"), lambda lg: guias.guia("sorteio", lg)["titulo"]),
     Pagina(guias.CAMINHOS["quantos"], "d_guia_quantos", _corpo_guia("quantos"), lambda lg: guias.guia("quantos", lg)["titulo"]),
+    Pagina("/glossario-de-rifas", "d_glossario", _corpo_glossario, lambda lg: glossario.dados(lg)["titulo"]),
     Pagina("/termos", "d_termos", _corpo_texto("termos"), lambda lg: textos_legais.pagina("termos", lg)["titulo"]),
     Pagina("/privacidade", "d_privacidade", _corpo_texto("privacidade"), lambda lg: textos_legais.pagina("privacidade", lg)["titulo"]),
     Pagina("/contacto", "d_contacto", _corpo_texto("contacto"), lambda lg: textos_legais.pagina("contacto", lg)["titulo"]),
@@ -473,7 +483,7 @@ def robots(base: str) -> str:
     `i18n.tsx` mostra enquanto esses pedidos nao respondem. Continuam todas com `X-Robots-Tag: noindex, nofollow`
     (permitir o rastreio para desenhar/descobrir a pagina nao e o mesmo que permitir indexar a resposta da API)."""
     return ("User-agent: *\nAllow: /\nDisallow: /api/\n"
-            "Allow: /api/linguas\nAllow: /api/textos/\nAllow: /api/guia/\nAllow: /api/guias\n"
+            "Allow: /api/linguas\nAllow: /api/textos/\nAllow: /api/guia/\nAllow: /api/guias\nAllow: /api/glossario\n"
             "Allow: /api/v1/docs\nAllow: /api/v1/openapi.json\n"
             f"Disallow: /admin\nDisallow: /v/\nDisallow: /V/\n\nSitemap: {base}/sitemap.xml\n")
 

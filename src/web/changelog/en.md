@@ -2,6 +2,11 @@
 
 Translated summary of `../CHANGELOG.md`: same versions, sections and items, shorter. The full text is in Portuguese.
 
+## 3.99.0 — 2026-12-03
+
+### New
+- **New raffle terms glossary** (`/glossario-de-rifas`): a reference page that explains, in plain language, the terms used on the site and in the generator — series and prefix, stub, bleed, control sheet, verifiable draw and its seed, design gallery, template, crop marks, verification QR code, number to skip, sheet vs. ticket, API batch, price list, token voucher, the digits file, pickup tags and the template editor. Linked from the "Help" menu and the "How to" index.
+
 ## 3.98.0 — 2026-11-28
 
 ### Improved

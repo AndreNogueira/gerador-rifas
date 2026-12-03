@@ -2,6 +2,11 @@
 
 Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, mục và ý, ngắn hơn. Bản đầy đủ bằng tiếng Bồ Đào Nha.
 
+## 3.99.0 — 2026-12-03
+
+### Mới
+- **Bảng thuật ngữ vé số mới** (`/glossario-de-rifas`): một trang tham khảo giải thích đơn giản các thuật ngữ của trang web và trình tạo — sê-ri và tiền tố, cuống vé, in tràn lề, phiếu kiểm soát, bốc thăm có thể kiểm chứng và hạt giống, thư viện mẫu, mẫu, dấu cắt, mã QR xác minh, số cần bỏ qua, tờ giấy và vé, lô trong API, bảng giá, phiếu đổi xu, tệp chữ số, thẻ nhận hàng và trình chỉnh sửa mẫu. Có liên kết từ menu «Trợ giúp» và mục lục «Cách làm».
+
 ## 3.98.0 — 2026-11-28
 
 ### Cải thiện

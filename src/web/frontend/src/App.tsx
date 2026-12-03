@@ -9,6 +9,7 @@ import { ProvedorDialogos } from "./dialogos";
 import { registarEcra } from "./ecra";
 import { useFormulario } from "./formulario";
 import { Gerador } from "./Gerador";
+import { Glossario } from "./Glossario";
 import { GUIAS, Guia } from "./Guia";
 import { IndiceGuias } from "./IndiceGuias";
 import { useI18n } from "./i18n";
@@ -45,6 +46,7 @@ const PATHS_CONHECIDOS = [
   "/precario",
   "/editor",
   "/como-fazer",
+  "/glossario-de-rifas",
   "/comentarios",
   "/opiniao",
   "/reportar-problema",
@@ -169,6 +171,8 @@ function Aplicacao() {
             <Editor partilha={publico.partilha_editor} />
           ) : caminho === "/como-fazer" ? (
             <IndiceGuias />
+          ) : caminho === "/glossario-de-rifas" ? (
+            <Glossario />
           ) : GUIAS[caminho] ? (
             <Guia nome={GUIAS[caminho]} />
           ) : caminho === "/comentarios" ? (

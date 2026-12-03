@@ -171,6 +171,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_guia_bombeiros: "Para bombeiros",
     web_guia_festas: "Para festas de bairro",
     web_guia_igrejas: "Para paróquias",
+    web_glossario: "Glossário",
     web_partilhar: "Partilhar",
     web_partilhar_texto: "Gerador de Rifas: bilhetes de rifa numerados em PDF, grátis e sem registo.",
     web_partilhar_chamada: "Gostou? Partilhe com quem também faz rifas.",
@@ -623,6 +624,12 @@ export class ServidorFalso {
         fim: "O serviço é gratuito.",
       });
     }
+    if (url === "/api/glossario")
+      return this.responder({
+        titulo: "Glossário de termos da rifa",
+        intro: "Termos explicados em linguagem simples.",
+        termos: [{ termo: "Série", definicao: "Um grupo de bilhetes com números próprios." }],
+      });
     if (url === "/api/changelog")
       return this.responder({
         entradas: [

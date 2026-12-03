@@ -2,6 +2,11 @@
 
 Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, más breves. El texto completo está en portugués.
 
+## 3.99.0 — 2026-12-03
+
+### Novedades
+- **Nuevo glosario de términos de la rifa** (`/glossario-de-rifas`): una página de referencia que explica en lenguaje sencillo los términos del sitio y del generador — serie y prefijo, talón, sangrado, hoja de control, sorteo verificable y su semilla, galería de diseños, plantilla, marcas de corte, QR de verificación, número a saltar, hoja y boleto, lote de la API, lista de precios, vale de fichas, el archivo de los dígitos, etiquetas de recogida y el editor de plantillas. Enlazado desde el menú «Ayuda» y el índice «Cómo hacer».
+
 ## 3.98.0 — 2026-11-28
 
 ### Mejorado

@@ -159,6 +159,12 @@ export interface GuiaNaLista {
   titulo: string;
   resumo: string;
 }
+/** O glossário de termos da rifa na língua escolhida (`GET /api/glossario`). */
+export interface GlossarioDeTermos {
+  titulo: string;
+  intro: string;
+  termos: { termo: string; definicao: string }[];
+}
 /** O catálogo do preçário na língua escolhida (`GET /api/precario/catalogo`): artigos por categoria (com o código do emoji que é a imagem), ocasiões, desenhos, moedas e países. */
 export interface PrecarioCatalogo {
   categorias: {
@@ -412,6 +418,7 @@ export const api = {
   }) => pedir<{ numero: number }>("POST", "/api/problemas", { json: p }),
   guia: (nome: string) => pedir<GuiaDeTexto>("GET", `/api/guia/${encodeURIComponent(nome)}`),
   guias: () => pedir<{ guias: GuiaNaLista[] }>("GET", "/api/guias"),
+  glossario: () => pedir<GlossarioDeTermos>("GET", "/api/glossario"),
   tituloInicial: () => pedir<{ titulo: string }>("GET", "/api/titulo-inicial"),
   pagina: (nome: string) => pedir<PaginaDeTexto>("GET", `/api/pagina/${encodeURIComponent(nome)}`),
   changelog: () => pedir<{ entradas: EntradaChangelog[] }>("GET", "/api/changelog"),

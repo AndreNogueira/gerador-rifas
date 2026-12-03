@@ -2,6 +2,11 @@
 
 Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plus courts. Le texte complet est en portugais.
 
+## 3.99.0 — 2026-12-03
+
+### Nouveautés
+- **Nouveau glossaire des termes de la tombola** (`/glossario-de-rifas`) : une page de référence qui explique simplement les termes du site et du générateur — série et préfixe, talon, fond perdu, feuille de suivi, tirage vérifiable et sa graine, galerie de modèles, modèle, repères de coupe, QR code de vérification, numéro à ignorer, feuille et billet, lot de l'API, liste de prix, bon à jetons, le fichier des chiffres, étiquettes de retrait et l'éditeur de modèles. Lié depuis le menu « Aide » et l'index « Comment faire ».
+
 ## 3.98.0 — 2026-11-28
 
 ### Amélioré

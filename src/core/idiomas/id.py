@@ -276,6 +276,7 @@ T = {
     "web_comofazer_intro": "Panduan langkah demi langkah untuk mengadakan undian Anda, dari tiket bernomor hingga tanggal pengundian. Pilih yang Anda cari.",
     "web_guias_outros": "Panduan lainnya",
     "web_guia_todos": "Semua panduan",
+    "web_glossario": "Glosarium",
     "web_op_enviar": "Kirim komentar",
     "web_op_obrigado": "Terima kasih! Komentar Anda kini tampil di halaman komentar.",
     "web_op_curto": "Tulis minimal 5 huruf.",
