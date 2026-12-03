@@ -46,6 +46,7 @@ describe("o menu «Ajuda» no cabeçalho (tutorial, vídeo e «como fazer» num 
       "/video",
       "/como-fazer", // o índice de todos os guias, à frente de cada um
       ...MENU_COMO_FAZER.map((g) => g.para),
+      "/glossario-de-rifas",
     ]);
     expect(ligacoes.map((a) => a.textContent)).toEqual([
       "Tutorial",
@@ -57,6 +58,7 @@ describe("o menu «Ajuda» no cabeçalho (tutorial, vídeo e «como fazer» num 
       "Para bombeiros",
       "Para festas de bairro",
       "Para paróquias",
+      "Glossário",
     ]);
     expect(within(lista).getByText("Como fazer")).toBeInTheDocument(); // o título do segundo grupo
   });

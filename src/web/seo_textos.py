@@ -559,6 +559,26 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "{app}: 번호가 매겨진 추첨권 두 장, 노란 권에는 행운의 7",
         "hi": "{app}: दो क्रमांकित टिकट, एक पीला जिस पर भाग्यशाली 7 है",
     },
+    "d_glossario": {
+        "pt": "O que significam série, talão, sangria, semente do sorteio, QR de verificação e os outros termos usados no Gerador de Rifas e nos guias.",
+        "en": "What series, stub, bleed, the draw's seed, verification QR code and the other raffle generator terms actually mean.",
+        "es": "Qué significan serie, talón, sangrado, la semilla del sorteo, el QR de verificación y los demás términos del generador de rifas.",
+        "fr": "Ce que signifient série, talon, fond perdu, la graine du tirage, le QR code de vérification et les autres termes de la tombola.",
+        "de": "Was Serie, Abschnitt, Anschnitt, der Startwert der Ziehung, der Prüf-QR-Code und die anderen Tombola-Begriffe bedeuten.",
+        "it": "Cosa significano serie, matrice, al vivo, il seme dell'estrazione, il QR di verifica e gli altri termini della lotteria.",
+        "nl": "Wat reeks, strook, afloop, de seed van de trekking, de verificatie-QR-code en de andere loterijtermen betekenen.",
+        "pl": "Co znaczą seria, odcinek, spad, ziarno losowania, kod QR weryfikacji i inne terminy generatora loterii.",
+        "sv": "Vad serie, talong, utfall, dragningens frö, kontroll-QR-koden och lotteriets andra termer betyder.",
+        "cs": "Co znamenají série, útržek, přesah, zárodek losování, ověřovací QR kód a další pojmy tomboly.",
+        "ro": "Ce înseamnă serie, taloan, fugă, sămânța tragerii, codul QR de verificare și ceilalți termeni ai tombolei.",
+        "el": "Τι σημαίνουν σειρά, στέλεχος, περίσσευμα εκτύπωσης, ο σπόρος της κλήρωσης, το QR επαλήθευσης και οι άλλοι όροι της λαχειοφόρου.",
+        "ru": "Что значат серия, корешок, вылет, сид розыгрыша, QR-код проверки и другие термины генератора лотереи.",
+        "tr": "Seri, koçan, taşma payı, çekilişin tohumu, doğrulama QR kodu ve diğer çekiliş terimlerinin anlamı.",
+        "zh": "系列、存根、出血、抽签种子、验证二维码等抽奖生成器术语的含义解释。",
+        "ja": "シリーズ、半券、ドブ、抽選のシード、確認用QRコードなど、くじジェネレーターの用語の意味。",
+        "ko": "시리즈, 부본, 도살, 추첨 시드, 확인용 QR 코드 등 추첨 생성기 용어의 의미.",
+        "hi": "सीरीज़, पर्ची, ब्लीड, ड्रॉ का बीज, सत्यापन QR कोड और रैफ़ल जनरेटर के बाकी शब्दों का मतलब।",
+    },
 }
 
 # o `og:locale` de cada língua (formato do Open Graph) e o `hreflang` é o próprio código

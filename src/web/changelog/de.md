@@ -2,6 +2,11 @@
 
 Übersetzte Zusammenfassung von `../CHANGELOG.md`: gleiche Versionen, Abschnitte und Punkte, kürzer. Der vollständige Text ist auf Portugiesisch.
 
+## 3.100.0 — 2026-12-03
+
+### Neu
+- **Neues Glossar der Tombola-Begriffe** (`/glossario-de-rifas`): eine Referenzseite, die die Begriffe der Website und des Generators einfach erklärt — Serie und Präfix, Abschnitt, Anschnitt, Kontrollblatt, überprüfbare Ziehung und ihr Startwert, Design-Galerie, Vorlage, Schnittmarken, Prüf-QR-Code, zu überspringende Nummer, Bogen und Los, API-Stapel, Preisliste, Marken-Gutschein, die Ziffern-Datei, Abholmarken und der Vorlagen-Editor. Verlinkt aus dem Menü «Hilfe» und dem Index «Anleitungen».
+
 ## 3.98.0 — 2026-11-28
 
 ### Verbessert

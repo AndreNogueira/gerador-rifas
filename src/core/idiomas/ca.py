@@ -276,6 +276,7 @@ T = {
     "web_comofazer_intro": "Guies pas a pas per organitzar la teva rifa, de la butlleta numerada a la data del sorteig. Tria la que busques.",
     "web_guias_outros": "Altres guies",
     "web_guia_todos": "Totes les guies",
+    "web_glossario": "Glossari",
     "web_op_enviar": "Envia el comentari",
     "web_op_obrigado": "Gràcies! El vostre comentari ja apareix a la pàgina de comentaris.",
     "web_op_curto": "Escriviu almenys 5 lletres.",

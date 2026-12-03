@@ -33,7 +33,7 @@ def test_maiusculas_e_estruturas_mantem_se():
 
 def _todos_os_textos_derivados():
     """(origem, texto) de tudo o que se deriva do português: interface, SEO, guias, páginas legais e changelog."""
-    from web import changelog, guias, legal_anuncios, legal_medicoes, legal_opiniao, legal_partilhas, seo_textos, textos_legais
+    from web import changelog, glossario, guias, legal_anuncios, legal_medicoes, legal_opiniao, legal_partilhas, seo_textos, textos_legais
 
     def folhas(o):
         if isinstance(o, str):
@@ -52,6 +52,8 @@ def _todos_os_textos_derivados():
     for nome in guias.NOMES:
         for t in folhas(guias.DADOS[nome]["pt-br"]):
             yield f"guia {nome}", t
+    for t in folhas(glossario.DADOS["pt-br"]):
+        yield "glossario", t
     for nome in textos_legais.NOMES:
         for s in textos_legais.pagina(nome, "pt-br")["seccoes"]:
             for t in [s["titulo"], *s["paragrafos"]]:

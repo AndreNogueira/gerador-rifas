@@ -2,6 +2,11 @@
 
 Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, més curts. El text complet és en portuguès.
 
+## 3.100.0 — 2026-12-03
+
+### Novetats
+- **Nou glossari de termes de la rifa** (`/glossario-de-rifas`): una pàgina de referència que explica en llenguatge senzill els termes del lloc i del generador — sèrie i prefix, taló, sagnat, full de control, sorteig verificable i la seva llavor, galeria de dissenys, plantilla, marques de tall, QR de verificació, número a ometre, full i butlleta, lot de l'API, preuari, val de fitxes, el fitxer de les xifres, etiquetes de recollida i l'editor de plantilles. Enllaçat des del menú «Ajuda» i l'índex «Com fer-ho».
+
 ## 3.98.0 — 2026-11-28
 
 ### Millores

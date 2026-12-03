@@ -2,6 +2,11 @@
 
 Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty, krótsze. Pełny tekst jest po portugalsku.
 
+## 3.100.0 — 2026-12-03
+
+### Nowości
+- **Nowy słownik terminów loterii** (`/glossario-de-rifas`): strona z prostym wyjaśnieniem terminów ze strony i generatora — seria i prefiks, odcinek, spad, arkusz kontrolny, losowanie sprawdzalne i jego ziarno, galeria wzorów, szablon, znaczniki cięcia, kod QR weryfikacji, numer do pominięcia, arkusz i los, partia w API, cennik, bon żetonowy, plik z cyframi, etykiety odbioru i edytor szablonów. Link w menu «Pomoc» i w indeksie «Jak to zrobić».
+
 ## 3.98.0 — 2026-11-28
 
 ### Ulepszono

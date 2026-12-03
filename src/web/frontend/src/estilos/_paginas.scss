@@ -331,6 +331,19 @@
     padding-top: 6px;
     border-top: var(--borda) solid var(--linha);
   }
+  // o glossário (`Glossario.tsx`): termo em destaque, definição por baixo
+  .glossario-lista {
+    display: grid;
+    gap: 10px;
+    margin: 4px 0;
+  }
+  .glossario-lista dt {
+    font-weight: 800;
+    color: var(--destaque);
+  }
+  .glossario-lista dd {
+    margin: 2px 0 0;
+  }
 }
 
 // O convite ao donativo no cartão dos ficheiros gerados: uma frase e o botão, antes do «Partilhar»

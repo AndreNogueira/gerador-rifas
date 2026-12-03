@@ -163,6 +163,16 @@ function LigacoesDeAjuda({
           </Ligacao>
         </li>
       ))}
+      <li>
+        <Ligacao
+          para="/glossario-de-rifas"
+          onClick={aoEscolher}
+          aria-current={caminho === "/glossario-de-rifas" ? "page" : undefined}
+          data-testid={testidDe("/glossario-de-rifas")}
+        >
+          {t("web_glossario")}
+        </Ligacao>
+      </li>
     </>
   );
 }
@@ -170,6 +180,7 @@ function LigacoesDeAjuda({
 const estaNaAjuda = (caminho: string) =>
   AJUDA.some((g) => g.para === caminho) ||
   caminho === "/como-fazer" ||
+  caminho === "/glossario-de-rifas" ||
   MENU_COMO_FAZER.some((g) => g.para === caminho);
 
 /** Um só separador para tudo o que ensina a usar o site (tutorial, vídeo e «como fazer»): o cabeçalho fica curto e o nome da app cabe sempre inteiro. */

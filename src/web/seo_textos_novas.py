@@ -182,4 +182,10 @@ CHAVES: dict[str, dict[str, str]] = {
         "id": "{app}: dua tiket bernomor, satu berwarna kuning dengan angka 7 keberuntungan",
         "vi": "{app}: hai vé đánh số, một vé màu vàng có số 7 may mắn",
     },
+    "d_glossario": {
+        "ca": "Què signifiquen sèrie, taló, sagnat, la llavor del sorteig, el QR de verificació i els altres termes del generador de rifes.",
+        "uk": "Що означають серія, корінець, виліт, зерно розіграшу, QR-код перевірки та інші терміни генератора лотереї.",
+        "id": "Apa arti seri, potongan tiket, bleed, benih pengundian, kode QR verifikasi, dan istilah lain pembuat undian.",
+        "vi": "Sê-ri, cuống vé, in tràn lề, hạt giống bốc thăm, mã QR xác minh và các thuật ngữ khác của trình tạo vé số nghĩa là gì.",
+    },
 }
