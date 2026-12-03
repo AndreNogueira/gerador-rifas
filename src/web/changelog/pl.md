@@ -2,6 +2,11 @@
 
 Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty, krótsze. Pełny tekst jest po portugalsku.
 
+## 3.102.0 — 2026-12-03
+
+### Ulepszono
+- **Więcej krajów i nazwanych botów w statystykach:** dzienny raport i panel administracyjny pokazują teraz nazwę każdego kraju (wcześniej nazwę miało tylko około 20) oraz, przy wizytach botów, nazwę znanych botów (Googlebot, Bingbot, Facebook, AhrefsBot, SemrushBot, PetalBot, Applebot, DuckDuckBot lub „Inny bot"). Surowy nagłówek User-Agent nigdy nie jest zapisywany: do statystyk trafia tylko ta nazwa z zamkniętej listy.
+
 ## 3.101.0 — 2026-12-03
 
 ### Nowości

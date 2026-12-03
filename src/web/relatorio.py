@@ -138,9 +138,51 @@ def miniatura(valores: list[float | None]) -> str:
     return "".join("·" if v is None else BARRAS[min(len(BARRAS) - 1, round(v / topo * (len(BARRAS) - 1)))] for v in valores)
 
 
-PAISES = {"PT": "Portugal", "BR": "Brasil", "ES": "Espanha", "FR": "França", "US": "EUA", "GB": "Reino Unido", "DE": "Alemanha", "AO": "Angola",
-          "MZ": "Moçambique", "CV": "Cabo Verde", "CH": "Suíça", "LU": "Luxemburgo", "IT": "Itália", "NL": "Países Baixos", "BE": "Bélgica", "IE": "Irlanda",
-          "CA": "Canadá", "IN": "Índia", "CN": "China", "JP": "Japão", "RU": "Rússia", "UA": "Ucrânia", "PL": "Polónia", "TR": "Turquia", "??": "Desconhecido"}
+# Todos os códigos ISO 3166-1 alfa-2 (países e territórios), em português (pt-PT): nenhum fica só com o código (como já faz o
+# `Intl.DisplayNames` do frontend em `Admin.tsx`). "EU" não é ISO mas a rede do alojamento usa-o por vezes para tráfego pan-europeu.
+PAISES = {
+    "AD": "Andorra", "AE": "Emirados Árabes Unidos", "AF": "Afeganistão", "AG": "Antígua e Barbuda", "AI": "Anguilla", "AL": "Albânia",
+    "AM": "Arménia", "AO": "Angola", "AQ": "Antártida", "AR": "Argentina", "AS": "Samoa Americana", "AT": "Áustria", "AU": "Austrália",
+    "AW": "Aruba", "AX": "Ilhas Åland", "AZ": "Azerbaijão", "BA": "Bósnia e Herzegovina", "BB": "Barbados", "BD": "Bangladeche",
+    "BE": "Bélgica", "BF": "Burquina Faso", "BG": "Bulgária", "BH": "Barém", "BI": "Burundi", "BJ": "Benim", "BL": "São Bartolomeu",
+    "BM": "Bermudas", "BN": "Brunei", "BO": "Bolívia", "BQ": "Países Baixos Caribenhos", "BR": "Brasil", "BS": "Baamas", "BT": "Butão",
+    "BV": "Ilha Bouvet", "BW": "Botsuana", "BY": "Bielorrússia", "BZ": "Belize", "CA": "Canadá", "CC": "Ilhas Cocos (Keeling)",
+    "CD": "República Democrática do Congo", "CF": "República Centro-Africana", "CG": "Congo", "CH": "Suíça", "CI": "Costa do Marfim",
+    "CK": "Ilhas Cook", "CL": "Chile", "CM": "Camarões", "CN": "China", "CO": "Colômbia", "CR": "Costa Rica", "CU": "Cuba",
+    "CV": "Cabo Verde", "CW": "Curaçao", "CX": "Ilha Christmas", "CY": "Chipre", "CZ": "Chéquia", "DE": "Alemanha", "DJ": "Djibuti",
+    "DK": "Dinamarca", "DM": "Dominica", "DO": "República Dominicana", "DZ": "Argélia", "EC": "Equador", "EE": "Estónia", "EG": "Egito",
+    "EH": "Saara Ocidental", "ER": "Eritreia", "ES": "Espanha", "ET": "Etiópia", "EU": "União Europeia", "FI": "Finlândia", "FJ": "Fiji",
+    "FK": "Ilhas Falkland", "FM": "Micronésia", "FO": "Ilhas Faroé", "FR": "França", "GA": "Gabão", "GB": "Reino Unido", "GD": "Granada",
+    "GE": "Geórgia", "GF": "Guiana Francesa", "GG": "Guernsey", "GH": "Gana", "GI": "Gibraltar", "GL": "Groenlândia", "GM": "Gâmbia",
+    "GN": "Guiné", "GP": "Guadalupe", "GQ": "Guiné Equatorial", "GR": "Grécia", "GS": "Ilhas Geórgia do Sul e Sandwich do Sul",
+    "GT": "Guatemala", "GU": "Guam", "GW": "Guiné-Bissau", "GY": "Guiana", "HK": "Hong Kong", "HM": "Ilhas Heard e McDonald",
+    "HN": "Honduras", "HR": "Croácia", "HT": "Haiti", "HU": "Hungria", "ID": "Indonésia", "IE": "Irlanda", "IL": "Israel",
+    "IM": "Ilha de Man", "IN": "Índia", "IO": "Território Britânico do Oceano Índico", "IQ": "Iraque", "IR": "Irão", "IS": "Islândia",
+    "IT": "Itália", "JE": "Jersey", "JM": "Jamaica", "JO": "Jordânia", "JP": "Japão", "KE": "Quénia", "KG": "Quirguistão",
+    "KH": "Camboja", "KI": "Quiribati", "KM": "Comores", "KN": "São Cristóvão e Neves", "KP": "Coreia do Norte", "KR": "Coreia do Sul",
+    "KW": "Kuwait", "KY": "Ilhas Caimão", "KZ": "Cazaquistão", "LA": "Laos", "LB": "Líbano", "LC": "Santa Lúcia", "LI": "Listenstaine",
+    "LK": "Sri Lanka", "LR": "Libéria", "LS": "Lesoto", "LT": "Lituânia", "LU": "Luxemburgo", "LV": "Letónia", "LY": "Líbia",
+    "MA": "Marrocos", "MC": "Mónaco", "MD": "Moldávia", "ME": "Montenegro", "MF": "São Martinho (parte francesa)", "MG": "Madagáscar",
+    "MH": "Ilhas Marshall", "MK": "Macedónia do Norte", "ML": "Mali", "MM": "Myanmar", "MN": "Mongólia", "MO": "Macau",
+    "MP": "Ilhas Marianas do Norte", "MQ": "Martinica", "MR": "Mauritânia", "MS": "Monserrate", "MT": "Malta", "MU": "Maurícia",
+    "MV": "Maldivas", "MW": "Malávi", "MX": "México", "MY": "Malásia", "MZ": "Moçambique", "NA": "Namíbia", "NC": "Nova Caledónia",
+    "NE": "Níger", "NF": "Ilha Norfolk", "NG": "Nigéria", "NI": "Nicarágua", "NL": "Países Baixos", "NO": "Noruega", "NP": "Nepal",
+    "NR": "Nauru", "NU": "Niue", "NZ": "Nova Zelândia", "OM": "Omã", "PA": "Panamá", "PE": "Peru", "PF": "Polinésia Francesa",
+    "PG": "Papua-Nova Guiné", "PH": "Filipinas", "PK": "Paquistão", "PL": "Polónia", "PM": "São Pedro e Miquelon",
+    "PN": "Ilhas Pitcairn", "PR": "Porto Rico", "PS": "Palestina", "PT": "Portugal", "PW": "Palau", "PY": "Paraguai", "QA": "Catar",
+    "RE": "Reunião", "RO": "Roménia", "RS": "Sérvia", "RU": "Rússia", "RW": "Ruanda", "SA": "Arábia Saudita", "SB": "Ilhas Salomão",
+    "SC": "Seicheles", "SD": "Sudão", "SE": "Suécia", "SG": "Singapura", "SH": "Santa Helena, Ascensão e Tristão da Cunha",
+    "SI": "Eslovénia", "SJ": "Svalbard e Jan Mayen", "SK": "Eslováquia", "SL": "Serra Leoa", "SM": "São Marinho", "SN": "Senegal",
+    "SO": "Somália", "SR": "Suriname", "SS": "Sudão do Sul", "ST": "São Tomé e Príncipe", "SV": "El Salvador",
+    "SX": "São Martinho (parte neerlandesa)", "SY": "Síria", "SZ": "Essuatíni", "TC": "Ilhas Turcas e Caicos", "TD": "Chade",
+    "TF": "Terras Austrais e Antárticas Francesas", "TG": "Togo", "TH": "Tailândia", "TJ": "Tajiquistão", "TK": "Toquelau",
+    "TL": "Timor-Leste", "TM": "Turquemenistão", "TN": "Tunísia", "TO": "Tonga", "TR": "Turquia", "TT": "Trindade e Tobago",
+    "TV": "Tuvalu", "TW": "Taiwan", "TZ": "Tanzânia", "UA": "Ucrânia", "UG": "Uganda", "UM": "Ilhas Menores Distantes dos EUA",
+    "US": "EUA", "UY": "Uruguai", "UZ": "Usbequistão", "VA": "Vaticano", "VC": "São Vicente e Granadinas", "VE": "Venezuela",
+    "VG": "Ilhas Virgens Britânicas", "VI": "Ilhas Virgens Americanas", "VN": "Vietname", "VU": "Vanuatu", "WF": "Wallis e Futuna",
+    "WS": "Samoa", "XK": "Kosovo", "YE": "Iémen", "YT": "Mayotte", "ZA": "África do Sul", "ZM": "Zâmbia", "ZW": "Zimbabué",
+    "??": "Desconhecido",
+}
 
 
 def _serie(s: dict, pais: bool = False) -> dict:

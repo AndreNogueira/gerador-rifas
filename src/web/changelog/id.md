@@ -2,6 +2,11 @@
 
 Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, lebih singkat. Teks lengkapnya dalam bahasa Portugis.
 
+## 3.102.0 — 2026-12-03
+
+### Ditingkatkan
+- **Lebih banyak nama negara dan nama bot di statistik:** laporan harian dan panel admin sekarang menampilkan nama negara apa pun (sebelumnya hanya sekitar 20 negara yang punya nama) dan, untuk kunjungan bot, nama bot yang dikenal (Googlebot, Bingbot, Facebook, AhrefsBot, SemrushBot, PetalBot, Applebot, DuckDuckBot atau "Bot lain"). User-Agent mentah tidak pernah disimpan: hanya nama dari daftar tertutup ini yang masuk ke statistik.
+
 ## 3.101.0 — 2026-12-03
 
 ### Baru

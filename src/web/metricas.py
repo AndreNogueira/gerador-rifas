@@ -42,6 +42,9 @@ DIAS_MAXIMOS = 90                                       # a vista «evolucao» v
 DURACAO_BALDES = (5, 15, 30, 60, 120, 300)              # segundos, para o histograma da duracao das geracoes
 _ROBOS = re.compile(r"bot|crawl|spider|slurp|preview|facebookexternalhit|headless|curl|wget|python-requests|httpx", re.I)
 _MOVEL = re.compile(r"Mobi|Android|iPhone|iPad", re.I)
+# lista FECHADA de robôs conhecidos (pista em minúsculas no User-Agent -> nome publico): o que nao esta aqui mas bate em `_ROBOS` vira "Outro robô".
+_ROBOS_CONHECIDOS = (("googlebot", "Googlebot"), ("bingbot", "Bingbot"), ("facebookexternalhit", "Facebook"), ("ahrefsbot", "AhrefsBot"),
+                     ("semrushbot", "SemrushBot"), ("petalbot", "PetalBot"), ("applebot", "Applebot"), ("duckduckbot", "DuckDuckBot"))
 
 # SQL que serve ao SQLite e ao Postgres (BIGINT/DOUBLE PRECISION, `?` traduzido para `%s` pelo adaptador, upsert com ON CONFLICT)
 _ESQUEMA = (
@@ -166,6 +169,14 @@ def dispositivo(user_agent: str) -> str:
     if _ROBOS.search(user_agent or ""):
         return "robo"
     return "movel" if _MOVEL.search(user_agent or "") else "computador"
+
+
+def nome_do_robo(user_agent: str) -> str:
+    """O nome do robô, SÓ chamada quando `dispositivo` já classificou a visita como «robo»: uma lista fechada de nomes conhecidos
+    (Googlebot, Bingbot, Facebook, AhrefsBot, SemrushBot, PetalBot, Applebot, DuckDuckBot) ou «Outro robô». O User-Agent em bruto
+    nunca se guarda: só este nome fechado chega às métricas."""
+    ua = (user_agent or "").lower()
+    return next((nome for pista, nome in _ROBOS_CONHECIDOS if pista in ua), "Outro robô")
 
 
 def familia(user_agent: str, toque: bool = False, largura_ecra: int = 0) -> str:
@@ -658,7 +669,7 @@ class Metricas:
             paineis.append(novo_painel(*args, **kwargs))
 
         eventos = agrupado(("sessao", "previa", "template", "algarismos", "geracao", "descarga", "logotipo", "galeria", "editor", "verificacao", "precario", "precario_moeda", "vales", "precario_partilha", "precario_etiquetas",
-                            "limite", "api_geracao", "erro_http", "motor_reiniciado", "arranque", "admin", "pais", "ecra", "comentario", "problema", "origem", "desempenho", "csp_violacao"), "a")
+                            "limite", "api_geracao", "erro_http", "motor_reiniciado", "arranque", "admin", "pais", "robo_nome", "ecra", "comentario", "problema", "origem", "desempenho", "csp_violacao"), "a")
         humanos = agrupado(("pagina",), "CASE WHEN c = 'robo' THEN 'Robôs' ELSE 'Pessoas' END")
         rotas = agrupado(("pagina",), "a", "AND c <> 'robo'")
         por_tema = agrupado(("sessao",), "b")
@@ -727,6 +738,7 @@ class Metricas:
         painel(g, "temas", "Visuais (temas)", por_chave(por_tema, "sessao"), "O visual escolhido em cada sessão (o «Premiado» é o de origem).")
         painel(g, "dispositivos", "Dispositivos", por_chave(por_aparelho, "sessao", topo=5), "O tipo de aparelho em cada sessão, pelo navegador (telemóvel, tablet, computador).")
         painel(g, "paises", "Países", por_chave(eventos, "pais"), "O país de cada sessão (código de duas letras que a rede do alojamento acrescenta; nunca o IP).", rotulos="pais")
+        painel(g, "robos", "Robôs (por nome)", por_chave(eventos, "robo_nome", topo=8), "Quem são os robôs que visitam as páginas públicas (motores de busca, pré-visualizações de ligações…), pelo nome de uma lista fechada de robôs conhecidos; o que não se reconhece conta como «Outro robô». O User-Agent em bruto nunca se guarda.")
         nomes_origem = {"direta": "Direta", "pesquisa": "Pesquisa (Google, Bing…)", "rede_social": "Redes sociais", "email": "E-mail", "outro_site": "Outros sites"}
         painel(g, "origens", "Origem das visitas", por_chave(eventos, "origem", topo=5, nome=lambda k: nomes_origem.get(k, k or "?")),
                "De onde veio cada visita (uma por separador aberto), em categorias gerais: direta (sem origem), pesquisa, redes sociais, e-mail ou outros sites. Nunca o endereço da página de origem.")

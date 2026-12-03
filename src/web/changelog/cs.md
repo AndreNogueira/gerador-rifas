@@ -2,6 +2,11 @@
 
 Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší. Úplný text je v portugalštině.
 
+## 3.102.0 — 2026-12-03
+
+### Vylepšeno
+- **Více zemí a pojmenovaných robotů ve statistikách:** denní report a administrační panel nyní zobrazují název libovolné země (dříve ho mělo jen asi 20) a u návštěv robotů jméno známých robotů (Googlebot, Bingbot, Facebook, AhrefsBot, SemrushBot, PetalBot, Applebot, DuckDuckBot nebo „Jiný robot"). Syrový User-Agent se nikdy neukládá: do statistik se dostane jen toto jméno z uzavřeného seznamu.
+
 ## 3.101.0 — 2026-12-03
 
 ### Novinky

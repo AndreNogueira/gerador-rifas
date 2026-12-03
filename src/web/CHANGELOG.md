@@ -4,6 +4,11 @@ Tudo o que mudou no Gerador de Rifas, da versão mais recente para a mais antiga
 
 Formato (para quem o edita): `## <versão> — <data>`, depois secções `### Novo`, `### Melhorado` ou `### Corrigido` com itens `- texto`. A primeira versão tem de ser igual a `VERSAO` em `src/web/__init__.py` (um teste verifica-o).
 
+## 3.102.0 — 2026-12-03
+
+### Melhorado
+- **Mais países e robôs com nome nas estatísticas:** o relatório diário e o painel de administração passam a mostrar o nome de qualquer país (antes só uns 20 tinham nome; os outros apareciam só com o código) e, nas visitas de robôs, o nome de quem é conhecido (Googlebot, Bingbot, Facebook, AhrefsBot, SemrushBot, PetalBot, Applebot, DuckDuckBot ou «Outro robô»). Nunca se guarda o programa de navegação em bruto: só este nome de uma lista fechada chega às métricas.
+
 ## 3.101.0 — 2026-12-03
 
 ### Novo

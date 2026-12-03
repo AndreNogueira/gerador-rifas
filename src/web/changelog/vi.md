@@ -2,6 +2,11 @@
 
 Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, mục và ý, ngắn hơn. Bản đầy đủ bằng tiếng Bồ Đào Nha.
 
+## 3.102.0 — 2026-12-03
+
+### Cải thiện
+- **Thêm tên quốc gia và tên bot trong số liệu thống kê:** báo cáo hàng ngày và bảng quản trị giờ hiển thị tên của mọi quốc gia (trước đây chỉ khoảng 20 quốc gia có tên) và, với lượt truy cập của bot, tên của các bot đã biết (Googlebot, Bingbot, Facebook, AhrefsBot, SemrushBot, PetalBot, Applebot, DuckDuckBot hoặc "Bot khác"). User-Agent gốc không bao giờ được lưu: chỉ tên này từ một danh sách đóng mới đến được số liệu thống kê.
+
 ## 3.101.0 — 2026-12-03
 
 ### Mới
