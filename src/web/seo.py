@@ -585,7 +585,9 @@ def llms(base: str) -> str:
         "## Tools\n\n"
         f"- [Verifiable draw tool]({base}/sorteio): run the public, reproducible raffle draw in the browser.\n"
         f"- [Template editor]({base}/editor): design a raffle ticket template from scratch, no Canva account needed.\n"
-        f"- [Price list generator]({base}/precario): make a priced menu/price sheet PDF for a fair or fundraiser.\n\n"
+        f"- [Price list generator]({base}/precario): make a priced menu/price sheet PDF for a fair or fundraiser.\n"
+        f"- [Raffle profitability calculator]({base}/calculadora-de-rifa): work out the raffle's profit before setting "
+        "the ticket price.\n\n"
         "## API\n\n"
         f"- [Public API docs]({base}/api/v1/docs): batch-generate numbered tickets from one template through a documented REST API.\n"
     )

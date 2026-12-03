@@ -174,7 +174,7 @@ def test_llms_txt(publico):
     r = publico.get("/llms.txt")
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/plain")
     assert f"{URL}/como-fazer" in r.text and f"{URL}/api/v1/docs" in r.text
-    for caminho in ("/sorteio", "/editor", "/precario"):
+    for caminho in ("/sorteio", "/editor", "/precario", "/calculadora-de-rifa"):
         assert f"{URL}{caminho}" in r.text
     for nome in ("numerar", "sorteio", "quantos", "precario"):
         assert f"{URL}{guias.CAMINHOS[nome]}" in r.text
