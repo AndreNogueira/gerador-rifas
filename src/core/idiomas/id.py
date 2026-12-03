@@ -277,6 +277,7 @@ T = {
     "web_guias_outros": "Panduan lainnya",
     "web_guia_todos": "Semua panduan",
     "web_glossario": "Glosarium",
+    "web_faq": "Pertanyaan umum",
     "web_op_enviar": "Kirim komentar",
     "web_op_obrigado": "Terima kasih! Komentar Anda kini tampil di halaman komentar.",
     "web_op_curto": "Tulis minimal 5 huruf.",

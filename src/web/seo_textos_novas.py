@@ -128,6 +128,12 @@ CHAVES: dict[str, dict[str, str]] = {
         "id": "Panduan langkah demi langkah untuk undian Anda: tiket bernomor, cetak, kontrol penjualan, dan pengundian, untuk sekolah, perkumpulan, klub, dan pesta warga.",
         "vi": "Hướng dẫn từng bước cho buổi bốc thăm: vé đánh số, in, kiểm soát doanh số và bốc thăm, cho trường học, hội nhóm, câu lạc bộ và lễ hội.",
     },
+    "d_faq": {
+        "ca": "Respostes ràpides sobre el Generador de Rifes: és gratuït, no guarda els vostres fitxers, límits de números, el codi QR i el sorteig verificable.",
+        "uk": "Швидкі відповіді про Генератор лотерей: він безкоштовний, ніколи не зберігає ваші файли, обмеження номерів, QR-код і перевірюваний розіграш.",
+        "id": "Jawaban cepat tentang Pembuat Undian: gratis, tidak pernah menyimpan berkas Anda, batas nomor, kode QR, dan pengundian yang dapat diverifikasi.",
+        "vi": "Câu trả lời nhanh về Trình tạo vé số: miễn phí, không lưu tệp của bạn, giới hạn số, mã QR và việc bốc thăm có thể kiểm chứng.",
+    },
     "d_termos": {
         "ca": "Les normes d'ús del Generador de Rifes: què fa el servei, què no fa i qui és responsable de la rifa.",
         "uk": "Правила користування Генератором лотерей: що робить сервіс, чого не робить і хто відповідає за лотерею.",

@@ -232,6 +232,25 @@
     font-size: 0.9rem;
   }
 }
+// as perguntas frequentes (`Faq.tsx`): acordeão, uma pergunta por `<details>`, no mesmo cartão das páginas de texto
+.faq-lista {
+  display: grid;
+  gap: 8px;
+
+  details {
+    border: var(--borda) solid var(--linha);
+    border-radius: var(--raio-c);
+    padding: 0 14px;
+  }
+  summary {
+    padding: 12px 0;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  p {
+    margin: 0 0 14px;
+  }
+}
 .texto-longo {
   white-space: pre-line;
   margin: 0;

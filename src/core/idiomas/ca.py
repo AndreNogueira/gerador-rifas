@@ -277,6 +277,7 @@ T = {
     "web_guias_outros": "Altres guies",
     "web_guia_todos": "Totes les guies",
     "web_glossario": "Glossari",
+    "web_faq": "Preguntes freqüents",
     "web_op_enviar": "Envia el comentari",
     "web_op_obrigado": "Gràcies! El vostre comentari ja apareix a la pàgina de comentaris.",
     "web_op_curto": "Escriviu almenys 5 lletres.",

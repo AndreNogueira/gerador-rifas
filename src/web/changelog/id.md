@@ -2,6 +2,11 @@
 
 Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, lebih singkat. Teks lengkapnya dalam bahasa Portugis.
 
+## 3.102.0 — 2026-12-03
+
+### Baru
+- **Halaman baru “Pertanyaan umum”** (`/perguntas-frequentes`, di menu “Bantuan”): 12 pertanyaan dan jawaban nyata tentang layanan — apakah gratis, akun, apa yang terjadi pada berkas yang diunggah, batas nomor dan ukuran, apa yang dibuktikan kode QR di tiket, bagaimana pengundian dapat diverifikasi, ponsel dan pemasangan sebagai aplikasi, bahasa, aplikasi Windows, dan izin untuk undian. Dalam semua 23 bahasa, dengan data terstruktur `FAQPage`.
+
 ## 3.101.0 — 2026-12-03
 
 ### Baru
