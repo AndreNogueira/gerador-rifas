@@ -2,6 +2,11 @@
 
 Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, lebih singkat. Teks lengkapnya dalam bahasa Portugis.
 
+## 3.98.0 — 2026-11-28
+
+### Ditingkatkan
+- **Panduan «Cara menyelenggarakan undian untuk organisasi» ditulis ulang**: tidak lagi menyebut audiens lain (klub, pemadam kebakaran) di pendahuluannya sendiri; sekarang membahas pengurus yang mempertanggungjawabkan kepada rapat anggota, anggaran dasar, iuran anggota, dan bendahara yang memeriksa laporan sebelum rapat.
+
 ## 3.97.0 — 2026-11-27
 
 ### Ditingkatkan

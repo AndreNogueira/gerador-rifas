@@ -2,6 +2,11 @@
 
 Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty, krótsze. Pełny tekst jest po portugalsku.
 
+## 3.98.0 — 2026-11-28
+
+### Ulepszono
+- **Przewodnik „Jak zorganizować loterię dla stowarzyszenia” przepisany**: nie wymienia już innych odbiorców (klubów, straży pożarnej) we własnym wstępie; mówi teraz o zarządzie, który rozlicza się przed walnym zgromadzeniem, o statucie, składkach członków i skarbniku sprawdzającym rozliczenia przed zgromadzeniem.
+
 ## 3.97.0 — 2026-11-27
 
 ### Ulepszono

@@ -2,6 +2,11 @@
 
 Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, més curts. El text complet és en portuguès.
 
+## 3.98.0 — 2026-11-28
+
+### Millores
+- **Guia «Com fer una rifa per a l'associació» reescrita**: deixa de citar altres públics (clubs, bombers) a la seva pròpia introducció; ara parla de la junta que retre comptes a l'assemblea general, els estatuts, les quotes dels socis i el tresorer que comprova els comptes abans de l'assemblea.
+
 ## 3.97.0 — 2026-11-27
 
 ### Millores

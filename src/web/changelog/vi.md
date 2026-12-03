@@ -2,6 +2,11 @@
 
 Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, mục và ý, ngắn hơn. Bản đầy đủ bằng tiếng Bồ Đào Nha.
 
+## 3.98.0 — 2026-11-28
+
+### Cải thiện
+- **Hướng dẫn «Cách tổ chức bốc thăm cho hội nhóm» được viết lại**: không còn nhắc tới các đối tượng khác (câu lạc bộ, đội phòng cháy chữa cháy) ngay trong phần mở đầu; giờ nói về ban chấp hành báo cáo với đại hội toàn thể, điều lệ, hội phí và thủ quỹ kiểm tra sổ sách trước đại hội.
+
 ## 3.97.0 — 2026-11-27
 
 ### Cải thiện

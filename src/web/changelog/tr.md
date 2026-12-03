@@ -2,6 +2,11 @@
 
 `../CHANGELOG.md` dosyasının çevrilmiş özeti: aynı sürümler, bölümler ve maddeler, daha kısa. Tam metin Portekizcedir.
 
+## 3.98.0 — 2026-11-28
+
+### İyileştirildi
+- **„Dernek için çekiliş nasıl yapılır” rehberi yeniden yazıldı**: kendi girişinde artık başka kitleleri (kulüpler, itfaiye) saymıyor; şimdi genel kurula hesap veren yönetim kurulundan, tüzükten, üye aidatlarından ve kurul öncesi hesapları kontrol eden saymandan bahsediyor.
+
 ## 3.97.0 — 2026-11-27
 
 ### İyileştirildi

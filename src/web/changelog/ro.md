@@ -2,6 +2,11 @@
 
 Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, mai scurte. Textul complet este în portugheză.
 
+## 3.98.0 — 2026-11-28
+
+### Îmbunătățit
+- **Ghidul „Cum faci o tombolă pentru asociație” rescris**: nu mai numește alte categorii de public (cluburi, pompieri) chiar în propria introducere; vorbește acum despre conducerea care dă socoteală adunării generale, statut, cotizațiile membrilor și trezorierul care verifică conturile înainte de adunare.
+
 ## 3.97.0 — 2026-11-27
 
 ### Îmbunătățit

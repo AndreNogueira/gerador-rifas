@@ -2,6 +2,11 @@
 
 Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più brevi. Il testo completo è in portoghese.
 
+## 3.98.0 — 2026-11-28
+
+### Migliorato
+- **Guida «Come fare una lotteria per l'associazione» riscritta**: non cita più altri pubblici (club, vigili del fuoco) nella propria introduzione; parla ora del direttivo che rende conto all'assemblea dei soci, dello statuto, delle quote dei soci e del tesoriere che verifica i conti prima dell'assemblea.
+
 ## 3.97.0 — 2026-11-27
 
 ### Migliorato

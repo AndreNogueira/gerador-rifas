@@ -2,6 +2,11 @@
 
 Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plus courts. Le texte complet est en portugais.
 
+## 3.98.0 — 2026-11-28
+
+### Amélioré
+- **Guide « Organiser une tombola pour l'association » réécrit** : il ne cite plus d'autres publics (clubs, pompiers) dans sa propre introduction ; il parle maintenant du bureau qui rend compte à l'assemblée générale, des statuts, des cotisations des adhérents et du trésorier qui vérifie les comptes avant l'assemblée.
+
 ## 3.97.0 — 2026-11-27
 
 ### Amélioré
