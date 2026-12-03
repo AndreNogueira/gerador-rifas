@@ -1,0 +1,48 @@
+import { useEffect, useState } from "react";
+import { api, ErroApi, type PerguntaFrequente } from "./api";
+import { useI18n } from "./i18n";
+import { Voltar } from "./paginas";
+
+/** `/perguntas-frequentes`: perguntas e respostas reais sobre o serviço (gratuito, ficheiros, limites, QR, sorteio…), na língua
+ * escolhida, num acordeão `<details>`/`<summary>` (como a galeria: `Galeria.tsx`). O servidor põe o mesmo texto no HTML estático. */
+export function Faq() {
+  const { lingua, t } = useI18n();
+  const [perguntas, setPerguntas] = useState<PerguntaFrequente[] | null>(null);
+  const [erro, setErro] = useState("");
+  // biome-ignore lint/correctness/useExhaustiveDependencies: as perguntas pedem-se de novo quando a língua muda
+  useEffect(() => {
+    let ativo = true;
+    setPerguntas(null);
+    setErro("");
+    api
+      .faq()
+      .then((d) => ativo && setPerguntas(d.perguntas))
+      .catch((e: unknown) => ativo && setErro(e instanceof ErroApi ? e.message : String(e)));
+    return () => {
+      ativo = false;
+    };
+  }, [lingua]);
+  useEffect(() => {
+    document.title = `${t("web_faq")} | ${t("app_nome")}`;
+  }, [t]);
+  return (
+    <div className="pagina">
+      <article className="cartao texto-pagina faq" data-testid="faq">
+        <h1>{t("web_faq")}</h1>
+        {erro && <p role="alert">{erro}</p>}
+        {!perguntas && !erro && <p aria-busy="true">…</p>}
+        {perguntas && (
+          <div className="faq-lista">
+            {perguntas.map((p) => (
+              <details key={p.pergunta}>
+                <summary>{p.pergunta}</summary>
+                <p>{p.resposta}</p>
+              </details>
+            ))}
+          </div>
+        )}
+        <Voltar />
+      </article>
+    </div>
+  );
+}

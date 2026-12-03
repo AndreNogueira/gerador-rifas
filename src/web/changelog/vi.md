@@ -2,6 +2,11 @@
 
 Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, mục và ý, ngắn hơn. Bản đầy đủ bằng tiếng Bồ Đào Nha.
 
+## 3.102.0 — 2026-12-03
+
+### Mới
+- **Trang mới “Câu hỏi thường gặp”** (`/perguntas-frequentes`, trong menu “Trợ giúp”): 12 câu hỏi và trả lời thực tế về dịch vụ — có miễn phí không, tài khoản, chuyện gì xảy ra với tệp đã tải lên, giới hạn số và kích thước, mã QR trên vé chứng minh điều gì, việc bốc thăm được kiểm chứng ra sao, di động và cài làm ứng dụng, các ngôn ngữ, ứng dụng Windows và giấy phép bốc thăm. Trong cả 23 ngôn ngữ, với dữ liệu có cấu trúc `FAQPage`.
+
 ## 3.101.0 — 2026-12-03
 
 ### Mới

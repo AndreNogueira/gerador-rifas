@@ -2,6 +2,11 @@
 
 Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più brevi. Il testo completo è in portoghese.
 
+## 3.102.0 — 2026-12-03
+
+### Novità
+- **Nuova pagina «Domande frequenti»** (`/perguntas-frequentes`, nel menu «Aiuto»): 12 domande e risposte reali sul servizio — se è gratuito, gli account, cosa succede ai file caricati, i limiti di numeri e dimensione, cosa dimostra il codice QR del biglietto, come è verificabile l'estrazione, il cellulare e l'installazione come app, le lingue, l'app Windows e la licenza della lotteria. Nelle 23 lingue, con dati strutturati `FAQPage`.
+
 ## 3.101.0 — 2026-12-03
 
 ### Novità

@@ -20,7 +20,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTex
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import VERSAO, admin, api_v1, changelog, config, glossario, guias, observabilidade, rotas, rotas_ajuda, rotas_editor, rotas_galeria, rotas_listas, rotas_opiniao, rotas_precario, rotas_vales, rotas_verificar, seo, textos_legais
+from . import VERSAO, admin, api_v1, changelog, config, faq, glossario, guias, observabilidade, rotas, rotas_ajuda, rotas_editor, rotas_galeria, rotas_listas, rotas_opiniao, rotas_precario, rotas_vales, rotas_verificar, seo, textos_legais
 from .chaves_api import Chaves
 from .assets_remotos import AssetsRemotos
 from .limites import Limitador
@@ -189,6 +189,15 @@ class GlossarioTexto(BaseModel):
     titulo: str
     intro: str
     termos: list[TermoGlossario]
+
+
+class PerguntaFrequente(BaseModel):
+    pergunta: str
+    resposta: str
+
+
+class Faq(BaseModel):
+    perguntas: list[PerguntaFrequente]
 
 
 class Publico(BaseModel):
@@ -385,6 +394,13 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
         resposta.headers["Cache-Control"] = "public, max-age=300"
         resposta.headers["Vary"] = "X-Lingua, Accept-Language"
         return GlossarioTexto(**glossario.dados(lg))
+
+    @app.get("/api/faq", response_model=Faq, tags=["sistema"])
+    def perguntas_frequentes(resposta: Response, lg: str = Depends(rotas.lingua)) -> Faq:
+        """As perguntas frequentes (`/perguntas-frequentes`) na lingua do pedido (X-Lingua), com os limites do servico ja preenchidos."""
+        resposta.headers["Cache-Control"] = "public, max-age=300"
+        resposta.headers["Vary"] = "X-Lingua, Accept-Language"
+        return Faq(perguntas=[PerguntaFrequente(**p) for p in faq.perguntas(lg)])
 
     @app.get("/api/linguas", response_model=Linguas, tags=["textos"])
     def linguas(accept_language: str | None = Header(default=None)) -> Linguas:

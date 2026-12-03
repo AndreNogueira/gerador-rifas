@@ -2,6 +2,11 @@
 
 Translated summary of `../CHANGELOG.md`: same versions, sections and items, shorter. The full text is in Portuguese.
 
+## 3.102.0 — 2026-12-03
+
+### New
+- **New FAQ page** (`/perguntas-frequentes`, in the "Help" menu): 12 real questions and answers about the service — free or not, accounts, what happens to uploaded files, number and size limits, what the ticket's QR code proves, how the draw is verifiable, mobile and app install, languages, the Windows app and raffle licensing. In all 23 languages, with `FAQPage` structured data for search engines.
+
 ## 3.101.0 — 2026-12-03
 
 ### New

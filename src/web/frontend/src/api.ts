@@ -165,6 +165,11 @@ export interface GlossarioDeTermos {
   intro: string;
   termos: { termo: string; definicao: string }[];
 }
+/** Uma pergunta frequente (`/perguntas-frequentes`), já na língua escolhida e com os limites do serviço preenchidos. */
+export interface PerguntaFrequente {
+  pergunta: string;
+  resposta: string;
+}
 /** O catálogo do preçário na língua escolhida (`GET /api/precario/catalogo`): artigos por categoria (com o código do emoji que é a imagem), ocasiões, desenhos, moedas e países. */
 export interface PrecarioCatalogo {
   categorias: {
@@ -419,6 +424,7 @@ export const api = {
   guia: (nome: string) => pedir<GuiaDeTexto>("GET", `/api/guia/${encodeURIComponent(nome)}`),
   guias: () => pedir<{ guias: GuiaNaLista[] }>("GET", "/api/guias"),
   glossario: () => pedir<GlossarioDeTermos>("GET", "/api/glossario"),
+  faq: () => pedir<{ perguntas: PerguntaFrequente[] }>("GET", "/api/faq"),
   tituloInicial: () => pedir<{ titulo: string }>("GET", "/api/titulo-inicial"),
   pagina: (nome: string) => pedir<PaginaDeTexto>("GET", `/api/pagina/${encodeURIComponent(nome)}`),
   changelog: () => pedir<{ entradas: EntradaChangelog[] }>("GET", "/api/changelog"),

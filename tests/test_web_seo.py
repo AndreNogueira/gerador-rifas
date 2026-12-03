@@ -127,7 +127,7 @@ def test_robots_txt_deixa_entrar_nas_rotas_que_o_react_precisa_e_na_doc_da_api_p
     # dentro de /api/ (que fica bloqueado): o que o proprio site pede ao reescrever a pagina com JS, e a doc da API v1
     # (RFC 9309: a regra Allow mais longa ganha a Disallow: /api/, por isso continuam acessiveis a quem respeita o robots.txt)
     linhas = publico.get("/robots.txt").text.splitlines()
-    for rota in ("/api/linguas", "/api/textos/", "/api/guia/", "/api/guias", "/api/v1/docs", "/api/v1/openapi.json"):
+    for rota in ("/api/linguas", "/api/textos/", "/api/guia/", "/api/guias", "/api/faq", "/api/v1/docs", "/api/v1/openapi.json"):
         assert f"Allow: {rota}" in linhas, rota
 
 
@@ -136,9 +136,9 @@ def test_sitemap_so_tem_as_paginas_publicas(publico):
     assert r.status_code == 200 and r.headers["content-type"].startswith("application/xml")
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls = [e.text for e in ElementTree.fromstring(r.text).findall("s:url/s:loc", ns)]
-    paginas = ["/", "/tutorial", "/video", "/sobre", "/sorteio", "/editor", "/calculadora-de-rifa", "/como-fazer", "/rifas-para-escolas", "/rifas-para-associacoes", "/rifas-para-clubes", "/rifas-para-bombeiros", "/rifas-para-festas", "/rifas-para-igrejas", "/precario", "/como-fazer-o-precario-de-uma-festa", "/como-numerar-bilhetes-de-rifa", "/sorteio-de-rifa-verificavel", "/quantos-bilhetes-de-rifa-fazer", "/glossario-de-rifas", "/termos", "/privacidade", "/contacto", "/changelog"]
+    paginas = ["/", "/tutorial", "/video", "/sobre", "/sorteio", "/editor", "/calculadora-de-rifa", "/como-fazer", "/rifas-para-escolas", "/rifas-para-associacoes", "/rifas-para-clubes", "/rifas-para-bombeiros", "/rifas-para-festas", "/rifas-para-igrejas", "/precario", "/como-fazer-o-precario-de-uma-festa", "/como-numerar-bilhetes-de-rifa", "/sorteio-de-rifa-verificavel", "/quantos-bilhetes-de-rifa-fazer", "/glossario-de-rifas", "/perguntas-frequentes", "/termos", "/privacidade", "/contacto", "/changelog"]
     assert urls[::len(i18n.LINGUAS)] == [f"{URL}{c}" for c in paginas]                    # por pagina: primeiro o portugues (sem prefixo), depois as outras com prefixo (ver test_web_seo_linguas.py)
-    assert len(urls) == 24 * len(i18n.LINGUAS) and len(set(urls)) == len(urls)
+    assert len(urls) == 25 * len(i18n.LINGUAS) and len(set(urls)) == len(urls)
 
 
 def test_sitemap_tem_lastmod_da_versao_atual(publico):

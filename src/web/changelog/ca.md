@@ -2,6 +2,11 @@
 
 Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, més curts. El text complet és en portuguès.
 
+## 3.102.0 — 2026-12-03
+
+### Novetats
+- **Pàgina nova «Preguntes freqüents»** (`/perguntas-frequentes`, al menú «Ajuda»): 12 preguntes i respostes reals sobre el servei — si és gratuït, comptes, què passa amb els fitxers pujats, límits de números i mida, què demostra el codi QR de la butlleta, com és verificable el sorteig, el mòbil i la instal·lació com a aplicació, les llengües, l'aplicació de Windows i la llicència de la rifa. En les 23 llengües, amb dades estructurades `FAQPage`.
+
 ## 3.101.0 — 2026-12-03
 
 ### Novetats

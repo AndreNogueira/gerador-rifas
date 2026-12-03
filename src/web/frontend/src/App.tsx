@@ -7,6 +7,7 @@ import { Comentarios, DeixarComentario } from "./Comentarios";
 import { iniciarDesempenho } from "./desempenho";
 import { ProvedorDialogos } from "./dialogos";
 import { registarEcra } from "./ecra";
+import { Faq } from "./Faq";
 import { useFormulario } from "./formulario";
 import { Gerador } from "./Gerador";
 import { Glossario } from "./Glossario";
@@ -49,6 +50,7 @@ const PATHS_CONHECIDOS = [
   "/calculadora-de-rifa",
   "/como-fazer",
   "/glossario-de-rifas",
+  "/perguntas-frequentes",
   "/comentarios",
   "/opiniao",
   "/reportar-problema",
@@ -113,6 +115,7 @@ function Aplicacao() {
       "/sorteio": t("web_sorteio"),
       "/editor": t("web_editor"),
       "/como-fazer": t("web_comofazer_titulo"),
+      "/perguntas-frequentes": t("web_faq"),
       "/precario": t("web_precario_titulo"),
       "/calculadora-de-rifa": t("web_calculadora"),
       "/comentarios": t("web_comentarios"),
@@ -178,6 +181,8 @@ function Aplicacao() {
             <IndiceGuias />
           ) : caminho === "/glossario-de-rifas" ? (
             <Glossario />
+          ) : caminho === "/perguntas-frequentes" ? (
+            <Faq />
           ) : GUIAS[caminho] ? (
             <Guia nome={GUIAS[caminho]} />
           ) : caminho === "/comentarios" ? (

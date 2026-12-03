@@ -2,6 +2,11 @@
 
 Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, más breves. El texto completo está en portugués.
 
+## 3.102.0 — 2026-12-03
+
+### Novedades
+- **Nueva página «Preguntas frecuentes»** (`/perguntas-frequentes`, en el menú «Ayuda»): 12 preguntas y respuestas reales sobre el servicio — si es gratis, las cuentas, qué pasa con los archivos subidos, los límites de números y tamaño, qué demuestra el código QR del boleto, cómo es verificable el sorteo, el móvil y la instalación como app, los idiomas, la app de Windows y la licencia de la rifa. En los 23 idiomas, con datos estructurados `FAQPage`.
+
 ## 3.101.0 — 2026-12-03
 
 ### Novedades

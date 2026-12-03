@@ -22,7 +22,7 @@ from pathlib import Path
 from core import i18n, tutorial
 from fastapi import Request
 
-from . import VERSAO, changelog, config, glossario, guias, textos_legais
+from . import VERSAO, changelog, config, faq, glossario, guias, textos_legais
 from .seo_textos import LOCALE_OG, sobreposto, texto
 
 NOME = "Gerador de Rifas"           # o nome em portugues; em cada lingua vem de `app_nome` (ver `_app`)
@@ -216,6 +216,15 @@ def _corpo_changelog(lg: str) -> str:
     return f"<h1>Changelog</h1><p>{html.escape(texto('d_changelog', lg))}</p>{''.join(blocos)}{_voltar(lg)}"
 
 
+def _corpo_faq(lg: str) -> str:
+    """`/perguntas-frequentes`: titulo, intro curta e cada pergunta/resposta (um `<h2>` por pergunta, para so haver um `<h1>` na pagina,
+    como as outras). O mesmo texto formatado (`faq.perguntas`) alimenta o JSON-LD `FAQPage` em `cabecalho()`, para nunca haver
+    divergencia entre o que se ve e o que se declara aos motores de busca."""
+    perguntas = faq.perguntas(lg)
+    secoes = "".join(f"<h2>{html.escape(p['pergunta'])}</h2><p>{html.escape(p['resposta'])}</p>" for p in perguntas)
+    return f"<h1>{html.escape(i18n.traduzir('web_faq', lg))}</h1><p>{html.escape(texto('d_faq', lg))}</p>{secoes}{_voltar(lg)}"
+
+
 def _corpo_texto(nome: str) -> Callable[[str], str]:
     def corpo(lg: str) -> str:
         d = textos_legais.pagina(nome, lg)
@@ -224,6 +233,28 @@ def _corpo_texto(nome: str) -> Callable[[str], str]:
                          for s in d["seccoes"])
         return f'<h1>{html.escape(d["titulo"])}</h1>{aviso}{secoes}{_voltar(lg)}'
     return corpo
+
+
+def _faq_page(lg: str) -> dict:
+    """`FAQPage` (schema.org) de `/perguntas-frequentes`: um `Question`/`acceptedAnswer` por pergunta, construido a partir do MESMO
+    texto formatado que `_corpo_faq` mostra (nunca um resumo à parte, para o marcado nunca dizer coisa diferente da pagina).
+
+    NOTA honesta (como o `Article` dos guias explica porque nao usam `HowTo`): a Google deixou, em agosto de 2023, de mostrar o
+    resultado rico de FAQ a sites que nao sejam de governos ou de saude reconhecida — a maioria dos sites ja nao ganha o "rich
+    result" por isto. Continua-se a publicar porque e dados estruturados corretos e porque outros motores/assistentes (e o
+    proprio Google, para responder a perguntas sem rich result) ainda os podem ler; nunca se promete visibilidade extra por isto."""
+    return {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {
+                "@type": "Question",
+                "name": p["pergunta"],
+                "acceptedAnswer": {"@type": "Answer", "text": p["resposta"]},
+            }
+            for p in faq.perguntas(lg)
+        ],
+    }
 
 
 @dataclass(frozen=True)
@@ -273,6 +304,7 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina(guias.CAMINHOS["sorteio"], "d_guia_sorteio", _corpo_guia("sorteio"), lambda lg: guias.guia("sorteio", lg)["titulo"]),
     Pagina(guias.CAMINHOS["quantos"], "d_guia_quantos", _corpo_guia("quantos"), lambda lg: guias.guia("quantos", lg)["titulo"]),
     Pagina("/glossario-de-rifas", "d_glossario", _corpo_glossario, lambda lg: glossario.dados(lg)["titulo"]),
+    Pagina("/perguntas-frequentes", "d_faq", _corpo_faq, _nome_pagina("web_faq")),
     Pagina("/termos", "d_termos", _corpo_texto("termos"), lambda lg: textos_legais.pagina("termos", lg)["titulo"]),
     Pagina("/privacidade", "d_privacidade", _corpo_texto("privacidade"), lambda lg: textos_legais.pagina("privacidade", lg)["titulo"]),
     Pagina("/contacto", "d_contacto", _corpo_texto("contacto"), lambda lg: textos_legais.pagina("contacto", lg)["titulo"]),
@@ -435,6 +467,8 @@ def cabecalho(pagina: Pagina, base: str, lg: str = "pt") -> str:
     artigo = _artigo(pagina, base, lg) if pagina.indexavel else None
     if artigo:                                                # Article + Organization (pela mesma @graph, @id) só nos guias «como fazer»
         linhas.append(f'<script type="application/ld+json">{_json_ld({"@context": "https://schema.org", "@graph": [artigo, _organizacao(base)]})}</script>')
+    if pagina.caminho == "/perguntas-frequentes":             # FAQPage só nesta página (ver _faq_page)
+        linhas.append(f'<script type="application/ld+json">{_json_ld(_faq_page(lg))}</script>')
     cliente = config.adsense_cliente()
     if cliente and pagina.indexavel:                         # AdSense (so com ADSENSE_CLIENTE): o script traz tambem a mensagem de consentimento do EEE
         linhas.append(f'<script async src="{ADSENSE_JS}?client={_e(cliente)}" crossorigin="anonymous"></script>')
@@ -485,12 +519,12 @@ def robots(base: str) -> str:
 
     Dentro da API, algumas rotas ficam explicitamente permitidas (RFC 9309: a regra mais longa ganha): são as que o
     proprio React pede para montar a pagina depois de o JS a reescrever (`/api/linguas`, `/api/textos/`, `/api/guia/`,
-    `/api/guias`) e a documentacao da API publica v1 (`/api/v1/docs`, `/api/v1/openapi.json`). O Googlebot e o Bingbot
+    `/api/guias`, `/api/faq`) e a documentacao da API publica v1 (`/api/v1/docs`, `/api/v1/openapi.json`). O Googlebot e o Bingbot
     respeitam o robots.txt mesmo nos pedidos que o JS faz ao renderizar: sem isto, viam so o "a carregar"/erro que o
     `i18n.tsx` mostra enquanto esses pedidos nao respondem. Continuam todas com `X-Robots-Tag: noindex, nofollow`
     (permitir o rastreio para desenhar/descobrir a pagina nao e o mesmo que permitir indexar a resposta da API)."""
     return ("User-agent: *\nAllow: /\nDisallow: /api/\n"
-            "Allow: /api/linguas\nAllow: /api/textos/\nAllow: /api/guia/\nAllow: /api/guias\nAllow: /api/glossario\n"
+            "Allow: /api/linguas\nAllow: /api/textos/\nAllow: /api/guia/\nAllow: /api/guias\nAllow: /api/glossario\nAllow: /api/faq\n"
             "Allow: /api/v1/docs\nAllow: /api/v1/openapi.json\n"
             f"Disallow: /admin\nDisallow: /v/\nDisallow: /V/\n\nSitemap: {base}/sitemap.xml\n")
 

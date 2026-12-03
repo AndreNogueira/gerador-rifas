@@ -4,6 +4,11 @@ Tudo o que mudou no Gerador de Rifas, da versão mais recente para a mais antiga
 
 Formato (para quem o edita): `## <versão> — <data>`, depois secções `### Novo`, `### Melhorado` ou `### Corrigido` com itens `- texto`. A primeira versão tem de ser igual a `VERSAO` em `src/web/__init__.py` (um teste verifica-o).
 
+## 3.102.0 — 2026-12-03
+
+### Novo
+- **Página «Perguntas frequentes»** (`/perguntas-frequentes`, no menu «Ajuda»): 12 perguntas e respostas reais sobre o serviço — se é gratuito, se cria conta, o que acontece aos ficheiros carregados, os limites de números e de tamanho, o que o código QR do bilhete prova (e o que não prova), como o sorteio é verificável, o telemóvel e a instalação como aplicação, as línguas disponíveis, a diferença para a aplicação de Windows e a licença da rifa. Nas 23 línguas, com dados estruturados `FAQPage` para os motores de pesquisa.
+
 ## 3.101.0 — 2026-12-03
 
 ### Novo

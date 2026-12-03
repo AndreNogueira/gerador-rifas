@@ -2,6 +2,11 @@
 
 Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, mai scurte. Textul complet este în portugheză.
 
+## 3.102.0 — 2026-12-03
+
+### Noutăți
+- **Pagină nouă „Întrebări frecvente"** (`/perguntas-frequentes`, în meniul „Ajutor”): 12 întrebări și răspunsuri reale despre serviciu — dacă e gratuit, conturi, ce se întâmplă cu fișierele încărcate, limite de numere și dimensiune, ce dovedește codul QR de pe bilet, cum e verificabilă tragerea, mobilul și instalarea ca aplicație, limbile, aplicația Windows și licența pentru tombolă. În toate cele 23 de limbi, cu date structurate `FAQPage`.
+
 ## 3.101.0 — 2026-12-03
 
 ### Noutăți
