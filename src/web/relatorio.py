@@ -214,12 +214,12 @@ def _avisos_de_objetivos(avaliados: list[dict]) -> list[tuple[str, str]]:
     return [("info", "Abaixo do objetivo: " + "; ".join(f"{o['rotulo']} {_num(o['ontem'])} de {_num(o['meta'])}" for o in falhados) + ".")]
 
 
-def _avisos_de_quotas(metricas) -> list[tuple[str, str]]:
+def _avisos_de_quotas(metricas, agora: float) -> list[tuple[str, str]]:
     """Os avisos das quotas do alojamento (horas do Render, espaço do Neon): ver `quotas.py`. Nunca estragam o relatório."""
     try:
         from . import quotas
 
-        return [("aviso", t) for t in quotas.estado(metricas)["avisos"]]
+        return [("aviso", t) for t in quotas.estado(metricas, agora)["avisos"]]
     except Exception:  # noqa: BLE001
         return []
 
@@ -248,7 +248,7 @@ def montar(metricas, extras, dia: date, fuso: ZoneInfo, objetivos: dict | None =
         destaques.append({"rotulo": rotulo, "valor": valor, "media": media, "variacao": _variacao(valor, media), "unidade": unidade})
     avaliados = [o for o in avaliar_objetivos(ev, objetivos) if o["meta"] is not None] if objetivos else []
     return {"dia": dia, "dias_lista": ev["dias_lista"], "grupos": grupos, "inativos": inativos, "destaques": destaques,
-            "alertas": alertas(ev, paineis, dia, inicio) + _avisos_de_quotas(metricas) + _avisos_de_objetivos(avaliados),
+            "alertas": alertas(ev, paineis, dia, inicio) + _avisos_de_quotas(metricas, fim) + _avisos_de_objetivos(avaliados),
             "objetivos": avaliados, "fuso": fuso.key, "nome": "relatório diário", "titulo": titulo_do_dia(dia), "curto": titulo_do_dia(dia, True),
             "colunas": ("Dia", "Média 7 d", "Variação", "8 dias"),
             "legenda": "«Média 7 d» é a média dos 7 dias anteriores; a miniatura mostra os 8 dias, o último é este."}
