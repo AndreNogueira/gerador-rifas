@@ -2,6 +2,11 @@
 
 Översatt sammanfattning av `../CHANGELOG.md`: samma versioner, avsnitt och punkter, kortare. Hela texten finns på portugisiska.
 
+## 3.101.0 — 2026-12-03
+
+### Nytt
+- **Lönsamhetskalkylator för lotteriet** (`/calculadora-de-rifa`): ett planeringsverktyg, bara i webbläsaren, för att räkna ut vinsten innan du bestämmer lottpriset — ange kostnaden för vinsterna, andra kostnader, lottpriset och hur många du räknar med att sälja, och se intäkten, vinsten och hur många lotter du måste sälja bara för att täcka kostnaderna.
+
 ## 3.100.0 — 2026-12-03
 
 ### Nytt

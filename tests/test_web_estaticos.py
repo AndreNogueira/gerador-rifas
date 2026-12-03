@@ -92,11 +92,11 @@ def test_o_dist_real_tem_um_js_principal_um_css_sem_mapas_e_so_as_partes_conheci
     todos = sorted(f.name for f in assets.glob("*.js"))
     principais = [n for n in todos if n.startswith("index-")]
     assert len(principais) == 1 and len(list(assets.glob("*.css"))) == 1
-    assert {n.split("-")[0] for n in todos} == {"index", "Admin", "Editor", "Precario", "Sorteio", "jsx"}           # o principal, as 4 paginas a parte e o pedaco partilhado: mais nada
+    assert {n.split("-")[0] for n in todos} == {"index", "Admin", "Editor", "Precario", "Sorteio", "Calculadora", "jsx", "i18n"}           # o principal, as 5 paginas a parte e os pedacos partilhados: mais nada
     assert not list(dist_real.rglob("*.map"))
     html = (dist_real / "index.html").read_text(encoding="utf-8")
     assert len(re.findall(r'<script[^>]+src="', html)) == 1 and len(re.findall(r'rel="stylesheet"', html)) == 1 and principais[0] in html
-    assert not any(n in html for n in todos if not n.startswith(("index-", "jsx-")))                    # a pagina inicial nao liga as partes: carregam-se quando se abre a pagina
+    assert not any(n in html for n in todos if not n.startswith(("index-", "jsx-", "i18n-")))                    # a pagina inicial nao liga as partes: carregam-se quando se abre a pagina
     c = TestClient(criar_app(frontend=dist_real, armazenamento=tmp_path / "dados"))
     for nome in todos:
         r = c.get(f"/assets/{nome}", headers={"Accept-Encoding": "br"})

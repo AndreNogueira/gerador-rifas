@@ -2,6 +2,11 @@
 
 Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, mục và ý, ngắn hơn. Bản đầy đủ bằng tiếng Bồ Đào Nha.
 
+## 3.101.0 — 2026-12-03
+
+### Mới
+- **Máy tính lợi nhuận vé số** (`/calculadora-de-rifa`): công cụ lập kế hoạch chỉ chạy trên trình duyệt để tính lợi nhuận trước khi định giá vé — nhập chi phí giải thưởng, chi phí khác, giá vé và số vé dự kiến bán được, rồi xem doanh thu, lợi nhuận và số vé cần bán chỉ để trang trải chi phí.
+
 ## 3.100.0 — 2026-12-03
 
 ### Mới

@@ -2,6 +2,11 @@
 
 Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší. Úplný text je v portugalštině.
 
+## 3.101.0 — 2026-12-03
+
+### Novinky
+- **Kalkulátor rentability tomboly** (`/calculadora-de-rifa`): plánovací nástroj, jen v prohlížeči, pro výpočet zisku dřív, než stanovíte cenu losu — zadejte náklady na ceny, další náklady, cenu losu a kolik jich chcete prodat, a uvidíte příjem, zisk a kolik losů musíte prodat jen na pokrytí nákladů.
+
 ## 3.100.0 — 2026-12-03
 
 ### Novinky

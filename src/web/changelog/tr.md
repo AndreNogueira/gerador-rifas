@@ -2,6 +2,11 @@
 
 `../CHANGELOG.md` dosyasının çevrilmiş özeti: aynı sürümler, bölümler ve maddeler, daha kısa. Tam metin Portekizcedir.
 
+## 3.101.0 — 2026-12-03
+
+### Yeni
+- **Çekiliş kârlılık hesaplayıcısı** (`/calculadora-de-rifa`): bilet fiyatını belirlemeden önce kazancı hesaplamak için tamamen tarayıcıda çalışan bir planlama aracı — ödül maliyetini, diğer giderleri, bilet fiyatını ve kaç bilet satmayı beklediğinizi girin, geliri, kazancı ve sadece giderleri karşılamak için kaç bilet satmanız gerektiğini görün.
+
 ## 3.100.0 — 2026-12-03
 
 ### Yeni

@@ -2,6 +2,11 @@
 
 Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, més curts. El text complet és en portuguès.
 
+## 3.101.0 — 2026-12-03
+
+### Novetats
+- **Calculadora de rendibilitat de la rifa** (`/calculadora-de-rifa`): una eina de planificació, només al navegador, per calcular el guany abans de decidir el preu de la butlleta — escriviu el cost dels premis, altres costos, el preu de la butlleta i quantes espereu vendre, i veureu els ingressos, el guany i quantes butlletes heu de vendre només per cobrir els costos.
+
 ## 3.100.0 — 2026-12-03
 
 ### Novetats

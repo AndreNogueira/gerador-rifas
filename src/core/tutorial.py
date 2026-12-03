@@ -61,6 +61,8 @@ FUNCIONALIDADES = (
     Funcionalidade("comentarios", ("web",), "web_comentarios"),
     Funcionalidade("problema", ("web",), "web_reportar"),
     Funcionalidade("pedido", ("windows",), "", ("win_m_extras", "win_guardar_pedido")),         # o site tem «guardar» (copiar ligação)
+    # a calculadora e uma ferramenta de planeamento so do site (aritmetica pura, sem motor nem template): nao ha equivalente na app Windows
+    Funcionalidade("calculadora", ("web",), "web_calculadora"),
 )
 
 

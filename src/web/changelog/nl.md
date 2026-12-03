@@ -2,6 +2,11 @@
 
 Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en punten, korter. De volledige tekst is in het Portugees.
 
+## 3.101.0 — 2026-12-03
+
+### Nieuw
+- **Rendementsrekenaar voor de loterij** (`/calculadora-de-rifa`): een planningstool, alleen in de browser, om de winst te berekenen voordat u de lotprijs bepaalt — vul de kosten van de prijzen, andere kosten, de lotprijs en het verwachte aantal verkochte loten in, en bekijk de opbrengst, de winst en hoeveel loten u moet verkopen om alleen al de kosten te dekken.
+
 ## 3.100.0 — 2026-12-03
 
 ### Nieuw

@@ -13,10 +13,11 @@ const PAGINAS: readonly {
   para: string;
   chave: string;
   icone: NomeIcone;
-  id: "sorteio" | "precario" | "sobre" | "comentarios" | "reportar";
+  id: "sorteio" | "precario" | "calculadora" | "sobre" | "comentarios" | "reportar";
 }[] = [
   { para: "/sorteio", chave: "web_sorteio", icone: "faiscas", id: "sorteio" },
   { para: "/precario", chave: "web_precario", icone: "lista", id: "precario" },
+  { para: "/calculadora-de-rifa", chave: "web_calculadora", icone: "calculadora", id: "calculadora" },
   { para: "/sobre", chave: "mi_sobre", icone: "info", id: "sobre" },
   { para: "/comentarios", chave: "web_comentarios", icone: "comentario", id: "comentarios" },
   { para: "/reportar-problema", chave: "web_reportar", icone: "bug", id: "reportar" },
@@ -42,6 +43,7 @@ export type ItemId =
   | "ajuda"
   | "sorteio"
   | "precario"
+  | "calculadora"
   | "sobre"
   | "comentarios"
   | "reportar"
@@ -55,6 +57,7 @@ const ORDEM: readonly ItemId[] = [
   "ajuda",
   "sorteio",
   "precario",
+  "calculadora",
   "sobre",
   "comentarios",
   "reportar",
@@ -68,6 +71,7 @@ const ORDEM: readonly ItemId[] = [
 export const SAI_PRIMEIRO: readonly ItemId[] = [
   "tema",
   "visual",
+  "calculadora",
   "sobre",
   "precario",
   "sorteio",
