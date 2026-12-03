@@ -72,8 +72,8 @@ const ORDEM: readonly ItemId[] = [
 export const SAI_PRIMEIRO: readonly ItemId[] = [
   "tema",
   "visual",
-  "calculadora",
   "sobre",
+  "calculadora",
   "precario",
   "sorteio",
   "lingua",
