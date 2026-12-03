@@ -2,6 +2,11 @@
 
 `../CHANGELOG.md` dosyasının çevrilmiş özeti: aynı sürümler, bölümler ve maddeler, daha kısa. Tam metin Portekizcedir.
 
+## 3.103.0 — 2026-12-03
+
+### İyileştirildi
+- **İstatistiklerde daha fazla ülke ve adlandırılmış bot:** günlük rapor ve yönetim paneli artık her ülkenin adını gösteriyor (önceden sadece yaklaşık 20 ülkenin adı vardı) ve bot ziyaretlerinde bilinen botların adını (Googlebot, Bingbot, Facebook, AhrefsBot, SemrushBot, PetalBot, Applebot, DuckDuckBot veya "Diğer bot"). Ham User-Agent asla saklanmaz: istatistiklere sadece kapalı bir listedeki bu ad ulaşır.
+
 ## 3.102.0 — 2026-12-03
 
 ### Yeni

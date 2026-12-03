@@ -2,6 +2,11 @@
 
 Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, mai scurte. Textul complet este în portugheză.
 
+## 3.103.0 — 2026-12-03
+
+### Îmbunătățit
+- **Mai multe țări și roboți cu nume în statistici:** raportul zilnic și panoul de administrare arată acum numele oricărei țări (înainte doar vreo 20 aveau unul) și, la vizitele roboților, numele celor cunoscuți (Googlebot, Bingbot, Facebook, AhrefsBot, SemrushBot, PetalBot, Applebot, DuckDuckBot sau „Alt robot"). User-Agentul brut nu se salvează niciodată: la statistici ajunge doar acest nume dintr-o listă închisă.
+
 ## 3.102.0 — 2026-12-03
 
 ### Noutăți

@@ -124,6 +124,15 @@ def test_os_eventos_das_metricas_vao_para_o_registo_so_com_codigos(tmp_path, reg
     assert len(ev) == 1 and "Segredo" not in json.dumps(ev) and "Mozilla" not in json.dumps(ev)
 
 
+def test_o_nome_do_robo_chega_ao_registo_mas_nunca_o_user_agent_em_bruto(tmp_path, registo):
+    c = _app(tmp_path)
+    c.get("/", headers={"User-Agent": "Mozilla/5.0 (compatible; AhrefsBot/7.0-SEGREDO; +http://ahrefs.com/robot/)"})
+    ev = [x for x in registo() if x["ev"] == "evento" and x["tipo"] == "robo_nome"]
+    assert len(ev) == 1 and ev[0]["a"] == "AhrefsBot"
+    saida = json.dumps(registo())
+    assert "SEGREDO" not in saida and "Mozilla" not in saida and "ahrefs.com" not in saida
+
+
 def test_um_erro_nao_tratado_da_500_com_o_id_e_fica_no_livro(tmp_path, registo):
     c = _app(tmp_path)
 

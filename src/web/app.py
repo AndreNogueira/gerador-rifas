@@ -26,7 +26,7 @@ from .assets_remotos import AssetsRemotos
 from .limites import Limitador
 from . import alertas, auditoria, copia, historico, indexnow, objetivos, relatorio, relatorio_periodo, seo_textos
 from .manter_acordado import ciclo as ciclo_acordado
-from .metricas import Metricas, caminho_por_defeito, dispositivo
+from .metricas import Metricas, caminho_por_defeito, dispositivo, nome_do_robo
 from .modelos import ErroApi
 from .opiniao import Comentarios
 from .partilhas import Partilhas
@@ -562,7 +562,11 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
             return HTMLResponse(seo.renderizar(html_base, seo.pagina_nao_encontrada(), base, lg), status_code=404,
                                  headers={**cab, "Content-Language": i18n.bcp47(lg)})
         if not request.scope.get("rifas_head"):                                     # um HEAD (verificadores de ligacoes, pre-visualizacoes) nao e uma visita
-            servico.metricas.evento("pagina", rota, c=dispositivo(request.headers.get("user-agent", "")))
+            ua = request.headers.get("user-agent", "")
+            classe = dispositivo(ua)
+            servico.metricas.evento("pagina", rota, c=classe)
+            if classe == "robo":
+                servico.metricas.evento("robo_nome", nome_do_robo(ua))
         return HTMLResponse(seo.renderizar(html_base, pagina, base, lg), headers={**cab, "Content-Language": i18n.bcp47(lg)})
 
     return app

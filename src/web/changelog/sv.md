@@ -2,6 +2,11 @@
 
 Översatt sammanfattning av `../CHANGELOG.md`: samma versioner, avsnitt och punkter, kortare. Hela texten finns på portugisiska.
 
+## 3.103.0 — 2026-12-03
+
+### Förbättrat
+- **Fler länder och namngivna bottar i statistiken:** dagsrapporten och adminpanelen visar nu namnet på alla länder (tidigare hade bara ett tjugotal ett namn) och, för bottbesök, namnet på kända bottar (Googlebot, Bingbot, Facebook, AhrefsBot, SemrushBot, PetalBot, Applebot, DuckDuckBot eller "Annan bot"). Den råa user-agent-strängen sparas aldrig: bara detta namn från en sluten lista når statistiken.
+
 ## 3.102.0 — 2026-12-03
 
 ### Nytt

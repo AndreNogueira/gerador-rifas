@@ -2,6 +2,11 @@
 
 Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, más breves. El texto completo está en portugués.
 
+## 3.103.0 — 2026-12-03
+
+### Mejorado
+- **Más países y robots con nombre en las estadísticas:** el informe diario y el panel de administración ahora muestran el nombre de cualquier país (antes solo unos 20 lo tenían) y, en las visitas de robots, el nombre de los conocidos (Googlebot, Bingbot, Facebook, AhrefsBot, SemrushBot, PetalBot, Applebot, DuckDuckBot o «Otro robot»). El navegador en bruto nunca se guarda: solo este nombre de una lista cerrada llega a las estadísticas.
+
 ## 3.102.0 — 2026-12-03
 
 ### Novedades

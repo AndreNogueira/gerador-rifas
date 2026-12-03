@@ -2,6 +2,11 @@
 
 Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en punten, korter. De volledige tekst is in het Portugees.
 
+## 3.103.0 — 2026-12-03
+
+### Verbeterd
+- **Meer landen en benoemde bots in de statistieken:** het dagrapport en het beheerpaneel laten nu de naam van elk land zien (voorheen hadden maar zo'n 20 landen een naam) en, bij bot-bezoeken, de naam van bekende bots (Googlebot, Bingbot, Facebook, AhrefsBot, SemrushBot, PetalBot, Applebot, DuckDuckBot of "Andere bot"). De ruwe user-agent wordt nooit opgeslagen: alleen deze naam uit een gesloten lijst bereikt de statistieken.
+
 ## 3.102.0 — 2026-12-03
 
 ### Nieuw

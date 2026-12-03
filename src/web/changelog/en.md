@@ -2,6 +2,11 @@
 
 Translated summary of `../CHANGELOG.md`: same versions, sections and items, shorter. The full text is in Portuguese.
 
+## 3.103.0 — 2026-12-03
+
+### Improved
+- **More countries and named bots in the stats:** the daily report and admin panel now show the name of any country (previously only about 20 had one) and, for bot visits, the name of known bots (Googlebot, Bingbot, Facebook, AhrefsBot, SemrushBot, PetalBot, Applebot, DuckDuckBot, or "Other bot"). The raw browser string is never stored: only this closed-list name reaches the stats.
+
 ## 3.102.0 — 2026-12-03
 
 ### New

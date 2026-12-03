@@ -350,5 +350,6 @@ def test_os_paises_aparecem_por_extenso_e_os_alertas_usam_o_singular():
     assert relatorio._serie({"nome": "PT", "valores": [1, 2]}, True)["nome"] == "Portugal (PT)"
     assert relatorio._serie({"nome": "??", "valores": [1, 2]}, True)["nome"] == "Desconhecido"
     assert relatorio._serie({"nome": "ZZ", "valores": [1, 2]}, True)["nome"] == "ZZ"
+    assert relatorio._serie({"nome": "KE", "valores": [1, 2]}, True)["nome"] == "Quénia (KE)"     # fora da antiga lista de ~23 paises: a tabela completa cobre-o
     assert relatorio._serie({"nome": "PT", "valores": [1, 2]})["nome"] == "PT"                 # fora dos painéis de países não se mexe
     assert relatorio._pl(1, "pedido acabou", "pedidos acabaram") == "1 pedido acabou" and relatorio._pl(3, "vez", "vezes") == "3 vezes"

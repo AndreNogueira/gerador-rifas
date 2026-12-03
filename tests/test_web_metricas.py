@@ -7,7 +7,7 @@ import pytest
 
 pytest.importorskip("fastapi", reason="a webapp precisa do grupo `web` (uv sync)")
 from web import metricas
-from web.metricas import INTERVALOS, Metricas, dispositivo, percentil
+from web.metricas import INTERVALOS, Metricas, dispositivo, nome_do_robo, percentil
 
 
 class Relogio:
@@ -65,6 +65,22 @@ def test_percentil_por_baldes():
 ])
 def test_dispositivo(ua, esperado):
     assert dispositivo(ua) == esperado
+
+
+@pytest.mark.parametrize("ua,esperado", [
+    ("Googlebot/2.1 (+http://www.google.com/bot.html)", "Googlebot"),
+    ("Mozilla/5.0 (compatible; Bingbot/2.0; +http://www.bing.com/bingbot.htm)", "Bingbot"),
+    ("facebookexternalhit/1.1", "Facebook"),
+    ("Mozilla/5.0 (compatible; AhrefsBot/7.0; +http://ahrefs.com/robot/)", "AhrefsBot"),
+    ("Mozilla/5.0 (compatible; SemrushBot/7~bl; +http://www.semrush.com/bot.html)", "SemrushBot"),
+    ("Mozilla/5.0 (compatible; PetalBot; +https://webmaster.petalsearch.com/site/petalbot)", "PetalBot"),
+    ("Applebot/0.5 (+http://www.apple.com/go/applebot)", "Applebot"),
+    ("DuckDuckBot/1.1; (+http://duckduckgo.com/duckduckbot.html)", "DuckDuckBot"),
+    ("Mozilla/5.0 (compatible; UmCrawlerQualquer/1.0)", "Outro robô"),          # bate em `_ROBOS` (tem "crawl") mas nao esta na lista fechada
+    ("curl/9.0", "Outro robô"),
+])
+def test_nome_do_robo(ua, esperado):
+    assert nome_do_robo(ua) == esperado
 
 
 def test_pedidos_agregam_por_minuto_e_calculam_erros_e_latencia(m, relogio):
@@ -304,12 +320,12 @@ def test_a_evolucao_inclui_pedidos_latencia_e_sistema_sem_as_sondagens(m, relogi
 
 def test_a_evolucao_cobre_todos_os_tipos_de_evento_que_se_gravam(m, relogio):
     for tipo, a in (("galeria", "natal"), ("precario", "natal"), ("precario_moeda", "EUR"), ("editor", "usar"), ("logotipo", "ok"), ("verificacao", "ok"), ("api_geracao", "ok"), ("limite", "sessoes"),
-                    ("erro_http", "404"), ("admin", "entrou"), ("pais", "PT"), ("ecra", "telemovel"), ("comentario", "anonimo"), ("problema", "ok")):
+                    ("erro_http", "404"), ("admin", "entrou"), ("pais", "PT"), ("robo_nome", "Googlebot"), ("ecra", "telemovel"), ("comentario", "anonimo"), ("problema", "ok")):
         m.evento(tipo, a, v1=390)
     m.evento("motor_reiniciado")
     d = m.evolucao(1)
     for id_, nome in (("galeria", "natal"), ("precario", "natal"), ("precario_moeda", "EUR"), ("editor", "Usado"), ("logotipo", "Certo"), ("verificacao", "ok"), ("api_geracao", "ok"), ("limites", "sessoes"),
-                      ("erros_http", "404"), ("admin", "entrou"), ("paises", "PT"), ("classes_ecra", "telemovel"), ("comentarios", "Anónimos"), ("problemas", "Registados no GitHub")):
+                      ("erros_http", "404"), ("admin", "entrou"), ("paises", "PT"), ("robos", "Googlebot"), ("classes_ecra", "telemovel"), ("comentarios", "Anónimos"), ("problemas", "Registados no GitHub")):
         assert _serie(d, id_, nome) == [1], id_
     assert _serie(d, "motor", "Reinícios do motor") == [1] and _serie(d, "motor", "Arranques do serviço") == [1]
     assert _serie(d, "janelas", "Telemóvel (< 414 px)") == [1]
