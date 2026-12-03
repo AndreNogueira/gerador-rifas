@@ -2,7 +2,7 @@
 
 Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší. Úplný text je v portugalštině.
 
-## 3.99.0 — 2026-12-03
+## 3.100.0 — 2026-12-03
 
 ### Novinky
 - **Nový slovník pojmů tomboly** (`/glossario-de-rifas`): stránka s jednoduchým vysvětlením pojmů webu a generátoru — série a předpona, útržek, přesah, kontrolní list, ověřitelné losování a jeho zárodek, galerie šablon, šablona, ořezové značky, ověřovací QR kód, číslo k přeskočení, arch a los, dávka v API, ceník, žetonová poukázka, soubor s číslicemi, výdejní lístky a editor šablon. Odkaz v menu «Nápověda» a v indexu «Jak na to».

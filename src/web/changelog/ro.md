@@ -2,7 +2,7 @@
 
 Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, mai scurte. Textul complet este în portugheză.
 
-## 3.99.0 — 2026-12-03
+## 3.100.0 — 2026-12-03
 
 ### Noutăți
 - **Glosar nou de termeni ai tombolei** (`/glossario-de-rifas`): o pagină de referință care explică simplu termenii site-ului și generatorului — serie și prefix, taloan, fugă, fișă de control, tragere verificabilă și sămânța ei, galerie de șabloane, șablon, marcaje de tăiere, cod QR de verificare, număr de omis, coală și bilet, lot din API, listă de prețuri, bon de jetoane, fișierul cu cifre, etichete de ridicare și editorul de șabloane. Legătură din meniul «Ajutor» și din indexul «Cum se face».

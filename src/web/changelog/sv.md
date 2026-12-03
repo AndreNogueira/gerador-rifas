@@ -2,7 +2,7 @@
 
 Översatt sammanfattning av `../CHANGELOG.md`: samma versioner, avsnitt och punkter, kortare. Hela texten finns på portugisiska.
 
-## 3.99.0 — 2026-12-03
+## 3.100.0 — 2026-12-03
 
 ### Nytt
 - **Ny ordlista för lotteritermer** (`/glossario-de-rifas`): en referenssida som enkelt förklarar termerna från sajten och generatorn — serie och prefix, talong, utfall, kontrollblad, verifierbar dragning och dess frö, galleri med mallar, mall, skärmarkeringar, kontroll-QR-kod, nummer att hoppa över, ark och lott, sats i API:et, prislista, pollettvärdebevis, siffrorfilen, uthämtningslappar och malleditorn. Länkad från menyn «Hjälp» och indexet «Så gör du».

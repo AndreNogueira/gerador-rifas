@@ -2,7 +2,7 @@
 
 Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en punten, korter. De volledige tekst is in het Portugees.
 
-## 3.99.0 — 2026-12-03
+## 3.100.0 — 2026-12-03
 
 ### Nieuw
 - **Nieuwe woordenlijst loterijtermen** (`/glossario-de-rifas`): een referentiepagina die de termen van de site en de generator eenvoudig uitlegt — reeks en voorvoegsel, strook, afloop, controleblad, verifieerbare trekking en de seed, galerij met ontwerpen, sjabloon, snijlijnen, verificatie-QR-code, over te slaan nummer, vel en lot, API-batch, prijslijst, waardebon voor munten, het cijferbestand, afhaalbonnetjes en de sjabloon-editor. Gelinkt vanuit het menu «Hulp» en de index «Stappenplannen».

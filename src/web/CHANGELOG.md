@@ -4,7 +4,7 @@ Tudo o que mudou no Gerador de Rifas, da versão mais recente para a mais antiga
 
 Formato (para quem o edita): `## <versão> — <data>`, depois secções `### Novo`, `### Melhorado` ou `### Corrigido` com itens `- texto`. A primeira versão tem de ser igual a `VERSAO` em `src/web/__init__.py` (um teste verifica-o).
 
-## 3.99.0 — 2026-12-03
+## 3.100.0 — 2026-12-03
 
 ### Novo
 - **Glossário de termos da rifa** (`/glossario-de-rifas`): uma página de referência que explica em linguagem simples os termos usados no site e no gerador — série e prefixo, talão, sangria, folha de controlo, sorteio verificável e a sua semente, galeria de desenhos, template, marcas de corte, QR de verificação, número a saltar, folha e rifa, lote da API, preçário, vale de fichas, o ficheiro dos algarismos, etiquetas de levantamento e o editor de templates. Liga-se a partir do menu «Ajuda» e do índice «Como fazer».

@@ -2,7 +2,7 @@
 
 Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, lebih singkat. Teks lengkapnya dalam bahasa Portugis.
 
-## 3.99.0 — 2026-12-03
+## 3.100.0 — 2026-12-03
 
 ### Baru
 - **Glosarium istilah undian baru** (`/glossario-de-rifas`): halaman referensi yang menjelaskan istilah situs dan pembuat undian dengan bahasa sederhana — seri dan awalan, potongan tiket, bleed, lembar kontrol, pengundian terverifikasi dan benihnya, galeri desain, templat, tanda potong, kode QR verifikasi, nomor yang dilewati, lembar dan tiket, batch API, daftar harga, voucher token, berkas angka, label pengambilan, dan editor templat. Ditautkan dari menu «Bantuan» dan indeks «Cara membuat».

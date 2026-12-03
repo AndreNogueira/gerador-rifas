@@ -2,7 +2,7 @@
 
 Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più brevi. Il testo completo è in portoghese.
 
-## 3.99.0 — 2026-12-03
+## 3.100.0 — 2026-12-03
 
 ### Novità
 - **Nuovo glossario dei termini della lotteria** (`/glossario-de-rifas`): una pagina di riferimento che spiega in modo semplice i termini del sito e del generatore — serie e prefisso, matrice, al vivo, foglio di controllo, estrazione verificabile e il suo seme, galleria di modelli, modello, segni di taglio, QR di verifica, numero da saltare, foglio e biglietto, lotto dell'API, listino prezzi, buono a gettoni, il file delle cifre, etichette di ritiro e l'editor di modelli. Collegata dal menu «Aiuto» e dall'indice «Come fare».
