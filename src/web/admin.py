@@ -182,6 +182,23 @@ def estado(request: Request, serv: Servico = Depends(servico), papel: str = Depe
     }
 
 
+@router.post("/malloc-trim-teste", dependencies=[Depends(exigir_admin)])
+def malloc_trim_teste(serv: Servico = Depends(servico)) -> dict:
+    """TEMPORARIO (docs/PLANO_MEMORIA.md, opcao 2): forca malloc_trim(0) da libc e mede mem_servidor_mb antes/depois, para distinguir
+    memoria presa pelo alocador (desce) de um leak Python real (nao desce). Apagar esta rota depois de usar uma vez."""
+    def _mem() -> float:
+        return serv.observador.ler(len(serv.sessoes), serv.motor.geracao is not None, serv.motor.reinicios)["mem_servidor_mb"]
+    antes = _mem()
+    conseguiu = False
+    try:
+        import importlib
+        ctypes = importlib.import_module("ctypes")                   # dinamico de proposito: src/web nao depende de ctypes (so Windows/Tkinter o usam)
+        conseguiu = bool(ctypes.CDLL("libc.so.6").malloc_trim(0))
+    except OSError:
+        pass
+    return {"mem_servidor_mb_antes": antes, "malloc_trim_correu": conseguiu, "mem_servidor_mb_depois": _mem()}
+
+
 @router.get("/dados", dependencies=[Depends(exigir)])
 def dados(intervalo: str = "6h", serv: Servico = Depends(servico)) -> dict:
     """As series (para os graficos), os totais e as distribuicoes do intervalo pedido."""

@@ -130,6 +130,16 @@ def test_com_cookie_o_estado_e_os_dados_funcionam_e_sem_segredos(com_token):
     assert com_token.get("/api/admin/dados?intervalo=1ano").status_code == 422
 
 
+def test_malloc_trim_teste_exige_admin_e_devolve_mem_antes_e_depois(com_token, sem_token):
+    assert sem_token.post("/api/admin/malloc-trim-teste").status_code == 404
+    assert com_token.post("/api/admin/malloc-trim-teste").status_code == 404                     # sem cookie: 404, como as outras rotas que mudam algo
+    _entrar(com_token)
+    r = com_token.post("/api/admin/malloc-trim-teste")
+    assert r.status_code == 200
+    d = r.json()
+    assert d["mem_servidor_mb_antes"] > 1 and d["mem_servidor_mb_depois"] > 1 and isinstance(d["malloc_trim_correu"], bool)
+
+
 def test_a_evolucao_diaria_devolve_os_paineis_e_valida_os_parametros(com_token):
     _entrar(com_token)
     r = com_token.get("/api/admin/evolucao?dias=14&fuso=60")
