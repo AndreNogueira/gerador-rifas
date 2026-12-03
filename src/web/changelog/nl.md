@@ -2,6 +2,11 @@
 
 Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en punten, korter. De volledige tekst is in het Portugees.
 
+## 3.98.0 — 2026-11-28
+
+### Verbeterd
+- **Gids «Zo organiseert u een loterij voor de vereniging» herschreven**: noemt in de eigen inleiding niet meer andere doelgroepen (sportclubs, brandweer); gaat nu over het bestuur dat verantwoording aflegt aan de ledenvergadering, de statuten, de ledenbijdragen en de penningmeester die de rekeningen controleert vóór de vergadering.
+
 ## 3.97.0 — 2026-11-27
 
 ### Verbeterd

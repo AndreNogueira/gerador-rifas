@@ -2,6 +2,11 @@
 
 Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, más breves. El texto completo está en portugués.
 
+## 3.98.0 — 2026-11-28
+
+### Mejorado
+- **Guía «Cómo hacer una rifa para la asociación» reescrita**: deja de nombrar a otros públicos (clubes, bomberos) en su propia introducción; ahora habla de la junta que responde ante la asamblea general, los estatutos, las cuotas de los socios y el tesorero que revisa las cuentas antes de la asamblea.
+
 ## 3.97.0 — 2026-11-27
 
 ### Mejorado

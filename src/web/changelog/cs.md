@@ -2,6 +2,11 @@
 
 Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší. Úplný text je v portugalštině.
 
+## 3.98.0 — 2026-11-28
+
+### Vylepšeno
+- **Průvodce „Jak uspořádat tombolu pro spolek“ přepsán**: už nejmenuje jiné cílové skupiny (kluby, hasiče) ve vlastním úvodu; nyní popisuje výbor, který se zodpovídá valné hromadě, stanovy, členské příspěvky a pokladníka, který před schůzí ověřuje vyúčtování.
+
 ## 3.97.0 — 2026-11-27
 
 ### Vylepšeno

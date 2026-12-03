@@ -2,6 +2,11 @@
 
 Übersetzte Zusammenfassung von `../CHANGELOG.md`: gleiche Versionen, Abschnitte und Punkte, kürzer. Der vollständige Text ist auf Portugiesisch.
 
+## 3.98.0 — 2026-11-28
+
+### Verbessert
+- **Leitfaden „Eine Tombola für den Verein organisieren“ neu geschrieben**: nennt in der eigenen Einleitung nicht mehr andere Zielgruppen (Sportvereine, Feuerwehren); handelt jetzt vom Vorstand, der der Mitgliederversammlung Rechenschaft ablegt, von der Satzung, den Mitgliedsbeiträgen und dem Kassierer, der die Abrechnung vor der Versammlung prüft.
+
 ## 3.97.0 — 2026-11-27
 
 ### Verbessert

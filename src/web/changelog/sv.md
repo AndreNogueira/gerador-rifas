@@ -2,6 +2,11 @@
 
 Översatt sammanfattning av `../CHANGELOG.md`: samma versioner, avsnitt och punkter, kortare. Hela texten finns på portugisiska.
 
+## 3.98.0 — 2026-11-28
+
+### Förbättrat
+- **Guiden ”Så ordnar du ett lotteri för föreningen” omskriven**: nämner inte längre andra målgrupper (klubbar, brandkårer) i sin egen inledning; handlar nu om styrelsen som redovisar för årsmötet, stadgarna, medlemsavgifterna och kassören som kontrollerar räkenskaperna före mötet.
+
 ## 3.97.0 — 2026-11-27
 
 ### Förbättrat

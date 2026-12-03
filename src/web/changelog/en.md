@@ -2,6 +2,11 @@
 
 Translated summary of `../CHANGELOG.md`: same versions, sections and items, shorter. The full text is in Portuguese.
 
+## 3.98.0 — 2026-11-28
+
+### Improved
+- **Association raffle guide rewritten**: no longer names other audiences (clubs, fire brigades) in its own intro; now covers the board that answers to the general meeting, the bylaws, members' dues and the treasurer checking accounts before the meeting.
+
 ## 3.97.0 — 2026-11-27
 
 ### Improved

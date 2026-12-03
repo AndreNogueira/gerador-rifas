@@ -4,6 +4,11 @@ Tudo o que mudou no Gerador de Rifas, da versão mais recente para a mais antiga
 
 Formato (para quem o edita): `## <versão> — <data>`, depois secções `### Novo`, `### Melhorado` ou `### Corrigido` com itens `- texto`. A primeira versão tem de ser igual a `VERSAO` em `src/web/__init__.py` (um teste verifica-o).
 
+## 3.98.0 — 2026-11-28
+
+### Melhorado
+- **Guia «Como fazer uma rifa para a associação» reescrito**: deixa de nomear outros públicos (clubes, bombeiros) na própria introdução e passa a falar da realidade de uma associação cultural ou recreativa — a direção que decide e responde à assembleia geral, os estatutos, os sócios que pagam quota e o tesoureiro a conferir as contas de cada sócio vendedor antes da assembleia.
+
 ## 3.97.0 — 2026-11-27
 
 ### Melhorado
