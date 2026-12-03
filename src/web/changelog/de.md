@@ -2,6 +2,11 @@
 
 Übersetzte Zusammenfassung von `../CHANGELOG.md`: gleiche Versionen, Abschnitte und Punkte, kürzer. Der vollständige Text ist auf Portugiesisch.
 
+## 3.101.0 — 2026-12-03
+
+### Neu
+- **Rentabilitätsrechner für die Tombola** (`/calculadora-de-rifa`): ein reines Browser-Planungswerkzeug, um den Gewinn vor der Festlegung des Lospreises zu berechnen — geben Sie die Kosten der Preise, weitere Kosten, den Lospreis und die erwartete Verkaufsmenge ein und sehen Sie die Einnahmen, den Gewinn und wie viele Lose Sie allein zur Kostendeckung verkaufen müssen.
+
 ## 3.100.0 — 2026-12-03
 
 ### Neu

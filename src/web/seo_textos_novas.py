@@ -50,6 +50,12 @@ CHAVES: dict[str, dict[str, str]] = {
         "id": "Rancang tiket undian tanpa Canva: teks, persegi panjang, garis dan nomor 0001, lalu pakai sebagai templat untuk membuat tiket bernomor.",
         "vi": "Thiết kế vé số không cần Canva: văn bản, hình chữ nhật, đường kẻ và số 0001, rồi dùng làm mẫu để tạo vé đánh số.",
     },
+    "d_calculadora": {
+        "ca": "Calculeu el guany d'una rifa: cost dels premis, altres costos, preu de la butlleta i quantes espereu vendre. Gratis, al navegador.",
+        "uk": "Підрахуйте прибуток лотереї: вартість призів, інші витрати, ціна квитка та скільки плануєте продати. Безкоштовно, у браузері.",
+        "id": "Hitung keuntungan undian: biaya hadiah, biaya lain, harga tiket, dan berapa yang diperkirakan terjual. Gratis, di peramban.",
+        "vi": "Tính lợi nhuận của vé số: chi phí giải thưởng, chi phí khác, giá vé và số vé dự kiến bán được. Miễn phí, ngay trên trình duyệt.",
+    },
     "d_guia_escolas": {
         "ca": "Com fer una rifa per a l'escola: dissenyar les butlletes, una sèrie per classe, imprimir i retallar, controlar vendes i fer un sorteig verificable.",
         "uk": "Як провести лотерею для школи: створити квитки, одна серія на клас, друк і різання, облік продажів і перевірюваний розіграш для родин.",

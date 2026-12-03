@@ -2,6 +2,11 @@
 
 Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty, krótsze. Pełny tekst jest po portugalsku.
 
+## 3.101.0 — 2026-12-03
+
+### Nowości
+- **Kalkulator rentowności losów** (`/calculadora-de-rifa`): narzędzie do planowania, działające tylko w przeglądarce, do obliczenia zysku przed ustaleniem ceny losu — podaj koszt nagród, inne koszty, cenę losu i ile planujesz sprzedać, a zobaczysz przychód, zysk i ile losów musisz sprzedać, żeby tylko pokryć koszty.
+
 ## 3.100.0 — 2026-12-03
 
 ### Nowości

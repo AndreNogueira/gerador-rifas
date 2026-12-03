@@ -688,6 +688,52 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "결제하는 곳과 받는 곳이 다른가요? 가격표의 품목마다 그림, 이름, 수령 구역(바, 주방 등)이 담긴 라벨을 만드세요. 원하는 만큼 인쇄할 수 있고 A4 한 장에 24장씩, 자르는 선과 함께 구역별로 묶여 나와 각 팀에 나눠 줄 수 있습니다. 콤보는 품목마다 라벨 한 장씩, 각자의 구역으로 나옵니다. {onde}",
         "hi": "एक जगह भुगतान और दूसरी जगह से सामान लेना है? मूल्य-सूची की हर वस्तु के लिए तस्वीर, नाम और लेने के क्षेत्र (बार, रसोई…) वाला एक लेबल बनाएँ: जितनी चाहें प्रतियाँ छापें, हर A4 शीट पर 24, काटने की रेखाओं के साथ, टीमों को देने के लिए क्षेत्र के अनुसार समूहित। कॉम्बो हर वस्तु के लिए एक लेबल देता है, हर एक अपने क्षेत्र में। {onde}",
     },
+    # ---------------------------------------------------------------- calculadora de rentabilidade da rifa (so do site)
+    "tut_f_calculadora_t": {
+        "pt": "Calculadora de rentabilidade", "en": "Profitability calculator", "es": "Calculadora de rentabilidad",
+        "fr": "Calculateur de rentabilité", "de": "Rentabilitätsrechner", "it": "Calcolatrice di rendimento",
+        "nl": "Rendementsrekenaar", "pl": "Kalkulator rentowności", "sv": "Lönsamhetskalkylator",
+        "cs": "Kalkulátor rentability", "ro": "Calculator de profitabilitate", "el": "Υπολογιστής αποδοτικότητας",
+        "ru": "Калькулятор рентабельности", "tr": "Kârlılık hesaplayıcı", "zh": "盈利计算器", "ja": "収益性計算機",
+        "ko": "수익성 계산기", "hi": "लाभप्रदता कैलकुलेटर",
+    },
+    "tut_f_calculadora_b": {
+        "pt": ("Antes de decidir o preço do bilhete, calcule quanto a rifa pode dar: escreva o custo dos prémios, outros custos (impressão, etc.), "
+               "o preço do bilhete e quantos espera vender. Veja logo a receita, o lucro e quantos bilhetes precisa de vender só para cobrir os custos. {onde}"),
+        "en": ("Before setting the ticket price, work out what the raffle can make: enter the cost of the prizes, other costs (printing, etc.), "
+               "the ticket price and how many you expect to sell. See the revenue, the profit and how many tickets you need to sell just to cover the costs. {onde}"),
+        "es": ("Antes de decidir el precio del boleto, calcule cuánto puede dar la rifa: escriba el costo de los premios, otros costos (impresión, etc.), "
+               "el precio del boleto y cuántos espera vender. Vea la facturación, la ganancia y cuántos boletos necesita vender solo para cubrir los costos. {onde}"),
+        "fr": ("Avant de fixer le prix du billet, calculez ce que la tombola peut rapporter : indiquez le coût des lots, les autres frais (impression, etc.), "
+               "le prix du billet et le nombre que vous espérez vendre. Voyez tout de suite les recettes, le bénéfice et le nombre de billets à vendre juste pour couvrir les frais. {onde}"),
+        "de": ("Bevor Sie den Lospreis festlegen, berechnen Sie, was die Tombola einbringen kann: geben Sie die Kosten der Preise, weitere Kosten (Druck usw.), "
+               "den Lospreis und die erwartete Verkaufsmenge ein. Sehen Sie sofort die Einnahmen, den Gewinn und wie viele Lose Sie allein zur Kostendeckung verkaufen müssen. {onde}"),
+        "it": ("Prima di decidere il prezzo del biglietto, calcola quanto può rendere la lotteria: inserisci il costo dei premi, altri costi (stampa, ecc.), "
+               "il prezzo del biglietto e quanti pensi di venderne. Guarda subito i ricavi, il guadagno e quanti biglietti devi vendere solo per coprire i costi. {onde}"),
+        "nl": ("Voordat u de lotprijs bepaalt, berekent u wat de loterij kan opleveren: vul de kosten van de prijzen, andere kosten (drukwerk enz.), "
+               "de lotprijs en het verwachte aantal verkochte loten in. Zie meteen de opbrengst, de winst en hoeveel loten u moet verkopen om alleen al de kosten te dekken. {onde}"),
+        "pl": ("Zanim ustalisz cenę losu, oblicz, co może przynieść loteria: podaj koszt nagród, inne koszty (druk itp.), cenę losu i ile planujesz sprzedać. "
+               "Zobacz od razu przychód, zysk i ile losów musisz sprzedać, żeby tylko pokryć koszty. {onde}"),
+        "sv": ("Innan du bestämmer lottpriset, räkna ut vad lotteriet kan ge: ange kostnaden för vinsterna, andra kostnader (utskrift m.m.), "
+               "lottpriset och hur många du räknar med att sälja. Se genast intäkten, vinsten och hur många lotter du måste sälja bara för att täcka kostnaderna. {onde}"),
+        "cs": ("Dřív než stanovíte cenu losu, spočítejte, co tombola může vynést: zadejte náklady na ceny, další náklady (tisk apod.), cenu losu a kolik jich chcete prodat. "
+               "Hned uvidíte příjem, zisk a kolik losů musíte prodat jen na pokrytí nákladů. {onde}"),
+        "ro": ("Înainte de a stabili prețul biletului, calculați cât poate aduce tombola: introduceți costul premiilor, alte costuri (tipărire etc.), "
+               "prețul biletului și câte estimați să vindeți. Vedeți imediat venitul, profitul și câte bilete trebuie să vindeți doar pentru a acoperi costurile. {onde}"),
+        "el": ("Πριν ορίσετε την τιμή του λαχείου, υπολογίστε τι μπορεί να αποδώσει η λαχειοφόρος: εισαγάγετε το κόστος των δώρων, άλλα κόστη (εκτύπωση κ.λπ.), "
+               "την τιμή του λαχείου και πόσα περιμένετε να πουλήσετε. Δείτε αμέσως τα έσοδα, το κέρδος και πόσα λαχεία πρέπει να πουλήσετε μόνο για να καλύψετε το κόστος. {onde}"),
+        "ru": ("Прежде чем назначить цену билета, посчитайте, сколько может принести лотерея: укажите стоимость призов, прочие расходы (печать и т. д.), "
+               "цену билета и сколько вы планируете продать. Сразу увидите доход, прибыль и сколько билетов нужно продать только для покрытия расходов. {onde}"),
+        "tr": ("Bilet fiyatını belirlemeden önce çekilişin ne kazandırabileceğini hesaplayın: ödül maliyetini, diğer giderleri (baskı vb.), bilet fiyatını "
+               "ve kaç bilet satmayı beklediğinizi girin. Geliri, kazancı ve sadece giderleri karşılamak için kaç bilet satmanız gerektiğini hemen görün. {onde}"),
+        "zh": "在确定票价之前，先算一算抽奖能赚多少：填入奖品成本、其他费用（印刷等）、票价和预计能卖出的数量。马上就能看到收入、利润，以及要卖多少张票才能覆盖成本。{onde}",
+        "ja": ("チケットの値段を決める前に、くじがいくら稼げるか計算しましょう：景品の費用、その他の費用（印刷など）、チケットの値段、"
+               "そして何枚売れると見込んでいるかを入力します。収入、利益、そして費用をまかなうだけに必要な枚数がすぐにわかります。{onde}"),
+        "ko": ("티켓 가격을 정하기 전에 추첨이 얼마나 벌 수 있는지 계산해 보세요: 상품 비용, 기타 비용(인쇄 등), 티켓 가격, 그리고 몇 장을 팔 수 있을지 입력하세요. "
+               "매출, 수익, 그리고 비용만 메우려면 몇 장을 팔아야 하는지 바로 볼 수 있습니다. {onde}"),
+        "hi": ("टिकट की कीमत तय करने से पहले देखें कि रैफ़ल से कितना मिल सकता है: पुरस्कारों की लागत, अन्य लागतें (प्रिंटिंग आदि), टिकट की कीमत और आप कितने टिकट "
+               "बेचने की उम्मीद करते हैं, भरें। फिर तुरंत आय, मुनाफ़ा और सिर्फ़ लागत पूरी करने के लिए कितने टिकट बेचने होंगे, देखें। {onde}"),
+    },
 }
 
 

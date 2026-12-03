@@ -4,6 +4,11 @@ Tudo o que mudou no Gerador de Rifas, da versão mais recente para a mais antiga
 
 Formato (para quem o edita): `## <versão> — <data>`, depois secções `### Novo`, `### Melhorado` ou `### Corrigido` com itens `- texto`. A primeira versão tem de ser igual a `VERSAO` em `src/web/__init__.py` (um teste verifica-o).
 
+## 3.101.0 — 2026-12-03
+
+### Novo
+- **Calculadora de rentabilidade da rifa** (`/calculadora-de-rifa`): uma ferramenta de planeamento, só no browser, para calcular o lucro antes de decidir o preço do bilhete — escreva o custo dos prémios, outros custos, o preço do bilhete e quantos espera vender, e veja logo a receita, o lucro e quantos bilhetes precisa de vender só para cobrir os custos.
+
 ## 3.100.0 — 2026-12-03
 
 ### Novo

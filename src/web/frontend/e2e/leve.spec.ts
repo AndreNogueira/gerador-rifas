@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 // O site fica leve para quem só gera rifas: o painel do dono, o editor, o preçário e o sorteio são ficheiros à parte (`src/preguicoso.ts`) que só se pedem quando se abre a página.
-const PARTES = /\/assets\/(Admin|Editor|Precario|Sorteio)-[^/]+\.js/;
+const PARTES = /\/assets\/(Admin|Editor|Precario|Sorteio|Calculadora)-[^/]+\.js/;
 
 function partesPedidas(page: import("@playwright/test").Page): string[] {
   const nomes: string[] = [];
@@ -42,6 +42,14 @@ test("o editor descarrega só o seu ficheiro e funciona", async ({ page }) => {
   await expect(page.getByTestId("editor-modelo")).toBeVisible(); // só existe na página desenhada
   await page.waitForLoadState("networkidle");
   expect(pedidas).toEqual(["Editor"]);
+});
+
+test("a calculadora descarrega só o seu ficheiro e funciona", async ({ page }) => {
+  const pedidas = partesPedidas(page);
+  await page.goto("/calculadora-de-rifa");
+  await expect(page.getByTestId("calc-custo-premios")).toBeVisible(); // só existe na página desenhada
+  await page.waitForLoadState("networkidle");
+  expect(pedidas).toEqual(["Calculadora"]);
 });
 
 test("ir da página inicial ao sorteio, dentro da app, carrega-o nessa altura", async ({ page }) => {

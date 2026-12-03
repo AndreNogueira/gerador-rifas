@@ -2,6 +2,11 @@
 
 Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, más breves. El texto completo está en portugués.
 
+## 3.101.0 — 2026-12-03
+
+### Novedades
+- **Calculadora de rentabilidad de la rifa** (`/calculadora-de-rifa`): una herramienta de planificación, solo en el navegador, para calcular la ganancia antes de fijar el precio del boleto — escriba el costo de los premios, otros costos, el precio del boleto y cuántos espera vender, y vea la facturación, la ganancia y cuántos boletos necesita vender solo para cubrir los costos.
+
 ## 3.100.0 — 2026-12-03
 
 ### Novedades

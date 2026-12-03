@@ -158,6 +158,12 @@ def _corpo_editor(lg: str) -> str:
             f"<p>{html.escape(_texto_funcionalidade('editor', lg))}</p>{_voltar(lg)}")
 
 
+def _corpo_calculadora(lg: str) -> str:
+    """A calculadora de rentabilidade (`/calculadora-de-rifa`): aritmetica pura no browser, sem sessao nem template."""
+    return (f"<h1>{html.escape(_nome_pagina('web_calculadora')(lg))}</h1><p>{html.escape(texto('d_calculadora', lg))}</p>"
+            f"<p>{html.escape(_texto_funcionalidade('calculadora', lg))}</p>{_voltar(lg)}")
+
+
 def _lista_de_guias(lg: str, menos: str = "") -> str:
     """`<ul>` com uma ligacao (e o resumo) para cada guia, menos `menos`: o indice e o fim de cada guia usam-na (ligacoes internas entre guias)."""
     itens = "".join(f'<li><a href="{_l(lg, g["caminho"])}">{html.escape(g["titulo"])}</a>: {html.escape(g["resumo"])}</li>' for g in guias.lista(lg) if g["nome"] != menos)
@@ -253,6 +259,7 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina("/sobre", "d_sobre", _corpo_sobre, _nome_pagina("mi_sobre")),
     Pagina("/sorteio", "d_sorteio", _corpo_sorteio, _nome_pagina("web_sorteio")),
     Pagina("/editor", "d_editor", _corpo_editor, _nome_pagina("web_editor")),
+    Pagina("/calculadora-de-rifa", "d_calculadora", _corpo_calculadora, _nome_pagina("web_calculadora")),
     Pagina(guias.INDICE, "d_comofazer", _corpo_comofazer, _nome_pagina("web_comofazer_titulo")),
     Pagina(guias.CAMINHOS["escolas"], "d_guia_escolas", _corpo_guia("escolas"), lambda lg: guias.guia("escolas", lg)["titulo"]),
     Pagina(guias.CAMINHOS["associacoes"], "d_guia_associacoes", _corpo_guia("associacoes"), lambda lg: guias.guia("associacoes", lg)["titulo"]),

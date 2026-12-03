@@ -2,6 +2,11 @@
 
 Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, mai scurte. Textul complet este în portugheză.
 
+## 3.101.0 — 2026-12-03
+
+### Noutăți
+- **Calculator de profitabilitate a tombolei** (`/calculadora-de-rifa`): un instrument de planificare, doar în browser, pentru a calcula profitul înainte de a stabili prețul biletului — introduceți costul premiilor, alte costuri, prețul biletului și câte estimați să vindeți, și vedeți venitul, profitul și câte bilete trebuie să vindeți doar pentru a acoperi costurile.
+
 ## 3.100.0 — 2026-12-03
 
 ### Noutăți

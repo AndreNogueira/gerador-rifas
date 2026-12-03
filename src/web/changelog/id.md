@@ -2,6 +2,11 @@
 
 Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, lebih singkat. Teks lengkapnya dalam bahasa Portugis.
 
+## 3.101.0 — 2026-12-03
+
+### Baru
+- **Kalkulator profitabilitas undian** (`/calculadora-de-rifa`): alat perencanaan yang hanya berjalan di peramban untuk menghitung keuntungan sebelum menentukan harga tiket — masukkan biaya hadiah, biaya lain, harga tiket, dan berapa yang diperkirakan terjual, lalu lihat pendapatan, keuntungan, dan berapa tiket yang harus terjual hanya untuk menutup biaya.
+
 ## 3.100.0 — 2026-12-03
 
 ### Baru

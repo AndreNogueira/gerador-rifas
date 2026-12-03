@@ -2,6 +2,11 @@
 
 Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plus courts. Le texte complet est en portugais.
 
+## 3.101.0 — 2026-12-03
+
+### Nouveautés
+- **Calculateur de rentabilité de la tombola** (`/calculadora-de-rifa`) : un outil de planification, uniquement dans le navigateur, pour calculer le bénéfice avant de fixer le prix du billet — indiquez le coût des lots, les autres frais, le prix du billet et le nombre espéré de ventes, et voyez les recettes, le bénéfice et le nombre de billets à vendre juste pour couvrir les frais.
+
 ## 3.100.0 — 2026-12-03
 
 ### Nouveautés

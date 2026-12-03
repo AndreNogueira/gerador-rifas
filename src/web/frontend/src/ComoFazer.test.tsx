@@ -32,6 +32,7 @@ describe("o menu «Ajuda» no cabeçalho (tutorial, vídeo e «como fazer» num 
       "nav-ajuda",
       "nav-sorteio",
       "nav-precario",
+      "nav-calculadora-de-rifa",
       "nav-sobre",
       "nav-comentarios",
       "nav-reportar-problema",

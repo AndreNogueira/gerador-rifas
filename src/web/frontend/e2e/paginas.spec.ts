@@ -124,6 +124,25 @@ test.describe("páginas, sorteio e PWA", () => {
     await expect(page.getByTestId("sorteio-resultado").locator("li")).toHaveText(["29", "38", "74"]);
   });
 
+  test("a calculadora de rentabilidade: lucro, ponto de equilíbrio e aviso de prejuízo, tudo ao vivo", async ({
+    page,
+  }) => {
+    await page.goto("/calculadora-de-rifa");
+    await page.getByTestId("calc-custo-premios").fill("150");
+    await page.getByTestId("calc-outros-custos").fill("50");
+    await page.getByTestId("calc-preco-bilhete").fill("2");
+    await page.getByTestId("calc-n-bilhetes").fill("200");
+    await expect(page.getByTestId("calc-receita-total")).toHaveAttribute("data-valor", "40000"); // 2€ × 200 = 400,00€
+    await expect(page.getByTestId("calc-lucro-total")).toHaveAttribute("data-valor", "20000");
+    await expect(page.getByTestId("calc-equilibrio")).toHaveAttribute("data-valor", "100"); // 200€ / 2€
+    await expect(page.getByTestId("calc-aviso")).toHaveCount(0);
+    await page.getByTestId("calc-n-bilhetes").fill("50"); // só 50 bilhetes a 2€ não cobre os 200€ de custos
+    await expect(page.getByTestId("calc-lucro-total")).toHaveAttribute("data-valor", "-10000");
+    await expect(page.getByTestId("calc-aviso")).toBeVisible();
+    await page.getByTestId("calc-preco-bilhete").fill("0");
+    await expect(page.getByTestId("calc-equilibrio")).toHaveText("—");
+  });
+
   test("os comentários: deixar um (anónimo) e vê-lo na lista, sem IP nem país; os botões estão à vista", async ({
     page,
     request,

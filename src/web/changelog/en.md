@@ -2,6 +2,11 @@
 
 Translated summary of `../CHANGELOG.md`: same versions, sections and items, shorter. The full text is in Portuguese.
 
+## 3.101.0 — 2026-12-03
+
+### New
+- **Raffle profitability calculator** (`/calculadora-de-rifa`): a browser-only planning tool to work out the profit before setting the ticket price — enter the cost of the prizes, other costs, the ticket price and how many you expect to sell, and see the revenue, the profit and how many tickets you need to sell just to cover the costs.
+
 ## 3.100.0 — 2026-12-03
 
 ### New

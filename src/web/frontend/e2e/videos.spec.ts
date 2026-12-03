@@ -666,6 +666,33 @@ const CENAS: Cena[] = [
     },
   },
   {
+    id: "calculadora",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/calculadora-de-rifa" : `/${lg}/calculadora-de-rifa`);
+      await legenda(page, T("Calculadora de rentabilidade da rifa", "Raffle profitability calculator"), 2000);
+      await escrever(page, page.getByTestId("calc-custo-premios"), "150");
+      await escrever(page, page.getByTestId("calc-outros-custos"), "50");
+      await legenda(page, T("Custo dos prémios e outros custos", "Cost of the prizes and other costs"), 2000);
+      await escrever(page, page.getByTestId("calc-preco-bilhete"), "2");
+      await escrever(page, page.getByTestId("calc-n-bilhetes"), "200");
+      await legenda(
+        page,
+        T("Preço do bilhete e quantos espera vender", "Ticket price and how many you expect to sell"),
+        2200,
+      );
+      await expect(page.getByTestId("calc-resultados")).toBeVisible();
+      await legenda(
+        page,
+        T(
+          "A receita, o lucro e os bilhetes para cobrir os custos aparecem logo",
+          "The revenue, the profit and the tickets to cover costs appear right away",
+        ),
+        3600,
+      );
+      await legenda(page, T("Tudo calculado no seu browser", "Everything calculated in your browser"), 2400);
+    },
+  },
+  {
     id: "guardar",
     template: VARIAS,
     rodar: async (page, T) => {

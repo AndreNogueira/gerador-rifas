@@ -2,6 +2,11 @@
 
 Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più brevi. Il testo completo è in portoghese.
 
+## 3.101.0 — 2026-12-03
+
+### Novità
+- **Calcolatrice di rendimento della lotteria** (`/calculadora-de-rifa`): uno strumento di pianificazione, solo nel browser, per calcolare il guadagno prima di decidere il prezzo del biglietto — inserisci il costo dei premi, altri costi, il prezzo del biglietto e quanti pensi di venderne, e guarda i ricavi, il guadagno e quanti biglietti devi vendere solo per coprire i costi.
+
 ## 3.100.0 — 2026-12-03
 
 ### Novità
