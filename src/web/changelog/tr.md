@@ -2,10 +2,15 @@
 
 `../CHANGELOG.md` dosyasının çevrilmiş özeti: aynı sürümler, bölümler ve maddeler, daha kısa. Tam metin Portekizcedir.
 
-## 3.102.0 — 2026-12-03
+## 3.103.0 — 2026-12-03
 
 ### İyileştirildi
 - **İstatistiklerde daha fazla ülke ve adlandırılmış bot:** günlük rapor ve yönetim paneli artık her ülkenin adını gösteriyor (önceden sadece yaklaşık 20 ülkenin adı vardı) ve bot ziyaretlerinde bilinen botların adını (Googlebot, Bingbot, Facebook, AhrefsBot, SemrushBot, PetalBot, Applebot, DuckDuckBot veya "Diğer bot"). Ham User-Agent asla saklanmaz: istatistiklere sadece kapalı bir listedeki bu ad ulaşır.
+
+## 3.102.0 — 2026-12-03
+
+### Yeni
+- **Yeni «Sık sorulan sorular» sayfası** (`/perguntas-frequentes`, «Yardım» menüsünde): hizmetle ilgili 12 gerçek soru ve cevap — ücretsiz mi, hesaplar, yüklenen dosyalara ne olduğu, numara ve boyut sınırları, biletteki QR kodunun neyi kanıtladığı, çekilişin nasıl doğrulanabildiği, mobil ve uygulama olarak kurulum, diller, Windows uygulaması ve çekiliş için lisans. 23 dilin tamamında, `FAQPage` yapılandırılmış verileriyle.
 
 ## 3.101.0 — 2026-12-03
 

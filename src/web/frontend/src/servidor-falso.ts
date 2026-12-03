@@ -124,6 +124,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_comofazer_intro: "Guias passo a passo para organizar a sua rifa.",
     web_guias_outros: "Outros guias",
     web_guia_todos: "Todos os guias",
+    web_faq: "Perguntas frequentes",
     web_convite_texto: "Gostou? Diga-nos o que achou.",
     web_convite_botao: "Deixar um comentário",
     web_convite_depois: "Agora não",
@@ -629,6 +630,16 @@ export class ServidorFalso {
         titulo: "Glossário de termos da rifa",
         intro: "Termos explicados em linguagem simples.",
         termos: [{ termo: "Série", definicao: "Um grupo de bilhetes com números próprios." }],
+      });
+    if (url === "/api/faq")
+      return this.responder({
+        perguntas: [
+          { pergunta: "É mesmo gratuito?", resposta: "Sim, é gratuito e não pede conta." },
+          {
+            pergunta: "Os meus ficheiros ficam guardados?",
+            resposta: "Não para sempre: só numa sessão temporária.",
+          },
+        ],
       });
     if (url === "/api/changelog")
       return this.responder({

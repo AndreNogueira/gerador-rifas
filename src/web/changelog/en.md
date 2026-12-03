@@ -2,10 +2,15 @@
 
 Translated summary of `../CHANGELOG.md`: same versions, sections and items, shorter. The full text is in Portuguese.
 
-## 3.102.0 — 2026-12-03
+## 3.103.0 — 2026-12-03
 
 ### Improved
 - **More countries and named bots in the stats:** the daily report and admin panel now show the name of any country (previously only about 20 had one) and, for bot visits, the name of known bots (Googlebot, Bingbot, Facebook, AhrefsBot, SemrushBot, PetalBot, Applebot, DuckDuckBot, or "Other bot"). The raw browser string is never stored: only this closed-list name reaches the stats.
+
+## 3.102.0 — 2026-12-03
+
+### New
+- **New FAQ page** (`/perguntas-frequentes`, in the "Help" menu): 12 real questions and answers about the service — free or not, accounts, what happens to uploaded files, number and size limits, what the ticket's QR code proves, how the draw is verifiable, mobile and app install, languages, the Windows app and raffle licensing. In all 23 languages, with `FAQPage` structured data for search engines.
 
 ## 3.101.0 — 2026-12-03
 

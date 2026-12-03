@@ -2,10 +2,15 @@
 
 Översatt sammanfattning av `../CHANGELOG.md`: samma versioner, avsnitt och punkter, kortare. Hela texten finns på portugisiska.
 
-## 3.102.0 — 2026-12-03
+## 3.103.0 — 2026-12-03
 
 ### Förbättrat
 - **Fler länder och namngivna bottar i statistiken:** dagsrapporten och adminpanelen visar nu namnet på alla länder (tidigare hade bara ett tjugotal ett namn) och, för bottbesök, namnet på kända bottar (Googlebot, Bingbot, Facebook, AhrefsBot, SemrushBot, PetalBot, Applebot, DuckDuckBot eller "Annan bot"). Den råa user-agent-strängen sparas aldrig: bara detta namn från en sluten lista når statistiken.
+
+## 3.102.0 — 2026-12-03
+
+### Nytt
+- **Ny sida «Vanliga frågor»** (`/perguntas-frequentes`, i menyn «Hjälp»): 12 riktiga frågor och svar om tjänsten — om den är gratis, konton, vad som händer med uppladdade filer, nummer- och storleksgränser, vad QR-koden på lotten bevisar, hur dragningen är kontrollerbar, mobil och app-installation, språk, Windows-appen och tillstånd för lotteri. På alla 23 språk, med strukturerad `FAQPage`-data.
 
 ## 3.101.0 — 2026-12-03
 

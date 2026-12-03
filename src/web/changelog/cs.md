@@ -2,10 +2,15 @@
 
 Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší. Úplný text je v portugalštině.
 
-## 3.102.0 — 2026-12-03
+## 3.103.0 — 2026-12-03
 
 ### Vylepšeno
 - **Více zemí a pojmenovaných robotů ve statistikách:** denní report a administrační panel nyní zobrazují název libovolné země (dříve ho mělo jen asi 20) a u návštěv robotů jméno známých robotů (Googlebot, Bingbot, Facebook, AhrefsBot, SemrushBot, PetalBot, Applebot, DuckDuckBot nebo „Jiný robot"). Syrový User-Agent se nikdy neukládá: do statistik se dostane jen toto jméno z uzavřeného seznamu.
+
+## 3.102.0 — 2026-12-03
+
+### Novinky
+- **Nová stránka «Často kladené otázky»** (`/perguntas-frequentes`, v nabídce «Nápověda»): 12 skutečných otázek a odpovědí o službě — zda je zdarma, účty, co se stane s nahranými soubory, limity čísel a velikosti, co dokazuje QR kód na losu, jak je losování ověřitelné, mobil a instalace jako aplikace, jazyky, aplikace pro Windows a licence na tombolu. Ve všech 23 jazycích, se strukturovanými daty `FAQPage`.
 
 ## 3.101.0 — 2026-12-03
 

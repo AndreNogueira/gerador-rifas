@@ -27,6 +27,7 @@ const PAGINAS: readonly {
 const AJUDA: readonly { para: string; chave: string; icone: NomeIcone }[] = [
   { para: "/tutorial", chave: "tut_titulo", icone: "livro" },
   { para: "/video", chave: "mi_video", icone: "video" },
+  { para: "/perguntas-frequentes", chave: "web_faq", icone: "pergunta" },
 ];
 
 /** Os guias «como fazer» (o servidor tem a mesma tabela em `guias.CAMINHOS`): a segunda parte do menu «Ajuda». */
@@ -71,8 +72,8 @@ const ORDEM: readonly ItemId[] = [
 export const SAI_PRIMEIRO: readonly ItemId[] = [
   "tema",
   "visual",
-  "calculadora",
   "sobre",
+  "calculadora",
   "precario",
   "sorteio",
   "lingua",

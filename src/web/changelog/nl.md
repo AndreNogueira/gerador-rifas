@@ -2,10 +2,15 @@
 
 Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en punten, korter. De volledige tekst is in het Portugees.
 
-## 3.102.0 — 2026-12-03
+## 3.103.0 — 2026-12-03
 
 ### Verbeterd
 - **Meer landen en benoemde bots in de statistieken:** het dagrapport en het beheerpaneel laten nu de naam van elk land zien (voorheen hadden maar zo'n 20 landen een naam) en, bij bot-bezoeken, de naam van bekende bots (Googlebot, Bingbot, Facebook, AhrefsBot, SemrushBot, PetalBot, Applebot, DuckDuckBot of "Andere bot"). De ruwe user-agent wordt nooit opgeslagen: alleen deze naam uit een gesloten lijst bereikt de statistieken.
+
+## 3.102.0 — 2026-12-03
+
+### Nieuw
+- **Nieuwe pagina «Veelgestelde vragen»** (`/perguntas-frequentes`, in het menu «Help»): 12 echte vragen en antwoorden over de dienst — gratis of niet, accounts, wat er met geüploade bestanden gebeurt, nummer- en bestandsgroottelimieten, wat de QR-code op het lot bewijst, hoe de trekking controleerbaar is, mobiel en installatie als app, talen, de Windows-app en de vergunning voor een loterij. In alle 23 talen, met `FAQPage`-structured data.
 
 ## 3.101.0 — 2026-12-03
 

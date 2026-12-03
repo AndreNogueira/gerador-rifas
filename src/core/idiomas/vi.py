@@ -277,6 +277,7 @@ T = {
     "web_guias_outros": "Hướng dẫn khác",
     "web_guia_todos": "Tất cả hướng dẫn",
     "web_glossario": "Thuật ngữ",
+    "web_faq": "Câu hỏi thường gặp",
     "web_op_enviar": "Gửi bình luận",
     "web_op_obrigado": "Cảm ơn! Bình luận của bạn đã hiện trên trang bình luận.",
     "web_op_curto": "Hãy viết ít nhất 5 chữ cái.",

@@ -4615,6 +4615,14 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "모든 계산은 브라우저에서 이루어집니다: 이 숫자들은 서버로 전송되지 않습니다.",
         "hi": "सब कुछ आपके ब्राउज़र में ही निकाला जाता है: इनमें से कोई भी संख्या सर्वर पर नहीं भेजी जाती।",
     },
+    # o rotulo da pagina «/perguntas-frequentes» no menu «Ajuda» e no <title> («<rotulo> | <app>»): um nome curto, nao a pergunta
+    "web_faq": {
+        "pt": "Perguntas frequentes", "en": "FAQ", "es": "Preguntas frecuentes", "fr": "Questions fréquentes",
+        "de": "Häufige Fragen", "it": "Domande frequenti", "nl": "Veelgestelde vragen", "pl": "Najczęstsze pytania",
+        "sv": "Vanliga frågor", "cs": "Často kladené otázky", "ro": "Întrebări frecvente", "el": "Συχνές ερωτήσεις",
+        "ru": "Частые вопросы", "tr": "Sık sorulan sorular", "zh": "常见问题", "ja": "よくある質問",
+        "ko": "자주 묻는 질문", "hi": "अक्सर पूछे जाने वाले प्रश्न",
+    },
 }
 
 

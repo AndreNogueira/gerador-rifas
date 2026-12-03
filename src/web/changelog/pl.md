@@ -2,10 +2,15 @@
 
 Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty, krótsze. Pełny tekst jest po portugalsku.
 
-## 3.102.0 — 2026-12-03
+## 3.103.0 — 2026-12-03
 
 ### Ulepszono
 - **Więcej krajów i nazwanych botów w statystykach:** dzienny raport i panel administracyjny pokazują teraz nazwę każdego kraju (wcześniej nazwę miało tylko około 20) oraz, przy wizytach botów, nazwę znanych botów (Googlebot, Bingbot, Facebook, AhrefsBot, SemrushBot, PetalBot, Applebot, DuckDuckBot lub „Inny bot"). Surowy nagłówek User-Agent nigdy nie jest zapisywany: do statystyk trafia tylko ta nazwa z zamkniętej listy.
+
+## 3.102.0 — 2026-12-03
+
+### Nowości
+- **Nowa strona «Najczęstsze pytania»** (`/perguntas-frequentes`, w menu «Pomoc»): 12 prawdziwych pytań i odpowiedzi o usłudze — czy jest darmowa, konta, co się dzieje z wgranymi plikami, limity numerów i rozmiaru, co potwierdza kod QR na losie, jak weryfikowalne jest losowanie, telefon i instalacja jako aplikacja, języki, aplikacja na Windows i licencja na loterię. We wszystkich 23 językach, z danymi strukturalnymi `FAQPage`.
 
 ## 3.101.0 — 2026-12-03
 

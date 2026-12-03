@@ -92,7 +92,9 @@ def test_o_dist_real_tem_um_js_principal_um_css_sem_mapas_e_so_as_partes_conheci
     todos = sorted(f.name for f in assets.glob("*.js"))
     principais = [n for n in todos if n.startswith("index-")]
     assert len(principais) == 1 and len(list(assets.glob("*.css"))) == 1
-    assert {n.split("-")[0] for n in todos} == {"index", "Admin", "Editor", "Precario", "Sorteio", "Calculadora", "jsx", "i18n"}           # o principal, as 5 paginas a parte e os pedacos partilhados: mais nada
+    # o principal, as 5 paginas a parte e, so quando o Vite decide separa-los, os pedacos partilhados (jsx-runtime, i18n, rolldown-runtime): nunca outra coisa
+    assert {n.split("-")[0] for n in todos} <= {"index", "Admin", "Editor", "Precario", "Sorteio", "Calculadora", "jsx", "i18n", "rolldown"}
+    assert {"index", "Admin", "Editor", "Precario", "Sorteio", "Calculadora"} <= {n.split("-")[0] for n in todos}
     assert not list(dist_real.rglob("*.map"))
     html = (dist_real / "index.html").read_text(encoding="utf-8")
     assert len(re.findall(r'<script[^>]+src="', html)) == 1 and len(re.findall(r'rel="stylesheet"', html)) == 1 and principais[0] in html

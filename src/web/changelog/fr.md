@@ -2,10 +2,15 @@
 
 Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plus courts. Le texte complet est en portugais.
 
-## 3.102.0 — 2026-12-03
+## 3.103.0 — 2026-12-03
 
 ### Amélioré
 - **Plus de pays et de robots nommés dans les statistiques :** le rapport quotidien et le panneau d'administration affichent désormais le nom de n'importe quel pays (avant, seuls une vingtaine en avaient un) et, pour les visites de robots, le nom des robots connus (Googlebot, Bingbot, Facebook, AhrefsBot, SemrushBot, PetalBot, Applebot, DuckDuckBot ou « Autre robot »). Le User-Agent brut n'est jamais conservé : seul ce nom d'une liste fermée arrive dans les statistiques.
+
+## 3.102.0 — 2026-12-03
+
+### Nouveautés
+- **Nouvelle page « Questions fréquentes »** (`/perguntas-frequentes`, dans le menu « Aide ») : 12 vraies questions-réponses sur le service — gratuit ou pas, comptes, ce qui arrive aux fichiers envoyés, limites de numéros et de taille, ce que prouve le QR code du billet, la vérifiabilité du tirage, le mobile et l'installation en application, les langues, l'application Windows et la licence de la tombola. Dans les 23 langues, avec des données structurées `FAQPage`.
 
 ## 3.101.0 — 2026-12-03
 

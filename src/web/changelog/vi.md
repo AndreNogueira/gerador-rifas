@@ -2,10 +2,15 @@
 
 Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, mục và ý, ngắn hơn. Bản đầy đủ bằng tiếng Bồ Đào Nha.
 
-## 3.102.0 — 2026-12-03
+## 3.103.0 — 2026-12-03
 
 ### Cải thiện
 - **Thêm tên quốc gia và tên bot trong số liệu thống kê:** báo cáo hàng ngày và bảng quản trị giờ hiển thị tên của mọi quốc gia (trước đây chỉ khoảng 20 quốc gia có tên) và, với lượt truy cập của bot, tên của các bot đã biết (Googlebot, Bingbot, Facebook, AhrefsBot, SemrushBot, PetalBot, Applebot, DuckDuckBot hoặc "Bot khác"). User-Agent gốc không bao giờ được lưu: chỉ tên này từ một danh sách đóng mới đến được số liệu thống kê.
+
+## 3.102.0 — 2026-12-03
+
+### Mới
+- **Trang mới “Câu hỏi thường gặp”** (`/perguntas-frequentes`, trong menu “Trợ giúp”): 12 câu hỏi và trả lời thực tế về dịch vụ — có miễn phí không, tài khoản, chuyện gì xảy ra với tệp đã tải lên, giới hạn số và kích thước, mã QR trên vé chứng minh điều gì, việc bốc thăm được kiểm chứng ra sao, di động và cài làm ứng dụng, các ngôn ngữ, ứng dụng Windows và giấy phép bốc thăm. Trong cả 23 ngôn ngữ, với dữ liệu có cấu trúc `FAQPage`.
 
 ## 3.101.0 — 2026-12-03
 

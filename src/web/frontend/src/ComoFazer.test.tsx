@@ -45,6 +45,7 @@ describe("o menu «Ajuda» no cabeçalho (tutorial, vídeo e «como fazer» num 
     expect(ligacoes.map((a) => a.getAttribute("href"))).toEqual([
       "/tutorial",
       "/video",
+      "/perguntas-frequentes",
       "/como-fazer", // o índice de todos os guias, à frente de cada um
       ...MENU_COMO_FAZER.map((g) => g.para),
       "/glossario-de-rifas",
@@ -52,6 +53,7 @@ describe("o menu «Ajuda» no cabeçalho (tutorial, vídeo e «como fazer» num 
     expect(ligacoes.map((a) => a.textContent)).toEqual([
       "Tutorial",
       "Vídeo tutorial",
+      "Perguntas frequentes",
       "Todos os guias",
       "Para escolas",
       "Para associações",
