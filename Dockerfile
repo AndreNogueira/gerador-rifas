@@ -42,6 +42,9 @@ RUN uv run --no-sync python -m pytest -q -n auto -p no:cacheprovider \
 # --- a webapp (python -m src.web), sem root. O frontend compilado vem do estagio `frontend` (nao ha Node na imagem final).
 FROM base AS web
 ENV HOST=0.0.0.0 PORT=8080 RIFAS_ARMAZENAMENTO=/data
+# docs/PLANO_MEMORIA.md (opcao 1): o glibc nao devolve ao SO o arena usado por uploads grandes (picos medidos no Render, nunca descem sem reiniciar).
+# Limitar os arenas reduz esse efeito, sem custo de desempenho relevante para um servico de 1 processo.
+ENV MALLOC_ARENA_MAX=2
 RUN uv sync --frozen --no-dev && useradd --create-home rifas && mkdir /data && chown rifas /data
 COPY src ./src
 COPY --from=frontend /frontend/dist ./src/web/frontend/dist
