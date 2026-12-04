@@ -4,6 +4,11 @@ Tudo o que mudou no Gerador de Rifas, da versão mais recente para a mais antiga
 
 Formato (para quem o edita): `## <versão> — <data>`, depois secções `### Novo`, `### Melhorado` ou `### Corrigido` com itens `- texto`. A primeira versão tem de ser igual a `VERSAO` em `src/web/__init__.py` (um teste verifica-o).
 
+## 3.104.0 — 2026-12-04
+
+### Novo
+- **Glossário de erros no painel de administração** (separador «Erros»): cada assinatura do livro de erros passa a ter uma explicação em português simples do que costuma ser e se o dono pode ignorá-la ou precisa de olhar para o código, ao lado do tipo, da rota, da classe e do sítio que já apareciam. Sem dados novos: só interpreta o que o painel já tinha.
+
 ## 3.103.0 — 2026-12-03
 
 ### Melhorado

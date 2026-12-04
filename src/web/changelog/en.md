@@ -2,6 +2,11 @@
 
 Translated summary of `../CHANGELOG.md`: same versions, sections and items, shorter. The full text is in Portuguese.
 
+## 3.104.0 — 2026-12-04
+
+### New
+- **Error glossary in the admin panel** ("Errors" tab): each error-book signature now gets a plain-language explanation of what it usually means and whether the owner can ignore it or needs to check the code, next to the type, route, class and site already shown. No new data: it only interprets what the panel already had.
+
 ## 3.103.0 — 2026-12-03
 
 ### Improved

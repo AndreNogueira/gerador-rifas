@@ -2,6 +2,11 @@
 
 Übersetzte Zusammenfassung von `../CHANGELOG.md`: gleiche Versionen, Abschnitte und Punkte, kürzer. Der vollständige Text ist auf Portugiesisch.
 
+## 3.104.0 — 2026-12-04
+
+### Neu
+- **Fehler-Glossar im Admin-Panel** (Reiter „Erros“): Jede Signatur im Fehlerbuch erhält nun eine Erklärung in einfacher Sprache, was sie normalerweise bedeutet und ob der Betreiber sie ignorieren kann oder den Code prüfen muss, neben Typ, Route, Klasse und Stelle, die schon angezeigt wurden. Keine neuen Daten: es wird nur interpretiert, was das Panel schon hatte.
+
 ## 3.103.0 — 2026-12-03
 
 ### Verbessert

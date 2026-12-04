@@ -2,6 +2,11 @@
 
 Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, més curts. El text complet és en portuguès.
 
+## 3.104.0 — 2026-12-04
+
+### Novetats
+- **Glossari d’errors al tauler d’administració** (pestanya «Erros»): cada signatura del llibre d’errors té ara una explicació en llenguatge senzill del que sol significar i si el responsable la pot ignorar o ha de revisar el codi, al costat del tipus, la ruta, la classe i el lloc ja mostrats. Sense dades noves: només interpreta el que el tauler ja tenia.
+
 ## 3.103.0 — 2026-12-03
 
 ### Millorat

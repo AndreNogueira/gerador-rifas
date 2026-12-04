@@ -24,7 +24,7 @@ from zoneinfo import ZoneInfo
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from pydantic import BaseModel, Field
 
-from . import VERSAO, alertas, auditoria, config, copia, email_envio, historico, objetivos, opiniao, quotas, relatorio, relatorio_periodo
+from . import VERSAO, alertas, auditoria, config, copia, email_envio, erros_glossario, historico, objetivos, opiniao, quotas, relatorio, relatorio_periodo
 from . import seo_bd
 from .chaves_api import QUOTA_PADRAO
 from .metricas import DIAS_MAXIMOS, INTERVALOS, novo_painel
@@ -493,7 +493,9 @@ def erros(intervalo: str = "24h", serv: Servico = Depends(servico)) -> dict:
     """O livro de erros (observabilidade.py): o que falhou desde o ultimo arranque, agrupado por assinatura (tipo, rota, estado, classe da excecao, sitio)."""
     if intervalo not in INTERVALOS:
         raise HTTPException(422, f"intervalo deve ser um de {', '.join(INTERVALOS)}", headers=_SEM_CACHE)
-    return {"intervalo": intervalo, **serv.obs.livro(int(time.time()) - INTERVALOS[intervalo][0])}
+    livro = serv.obs.livro(int(time.time()) - INTERVALOS[intervalo][0])
+    livro["erros"] = [{**e, **erros_glossario.explicar(e["tipo"], e["estado"], e["excecao"], e["onde"])} for e in livro["erros"]]
+    return {"intervalo": intervalo, **livro}
 
 
 # ------------------------------------------------------------------ chaves da API publica v1 (/api/v1): criam-se e revogam-se aqui, nunca no repositorio

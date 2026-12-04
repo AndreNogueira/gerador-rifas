@@ -2,6 +2,11 @@
 
 Översatt sammanfattning av `../CHANGELOG.md`: samma versioner, avsnitt och punkter, kortare. Hela texten finns på portugisiska.
 
+## 3.104.0 — 2026-12-04
+
+### Nytt
+- **Felordlista i administrationspanelen** (fliken "Erros"): varje signatur i felboken får nu en förklaring på enkelt språk om vad den vanligtvis betyder och om ägaren kan ignorera den eller måste kontrollera koden, bredvid typ, rutt, klass och plats som redan visades. Inga nya data: det tolkar bara det panelen redan hade.
+
 ## 3.103.0 — 2026-12-03
 
 ### Förbättrat

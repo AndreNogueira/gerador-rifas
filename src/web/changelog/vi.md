@@ -2,6 +2,11 @@
 
 Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, mục và ý, ngắn hơn. Bản đầy đủ bằng tiếng Bồ Đào Nha.
 
+## 3.104.0 — 2026-12-04
+
+### Mới
+- **Từ điển lỗi trong bảng quản trị** (tab "Erros"): mỗi dấu hiệu trong sổ lỗi giờ đây có một giải thích bằng ngôn ngữ đơn giản về ý nghĩa thường gặp của nó và liệu chủ sở hữu có thể bỏ qua hay cần kiểm tra mã nguồn, bên cạnh loại, tuyến, lớp và vị trí đã hiển thị. Không có dữ liệu mới: nó chỉ diễn giải những gì bảng đã có.
+
 ## 3.103.0 — 2026-12-03
 
 ### Cải thiện

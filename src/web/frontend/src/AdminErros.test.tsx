@@ -13,6 +13,8 @@ const LIVRO = {
       estado: 500,
       excecao: "ValueError",
       onde: "motor.py:10:gerar",
+      explicacao: "Erro não catalogado — ver o sítio no código.",
+      ignoravel: "depende",
       n: 3,
       primeira: 1_800_000_100,
       ultima: 1_800_000_900,
@@ -23,6 +25,9 @@ const LIVRO = {
       estado: 0,
       excecao: "falhou",
       onde: "tempo",
+      explicacao:
+        "A geração excedeu o tempo limite (pedido grande ou servidor sob carga). Pontual: ignorar; frequente: rever MAX_NUMEROS ou JOB_MAX_MIN.",
+      ignoravel: "depende",
       n: 2,
       primeira: 1_800_000_200,
       ultima: 1_800_000_800,
@@ -49,6 +54,8 @@ describe("livro de erros do painel", () => {
     expect(tabela).toHaveTextContent("ValueError");
     expect(tabela).toHaveTextContent("motor.py:10:gerar");
     expect(tabela).toHaveTextContent("Geração que falhou");
+    expect(tabela).toHaveTextContent("excedeu o tempo limite");
+    expect(tabela).toHaveTextContent("Depende");
     expect(tabela.querySelectorAll("tbody tr")).toHaveLength(2);
     expect(String(vi.mocked(fetch).mock.calls[0]?.[0])).toContain("/api/admin/erros?intervalo=24h");
   });

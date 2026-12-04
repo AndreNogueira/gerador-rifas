@@ -2,6 +2,11 @@
 
 Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plus courts. Le texte complet est en portugais.
 
+## 3.104.0 — 2026-12-04
+
+### Nouveautés
+- **Glossaire des erreurs dans le panneau d’administration** (onglet « Erros ») : chaque signature du journal des erreurs reçoit désormais une explication en langage simple de ce qu’elle signifie généralement et si le responsable peut l’ignorer ou doit vérifier le code, à côté du type, de la route, de la classe et de l’endroit déjà affichés. Aucune donnée nouvelle : cela interprète seulement ce que le panneau avait déjà.
+
 ## 3.103.0 — 2026-12-03
 
 ### Amélioré

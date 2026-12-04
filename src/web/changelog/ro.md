@@ -2,6 +2,11 @@
 
 Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, mai scurte. Textul complet este în portugheză.
 
+## 3.104.0 — 2026-12-04
+
+### Noutăți
+- **Glosar de erori în panoul de administrare** (fila „Erros”): fiecare semnătură din registrul de erori are acum o explicație în limbaj simplu despre ce înseamnă de obicei și dacă proprietarul o poate ignora sau trebuie să verifice codul, alături de tip, rută, clasă și loc, deja afișate. Fără date noi: interpretează doar ce avea deja panoul.
+
 ## 3.103.0 — 2026-12-03
 
 ### Îmbunătățit

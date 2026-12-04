@@ -148,6 +148,7 @@ def test_um_erro_nao_tratado_da_500_com_o_id_e_fica_no_livro(tmp_path, registo):
     assert c.post("/api/admin/entrar", json={"token": TOKEN}).status_code == 200
     livro = c.get("/api/admin/erros").json()
     assert livro["total"] == 1 and livro["erros"][0]["excecao"] == "RuntimeError" and livro["erros"][0]["rota"] == "GET /api/explode"
+    assert livro["erros"][0]["explicacao"] and livro["erros"][0]["ignoravel"] == "depende"       # RuntimeError não está catalogado: a entrada por omissão
     assert "Joana" not in json.dumps(livro) and "Joana" not in json.dumps(registo())
     linha = next(x for x in registo() if x["ev"] == "excecao")
     assert linha["id"] == corpo["id"] and linha["n"] == "error"

@@ -2,6 +2,11 @@
 
 Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší. Úplný text je v portugalštině.
 
+## 3.104.0 — 2026-12-04
+
+### Novinky
+- **Slovník chyb v administračním panelu** (karta „Erros“): každá signatura v knize chyb nyní má vysvětlení v jednoduchém jazyce, co obvykle znamená a zda ji majitel může ignorovat nebo musí zkontrolovat kód, vedle typu, trasy, třídy a místa, které se již zobrazovaly. Žádná nová data: jen interpretuje to, co panel už měl.
+
 ## 3.103.0 — 2026-12-03
 
 ### Vylepšeno
