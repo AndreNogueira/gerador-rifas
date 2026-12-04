@@ -55,6 +55,8 @@ export interface ErroAssinatura {
   estado: number;
   excecao: string;
   onde: string;
+  explicacao: string;
+  ignoravel: boolean | "depende";
   n: number;
   primeira: number;
   ultima: number;

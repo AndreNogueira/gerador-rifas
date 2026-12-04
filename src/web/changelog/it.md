@@ -2,6 +2,11 @@
 
 Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più brevi. Il testo completo è in portoghese.
 
+## 3.104.0 — 2026-12-04
+
+### Novità
+- **Glossario degli errori nel pannello di amministrazione** (scheda «Erros»): ogni firma del registro degli errori ha ora una spiegazione in linguaggio semplice di cosa significa di solito e se il proprietario può ignorarla o deve controllare il codice, accanto al tipo, alla rotta, alla classe e al punto già mostrati. Nessun dato nuovo: interpreta solo ciò che il pannello già aveva.
+
 ## 3.103.0 — 2026-12-03
 
 ### Migliorato

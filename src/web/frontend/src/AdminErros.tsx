@@ -12,6 +12,14 @@ function hora(t: number): string {
   return new Date(t * 1000).toLocaleString("pt-PT", { dateStyle: "short", timeStyle: "short" });
 }
 
+function corIgnoravel(ignoravel: boolean | "depende"): string {
+  return ignoravel === true ? "cor-ok" : ignoravel === false ? "cor-erro" : "cor-aviso";
+}
+
+function textoIgnoravel(ignoravel: boolean | "depende"): string {
+  return ignoravel === true ? "Pode ignorar" : ignoravel === false ? "Requer atenção" : "Depende";
+}
+
 /**
  * O livro de erros do servidor (`observabilidade.py`): o que falhou desde o último arranque, agrupado por «assinatura» (tipo, rota, estado,
  * classe da exceção e sítio no código), com contagem e primeira/última vez. Nunca mostra mensagens de erro nem dados de utilizadores.
@@ -61,6 +69,7 @@ export function AdminErros({ intervalo }: { intervalo: string }) {
                 <th scope="col">Estado</th>
                 <th scope="col">Classe</th>
                 <th scope="col">Sítio</th>
+                <th scope="col">O que é</th>
                 <th scope="col">Vezes</th>
                 <th scope="col">Última</th>
               </tr>
@@ -73,13 +82,17 @@ export function AdminErros({ intervalo }: { intervalo: string }) {
                   <td>{e.estado || "—"}</td>
                   <td>{e.excecao || "—"}</td>
                   <td>{e.onde ? <code>{e.onde}</code> : "—"}</td>
+                  <td>
+                    <span className={corIgnoravel(e.ignoravel)}>{textoIgnoravel(e.ignoravel)}</span> —{" "}
+                    {e.explicacao}
+                  </td>
                   <td className="cor-erro">{e.n}</td>
                   <td>{hora(e.ultima)}</td>
                 </tr>
               ))}
               {livro.erros.length === 0 && (
                 <tr>
-                  <td colSpan={7} className="suave">
+                  <td colSpan={8} className="suave">
                     Sem erros neste intervalo. 🎉
                   </td>
                 </tr>

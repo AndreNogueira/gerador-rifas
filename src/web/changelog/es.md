@@ -2,6 +2,11 @@
 
 Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, más breves. El texto completo está en portugués.
 
+## 3.104.0 — 2026-12-04
+
+### Novedades
+- **Glosario de errores en el panel de administración** (pestaña «Erros»): cada firma del libro de errores tiene ahora una explicación en lenguaje sencillo de lo que suele significar y si el responsable puede ignorarla o debe revisar el código, junto al tipo, la ruta, la clase y el sitio que ya aparecían. Sin datos nuevos: solo interpreta lo que el panel ya tenía.
+
 ## 3.103.0 — 2026-12-03
 
 ### Mejorado

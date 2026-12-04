@@ -2,6 +2,11 @@
 
 Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en punten, korter. De volledige tekst is in het Portugees.
 
+## 3.104.0 — 2026-12-04
+
+### Nieuw
+- **Foutenwoordenlijst in het beheerpaneel** (tabblad "Erros"): elke handtekening in het foutenboek krijgt nu een uitleg in eenvoudige taal van wat het meestal betekent en of de eigenaar het kan negeren of de code moet controleren, naast het type, de route, de klasse en de plaats die al werden getoond. Geen nieuwe gegevens: het interpreteert alleen wat het paneel al had.
+
 ## 3.103.0 — 2026-12-03
 
 ### Verbeterd

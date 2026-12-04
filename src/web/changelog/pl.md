@@ -2,6 +2,11 @@
 
 Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty, krótsze. Pełny tekst jest po portugalsku.
 
+## 3.104.0 — 2026-12-04
+
+### Nowości
+- **Słownik błędów w panelu administracyjnym** (zakładka „Erros”): każda sygnatura w rejestrze błędów ma teraz wyjaśnienie prostym językiem, co zwykle oznacza i czy właściciel może ją zignorować, czy musi sprawdzić kod, obok typu, trasy, klasy i miejsca, które już były pokazywane. Brak nowych danych: to tylko interpretacja tego, co panel już miał.
+
 ## 3.103.0 — 2026-12-03
 
 ### Ulepszono

@@ -2,6 +2,11 @@
 
 `../CHANGELOG.md` dosyasının çevrilmiş özeti: aynı sürümler, bölümler ve maddeler, daha kısa. Tam metin Portekizcedir.
 
+## 3.104.0 — 2026-12-04
+
+### Yeni
+- **Yönetim panelinde hata sözlüğü** ("Erros" sekmesi): hata defterindeki her imza artık genellikle ne anlama geldiğine ve sahibin bunu görmezden gelebileceğine ya da kodu kontrol etmesi gerektiğine dair sade bir açıklama içeriyor, zaten gösterilen tür, rota, sınıf ve yerin yanında. Yeni veri yok: sadece panelin zaten sahip olduğunu yorumluyor.
+
 ## 3.103.0 — 2026-12-03
 
 ### İyileştirildi

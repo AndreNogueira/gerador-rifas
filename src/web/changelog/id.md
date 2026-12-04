@@ -2,6 +2,11 @@
 
 Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, lebih singkat. Teks lengkapnya dalam bahasa Portugis.
 
+## 3.104.0 — 2026-12-04
+
+### Baru
+- **Glosarium kesalahan di panel admin** (tab "Erros"): setiap tanda tangan di buku kesalahan sekarang memiliki penjelasan dalam bahasa sederhana tentang apa artinya biasanya dan apakah pemilik bisa mengabaikannya atau harus memeriksa kode, di samping jenis, rute, kelas, dan lokasi yang sudah ditampilkan. Tidak ada data baru: ini hanya menafsirkan apa yang panel sudah miliki.
+
 ## 3.103.0 — 2026-12-03
 
 ### Ditingkatkan
