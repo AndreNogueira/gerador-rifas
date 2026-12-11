@@ -153,7 +153,14 @@ export function Galeria({ desativado }: { desativado: boolean }) {
         </p>
       ) : (
         imagem && (
-          <img className="galeria-previa" src={imagem} alt={nomeDoDesenho} data-testid="galeria-previa" />
+          <img
+            className="galeria-previa"
+            src={imagem}
+            alt={nomeDoDesenho}
+            data-testid="galeria-previa"
+            width={535}
+            height={152}
+          />
         )
       )}
       <div className="linha">
@@ -176,6 +183,7 @@ export function Galeria({ desativado }: { desativado: boolean }) {
               value={f.organizacao}
               maxLength={60}
               onChange={(e) => mudar("organizacao", e.target.value)}
+              autoComplete="organization"
             />
             <Contagem valor={f.organizacao} max={60} />
           </span>

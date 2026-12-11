@@ -72,7 +72,14 @@ export function CoresELogo({
       <div className="precario-logo">
         {logo ? (
           <>
-            <img src={logo} alt="" className="precario-logo-mini" data-testid="precario-logo-mini" />
+            <img
+              src={logo}
+              alt=""
+              className="precario-logo-mini"
+              data-testid="precario-logo-mini"
+              width={96}
+              height={56}
+            />
             <button
               type="button"
               className="botao secundario"

@@ -718,7 +718,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
                               aria-label={`${t("web_precario_foto_tirar")}: ${nomeDe(l)}`}
                               onClick={() => mudarFoto(l.chave, "")}
                             >
-                              <img src={l.foto} alt="" />
+                              <img src={l.foto} alt="" width={32} height={32} />
                             </button>
                           ) : (
                             <label className="precario-foto botao secundario" title={t("web_precario_foto")}>
@@ -1008,6 +1008,8 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
               src={previa}
               alt={t("web_precario_previa")}
               data-testid="precario-previa-img"
+              width={595}
+              height={842}
             />
           ) : (
             <p aria-busy="true">{t("web_precario_a_desenhar")}</p>

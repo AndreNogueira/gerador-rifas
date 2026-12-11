@@ -362,6 +362,8 @@ function Visor({
             src={url.replace(".pdf", ".png")}
             alt={titulo}
             data-testid="visor"
+            width={595}
+            height={842}
           />
         ) : (
           <iframe key={url} className="pdf" src={`${url}#view=FitH`} title={titulo} data-testid="visor" />

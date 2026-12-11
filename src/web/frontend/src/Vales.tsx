@@ -116,6 +116,7 @@ export function Vales({ desenho, moeda, organizacao }: Props) {
             placeholder={organizacao}
             value={org}
             onChange={(ev) => setOrg(ev.target.value)}
+            autoComplete="organization"
           />
         </label>
         <label>
@@ -129,7 +130,14 @@ export function Vales({ desenho, moeda, organizacao }: Props) {
         </label>
       </div>
       {previa && (
-        <img className="vales-previa" src={previa} alt={t("web_vales_previa")} data-testid="vales-previa" />
+        <img
+          className="vales-previa"
+          src={previa}
+          alt={t("web_vales_previa")}
+          data-testid="vales-previa"
+          width={595}
+          height={842}
+        />
       )}
       {erro && (
         <p role="alert" data-testid="vales-erro">
