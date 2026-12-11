@@ -2,7 +2,9 @@
 /*
 !/.gitignore
 !/.gitattributes
+!/AGENTS.md
 !/CLAUDE.md
+!/.agent/
 !/CONTRIBUTING.md
 !/README.md
 !/render.yaml
@@ -41,3 +43,7 @@ playwright-report/
 
 # gerado só pelo deploy.yml (git log de cada guia, para o <lastmod> do sitemap): nunca se comita, ver seo.py/_datas_guias
 /src/web/guia_datas.json
+
+# coordenação local entre agentes e definições locais do Claude Code
+/HANDOFF.md
+/.claude/settings.local.json
