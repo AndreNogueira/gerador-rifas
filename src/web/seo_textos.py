@@ -8,10 +8,10 @@ from __future__ import annotations
 
 CHAVES: dict[str, dict[str, str]] = {
     "t_inicio": {
-        "pt": "{app}: rifas numeradas em PDF a partir do Canva",
+        "pt": "{app}: bilhetes numerados em PDF do seu Canva",
         "en": "{app}: numbered raffle tickets as PDF from Canva",
         "es": "{app}: rifas numeradas en PDF desde Canva",
-        "fr": "{app} : tickets numérotés en PDF depuis Canva",
+        "fr": "{app} : tickets numérotés en PDF via Canva",
         "de": "{app}: nummerierte Lose als PDF aus Canva",
         "it": "{app}: biglietti numerati in PDF da Canva",
         "nl": "{app}: genummerde loten als pdf vanuit Canva",
@@ -28,7 +28,7 @@ CHAVES: dict[str, dict[str, str]] = {
         "hi": "{app}: Canva से क्रमांकित रैफ़ल टिकट PDF में",
     },
     "d_inicio": {
-        "pt": "Rifas numeradas em PDF: use um template do Canva ou escolha um da galeria, veja a pré-visualização e descarregue. Grátis e sem registo.",
+        "pt": "Crie bilhetes de rifa numerados a partir do seu modelo do Canva ou da galeria. Grátis, sem conta, sem limite de modelo. Pré-visualize e descarregue.",
         "en": "Numbered raffle tickets as PDF from a Canva template: pick the numbers, preview them and download. Free, no sign-up.",
         "es": "Rifas numeradas en PDF a partir de una plantilla de Canva: elija los números, vea la vista previa y descargue. Gratis y sin registro.",
         "fr": "Tickets de tombola numérotés en PDF à partir d'un modèle Canva : choisissez les numéros, prévisualisez et téléchargez. Gratuit, sans inscription.",
@@ -640,6 +640,10 @@ from core import ptbr as _ptbr  # noqa: E402
 for _valores in CHAVES.values():
     _valores["pt-br"] = _ptbr.derivar(_valores["pt"])
 LOCALE_OG["pt-br"] = "pt_BR"
+
+# o titulo da home sai igual ao de Portugal (sem vocabulario que o glossario mude): fica um titulo proprio para o pt-br
+# nao duplicar com `/` nos motores de busca (M7.title.duplicate_across_urls)
+CHAVES["t_inicio"]["pt-br"] = "{app}: bilhetes numerados em PDF feitos no Canva"
 
 # Os textos editados no painel (guardados na base de dados, `seo_bd.py`): (chave, lingua) -> texto. Mandam sobre os de cima, que continuam a ser o
 # valor por omissao e o recurso se a base estiver em baixo ou o texto editado nao servir. Substitui-se o dicionario inteiro (nunca se muda no sitio).
