@@ -67,18 +67,19 @@ for _tipo, _extensao in (("text/javascript", ".js"), ("text/javascript", ".mjs")
 # verifica o de cada ficheiro do `dist`); `SAMEORIGIN`: so este site se desenha dentro de uma `<iframe>` (a pre-visualizacao do PDF); a `Permissions-Policy` fecha o que o site
 # nunca usa (nao lista o que os anuncios precisam); o HSTS so com HTTPS e sem `includeSubDomains`/`preload` (o dominio `onrender.com` nao e nosso).
 # `Content-Security-Policy-Report-Only` (NUNCA a versao que bloqueia: so relata, nao impede nada) descreve o que o site carrega hoje — scripts/estilos
-# proprios, estilos «inline» (o tema aplica-se com `style=`), o AdSense/FundingChoices da Google (anuncios e o aviso de consentimento do EEE) e o
-# PDF.js self-hosted; serve para medir, antes de alguma vez se pensar numa politica a serio. `report-uri` manda os relatorios para
+# proprios, estilos «inline» (o tema aplica-se com `style=`), o AdSense/FundingChoices da Google (anuncios e o aviso de consentimento do EEE), o
+# Microsoft Clarity (so no Render, `config.clarity_ativo`) e o PDF.js self-hosted; serve para medir, antes de alguma vez se pensar numa politica a
+# serio. `report-uri` manda os relatorios para
 # `POST /api/csp-relatorio` (`rotas.registar_violacao_csp`): so se conta o evento, nunca se guarda o relatorio (tem o URI bloqueado e outros
 # dados da pagina). URI relativo (resolve-se contra o proprio site): sem precisar do URL publico aqui.
 CSP_RELATORIO = (
     "default-src 'self'; "
     "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com "
-    "https://*.doubleclick.net https://fundingchoicesmessages.google.com; "
+    "https://*.doubleclick.net https://fundingchoicesmessages.google.com https://www.clarity.ms https://*.clarity.ms; "
     "style-src 'self' 'unsafe-inline'; "
-    "img-src 'self' data: https://*.googlesyndication.com https://*.google.com https://*.gstatic.com https://*.doubleclick.net; "
+    "img-src 'self' data: https://*.googlesyndication.com https://*.google.com https://*.gstatic.com https://*.doubleclick.net https://*.clarity.ms; "
     "font-src 'self'; "
-    "connect-src 'self' https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net; "
+    "connect-src 'self' https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://www.clarity.ms https://*.clarity.ms; "
     "frame-src 'self' https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net; "
     "object-src 'none'; base-uri 'self'; form-action 'self'; report-uri /api/csp-relatorio"
 )
