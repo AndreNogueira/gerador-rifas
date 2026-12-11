@@ -173,6 +173,8 @@ export function Etiquetas({
           src={previa}
           alt={t("web_etiquetas_titulo")}
           data-testid="etiquetas-previa"
+          width={595}
+          height={842}
         />
       )}
     </section>

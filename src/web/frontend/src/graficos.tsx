@@ -551,7 +551,14 @@ export function corDaSerie(nome: string, i: number): string {
   return CORES_SERIES[i % CORES_SERIES.length] as string;
 }
 
-export const rotuloDia = (iso: string) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+const FORMATO_DIA = new Intl.DateTimeFormat("pt-PT", { day: "2-digit", month: "2-digit", timeZone: "UTC" });
+
+export const rotuloDia = (iso: string) => {
+  const ano = Number(iso.slice(0, 4));
+  const mes = Number(iso.slice(5, 7));
+  const dia = Number(iso.slice(8, 10));
+  return FORMATO_DIA.format(new Date(Date.UTC(ano, mes - 1, dia)));
+};
 
 export interface SerieDia {
   nome: string;
