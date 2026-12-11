@@ -40,13 +40,14 @@
   --nav-ativo: #ffd23f;
   --nav-ativo-texto: #3d0a14;
 
-  --botao-1: #b50f2a;
-  --botao-2: #d6282f;
+  // azul-marinho da lona: o vermelho fica para o que apaga
+  --botao-1: #1f3f8f;
+  --botao-2: #2a4fae;
   --botao-texto: #ffffff;
   --botao-borda-cor: #ffd23f;
   --botao-anel: 0 0 0 2px #ffd23f;
-  --botao-sombra: 0 4px 0 #6e0a19;
-  --botao-sombra-hover: 0 6px 0 #6e0a19;
+  --botao-sombra: 0 4px 0 #13285c;
+  --botao-sombra-hover: 0 6px 0 #13285c;
   --botao-hover: translateY(-2px);
   --botao-ativo: translateY(3px);
   --entrega-1: #1f3f8f;

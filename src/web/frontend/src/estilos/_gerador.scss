@@ -472,9 +472,27 @@
     flex: 1 1 10rem;
     padding-block: 12px;
     font-size: 1.1rem;
+
+    // sem modelo e algarismos prontos: cinzento de campo, não o gradiente apagado (que ainda parecia um botão ativo)
+    &:disabled {
+      background: var(--campo);
+      color: var(--suave);
+      border-color: var(--linha);
+      text-shadow: none;
+      filter: none;
+    }
   }
   &[data-testid="previa"] {
     padding-block: 12px;
+  }
+  // a única ação destrutiva do fluxo: cor de erro (misturada com o texto para garantir contraste AA em todos os temas)
+  &[data-testid="limpar"] {
+    color: color-mix(in srgb, var(--erro) 75%, var(--texto));
+    border-color: color-mix(in srgb, var(--erro) 45%, transparent);
+
+    &:hover:not(:disabled) {
+      background: color-mix(in srgb, var(--erro) 10%, transparent);
+    }
   }
 }
 .registo {
