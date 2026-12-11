@@ -518,6 +518,11 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
         """Descoberta por agentes de IA (convencao nao oficial; o Google nao a le): resumo curto em ingles, sem localizar (ver docs/SEO.md)."""
         return PlainTextResponse(seo.llms(seo.url_publica(request)), headers={"Cache-Control": "public, max-age=3600"})
 
+    @app.get("/agents.md", include_in_schema=False)
+    def agents_md(request: Request) -> PlainTextResponse:
+        """Instrucoes accionaveis para agentes autonomos usarem a API publica v1 (convencao nao oficial; ver docs/API.md)."""
+        return PlainTextResponse(seo.agents_md(seo.url_publica(request)), headers={"Cache-Control": "public, max-age=3600"})
+
     @app.get("/{caminho:path}", include_in_schema=False)
     def frontend_estatico(caminho: str, request: Request):
         """Ficheiros do frontend e as paginas da SPA. `/api...` nunca cai aqui.

@@ -247,6 +247,13 @@ def google_verificacao() -> str:
     return v if re.fullmatch(r"[A-Za-z0-9_\-]{20,120}", v) else ""
 
 
+def yandex_verificacao() -> str:
+    """O codigo de verificacao do Yandex Webmaster (so o valor do `content` da etiqueta `yandex-verification`): YANDEX_VERIFICACAO.
+    E publico por natureza (vai no HTML da pagina inicial), mas nao se poe no repositorio. Invalido ou vazio = sem etiqueta."""
+    v = os.environ.get("YANDEX_VERIFICACAO", "").strip()
+    return v if re.fullmatch(r"[A-Za-z0-9_\-]{10,40}", v) else ""
+
+
 def contacto_email() -> str:
     """E-mail publico de contacto: CONTACTO_EMAIL (nada no repositorio). Invalido ou vazio = sem contacto publico."""
     v = os.environ.get("CONTACTO_EMAIL", "").strip()

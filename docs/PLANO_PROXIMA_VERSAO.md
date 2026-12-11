@@ -69,6 +69,25 @@ de concorrentes que vendem números online (Funraise, RallyUp) — este produto 
 **Sugestão de ordem:** 2 e 8 são XS/S e isoladas (fazer já); 4 e 6 ligam funcionalidades existentes com esforço S; 1 e 5 são as de mais
 valor mas tocam no `core` (precisam de testes antes/depois, regra do `CLAUDE.md`); 3 e 7 são quase grátis e reforçam posicionamento.
 
+## 5. API pública v1 — melhorias sugeridas
+
+Geradas ao construir `/agents.md` (instruções acionáveis para agentes autónomos usarem a API — `docs/AUDITORIA_SEO_TECNICA.md`
+`M21.agents_md.missing`) a partir do que `docs/API.md`/`src/web/api_v1.py` já oferecem hoje. A maior fricção real, ao escrever
+as instruções, foi perceber que **não há adesão self-service**: hoje só o dono cria chaves à mão (`POST /api/admin/chaves`).
+
+| # | Ideia | Porquê | Tam. |
+|---|---|---|---|
+| 1 | **Adesão self-service** (pedir chave sem o dono intervir): formulário público → chave com quota pequena por omissão, ou pelo menos um pedido assíncrono que o dono aprova num clique no `/admin`. | É a maior fricção para um agente/integrador descobrir a API e começar a usá-la sozinho; hoje exige contacto humano. | M |
+| 2 | **Endpoint de estado da chave** (`GET /api/v1/me` ou semelhante): quota diária restante, lotes ativos, janela de rate limit — hoje só o `/admin` vê isto, a própria chave não. | Um agente não consegue autorregular-se (parar antes do 429) sem saber o que já gastou. | S |
+| 3 | **Cabeçalhos de limite de taxa** (`X-RateLimit-Remaining`, `X-RateLimit-Reset`) em cada resposta, não só ao bater no 429. | Convenção comum (GitHub/Stripe); deixa um agente recuar antes de falhar, não depois. | XS |
+| 4 | **Callback/webhook no fim do lote** (`callback_url` opcional no `POST /batches`), em vez de só *polling*. | O fluxo de hoje (`GET` até `state=done`) desperdiça pedidos e atrasa integrações orientadas a eventos. | M |
+| 5 | **Chave de idempotência** (`Idempotency-Key` no `POST /batches`): repetir o mesmo pedido após uma falha de rede não cria um lote duplicado. | Agentes retentam automaticamente; sem isto arriscam duplicar a quota gasta. | S |
+| 6 | **Modo de validação sem custo** (`POST /batches?dry_run=1` ou endpoint próprio): valida os itens (datas, intervalos, limites) sem gastar quota nem ocupar uma vaga de lote. | Deixa um agente testar a forma do pedido antes de comprometer quota real — hoje só descobre erros depois de criar o lote. | S |
+| 7 | **Vales e etiquetas pela API** (hoje só rifas numeradas; `core/vales.py`/`core/etiquetas.py` já existem para o site). | Mesma motivação do D3 original (gráficas/associações que automatizam): a API fica incompleta face ao que o site já oferece. | M |
+
+**Sempre**: qualquer destas que avance segue a mesma regra de testes do `core`/`api_v1.py` (CLAUDE.md §4.1) — não precisa das 23
+traduções (API é só em inglês) nem de vídeo/tutorial (não é funcionalidade de interface de utilizador).
+
 ## Sempre / Nunca
 
 - **Sempre**: cada item novo (cartaz, ideias 1–8) segue a regra do `CLAUDE.md` — tutorial + vídeo pt/en + Changelog + 23 traduções antes de

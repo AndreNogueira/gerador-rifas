@@ -89,6 +89,26 @@ def test_verificacao_do_google_invalida_e_ignorada(publico, monkeypatch, valor):
     assert "google-site-verification" not in publico.get("/").text
 
 
+CODIGO_YANDEX = "d3d9014f83f32d2a"
+
+
+def test_verificacao_do_yandex_so_na_pagina_inicial_e_so_se_definida(publico, monkeypatch):
+    monkeypatch.delenv("YANDEX_VERIFICACAO", raising=False)
+    assert "yandex-verification" not in publico.get("/").text
+    monkeypatch.setenv("YANDEX_VERIFICACAO", CODIGO_YANDEX)
+    for caminho in ("/", "/en"):
+        h = publico.get(caminho).text
+        assert _meta(h, "name", "yandex-verification") == CODIGO_YANDEX
+        assert h.count("yandex-verification") == 1
+    assert "yandex-verification" not in publico.get("/tutorial").text
+
+
+@pytest.mark.parametrize("valor", ['curto', 'x" /><script>alert(1)</script>' + "a" * 30, "tem espacos " * 4, "a" * 200])
+def test_verificacao_do_yandex_invalida_e_ignorada(publico, monkeypatch, valor):
+    monkeypatch.setenv("YANDEX_VERIFICACAO", valor)
+    assert "yandex-verification" not in publico.get("/").text
+
+
 def test_a_pagina_inicial_tem_dados_estruturados_validos(publico):
     h = publico.get("/").text
     blocos = re.findall(r'<script type="application/ld\+json">(.*?)</script>', h)
@@ -183,6 +203,12 @@ def test_llms_txt(publico):
         assert f"{URL}{caminho}" in r.text
     for nome in ("numerar", "sorteio", "quantos", "precario"):
         assert f"{URL}{guias.CAMINHOS[nome]}" in r.text
+
+
+def test_agents_md(publico):
+    r = publico.get("/agents.md")
+    assert r.status_code == 200 and r.headers["content-type"].startswith("text/plain")
+    assert f"{URL}/api/v1/docs" in r.text and "X-API-Key" in r.text and "429" in r.text
 
 
 def test_rotas_desconhecidas_sao_404_a_serio_e_nao_se_indexam(publico):
