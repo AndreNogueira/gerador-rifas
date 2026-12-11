@@ -195,7 +195,7 @@ function Aplicacao() {
           ) : caminho === "/video" ? (
             <Video />
           ) : caminho === "/sobre" ? (
-            <Sobre versao={versao} responsavel={publico.responsavel} />
+            <Sobre versao={versao} responsavel={publico.responsavel} contacto={publico.contacto} />
           ) : caminho === "/sorteio" ? (
             <Sorteio />
           ) : caminho === "/precario" ? (
@@ -211,7 +211,7 @@ function Aplicacao() {
           ) : caminho === "/perguntas-frequentes" ? (
             <Faq />
           ) : GUIAS[caminho] ? (
-            <Guia nome={GUIAS[caminho]} />
+            <Guia nome={GUIAS[caminho]} responsavel={publico.responsavel} />
           ) : caminho === "/comentarios" ? (
             <Comentarios />
           ) : caminho === "/opiniao" ? (

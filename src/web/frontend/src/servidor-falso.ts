@@ -217,6 +217,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     tut_titulo: "Tutorial",
     mi_video: "Vídeo tutorial",
     mi_sobre: "Acerca de…",
+    web_guia_por: "Por {nome}",
+    web_guia_atualizado: "Atualizado em {data}",
     c1_titulo: "Template (PDF)",
     c1_placeholder: "PDF do Canva",
     c1_analisar: "A analisar o template…",
@@ -625,6 +627,7 @@ export class ServidorFalso {
         passos: [1, 2, 3, 4, 5].map((n) => ({ titulo: `Passo ${n}`, texto: `O texto do passo ${n}.` })),
         dicas: ["Dica 1", "Dica 2", "Dica 3"],
         fim: "O serviço é gratuito.",
+        data_modificacao: "2026-11-27",
       });
     }
     if (url === "/api/glossario")

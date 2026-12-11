@@ -179,6 +179,7 @@ class GuiaTexto(BaseModel):
     passos: list[PassoGuia]
     dicas: list[str]
     fim: str
+    data_modificacao: str = ""   # "YYYY-MM-DD" (guias.data_modificacao); vazio = sem data honesta (mostra-se "Atualizado em", M13.dates.no_visible_counterpart)
 
 
 class TermoGlossario(BaseModel):
