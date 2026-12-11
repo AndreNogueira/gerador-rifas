@@ -91,7 +91,7 @@ def _nome_tutorial(lg: str) -> str:
 def _nome_video(lg: str) -> str:
     # mesma razao do pt-br do tutorial: sem isto o <title> de /video saia igual em pt e pt-br (M7.title.duplicate_across_urls).
     base = _nome_pagina("mi_video")(lg)
-    return f"{base} em PDF" if lg == "pt-br" else base
+    return "Tutorial em vídeo" if lg == "pt-br" else base
 
 
 def _nome_comofazer(lg: str) -> str:
@@ -124,7 +124,7 @@ def _corpo_inicio(lg: str) -> str:
         f'<a href="{_l(lg, "/video")}">{html.escape(_nome_pagina("mi_video")(lg))}</a> '
         f'<a href="{_l(lg, "/sobre")}">{html.escape(_nome_pagina("mi_sobre")(lg))}</a></nav>'
         f'<section><h2>{html.escape(_nome_pagina("web_comofazer_titulo")(lg))}</h2><ul>{guias_html}</ul></section>'
-        f'<nav aria-label="idiomas"><ul>{linguas_html}</ul></nav>'
+        f'<nav aria-label="{_e(i18n.traduzir("m_idioma", lg))}"><ul>{linguas_html}</ul></nav>'
     )
 
 

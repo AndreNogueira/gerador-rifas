@@ -137,7 +137,7 @@ function Aplicacao() {
     const nome = t("app_nome");
     const traduzidas: Record<string, string> = {
       "/tutorial": `${t("tut_titulo")} — ${CLAUSULA_TUTORIAL[lingua] ?? CLAUSULA_TUTORIAL.en}`,
-      "/video": lingua === "pt-br" ? `${t("mi_video")} em PDF` : t("mi_video"),
+      "/video": lingua === "pt-br" ? "Tutorial em vídeo" : t("mi_video"),
       "/sobre": t("mi_sobre"),
       "/sorteio": t("web_sorteio"),
       "/editor": t("web_editor"),
