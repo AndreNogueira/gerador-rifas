@@ -235,7 +235,7 @@ def _corpo_texto(nome: str) -> Callable[[str], str]:
     return corpo
 
 
-def _faq_page(lg: str) -> dict:
+def _faq_page(base: str, lg: str) -> dict:
     """`FAQPage` (schema.org) de `/perguntas-frequentes`: um `Question`/`acceptedAnswer` por pergunta, construido a partir do MESMO
     texto formatado que `_corpo_faq` mostra (nunca um resumo à parte, para o marcado nunca dizer coisa diferente da pagina).
 
@@ -246,6 +246,7 @@ def _faq_page(lg: str) -> dict:
     return {
         "@context": "https://schema.org",
         "@type": "FAQPage",
+        "mainEntityOfPage": f"{base}{caminho_na_lingua('/perguntas-frequentes', lg)}",
         "mainEntity": [
             {
                 "@type": "Question",
@@ -329,9 +330,12 @@ def _json_ld(dados: dict) -> str:
 
 
 # o repositorio PUBLICO da app Windows (so o .exe nas releases, sem codigo-fonte: ver CLAUDE.md e Changelog.tsx, que já o liga como
-# descarga); é a unica presenca publica do projeto fora deste site, por isso é o unico candidato honesto a `sameAs` (nunca um perfil
-# pessoal ou de rede social que ninguem pediu para aqui ligar)
-SAME_AS = ("https://github.com/AndreNogueira/gerador-rifas-windows",)
+# descarga) e o canal do YouTube (os videos do tutorial): as unicas presencas publicas do projeto fora deste site, por isso os
+# unicos candidatos honestos a `sameAs` da Organization (nunca um perfil pessoal ou de rede social que ninguem pediu para aqui ligar)
+SAME_AS = ("https://github.com/AndreNogueira/gerador-rifas-windows", "https://www.youtube.com/@RaffleTicketMaker")
+
+# perfis pessoais do fundador (André Nogueira), para o `sameAs` do `Person` em `_organizacao`
+SAME_AS_FUNDADOR = ("https://github.com/AndreNogueira/", "https://www.linkedin.com/in/andr%C3%A9-nogueira-b4b91a9a/")
 
 
 def _organizacao(base: str) -> dict:
@@ -342,7 +346,7 @@ def _organizacao(base: str) -> dict:
                  "sameAs": list(SAME_AS)}
     nome = config.responsavel()
     if nome:
-        org["founder"] = {"@type": "Person", "name": nome}
+        org["founder"] = {"@type": "Person", "name": nome, "sameAs": list(SAME_AS_FUNDADOR)}
     email = config.contacto_email()
     if email:
         org["contactPoint"] = {"@type": "ContactPoint", "email": email, "contactType": "customer support"}
@@ -350,28 +354,35 @@ def _organizacao(base: str) -> dict:
 
 
 def _website(base: str, lg: str) -> dict:
-    """`WebSite` minimo (nome + url). Sem `potentialAction`/`SearchAction`: o site nao tem pesquisa interna e a Google retirou
-    a caixa de pesquisa dos resultados em novembro de 2024."""
-    return {"@type": "WebSite", "name": _app(lg), "url": f"{base}{caminho_na_lingua('/', lg)}"}
+    """`WebSite` minimo (nome + url), ligado a `Organization` pelo `@id` (`publisher`). Sem `potentialAction`/`SearchAction`:
+    o site nao tem pesquisa interna e a Google retirou a caixa de pesquisa dos resultados em novembro de 2024."""
+    return {"@type": "WebSite", "@id": f"{base}/#website", "name": _app(lg), "url": f"{base}{caminho_na_lingua('/', lg)}",
+            "publisher": {"@id": f"{base}/#organizacao"}}
 
 
 def _dados_estruturados(base: str, lg: str) -> dict:
-    """So na pagina inicial: `WebApplication` (a app), `Organization` (quem a publica) e `WebSite`, num so `@graph`.
-    Sem `aggregateRating`/`review` (nao ha sistema de avaliacoes a serio: inventa-los violaria a politica da Google sobre avaliacoes falsas)."""
+    """So na pagina inicial: `WebApplication` (a app), `Organization` (quem a publica) e `WebSite`, num so `@graph`, ligados entre
+    si pelo `@id` (`publisher`/`isPartOf`) em vez de entidades soltas. Sem `aggregateRating`/`review` (nao ha sistema de
+    avaliacoes a serio: inventa-los violaria a politica da Google sobre avaliacoes falsas)."""
+    url_inicio = f"{base}{caminho_na_lingua('/', lg)}"
     return {
         "@context": "https://schema.org",
         "@graph": [
             {
                 "@type": "WebApplication",
                 "name": _app(lg),
-                "url": f"{base}{caminho_na_lingua('/', lg)}",
+                "url": url_inicio,
+                "mainEntityOfPage": url_inicio,
                 "description": ROTAS["/"].descricao(lg),
                 "applicationCategory": "UtilitiesApplication",
                 "operatingSystem": "Any (browser)",
                 "browserRequirements": "Requires JavaScript",
                 "inLanguage": [i18n.bcp47(x) for x in i18n.LINGUAS],
                 "image": f"{base}{IMAGEM}",
-                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"},
+                "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock",
+                           "url": url_inicio},
+                "publisher": {"@id": f"{base}/#organizacao"},
+                "isPartOf": {"@id": f"{base}/#website"},
             },
             _organizacao(base),
             _website(base, lg),
@@ -469,7 +480,7 @@ def cabecalho(pagina: Pagina, base: str, lg: str = "pt") -> str:
     if artigo:                                                # Article + Organization (pela mesma @graph, @id) só nos guias «como fazer»
         linhas.append(f'<script type="application/ld+json">{_json_ld({"@context": "https://schema.org", "@graph": [artigo, _organizacao(base)]})}</script>')
     if pagina.caminho == "/perguntas-frequentes":             # FAQPage só nesta página (ver _faq_page)
-        linhas.append(f'<script type="application/ld+json">{_json_ld(_faq_page(lg))}</script>')
+        linhas.append(f'<script type="application/ld+json">{_json_ld(_faq_page(base, lg))}</script>')
     cliente = config.adsense_cliente()
     if cliente and pagina.indexavel:                         # AdSense (so com ADSENSE_CLIENTE): o script traz tambem a mensagem de consentimento do EEE
         linhas.append(f'<script async src="{ADSENSE_JS}?client={_e(cliente)}" crossorigin="anonymous"></script>')
@@ -492,7 +503,7 @@ def cabecalho(pagina: Pagina, base: str, lg: str = "pt") -> str:
 def renderizar(html_base: str, pagina: Pagina, base: str, lg: str = "pt") -> str:
     """O `index.html` compilado com o `<head>` e o corpo estatico desta pagina, na lingua `lg` (tambem o `<html lang>`)."""
     cab = cabecalho(pagina, base, lg)
-    corpo = f'<div class="seo-estatico">{pagina.corpo(lg)}</div>'
+    corpo = f'<div class="seo-estatico"><main>{pagina.corpo(lg)}</main></div>'
     html_base = re.sub(r'<html lang="[^"]*"', f'<html lang="{i18n.bcp47(lg)}"', html_base, count=1)
     if MARCADOR_CABECALHO in html_base:
         html_base = html_base.replace(MARCADOR_CABECALHO, cab, 1)
