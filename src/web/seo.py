@@ -17,7 +17,6 @@ import json
 import re
 from collections.abc import Callable
 from dataclasses import dataclass
-from pathlib import Path
 
 from core import i18n, tutorial
 from fastapi import Request
@@ -96,7 +95,24 @@ def _nome_video(lg: str) -> str:
 
 def _nome_comofazer(lg: str) -> str:
     base = _nome_pagina("web_comofazer_titulo")(lg)
-    return f"{base} grátis" if lg == "pt-br" else base
+    # "... grátis" (sufixo) punha o <title> de pt-br fora da banda 30-60 (67 car.: M7.title.length_out_of_band); esta frase, com o
+    # "grátis" a meio em vez de acrescentado no fim, fica mais curta e continua diferente da de pt.
+    return "Como fazer uma rifa: passo a passo grátis" if lg == "pt-br" else base
+
+
+# Só quatro línguas tinham o <title> de "/sobre" curto demais (M7.title.length_out_of_band: pt, pt-br, en, de ficavam abaixo de
+# 30 caracteres com app incluída); as outras já passavam a banda 30-60 (o nome da app nessa língua já chega). A frase aqui é copiada
+# à letra do 4.º parágrafo de `web_sobre_corpo` (o título em negrito "Gratuito e privado"/"Free and private"/...), nunca inventada.
+_CLAUSULA_SOBRE: dict[str, str] = {
+    "pt": "Gratuito e privado", "pt-br": "Gratuito e privado", "en": "Free and private", "de": "Kostenlos und privat",
+    "nl": "Gratis en privé",   # "Info" sozinho era tambem ligacao generica em nl (M10.anchor.generic_text)
+}
+
+
+def _nome_sobre(lg: str) -> str:
+    nome = _nome_pagina("mi_sobre")(lg)
+    clausula = _CLAUSULA_SOBRE.get(lg)
+    return f"{nome} — {clausula}" if clausula else nome
 
 
 def _corpo_inicio(lg: str) -> str:
@@ -122,7 +138,9 @@ def _corpo_inicio(lg: str) -> str:
         f"<p>{html.escape(texto('ficheiros', lg, min=config.validade_min()))}</p>"
         f'<nav><a href="{_l(lg, "/tutorial")}">{html.escape(_nome_pagina("tut_titulo")(lg))}</a> '
         f'<a href="{_l(lg, "/video")}">{html.escape(_nome_pagina("mi_video")(lg))}</a> '
-        f'<a href="{_l(lg, "/sobre")}">{html.escape(_nome_pagina("mi_sobre")(lg))}</a></nav>'
+        # texto da ligação a "/sobre": o nome sozinho ("Info…") era ligação genérica em de/nl (M10.anchor.generic_text); `_nome_sobre`
+        # (o mesmo texto mais longo do <title>) resolve-o sem inventar texto novo.
+        f'<a href="{_l(lg, "/sobre")}">{html.escape(_nome_sobre(lg))}</a></nav>'
         f'<section><h2>{html.escape(_nome_pagina("web_comofazer_titulo")(lg))}</h2><ul>{guias_html}</ul></section>'
         f'<nav aria-label="{_e(i18n.traduzir("m_idioma", lg))}"><ul>{linguas_html}</ul></nav>'
     )
@@ -156,14 +174,37 @@ def _corpo_sobre(lg: str) -> str:
     subtitulo = i18n.traduzir("sobre_texto", lg, app=_app(lg), versao=VERSAO).split("\n\n")[0].replace("\n", " · ")
     paragrafos = i18n.traduzir("web_sobre_corpo", lg, app=_app(lg)).split("\n\n")
     nome = config.responsavel()
-    if nome:                                            # «quem o faz» só aparece com RESPONSAVEL configurado (o mesmo nome dos Termos/Privacidade)
-        paragrafos.append(i18n.traduzir("web_sobre_quem", lg, app=_app(lg), nome=nome))
+    # «quem o faz» logo a seguir ao subtítulo (não ao fundo, onde o resumo de texto de um rastreador o pode nunca alcançar:
+    # M16.transparency.contact_not_visible) e só com RESPONSAVEL configurado (o mesmo nome dos Termos/Privacidade/Contacto)
+    if nome:
+        paragrafos.insert(0, i18n.traduzir("web_sobre_quem", lg, app=_app(lg), nome=nome))
     corpo = "".join(
         "<p>" + re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", html.escape(p, quote=False)) + "</p>"
         for p in paragrafos
         if p.strip()
     )
-    return f"<h1>{html.escape(_nome_pagina('mi_sobre')(lg))}</h1><p>{html.escape(subtitulo)}</p>{corpo}{_voltar(lg)}"
+    # a ligação ao endereço de contacto real fica só na página «/contacto» (nunca aqui: nunca se mostra o e-mail fora dessa página);
+    # com CONTACTO_EMAIL configurado, esta ligação torna o contacto visível ao leitor (não só no JSON-LD do fundador/Organization).
+    contacto_html = f'<p><a href="{_l(lg, "/contacto")}">{html.escape(textos_legais.pagina("contacto", lg)["titulo"])}</a></p>' if config.contacto_email() else ""
+    # 2 ligações de corpo (fora do <nav>): com a de `_voltar` chegam as 3 que o audit exige (M10.contextual.too_few_inbody_links)
+    tutorial_html = f'<p><a href="{_l(lg, "/tutorial")}">{html.escape(_nome_pagina("tut_titulo")(lg))}</a></p>'
+    comofazer_html = f'<p><a href="{_l(lg, guias.INDICE)}">{html.escape(_nome_pagina("web_comofazer_titulo")(lg))}</a></p>'
+    return (f"<h1>{html.escape(_nome_pagina('mi_sobre')(lg))}</h1><p>{html.escape(subtitulo)}</p>{corpo}{contacto_html}"
+            f"{tutorial_html}{comofazer_html}{_voltar(lg)}")
+
+
+_NUM_30000_RE = re.compile(r"30[\s,. ]?000")
+
+
+def _frase_limite(lg: str) -> str:
+    """A frase já existente (nunca inventada) sobre o limite de 30 000 números, extraída de `web_sobre_corpo` (a mesma frase que o
+    utilizador já vê em «/sobre»): reaproveitada nos guias por público mais indicados e no índice «como fazer», para lhes dar uma
+    frase com números reais (M12.density.low_numeric_passages). Sem número nessa frase na língua: devolve "" (nunca se inventa)."""
+    corpo = i18n.traduzir("web_sobre_corpo", lg, app=_app(lg))
+    for frase in re.split(r"(?<=[.!?。])\s+", corpo):
+        if _NUM_30000_RE.search(frase):
+            return frase.strip().strip("*").strip()
+    return ""
 
 
 def _texto_funcionalidade(id_: str, lg: str) -> str:
@@ -227,21 +268,38 @@ def _ligacao_ferramenta(nome: str, lg: str) -> str:
     return f'<p><a href="{_l(lg, caminho)}">{html.escape(i18n.traduzir(chave, lg))}</a></p>'
 
 
+# guias com texto suficiente (M11.summary.missing_tldr) para valer um resumo logo a seguir ao título: derivado dos próprios passos
+# (nunca texto novo) — por agora só "/rifas-para-escolas" (o único flagged pelo audit).
+_COM_RESUMO = ("escolas",)
+# guias por público onde a frase do limite de 30 000 (`_frase_limite`) é genuinamente relevante (M12.density.low_numeric_passages).
+_COM_FRASE_LIMITE = ("escolas", "associacoes")
+
+
 def _corpo_guia(nome: str) -> Callable[[str], str]:
     def corpo(lg: str) -> str:
         g = guias.guia(nome, lg)
+        resumo_html = f"<p>{html.escape(' · '.join(p['titulo'] for p in g['passos']))}</p>" if nome in _COM_RESUMO else ""
+        meta = []
+        responsavel = config.responsavel()
+        if responsavel:                                 # byline visível (M16.author.no_visible_byline), mesmo nome do JSON-LD do Article
+            meta.append(f'<a href="{_l(lg, "/sobre")}">{html.escape(i18n.traduzir("web_guia_por", lg, nome=responsavel))}</a>')
+        if g["data_modificacao"]:                        # data visível (M13.dates.no_visible_counterpart), a mesma do `dateModified`
+            meta.append(f'<time datetime="{g["data_modificacao"]}">{html.escape(i18n.traduzir("web_guia_atualizado", lg, data=g["data_modificacao"]))}</time>')
+        meta_html = f"<p class=\"suave\">{' · '.join(meta)}</p>" if meta else ""
         passos = "".join(f"<li><strong>{html.escape(p['titulo'])}.</strong> {html.escape(p['texto'])}</li>" for p in g["passos"])
         dicas = "".join(f"<li>{html.escape(d)}</li>" for d in g["dicas"])
+        frase_limite = f"<p>{html.escape(_frase_limite(lg))}</p>" if nome in _COM_FRASE_LIMITE and _frase_limite(lg) else ""
         outros = (f'<h2>{html.escape(i18n.traduzir("web_guias_outros", lg))}</h2>{_lista_de_guias(lg, nome)}'
                   f'<p><a href="{_l(lg, guias.INDICE)}">{html.escape(i18n.traduzir("web_guia_todos", lg))}</a></p>')
-        return (f"<h1>{html.escape(g['titulo'])}</h1><p>{html.escape(g['intro'])}</p><ol>{passos}</ol><ul>{dicas}</ul>"
-                f"<p>{html.escape(g['fim'])}</p>{_ligacao_ferramenta(nome, lg)}{outros}{_voltar(lg)}")
+        return (f"<h1>{html.escape(g['titulo'])}</h1>{meta_html}{resumo_html}<p>{html.escape(g['intro'])}</p><ol>{passos}</ol><ul>{dicas}</ul>"
+                f"<p>{html.escape(g['fim'])}</p>{frase_limite}{_ligacao_ferramenta(nome, lg)}{outros}{_voltar(lg)}")
     return corpo
 
 
 def _corpo_comofazer(lg: str) -> str:
+    frase_limite = f"<p>{html.escape(_frase_limite(lg))}</p>" if _frase_limite(lg) else ""
     return (f"<h1>{html.escape(i18n.traduzir('web_comofazer_titulo', lg))}</h1><p>{html.escape(i18n.traduzir('web_comofazer_intro', lg))}</p>"
-            f"{_lista_de_guias(lg)}"
+            f"{_lista_de_guias(lg)}{frase_limite}"
             f'<p><a href="{_l(lg, "/glossario-de-rifas")}">{html.escape(glossario.dados(lg)["titulo"])}</a></p>{_voltar(lg)}')
 
 
@@ -332,7 +390,7 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina("/", "d_inicio", _corpo_inicio),
     Pagina("/tutorial", "d_tutorial", _corpo_tutorial, _nome_tutorial),
     Pagina("/video", "d_video", _corpo_video, _nome_video),
-    Pagina("/sobre", "d_sobre", _corpo_sobre, _nome_pagina("mi_sobre")),
+    Pagina("/sobre", "d_sobre", _corpo_sobre, _nome_sobre),
     Pagina("/sorteio", "d_sorteio", _corpo_sorteio, _nome_pagina("web_sorteio")),
     Pagina("/editor", "d_editor", _corpo_editor, _nome_pagina("web_editor")),
     Pagina("/calculadora-de-rifa", "d_calculadora", _corpo_calculadora, _nome_pagina("web_calculadora")),
@@ -382,15 +440,23 @@ SAME_AS = ("https://github.com/AndreNogueira/gerador-rifas-windows", "https://ww
 SAME_AS_FUNDADOR = ("https://github.com/AndreNogueira/", "https://www.linkedin.com/in/andr%C3%A9-nogueira-b4b91a9a/")
 
 
+def _fundador(base: str) -> dict:
+    """O `Person` do fundador, com `@id` fixo: usado como `founder` da `Organization` e reaproveitado (nunca duplicado) como `author`
+    dos `Article` dos guias, para o Google ligar as duas referências à mesma entidade em vez de duas `Person` soltas sem `sameAs`
+    (M6.person.no_wikidata_link, M16.author.schema_missing_sameas). `jobTitle` fica em inglês (como `applicationCategory` ou
+    `browserRequirements` noutros nós deste ficheiro): vocabulário do schema, não texto visível ao utilizador, por isso não precisa de
+    tradução nas 22 línguas."""
+    return {"@type": "Person", "@id": f"{base}/#fundador", "name": config.responsavel(), "jobTitle": "Founder", "sameAs": list(SAME_AS_FUNDADOR)}
+
+
 def _organizacao(base: str) -> dict:
     """`Organization`: quem publica o site (o Google usa-a para o painel de conhecimento e para ligar o logótipo à marca). `@id` fixo para os
     `Article` dos guias (`_artigo`) a poderem referenciar na mesma `@graph`. `founder`/`contactPoint` só com as variáveis configuradas
     (o mesmo nome e e-mail dos Termos/Privacidade/Contacto: `config.responsavel`/`config.contacto_email`); nunca se inventa nada."""
     org: dict = {"@type": "Organization", "@id": f"{base}/#organizacao", "name": NOME, "url": f"{base}/", "logo": f"{base}/icone-512.png",
                  "sameAs": list(SAME_AS)}
-    nome = config.responsavel()
-    if nome:
-        org["founder"] = {"@type": "Person", "name": nome, "sameAs": list(SAME_AS_FUNDADOR)}
+    if config.responsavel():
+        org["founder"] = _fundador(base)
     email = config.contacto_email()
     if email:
         org["contactPoint"] = {"@type": "ContactPoint", "email": email, "contactType": "customer support"}
@@ -434,8 +500,18 @@ def _dados_estruturados(base: str, lg: str) -> dict:
     }
 
 
+_MIGALHAS_SIMPLES: dict[str, Callable[[str], str]] = {
+    "/sobre": _nome_pagina("mi_sobre"), "/tutorial": _nome_pagina("tut_titulo"), "/video": _nome_pagina("mi_video"),
+}  # paginas de 1 so nivel (Inicio > <pagina>) sem Article/guia proprio: M5.breadcrumblist.missing, M9.video.missing_videoobject
+
+
 def _migalhas(pagina: Pagina, base: str, lg: str) -> dict | None:
-    """Os `BreadcrumbList` das paginas de guias (Inicio > Como fazer > guia) e do indice (Inicio > Como fazer): o Google mostra o caminho nos resultados."""
+    """Os `BreadcrumbList` das paginas de guias (Inicio > Como fazer > guia), do indice (Inicio > Como fazer) e das paginas simples de
+    1 nivel em `_MIGALHAS_SIMPLES` (Inicio > pagina): o Google mostra o caminho nos resultados."""
+    if pagina.caminho in _MIGALHAS_SIMPLES:
+        passos = [(_app(lg), "/"), (_MIGALHAS_SIMPLES[pagina.caminho](lg), pagina.caminho)]
+        return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+                "itemListElement": [{"@type": "ListItem", "position": i, "name": nome, "item": _url(base, c, lg)} for i, (nome, c) in enumerate(passos, 1)]}
     if pagina.caminho != guias.INDICE and pagina.caminho not in guias.CAMINHOS.values():
         return None
     passos = [(_app(lg), "/"), (i18n.traduzir("web_comofazer_titulo", lg), guias.INDICE)]
@@ -477,15 +553,22 @@ def _artigo(pagina: Pagina, base: str, lg: str) -> dict | None:
     data = guias.DATAS_CRIACAO.get(nome)
     if data:
         artigo["datePublished"] = data
-    data_mod = _datas_guias().get(nome, "")
-    if not _DATA_ISO.fullmatch(data_mod):
-        data_mod = guias.DATAS_MODIFICACAO.get(nome, "")
-    if _DATA_ISO.fullmatch(data_mod):
+    data_mod = guias.data_modificacao(nome)
+    if data_mod:
         artigo["dateModified"] = data_mod
-    responsavel = config.responsavel()
-    if responsavel:
-        artigo["author"] = {"@type": "Person", "name": responsavel}
+    if config.responsavel():
+        artigo["author"] = _fundador(base)
     return artigo
+
+
+_COM_WEBPAGE = ("/sobre", "/tutorial")  # paginas sem Article/WebApplication proprio: ficavam orfas no grafo de entidades
+# (M6.page.no_primary_entity, M6.entity.thin_density); um `WebPage` minimo liga-as a `Organization`/`WebSite` em vez de inventar nada.
+
+
+def _pagina_web(pagina: Pagina, base: str, lg: str) -> dict:
+    url = _url(base, pagina.caminho, lg)
+    return {"@context": "https://schema.org", "@type": "WebPage", "@id": url, "url": url, "name": pagina.titulo(lg),
+            "mainEntityOfPage": url, "about": {"@id": f"{base}/#organizacao"}, "isPartOf": {"@id": f"{base}/#website"}}
 
 
 ADSENSE_JS = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
@@ -533,6 +616,8 @@ def cabecalho(pagina: Pagina, base: str, lg: str = "pt") -> str:
         linhas.append(f'<script type="application/ld+json">{_json_ld({"@context": "https://schema.org", "@graph": [artigo, _organizacao(base)]})}</script>')
     if pagina.caminho == "/perguntas-frequentes":             # FAQPage só nesta página (ver _faq_page)
         linhas.append(f'<script type="application/ld+json">{_json_ld(_faq_page(base, lg))}</script>')
+    if pagina.caminho in _COM_WEBPAGE and pagina.indexavel:   # WebPage minimo (ver _pagina_web): liga "/sobre"/"/tutorial" a Organization/WebSite
+        linhas.append(f'<script type="application/ld+json">{_json_ld(_pagina_web(pagina, base, lg))}</script>')
     cliente = config.adsense_cliente()
     if cliente and pagina.indexavel:                         # AdSense (so com ADSENSE_CLIENTE): o script traz tambem a mensagem de consentimento do EEE
         linhas.append(f'<script async src="{ADSENSE_JS}?client={_e(cliente)}" crossorigin="anonymous"></script>')
@@ -605,32 +690,17 @@ def robots(base: str) -> str:
 
 
 _DATA_ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_CAMINHO_PARA_GUIA = {caminho: nome for nome, caminho in guias.CAMINHOS.items()}
 
 
 def _ultima_modificacao() -> str:
     """A data da versao atual («YYYY-MM-DD», a 1.a entrada do CHANGELOG.md, que um teste garante ser a `VERSAO`): serve de `lastmod` as
-    paginas sem ficheiro proprio (inicio, tutorial, textos legais…) e de reserva para os guias (ver `_datas_guias`)."""
+    paginas sem ficheiro proprio (inicio, tutorial, textos legais…) e de reserva para os guias (ver `guias.datas_guias`)."""
     try:
         data = changelog.entradas("pt")[0].data
     except IndexError:
         return ""
     return data if _DATA_ISO.fullmatch(data) else ""
-
-
-CAMINHO_DATAS_GUIAS = Path(__file__).parent / "guia_datas.json"
-_CAMINHO_PARA_GUIA = {caminho: nome for nome, caminho in guias.CAMINHOS.items()}
-
-
-def _datas_guias() -> dict[str, str]:
-    """{nome do guia: lastmod «YYYY-MM-DD»}, gerado no deploy (`deploy.yml`, passo antes do `docker build`) a partir do ultimo commit de
-    cada ficheiro em `web/guias/` (`git log`): corre so no runner do GitHub Actions, que tem o historico completo — a imagem nao leva o
-    `.git` (`.dockerignore`) nem o `python:slim` tem git. Sem o ficheiro (desenvolvimento local, os testes sem o gerar): {}, e cada guia
-    usa a data global (`_ultima_modificacao`), como as outras paginas."""
-    try:
-        dados = json.loads(CAMINHO_DATAS_GUIAS.read_text(encoding="utf-8"))
-    except (OSError, ValueError):
-        return {}
-    return dados if isinstance(dados, dict) else {}
 
 
 def _lastmod(pagina: Pagina, global_: str, datas_guias: dict[str, str]) -> str:
@@ -711,10 +781,10 @@ def agents_md(base: str) -> str:
 
 def sitemap(base: str) -> str:
     """Uma `<url>` por pagina e lingua, cada uma com as alternativas (`xhtml:link`, o formato que o Google pede para varias linguas).
-    `lastmod`: por ficheiro nos guias (`_datas_guias`), a data da versao atual nas outras paginas (`_ultima_modificacao`)."""
+    `lastmod`: por ficheiro nos guias (`guias.datas_guias`), a data da versao atual nas outras paginas (`_ultima_modificacao`)."""
     urls = []
     global_ = _ultima_modificacao()
-    datas_guias = _datas_guias()
+    datas_guias = guias.datas_guias()
     for p in ROTAS.values():
         if not (p.indexavel and p.no_mapa):
             continue
