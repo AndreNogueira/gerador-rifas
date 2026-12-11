@@ -1557,6 +1557,20 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "**누가 만드나요.** {app}은(는) {nome}이(가) 만들고 유지합니다. Windows 앱이 먼저 나왔고, 이 브라우저 버전은 같은 생성 엔진으로 나중에 추가되었습니다.",
         "hi": "**इसे कौन बनाता है।** {app} को {nome} बनाता और बनाए रखता है: Windows ऐप पहले आया, और यह ब्राउज़र संस्करण बाद में उसी जनरेशन इंजन के साथ आया।",
     },
+    # os guias «como fazer» (seo.py, Guia.tsx): autoria e data visiveis (M16.author.no_visible_byline, M13.dates.no_visible_counterpart)
+    "web_guia_por": {
+        "pt": "Por {nome}", "en": "By {nome}", "es": "Por {nome}", "fr": "Par {nome}", "de": "Von {nome}", "it": "Di {nome}",
+        "nl": "Door {nome}", "pl": "Autor: {nome}", "sv": "Av {nome}", "cs": "Autor: {nome}", "ro": "De {nome}",
+        "el": "Από τον/την {nome}", "ru": "Автор: {nome}", "tr": "Yazan: {nome}", "zh": "作者：{nome}", "ja": "作成者：{nome}",
+        "ko": "작성자: {nome}", "hi": "लेखक: {nome}",
+    },
+    "web_guia_atualizado": {
+        "pt": "Atualizado em {data}", "en": "Updated {data}", "es": "Actualizado el {data}", "fr": "Mis à jour le {data}",
+        "de": "Aktualisiert am {data}", "it": "Aggiornato il {data}", "nl": "Bijgewerkt op {data}", "pl": "Zaktualizowano: {data}",
+        "sv": "Uppdaterad {data}", "cs": "Aktualizováno: {data}", "ro": "Actualizat la {data}", "el": "Ενημερώθηκε στις {data}",
+        "ru": "Обновлено: {data}", "tr": "Güncellendi: {data}", "zh": "更新于 {data}", "ja": "更新日：{data}", "ko": "업데이트: {data}",
+        "hi": "अपडेट किया गया: {data}",
+    },
     "web_data_escolher": {
         "pt": "Escolher a data",
         "en": "Choose the date",
