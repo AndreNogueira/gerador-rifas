@@ -99,12 +99,17 @@ def test_a_pagina_inicial_tem_dados_estruturados_validos(publico):
     assert set(grafo) == {"WebApplication", "Organization", "WebSite"}
     app_ = grafo["WebApplication"]
     assert app_["url"] == f"{URL}/" and app_["offers"]["price"] == "0"
+    assert app_["offers"]["availability"] == "https://schema.org/InStock" and app_["offers"]["url"] == f"{URL}/"
+    assert app_["mainEntityOfPage"] == f"{URL}/"
+    assert app_["publisher"] == {"@id": f"{URL}/#organizacao"} and app_["isPartOf"] == {"@id": f"{URL}/#website"}
     assert len(app_["inLanguage"]) == len(i18n.LINGUAS) and app_["image"] == f"{URL}/og-imagem.png"
     org = grafo["Organization"]
     assert org["name"] == "Gerador de Rifas" and org["url"] == f"{URL}/" and org["logo"] == f"{URL}/icone-512.png"
+    assert org["@id"] == f"{URL}/#organizacao"
     assert "aggregateRating" not in app_ and "review" not in app_
     site = grafo["WebSite"]
     assert site["url"] == f"{URL}/" and "potentialAction" not in site
+    assert site["@id"] == f"{URL}/#website" and site["publisher"] == {"@id": f"{URL}/#organizacao"}
     for caminho in ("/tutorial", "/video", "/sobre", "/sorteio", "/editor", "/termos", "/privacidade", "/contacto", "/changelog"):
         assert "ld+json" not in publico.get(caminho).text
 
@@ -346,13 +351,14 @@ def test_a_organizacao_tem_sameas_e_so_tem_founder_e_contactpoint_configurados(p
     blocos = re.findall(r'<script type="application/ld\+json">(.*?)</script>', h)
     org = next(json.loads(x)["@graph"] for x in blocos if '"@type":"WebApplication"' in x)
     org = next(n for n in org if n["@type"] == "Organization")
-    assert org["sameAs"] == ["https://github.com/AndreNogueira/gerador-rifas-windows"]
+    assert org["sameAs"] == ["https://github.com/AndreNogueira/gerador-rifas-windows", "https://www.youtube.com/@RaffleTicketMaker"]
     assert "founder" not in org and "contactPoint" not in org
     monkeypatch.setenv("RESPONSAVEL", "Ana Silva")
     monkeypatch.setenv("CONTACTO_EMAIL", "ola@exemplo.pt")
     org = next(json.loads(x)["@graph"] for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', publico.get("/").text) if '"@type":"WebApplication"' in x)
     org = next(n for n in org if n["@type"] == "Organization")
-    assert org["founder"] == {"@type": "Person", "name": "Ana Silva"}
+    assert org["founder"] == {"@type": "Person", "name": "Ana Silva",
+                               "sameAs": ["https://github.com/AndreNogueira/", "https://www.linkedin.com/in/andr%C3%A9-nogueira-b4b91a9a/"]}
     assert org["contactPoint"] == {"@type": "ContactPoint", "email": "ola@exemplo.pt", "contactType": "customer support"}
 
 
