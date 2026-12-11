@@ -41,7 +41,7 @@ const TITULOS_PT: Record<string, string> = {
 // A palavra "Tutorial" sozinha dava um <title> curto demais (seo.py::_CLAUSULA_TUTORIAL tem a mesma lista; mudar aqui também lá).
 const CLAUSULA_TUTORIAL: Record<string, string> = {
   pt: "Passo a passo",
-  "pt-br": "Passo a passo",
+  "pt-br": "Passo a passo, do zero",
   en: "Step by step",
   es: "Paso a paso",
   fr: "Pas à pas",

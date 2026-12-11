@@ -645,6 +645,12 @@ LOCALE_OG["pt-br"] = "pt_BR"
 # nao duplicar com `/` nos motores de busca (M7.title.duplicate_across_urls)
 CHAVES["t_inicio"]["pt-br"] = "{app}: bilhetes numerados em PDF feitos no Canva"
 
+# o mesmo problema do t_inicio (sem vocabulario que o glossario mude, a descricao saia igual a de Portugal: M7.description.duplicate_across_urls)
+CHAVES["d_video"]["pt-br"] = "Veja no vídeo como gerar bilhetes de rifa numerados em PDF, do modelo do Canva até o PDF pronto para imprimir."
+CHAVES["d_guia_escolas"]["pt-br"] = (
+    "Guia da rifa da escola: desenhe os bilhetes, uma série por turma, imprima, acompanhe as vendas e encerre com um sorteio que as famílias conferem."
+)
+
 # Os textos editados no painel (guardados na base de dados, `seo_bd.py`): (chave, lingua) -> texto. Mandam sobre os de cima, que continuam a ser o
 # valor por omissao e o recurso se a base estiver em baixo ou o texto editado nao servir. Substitui-se o dicionario inteiro (nunca se muda no sitio).
 SOBREPOSTOS: dict[tuple[str, str], str] = {}

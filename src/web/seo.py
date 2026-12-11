@@ -73,8 +73,10 @@ def _nome_pagina(chave: str) -> Callable[[str], str]:
 
 # A palavra "Tutorial"/"tut_titulo" sozinha da um <title> curto demais (< 30 caracteres em quase todas as linguas: M7.title.length_out_of_band).
 # A clausula vem do inicio de `d_tutorial` (ja traduzida em todas as linguas), para o titulo ficar mais descritivo sem inventar texto novo.
+# pt-br diferente de pt (nao e so o glossario de `core/ptbr.py` a mudar vocabulario: aqui nao ha nenhuma palavra que ele troque, e o <title>
+# ficava identico ao de Portugal em pt/pt-br: M7.title.duplicate_across_urls).
 _CLAUSULA_TUTORIAL = {
-    "pt": "Passo a passo", "pt-br": "Passo a passo", "en": "Step by step", "es": "Paso a paso", "fr": "Pas à pas",
+    "pt": "Passo a passo", "pt-br": "Passo a passo, do zero", "en": "Step by step", "es": "Paso a paso", "fr": "Pas à pas",
     "de": "Schritt für Schritt", "it": "Passo dopo passo", "nl": "Stap voor stap", "pl": "Krok po kroku",
     "sv": "Steg för steg", "cs": "Krok za krokem", "ro": "Pas cu pas", "el": "Βήμα προς βήμα", "ru": "Шаг за шагом",
     "tr": "Adım adım", "zh": "分步指南", "ja": "手順ごとのガイド", "ko": "단계별 안내", "hi": "चरण-दर-चरण",
@@ -84,6 +86,17 @@ _CLAUSULA_TUTORIAL = {
 
 def _nome_tutorial(lg: str) -> str:
     return f"{_nome_pagina('tut_titulo')(lg)} — {_CLAUSULA_TUTORIAL[lg]}"
+
+
+def _nome_video(lg: str) -> str:
+    # mesma razao do pt-br do tutorial: sem isto o <title> de /video saia igual em pt e pt-br (M7.title.duplicate_across_urls).
+    base = _nome_pagina("mi_video")(lg)
+    return f"{base} do Gerador" if lg == "pt-br" else base
+
+
+def _nome_comofazer(lg: str) -> str:
+    base = _nome_pagina("web_comofazer_titulo")(lg)
+    return f"{base} grátis" if lg == "pt-br" else base
 
 
 def _corpo_inicio(lg: str) -> str:
@@ -119,14 +132,17 @@ def _corpo_tutorial(lg: str) -> str:
     with i18n.com_lingua(lg):
         topicos = tutorial.lista_de_topicos("web")
     secoes = "".join(f"<section><h2>{html.escape(titulo)}</h2>{_paragrafos(txt)}</section>" for _, titulo, txt, _ in topicos)
-    return f"<h1>{html.escape(_nome_pagina('tut_titulo')(lg))}</h1><p>{html.escape(texto('d_tutorial', lg))}</p>{secoes}{_voltar(lg)}"
+    # ligacao em corpo (fora do <nav>) para /video: contam as duas como «in-body» (M10.contextual.too_few_inbody_links).
+    video_html = f'<p><a href="{_l(lg, "/video")}">{html.escape(_nome_pagina("mi_video")(lg))}</a></p>'
+    return f"<h1>{html.escape(_nome_pagina('tut_titulo')(lg))}</h1><p>{html.escape(texto('d_tutorial', lg))}</p>{secoes}{video_html}{_voltar(lg)}"
 
 
 def _corpo_video(lg: str) -> str:
     video = "tutorial_pt.mp4" if lg == "pt" else "tutorial_en.mp4"
+    tutorial_html = f'<p><a href="{_l(lg, "/tutorial")}">{html.escape(_nome_pagina("tut_titulo")(lg))}</a></p>'
     return (
         f"<h1>{html.escape(_nome_pagina('mi_video')(lg))}</h1><p>{html.escape(texto('d_video', lg))}</p>"
-        f'<p><a href="/videos/{video}">{html.escape(_nome_pagina("mi_video")(lg))} (MP4)</a></p>{_voltar(lg)}'
+        f'<p><a href="/videos/{video}">{html.escape(_nome_pagina("mi_video")(lg))} (MP4)</a></p>{tutorial_html}{_voltar(lg)}'
     )
 
 
@@ -310,12 +326,12 @@ class Pagina:
 ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina("/", "d_inicio", _corpo_inicio),
     Pagina("/tutorial", "d_tutorial", _corpo_tutorial, _nome_tutorial),
-    Pagina("/video", "d_video", _corpo_video, _nome_pagina("mi_video")),
+    Pagina("/video", "d_video", _corpo_video, _nome_video),
     Pagina("/sobre", "d_sobre", _corpo_sobre, _nome_pagina("mi_sobre")),
     Pagina("/sorteio", "d_sorteio", _corpo_sorteio, _nome_pagina("web_sorteio")),
     Pagina("/editor", "d_editor", _corpo_editor, _nome_pagina("web_editor")),
     Pagina("/calculadora-de-rifa", "d_calculadora", _corpo_calculadora, _nome_pagina("web_calculadora")),
-    Pagina(guias.INDICE, "d_comofazer", _corpo_comofazer, _nome_pagina("web_comofazer_titulo")),
+    Pagina(guias.INDICE, "d_comofazer", _corpo_comofazer, _nome_comofazer),
     Pagina(guias.CAMINHOS["escolas"], "d_guia_escolas", _corpo_guia("escolas"), lambda lg: guias.guia("escolas", lg)["titulo"]),
     Pagina(guias.CAMINHOS["associacoes"], "d_guia_associacoes", _corpo_guia("associacoes"), lambda lg: guias.guia("associacoes", lg)["titulo"]),
     Pagina(guias.CAMINHOS["clubes"], "d_guia_clubes", _corpo_guia("clubes"), lambda lg: guias.guia("clubes", lg)["titulo"]),
@@ -435,8 +451,11 @@ _NOME_DO_CAMINHO: dict[str, str] = {caminho: nome for nome, caminho in guias.CAM
 def _artigo(pagina: Pagina, base: str, lg: str) -> dict | None:
     """`Article` dos guias «como fazer» (NUNCA `HowTo`: tipo descontinuado pela Google em setembro de 2023). `author`/`publisher` seguem o
     mesmo padrão do resto do site (`config.responsavel`, nunca inventado); `publisher` referencia a `Organization` pelo `@id` (mesma
-    `@graph`). `datePublished`/`dateModified` só quando há uma data honesta em `guias.DATAS_CRIACAO`/`guias.DATAS_MODIFICACAO` (o commit que
-    criou/tocou por último o ficheiro do guia; não cobre o editado no painel, `seo_bd.py`, sem data por chave na cache em memória)."""
+    `@graph`). `datePublished` só quando há uma data honesta em `guias.DATAS_CRIACAO` (o commit que criou o ficheiro do guia).
+    `dateModified` usa a mesma fonte que já gera o `<lastmod>` do sitemap (`_datas_guias`: o último commit de cada guia, gerado no
+    deploy — `deploy.yml`, antes do `docker build`, onde ainda há `.git`); sem esse ficheiro (ambiente local, testes) cai em
+    `guias.DATAS_MODIFICACAO`, fixada a frio como `DATAS_CRIACAO` já era. Não cobre o editado no painel (`seo_bd.py`, sem data
+    por chave na cache em memória)."""
     nome = _NOME_DO_CAMINHO.get(pagina.caminho)
     if nome is None:
         return None
@@ -453,7 +472,7 @@ def _artigo(pagina: Pagina, base: str, lg: str) -> dict | None:
     data = guias.DATAS_CRIACAO.get(nome)
     if data:
         artigo["datePublished"] = data
-    data_mod = guias.DATAS_MODIFICACAO.get(nome)
+    data_mod = _datas_guias().get(nome) or guias.DATAS_MODIFICACAO.get(nome)
     if data_mod:
         artigo["dateModified"] = data_mod
     responsavel = config.responsavel()
