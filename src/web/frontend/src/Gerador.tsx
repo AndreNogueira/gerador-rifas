@@ -134,6 +134,7 @@ export function Gerador({ campos, calculo, mudar, reiniciar, donativoUrl = "" }:
       {!expandido && (
         <div className="pagina inicio-mais" data-testid="inicio-mais">
           <article className="cartao texto-pagina guia">
+            <p data-testid="inicio-modelo">{t("web_inicio_modelo")}</p>
             <p className="guia-ligacoes">
               <Ligacao para="/tutorial" className="botao">
                 {t("tut_titulo")}

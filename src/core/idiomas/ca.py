@@ -278,6 +278,7 @@ T = {
     "web_guia_todos": "Totes les guies",
     "web_glossario": "Glossari",
     "web_faq": "Preguntes freqüents",
+    "web_inicio_modelo": "La vostra plantilla mai no es desa: només s'usa en una sessió temporal per generar les butlletes i després s'esborra del servidor.",
     "web_op_enviar": "Envia el comentari",
     "web_op_obrigado": "Gràcies! El vostre comentari ja apareix a la pàgina de comentaris.",
     "web_op_curto": "Escriviu almenys 5 lletres.",

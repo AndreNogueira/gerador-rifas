@@ -278,6 +278,7 @@ T = {
     "web_guia_todos": "Tất cả hướng dẫn",
     "web_glossario": "Thuật ngữ",
     "web_faq": "Câu hỏi thường gặp",
+    "web_inicio_modelo": "Mẫu của bạn không bao giờ được lưu: nó chỉ được dùng trong một phiên tạm thời để tạo vé, rồi bị xóa khỏi máy chủ.",
     "web_op_enviar": "Gửi bình luận",
     "web_op_obrigado": "Cảm ơn! Bình luận của bạn đã hiện trên trang bình luận.",
     "web_op_curto": "Hãy viết ít nhất 5 chữ cái.",

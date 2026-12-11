@@ -4623,6 +4623,27 @@ CHAVES: dict[str, dict[str, str]] = {
         "ru": "Частые вопросы", "tr": "Sık sorulan sorular", "zh": "常见问题", "ja": "よくある質問",
         "ko": "자주 묻는 질문", "hi": "अक्सर पूछे जाने वाले प्रश्न",
     },
+    # a frase de confianca na pagina inicial (`.inicio-mais`): o template nunca fica guardado (mesmo facto da 3.a pergunta de `web/faq.py`)
+    "web_inicio_modelo": {
+        "pt": "O seu modelo nunca fica guardado: só é usado numa sessão temporária para gerar as rifas e depois é apagado do servidor.",
+        "en": "Your template is never stored: it's only used in a temporary session to generate your tickets and is then deleted from the server.",
+        "es": "Su plantilla nunca se guarda: solo se usa en una sesión temporal para generar las rifas y después se borra del servidor.",
+        "fr": "Votre modèle n'est jamais conservé : il sert seulement dans une session temporaire pour générer vos billets, puis il est supprimé du serveur.",
+        "de": "Ihre Vorlage wird nie gespeichert: Sie wird nur in einer vorübergehenden Sitzung zum Erstellen der Lose verwendet und danach vom Server gelöscht.",
+        "it": "Il tuo modello non viene mai conservato: si usa solo in una sessione temporanea per generare i biglietti e poi viene cancellato dal server.",
+        "nl": "Uw sjabloon wordt nooit bewaard: het wordt alleen in een tijdelijke sessie gebruikt om de loten te maken en daarna van de server verwijderd.",
+        "pl": "Twój szablon nigdy nie jest przechowywany: służy tylko w tymczasowej sesji do wygenerowania losów, a potem jest usuwany z serwera.",
+        "sv": "Din mall sparas aldrig: den används bara i en tillfällig session för att skapa lotterna och raderas sedan från servern.",
+        "cs": "Vaše šablona se nikdy neukládá: použije se jen v dočasné relaci k vytvoření losů a pak se ze serveru smaže.",
+        "ro": "Șablonul dvs. nu este păstrat niciodată: este folosit doar într-o sesiune temporară pentru a genera biletele și apoi este șters de pe server.",
+        "el": "Το πρότυπό σας δεν αποθηκεύεται ποτέ: χρησιμοποιείται μόνο σε μια προσωρινή συνεδρία για να δημιουργηθούν οι λαχνοί και μετά διαγράφεται από τον διακομιστή.",
+        "ru": "Ваш шаблон никогда не сохраняется: он используется только во временном сеансе для создания билетов, а затем удаляется с сервера.",
+        "tr": "Şablonunuz asla saklanmaz: yalnızca biletleri oluşturmak için geçici bir oturumda kullanılır, ardından sunucudan silinir.",
+        "zh": "您的模板永远不会被保存：它只在临时会话中用于生成抽奖券，之后便从服务器上删除。",
+        "ja": "テンプレートが保存されることはありません。くじ券を作るための一時的なセッションでのみ使われ、その後サーバーから削除されます。",
+        "ko": "템플릿은 절대 저장되지 않습니다. 응모권을 만드는 임시 세션에서만 쓰이고 그 후 서버에서 삭제됩니다.",
+        "hi": "आपका टेम्पलेट कभी सहेजा नहीं जाता: इसका उपयोग सिर्फ़ टिकट बनाने के लिए एक अस्थायी सत्र में होता है और फिर इसे सर्वर से मिटा दिया जाता है।",
+    },
 }
 
 
