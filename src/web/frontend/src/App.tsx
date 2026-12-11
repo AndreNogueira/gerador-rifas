@@ -38,6 +38,33 @@ const TITULOS_PT: Record<string, string> = {
   "/admin": "Painel",
 };
 
+// A palavra "Tutorial" sozinha dava um <title> curto demais (seo.py::_CLAUSULA_TUTORIAL tem a mesma lista; mudar aqui também lá).
+const CLAUSULA_TUTORIAL: Record<string, string> = {
+  pt: "Passo a passo",
+  "pt-br": "Passo a passo, do zero",
+  en: "Step by step",
+  es: "Paso a paso",
+  fr: "Pas à pas",
+  de: "Schritt für Schritt",
+  it: "Passo dopo passo",
+  nl: "Stap voor stap",
+  pl: "Krok po kroku",
+  sv: "Steg för steg",
+  cs: "Krok za krokem",
+  ro: "Pas cu pas",
+  el: "Βήμα προς βήμα",
+  ru: "Шаг за шагом",
+  tr: "Adım adım",
+  zh: "分步指南",
+  ja: "手順ごとのガイド",
+  ko: "단계별 안내",
+  hi: "चरण-दर-चरण",
+  ca: "Pas a pas",
+  uk: "Крок за кроком",
+  id: "Langkah demi langkah",
+  vi: "Từng bước",
+};
+
 /** Os caminhos que têm página própria (fora dos guias, em `GUIAS`): o mesmo conjunto do `switch` abaixo. Um caminho
  * fora daqui (e que não seja "/") é um 404 a sério, nunca o gerador silenciosamente. */
 const PATHS_CONHECIDOS = [
@@ -109,12 +136,12 @@ function Aplicacao() {
     if (caminho === "/") return; // o efeito acima trata-a
     const nome = t("app_nome");
     const traduzidas: Record<string, string> = {
-      "/tutorial": t("tut_titulo"),
-      "/video": t("mi_video"),
+      "/tutorial": `${t("tut_titulo")} — ${CLAUSULA_TUTORIAL[lingua] ?? CLAUSULA_TUTORIAL.en}`,
+      "/video": lingua === "pt-br" ? "Tutorial em vídeo" : t("mi_video"),
       "/sobre": t("mi_sobre"),
       "/sorteio": t("web_sorteio"),
       "/editor": t("web_editor"),
-      "/como-fazer": t("web_comofazer_titulo"),
+      "/como-fazer": lingua === "pt-br" ? `${t("web_comofazer_titulo")} grátis` : t("web_comofazer_titulo"),
       "/perguntas-frequentes": t("web_faq"),
       "/precario": t("web_precario_titulo"),
       "/calculadora-de-rifa": t("web_calculadora"),
@@ -129,7 +156,7 @@ function Aplicacao() {
       : conhecido
         ? nome
         : `${t("web_404_titulo")} | ${nome}`;
-  }, [caminho, t]);
+  }, [caminho, t, lingua]);
 
   // o tipo de ecra, para as estatisticas (uma vez por separador; o painel do dono nao conta)
   useEffect(() => {

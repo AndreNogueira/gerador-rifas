@@ -42,9 +42,9 @@ CHAVES: dict[str, dict[str, str]] = {
         "el": "Αριθμημένα λαχεία σε PDF από πρότυπο του Canva: διαλέξτε αριθμούς, δείτε την προεπισκόπηση και κατεβάστε. Δωρεάν, χωρίς εγγραφή.",
         "ru": "Пронумерованные лотерейные билеты в PDF из шаблона Canva: выберите номера, посмотрите предпросмотр и скачайте. Бесплатно, без регистрации.",
         "tr": "Canva şablonundan numaralı çekiliş biletleri PDF olarak: numaraları seçin, önizleyin ve indirin. Ücretsiz, kayıt gerekmez.",
-        "zh": "用 Canva 模板生成带编号的抽奖券 PDF：选择号码、预览并下载。免费，无需注册。",
-        "ja": "Canvaのテンプレートから番号付きのくじ券をPDFで作成。番号を選んでプレビューし、ダウンロード。無料・登録不要。",
-        "ko": "Canva 템플릿으로 번호가 매겨진 추첨권 PDF를 만드세요. 번호를 고르고 미리 보고 내려받기. 무료, 가입 불필요.",
+        "zh": "用 Canva 模板生成带编号的抽奖券 PDF，也可以从内置图库中选择设计：挑选号码，先预览再下载，适合各种募款活动。完全免费，无需注册，不限模板数量。",
+        "ja": "Canvaのテンプレートから番号付きのくじ券をPDFで作成。ギャラリーのデザインも選べます。無料・登録不要・テンプレート数の制限なし。プレビュー可能。",
+        "ko": "Canva 템플릿으로 번호가 매겨진 추첨권 PDF를 만드세요. 갤러리에서 디자인도 고를 수 있어요. 무료, 가입 불필요, 템플릿 수 제한 없음.",
         "hi": "Canva टेम्पलेट से क्रमांकित रैफ़ल टिकट PDF में: नंबर चुनें, प्रीव्यू देखें और डाउनलोड करें। मुफ़्त, पंजीकरण की ज़रूरत नहीं।",
     },
     "d_tutorial": {
@@ -644,6 +644,12 @@ LOCALE_OG["pt-br"] = "pt_BR"
 # o titulo da home sai igual ao de Portugal (sem vocabulario que o glossario mude): fica um titulo proprio para o pt-br
 # nao duplicar com `/` nos motores de busca (M7.title.duplicate_across_urls)
 CHAVES["t_inicio"]["pt-br"] = "{app}: bilhetes numerados em PDF feitos no Canva"
+
+# o mesmo problema do t_inicio (sem vocabulario que o glossario mude, a descricao saia igual a de Portugal: M7.description.duplicate_across_urls)
+CHAVES["d_video"]["pt-br"] = "Veja no vídeo como gerar bilhetes de rifa numerados em PDF, do modelo do Canva até o PDF pronto para imprimir."
+CHAVES["d_guia_escolas"]["pt-br"] = (
+    "Guia da rifa da escola: desenhe os bilhetes, uma série por turma, imprima, acompanhe as vendas e encerre com um sorteio que as famílias conferem."
+)
 
 # Os textos editados no painel (guardados na base de dados, `seo_bd.py`): (chave, lingua) -> texto. Mandam sobre os de cima, que continuam a ser o
 # valor por omissao e o recurso se a base estiver em baixo ou o texto editado nao servir. Substitui-se o dicionario inteiro (nunca se muda no sitio).

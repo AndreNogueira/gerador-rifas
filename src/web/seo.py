@@ -71,16 +71,51 @@ def _nome_pagina(chave: str) -> Callable[[str], str]:
     return lambda lg: i18n.traduzir(chave, lg).rstrip("…")
 
 
+# A palavra "Tutorial"/"tut_titulo" sozinha da um <title> curto demais (< 30 caracteres em quase todas as linguas: M7.title.length_out_of_band).
+# A clausula vem do inicio de `d_tutorial` (ja traduzida em todas as linguas), para o titulo ficar mais descritivo sem inventar texto novo.
+# pt-br diferente de pt (nao e so o glossario de `core/ptbr.py` a mudar vocabulario: aqui nao ha nenhuma palavra que ele troque, e o <title>
+# ficava identico ao de Portugal em pt/pt-br: M7.title.duplicate_across_urls).
+_CLAUSULA_TUTORIAL = {
+    "pt": "Passo a passo", "pt-br": "Passo a passo, do zero", "en": "Step by step", "es": "Paso a paso", "fr": "Pas à pas",
+    "de": "Schritt für Schritt", "it": "Passo dopo passo", "nl": "Stap voor stap", "pl": "Krok po kroku",
+    "sv": "Steg för steg", "cs": "Krok za krokem", "ro": "Pas cu pas", "el": "Βήμα προς βήμα", "ru": "Шаг за шагом",
+    "tr": "Adım adım", "zh": "分步指南", "ja": "手順ごとのガイド", "ko": "단계별 안내", "hi": "चरण-दर-चरण",
+    "ca": "Pas a pas", "uk": "Крок за кроком", "id": "Langkah demi langkah", "vi": "Từng bước",
+}
+
+
+def _nome_tutorial(lg: str) -> str:
+    return f"{_nome_pagina('tut_titulo')(lg)} — {_CLAUSULA_TUTORIAL[lg]}"
+
+
+def _nome_video(lg: str) -> str:
+    # mesma razao do pt-br do tutorial: sem isto o <title> de /video saia igual em pt e pt-br (M7.title.duplicate_across_urls).
+    base = _nome_pagina("mi_video")(lg)
+    return "Tutorial em vídeo" if lg == "pt-br" else base
+
+
+def _nome_comofazer(lg: str) -> str:
+    base = _nome_pagina("web_comofazer_titulo")(lg)
+    return f"{base} grátis" if lg == "pt-br" else base
+
+
 def _corpo_inicio(lg: str) -> str:
     with i18n.com_lingua(lg):
         topicos = tutorial.lista_de_topicos("web")
     passos = "".join(f"<li><strong>{html.escape(topicos[i][1])}.</strong> {html.escape(topicos[i][2].split(chr(10) * 2)[0])}</li>" for i in (1, 3, 4, 5))
     # os guias «como fazer» já não estão no rodapé (vivem num menu do cabeçalho, que só põe as ligações no DOM aberto): são páginas de
     # entrada para os motores de pesquisa, por isso a página inicial liga-as sempre aqui — incluindo o seu próprio índice (`/como-fazer`),
-    # que sem isto não tinha nenhuma ligação de entrada a partir da página inicial
+    # que sem isto não tinha nenhuma ligação de entrada a partir da página inicial. Fica num `<section>` do corpo (nunca num `<nav>`): são
+    # ligações contextuais ao conteúdo, não navegação do sítio, e um rastreador só as conta como «in-body» fora de `<nav>`/`<header>`/`<footer>`.
     indice_html = f'<li><a href="{_l(lg, guias.INDICE)}">{html.escape(_nome_pagina("web_comofazer_titulo")(lg))}</a></li>'
     guias_html = indice_html + "".join(f'<li><a href="{_l(lg, caminho)}">{html.escape(guias.guia(nome, lg)["titulo"])}</a></li>' for nome, caminho in guias.CAMINHOS.items())
     guias_html += f'<li><a href="{_l(lg, "/glossario-de-rifas")}">{html.escape(glossario.dados(lg)["titulo"])}</a></li>'
+    # ligacoes reais (`<a href>`) para a pagina inicial de cada uma das outras 22 linguas: o seletor do React e um `<select>` so
+    # com `onChange` (sem `href` por opcao), por isso nenhum rastreador que nao executa JS chega as linguas a partir dele, e
+    # ficavam sem nenhuma ligacao de entrada (M10.orphan.no_incoming_links). So na pagina inicial, que e sempre a semente do rastreio.
+    linguas_html = "".join(
+        f'<li><a href="{_l(outra, "/")}">{html.escape(nome)}</a></li>' for outra, nome in i18n.LINGUAS.items() if outra != lg
+    )
     return (
         f"<h1>{html.escape(_app(lg))}</h1><p>{html.escape(texto('intro', lg))}</p>"
         f"<h2>{html.escape(texto('como', lg))}</h2><ol>{passos}</ol>"
@@ -88,7 +123,8 @@ def _corpo_inicio(lg: str) -> str:
         f'<nav><a href="{_l(lg, "/tutorial")}">{html.escape(_nome_pagina("tut_titulo")(lg))}</a> '
         f'<a href="{_l(lg, "/video")}">{html.escape(_nome_pagina("mi_video")(lg))}</a> '
         f'<a href="{_l(lg, "/sobre")}">{html.escape(_nome_pagina("mi_sobre")(lg))}</a></nav>'
-        f"<nav><ul>{guias_html}</ul></nav>"
+        f'<section><h2>{html.escape(_nome_pagina("web_comofazer_titulo")(lg))}</h2><ul>{guias_html}</ul></section>'
+        f'<nav aria-label="{_e(i18n.traduzir("m_idioma", lg))}"><ul>{linguas_html}</ul></nav>'
     )
 
 
@@ -96,14 +132,22 @@ def _corpo_tutorial(lg: str) -> str:
     with i18n.com_lingua(lg):
         topicos = tutorial.lista_de_topicos("web")
     secoes = "".join(f"<section><h2>{html.escape(titulo)}</h2>{_paragrafos(txt)}</section>" for _, titulo, txt, _ in topicos)
-    return f"<h1>{html.escape(_nome_pagina('tut_titulo')(lg))}</h1><p>{html.escape(texto('d_tutorial', lg))}</p>{secoes}{_voltar(lg)}"
+    # ligacoes em corpo (fora do <nav>) para /video e /como-fazer: com a de `_voltar` chegam as 3 que o audit exige para nao
+    # contar «poucas ligacoes de conteudo» (M10.contextual.too_few_inbody_links, MIN_CONTEXTUAL_LINKS=3 no checker).
+    video_html = f'<p><a href="{_l(lg, "/video")}">{html.escape(_nome_pagina("mi_video")(lg))}</a></p>'
+    comofazer_html = f'<p><a href="{_l(lg, guias.INDICE)}">{html.escape(_nome_pagina("web_comofazer_titulo")(lg))}</a></p>'
+    return (
+        f"<h1>{html.escape(_nome_pagina('tut_titulo')(lg))}</h1><p>{html.escape(texto('d_tutorial', lg))}</p>{secoes}"
+        f"{video_html}{comofazer_html}{_voltar(lg)}"
+    )
 
 
 def _corpo_video(lg: str) -> str:
     video = "tutorial_pt.mp4" if lg == "pt" else "tutorial_en.mp4"
+    tutorial_html = f'<p><a href="{_l(lg, "/tutorial")}">{html.escape(_nome_pagina("tut_titulo")(lg))}</a></p>'
     return (
         f"<h1>{html.escape(_nome_pagina('mi_video')(lg))}</h1><p>{html.escape(texto('d_video', lg))}</p>"
-        f'<p><a href="/videos/{video}">{html.escape(_nome_pagina("mi_video")(lg))} (MP4)</a></p>{_voltar(lg)}'
+        f'<p><a href="/videos/{video}">{html.escape(_nome_pagina("mi_video")(lg))} (MP4)</a></p>{tutorial_html}{_voltar(lg)}'
     )
 
 
@@ -286,13 +330,13 @@ class Pagina:
 
 ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina("/", "d_inicio", _corpo_inicio),
-    Pagina("/tutorial", "d_tutorial", _corpo_tutorial, _nome_pagina("tut_titulo")),
-    Pagina("/video", "d_video", _corpo_video, _nome_pagina("mi_video")),
+    Pagina("/tutorial", "d_tutorial", _corpo_tutorial, _nome_tutorial),
+    Pagina("/video", "d_video", _corpo_video, _nome_video),
     Pagina("/sobre", "d_sobre", _corpo_sobre, _nome_pagina("mi_sobre")),
     Pagina("/sorteio", "d_sorteio", _corpo_sorteio, _nome_pagina("web_sorteio")),
     Pagina("/editor", "d_editor", _corpo_editor, _nome_pagina("web_editor")),
     Pagina("/calculadora-de-rifa", "d_calculadora", _corpo_calculadora, _nome_pagina("web_calculadora")),
-    Pagina(guias.INDICE, "d_comofazer", _corpo_comofazer, _nome_pagina("web_comofazer_titulo")),
+    Pagina(guias.INDICE, "d_comofazer", _corpo_comofazer, _nome_comofazer),
     Pagina(guias.CAMINHOS["escolas"], "d_guia_escolas", _corpo_guia("escolas"), lambda lg: guias.guia("escolas", lg)["titulo"]),
     Pagina(guias.CAMINHOS["associacoes"], "d_guia_associacoes", _corpo_guia("associacoes"), lambda lg: guias.guia("associacoes", lg)["titulo"]),
     Pagina(guias.CAMINHOS["clubes"], "d_guia_clubes", _corpo_guia("clubes"), lambda lg: guias.guia("clubes", lg)["titulo"]),
@@ -412,8 +456,11 @@ _NOME_DO_CAMINHO: dict[str, str] = {caminho: nome for nome, caminho in guias.CAM
 def _artigo(pagina: Pagina, base: str, lg: str) -> dict | None:
     """`Article` dos guias «como fazer» (NUNCA `HowTo`: tipo descontinuado pela Google em setembro de 2023). `author`/`publisher` seguem o
     mesmo padrão do resto do site (`config.responsavel`, nunca inventado); `publisher` referencia a `Organization` pelo `@id` (mesma
-    `@graph`). `datePublished` só quando há uma data honesta em `guias.DATAS_CRIACAO` (o commit que criou o ficheiro do guia); sem
-    `dateModified` — o painel pode reescrever o texto sem deploy (`seo_bd.py`), por isso não há uma data de alteração fiável."""
+    `@graph`). `datePublished` só quando há uma data honesta em `guias.DATAS_CRIACAO` (o commit que criou o ficheiro do guia).
+    `dateModified` usa a mesma fonte que já gera o `<lastmod>` do sitemap (`_datas_guias`: o último commit de cada guia, gerado no
+    deploy — `deploy.yml`, antes do `docker build`, onde ainda há `.git`); sem esse ficheiro (ambiente local, testes) cai em
+    `guias.DATAS_MODIFICACAO`, fixada a frio como `DATAS_CRIACAO` já era. Não cobre o editado no painel (`seo_bd.py`, sem data
+    por chave na cache em memória)."""
     nome = _NOME_DO_CAMINHO.get(pagina.caminho)
     if nome is None:
         return None
@@ -430,6 +477,11 @@ def _artigo(pagina: Pagina, base: str, lg: str) -> dict | None:
     data = guias.DATAS_CRIACAO.get(nome)
     if data:
         artigo["datePublished"] = data
+    data_mod = _datas_guias().get(nome, "")
+    if not _DATA_ISO.fullmatch(data_mod):
+        data_mod = guias.DATAS_MODIFICACAO.get(nome, "")
+    if _DATA_ISO.fullmatch(data_mod):
+        artigo["dateModified"] = data_mod
     responsavel = config.responsavel()
     if responsavel:
         artigo["author"] = {"@type": "Person", "name": responsavel}
