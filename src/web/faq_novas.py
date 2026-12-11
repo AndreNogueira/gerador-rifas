@@ -27,8 +27,8 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "En {n_linguas} llengües, triades automàticament segons la llengua del navegador (es canvia al selector de la capçalera); cada llengua té la seva pròpia adreça, per exemple /en per a l'anglès."),
         ("L'aplicació de Windows és diferent d'aquest lloc?",
          "Fa servir el mateix motor de generació (la mateixa disposició del full i numeració), però és un programa a part que s'instal·la i després funciona sense internet; algunes funcions només existeixen al lloc (l'editor de plantilles, el sorteig amb enllaç per compartir) i altres només a l'aplicació (desar la sol·licitud en un fitxer propi)."),
-        ("Necessito una llicència per fer una rifa?",
-         "Depèn de la llei del vostre país o regió, i això aquest servei no ho pot garantir: confirmeu sempre amb l'autoritat local abans de vendre butlletes. El Generador de Rifes ajuda a dissenyar, numerar i sortejar; no és assessorament legal."),
+        ("Necessito autorització o llicència per fer una rifa?",
+         "Depèn del país, de la regió i sovint del municipi: en alguns llocs cal demanar autorització o llicència (per exemple, a l'ajuntament o a una altra autoritat) i en d'altres no. Aquest servei no pot saber quin és el vostre cas: confirmeu sempre les normes locals abans de vendre butlletes. Les guies pas a pas a {como_fazer} expliquen com organitzar una rifa. El Generador de Rifes ajuda a dissenyar, numerar i sortejar; no és assessorament legal."),
     ],
     "uk": [
         ("Генератор лотерей дійсно безкоштовний?",
@@ -53,8 +53,8 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "{n_linguas} мовами, обраними автоматично за мовою вашого браузера (змінюється в перемикачі в заголовку); кожна мова має свою адресу, наприклад /en для англійської."),
         ("Чи відрізняється застосунок для Windows від цього сайту?",
          "Він використовує той самий рушій генерації (та ж розкладка аркуша й нумерація), але це окрема програма, яка встановлюється й потім працює без інтернету; деякі функції є лише на сайті (редактор шаблонів, розіграш із посиланням для поширення), а інші лише в застосунку (збереження запиту у власному файлі)."),
-        ("Чи потрібна ліцензія для лотереї?",
-         "Це залежить від закону вашої країни чи регіону, що цей сервіс не може гарантувати: завжди перевіряйте в місцевого органу влади перед продажем квитків. Генератор лотерей допомагає малювати, нумерувати й розігрувати; це не юридична консультація."),
+        ("Чи потрібен дозвіл або ліцензія для лотереї?",
+         "Це залежить від країни, регіону, а часто й громади: в одних місцях треба отримати дозвіл або ліцензію (наприклад, у місцевій раді чи іншому органі), в інших — ні. Цей сервіс не може знати, що діє у вашому випадку: завжди перевіряйте місцеві правила перед продажем квитків. Покрокові посібники за адресою {como_fazer} пояснюють, як організувати лотерею. Генератор лотерей допомагає малювати, нумерувати й розігрувати; це не юридична консультація."),
     ],
     "id": [
         ("Apakah Pembuat Undian benar-benar gratis?",
@@ -79,8 +79,8 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "Dalam {n_linguas} bahasa, dipilih otomatis sesuai bahasa browser Anda (bisa diganti di pemilih pada header); setiap bahasa punya alamatnya sendiri, misalnya /en untuk bahasa Inggris."),
         ("Apakah aplikasi Windows berbeda dari situs ini?",
          "Aplikasi ini memakai mesin pembuatan yang sama (tata letak lembar dan penomoran yang sama), tetapi merupakan program terpisah yang dipasang lalu berjalan tanpa internet; beberapa fitur hanya ada di situs (editor templat, pengundian dengan tautan untuk dibagikan) dan lainnya hanya di aplikasi (menyimpan permintaan ke berkasnya sendiri)."),
-        ("Apakah saya perlu izin untuk membuat undian?",
-         "Itu bergantung pada hukum negara atau wilayah Anda, dan layanan ini tidak bisa menjaminnya: selalu periksa dengan otoritas setempat sebelum menjual tiket. Pembuat Undian membantu mendesain, menomori, dan mengundi; ini bukan nasihat hukum."),
+        ("Apakah saya perlu izin atau lisensi untuk membuat undian?",
+         "Itu bergantung pada negara, wilayah, dan sering kali pemerintah daerah: di beberapa tempat Anda perlu mengurus izin atau lisensi (misalnya ke pemerintah kota atau otoritas lain), di tempat lain tidak. Layanan ini tidak bisa mengetahui kasus Anda: selalu periksa aturan setempat sebelum menjual tiket. Panduan langkah demi langkah di {como_fazer} menjelaskan cara menyelenggarakan undian. Pembuat Undian membantu mendesain, menomori, dan mengundi; ini bukan nasihat hukum."),
     ],
     "vi": [
         ("Trình tạo vé số có thực sự miễn phí không?",
@@ -105,7 +105,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "{n_linguas} ngôn ngữ, được chọn tự động theo ngôn ngữ trình duyệt của bạn (có thể đổi ở bộ chọn trên đầu trang); mỗi ngôn ngữ có địa chỉ riêng, ví dụ /en cho tiếng Anh."),
         ("Ứng dụng Windows có khác trang web này không?",
          "Ứng dụng dùng cùng bộ máy tạo vé (cùng cách sắp xếp trang và đánh số), nhưng là một chương trình riêng, sau khi cài có thể chạy không cần internet; một số tính năng chỉ có trên trang web (trình chỉnh sửa mẫu, bốc thăm có liên kết để chia sẻ) và một số chỉ có trên ứng dụng (lưu yêu cầu thành tệp riêng)."),
-        ("Tôi có cần giấy phép để tổ chức bốc thăm không?",
-         "Điều đó phụ thuộc vào luật pháp quốc gia hay khu vực của bạn, và dịch vụ này không thể bảo đảm điều đó: hãy luôn hỏi chính quyền địa phương trước khi bán vé. Trình tạo vé số chỉ giúp thiết kế, đánh số và bốc thăm; đây không phải là tư vấn pháp lý."),
+        ("Tôi có cần xin phép hoặc giấy phép để tổ chức bốc thăm không?",
+         "Điều đó tùy thuộc vào quốc gia, khu vực và thường là cả chính quyền địa phương: có nơi cần xin phép hoặc giấy phép (ví dụ với ủy ban địa phương hoặc cơ quan khác), có nơi thì không. Dịch vụ này không thể biết trường hợp của bạn: hãy luôn kiểm tra quy định địa phương trước khi bán vé. Các hướng dẫn từng bước tại {como_fazer} giải thích cách tổ chức một cuộc bốc thăm. Trình tạo vé số chỉ giúp thiết kế, đánh số và bốc thăm; đây không phải là tư vấn pháp lý."),
     ],
 }

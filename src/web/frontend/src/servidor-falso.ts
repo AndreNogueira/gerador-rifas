@@ -125,6 +125,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_guias_outros: "Outros guias",
     web_guia_todos: "Todos os guias",
     web_faq: "Perguntas frequentes",
+    web_inicio_modelo:
+      "O seu modelo nunca fica guardado: só é usado numa sessão temporária para gerar as rifas e depois é apagado do servidor.",
     web_convite_texto: "Gostou? Diga-nos o que achou.",
     web_convite_botao: "Deixar um comentário",
     web_convite_depois: "Agora não",

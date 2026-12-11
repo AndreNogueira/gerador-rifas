@@ -38,8 +38,8 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "Em {n_linguas} línguas, escolhidas automaticamente pela língua do seu browser (muda-se no seletor do cabeçalho); cada língua tem o seu próprio endereço, por exemplo /en para inglês."),
         ("A aplicação para Windows é diferente deste site?",
          "Usa o mesmo motor de geração (a mesma arrumação da folha e numeração), mas é um programa à parte que se instala e corre sem internet depois disso; algumas funcionalidades só existem no site (o editor de modelos, o sorteio com ligação a partilhar) e outras só na aplicação (guardar o pedido num ficheiro próprio)."),
-        ("Preciso de uma licença para fazer uma rifa?",
-         "Depende da lei do seu país ou região, e isso este serviço não pode garantir: confirme sempre com a autoridade local antes de vender bilhetes. O Gerador de Rifas ajuda a desenhar, numerar e sortear; não é aconselhamento legal."),
+        ("Preciso de autorização ou licença para fazer uma rifa?",
+         "Depende do país, da região e muitas vezes do município: nalguns sítios é preciso pedir autorização ou licença (por exemplo, à câmara municipal ou a outra autoridade), noutros não. Este serviço não sabe qual é o seu caso: confirme sempre as regras locais antes de vender bilhetes. Os guias passo a passo em {como_fazer} explicam como organizar uma rifa. O Gerador de Rifas ajuda a desenhar, numerar e sortear; não é aconselhamento legal."),
     ],
     "en": [
         ("Is the Raffle Generator really free?",
@@ -64,8 +64,8 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "In {n_linguas} languages, chosen automatically from your browser's language (switch it in the header's selector); each language has its own address, for example /en for English."),
         ("Is the Windows app different from this site?",
          "It uses the same generation engine (the same sheet layout and numbering), but it's a separate program that installs and then runs without internet; some features only exist on the site (the template editor, the draw with a shareable link) and others only in the app (saving the request to its own file)."),
-        ("Do I need a licence to run a raffle?",
-         "That depends on the law where you are, and this service can't guarantee it: always check with your local authority before selling tickets. The Raffle Generator helps you design, number and draw; it's not legal advice."),
+        ("Do I need a permit or authorization to run a raffle?",
+         "It depends on the country, the region and often the municipality: in some places you need a permit or authorization (for example, from the local council or another authority), in others you don't. This service can't know which applies to you: always check the local rules before selling tickets. The step-by-step guides at {como_fazer} explain how to organize a raffle. The Raffle Generator helps you design, number and draw; it's not legal advice."),
     ],
     "es": [
         ("¿El Generador de Rifas es realmente gratis?",
@@ -90,8 +90,8 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "En {n_linguas} idiomas, elegidos automáticamente por el idioma de su navegador (se cambia en el selector del encabezado); cada idioma tiene su propia dirección, por ejemplo /en para inglés."),
         ("¿La app de Windows es distinta de este sitio?",
          "Usa el mismo motor de generación (la misma distribución de la hoja y numeración), pero es un programa aparte que se instala y luego funciona sin internet; algunas funciones solo existen en el sitio (el editor de plantillas, el sorteo con enlace para compartir) y otras solo en la app (guardar el pedido en su propio archivo)."),
-        ("¿Necesito una licencia para hacer una rifa?",
-         "Depende de la ley de su país o región, y este servicio no puede garantizarlo: consulte siempre a la autoridad local antes de vender boletos. El Generador de Rifas ayuda a diseñar, numerar y sortear; no es asesoría legal."),
+        ("¿Necesito autorización o licencia para hacer una rifa?",
+         "Depende del país, de la región y muchas veces del municipio: en algunos lugares hay que pedir autorización o licencia (por ejemplo, al ayuntamiento o a otra autoridad) y en otros no. Este servicio no sabe cuál es su caso: confirme siempre las normas locales antes de vender boletos. Las guías paso a paso en {como_fazer} explican cómo organizar una rifa. El Generador de Rifas ayuda a diseñar, numerar y sortear; no es asesoramiento legal."),
     ],
     "fr": [
         ("Le Générateur de tombola est-il vraiment gratuit ?",
@@ -116,8 +116,8 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "En {n_linguas} langues, choisies automatiquement selon la langue de votre navigateur (changez-la dans le sélecteur de l'en-tête) ; chaque langue a sa propre adresse, par exemple /en pour l'anglais."),
         ("L'application Windows est-elle différente de ce site ?",
          "Elle utilise le même moteur de génération (la même mise en page de la feuille et la même numérotation), mais c'est un programme à part qui s'installe puis fonctionne sans internet ; certaines fonctions n'existent que sur le site (l'éditeur de modèles, le tirage avec un lien à partager) et d'autres seulement dans l'application (enregistrer la demande dans son propre fichier)."),
-        ("Ai-je besoin d'une autorisation pour organiser une tombola ?",
-         "Cela dépend de la loi de votre pays ou de votre région, et ce service ne peut pas le garantir : vérifiez toujours auprès de votre autorité locale avant de vendre des billets. Le Générateur de tombola aide à dessiner, numéroter et tirer ; ce n'est pas un conseil juridique."),
+        ("Ai-je besoin d'une autorisation ou d'une licence pour organiser une tombola ?",
+         "Cela dépend du pays, de la région et souvent de la commune : à certains endroits il faut demander une autorisation ou une licence (par exemple à la mairie ou à une autre autorité), ailleurs non. Ce service ne peut pas savoir quel est votre cas : vérifiez toujours les règles locales avant de vendre des billets. Les guides pas à pas sur {como_fazer} expliquent comment organiser une tombola. Le Générateur de tombola aide à concevoir, numéroter et tirer au sort ; ce n'est pas un conseil juridique."),
     ],
     "de": [
         ("Ist der Tombola-Generator wirklich kostenlos?",
@@ -142,8 +142,8 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "In {n_linguas} Sprachen, automatisch anhand der Sprache Ihres Browsers gewählt (umschaltbar im Auswahlmenü der Kopfzeile); jede Sprache hat ihre eigene Adresse, zum Beispiel /en für Englisch."),
         ("Ist die Windows-App anders als diese Seite?",
          "Sie nutzt dieselbe Erzeugungs-Engine (gleiches Blattlayout und gleiche Nummerierung), ist aber ein eigenes Programm, das installiert wird und danach ohne Internet läuft; manche Funktionen gibt es nur auf der Seite (den Vorlagen-Editor, die Ziehung mit teilbarem Link) und andere nur in der App (den Auftrag in einer eigenen Datei speichern)."),
-        ("Brauche ich eine Genehmigung für eine Tombola?",
-         "Das hängt vom Recht Ihres Landes oder Ihrer Region ab, und das kann dieser Dienst nicht garantieren: Fragen Sie vor dem Verkauf von Losen immer bei Ihrer örtlichen Behörde nach. Der Tombola-Generator hilft beim Gestalten, Nummerieren und Ziehen; er ist keine Rechtsberatung."),
+        ("Brauche ich eine Genehmigung oder Erlaubnis für eine Tombola?",
+         "Das hängt vom Land, von der Region und oft von der Gemeinde ab: an manchen Orten muss eine Genehmigung oder Erlaubnis beantragt werden (zum Beispiel bei der Gemeinde oder einer anderen Behörde), an anderen nicht. Dieser Dienst kann nicht wissen, was für Sie gilt: Prüfen Sie immer die örtlichen Regeln, bevor Sie Lose verkaufen. Die Schritt-für-Schritt-Anleitungen unter {como_fazer} erklären, wie man eine Tombola organisiert. Der Losgenerator hilft beim Gestalten, Nummerieren und Ziehen; er ist keine Rechtsberatung."),
     ],
     "it": [
         ("Il Generatore di lotteria è davvero gratuito?",
@@ -168,8 +168,8 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "In {n_linguas} lingue, scelte automaticamente dalla lingua del browser (si cambia nel selettore dell'intestazione); ogni lingua ha il proprio indirizzo, per esempio /en per l'inglese."),
         ("L'app per Windows è diversa da questo sito?",
          "Usa lo stesso motore di generazione (stessa disposizione del foglio e numerazione), ma è un programma separato che si installa e poi funziona senza internet; alcune funzioni esistono solo sul sito (l'editor di modelli, l'estrazione con link da condividere) e altre solo nell'app (salvare la richiesta in un proprio file)."),
-        ("Serve una licenza per fare una lotteria?",
-         "Dipende dalla legge del tuo paese o regione, e questo servizio non può garantirlo: verifica sempre con l'autorità locale prima di vendere biglietti. Il Generatore di lotteria aiuta a disegnare, numerare ed estrarre; non è consulenza legale."),
+        ("Serve un'autorizzazione o una licenza per fare una lotteria?",
+         "Dipende dal paese, dalla regione e spesso dal comune: in alcuni luoghi bisogna chiedere un'autorizzazione o una licenza (per esempio al comune o a un'altra autorità), in altri no. Questo servizio non può sapere qual è il tuo caso: verifica sempre le regole locali prima di vendere i biglietti. Le guide passo passo su {como_fazer} spiegano come organizzare una lotteria. Il Generatore di Lotterie aiuta a progettare, numerare ed estrarre; non è una consulenza legale."),
     ],
     "nl": [
         ("Is de Loterijgenerator echt gratis?",
@@ -194,8 +194,8 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "In {n_linguas} talen, automatisch gekozen op basis van de taal van uw browser (wisselen kan in de kiezer in de kop); elke taal heeft haar eigen adres, bijvoorbeeld /en voor Engels."),
         ("Is de Windows-app anders dan deze site?",
          "Die gebruikt dezelfde generatie-engine (dezelfde vel-indeling en nummering), maar is een los programma dat geïnstalleerd wordt en daarna zonder internet werkt; sommige functies bestaan alleen op de site (de sjabloon-editor, de trekking met deelbare link) en andere alleen in de app (de aanvraag in een eigen bestand bewaren)."),
-        ("Heb ik een vergunning nodig voor een loterij?",
-         "Dat hangt af van de wet in uw land of regio, en dat kan deze dienst niet garanderen: controleer altijd bij uw lokale overheid voordat u loten verkoopt. De Loterijgenerator helpt bij ontwerpen, nummeren en trekken; het is geen juridisch advies."),
+        ("Heb ik een vergunning of toestemming nodig voor een loterij?",
+         "Dat hangt af van het land, de regio en vaak de gemeente: op sommige plaatsen moet u een vergunning of toestemming aanvragen (bijvoorbeeld bij de gemeente of een andere instantie), op andere niet. Deze dienst kan niet weten wat voor u geldt: controleer altijd de lokale regels voordat u loten verkoopt. De stapsgewijze handleidingen op {como_fazer} leggen uit hoe u een loterij organiseert. De Lotengenerator helpt met ontwerpen, nummeren en trekken; het is geen juridisch advies."),
     ],
     "pl": [
         ("Czy Generator losów jest naprawdę darmowy?",
@@ -220,8 +220,8 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "W {n_linguas} językach, wybieranych automatycznie na podstawie języka przeglądarki (zmienia się to w selektorze w nagłówku); każdy język ma swój własny adres, np. /en dla angielskiego."),
         ("Czy aplikacja na Windows różni się od tej strony?",
          "Używa tego samego mechanizmu generowania (tego samego układu arkusza i numeracji), ale jest osobnym programem, który instaluje się i potem działa bez internetu; niektóre funkcje istnieją tylko na stronie (edytor szablonów, losowanie z linkiem do udostępnienia), a inne tylko w aplikacji (zapis żądania we własnym pliku)."),
-        ("Czy potrzebuję licencji na loterię?",
-         "To zależy od prawa twojego kraju czy regionu, czego ta usługa nie może zagwarantować: zawsze sprawdź u lokalnego urzędu przed sprzedażą losów. Generator losów pomaga projektować, numerować i losować; to nie porada prawna."),
+        ("Czy potrzebuję zezwolenia lub licencji na loterię?",
+         "To zależy od kraju, regionu, a często także gminy: w niektórych miejscach trzeba uzyskać zezwolenie lub licencję (na przykład w urzędzie gminy lub u innego organu), w innych nie. Ta usługa nie wie, jak jest w Twoim przypadku: zawsze sprawdź lokalne przepisy przed sprzedażą losów. Przewodniki krok po kroku pod adresem {como_fazer} wyjaśniają, jak zorganizować loterię. Generator Losów pomaga projektować, numerować i losować; to nie jest porada prawna."),
     ],
     "sv": [
         ("Är Lotterigeneratorn verkligen gratis?",
@@ -246,8 +246,8 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "På {n_linguas} språk, valda automatiskt efter webbläsarens språk (byts i väljaren i sidhuvudet); varje språk har sin egen adress, till exempel /en för engelska."),
         ("Är Windows-appen annorlunda än den här sidan?",
          "Den använder samma genereringsmotor (samma arkupplägg och numrering), men är ett separat program som installeras och sedan körs utan internet; vissa funktioner finns bara på sidan (malleditorn, dragningen med delbar länk) och andra bara i appen (spara begäran i en egen fil)."),
-        ("Behöver jag tillstånd för ett lotteri?",
-         "Det beror på lagen där du bor, vilket den här tjänsten inte kan garantera: kontrollera alltid med din lokala myndighet innan du säljer lotter. Lotterigeneratorn hjälper till att designa, numrera och dra; det är ingen juridisk rådgivning."),
+        ("Behöver jag tillstånd eller licens för ett lotteri?",
+         "Det beror på land, region och ofta kommun: på vissa platser måste man söka tillstånd eller licens (till exempel hos kommunen eller en annan myndighet), på andra inte. Den här tjänsten kan inte veta vad som gäller för dig: kontrollera alltid de lokala reglerna innan du säljer lotter. Stegvisa guider på {como_fazer} förklarar hur du ordnar ett lotteri. Lottgeneratorn hjälper dig att formge, numrera och dra vinnare; det är inte juridisk rådgivning."),
     ],
     "cs": [
         ("Je Generátor tomboly opravdu zdarma?",
@@ -272,8 +272,8 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "V {n_linguas} jazycích, zvolených automaticky podle jazyka vašeho prohlížeče (lze změnit ve výběru v záhlaví); každý jazyk má svou vlastní adresu, například /en pro angličtinu."),
         ("Je aplikace pro Windows jiná než tato stránka?",
          "Používá stejné jádro generování (stejné rozvržení listu a číslování), ale je to samostatný program, který se nainstaluje a pak běží bez internetu; některé funkce existují jen na stránce (editor šablon, losování se sdílitelným odkazem) a jiné jen v aplikaci (uložení požadavku do vlastního souboru)."),
-        ("Potřebuji licenci na tombolu?",
-         "To závisí na zákonu vaší země či regionu, což tato služba nemůže zaručit: před prodejem losů se vždy zeptejte místního úřadu. Generátor tomboly pomáhá navrhnout, očíslovat a vylosovat; není to právní rada."),
+        ("Potřebuji k pořádání tomboly povolení nebo licenci?",
+         "Záleží na zemi, regionu a často i obci: někde je potřeba požádat o povolení nebo licenci (například obecní úřad nebo jiný orgán), jinde ne. Tato služba nemůže vědět, co platí pro vás: před prodejem losů si vždy ověřte místní pravidla. Návody krok za krokem na {como_fazer} vysvětlují, jak tombolu uspořádat. Generátor tombol pomáhá navrhnout, očíslovat a vylosovat; nejde o právní poradenství."),
     ],
     "ro": [
         ("Este Generatorul de tombolă chiar gratuit?",
@@ -298,8 +298,8 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "În {n_linguas} limbi, alese automat după limba browserului (se schimbă din selectorul din antet); fiecare limbă are propria adresă, de exemplu /en pentru engleză."),
         ("Aplicația pentru Windows e diferită de acest site?",
          "Folosește același motor de generare (același aranjament al foii și aceeași numerotare), dar este un program separat care se instalează și apoi rulează fără internet; unele funcții există doar pe site (editorul de șabloane, tragerea cu link de distribuit) și altele doar în aplicație (salvarea cererii într-un fișier propriu)."),
-        ("Am nevoie de licență pentru o tombolă?",
-         "Depinde de legea țării sau regiunii tale, lucru pe care acest serviciu nu îl poate garanta: verificați mereu cu autoritatea locală înainte de a vinde bilete. Generatorul de tombolă ajută la desenat, numerotat și tras; nu e consultanță juridică."),
+        ("Am nevoie de autorizație sau licență pentru o tombolă?",
+         "Depinde de țară, de regiune și adesea de primărie: în unele locuri trebuie cerută o autorizație sau o licență (de exemplu, la primărie sau la altă autoritate), în altele nu. Acest serviciu nu poate ști care este cazul dvs.: verificați întotdeauna regulile locale înainte de a vinde bilete. Ghidurile pas cu pas de la {como_fazer} explică cum se organizează o tombolă. Generatorul de tombole ajută la design, numerotare și extragere; nu este consultanță juridică."),
     ],
     "el": [
         ("Είναι η Γεννήτρια λαχειοφόρου πραγματικά δωρεάν;",
@@ -324,8 +324,8 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "Σε {n_linguas} γλώσσες, επιλεγμένες αυτόματα από τη γλώσσα του προγράμματος περιήγησής σας (αλλάζει στον επιλογέα της κεφαλίδας)· κάθε γλώσσα έχει τη δική της διεύθυνση, π.χ. /en για αγγλικά."),
         ("Η εφαρμογή για Windows είναι διαφορετική από αυτόν τον ιστότοπο;",
          "Χρησιμοποιεί την ίδια μηχανή δημιουργίας (ίδια διάταξη φύλλου και αρίθμηση), αλλά είναι ξεχωριστό πρόγραμμα που εγκαθίσταται και μετά λειτουργεί χωρίς internet· κάποιες λειτουργίες υπάρχουν μόνο στον ιστότοπο (ο επεξεργαστής προτύπων, η κλήρωση με κοινόχρηστο σύνδεσμο) και άλλες μόνο στην εφαρμογή (αποθήκευση του αιτήματος σε δικό του αρχείο)."),
-        ("Χρειάζομαι άδεια για λαχειοφόρο;",
-         "Εξαρτάται από τον νόμο της χώρας ή της περιοχής σας, κάτι που αυτή η υπηρεσία δεν μπορεί να εγγυηθεί: συμβουλευτείτε πάντα την τοπική αρχή πριν πουλήσετε λαχνά. Η Γεννήτρια λαχειοφόρου βοηθά στο σχέδιο, την αρίθμηση και την κλήρωση· δεν είναι νομική συμβουλή."),
+        ("Χρειάζομαι άδεια ή έγκριση για λαχειοφόρο;",
+         "Εξαρτάται από τη χώρα, την περιοχή και συχνά τον δήμο: σε ορισμένα μέρη χρειάζεται άδεια ή έγκριση (για παράδειγμα από τον δήμο ή άλλη αρχή), σε άλλα όχι. Αυτή η υπηρεσία δεν μπορεί να γνωρίζει τι ισχύει για εσάς: ελέγχετε πάντα τους τοπικούς κανόνες πριν πουλήσετε λαχνούς. Οι οδηγοί βήμα προς βήμα στο {como_fazer} εξηγούν πώς να οργανώσετε μια λαχειοφόρο. Η Γεννήτρια Λαχνών βοηθά στον σχεδιασμό, την αρίθμηση και την κλήρωση· δεν αποτελεί νομική συμβουλή."),
     ],
     "ru": [
         ("Генератор лотереи действительно бесплатный?",
@@ -350,8 +350,8 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "На {n_linguas} языках, выбираемых автоматически по языку браузера (переключается в селекторе в заголовке); у каждого языка свой адрес, например /en для английского."),
         ("Отличается ли приложение для Windows от этого сайта?",
          "Оно использует тот же движок генерации (та же раскладка листа и нумерация), но это отдельная программа, которая устанавливается и затем работает без интернета; некоторые функции есть только на сайте (редактор шаблонов, розыгрыш со ссылкой для обмена), а другие только в приложении (сохранение запроса в собственном файле)."),
-        ("Нужна ли лицензия для лотереи?",
-         "Это зависит от закона вашей страны или региона, и этот сервис не может это гарантировать: всегда уточняйте у местных властей перед продажей билетов. Генератор лотереи помогает рисовать, нумеровать и разыгрывать; это не юридическая консультация."),
+        ("Нужно ли разрешение или лицензия для лотереи?",
+         "Это зависит от страны, региона, а часто и муниципалитета: в одних местах нужно получить разрешение или лицензию (например, в местной администрации или другом органе), в других нет. Этот сервис не может знать, что действует в вашем случае: всегда проверяйте местные правила перед продажей билетов. Пошаговые руководства по адресу {como_fazer} объясняют, как организовать лотерею. Генератор лотерей помогает оформить, пронумеровать и провести розыгрыш; это не юридическая консультация."),
     ],
     "tr": [
         ("Çekiliş Oluşturucu gerçekten ücretsiz mi?",
@@ -376,8 +376,8 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "{n_linguas} dilde, tarayıcınızın diline göre otomatik seçilir (üst bilgideki seçiciden değiştirilir); her dilin kendi adresi vardır, örneğin İngilizce için /en."),
         ("Windows uygulaması bu siteden farklı mı?",
          "Aynı üretim motorunu kullanır (aynı sayfa düzeni ve numaralandırma), ama kurulduktan sonra internetsiz çalışan ayrı bir programdır; bazı özellikler sadece sitede (şablon düzenleyici, paylaşılabilir bağlantılı çekiliş), bazıları sadece uygulamada vardır (isteği kendi dosyasına kaydetme)."),
-        ("Çekiliş için lisansa ihtiyacım var mı?",
-         "Bu, ülkenizin veya bölgenizin yasasına bağlıdır ve bu servis bunu garanti edemez: bilet satmadan önce her zaman yerel yetkiliye danışın. Çekiliş Oluşturucu tasarlamaya, numaralandırmaya ve çekmeye yardımcı olur; hukuki tavsiye değildir."),
+        ("Çekiliş için izin veya ruhsat gerekir mi?",
+         "Bu; ülkeye, bölgeye ve çoğu zaman belediyeye bağlıdır: bazı yerlerde izin veya ruhsat almak gerekir (örneğin belediyeden ya da başka bir makamdan), bazı yerlerde gerekmez. Bu hizmet sizin durumunuzu bilemez: bilet satmadan önce her zaman yerel kuralları kontrol edin. {como_fazer} adresindeki adım adım rehberler bir çekilişin nasıl düzenleneceğini anlatır. Çekiliş Oluşturucu tasarım, numaralandırma ve çekilişte yardımcı olur; hukuki tavsiye değildir."),
     ],
     "zh": [
         ("抽奖券生成器真的免费吗？",
@@ -402,8 +402,8 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "支持 {n_linguas} 种语言，会根据浏览器语言自动选择（可在页头的选择器中切换）；每种语言都有自己的网址，例如英语是 /en。"),
         ("Windows 应用和这个网站不一样吗？",
          "它使用同一套生成引擎（相同的排版和编号方式），但是一个独立安装后可离线运行的程序；有些功能只有网站才有（模板编辑器、带分享链接的开奖），有些只有应用才有（把请求保存成自己的文件）。"),
-        ("办抽奖需要许可证吗？",
-         "这取决于您所在国家或地区的法律，本服务无法为此做出保证：卖票前请务必先咨询当地主管部门。抽奖券生成器只帮助设计、编号和开奖，不构成法律意见。"),
+        ("办抽奖需要许可或批准吗？",
+         "这取决于国家、地区，往往还取决于所在城市或市镇：有些地方需要申请许可或批准（例如向市政府或其他主管部门申请），有些地方则不需要。本服务无法知道您的具体情况：卖票前请务必先查清当地规定。{como_fazer} 上的分步指南介绍了如何组织抽奖。抽奖券生成器只帮助设计、编号和开奖，不构成法律意见。"),
     ],
     "ja": [
         ("くじ券ジェネレーターは本当に無料ですか？",
@@ -428,8 +428,8 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "{n_linguas} の言語に対応し、ブラウザの言語から自動的に選ばれます（ヘッダーのセレクターで切り替え可能）。各言語には専用のアドレスがあり、たとえば英語は /en です。"),
         ("Windows版アプリはこのサイトと違いますか？",
          "同じ生成エンジン（同じ用紙レイアウトと番号付け）を使いますが、別のプログラムとしてインストールし、その後はインターネットなしで動作します。テンプレートエディターや共有リンク付きの抽選などサイト限定の機能もあれば、依頼を専用ファイルとして保存するなどアプリ限定の機能もあります。"),
-        ("くじを行うのに許可は必要ですか？",
-         "それはお住まいの国や地域の法律によるため、このサービスでは保証できません。券を売る前に必ず地元の当局に確認してください。くじ券ジェネレーターはデザイン、番号付け、抽選を手伝うだけで、法的な助言ではありません。"),
+        ("くじを行うのに許可や届け出は必要ですか？",
+         "国や地域、そして多くの場合は市区町村によって異なります。許可や届け出（たとえば市役所やその他の当局への）が必要な場所もあれば、不要な場所もあります。このサービスではお客様の場合がどうかは分かりません。券を売る前に必ず地元のルールを確認してください。{como_fazer} の手順ガイドで、くじの準備の仕方を説明しています。くじ券ジェネレーターはデザイン、番号付け、抽選を手伝うだけで、法的な助言ではありません。"),
     ],
     "ko": [
         ("추첨권 생성기는 정말 무료인가요?",
@@ -454,8 +454,8 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "{n_linguas}개 언어로 제공되며, 브라우저 언어에 따라 자동으로 선택됩니다(헤더의 선택기에서 변경 가능). 각 언어는 고유한 주소를 가지며, 예를 들어 영어는 /en입니다."),
         ("Windows 앱은 이 사이트와 다른가요?",
          "같은 생성 엔진(같은 용지 배치와 번호 매기기)을 사용하지만, 설치 후 인터넷 없이 실행되는 별도의 프로그램입니다. 템플릿 편집기나 공유 링크가 있는 추첨처럼 사이트에만 있는 기능도 있고, 요청을 자체 파일로 저장하는 것처럼 앱에만 있는 기능도 있습니다."),
-        ("추첨을 하려면 허가가 필요한가요?",
-         "이는 거주 국가나 지역의 법률에 따라 다르며, 이 서비스가 이를 보장할 수는 없습니다. 응모권을 팔기 전에 항상 지역 당국에 확인하세요. 추첨권 생성기는 디자인, 번호 매기기, 추첨을 돕는 것일 뿐 법률 자문이 아닙니다."),
+        ("추첨을 하려면 허가나 승인이 필요한가요?",
+         "국가, 지역, 그리고 흔히 지방자치단체에 따라 다릅니다. 어떤 곳에서는 허가나 승인(예: 시청이나 다른 기관)이 필요하고, 어떤 곳에서는 필요하지 않습니다. 이 서비스는 귀하의 경우가 어떤지 알 수 없으니, 응모권을 팔기 전에 항상 지역 규정을 확인하세요. {como_fazer}의 단계별 안내에서 추첨을 준비하는 방법을 설명합니다. 추첨권 생성기는 디자인, 번호 매기기, 추첨을 돕는 것일 뿐 법률 자문이 아닙니다."),
     ],
     "hi": [
         ("क्या रैफ़ल जनरेटर सच में मुफ़्त है?",
@@ -480,8 +480,8 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "{n_linguas} भाषाओं में, जो आपके ब्राउज़र की भाषा से अपने आप चुनी जाती हैं (हेडर के सेलेक्टर में बदली जा सकती हैं); हर भाषा का अपना पता है, जैसे अंग्रेज़ी के लिए /en।"),
         ("क्या Windows ऐप इस साइट से अलग है?",
          "यह वही जनरेशन इंजन इस्तेमाल करता है (वही शीट लेआउट और नंबरिंग), लेकिन यह अलग प्रोग्राम है जो इंस्टॉल होने के बाद इंटरनेट के बिना चलता है; कुछ सुविधाएँ सिर्फ़ साइट पर हैं (टेम्पलेट एडिटर, शेयर करने योग्य लिंक वाला ड्रॉ) और कुछ सिर्फ़ ऐप में (अनुरोध को अपनी फ़ाइल में सहेजना)।"),
-        ("क्या रैफ़ल के लिए लाइसेंस चाहिए?",
-         "यह आपके देश या क्षेत्र के कानून पर निर्भर करता है, जिसकी यह सेवा गारंटी नहीं दे सकती: टिकट बेचने से पहले हमेशा अपने स्थानीय प्रशासन से पुष्टि करें। रैफ़ल जनरेटर डिज़ाइन, नंबरिंग और ड्रॉ में मदद करता है; यह कानूनी सलाह नहीं है।"),
+        ("क्या रैफ़ल के लिए अनुमति या लाइसेंस चाहिए?",
+         "यह देश, क्षेत्र और अक्सर नगरपालिका पर निर्भर करता है: कुछ जगहों पर अनुमति या लाइसेंस लेना पड़ता है (जैसे नगर निकाय या किसी अन्य प्राधिकरण से), कुछ जगहों पर नहीं। यह सेवा नहीं जान सकती कि आप पर क्या लागू होता है: टिकट बेचने से पहले हमेशा स्थानीय नियम जाँच लें। {como_fazer} पर चरण-दर-चरण गाइड बताते हैं कि रैफ़ल कैसे आयोजित करें। रैफ़ल जनरेटर डिज़ाइन, नंबरिंग और ड्रॉ में मदद करता है; यह कानूनी सलाह नहीं है।"),
     ],
 }
 
@@ -492,7 +492,7 @@ DADOS["pt-br"] = _ptbr.derivar_tudo(DADOS["pt"])      # o portugues do Brasil de
 N_PERGUNTAS = len(DADOS["pt"])
 
 
-def _valores() -> dict:
+def _valores(lingua: str = "pt") -> dict:
     """Os valores dos marcadores: a configuracao do servico, nunca inventados (como `textos_legais._valores`)."""
     milhares = lambda n: f"{n:,}".replace(",", " ")  # noqa: E731
     return {
@@ -501,11 +501,14 @@ def _valores() -> dict:
         "upload_mb": config.limite_upload_mb(),
         "max_qr": milhares(config.max_numeros_qr()),
         "n_linguas": len(i18n.LINGUAS),
+        # o endereco dos guias na lingua da pagina (como `seo.caminho_na_lingua`; `seo` importa este modulo, por isso nao se importa aqui)
+        "como_fazer": "/como-fazer" if lingua == "pt" else f"/{lingua}/como-fazer",
     }
 
 
 def perguntas(lingua: str = "pt") -> list[dict]:
     """As perguntas e respostas na `lingua` (portugues se nao houver), com os {marcadores} ja preenchidos."""
-    pares = DADOS.get(lingua) or DADOS["pt"]
-    valores = _valores()
+    lingua = lingua if lingua in DADOS else "pt"
+    pares = DADOS[lingua]
+    valores = _valores(lingua)
     return [{"pergunta": p.format_map(valores), "resposta": r.format_map(valores)} for p, r in pares]
