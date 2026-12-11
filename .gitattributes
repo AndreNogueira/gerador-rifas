@@ -1,4 +1,4 @@
-# Fins de linha: LF no repositório e no disco, em qualquer sistema (o Biome e o CI esperam LF).
+# Fins de linha: LF no repositÃ³rio e no disco, em qualquer sistema (o Biome e o CI esperam LF).
 * text=auto eol=lf
 *.png binary
 *.jpg binary
@@ -8,3 +8,4 @@
 *.ps1 text eol=crlf
 *.bat text eol=crlf
 *.cmd text eol=crlf
+graphify-out/graph.json merge=graphify

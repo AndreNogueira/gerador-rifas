@@ -234,6 +234,12 @@ def adsense_slot() -> str:
     return v if adsense_cliente() and re.fullmatch(r"\d{6,20}", v) else ""
 
 
+def clarity_ativo() -> bool:
+    """Se o Microsoft Clarity (gravação de sessões anónimas, id fixo `zqi1nwj6ux`, não é segredo) deve correr: só no Render (`RENDER=true`), nunca em
+    testes nem em `localhost`, para não mandar sessões falsas para o projeto Clarity."""
+    return os.environ.get("RENDER", "").strip().lower() == "true"
+
+
 def google_verificacao() -> str:
     """O codigo de verificacao do Google Search Console (so o valor do `content` da etiqueta `google-site-verification`): GOOGLE_VERIFICACAO.
     E publico por natureza (vai no HTML da pagina inicial), mas nao se poe no repositorio. Invalido ou vazio = sem etiqueta."""

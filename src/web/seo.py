@@ -426,6 +426,7 @@ def _artigo(pagina: Pagina, base: str, lg: str) -> dict | None:
 
 
 ADSENSE_JS = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+CLARITY_ID = "zqi1nwj6ux"                                     # Microsoft Clarity: id publico (vai no HTML), nao e segredo
 
 
 def cabecalho(pagina: Pagina, base: str, lg: str = "pt") -> str:
@@ -472,6 +473,14 @@ def cabecalho(pagina: Pagina, base: str, lg: str = "pt") -> str:
     cliente = config.adsense_cliente()
     if cliente and pagina.indexavel:                         # AdSense (so com ADSENSE_CLIENTE): o script traz tambem a mensagem de consentimento do EEE
         linhas.append(f'<script async src="{ADSENSE_JS}?client={_e(cliente)}" crossorigin="anonymous"></script>')
+    if config.clarity_ativo() and pagina.indexavel:           # Microsoft Clarity (so no Render): grava sessoes anonimas para entender o uso do site
+        linhas.append(
+            "<script>(function(c,l,a,r,i,t,y){"
+            "c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};"
+            't=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i+"?ref=bwt";'
+            "y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);"
+            f'}})(window, document, "clarity", "script", "{CLARITY_ID}");</script>'
+        )
     if pagina.caminho == "/":
         verificacao = config.google_verificacao()
         if verificacao:                                      # Search Console: o Google procura-a na pagina inicial
