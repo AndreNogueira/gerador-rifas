@@ -22,6 +22,10 @@ CAMINHOS.update({"numerar": "/como-numerar-bilhetes-de-rifa", "sorteio": "/sorte
 NOMES = tuple(DADOS)
 for _nome in DADOS:
     DADOS[_nome]["pt-br"] = _ptbr.derivar_tudo(DADOS[_nome]["pt"])      # o portugues do Brasil deriva-se do de Portugal (core/ptbr.py)
+
+# "Como fazer uma rifa para a escola" nao tem nenhuma palavra que o glossario troque: o titulo saia identico em pt e pt-br
+# (M7.title.duplicate_across_urls, M7.description.duplicate_across_urls entre `/rifas-para-escolas` e `/pt-br/rifas-para-escolas`).
+DADOS["escolas"]["pt-br"]["titulo"] = "Como organizar uma rifa na escola"
 N_PASSOS, N_DICAS = 5, 3
 INDICE = "/como-fazer"                                # a pagina que lista todos os guias e liga a cada um (e cada guia liga de volta)
 

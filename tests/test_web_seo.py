@@ -335,7 +335,8 @@ def _grafo(html):
     return next(b for b in blocos if "@graph" in b and any(n.get("@type") == "Article" for n in b["@graph"]))
 
 
-def test_os_guias_tem_article_nunca_howto(publico):
+def test_os_guias_tem_article_nunca_howto(publico, monkeypatch, tmp_path):
+    monkeypatch.setattr(seo, "CAMINHO_DATAS_GUIAS", tmp_path / "sem-guia_datas.json")   # sem o ficheiro gerado no deploy
     base = URL
     h = publico.get("/rifas-para-escolas").text
     grafo = _grafo(h)
@@ -367,6 +368,22 @@ def test_todos_os_guias_tem_data_de_modificacao_honesta_no_ficheiro():
     for nome, data in guias.DATAS_MODIFICACAO.items():
         assert re.fullmatch(r"\d{4}-\d{2}-\d{2}", data), (nome, data)
         assert data >= guias.DATAS_CRIACAO[nome], (nome, data)
+
+
+def test_o_dateModified_usa_o_ficheiro_gerado_no_deploy_quando_existe(publico, monkeypatch, tmp_path):
+    caminho = tmp_path / "guia_datas.json"
+    caminho.write_text(json.dumps({"escolas": "2099-01-02"}), encoding="utf-8")
+    monkeypatch.setattr(seo, "CAMINHO_DATAS_GUIAS", caminho)
+    artigo = next(n for n in _grafo(publico.get("/rifas-para-escolas").text)["@graph"] if n["@type"] == "Article")
+    assert artigo["dateModified"] == "2099-01-02"
+
+
+def test_o_dateModified_ignora_uma_data_sem_formato_iso_no_ficheiro_gerado(publico, monkeypatch, tmp_path):
+    caminho = tmp_path / "guia_datas.json"
+    caminho.write_text(json.dumps({"escolas": "lixo"}), encoding="utf-8")
+    monkeypatch.setattr(seo, "CAMINHO_DATAS_GUIAS", caminho)
+    artigo = next(n for n in _grafo(publico.get("/rifas-para-escolas").text)["@graph"] if n["@type"] == "Article")
+    assert artigo["dateModified"] == guias.DATAS_MODIFICACAO["escolas"]
 
 
 def test_o_autor_do_artigo_so_aparece_com_responsavel_configurado(publico, monkeypatch):

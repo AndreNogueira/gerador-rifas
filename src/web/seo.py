@@ -91,7 +91,7 @@ def _nome_tutorial(lg: str) -> str:
 def _nome_video(lg: str) -> str:
     # mesma razao do pt-br do tutorial: sem isto o <title> de /video saia igual em pt e pt-br (M7.title.duplicate_across_urls).
     base = _nome_pagina("mi_video")(lg)
-    return f"{base} do Gerador" if lg == "pt-br" else base
+    return f"{base} em PDF" if lg == "pt-br" else base
 
 
 def _nome_comofazer(lg: str) -> str:
@@ -132,9 +132,14 @@ def _corpo_tutorial(lg: str) -> str:
     with i18n.com_lingua(lg):
         topicos = tutorial.lista_de_topicos("web")
     secoes = "".join(f"<section><h2>{html.escape(titulo)}</h2>{_paragrafos(txt)}</section>" for _, titulo, txt, _ in topicos)
-    # ligacao em corpo (fora do <nav>) para /video: contam as duas como «in-body» (M10.contextual.too_few_inbody_links).
+    # ligacoes em corpo (fora do <nav>) para /video e /como-fazer: com a de `_voltar` chegam as 3 que o audit exige para nao
+    # contar «poucas ligacoes de conteudo» (M10.contextual.too_few_inbody_links, MIN_CONTEXTUAL_LINKS=3 no checker).
     video_html = f'<p><a href="{_l(lg, "/video")}">{html.escape(_nome_pagina("mi_video")(lg))}</a></p>'
-    return f"<h1>{html.escape(_nome_pagina('tut_titulo')(lg))}</h1><p>{html.escape(texto('d_tutorial', lg))}</p>{secoes}{video_html}{_voltar(lg)}"
+    comofazer_html = f'<p><a href="{_l(lg, guias.INDICE)}">{html.escape(_nome_pagina("web_comofazer_titulo")(lg))}</a></p>'
+    return (
+        f"<h1>{html.escape(_nome_pagina('tut_titulo')(lg))}</h1><p>{html.escape(texto('d_tutorial', lg))}</p>{secoes}"
+        f"{video_html}{comofazer_html}{_voltar(lg)}"
+    )
 
 
 def _corpo_video(lg: str) -> str:
@@ -472,8 +477,10 @@ def _artigo(pagina: Pagina, base: str, lg: str) -> dict | None:
     data = guias.DATAS_CRIACAO.get(nome)
     if data:
         artigo["datePublished"] = data
-    data_mod = _datas_guias().get(nome) or guias.DATAS_MODIFICACAO.get(nome)
-    if data_mod:
+    data_mod = _datas_guias().get(nome, "")
+    if not _DATA_ISO.fullmatch(data_mod):
+        data_mod = guias.DATAS_MODIFICACAO.get(nome, "")
+    if _DATA_ISO.fullmatch(data_mod):
         artigo["dateModified"] = data_mod
     responsavel = config.responsavel()
     if responsavel:

@@ -137,11 +137,11 @@ function Aplicacao() {
     const nome = t("app_nome");
     const traduzidas: Record<string, string> = {
       "/tutorial": `${t("tut_titulo")} — ${CLAUSULA_TUTORIAL[lingua] ?? CLAUSULA_TUTORIAL.en}`,
-      "/video": t("mi_video"),
+      "/video": lingua === "pt-br" ? `${t("mi_video")} em PDF` : t("mi_video"),
       "/sobre": t("mi_sobre"),
       "/sorteio": t("web_sorteio"),
       "/editor": t("web_editor"),
-      "/como-fazer": t("web_comofazer_titulo"),
+      "/como-fazer": lingua === "pt-br" ? `${t("web_comofazer_titulo")} grátis` : t("web_comofazer_titulo"),
       "/perguntas-frequentes": t("web_faq"),
       "/precario": t("web_precario_titulo"),
       "/calculadora-de-rifa": t("web_calculadora"),
