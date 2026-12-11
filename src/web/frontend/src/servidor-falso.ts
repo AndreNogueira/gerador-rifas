@@ -5,7 +5,7 @@ import type { Campos, Sessao, Trabalho } from "./api";
 /** O `<title>` da página inicial (`/api/titulo-inicial`): o mesmo texto rico que o servidor já põe no HTML estático (`seo.ROTAS["/"]`,
  * fora de `TEXTOS`/`/api/textos` de propósito — ver `seo_textos.py`). */
 export const TITULO_INICIAL: Record<string, string> = {
-  pt: "Gerador de Rifas: rifas numeradas em PDF a partir do Canva",
+  pt: "Gerador de Rifas: bilhetes numerados em PDF do seu Canva",
   en: "Raffle Generator: numbered raffle tickets as PDF from Canva",
 };
 

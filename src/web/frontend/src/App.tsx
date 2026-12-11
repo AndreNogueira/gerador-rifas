@@ -81,7 +81,7 @@ function Aplicacao() {
   // o formulário vive aqui para não se perder ao ir ao tutorial e voltar
   const formulario = useFormulario(sessao);
 
-  // o título da página inicial («Gerador de Rifas: rifas numeradas em PDF a partir do Canva») não vem de `/api/textos`
+  // o título da página inicial («Gerador de Rifas: bilhetes numerados em PDF do seu Canva») não vem de `/api/textos`
   // (vive em `seo_textos`, de propósito fora dali: ver `app.py`); pede-se à parte na língua escolhida, o mesmo que o
   // servidor já põe no HTML estático (sem isto o <title> ficava só «Gerador de Rifas» depois de montar — regressão
   // de SEO: `App.tsx` não tinha entrada para "/" no mapa de títulos).

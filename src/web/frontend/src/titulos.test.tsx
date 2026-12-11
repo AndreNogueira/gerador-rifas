@@ -26,7 +26,7 @@ describe("título do separador", () => {
     abrir();
     // a página inicial tem o título rico de SEO (o mesmo que o servidor já põe no HTML estático), não só o nome da app
     await waitFor(() =>
-      expect(document.title).toBe("Gerador de Rifas: rifas numeradas em PDF a partir do Canva"),
+      expect(document.title).toBe("Gerador de Rifas: bilhetes numerados em PDF do seu Canva"),
     );
     await userEvent.click(await screen.findByTestId("nav-ajuda"));
     await userEvent.click(screen.getByTestId("nav-tutorial"));
