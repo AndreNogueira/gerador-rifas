@@ -148,7 +148,15 @@ export function Video() {
 }
 
 /** «Acerca de»: o texto da app Windows, sem a linha das bibliotecas dela (aqui são outras). */
-export function Sobre({ versao, responsavel }: { versao: string; responsavel: string }) {
+export function Sobre({
+  versao,
+  responsavel,
+  contacto,
+}: {
+  versao: string;
+  responsavel: string;
+  contacto: boolean;
+}) {
   const { t } = useI18n();
   const app = t("app_nome");
   // a 1.ª linha do texto da app («Nome» e «Versão x.y.z») é o subtítulo; o texto comprido de «Acerca de» é só do site (a app Windows usa o curto)
@@ -156,8 +164,9 @@ export function Sobre({ versao, responsavel }: { versao: string; responsavel: st
   const base = t("web_sobre_corpo", { app })
     .split("\n\n")
     .filter((p) => p.trim());
-  // «Quem o faz» só aparece com RESPONSAVEL configurado no servidor (o mesmo nome dos Termos/Privacidade: nunca inventado nem vindo do código)
-  const paragrafos = responsavel ? [...base, t("web_sobre_quem", { app, nome: responsavel })] : base;
+  // «Quem o faz» logo a seguir ao subtítulo, não ao fundo (M16.transparency.contact_not_visible); só com RESPONSAVEL configurado
+  // no servidor (o mesmo nome dos Termos/Privacidade: nunca inventado nem vindo do código)
+  const paragrafos = responsavel ? [t("web_sobre_quem", { app, nome: responsavel }), ...base] : base;
   return (
     <div className="pagina">
       <section className="cartao sobre">
@@ -183,6 +192,18 @@ export function Sobre({ versao, responsavel }: { versao: string; responsavel: st
           })}
         </div>
         <p className="suave">FastAPI · React · pypdf · pypdfium2 · Pillow</p>
+        {/* a ligação ao endereço real fica só em "/contacto" (nunca o e-mail aqui); M10.contextual.too_few_inbody_links: mais duas */}
+        {contacto && (
+          <p>
+            <Ligacao para="/contacto">{t("web_contacto")}</Ligacao>
+          </p>
+        )}
+        <p>
+          <Ligacao para="/tutorial">{t("tut_titulo")}</Ligacao>
+        </p>
+        <p>
+          <Ligacao para="/como-fazer">{t("web_comofazer_titulo")}</Ligacao>
+        </p>
         <Voltar />
       </section>
     </div>

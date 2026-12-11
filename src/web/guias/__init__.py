@@ -7,6 +7,10 @@ no HTML estático. As regras de licença de uma rifa variam por país e por tipo
 """
 from __future__ import annotations
 
+import json
+import re
+from pathlib import Path
+
 from core import ptbr as _ptbr
 
 from ..seo_textos import sobreposto
@@ -47,6 +51,30 @@ DATAS_MODIFICACAO: dict[str, str] = {
 }
 
 
+_DATA_ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+CAMINHO_DATAS_GUIAS = Path(__file__).parent.parent / "guia_datas.json"
+
+
+def datas_guias() -> dict[str, str]:
+    """{nome do guia: data «YYYY-MM-DD» do ultimo commit}, gerado no deploy (`deploy.yml`, antes do `docker build`, onde ainda ha `.git`:
+    a imagem nao o leva). Sem o ficheiro (desenvolvimento local, testes): {}. Fonte unica usada tambem pelo `lastmod` do sitemap (`seo.py`)."""
+    try:
+        dados = json.loads(CAMINHO_DATAS_GUIAS.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return {}
+    return dados if isinstance(dados, dict) else {}
+
+
+def data_modificacao(nome: str) -> str:
+    """A `dateModified` honesta de um guia (usada no `Article` JSON-LD, no texto visivel do guia e na API `/api/guia/{nome}`: uma so
+    fonte, nunca tres datas a poderem divergir). Prefere a data do deploy (`datas_guias`); sem ela cai em `DATAS_MODIFICACAO`, fixada a frio."""
+    data = datas_guias().get(nome, "")
+    if _DATA_ISO.fullmatch(data):
+        return data
+    data = DATAS_MODIFICACAO.get(nome, "")
+    return data if _DATA_ISO.fullmatch(data) else ""
+
+
 def resumo(intro: str, maximo: int = 170) -> str:
     """A primeira frase da introducao (ate ao primeiro ponto final), cortada em `maximo` letras: o que se mostra ao lado de cada guia no indice."""
     for fim in (". ", "。", "! ", "? "):
@@ -84,4 +112,5 @@ def guia(nome: str, lingua: str = "pt") -> dict:
     ed = lambda chave, valor: sobreposto(f"guia.{nome}.{chave}", lingua) or valor  # noqa: E731
     return {"titulo": ed("titulo", g["titulo"]), "intro": ed("intro", g["intro"]),
             "passos": [{"titulo": ed(f"passo{i}.titulo", p["titulo"]), "texto": ed(f"passo{i}.texto", p["texto"])} for i, p in enumerate(g["passos"], 1)],
-            "dicas": [ed(f"dica{i}", d) for i, d in enumerate(g["dicas"], 1)], "fim": ed("fim", g["fim"])}
+            "dicas": [ed(f"dica{i}", d) for i, d in enumerate(g["dicas"], 1)], "fim": ed("fim", g["fim"]),
+            "data_modificacao": data_modificacao(nome)}

@@ -151,6 +151,7 @@ export interface GuiaDeTexto {
   passos: { titulo: string; texto: string }[];
   dicas: string[];
   fim: string;
+  data_modificacao: string;
 }
 /** Um guia «como fazer» na lista (o índice e as ligações entre guias): o título e o resumo na língua escolhida. */
 export interface GuiaNaLista {

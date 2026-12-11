@@ -130,8 +130,12 @@ def test_a_pagina_inicial_tem_dados_estruturados_validos(publico):
     site = grafo["WebSite"]
     assert site["url"] == f"{URL}/" and "potentialAction" not in site
     assert site["@id"] == f"{URL}/#website" and site["publisher"] == {"@id": f"{URL}/#organizacao"}
-    for caminho in ("/tutorial", "/video", "/sobre", "/sorteio", "/editor", "/termos", "/privacidade", "/contacto", "/changelog"):
+    for caminho in ("/sorteio", "/editor", "/termos", "/privacidade", "/contacto", "/changelog"):
         assert "ld+json" not in publico.get(caminho).text
+    for caminho in ("/tutorial", "/video", "/sobre"):                        # so BreadcrumbList + WebPage (M5, M6): sem outros tipos
+        h = publico.get(caminho).text
+        blocos = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h)]
+        assert {b["@type"] for b in blocos} <= {"BreadcrumbList", "WebPage"}
 
 
 def test_o_tutorial_leva_o_texto_real_de_todos_os_topicos(publico):
@@ -183,7 +187,7 @@ def test_sitemap_usa_a_data_do_guia_quando_o_deploy_a_gerou(publico, tmp_path, m
     (como aqui, por omissao) todas as paginas usam a data global, ver `test_sitemap_tem_lastmod_da_versao_atual`."""
     alvo = tmp_path / "guia_datas.json"
     alvo.write_text(json.dumps({"escolas": "2026-01-15", "numerar": "nao-e-uma-data"}), encoding="utf-8")
-    monkeypatch.setattr(seo, "CAMINHO_DATAS_GUIAS", alvo)
+    monkeypatch.setattr(guias, "CAMINHO_DATAS_GUIAS", alvo)
     r = publico.get("/sitemap.xml")
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     raiz = ElementTree.fromstring(r.text)
@@ -326,7 +330,8 @@ def test_as_migalhas_de_pao_dos_guias_e_do_indice():
     en = migalhas(seo.renderizar(html_base, seo.ROTAS["/rifas-para-escolas"], base, "en"))
     assert en["itemListElement"][2]["item"] == f"{base}/en/rifas-para-escolas"
     assert len(migalhas(seo.renderizar(html_base, seo.ROTAS["/como-fazer"], base, "pt"))["itemListElement"]) == 2
-    assert not re.findall(r"BreadcrumbList", seo.renderizar(html_base, seo.ROTAS["/tutorial"], base, "pt"))                              # só nos guias e no índice
+    tut = migalhas(seo.renderizar(html_base, seo.ROTAS["/tutorial"], base, "pt"))                 # M5.breadcrumblist.missing: pagina de 1 nivel
+    assert [i["name"] for i in tut["itemListElement"]] == ["Gerador de Rifas", "Tutorial"] and len(tut["itemListElement"]) == 2
 
 
 # ------------------------------------------------------------------ Article (D1) e Organization (D2)
@@ -336,7 +341,7 @@ def _grafo(html):
 
 
 def test_os_guias_tem_article_nunca_howto(publico, monkeypatch, tmp_path):
-    monkeypatch.setattr(seo, "CAMINHO_DATAS_GUIAS", tmp_path / "sem-guia_datas.json")   # sem o ficheiro gerado no deploy
+    monkeypatch.setattr(guias, "CAMINHO_DATAS_GUIAS", tmp_path / "sem-guia_datas.json")   # sem o ficheiro gerado no deploy
     base = URL
     h = publico.get("/rifas-para-escolas").text
     grafo = _grafo(h)
@@ -373,7 +378,7 @@ def test_todos_os_guias_tem_data_de_modificacao_honesta_no_ficheiro():
 def test_o_dateModified_usa_o_ficheiro_gerado_no_deploy_quando_existe(publico, monkeypatch, tmp_path):
     caminho = tmp_path / "guia_datas.json"
     caminho.write_text(json.dumps({"escolas": "2099-01-02"}), encoding="utf-8")
-    monkeypatch.setattr(seo, "CAMINHO_DATAS_GUIAS", caminho)
+    monkeypatch.setattr(guias, "CAMINHO_DATAS_GUIAS", caminho)
     artigo = next(n for n in _grafo(publico.get("/rifas-para-escolas").text)["@graph"] if n["@type"] == "Article")
     assert artigo["dateModified"] == "2099-01-02"
 
@@ -381,7 +386,7 @@ def test_o_dateModified_usa_o_ficheiro_gerado_no_deploy_quando_existe(publico, m
 def test_o_dateModified_ignora_uma_data_sem_formato_iso_no_ficheiro_gerado(publico, monkeypatch, tmp_path):
     caminho = tmp_path / "guia_datas.json"
     caminho.write_text(json.dumps({"escolas": "lixo"}), encoding="utf-8")
-    monkeypatch.setattr(seo, "CAMINHO_DATAS_GUIAS", caminho)
+    monkeypatch.setattr(guias, "CAMINHO_DATAS_GUIAS", caminho)
     artigo = next(n for n in _grafo(publico.get("/rifas-para-escolas").text)["@graph"] if n["@type"] == "Article")
     assert artigo["dateModified"] == guias.DATAS_MODIFICACAO["escolas"]
 
@@ -392,7 +397,8 @@ def test_o_autor_do_artigo_so_aparece_com_responsavel_configurado(publico, monke
     assert "author" not in artigo
     monkeypatch.setenv("RESPONSAVEL", "Ana Silva")
     artigo = next(n for n in _grafo(publico.get("/rifas-para-escolas").text)["@graph"] if n["@type"] == "Article")
-    assert artigo["author"] == {"@type": "Person", "name": "Ana Silva"}
+    assert artigo["author"] == {"@type": "Person", "@id": f"{URL}/#fundador", "name": "Ana Silva", "jobTitle": "Founder",
+                                 "sameAs": ["https://github.com/AndreNogueira/", "https://www.linkedin.com/in/andr%C3%A9-nogueira-b4b91a9a/"]}
 
 
 def test_a_organizacao_tem_sameas_e_so_tem_founder_e_contactpoint_configurados(publico, monkeypatch):
@@ -408,7 +414,7 @@ def test_a_organizacao_tem_sameas_e_so_tem_founder_e_contactpoint_configurados(p
     monkeypatch.setenv("CONTACTO_EMAIL", "ola@exemplo.pt")
     org = next(json.loads(x)["@graph"] for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', publico.get("/").text) if '"@type":"WebApplication"' in x)
     org = next(n for n in org if n["@type"] == "Organization")
-    assert org["founder"] == {"@type": "Person", "name": "Ana Silva",
+    assert org["founder"] == {"@type": "Person", "@id": f"{URL}/#fundador", "name": "Ana Silva", "jobTitle": "Founder",
                                "sameAs": ["https://github.com/AndreNogueira/", "https://www.linkedin.com/in/andr%C3%A9-nogueira-b4b91a9a/"]}
     assert org["contactPoint"] == {"@type": "ContactPoint", "email": "ola@exemplo.pt", "contactType": "customer support"}
 

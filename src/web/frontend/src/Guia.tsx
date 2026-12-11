@@ -1,9 +1,14 @@
 import { useEffect, useState } from "react";
 import { api, ErroApi, type GuiaDeTexto } from "./api";
+import { formatarData } from "./dataSorteio";
 import { OutrosGuias } from "./IndiceGuias";
 import { useI18n } from "./i18n";
 import { Voltar } from "./paginas";
 import { Ligacao } from "./rota";
+
+/** Guias com palavras suficientes (M11.summary.missing_tldr) para valer um resumo logo a seguir ao título: derivado dos próprios passos
+ * (nunca texto novo), nunca inventado. */
+const COM_RESUMO = new Set(["escolas"]);
 
 /** Os caminhos dos guias «como fazer» (`web/guias`): o nome na API e o URL (o servidor tem a mesma tabela em `guias.CAMINHOS`). */
 export const GUIAS: Record<string, string> = {
@@ -32,7 +37,7 @@ const FERRAMENTA_DO_GUIA: Record<string, { caminho: string; chave: string }> = {
  * «Como fazer uma rifa para a escola / a associação»: texto escrito (título, introdução, 5 passos e 3 dicas) na língua escolhida, que o servidor
  * também põe no HTML estático para os motores de pesquisa, e ligações para o gerador, o editor e o tutorial.
  */
-export function Guia({ nome }: { nome: string }) {
+export function Guia({ nome, responsavel }: { nome: string; responsavel: string }) {
   const { lingua, t } = useI18n();
   const [guia, setGuia] = useState<GuiaDeTexto | null>(null);
   const [erro, setErro] = useState("");
@@ -60,6 +65,23 @@ export function Guia({ nome }: { nome: string }) {
         {!guia && !erro && <p aria-busy="true">…</p>}
         {guia && (
           <>
+            <p className="suave guia-meta">
+              {responsavel && (
+                <Ligacao para="/sobre" data-testid="guia-autor">
+                  {t("web_guia_por", { nome: responsavel })}
+                </Ligacao>
+              )}
+              {guia.data_modificacao && (
+                <time dateTime={guia.data_modificacao} data-testid="guia-data">
+                  {t("web_guia_atualizado", { data: formatarData(guia.data_modificacao, "longo", lingua) })}
+                </time>
+              )}
+            </p>
+            {COM_RESUMO.has(nome) && (
+              <p className="suave guia-resumo" data-testid="guia-resumo">
+                {guia.passos.map((p) => p.titulo).join(" · ")}
+              </p>
+            )}
             <p className="texto-longo">{guia.intro}</p>
             <ol className="guia-passos">
               {guia.passos.map((p) => (
