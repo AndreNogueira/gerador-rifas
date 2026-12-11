@@ -1,5 +1,5 @@
-// Natal: para a rifa de Natal. Faixa verde-pinheiro com neve a cair devagar e luzinhas coloridas, bilhetes com a risca
-// de bengala doce no topo, vermelho e dourado. A neve pára com «reduzir movimento».
+// Natal: para a rifa de Natal. Faixa verde-pinheiro com neve a cair devagar e luzinhas coloridas, bilhetes com uma fita
+// vermelha, dourada e verde no topo e a risca de bengala doce na barra de progresso. A neve pára com «reduzir movimento».
 @use "../tema" as *;
 
 @include tema(natal) {
@@ -43,15 +43,16 @@
   --nav-ativo: #ffd23f;
   --nav-ativo-texto: #4a0a0e;
 
-  --botao-1: #b50f1c;
-  --botao-2: #dc2f3b;
-  --botao-sombra: 0 8px 18px -8px rgb(193 18 31 / 75%);
-  --botao-sombra-hover: 0 12px 22px -8px rgb(193 18 31 / 85%);
+  // o vermelho fica para o que apaga («Limpar tudo»); a ação principal é verde-pinheiro
+  --botao-1: #0f6b3f;
+  --botao-2: #14783f;
+  --botao-sombra: 0 8px 18px -8px rgb(15 107 63 / 75%);
+  --botao-sombra-hover: 0 12px 22px -8px rgb(15 107 63 / 85%);
   --entrega-1: #0f6b3f;
   --entrega-2: #2a9a5f;
 
-  // a risca de bengala doce no topo de cada bilhete
-  --faixa-topo: repeating-linear-gradient(135deg, #c1121f 0 9px, #ffffff 9px 18px);
+  // fita lisa vermelho-dourado-verde no topo de cada bilhete; a risca de bengala doce fica só na barra de progresso
+  --faixa-topo: linear-gradient(90deg, #c1121f, #e0a810 50%, #0f6b3f);
   --faixa-topo-altura: 9px;
   --insignia-raio: 50%;
   --insignia-rot: none;

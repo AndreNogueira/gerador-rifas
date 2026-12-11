@@ -38,10 +38,11 @@
   --nav-ativo: #ffd23f;
   --nav-ativo-texto: #4a0a14;
 
-  --botao-1: #c4122f;
-  --botao-2: #d14410;
-  --botao-sombra: 0 4px 0 #7a0a1b;
-  --botao-sombra-hover: 0 6px 0 #7a0a1b;
+  // azul das bandeirinhas: o vermelho fica para o que apaga
+  --botao-1: #2556a8;
+  --botao-2: #2f63bd;
+  --botao-sombra: 0 4px 0 #173a73;
+  --botao-sombra-hover: 0 6px 0 #173a73;
   --botao-hover: translateY(-2px);
   --botao-ativo: translateY(3px);
   --entrega-1: #1b8a7a;
