@@ -47,3 +47,6 @@ playwright-report/
 # coordenação local entre agentes e definições locais do Claude Code
 /HANDOFF.md
 /.claude/settings.local.json
+
+# cache local do graphify (/graphify)
+graphify-out/
