@@ -350,7 +350,7 @@ function Visor({
         </div>
       </div>
       {erro && (
-        <p role="status" className="cor-aviso" data-testid="previa-erro">
+        <p role="alert" className="cor-aviso" data-testid="previa-erro">
           {erro}
         </p>
       )}
