@@ -496,6 +496,9 @@ def cabecalho(pagina: Pagina, base: str, lg: str = "pt") -> str:
         verificacao = config.google_verificacao()
         if verificacao:                                      # Search Console: o Google procura-a na pagina inicial
             linhas.append(f'<meta name="google-site-verification" content="{_e(verificacao)}" />')
+        verificacao_yandex = config.yandex_verificacao()
+        if verificacao_yandex:                                # Yandex Webmaster: procura-a tambem na pagina inicial
+            linhas.append(f'<meta name="yandex-verification" content="{_e(verificacao_yandex)}" />')
         linhas.append(f'<script type="application/ld+json">{_json_ld(_dados_estruturados(base, lg))}</script>')
     return "\n    ".join(linhas)
 
@@ -610,6 +613,47 @@ def llms(base: str) -> str:
         "the ticket price.\n\n"
         "## API\n\n"
         f"- [Public API docs]({base}/api/v1/docs): batch-generate numbered tickets from one template through a documented REST API.\n"
+        f"- [Machine-readable agent instructions]({base}/agents.md): how an autonomous agent can call the public API.\n"
+    )
+
+
+def agents_md(base: str) -> str:
+    """`agents.md`: instrucoes reais para agentes autonomos usarem a API publica v1 (convencao nao oficial, nao lida pelo Google;
+    docs/API.md e a versao em portugues para humanos). So existe porque ha instrucoes de facto accionaveis (autenticacao, limites,
+    fluxo de pedido) — nao e um placeholder generico (ver M21.agents_md.missing na auditoria SEO)."""
+    return (
+        f"# {NOME} — agent instructions\n\n"
+        "This file describes how an autonomous agent (not a human browsing the site) can use this service "
+        "programmatically. For the human-facing summary, see /llms.txt. For the full reference, see "
+        f"[{base}/api/v1/docs]({base}/api/v1/docs) (OpenAPI contract at /api/v1/openapi.json).\n\n"
+        "## What this API does\n\n"
+        "Batch-generates numbered raffle-ticket PDFs from one uploaded template (Canva export or built-in gallery "
+        "design): define one or more items (a number range, optional prefixes, digit count, tickets per file), "
+        "upload the template and the digit font, start the batch, poll until done, download a ZIP.\n\n"
+        "## Authentication\n\n"
+        "Every call needs an `X-API-Key: rk_...` header. Keys are issued by the site owner on request "
+        "(there is no self-serve signup yet) — contact the address in the site's /sobre page. Each key has a "
+        "daily quota of generated ticket numbers (UTC) and a limit on concurrent batches.\n\n"
+        "## Minimal flow\n\n"
+        "```\n"
+        f"POST   {base}/api/v1/batches            {{\"items\": [{{\"name\": \"...\", \"first\": 1, \"last\": 500}}]}}\n"
+        f"PUT    {base}/api/v1/batches/<id>/template   (binary PDF or PNG/JPG)\n"
+        f"PUT    {base}/api/v1/batches/<id>/digits      (binary PNG/JPG)\n"
+        f"POST   {base}/api/v1/batches/<id>/start\n"
+        f"GET    {base}/api/v1/batches/<id>             (poll until state = done)\n"
+        f"GET    {base}/api/v1/batches/<id>/download    (ZIP)\n"
+        f"DELETE {base}/api/v1/batches/<id>\n"
+        "```\n\n"
+        "## Rules for automated callers\n\n"
+        "- Respect `429` responses: back off, don't retry in a tight loop (rate limit is per minute per key).\n"
+        "- A batch that would exceed the key's remaining daily quota is rejected before it starts, at no cost.\n"
+        "- Files are deleted automatically after a short retention window if the batch finishes and isn't "
+        "downloaded, and after a time limit if it never starts — don't rely on a batch existing indefinitely.\n"
+        "- Logo and per-ticket QR verification codes are not available through this API yet (site and Windows "
+        "app only).\n\n"
+        "## Disallowed\n\n"
+        f"Everything else on this site (`{base}/`) is a human interface, not an API — do not script interactions "
+        "with it; use /api/v1 instead. See /robots.txt for crawler rules.\n"
     )
 
 

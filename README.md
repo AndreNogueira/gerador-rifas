@@ -92,6 +92,7 @@ Passo a passo completo e mapa de onde os anúncios aparecem: [`docs/ADSENSE.md`]
 |---|---|---|
 | `PUBLIC_URL` | O endereço público do site, sem barra final (ex.: `https://rifas.exemplo.pt`), para o canónico, o Open Graph, o `hreflang` e o sitemap. Só é preciso com **domínio próprio**. | Usa o `RENDER_EXTERNAL_URL` que o Render define sozinho (`https://gerador-rifas.onrender.com`). |
 | `GOOGLE_VERIFICACAO` | O código (`content`) da etiqueta *google-site-verification* que o Search Console te dá; é escrito na página inicial. | Sem etiqueta (verifica o site por outro método). |
+| `YANDEX_VERIFICACAO` | O código (`content`) da etiqueta *yandex-verification* que o Yandex Webmaster te dá; é escrito na página inicial. | Sem etiqueta (verifica o site por outro método). |
 | `VERIFICACAO_CHAVE` | A chave (≥ 16 caracteres) que **assina** os QR dos bilhetes; a página `/v/<código>` só confirma os que ela assinou. **Nunca a mudes depois de imprimir bilhetes com QR** (deixariam de verificar). | Não há QR. |
 | `MAX_NUMEROS_QR` | O máximo de números de um pedido com QR (por omissão 10 000). | — |
 
