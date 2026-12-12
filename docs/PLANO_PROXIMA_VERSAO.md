@@ -1,4 +1,4 @@
-# Plano: próxima fase (rumo à "4.0" — monetização) e correção de planos desatualizados
+# Plano: próxima fase ("4.0" — landing, menu, navegação, cookies, calendário, etiquetas, blog, cartaz, 8 ideias, API v1) e correção de planos desatualizados
 
 **Estado em 2026-12-04 (v3.104.0).** Este documento junta três coisas: (1) uma auditoria rápida — vários `docs/PLANO_*.md` e o `ROADMAP.md`
 descrevem estado de 11-13/11-28, e o código já avançou muito mais; (2) a recomendação de qual é a "próxima versão major" real (o produto
@@ -12,7 +12,7 @@ fora do que já está nos outros planos, geradas com a lente JTBD/SCAMPER do `pr
 | `PLANO_FEATURES.md` (snapshot 11-13) | D3 (API/lote para gráficas) "difícil, por fazer" | **Feito**: `api_v1.py`, `docs/API.md`, chaves por `chaves_api.py`. Só falta decidir preço/quota. |
 | `PLANO_CONTEUDO_ADSENSE.md` §0 (11-28) | `/rifas-para-associacoes` "nunca foi reescrito" | **Feito no mesmo dia** (Changelog 3.98.0, 2026-11-28): guia reescrito com voz própria. |
 | `PLANO_CONTEUDO_ADSENSE.md` #1, #2, #3 | FAQ, calculadora, glossário "a fazer" | **Feitos**: `/perguntas-frequentes` (3.102.0), `/calculadora-de-rifa` (3.101.0), `/glossario-de-rifas` (3.100.0). |
-| `PLANO_MEMORIA.md` | Memória a crescer, recomenda `MALLOC_ARENA_MAX=2` como 1.º passo | **Já aplicado** (commit `9a387a8`, PR #171, 2026-12-04, mesmo dia). **Por fazer:** reler a tabela `sistema` por volta de 2026-12-11 para confirmar que o mínimo diário deixou de subir — é preciso ~1 semana de dados pós-fix. |
+| `PLANO_MEMORIA.md` | Memória a crescer, recomenda `MALLOC_ARENA_MAX=2` como 1.º passo | **Já aplicado** (commit `9a387a8`, PR #171, 2026-12-04, mesmo dia). **Em atraso (era para 2026-12-11, hoje é 2026-12-12):** reler a tabela `sistema` para confirmar que o mínimo diário deixou de subir — é preciso ~1 semana de dados pós-fix. |
 | `PLANO_PTBR.md` | pt-BR "por decidir" | **Feito**: `core/ptbr.py`, rotas `/pt-br/…`, `pt_br.py` em `idiomas/`. 23.ª língua ativa. |
 | `PLANO_PRECARIO.md` | preçário "proposta, 9 fases" | **Feito** (`CLAUDE.md` descreve-o como funcionalidade viva, com vales e etiquetas incluídos). |
 | `CRESCIMENTO.md` item "ligação na página de verificação do QR" | "falta 1 PR" | **Confirmado em falta**: `rotas_verificar.py` não tem nenhuma ligação ao site na página `/v/<código>`. Continua válido. |
@@ -34,12 +34,17 @@ preçário) e manter só o que falta de verdade. Um `ROADMAP.md` atualizado é, 
 - **Monitorização do `MALLOC_ARENA_MAX=2`**: reler `sistema` ~2026-12-11.
 - **D1 (contas) e D2 (packs Stripe)**: ver secção 3 — é o candidato a "próxima major".
 
-## 3. Qual é a "próxima major"
+## 3. Qual é a "próxima major" (revisto em 2026-12-12 — decisão do dono)
 
-O projeto não salta de major no semver (fica sempre `3.x.0`); "major" aqui só pode significar **o próximo salto de fase genuíno**. O
-`CLAUDE.md` já o diz: *"Serviço público e sem palavra-passe (decisão de 2026-11-07; mais tarde será pago, sem contas por agora)"*. A
-monetização (D1 contas + D2 packs pré-pagos, `PLANO_PRODUTO.md` §4) é o único item que muda a natureza do produto — tudo o resto (cartaz,
-conteúdo, correções) é incremento dentro da fase atual.
+O projeto não salta de major no semver (fica sempre `3.x.0`); "major" aqui só pode significar **o próximo salto de fase genuíno**.
+**A "4.0" já não é a monetização** — o dono decidiu (2026-12-12) que o próximo salto é o conjunto de funcionalidades da secção 6
+(landing, menu, navegação unificada, cookies, calendário, etiquetas numeradas, blog, cartaz da festa, as 8 ideias da secção 4, as
+melhorias da API v1 da secção 5). A monetização (D1 contas + D2 packs pré-pagos, `PLANO_PRODUTO.md` §4) fica **fora de 4.0**, por
+decidir depois — não se perde, só deixa de ser "a próxima" por agora.
+
+**Conflito herdado da versão anterior deste documento, ainda válido:** os guiões de vídeo do YouTube (ver `youtube-shorts/
+PLANO_EXECUCAO.md`) prometiam "sem registo, sem pagar, sem anúncios a sério", o que já não dependia da secção 4.0 original. Sem
+mudança aqui — continua a aplicar-se quando a monetização avançar, mais tarde.
 
 **Conflito a resolver antes de publicar material promocional evergreen (inclui os vídeos do YouTube, ver `youtube-shorts/PLANO_EXECUCAO.md`):**
 os guiões de vídeo e o próprio produto hoje prometem "sem registo, sem pagar, sem anúncios a sério" — e a fase de monetização muda isso.
@@ -95,12 +100,236 @@ traduções (API é só em inglês) nem de vídeo/tutorial (não é funcionalida
 - **Nunca**: nenhuma funcionalidade nova guarda dados pessoais, IP ou texto de utilizador fora do que já está documentado em `docs/ADMIN.md`/
   `docs/OBSERVABILIDADE.md`; nenhuma afirmação legal nova sem "a lei varia, nada se afirma".
 
+## 6. Plano 4.0 — execução em blocos (decidido em 2026-12-12, ramo `release/4.0.0`)
+
+Este plano cobre tudo o que entra na "4.0": a lista pedida pelo dono (landing page, etiquetas numeradas com template próprio, nomes
+de rotas internas em inglês, cookies para língua/tema/contraste, tutorial+ajuda unificados, menu superior a ocupar o cabeçalho
+todo, calendário de atividades, admin paginado, emails/robôs/países, botão de voltar ao topo, blog) **mais** o que já estava
+especificado noutros planos e ainda não feito — o Cartaz da Festa (secção 2 acima, `PLANO_CARTAZ.md`), as 8 ideias de produto
+(secção 4) e as 7 melhorias da API v1 (secção 5) — e, como último bloco, uma auditoria a todos os documentos de planeamento do
+projeto para unificar o que já está feito e produzir um documento novo só com o que ainda falta.
+
+O trabalho é executável em blocos que sessões diferentes do Claude Code (incluindo a partir do telemóvel, via `claude.ai/code`)
+podem pegar sem colidir, sempre a partir do ramo `release/4.0.0`, que só funde para `main` (e despoleta o deploy) no bloco final.
+
+### Decisões já tomadas (perguntadas ao dono em 2026-12-12)
+
+1. **Landing:** `/` passa a ser a landing page explicativa; o Gerador muda para outra rota (ex. `/criar`). 301 cuidadosos; sitemap/
+   canonical atualizados no mesmo PR.
+2. **Rotas internas em inglês:** só identificadores no código (constantes, nomes de ficheiros de rotas, variáveis tipo `d_tutorial`).
+   **As URLs públicas pt-PT ficam exatamente como estão** — não tocar em `seo.ROTAS`, hreflang, sitemap nem nos slugs traduzidos.
+3. **Robôs no email:** alargar a lista fechada em `web/metricas.py::nome_do_robo` (GPTBot, ClaudeBot, Bytespider, YandexBot,
+   Amazonbot, meta-externalagent, …) — sem guardar User-Agent em bruto.
+4. **Blog:** 23 línguas desde o início.
+
+### Como escolher o modelo por bloco
+
+Regra geral: **Sonnet** para trabalho mecânico/plumbing/frontend com padrão já existente a copiar (renomear, CRUD de UI, seguir
+um pipeline já feito noutro sítio); **Opus** para blocos que tocam `core/` com lógica nova não trivial, decisões de arquitetura/SEO
+com trade-offs, ou síntese/leitura crítica de muita informação (a auditoria final). Nenhum bloco precisa de Haiku (tudo aqui tem
+consequência real: código em produção ou documentos de decisão) nem do nível `max`/`ultra` de review (reservados só se o dono
+pedir explicitamente, por `CLAUDE.md`).
+
+### B0 — Bloqueadores a resolver primeiro — **Modelo: Sonnet** (feito nesta sessão)
+
+1. `AGENTS.md` §6 autorizava squash-merge direto para `main` por qualquer sessão — acrescentada nota temporária: base = `release/
+   4.0.0`, nenhum PR para `main` exceto o PR final. Reverter no bloco final (B13).
+2. `HANDOFF.md` está no `.gitignore` — uma sessão na nuvem nunca o vê. Progresso e próximos passos ficam na tabela abaixo e neste
+   documento, ambos committed.
+3. `pull_request.branches` em `.github/workflows/ci.yml` não tem filtro de ramo — já corre em PRs para `release/4.0.0`, nada a
+   mudar.
+4. **Ficheiros "hotspot"** (evitar conflitos entre sessões paralelas): `VERSAO` (`src/web/__init__.py`), os 22 ficheiros de
+   `src/web/changelog/` + `src/web/CHANGELOG.md`, a contagem fixa de chaves em `test_i18n.py`/`test_web_api.py`,
+   `servidor-falso.ts`, `seo.ROTAS`, `App.tsx`, `Cabecalho.ORDEM`/`SAI_PRIMEIRO`, `core/tutorial.py::FUNCIONALIDADES`,
+   `core/idiomas/tutoriais.py`. **Importante (verificado em `tests/test_web_changelog.py`): nenhum bloco de feature toca em
+   `VERSAO` nem nos changelogs.** `test_o_ficheiro_real_esta_bem_formado_e_a_1a_versao_e_a_do_servico` exige que a 1.ª entrada
+   tenha `versao == VERSAO` **e** que todas as secções tenham itens não vazios — uma secção `## 4.0.0` vazia feita
+   antecipadamente falharia logo este teste. `VERSAO` só passa a `4.0.0` no bloco final (B13), já com as entradas reais de tudo
+   o que foi entregue, nas 22 línguas (`test_o_changelog_traduzido_tem_as_mesmas_versoes_seccoes_e_itens_que_o_portugues` exige
+   contagens idênticas). Cada bloco reconta as chaves de i18n antes de abrir PR.
+5. **Ambiente na nuvem é só Linux:** usar `sh scripts/verificar.sh`; não correm lá testes Windows, Nuitka, `teste_extras.py`,
+   `fazer_videos_windows.py`. Cada bloco está marcado **web-ok** ou **local-only**.
+
+### Ordem recomendada dos blocos
+
+Cada bloco tem: ficheiros próprios, hotspots que toca, se é `web-ok`/`local-only`, obrigações do §4.4 do `AGENTS.md`
+(tutorial+vídeo+changelog+Windows) ou justificação de isenção, comandos de verificação, modelo recomendado, e um prompt inicial
+pronto a colar no telemóvel (ver template ao fundo).
+
+#### B1 — Nomes de rotas internas em inglês — **Modelo: Sonnet**
+Renomear identificadores no código (não URLs): funções/constantes em `src/web/rotas_*.py`, variáveis internas de `seo.py`,
+`App.tsx`/`paginas.tsx`. Fazer primeiro para as páginas novas já nascerem com nomenclatura final. **Não tocar** em `/v/<código>`
+nem em `/api/*`. Sem obrigação do §4.4 (não é funcionalidade visível nova).
+- Depende de: B0. web-ok. Verificação: `uv run pytest`, `pnpm tipos`.
+
+#### B2 — Admin: tabela paginada de registos diários — **Modelo: Sonnet**
+`AdminEvolucao.tsx`/`Admin.tsx`, `admin.py`/`historico.py`. Tabela ordenada da mais recente para a mais antiga, paginada. Só
+português, só admin — isento do §4.4. CRUD de UI sobre dados já existentes — Sonnet.
+- Depende de: B0 (independente de B1). web-ok. Verificação: `pnpm teste`, `uv run pytest`.
+
+#### B3 — Emails unificados + países corretos + robôs sem "outros" — **Modelo: Sonnet**
+Um só gerador de HTML partilhado por `relatorio.py`/`relatorio_periodo.py` (hoje divergem); corrigir nomes de países
+(`nomesDosPaises` do frontend ou equivalente server-side único); alargar a lista fechada em `metricas.py::nome_do_robo`. Teste
+novo: as três cadências de email partilham as mesmas secções. Isento do §4.4 (emails internos).
+- Depende de: B0. web-ok. Verificação: `uv run pytest` (inclui `test_web_observabilidade.py`).
+
+#### B4 — Botão de voltar ao topo — **Modelo: Sonnet**
+Componente novo no frontend, canto inferior direito, aparece ao fazer scroll. Justificar no PR a ausência de equivalente Windows
+(não há scroll numa janela desktop com tudo visível) — cumpre §4.4 com essa justificação explícita, sem vídeo/tutorial novo.
+- Depende de: B0 (independente dos outros). web-ok. Verificação: `pnpm teste`, `pnpm e2e -g topo` (novo teste e2e).
+
+#### B5 — Menu + navegação (sequencial: B5a → B5b → B5c, mesmos hotspots)
+**B5a — Unificar tutorial e ajuda — Modelo: Sonnet.** Fundir `/tutorial` e `AJUDA`/`rotas_ajuda.py` numa só secção coerente.
+§4.4 completo (23 línguas, tutorial/vídeo já existem — atualizar). Reestruturação de conteúdo já existente — Sonnet.
+**B5b — Landing page em `/` — Modelo: Opus.** Gerador muda para `/criar`; `/` fica com conteúdo explicativo + CTA; 301 de rotas
+antigas; sitemap/canonical/IndexNow no mesmo PR. §4.4: tutorial, vídeo pt/en, changelog, parity Windows ou justificação. Decisão
+de SEO com risco real (perder posição de `/` no Google) — merece Opus pela avaliação de trade-offs, não só execução.
+**B5c — Menu superior full-width + hambúrguer por categorias — Modelo: Opus.** Grupos sugeridos (confirmar com o dono antes de
+construir):
+- **Criar** ▸ Rifas / Etiquetas / Vales / Preçário / Calendário
+- **Aprender** ▸ Ajuda/Tutorial (fundido em B5a) / Blog / Guias / FAQ
+- **Ferramentas** ▸ Sorteio / Calculadora
+- Sobre / Comentários / Reportar / Donativo / Partilhar (como hoje)
+- Língua / Visual / Tema à direita (como hoje)
+
+Reescreve `Cabecalho.ORDEM`/`SAI_PRIMEIRO`/`ItemId`; `e2e/cabecalho.spec.ts` (10 línguas × 4 larguras) continua a passar. É
+reestruturação de navegação existente, não funcionalidade nova isolada — risco de regressão em tudo o resto do site, decisão
+de arquitetura de UI — Opus.
+- Depende de: B1, B0. B5a antes de B5b antes de B5c (todos editam `Cabecalho.tsx`/`App.tsx`).
+- Verificação: `pnpm e2e -g cabecalho`, `pnpm build`, `uv run pytest tests/test_funcionalidades.py tests/test_traducoes_paginas.py`.
+
+#### B6 — Cookies para língua/tema/contraste + aviso — **Modelo: Opus**
+Passar língua/tema/contraste de `localStorage` para cookies, com aviso. A língua **tem de continuar a vir da URL** para SEO — o
+cookie só sugere o redirecionamento inicial a partir de `/`, nunca substitui o prefixo de URL. Verificar cache do service worker
+(`sw.js`) e `Vary`. Atualizar política de privacidade nas 22/23 línguas. Trade-off SEO/privacidade real — Opus.
+- Depende de: B0, idealmente depois de B5b. web-ok. Verificação: `uv run pytest` (textos legais), `pnpm e2e` do fluxo de língua/tema.
+
+#### B7 — Calendário de atividades — **Modelo: Opus**
+Criar calendário de atividades para vários dias da semana, várias configurações. Reaproveitar `SeletorData.tsx`/`calendario.ts` e
+`core/precario.py`/`core/vales.py` como referência de pipeline PDF. Novo `core/calendario_atividades.py` + `rotas_calendario.py` +
+`Calendario.tsx`, padrão de `vales.py`/`rotas_vales.py`. Lógica de `core/` nova (combinações de dias/configurações) — Opus; depois
+de estabilizada, sub-blocos de polimento podem ser Sonnet.
+- Depende de: B0. Toca `core/` → testes antes/depois obrigatórios (§4.1). §4.4 completo (tutorial, vídeo pt/en, changelog,
+  `app/extras.py` ou justificação).
+- Sub-bloco **B7-local — Modelo: Sonnet** (mecânico): vídeo Windows (`fazer_videos_windows.py`), `teste_extras.py`.
+- web-ok (núcleo) / local-only (B7-local). Verificação: `uv run pytest`, `pytest tests/test_core_puro.py`, `pnpm teste`; depois
+  local: `app/.venv/Scripts/python.exe -m pytest`.
+
+#### B8 — Etiquetas numeradas com template próprio — **Modelo: Opus**
+`core/etiquetas.py` só tem etiquetas fixas 24/A4 sem numeração. Nova: sugestão de template OU template próprio (tamanho/formato à
+escolha) **com numeração automática**, maximizando etiquetas por página. Reaproveitar `core/editor.py` (desenho custom) e
+`core/escolha_folha.py` (arrumação de folha) em vez de motor novo. Mudar uma limitação documentada do `core` com impacto no motor
+de arrumação — Opus.
+- Depende de: B0. Toca `core/` → testes obrigatórios. §4.4 completo (`app/extras.py::Etiquetas` já existe sem numeração — estender).
+- Sub-bloco **B8-local — Modelo: Sonnet**: vídeo Windows, `teste_extras.py`.
+- Verificação: igual ao B7.
+
+#### B9 — Blog com artigos a partir dos vídeos do YouTube — **Modelo: Sonnet**
+23 línguas. Páginas novas estilo `src/web/guias/` ou pasta `blog/` própria, indexadas em `seo.ROTAS` (slugs pt-PT corretos) +
+sitemap. Embutir vídeos com `youtube-nocookie.com` e *facade* de clique-para-carregar (liga-se ao B6). **URLs dos vídeos vêm do
+dono** — nunca inventar. Padrão replicável de página SEO já existente várias vezes no projeto — Sonnet.
+- Depende de: B6 (padrão de consentimento), B1. web-ok. §4.4: sem vídeo/tutorial novo (vídeos já existem no YouTube), entra no
+  changelog. Verificação: `uv run pytest tests/test_traducoes_paginas.py`, `pnpm build`, `scripts/verificar-dist.mjs`.
+
+#### B10 — Cartaz da festa — **Modelo: Sonnet**
+`docs/PLANO_CARTAZ.md` já tem D1–D6 totalmente especificado e reaproveita quase tudo do preçário (`core/precario.py`,
+`core/precario_dados.py`, `precario_catalogo.py`, ícones). Como a especificação já existe por completo, é sobretudo seguir um
+plano detalhado e um pipeline já construído — Sonnet; só escalar para Opus se, ao abrir `PLANO_CARTAZ.md`, surgir ambiguidade
+não resolvida nas D1–D6 (nesse caso, parar e perguntar ao dono antes de decidir por conta própria, como o próprio plano já exige).
+- Depende de: B0 (pode correr em paralelo com B7/B8, outro core). Toca `core/` → testes obrigatórios (§4.1). §4.4 completo.
+- web-ok (núcleo) + sub-bloco **B10-local — Modelo: Sonnet** (vídeo Windows/`teste_extras.py`).
+- Verificação: igual ao B7/B8.
+
+#### B11 — As 8 ideias de produto (secção 4 acima) — sub-blocos independentes
+Ordem recomendada na secção 4: XS/S isoladas primeiro, depois as que ligam funcionalidades existentes, por fim as que tocam o
+`core`. Cada sub-bloco é um PR próprio para `release/4.0.0`.
+- **B11.2 — Modelo: Sonnet.** Estimativa de folhas/papel antes de gerar (S).
+- **B11.8 — Modelo: Sonnet.** Ler o número sorteado em voz alta, Web Speech API (XS).
+- **B11.3 — Modelo: Sonnet.** Checklist da licença no fluxo (XS).
+- **B11.4 — Cartão do vencedor — Modelo: Sonnet.** Liga sorteio+QR+galeria já existentes (S); juntar PDFs já feitos, sem lógica nova.
+- **B11.6 — Modelo: Sonnet.** Ficha de encomenda para a gráfica (S).
+- **B11.7 — Modelo: Sonnet.** Mensagem pronta para WhatsApp aos compradores, só no browser (S).
+- **B11.1 — Reconciliação de vendas em numerário — Modelo: Opus.** Toca `core`/cálculo de diferenças com dinheiro real (M) —
+  precisão importa, usar Opus e testes antes/depois (§4.1).
+- **B11.5 — Vários prémios, sorteios independentes — Modelo: Opus.** Muda a forma como `core/sorteio.py` pensa um lote (M); risco
+  de regressão no sorteio verificável (vetores espelhados em `sorteador.ts` a manter sincronizados) — Opus.
+- Depende de: B0. Cada sub-bloco pode correr em paralelo com os outros (ficheiros próprios na maioria); B11.4/B11.5 dependem do
+  sorteio verificável e QR já existentes, sem mudança de hotspot entre si.
+
+#### B12 — Melhorias da API pública v1 (secção 5 acima) — sub-blocos independentes
+API só em inglês, sem 23 traduções nem vídeo/tutorial (não é interface de utilizador) — todas isentas do §4.4.
+- **B12.3 — Cabeçalhos de limite de taxa — Modelo: Sonnet** (XS, convenção comum).
+- **B12.2 — Endpoint de estado da chave (`GET /api/v1/me`) — Modelo: Sonnet** (S).
+- **B12.5 — Chave de idempotência — Modelo: Sonnet** (S, mecânico mas exige cuidado com chaves duplicadas — testar bem).
+- **B12.6 — Modo de validação sem custo — Modelo: Sonnet** (S; nota: pode ser o mesmo trabalho do B11.6 se convergirem no mesmo
+  endpoint — verificar antes de duplicar).
+- **B12.1 — Adesão self-service — Modelo: Opus** (M; decisão de produto/segurança: quota por omissão, abuso potencial do
+  formulário público — avaliar com cuidado).
+- **B12.4 — Callback/webhook no fim do lote — Modelo: Opus** (M; entrega assíncrona fiável, retries, segurança do `callback_url`
+  contra SSRF — ver skill de segurança antes de implementar).
+- **B12.7 — Vales e etiquetas pela API — Modelo: Sonnet** (M mas segue exatamente o padrão já existente de `core/vales.py`/
+  `core/etiquetas.py` expostos via API, replicando o que já existe para rifas numeradas).
+- Depende de: B0. Pode correr em paralelo com os outros blocos (ficheiros `api_v1.py`/`chaves_api.py` próprios).
+
+#### B13 — Changelog final + fecho da fase (sequencial, por último antes do merge) — **Modelo: Sonnet**
+Escrever as entradas 4.0.0 reais nos 22 changelogs (uma por funcionalidade entregue, incluindo cartaz/8 ideias/API v1 que tenham
+avançado), atualizar `ROADMAP.md`/`PLANO_FEATURES.md`, reverter a nota temporária do `AGENTS.md` §6, correr
+`scripts/verificar.ps1 -E2e -Docker` completo localmente, e só então abrir o PR final `release/4.0.0` → `main`. Recomendo **merge
+commit** (não squash) neste PR final — excepção à regra habitual do §6, documentada no próprio PR, porque squash juntaria ~15
+funcionalidades distintas num só commit, impossível de revert parcialmente. Trabalho de redação/checklist — Sonnet.
+- Depende de: todos os blocos de feature fundidos em `release/4.0.0` (B1–B12, tanto quanto tiverem avançado).
+
+#### B14 — Auditoria final de todos os documentos + novo documento consolidado — **Modelo: Opus** (último bloco, depois do merge)
+Reler todos os `docs/PLANO_*.md` (`PLANO_FEATURES.md`, `PLANO_CONTEUDO_ADSENSE.md`, `PLANO_MEMORIA.md`, `PLANO_PTBR.md`,
+`PLANO_PRECARIO.md`, `PLANO_PRODUTO.md`, este documento, `PLANO_CARTAZ.md`), `ROADMAP.md`, `CRESCIMENTO.md` e qualquer outro plano
+de execução referenciado (`youtube-shorts/PLANO_EXECUCAO.md`, etc.), confrontando cada item "por fazer" com o estado real do
+código (o mesmo método já usado na secção 1 deste documento, repetido para **todos** os planos, não só um). Produzir:
+1. Uma lista do que está confirmado feito em cada documento antigo (para arquivar/apagar essas secções, não para as manter
+   desatualizadas).
+2. Um documento novo único — `docs/PENDENTE.md` (ou nome equivalente a decidir) — só com o que genuinamente continua por fazer
+   em qualquer plano, com a razão de ainda não estar feito (por decidir pelo dono, por aprovar, bloqueado por outra coisa, por
+   falta de tempo, etc.), para não se perder nenhum item entre tantos documentos.
+3. Atualizar `ROADMAP.md` para apontar para este documento novo em vez de repetir o conteúdo.
+
+### Modelo de bloco para colar no telemóvel
+
+```
+Executa o bloco B<N> de docs/PLANO_PROXIMA_VERSAO.md (secção 6, "Plano 4.0").
+Usa o modelo <Sonnet|Opus> indicado para este bloco.
+Branch: feat/4.0-b<N> a partir de release/4.0.0.
+Abrir PR para release/4.0.0 (não para main).
+Antes de abrir PR: recontar chaves i18n, correr sh scripts/verificar.sh.
+```
+
+### Verificação end-to-end desta fase
+
+1. Cada bloco: comandos de verificação listados nessa secção, mais `sh scripts/verificar.sh` (Linux/nuvem) ou
+   `powershell -File scripts/verificar.ps1 -E2e` (local, antes do B13).
+2. B13: `scripts/verificar.ps1 -E2e -Docker` completo + `app/.venv/Scripts/python.exe -m pytest` + vídeos Windows pendentes
+   (B7/B8/B10-local) gravados e convertidos.
+3. Depois do merge final para `main`: confirmar deploy no Render (`GET /health`), reler a tabela `sistema` no Render
+   (verificação do `MALLOC_ARENA_MAX`, em atraso desde 2026-12-11), e só depois correr o B14 (auditoria final).
+
 ## Progresso
 
-| Fase | Estado |
-|---|---|
-| Auditoria (secção 1) | feita nesta sessão |
-| Atualizar `ROADMAP.md`/`PLANO_FEATURES.md` | por fazer |
-| Decisão de monetização (secção 3) | por decidir pelo dono |
-| Cartaz (D1–D6) | por aprovar pelo dono |
-| 8 ideias novas | por priorizar pelo dono |
+| Fase/Bloco | Modelo | Estado |
+|---|---|---|
+| Auditoria secção 1 | — | feita em 2026-12-04 |
+| Decisão "4.0" (secção 3) | — | decidida pelo dono em 2026-12-12 |
+| B0 (branch, AGENTS.md, CI) | Sonnet | feito em 2026-12-12 |
+| B1 (nomes de rotas em inglês) | Sonnet | por fazer |
+| B2 (admin: tabela paginada) | Sonnet | por fazer |
+| B3 (emails unificados + robôs + países) | Sonnet | por fazer |
+| B4 (botão voltar ao topo) | Sonnet | por fazer |
+| B5a (tutorial+ajuda) | Sonnet | por fazer |
+| B5b (landing) | Opus | por fazer |
+| B5c (menu) | Opus | por fazer |
+| B6 (cookies) | Opus | por fazer |
+| B7 (calendário de atividades) | Opus | por fazer |
+| B8 (etiquetas numeradas com template) | Opus | por fazer |
+| B9 (blog) | Sonnet | por fazer |
+| B10 (cartaz da festa) | Sonnet | por fazer |
+| B11.1–B11.8 (8 ideias de produto) | Sonnet/Opus (ver acima) | por fazer |
+| B12.1–B12.7 (melhorias API v1) | Sonnet/Opus (ver acima) | por fazer |
+| B13 (changelog final + merge) | Sonnet | por fazer |
+| B14 (auditoria final + `docs/PENDENTE.md`) | Opus | por fazer |
