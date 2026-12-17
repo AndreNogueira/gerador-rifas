@@ -95,6 +95,36 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+// as abas no topo do tutorial, do vídeo, das perguntas frequentes e do índice de guias: mostram que são uma só secção
+.abas-ajuda {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: -14px; // puxa o título para cima da linha divisória da faixa decorativa de alguns temas (ex.: brutalista)
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--pilula);
+    color: var(--pilula-texto);
+    box-shadow: var(--pilula-anel);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 550;
+
+    &:hover {
+      background: color-mix(in srgb, var(--pilula) 70%, #000);
+    }
+    &[aria-current="page"] {
+      background: linear-gradient(120deg, var(--botao-1), var(--botao-2));
+      color: var(--botao-texto);
+      box-shadow: none;
+    }
+  }
+}
 .topicos {
   display: grid;
   gap: 4px;

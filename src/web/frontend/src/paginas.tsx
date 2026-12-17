@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { AjudaAbas } from "./AjudaAbas";
 import { api, ErroApi, type Tutorial as TutorialDados } from "./api";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
@@ -48,6 +49,7 @@ export function Tutorial() {
 
   return (
     <div className="pagina">
+      <AjudaAbas />
       <h1>{t("tut_titulo")}</h1>
       {erro && <p role="alert">{erro}</p>}
       {!dados && !erro && <p aria-busy="true">…</p>}
@@ -129,6 +131,7 @@ export function Video() {
   const { dados, erro } = useTutorial();
   return (
     <div className="pagina">
+      <AjudaAbas />
       <h1>{t("mi_video")}</h1>
       {erro && <p role="alert">{erro}</p>}
       {!dados && !erro && <p aria-busy="true">…</p>}
