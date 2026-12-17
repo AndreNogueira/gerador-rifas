@@ -142,10 +142,32 @@ const DESTAQUES: [string, string, string][] = [
   ["paginas_vistas", "Páginas vistas", "pessoas e robôs"],
 ];
 
+const REGISTOS_POR_PAGINA = 20;
+
+/** Uma linha por dia (do mais recente ao mais antigo) com o total de cada destaque nesse dia, para a tabela paginada. */
+function registosDiarios(
+  dados: Evolucao | null,
+  versoesPorDia: Record<string, string[]>,
+): { dia: string; versoes: string[]; valores: (number | null)[] }[] {
+  if (!dados) return [];
+  const porDiaDestaques = DESTAQUES.map(([id]) => {
+    const p = dados.paineis.find((x) => x.id === id);
+    return p ? porDia(p) : null;
+  });
+  return dados.dias_lista
+    .map((dia, i) => ({
+      dia,
+      versoes: versoesPorDia[dia] ?? [],
+      valores: porDiaDestaques.map((v) => v?.[i] ?? null),
+    }))
+    .reverse();
+}
+
 export function AdminEvolucao({ aoSairDaSessao }: { aoSairDaSessao: () => void }) {
   const [dias, setDias] = useState<number>(30);
   const [dados, setDados] = useState<Evolucao | null>(null);
   const [falha, setFalha] = useState(false);
+  const [pagina, setPagina] = useState(1);
 
   const carregar = useCallback(async () => {
     try {
@@ -163,11 +185,22 @@ export function AdminEvolucao({ aoSairDaSessao }: { aoSairDaSessao: () => void }
     return () => clearInterval(a);
   }, [carregar]);
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: a tabela volta à 1.ª página (mais recente) quando o período muda
+  useEffect(() => setPagina(1), [dias]);
+
   const versoesPorDia = useMemo(() => {
     const m: Record<string, string[]> = {};
     for (const v of dados?.versoes ?? []) m[v.dia] = [...(m[v.dia] ?? []), v.versao];
     return m;
   }, [dados]);
+
+  const registos = useMemo(() => registosDiarios(dados, versoesPorDia), [dados, versoesPorDia]);
+  const totalPaginas = Math.max(1, Math.ceil(registos.length / REGISTOS_POR_PAGINA));
+  const paginaAtual = Math.min(pagina, totalPaginas);
+  const registosDaPagina = registos.slice(
+    (paginaAtual - 1) * REGISTOS_POR_PAGINA,
+    paginaAtual * REGISTOS_POR_PAGINA,
+  );
 
   const grupos = useMemo(() => {
     const m = new Map<string, PainelDiario[]>();
@@ -271,6 +304,79 @@ export function AdminEvolucao({ aoSairDaSessao }: { aoSairDaSessao: () => void }
       </section>
 
       {!dados && !falha && <p aria-busy="true">…</p>}
+
+      {dados && (
+        <section
+          className="cartao admin-seccao"
+          aria-labelledby="evolucao-registos-t"
+          data-testid="admin-evolucao-registos"
+        >
+          <h2 id="evolucao-registos-t">Registos diários</h2>
+          <p className="explica">Os destaques acima, um dia por linha, do mais recente para o mais antigo.</p>
+          <div className="tabela-rolavel">
+            <table data-testid="evolucao-tabela-registos">
+              <caption className="so-leitores">Registos diários</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Dia</th>
+                  {DESTAQUES.map(([id, rotulo]) => (
+                    <th scope="col" key={id}>
+                      {rotulo}
+                    </th>
+                  ))}
+                  <th scope="col">Versão nova</th>
+                </tr>
+              </thead>
+              <tbody>
+                {registosDaPagina.map((r) => (
+                  <tr key={r.dia} data-testid="evolucao-tabela-linha">
+                    <th scope="row">{r.dia}</th>
+                    {r.valores.map((v, i) => (
+                      <td key={DESTAQUES[i]?.[0]}>{v === null ? "—" : formatarNumero(v)}</td>
+                    ))}
+                    <td>{r.versoes.length > 0 ? r.versoes.join(", ") : "—"}</td>
+                  </tr>
+                ))}
+                {registosDaPagina.length === 0 && (
+                  <tr>
+                    <td colSpan={DESTAQUES.length + 2} className="suave">
+                      Ainda sem registos neste período.
+                    </td>
+                  </tr>
+                )}
+              </tbody>
+            </table>
+          </div>
+          {totalPaginas > 1 && (
+            <div className="botoes paginacao" data-testid="evolucao-tabela-paginacao">
+              <button
+                type="button"
+                className="secundario"
+                onClick={() => setPagina((p) => Math.max(1, p - 1))}
+                disabled={paginaAtual <= 1}
+                aria-label="Página anterior"
+                data-testid="evolucao-tabela-anterior"
+              >
+                <Icone nome="anterior" tamanho={18} />
+              </button>
+              <span aria-live="polite" data-testid="evolucao-tabela-pagina">
+                Página {paginaAtual} de {totalPaginas}
+              </span>
+              <button
+                type="button"
+                className="secundario"
+                onClick={() => setPagina((p) => Math.min(totalPaginas, p + 1))}
+                disabled={paginaAtual >= totalPaginas}
+                aria-label="Página seguinte"
+                data-testid="evolucao-tabela-seguinte"
+              >
+                <Icone nome="seguinte" tamanho={18} />
+              </button>
+            </div>
+          )}
+        </section>
+      )}
+
       {dados &&
         grupos.map(([grupo, paineis]) => (
           <section

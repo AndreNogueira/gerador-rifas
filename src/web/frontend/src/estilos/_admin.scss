@@ -344,6 +344,15 @@
     font-weight: 500;
   }
 }
+.paginacao {
+  justify-content: center;
+  margin-top: 10px;
+
+  span {
+    font-variant-numeric: tabular-nums;
+    color: var(--suave);
+  }
+}
 .veredicto {
   margin: 0;
   padding: 10px 14px;
