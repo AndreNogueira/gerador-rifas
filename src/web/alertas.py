@@ -19,6 +19,7 @@ from dataclasses import dataclass, field
 
 from . import config, email_envio
 from .bd_simples import BaseSql
+from .relatorio import _CINZA, _MARCA, envelope
 
 JANELA_S = 900
 LIMITE_5XX = 5
@@ -82,7 +83,8 @@ def condicoes(metricas, estado: EstadoAlertas, agora: float) -> dict[str, str]:
 
 
 def montar(novos: dict[str, str], agora: float, link: str = "") -> tuple[str, str, str]:
-    """`(assunto, html, texto)` do e-mail com os alertas novos."""
+    """`(assunto, html, texto)` do e-mail com os alertas novos. O HTML usa a mesma casca (`relatorio.envelope`) do relatório diário e dos
+    resumos periódicos: só o conteúdo (as caixas de alerta) é próprio deste e-mail."""
     quando = time.strftime("%d/%m/%Y %H:%M UTC", time.gmtime(agora))
     nomes = [TITULOS.get(c, c) for c in novos]
     assunto = f"⚠ Gerador de Rifas: {', '.join(nomes)}"
@@ -91,15 +93,12 @@ def montar(novos: dict[str, str], agora: float, link: str = "") -> tuple[str, st
     linhas += ["", "Só se repete passadas 6 horas se a condição continuar."] + ([f"Painel: {painel}"] if painel else [])
     itens = "".join(f"<div style='background:#fff4e0;color:#8a5300;padding:10px 12px;border-radius:6px;margin-bottom:8px;font-size:14px'>"
                     f"<b>{html.escape(TITULOS.get(c, c))}</b><br>{html.escape(t)}</div>" for c, t in novos.items())
-    corpo = (f"<!doctype html><html lang='pt'><head><meta charset='utf-8'><title>{html.escape(assunto)}</title></head>"
-             f"<body style=\"margin:0;padding:16px;background:#f3f4f7;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1d2430\">"
-             f"<div style='max-width:560px;margin:auto;background:#fff;border-radius:8px;padding:20px 24px'>"
-             f"<div style='font-size:18px;font-weight:700;margin-bottom:4px'>⚠ Alerta do Gerador de Rifas</div>"
-             f"<div style='font-size:12px;color:#5b6472;margin-bottom:14px'>{quando}</div>{itens}"
-             f"<div style='font-size:12px;color:#5b6472'>Só se repete passadas 6 horas se a condição continuar.")
+    corpo = [f"<tr><td style='padding:16px 24px 0'>{itens}</td></tr>",
+             f"<tr><td style='padding:18px 24px 22px;font-size:12px;color:{_CINZA}'>Só se repete passadas 6 horas se a condição continuar."]
     if painel:
-        corpo += f" <a href='{html.escape(painel, quote=True)}' style='color:#7a1fa2'>Abrir o painel</a>."
-    return assunto, corpo + "</div></div></body></html>", "\n".join(linhas) + "\n"
+        corpo.append(f" <a href='{html.escape(painel, quote=True)}' style='color:{_MARCA}'>Abrir o painel</a>.")
+    corpo.append("</td></tr>")
+    return assunto, envelope("alerta imediato", ", ".join(nomes), "".join(corpo)), "\n".join(linhas) + "\n"
 
 
 def verificar_e_enviar(alertas, metricas, estado: EstadoAlertas, agora: float | None = None, abrir=urllib.request.urlopen) -> str:
