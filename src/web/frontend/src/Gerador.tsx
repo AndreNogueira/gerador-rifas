@@ -182,7 +182,7 @@ function Acoes({
     }
   };
   const copiarLigacao = async () => {
-    const ligacao = ligacaoDosCampos(campos, `${window.location.origin}/`);
+    const ligacao = ligacaoDosCampos(campos, `${window.location.origin}/criar`);
     try {
       await navigator.clipboard.writeText(ligacao);
       aviso(t("web_ligacao_copiada"), "aviso");

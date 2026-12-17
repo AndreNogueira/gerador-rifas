@@ -23,6 +23,7 @@ const TEMAS = [
 const MODOS = ["claro", "escuro"] as const;
 const PAGINAS = [
   "/",
+  "/criar",
   "/sorteio",
   "/tutorial",
   "/termos",

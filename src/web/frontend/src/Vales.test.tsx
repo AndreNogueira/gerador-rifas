@@ -62,7 +62,7 @@ describe("os vales de fichas no preçário", () => {
     });
     expect(await screen.findByTestId("vales-previa")).toBeInTheDocument();
     await userEvent.click(screen.getByTestId("vales-criar"));
-    await waitFor(() => expect(window.location.pathname).toBe("/"));
+    await waitFor(() => expect(window.location.pathname).toBe("/criar")); // a ferramenta (desde o B5b; "/" passou a ser a landing)
     const pedido = servidor.pedidos.find((p) => /\/sessoes\/[^/]+\/vales$/.test(p.url));
     expect((pedido?.corpo as PedidoVale | undefined)?.quantidade).toBe(3);
   });

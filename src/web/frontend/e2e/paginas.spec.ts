@@ -256,7 +256,7 @@ test.describe("páginas, sorteio e PWA", () => {
     await expect(page.getByTestId("pagina-404")).toBeVisible();
     await expect(page.getByTestId("nome")).toHaveCount(0); // o gerador não aparece escondido por baixo
     await page.getByRole("link", { name: /Voltar/ }).click();
-    await expect(page).toHaveURL("/");
+    await expect(page).toHaveURL("/criar"); // o «Voltar» leva à ferramenta, nunca à landing
   });
 
   test("o service worker instala-se e guarda só a casca da versão atual", async ({ page }) => {

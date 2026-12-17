@@ -39,6 +39,10 @@ from .trabalhos import Motor
 
 _NAO_SERVIR = {".map", ".br", ".gz"}          # mapas e versoes comprimidas: so se entregam como `Content-Encoding` do original
 
+_LIGACAO_GERADOR = {"de", "ate", "modo", "max", "papel", "margem", "nome", "pre", "saltar", "cor", "mc", "cn", "qr"}  # parametros curtos
+# de `formulario.ts` (`NA_LIGACAO`): uma ligacao partilhada antiga para a pagina inicial (que era a ferramenta antes do B5b) tinha
+# pelo menos um destes; `frontend_estatico` reconhece-os para redirecionar para `/criar`
+
 
 def _aceita(accept_encoding: str, nome: str) -> bool:
     """Se o `Accept-Encoding` aceita a codificacao `nome` (respeita `;q=0`)."""
@@ -419,12 +423,13 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
 
     @app.get("/api/titulo-inicial", response_model=TituloInicial, tags=["textos"])
     def titulo_inicial(resposta: Response, lg: str = Depends(rotas.language)) -> TituloInicial:
-        """O `<title>` da pagina inicial na lingua do pedido (X-Lingua): o mesmo que o servidor ja poe no HTML estatico
-        (`seo.ROTAS["/"].titulo`, que inclui o editado no painel) — o React repoe-o depois de montar (ver `App.tsx`),
-        porque esse titulo vem de `seo_textos` (fora de `/api/textos` de proposito: nao e para o resto da interface)."""
+        """O `<title>` de `/criar` (a ferramenta; a pagina inicial e a landing desde o B5b, com titulo normal via `/api/textos`) na
+        lingua do pedido (X-Lingua): o mesmo que o servidor ja poe no HTML estatico (`seo.ROTAS["/criar"].titulo`, que inclui o
+        editado no painel) — o React repoe-o depois de montar (ver `App.tsx`), porque esse titulo vem de `seo_textos` (fora de
+        `/api/textos` de proposito: nao e para o resto da interface)."""
         resposta.headers["Cache-Control"] = "public, max-age=300"
         resposta.headers["Vary"] = "X-Lingua, Accept-Language"
-        return TituloInicial(titulo=seo.ROTAS["/"].titulo(lg))
+        return TituloInicial(titulo=seo.ROTAS["/criar"].titulo(lg))
 
     app.include_router(rotas.router)
     app.include_router(rotas_ajuda.router)
@@ -555,6 +560,9 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
         rota = "/" if sem_prefixo in ("", "index.html") else "/" + sem_prefixo.rstrip("/")
         if caminho.endswith("/") and caminho != "" and (rota in seo.ROTAS or rota in seo.SEM_INDICE):          # /tutorial/ -> /tutorial, /en/ -> /en
             return RedirectResponse(seo.caminho_na_lingua(rota, lg), status_code=301)
+        if rota == "/" and _LIGACAO_GERADOR.intersection(request.query_params):      # ligacoes antigas partilhadas (/?de=1&ate=100&…, a
+            destino = seo.caminho_na_lingua("/criar", lg)                            # ferramenta mudou-se para /criar no B5b): preservar
+            return RedirectResponse(f"{destino}?{request.url.query}", status_code=301)
         base = seo.url_publica(request)
         cab = {"Cache-Control": "no-cache"}
         html_base = index.read_text(encoding="utf-8")

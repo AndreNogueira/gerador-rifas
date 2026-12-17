@@ -15,6 +15,7 @@ import { Glossario } from "./Glossario";
 import { GUIAS, Guia } from "./Guia";
 import { IndiceGuias } from "./IndiceGuias";
 import { useI18n } from "./i18n";
+import { Landing } from "./Landing";
 import { NaoEncontrada } from "./NaoEncontrada";
 import { PaginaTexto } from "./PaginaTexto";
 import { ReportarProblema } from "./Problema";
@@ -69,6 +70,7 @@ const TUTORIAL_CLAUSE: Record<string, string> = {
 /** Os caminhos que têm página própria (fora dos guias, em `GUIAS`): o mesmo conjunto do `switch` abaixo. Um caminho
  * fora daqui (e que não seja "/") é um 404 a sério, nunca o gerador silenciosamente. */
 const KNOWN_PATHS = [
+  "/criar",
   "/tutorial",
   "/video",
   "/sobre",
@@ -109,10 +111,11 @@ function Application() {
   // o formulário vive aqui para não se perder ao ir ao tutorial e voltar
   const formulario = useFormulario(sessao);
 
-  // o título da página inicial («Gerador de Rifas: bilhetes numerados em PDF do seu Canva») não vem de `/api/textos`
+  // o título de "/criar" («Gerador de Rifas: bilhetes numerados em PDF do seu Canva») não vem de `/api/textos`
   // (vive em `seo_textos`, de propósito fora dali: ver `app.py`); pede-se à parte na língua escolhida, o mesmo que o
   // servidor já põe no HTML estático (sem isto o <title> ficava só «Gerador de Rifas» depois de montar — regressão
-  // de SEO: `App.tsx` não tinha entrada para "/" no mapa de títulos).
+  // de SEO: `App.tsx` não tinha entrada para "/criar" no mapa de títulos). A página inicial "/" (a landing, desde o
+  // B5b) já tem o título normal via `/api/textos` (`web_lp_nome`), no mapa `traduzidas` abaixo.
   const [tituloInicial, setTituloInicial] = useState("");
   // biome-ignore lint/correctness/useExhaustiveDependencies: pede-se de novo quando a língua muda
   useEffect(() => {
@@ -126,17 +129,18 @@ function Application() {
     };
   }, [lingua]);
 
-  // a página inicial tem o seu próprio efeito (precisa de `tituloInicial`, que chega à parte, async); um efeito SÓ
-  // seu para as outras páginas nunca lhe tocarem o título quando `tituloInicial` chega (nem sequer corre nessa altura).
+  // "/criar" tem o seu próprio efeito (precisa de `tituloInicial`, que chega à parte, async); um efeito SÓ seu para
+  // as outras páginas nunca lhe tocarem o título quando `tituloInicial` chega (nem sequer corre nessa altura).
   useEffect(() => {
-    if (caminho === "/") document.title = tituloInicial || t("app_nome"); // enquanto não chega, o nome (nunca em branco)
+    if (caminho === "/criar") document.title = tituloInicial || t("app_nome"); // enquanto não chega, o nome (nunca em branco)
   }, [caminho, tituloInicial, t]);
 
   // o título do separador das outras páginas (o servidor já entrega o certo em português para quem não corre JS)
   useEffect(() => {
-    if (caminho === "/") return; // o efeito acima trata-a
+    if (caminho === "/criar") return; // o efeito acima trata-a
     const nome = t("app_nome");
     const traduzidas: Record<string, string> = {
+      "/": t("web_lp_nome"),
       "/tutorial": `${t("tut_titulo")} — ${TUTORIAL_CLAUSE[lingua] ?? TUTORIAL_CLAUSE.en}`,
       "/video": lingua === "pt-br" ? "Tutorial em vídeo" : t("mi_video"),
       "/sobre": t("mi_sobre"),
@@ -225,8 +229,10 @@ function Application() {
             <PaginaTexto nome={caminho.slice(1)} />
           ) : caminho === "/admin" ? (
             <Admin />
-          ) : caminho === "/" ? (
+          ) : caminho === "/criar" ? (
             <Gerador {...formulario} donativoUrl={publico.donativo_url} />
+          ) : caminho === "/" ? (
+            <Landing />
           ) : (
             <NaoEncontrada />
           )}

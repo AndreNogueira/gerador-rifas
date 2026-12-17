@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 // B4: o botão flutuante de voltar ao topo, numa página a sério num browser (sem o motor).
 // `pnpm e2e -g topo`.
 test("não aparece perto do topo, aparece depois de descer e volta ao topo ao clicar", async ({ page }) => {
-  await page.goto("/");
+  await page.goto("/criar"); // página comprida a sério (a landing pode não ter altura suficiente para o scroll do teste)
   await expect(page.getByTestId("botao-topo")).toBeHidden();
 
   await page.evaluate(() => window.scrollTo(0, 800));

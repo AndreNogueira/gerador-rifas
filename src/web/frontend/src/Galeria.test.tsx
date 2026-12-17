@@ -11,7 +11,7 @@ const t = (id: string) => screen.getByTestId(id);
 
 beforeEach(() => {
   localStorage.clear();
-  window.history.pushState({}, "", "/");
+  window.history.pushState({}, "", "/criar"); // a ferramenta (desde o B5b; "/" passou a ser a landing)
   servidor = new ServidorFalso().instalar();
   URL.createObjectURL = vi.fn(() => "blob:previa");
   URL.revokeObjectURL = vi.fn();

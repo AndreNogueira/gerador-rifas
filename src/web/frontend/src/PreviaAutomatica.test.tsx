@@ -14,7 +14,7 @@ const ESPERA = { timeout: ESPERA_PREVIA_MS * 5 + 1000 };
 
 beforeEach(() => {
   localStorage.clear();
-  window.history.pushState({}, "", "/");
+  window.history.pushState({}, "", "/criar"); // a ferramenta (desde o B5b; "/" passou a ser a landing)
   servidor = new ServidorFalso().instalar();
 });
 afterEach(() => vi.unstubAllGlobals());

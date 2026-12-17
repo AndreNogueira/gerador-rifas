@@ -118,9 +118,9 @@ def test_a_pagina_inicial_tem_dados_estruturados_validos(publico):
     grafo = {bloco["@type"]: bloco for bloco in d["@graph"]}
     assert set(grafo) == {"WebApplication", "Organization", "WebSite"}
     app_ = grafo["WebApplication"]
-    assert app_["url"] == f"{URL}/" and app_["offers"]["price"] == "0"
-    assert app_["offers"]["availability"] == "https://schema.org/InStock" and app_["offers"]["url"] == f"{URL}/"
-    assert app_["mainEntityOfPage"] == f"{URL}/"
+    assert app_["url"] == f"{URL}/criar" and app_["offers"]["price"] == "0"
+    assert app_["offers"]["availability"] == "https://schema.org/InStock" and app_["offers"]["url"] == f"{URL}/criar"
+    assert app_["mainEntityOfPage"] == f"{URL}/criar"
     assert app_["publisher"] == {"@id": f"{URL}/#organizacao"} and app_["isPartOf"] == {"@id": f"{URL}/#website"}
     assert len(app_["inLanguage"]) == len(i18n.LINGUAS) and app_["image"] == f"{URL}/og-imagem.png"
     org = grafo["Organization"]
@@ -161,9 +161,9 @@ def test_sitemap_so_tem_as_paginas_publicas(publico):
     assert r.status_code == 200 and r.headers["content-type"].startswith("application/xml")
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls = [e.text for e in ElementTree.fromstring(r.text).findall("s:url/s:loc", ns)]
-    paginas = ["/", "/tutorial", "/video", "/sobre", "/sorteio", "/editor", "/calculadora-de-rifa", "/como-fazer", "/rifas-para-escolas", "/rifas-para-associacoes", "/rifas-para-clubes", "/rifas-para-bombeiros", "/rifas-para-festas", "/rifas-para-igrejas", "/precario", "/como-fazer-o-precario-de-uma-festa", "/como-numerar-bilhetes-de-rifa", "/sorteio-de-rifa-verificavel", "/quantos-bilhetes-de-rifa-fazer", "/glossario-de-rifas", "/perguntas-frequentes", "/termos", "/privacidade", "/contacto", "/changelog"]
+    paginas = ["/", "/criar", "/tutorial", "/video", "/sobre", "/sorteio", "/editor", "/calculadora-de-rifa", "/como-fazer", "/rifas-para-escolas", "/rifas-para-associacoes", "/rifas-para-clubes", "/rifas-para-bombeiros", "/rifas-para-festas", "/rifas-para-igrejas", "/precario", "/como-fazer-o-precario-de-uma-festa", "/como-numerar-bilhetes-de-rifa", "/sorteio-de-rifa-verificavel", "/quantos-bilhetes-de-rifa-fazer", "/glossario-de-rifas", "/perguntas-frequentes", "/termos", "/privacidade", "/contacto", "/changelog"]
     assert urls[::len(i18n.LINGUAS)] == [f"{URL}{c}" for c in paginas]                    # por pagina: primeiro o portugues (sem prefixo), depois as outras com prefixo (ver test_web_seo_linguas.py)
-    assert len(urls) == 25 * len(i18n.LINGUAS) and len(set(urls)) == len(urls)
+    assert len(urls) == 26 * len(i18n.LINGUAS) and len(set(urls)) == len(urls)
 
 
 def test_sitemap_tem_lastmod_da_versao_atual(publico):
@@ -285,13 +285,13 @@ def test_a_pagina_inicial_liga_tambem_ao_indice_dos_guias(cliente):
 
 
 def test_os_guias_de_sorteio_e_precario_ligam_a_sua_propria_ferramenta(cliente):
-    """Ao contrário dos outros guias (por público, que ligam ao gerador «/»), estes dois guias são por TEMA e têm a sua própria página."""
+    """Ao contrário dos outros guias (por público, que ligam à ferramenta «/criar»), estes dois guias são por TEMA e têm a sua própria página."""
     sorteio = cliente.get(guias.CAMINHOS["sorteio"]).text
     assert 'href="/sorteio"' in sorteio
     precario = cliente.get(guias.CAMINHOS["precario"]).text
     assert 'href="/precario"' in precario
     escolas = cliente.get(guias.CAMINHOS["escolas"]).text
-    assert 'href="/"' in escolas
+    assert 'href="/criar"' in escolas
 
 
 # ------------------------------------------------------------------ o índice de guias, as ligações entre guias e as migalhas de pão

@@ -2,8 +2,9 @@
 import { vi } from "vitest";
 import type { Campos, Sessao, Trabalho } from "./api";
 
-/** O `<title>` da página inicial (`/api/titulo-inicial`): o mesmo texto rico que o servidor já põe no HTML estático (`seo.ROTAS["/"]`,
- * fora de `TEXTOS`/`/api/textos` de propósito — ver `seo_textos.py`). */
+/** O `<title>` de "/criar" (`/api/titulo-inicial`): o mesmo texto rico que o servidor já põe no HTML estático (`seo.ROTAS["/criar"]`,
+ * fora de `TEXTOS`/`/api/textos` de propósito — ver `seo_textos.py`). A página inicial "/" (a landing, desde o B5b) já usa o título
+ * normal, em `TEXTOS` (`web_lp_nome`). */
 export const TITULO_INICIAL: Record<string, string> = {
   pt: "Gerador de Rifas: bilhetes numerados em PDF do seu Canva",
   en: "Raffle Generator: numbered raffle tickets as PDF from Canva",
@@ -270,6 +271,10 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_data_seguinte: "Mês seguinte",
     web_data_hoje: "Hoje",
     web_data_limpar: "Limpar",
+    web_lp_nome: "Rifas numeradas em PDF",
+    web_lp_texto:
+      "Transforme o seu modelo do Canva em bilhetes de rifa numerados, prontos a imprimir em PDF.",
+    web_lp_cta: "Criar as minhas rifas",
   },
   en: {
     web_changelog_sub: "What changed, version by version.",
@@ -278,6 +283,9 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     app_nome: "Raffle Generator",
     m_idioma: "Language",
     web_topo: "Back to top",
+    web_lp_nome: "Numbered raffle tickets",
+    web_lp_texto: "Turn your Canva template into numbered raffle tickets, ready to print as PDF.",
+    web_lp_cta: "Create my raffle tickets",
     c1_titulo: "Template (PDF)",
     c2_titulo: "Digits (required)",
     c2_titulo_sem_obrigatorio: "Digits",

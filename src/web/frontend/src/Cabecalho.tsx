@@ -359,7 +359,9 @@ export function Cabecalho({ tema, mudarTema, visual, mudarVisual, donativoUrl = 
     <header className="topo" ref={topo}>
       <Ligacao para="/" className="marca">
         <img src="/icone.svg" alt="" width={46} height={46} />
-        {caminho === "/" ? (
+        {/* só em "/criar" (a ferramenta, desde o B5b): essa página não tem h1 próprio, usa este. A landing ("/") já tem o seu
+            (`Landing.tsx`), e repetir aqui duplicava o h1 da página. */}
+        {caminho === "/criar" ? (
           <h1 className="nome">{t("app_nome")}</h1>
         ) : (
           <p className="nome">{t("app_nome")}</p>

@@ -68,7 +68,7 @@ def test_lingua_por_defeito(cliente, cabecalho, esperado):
 
 def test_textos_de_cada_lingua_tem_as_mesmas_chaves_que_o_portugues(cliente):
     pt = cliente.get("/api/textos/pt").json()
-    assert pt["lingua"] == "pt" and len(pt["textos"]) == 486 and pt["textos"]["app_nome"] == "Gerador de Rifas"
+    assert pt["lingua"] == "pt" and len(pt["textos"]) == 489 and pt["textos"]["app_nome"] == "Gerador de Rifas"
     for lg in i18n.LINGUAS:
         d = cliente.get(f"/api/textos/{lg}").json()
         assert d["lingua"] == lg and d["textos"].keys() == pt["textos"].keys(), lg
@@ -97,9 +97,9 @@ def test_titulo_inicial_e_o_mesmo_que_o_servidor_poe_no_html_estatico(cliente):
 
     r = cliente.get("/api/titulo-inicial", headers={"X-Lingua": "pt"})
     assert r.status_code == 200 and r.headers["vary"].startswith("X-Lingua")
-    assert r.json()["titulo"] == seo.ROTAS["/"].titulo("pt")
+    assert r.json()["titulo"] == seo.ROTAS["/criar"].titulo("pt")
     en = cliente.get("/api/titulo-inicial", headers={"X-Lingua": "en"}).json()["titulo"]
-    assert en == seo.ROTAS["/"].titulo("en") and en != r.json()["titulo"]
+    assert en == seo.ROTAS["/criar"].titulo("en") and en != r.json()["titulo"]
 
 
 def test_o_frontend_so_usa_chaves_que_existem_em_todas_as_linguas():

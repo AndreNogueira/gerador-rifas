@@ -110,7 +110,7 @@ export function camposDaLigacao(pesquisa: string): Partial<Campos> {
 /** O que a ligação trouxe, lido uma única vez ao arrancar (e logo apagado do endereço). */
 function daLigacaoDeArranque(): Partial<Campos> {
   try {
-    if (semPrefixo(window.location.pathname) !== "/" || !window.location.search) return {};
+    if (semPrefixo(window.location.pathname) !== "/criar" || !window.location.search) return {};
     const campos = camposDaLigacao(window.location.search);
     window.history.replaceState(null, "", window.location.pathname);
     return campos;

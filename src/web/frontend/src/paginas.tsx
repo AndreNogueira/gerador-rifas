@@ -24,10 +24,13 @@ function useTutorial(): { dados: TutorialDados | null; erro: string } {
   return { dados, erro };
 }
 
+/** Volta a `/criar` (a ferramenta), nunca a `/` (a página inicial, desde o B5b): quem lê o tutorial, o vídeo ou outra
+ * página secundária quer voltar a criar as rifas, não a uma página de apresentação (o mesmo critério de `_back_link` em
+ * `seo.py`, para quem não corre JavaScript). */
 export function Back() {
   const { t } = useI18n();
   return (
-    <Ligacao para="/" className="botao secundario voltar">
+    <Ligacao para="/criar" className="botao secundario voltar">
       <Icone nome="esquerda" />
       {t("web_voltar")}
     </Ligacao>

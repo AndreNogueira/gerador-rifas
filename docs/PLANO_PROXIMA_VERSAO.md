@@ -320,9 +320,9 @@ Antes de abrir PR: recontar chaves i18n, correr sh scripts/verificar.sh.
 | B1 (nomes de rotas em inglês) | Sonnet | feito em 2026-12-17 |
 | B2 (admin: tabela paginada) | Sonnet | feito em 2026-12-17 |
 | B3 (emails unificados + robôs + países) | Sonnet | feito em 2026-12-17 |
-| B4 (botão voltar ao topo) | Sonnet | por fazer |
-| B5a (tutorial+ajuda) | Sonnet | por fazer |
-| B5b (landing) | Opus | por fazer |
+| B4 (botão voltar ao topo) | Sonnet | feito em 2026-12-17 |
+| B5a (tutorial+ajuda) | Sonnet | feito em 2026-12-17 |
+| B5b (landing) | Opus | feito em 2026-12-17 |
 | B5c (menu) | Opus | por fazer |
 | B6 (cookies) | Opus | por fazer |
 | B7 (calendário de atividades) | Opus | por fazer |
