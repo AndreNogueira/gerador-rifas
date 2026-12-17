@@ -23,6 +23,7 @@ const TEMAS = [
 const MODOS = ["claro", "escuro"] as const;
 const PAGINAS = [
   "/",
+  "/criar",
   "/sorteio",
   "/tutorial",
   "/termos",
@@ -59,7 +60,7 @@ for (const tema of TEMAS) {
       let medidos = 0;
       for (const caminho of PAGINAS) {
         await abrir(page, caminho, tema, modo);
-        if (caminho === "/") {
+        if (caminho === "/criar") {
           await page.getByTestId("galeria").locator("summary").click();
           await expect(page.getByTestId("galeria-previa")).toBeVisible(); // a imagem desloca o resto da página: só se mede depois de chegar
         }
@@ -73,7 +74,7 @@ for (const tema of TEMAS) {
         medidos += m.medidos;
         for (const f of m.falhas)
           falhas.push(`${caminho}  ${f.alvo}  ${f.rácio} < ${f.esperado}  (${f.texto}, ${f.tamanho})`);
-        if (caminho === "/") {
+        if (caminho === "/criar") {
           // o seletor de desenhos aberto: o painel é uma superfície nova do tema (com uma opção ativa e outra escolhida)
           await page.getByTestId("galeria-desenho").click();
           await expect(page.getByRole("listbox")).toBeVisible();

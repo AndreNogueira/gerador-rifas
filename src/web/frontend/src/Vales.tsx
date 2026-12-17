@@ -149,7 +149,7 @@ export function Vales({ desenho, moeda, organizacao }: Props) {
         className="botao"
         data-testid="vales-criar"
         disabled={!!erro || !previa}
-        onClick={() => void s.usarVales(pedido, () => navegar("/"))}
+        onClick={() => void s.usarVales(pedido, () => navegar("/criar"))} // a ferramenta (desde o B5b; "/" passou a ser a landing)
       >
         {t("web_vales_criar")}
       </button>

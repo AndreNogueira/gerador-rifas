@@ -60,7 +60,9 @@ def _escaped_path(lingua: str, caminho: str) -> str:
 
 
 def _back_link(lingua: str) -> str:
-    return f'<p><a href="{_escaped_path(lingua, "/")}">{html.escape(texto("voltar", lingua, app=_app_name(lingua)))}</a></p>'
+    # volta a `/criar` (a ferramenta), nunca a `/` (a página inicial, desde B5b): quem lê o tutorial, o vídeo ou um guia
+    # quer voltar a criar as rifas, não a uma página de apresentação.
+    return f'<p><a href="{_escaped_path(lingua, "/criar")}">{html.escape(texto("voltar", lingua, app=_app_name(lingua)))}</a></p>'
 
 
 def _paragraphs(texto_: str) -> str:
@@ -99,32 +101,57 @@ def _howto_name(lg: str) -> str:
     return f"{base} grátis" if lg == "pt-br" else base
 
 
-def _body_home(lg: str) -> str:
-    with i18n.com_lingua(lg):
-        topicos = tutorial.lista_de_topicos("web")
-    passos = "".join(f"<li><strong>{html.escape(topicos[i][1])}.</strong> {html.escape(topicos[i][2].split(chr(10) * 2)[0])}</li>" for i in (1, 3, 4, 5))
+def _links_de_ferramentas(lg: str) -> str:
+    """O tutorial, o vídeo e o «sobre»: usados tanto por `/criar` como pela página inicial."""
+    return (
+        f'<nav><a href="{_escaped_path(lg, "/tutorial")}">{html.escape(_page_name("tut_titulo")(lg))}</a> '
+        f'<a href="{_escaped_path(lg, "/video")}">{html.escape(_page_name("mi_video")(lg))}</a> '
+        f'<a href="{_escaped_path(lg, "/sobre")}">{html.escape(_page_name("mi_sobre")(lg))}</a></nav>'
+    )
+
+
+def _guias_html(lg: str) -> str:
     # os guias «como fazer» já não estão no rodapé (vivem num menu do cabeçalho, que só põe as ligações no DOM aberto): são páginas de
-    # entrada para os motores de pesquisa, por isso a página inicial liga-as sempre aqui — incluindo o seu próprio índice (`/como-fazer`),
-    # que sem isto não tinha nenhuma ligação de entrada a partir da página inicial. Fica num `<section>` do corpo (nunca num `<nav>`): são
-    # ligações contextuais ao conteúdo, não navegação do sítio, e um rastreador só as conta como «in-body» fora de `<nav>`/`<header>`/`<footer>`.
+    # entrada para os motores de pesquisa, por isso a página inicial (e `/criar`) ligam-as sempre aqui — incluindo o seu próprio índice
+    # (`/como-fazer`), que sem isto não tinha nenhuma ligação de entrada. Fica num `<section>` do corpo (nunca num `<nav>`): são ligações
+    # contextuais ao conteúdo, não navegação do sítio, e um rastreador só as conta como «in-body» fora de `<nav>`/`<header>`/`<footer>`.
     indice_html = f'<li><a href="{_escaped_path(lg, guias.INDICE)}">{html.escape(_page_name("web_comofazer_titulo")(lg))}</a></li>'
     guias_html = indice_html + "".join(f'<li><a href="{_escaped_path(lg, caminho)}">{html.escape(guias.guia(nome, lg)["titulo"])}</a></li>' for nome, caminho in guias.CAMINHOS.items())
     guias_html += f'<li><a href="{_escaped_path(lg, "/glossario-de-rifas")}">{html.escape(glossario.dados(lg)["titulo"])}</a></li>'
+    return f'<section><h2>{html.escape(_page_name("web_comofazer_titulo")(lg))}</h2><ul>{guias_html}</ul></section>'
+
+
+def _linguas_html(lg: str) -> str:
     # ligacoes reais (`<a href>`) para a pagina inicial de cada uma das outras 22 linguas: o seletor do React e um `<select>` so
     # com `onChange` (sem `href` por opcao), por isso nenhum rastreador que nao executa JS chega as linguas a partir dele, e
     # ficavam sem nenhuma ligacao de entrada (M10.orphan.no_incoming_links). So na pagina inicial, que e sempre a semente do rastreio.
     linguas_html = "".join(
         f'<li><a href="{_escaped_path(outra, "/")}">{html.escape(nome)}</a></li>' for outra, nome in i18n.LINGUAS.items() if outra != lg
     )
+    return f'<nav aria-label="{_e(i18n.traduzir("m_idioma", lg))}"><ul>{linguas_html}</ul></nav>'
+
+
+def _body_home(lg: str) -> str:
+    """O corpo de `/criar` (B5b: a ferramenta mudou-se para aqui; a página inicial `/` passou a ser a landing, `_body_landing`)."""
+    with i18n.com_lingua(lg):
+        topicos = tutorial.lista_de_topicos("web")
+    passos = "".join(f"<li><strong>{html.escape(topicos[i][1])}.</strong> {html.escape(topicos[i][2].split(chr(10) * 2)[0])}</li>" for i in (1, 3, 4, 5))
     return (
         f"<h1>{html.escape(_app_name(lg))}</h1><p>{html.escape(texto('intro', lg))}</p>"
         f"<h2>{html.escape(texto('como', lg))}</h2><ol>{passos}</ol>"
         f"<p>{html.escape(texto('ficheiros', lg, min=config.validade_min()))}</p>"
-        f'<nav><a href="{_escaped_path(lg, "/tutorial")}">{html.escape(_page_name("tut_titulo")(lg))}</a> '
-        f'<a href="{_escaped_path(lg, "/video")}">{html.escape(_page_name("mi_video")(lg))}</a> '
-        f'<a href="{_escaped_path(lg, "/sobre")}">{html.escape(_page_name("mi_sobre")(lg))}</a></nav>'
-        f'<section><h2>{html.escape(_page_name("web_comofazer_titulo")(lg))}</h2><ul>{guias_html}</ul></section>'
-        f'<nav aria-label="{_e(i18n.traduzir("m_idioma", lg))}"><ul>{linguas_html}</ul></nav>'
+        f"{_links_de_ferramentas(lg)}{_guias_html(lg)}"
+    )
+
+
+def _body_landing(lg: str) -> str:
+    """O corpo de `/` (B5b): a nova página inicial explicativa, com o convite a `/criar` e a semente do rastreio das línguas
+    (que vivia em `_body_home` antes de a ferramenta se mudar para `/criar`: a semente tem de ficar na página inicial a sério)."""
+    return (
+        f"<h1>{html.escape(i18n.traduzir('web_lp_nome', lg))}</h1>"
+        f"<p>{html.escape(i18n.traduzir('web_lp_texto', lg))}</p>"
+        f'<p><a href="{_escaped_path(lg, "/criar")}"><strong>{html.escape(i18n.traduzir("web_lp_cta", lg))}</strong></a></p>'
+        f"{_links_de_ferramentas(lg)}{_guias_html(lg)}{_linguas_html(lg)}"
     )
 
 
@@ -223,7 +250,7 @@ _GUIDE_TOOL: dict[str, tuple[str, str]] = {
 
 
 def _tool_link(nome: str, lg: str) -> str:
-    caminho, chave = _GUIDE_TOOL.get(nome, ("/", "app_nome"))
+    caminho, chave = _GUIDE_TOOL.get(nome, ("/criar", "app_nome"))
     return f'<p><a href="{_escaped_path(lg, caminho)}">{html.escape(i18n.traduzir(chave, lg))}</a></p>'
 
 
@@ -329,7 +356,8 @@ class Pagina:
 
 
 ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
-    Pagina("/", "d_inicio", _body_home),
+    Pagina("/", "d_landing", _body_landing, _page_name("web_lp_nome")),
+    Pagina("/criar", "d_inicio", _body_home),
     Pagina("/tutorial", "d_tutorial", _body_tutorial, _tutorial_name),
     Pagina("/video", "d_video", _body_video, _video_name),
     Pagina("/sobre", "d_sobre", _body_about, _page_name("mi_sobre")),
@@ -405,26 +433,27 @@ def _website(base: str, lg: str) -> dict:
 
 
 def _structured_data(base: str, lg: str) -> dict:
-    """So na pagina inicial: `WebApplication` (a app), `Organization` (quem a publica) e `WebSite`, num so `@graph`, ligados entre
-    si pelo `@id` (`publisher`/`isPartOf`) em vez de entidades soltas. Sem `aggregateRating`/`review` (nao ha sistema de
-    avaliacoes a serio: inventa-los violaria a politica da Google sobre avaliacoes falsas)."""
-    url_inicio = f"{base}{caminho_na_lingua('/', lg)}"
+    """Em `/criar` (a ferramenta) e na pagina inicial: `WebApplication` (a app, sempre a apontar para `/criar` desde B5b — a
+    pagina inicial `/` passou a landing, nao e ela que e a ferramenta), `Organization` (quem a publica) e `WebSite`, num so
+    `@graph`, ligados entre si pelo `@id` (`publisher`/`isPartOf`) em vez de entidades soltas. Sem `aggregateRating`/`review`
+    (nao ha sistema de avaliacoes a serio: inventa-los violaria a politica da Google sobre avaliacoes falsas)."""
+    url_ferramenta = f"{base}{caminho_na_lingua('/criar', lg)}"
     return {
         "@context": "https://schema.org",
         "@graph": [
             {
                 "@type": "WebApplication",
                 "name": _app_name(lg),
-                "url": url_inicio,
-                "mainEntityOfPage": url_inicio,
-                "description": ROTAS["/"].descricao(lg),
+                "url": url_ferramenta,
+                "mainEntityOfPage": url_ferramenta,
+                "description": ROTAS["/criar"].descricao(lg),
                 "applicationCategory": "UtilitiesApplication",
                 "operatingSystem": "Any (browser)",
                 "browserRequirements": "Requires JavaScript",
                 "inLanguage": [i18n.bcp47(x) for x in i18n.LINGUAS],
                 "image": f"{base}{IMAGEM}",
                 "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock",
-                           "url": url_inicio},
+                           "url": url_ferramenta},
                 "publisher": {"@id": f"{base}/#organizacao"},
                 "isPartOf": {"@id": f"{base}/#website"},
             },
@@ -551,7 +580,8 @@ def header(pagina: Pagina, base: str, lg: str = "pt") -> str:
         verificacao_yandex = config.yandex_verificacao()
         if verificacao_yandex:                                # Yandex Webmaster: procura-a tambem na pagina inicial
             linhas.append(f'<meta name="yandex-verification" content="{_e(verificacao_yandex)}" />')
-        linhas.append(f'<script type="application/ld+json">{_json_ld(_structured_data(base, lg))}</script>')
+    if pagina.caminho in ("/", "/criar"):                     # WebApplication descreve a ferramenta (/criar desde B5b); repete-se
+        linhas.append(f'<script type="application/ld+json">{_json_ld(_structured_data(base, lg))}</script>')  # tambem na landing para o Google a associar logo ao site
     return "\n    ".join(linhas)
 
 

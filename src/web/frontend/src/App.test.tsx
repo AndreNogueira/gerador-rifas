@@ -40,6 +40,7 @@ const gerando = (extra: Partial<Trabalho> = {}): Trabalho => ({
 
 beforeEach(() => {
   localStorage.clear();
+  window.history.pushState(null, "", "/criar"); // a ferramenta (desde o B5b; "/" passou a ser a landing)
   servidor = new ServidorFalso().instalar();
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -374,6 +375,18 @@ describe("limpar tudo", () => {
 });
 
 describe("páginas", () => {
+  it("a página inicial («/») é a landing, com uma chamada a «/criar» (B5b)", async () => {
+    window.history.pushState(null, "", "/");
+    abrir();
+    await screen.findByTestId("landing");
+    expect(screen.queryByTestId("nome")).not.toBeInTheDocument(); // o gerador não está aqui
+    const cta = t("landing-cta");
+    expect(cta).toHaveAttribute("href", "/criar");
+    await userEvent.click(cta);
+    await waitFor(() => expect(t("nome")).toBeInTheDocument());
+    expect(window.location.pathname).toBe("/criar");
+  });
+
   it("o «Acerca de» mostra a versão e o texto comprido do site, sem a linha das bibliotecas do Windows", async () => {
     window.history.pushState(null, "", "/sobre");
     abrir();
@@ -383,7 +396,6 @@ describe("páginas", () => {
     expect(corpo.querySelectorAll("p")).toHaveLength(3); // um parágrafo por assunto…
     expect(corpo.querySelector("p strong")).toHaveTextContent("Para quem é."); // …com o título a negrito
     expect(corpo).toHaveTextContent("Gerador de Rifas é para escolas"); // {app} preenchido
-    window.history.pushState(null, "", "/");
   });
 
   it("o «Acerca de» só diz quem o faz com RESPONSAVEL configurado no servidor", async () => {
@@ -393,7 +405,6 @@ describe("páginas", () => {
     const corpo = await screen.findByTestId("sobre-corpo");
     await waitFor(() => expect(corpo).toHaveTextContent("Nome de Teste"));
     expect(corpo.querySelectorAll("p")).toHaveLength(4); // os 3 de sempre + «quem o faz»
-    window.history.pushState(null, "", "/");
   });
 
   it("uma rota desconhecida mostra um 404 a sério, nunca o gerador escondido", async () => {
@@ -403,12 +414,10 @@ describe("páginas", () => {
     expect(screen.queryByTestId("nome")).not.toBeInTheDocument(); // o campo do gerador nao esta la
     expect(document.title).toBe("Página não encontrada | Gerador de Rifas");
     await userEvent.click(within(document.body).getByRole("link", { name: /Voltar/ }));
-    await waitFor(() => expect(window.location.pathname).toBe("/"));
-    window.history.pushState(null, "", "/");
+    await waitFor(() => expect(window.location.pathname).toBe("/criar")); // o «Voltar» leva à ferramenta, nunca à landing
   });
 
   it("navega entre o ecrã principal e as outras páginas sem perder o que está escrito", async () => {
-    window.history.pushState(null, "", "/");
     abrir();
     await screen.findByRole("heading", { name: "Gerador de Rifas" });
     await waitFor(() => expect(t("nome")).toBeInTheDocument());
@@ -418,7 +427,7 @@ describe("páginas", () => {
     expect(window.location.pathname).toBe("/sobre");
     await userEvent.click(within(document.body).getByRole("link", { name: /Voltar/ }));
     await waitFor(() => expect(t("nome")).toHaveValue("Rifa"));
-    expect(window.location.pathname).toBe("/");
+    expect(window.location.pathname).toBe("/criar");
   });
 });
 

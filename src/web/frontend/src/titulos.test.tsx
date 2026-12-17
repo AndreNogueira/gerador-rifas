@@ -8,7 +8,7 @@ import { ServidorFalso } from "./servidor-falso";
 beforeEach(() => {
   localStorage.clear();
   document.title = "";
-  window.history.pushState({}, "", "/");
+  window.history.pushState({}, "", "/criar"); // a ferramenta (desde o B5b; "/" passou a ser a landing)
   new ServidorFalso().instalar();
 });
 afterEach(() => vi.unstubAllGlobals());
@@ -24,7 +24,7 @@ function abrir() {
 describe("título do separador", () => {
   it("acompanha a página (SEO e acessibilidade)", async () => {
     abrir();
-    // a página inicial tem o título rico de SEO (o mesmo que o servidor já põe no HTML estático), não só o nome da app
+    // "/criar" tem o título rico de SEO (o mesmo que o servidor já põe no HTML estático), não só o nome da app
     await waitFor(() =>
       expect(document.title).toBe("Gerador de Rifas: bilhetes numerados em PDF do seu Canva"),
     );
@@ -36,6 +36,12 @@ describe("título do separador", () => {
     expect(document.title.startsWith("Tutorial")).toBe(false);
   });
 
+  it("a página inicial («/», a landing) tem o seu próprio título, com o nome da app", async () => {
+    window.history.pushState({}, "", "/");
+    abrir();
+    await waitFor(() => expect(document.title).toBe("Rifas numeradas em PDF | Gerador de Rifas"));
+  });
+
   it("só há um h1 por página", async () => {
     abrir();
     await screen.findByRole("heading", { level: 1, name: "Gerador de Rifas" });
@@ -44,5 +50,12 @@ describe("título do separador", () => {
     await userEvent.click(screen.getByTestId("nav-tutorial"));
     await waitFor(() => expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1));
     expect(screen.getByRole("heading", { level: 1 }).textContent).toMatch(/Tutorial/);
+  });
+
+  it("a página inicial («/») também só tem um h1 (o da landing, não o da marca no cabeçalho)", async () => {
+    window.history.pushState({}, "", "/");
+    abrir();
+    await screen.findByTestId("landing");
+    expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   });
 });

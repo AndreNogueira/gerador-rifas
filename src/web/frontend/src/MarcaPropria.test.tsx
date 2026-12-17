@@ -13,7 +13,7 @@ const imagem = (nome = "logo.png") => new File(["\x89PNG"], nome, { type: "image
 
 beforeEach(() => {
   localStorage.clear();
-  window.history.pushState({}, "", "/");
+  window.history.pushState({}, "", "/criar"); // a ferramenta (desde o B5b; "/" passou a ser a landing)
   servidor = new ServidorFalso().instalar();
 });
 afterEach(() => vi.unstubAllGlobals());

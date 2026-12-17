@@ -13,7 +13,7 @@ const ficheiro = (nome: string, tipo = "application/pdf") => new File(["%PDF-1.4
 
 beforeEach(() => {
   localStorage.clear();
-  window.history.pushState({}, "", "/");
+  window.history.pushState({}, "", "/criar"); // a ferramenta (desde o B5b; "/" passou a ser a landing)
   servidor = new ServidorFalso().instalar();
 });
 afterEach(() => vi.unstubAllGlobals());

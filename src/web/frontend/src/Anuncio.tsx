@@ -8,8 +8,16 @@ declare global {
   }
 }
 
-/** As páginas com anúncio: a inicial e as de leitura. Nunca o editor, o vídeo, os textos legais, o painel nem a verificação de bilhetes. */
-export const PAGINAS_COM_ANUNCIO: readonly string[] = ["/", "/tutorial", "/sobre", "/sorteio", "/changelog"];
+/** As páginas com anúncio: a inicial, a ferramenta («/criar», desde o B5b) e as de leitura. Nunca o editor, o vídeo, os textos
+ * legais, o painel nem a verificação de bilhetes. */
+export const PAGINAS_COM_ANUNCIO: readonly string[] = [
+  "/",
+  "/criar",
+  "/tutorial",
+  "/sobre",
+  "/sorteio",
+  "/changelog",
+];
 
 /**
  * As páginas de ferramenta que só levam os anúncios **laterais** (ecrãs largos), nunca o bloco do fim da página: o preçário tem os botões de descarregar

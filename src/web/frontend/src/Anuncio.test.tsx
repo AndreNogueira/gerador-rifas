@@ -48,7 +48,7 @@ describe("anúncios (AdSense)", () => {
   it("só o identificador, sem bloco: não mostra nada", async () => {
     servidor.anunciosCliente = "ca-pub-1234567890123456";
     abrir("/");
-    await screen.findByTestId("upload-template");
+    await screen.findByTestId("landing");
     await new Promise((r) => setTimeout(r, 50));
     expect(screen.queryByTestId("anuncio")).toBeNull();
   });

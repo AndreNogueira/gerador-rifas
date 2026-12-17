@@ -106,7 +106,7 @@ test.describe("páginas, sorteio e PWA", () => {
     await page.getByTestId("vales-nota").fill("Só na festa");
     await expect(page.getByTestId("vales-erro")).toHaveCount(0);
     await page.getByTestId("vales-criar").click();
-    await expect(page).toHaveURL(/\/$/);
+    await expect(page).toHaveURL(/\/criar$/); // a ferramenta (desde o B5b; "/" passou a ser a landing)
     await expect(page.getByTestId("estado-template")).toContainText("✔"); // o template do vale ficou na sessão, com 1 rifa (o vale)
     await expect(page.getByTestId("estado-algarismos")).toContainText("✔");
     await expect(page.getByTestId("papel")).toBeVisible(); // um só vale: aparece o painel da folha (o QR e as séries são os de sempre)
@@ -256,7 +256,7 @@ test.describe("páginas, sorteio e PWA", () => {
     await expect(page.getByTestId("pagina-404")).toBeVisible();
     await expect(page.getByTestId("nome")).toHaveCount(0); // o gerador não aparece escondido por baixo
     await page.getByRole("link", { name: /Voltar/ }).click();
-    await expect(page).toHaveURL("/");
+    await expect(page).toHaveURL("/criar"); // o «Voltar» leva à ferramenta, nunca à landing
   });
 
   test("o service worker instala-se e guarda só a casca da versão atual", async ({ page }) => {

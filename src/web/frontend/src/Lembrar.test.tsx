@@ -22,7 +22,7 @@ function abrir() {
 
 beforeEach(async () => {
   localStorage.clear();
-  window.history.pushState({}, "", "/");
+  window.history.pushState({}, "", "/criar"); // a ferramenta (desde o B5b; "/" passou a ser a landing)
   await esquecerAlgarismos();
   servidor = new ServidorFalso().instalar();
 });
@@ -109,7 +109,7 @@ describe("partilhar a configuração por ligação (F5)", () => {
 
   it("abre com os valores da ligação, limpa o endereço e tem prioridade sobre o que estava lembrado", async () => {
     localStorage.setItem("rifas.campos", JSON.stringify({ inicio: "9", fim: "99" }));
-    window.history.pushState({}, "", "/?de=5&ate=250&modo=unico&papel=A3&nome=Natal");
+    window.history.pushState({}, "", "/criar?de=5&ate=250&modo=unico&papel=A3&nome=Natal");
     abrir();
     await waitFor(() => expect(t("de")).toHaveValue("5"));
     expect(t("ate")).toHaveValue("250");

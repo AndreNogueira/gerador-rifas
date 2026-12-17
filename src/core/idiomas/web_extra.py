@@ -4652,6 +4652,43 @@ CHAVES: dict[str, dict[str, str]] = {
         "ru": "Наверх", "tr": "Yukarı dön", "zh": "返回顶部", "ja": "トップに戻る",
         "ko": "맨 위로", "hi": "ऊपर वापस जाएं",
     },
+    # a pagina inicial «/» (B5b): o titulo/h1 da landing (tambem usado no <title>, "<web_lp_nome> | <app_nome>")
+    "web_lp_nome": {
+        "pt": "Rifas numeradas em PDF", "en": "Numbered raffle tickets", "es": "Rifas numeradas en PDF", "fr": "Tickets de tombola numérotés",
+        "de": "Nummerierte Lose als PDF", "it": "Biglietti di lotteria numerati", "nl": "Genummerde loten als pdf", "pl": "Numerowane losy w PDF",
+        "sv": "Numrerade lotter som PDF", "cs": "Číslované losy v PDF", "ro": "Bilete de tombolă numerotate", "el": "Αριθμημένα λαχεία σε PDF",
+        "ru": "Пронумерованные билеты лотереи", "tr": "Numaralı çekiliş biletleri", "zh": "带编号的抽奖券", "ja": "番号付きくじ券",
+        "ko": "번호가 매겨진 추첨권", "hi": "क्रमांकित रैफ़ल टिकट",
+    },
+    # o paragrafo de introducao da landing: o que e, sem conta, para quem (associacoes, escolas, clubes, bombeiros)
+    "web_lp_texto": {
+        "pt": "Transforme o seu modelo do Canva em bilhetes de rifa numerados, prontos a imprimir em PDF. Sem conta, sem custos e sem nada para instalar — ideal para associações, escolas, clubes e bombeiros.",
+        "en": "Turn your Canva template into numbered raffle tickets, ready to print as PDF. No account, no cost and nothing to install — built for schools, clubs, charities and fire brigades.",
+        "es": "Convierta su plantilla de Canva en boletos de rifa numerados, listos para imprimir en PDF. Sin cuenta, sin coste y sin nada que instalar: ideal para asociaciones, escuelas, clubes y bomberos.",
+        "fr": "Transformez votre modèle Canva en tickets de tombola numérotés, prêts à imprimer en PDF. Sans compte, sans frais et sans rien à installer — pensé pour les associations, écoles, clubs et pompiers.",
+        "de": "Verwandeln Sie Ihre Canva-Vorlage in nummerierte, druckfertige Los-PDFs. Ohne Konto, ohne Kosten und ohne Installation — gemacht für Vereine, Schulen, Clubs und Feuerwehren.",
+        "it": "Trasforma il tuo modello Canva in biglietti di lotteria numerati, pronti da stampare in PDF. Senza account, senza costi e senza nulla da installare: pensato per associazioni, scuole, club e vigili del fuoco.",
+        "nl": "Zet uw Canva-sjabloon om in genummerde, afdrukklare lotenpdf's. Zonder account, zonder kosten en zonder iets te installeren — gemaakt voor verenigingen, scholen, clubs en brandweren.",
+        "pl": "Zamień swój szablon Canva w numerowane losy gotowe do druku w PDF. Bez konta, bez kosztów i bez instalacji — stworzone dla stowarzyszeń, szkół, klubów i straży pożarnej.",
+        "sv": "Gör om din Canva-mall till numrerade, utskriftsklara lott-PDF:er. Utan konto, utan kostnad och utan installation — byggt för föreningar, skolor, klubbar och brandkårer.",
+        "cs": "Proměňte svou šablonu Canva na číslované losy připravené k tisku v PDF. Bez účtu, bez poplatků a bez instalace — určeno pro spolky, školy, kluby a hasiče.",
+        "ro": "Transformați șablonul dvs. Canva în bilete de tombolă numerotate, gata de tipărit în PDF. Fără cont, fără costuri și fără nimic de instalat — creat pentru asociații, școli, cluburi și pompieri.",
+        "el": "Μετατρέψτε το πρότυπό σας στο Canva σε αριθμημένα λαχεία, έτοιμα για εκτύπωση σε PDF. Χωρίς λογαριασμό, χωρίς κόστος και χωρίς εγκατάσταση — φτιαγμένο για συλλόγους, σχολεία, συλλόγους και πυροσβέστες.",
+        "ru": "Превратите свой шаблон Canva в пронумерованные билеты лотереи, готовые к печати в формате PDF. Без аккаунта, без оплаты и без установки — создано для ассоциаций, школ, клубов и пожарных команд.",
+        "tr": "Canva şablonunuzu yazdırmaya hazır, numaralı çekiliş biletlerine PDF olarak dönüştürün. Hesap gerekmez, ücretsizdir ve kurulum gerektirmez — dernekler, okullar, kulüpler ve itfaiyeler için tasarlandı.",
+        "zh": "把您的 Canva 模板变成带编号、可直接打印的抽奖券 PDF。无需注册、无需付费、无需安装——专为协会、学校、社团和消防队打造。",
+        "ja": "Canvaのテンプレートを、印刷してすぐ使える番号付きのくじ券PDFに変換します。登録不要、無料、インストール不要——学校やクラブ、消防団などにぴったりです。",
+        "ko": "Canva 템플릿을 인쇄 가능한 번호 매김 추첨권 PDF로 바꿔드립니다. 가입도, 비용도, 설치도 필요 없습니다 — 협회, 학교, 동아리, 소방대를 위해 만들었습니다.",
+        "hi": "अपने Canva टेम्पलेट को प्रिंट के लिए तैयार, क्रमांकित रैफ़ल टिकट PDF में बदलें। कोई खाता नहीं, कोई लागत नहीं, कुछ भी इंस्टॉल करने की ज़रूरत नहीं — एसोसिएशन, स्कूल, क्लब और फायर ब्रिगेड के लिए बनाया गया।",
+    },
+    # o botao de chamada a acao da landing, que leva a /criar
+    "web_lp_cta": {
+        "pt": "Criar as minhas rifas", "en": "Create my raffle tickets", "es": "Crear mis boletos de rifa", "fr": "Créer mes tickets de tombola",
+        "de": "Meine Lose erstellen", "it": "Crea i miei biglietti", "nl": "Mijn loten maken", "pl": "Stwórz moje losy",
+        "sv": "Skapa mina lotter", "cs": "Vytvořit mé losy", "ro": "Creează biletele mele", "el": "Δημιουργία των λαχείων μου",
+        "ru": "Создать мои билеты", "tr": "Biletlerimi oluştur", "zh": "制作我的抽奖券", "ja": "くじ券を作る",
+        "ko": "내 추첨권 만들기", "hi": "मेरे रैफ़ल टिकट बनाएँ",
+    },
 }
 
 

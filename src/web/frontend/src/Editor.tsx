@@ -712,7 +712,7 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
             disabled={!usarOk}
             onClick={() =>
               void s.usarEditor(paraEnviar(d), () => {
-                navegar("/");
+                navegar("/criar"); // a ferramenta (desde o B5b; "/" passou a ser a landing)
               })
             }
             data-testid="editor-usar"

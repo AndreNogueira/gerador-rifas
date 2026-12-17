@@ -117,7 +117,7 @@ describe("página do editor", () => {
     await screen.findByTestId("editor-tela");
     await waitFor(() => expect(screen.getByTestId("editor-usar")).toBeEnabled());
     await userEvent.click(screen.getByTestId("editor-usar"));
-    await waitFor(() => expect(window.location.pathname).toBe("/"));
+    await waitFor(() => expect(window.location.pathname).toBe("/criar")); // a ferramenta (desde o B5b; "/" passou a ser a landing)
     const envio = servidor.chamadas("POST", /\/editor$/);
     expect(envio).toHaveLength(1);
     const corpo = envio[0]?.corpo as { elementos: { id?: string; tipo: string }[] };

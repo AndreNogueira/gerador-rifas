@@ -4,7 +4,7 @@ import { fixture } from "./ajuda";
 
 /** Carrega o template e os algarismos de exemplo e espera que a app os aceite. */
 async function prepararFicheiros(page: Page) {
-  await page.goto("/");
+  await page.goto("/criar");
   await expect(page.getByTestId("upload-template")).toBeAttached();
   await page.getByTestId("upload-template").setInputFiles(fixture("template_exemplo.pdf"));
   await expect(page.getByTestId("estado-template")).toContainText("5 bilhetes");
@@ -68,7 +68,7 @@ test.describe("o gerador, de ponta a ponta", () => {
   });
 
   test("a galeria cria o template e os algarismos, e o QR de verificação aparece", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/criar");
     await expect(page.getByTestId("galeria")).toBeAttached();
     await page.getByTestId("galeria").locator("summary").click();
     await page.getByTestId("galeria-desenho").click();
@@ -88,7 +88,7 @@ test.describe("o gerador, de ponta a ponta", () => {
   });
 
   test("a lista sai em CSV e a folha de controlo em PDF", async ({ page }) => {
-    await page.goto("/");
+    await page.goto("/criar");
     await page.getByTestId("ate").fill("40");
     await page.getByTestId("nome").fill("Lista");
     const [csv] = await Promise.all([
