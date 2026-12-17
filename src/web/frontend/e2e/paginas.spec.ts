@@ -217,6 +217,13 @@ test.describe("páginas, sorteio e PWA", () => {
     await page.goto("/ja/tutorial");
     await expect(page.getByTestId("lingua")).toHaveValue("ja");
     await expect(page).toHaveTitle(/チュートリアル/);
+    // o sorteio vive dentro do grupo «Ferramentas» (desde o B5c), visível ou já dentro do hambúrguer
+    const botaoFerramentas = page.getByTestId("nav-ferramentas");
+    if (await botaoFerramentas.isVisible()) {
+      await botaoFerramentas.click();
+    } else {
+      await page.getByTestId("nav-burger").click();
+    }
     await expect(page.getByRole("link", { name: "抽選" })).toHaveAttribute("href", "/ja/sorteio");
     await page.getByRole("link", { name: "抽選" }).click();
     await expect(page).toHaveURL(/\/ja\/sorteio$/);

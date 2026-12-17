@@ -9,10 +9,9 @@ import { ProvedorI18n } from "./i18n";
 import { ServidorFalso } from "./servidor-falso";
 
 const TODOS: ItemId[] = [
-  "ajuda",
-  "sorteio",
-  "precario",
-  "calculadora",
+  "criar",
+  "aprender",
+  "ferramentas",
   "sobre",
   "comentarios",
   "reportar",
@@ -27,18 +26,18 @@ const soma = (n: number) => n * 100 + (n - 1) * 8; // n itens de 100 px com 8 px
 
 describe("o que sai do cabeçalho para o menu «hambúrguer»", () => {
   it("não tira nada quando tudo cabe", () => {
-    expect(calcularOcultos(soma(12), LARGURAS, TODOS)).toEqual([]);
+    expect(calcularOcultos(soma(11), LARGURAS, TODOS)).toEqual([]);
     expect(calcularOcultos(5000, LARGURAS, TODOS)).toEqual([]);
   });
 
   it("tira primeiro o modo claro/escuro, depois o visual, e por aí fora, deixando lugar ao botão do menu", () => {
-    expect(calcularOcultos(soma(12) - 1, LARGURAS, TODOS)).toEqual(["tema"]); // 11 itens + o botão do menu
-    expect(calcularOcultos(soma(10) + 8 + 44, LARGURAS, TODOS)).toEqual(["tema", "visual"]);
+    expect(calcularOcultos(soma(11) - 1, LARGURAS, TODOS)).toEqual(["tema"]); // 10 itens + o botão do menu
+    expect(calcularOcultos(soma(9) + 8 + 44, LARGURAS, TODOS)).toEqual(["tema", "visual"]);
   });
 
   it("quanto menos espaço, mais itens vão para o menu, sempre pela ordem de prioridade", () => {
     let anterior = 0;
-    for (let largura = soma(12); largura >= 0; largura -= 20) {
+    for (let largura = soma(11); largura >= 0; largura -= 20) {
       const ocultos = calcularOcultos(largura, LARGURAS, TODOS);
       expect(ocultos.length).toBeGreaterThanOrEqual(anterior);
       anterior = ocultos.length;
@@ -53,13 +52,13 @@ describe("o que sai do cabeçalho para o menu «hambúrguer»", () => {
 
   it("sem donativo configurado esse item nem conta", () => {
     const sem = TODOS.filter((id) => id !== "donativo");
-    expect(calcularOcultos(soma(11), LARGURAS, sem)).toEqual([]);
+    expect(calcularOcultos(soma(10), LARGURAS, sem)).toEqual([]);
     expect(calcularOcultos(0, LARGURAS, sem)).toEqual(SAI_PRIMEIRO.filter((id) => id !== "donativo"));
   });
 
   it("aproveita as sobras de espaço: um item pequeno volta se couber", () => {
     const larguras = new Map<ItemId, number>(TODOS.map((id) => [id, id === "lingua" ? 300 : 100]));
-    // sem o seletor de língua (300 px) sobra espaço: o «sobre» ou o «sorteio» (100 px) que saíram antes voltam ao cabeçalho
+    // sem o seletor de língua (300 px) sobra espaço: o «sobre» ou o «criar» (100 px) que saíram antes voltam ao cabeçalho
     const ocultos = calcularOcultos(500, larguras, TODOS);
     expect(ocultos).toContain("lingua");
     expect(TODOS.length - ocultos.length).toBeGreaterThanOrEqual(3);
@@ -84,9 +83,17 @@ describe("o menu «hambúrguer» no cabeçalho", () => {
 
   it("com espaço para tudo não há menu", async () => {
     abrir();
-    await screen.findByTestId("nav-ajuda");
+    await screen.findByTestId("nav-aprender");
     expect(screen.queryByTestId("nav-burger")).toBeNull();
-    for (const id of ["nav-sorteio", "nav-sobre", "lingua", "visual", "tema", "partilhar-abrir-topo"])
+    for (const id of [
+      "nav-criar",
+      "nav-ferramentas",
+      "nav-sobre",
+      "lingua",
+      "visual",
+      "tema",
+      "partilhar-abrir-topo",
+    ])
       expect(screen.getByTestId(id)).toBeInTheDocument();
   });
 
@@ -104,8 +111,9 @@ describe("o menu «hambúrguer» no cabeçalho", () => {
     expect(screen.getByTestId("nav-comentarios")).toBeInTheDocument();
     expect(screen.getByTestId("nav-reportar-problema")).toBeInTheDocument();
     for (const id of [
-      "nav-ajuda",
-      "nav-sorteio",
+      "nav-aprender",
+      "nav-criar",
+      "nav-ferramentas",
       "nav-sobre",
       "partilhar-abrir-topo",
       "lingua",
@@ -116,8 +124,8 @@ describe("o menu «hambúrguer» no cabeçalho", () => {
     await userEvent.click(botao);
     const menu = screen.getByRole("list", { name: "Menu" });
     const dentro = within(menu);
-    expect(dentro.getByTestId("burger-tutorial")).toBeInTheDocument(); // a Ajuda
-    expect(dentro.getByTestId("burger-sorteio")).toBeInTheDocument();
+    expect(dentro.getByTestId("burger-tutorial")).toBeInTheDocument(); // a Aprender
+    expect(dentro.getByTestId("burger-ferramentas-sorteio")).toBeInTheDocument();
     expect(dentro.getByTestId("burger-sobre")).toBeInTheDocument();
     expect(dentro.getByTestId("burger-lingua")).toHaveValue("pt");
     expect(dentro.getByTestId("burger-visual")).toBeInTheDocument();
@@ -126,7 +134,7 @@ describe("o menu «hambúrguer» no cabeçalho", () => {
     expect(localStorage.getItem("rifas.tema")).toBe("escuro");
     await userEvent.click(screen.getByTestId("nav-burger"));
     await userEvent.click(screen.getByTestId("nav-burger"));
-    await userEvent.click(screen.getByTestId("burger-sorteio"));
+    await userEvent.click(screen.getByTestId("burger-ferramentas-sorteio"));
     await waitFor(() => expect(window.location.pathname).toBe("/sorteio"));
     await waitFor(() => expect(screen.queryByRole("list", { name: "Menu" })).toBeNull()); // escolher fecha o menu
   });
@@ -145,7 +153,7 @@ describe("o menu «hambúrguer» no cabeçalho", () => {
     expect(menu.getByTestId("partilhar-whatsapp")).toBeInTheDocument(); // as redes de «Partilhar», já abertas
     expect(menu.getByTestId("burger-comentarios")).toHaveAttribute("href", "/comentarios");
     expect(menu.getByTestId("burger-reportar")).toHaveAttribute("href", "/reportar-problema");
-    expect(screen.queryByTestId("nav-ajuda")).toBeNull();
+    expect(screen.queryByTestId("nav-aprender")).toBeNull();
     expect(screen.queryByTestId("partilhar-abrir-topo")).toBeNull();
   });
 });

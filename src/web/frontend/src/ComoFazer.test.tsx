@@ -20,19 +20,18 @@ function abrir() {
   );
 }
 
-describe("o menu «Ajuda» no cabeçalho (tutorial, vídeo e «como fazer» num só separador)", () => {
+describe("o menu «Aprender» no cabeçalho (tutorial, vídeo e «como fazer» num só separador)", () => {
   it("abre uma lista com o tutorial, o vídeo e todos os guias", async () => {
     abrir();
-    const botao = await screen.findByTestId("nav-ajuda");
-    expect(botao).toHaveTextContent("Ajuda");
+    const botao = await screen.findByTestId("nav-aprender");
+    expect(botao).toHaveTextContent("Aprender");
     expect(botao).toHaveAttribute("aria-expanded", "false");
     const nav = botao.closest("nav") as HTMLElement;
-    // o cabeçalho só tem o menu e as páginas soltas (com os comentários e o reportar problema): o tutorial e o vídeo já não são separadores à parte
+    // o cabeçalho só tem os três grupos e as páginas soltas (com os comentários e o reportar problema)
     expect([...nav.querySelectorAll("a, button")].map((e) => e.getAttribute("data-testid"))).toEqual([
-      "nav-ajuda",
-      "nav-sorteio",
-      "nav-precario",
-      "nav-calculadora-de-rifa",
+      "nav-criar",
+      "nav-aprender",
+      "nav-ferramentas",
       "nav-sobre",
       "nav-comentarios",
       "nav-reportar-problema",
@@ -40,7 +39,7 @@ describe("o menu «Ajuda» no cabeçalho (tutorial, vídeo e «como fazer» num 
     expect(screen.queryByTestId("guia-rifas-para-escolas")).toBeNull();
     await userEvent.click(botao);
     expect(botao).toHaveAttribute("aria-expanded", "true");
-    const lista = document.getElementById("menu-ajuda") as HTMLElement;
+    const lista = document.getElementById("menu-aprender") as HTMLElement;
     const ligacoes = within(lista).getAllByRole("link");
     expect(ligacoes.map((a) => a.getAttribute("href"))).toEqual([
       "/tutorial",
@@ -68,32 +67,32 @@ describe("o menu «Ajuda» no cabeçalho (tutorial, vídeo e «como fazer» num 
 
   it("escolher um guia navega para ele, fecha a lista e marca o menu como página atual", async () => {
     abrir();
-    await userEvent.click(await screen.findByTestId("nav-ajuda"));
+    await userEvent.click(await screen.findByTestId("nav-aprender"));
     await userEvent.click(screen.getByTestId("guia-rifas-para-clubes"));
     await waitFor(() => expect(window.location.pathname).toBe("/rifas-para-clubes"));
-    await waitFor(() => expect(document.getElementById("menu-ajuda")).toBeNull());
-    expect(screen.getByTestId("nav-ajuda")).toHaveAttribute("aria-current", "page");
+    await waitFor(() => expect(document.getElementById("menu-aprender")).toBeNull());
+    expect(screen.getByTestId("nav-aprender")).toHaveAttribute("aria-current", "page");
   });
 
   it("o tutorial e o vídeo também marcam o menu como página atual", async () => {
     abrir();
-    await userEvent.click(await screen.findByTestId("nav-ajuda"));
+    await userEvent.click(await screen.findByTestId("nav-aprender"));
     await userEvent.click(screen.getByTestId("nav-video"));
     await waitFor(() => expect(window.location.pathname).toBe("/video"));
-    expect(screen.getByTestId("nav-ajuda")).toHaveAttribute("aria-current", "page");
+    expect(screen.getByTestId("nav-aprender")).toHaveAttribute("aria-current", "page");
   });
 
   it("fecha com Esc (e devolve o foco ao botão) e ao tocar fora", async () => {
     abrir();
-    const botao = await screen.findByTestId("nav-ajuda");
+    const botao = await screen.findByTestId("nav-aprender");
     await userEvent.click(botao);
-    expect(document.getElementById("menu-ajuda")).not.toBeNull();
+    expect(document.getElementById("menu-aprender")).not.toBeNull();
     await userEvent.keyboard("{Escape}");
-    expect(document.getElementById("menu-ajuda")).toBeNull();
+    expect(document.getElementById("menu-aprender")).toBeNull();
     expect(botao).toHaveFocus();
     await userEvent.click(botao);
     await userEvent.click(document.body);
-    expect(document.getElementById("menu-ajuda")).toBeNull();
+    expect(document.getElementById("menu-aprender")).toBeNull();
   });
 
   it("o rodapé já não repete os guias (vivem só neste menu)", async () => {

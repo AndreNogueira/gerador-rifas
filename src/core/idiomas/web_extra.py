@@ -1677,6 +1677,51 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "메뉴",
         "hi": "मेनू",
     },
+    # B5c: os 3 grupos do menu superior ("Criar", "Aprender", "Ferramentas") + os rótulos dos seus itens que não tinham chave própria
+    # ainda (Rifas, Calendário, Blog) + o aviso dos que faltam construir (Calendário é o bloco B7, Blog é o B9).
+    "web_menu_criar": {
+        "pt": "Criar", "en": "Create", "es": "Crear", "fr": "Créer", "de": "Erstellen", "it": "Crea", "nl": "Maken",
+        "pl": "Twórz", "sv": "Skapa", "cs": "Vytvořit", "ro": "Creează", "el": "Δημιουργία", "ru": "Создать", "tr": "Oluştur",
+        "zh": "创建", "ja": "作成", "ko": "만들기", "hi": "बनाएं",
+    },
+    "web_menu_aprender": {
+        "pt": "Aprender", "en": "Learn", "es": "Aprender", "fr": "Apprendre", "de": "Lernen", "it": "Impara", "nl": "Leren",
+        "pl": "Naucz się", "sv": "Lär dig", "cs": "Naučit se", "ro": "Învață", "el": "Μάθετε", "ru": "Учиться", "tr": "Öğren",
+        "zh": "学习", "ja": "学ぶ", "ko": "배우기", "hi": "सीखें",
+    },
+    "web_menu_ferramentas": {
+        "pt": "Ferramentas", "en": "Tools", "es": "Herramientas", "fr": "Outils", "de": "Werkzeuge", "it": "Strumenti",
+        "nl": "Hulpmiddelen", "pl": "Narzędzia", "sv": "Verktyg", "cs": "Nástroje", "ro": "Unelte", "el": "Εργαλεία",
+        "ru": "Инструменты", "tr": "Araçlar", "zh": "工具", "ja": "ツール", "ko": "도구", "hi": "उपकरण",
+    },
+    "web_menu_rifas": {
+        "pt": "Rifas", "en": "Raffles", "es": "Rifas", "fr": "Tombolas", "de": "Tombolas", "it": "Lotterie",
+        "nl": "Loterijen", "pl": "Losy", "sv": "Lotterier", "cs": "Tomboly", "ro": "Tombole", "el": "Λαχεία",
+        "ru": "Лотереи", "tr": "Çekilişler", "zh": "抽奖", "ja": "くじ", "ko": "추첨", "hi": "रैफ़ल",
+    },
+    "web_menu_calendario": {
+        "pt": "Calendário", "en": "Calendar", "es": "Calendario", "fr": "Calendrier", "de": "Kalender", "it": "Calendario",
+        "nl": "Kalender", "pl": "Kalendarz", "sv": "Kalender", "cs": "Kalendář", "ro": "Calendar", "el": "Ημερολόγιο",
+        "ru": "Календарь", "tr": "Takvim", "zh": "日历", "ja": "カレンダー", "ko": "달력", "hi": "कैलेंडर",
+    },
+    "web_menu_blog": {
+        "pt": "Blog", "en": "Blog", "es": "Blog", "fr": "Blog", "de": "Blog", "it": "Blog", "nl": "Blog", "pl": "Blog",
+        "sv": "Blogg", "cs": "Blog", "ro": "Blog", "el": "Blog", "ru": "Блог", "tr": "Blog", "zh": "博客", "ja": "ブログ",
+        "ko": "블로그", "hi": "ब्लॉग",
+    },
+    "web_brevemente": {
+        "pt": "Brevemente", "en": "Coming soon", "es": "Próximamente", "fr": "Bientôt", "de": "Demnächst",
+        "it": "Prossimamente", "nl": "Binnenkort", "pl": "Wkrótce", "sv": "Snart", "cs": "Brzy", "ro": "În curând",
+        "el": "Σύντομα", "ru": "Скоро", "tr": "Yakında", "zh": "即将推出", "ja": "近日公開", "ko": "출시 예정",
+        "hi": "जल्द आ रहा है",
+    },
+    "web_menu_no_precario": {
+        "pt": "Dentro do Preçário", "en": "Inside the price list", "es": "Dentro de la lista de precios",
+        "fr": "Dans la liste de prix", "de": "In der Preisliste", "it": "Nel listino prezzi", "nl": "In de prijslijst",
+        "pl": "W cenniku", "sv": "I prislistan", "cs": "V ceníku", "ro": "În lista de prețuri",
+        "el": "Μέσα στον τιμοκατάλογο", "ru": "Внутри прайс-листа", "tr": "Fiyat listesinin içinde",
+        "zh": "在价目表内", "ja": "価格表の中", "ko": "가격표 안에", "hi": "मूल्य-सूची के अंदर",
+    },
     "web_comentarios": {
         "pt": "Comentários",
         "en": "Comments",
