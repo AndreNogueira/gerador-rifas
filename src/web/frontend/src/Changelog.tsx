@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, type EntradaChangelog, ErroApi } from "./api";
 import { useI18n } from "./i18n";
-import { Voltar } from "./paginas";
+import { Back } from "./paginas";
 
 /** A última versão da app Windows, descarregada direto do repositório público (só tem o programa, sem código-fonte). */
 export const DESCARGA_WINDOWS =
@@ -63,7 +63,7 @@ export function Changelog() {
             ))}
           </article>
         ))}
-        <Voltar />
+        <Back />
       </section>
     </div>
   );

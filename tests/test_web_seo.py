@@ -183,7 +183,7 @@ def test_sitemap_usa_a_data_do_guia_quando_o_deploy_a_gerou(publico, tmp_path, m
     (como aqui, por omissao) todas as paginas usam a data global, ver `test_sitemap_tem_lastmod_da_versao_atual`."""
     alvo = tmp_path / "guia_datas.json"
     alvo.write_text(json.dumps({"escolas": "2026-01-15", "numerar": "nao-e-uma-data"}), encoding="utf-8")
-    monkeypatch.setattr(seo, "CAMINHO_DATAS_GUIAS", alvo)
+    monkeypatch.setattr(seo, "GUIDE_DATES_PATH", alvo)
     r = publico.get("/sitemap.xml")
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     raiz = ElementTree.fromstring(r.text)
@@ -336,7 +336,7 @@ def _grafo(html):
 
 
 def test_os_guias_tem_article_nunca_howto(publico, monkeypatch, tmp_path):
-    monkeypatch.setattr(seo, "CAMINHO_DATAS_GUIAS", tmp_path / "sem-guia_datas.json")   # sem o ficheiro gerado no deploy
+    monkeypatch.setattr(seo, "GUIDE_DATES_PATH", tmp_path / "sem-guia_datas.json")   # sem o ficheiro gerado no deploy
     base = URL
     h = publico.get("/rifas-para-escolas").text
     grafo = _grafo(h)
@@ -373,7 +373,7 @@ def test_todos_os_guias_tem_data_de_modificacao_honesta_no_ficheiro():
 def test_o_dateModified_usa_o_ficheiro_gerado_no_deploy_quando_existe(publico, monkeypatch, tmp_path):
     caminho = tmp_path / "guia_datas.json"
     caminho.write_text(json.dumps({"escolas": "2099-01-02"}), encoding="utf-8")
-    monkeypatch.setattr(seo, "CAMINHO_DATAS_GUIAS", caminho)
+    monkeypatch.setattr(seo, "GUIDE_DATES_PATH", caminho)
     artigo = next(n for n in _grafo(publico.get("/rifas-para-escolas").text)["@graph"] if n["@type"] == "Article")
     assert artigo["dateModified"] == "2099-01-02"
 
@@ -381,7 +381,7 @@ def test_o_dateModified_usa_o_ficheiro_gerado_no_deploy_quando_existe(publico, m
 def test_o_dateModified_ignora_uma_data_sem_formato_iso_no_ficheiro_gerado(publico, monkeypatch, tmp_path):
     caminho = tmp_path / "guia_datas.json"
     caminho.write_text(json.dumps({"escolas": "lixo"}), encoding="utf-8")
-    monkeypatch.setattr(seo, "CAMINHO_DATAS_GUIAS", caminho)
+    monkeypatch.setattr(seo, "GUIDE_DATES_PATH", caminho)
     artigo = next(n for n in _grafo(publico.get("/rifas-para-escolas").text)["@graph"] if n["@type"] == "Article")
     assert artigo["dateModified"] == guias.DATAS_MODIFICACAO["escolas"]
 

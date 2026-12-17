@@ -9,7 +9,7 @@ import { guardarBlob } from "./Gerador";
 import { IconesArtigo, Miniatura } from "./IconesArtigo";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
-import { Voltar } from "./paginas";
+import { Back } from "./paginas";
 import { Vales } from "./Vales";
 
 /** Uma linha do preçário: um artigo do catálogo (`artigo`) ou um texto livre (`nome`); `preco` é o que a pessoa escreveu. */
@@ -553,7 +553,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
         <h1>{t("web_precario_titulo")}</h1>
         <p className="texto-longo">{t("web_precario_intro")}</p>
         <p>
-          <Voltar />
+          <Back />
         </p>
       </article>
       <div className="precario-grelha">

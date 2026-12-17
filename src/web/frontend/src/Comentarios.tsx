@@ -2,7 +2,7 @@ import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { api, type ComentarioPublico, ErroApi, type ListaComentarios } from "./api";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
-import { Voltar } from "./paginas";
+import { Back } from "./paginas";
 import { Ligacao } from "./rota";
 
 const MAX_TEXTO = 1000;
@@ -91,7 +91,7 @@ export function Comentarios() {
             {t("web_com_mais")}
           </button>
         )}
-        <Voltar />
+        <Back />
       </section>
     </div>
   );

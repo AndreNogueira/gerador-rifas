@@ -171,7 +171,7 @@ def lotes(request: Request) -> Lotes:
 
 
 def lingua(request: Request) -> str:
-    return rotas.lingua(request)
+    return rotas.language(request)
 
 
 def chave_atual(request: Request, valor: str | None = Security(_cabecalho_chave), serv: rotas.Servico = Depends(servico)) -> InfoChave:
@@ -277,7 +277,7 @@ async def _correr_item(serv: rotas.Servico, lote: Lote, s, pasta: Path, i: int, 
     s.gerar = rotas.Geracao(estado="a_gerar", nome=it.item.name)
     it.estado = "running"
     t0 = time.perf_counter()
-    await rotas._geracao_interna(serv, s, pasta, it.args)         # liberta a vez do motor no fim (Motor.gerar)
+    await rotas._internal_generation(serv, s, pasta, it.args)         # liberta a vez do motor no fim (Motor.gerar)
     g = s.gerar
     it.feitas, it.total = g.feitas, g.total
     if g.estado in ("ok", "erros") and (pasta / "saida").is_dir():
@@ -346,7 +346,7 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
             raise ErroApi(422, f"At most {config.max_numeros_lote()} numbers per batch.", "aviso")
         s = serv.sessoes.criar()
         if s is None:
-            raise rotas._ocupado(lg)
+            raise rotas._busy(lg)
         lote = Lote(id=secrets.token_urlsafe(12), chave=info.id, sessao=s.id, itens=itens)
         todos.criar(lote)
         serv.metricas.evento("api_v1", "lote_criado", v2=len(itens))
@@ -368,7 +368,7 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
             if tipo != "pdf":
                 raise ErroApi(422, i18n.traduzir("err_abrir_template", lg, erro="«template»"), "aviso")
             (pasta / "template.pdf").unlink(missing_ok=True)
-            rotas._guardar(serv, s, "template.pdf", dados, lg)
+            rotas._save(serv, s, "template.pdf", dados, lg)
             s.tpl_nome = "template.pdf"
         else:
             if tipo is None:
@@ -376,10 +376,10 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
             for antigo in serv.sessoes.armazem.listar(s.id):
                 if antigo.startswith("algarismos."):
                     (pasta / antigo).unlink(missing_ok=True)
-            rotas._guardar(serv, s, f"algarismos.{tipo}", dados, lg)
+            rotas._save(serv, s, f"algarismos.{tipo}", dados, lg)
             s.alg_nome = "digits"
         if (pasta / "template.pdf").is_file():
-            await rotas._analisar(s, serv, pasta, lg)
+            await rotas._analyze(s, serv, pasta, lg)
         serv.metricas.evento("api_v1", "template" if template else "algarismos", v2=len(dados) / 1024)
         return _vista(lote, s, pasta, lg)
 
@@ -403,10 +403,10 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
             raise ErroApi(409, i18n.traduzir("c1_vazio" if s.analise is None else "c2_precisa", lg), "aviso")
         for i, it in enumerate(lote.itens):
             try:
-                tr = rotas._validar(s, it.campos, lg, pasta, geracao=True)
+                tr = rotas._validate(s, it.campos, lg, pasta, geracao=True)
             except ErroApi as e:
                 raise ErroApi(e.estado, f"[items/{i}] {e.texto}", e.tipo) from None
-            it.args = rotas.argumentos_de_geracao(pasta, s, it.campos, tr, None)
+            it.args = rotas.generation_arguments(pasta, s, it.campos, tr, None)
         total = sum(it.numeros for it in lote.itens)
         if not serv.chaves.consumir(info, total):
             usados, _ = serv.chaves.uso_hoje(info)
@@ -423,7 +423,7 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
         lote, s, pasta = _lote(id_, info, serv, todos)
         if lote.fase == "running":
             lote.cancelar = True
-            rotas.pedir_cancelamento(serv, s, pasta)
+            rotas.request_cancellation(serv, s, pasta)
         return _vista(lote, s, pasta, lg)
 
     @api.delete("/batches/{id_}", status_code=204, tags=["batches"], summary="Delete the batch and its files")
@@ -439,7 +439,7 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
         return Response(status_code=204)
 
     def _transferir(e: saida.Entrega, nome: str | None = None) -> StreamingResponse:
-        cab = {"Content-Disposition": rotas._cabecalho_download(nome or e.nome), "Cache-Control": "no-store"}
+        cab = {"Content-Disposition": rotas._download_header(nome or e.nome), "Cache-Control": "no-store"}
         if e.tipo == "pdf":
             cab["Content-Length"] = str(e.ficheiros[0].stat().st_size)
         return StreamingResponse(saida.conteudo_da_entrega(e), media_type=e.media_type, headers=cab)

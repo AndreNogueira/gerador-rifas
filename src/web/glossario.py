@@ -1,6 +1,6 @@
 """Glossário de termos da rifa (`/glossario-de-rifas`): página de referência, não um guia «como fazer» — a forma é
 termo+definição, não título+5 passos+3 dicas. As 22 línguas (18 lado a lado + ca/uk/id/vi), pt-br derivado (`core/ptbr.py`).
-`GET /api/glossario`, `Glossario.tsx` e o mesmo texto no HTML estático (`seo._corpo_glossario`)."""
+`GET /api/glossario`, `Glossario.tsx` e o mesmo texto no HTML estático (`seo._body_glossary`)."""
 from __future__ import annotations
 
 from core import ptbr as _ptbr

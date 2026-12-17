@@ -17,7 +17,7 @@ import { useI18n } from "./i18n";
 import { NaoEncontrada } from "./NaoEncontrada";
 import { PaginaTexto } from "./PaginaTexto";
 import { ReportarProblema } from "./Problema";
-import { Sobre, Tutorial, Video } from "./paginas";
+import { About, Tutorial, Video } from "./paginas";
 import { preguicoso } from "./preguicoso";
 import { registarServiceWorker } from "./pwa";
 import { Ligacao, useLocalizacao } from "./rota";
@@ -33,13 +33,13 @@ const Calculadora = preguicoso(() => import("./Calculadora").then((m) => ({ defa
 
 /** Páginas com título fixo: «Changelog» é um nome e o painel é só em português. Os Termos, a Privacidade e o Contacto põem o título que o servidor
  * entrega, já na língua escolhida (ver PaginaTexto). */
-const TITULOS_PT: Record<string, string> = {
+const FIXED_TITLES_PT: Record<string, string> = {
   "/changelog": "Changelog",
   "/admin": "Painel",
 };
 
-// A palavra "Tutorial" sozinha dava um <title> curto demais (seo.py::_CLAUSULA_TUTORIAL tem a mesma lista; mudar aqui também lá).
-const CLAUSULA_TUTORIAL: Record<string, string> = {
+// A palavra "Tutorial" sozinha dava um <title> curto demais (seo.py::_TUTORIAL_CLAUSE tem a mesma lista; mudar aqui também lá).
+const TUTORIAL_CLAUSE: Record<string, string> = {
   pt: "Passo a passo",
   "pt-br": "Passo a passo, do zero",
   en: "Step by step",
@@ -67,7 +67,7 @@ const CLAUSULA_TUTORIAL: Record<string, string> = {
 
 /** Os caminhos que têm página própria (fora dos guias, em `GUIAS`): o mesmo conjunto do `switch` abaixo. Um caminho
  * fora daqui (e que não seja "/") é um 404 a sério, nunca o gerador silenciosamente. */
-const PATHS_CONHECIDOS = [
+const KNOWN_PATHS = [
   "/tutorial",
   "/video",
   "/sobre",
@@ -88,7 +88,7 @@ const PATHS_CONHECIDOS = [
   "/admin",
 ];
 
-function Aplicacao() {
+function Application() {
   const [tema, mudarTema] = useTema();
   const [visual, mudarVisual] = useVisual();
   const [versao, setVersao] = useState("");
@@ -136,7 +136,7 @@ function Aplicacao() {
     if (caminho === "/") return; // o efeito acima trata-a
     const nome = t("app_nome");
     const traduzidas: Record<string, string> = {
-      "/tutorial": `${t("tut_titulo")} — ${CLAUSULA_TUTORIAL[lingua] ?? CLAUSULA_TUTORIAL.en}`,
+      "/tutorial": `${t("tut_titulo")} — ${TUTORIAL_CLAUSE[lingua] ?? TUTORIAL_CLAUSE.en}`,
       "/video": lingua === "pt-br" ? "Tutorial em vídeo" : t("mi_video"),
       "/sobre": t("mi_sobre"),
       "/sorteio": t("web_sorteio"),
@@ -149,8 +149,8 @@ function Aplicacao() {
       "/opiniao": t("web_op_titulo"),
       "/reportar-problema": t("web_bug_titulo"),
     };
-    const pagina = traduzidas[caminho] ?? TITULOS_PT[caminho] ?? "";
-    const conhecido = PATHS_CONHECIDOS.includes(caminho) || !!GUIAS[caminho];
+    const pagina = traduzidas[caminho] ?? FIXED_TITLES_PT[caminho] ?? "";
+    const conhecido = KNOWN_PATHS.includes(caminho) || !!GUIAS[caminho];
     document.title = pagina
       ? `${pagina.replace(/…$/, "")} | ${nome}`
       : conhecido
@@ -195,7 +195,7 @@ function Aplicacao() {
           ) : caminho === "/video" ? (
             <Video />
           ) : caminho === "/sobre" ? (
-            <Sobre versao={versao} responsavel={publico.responsavel} />
+            <About versao={versao} responsavel={publico.responsavel} />
           ) : caminho === "/sorteio" ? (
             <Sorteio />
           ) : caminho === "/precario" ? (
@@ -259,7 +259,7 @@ export function App() {
   return (
     <ProvedorDialogos>
       <ProvedorSessao>
-        <Aplicacao />
+        <Application />
       </ProvedorSessao>
     </ProvedorDialogos>
   );

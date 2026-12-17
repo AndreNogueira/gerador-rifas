@@ -14,7 +14,7 @@ from . import VERSAO, config, github_issues
 from .modelos import ErroApi
 from .metricas import pais_do_cabecalho
 from .opiniao import NOME_MAX, POR_PAGINA, TEXTO_MAX, TEXTO_MIN, TOTAL_POR_HORA, limpar_texto
-from .rotas import Servico, lingua, servico
+from .rotas import Servico, language, service
 
 router = APIRouter(prefix="/api", tags=["opiniao"])
 
@@ -23,7 +23,7 @@ def _ip(request: Request) -> str:
     return request.client.host if request.client else "?"
 
 
-def _letras(t: str) -> int:
+def _letter_count(t: str) -> int:
     return sum(1 for c in t if c.isalnum())
 
 
@@ -54,7 +54,7 @@ class Registado(BaseModel):
 
 
 @router.get("/comentarios", response_model=ListaComentarios)
-def listar(antes: str = "", serv: Servico = Depends(servico)) -> ListaComentarios:
+def list_comments(antes: str = "", serv: Servico = Depends(service)) -> ListaComentarios:
     """Os comentários, mais recentes primeiro. Nunca devolve IPs."""
     itens = serv.comentarios.publicos(antes[:40], POR_PAGINA + 1)
     tem_mais = len(itens) > POR_PAGINA
@@ -64,12 +64,12 @@ def listar(antes: str = "", serv: Servico = Depends(servico)) -> ListaComentario
 
 
 @router.post("/comentarios", response_model=Registado, status_code=201)
-def comentar(c: NovoComentario, request: Request, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Registado:
+def comment(c: NovoComentario, request: Request, serv: Servico = Depends(service), lg: str = Depends(language)) -> Registado:
     if c.site.strip():                                    # um robô: finge-se que correu bem e não se guarda nada
         serv.metricas.evento("limite", "isco")
         return Registado()
     texto = limpar_texto(c.texto, TEXTO_MAX)
-    if _letras(texto) < TEXTO_MIN:
+    if _letter_count(texto) < TEXTO_MIN:
         raise ErroApi(422, i18n.traduzir("web_op_curto", lg), "aviso")
     ip = _ip(request)
     if (not serv.limite_comentarios_ip.permitir(ip) or serv.comentarios.na_ultima_hora() >= TOTAL_POR_HORA
@@ -96,7 +96,7 @@ class ProblemaRegistado(BaseModel):
 
 
 @router.post("/problemas", response_model=ProblemaRegistado, status_code=201)
-def reportar(p: NovoProblema, request: Request, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> ProblemaRegistado:
+def report(p: NovoProblema, request: Request, serv: Servico = Depends(service), lg: str = Depends(language)) -> ProblemaRegistado:
     """Cria um issue no GitHub do projeto (precisa de `GITHUB_ISSUES_TOKEN` e `GITHUB_REPO`: sem eles, 503)."""
     token, repo = config.github_token(), config.github_repo()
     if not (token and repo):
@@ -105,7 +105,7 @@ def reportar(p: NovoProblema, request: Request, serv: Servico = Depends(servico)
         serv.metricas.evento("limite", "isco")
         return ProblemaRegistado(numero=0)
     resumo, descricao = limpar_texto(p.resumo, github_issues.TITULO_MAX, uma_linha=True), limpar_texto(p.descricao, github_issues.CAMPO_MAX)
-    if _letras(resumo) < 10 or _letras(descricao) < 10:
+    if _letter_count(resumo) < 10 or _letter_count(descricao) < 10:
         raise ErroApi(422, i18n.traduzir("web_bug_curto", lg), "aviso")
     ip = _ip(request)
     if (not serv.limite_problemas_ip.permitir(ip) or not serv.limite_problemas_total.permitir("*")
@@ -121,4 +121,3 @@ def reportar(p: NovoProblema, request: Request, serv: Servico = Depends(servico)
         raise ErroApi(502, i18n.traduzir("web_bug_falhou", lg), "erro") from None
     serv.metricas.evento("problema", "ok")
     return ProblemaRegistado(numero=numero)
-

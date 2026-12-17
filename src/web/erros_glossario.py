@@ -5,7 +5,7 @@ que já são código e números (nunca uma mensagem, um IP ou um valor de pedido
 Assinaturas conhecidas (ver `Observabilidade.erro`/`.evento`/`.excecao`):
  - tipo="http": uma resposta 5xx (`ErroApi`); `estado` é o código HTTP.
  - tipo="geracao": uma geração que terminou em «falhou»/«erros»; `onde` leva a etiqueta da causa
-   (`rotas._motivo_da_falha`: "tempo", "motor", uma chave `err_*` do motor, ou a classe de uma excepção).
+   (`rotas._failure_reason`: "tempo", "motor", uma chave `err_*` do motor, ou a classe de uma excepção).
  - tipo="excecao": uma excepção que ninguém tratou, apanhada no middleware (`app.py`); `excecao` é a classe, `onde` o sítio.
  - tipo="motor_reiniciado": o processo do motor foi morto e recriado (`trabalhos.Motor.reiniciar`).
 """
@@ -20,7 +20,7 @@ _HTTP: dict[int, tuple[str, bool | str]] = {
     504: ("Um serviço externo (base de dados, GitHub, Resend) demorou demasiado a responder.", "depende"),
 }
 
-# tipo="geracao": chave pelo "onde" (a etiqueta da causa, ver rotas._motivo_da_falha)
+# tipo="geracao": chave pelo "onde" (a etiqueta da causa, ver rotas._failure_reason)
 _GERACAO: dict[str, tuple[str, bool | str]] = {
     "tempo": ("A geração excedeu o tempo limite (pedido grande ou servidor sob carga). "
               "Pontual: ignorar; frequente: rever MAX_NUMEROS ou JOB_MAX_MIN.", "depende"),

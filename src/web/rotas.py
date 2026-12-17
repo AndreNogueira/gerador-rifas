@@ -72,15 +72,15 @@ class Servico:
 
 router = APIRouter(prefix="/api/sessoes", tags=["sessoes"])
 # os ids de `temas.ts`: o que o cliente diz (X-Visual) so entra nas metricas se estiver aqui
-_VISUAIS = frozenset({"premiado", "quermesse", "arcade", "brutalista", "risografia", "janela98", "gala", "natal", "matrix", "halloween", "praia", "jornal", "terminal", "circo"})
+_VISUALS = frozenset({"premiado", "quermesse", "arcade", "brutalista", "risografia", "janela98", "gala", "natal", "matrix", "halloween", "praia", "jornal", "terminal", "circo"})
 
 
 # ------------------------------------------------------------------ dependencias
-def servico(request: Request) -> Servico:
+def service(request: Request) -> Servico:
     return request.app.state.servico
 
 
-def lingua(request: Request) -> str:
+def language(request: Request) -> str:
     """A lingua do pedido: `X-Lingua` (a que o utilizador escolheu), senao a do browser, senao ingles."""
     escolhida = request.headers.get("x-lingua", "")
     return escolhida if escolhida in i18n.LINGUAS else i18n.lingua_de_accept_language(request.headers.get("accept-language"))
@@ -90,24 +90,24 @@ def _ip(request: Request) -> str:
     return request.client.host if request.client else "?"
 
 
-def _limite(categoria: str, maximo):
-    def verificar(request: Request, serv: Servico = Depends(servico)) -> None:
+def _rate_limiter(categoria: str, maximo):
+    def verificar(request: Request, serv: Servico = Depends(service)) -> None:
         if not serv.limitador.permitir(_ip(request), categoria, maximo()):
             serv.metricas.evento("limite", categoria)
-            raise ErroApi(429, i18n.traduzir("web_ocupado", lingua(request)), "aviso")
+            raise ErroApi(429, i18n.traduzir("web_ocupado", language(request)), "aviso")
     return verificar
 
 
-pesado = _limite("pesado", config.pedidos_pesados_por_min)       # uploads, pre-visualizar, gerar
-leve = _limite("leve", config.pedidos_leves_por_min)             # calculos do formulario, cancelar...
-csp = _limite("csp", lambda: 60)                                 # balde proprio: uma pagina com muitas violacoes nao gasta o «leve» do formulario
+heavy = _rate_limiter("pesado", config.pedidos_pesados_por_min)       # uploads, pre-visualizar, gerar
+light = _rate_limiter("leve", config.pedidos_leves_por_min)             # calculos do formulario, cancelar...
+csp = _rate_limiter("csp", lambda: 60)                                 # balde proprio: uma pagina com muitas violacoes nao gasta o «light» do formulario
 
 
-def _ocupado(lg: str) -> ErroApi:
+def _busy(lg: str) -> ErroApi:
     return ErroApi(503, i18n.traduzir("web_ocupado", lg), "aviso")
 
 
-def _sessao(serv: Servico, id_: str) -> tuple:
+def _session(serv: Servico, id_: str) -> tuple:
     """(SessaoEstado, pasta). 404 se nao existe (o frontend cria outra: um reinicio do servidor apaga as sessoes)."""
     try:
         s = serv.sessoes.obter(id_)
@@ -118,38 +118,38 @@ def _sessao(serv: Servico, id_: str) -> tuple:
     return s, serv.sessoes.pasta(s)
 
 
-def _levantar(r: tuple, lg: str) -> None:
+def _raise_error(r: tuple, lg: str) -> None:
     """Um erro do worker -> ErroApi (as regras do motor sao «aviso»: o utilizador pode corrigir; o resto e «erro»)."""
     tipo = "aviso" if r[0] in ("erro", "alg") else "erro"
     raise ErroApi(422 if tipo == "aviso" else 500, texto_de_erro(r, lg), tipo)
 
 
-def _nome_do_ficheiro(request: Request) -> str:
+def _client_filename(request: Request) -> str:
     """O nome que o browser diz (cabecalho X-Nome, codificado). So serve para mostrar: nunca se usa como caminho."""
     nome = urllib.parse.unquote(request.headers.get("x-nome", ""))[:200]
     return "".join(c for c in nome if c.isprintable()).strip()
 
 
-def _limpar_previa(s: SessaoEstado, pasta: Path) -> None:
+def _clear_preview(s: SessaoEstado, pasta: Path) -> None:
     s.previa_titulo = None
     (pasta / "previa.pdf").unlink(missing_ok=True)
 
 
-async def _analisar(s: SessaoEstado, serv: Servico, pasta: Path, lg: str) -> None:
+async def _analyze(s: SessaoEstado, serv: Servico, pasta: Path, lg: str) -> None:
     """Le o template (e os algarismos) no processo do motor e guarda o resultado na sessao."""
     try:
         s.analise = await serv.motor.curto(trabalhos.analisar, str(pasta), s.tpl_nome, s.alg_nome)
     except Ocupado:
-        raise _ocupado(lg) from None
+        raise _busy(lg) from None
     except (asyncio.TimeoutError, BrokenProcessPool) as e:
-        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_motivo(e)), "erro") from None
+        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
 
 
-def _motivo(e: BaseException) -> str:
+def _reason(e: BaseException) -> str:
     return "tempo excedido" if isinstance(e, asyncio.TimeoutError) else "o motor foi interrompido (memória insuficiente?)"
 
 
-def _guardar(serv: Servico, s: SessaoEstado, nome: str, dados: bytes, lg: str) -> None:
+def _save(serv: Servico, s: SessaoEstado, nome: str, dados: bytes, lg: str) -> None:
     try:
         serv.sessoes.armazem.guardar(s.id, nome, dados)
     except ArmazenamentoCheio:
@@ -157,26 +157,26 @@ def _guardar(serv: Servico, s: SessaoEstado, nome: str, dados: bytes, lg: str) -
 
 
 # ------------------------------------------------------------------ sessao
-@router.post("", response_model=Sessao, status_code=201, dependencies=[Depends(leve)])
-def criar(request: Request, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Sessao:
+@router.post("", response_model=Sessao, status_code=201, dependencies=[Depends(light)])
+def create(request: Request, serv: Servico = Depends(service), lg: str = Depends(language)) -> Sessao:
     s = serv.sessoes.criar()
     if s is None:
         serv.metricas.evento("limite", "sessoes")
-        raise _ocupado(lg)
+        raise _busy(lg)
     visual = request.headers.get("x-visual", "")
-    serv.metricas.evento("sessao", lg, visual if visual in _VISUAIS else "outro", dispositivo(request.headers.get("user-agent", "")))
+    serv.metricas.evento("sessao", lg, visual if visual in _VISUALS else "outro", dispositivo(request.headers.get("user-agent", "")))
     serv.metricas.evento("pais", pais_do_cabecalho(request.headers.get("cf-ipcountry")))       # so o codigo do pais (a rede do alojamento deduz-o do IP; o IP nao se guarda)
     return vista(s, lg, serv.sessoes.pasta(s))
 
 
 @router.get("/{id_}", response_model=Sessao)
-def ver(id_: str, desde: int = 0, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Sessao:
-    s, pasta = _sessao(serv, id_)
+def get(id_: str, desde: int = 0, serv: Servico = Depends(service), lg: str = Depends(language)) -> Sessao:
+    s, pasta = _session(serv, id_)
     return vista(s, lg, pasta, max(0, desde))
 
 
-@router.delete("/{id_}", status_code=204, dependencies=[Depends(leve)])
-def apagar(id_: str, serv: Servico = Depends(servico)) -> Response:
+@router.delete("/{id_}", status_code=204, dependencies=[Depends(light)])
+def delete(id_: str, serv: Servico = Depends(service)) -> Response:
     """«Limpar tudo»: apaga os ficheiros e o estado (e para a geracao, se ha uma a correr)."""
     try:
         s = serv.sessoes.obter(id_)
@@ -190,14 +190,14 @@ def apagar(id_: str, serv: Servico = Depends(servico)) -> Response:
 
 
 # ------------------------------------------------------------------ uploads (corpo em bruto, sem multipart: o teto aplica-se ao fluxo)
-@router.put("/{id_}/template", response_model=Sessao, dependencies=[Depends(pesado)])
-async def carregar_template(id_: str, request: Request, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Sessao:
-    s, pasta = _sessao(serv, id_)
+@router.put("/{id_}/template", response_model=Sessao, dependencies=[Depends(heavy)])
+async def upload_template(id_: str, request: Request, serv: Servico = Depends(service), lg: str = Depends(language)) -> Sessao:
+    s, pasta = _session(serv, id_)
     if s.a_correr:
-        raise _ocupado(lg)
+        raise _busy(lg)
     dados = await ler_corpo(request, config.limite_upload_mb() * 1024 * 1024, i18n.traduzir("web_demasiado_grande", lg, mb=config.limite_upload_mb()))
-    nome = _nome_do_ficheiro(request) or "template.pdf"
-    _limpar_previa(s, pasta)
+    nome = _client_filename(request) or "template.pdf"
+    _clear_preview(s, pasta)
     s.gerar = Geracao()
     s.tpl_nome = nome
     if entradas.detetar_tipo(dados) != "pdf":                # o tipo REAL, pelos bytes (o nome do cliente nao conta)
@@ -205,19 +205,19 @@ async def carregar_template(id_: str, request: Request, serv: Servico = Depends(
         s.analise = ("erro", "err_abrir_template", {"erro": f"«{nome}»"}, [])
         serv.metricas.evento("template", "tipo_invalido")
         return vista(s, lg, pasta)
-    _guardar(serv, s, "template.pdf", dados, lg)
-    await _analisar(s, serv, pasta, lg)
+    _save(serv, s, "template.pdf", dados, lg)
+    await _analyze(s, serv, pasta, lg)
     serv.metricas.evento("template", "ok" if s.analise and s.analise[0] in ("ok", "alg") else (s.analise[0] if s.analise else "erro"), v2=len(dados) / 1024)   # «alg»: o template esta bem, faltam os algarismos
     return vista(s, lg, pasta)
 
 
-@router.put("/{id_}/algarismos", response_model=Sessao, dependencies=[Depends(pesado)])
-async def carregar_algarismos(id_: str, request: Request, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Sessao:
-    s, pasta = _sessao(serv, id_)
+@router.put("/{id_}/algarismos", response_model=Sessao, dependencies=[Depends(heavy)])
+async def upload_digits(id_: str, request: Request, serv: Servico = Depends(service), lg: str = Depends(language)) -> Sessao:
+    s, pasta = _session(serv, id_)
     if s.a_correr:
-        raise _ocupado(lg)
+        raise _busy(lg)
     dados = await ler_corpo(request, config.limite_upload_mb() * 1024 * 1024, i18n.traduzir("web_demasiado_grande", lg, mb=config.limite_upload_mb()))
-    nome = _nome_do_ficheiro(request) or "algarismos"
+    nome = _client_filename(request) or "algarismos"
     tipo = entradas.detetar_tipo(dados)
     if tipo is None:
         s.alg_erro, s.alg_nome = ("erro", "err_formato", {}), nome
@@ -226,22 +226,22 @@ async def carregar_algarismos(id_: str, request: Request, serv: Servico = Depend
     for antigo in serv.sessoes.armazem.listar(s.id):
         if antigo.startswith("algarismos."):
             (pasta / antigo).unlink(missing_ok=True)
-    _guardar(serv, s, f"algarismos.{tipo}", dados, lg)
+    _save(serv, s, f"algarismos.{tipo}", dados, lg)
     s.alg_nome, s.alg_erro = nome, None
-    _limpar_previa(s, pasta)
+    _clear_preview(s, pasta)
     s.gerar = Geracao()
     if (pasta / "template.pdf").is_file():
-        await _analisar(s, serv, pasta, lg)
+        await _analyze(s, serv, pasta, lg)
     serv.metricas.evento("algarismos", "ok" if s.analise is None or s.analise[0] == "ok" else s.analise[0], v2=len(dados) / 1024)
     return vista(s, lg, pasta)
 
 
-@router.put("/{id_}/logotipo", response_model=Sessao, dependencies=[Depends(pesado)])
-async def carregar_logotipo(id_: str, request: Request, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Sessao:
+@router.put("/{id_}/logotipo", response_model=Sessao, dependencies=[Depends(heavy)])
+async def upload_logo(id_: str, request: Request, serv: Servico = Depends(service), lg: str = Depends(language)) -> Sessao:
     """O logotipo da marca propria (PNG ou JPG, ate 2 MB): valida-se (tipo real, tamanho, imagem inteira) antes de se guardar."""
-    s, pasta = _sessao(serv, id_)
+    s, pasta = _session(serv, id_)
     if s.a_correr:
-        raise _ocupado(lg)
+        raise _busy(lg)
     aviso = i18n.traduzir("err_logotipo", lg, mb=core.marca.MAX_MB)
     dados = await ler_corpo(request, core.marca.MAX_MB * 1024 * 1024, aviso)
     try:
@@ -251,45 +251,45 @@ async def carregar_logotipo(id_: str, request: Request, serv: Servico = Depends(
         raise ErroApi(422, e.em(lg), "aviso") from None
     for antigo in pasta.glob("logotipo.*"):
         antigo.unlink(missing_ok=True)
-    _guardar(serv, s, f"logotipo.{entradas.detetar_tipo(dados)}", dados, lg)
-    s.logo_nome = _nome_do_ficheiro(request) or "logotipo"
-    _limpar_previa(s, pasta)
+    _save(serv, s, f"logotipo.{entradas.detetar_tipo(dados)}", dados, lg)
+    s.logo_nome = _client_filename(request) or "logotipo"
+    _clear_preview(s, pasta)
     serv.metricas.evento("logotipo", "ok", v2=len(dados) / 1024)
     return vista(s, lg, pasta)
 
 
-@router.delete("/{id_}/logotipo", response_model=Sessao, dependencies=[Depends(leve)])
-def remover_logotipo(id_: str, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Sessao:
-    s, pasta = _sessao(serv, id_)
+@router.delete("/{id_}/logotipo", response_model=Sessao, dependencies=[Depends(light)])
+def remove_logo(id_: str, serv: Servico = Depends(service), lg: str = Depends(language)) -> Sessao:
+    s, pasta = _session(serv, id_)
     if s.a_correr:
-        raise _ocupado(lg)
+        raise _busy(lg)
     for antigo in pasta.glob("logotipo.*"):
         antigo.unlink(missing_ok=True)
     s.logo_nome = ""
-    _limpar_previa(s, pasta)
+    _clear_preview(s, pasta)
     return vista(s, lg, pasta)
 
 
-def _pdf_inline(caminho: Path) -> FileResponse:
+def _inline_pdf(caminho: Path) -> FileResponse:
     """Para o visor do browser: inline, sem cache, sem adivinhar o tipo."""
     return FileResponse(caminho, media_type=saida.MEDIA_PDF,
                         headers={"Content-Disposition": "inline", "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
 
 @router.get("/{id_}/modelo.pdf")
-def modelo(id_: str, serv: Servico = Depends(servico)) -> FileResponse:
-    s, pasta = _sessao(serv, id_)
+def template_pdf(id_: str, serv: Servico = Depends(service)) -> FileResponse:
+    s, pasta = _session(serv, id_)
     if not (pasta / "template.pdf").is_file():
         raise ErroApi(404, "Sem template", "erro")
-    return _pdf_inline(pasta / "template.pdf")
+    return _inline_pdf(pasta / "template.pdf")
 
 
 @router.get("/{id_}/previa.pdf")
-def previa_pdf(id_: str, serv: Servico = Depends(servico)) -> FileResponse:
-    s, pasta = _sessao(serv, id_)
+def preview_pdf(id_: str, serv: Servico = Depends(service)) -> FileResponse:
+    s, pasta = _session(serv, id_)
     if not (pasta / "previa.pdf").is_file():
         raise ErroApi(404, "Sem pré-visualização", "erro")
-    return _pdf_inline(pasta / "previa.pdf")
+    return _inline_pdf(pasta / "previa.pdf")
 
 
 async def _png(serv: Servico, pdf: Path, lg: str) -> FileResponse:
@@ -299,40 +299,40 @@ async def _png(serv: Servico, pdf: Path, lg: str) -> FileResponse:
         try:
             r = await serv.motor.curto(trabalhos.png, str(pdf), 150)
         except Ocupado:
-            raise _ocupado(lg) from None
+            raise _busy(lg) from None
         except (asyncio.TimeoutError, BrokenProcessPool) as e:
-            raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_motivo(e)), "erro") from None
+            raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
         if r[0] != "ok":
-            _levantar(r, lg)
+            _raise_error(r, lg)
         cache.write_bytes(r[1])
     return FileResponse(cache, media_type="image/png", headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
 
 @router.get("/{id_}/modelo.png")
-async def modelo_png(id_: str, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> FileResponse:
-    s, pasta = _sessao(serv, id_)
+async def template_png(id_: str, serv: Servico = Depends(service), lg: str = Depends(language)) -> FileResponse:
+    s, pasta = _session(serv, id_)
     if not (pasta / "template.pdf").is_file():
         raise ErroApi(404, "Sem template", "erro")
     return await _png(serv, pasta / "template.pdf", lg)
 
 
 @router.get("/{id_}/previa.png")
-async def previa_png(id_: str, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> FileResponse:
-    s, pasta = _sessao(serv, id_)
+async def preview_png(id_: str, serv: Servico = Depends(service), lg: str = Depends(language)) -> FileResponse:
+    s, pasta = _session(serv, id_)
     if not (pasta / "previa.pdf").is_file():
         raise ErroApi(404, "Sem pré-visualização", "erro")
     return await _png(serv, pasta / "previa.pdf", lg)
 
 
 # ------------------------------------------------------------------ formulario
-@router.post("/{id_}/calcular", response_model=Calculo, dependencies=[Depends(leve)])
-def calcular_formulario(id_: str, campos: Campos, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Calculo:
+@router.post("/{id_}/calcular", response_model=Calculo, dependencies=[Depends(light)])
+def calculate_form(id_: str, campos: Campos, serv: Servico = Depends(service), lg: str = Depends(language)) -> Calculo:
     """O painel da folha e o resumo do pedido (o que a app Windows recalculava a cada tecla)."""
-    s, _ = _sessao(serv, id_)
+    s, _ = _session(serv, id_)
     return calcular(s.info, campos, lg)
 
 
-def _qr_dos_campos(c: Campos, request: Request, lg: str) -> tuple | None:
+def _qr_from_fields(c: Campos, request: Request, lg: str) -> tuple | None:
     """Os dados do QR de verificacao (base do site, chave, evento, canto, tamanho) ou None. Sem `VERIFICACAO_CHAVE` pedir QR e um aviso."""
     if c.qr != "1":
         return None
@@ -344,7 +344,7 @@ def _qr_dos_campos(c: Campos, request: Request, lg: str) -> tuple | None:
     return (seo.url_publica(request), chave, core.qr.evento_limpo(c.nome), posicao, tamanho)
 
 
-def _validar(s: SessaoEstado, c: Campos, lg: str, pasta: Path, geracao: bool) -> core.Trabalho:
+def _validate(s: SessaoEstado, c: Campos, lg: str, pasta: Path, geracao: bool) -> core.Trabalho:
     """As mesmas verificacoes da app antes de pre-visualizar/gerar; os erros do motor saem como aviso (ErroApi 422)."""
     if s.analise is None or s.analise[0] != "ok":
         raise ErroApi(409, i18n.traduzir("c1_vazio" if s.analise is None else "c2_precisa", lg), "aviso")
@@ -369,34 +369,34 @@ def _validar(s: SessaoEstado, c: Campos, lg: str, pasta: Path, geracao: bool) ->
 
 
 # ------------------------------------------------------------------ pre-visualizar
-@router.post("/{id_}/previa", response_model=Sessao, dependencies=[Depends(pesado)])
-async def previa(id_: str, campos: Campos, request: Request, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Sessao:
-    s, pasta = _sessao(serv, id_)
+@router.post("/{id_}/previa", response_model=Sessao, dependencies=[Depends(heavy)])
+async def preview(id_: str, campos: Campos, request: Request, serv: Servico = Depends(service), lg: str = Depends(language)) -> Sessao:
+    s, pasta = _session(serv, id_)
     if s.a_correr:
-        raise _ocupado(lg)
-    tr = _validar(s, campos, lg, pasta, geracao=False)
-    qr = _qr_dos_campos(campos, request, lg)
+        raise _busy(lg)
+    tr = _validate(s, campos, lg, pasta, geracao=False)
+    qr = _qr_from_fields(campos, request, lg)
     t0 = time.perf_counter()
     try:
         r = await serv.motor.curto(trabalhos.previa, str(pasta), s.tpl_nome, s.alg_nome, campos.papel, campos.margem, campos.porfolha,
                                    tr.inicio, tr.fim, tr.digitos, tr.prefixos[0] if tr.prefixos else "", core.series.cor_da_serie(tr, 0) or tr.cor_numeros, tr.saltar, campos.marcas == "1",
                                    campos.logo_posicao, campos.logo_tamanho, qr)
     except Ocupado:
-        raise _ocupado(lg) from None
+        raise _busy(lg) from None
     except (asyncio.TimeoutError, BrokenProcessPool) as e:
-        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_motivo(e)), "erro") from None
+        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
     if r[0] != "ok":
         serv.metricas.evento("previa", r[0], v1=(time.perf_counter() - t0) * 1000)
-        _levantar(r, lg)
+        _raise_error(r, lg)
     serv.metricas.evento("previa", "ok", v1=(time.perf_counter() - t0) * 1000)
-    _guardar(serv, s, "previa.pdf", r[1], lg)
+    _save(serv, s, "previa.pdf", r[1], lg)
     s.previa_n += 1
     s.previa_titulo = ("previa_titulo_n", {"de": tr.inicio, "ate": min(tr.fim, tr.inicio + r[2] - 1)})
     return vista(s, lg, pasta)
 
 
 # ------------------------------------------------------------------ gerar, acompanhar, cancelar, descarregar
-def _motivo_da_falha(g: Geracao) -> str:
+def _failure_reason(g: Geracao) -> str:
     """Uma etiqueta CURTA e sem dados do utilizador para a falha de uma geracao (a chave da regra do motor, ou a categoria)."""
     if g.erro is None:
         return ""
@@ -410,19 +410,19 @@ def _motivo_da_falha(g: Geracao) -> str:
     return texto.split(":", 1)[0][:30]
 
 
-async def _geracao(serv: Servico, s: SessaoEstado, pasta: Path, args: tuple) -> None:
+async def _generation(serv: Servico, s: SessaoEstado, pasta: Path, args: tuple) -> None:
     """Corre a geracao e regista nas metricas como acabou (sem nomes de ficheiros nem conteudo: so estado, numeros e duracao)."""
     t0 = time.perf_counter()
     try:
-        await _geracao_interna(serv, s, pasta, args)
+        await _internal_generation(serv, s, pasta, args)
     finally:
         g = s.gerar
         numeros = max(0, args[5] - args[4] + 1)
-        serv.metricas.evento("geracao", g.estado, _motivo_da_falha(g), "unico" if args[6] >= numeros else "varios",
+        serv.metricas.evento("geracao", g.estado, _failure_reason(g), "unico" if args[6] >= numeros else "varios",
                              v1=time.perf_counter() - t0, v2=numeros, v3=g.total or 0)
 
 
-async def _geracao_interna(serv: Servico, s: SessaoEstado, pasta: Path, args: tuple) -> None:
+async def _internal_generation(serv: Servico, s: SessaoEstado, pasta: Path, args: tuple) -> None:
     """A tarefa que espera pelo processo do motor e passa o resultado para o estado da sessao."""
     g = s.gerar
     try:
@@ -444,30 +444,30 @@ async def _geracao_interna(serv: Servico, s: SessaoEstado, pasta: Path, args: tu
         raise
     except (asyncio.TimeoutError, BrokenProcessPool) as e:
         ler_progresso(g, pasta)
-        if g.estado == "a_cancelar":                         # o processo foi morto de proposito para cancelar (`_cancelar_a_forca`)
+        if g.estado == "a_cancelar":                         # o processo foi morto de proposito para cancelar (`_force_cancel`)
             g.estado = "cancelado"
         else:
-            g.estado, g.erro = "falhou", ("exc", _motivo(e) + f" ({config.tempo_maximo_geracao_min()} min)" if isinstance(e, asyncio.TimeoutError) else _motivo(e))
+            g.estado, g.erro = "falhou", ("exc", _reason(e) + f" ({config.tempo_maximo_geracao_min()} min)" if isinstance(e, asyncio.TimeoutError) else _reason(e))
     except Exception as e:  # noqa: BLE001 - nunca um traceback para o utilizador
         g.estado, g.erro = "falhou", ("exc", f"{type(e).__name__}: {e}")
 
 
-def argumentos_de_geracao(pasta: Path, s: SessaoEstado, campos: Campos, tr: core.Trabalho, qr: tuple | None) -> tuple:
+def generation_arguments(pasta: Path, s: SessaoEstado, campos: Campos, tr: core.Trabalho, qr: tuple | None) -> tuple:
     """Os argumentos de `trabalhos.gerar` (partilhado com a API publica em lote)."""
     return (str(pasta), s.tpl_nome, s.alg_nome, tr.nome, tr.inicio, tr.fim, tr.por_ficheiro, tr.digitos, campos.papel, campos.margem,
             campos.porfolha, tr.prefixos, tr.saltar, tr.cor_por_serie, campos.marcas == "1", campos.logo_posicao, campos.logo_tamanho,
             tr.cor_numeros, qr)
 
 
-@router.post("/{id_}/gerar", response_model=Sessao, status_code=202, dependencies=[Depends(pesado)])
-async def gerar(id_: str, campos: Campos, request: Request, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Sessao:
-    s, pasta = _sessao(serv, id_)
+@router.post("/{id_}/gerar", response_model=Sessao, status_code=202, dependencies=[Depends(heavy)])
+async def generate(id_: str, campos: Campos, request: Request, serv: Servico = Depends(service), lg: str = Depends(language)) -> Sessao:
+    s, pasta = _session(serv, id_)
     if s.a_correr:
-        raise _ocupado(lg)
-    tr = _validar(s, campos, lg, pasta, geracao=True)
-    qr = _qr_dos_campos(campos, request, lg)
+        raise _busy(lg)
+    tr = _validate(s, campos, lg, pasta, geracao=True)
+    qr = _qr_from_fields(campos, request, lg)
     if not serv.motor.reservar(s.id):                        # so uma geracao de cada vez em todo o servidor
-        raise _ocupado(lg)
+        raise _busy(lg)
     try:
         saida_dir = pasta / "saida"
         if saida_dir.is_dir():
@@ -475,7 +475,7 @@ async def gerar(id_: str, campos: Campos, request: Request, serv: Servico = Depe
         for f in (PROGRESSO, CANCELAR):
             (pasta / f).unlink(missing_ok=True)
         s.gerar = Geracao(estado="a_gerar", nome=tr.nome)
-        s.tarefa = asyncio.create_task(_geracao(serv, s, pasta, argumentos_de_geracao(pasta, s, campos, tr, qr)))
+        s.tarefa = asyncio.create_task(_generation(serv, s, pasta, generation_arguments(pasta, s, campos, tr, qr)))
     except BaseException:
         serv.motor.geracao = None
         raise
@@ -483,64 +483,64 @@ async def gerar(id_: str, campos: Campos, request: Request, serv: Servico = Depe
 
 
 @router.get("/{id_}/trabalho", response_model=TrabalhoEstado)
-def trabalho(id_: str, desde: int = 0, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> TrabalhoEstado:
-    s, pasta = _sessao(serv, id_)
+def job(id_: str, desde: int = 0, serv: Servico = Depends(service), lg: str = Depends(language)) -> TrabalhoEstado:
+    s, pasta = _session(serv, id_)
     return _trabalho(s, lg, max(0, desde), pasta)
 
 
-_TAREFAS: set = set()
+_TASKS: set = set()
 
 
-async def _cancelar_a_forca(serv: Servico, s: SessaoEstado) -> None:
+async def _force_cancel(serv: Servico, s: SessaoEstado) -> None:
     """Se passado o tempo o motor ainda nao parou (esta a gravar/verificar o PDF), mata o processo: o cancelamento tem de ser eficaz."""
     await asyncio.sleep(config.espera_cancelar_s())
     if s.gerar.estado == "a_cancelar" and serv.motor.geracao == s.id:
-        serv.motor.reiniciar()                               # `_geracao` ve o processo morrer e passa a «cancelado»
+        serv.motor.reiniciar()                               # `_generation` ve o processo morrer e passa a «cancelado»
 
 
-def pedir_cancelamento(serv: Servico, s: SessaoEstado, pasta: Path) -> None:
+def request_cancellation(serv: Servico, s: SessaoEstado, pasta: Path) -> None:
     """Pede ao motor que pare a geracao da sessao (e mata-o passado `CANCELAR_ESPERA_S` se nao parar). Nao faz nada se nao ha geracao a correr."""
     if s.gerar.estado == "a_gerar":
         (pasta / CANCELAR).touch()                           # o motor consulta-a a cada pagina (trabalhos.Bandeira)
         s.gerar.estado = "a_cancelar"
-        tarefa = asyncio.create_task(_cancelar_a_forca(serv, s))
-        _TAREFAS.add(tarefa)                                 # sem uma referencia o asyncio pode descartar a tarefa a meio
-        tarefa.add_done_callback(_TAREFAS.discard)
+        tarefa = asyncio.create_task(_force_cancel(serv, s))
+        _TASKS.add(tarefa)                                 # sem uma referencia o asyncio pode descartar a tarefa a meio
+        tarefa.add_done_callback(_TASKS.discard)
 
 
-@router.post("/{id_}/cancelar", response_model=TrabalhoEstado, dependencies=[Depends(leve)])
-async def cancelar(id_: str, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> TrabalhoEstado:
-    s, pasta = _sessao(serv, id_)
-    pedir_cancelamento(serv, s, pasta)
+@router.post("/{id_}/cancelar", response_model=TrabalhoEstado, dependencies=[Depends(light)])
+async def cancel(id_: str, serv: Servico = Depends(service), lg: str = Depends(language)) -> TrabalhoEstado:
+    s, pasta = _session(serv, id_)
+    request_cancellation(serv, s, pasta)
     return _trabalho(s, lg, 0, pasta)
 
 
-def _cabecalho_download(nome: str) -> str:
+def _download_header(nome: str) -> str:
     ascii_ = "".join(c if 32 <= ord(c) < 127 and c not in '"\\' else "_" for c in nome) or "rifas"
     return f"attachment; filename=\"{ascii_}\"; filename*=UTF-8''{urllib.parse.quote(nome, safe='')}"
 
 
 @router.get("/{id_}/descarregar")
-def descarregar(id_: str, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> StreamingResponse:
-    s, _ = _sessao(serv, id_)
+def download(id_: str, serv: Servico = Depends(service), lg: str = Depends(language)) -> StreamingResponse:
+    s, _ = _session(serv, id_)
     e = s.gerar.entrega
     if e is None or s.gerar.estado not in ("ok", "erros"):
         raise ErroApi(404, "Nada para descarregar", "erro")
     serv.metricas.evento("descarga", e.tipo, v2=len(e.ficheiros))
-    cabecalhos = {"Content-Disposition": _cabecalho_download(e.nome), "Cache-Control": "no-store"}
+    cabecalhos = {"Content-Disposition": _download_header(e.nome), "Cache-Control": "no-store"}
     if e.tipo == "pdf":
         cabecalhos["Content-Length"] = str(e.ficheiros[0].stat().st_size)
     return StreamingResponse(saida.conteudo_da_entrega(e), media_type=e.media_type, headers=cabecalhos)
 
 
 # ------------------------------------------------------------------ o tipo de ecra (so para as metricas: nunca muda nada)
-router_ecra = APIRouter(prefix="/api/ecra", tags=["metricas"])
-router_desempenho = APIRouter(prefix="/api/desempenho", tags=["metricas"])
+router_screen = APIRouter(prefix="/api/ecra", tags=["metricas"])
+router_performance = APIRouter(prefix="/api/desempenho", tags=["metricas"])
 router_csp = APIRouter(prefix="/api/csp-relatorio", tags=["metricas"])
 
 
 @router_csp.post("", status_code=204, dependencies=[Depends(csp)])
-def registar_violacao_csp(serv: Servico = Depends(servico)) -> Response:
+def register_csp_violation(serv: Servico = Depends(service)) -> Response:
     """O destino do `report-uri` da `Content-Security-Policy-Report-Only` (`app.CSP_RELATORIO`): o browser avisa aqui de uma violacao.
     O relatorio tem o URI bloqueado e outros dados da pagina — nunca se le nem se guarda, so se conta o evento (`csp_violacao`),
     como as outras metricas sem dados pessoais (`docs/OBSERVABILIDADE.md`)."""
@@ -548,8 +548,8 @@ def registar_violacao_csp(serv: Servico = Depends(servico)) -> Response:
     return Response(status_code=204)
 
 
-@router_desempenho.post("", status_code=204, dependencies=[Depends(leve)])
-def registar_desempenho(d: Desempenho, request: Request, serv: Servico = Depends(servico)) -> Response:
+@router_performance.post("", status_code=204, dependencies=[Depends(light)])
+def register_performance(d: Desempenho, request: Request, serv: Servico = Depends(service)) -> Response:
     """O browser diz, uma vez por separador, quanto demorou a pagina a aparecer (LCP), quanto o conteudo se mexeu (CLS) e a resposta mais lenta a um clique
     (INP). Guardam-se so estes tres numeros e a classe do aparelho (telemovel ou computador): sem IP, sem User-Agent, sem a pagina. Os robos nao contam."""
     classe = dispositivo(request.headers.get("user-agent", ""))
@@ -558,8 +558,8 @@ def registar_desempenho(d: Desempenho, request: Request, serv: Servico = Depends
     return Response(status_code=204)
 
 
-@router_ecra.post("", status_code=204, dependencies=[Depends(leve)])
-def registar_ecra(e: Ecra, request: Request, serv: Servico = Depends(servico)) -> Response:
+@router_screen.post("", status_code=204, dependencies=[Depends(light)])
+def register_screen(e: Ecra, request: Request, serv: Servico = Depends(service)) -> Response:
     """O browser diz, uma vez por separador, o tamanho do ecra e da janela e o modelo (se o souber). Guardam-se so a classe, o
     tamanho do ecra, a familia/modelo do dispositivo e a largura da janela: sem IP, sem User-Agent. Os robos nao contam."""
     ua = request.headers.get("user-agent", "")
@@ -567,8 +567,8 @@ def registar_ecra(e: Ecra, request: Request, serv: Servico = Depends(servico)) -
         classe = classe_do_ecra(e.ecra_l, e.ecra_a, e.toque)
         # a notacao do ecra: tamanho em px CSS e a densidade (os telemoveis recentes sao 2x ou 3x)
         dens = f"{round(e.dpr * 4) / 4:g}x"
-        modelo = modelo_limpo(e.modelo)
-        serv.metricas.evento("ecra", classe, f"{e.ecra_l}×{e.ecra_a} @{dens}", modelo or familia(ua, e.toque, e.ecra_l),
+        nome_modelo = modelo_limpo(e.modelo)
+        serv.metricas.evento("ecra", classe, f"{e.ecra_l}×{e.ecra_a} @{dens}", nome_modelo or familia(ua, e.toque, e.ecra_l),
                              v1=e.janela_l, v2=e.janela_a, v3=1 if e.toque else 0)
         serv.metricas.evento("origem", categoria_de_origem(e.origem, request.headers.get("host", "")), campanha_limpa(e.campanha))     # so a categoria e o nome da campanha
     return Response(status_code=204)

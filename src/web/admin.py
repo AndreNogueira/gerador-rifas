@@ -28,7 +28,7 @@ from . import VERSAO, alertas, auditoria, config, copia, email_envio, erros_glos
 from . import seo_bd
 from .chaves_api import QUOTA_PADRAO
 from .metricas import DIAS_MAXIMOS, INTERVALOS, novo_painel
-from .rotas import Servico, servico
+from .rotas import Servico, service
 
 COOKIE = "rifas_admin"
 DURACAO_S = 8 * 3600
@@ -97,7 +97,7 @@ def papel_do_pedido(request: Request, serv: Servico | None = None) -> str | None
     return None
 
 
-def exigir(request: Request, resposta: Response, serv: Servico = Depends(servico)) -> str:
+def exigir(request: Request, resposta: Response, serv: Servico = Depends(service)) -> str:
     """Dependencia de toda a API do painel: sem papel valido (ou sem painel ativo) e 404, como se nao existisse. Devolve o papel."""
     resposta.headers["Cache-Control"] = "no-store"
     papel = papel_do_pedido(request, serv)
@@ -106,7 +106,7 @@ def exigir(request: Request, resposta: Response, serv: Servico = Depends(servico
     return papel
 
 
-def exigir_admin(request: Request, resposta: Response, serv: Servico = Depends(servico)) -> str:
+def exigir_admin(request: Request, resposta: Response, serv: Servico = Depends(service)) -> str:
     """Como `exigir`, mas so o dono: quem entrou so com leitura (o Claude) recebe 403 nas rotas que mudam alguma coisa."""
     papel = exigir(request, resposta, serv)
     if papel != PAPEL_ADMIN:
@@ -126,7 +126,7 @@ class Credencial(BaseModel):
 
 
 @router.post("/entrar")
-async def entrar(c: Credencial, request: Request, resposta: Response, serv: Servico = Depends(servico)) -> dict:
+async def entrar(c: Credencial, request: Request, resposta: Response, serv: Servico = Depends(service)) -> dict:
     resposta.headers["Cache-Control"] = "no-store"
     if not ativo():
         raise HTTPException(404, "Rota inexistente", headers=_SEM_CACHE)
@@ -157,7 +157,7 @@ def sair() -> Response:
 
 
 @router.get("/estado", dependencies=[Depends(exigir)])
-def estado(request: Request, serv: Servico = Depends(servico), papel: str = Depends(exigir)) -> dict:
+def estado(request: Request, serv: Servico = Depends(service), papel: str = Depends(exigir)) -> dict:
     """O que se passa AGORA: sistema, limites, proxy e desde quando ha dados."""
     agora = int(time.time())
     atual = serv.observador.ler(len(serv.sessoes), serv.motor.geracao is not None, serv.motor.reinicios)
@@ -183,7 +183,7 @@ def estado(request: Request, serv: Servico = Depends(servico), papel: str = Depe
 
 
 @router.get("/dados", dependencies=[Depends(exigir)])
-def dados(intervalo: str = "6h", serv: Servico = Depends(servico)) -> dict:
+def dados(intervalo: str = "6h", serv: Servico = Depends(service)) -> dict:
     """As series (para os graficos), os totais e as distribuicoes do intervalo pedido."""
     if intervalo not in INTERVALOS:
         raise HTTPException(422, f"intervalo deve ser um de {', '.join(INTERVALOS)}", headers=_SEM_CACHE)
@@ -232,7 +232,7 @@ def paineis_de_outras_tabelas(serv: Servico):
 
 
 @router.get("/evolucao", dependencies=[Depends(exigir)])
-def evolucao(dias: int = Query(30, ge=1, le=historico.DIAS_HISTORICO_MAX), fuso: int = Query(0, ge=-840, le=840), serv: Servico = Depends(servico)) -> dict:
+def evolucao(dias: int = Query(30, ge=1, le=historico.DIAS_HISTORICO_MAX), fuso: int = Query(0, ge=-840, le=840), serv: Servico = Depends(service)) -> dict:
     """TUDO o que se grava na base, dia a dia (ate `DIAS_MAXIMOS`): uma lista de paineis com as series diarias. `fuso` = minutos de diferenca do browser para UTC
     (local - UTC), para os dias serem os do dono e nao os de Greenwich."""
     if dias > DIAS_MAXIMOS:                                  # mais do que a retencao dos eventos: vem do historico permanente (um resumo por dia)
@@ -244,7 +244,7 @@ def evolucao(dias: int = Query(30, ge=1, le=historico.DIAS_HISTORICO_MAX), fuso:
 
 
 @router.get("/objetivos", dependencies=[Depends(exigir)])
-def objetivos_do_dono(serv: Servico = Depends(servico)) -> dict:
+def objetivos_do_dono(serv: Servico = Depends(service)) -> dict:
     """As metas diarias do dono e como foi o ultimo dia completo face a elas (so contagens)."""
     fuso = ZoneInfo(config.relatorio_fuso())
     try:
@@ -259,7 +259,7 @@ class NovoObjetivo(BaseModel):
 
 
 @router.put("/objetivos", dependencies=[Depends(exigir_admin)])
-def definir_objetivo(o: NovoObjetivo, serv: Servico = Depends(servico)) -> dict:
+def definir_objetivo(o: NovoObjetivo, serv: Servico = Depends(service)) -> dict:
     """Define (ou, sem `meta`, apaga) o objetivo diario de um numero. So o dono."""
     if o.chave not in objetivos.KPIS:
         raise HTTPException(422, "Numero desconhecido", headers=_SEM_CACHE)
@@ -274,7 +274,7 @@ def definir_objetivo(o: NovoObjetivo, serv: Servico = Depends(servico)) -> dict:
 
 
 @router.get("/auditoria", dependencies=[Depends(exigir)])
-def registo_de_acoes(limite: int = Query(200, ge=1, le=1000), serv: Servico = Depends(servico)) -> dict:
+def registo_de_acoes(limite: int = Query(200, ge=1, le=1000), serv: Servico = Depends(service)) -> dict:
     """O registo das acoes do painel (quem, o que, quando; sem dados de visitantes): as mais recentes primeiro. A leitura tambem o ve."""
     try:
         return {"total": serv.auditoria.total(), "retencao_dias": auditoria.RETENCAO_S // 86400, "persistente": bool(config.database_url()),
@@ -284,7 +284,7 @@ def registo_de_acoes(limite: int = Query(200, ge=1, le=1000), serv: Servico = De
 
 
 @router.get("/copia", dependencies=[Depends(exigir)])
-def copia_estado(serv: Servico = Depends(servico)) -> dict:
+def copia_estado(serv: Servico = Depends(service)) -> dict:
     """A copia de seguranca semanal (`copia.py`): se esta ligada, para que bucket, a ultima semana feita e o ultimo erro. Nunca as credenciais."""
     s3 = config.backup_s3()
     try:
@@ -298,7 +298,7 @@ def copia_estado(serv: Servico = Depends(servico)) -> dict:
 
 
 @router.post("/copia/fazer", dependencies=[Depends(exigir_admin)])
-def copia_fazer(serv: Servico = Depends(servico)) -> dict:
+def copia_fazer(serv: Servico = Depends(service)) -> dict:
     """Faz JA uma copia (para `backups/rifas-manual.json.gz`, sem mexer nas 8 semanas). So o dono."""
     if not copia.ativa():
         raise HTTPException(409, "A copia de seguranca esta desligada: faltam as variaveis BACKUP_S3_* (e a base Postgres) no Render.", headers=_SEM_CACHE)
@@ -311,13 +311,13 @@ def copia_fazer(serv: Servico = Depends(servico)) -> dict:
 
 
 @router.get("/quotas", dependencies=[Depends(exigir)])
-def quotas_do_alojamento(serv: Servico = Depends(servico)) -> dict:
+def quotas_do_alojamento(serv: Servico = Depends(service)) -> dict:
     """As horas do Render no mes e o espaco da base no Neon (estimativas deste servico), com a projecao e os avisos. Ver `quotas.py`."""
     return quotas.estado(serv.metricas)
 
 
 @router.get("/comentarios", dependencies=[Depends(exigir)])
-def comentarios_admin(estado: str = "", serv: Servico = Depends(servico)) -> dict:
+def comentarios_admin(estado: str = "", serv: Servico = Depends(service)) -> dict:
     """Os comentarios dos visitantes como o dono os ve: SO o pais, o texto e o estado (mais o id, para agir). Nao interessa quem escreveu.
     `estado` filtra (novo, lido, favorito, escondido); `por_ler` conta os novos, `escondidos` os que a pagina publica nao mostra."""
     c = serv.comentarios
@@ -329,7 +329,7 @@ class EstadoComentario(BaseModel):
 
 
 @router.post("/comentarios/lidos", dependencies=[Depends(exigir_admin)])
-def comentarios_lidos(serv: Servico = Depends(servico)) -> dict:
+def comentarios_lidos(serv: Servico = Depends(service)) -> dict:
     """Marca todos os comentarios novos como lidos."""
     n = serv.comentarios.marcar_lidos()
     if n:
@@ -338,7 +338,7 @@ def comentarios_lidos(serv: Servico = Depends(servico)) -> dict:
 
 
 @router.patch("/comentarios/{id_}", dependencies=[Depends(exigir_admin)])
-def estado_do_comentario(id_: str, e: EstadoComentario, serv: Servico = Depends(servico)) -> dict:
+def estado_do_comentario(id_: str, e: EstadoComentario, serv: Servico = Depends(service)) -> dict:
     """Muda o estado de um comentario: lido, favorito, escondido (deixa de aparecer na pagina publica, sem se apagar) ou novo. So o dono."""
     if e.estado not in opiniao.ESTADOS:
         raise HTTPException(422, "Estado invalido", headers=_SEM_CACHE)
@@ -349,7 +349,7 @@ def estado_do_comentario(id_: str, e: EstadoComentario, serv: Servico = Depends(
 
 
 @router.delete("/comentarios/{id_}", status_code=204, dependencies=[Depends(exigir_admin)])
-def apagar_comentario(id_: str, serv: Servico = Depends(servico)) -> Response:
+def apagar_comentario(id_: str, serv: Servico = Depends(service)) -> Response:
     """Apaga um comentario (spam, abuso, nome de outra pessoa...). So o dono: a leitura recebe 403."""
     if not serv.comentarios.apagar(id_):
         raise HTTPException(404, "Comentário inexistente", headers=_SEM_CACHE)
@@ -358,7 +358,7 @@ def apagar_comentario(id_: str, serv: Servico = Depends(servico)) -> Response:
 
 
 @router.get("/relatorio", dependencies=[Depends(exigir)])
-def relatorio_estado(serv: Servico = Depends(servico)) -> dict:
+def relatorio_estado(serv: Servico = Depends(service)) -> dict:
     """O relatorio diario por e-mail: se esta ligado, para onde vai (mascarado), o ultimo dia enviado e o ultimo erro."""
     try:
         ultimo = serv.relatorios.ultimo() if serv.relatorios is not None else None
@@ -421,7 +421,7 @@ def _periodo_pedido(tipo: str, dia: str, fuso: ZoneInfo) -> tuple[date, date]:
 
 
 @router.get("/relatorio/previa", dependencies=[Depends(exigir)])
-def relatorio_previa(dia: str = "", tipo: str = "dia", serv: Servico = Depends(servico)) -> dict:
+def relatorio_previa(dia: str = "", tipo: str = "dia", serv: Servico = Depends(service)) -> dict:
     """O relatorio tal como seria enviado: assunto, HTML e texto. `tipo`: `dia` (por omissao ontem), `semana` ou `mes` (por omissao o ultimo completo; `dia` = um
     dia desse periodo). Nao envia nada."""
     fuso = ZoneInfo(config.relatorio_fuso())
@@ -438,7 +438,7 @@ def relatorio_previa(dia: str = "", tipo: str = "dia", serv: Servico = Depends(s
 
 
 @router.post("/relatorio/enviar", dependencies=[Depends(exigir_admin)])
-def relatorio_enviar(dia: str = "", tipo: str = "dia", serv: Servico = Depends(servico)) -> dict:
+def relatorio_enviar(dia: str = "", tipo: str = "dia", serv: Servico = Depends(service)) -> dict:
     """Envia JA uma copia de teste do relatorio (assunto «[Teste]»). Nao conta como o envio do dia: o da meia-noite sai na mesma."""
     if not relatorio.ativo():
         raise HTTPException(409, "O relatorio por e-mail esta desligado: faltam RESEND_API_KEY e RELATORIO_EMAIL_PARA no Render.", headers=_SEM_CACHE)
@@ -458,7 +458,7 @@ def relatorio_enviar(dia: str = "", tipo: str = "dia", serv: Servico = Depends(s
 
 
 @router.post("/relatorio/alerta-teste", dependencies=[Depends(exigir_admin)])
-def alerta_teste(serv: Servico = Depends(servico)) -> dict:
+def alerta_teste(serv: Servico = Depends(service)) -> dict:
     """Envia JA um alerta de exemplo (assunto «[Teste]») para ver como chega. Nao conta para a espera entre repeticoes."""
     if not alertas.ativos():
         raise HTTPException(409, "Os alertas estao desligados: faltam RESEND_API_KEY e RELATORIO_EMAIL_PARA no Render (ou ALERTAS_EMAIL=0).", headers=_SEM_CACHE)
@@ -472,7 +472,7 @@ def alerta_teste(serv: Servico = Depends(servico)) -> dict:
 
 
 @router.get("/erros", dependencies=[Depends(exigir)])
-def erros(intervalo: str = "24h", serv: Servico = Depends(servico)) -> dict:
+def erros(intervalo: str = "24h", serv: Servico = Depends(service)) -> dict:
     """O livro de erros (observabilidade.py): o que falhou desde o ultimo arranque, agrupado por assinatura (tipo, rota, estado, classe da excecao, sitio)."""
     if intervalo not in INTERVALOS:
         raise HTTPException(422, f"intervalo deve ser um de {', '.join(INTERVALOS)}", headers=_SEM_CACHE)
@@ -488,7 +488,7 @@ class NovaChave(BaseModel):
 
 
 @router.get("/chaves", dependencies=[Depends(exigir)])
-def chaves(serv: Servico = Depends(servico)) -> list[dict]:
+def chaves(serv: Servico = Depends(service)) -> list[dict]:
     """As chaves (sem o segredo: so o prefixo) e o que gastaram hoje."""
     saida = []
     for c in serv.chaves.listar():
@@ -499,7 +499,7 @@ def chaves(serv: Servico = Depends(servico)) -> list[dict]:
 
 
 @router.post("/chaves", status_code=201, dependencies=[Depends(exigir_admin)])
-def criar_chave(n: NovaChave, serv: Servico = Depends(servico)) -> dict:
+def criar_chave(n: NovaChave, serv: Servico = Depends(service)) -> dict:
     """Cria uma chave. A chave em claro **so aparece nesta resposta** (guarda-se o SHA-256); nao fica em nenhum log."""
     info, chave = serv.chaves.criar(n.nome.strip(), n.quota_dia)
     _registar(serv, "chave_criada", detalhe=f"{info.nome} ({info.id})")
@@ -507,7 +507,7 @@ def criar_chave(n: NovaChave, serv: Servico = Depends(servico)) -> dict:
 
 
 @router.delete("/chaves/{id_}", status_code=204, dependencies=[Depends(exigir_admin)])
-def revogar_chave(id_: str, serv: Servico = Depends(servico)) -> Response:
+def revogar_chave(id_: str, serv: Servico = Depends(service)) -> Response:
     if not serv.chaves.revogar(id_):
         raise HTTPException(404, "Chave inexistente", headers=_SEM_CACHE)
     _registar(serv, "chave_revogada", detalhe=id_)
@@ -522,7 +522,7 @@ class TextoSeo(BaseModel):
 
 
 @router.get("/seo", dependencies=[Depends(exigir)])
-def seo_ver(lingua: str = "pt", serv: Servico = Depends(servico)) -> dict:
+def seo_ver(lingua: str = "pt", serv: Servico = Depends(service)) -> dict:
     """Os textos de SEO editaveis numa lingua: o do codigo e o editado. `persistente`: false = a base e local e some quando o Render adormece."""
     from core import i18n
     if lingua not in i18n.LINGUAS:
@@ -533,7 +533,7 @@ def seo_ver(lingua: str = "pt", serv: Servico = Depends(servico)) -> dict:
 
 
 @router.put("/seo", dependencies=[Depends(exigir_admin)])
-def seo_guardar(t: TextoSeo, serv: Servico = Depends(servico)) -> dict:
+def seo_guardar(t: TextoSeo, serv: Servico = Depends(service)) -> dict:
     try:
         valor = serv.seo.definir(t.chave, t.lingua, t.valor)
     except ValueError as e:
@@ -543,7 +543,7 @@ def seo_guardar(t: TextoSeo, serv: Servico = Depends(servico)) -> dict:
 
 
 @router.delete("/seo", status_code=204, dependencies=[Depends(exigir_admin)])
-def seo_repor(chave: str, lingua: str, serv: Servico = Depends(servico)) -> Response:
+def seo_repor(chave: str, lingua: str, serv: Servico = Depends(service)) -> Response:
     serv.seo.repor(chave, lingua)
     _registar(serv, "seo_reposto", detalhe=f"{chave} · {lingua}")
     return Response(status_code=204, headers=_SEM_CACHE)

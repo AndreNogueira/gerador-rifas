@@ -16,7 +16,7 @@ from pydantic import BaseModel, Field, StringConstraints
 
 from . import partilhas, trabalhos
 from .modelos import ErroApi
-from .rotas import Ocupado, _levantar, _motivo, _ocupado, leve, lingua, pesado, servico, Servico
+from .rotas import Ocupado, _raise_error, _reason, _busy, light, language, heavy, service, Servico
 
 router = APIRouter(prefix="/api/precario", tags=["precario"])
 
@@ -64,22 +64,22 @@ class PedidoEtiquetas(BaseModel):
     preco: bool = True
 
 
-def _classe_de_linhas(n: int) -> str:
+def _line_count_class(n: int) -> str:
     return "1-5" if n <= 5 else "6-15" if n <= 15 else "16-40" if n <= 40 else "41+"
 
 
-def _evento(serv: Servico, p: PedidoPrecario) -> None:
-    serv.metricas.evento("precario", p.desenho, p.formato, _classe_de_linhas(len(p.linhas)))
+def _track_event(serv: Servico, p: PedidoPrecario) -> None:
+    serv.metricas.evento("precario", p.desenho, p.formato, _line_count_class(len(p.linhas)))
     serv.metricas.evento("precario_moeda", "inventada" if p.moeda.nome.strip() else (p.moeda.codigo.upper() or "pais"))
 
 
-def _anexo(dados: bytes, tipo: str, nome: str) -> Response:
+def _attachment(dados: bytes, tipo: str, nome: str) -> Response:
     return Response(dados, media_type=tipo, headers={"Content-Disposition": f"attachment; filename*=UTF-8''{urllib.parse.quote(nome)}",
                                                       "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
 
 @router.get("/catalogo")
-def catalogo(resposta: Response, mes: int | None = Query(None, ge=1, le=12), lg: str = Depends(lingua)) -> dict:
+def catalog(resposta: Response, mes: int | None = Query(None, ge=1, le=12), lg: str = Depends(language)) -> dict:
     """O catálogo na língua do pedido (categorias com artigos e imagens, ocasiões, a sugerida para `mes`), os desenhos, as moedas e o país de omissão. Muda só com a língua: cache curta."""
     resposta.headers["Cache-Control"] = "public, max-age=300"
     resposta.headers["Vary"] = "X-Lingua, Accept-Language"
@@ -101,77 +101,77 @@ async def _png(pedido: PedidoPrecario, serv: Servico, lg: str, dpi: int) -> byte
     try:
         r = await serv.motor.curto(trabalhos.precario_png, pedido.model_dump(), lg, dpi)
     except Ocupado:
-        raise _ocupado(lg) from None
+        raise _busy(lg) from None
     except (asyncio.TimeoutError, BrokenProcessPool) as e:
-        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_motivo(e)), "erro") from None
+        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
     if r[0] != "ok":
-        _levantar(r, lg)
+        _raise_error(r, lg)
     return r[1]
 
 
-@router.post("/previa.png", dependencies=[Depends(leve)])
-async def previa(pedido: PedidoPrecario, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Response:
+@router.post("/previa.png", dependencies=[Depends(light)])
+async def preview(pedido: PedidoPrecario, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
     """O PNG do preçário (a 1.ª página) para a pré-visualização: desenha-se, não se guarda nada."""
     return Response(await _png(pedido, serv, lg, 110), media_type="image/png", headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
 
-@router.post("/imagem.png", dependencies=[Depends(pesado)])
-async def imagem(pedido: PedidoPrecario, dpi: int = Query(150, ge=72, le=200), serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Response:
+@router.post("/imagem.png", dependencies=[Depends(heavy)])
+async def image(pedido: PedidoPrecario, dpi: int = Query(150, ge=72, le=200), serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
     """O PNG do preçário (1.ª página, para partilhar no WhatsApp ou nas redes), descarregado."""
     dados = await _png(pedido, serv, lg, dpi)
-    _evento(serv, pedido)
-    return _anexo(dados, "image/png", "precario.png")
+    _track_event(serv, pedido)
+    return _attachment(dados, "image/png", "precario.png")
 
 
-def _criar_pdf(d: dict, lg: str) -> bytes:
+def _build_pdf(d: dict, lg: str) -> bytes:
     with i18n.com_lingua(lg):
         return precario.criar_pdf(precario.de_dict(d, lg))
 
 
-@router.post("/pdf", dependencies=[Depends(pesado)])
-async def pdf(pedido: PedidoPrecario, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Response:
+@router.post("/pdf", dependencies=[Depends(heavy)])
+async def pdf(pedido: PedidoPrecario, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
     """O PDF do preçário (1 a 5 páginas, pronto a imprimir), descarregado."""
     try:
-        dados = await asyncio.to_thread(_criar_pdf, pedido.model_dump(), lg)
+        dados = await asyncio.to_thread(_build_pdf, pedido.model_dump(), lg)
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
-    _evento(serv, pedido)
-    return _anexo(dados, "application/pdf", "precario.pdf")
+    _track_event(serv, pedido)
+    return _attachment(dados, "application/pdf", "precario.pdf")
 
 
 # ------------------------------------------------------------------ etiquetas de levantamento (uma senha por artigo e cópia, com a zona onde se levanta)
-def _classe_de_etiquetas(n: int) -> str:
+def _label_count_class(n: int) -> str:
     return "1-24" if n <= 24 else "25-120" if n <= 120 else "121-600" if n <= 600 else "601+"
 
 
-def _criar_etiquetas(d: dict, lg: str) -> tuple[bytes, int]:
+def _build_labels(d: dict, lg: str) -> tuple[bytes, int]:
     with i18n.com_lingua(lg):
         e = etiquetas.de_dict(d, lg)
         return etiquetas.criar_pdf(e), len(etiquetas.senhas(e))
 
 
-@router.post("/etiquetas.pdf", dependencies=[Depends(pesado)])
-async def etiquetas_pdf(pedido: PedidoEtiquetas, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Response:
+@router.post("/etiquetas.pdf", dependencies=[Depends(heavy)])
+async def labels_pdf(pedido: PedidoEtiquetas, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
     """O PDF das etiquetas de levantamento (folhas A4 com 24 senhas e guias de corte), descarregado. As métricas só levam a classe do total de senhas: nunca zonas, nomes nem preços."""
     try:
-        dados, n = await asyncio.to_thread(_criar_etiquetas, pedido.model_dump(), lg)
+        dados, n = await asyncio.to_thread(_build_labels, pedido.model_dump(), lg)
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
-    serv.metricas.evento("precario_etiquetas", _classe_de_etiquetas(n))
-    return _anexo(dados, "application/pdf", "etiquetas.pdf")
+    serv.metricas.evento("precario_etiquetas", _label_count_class(n))
+    return _attachment(dados, "application/pdf", "etiquetas.pdf")
 
 
-@router.post("/etiquetas-previa.png", dependencies=[Depends(leve)])
-async def etiquetas_previa(pedido: PedidoEtiquetas, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Response:
+@router.post("/etiquetas-previa.png", dependencies=[Depends(light)])
+async def labels_preview(pedido: PedidoEtiquetas, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
     """O PNG da 1.ª folha das etiquetas, para ver antes de imprimir: desenha-se, não se guarda nada."""
     try:
         r = await serv.motor.curto(trabalhos.etiquetas_png, pedido.model_dump(), lg, 110)
     except Ocupado:
-        raise _ocupado(lg) from None
+        raise _busy(lg) from None
     except (asyncio.TimeoutError, BrokenProcessPool) as e:
-        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_motivo(e)), "erro") from None
+        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
     if r[0] != "ok":
-        _levantar(r, lg)
+        _raise_error(r, lg)
     return Response(r[1], media_type="image/png", headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
 
@@ -184,8 +184,8 @@ class PrecarioPartilhado(BaseModel):
     precario: dict                              # o formato de `core.precario.para_dict` (preços em milésimos: não dependem da língua de quem abre)
 
 
-@router.post("/partilhar", response_model=Partilhado, dependencies=[Depends(pesado)])
-async def partilhar(pedido: PedidoPrecario, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Partilhado:
+@router.post("/partilhar", response_model=Partilhado, dependencies=[Depends(heavy)])
+async def share(pedido: PedidoPrecario, serv: Servico = Depends(service), lg: str = Depends(language)) -> Partilhado:
     """Guarda o preçário (só os campos: textos, artigos, preços e aspeto) e devolve o id da ligação. Só existe com `DATABASE_URL`; 90 dias depois do último acesso apaga-se."""
     if serv.partilhas is None:
         raise ErroApi(404, "Partilha indisponível", "erro")
@@ -201,13 +201,13 @@ async def partilhar(pedido: PedidoPrecario, serv: Servico = Depends(servico), lg
     except ValueError:
         raise ErroApi(413, i18n.traduzir("err_precario_linhas", lg, max=precario.MAX_LINHAS), "aviso") from None
     except Exception as e:  # noqa: BLE001 - a base de dados em baixo nao derruba o servidor
-        raise ErroApi(503, i18n.traduzir("erro_inesperado", lg, erro=_motivo(e)), "erro") from None
+        raise ErroApi(503, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
     serv.metricas.evento("precario_partilha", "criar")
     return Partilhado(id=id_)
 
 
-@router.get("/partilha/{id_}", response_model=PrecarioPartilhado, dependencies=[Depends(leve)])
-async def ver_partilha(id_: str, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> PrecarioPartilhado:
+@router.get("/partilha/{id_}", response_model=PrecarioPartilhado, dependencies=[Depends(light)])
+async def get_shared(id_: str, serv: Servico = Depends(service), lg: str = Depends(language)) -> PrecarioPartilhado:
     """O preçário partilhado (validado outra vez). 404 se o id não existe, o prazo acabou ou a partilha é de outra coisa (um desenho do editor)."""
     invalido = ErroApi(404, i18n.traduzir("web_precario_ligacao_invalida", lg), "aviso")
     if serv.partilhas is None or not partilhas.ID.fullmatch(id_):
@@ -215,7 +215,7 @@ async def ver_partilha(id_: str, serv: Servico = Depends(servico), lg: str = Dep
     try:
         dados = await asyncio.to_thread(serv.partilhas.obter, id_)
     except Exception as e:  # noqa: BLE001
-        raise ErroApi(503, i18n.traduzir("erro_inesperado", lg, erro=_motivo(e)), "erro") from None
+        raise ErroApi(503, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
     if dados is None:
         raise invalido
     try:

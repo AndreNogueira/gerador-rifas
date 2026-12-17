@@ -14,8 +14,8 @@ from pydantic import BaseModel, Field
 
 from . import partilhas, trabalhos
 from .modelos import ErroApi, Sessao
-from .rotas import (Geracao, Ocupado, Servico, _analisar, _guardar, _levantar, _limpar_previa, _motivo, _ocupado, _sessao, leve, lingua,
-                    pesado, servico)
+from .rotas import (Geracao, Ocupado, Servico, _analyze, _save, _raise_error, _clear_preview, _reason, _busy, _session, light, language,
+                    heavy, service)
 from .sessoes import vista
 
 router = APIRouter(prefix="/api", tags=["editor"])
@@ -56,26 +56,26 @@ class PedidoEditor(BaseModel):
         return self.model_dump(exclude_unset=True)       # so o que veio: os valores por omissao sao os de `core.editor` (varia com o tipo)
 
 
-@router.post("/editor/previa.png", dependencies=[Depends(leve)])
-async def previa(pedido: PedidoEditor, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Response:
+@router.post("/editor/previa.png", dependencies=[Depends(light)])
+async def preview(pedido: PedidoEditor, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
     """O PNG do desenho (só se desenha, nada se guarda). Um desenho que não presta dá um aviso traduzido em vez de uma imagem."""
     try:
         r = await serv.motor.curto(trabalhos.editor_png, pedido.desenho(), 110)
     except Ocupado:
-        raise _ocupado(lg) from None
+        raise _busy(lg) from None
     except (asyncio.TimeoutError, BrokenProcessPool) as e:
-        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_motivo(e)), "erro") from None
+        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
     if r[0] != "ok":
-        _levantar(r, lg)
+        _raise_error(r, lg)
     return Response(r[1], media_type="image/png", headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
 
-@router.post("/sessoes/{id_}/editor", response_model=Sessao, dependencies=[Depends(pesado)])
-async def usar(id_: str, pedido: PedidoEditor, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Sessao:
+@router.post("/sessoes/{id_}/editor", response_model=Sessao, dependencies=[Depends(heavy)])
+async def use(id_: str, pedido: PedidoEditor, serv: Servico = Depends(service), lg: str = Depends(language)) -> Sessao:
     """«Usar este template»: o desenho e os algarismos passam a ser os da sessão (como se tivessem sido carregados)."""
-    s, pasta = _sessao(serv, id_)
+    s, pasta = _session(serv, id_)
     if s.a_correr:
-        raise _ocupado(lg)
+        raise _busy(lg)
     try:
         with i18n.com_lingua(lg):
             template = editor.criar_template(editor.de_dict(pedido.desenho()))
@@ -85,12 +85,12 @@ async def usar(id_: str, pedido: PedidoEditor, serv: Servico = Depends(servico),
     for antigo in serv.sessoes.armazem.listar(s.id):
         if antigo.startswith("algarismos."):
             (pasta / antigo).unlink(missing_ok=True)
-    _limpar_previa(s, pasta)
+    _clear_preview(s, pasta)
     s.gerar = Geracao()
-    _guardar(serv, s, "template.pdf", template, lg)
-    _guardar(serv, s, "algarismos.pdf", algarismos, lg)
+    _save(serv, s, "template.pdf", template, lg)
+    _save(serv, s, "algarismos.pdf", algarismos, lg)
     s.tpl_nome, s.alg_nome, s.alg_erro = "editor.pdf", "editor-algarismos.pdf", None
-    await _analisar(s, serv, pasta, lg)
+    await _analyze(s, serv, pasta, lg)
     serv.metricas.evento("editor", "usar", v1=float(len(pedido.elementos)))
     return vista(s, lg, pasta)
 
@@ -104,8 +104,8 @@ class DesenhoPartilhado(BaseModel):
     sem_imagens: bool = False
 
 
-@router.post("/editor/partilhar", response_model=Partilhado, dependencies=[Depends(pesado)])
-async def partilhar(pedido: PedidoEditor, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Partilhado:
+@router.post("/editor/partilhar", response_model=Partilhado, dependencies=[Depends(heavy)])
+async def share(pedido: PedidoEditor, serv: Servico = Depends(service), lg: str = Depends(language)) -> Partilhado:
     """Guarda o desenho (sem imagens) e devolve o id da ligação `/editor?d=<id>`. Só existe com `DATABASE_URL` (ver `partilhas.py`)."""
     if serv.partilhas is None:
         raise ErroApi(404, "Partilha indisponível", "erro")
@@ -121,20 +121,20 @@ async def partilhar(pedido: PedidoEditor, serv: Servico = Depends(servico), lg: 
     except ValueError:
         raise ErroApi(413, i18n.traduzir("err_editor_limite", lg, campo="tamanho"), "aviso") from None
     except Exception as e:  # noqa: BLE001 - a base de dados em baixo nao derruba o servidor
-        raise ErroApi(503, i18n.traduzir("erro_inesperado", lg, erro=_motivo(e)), "erro") from None
+        raise ErroApi(503, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
     serv.metricas.evento("editor", "partilhar", v1=float(len(sem["elementos"])))
     return Partilhado(id=id_)
 
 
-@router.get("/editor/partilha/{id_}", response_model=DesenhoPartilhado, dependencies=[Depends(leve)])
-async def ver_partilha(id_: str, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> DesenhoPartilhado:
+@router.get("/editor/partilha/{id_}", response_model=DesenhoPartilhado, dependencies=[Depends(light)])
+async def get_shared(id_: str, serv: Servico = Depends(service), lg: str = Depends(language)) -> DesenhoPartilhado:
     """O desenho partilhado (já validado outra vez, para só sair o que o editor conhece). 404 se o id não existe ou o prazo acabou."""
     if serv.partilhas is None or not partilhas.ID.fullmatch(id_):
         raise ErroApi(404, i18n.traduzir("web_editor_ligacao_invalida", lg), "aviso")
     try:
         dados = await asyncio.to_thread(serv.partilhas.obter, id_)
     except Exception as e:  # noqa: BLE001
-        raise ErroApi(503, i18n.traduzir("erro_inesperado", lg, erro=_motivo(e)), "erro") from None
+        raise ErroApi(503, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
     if dados is None:
         raise ErroApi(404, i18n.traduzir("web_editor_ligacao_invalida", lg), "aviso")
     desenho = json.loads(dados)

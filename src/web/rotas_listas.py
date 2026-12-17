@@ -13,13 +13,13 @@ from fastapi import APIRouter, Depends, Response
 
 from . import config
 from .modelos import Campos, ErroApi
-from .rotas import leve, lingua
+from .rotas import light, language
 from .sessoes import trabalho_dos_campos
 
 router = APIRouter(prefix="/api/exportar", tags=["exportar"])
 
 
-def _bilhetes(c: Campos, lg: str) -> tuple:
+def _tickets(c: Campos, lg: str) -> tuple:
     """(Trabalho, [(serie, numero)]). Os erros do motor saem como aviso (422), como ao gerar."""
     try:
         with i18n.com_lingua(lg):
@@ -34,24 +34,24 @@ def _bilhetes(c: Campos, lg: str) -> tuple:
         raise ErroApi(422, e.em(lg), "aviso") from None
 
 
-def _anexo(dados: bytes, tipo: str, nome: str) -> Response:
+def _attachment(dados: bytes, tipo: str, nome: str) -> Response:
     quoted = urllib.parse.quote(nome)
     return Response(dados, media_type=tipo, headers={
         "Content-Disposition": f"attachment; filename*=UTF-8''{quoted}",
         "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
 
-@router.post("/lista.csv", dependencies=[Depends(leve)])
-def lista_csv(campos: Campos, lg: str = Depends(lingua)) -> Response:
+@router.post("/lista.csv", dependencies=[Depends(light)])
+def ticket_list_csv(campos: Campos, lg: str = Depends(language)) -> Response:
     """Um CSV (UTF-8, separado por «;») com um bilhete por linha e as colunas Nome, Contacto e Pago em branco."""
-    tr, bilhetes = _bilhetes(campos, lg)
+    tr, bilhetes = _tickets(campos, lg)
     nome, dados = controlo.exportar_csv(tr, bilhetes, lg)
-    return _anexo(dados, "text/csv; charset=utf-8", nome)
+    return _attachment(dados, "text/csv; charset=utf-8", nome)
 
 
-@router.post("/controlo.pdf", dependencies=[Depends(leve)])
-def controlo_pdf(campos: Campos, lg: str = Depends(lingua)) -> Response:
+@router.post("/controlo.pdf", dependencies=[Depends(light)])
+def sales_control_pdf(campos: Campos, lg: str = Depends(language)) -> Response:
     """A folha de controlo de vendas (PDF A4, 36 bilhetes por pagina) para imprimir e preencher."""
-    tr, bilhetes = _bilhetes(campos, lg)
+    tr, bilhetes = _tickets(campos, lg)
     nome, dados = controlo.exportar_folha(tr, bilhetes, lg)
-    return _anexo(dados, "application/pdf", nome)
+    return _attachment(dados, "application/pdf", nome)
