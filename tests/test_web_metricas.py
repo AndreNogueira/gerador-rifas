@@ -60,6 +60,7 @@ def test_percentil_por_baldes():
     ("Mozilla/5.0 (Linux; Android 16) Mobile", "movel"),
     ("Googlebot/2.1 (+http://www.google.com/bot.html)", "robo"),
     ("facebookexternalhit/1.1", "robo"),
+    ("Mozilla/5.0 (Macintosh; compatible; meta-externalagent/1.1)", "robo"),
     ("curl/9.0", "robo"),
     ("", "computador"),
 ])
@@ -76,6 +77,25 @@ def test_dispositivo(ua, esperado):
     ("Mozilla/5.0 (compatible; PetalBot; +https://webmaster.petalsearch.com/site/petalbot)", "PetalBot"),
     ("Applebot/0.5 (+http://www.apple.com/go/applebot)", "Applebot"),
     ("DuckDuckBot/1.1; (+http://duckduckgo.com/duckduckbot.html)", "DuckDuckBot"),
+    ("Mozilla/5.0 (compatible; Yahoo! Slurp; http://help.yahoo.com/help/us/ysearch/slurp)", "Yahoo"),
+    ("Mozilla/5.0 (compatible; Baiduspider/2.0; +http://www.baidu.com/search/spider.html)", "Baiduspider"),
+    ("Mozilla/5.0 (compatible; YandexBot/3.0; +http://yandex.com/bots)", "YandexBot"),
+    ("Mozilla/5.0 (compatible; MJ12bot/v1.4.8; http://mj12bot.com/)", "MJ12bot"),
+    ("Mozilla/5.0 (compatible; DotBot/1.2; +https://opensiteexplorer.org/dotbot)", "DotBot"),
+    ("Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; GPTBot/1.2; +https://openai.com/gptbot", "GPTBot"),
+    ("Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; ChatGPT-User/1.0; +https://openai.com/bot", "ChatGPT"),
+    ("Mozilla/5.0 AppleWebKit/537.36 (KHTML, like Gecko); compatible; OAI-SearchBot/1.0; +https://openai.com/searchbot", "OpenAI"),
+    ("Mozilla/5.0 (compatible; ClaudeBot/1.0; +claudebot@anthropic.com)", "ClaudeBot"),
+    ("Mozilla/5.0 (compatible; Claude-User/1.0; +https://www.anthropic.com/claude-user)", "Claude"),
+    ("Mozilla/5.0 (compatible; Claude-SearchBot/1.0; +https://www.anthropic.com/claude-searchbot)", "Claude"),
+    ("anthropic-ai", "Anthropic"),
+    ("Mozilla/5.0 (compatible; PerplexityBot/1.0; +https://perplexity.ai/perplexitybot)", "PerplexityBot"),
+    ("Mozilla/5.0 (Linux; Android 5.0) AppleWebKit/537.36 (KHTML, like Gecko) Mobile Safari/537.36 (compatible; Bytespider; "
+     "spider-feedback@bytedance.com)", "Bytespider"),
+    ("Mozilla/5.0 (compatible; Amazonbot/0.1; +https://developer.amazon.com/support/amazonbot)", "Amazonbot"),
+    ("Mozilla/5.0 (Macintosh; compatible; meta-externalagent/1.1; +https://developers.facebook.com/docs/sharing/webmasters/crawler)",
+     "Meta"),
+    ("CCBot/2.0 (https://commoncrawl.org/faq/)", "CCBot"),
     ("Mozilla/5.0 (compatible; UmCrawlerQualquer/1.0)", "Outro robô"),          # bate em `_ROBOS` (tem "crawl") mas nao esta na lista fechada
     ("curl/9.0", "Outro robô"),
 ])
