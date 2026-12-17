@@ -176,7 +176,42 @@
     }
   }
 }
-// o título de um grupo dentro de um menu flutuante (p. ex. «Como fazer» no menu «Ajuda»)
+// a nota por baixo do nome de um item (Etiquetas/Vales no menu «Criar»: onde aparecem de facto, dentro do Preçário)
+.item-texto {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+}
+.item-nota {
+  font-size: 0.74rem;
+  font-weight: 500;
+  color: var(--suave);
+}
+// um item sem destino ainda (Calendário no «Criar», Blog no «Aprender»): já visível, mas «brevemente»
+.painel-flutuante .item-reservado .nav-botao-reservado {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  padding: 0 12px;
+  color: var(--suave);
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: default;
+}
+.rotulo-brevemente {
+  margin-left: auto;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--suave) 18%, transparent);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+// o título de um grupo dentro de um menu flutuante (p. ex. «Como fazer» no menu «Aprender»)
 .painel-flutuante .menu-titulo-primeiro {
   margin-top: 0;
   border-top: 0;

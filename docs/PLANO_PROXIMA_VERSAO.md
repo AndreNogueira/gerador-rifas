@@ -323,7 +323,7 @@ Antes de abrir PR: recontar chaves i18n, correr sh scripts/verificar.sh.
 | B4 (botão voltar ao topo) | Sonnet | feito em 2026-12-17 |
 | B5a (tutorial+ajuda) | Sonnet | feito em 2026-12-17 |
 | B5b (landing) | Opus | feito em 2026-12-17 |
-| B5c (menu) | Opus | por fazer |
+| B5c (menu) | Opus | feito em 2026-12-17 |
 | B6 (cookies) | Opus | por fazer |
 | B7 (calendário de atividades) | Opus | por fazer |
 | B8 (etiquetas numeradas com template) | Opus | por fazer |

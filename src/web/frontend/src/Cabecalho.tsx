@@ -8,22 +8,44 @@ import { Ligacao, useLocalizacao } from "./rota";
 import type { Tema } from "./tema";
 import { VISUAIS, type Visual } from "./temas";
 
-/** As páginas soltas do cabeçalho; o tutorial, o vídeo e os guias «como fazer» vivem todos no menu «Ajuda». */
+/** As páginas soltas do cabeçalho: o que sobra depois de «Criar», «Aprender» e «Ferramentas» agruparem o resto. */
 const PAGINAS: readonly {
   para: string;
   chave: string;
   icone: NomeIcone;
-  id: "sorteio" | "precario" | "calculadora" | "sobre" | "comentarios" | "reportar";
+  id: "sobre" | "comentarios" | "reportar";
 }[] = [
-  { para: "/sorteio", chave: "web_sorteio", icone: "faiscas", id: "sorteio" },
-  { para: "/precario", chave: "web_precario", icone: "lista", id: "precario" },
-  { para: "/calculadora-de-rifa", chave: "web_calculadora", icone: "calculadora", id: "calculadora" },
   { para: "/sobre", chave: "mi_sobre", icone: "info", id: "sobre" },
   { para: "/comentarios", chave: "web_comentarios", icone: "comentario", id: "comentarios" },
   { para: "/reportar-problema", chave: "web_reportar", icone: "bug", id: "reportar" },
 ];
 
-/** O que o menu «Ajuda» abre à frente dos guias: o tutorial e o vídeo. */
+/**
+ * O grupo «Criar» (B5c): Rifas e Preçário são páginas; Etiquetas e Vales vivem dentro do Preçário (ainda não têm
+ * rota própria, por isso levam `nota` a dizer onde aparecem) e Calendário é o bloco B7, ainda por construir
+ * (sem `para`: fica «reservado», visível mas sem destino, até lá existir).
+ */
+const CRIAR: readonly {
+  id: string;
+  para?: string;
+  chave: string;
+  icone?: NomeIcone;
+  nota?: string;
+}[] = [
+  { id: "rifas", para: "/criar", chave: "web_menu_rifas", icone: "bilhete" },
+  { id: "etiquetas", para: "/precario", chave: "web_etiquetas_titulo", nota: "web_menu_no_precario" },
+  { id: "vales", para: "/precario", chave: "web_vales_titulo", nota: "web_menu_no_precario" },
+  { id: "precario", para: "/precario", chave: "web_precario", icone: "lista" },
+  { id: "calendario", chave: "web_menu_calendario", icone: "calendario" },
+];
+
+/** O grupo «Ferramentas» (B5c): sorteio e calculadora, antes páginas soltas no cabeçalho. */
+const FERRAMENTAS: readonly { id: string; para: string; chave: string; icone: NomeIcone }[] = [
+  { id: "sorteio", para: "/sorteio", chave: "web_sorteio", icone: "faiscas" },
+  { id: "calculadora", para: "/calculadora-de-rifa", chave: "web_calculadora", icone: "calculadora" },
+];
+
+/** O que o menu «Aprender» abre à frente dos guias: o tutorial e o vídeo. */
 const AJUDA: readonly { para: string; chave: string; icone: NomeIcone }[] = [
   { para: "/tutorial", chave: "tut_titulo", icone: "livro" },
   { para: "/video", chave: "mi_video", icone: "video" },
@@ -41,10 +63,9 @@ export const MENU_COMO_FAZER: readonly { para: string; chave: string }[] = [
 ];
 
 export type ItemId =
-  | "ajuda"
-  | "sorteio"
-  | "precario"
-  | "calculadora"
+  | "criar"
+  | "aprender"
+  | "ferramentas"
   | "sobre"
   | "comentarios"
   | "reportar"
@@ -55,10 +76,9 @@ export type ItemId =
   | "tema";
 /** A ordem em que se vêem, da esquerda para a direita. */
 const ORDEM: readonly ItemId[] = [
-  "ajuda",
-  "sorteio",
-  "precario",
-  "calculadora",
+  "criar",
+  "aprender",
+  "ferramentas",
   "sobre",
   "comentarios",
   "reportar",
@@ -73,11 +93,10 @@ export const SAI_PRIMEIRO: readonly ItemId[] = [
   "tema",
   "visual",
   "sobre",
-  "calculadora",
-  "precario",
-  "sorteio",
+  "ferramentas",
+  "criar",
   "lingua",
-  "ajuda",
+  "aprender",
   "partilhar",
   "reportar",
   "comentarios",
@@ -118,7 +137,90 @@ export function calcularOcultos(
   return ocultos;
 }
 
-function LigacoesDeAjuda({
+/** Um item sem destino ainda (Calendário = B7, Blog = B9): visível já, para dar a conhecer, mas «brevemente». */
+function ItemReservado({ chave, icone, testid }: { chave: string; icone?: NomeIcone; testid?: string }) {
+  const { t } = useI18n();
+  return (
+    <li className="item-reservado">
+      <span className="nav-botao-reservado" aria-disabled="true" data-testid={testid}>
+        {icone && <Icone nome={icone} tamanho={18} />}
+        {t(chave)}
+        <span className="rotulo-brevemente">{t("web_brevemente")}</span>
+      </span>
+    </li>
+  );
+}
+
+function ItensDeCriar({
+  caminho,
+  aoEscolher,
+  testidDe,
+}: {
+  caminho: string;
+  aoEscolher: () => void;
+  testidDe: (id: string) => string;
+}) {
+  const { t } = useI18n();
+  return (
+    <>
+      {CRIAR.map((it) =>
+        it.para ? (
+          <li key={it.id}>
+            <Ligacao
+              para={it.para}
+              onClick={aoEscolher}
+              aria-current={caminho === it.para && !it.nota ? "page" : undefined}
+              data-testid={testidDe(it.id)}
+            >
+              {it.icone && <Icone nome={it.icone} tamanho={18} />}
+              <span className="item-texto">
+                {t(it.chave)}
+                {it.nota && <span className="item-nota">{t(it.nota)}</span>}
+              </span>
+            </Ligacao>
+          </li>
+        ) : (
+          <ItemReservado key={it.id} chave={it.chave} icone={it.icone} testid={testidDe(it.id)} />
+        ),
+      )}
+    </>
+  );
+}
+
+const estaEmCriar = (caminho: string) => caminho === "/criar" || caminho === "/precario";
+
+function ItensDeFerramentas({
+  caminho,
+  aoEscolher,
+  testidDe,
+}: {
+  caminho: string;
+  aoEscolher: () => void;
+  testidDe: (id: string) => string;
+}) {
+  const { t } = useI18n();
+  return (
+    <>
+      {FERRAMENTAS.map((it) => (
+        <li key={it.id}>
+          <Ligacao
+            para={it.para}
+            onClick={aoEscolher}
+            aria-current={caminho === it.para ? "page" : undefined}
+            data-testid={testidDe(it.id)}
+          >
+            <Icone nome={it.icone} tamanho={18} />
+            {t(it.chave)}
+          </Ligacao>
+        </li>
+      ))}
+    </>
+  );
+}
+
+const estaEmFerramentas = (caminho: string) => FERRAMENTAS.some((it) => it.para === caminho);
+
+function LigacoesDeAprender({
   caminho,
   aoEscolher,
   testidDe,
@@ -143,6 +245,7 @@ function LigacoesDeAjuda({
           </Ligacao>
         </li>
       ))}
+      <ItemReservado chave="web_menu_blog" />
       <li className="menu-titulo" role="presentation">
         {t("web_como_fazer")}
       </li>
@@ -182,15 +285,32 @@ function LigacoesDeAjuda({
   );
 }
 
-const estaNaAjuda = (caminho: string) =>
+const estaEmAprender = (caminho: string) =>
   AJUDA.some((g) => g.para === caminho) ||
   caminho === "/como-fazer" ||
   caminho === "/glossario-de-rifas" ||
   MENU_COMO_FAZER.some((g) => g.para === caminho);
 
-/** Um só separador para tudo o que ensina a usar o site (tutorial, vídeo e «como fazer»): o cabeçalho fica curto e o nome da app cabe sempre inteiro. */
-function MenuAjuda({ caminho }: { caminho: string }) {
-  const { t } = useI18n();
+/**
+ * Um grupo do cabeçalho com um painel flutuante por baixo (B5c: «Criar», «Aprender», «Ferramentas»): o
+ * botão tem o aspeto das outras páginas do cabeçalho; o conteúdo vem de `children`, que recebe `fechar`
+ * para os seus próprios itens fecharem o painel ao escolher.
+ */
+function GrupoMenu({
+  id,
+  caminho,
+  titulo,
+  icone,
+  ativo,
+  children,
+}: {
+  id: string;
+  caminho: string;
+  titulo: string;
+  icone: NomeIcone;
+  ativo: boolean;
+  children: (fechar: () => void) => ReactNode;
+}) {
   const menu = useMenuFlutuante("esq");
   const { fechar } = menu;
   // biome-ignore lint/correctness/useExhaustiveDependencies: fecha-se quando a página muda
@@ -202,22 +322,18 @@ function MenuAjuda({ caminho }: { caminho: string }) {
         ref={menu.refBotao}
         className="nav-botao"
         aria-expanded={menu.aberto}
-        aria-controls="menu-ajuda"
-        aria-current={estaNaAjuda(caminho) ? "page" : undefined}
+        aria-controls={`menu-${id}`}
+        aria-current={ativo ? "page" : undefined}
         onClick={menu.alternar}
-        data-testid="nav-ajuda"
+        data-testid={`nav-${id}`}
       >
-        <Icone nome="livro" tamanho={18} />
-        {t("m_ajuda")}
+        <Icone nome={icone} tamanho={18} />
+        {titulo}
         <Icone nome="baixo" tamanho={14} />
       </button>
       {menu.aberto && (
-        <ul id="menu-ajuda" ref={menu.refPainel} className="painel-flutuante" style={menu.estilo}>
-          <LigacoesDeAjuda
-            caminho={caminho}
-            aoEscolher={menu.fechar}
-            testidDe={(para) => `nav-${para.slice(1)}`}
-          />
+        <ul id={`menu-${id}`} ref={menu.refPainel} className="painel-flutuante" style={menu.estilo}>
+          {children(fechar)}
         </ul>
       )}
     </div>
@@ -354,6 +470,8 @@ export function Cabecalho({ tema, mudarTema, visual, mudarVisual, donativoUrl = 
 
   const paginasVisiveis = PAGINAS.filter((p) => visivel(p.id));
   const algumEscondido = ocultos.length > 0;
+  // qual dos três grupos é o primeiro item do menu «hambúrguer» (para lhe tirar a margem/borda do topo)
+  const primeiroGrupoEscondido = (["criar", "aprender", "ferramentas"] as const).find(escondido);
 
   return (
     <header className="topo" ref={topo}>
@@ -368,9 +486,61 @@ export function Cabecalho({ tema, mudarTema, visual, mudarVisual, donativoUrl = 
         )}
       </Ligacao>
       <div className="cluster">
-        {(visivel("ajuda") || paginasVisiveis.length > 0) && (
+        {(visivel("criar") ||
+          visivel("aprender") ||
+          visivel("ferramentas") ||
+          paginasVisiveis.length > 0) && (
           <nav className="navegacao" aria-label={t("app_nome")}>
-            {item("ajuda", <MenuAjuda caminho={caminho} />)}
+            {item(
+              "criar",
+              <GrupoMenu
+                id="criar"
+                caminho={caminho}
+                titulo={t("web_menu_criar")}
+                icone="bilhete"
+                ativo={estaEmCriar(caminho)}
+              >
+                {(fechar) => (
+                  <ItensDeCriar caminho={caminho} aoEscolher={fechar} testidDe={(id) => `nav-criar-${id}`} />
+                )}
+              </GrupoMenu>,
+            )}
+            {item(
+              "aprender",
+              <GrupoMenu
+                id="aprender"
+                caminho={caminho}
+                titulo={t("web_menu_aprender")}
+                icone="livro"
+                ativo={estaEmAprender(caminho)}
+              >
+                {(fechar) => (
+                  <LigacoesDeAprender
+                    caminho={caminho}
+                    aoEscolher={fechar}
+                    testidDe={(para) => `nav-${para.slice(1)}`}
+                  />
+                )}
+              </GrupoMenu>,
+            )}
+            {item(
+              "ferramentas",
+              <GrupoMenu
+                id="ferramentas"
+                caminho={caminho}
+                titulo={t("web_menu_ferramentas")}
+                icone="faiscas"
+                ativo={estaEmFerramentas(caminho)}
+              >
+                {(fechar) => (
+                  <ItensDeFerramentas
+                    caminho={caminho}
+                    aoEscolher={fechar}
+                    testidDe={(id) => `nav-ferramentas-${id}`}
+                  />
+                )}
+              </GrupoMenu>,
+            )}
             {paginasVisiveis.map((p) =>
               item(
                 p.id,
@@ -413,15 +583,48 @@ export function Cabecalho({ tema, mudarTema, visual, mudarVisual, donativoUrl = 
                 style={burger.estilo}
                 aria-label={t("web_menu")}
               >
-                {escondido("ajuda") && (
+                {escondido("criar") && (
                   <>
-                    <li className="menu-titulo menu-titulo-primeiro" role="presentation">
-                      {t("m_ajuda")}
+                    <li
+                      className={`menu-titulo ${primeiroGrupoEscondido === "criar" ? "menu-titulo-primeiro" : ""}`}
+                      role="presentation"
+                    >
+                      {t("web_menu_criar")}
                     </li>
-                    <LigacoesDeAjuda
+                    <ItensDeCriar
+                      caminho={caminho}
+                      aoEscolher={burger.fechar}
+                      testidDe={(id) => `burger-criar-${id}`}
+                    />
+                  </>
+                )}
+                {escondido("aprender") && (
+                  <>
+                    <li
+                      className={`menu-titulo ${primeiroGrupoEscondido === "aprender" ? "menu-titulo-primeiro" : ""}`}
+                      role="presentation"
+                    >
+                      {t("web_menu_aprender")}
+                    </li>
+                    <LigacoesDeAprender
                       caminho={caminho}
                       aoEscolher={burger.fechar}
                       testidDe={(para) => `burger-${para.slice(1)}`}
+                    />
+                  </>
+                )}
+                {escondido("ferramentas") && (
+                  <>
+                    <li
+                      className={`menu-titulo ${primeiroGrupoEscondido === "ferramentas" ? "menu-titulo-primeiro" : ""}`}
+                      role="presentation"
+                    >
+                      {t("web_menu_ferramentas")}
+                    </li>
+                    <ItensDeFerramentas
+                      caminho={caminho}
+                      aoEscolher={burger.fechar}
+                      testidDe={(id) => `burger-ferramentas-${id}`}
                     />
                   </>
                 )}
@@ -508,13 +711,34 @@ export function Cabecalho({ tema, mudarTema, visual, mudarVisual, donativoUrl = 
           não era dos anúncios). Sem `data-testid` nem `onChange` a sério, de propósito: nunca pode duplicar o que os
           testes (e os leitores de ecrã) veem no `.cluster` real. */}
       <div className="cluster-medidor" ref={medidorRef} aria-hidden="true">
-        {(existentes.includes("ajuda") || PAGINAS.some((p) => existentes.includes(p.id))) && (
+        {(existentes.includes("criar") ||
+          existentes.includes("aprender") ||
+          existentes.includes("ferramentas") ||
+          PAGINAS.some((p) => existentes.includes(p.id))) && (
           <nav className="navegacao">
-            {existentes.includes("ajuda") && (
-              <div className="item-cab" data-item="ajuda">
+            {existentes.includes("criar") && (
+              <div className="item-cab" data-item="criar">
+                <button type="button" className="nav-botao" tabIndex={-1}>
+                  <Icone nome="bilhete" tamanho={18} />
+                  {t("web_menu_criar")}
+                  <Icone nome="baixo" tamanho={14} />
+                </button>
+              </div>
+            )}
+            {existentes.includes("aprender") && (
+              <div className="item-cab" data-item="aprender">
                 <button type="button" className="nav-botao" tabIndex={-1}>
                   <Icone nome="livro" tamanho={18} />
-                  {t("m_ajuda")}
+                  {t("web_menu_aprender")}
+                  <Icone nome="baixo" tamanho={14} />
+                </button>
+              </div>
+            )}
+            {existentes.includes("ferramentas") && (
+              <div className="item-cab" data-item="ferramentas">
+                <button type="button" className="nav-botao" tabIndex={-1}>
+                  <Icone nome="faiscas" tamanho={18} />
+                  {t("web_menu_ferramentas")}
                   <Icone nome="baixo" tamanho={14} />
                 </button>
               </div>

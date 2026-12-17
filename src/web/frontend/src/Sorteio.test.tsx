@@ -109,7 +109,8 @@ describe("página do sorteio (M7)", () => {
         <App />
       </ProvedorI18n>,
     );
-    await userEvent.click(await screen.findByTestId("nav-sorteio"));
+    await userEvent.click(await screen.findByTestId("nav-ferramentas"));
+    await userEvent.click(await screen.findByTestId("nav-ferramentas-sorteio"));
     expect(await screen.findByTestId("sorteio-sortear")).toBeInTheDocument();
   });
 });

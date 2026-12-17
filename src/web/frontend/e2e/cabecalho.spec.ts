@@ -35,10 +35,10 @@ test.describe("cabeçalho", () => {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.goto("/");
     await expect(page.getByTestId("nav-burger")).toBeVisible();
-    await expect(page.getByTestId("nav-sorteio")).toHaveCount(0);
+    await expect(page.getByTestId("nav-ferramentas")).toHaveCount(0);
     await page.getByTestId("nav-burger").click();
     await expect(page.locator("#menu-burger")).toBeVisible();
-    await page.getByTestId("burger-sorteio").click();
+    await page.getByTestId("burger-ferramentas-sorteio").click();
     await expect(page).toHaveURL(/\/sorteio$/);
     await expect(page.locator("#menu-burger")).toHaveCount(0);
   });
@@ -58,13 +58,13 @@ test.describe("cabeçalho", () => {
     expect(visiveis.at(-1)).toBe(0); // 360 px: só o nome e o botão do menu
   });
 
-  test("o menu «Ajuda» junta o tutorial, o vídeo e os guias «Como fazer»", async ({ page }) => {
+  test("o menu «Aprender» junta o tutorial, o vídeo e os guias «Como fazer»", async ({ page }) => {
     await page.goto("/");
     await expect(page.getByTestId("nav-tutorial")).toHaveCount(0); // já não são separadores soltos
-    await page.getByTestId("nav-ajuda").click();
-    await expect(page.locator("#menu-ajuda a")).toHaveCount(11); // tutorial, vídeo, perguntas frequentes, «Todos os guias», os 6 guias e o glossário
+    await page.getByTestId("nav-aprender").click();
+    await expect(page.locator("#menu-aprender a")).toHaveCount(11); // tutorial, vídeo, perguntas frequentes, «Todos os guias», os 6 guias e o glossário
     await page.getByTestId("nav-video").click();
     await expect(page).toHaveURL(/\/video$/);
-    await expect(page.getByTestId("nav-ajuda")).toHaveAttribute("aria-current", "page");
+    await expect(page.getByTestId("nav-aprender")).toHaveAttribute("aria-current", "page");
   });
 });
