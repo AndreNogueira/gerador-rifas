@@ -197,6 +197,73 @@ describe("a vista «Evolução diária»", () => {
     expect(screen.queryAllByTestId("grafico-versao")).toHaveLength(0);
   });
 
+  it("a tabela de registos mostra os dias do mais recente para o mais antigo", async () => {
+    render(<AdminEvolucao aoSairDaSessao={() => {}} />);
+    const tabela = await screen.findByTestId("evolucao-tabela-registos");
+    const linhas = within(tabela).getAllByTestId("evolucao-tabela-linha");
+    expect(linhas).toHaveLength(4);
+    expect(within(linhas[0] as HTMLElement).getByText(DIAS[3] as string)).toBeInTheDocument();
+    expect(within(linhas[3] as HTMLElement).getByText(DIAS[0] as string)).toBeInTheDocument();
+    // dia mais recente (2027-01-15): sessões=5, gerações=2, números=300, descargas=0, páginas vistas=2
+    expect(
+      within(linhas[0] as HTMLElement)
+        .getAllByRole("cell")
+        .map((c) => c.textContent),
+    ).toEqual(["5", "2", "300", "0", "2", "—"]);
+    expect(screen.queryByTestId("evolucao-tabela-paginacao")).toBeNull(); // só 4 dias: cabem numa página
+  });
+
+  it("pagina a tabela de registos quando há mais de 20 dias, sem perder a ordem mais-recente-primeiro", async () => {
+    const lista = Array.from({ length: 25 }, (_, i) => {
+      const d = new Date(Date.UTC(2027, 1, 1 + i));
+      return d.toISOString().slice(0, 10);
+    });
+    const evolucao25: Evolucao = {
+      ...EVOLUCAO,
+      dias: 25,
+      dias_lista: lista,
+      paineis: EVOLUCAO.paineis.map((p) => ({
+        ...p,
+        series: p.series.map((s, i) => ({
+          ...s,
+          valores: lista.map((_, d) => (i === 0 ? d + 1 : 0)),
+        })),
+      })),
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => Promise.resolve(new Response(JSON.stringify(evolucao25), { status: 200 }))),
+    );
+    render(<AdminEvolucao aoSairDaSessao={() => {}} />);
+    const tabela = await screen.findByTestId("evolucao-tabela-registos");
+    expect(within(tabela).getAllByTestId("evolucao-tabela-linha")).toHaveLength(20);
+    expect(within(tabela).getByText(lista[24] as string)).toBeInTheDocument(); // o mais recente, na 1.ª página
+    expect(within(tabela).queryByText(lista[4] as string)).toBeNull(); // o mais antigo fica na 2.ª página
+    expect(screen.getByTestId("evolucao-tabela-pagina")).toHaveTextContent("Página 1 de 2");
+    expect(screen.getByTestId("evolucao-tabela-anterior")).toBeDisabled();
+
+    const seguinte = screen.getByTestId("evolucao-tabela-seguinte");
+    expect(seguinte).toBeEnabled();
+    await userEvent.click(seguinte);
+    expect(screen.getByTestId("evolucao-tabela-pagina")).toHaveTextContent("Página 2 de 2");
+    expect(
+      within(screen.getByTestId("evolucao-tabela-registos")).getAllByTestId("evolucao-tabela-linha"),
+    ).toHaveLength(5);
+    expect(screen.getByText(lista[0] as string)).toBeInTheDocument();
+    expect(seguinte).toBeDisabled();
+
+    await userEvent.click(screen.getByTestId("evolucao-tabela-anterior"));
+    expect(screen.getByTestId("evolucao-tabela-pagina")).toHaveTextContent("Página 1 de 2");
+  });
+
+  it("mudar o período volta a pôr a tabela de registos na 1.ª página", async () => {
+    render(<AdminEvolucao aoSairDaSessao={() => {}} />);
+    await screen.findByTestId("evolucao-tabela-registos");
+    await userEvent.selectOptions(screen.getByTestId("evolucao-periodo"), "7");
+    await waitFor(() => expect(pedidos.some((u) => u.startsWith("/api/admin/evolucao?dias=7&"))).toBe(true));
+    expect(screen.queryByTestId("evolucao-tabela-paginacao")).toBeNull(); // continua a caber numa página
+  });
+
   it("sem sessão (404) avisa o painel para voltar a pedir a palavra-passe", async () => {
     vi.stubGlobal(
       "fetch",

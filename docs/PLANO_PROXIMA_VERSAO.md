@@ -318,7 +318,7 @@ Antes de abrir PR: recontar chaves i18n, correr sh scripts/verificar.sh.
 | Decisão "4.0" (secção 3) | — | decidida pelo dono em 2026-12-12 |
 | B0 (branch, AGENTS.md, CI) | Sonnet | feito em 2026-12-12 |
 | B1 (nomes de rotas em inglês) | Sonnet | feito em 2026-12-17 |
-| B2 (admin: tabela paginada) | Sonnet | por fazer |
+| B2 (admin: tabela paginada) | Sonnet | feito em 2026-12-17 |
 | B3 (emails unificados + robôs + países) | Sonnet | por fazer |
 | B4 (botão voltar ao topo) | Sonnet | por fazer |
 | B5a (tutorial+ajuda) | Sonnet | por fazer |
