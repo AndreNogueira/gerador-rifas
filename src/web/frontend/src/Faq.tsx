@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, ErroApi, type PerguntaFrequente } from "./api";
 import { useI18n } from "./i18n";
-import { Voltar } from "./paginas";
+import { Back } from "./paginas";
 
 /** `/perguntas-frequentes`: perguntas e respostas reais sobre o serviço (gratuito, ficheiros, limites, QR, sorteio…), na língua
  * escolhida, num acordeão `<details>`/`<summary>` (como a galeria: `Galeria.tsx`). O servidor põe o mesmo texto no HTML estático. */
@@ -41,7 +41,7 @@ export function Faq() {
             ))}
           </div>
         )}
-        <Voltar />
+        <Back />
       </article>
     </div>
   );

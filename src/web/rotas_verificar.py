@@ -12,7 +12,7 @@ from fastapi import APIRouter, Depends, Request
 from fastapi.responses import HTMLResponse
 
 from . import config
-from .rotas import Servico, leve, servico
+from .rotas import Servico, light, service
 
 router = APIRouter(tags=["verificar"])
 
@@ -21,7 +21,7 @@ _CSS = ("body{font:16px/1.5 system-ui,sans-serif;margin:0;display:grid;place-ite
         "h1{margin:0 0 .5rem;font-size:1.3rem}.ok{color:#0a7a45}.mau{color:#b3261e}.suave{color:#6b6482;font-size:.9rem}p{margin:.5rem 0}")
 
 
-def _pagina(lg: str, estado: str, linhas: list[str], aviso: str) -> HTMLResponse:
+def _page(lg: str, estado: str, linhas: list[str], aviso: str) -> HTMLResponse:
     cor = {"ok": "ok", "invalido": "mau", "indisponivel": "mau"}[estado]
     titulo = html.escape(i18n.traduzir("web_qr_titulo", lg))
     saida = (f'<!doctype html><html lang="{html.escape(lg)}"><head><meta charset="utf-8">'
@@ -35,21 +35,21 @@ def _pagina(lg: str, estado: str, linhas: list[str], aviso: str) -> HTMLResponse
                                  "X-Content-Type-Options": "nosniff"})
 
 
-@router.get("/v/{codigo}", include_in_schema=False, dependencies=[Depends(leve)])
-@router.get("/V/{codigo}", include_in_schema=False, dependencies=[Depends(leve)])
-def verificar(codigo: str, request: Request, serv: Servico = Depends(servico)) -> HTMLResponse:
+@router.get("/v/{codigo}", include_in_schema=False, dependencies=[Depends(light)])
+@router.get("/V/{codigo}", include_in_schema=False, dependencies=[Depends(light)])
+def verify_ticket(codigo: str, request: Request, serv: Servico = Depends(service)) -> HTMLResponse:
     lg = i18n.lingua_de_accept_language(request.headers.get("accept-language"))
     chave = config.verificacao_chave()
     if not chave:
         serv.metricas.evento("verificacao", "indisponivel")
-        return _pagina(lg, "indisponivel", [i18n.traduzir("err_qr_indisponivel", lg)], "")
+        return _page(lg, "indisponivel", [i18n.traduzir("err_qr_indisponivel", lg)], "")
     r = qr.verificar(chave.encode(), codigo)
     serv.metricas.evento("verificacao", "ok" if r else "invalido")
     aviso = i18n.traduzir("web_qr_aviso", lg)
     if r is None:
-        return _pagina(lg, "invalido", [i18n.traduzir("web_qr_invalido", lg)], aviso)
+        return _page(lg, "invalido", [i18n.traduzir("web_qr_invalido", lg)], aviso)
     evento, serie, numero = r
     linhas = [i18n.traduzir("web_qr_valido", lg), i18n.traduzir("web_qr_bilhete", lg, numero=f"{serie}{numero}")]
     if evento:
         linhas.append(i18n.traduzir("web_qr_rifa", lg, evento=evento))
-    return _pagina(lg, "ok", linhas, aviso)
+    return _page(lg, "ok", linhas, aviso)

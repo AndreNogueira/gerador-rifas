@@ -70,7 +70,7 @@ for _tipo, _extensao in (("text/javascript", ".js"), ("text/javascript", ".mjs")
 # proprios, estilos «inline» (o tema aplica-se com `style=`), o AdSense/FundingChoices da Google (anuncios e o aviso de consentimento do EEE), o
 # Microsoft Clarity (so no Render, `config.clarity_ativo`) e o PDF.js self-hosted; serve para medir, antes de alguma vez se pensar numa politica a
 # serio. `report-uri` manda os relatorios para
-# `POST /api/csp-relatorio` (`rotas.registar_violacao_csp`): so se conta o evento, nunca se guarda o relatorio (tem o URI bloqueado e outros
+# `POST /api/csp-relatorio` (`rotas.register_csp_violation`): so se conta o evento, nunca se guarda o relatorio (tem o URI bloqueado e outros
 # dados da pagina). URI relativo (resolve-se contra o proprio site): sem precisar do URL publico aqui.
 CSP_RELATORIO = (
     "default-src 'self'; "
@@ -295,7 +295,7 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
     seo_textos.definir_sobreposicoes({})                 # cada app comeca com os textos do codigo; os editados chegam da base (`_atualizar_seo`)
     assets_rem = None
     if config.assets_zip_url() and not os.environ.get("RIFAS_ASSETS", "").strip():       # videos e capturas fora da imagem Docker (ver assets_remotos.py)
-        assets_rem = AssetsRemotos(config.assets_zip_url(), config.assets_sha256(), config.pasta_assets(), ao_ficar_pronto=rotas_ajuda.esquecer_recortes)
+        assets_rem = AssetsRemotos(config.assets_zip_url(), config.assets_sha256(), config.pasta_assets(), ao_ficar_pronto=rotas_ajuda.forget_crops)
 
     @contextlib.asynccontextmanager
     async def ciclo_de_vida(app: FastAPI):
@@ -348,7 +348,7 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
         return Saude(estado="ok", versao=VERSAO)
 
     @app.get("/api/changelog", response_model=Changelog, tags=["sistema"])
-    def changelog_api(resposta: Response, lg: str = Depends(rotas.lingua)) -> Changelog:
+    def changelog_api(resposta: Response, lg: str = Depends(rotas.language)) -> Changelog:
         """O changelog (`src/web/CHANGELOG.md`: o original, em portugues; `changelog/<lingua>.md`: um resumo traduzido) na lingua do pedido (X-Lingua)."""
         resposta.headers["Cache-Control"] = "public, max-age=300"
         resposta.headers["Vary"] = "X-Lingua, Accept-Language"        # a resposta depende da lingua: as caches nao a podem misturar
@@ -365,7 +365,7 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
                        responsavel=config.responsavel())
 
     @app.get("/api/pagina/{nome}", response_model=PaginaTexto, tags=["sistema"])
-    def pagina_de_texto(nome: str, resposta: Response, lg: str = Depends(rotas.lingua)) -> PaginaTexto:
+    def pagina_de_texto(nome: str, resposta: Response, lg: str = Depends(rotas.language)) -> PaginaTexto:
         """Termos, privacidade e contacto (`textos_legais.py`, `legal/<lingua>.py`) na lingua do pedido (X-Lingua)."""
         if nome not in textos_legais.PAGINAS:
             raise HTTPException(404, "Página desconhecida")
@@ -374,14 +374,14 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
         return PaginaTexto(**textos_legais.pagina(nome, lg))
 
     @app.get("/api/guias", response_model=ListaGuias, tags=["sistema"])
-    def lista_de_guias(resposta: Response, lg: str = Depends(rotas.lingua)) -> ListaGuias:
+    def lista_de_guias(resposta: Response, lg: str = Depends(rotas.language)) -> ListaGuias:
         """Todos os guias «como fazer» na lingua do pedido (titulo e resumo): o indice `/como-fazer` e as ligacoes entre guias."""
         resposta.headers["Cache-Control"] = "public, max-age=300"
         resposta.headers["Vary"] = "X-Lingua, Accept-Language"
         return ListaGuias(guias=[GuiaNaLista(**g) for g in guias.lista(lg)])
 
     @app.get("/api/guia/{nome}", response_model=GuiaTexto, tags=["sistema"])
-    def guia_de_como_fazer(nome: str, resposta: Response, lg: str = Depends(rotas.lingua)) -> GuiaTexto:
+    def guia_de_como_fazer(nome: str, resposta: Response, lg: str = Depends(rotas.language)) -> GuiaTexto:
         """Os guias «como fazer» (`guias/`: escolas, associacoes, clubes, bombeiros e festas) na lingua do pedido (X-Lingua)."""
         if nome not in guias.NOMES:
             raise HTTPException(404, "Guia desconhecido")
@@ -390,14 +390,14 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
         return GuiaTexto(**guias.guia(nome, lg))
 
     @app.get("/api/glossario", response_model=GlossarioTexto, tags=["sistema"])
-    def glossario_api(resposta: Response, lg: str = Depends(rotas.lingua)) -> GlossarioTexto:
+    def glossario_api(resposta: Response, lg: str = Depends(rotas.language)) -> GlossarioTexto:
         """O glossário de termos da rifa (titulo, intro, termos) na lingua do pedido (X-Lingua)."""
         resposta.headers["Cache-Control"] = "public, max-age=300"
         resposta.headers["Vary"] = "X-Lingua, Accept-Language"
         return GlossarioTexto(**glossario.dados(lg))
 
     @app.get("/api/faq", response_model=Faq, tags=["sistema"])
-    def perguntas_frequentes(resposta: Response, lg: str = Depends(rotas.lingua)) -> Faq:
+    def perguntas_frequentes(resposta: Response, lg: str = Depends(rotas.language)) -> Faq:
         """As perguntas frequentes (`/perguntas-frequentes`) na lingua do pedido (X-Lingua), com os limites do servico ja preenchidos."""
         resposta.headers["Cache-Control"] = "public, max-age=300"
         resposta.headers["Vary"] = "X-Lingua, Accept-Language"
@@ -418,7 +418,7 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
         return Textos(lingua=lingua, textos={**i18n.TEXTOS["pt"], **i18n.TEXTOS[lingua]})      # o que faltar cai no portugues
 
     @app.get("/api/titulo-inicial", response_model=TituloInicial, tags=["textos"])
-    def titulo_inicial(resposta: Response, lg: str = Depends(rotas.lingua)) -> TituloInicial:
+    def titulo_inicial(resposta: Response, lg: str = Depends(rotas.language)) -> TituloInicial:
         """O `<title>` da pagina inicial na lingua do pedido (X-Lingua): o mesmo que o servidor ja poe no HTML estatico
         (`seo.ROTAS["/"].titulo`, que inclui o editado no painel) — o React repoe-o depois de montar (ver `App.tsx`),
         porque esse titulo vem de `seo_textos` (fora de `/api/textos` de proposito: nao e para o resto da interface)."""
@@ -428,8 +428,8 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
 
     app.include_router(rotas.router)
     app.include_router(rotas_ajuda.router)
-    app.include_router(rotas.router_ecra)
-    app.include_router(rotas.router_desempenho)
+    app.include_router(rotas.router_screen)
+    app.include_router(rotas.router_performance)
     app.include_router(rotas.router_csp)
     app.include_router(rotas_listas.router)
     app.include_router(rotas_galeria.router)
@@ -462,7 +462,7 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
         except Exception as exc:                                                  # um erro que ninguem tratou: regista (classe e sitio, nunca a mensagem) e responde 500
             rota = getattr(request.scope.get("route"), "path", None) or "(sem rota)"
             servico.obs.excecao(rid, request.method, rota, exc)
-            resposta = JSONResponse({"detail": i18n.traduzir("erro_inesperado", rotas.lingua(request), erro=rid), "tipo": "erro", "id": rid}, status_code=500)
+            resposta = JSONResponse({"detail": i18n.traduzir("erro_inesperado", rotas.language(request), erro=rid), "tipo": "erro", "id": rid}, status_code=500)
         if era_head:
             corpo = getattr(resposta, "body_iterator", None)
             if corpo is not None and hasattr(corpo, "aclose"):

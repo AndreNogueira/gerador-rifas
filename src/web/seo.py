@@ -25,7 +25,7 @@ from fastapi import Request
 from . import VERSAO, changelog, config, faq, glossario, guias, textos_legais
 from .seo_textos import LOCALE_OG, sobreposto, texto
 
-NOME = "Gerador de Rifas"           # o nome em portugues; em cada lingua vem de `app_nome` (ver `_app`)
+NOME = "Gerador de Rifas"           # o nome em portugues; em cada lingua vem de `app_nome` (ver `_app_name`)
 IMAGEM = "/og-imagem.png"           # 1200x630, em frontend/public
 MARCADOR_CABECALHO = "<!--seo:cabecalho-->"
 MARCADOR_CORPO = "<!--seo:corpo-->"
@@ -51,23 +51,23 @@ def separar_lingua(caminho: str) -> tuple[str, str]:
     return "pt", caminho
 
 
-def _app(lingua: str) -> str:
+def _app_name(lingua: str) -> str:
     return i18n.traduzir("app_nome", lingua)
 
 
-def _l(lingua: str, caminho: str) -> str:
+def _escaped_path(lingua: str, caminho: str) -> str:
     return html.escape(caminho_na_lingua(caminho, lingua), quote=True)
 
 
-def _voltar(lingua: str) -> str:
-    return f'<p><a href="{_l(lingua, "/")}">{html.escape(texto("voltar", lingua, app=_app(lingua)))}</a></p>'
+def _back_link(lingua: str) -> str:
+    return f'<p><a href="{_escaped_path(lingua, "/")}">{html.escape(texto("voltar", lingua, app=_app_name(lingua)))}</a></p>'
 
 
-def _paragrafos(texto_: str) -> str:
+def _paragraphs(texto_: str) -> str:
     return "".join(f"<p>{html.escape(p).replace(chr(10), '<br>')}</p>" for p in texto_.split("\n\n") if p.strip())
 
 
-def _nome_pagina(chave: str) -> Callable[[str], str]:
+def _page_name(chave: str) -> Callable[[str], str]:
     return lambda lg: i18n.traduzir(chave, lg).rstrip("…")
 
 
@@ -75,7 +75,7 @@ def _nome_pagina(chave: str) -> Callable[[str], str]:
 # A clausula vem do inicio de `d_tutorial` (ja traduzida em todas as linguas), para o titulo ficar mais descritivo sem inventar texto novo.
 # pt-br diferente de pt (nao e so o glossario de `core/ptbr.py` a mudar vocabulario: aqui nao ha nenhuma palavra que ele troque, e o <title>
 # ficava identico ao de Portugal em pt/pt-br: M7.title.duplicate_across_urls).
-_CLAUSULA_TUTORIAL = {
+_TUTORIAL_CLAUSE = {
     "pt": "Passo a passo", "pt-br": "Passo a passo, do zero", "en": "Step by step", "es": "Paso a paso", "fr": "Pas à pas",
     "de": "Schritt für Schritt", "it": "Passo dopo passo", "nl": "Stap voor stap", "pl": "Krok po kroku",
     "sv": "Steg för steg", "cs": "Krok za krokem", "ro": "Pas cu pas", "el": "Βήμα προς βήμα", "ru": "Шаг за шагом",
@@ -84,22 +84,22 @@ _CLAUSULA_TUTORIAL = {
 }
 
 
-def _nome_tutorial(lg: str) -> str:
-    return f"{_nome_pagina('tut_titulo')(lg)} — {_CLAUSULA_TUTORIAL[lg]}"
+def _tutorial_name(lg: str) -> str:
+    return f"{_page_name('tut_titulo')(lg)} — {_TUTORIAL_CLAUSE[lg]}"
 
 
-def _nome_video(lg: str) -> str:
+def _video_name(lg: str) -> str:
     # mesma razao do pt-br do tutorial: sem isto o <title> de /video saia igual em pt e pt-br (M7.title.duplicate_across_urls).
-    base = _nome_pagina("mi_video")(lg)
+    base = _page_name("mi_video")(lg)
     return "Tutorial em vídeo" if lg == "pt-br" else base
 
 
-def _nome_comofazer(lg: str) -> str:
-    base = _nome_pagina("web_comofazer_titulo")(lg)
+def _howto_name(lg: str) -> str:
+    base = _page_name("web_comofazer_titulo")(lg)
     return f"{base} grátis" if lg == "pt-br" else base
 
 
-def _corpo_inicio(lg: str) -> str:
+def _body_home(lg: str) -> str:
     with i18n.com_lingua(lg):
         topicos = tutorial.lista_de_topicos("web")
     passos = "".join(f"<li><strong>{html.escape(topicos[i][1])}.</strong> {html.escape(topicos[i][2].split(chr(10) * 2)[0])}</li>" for i in (1, 3, 4, 5))
@@ -107,66 +107,66 @@ def _corpo_inicio(lg: str) -> str:
     # entrada para os motores de pesquisa, por isso a página inicial liga-as sempre aqui — incluindo o seu próprio índice (`/como-fazer`),
     # que sem isto não tinha nenhuma ligação de entrada a partir da página inicial. Fica num `<section>` do corpo (nunca num `<nav>`): são
     # ligações contextuais ao conteúdo, não navegação do sítio, e um rastreador só as conta como «in-body» fora de `<nav>`/`<header>`/`<footer>`.
-    indice_html = f'<li><a href="{_l(lg, guias.INDICE)}">{html.escape(_nome_pagina("web_comofazer_titulo")(lg))}</a></li>'
-    guias_html = indice_html + "".join(f'<li><a href="{_l(lg, caminho)}">{html.escape(guias.guia(nome, lg)["titulo"])}</a></li>' for nome, caminho in guias.CAMINHOS.items())
-    guias_html += f'<li><a href="{_l(lg, "/glossario-de-rifas")}">{html.escape(glossario.dados(lg)["titulo"])}</a></li>'
+    indice_html = f'<li><a href="{_escaped_path(lg, guias.INDICE)}">{html.escape(_page_name("web_comofazer_titulo")(lg))}</a></li>'
+    guias_html = indice_html + "".join(f'<li><a href="{_escaped_path(lg, caminho)}">{html.escape(guias.guia(nome, lg)["titulo"])}</a></li>' for nome, caminho in guias.CAMINHOS.items())
+    guias_html += f'<li><a href="{_escaped_path(lg, "/glossario-de-rifas")}">{html.escape(glossario.dados(lg)["titulo"])}</a></li>'
     # ligacoes reais (`<a href>`) para a pagina inicial de cada uma das outras 22 linguas: o seletor do React e um `<select>` so
     # com `onChange` (sem `href` por opcao), por isso nenhum rastreador que nao executa JS chega as linguas a partir dele, e
     # ficavam sem nenhuma ligacao de entrada (M10.orphan.no_incoming_links). So na pagina inicial, que e sempre a semente do rastreio.
     linguas_html = "".join(
-        f'<li><a href="{_l(outra, "/")}">{html.escape(nome)}</a></li>' for outra, nome in i18n.LINGUAS.items() if outra != lg
+        f'<li><a href="{_escaped_path(outra, "/")}">{html.escape(nome)}</a></li>' for outra, nome in i18n.LINGUAS.items() if outra != lg
     )
     return (
-        f"<h1>{html.escape(_app(lg))}</h1><p>{html.escape(texto('intro', lg))}</p>"
+        f"<h1>{html.escape(_app_name(lg))}</h1><p>{html.escape(texto('intro', lg))}</p>"
         f"<h2>{html.escape(texto('como', lg))}</h2><ol>{passos}</ol>"
         f"<p>{html.escape(texto('ficheiros', lg, min=config.validade_min()))}</p>"
-        f'<nav><a href="{_l(lg, "/tutorial")}">{html.escape(_nome_pagina("tut_titulo")(lg))}</a> '
-        f'<a href="{_l(lg, "/video")}">{html.escape(_nome_pagina("mi_video")(lg))}</a> '
-        f'<a href="{_l(lg, "/sobre")}">{html.escape(_nome_pagina("mi_sobre")(lg))}</a></nav>'
-        f'<section><h2>{html.escape(_nome_pagina("web_comofazer_titulo")(lg))}</h2><ul>{guias_html}</ul></section>'
+        f'<nav><a href="{_escaped_path(lg, "/tutorial")}">{html.escape(_page_name("tut_titulo")(lg))}</a> '
+        f'<a href="{_escaped_path(lg, "/video")}">{html.escape(_page_name("mi_video")(lg))}</a> '
+        f'<a href="{_escaped_path(lg, "/sobre")}">{html.escape(_page_name("mi_sobre")(lg))}</a></nav>'
+        f'<section><h2>{html.escape(_page_name("web_comofazer_titulo")(lg))}</h2><ul>{guias_html}</ul></section>'
         f'<nav aria-label="{_e(i18n.traduzir("m_idioma", lg))}"><ul>{linguas_html}</ul></nav>'
     )
 
 
-def _corpo_tutorial(lg: str) -> str:
+def _body_tutorial(lg: str) -> str:
     with i18n.com_lingua(lg):
         topicos = tutorial.lista_de_topicos("web")
-    secoes = "".join(f"<section><h2>{html.escape(titulo)}</h2>{_paragrafos(txt)}</section>" for _, titulo, txt, _ in topicos)
-    # ligacoes em corpo (fora do <nav>) para /video e /como-fazer: com a de `_voltar` chegam as 3 que o audit exige para nao
+    secoes = "".join(f"<section><h2>{html.escape(titulo)}</h2>{_paragraphs(txt)}</section>" for _, titulo, txt, _ in topicos)
+    # ligacoes em corpo (fora do <nav>) para /video e /como-fazer: com a de `_back_link` chegam as 3 que o audit exige para nao
     # contar «poucas ligacoes de conteudo» (M10.contextual.too_few_inbody_links, MIN_CONTEXTUAL_LINKS=3 no checker).
-    video_html = f'<p><a href="{_l(lg, "/video")}">{html.escape(_nome_pagina("mi_video")(lg))}</a></p>'
-    comofazer_html = f'<p><a href="{_l(lg, guias.INDICE)}">{html.escape(_nome_pagina("web_comofazer_titulo")(lg))}</a></p>'
+    video_html = f'<p><a href="{_escaped_path(lg, "/video")}">{html.escape(_page_name("mi_video")(lg))}</a></p>'
+    comofazer_html = f'<p><a href="{_escaped_path(lg, guias.INDICE)}">{html.escape(_page_name("web_comofazer_titulo")(lg))}</a></p>'
     return (
-        f"<h1>{html.escape(_nome_pagina('tut_titulo')(lg))}</h1><p>{html.escape(texto('d_tutorial', lg))}</p>{secoes}"
-        f"{video_html}{comofazer_html}{_voltar(lg)}"
+        f"<h1>{html.escape(_page_name('tut_titulo')(lg))}</h1><p>{html.escape(texto('d_tutorial', lg))}</p>{secoes}"
+        f"{video_html}{comofazer_html}{_back_link(lg)}"
     )
 
 
-def _corpo_video(lg: str) -> str:
+def _body_video(lg: str) -> str:
     video = "tutorial_pt.mp4" if lg == "pt" else "tutorial_en.mp4"
-    tutorial_html = f'<p><a href="{_l(lg, "/tutorial")}">{html.escape(_nome_pagina("tut_titulo")(lg))}</a></p>'
+    tutorial_html = f'<p><a href="{_escaped_path(lg, "/tutorial")}">{html.escape(_page_name("tut_titulo")(lg))}</a></p>'
     return (
-        f"<h1>{html.escape(_nome_pagina('mi_video')(lg))}</h1><p>{html.escape(texto('d_video', lg))}</p>"
-        f'<p><a href="/videos/{video}">{html.escape(_nome_pagina("mi_video")(lg))} (MP4)</a></p>{tutorial_html}{_voltar(lg)}'
+        f"<h1>{html.escape(_page_name('mi_video')(lg))}</h1><p>{html.escape(texto('d_video', lg))}</p>"
+        f'<p><a href="/videos/{video}">{html.escape(_page_name("mi_video")(lg))} (MP4)</a></p>{tutorial_html}{_back_link(lg)}'
     )
 
 
-def _corpo_sobre(lg: str) -> str:
+def _body_about(lg: str) -> str:
     # a 1.ª linha do texto da app («Nome» e «Versão x.y.z») e o texto comprido do site, com o título de cada parágrafo a negrito
-    subtitulo = i18n.traduzir("sobre_texto", lg, app=_app(lg), versao=VERSAO).split("\n\n")[0].replace("\n", " · ")
-    paragrafos = i18n.traduzir("web_sobre_corpo", lg, app=_app(lg)).split("\n\n")
+    subtitulo = i18n.traduzir("sobre_texto", lg, app=_app_name(lg), versao=VERSAO).split("\n\n")[0].replace("\n", " · ")
+    paragrafos = i18n.traduzir("web_sobre_corpo", lg, app=_app_name(lg)).split("\n\n")
     nome = config.responsavel()
     if nome:                                            # «quem o faz» só aparece com RESPONSAVEL configurado (o mesmo nome dos Termos/Privacidade)
-        paragrafos.append(i18n.traduzir("web_sobre_quem", lg, app=_app(lg), nome=nome))
+        paragrafos.append(i18n.traduzir("web_sobre_quem", lg, app=_app_name(lg), nome=nome))
     corpo = "".join(
         "<p>" + re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", html.escape(p, quote=False)) + "</p>"
         for p in paragrafos
         if p.strip()
     )
-    return f"<h1>{html.escape(_nome_pagina('mi_sobre')(lg))}</h1><p>{html.escape(subtitulo)}</p>{corpo}{_voltar(lg)}"
+    return f"<h1>{html.escape(_page_name('mi_sobre')(lg))}</h1><p>{html.escape(subtitulo)}</p>{corpo}{_back_link(lg)}"
 
 
-def _texto_funcionalidade(id_: str, lg: str) -> str:
+def _feature_text(id_: str, lg: str) -> str:
     """O corpo do tópico do tutorial desta funcionalidade, já traduzido nas 22 línguas (com o «{onde}» preenchido): reaproveitado nas
     páginas das ferramentas (`/sorteio`, `/editor`, `/precario`) para lhes dar texto real sem traduzir nada de novo — é a mesma frase
     que `Tutorial.tsx` mostra, nunca um texto que o utilizador não veja (`seo-estatico` é para texto real da página, não para encher)."""
@@ -175,113 +175,113 @@ def _texto_funcionalidade(id_: str, lg: str) -> str:
         return tutorial.topico_da_funcionalidade(f, "web")[2]
 
 
-def _corpo_sorteio(lg: str) -> str:
+def _body_draw(lg: str) -> str:
     guia = guias.CAMINHOS["sorteio"]
-    return (f"<h1>{html.escape(_nome_pagina('web_sorteio')(lg))}</h1><p>{html.escape(texto('d_sorteio', lg))}</p>"
-            f"<p>{html.escape(_texto_funcionalidade('sorteio', lg))}</p>"
-            f"<p><a href=\"{_l(lg, guia)}\">{html.escape(guias.guia('sorteio', lg)['titulo'])}</a></p>{_voltar(lg)}")
+    return (f"<h1>{html.escape(_page_name('web_sorteio')(lg))}</h1><p>{html.escape(texto('d_sorteio', lg))}</p>"
+            f"<p>{html.escape(_feature_text('sorteio', lg))}</p>"
+            f"<p><a href=\"{_escaped_path(lg, guia)}\">{html.escape(guias.guia('sorteio', lg)['titulo'])}</a></p>{_back_link(lg)}")
 
 
-def _corpo_opiniao(chave: str) -> Callable[[str], str]:
+def _body_feedback(chave: str) -> Callable[[str], str]:
     """As paginas de comentarios e de problemas: so o titulo (o conteudo e dos visitantes e do formulario; nao se indexam)."""
     def corpo(lg: str) -> str:
-        return f"<h1>{html.escape(_nome_pagina(chave)(lg))}</h1>{_voltar(lg)}"
+        return f"<h1>{html.escape(_page_name(chave)(lg))}</h1>{_back_link(lg)}"
     return corpo
 
 
-def _corpo_precario(lg: str) -> str:
+def _body_price_list(lg: str) -> str:
     """A ferramenta `/precario`: o titulo, a introducao, a descricao, o texto do tutorial e a ligacao ao guia (o resto desenha-o o React)."""
     guia = guias.CAMINHOS["precario"]
     return (f"<h1>{html.escape(i18n.traduzir('web_precario_titulo', lg))}</h1><p>{html.escape(i18n.traduzir('web_precario_intro', lg))}</p>"
-            f"<p>{html.escape(texto('d_precario', lg))}</p><p>{html.escape(_texto_funcionalidade('precario', lg))}</p>"
-            f"<p><a href=\"{_l(lg, guia)}\">{html.escape(guias.guia('precario', lg)['titulo'])}</a></p>{_voltar(lg)}")
+            f"<p>{html.escape(texto('d_precario', lg))}</p><p>{html.escape(_feature_text('precario', lg))}</p>"
+            f"<p><a href=\"{_escaped_path(lg, guia)}\">{html.escape(guias.guia('precario', lg)['titulo'])}</a></p>{_back_link(lg)}")
 
 
-def _corpo_editor(lg: str) -> str:
-    return (f"<h1>{html.escape(_nome_pagina('web_editor')(lg))}</h1><p>{html.escape(texto('d_editor', lg))}</p>"
-            f"<p>{html.escape(_texto_funcionalidade('editor', lg))}</p>{_voltar(lg)}")
+def _body_editor(lg: str) -> str:
+    return (f"<h1>{html.escape(_page_name('web_editor')(lg))}</h1><p>{html.escape(texto('d_editor', lg))}</p>"
+            f"<p>{html.escape(_feature_text('editor', lg))}</p>{_back_link(lg)}")
 
 
-def _corpo_calculadora(lg: str) -> str:
+def _body_calculator(lg: str) -> str:
     """A calculadora de rentabilidade (`/calculadora-de-rifa`): aritmetica pura no browser, sem sessao nem template."""
-    return (f"<h1>{html.escape(_nome_pagina('web_calculadora')(lg))}</h1><p>{html.escape(texto('d_calculadora', lg))}</p>"
-            f"<p>{html.escape(_texto_funcionalidade('calculadora', lg))}</p>{_voltar(lg)}")
+    return (f"<h1>{html.escape(_page_name('web_calculadora')(lg))}</h1><p>{html.escape(texto('d_calculadora', lg))}</p>"
+            f"<p>{html.escape(_feature_text('calculadora', lg))}</p>{_back_link(lg)}")
 
 
-def _lista_de_guias(lg: str, menos: str = "") -> str:
+def _guide_list(lg: str, menos: str = "") -> str:
     """`<ul>` com uma ligacao (e o resumo) para cada guia, menos `menos`: o indice e o fim de cada guia usam-na (ligacoes internas entre guias)."""
-    itens = "".join(f'<li><a href="{_l(lg, g["caminho"])}">{html.escape(g["titulo"])}</a>: {html.escape(g["resumo"])}</li>' for g in guias.lista(lg) if g["nome"] != menos)
+    itens = "".join(f'<li><a href="{_escaped_path(lg, g["caminho"])}">{html.escape(g["titulo"])}</a>: {html.escape(g["resumo"])}</li>' for g in guias.lista(lg) if g["nome"] != menos)
     return f"<ul>{itens}</ul>"
 
 
 # o guia de um TEMA liga à sua própria ferramenta (não ao gerador): `sorteio` -> `/sorteio`, `precario` -> `/precario`
 # (o mesmo mapa de `Guia.tsx`); os outros guias (por público) continuam a ligar ao gerador (`/`), que é a ferramenta deles.
-_FERRAMENTA_DO_GUIA: dict[str, tuple[str, str]] = {
+_GUIDE_TOOL: dict[str, tuple[str, str]] = {
     "sorteio": ("/sorteio", "web_sorteio"),
     "precario": ("/precario", "web_precario_titulo"),
 }
 
 
-def _ligacao_ferramenta(nome: str, lg: str) -> str:
-    caminho, chave = _FERRAMENTA_DO_GUIA.get(nome, ("/", "app_nome"))
-    return f'<p><a href="{_l(lg, caminho)}">{html.escape(i18n.traduzir(chave, lg))}</a></p>'
+def _tool_link(nome: str, lg: str) -> str:
+    caminho, chave = _GUIDE_TOOL.get(nome, ("/", "app_nome"))
+    return f'<p><a href="{_escaped_path(lg, caminho)}">{html.escape(i18n.traduzir(chave, lg))}</a></p>'
 
 
-def _corpo_guia(nome: str) -> Callable[[str], str]:
+def _body_guide(nome: str) -> Callable[[str], str]:
     def corpo(lg: str) -> str:
         g = guias.guia(nome, lg)
         passos = "".join(f"<li><strong>{html.escape(p['titulo'])}.</strong> {html.escape(p['texto'])}</li>" for p in g["passos"])
         dicas = "".join(f"<li>{html.escape(d)}</li>" for d in g["dicas"])
-        outros = (f'<h2>{html.escape(i18n.traduzir("web_guias_outros", lg))}</h2>{_lista_de_guias(lg, nome)}'
-                  f'<p><a href="{_l(lg, guias.INDICE)}">{html.escape(i18n.traduzir("web_guia_todos", lg))}</a></p>')
+        outros = (f'<h2>{html.escape(i18n.traduzir("web_guias_outros", lg))}</h2>{_guide_list(lg, nome)}'
+                  f'<p><a href="{_escaped_path(lg, guias.INDICE)}">{html.escape(i18n.traduzir("web_guia_todos", lg))}</a></p>')
         return (f"<h1>{html.escape(g['titulo'])}</h1><p>{html.escape(g['intro'])}</p><ol>{passos}</ol><ul>{dicas}</ul>"
-                f"<p>{html.escape(g['fim'])}</p>{_ligacao_ferramenta(nome, lg)}{outros}{_voltar(lg)}")
+                f"<p>{html.escape(g['fim'])}</p>{_tool_link(nome, lg)}{outros}{_back_link(lg)}")
     return corpo
 
 
-def _corpo_comofazer(lg: str) -> str:
+def _body_howto(lg: str) -> str:
     return (f"<h1>{html.escape(i18n.traduzir('web_comofazer_titulo', lg))}</h1><p>{html.escape(i18n.traduzir('web_comofazer_intro', lg))}</p>"
-            f"{_lista_de_guias(lg)}"
-            f'<p><a href="{_l(lg, "/glossario-de-rifas")}">{html.escape(glossario.dados(lg)["titulo"])}</a></p>{_voltar(lg)}')
+            f"{_guide_list(lg)}"
+            f'<p><a href="{_escaped_path(lg, "/glossario-de-rifas")}">{html.escape(glossario.dados(lg)["titulo"])}</a></p>{_back_link(lg)}')
 
 
-def _corpo_glossario(lg: str) -> str:
+def _body_glossary(lg: str) -> str:
     g = glossario.dados(lg)
     itens = "".join(f"<dt>{html.escape(t['termo'])}</dt><dd>{html.escape(t['definicao'])}</dd>" for t in g["termos"])
     return (f"<h1>{html.escape(g['titulo'])}</h1><p>{html.escape(g['intro'])}</p><dl>{itens}</dl>"
-            f'<p><a href="{_l(lg, guias.INDICE)}">{html.escape(i18n.traduzir("web_comofazer_titulo", lg))}</a></p>{_voltar(lg)}')
+            f'<p><a href="{_escaped_path(lg, guias.INDICE)}">{html.escape(i18n.traduzir("web_comofazer_titulo", lg))}</a></p>{_back_link(lg)}')
 
 
-def _corpo_changelog(lg: str) -> str:
+def _body_changelog(lg: str) -> str:
     blocos = []
     for e in list(changelog.entradas(lg))[:6]:
         itens = "".join(f"<h3>{html.escape(s.titulo)}</h3><ul>{''.join(f'<li>{html.escape(i)}</li>' for i in s.itens)}</ul>" for s in e.seccoes)
         blocos.append(f"<section><h2>{html.escape(e.versao)} ({html.escape(e.data)})</h2>{itens}</section>")
-    return f"<h1>Changelog</h1><p>{html.escape(texto('d_changelog', lg))}</p>{''.join(blocos)}{_voltar(lg)}"
+    return f"<h1>Changelog</h1><p>{html.escape(texto('d_changelog', lg))}</p>{''.join(blocos)}{_back_link(lg)}"
 
 
-def _corpo_faq(lg: str) -> str:
+def _body_faq(lg: str) -> str:
     """`/perguntas-frequentes`: titulo, intro curta e cada pergunta/resposta (um `<h2>` por pergunta, para so haver um `<h1>` na pagina,
-    como as outras). O mesmo texto formatado (`faq.perguntas`) alimenta o JSON-LD `FAQPage` em `cabecalho()`, para nunca haver
+    como as outras). O mesmo texto formatado (`faq.perguntas`) alimenta o JSON-LD `FAQPage` em `header()`, para nunca haver
     divergencia entre o que se ve e o que se declara aos motores de busca."""
     perguntas = faq.perguntas(lg)
     secoes = "".join(f"<h2>{html.escape(p['pergunta'])}</h2><p>{html.escape(p['resposta'])}</p>" for p in perguntas)
-    return f"<h1>{html.escape(i18n.traduzir('web_faq', lg))}</h1><p>{html.escape(texto('d_faq', lg))}</p>{secoes}{_voltar(lg)}"
+    return f"<h1>{html.escape(i18n.traduzir('web_faq', lg))}</h1><p>{html.escape(texto('d_faq', lg))}</p>{secoes}{_back_link(lg)}"
 
 
-def _corpo_texto(nome: str) -> Callable[[str], str]:
+def _body_text(nome: str) -> Callable[[str], str]:
     def corpo(lg: str) -> str:
         d = textos_legais.pagina(nome, lg)
         aviso = f"<p><em>{html.escape(d['aviso'])}</em></p>" if d["aviso"] else ""
         secoes = "".join(f"<section><h2>{html.escape(s['titulo'])}</h2>{''.join(f'<p>{html.escape(p)}</p>' for p in s['paragrafos'])}</section>"
                          for s in d["seccoes"])
-        return f'<h1>{html.escape(d["titulo"])}</h1>{aviso}{secoes}{_voltar(lg)}'
+        return f'<h1>{html.escape(d["titulo"])}</h1>{aviso}{secoes}{_back_link(lg)}'
     return corpo
 
 
 def _faq_page(base: str, lg: str) -> dict:
     """`FAQPage` (schema.org) de `/perguntas-frequentes`: um `Question`/`acceptedAnswer` por pergunta, construido a partir do MESMO
-    texto formatado que `_corpo_faq` mostra (nunca um resumo à parte, para o marcado nunca dizer coisa diferente da pagina).
+    texto formatado que `_body_faq` mostra (nunca um resumo à parte, para o marcado nunca dizer coisa diferente da pagina).
 
     NOTA honesta (como o `Article` dos guias explica porque nao usam `HowTo`): a Google deixou, em agosto de 2023, de mostrar o
     resultado rico de FAQ a sites que nao sejam de governos ou de saude reconhecida — a maioria dos sites ja nao ganha o "rich
@@ -321,39 +321,39 @@ class Pagina:
         if self.titulo_fixo:
             return self.titulo_fixo
         if self.nome is None:
-            return texto("t_inicio", lg, app=_app(lg))
-        return f"{self.nome(lg)} | {_app(lg)}"
+            return texto("t_inicio", lg, app=_app_name(lg))
+        return f"{self.nome(lg)} | {_app_name(lg)}"
 
     def descricao(self, lg: str = "pt") -> str:              # ate ~160 caracteres
         return self.descricao_fixa or texto(self.descricao_chave, lg)
 
 
 ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
-    Pagina("/", "d_inicio", _corpo_inicio),
-    Pagina("/tutorial", "d_tutorial", _corpo_tutorial, _nome_tutorial),
-    Pagina("/video", "d_video", _corpo_video, _nome_video),
-    Pagina("/sobre", "d_sobre", _corpo_sobre, _nome_pagina("mi_sobre")),
-    Pagina("/sorteio", "d_sorteio", _corpo_sorteio, _nome_pagina("web_sorteio")),
-    Pagina("/editor", "d_editor", _corpo_editor, _nome_pagina("web_editor")),
-    Pagina("/calculadora-de-rifa", "d_calculadora", _corpo_calculadora, _nome_pagina("web_calculadora")),
-    Pagina(guias.INDICE, "d_comofazer", _corpo_comofazer, _nome_comofazer),
-    Pagina(guias.CAMINHOS["escolas"], "d_guia_escolas", _corpo_guia("escolas"), lambda lg: guias.guia("escolas", lg)["titulo"]),
-    Pagina(guias.CAMINHOS["associacoes"], "d_guia_associacoes", _corpo_guia("associacoes"), lambda lg: guias.guia("associacoes", lg)["titulo"]),
-    Pagina(guias.CAMINHOS["clubes"], "d_guia_clubes", _corpo_guia("clubes"), lambda lg: guias.guia("clubes", lg)["titulo"]),
-    Pagina(guias.CAMINHOS["bombeiros"], "d_guia_bombeiros", _corpo_guia("bombeiros"), lambda lg: guias.guia("bombeiros", lg)["titulo"]),
-    Pagina(guias.CAMINHOS["festas"], "d_guia_festas", _corpo_guia("festas"), lambda lg: guias.guia("festas", lg)["titulo"]),
-    Pagina(guias.CAMINHOS["igrejas"], "d_guia_igrejas", _corpo_guia("igrejas"), lambda lg: guias.guia("igrejas", lg)["titulo"]),
-    Pagina("/precario", "d_precario", _corpo_precario, _nome_pagina("web_precario_titulo")),
-    Pagina(guias.CAMINHOS["precario"], "d_guia_precario", _corpo_guia("precario"), lambda lg: guias.guia("precario", lg)["titulo"]),
-    Pagina(guias.CAMINHOS["numerar"], "d_guia_numerar", _corpo_guia("numerar"), lambda lg: guias.guia("numerar", lg)["titulo"]),
-    Pagina(guias.CAMINHOS["sorteio"], "d_guia_sorteio", _corpo_guia("sorteio"), lambda lg: guias.guia("sorteio", lg)["titulo"]),
-    Pagina(guias.CAMINHOS["quantos"], "d_guia_quantos", _corpo_guia("quantos"), lambda lg: guias.guia("quantos", lg)["titulo"]),
-    Pagina("/glossario-de-rifas", "d_glossario", _corpo_glossario, lambda lg: glossario.dados(lg)["titulo"]),
-    Pagina("/perguntas-frequentes", "d_faq", _corpo_faq, _nome_pagina("web_faq")),
-    Pagina("/termos", "d_termos", _corpo_texto("termos"), lambda lg: textos_legais.pagina("termos", lg)["titulo"]),
-    Pagina("/privacidade", "d_privacidade", _corpo_texto("privacidade"), lambda lg: textos_legais.pagina("privacidade", lg)["titulo"]),
-    Pagina("/contacto", "d_contacto", _corpo_texto("contacto"), lambda lg: textos_legais.pagina("contacto", lg)["titulo"]),
-    Pagina("/changelog", "d_changelog", _corpo_changelog, lambda lg: "Changelog"),
+    Pagina("/", "d_inicio", _body_home),
+    Pagina("/tutorial", "d_tutorial", _body_tutorial, _tutorial_name),
+    Pagina("/video", "d_video", _body_video, _video_name),
+    Pagina("/sobre", "d_sobre", _body_about, _page_name("mi_sobre")),
+    Pagina("/sorteio", "d_sorteio", _body_draw, _page_name("web_sorteio")),
+    Pagina("/editor", "d_editor", _body_editor, _page_name("web_editor")),
+    Pagina("/calculadora-de-rifa", "d_calculadora", _body_calculator, _page_name("web_calculadora")),
+    Pagina(guias.INDICE, "d_comofazer", _body_howto, _howto_name),
+    Pagina(guias.CAMINHOS["escolas"], "d_guia_escolas", _body_guide("escolas"), lambda lg: guias.guia("escolas", lg)["titulo"]),
+    Pagina(guias.CAMINHOS["associacoes"], "d_guia_associacoes", _body_guide("associacoes"), lambda lg: guias.guia("associacoes", lg)["titulo"]),
+    Pagina(guias.CAMINHOS["clubes"], "d_guia_clubes", _body_guide("clubes"), lambda lg: guias.guia("clubes", lg)["titulo"]),
+    Pagina(guias.CAMINHOS["bombeiros"], "d_guia_bombeiros", _body_guide("bombeiros"), lambda lg: guias.guia("bombeiros", lg)["titulo"]),
+    Pagina(guias.CAMINHOS["festas"], "d_guia_festas", _body_guide("festas"), lambda lg: guias.guia("festas", lg)["titulo"]),
+    Pagina(guias.CAMINHOS["igrejas"], "d_guia_igrejas", _body_guide("igrejas"), lambda lg: guias.guia("igrejas", lg)["titulo"]),
+    Pagina("/precario", "d_precario", _body_price_list, _page_name("web_precario_titulo")),
+    Pagina(guias.CAMINHOS["precario"], "d_guia_precario", _body_guide("precario"), lambda lg: guias.guia("precario", lg)["titulo"]),
+    Pagina(guias.CAMINHOS["numerar"], "d_guia_numerar", _body_guide("numerar"), lambda lg: guias.guia("numerar", lg)["titulo"]),
+    Pagina(guias.CAMINHOS["sorteio"], "d_guia_sorteio", _body_guide("sorteio"), lambda lg: guias.guia("sorteio", lg)["titulo"]),
+    Pagina(guias.CAMINHOS["quantos"], "d_guia_quantos", _body_guide("quantos"), lambda lg: guias.guia("quantos", lg)["titulo"]),
+    Pagina("/glossario-de-rifas", "d_glossario", _body_glossary, lambda lg: glossario.dados(lg)["titulo"]),
+    Pagina("/perguntas-frequentes", "d_faq", _body_faq, _page_name("web_faq")),
+    Pagina("/termos", "d_termos", _body_text("termos"), lambda lg: textos_legais.pagina("termos", lg)["titulo"]),
+    Pagina("/privacidade", "d_privacidade", _body_text("privacidade"), lambda lg: textos_legais.pagina("privacidade", lg)["titulo"]),
+    Pagina("/contacto", "d_contacto", _body_text("contacto"), lambda lg: textos_legais.pagina("contacto", lg)["titulo"]),
+    Pagina("/changelog", "d_changelog", _body_changelog, lambda lg: "Changelog"),
 )}
 
 
@@ -378,13 +378,13 @@ def _json_ld(dados: dict) -> str:
 # unicos candidatos honestos a `sameAs` da Organization (nunca um perfil pessoal ou de rede social que ninguem pediu para aqui ligar)
 SAME_AS = ("https://github.com/AndreNogueira/gerador-rifas-windows", "https://www.youtube.com/@RaffleTicketMaker")
 
-# perfis pessoais do fundador (André Nogueira), para o `sameAs` do `Person` em `_organizacao`
+# perfis pessoais do fundador (André Nogueira), para o `sameAs` do `Person` em `_organization`
 SAME_AS_FUNDADOR = ("https://github.com/AndreNogueira/", "https://www.linkedin.com/in/andr%C3%A9-nogueira-b4b91a9a/")
 
 
-def _organizacao(base: str) -> dict:
+def _organization(base: str) -> dict:
     """`Organization`: quem publica o site (o Google usa-a para o painel de conhecimento e para ligar o logótipo à marca). `@id` fixo para os
-    `Article` dos guias (`_artigo`) a poderem referenciar na mesma `@graph`. `founder`/`contactPoint` só com as variáveis configuradas
+    `Article` dos guias (`_article`) a poderem referenciar na mesma `@graph`. `founder`/`contactPoint` só com as variáveis configuradas
     (o mesmo nome e e-mail dos Termos/Privacidade/Contacto: `config.responsavel`/`config.contacto_email`); nunca se inventa nada."""
     org: dict = {"@type": "Organization", "@id": f"{base}/#organizacao", "name": NOME, "url": f"{base}/", "logo": f"{base}/icone-512.png",
                  "sameAs": list(SAME_AS)}
@@ -400,11 +400,11 @@ def _organizacao(base: str) -> dict:
 def _website(base: str, lg: str) -> dict:
     """`WebSite` minimo (nome + url), ligado a `Organization` pelo `@id` (`publisher`). Sem `potentialAction`/`SearchAction`:
     o site nao tem pesquisa interna e a Google retirou a caixa de pesquisa dos resultados em novembro de 2024."""
-    return {"@type": "WebSite", "@id": f"{base}/#website", "name": _app(lg), "url": f"{base}{caminho_na_lingua('/', lg)}",
+    return {"@type": "WebSite", "@id": f"{base}/#website", "name": _app_name(lg), "url": f"{base}{caminho_na_lingua('/', lg)}",
             "publisher": {"@id": f"{base}/#organizacao"}}
 
 
-def _dados_estruturados(base: str, lg: str) -> dict:
+def _structured_data(base: str, lg: str) -> dict:
     """So na pagina inicial: `WebApplication` (a app), `Organization` (quem a publica) e `WebSite`, num so `@graph`, ligados entre
     si pelo `@id` (`publisher`/`isPartOf`) em vez de entidades soltas. Sem `aggregateRating`/`review` (nao ha sistema de
     avaliacoes a serio: inventa-los violaria a politica da Google sobre avaliacoes falsas)."""
@@ -414,7 +414,7 @@ def _dados_estruturados(base: str, lg: str) -> dict:
         "@graph": [
             {
                 "@type": "WebApplication",
-                "name": _app(lg),
+                "name": _app_name(lg),
                 "url": url_inicio,
                 "mainEntityOfPage": url_inicio,
                 "description": ROTAS["/"].descricao(lg),
@@ -428,17 +428,17 @@ def _dados_estruturados(base: str, lg: str) -> dict:
                 "publisher": {"@id": f"{base}/#organizacao"},
                 "isPartOf": {"@id": f"{base}/#website"},
             },
-            _organizacao(base),
+            _organization(base),
             _website(base, lg),
         ],
     }
 
 
-def _migalhas(pagina: Pagina, base: str, lg: str) -> dict | None:
+def _breadcrumbs(pagina: Pagina, base: str, lg: str) -> dict | None:
     """Os `BreadcrumbList` das paginas de guias (Inicio > Como fazer > guia) e do indice (Inicio > Como fazer): o Google mostra o caminho nos resultados."""
     if pagina.caminho != guias.INDICE and pagina.caminho not in guias.CAMINHOS.values():
         return None
-    passos = [(_app(lg), "/"), (i18n.traduzir("web_comofazer_titulo", lg), guias.INDICE)]
+    passos = [(_app_name(lg), "/"), (i18n.traduzir("web_comofazer_titulo", lg), guias.INDICE)]
     if pagina.caminho != guias.INDICE:
         passos.append((pagina.titulo(lg).rsplit(" | ", 1)[0], pagina.caminho))
     return {"@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -450,18 +450,18 @@ def _url(base: str, caminho: str, lg: str) -> str:
     return f"{base}/" if c == "/" else f"{base}{c}"
 
 
-_NOME_DO_CAMINHO: dict[str, str] = {caminho: nome for nome, caminho in guias.CAMINHOS.items()}
+_NAME_FROM_PATH: dict[str, str] = {caminho: nome for nome, caminho in guias.CAMINHOS.items()}
 
 
-def _artigo(pagina: Pagina, base: str, lg: str) -> dict | None:
+def _article(pagina: Pagina, base: str, lg: str) -> dict | None:
     """`Article` dos guias «como fazer» (NUNCA `HowTo`: tipo descontinuado pela Google em setembro de 2023). `author`/`publisher` seguem o
     mesmo padrão do resto do site (`config.responsavel`, nunca inventado); `publisher` referencia a `Organization` pelo `@id` (mesma
     `@graph`). `datePublished` só quando há uma data honesta em `guias.DATAS_CRIACAO` (o commit que criou o ficheiro do guia).
-    `dateModified` usa a mesma fonte que já gera o `<lastmod>` do sitemap (`_datas_guias`: o último commit de cada guia, gerado no
+    `dateModified` usa a mesma fonte que já gera o `<lastmod>` do sitemap (`_guide_dates`: o último commit de cada guia, gerado no
     deploy — `deploy.yml`, antes do `docker build`, onde ainda há `.git`); sem esse ficheiro (ambiente local, testes) cai em
     `guias.DATAS_MODIFICACAO`, fixada a frio como `DATAS_CRIACAO` já era. Não cobre o editado no painel (`seo_bd.py`, sem data
     por chave na cache em memória)."""
-    nome = _NOME_DO_CAMINHO.get(pagina.caminho)
+    nome = _NAME_FROM_PATH.get(pagina.caminho)
     if nome is None:
         return None
     artigo: dict = {
@@ -477,10 +477,10 @@ def _artigo(pagina: Pagina, base: str, lg: str) -> dict | None:
     data = guias.DATAS_CRIACAO.get(nome)
     if data:
         artigo["datePublished"] = data
-    data_mod = _datas_guias().get(nome, "")
-    if not _DATA_ISO.fullmatch(data_mod):
+    data_mod = _guide_dates().get(nome, "")
+    if not _ISO_DATE.fullmatch(data_mod):
         data_mod = guias.DATAS_MODIFICACAO.get(nome, "")
-    if _DATA_ISO.fullmatch(data_mod):
+    if _ISO_DATE.fullmatch(data_mod):
         artigo["dateModified"] = data_mod
     responsavel = config.responsavel()
     if responsavel:
@@ -492,12 +492,12 @@ ADSENSE_JS = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
 CLARITY_ID = "zqi1nwj6ux"                                     # Microsoft Clarity: id publico (vai no HTML), nao e segredo
 
 
-def cabecalho(pagina: Pagina, base: str, lg: str = "pt") -> str:
+def header(pagina: Pagina, base: str, lg: str = "pt") -> str:
     """O bloco do `<head>` desta pagina na lingua `lg` (o canonico e o hreflang apontam para o URL de cada lingua)."""
     url = _url(base, pagina.caminho, lg)
     imagem = f"{base}{IMAGEM}"
     titulo, descricao = pagina.titulo(lg), pagina.descricao(lg)
-    alt = texto("og_alt", lg, app=_app(lg))
+    alt = texto("og_alt", lg, app=_app_name(lg))
     robots = "index,follow,max-image-preview:large" if pagina.indexavel else "noindex,nofollow"
     linhas = [
         f"<title>{_e(titulo)}</title>",
@@ -510,7 +510,7 @@ def cabecalho(pagina: Pagina, base: str, lg: str = "pt") -> str:
         linhas.append(f'<link rel="alternate" hreflang="x-default" href="{_e(_url(base, pagina.caminho, "pt"))}" />')
         linhas += [
             '<meta property="og:type" content="website" />',
-            f'<meta property="og:site_name" content="{_e(_app(lg))}" />',
+            f'<meta property="og:site_name" content="{_e(_app_name(lg))}" />',
             f'<meta property="og:locale" content="{LOCALE_OG[lg]}" />',
             f'<meta property="og:title" content="{_e(titulo)}" />',
             f'<meta property="og:description" content="{_e(descricao)}" />',
@@ -525,12 +525,12 @@ def cabecalho(pagina: Pagina, base: str, lg: str = "pt") -> str:
             f'<meta name="twitter:image" content="{_e(imagem)}" />',
             f'<meta name="twitter:image:alt" content="{_e(alt)}" />',
         ]
-    migalhas = _migalhas(pagina, base, lg) if pagina.indexavel else None
+    migalhas = _breadcrumbs(pagina, base, lg) if pagina.indexavel else None
     if migalhas:
         linhas.append(f'<script type="application/ld+json">{_json_ld(migalhas)}</script>')
-    artigo = _artigo(pagina, base, lg) if pagina.indexavel else None
+    artigo = _article(pagina, base, lg) if pagina.indexavel else None
     if artigo:                                                # Article + Organization (pela mesma @graph, @id) só nos guias «como fazer»
-        linhas.append(f'<script type="application/ld+json">{_json_ld({"@context": "https://schema.org", "@graph": [artigo, _organizacao(base)]})}</script>')
+        linhas.append(f'<script type="application/ld+json">{_json_ld({"@context": "https://schema.org", "@graph": [artigo, _organization(base)]})}</script>')
     if pagina.caminho == "/perguntas-frequentes":             # FAQPage só nesta página (ver _faq_page)
         linhas.append(f'<script type="application/ld+json">{_json_ld(_faq_page(base, lg))}</script>')
     cliente = config.adsense_cliente()
@@ -551,13 +551,13 @@ def cabecalho(pagina: Pagina, base: str, lg: str = "pt") -> str:
         verificacao_yandex = config.yandex_verificacao()
         if verificacao_yandex:                                # Yandex Webmaster: procura-a tambem na pagina inicial
             linhas.append(f'<meta name="yandex-verification" content="{_e(verificacao_yandex)}" />')
-        linhas.append(f'<script type="application/ld+json">{_json_ld(_dados_estruturados(base, lg))}</script>')
+        linhas.append(f'<script type="application/ld+json">{_json_ld(_structured_data(base, lg))}</script>')
     return "\n    ".join(linhas)
 
 
 def renderizar(html_base: str, pagina: Pagina, base: str, lg: str = "pt") -> str:
     """O `index.html` compilado com o `<head>` e o corpo estatico desta pagina, na lingua `lg` (tambem o `<html lang>`)."""
-    cab = cabecalho(pagina, base, lg)
+    cab = header(pagina, base, lg)
     corpo = f'<div class="seo-estatico"><main>{pagina.corpo(lg)}</main></div>'
     html_base = re.sub(r'<html lang="[^"]*"', f'<html lang="{i18n.bcp47(lg)}"', html_base, count=1)
     if MARCADOR_CABECALHO in html_base:
@@ -571,22 +571,22 @@ def renderizar(html_base: str, pagina: Pagina, base: str, lg: str = "pt") -> str
 
 # Paginas dos visitantes (comentarios, opiniao, problemas): bem visiveis no site, mas FORA do Google e do sitemap (o texto e de terceiros) e por isso fora de `ROTAS`.
 SEM_INDICE: dict[str, Pagina] = {p.caminho: p for p in (
-    Pagina("/comentarios", "d_inicio", _corpo_opiniao("web_comentarios"), _nome_pagina("web_comentarios"), indexavel=False, no_mapa=False),
-    Pagina("/opiniao", "d_inicio", _corpo_opiniao("web_op_titulo"), _nome_pagina("web_op_titulo"), indexavel=False, no_mapa=False),
-    Pagina("/reportar-problema", "d_inicio", _corpo_opiniao("web_bug_titulo"), _nome_pagina("web_bug_titulo"), indexavel=False, no_mapa=False),
+    Pagina("/comentarios", "d_inicio", _body_feedback("web_comentarios"), _page_name("web_comentarios"), indexavel=False, no_mapa=False),
+    Pagina("/opiniao", "d_inicio", _body_feedback("web_op_titulo"), _page_name("web_op_titulo"), indexavel=False, no_mapa=False),
+    Pagina("/reportar-problema", "d_inicio", _body_feedback("web_bug_titulo"), _page_name("web_bug_titulo"), indexavel=False, no_mapa=False),
 )}
 
 ADMIN = Pagina("/admin", "", lambda lg: "<h1>Painel</h1>", indexavel=False, no_mapa=False,
                titulo_fixo=f"Painel | {NOME}", descricao_fixa="Painel de administração.")
 
 
-def _corpo_404(lg: str) -> str:
-    return f"<h1>{html.escape(i18n.traduzir('web_404_titulo', lg))}</h1><p>{html.escape(i18n.traduzir('web_404_texto', lg))}</p>{_voltar(lg)}"
+def _body_404(lg: str) -> str:
+    return f"<h1>{html.escape(i18n.traduzir('web_404_titulo', lg))}</h1><p>{html.escape(i18n.traduzir('web_404_texto', lg))}</p>{_back_link(lg)}"
 
 
 def pagina_nao_encontrada() -> Pagina:
     """A página de 404 a sério, traduzida nas 23 línguas (como as outras): não é a única pt-only (essa é o painel)."""
-    return Pagina("/404", "d_404", _corpo_404, lambda lg: i18n.traduzir("web_404_titulo", lg), indexavel=False, no_mapa=False)
+    return Pagina("/404", "d_404", _body_404, lambda lg: i18n.traduzir("web_404_titulo", lg), indexavel=False, no_mapa=False)
 
 
 def robots(base: str) -> str:
@@ -604,39 +604,39 @@ def robots(base: str) -> str:
             f"Disallow: /admin\nDisallow: /v/\nDisallow: /V/\n\nSitemap: {base}/sitemap.xml\n")
 
 
-_DATA_ISO = re.compile(r"^\d{4}-\d{2}-\d{2}$")
+_ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 
 
-def _ultima_modificacao() -> str:
+def _last_modified() -> str:
     """A data da versao atual («YYYY-MM-DD», a 1.a entrada do CHANGELOG.md, que um teste garante ser a `VERSAO`): serve de `lastmod` as
-    paginas sem ficheiro proprio (inicio, tutorial, textos legais…) e de reserva para os guias (ver `_datas_guias`)."""
+    paginas sem ficheiro proprio (inicio, tutorial, textos legais…) e de reserva para os guias (ver `_guide_dates`)."""
     try:
         data = changelog.entradas("pt")[0].data
     except IndexError:
         return ""
-    return data if _DATA_ISO.fullmatch(data) else ""
+    return data if _ISO_DATE.fullmatch(data) else ""
 
 
-CAMINHO_DATAS_GUIAS = Path(__file__).parent / "guia_datas.json"
-_CAMINHO_PARA_GUIA = {caminho: nome for nome, caminho in guias.CAMINHOS.items()}
+GUIDE_DATES_PATH = Path(__file__).parent / "guia_datas.json"
+_PATH_TO_GUIDE = {caminho: nome for nome, caminho in guias.CAMINHOS.items()}
 
 
-def _datas_guias() -> dict[str, str]:
+def _guide_dates() -> dict[str, str]:
     """{nome do guia: lastmod «YYYY-MM-DD»}, gerado no deploy (`deploy.yml`, passo antes do `docker build`) a partir do ultimo commit de
     cada ficheiro em `web/guias/` (`git log`): corre so no runner do GitHub Actions, que tem o historico completo — a imagem nao leva o
     `.git` (`.dockerignore`) nem o `python:slim` tem git. Sem o ficheiro (desenvolvimento local, os testes sem o gerar): {}, e cada guia
-    usa a data global (`_ultima_modificacao`), como as outras paginas."""
+    usa a data global (`_last_modified`), como as outras paginas."""
     try:
-        dados = json.loads(CAMINHO_DATAS_GUIAS.read_text(encoding="utf-8"))
+        dados = json.loads(GUIDE_DATES_PATH.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         return {}
     return dados if isinstance(dados, dict) else {}
 
 
 def _lastmod(pagina: Pagina, global_: str, datas_guias: dict[str, str]) -> str:
-    nome_guia = _CAMINHO_PARA_GUIA.get(pagina.caminho)
+    nome_guia = _PATH_TO_GUIDE.get(pagina.caminho)
     data = datas_guias.get(nome_guia, "") if nome_guia else ""
-    return data if _DATA_ISO.fullmatch(data) else global_
+    return data if _ISO_DATE.fullmatch(data) else global_
 
 
 def llms(base: str) -> str:
@@ -711,10 +711,10 @@ def agents_md(base: str) -> str:
 
 def sitemap(base: str) -> str:
     """Uma `<url>` por pagina e lingua, cada uma com as alternativas (`xhtml:link`, o formato que o Google pede para varias linguas).
-    `lastmod`: por ficheiro nos guias (`_datas_guias`), a data da versao atual nas outras paginas (`_ultima_modificacao`)."""
+    `lastmod`: por ficheiro nos guias (`_guide_dates`), a data da versao atual nas outras paginas (`_last_modified`)."""
     urls = []
-    global_ = _ultima_modificacao()
-    datas_guias = _datas_guias()
+    global_ = _last_modified()
+    datas_guias = _guide_dates()
     for p in ROTAS.values():
         if not (p.indexavel and p.no_mapa):
             continue

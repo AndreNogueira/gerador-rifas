@@ -235,7 +235,7 @@ def test_uma_geracao_cancelada_ou_falhada_conta_com_motivo(tmp_path, monkeypatch
 def test_os_temas_aceites_nas_metricas_sao_os_do_frontend():
     from web import rotas
     fonte = (Path(__file__).resolve().parents[1] / "src" / "web" / "frontend" / "src" / "temas.ts").read_text(encoding="utf-8")
-    assert set(re.findall(r'id: "([a-z0-9]+)"', fonte)) == set(rotas._VISUAIS)
+    assert set(re.findall(r'id: "([a-z0-9]+)"', fonte)) == set(rotas._VISUALS)
 
 
 def test_o_observador_le_o_sistema(tmp_path):

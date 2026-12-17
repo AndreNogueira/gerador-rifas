@@ -9,7 +9,7 @@ from PIL import Image
 
 from core import i18n, tutorial
 from web.app import criar_app
-from web.rotas_ajuda import _recorte
+from web.rotas_ajuda import _crop
 
 
 @pytest.fixture
@@ -61,10 +61,10 @@ def test_recorte_invalido_da_404(cliente, caminho):
 
 
 def test_o_recorte_e_calculado_uma_vez_por_imagem(cliente):
-    _recorte.cache_clear()
+    _crop.cache_clear()
     for _ in range(3):
         cliente.get("/api/tutorial/recorte/pt/a/c1.png")
-    assert _recorte.cache_info().hits >= 2
+    assert _crop.cache_info().hits >= 2
 
 
 def test_video_em_portugues_e_ingles(cliente):

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useI18n } from "./i18n";
-import { Voltar } from "./paginas";
+import { Back } from "./paginas";
 import { type CamposCalculadora, calcular, MOEDAS, moedaPadrao } from "./rentabilidade";
 
 function nomeMoeda(codigo: string, lingua: string): string {
@@ -118,7 +118,7 @@ export function Calculadora() {
           )}
         </div>
         <p className="suave">{t("web_calc_como")}</p>
-        <Voltar />
+        <Back />
       </section>
     </div>
   );

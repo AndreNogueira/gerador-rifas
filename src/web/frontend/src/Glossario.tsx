@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, ErroApi, type GlossarioDeTermos } from "./api";
 import { useI18n } from "./i18n";
-import { Voltar } from "./paginas";
+import { Back } from "./paginas";
 import { Ligacao } from "./rota";
 
 /** `/glossario-de-rifas`: termos do gerador e dos guias, explicados em linguagem simples (não é um guia «como fazer»: a forma
@@ -50,7 +50,7 @@ export function Glossario() {
             </p>
           </>
         )}
-        <Voltar />
+        <Back />
       </article>
     </div>
   );

@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { useDialogos } from "./dialogos";
 import { useI18n } from "./i18n";
-import { Voltar } from "./paginas";
+import { Back } from "./paginas";
 import { lerExcluir, MAX_NUMEROS, MAX_QUANTOS, MAX_SEMENTE, sortear } from "./sorteador";
 
 interface Campos {
@@ -193,7 +193,7 @@ export function Sorteio() {
           </div>
         )}
         <p className="suave">{t("web_sorteio_como")}</p>
-        <Voltar />
+        <Back />
       </section>
     </div>
   );

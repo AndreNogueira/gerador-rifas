@@ -23,7 +23,7 @@ function useTutorial(): { dados: TutorialDados | null; erro: string } {
   return { dados, erro };
 }
 
-export function Voltar() {
+export function Back() {
   const { t } = useI18n();
   return (
     <Ligacao para="/" className="botao secundario voltar">
@@ -118,7 +118,7 @@ export function Tutorial() {
           </article>
         </div>
       )}
-      <Voltar />
+      <Back />
     </div>
   );
 }
@@ -142,13 +142,13 @@ export function Video() {
             {t("video_falta", { nome: `tutorial_${lingua}.mp4` })}
           </p>
         ))}
-      <Voltar />
+      <Back />
     </div>
   );
 }
 
 /** «Acerca de»: o texto da app Windows, sem a linha das bibliotecas dela (aqui são outras). */
-export function Sobre({ versao, responsavel }: { versao: string; responsavel: string }) {
+export function About({ versao, responsavel }: { versao: string; responsavel: string }) {
   const { t } = useI18n();
   const app = t("app_nome");
   // a 1.ª linha do texto da app («Nome» e «Versão x.y.z») é o subtítulo; o texto comprido de «Acerca de» é só do site (a app Windows usa o curto)
@@ -183,7 +183,7 @@ export function Sobre({ versao, responsavel }: { versao: string; responsavel: st
           })}
         </div>
         <p className="suave">FastAPI · React · pypdf · pypdfium2 · Pillow</p>
-        <Voltar />
+        <Back />
       </section>
     </div>
   );
