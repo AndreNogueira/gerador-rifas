@@ -342,19 +342,27 @@ def _cor_aviso(nivel: str) -> tuple[str, str]:
     return ("#fff4e0", "#8a5300") if nivel == "aviso" else ("#eaf2ff", "#1d4f91")
 
 
-def em_html(d: dict, link: str = "") -> str:
-    def variacao(v: tuple[str, str]) -> str:
-        return _E(_junta(v))
-
-    p: list[str] = [
+def envelope(titulo_pequeno: str, titulo_grande: str, corpo: str) -> str:
+    """A casca HTML comum a TODOS os e-mails do serviço (relatório diário, resumos semanal/mensal e alertas imediatos): fundo cinza, cartão branco
+    com cabeçalho na cor da marca, tudo em tabelas com estilos «inline» (o Gmail ignora `<style>`, SVG e scripts). `corpo` são as linhas `<tr>…</tr>`
+    próprias de cada e-mail (destaques, grupos, alertas…), já fechadas; esta função só acrescenta a moldura à volta."""
+    return (
         f"<!doctype html><html lang='pt'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>"
-        f"<title>{_E(assunto(d))}</title></head>"
+        f"<title>{_E(titulo_grande)}</title></head>"
         f"<body style=\"margin:0;padding:0;background:#f3f4f7;{_FONTE};color:{_TINTA}\">"
         f"<table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='background:#f3f4f7'><tr><td align='center' style='padding:16px 8px'>"
         f"<table role='presentation' width='640' cellpadding='0' cellspacing='0' style='width:100%;max-width:640px;background:#ffffff;border-radius:8px'>"
         f"<tr><td style='padding:20px 24px;background:{_MARCA};color:#ffffff;border-radius:8px 8px 0 0'>"
-        f"<div style='font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.9'>Gerador de Rifas · {_E(d['nome'])}</div>"
-        f"<div style='font-size:22px;font-weight:700;margin-top:4px'>{_E(d['titulo'])}</div></td></tr>"]
+        f"<div style='font-size:13px;letter-spacing:.04em;text-transform:uppercase;opacity:.9'>Gerador de Rifas · {_E(titulo_pequeno)}</div>"
+        f"<div style='font-size:22px;font-weight:700;margin-top:4px'>{_E(titulo_grande)}</div></td></tr>"
+        f"{corpo}</table></td></tr></table></body></html>")
+
+
+def em_html(d: dict, link: str = "") -> str:
+    def variacao(v: tuple[str, str]) -> str:
+        return _E(_junta(v))
+
+    p: list[str] = []
     if d["alertas"]:
         p.append("<tr><td style='padding:16px 24px 0'>")
         for nivel, texto in d["alertas"]:
@@ -407,8 +415,8 @@ def em_html(d: dict, link: str = "") -> str:
              f"Só contagens: nunca IPs, nomes, ficheiros nem textos de visitantes.")
     if link:
         p.append(f" <a href='{_E(link, quote=True)}/admin' style='color:{_MARCA}'>Abrir o painel</a>.")
-    p.append("</td></tr></table></td></tr></table></body></html>")
-    return "".join(p)
+    p.append("</td></tr>")
+    return envelope(d["nome"], d["titulo"], "".join(p))
 
 
 def construir(metricas, extras, dia: date, fuso: ZoneInfo, objetivos: dict | None = None) -> dict:

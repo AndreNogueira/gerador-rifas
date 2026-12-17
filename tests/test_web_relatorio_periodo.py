@@ -7,12 +7,14 @@ import pytest
 
 pytest.importorskip("fastapi", reason="a webapp precisa do grupo `web` (uv sync)")
 from fastapi.testclient import TestClient
-from test_web_relatorio import CHAVE, DESTINO, INDEX, LEITURA, LISBOA, TOKEN, Rede, ts
-from web import email_envio, relatorio_periodo as rp
+from test_web_relatorio import CHAVE, DESTINO, INDEX, LEITURA, LISBOA, TOKEN, Rede, metricas_com_dados, ts
+from web import alertas, email_envio
+from web import relatorio_periodo as rp
 from web.app import criar_app
 from web.historico import HistoricoDiario
 from web.metricas import Metricas
 from web.relatorio import ErroRelatorio, EstadoRelatorio, RelatoriosEnviados
+from web.relatorio import construir as construir_diario
 
 
 @pytest.fixture(autouse=True)
@@ -81,6 +83,25 @@ def test_o_email_do_resumo_tem_o_titulo_e_as_colunas_do_periodo(tmp_path):
     r = rp.construir_periodo(h, m, None, "mes", date(2026, 11, 1), date(2026, 11, 30), LISBOA)
     assert r["assunto"].startswith("Gerador de Rifas · novembro de 2026: 300 sessões") and "resumo mensal" in r["html"] and "Anterior" in r["html"]
     assert "<script" not in r["html"].lower() and CHAVE not in r["html"] + r["texto"] and DESTINO not in r["html"] + r["texto"]
+
+
+def test_o_diario_o_semanal_o_mensal_e_o_alerta_partilham_a_mesma_casca_html(tmp_path, ligado):
+    """Os quatro e-mails do serviço (B3) são montados por conteúdos diferentes, mas pela mesma `relatorio.envelope`: mesmo cabeçalho na
+    cor da marca, mesma tabela-moldura de 640 px e o mesmo rodapé a fechar o documento."""
+    m_dia, _ = metricas_com_dados(tmp_path / "dia")
+    diario = construir_diario(m_dia, None, date(2026, 11, 18), LISBOA)["html"]
+
+    h, m_periodo = historico_com(tmp_path / "periodo", date(2026, 10, 1), date(2026, 11, 30))
+    semanal = rp.construir_periodo(h, m_periodo, None, "semana", date(2026, 11, 9), date(2026, 11, 15), LISBOA)["html"]
+    mensal = rp.construir_periodo(h, m_periodo, None, "mes", date(2026, 11, 1), date(2026, 11, 30), LISBOA)["html"]
+
+    alerta = alertas.montar({"erros5xx": "5 pedidos falharam."}, ts(2026, 11, 18, 12), "https://rifas.exemplo.pt")[1]
+
+    cabecalho = "letter-spacing:.04em;text-transform:uppercase;opacity:.9'>Gerador de Rifas · "
+    rodape = "</table></td></tr></table></body></html>"
+    for html_ in (diario, semanal, mensal, alerta):
+        assert cabecalho in html_ and html_.endswith(rodape)
+        assert "<table role='presentation' width='640' cellpadding='0' cellspacing='0'" in html_
 
 
 # ------------------------------------------------------------------ o envio

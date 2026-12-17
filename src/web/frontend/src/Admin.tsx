@@ -3,7 +3,7 @@ import { AdminAuditoria } from "./AdminAuditoria";
 import { AdminComentarios } from "./AdminComentarios";
 import { AdminCopia } from "./AdminCopia";
 import { AdminErros } from "./AdminErros";
-import { AdminEvolucao } from "./AdminEvolucao";
+import { AdminEvolucao, nomePais } from "./AdminEvolucao";
 import { AdminObjetivos } from "./AdminObjetivos";
 import { AdminQuotas } from "./AdminQuotas";
 import { AdminRelatorio } from "./AdminRelatorio";
@@ -57,24 +57,9 @@ const dataHora = (t: number) =>
     minute: "2-digit",
   });
 
-/** O servidor só guarda o código do país (ISO, duas letras; `??` = desconhecido): o nome em português escreve-se aqui, com o código à frente (as bandeiras em emoji não aparecem no Windows). */
+/** Nomeia os códigos de país (ISO, duas letras; `??` = desconhecido) de `itens` à mesma `nomePais` do painel «Evolução diária» (B3): fonte única, para não divergir entre painéis. */
 export function nomesDosPaises(itens: Contagem[]): Contagem[] {
-  let nomes: Intl.DisplayNames | null = null;
-  try {
-    nomes = new Intl.DisplayNames(["pt-PT"], { type: "region" });
-  } catch {
-    /* sem suporte: fica o código */
-  }
-  return itens.map((i) => {
-    if (!/^[A-Z]{2}$/.test(i.chave)) return { ...i, chave: "Desconhecido" };
-    let nome = "";
-    try {
-      nome = nomes?.of(i.chave) ?? "";
-    } catch {
-      /* código sem nome */
-    }
-    return { ...i, chave: nome && nome !== i.chave ? `${nome} (${i.chave})` : i.chave };
-  });
+  return itens.map((i) => ({ ...i, chave: nomePais(i.chave) }));
 }
 
 function duracao(s: number | null): string {

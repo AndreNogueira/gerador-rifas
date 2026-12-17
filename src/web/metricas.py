@@ -40,11 +40,21 @@ INTERVALOS: dict[str, tuple[int, int]] = {"1h": (3600, 60), "6h": (21600, 60), "
 SONDAGENS = {"GET /api/sessoes/{id_}/trabalho"}         # o frontend pergunta de meio em meio segundo: nao conta para «pedidos por minuto»
 DIAS_MAXIMOS = 90                                       # a vista «evolucao» vai ate onde chega a retencao dos eventos
 DURACAO_BALDES = (5, 15, 30, 60, 120, 300)              # segundos, para o histograma da duracao das geracoes
-_ROBOS = re.compile(r"bot|crawl|spider|slurp|preview|facebookexternalhit|headless|curl|wget|python-requests|httpx", re.I)
+_ROBOS = re.compile(
+    r"bot|crawl|spider|slurp|preview|facebookexternalhit|externalagent|headless|curl|wget|python-requests|httpx", re.I
+)
 _MOVEL = re.compile(r"Mobi|Android|iPhone|iPad", re.I)
 # lista FECHADA de robôs conhecidos (pista em minúsculas no User-Agent -> nome publico): o que nao esta aqui mas bate em `_ROBOS` vira "Outro robô".
-_ROBOS_CONHECIDOS = (("googlebot", "Googlebot"), ("bingbot", "Bingbot"), ("facebookexternalhit", "Facebook"), ("ahrefsbot", "AhrefsBot"),
-                     ("semrushbot", "SemrushBot"), ("petalbot", "PetalBot"), ("applebot", "Applebot"), ("duckduckbot", "DuckDuckBot"))
+# inclui motores de busca tradicionais e, desde o B3, os robôs de IA mais comuns (treino e pesquisa).
+_ROBOS_CONHECIDOS = (
+    ("googlebot", "Googlebot"), ("bingbot", "Bingbot"), ("facebookexternalhit", "Facebook"),
+    ("meta-externalagent", "Meta"), ("ahrefsbot", "AhrefsBot"), ("semrushbot", "SemrushBot"), ("petalbot", "PetalBot"),
+    ("applebot", "Applebot"), ("duckduckbot", "DuckDuckBot"), ("slurp", "Yahoo"), ("baiduspider", "Baiduspider"),
+    ("yandexbot", "YandexBot"), ("mj12bot", "MJ12bot"), ("dotbot", "DotBot"), ("gptbot", "GPTBot"),
+    ("chatgpt-user", "ChatGPT"), ("oai-searchbot", "OpenAI"), ("claudebot", "ClaudeBot"), ("claude-user", "Claude"),
+    ("claude-searchbot", "Claude"), ("anthropic-ai", "Anthropic"), ("perplexitybot", "PerplexityBot"),
+    ("bytespider", "Bytespider"), ("amazonbot", "Amazonbot"), ("ccbot", "CCBot"),
+)
 
 # SQL que serve ao SQLite e ao Postgres (BIGINT/DOUBLE PRECISION, `?` traduzido para `%s` pelo adaptador, upsert com ON CONFLICT)
 _ESQUEMA = (

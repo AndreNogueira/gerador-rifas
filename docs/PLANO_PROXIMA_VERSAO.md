@@ -319,7 +319,7 @@ Antes de abrir PR: recontar chaves i18n, correr sh scripts/verificar.sh.
 | B0 (branch, AGENTS.md, CI) | Sonnet | feito em 2026-12-12 |
 | B1 (nomes de rotas em inglês) | Sonnet | feito em 2026-12-17 |
 | B2 (admin: tabela paginada) | Sonnet | feito em 2026-12-17 |
-| B3 (emails unificados + robôs + países) | Sonnet | por fazer |
+| B3 (emails unificados + robôs + países) | Sonnet | feito em 2026-12-17 |
 | B4 (botão voltar ao topo) | Sonnet | por fazer |
 | B5a (tutorial+ajuda) | Sonnet | por fazer |
 | B5b (landing) | Opus | por fazer |
