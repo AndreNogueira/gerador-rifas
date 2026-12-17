@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { AjudaAbas } from "./AjudaAbas";
 import { api, ErroApi, type GuiaNaLista } from "./api";
 import { useI18n } from "./i18n";
 import { Ligacao } from "./rota";
@@ -48,6 +49,7 @@ export function IndiceGuias() {
   }, [t]);
   return (
     <div className="pagina">
+      <AjudaAbas />
       <article className="cartao texto-pagina guia" data-testid="indice-guias">
         <h1>{t("web_comofazer_titulo")}</h1>
         <p className="texto-longo">{t("web_comofazer_intro")}</p>

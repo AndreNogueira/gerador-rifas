@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { AjudaAbas } from "./AjudaAbas";
 import { api, ErroApi, type PerguntaFrequente } from "./api";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
@@ -27,6 +28,7 @@ export function Faq() {
   }, [t]);
   return (
     <div className="pagina">
+      <AjudaAbas />
       <article className="cartao texto-pagina faq" data-testid="faq">
         <h1>{t("web_faq")}</h1>
         {erro && <p role="alert">{erro}</p>}
