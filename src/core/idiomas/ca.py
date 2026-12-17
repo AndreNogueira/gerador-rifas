@@ -172,6 +172,7 @@ T = {
     "web_privacidade": "Privadesa",
     "web_contacto": "Contacte",
     "web_donativo": "Fes un donatiu",
+    "web_topo": "Tornar a dalt",
     "web_algarismos_lembrados": "S'ha reutilitzat el fitxer de xifres de l'última vegada ({nome}). Trieu-ne un altre per substituir-lo.",
     "web_copiar_ligacao": "Copia l'enllaç",
     "web_ligacao_copiada": "Enllaç copiat. Qui l'obri veu els mateixos valors (els fitxers no s'inclouen).",

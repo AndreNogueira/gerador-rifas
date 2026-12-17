@@ -4644,6 +4644,14 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "템플릿은 절대 저장되지 않습니다. 응모권을 만드는 임시 세션에서만 쓰이고 그 후 서버에서 삭제됩니다.",
         "hi": "आपका टेम्पलेट कभी सहेजा नहीं जाता: इसका उपयोग सिर्फ़ टिकट बनाने के लिए एक अस्थायी सत्र में होता है और फिर इसे सर्वर से मिटा दिया जाता है।",
     },
+    # o aria-label do botão flutuante «voltar ao topo» (B4): só se ouve em leitores de ecrã, nunca aparece como texto visível
+    "web_topo": {
+        "pt": "Voltar ao topo", "en": "Back to top", "es": "Volver arriba", "fr": "Retour en haut",
+        "de": "Nach oben", "it": "Torna su", "nl": "Terug naar boven", "pl": "Powrót do góry",
+        "sv": "Tillbaka till toppen", "cs": "Zpět nahoru", "ro": "Înapoi sus", "el": "Επιστροφή στην κορυφή",
+        "ru": "Наверх", "tr": "Yukarı dön", "zh": "返回顶部", "ja": "トップに戻る",
+        "ko": "맨 위로", "hi": "ऊपर वापस जाएं",
+    },
 }
 
 

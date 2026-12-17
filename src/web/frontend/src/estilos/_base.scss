@@ -331,3 +331,15 @@ progress {
     height: 1.35rem;
   }
 }
+
+// o botão de voltar ao topo: canto inferior direito, por baixo dos painéis flutuantes do cabeçalho (z-index: 40)
+.botao-topo {
+  position: fixed;
+  right: 16px;
+  bottom: 16px;
+  z-index: 30;
+  width: 46px;
+  height: 46px;
+  padding: 0;
+  border-radius: 50%;
+}

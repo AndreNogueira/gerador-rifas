@@ -172,6 +172,7 @@ T = {
     "web_privacidade": "Quyền riêng tư",
     "web_contacto": "Liên hệ",
     "web_donativo": "Ủng hộ",
+    "web_topo": "Về đầu trang",
     "web_algarismos_lembrados": "Đã dùng lại tệp chữ số của lần trước ({nome}). Chọn tệp khác để thay thế.",
     "web_copiar_ligacao": "Sao chép liên kết",
     "web_ligacao_copiada": "Đã sao chép liên kết. Ai mở nó cũng thấy các giá trị giống nhau (không kèm tệp).",
