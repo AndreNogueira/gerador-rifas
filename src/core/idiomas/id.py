@@ -172,6 +172,7 @@ T = {
     "web_privacidade": "Privasi",
     "web_contacto": "Kontak",
     "web_donativo": "Donasi",
+    "web_topo": "Kembali ke atas",
     "web_algarismos_lembrados": "Berkas angka dari terakhir kali dipakai lagi ({nome}). Pilih berkas lain untuk menggantinya.",
     "web_copiar_ligacao": "Salin tautan",
     "web_ligacao_copiada": "Tautan disalin. Siapa pun yang membukanya melihat nilai yang sama (berkas tidak disertakan).",
