@@ -51,8 +51,8 @@ COPY --from=frontend /frontend/dist ./src/web/frontend/dist
 # Sem `app/assets` (~20 MB de videos e capturas): o servidor descarrega-os no arranque do .zip em ASSETS_URL (armazenamento de objetos; docs/ASSETS.md).
 # Sem essa variavel o tutorial funciona na mesma, so que sem videos nem capturas.
 # Os valores por omissao sao os do .zip publicado (um teste confere o SHA-256 com o dos ficheiros do repositorio); o Render pode sobrepo-los.
-ARG ASSETS_URL=https://br-bitter-base-b9pz4epj.storage.c-7.eu-central-1.aws.neon.tech/site-assets/assets-web-3119be84648e.zip
-ARG ASSETS_SHA256=3119be84648e166f1505dbee1923523cc1f5c3dcec58e5ef77cab796a82c4bb0
+ARG ASSETS_URL=https://br-bitter-base-b9pz4epj.storage.c-7.eu-central-1.aws.neon.tech/site-assets/assets-web-689e8a53f02c.zip
+ARG ASSETS_SHA256=689e8a53f02cc1fd050e59abbb42b5c1efadc0966699a1f2191bb86aae527b31
 ENV ASSETS_URL=$ASSETS_URL ASSETS_SHA256=$ASSETS_SHA256
 USER rifas
 EXPOSE 8080

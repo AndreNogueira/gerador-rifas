@@ -33,6 +33,9 @@ const Editor = preguicoso(() => import("./Editor").then((m) => ({ default: m.Edi
 const Sorteio = preguicoso(() => import("./Sorteio").then((m) => ({ default: m.Sorteio })));
 const Precario = preguicoso(() => import("./Precario").then((m) => ({ default: m.Precario })));
 const Calculadora = preguicoso(() => import("./Calculadora").then((m) => ({ default: m.Calculadora })));
+const CalendarioAtividades = preguicoso(() =>
+  import("./CalendarioAtividades").then((m) => ({ default: m.CalendarioAtividades })),
+);
 
 /** Páginas com título fixo: «Changelog» é um nome e o painel é só em português. Os Termos, a Privacidade e o Contacto põem o título que o servidor
  * entrega, já na língua escolhida (ver PaginaTexto). */
@@ -79,6 +82,7 @@ const KNOWN_PATHS = [
   "/precario",
   "/editor",
   "/calculadora-de-rifa",
+  "/calendario-de-atividades",
   "/como-fazer",
   "/glossario-de-rifas",
   "/perguntas-frequentes",
@@ -151,6 +155,7 @@ function Application() {
       "/perguntas-frequentes": t("web_faq"),
       "/precario": t("web_precario_titulo"),
       "/calculadora-de-rifa": t("web_calculadora"),
+      "/calendario-de-atividades": t("web_calendario_titulo"),
       "/comentarios": t("web_comentarios"),
       "/opiniao": t("web_op_titulo"),
       "/reportar-problema": t("web_bug_titulo"),
@@ -210,6 +215,8 @@ function Application() {
             <Editor partilha={publico.partilha_editor} />
           ) : caminho === "/calculadora-de-rifa" ? (
             <Calculadora />
+          ) : caminho === "/calendario-de-atividades" ? (
+            <CalendarioAtividades />
           ) : caminho === "/como-fazer" ? (
             <IndiceGuias />
           ) : caminho === "/glossario-de-rifas" ? (

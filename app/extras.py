@@ -20,7 +20,7 @@ from PIL import Image
 
 import ambiente          # noqa: F401  (poe ..\src no sys.path)
 import core
-from core import editor, editor_modelo, etiquetas, galeria, i18n, marca, moeda, precario, precario_catalogo, sorteio, vales
+from core import calendario_atividades, editor, editor_modelo, etiquetas, galeria, i18n, marca, moeda, precario, precario_catalogo, sorteio, vales
 from core.i18n import t
 from core.tema import hex_para_rgb
 from tema import C, FONTE
@@ -1592,6 +1592,254 @@ class Vales(Janela):
             return
         self.app.usar_galeria(f"vales-{v.desenho}", modelo, digitos)
         self.destroy()
+
+    def destroy(self) -> None:
+        if self._espera:
+            self.after_cancel(self._espera)
+            self._espera = None
+        self.token += 1
+        super().destroy()
+
+
+# ------------------------------------------------------------------ calendário de atividades (B7)
+class Calendario(Janela):
+    """«Calendário de atividades»: a mesma lógica do site (`core.calendario_atividades`) numa janela: os dias (dia da semana e, opcional, a data), as
+    atividades (nome, horas, local, os dias em que acontecem e o destaque), o aspeto (os desenhos do preçário), a disposição (lista ou grelha), o formato
+    e a orientação, com o aviso das atividades que se cruzam no mesmo local. A pré-visualização desenha-se no worker da app (o PDFium só corre lá) e chega
+    por `App._ev_calendario`; «Guardar PDF» grava o calendário inteiro. Começa pelo exemplo do `core` (o mesmo do site)."""
+
+    def __init__(self, app):
+        super().__init__(app, t("web_calendario_titulo"), 1120, 760)
+        self.lingua = i18n.atual()
+        self.token = 0
+        self._espera = None
+        self._foto = None
+        self._a_montar = False
+        self._semanas = [calendario_atividades.nome_da_semana(i, self.lingua) for i in range(7)]
+        self._desenhos = {d.nome: d.id for d in precario.DESENHOS}
+        self._disposicoes = {t("web_calendario_lista"): "lista", t("web_calendario_grelha"): "grelha"}
+        self._orientacoes = {t("web_precario_vertical"): "vertical", t("web_precario_horizontal"): "horizontal"}
+        self.dias: list[dict] = []                     # {semana, data}: StringVar
+        self.atividades: list[dict] = []               # {nome, inicio, fim, local}: StringVar, {destaque}: BooleanVar, {dias}: [BooleanVar]
+        self.v_titulo, self.v_subtitulo, self.v_rodape = (tk.StringVar() for _ in range(3))
+        self.v_desenho, self.v_disposicao = tk.StringVar(), tk.StringVar(value=t("web_calendario_lista"))
+        self.v_formato, self.v_orientacao = tk.StringVar(value="A4"), tk.StringVar(value=t("web_precario_vertical"))
+        self.v_fim, self.v_local, self.v_domingo = tk.BooleanVar(value=True), tk.BooleanVar(value=True), tk.BooleanVar()
+        self.grid_columnconfigure(1, weight=1)
+        self.grid_rowconfigure(0, weight=1)
+        esq = ctk.CTkScrollableFrame(self, fg_color="transparent", width=500)
+        esq.grid(row=0, column=0, sticky="ns", padx=(14, 0), pady=12)
+        self.etiqueta(esq, t("web_calendario_intro"), wraplength=480).pack(fill="x", pady=(0, 6))
+        for var, rotulo in ((self.v_titulo, "web_precario_campo_titulo"), (self.v_subtitulo, "web_precario_campo_subtitulo"), (self.v_rodape, "web_precario_campo_rodape")):
+            self.etiqueta(esq, t(rotulo)).pack(fill="x")
+            app._entrada(esq, var).pack(fill="x", pady=(0, 6))
+        self.etiqueta(esq, t("web_calendario_dias"), suave=False).pack(fill="x", pady=(6, 0))
+        self.f_dias = ctk.CTkFrame(esq, fg_color="transparent")
+        self.f_dias.pack(fill="x")
+        app._botao(esq, t("web_calendario_mais_dia"), self._mais_dia, height=32).pack(anchor="w", pady=(2, 8))
+        self.etiqueta(esq, t("web_calendario_atividades"), suave=False).pack(fill="x", pady=(6, 0))
+        self.f_atividades = ctk.CTkFrame(esq, fg_color="transparent")
+        self.f_atividades.pack(fill="x")
+        app._botao(esq, t("web_calendario_mais_atividade"), self._mais_atividade, height=32).pack(anchor="w", pady=(2, 8))
+        self.etiqueta(esq, t("web_precario_aspeto")).pack(fill="x", pady=(6, 0))
+        self._menu(esq, list(self._desenhos), self.v_desenho).pack(fill="x", pady=(0, 6))
+        self.etiqueta(esq, t("web_calendario_disposicao")).pack(fill="x")
+        self._menu(esq, list(self._disposicoes), self.v_disposicao).pack(fill="x", pady=(0, 6))
+        self.etiqueta(esq, t("web_precario_formato")).pack(fill="x")
+        linha = ctk.CTkFrame(esq, fg_color="transparent")
+        linha.pack(fill="x", pady=(0, 6))
+        self._menu(linha, list(calendario_atividades.FORMATOS), self.v_formato, 90).pack(side="left")
+        self._menu(linha, list(self._orientacoes), self.v_orientacao).pack(side="left", padx=(8, 0), fill="x", expand=True)
+        for var, rotulo in ((self.v_fim, "web_calendario_mostrar_fim"), (self.v_local, "web_calendario_mostrar_local"), (self.v_domingo, "web_calendario_domingo")):
+            self.caixa(esq, t(rotulo), var, command=self._agendar).pack(anchor="w", pady=2)
+        self.b_pdf = app._botao(esq, t("win_precario_pdf"), self._guardar_pdf, True, icone="gerar", height=40)
+        self.b_pdf.pack(fill="x", pady=(10, 0))
+        self.l_aviso = self.etiqueta(esq, "", wraplength=480)
+        self.l_aviso.pack(fill="x", pady=(6, 0))
+        self.l_erro = self.etiqueta(esq, "", wraplength=480)
+        self.l_erro.configure(text_color=C["erro"])
+        self.l_erro.pack(fill="x", pady=(4, 0))
+        self.previa = ctk.CTkLabel(self, text="…", fg_color=C["visor"], corner_radius=12, text_color=C["suave"])
+        self.previa.grid(row=0, column=1, sticky="nsew", padx=14, pady=12)
+        for v in (self.v_titulo, self.v_subtitulo, self.v_rodape, self.v_desenho, self.v_disposicao, self.v_formato, self.v_orientacao):
+            v.trace_add("write", lambda *_: self._agendar())
+        self.aplicar(calendario_atividades.exemplo(self.lingua))
+
+    def _menu(self, pai, valores, variavel, largura=None) -> ctk.CTkOptionMenu:
+        kw = {"width": largura} if largura else {}
+        return ctk.CTkOptionMenu(pai, values=valores, variable=variavel, corner_radius=8, height=32, fg_color=C["campo"], button_color=C["borda"],
+                                 button_hover_color=C["acento_suave"], text_color=C["texto"], dropdown_fg_color=C["cartao"], dropdown_text_color=C["texto"],
+                                 dropdown_hover_color=C["acento_suave"], font=ctk.CTkFont(FONTE, 13), **kw)
+
+    # -- o calendário <-> as caixas
+    def aplicar(self, c: "calendario_atividades.Calendario") -> None:
+        """Põe um calendário nas caixas (o exemplo ao abrir)."""
+        self._a_montar = True
+        self.v_titulo.set(c.titulo)
+        self.v_subtitulo.set(c.subtitulo)
+        self.v_rodape.set(c.rodape)
+        self.v_desenho.set(precario.POR_ID[c.desenho].nome if c.desenho in precario.POR_ID else precario.DESENHOS[0].nome)
+        self.v_disposicao.set(next(k for k, v in self._disposicoes.items() if v == c.disposicao))
+        self.v_formato.set(c.formato)
+        self.v_orientacao.set(next(k for k, v in self._orientacoes.items() if v == c.orientacao))
+        self.v_fim.set(c.mostrar_fim)
+        self.v_local.set(c.mostrar_local)
+        self.v_domingo.set(c.domingo_primeiro)
+        self.dias = [self._novo_dia(d.semana, d.data) for d in c.dias]
+        self.atividades = [self._nova_atividade(a.nome, a.inicio, a.fim, a.local, a.dias, a.destaque) for a in c.atividades]
+        self._a_montar = False
+        self._montar()
+
+    def dicionario(self) -> dict:
+        """O que está nas caixas no formato de `calendario_atividades.de_dict` (o mesmo JSON do site)."""
+        return {"titulo": self.v_titulo.get(), "subtitulo": self.v_subtitulo.get(), "rodape": self.v_rodape.get(),
+                "desenho": self._desenhos.get(self.v_desenho.get(), "quermesse"), "disposicao": self._disposicoes.get(self.v_disposicao.get(), "lista"),
+                "formato": self.v_formato.get(), "orientacao": self._orientacoes.get(self.v_orientacao.get(), "vertical"),
+                "mostrar_fim": self.v_fim.get(), "mostrar_local": self.v_local.get(), "domingo_primeiro": self.v_domingo.get(),
+                "dias": [{"semana": self._semanas.index(d["semana"].get()) if d["semana"].get() in self._semanas else 0, "data": d["data"].get()} for d in self.dias],
+                "atividades": [{"nome": a["nome"].get(), "inicio": a["inicio"].get(), "fim": a["fim"].get(), "local": a["local"].get(),
+                                "destaque": a["destaque"].get(), "dias": [i for i, v in enumerate(a["dias"]) if v.get()]} for a in self.atividades]}
+
+    def calendario(self) -> "calendario_atividades.Calendario":
+        return calendario_atividades.de_dict(self.dicionario(), self.lingua)
+
+    def _var(self, cls, valor):
+        v = cls(value=valor)
+        v.trace_add("write", lambda *_: self._agendar())
+        return v
+
+    def _novo_dia(self, semana: int = 0, data: str = "") -> dict:
+        return {"semana": self._var(tk.StringVar, self._semanas[semana % 7]), "data": self._var(tk.StringVar, data)}
+
+    def _nova_atividade(self, nome="", inicio="", fim="", local="", dias=(0,), destaque=False) -> dict:
+        return {"nome": self._var(tk.StringVar, nome), "inicio": self._var(tk.StringVar, inicio), "fim": self._var(tk.StringVar, fim),
+                "local": self._var(tk.StringVar, local), "destaque": self._var(tk.BooleanVar, destaque),
+                "dias": [self._var(tk.BooleanVar, i in dias) for i in range(len(self.dias))]}
+
+    # -- linhas
+    def _mais_dia(self) -> None:
+        if len(self.dias) >= calendario_atividades.MAX_DIAS:
+            return
+        anterior = self._semanas.index(self.dias[-1]["semana"].get()) if self.dias else 4
+        self.dias.append(self._novo_dia(anterior + 1))
+        for a in self.atividades:
+            a["dias"].append(self._var(tk.BooleanVar, False))
+        self._montar()
+
+    def _tirar_dia(self, i: int) -> None:
+        if len(self.dias) <= 1:
+            return
+        del self.dias[i]
+        for a in self.atividades:                      # os índices dos dias seguintes descem um (como no site: `removerDia`)
+            del a["dias"][i]
+        self._montar()
+
+    def _mais_atividade(self) -> None:
+        if len(self.atividades) >= calendario_atividades.MAX_ATIVIDADES:
+            return
+        self.atividades.append(self._nova_atividade())
+        self._montar()
+
+    def _tirar_atividade(self, i: int) -> None:
+        del self.atividades[i]
+        self._montar()
+
+    def _montar(self) -> None:
+        if self._a_montar:
+            return
+        for f in (self.f_dias, self.f_atividades):
+            for w in f.winfo_children():
+                w.destroy()
+        for i, d in enumerate(self.dias):
+            ln = ctk.CTkFrame(self.f_dias, fg_color="transparent")
+            ln.pack(fill="x", pady=1)
+            ctk.CTkLabel(ln, text=f"{i + 1}.", width=24, text_color=C["suave"]).pack(side="left")
+            self._menu(ln, self._semanas, d["semana"], 150).pack(side="left")
+            self.app._entrada(ln, d["data"], width=130, placeholder_text="2026-07-12").pack(side="left", padx=(6, 0))
+            self.app._botao(ln, "×", lambda i=i: self._tirar_dia(i), width=32, height=32).pack(side="left", padx=(6, 0))
+        for i, a in enumerate(self.atividades):
+            caixa = ctk.CTkFrame(self.f_atividades, fg_color=C["cartao"], corner_radius=8)
+            caixa.pack(fill="x", pady=3)
+            ln = ctk.CTkFrame(caixa, fg_color="transparent")
+            ln.pack(fill="x", padx=6, pady=(6, 2))
+            self.app._entrada(ln, a["nome"], placeholder_text=t("web_calendario_atividade")).pack(side="left", fill="x", expand=True)
+            self.app._botao(ln, "×", lambda i=i: self._tirar_atividade(i), width=32, height=32).pack(side="left", padx=(6, 0))
+            ln = ctk.CTkFrame(caixa, fg_color="transparent")
+            ln.pack(fill="x", padx=6, pady=2)
+            self.app._entrada(ln, a["inicio"], width=70, placeholder_text=t("web_calendario_inicio")).pack(side="left")
+            self.app._entrada(ln, a["fim"], width=70, placeholder_text=t("web_calendario_fim")).pack(side="left", padx=(6, 0))
+            self.app._entrada(ln, a["local"], placeholder_text=t("web_calendario_local")).pack(side="left", padx=(6, 0), fill="x", expand=True)
+            ln = ctk.CTkFrame(caixa, fg_color="transparent")
+            ln.pack(fill="x", padx=6, pady=(2, 6))
+            for j, v in enumerate(a["dias"]):
+                self.caixa(ln, str(j + 1), v, width=20).pack(side="left", padx=(0, 6))
+            self.caixa(ln, t("web_calendario_destaque"), a["destaque"]).pack(side="right")
+        self._agendar(0)
+
+    # -- pré-visualização
+    def _agendar(self, atraso: int = 350) -> None:
+        if self._a_montar:
+            return
+        if self._espera:
+            self.after_cancel(self._espera)
+        self._espera = self.after(atraso, self._desenhar)
+
+    def _desenhar(self) -> None:
+        self._espera = None
+        self.token += 1
+        token, lingua = self.token, self.lingua
+        try:
+            c = self.calendario()
+            avisos = calendario_atividades.sobreposicoes(c)
+        except core.ErroRifas as e:
+            self.resultado(token, None, e)
+            return
+        self.l_aviso.configure(text="\n".join(t("web_calendario_sobreposicao", a=a, b=b, dia=calendario_atividades.nome_do_dia(c.dias[i], lingua)) for i, a, b in avisos))
+        gc.collect()                                     # ver App._analisar: o lixo do Tk apanha-se no fio principal
+
+        def trabalho() -> None:
+            if token != self.token:
+                return
+            try:
+                with i18n.com_lingua(lingua):
+                    png = core.png_de_pagina(calendario_atividades.criar_pdf(c), 110)
+                self.app.fila.put(("calendario", token, png, None))
+            except Exception as e:                       # noqa: BLE001 - horas inválidas, letras que faltam, calendário que não cabe, etc.
+                self.app.fila.put(("calendario", token, None, e))
+        self.app.pool.submit(trabalho)
+
+    def resultado(self, token: int, png: bytes | None, erro: Exception | None) -> None:
+        if token != self.token or not self.winfo_exists():
+            return
+        self.l_erro.configure(text="" if erro is None else (str(erro) if isinstance(erro, core.ErroRifas) else t("erro_inesperado", erro=erro)))
+        if png is None:
+            return
+        import io
+        im = Image.open(io.BytesIO(png))
+        self.update_idletasks()
+        im.thumbnail((max(self.previa.winfo_width() - 20, 200), max(self.previa.winfo_height() - 20, 200)), Image.LANCZOS)
+        self._foto = ctk.CTkImage(light_image=im, dark_image=im, size=im.size)
+        self.previa.configure(image=self._foto, text="")
+
+    def _guardar_pdf(self, destino: str | None = None) -> Path | None:
+        try:
+            with i18n.com_lingua(self.lingua):
+                pdf = calendario_atividades.criar_pdf(self.calendario())
+        except core.ErroRifas as e:
+            self.l_erro.configure(text=str(e))
+            return None
+        destino = destino or filedialog.asksaveasfilename(parent=self, title=t("web_calendario_titulo"), initialdir=self.app._dir_de(self.app.v_saida),
+                                                          initialfile="calendario.pdf", defaultextension=".pdf",
+                                                          filetypes=[("PDF", "*.pdf"), (t("dlg_tipo_todos"), "*.*")])
+        if not destino:
+            return None
+        try:
+            Path(destino).write_bytes(pdf)
+        except OSError as e:
+            messagebox.showerror(t("app_nome"), t("erro_inesperado", erro=e))
+            return None
+        self.l_erro.configure(text="")
+        return Path(destino)
 
     def destroy(self) -> None:
         if self._espera:

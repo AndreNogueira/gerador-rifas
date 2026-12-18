@@ -22,8 +22,8 @@ const PAGINAS: readonly {
 
 /**
  * O grupo «Criar» (B5c): Rifas e Preçário são páginas; Etiquetas e Vales vivem dentro do Preçário (ainda não têm
- * rota própria, por isso levam `nota` a dizer onde aparecem) e Calendário é o bloco B7, ainda por construir
- * (sem `para`: fica «reservado», visível mas sem destino, até lá existir).
+ * rota própria, por isso levam `nota` a dizer onde aparecem) e Calendário (bloco B7) é a página `/calendario-de-atividades`.
+ * Um item sem `para` fica «reservado», visível mas sem destino, até a página existir.
  */
 const CRIAR: readonly {
   id: string;
@@ -36,7 +36,7 @@ const CRIAR: readonly {
   { id: "etiquetas", para: "/precario", chave: "web_etiquetas_titulo", nota: "web_menu_no_precario" },
   { id: "vales", para: "/precario", chave: "web_vales_titulo", nota: "web_menu_no_precario" },
   { id: "precario", para: "/precario", chave: "web_precario", icone: "lista" },
-  { id: "calendario", chave: "web_menu_calendario", icone: "calendario" },
+  { id: "calendario", para: "/calendario-de-atividades", chave: "web_menu_calendario", icone: "calendario" },
 ];
 
 /** O grupo «Ferramentas» (B5c): sorteio e calculadora, antes páginas soltas no cabeçalho. */
@@ -187,7 +187,8 @@ function ItensDeCriar({
   );
 }
 
-const estaEmCriar = (caminho: string) => caminho === "/criar" || caminho === "/precario";
+const estaEmCriar = (caminho: string) =>
+  caminho === "/criar" || caminho === "/precario" || caminho === "/calendario-de-atividades";
 
 function ItensDeFerramentas({
   caminho,

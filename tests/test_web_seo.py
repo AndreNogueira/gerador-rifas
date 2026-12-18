@@ -161,9 +161,9 @@ def test_sitemap_so_tem_as_paginas_publicas(publico):
     assert r.status_code == 200 and r.headers["content-type"].startswith("application/xml")
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls = [e.text for e in ElementTree.fromstring(r.text).findall("s:url/s:loc", ns)]
-    paginas = ["/", "/criar", "/tutorial", "/video", "/sobre", "/sorteio", "/editor", "/calculadora-de-rifa", "/como-fazer", "/rifas-para-escolas", "/rifas-para-associacoes", "/rifas-para-clubes", "/rifas-para-bombeiros", "/rifas-para-festas", "/rifas-para-igrejas", "/precario", "/como-fazer-o-precario-de-uma-festa", "/como-numerar-bilhetes-de-rifa", "/sorteio-de-rifa-verificavel", "/quantos-bilhetes-de-rifa-fazer", "/glossario-de-rifas", "/perguntas-frequentes", "/termos", "/privacidade", "/contacto", "/changelog"]
+    paginas = ["/", "/criar", "/tutorial", "/video", "/sobre", "/sorteio", "/editor", "/calculadora-de-rifa", "/calendario-de-atividades", "/como-fazer", "/rifas-para-escolas", "/rifas-para-associacoes", "/rifas-para-clubes", "/rifas-para-bombeiros", "/rifas-para-festas", "/rifas-para-igrejas", "/precario", "/como-fazer-o-precario-de-uma-festa", "/como-numerar-bilhetes-de-rifa", "/sorteio-de-rifa-verificavel", "/quantos-bilhetes-de-rifa-fazer", "/glossario-de-rifas", "/perguntas-frequentes", "/termos", "/privacidade", "/contacto", "/changelog"]
     assert urls[::len(i18n.LINGUAS)] == [f"{URL}{c}" for c in paginas]                    # por pagina: primeiro o portugues (sem prefixo), depois as outras com prefixo (ver test_web_seo_linguas.py)
-    assert len(urls) == 26 * len(i18n.LINGUAS) and len(set(urls)) == len(urls)
+    assert len(urls) == 27 * len(i18n.LINGUAS) and len(set(urls)) == len(urls)
 
 
 def test_sitemap_tem_lastmod_da_versao_atual(publico):
@@ -199,7 +199,7 @@ def test_llms_txt(publico):
     r = publico.get("/llms.txt")
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/plain")
     assert f"{URL}/como-fazer" in r.text and f"{URL}/api/v1/docs" in r.text
-    for caminho in ("/sorteio", "/editor", "/precario", "/calculadora-de-rifa"):
+    for caminho in ("/sorteio", "/editor", "/precario", "/calculadora-de-rifa", "/calendario-de-atividades"):
         assert f"{URL}{caminho}" in r.text
     for nome in ("numerar", "sorteio", "quantos", "precario"):
         assert f"{URL}{guias.CAMINHOS[nome]}" in r.text
