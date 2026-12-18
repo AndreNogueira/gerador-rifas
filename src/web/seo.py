@@ -22,7 +22,7 @@ from pathlib import Path
 from core import i18n, tutorial
 from fastapi import Request
 
-from . import VERSAO, changelog, config, faq, glossario, guias, textos_legais
+from . import VERSAO, blog, changelog, config, faq, glossario, guias, textos_legais
 from .seo_textos import LOCALE_OG, sobreposto, texto
 
 NOME = "Gerador de Rifas"           # o nome em portugues; em cada lingua vem de `app_nome` (ver `_app_name`)
@@ -302,6 +302,32 @@ def _body_faq(lg: str) -> str:
     return f"<h1>{html.escape(i18n.traduzir('web_faq', lg))}</h1><p>{html.escape(texto('d_faq', lg))}</p>{secoes}{_back_link(lg)}"
 
 
+def _blog_list(lg: str) -> str:
+    itens = "".join(f'<li><a href="{_escaped_path(lg, a["caminho"])}">{html.escape(a["titulo"])}</a>: {html.escape(a["resumo"])}</li>' for a in blog.lista(lg))
+    return f"<ul>{itens}</ul>"
+
+
+def _body_blog_index(lg: str) -> str:
+    """O indice do blog (`/blog`, B9): infraestrutura por agora, sem nenhum artigo a serio ainda (fica em `SEM_INDICE`,
+    como `/comentarios`, ate um artigo a serio substituir o exemplo `em-breve`)."""
+    return f"<h1>{html.escape(_page_name('web_menu_blog')(lg))}</h1><p>{html.escape(texto('d_blog', lg))}</p>{_blog_list(lg)}{_back_link(lg)}"
+
+
+def _body_blog_article(nome: str) -> Callable[[str], str]:
+    """Um artigo do blog: titulo, resumo, paragrafos e o video (ou, sem `video_id` ainda, uma ligacao ao canal do YouTube —
+    nunca se incorpora um video que nao existe: CLAUDE.md §4, os URLs vem do dono)."""
+    def corpo(lg: str) -> str:
+        a = blog.artigo(nome, lg)
+        paragrafos = "".join(f"<p>{html.escape(p)}</p>" for p in a["corpo"])
+        if a["video_id"]:
+            video_html = f'<p><a href="https://www.youtube.com/watch?v={html.escape(a["video_id"])}">YouTube</a></p>'
+        else:
+            video_html = f'<p><a href="{YOUTUBE_CANAL}">{html.escape(i18n.traduzir("web_menu_blog", lg))}</a></p>'
+        indice_html = f'<p><a href="{_escaped_path(lg, blog.CAMINHO_INDICE)}">{html.escape(_page_name("web_menu_blog")(lg))}</a></p>'
+        return f"<h1>{html.escape(a['titulo'])}</h1><p>{html.escape(a['resumo'])}</p>{paragrafos}{video_html}{indice_html}{_back_link(lg)}"
+    return corpo
+
+
 def _body_text(nome: str) -> Callable[[str], str]:
     def corpo(lg: str) -> str:
         d = textos_legais.pagina(nome, lg)
@@ -412,6 +438,7 @@ def _json_ld(dados: dict) -> str:
 # descarga) e o canal do YouTube (os videos do tutorial): as unicas presencas publicas do projeto fora deste site, por isso os
 # unicos candidatos honestos a `sameAs` da Organization (nunca um perfil pessoal ou de rede social que ninguem pediu para aqui ligar)
 SAME_AS = ("https://github.com/AndreNogueira/gerador-rifas-windows", "https://www.youtube.com/@RaffleTicketMaker")
+YOUTUBE_CANAL = SAME_AS[1]    # o blog (B9) liga para aqui enquanto um artigo nao tem `video_id` (nunca se inventa um URL de video)
 
 # perfis pessoais do fundador (André Nogueira), para o `sameAs` do `Person` em `_organization`
 SAME_AS_FUNDADOR = ("https://github.com/AndreNogueira/", "https://www.linkedin.com/in/andr%C3%A9-nogueira-b4b91a9a/")
@@ -611,6 +638,12 @@ SEM_INDICE: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina("/comentarios", "d_inicio", _body_feedback("web_comentarios"), _page_name("web_comentarios"), indexavel=False, no_mapa=False),
     Pagina("/opiniao", "d_inicio", _body_feedback("web_op_titulo"), _page_name("web_op_titulo"), indexavel=False, no_mapa=False),
     Pagina("/reportar-problema", "d_inicio", _body_feedback("web_bug_titulo"), _page_name("web_bug_titulo"), indexavel=False, no_mapa=False),
+    # o blog (B9): infraestrutura por agora, sem nenhum artigo a serio ainda (os URLs dos videos vem do dono, nunca se
+    # inventam: CLAUDE.md §4) — por isso fica fora do sitemap e com `noindex`, como as paginas acima, ate um artigo a
+    # serio substituir o exemplo `em-breve` e passar para `ROTAS`.
+    Pagina(blog.CAMINHO_INDICE, "d_blog", _body_blog_index, _page_name("web_menu_blog"), indexavel=False, no_mapa=False),
+    Pagina(blog.CAMINHOS["em-breve"], "d_blog", _body_blog_article("em-breve"), lambda lg: blog.artigo("em-breve", lg)["titulo"],
+           indexavel=False, no_mapa=False),
 )}
 
 ADMIN = Pagina("/admin", "", lambda lg: "<h1>Painel</h1>", indexavel=False, no_mapa=False,

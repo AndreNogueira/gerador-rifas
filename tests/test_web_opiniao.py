@@ -164,7 +164,8 @@ def test_as_paginas_dos_visitantes_existem_mas_ficam_fora_do_google_e_do_sitemap
         assert r.status_code == 200 and "noindex" in r.text, caminho
         assert caminho not in c.get("/sitemap.xml").text
         assert c.get(f"/en{caminho}").status_code == 200
-    assert set(seo.SEM_INDICE) == {"/comentarios", "/opiniao", "/reportar-problema"} and not set(seo.SEM_INDICE) & set(seo.ROTAS)
+    # o blog (B9) tambem fica aqui por agora, sem nenhum artigo a serio ainda: ver tests/test_web_blog.py
+    assert set(seo.SEM_INDICE) == {"/comentarios", "/opiniao", "/reportar-problema", "/blog", "/blog-em-breve"} and not set(seo.SEM_INDICE) & set(seo.ROTAS)
 
 
 # ------------------------------------------------------------------ o painel: país e texto, nada mais

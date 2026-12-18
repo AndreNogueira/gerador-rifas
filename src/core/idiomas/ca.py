@@ -546,4 +546,6 @@ T = {
     "web_calendario_sobreposicao": "Atenció: «{a}» i «{b}» coincideixen al mateix lloc ({dia}).",
     "tut_f_calendario_t": "Calendari d'activitats",
     "tut_f_calendario_b": "Feu el programa d'una festa, d'una setmana de colònies o l'horari setmanal d'un club: trieu els dies (dies de la setmana o dates), escriviu cada activitat amb l'hora, el lloc i els dies en què es fa, i vegeu-lo com a llista dia a dia o com a graella horària, amb els dissenys de la llista de preus. Us avisa quan dues activitats coincideixen al mateix lloc. {onde}",
+    "web_blog_canal": "Mireu els vídeos al nostre canal de YouTube",
+    "web_blog_video_abrir": "Reprodueix el vídeo: {titulo}",
 }

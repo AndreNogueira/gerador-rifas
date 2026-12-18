@@ -659,6 +659,26 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "시리즈, 부본, 도살, 추첨 시드, 확인용 QR 코드 등 추첨 생성기 용어의 의미.",
         "hi": "सीरीज़, पर्ची, ब्लीड, ड्रॉ का बीज, सत्यापन QR कोड और रैफ़ल जनरेटर के बाकी शब्दों का मतलब।",
     },
+    "d_blog": {
+        "pt": "O blog do Gerador de Rifas: artigos a partir dos vídeos do nosso canal do YouTube, para ler com calma.",
+        "en": "The Raffle Ticket Maker blog: articles from our YouTube channel's videos, to read at your own pace.",
+        "es": "El blog del Generador de Rifas: artículos a partir de los vídeos de nuestro canal de YouTube, para leer con calma.",
+        "fr": "Le blog du générateur de tombola : des articles à partir des vidéos de notre chaîne YouTube, à lire tranquillement.",
+        "de": "Der Blog des Losgenerators: Artikel aus den Videos unseres YouTube-Kanals, zum gemütlichen Lesen.",
+        "it": "Il blog del generatore di lotterie: articoli dai video del nostro canale YouTube, da leggere con calma.",
+        "nl": "De blog van de lotengenerator: artikelen van de video's van ons YouTube-kanaal, om rustig te lezen.",
+        "pl": "Blog generatora losów: artykuły na podstawie filmów z naszego kanału YouTube, do spokojnej lektury.",
+        "sv": "Lottgeneratorns blogg: artiklar från videorna på vår YouTube-kanal, att läsa i lugn och ro.",
+        "cs": "Blog generátoru losů: články z videí z našeho kanálu YouTube, ke klidnému čtení.",
+        "ro": "Blogul generatorului de tombolă: articole din videoclipurile canalului nostru de YouTube, de citit în liniște.",
+        "el": "Το blog της γεννήτριας λαχείων: άρθρα από τα βίντεο του καναλιού μας στο YouTube, για ήρεμο διάβασμα.",
+        "ru": "Блог генератора лотерейных билетов: статьи по видео с нашего канала YouTube для спокойного чтения.",
+        "tr": "Çekiliş bileti oluşturucunun blogu: YouTube kanalımızın videolarından, sakince okunacak makaleler.",
+        "zh": "抽奖券生成器博客：根据我们 YouTube 频道的视频整理的文章，适合慢慢阅读。",
+        "ja": "くじ券ジェネレーターのブログ：YouTubeチャンネルの動画をもとにした、じっくり読める記事。",
+        "ko": "추첨권 생성기 블로그: 유튜브 채널 영상을 바탕으로 한, 천천히 읽기 좋은 글들.",
+        "hi": "रैफ़ल टिकट जनरेटर का ब्लॉग: हमारे YouTube चैनल के वीडियो पर आधारित लेख, आराम से पढ़ने के लिए।",
+    },
 }
 
 # o `og:locale` de cada língua (formato do Open Graph) e o `hreflang` é o próprio código

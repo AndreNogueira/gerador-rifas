@@ -2,6 +2,7 @@ import { Suspense, useEffect, useState } from "react";
 import { Anuncio } from "./Anuncio";
 import { AvisoCookies } from "./AvisoCookies";
 import { api, type Publico } from "./api";
+import { Blog } from "./Blog";
 import { BotaoTopo } from "./BotaoTopo";
 import { Cabecalho } from "./Cabecalho";
 import { Changelog } from "./Changelog";
@@ -14,6 +15,7 @@ import { useFormulario } from "./formulario";
 import { Gerador } from "./Gerador";
 import { Glossario } from "./Glossario";
 import { GUIAS, Guia } from "./Guia";
+import { IndiceBlog } from "./IndiceBlog";
 import { IndiceGuias } from "./IndiceGuias";
 import { useI18n } from "./i18n";
 import { Landing } from "./Landing";
@@ -86,6 +88,8 @@ const KNOWN_PATHS = [
   "/como-fazer",
   "/glossario-de-rifas",
   "/perguntas-frequentes",
+  "/blog",
+  "/blog-em-breve",
   "/comentarios",
   "/opiniao",
   "/reportar-problema",
@@ -153,6 +157,7 @@ function Application() {
       "/editor": t("web_editor"),
       "/como-fazer": lingua === "pt-br" ? `${t("web_comofazer_titulo")} grátis` : t("web_comofazer_titulo"),
       "/perguntas-frequentes": t("web_faq"),
+      "/blog": t("web_menu_blog"),
       "/precario": t("web_precario_titulo"),
       "/calculadora-de-rifa": t("web_calculadora"),
       "/calendario-de-atividades": t("web_calendario_titulo"),
@@ -223,6 +228,10 @@ function Application() {
             <Glossario />
           ) : caminho === "/perguntas-frequentes" ? (
             <Faq />
+          ) : caminho === "/blog" ? (
+            <IndiceBlog />
+          ) : caminho === "/blog-em-breve" ? (
+            <Blog nome="em-breve" />
           ) : GUIAS[caminho] ? (
             <Guia nome={GUIAS[caminho]} />
           ) : caminho === "/comentarios" ? (
