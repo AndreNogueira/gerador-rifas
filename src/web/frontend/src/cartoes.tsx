@@ -1,5 +1,6 @@
 import { type ReactNode, useEffect, useRef, useState } from "react";
 import type { Calculo, Campos, Cor, Ficheiro, Sessao } from "./api";
+import { EtiquetasNumeradas } from "./EtiquetasNumeradas";
 import { PAPEIS } from "./formulario";
 import { Galeria } from "./Galeria";
 import { useI18n } from "./i18n";
@@ -162,6 +163,7 @@ export function CartaoTemplate({
         </Estado>
       )}
       <Galeria desativado={bloqueado || !sessao || ocupado !== null} />
+      <EtiquetasNumeradas desativado={bloqueado || !sessao || ocupado !== null} />
       <p className="suave">
         <Ligacao para="/editor" className="editor-ligacao" data-testid="ligacao-editor">
           {t("web_editor")} →

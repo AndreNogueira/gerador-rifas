@@ -106,3 +106,14 @@ def test_as_metricas_so_levam_o_formato_e_quantas_cabem(c):
     tudo = json.dumps(serv.metricas._consultar("SELECT * FROM eventos"), ensure_ascii=False).lower()
     for segredo in ("segredo", "secreta"):
         assert segredo not in tudo
+
+
+def test_os_formatos_do_frontend_sao_os_do_core():
+    import re
+    from pathlib import Path
+
+    from core import etiquetas
+    tsx = (Path(__file__).resolve().parent.parent / "src" / "web" / "frontend" / "src" / "EtiquetasNumeradas.tsx").read_text(encoding="utf-8")
+    no_frontend = {i: (float(l), float(a)) for i, l, a in re.findall(r'\{ id: "([0-9x]+)", l: (\d+), a: (\d+) \}', tsx)}
+    assert no_frontend == etiquetas.FORMATOS_NUMERADAS
+    assert f'useState("{etiquetas.FORMATO_PADRAO}")' in tsx and f'useState("{etiquetas.COR_NUMERADA}")' in tsx
