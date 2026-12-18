@@ -1,0 +1,107 @@
+# Staging: so depois de o CI passar num push para release/4.0.0 (Fase 4.0, nota temporaria — remover com a nota
+# equivalente em AGENTS.md #6 e em ci.yml quando esta fase terminar).
+#   1. publica a imagem no GitHub Container Registry (ghcr.io/<dono>/<repo>:staging e :staging-sha-<commit>);
+#   2. manda um 2.o servico no Render (gerador-rifas-staging, separado do de producao) puxar essa imagem exata.
+# Credenciais: so secrets do GitHub (ver README.md, «CI/CD»). O ghcr.io usa o GITHUB_TOKEN automatico: nao ha nada para criar.
+# Sem o secret RENDER_STAGING_DEPLOY_HOOK_URL a imagem e publicada e o passo do Render e saltado (com um aviso),
+# para o workflow nao falhar antes de o servico de staging existir (criar/configurar: docs/ASSETS.md nao se aplica
+# aqui, ver o comentario do servico "gerador-rifas-staging" em render.yaml).
+name: Staging
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [release/4.0.0]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: staging
+  cancel-in-progress: false      # um deploy de staging nunca interrompe outro a meio
+
+jobs:
+  publicar:
+    name: publicar a imagem de staging no ghcr.io
+    # So se o CI passou E foi um push (nao um pull request).
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    outputs:
+      imagem: ${{ steps.nome.outputs.imagem }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.workflow_run.head_sha }}      # exatamente o commit que o CI validou
+          fetch-depth: 0                                      # historico completo: o passo a seguir le o ultimo commit de cada guia
+      - name: Nome da imagem (ghcr.io exige minusculas)
+        id: nome
+        env:
+          COMMIT: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          base="ghcr.io/${GITHUB_REPOSITORY,,}"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+          echo "imagem=$base:staging-sha-$COMMIT" >> "$GITHUB_OUTPUT"
+      - name: Data de cada guia (ultimo commit do seu ficheiro, para o <lastmod> do sitemap)
+        # Ver o mesmo passo em deploy.yml: sem este ficheiro `seo.sitemap` usa a data global, como sempre.
+        run: |
+          python3 - <<'PY'
+          import json
+          import subprocess
+
+          PUBLICOS = ["escolas", "associacoes", "clubes", "bombeiros", "festas", "igrejas"]   # tambem dependem de guias/novas.py (ca/uk/id/vi)
+          TEMAS = ["numerar", "sorteio", "quantos", "precario"]
+
+          def ultima_data(ficheiros: list[str]) -> str:
+              r = subprocess.run(["git", "log", "-1", "--format=%cd", "--date=short", "--", *ficheiros],
+                                  capture_output=True, text=True, check=True)
+              return r.stdout.strip()
+
+          datas = {nome: ultima_data([f"src/web/guias/{nome}.py", "src/web/guias/novas.py"]) for nome in PUBLICOS}
+          datas |= {nome: ultima_data([f"src/web/guias/{nome}.py"]) for nome in TEMAS}
+          with open("src/web/guia_datas.json", "w", encoding="utf-8") as f:
+              json.dump(datas, f)
+          print(datas)
+          PY
+      - uses: docker/setup-buildx-action@v4
+      - uses: docker/login-action@v4
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - uses: docker/build-push-action@v7
+        with:
+          context: .
+          target: web
+          push: true
+          tags: |
+            ${{ steps.nome.outputs.imagem }}
+            ${{ steps.nome.outputs.base }}:staging
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.event.workflow_run.head_sha }}
+          cache-from: type=gha
+          cache-to: type=gha,mode=max
+
+  render:
+    name: deploy no Render (staging)
+    needs: publicar
+    runs-on: ubuntu-latest
+    env:
+      RENDER_STAGING_DEPLOY_HOOK_URL: ${{ secrets.RENDER_STAGING_DEPLOY_HOOK_URL }}
+      IMAGEM: ${{ needs.publicar.outputs.imagem }}
+    steps:
+      - name: Pedir ao Render (staging) para puxar a imagem
+        run: |
+          if [ -z "$RENDER_STAGING_DEPLOY_HOOK_URL" ]; then
+            echo "::notice::Secret RENDER_STAGING_DEPLOY_HOOK_URL em falta: a imagem $IMAGEM foi publicada mas nao houve deploy de staging (ver render.yaml)."
+            exit 0
+          fi
+          # O URL do hook ja traz «?key=...»: acrescenta-se &imgURL=<imagem codificada>. Nao se imprime o URL (e um segredo).
+          alvo="$(python3 -c 'import os, urllib.parse; print(urllib.parse.quote(os.environ["IMAGEM"], safe=""))')"
+          codigo="$(curl -sS -o /dev/null -w '%{http_code}' --retry 3 --retry-all-errors -X POST "${RENDER_STAGING_DEPLOY_HOOK_URL}&imgURL=${alvo}")"
+          echo "Render (staging) respondeu HTTP $codigo para $IMAGEM"
+          case "$codigo" in 2*) ;; *) echo "::error::O Render recusou o deploy de staging (HTTP $codigo)."; exit 1 ;; esac

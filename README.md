@@ -26,6 +26,7 @@ docker build --target web -t gerador-rifas . && docker run --rm -p 8080:8080 ger
 |---|---|---|
 | [`ci.yml`](.github/workflows/ci.yml) | cada push e pull request (um PR só de documentação não corre) | **num PR e em `main`, a suite toda:** `ruff`, `pytest` em Linux e em Windows (Python 3.15), as métricas em Postgres, o frontend (Biome, `tsc`, Vitest, build), o e2e (Playwright) e a imagem Docker (`testes` e `web`). Custa minutos do plano do GitHub, mas apanha os problemas antes do merge; o mesmo corre-se localmente com `scripts/verificar.ps1 -Docker -E2e` |
 | [`deploy.yml`](.github/workflows/deploy.yml) | push para `main`, **só depois de o CI passar** | publica a imagem em `ghcr.io/<dono>/<repo>:latest` e `:sha-<commit>`; manda o Render puxar essa imagem |
+| [`staging.yml`](.github/workflows/staging.yml) | push para `release/4.0.0`, **só depois de o CI passar** (Fase 4.0, nota temporária — remover com a nota equivalente em `AGENTS.md` §6) | publica a imagem em `ghcr.io/<dono>/<repo>:staging` e `:staging-sha-<commit>`; manda o 2.º serviço `gerador-rifas-staging` puxá-la, para rever a branch antes do merge final para `main` |
 
 Alojamento: **Render** (web service gratuito, a partir de uma imagem Docker). Nenhum segredo está nos ficheiros: o repositório só usa os *secrets* abaixo.
 
@@ -37,6 +38,7 @@ Criam-se em **GitHub → o repositório → Settings → Secrets and variables �
 |---|---|---|---|
 | `GITHUB_TOKEN` | — | publicar no ghcr.io | **Automático**: o GitHub cria-o em cada execução; não há nada para criar. O `deploy.yml` pede-lhe `packages: write`. |
 | `RENDER_DEPLOY_HOOK_URL` | para o passo do Render | mandar o Render fazer deploy da imagem nova | **Render → o teu serviço → Settings → Deploy Hook** → copiar o URL completo (inclui `?key=...`). Sem este secret a imagem é publicada e o passo do Render é saltado, com um aviso. |
+| `RENDER_STAGING_DEPLOY_HOOK_URL` | para o passo do Render no `staging.yml` (Fase 4.0) | mandar o Render fazer deploy do `gerador-rifas-staging` | igual ao de cima, mas do serviço **`gerador-rifas-staging`** (criado à parte, ver abaixo). Sem este secret o staging nunca se atualiza sozinho. |
 
 ### O que configurar no Render (não são secrets do GitHub)
 
@@ -50,6 +52,26 @@ Criam-se em **GitHub → o repositório → Settings → Secrets and variables �
 5. Copia o *Deploy Hook* do serviço para o secret `RENDER_DEPLOY_HOOK_URL` (tabela acima).
 
 > **Nota:** o serviço é público e sem palavra-passe. A defesa contra abuso são os limites (tamanho dos uploads, nº de números por pedido, uma geração de cada vez, pedidos por IP): ver `src/web/config.py` e `src/web/limites.py`.
+
+### Serviço de staging (Fase 4.0, nota temporária)
+
+Para rever o `release/4.0.0` num Render a sério antes do merge final para `main`, o mesmo `render.yaml` já define um
+2.º serviço, `gerador-rifas-staging`, independente do de produção (imagem `:staging`, sem `DATABASE_URL` por
+omissão, para as métricas não se misturarem). Falta criá-lo (o Blueprint Sync **não** cria sozinho um serviço
+novo que tenhas visto pela primeira vez — tens de o sincronizar manualmente):
+
+1. Faz push desta branch/PR (publica a imagem `:staging` uma primeira vez via `staging.yml`, ou corre
+   `docker build --target web -t staging .` localmente e empurra-a à mão, só desta vez).
+2. **Render → o Blueprint que já usas (o do `gerador-rifas`) → Manual Sync** (ou **New → Blueprint** outra vez
+   sobre o mesmo repositório, se preferires um Blueprint à parte): o Render deteta o serviço novo em `render.yaml`
+   e propõe criá-lo. A credencial `ghcr` já existe (passo 2 da secção anterior) — não é preciso recriá-la.
+3. Copia o *Deploy Hook* do novo serviço para o secret `RENDER_STAGING_DEPLOY_HOOK_URL` (tabela acima), para as
+   próximas atualizações serem automáticas a cada push em `release/4.0.0`.
+4. O URL fica em `https://gerador-rifas-staging.onrender.com` (ou o que o Render atribuir): é o link a dar ao
+   dono para rever a branch antes do merge.
+5. Quando a Fase 4.0 terminar (depois do merge final para `main`): apaga o serviço `gerador-rifas-staging` no
+   Render, o secret `RENDER_STAGING_DEPLOY_HOOK_URL`, o ficheiro `staging.yml`, a entrada em `render.yaml` e a
+   nota equivalente em `ci.yml` e neste README.
 
 ## Variáveis de ambiente do Render
 

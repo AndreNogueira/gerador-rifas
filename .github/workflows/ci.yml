@@ -5,11 +5,13 @@
 # documentacao nao corre CI (paths-ignore). `scripts/verificar.ps1 -Docker -E2e` faz o mesmo localmente.
 # O deploy (deploy.yml) so corre depois de este CI passar em main.
 # Nota: `astral-sh/setup-uv` ja nao publica a tag flutuante `v10` (so versoes exatas); as outras Actions usam a tag major.
+# Fase 4.0 (nota temporaria, remover com a nota de AGENTS.md #6): tambem corre em cada push a release/4.0.0, para o
+# staging.yml poder publicar essa branch no Render com o mesmo commit validado (nunca o da PR antes do squash).
 name: CI
 
 on:
   push:
-    branches: [main]
+    branches: [main, release/4.0.0]
   pull_request:
     types: [opened, synchronize, reopened]
     paths-ignore:
