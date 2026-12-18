@@ -1,5 +1,6 @@
-import { createContext, type ReactNode, useContext, useEffect, useMemo, useState } from "react";
+import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { api, definirLingua, type Lingua } from "./api";
+import { guardarPreferencia } from "./preferencias";
 import { definirLinguaDaRota, linguaDoCaminho } from "./rota";
 
 export type Params = Record<string, string | number>;
@@ -40,6 +41,12 @@ export function ProvedorI18n({ children }: { children: ReactNode }) {
     null,
   );
   const [erro, setErro] = useState<string | null>(null);
+  // escolher uma língua no seletor também a guarda num cookie: só serve para, mais tarde, quem abrir `/` (português) ir para a sua
+  // (o servidor redireciona; ver `preferencias.ts`). O português é o de `/`: escolhê-lo apaga o cookie em vez de o guardar.
+  const mudarLingua = useCallback((codigo: string) => {
+    guardarPreferencia("lingua", codigo === "pt" ? null : codigo);
+    setEscolhida(codigo);
+  }, []);
 
   useEffect(() => {
     api
@@ -78,10 +85,10 @@ export function ProvedorI18n({ children }: { children: ReactNode }) {
             t: (c, p) => traduzir(carregados.textos, c, p),
             lingua: carregados.lingua,
             linguas,
-            mudarLingua: setEscolhida,
+            mudarLingua,
           }
         : null,
-    [carregados, linguasProntas, linguas],
+    [carregados, linguasProntas, linguas, mudarLingua],
   );
 
   if (erro) return <p role="alert">Erro / Error: {erro}</p>;
