@@ -1,0 +1,521 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { type AtividadeCalendario, api, ErroApi, type PedidoCalendario, type PrecarioCatalogo } from "./api";
+import {
+  inicial,
+  MAX_ATIVIDADES,
+  MAX_DIA,
+  MAX_DIAS,
+  MAX_LOCAL,
+  MAX_NOME,
+  mudarTipoDeDias,
+  nomeDoDia,
+  nomesDaSemana,
+  rascunhoValido,
+  removerDia,
+  sobreposicoes,
+} from "./atividades";
+import { useDialogos } from "./dialogos";
+import { guardarBlob } from "./Gerador";
+import { useI18n } from "./i18n";
+import { Back } from "./paginas";
+import { SeletorData } from "./SeletorData";
+
+const CHAVE = "rifas.calendario"; // o rascunho fica só neste browser (nunca no servidor)
+const ATRASO_MS = 400;
+const hoje = () => new Date().toISOString().slice(0, 10);
+
+/**
+ * O calendário de atividades (`/calendario-de-atividades`, bloco B7): os dias (uma semana tipo ou dias com data), as atividades (cada uma escrita uma só vez,
+ * com os dias em que acontece) e o aspeto (os desenhos do preçário). A pré-visualização é a 1.ª página desenhada pelo servidor (`core/calendario_atividades.py`);
+ * o aviso de sobreposições faz-se aqui, com a mesma regra do servidor (`atividades.ts`).
+ */
+export function CalendarioAtividades() {
+  const { t, lingua } = useI18n();
+  const { aviso } = useDialogos();
+  const [cat, setCat] = useState<PrecarioCatalogo | null>(null);
+  const [p, setP] = useState<PedidoCalendario>(() => {
+    try {
+      const g: unknown = JSON.parse(localStorage.getItem(CHAVE) ?? "null");
+      if (rascunhoValido(g)) return g;
+    } catch {
+      /* sem armazenamento ou rascunho estragado */
+    }
+    return inicial(t("web_calendario_titulo"), t("web_calendario_atividade"));
+  });
+  const [previa, setPrevia] = useState("");
+  const [erro, setErro] = useState("");
+  const [aDesenhar, setADesenhar] = useState(false);
+  const contador = useRef(0);
+  const semana = useMemo(() => nomesDaSemana(lingua), [lingua]);
+  const comDatas = p.dias.some((d) => d.data);
+  const avisos = sobreposicoes(p);
+  const chave = JSON.stringify(p);
+
+  // os desenhos (e os formatos) são os do preçário: o catálogo traz os nomes na língua do site
+  // biome-ignore lint/correctness/useExhaustiveDependencies: o catálogo pede-se de novo quando a língua muda
+  useEffect(() => {
+    let ativo = true;
+    api
+      .precarioCatalogo(new Date().getMonth() + 1)
+      .then((c) => ativo && setCat(c))
+      .catch(() => undefined); // sem catálogo só não se escolhe o desenho (fica o de omissão)
+    return () => {
+      ativo = false;
+    };
+  }, [lingua]);
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `chave` resume o pedido inteiro
+  useEffect(() => {
+    try {
+      localStorage.setItem(CHAVE, chave);
+    } catch {
+      /* sem armazenamento */
+    }
+    const ctl = new AbortController();
+    const eu = ++contador.current;
+    setADesenhar(true);
+    const espera = setTimeout(() => {
+      api
+        .calendarioPrevia(p, ctl.signal)
+        .then((b) => {
+          if (eu !== contador.current) return;
+          setPrevia((antes) => {
+            if (antes) URL.revokeObjectURL(antes);
+            return URL.createObjectURL(b);
+          });
+          setErro("");
+          setADesenhar(false);
+        })
+        .catch((x: unknown) => {
+          if (x instanceof DOMException && x.name === "AbortError") return;
+          if (eu !== contador.current) return;
+          setErro(x instanceof ErroApi ? x.message : String(x));
+          setADesenhar(false);
+        });
+    }, ATRASO_MS);
+    return () => {
+      clearTimeout(espera);
+      ctl.abort();
+    };
+  }, [chave, lingua]);
+
+  const mudar = (m: Partial<PedidoCalendario>) => setP((x) => ({ ...x, ...m }));
+  const mudarDia = (i: number, m: Partial<PedidoCalendario["dias"][number]>) =>
+    setP((x) => ({ ...x, dias: x.dias.map((d, k) => (k === i ? { ...d, ...m } : d)) }));
+  const mudarAtividade = (i: number, m: Partial<AtividadeCalendario>) =>
+    setP((x) => ({ ...x, atividades: x.atividades.map((a, k) => (k === i ? { ...a, ...m } : a)) }));
+
+  const acrescentarDia = () =>
+    setP((x) => {
+      const ultimo = x.dias[x.dias.length - 1];
+      const usados = new Set(x.dias.map((d) => d.semana));
+      const livre = [0, 1, 2, 3, 4, 5, 6].find((s) => !usados.has(s)) ?? 0;
+      const novo = comDatas
+        ? {
+            semana: 0,
+            titulo: "",
+            data: ultimo?.data
+              ? new Date(Date.parse(`${ultimo.data}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10)
+              : hoje(),
+          }
+        : { semana: livre, data: "", titulo: "" };
+      return { ...x, dias: [...x.dias, novo] };
+    });
+
+  const acrescentarAtividade = () =>
+    setP((x) => ({
+      ...x,
+      atividades: [...x.atividades, { nome: "", inicio: "", fim: "", local: "", dias: [0], destaque: false }],
+    }));
+
+  const descarregar = async () => {
+    try {
+      guardarBlob(await api.calendarioPdf(p), "calendario.pdf");
+    } catch (x) {
+      aviso(x instanceof ErroApi ? x.message : String(x));
+    }
+  };
+
+  const desenhos = cat?.desenhos ?? [];
+  const formatos = (cat?.formatos ?? ["A5", "A4", "A3"]).filter((f) => f !== "A6x4"); // sem os cartões de mesa do preçário
+
+  return (
+    <div className="pagina precario calendario-atividades">
+      <article className="cartao texto-pagina" data-testid="calendario">
+        <h1>{t("web_calendario_titulo")}</h1>
+        <p className="texto-longo">{t("web_calendario_intro")}</p>
+        <p>
+          <Back />
+        </p>
+      </article>
+      <div className="precario-grelha">
+        <div className="precario-editor">
+          <section className="cartao texto-pagina">
+            <h2>{t("web_calendario_dias")}</h2>
+            <fieldset className="calendario-tipo">
+              <legend className="so-leitores">{t("web_calendario_dias")}</legend>
+              <label className="precario-caixa">
+                <input
+                  type="radio"
+                  name="calendario-tipo"
+                  data-testid="calendario-semana-tipo"
+                  checked={!comDatas}
+                  onChange={() => setP((x) => mudarTipoDeDias(x, false, hoje()))}
+                />
+                {t("web_calendario_semana_tipo")}
+              </label>
+              <label className="precario-caixa">
+                <input
+                  type="radio"
+                  name="calendario-tipo"
+                  data-testid="calendario-com-datas"
+                  checked={comDatas}
+                  onChange={() => setP((x) => mudarTipoDeDias(x, true, hoje()))}
+                />
+                {t("web_calendario_com_datas")}
+              </label>
+            </fieldset>
+            <ol className="calendario-lista">
+              {p.dias.map((d, i) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: os dias não têm identificador próprio (o índice é o que as atividades usam)
+                <li key={i} className="calendario-linha" data-testid={`calendario-dia-${i}`}>
+                  {comDatas ? (
+                    <SeletorData
+                      valor={d.data}
+                      aoMudar={(iso) => mudarDia(i, { data: iso })}
+                      rotulo={t("web_calendario_data")}
+                      testid={`calendario-dia-${i}-data`}
+                    />
+                  ) : (
+                    <label>
+                      {t("web_calendario_dia")}
+                      <select
+                        data-testid={`calendario-dia-${i}-semana`}
+                        value={d.semana}
+                        onChange={(ev) => mudarDia(i, { semana: Number(ev.target.value) })}
+                      >
+                        {semana.map((nome, s) => (
+                          <option key={nome} value={s}>
+                            {nome}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  )}
+                  <label>
+                    {t("web_calendario_nome_dia")}
+                    <input
+                      data-testid={`calendario-dia-${i}-titulo`}
+                      maxLength={MAX_DIA}
+                      value={d.titulo}
+                      onChange={(ev) => mudarDia(i, { titulo: ev.target.value })}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    className="botao secundario"
+                    data-testid={`calendario-dia-${i}-remover`}
+                    disabled={p.dias.length <= 1}
+                    onClick={() => setP((x) => removerDia(x, i))}
+                  >
+                    {t("web_calendario_remover")}
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <button
+              type="button"
+              className="botao secundario"
+              data-testid="calendario-mais-dia"
+              disabled={p.dias.length >= MAX_DIAS}
+              onClick={acrescentarDia}
+            >
+              {t("web_calendario_mais_dia")}
+            </button>
+            {!comDatas && (
+              <label className="precario-caixa">
+                <input
+                  type="checkbox"
+                  data-testid="calendario-domingo"
+                  checked={p.domingo_primeiro}
+                  onChange={(ev) => mudar({ domingo_primeiro: ev.target.checked })}
+                />
+                {t("web_calendario_domingo")}
+              </label>
+            )}
+          </section>
+
+          <section className="cartao texto-pagina">
+            <h2>{t("web_calendario_atividades")}</h2>
+            <ol className="calendario-lista">
+              {p.atividades.map((a, i) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: as atividades não têm identificador próprio
+                <li key={i} className="calendario-atividade" data-testid={`calendario-atividade-${i}`}>
+                  <div className="precario-opcoes">
+                    <label className="calendario-nome">
+                      {t("web_calendario_atividade")}
+                      <input
+                        data-testid={`calendario-atividade-${i}-nome`}
+                        maxLength={MAX_NOME}
+                        value={a.nome}
+                        onChange={(ev) => mudarAtividade(i, { nome: ev.target.value })}
+                      />
+                    </label>
+                    <label>
+                      {t("web_calendario_inicio")}
+                      <input
+                        data-testid={`calendario-atividade-${i}-inicio`}
+                        inputMode="numeric"
+                        placeholder="10:00"
+                        maxLength={5}
+                        value={a.inicio}
+                        onChange={(ev) => mudarAtividade(i, { inicio: ev.target.value })}
+                      />
+                    </label>
+                    <label>
+                      {t("web_calendario_fim")}
+                      <input
+                        data-testid={`calendario-atividade-${i}-fim`}
+                        inputMode="numeric"
+                        placeholder="11:00"
+                        maxLength={5}
+                        value={a.fim}
+                        onChange={(ev) => mudarAtividade(i, { fim: ev.target.value })}
+                      />
+                    </label>
+                    <label>
+                      {t("web_calendario_local")}
+                      <input
+                        data-testid={`calendario-atividade-${i}-local`}
+                        maxLength={MAX_LOCAL}
+                        value={a.local}
+                        onChange={(ev) => mudarAtividade(i, { local: ev.target.value })}
+                      />
+                    </label>
+                  </div>
+                  <fieldset className="calendario-dias-da-atividade">
+                    <legend>{t("web_calendario_dias")}</legend>
+                    {p.dias.map((d, k) => (
+                      // biome-ignore lint/suspicious/noArrayIndexKey: o índice do dia é o que a atividade guarda
+                      <label key={k} className="precario-caixa">
+                        <input
+                          type="checkbox"
+                          data-testid={`calendario-atividade-${i}-dia-${k}`}
+                          checked={a.dias.includes(k)}
+                          onChange={(ev) =>
+                            mudarAtividade(i, {
+                              dias: ev.target.checked
+                                ? [...a.dias, k].sort((x, y) => x - y)
+                                : a.dias.filter((x) => x !== k),
+                            })
+                          }
+                        />
+                        {nomeDoDia(d, lingua)}
+                      </label>
+                    ))}
+                  </fieldset>
+                  <div className="calendario-acoes-atividade">
+                    <label className="precario-caixa">
+                      <input
+                        type="checkbox"
+                        data-testid={`calendario-atividade-${i}-destaque`}
+                        checked={a.destaque}
+                        onChange={(ev) => mudarAtividade(i, { destaque: ev.target.checked })}
+                      />
+                      {t("web_calendario_destaque")}
+                    </label>
+                    <button
+                      type="button"
+                      className="botao secundario"
+                      data-testid={`calendario-atividade-${i}-remover`}
+                      disabled={p.atividades.length <= 1}
+                      onClick={() =>
+                        setP((x) => ({ ...x, atividades: x.atividades.filter((_, k) => k !== i) }))
+                      }
+                    >
+                      {t("web_calendario_remover")}
+                    </button>
+                  </div>
+                </li>
+              ))}
+            </ol>
+            <button
+              type="button"
+              className="botao secundario"
+              data-testid="calendario-mais-atividade"
+              disabled={p.atividades.length >= MAX_ATIVIDADES}
+              onClick={acrescentarAtividade}
+            >
+              {t("web_calendario_mais_atividade")}
+            </button>
+          </section>
+
+          <section className="cartao texto-pagina">
+            <h2>{t("web_precario_aspeto")}</h2>
+            {desenhos.length > 0 && (
+              <label>
+                {t("web_precario_aspeto")}
+                <select
+                  data-testid="calendario-desenho"
+                  value={p.desenho}
+                  onChange={(ev) => mudar({ desenho: ev.target.value, cores: ["", "", ""] })}
+                >
+                  {desenhos.map((d) => (
+                    <option key={d.id} value={d.id}>
+                      {d.nome}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            <label>
+              {t("web_precario_campo_titulo")}
+              <input
+                data-testid="calendario-titulo"
+                maxLength={cat?.limites.titulo ?? 40}
+                value={p.titulo}
+                onChange={(ev) => mudar({ titulo: ev.target.value })}
+              />
+            </label>
+            <label>
+              {t("web_precario_campo_subtitulo")}
+              <input
+                data-testid="calendario-subtitulo"
+                maxLength={cat?.limites.subtitulo ?? 60}
+                value={p.subtitulo}
+                onChange={(ev) => mudar({ subtitulo: ev.target.value })}
+              />
+            </label>
+            <label>
+              {t("web_precario_campo_rodape")}
+              <input
+                data-testid="calendario-rodape"
+                maxLength={cat?.limites.rodape ?? 80}
+                value={p.rodape}
+                onChange={(ev) => mudar({ rodape: ev.target.value })}
+              />
+            </label>
+            <div className="precario-opcoes">
+              <label>
+                {t("web_calendario_disposicao")}
+                <select
+                  data-testid="calendario-disposicao"
+                  value={p.disposicao}
+                  onChange={(ev) => mudar({ disposicao: ev.target.value })}
+                >
+                  <option value="lista">{t("web_calendario_lista")}</option>
+                  <option value="grelha">{t("web_calendario_grelha")}</option>
+                </select>
+              </label>
+              <label>
+                {t("web_precario_formato")}
+                <select
+                  data-testid="calendario-formato"
+                  value={p.formato}
+                  onChange={(ev) => mudar({ formato: ev.target.value })}
+                >
+                  {formatos.map((f) => (
+                    <option key={f} value={f}>
+                      {f}
+                    </option>
+                  ))}
+                </select>
+              </label>
+              <label>
+                {t("web_precario_vertical")} / {t("web_precario_horizontal")}
+                <select
+                  data-testid="calendario-orientacao"
+                  value={p.orientacao}
+                  onChange={(ev) => mudar({ orientacao: ev.target.value })}
+                >
+                  <option value="vertical">{t("web_precario_vertical")}</option>
+                  <option value="horizontal">{t("web_precario_horizontal")}</option>
+                </select>
+              </label>
+            </div>
+            <label className="precario-caixa">
+              <input
+                type="checkbox"
+                data-testid="calendario-mostrar-fim"
+                checked={p.mostrar_fim}
+                onChange={(ev) => mudar({ mostrar_fim: ev.target.checked })}
+              />
+              {t("web_calendario_mostrar_fim")}
+            </label>
+            <label className="precario-caixa">
+              <input
+                type="checkbox"
+                data-testid="calendario-mostrar-local"
+                checked={p.mostrar_local}
+                onChange={(ev) => mudar({ mostrar_local: ev.target.checked })}
+              />
+              {t("web_calendario_mostrar_local")}
+            </label>
+          </section>
+        </div>
+
+        <aside className="precario-previa cartao texto-pagina" aria-live="polite">
+          <h2>{t("web_calendario_previa")}</h2>
+          {previa ? (
+            <img
+              className={`precario-imagem${aDesenhar ? " a-desenhar" : ""}`}
+              src={previa}
+              alt={t("web_calendario_previa")}
+              data-testid="calendario-previa"
+              width={595}
+              height={842}
+            />
+          ) : (
+            !erro && <p aria-busy="true">{t("web_precario_a_desenhar")}</p>
+          )}
+          {erro && (
+            <p role="alert" data-testid="calendario-erro">
+              {erro}
+            </p>
+          )}
+          {avisos.map((s) => (
+            <p
+              key={`${s.dia}-${s.a}-${s.b}`}
+              className="calendario-aviso"
+              data-testid="calendario-sobreposicao"
+            >
+              {t("web_calendario_sobreposicao", {
+                a: s.a,
+                b: s.b,
+                dia: p.dias[s.dia]
+                  ? nomeDoDia(p.dias[s.dia] as PedidoCalendario["dias"][number], lingua)
+                  : "",
+              })}
+            </p>
+          ))}
+          <div className="precario-acoes">
+            <button
+              type="button"
+              className="botao"
+              data-testid="calendario-pdf"
+              disabled={!!erro}
+              onClick={() => void descarregar()}
+            >
+              {t("web_precario_pdf")}
+            </button>
+            <button
+              type="button"
+              className="botao secundario"
+              data-testid="calendario-recomecar"
+              onClick={() => {
+                try {
+                  localStorage.removeItem(CHAVE);
+                } catch {
+                  /* sem armazenamento */
+                }
+                setP(inicial(t("web_calendario_titulo"), t("web_calendario_atividade")));
+              }}
+            >
+              {t("web_precario_recomecar")}
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}

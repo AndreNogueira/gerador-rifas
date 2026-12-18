@@ -235,6 +235,12 @@ def _body_calculator(lg: str) -> str:
             f"<p>{html.escape(_feature_text('calculadora', lg))}</p>{_back_link(lg)}")
 
 
+def _body_calendar(lg: str) -> str:
+    """O calendário de atividades (`/calendario-de-atividades`, B7): o título, a introdução, a descrição e o texto do tutorial (o resto desenha-o o React)."""
+    return (f"<h1>{html.escape(_page_name('web_calendario_titulo')(lg))}</h1><p>{html.escape(i18n.traduzir('web_calendario_intro', lg))}</p>"
+            f"<p>{html.escape(texto('d_calendario', lg))}</p><p>{html.escape(_feature_text('calendario', lg))}</p>{_back_link(lg)}")
+
+
 def _guide_list(lg: str, menos: str = "") -> str:
     """`<ul>` com uma ligacao (e o resumo) para cada guia, menos `menos`: o indice e o fim de cada guia usam-na (ligacoes internas entre guias)."""
     itens = "".join(f'<li><a href="{_escaped_path(lg, g["caminho"])}">{html.escape(g["titulo"])}</a>: {html.escape(g["resumo"])}</li>' for g in guias.lista(lg) if g["nome"] != menos)
@@ -364,6 +370,7 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina("/sorteio", "d_sorteio", _body_draw, _page_name("web_sorteio")),
     Pagina("/editor", "d_editor", _body_editor, _page_name("web_editor")),
     Pagina("/calculadora-de-rifa", "d_calculadora", _body_calculator, _page_name("web_calculadora")),
+    Pagina("/calendario-de-atividades", "d_calendario", _body_calendar, _page_name("web_calendario_titulo")),
     Pagina(guias.INDICE, "d_comofazer", _body_howto, _howto_name),
     Pagina(guias.CAMINHOS["escolas"], "d_guia_escolas", _body_guide("escolas"), lambda lg: guias.guia("escolas", lg)["titulo"]),
     Pagina(guias.CAMINHOS["associacoes"], "d_guia_associacoes", _body_guide("associacoes"), lambda lg: guias.guia("associacoes", lg)["titulo"]),
@@ -692,7 +699,9 @@ def llms(base: str) -> str:
         f"- [Template editor]({base}/editor): design a raffle ticket template from scratch, no Canva account needed.\n"
         f"- [Price list generator]({base}/precario): make a priced menu/price sheet PDF for a fair or fundraiser.\n"
         f"- [Raffle profitability calculator]({base}/calculadora-de-rifa): work out the raffle's profit before setting "
-        "the ticket price.\n\n"
+        "the ticket price.\n"
+        f"- [Activity calendar]({base}/calendario-de-atividades): make a printable programme or weekly timetable (days, times, places) "
+        "as a list or a timetable grid.\n\n"
         "## API\n\n"
         f"- [Public API docs]({base}/api/v1/docs): batch-generate numbered tickets from one template through a documented REST API.\n"
         f"- [Machine-readable agent instructions]({base}/agents.md): how an autonomous agent can call the public API.\n"

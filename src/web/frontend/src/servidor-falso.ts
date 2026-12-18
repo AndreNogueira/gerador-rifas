@@ -73,6 +73,32 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_menu_blog: "Blog",
     web_brevemente: "Brevemente",
     web_menu_no_precario: "Dentro do Preçário",
+    web_calendario_titulo: "Calendário de atividades",
+    web_calendario_intro:
+      "O programa de uma festa, de uma semana de campo de férias ou o horário semanal de um clube, pronto a imprimir e afixar. Escreva cada atividade uma só vez e escolha os dias em que acontece. Nada fica guardado no servidor.",
+    web_calendario_dias: "Dias",
+    web_calendario_semana_tipo: "Semana tipo (sem datas)",
+    web_calendario_com_datas: "Dias com data (um evento)",
+    web_calendario_dia: "Dia da semana",
+    web_calendario_data: "Data",
+    web_calendario_nome_dia: "Nome do dia (opcional)",
+    web_calendario_mais_dia: "Acrescentar dia",
+    web_calendario_domingo: "A semana começa ao domingo",
+    web_calendario_atividades: "Atividades",
+    web_calendario_atividade: "Atividade",
+    web_calendario_inicio: "Início",
+    web_calendario_fim: "Fim (opcional)",
+    web_calendario_local: "Local (opcional)",
+    web_calendario_destaque: "Em destaque",
+    web_calendario_mais_atividade: "Acrescentar atividade",
+    web_calendario_remover: "Remover",
+    web_calendario_disposicao: "Disposição",
+    web_calendario_lista: "Lista (dia a dia)",
+    web_calendario_grelha: "Grelha horária",
+    web_calendario_mostrar_fim: "Mostrar a hora de fim",
+    web_calendario_mostrar_local: "Mostrar o local",
+    web_calendario_previa: "Pré-visualização do calendário",
+    web_calendario_sobreposicao: "Atenção: «{a}» e «{b}» cruzam-se no mesmo local ({dia}).",
     web_etiquetas_titulo: "Etiquetas de levantamento",
     web_comentarios: "Comentários",
     web_precario: "Preçário",
@@ -368,6 +394,8 @@ export class ServidorFalso {
   /** Se preenchido, o preçário responde 422 com este texto (pré-visualização e descarregar). */
   precarioErro = "";
   valesErro = "";
+  /** Se preenchido, o calendário de atividades responde 422 com este texto (pré-visualização e PDF). */
+  calendarioErro = "";
   /** Se preenchido, a pré-visualização responde 422 com este texto. */
   previaErro = "";
   anunciosCliente = "";
@@ -503,6 +531,10 @@ export class ServidorFalso {
       url === "/api/precario/imagem.png"
     ) {
       if (this.precarioErro) return this.responder({ detail: this.precarioErro, tipo: "aviso" }, 422);
+      return Promise.resolve(new Response(new Blob([url.endsWith("pdf") ? "%PDF" : "png"]), { status: 200 }));
+    }
+    if (url === "/api/calendario/previa.png" || url === "/api/calendario/pdf") {
+      if (this.calendarioErro) return this.responder({ detail: this.calendarioErro, tipo: "aviso" }, 422);
       return Promise.resolve(new Response(new Blob([url.endsWith("pdf") ? "%PDF" : "png"]), { status: 200 }));
     }
     if (url === "/api/vales/previa.png") {

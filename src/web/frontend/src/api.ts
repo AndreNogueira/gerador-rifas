@@ -126,6 +126,38 @@ export interface PedidoVale {
   nota: string;
 }
 
+/** Um dia do calendário de atividades (`core/calendario_atividades.py`): um dia da semana (0 = segunda … 6 = domingo) ou uma data `aaaa-mm-dd`. */
+export interface DiaCalendario {
+  semana: number;
+  data: string;
+  titulo: string;
+}
+/** Uma atividade: `dias` são os índices de `PedidoCalendario.dias` em que acontece. */
+export interface AtividadeCalendario {
+  nome: string;
+  inicio: string;
+  fim: string;
+  local: string;
+  dias: number[];
+  destaque: boolean;
+}
+/** O corpo de `POST /api/calendario/{previa.png,pdf}`: nada se guarda, os textos só entram no ficheiro que se desenha. */
+export interface PedidoCalendario {
+  dias: DiaCalendario[];
+  atividades: AtividadeCalendario[];
+  titulo: string;
+  subtitulo: string;
+  rodape: string;
+  desenho: string;
+  cores: string[];
+  formato: string;
+  orientacao: string;
+  disposicao: string;
+  mostrar_fim: boolean;
+  mostrar_local: boolean;
+  domingo_primeiro: boolean;
+}
+
 export interface DadosGaleria {
   desenho: string;
   titulo: string;
@@ -408,6 +440,10 @@ export const api = {
     pedir<Blob>("POST", "/api/precario/etiquetas.pdf", { json: p, bruto: true }),
   precarioEtiquetasPrevia: (p: PedidoEtiquetas) =>
     pedir<Blob>("POST", "/api/precario/etiquetas-previa.png", { json: p, bruto: true }),
+  calendarioPrevia: (p: PedidoCalendario, sinal?: AbortSignal) =>
+    pedir<Blob>("POST", "/api/calendario/previa.png", { json: p, bruto: true, sinal }),
+  calendarioPdf: (p: PedidoCalendario) =>
+    pedir<Blob>("POST", "/api/calendario/pdf", { json: p, bruto: true }),
   publico: () => pedir<Publico>("GET", "/api/publico"),
   comentarios: (antes = "") =>
     pedir<ListaComentarios>("GET", `/api/comentarios${antes ? `?antes=${encodeURIComponent(antes)}` : ""}`),
