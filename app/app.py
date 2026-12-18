@@ -901,7 +901,8 @@ class App(ctk.CTk):
         try:
             tr = self._trabalho()
             n = core.pedido.rifas_por_pagina(self.disp, self.info)
-            txt, aviso = core.pedido.resumo_do_pedido(tr, n, tem_template=self.info is not None)
+            txt, aviso = core.pedido.resumo_do_pedido(tr, n, tem_template=self.info is not None,
+                                                       papel=self.disp.papel if self.disp is not None else "")
             self.l_resumo.configure(text=txt, text_color=C["aviso"] if aviso else C["suave"])
         except core.ErroRifas as e:
             self.l_resumo.configure(text=str(e), text_color=C["aviso"])

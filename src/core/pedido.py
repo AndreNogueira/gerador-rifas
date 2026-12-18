@@ -46,10 +46,12 @@ def rifas_por_pagina(disp, info: InfoTemplate | None) -> int:
     return disp.n if disp is not None else (info.n_campos if info else 1)
 
 
-def resumo_do_pedido(tr: Trabalho, n: int, tem_template: bool) -> tuple:
+def resumo_do_pedido(tr: Trabalho, n: int, tem_template: bool, papel: str = "") -> tuple:
     """(texto, aviso) do resumo. `aviso` = True se o texto e um aviso (a interface pinta-o de outra cor).
     Levanta ErroRifas (err_intervalo, err_max) - a interface mostra o erro como aviso.
-    Nao chama core.validar (por isso, p.ex., inicio < 0 nao e recusado aqui)."""
+    Nao chama core.validar (por isso, p.ex., inicio < 0 nao e recusado aqui).
+    `papel` (p.ex. "A4"): quando se conhece o formato de papel da folha (modo sem template), o resumo diz logo
+    quantas folhas desse papel o lote vai gastar, em vez de so "paginas" (B11.2)."""
     if tr.fim < tr.inicio:
         raise ErroRifas("err_intervalo")
     por_serie = len(series.numeros(tr.inicio, tr.fim, tr.saltar)) if tr.saltar else tr.fim - tr.inicio + 1
@@ -58,13 +60,15 @@ def resumo_do_pedido(tr: Trabalho, n: int, tem_template: bool) -> tuple:
     n_series = max(1, len(tr.prefixos))
     qtd = por_serie * n_series
     paginas = math.ceil(por_serie / n) * n_series
+    chave_varios = "resumo_varios_papel" if papel else "resumo_varios"
+    chave_unico = "resumo_unico_papel" if papel else "resumo_unico"
     if tr.por_ficheiro is None:
         if n_series > 1:                                               # um PDF por serie
-            return t("resumo_varios", qtd=qtd, ficheiros=n_series, paginas=paginas), False
-        return t("resumo_unico", qtd=qtd, paginas=paginas), False
+            return t(chave_varios, qtd=qtd, ficheiros=n_series, paginas=paginas, papel=papel), False
+        return t(chave_unico, qtd=qtd, paginas=paginas, papel=papel), False
     if tr.por_ficheiro < 1:
         raise ErroRifas("err_max")
-    txt = t("resumo_varios", qtd=qtd, ficheiros=math.ceil(por_serie / tr.por_ficheiro) * n_series, paginas=paginas)
+    txt = t(chave_varios, qtd=qtd, ficheiros=math.ceil(por_serie / tr.por_ficheiro) * n_series, paginas=paginas, papel=papel)
     if tem_template and tr.por_ficheiro % n:
         return t("resumo_multiplo", n=n), True
     return txt, False

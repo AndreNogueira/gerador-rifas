@@ -23,7 +23,7 @@ def test_linguas_e_ordem():
 
 def test_todas_as_linguas_tem_285_chaves_iguais_ao_portugues():
     ref = TEXTOS["pt"]
-    assert len(ref) == 576                  # 150 da app + 11 web (web_*) + 290 em web_extra.py + 50 em textos_novos.py e tutoriais.py (B5b: +3, web_lp_*; B5c: +8, web_menu_*/web_brevemente; B6: +3, web_cookies_*; B7: +31, err_calendario_*/web_calendario_*/tut_f_calendario_*; B8: +15, err_numeradas_*/web_numeradas_*/tut_f_numeradas_*; B9: +2, web_blog_canal/web_blog_video_abrir; B10: +28, err_cartaz_*/web_cartaz_*/web_precario_logo_cabecalho/tut_f_cartaz_*/win_cartaz_guardar/win_cartaz_abrir — imagem de fundo própria e janela Windows, decisão do dono 2026-12-18)
+    assert len(ref) == 578                  # 150 da app + 11 web (web_*) + 290 em web_extra.py + 52 em textos_novos.py e tutoriais.py (B5b: +3, web_lp_*; B5c: +8, web_menu_*/web_brevemente; B6: +3, web_cookies_*; B7: +31, err_calendario_*/web_calendario_*/tut_f_calendario_*; B8: +15, err_numeradas_*/web_numeradas_*/tut_f_numeradas_*; B9: +2, web_blog_canal/web_blog_video_abrir; B10: +28, err_cartaz_*/web_cartaz_*/web_precario_logo_cabecalho/tut_f_cartaz_*/win_cartaz_guardar/win_cartaz_abrir — imagem de fundo própria e janela Windows, decisão do dono 2026-12-18; B11.2: +2, resumo_unico_papel/resumo_varios_papel — estimativa de folhas de papel no resumo antes de gerar)
     for lg, textos in TEXTOS.items():
         assert textos.keys() == ref.keys(), lg
 

@@ -235,6 +235,19 @@ def test_calcular_folha_de_uma_rifa(cliente):
     assert mau["erro"] is True and mau["texto"].startswith("✖ ")
 
 
+def test_calcular_resumo_diz_o_papel_em_modo_folha(cliente):
+    # B11.2: no modo folha (sem template de varias rifas) o resumo diz logo quantas folhas desse papel vai gastar
+    s = _pronta(cliente, PDF_UMA)
+    r = cliente.post(f"/api/sessoes/{s}/calcular", json=_campos(), headers={"X-Lingua": "pt"}).json()
+    assert "folhas de papel A4" in r["resumo"]["texto"] and "páginas" not in r["resumo"]["texto"]
+    a3 = cliente.post(f"/api/sessoes/{s}/calcular", json=_campos(papel="A3"), headers={"X-Lingua": "pt"}).json()
+    assert "folhas de papel A3" in a3["resumo"]["texto"]
+    # com template de varias rifas (sem folha) o resumo mantem-se com "páginas" (nao ha formato de papel escolhido)
+    multi = _pronta(cliente, PDF_MULTI)
+    rm = cliente.post(f"/api/sessoes/{multi}/calcular", json=_campos(), headers={"X-Lingua": "pt"}).json()
+    assert "páginas" in rm["resumo"]["texto"] and "folhas de papel" not in rm["resumo"]["texto"]
+
+
 def test_calcular_pede_confirmacao_com_muitas_rifas_por_folha(cliente):
     s = _pronta(cliente, PDF_UMA)
     maximo = cliente.post(f"/api/sessoes/{s}/calcular", json=_campos(papel="A3", margem="0")).json()["folha"]["maximo"]

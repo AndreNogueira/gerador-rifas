@@ -131,3 +131,24 @@ def test_resumo_nao_chama_validar():
 
 def test_resumo_um_numero_so():
     assert pedido.resumo_do_pedido(_tr(inicio=7, fim=7), 5, True)[0] == "1 números · 1 PDF com 1 páginas"
+
+
+# ------------------------------------------------------------------ B11.2: estimativa de folhas de papel
+def test_resumo_com_papel_diz_folhas_em_vez_de_paginas():
+    assert pedido.resumo_do_pedido(_tr(), 5, False, papel="A4") == ("100 números · 1 PDF com 20 folhas de papel A4", False)
+
+
+def test_resumo_com_papel_e_varios_ficheiros():
+    assert pedido.resumo_do_pedido(_tr(por_ficheiro=50), 5, False, papel="A4") == (
+        "100 números · 2 PDF(s) · 20 folhas de papel A4 no total", False)
+
+
+def test_resumo_sem_papel_mantem_paginas():
+    # omitir `papel` (ou "") mantem exatamente o texto de antes do B11.2
+    assert pedido.resumo_do_pedido(_tr(), 5, False, papel="") == pedido.resumo_do_pedido(_tr(), 5, False)
+
+
+def test_resumo_aviso_de_multiplo_ignora_papel():
+    # o aviso de multiplo so acontece com template, onde nao ha formato de papel escolhido
+    assert pedido.resumo_do_pedido(_tr(por_ficheiro=12), 5, True, papel="A4") == (
+        "O máximo por ficheiro tem de ser múltiplo de 5.", True)
