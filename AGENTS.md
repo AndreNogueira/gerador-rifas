@@ -174,6 +174,7 @@ cd src ; python -m core ../app/exemplos <pasta_saida>        # auto-teste sem ja
 - Antes de abrir PR: correr `powershell -File scripts/verificar.ps1` (e `-Docker` / `-E2e` conforme aplicável).
 - Merge **apenas com CI verde**, em *Squash and merge* (`main` verde dispara `deploy.yml`; rollback faz-se via `git revert` em novo PR).
 - **Autorização permanente do utilizador (desde 2026-11-08):** commits, push, criação de PRs e squash merge (só com o CI todo verde) estão autorizados sem pedir confirmação a cada passo. **Pedir sempre confirmação antes de:** `force-push`, apagar releases ou branches de terceiros, publicar o `.exe` ou mexer em segredos.
+- **Bug encontrado fora do âmbito da tarefa atual (desde 2026-12-18):** abrir sempre uma *issue* no GitHub a descrevê-lo (ficheiro/linha, como reproduzir, impacto e, se for óbvia, uma sugestão de correção) — autorização permanente, sem pedir confirmação. **Não corrigir esse bug dentro do PR em curso** (mistura âmbitos e atrasa o merge), a menos que seja trivial (1–2 linhas) e o dono peça explicitamente. A *issue* é o registo para corrigir depois, em `main` ou na branch que fizer sentido.
 
 ---
 
