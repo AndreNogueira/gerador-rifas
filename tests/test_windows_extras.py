@@ -165,3 +165,25 @@ def test_etiquetas_numeradas_dos_campos_da_janela():
     d = etiquetas.desenho_numerada(sugerido)
     assert etiquetas.criar_template_numerada(d).startswith(b"%PDF") and etiquetas.por_folha(d.largura, d.altura) == 44
     assert etiquetas.criar_algarismos_numerada().startswith(b"%PDF")
+
+
+# ------------------------------------------------------------------ calendário de atividades (B7)
+def test_calendario_da_janela_windows_o_mesmo_dicionario_do_site():
+    """A janela «Calendário de atividades» (app/extras.Calendario) monta o mesmo dicionário do site e passa-o a `calendario_atividades.de_dict`:
+    começa pelo exemplo do `core`, avisa das atividades que se cruzam no mesmo local e grava o PDF com `criar_pdf`."""
+    from dataclasses import asdict
+
+    from core import calendario_atividades as ca
+    ex = ca.exemplo("pt")
+    d = asdict(ex)
+    d["dias"], d["atividades"] = list(d["dias"]), [{**a, "dias": list(a["dias"])} for a in d["atividades"]]
+    c = ca.de_dict(d, "pt")
+    assert c == ex
+    assert ca.criar_pdf(c).startswith(b"%PDF")
+    assert ca.sobreposicoes(c) == []
+    d["atividades"].append({"nome": "Concerto", "inicio": "22:00", "fim": "23:00", "local": "palco", "dias": [0], "destaque": False})
+    assert ca.sobreposicoes(ca.de_dict(d, "pt")) == [(0, "Arraial com música", "Concerto")]
+    d["atividades"].append({"nome": "Sem dia", "inicio": "10:00", "fim": "", "local": "", "dias": [], "destaque": False})
+    with pytest.raises(core.ErroRifas) as e:
+        ca.validar(ca.de_dict(d, "pt"))
+    assert e.value.chave == "err_calendario_atividades"

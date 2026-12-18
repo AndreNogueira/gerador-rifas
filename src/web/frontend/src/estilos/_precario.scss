@@ -421,3 +421,67 @@
     }
   }
 }
+
+// B7: o calendário de atividades usa a grelha do preçário (editor à esquerda, pré-visualização à direita); só as linhas dos dias e das atividades são suas
+.calendario-atividades {
+  .calendario-tipo {
+    border: 0;
+    padding: 0;
+    margin: 0 0 8px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 18px;
+  }
+  .calendario-lista {
+    list-style: none;
+    padding: 0;
+    margin: 8px 0 12px;
+    display: grid;
+    gap: 12px;
+  }
+  .calendario-linha {
+    display: grid;
+    gap: 10px;
+    align-items: end;
+    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
+    > label {
+      display: grid;
+      gap: 4px;
+    }
+  }
+  .calendario-atividade {
+    border: var(--borda) solid var(--linha);
+    border-radius: var(--raio-c);
+    padding: 8px 10px;
+    .calendario-nome {
+      grid-column: 1 / -1;
+    }
+  }
+  .calendario-dias-da-atividade {
+    border: 0;
+    padding: 0;
+    margin: 6px 0 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 14px;
+    legend {
+      padding: 0;
+      font-weight: 700;
+    }
+    .precario-caixa {
+      margin: 4px 0;
+    }
+  }
+  .calendario-acoes-atividade {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .calendario-aviso {
+    border-left: 4px solid var(--destaque);
+    padding: 4px 10px;
+    margin: 8px 0;
+  }
+}

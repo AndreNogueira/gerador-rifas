@@ -1,0 +1,158 @@
+/**
+ * A lógica do calendário de atividades (`CalendarioAtividades.tsx`, bloco B7), sem estado nem DOM: os nomes dos dias da semana (do `Intl`, na língua
+ * do site), as horas e o aviso de sobreposições, o mesmo de `core/calendario_atividades.py::sobreposicoes` (o PDF desenha-se na mesma: pode ser de
+ * propósito). O nome do ficheiro não é `calendario.ts` porque esse já existe (o calendário da data do sorteio) e, no Windows, `Calendario.tsx` e
+ * `calendario.ts` seriam o mesmo ficheiro.
+ */
+import type { AtividadeCalendario, DiaCalendario, PedidoCalendario } from "./api";
+import { dataNumerica, localeDoCalendario, msDeIso } from "./calendario";
+
+/** Os mesmos limites de `core/calendario_atividades.py`. */
+export const MAX_DIAS = 14;
+export const MAX_ATIVIDADES = 150;
+export const MAX_NOME = 50;
+export const MAX_LOCAL = 30;
+export const MAX_DIA = 30;
+/** Minutos que uma atividade sem hora de fim ocupa (`DURACAO_SEM_FIM`). */
+export const DURACAO_SEM_FIM = 60;
+
+const HORA = /^([01]?\d|2[0-3]):([0-5]\d)$/;
+
+/** `HH:MM` em minutos desde a meia-noite, ou `NaN` se não é uma hora de 00:00 a 23:59. */
+export function minutos(hora: string): number {
+  const m = HORA.exec(hora.trim());
+  return m ? Number(m[1]) * 60 + Number(m[2]) : Number.NaN;
+}
+
+/** [início, fim] em minutos: um fim menor do que o início acaba no dia seguinte; sem fim, `DURACAO_SEM_FIM` minutos. */
+export function intervalo(a: AtividadeCalendario): [number, number] {
+  const i = minutos(a.inicio);
+  if (!a.fim.trim()) return [i, i + DURACAO_SEM_FIM];
+  const f = minutos(a.fim);
+  return [i, f > i ? f : f + 24 * 60];
+}
+
+/** Os 7 nomes dos dias da semana na língua do site, de segunda a domingo (com maiúscula: «Segunda-feira»). */
+export function nomesDaSemana(lingua: string): string[] {
+  const f = new Intl.DateTimeFormat(localeDoCalendario(lingua), { weekday: "long", timeZone: "UTC" });
+  // 1 de janeiro de 2024 foi uma segunda-feira
+  return Array.from({ length: 7 }, (_, k) => {
+    const nome = f.format(new Date(Date.UTC(2024, 0, 1 + k)));
+    return nome.charAt(0).toLocaleUpperCase(localeDoCalendario(lingua)) + nome.slice(1);
+  });
+}
+
+/** O dia da semana (0 = segunda … 6 = domingo) de um dia: o da data, se a tem. */
+export function diaDaSemana(d: DiaCalendario): number {
+  const ms = msDeIso(d.data);
+  return Number.isNaN(ms) ? d.semana : (new Date(ms).getUTCDay() + 6) % 7;
+}
+
+/** O nome com que o dia aparece na interface: o escrito pela pessoa, ou o dia da semana (e a data, se a tem). */
+export function nomeDoDia(d: DiaCalendario, lingua: string): string {
+  if (d.titulo.trim()) return d.titulo.trim().replace(/\s+/g, " ");
+  const nome = nomesDaSemana(lingua)[diaDaSemana(d)] ?? "";
+  return d.data && !Number.isNaN(msDeIso(d.data)) ? `${nome}, ${dataNumerica(lingua, d.data)}` : nome;
+}
+
+const normalizar = (s: string) => s.trim().replace(/\s+/g, " ").toLocaleLowerCase();
+
+/** As atividades que se cruzam no mesmo dia **e no mesmo local** (sem local não conta): [{dia (índice), a, b}], pela ordem dos dias e das horas. */
+export function sobreposicoes(p: PedidoCalendario): { dia: number; a: string; b: string }[] {
+  const achadas: { dia: number; a: string; b: string }[] = [];
+  p.dias.forEach((_, i) => {
+    const doDia = p.atividades
+      .filter(
+        (a) =>
+          a.dias.includes(i) &&
+          !Number.isNaN(minutos(a.inicio)) &&
+          (!a.fim.trim() || !Number.isNaN(minutos(a.fim))),
+      )
+      .map((a) => ({ a, iv: intervalo(a) }))
+      .sort((x, y) => x.iv[0] - y.iv[0] || x.iv[1] - y.iv[1]);
+    doDia.forEach((x, k) => {
+      for (const y of doDia.slice(k + 1)) {
+        const lx = normalizar(x.a.local);
+        if (!lx || lx !== normalizar(y.a.local)) continue;
+        if (x.iv[0] < y.iv[1] && y.iv[0] < x.iv[1])
+          achadas.push({ dia: i, a: x.a.nome.trim(), b: y.a.nome.trim() });
+      }
+    });
+  });
+  return achadas;
+}
+
+/** Tira um dia do calendário: as atividades deixam de o ter e os índices dos dias seguintes descem um. */
+export function removerDia(p: PedidoCalendario, i: number): PedidoCalendario {
+  return {
+    ...p,
+    dias: p.dias.filter((_, k) => k !== i),
+    atividades: p.atividades.map((a) => ({
+      ...a,
+      dias: a.dias.filter((d) => d !== i).map((d) => (d > i ? d - 1 : d)),
+    })),
+  };
+}
+
+/** Passa de semana tipo a dias com data (ou ao contrário): os dias mantêm-se, só ganham (ou perdem) a data. */
+export function mudarTipoDeDias(p: PedidoCalendario, comDatas: boolean, hoje: string): PedidoCalendario {
+  const base = msDeIso(hoje);
+  return {
+    ...p,
+    dias: p.dias.map((d, k) =>
+      comDatas
+        ? { ...d, data: d.data || new Date(base + k * 86_400_000).toISOString().slice(0, 10) }
+        : { ...d, semana: diaDaSemana(d), data: "" },
+    ),
+  };
+}
+
+/** O calendário com que a página abre: sexta, sábado e domingo, com uma atividade (para a pré-visualização aparecer logo). */
+export function inicial(titulo: string, atividade: string): PedidoCalendario {
+  return {
+    dias: [
+      { semana: 4, data: "", titulo: "" },
+      { semana: 5, data: "", titulo: "" },
+      { semana: 6, data: "", titulo: "" },
+    ],
+    atividades: [
+      { nome: atividade, inicio: "10:00", fim: "12:00", local: "", dias: [0, 1], destaque: false },
+    ],
+    titulo,
+    subtitulo: "",
+    rodape: "",
+    desenho: "arraial",
+    cores: ["", "", ""],
+    formato: "A4",
+    orientacao: "vertical",
+    disposicao: "lista",
+    mostrar_fim: true,
+    mostrar_local: true,
+    domingo_primeiro: false,
+  };
+}
+
+/** Um rascunho guardado no browser só serve se tiver a forma certa (uma versão antiga ou estragada dá o calendário inicial). */
+export function rascunhoValido(x: unknown): x is PedidoCalendario {
+  if (!x || typeof x !== "object") return false;
+  const p = x as Partial<PedidoCalendario>;
+  return (
+    Array.isArray(p.dias) &&
+    Array.isArray(p.atividades) &&
+    Array.isArray(p.cores) &&
+    p.cores.length === 3 &&
+    typeof p.titulo === "string" &&
+    typeof p.desenho === "string" &&
+    p.dias.every(
+      (d) => d && typeof d.semana === "number" && typeof d.data === "string" && typeof d.titulo === "string",
+    ) &&
+    p.atividades.every(
+      (a) =>
+        a &&
+        typeof a.nome === "string" &&
+        typeof a.inicio === "string" &&
+        typeof a.fim === "string" &&
+        Array.isArray(a.dias),
+    )
+  );
+}

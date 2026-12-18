@@ -746,6 +746,45 @@ const CENAS: Cena[] = [
     },
   },
   {
+    id: "calendario",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/calendario-de-atividades" : `/${lg}/calendario-de-atividades`);
+      await expect(page.getByTestId("calendario-previa")).toBeVisible();
+      await legenda(page, T("Calendário de atividades", "Activity calendar"), 2000);
+      await escrever(page, page.getByTestId("calendario-titulo"), T("Festa de Verão", "Summer Fair"));
+      await escrever(
+        page,
+        page.getByTestId("calendario-atividade-0-nome"),
+        T("Torneio de futebol", "Football tournament"),
+      );
+      await escrever(page, page.getByTestId("calendario-atividade-0-local"), T("Campo", "Pitch"));
+      await legenda(
+        page,
+        T("Cada atividade escreve-se uma só vez", "Each activity is typed only once"),
+        2000,
+      );
+      await clicar(page, page.getByTestId("calendario-mais-atividade"));
+      await escrever(
+        page,
+        page.getByTestId("calendario-atividade-1-nome"),
+        T("Arraial com música", "Live music"),
+      );
+      await escrever(page, page.getByTestId("calendario-atividade-1-inicio"), "21:30");
+      await escrever(page, page.getByTestId("calendario-atividade-1-fim"), "01:00");
+      await clicar(page, page.getByTestId("calendario-atividade-1-dia-1"));
+      await clicar(page, page.getByTestId("calendario-atividade-1-destaque"));
+      await legenda(page, T("E marcam-se os dias em que acontece", "Then tick the days it happens on"), 2400);
+      await ir(page, page.getByTestId("calendario-previa"));
+      await legenda(page, T("A pré-visualização acompanha", "The preview follows along"), 2400);
+      await clicar(page, page.getByTestId("calendario-disposicao"));
+      await page.getByTestId("calendario-disposicao").selectOption("grelha");
+      await ir(page, page.getByTestId("calendario-previa"));
+      await legenda(page, T("Ou como grelha horária", "Or as a timetable grid"), 2800);
+      await ir(page, page.getByTestId("calendario-pdf"));
+      await legenda(page, T("Pronto a imprimir em PDF", "Ready to print as a PDF"), 2400);
+    },
+  },
+  {
     id: "guardar",
     template: VARIAS,
     rodar: async (page, T) => {

@@ -62,6 +62,12 @@ CHAVES: dict[str, dict[str, str]] = {
         "id": "Hitung keuntungan undian: biaya hadiah, biaya lain, harga tiket, dan berapa yang diperkirakan terjual. Gratis, di peramban.",
         "vi": "Tính lợi nhuận của vé số: chi phí giải thưởng, chi phí khác, giá vé và số vé dự kiến bán được. Miễn phí, ngay trên trình duyệt.",
     },
+    "d_calendario": {
+        "ca": "Feu el calendari d'activitats d'una festa o l'horari setmanal d'un club: dies, hores i llocs, en llista o graella. PDF gratuït.",
+        "uk": "Складіть календар занять свята або тижневий розклад клубу: дні, час і місця, списком або сіткою. Безкоштовний PDF.",
+        "id": "Buat kalender kegiatan sebuah pesta atau jadwal mingguan klub: hari, jam, dan tempat, dalam daftar atau kisi. PDF gratis.",
+        "vi": "Lập lịch hoạt động cho một lễ hội hoặc thời khóa biểu hằng tuần của câu lạc bộ: ngày, giờ và địa điểm, dạng danh sách hoặc lưới. PDF miễn phí.",
+    },
     "d_guia_escolas": {
         "ca": "Com fer una rifa per a l'escola: dissenyar les butlletes, una sèrie per classe, imprimir i retallar, controlar vendes i fer un sorteig verificable.",
         "uk": "Як провести лотерею для школи: створити квитки, одна серія на клас, друк і різання, облік продажів і перевірюваний розіграш для родин.",

@@ -66,6 +66,9 @@ FUNCIONALIDADES = (
     Funcionalidade("pedido", ("windows",), "", ("win_m_extras", "win_guardar_pedido")),         # o site tem «guardar» (copiar ligação)
     # a calculadora e uma ferramenta de planeamento so do site (aritmetica pura, sem motor nem template): nao ha equivalente na app Windows
     Funcionalidade("calculadora", ("web",), "web_calculadora"),
+    # B7: o calendario de atividades. A app Windows ja o tem (menu «Extras», `app/extras.py::Calendario`), mas a plataforma "windows" so entra aqui
+    # com o video `windows_calendario_<lg>.mp4` gravado (`fazer_videos_windows.py`, so em Windows: sub-bloco B7-local)
+    Funcionalidade("calendario", ("web",), "web_calendario_titulo"),
 )
 
 

@@ -14,7 +14,7 @@ const ficheiros = readdirSync(assets);
 const erros = [];
 
 // as únicas partes que se carregam à parte (o nome do ficheiro leva o da página: `Admin-<hash>.js`); uma parte nova tem de se acrescentar aqui de propósito
-const PARTES = ["Admin", "Editor", "Precario", "Sorteio", "Calculadora"];
+const PARTES = ["Admin", "Editor", "Precario", "Sorteio", "Calculadora", "CalendarioAtividades"];
 // os pedaços que o principal e as partes partilham (o runtime do JSX, e por vezes outro módulo pequeno que o empacotador decida
 // separar, como o i18n, quando há páginas preguiçosas a mais): ficam à parte e o index.html liga-os com `modulepreload` (única ligação permitida)
 const COMUNS = ["jsx-runtime", "i18n", "rolldown-runtime"];
