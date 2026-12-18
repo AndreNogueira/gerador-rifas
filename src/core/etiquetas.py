@@ -424,3 +424,17 @@ def numeradas_de_dict(d: dict) -> tuple[str, editor.Desenho]:
             campos[k] = float(d[k])
     e = Numerada(**campos)
     return (e.formato if e.formato in FORMATOS_NUMERADAS else FORMATO_LIVRE), desenho_numerada(e)
+
+
+def ler_mm(texto: str) -> float:
+    """Uma medida escrita à mão («50», «30,5»); o que não é número vira 0 (o aviso dos limites, `err_numeradas_tamanho`, diz o resto)."""
+    try:
+        return float(str(texto).strip().replace(",", "."))
+    except ValueError:
+        return 0.0
+
+
+def numerada_de_campos(formato: str, largura: str, altura: str, estilo: str, titulo: str, texto: str, cor: str) -> Numerada:
+    """A etiqueta dos campos de texto da app Windows (os mesmos do site): só com o formato «livre» contam a largura e a altura."""
+    livre = formato == FORMATO_LIVRE
+    return Numerada(formato, ler_mm(largura) if livre else 0.0, ler_mm(altura) if livre else 0.0, estilo, titulo, texto, (cor or "").lower())

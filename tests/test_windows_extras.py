@@ -152,3 +152,16 @@ def test_visual_no_config():
     assert "visual" not in config.preferencias({"visual": "nao-existe"}) and "visual" not in config.preferencias({})
     base = dict(lingua="pt", tema="system", algarismos="", saida="", inicio="1", fim="9", digitos="4", max_ficheiro="3", modo="varios", papel="A4", margem="5")
     assert "visual" not in config.para_gravar(**base) and config.para_gravar(**base, visual="natal")["visual"] == "natal"
+
+
+# ------------------------------------------------------------------ etiquetas numeradas (B8): os campos da janela «Extras → Etiquetas numeradas»
+def test_etiquetas_numeradas_dos_campos_da_janela():
+    from core import etiquetas
+    e = etiquetas.numerada_de_campos("livre", " 30,5 ", "20", "faixa", "Bengaleiro", "", "#AA0000")
+    assert (e.formato, e.largura_mm, e.altura_mm, e.estilo, e.titulo, e.cor) == ("livre", 30.5, 20.0, "faixa", "Bengaleiro", "#aa0000")
+    sugerido = etiquetas.numerada_de_campos("48x25", "999", "abc", "moldura", "", "", etiquetas.COR_NUMERADA)
+    assert (sugerido.largura_mm, sugerido.altura_mm) == (0.0, 0.0) and sugerido.tamanho_mm() == (48.0, 25.0)   # as medidas só contam com «livre»
+    assert erro_de(etiquetas.desenho_numerada, etiquetas.numerada_de_campos("livre", "abc", "20", "moldura", "", "", "#000000"))[1] == "err_numeradas_tamanho"
+    d = etiquetas.desenho_numerada(sugerido)
+    assert etiquetas.criar_template_numerada(d).startswith(b"%PDF") and etiquetas.por_folha(d.largura, d.altura) == 44
+    assert etiquetas.criar_algarismos_numerada().startswith(b"%PDF")
