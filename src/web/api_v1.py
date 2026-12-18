@@ -70,8 +70,42 @@ class Item(BaseModel):
     cut_marks: bool = Field(False, description="Cut marks in the sheet margins (single-ticket templates).")
 
 
+class VoucherDesign(BaseModel):
+    """Generate the batch's template/digits as numbered vouchers (`core/vales.py`, same design as the site's `/precario` page) instead of
+    uploading `PUT /batches/{id}/template` and `/digits`: every item is then numbered on this voucher."""
+    design: str = Field("arraial", max_length=20, description="Voucher design id, as offered on the site's `/precario` page.")
+    title: str = Field("", max_length=core.vales.MAX_TITULO + 10)
+    organization: str = Field("", max_length=core.vales.MAX_ORGANIZACAO + 10)
+    currency: str = Field("", max_length=core.vales.MAX_MOEDA + 10, description="Made-up currency name, e.g. for a fair's play money.")
+    currency_plural: str = Field("", max_length=core.vales.MAX_MOEDA + 10)
+    amount: int = Field(1, ge=-1000, le=1000, description="Value of one voucher, in that currency.")
+    note: str = Field("", max_length=core.vales.MAX_NOTA + 10)
+
+    def campos(self) -> dict:
+        return {"desenho": self.design, "titulo": self.title, "organizacao": self.organization, "moeda": self.currency,
+                "moeda_plural": self.currency_plural, "quantidade": self.amount, "nota": self.note}
+
+
+class LabelDesign(BaseModel):
+    """Generate the batch's template/digits as numbered labels (`core/etiquetas.py`) instead of uploading `PUT /batches/{id}/template` and
+    `/digits`. A suggested size/style only — a custom editor drawing is not available through this API."""
+    format: str = Field(core.etiquetas.FORMATO_PADRAO, max_length=10, description='A suggested format id (e.g. "65x35"), or "livre" with `width_mm`/`height_mm`.')
+    width_mm: float = Field(0, ge=0, le=1000)
+    height_mm: float = Field(0, ge=0, le=1000)
+    style: str = Field("moldura", max_length=10)
+    title: str = Field("", max_length=core.etiquetas.MAX_TITULO_NUMERADA + 10)
+    text: str = Field("", max_length=core.etiquetas.MAX_TEXTO_NUMERADA + 10)
+    color: str = Field(core.etiquetas.COR_NUMERADA, max_length=7)
+
+    def campos(self) -> dict:
+        return {"formato": self.format, "largura_mm": self.width_mm, "altura_mm": self.height_mm, "estilo": self.style,
+                "titulo": self.title, "texto": self.text, "cor": self.color}
+
+
 class BatchIn(BaseModel):
     items: list[Item] = Field(min_length=1, max_length=100, description="The jobs. The server limits how many (default 20).")
+    voucher: VoucherDesign | None = Field(None, description="Generate numbered vouchers: skip the template/digits upload. At most one of `voucher`/`label`.")
+    label: LabelDesign | None = Field(None, description="Generate numbered labels: skip the template/digits upload. At most one of `voucher`/`label`.")
 
 
 class FileState(BaseModel):
@@ -109,6 +143,21 @@ class Usage(BaseModel):
     used_today_numbers: int
     remaining_today_numbers: int
     active_batches: int
+    requests_per_minute_limit: int
+    requests_remaining_this_minute: int
+
+
+class DryRunItem(BaseModel):
+    index: int
+    name: str
+    numbers: int
+
+
+class DryRunOut(BaseModel):
+    """Resultado de `POST /batches?dry_run=true`: so a validacao (nada e criado, nenhuma vaga de lote e gasta)."""
+    dry_run: bool = True
+    items: list[DryRunItem]
+    numbers_total: int
 
 
 # ====================================================================== estado em memoria dos lotes
@@ -141,11 +190,14 @@ class Lote:
 class Lotes:
     def __init__(self):
         self._todos: dict = {}
+        self._idem: dict[tuple[str, str], str] = {}                    # (chave, Idempotency-Key) -> id do lote
 
     def limpar(self, serv: rotas.Servico) -> None:
         """Esquece os lotes cuja sessao ja foi apagada (inatividade, reinicio do servidor)."""
         for i in [i for i, l in self._todos.items() if serv.sessoes.obter(l.sessao) is None]:
             del self._todos[i]
+        for k in [k for k, i in self._idem.items() if i not in self._todos]:
+            del self._idem[k]
 
     def ativos_da_chave(self, chave: str) -> int:
         return sum(1 for l in self._todos.values() if l.chave == chave)
@@ -159,6 +211,15 @@ class Lotes:
 
     def remover(self, id_: str) -> None:
         self._todos.pop(id_, None)
+
+    def idempotente(self, chave: str, chave_idem: str) -> str | None:
+        """O id do lote ja criado para esta (chave, Idempotency-Key), se ainda existir."""
+        return self._idem.get((chave, chave_idem))
+
+    def registar_idem(self, chave: str, chave_idem: str, id_lote: str) -> None:
+        if len(self._idem) > 5000:                                     # nao crescer sem limite (chaves pouco disciplinadas)
+            self._idem.clear()
+        self._idem[(chave, chave_idem)] = id_lote
 
 
 # ====================================================================== dependencias
@@ -182,6 +243,7 @@ def chave_atual(request: Request, valor: str | None = Security(_cabecalho_chave)
         if not serv.limitador.permitir(rotas._ip(request), "v1-falha", 20):
             raise ErroApi(429, "Too many failed attempts: wait a minute.", "aviso")
         raise ErroApi(401, "Missing or invalid API key (header X-API-Key).", "erro")
+    request.state.chave_id = info.id                        # para os cabecalhos X-RateLimit-* (middleware, abaixo)
     if not serv.limitador.permitir(info.id, "v1", config.api_pedidos_por_min()):
         serv.metricas.evento("api_v1", "limite_pedidos")
         raise ErroApi(429, f"Too many requests: at most {config.api_pedidos_por_min()} per minute per key.", "aviso")
@@ -222,6 +284,24 @@ def _contar(it: ItemEstado, lg: str, indice: int) -> int:
             return n
     except core.ErroRifas as e:
         raise ErroApi(422, f"[items/{indice}] {e.em(lg)}", "aviso") from None
+
+
+async def _gerar_desenho(serv: rotas.Servico, s, pasta: Path, corpo: "BatchIn", lg: str) -> None:
+    """`voucher`/`label` (a API): gera o template e os algarismos no servidor, como `rotas_vales.use`/`rotas_etiquetas.use` fazem no site."""
+    try:
+        with i18n.com_lingua(lg):
+            if corpo.voucher is not None:
+                v = core.vales.de_dict(corpo.voucher.campos())
+                template, algarismos = core.vales.criar_template(v), core.vales.criar_algarismos()
+            else:
+                _, desenho = core.etiquetas.numeradas_de_dict(corpo.label.campos())
+                template, algarismos = core.etiquetas.criar_template_numerada(desenho), core.etiquetas.criar_algarismos_numerada()
+    except core.ErroRifas as e:
+        raise ErroApi(422, e.em(lg), "aviso") from None
+    rotas._save(serv, s, "template.pdf", template, lg)
+    rotas._save(serv, s, "algarismos.pdf", algarismos, lg)
+    s.tpl_nome, s.alg_nome = "template.pdf", "algarismos.pdf"
+    await rotas._analyze(s, serv, pasta, lg)
 
 
 def _estado_ficheiro(f) -> FileState:
@@ -329,26 +409,69 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
         serv.metricas.evento("erro_http", str(e.estado), e.tipo)
         return JSONResponse({"detail": e.texto, "tipo": e.tipo}, status_code=e.estado)
 
+    @api.middleware("http")
+    async def _cabecalhos_limite(request: Request, call_next):
+        """`X-RateLimit-*` em toda a resposta autenticada (nao so ao bater no 429): convencao comum (GitHub/Stripe)."""
+        resposta = await call_next(request)
+        chave_id = getattr(request.state, "chave_id", None)
+        if chave_id is not None:
+            maximo = config.api_pedidos_por_min()
+            restantes, reset = serv.limitador.restantes(chave_id, "v1", maximo)
+            resposta.headers["X-RateLimit-Limit"] = str(maximo)
+            resposta.headers["X-RateLimit-Remaining"] = str(restantes)
+            resposta.headers["X-RateLimit-Reset"] = str(reset)
+        return resposta
+
     seguro = [Depends(chave_atual)]
 
-    @api.post("/batches", response_model=BatchOut, status_code=201, dependencies=seguro, tags=["batches"], summary="Create a batch")
-    def criar(corpo: BatchIn, info: InfoChave = Depends(chave_atual), todos: Lotes = Depends(lotes), lg: str = Depends(lingua)) -> BatchOut:
-        """Declares the jobs. Nothing is generated yet: upload the template and the digits, then start."""
+    @api.post("/batches", response_model=BatchOut | DryRunOut, status_code=201, dependencies=seguro, tags=["batches"], summary="Create a batch")
+    async def criar(corpo: BatchIn, request: Request, dry_run: bool = False, info: InfoChave = Depends(chave_atual), todos: Lotes = Depends(lotes),
+                    lg: str = Depends(lingua)) -> BatchOut | DryRunOut:
+        """Declares the jobs. Nothing is generated yet: upload the template and the digits, then start — unless `voucher` or `label` is set,
+        which generates them right away (no upload needed).
+
+        `?dry_run=true` only validates the items (name, range, prefixes, limits): nothing is created, no batch slot is spent. An
+        `Idempotency-Key` header makes a retried request return the same batch instead of creating a duplicate one."""
         if len(corpo.items) > config.max_itens_lote():
             raise ErroApi(422, f"At most {config.max_itens_lote()} items per batch.", "aviso")
+        if corpo.voucher is not None and corpo.label is not None:
+            raise ErroApi(422, "At most one of `voucher`/`label`.", "aviso")
         todos.limpar(serv)
-        if todos.ativos_da_chave(info.id) >= config.api_lotes_ativos():
+        chave_idem = request.headers.get("idempotency-key", "").strip()[:200]
+        if not dry_run and chave_idem:
+            id_existente = todos.idempotente(info.id, chave_idem)
+            if id_existente is not None:
+                lote, s, pasta = _lote(id_existente, info, serv, todos)
+                return _vista(lote, s, pasta, lg)
+        if not dry_run and todos.ativos_da_chave(info.id) >= config.api_lotes_ativos():
             raise ErroApi(429, f"At most {config.api_lotes_ativos()} active batches per key: delete one first.", "aviso")
         itens = [ItemEstado(item=x, campos=_campos(x)) for x in corpo.items]
         for i, it in enumerate(itens):
             it.numeros = _contar(it, lg, i)
-        if sum(it.numeros for it in itens) > config.max_numeros_lote():
+        total = sum(it.numeros for it in itens)
+        if total > config.max_numeros_lote():
             raise ErroApi(422, f"At most {config.max_numeros_lote()} numbers per batch.", "aviso")
+        if dry_run:
+            if corpo.voucher is not None or corpo.label is not None:
+                raise ErroApi(422, "`voucher`/`label` cannot be combined with `dry_run`.", "aviso")
+            serv.metricas.evento("api_v1", "dry_run", v2=len(itens))
+            return DryRunOut(items=[DryRunItem(index=i, name=it.item.name, numbers=it.numeros) for i, it in enumerate(itens)], numbers_total=total)
         s = serv.sessoes.criar()
         if s is None:
             raise rotas._busy(lg)
+        pasta = serv.sessoes.pasta(s)
         lote = Lote(id=secrets.token_urlsafe(12), chave=info.id, sessao=s.id, itens=itens)
         todos.criar(lote)
+        if chave_idem:
+            todos.registar_idem(info.id, chave_idem, lote.id)
+        if corpo.voucher is not None or corpo.label is not None:
+            try:
+                await _gerar_desenho(serv, s, pasta, corpo, lg)
+            except ErroApi:
+                todos.remover(lote.id)
+                serv.sessoes.apagar(s.id)
+                raise
+            serv.metricas.evento("api_v1", "voucher" if corpo.voucher is not None else "label")
         serv.metricas.evento("api_v1", "lote_criado", v2=len(itens))
         return _vista(lote, s, serv.sessoes.pasta(s), lg)
 
@@ -465,8 +588,12 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
 
     @api.get("/usage", response_model=Usage, tags=["account"], summary="Quota and usage of the key")
     def uso(info: InfoChave = Depends(chave_atual), todos: Lotes = Depends(lotes)) -> Usage:
+        """Everything a key needs to self-regulate (stop before a 429, not after): daily quota, active batches, request-rate window."""
         usados, _ = serv.chaves.uso_hoje(info)
+        maximo = config.api_pedidos_por_min()
+        restantes, _ = serv.limitador.restantes(info.id, "v1", maximo)
         return Usage(key_id=info.id, name=info.nome, daily_quota_numbers=info.quota, used_today_numbers=usados,
-                     remaining_today_numbers=max(0, info.quota - usados), active_batches=todos.ativos_da_chave(info.id))
+                     remaining_today_numbers=max(0, info.quota - usados), active_batches=todos.ativos_da_chave(info.id),
+                     requests_per_minute_limit=maximo, requests_remaining_this_minute=restantes)
 
     return api

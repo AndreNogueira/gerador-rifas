@@ -32,6 +32,32 @@ Estados do lote: `waiting_files` → `ready` → `running` (`cancelling`) → `d
 Estados de cada item: `pending`, `queued` (à espera da vez do motor), `running`, `done`, `errors`, `failed`, `cancelled`.
 Fica de fora, por agora: logótipo e QR de verificação por item (só no site e na app Windows).
 
+## Validar sem gastar quota (`dry_run`)
+
+`POST /batches?dry_run=true` valida os itens (nome, intervalo, prefixos, tetos) e devolve `{"dry_run": true, "items": [...], "numbers_total": N}` —
+nada é criado, nenhuma vaga de `API_LOTES_ATIVOS` é gasta. Os mesmos erros 422 de sempre continuam a aparecer. Não aceita `Idempotency-Key`
+(não há nada para repetir).
+
+## Repetir um pedido sem duplicar (`Idempotency-Key`)
+
+Um `POST /batches` com o cabeçalho `Idempotency-Key: <qualquer texto até 200 carateres>` guarda, por chave da API, qual foi o lote criado para
+essa chave de idempotência. Repetir o mesmo pedido (ex.: depois de uma falha de rede, sem saber se chegou a criar o lote) devolve **o mesmo lote**
+em vez de criar um duplicado — mesmo que o corpo do pedido seja diferente da primeira vez. Sem o cabeçalho, cada `POST` cria sempre um lote novo.
+
+## Vales e etiquetas numeradas, sem upload
+
+`POST /batches` aceita `voucher` (campos de `core/vales.py`: `design`, `title`, `organization`, `currency`, `currency_plural`, `amount`, `note`) ou
+`label` (campos de `core/etiquetas.py`: `format`, `width_mm`, `height_mm`, `style`, `title`, `text`, `color`) — nunca os dois no mesmo pedido. Com
+qualquer um, o servidor gera logo o template e os algarismos (o lote nasce já `ready`, sem `PUT .../template` nem `.../digits`) e cada item é
+numerado nesse vale/etiqueta, tal como no site (`/precario`). Um desenho próprio do editor (etiqueta customizada) não está disponível por esta via,
+só os formatos sugeridos. Não combina com `dry_run`.
+
+## Estado da chave e limite de pedidos
+
+`GET /usage` devolve, além da quota diária e dos lotes ativos, a janela de pedidos por minuto (`requests_per_minute_limit`,
+`requests_remaining_this_minute`) — para uma chave se autorregular antes de bater no 429, não só depois. Toda a resposta autenticada leva também
+`X-RateLimit-Limit`, `X-RateLimit-Remaining` e `X-RateLimit-Reset` (segundos até haver vaga), convenção comum (GitHub/Stripe).
+
 ## Limites e defesas (todas por variável de ambiente)
 
 | Variável | Por omissão | O que limita |

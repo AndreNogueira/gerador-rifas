@@ -546,6 +546,19 @@ def test_o_limitador_esquece_com_o_tempo():
     assert lim.permitir("1.1.1.1", "x", 2, agora=61.5)                                  # passou a janela
 
 
+def test_restantes_nao_consome_e_reporta_o_reset():
+    from web.limites import Limitador
+    lim = Limitador()
+    assert lim.restantes("1.1.1.1", "x", 3) == (3, 0)                                   # nunca pedido: tudo por gastar
+    lim.permitir("1.1.1.1", "x", 3, agora=10)
+    assert lim.restantes("1.1.1.1", "x", 3, agora=10) == (2, 0)                         # so espreita, nao consome
+    assert lim.restantes("1.1.1.1", "x", 3, agora=10) == (2, 0)
+    lim.permitir("1.1.1.1", "x", 3, agora=20)
+    lim.permitir("1.1.1.1", "x", 3, agora=30)
+    assert lim.restantes("1.1.1.1", "x", 3, agora=30) == (0, 40)                        # esgotado: falta ate o mais antigo (10) sair da janela de 60s
+    assert lim.restantes("1.1.1.1", "x", 3, agora=71) == (1, 0)                          # o pedido de t=10 ja saiu da janela
+
+
 # ------------------------------------------------------------------ o processo do motor
 def test_motor_recupera_se_o_processo_morrer(cliente, motor):
     s = _pronta(cliente)

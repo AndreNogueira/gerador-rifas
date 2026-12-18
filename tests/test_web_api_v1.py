@@ -122,6 +122,26 @@ def test_muitas_falhas_do_mesmo_ip_dao_429(cliente):
     assert codigos[0] == 401 and codigos[-1] == 429
 
 
+def test_cabecalhos_de_limite_de_taxa_em_toda_a_resposta(cliente, monkeypatch):
+    monkeypatch.setenv("API_PEDIDOS_POR_MIN", "5")
+    r1 = cliente.get("/api/v1/usage", headers=cliente.h)
+    assert r1.headers["x-ratelimit-limit"] == "5" and r1.headers["x-ratelimit-remaining"] == "4" and int(r1.headers["x-ratelimit-reset"]) == 0
+    r2 = cliente.get("/api/v1/usage", headers=cliente.h)
+    assert r2.headers["x-ratelimit-remaining"] == "3"
+    for _ in range(3):
+        cliente.get("/api/v1/usage", headers=cliente.h)
+    esgotado = cliente.get("/api/v1/usage", headers=cliente.h)
+    assert esgotado.status_code == 429 and esgotado.headers["x-ratelimit-remaining"] == "0" and int(esgotado.headers["x-ratelimit-reset"]) > 0
+    sem_chave = cliente.get("/api/v1/usage", headers={"X-API-Key": "rk_" + "z" * 40})
+    assert sem_chave.status_code == 401 and "x-ratelimit-limit" not in sem_chave.headers
+
+
+def test_usage_mostra_a_janela_de_pedidos_por_minuto(cliente, monkeypatch):
+    monkeypatch.setenv("API_PEDIDOS_POR_MIN", "10")
+    u = cliente.get("/api/v1/usage", headers=cliente.h).json()
+    assert u["requests_per_minute_limit"] == 10 and u["requests_remaining_this_minute"] == 9
+
+
 def test_swagger_e_openapi_da_v1_com_o_esquema_de_seguranca(cliente):
     assert cliente.get("/api/v1/docs").status_code == 200
     d = cliente.get("/api/v1/openapi.json").json()
@@ -172,6 +192,37 @@ def test_lote_de_ponta_a_ponta(cliente):
     assert cliente.get("/api/v1/usage", headers=cliente.h).json()["active_batches"] == 0
 
 
+def test_lote_de_vales_numerados_sem_upload(cliente):
+    corpo = _itens((1, 5), per_file=None) | {"voucher": {"design": "arraial", "title": "Festa", "amount": 2, "currency": "ficha", "currency_plural": "fichas"}}
+    r = cliente.post("/api/v1/batches", json=corpo, headers=cliente.h)
+    assert r.status_code == 201 and r.json()["state"] == "ready" and r.json()["template"]["state"] == "ok"           # pronto sem PUT nenhum
+    id_ = r.json()["id"]
+    assert cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h).status_code == 202
+    d = _esperar(cliente, id_)
+    assert d["state"] == "done", d
+
+
+def test_lote_de_etiquetas_numeradas_sem_upload(cliente):
+    corpo = _itens((1, 24), per_file=None) | {"label": {"format": "65x35", "title": "Bengaleiro", "text": "Guarde este talão"}}
+    r = cliente.post("/api/v1/batches", json=corpo, headers=cliente.h)
+    assert r.status_code == 201 and r.json()["state"] == "ready"
+    id_ = r.json()["id"]
+    assert cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h).status_code == 202
+    d = _esperar(cliente, id_)
+    assert d["state"] == "done", d
+
+
+def test_voucher_e_label_juntos_ou_invalidos_dao_422(cliente):
+    corpo = _itens((1, 5)) | {"voucher": {"design": "arraial"}, "label": {"format": "65x35"}}
+    r = cliente.post("/api/v1/batches", json=corpo, headers=cliente.h)
+    assert r.status_code == 422 and "voucher" in r.json()["detail"] and "label" in r.json()["detail"]
+    r = cliente.post("/api/v1/batches", json=_itens((1, 5)) | {"voucher": {"design": "inexistente"}}, headers=cliente.h)
+    assert r.status_code == 422
+    assert cliente.get("/api/v1/usage", headers=cliente.h).json()["active_batches"] == 0                             # nada ficou por limpar
+    r = cliente.post("/api/v1/batches?dry_run=true", json=_itens((1, 5)) | {"voucher": {"design": "arraial"}}, headers=cliente.h)
+    assert r.status_code == 422
+
+
 def test_item_unico_descarrega_o_pdf_direto(cliente):
     id_ = _preparar(cliente, {"items": [dict(name="Só um", first=1, last=8, digits=4)]})
     cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h)
@@ -214,6 +265,30 @@ def test_lotes_ativos_por_chave(cliente, monkeypatch):
     assert [r.status_code for r in ids] == [201, 201, 429]
     cliente.delete(f"/api/v1/batches/{ids[0].json()['id']}", headers=cliente.h)
     assert cliente.post("/api/v1/batches", json=_itens((1, 5)), headers=cliente.h).status_code == 201
+
+
+def test_dry_run_nao_cria_nada_nem_gasta_vaga_de_lote(cliente, monkeypatch):
+    monkeypatch.setenv("API_LOTES_ATIVOS", "1")
+    r = cliente.post("/api/v1/batches?dry_run=true", json=_itens((1, 20), (101, 125)), headers=cliente.h)
+    assert r.status_code == 201 and r.json() == {"dry_run": True, "items": [
+        {"index": 0, "name": "Rifa 0", "numbers": 20}, {"index": 1, "name": "Rifa 1", "numbers": 25}], "numbers_total": 45}
+    assert cliente.get("/api/v1/usage", headers=cliente.h).json()["active_batches"] == 0           # nenhum lote ficou para tras
+    assert cliente.post("/api/v1/batches", json=_itens((1, 5)), headers=cliente.h).status_code == 201     # a vaga continua livre
+    r = cliente.post("/api/v1/batches?dry_run=true", json={"items": [dict(name="x", first=10, last=1)]}, headers=cliente.h)
+    assert r.status_code == 422 and r.json()["detail"].startswith("[items/0]")                     # os erros continuam a aparecer
+
+
+def test_idempotency_key_repete_o_mesmo_lote_sem_duplicar(cliente, monkeypatch):
+    monkeypatch.setenv("API_LOTES_ATIVOS", "10")
+    cab = cliente.h | {"Idempotency-Key": "pedido-1"}
+    r1 = cliente.post("/api/v1/batches", json=_itens((1, 5)), headers=cab)
+    r2 = cliente.post("/api/v1/batches", json=_itens((1, 999)), headers=cab)                       # corpo diferente: ignorado, devolve o 1o
+    assert r1.status_code == r2.status_code == 201 and r1.json()["id"] == r2.json()["id"]
+    assert cliente.get("/api/v1/usage", headers=cliente.h).json()["active_batches"] == 1           # um so lote, nao dois
+    outro = cliente.post("/api/v1/batches", json=_itens((1, 5)), headers=cliente.h | {"Idempotency-Key": "pedido-2"})
+    assert outro.status_code == 201 and outro.json()["id"] != r1.json()["id"]                      # chave diferente: lote novo
+    sem_chave = [cliente.post("/api/v1/batches", json=_itens((1, 5)), headers=cliente.h) for _ in range(2)]
+    assert sem_chave[0].json()["id"] != sem_chave[1].json()["id"]                                  # sem a chave: nunca repete
 
 
 def test_uploads_invalidos_e_fora_de_ordem(cliente):
