@@ -1,0 +1,128 @@
+import { render, screen, waitFor } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { App } from "./App";
+import type { PedidoCartaz } from "./api";
+import { CHAVE_LIGACAO_PRECARIO } from "./Cartaz";
+import { ProvedorI18n } from "./i18n";
+import { ServidorFalso } from "./servidor-falso";
+
+let servidor: ServidorFalso;
+const previas = () => servidor.pedidos.filter((p) => p.url === "/api/cartaz/previa.png");
+const ultimo = () => previas().at(-1)?.corpo as PedidoCartaz;
+
+function montar() {
+  render(
+    <ProvedorI18n>
+      <App />
+    </ProvedorI18n>,
+  );
+}
+
+beforeEach(() => {
+  localStorage.clear();
+  servidor = new ServidorFalso();
+  servidor.instalar();
+  URL.createObjectURL = vi.fn(() => "blob:previa");
+  URL.revokeObjectURL = vi.fn();
+  window.history.pushState({}, "", "/cartaz");
+});
+
+describe("o cartaz da festa", () => {
+  it("abre sem programa nem linhas, e mostra logo a pré-visualização", async () => {
+    montar();
+    expect(await screen.findByTestId("cartaz-previa")).toBeInTheDocument();
+    const p = ultimo();
+    expect(p.programa).toHaveLength(0);
+    expect(p.linhas).toHaveLength(0);
+    expect(document.title).toContain("Cartaz da festa");
+  });
+
+  it("escrever o título, acrescentar uma linha do programa e uma linha livre vai no pedido", async () => {
+    montar();
+    const u = userEvent.setup();
+    await screen.findByTestId("cartaz-previa");
+    await u.type(screen.getByTestId("cartaz-titulo"), "Festa de Verão");
+    await u.click(screen.getByTestId("cartaz-mais-item"));
+    await u.type(screen.getByTestId("cartaz-programa-0-hora"), "21h");
+    await u.type(screen.getByTestId("cartaz-programa-0-atividade"), "Jantar");
+    await u.click(screen.getByTestId("cartaz-mais-linha"));
+    await u.type(screen.getByTestId("cartaz-linha-0-texto"), "Entrada livre");
+    await waitFor(() =>
+      expect(ultimo()).toMatchObject({
+        titulo: "Festa de Verão",
+        programa: [{ hora: "21h", atividade: "Jantar" }],
+        linhas: ["Entrada livre"],
+      }),
+    );
+  });
+
+  it("remover uma linha do programa tira-a do pedido", async () => {
+    montar();
+    const u = userEvent.setup();
+    await screen.findByTestId("cartaz-previa");
+    await u.click(screen.getByTestId("cartaz-mais-item"));
+    await u.type(screen.getByTestId("cartaz-programa-0-atividade"), "Abertura");
+    await waitFor(() => expect(ultimo().programa).toHaveLength(1));
+    await u.click(screen.getByTestId("cartaz-programa-0-remover"));
+    await waitFor(() => expect(ultimo().programa).toHaveLength(0));
+  });
+
+  it("sem uma ligação partilhada do preçário, o atalho não aparece; com ela, usa-a no campo da ligação", async () => {
+    localStorage.setItem(CHAVE_LIGACAO_PRECARIO, "https://exemplo.pt/precario?p=abc");
+    montar();
+    await screen.findByTestId("cartaz-previa");
+    const u = userEvent.setup();
+    await u.click(screen.getByTestId("cartaz-usar-precario"));
+    await waitFor(() => expect(ultimo().link).toBe("https://exemplo.pt/precario?p=abc"));
+    expect(screen.getByTestId("cartaz-link-legenda")).toBeInTheDocument();
+  });
+
+  it("um cartaz que o servidor recusa mostra o aviso e desliga o PDF e o PNG", async () => {
+    servidor.cartazErro = "«नमस्ते» não é um texto válido para o cartaz";
+    montar();
+    const u = userEvent.setup();
+    await u.type(await screen.findByTestId("cartaz-titulo"), "x");
+    expect(await screen.findByTestId("cartaz-erro")).toHaveTextContent("नमस्ते");
+    expect(screen.getByTestId("cartaz-pdf")).toBeDisabled();
+    expect(screen.getByTestId("cartaz-png")).toBeDisabled();
+  });
+
+  it("o formato vai no pedido e o PDF descarrega-se", async () => {
+    montar();
+    const u = userEvent.setup();
+    await screen.findByTestId("cartaz-previa");
+    await u.selectOptions(screen.getByTestId("cartaz-formato"), "A3");
+    await waitFor(() => expect(ultimo()).toMatchObject({ formato: "A3" }));
+    await u.click(screen.getByTestId("cartaz-pdf"));
+    await waitFor(() => expect(servidor.pedidos.some((p) => p.url === "/api/cartaz/pdf")).toBe(true));
+  });
+
+  it("a imagem de fundo escolhida vai no pedido, tira-se e nunca fica no rascunho", async () => {
+    const png = new File([new Uint8Array([137, 80, 78, 71])], "f.png", { type: "image/png" });
+    vi.stubGlobal("createImageBitmap", async () => ({ width: 1200, height: 1600, close: () => undefined }));
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
+      drawImage: () => undefined,
+    } as never);
+    vi.spyOn(HTMLCanvasElement.prototype, "toDataURL").mockReturnValue("data:image/png;base64,FFFF");
+    montar();
+    await screen.findByTestId("cartaz-previa");
+    await userEvent.upload(screen.getByTestId("cartaz-fundo"), png);
+    expect(await screen.findByTestId("cartaz-fundo-mini")).toBeInTheDocument();
+    await waitFor(() => expect(ultimo().fundo).toBe("data:image/png;base64,FFFF"));
+    expect(localStorage.getItem("rifas.cartaz") ?? "").not.toContain("FFFF");
+    await userEvent.click(screen.getByTestId("cartaz-fundo-tirar"));
+    await waitFor(() => expect(ultimo().fundo).toBe(""));
+    vi.unstubAllGlobals();
+  });
+
+  it("«Recomeçar» limpa o rascunho", async () => {
+    montar();
+    const u = userEvent.setup();
+    await screen.findByTestId("cartaz-previa");
+    await u.type(screen.getByTestId("cartaz-titulo"), "Festa de Verão");
+    await waitFor(() => expect(ultimo().titulo).toBe("Festa de Verão"));
+    await u.click(screen.getByTestId("cartaz-recomecar"));
+    await waitFor(() => expect(ultimo().titulo).toBe(""));
+  });
+});

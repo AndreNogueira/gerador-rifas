@@ -20,7 +20,7 @@ from PIL import Image
 
 import ambiente          # noqa: F401  (poe ..\src no sys.path)
 import core
-from core import calendario_atividades, editor, editor_modelo, etiquetas, galeria, i18n, marca, moeda, precario, precario_catalogo, sorteio, vales
+from core import calendario_atividades, cartaz, editor, editor_modelo, etiquetas, galeria, i18n, marca, moeda, precario, precario_catalogo, sorteio, vales
 from core.i18n import t
 from core.tema import hex_para_rgb
 from tema import C, FONTE
@@ -1983,6 +1983,377 @@ class Calendario(Janela):
             return None
         self.l_erro.configure(text="")
         return Path(destino)
+
+    def destroy(self) -> None:
+        if self._espera:
+            self.after_cancel(self._espera)
+            self._espera = None
+        self.token += 1
+        super().destroy()
+
+
+# ------------------------------------------------------------------ cartaz da festa (bloco B10)
+class Cartaz(Janela):
+    """O cartaz da festa na app Windows: a mesma lógica do site (`core.cartaz`) numa janela — título, subtítulo, data/hora, local, um programa
+    estruturado (hora + atividade) e linhas livres, o aspeto (os 24 desenhos da galeria/preçário) com cores e logótipo opcionais, uma imagem de fundo
+    própria opcional (nunca se guarda, como o logótipo) e um QR opcional para qualquer ligação https://. A pré-visualização desenha-se no worker da
+    app (o PDFium só corre lá) e chega por `App._ev_cartaz`; «Guardar PDF»/«Guardar imagem» gravam o cartaz inteiro, e o ficheiro `.cartaz` guarda só
+    os campos (nunca o logótipo nem o fundo). Começa pelo exemplo do `core` (o mesmo do site)."""
+
+    def __init__(self, app):
+        super().__init__(app, t("web_cartaz_titulo"), 1120, 760)
+        self.lingua = i18n.atual()
+        self.token = 0
+        self._espera = None
+        self._foto = None
+        self._a_aplicar = False
+        self.programa: list[dict] = []          # {hora, atividade}: StringVar
+        self.linhas: list[tk.StringVar] = []
+        self.cores = ["", "", ""]               # as cores mudadas (principal, destaque, papel; vazio = a do desenho)
+        self.logo = b""                         # o logótipo (já reduzido): só vive nesta janela, nunca no ficheiro .cartaz
+        self.fundo = b""                        # a imagem de fundo própria (já reduzida): também só vive nesta janela, nunca se guarda
+        self.v_titulo, self.v_subtitulo, self.v_data_hora, self.v_local = (tk.StringVar() for _ in range(4))
+        self.v_desenho = tk.StringVar(value="quermesse")
+        self.v_formato = tk.StringVar(value="A4")
+        self.v_logo_lugar = tk.StringVar()
+        self._logo_lugares = {l: t(f"web_precario_logo_{l}") for l in cartaz.LOGO_LUGARES}
+        self.v_logo_lugar.set(self._logo_lugares["cabecalho"])
+        self.v_link, self.v_link_legenda = tk.StringVar(), tk.StringVar()
+        self.grid_columnconfigure(1, weight=1)
+        self.grid_rowconfigure(0, weight=1)
+        esq = ctk.CTkScrollableFrame(self, fg_color="transparent", width=460)
+        esq.grid(row=0, column=0, sticky="ns", padx=(14, 0), pady=12)
+        self.etiqueta(esq, t("web_cartaz_intro"), wraplength=440).pack(fill="x", pady=(0, 6))
+        for var, rotulo in ((self.v_titulo, "web_precario_campo_titulo"), (self.v_subtitulo, "web_cartaz_subtitulo"),
+                            (self.v_data_hora, "web_cartaz_data_hora"), (self.v_local, "web_cartaz_local")):
+            self.etiqueta(esq, t(rotulo)).pack(fill="x")
+            app._entrada(esq, var).pack(fill="x", pady=(0, 6))
+        self.etiqueta(esq, t("web_cartaz_programa"), suave=False).pack(fill="x", pady=(6, 0))
+        self.f_programa = ctk.CTkFrame(esq, fg_color="transparent")
+        self.f_programa.pack(fill="x")
+        app._botao(esq, t("web_cartaz_mais_item"), self._mais_item, height=32).pack(anchor="w", pady=(2, 8))
+        self.etiqueta(esq, t("web_cartaz_linhas_livres"), suave=False).pack(fill="x", pady=(6, 0))
+        self.f_linhas = ctk.CTkFrame(esq, fg_color="transparent")
+        self.f_linhas.pack(fill="x")
+        app._botao(esq, t("web_cartaz_mais_linha"), self._mais_linha, height=32).pack(anchor="w", pady=(2, 8))
+        self.etiqueta(esq, t("web_precario_aspeto")).pack(fill="x", pady=(6, 0))
+        self.m_desenho = self._menu(esq, [d.nome for d in cartaz.DESENHOS], self._mudar_desenho)
+        self.m_desenho.pack(fill="x", pady=(0, 6))
+        self.etiqueta(esq, t("web_precario_formato")).pack(fill="x")
+        self._menu(esq, list(cartaz.FORMATOS), lambda _: self._agendar(0), variavel=self.v_formato).pack(fill="x", pady=(0, 6))
+        self.etiqueta(esq, t("web_precario_cores")).pack(fill="x", pady=(8, 0))
+        linha_cores = ctk.CTkFrame(esq, fg_color="transparent")
+        linha_cores.pack(fill="x")
+        self.b_cores = []
+        for i, chave in enumerate(("web_precario_cor_principal", "web_precario_cor_destaque", "web_precario_cor_papel")):
+            b = ctk.CTkButton(linha_cores, text=t(chave), height=30, corner_radius=8, border_width=1, border_color=C["borda"],
+                              font=ctk.CTkFont(FONTE, 11), command=lambda k=i: self._escolher_cor(k))
+            b.pack(side="left", expand=True, fill="x", padx=2)
+            self.b_cores.append(b)
+        self.b_repor_cores = app._botao(esq, t("web_precario_cores_repor"), lambda: self._repor_cores(), height=28)
+        self.b_repor_cores.pack(fill="x", pady=(4, 0))
+        self.etiqueta(esq, t("web_precario_logo")).pack(fill="x", pady=(8, 0))
+        self.b_logo = app._botao(esq, t("web_precario_logo_escolher"), self._escolher_logo, height=30)
+        self.b_logo.pack(fill="x")
+        self.m_logo_lugar = self._menu(esq, list(self._logo_lugares.values()), lambda _: self._agendar(0), variavel=self.v_logo_lugar)
+        self.m_logo_lugar.pack(fill="x", pady=(4, 0))
+        self.etiqueta(esq, t("web_cartaz_fundo")).pack(fill="x", pady=(8, 0))
+        self.b_fundo = app._botao(esq, t("web_cartaz_fundo_escolher"), self._escolher_fundo, height=30)
+        self.b_fundo.pack(fill="x")
+        self.etiqueta(esq, t("web_cartaz_fundo_dica"), wraplength=440).pack(fill="x", pady=(2, 0))
+        self.etiqueta(esq, t("web_cartaz_link")).pack(fill="x", pady=(8, 0))
+        app._entrada(esq, self.v_link, placeholder_text="https://").pack(fill="x", pady=(0, 4))
+        app._entrada(esq, self.v_link_legenda, placeholder_text=t("web_cartaz_link_legenda")).pack(fill="x")
+        self.b_pdf = app._botao(esq, t("win_precario_pdf"), self._guardar_pdf, True, icone="gerar", height=40)
+        self.b_pdf.pack(fill="x", pady=(10, 4))
+        app._botao(esq, t("win_precario_imagem"), self._guardar_imagem, height=34).pack(fill="x", pady=2)
+        app._botao(esq, t("win_cartaz_guardar"), self._guardar_ficheiro, height=34).pack(fill="x", pady=2)
+        app._botao(esq, t("win_cartaz_abrir"), self._abrir_ficheiro, height=34).pack(fill="x", pady=2)
+        self.l_erro = self.etiqueta(esq, "", wraplength=440)
+        self.l_erro.configure(text_color=C["erro"])
+        self.l_erro.pack(fill="x", pady=(6, 0))
+        self.previa = ctk.CTkLabel(self, text="…", fg_color=C["visor"], corner_radius=12, text_color=C["suave"])
+        self.previa.grid(row=0, column=1, sticky="nsew", padx=14, pady=12)
+        self._atualizar_cores()
+        for v in (self.v_titulo, self.v_subtitulo, self.v_data_hora, self.v_local, self.v_link, self.v_link_legenda):
+            v.trace_add("write", lambda *_: self._agendar())
+        titulo, subtitulo, data_hora, local = cartaz.EXEMPLO
+        self.aplicar(cartaz.Cartaz(titulo=titulo, subtitulo=subtitulo, data_hora=data_hora, local=local))
+
+    def _menu(self, pai, valores, comando, variavel=None, largura=None) -> ctk.CTkOptionMenu:
+        kw = {"width": largura} if largura else {}
+        if variavel is not None:
+            kw["variable"] = variavel
+        return ctk.CTkOptionMenu(pai, values=valores, corner_radius=8, height=32, fg_color=C["campo"], button_color=C["borda"],
+                                 button_hover_color=C["acento_suave"], text_color=C["texto"], dropdown_fg_color=C["cartao"],
+                                 dropdown_text_color=C["texto"], dropdown_hover_color=C["acento_suave"], font=ctk.CTkFont(FONTE, 13),
+                                 command=comando, **kw)
+
+    # -- programa e linhas livres
+    def _nova_linha_programa(self, hora: str = "", atividade: str = "") -> dict:
+        h, a = tk.StringVar(value=hora), tk.StringVar(value=atividade)
+        h.trace_add("write", lambda *_: self._agendar())
+        a.trace_add("write", lambda *_: self._agendar())
+        return {"hora": h, "atividade": a}
+
+    def _mais_item(self) -> None:
+        if len(self.programa) >= cartaz.MAX_PROGRAMA:
+            return
+        self.programa.append(self._nova_linha_programa())
+        self._montar()
+
+    def _tirar_item(self, i: int) -> None:
+        del self.programa[i]
+        self._montar()
+
+    def _mais_linha(self) -> None:
+        if len(self.linhas) >= cartaz.MAX_LINHAS:
+            return
+        v = tk.StringVar()
+        v.trace_add("write", lambda *_: self._agendar())
+        self.linhas.append(v)
+        self._montar()
+
+    def _tirar_linha(self, i: int) -> None:
+        del self.linhas[i]
+        self._montar()
+
+    def _montar(self) -> None:
+        for f in (self.f_programa, self.f_linhas):
+            for w in f.winfo_children():
+                w.destroy()
+        for i, item in enumerate(self.programa):
+            ln = ctk.CTkFrame(self.f_programa, fg_color="transparent")
+            ln.pack(fill="x", pady=1)
+            self.app._entrada(ln, item["hora"], width=70, placeholder_text="21h").pack(side="left")
+            self.app._entrada(ln, item["atividade"], placeholder_text=t("web_calendario_atividade")).pack(side="left", padx=(6, 0), fill="x", expand=True)
+            self.app._botao(ln, "×", lambda i=i: self._tirar_item(i), width=32, height=32).pack(side="left", padx=(6, 0))
+        for i, v in enumerate(self.linhas):
+            ln = ctk.CTkFrame(self.f_linhas, fg_color="transparent")
+            ln.pack(fill="x", pady=1)
+            self.app._entrada(ln, v).pack(side="left", fill="x", expand=True)
+            self.app._botao(ln, "×", lambda i=i: self._tirar_linha(i), width=32, height=32).pack(side="left", padx=(6, 0))
+        if not self._a_aplicar:
+            self._agendar(0)
+
+    # -- desenho, cores, logótipo e fundo
+    def _mudar_desenho(self, nome: str) -> None:
+        self.v_desenho.set(next(d.id for d in cartaz.DESENHOS if d.nome == nome))
+        self.cores = ["", "", ""]
+        self._atualizar_cores()
+        self._agendar(0)
+
+    def _cor_atual(self, i: int) -> str:
+        d = cartaz.POR_ID[self.v_desenho.get() or "quermesse"]
+        return self.cores[i] or precario.hex_de((d.principal, d.destaque, d.papel)[i])
+
+    def _atualizar_cores(self) -> None:
+        for i, b in enumerate(self.b_cores):
+            cor = self._cor_atual(i)
+            rgb = tuple(int(cor[k:k + 2], 16) / 255 for k in (1, 3, 5))
+            b.configure(fg_color=cor, hover_color=cor, text_color="#111111" if precario._luminancia(rgb) > 0.55 else "#ffffff")
+        self.b_repor_cores.configure(state="normal" if any(self.cores) else "disabled")
+        self.b_logo.configure(text=t("web_precario_logo_tirar") if self.logo else t("web_precario_logo_escolher"))
+        self.m_logo_lugar.configure(state="normal" if self.logo else "disabled")
+        self.b_fundo.configure(text=t("web_cartaz_fundo_tirar") if self.fundo else t("web_cartaz_fundo_escolher"))
+
+    def _escolher_cor(self, i: int, valor: str | None = None) -> bool:
+        """Muda uma das 3 cores com o seletor do Windows (`valor` só serve aos testes)."""
+        valor = valor or colorchooser.askcolor(color=self._cor_atual(i), parent=self)[1]
+        if not valor:
+            return False
+        try:
+            marca.cor_de_hex(valor)
+        except core.ErroRifas as e:
+            self.l_erro.configure(text=str(e))
+            return False
+        self.cores[i] = valor.lower()
+        self._atualizar_cores()
+        self._agendar(0)
+        return True
+
+    def _repor_cores(self) -> None:
+        self.cores = ["", "", ""]
+        self._atualizar_cores()
+        self._agendar(0)
+
+    def _escolher_logo(self, ficheiro: str | None = None) -> bool:
+        """Põe o logótipo (PNG ou JPG, reduzido) ou, se já há um, tira-o. `ficheiro` só serve aos testes."""
+        if self.logo and ficheiro is None:
+            self.logo = b""
+            self._atualizar_cores()
+            self._agendar(0)
+            return True
+        ficheiro = ficheiro or filedialog.askopenfilename(parent=self, title=t("web_precario_logo"), filetypes=[("PNG / JPG", "*.png *.jpg *.jpeg")])
+        if not ficheiro:
+            return False
+        try:
+            p = Path(ficheiro)
+            if p.stat().st_size > precario.MAX_LOGO_BYTES:
+                raise core.ErroRifas("err_logotipo", mb=marca.MAX_MB)
+            self.logo = precario.logo_de_bytes(p.read_bytes())
+        except (core.ErroRifas, OSError) as e:
+            self.l_erro.configure(text=str(e) if isinstance(e, core.ErroRifas) else t("err_logotipo", mb=marca.MAX_MB))
+            return False
+        self.l_erro.configure(text="")
+        self._atualizar_cores()
+        self._agendar(0)
+        return True
+
+    def _escolher_fundo(self, ficheiro: str | None = None) -> bool:
+        """Põe a imagem de fundo própria (PNG ou JPG, reduzida) ou, se já há uma, tira-a. Nunca se guarda. `ficheiro` só serve aos testes."""
+        if self.fundo and ficheiro is None:
+            self.fundo = b""
+            self._atualizar_cores()
+            self._agendar(0)
+            return True
+        ficheiro = ficheiro or filedialog.askopenfilename(parent=self, title=t("web_cartaz_fundo"), filetypes=[("PNG / JPG", "*.png *.jpg *.jpeg")])
+        if not ficheiro:
+            return False
+        mb = precario.MAX_FUNDO_BYTES // 1_000_000
+        try:
+            p = Path(ficheiro)
+            if p.stat().st_size > precario.MAX_FUNDO_BYTES:
+                raise core.ErroRifas("err_cartaz_fundo", mb=mb)
+            self.fundo = precario.fundo_de_bytes(p.read_bytes())
+        except (core.ErroRifas, OSError) as e:
+            self.l_erro.configure(text=str(e) if isinstance(e, core.ErroRifas) else t("err_cartaz_fundo", mb=mb))
+            return False
+        self.l_erro.configure(text="")
+        self._atualizar_cores()
+        self._agendar(0)
+        return True
+
+    # -- o cartaz <-> as caixas
+    def cartaz(self) -> "cartaz.Cartaz":
+        """O `core.cartaz.Cartaz` do que está na janela (levanta `ErroRifas` se um campo não serve)."""
+        programa = tuple(cartaz.ItemPrograma(h.get().strip()[:cartaz.MAX_HORA], a.get().strip()[:cartaz.MAX_ATIVIDADE])
+                         for h, a in ((i["hora"], i["atividade"]) for i in self.programa) if a.get().strip())
+        linhas = tuple(v.get().strip()[:cartaz.MAX_LINHA] for v in self.linhas if v.get().strip())
+        return cartaz.Cartaz(titulo=self.v_titulo.get().strip()[:cartaz.MAX_TITULO], subtitulo=self.v_subtitulo.get().strip()[:cartaz.MAX_SUBTITULO],
+                             data_hora=self.v_data_hora.get().strip()[:cartaz.MAX_DATA_HORA], local=self.v_local.get().strip()[:cartaz.MAX_LOCAL],
+                             programa=programa, linhas=linhas, desenho=self.v_desenho.get() or "quermesse", formato=self.v_formato.get() or "A4",
+                             cores=tuple(self.cores), logo=self.logo, logo_lugar=next((k for k, v in self._logo_lugares.items() if v == self.v_logo_lugar.get()), "cabecalho"),
+                             fundo=self.fundo, link=self.v_link.get().strip()[:cartaz.MAX_LINK], link_legenda=self.v_link_legenda.get().strip()[:cartaz.MAX_LEGENDA_LINK])
+
+    def dicionario(self) -> dict:
+        return cartaz.para_dict(self.cartaz())
+
+    def aplicar(self, c: "cartaz.Cartaz") -> None:
+        """Repõe a janela com o cartaz `c` (o exemplo ao abrir, ou um ficheiro `.cartaz` aberto): o logótipo e o fundo nunca vêm de um ficheiro."""
+        self._a_aplicar = True
+        try:
+            self.v_titulo.set(c.titulo)
+            self.v_subtitulo.set(c.subtitulo)
+            self.v_data_hora.set(c.data_hora)
+            self.v_local.set(c.local)
+            self.v_desenho.set(c.desenho if c.desenho in cartaz.POR_ID else "quermesse")
+            self.m_desenho.set(cartaz.POR_ID[self.v_desenho.get()].nome)
+            self.v_formato.set(c.formato if c.formato in cartaz.FORMATOS else "A4")
+            self.cores = list(c.cores) if len(c.cores) == 3 else ["", "", ""]
+            self.logo = b""                                # o logótipo nunca vem do ficheiro
+            self.fundo = b""                                # nem o fundo
+            self.v_logo_lugar.set(self._logo_lugares.get(c.logo_lugar, self._logo_lugares["cabecalho"]))
+            self.v_link.set(c.link)
+            self.v_link_legenda.set(c.link_legenda)
+            self.programa = [self._nova_linha_programa(i.hora, i.atividade) for i in c.programa]
+            self.linhas = [self._var_linha(x) for x in c.linhas]
+            self._atualizar_cores()
+        finally:
+            self._a_aplicar = False
+        self._montar()
+
+    def _var_linha(self, valor: str) -> tk.StringVar:
+        v = tk.StringVar(value=valor)
+        v.trace_add("write", lambda *_: self._agendar())
+        return v
+
+    # -- pré-visualização
+    def _agendar(self, atraso: int = 350) -> None:
+        if self._a_aplicar or not self.winfo_exists():
+            return
+        if self._espera:
+            self.after_cancel(self._espera)
+        self._espera = self.after(atraso, self._desenhar)
+
+    def _desenhar(self) -> None:
+        self._espera = None
+        self.token += 1
+        token, lingua = self.token, self.lingua
+        try:
+            c = self.cartaz()
+        except core.ErroRifas as e:
+            self.l_erro.configure(text=str(e))
+            return
+        gc.collect()                                     # ver App._analisar: o lixo do Tk apanha-se no fio principal
+
+        def trabalho() -> None:
+            if token != self.token:
+                return
+            try:
+                with i18n.com_lingua(lingua):
+                    png = core.png_de_pagina(cartaz.criar_pdf(c), 110)
+                self.app.fila.put(("cartaz", token, png, None))
+            except Exception as e:                        # noqa: BLE001 - textos sem letra, ligação inválida, etc.
+                self.app.fila.put(("cartaz", token, None, e))
+        self.app.pool.submit(trabalho)
+
+    def resultado(self, token: int, png: bytes | None, erro: Exception | None) -> None:
+        if token != self.token or not self.winfo_exists():
+            return
+        self.l_erro.configure(text="" if erro is None else (str(erro) if isinstance(erro, core.ErroRifas) else t("erro_inesperado", erro=erro)))
+        if png is None:
+            return
+        import io
+        im = Image.open(io.BytesIO(png))
+        self.update_idletasks()
+        im.thumbnail((max(self.previa.winfo_width() - 20, 200), max(self.previa.winfo_height() - 20, 200)), Image.LANCZOS)
+        self._foto = ctk.CTkImage(light_image=im, dark_image=im, size=im.size)
+        self.previa.configure(image=self._foto, text="")
+
+    # -- guardar e abrir
+    def _guardar(self, titulo: str, extensao: str, tipo: str, dados, destino: str | None = None) -> Path | None:
+        try:
+            conteudo = dados(self.cartaz())
+        except core.ErroRifas as e:
+            self.l_erro.configure(text=str(e))
+            return None
+        destino = destino or filedialog.asksaveasfilename(parent=self, title=titulo.rstrip("…"), initialdir=self.app._dir_de(self.app.v_saida),
+                                                          initialfile="cartaz" + extensao, defaultextension=extensao,
+                                                          filetypes=[(tipo, "*" + extensao), (t("dlg_tipo_todos"), "*.*")])
+        if not destino:
+            return None
+        try:
+            Path(destino).write_bytes(conteudo)
+        except OSError as e:
+            messagebox.showerror(t("app_nome"), t("erro_inesperado", erro=e))
+            return None
+        self.l_erro.configure(text="")
+        return Path(destino)
+
+    def _guardar_pdf(self, destino: str | None = None) -> Path | None:
+        return self._guardar(t("win_precario_pdf"), ".pdf", "PDF", lambda c: _com_lingua(self.lingua, cartaz.criar_pdf, c), destino)
+
+    def _guardar_imagem(self, destino: str | None = None) -> Path | None:
+        return self._guardar(t("win_precario_imagem"), ".png", "PNG", lambda c: core.png_de_pagina(_com_lingua(self.lingua, cartaz.criar_pdf, c), 150), destino)
+
+    def _guardar_ficheiro(self, destino: str | None = None) -> Path | None:
+        return self._guardar(t("win_cartaz_guardar"), cartaz.EXTENSAO, "Cartaz", cartaz.para_bytes, destino)
+
+    def _abrir_ficheiro(self, ficheiro: str | None = None) -> bool:
+        """Pergunta que cartaz abrir (ou recebe o `ficheiro`, nos testes) e repõe a janela. False se desistiu ou o ficheiro não serve."""
+        destino = ficheiro or filedialog.askopenfilename(parent=self, title=t("win_cartaz_abrir").rstrip("…"), initialdir=self.app._dir_de(self.app.v_saida),
+                                                         filetypes=[("Cartaz", "*" + cartaz.EXTENSAO), (t("dlg_tipo_todos"), "*.*")])
+        if not destino:
+            return False
+        try:
+            with open(destino, "rb") as f:
+                c = cartaz.de_bytes(f.read(cartaz.MAX_BYTES + 1))
+        except (OSError, core.ErroRifas) as e:
+            messagebox.showwarning(t("app_nome"), str(e) if isinstance(e, core.ErroRifas) else t("erro_inesperado", erro=e))
+            return False
+        self.aplicar(c)
+        return True
 
     def destroy(self) -> None:
         if self._espera:

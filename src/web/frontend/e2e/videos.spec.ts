@@ -785,6 +785,35 @@ const CENAS: Cena[] = [
     },
   },
   {
+    id: "cartaz",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/cartaz" : `/${lg}/cartaz`);
+      await expect(page.getByTestId("cartaz-previa")).toBeVisible();
+      await legenda(page, T("Cartaz da festa", "Party poster"), 2000);
+      await escrever(page, page.getByTestId("cartaz-titulo"), T("Festa de Verão", "Summer Fair"));
+      await escrever(page, page.getByTestId("cartaz-local"), T("Largo da Igreja", "Church square"));
+      await legenda(page, T("Título, data e local", "Title, date and place"), 1800);
+      await clicar(page, page.getByTestId("cartaz-mais-item"));
+      await escrever(page, page.getByTestId("cartaz-programa-0-hora"), "21h");
+      await escrever(
+        page,
+        page.getByTestId("cartaz-programa-0-atividade"),
+        T("Jantar e música", "Dinner and live music"),
+      );
+      await legenda(
+        page,
+        T("Um programa estruturado, hora a hora", "A structured programme, hour by hour"),
+        2400,
+      );
+      await clicar(page, page.getByTestId("cartaz-desenho"));
+      await page.getByTestId("cartaz-desenho").selectOption({ index: 1 });
+      await ir(page, page.getByTestId("cartaz-previa"));
+      await legenda(page, T("Com os desenhos do preçário", "With the price list's designs"), 2400);
+      await ir(page, page.getByTestId("cartaz-pdf"));
+      await legenda(page, T("Pronto a imprimir em PDF", "Ready to print as a PDF"), 2400);
+    },
+  },
+  {
     id: "guardar",
     template: VARIAS,
     rodar: async (page, T) => {

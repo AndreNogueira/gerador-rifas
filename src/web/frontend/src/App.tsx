@@ -38,6 +38,7 @@ const Calculadora = preguicoso(() => import("./Calculadora").then((m) => ({ defa
 const CalendarioAtividades = preguicoso(() =>
   import("./CalendarioAtividades").then((m) => ({ default: m.CalendarioAtividades })),
 );
+const Cartaz = preguicoso(() => import("./Cartaz").then((m) => ({ default: m.Cartaz })));
 
 /** Páginas com título fixo: «Changelog» é um nome e o painel é só em português. Os Termos, a Privacidade e o Contacto põem o título que o servidor
  * entrega, já na língua escolhida (ver PaginaTexto). */
@@ -85,6 +86,7 @@ const KNOWN_PATHS = [
   "/editor",
   "/calculadora-de-rifa",
   "/calendario-de-atividades",
+  "/cartaz",
   "/como-fazer",
   "/glossario-de-rifas",
   "/perguntas-frequentes",
@@ -161,6 +163,7 @@ function Application() {
       "/precario": t("web_precario_titulo"),
       "/calculadora-de-rifa": t("web_calculadora"),
       "/calendario-de-atividades": t("web_calendario_titulo"),
+      "/cartaz": t("web_cartaz_titulo"),
       "/comentarios": t("web_comentarios"),
       "/opiniao": t("web_op_titulo"),
       "/reportar-problema": t("web_bug_titulo"),
@@ -222,6 +225,8 @@ function Application() {
             <Calculadora />
           ) : caminho === "/calendario-de-atividades" ? (
             <CalendarioAtividades />
+          ) : caminho === "/cartaz" ? (
+            <Cartaz />
           ) : caminho === "/como-fazer" ? (
             <IndiceGuias />
           ) : caminho === "/glossario-de-rifas" ? (

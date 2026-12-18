@@ -328,7 +328,7 @@ Antes de abrir PR: recontar chaves i18n, correr sh scripts/verificar.sh.
 | B7 (calendário de atividades) | Opus | feito em 2026-12-18 (B7-local por fazer: vídeo Windows, `teste_extras.py`, entrada "windows" em `core/tutorial.py`) |
 | B8 (etiquetas numeradas com template) | Opus | feito em 2026-12-18 (B8-local por fazer: vídeo Windows, `teste_extras.py`; `.zip` dos assets de B7+B8 já publicado) |
 | B9 (blog) | Sonnet | feito em 2026-12-18 (só a infraestrutura: índice, artigo de exemplo `em-breve` sem vídeo, API, SEO fora do sitemap em `SEM_INDICE`; artigos a sério por acrescentar depois — os URLs dos vídeos vêm do dono, nunca se inventam) |
-| B10 (cartaz da festa) | Sonnet | por fazer |
+| B10 (cartaz da festa) | Sonnet | feito em 2026-12-18 (composições próprias por desenho, QR para qualquer https:// com atalho do preçário, A4/A3/A2, programa estruturado e imagem de fundo própria — decisões do dono; janela "Cartaz da festa" na app Windows; B10-local por fazer: vídeo Windows, `teste_extras.py`, entrada "windows" em `core/tutorial.py`) |
 | B11.1–B11.8 (8 ideias de produto) | Sonnet/Opus (ver acima) | por fazer |
 | B12.1–B12.7 (melhorias API v1) | Sonnet/Opus (ver acima) | por fazer |
 | B13 (changelog final + merge) | Sonnet | por fazer |

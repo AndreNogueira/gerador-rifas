@@ -1,0 +1,494 @@
+import { useEffect, useRef, useState } from "react";
+import { api, type CartazCatalogo, ErroApi, type ItemProgramaCartaz, type PedidoCartaz } from "./api";
+import { CoresELogo } from "./CoresELogo";
+import { useDialogos } from "./dialogos";
+import { FUNDO_LADO, prepararFoto } from "./foto";
+import { guardarBlob } from "./Gerador";
+import { useI18n } from "./i18n";
+import { Back } from "./paginas";
+
+const CHAVE = "rifas.cartaz"; // o rascunho fica só neste browser (nunca no servidor)
+/** A última ligação partilhada do preçário (`Precario.tsx`): o atalho «usar a ligação do meu preçário» lê-a daqui. */
+export const CHAVE_LIGACAO_PRECARIO = "rifas.ultima_ligacao_precario";
+const ATRASO_MS = 400;
+
+/** Os mesmos limites de omissão de `core/cartaz.py` (o catálogo do servidor traz os verdadeiros). */
+const LIMITES_OMISSAO = {
+  titulo: 60,
+  subtitulo: 80,
+  data_hora: 80,
+  local: 80,
+  linha: 60,
+  linhas: 4,
+  hora: 12,
+  atividade: 60,
+  programa: 8,
+  legenda_link: 40,
+  link: 300,
+  fundo_mb: 8,
+};
+
+function inicial(): PedidoCartaz {
+  return {
+    titulo: "",
+    subtitulo: "",
+    data_hora: "",
+    local: "",
+    programa: [],
+    linhas: [],
+    desenho: "quermesse",
+    formato: "A4",
+    cores: ["", "", ""],
+    logotipo: "",
+    logo_lugar: "cabecalho",
+    link: "",
+    link_legenda: "",
+  };
+}
+
+function rascunhoValido(g: unknown): g is PedidoCartaz {
+  if (!g || typeof g !== "object") return false;
+  const p = g as Record<string, unknown>;
+  return (
+    typeof p.titulo === "string" &&
+    typeof p.desenho === "string" &&
+    typeof p.formato === "string" &&
+    Array.isArray(p.programa) &&
+    Array.isArray(p.linhas) &&
+    Array.isArray(p.cores)
+  );
+}
+
+/**
+ * O cartaz da festa (`/cartaz`, bloco B10): o anúncio de uma só página (título, subtítulo, data/hora, local, programa estruturado, linhas livres),
+ * com o aspeto de um dos desenhos do preçário e um QR opcional para qualquer ligação https:// (com um atalho para a do preçário partilhado mais
+ * recente, se houver). A composição do próprio cartaz é diferente do preçário/calendário (fundo cheio, sem cartão): só se desenha no servidor
+ * (`core/cartaz.py`), nunca aqui. A pré-visualização é a página inteira desenhada pelo servidor; nada se guarda.
+ */
+export function Cartaz() {
+  const { t, lingua } = useI18n();
+  const { aviso } = useDialogos();
+  const [cat, setCat] = useState<CartazCatalogo | null>(null);
+  const [p, setP] = useState<PedidoCartaz>(() => {
+    try {
+      const g: unknown = JSON.parse(localStorage.getItem(CHAVE) ?? "null");
+      if (rascunhoValido(g)) return { ...inicial(), ...g, logotipo: "" };
+    } catch {
+      /* sem armazenamento ou rascunho estragado */
+    }
+    return inicial();
+  });
+  const [logo, setLogo] = useState(""); // fora do rascunho, como no preçário
+  const [fundo, setFundo] = useState(""); // a imagem de fundo própria: também fora do rascunho, nunca se guarda
+  const [ligacaoPrecario, setLigacaoPrecario] = useState("");
+  const [previa, setPrevia] = useState("");
+  const [erro, setErro] = useState("");
+  const [aDesenhar, setADesenhar] = useState(false);
+  const contador = useRef(0);
+  const ficheiroFundo = useRef<HTMLInputElement>(null);
+  const chave = JSON.stringify(p);
+
+  useEffect(() => {
+    try {
+      setLigacaoPrecario(localStorage.getItem(CHAVE_LIGACAO_PRECARIO) ?? "");
+    } catch {
+      /* sem armazenamento */
+    }
+  }, []);
+
+  // os desenhos (e os formatos) são os do preçário: o catálogo traz os nomes na língua do site
+  // biome-ignore lint/correctness/useExhaustiveDependencies: o catálogo pede-se de novo quando a língua muda
+  useEffect(() => {
+    let ativo = true;
+    api
+      .cartazCatalogo()
+      .then((c) => ativo && setCat(c))
+      .catch(() => undefined); // sem catálogo só não se escolhe o desenho (fica o de omissão)
+    return () => {
+      ativo = false;
+    };
+  }, [lingua]);
+
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `chave` resume o pedido inteiro (sem o logótipo nem o fundo, que não ficam no rascunho)
+  useEffect(() => {
+    try {
+      localStorage.setItem(CHAVE, chave);
+    } catch {
+      /* sem armazenamento */
+    }
+    const ctl = new AbortController();
+    const eu = ++contador.current;
+    setADesenhar(true);
+    const espera = setTimeout(() => {
+      api
+        .cartazPrevia({ ...p, logotipo: logo, fundo }, ctl.signal)
+        .then((b) => {
+          if (eu !== contador.current) return;
+          setPrevia((antes) => {
+            if (antes) URL.revokeObjectURL(antes);
+            return URL.createObjectURL(b);
+          });
+          setErro("");
+          setADesenhar(false);
+        })
+        .catch((x: unknown) => {
+          if (x instanceof DOMException && x.name === "AbortError") return;
+          if (eu !== contador.current) return;
+          setErro(x instanceof ErroApi ? x.message : String(x));
+          setADesenhar(false);
+        });
+    }, ATRASO_MS);
+    return () => {
+      clearTimeout(espera);
+      ctl.abort();
+    };
+  }, [chave, logo, fundo, lingua]);
+
+  const mudar = (m: Partial<PedidoCartaz>) => setP((x) => ({ ...x, ...m }));
+  const mudarItem = (i: number, m: Partial<ItemProgramaCartaz>) =>
+    setP((x) => ({ ...x, programa: x.programa.map((item, k) => (k === i ? { ...item, ...m } : item)) }));
+  const mudarLinha = (i: number, v: string) =>
+    setP((x) => ({ ...x, linhas: x.linhas.map((l, k) => (k === i ? v : l)) }));
+
+  const descarregar = async (fazer: (p: PedidoCartaz) => Promise<Blob>, nome: string) => {
+    try {
+      guardarBlob(await fazer({ ...p, logotipo: logo, fundo }), nome);
+    } catch (x) {
+      aviso(x instanceof ErroApi ? x.message : String(x));
+    }
+  };
+
+  const escolherFundo = async (f: File | undefined) => {
+    if (!f) return;
+    try {
+      setFundo(await prepararFoto(f, FUNDO_LADO));
+    } catch {
+      aviso(t("err_cartaz_fundo", { mb: limites.fundo_mb }));
+    }
+  };
+
+  const limites = cat?.limites ?? LIMITES_OMISSAO;
+  const desenhos = cat?.desenhos ?? [];
+  const formatos = cat?.formatos ?? ["A4", "A3", "A2"];
+  const padroes = desenhos.find((d) => d.id === p.desenho)?.cores ?? ["", "", ""];
+
+  return (
+    <div className="pagina precario cartaz">
+      <article className="cartao texto-pagina" data-testid="cartaz">
+        <h1>{t("web_cartaz_titulo")}</h1>
+        <p className="texto-longo">{t("web_cartaz_intro")}</p>
+        <p>
+          <Back />
+        </p>
+      </article>
+      <div className="precario-grelha">
+        <div className="precario-editor">
+          <section className="cartao texto-pagina">
+            <h2>{t("web_cartaz_titulo")}</h2>
+            <label>
+              {t("web_precario_campo_titulo")}
+              <input
+                data-testid="cartaz-titulo"
+                maxLength={limites.titulo}
+                value={p.titulo}
+                onChange={(ev) => mudar({ titulo: ev.target.value })}
+              />
+            </label>
+            <label>
+              {t("web_cartaz_subtitulo")}
+              <input
+                data-testid="cartaz-subtitulo"
+                maxLength={limites.subtitulo}
+                value={p.subtitulo}
+                onChange={(ev) => mudar({ subtitulo: ev.target.value })}
+              />
+            </label>
+            <label>
+              {t("web_cartaz_data_hora")}
+              <input
+                data-testid="cartaz-data-hora"
+                maxLength={limites.data_hora}
+                value={p.data_hora}
+                onChange={(ev) => mudar({ data_hora: ev.target.value })}
+              />
+            </label>
+            <label>
+              {t("web_cartaz_local")}
+              <input
+                data-testid="cartaz-local"
+                maxLength={limites.local}
+                value={p.local}
+                onChange={(ev) => mudar({ local: ev.target.value })}
+              />
+            </label>
+          </section>
+
+          <section className="cartao texto-pagina">
+            <h2>{t("web_cartaz_programa")}</h2>
+            <ol className="calendario-lista">
+              {p.programa.map((item, i) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: as linhas do programa não têm identificador próprio
+                <li key={i} className="calendario-linha" data-testid={`cartaz-programa-${i}`}>
+                  <label>
+                    {t("web_cartaz_hora")}
+                    <input
+                      data-testid={`cartaz-programa-${i}-hora`}
+                      maxLength={limites.hora}
+                      placeholder="21h"
+                      value={item.hora}
+                      onChange={(ev) => mudarItem(i, { hora: ev.target.value })}
+                    />
+                  </label>
+                  <label>
+                    {t("web_calendario_atividade")}
+                    <input
+                      data-testid={`cartaz-programa-${i}-atividade`}
+                      maxLength={limites.atividade}
+                      value={item.atividade}
+                      onChange={(ev) => mudarItem(i, { atividade: ev.target.value })}
+                    />
+                  </label>
+                  <button
+                    type="button"
+                    className="botao secundario"
+                    data-testid={`cartaz-programa-${i}-remover`}
+                    onClick={() => setP((x) => ({ ...x, programa: x.programa.filter((_, k) => k !== i) }))}
+                  >
+                    {t("web_calendario_remover")}
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <button
+              type="button"
+              className="botao secundario"
+              data-testid="cartaz-mais-item"
+              disabled={p.programa.length >= limites.programa}
+              onClick={() => setP((x) => ({ ...x, programa: [...x.programa, { hora: "", atividade: "" }] }))}
+            >
+              {t("web_cartaz_mais_item")}
+            </button>
+          </section>
+
+          <section className="cartao texto-pagina">
+            <h2>{t("web_cartaz_linhas_livres")}</h2>
+            <ol className="calendario-lista">
+              {p.linhas.map((linha, i) => (
+                // biome-ignore lint/suspicious/noArrayIndexKey: as linhas livres não têm identificador próprio
+                <li key={i} className="calendario-linha" data-testid={`cartaz-linha-${i}`}>
+                  <input
+                    data-testid={`cartaz-linha-${i}-texto`}
+                    maxLength={limites.linha}
+                    value={linha}
+                    onChange={(ev) => mudarLinha(i, ev.target.value)}
+                  />
+                  <button
+                    type="button"
+                    className="botao secundario"
+                    data-testid={`cartaz-linha-${i}-remover`}
+                    onClick={() => setP((x) => ({ ...x, linhas: x.linhas.filter((_, k) => k !== i) }))}
+                  >
+                    {t("web_calendario_remover")}
+                  </button>
+                </li>
+              ))}
+            </ol>
+            <button
+              type="button"
+              className="botao secundario"
+              data-testid="cartaz-mais-linha"
+              disabled={p.linhas.length >= limites.linhas}
+              onClick={() => setP((x) => ({ ...x, linhas: [...x.linhas, ""] }))}
+            >
+              {t("web_cartaz_mais_linha")}
+            </button>
+          </section>
+
+          <section className="cartao texto-pagina">
+            <h2>{t("web_precario_aspeto")}</h2>
+            {desenhos.length > 0 && (
+              <label>
+                {t("web_precario_aspeto")}
+                <select
+                  data-testid="cartaz-desenho"
+                  value={p.desenho}
+                  onChange={(ev) => mudar({ desenho: ev.target.value, cores: ["", "", ""] })}
+                >
+                  {desenhos.map((d) => (
+                    <option key={d.id} value={d.id}>
+                      {d.nome}
+                    </option>
+                  ))}
+                </select>
+              </label>
+            )}
+            <label>
+              {t("web_precario_formato")}
+              <select
+                data-testid="cartaz-formato"
+                value={p.formato}
+                onChange={(ev) => mudar({ formato: ev.target.value })}
+              >
+                {formatos.map((f) => (
+                  <option key={f} value={f}>
+                    {f}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <CoresELogo
+              cores={p.cores}
+              padroes={padroes}
+              logo={logo}
+              lugar={p.logo_lugar ?? "cabecalho"}
+              lugares={cat?.logo_lugares ?? ["cabecalho", "rodape"]}
+              aoMudarCores={(cores) => mudar({ cores })}
+              aoMudarLogo={setLogo}
+              aoMudarLugar={(logo_lugar) => mudar({ logo_lugar })}
+            />
+            <h3 className="precario-sub">{t("web_cartaz_fundo")}</h3>
+            <div className="precario-logo">
+              {fundo ? (
+                <>
+                  <img
+                    src={fundo}
+                    alt=""
+                    className="precario-logo-mini"
+                    data-testid="cartaz-fundo-mini"
+                    width={96}
+                    height={56}
+                  />
+                  <button
+                    type="button"
+                    className="botao secundario"
+                    data-testid="cartaz-fundo-tirar"
+                    onClick={() => setFundo("")}
+                  >
+                    {t("web_cartaz_fundo_tirar")}
+                  </button>
+                </>
+              ) : (
+                <>
+                  <button
+                    type="button"
+                    className="botao secundario"
+                    onClick={() => ficheiroFundo.current?.click()}
+                  >
+                    {t("web_cartaz_fundo_escolher")}
+                  </button>
+                  <input
+                    ref={ficheiroFundo}
+                    type="file"
+                    accept="image/png,image/jpeg"
+                    hidden
+                    data-testid="cartaz-fundo"
+                    aria-label={t("web_cartaz_fundo_escolher")}
+                    onChange={(ev) => {
+                      void escolherFundo(ev.target.files?.[0]);
+                      ev.target.value = "";
+                    }}
+                  />
+                </>
+              )}
+            </div>
+            <p className="suave">{t("web_cartaz_fundo_dica")}</p>
+          </section>
+
+          <section className="cartao texto-pagina">
+            <h2>{t("web_cartaz_link")}</h2>
+            <label>
+              {t("web_cartaz_link")}
+              <input
+                data-testid="cartaz-link"
+                type="url"
+                maxLength={limites.link}
+                placeholder="https://"
+                value={p.link}
+                onChange={(ev) => mudar({ link: ev.target.value })}
+              />
+            </label>
+            {ligacaoPrecario && (
+              <button
+                type="button"
+                className="botao secundario"
+                data-testid="cartaz-usar-precario"
+                onClick={() => mudar({ link: ligacaoPrecario })}
+              >
+                {t("web_cartaz_usar_precario")}
+              </button>
+            )}
+            {p.link.trim() && (
+              <label>
+                {t("web_cartaz_link_legenda")}
+                <input
+                  data-testid="cartaz-link-legenda"
+                  maxLength={limites.legenda_link}
+                  value={p.link_legenda}
+                  onChange={(ev) => mudar({ link_legenda: ev.target.value })}
+                />
+              </label>
+            )}
+          </section>
+        </div>
+
+        <aside className="precario-previa cartao texto-pagina" aria-live="polite">
+          <h2>{t("web_cartaz_previa")}</h2>
+          {previa ? (
+            <img
+              className={`precario-imagem${aDesenhar ? " a-desenhar" : ""}`}
+              src={previa}
+              alt={t("web_cartaz_previa")}
+              data-testid="cartaz-previa"
+              width={595}
+              height={842}
+            />
+          ) : (
+            !erro && <p aria-busy="true">{t("web_precario_a_desenhar")}</p>
+          )}
+          {erro && (
+            <p role="alert" data-testid="cartaz-erro">
+              {erro}
+            </p>
+          )}
+          <div className="precario-acoes">
+            <button
+              type="button"
+              className="botao"
+              data-testid="cartaz-pdf"
+              disabled={!!erro}
+              onClick={() => void descarregar(api.cartazPdf, "cartaz.pdf")}
+            >
+              {t("web_precario_pdf")}
+            </button>
+            <button
+              type="button"
+              className="botao secundario"
+              data-testid="cartaz-png"
+              disabled={!!erro}
+              onClick={() => void descarregar(api.cartazPng, "cartaz.png")}
+            >
+              {t("web_precario_imagem")}
+            </button>
+            <button
+              type="button"
+              className="botao secundario"
+              data-testid="cartaz-recomecar"
+              onClick={() => {
+                try {
+                  localStorage.removeItem(CHAVE);
+                } catch {
+                  /* sem armazenamento */
+                }
+                setP(inicial());
+                setLogo("");
+                setFundo("");
+              }}
+            >
+              {t("web_precario_recomecar")}
+            </button>
+          </div>
+        </aside>
+      </div>
+    </div>
+  );
+}

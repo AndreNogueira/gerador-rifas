@@ -241,6 +241,12 @@ def _body_calendar(lg: str) -> str:
             f"<p>{html.escape(texto('d_calendario', lg))}</p><p>{html.escape(_feature_text('calendario', lg))}</p>{_back_link(lg)}")
 
 
+def _body_cartaz(lg: str) -> str:
+    """O cartaz da festa (`/cartaz`, B10): o título, a introdução, a descrição e o texto do tutorial (o resto desenha-o o React)."""
+    return (f"<h1>{html.escape(_page_name('web_cartaz_titulo')(lg))}</h1><p>{html.escape(i18n.traduzir('web_cartaz_intro', lg))}</p>"
+            f"<p>{html.escape(texto('d_cartaz', lg))}</p><p>{html.escape(_feature_text('cartaz', lg))}</p>{_back_link(lg)}")
+
+
 def _guide_list(lg: str, menos: str = "") -> str:
     """`<ul>` com uma ligacao (e o resumo) para cada guia, menos `menos`: o indice e o fim de cada guia usam-na (ligacoes internas entre guias)."""
     itens = "".join(f'<li><a href="{_escaped_path(lg, g["caminho"])}">{html.escape(g["titulo"])}</a>: {html.escape(g["resumo"])}</li>' for g in guias.lista(lg) if g["nome"] != menos)
@@ -397,6 +403,7 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina("/editor", "d_editor", _body_editor, _page_name("web_editor")),
     Pagina("/calculadora-de-rifa", "d_calculadora", _body_calculator, _page_name("web_calculadora")),
     Pagina("/calendario-de-atividades", "d_calendario", _body_calendar, _page_name("web_calendario_titulo")),
+    Pagina("/cartaz", "d_cartaz", _body_cartaz, _page_name("web_cartaz_titulo")),
     Pagina(guias.INDICE, "d_comofazer", _body_howto, _howto_name),
     Pagina(guias.CAMINHOS["escolas"], "d_guia_escolas", _body_guide("escolas"), lambda lg: guias.guia("escolas", lg)["titulo"]),
     Pagina(guias.CAMINHOS["associacoes"], "d_guia_associacoes", _body_guide("associacoes"), lambda lg: guias.guia("associacoes", lg)["titulo"]),

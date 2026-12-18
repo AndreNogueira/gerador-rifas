@@ -69,6 +69,9 @@ FUNCIONALIDADES = (
     # B7: o calendario de atividades. A app Windows ja o tem (menu «Extras», `app/extras.py::Calendario`), mas a plataforma "windows" so entra aqui
     # com o video `windows_calendario_<lg>.mp4` gravado (`fazer_videos_windows.py`, so em Windows: sub-bloco B7-local)
     Funcionalidade("calendario", ("web",), "web_calendario_titulo"),
+    # B10: o cartaz da festa. A app Windows ja o tem (menu «Extras», `app/extras.py::Cartaz`), mas a plataforma "windows" so entra aqui
+    # com o video `windows_cartaz_<lg>.mp4` gravado (`fazer_videos_windows.py`, so em Windows: sub-bloco B10-local)
+    Funcionalidade("cartaz", ("web",), "web_cartaz_titulo"),
 )
 
 

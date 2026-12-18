@@ -2,6 +2,7 @@
 // inteiras. Nada se guarda: a foto vai no pedido que desenha a pré-visualização e o PDF, e fica só no estado da página (nem no rascunho do browser).
 export const FOTO_LADO = 192;
 export const LOGO_LADO = 480;
+export const FUNDO_LADO = 2000;
 const TIPOS = ["image/png", "image/jpeg"];
 const MAX_ORIGINAL = 12 * 1024 * 1024;
 
