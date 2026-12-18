@@ -155,6 +155,17 @@ def etiquetas_png(pedido: dict, lingua: str, dpi: int = 110) -> tuple:
         return _erro(e)
 
 
+def calendario_png(pedido: dict, lingua: str, dpi: int = 110) -> tuple:
+    """O PNG da 1.a pagina de um calendario de atividades (o dicionario de `core.calendario_atividades.de_dict`): ("ok", bytes) | erro (horas, dias ou
+    atividades que nao servem, letras que o PDF nao tem, um programa que nao cabe em `MAX_PAGINAS` paginas)."""
+    try:
+        with core.i18n.com_lingua(lingua):
+            pdf = core.calendario_atividades.criar_pdf(core.calendario_atividades.de_dict(pedido, lingua))
+        return ("ok", core.png_de_pagina(pdf, dpi))
+    except Exception as e:  # noqa: BLE001
+        return _erro(e)
+
+
 def vale_png(vale: dict, lingua: str, dpi: int = 110) -> tuple:
     """O PNG de um vale de fichas (o dicionario de `core.vales.de_dict`): ("ok", bytes) | erro (letras que a Vera nao tem, quantidade fora dos limites, algarismos que o motor confundiria)."""
     try:
