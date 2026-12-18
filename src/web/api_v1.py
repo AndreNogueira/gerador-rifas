@@ -28,7 +28,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field
 
-from . import VERSAO, config, rotas
+from . import VERSAO, callback, config, rotas
 from .chaves_api import InfoChave
 from .limites import ler_corpo
 from .modelos import Campos, ErroApi
@@ -106,6 +106,9 @@ class BatchIn(BaseModel):
     items: list[Item] = Field(min_length=1, max_length=100, description="The jobs. The server limits how many (default 20).")
     voucher: VoucherDesign | None = Field(None, description="Generate numbered vouchers: skip the template/digits upload. At most one of `voucher`/`label`.")
     label: LabelDesign | None = Field(None, description="Generate numbered labels: skip the template/digits upload. At most one of `voucher`/`label`.")
+    callback_url: str = Field("", max_length=2000, description='HTTPS URL notified with `POST {"event": "batch.finished", "batch": {...same shape as '
+                              'GET /batches/{id}...}}` once the batch reaches a final state. Must resolve to a public address (no private/internal '
+                              "network): rejected at delivery time otherwise. Delivered best-effort with a few retries; never blocks polling.")
 
 
 class FileState(BaseModel):
@@ -194,6 +197,10 @@ class Lote:
     consumido: int = 0
     tarefa: asyncio.Task | None = None
     criado: float = field(default_factory=time.time)
+    callback_url: str = ""
+
+
+_tarefas_callback: set[asyncio.Task] = set()         # referencias fortes (senao o asyncio pode esquecer a tarefa a meio)
 
 
 class Lotes:
@@ -386,6 +393,12 @@ async def _correr_item(serv: rotas.Servico, lote: Lote, s, pasta: Path, i: int, 
     serv.metricas.evento("api_geracao", it.estado, v1=time.perf_counter() - t0, v2=it.numeros)
 
 
+async def _entregar_callback(serv: rotas.Servico, lote: Lote, s, pasta: Path) -> None:
+    corpo = {"event": "batch.finished", "batch": _vista(lote, s, pasta, "en").model_dump()}
+    ok = await asyncio.to_thread(callback.enviar_com_repeticoes, lote.callback_url, corpo)
+    serv.metricas.evento("api_v1", "callback_entregue" if ok else "callback_falhou")
+
+
 async def _correr_lote(serv: rotas.Servico, lote: Lote, s, pasta: Path) -> None:
     try:
         for i, it in enumerate(lote.itens):
@@ -405,6 +418,10 @@ async def _correr_lote(serv: rotas.Servico, lote: Lote, s, pasta: Path) -> None:
             if it.estado in ("pending", "queued", "running"):
                 it.estado = "cancelled"
         lote.fase = "finished"
+        if lote.callback_url:                                      # nunca atrasa o fim visivel do lote (tarefa a parte)
+            tarefa = asyncio.create_task(_entregar_callback(serv, lote, s, pasta))
+            _tarefas_callback.add(tarefa)
+            tarefa.add_done_callback(_tarefas_callback.discard)
 
 
 # ====================================================================== a aplicacao
@@ -445,6 +462,8 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
             raise ErroApi(422, f"At most {config.max_itens_lote()} items per batch.", "aviso")
         if corpo.voucher is not None and corpo.label is not None:
             raise ErroApi(422, "At most one of `voucher`/`label`.", "aviso")
+        if corpo.callback_url and not corpo.callback_url.startswith("https://"):
+            raise ErroApi(422, "`callback_url` must be a https:// URL.", "aviso")
         todos.limpar(serv)
         chave_idem = request.headers.get("idempotency-key", "").strip()[:200]
         if not dry_run and chave_idem:
@@ -469,7 +488,7 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
         if s is None:
             raise rotas._busy(lg)
         pasta = serv.sessoes.pasta(s)
-        lote = Lote(id=secrets.token_urlsafe(12), chave=info.id, sessao=s.id, itens=itens)
+        lote = Lote(id=secrets.token_urlsafe(12), chave=info.id, sessao=s.id, itens=itens, callback_url=corpo.callback_url)
         todos.criar(lote)
         if chave_idem:
             todos.registar_idem(info.id, chave_idem, lote.id)
