@@ -1,0 +1,212 @@
+import { type FormEvent, useCallback, useEffect, useState } from "react";
+import { adminApi, type ChaveApi, type ChaveCriada, NaoAutenticado, type PedidoChaveApi } from "./admin-api";
+
+/*
+ * Chaves da API pública v1 (`/api/v1`, `docs/API.md`): criar e revogar chaves à mão, e decidir os pedidos públicos de
+ * self-service (`POST /api/v1/signup`, B12.1) — aprovar cria a chave de verdade, recusar não cria nada. A chave em
+ * claro só aparece uma vez, na resposta de criar/aprovar; nunca se guarda aqui. Texto só em português (painel do dono).
+ */
+export function AdminChaves({ leitura, aoSairDaSessao }: { leitura: boolean; aoSairDaSessao: () => void }) {
+  const [chaves, setChaves] = useState<ChaveApi[] | null>(null);
+  const [pedidos, setPedidos] = useState<PedidoChaveApi[] | null>(null);
+  const [falha, setFalha] = useState(false);
+  const [nova, setNova] = useState<ChaveCriada | null>(null);
+  const [nome, setNome] = useState("");
+  const [quota, setQuota] = useState("100000");
+  const [erro, setErro] = useState("");
+
+  const carregar = useCallback(async () => {
+    try {
+      const [c, p] = await Promise.all([adminApi.chaves(), adminApi.pedidosChave()]);
+      setChaves(c);
+      setPedidos(p);
+      setFalha(false);
+    } catch (e) {
+      if (e instanceof NaoAutenticado) aoSairDaSessao();
+      else setFalha(true);
+    }
+  }, [aoSairDaSessao]);
+
+  useEffect(() => {
+    void carregar();
+  }, [carregar]);
+
+  async function criar(ev: FormEvent) {
+    ev.preventDefault();
+    setErro("");
+    try {
+      setNova(await adminApi.chaveCriar(nome.trim(), Number(quota) || 1));
+      setNome("");
+      void carregar();
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : "Não foi possível criar a chave.");
+    }
+  }
+
+  async function revogar(id: string) {
+    try {
+      await adminApi.chaveRevogar(id);
+      void carregar();
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : "Não foi possível revogar.");
+    }
+  }
+
+  async function aprovar(id: string, quotaDia: number) {
+    setErro("");
+    try {
+      setNova(await adminApi.pedidoChaveAprovar(id, quotaDia || 1));
+      void carregar();
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : "Não foi possível aprovar.");
+    }
+  }
+
+  async function recusar(id: string) {
+    try {
+      await adminApi.pedidoChaveRecusar(id);
+      void carregar();
+    } catch (e) {
+      setErro(e instanceof Error ? e.message : "Não foi possível recusar.");
+    }
+  }
+
+  return (
+    <section className="cartao admin-seccao" aria-labelledby="chaves-t" data-testid="admin-chaves">
+      <h2 id="chaves-t">Chaves da API pública (v1)</h2>
+      <p className="explica">
+        Quem automatiza com a API pública (<code>/api/v1</code>, ver <code>docs/API.md</code>) precisa de uma
+        chave <code>X-API-Key</code>. Criam-se aqui à mão, ou aprova-se um pedido público (
+        <code>POST /api/v1/signup</code>, sem registo nenhum do lado de quem pede). A chave em claro só
+        aparece uma vez, logo a seguir a criar/aprovar: guarde-a e partilhe-a com quem a pediu.
+      </p>
+      {falha && (
+        <p role="alert" className="cor-aviso">
+          Não foi possível carregar as chaves.
+        </p>
+      )}
+      {erro && (
+        <p role="alert" className="cor-aviso" data-testid="admin-chaves-erro">
+          {erro}
+        </p>
+      )}
+      {nova && (
+        <p role="status" data-testid="admin-chaves-nova">
+          Chave de <b>{nova.nome}</b> ({nova.prefixo}…, {nova.quota_dia.toLocaleString("pt-PT")} números/dia):{" "}
+          <code>{nova.chave}</code> — só aparece aqui, uma vez.{" "}
+          <button type="button" onClick={() => setNova(null)}>
+            Ocultar
+          </button>
+        </p>
+      )}
+
+      {pedidos && pedidos.length > 0 && (
+        <>
+          <h3>Pedidos por decidir</h3>
+          <ul className="resumo-series" data-testid="admin-chaves-pedidos">
+            {pedidos.map((p) => (
+              <PedidoLinha
+                key={p.id}
+                pedido={p}
+                leitura={leitura}
+                aoAprovar={(q) => void aprovar(p.id, q)}
+                aoRecusar={() => void recusar(p.id)}
+              />
+            ))}
+          </ul>
+        </>
+      )}
+
+      <h3>Chaves ativas</h3>
+      {!chaves && !falha && <p aria-busy="true">…</p>}
+      {chaves && chaves.length === 0 && <p>Nenhuma chave criada ainda.</p>}
+      {chaves && chaves.length > 0 && (
+        <ul className="resumo-series" data-testid="admin-chaves-lista">
+          {chaves.map((c) => (
+            <li key={c.id}>
+              <b>{c.nome}</b> ({c.prefixo}…) — {c.usados_hoje.toLocaleString("pt-PT")} de{" "}
+              {c.quota_dia.toLocaleString("pt-PT")} números hoje, {c.lotes_hoje} lote(s)
+              {!leitura && (
+                <>
+                  {" "}
+                  <button
+                    type="button"
+                    onClick={() => void revogar(c.id)}
+                    data-testid={`admin-chaves-revogar-${c.id}`}
+                  >
+                    Revogar
+                  </button>
+                </>
+              )}
+            </li>
+          ))}
+        </ul>
+      )}
+
+      {!leitura && (
+        <form onSubmit={criar} data-testid="admin-chaves-criar">
+          <h3>Criar chave à mão</h3>
+          <label htmlFor="chaves-nome">Nome (associação, gráfica…)</label>
+          <input
+            id="chaves-nome"
+            value={nome}
+            onChange={(e) => setNome(e.target.value)}
+            maxLength={60}
+            required
+          />
+          <label htmlFor="chaves-quota">Quota de números por dia</label>
+          <input
+            id="chaves-quota"
+            type="number"
+            min={1}
+            value={quota}
+            onChange={(e) => setQuota(e.target.value)}
+          />
+          <button type="submit">Criar</button>
+        </form>
+      )}
+    </section>
+  );
+}
+
+function PedidoLinha({
+  pedido,
+  leitura,
+  aoAprovar,
+  aoRecusar,
+}: {
+  pedido: PedidoChaveApi;
+  leitura: boolean;
+  aoAprovar: (quotaDia: number) => void;
+  aoRecusar: () => void;
+}) {
+  const [quota, setQuota] = useState("2000");
+  return (
+    <li>
+      <b>{pedido.nome}</b> — {new Date(pedido.criado * 1000).toLocaleString("pt-PT")}
+      {!leitura && (
+        <>
+          {" "}
+          <input
+            type="number"
+            min={1}
+            aria-label={`Quota diária para ${pedido.nome}`}
+            value={quota}
+            onChange={(e) => setQuota(e.target.value)}
+            style={{ width: "6em" }}
+          />{" "}
+          <button
+            type="button"
+            onClick={() => aoAprovar(Number(quota) || 1)}
+            data-testid={`admin-chaves-aprovar-${pedido.id}`}
+          >
+            Aprovar
+          </button>{" "}
+          <button type="button" onClick={aoRecusar} data-testid={`admin-chaves-recusar-${pedido.id}`}>
+            Recusar
+          </button>
+        </>
+      )}
+    </li>
+  );
+}

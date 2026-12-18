@@ -24,6 +24,8 @@ ACOES = {
     "comentarios_lidos": "Marcou todos os comentários como lidos",
     "chave_criada": "Criou uma chave da API",
     "chave_revogada": "Revogou uma chave da API",
+    "pedido_chave_aprovado": "Aprovou um pedido de chave da API",
+    "pedido_chave_recusado": "Recusou um pedido de chave da API",
     "seo_editado": "Editou um texto de SEO",
     "seo_reposto": "Repôs um texto de SEO",
     "objetivo": "Mudou um objetivo diário",

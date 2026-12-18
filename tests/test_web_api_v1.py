@@ -167,6 +167,46 @@ def test_admin_cria_lista_e_revoga_chaves(tmp_path, motor, monkeypatch):
         assert c.delete(f"/api/admin/chaves/{criada['id']}").status_code == 404
 
 
+def test_signup_e_aprovacao_cria_uma_chave_de_verdade(tmp_path, motor, monkeypatch):
+    monkeypatch.setenv("ADMIN_TOKEN", "uma-palavra-passe-longa-123")
+    with TestClient(criar_app(frontend=tmp_path / "f", armazenamento=tmp_path / "d", motor=motor)) as c:
+        r = c.post("/api/v1/signup", json={"name": "Associação Y"})
+        assert r.status_code == 201 and r.json()["id"]
+        id_ = r.json()["id"]
+        c.post("/api/admin/entrar", json={"token": "uma-palavra-passe-longa-123"})
+        pendentes = c.get("/api/admin/pedidos-chave").json()
+        assert [p["nome"] for p in pendentes] == ["Associação Y"]
+        aprovado = c.post(f"/api/admin/pedidos-chave/{id_}/aprovar", json={"quota_dia": 777}).json()
+        assert aprovado["chave"].startswith("rk_") and aprovado["quota_dia"] == 777
+        assert c.get("/api/admin/pedidos-chave").json() == []                                      # ja nao esta pendente
+        assert c.get("/api/v1/usage", headers={"X-API-Key": aprovado["chave"]}).json()["daily_quota_numbers"] == 777
+        assert c.post(f"/api/admin/pedidos-chave/{id_}/aprovar", json={}).status_code == 404        # ja decidido
+
+
+def test_recusar_pedido_nao_cria_chave(tmp_path, motor, monkeypatch):
+    monkeypatch.setenv("ADMIN_TOKEN", "uma-palavra-passe-longa-123")
+    with TestClient(criar_app(frontend=tmp_path / "f", armazenamento=tmp_path / "d", motor=motor)) as c:
+        id_ = c.post("/api/v1/signup", json={"name": "Z"}).json()["id"]
+        c.post("/api/admin/entrar", json={"token": "uma-palavra-passe-longa-123"})
+        assert c.post(f"/api/admin/pedidos-chave/{id_}/recusar").status_code == 204
+        assert c.get("/api/admin/pedidos-chave").json() == []
+        assert c.post(f"/api/admin/pedidos-chave/{id_}/recusar").status_code == 404
+
+
+def test_signup_tem_limite_de_pedidos_por_ip_e_claude_token_e_so_leitura(tmp_path, motor, monkeypatch):
+    monkeypatch.setenv("ADMIN_TOKEN", "uma-palavra-passe-longa-123")
+    monkeypatch.setenv("CLAUDE_TOKEN", "um-token-de-leitura-longo-456")
+    with TestClient(criar_app(frontend=tmp_path / "f", armazenamento=tmp_path / "d", motor=motor)) as c:
+        codigos = [c.post("/api/v1/signup", json={"name": "x"}).status_code for _ in range(7)]
+        assert codigos[:5] == [201] * 5 and codigos[5:] == [429, 429]
+        c.post("/api/admin/entrar", json={"token": "uma-palavra-passe-longa-123"})
+        pedido = c.get("/api/admin/pedidos-chave").json()[0]["id"]
+        c.post("/api/admin/entrar", json={"token": "um-token-de-leitura-longo-456"})
+        assert c.get("/api/admin/pedidos-chave").status_code == 200                                 # leitura: continua a ver
+        assert c.post(f"/api/admin/pedidos-chave/{pedido}/aprovar", json={}).status_code == 403      # escrita: recusado
+        assert c.post(f"/api/admin/pedidos-chave/{pedido}/recusar").status_code == 403
+
+
 # ------------------------------------------------------------------ o lote de ponta a ponta
 def test_lote_de_ponta_a_ponta(cliente):
     id_ = _preparar(cliente, _itens((1, 20), (101, 125)))

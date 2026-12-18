@@ -257,6 +257,8 @@ beforeEach(() => {
         });
       if (url.startsWith("/api/admin/dados"))
         return json({ ...DADOS, intervalo: new URL(url, "http://x").searchParams.get("intervalo") });
+      if (url === "/api/admin/chaves") return json([]);
+      if (url === "/api/admin/pedidos-chave") return json([]);
       return json({}, 404);
     }),
   );

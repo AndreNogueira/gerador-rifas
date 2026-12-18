@@ -304,6 +304,33 @@ export interface QuotasEstado {
   avisos: string[];
 }
 
+export interface ChaveApi {
+  id: string;
+  nome: string;
+  prefixo: string;
+  criada: number;
+  ativa: boolean;
+  quota_dia: number;
+  usados_hoje: number;
+  lotes_hoje: number;
+}
+
+export interface ChaveCriada {
+  id: string;
+  nome: string;
+  prefixo: string;
+  quota_dia: number;
+  /** A chave em claro: só aparece aqui, uma única vez. */
+  chave: string;
+}
+
+export interface PedidoChaveApi {
+  id: string;
+  nome: string;
+  /** Segundos desde 1970. */
+  criado: number;
+}
+
 export interface ObjetivoDoDono {
   chave: string;
   rotulo: string;
@@ -376,6 +403,22 @@ export const adminApi = {
     await pedirJson("/api/admin/objetivos", "PUT", { chave, meta });
   },
   quotas: () => ver<QuotasEstado>("/api/admin/quotas"),
+  chaves: () => ver<ChaveApi[]>("/api/admin/chaves"),
+  async chaveCriar(nome: string, quota_dia: number): Promise<ChaveCriada> {
+    return (await (await pedirJson("/api/admin/chaves", "POST", { nome, quota_dia })).json()) as ChaveCriada;
+  },
+  async chaveRevogar(id: string): Promise<void> {
+    await pedirJson(`/api/admin/chaves/${encodeURIComponent(id)}`, "DELETE");
+  },
+  pedidosChave: () => ver<PedidoChaveApi[]>("/api/admin/pedidos-chave"),
+  async pedidoChaveAprovar(id: string, quota_dia: number): Promise<ChaveCriada> {
+    return (await (
+      await pedirJson(`/api/admin/pedidos-chave/${encodeURIComponent(id)}/aprovar`, "POST", { quota_dia })
+    ).json()) as ChaveCriada;
+  },
+  async pedidoChaveRecusar(id: string): Promise<void> {
+    await pedirJson(`/api/admin/pedidos-chave/${encodeURIComponent(id)}/recusar`, "POST");
+  },
   relatorio: () => ver<RelatorioEstado>("/api/admin/relatorio"),
   relatorioPrevia: (dia: string, tipo: TipoRelatorio = "dia") =>
     ver<RelatorioPrevia>(`/api/admin/relatorio/previa?${consultaRelatorio(dia, tipo)}`),

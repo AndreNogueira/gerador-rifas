@@ -160,6 +160,15 @@ class DryRunOut(BaseModel):
     numbers_total: int
 
 
+class SignupIn(BaseModel):
+    name: str = Field(min_length=1, max_length=60, description="Who the key is for (an association, a printing shop...).")
+
+
+class SignupOut(BaseModel):
+    id: str
+    message: str = "Request received. The service owner reviews it and shares a key with you once approved (no automated delivery)."
+
+
 # ====================================================================== estado em memoria dos lotes
 @dataclass
 class ItemEstado:
@@ -595,5 +604,15 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
         return Usage(key_id=info.id, name=info.nome, daily_quota_numbers=info.quota, used_today_numbers=usados,
                      remaining_today_numbers=max(0, info.quota - usados), active_batches=todos.ativos_da_chave(info.id),
                      requests_per_minute_limit=maximo, requests_remaining_this_minute=restantes)
+
+    @api.post("/signup", response_model=SignupOut, status_code=201, tags=["account"], summary="Request a key (reviewed by the owner)")
+    def pedir_chave(corpo: SignupIn, request: Request) -> SignupOut:
+        """No `X-API-Key` needed. Creates a pending request for the service owner to review in the admin panel; there is no automated way
+        to fetch the key itself — this only replaces having to contact the owner first to ask for one."""
+        if not serv.limitador.permitir(rotas._ip(request), "v1-signup", 5):
+            raise ErroApi(429, "Too many requests: wait a minute.", "aviso")
+        p = serv.chaves.pedir(corpo.name.strip())
+        serv.metricas.evento("api_v1", "pedido_chave")
+        return SignupOut(id=p.id)
 
     return api

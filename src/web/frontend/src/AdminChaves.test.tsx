@@ -1,0 +1,178 @@
+import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { AdminChaves } from "./AdminChaves";
+import type { ChaveApi, PedidoChaveApi } from "./admin-api";
+
+let chaves: ChaveApi[];
+let pedidos: PedidoChaveApi[];
+let chamadas: { metodo: string; url: string; corpo?: string }[];
+
+function json(corpo: unknown, estado = 200) {
+  return Promise.resolve(new Response(estado === 204 ? null : JSON.stringify(corpo), { status: estado }));
+}
+
+beforeEach(() => {
+  chamadas = [];
+  chaves = [
+    {
+      id: "k1",
+      nome: "Associação Flores",
+      prefixo: "rifas_ab12",
+      criada: 1_800_000_000,
+      ativa: true,
+      quota_dia: 5000,
+      usados_hoje: 120,
+      lotes_hoje: 2,
+    },
+  ];
+  pedidos = [{ id: "p1", nome: "Gráfica Lusitana", criado: 1_800_100_000 }];
+  vi.stubGlobal(
+    "fetch",
+    vi.fn((entrada: RequestInfo | URL, init?: RequestInit) => {
+      const url = String(entrada);
+      const metodo = init?.method ?? "GET";
+      chamadas.push({ metodo, url, corpo: init?.body as string | undefined });
+      if (url === "/api/admin/chaves" && metodo === "GET") return json(chaves);
+      if (url === "/api/admin/chaves" && metodo === "POST") {
+        const { nome, quota_dia } = JSON.parse(init?.body as string) as { nome: string; quota_dia: number };
+        const nova: ChaveApi = {
+          id: "k2",
+          nome,
+          prefixo: "rifas_novaX",
+          criada: 1_800_200_000,
+          ativa: true,
+          quota_dia,
+          usados_hoje: 0,
+          lotes_hoje: 0,
+        };
+        chaves = [...chaves, nova];
+        return json({
+          id: nova.id,
+          nome: nova.nome,
+          prefixo: nova.prefixo,
+          quota_dia: nova.quota_dia,
+          chave: "rifas_novaX_segredo",
+        });
+      }
+      if (url.startsWith("/api/admin/chaves/") && metodo === "DELETE") {
+        const id = decodeURIComponent(url.split("/").pop() as string);
+        chaves = chaves.filter((c) => c.id !== id);
+        return json(null, 204);
+      }
+      if (url === "/api/admin/pedidos-chave" && metodo === "GET") return json(pedidos);
+      if (url.endsWith("/aprovar")) {
+        const id = url.split("/").slice(-2)[0] as string;
+        const { quota_dia } = JSON.parse(init?.body as string) as { quota_dia: number };
+        const pedido = pedidos.find((p) => p.id === id);
+        pedidos = pedidos.filter((p) => p.id !== id);
+        const criada: ChaveApi = {
+          id: "k3",
+          nome: pedido?.nome ?? "",
+          prefixo: "rifas_aprovX",
+          criada: 1_800_300_000,
+          ativa: true,
+          quota_dia,
+          usados_hoje: 0,
+          lotes_hoje: 0,
+        };
+        chaves = [...chaves, criada];
+        return json({
+          id: criada.id,
+          nome: criada.nome,
+          prefixo: criada.prefixo,
+          quota_dia: criada.quota_dia,
+          chave: "rifas_aprovX_segredo",
+        });
+      }
+      if (url.endsWith("/recusar")) {
+        const id = url.split("/").slice(-2)[0] as string;
+        pedidos = pedidos.filter((p) => p.id !== id);
+        return json(null, 204);
+      }
+      return json({}, 404);
+    }),
+  );
+});
+afterEach(() => vi.unstubAllGlobals());
+
+describe("as chaves da API pública no painel", () => {
+  it("mostra as chaves ativas e os pedidos por decidir", async () => {
+    render(<AdminChaves leitura={false} aoSairDaSessao={() => {}} />);
+    const lista = await screen.findByTestId("admin-chaves-lista");
+    expect(lista).toHaveTextContent("Associação Flores");
+    expect(lista).toHaveTextContent("120");
+    const pedidosLista = screen.getByTestId("admin-chaves-pedidos");
+    expect(pedidosLista).toHaveTextContent("Gráfica Lusitana");
+  });
+
+  it("criar uma chave à mão mostra-a uma vez e atualiza a lista", async () => {
+    render(<AdminChaves leitura={false} aoSairDaSessao={() => {}} />);
+    await screen.findByTestId("admin-chaves-lista");
+    const form = screen.getByTestId("admin-chaves-criar");
+    await userEvent.type(within(form).getByLabelText(/Nome/), "Clube Desportivo");
+    await userEvent.click(within(form).getByRole("button", { name: "Criar" }));
+    const nova = await screen.findByTestId("admin-chaves-nova");
+    expect(nova).toHaveTextContent("Clube Desportivo");
+    expect(nova).toHaveTextContent("rifas_novaX_segredo");
+    await waitFor(() =>
+      expect(screen.getByTestId("admin-chaves-lista")).toHaveTextContent("Clube Desportivo"),
+    );
+    expect(
+      chamadas.some(
+        (c) => c.metodo === "POST" && c.url === "/api/admin/chaves" && c.corpo?.includes("Clube Desportivo"),
+      ),
+    ).toBe(true);
+  });
+
+  it("revogar uma chave tira-a da lista", async () => {
+    render(<AdminChaves leitura={false} aoSairDaSessao={() => {}} />);
+    await userEvent.click(await screen.findByTestId("admin-chaves-revogar-k1"));
+    await waitFor(() => expect(screen.queryByText("Associação Flores")).toBeNull());
+    expect(screen.queryByTestId("admin-chaves-lista")).toBeNull();
+    expect(chamadas.some((c) => c.metodo === "DELETE" && c.url === "/api/admin/chaves/k1")).toBe(true);
+  });
+
+  it("aprovar um pedido cria a chave de verdade e mostra-a uma vez", async () => {
+    render(<AdminChaves leitura={false} aoSairDaSessao={() => {}} />);
+    await screen.findByTestId("admin-chaves-pedidos");
+    await userEvent.click(screen.getByTestId("admin-chaves-aprovar-p1"));
+    const nova = await screen.findByTestId("admin-chaves-nova");
+    expect(nova).toHaveTextContent("Gráfica Lusitana");
+    expect(nova).toHaveTextContent("rifas_aprovX_segredo");
+    await waitFor(() => expect(screen.queryByTestId("admin-chaves-pedidos")).toBeNull());
+    expect(chamadas.some((c) => c.metodo === "POST" && c.url === "/api/admin/pedidos-chave/p1/aprovar")).toBe(
+      true,
+    );
+  });
+
+  it("recusar um pedido não cria nenhuma chave", async () => {
+    render(<AdminChaves leitura={false} aoSairDaSessao={() => {}} />);
+    await screen.findByTestId("admin-chaves-pedidos");
+    await userEvent.click(screen.getByTestId("admin-chaves-recusar-p1"));
+    await waitFor(() => expect(screen.queryByTestId("admin-chaves-pedidos")).toBeNull());
+    expect(screen.queryByTestId("admin-chaves-nova")).toBeNull();
+    expect(chamadas.some((c) => c.metodo === "POST" && c.url === "/api/admin/pedidos-chave/p1/recusar")).toBe(
+      true,
+    );
+  });
+
+  it("quem só tem leitura não vê nenhum botão nem formulário", async () => {
+    render(<AdminChaves leitura aoSairDaSessao={() => {}} />);
+    await screen.findByTestId("admin-chaves-lista");
+    expect(screen.queryByTestId("admin-chaves-revogar-k1")).toBeNull();
+    expect(screen.queryByTestId("admin-chaves-aprovar-p1")).toBeNull();
+    expect(screen.queryByTestId("admin-chaves-recusar-p1")).toBeNull();
+    expect(screen.queryByTestId("admin-chaves-criar")).toBeNull();
+  });
+
+  it("sem sessão (404) avisa o painel", async () => {
+    const sair = vi.fn();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => json({}, 404)),
+    );
+    render(<AdminChaves leitura={false} aoSairDaSessao={sair} />);
+    await waitFor(() => expect(sair).toHaveBeenCalled());
+  });
+});
