@@ -308,6 +308,59 @@ const CENAS: Cena[] = [
     },
   },
   {
+    id: "numeradas",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/criar" : `/${lg}/criar`);
+      await legenda(
+        page,
+        T("Precisa de etiquetas com um número em cada uma?", "Need labels with a number on each one?"),
+        2400,
+      );
+      await clicar(page, page.getByTestId("numeradas").locator("summary"));
+      await expect(page.getByTestId("numeradas-previa")).toBeVisible();
+      await legenda(page, T("Escolha um tamanho sugerido…", "Pick a suggested size…"), 1800);
+      await ir(page, page.getByTestId("numeradas-formato"));
+      await page.getByTestId("numeradas-formato").selectOption("48x25");
+      await expect(page.getByTestId("numeradas-por-folha")).toContainText("44");
+      await legenda(
+        page,
+        T("…e veja logo quantas cabem numa folha A4", "…and see right away how many fit on an A4 sheet"),
+        2600,
+      );
+      await page.getByTestId("numeradas-formato").selectOption("livre");
+      await escrever(page, page.getByTestId("numeradas-largura"), "60");
+      await escrever(page, page.getByTestId("numeradas-altura"), "30");
+      await legenda(
+        page,
+        T("Ou escreva o seu tamanho, em milímetros", "Or type your own size, in millimetres"),
+        2400,
+      );
+      await ir(page, page.getByTestId("numeradas-estilo"));
+      await page.getByTestId("numeradas-estilo").selectOption("faixa");
+      await escrever(page, page.getByTestId("numeradas-titulo"), T("Bengaleiro", "Cloakroom"));
+      await escrever(page, page.getByTestId("numeradas-texto"), T("Guarde esta senha", "Keep this ticket"));
+      await expect(page.getByTestId("numeradas-previa")).toBeVisible();
+      await legenda(
+        page,
+        T(
+          "Estilo, título e linha de baixo: o número fica ao meio, o maior que couber",
+          "Style, title and bottom line: the number sits in the middle, as big as it fits",
+        ),
+        3000,
+      );
+      await clicar(page, page.getByTestId("numeradas-usar"));
+      await expect(page.getByTestId("estado-template")).toContainText("etiquetas-livre.pdf");
+      await legenda(
+        page,
+        T(
+          "O gerador numera-as e enche cada folha com o máximo que couber",
+          "The generator numbers them and fills each sheet with as many as fit",
+        ),
+        3200,
+      );
+    },
+  },
+  {
     id: "editor",
     rodar: async (page, T, lg) => {
       await page.goto(lg === "pt" ? "/" : `/${lg}`);

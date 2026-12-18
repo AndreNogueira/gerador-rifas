@@ -127,6 +127,17 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_vales_nota: "Nota (opcional)",
     web_vales_criar: "Criar vales numerados",
     web_vales_previa: "Pré-visualização do vale",
+    web_numeradas_titulo: "Etiquetas numeradas",
+    web_numeradas_intro: "Etiquetas do tamanho que quiser, cada uma com o seu número.",
+    web_numeradas_outro: "Outro tamanho",
+    web_numeradas_largura: "Largura (mm)",
+    web_numeradas_altura: "Altura (mm)",
+    web_numeradas_moldura: "Moldura",
+    web_numeradas_faixa: "Faixa",
+    web_numeradas_simples: "Simples",
+    web_numeradas_texto: "Linha de baixo",
+    web_numeradas_por_folha: "Cabem {n} por folha A4 (margem de 5 mm).",
+    web_numeradas_usar: "Usar estas etiquetas",
     web_precario_inventada_antes: "Escrever antes do número",
     web_precario_inventada_casas: "Casas decimais",
     web_precario_aspeto: "Aspeto",
@@ -398,6 +409,8 @@ export class ServidorFalso {
   /** Se preenchido, o preçário responde 422 com este texto (pré-visualização e descarregar). */
   precarioErro = "";
   valesErro = "";
+  /** Se preenchido, as etiquetas numeradas respondem 422 com este texto (pré-visualização e «usar»). */
+  numeradasErro = "";
   /** Se preenchido, o calendário de atividades responde 422 com este texto (pré-visualização e PDF). */
   calendarioErro = "";
   /** Se preenchido, a pré-visualização responde 422 com este texto. */
@@ -536,6 +549,12 @@ export class ServidorFalso {
     ) {
       if (this.precarioErro) return this.responder({ detail: this.precarioErro, tipo: "aviso" }, 422);
       return Promise.resolve(new Response(new Blob([url.endsWith("pdf") ? "%PDF" : "png"]), { status: 200 }));
+    }
+    if (url === "/api/etiquetas/previa.png") {
+      if (this.numeradasErro) return this.responder({ detail: this.numeradasErro, tipo: "aviso" }, 422);
+      return Promise.resolve(
+        new Response(new Blob(["png"]), { status: 200, headers: { "X-Por-Folha": "24" } }),
+      );
     }
     if (url === "/api/calendario/previa.png" || url === "/api/calendario/pdf") {
       if (this.calendarioErro) return this.responder({ detail: this.calendarioErro, tipo: "aviso" }, 422);
@@ -802,6 +821,31 @@ export class ServidorFalso {
         template: { nome: "vales-arraial.pdf", estado: "ok", texto: "✔ 1 bilhete (vale)", detalhe: "" },
         algarismos: {
           nome: "vales-arraial-algarismos.pdf",
+          estado: "ok",
+          texto: "✔ letra Vera",
+          detalhe: "",
+        },
+        info: { n_campos: 1, primeiro: "0001", ultimo: "0001", digitos: 4, tem_folha: true },
+      };
+      this.sessoes.set(id, novo);
+      return this.responder(novo);
+    }
+    if (acao === "etiquetas" && metodo === "POST") {
+      if (this.numeradasErro) return this.responder({ detail: this.numeradasErro, tipo: "aviso" }, 422);
+      const formato = (corpo as { formato?: string } | undefined)?.formato ?? "65x35";
+      const novo: Sessao = {
+        ...s,
+        pronto: true,
+        tem_modelo: true,
+        modelo_url: `/api/sessoes/${id}/modelo.pdf`,
+        template: {
+          nome: `etiquetas-${formato}.pdf`,
+          estado: "ok",
+          texto: "✔ 1 bilhete (etiqueta)",
+          detalhe: "",
+        },
+        algarismos: {
+          nome: `etiquetas-${formato}-algarismos.pdf`,
           estado: "ok",
           texto: "✔ letra Vera",
           detalhe: "",

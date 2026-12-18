@@ -50,6 +50,9 @@ FUNCIONALIDADES = (
     Funcionalidade("precario", PLATAFORMAS, "web_precario", ("win_m_extras", "web_precario")),
     Funcionalidade("vales", PLATAFORMAS, "web_precario", ("win_m_extras", "web_precario")),          # o cartão «Vales numerados» do preçário (moeda inventada)
     Funcionalidade("etiquetas", PLATAFORMAS, "web_precario", ("win_m_extras", "web_precario")),      # as etiquetas de levantamento do preçário (paga-se num sítio, levanta-se noutro)
+    # B8: as etiquetas numeradas (no site, no passo 1 do gerador). A app Windows já as tem (menu «Extras»), mas o tópico só entra lá com o vídeo
+    # Windows (sub-bloco B8-local, precisa de ecrã): aí passa a PLATAFORMAS com ("win_m_extras", "web_numeradas_titulo").
+    Funcionalidade("numeradas", ("web",), "web_numeradas_titulo"),
     Funcionalidade("marca", PLATAFORMAS, "web_logotipo", ("win_m_extras", "win_opcoes")),
     Funcionalidade("qr", ("web",), "web_qr"),
     Funcionalidade("editor", PLATAFORMAS, "web_editor", ("win_m_extras", "web_editor")),

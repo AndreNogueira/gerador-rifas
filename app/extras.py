@@ -1,4 +1,4 @@
-"""Janelas das funcionalidades acrescentadas depois da v2.3: séries/cor/logótipo/marcas de corte, galeria de templates, editor de templates e sorteio.
+"""Janelas das funcionalidades acrescentadas depois da v2.3: séries/cor/logótipo/marcas de corte, galeria de templates, editor de templates, etiquetas numeradas e sorteio.
 
 São janelas à parte (abertas pelo menu «Extras») para a janela principal ficar igual: as capturas do tutorial, e os recortes que
 delas se fazem, continuam a valer. Os valores ficam em variáveis da `App` (`v_prefixos`, `v_saltar`, ...), por isso `App._trabalho()`
@@ -1488,6 +1488,149 @@ class Etiquetas(Janela):
             return None
         self.l_erro.configure(text="")
         return Path(destino)
+
+    def destroy(self) -> None:
+        if self._espera:
+            self.after_cancel(self._espera)
+            self._espera = None
+        self.token += 1
+        super().destroy()
+
+
+# ------------------------------------------------------------------ etiquetas numeradas (B8)
+class EtiquetasNumeradas(Janela):
+    """«Etiquetas numeradas»: etiquetas do tamanho escolhido (um sugerido ou livre, em mm) com o número ao meio, um título e uma linha de baixo opcionais
+    (`core.etiquetas.Numerada`, os mesmos campos do site). «Usar estas etiquetas» põe o template e os algarismos na janela principal (como a galeria):
+    daí em diante é o gerador que numera e enche cada folha com o máximo que couber. A pré-visualização desenha-se no worker da app e chega por
+    `App._ev_numeradas`. A lógica (desenhar, validar, contar quantas cabem) está em `core.etiquetas`."""
+
+    def __init__(self, app):
+        super().__init__(app, t("web_numeradas_titulo"), 900, 600)
+        self.token = 0
+        self._espera = None
+        self._foto = None
+        self.rotulos = {f"{w:g} × {h:g} mm": k for k, (w, h) in etiquetas.FORMATOS_NUMERADAS.items()}
+        self.rotulos[t("web_numeradas_outro")] = etiquetas.FORMATO_LIVRE
+        self.estilos = {t(f"web_numeradas_{e}"): e for e in etiquetas.ESTILOS_NUMERADAS}
+        self.v = {k: tk.StringVar() for k in ("largura", "altura", "titulo", "texto")}
+        self.v["largura"].set("50")
+        self.v["altura"].set("30")
+        self.formato, self.estilo, self.cor = etiquetas.FORMATO_PADRAO, etiquetas.ESTILOS_NUMERADAS[0], etiquetas.COR_NUMERADA
+        self.grid_columnconfigure(1, weight=1)
+        self.grid_rowconfigure(0, weight=1)
+        esq = ctk.CTkScrollableFrame(self, fg_color="transparent", width=340)
+        esq.grid(row=0, column=0, sticky="ns", padx=(14, 0), pady=12)
+        self.etiqueta(esq, t("web_numeradas_intro"), wraplength=330).pack(fill="x", pady=(0, 8))
+        self.etiqueta(esq, t("web_editor_tamanho")).pack(fill="x")
+        rotulo_padrao = next(r for r, k in self.rotulos.items() if k == self.formato)
+        self.m_formato = self._menu(esq, list(self.rotulos), self._mudar_formato)
+        self.m_formato.set(rotulo_padrao)
+        self.m_formato.pack(fill="x", pady=(0, 6))
+        self.f_livre = ctk.CTkFrame(esq, fg_color="transparent")
+        for chave, rotulo in (("largura", t("web_numeradas_largura")), ("altura", t("web_numeradas_altura"))):
+            self.etiqueta(self.f_livre, rotulo).pack(fill="x")
+            app._entrada(self.f_livre, self.v[chave]).pack(fill="x", pady=(0, 6))
+        self.f_resto = ctk.CTkFrame(esq, fg_color="transparent")
+        self.f_resto.pack(fill="x")
+        self.etiqueta(self.f_resto, t("web_visual")).pack(fill="x")
+        self.m_estilo = self._menu(self.f_resto, list(self.estilos), self._mudar_estilo)
+        self.m_estilo.set(next(r for r, e in self.estilos.items() if e == self.estilo))
+        self.m_estilo.pack(fill="x", pady=(0, 6))
+        for chave, rotulo in (("titulo", t("web_galeria_titulo")), ("texto", t("web_numeradas_texto"))):
+            self.etiqueta(self.f_resto, rotulo).pack(fill="x")
+            app._entrada(self.f_resto, self.v[chave]).pack(fill="x", pady=(0, 6))
+        self.b_cor = app._botao(self.f_resto, t("web_editor_cor") + "…", self._escolher_cor, height=32)
+        self.b_cor.pack(fill="x", pady=(2, 6))
+        self.l_por_folha = self.etiqueta(self.f_resto, "", wraplength=330)
+        self.l_por_folha.pack(fill="x")
+        self.b_usar = app._botao(self.f_resto, t("web_numeradas_usar"), self._usar, True, icone="gerar", height=42)
+        self.b_usar.pack(fill="x", pady=(8, 0))
+        self.l_erro = self.etiqueta(self.f_resto, "", wraplength=330)
+        self.l_erro.configure(text_color=C["erro"])
+        self.l_erro.pack(fill="x", pady=(6, 0))
+        self.previa = ctk.CTkLabel(self, text="…", fg_color=C["visor"], corner_radius=12, text_color=C["suave"])
+        self.previa.grid(row=0, column=1, sticky="nsew", padx=14, pady=12)
+        for v in self.v.values():
+            v.trace_add("write", lambda *_: self._agendar())
+        self._agendar(0)
+
+    def _menu(self, pai, valores, comando) -> ctk.CTkOptionMenu:
+        return ctk.CTkOptionMenu(pai, values=valores, corner_radius=8, height=32, fg_color=C["campo"], button_color=C["borda"], button_hover_color=C["acento_suave"],
+                                 text_color=C["texto"], dropdown_fg_color=C["cartao"], dropdown_text_color=C["texto"], dropdown_hover_color=C["acento_suave"],
+                                 font=ctk.CTkFont(FONTE, 13), command=comando)
+
+    def _mudar_formato(self, rotulo: str) -> None:
+        self.formato = self.rotulos[rotulo]
+        self.f_livre.pack_forget()
+        if self.formato == etiquetas.FORMATO_LIVRE:                # as medidas só aparecem com «Outro tamanho»
+            self.f_livre.pack(fill="x", before=self.f_resto)
+        self._agendar(0)
+
+    def _mudar_estilo(self, rotulo: str) -> None:
+        self.estilo = self.estilos[rotulo]
+        self._agendar(0)
+
+    def _escolher_cor(self) -> None:
+        r = colorchooser.askcolor(color=self.cor, title=t("web_editor_cor"), parent=self)
+        if r and r[1]:
+            self.cor = r[1].lower()
+            self._agendar(0)
+
+    def numerada(self) -> "etiquetas.Numerada":
+        """A etiqueta com o que está nas caixas (as medidas que não são número ficam 0: o `core` recusa-as com a mensagem certa)."""
+        return etiquetas.numerada_de_campos(self.formato, self.v["largura"].get(), self.v["altura"].get(), self.estilo,
+                                            self.v["titulo"].get(), self.v["texto"].get(), self.cor)
+
+    def _agendar(self, atraso: int = 350) -> None:
+        if self._espera:
+            self.after_cancel(self._espera)
+        self._espera = self.after(atraso, self._desenhar)
+
+    def _desenhar(self) -> None:
+        self._espera = None
+        self.token += 1
+        token, e, lingua = self.token, self.numerada(), i18n.atual()
+        gc.collect()                                     # ver App._analisar: o lixo do Tk apanha-se no fio principal
+
+        def trabalho() -> None:
+            if token != self.token:
+                return
+            try:
+                with i18n.com_lingua(lingua):
+                    d = etiquetas.desenho_numerada(e)
+                    png = core.png_de_pagina(etiquetas.criar_template_numerada(d), 150)
+                self.app.fila.put(("numeradas", token, (png, etiquetas.por_folha(d.largura, d.altura)), None))
+            except Exception as erro:                    # noqa: BLE001 - tamanho fora dos limites, texto que não cabe, letras que faltam
+                self.app.fila.put(("numeradas", token, None, erro))
+        self.app.pool.submit(trabalho)
+
+    def resultado(self, token: int, png_n: tuple | None, erro: Exception | None) -> None:
+        if token != self.token or not self.winfo_exists():
+            return
+        self.l_erro.configure(text="" if erro is None else (str(erro) if isinstance(erro, core.ErroRifas) else t("erro_inesperado", erro=erro)))
+        if png_n is None:
+            self.l_por_folha.configure(text="")
+            return
+        png, n = png_n
+        self.l_por_folha.configure(text=t("web_numeradas_por_folha", n=n) if n else "")
+        import io
+        im = Image.open(io.BytesIO(png))
+        self.update_idletasks()
+        im.thumbnail((max(self.previa.winfo_width() - 20, 200), max(self.previa.winfo_height() - 20, 200)), Image.LANCZOS)
+        self._foto = ctk.CTkImage(light_image=im, dark_image=im, size=im.size)
+        self.previa.configure(image=self._foto, text="")
+
+    def _usar(self) -> None:
+        try:
+            with i18n.com_lingua(i18n.atual()):
+                e = self.numerada()
+                modelo = etiquetas.criar_template_numerada(etiquetas.desenho_numerada(e))
+                digitos = etiquetas.criar_algarismos_numerada()
+        except core.ErroRifas as erro:
+            self.l_erro.configure(text=str(erro))
+            return
+        self.app.usar_galeria(f"etiquetas-{e.formato}", modelo, digitos)
+        self.destroy()
 
     def destroy(self) -> None:
         if self._espera:

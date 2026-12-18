@@ -155,16 +155,19 @@ def _elemento(d: dict) -> Elemento:
     return Elemento(**e)
 
 
-def de_dict(d: dict) -> Desenho:
-    """Valida e converte o desenho vindo do browser (um dicionário de números, cores «#rrggbb» e textos). `ErroRifas` se algo não presta."""
+def de_dict(d: dict, limites: tuple | None = None) -> Desenho:
+    """Valida e converte o desenho vindo do browser (um dicionário de números, cores «#rrggbb» e textos). `ErroRifas` se algo não presta.
+    `limites` = ((largura mín., máx.), (altura mín., máx.)) em pt, para quem desenha peças de outro tamanho com as mesmas regras (as etiquetas
+    numeradas, `core/etiquetas.py`); por omissão, os do editor de rifas."""
     if not isinstance(d, dict):
         raise ErroRifas("err_editor_limite", campo="desenho")
     elementos = d.get("elementos", [])
     if not isinstance(elementos, (list, tuple)) or len(elementos) > MAX_ELEMENTOS:
         raise ErroRifas("err_editor_limite", campo="elementos")
+    (lmin, lmax), (amin, amax) = limites or ((LARGURA_MIN, LARGURA_MAX), (ALTURA_MIN, ALTURA_MAX))
     desenho = Desenho(
-        largura=_num(d.get("largura", 535), "largura", LARGURA_MIN, LARGURA_MAX),
-        altura=_num(d.get("altura", 152), "altura", ALTURA_MIN, ALTURA_MAX),
+        largura=_num(d.get("largura", 535), "largura", lmin, lmax),
+        altura=_num(d.get("altura", 152), "altura", amin, amax),
         fundo=_cor(d.get("fundo", "#ffffff"), "fundo", False),
         elementos=tuple(_elemento(x) for x in elementos))
     if sum(1 for x in desenho.elementos if x.tipo == "imagem") > MAX_IMAGENS:
@@ -179,12 +182,17 @@ def _rgb(hexa: str) -> tuple:
     return tuple(int(hexa[i:i + 2], 16) / 255 for i in (1, 3, 5))
 
 
-def criar_template(d: Desenho) -> bytes:
-    """O PDF do template: uma página do tamanho do desenho, com os elementos pela ordem dada (o último fica por cima)."""
+def criar_template(d: Desenho, folga: float = 0.0) -> bytes:
+    """O PDF do template: uma página do tamanho do desenho, com os elementos pela ordem dada (o último fica por cima).
+    `folga` (pt) > 0: a página cresce essa folga a toda a volta e a TrimBox marca o desenho, para o motor usar EXATAMENTE o tamanho do
+    desenho mesmo quando a tinta não chega aos cantos (sem TrimBox mede a tinta: `motor._celula_da_rifa`). As etiquetas numeradas usam-na."""
     galeria._registar()
     from reportlab.pdfgen import canvas
     saida = io.BytesIO()
-    c = canvas.Canvas(saida, pagesize=(d.largura, d.altura), pageCompression=1, invariant=1)   # invariant: os mesmos bytes para o mesmo desenho
+    c = canvas.Canvas(saida, pagesize=(d.largura + 2 * folga, d.altura + 2 * folga), pageCompression=1, invariant=1)   # invariant: os mesmos bytes para o mesmo desenho
+    if folga > 0:
+        c.setTrimBox((folga, folga, folga + d.largura, folga + d.altura))
+        c.translate(folga, folga)
     H = d.altura
     c.setFillColorRGB(*_rgb(d.fundo))
     c.rect(0, 0, d.largura, H, stroke=0, fill=1)

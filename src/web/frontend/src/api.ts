@@ -126,6 +126,24 @@ export interface PedidoVale {
   nota: string;
 }
 
+/** O corpo de `POST /api/etiquetas/previa.png` e `/api/sessoes/{id}/etiquetas` (B8, `core/etiquetas.py::Numerada`). */
+export interface PedidoNumeradas {
+  /** Um dos formatos sugeridos («65x35»…) ou «livre» (com a largura e a altura em mm). */
+  formato: string;
+  largura_mm: number;
+  altura_mm: number;
+  estilo: "moldura" | "faixa" | "simples";
+  titulo: string;
+  texto: string;
+  cor: string;
+}
+
+/** A pré-visualização de uma etiqueta numerada e quantas cabem numa A4 (cabeçalho `X-Por-Folha`). */
+export interface PreviaNumeradas {
+  imagem: Blob;
+  porFolha: number;
+}
+
 /** Um dia do calendário de atividades (`core/calendario_atividades.py`): um dia da semana (0 = segunda … 6 = domingo) ou uma data `aaaa-mm-dd`. */
 export interface DiaCalendario {
   semana: number;
@@ -346,6 +364,8 @@ interface Opcoes {
   json?: unknown;
   ficheiro?: File;
   sinal?: AbortSignal;
+  /** Chamado com a resposta (já certa) antes de ler o corpo: para quem precisa de um cabeçalho (p.ex. `X-Por-Folha`). */
+  aoResponder?: (r: Response) => void;
 }
 
 async function pedir<T>(metodo: string, url: string, opcoes: Opcoes = {}): Promise<T> {
@@ -380,6 +400,7 @@ async function pedir<T>(metodo: string, url: string, opcoes: Opcoes = {}): Promi
     }
     throw new ErroApi(r.status, detalhe, tipo);
   }
+  opcoes.aoResponder?.(r);
   if (r.status === 204) return undefined as T;
   if (opcoes.bruto) return (await r.blob()) as T;
   return (await r.json()) as T;
@@ -425,6 +446,20 @@ export const api = {
     pedir<Blob>("POST", "/api/vales/previa.png", { json: p, bruto: true, sinal }),
   /** «Criar vales numerados»: o servidor desenha o template do vale e os algarismos na sessão. */
   usarVales: (id: string, p: PedidoVale) => pedir<Sessao>("POST", `${s(id)}/vales`, { json: p }),
+  etiquetasPrevia: async (p: PedidoNumeradas, sinal?: AbortSignal): Promise<PreviaNumeradas> => {
+    let porFolha = 0;
+    const imagem = await pedir<Blob>("POST", "/api/etiquetas/previa.png", {
+      json: p,
+      bruto: true,
+      sinal,
+      aoResponder: (r) => {
+        porFolha = Number.parseInt(r.headers.get("X-Por-Folha") ?? "0", 10) || 0;
+      },
+    });
+    return { imagem, porFolha };
+  },
+  /** «Usar estas etiquetas»: o servidor desenha o template da etiqueta e os algarismos na sessão. */
+  usarEtiquetas: (id: string, p: PedidoNumeradas) => pedir<Sessao>("POST", `${s(id)}/etiquetas`, { json: p }),
   usarEditor: (id: string, desenho: unknown) => pedir<Sessao>("POST", `${s(id)}/editor`, { json: desenho }),
   /** A lista de bilhetes em CSV e a folha de controlo em PDF do pedido que está no formulário. */
   listaCsv: (campos: Campos) => pedir<Blob>("POST", "/api/exportar/lista.csv", { json: campos, bruto: true }),

@@ -176,6 +176,18 @@ def vale_png(vale: dict, lingua: str, dpi: int = 110) -> tuple:
         return _erro(e)
 
 
+def etiqueta_numerada_png(pedido: dict, lingua: str, dpi: int = 150) -> tuple:
+    """O PNG de uma etiqueta numerada (o dicionario de `core.etiquetas.numeradas_de_dict`) e quantas cabem numa A4 com a margem por omissao:
+    ("ok", bytes, n) | erro (tamanho fora dos limites, texto que nao cabe, letras que nao existem, algarismos que o motor confundiria)."""
+    try:
+        with core.i18n.com_lingua(lingua):
+            _, desenho = core.etiquetas.numeradas_de_dict(pedido)
+            pdf = core.etiquetas.criar_template_numerada(desenho)
+        return ("ok", core.png_de_pagina(pdf, dpi), core.etiquetas.por_folha(desenho.largura, desenho.altura))
+    except Exception as e:  # noqa: BLE001
+        return _erro(e)
+
+
 def editor_png(desenho: dict, dpi: int = 110) -> tuple:
     """O PNG de um desenho do editor de templates: (\"ok\", bytes) | erro (letras que a Vera nao tem, algarismos que o motor confundiria, limites)."""
     try:
