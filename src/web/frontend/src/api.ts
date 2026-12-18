@@ -176,6 +176,52 @@ export interface PedidoCalendario {
   domingo_primeiro: boolean;
 }
 
+/** O catálogo do cartaz (`GET /api/cartaz/catalogo`): os desenhos (e as suas três cores), os formatos, os lugares do logótipo e os limites de cada campo. */
+export interface CartazCatalogo {
+  desenhos: { id: string; nome: string; cores: string[] }[];
+  formatos: string[];
+  logo_lugares: string[];
+  limites: {
+    titulo: number;
+    subtitulo: number;
+    data_hora: number;
+    local: number;
+    linha: number;
+    linhas: number;
+    hora: number;
+    atividade: number;
+    programa: number;
+    legenda_link: number;
+    link: number;
+    fundo_mb: number;
+  };
+}
+/** Uma linha do programa estruturado do cartaz (`core.cartaz.ItemPrograma`): a hora (texto livre curto) e a atividade. */
+export interface ItemProgramaCartaz {
+  hora: string;
+  atividade: string;
+}
+/** O corpo de `POST /api/cartaz/{previa.png,pdf,png}` (B10, `core/cartaz.py`): nada se guarda, os textos só entram no ficheiro que se desenha. */
+export interface PedidoCartaz {
+  titulo: string;
+  subtitulo: string;
+  data_hora: string;
+  local: string;
+  programa: ItemProgramaCartaz[];
+  linhas: string[];
+  desenho: string;
+  formato: string;
+  /** As cores que a pessoa mudou (principal, destaque, papel; vazio = a do desenho). */
+  cores: string[];
+  /** O logótipo (`data:image/…`, já reduzido): só vai no pedido. */
+  logotipo?: string;
+  logo_lugar?: string;
+  link: string;
+  link_legenda: string;
+  /** A imagem de fundo própria (`data:image/…`, já reduzida): como o logótipo, nunca se guarda, só vai no pedido. */
+  fundo?: string;
+}
+
 export interface DadosGaleria {
   desenho: string;
   titulo: string;
@@ -493,6 +539,11 @@ export const api = {
     pedir<Blob>("POST", "/api/calendario/previa.png", { json: p, bruto: true, sinal }),
   calendarioPdf: (p: PedidoCalendario) =>
     pedir<Blob>("POST", "/api/calendario/pdf", { json: p, bruto: true }),
+  cartazCatalogo: () => pedir<CartazCatalogo>("GET", "/api/cartaz/catalogo"),
+  cartazPrevia: (p: PedidoCartaz, sinal?: AbortSignal) =>
+    pedir<Blob>("POST", "/api/cartaz/previa.png", { json: p, bruto: true, sinal }),
+  cartazPdf: (p: PedidoCartaz) => pedir<Blob>("POST", "/api/cartaz/pdf", { json: p, bruto: true }),
+  cartazPng: (p: PedidoCartaz) => pedir<Blob>("POST", "/api/cartaz/png", { json: p, bruto: true }),
   publico: () => pedir<Publico>("GET", "/api/publico"),
   comentarios: (antes = "") =>
     pedir<ListaComentarios>("GET", `/api/comentarios${antes ? `?antes=${encodeURIComponent(antes)}` : ""}`),

@@ -166,6 +166,17 @@ def calendario_png(pedido: dict, lingua: str, dpi: int = 110) -> tuple:
         return _erro(e)
 
 
+def cartaz_png(pedido: dict, lingua: str, dpi: int = 110) -> tuple:
+    """O PNG do cartaz da festa (o dicionario de `core.cartaz.de_dict`): (\"ok\", bytes) | erro (titulo em falta ou comprido demais, link que nao e
+    https://, letras que o PDF nao tem, programa ou linhas livres a mais)."""
+    try:
+        with core.i18n.com_lingua(lingua):
+            pdf = core.cartaz.criar_pdf(core.cartaz.de_dict(pedido))
+        return ("ok", core.png_de_pagina(pdf, dpi))
+    except Exception as e:  # noqa: BLE001
+        return _erro(e)
+
+
 def vale_png(vale: dict, lingua: str, dpi: int = 110) -> tuple:
     """O PNG de um vale de fichas (o dicionario de `core.vales.de_dict`): ("ok", bytes) | erro (letras que a Vera nao tem, quantidade fora dos limites, algarismos que o motor confundiria)."""
     try:

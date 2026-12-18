@@ -37,6 +37,7 @@ const CRIAR: readonly {
   { id: "vales", para: "/precario", chave: "web_vales_titulo", nota: "web_menu_no_precario" },
   { id: "precario", para: "/precario", chave: "web_precario", icone: "lista" },
   { id: "calendario", para: "/calendario-de-atividades", chave: "web_menu_calendario", icone: "calendario" },
+  { id: "cartaz", para: "/cartaz", chave: "web_cartaz_titulo", icone: "cartaz" },
 ];
 
 /** O grupo «Ferramentas» (B5c): sorteio e calculadora, antes páginas soltas no cabeçalho. */
@@ -189,7 +190,10 @@ function ItensDeCriar({
 }
 
 const estaEmCriar = (caminho: string) =>
-  caminho === "/criar" || caminho === "/precario" || caminho === "/calendario-de-atividades";
+  caminho === "/criar" ||
+  caminho === "/precario" ||
+  caminho === "/calendario-de-atividades" ||
+  caminho === "/cartaz";
 
 function ItensDeFerramentas({
   caminho,

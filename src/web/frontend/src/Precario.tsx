@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, ErroApi, type PedidoPrecario, type PrecarioCatalogo } from "./api";
+import { CHAVE_LIGACAO_PRECARIO } from "./Cartaz";
 import { CoresELogo } from "./CoresELogo";
 import { CriarCombo } from "./CriarCombo";
 import { useDialogos } from "./dialogos";
@@ -532,6 +533,11 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
       const url = `${window.location.origin}/precario?p=${r.id}`;
       setLigacao(url);
       setErro("");
+      try {
+        localStorage.setItem(CHAVE_LIGACAO_PRECARIO, url); // o atalho do cartaz (B10) lê esta ligação
+      } catch {
+        /* sem armazenamento */
+      }
       await navigator.clipboard?.writeText(url).catch(() => undefined);
     } catch (x) {
       setErro(x instanceof ErroApi ? x.message : t("web_precario_ligacao_invalida"));

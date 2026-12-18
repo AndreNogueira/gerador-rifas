@@ -2,6 +2,7 @@
 época) está em `core` e testa-se aqui sem janelas. A ligação à interface (menus, diálogos) tem o seu teste em app/testes/teste_extras.py
 (precisa de ecrã). Nunca importar app.py: puxa o Tkinter."""
 import io
+from dataclasses import replace
 from datetime import date
 from pathlib import Path
 
@@ -187,3 +188,24 @@ def test_calendario_da_janela_windows_o_mesmo_dicionario_do_site():
     with pytest.raises(core.ErroRifas) as e:
         ca.validar(ca.de_dict(d, "pt"))
     assert e.value.chave == "err_calendario_atividades"
+
+
+# ------------------------------------------------------------------ cartaz da festa (B10)
+def test_cartaz_da_janela_windows_o_mesmo_dicionario_do_site():
+    """A janela «Cartaz da festa» (app/extras.Cartaz) começa pelo exemplo do `core` (como o site), monta o mesmo dicionário de `cartaz.para_dict`
+    (sem o logótipo nem a imagem de fundo, que nunca se guardam) e passa-o a `cartaz.de_dict`/`criar_pdf`; um programa sem atividade dá
+    `err_cartaz_programa`."""
+    from core import cartaz as cz
+
+    titulo, subtitulo, data_hora, local = cz.EXEMPLO
+    c = cz.Cartaz(titulo=titulo, subtitulo=subtitulo, data_hora=data_hora, local=local,
+                  programa=(cz.ItemPrograma("21h", "Jantar"),), linhas=("Entrada livre",))
+    d = cz.para_dict(c)
+    assert "logotipo" not in d and "fundo" not in d
+    outro = cz.de_dict(d)
+    assert outro == replace(c, logo=b"", fundo=b"")
+    assert cz.criar_pdf(outro).startswith(b"%PDF")
+    d["programa"] = [{"hora": "22h", "atividade": ""}]
+    with pytest.raises(core.ErroRifas) as e:
+        cz.validar(cz.de_dict(d))
+    assert e.value.chave == "err_cartaz_programa"

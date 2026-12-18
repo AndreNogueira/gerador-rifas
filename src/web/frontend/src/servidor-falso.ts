@@ -101,6 +101,25 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_calendario_mostrar_local: "Mostrar o local",
     web_calendario_previa: "Pré-visualização do calendário",
     web_calendario_sobreposicao: "Atenção: «{a}» e «{b}» cruzam-se no mesmo local ({dia}).",
+    web_cartaz_titulo: "Cartaz da festa",
+    web_cartaz_intro:
+      "O anúncio de uma só página que se cola à porta, no placard da junta de freguesia ou da escola: o nome do evento, a data, a hora, o local e um QR opcional para a ligação que quiser. Nada fica guardado no servidor.",
+    web_cartaz_subtitulo: "Subtítulo",
+    web_cartaz_data_hora: "Data e hora",
+    web_cartaz_local: "Local",
+    web_cartaz_programa: "Programa (opcional)",
+    web_cartaz_hora: "Hora",
+    web_cartaz_mais_item: "Acrescentar ao programa",
+    web_cartaz_linhas_livres: "Linhas livres (opcional)",
+    web_cartaz_mais_linha: "Acrescentar linha",
+    web_cartaz_link: "Ligação (para o QR)",
+    web_cartaz_link_legenda: "Legenda da ligação",
+    web_cartaz_usar_precario: "Usar a ligação do meu preçário",
+    web_cartaz_previa: "Pré-visualização do cartaz",
+    web_cartaz_fundo: "Imagem de fundo própria",
+    web_cartaz_fundo_escolher: "Escolher imagem de fundo",
+    web_cartaz_fundo_tirar: "Tirar imagem de fundo",
+    web_cartaz_fundo_dica: "PNG ou JPG. Nunca se guarda: só entra no cartaz que descarregar.",
     web_etiquetas_titulo: "Etiquetas de levantamento",
     web_comentarios: "Comentários",
     web_precario: "Preçário",
@@ -415,6 +434,8 @@ export class ServidorFalso {
   numeradasErro = "";
   /** Se preenchido, o calendário de atividades responde 422 com este texto (pré-visualização e PDF). */
   calendarioErro = "";
+  /** Se preenchido, o cartaz responde 422 com este texto (pré-visualização, PDF e PNG). */
+  cartazErro = "";
   /** Se preenchido, a pré-visualização responde 422 com este texto. */
   previaErro = "";
   anunciosCliente = "";
@@ -561,6 +582,34 @@ export class ServidorFalso {
     if (url === "/api/calendario/previa.png" || url === "/api/calendario/pdf") {
       if (this.calendarioErro) return this.responder({ detail: this.calendarioErro, tipo: "aviso" }, 422);
       return Promise.resolve(new Response(new Blob([url.endsWith("pdf") ? "%PDF" : "png"]), { status: 200 }));
+    }
+    if (url === "/api/cartaz/previa.png" || url === "/api/cartaz/pdf" || url === "/api/cartaz/png") {
+      if (this.cartazErro) return this.responder({ detail: this.cartazErro, tipo: "aviso" }, 422);
+      return Promise.resolve(new Response(new Blob([url.endsWith("pdf") ? "%PDF" : "png"]), { status: 200 }));
+    }
+    if (url.startsWith("/api/cartaz/catalogo")) {
+      return this.responder({
+        desenhos: [
+          { id: "quermesse", nome: "Quermesse", cores: ["#bf1a2e", "#e38c00", "#fffae6"] },
+          { id: "arraial", nome: "Arraial", cores: ["#bf1a2e", "#e68c00", "#fffaf0"] },
+        ],
+        formatos: ["A4", "A3", "A2"],
+        logo_lugares: ["cabecalho", "rodape"],
+        limites: {
+          titulo: 60,
+          subtitulo: 80,
+          data_hora: 80,
+          local: 80,
+          linha: 60,
+          linhas: 4,
+          hora: 12,
+          atividade: 60,
+          programa: 8,
+          legenda_link: 40,
+          link: 300,
+          fundo_mb: 8,
+        },
+      });
     }
     if (url === "/api/vales/previa.png") {
       if (this.valesErro) return this.responder({ detail: this.valesErro, tipo: "aviso" }, 422);

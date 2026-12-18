@@ -25,6 +25,8 @@ FOTO_LADO = 192                  # pixéis do lado maior de uma foto depois de r
 MAX_FOTO_BYTES = 8_000_000       # o ficheiro que se aceita (a app Windows lê-o do disco; o browser já manda uma foto reduzida)
 LOGO_LADO = 480                  # pixéis do lado maior do logótipo depois de reduzido (chega para 4 cm a 300 dpi)
 MAX_LOGO_BYTES = 2_000_000       # o ficheiro do logótipo que se aceita (como o das rifas, `core.marca`)
+FUNDO_LADO = 2000                # pixéis do lado maior de uma imagem de fundo (cartaz, B10) depois de reduzida: cobre um A2 a ~120 dpi, nítido a uma certa distância
+MAX_FUNDO_BYTES = 8_000_000      # o ficheiro que se aceita (como `MAX_FOTO_BYTES`: o browser já manda a imagem reduzida)
 LOGO_LUGARES = ("esquerda", "direita", "rodape")      # onde vai o logótipo: no cabeçalho (no lugar de um dos emblemas) ou no rodapé
 MIN_COMBO, MAX_COMBO = 2, 4      # artigos de um combo (um «menu»: bifana + bebida, de secções diferentes)
 MAX_ROTULO = 10                 # letras de cada rótulo dos tamanhos
@@ -285,6 +287,17 @@ def foto_de_dados(dados) -> bytes:
 def logo_de_dados(dados) -> bytes:
     """O logótipo de um `data:image/png|jpeg;base64,…`: ver `logo_de_bytes`."""
     return _de_dados(dados, logo_de_bytes, MAX_LOGO_BYTES, "err_logotipo", mb=marca.MAX_MB)
+
+
+def fundo_de_bytes(bruto: bytes) -> bytes:
+    """A imagem de fundo do cartaz (B10) pronta para o PDF (`FUNDO_LADO` px, até 8 MB de ficheiro). `err_cartaz_fundo` se não presta. Como o
+    logótipo, nunca se guarda: só entra no PDF dessa chamada."""
+    return _reduzida(bruto, FUNDO_LADO, MAX_FUNDO_BYTES, "err_cartaz_fundo", mb=MAX_FUNDO_BYTES // 1_000_000)
+
+
+def fundo_de_dados(dados) -> bytes:
+    """A imagem de fundo de um `data:image/png|jpeg;base64,…`: ver `fundo_de_bytes`."""
+    return _de_dados(dados, fundo_de_bytes, MAX_FUNDO_BYTES, "err_cartaz_fundo", mb=MAX_FUNDO_BYTES // 1_000_000)
 
 
 @lru_cache(maxsize=128)

@@ -68,6 +68,12 @@ CHAVES: dict[str, dict[str, str]] = {
         "id": "Buat kalender kegiatan sebuah pesta atau jadwal mingguan klub: hari, jam, dan tempat, dalam daftar atau kisi. PDF gratis.",
         "vi": "Lập lịch hoạt động cho một lễ hội hoặc thời khóa biểu hằng tuần của câu lạc bộ: ngày, giờ và địa điểm, dạng danh sách hoặc lưới. PDF miễn phí.",
     },
+    "d_cartaz": {
+        "ca": "Feu el cartell d'una festa: títol, data, hora, lloc, programa i un codi QR opcional per a qualsevol enllaç que vulgueu. PDF gratuït, en A4, A3 o A2.",
+        "uk": "Складіть афішу свята: назва, дата, час, місце, програма і необов'язковий QR-код на будь-яке посилання. Безкоштовний PDF, у A4, A3 або A2.",
+        "id": "Buat poster sebuah acara: judul, tanggal, waktu, tempat, acara, dan kode QR opsional untuk tautan apa pun yang Anda mau. PDF gratis, dalam A4, A3, atau A2.",
+        "vi": "Làm áp phích cho sự kiện: tiêu đề, ngày giờ, địa điểm, chương trình và một mã QR tùy chọn dẫn tới bất kỳ liên kết nào bạn muốn. PDF miễn phí, A4, A3 hoặc A2.",
+    },
     "d_guia_escolas": {
         "ca": "Com fer una rifa per a l'escola: dissenyar les butlletes, una sèrie per classe, imprimir i retallar, controlar vendes i fer un sorteig verificable.",
         "uk": "Як провести лотерею для школи: створити квитки, одна серія на клас, друк і різання, облік продажів і перевірюваний розіграш для родин.",
