@@ -18,10 +18,12 @@ from .bd_simples import BaseSql
 PREFIXO = "rk_"
 CACHE_S = 60
 QUOTA_PADRAO = 100_000                                   # números por dia, por chave
+QUOTA_PEDIDO_PADRAO = 2_000                              # números por dia de uma chave aprovada a partir de um pedido público (B12.1)
 _ESQUEMA = (
     "CREATE TABLE IF NOT EXISTS api_chaves(id TEXT PRIMARY KEY, hash TEXT UNIQUE NOT NULL, prefixo TEXT NOT NULL, nome TEXT NOT NULL, "
     "criada BIGINT NOT NULL, ativa INTEGER NOT NULL, quota BIGINT NOT NULL)",
     "CREATE TABLE IF NOT EXISTS api_uso(chave_id TEXT NOT NULL, dia BIGINT NOT NULL, numeros BIGINT NOT NULL, lotes INTEGER NOT NULL, PRIMARY KEY(chave_id, dia))",
+    "CREATE TABLE IF NOT EXISTS api_pedidos(id TEXT PRIMARY KEY, nome TEXT NOT NULL, criado BIGINT NOT NULL, estado TEXT NOT NULL, chave_id TEXT)",
 )
 
 
@@ -33,6 +35,17 @@ class InfoChave:
     criada: int
     ativa: bool
     quota: int
+
+
+@dataclass(frozen=True)
+class PedidoChave:
+    """Um pedido público de chave (B12.1: self-service, mas com aprovação do dono — sem isto, qualquer um criava chaves reais sem controlo).
+    `chave_id` só se preenche quando aprovado (a chave em claro nunca se guarda; o dono vê-a uma única vez, na resposta de `aprovar`)."""
+    id: str
+    nome: str
+    criado: int
+    estado: str                                          # pendente | aprovado | recusado
+    chave_id: str | None
 
 
 def _hash(chave: str) -> str:
@@ -117,3 +130,32 @@ class Chaves(BaseSql):
         """(numeros, lotes) gastos hoje."""
         linhas = self._executar("SELECT numeros, lotes FROM api_uso WHERE chave_id = %s AND dia = %s", (info.id, _dia(self._relogio())))
         return (int(linhas[0][0]), int(linhas[0][1])) if linhas else (0, 0)
+
+    # -- pedidos publicos de chave (B12.1: self-service com aprovacao do dono)
+    @staticmethod
+    def _pedido(linha: tuple) -> PedidoChave:
+        return PedidoChave(id=linha[0], nome=linha[1], criado=int(linha[2]), estado=linha[3], chave_id=linha[4])
+
+    def pedir(self, nome: str) -> PedidoChave:
+        """Regista um pedido publico (nunca cria uma chave real sozinho): o dono aprova ou recusa no painel."""
+        id_ = secrets.token_urlsafe(9)
+        self._executar("INSERT INTO api_pedidos(id, nome, criado, estado, chave_id) VALUES (%s, %s, %s, 'pendente', NULL)",
+                       (id_, nome, int(self._relogio())))
+        return PedidoChave(id_, nome, int(self._relogio()), "pendente", None)
+
+    def listar_pedidos(self, estado: str = "pendente") -> list[PedidoChave]:
+        return [self._pedido(x) for x in
+                self._executar("SELECT id, nome, criado, estado, chave_id FROM api_pedidos WHERE estado = %s ORDER BY criado", (estado,))]
+
+    def aprovar_pedido(self, id_: str, quota: int = QUOTA_PEDIDO_PADRAO) -> tuple[InfoChave, str] | None:
+        """Cria a chave de verdade e fecha o pedido. None se o pedido nao existe ou ja nao esta pendente."""
+        linhas = self._executar("SELECT nome FROM api_pedidos WHERE id = %s AND estado = 'pendente'", (id_,))
+        if not linhas:
+            return None
+        info, chave = self.criar(linhas[0][0], quota)
+        self._executar("UPDATE api_pedidos SET estado = 'aprovado', chave_id = %s WHERE id = %s", (info.id, id_))
+        return info, chave
+
+    def recusar_pedido(self, id_: str) -> bool:
+        linhas = self._executar("UPDATE api_pedidos SET estado = 'recusado' WHERE id = %s AND estado = 'pendente' RETURNING id", (id_,))
+        return bool(linhas)

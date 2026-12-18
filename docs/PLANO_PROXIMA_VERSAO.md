@@ -330,6 +330,8 @@ Antes de abrir PR: recontar chaves i18n, correr sh scripts/verificar.sh.
 | B9 (blog) | Sonnet | feito em 2026-12-18 (só a infraestrutura: índice, artigo de exemplo `em-breve` sem vídeo, API, SEO fora do sitemap em `SEM_INDICE`; artigos a sério por acrescentar depois — os URLs dos vídeos vêm do dono, nunca se inventam) |
 | B10 (cartaz da festa) | Sonnet | feito em 2026-12-18 (composições próprias por desenho, QR para qualquer https:// com atalho do preçário, A4/A3/A2, programa estruturado e imagem de fundo própria — decisões do dono; janela "Cartaz da festa" na app Windows; B10-local por fazer: vídeo Windows, `teste_extras.py`, entrada "windows" em `core/tutorial.py`) |
 | B11.1–B11.8 (8 ideias de produto) | Sonnet/Opus (ver acima) | por fazer |
-| B12.1–B12.7 (melhorias API v1) | Sonnet/Opus (ver acima) | por fazer |
+| B12.2/B12.3/B12.5/B12.6/B12.7 (janela de pedidos, cabeçalhos de limite, idempotência, dry-run, vales/etiquetas) | Sonnet | feito em 2026-12-18 (PR #203) |
+| B12.1 (adesão self-service: `POST /api/v1/signup` + painel para aprovar/recusar e gerir chaves à mão) | Sonnet | feito em 2026-12-18 |
+| B12.4 (callback/webhook no fim do lote) | Opus | por fazer |
 | B13 (changelog final + merge) | Sonnet | por fazer |
 | B14 (auditoria final + `docs/PENDENTE.md`) | Opus | por fazer |

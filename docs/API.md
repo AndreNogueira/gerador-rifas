@@ -14,6 +14,19 @@ Os nomes e descrições da API são em inglês (contrato público); as mensagens
    ```
 3. Listar (`GET /api/admin/chaves`: prefixo e uso de hoje, nunca o segredo) e revogar (`DELETE /api/admin/chaves/<id>`, vale logo).
 
+### Pedir uma chave sem contactar o dono primeiro (`POST /signup`)
+
+Quem quer uma chave pode pedi-la sem `X-API-Key` nenhuma:
+
+```
+curl -H "Content-Type: application/json" -d '{"name":"Associação X"}' https://<site>/api/v1/signup
+```
+
+Fica um pedido pendente (limite de 5 pedidos/minuto por IP) para o dono decidir no painel (secção "Chaves da API
+pública", pedidos por decidir): aprovar cria a chave de verdade com uma quota (por omissão 2000 números/dia) e
+mostra-a uma vez só; recusar não cria nada. Não há entrega automática da chave — quem pediu tem de ser contactado
+pelo dono por fora.
+
 ## Fluxo de quem usa
 
 ```

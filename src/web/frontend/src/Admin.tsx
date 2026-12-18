@@ -1,5 +1,6 @@
 import { type FormEvent, type ReactNode, useCallback, useEffect, useState } from "react";
 import { AdminAuditoria } from "./AdminAuditoria";
+import { AdminChaves } from "./AdminChaves";
 import { AdminComentarios } from "./AdminComentarios";
 import { AdminCopia } from "./AdminCopia";
 import { AdminErros } from "./AdminErros";
@@ -439,6 +440,7 @@ export function Admin() {
         <>
           <AdminQuotas aoSairDaSessao={() => setFase("entrar")} />
           <AdminCopia leitura={estado.papel === "leitura"} aoSairDaSessao={() => setFase("entrar")} />
+          <AdminChaves leitura={estado.papel === "leitura"} aoSairDaSessao={() => setFase("entrar")} />
           <Seccao
             id="agora"
             titulo="Agora"

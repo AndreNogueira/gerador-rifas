@@ -26,7 +26,7 @@ from pydantic import BaseModel, Field
 
 from . import VERSAO, alertas, auditoria, config, copia, email_envio, erros_glossario, historico, objetivos, opiniao, quotas, relatorio, relatorio_periodo
 from . import seo_bd
-from .chaves_api import QUOTA_PADRAO
+from .chaves_api import QUOTA_PADRAO, QUOTA_PEDIDO_PADRAO
 from .metricas import DIAS_MAXIMOS, INTERVALOS, novo_painel
 from .rotas import Servico, service
 
@@ -511,6 +511,36 @@ def revogar_chave(id_: str, serv: Servico = Depends(service)) -> Response:
     if not serv.chaves.revogar(id_):
         raise HTTPException(404, "Chave inexistente", headers=_SEM_CACHE)
     _registar(serv, "chave_revogada", detalhe=id_)
+    return Response(status_code=204, headers=_SEM_CACHE)
+
+
+# ------------------------------------------------------------------ pedidos publicos de chave (B12.1: self-service, POST /api/v1/signup)
+class QuotaAprovar(BaseModel):
+    quota_dia: int = Field(QUOTA_PEDIDO_PADRAO, ge=1, le=100_000_000)
+
+
+@router.get("/pedidos-chave", dependencies=[Depends(exigir)])
+def pedidos_chave(serv: Servico = Depends(service)) -> list[dict]:
+    """Pedidos públicos (`POST /api/v1/signup`) ainda por decidir."""
+    return [{"id": p.id, "nome": p.nome, "criado": p.criado} for p in serv.chaves.listar_pedidos("pendente")]
+
+
+@router.post("/pedidos-chave/{id_}/aprovar", dependencies=[Depends(exigir_admin)])
+def aprovar_pedido_chave(id_: str, corpo: QuotaAprovar, serv: Servico = Depends(service)) -> dict:
+    """Cria a chave de verdade com esta quota. A chave em claro **só aparece nesta resposta**; o dono partilha-a com quem pediu."""
+    r = serv.chaves.aprovar_pedido(id_, corpo.quota_dia)
+    if r is None:
+        raise HTTPException(404, "Pedido inexistente ou já decidido", headers=_SEM_CACHE)
+    info, chave = r
+    _registar(serv, "pedido_chave_aprovado", detalhe=f"{info.nome} ({info.id})")
+    return {"id": info.id, "nome": info.nome, "prefixo": info.prefixo, "quota_dia": info.quota, "chave": chave}
+
+
+@router.post("/pedidos-chave/{id_}/recusar", status_code=204, dependencies=[Depends(exigir_admin)])
+def recusar_pedido_chave(id_: str, serv: Servico = Depends(service)) -> Response:
+    if not serv.chaves.recusar_pedido(id_):
+        raise HTTPException(404, "Pedido inexistente ou já decidido", headers=_SEM_CACHE)
+    _registar(serv, "pedido_chave_recusado", detalhe=id_)
     return Response(status_code=204, headers=_SEM_CACHE)
 
 
