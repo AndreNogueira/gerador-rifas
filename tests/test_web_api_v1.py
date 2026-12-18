@@ -413,6 +413,44 @@ def test_as_metricas_da_api_nao_levam_a_chave(cliente):
     assert "lote_arrancado" in texto and "api_geracao" in texto
 
 
+# ------------------------------------------------------------------ callback_url (B12.4)
+def test_callback_url_tem_de_ser_https(cliente):
+    r = cliente.post("/api/v1/batches", json=_itens((1, 5)) | {"callback_url": "http://inseguro.exemplo/hook"}, headers=cliente.h)
+    assert r.status_code == 422 and "https" in r.json()["detail"]
+
+
+def test_callback_e_chamado_com_o_resultado_final_do_lote(cliente, monkeypatch):
+    import web.api_v1 as v1
+    chamadas = []
+
+    def falso_enviar(url, corpo, **_kw):
+        chamadas.append((url, corpo))
+        return True
+    monkeypatch.setattr(v1.callback, "enviar_com_repeticoes", falso_enviar)
+    id_ = _preparar(cliente, _itens((1, 5)) | {"callback_url": "https://exemplo.pt/hook"})
+    cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h)
+    _esperar(cliente, id_)
+    fim = time.time() + 5
+    while not chamadas and time.time() < fim:                     # a entrega corre numa tarefa a parte, depois do lote acabar
+        time.sleep(0.05)
+    assert len(chamadas) == 1
+    url, corpo = chamadas[0]
+    assert url == "https://exemplo.pt/hook"
+    assert corpo["event"] == "batch.finished"
+    assert corpo["batch"]["id"] == id_ and corpo["batch"]["state"] == "done"
+
+
+def test_sem_callback_url_nao_chama_nada(cliente, monkeypatch):
+    import web.api_v1 as v1
+    chamadas = []
+    monkeypatch.setattr(v1.callback, "enviar_com_repeticoes", lambda *a, **kw: chamadas.append(a) or True)
+    id_ = _preparar(cliente, _itens((1, 5)))
+    cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h)
+    _esperar(cliente, id_)
+    time.sleep(0.3)
+    assert chamadas == []
+
+
 # ------------------------------------------------------------------ o mesmo SQL no Postgres a sério (precisa de TEST_DATABASE_URL; o CI tem um contentor)
 import os  # noqa: E402
 

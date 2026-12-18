@@ -57,6 +57,18 @@ Um `POST /batches` com o cabeçalho `Idempotency-Key: <qualquer texto até 200 c
 essa chave de idempotência. Repetir o mesmo pedido (ex.: depois de uma falha de rede, sem saber se chegou a criar o lote) devolve **o mesmo lote**
 em vez de criar um duplicado — mesmo que o corpo do pedido seja diferente da primeira vez. Sem o cabeçalho, cada `POST` cria sempre um lote novo.
 
+## Ser avisado quando o lote acaba (`callback_url`)
+
+`POST /batches` aceita `"callback_url": "https://..."`: quando o lote chega a um estado final (`done`, `done_with_errors`, `failed` ou
+`cancelled`), o servidor faz um `POST` para esse URL com `{"event": "batch.finished", "batch": {...a mesma forma de GET /batches/{id}...}}`
+(sempre em inglês). Entrega por tentativas (até 3, com intervalo crescente); nunca bloqueia `GET /batches/{id}`, que mostra o estado final
+assim que o lote acaba, quer a entrega do aviso tenha ou não acontecido já.
+
+Só aceita `https://` (rejeitado logo com 422 senão) e, no momento de entregar, o anfitrião tem de resolver só para IPs públicos — nunca uma
+rede privada, `localhost` ou o IP de metadados de uma nuvem (`169.254.169.254`) — e nunca se seguem redirecionamentos: o destino não pode
+reencaminhar o pedido para dentro de uma rede interna. Um `callback_url` que falhe esta verificação simplesmente não recebe nada (sem erro
+visível no lote, que já terminou com sucesso de qualquer forma).
+
 ## Vales e etiquetas numeradas, sem upload
 
 `POST /batches` aceita `voucher` (campos de `core/vales.py`: `design`, `title`, `organization`, `currency`, `currency_plural`, `amount`, `note`) ou

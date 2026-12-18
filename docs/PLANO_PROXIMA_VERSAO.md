@@ -332,6 +332,6 @@ Antes de abrir PR: recontar chaves i18n, correr sh scripts/verificar.sh.
 | B11.1–B11.8 (8 ideias de produto) | Sonnet/Opus (ver acima) | por fazer |
 | B12.2/B12.3/B12.5/B12.6/B12.7 (janela de pedidos, cabeçalhos de limite, idempotência, dry-run, vales/etiquetas) | Sonnet | feito em 2026-12-18 (PR #203) |
 | B12.1 (adesão self-service: `POST /api/v1/signup` + painel para aprovar/recusar e gerir chaves à mão) | Sonnet | feito em 2026-12-18 |
-| B12.4 (callback/webhook no fim do lote) | Opus | por fazer |
+| B12.4 (callback/webhook no fim do lote) | Opus | feito em 2026-12-18 (Sonnet: defesas SSRF — só https, IPs públicos verificados no momento, nunca seguir redirecionamentos — e repetições; `src/web/callback.py`) |
 | B13 (changelog final + merge) | Sonnet | por fazer |
 | B14 (auditoria final + `docs/PENDENTE.md`) | Opus | por fazer |
