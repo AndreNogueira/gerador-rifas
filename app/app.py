@@ -93,7 +93,7 @@ def selftest(destino: Path) -> int:
                 tut.update()
             tut.destroy()
         app._mudar_lingua(i18n.LINGUAS["pt"])
-        for classe in (extras.Opcoes, extras.Galeria, extras.Precario, extras.EditorTemplates, extras.Sorteio):       # as janelas «Extras» abrem
+        for classe in (extras.Opcoes, extras.Galeria, extras.Precario, extras.EditorTemplates, extras.Sorteio, extras.Calendario):       # as janelas «Extras» abrem
             j = classe(app)
             j.update()
             j.destroy()
@@ -642,6 +642,7 @@ class App(ctk.CTk):
         m.add_command(label=t("win_galeria"), command=lambda: self._abrir_extra("galeria", extras.Galeria), state=livre)
         m.add_command(label=t("web_precario") + "…", command=lambda: self._abrir_extra("precario", extras.Precario), state=livre)
         m.add_command(label=t("web_editor") + "…", command=lambda: self._abrir_extra("editor", extras.EditorTemplates), state=livre)
+        m.add_command(label=t("web_calendario_titulo") + "…", command=lambda: self._abrir_extra("calendario", extras.Calendario), state=livre)
         m.add_command(label=t("web_sorteio") + "…", command=lambda: self._abrir_extra("sorteio", extras.Sorteio))
         m.add_separator()
         m.add_command(label=t("web_exportar_csv") + "…", command=self._exportar_csv)
@@ -1186,6 +1187,11 @@ class App(ctk.CTk):
 
     def _ev_etiquetas(self, token: int, png: bytes | None, erro: Exception | None) -> None:
         j = self.w_extras.get("etiquetas")
+        if j is not None and j.winfo_exists():
+            j.resultado(token, png, erro)
+
+    def _ev_calendario(self, token: int, png: bytes | None, erro: Exception | None) -> None:
+        j = self.w_extras.get("calendario")
         if j is not None and j.winfo_exists():
             j.resultado(token, png, erro)
 
