@@ -6,6 +6,7 @@ import * as sass from "sass";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import { ProvedorI18n } from "./i18n";
+import { _cookieBruto, lerCookie } from "./preferencias";
 import { ServidorFalso } from "./servidor-falso";
 import { visualPorEpoca } from "./tema";
 import { VISUAIS, VISUAL_POR_OMISSAO, visualValido } from "./temas";
@@ -44,11 +45,11 @@ describe("tema por época", () => {
     abrir();
     const seletor = await screen.findByTestId("visual");
     await waitFor(() => expect(raiz.getAttribute("data-visual")).toBe("natal")); // o atributo aplica-se num efeito: pode chegar depois do seletor
-    expect(localStorage.getItem("rifas.visual")).toBeNull();
+    expect(lerCookie("rifas_visual")).toBeNull();
     await userEvent.selectOptions(seletor, "premiado");
-    expect(localStorage.getItem("rifas.visual")).toBe("premiado");
+    expect(lerCookie("rifas_visual")).toBe("premiado");
     await userEvent.selectOptions(seletor, "natal"); // voltar ao automático não deixa rasto
-    expect(localStorage.getItem("rifas.visual")).toBeNull();
+    expect(lerCookie("rifas_visual")).toBeNull();
   });
 });
 
@@ -57,7 +58,7 @@ describe("temas visuais", () => {
     abrir();
     await screen.findByTestId("visual");
     await waitFor(() => expect(raiz.getAttribute("data-visual")).toBe(VISUAL_POR_OMISSAO));
-    expect(localStorage.getItem("rifas.visual")).toBeNull();
+    expect(lerCookie("rifas_visual")).toBeNull();
   });
 
   it("muda de tema, lembra-se dele e volta ao tema por omissão sem deixar rasto", async () => {
@@ -65,19 +66,19 @@ describe("temas visuais", () => {
     const seletor = await screen.findByTestId("visual");
     await userEvent.selectOptions(seletor, "gala");
     expect(raiz.getAttribute("data-visual")).toBe("gala");
-    expect(localStorage.getItem("rifas.visual")).toBe("gala");
+    expect(lerCookie("rifas_visual")).toBe("gala");
     await userEvent.selectOptions(seletor, VISUAL_POR_OMISSAO);
     expect(raiz.getAttribute("data-visual")).toBe(VISUAL_POR_OMISSAO);
-    expect(localStorage.getItem("rifas.visual")).toBeNull();
+    expect(lerCookie("rifas_visual")).toBeNull();
   });
 
   it("retoma o tema guardado e ignora valores desconhecidos", async () => {
-    localStorage.setItem("rifas.visual", "arcade");
+    _cookieBruto("rifas_visual=arcade; Path=/");
     abrir();
     await waitFor(() => expect(raiz.getAttribute("data-visual")).toBe("arcade"));
     expect(screen.getByTestId("visual")).toHaveValue("arcade");
     document.body.innerHTML = "";
-    localStorage.setItem("rifas.visual", "nao-existe");
+    _cookieBruto("rifas_visual=nao-existe; Path=/");
     abrir();
     await waitFor(() => expect(raiz.getAttribute("data-visual")).toBe(VISUAL_POR_OMISSAO));
   });

@@ -324,7 +324,7 @@ Antes de abrir PR: recontar chaves i18n, correr sh scripts/verificar.sh.
 | B5a (tutorial+ajuda) | Sonnet | feito em 2026-12-17 |
 | B5b (landing) | Opus | feito em 2026-12-17 |
 | B5c (menu) | Opus | feito em 2026-12-17 |
-| B6 (cookies) | Opus | por fazer |
+| B6 (cookies) | Opus | feito em 2026-12-18 |
 | B7 (calendário de atividades) | Opus | por fazer |
 | B8 (etiquetas numeradas com template) | Opus | por fazer |
 | B9 (blog) | Sonnet | por fazer |

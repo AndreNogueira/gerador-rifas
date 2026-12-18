@@ -90,14 +90,13 @@ test.describe("capturas do tutorial do site", () => {
         colorScheme: "light",
         deviceScaleFactor: 1,
       });
-      await contexto.addInitScript(() => {
-        try {
-          localStorage.setItem("rifas.tema", "claro");
-          localStorage.setItem("rifas.visual", "premiado");
-        } catch {
-          /* sem armazenamento: a página usa os valores por omissão */
-        }
-      });
+      // modo e tema fixos nos cookies das preferências, e o aviso sobre eles já visto (não aparece nas capturas)
+      const url = baseURL ?? "http://127.0.0.1:8123";
+      await contexto.addCookies([
+        { name: "rifas_tema", value: "claro", url },
+        { name: "rifas_visual", value: "premiado", url },
+        { name: "rifas_aviso", value: "1", url },
+      ]);
       const page = await contexto.newPage();
       // a língua vem do URL, não do browser (sem prefixo é sempre português: ver `src/web/frontend/src/rota.tsx`)
       const base = lg === "pt" ? "/" : `/${lg}`;
