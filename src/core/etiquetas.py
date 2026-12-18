@@ -6,14 +6,21 @@ o nome, o preço (opcional) e **onde se levanta** (a zona de cada secção: «Ba
 - **Zonas:** uma cor por zona (até 8 cores que se distinguem de longe) na faixa de baixo; as senhas saem agrupadas por zona e por artigo para cortar e entregar às equipas.
 - **Sem numeração:** as senhas são iguais entre si (fotocopiam-se); para vales numerados e verificáveis, vales de fichas (`core/vales.py`).
 Nada se guarda: os textos só entram no PDF. Os mesmos limites de letras do preçário (`core/letras.py`): um texto que o PDF não escreve dá `err_precario_texto`.
+
+**Etiquetas numeradas (B8, no fim do ficheiro):** etiquetas de qualquer tamanho com um número diferente em cada uma (autocolantes de inventário, senhas de
+vez, bengaleiro…). Daqui só sai o TEMPLATE de uma etiqueta com o número 0001 uma vez — uma sugestão desenhada a partir do tamanho, do estilo e dos textos
+(`Numerada`), ou um desenho próprio do editor (`desenho_proprio`, as mesmas regras de `core/editor.py` com os limites de tamanho das etiquetas) — e os
+algarismos da galeria. Quem numera e arruma é o motor das rifas, como nos vales: um template de uma só peça enche a folha com o máximo que couber
+(`motor.disposicao_da_folha`, com rodadas quando ganham lugares; `escolha_folha` quando a pessoa pede outra coisa), séries, saltos, QR e PDF/ZIP.
 """
 from __future__ import annotations
 
 import io
 from dataclasses import dataclass, field, replace
+from pathlib import Path
 
-from . import i18n, letras, moeda as mod_moeda, precario, precario_catalogo as cat
-from .motor import ErroRifas
+from . import editor, galeria, i18n, letras, moeda as mod_moeda, precario, precario_catalogo as cat
+from .motor import MARGEM_MM, MM, PAPEIS, ErroRifas, InfoTemplate, Ret, disposicao_da_folha
 
 MAX_COPIAS = 99                   # senhas de cada artigo
 MAX_SENHAS = 1200                 # senhas por pedido (50 folhas): cada folha é um PDF mais pesado e mais papel
@@ -236,3 +243,184 @@ def de_dict(d: dict, lingua: str | None = None) -> Etiquetas:
         raise ErroRifas("err_etiquetas", max=MAX_COPIAS)
     p = replace(precario.de_dict(d["precario"], lingua), formato="A4", orientacao="vertical")          # as senhas têm folha própria: o formato do preçário não conta
     return Etiquetas(p, {k: v for k, v in zonas.items() if v.strip()}, copias, bool(d.get("preco", True)))
+
+
+# ------------------------------------------------------------------ B8: etiquetas numeradas (o template de UMA etiqueta; quem numera é o motor das rifas)
+FORMATOS_NUMERADAS = {             # id -> (largura, altura) em mm; feitos para a margem por omissão (5 mm) numa A4: 75, 44, 24, 10 e 8 por folha
+    "38x20": (38.0, 20.0),
+    "48x25": (48.0, 25.0),
+    "65x35": (65.0, 35.0),
+    "90x50": (90.0, 50.0),
+    "95x65": (95.0, 65.0),
+}
+FORMATO_LIVRE = "livre"
+FORMATO_PADRAO = "65x35"
+NUMERADA_MIN_MM = (20.0, 12.0)     # (largura, altura): mais pequeno, o número já não se lê
+NUMERADA_MAX_MM = (200.0, 280.0)   # cabe numa A4 com 5 mm de margem
+LIMITES_PT = ((NUMERADA_MIN_MM[0] * MM, NUMERADA_MAX_MM[0] * MM), (NUMERADA_MIN_MM[1] * MM, NUMERADA_MAX_MM[1] * MM))
+ESTILOS_NUMERADAS = ("moldura", "faixa", "simples")
+MAX_TITULO_NUMERADA, MAX_TEXTO_NUMERADA = 30, 40
+COR_NUMERADA = "#1f6fb2"
+FOLGA_PT = 2.0                     # a página do template à volta da etiqueta (a TrimBox marca a etiqueta)
+_ALTURA_LINHA = 1.2                # cada linha de texto ocupa 1,2 × o tamanho da letra
+_PESOS = {"titulo": 0.26, "numero": 0.52, "texto": 0.2}
+
+
+@dataclass(frozen=True)
+class Numerada:
+    """A sugestão de template de uma etiqueta numerada: o tamanho (um dos `FORMATOS_NUMERADAS` ou «livre», com a largura e a altura em mm), o estilo
+    (`ESTILOS_NUMERADAS`), um título em cima e uma linha pequena em baixo (ambos opcionais) e a cor de destaque; o número fica ao meio, o maior que couber."""
+    formato: str = FORMATO_PADRAO
+    largura_mm: float = 0.0
+    altura_mm: float = 0.0
+    estilo: str = "moldura"
+    titulo: str = ""
+    texto: str = ""
+    cor: str = COR_NUMERADA
+
+    def tamanho_mm(self) -> tuple[float, float]:
+        """(largura, altura) em mm: as do formato escolhido, ou as escritas quando é «livre»."""
+        return FORMATOS_NUMERADAS[self.formato] if self.formato in FORMATOS_NUMERADAS else (self.largura_mm, self.altura_mm)
+
+
+def _medida(v, nome: str, minimo: float, maximo: float) -> float:
+    try:
+        f = float(v)
+    except (TypeError, ValueError):
+        f = float("nan")
+    if not minimo <= f <= maximo:                                   # NaN e infinitos também caem aqui
+        raise ErroRifas("err_numeradas_tamanho", lmin=f"{NUMERADA_MIN_MM[0]:g}", amin=f"{NUMERADA_MIN_MM[1]:g}",
+                        lmax=f"{NUMERADA_MAX_MM[0]:g}", amax=f"{NUMERADA_MAX_MM[1]:g}")
+    return f
+
+
+def validar_numerada(e: Numerada) -> None:
+    """`ErroRifas` com o que não serve: formato, estilo ou cor desconhecidos e textos compridos (`err_editor_limite`), tamanho fora dos limites
+    (`err_numeradas_tamanho`); as letras e os algarismos dos textos validam-se como no editor ao desenhar (`desenho_numerada`)."""
+    if e.formato not in FORMATOS_NUMERADAS and e.formato != FORMATO_LIVRE:
+        raise ErroRifas("err_editor_limite", campo="formato")
+    if e.estilo not in ESTILOS_NUMERADAS:
+        raise ErroRifas("err_editor_limite", campo="estilo")
+    if not isinstance(e.cor, str) or not editor._COR.match(e.cor):
+        raise ErroRifas("err_editor_limite", campo="cor")
+    for texto, maximo, campo in ((e.titulo, MAX_TITULO_NUMERADA, "titulo"), (e.texto, MAX_TEXTO_NUMERADA, "texto")):
+        if not isinstance(texto, str) or len(texto) > maximo or "\n" in texto or "\r" in texto:
+            raise ErroRifas("err_editor_limite", campo=campo)
+    w, h = e.tamanho_mm()
+    _medida(w, "largura", *(NUMERADA_MIN_MM[0], NUMERADA_MAX_MM[0]))
+    _medida(h, "altura", *(NUMERADA_MIN_MM[1], NUMERADA_MAX_MM[1]))
+
+
+def _luminancia_hex(cor: str) -> float:
+    return precario._luminancia(editor._rgb(cor))
+
+
+def _tamanho_que_cabe(texto: str, negrito: bool, desejado: float, largura: float) -> float:
+    """O tamanho da letra (até `desejado` e `editor.TAMANHO_MAX`) com que `texto` cabe em `largura`; `err_numeradas_cabe` se nem com o mínimo cabe."""
+    por_ponto = letras.largura(texto, negrito, 1.0) or 1.0
+    tam = min(desejado, largura / por_ponto, editor.TAMANHO_MAX)
+    if tam < editor.TAMANHO_MIN:
+        raise ErroRifas("err_numeradas_cabe", texto=texto[:30])
+    return tam
+
+
+def desenho_numerada(e: Numerada) -> editor.Desenho:
+    """O desenho (do editor) da etiqueta sugerida, já validado pelas regras do editor (letras que existem, nenhum «0» seguido de 2 algarismos
+    nos textos, o número 0001 uma só vez). Coordenadas do editor: pt, y para baixo, textos ancorados na linha de base."""
+    validar_numerada(e)
+    wm, hm = e.tamanho_mm()
+    W, H = float(wm) * MM, float(hm) * MM
+    folga = max(3.0, min(12.0, min(W, H) * 0.08))
+    titulo, texto = " ".join(e.titulo.split()), " ".join(e.texto.split())
+    elementos: list[dict] = []
+    topo = folga
+    cor_titulo = e.cor
+    if e.estilo == "faixa":                                         # uma faixa da cor de destaque em cima, com o título lá dentro
+        faixa = H * (0.28 if titulo else 0.12)
+        elementos.append(dict(tipo="retangulo", x=0, y=0, w=W, h=faixa, cor=e.cor))
+        if titulo:
+            cor_faixa = "#1f1f1f" if _luminancia_hex(e.cor) >= 0.58 else "#ffffff"
+            tam = _tamanho_que_cabe(titulo, True, faixa * 0.62, W - 2 * folga)
+            elementos.append(dict(tipo="texto", x=W / 2, y=faixa / 2 + 0.36 * tam, texto=titulo, tamanho=tam, negrito=True, cor=cor_faixa, alinhamento="c"))
+            titulo = ""                                             # já está desenhado: não entra na pilha do meio
+        topo = faixa + folga * 0.6
+    elif e.estilo == "moldura":                                     # um contorno arredondado da cor de destaque, a toda a volta
+        esp = max(0.8, min(3.0, min(W, H) * 0.02))
+        elementos.append(dict(tipo="retangulo", x=esp / 2 + 0.6, y=esp / 2 + 0.6, w=W - esp - 1.2, h=H - esp - 1.2, contorno=e.cor, espessura=esp,
+                              raio=min(W, H) * 0.08))
+        folga += esp                                                # os textos não encostam ao contorno
+        topo = folga
+    pilha = [(k, v) for k, v in (("titulo", titulo), ("numero", editor.NUMERO), ("texto", texto)) if v]
+    disponivel = H - topo - folga
+    soma = sum(_PESOS[k] for k, _ in pilha)
+    largura_util = W - 2 * folga
+    tamanhos = []
+    for k, v in pilha:
+        desejado = _PESOS[k] / soma * disponivel / _ALTURA_LINHA
+        if k == "numero":                                           # o número deixa folga dos lados para mais algarismos (00001)
+            tamanhos.append(_tamanho_que_cabe(v, True, desejado, largura_util * 0.8))
+        else:
+            tamanhos.append(_tamanho_que_cabe(v, k == "titulo", desejado, largura_util))
+    total = sum(t * _ALTURA_LINHA for t in tamanhos)
+    y = topo + (disponivel - total) / 2
+    cores = {"titulo": cor_titulo, "numero": "#111111", "texto": "#444444"}
+    for (k, v), tam in zip(pilha, tamanhos):
+        linha = tam * _ALTURA_LINHA
+        base = y + linha / 2 + 0.36 * tam                           # o meio da linha fica no meio das maiúsculas e dos algarismos
+        if k == "numero":
+            elementos.append(dict(tipo="numero", x=W / 2, y=base, tamanho=tam, cor=cores[k], alinhamento="c"))
+        else:
+            elementos.append(dict(tipo="texto", x=W / 2, y=base, texto=v, tamanho=tam, negrito=k == "titulo", cor=cores[k], alinhamento="c"))
+        y += linha
+    return editor.de_dict(dict(largura=W, altura=H, fundo="#ffffff", elementos=elementos), LIMITES_PT)
+
+
+def desenho_proprio(d: dict) -> editor.Desenho:
+    """O template próprio: um desenho do editor (`core/editor.py`, as mesmas regras e mensagens) com os limites de tamanho das etiquetas em vez dos das rifas."""
+    return editor.de_dict(d, LIMITES_PT)
+
+
+def criar_template_numerada(desenho: editor.Desenho) -> bytes:
+    """O PDF do template: a etiqueta com o número 0001, marcada pela TrimBox numa página com `FOLGA_PT` a mais à volta, para o motor das rifas
+    a arrumar com o tamanho escolhido (e não só com o da tinta: num estilo «simples» a tinta não chega aos cantos) e encher a folha."""
+    return editor.criar_template(desenho, FOLGA_PT)
+
+
+def criar_algarismos_numerada() -> bytes:
+    """Os algarismos 0-9 na letra do número (a Vera negrito, a mesma da galeria e do editor)."""
+    return galeria.criar_algarismos()
+
+
+def por_folha(largura_pt: float, altura_pt: float, papel: str = "A4", margem_mm: float = MARGEM_MM) -> int:
+    """Quantas etiquetas deste tamanho cabem numa folha `papel` com esta margem: a conta do próprio motor (`disposicao_da_folha`, com a folha
+    ao alto ou deitada e etiquetas rodadas quando ganham lugares), sem ler nenhum PDF. 0 se nem uma cabe."""
+    if papel not in PAPEIS:
+        raise ErroRifas("err_editor_limite", campo="papel")
+    info = InfoTemplate(caminho=Path("etiqueta.pdf"), slots=[], n_campos=1, fontes=[], largura=largura_pt, altura=altura_pt, n_paginas=1, primeiro=editor.NUMERO,
+                        ultimo=editor.NUMERO, celula=Ret(0.0, 0.0, largura_pt, altura_pt))
+    try:
+        return disposicao_da_folha(info, papel, margem_mm).maximo
+    except ErroRifas:
+        return 0
+
+
+def numeradas_de_dict(d: dict) -> tuple[str, editor.Desenho]:
+    """(código, desenho) de um pedido (a API): `{"desenho": {…}}` é um template próprio desenhado no editor (código «proprio»); senão os campos de
+    `Numerada` (código = o formato). O código é só para as métricas (nunca textos). `ErroRifas` se algo não presta."""
+    if not isinstance(d, dict):
+        raise ErroRifas("err_editor_limite", campo="etiqueta")
+    if d.get("desenho") is not None:
+        return "proprio", desenho_proprio(d["desenho"])
+    campos = {}
+    for k in ("formato", "estilo", "titulo", "texto", "cor"):
+        if k in d:
+            if not isinstance(d[k], str):
+                raise ErroRifas("err_editor_limite", campo=k)
+            campos[k] = d[k]
+    for k in ("largura_mm", "altura_mm"):
+        if k in d:
+            if isinstance(d[k], bool) or not isinstance(d[k], (int, float)):
+                raise ErroRifas("err_editor_limite", campo=k)
+            campos[k] = float(d[k])
+    e = Numerada(**campos)
+    return (e.formato if e.formato in FORMATOS_NUMERADAS else FORMATO_LIVRE), desenho_numerada(e)

@@ -23,7 +23,7 @@ def test_linguas_e_ordem():
 
 def test_todas_as_linguas_tem_285_chaves_iguais_ao_portugues():
     ref = TEXTOS["pt"]
-    assert len(ref) == 497                  # 150 da app + 11 web (web_*) + 284 em web_extra.py + 50 em textos_novos.py e tutoriais.py (B5b: +3, web_lp_*; B5c: +8, web_menu_*/web_brevemente)
+    assert len(ref) == 512                  # 150 da app + 11 web (web_*) + 284 em web_extra.py + 50 em textos_novos.py e tutoriais.py (B5b: +3, web_lp_*; B5c: +8, web_menu_*/web_brevemente; B8: +15, err_numeradas_*/web_numeradas_*/tut_f_numeradas_*)
     for lg, textos in TEXTOS.items():
         assert textos.keys() == ref.keys(), lg
 
