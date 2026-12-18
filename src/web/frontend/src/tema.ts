@@ -1,19 +1,17 @@
 import { useCallback, useEffect, useState } from "react";
 import { definirVisual } from "./api";
+import { guardarPreferencia, lerPreferencia } from "./preferencias";
 import { VISUAL_POR_OMISSAO, type Visual, visualValido } from "./temas";
 
-/** Claro/escuro (`data-tema`) e, separado, o tema visual (`data-visual`): cada tema visual tem as duas versões. */
+/**
+ * Claro/escuro (`data-tema`) e, separado, o tema visual (`data-visual`): cada tema visual tem as duas versões. Ficam em cookies
+ * (`preferencias.ts`), que o `index.html` lê antes de pintar.
+ */
 export type Tema = "auto" | "claro" | "escuro";
-const CHAVE = "rifas.tema";
-const CHAVE_VISUAL = "rifas.visual";
 
 function lido(): Tema {
-  try {
-    const v = localStorage.getItem(CHAVE);
-    return v === "claro" || v === "escuro" ? v : "auto";
-  } catch {
-    return "auto";
-  }
+  const v = lerPreferencia("tema");
+  return v === "claro" || v === "escuro" ? v : "auto";
 }
 
 export function aplicarTema(tema: Tema): void {
@@ -28,12 +26,7 @@ export function useTema(): [Tema, (t: Tema) => void] {
   useEffect(() => aplicarTema(tema), [tema]);
   const mudar = useCallback((t: Tema) => {
     setTema(t);
-    try {
-      if (t === "auto") localStorage.removeItem(CHAVE);
-      else localStorage.setItem(CHAVE, t);
-    } catch {
-      /* sem armazenamento */
-    }
+    guardarPreferencia("tema", t === "auto" ? null : t);
   }, []);
   return [tema, mudar];
 }
@@ -47,12 +40,8 @@ export function visualPorEpoca(hoje: Date = new Date()): Visual {
 }
 
 function visualLido(): Visual {
-  try {
-    const v = localStorage.getItem(CHAVE_VISUAL);
-    return visualValido(v) ? v : visualPorEpoca();
-  } catch {
-    return visualPorEpoca();
-  }
+  const v = lerPreferencia("visual");
+  return visualValido(v) ? v : visualPorEpoca();
 }
 
 export function aplicarVisual(visual: Visual): void {
@@ -65,12 +54,7 @@ export function useVisual(): [Visual, (v: Visual) => void] {
   useEffect(() => aplicarVisual(visual), [visual]);
   const mudar = useCallback((v: Visual) => {
     setVisual(v);
-    try {
-      if (v === visualPorEpoca()) localStorage.removeItem(CHAVE_VISUAL);
-      else localStorage.setItem(CHAVE_VISUAL, v);
-    } catch {
-      /* sem armazenamento */
-    }
+    guardarPreferencia("visual", v === visualPorEpoca() ? null : v);
   }, []);
   return [visual, mudar];
 }

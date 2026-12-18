@@ -343,3 +343,32 @@ progress {
   padding: 0;
   border-radius: 50%;
 }
+
+// o aviso dos cookies das preferências (AvisoCookies.tsx): canto inferior esquerdo (o botão do topo fica à direita), sem tapar a página
+.aviso-cookies {
+  position: fixed;
+  left: 16px;
+  bottom: 16px;
+  z-index: 30;
+  display: grid;
+  gap: 10px;
+  max-width: min(26rem, calc(100vw - 32px - 62px));
+  padding: 14px 16px;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--cartao);
+  color: var(--texto);
+  box-shadow: var(--dialogo-sombra);
+
+  p {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .botoes {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+}

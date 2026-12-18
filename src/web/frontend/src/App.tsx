@@ -1,5 +1,6 @@
 import { Suspense, useEffect, useState } from "react";
 import { Anuncio } from "./Anuncio";
+import { AvisoCookies } from "./AvisoCookies";
 import { api, type Publico } from "./api";
 import { BotaoTopo } from "./BotaoTopo";
 import { Cabecalho } from "./Cabecalho";
@@ -240,6 +241,7 @@ function Application() {
       </main>
       <Anuncio key={caminho} publico={publico} caminho={caminho} />
       <BotaoTopo />
+      <AvisoCookies />
       {versao && (
         <footer className="rodape">
           <span>v{versao}</span>
