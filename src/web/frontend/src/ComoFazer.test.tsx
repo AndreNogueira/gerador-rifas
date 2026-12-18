@@ -45,6 +45,7 @@ describe("o menu «Aprender» no cabeçalho (tutorial, vídeo e «como fazer» n
       "/tutorial",
       "/video",
       "/perguntas-frequentes",
+      "/blog",
       "/como-fazer", // o índice de todos os guias, à frente de cada um
       ...MENU_COMO_FAZER.map((g) => g.para),
       "/glossario-de-rifas",
@@ -53,6 +54,7 @@ describe("o menu «Aprender» no cabeçalho (tutorial, vídeo e «como fazer» n
       "Tutorial",
       "Vídeo tutorial",
       "Perguntas frequentes",
+      "Blog",
       "Todos os guias",
       "Para escolas",
       "Para associações",

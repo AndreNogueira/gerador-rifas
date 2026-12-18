@@ -209,6 +209,20 @@ export interface GuiaNaLista {
   titulo: string;
   resumo: string;
 }
+/** Um artigo do blog (B9) na lista (o índice `/blog`): o título e o resumo na língua escolhida. */
+export interface ArtigoNaListaBlog {
+  nome: string;
+  caminho: string;
+  titulo: string;
+  resumo: string;
+}
+/** Um artigo do blog (B9) por inteiro: `video_id` vazio enquanto não há vídeo real ligado (os URLs vêm do dono). */
+export interface ArtigoBlog {
+  titulo: string;
+  resumo: string;
+  corpo: string[];
+  video_id: string;
+}
 /** O glossário de termos da rifa na língua escolhida (`GET /api/glossario`). */
 export interface GlossarioDeTermos {
   titulo: string;
@@ -494,6 +508,8 @@ export const api = {
   }) => pedir<{ numero: number }>("POST", "/api/problemas", { json: p }),
   guia: (nome: string) => pedir<GuiaDeTexto>("GET", `/api/guia/${encodeURIComponent(nome)}`),
   guias: () => pedir<{ guias: GuiaNaLista[] }>("GET", "/api/guias"),
+  blog: () => pedir<{ artigos: ArtigoNaListaBlog[] }>("GET", "/api/blog"),
+  artigoBlog: (nome: string) => pedir<ArtigoBlog>("GET", `/api/blog/${encodeURIComponent(nome)}`),
   glossario: () => pedir<GlossarioDeTermos>("GET", "/api/glossario"),
   faq: () => pedir<{ perguntas: PerguntaFrequente[] }>("GET", "/api/faq"),
   tituloInicial: () => pedir<{ titulo: string }>("GET", "/api/titulo-inicial"),

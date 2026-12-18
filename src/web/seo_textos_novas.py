@@ -212,4 +212,10 @@ CHAVES: dict[str, dict[str, str]] = {
         "id": "Apa arti seri, potongan tiket, bleed, benih pengundian, kode QR verifikasi, dan istilah lain pembuat undian.",
         "vi": "Sê-ri, cuống vé, in tràn lề, hạt giống bốc thăm, mã QR xác minh và các thuật ngữ khác của trình tạo vé số nghĩa là gì.",
     },
+    "d_blog": {
+        "ca": "El blog del generador de rifes: articles a partir dels vídeos del nostre canal de YouTube, per llegir amb calma.",
+        "uk": "Блог генератора лотерейних квитків: статті за відео нашого каналу YouTube для спокійного читання.",
+        "id": "Blog pembuat tiket undian: artikel dari video kanal YouTube kami, untuk dibaca dengan santai.",
+        "vi": "Blog của công cụ tạo vé số: bài viết từ video trên kênh YouTube của chúng tôi, để đọc thong thả.",
+    },
 }

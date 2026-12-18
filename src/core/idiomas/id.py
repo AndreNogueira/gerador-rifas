@@ -546,4 +546,6 @@ T = {
     "web_calendario_sobreposicao": "Perhatian: “{a}” dan “{b}” bertabrakan di tempat yang sama ({dia}).",
     "tut_f_calendario_t": "Kalender kegiatan",
     "tut_f_calendario_b": "Buat susunan acara sebuah pesta, seminggu perkemahan, atau jadwal mingguan sebuah klub: pilih harinya (hari dalam minggu atau tanggal), tulis setiap kegiatan dengan jam, tempat, dan hari pelaksanaannya, lalu lihat sebagai daftar per hari atau kisi jadwal, dengan desain daftar harga. Ada peringatan jika dua kegiatan bertabrakan di tempat yang sama. {onde}",
+    "web_blog_canal": "Tonton video di kanal YouTube kami",
+    "web_blog_video_abrir": "Putar video: {titulo}",
 }

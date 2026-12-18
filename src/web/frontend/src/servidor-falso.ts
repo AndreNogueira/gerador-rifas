@@ -71,6 +71,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_menu_rifas: "Rifas",
     web_menu_calendario: "Calendário",
     web_menu_blog: "Blog",
+    web_blog_canal: "Ver os vídeos no nosso canal do YouTube",
+    web_blog_video_abrir: "Reproduzir vídeo: {titulo}",
     web_brevemente: "Brevemente",
     web_menu_no_precario: "Dentro do Preçário",
     web_calendario_titulo: "Calendário de atividades",
@@ -716,6 +718,24 @@ export class ServidorFalso {
             resposta: "Não para sempre: só numa sessão temporária.",
           },
         ],
+      });
+    if (url === "/api/blog")
+      return this.responder({
+        artigos: [
+          {
+            nome: "em-breve",
+            caminho: "/blog-em-breve",
+            titulo: "O blog está a chegar",
+            resumo: "Os primeiros artigos vêm a seguir, a partir dos vídeos do nosso canal.",
+          },
+        ],
+      });
+    if (url.startsWith("/api/blog/"))
+      return this.responder({
+        titulo: "O blog está a chegar",
+        resumo: "Os primeiros artigos vêm a seguir, a partir dos vídeos do nosso canal.",
+        corpo: ["Este é só um exemplo: os artigos a sério chegam depois, com vídeos verdadeiros do canal."],
+        video_id: "",
       });
     if (url === "/api/changelog")
       return this.responder({

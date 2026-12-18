@@ -20,7 +20,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTex
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import VERSAO, admin, api_v1, changelog, config, faq, glossario, guias, observabilidade, rotas, rotas_ajuda, rotas_calendario, rotas_editor, rotas_etiquetas, rotas_galeria, rotas_listas, rotas_opiniao, rotas_precario, rotas_vales, rotas_verificar, seo, textos_legais
+from . import VERSAO, admin, api_v1, blog, changelog, config, faq, glossario, guias, observabilidade, rotas, rotas_ajuda, rotas_calendario, rotas_editor, rotas_etiquetas, rotas_galeria, rotas_listas, rotas_opiniao, rotas_precario, rotas_vales, rotas_verificar, seo, textos_legais
 from .chaves_api import Chaves
 from .preferencias import destino_de_raiz
 from .assets_remotos import AssetsRemotos
@@ -184,6 +184,24 @@ class GuiaTexto(BaseModel):
     passos: list[PassoGuia]
     dicas: list[str]
     fim: str
+
+
+class ArtigoNaListaBlog(BaseModel):
+    nome: str
+    caminho: str
+    titulo: str
+    resumo: str
+
+
+class ListaBlog(BaseModel):
+    artigos: list[ArtigoNaListaBlog]
+
+
+class ArtigoBlog(BaseModel):
+    titulo: str
+    resumo: str
+    corpo: list[str]
+    video_id: str          # vazio: ainda nao ha video ligado a este artigo (os URLs vem do dono, nunca se inventam)
 
 
 class TermoGlossario(BaseModel):
@@ -393,6 +411,22 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
         resposta.headers["Cache-Control"] = "public, max-age=300"
         resposta.headers["Vary"] = "X-Lingua, Accept-Language"
         return GuiaTexto(**guias.guia(nome, lg))
+
+    @app.get("/api/blog", response_model=ListaBlog, tags=["sistema"])
+    def lista_de_blog(resposta: Response, lg: str = Depends(rotas.language)) -> ListaBlog:
+        """Os artigos do blog (titulo e resumo) na lingua do pedido: o indice `/blog` (B9)."""
+        resposta.headers["Cache-Control"] = "public, max-age=300"
+        resposta.headers["Vary"] = "X-Lingua, Accept-Language"
+        return ListaBlog(artigos=[ArtigoNaListaBlog(**a) for a in blog.lista(lg)])
+
+    @app.get("/api/blog/{nome}", response_model=ArtigoBlog, tags=["sistema"])
+    def artigo_de_blog(nome: str, resposta: Response, lg: str = Depends(rotas.language)) -> ArtigoBlog:
+        """Um artigo do blog (B9) na lingua do pedido (X-Lingua)."""
+        if nome not in blog.NOMES:
+            raise HTTPException(404, "Artigo desconhecido")
+        resposta.headers["Cache-Control"] = "public, max-age=300"
+        resposta.headers["Vary"] = "X-Lingua, Accept-Language"
+        return ArtigoBlog(**blog.artigo(nome, lg))
 
     @app.get("/api/glossario", response_model=GlossarioTexto, tags=["sistema"])
     def glossario_api(resposta: Response, lg: str = Depends(rotas.language)) -> GlossarioTexto:

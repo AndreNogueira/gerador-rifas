@@ -546,4 +546,6 @@ T = {
     "web_calendario_sobreposicao": "Lưu ý: “{a}” và “{b}” trùng giờ tại cùng địa điểm ({dia}).",
     "tut_f_calendario_t": "Lịch hoạt động",
     "tut_f_calendario_b": "Lập chương trình cho một lễ hội, một tuần trại hè hay thời khóa biểu hằng tuần của một câu lạc bộ: chọn các ngày (thứ trong tuần hoặc ngày tháng), ghi mỗi hoạt động với giờ, địa điểm và những ngày diễn ra, rồi xem dưới dạng danh sách từng ngày hoặc lưới giờ, với các mẫu thiết kế của bảng giá. Bạn sẽ được cảnh báo khi hai hoạt động trùng giờ tại cùng địa điểm. {onde}",
+    "web_blog_canal": "Xem video trên kênh YouTube của chúng tôi",
+    "web_blog_video_abrir": "Phát video: {titulo}",
 }

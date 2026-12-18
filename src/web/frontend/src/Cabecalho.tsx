@@ -50,6 +50,7 @@ const AJUDA: readonly { para: string; chave: string; icone: NomeIcone }[] = [
   { para: "/tutorial", chave: "tut_titulo", icone: "livro" },
   { para: "/video", chave: "mi_video", icone: "video" },
   { para: "/perguntas-frequentes", chave: "web_faq", icone: "pergunta" },
+  { para: "/blog", chave: "web_menu_blog", icone: "template" },
 ];
 
 /** Os guias «como fazer» (o servidor tem a mesma tabela em `guias.CAMINHOS`): a segunda parte do menu «Ajuda». */
@@ -137,7 +138,7 @@ export function calcularOcultos(
   return ocultos;
 }
 
-/** Um item sem destino ainda (Calendário = B7, Blog = B9): visível já, para dar a conhecer, mas «brevemente». */
+/** Um item sem destino ainda (infraestrutura para um bloco futuro): visível já, para dar a conhecer, mas «brevemente». */
 function ItemReservado({ chave, icone, testid }: { chave: string; icone?: NomeIcone; testid?: string }) {
   const { t } = useI18n();
   return (
@@ -246,7 +247,6 @@ function LigacoesDeAprender({
           </Ligacao>
         </li>
       ))}
-      <ItemReservado chave="web_menu_blog" />
       <li className="menu-titulo" role="presentation">
         {t("web_como_fazer")}
       </li>
@@ -290,6 +290,7 @@ const estaEmAprender = (caminho: string) =>
   AJUDA.some((g) => g.para === caminho) ||
   caminho === "/como-fazer" ||
   caminho === "/glossario-de-rifas" ||
+  caminho === "/blog-em-breve" ||
   MENU_COMO_FAZER.some((g) => g.para === caminho);
 
 /**
