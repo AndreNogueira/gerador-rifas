@@ -13,7 +13,7 @@ import importlib
 from collections.abc import Callable
 from functools import lru_cache
 
-from . import config, legal_anuncios, legal_clarity, legal_icones, legal_medicoes, legal_opiniao, legal_partilhas
+from . import config, legal_anuncios, legal_clarity, legal_icones, legal_medicoes, legal_opiniao, legal_partilhas, legal_preferencias
 
 NOMES = ("termos", "privacidade", "contacto")
 
@@ -53,6 +53,8 @@ def pagina(nome: str, lingua: str = "pt") -> dict:
     saida = copy.deepcopy(mod.TEXTOS[nome])
     for s in saida["seccoes"]:
         s["paragrafos"] = [p.format_map(valores) for p in s["paragrafos"]]
+    if nome == "privacidade":                                           # os cookies das preferencias (lingua, tema, modo): sempre, antes do Clarity
+        legal_preferencias.aplicar(saida, lingua if lingua in legal_preferencias.TEXTOS else "pt")
     if nome == "privacidade":                                           # o Microsoft Clarity (sempre ativo): sempre, antes dos anuncios
         legal_clarity.aplicar(saida, lingua if lingua in legal_clarity.TEXTOS else "pt")
     if nome == "privacidade" and config.adsense_cliente():           # com anuncios o texto «sem anuncios» deixava de ser verdade (troca de novo o resumo/cookies: ganha aos do Clarity)

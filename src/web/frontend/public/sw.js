@@ -11,7 +11,9 @@ self.addEventListener("install", (evento) => {
   evento.waitUntil(
     caches
       .open(CACHE)
-      .then((c) => c.addAll(["/", "/icone.svg"]))
+      // a casca de `/` pede-se SEM cookies: com o cookie da língua o servidor redirecionaria `/` para `/en` e a casca guardada seria a
+      // de outra página (ver src/preferencias.ts)
+      .then((c) => c.addAll([new Request("/", { credentials: "omit" }), "/icone.svg"]))
       .then(() => self.skipWaiting()),
   );
 });
@@ -26,7 +28,8 @@ self.addEventListener("activate", (evento) => {
 });
 
 function guardar(pedido, resposta) {
-  if (resposta && resposta.ok) {
+  // um redirecionamento (p.ex. `/` → `/en` pelo cookie da língua) nunca fica em cache como se fosse a página pedida
+  if (resposta && resposta.ok && !resposta.redirected) {
     const copia = resposta.clone();
     caches.open(CACHE).then((c) => c.put(pedido, copia));
   }

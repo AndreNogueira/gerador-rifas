@@ -17,10 +17,11 @@ function carregar(versao = "1.0.0", nomesAntigos: string[] = []) {
   const ouvintes: Record<string, (e: Evento) => void> = {};
   const guardados = new Map<string, Response>();
   const apagadas: string[] = [];
+  const instalados: unknown[] = [];
   const chave = (k: string | { url: string }) => (typeof k === "string" ? new URL(k, ORIGEM).href : k.url);
   const caches = {
     open: async () => ({
-      addAll: async () => undefined,
+      addAll: async (lista: unknown[]) => void instalados.push(...lista),
       put: async (k: string | { url: string }, v: Response) => void guardados.set(chave(k), v),
     }),
     match: async (k: string | { url: string }) => guardados.get(chave(k))?.clone(),
@@ -36,7 +37,13 @@ function carregar(versao = "1.0.0", nomesAntigos: string[] = []) {
     skipWaiting: () => undefined,
     clients: { claim: async () => undefined },
   };
-  vm.runInNewContext(CODIGO, { self, caches, fetch: rede, URL, Response, Promise });
+  // no service worker um URL relativo resolve-se contra o do próprio sw.js; no Node tem de ser absoluto
+  const PedidoNaOrigem = class extends Request {
+    constructor(u: string, o?: RequestInit) {
+      super(new URL(u, ORIGEM), o);
+    }
+  };
+  vm.runInNewContext(CODIGO, { self, caches, fetch: rede, URL, Request: PedidoNaOrigem, Response, Promise });
   /** Pede `url`: devolve a resposta, ou null se o service worker não a intercetou (vai direita à rede). */
   async function pedir(url: string, extra: Partial<Evento["request"]> = {}): Promise<string | null> {
     let resposta: Promise<Response> | null = null;
@@ -53,7 +60,7 @@ function carregar(versao = "1.0.0", nomesAntigos: string[] = []) {
       () => "ERRO",
     );
   }
-  return { pedir, rede, guardados, apagadas, ouvintes };
+  return { pedir, rede, guardados, apagadas, ouvintes, instalados };
 }
 
 describe("service worker", () => {
@@ -102,6 +109,31 @@ describe("service worker", () => {
     await pedir("/assets/index-ab12.js");
     await pedir("/icone.svg");
     expect(rede).toHaveBeenCalledTimes(2); // o js (1x) e o ícone (1x)
+  });
+
+  it("ao instalar, a casca de / pede-se sem cookies (o cookie da língua redirecionaria para outra página)", async () => {
+    const { ouvintes, instalados } = carregar();
+    let espera: Promise<unknown> = Promise.resolve();
+    ouvintes.install?.({
+      request: { method: "GET", url: "" },
+      waitUntil: (p) => {
+        espera = p;
+      },
+    });
+    await espera;
+    const casca = instalados[0] as Request;
+    expect(new URL(casca.url).pathname).toBe("/");
+    expect(casca.credentials).toBe("omit");
+    expect(instalados[1]).toBe("/icone.svg");
+  });
+
+  it("um redirecionamento de / (cookie da língua) nunca fica guardado como a casca", async () => {
+    const { pedir, rede, guardados } = carregar();
+    const redirecionada = new Response("página em inglês");
+    Object.defineProperty(redirecionada, "redirected", { value: true });
+    rede.mockResolvedValueOnce(redirecionada);
+    expect(await pedir("/", { mode: "navigate" })).toBe("página em inglês");
+    expect(guardados.size).toBe(0);
   });
 
   it("ao ativar apaga só as caches antigas da app", async () => {

@@ -152,6 +152,10 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_convite_texto: "Gostou? Diga-nos o que achou.",
     web_convite_botao: "Deixar um comentário",
     web_convite_depois: "Agora não",
+    web_cookies_texto:
+      "Guardámos a sua escolha (língua, tema e modo claro ou escuro) num cookie deste browser, só para a lembrar na próxima visita. Não serve para mais nada.",
+    web_cookies_ok: "OK",
+    web_cookies_esquecer: "Esquecer as minhas escolhas",
     web_reportar: "Reportar problema",
     web_op_titulo: "Deixe o seu comentário",
     web_op_intro:

@@ -6,6 +6,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import { calcularOcultos, type ItemId, SAI_PRIMEIRO } from "./Cabecalho";
 import { ProvedorI18n } from "./i18n";
+import { lerCookie } from "./preferencias";
 import { ServidorFalso } from "./servidor-falso";
 
 const TODOS: ItemId[] = [
@@ -131,7 +132,7 @@ describe("o menu «hambúrguer» no cabeçalho", () => {
     expect(dentro.getByTestId("burger-visual")).toBeInTheDocument();
     expect(dentro.getByTestId("burger-tema")).toBeInTheDocument();
     await userEvent.selectOptions(dentro.getByTestId("burger-tema"), "escuro");
-    expect(localStorage.getItem("rifas.tema")).toBe("escuro");
+    expect(lerCookie("rifas_tema")).toBe("escuro");
     await userEvent.click(screen.getByTestId("nav-burger"));
     await userEvent.click(screen.getByTestId("nav-burger"));
     await userEvent.click(screen.getByTestId("burger-ferramentas-sorteio"));

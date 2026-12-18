@@ -38,13 +38,13 @@ const PAGINAS = [
 ] as const;
 
 async function abrir(page: Page, caminho: string, tema: string, modo: string) {
-  await page.addInitScript(
-    ([t, m]) => {
-      localStorage.setItem("rifas.visual", t as string);
-      localStorage.setItem("rifas.tema", m as string);
-    },
-    [tema, modo],
-  );
+  // o tema e o modo nos cookies das preferências (o aviso sobre eles já visto: o contraste dele mede-se em preferencias.spec.ts)
+  const url = "http://127.0.0.1:8123";
+  await page.context().addCookies([
+    { name: "rifas_visual", value: tema, url },
+    { name: "rifas_tema", value: modo, url },
+    { name: "rifas_aviso", value: "1", url },
+  ]);
   await page.emulateMedia({ colorScheme: modo === "escuro" ? "dark" : "light", reducedMotion: "reduce" });
   await page.goto(caminho);
   await page.waitForLoadState("networkidle"); // o tutorial pede o conteudo a API e desloca tudo: so se mede com a pagina assente

@@ -2,6 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ProvedorI18n, traduzir, useI18n } from "./i18n";
+import { _cookieBruto, lerCookie } from "./preferencias";
 import { ServidorFalso } from "./servidor-falso";
 
 describe("traduzir", () => {
@@ -55,10 +56,14 @@ describe("ProvedorI18n", () => {
     await userEvent.selectOptions(screen.getByLabelText("lingua"), "en");
     expect(await screen.findByRole("heading", { name: "Raffle Generator" })).toBeInTheDocument();
     expect(document.documentElement.lang).toBe("en");
+    expect(lerCookie("rifas_lingua")).toBe("en"); // fica num cookie, para o servidor levar quem abrir `/` para `/en`
+    await userEvent.selectOptions(screen.getByLabelText("lingua"), "pt");
+    expect(await screen.findByRole("heading", { name: "Gerador de Rifas" })).toBeInTheDocument();
+    expect(lerCookie("rifas_lingua")).toBeNull(); // o português é o de `/`: escolhê-lo apaga o cookie
   });
 
-  it("sem prefixo no URL ignora a língua guardada: o português manda sempre", async () => {
-    localStorage.setItem("rifas.lingua", "en");
+  it("sem prefixo no URL ignora a língua guardada: o português manda sempre (só o servidor redireciona `/`)", async () => {
+    _cookieBruto("rifas_lingua=en; Path=/");
     render(
       <ProvedorI18n>
         <Amostra />
@@ -82,7 +87,7 @@ describe("ProvedorI18n", () => {
   });
 
   it("a língua do URL ganha à guardada, e mudar de língua põe o prefixo no URL (o português não leva)", async () => {
-    localStorage.setItem("rifas.lingua", "pt");
+    _cookieBruto("rifas_lingua=ja; Path=/");
     window.history.replaceState(null, "", "/en/tutorial?p=2");
     render(
       <ProvedorI18n>
