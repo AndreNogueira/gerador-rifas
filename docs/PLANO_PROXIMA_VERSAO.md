@@ -329,7 +329,14 @@ Antes de abrir PR: recontar chaves i18n, correr sh scripts/verificar.sh.
 | B8 (etiquetas numeradas com template) | Opus | feito em 2026-12-18 (B8-local por fazer: vídeo Windows, `teste_extras.py`; `.zip` dos assets de B7+B8 já publicado) |
 | B9 (blog) | Sonnet | feito em 2026-12-18 (só a infraestrutura: índice, artigo de exemplo `em-breve` sem vídeo, API, SEO fora do sitemap em `SEM_INDICE`; artigos a sério por acrescentar depois — os URLs dos vídeos vêm do dono, nunca se inventam) |
 | B10 (cartaz da festa) | Sonnet | feito em 2026-12-18 (composições próprias por desenho, QR para qualquer https:// com atalho do preçário, A4/A3/A2, programa estruturado e imagem de fundo própria — decisões do dono; janela "Cartaz da festa" na app Windows; B10-local por fazer: vídeo Windows, `teste_extras.py`, entrada "windows" em `core/tutorial.py`) |
-| B11.1–B11.8 (8 ideias de produto) | Sonnet/Opus (ver acima) | por fazer |
+| B11.2 (estimativa de folhas/papel antes de gerar) | Sonnet | feito em 2026-12-18 (`core.pedido.resumo_do_pedido` ganha `papel: str = ""`; so no modo folha, sem template — o resumo passa a dizer "X folhas de papel A4" em vez de "X páginas"; enhancement a comportamento existente, sem entrada nova em `core/tutorial.py::FUNCIONALIDADES` — precedente B2/B3/B4/B6) |
+| B11.8 (ler o número sorteado em voz alta) | Sonnet | por fazer |
+| B11.3 (checklist da licença no fluxo) | Sonnet | por fazer |
+| B11.4 (cartão do vencedor) | Sonnet | por fazer |
+| B11.6 (ficha de encomenda para a gráfica) | Sonnet | por fazer |
+| B11.7 (mensagem pronta para WhatsApp) | Sonnet | por fazer |
+| B11.1 (reconciliação de vendas em numerário) | Opus | por fazer |
+| B11.5 (vários prémios, sorteios independentes) | Opus | por fazer |
 | B12.2/B12.3/B12.5/B12.6/B12.7 (janela de pedidos, cabeçalhos de limite, idempotência, dry-run, vales/etiquetas) | Sonnet | feito em 2026-12-18 (PR #203) |
 | B12.1 (adesão self-service: `POST /api/v1/signup` + painel para aprovar/recusar e gerir chaves à mão) | Sonnet | feito em 2026-12-18 |
 | B12.4 (callback/webhook no fim do lote) | Opus | feito em 2026-12-18 (Sonnet: defesas SSRF — só https, IPs públicos verificados no momento, nunca seguir redirecionamentos — e repetições; `src/web/callback.py`) |
