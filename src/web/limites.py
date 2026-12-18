@@ -36,6 +36,14 @@ class Limitador:
                 del self._pedidos[k]
         return True
 
+    def restantes(self, ip: str, categoria: str, maximo: int, agora: float | None = None) -> tuple[int, int]:
+        """(quantos pedidos ainda cabem, segundos ate a janela aliviar) SEM contar como um pedido novo — para cabecalhos informativos."""
+        agora = time.monotonic() if agora is None else agora
+        fila = self._pedidos.get((ip, categoria))
+        gastos = sum(1 for t in fila if agora - t <= self.JANELA) if fila else 0
+        reset = 0 if not fila or gastos < maximo else max(1, round(self.JANELA - (agora - fila[0])))
+        return max(0, maximo - gastos), reset
+
 
 async def ler_corpo(request: Request, limite_bytes: int, texto_demasiado_grande: str) -> bytes:
     """O corpo do pedido, com um teto: recusa logo pelo Content-Length e corta o fluxo se mentir ou se nao o indicar
