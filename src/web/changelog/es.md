@@ -2,6 +2,34 @@
 
 Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, más breves. El texto completo está en portugués.
 
+## 4.0.0 — 2026-12-19
+
+### Novedades
+- **Nueva página de inicio**: `/` ahora explica el servicio; el generador pasa a `/criar`, con redirecciones desde los enlaces antiguos.
+- **Menú superior reorganizado** por categorías (Crear, Aprender, Herramientas), ahora a todo lo ancho de la cabecera.
+- **Aviso de cookies**: el idioma, el tema y el contraste pasan a guardarse en cookies, con un aviso discreto la primera vez.
+- **Calendario de actividades**: nueva herramienta para planear varios días de la semana, cada uno con su propia configuración.
+- **Etiquetas numeradas con plantilla propia**: tamaño y formato a elegir, con numeración automática.
+- **Blog** en `/blog`, en 23 idiomas, con el primer artículo publicado.
+- **Cartel de la fiesta**: nuevo generador en A4/A3/A2 a partir de la lista de precios, con el programa del evento.
+- **Leer el número sorteado en voz alta**: botón en la página del Sorteo.
+- **Tarjeta del ganador**: PDF con el premio, el número sorteado y el código QR de verificación.
+- **Hoja de pedido para la imprenta**: PDF de 1 página con las especificaciones del lote.
+- **Mensaje listo para WhatsApp** al comprador, con el número del boleto y la hora del sorteo.
+- **Conciliación de ventas en efectivo** en la calculadora de rentabilidad.
+- **Rifa con varios premios**, cada uno con su propia semilla verificable.
+- **API: adhesión self-service** a claves con cuota pequeña, sin contactar al propietario.
+- **API: callback al terminar el lote**, en vez de solo consultar periódicamente.
+- **API: ventana de peticiones, clave de idempotencia, validación sin coste, vales y etiquetas por lote**.
+
+### Mejorado
+- **Tutorial y Ayuda unificados** en una sola sección.
+- **Panel de administración**: tabla de registros diarios paginada.
+- **Correos del informe unificados**; más países y robots aparecen con su nombre en las estadísticas.
+- **Estimación de hojas de papel** en el resumen, antes de generar.
+- **Aviso de la licencia** en el primer paso del generador.
+- **API: cabeceras de límite de peticiones** en todas las respuestas.
+
 ## 3.104.0 — 2026-12-04
 
 ### Novedades

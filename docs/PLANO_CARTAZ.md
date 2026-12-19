@@ -1,6 +1,13 @@
 # Plano: cartaz da festa (anúncio do evento em PDF)
 
-> **Estado (2026-11-20): proposta, por aprovar pelo dono.** Pedido do dono: depois de ter o preçário, as etiquetas de levantamento e os vales, falta
+> **Estado (2026-12-19, auditoria B14): feito em 2026-12-18 (bloco B10 da fase "4.0", `docs/PLANO_PROXIMA_VERSAO.md`).** As decisões finais
+> divergem desta proposta em alguns pontos: composições próprias por desenho (não só os 24 da galeria tal como estavam, D1), QR para
+> qualquer `https://` com atalho do preçário (D2, como proposto), **A4/A3/A2** (D3 propunha só A4/A3), **programa estruturado** da festa
+> (D5 propunha adiar) e imagem de fundo própria (não prevista aqui) — decisões do dono tomadas ao implementar. Ver `src/web/CHANGELOG.md`
+> 4.0.0 e `docs/PENDENTE.md` §1 para o que falta (vídeo/`teste_extras.py` da app Windows). O resto desta página fica como registo da
+> proposta original.
+
+> **Estado original (2026-11-20): proposta, por aprovar pelo dono.** Pedido do dono: depois de ter o preçário, as etiquetas de levantamento e os vales, falta
 > o cartaz que anuncia a festa em si — o papel que se cola à porta, no placard da junta de freguesia ou da escola, com o nome do evento, a data, a
 > hora e o local, no mesmo estilo visual do preçário (cores, logótipo, tema da época).
 

@@ -278,8 +278,13 @@ avançado), atualizar `ROADMAP.md`/`PLANO_FEATURES.md`, reverter a nota temporá
 commit** (não squash) neste PR final — excepção à regra habitual do §6, documentada no próprio PR, porque squash juntaria ~15
 funcionalidades distintas num só commit, impossível de revert parcialmente. Trabalho de redação/checklist — Sonnet.
 - Depende de: todos os blocos de feature fundidos em `release/4.0.0` (B1–B12, tanto quanto tiverem avançado).
+- **Nota (2026-12-19):** feito tudo exceto reverter a nota do `AGENTS.md` §6 e abrir o PR final — instrução explícita do dono para não
+  fazer merge para `main` enquanto a fase continuar a receber mais funcionalidades/correções. Repetir esses dois últimos passos quando o
+  dono decidir fechar a fase.
 
 #### B14 — Auditoria final de todos os documentos + novo documento consolidado — **Modelo: Opus** (último bloco, depois do merge)
+**Nota (2026-12-19):** por instrução do dono, este bloco correu **antes** do merge final (o B13 não chegou a mergear para `main`), na
+mesma sessão que fez o B13. O resultado (`docs/PENDENTE.md`) reflete o estado do código em `release/4.0.0` nessa data.
 Reler todos os `docs/PLANO_*.md` (`PLANO_FEATURES.md`, `PLANO_CONTEUDO_ADSENSE.md`, `PLANO_MEMORIA.md`, `PLANO_PTBR.md`,
 `PLANO_PRECARIO.md`, `PLANO_PRODUTO.md`, este documento, `PLANO_CARTAZ.md`), `ROADMAP.md`, `CRESCIMENTO.md` e qualquer outro plano
 de execução referenciado (`youtube-shorts/PLANO_EXECUCAO.md`, etc.), confrontando cada item "por fazer" com o estado real do
@@ -340,5 +345,5 @@ Antes de abrir PR: recontar chaves i18n, correr sh scripts/verificar.sh.
 | B12.2/B12.3/B12.5/B12.6/B12.7 (janela de pedidos, cabeçalhos de limite, idempotência, dry-run, vales/etiquetas) | Sonnet | feito em 2026-12-18 (PR #203) |
 | B12.1 (adesão self-service: `POST /api/v1/signup` + painel para aprovar/recusar e gerir chaves à mão) | Sonnet | feito em 2026-12-18 |
 | B12.4 (callback/webhook no fim do lote) | Opus | feito em 2026-12-18 (Sonnet: defesas SSRF — só https, IPs públicos verificados no momento, nunca seguir redirecionamentos — e repetições; `src/web/callback.py`) |
-| B13 (changelog final + merge) | Sonnet | por fazer |
-| B14 (auditoria final + `docs/PENDENTE.md`) | Opus | por fazer |
+| B13 (changelog final + merge) | Sonnet | **feito em 2026-12-19, exceto o merge**: entrada 4.0.0 real nos 22 changelogs (`VERSAO` já em `4.0.0`), `ROADMAP.md`/`PLANO_FEATURES.md` atualizados. **Não revertida** a nota temporária do `AGENTS.md` §6 nem aberto o PR final `release/4.0.0` → `main` — instrução explícita do dono (2026-12-19) para não fazer merge enquanto a fase continuar a receber funcionalidades/correções. Fica para quando o dono decidir fechar a fase (ver `docs/PENDENTE.md` §1). |
+| B14 (auditoria final + `docs/PENDENTE.md`) | Opus | feito em 2026-12-19 (nesta mesma sessão, antes do merge final — o método da secção 1 deste documento repetido para todos os `docs/PLANO_*.md`, `ROADMAP.md` e `CRESCIMENTO.md`; `youtube-shorts/PLANO_EXECUCAO.md` não existe neste repositório). Resultado: `docs/PENDENTE.md` |

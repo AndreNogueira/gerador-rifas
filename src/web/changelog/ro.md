@@ -2,6 +2,34 @@
 
 Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, mai scurte. Textul complet este în portugheză.
 
+## 4.0.0 — 2026-12-19
+
+### Noutăți
+- **Pagină principală nouă**: `/` explică acum serviciul; generatorul se mută la `/criar`, cu redirecționări de la linkurile vechi.
+- **Meniu de sus reorganizat** pe categorii (Creează, Învață, Unelte), acum pe toată lățimea antetului.
+- **Notificare despre cookie-uri**: limba, tema și contrastul se salvează acum în cookie-uri, cu o notificare discretă prima dată.
+- **Calendar de activități**: unealtă nouă pentru a planifica mai multe zile din săptămână, fiecare cu propria configurație.
+- **Etichete numerotate cu șablon propriu**: dimensiune și format la alegere, numerotare automată.
+- **Blog** la `/blog`, în 23 de limbi, cu primul articol publicat.
+- **Afiș de petrecere**: generator nou în A4/A3/A2 pornind de la lista de prețuri, cu programul evenimentului.
+- **Citirea cu voce tare a numărului extras**: buton pe pagina Tragerii.
+- **Cardul câștigătorului**: PDF cu premiul, numărul extras și codul QR de verificare.
+- **Fișă de comandă pentru tipografie**: PDF de o pagină cu specificațiile lotului.
+- **Mesaj gata pentru WhatsApp** către cumpărător, cu numărul biletului și ora tragerii.
+- **Reconcilierea vânzărilor în numerar** în calculatorul de profitabilitate.
+- **Tombolă cu mai multe premii**, fiecare cu propriul sâmbure verificabil.
+- **API: aderare self-service** la chei cu o cotă mică, fără a contacta proprietarul.
+- **API: callback la finalul lotului**, în loc de simpla interogare periodică.
+- **API: fereastră de cereri, cheie de idempotență, validare fără cost, vouchere și etichete pe lot**.
+
+### Îmbunătățit
+- **Tutorial și Ajutor unificate** într-o singură secțiune.
+- **Panou de administrare**: tabelul cu înregistrări zilnice este acum paginat.
+- **E-mailuri de raport unificate**; mai multe țări și roboți apar cu nume în statistici.
+- **Estimarea colilor de hârtie** în rezumat, înainte de generare.
+- **Notificare despre licență** în primul pas al generatorului.
+- **API: anteturi de limită a cererilor** în toate răspunsurile.
+
 ## 3.104.0 — 2026-12-04
 
 ### Noutăți

@@ -1,0 +1,75 @@
+# O que falta de verdade (auditoria consolidada, B14 — 2026-12-19)
+
+Este documento substitui a lista de "por fazer" espalhada por vários `docs/PLANO_*.md` e pelo `ROADMAP.md`. Cada um desses documentos
+continua a existir como registo histórico das decisões e do desenho técnico (nenhum foi apagado), mas o que neles estava descrito como "por
+fazer" foi aqui confrontado com o estado real do código (o mesmo método do `docs/PLANO_PROXIMA_VERSAO.md` §1, repetido para todos os planos) e
+reunido numa lista só, para não se perder nenhum item entre tantos documentos. Quando um documento antigo ficar 100 % feito, pode ser arquivado
+ou apagado — nenhum dos listados abaixo está nesse ponto, porque todos têm pelo menos um resíduo genuíno.
+
+**Como ler:** cada secção diz a razão de ainda não estar feito — **por decidir pelo dono**, **por aprovar**, **bloqueado** por outra coisa,
+**local** (só feito fora desta sessão na nuvem) ou **contínuo** (sem fim definido, tipo revisão de qualidade).
+
+## 1. Fase "4.0" (`docs/PLANO_PROXIMA_VERSAO.md` §6) — por fechar
+
+O trabalho de produto dos blocos B1–B12 está entregue em `release/4.0.0` (ver `src/web/CHANGELOG.md` 4.0.0). O que falta para fechar
+a fase:
+
+| O que falta | Razão | Bloco |
+|---|---|---|
+| Reverter a nota temporária do `AGENTS.md` §6 ("Fase 4.0 em curso") e abrir o PR final `release/4.0.0` → `main` | **por decidir pelo dono**: esta sessão (2026-12-19) escreveu os changelogs e fez a auditoria (B13/B14) mas foi explicitamente instruída a **não fazer merge para `main`** — o dono quer continuar a acrescentar funcionalidades/correções antes de fechar a fase | B13 |
+| Vídeo Windows (`fazer_videos_windows.py`) + `teste_extras.py` + entrada "windows" em `core/tutorial.py::FUNCIONALIDADES` para o **calendário de atividades** (B7) e as **etiquetas numeradas** (B8) | **local**: precisa de Windows com ecrã; não verificável numa sessão na nuvem | B7-local, B8-local |
+| Idem para o **cartaz da festa** (B10): janela "Cartaz da festa" já existe na app Windows, falta só o vídeo/`teste_extras.py` | **local** | B10-local |
+| Paridade na app Windows (`app/extras.py` + `app.tutorial.py`) para: ficha de encomenda (B11.6), mensagem WhatsApp (B11.7), reconciliação de vendas em numerário (B11.1), vários prémios no sorteio (B11.5) | **por decidir pelo dono** (decisão de 2026-12-19 registada na tabela de progresso: "ambiente sem ecrã, não verificável aqui") — ou justificação formal de que não faz sentido (ex.: B11.7/B11.1 são só-browser por natureza) | B11.1/.5/.6/.7 |
+| Artigos a sério no blog (`/blog`); hoje só o índice + 1 artigo "em breve" | **bloqueado**: os URLs dos vídeos do YouTube têm de vir do dono, nunca se inventam | B9 |
+| Nomes de rotas internas em inglês (B1): confirmar que nenhuma página nova desde B1 nasceu com nome em português | **contínuo**: cada bloco novo tem de seguir a convenção | B1 |
+
+## 2. Monetização (fora da "4.0", `docs/PLANO_PRODUTO.md`)
+
+**Por decidir pelo dono** — explicitamente adiada (2026-12-12): "a monetização (D1 contas + D2 packs pré-pagos) fica fora de 4.0, por decidir
+depois". Continua tudo válido: Render pago, Stripe Checkout, contas e histórico, parecer legal/fiscal sobre rifas em Portugal (Decreto-Lei
+n.º 310/2002 não confirma cobertura), MB Way/Multibanco, Livro de Reclamações Eletrónico. Ver `docs/PLANO_PRODUTO.md` §4–9 para os detalhes
+e as perguntas concretas ao dono (§9).
+
+## 3. Conteúdo para a AdSense (`docs/PLANO_CONTEUDO_ADSENSE.md`)
+
+Feito: #0 (guia de associações reescrito), #1 (FAQ), #2 (calculadora de rentabilidade), #3 (glossário). **Por fazer** (nenhum depende de
+decisão do dono, são só PRs por abrir):
+
+| # | Ideia | Tam. |
+|---|---|---|
+| #4 | Exemplo real resolvido (caso completo com números concretos) | S |
+| #5 | Comparação: rifa vs. outras angariações (bolos, crowdfunding, quotas) | S |
+| #6 | Checklist descarregável em PDF ("o que preparar, do início ao sorteio") | S/M |
+| #7 | Guias por público que faltam: misericórdias, IPSS, juntas de freguesia, ranchos folclóricos, equipas amadoras — **cada um precisa de um briefing de diferenciação próprio antes do texto**, para não repetir o erro do guia de associações antigo | M cada |
+| #8 | Infográfico "como funciona uma rifa verificável" | S/M |
+
+## 4. Crescimento sem custo (`docs/CRESCIMENTO.md`)
+
+Feito: botão «Partilhar» (3.38.0). **Por fazer** (código, 2× S, cada uma com as 23 traduções):
+
+- Ligação na página de verificação do QR (`/v/<código>`): "Feito com o Gerador de Rifas: faça as suas, grátis."
+- Assinatura opcional no bilhete (caixa desligada por omissão: mostrar o endereço do gerador no rodapé do bilhete).
+
+**Por fazer, fora do código** (ações manuais do dono, sem prazo — ver `docs/CRESCIMENTO.md` para os textos prontos): Search Console + Bing
+Webmaster Tools, vídeos no YouTube, quadro no Pinterest, respostas em grupos/fóruns, e-mails a câmaras/federações/IPSS.
+
+## 5. Qualidade e infraestrutura
+
+| O que falta | Razão |
+|---|---|
+| **F8** — confirmar o proxy e o anti-sono no Render (`docs/ONLINE.md`) | precisa de 30 min sem visitas e do `ADMIN_TOKEN`; só o dono o pode fazer em produção |
+| **Revisão nativa das traduções `web_*`** (≈ 250 chaves, 22 línguas) | **contínuo**, precisa de falantes nativos |
+| **Monitorização do `MALLOC_ARENA_MAX=2`** (`docs/PLANO_MEMORIA.md`) | aplicado em 2026-12-04 (PR #171); **em atraso desde 2026-12-11**: falta reler a tabela `sistema` no Render/Neon para confirmar que o mínimo diário de memória deixou de subir — precisa de acesso à produção, não verificável nesta sessão |
+| **Português do Brasil**: revisão por brasileiros, revisão jurídica das páginas legais, guias com exemplos próprios do Brasil (festa junina, condomínio), decisão sobre a lei das rifas no Brasil (`docs/PLANO_PTBR.md`) | infraestrutura feita (3.69.0); o resto precisa de falantes/juristas brasileiros e de uma decisão do dono |
+
+## 6. Documentos não encontrados neste repositório
+
+`docs/PLANO_PROXIMA_VERSAO.md` §6 (B14) pede também a releitura de `youtube-shorts/PLANO_EXECUCAO.md`; esse ficheiro/pasta **não existe
+neste checkout** (procurado em toda a árvore). Pode ter ficado noutro repositório, ter sido apagado, ou nunca ter sido commitado — a confirmar
+com o dono antes de o dar como perdido.
+
+## 7. Como manter este documento vivo
+
+Sempre que um item daqui for feito, risca-o ou remove-o (com a entrada correspondente no Changelog). Sempre que surgir um item novo "por
+fazer" que não caiba num PR já em curso, acrescenta-o aqui em vez de o deixar só na cabeça de quem o descobriu. O `ROADMAP.md` aponta para
+aqui em vez de duplicar esta lista.

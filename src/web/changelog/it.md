@@ -2,6 +2,34 @@
 
 Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più brevi. Il testo completo è in portoghese.
 
+## 4.0.0 — 2026-12-19
+
+### Novità
+- **Nuova homepage**: `/` ora spiega il servizio; il generatore passa a `/criar`, con reindirizzamenti dai vecchi link.
+- **Menu superiore riorganizzato** per categorie (Crea, Impara, Strumenti), ora su tutta la larghezza dell’intestazione.
+- **Avviso sui cookie**: lingua, tema e contrasto ora si salvano nei cookie, con un avviso discreto la prima volta.
+- **Calendario delle attività**: nuovo strumento per pianificare più giorni della settimana, ciascuno con la propria configurazione.
+- **Etichette numerate con modello proprio**: dimensione e formato a scelta, numerazione automatica.
+- **Blog** su `/blog`, in 23 lingue, con il primo articolo pubblicato.
+- **Manifesto della festa**: nuovo generatore in A4/A3/A2 dal listino prezzi, con il programma dell’evento.
+- **Leggere ad alta voce il numero estratto**: pulsante nella pagina dell’Estrazione.
+- **Cartolina del vincitore**: PDF con il premio, il numero estratto e il QR code di verifica.
+- **Scheda d’ordine per la tipografia**: PDF di una pagina con le specifiche del lotto.
+- **Messaggio pronto per WhatsApp** all’acquirente, con il numero del biglietto e l’orario dell’estrazione.
+- **Riconciliazione delle vendite in contanti** nel calcolatore di redditività.
+- **Lotteria con più premi**, ciascuno con il proprio seme verificabile.
+- **API: adesione self-service** a chiavi con piccola quota, senza contattare il proprietario.
+- **API: callback a fine lotto**, invece della sola interrogazione periodica.
+- **API: finestra di richieste, chiave di idempotenza, validazione senza costo, buoni ed etichette per lotto**.
+
+### Migliorato
+- **Tutorial e Aiuto unificati** in un’unica sezione.
+- **Pannello di amministrazione**: tabella dei registri giornalieri paginata.
+- **Email del rapporto unificate**; più paesi e bot compaiono con il nome nelle statistiche.
+- **Stima dei fogli di carta** nel riepilogo, prima di generare.
+- **Avviso sulla licenza** nel primo passo del generatore.
+- **API: intestazioni di limite di richieste** in tutte le risposte.
+
 ## 3.104.0 — 2026-12-04
 
 ### Novità

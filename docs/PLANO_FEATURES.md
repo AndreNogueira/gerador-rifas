@@ -1,5 +1,10 @@
 # Plano de implementação das novas funcionalidades, por dificuldade
 
+> **Estado (2026-12-19, auditoria B14): arquivado como registo histórico.** Todos os níveis 1–4 estão feitos, exceto **F8** (confirmar
+> proxy/anti-sono no Render) e, no nível 3, **D1/D2** (contas e packs Stripe — monetização, adiada para depois da fase "4.0",
+> `docs/PLANO_PRODUTO.md`); D3 (API/lote) e D4 (SEO por língua) também estão feitos. A lista viva do que falta é
+> [`docs/PENDENTE.md`](PENDENTE.md).
+
 Escrito para o dono do projeto, que escolhe quais fazer já. Junta as ideias de [`PLANO_PRODUTO.md`](PLANO_PRODUTO.md) e de [`ROADMAP.md`](ROADMAP.md) e ordena-as por **dificuldade** (esforço, risco e dependências), não por valor. As estimativas são minhas e servem para escolher, não são promessas.
 
 **Como ler:** cada linha é **um PR** (ou dois), com o fluxo de `CONTRIBUTING.md` (`scripts/verificar.ps1` verde, testes, versão em `src/web/__init__.py`). **Tam.:** XS = uma tarde, S = um dia, M = uns dias, L = semanas, XL = um mês ou mais. **BD** = precisa da [base de dados](BASE_DE_DADOS.md). **Tu** = o que só tu podes dar ou decidir.

@@ -2,6 +2,34 @@
 
 Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plus courts. Le texte complet est en portugais.
 
+## 4.0.0 — 2026-12-19
+
+### Nouveautés
+- **Nouvelle page d’accueil** : `/` explique désormais le service ; le générateur passe à `/criar`, avec des redirections depuis les anciens liens.
+- **Menu supérieur réorganisé** par catégories (Créer, Apprendre, Outils), sur toute la largeur de l’en-tête.
+- **Avis sur les cookies** : la langue, le thème et le contraste sont désormais enregistrés via des cookies, avec un avis discret la première fois.
+- **Calendrier d’activités** : nouvel outil pour planifier plusieurs jours de la semaine, chacun avec sa propre configuration.
+- **Étiquettes numérotées avec modèle personnalisé** : taille et format au choix, numérotation automatique.
+- **Blog** sur `/blog`, en 23 langues, avec le premier article publié.
+- **Affiche de la fête** : nouveau générateur en A4/A3/A2 à partir du tarif, avec le programme de l’événement.
+- **Lire le numéro tiré à voix haute** : bouton sur la page du Tirage.
+- **Carte du gagnant** : PDF avec le prix, le numéro tiré et le QR code de vérification.
+- **Fiche de commande pour l’imprimeur** : PDF d’une page avec les spécifications du lot.
+- **Message prêt pour WhatsApp** à l’acheteur, avec le numéro du billet et l’heure du tirage.
+- **Réconciliation des ventes en espèces** dans la calculatrice de rentabilité.
+- **Tombola à plusieurs lots**, chacun avec sa propre graine vérifiable.
+- **API : adhésion en libre-service** à des clés avec un petit quota, sans contacter le propriétaire.
+- **API : callback à la fin du lot**, au lieu de simples consultations périodiques.
+- **API : fenêtre de requêtes, clé d’idempotence, validation sans coût, bons et étiquettes par lot**.
+
+### Amélioré
+- **Tutoriel et Aide unifiés** en une seule section.
+- **Panneau d’administration** : tableau des enregistrements quotidiens paginé.
+- **E-mails de rapport unifiés** ; plus de pays et de robots apparaissent nommés dans les statistiques.
+- **Estimation des feuilles de papier** dans le résumé, avant de générer.
+- **Avis sur la licence** à la première étape du générateur.
+- **API : en-têtes de limite de requêtes** sur toutes les réponses.
+
 ## 3.104.0 — 2026-12-04
 
 ### Nouveautés

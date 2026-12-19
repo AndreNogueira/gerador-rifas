@@ -2,6 +2,34 @@
 
 Translated summary of `../CHANGELOG.md`: same versions, sections and items, shorter. The full text is in Portuguese.
 
+## 4.0.0 — 2026-12-19
+
+### New
+- **New home page**: `/` now explains the service; the generator moves to `/criar`, with redirects from old links.
+- **Reorganised top menu** by category (Create, Learn, Tools), now spanning the full width of the header.
+- **Cookie notice**: language, theme and contrast are now stored in cookies, with a discreet notice the first time.
+- **Activity calendar**: new tool to plan several days of the week, each with its own settings.
+- **Numbered labels with a custom template**: size and format of your choice, automatic numbering.
+- **Blog** at `/blog`, in 23 languages, with the first article published.
+- **Party poster**: new generator in A4/A3/A2 built from the price list, with the event's schedule.
+- **Read the drawn number aloud**: button on the Draw page.
+- **Winner's card**: a PDF with the prize, the drawn number and the verification QR code.
+- **Order sheet for the printer**: a one-page PDF with the batch's specifications.
+- **Ready-made WhatsApp message** to the buyer, with the ticket number and draw time.
+- **Cash sales reconciliation** in the profitability calculator.
+- **Raffle with several prizes**, each with its own verifiable seed.
+- **API: self-service signup** for keys with a small quota, without contacting the owner.
+- **API: callback at the end of the batch**, instead of only periodic polling.
+- **API: request window, idempotency key, cost-free validation, and vouchers/labels per batch**.
+
+### Improved
+- **Tutorial and Help unified** into one section.
+- **Admin panel**: the daily records table is now paginated.
+- **Report emails unified**; more countries and bots now show up named in the stats.
+- **Paper sheet estimate** in the summary, before generating.
+- **Licence notice** in the generator's first step.
+- **API: request-limit headers** on every response.
+
 ## 3.104.0 — 2026-12-04
 
 ### New
