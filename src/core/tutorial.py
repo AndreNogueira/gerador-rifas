@@ -78,6 +78,10 @@ FUNCIONALIDADES = (
     Funcionalidade("pedido", ("windows",), "", ("win_m_extras", "win_guardar_pedido")),         # o site tem «guardar» (copiar ligação)
     # a calculadora e uma ferramenta de planeamento so do site (aritmetica pura, sem motor nem template): nao ha equivalente na app Windows
     Funcionalidade("calculadora", ("web",), "web_calculadora"),
+    # B11.1: a reconciliacao de vendas em numerario, 2.a seccao da mesma pagina `/calculadora-de-rifa` (aritmetica pura no
+    # browser, core/reconciliacao.py so define e testa o calculo; nao ha sessao nem pedido ao servidor). Falta a paridade
+    # na app Windows (decisao do dono de 2026-12-19, mesmo padrao do B11.6/B11.7: ambiente sem ecra).
+    Funcionalidade("reconciliar", ("web",), "web_reconciliar_titulo"),
     # B7: o calendario de atividades. A app Windows ja o tem (menu «Extras», `app/extras.py::Calendario`), mas a plataforma "windows" so entra aqui
     # com o video `windows_calendario_<lg>.mp4` gravado (`fazer_videos_windows.py`, so em Windows: sub-bloco B7-local)
     Funcionalidade("calendario", ("web",), "web_calendario_titulo"),
