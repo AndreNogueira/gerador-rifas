@@ -2,19 +2,11 @@
 
 Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, más breves. El texto completo está en portugués.
 
-## 4.2.0 — 2026-12-19
-
-### Novedades
-- **Guía de ejemplo resuelto**: nueva página (`/exemplo-de-rifa-resolvido`) con un caso completo y real, de principio a fin: la rifa de Navidad de un colegio, con la meta, el precio, la tirada, las series por clase, las tres semanas de venta y el sorteo, todo con cifras concretas.
-
-## 4.1.0 — 2026-12-19
-
-### Novedades
-- **Enlace de promoción en la página de verificación del QR**: la página que confirma el código de un boleto (`/v/<código>`) ahora también muestra un enlace al sitio, invitando a quien la ve a crear su propia rifa gratis.
-
 ## 4.0.0 — 2026-12-19
 
 ### Novedades
+- **Guía de ejemplo resuelto**: nueva página (`/exemplo-de-rifa-resolvido`) con un caso completo y real, de principio a fin: la rifa de Navidad de un colegio, con la meta, el precio, la tirada, las series por clase, las tres semanas de venta y el sorteo, todo con cifras concretas.
+- **Enlace de promoción en la página de verificación del QR**: la página que confirma el código de un boleto (`/v/<código>`) ahora también muestra un enlace al sitio, invitando a quien la ve a crear su propia rifa gratis.
 - **Nueva página de inicio**: `/` ahora explica el servicio; el generador pasa a `/criar`, con redirecciones desde los enlaces antiguos.
 - **Menú superior reorganizado** por categorías (Crear, Aprender, Herramientas), ahora a todo lo ancho de la cabecera.
 - **Aviso de cookies**: el idioma, el tema y el contraste pasan a guardarse en cookies, con un aviso discreto la primera vez.

@@ -2,19 +2,11 @@
 
 Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, més curts. El text complet és en portuguès.
 
-## 4.2.0 — 2026-12-19
-
-### Novetats
-- **Guia «exemple resolt»**: nova pàgina (`/exemplo-de-rifa-resolvido`) amb un cas complet i real, de principi a fi — la rifa de Nadal d'una escola, amb l'objectiu, el preu, la tirada, les sèries per classe, les tres setmanes de venda i el sorteig, tot amb xifres concretes.
-
-## 4.1.0 — 2026-12-19
-
-### Novetats
-- **Enllaç de promoció a la pàgina de verificació del QR**: la pàgina que confirma el codi d'una butlleta (`/v/<codi>`) ara també mostra un enllaç al lloc, convidant qui la veu a crear la seva pròpia rifa gratis.
-
 ## 4.0.0 — 2026-12-19
 
 ### Novetats
+- **Guia «exemple resolt»**: nova pàgina (`/exemplo-de-rifa-resolvido`) amb un cas complet i real, de principi a fi — la rifa de Nadal d'una escola, amb l'objectiu, el preu, la tirada, les sèries per classe, les tres setmanes de venda i el sorteig, tot amb xifres concretes.
+- **Enllaç de promoció a la pàgina de verificació del QR**: la pàgina que confirma el codi d'una butlleta (`/v/<codi>`) ara també mostra un enllaç al lloc, convidant qui la veu a crear la seva pròpia rifa gratis.
 - **Nova pàgina d’inici**: `/` ara explica el servei; el generador es mou a `/criar`, amb redireccions des dels enllaços antics.
 - **Menú superior reorganitzat** per categories (Crear, Aprendre, Eines), ara a tota l’amplada de la capçalera.
 - **Avís de cookies**: la llengua, el tema i el contrast ara es desen en cookies, amb un avís discret la primera vegada.

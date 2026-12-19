@@ -2,19 +2,11 @@
 
 Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, mục và ý, ngắn hơn. Bản đầy đủ bằng tiếng Bồ Đào Nha.
 
-## 4.2.0 — 2026-12-19
-
-### Mới
-- **Hướng dẫn ví dụ đã giải**: trang mới (`/exemplo-de-rifa-resolvido`) với một trường hợp thật, đầy đủ từ đầu đến cuối — buổi bốc thăm Giáng sinh của một trường học, với mục tiêu, giá, số lượng in, sê-ri theo lớp, ba tuần bán vé và bốc thăm, tất cả với số liệu thật.
-
-## 4.1.0 — 2026-12-19
-
-### Mới
-- **Liên kết quảng bá trên trang xác minh QR**: trang xác nhận mã của vé (`/v/<mã>`) giờ đây cũng hiển thị liên kết đến trang web, mời người xem tạo vé số của riêng mình miễn phí.
-
 ## 4.0.0 — 2026-12-19
 
 ### Mới
+- **Hướng dẫn ví dụ đã giải**: trang mới (`/exemplo-de-rifa-resolvido`) với một trường hợp thật, đầy đủ từ đầu đến cuối — buổi bốc thăm Giáng sinh của một trường học, với mục tiêu, giá, số lượng in, sê-ri theo lớp, ba tuần bán vé và bốc thăm, tất cả với số liệu thật.
+- **Liên kết quảng bá trên trang xác minh QR**: trang xác nhận mã của vé (`/v/<mã>`) giờ đây cũng hiển thị liên kết đến trang web, mời người xem tạo vé số của riêng mình miễn phí.
 - **Trang chủ mới**: `/` giờ đây giải thích về dịch vụ; trình tạo chuyển sang `/criar`, có chuyển hướng từ các liên kết cũ.
 - **Menu trên được sắp xếp lại** theo danh mục (Tạo, Học, Công cụ), giờ chiếm toàn bộ chiều rộng đầu trang.
 - **Thông báo cookie**: ngôn ngữ, giao diện và độ tương phản giờ được lưu bằng cookie, với thông báo kín đáo lần đầu.

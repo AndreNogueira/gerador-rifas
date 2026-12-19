@@ -2,19 +2,11 @@
 
 Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, lebih singkat. Teks lengkapnya dalam bahasa Portugis.
 
-## 4.2.0 — 2026-12-19
-
-### Baru
-- **Panduan contoh selesai**: halaman baru (`/exemplo-de-rifa-resolvido`) dengan kasus nyata dan lengkap dari awal sampai akhir — undian Natal sebuah sekolah, dengan target, harga, jumlah cetak, seri per kelas, tiga minggu penjualan dan pengundian, semuanya dengan angka nyata.
-
-## 4.1.0 — 2026-12-19
-
-### Baru
-- **Tautan promosi di halaman verifikasi QR**: halaman yang mengonfirmasi kode tiket (`/v/<kode>`) kini juga menampilkan tautan ke situs, mengajak siapa pun yang melihatnya untuk membuat undian sendiri secara gratis.
-
 ## 4.0.0 — 2026-12-19
 
 ### Baru
+- **Panduan contoh selesai**: halaman baru (`/exemplo-de-rifa-resolvido`) dengan kasus nyata dan lengkap dari awal sampai akhir — undian Natal sebuah sekolah, dengan target, harga, jumlah cetak, seri per kelas, tiga minggu penjualan dan pengundian, semuanya dengan angka nyata.
+- **Tautan promosi di halaman verifikasi QR**: halaman yang mengonfirmasi kode tiket (`/v/<kode>`) kini juga menampilkan tautan ke situs, mengajak siapa pun yang melihatnya untuk membuat undian sendiri secara gratis.
 - **Halaman beranda baru**: `/` kini menjelaskan layanan ini; generator pindah ke `/criar`, dengan pengalihan dari tautan lama.
 - **Menu atas yang ditata ulang** berdasarkan kategori (Buat, Pelajari, Alat), kini selebar header.
 - **Pemberitahuan cookie**: bahasa, tema, dan kontras kini disimpan dalam cookie, dengan pemberitahuan ringkas pertama kali.

@@ -2,19 +2,11 @@
 
 Översatt sammanfattning av `../CHANGELOG.md`: samma versioner, avsnitt och punkter, kortare. Hela texten finns på portugisiska.
 
-## 4.2.0 — 2026-12-19
-
-### Nytt
-- **Guide med löst exempel**: ny sida (`/exemplo-de-rifa-resolvido`) med ett fullständigt, verkligt fall från början till slut — en skolas jullotteri, med målet, priset, upplagan, en serie per klass, tre veckors försäljning och dragningen, allt med riktiga siffror.
-
-## 4.1.0 — 2026-12-19
-
-### Nytt
-- **Kampanjlänk på QR-kontrollsidan**: sidan som bekräftar en lotts kod (`/v/<kod>`) visar nu även en länk till webbplatsen, med en inbjudan att skapa ett eget lotteri gratis.
-
 ## 4.0.0 — 2026-12-19
 
 ### Nytt
+- **Guide med löst exempel**: ny sida (`/exemplo-de-rifa-resolvido`) med ett fullständigt, verkligt fall från början till slut — en skolas jullotteri, med målet, priset, upplagan, en serie per klass, tre veckors försäljning och dragningen, allt med riktiga siffror.
+- **Kampanjlänk på QR-kontrollsidan**: sidan som bekräftar en lotts kod (`/v/<kod>`) visar nu även en länk till webbplatsen, med en inbjudan att skapa ett eget lotteri gratis.
 - **Ny startsida**: `/` förklarar nu tjänsten; generatorn flyttar till `/criar`, med omdirigeringar från gamla länkar.
 - **Omorganiserad toppmeny** efter kategori (Skapa, Lär dig, Verktyg), nu över hela sidhuvudets bredd.
 - **Cookiemeddelande**: språk, tema och kontrast sparas nu i cookies, med ett diskret meddelande första gången.

@@ -2,19 +2,11 @@
 
 Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en punten, korter. De volledige tekst is in het Portugees.
 
-## 4.2.0 — 2026-12-19
-
-### Nieuw
-- **Uitgewerkt-voorbeeldgids**: nieuwe pagina (`/exemplo-de-rifa-resolvido`) met een volledig, echt geval van begin tot eind — de kersttombola van een school, met het doel, de prijs, de oplage, een serie per klas, drie weken verkoop en de trekking, alles met echte cijfers.
-
-## 4.1.0 — 2026-12-19
-
-### Nieuw
-- **Promotielink op de QR-controlepagina**: de pagina die de code van een lot bevestigt (`/v/<code>`) toont nu ook een link naar de site, met een uitnodiging om gratis je eigen loterij te maken.
-
 ## 4.0.0 — 2026-12-19
 
 ### Nieuw
+- **Uitgewerkt-voorbeeldgids**: nieuwe pagina (`/exemplo-de-rifa-resolvido`) met een volledig, echt geval van begin tot eind — de kersttombola van een school, met het doel, de prijs, de oplage, een serie per klas, drie weken verkoop en de trekking, alles met echte cijfers.
+- **Promotielink op de QR-controlepagina**: de pagina die de code van een lot bevestigt (`/v/<code>`) toont nu ook een link naar de site, met een uitnodiging om gratis je eigen loterij te maken.
 - **Nieuwe startpagina**: `/` legt nu de dienst uit; de generator verhuist naar `/criar`, met omleidingen vanaf oude links.
 - **Herschikt bovenmenu** per categorie (Maken, Leren, Hulpmiddelen), nu over de volle breedte van de header.
 - **Cookiemelding**: taal, thema en contrast worden nu in cookies bewaard, met een discrete melding de eerste keer.

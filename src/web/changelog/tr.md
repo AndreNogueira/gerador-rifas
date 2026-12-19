@@ -2,19 +2,11 @@
 
 `../CHANGELOG.md` dosyasının çevrilmiş özeti: aynı sürümler, bölümler ve maddeler, daha kısa. Tam metin Portekizcedir.
 
-## 4.2.0 — 2026-12-19
-
-### Yeni
-- **Çözümlü örnek kılavuzu**: baştan sona gerçek ve tam bir vakayı anlatan yeni sayfa (`/exemplo-de-rifa-resolvido`) — bir okulun Noel çekilişi, hedef, fiyat, baskı sayısı, sınıf başına seri, üç haftalık satış ve çekilişle, hepsi gerçek sayılarla.
-
-## 4.1.0 — 2026-12-19
-
-### Yeni
-- **QR doğrulama sayfasında tanıtım bağlantısı**: bir biletin kodunu doğrulayan sayfa (`/v/<kod>`) artık siteye bir bağlantı da gösteriyor ve kendi çekilişinizi ücretsiz oluşturmaya davet ediyor.
-
 ## 4.0.0 — 2026-12-19
 
 ### Yeni
+- **Çözümlü örnek kılavuzu**: baştan sona gerçek ve tam bir vakayı anlatan yeni sayfa (`/exemplo-de-rifa-resolvido`) — bir okulun Noel çekilişi, hedef, fiyat, baskı sayısı, sınıf başına seri, üç haftalık satış ve çekilişle, hepsi gerçek sayılarla.
+- **QR doğrulama sayfasında tanıtım bağlantısı**: bir biletin kodunu doğrulayan sayfa (`/v/<kod>`) artık siteye bir bağlantı da gösteriyor ve kendi çekilişinizi ücretsiz oluşturmaya davet ediyor.
 - **Yeni ana sayfa**: `/` artık hizmeti açıklıyor; oluşturucu `/criar` adresine taşındı, eski bağlantılardan yönlendirmelerle.
 - **Yeniden düzenlenmiş üst menü**, kategorilere göre (Oluştur, Öğren, Araçlar), artık başlığın tüm genişliğinde.
 - **Çerez bildirimi**: dil, tema ve kontrast artık çerezlerde saklanıyor, ilk seferde göze batmayan bir bildirimle.

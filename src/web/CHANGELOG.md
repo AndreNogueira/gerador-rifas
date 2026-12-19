@@ -4,19 +4,11 @@ Tudo o que mudou no Gerador de Rifas, da versão mais recente para a mais antiga
 
 Formato (para quem o edita): `## <versão> — <data>`, depois secções `### Novo`, `### Melhorado` ou `### Corrigido` com itens `- texto`. A primeira versão tem de ser igual a `VERSAO` em `src/web/__init__.py` (um teste verifica-o).
 
-## 4.2.0 — 2026-12-19
-
-### Novo
-- **Guia «exemplo resolvido»**: nova página (`/exemplo-de-rifa-resolvido`) com um caso completo e real, do princípio ao fim — a rifa de Natal de uma escola, com a meta, o preço, a tiragem, as séries por turma, as três semanas de venda e o sorteio, tudo com números concretos.
-
-## 4.1.0 — 2026-12-19
-
-### Novo
-- **Ligação de promoção na página de verificação do QR**: a página que confirma um código do bilhete (`/v/<código>`) passa a mostrar também uma ligação ao site, convidando quem a vê a criar a sua própria rifa grátis.
-
 ## 4.0.0 — 2026-12-19
 
 ### Novo
+- **Guia «exemplo resolvido»**: nova página (`/exemplo-de-rifa-resolvido`) com um caso completo e real, do princípio ao fim — a rifa de Natal de uma escola, com a meta, o preço, a tiragem, as séries por turma, as três semanas de venda e o sorteio, tudo com números concretos.
+- **Ligação de promoção na página de verificação do QR**: a página que confirma um código do bilhete (`/v/<código>`) passa a mostrar também uma ligação ao site, convidando quem a vê a criar a sua própria rifa grátis.
 - **Nova página inicial**: a página `/` passa a explicar o serviço (o que é, como funciona, para quem é) e a convidar a criar a rifa; o gerador em si muda para `/criar`. Os URLs antigos continuam a funcionar, redirecionados para o sítio certo.
 - **Menu superior reorganizado**: ocupa agora toda a largura do cabeçalho, com as ligações agrupadas por «Criar», «Aprender» e «Ferramentas»; em ecrãs estreitos continua tudo acessível pelo menu hambúrguer.
 - **Aviso de cookies**: a língua, o tema e o contraste passam a guardar-se em cookies (antes só no browser, sem aviso); aparece só da primeira vez que uma escolha é guardada, não tapa a página, e pode ser esquecido a qualquer momento.

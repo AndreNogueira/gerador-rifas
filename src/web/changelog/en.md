@@ -2,19 +2,11 @@
 
 Translated summary of `../CHANGELOG.md`: same versions, sections and items, shorter. The full text is in Portuguese.
 
-## 4.2.0 — 2026-12-19
-
-### New
-- **Worked-example guide**: new page (`/exemplo-de-rifa-resolvido`) with a full, real case from start to finish — a school's Christmas raffle, with the goal, the price, the print run, series per class, three weeks of selling and the draw, all with real numbers.
-
-## 4.1.0 — 2026-12-19
-
-### New
-- **Promotional link on the QR verification page**: the page that confirms a ticket's code (`/v/<code>`) now also shows a link to the site, inviting whoever sees it to create their own raffle for free.
-
 ## 4.0.0 — 2026-12-19
 
 ### New
+- **Worked-example guide**: new page (`/exemplo-de-rifa-resolvido`) with a full, real case from start to finish — a school's Christmas raffle, with the goal, the price, the print run, series per class, three weeks of selling and the draw, all with real numbers.
+- **Promotional link on the QR verification page**: the page that confirms a ticket's code (`/v/<code>`) now also shows a link to the site, inviting whoever sees it to create their own raffle for free.
 - **New home page**: `/` now explains the service; the generator moves to `/criar`, with redirects from old links.
 - **Reorganised top menu** by category (Create, Learn, Tools), now spanning the full width of the header.
 - **Cookie notice**: language, theme and contrast are now stored in cookies, with a discreet notice the first time.

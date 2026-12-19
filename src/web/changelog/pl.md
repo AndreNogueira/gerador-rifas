@@ -2,19 +2,11 @@
 
 Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty, krótsze. Pełny tekst jest po portugalsku.
 
-## 4.2.0 — 2026-12-19
-
-### Nowości
-- **Przewodnik «rozwiązany przykład»**: nowa strona (`/exemplo-de-rifa-resolvido`) z pełnym, prawdziwym przypadkiem od początku do końca — szkolna loteria bożonarodzeniowa, z celem, ceną, nakładem, serią na klasę, trzema tygodniami sprzedaży i losowaniem, wszystko z prawdziwymi liczbami.
-
-## 4.1.0 — 2026-12-19
-
-### Nowości
-- **Link promocyjny na stronie weryfikacji kodu QR**: strona potwierdzająca kod losu (`/v/<kod>`) pokazuje teraz również link do strony, zapraszając do stworzenia własnej loterii za darmo.
-
 ## 4.0.0 — 2026-12-19
 
 ### Nowości
+- **Przewodnik «rozwiązany przykład»**: nowa strona (`/exemplo-de-rifa-resolvido`) z pełnym, prawdziwym przypadkiem od początku do końca — szkolna loteria bożonarodzeniowa, z celem, ceną, nakładem, serią na klasę, trzema tygodniami sprzedaży i losowaniem, wszystko z prawdziwymi liczbami.
+- **Link promocyjny na stronie weryfikacji kodu QR**: strona potwierdzająca kod losu (`/v/<kod>`) pokazuje teraz również link do strony, zapraszając do stworzenia własnej loterii za darmo.
 - **Nowa strona główna**: `/` wyjaśnia teraz usługę; generator przenosi się na `/criar`, ze przekierowaniami ze starych linków.
 - **Przeorganizowane górne menu** według kategorii (Twórz, Ucz się, Narzędzia), teraz na całą szerokość nagłówka.
 - **Informacja o plikach cookie**: język, motyw i kontrast są teraz zapisywane w plikach cookie, z dyskretnym komunikatem za pierwszym razem.

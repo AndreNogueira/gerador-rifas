@@ -2,19 +2,11 @@
 
 Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più brevi. Il testo completo è in portoghese.
 
-## 4.2.0 — 2026-12-19
-
-### Novità
-- **Guida «esempio risolto»**: nuova pagina (`/exemplo-de-rifa-resolvido`) con un caso reale e completo, dall'inizio alla fine — la lotteria di Natale di una scuola, con l'obiettivo, il prezzo, la tiratura, una serie per classe, tre settimane di vendita e l'estrazione, tutto con numeri reali.
-
-## 4.1.0 — 2026-12-19
-
-### Novità
-- **Link promozionale nella pagina di verifica del QR**: la pagina che conferma il codice di un biglietto (`/v/<codice>`) ora mostra anche un link al sito, invitando chi la vede a creare la propria lotteria gratis.
-
 ## 4.0.0 — 2026-12-19
 
 ### Novità
+- **Guida «esempio risolto»**: nuova pagina (`/exemplo-de-rifa-resolvido`) con un caso reale e completo, dall'inizio alla fine — la lotteria di Natale di una scuola, con l'obiettivo, il prezzo, la tiratura, una serie per classe, tre settimane di vendita e l'estrazione, tutto con numeri reali.
+- **Link promozionale nella pagina di verifica del QR**: la pagina che conferma il codice di un biglietto (`/v/<codice>`) ora mostra anche un link al sito, invitando chi la vede a creare la propria lotteria gratis.
 - **Nuova homepage**: `/` ora spiega il servizio; il generatore passa a `/criar`, con reindirizzamenti dai vecchi link.
 - **Menu superiore riorganizzato** per categorie (Crea, Impara, Strumenti), ora su tutta la larghezza dell’intestazione.
 - **Avviso sui cookie**: lingua, tema e contrasto ora si salvano nei cookie, con un avviso discreto la prima volta.

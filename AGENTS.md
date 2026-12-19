@@ -170,6 +170,9 @@ cd src ; python -m core ../app/exemplos <pasta_saida>        # auto-teste sem ja
 - **Fase 4.0 em curso (nota temporária, remover no PR final):** a base de todos os PRs desta fase é `release/4.0.0`, não `main`.
   Nenhum PR vai para `main` durante esta fase, exceto o PR final `release/4.0.0` → `main` (ver `docs/PLANO_PROXIMA_VERSAO.md`,
   secção "Plano 4.0"), que usa *merge commit* em vez de squash. Esta nota é removida quando essa fase terminar.
+  **`VERSAO` fica em `4.0.0` durante toda a fase** (desde 2026-12-19): uma funcionalidade nova não sobe a versão nem abre
+  secção `##` própria no `CHANGELOG.md` — os itens entram na secção `### Novo`/`### Melhorado`/`### Corrigido` que já existe
+  para `4.0.0` (nas 22 línguas). `VERSAO` só sobe quando esta fase terminar e `release/4.0.0` for para `main`.
 - Trabalhar em **PRs pequenos** a partir de `main` (`feat/…`, `fix/…`, `tema/…`, `docs/…`, `chore/…`), commits curtos em português; uma ideia por commit, sem «wip» em `main`.
 - Antes de abrir PR: correr `powershell -File scripts/verificar.ps1` (e `-Docker` / `-E2e` conforme aplicável).
 - Merge **apenas com CI verde**, em *Squash and merge* (`main` verde dispara `deploy.yml`; rollback faz-se via `git revert` em novo PR).
