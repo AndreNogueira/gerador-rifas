@@ -577,6 +577,17 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "이 코드가 이 서비스에서 이 티켓을 위해 발급되었음을 확인할 뿐입니다. 결제 여부나 당첨 여부를 증명하지는 않으며, 그것은 추첨 주최자의 몫입니다.",
         "hi": "यह केवल पुष्टि करता है कि यह कोड इस सेवा ने इस टिकट के लिए जारी किया है। यह साबित नहीं करता कि टिकट का भुगतान हुआ या वह जीता: यह रैफ़ल आयोजक पर निर्भर है।",
     },
+    "web_qr_promocao": {
+        "pt": "Feito com o {nome}: crie as suas rifas grátis.", "en": "Made with {nome}: create your own raffle for free.",
+        "es": "Hecho con {nome}: cree su propia rifa gratis.", "fr": "Fait avec {nome} : créez votre tombola gratuitement.",
+        "de": "Erstellt mit {nome}: erstellen Sie Ihre eigene Tombola kostenlos.", "it": "Creato con {nome}: crea la tua lotteria gratis.",
+        "nl": "Gemaakt met {nome}: maak gratis je eigen loterij.", "pl": "Stworzone za pomocą {nome}: stwórz swoją loterię za darmo.",
+        "sv": "Skapat med {nome}: skapa ditt eget lotteri gratis.", "cs": "Vytvořeno pomocí {nome}: vytvořte si vlastní tombolu zdarma.",
+        "ro": "Creat cu {nome}: creează-ți propria tombolă gratuit.", "el": "Δημιουργήθηκε με {nome}: φτιάξτε τη δική σας λαχειοφόρο αγορά δωρεάν.",
+        "ru": "Создано с помощью {nome}: создайте свою лотерею бесплатно.", "tr": "{nome} ile yapıldı: kendi çekilişinizi ücretsiz oluşturun.",
+        "zh": "使用{nome}制作：免费制作您自己的抽奖。", "ja": "{nome}で作成：無料で自分の抽選会を作ろう。",
+        "ko": "{nome}(으)로 제작: 무료로 나만의 추첨을 만들어 보세요.", "hi": "{nome} से बनाया गया: अपना खुद का रैफ़ल मुफ़्त में बनाएं।",
+    },
     "web_sorteio": {
         "pt": "Sorteio", "en": "Draw", "es": "Sorteo", "fr": "Tirage", "de": "Ziehung", "it": "Estrazione", "nl": "Trekking",
         "pl": "Losowanie", "sv": "Dragning", "cs": "Losování", "ro": "Tragere", "el": "Κλήρωση", "ru": "Розыгрыш", "tr": "Çekiliş",

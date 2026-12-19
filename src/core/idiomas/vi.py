@@ -233,6 +233,7 @@ T = {
     "web_qr_bilhete": "Vé {numero}",
     "web_qr_rifa": "Bốc thăm: {evento}",
     "web_qr_aviso": "Điều này xác nhận mã được dịch vụ này phát hành cho vé này. Nó không chứng minh vé đã được thanh toán hay đã trúng thưởng: việc đó thuộc về người tổ chức bốc thăm.",
+    "web_qr_promocao": "Được tạo bằng {nome}: tạo vé số của riêng bạn miễn phí.",
     "web_sorteio": "Bốc thăm",
     "web_sorteio_intro": "Bốc thăm các số theo cách bất kỳ ai cũng có thể lặp lại để kiểm chứng kết quả. Kết quả chỉ phụ thuộc vào các số, số lượng được bốc và hạt giống công khai mà bạn nhập.",
     "web_sorteio_quantos": "Số lượng số cần bốc",

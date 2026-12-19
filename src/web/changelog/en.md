@@ -2,6 +2,11 @@
 
 Translated summary of `../CHANGELOG.md`: same versions, sections and items, shorter. The full text is in Portuguese.
 
+## 4.1.0 — 2026-12-19
+
+### New
+- **Promotional link on the QR verification page**: the page that confirms a ticket's code (`/v/<code>`) now also shows a link to the site, inviting whoever sees it to create their own raffle for free.
+
 ## 4.0.0 — 2026-12-19
 
 ### New

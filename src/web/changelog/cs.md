@@ -2,6 +2,11 @@
 
 Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší. Úplný text je v portugalštině.
 
+## 4.1.0 — 2026-12-19
+
+### Novinky
+- **Propagační odkaz na stránce ověření QR kódu**: stránka potvrzující kód lístku (`/v/<kód>`) nyní zobrazuje i odkaz na web, který zve k vytvoření vlastní tomboly zdarma.
+
 ## 4.0.0 — 2026-12-19
 
 ### Novinky

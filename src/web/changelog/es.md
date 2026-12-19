@@ -2,6 +2,11 @@
 
 Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, más breves. El texto completo está en portugués.
 
+## 4.1.0 — 2026-12-19
+
+### Novedades
+- **Enlace de promoción en la página de verificación del QR**: la página que confirma el código de un boleto (`/v/<código>`) ahora también muestra un enlace al sitio, invitando a quien la ve a crear su propia rifa gratis.
+
 ## 4.0.0 — 2026-12-19
 
 ### Novedades

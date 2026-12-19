@@ -233,6 +233,7 @@ T = {
     "web_qr_bilhete": "Butlleta {numero}",
     "web_qr_rifa": "Rifa: {evento}",
     "web_qr_aviso": "Això confirma que aquest codi va ser emès per aquest servei per a aquesta butlleta. No demostra que s'hagi pagat ni que hagi guanyat: això depèn de qui organitza la rifa.",
+    "web_qr_promocao": "Fet amb {nome}: crea la teva pròpia rifa gratis.",
     "web_sorteio": "Sorteig",
     "web_sorteio_intro": "Sorteja números de manera que qualsevol persona pugui repetir-ho per confirmar el resultat. El resultat només depèn dels números, de quants se sorteja i de la llavor pública que escriviu.",
     "web_sorteio_quantos": "Quants números se sortegen",

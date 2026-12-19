@@ -2,6 +2,11 @@
 
 Översatt sammanfattning av `../CHANGELOG.md`: samma versioner, avsnitt och punkter, kortare. Hela texten finns på portugisiska.
 
+## 4.1.0 — 2026-12-19
+
+### Nytt
+- **Kampanjlänk på QR-kontrollsidan**: sidan som bekräftar en lotts kod (`/v/<kod>`) visar nu även en länk till webbplatsen, med en inbjudan att skapa ett eget lotteri gratis.
+
 ## 4.0.0 — 2026-12-19
 
 ### Nytt

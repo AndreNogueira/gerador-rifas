@@ -4,6 +4,11 @@ Tudo o que mudou no Gerador de Rifas, da versão mais recente para a mais antiga
 
 Formato (para quem o edita): `## <versão> — <data>`, depois secções `### Novo`, `### Melhorado` ou `### Corrigido` com itens `- texto`. A primeira versão tem de ser igual a `VERSAO` em `src/web/__init__.py` (um teste verifica-o).
 
+## 4.1.0 — 2026-12-19
+
+### Novo
+- **Ligação de promoção na página de verificação do QR**: a página que confirma um código do bilhete (`/v/<código>`) passa a mostrar também uma ligação ao site, convidando quem a vê a criar a sua própria rifa grátis.
+
 ## 4.0.0 — 2026-12-19
 
 ### Novo

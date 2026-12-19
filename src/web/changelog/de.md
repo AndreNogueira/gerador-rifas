@@ -2,6 +2,11 @@
 
 Übersetzte Zusammenfassung von `../CHANGELOG.md`: gleiche Versionen, Abschnitte und Punkte, kürzer. Der vollständige Text ist auf Portugiesisch.
 
+## 4.1.0 — 2026-12-19
+
+### Neu
+- **Werbelink auf der QR-Prüfseite**: Die Seite, die den Code eines Loses bestätigt (`/v/<code>`), zeigt jetzt auch einen Link zur Website, der zum kostenlosen Erstellen einer eigenen Tombola einlädt.
+
 ## 4.0.0 — 2026-12-19
 
 ### Neu

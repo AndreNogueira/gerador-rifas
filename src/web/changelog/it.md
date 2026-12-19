@@ -2,6 +2,11 @@
 
 Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più brevi. Il testo completo è in portoghese.
 
+## 4.1.0 — 2026-12-19
+
+### Novità
+- **Link promozionale nella pagina di verifica del QR**: la pagina che conferma il codice di un biglietto (`/v/<codice>`) ora mostra anche un link al sito, invitando chi la vede a creare la propria lotteria gratis.
+
 ## 4.0.0 — 2026-12-19
 
 ### Novità

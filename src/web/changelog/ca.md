@@ -2,6 +2,11 @@
 
 Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, més curts. El text complet és en portuguès.
 
+## 4.1.0 — 2026-12-19
+
+### Novetats
+- **Enllaç de promoció a la pàgina de verificació del QR**: la pàgina que confirma el codi d'una butlleta (`/v/<codi>`) ara també mostra un enllaç al lloc, convidant qui la veu a crear la seva pròpia rifa gratis.
+
 ## 4.0.0 — 2026-12-19
 
 ### Novetats

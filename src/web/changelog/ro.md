@@ -2,6 +2,11 @@
 
 Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, mai scurte. Textul complet este în portugheză.
 
+## 4.1.0 — 2026-12-19
+
+### Noutăți
+- **Link promoțional pe pagina de verificare a codului QR**: pagina care confirmă codul unui bilet (`/v/<cod>`) afișează acum și un link către site, invitând la crearea propriei tombole gratuit.
+
 ## 4.0.0 — 2026-12-19
 
 ### Noutăți

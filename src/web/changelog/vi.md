@@ -2,6 +2,11 @@
 
 Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, mục và ý, ngắn hơn. Bản đầy đủ bằng tiếng Bồ Đào Nha.
 
+## 4.1.0 — 2026-12-19
+
+### Mới
+- **Liên kết quảng bá trên trang xác minh QR**: trang xác nhận mã của vé (`/v/<mã>`) giờ đây cũng hiển thị liên kết đến trang web, mời người xem tạo vé số của riêng mình miễn phí.
+
 ## 4.0.0 — 2026-12-19
 
 ### Mới

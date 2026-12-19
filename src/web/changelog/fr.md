@@ -2,6 +2,11 @@
 
 Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plus courts. Le texte complet est en portugais.
 
+## 4.1.0 — 2026-12-19
+
+### Nouveautés
+- **Lien de promotion sur la page de vérification du QR** : la page qui confirme le code d'un billet (`/v/<code>`) affiche désormais aussi un lien vers le site, invitant qui la consulte à créer sa propre tombola gratuitement.
+
 ## 4.0.0 — 2026-12-19
 
 ### Nouveautés

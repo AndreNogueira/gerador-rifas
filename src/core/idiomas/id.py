@@ -233,6 +233,7 @@ T = {
     "web_qr_bilhete": "Tiket {numero}",
     "web_qr_rifa": "Undian: {evento}",
     "web_qr_aviso": "Ini mengonfirmasi bahwa kode ini diterbitkan oleh layanan ini untuk tiket ini. Ini tidak membuktikan bahwa tiket sudah dibayar atau menang: itu tanggung jawab penyelenggara undian.",
+    "web_qr_promocao": "Dibuat dengan {nome}: buat undian Anda sendiri secara gratis.",
     "web_sorteio": "Pengundian",
     "web_sorteio_intro": "Undi nomor dengan cara yang dapat diulang siapa saja untuk memastikan hasilnya. Hasil hanya bergantung pada nomor, jumlah yang diundi dan benih publik yang Anda tulis.",
     "web_sorteio_quantos": "Berapa nomor yang diundi",

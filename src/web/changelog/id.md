@@ -2,6 +2,11 @@
 
 Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, lebih singkat. Teks lengkapnya dalam bahasa Portugis.
 
+## 4.1.0 — 2026-12-19
+
+### Baru
+- **Tautan promosi di halaman verifikasi QR**: halaman yang mengonfirmasi kode tiket (`/v/<kode>`) kini juga menampilkan tautan ke situs, mengajak siapa pun yang melihatnya untuk membuat undian sendiri secara gratis.
+
 ## 4.0.0 — 2026-12-19
 
 ### Baru
