@@ -144,13 +144,16 @@ export interface PreviaNumeradas {
   porFolha: number;
 }
 
-/** Um dia do calendário de atividades (`core/calendario_atividades.py`): um dia da semana (0 = segunda … 6 = domingo) ou uma data `aaaa-mm-dd`. */
+/** Um dia do calendário de atividades (`core/calendario_atividades.py`): um dia da semana (0 = segunda … 6 = domingo) ou uma data `aaaa-mm-dd`.
+ * `conta = false` marca um feriado ou interrupção dentro de uma série de datas: aparece em branco, sem atividades. */
 export interface DiaCalendario {
   semana: number;
   data: string;
   titulo: string;
+  conta: boolean;
 }
-/** Uma atividade: `dias` são os índices de `PedidoCalendario.dias` em que acontece. */
+/** Uma atividade: `dias` são os índices de `PedidoCalendario.dias` em que acontece. Em vez de `inicio`/`fim`, pode ter só `periodo`
+ * (`"manha"` ou `"tarde"`, como um horário de interrupção letiva) — as duas coisas são alternativas. */
 export interface AtividadeCalendario {
   nome: string;
   inicio: string;
@@ -158,6 +161,7 @@ export interface AtividadeCalendario {
   local: string;
   dias: number[];
   destaque: boolean;
+  periodo: string;
 }
 /** O corpo de `POST /api/calendario/{previa.png,pdf}`: nada se guarda, os textos só entram no ficheiro que se desenha. */
 export interface PedidoCalendario {

@@ -635,4 +635,8 @@ T = {
     "web_msg_comprador_sem_nome": "Vé số {numero} của bạn đã được xác nhận. Buổi quay số là {quando}. Chúc may mắn!",
     "web_msg_comprador_whatsapp": "Mở trong WhatsApp",
     "web_msg_comprador_texto_aria": "Nội dung tin nhắn",
+    "web_calendario_hora_exata": "Giờ chính xác",
+    "web_calendario_manha": "Sáng",
+    "web_calendario_tarde": "Chiều",
+    "web_calendario_nao_conta": "Không tính (ngày nghỉ/gián đoạn)",
 }

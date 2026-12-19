@@ -190,6 +190,20 @@ def test_calendario_da_janela_windows_o_mesmo_dicionario_do_site():
     assert e.value.chave == "err_calendario_atividades"
 
 
+def test_calendario_da_janela_windows_tem_periodo_e_dia_que_nao_conta():
+    """A janela «Calendário de atividades» monta `periodo` (hora exata/manhã/tarde, `Calendario._mudar_periodo`) e `conta` (dia feriado/interrupção,
+    `Calendario._mudar_conta`) no mesmo formato de dicionário que `calendario_atividades.de_dict` já lê (B11, dez. 2026): um dia «não conta» fica sem
+    atividades e uma atividade com período não leva hora exata."""
+    from core import calendario_atividades as ca
+    d = {"titulo": "t", "subtitulo": "", "rodape": "", "desenho": "quermesse", "disposicao": "lista", "formato": "A4", "orientacao": "vertical",
+        "mostrar_fim": True, "mostrar_local": True, "domingo_primeiro": False,
+        "dias": [{"semana": 4, "data": "", "conta": True}, {"semana": 5, "data": "", "conta": False}],
+        "atividades": [{"nome": "Manhã de jogos", "inicio": "", "fim": "", "local": "", "destaque": False, "periodo": "manha", "dias": [0]}]}
+    c = ca.de_dict(d, "pt")
+    assert c.dias[1].conta is False and c.atividades[0].periodo == "manha"
+    assert ca.criar_pdf(c).startswith(b"%PDF")
+
+
 # ------------------------------------------------------------------ cartaz da festa (B10)
 def test_cartaz_da_janela_windows_o_mesmo_dicionario_do_site():
     """A janela «Cartaz da festa» (app/extras.Cartaz) começa pelo exemplo do `core` (como o site), monta o mesmo dicionário de `cartaz.para_dict`

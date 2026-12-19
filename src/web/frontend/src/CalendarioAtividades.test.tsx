@@ -74,4 +74,26 @@ describe("o calendário de atividades", () => {
     await u.click(screen.getByTestId("calendario-pdf"));
     await waitFor(() => expect(servidor.pedidos.some((p) => p.url === "/api/calendario/pdf")).toBe(true));
   });
+
+  it("escolher «Manhã» em vez de hora exata esconde os campos de hora e limpa-os no pedido", async () => {
+    const u = userEvent.setup();
+    await screen.findByTestId("calendario-previa");
+    await u.click(screen.getByTestId("calendario-atividade-0-manha"));
+    expect(screen.queryByTestId("calendario-atividade-0-inicio")).not.toBeInTheDocument();
+    await waitFor(() =>
+      expect(ultimo().atividades[0]).toMatchObject({ periodo: "manha", inicio: "", fim: "" }),
+    );
+    await u.click(screen.getByTestId("calendario-atividade-0-hora-exata"));
+    expect(await screen.findByTestId("calendario-atividade-0-inicio")).toBeInTheDocument();
+    await waitFor(() => expect(ultimo().atividades[0]).toMatchObject({ periodo: "" }));
+  });
+
+  it("marcar um dia como «não conta» tira as atividades desse dia e desliga a caixa na atividade", async () => {
+    const u = userEvent.setup();
+    await screen.findByTestId("calendario-previa");
+    await u.click(screen.getByTestId("calendario-dia-1-nao-conta"));
+    expect(screen.getByTestId("calendario-atividade-0-dia-1")).toBeDisabled();
+    await waitFor(() => expect(ultimo().atividades[0]?.dias).toEqual([0]));
+    await waitFor(() => expect(ultimo().dias[1]).toMatchObject({ conta: false }));
+  });
 });

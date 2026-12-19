@@ -202,8 +202,8 @@ def test_um_programa_comprido_passa_a_varias_paginas_e_um_enorme_da_err_calendar
     assert 1 < paginas(ca.criar_pdf(c)) <= ca.MAX_PAGINAS
     grelha = ca.criar_pdf(replace(c, disposicao="grelha"))
     assert paginas(grelha) == 2                                                     # 7 dias por página
-    with pytest.raises(ErroRifas) as e:
-        ca.criar_pdf(replace(c, formato="A5"))
+    with pytest.raises(ErroRifas) as e:                                              # vertical: menos colunas por página do que horizontal (o normal)
+        ca.criar_pdf(replace(c, formato="A5", orientacao="vertical"))
     assert e.value.chave == "err_calendario_cheio"
 
 
@@ -215,3 +215,57 @@ def test_um_texto_que_o_pdf_nao_escreve_da_err_precario_texto():
 def test_o_pdf_e_o_mesmo_para_o_mesmo_pedido():
     c = ca.exemplo("pt")
     assert ca.criar_pdf(c) == ca.criar_pdf(c)
+
+
+# ------------------------------------------------------------------ período (manhã/tarde, em vez de hora exata)
+def test_periodo_e_alternativa_a_hora_exata_na_lista_e_na_grelha():
+    c = semana(Atividade("Biblioteca municipal", periodo="manha", dias=(0,)), Atividade("Quizz", periodo="tarde", dias=(0,)))
+    texto = texto_do_pdf(ca.criar_pdf(c))
+    assert "Manhã" in texto and "Tarde" in texto and "08:00" not in texto
+    grelha = texto_do_pdf(ca.criar_pdf(replace(c, disposicao="grelha")))
+    assert "Manhã" in grelha and "Tarde" in grelha
+
+
+def test_periodo_entra_na_ordem_e_nas_sobreposicoes_como_hora_exata():
+    tarde, manha = Atividade("A", periodo="tarde", dias=(0,)), Atividade("B", "09:00", "10:00", dias=(0,))
+    c = semana(tarde, manha)                                                        # a de hora exata (9h) vem primeiro do que "tarde" (13h)
+    assert [a.nome for _, doDia in ca.programa(c) if doDia for a in doDia][:2] == ["B", "A"]
+    cruzam = semana(Atividade("A", periodo="manha", local="Sala", dias=(0,)), Atividade("B", "09:00", "10:00", local="Sala", dias=(0,)))
+    assert ca.sobreposicoes(cruzam) == [(0, "A", "B")]
+
+
+@pytest.mark.parametrize("periodo", ["manha", "tarde"])
+def test_periodo_com_hora_exata_ao_mesmo_tempo_da_erro(periodo):
+    assert erro(semana(Atividade("A", inicio="09:00", periodo=periodo, dias=(0,)))) == "err_calendario_atividades"
+    assert erro(semana(Atividade("A", fim="10:00", periodo=periodo, dias=(0,)))) == "err_calendario_atividades"
+
+
+def test_periodo_desconhecido_da_erro():
+    assert erro(semana(Atividade("A", periodo="noite", dias=(0,)))) == "err_calendario_atividades"
+
+
+def test_periodo_cai_para_ingles_quando_as_fontes_nao_tem_as_letras():
+    c = replace(ca.exemplo("hi"), atividades=(Atividade("A", periodo="manha", dias=(0,)),))
+    assert "Morning" in texto_do_pdf(ca.criar_pdf(c))
+
+
+# ------------------------------------------------------------------ dias que não contam (feriados/interrupções)
+def test_dia_que_nao_conta_fica_em_branco_sem_traco_nem_atividades():
+    com_tudo = texto_do_pdf(ca.criar_pdf(semana(Atividade("Aula", "09:00", dias=(0, 1)))))
+    assert "—" not in com_tudo                                                      # os dois dias têm atividade
+    sem_nada = texto_do_pdf(ca.criar_pdf(semana(Atividade("Aula", "09:00", dias=(0,)), dias=(Dia(0), Dia(2)))))
+    assert "—" in sem_nada                                                          # o dia 2 não tem nada mas conta: fica o traço
+    feriado = texto_do_pdf(ca.criar_pdf(semana(Atividade("Aula", "09:00", dias=(0,)), dias=(Dia(0), Dia(2, conta=False)))))
+    assert "—" not in feriado                                                       # o dia 2 não conta: nem traço nem atividade
+
+
+def test_atividade_num_dia_que_nao_conta_da_erro():
+    assert erro(semana(Atividade("A", "09:00", dias=(1,)), dias=(Dia(0), Dia(2, conta=False)))) == "err_calendario_atividades"
+
+
+def test_de_dict_le_periodo_e_conta_com_omissao_antiga():
+    c = ca.de_dict({"dias": [{"semana": 0, "conta": False}, {"semana": 1}],
+                    "atividades": [{"nome": "A", "periodo": "tarde", "dias": [1]}]})
+    assert c.dias[0].conta is False and c.dias[1].conta is True and c.atividades[0].periodo == "tarde"
+    antigo = ca.de_dict({"dias": [{"semana": 0}], "atividades": [{"nome": "A", "inicio": "09:00", "dias": [0]}]})  # sem periodo/conta: como antes
+    assert antigo.dias[0].conta is True and antigo.atividades[0].periodo == ""

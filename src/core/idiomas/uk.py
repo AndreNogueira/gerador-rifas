@@ -635,4 +635,8 @@ T = {
     "web_msg_comprador_sem_nome": "Ваш квиток № {numero} підтверджено. Розіграш {quando}. Удачі!",
     "web_msg_comprador_whatsapp": "Відкрити у WhatsApp",
     "web_msg_comprador_texto_aria": "Текст повідомлення",
+    "web_calendario_hora_exata": "Точний час",
+    "web_calendario_manha": "Ранок",
+    "web_calendario_tarde": "День",
+    "web_calendario_nao_conta": "Не враховується (свято/перерва)",
 }

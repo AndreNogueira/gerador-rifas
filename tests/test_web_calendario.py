@@ -89,3 +89,21 @@ def test_as_metricas_so_levam_a_disposicao_o_formato_e_a_classe_de_atividades(c)
 
 def test_as_classes_de_atividades():
     assert [classe_de_atividades(n) for n in (1, 5, 6, 20, 21, 60, 61, 150)] == ["1-5", "1-5", "6-20", "6-20", "21-60", "21-60", "61+", "61+"]
+
+
+def test_periodo_em_vez_de_hora_exata_e_um_dia_que_nao_conta(c):
+    pedido = {
+        "dias": [{"semana": 0}, {"semana": 2, "conta": False}],
+        "atividades": [{"nome": "Biblioteca municipal", "periodo": "manha", "dias": [0]}],
+        "titulo": "Interrupção letiva",
+    }
+    r = c.post("/api/calendario/pdf", json=pedido, headers={"X-Lingua": "en"})
+    assert r.status_code == 200 and r.content.startswith(b"%PDF-")
+    texto = "\n".join(p.extract_text() for p in PdfReader(io.BytesIO(r.content)).pages)
+    assert "Morning" in texto and "—" not in texto                                   # o 2.º dia não conta: sem traço
+
+
+def test_periodo_com_hora_exata_ao_mesmo_tempo_e_um_aviso_traduzido(c):
+    pedido = {**CAL, "atividades": [{"nome": "Zumba", "inicio": "18:00", "periodo": "tarde", "dias": [0]}]}
+    r = c.post("/api/calendario/pdf", json=pedido, headers={"X-Lingua": "en"})
+    assert r.status_code == 422 and r.json()["tipo"] == "aviso"

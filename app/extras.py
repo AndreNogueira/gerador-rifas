@@ -1746,10 +1746,11 @@ class Vales(Janela):
 
 # ------------------------------------------------------------------ calendário de atividades (B7)
 class Calendario(Janela):
-    """«Calendário de atividades»: a mesma lógica do site (`core.calendario_atividades`) numa janela: os dias (dia da semana e, opcional, a data), as
-    atividades (nome, horas, local, os dias em que acontecem e o destaque), o aspeto (os desenhos do preçário), a disposição (lista ou grelha), o formato
-    e a orientação, com o aviso das atividades que se cruzam no mesmo local. A pré-visualização desenha-se no worker da app (o PDFium só corre lá) e chega
-    por `App._ev_calendario`; «Guardar PDF» grava o calendário inteiro. Começa pelo exemplo do `core` (o mesmo do site)."""
+    """«Calendário de atividades»: a mesma lógica do site (`core.calendario_atividades`) numa janela: os dias (dia da semana, opcional a data, e se
+    conta ou é feriado/interrupção), as atividades (nome, hora exata ou período do dia — manhã/tarde —, local, os dias em que acontecem e o destaque),
+    o aspeto (os desenhos do preçário), a disposição (lista ou grelha), o formato e a orientação, com o aviso das atividades que se cruzam no mesmo
+    local. A pré-visualização desenha-se no worker da app (o PDFium só corre lá) e chega por `App._ev_calendario`; «Guardar PDF» grava o calendário
+    inteiro. Começa pelo exemplo do `core` (o mesmo do site)."""
 
     def __init__(self, app):
         super().__init__(app, t("web_calendario_titulo"), 1120, 760)
@@ -1761,12 +1762,13 @@ class Calendario(Janela):
         self._semanas = [calendario_atividades.nome_da_semana(i, self.lingua) for i in range(7)]
         self._desenhos = {d.nome: d.id for d in precario.DESENHOS}
         self._disposicoes = {t("web_calendario_lista"): "lista", t("web_calendario_grelha"): "grelha"}
-        self._orientacoes = {t("web_precario_vertical"): "vertical", t("web_precario_horizontal"): "horizontal"}
-        self.dias: list[dict] = []                     # {semana, data}: StringVar
-        self.atividades: list[dict] = []               # {nome, inicio, fim, local}: StringVar, {destaque}: BooleanVar, {dias}: [BooleanVar]
+        self._orientacoes = {t("web_precario_horizontal"): "horizontal", t("web_precario_vertical"): "vertical"}
+        self._periodos = {t("web_calendario_hora_exata"): "", t("web_calendario_manha"): "manha", t("web_calendario_tarde"): "tarde"}
+        self.dias: list[dict] = []                     # {semana, data}: StringVar, {conta}: BooleanVar
+        self.atividades: list[dict] = []               # {nome, inicio, fim, local}: StringVar, {destaque}: BooleanVar, {periodo}: StringVar, {dias}: [BooleanVar]
         self.v_titulo, self.v_subtitulo, self.v_rodape = (tk.StringVar() for _ in range(3))
         self.v_desenho, self.v_disposicao = tk.StringVar(), tk.StringVar(value=t("web_calendario_lista"))
-        self.v_formato, self.v_orientacao = tk.StringVar(value="A4"), tk.StringVar(value=t("web_precario_vertical"))
+        self.v_formato, self.v_orientacao = tk.StringVar(value="A4"), tk.StringVar(value=t("web_precario_horizontal"))
         self.v_fim, self.v_local, self.v_domingo = tk.BooleanVar(value=True), tk.BooleanVar(value=True), tk.BooleanVar()
         self.grid_columnconfigure(1, weight=1)
         self.grid_rowconfigure(0, weight=1)
@@ -1828,8 +1830,8 @@ class Calendario(Janela):
         self.v_fim.set(c.mostrar_fim)
         self.v_local.set(c.mostrar_local)
         self.v_domingo.set(c.domingo_primeiro)
-        self.dias = [self._novo_dia(d.semana, d.data) for d in c.dias]
-        self.atividades = [self._nova_atividade(a.nome, a.inicio, a.fim, a.local, a.dias, a.destaque) for a in c.atividades]
+        self.dias = [self._novo_dia(d.semana, d.data, d.conta) for d in c.dias]
+        self.atividades = [self._nova_atividade(a.nome, a.inicio, a.fim, a.local, a.dias, a.destaque, a.periodo) for a in c.atividades]
         self._a_montar = False
         self._montar()
 
@@ -1839,9 +1841,11 @@ class Calendario(Janela):
                 "desenho": self._desenhos.get(self.v_desenho.get(), "quermesse"), "disposicao": self._disposicoes.get(self.v_disposicao.get(), "lista"),
                 "formato": self.v_formato.get(), "orientacao": self._orientacoes.get(self.v_orientacao.get(), "vertical"),
                 "mostrar_fim": self.v_fim.get(), "mostrar_local": self.v_local.get(), "domingo_primeiro": self.v_domingo.get(),
-                "dias": [{"semana": self._semanas.index(d["semana"].get()) if d["semana"].get() in self._semanas else 0, "data": d["data"].get()} for d in self.dias],
+                "dias": [{"semana": self._semanas.index(d["semana"].get()) if d["semana"].get() in self._semanas else 0, "data": d["data"].get(),
+                          "conta": d["conta"].get()} for d in self.dias],
                 "atividades": [{"nome": a["nome"].get(), "inicio": a["inicio"].get(), "fim": a["fim"].get(), "local": a["local"].get(),
-                                "destaque": a["destaque"].get(), "dias": [i for i, v in enumerate(a["dias"]) if v.get()]} for a in self.atividades]}
+                                "destaque": a["destaque"].get(), "periodo": self._periodos.get(a["periodo"].get(), ""),
+                                "dias": [i for i, v in enumerate(a["dias"]) if v.get()]} for a in self.atividades]}
 
     def calendario(self) -> "calendario_atividades.Calendario":
         return calendario_atividades.de_dict(self.dicionario(), self.lingua)
@@ -1851,12 +1855,15 @@ class Calendario(Janela):
         v.trace_add("write", lambda *_: self._agendar())
         return v
 
-    def _novo_dia(self, semana: int = 0, data: str = "") -> dict:
-        return {"semana": self._var(tk.StringVar, self._semanas[semana % 7]), "data": self._var(tk.StringVar, data)}
+    def _novo_dia(self, semana: int = 0, data: str = "", conta: bool = True) -> dict:
+        return {"semana": self._var(tk.StringVar, self._semanas[semana % 7]), "data": self._var(tk.StringVar, data),
+                "conta": self._var(tk.BooleanVar, conta)}
 
-    def _nova_atividade(self, nome="", inicio="", fim="", local="", dias=(0,), destaque=False) -> dict:
+    def _nova_atividade(self, nome="", inicio="", fim="", local="", dias=(0,), destaque=False, periodo="") -> dict:
+        rotulo_periodo = next((k for k, v in self._periodos.items() if v == periodo), t("web_calendario_hora_exata"))
         return {"nome": self._var(tk.StringVar, nome), "inicio": self._var(tk.StringVar, inicio), "fim": self._var(tk.StringVar, fim),
                 "local": self._var(tk.StringVar, local), "destaque": self._var(tk.BooleanVar, destaque),
+                "periodo": self._var(tk.StringVar, rotulo_periodo),
                 "dias": [self._var(tk.BooleanVar, i in dias) for i in range(len(self.dias))]}
 
     # -- linhas
@@ -1875,6 +1882,20 @@ class Calendario(Janela):
         del self.dias[i]
         for a in self.atividades:                      # os índices dos dias seguintes descem um (como no site: `removerDia`)
             del a["dias"][i]
+        self._montar()
+
+    def _mudar_conta(self, i: int) -> None:
+        if not self.dias[i]["conta"].get():             # dia marcado «não conta»: tira-o das atividades (como no site: `marcarNaoConta`)
+            for a in self.atividades:
+                a["dias"][i].set(False)
+        self._montar()
+
+    def _mudar_periodo(self, i: int, rotulo: str) -> None:
+        a = self.atividades[i]
+        a["periodo"].set(rotulo)
+        if self._periodos.get(rotulo, ""):              # «Manhã»/«Tarde»: limpa a hora exata (como no site)
+            a["inicio"].set("")
+            a["fim"].set("")
         self._montar()
 
     def _mais_atividade(self) -> None:
@@ -1900,6 +1921,8 @@ class Calendario(Janela):
             self._menu(ln, self._semanas, d["semana"], 150).pack(side="left")
             self.app._entrada(ln, d["data"], width=130, placeholder_text="2026-07-12").pack(side="left", padx=(6, 0))
             self.app._botao(ln, "×", lambda i=i: self._tirar_dia(i), width=32, height=32).pack(side="left", padx=(6, 0))
+            self.caixa(ln, t("web_calendario_nao_conta"), d["conta"], onvalue=False, offvalue=True,
+                      command=lambda i=i: self._mudar_conta(i)).pack(side="left", padx=(8, 0))
         for i, a in enumerate(self.atividades):
             caixa = ctk.CTkFrame(self.f_atividades, fg_color=C["cartao"], corner_radius=8)
             caixa.pack(fill="x", pady=3)
@@ -1909,13 +1932,23 @@ class Calendario(Janela):
             self.app._botao(ln, "×", lambda i=i: self._tirar_atividade(i), width=32, height=32).pack(side="left", padx=(6, 0))
             ln = ctk.CTkFrame(caixa, fg_color="transparent")
             ln.pack(fill="x", padx=6, pady=2)
-            self.app._entrada(ln, a["inicio"], width=70, placeholder_text=t("web_calendario_inicio")).pack(side="left")
-            self.app._entrada(ln, a["fim"], width=70, placeholder_text=t("web_calendario_fim")).pack(side="left", padx=(6, 0))
+            seg = ctk.CTkSegmentedButton(ln, values=list(self._periodos), corner_radius=8, height=28,
+                                         selected_color=C["acento_suave"], selected_hover_color=C["acento_suave"],
+                                         unselected_color=C["campo"], unselected_hover_color=C["borda"], text_color=C["texto"],
+                                         fg_color=C["campo"], command=lambda v, i=i: self._mudar_periodo(i, v))
+            seg.set(a["periodo"].get())
+            seg.pack(side="left")
+            if not self._periodos.get(a["periodo"].get(), ""):
+                self.app._entrada(ln, a["inicio"], width=70, placeholder_text=t("web_calendario_inicio")).pack(side="left", padx=(6, 0))
+                self.app._entrada(ln, a["fim"], width=70, placeholder_text=t("web_calendario_fim")).pack(side="left", padx=(6, 0))
             self.app._entrada(ln, a["local"], placeholder_text=t("web_calendario_local")).pack(side="left", padx=(6, 0), fill="x", expand=True)
             ln = ctk.CTkFrame(caixa, fg_color="transparent")
             ln.pack(fill="x", padx=6, pady=(2, 6))
             for j, v in enumerate(a["dias"]):
-                self.caixa(ln, str(j + 1), v, width=20).pack(side="left", padx=(0, 6))
+                caixa_dia = self.caixa(ln, str(j + 1), v, width=20)
+                if not self.dias[j]["conta"].get():     # dia «não conta»: não se pode atribuir atividades (como no site)
+                    caixa_dia.configure(state="disabled")
+                caixa_dia.pack(side="left", padx=(0, 6))
             self.caixa(ln, t("web_calendario_destaque"), a["destaque"]).pack(side="right")
         self._agendar(0)
 

@@ -7,6 +7,7 @@ import {
   MAX_DIAS,
   MAX_LOCAL,
   MAX_NOME,
+  marcarNaoConta,
   mudarTipoDeDias,
   nomeDoDia,
   nomesDaSemana,
@@ -114,18 +115,22 @@ export function CalendarioAtividades() {
         ? {
             semana: 0,
             titulo: "",
+            conta: true,
             data: ultimo?.data
               ? new Date(Date.parse(`${ultimo.data}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10)
               : hoje(),
           }
-        : { semana: livre, data: "", titulo: "" };
+        : { semana: livre, data: "", titulo: "", conta: true };
       return { ...x, dias: [...x.dias, novo] };
     });
 
   const acrescentarAtividade = () =>
     setP((x) => ({
       ...x,
-      atividades: [...x.atividades, { nome: "", inicio: "", fim: "", local: "", dias: [0], destaque: false }],
+      atividades: [
+        ...x.atividades,
+        { nome: "", inicio: "", fim: "", local: "", dias: [0], destaque: false, periodo: "" },
+      ],
     }));
 
   const descarregar = async () => {
@@ -211,6 +216,15 @@ export function CalendarioAtividades() {
                       onChange={(ev) => mudarDia(i, { titulo: ev.target.value })}
                     />
                   </label>
+                  <label className="precario-caixa">
+                    <input
+                      type="checkbox"
+                      data-testid={`calendario-dia-${i}-nao-conta`}
+                      checked={!d.conta}
+                      onChange={(ev) => setP((x) => marcarNaoConta(x, i, !ev.target.checked))}
+                    />
+                    {t("web_calendario_nao_conta")}
+                  </label>
                   <button
                     type="button"
                     className="botao secundario"
@@ -261,28 +275,65 @@ export function CalendarioAtividades() {
                         onChange={(ev) => mudarAtividade(i, { nome: ev.target.value })}
                       />
                     </label>
-                    <label>
-                      {t("web_calendario_inicio")}
-                      <input
-                        data-testid={`calendario-atividade-${i}-inicio`}
-                        inputMode="numeric"
-                        placeholder="10:00"
-                        maxLength={5}
-                        value={a.inicio}
-                        onChange={(ev) => mudarAtividade(i, { inicio: ev.target.value })}
-                      />
-                    </label>
-                    <label>
-                      {t("web_calendario_fim")}
-                      <input
-                        data-testid={`calendario-atividade-${i}-fim`}
-                        inputMode="numeric"
-                        placeholder="11:00"
-                        maxLength={5}
-                        value={a.fim}
-                        onChange={(ev) => mudarAtividade(i, { fim: ev.target.value })}
-                      />
-                    </label>
+                    <fieldset className="calendario-tipo">
+                      <legend className="so-leitores">{t("web_calendario_inicio")}</legend>
+                      <label className="precario-caixa">
+                        <input
+                          type="radio"
+                          name={`calendario-atividade-${i}-tipo-hora`}
+                          data-testid={`calendario-atividade-${i}-hora-exata`}
+                          checked={!a.periodo}
+                          onChange={() => mudarAtividade(i, { periodo: "" })}
+                        />
+                        {t("web_calendario_hora_exata")}
+                      </label>
+                      <label className="precario-caixa">
+                        <input
+                          type="radio"
+                          name={`calendario-atividade-${i}-tipo-hora`}
+                          data-testid={`calendario-atividade-${i}-manha`}
+                          checked={a.periodo === "manha"}
+                          onChange={() => mudarAtividade(i, { periodo: "manha", inicio: "", fim: "" })}
+                        />
+                        {t("web_calendario_manha")}
+                      </label>
+                      <label className="precario-caixa">
+                        <input
+                          type="radio"
+                          name={`calendario-atividade-${i}-tipo-hora`}
+                          data-testid={`calendario-atividade-${i}-tarde`}
+                          checked={a.periodo === "tarde"}
+                          onChange={() => mudarAtividade(i, { periodo: "tarde", inicio: "", fim: "" })}
+                        />
+                        {t("web_calendario_tarde")}
+                      </label>
+                    </fieldset>
+                    {!a.periodo && (
+                      <>
+                        <label>
+                          {t("web_calendario_inicio")}
+                          <input
+                            data-testid={`calendario-atividade-${i}-inicio`}
+                            inputMode="numeric"
+                            placeholder="10:00"
+                            maxLength={5}
+                            value={a.inicio}
+                            onChange={(ev) => mudarAtividade(i, { inicio: ev.target.value })}
+                          />
+                        </label>
+                        <label>
+                          {t("web_calendario_fim")}
+                          <input
+                            data-testid={`calendario-atividade-${i}-fim`}
+                            inputMode="numeric"
+                            placeholder="11:00"
+                            maxLength={5}
+                            value={a.fim}
+                            onChange={(ev) => mudarAtividade(i, { fim: ev.target.value })}
+                          />
+                        </label>
+                      </>
+                    )}
                     <label>
                       {t("web_calendario_local")}
                       <input
@@ -302,6 +353,7 @@ export function CalendarioAtividades() {
                           type="checkbox"
                           data-testid={`calendario-atividade-${i}-dia-${k}`}
                           checked={a.dias.includes(k)}
+                          disabled={!d.conta}
                           onChange={(ev) =>
                             mudarAtividade(i, {
                               dias: ev.target.checked
@@ -422,14 +474,14 @@ export function CalendarioAtividades() {
                 </select>
               </label>
               <label>
-                {t("web_precario_vertical")} / {t("web_precario_horizontal")}
+                {t("web_precario_horizontal")} / {t("web_precario_vertical")}
                 <select
                   data-testid="calendario-orientacao"
                   value={p.orientacao}
                   onChange={(ev) => mudar({ orientacao: ev.target.value })}
                 >
-                  <option value="vertical">{t("web_precario_vertical")}</option>
                   <option value="horizontal">{t("web_precario_horizontal")}</option>
+                  <option value="vertical">{t("web_precario_vertical")}</option>
                 </select>
               </label>
             </div>
