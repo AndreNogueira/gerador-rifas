@@ -342,6 +342,14 @@ export interface PedidoEtiquetas {
   copias: number;
   preco: boolean;
 }
+/** O corpo de `POST /api/cartao-vencedor.pdf` (B11.4): o prémio, o número sorteado, o desenho da galeria e, para o QR de
+ * verificação, o nome do evento (vazio = sem QR). */
+export interface PedidoCartaoVencedor {
+  premio: string;
+  numero: string;
+  desenho?: string;
+  evento?: string;
+}
 export interface ComentarioPublico {
   id: string;
   /** Segundos desde 1970. */
@@ -537,6 +545,8 @@ export const api = {
     pedir<Blob>("POST", "/api/precario/etiquetas-previa.png", { json: p, bruto: true }),
   calendarioPrevia: (p: PedidoCalendario, sinal?: AbortSignal) =>
     pedir<Blob>("POST", "/api/calendario/previa.png", { json: p, bruto: true, sinal }),
+  cartaoVencedorPdf: (p: PedidoCartaoVencedor) =>
+    pedir<Blob>("POST", "/api/cartao-vencedor.pdf", { json: p, bruto: true }),
   calendarioPdf: (p: PedidoCalendario) =>
     pedir<Blob>("POST", "/api/calendario/pdf", { json: p, bruto: true }),
   cartazCatalogo: () => pedir<CartazCatalogo>("GET", "/api/cartaz/catalogo"),

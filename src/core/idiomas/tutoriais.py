@@ -282,6 +282,33 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "범위(건너뛸 번호 포함)에서 번호를 추첨해 누구나 추첨을 다시 해 같은 결과를 얻을 수 있게 합니다. 결과는 번호, 추첨 수, 그리고 아무도 조작할 수 없는 공개 시드(예: 복권 결과나 drand의 공개 난수)에만 달려 있습니다. 추첨 정보를 공유하면 다른 사람도 확인할 수 있습니다. {onde}",
         "hi": "किसी रेंज (छोड़ी जाने वाली संख्याओं सहित) से संख्याएँ इस तरह निकालें कि कोई भी ड्रॉ दोहराकर वही नतीजा पा सके। नतीजा केवल संख्याओं, कितनी निकाली गईं और एक सार्वजनिक सीड पर निर्भर है जिसे कोई नियंत्रित नहीं करता (जैसे किसी लॉटरी का परिणाम या drand की सार्वजनिक यादृच्छिकता)। ड्रॉ का डेटा साझा करें ताकि दूसरे पुष्टि कर सकें। {onde}",
     },
+    # ---------------------------------------------------------------- cartão do vencedor (B11.4; só no site, dentro da página do sorteio)
+    "tut_f_vencedor_t": {
+        "pt": "Cartão do vencedor", "en": "Winner's card", "es": "Tarjeta del ganador", "fr": "Carte du gagnant",
+        "de": "Gewinnerkarte", "it": "Carta del vincitore", "nl": "Winnaarskaart", "pl": "Karta zwycięzcy",
+        "sv": "Vinnarkort", "cs": "Karta vítěze", "ro": "Cardul câștigătorului", "el": "Κάρτα νικητή",
+        "ru": "Карточка победителя", "tr": "Kazanan kartı", "zh": "获奖者卡片", "ja": "当選カード", "ko": "당첨 카드", "hi": "विजेता कार्ड",
+    },
+    "tut_f_vencedor_b": {
+        "pt": "Depois de sortear um número, faça o cartão do vencedor: uma página pronta a mostrar no palco ou na cerimónia, com o nome do prémio, o número sorteado e, se escrever o nome do evento, o mesmo QR de verificação dos bilhetes. {onde}",
+        "en": "After drawing a number, make the winner's card: a page ready to show on stage or at the ceremony, with the prize name, the drawn number and, if you enter the event name, the same verification QR used on tickets. {onde}",
+        "es": "Después de sortear un número, haga la tarjeta del ganador: una página lista para mostrar en el escenario o en la ceremonia, con el nombre del premio, el número sorteado y, si escribe el nombre del evento, el mismo QR de verificación de los boletos. {onde}",
+        "fr": "Après avoir tiré un numéro, créez la carte du gagnant : une page prête à montrer sur scène ou lors de la cérémonie, avec le nom du prix, le numéro tiré et, si vous indiquez le nom de l'événement, le même QR de vérification que sur les billets. {onde}",
+        "de": "Nachdem eine Nummer gezogen wurde, erstellen Sie die Gewinnerkarte: eine Seite, die auf der Bühne oder bei der Zeremonie gezeigt werden kann, mit dem Namen des Preises, der gezogenen Nummer und, wenn Sie den Namen der Veranstaltung eingeben, demselben Verifizierungs-QR-Code wie auf den Losen. {onde}",
+        "it": "Dopo aver estratto un numero, crei la carta del vincitore: una pagina pronta da mostrare sul palco o durante la cerimonia, con il nome del premio, il numero estratto e, se scrive il nome dell'evento, lo stesso QR di verifica dei biglietti. {onde}",
+        "nl": "Maak na het trekken van een nummer de winnaarskaart: een pagina die klaar is om op het podium of tijdens de ceremonie te tonen, met de naam van de prijs, het getrokken nummer en, als u de naam van het evenement invult, dezelfde verificatie-QR als op de loten. {onde}",
+        "pl": "Po wylosowaniu numeru stwórz kartę zwycięzcy: stronę gotową do pokazania na scenie lub podczas ceremonii, z nazwą nagrody, wylosowanym numerem i, jeśli wpiszesz nazwę wydarzenia, tym samym kodem QR weryfikacji co na losach. {onde}",
+        "sv": "Skapa vinnarkortet efter att ett nummer dragits: en sida redo att visas på scenen eller vid ceremonin, med prisets namn, det dragna numret och, om du skriver evenemangets namn, samma verifierings-QR som på lotterna. {onde}",
+        "cs": "Po vylosování čísla vytvořte kartu vítěze: stránku připravenou k zobrazení na pódiu nebo na slavnosti, s názvem ceny, vylosovaným číslem a, pokud zadáte název akce, stejným ověřovacím QR kódem jako na losech. {onde}",
+        "ro": "După ce extrageți un număr, creați cardul câștigătorului: o pagină gata de afișat pe scenă sau la ceremonie, cu numele premiului, numărul extras și, dacă scrieți numele evenimentului, același cod QR de verificare ca pe bilete. {onde}",
+        "el": "Αφού κληρώσετε έναν αριθμό, φτιάξτε την κάρτα του νικητή: μια σελίδα έτοιμη να εμφανιστεί στη σκηνή ή στην τελετή, με το όνομα του βραβείου, τον κληρωμένο αριθμό και, αν γράψετε το όνομα της εκδήλωσης, το ίδιο QR επαλήθευσης των λαχνών. {onde}",
+        "ru": "После розыгрыша номера создайте карточку победителя: страницу, готовую к показу на сцене или на церемонии, с названием приза, выпавшим номером и, если вы укажете название мероприятия, тем же QR-кодом проверки, что и на билетах. {onde}",
+        "tr": "Bir numara çekildikten sonra kazanan kartını oluşturun: sahnede veya törende gösterilmeye hazır, ödülün adını, çekilen numarayı ve etkinlik adını yazarsanız biletlerdeki aynı doğrulama QR'sini içeren bir sayfa. {onde}",
+        "zh": "抽出号码后，制作获奖者卡片：一页可直接在舞台或颁奖典礼上展示给大家看的内容，包含奖品的名称、抽中的号码，如果再填写活动名称，还会附带与票据上相同的验证二维码。{onde}",
+        "ja": "番号を抽選したら、当選カードを作成しましょう。景品名、当選番号を記載し、イベント名を入力すればチケットと同じ確認用QRコードも入った、ステージや式典でそのまま見せられるページです。{onde}",
+        "ko": "번호를 추첨한 뒤 당첨 카드를 만드세요. 무대나 시상식에서 바로 보여줄 수 있는 페이지로, 상품 이름과 추첨된 번호가 들어가고, 행사 이름을 입력하면 티켓과 같은 인증 QR도 함께 들어갑니다. {onde}",
+        "hi": "नंबर निकालने के बाद विजेता कार्ड बनाएँ: मंच पर या समारोह में दिखाने के लिए तैयार एक पेज, जिसमें इनाम का नाम, निकाला गया नंबर, और यदि आप आयोजन का नाम लिखें तो टिकटों जैसा ही सत्यापन QR भी शामिल है। {onde}",
+    },
     # ---------------------------------------------------------------- guardar e partilhar o pedido (F4, F5; só no site)
     "tut_f_guardar_t": {
         "pt": "Guardar e partilhar o pedido", "en": "Save and share your request", "es": "Guardar y compartir el pedido",

@@ -162,6 +162,9 @@ export function CartaoTemplate({
           {ficheiro?.texto ?? ""}
         </Estado>
       )}
+      <p className="suave dica" data-testid="aviso-licenca">
+        {t("web_aviso_licenca")}
+      </p>
       <Galeria desativado={bloqueado || !sessao || ocupado !== null} />
       <EtiquetasNumeradas desativado={bloqueado || !sessao || ocupado !== null} />
       <p className="suave">

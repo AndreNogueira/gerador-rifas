@@ -41,6 +41,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_sorteio_drand: "Usar a semente do drand",
     web_sorteio_drand_erro: "Não foi possível obter a semente do drand.",
     web_sorteio_como: "Para verificar, repita o sorteio com os mesmos dados.",
+    web_sorteio_ler_voz: "Ler em voz alta",
     web_sorteio_erro_numeros:
       "Escolha um intervalo válido (até {max} números) e quantos sortear (de 1 a {quantos}).",
     web_sorteio_erro_semente: "Escreva a semente pública (até {max} caracteres).",
@@ -73,6 +74,17 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_menu_blog: "Blog",
     web_blog_canal: "Ver os vídeos no nosso canal do YouTube",
     web_blog_video_abrir: "Reproduzir vídeo: {titulo}",
+    web_aviso_licenca:
+      "Já confirmou na câmara municipal (ou na entidade que regula) se esta rifa precisa de licença ou comunicação? As regras variam por país e por tipo de rifa.",
+    web_cartao_titulo: "Cartão do vencedor",
+    web_cartao_premio: "Prémio",
+    web_cartao_numero_escolher: "Qual número",
+    web_cartao_rotulo_numero: "Número sorteado",
+    web_cartao_evento: "Evento (para o QR de verificação)",
+    web_cartao_evento_dica:
+      "Escreva o nome do evento para o cartão trazer um QR que confirma que o número veio deste serviço.",
+    web_cartao_desenho: "Desenho do cartão",
+    web_cartao_descarregar: "Descarregar cartão (PDF)",
     web_brevemente: "Brevemente",
     web_menu_no_precario: "Dentro do Preçário",
     web_calendario_titulo: "Calendário de atividades",
@@ -429,6 +441,7 @@ export class ServidorFalso {
   galeriaErro = "";
   /** Se preenchido, o preçário responde 422 com este texto (pré-visualização e descarregar). */
   precarioErro = "";
+  cartaoVencedorErro = "";
   valesErro = "";
   /** Se preenchido, as etiquetas numeradas respondem 422 com este texto (pré-visualização e «usar»). */
   numeradasErro = "";
@@ -572,6 +585,11 @@ export class ServidorFalso {
     ) {
       if (this.precarioErro) return this.responder({ detail: this.precarioErro, tipo: "aviso" }, 422);
       return Promise.resolve(new Response(new Blob([url.endsWith("pdf") ? "%PDF" : "png"]), { status: 200 }));
+    }
+    if (url === "/api/cartao-vencedor.pdf") {
+      if (this.cartaoVencedorErro)
+        return this.responder({ detail: this.cartaoVencedorErro, tipo: "aviso" }, 422);
+      return Promise.resolve(new Response(new Blob(["%PDF"]), { status: 200 }));
     }
     if (url === "/api/etiquetas/previa.png") {
       if (this.numeradasErro) return this.responder({ detail: this.numeradasErro, tipo: "aviso" }, 422);

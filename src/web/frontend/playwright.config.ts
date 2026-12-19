@@ -1,4 +1,4 @@
-import { mkdtempSync } from "node:fs";
+import { existsSync, mkdtempSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { defineConfig, devices } from "@playwright/test";
@@ -13,6 +13,12 @@ import { defineConfig, devices } from "@playwright/test";
 const PORTA = 8123;
 const URL = `http://127.0.0.1:${PORTA}`;
 
+// Em alguns ambientes de execução (ex.: contentores com o Chromium já instalado num caminho fixo), a versão do
+// Playwright fixada aqui pode não corresponder à versão do browser aí pré-instalada: em vez de o reinstalar,
+// aponta-se diretamente para esse executável quando existe. Sem efeito no CI nem nas máquinas dos colaboradores.
+const CHROMIUM_LOCAL = "/opt/pw-browsers/chromium";
+const executablePath = existsSync(CHROMIUM_LOCAL) ? CHROMIUM_LOCAL : undefined;
+
 export default defineConfig({
   testDir: "./e2e",
   timeout: 120_000,
@@ -20,7 +26,12 @@ export default defineConfig({
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["github"], ["list"]] : "list",
   outputDir: "./test-results",
-  use: { baseURL: URL, locale: "pt-PT", trace: "retain-on-failure" },
+  use: {
+    baseURL: URL,
+    locale: "pt-PT",
+    trace: "retain-on-failure",
+    launchOptions: executablePath ? { executablePath } : {},
+  },
   projects: [
     {
       name: "motor",
