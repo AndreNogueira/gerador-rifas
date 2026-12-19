@@ -4,6 +4,11 @@ Tudo o que mudou no Gerador de Rifas, da versão mais recente para a mais antiga
 
 Formato (para quem o edita): `## <versão> — <data>`, depois secções `### Novo`, `### Melhorado` ou `### Corrigido` com itens `- texto`. A primeira versão tem de ser igual a `VERSAO` em `src/web/__init__.py` (um teste verifica-o).
 
+## 4.2.0 — 2026-12-19
+
+### Novo
+- **Guia «exemplo resolvido»**: nova página (`/exemplo-de-rifa-resolvido`) com um caso completo e real, do princípio ao fim — a rifa de Natal de uma escola, com a meta, o preço, a tiragem, as séries por turma, as três semanas de venda e o sorteio, tudo com números concretos.
+
 ## 4.1.0 — 2026-12-19
 
 ### Novo

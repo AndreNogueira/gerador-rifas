@@ -2,6 +2,11 @@
 
 Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, més curts. El text complet és en portuguès.
 
+## 4.2.0 — 2026-12-19
+
+### Novetats
+- **Guia «exemple resolt»**: nova pàgina (`/exemplo-de-rifa-resolvido`) amb un cas complet i real, de principi a fi — la rifa de Nadal d'una escola, amb l'objectiu, el preu, la tirada, les sèries per classe, les tres setmanes de venda i el sorteig, tot amb xifres concretes.
+
 ## 4.1.0 — 2026-12-19
 
 ### Novetats

@@ -2,6 +2,11 @@
 
 Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, mục và ý, ngắn hơn. Bản đầy đủ bằng tiếng Bồ Đào Nha.
 
+## 4.2.0 — 2026-12-19
+
+### Mới
+- **Hướng dẫn ví dụ đã giải**: trang mới (`/exemplo-de-rifa-resolvido`) với một trường hợp thật, đầy đủ từ đầu đến cuối — buổi bốc thăm Giáng sinh của một trường học, với mục tiêu, giá, số lượng in, sê-ri theo lớp, ba tuần bán vé và bốc thăm, tất cả với số liệu thật.
+
 ## 4.1.0 — 2026-12-19
 
 ### Mới

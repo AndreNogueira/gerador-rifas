@@ -2,6 +2,11 @@
 
 Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší. Úplný text je v portugalštině.
 
+## 4.2.0 — 2026-12-19
+
+### Novinky
+- **Vyřešený příklad (průvodce)**: nová stránka (`/exemplo-de-rifa-resolvido`) se skutečným případem od začátku do konce — vánoční tombola jedné školy, s cílem, cenou, nákladem, sériemi na třídu, třemi týdny prodeje a losováním, vše se skutečnými čísly.
+
 ## 4.1.0 — 2026-12-19
 
 ### Novinky

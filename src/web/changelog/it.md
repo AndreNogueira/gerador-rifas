@@ -2,6 +2,11 @@
 
 Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più brevi. Il testo completo è in portoghese.
 
+## 4.2.0 — 2026-12-19
+
+### Novità
+- **Guida «esempio risolto»**: nuova pagina (`/exemplo-de-rifa-resolvido`) con un caso reale e completo, dall'inizio alla fine — la lotteria di Natale di una scuola, con l'obiettivo, il prezzo, la tiratura, una serie per classe, tre settimane di vendita e l'estrazione, tutto con numeri reali.
+
 ## 4.1.0 — 2026-12-19
 
 ### Novità

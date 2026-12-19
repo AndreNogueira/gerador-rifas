@@ -407,6 +407,26 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "응모권은 몇 장, 얼마로 만들까: 모금 목표, 응모권 가격, 여유 있는 인쇄 수량, 판매자별 용지 수, 경품과 수입의 비교.",
         "hi": "कितने रैफ़ल टिकट बनाएँ और किस दाम पर: जुटाने का लक्ष्य, टिकट का दाम, गुंजाइश के साथ छपाई, हर विक्रेता के पन्ने और इनाम बनाम आमदनी।",
     },
+    "d_guia_exemplo": {
+        "pt": "Exemplo resolvido de uma rifa: a meta, o preço, a tiragem, as séries por turma, as três semanas de venda e o sorteio, com números reais.",
+        "en": "A worked raffle example: the goal, the price, the print run, series per class, three weeks of selling and the draw, with real numbers.",
+        "es": "Un ejemplo resuelto de rifa: la meta, el precio, la tirada, las series por clase, tres semanas de venta y el sorteo, con cifras reales.",
+        "fr": "Un exemple résolu de tombola : l'objectif, le prix, le tirage, une série par classe, trois semaines de vente et le tirage, avec de vrais chiffres.",
+        "de": "Ein durchgerechnetes Tombola-Beispiel: Ziel, Preis, Auflage, Serie pro Klasse, drei Wochen Verkauf und die Ziehung, mit echten Zahlen.",
+        "it": "Un esempio risolto di lotteria: l'obiettivo, il prezzo, la tiratura, una serie per classe, tre settimane di vendita e l'estrazione, con numeri reali.",
+        "nl": "Een uitgewerkt tombolavoorbeeld: het doel, de prijs, de oplage, een serie per klas, drie weken verkoop en de trekking, met echte cijfers.",
+        "pl": "Rozwiązany przykład loterii: cel, cena, nakład, seria na klasę, trzy tygodnie sprzedaży i losowanie, z prawdziwymi liczbami.",
+        "sv": "Ett löst lotteriexempel: målet, priset, upplagan, en serie per klass, tre veckors försäljning och dragningen, med riktiga siffror.",
+        "cs": "Vyřešený příklad tomboly: cíl, cena, náklad, série na třídu, tři týdny prodeje a losování, se skutečnými čísly.",
+        "ro": "Un exemplu rezolvat de tombolă: obiectivul, prețul, tirajul, o serie pe clasă, trei săptămâni de vânzare și tragerea, cu cifre reale.",
+        "el": "Ένα λυμένο παράδειγμα λαχειοφόρου: ο στόχος, η τιμή, η παραγωγή, μία σειρά ανά τμήμα, τρεις εβδομάδες πωλήσεων και η κλήρωση, με πραγματικούς αριθμούς.",
+        "ru": "Разобранный пример лотереи: цель, цена, тираж, серия на класс, три недели продаж и розыгрыш — с реальными цифрами.",
+        "tr": "Çözümlü bir çekiliş örneği: hedef, fiyat, baskı sayısı, sınıf başına seri, üç haftalık satış ve çekiliş, gerçek sayılarla.",
+        "zh": "一个完整的抽奖案例：目标、定价、印量、每班一个系列、三周销售和开奖，均为真实数字。",
+        "ja": "解決済みの抽選会の例：目標、価格、印刷部数、クラスごとのシリーズ、3週間の販売、そして抽選まで、実際の数字で。",
+        "ko": "해결된 추첨 예시: 목표, 가격, 발행 수, 반별 시리즈, 3주간의 판매, 그리고 추첨까지 실제 숫자로 보여줍니다.",
+        "hi": "एक हल किया गया रैफ़ल उदाहरण: लक्ष्य, दाम, छपाई, हर कक्षा की सीरीज़, तीन हफ़्तों की बिक्री और ड्रॉ — असली आंकड़ों के साथ।",
+    },
     "d_precario": {
         "pt": "Monte o preçário da sua festa: escolha artigos de um catálogo com imagens, escreva os preços na moeda do seu país e imprima. Grátis, sem registo.",
         "en": "Price list generator for events: pick items from a catalogue with pictures, type the prices in your country's currency and print. Free, no sign-up.",
@@ -729,6 +749,10 @@ CHAVES["t_inicio"]["pt-br"] = "{app}: bilhetes numerados em PDF feitos no Canva"
 CHAVES["d_video"]["pt-br"] = "Veja no vídeo como gerar bilhetes de rifa numerados em PDF, do modelo do Canva até o PDF pronto para imprimir."
 CHAVES["d_guia_escolas"]["pt-br"] = (
     "Guia da rifa da escola: desenhe os bilhetes, uma série por turma, imprima, acompanhe as vendas e encerre com um sorteio que as famílias conferem."
+)
+# o mesmo problema do d_guia_escolas: a descricao do exemplo resolvido tambem nao tinha palavra do glossario para trocar
+CHAVES["d_guia_exemplo"]["pt-br"] = (
+    "Veja um caso real de rifa de Natal numa escola, com a meta, o preço, a tiragem, as séries por turma, as vendas e o resultado do sorteio."
 )
 
 # Os textos editados no painel (guardados na base de dados, `seo_bd.py`): (chave, lingua) -> texto. Mandam sobre os de cima, que continuam a ser o

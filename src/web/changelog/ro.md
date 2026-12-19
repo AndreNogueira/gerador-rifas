@@ -2,6 +2,11 @@
 
 Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, mai scurte. Textul complet este în portugheză.
 
+## 4.2.0 — 2026-12-19
+
+### Noutăți
+- **Ghid «exemplu rezolvat»**: pagină nouă (`/exemplo-de-rifa-resolvido`) cu un caz complet și real, de la început până la sfârșit — tombola de Crăciun a unei școli, cu obiectivul, prețul, tirajul, o serie pe clasă, trei săptămâni de vânzare și tragerea, toate cu cifre reale.
+
 ## 4.1.0 — 2026-12-19
 
 ### Noutăți

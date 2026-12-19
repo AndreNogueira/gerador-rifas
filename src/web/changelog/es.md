@@ -2,6 +2,11 @@
 
 Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, más breves. El texto completo está en portugués.
 
+## 4.2.0 — 2026-12-19
+
+### Novedades
+- **Guía de ejemplo resuelto**: nueva página (`/exemplo-de-rifa-resolvido`) con un caso completo y real, de principio a fin: la rifa de Navidad de un colegio, con la meta, el precio, la tirada, las series por clase, las tres semanas de venta y el sorteo, todo con cifras concretas.
+
 ## 4.1.0 — 2026-12-19
 
 ### Novedades

@@ -2,6 +2,11 @@
 
 `../CHANGELOG.md` dosyasının çevrilmiş özeti: aynı sürümler, bölümler ve maddeler, daha kısa. Tam metin Portekizcedir.
 
+## 4.2.0 — 2026-12-19
+
+### Yeni
+- **Çözümlü örnek kılavuzu**: baştan sona gerçek ve tam bir vakayı anlatan yeni sayfa (`/exemplo-de-rifa-resolvido`) — bir okulun Noel çekilişi, hedef, fiyat, baskı sayısı, sınıf başına seri, üç haftalık satış ve çekilişle, hepsi gerçek sayılarla.
+
 ## 4.1.0 — 2026-12-19
 
 ### Yeni

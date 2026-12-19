@@ -3,22 +3,22 @@
 
 Cada guia é um texto com título, introdução, 5 passos (título e texto), 3 dicas e uma frase final (um módulo por guia; uma língua por entrada,
 as traduções sem revisão nativa). A API entrega-o na língua do pedido (`/api/guia/{nome}`), o React desenha-o (`Guia.tsx`) e o `seo.py` põe o mesmo texto
-no HTML estático. As regras de licença de uma rifa variam por país e por tipo: por isso o 1.º passo dos guias por público manda confirmar na câmara municipal. Há ainda três guias por TEMA (`numerar`, `sorteio`, `quantos`: `/como-numerar-bilhetes-de-rifa`, `/sorteio-de-rifa-verificavel`, `/quantos-bilhetes-de-rifa-fazer`), com as 22 línguas no próprio módulo.
+no HTML estático. As regras de licença de uma rifa variam por país e por tipo: por isso o 1.º passo dos guias por público manda confirmar na câmara municipal. Há ainda guias por TEMA (`numerar`, `sorteio`, `quantos`, `precario`, `exemplo`: `/como-numerar-bilhetes-de-rifa`, `/sorteio-de-rifa-verificavel`, `/quantos-bilhetes-de-rifa-fazer`, `/como-fazer-o-precario-de-uma-festa`, `/exemplo-de-rifa-resolvido`), sem o 1.º passo da licença, com as 22 línguas no próprio módulo.
 """
 from __future__ import annotations
 
 from core import ptbr as _ptbr
 
 from ..seo_textos import sobreposto
-from . import associacoes, bombeiros, clubes, escolas, festas, igrejas, novas, numerar, precario, quantos, sorteio
+from . import associacoes, bombeiros, clubes, escolas, exemplo, festas, igrejas, novas, numerar, precario, quantos, sorteio
 
 DADOS = {"escolas": escolas.DADOS, "associacoes": associacoes.DADOS, "clubes": clubes.DADOS, "bombeiros": bombeiros.DADOS, "festas": festas.DADOS, "igrejas": igrejas.DADOS}
 for _nome, _novas in (("escolas", novas.ESCOLAS), ("associacoes", novas.ASSOCIACOES), ("clubes", novas.CLUBES), ("bombeiros", novas.BOMBEIROS), ("festas", novas.FESTAS), ("igrejas", novas.IGREJAS)):
     DADOS[_nome].update(_novas)                       # as linguas de um ficheiro so (docs/LINGUAS.md)
 PARA_PUBLICOS = tuple(DADOS)                         # os guias por PUBLICO (`/rifas-para-<nome>`): o 1.o passo manda confirmar a licenca na camara municipal
-DADOS.update({"numerar": numerar.DADOS, "sorteio": sorteio.DADOS, "quantos": quantos.DADOS, "precario": precario.DADOS})   # os guias por TEMA (as 22 linguas no proprio modulo)
+DADOS.update({"numerar": numerar.DADOS, "sorteio": sorteio.DADOS, "quantos": quantos.DADOS, "precario": precario.DADOS, "exemplo": exemplo.DADOS})   # os guias por TEMA (as 22 linguas no proprio modulo)
 CAMINHOS = {nome: f"/rifas-para-{nome}" for nome in PARA_PUBLICOS}
-CAMINHOS.update({"numerar": "/como-numerar-bilhetes-de-rifa", "sorteio": "/sorteio-de-rifa-verificavel", "quantos": "/quantos-bilhetes-de-rifa-fazer", "precario": "/como-fazer-o-precario-de-uma-festa"})
+CAMINHOS.update({"numerar": "/como-numerar-bilhetes-de-rifa", "sorteio": "/sorteio-de-rifa-verificavel", "quantos": "/quantos-bilhetes-de-rifa-fazer", "precario": "/como-fazer-o-precario-de-uma-festa", "exemplo": "/exemplo-de-rifa-resolvido"})
 NOMES = tuple(DADOS)
 for _nome in DADOS:
     DADOS[_nome]["pt-br"] = _ptbr.derivar_tudo(DADOS[_nome]["pt"])      # o portugues do Brasil deriva-se do de Portugal (core/ptbr.py)
@@ -26,6 +26,8 @@ for _nome in DADOS:
 # "Como fazer uma rifa para a escola" nao tem nenhuma palavra que o glossario troque: o titulo saia identico em pt e pt-br
 # (M7.title.duplicate_across_urls, M7.description.duplicate_across_urls entre `/rifas-para-escolas` e `/pt-br/rifas-para-escolas`).
 DADOS["escolas"]["pt-br"]["titulo"] = "Como organizar uma rifa na escola"
+# o mesmo problema: "Exemplo resolvido: a rifa de Natal da escola" nao tem palavra do glossario para trocar
+DADOS["exemplo"]["pt-br"]["titulo"] = "Um caso real de rifa de Natal numa escola"
 N_PASSOS, N_DICAS = 5, 3
 INDICE = "/como-fazer"                                # a pagina que lista todos os guias e liga a cada um (e cada guia liga de volta)
 
@@ -35,7 +37,7 @@ INDICE = "/como-fazer"                                # a pagina que lista todos
 DATAS_CRIACAO: dict[str, str] = {
     "escolas": "2026-11-14", "associacoes": "2026-11-14", "clubes": "2026-11-14", "bombeiros": "2026-11-14",
     "festas": "2026-11-14", "igrejas": "2026-11-14", "numerar": "2026-11-19", "sorteio": "2026-11-19",
-    "quantos": "2026-11-19", "precario": "2026-11-20",
+    "quantos": "2026-11-19", "precario": "2026-11-20", "exemplo": "2026-12-19",
 }
 # `dateModified`: a data do commit MAIS RECENTE que tocou o ficheiro `<nome>.py` (`git log -1 --format=%cs -- src/web/guias/<nome>.py`), pela
 # mesma razão tirada uma vez e fixada aqui (sem `.git` no contentor). Não cobre o editado no painel (`seo_bd.py`, sem data por chave na cache em
@@ -43,7 +45,7 @@ DATAS_CRIACAO: dict[str, str] = {
 DATAS_MODIFICACAO: dict[str, str] = {
     "escolas": "2026-11-27", "associacoes": "2026-12-03", "clubes": "2026-11-27", "bombeiros": "2026-11-27",
     "festas": "2026-11-27", "igrejas": "2026-11-27", "numerar": "2026-11-19", "sorteio": "2026-11-19",
-    "quantos": "2026-11-19", "precario": "2026-11-20",
+    "quantos": "2026-11-19", "precario": "2026-11-20", "exemplo": "2026-12-19",
 }
 
 

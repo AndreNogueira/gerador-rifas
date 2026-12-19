@@ -2,6 +2,11 @@
 
 Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plus courts. Le texte complet est en portugais.
 
+## 4.2.0 — 2026-12-19
+
+### Nouveautés
+- **Guide « exemple résolu »** : nouvelle page (`/exemplo-de-rifa-resolvido`) avec un cas complet et réel, du début à la fin — la tombola de Noël d'une école, avec l'objectif, le prix, le tirage, une série par classe, trois semaines de vente et le tirage, le tout avec des chiffres concrets.
+
 ## 4.1.0 — 2026-12-19
 
 ### Nouveautés

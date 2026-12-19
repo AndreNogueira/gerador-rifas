@@ -2,6 +2,11 @@
 
 Translated summary of `../CHANGELOG.md`: same versions, sections and items, shorter. The full text is in Portuguese.
 
+## 4.2.0 — 2026-12-19
+
+### New
+- **Worked-example guide**: new page (`/exemplo-de-rifa-resolvido`) with a full, real case from start to finish — a school's Christmas raffle, with the goal, the price, the print run, series per class, three weeks of selling and the draw, all with real numbers.
+
 ## 4.1.0 — 2026-12-19
 
 ### New

@@ -2,6 +2,11 @@
 
 Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, lebih singkat. Teks lengkapnya dalam bahasa Portugis.
 
+## 4.2.0 — 2026-12-19
+
+### Baru
+- **Panduan contoh selesai**: halaman baru (`/exemplo-de-rifa-resolvido`) dengan kasus nyata dan lengkap dari awal sampai akhir — undian Natal sebuah sekolah, dengan target, harga, jumlah cetak, seri per kelas, tiga minggu penjualan dan pengundian, semuanya dengan angka nyata.
+
 ## 4.1.0 — 2026-12-19
 
 ### Baru

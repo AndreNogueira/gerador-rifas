@@ -1,2 +1,2 @@
 """Webapp «Gerador de Rifas»: API FastAPI (aqui) + frontend React/Vite (`frontend/`). O motor vive em `src/core`; esta camada so o chama."""
-VERSAO = "4.1.0"
+VERSAO = "4.2.0"
