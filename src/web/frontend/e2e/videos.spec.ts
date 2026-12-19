@@ -89,7 +89,7 @@ async function carregar(page: Page, input: Locator, ficheiro: string) {
 /** Abre a página e carrega o template e os algarismos (a parte que se corta do vídeo). */
 async function preparar(page: Page, template: string, algarismos: string, lg: Lg) {
   // a língua vem do URL, não do browser (sem prefixo é sempre português: ver `src/web/frontend/src/rota.tsx`)
-  await page.goto(lg === "pt" ? "/" : `/${lg}`);
+  await page.goto(lg === "pt" ? "/criar" : `/${lg}/criar`);
   await expect(page.getByTestId("upload-template")).toBeAttached();
   await page.getByTestId("upload-template").setInputFiles(fixture(template));
   await expect(page.getByTestId("estado-template")).toContainText("✔");
@@ -161,7 +161,7 @@ const CENAS: Cena[] = [
   {
     id: "lista",
     rodar: async (page, T, lg) => {
-      await page.goto(lg === "pt" ? "/" : `/${lg}`);
+      await page.goto(lg === "pt" ? "/criar" : `/${lg}/criar`);
       await legenda(page, T("Lista de bilhetes e folha de controlo", "Ticket list and control sheet"), 2000);
       await escrever(page, page.getByTestId("ate"), "120");
       await escrever(page, page.getByTestId("nome"), T("Rifa de Natal", "Christmas raffle"));
@@ -242,7 +242,7 @@ const CENAS: Cena[] = [
   {
     id: "galeria",
     rodar: async (page, T, lg) => {
-      await page.goto(lg === "pt" ? "/" : `/${lg}`);
+      await page.goto(lg === "pt" ? "/criar" : `/${lg}/criar`);
       await legenda(
         page,
         T("Sem template do Canva? Use a galeria", "No Canva template? Use the gallery"),
@@ -363,7 +363,7 @@ const CENAS: Cena[] = [
   {
     id: "editor",
     rodar: async (page, T, lg) => {
-      await page.goto(lg === "pt" ? "/" : `/${lg}`);
+      await page.goto(lg === "pt" ? "/criar" : `/${lg}/criar`);
       await legenda(
         page,
         T("Sem Canva? Desenhe a sua rifa no editor", "No Canva? Design your ticket in the editor"),
