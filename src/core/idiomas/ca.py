@@ -635,4 +635,8 @@ T = {
     "web_msg_comprador_sem_nome": "El vostre bitllet núm. {numero} està confirmat. El sorteig és {quando}. Bona sort!",
     "web_msg_comprador_whatsapp": "Obre a WhatsApp",
     "web_msg_comprador_texto_aria": "Text del missatge",
+    "web_calendario_hora_exata": "Hora exacta",
+    "web_calendario_manha": "Matí",
+    "web_calendario_tarde": "Tarda",
+    "web_calendario_nao_conta": "No compta (festiu/interrupció)",
 }

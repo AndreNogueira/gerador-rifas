@@ -15,6 +15,11 @@ export const MAX_LOCAL = 30;
 export const MAX_DIA = 30;
 /** Minutos que uma atividade sem hora de fim ocupa (`DURACAO_SEM_FIM`). */
 export const DURACAO_SEM_FIM = 60;
+/** O intervalo fixo (em minutos) de cada período, como `core.calendario_atividades.PERIODOS`. */
+export const PERIODOS: Record<string, [number, number]> = {
+  manha: [8 * 60, 13 * 60],
+  tarde: [13 * 60, 18 * 60],
+};
 
 const HORA = /^([01]?\d|2[0-3]):([0-5]\d)$/;
 
@@ -24,8 +29,10 @@ export function minutos(hora: string): number {
   return m ? Number(m[1]) * 60 + Number(m[2]) : Number.NaN;
 }
 
-/** [início, fim] em minutos: um fim menor do que o início acaba no dia seguinte; sem fim, `DURACAO_SEM_FIM` minutos. */
+/** [início, fim] em minutos: um fim menor do que o início acaba no dia seguinte; sem fim, `DURACAO_SEM_FIM` minutos. Com `periodo` (em vez de hora
+ * exata), o intervalo fixo de `PERIODOS`. */
 export function intervalo(a: AtividadeCalendario): [number, number] {
+  if (a.periodo) return PERIODOS[a.periodo] ?? [0, 0];
   const i = minutos(a.inicio);
   if (!a.fim.trim()) return [i, i + DURACAO_SEM_FIM];
   const f = minutos(a.fim);
@@ -65,8 +72,9 @@ export function sobreposicoes(p: PedidoCalendario): { dia: number; a: string; b:
       .filter(
         (a) =>
           a.dias.includes(i) &&
-          !Number.isNaN(minutos(a.inicio)) &&
-          (!a.fim.trim() || !Number.isNaN(minutos(a.fim))),
+          (a.periodo
+            ? a.periodo in PERIODOS
+            : !Number.isNaN(minutos(a.inicio)) && (!a.fim.trim() || !Number.isNaN(minutos(a.fim)))),
       )
       .map((a) => ({ a, iv: intervalo(a) }))
       .sort((x, y) => x.iv[0] - y.iv[0] || x.iv[1] - y.iv[1]);
@@ -80,6 +88,18 @@ export function sobreposicoes(p: PedidoCalendario): { dia: number; a: string; b:
     });
   });
   return achadas;
+}
+
+/** Marca (ou desmarca) um dia como «não conta» (feriado/interrupção): as atividades deixam de o ter, tal como ao remover o dia (`removerDia`), mas o
+ * dia continua lá, só que em branco. */
+export function marcarNaoConta(p: PedidoCalendario, i: number, conta: boolean): PedidoCalendario {
+  return {
+    ...p,
+    dias: p.dias.map((d, k) => (k === i ? { ...d, conta } : d)),
+    atividades: conta
+      ? p.atividades
+      : p.atividades.map((a) => ({ ...a, dias: a.dias.filter((d) => d !== i) })),
+  };
 }
 
 /** Tira um dia do calendário: as atividades deixam de o ter e os índices dos dias seguintes descem um. */
@@ -111,12 +131,20 @@ export function mudarTipoDeDias(p: PedidoCalendario, comDatas: boolean, hoje: st
 export function inicial(titulo: string, atividade: string): PedidoCalendario {
   return {
     dias: [
-      { semana: 4, data: "", titulo: "" },
-      { semana: 5, data: "", titulo: "" },
-      { semana: 6, data: "", titulo: "" },
+      { semana: 4, data: "", titulo: "", conta: true },
+      { semana: 5, data: "", titulo: "", conta: true },
+      { semana: 6, data: "", titulo: "", conta: true },
     ],
     atividades: [
-      { nome: atividade, inicio: "10:00", fim: "12:00", local: "", dias: [0, 1], destaque: false },
+      {
+        nome: atividade,
+        inicio: "10:00",
+        fim: "12:00",
+        local: "",
+        dias: [0, 1],
+        destaque: false,
+        periodo: "",
+      },
     ],
     titulo,
     subtitulo: "",
@@ -124,7 +152,7 @@ export function inicial(titulo: string, atividade: string): PedidoCalendario {
     desenho: "arraial",
     cores: ["", "", ""],
     formato: "A4",
-    orientacao: "vertical",
+    orientacao: "horizontal",
     disposicao: "lista",
     mostrar_fim: true,
     mostrar_local: true,
@@ -144,7 +172,12 @@ export function rascunhoValido(x: unknown): x is PedidoCalendario {
     typeof p.titulo === "string" &&
     typeof p.desenho === "string" &&
     p.dias.every(
-      (d) => d && typeof d.semana === "number" && typeof d.data === "string" && typeof d.titulo === "string",
+      (d) =>
+        d &&
+        typeof d.semana === "number" &&
+        typeof d.data === "string" &&
+        typeof d.titulo === "string" &&
+        typeof d.conta === "boolean",
     ) &&
     p.atividades.every(
       (a) =>
@@ -152,6 +185,7 @@ export function rascunhoValido(x: unknown): x is PedidoCalendario {
         typeof a.nome === "string" &&
         typeof a.inicio === "string" &&
         typeof a.fim === "string" &&
+        typeof a.periodo === "string" &&
         Array.isArray(a.dias),
     )
   );

@@ -27,6 +27,7 @@ class DiaEntrada(BaseModel):
     semana: int = Field(0, ge=-1, le=7)
     data: str = Field("", max_length=10)
     titulo: str = Field("", max_length=ca.MAX_DIA + _FOLGA)
+    conta: bool = True
 
 
 class AtividadeEntrada(BaseModel):
@@ -36,6 +37,7 @@ class AtividadeEntrada(BaseModel):
     local: str = Field("", max_length=ca.MAX_LOCAL + _FOLGA)
     dias: list[int] = Field(default_factory=list, max_length=ca.MAX_DIAS)
     destaque: bool = False
+    periodo: str = Field("", max_length=10)
 
 
 class PedidoCalendario(BaseModel):
@@ -47,7 +49,7 @@ class PedidoCalendario(BaseModel):
     desenho: str = Field("quermesse", max_length=20)
     cores: list[Annotated[str, StringConstraints(max_length=7)]] = Field(default_factory=lambda: ["", "", ""], min_length=3, max_length=3)
     formato: str = Field("A4", max_length=4)
-    orientacao: str = Field("vertical", max_length=12)
+    orientacao: str = Field("horizontal", max_length=12)
     disposicao: str = Field("lista", max_length=10)
     mostrar_fim: bool = True
     mostrar_local: bool = True

@@ -6466,6 +6466,32 @@ CHAVES: dict[str, dict[str, str]] = {
         "ru": "Текст сообщения", "tr": "Mesaj metni", "zh": "消息文本", "ja": "メッセージの本文",
         "ko": "메시지 내용", "hi": "संदेश पाठ",
     },
+    "web_calendario_hora_exata": {
+        "pt": "Hora exata", "en": "Exact time", "es": "Hora exacta", "fr": "Heure exacte", "de": "Genaue Uhrzeit",
+        "it": "Ora esatta", "nl": "Exacte tijd", "pl": "Dokładna godzina", "sv": "Exakt tid", "cs": "Přesný čas",
+        "ro": "Oră exactă", "el": "Ακριβής ώρα", "ru": "Точное время", "tr": "Tam saat", "zh": "确切时间",
+        "ja": "正確な時刻", "ko": "정확한 시간", "hi": "सटीक समय",
+    },
+    "web_calendario_manha": {
+        "pt": "Manhã", "en": "Morning", "es": "Mañana", "fr": "Matin", "de": "Vormittag", "it": "Mattina",
+        "nl": "Ochtend", "pl": "Rano", "sv": "Förmiddag", "cs": "Dopoledne", "ro": "Dimineață", "el": "Πρωί",
+        "ru": "Утро", "tr": "Sabah", "zh": "上午", "ja": "午前", "ko": "오전", "hi": "सुबह",
+    },
+    "web_calendario_tarde": {
+        "pt": "Tarde", "en": "Afternoon", "es": "Tarde", "fr": "Après-midi", "de": "Nachmittag", "it": "Pomeriggio",
+        "nl": "Middag", "pl": "Popołudnie", "sv": "Eftermiddag", "cs": "Odpoledne", "ro": "După-amiază",
+        "el": "Απόγευμα", "ru": "День", "tr": "Öğleden sonra", "zh": "下午", "ja": "午後", "ko": "오후", "hi": "दोपहर",
+    },
+    "web_calendario_nao_conta": {
+        "pt": "Não conta (feriado/interrupção)", "en": "Doesn't count (holiday/break)",
+        "es": "No cuenta (festivo/interrupción)", "fr": "Ne compte pas (congé/interruption)",
+        "de": "Zählt nicht (Feiertag/Unterbrechung)", "it": "Non conta (festivo/interruzione)",
+        "nl": "Telt niet mee (feestdag/onderbreking)", "pl": "Nie liczy się (święto/przerwa)",
+        "sv": "Räknas inte (helgdag/avbrott)", "cs": "Nepočítá se (svátek/přerušení)",
+        "ro": "Nu contează (sărbătoare/întrerupere)", "el": "Δεν μετράει (αργία/διακοπή)",
+        "ru": "Не считается (праздник/перерыв)", "tr": "Sayılmaz (tatil/ara)", "zh": "不计入（假日/中断）",
+        "ja": "対象外（休日・中断）", "ko": "포함 안 됨(공휴일/중단)", "hi": "नहीं गिना जाता (छुट्टी/अवकाश)",
+    },
 }
 
 

@@ -635,4 +635,8 @@ T = {
     "web_msg_comprador_sem_nome": "Tiket nomor {numero} Anda sudah dikonfirmasi. Pengundian {quando}. Semoga beruntung!",
     "web_msg_comprador_whatsapp": "Buka di WhatsApp",
     "web_msg_comprador_texto_aria": "Teks pesan",
+    "web_calendario_hora_exata": "Waktu pasti",
+    "web_calendario_manha": "Pagi",
+    "web_calendario_tarde": "Siang",
+    "web_calendario_nao_conta": "Tidak dihitung (libur/jeda)",
 }
