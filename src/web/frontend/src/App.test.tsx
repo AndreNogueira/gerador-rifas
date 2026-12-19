@@ -105,6 +105,12 @@ describe("carregar ficheiros", () => {
     expect(screen.getByRole("region", { name: "Algarismos" })).toBeInTheDocument();
   });
 
+  it("B11.3: o 1.º passo mostra o aviso da licença, sem guardar nenhuma resposta", async () => {
+    abrir();
+    await screen.findByRole("heading", { name: "Gerador de Rifas" });
+    expect(t("aviso-licenca")).toHaveTextContent("câmara municipal");
+  });
+
   it("sem template os botões de pré-visualizar e gerar estão desativados", async () => {
     abrir();
     await screen.findByRole("heading", { name: "Gerador de Rifas" });

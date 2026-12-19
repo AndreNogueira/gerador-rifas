@@ -216,7 +216,7 @@ function Application() {
           ) : caminho === "/sobre" ? (
             <About versao={versao} responsavel={publico.responsavel} />
           ) : caminho === "/sorteio" ? (
-            <Sorteio />
+            <Sorteio qr={publico.qr} />
           ) : caminho === "/precario" ? (
             <Precario partilha={publico.partilha_editor} />
           ) : caminho === "/editor" ? (

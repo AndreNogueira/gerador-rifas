@@ -57,6 +57,9 @@ FUNCIONALIDADES = (
     Funcionalidade("qr", ("web",), "web_qr"),
     Funcionalidade("editor", PLATAFORMAS, "web_editor", ("win_m_extras", "web_editor")),
     Funcionalidade("sorteio", PLATAFORMAS, "web_sorteio", ("win_m_extras", "web_sorteio")),
+    # B11.4: o cartao do vencedor, dentro da pagina do sorteio. So no site: pede ao servidor o PDF, e o QR de verificacao so
+    # existe na pagina /V/... do site (como "qr" acima); a app Windows nao tem servidor para isso.
+    Funcionalidade("vencedor", ("web",), "web_sorteio"),
     Funcionalidade("guardar", ("web",), onde=False),
     Funcionalidade("instalar", ("web",), onde=False),
     Funcionalidade("visual", PLATAFORMAS, "web_visual", ("m_ver", "web_visual")),

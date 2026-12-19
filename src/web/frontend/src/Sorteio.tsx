@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from "react";
+import { api, ErroApi } from "./api";
 import { useDialogos } from "./dialogos";
+import { DESENHOS } from "./Galeria";
+import { guardarBlob } from "./Gerador";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
+import { SeletorDesenho } from "./SeletorDesenho";
 import { lerExcluir, MAX_NUMEROS, MAX_QUANTOS, MAX_SEMENTE, sortear } from "./sorteador";
 
 interface Campos {
@@ -35,9 +39,10 @@ export function ligacaoDoSorteio(c: Campos, base: string): string {
 
 /**
  * Sorteio verificável (M7): o resultado só depende dos números, de quantos se sorteiam, dos números saltados e da semente pública;
- * qualquer pessoa repete o sorteio com a ligação. Faz-se tudo no browser: nada vai ao servidor.
+ * qualquer pessoa repete o sorteio com a ligação. O sorteio em si faz-se todo no browser, sem nada ir ao servidor; só o cartão do
+ * vencedor (B11.4, opcional, depois de haver resultado) pede ao servidor o PDF já pronto, com o QR de verificação se houver evento.
  */
-export function Sorteio() {
+export function Sorteio({ qr }: { qr: boolean }) {
   const { t } = useI18n();
   const { aviso } = useDialogos();
   const inicial = useRef(lerPesquisa(window.location.search));
@@ -51,9 +56,17 @@ export function Sorteio() {
   const [resultado, setResultado] = useState<number[] | null>(null);
   const [erro, setErro] = useState("");
 
+  // B11.4: o cartao do vencedor (premio + numero sorteado + QR opcional), pedido ao servidor so quando se carrega em descarregar
+  const [premio, setPremio] = useState("");
+  const [evento, setEvento] = useState("");
+  const [desenhoCartao, setDesenhoCartao] = useState<string>(DESENHOS[0].id);
+  const [numeroEscolhido, setNumeroEscolhido] = useState<number | null>(null);
+  const [erroCartao, setErroCartao] = useState("");
+
   const executar = (campos: Campos) => {
     setErro("");
     setResultado(null);
+    setErroCartao("");
     const excluir = lerExcluir(campos.x);
     if (excluir === null) return setErro(t("err_saltar"));
     if (!campos.s.trim() || campos.s.trim().length > MAX_SEMENTE)
@@ -64,6 +77,7 @@ export function Sorteio() {
         t("web_sorteio_erro_numeros", { max: MAX_NUMEROS.toLocaleString("pt-PT"), quantos: MAX_QUANTOS }),
       );
     setResultado(r);
+    setNumeroEscolhido(r[0] ?? null);
     window.history.replaceState(null, "", ligacaoDoSorteio(campos, window.location.pathname));
   };
 
@@ -95,6 +109,33 @@ export function Sorteio() {
       aviso(t("web_ligacao_copiada"), "aviso");
     } catch {
       aviso(ligacao, "aviso");
+    }
+  };
+
+  // B11.8: ler o resultado em voz alta (Web Speech API, so no browser); sem suporte, o botao nem aparece
+  const temVoz = typeof window !== "undefined" && "speechSynthesis" in window;
+  const lerVoz = () => {
+    if (!resultado) return;
+    const falar = new SpeechSynthesisUtterance(`${t("web_sorteio_resultado")}: ${resultado.join(", ")}`);
+    falar.lang = document.documentElement.lang;
+    window.speechSynthesis.cancel();
+    window.speechSynthesis.speak(falar);
+  };
+
+  // B11.4: liga o sorteio (numero ja escolhido acima) ao PDF do cartao do vencedor, que o servidor desenha com `core.cartao_vencedor`
+  const descarregarCartao = async () => {
+    if (numeroEscolhido === null) return;
+    setErroCartao("");
+    try {
+      const blob = await api.cartaoVencedorPdf({
+        premio,
+        numero: String(numeroEscolhido),
+        desenho: desenhoCartao,
+        evento,
+      });
+      guardarBlob(blob, "cartao-vencedor.pdf");
+    } catch (x) {
+      setErroCartao(x instanceof ErroApi ? x.message : String(x));
     }
   };
 
@@ -190,6 +231,70 @@ export function Sorteio() {
             >
               {t("web_copiar_ligacao")}
             </button>
+            {temVoz && (
+              <button type="button" className="texto" onClick={lerVoz} data-testid="sorteio-ler-voz">
+                {t("web_sorteio_ler_voz")}
+              </button>
+            )}
+            <div className="cartao-vencedor" data-testid="sorteio-cartao">
+              <h3>{t("web_cartao_titulo")}</h3>
+              <label>
+                {t("web_cartao_premio")}
+                <input
+                  value={premio}
+                  onChange={(e) => setPremio(e.target.value)}
+                  maxLength={60}
+                  data-testid="cartao-premio"
+                />
+              </label>
+              {resultado.length > 1 && (
+                <label>
+                  {t("web_cartao_numero_escolher")}
+                  <select
+                    value={numeroEscolhido ?? ""}
+                    onChange={(e) => setNumeroEscolhido(Number(e.target.value))}
+                    data-testid="cartao-numero"
+                  >
+                    {resultado.map((n, i) => (
+                      // biome-ignore lint/suspicious/noArrayIndexKey: a posição é o que identifica cada prémio
+                      <option key={i} value={n}>
+                        {n}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+              )}
+              {qr && (
+                <label>
+                  {t("web_cartao_evento")}
+                  <input
+                    value={evento}
+                    onChange={(e) => setEvento(e.target.value)}
+                    maxLength={40}
+                    data-testid="cartao-evento"
+                  />
+                </label>
+              )}
+              {qr && <p className="suave dica">{t("web_cartao_evento_dica")}</p>}
+              <SeletorDesenho
+                opcoes={DESENHOS}
+                valor={desenhoCartao}
+                aoEscolher={setDesenhoCartao}
+                nomeDaLista={t("web_cartao_desenho")}
+              />
+              {erroCartao && (
+                <p role="alert" className="cor-aviso" data-testid="sorteio-cartao-erro">
+                  {erroCartao}
+                </p>
+              )}
+              <button
+                type="button"
+                onClick={() => void descarregarCartao()}
+                data-testid="sorteio-cartao-descarregar"
+              >
+                {t("web_cartao_descarregar")}
+              </button>
+            </div>
           </div>
         )}
         <p className="suave">{t("web_sorteio_como")}</p>

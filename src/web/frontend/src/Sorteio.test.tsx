@@ -7,9 +7,14 @@ import { ServidorFalso } from "./servidor-falso";
 
 const t = (id: string) => screen.getByTestId(id);
 
+let servidor: ServidorFalso;
+
 beforeEach(() => {
   localStorage.clear();
-  new ServidorFalso().instalar();
+  servidor = new ServidorFalso();
+  servidor.instalar();
+  URL.createObjectURL = vi.fn(() => "blob:cartao");
+  URL.revokeObjectURL = vi.fn();
 });
 afterEach(() => vi.unstubAllGlobals());
 
@@ -100,6 +105,90 @@ describe("página do sorteio (M7)", () => {
       s: "abc",
       x: "13",
     });
+  });
+
+  it("«Ler em voz alta» fala o resultado (Web Speech API); sem suporte, o botão nem aparece", async () => {
+    const falar = vi.fn();
+    const cancelar = vi.fn();
+    vi.stubGlobal("speechSynthesis", { speak: falar, cancel: cancelar });
+    vi.stubGlobal(
+      "SpeechSynthesisUtterance",
+      class {
+        text: string;
+        lang = "";
+        constructor(texto: string) {
+          this.text = texto;
+        }
+      },
+    );
+    abrir("/sorteio?de=1&ate=100&n=2&s=abc&x=13");
+    await userEvent.click(await screen.findByTestId("sorteio-ler-voz"));
+    expect(cancelar).toHaveBeenCalledTimes(1);
+    expect(falar).toHaveBeenCalledTimes(1);
+    const falado = falar.mock.calls[0]?.[0] as { text: string };
+    expect(falado.text).toContain(sorteados().join(", "));
+  });
+
+  it("sem Web Speech API no browser, o botão «Ler em voz alta» não aparece", async () => {
+    // o jsdom dos testes nao define speechSynthesis por omissao: e exatamente o caso sem suporte
+    abrir("/sorteio?de=1&ate=100&n=2&s=abc&x=13");
+    await screen.findByTestId("sorteio-resultado");
+    expect(screen.queryByTestId("sorteio-ler-voz")).toBeNull();
+  });
+
+  it("B11.4: faz o cartão do vencedor com o prémio e o número já escolhido; sem evento, não há campo de evento", async () => {
+    abrir("/sorteio?de=1&ate=100&n=2&s=abc&x=13");
+    await screen.findByTestId("sorteio-resultado");
+    expect(screen.queryByTestId("cartao-evento")).toBeNull(); // sem VERIFICACAO_CHAVE no servidor (publico.qr = false)
+    await userEvent.type(t("cartao-premio"), "Cabaz de Natal");
+    await userEvent.click(t("sorteio-cartao-descarregar"));
+    await waitFor(() =>
+      expect(servidor.pedidos.some((p) => p.url === "/api/cartao-vencedor.pdf")).toBe(true),
+    );
+    const pedido = servidor.pedidos.find((p) => p.url === "/api/cartao-vencedor.pdf")?.corpo as {
+      premio: string;
+      numero: string;
+    };
+    expect(pedido.premio).toBe("Cabaz de Natal");
+    expect(pedido.numero).toBe(sorteados()[0]);
+  });
+
+  it("B11.4: com mais de um número sorteado, pode escolher qual vai no cartão", async () => {
+    abrir("/sorteio?de=1&ate=100&n=3&s=abc&x=13");
+    await screen.findByTestId("sorteio-resultado");
+    const [, segundo] = sorteados();
+    await userEvent.selectOptions(t("cartao-numero"), segundo as string);
+    await userEvent.click(t("sorteio-cartao-descarregar"));
+    await waitFor(() =>
+      expect(servidor.pedidos.some((p) => p.url === "/api/cartao-vencedor.pdf")).toBe(true),
+    );
+    const pedido = servidor.pedidos.find((p) => p.url === "/api/cartao-vencedor.pdf")?.corpo as {
+      numero: string;
+    };
+    expect(pedido.numero).toBe(segundo);
+  });
+
+  it("B11.4: com o servidor a ter QR de verificação, aparece o campo do evento e vai no pedido", async () => {
+    servidor.temQr = true;
+    abrir("/sorteio?de=1&ate=100&n=1&s=abc");
+    await screen.findByTestId("sorteio-resultado");
+    await userEvent.type(await screen.findByTestId("cartao-evento"), "Festa da Escola");
+    await userEvent.click(t("sorteio-cartao-descarregar"));
+    await waitFor(() =>
+      expect(servidor.pedidos.some((p) => p.url === "/api/cartao-vencedor.pdf")).toBe(true),
+    );
+    const pedido = servidor.pedidos.find((p) => p.url === "/api/cartao-vencedor.pdf")?.corpo as {
+      evento: string;
+    };
+    expect(pedido.evento).toBe("Festa da Escola");
+  });
+
+  it("B11.4: um erro do servidor aparece junto ao botão de descarregar", async () => {
+    servidor.cartaoVencedorErro = "O número sorteado tem de ser só algarismos.";
+    abrir("/sorteio?de=1&ate=100&n=1&s=abc");
+    await screen.findByTestId("sorteio-resultado");
+    await userEvent.click(t("sorteio-cartao-descarregar"));
+    expect(await screen.findByTestId("sorteio-cartao-erro")).toHaveTextContent("só algarismos");
   });
 
   it("o menu leva à página do sorteio", async () => {

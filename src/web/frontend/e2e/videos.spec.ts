@@ -719,6 +719,40 @@ const CENAS: Cena[] = [
     },
   },
   {
+    id: "vencedor",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/sorteio" : `/${lg}/sorteio`);
+      await escrever(page, page.getByTestId("sorteio-de"), "1");
+      await escrever(page, page.getByTestId("sorteio-ate"), "100");
+      await escrever(
+        page,
+        page.getByTestId("sorteio-semente"),
+        T("festa-da-escola-2026", "school-party-2026"),
+      );
+      await clicar(page, page.getByTestId("sorteio-sortear"));
+      await expect(page.getByTestId("sorteio-resultado")).toBeVisible();
+      await legenda(page, T("Cartão do vencedor", "Winner's card"), 1800);
+      await escrever(page, page.getByTestId("cartao-premio"), T("Cabaz de Natal", "Christmas hamper"));
+      await legenda(
+        page,
+        T(
+          "Escreva o prémio: o número sorteado já está escolhido",
+          "Enter the prize: the drawn number is already selected",
+        ),
+        2600,
+      );
+      await clicar(page, page.getByTestId("sorteio-cartao-descarregar"));
+      await legenda(
+        page,
+        T(
+          "Um PDF pronto a mostrar no palco ou na cerimónia",
+          "A PDF ready to show on stage or at the ceremony",
+        ),
+        2800,
+      );
+    },
+  },
+  {
     id: "calculadora",
     rodar: async (page, T, lg) => {
       await page.goto(lg === "pt" ? "/calculadora-de-rifa" : `/${lg}/calculadora-de-rifa`);
