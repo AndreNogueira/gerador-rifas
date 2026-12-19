@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import core
-from core import entradas, i18n, pedido, saida
+from core import entradas, ficha_encomenda, i18n, pedido, saida
 from core.armazenamento import ArmazenamentoCheio
 from fastapi import APIRouter, Depends, Request, Response
 from fastapi.responses import FileResponse, StreamingResponse
@@ -330,6 +330,36 @@ def calculate_form(id_: str, campos: Campos, serv: Servico = Depends(service), l
     """O painel da folha e o resumo do pedido (o que a app Windows recalculava a cada tecla)."""
     s, _ = _session(serv, id_)
     return calcular(s.info, campos, lg)
+
+
+_ROTULOS_FICHA = ("titulo", "quantidade", "paginas", "tamanho", "tamanho_modelo", "cor", "cor_sim", "cor_nao",
+                   "acabamento", "acabamento_marcas", "acabamento_reto")
+
+
+def _rotulos_ficha(lg: str) -> dict:
+    return {nome: i18n.traduzir(f"web_ficha_{nome}", lg) for nome in _ROTULOS_FICHA}
+
+
+@router.post("/{id_}/ficha-encomenda.pdf", dependencies=[Depends(light)])
+def order_sheet_pdf(id_: str, campos: Campos, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
+    """B11.6: o PDF de 1 pagina com as especificacoes do lote (quantidade, paginas, tamanho, cor, acabamento) para
+    entregar a uma grafica local; nao chama o motor, so a aritmetica do resumo (`_validate` + `quantidade_e_paginas`)
+    e o reportlab."""
+    s, pasta = _session(serv, id_)
+    tr = _validate(s, campos, lg, pasta, geracao=False)
+    try:
+        with i18n.com_lingua(lg):
+            disp, _ = folha_dos_campos(s.info, campos)
+            qtd, paginas = ficha_encomenda.quantidade_e_paginas(tr, pedido.rifas_por_pagina(disp, s.info))
+    except core.ErroRifas as e:
+        raise ErroApi(422, e.em(lg), "aviso") from None
+    p = ficha_encomenda.Pedido(quantidade=qtd, paginas=paginas, tamanho=disp.papel if disp is not None else "",
+                                cor=campos.cor_serie == "1" or bool(campos.cor_numeros),
+                                marcas=bool(disp is not None and disp.marcas))
+    dados = ficha_encomenda.gerar(p, _rotulos_ficha(lg))
+    return Response(dados, media_type="application/pdf", headers={
+        "Content-Disposition": "attachment; filename=ficha-encomenda.pdf",
+        "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
 
 def _qr_from_fields(c: Campos, request: Request, lg: str) -> tuple | None:

@@ -61,6 +61,22 @@ describe("exportar a lista e a folha de controlo (M2)", () => {
     expect(descargas).toEqual([]);
   });
 
+  it("a ficha de encomenda (B11.6) pede o que está no formulário e descarrega com o nome da rifa", async () => {
+    abrir();
+    await userEvent.type(await screen.findByTestId("nome"), "Rifa de Natal");
+    await userEvent.click(screen.getByTestId("exportar-ficha"));
+    await waitFor(() => expect(descargas).toEqual(["Ficha de encomenda - Rifa de Natal.pdf"]));
+    expect(servidor.chamadas("POST", /\/api\/sessoes\/.+\/ficha-encomenda\.pdf$/)).toHaveLength(1);
+  });
+
+  it("se o servidor recusar a ficha de encomenda mostra o aviso e não descarrega nada", async () => {
+    servidor.fichaErro = "Sem modelo carregado.";
+    abrir();
+    await userEvent.click(await screen.findByTestId("exportar-ficha"));
+    expect(await screen.findByText("Sem modelo carregado.")).toBeInTheDocument();
+    expect(descargas).toEqual([]);
+  });
+
   it("nomeSeguro tira o que o Windows não aceita e os pontos e espaços das pontas", () => {
     expect(nomeSeguro('  Rifa: "Natal" <2026>/a\\b|c?d*  ')).toBe("Rifa Natal 2026abcd");
     expect(nomeSeguro("..")).toBe("");

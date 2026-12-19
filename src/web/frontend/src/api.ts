@@ -529,6 +529,9 @@ export const api = {
   /** «Usar estas etiquetas»: o servidor desenha o template da etiqueta e os algarismos na sessão. */
   usarEtiquetas: (id: string, p: PedidoNumeradas) => pedir<Sessao>("POST", `${s(id)}/etiquetas`, { json: p }),
   usarEditor: (id: string, desenho: unknown) => pedir<Sessao>("POST", `${s(id)}/editor`, { json: desenho }),
+  /** B11.6: a ficha de encomenda para a gráfica (quantidade, páginas, tamanho, cor, acabamento) do pedido na sessão. */
+  fichaEncomendaPdf: (id: string, campos: Campos) =>
+    pedir<Blob>("POST", `${s(id)}/ficha-encomenda.pdf`, { json: campos, bruto: true }),
   /** A lista de bilhetes em CSV e a folha de controlo em PDF do pedido que está no formulário. */
   listaCsv: (campos: Campos) => pedir<Blob>("POST", "/api/exportar/lista.csv", { json: campos, bruto: true }),
   folhaDeControlo: (campos: Campos) =>
