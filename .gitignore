@@ -8,6 +8,7 @@
 !/CONTRIBUTING.md
 !/README.md
 !/render.yaml
+!/render-staging.yaml
 !/pytest.ini
 !/tests/
 !/src/

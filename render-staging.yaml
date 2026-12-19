@@ -1,0 +1,35 @@
+# Blueprint do Render SÓ do serviço de staging (Fase 4.0, nota temporária — remover junto com render.yaml, a sua
+# nota equivalente e staging.yml quando esta fase terminar, ver AGENTS.md §6 e o README, «CI/CD»).
+#
+# Fica num ficheiro à parte de render.yaml (que só declara o serviço de produção) de propósito: um Blueprint que
+# adote ("existingResources: adopt") os recursos existentes por nome aplica TODOS os serviços que o seu ficheiro
+# declarar, incluindo os que já existem e já estão corretos — e o render.yaml, ao não escrever "autoDeploy: false"
+# explicitamente (o serviço de produção tem esse valor fora do Blueprint), levaria o Blueprint a repor o valor por
+# omissão ("push") também na produção. Este ficheiro, por só ter o serviço de staging, nunca toca na produção.
+#
+# A imagem vem do staging.yml (tag :staging, em cada push a release/4.0.0). autoDeploy: false porque o redeploy do
+# staging é feito pelo *deploy hook* do staging.yml (como a produção), não por o Render vigiar o repositório —
+# não há nada para o Render "construir" num serviço de imagem.
+services:
+  - type: web
+    name: gerador-rifas-staging
+    runtime: image
+    plan: free
+    region: frankfurt
+    healthCheckPath: /health
+    autoDeploy: false
+    image:
+      url: ghcr.io/andrenogueira/gerador-rifas:staging
+      creds:
+        fromRegistryCreds:
+          name: ghcr
+    envVars:
+      - key: ADMIN_TOKEN
+        sync: false
+      - key: CLAUDE_TOKEN
+        sync: false
+      - key: DATABASE_URL
+        sync: false
+      # Sem anti-sono de proposito: o staging pode adormecer aos 15 min sem problema (poupa as 750 h/mes gratuitas).
+      - key: KEEPALIVE
+        value: "0"
