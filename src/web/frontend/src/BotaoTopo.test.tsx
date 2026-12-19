@@ -39,20 +39,21 @@ describe("o botão de voltar ao topo", () => {
   it("aparece depois de descer mais de 400px", async () => {
     await mostrar();
     rolarPara(500);
-    expect(screen.getByTestId("botao-topo")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByTestId("botao-topo")).toBeInTheDocument());
   });
 
   it("desaparece outra vez ao voltar perto do topo", async () => {
     await mostrar();
     rolarPara(500);
-    expect(screen.getByTestId("botao-topo")).toBeInTheDocument();
+    await waitFor(() => expect(screen.getByTestId("botao-topo")).toBeInTheDocument());
     rolarPara(100);
-    expect(screen.queryByTestId("botao-topo")).not.toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByTestId("botao-topo")).not.toBeInTheDocument());
   });
 
   it("ao clicar volta suavemente ao topo", async () => {
     await mostrar();
     rolarPara(500);
+    await waitFor(() => expect(screen.getByTestId("botao-topo")).toBeInTheDocument());
     const scrollTo = vi.fn();
     vi.stubGlobal("scrollTo", scrollTo);
     vi.stubGlobal("matchMedia", (q: string) => ({
@@ -68,6 +69,7 @@ describe("o botão de voltar ao topo", () => {
   it("respeita prefers-reduced-motion e volta ao topo sem animação", async () => {
     await mostrar();
     rolarPara(500);
+    await waitFor(() => expect(screen.getByTestId("botao-topo")).toBeInTheDocument());
     const scrollTo = vi.fn();
     vi.stubGlobal("scrollTo", scrollTo);
     vi.stubGlobal("matchMedia", (q: string) => ({
@@ -83,6 +85,8 @@ describe("o botão de voltar ao topo", () => {
   it("tem aria-label traduzido", async () => {
     await mostrar();
     rolarPara(500);
-    expect(screen.getByTestId("botao-topo")).toHaveAttribute("aria-label", "Voltar ao topo");
+    await waitFor(() =>
+      expect(screen.getByTestId("botao-topo")).toHaveAttribute("aria-label", "Voltar ao topo"),
+    );
   });
 });

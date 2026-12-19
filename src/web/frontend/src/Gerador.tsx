@@ -9,6 +9,7 @@ import { ligacaoDosCampos } from "./formulario";
 import { OutrosGuias } from "./IndiceGuias";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
+import { MensagemComprador } from "./MensagemComprador";
 import { Partilhar } from "./Partilhar";
 import { Ligacao } from "./rota";
 import { aCorrer, chaveDaPrevia, useSessao } from "./sessao";
@@ -170,6 +171,7 @@ function Acoes({
   const s = useSessao();
   const sessao = s.sessao;
   const a_gerar = aCorrer(sessao);
+  const [mostrarMsg, setMostrarMsg] = useState(false);
   /** Pede ao servidor a lista ou a folha de controlo e entrega-a como descarga (nada fica guardado no servidor). */
   const exportar = async (pedir: () => Promise<Blob>, extensao: string, prefixo = "") => {
     try {
@@ -275,7 +277,17 @@ function Acoes({
           <Icone nome="descarregar" />
           {t("web_ficha_descarregar")}
         </button>
+        <button
+          type="button"
+          className="texto"
+          onClick={() => setMostrarMsg((v) => !v)}
+          data-testid="abrir-mensagem-comprador"
+        >
+          <Icone nome="whatsapp" />
+          {t("web_msg_comprador_botao")}
+        </button>
       </div>
+      {mostrarMsg && <MensagemComprador />}
       <progress value={progresso} max={1} data-testid="progresso" aria-label={t("gerar")} />
       <p className={`estado cor-${tr?.cor ?? "suave"}`} data-testid="estado" aria-live="polite">
         {tr?.texto ?? ""}

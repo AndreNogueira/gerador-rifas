@@ -294,6 +294,18 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_exportar_csv: "Exportar lista (CSV)",
     web_folha_controlo: "Folha de controlo (PDF)",
     web_ficha_descarregar: "Ficha de encomenda (PDF)",
+    web_msg_comprador_botao: "Mensagem para o comprador (WhatsApp)",
+    web_msg_comprador_numero: "Número do bilhete",
+    web_msg_comprador_nome: "Nome do comprador (opcional)",
+    web_msg_comprador_quando: "Quando é o sorteio",
+    web_msg_comprador_quando_exemplo: "ex.: sábado às 20h",
+    web_msg_comprador_combinar: "a combinar",
+    web_msg_comprador_com_nome:
+      "Olá {nome}! O seu bilhete n.º {numero} está confirmado. O sorteio é {quando}. Boa sorte!",
+    web_msg_comprador_sem_nome:
+      "O seu bilhete n.º {numero} está confirmado. O sorteio é {quando}. Boa sorte!",
+    web_msg_comprador_whatsapp: "Abrir no WhatsApp",
+    web_msg_comprador_texto_aria: "Texto da mensagem",
     web_copiar_ligacao: "Copiar ligação",
     web_ligacao_copiada: "Ligação copiada.",
     web_changelog_sub: "O que mudou, versão a versão.",
