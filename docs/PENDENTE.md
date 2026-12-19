@@ -44,9 +44,9 @@ Feito: #0 (guia de associações reescrito), #1 (FAQ), #2 (calculadora de rentab
 
 ## 4. Crescimento sem custo (`docs/CRESCIMENTO.md`)
 
-Feito: botão «Partilhar» (3.38.0). **Por fazer** (código, 2× S, cada uma com as 23 traduções):
+Feito: botão «Partilhar» (3.38.0); ligação na página de verificação do QR (`/v/<código>`: "Feito com o Gerador de Rifas: faça as
+suas, grátis", 22 línguas). **Por fazer** (código, S, com as 23 traduções):
 
-- Ligação na página de verificação do QR (`/v/<código>`): "Feito com o Gerador de Rifas: faça as suas, grátis."
 - Assinatura opcional no bilhete (caixa desligada por omissão: mostrar o endereço do gerador no rodapé do bilhete).
 
 **Por fazer, fora do código** (ações manuais do dono, sem prazo — ver `docs/CRESCIMENTO.md` para os textos prontos): Search Console + Bing
