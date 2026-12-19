@@ -1,13 +1,17 @@
 """Metricas (src/web/metricas.py): agregacao, histogramas, retencao, privacidade e o proxy."""
+import asyncio
 import json
 import os
 import time
+from pathlib import Path
 
 import pytest
 
 pytest.importorskip("fastapi", reason="a webapp precisa do grupo `web` (uv sync)")
 from web import metricas
 from web.metricas import INTERVALOS, Metricas, dispositivo, nome_do_robo, percentil
+from web.rotas import _generation
+from web.sessoes import Geracao, SessaoEstado
 
 
 class Relogio:
@@ -157,6 +161,20 @@ def test_eventos_e_resumo(m, relogio):
     assert r["erros_http"] == [{"chave": "429", "n": 2}] and r["falhas"] == [{"chave": "err_digitos", "n": 1}]
     assert r["reinicios_motor"] == 1 and r["descargas"] == [{"chave": "zip", "n": 1}]
     assert sum(d["n"] for d in r["duracao"]["histograma"]) == 2
+
+
+def test_evento_geracao_e_gravado_tambem_no_modo_unico(m, monkeypatch):
+    """Issue #201: no modo "unico" (core/pedido.py), tr.por_ficheiro (args[6]) e None — comparar None >= numeros
+    rebentava com TypeError dentro da Task nunca aguardada, e o evento "geracao" nunca chegava a ser gravado."""
+    monkeypatch.setattr("web.rotas._internal_generation", lambda *a, **k: asyncio.sleep(0))
+    serv = type("Servico", (), {"metricas": m})()
+    s = SessaoEstado("s1", gerar=Geracao(estado="ok", total=100))
+    args = (None, None, None, None, 1, 500, None)        # args[4]=inicio, args[5]=fim, args[6]=por_ficheiro (None = "unico")
+
+    asyncio.run(_generation(serv, s, Path("."), args))
+
+    r = m.resumo(0)
+    assert r["geracoes"] == {"ok": 1} and r["numeros"] == 500 and r["paginas"] == 100
 
 
 def test_series_agrupam_por_ponto(m, relogio):
