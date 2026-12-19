@@ -55,23 +55,25 @@ Criam-se em **GitHub → o repositório → Settings → Secrets and variables �
 
 ### Serviço de staging (Fase 4.0, nota temporária)
 
-Para rever o `release/4.0.0` num Render a sério antes do merge final para `main`, o mesmo `render.yaml` já define um
-2.º serviço, `gerador-rifas-staging`, independente do de produção (imagem `:staging`, sem `DATABASE_URL` por
-omissão, para as métricas não se misturarem). Falta criá-lo (o Blueprint Sync **não** cria sozinho um serviço
-novo que tenhas visto pela primeira vez — tens de o sincronizar manualmente):
+Para rever o `release/4.0.0` num Render a sério antes do merge final para `main`, [`render-staging.yaml`](render-staging.yaml)
+define um 2.º serviço, `gerador-rifas-staging`, independente do de produção (imagem `:staging`, sem `DATABASE_URL`
+por omissão, para as métricas não se misturarem). Fica num ficheiro **à parte** de `render.yaml` de propósito: um
+Blueprint sincronizado com `existingResources: adopt` aplica-se a todos os serviços que o seu ficheiro declarar,
+incluindo os que já existem e já estão corretos — juntar os dois serviços no mesmo `render.yaml` arriscaria repor
+`autoDeploy` na produção sempre que o staging fosse sincronizado.
 
-1. Faz push desta branch/PR (publica a imagem `:staging` uma primeira vez via `staging.yml`, ou corre
-   `docker build --target web -t staging .` localmente e empurra-a à mão, só desta vez).
-2. **Render → o Blueprint que já usas (o do `gerador-rifas`) → Manual Sync** (ou **New → Blueprint** outra vez
-   sobre o mesmo repositório, se preferires um Blueprint à parte): o Render deteta o serviço novo em `render.yaml`
-   e propõe criá-lo. A credencial `ghcr` já existe (passo 2 da secção anterior) — não é preciso recriá-la.
-3. Copia o *Deploy Hook* do novo serviço para o secret `RENDER_STAGING_DEPLOY_HOOK_URL` (tabela acima), para as
+1. Faz push desta branch/PR (publica a imagem `:staging` uma primeira vez via `staging.yml`).
+2. **Render → New → Blueprint**, escolhe este repositório, branch `release/4.0.0`, ficheiro `render-staging.yaml`
+   (não o `render.yaml` principal), e liga **Adopt existing resources** — o serviço `gerador-rifas-staging` já
+   existe (criado manualmente antes desta correção) e fica reconfigurado em vez de duplicado. A credencial `ghcr`
+   já existe (passo 2 da secção anterior) — não é preciso recriá-la.
+3. Copia o *Deploy Hook* do serviço para o secret `RENDER_STAGING_DEPLOY_HOOK_URL` (tabela acima), para as
    próximas atualizações serem automáticas a cada push em `release/4.0.0`.
 4. O URL fica em `https://gerador-rifas-staging.onrender.com` (ou o que o Render atribuir): é o link a dar ao
    dono para rever a branch antes do merge.
 5. Quando a Fase 4.0 terminar (depois do merge final para `main`): apaga o serviço `gerador-rifas-staging` no
-   Render, o secret `RENDER_STAGING_DEPLOY_HOOK_URL`, o ficheiro `staging.yml`, a entrada em `render.yaml` e a
-   nota equivalente em `ci.yml` e neste README.
+   Render, o secret `RENDER_STAGING_DEPLOY_HOOK_URL`, os ficheiros `staging.yml` e `render-staging.yaml`, e a
+   nota equivalente em `render.yaml`, `ci.yml` e neste README.
 
 ## Variáveis de ambiente do Render
 

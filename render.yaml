@@ -2,6 +2,10 @@
 # Render -> New -> Blueprint -> escolher este repositorio. As credenciais para puxar a imagem privada NAO ficam aqui:
 # criam-se no painel (Workspace Settings -> Registry Credentials) com o nome «ghcr».
 # Servico PUBLICO e sem palavra-passe (decisao de 2026-11-07; mais tarde sera pago). A porta vem do Render (PORT) e o HOST=0.0.0.0 da imagem.
+# autoDeploy: false porque o deploy e feito pelo *deploy hook* do deploy.yml (depois do CI passar e da imagem ser
+# publicada), nao por o Render vigiar pushes a este repositorio — sem isto explicito, um Blueprint que sincronize
+# este ficheiro repoe o valor por omissao ("push"). O servico de staging (Fase 4.0) vive a parte, em
+# render-staging.yaml, exatamente para nunca mexer neste servico de producao (ver o comentario la).
 services:
   - type: web
     name: gerador-rifas
@@ -9,6 +13,7 @@ services:
     plan: free
     region: frankfurt
     healthCheckPath: /health
+    autoDeploy: false
     image:
       url: ghcr.io/andrenogueira/gerador-rifas:latest
       creds:
@@ -26,30 +31,3 @@ services:
       # as metricas ficam no disco efemero, como antes.
       - key: DATABASE_URL
         sync: false
-
-  # Fase 4.0 (nota temporaria, remover com a nota equivalente em AGENTS.md #6): servico de staging SEPARADO do de
-  # producao, para rever o release/4.0.0 num Render a serio antes do merge final para main. A imagem vem do
-  # staging.yml (tag :staging, so em push para release/4.0.0 com CI verde). Tambem publico (sem palavra-passe),
-  # mas sem DATABASE_URL por omissao: as metricas deste servico NAO se misturam com as de producao a menos que se
-  # defina aqui, de proposito, uma base Postgres so para staging.
-  - type: web
-    name: gerador-rifas-staging
-    runtime: image
-    plan: free
-    region: frankfurt
-    healthCheckPath: /health
-    image:
-      url: ghcr.io/andrenogueira/gerador-rifas:staging
-      creds:
-        fromRegistryCreds:
-          name: ghcr
-    envVars:
-      - key: ADMIN_TOKEN
-        sync: false
-      - key: CLAUDE_TOKEN
-        sync: false
-      - key: DATABASE_URL
-        sync: false
-      # Sem anti-sono de proposito: o staging pode adormecer aos 15 min sem problema (poupa as 750 h/mes gratuitas).
-      - key: KEEPALIVE
-        value: "0"
