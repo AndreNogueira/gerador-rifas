@@ -65,6 +65,10 @@ FUNCIONALIDADES = (
     # desde o B5b) em vez de "/criar" (issue #208, bloqueia `pnpm videos` para qualquer cena com template). Registar
     # esta Funcionalidade (e o topico tut_f_ficha_* e a cena "ficha" do spec) só depois dessa issue resolvida; falta
     # tambem a paridade na app Windows (decisao de 2026-12-19: ambiente sem ecra, nao verificavel aqui).
+    # B11.7: a mensagem pronta para WhatsApp a um comprador, no passo «Numeros». So no browser (nada se envia nem se
+    # guarda); a cena do video navega direto para "/criar" (sem template), por isso nao e afetada pela issue #208.
+    # Falta a paridade na app Windows (decisao do dono de 2026-12-19, mesmo padrao do B11.6: ambiente sem ecra).
+    Funcionalidade("whatsapp", ("web",), "web_msg_comprador_botao"),
     Funcionalidade("guardar", ("web",), onde=False),
     Funcionalidade("instalar", ("web",), onde=False),
     Funcionalidade("visual", PLATAFORMAS, "web_visual", ("m_ver", "web_visual")),

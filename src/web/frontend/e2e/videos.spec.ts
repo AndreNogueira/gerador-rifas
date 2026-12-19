@@ -753,6 +753,44 @@ const CENAS: Cena[] = [
     },
   },
   {
+    id: "whatsapp",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/criar" : `/${lg}/criar`);
+      await legenda(page, T("Mensagem para o comprador", "Message for the buyer"), 1800);
+      await clicar(page, page.getByTestId("abrir-mensagem-comprador"));
+      await expect(page.getByTestId("mensagem-comprador")).toBeVisible();
+      await legenda(
+        page,
+        T(
+          "O número do bilhete (da folha de controlo em papel)",
+          "The ticket number (from the paper control sheet)",
+        ),
+        2200,
+      );
+      await escrever(page, page.getByTestId("msg-comprador-numero"), "0047");
+      await escrever(page, page.getByTestId("msg-comprador-nome"), T("Maria", "Maria"));
+      await legenda(page, T("O nome é opcional", "The name is optional"), 1400);
+      await escrever(page, page.getByTestId("msg-comprador-quando"), T("sábado às 20h", "Saturday at 8pm"));
+      await legenda(
+        page,
+        T(
+          "A mensagem já escrita, nada se envia nem se guarda",
+          "The message already written, nothing is sent or saved",
+        ),
+        2600,
+      );
+      await ir(page, page.getByTestId("msg-comprador-whatsapp"));
+      await legenda(
+        page,
+        T(
+          "Abre o WhatsApp já com o texto, para escolher o contacto",
+          "Opens WhatsApp with the text ready, to pick the contact",
+        ),
+        2800,
+      );
+    },
+  },
+  {
     id: "calculadora",
     rodar: async (page, T, lg) => {
       await page.goto(lg === "pt" ? "/calculadora-de-rifa" : `/${lg}/calculadora-de-rifa`);
