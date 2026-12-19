@@ -818,6 +818,43 @@ const CENAS: Cena[] = [
     },
   },
   {
+    id: "reconciliar",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/calculadora-de-rifa" : `/${lg}/calculadora-de-rifa`);
+      await page.getByTestId("reconciliar").scrollIntoViewIfNeeded();
+      await legenda(
+        page,
+        T("Reconciliar vendas depois de vender", "Cash sales reconciliation after selling"),
+        2200,
+      );
+      await escrever(page, page.getByTestId("reconciliar-preco-bilhete"), "2");
+      await escrever(page, page.getByTestId("reconciliar-vendidos"), "180");
+      await legenda(
+        page,
+        T("O preço do bilhete e quantos venderam", "The ticket price and how many were sold"),
+        2000,
+      );
+      await escrever(page, page.getByTestId("reconciliar-entregue"), "350");
+      await legenda(
+        page,
+        T(
+          "Quanto dinheiro receberam da folha de controlo",
+          "How much cash was handed in from the control sheet",
+        ),
+        2400,
+      );
+      await expect(page.getByTestId("reconciliar-resultados")).toBeVisible();
+      await legenda(
+        page,
+        T(
+          "O gerador diz logo quanto devia ter e se falta ou sobra dinheiro",
+          "The generator shows what it should be and whether cash is missing or extra",
+        ),
+        3200,
+      );
+    },
+  },
+  {
     id: "calendario",
     rodar: async (page, T, lg) => {
       await page.goto(lg === "pt" ? "/calendario-de-atividades" : `/${lg}/calendario-de-atividades`);

@@ -20,12 +20,12 @@ export interface ResultadoCalculadora {
 }
 
 /** "1,5" ou "1.5" -> 150 (cêntimos); negativo ou inválido -> 0. */
-function centavos(v: string): number {
+export function centavos(v: string): number {
   const n = Number(v.trim().replace(",", "."));
   return Number.isFinite(n) && n > 0 ? Math.round(n * 100) : 0;
 }
 
-function inteiroPositivo(v: string): number {
+export function inteiroPositivo(v: string): number {
   const n = Math.trunc(Number(v.trim().replace(",", ".")));
   return Number.isFinite(n) && n > 0 ? n : 0;
 }

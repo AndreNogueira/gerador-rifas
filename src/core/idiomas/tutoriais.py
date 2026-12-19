@@ -831,6 +831,52 @@ CHAVES: dict[str, dict[str, str]] = {
         "hi": ("टिकट की कीमत तय करने से पहले देखें कि रैफ़ल से कितना मिल सकता है: पुरस्कारों की लागत, अन्य लागतें (प्रिंटिंग आदि), टिकट की कीमत और आप कितने टिकट "
                "बेचने की उम्मीद करते हैं, भरें। फिर तुरंत आय, मुनाफ़ा और सिर्फ़ लागत पूरी करने के लिए कितने टिकट बेचने होंगे, देखें। {onde}"),
     },
+    # ---------------------------------------------------------------- B11.1: reconciliação de vendas em numerário (so do site)
+    "tut_f_reconciliar_t": {
+        "pt": "Reconciliar vendas", "en": "Cash sales reconciliation", "es": "Conciliar las ventas en efectivo",
+        "fr": "Rapprocher les ventes en espèces", "de": "Bareinnahmen abgleichen", "it": "Riconciliare le vendite in contanti",
+        "nl": "Contante verkoop afstemmen", "pl": "Rozliczenie sprzedaży gotówkowej", "sv": "Avstämning av kontantförsäljning",
+        "cs": "Vyúčtování tržby v hotovosti", "ro": "Reconcilierea vânzărilor în numerar", "el": "Συμφωνία πωλήσεων σε μετρητά",
+        "ru": "Сверка наличной выручки", "tr": "Nakit satış mutabakatı", "zh": "现金销售对账", "ja": "現金売上の照合",
+        "ko": "현금 판매 정산", "hi": "नकद बिक्री का मिलान",
+    },
+    "tut_f_reconciliar_b": {
+        "pt": ("Depois de vender, confirme se o dinheiro bate certo: escreva o preço do bilhete, quantos venderam e quanto dinheiro "
+               "receberam. O gerador calcula logo quanto devia ter e a diferença — falta ou sobra. {onde}"),
+        "en": ("After selling, check whether the cash adds up: enter the ticket price, how many were sold and how much cash you received. "
+               "The generator works out straight away how much you should have and the difference — missing or extra. {onde}"),
+        "es": ("Después de vender, confirme si el dinero cuadra: escriba el precio del boleto, cuántos vendió y cuánto dinero recibió. "
+               "El generador calcula enseguida cuánto debería tener y la diferencia: falta o sobra. {onde}"),
+        "fr": ("Après la vente, vérifiez si l'argent correspond : indiquez le prix du billet, combien ont été vendus et combien d'argent "
+               "vous avez reçu. Le générateur calcule aussitôt le montant attendu et la différence — manquant ou en trop. {onde}"),
+        "de": ("Prüfen Sie nach dem Verkauf, ob das Geld stimmt: geben Sie den Lospreis, die verkaufte Menge und den erhaltenen Betrag ein. "
+               "Der Generator berechnet sofort, wie viel Sie haben sollten, und die Differenz — fehlend oder zu viel. {onde}"),
+        "it": ("Dopo la vendita, controlla se il denaro torna: inserisci il prezzo del biglietto, quanti ne hai venduti e quanto denaro hai "
+               "ricevuto. Il generatore calcola subito quanto dovresti avere e la differenza, in meno o in più. {onde}"),
+        "nl": ("Controleer na de verkoop of het geld klopt: vul de lotprijs, het aantal verkochte loten en het ontvangen bedrag in. De "
+               "generator berekent meteen hoeveel u zou moeten hebben en het verschil — tekort of overschot. {onde}"),
+        "pl": ("Po sprzedaży sprawdź, czy pieniądze się zgadzają: podaj cenę losu, ile sprzedano i ile pieniędzy otrzymałeś. Generator od razu "
+               "obliczy, ile powinieneś mieć, oraz różnicę — niedobór albo nadwyżkę. {onde}"),
+        "sv": ("Efter försäljningen, kontrollera om pengarna stämmer: ange lottpriset, hur många som såldes och hur mycket pengar du fick. "
+               "Generatorn räknar genast ut hur mycket du borde ha och skillnaden — underskott eller överskott. {onde}"),
+        "cs": ("Po prodeji zkontrolujte, jestli peníze souhlasí: zadejte cenu losu, kolik se jich prodalo a kolik peněz jste dostali. Generátor "
+               "hned spočítá, kolik byste měli mít, a rozdíl — chybějící nebo přebývající. {onde}"),
+        "ro": ("După vânzare, verificați dacă banii se potrivesc: introduceți prețul biletului, câte s-au vândut și câți bani ați primit. "
+               "Generatorul calculează imediat câți bani ar trebui să aveți și diferența — lipsă sau în plus. {onde}"),
+        "el": ("Μετά την πώληση, ελέγξτε αν τα χρήματα ταιριάζουν: εισαγάγετε την τιμή του λαχείου, πόσα πουλήθηκαν και πόσα χρήματα λάβατε. "
+               "Ο δημιουργός υπολογίζει αμέσως πόσα θα έπρεπε να έχετε και τη διαφορά — έλλειμμα ή πλεόνασμα. {onde}"),
+        "ru": ("После продажи проверьте, сходятся ли деньги: укажите цену билета, сколько продано и сколько денег вы получили. Генератор "
+               "сразу посчитает, сколько должно быть, и разницу — недостачу или излишек. {onde}"),
+        "tr": ("Satıştan sonra paranın tutup tutmadığını kontrol edin: bilet fiyatını, kaç tane satıldığını ve ne kadar para aldığınızı girin. "
+               "Oluşturucu ne kadar olması gerektiğini ve farkı — eksik ya da fazla — hemen hesaplar. {onde}"),
+        "zh": "卖完后，确认一下收到的钱是否对得上：填入每张票的价格、实际卖出了多少张，以及您收到了多少现金。生成器会立刻算出应该收到的金额，以及两者之间差了多少——是还缺一些，还是多出一些。{onde}",
+        "ja": ("販売後、お金が合っているか確認しましょう：チケットの値段、何枚売れたか、受け取った金額を入力します。ジェネレーターがすぐに予定額と差額（不足か余り）を計算します。"
+               "{onde}"),
+        "ko": ("판매 후, 돈이 맞는지 확인하세요: 티켓 가격, 몇 장이 팔렸는지, 받은 금액을 입력하세요. 생성기가 바로 예상 금액과 차액(부족 또는 초과)을 계산해 줍니다. "
+               "{onde}"),
+        "hi": ("बेचने के बाद जाँचें कि पैसा सही है या नहीं: टिकट की कीमत, कितने बिके और आपको कितना पैसा मिला, लिखें। जनरेटर तुरंत बताता है कि कितना होना चाहिए "
+               "था और अंतर — कम या ज़्यादा। {onde}"),
+    },
     # ---------------------------------------------------------------- calendário de atividades (B7)
     "tut_f_calendario_t": {
         "pt": "Calendário de atividades",

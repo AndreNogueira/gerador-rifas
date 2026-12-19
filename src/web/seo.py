@@ -230,9 +230,10 @@ def _body_editor(lg: str) -> str:
 
 
 def _body_calculator(lg: str) -> str:
-    """A calculadora de rentabilidade (`/calculadora-de-rifa`): aritmetica pura no browser, sem sessao nem template."""
+    """A calculadora de rentabilidade e, logo a seguir (B11.1), a reconciliacao de vendas em numerario (`/calculadora-de-rifa`):
+    aritmetica pura no browser, sem sessao nem template."""
     return (f"<h1>{html.escape(_page_name('web_calculadora')(lg))}</h1><p>{html.escape(texto('d_calculadora', lg))}</p>"
-            f"<p>{html.escape(_feature_text('calculadora', lg))}</p>{_back_link(lg)}")
+            f"<p>{html.escape(_feature_text('calculadora', lg))}</p><p>{html.escape(_feature_text('reconciliar', lg))}</p>{_back_link(lg)}")
 
 
 def _body_calendar(lg: str) -> str:

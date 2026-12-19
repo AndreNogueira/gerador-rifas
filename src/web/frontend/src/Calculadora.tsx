@@ -1,7 +1,16 @@
 import { useState } from "react";
 import { useI18n } from "./i18n";
+import { Icone } from "./icones";
 import { Back } from "./paginas";
-import { type CamposCalculadora, calcular, MOEDAS, moedaPadrao } from "./rentabilidade";
+import { reconciliar } from "./reconciliacao";
+import {
+  type CamposCalculadora,
+  calcular,
+  centavos,
+  inteiroPositivo,
+  MOEDAS,
+  moedaPadrao,
+} from "./rentabilidade";
 
 function nomeMoeda(codigo: string, lingua: string): string {
   try {
@@ -26,6 +35,11 @@ export function Calculadora() {
   const r = calcular(c);
   const dinheiro = new Intl.NumberFormat(lingua, { style: "currency", currency: moeda });
   const formatar = (centimos: number) => dinheiro.format(centimos / 100);
+
+  const [precoBilhete, setPrecoBilhete] = useState("");
+  const [vendidos, setVendidos] = useState("");
+  const [entregue, setEntregue] = useState("");
+  const rec = reconciliar(centavos(precoBilhete), inteiroPositivo(vendidos), centavos(entregue));
 
   return (
     <div className="pagina">
@@ -116,6 +130,58 @@ export function Calculadora() {
               {t("web_calc_aviso_prejuizo")}
             </p>
           )}
+        </div>
+        <p className="suave">{t("web_calc_como")}</p>
+      </section>
+      <section className="cartao calculadora" data-testid="reconciliar">
+        <h2>
+          <Icone nome="moeda" /> {t("web_reconciliar_titulo")}
+        </h2>
+        <p className="texto-longo">{t("web_reconciliar_intro")}</p>
+        <div className="linha">
+          <label>
+            {t("web_calc_preco_bilhete")}
+            <input
+              value={precoBilhete}
+              onChange={(e) => setPrecoBilhete(e.target.value)}
+              inputMode="decimal"
+              data-testid="reconciliar-preco-bilhete"
+            />
+          </label>
+          <label>
+            {t("web_reconciliar_vendidos")}
+            <input
+              value={vendidos}
+              onChange={(e) => setVendidos(e.target.value)}
+              inputMode="numeric"
+              data-testid="reconciliar-vendidos"
+            />
+          </label>
+          <label>
+            {t("web_reconciliar_entregue")}
+            <input
+              value={entregue}
+              onChange={(e) => setEntregue(e.target.value)}
+              inputMode="decimal"
+              data-testid="reconciliar-entregue"
+            />
+          </label>
+        </div>
+        <div className="sorteados" data-testid="reconciliar-resultados">
+          <dl>
+            <dt>{t("web_reconciliar_esperado")}</dt>
+            <dd data-testid="reconciliar-esperado" data-valor={rec.esperado}>
+              {formatar(rec.esperado)}
+            </dd>
+            <dt>{t("web_reconciliar_diferenca")}</dt>
+            <dd data-testid="reconciliar-diferenca" data-valor={rec.diferenca}>
+              {rec.diferenca === 0
+                ? t("web_reconciliar_certo")
+                : rec.diferenca < 0
+                  ? t("web_reconciliar_falta", { valor: formatar(-rec.diferenca) })
+                  : t("web_reconciliar_sobra", { valor: formatar(rec.diferenca) })}
+            </dd>
+          </dl>
         </div>
         <p className="suave">{t("web_calc_como")}</p>
         <Back />
