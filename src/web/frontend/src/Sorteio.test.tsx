@@ -191,6 +191,40 @@ describe("página do sorteio (M7)", () => {
     expect(await screen.findByTestId("sorteio-cartao-erro")).toHaveTextContent("só algarismos");
   });
 
+  it("B11.5: vários prémios independentes, cada um com a sua semente; os números não se repetem", async () => {
+    abrir("/sorteio?de=1&ate=100");
+    await userEvent.click(await screen.findByTestId("sorteio-modo-premios"));
+    expect(screen.queryByTestId("sorteio-n")).toBeNull();
+    expect(screen.queryByTestId("sorteio-semente")).toBeNull();
+    await userEvent.type(t("sorteio-premio-0-semente"), "a");
+    await userEvent.click(t("sorteio-premio-mais"));
+    await userEvent.type(t("sorteio-premio-1-semente"), "b");
+    await userEvent.click(t("sorteio-premio-mais"));
+    await userEvent.type(t("sorteio-premio-2-semente"), "c");
+    await userEvent.click(t("sorteio-sortear"));
+    expect(sorteados()).toEqual(["13", "81", "67"]); // os mesmos vetores de tests/test_sorteio.py::VETORES_PREMIOS
+    expect(window.location.search).toContain("p=a");
+    expect(window.location.search).toContain("p=b");
+    expect(window.location.search).toContain("p=c");
+  });
+
+  it("B11.5: remover um prémio tira-lhe o campo; uma ligação partilhada repete logo os prémios", async () => {
+    abrir("/sorteio?de=1&ate=100&x=&p=a&p=b");
+    await screen.findByTestId("sorteio-resultado");
+    expect(sorteados()).toEqual(["13", "81"]);
+    expect(t("sorteio-modo-premios")).toBeChecked();
+    await userEvent.click(t("sorteio-premio-0-remover"));
+    expect(screen.queryByTestId("sorteio-premio-1-semente")).toBeNull();
+  });
+
+  it("B11.5: avisa se faltar a semente de algum prémio, sem sortear", async () => {
+    abrir("/sorteio?de=1&ate=100");
+    await userEvent.click(await screen.findByTestId("sorteio-modo-premios"));
+    await userEvent.click(t("sorteio-sortear"));
+    expect(t("sorteio-erro")).toHaveTextContent("semente de cada prémio");
+    expect(screen.queryByTestId("sorteio-resultado")).toBeNull();
+  });
+
   it("o menu leva à página do sorteio", async () => {
     window.history.pushState({}, "", "/");
     render(

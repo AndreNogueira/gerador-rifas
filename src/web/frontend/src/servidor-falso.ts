@@ -45,6 +45,10 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_sorteio_erro_numeros:
       "Escolha um intervalo válido (até {max} números) e quantos sortear (de 1 a {quantos}).",
     web_sorteio_erro_semente: "Escreva a semente pública (até {max} caracteres).",
+    web_sorteio_premios: "Vários prémios, cada um com a sua semente",
+    web_sorteio_premio_semente: "Semente do prémio {n}",
+    web_sorteio_premio_mais: "Acrescentar prémio",
+    web_sorteio_premio_vazio: "Escreva a semente de cada prémio (até {max}).",
     err_saltar: "«Saltar»: escreva números ou intervalos separados por vírgulas.",
     web_cor_numeros: "Cor dos números",
     web_qr: "Código QR de verificação em cada bilhete",

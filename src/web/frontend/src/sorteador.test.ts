@@ -1,6 +1,14 @@
 import { createHash, randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
-import { type Intervalo, lerExcluir, MAX_NUMEROS, sha256, sortear } from "./sorteador";
+import {
+  type Intervalo,
+  lerExcluir,
+  MAX_NUMEROS,
+  MAX_PREMIOS,
+  sha256,
+  sortear,
+  sortearPremios,
+} from "./sorteador";
 
 const hex = (b: Uint8Array) => Buffer.from(b).toString("hex");
 
@@ -94,6 +102,68 @@ describe("sortear", () => {
     const t0 = performance.now();
     expect(sortear(1, 1_000_000, 100, "grande")).toHaveLength(100);
     expect(performance.now() - t0).toBeLessThan(5000);
+  });
+});
+
+// os mesmos vetores de tests/test_sorteio.py::VETORES_PREMIOS
+const VETORES_PREMIOS: [[number, number, string[], Intervalo[]?], number[]][] = [
+  [
+    [1, 100, ["a", "b", "c"]],
+    [13, 81, 67],
+  ],
+  [
+    [1, 1000, ["drand:5000000:abcdef", "drand:5000001:ghijkl"]],
+    [401, 327],
+  ],
+  [
+    [
+      1,
+      500,
+      ["Lotaria 2026-12-24 12 34 45", "Lotaria 2026-12-31 20 10 05"],
+      [
+        [13, 13],
+        [100, 110],
+      ],
+    ],
+    [495, 249],
+  ],
+  [[1, 7, ["x"]], [2]],
+  [
+    [1, 3, ["a", "b", "c"]],
+    [1, 2, 3],
+  ],
+];
+
+describe("sortearPremios", () => {
+  it.each(VETORES_PREMIOS)("dá o mesmo que a referência em Python: %j", (args, esperado) => {
+    expect(sortearPremios(args[0], args[1], args[2], args[3] ?? [])).toEqual(esperado);
+  });
+
+  it("o 1.º prémio sorteia-se exatamente como um sortear(..., 1, semente1, excluir) comum", () => {
+    expect(sortearPremios(1, 100, ["a"])).toEqual([(sortear(1, 100, 1, "a") as number[])[0]]);
+  });
+
+  it("nunca repete um número entre prémios", () => {
+    const r = sortearPremios(
+      1,
+      10,
+      Array.from({ length: 10 }, (_, i) => `s${i}`),
+    ) as number[];
+    expect(new Set(r).size).toBe(10);
+    expect([...r].sort((a, b) => a - b)).toEqual([1, 2, 3, 4, 5, 6, 7, 8, 9, 10]);
+  });
+
+  it("o 2.º prémio exclui o 1.º", () => {
+    const r = sortearPremios(1, 100, ["a", "b"]) as number[];
+    expect(r[1]).toBe((sortear(1, 100, 1, "b", [[r[0] as number, r[0] as number]]) as number[])[0]);
+  });
+
+  it("recusa o que não serve", () => {
+    expect(sortearPremios(1, 10, [])).toBeNull();
+    expect(sortearPremios(1, 10, Array(MAX_PREMIOS + 1).fill("s"))).toBeNull();
+    expect(sortearPremios(1, 1, ["a", "b"])).toBeNull();
+    expect(sortearPremios(1, 10, ["s", ""])).toBeNull();
+    expect(sortearPremios(1, 10, ["s", "x".repeat(201)])).toBeNull();
   });
 });
 

@@ -60,6 +60,11 @@ FUNCIONALIDADES = (
     # B11.4: o cartao do vencedor, dentro da pagina do sorteio. So no site: pede ao servidor o PDF, e o QR de verificacao so
     # existe na pagina /V/... do site (como "qr" acima); a app Windows nao tem servidor para isso.
     Funcionalidade("vencedor", ("web",), "web_sorteio"),
+    # B11.5: varios premios independentes (1.o, 2.o, 3.o premio...) na mesma pagina do sorteio, cada um com a sua propria
+    # semente/verificacao sobre o mesmo lote de bilhetes (core.sorteio.sortear_premios, so reutiliza sortear() sem mudar o
+    # algoritmo nem os vetores de M7). Falta a paridade na app Windows (decisao do dono de 2026-12-19, mesmo padrao do
+    # B11.1/B11.6/B11.7: ambiente sem ecra) apesar de "sorteio" ja existir la (app/extras.py).
+    Funcionalidade("premios", ("web",), "web_sorteio_premios"),
     # B11.6 (ficha de encomenda para a grafica): o botao "web_ficha_descarregar" ja existe no site (passo «Numeros»),
     # mas falta registar aqui - o video precisa de `preparar()` em e2e/videos.spec.ts, que navega para "/" (a landing
     # desde o B5b) em vez de "/criar" (issue #208, bloqueia `pnpm videos` para qualquer cena com template). Registar

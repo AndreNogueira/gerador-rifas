@@ -6,7 +6,15 @@ import { guardarBlob } from "./Gerador";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
 import { SeletorDesenho } from "./SeletorDesenho";
-import { lerExcluir, MAX_NUMEROS, MAX_QUANTOS, MAX_SEMENTE, sortear } from "./sorteador";
+import {
+  lerExcluir,
+  MAX_NUMEROS,
+  MAX_PREMIOS,
+  MAX_QUANTOS,
+  MAX_SEMENTE,
+  sortear,
+  sortearPremios,
+} from "./sorteador";
 
 interface Campos {
   de: string;
@@ -16,9 +24,9 @@ interface Campos {
   x: string;
 }
 
-function lerPesquisa(pesquisa: string): Partial<Campos> {
+function lerPesquisa(pesquisa: string): Partial<Campos> & { premios?: string[] } {
   const p = new URLSearchParams(pesquisa);
-  const saida: Partial<Campos> = {};
+  const saida: Partial<Campos> & { premios?: string[] } = {};
   for (const k of ["de", "ate", "n"] as const) {
     const v = p.get(k);
     if (v && /^\d{1,9}$/.test(v)) saida[k] = v;
@@ -27,6 +35,12 @@ function lerPesquisa(pesquisa: string): Partial<Campos> {
   if (s && s.length <= MAX_SEMENTE) saida.s = s;
   const x = p.get("x");
   if (x && /^[0-9 ,-]{1,300}$/.test(x)) saida.x = x;
+  // B11.5: varios premios independentes, cada um com a sua semente (um "p" por premio, pela ordem)
+  const premios = p
+    .getAll("p")
+    .filter((v) => v && v.length <= MAX_SEMENTE)
+    .slice(0, MAX_PREMIOS);
+  if (premios.length) saida.premios = premios;
   return saida;
 }
 
@@ -34,6 +48,20 @@ function lerPesquisa(pesquisa: string): Partial<Campos> {
 export function ligacaoDoSorteio(c: Campos, base: string): string {
   const p = new URLSearchParams({ de: c.de, ate: c.ate, n: c.n, s: c.s.trim() });
   if (c.x.trim()) p.set("x", c.x.trim());
+  return `${base}?${p.toString()}`;
+}
+
+/** O endereço que repete os vários prémios independentes (B11.5): de/ate/x partilhados, um "p" por semente. */
+export function ligacaoDoSorteioPremios(
+  de: string,
+  ate: string,
+  x: string,
+  sementes: string[],
+  base: string,
+): string {
+  const p = new URLSearchParams({ de, ate });
+  if (x.trim()) p.set("x", x.trim());
+  for (const s of sementes) p.append("p", s.trim());
   return `${base}?${p.toString()}`;
 }
 
@@ -55,6 +83,12 @@ export function Sorteio({ qr }: { qr: boolean }) {
   });
   const [resultado, setResultado] = useState<number[] | null>(null);
   const [erro, setErro] = useState("");
+
+  // B11.5: varios premios independentes (1.o, 2.o, 3.o premio...), cada um com a sua propria semente, em vez de
+  // todos saidos de uma so semente; sobre o mesmo lote (de/ate/x). Partilha o resto da pagina com o modo normal
+  // (resultado, ler em voz alta, cartao do vencedor): so muda como `resultado` e calculado.
+  const [modoPremios, setModoPremios] = useState(Boolean(inicial.current.premios));
+  const [sementesPremios, setSementesPremios] = useState<string[]>(inicial.current.premios ?? [""]);
 
   // B11.4: o cartao do vencedor (premio + numero sorteado + QR opcional), pedido ao servidor so quando se carrega em descarregar
   const [premio, setPremio] = useState("");
@@ -81,12 +115,41 @@ export function Sorteio({ qr }: { qr: boolean }) {
     window.history.replaceState(null, "", ligacaoDoSorteio(campos, window.location.pathname));
   };
 
+  const executarPremios = (de: string, ate: string, x: string, sementes: string[]) => {
+    setErro("");
+    setResultado(null);
+    setErroCartao("");
+    const excluir = lerExcluir(x);
+    if (excluir === null) return setErro(t("err_saltar"));
+    const lista = sementes.map((s) => s.trim());
+    if (lista.length < 1 || lista.length > MAX_PREMIOS || lista.some((s) => !s || s.length > MAX_SEMENTE))
+      return setErro(t("web_sorteio_premio_vazio", { max: MAX_PREMIOS }));
+    const r = sortearPremios(Number(de), Number(ate), lista, excluir);
+    if (r === null)
+      return setErro(
+        t("web_sorteio_erro_numeros", { max: MAX_NUMEROS.toLocaleString("pt-PT"), quantos: MAX_QUANTOS }),
+      );
+    setResultado(r);
+    setNumeroEscolhido(r[0] ?? null);
+    window.history.replaceState(
+      null,
+      "",
+      ligacaoDoSorteioPremios(de, ate, x, lista, window.location.pathname),
+    );
+  };
+
   // uma ligação partilhada com tudo preenchido repete logo o sorteio
   // biome-ignore lint/correctness/useExhaustiveDependencies: só ao abrir a página
   useEffect(() => {
     const i = inicial.current;
-    if (i.de && i.ate && i.n && i.s) executar({ de: i.de, ate: i.ate, n: i.n, s: i.s, x: i.x ?? "" });
+    if (i.premios) executarPremios(i.de ?? c.de, i.ate ?? c.ate, i.x ?? "", i.premios);
+    else if (i.de && i.ate && i.n && i.s) executar({ de: i.de, ate: i.ate, n: i.n, s: i.s, x: i.x ?? "" });
   }, []);
+
+  const mudarSementePremio = (i: number, v: string) =>
+    setSementesPremios((lista) => lista.map((s, j) => (j === i ? v : s)));
+  const removerPremio = (i: number) => setSementesPremios((lista) => lista.filter((_, j) => j !== i));
+  const acrescentarPremio = () => setSementesPremios((lista) => [...lista, ""]);
 
   const mudar = (k: keyof Campos, v: string) => setC((x) => ({ ...x, [k]: v }));
 
@@ -103,7 +166,10 @@ export function Sorteio({ qr }: { qr: boolean }) {
   };
 
   const copiar = async () => {
-    const ligacao = ligacaoDoSorteio(c, `${window.location.origin}${window.location.pathname}`);
+    const base = `${window.location.origin}${window.location.pathname}`;
+    const ligacao = modoPremios
+      ? ligacaoDoSorteioPremios(c.de, c.ate, c.x, sementesPremios, base)
+      : ligacaoDoSorteio(c, base);
     try {
       await navigator.clipboard.writeText(ligacao);
       aviso(t("web_ligacao_copiada"), "aviso");
@@ -163,15 +229,17 @@ export function Sorteio({ qr }: { qr: boolean }) {
               data-testid="sorteio-ate"
             />
           </label>
-          <label>
-            {t("web_sorteio_quantos")}
-            <input
-              value={c.n}
-              onChange={(e) => mudar("n", e.target.value)}
-              inputMode="numeric"
-              data-testid="sorteio-n"
-            />
-          </label>
+          {!modoPremios && (
+            <label>
+              {t("web_sorteio_quantos")}
+              <input
+                value={c.n}
+                onChange={(e) => mudar("n", e.target.value)}
+                inputMode="numeric"
+                data-testid="sorteio-n"
+              />
+            </label>
+          )}
         </div>
         <label>
           {t("web_saltar")}
@@ -182,33 +250,93 @@ export function Sorteio({ qr }: { qr: boolean }) {
             data-testid="sorteio-x"
           />
         </label>
-        <label>
-          {t("web_sorteio_semente")}
+        <label className="opcao">
           <input
-            value={c.s}
-            onChange={(e) => mudar("s", e.target.value)}
-            maxLength={MAX_SEMENTE}
-            autoComplete="off"
-            aria-describedby="dica-semente"
-            data-testid="sorteio-semente"
+            type="checkbox"
+            checked={modoPremios}
+            onChange={(e) => setModoPremios(e.target.checked)}
+            data-testid="sorteio-modo-premios"
           />
+          {t("web_sorteio_premios")}
         </label>
-        <p className="suave dica" id="dica-semente">
-          {t("web_sorteio_semente_dica")}
-        </p>
-        <div className="botoes">
-          <button
-            type="button"
-            className="secundario"
-            onClick={() => void usarDrand()}
-            data-testid="sorteio-drand"
-          >
-            {t("web_sorteio_drand")}
-          </button>
-          <button type="button" onClick={() => executar(c)} data-testid="sorteio-sortear">
-            {t("web_sorteio_sortear")}
-          </button>
-        </div>
+        {modoPremios ? (
+          <div className="premios-independentes">
+            {sementesPremios.map((semente, i) => (
+              // biome-ignore lint/suspicious/noArrayIndexKey: a posição é o que identifica cada prémio
+              <div className="linha" key={i}>
+                <label>
+                  {t("web_sorteio_premio_semente", { n: i + 1 })}
+                  <input
+                    value={semente}
+                    onChange={(e) => mudarSementePremio(i, e.target.value)}
+                    maxLength={MAX_SEMENTE}
+                    autoComplete="off"
+                    data-testid={`sorteio-premio-${i}-semente`}
+                  />
+                </label>
+                {sementesPremios.length > 1 && (
+                  <button
+                    type="button"
+                    className="secundario"
+                    onClick={() => removerPremio(i)}
+                    data-testid={`sorteio-premio-${i}-remover`}
+                  >
+                    {t("web_calendario_remover")}
+                  </button>
+                )}
+              </div>
+            ))}
+            <div className="botoes">
+              {sementesPremios.length < MAX_PREMIOS && (
+                <button
+                  type="button"
+                  className="secundario"
+                  onClick={acrescentarPremio}
+                  data-testid="sorteio-premio-mais"
+                >
+                  {t("web_sorteio_premio_mais")}
+                </button>
+              )}
+              <button
+                type="button"
+                onClick={() => executarPremios(c.de, c.ate, c.x, sementesPremios)}
+                data-testid="sorteio-sortear"
+              >
+                {t("web_sorteio_sortear")}
+              </button>
+            </div>
+          </div>
+        ) : (
+          <>
+            <label>
+              {t("web_sorteio_semente")}
+              <input
+                value={c.s}
+                onChange={(e) => mudar("s", e.target.value)}
+                maxLength={MAX_SEMENTE}
+                autoComplete="off"
+                aria-describedby="dica-semente"
+                data-testid="sorteio-semente"
+              />
+            </label>
+            <p className="suave dica" id="dica-semente">
+              {t("web_sorteio_semente_dica")}
+            </p>
+            <div className="botoes">
+              <button
+                type="button"
+                className="secundario"
+                onClick={() => void usarDrand()}
+                data-testid="sorteio-drand"
+              >
+                {t("web_sorteio_drand")}
+              </button>
+              <button type="button" onClick={() => executar(c)} data-testid="sorteio-sortear">
+                {t("web_sorteio_sortear")}
+              </button>
+            </div>
+          </>
+        )}
         {erro && (
           <p role="alert" className="cor-aviso" data-testid="sorteio-erro">
             {erro}

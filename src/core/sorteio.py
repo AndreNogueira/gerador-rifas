@@ -17,6 +17,7 @@ import hashlib
 MAX_NUMEROS = 1_000_000
 MAX_QUANTOS = 100
 MAX_SEMENTE = 200
+MAX_PREMIOS = 20
 _DOIS64 = 1 << 64
 
 
@@ -67,3 +68,20 @@ def sortear(de: int, ate: int, quantos: int, semente: str, excluir: tuple = ()) 
         r = _abaixo_de(len(numeros) - i, base, i)
         numeros[i], numeros[i + r] = numeros[i + r], numeros[i]
     return numeros[:quantos]
+
+
+def sortear_premios(de: int, ate: int, sementes: list[str], excluir: tuple = ()) -> list[int]:
+    """B11.5: varios premios independentes sobre o mesmo lote de bilhetes (1.o premio, 2.o premio, ...), cada um com
+    a sua propria semente/verificacao em vez de todos saidos de uma so semente. Reutiliza `sortear` (quantos=1) sem
+    alterar o algoritmo nem os vetores de M7: o premio i sorteia-se excluindo, alem de `excluir`, os numeros ja saidos
+    aos premios anteriores — por isso cada premio se verifica sozinho, dados os numeros (publicos) dos premios
+    anteriores. ValueError se a lista de sementes estiver vazia, exceder MAX_PREMIOS, ou se algum sorteio nao servir."""
+    if not 1 <= len(sementes) <= MAX_PREMIOS:
+        raise ValueError("numero de premios invalido")
+    excluidos = list(excluir)
+    resultado = []
+    for semente in sementes:
+        numero = sortear(de, ate, 1, semente, tuple(excluidos))[0]
+        resultado.append(numero)
+        excluidos.append((numero, numero))
+    return resultado
