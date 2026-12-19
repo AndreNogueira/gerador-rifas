@@ -448,7 +448,10 @@ async def _generation(serv: Servico, s: SessaoEstado, pasta: Path, args: tuple) 
     finally:
         g = s.gerar
         numeros = max(0, args[5] - args[4] + 1)
-        serv.metricas.evento("geracao", g.estado, _failure_reason(g), "unico" if args[6] >= numeros else "varios",
+        # args[6] (tr.por_ficheiro) e None no modo "unico" (core/pedido.py): tratar como "unico" diretamente, em vez
+        # de comparar None >= numeros (TypeError, issue #201 — o evento nunca era gravado nesse modo).
+        serv.metricas.evento("geracao", g.estado, _failure_reason(g),
+                             "unico" if args[6] is None or args[6] >= numeros else "varios",
                              v1=time.perf_counter() - t0, v2=numeros, v3=g.total or 0)
 
 
