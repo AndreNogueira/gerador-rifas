@@ -57,10 +57,22 @@ Webmaster Tools, vídeos no YouTube, quadro no Pinterest, respostas em grupos/f�
 
 | O que falta | Razão |
 |---|---|
-| **F8** — confirmar o proxy e o anti-sono no Render (`docs/ONLINE.md`) | precisa de 30 min sem visitas e do `ADMIN_TOKEN`; só o dono o pode fazer em produção |
+| **F8** — confirmar o proxy e o anti-sono no Render (`docs/ONLINE.md`) | **confirmado indiretamente em 2026-12-19** via Render/Neon (ver nota abaixo): só falta ver os dois valores no próprio painel `/admin` ("Proxy e limite por IP"/"Anti-sono"), que precisa do `ADMIN_TOKEN` — só o dono o tem |
 | **Revisão nativa das traduções `web_*`** (≈ 250 chaves, 22 línguas) | **contínuo**, precisa de falantes nativos |
-| **Monitorização do `MALLOC_ARENA_MAX=2`** (`docs/PLANO_MEMORIA.md`) | aplicado em 2026-12-04 (PR #171); **em atraso desde 2026-12-11**: falta reler a tabela `sistema` no Render/Neon para confirmar que o mínimo diário de memória deixou de subir — precisa de acesso à produção, não verificável nesta sessão |
+| **Monitorização do `MALLOC_ARENA_MAX=2`** (`docs/PLANO_MEMORIA.md`) | aplicado em 2026-12-04 (PR #171); **reconfirmado em 2026-12-19** (ver nota abaixo) com sinal positivo mas não conclusivo — repetir depois de um período mais longo sem deploys |
 | **Português do Brasil**: revisão por brasileiros, revisão jurídica das páginas legais, guias com exemplos próprios do Brasil (festa junina, condomínio), decisão sobre a lei das rifas no Brasil (`docs/PLANO_PTBR.md`) | infraestrutura feita (3.69.0); o resto precisa de falantes/juristas brasileiros e de uma decisão do dono |
+
+**Nota (2026-12-19):** sem o `ADMIN_TOKEN`, consultei diretamente o Render (`get_metrics`, `list_deploys`) e a tabela
+`sistema` no Neon (só agregados — CPU, memória, sessões; nada de privacidade). Em 7 dias a tabela recebeu escrita a
+cada ~30 s quase sem falhas; a única falha foi de 1151 s em 2026-12-14 às 16:13 UTC, sem nenhum deploy nessa altura
+(a lista de deploys não mostra nenhum entre 12-12 e 12-15) — a memória cai para perto do valor de arranque logo a
+seguir à falha, o que indica um reinício do contentor por fora dos nossos deploys (Render ou falta de memória), não
+um adormecer de inatividade: se o anti-sono estivesse a falhar veríamos falhas de ~15 min repetidas nas horas de
+pouco tráfego, não uma única e isolada. É uma confirmação razoável de que o F8 está a funcionar, mas não substitui
+ver os dois indicadores no próprio `/admin`. Quanto à memória, a `memory_usage` do Render mostra patamares (sobe e
+estabiliza) em vez de subida sem fim dentro de cada instância, e o troço mais longo sem deploys (12-18 a 12-19)
+mostra `mem_srv` praticamente plano — positivo, mas esta semana teve muitos deploys a repor a memória, por isso
+vale a pena repetir esta leitura depois de um período mais longo sem deploys.
 
 ## 6. Documentos não encontrados neste repositório
 
