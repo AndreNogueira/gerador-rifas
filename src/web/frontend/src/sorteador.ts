@@ -7,6 +7,7 @@ export const MAX_NUMEROS = 1_000_000;
 export const MAX_QUANTOS = 100;
 export const MAX_SEMENTE = 200;
 export const MAX_EXCLUIR = 50;
+export const MAX_PREMIOS = 20;
 
 const K = [
   0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5, 0xd807aa98,
@@ -129,4 +130,29 @@ export function sortear(
     numeros[i + r] = a;
   }
   return numeros.slice(0, quantos);
+}
+
+/**
+ * B11.5: vários prémios independentes sobre o mesmo lote de bilhetes, cada um com a sua própria semente/verificação
+ * em vez de todos saídos de uma só semente. Reutiliza `sortear` (quantos=1) sem alterar o algoritmo: o prémio i
+ * sorteia-se excluindo, além de `excluir`, os números já saídos aos prémios anteriores. null se os dados não
+ * servem (lista de sementes vazia ou a mais, ou algum sorteio individual não servir).
+ */
+export function sortearPremios(
+  de: number,
+  ate: number,
+  sementes: string[],
+  excluir: Intervalo[] = [],
+): number[] | null {
+  if (sementes.length < 1 || sementes.length > MAX_PREMIOS) return null;
+  const excluidos: Intervalo[] = [...excluir];
+  const resultado: number[] = [];
+  for (const semente of sementes) {
+    const r = sortear(de, ate, 1, semente, excluidos);
+    if (r === null) return null;
+    const numero = r[0] as number;
+    resultado.push(numero);
+    excluidos.push([numero, numero]);
+  }
+  return resultado;
 }

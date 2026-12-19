@@ -753,6 +753,41 @@ const CENAS: Cena[] = [
     },
   },
   {
+    id: "premios",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/sorteio" : `/${lg}/sorteio`);
+      await escrever(page, page.getByTestId("sorteio-de"), "1");
+      await escrever(page, page.getByTestId("sorteio-ate"), "100");
+      await clicar(page, page.getByTestId("sorteio-modo-premios"));
+      await legenda(
+        page,
+        T("Vários prémios, cada um com a sua semente", "Multiple prizes, each with its own seed"),
+        2400,
+      );
+      await escrever(page, page.getByTestId("sorteio-premio-0-semente"), T("1-premio-2026", "1-prize-2026"));
+      await clicar(page, page.getByTestId("sorteio-premio-mais"));
+      await escrever(page, page.getByTestId("sorteio-premio-1-semente"), T("2-premio-2026", "2-prize-2026"));
+      await legenda(
+        page,
+        T(
+          "O 1.º e o 2.º prémio, cada um com a sua própria semente",
+          "The 1st and 2nd prize, each with its own seed",
+        ),
+        2600,
+      );
+      await clicar(page, page.getByTestId("sorteio-sortear"));
+      await expect(page.getByTestId("sorteio-resultado")).toBeVisible();
+      await legenda(
+        page,
+        T(
+          "O número do 1.º prémio nunca pode sair ao 2.º",
+          "The 1st prize's number can never come out for the 2nd",
+        ),
+        2800,
+      );
+    },
+  },
+  {
     id: "whatsapp",
     rodar: async (page, T, lg) => {
       await page.goto(lg === "pt" ? "/criar" : `/${lg}/criar`);

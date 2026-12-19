@@ -68,3 +68,42 @@ def test_a_rejeicao_evita_o_enviesamento_com_intervalos_grandes():
 def test_dados_que_nao_servem_sao_um_erro(args):
     with pytest.raises(ValueError):
         sorteio.sortear(*args)
+
+
+# B11.5: varios premios independentes (cada um com a sua semente), sobre o mesmo lote; os mesmos vetores estao em
+# src/web/frontend/src/sorteador.test.ts
+VETORES_PREMIOS = [
+    ((1, 100, ["a", "b", "c"]), [13, 81, 67]),
+    ((1, 1000, ["drand:5000000:abcdef", "drand:5000001:ghijkl"]), [401, 327]),
+    ((1, 500, ["Lotaria 2026-12-24 12 34 45", "Lotaria 2026-12-31 20 10 05"], ((13, 13), (100, 110))), [495, 249]),
+    ((1, 7, ["x"]), [2]),
+    ((1, 3, ["a", "b", "c"]), [1, 2, 3]),
+]
+
+
+@pytest.mark.parametrize("args,esperado", VETORES_PREMIOS)
+def test_sortear_premios_vetores_de_referencia(args, esperado):
+    assert sorteio.sortear_premios(*args) == esperado
+
+
+def test_sortear_premios_e_o_primeiro_premio_sozinho():
+    # o 1.o premio sorteia-se exatamente como um sorteio.sortear(..., 1, semente1, excluir) comum
+    assert sorteio.sortear_premios(1, 100, ["a"]) == [sorteio.sortear(1, 100, 1, "a")[0]]
+
+
+def test_sortear_premios_nunca_repete_um_numero_entre_premios():
+    r = sorteio.sortear_premios(1, 10, [f"s{i}" for i in range(10)])
+    assert len(set(r)) == 10 and sorted(r) == list(range(1, 11))
+
+
+def test_sortear_premios_o_segundo_premio_exclui_o_primeiro():
+    r = sorteio.sortear_premios(1, 100, ["a", "b"])
+    assert r[1] == sorteio.sortear(1, 100, 1, "b", ((r[0], r[0]),))[0]
+
+
+@pytest.mark.parametrize("args", [
+    (1, 10, []), (1, 10, ["s"] * (sorteio.MAX_PREMIOS + 1)), (1, 1, ["a", "b"]), (1, 10, ["s", ""]), (1, 10, ["s", "x" * 201]),
+])
+def test_sortear_premios_dados_que_nao_servem_sao_um_erro(args):
+    with pytest.raises(ValueError):
+        sorteio.sortear_premios(*args)
