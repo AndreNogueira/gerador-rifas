@@ -259,6 +259,22 @@ function Acoes({
           <Icone nome="descarregar" />
           {t("web_folha_controlo")}
         </button>
+        <button
+          type="button"
+          className="texto"
+          disabled={!sessao}
+          onClick={() =>
+            void exportar(
+              () => api.fichaEncomendaPdf(sessao?.sessao ?? "", campos),
+              "pdf",
+              "Ficha de encomenda - ",
+            )
+          }
+          data-testid="exportar-ficha"
+        >
+          <Icone nome="descarregar" />
+          {t("web_ficha_descarregar")}
+        </button>
       </div>
       <progress value={progresso} max={1} data-testid="progresso" aria-label={t("gerar")} />
       <p className={`estado cor-${tr?.cor ?? "suave"}`} data-testid="estado" aria-live="polite">

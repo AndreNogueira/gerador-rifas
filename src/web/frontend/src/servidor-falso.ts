@@ -293,6 +293,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
       "O texto «{texto}» tem algarismos que o programa confundiria com o número do bilhete.",
     web_exportar_csv: "Exportar lista (CSV)",
     web_folha_controlo: "Folha de controlo (PDF)",
+    web_ficha_descarregar: "Ficha de encomenda (PDF)",
     web_copiar_ligacao: "Copiar ligação",
     web_ligacao_copiada: "Ligação copiada.",
     web_changelog_sub: "O que mudou, versão a versão.",
@@ -442,6 +443,8 @@ export class ServidorFalso {
   /** Se preenchido, o preçário responde 422 com este texto (pré-visualização e descarregar). */
   precarioErro = "";
   cartaoVencedorErro = "";
+  /** Se preenchido, a ficha de encomenda (B11.6) responde 422 com este texto. */
+  fichaErro = "";
   valesErro = "";
   /** Se preenchido, as etiquetas numeradas respondem 422 com este texto (pré-visualização e «usar»). */
   numeradasErro = "";
@@ -835,6 +838,13 @@ export class ServidorFalso {
         ? this.responder({ lingua: t[1], textos: { ...TEXTOS.pt, ...TEXTOS[t[1]] } })
         : this.responder({ detail: "x" }, 404);
     if (url === "/api/sessoes" && metodo === "POST") return this.responder(this.nova(), 201);
+
+    const fm = /^\/api\/sessoes\/([^/?]+)\/ficha-encomenda\.pdf$/.exec(url);
+    if (fm?.[1]) {
+      if (!this.sessoes.get(fm[1])) return this.responder({ detail: "Sessão expirada", tipo: "erro" }, 404);
+      if (this.fichaErro) return this.responder({ detail: this.fichaErro, tipo: "aviso" }, 422);
+      return Promise.resolve(new Response(new Blob(["%PDF"]), { status: 200 }));
+    }
 
     const m = /^\/api\/sessoes\/([^/?]+)(?:\/(\w+))?(?:\?.*)?$/.exec(url);
     if (!m?.[1]) return this.responder({ detail: "Rota inexistente" }, 404);
