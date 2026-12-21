@@ -8,6 +8,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Uitgewerkt-voorbeeldgids**: nieuwe pagina (`/exemplo-de-rifa-resolvido`) met een volledig, echt geval van begin tot eind — de kersttombola van een school, met het doel, de prijs, de oplage, een serie per klas, drie weken verkoop en de trekking, alles met echte cijfers.
 - **Gids «loterij of andere manier»**: nieuwe pagina (`/rifa-ou-outra-forma-de-angariar-fundos`) die een loterij vergelijkt met een cake sale, crowdfunding en extra contributie — de moeite, opbrengst en verantwoording van elke methode.
 - **Promotielink op de QR-controlepagina**: de pagina die de code van een lot bevestigt (`/v/<code>`) toont nu ook een link naar de site, met een uitnodiging om gratis je eigen loterij te maken.
+- **Optionele handtekening op het lot**: nieuw selectievakje (standaard uit) dat het adres van de site in een kleine regel onderaan elk lot toont, zodat wie het lot fotografeert of bewaart de generator ook vindt.
 - **Nieuwe startpagina**: `/` legt nu de dienst uit; de generator verhuist naar `/criar`, met omleidingen vanaf oude links.
 - **Herschikt bovenmenu** per categorie (Maken, Leren, Hulpmiddelen), nu over de volle breedte van de header.
 - **Cookiemelding**: taal, thema en contrast worden nu in cookies bewaard, met een discrete melding de eerste keer.

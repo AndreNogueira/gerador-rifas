@@ -54,6 +54,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_qr: "Código QR de verificação em cada bilhete",
     web_qr_posicao: "Posição do QR",
     web_qr_tamanho: "Tamanho do QR",
+    web_assinatura: "Mostrar o endereço do site no rodapé do bilhete",
     web_logotipo: "Logótipo (PNG ou JPG)",
     web_logo_posicao: "Posição do logótipo",
     web_logo_tamanho: "Tamanho do logótipo",
@@ -423,6 +424,7 @@ export const CAMPOS_PADRAO: Campos = {
   qr: "",
   qr_posicao: "ie",
   qr_tamanho: "28",
+  assinatura: "",
 };
 
 const trabalhoLivre = (): Trabalho => ({

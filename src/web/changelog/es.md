@@ -8,6 +8,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Guía de ejemplo resuelto**: nueva página (`/exemplo-de-rifa-resolvido`) con un caso completo y real, de principio a fin: la rifa de Navidad de un colegio, con la meta, el precio, la tirada, las series por clase, las tres semanas de venta y el sorteo, todo con cifras concretas.
 - **Guía «rifa u otra forma»**: nueva página (`/rifa-ou-outra-forma-de-angariar-fundos`) que compara una rifa con la venta de pasteles, el crowdfunding y la cuota extra — el esfuerzo, el rendimiento y la rendición de cuentas de cada método.
 - **Enlace de promoción en la página de verificación del QR**: la página que confirma el código de un boleto (`/v/<código>`) ahora también muestra un enlace al sitio, invitando a quien la ve a crear su propia rifa gratis.
+- **Firma opcional en el boleto**: nueva casilla (desactivada por omisión) que muestra la dirección del sitio en una línea pequeña al pie de cada boleto, para que quien lo fotografíe o lo guarde también encuentre el generador.
 - **Nueva página de inicio**: `/` ahora explica el servicio; el generador pasa a `/criar`, con redirecciones desde los enlaces antiguos.
 - **Menú superior reorganizado** por categorías (Crear, Aprender, Herramientas), ahora a todo lo ancho de la cabecera.
 - **Aviso de cookies**: el idioma, el tema y el contraste pasan a guardarse en cookies, con un aviso discreto la primera vez.

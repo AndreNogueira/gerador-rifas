@@ -8,6 +8,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Panduan contoh selesai**: halaman baru (`/exemplo-de-rifa-resolvido`) dengan kasus nyata dan lengkap dari awal sampai akhir — undian Natal sebuah sekolah, dengan target, harga, jumlah cetak, seri per kelas, tiga minggu penjualan dan pengundian, semuanya dengan angka nyata.
 - **Panduan «undian atau cara lain»**: halaman baru (`/rifa-ou-outra-forma-de-angariar-fundos`) yang membandingkan undian dengan penjualan kue, crowdfunding, dan iuran tambahan — usaha, hasil, dan pertanggungjawaban tiap metode.
 - **Tautan promosi di halaman verifikasi QR**: halaman yang mengonfirmasi kode tiket (`/v/<kode>`) kini juga menampilkan tautan ke situs, mengajak siapa pun yang melihatnya untuk membuat undian sendiri secara gratis.
+- **Tanda tangan opsional di tiket**: kotak centang baru (dinonaktifkan secara default) yang menampilkan alamat situs dalam baris kecil di footer setiap tiket, agar siapa pun yang memotret atau menyimpan tiket juga menemukan generatornya.
 - **Halaman beranda baru**: `/` kini menjelaskan layanan ini; generator pindah ke `/criar`, dengan pengalihan dari tautan lama.
 - **Menu atas yang ditata ulang** berdasarkan kategori (Buat, Pelajari, Alat), kini selebar header.
 - **Pemberitahuan cookie**: bahasa, tema, dan kontras kini disimpan dalam cookie, dengan pemberitahuan ringkas pertama kali.

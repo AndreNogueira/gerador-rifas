@@ -115,6 +115,15 @@ export function MarcaPropria({
               />
             </label>
           </div>
+          <label className="opcao">
+            <input
+              type="checkbox"
+              checked={campos.assinatura === "1"}
+              onChange={(e) => mudar("assinatura", e.target.checked ? "1" : "")}
+              data-testid="assinatura"
+            />
+            {t("web_assinatura")}
+          </label>
           {temQr && (
             <>
               <label className="opcao">

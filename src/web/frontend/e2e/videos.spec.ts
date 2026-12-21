@@ -475,6 +475,33 @@ const CENAS: Cena[] = [
     },
   },
   {
+    id: "assinatura",
+    template: UMA_RIFA,
+    rodar: async (page, T) => {
+      await legenda(page, T("Assinatura no bilhete", "Signature on the ticket"), 1800);
+      await clicar(page, page.getByTestId("assinatura"));
+      await legenda(
+        page,
+        T(
+          "Ligue esta caixa para mostrar o endereço do site no rodapé",
+          "Turn on this box to show the site's address in the footer",
+        ),
+        2200,
+      );
+      await escrever(page, page.getByTestId("ate"), "10");
+      await clicar(page, page.getByTestId("previa"));
+      await expect(page.getByTestId("visor")).toBeVisible();
+      await legenda(
+        page,
+        T(
+          "Fica desligada por omissão; só aparece se a ligar",
+          "It is off by default and only appears if you turn it on",
+        ),
+        3600,
+      );
+    },
+  },
+  {
     id: "qr",
     template: UMA_RIFA,
     rodar: async (page, T) => {

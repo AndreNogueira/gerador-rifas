@@ -8,6 +8,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Ghid «exemplu rezolvat»**: pagină nouă (`/exemplo-de-rifa-resolvido`) cu un caz complet și real, de la început până la sfârșit — tombola de Crăciun a unei școli, cu obiectivul, prețul, tirajul, o serie pe clasă, trei săptămâni de vânzare și tragerea, toate cu cifre reale.
 - **Ghid «tombolă sau alt mod»**: pagină nouă (`/rifa-ou-outra-forma-de-angariar-fundos`) care compară o tombolă cu o vânzare de prăjituri, crowdfundingul și cotizația extra — efortul, randamentul și modul de a da socoteală.
 - **Link promoțional pe pagina de verificare a codului QR**: pagina care confirmă codul unui bilet (`/v/<cod>`) afișează acum și un link către site, invitând la crearea propriei tombole gratuit.
+- **Semnătură opțională pe bilet**: nouă casetă (dezactivată implicit) care arată adresa site-ului pe un rând mic în subsolul fiecărui bilet, ca oricine fotografiază sau păstrează biletul să găsească și generatorul.
 - **Pagină principală nouă**: `/` explică acum serviciul; generatorul se mută la `/criar`, cu redirecționări de la linkurile vechi.
 - **Meniu de sus reorganizat** pe categorii (Creează, Învață, Unelte), acum pe toată lățimea antetului.
 - **Notificare despre cookie-uri**: limba, tema și contrastul se salvează acum în cookie-uri, cu o notificare discretă prima dată.

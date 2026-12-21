@@ -26,6 +26,7 @@ export const PADRAO: Campos = {
   qr: "",
   qr_posicao: "ie",
   qr_tamanho: "28",
+  assinatura: "",
 };
 
 // O que se lembra entre visitas. NUNCA o nome dos ficheiros (cada rifa tem o seu) nem os algarismos/folha (vêm do template).

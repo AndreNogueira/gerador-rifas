@@ -8,6 +8,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Guide « exemple résolu »** : nouvelle page (`/exemplo-de-rifa-resolvido`) avec un cas complet et réel, du début à la fin — la tombola de Noël d'une école, avec l'objectif, le prix, le tirage, une série par classe, trois semaines de vente et le tirage, le tout avec des chiffres concrets.
 - **Guide « tombola ou autre méthode »** : nouvelle page (`/rifa-ou-outra-forma-de-angariar-fundos`) comparant une tombola à la vente de gâteaux, au financement participatif et à la cotisation extra — effort, rendement et reddition de comptes.
 - **Lien de promotion sur la page de vérification du QR** : la page qui confirme le code d'un billet (`/v/<code>`) affiche désormais aussi un lien vers le site, invitant qui la consulte à créer sa propre tombola gratuitement.
+- **Signature facultative sur le billet** : nouvelle case (désactivée par défaut) qui affiche l'adresse du site sur une petite ligne en bas de chaque billet, pour que quiconque le photographie ou le garde retrouve aussi le générateur.
 - **Nouvelle page d’accueil** : `/` explique désormais le service ; le générateur passe à `/criar`, avec des redirections depuis les anciens liens.
 - **Menu supérieur réorganisé** par catégories (Créer, Apprendre, Outils), sur toute la largeur de l’en-tête.
 - **Avis sur les cookies** : la langue, le thème et le contraste sont désormais enregistrés via des cookies, avec un avis discret la première fois.

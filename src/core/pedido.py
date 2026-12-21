@@ -79,4 +79,4 @@ def previa_png(prep, tr: Trabalho, dpi: int = 200) -> bytes:
     E o que a app Windows mostra no visor; a webapp faz o mesmo em PDF (trabalhos.previa)."""
     from .motor import pagina_previa
     return pagina_previa(prep, tr.inicio, tr.digitos, tr.fim, dpi, tr.prefixos[0] if tr.prefixos else "",
-                         series.cor_da_serie(tr, 0) or tr.cor_numeros, tr.saltar, tr.marca)
+                         series.cor_da_serie(tr, 0) or tr.cor_numeros, tr.saltar, tr.marca, tr.assinatura)

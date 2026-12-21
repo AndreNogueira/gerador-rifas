@@ -499,6 +499,16 @@ CHAVES: dict[str, dict[str, str]] = {
         "cs": "Umístění QR", "ro": "Poziția codului QR", "el": "Θέση QR", "ru": "Положение QR", "tr": "QR konumu",
         "zh": "二维码位置", "ja": "QRの位置", "ko": "QR 위치", "hi": "QR की स्थिति",
     },
+    "web_assinatura": {
+        "pt": "Mostrar o endereço do site no rodapé do bilhete", "en": "Show the site's address on the ticket's footer",
+        "es": "Mostrar la dirección del sitio en el pie del boleto", "fr": "Afficher l'adresse du site en bas du billet",
+        "de": "Adresse der Website am unteren Rand des Loses anzeigen", "it": "Mostra l'indirizzo del sito a piè di biglietto",
+        "nl": "Adres van de site onderaan het lot tonen", "pl": "Pokaż adres strony w stopce losu",
+        "sv": "Visa webbplatsens adress längst ner på lotten", "cs": "Zobrazit adresu webu v patičce lístku",
+        "ro": "Afișează adresa site-ului în subsolul biletului", "el": "Εμφάνιση της διεύθυνσης του ιστότοπου στο υποσέλιδο του λαχνού",
+        "ru": "Показывать адрес сайта внизу билета", "tr": "Biletin altbilgisinde sitenin adresini göster", "zh": "在票根底部显示网站地址",
+        "ja": "券の下部にサイトのアドレスを表示", "ko": "티켓 하단에 사이트 주소 표시", "hi": "टिकट के निचले हिस्से में साइट का पता दिखाएँ",
+    },
     "web_qr_tamanho": {
         "pt": "Tamanho do QR", "en": "QR size", "es": "Tamaño del QR", "fr": "Taille du QR", "de": "Größe des QR-Codes",
         "it": "Dimensione del QR", "nl": "Grootte van de QR", "pl": "Rozmiar kodu QR", "sv": "QR-kodens storlek",

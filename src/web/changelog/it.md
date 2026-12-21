@@ -8,6 +8,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Guida «esempio risolto»**: nuova pagina (`/exemplo-de-rifa-resolvido`) con un caso reale e completo, dall'inizio alla fine — la lotteria di Natale di una scuola, con l'obiettivo, il prezzo, la tiratura, una serie per classe, tre settimane di vendita e l'estrazione, tutto con numeri reali.
 - **Guida «lotteria o altro metodo»**: nuova pagina (`/rifa-ou-outra-forma-de-angariar-fundos`) che confronta una lotteria con la vendita di dolci, il crowdfunding e la quota extra — impegno, resa e rendicontazione di ciascun metodo.
 - **Link promozionale nella pagina di verifica del QR**: la pagina che conferma il codice di un biglietto (`/v/<codice>`) ora mostra anche un link al sito, invitando chi la vede a creare la propria lotteria gratis.
+- **Firma opzionale sul biglietto**: nuova casella (disattivata per impostazione predefinita) che mostra l'indirizzo del sito in una riga piccola a piè di ogni biglietto, così chi lo fotografa o lo conserva trova anche il generatore.
 - **Nuova homepage**: `/` ora spiega il servizio; il generatore passa a `/criar`, con reindirizzamenti dai vecchi link.
 - **Menu superiore riorganizzato** per categorie (Crea, Impara, Strumenti), ora su tutta la larghezza dell’intestazione.
 - **Avviso sui cookie**: lingua, tema e contrasto ora si salvano nei cookie, con un avviso discreto la prima volta.

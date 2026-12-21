@@ -45,9 +45,10 @@ Feito: #0 (guia de associações reescrito), #1 (FAQ), #2 (calculadora de rentab
 ## 4. Crescimento sem custo (`docs/CRESCIMENTO.md`)
 
 Feito: botão «Partilhar» (3.38.0); ligação na página de verificação do QR (`/v/<código>`: "Feito com o Gerador de Rifas: faça as
-suas, grátis", 22 línguas). **Por fazer** (código, S, com as 23 traduções):
-
-- Assinatura opcional no bilhete (caixa desligada por omissão: mostrar o endereço do gerador no rodapé do bilhete).
+suas, grátis", 22 línguas); assinatura opcional no bilhete (caixa `web_assinatura`, desligada por omissão, rodapé de cada rifa em
+modo folha — core, web, frontend, 22 línguas, tópico do tutorial e vídeo web feitos em 2026-12-21). **Falta** desta última: a
+paridade na app Windows (`app/extras.py` + entrada "windows" em `core/tutorial.py::FUNCIONALIDADES`) — decisão do dono, ambiente
+sem ecrã, não verificável nesta sessão na nuvem (mesmo padrão de B11.1/.5/.6/.7 acima).
 
 **Por fazer, fora do código** (ações manuais do dono, sem prazo — ver `docs/CRESCIMENTO.md` para os textos prontos): Search Console + Bing
 Webmaster Tools, vídeos no YouTube, quadro no Pinterest, respostas em grupos/fóruns, e-mails a câmaras/federações/IPSS.

@@ -8,6 +8,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Przewodnik «rozwiązany przykład»**: nowa strona (`/exemplo-de-rifa-resolvido`) z pełnym, prawdziwym przypadkiem od początku do końca — szkolna loteria bożonarodzeniowa, z celem, ceną, nakładem, serią na klasę, trzema tygodniami sprzedaży i losowaniem, wszystko z prawdziwymi liczbami.
 - **Przewodnik «loteria czy inny sposób»**: nowa strona (`/rifa-ou-outra-forma-de-angariar-fundos`) porównująca loterię z kiermaszem ciast, crowdfundingiem i dodatkową składką — pracę, zwrot i rozliczenie każdej metody.
 - **Link promocyjny na stronie weryfikacji kodu QR**: strona potwierdzająca kod losu (`/v/<kod>`) pokazuje teraz również link do strony, zapraszając do stworzenia własnej loterii za darmo.
+- **Opcjonalny podpis na losie**: nowe pole wyboru (domyślnie wyłączone), które pokazuje adres strony w małej linijce u dołu każdego losu, aby ten, kto go sfotografuje lub zachowa, też znalazł generator.
 - **Nowa strona główna**: `/` wyjaśnia teraz usługę; generator przenosi się na `/criar`, ze przekierowaniami ze starych linków.
 - **Przeorganizowane górne menu** według kategorii (Twórz, Ucz się, Narzędzia), teraz na całą szerokość nagłówka.
 - **Informacja o plikach cookie**: język, motyw i kontrast są teraz zapisywane w plikach cookie, z dyskretnym komunikatem za pierwszym razem.

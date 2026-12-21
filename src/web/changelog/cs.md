@@ -8,6 +8,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Vyřešený příklad (průvodce)**: nová stránka (`/exemplo-de-rifa-resolvido`) se skutečným případem od začátku do konce — vánoční tombola jedné školy, s cílem, cenou, nákladem, sériemi na třídu, třemi týdny prodeje a losováním, vše se skutečnými čísly.
 - **Průvodce «tombola, nebo jiný způsob»**: nová stránka (`/rifa-ou-outra-forma-de-angariar-fundos`) srovnávající tombolu s prodejem koláčů, crowdfundingem a mimořádným příspěvkem — práci, výnos a vyúčtování každé metody.
 - **Propagační odkaz na stránce ověření QR kódu**: stránka potvrzující kód lístku (`/v/<kód>`) nyní zobrazuje i odkaz na web, který zve k vytvoření vlastní tomboly zdarma.
+- **Volitelný podpis na lístku**: nové zaškrtávací pole (ve výchozím stavu vypnuté), které zobrazí adresu webu na malém řádku v patičce každého lístku, aby ten, kdo si lístek vyfotí nebo schová, také našel generátor.
 - **Nová úvodní stránka**: `/` nyní vysvětluje službu; generátor se přesouvá na `/criar`, se přesměrováním ze starých odkazů.
 - **Přeuspořádané horní menu** podle kategorií (Vytvořit, Naučit se, Nástroje), nyní přes celou šířku záhlaví.
 - **Upozornění na cookies**: jazyk, motiv a kontrast se nyní ukládají do cookies, s nenápadným upozorněním poprvé.
