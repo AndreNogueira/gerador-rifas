@@ -8,6 +8,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 
 ### Novo
 - **Guia «exemplo resolvido»**: nova página (`/exemplo-de-rifa-resolvido`) com um caso completo e real, do princípio ao fim — a rifa de Natal de uma escola, com a meta, o preço, a tiragem, as séries por turma, as três semanas de venda e o sorteio, tudo com números concretos.
+- **Guia «rifa ou outra forma de angariar fundos?»**: nova página (`/rifa-ou-outra-forma-de-angariar-fundos`) que compara uma rifa numerada com a venda de bolos, o financiamento coletivo e a quota extra — o trabalho, o retorno e a prestação de contas de cada método — para ajudar a escolher antes de decidir.
 - **Ligação de promoção na página de verificação do QR**: a página que confirma um código do bilhete (`/v/<código>`) passa a mostrar também uma ligação ao site, convidando quem a vê a criar a sua própria rifa grátis.
 - **Nova página inicial**: a página `/` passa a explicar o serviço (o que é, como funciona, para quem é) e a convidar a criar a rifa; o gerador em si muda para `/criar`. Os URLs antigos continuam a funcionar, redirecionados para o sítio certo.
 - **Menu superior reorganizado**: ocupa agora toda a largura do cabeçalho, com as ligações agrupadas por «Criar», «Aprender» e «Ferramentas»; em ecrãs estreitos continua tudo acessível pelo menu hambúrguer.

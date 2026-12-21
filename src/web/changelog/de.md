@@ -6,6 +6,7 @@
 
 ### Neu
 - **Praxisbeispiel-Leitfaden**: neue Seite (`/exemplo-de-rifa-resolvido`) mit einem vollständigen, echten Fall von Anfang bis Ende — die Weihnachtstombola einer Schule, mit Ziel, Preis, Auflage, Serie pro Klasse, drei Wochen Verkauf und der Ziehung, alles mit echten Zahlen.
+- **Leitfaden «Tombola oder andere Methode»**: neue Seite (`/rifa-ou-outra-forma-de-angariar-fundos`), die eine Tombola mit Kuchenverkauf, Crowdfunding und Zusatzbeitrag vergleicht — Aufwand, Ertrag und Rechenschaft jeder Methode.
 - **Werbelink auf der QR-Prüfseite**: Die Seite, die den Code eines Loses bestätigt (`/v/<code>`), zeigt jetzt auch einen Link zur Website, der zum kostenlosen Erstellen einer eigenen Tombola einlädt.
 - **Neue Startseite**: `/` erklärt jetzt den Dienst; der Generator zieht nach `/criar` um, mit Weiterleitungen von alten Links.
 - **Neu geordnetes oberes Menü** nach Kategorien (Erstellen, Lernen, Werkzeuge), jetzt über die gesamte Kopfzeilenbreite.

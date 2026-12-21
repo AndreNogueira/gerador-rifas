@@ -6,6 +6,7 @@
 
 ### Yeni
 - **Çözümlü örnek kılavuzu**: baştan sona gerçek ve tam bir vakayı anlatan yeni sayfa (`/exemplo-de-rifa-resolvido`) — bir okulun Noel çekilişi, hedef, fiyat, baskı sayısı, sınıf başına seri, üç haftalık satış ve çekilişle, hepsi gerçek sayılarla.
+- **«Çekiliş mi, başka yol mu» kılavuzu**: çekilişi kek satışı, kitle fonlaması ve ek aidatla karşılaştıran yeni sayfa (`/rifa-ou-outra-forma-de-angariar-fundos`) — her yöntemin emeği, getirisi ve hesap verme şekli.
 - **QR doğrulama sayfasında tanıtım bağlantısı**: bir biletin kodunu doğrulayan sayfa (`/v/<kod>`) artık siteye bir bağlantı da gösteriyor ve kendi çekilişinizi ücretsiz oluşturmaya davet ediyor.
 - **Yeni ana sayfa**: `/` artık hizmeti açıklıyor; oluşturucu `/criar` adresine taşındı, eski bağlantılardan yönlendirmelerle.
 - **Yeniden düzenlenmiş üst menü**, kategorilere göre (Oluştur, Öğren, Araçlar), artık başlığın tüm genişliğinde.

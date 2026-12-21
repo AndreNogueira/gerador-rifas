@@ -6,6 +6,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 
 ### Novetats
 - **Guia «exemple resolt»**: nova pàgina (`/exemplo-de-rifa-resolvido`) amb un cas complet i real, de principi a fi — la rifa de Nadal d'una escola, amb l'objectiu, el preu, la tirada, les sèries per classe, les tres setmanes de venda i el sorteig, tot amb xifres concretes.
+- **Guia «rifa o una altra manera»**: nova pàgina (`/rifa-ou-outra-forma-de-angariar-fundos`) que compara una rifa amb la venda de pastissos, el micromecenatge i la quota extra — l'esforç, el rendiment i la rendició de comptes de cada mètode.
 - **Enllaç de promoció a la pàgina de verificació del QR**: la pàgina que confirma el codi d'una butlleta (`/v/<codi>`) ara també mostra un enllaç al lloc, convidant qui la veu a crear la seva pròpia rifa gratis.
 - **Nova pàgina d’inici**: `/` ara explica el servei; el generador es mou a `/criar`, amb redireccions des dels enllaços antics.
 - **Menú superior reorganitzat** per categories (Crear, Aprendre, Eines), ara a tota l’amplada de la capçalera.

@@ -33,11 +33,11 @@ e as perguntas concretas ao dono (§9).
 ## 3. Conteúdo para a AdSense (`docs/PLANO_CONTEUDO_ADSENSE.md`)
 
 Feito: #0 (guia de associações reescrito), #1 (FAQ), #2 (calculadora de rentabilidade), #3 (glossário), #4 (exemplo resolvido:
-`/exemplo-de-rifa-resolvido`, 22 línguas). **Por fazer** (nenhum depende de decisão do dono, são só PRs por abrir):
+`/exemplo-de-rifa-resolvido`, 22 línguas), #5 (comparação: `/rifa-ou-outra-forma-de-angariar-fundos`, 22 línguas). **Por fazer**
+(nenhum depende de decisão do dono, são só PRs por abrir):
 
 | # | Ideia | Tam. |
 |---|---|---|
-| #5 | Comparação: rifa vs. outras angariações (bolos, crowdfunding, quotas) | S |
 | #6 | Checklist descarregável em PDF ("o que preparar, do início ao sorteio") | S/M |
 | #7 | Guias por público que faltam: misericórdias, IPSS, juntas de freguesia, ranchos folclóricos, equipas amadoras — **cada um precisa de um briefing de diferenciação próprio antes do texto**, para não repetir o erro do guia de associações antigo | M cada |
 | #8 | Infográfico "como funciona uma rifa verificável" | S/M |
