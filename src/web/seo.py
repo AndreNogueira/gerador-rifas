@@ -96,6 +96,14 @@ def _video_name(lg: str) -> str:
     return "Tutorial em vídeo" if lg == "pt-br" else base
 
 
+def _landing_name(lg: str) -> str:
+    # mesma razao do pt-br do tutorial e do video: "web_lp_nome" ("Rifas numeradas em PDF") nao tem nenhuma palavra que o
+    # glossario de core/ptbr.py mude, e o <title> de "/" saia igual em pt e pt-br (issue #219, M7.title.duplicate_across_urls).
+    # O <h1> da pagina fica igual ao de Portugal de proposito (so o <title> muda), como /video com _video_name.
+    base = _page_name("web_lp_nome")(lg)
+    return "Números de rifa em PDF" if lg == "pt-br" else base
+
+
 def _howto_name(lg: str) -> str:
     base = _page_name("web_comofazer_titulo")(lg)
     return f"{base} grátis" if lg == "pt-br" else base
@@ -183,14 +191,22 @@ def _body_about(lg: str) -> str:
     subtitulo = i18n.traduzir("sobre_texto", lg, app=_app_name(lg), versao=VERSAO).split("\n\n")[0].replace("\n", " · ")
     paragrafos = i18n.traduzir("web_sobre_corpo", lg, app=_app_name(lg)).split("\n\n")
     nome = config.responsavel()
-    if nome:                                            # «quem o faz» só aparece com RESPONSAVEL configurado (o mesmo nome dos Termos/Privacidade)
-        paragrafos.append(i18n.traduzir("web_sobre_quem", lg, app=_app_name(lg), nome=nome))
+    # «quem o faz» logo a seguir ao subtítulo (não ao fundo, onde um resumo de texto automático o pode nunca alcançar) e só com
+    # RESPONSAVEL configurado (o mesmo nome dos Termos/Privacidade/Contacto; issue #219, retoma o PR #184 perdido em release/4.0.0)
+    if nome:
+        paragrafos.insert(0, i18n.traduzir("web_sobre_quem", lg, app=_app_name(lg), nome=nome))
     corpo = "".join(
         "<p>" + re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", html.escape(p, quote=False)) + "</p>"
         for p in paragrafos
         if p.strip()
     )
-    return f"<h1>{html.escape(_page_name('mi_sobre')(lg))}</h1><p>{html.escape(subtitulo)}</p>{corpo}{_back_link(lg)}"
+    # a ligação ao endereço de contacto real fica só na página «/contacto» (nunca aqui, nunca se mostra o e-mail fora dessa página);
+    # com CONTACTO_EMAIL configurado, esta ligação torna o contacto visível ao leitor (não só no JSON-LD do fundador/Organization)
+    contacto_html = f'<p><a href="{_escaped_path(lg, "/contacto")}">{html.escape(textos_legais.pagina("contacto", lg)["titulo"])}</a></p>' if config.contacto_email() else ""
+    tutorial_html = f'<p><a href="{_escaped_path(lg, "/tutorial")}">{html.escape(_page_name("tut_titulo")(lg))}</a></p>'
+    comofazer_html = f'<p><a href="{_escaped_path(lg, guias.INDICE)}">{html.escape(_page_name("web_comofazer_titulo")(lg))}</a></p>'
+    return (f"<h1>{html.escape(_page_name('mi_sobre')(lg))}</h1><p>{html.escape(subtitulo)}</p>{corpo}{contacto_html}"
+            f"{tutorial_html}{comofazer_html}{_back_link(lg)}")
 
 
 def _feature_text(id_: str, lg: str) -> str:
@@ -395,7 +411,7 @@ class Pagina:
 
 
 ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
-    Pagina("/", "d_landing", _body_landing, _page_name("web_lp_nome")),
+    Pagina("/", "d_landing", _body_landing, _landing_name),
     Pagina("/criar", "d_inicio", _body_home),
     Pagina("/tutorial", "d_tutorial", _body_tutorial, _tutorial_name),
     Pagina("/video", "d_video", _body_video, _video_name),
@@ -454,15 +470,23 @@ YOUTUBE_CANAL = SAME_AS[1]    # o blog (B9) liga para aqui enquanto um artigo na
 SAME_AS_FUNDADOR = ("https://github.com/AndreNogueira/", "https://www.linkedin.com/in/andr%C3%A9-nogueira-b4b91a9a/")
 
 
+def _fundador(base: str) -> dict:
+    """O `Person` do fundador, com `@id` fixo: usado como `founder` da `Organization` e reaproveitado (nunca duplicado) como `author`
+    dos `Article` dos guias, para o Google ligar as duas referências à mesma entidade em vez de duas `Person` soltas sem `sameAs`
+    (issue #219, retoma o PR #184 perdido em release/4.0.0). `jobTitle` fica em inglês (como `applicationCategory` ou
+    `browserRequirements` noutros nós deste ficheiro): vocabulário do schema, não texto visível ao utilizador, por isso não precisa de
+    tradução nas 22 línguas."""
+    return {"@type": "Person", "@id": f"{base}/#fundador", "name": config.responsavel(), "jobTitle": "Founder", "sameAs": list(SAME_AS_FUNDADOR)}
+
+
 def _organization(base: str) -> dict:
     """`Organization`: quem publica o site (o Google usa-a para o painel de conhecimento e para ligar o logótipo à marca). `@id` fixo para os
     `Article` dos guias (`_article`) a poderem referenciar na mesma `@graph`. `founder`/`contactPoint` só com as variáveis configuradas
     (o mesmo nome e e-mail dos Termos/Privacidade/Contacto: `config.responsavel`/`config.contacto_email`); nunca se inventa nada."""
     org: dict = {"@type": "Organization", "@id": f"{base}/#organizacao", "name": NOME, "url": f"{base}/", "logo": f"{base}/icone-512.png",
                  "sameAs": list(SAME_AS)}
-    nome = config.responsavel()
-    if nome:
-        org["founder"] = {"@type": "Person", "name": nome, "sameAs": list(SAME_AS_FUNDADOR)}
+    if config.responsavel():
+        org["founder"] = _fundador(base)
     email = config.contacto_email()
     if email:
         org["contactPoint"] = {"@type": "ContactPoint", "email": email, "contactType": "customer support"}
@@ -507,8 +531,18 @@ def _structured_data(base: str, lg: str) -> dict:
     }
 
 
+_BREADCRUMBS_SIMPLES: dict[str, Callable[[str], str]] = {
+    "/sobre": _page_name("mi_sobre"), "/tutorial": _page_name("tut_titulo"), "/video": _page_name("mi_video"),
+}  # paginas de 1 so nivel (Inicio > <pagina>) sem Article/guia proprio (issue #219, retoma o PR #184 perdido em release/4.0.0)
+
+
 def _breadcrumbs(pagina: Pagina, base: str, lg: str) -> dict | None:
-    """Os `BreadcrumbList` das paginas de guias (Inicio > Como fazer > guia) e do indice (Inicio > Como fazer): o Google mostra o caminho nos resultados."""
+    """Os `BreadcrumbList` das paginas de guias (Inicio > Como fazer > guia), do indice (Inicio > Como fazer) e das paginas simples de
+    1 nivel em `_BREADCRUMBS_SIMPLES` (Inicio > pagina): o Google mostra o caminho nos resultados."""
+    if pagina.caminho in _BREADCRUMBS_SIMPLES:
+        passos = [(_app_name(lg), "/"), (_BREADCRUMBS_SIMPLES[pagina.caminho](lg), pagina.caminho)]
+        return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+                "itemListElement": [{"@type": "ListItem", "position": i, "name": nome, "item": _url(base, c, lg)} for i, (nome, c) in enumerate(passos, 1)]}
     if pagina.caminho != guias.INDICE and pagina.caminho not in guias.CAMINHOS.values():
         return None
     passos = [(_app_name(lg), "/"), (i18n.traduzir("web_comofazer_titulo", lg), guias.INDICE)]
@@ -555,10 +589,19 @@ def _article(pagina: Pagina, base: str, lg: str) -> dict | None:
         data_mod = guias.DATAS_MODIFICACAO.get(nome, "")
     if _ISO_DATE.fullmatch(data_mod):
         artigo["dateModified"] = data_mod
-    responsavel = config.responsavel()
-    if responsavel:
-        artigo["author"] = {"@type": "Person", "name": responsavel}
+    if config.responsavel():
+        artigo["author"] = _fundador(base)
     return artigo
+
+
+_COM_WEBPAGE = ("/sobre", "/tutorial")  # paginas sem Article/WebApplication proprio: ficavam orfas no grafo de entidades;
+# um `WebPage` minimo liga-as a `Organization`/`WebSite` em vez de inventar nada (issue #219, retoma o PR #184 perdido em release/4.0.0)
+
+
+def _pagina_web(pagina: Pagina, base: str, lg: str) -> dict:
+    url = _url(base, pagina.caminho, lg)
+    return {"@context": "https://schema.org", "@type": "WebPage", "@id": url, "url": url, "name": pagina.titulo(lg),
+            "mainEntityOfPage": url, "about": {"@id": f"{base}/#organizacao"}, "isPartOf": {"@id": f"{base}/#website"}}
 
 
 ADSENSE_JS = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
@@ -606,6 +649,8 @@ def header(pagina: Pagina, base: str, lg: str = "pt") -> str:
         linhas.append(f'<script type="application/ld+json">{_json_ld({"@context": "https://schema.org", "@graph": [artigo, _organization(base)]})}</script>')
     if pagina.caminho == "/perguntas-frequentes":             # FAQPage só nesta página (ver _faq_page)
         linhas.append(f'<script type="application/ld+json">{_json_ld(_faq_page(base, lg))}</script>')
+    if pagina.caminho in _COM_WEBPAGE and pagina.indexavel:   # WebPage minimo (ver _pagina_web): liga "/sobre"/"/tutorial" a Organization/WebSite
+        linhas.append(f'<script type="application/ld+json">{_json_ld(_pagina_web(pagina, base, lg))}</script>')
     cliente = config.adsense_cliente()
     if cliente and pagina.indexavel:                         # AdSense (so com ADSENSE_CLIENTE): o script traz tambem a mensagem de consentimento do EEE
         linhas.append(f'<script async src="{ADSENSE_JS}?client={_e(cliente)}" crossorigin="anonymous"></script>')
