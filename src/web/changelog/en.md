@@ -2,6 +2,38 @@
 
 Translated summary of `../CHANGELOG.md`: same versions, sections and items, shorter. The full text is in Portuguese.
 
+## 4.0.0 — 2026-12-19
+
+### New
+- **Worked-example guide**: new page (`/exemplo-de-rifa-resolvido`) with a full, real case from start to finish — a school's Christmas raffle, with the goal, the price, the print run, series per class, three weeks of selling and the draw, all with real numbers.
+- **"Raffle or another way" guide**: new page (`/rifa-ou-outra-forma-de-angariar-fundos`) comparing a raffle with a bake sale, crowdfunding and extra dues — the effort, return and accountability of each method.
+- **Promotional link on the QR verification page**: the page that confirms a ticket's code (`/v/<code>`) now also shows a link to the site, inviting whoever sees it to create their own raffle for free.
+- **Optional signature on the ticket**: new checkbox (off by default) that shows the site's address in a small line at the bottom of each ticket, so whoever photographs or keeps the ticket can also find the generator.
+- **New home page**: `/` now explains the service; the generator moves to `/criar`, with redirects from old links.
+- **Reorganised top menu** by category (Create, Learn, Tools), now spanning the full width of the header.
+- **Cookie notice**: language, theme and contrast are now stored in cookies, with a discreet notice the first time.
+- **Activity calendar**: new tool to plan several days of the week, each with its own settings.
+- **Numbered labels with a custom template**: size and format of your choice, automatic numbering.
+- **Blog** at `/blog`, in 23 languages, with the first article published.
+- **Party poster**: new generator in A4/A3/A2 built from the price list, with the event's schedule.
+- **Read the drawn number aloud**: button on the Draw page.
+- **Winner's card**: a PDF with the prize, the drawn number and the verification QR code.
+- **Order sheet for the printer**: a one-page PDF with the batch's specifications.
+- **Ready-made WhatsApp message** to the buyer, with the ticket number and draw time.
+- **Cash sales reconciliation** in the profitability calculator.
+- **Raffle with several prizes**, each with its own verifiable seed.
+- **API: self-service signup** for keys with a small quota, without contacting the owner.
+- **API: callback at the end of the batch**, instead of only periodic polling.
+- **API: request window, idempotency key, cost-free validation, and vouchers/labels per batch**.
+
+### Improved
+- **Tutorial and Help unified** into one section.
+- **Admin panel**: the daily records table is now paginated.
+- **Report emails unified**; more countries and bots now show up named in the stats.
+- **Paper sheet estimate** in the summary, before generating.
+- **Licence notice** in the generator's first step.
+- **API: request-limit headers** on every response.
+
 ## 3.104.0 — 2026-12-04
 
 ### New

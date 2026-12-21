@@ -55,6 +55,11 @@ FUNCIONALIDADES = (
     Funcionalidade("numeradas", ("web",), "web_numeradas_titulo"),
     Funcionalidade("marca", PLATAFORMAS, "web_logotipo", ("win_m_extras", "win_opcoes")),
     Funcionalidade("qr", ("web",), "web_qr"),
+    # Assinatura opcional no bilhete (docs/CRESCIMENTO.md): caixa desligada por omissao que mostra o endereco do site no
+    # rodape de cada rifa (so em modo folha), para quem fotografa ou guarda o bilhete tambem encontrar o gerador. O core
+    # ja suporta `Trabalho.assinatura` nas duas plataformas, mas falta decidir que endereco a app Windows mostraria (nao
+    # ha PUBLIC_URL configurado la) e a janela "Extras" correspondente - decisao do dono, 2026-12-21.
+    Funcionalidade("assinatura", ("web",), "web_assinatura"),
     Funcionalidade("editor", PLATAFORMAS, "web_editor", ("win_m_extras", "web_editor")),
     Funcionalidade("sorteio", PLATAFORMAS, "web_sorteio", ("win_m_extras", "web_sorteio")),
     # B11.4: o cartao do vencedor, dentro da pagina do sorteio. So no site: pede ao servidor o PDF, e o QR de verificacao so

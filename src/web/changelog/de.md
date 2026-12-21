@@ -2,6 +2,38 @@
 
 Übersetzte Zusammenfassung von `../CHANGELOG.md`: gleiche Versionen, Abschnitte und Punkte, kürzer. Der vollständige Text ist auf Portugiesisch.
 
+## 4.0.0 — 2026-12-19
+
+### Neu
+- **Praxisbeispiel-Leitfaden**: neue Seite (`/exemplo-de-rifa-resolvido`) mit einem vollständigen, echten Fall von Anfang bis Ende — die Weihnachtstombola einer Schule, mit Ziel, Preis, Auflage, Serie pro Klasse, drei Wochen Verkauf und der Ziehung, alles mit echten Zahlen.
+- **Leitfaden «Tombola oder andere Methode»**: neue Seite (`/rifa-ou-outra-forma-de-angariar-fundos`), die eine Tombola mit Kuchenverkauf, Crowdfunding und Zusatzbeitrag vergleicht — Aufwand, Ertrag und Rechenschaft jeder Methode.
+- **Werbelink auf der QR-Prüfseite**: Die Seite, die den Code eines Loses bestätigt (`/v/<code>`), zeigt jetzt auch einen Link zur Website, der zum kostenlosen Erstellen einer eigenen Tombola einlädt.
+- **Optionale Signatur auf dem Los**: neues Kästchen (standardmäßig deaktiviert), das die Adresse der Website in einer kleinen Zeile am unteren Rand jedes Loses anzeigt, damit auch wer das Los fotografiert oder aufbewahrt den Generator findet.
+- **Neue Startseite**: `/` erklärt jetzt den Dienst; der Generator zieht nach `/criar` um, mit Weiterleitungen von alten Links.
+- **Neu geordnetes oberes Menü** nach Kategorien (Erstellen, Lernen, Werkzeuge), jetzt über die gesamte Kopfzeilenbreite.
+- **Cookie-Hinweis**: Sprache, Thema und Kontrast werden nun per Cookie gespeichert, mit einem dezenten Hinweis beim ersten Mal.
+- **Aktivitätskalender**: neues Werkzeug, um mehrere Wochentage zu planen, jeder mit eigener Konfiguration.
+- **Nummerierte Etiketten mit eigener Vorlage**: Größe und Format wählbar, automatische Nummerierung.
+- **Blog** unter `/blog`, in 23 Sprachen, mit dem ersten veröffentlichten Artikel.
+- **Festplakat**: neuer Generator in A4/A3/A2 aus der Preisliste, mit dem Programm der Veranstaltung.
+- **Die gezogene Zahl vorlesen lassen**: Schaltfläche auf der Verlosungsseite.
+- **Gewinnerkarte**: PDF mit dem Preis, der gezogenen Zahl und dem Prüf-QR-Code.
+- **Bestellzettel für die Druckerei**: einseitiges PDF mit den Angaben zum Los.
+- **Fertige WhatsApp-Nachricht** an den Käufer, mit der Losnummer und der Uhrzeit der Verlosung.
+- **Bargeldabgleich beim Verkauf** im Rentabilitätsrechner.
+- **Verlosung mit mehreren Preisen**, jeder mit eigenem, überprüfbarem Startwert.
+- **API: Self-Service-Beitritt** zu Schlüsseln mit kleinem Kontingent, ohne den Betreiber zu kontaktieren.
+- **API: Callback am Ende des Stapels**, statt nur periodischer Abfragen.
+- **API: Anfragefenster, Idempotenzschlüssel, kostenlose Validierung, Gutscheine und Etiketten pro Stapel**.
+
+### Verbessert
+- **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.
+- **Admin-Panel**: Tabelle der täglichen Einträge jetzt paginiert.
+- **Berichts-E-Mails vereinheitlicht**; mehr Länder und Bots erscheinen namentlich in den Statistiken.
+- **Schätzung der Papierbögen** in der Zusammenfassung, vor dem Erzeugen.
+- **Lizenzhinweis** im ersten Schritt des Generators.
+- **API: Anfragelimit-Header** in allen Antworten.
+
 ## 3.104.0 — 2026-12-04
 
 ### Neu

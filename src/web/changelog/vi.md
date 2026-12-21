@@ -2,6 +2,38 @@
 
 Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, mục và ý, ngắn hơn. Bản đầy đủ bằng tiếng Bồ Đào Nha.
 
+## 4.0.0 — 2026-12-19
+
+### Mới
+- **Hướng dẫn ví dụ đã giải**: trang mới (`/exemplo-de-rifa-resolvido`) với một trường hợp thật, đầy đủ từ đầu đến cuối — buổi bốc thăm Giáng sinh của một trường học, với mục tiêu, giá, số lượng in, sê-ri theo lớp, ba tuần bán vé và bốc thăm, tất cả với số liệu thật.
+- **Hướng dẫn «bốc thăm hay cách khác»**: trang mới (`/rifa-ou-outra-forma-de-angariar-fundos`) so sánh bốc thăm với bán bánh, gây quỹ cộng đồng và phí thêm — công sức, lợi nhuận và cách báo cáo của mỗi phương pháp.
+- **Liên kết quảng bá trên trang xác minh QR**: trang xác nhận mã của vé (`/v/<mã>`) giờ đây cũng hiển thị liên kết đến trang web, mời người xem tạo vé số của riêng mình miễn phí.
+- **Chữ ký tùy chọn trên vé**: hộp kiểm mới (mặc định tắt) hiện địa chỉ trang web trong một dòng nhỏ ở chân mỗi vé, để ai chụp ảnh hoặc giữ vé cũng tìm thấy công cụ tạo.
+- **Trang chủ mới**: `/` giờ đây giải thích về dịch vụ; trình tạo chuyển sang `/criar`, có chuyển hướng từ các liên kết cũ.
+- **Menu trên được sắp xếp lại** theo danh mục (Tạo, Học, Công cụ), giờ chiếm toàn bộ chiều rộng đầu trang.
+- **Thông báo cookie**: ngôn ngữ, giao diện và độ tương phản giờ được lưu bằng cookie, với thông báo kín đáo lần đầu.
+- **Lịch hoạt động**: công cụ mới để lên kế hoạch nhiều ngày trong tuần, mỗi ngày có cấu hình riêng.
+- **Nhãn đánh số với mẫu riêng**: kích thước và định dạng tùy chọn, đánh số tự động.
+- **Blog** tại `/blog`, bằng 23 ngôn ngữ, với bài viết đầu tiên đã đăng.
+- **Áp phích sự kiện**: trình tạo mới khổ A4/A3/A2 từ bảng giá, kèm chương trình sự kiện.
+- **Đọc to số đã quay**: nút mới trên trang Quay số.
+- **Thẻ người thắng cuộc**: PDF có giải thưởng, số đã quay và mã QR xác minh.
+- **Phiếu đặt hàng cho nhà in**: PDF một trang với thông số của lô.
+- **Tin nhắn WhatsApp soạn sẵn** cho người mua, kèm số vé và giờ quay số.
+- **Đối chiếu doanh thu tiền mặt** trong máy tính lợi nhuận.
+- **Xổ số nhiều giải**, mỗi giải có hạt giống kiểm chứng riêng.
+- **API: đăng ký tự phục vụ** lấy khóa với hạn mức nhỏ, không cần liên hệ chủ sở hữu.
+- **API: callback khi lô hoàn tất**, thay vì chỉ kiểm tra định kỳ.
+- **API: cửa sổ yêu cầu, khóa idempotency, xác thực miễn phí, và phiếu/nhãn theo lô**.
+
+### Đã cải thiện
+- **Hướng dẫn và Trợ giúp hợp nhất** thành một mục.
+- **Bảng quản trị**: bảng bản ghi hằng ngày giờ có phân trang.
+- **Email báo cáo hợp nhất**; nhiều quốc gia và bot hơn hiển thị tên trong thống kê.
+- **Ước tính số tờ giấy** trong phần tóm tắt, trước khi tạo.
+- **Thông báo về giấy phép** ở bước đầu tiên của trình tạo.
+- **API: tiêu đề giới hạn yêu cầu** trong mọi phản hồi.
+
 ## 3.104.0 — 2026-12-04
 
 ### Mới

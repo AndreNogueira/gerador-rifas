@@ -2,6 +2,38 @@
 
 Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší. Úplný text je v portugalštině.
 
+## 4.0.0 — 2026-12-19
+
+### Novinky
+- **Vyřešený příklad (průvodce)**: nová stránka (`/exemplo-de-rifa-resolvido`) se skutečným případem od začátku do konce — vánoční tombola jedné školy, s cílem, cenou, nákladem, sériemi na třídu, třemi týdny prodeje a losováním, vše se skutečnými čísly.
+- **Průvodce «tombola, nebo jiný způsob»**: nová stránka (`/rifa-ou-outra-forma-de-angariar-fundos`) srovnávající tombolu s prodejem koláčů, crowdfundingem a mimořádným příspěvkem — práci, výnos a vyúčtování každé metody.
+- **Propagační odkaz na stránce ověření QR kódu**: stránka potvrzující kód lístku (`/v/<kód>`) nyní zobrazuje i odkaz na web, který zve k vytvoření vlastní tomboly zdarma.
+- **Volitelný podpis na lístku**: nové zaškrtávací pole (ve výchozím stavu vypnuté), které zobrazí adresu webu na malém řádku v patičce každého lístku, aby ten, kdo si lístek vyfotí nebo schová, také našel generátor.
+- **Nová úvodní stránka**: `/` nyní vysvětluje službu; generátor se přesouvá na `/criar`, se přesměrováním ze starých odkazů.
+- **Přeuspořádané horní menu** podle kategorií (Vytvořit, Naučit se, Nástroje), nyní přes celou šířku záhlaví.
+- **Upozornění na cookies**: jazyk, motiv a kontrast se nyní ukládají do cookies, s nenápadným upozorněním poprvé.
+- **Kalendář akcí**: nový nástroj pro plánování několika dnů v týdnu, každý s vlastním nastavením.
+- **Číslované štítky s vlastní šablonou**: velikost a formát na výběr, automatické číslování.
+- **Blog** na `/blog`, ve 23 jazycích, s prvním zveřejněným článkem.
+- **Plakát na oslavu**: nový generátor ve formátu A4/A3/A2 z ceníku, s programem akce.
+- **Přečtení vylosovaného čísla nahlas**: tlačítko na stránce Losování.
+- **Karta vítěze**: PDF s cenou, vylosovaným číslem a ověřovacím QR kódem.
+- **Objednávkový list pro tiskárnu**: jednostránkové PDF se specifikacemi dávky.
+- **Hotová zpráva pro WhatsApp** kupujícímu, s číslem losu a časem losování.
+- **Vyúčtování hotovostního prodeje** v kalkulačce rentability.
+- **Tombola s více cenami**, každá s vlastním ověřitelným semínkem.
+- **API: samoobslužné přihlášení** ke klíčům s malou kvótou, bez kontaktování vlastníka.
+- **API: callback po dokončení dávky**, místo pouze periodického dotazování.
+- **API: okno požadavků, klíč idempotence, bezplatné ověření, poukázky a štítky v dávce**.
+
+### Vylepšeno
+- **Tutoriál a Nápověda sloučeny** do jedné sekce.
+- **Administrační panel**: tabulka denních záznamů je nyní stránkovaná.
+- **Sjednocené e-maily se zprávou**; ve statistikách se nyní zobrazuje jméno u více zemí a robotů.
+- **Odhad počtu listů papíru** v souhrnu, před vygenerováním.
+- **Upozornění na licenci** v prvním kroku generátoru.
+- **API: hlavičky limitu požadavků** ve všech odpovědích.
+
 ## 3.104.0 — 2026-12-04
 
 ### Novinky

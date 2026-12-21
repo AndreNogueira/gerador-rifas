@@ -2,6 +2,38 @@
 
 Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, més curts. El text complet és en portuguès.
 
+## 4.0.0 — 2026-12-19
+
+### Novetats
+- **Guia «exemple resolt»**: nova pàgina (`/exemplo-de-rifa-resolvido`) amb un cas complet i real, de principi a fi — la rifa de Nadal d'una escola, amb l'objectiu, el preu, la tirada, les sèries per classe, les tres setmanes de venda i el sorteig, tot amb xifres concretes.
+- **Guia «rifa o una altra manera»**: nova pàgina (`/rifa-ou-outra-forma-de-angariar-fundos`) que compara una rifa amb la venda de pastissos, el micromecenatge i la quota extra — l'esforç, el rendiment i la rendició de comptes de cada mètode.
+- **Enllaç de promoció a la pàgina de verificació del QR**: la pàgina que confirma el codi d'una butlleta (`/v/<codi>`) ara també mostra un enllaç al lloc, convidant qui la veu a crear la seva pròpia rifa gratis.
+- **Signatura opcional a la butlleta**: nova casella (desactivada per defecte) que mostra l'adreça del lloc en una línia petita al peu de cada butlleta, perquè qui la fotografiï o la guardi també trobi el generador.
+- **Nova pàgina d’inici**: `/` ara explica el servei; el generador es mou a `/criar`, amb redireccions des dels enllaços antics.
+- **Menú superior reorganitzat** per categories (Crear, Aprendre, Eines), ara a tota l’amplada de la capçalera.
+- **Avís de cookies**: la llengua, el tema i el contrast ara es desen en cookies, amb un avís discret la primera vegada.
+- **Calendari d’activitats**: nova eina per planificar diversos dies de la setmana, cadascun amb la seva configuració.
+- **Etiquetes numerades amb plantilla pròpia**: mida i format a triar, numeració automàtica.
+- **Blog** a `/blog`, en 23 llengües, amb el primer article publicat.
+- **Cartell de la festa**: nou generador en A4/A3/A2 a partir de la llista de preus, amb el programa de l’esdeveniment.
+- **Llegir el número sortejat en veu alta**: botó a la pàgina del Sorteig.
+- **Targeta del guanyador**: PDF amb el premi, el número sortejat i el codi QR de verificació.
+- **Full de comanda per a la impremta**: PDF d’una pàgina amb les especificacions del lot.
+- **Missatge preparat per a WhatsApp** al comprador, amb el número de la rifa i l’hora del sorteig.
+- **Reconciliació de vendes en efectiu** a la calculadora de rendibilitat.
+- **Rifa amb diversos premis**, cadascun amb la seva pròpia llavor verificable.
+- **API: adhesió self-service** a claus amb una quota petita, sense contactar el propietari.
+- **API: callback en acabar el lot**, en lloc de només consultar periòdicament.
+- **API: finestra de peticions, clau d’idempotència, validació sense cost, vals i etiquetes per lot**.
+
+### Millorat
+- **Tutorial i Ajuda unificats** en una sola secció.
+- **Tauler d’administració**: la taula de registres diaris ara és paginada.
+- **Correus de l’informe unificats**; més països i robots apareixen amb nom a les estadístiques.
+- **Estimació de fulls de paper** al resum, abans de generar.
+- **Avís de la llicència** al primer pas del generador.
+- **API: capçaleres de límit de peticions** a totes les respostes.
+
 ## 3.104.0 — 2026-12-04
 
 ### Novetats

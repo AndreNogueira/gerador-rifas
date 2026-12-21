@@ -417,6 +417,8 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina(guias.CAMINHOS["numerar"], "d_guia_numerar", _body_guide("numerar"), lambda lg: guias.guia("numerar", lg)["titulo"]),
     Pagina(guias.CAMINHOS["sorteio"], "d_guia_sorteio", _body_guide("sorteio"), lambda lg: guias.guia("sorteio", lg)["titulo"]),
     Pagina(guias.CAMINHOS["quantos"], "d_guia_quantos", _body_guide("quantos"), lambda lg: guias.guia("quantos", lg)["titulo"]),
+    Pagina(guias.CAMINHOS["exemplo"], "d_guia_exemplo", _body_guide("exemplo"), lambda lg: guias.guia("exemplo", lg)["titulo"]),
+    Pagina(guias.CAMINHOS["comparacao"], "d_guia_comparacao", _body_guide("comparacao"), lambda lg: guias.guia("comparacao", lg)["titulo"]),
     Pagina("/glossario-de-rifas", "d_glossario", _body_glossary, lambda lg: glossario.dados(lg)["titulo"]),
     Pagina("/perguntas-frequentes", "d_faq", _body_faq, _page_name("web_faq")),
     Pagina("/termos", "d_termos", _body_text("termos"), lambda lg: textos_legais.pagina("termos", lg)["titulo"]),

@@ -2,6 +2,38 @@
 
 `../CHANGELOG.md` dosyasının çevrilmiş özeti: aynı sürümler, bölümler ve maddeler, daha kısa. Tam metin Portekizcedir.
 
+## 4.0.0 — 2026-12-19
+
+### Yeni
+- **Çözümlü örnek kılavuzu**: baştan sona gerçek ve tam bir vakayı anlatan yeni sayfa (`/exemplo-de-rifa-resolvido`) — bir okulun Noel çekilişi, hedef, fiyat, baskı sayısı, sınıf başına seri, üç haftalık satış ve çekilişle, hepsi gerçek sayılarla.
+- **«Çekiliş mi, başka yol mu» kılavuzu**: çekilişi kek satışı, kitle fonlaması ve ek aidatla karşılaştıran yeni sayfa (`/rifa-ou-outra-forma-de-angariar-fundos`) — her yöntemin emeği, getirisi ve hesap verme şekli.
+- **QR doğrulama sayfasında tanıtım bağlantısı**: bir biletin kodunu doğrulayan sayfa (`/v/<kod>`) artık siteye bir bağlantı da gösteriyor ve kendi çekilişinizi ücretsiz oluşturmaya davet ediyor.
+- **Biletteki isteğe bağlı imza**: her biletin altbilgisinde küçük bir satırda sitenin adresini gösteren yeni kutu (varsayılan olarak kapalı), böylece bileti fotoğraflayan veya saklayan kişi de üreticiyi bulabilir.
+- **Yeni ana sayfa**: `/` artık hizmeti açıklıyor; oluşturucu `/criar` adresine taşındı, eski bağlantılardan yönlendirmelerle.
+- **Yeniden düzenlenmiş üst menü**, kategorilere göre (Oluştur, Öğren, Araçlar), artık başlığın tüm genişliğinde.
+- **Çerez bildirimi**: dil, tema ve kontrast artık çerezlerde saklanıyor, ilk seferde göze batmayan bir bildirimle.
+- **Etkinlik takvimi**: haftanın birkaç gününü, her biri kendi ayarıyla planlamak için yeni araç.
+- **Kendi şablonuyla numaralı etiketler**: boyut ve biçim seçilebilir, otomatik numaralandırma.
+- **Blog**, `/blog` adresinde, 23 dilde, yayınlanan ilk yazıyla.
+- **Parti afişi**: fiyat listesinden A4/A3/A2 boyutunda yeni oluşturucu, etkinlik programıyla.
+- **Çekilen numarayı sesli okutma**: Çekiliş sayfasında bir düğme.
+- **Kazanan kartı**: ödülü, çekilen numarayı ve doğrulama QR kodunu içeren PDF.
+- **Matbaa için sipariş fişi**: parti özelliklerini içeren tek sayfalık PDF.
+- **Alıcıya hazır WhatsApp mesajı**, bilet numarası ve çekiliş saatiyle.
+- **Nakit satış mutabakatı**, kârlılık hesaplayıcısında.
+- **Birden fazla ödüllü çekiliş**, her biri kendi doğrulanabilir tohumuyla.
+- **API: kendi kendine üyelik** ile küçük kotalı anahtarlar, sahibiyle iletişime geçmeden.
+- **API: parti bitiminde callback**, yalnızca periyodik sorgulama yerine.
+- **API: istek penceresi, idempotans anahtarı, ücretsiz doğrulama, parti başına kupon ve etiket**.
+
+### İyileştirildi
+- **Eğitim ve Yardım birleştirildi** tek bir bölümde.
+- **Yönetim paneli**: günlük kayıtlar tablosu artık sayfalanmış durumda.
+- **Rapor e-postaları birleştirildi**; istatistiklerde daha fazla ülke ve bot isimle görünüyor.
+- **Kağıt sayfa tahmini**, oluşturmadan önce özette.
+- **Lisans uyarısı**, oluşturucunun ilk adımında.
+- **API: istek sınırı başlıkları** tüm yanıtlarda.
+
 ## 3.104.0 — 2026-12-04
 
 ### Yeni

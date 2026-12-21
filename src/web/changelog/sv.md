@@ -2,6 +2,38 @@
 
 Översatt sammanfattning av `../CHANGELOG.md`: samma versioner, avsnitt och punkter, kortare. Hela texten finns på portugisiska.
 
+## 4.0.0 — 2026-12-19
+
+### Nytt
+- **Guide med löst exempel**: ny sida (`/exemplo-de-rifa-resolvido`) med ett fullständigt, verkligt fall från början till slut — en skolas jullotteri, med målet, priset, upplagan, en serie per klass, tre veckors försäljning och dragningen, allt med riktiga siffror.
+- **Guide «lotteri eller annat sätt»**: ny sida (`/rifa-ou-outra-forma-de-angariar-fundos`) som jämför ett lotteri med kakförsäljning, crowdfunding och extra avgift — insats, avkastning och redovisning för varje metod.
+- **Kampanjlänk på QR-kontrollsidan**: sidan som bekräftar en lotts kod (`/v/<kod>`) visar nu även en länk till webbplatsen, med en inbjudan att skapa ett eget lotteri gratis.
+- **Valfri signatur på lotten**: ny kryssruta (avstängd som standard) som visar webbplatsens adress på en liten rad längst ner på varje lott, så att den som fotograferar eller sparar lotten också hittar generatorn.
+- **Ny startsida**: `/` förklarar nu tjänsten; generatorn flyttar till `/criar`, med omdirigeringar från gamla länkar.
+- **Omorganiserad toppmeny** efter kategori (Skapa, Lär dig, Verktyg), nu över hela sidhuvudets bredd.
+- **Cookiemeddelande**: språk, tema och kontrast sparas nu i cookies, med ett diskret meddelande första gången.
+- **Aktivitetskalender**: nytt verktyg för att planera flera veckodagar, var och en med egen inställning.
+- **Numrerade etiketter med egen mall**: storlek och format valbart, automatisk numrering.
+- **Blogg** på `/blog`, på 23 språk, med den första publicerade artikeln.
+- **Festaffisch**: ny generator i A4/A3/A2 utifrån prislistan, med evenemangets program.
+- **Läsa upp det dragna numret**: knapp på Dragningens sida.
+- **Vinnarkort**: PDF med priset, det dragna numret och verifierings-QR-koden.
+- **Beställningsblankett för tryckeriet**: ensidig PDF med partiets specifikationer.
+- **Färdigt WhatsApp-meddelande** till köparen, med lottnumret och dragningstiden.
+- **Avstämning av kontantförsäljning** i lönsamhetskalkylatorn.
+- **Lotteri med flera priser**, var och en med eget verifierbart frö.
+- **API: självbetjäningsanslutning** till nycklar med liten kvot, utan att kontakta ägaren.
+- **API: callback när partiet är klart**, istället för bara periodisk avfrågning.
+- **API: förfrågningsfönster, idempotensnyckel, kostnadsfri validering, kuponger och etiketter per parti**.
+
+### Förbättrat
+- **Handledning och Hjälp slogs samman** till ett enda avsnitt.
+- **Adminpanel**: tabellen med dagliga poster är nu paginerad.
+- **Rapportmejl förenades**; fler länder och botar visas med namn i statistiken.
+- **Uppskattning av pappersark** i sammanfattningen, innan generering.
+- **Licensmeddelande** i generatorns första steg.
+- **API: rubriker för förfrågningsgräns** i alla svar.
+
 ## 3.104.0 — 2026-12-04
 
 ### Nytt

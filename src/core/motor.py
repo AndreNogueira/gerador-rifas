@@ -961,7 +961,7 @@ class Documento:
     """Um PDF de saida: o fundo (template sem numeros) e guardado uma so vez como Form XObject e cada
     pagina so tem a referencia a ele + os numeros."""
 
-    def __init__(self, prep: Preparado, marca=None, qr=None):
+    def __init__(self, prep: Preparado, marca=None, qr=None, assinatura: str = ""):
         self.info = prep.info
         self.caixa = prep.info.caixa
         self.disp = prep.disp
@@ -996,6 +996,7 @@ class Documento:
         self.marcas = self._ops_marcas()
         self.logo = self._logotipo(marca) if self.disp is not None and marca is not None else ""
         self.qr = qr if self.disp is not None else None
+        self.assinatura_ops = self._assinatura(assinatura) if self.disp is not None and assinatura else ""
 
     def _matriz_rifa(self, x: float, y: float, rot: int) -> str:
         """Matriz que leva a rifa (zona `bbox` do template) para a posicao (x, y) da folha (canto superior esquerdo,
@@ -1033,6 +1034,19 @@ class Documento:
         x = x0 + folga if marca.posicao in ("se", "ie") else x1 - folga - lar
         y = y1 - folga - alt if marca.posicao in ("se", "sd") else y0 + folga
         return f"q {_f(lar)} 0 0 {_f(alt)} {_f(x)} {_f(y)} cm /Logo Do Q\n"
+
+    def _assinatura(self, texto: str) -> str:
+        """Uma linha pequena e cinzenta com o endereco do gerador, no canto inferior direito de cada rifa (coordenadas do
+        template, dentro do q...Q de cada rifa na folha). Ao contrario do logotipo e do QR, o canto e fixo (nao ha posicao
+        a escolher) e o texto fica alinhado a esquerda de uma reserva de largura fixa, para nao precisar de medir a
+        largura real do texto numa letra proporcional (a Helvetica so tem tabela de largura para os caracteres do
+        prefixo, em `series.py`)."""
+        x0, y0, x1, _y1 = self.bbox
+        tam = 5.5
+        reserva = min((x1 - x0) * 0.5, 110.0)
+        x, y = x1 - reserva, y0 + 4.0
+        seguro = texto.replace("\\", r"\\").replace("(", r"\(").replace(")", r"\)")
+        return f"BT /FH {_f(tam)} Tf 0.55 0.55 0.55 rg {_matriz_texto(0, x, y)} ({seguro}) Tj ET\n"
 
     def _ops_qr(self, prefixo: str, num: str) -> str:
         """O QR de verificacao deste bilhete, num canto da rifa (coordenadas do template, dentro do q...Q da rifa)."""
@@ -1117,7 +1131,7 @@ class Documento:
                 x, y, rot = self.disp.posicoes[i]
                 ops = "".join(self._escrever(s, num, prefixo, cor) for s in slots1)
                 qr = self._ops_qr(prefixo, num) if self.qr is not None else ""
-                partes.append(f"q {self._matriz_rifa(x, y, rot)} cm /Bg Do\n{self.logo}{qr}{ops}Q\n")
+                partes.append(f"q {self._matriz_rifa(x, y, rot)} cm /Bg Do\n{self.logo}{qr}{ops}{self.assinatura_ops}Q\n")
             conteudo = "".join(partes) + self.marcas
         else:
             ops = []
@@ -1158,6 +1172,7 @@ class Trabalho:
     marca: object | None = None         # core.marca.Marca: o logotipo em cada rifa (so templates de uma rifa, em folha)
     cor_numeros: tuple | None = None    # (r, g, b) 0..1: a cor dos numeros (a da serie, se ha, ganha)
     qr: object | None = None            # core.qr.Qr: um QR de verificacao em cada rifa (so em modo folha)
+    assinatura: str = ""                # endereco do site no rodape de cada rifa, se nao vazio (so em modo folha; M.crescimento)
 
 
 @dataclass
@@ -1211,8 +1226,9 @@ def linhas_de_numeros(a: int, b: int, n_campos: int, largura: int) -> list:
 
 
 def _montar(linhas: list, prep: Preparado, progresso: Callable[[], None] | None = None,
-            cancelar: threading.Event | None = None, prefixo: str = "", cor: tuple | None = None, marca=None, qr=None) -> Documento:
-    doc = Documento(prep, marca, qr)
+            cancelar: threading.Event | None = None, prefixo: str = "", cor: tuple | None = None, marca=None, qr=None,
+            assinatura: str = "") -> Documento:
+    doc = Documento(prep, marca, qr, assinatura)
     for row in linhas:
         if cancelar is not None and cancelar.is_set():
             raise Cancelado()
@@ -1305,7 +1321,7 @@ def gerar(tr: Trabalho, prep: Preparado, log: Log = _sem_log,
         nums = [f"{i:0{largura}d}" for i in parte.numeros]
         linhas = [nums[i:i + por_pagina] for i in range(0, len(nums), por_pagina)]
         log(msg("log_a_gerar", nome=destino.name, paginas=len(linhas)))
-        doc = _montar(linhas, prep, passo, cancelar, parte.prefixo, parte.cor, tr.marca, tr.qr)
+        doc = _montar(linhas, prep, passo, cancelar, parte.prefixo, parte.cor, tr.marca, tr.qr, tr.assinatura)
         try:
             doc.gravar(destino)
         except Exception as e:
@@ -1324,13 +1340,13 @@ def gerar(tr: Trabalho, prep: Preparado, log: Log = _sem_log,
 
 
 def pagina_previa(prep: Preparado, inicio: int, digitos: int, fim: int | None = None, dpi: int = 160, prefixo: str = "",
-                  cor: tuple | None = None, saltar: tuple = (), marca=None) -> bytes:
+                  cor: tuple | None = None, saltar: tuple = (), marca=None, assinatura: str = "") -> bytes:
     """PNG da 1.a pagina, com os primeiros numeros do intervalo (e, como `pdf_da_previa`, prefixo, cor, saltos e logotipo)."""
-    return png_de_pagina(pdf_da_previa(prep, inicio, digitos, fim, prefixo, cor, saltar, marca), dpi)
+    return png_de_pagina(pdf_da_previa(prep, inicio, digitos, fim, prefixo, cor, saltar, marca, assinatura=assinatura), dpi)
 
 
 def pdf_da_previa(prep: Preparado, inicio: int, digitos: int, fim: int | None = None, prefixo: str = "",
-                  cor: tuple | None = None, saltar: tuple = (), marca=None, qr=None) -> bytes:
+                  cor: tuple | None = None, saltar: tuple = (), marca=None, qr=None, assinatura: str = "") -> bytes:
     """PDF de 1 pagina (bytes) com os primeiros numeros do intervalo: o que `pagina_previa` desenha, mas ainda vetorial
     (a webapp mostra-o no browser com PDF.js). `prefixo`, `cor` e `saltar`: como num pedido com series (ver series.py)."""
     n = prep.por_pagina
@@ -1342,7 +1358,7 @@ def pdf_da_previa(prep: Preparado, inicio: int, digitos: int, fim: int | None = 
     else:
         ultimo = inicio + n - 1 if fim is None else min(fim, inicio + n - 1)
         linhas = linhas_de_numeros(inicio, ultimo, n, largura)[:1]
-    doc = _montar(linhas, prep, prefixo=prefixo, cor=cor, marca=marca, qr=qr)
+    doc = _montar(linhas, prep, prefixo=prefixo, cor=cor, marca=marca, qr=qr, assinatura=assinatura)
     buf = io.BytesIO()
     doc.gravar(buf)
     return buf.getvalue()

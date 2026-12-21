@@ -374,6 +374,14 @@ def _qr_from_fields(c: Campos, request: Request, lg: str) -> tuple | None:
     return (seo.url_publica(request), chave, core.qr.evento_limpo(c.nome), posicao, tamanho)
 
 
+def _assinatura_from_fields(c: Campos, request: Request) -> str:
+    """O endereco do site para o rodape do bilhete (so quando o utilizador liga a caixa; docs/CRESCIMENTO.md)."""
+    if c.assinatura != "1":
+        return ""
+    url = seo.url_publica(request)
+    return url.removeprefix("https://").removeprefix("http://")
+
+
 def _validate(s: SessaoEstado, c: Campos, lg: str, pasta: Path, geracao: bool) -> core.Trabalho:
     """As mesmas verificacoes da app antes de pre-visualizar/gerar; os erros do motor saem como aviso (ErroApi 422)."""
     if s.analise is None or s.analise[0] != "ok":
@@ -410,7 +418,7 @@ async def preview(id_: str, campos: Campos, request: Request, serv: Servico = De
     try:
         r = await serv.motor.curto(trabalhos.previa, str(pasta), s.tpl_nome, s.alg_nome, campos.papel, campos.margem, campos.porfolha,
                                    tr.inicio, tr.fim, tr.digitos, tr.prefixos[0] if tr.prefixos else "", core.series.cor_da_serie(tr, 0) or tr.cor_numeros, tr.saltar, campos.marcas == "1",
-                                   campos.logo_posicao, campos.logo_tamanho, qr)
+                                   campos.logo_posicao, campos.logo_tamanho, qr, _assinatura_from_fields(campos, request))
     except Ocupado:
         raise _busy(lg) from None
     except (asyncio.TimeoutError, BrokenProcessPool) as e:
@@ -485,11 +493,11 @@ async def _internal_generation(serv: Servico, s: SessaoEstado, pasta: Path, args
         g.estado, g.erro = "falhou", ("exc", f"{type(e).__name__}: {e}")
 
 
-def generation_arguments(pasta: Path, s: SessaoEstado, campos: Campos, tr: core.Trabalho, qr: tuple | None) -> tuple:
-    """Os argumentos de `trabalhos.gerar` (partilhado com a API publica em lote)."""
+def generation_arguments(pasta: Path, s: SessaoEstado, campos: Campos, tr: core.Trabalho, qr: tuple | None, assinatura: str = "") -> tuple:
+    """Os argumentos de `trabalhos.gerar` (partilhado com a API publica em lote, que nao passa `assinatura`)."""
     return (str(pasta), s.tpl_nome, s.alg_nome, tr.nome, tr.inicio, tr.fim, tr.por_ficheiro, tr.digitos, campos.papel, campos.margem,
             campos.porfolha, tr.prefixos, tr.saltar, tr.cor_por_serie, campos.marcas == "1", campos.logo_posicao, campos.logo_tamanho,
-            tr.cor_numeros, qr)
+            tr.cor_numeros, qr, assinatura)
 
 
 @router.post("/{id_}/gerar", response_model=Sessao, status_code=202, dependencies=[Depends(heavy)])
@@ -508,7 +516,7 @@ async def generate(id_: str, campos: Campos, request: Request, serv: Servico = D
         for f in (PROGRESSO, CANCELAR):
             (pasta / f).unlink(missing_ok=True)
         s.gerar = Geracao(estado="a_gerar", nome=tr.nome)
-        s.tarefa = asyncio.create_task(_generation(serv, s, pasta, generation_arguments(pasta, s, campos, tr, qr)))
+        s.tarefa = asyncio.create_task(_generation(serv, s, pasta, generation_arguments(pasta, s, campos, tr, qr, _assinatura_from_fields(campos, request))))
     except BaseException:
         serv.motor.geracao = None
         raise

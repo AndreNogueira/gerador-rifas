@@ -128,6 +128,18 @@ CHAVES: dict[str, dict[str, str]] = {
         "id": "Berapa tiket undian yang dibuat dan harganya: target penggalangan, harga tiket, jumlah cetak dengan cadangan, lembar per penjual, dan hadiah versus pemasukan.",
         "vi": "Nên làm bao nhiêu vé bốc thăm, giá bao nhiêu: mục tiêu gây quỹ, giá vé, số in có dự phòng, số tờ mỗi người bán và giải thưởng so với thu nhập.",
     },
+    "d_guia_exemplo": {
+        "ca": "Un exemple resolt de rifa: l'objectiu, el preu, la tirada, les sèries per classe, tres setmanes de venda i el sorteig, amb xifres reals.",
+        "uk": "Розібраний приклад лотереї: мета, ціна, наклад, серія на клас, три тижні продажів і розіграш — з реальними цифрами.",
+        "id": "Contoh undian yang selesai: target, harga, jumlah cetak, seri per kelas, tiga minggu penjualan, dan pengundian, dengan angka nyata.",
+        "vi": "Một ví dụ bốc thăm đã giải: mục tiêu, giá, số lượng in, sê-ri theo lớp, ba tuần bán vé và bốc thăm, với các con số thật.",
+    },
+    "d_guia_comparacao": {
+        "ca": "Com triar entre rifa, venda de pastissos, micromecenatge i quota extra: l'esforç, el rendiment i la rendició de comptes de cada mètode.",
+        "uk": "Як обрати між лотереєю, продажем випічки, краудфандингом і додатковим внеском: зусилля, віддача та звітність кожного способу.",
+        "id": "Cara memilih antara undian, penjualan kue, crowdfunding, dan iuran tambahan: usaha, hasil, dan cara mempertanggungjawabkan tiap metode.",
+        "vi": "Cách chọn giữa bốc thăm, bán bánh, gây quỹ cộng đồng và phí thêm: công sức, lợi nhuận và cách báo cáo của mỗi phương pháp.",
+    },
     "d_precario": {
         "ca": "Generador de llistes de preus per a festes: trieu articles d'un catàleg amb imatges, escriviu els preus en la vostra moneda i imprimiu. Gratuït.",
         "uk": "Генератор прайс-листів для свят: оберіть позиції з каталогу з картинками, впишіть ціни у своїй валюті й надрукуйте. Безкоштовно, без реєстрації.",

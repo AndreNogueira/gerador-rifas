@@ -58,6 +58,7 @@ def test_sem_chave_nao_ha_qr_e_pedi_lo_e_um_aviso(c):
     assert c.post(f"/api/sessoes/{s}/previa", json=CAMPOS).status_code == 200                       # sem QR continua tudo igual
     r = c.get("/V/ABC.DEF", headers={"Accept-Language": "en"})
     assert r.status_code == 404 and "not available" in r.text
+    assert 'href="https://rifas.exemplo.pt/en"' in r.text and "Made with" in r.text                 # ligação de promoção, mesmo sem QR ligado
 
 
 def test_com_chave_a_previa_e_a_geracao_levam_o_qr(c, monkeypatch):
@@ -87,7 +88,10 @@ def test_a_pagina_confirma_um_codigo_emitido_com_o_aviso_e_sem_indexar(c, monkey
     assert r.status_code == 200 and "Código válido" in r.text and "Bilhete A-0001" in r.text and "Rifa: Rifa de Natal" in r.text
     assert "Não prova que o bilhete foi pago" in r.text
     assert r.headers["cache-control"] == "no-store" and "noindex" in r.headers["x-robots-tag"] and 'content="noindex,nofollow"' in r.text
-    assert c.get(f"/v/{_codigo().lower()}", headers={"Accept-Language": "en"}).text.count("Valid code") == 1          # minusculas e noutra lingua
+    assert 'href="https://rifas.exemplo.pt/"' in r.text and "Feito com o Gerador de Rifas" in r.text    # ligação de promoção, pt sem prefixo
+    pagina_en = c.get(f"/v/{_codigo().lower()}", headers={"Accept-Language": "en"}).text
+    assert pagina_en.count("Valid code") == 1          # minusculas e noutra lingua
+    assert 'href="https://rifas.exemplo.pt/en"' in pagina_en and "Made with Raffle Generator" in pagina_en
     sem_evento = c.get(f"/V/{_codigo(evento='')}", headers={"Accept-Language": "pt"}).text
     assert "Código válido" in sem_evento and "Rifa:" not in sem_evento
 
@@ -97,6 +101,7 @@ def test_um_codigo_invalido_ou_alterado_nao_valida(c, monkeypatch, codigo):
     monkeypatch.setenv("VERIFICACAO_CHAVE", CHAVE)
     r = c.get(f"/V/{codigo}" if codigo else "/V/x", headers={"Accept-Language": "pt"})
     assert r.status_code == 404 and "Código inválido ou alterado" in r.text and "Código válido" not in r.text
+    assert "Feito com o Gerador de Rifas" in r.text                                                     # a ligação aparece mesmo com código inválido
     alterado = _codigo()[:-1] + ("A" if _codigo()[-1] != "A" else "B")
     assert c.get(f"/V/{alterado}").status_code == 404
     assert c.get(f"/V/{qr.codigo(b'outra-chave-completamente-diferente', 'x', 'A-', '0001')}").status_code == 404

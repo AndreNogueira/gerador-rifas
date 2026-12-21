@@ -100,6 +100,8 @@ export interface Campos {
   qr: string;
   qr_posicao: string;
   qr_tamanho: string;
+  /** «1» = o endereço do site no rodapé de cada rifa (só templates de uma rifa). */
+  assinatura: string;
 }
 export interface FolhaInfo {
   ativa: boolean;

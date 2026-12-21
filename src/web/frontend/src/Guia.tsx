@@ -17,6 +17,8 @@ export const GUIAS: Record<string, string> = {
   "/sorteio-de-rifa-verificavel": "sorteio",
   "/quantos-bilhetes-de-rifa-fazer": "quantos",
   "/como-fazer-o-precario-de-uma-festa": "precario",
+  "/exemplo-de-rifa-resolvido": "exemplo",
+  "/rifa-ou-outra-forma-de-angariar-fundos": "comparacao",
 };
 
 /**

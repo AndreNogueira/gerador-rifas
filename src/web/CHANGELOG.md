@@ -4,6 +4,38 @@ Tudo o que mudou no Gerador de Rifas, da versão mais recente para a mais antiga
 
 Formato (para quem o edita): `## <versão> — <data>`, depois secções `### Novo`, `### Melhorado` ou `### Corrigido` com itens `- texto`. A primeira versão tem de ser igual a `VERSAO` em `src/web/__init__.py` (um teste verifica-o).
 
+## 4.0.0 — 2026-12-19
+
+### Novo
+- **Guia «exemplo resolvido»**: nova página (`/exemplo-de-rifa-resolvido`) com um caso completo e real, do princípio ao fim — a rifa de Natal de uma escola, com a meta, o preço, a tiragem, as séries por turma, as três semanas de venda e o sorteio, tudo com números concretos.
+- **Guia «rifa ou outra forma de angariar fundos?»**: nova página (`/rifa-ou-outra-forma-de-angariar-fundos`) que compara uma rifa numerada com a venda de bolos, o financiamento coletivo e a quota extra — o trabalho, o retorno e a prestação de contas de cada método — para ajudar a escolher antes de decidir.
+- **Ligação de promoção na página de verificação do QR**: a página que confirma um código do bilhete (`/v/<código>`) passa a mostrar também uma ligação ao site, convidando quem a vê a criar a sua própria rifa grátis.
+- **Assinatura opcional no bilhete**: nova caixa (desligada por omissão) que mostra o endereço do site numa linha pequena no rodapé de cada rifa, para quem fotografa ou guarda o bilhete também encontrar o gerador.
+- **Nova página inicial**: a página `/` passa a explicar o serviço (o que é, como funciona, para quem é) e a convidar a criar a rifa; o gerador em si muda para `/criar`. Os URLs antigos continuam a funcionar, redirecionados para o sítio certo.
+- **Menu superior reorganizado**: ocupa agora toda a largura do cabeçalho, com as ligações agrupadas por «Criar», «Aprender» e «Ferramentas»; em ecrãs estreitos continua tudo acessível pelo menu hambúrguer.
+- **Aviso de cookies**: a língua, o tema e o contraste passam a guardar-se em cookies (antes só no browser, sem aviso); aparece só da primeira vez que uma escolha é guardada, não tapa a página, e pode ser esquecido a qualquer momento.
+- **Calendário de atividades**: nova ferramenta para planear vários dias da semana, cada um com a sua configuração (período do dia, dias que não contam), pronta a imprimir.
+- **Etiquetas numeradas com template próprio**: além das etiquetas fixas de 24 por folha A4, agora é possível escolher o tamanho e o formato das etiquetas e tê-las numeradas automaticamente, aproveitando o máximo de cada folha.
+- **Blog**: novo índice em `/blog`, nas 23 línguas, com o primeiro artigo publicado e mais a caminho a partir dos vídeos do canal de YouTube.
+- **Cartaz da festa**: novo gerador de cartazes em A4, A3 ou A2 a partir do preçário, com o programa da festa e imagem de fundo própria.
+- **Ler o número sorteado em voz alta**: botão na página do Sorteio que lê o resultado em voz alta no browser, útil em salões ruidosos.
+- **Cartão do vencedor**: PDF de 1 página com o prémio, o número sorteado e o código QR de verificação, pronto para mostrar no momento do sorteio.
+- **Ficha de encomenda para a gráfica**: PDF de 1 página com as especificações do lote (quantidade, tamanho do papel, cor dos números, acabamento sugerido), para entregar a uma gráfica.
+- **Mensagem pronta para WhatsApp**: a partir do número do bilhete e da hora do sorteio, um botão compõe o texto para o comprador e abre o WhatsApp já preenchido — tudo no browser, sem guardar nada.
+- **Reconciliação de vendas em numerário**: na calculadora de rentabilidade, uma nova secção compara o dinheiro entregue pelo vendedor com os bilhetes que vendeu e mostra a diferença.
+- **Rifa com vários prémios**: cada prémio sorteia-se com a sua própria semente verificável, sem repetir números já saídos aos prémios anteriores.
+- **API pública: adesão self-service**: um formulário próprio pede uma chave com quota pequena, sem ter de contactar o dono (as chaves continuam a poder ser aprovadas ou recusadas no painel de administração).
+- **API pública: callback no fim do lote**: em vez de só consultar o estado periodicamente, é possível indicar um `callback_url` a avisar quando o lote terminar.
+- **API pública: janela de pedidos, chave de idempotência, validação sem custo, vales e etiquetas por lote**: o pedido de um lote aceita agora `Idempotency-Key` (evita duplicar ao repetir após uma falha de rede), um modo de validação sem gastar quota, e passa a aceitar vales e etiquetas, não só rifas numeradas.
+
+### Melhorado
+- **Tutorial e Ajuda unificados** numa só secção coerente, mais fácil de navegar.
+- **Painel de administração**: a tabela de registos diários passa a ser paginada, da mais recente para a mais antiga.
+- **Emails do relatório unificados**: as três cadências (diário, semanal, mensal) passam a partilhar o mesmo gerador de HTML; mais países aparecem com nome nas estatísticas e mais robôs são reconhecidos pelo nome em vez de caírem todos em «outro».
+- **Estimativa de folhas de papel**: o resumo, antes de gerar, passa a dizer quantas folhas A4 o lote vai usar (só no modo folha, sem template).
+- **Aviso da licença**: o primeiro passo do gerador mostra agora um lembrete para confirmar a licença da rifa junto da autoridade competente.
+- **API pública: cabeçalhos de limite de pedidos** (`X-RateLimit-Remaining`, `X-RateLimit-Reset`) em todas as respostas, não só ao chegar ao limite.
+
 ## 3.104.0 — 2026-12-04
 
 ### Novo

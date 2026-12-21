@@ -2,6 +2,38 @@
 
 Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty, krótsze. Pełny tekst jest po portugalsku.
 
+## 4.0.0 — 2026-12-19
+
+### Nowości
+- **Przewodnik «rozwiązany przykład»**: nowa strona (`/exemplo-de-rifa-resolvido`) z pełnym, prawdziwym przypadkiem od początku do końca — szkolna loteria bożonarodzeniowa, z celem, ceną, nakładem, serią na klasę, trzema tygodniami sprzedaży i losowaniem, wszystko z prawdziwymi liczbami.
+- **Przewodnik «loteria czy inny sposób»**: nowa strona (`/rifa-ou-outra-forma-de-angariar-fundos`) porównująca loterię z kiermaszem ciast, crowdfundingiem i dodatkową składką — pracę, zwrot i rozliczenie każdej metody.
+- **Link promocyjny na stronie weryfikacji kodu QR**: strona potwierdzająca kod losu (`/v/<kod>`) pokazuje teraz również link do strony, zapraszając do stworzenia własnej loterii za darmo.
+- **Opcjonalny podpis na losie**: nowe pole wyboru (domyślnie wyłączone), które pokazuje adres strony w małej linijce u dołu każdego losu, aby ten, kto go sfotografuje lub zachowa, też znalazł generator.
+- **Nowa strona główna**: `/` wyjaśnia teraz usługę; generator przenosi się na `/criar`, ze przekierowaniami ze starych linków.
+- **Przeorganizowane górne menu** według kategorii (Twórz, Ucz się, Narzędzia), teraz na całą szerokość nagłówka.
+- **Informacja o plikach cookie**: język, motyw i kontrast są teraz zapisywane w plikach cookie, z dyskretnym komunikatem za pierwszym razem.
+- **Kalendarz aktywności**: nowe narzędzie do planowania kilku dni tygodnia, każdy z własną konfiguracją.
+- **Numerowane etykiety z własnym szablonem**: rozmiar i format do wyboru, automatyczna numeracja.
+- **Blog** pod `/blog`, w 23 językach, z pierwszym opublikowanym artykułem.
+- **Plakat imprezy**: nowy generator w A4/A3/A2 na bazie cennika, z programem wydarzenia.
+- **Odczytanie wylosowanego numeru na głos**: przycisk na stronie Losowania.
+- **Karta zwycięzcy**: PDF z nagrodą, wylosowanym numerem i kodem QR do weryfikacji.
+- **Karta zamówienia dla drukarni**: jednostronicowy PDF ze specyfikacją partii.
+- **Gotowa wiadomość na WhatsApp** do kupującego, z numerem losu i godziną losowania.
+- **Rozliczenie sprzedaży gotówkowej** w kalkulatorze rentowności.
+- **Loteria z kilkoma nagrodami**, każda z własnym, weryfikowalnym ziarnem.
+- **API: samoobsługowe dołączanie** do kluczy z małym limitem, bez kontaktu z właścicielem.
+- **API: callback po zakończeniu partii**, zamiast tylko okresowego odpytywania.
+- **API: okno żądań, klucz idempotencji, walidacja bez kosztu, bony i etykiety w partii**.
+
+### Ulepszono
+- **Samouczek i Pomoc połączone** w jedną sekcję.
+- **Panel administracyjny**: tabela dziennych rekordów jest teraz stronicowana.
+- **Ujednolicone e-maile raportu**; więcej krajów i botów pojawia się z nazwą w statystykach.
+- **Szacunek liczby arkuszy papieru** w podsumowaniu, przed generowaniem.
+- **Informacja o licencji** w pierwszym kroku generatora.
+- **API: nagłówki limitu żądań** we wszystkich odpowiedziach.
+
 ## 3.104.0 — 2026-12-04
 
 ### Nowości

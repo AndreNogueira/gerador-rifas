@@ -2,6 +2,38 @@
 
 Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en punten, korter. De volledige tekst is in het Portugees.
 
+## 4.0.0 — 2026-12-19
+
+### Nieuw
+- **Uitgewerkt-voorbeeldgids**: nieuwe pagina (`/exemplo-de-rifa-resolvido`) met een volledig, echt geval van begin tot eind — de kersttombola van een school, met het doel, de prijs, de oplage, een serie per klas, drie weken verkoop en de trekking, alles met echte cijfers.
+- **Gids «loterij of andere manier»**: nieuwe pagina (`/rifa-ou-outra-forma-de-angariar-fundos`) die een loterij vergelijkt met een cake sale, crowdfunding en extra contributie — de moeite, opbrengst en verantwoording van elke methode.
+- **Promotielink op de QR-controlepagina**: de pagina die de code van een lot bevestigt (`/v/<code>`) toont nu ook een link naar de site, met een uitnodiging om gratis je eigen loterij te maken.
+- **Optionele handtekening op het lot**: nieuw selectievakje (standaard uit) dat het adres van de site in een kleine regel onderaan elk lot toont, zodat wie het lot fotografeert of bewaart de generator ook vindt.
+- **Nieuwe startpagina**: `/` legt nu de dienst uit; de generator verhuist naar `/criar`, met omleidingen vanaf oude links.
+- **Herschikt bovenmenu** per categorie (Maken, Leren, Hulpmiddelen), nu over de volle breedte van de header.
+- **Cookiemelding**: taal, thema en contrast worden nu in cookies bewaard, met een discrete melding de eerste keer.
+- **Activiteitenkalender**: nieuw hulpmiddel om meerdere dagen van de week te plannen, elk met zijn eigen instellingen.
+- **Genummerde etiketten met eigen sjabloon**: grootte en formaat naar keuze, automatische nummering.
+- **Blog** op `/blog`, in 23 talen, met het eerste gepubliceerde artikel.
+- **Feestposter**: nieuwe generator in A4/A3/A2 vanuit de prijslijst, met het programma van het evenement.
+- **Het getrokken nummer laten voorlezen**: knop op de pagina van de Trekking.
+- **Winnaarskaart**: pdf met de prijs, het getrokken nummer en de verificatie-QR-code.
+- **Bestelformulier voor de drukkerij**: pdf van 1 pagina met de specificaties van de partij.
+- **Kant-en-klaar WhatsApp-bericht** aan de koper, met het lotnummer en het tijdstip van de trekking.
+- **Contante-verkoopafstemming** in de rendementscalculator.
+- **Loterij met meerdere prijzen**, elk met zijn eigen controleerbare kiemgetal.
+- **API: self-service aanmelding** voor sleutels met een klein quotum, zonder de eigenaar te contacteren.
+- **API: callback aan het einde van de batch**, in plaats van alleen periodiek navragen.
+- **API: verzoekvenster, idempotentiesleutel, gratis validatie, waardebonnen en etiketten per batch**.
+
+### Verbeterd
+- **Tutorial en Hulp samengevoegd** tot één sectie.
+- **Beheerpaneel**: tabel met dagelijkse registraties nu gepagineerd.
+- **Rapport-e-mails samengevoegd**; meer landen en bots verschijnen met naam in de statistieken.
+- **Schatting van papiervellen** in de samenvatting, vóór het genereren.
+- **Vergunningsmelding** in de eerste stap van de generator.
+- **API: verzoeklimiet-headers** in alle antwoorden.
+
 ## 3.104.0 — 2026-12-04
 
 ### Nieuw

@@ -407,6 +407,46 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "응모권은 몇 장, 얼마로 만들까: 모금 목표, 응모권 가격, 여유 있는 인쇄 수량, 판매자별 용지 수, 경품과 수입의 비교.",
         "hi": "कितने रैफ़ल टिकट बनाएँ और किस दाम पर: जुटाने का लक्ष्य, टिकट का दाम, गुंजाइश के साथ छपाई, हर विक्रेता के पन्ने और इनाम बनाम आमदनी।",
     },
+    "d_guia_exemplo": {
+        "pt": "Exemplo resolvido de uma rifa: a meta, o preço, a tiragem, as séries por turma, as três semanas de venda e o sorteio, com números reais.",
+        "en": "A worked raffle example: the goal, the price, the print run, series per class, three weeks of selling and the draw, with real numbers.",
+        "es": "Un ejemplo resuelto de rifa: la meta, el precio, la tirada, las series por clase, tres semanas de venta y el sorteo, con cifras reales.",
+        "fr": "Un exemple résolu de tombola : l'objectif, le prix, le tirage, une série par classe, trois semaines de vente et le tirage, avec de vrais chiffres.",
+        "de": "Ein durchgerechnetes Tombola-Beispiel: Ziel, Preis, Auflage, Serie pro Klasse, drei Wochen Verkauf und die Ziehung, mit echten Zahlen.",
+        "it": "Un esempio risolto di lotteria: l'obiettivo, il prezzo, la tiratura, una serie per classe, tre settimane di vendita e l'estrazione, con numeri reali.",
+        "nl": "Een uitgewerkt tombolavoorbeeld: het doel, de prijs, de oplage, een serie per klas, drie weken verkoop en de trekking, met echte cijfers.",
+        "pl": "Rozwiązany przykład loterii: cel, cena, nakład, seria na klasę, trzy tygodnie sprzedaży i losowanie, z prawdziwymi liczbami.",
+        "sv": "Ett löst lotteriexempel: målet, priset, upplagan, en serie per klass, tre veckors försäljning och dragningen, med riktiga siffror.",
+        "cs": "Vyřešený příklad tomboly: cíl, cena, náklad, série na třídu, tři týdny prodeje a losování, se skutečnými čísly.",
+        "ro": "Un exemplu rezolvat de tombolă: obiectivul, prețul, tirajul, o serie pe clasă, trei săptămâni de vânzare și tragerea, cu cifre reale.",
+        "el": "Ένα λυμένο παράδειγμα λαχειοφόρου: ο στόχος, η τιμή, η παραγωγή, μία σειρά ανά τμήμα, τρεις εβδομάδες πωλήσεων και η κλήρωση, με πραγματικούς αριθμούς.",
+        "ru": "Разобранный пример лотереи: цель, цена, тираж, серия на класс, три недели продаж и розыгрыш — с реальными цифрами.",
+        "tr": "Çözümlü bir çekiliş örneği: hedef, fiyat, baskı sayısı, sınıf başına seri, üç haftalık satış ve çekiliş, gerçek sayılarla.",
+        "zh": "一个完整的抽奖案例：目标、定价、印量、每班一个系列、三周销售和开奖，均为真实数字。",
+        "ja": "解決済みの抽選会の例：目標、価格、印刷部数、クラスごとのシリーズ、3週間の販売、そして抽選まで、実際の数字で。",
+        "ko": "해결된 추첨 예시: 목표, 가격, 발행 수, 반별 시리즈, 3주간의 판매, 그리고 추첨까지 실제 숫자로 보여줍니다.",
+        "hi": "एक हल किया गया रैफ़ल उदाहरण: लक्ष्य, दाम, छपाई, हर कक्षा की सीरीज़, तीन हफ़्तों की बिक्री और ड्रॉ — असली आंकड़ों के साथ।",
+    },
+    "d_guia_comparacao": {
+        "pt": "Como escolher entre rifa, venda de bolos, financiamento coletivo e quota extra: o trabalho, o retorno e a prestação de contas de cada método.",
+        "en": "How to choose between a raffle, a bake sale, crowdfunding and extra dues: the effort, the return and the accountability of each method.",
+        "es": "Cómo elegir entre rifa, venta de pasteles, crowdfunding y cuota extra: el esfuerzo, el rendimiento y la rendición de cuentas de cada método.",
+        "fr": "Comment choisir entre tombola, vente de gâteaux, financement participatif et cotisation extra : effort, rendement et reddition de comptes.",
+        "de": "Wie man zwischen Tombola, Kuchenverkauf, Crowdfunding und Zusatzbeitrag wählt: Aufwand, Ertrag und Rechenschaft jeder Methode.",
+        "it": "Come scegliere tra lotteria, vendita di dolci, crowdfunding e quota extra: impegno, resa e rendicontazione di ciascun metodo.",
+        "nl": "Hoe kiezen tussen loterij, cake sale, crowdfunding en extra contributie: de moeite, opbrengst en verantwoording van elke methode.",
+        "pl": "Jak wybrać między loterią, kiermaszem ciast, crowdfundingiem a dodatkową składką: praca, zwrot i rozliczenie każdej metody.",
+        "sv": "Hur man väljer mellan lotteri, kakförsäljning, crowdfunding och extra avgift: insats, avkastning och redovisning för varje metod.",
+        "cs": "Jak vybrat mezi tombolou, prodejem koláčů, crowdfundingem a mimořádným příspěvkem: práce, výnos a vyúčtování každé metody.",
+        "ro": "Cum alegi între tombolă, vânzare de prăjituri, crowdfunding și cotizație extra: efortul, randamentul și modul de a da socoteală.",
+        "el": "Πώς να επιλέξετε ανάμεσα σε λαχειοφόρο, πώληση γλυκών, crowdfunding και έκτακτη συνδρομή: προσπάθεια, απόδοση και λογοδοσία κάθε μεθόδου.",
+        "ru": "Как выбрать между лотереей, продажей выпечки, краудфандингом и дополнительным взносом: усилия, отдача и отчётность каждого способа.",
+        "tr": "Çekiliş, kek satışı, kitle fonlaması ve ek aidat arasında nasıl seçim yapılır: her yöntemin emeği, getirisi ve hesap verme şekli.",
+        "zh": "如何在抽奖、义卖蛋糕、众筹和额外会费之间选择：各方法所需精力、收益和交代账目的方式。",
+        "ja": "くじ引き、お菓子の販売、クラウドファンディング、臨時会費のどれを選ぶか：それぞれの手間、見返り、報告方法を比較。",
+        "ko": "추첨, 빵 판매, 크라우드펀딩, 추가 회비 중 어떤 것을 고를까: 각 방법의 수고, 수익, 결산 방식을 비교합니다.",
+        "hi": "रैफ़ल, केक बिक्री, क्राउडफंडिंग और अतिरिक्त शुल्क में से कैसे चुनें: हर तरीके की मेहनत, रिटर्न और हिसाब देने का तरीका।",
+    },
     "d_precario": {
         "pt": "Monte o preçário da sua festa: escolha artigos de um catálogo com imagens, escreva os preços na moeda do seu país e imprima. Grátis, sem registo.",
         "en": "Price list generator for events: pick items from a catalogue with pictures, type the prices in your country's currency and print. Free, no sign-up.",
@@ -729,6 +769,10 @@ CHAVES["t_inicio"]["pt-br"] = "{app}: bilhetes numerados em PDF feitos no Canva"
 CHAVES["d_video"]["pt-br"] = "Veja no vídeo como gerar bilhetes de rifa numerados em PDF, do modelo do Canva até o PDF pronto para imprimir."
 CHAVES["d_guia_escolas"]["pt-br"] = (
     "Guia da rifa da escola: desenhe os bilhetes, uma série por turma, imprima, acompanhe as vendas e encerre com um sorteio que as famílias conferem."
+)
+# o mesmo problema do d_guia_escolas: a descricao do exemplo resolvido tambem nao tinha palavra do glossario para trocar
+CHAVES["d_guia_exemplo"]["pt-br"] = (
+    "Veja um caso real de rifa de Natal numa escola, com a meta, o preço, a tiragem, as séries por turma, as vendas e o resultado do sorteio."
 )
 
 # Os textos editados no painel (guardados na base de dados, `seo_bd.py`): (chave, lingua) -> texto. Mandam sobre os de cima, que continuam a ser o

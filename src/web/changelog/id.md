@@ -2,6 +2,38 @@
 
 Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, lebih singkat. Teks lengkapnya dalam bahasa Portugis.
 
+## 4.0.0 — 2026-12-19
+
+### Baru
+- **Panduan contoh selesai**: halaman baru (`/exemplo-de-rifa-resolvido`) dengan kasus nyata dan lengkap dari awal sampai akhir — undian Natal sebuah sekolah, dengan target, harga, jumlah cetak, seri per kelas, tiga minggu penjualan dan pengundian, semuanya dengan angka nyata.
+- **Panduan «undian atau cara lain»**: halaman baru (`/rifa-ou-outra-forma-de-angariar-fundos`) yang membandingkan undian dengan penjualan kue, crowdfunding, dan iuran tambahan — usaha, hasil, dan pertanggungjawaban tiap metode.
+- **Tautan promosi di halaman verifikasi QR**: halaman yang mengonfirmasi kode tiket (`/v/<kode>`) kini juga menampilkan tautan ke situs, mengajak siapa pun yang melihatnya untuk membuat undian sendiri secara gratis.
+- **Tanda tangan opsional di tiket**: kotak centang baru (dinonaktifkan secara default) yang menampilkan alamat situs dalam baris kecil di footer setiap tiket, agar siapa pun yang memotret atau menyimpan tiket juga menemukan generatornya.
+- **Halaman beranda baru**: `/` kini menjelaskan layanan ini; generator pindah ke `/criar`, dengan pengalihan dari tautan lama.
+- **Menu atas yang ditata ulang** berdasarkan kategori (Buat, Pelajari, Alat), kini selebar header.
+- **Pemberitahuan cookie**: bahasa, tema, dan kontras kini disimpan dalam cookie, dengan pemberitahuan ringkas pertama kali.
+- **Kalender kegiatan**: alat baru untuk merencanakan beberapa hari dalam seminggu, masing-masing dengan pengaturannya sendiri.
+- **Label bernomor dengan templat sendiri**: ukuran dan format dapat dipilih, penomoran otomatis.
+- **Blog** di `/blog`, dalam 23 bahasa, dengan artikel pertama terbit.
+- **Poster acara**: generator baru dalam A4/A3/A2 dari daftar harga, dengan susunan acara.
+- **Membacakan nomor yang terundi**: tombol di halaman Pengundian.
+- **Kartu pemenang**: PDF berisi hadiah, nomor yang terundi, dan kode QR verifikasi.
+- **Lembar pesanan untuk percetakan**: PDF satu halaman berisi spesifikasi lot.
+- **Pesan siap pakai untuk WhatsApp** ke pembeli, dengan nomor tiket dan waktu pengundian.
+- **Rekonsiliasi penjualan tunai** pada kalkulator profitabilitas.
+- **Undian dengan beberapa hadiah**, masing-masing dengan benih yang dapat diverifikasi sendiri.
+- **API: pendaftaran mandiri** untuk kunci dengan kuota kecil, tanpa menghubungi pemilik.
+- **API: callback di akhir batch**, bukan hanya pemeriksaan berkala.
+- **API: jendela permintaan, kunci idempotensi, validasi tanpa biaya, serta voucher dan label per batch**.
+
+### Ditingkatkan
+- **Tutorial dan Bantuan disatukan** menjadi satu bagian.
+- **Panel admin**: tabel catatan harian kini berhalaman.
+- **Email laporan disatukan**; lebih banyak negara dan bot muncul dengan nama di statistik.
+- **Perkiraan lembar kertas** pada ringkasan, sebelum membuat.
+- **Pemberitahuan lisensi** pada langkah pertama generator.
+- **API: header batas permintaan** pada semua respons.
+
 ## 3.104.0 — 2026-12-04
 
 ### Baru
