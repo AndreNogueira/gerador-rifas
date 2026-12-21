@@ -774,6 +774,11 @@ CHAVES["d_guia_escolas"]["pt-br"] = (
 CHAVES["d_guia_exemplo"]["pt-br"] = (
     "Veja um caso real de rifa de Natal numa escola, com a meta, o preço, a tiragem, as séries por turma, as vendas e o resultado do sorteio."
 )
+# o mesmo problema outra vez: a descricao da nova pagina inicial (landing, B5b) nao tinha palavra do glossario para trocar,
+# e saia igual em pt e pt-br (issue #219, M7.description.duplicate_across_urls)
+CHAVES["d_landing"]["pt-br"] = (
+    "Transforme seu modelo do Canva em números de rifa prontos para imprimir em PDF. Grátis, sem conta — para associações, escolas e clubes."
+)
 
 # Os textos editados no painel (guardados na base de dados, `seo_bd.py`): (chave, lingua) -> texto. Mandam sobre os de cima, que continuam a ser o
 # valor por omissao e o recurso se a base estiver em baixo ou o texto editado nao servir. Substitui-se o dicionario inteiro (nunca se muda no sitio).
