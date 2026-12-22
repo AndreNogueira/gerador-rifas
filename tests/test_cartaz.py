@@ -206,7 +206,7 @@ def test_um_ficheiro_estragado_da_err_pedido_ficheiro(dados):
 def test_o_texto_do_painel_le_se_bem_sobre_o_fundo_cheio_em_todos_os_temas(id_):
     d = cz.POR_ID[id_]
     assert precario._contraste(cz._cor_sobre(d.principal), d.principal) >= 4.5
-    assert precario._contraste(cz._cor_suave_sobre(d.principal), d.principal) >= 2.2
+    assert precario._contraste(cz._cor_suave_sobre(d.principal), d.principal) >= 4.5
     assert precario._contraste(cz._cor_realce_sobre(d, d.principal), d.principal) >= 3.0
 
 
@@ -216,8 +216,15 @@ def test_com_imagem_de_fundo_o_texto_do_painel_le_se_bem_sobre_o_papel_do_tema(i
     desenha por baixo), não `d.principal`."""
     d = cz.POR_ID[id_]
     assert precario._contraste(cz._cor_sobre(d.papel), d.papel) >= 4.5
-    assert precario._contraste(cz._cor_suave_sobre(d.papel), d.papel) >= 2.2
+    assert precario._contraste(cz._cor_suave_sobre(d.papel), d.papel) >= 4.5
     assert precario._contraste(cz._cor_realce_sobre(d, d.papel), d.papel) >= 3.0
+
+
+@pytest.mark.parametrize("cor", ["#000000", "#ffffff", "#808080", "#767676", "#ffff00", "#0000ff", "#ff0000", "#00a0a0"])
+def test_o_texto_secundario_le_se_tambem_sobre_as_cores_escolhidas_por_quem_usa(cor):
+    d = cz._desenho(Cartaz(titulo="x", cores=(cor, "", "")))
+    suave = cz._cor_suave_sobre(d.principal)
+    assert all(0.0 <= v <= 1.0 for v in suave) and precario._contraste(suave, d.principal) >= 4.5
 
 
 def test_as_cores_escolhidas_mudam_o_contraste_calculado_sobre_elas():

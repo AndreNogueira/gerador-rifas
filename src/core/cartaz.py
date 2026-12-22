@@ -134,9 +134,10 @@ def _cor_sobre(rgb_fundo):
 
 
 def _cor_suave_sobre(rgb_fundo):
-    """Um cinza (claro ou escuro, conforme o fundo) com pelo menos 2,2:1 de contraste: para texto secundário sobre `rgb_fundo`."""
+    """Um cinza (claro ou escuro, conforme o fundo) com pelo menos 4,5:1 de contraste (WCAG AA): para texto secundário sobre
+    `rgb_fundo`. Um cartaz lê-se ao longe: o nome da associação e as linhas livres não se podem perder no fundo."""
     alvo, cor, k = _cor_sobre(rgb_fundo), (0.5, 0.5, 0.5), 0.0
-    while precario._contraste(cor, rgb_fundo) < 2.2 and k < 1.0:
+    while precario._contraste(cor, rgb_fundo) < 4.5 and k < 1.0:
         k += 0.1
         cor = precario._misturar((0.5, 0.5, 0.5), alvo, k)
     return cor
