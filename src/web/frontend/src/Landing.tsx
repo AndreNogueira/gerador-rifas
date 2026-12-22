@@ -2,10 +2,12 @@ import { useEffect, useState } from "react";
 import { api, type PerguntaFrequente } from "./api";
 import { OutrosGuias, useGuias } from "./IndiceGuias";
 import { useI18n } from "./i18n";
+import { Icone } from "./icones";
+import { Partilhar } from "./Partilhar";
 import { Ligacao } from "./rota";
 
 // as mesmas de `guias.PARA_PUBLICOS` (src/web/guias/__init__.py): os guias por público, para os cartões de "casos de uso".
-// O valor é o desenho da galeria que ilustra cada um (`public/landing/bilhete-<id>.webp`, `scripts/gerar_imagens_landing.py`).
+// O valor é o desenho da galeria que ilustra cada um (`public/landing/bilhete-<id>-<lg>.webp`, `scripts/gerar_imagens_landing.py`).
 const CASOS_DE_USO: Record<string, string> = {
   escolas: "escola",
   associacoes: "festival",
@@ -28,12 +30,13 @@ const DESENHOS = [
   { id: "cinema", nome: "Cinema" },
 ] as const;
 
-/** Um bilhete da galeria. Com dimensões fixas (a página não salta) e `lazy`: só a folha do topo se carrega logo (LCP, issue #225). */
+/** Um bilhete da galeria, com o texto na língua da página. Com dimensões fixas (a página não salta) e `lazy`: só a folha do topo se carrega logo (LCP, issue #225). */
 function Bilhete({ id, alt }: { id: string; alt: string }) {
+  const { lingua } = useI18n();
   return (
     <img
       className="landing-bilhete"
-      src={`/landing/bilhete-${id}.webp`}
+      src={`/landing/bilhete-${id}-${lingua}.webp`}
       alt={alt}
       width={576}
       height={ALTURA_BILHETE}
@@ -68,7 +71,7 @@ function usePerguntasTeaser(): PerguntaFrequente[] | null {
  * agora em "/criar"). Reforçada nas issues #223/#228 a partir da pesquisa de palavras-chave e da maqueta aprovada: hero,
  * «como funciona» em 3 passos, destaques, casos de uso (ligados aos guias reais de `guias.PARA_PUBLICOS`, não a uma lista
  * genérica) e um resumo da FAQ. As imagens (`public/landing/`, `scripts/gerar_imagens_landing.py`) são do próprio produto: a
- * folha numerada no topo, um recorte da ferramenta por passo (por língua) e desenhos da galeria. O título vem de
+ * folha numerada no topo, um recorte da ferramenta por passo e desenhos da galeria, tudo por língua. O título vem de
  * `/api/textos` (`web_lp_nome`), como as outras páginas (`App.tsx`). O servidor já manda o mesmo conteúdo no HTML estático
  * para quem não corre JavaScript (`seo._body_landing`); esta versão é a que o React monta por cima.
  */
@@ -96,7 +99,7 @@ export function Landing() {
           </div>
           <img
             className="landing-folha"
-            src="/landing/folha.webp"
+            src={`/landing/folha-${lingua}.webp`}
             alt={t("web_lp_img_folha")}
             width={640}
             height={906}
@@ -207,6 +210,27 @@ export function Landing() {
               {t("web_lp_cta")}
             </Ligacao>
           </p>
+        </section>
+
+        <section className="landing-participar" data-testid="landing-participar">
+          <div>
+            <h2>{t("web_partilhar")}</h2>
+            <p>{t("web_partilhar_chamada")}</p>
+            <Partilhar variante="pagina" />
+          </div>
+          <div>
+            <h2>{t("web_comentarios")}</h2>
+            <p>{t("web_op_intro", { app: t("app_nome") })}</p>
+            <p className="guia-ligacoes">
+              <Ligacao para="/opiniao" className="botao" data-testid="landing-comentar">
+                <Icone nome="comentario" />
+                {t("web_com_escrever")}
+              </Ligacao>
+              <Ligacao para="/comentarios" className="botao secundario">
+                {t("web_comentarios")}
+              </Ligacao>
+            </p>
+          </div>
         </section>
 
         <p className="guia-ligacoes landing-ligacoes">

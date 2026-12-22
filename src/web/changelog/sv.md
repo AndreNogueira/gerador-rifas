@@ -36,7 +36,7 @@
 - **API: rubriker för förfrågningsgräns** i alla svar.
 - **Varning om snart utgången session**: i steget "Skapa" varnar en diskret notis när bara några minuter återstår innan sessionen upphör på grund av inaktivitet, med en knapp för att fortsätta utan att förlora arbetet.
 - **Mer utförlig startsida**: landningssidan ("/") får ett avsnitt "så här fungerar det" i 3 steg, höjdpunkter (verifierbar dragning, serier och färger, 22 språk, inget konto eller vattenstämpel), användningsfall länkade till de riktiga guiderna (skolor, föreningar, klubbar, brandkårer, fester, kyrkor) och en sammanfattning av vanliga frågor, före den sista uppmaningen att skapa lotteriet.
-- **Startsida med bilder**: det numrerade arket, en vy av verktyget i varje steg och designer ur galleriet; kortare texter, gränsen på 30 000 nummer rätt angiven och en sista knapp som syns bra.
+- **Startsida med bilder**: det numrerade arket, en vy av verktyget i varje steg och designer ur galleriet; kortare texter, gränsen på 30 000 nummer rätt angiven och en sista knapp som syns bra. Bilderna visas på det valda språket (även exempellotterna och bilden som syns när länken delas), och det finns en plats för att dela i sociala medier och lämna en kommentar.
 
 ## 3.104.0 — 2026-12-04
 

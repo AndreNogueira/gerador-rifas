@@ -15,8 +15,9 @@ def _desenhos() -> set[str]:
     return set(re.findall(r': "([a-z]+)"', casos)) | set(re.findall(r'\{ id: "([a-z]+)"', LANDING))
 
 
-ESPERADAS = {"folha.webp": (640, 906, 90_000)}
-ESPERADAS |= {f"bilhete-{d}.webp": (576, 167, 20_000) for d in _desenhos()}
+ESPERADAS = {f"folha-{lg}.webp": (640, 906, 60_000) for lg in i18n.LINGUAS}
+ESPERADAS |= {f"bilhete-{d}-{lg}.webp": (576, 167, 20_000) for d in _desenhos() for lg in i18n.LINGUAS}
+ESPERADAS |= {f"partilha-{lg}.jpg": (1200, 630, 150_000) for lg in i18n.LINGUAS}
 ESPERADAS |= {f"passo-{n}-{lg}.webp": (688, 412, 25_000) for n in (1, 2, 3) for lg in i18n.LINGUAS}
 
 
@@ -31,5 +32,6 @@ def test_sao_leves_e_tem_as_dimensoes_declaradas(nome):
     largura, altura, maximo = ESPERADAS[nome]
     assert (PASTA / nome).stat().st_size <= maximo
     with Image.open(PASTA / nome) as im:
-        assert (im.format, im.width, im.height) == ("WEBP", largura, altura)
-    assert f"width={{{largura}}}" in LANDING
+        assert (im.format, im.width, im.height) == ("JPEG" if nome.endswith(".jpg") else "WEBP", largura, altura)
+    if not nome.startswith("partilha-"):
+        assert f"width={{{largura}}}" in LANDING

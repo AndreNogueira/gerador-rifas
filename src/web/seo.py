@@ -26,7 +26,6 @@ from . import VERSAO, blog, changelog, config, faq, glossario, guias, textos_leg
 from .seo_textos import LOCALE_OG, sobreposto, texto
 
 NOME = "Gerador de Rifas"           # o nome em portugues; em cada lingua vem de `app_nome` (ver `_app_name`)
-IMAGEM = "/og-imagem.png"           # 1200x630, em frontend/public
 MARCADOR_CABECALHO = "<!--seo:cabecalho-->"
 MARCADOR_CORPO = "<!--seo:corpo-->"
 LINGUAS_URL = tuple(lg for lg in i18n.LINGUAS if lg != "pt")      # as que tem prefixo no URL (/en/..); o portugues e o URL sem prefixo
@@ -152,6 +151,11 @@ def _body_home(lg: str) -> str:
     )
 
 
+def _share_image(lg: str) -> str:
+    """A imagem 1200x630 que as redes sociais mostram ao partilhar uma ligação, com o texto nessa língua (`pnpm imagens-landing`)."""
+    return f"/landing/partilha-{lg}.jpg"
+
+
 def _body_landing(lg: str) -> str:
     """O corpo de `/` (B5b, reforçado nas issues #223/#228): a página inicial explicativa — introdução, «como funciona»
     em 3 passos, destaques, casos de uso (ligados aos guias reais de `guias.PARA_PUBLICOS`), um resumo da FAQ e um
@@ -176,7 +180,7 @@ def _body_landing(lg: str) -> str:
     cta = f'<p><a href="{_escaped_path(lg, "/criar")}"><strong>{_t("web_lp_cta")}</strong></a></p>'
     return (
         f"<h1>{_t('web_lp_nome')}</h1><p>{_t('web_lp_texto')}</p>{cta}"
-        f'<p><img src="/landing/folha.webp" alt="{_t("web_lp_img_folha")}" width="640" height="906" fetchpriority="high"></p>'
+        f'<p><img src="/landing/folha-{lg}.webp" alt="{_t("web_lp_img_folha")}" width="640" height="906" fetchpriority="high"></p>'
         f"<section><h2>{_t('web_lp_como_titulo')}</h2><p>{_t('web_lp_como_subtitulo')}</p><ol>{passos}</ol></section>"
         f"<section><h2>{_t('web_lp_galeria_titulo')}</h2><p>{_t('web_lp_galeria_texto')}</p></section>"
         f"<section><h2>{_t('web_lp_destaques_titulo')}</h2><p>{_t('web_lp_destaques_subtitulo')}</p><ul>{destaques}</ul></section>"
@@ -184,6 +188,8 @@ def _body_landing(lg: str) -> str:
         f'<section><h2>{_t("web_faq")}</h2><ul>{faq_itens}</ul>'
         f'<p><a href="{_escaped_path(lg, "/perguntas-frequentes")}">{_t("web_lp_faq_ver_todas")}</a></p></section>'
         f"<section><h2>{_t('web_lp_cta_final_titulo')}</h2><p>{_t('web_lp_cta_final_texto')}</p>{cta}</section>"
+        f'<p><a href="{_escaped_path(lg, "/comentarios")}">{_t("web_comentarios")}</a> · '
+        f'<a href="{_escaped_path(lg, "/opiniao")}">{_t("web_com_escrever")}</a></p>'
         f"{_links_de_ferramentas(lg)}{_guias_html(lg, guias.PARA_PUBLICOS)}{_linguas_html(lg)}"
     )
 
@@ -565,7 +571,7 @@ def _structured_data(base: str, lg: str) -> dict:
                 "operatingSystem": "Any (browser)",
                 "browserRequirements": "Requires JavaScript",
                 "inLanguage": [i18n.bcp47(x) for x in i18n.LINGUAS],
-                "image": f"{base}{IMAGEM}",
+                "image": f"{base}{_share_image(lg)}",
                 "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR", "availability": "https://schema.org/InStock",
                            "url": url_ferramenta},
                 "publisher": {"@id": f"{base}/#organizacao"},
@@ -624,7 +630,7 @@ def _article(pagina: Pagina, base: str, lg: str) -> dict | None:
         "url": _url(base, pagina.caminho, lg),
         "mainEntityOfPage": _url(base, pagina.caminho, lg),
         "inLanguage": i18n.bcp47(lg),
-        "image": f"{base}{IMAGEM}",
+        "image": f"{base}{_share_image(lg)}",
         "publisher": {"@id": f"{base}/#organizacao"},
     }
     data = guias.DATAS_CRIACAO.get(nome)
@@ -657,7 +663,7 @@ CLARITY_ID = "zqi1nwj6ux"                                     # Microsoft Clarit
 def header(pagina: Pagina, base: str, lg: str = "pt") -> str:
     """O bloco do `<head>` desta pagina na lingua `lg` (o canonico e o hreflang apontam para o URL de cada lingua)."""
     url = _url(base, pagina.caminho, lg)
-    imagem = f"{base}{IMAGEM}"
+    imagem = f"{base}{_share_image(lg)}"
     titulo, descricao = pagina.titulo(lg), pagina.descricao(lg)
     alt = texto("og_alt", lg, app=_app_name(lg))
     robots = "index,follow,max-image-preview:large" if pagina.indexavel else "noindex,nofollow"

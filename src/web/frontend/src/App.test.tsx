@@ -417,11 +417,21 @@ describe("páginas", () => {
       expect(i).toHaveAttribute("height");
     }
     const logo = imagens.filter((i) => i.getAttribute("loading") !== "lazy");
-    expect(logo.map((i) => i.getAttribute("src"))).toEqual(["/landing/folha.webp"]);
+    expect(logo.map((i) => i.getAttribute("src"))).toEqual(["/landing/folha-pt.webp"]);
     expect(logo[0]).toHaveAccessibleName("Folha com cinco bilhetes de rifa numerados de 0001 a 0005");
     expect(imagens.map((i) => i.getAttribute("src"))).toContain("/landing/passo-1-pt.webp");
+    expect(imagens.every((i) => i.getAttribute("src")?.endsWith("-pt.webp"))).toBe(true); // todas na língua da página
     expect(screen.queryByTestId("indice-escolas")).not.toBeInTheDocument();
     expect(t("outros-guias-todos")).toHaveAttribute("href", "/como-fazer");
+  });
+
+  it("a landing deixa partilhar nas redes e comentar, sem ter de abrir nenhum menu", async () => {
+    window.history.pushState(null, "", "/");
+    abrir();
+    const zona = within(await screen.findByTestId("landing-participar"));
+    for (const id of ["whatsapp", "telegram", "facebook", "email", "copiar"])
+      expect(zona.getByTestId(`partilhar-${id}`)).toBeInTheDocument();
+    expect(zona.getByTestId("landing-comentar")).toHaveAttribute("href", "/opiniao");
   });
 
   it("o «Acerca de» mostra a versão e o texto comprido do site, sem a linha das bibliotecas do Windows", async () => {

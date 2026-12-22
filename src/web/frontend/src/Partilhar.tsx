@@ -42,13 +42,14 @@ export function ligacoesDePartilha(url: string, texto: string, assunto: string):
 /**
  * O botão «Partilhar»: abre uma lista curta (partilha do telemóvel/computador quando o browser a tem, WhatsApp, Telegram, Facebook, e-mail
  * e copiar a ligação) para dar a conhecer o gerador a outras associações, escolas e comissões de festas. Está no cabeçalho (`variante="topo"`,
- * bem à vista, com a lista num painel flutuante) e, depois de gerar, no cartão dos ficheiros (`variante="cartao"`, com uma frase a convidar).
+ * bem à vista, com a lista num painel flutuante), depois de gerar, no cartão dos ficheiros (`variante="cartao"`, com uma frase a convidar), e na
+ * página inicial (`variante="pagina"`: as mesmas opções já abertas, lado a lado).
  */
 export function Partilhar({
   variante,
   aoEscolher,
 }: {
-  variante: "topo" | "cartao" | "menu";
+  variante: "topo" | "cartao" | "menu" | "pagina";
   aoEscolher?: () => void;
 }) {
   const { t, lingua } = useI18n();
@@ -58,7 +59,11 @@ export function Partilhar({
   const flutuante = variante === "topo";
   const aberto = flutuante ? menu.aberto : abertoCartao;
   const fechar =
-    variante === "menu" ? (aoEscolher ?? (() => {})) : flutuante ? menu.fechar : () => setAbertoCartao(false);
+    variante === "menu" || variante === "pagina"
+      ? (aoEscolher ?? (() => {}))
+      : flutuante
+        ? menu.fechar
+        : () => setAbertoCartao(false);
   const url = enderecoParaPartilhar(window.location.origin, lingua);
   const texto = t("web_partilhar_texto");
   const nativa = typeof navigator !== "undefined" && typeof navigator.share === "function";
@@ -140,6 +145,14 @@ export function Partilhar({
         </li>
         {itens}
       </>
+    );
+
+  // na página inicial: as mesmas opções já à vista, sem botão para as abrir
+  if (variante === "pagina")
+    return (
+      <div className="partilhar partilhar-pagina" data-testid="partilhar-pagina">
+        {lista}
+      </div>
     );
 
   return (
