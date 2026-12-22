@@ -27,6 +27,8 @@ import { esquecerSessao, guardarSessao, lerSessao, reservarSessao } from "./sess
 export type Ocupado = "template" | "algarismos" | "logotipo" | "previa" | "gerar" | null;
 const A_CORRER = ["a_gerar", "a_cancelar"];
 const INTERVALO_MS = 500;
+const INTERVALO_MAX_MS = 5000; // sem resposta (ou com o separador escondido) pergunta-se cada vez mais devagar, até isto
+const AVISO_REDE_MS = 10_000; // ao fim deste tempo sem uma resposta, diz-se que não há ligação
 const AVISO_EXPIRA_S = 5 * 60; // avisar quando faltarem 5 minutos para a sessão expirar (issue #238)
 const VERIFICAR_EXPIRA_MS = 20_000;
 
@@ -75,6 +77,8 @@ interface Contexto {
   limpar: () => Promise<void>;
   /** A sessão perdeu-se com ficheiros lá dentro: o passo 1 diz para os carregar de novo (issue #268). */
   perdeuFicheiros: boolean;
+  /** A gerar, mas o servidor não responde há mais de 10 s: diz-se junto do estado e continua-se a tentar (issue #296). */
+  semLigacao: boolean;
   /** Faltam poucos minutos para a sessão expirar por inatividade (issue #238): mostrar o aviso de continuar. */
   expiraEmBreve: boolean;
   /** Pedido leve que renova a sessão (já basta um `GET`: `sessoes.py::tocar()`) e esconde o aviso. */
@@ -100,6 +104,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   const [ocupado, setOcupado] = useState<Ocupado>(null);
   const [erroPrevia, setErroPrevia] = useState("");
   const [previaDe, setPreviaDe] = useState("");
+  const [semLigacao, setSemLigacao] = useState(false);
   const [perdeuFicheiros, setPerdeuFicheiros] = useState(false);
   // só o gerador precisa de uma sessão logo ao abrir; as outras páginas (landing, guias, termos, …) nunca a pedem sozinhas (issue #268)
   const emCriar = useLocalizacao().split("?")[0] === "/criar";
@@ -241,38 +246,69 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       .catch((e) => falharEmFundo(e, sid)); // sem rede ficam os textos que já lá estavam
   }, [lingua, aplicar, falharEmFundo]);
 
-  // ---- a gerar: consulta o progresso de meio em meio segundo
+  // ---- a gerar: consulta o progresso de meio em meio segundo. Se a rede falhar nunca desiste: espaça as tentativas e volta a tentar logo que a
+  // rede regressa ou o separador reaparece (issue #296)
   const idSessao = sessao?.sessao;
   const rodando = aCorrer(sessao);
   useEffect(() => {
     if (!rodando || !idSessao) return;
     let ativo = true;
     let falhas = 0;
+    let vez = 0; // uma pergunta pendurada numa rede morta não tranca as seguintes: pode haver mais do que uma no ar
+    let recebida = 0; // a mais recente que já teve resposta: as anteriores a ela já não interessam
     let temporizador: ReturnType<typeof setTimeout>;
+    let paraAvisar: ReturnType<typeof setTimeout>;
+    const houveResposta = () => {
+      setSemLigacao(false);
+      clearTimeout(paraAvisar);
+      paraAvisar = setTimeout(() => setSemLigacao(true), AVISO_REDE_MS);
+    };
+    const agendar = (ms: number) => {
+      clearTimeout(temporizador);
+      temporizador = setTimeout(volta, document.hidden ? INTERVALO_MAX_MS : ms);
+    };
     const volta = async () => {
-      if (!ativo) return;
+      const minha = ++vez;
+      agendar(INTERVALO_MAX_MS); // se esta pergunta não tiver resposta nenhuma, faz-se outra
+      const de = desde.current;
       try {
-        const tr = await api.trabalho(idSessao, desde.current);
+        const tr = await api.trabalho(idSessao, de);
+        if (!ativo || minha < recebida) return;
+        recebida = minha;
         falhas = 0;
-        if (!ativo) return;
-        desde.current = tr.proximo;
-        if (tr.registo.length) setRegisto((r) => [...r, ...tr.registo]);
+        houveResposta();
+        const novas = tr.registo.slice(Math.max(0, desde.current - de)); // sem as linhas que outra resposta já trouxe
+        desde.current = Math.max(desde.current, tr.proximo);
+        if (novas.length) setRegisto((r) => [...r, ...novas]);
         setSessao((s) => (s && s.sessao === idSessao ? { ...s, trabalho: tr } : s));
         if (tr.estado === "falhou" && tr.erro) aviso(tr.erro, "erro");
-        if (!A_CORRER.includes(tr.estado)) return;
+        if (A_CORRER.includes(tr.estado)) agendar(INTERVALO_MS);
+        else clearTimeout(temporizador);
       } catch (e) {
+        if (!ativo || minha !== vez) return;
         if (sessaoPerdida(e)) {
+          clearTimeout(temporizador);
           falharEmFundo(e, idSessao);
           return;
         }
-        if (++falhas > 20) return; // 10 s sem resposta: pára de insistir (o utilizador vê o estado parado)
+        if (e instanceof ErroApi && e.estado === 429) houveResposta(); // o servidor está lá: só pede mais devagar
+        agendar(Math.min(INTERVALO_MS * 2 ** falhas++, INTERVALO_MAX_MS));
       }
-      if (ativo) temporizador = setTimeout(volta, INTERVALO_MS);
     };
-    temporizador = setTimeout(volta, 300);
+    const jaTentar = () => {
+      if (!document.hidden) void volta();
+    };
+    houveResposta();
+    agendar(300);
+    window.addEventListener("online", jaTentar);
+    document.addEventListener("visibilitychange", jaTentar);
     return () => {
       ativo = false;
       clearTimeout(temporizador);
+      clearTimeout(paraAvisar);
+      setSemLigacao(false);
+      window.removeEventListener("online", jaTentar);
+      document.removeEventListener("visibilitychange", jaTentar);
     };
   }, [rodando, idSessao, aviso, falharEmFundo]);
 
@@ -493,6 +529,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
         }
       },
       perdeuFicheiros,
+      semLigacao,
       expiraEmBreve,
       renovarSessao,
       ficheiroTemplateAtual: () => ultimoTemplate.current,
@@ -513,6 +550,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       falhar,
       falharEmFundo,
       perdeuFicheiros,
+      semLigacao,
       garantirSessao,
       largarSessao,
       expiraEmBreve,
