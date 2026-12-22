@@ -8,6 +8,8 @@ from typing import Literal
 
 from pydantic import BaseModel, Field
 
+from core.guardados import MAX_NOME as _MAX_NOME_GUARDADO
+
 
 class ErroApi(Exception):
     """Erro com texto traduzido para o utilizador. `tipo`: «aviso» (ele pode corrigir) ou «erro»."""
@@ -144,3 +146,31 @@ class Ecra(BaseModel):
     modelo: str = Field(default="", max_length=80)  # `navigator.userAgentData` (so o Chrome o da); vazio se nao se sabe
     origem: str = Field(default="", max_length=253)   # SO o nome do servidor de onde o visitante veio (`document.referrer`): nunca o endereco completo; vira uma categoria
     campanha: str = Field(default="", max_length=40)  # o `utm_source` do endereco, se tiver (so letras, algarismos, «_» e «-»)
+
+
+# ------------------------------------------------------------------ "os meus guardados" (docs/PLANO_GUARDADOS.md)
+class GuardadoCampos(BaseModel):
+    """As opcoes de um guardado (nunca ficheiros): o mesmo formato de `Campos`, mais o nome do guardado em si
+    (`nome`) e do ficheiro de saida (`nome_saida`, o campo `nome` de `Campos`)."""
+    nome: str = Field("", max_length=_MAX_NOME_GUARDADO)
+    inicio: str = Field("1", max_length=20)
+    fim: str = Field("1000", max_length=20)
+    digitos: str = Field("4", max_length=20)
+    modo: Literal["varios", "unico"] = "varios"
+    por_ficheiro: str = Field("300", max_length=20)
+    papel: str = Field("A4", max_length=20)
+    margem: str = Field("5", max_length=20)
+    prefixos: str = Field("", max_length=120)
+    saltar: str = Field("", max_length=300)
+    cor_serie: str = Field("", max_length=1)
+    cor_numeros: str = Field("", max_length=7)
+    nome_saida: str = Field("", max_length=200)
+
+
+class GuardadoCodigo(BaseModel):
+    codigo: str
+
+
+class GuardadoObtido(BaseModel):
+    nome: str
+    opcoes: dict[str, str]

@@ -20,8 +20,9 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTex
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import VERSAO, admin, api_v1, blog, changelog, config, faq, glossario, guias, observabilidade, rotas, rotas_ajuda, rotas_calendario, rotas_cartao_vencedor, rotas_cartaz, rotas_editor, rotas_etiquetas, rotas_galeria, rotas_listas, rotas_opiniao, rotas_precario, rotas_vales, rotas_verificar, seo, textos_legais
+from . import VERSAO, admin, api_v1, blog, changelog, config, faq, glossario, guias, observabilidade, rotas, rotas_ajuda, rotas_calendario, rotas_cartao_vencedor, rotas_cartaz, rotas_editor, rotas_etiquetas, rotas_galeria, rotas_guardados, rotas_listas, rotas_opiniao, rotas_precario, rotas_vales, rotas_verificar, seo, textos_legais
 from .chaves_api import Chaves
+from .guardados_codigo import GuardadosCodigo
 from .preferencias import destino_de_raiz
 from .assets_remotos import AssetsRemotos
 from .limites import Limitador
@@ -299,7 +300,8 @@ async def _atualizar_seo(servico: Servico, cada_s: float) -> None:
 
 
 def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, motor: Motor | None = None,
-              metricas: Metricas | None = None, partilhas: Partilhas | None = None, chaves: Chaves | None = None, seo_bd: SeoBd | None = None, comentarios: Comentarios | None = None) -> FastAPI:
+              metricas: Metricas | None = None, partilhas: Partilhas | None = None, chaves: Chaves | None = None, seo_bd: SeoBd | None = None, comentarios: Comentarios | None = None,
+              guardados_codigo: GuardadosCodigo | None = None) -> FastAPI:
     """`frontend`: pasta do frontend compilado; `armazenamento`: onde ficam as sessoes (RIFAS_ARMAZENAMENTO); `motor`, `metricas`: para os testes."""
     pasta = (frontend or config.pasta_frontend()).resolve()
     armazem = ArmazenamentoLocal(armazenamento, limite_bytes=config.limite_sessao_mb() * 1024 * 1024)
@@ -309,6 +311,7 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
     observabilidade.configurar(config.log_pedidos())
     servico.partilhas = partilhas if partilhas is not None else (Partilhas(config.database_url()) if config.database_url() else None)
     servico.chaves = chaves if chaves is not None else Chaves(config.database_url(), armazem.raiz / "api.sqlite3")
+    servico.guardados_codigo = guardados_codigo if guardados_codigo is not None else GuardadosCodigo(config.database_url(), armazem.raiz / "guardados.sqlite3")
     servico.seo = seo_bd if seo_bd is not None else SeoBd(config.database_url(), armazem.raiz / "seo.sqlite3")
     servico.comentarios = comentarios if comentarios is not None else Comentarios(config.database_url(), armazem.raiz / "comentarios.sqlite3")
     servico.alertas = alertas.AlertasEnviados(config.database_url(), armazem.raiz / "alertas.sqlite3")
@@ -477,6 +480,7 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
     app.include_router(rotas_galeria.router)
     app.include_router(rotas_precario.router)
     app.include_router(rotas_vales.router)
+    app.include_router(rotas_guardados.router)
     app.include_router(rotas_etiquetas.router)
     app.include_router(rotas_calendario.router)
     app.include_router(rotas_cartaz.router)
