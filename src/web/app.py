@@ -80,12 +80,12 @@ for _tipo, _extensao in (("text/javascript", ".js"), ("text/javascript", ".mjs")
 CSP_RELATORIO = (
     "default-src 'self'; "
     "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com "
-    "https://*.doubleclick.net https://fundingchoicesmessages.google.com https://www.clarity.ms https://*.clarity.ms; "
+    "https://*.doubleclick.net https://fundingchoicesmessages.google.com https://www.clarity.ms https://*.clarity.ms https://*.adtrafficquality.google; "
     "style-src 'self' 'unsafe-inline'; "
-    "img-src 'self' data: https://*.googlesyndication.com https://*.google.com https://*.gstatic.com https://*.doubleclick.net https://*.clarity.ms; "
-    "font-src 'self'; "
-    "connect-src 'self' https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://www.clarity.ms https://*.clarity.ms; "
-    "frame-src 'self' https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net; "
+    "img-src 'self' data: https://*.googlesyndication.com https://*.google.com https://*.gstatic.com https://*.doubleclick.net https://*.clarity.ms https://*.bing.com; "
+    "font-src 'self' data:; "
+    "connect-src 'self' https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://www.clarity.ms https://*.clarity.ms https://*.adtrafficquality.google; "
+    "frame-src 'self' https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://*.adtrafficquality.google; "
     "object-src 'none'; base-uri 'self'; form-action 'self'; report-uri /api/csp-relatorio"
 )
 CABECALHOS_SEGURANCA = {
