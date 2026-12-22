@@ -98,6 +98,10 @@ FUNCIONALIDADES = (
     # B10: o cartaz da festa. A app Windows ja o tem (menu «Extras», `app/extras.py::Cartaz`), mas a plataforma "windows" so entra aqui
     # com o video `windows_cartaz_<lg>.mp4` gravado (`fazer_videos_windows.py`, so em Windows: sub-bloco B10-local)
     Funcionalidade("cartaz", ("web",), "web_cartaz_titulo"),
+    # docs/PLANO_GUARDADOS.md: guardar e repor o template, os algarismos e as opcoes com nome, sem contas (core/guardados.py).
+    # A plataforma "windows" so entra aqui com a janela em app/extras.py (core/guardados_armazem.py ja tem a logica, mas a
+    # janela precisa de uma sessao com Windows e ecra para ser escrita e verificada - decisao do dono, 2026-12-22).
+    Funcionalidade("guardados", ("web",), "web_guardados_titulo"),
 )
 
 
