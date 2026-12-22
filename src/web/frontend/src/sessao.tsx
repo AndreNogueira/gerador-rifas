@@ -22,7 +22,7 @@ import { useDialogos } from "./dialogos";
 import { useI18n } from "./i18n";
 import { esquecerAlgarismos, guardarAlgarismos, lerAlgarismos } from "./memoria";
 import { useLocalizacao } from "./rota";
-import { esquecerSessao, guardarSessao, lerSessao } from "./sessaoGuardada";
+import { esquecerSessao, guardarSessao, lerSessao, reservarSessao } from "./sessaoGuardada";
 
 export type Ocupado = "template" | "algarismos" | "logotipo" | "previa" | "gerar" | null;
 const A_CORRER = ["a_gerar", "a_cancelar"];
@@ -106,6 +106,8 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   const id = useRef<string | null>(null);
   const comFicheiros = useRef(false);
   const aAbrir = useRef<Promise<string> | null>(null); // a sessão que está a ser aberta: quem a pedir entretanto espera pela mesma
+  const soltarReserva = useRef<(() => void) | null>(null); // a sessão é só deste separador enquanto não se soltar (issue #326)
+  const podeRetomar = useRef(true); // só a primeira sessão do separador se retoma; depois de a perder ou de «Limpar tudo» começa-se do zero
   const desde = useRef(0);
   const [lembrado, setLembrado] = useState<{ sessao: string; nome: string } | null>(null);
   const tentouLembrar = useRef(new Set<string>());
@@ -131,20 +133,26 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
     setExpiraEmBreve(false);
   }, []);
 
-  /** Cria a sessão, ou retoma a guardada se o servidor ainda a tem. */
+  /** Retoma a sessão guardada, se o servidor ainda a tem e nenhum outro separador a está a usar; senão cria uma. */
   const abrirSessao = useCallback(async (): Promise<string> => {
-    const anterior = lerSessao();
-    if (anterior) {
+    const anterior = podeRetomar.current ? lerSessao() : null;
+    const soltar = anterior && (await reservarSessao(anterior.id, anterior.desteSeparador));
+    if (anterior && soltar) {
       try {
         aplicar(await api.sessao(anterior.id));
+        podeRetomar.current = false;
+        soltarReserva.current = soltar;
         return anterior.id;
       } catch (e) {
+        soltar();
         if (!sessaoPerdida(e)) throw e;
-        esquecerSessao();
+        esquecerSessao(anterior.id);
         if (anterior.ficheiros) setPerdeuFicheiros(true);
       }
     }
+    podeRetomar.current = false;
     const s = await api.criarSessao();
+    soltarReserva.current = await reservarSessao(s.sessao, false);
     aplicar(s);
     return s.sessao;
   }, [aplicar]);
@@ -164,7 +172,9 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
     if (!sid || id.current !== sid) return false;
     id.current = null;
     comFicheiros.current = false;
-    esquecerSessao();
+    soltarReserva.current?.();
+    soltarReserva.current = null;
+    esquecerSessao(sid);
     setSessao(null);
     setRegisto([]);
     setErroPrevia("");
