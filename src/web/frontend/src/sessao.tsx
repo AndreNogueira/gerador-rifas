@@ -21,9 +21,10 @@ import {
 import { useDialogos } from "./dialogos";
 import { useI18n } from "./i18n";
 import { esquecerAlgarismos, guardarAlgarismos, lerAlgarismos } from "./memoria";
+import { useLocalizacao } from "./rota";
+import { esquecerSessao, guardarSessao, lerSessao } from "./sessaoGuardada";
 
 export type Ocupado = "template" | "algarismos" | "logotipo" | "previa" | "gerar" | null;
-const CHAVE = "rifas.sessao";
 const A_CORRER = ["a_gerar", "a_cancelar"];
 const INTERVALO_MS = 500;
 const AVISO_EXPIRA_S = 5 * 60; // avisar quando faltarem 5 minutos para a sessão expirar (issue #238)
@@ -72,6 +73,8 @@ interface Contexto {
   algarismosLembrados: string;
   /** «Limpar tudo»: apaga os ficheiros no servidor e começa uma sessão nova. */
   limpar: () => Promise<void>;
+  /** A sessão perdeu-se com ficheiros lá dentro: o passo 1 diz para os carregar de novo (issue #268). */
+  perdeuFicheiros: boolean;
   /** Faltam poucos minutos para a sessão expirar por inatividade (issue #238): mostrar o aviso de continuar. */
   expiraEmBreve: boolean;
   /** Pedido leve que renova a sessão (já basta um `GET`: `sessoes.py::tocar()`) e esconde o aviso. */
@@ -85,21 +88,9 @@ interface Contexto {
 
 const Ctx = createContext<Contexto | null>(null);
 
-function guardado(): string | null {
-  try {
-    return localStorage.getItem(CHAVE);
-  } catch {
-    return null;
-  }
-}
-function guardar(id: string | null): void {
-  try {
-    if (id) localStorage.setItem(CHAVE, id);
-    else localStorage.removeItem(CHAVE);
-  } catch {
-    /* sem armazenamento */
-  }
-}
+/** Há aqui trabalho que se perde com a sessão (um ficheiro recusado não conta). */
+const temFicheiros = (s: Sessao): boolean =>
+  s.template.estado === "ok" || (s.algarismos.nome !== "" && s.algarismos.estado !== "erro") || !!s.logotipo;
 
 export function ProvedorSessao({ children }: { children: ReactNode }) {
   const { t, lingua } = useI18n();
@@ -109,10 +100,13 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   const [ocupado, setOcupado] = useState<Ocupado>(null);
   const [erroPrevia, setErroPrevia] = useState("");
   const [previaDe, setPreviaDe] = useState("");
+  const [perdeuFicheiros, setPerdeuFicheiros] = useState(false);
+  // só o gerador precisa de uma sessão logo ao abrir; as outras páginas (landing, guias, termos, …) nunca a pedem sozinhas (issue #268)
+  const emCriar = useLocalizacao().split("?")[0] === "/criar";
   const id = useRef<string | null>(null);
+  const comFicheiros = useRef(false);
   const aAbrir = useRef<Promise<string> | null>(null); // a sessão que está a ser aberta: quem a pedir entretanto espera pela mesma
   const desde = useRef(0);
-  const iniciou = useRef(false);
   const [lembrado, setLembrado] = useState<{ sessao: string; nome: string } | null>(null);
   const tentouLembrar = useRef(new Set<string>());
   // os ficheiros do template/algarismos tal como foram carregados (para "Guardar para a próxima vez" - guardados.ts);
@@ -126,7 +120,9 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   /** Troca o estado pelo que o servidor devolveu (com o registo completo, no idioma do pedido). */
   const aplicar = useCallback((s: Sessao) => {
     id.current = s.sessao;
-    guardar(s.sessao);
+    comFicheiros.current = temFicheiros(s);
+    guardarSessao({ id: s.sessao, ficheiros: comFicheiros.current });
+    if (s.template.estado === "ok") setPerdeuFicheiros(false);
     desde.current = s.trabalho.proximo;
     setSessao(s);
     setRegisto(s.trabalho.registo);
@@ -137,21 +133,21 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
 
   /** Cria a sessão, ou retoma a guardada se o servidor ainda a tem. */
   const abrirSessao = useCallback(async (): Promise<string> => {
-    const anterior = guardado();
+    const anterior = lerSessao();
     if (anterior) {
       try {
-        aplicar(await api.sessao(anterior));
-        return anterior;
+        aplicar(await api.sessao(anterior.id));
+        return anterior.id;
       } catch (e) {
         if (!sessaoPerdida(e)) throw e;
-        guardar(null);
-        aviso(t("web_sessao_expirada"), "aviso");
+        esquecerSessao();
+        if (anterior.ficheiros) setPerdeuFicheiros(true);
       }
     }
     const s = await api.criarSessao();
     aplicar(s);
     return s.sessao;
-  }, [aplicar, aviso, t]);
+  }, [aplicar]);
 
   /** O id da sessão, abrindo-a se ainda não a há. Todas as ações passam por aqui: duas seguidas partilham a mesma promessa, nunca criam duas. */
   const garantirSessao = useCallback((): Promise<string> => {
@@ -167,7 +163,8 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   const largarSessao = useCallback((sid: string): boolean => {
     if (!sid || id.current !== sid) return false;
     id.current = null;
-    guardar(null);
+    comFicheiros.current = false;
+    esquecerSessao();
     setSessao(null);
     setRegisto([]);
     setErroPrevia("");
@@ -175,31 +172,52 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
     return true;
   }, []);
 
-  /** Mostra o erro de um pedido feito à sessão `sid` ("" = ainda não havia sessão). */
+  /** Mostra o erro de um pedido que a pessoa fez, com a sessão `sid` ("" = ainda não havia sessão). */
   const falhar = useCallback(
     async (e: unknown, sid = "") => {
       if (sessaoPerdida(e)) {
         // o servidor perdeu a sessão (reiniciou, adormeceu ou apagou-a por inatividade): recomeça-se do zero
+        const perdeu = comFicheiros.current;
         if (!largarSessao(sid)) return;
-        try {
-          await garantirSessao();
+        if (perdeu) {
+          setPerdeuFicheiros(true);
           aviso(t("web_sessao_expirada"), "aviso");
-        } catch (e2) {
-          aviso(e2 instanceof ErroApi ? e2.message : t("web_erro_rede"), "erro");
         }
       } else if (e instanceof ErroApi) aviso(e.message, e.tipo);
       else if (e instanceof ErroRede) aviso(t("web_erro_rede"), "erro");
       else aviso(String(e), "erro");
     },
-    [aviso, garantirSessao, largarSessao, t],
+    [aviso, largarSessao, t],
   );
 
-  // ---- arranque: retoma a sessão guardada (se o servidor ainda a tem) ou cria uma
+  /** O mesmo para um pedido que a página fez sozinha: uma sessão perdida só se diz no passo 1, sem abrir nenhuma janela. */
+  const falharEmFundo = useCallback(
+    (e: unknown, sid: string) => {
+      const perdeu = comFicheiros.current;
+      if (sessaoPerdida(e) && largarSessao(sid) && perdeu) setPerdeuFicheiros(true);
+    },
+    [largarSessao],
+  );
+
+  // ---- no gerador há sempre uma sessão: ao abri-lo, e outra vez se ela se perder
+  const semSessao = sessao === null;
+  const jaFalhou = useRef(false);
   useEffect(() => {
-    if (iniciou.current) return;
-    iniciou.current = true;
-    garantirSessao().catch((e) => falhar(e));
-  }, [garantirSessao, falhar]);
+    if (!emCriar || !semSessao) {
+      jaFalhou.current = false;
+      return;
+    }
+    if (jaFalhou.current) return;
+    let ativo = true;
+    garantirSessao().catch((e) => {
+      if (!ativo) return; // já saiu do gerador: não se lhe abre uma janela noutra página
+      jaFalhou.current = true; // não insiste sozinho; a ação seguinte volta a tentar
+      void falhar(e);
+    });
+    return () => {
+      ativo = false;
+    };
+  }, [emCriar, semSessao, garantirSessao, falhar]);
 
   // ---- mudou a língua: pede de novo o estado (os textos vêm traduzidos do servidor)
   useEffect(() => {
@@ -210,8 +228,8 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       .then((s) => {
         if (id.current === sid) aplicar(s);
       })
-      .catch((e) => falhar(e, sid));
-  }, [lingua, aplicar, falhar]);
+      .catch((e) => falharEmFundo(e, sid)); // sem rede ficam os textos que já lá estavam
+  }, [lingua, aplicar, falharEmFundo]);
 
   // ---- a gerar: consulta o progresso de meio em meio segundo
   const idSessao = sessao?.sessao;
@@ -234,7 +252,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
         if (!A_CORRER.includes(tr.estado)) return;
       } catch (e) {
         if (sessaoPerdida(e)) {
-          await falhar(e, idSessao);
+          falharEmFundo(e, idSessao);
           return;
         }
         if (++falhas > 20) return; // 10 s sem resposta: pára de insistir (o utilizador vê o estado parado)
@@ -246,7 +264,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       ativo = false;
       clearTimeout(temporizador);
     };
-  }, [rodando, idSessao, aviso, falhar]);
+  }, [rodando, idSessao, aviso, falharEmFundo]);
 
   // ---- perto de expirar por inatividade (issue #238): só conta a partir do relógio local, sem pedir nada ao servidor
   useEffect(() => {
@@ -283,7 +301,15 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       let sid = "";
       try {
         sid = await garantirSessao();
-        const s = await pedido(sid);
+        let s: Sessao;
+        try {
+          s = await pedido(sid);
+        } catch (e) {
+          // a sessão expirou vazia: não se perdeu nada, por isso cria-se outra e repete-se o pedido sem incomodar ninguém
+          if (!sessaoPerdida(e) || comFicheiros.current || !largarSessao(sid)) throw e;
+          sid = await garantirSessao();
+          s = await pedido(sid);
+        }
         if (id.current !== sid) return; // entretanto a sessão foi apagada: esta resposta já não interessa
         aplicar(s);
         depois?.(s);
@@ -293,7 +319,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
         setOcupado(null);
       }
     },
-    [aplicar, falhar, garantirSessao],
+    [aplicar, falhar, garantirSessao, largarSessao],
   );
 
   const mostrarErrosDeFicheiros = useCallback(
@@ -418,7 +444,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
           aplicar(s);
           setPreviaDe(chave);
         } catch (e) {
-          if (sessaoPerdida(e)) await falhar(e, sid);
+          if (sessaoPerdida(e)) falharEmFundo(e, sid);
           else if (id.current === sid) setErroPrevia(e instanceof ErroApi ? e.message : t("web_erro_rede"));
         } finally {
           setOcupado(null);
@@ -448,6 +474,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
           }
           await esquecerAlgarismos(); // «Limpar tudo» apaga também o que ficou neste browser
           setLembrado(null);
+          setPerdeuFicheiros(false);
           ultimoTemplate.current = null;
           ultimoAlgarismos.current = null;
           await garantirSessao();
@@ -455,6 +482,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
           await falhar(e, antigo ?? "");
         }
       },
+      perdeuFicheiros,
       expiraEmBreve,
       renovarSessao,
       ficheiroTemplateAtual: () => ultimoTemplate.current,
@@ -473,6 +501,8 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       confirmar,
       t,
       falhar,
+      falharEmFundo,
+      perdeuFicheiros,
       garantirSessao,
       largarSessao,
       expiraEmBreve,

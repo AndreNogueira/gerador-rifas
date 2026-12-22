@@ -134,10 +134,13 @@ export function CartaoTemplate({
   campos,
   calculo,
   mudar,
+  perdeuFicheiros,
   aoEscolher,
 }: PropsComuns & {
   campos: Campos;
   calculo: Calculo | null;
+  /** A sessão expirou com ficheiros lá dentro: diz-se aqui, onde se carregam de novo. */
+  perdeuFicheiros: boolean;
   mudar: (c: keyof Campos, v: string) => void;
   aoEscolher: (f: File) => void;
 }) {
@@ -146,6 +149,11 @@ export function CartaoTemplate({
   const folha = sessao?.info?.tem_folha ? calculo?.folha : null;
   return (
     <Cartao passo={1} titulo={t("c1_titulo")}>
+      {perdeuFicheiros && (
+        <p role="alert" className="cor-aviso" data-testid="sessao-perdida">
+          {t("web_sessao_expirada")}
+        </p>
+      )}
       <Carregar
         rotulo={`${t("escolher")}  (${t("c1_placeholder")})`}
         aceita=".pdf,application/pdf"

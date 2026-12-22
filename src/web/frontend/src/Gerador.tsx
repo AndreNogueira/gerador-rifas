@@ -72,6 +72,7 @@ export function Gerador({ campos, calculo, mudar, reiniciar, donativoUrl = "" }:
               campos={campos}
               calculo={calculo}
               mudar={mudar}
+              perdeuFicheiros={s.perdeuFicheiros}
               aoEscolher={(f) => void s.carregarTemplate(f)}
             />
             <CartaoAlgarismos
