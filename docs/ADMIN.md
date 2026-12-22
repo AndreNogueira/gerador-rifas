@@ -52,7 +52,7 @@ Uma segunda vista, ao lado da «Visão geral», com **tudo o que está na base d
 
 | Grupo | Painéis (de onde vêm) |
 |---|---|
-| **Utilização** | sessões (pessoas; os robôs numa série à parte), páginas vistas (pessoas e robôs), pré-visualizações, templates e algarismos (certos/recusados), gerações por estado, números e páginas gerados, descargas, duração das gerações (mediana e 95 %), funil sessão → geração → descarga (tabela `eventos`) |
+| **Utilização** | sessões (pessoas; os robôs numa série à parte), páginas vistas (pessoas e robôs), pré-visualizações, templates e algarismos (certos/recusados), gerações por estado, números e páginas gerados, **rifas por tamanho** (gerações concluídas por escalão de números), descargas, duração das gerações (mediana e 95 %), funil sessão → geração → descarga (tabela `eventos`) |
 | **Funcionalidades** | galeria por desenho, editor, logótipo, verificação de QR, API pública, limites atingidos (`eventos`) |
 | **Público** | línguas, visuais, dispositivos, países, tipos de ecrã, largura da janela, páginas mais vistas (`eventos`) |
 | **Saúde** | pedidos certos/4xx/5xx e tempo de resposta (tabela `pedidos`), erros por código, falhas por motivo, arranques e reinícios do motor, acessos ao painel (`eventos`) |

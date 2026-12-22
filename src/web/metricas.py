@@ -41,6 +41,8 @@ INTERVALOS: dict[str, tuple[int, int]] = {"1h": (3600, 60), "6h": (21600, 60), "
 SONDAGENS = {"GET /api/sessoes/{id_}/trabalho"}         # o frontend pergunta de meio em meio segundo: nao conta para «pedidos por minuto»
 DIAS_MAXIMOS = 90                                       # a vista «evolucao» vai ate onde chega a retencao dos eventos
 DURACAO_BALDES = (5, 15, 30, 60, 120, 300)              # segundos, para o histograma da duracao das geracoes
+# os escaloes de «Rifas por tamanho»: (ate quantos numeros, nome); os limites do plano de precos (docs/PLANO_PRODUTO.md) estao entre eles
+TAMANHOS_RIFA = ((100, "até 100"), (500, "101–500"), (1000, "501–1 000"), (5000, "1 001–5 000"), (10000, "5 001–10 000"), (float("inf"), "mais de 10 000"))
 _ROBOS = re.compile(
     r"bot|crawl|spider|slurp|preview|facebookexternalhit|externalagent|headless|curl|wget|python-requests|httpx", re.I
 )
@@ -783,10 +785,16 @@ class Metricas:
         painel(u, "paginas_geradas", "Páginas geradas", {"Páginas": conta(eventos, "geracao", lambda k: k in ("ok", "erros"), 6)}, "Páginas de PDF produzidas nas gerações concluídas.")
         painel(u, "descargas", "Descargas", por_chave(eventos, "descarga", topo=5), "Ficheiros descarregados depois de gerar, por tipo (PDF, ZIP…).")
         duracoes: dict[int, list[float]] = {}
-        for d, v1 in ler("SELECT (ts + ?) / 86400, v1 FROM eventos WHERE tipo = 'geracao' AND a = 'ok' AND ts >= ?", (desvio, desde)):
+        tamanhos = {nome: [0.0] * dias for _, nome in TAMANHOS_RIFA}
+        for d, estado, v1, v2 in ler("SELECT (ts + ?) / 86400, a, v1, v2 FROM eventos WHERE tipo = 'geracao' AND a IN ('ok','erros') AND ts >= ?", (desvio, desde)):
             i = pos(d)
-            if i is not None:
+            if i is None:
+                continue
+            if estado == "ok":
                 duracoes.setdefault(i, []).append(float(v1))
+            tamanhos[next(nome for limite, nome in TAMANHOS_RIFA if v2 <= limite)][i] += 1
+        painel(u, "rifas_tamanho", "Rifas por tamanho", tamanhos,
+               "As gerações concluídas (com ou sem avisos), pela quantidade de números de cada uma: mostra quantas passariam de um limite, o que a soma dos números não diz. Só contagens.")
 
         def pct(i: int, p: float) -> float | None:
             xs = sorted(duracoes.get(i, []))

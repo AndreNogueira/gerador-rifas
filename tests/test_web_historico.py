@@ -120,6 +120,20 @@ def test_os_dias_gravados_a_antiga_nao_viram_zeros_e_marcam_ate_quando_incluem_r
     assert _series(ev, "sessoes")["Sessões"]["valores"][-1] == 0           # uma contagem que não se gravou continua a ser zero
 
 
+def test_as_rifas_por_tamanho_entram_no_historico_e_completam_os_dias_ja_gravados(tmp_path):
+    m, h = metricas_com_dias_vazios(tmp_path), HistoricoDiario(caminho=tmp_path / "h.sqlite3")
+    h.gravar("2026-11-12", {"geracoes": {"Concluída": 1}, "sessoes": {"Sessões": 4}}, 1)        # gravado antes de existir o painel, com os eventos ainda na base
+    h.gravar("2026-11-13", {"geracoes": {"Concluída": 7}}, 1)                                   # os eventos deste dia já não estão todos: não se inventa
+    historico.gravar_pendentes(h, m, None, LISBOA, ts(2026, 11, 19, 1))
+    dias = dict(h.ler("2026-11-12", "2026-11-13"))
+    assert dias["2026-11-12"] == {"geracoes": {"Concluída": 1}, "sessoes": {"Sessões": 4}, "rifas_tamanho": {"até 100": 1}}
+    assert "rifas_tamanho" not in dias["2026-11-13"]
+    assert [d for d, _ in h.sem_tamanhos("2026-01-01", "2026-12-31")] == ["2026-11-13"]
+    ev = historico.evolucao_historica(h, m, None, LISBOA, 200, ts(2026, 11, 19, 12))
+    s = _series(ev, "rifas_tamanho")
+    assert list(s)[:2] == ["até 100", "101–500"] and sum(s["até 100"]["valores"][-9:]) == 1
+
+
 @pytest.fixture
 def admin(tmp_path, monkeypatch):
     monkeypatch.setenv("ADMIN_TOKEN", TOKEN)
@@ -150,6 +164,10 @@ def test_postgres_grava_le_e_substitui():
     with psycopg.connect(URL_PG, autocommit=True) as lig:
         lig.execute("DROP TABLE IF EXISTS historico_diario")
     h = HistoricoDiario(url_bd=URL_PG)
+    h.gravar("2026-11-01", {"geracoes": {"Concluída": 1}}, 1)
+    h.gravar("2026-11-02", {"geracoes": {"Com avisos": 1}, "rifas_tamanho": {"até 100": 1}}, 1)
+    assert h.sem_tamanhos("2026-11-01", "2026-11-30") == [("2026-11-01", {"geracoes": {"Concluída": 1}})]
+    h._executar("DELETE FROM historico_diario")
     h.gravar("2026-11-18", {"sessoes": {"Sessões": 1}}, 1)
     h.gravar("2026-11-18", {"sessoes": {"Sessões": 9}}, 2)
     h.gravar("2026-11-17", {"sessoes": {"Sessões": 3}}, 2)

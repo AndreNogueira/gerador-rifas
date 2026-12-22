@@ -497,3 +497,17 @@ def test_os_paises_gravados_antes_de_separar_os_robos_marcam_a_data(m, relogio):
     m.evento("pais", "PT", c="pessoa")
     ev = m.evolucao(7)
     assert ev["robos_incluidos_ate"] == ev["dias_lista"][-2]
+
+
+# ------------------------------------------------------------------ rifas por tamanho (#347)
+def test_as_rifas_por_tamanho_somam_as_geracoes_concluidas_e_respeitam_os_limites(m, relogio):
+    for numeros in (1, 100, 101, 500, 501, 1000, 1001, 5000, 5001, 10000, 10001, 30000):
+        m.evento("geracao", "ok", v1=5, v2=numeros)
+    m.evento("geracao", "erros", v1=5, v2=500)                          # acabou, com avisos: conta
+    m.evento("geracao", "falhou", "memoria", v2=500)
+    m.evento("geracao", "cancelado", v2=500)
+    ev = m.evolucao(7)
+    tamanhos = {s["nome"]: sum(s["valores"]) for s in _painel(ev, "rifas_tamanho")["series"]}
+    assert tamanhos == {"até 100": 2, "101–500": 3, "501–1 000": 2, "1 001–5 000": 2, "5 001–10 000": 2, "mais de 10 000": 2}
+    concluidas = {s["nome"]: sum(s["valores"]) for s in _painel(ev, "geracoes")["series"]}
+    assert sum(tamanhos.values()) == concluidas["Concluída"] + concluidas["Com avisos"]
