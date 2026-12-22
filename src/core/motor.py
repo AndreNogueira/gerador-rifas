@@ -312,12 +312,22 @@ def _render_recorte(doc, caixa: tuple, rect: Ret, escala: float) -> tuple:
     return im, rect, im.width / rect.width, im.height / rect.height
 
 
+MAX_PIXEIS = 40_000_000        # de uma imagem aberta para trabalhar (A4 a 600 dpi = 35 milhoes): acima disto a memoria do servidor nao chega
+MAX_LADO_PNG = 5000            # do PNG de uma pagina (pre-visualizacoes e imagens para descarregar)
+
+
+def verificar_pixeis(img: Image.Image, maximo: int = MAX_PIXEIS) -> None:
+    """Recusa (ValueError) uma imagem com pixeis a mais ANTES de a descomprimir: o cabecalho chega para saber o tamanho."""
+    if img.width * img.height > maximo:
+        raise ValueError(f"{img.width} × {img.height} px > {maximo // 1_000_000} Mpx")
+
+
 def imagem_de_pdf(caminho: Path) -> Image.Image:
     doc = _abrir_pdfium(caminho)
     try:
         pg = doc[0]
         w, h = pg.get_size()
-        z = min(600 / 72, 9000 / max(w, h))
+        z = min(600 / 72, 9000 / max(w, h), math.sqrt(MAX_PIXEIS / max(w * h, 1)))
         return pg.render(scale=z).to_pil().convert("RGB")
     finally:
         doc.close()
@@ -327,7 +337,9 @@ def png_de_pagina(pdf, dpi: int, indice: int = 0) -> bytes:
     doc = _abrir_pdfium(pdf)
     try:
         buf = io.BytesIO()
-        doc[indice].render(scale=dpi / 72).to_pil().convert("RGB").save(buf, "PNG")
+        pg = doc[indice]
+        z = min(dpi / 72, MAX_LADO_PNG / max(*pg.get_size(), 1))        # uma pagina gigante nao da uma imagem gigante
+        pg.render(scale=z).to_pil().convert("RGB").save(buf, "PNG")
         return buf.getvalue()
     finally:
         doc.close()
@@ -752,6 +764,7 @@ def glifos_de_imagem(caminho: Path, log: Log) -> GlifosImagem:
             img = imagem_de_pdf(caminho)
         else:
             img = Image.open(caminho)
+            verificar_pixeis(img)
             img.load()
     except Exception as e:
         raise ErroRifas("err_abrir_ficheiro", nome=caminho.name, erro=str(e)) from e
@@ -1352,9 +1365,16 @@ def pdf_da_previa(prep: Preparado, inicio: int, digitos: int, fim: int | None = 
     n = prep.por_pagina
     largura = max(digitos, len(str(fim if fim is not None else inicio + n)))
     if saltar:      # os numeros a saltar nao entram: os primeiros `n` que sobram
-        from .series import numeros
-        teto = fim if fim is not None else inicio + n + sum(b - a + 1 for a, b in saltar)
-        linhas = [[f"{i:0{largura}d}" for i in numeros(inicio, teto, saltar)[:n]]]
+        primeiros: list = []
+        i, ultimo = inicio, inicio + n + sum(b - a + 1 for a, b in saltar) if fim is None else fim
+        while len(primeiros) < n and i <= ultimo:       # avanca de salto em salto: nunca percorre o intervalo todo
+            salto = max((b for a, b in saltar if a <= i <= b), default=None)
+            if salto is None:
+                primeiros.append(i)
+                i += 1
+            else:
+                i = salto + 1
+        linhas = [[f"{i:0{largura}d}" for i in primeiros]]
     else:
         ultimo = inicio + n - 1 if fim is None else min(fim, inicio + n - 1)
         linhas = linhas_de_numeros(inicio, ultimo, n, largura)[:1]

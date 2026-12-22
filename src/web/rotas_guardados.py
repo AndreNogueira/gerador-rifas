@@ -7,10 +7,10 @@ import asyncio
 
 from core import guardados, i18n
 from core.motor import ErroRifas
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Request
 
 from .modelos import ErroApi, GuardadoCampos, GuardadoCodigo, GuardadoObtido
-from .rotas import Servico, _reason, language, light, service
+from .rotas import Servico, _reason, language, light, limitar_gravacoes, service
 
 router = APIRouter(prefix="/api/guardados", tags=["guardados"])
 
@@ -24,14 +24,17 @@ def _opcoes(campos: GuardadoCampos) -> dict:
 
 
 @router.post("/codigo", response_model=GuardadoCodigo, dependencies=[Depends(light)])
-async def create_code(campos: GuardadoCampos, serv: Servico = Depends(service), lg: str = Depends(language)) -> GuardadoCodigo:
+async def create_code(campos: GuardadoCampos, request: Request, serv: Servico = Depends(service), lg: str = Depends(language)) -> GuardadoCodigo:
     """Gera um código novo com `nome` + as opções de `campos` (nunca ficheiros). 422 se o nome é inválido."""
     try:
         nome = guardados.validar_nome(campos.nome)
     except ErroRifas:
         raise ErroApi(422, i18n.traduzir("err_guardado_nome", lg, max=guardados.MAX_NOME), "aviso") from None
+    limitar_gravacoes(serv, request, lg)
     try:
         codigo = await asyncio.to_thread(serv.guardados_codigo.criar, nome, _opcoes(campos))
+    except UnicodeEncodeError:
+        raise                                                              # texto que nao e Unicode valido: 422 (ver app.py)
     except Exception as e:  # noqa: BLE001 - a base de dados em baixo nao derruba o servidor
         raise ErroApi(503, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
     return GuardadoCodigo(codigo=codigo)

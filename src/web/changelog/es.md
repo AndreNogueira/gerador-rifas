@@ -43,6 +43,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 
 ### Corregido
 - **Boletos de la galería en el idioma elegido**: «N.º», «Nombre:», «Tel.:» y el texto de ejemplo salían siempre en portugués. Las letras «Đ», «Ď» y «ď» ya no salen como un cuadrado. Las miniaturas del selector de diseños también cambian con el idioma.
+- **Un sitio más seguro**: nuevos límites para archivos e imágenes enormes, PDF dañados y exceso de peticiones. Las direcciones IP dejan de aparecer en los registros del servidor, y la página del QR avisa de que un boleto copiado muestra el mismo código.
 
 ## 3.104.0 — 2026-12-04
 

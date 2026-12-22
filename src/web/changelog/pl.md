@@ -43,6 +43,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 
 ### Naprawione
 - **Losy z galerii w wybranym języku**: „Nr”, „Imię:”, „Tel.:” i tekst przykładowy były zawsze po portugalsku. Litery „Đ”, „Ď” i „ď” nie drukują się już jako kwadrat. Miniatury w wyborze wzorów też zmieniają się wraz z językiem.
+- **Bezpieczniejsza strona**: nowe limity dla ogromnych plików i obrazów, uszkodzonych plików PDF i zbyt wielu żądań. Adresy IP nie pojawiają się już w dziennikach serwera, a strona QR ostrzega, że skopiowany los pokazuje ten sam kod.
 
 ## 3.104.0 — 2026-12-04
 

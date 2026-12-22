@@ -157,7 +157,7 @@ O PDF do Canva só traz as letras que usa (por exemplo 0–5), por isso é preci
 ```
 construir.bat
 ```
-Precisa de [uv](https://docs.astral.sh/uv/). Cria `.venv`, instala `requirements.txt`, **compila com o Nuitka** (a
+Precisa de [uv](https://docs.astral.sh/uv/). Cria `.venv`, instala `requirements.txt` (versões exatas com hashes, gerado de `requirements.in`), **compila com o Nuitka** (a
 1.ª vez descarrega sozinho o compilador `zig`, ~10–20 min) e assina o resultado.
 
 **Ofuscação:** o Nuitka traduz o Python para C e compila-o. O `.exe` não contém código Python nem *bytecode*

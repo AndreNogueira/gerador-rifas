@@ -17,7 +17,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from . import galeria, letras, marca, moeda as mod_moeda, precario_catalogo as cat
-from .motor import ErroRifas
+from .motor import ErroRifas, verificar_pixeis
 
 CARTOES = "A6x4"                 # cartões de mesa: o preçário em A6 e 4 por folha A4 (2 x 2), com guias de corte
 MAX_FOTOS = 20                   # fotos próprias por preçário (cada uma ocupa bytes no PDF)
@@ -243,9 +243,11 @@ def _reduzida(bruto: bytes, lado: int, maximo: int, chave: str, **params) -> byt
         with Image.open(io.BytesIO(bytes(bruto))) as im:
             if im.format not in ("PNG", "JPEG") or min(im.size) < 1 or max(im.size) > 12000:
                 raise ErroRifas(chave, **params)
+            verificar_pixeis(im, marca.MAX_PIXEIS)
+            im.draft("RGB", (lado * 2, lado * 2))                   # um JPG grande descomprime-se logo reduzido (so faz algo em JPG)
             im.load()
+            im.thumbnail((lado, lado), Image.LANCZOS)               # reduzir primeiro: rodar o original custava outra copia inteira
             im = ImageOps.exif_transpose(im)
-            im.thumbnail((lado, lado), Image.LANCZOS)
             saida = io.BytesIO()
             if im.mode in ("RGBA", "LA", "P") and (im.mode != "P" or "transparency" in im.info):
                 im.convert("RGBA").save(saida, "PNG", optimize=True)

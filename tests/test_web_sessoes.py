@@ -551,9 +551,31 @@ def test_sessoes_a_gerar_nao_sao_apagadas_por_inatividade(cliente):
 def test_limite_de_sessoes(cliente):
     sessoes = cliente.app.state.servico.sessoes
     sessoes.maximo = 2
-    _nova(cliente), _nova(cliente)
+    a, b = _nova(cliente), _nova(cliente)
+    sessoes._todas[a].tpl_nome = sessoes._todas[b].tpl_nome = "rifa.pdf"        # com trabalho dentro: nenhuma cede o lugar
     r = cliente.post("/api/sessoes", headers={"X-Lingua": "pt"})
-    assert r.status_code == 503 and r.json()["tipo"] == "aviso"
+    assert r.status_code == 503 and r.json()["tipo"] == "aviso" and "cheio" in r.json()["detail"]
+    assert set(sessoes._todas) == {a, b}
+
+
+def test_com_o_site_cheio_cede_o_lugar_a_sessao_vazia_mais_antiga(cliente):
+    sessoes = cliente.app.state.servico.sessoes
+    sessoes.maximo = 3
+    cheia, vazia, outra = _nova(cliente), _nova(cliente), _nova(cliente)
+    sessoes._todas[cheia].tpl_nome = "rifa.pdf"
+    for i, s in enumerate((cheia, vazia, outra)):
+        sessoes._todas[s].ultimo -= 100 - i
+    nova = _nova(cliente)
+    assert set(sessoes._todas) == {cheia, outra, nova}
+
+
+def test_maximo_de_sessoes_por_ip_nao_afeta_os_outros(cliente):
+    sessoes = cliente.app.state.servico.sessoes
+    sessoes.maximo_por_ip = 2
+    for _ in range(2):
+        sessoes.criar("1.1.1.1").tpl_nome = "rifa.pdf"
+    assert sessoes.criar("1.1.1.1") is None
+    assert sessoes.criar("2.2.2.2") is not None and sessoes.criar() is not None
 
 
 def test_arranque_apaga_pastas_antigas(tmp_path, motor):

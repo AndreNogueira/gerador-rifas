@@ -1,8 +1,6 @@
-# Staging: em cada push a release/4.0.0 (Fase 4.0, nota temporaria — remover com a nota equivalente em AGENTS.md #6
-# e em ci.yml quando esta fase terminar). Gatilho direto em "push" (nao "workflow_run" apos o CI): o GitHub so
-# dispara "workflow_run" para ficheiros de workflow presentes no branch por omissao (main), e este ficheiro vive em
-# release/4.0.0 — por isso corre em paralelo ao ci.yml dessa mesma push, nao estritamente depois dele. Na pratica
-# equivale ao mesmo: todo o merge para release/4.0.0 ja exige CI verde na PR (squash merge, ver AGENTS.md #6).
+# Staging: em cada push a release/4.0.0, **depois** de o CI passar (Fase 4.0, nota temporaria: remover com a nota equivalente em
+# AGENTS.md #6 e o trabalho `staging` do ci.yml quando esta fase terminar). Quem o chama e o proprio ci.yml, no fim, com `needs` em todos os
+# trabalhos: o «workflow_run» do deploy.yml so funciona com ficheiros que estejam no branch por omissao (main), e este vive em release/4.0.0.
 #   1. publica a imagem no GitHub Container Registry (ghcr.io/<dono>/<repo>:staging e :staging-sha-<commit>);
 #   2. manda um 2.o servico no Render (gerador-rifas-staging, separado do de producao) puxar essa imagem exata.
 # Credenciais: so secrets do GitHub (ver README.md, «CI/CD»). O ghcr.io usa o GITHUB_TOKEN automatico: nao ha nada para criar.
@@ -12,8 +10,10 @@
 name: Staging
 
 on:
-  push:
-    branches: [release/4.0.0]
+  workflow_call:
+    secrets:
+      RENDER_STAGING_DEPLOY_HOOK_URL:
+        required: false
 
 permissions:
   contents: read

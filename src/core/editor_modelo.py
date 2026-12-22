@@ -14,7 +14,7 @@ import time
 from dataclasses import asdict, dataclass, field
 
 from . import editor
-from .motor import ErroRifas
+from .motor import ErroRifas, verificar_pixeis
 
 MAX_HISTORICO = 50
 JUNTAR_S = 1.2                                   # alterações seguidas ao mesmo valor, a menos de 1,2 s, são um só passo
@@ -290,6 +290,7 @@ def imagem_para_dados(bruto: bytes) -> tuple[str, int, int]:
         im = Image.open(io.BytesIO(bruto))
         if max(im.size) > 12000 or min(im.size) < 1:
             raise ErroRifas("err_editor_imagem")
+        verificar_pixeis(im)
         im.load()
     except ErroRifas:
         raise

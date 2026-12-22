@@ -54,6 +54,10 @@ class Servico:
     limite_comentarios_ip: LimiteHorario = field(default_factory=lambda: LimiteHorario(POR_IP_E_HORA))   # comentarios por IP e hora, so em memoria
     limite_problemas_ip: LimiteHorario = field(default_factory=lambda: LimiteHorario(3))        # problemas reportados por IP e hora
     limite_problemas_total: LimiteHorario = field(default_factory=lambda: LimiteHorario(20))    # e no site todo
+    limite_gravacoes_ip: LimiteHorario = field(default_factory=lambda: LimiteHorario(40))       # codigos e ligacoes guardados por IP e hora
+    limite_gravacoes_total: LimiteHorario = field(default_factory=lambda: LimiteHorario(600))   # e no site todo
+    limite_chaves_ip: LimiteHorario = field(default_factory=lambda: LimiteHorario(5))           # pedidos de chave da API por IP e hora
+    limite_chaves_total: LimiteHorario = field(default_factory=lambda: LimiteHorario(30))       # e no site todo
     relatorios: object | None = None                                        # `relatorio.RelatoriosEnviados`: os dias cujo relatorio diario ja foi enviado
     historico: object | None = None                                         # `historico.HistoricoDiario`: uma linha-resumo por dia, para sempre
     alertas: object | None = None                                           # `alertas.AlertasEnviados`: quando se avisou de cada condicao
@@ -102,6 +106,13 @@ def _rate_limiter(categoria: str, maximo):
 heavy = _rate_limiter("pesado", config.pedidos_pesados_por_min)       # uploads, pre-visualizar, gerar
 light = _rate_limiter("leve", config.pedidos_leves_por_min)             # calculos do formulario, cancelar...
 csp = _rate_limiter("csp", lambda: 60)                                 # balde proprio: uma pagina com muitas violacoes nao gasta o «light» do formulario
+
+
+def limitar_gravacoes(serv: Servico, request: Request, lg: str) -> None:
+    """O que fica 90 dias na base de dados (codigos dos guardados, ligacoes partilhadas): teto por IP e do site todo, por hora, so em memoria."""
+    if not serv.limite_gravacoes_ip.permitir(_ip(request)) or not serv.limite_gravacoes_total.permitir("*"):
+        serv.metricas.evento("limite", "gravacoes")
+        raise ErroApi(429, i18n.traduzir("web_erro_envios", lg), "aviso")
 
 
 def _busy(lg: str) -> ErroApi:
@@ -160,10 +171,10 @@ def _save(serv: Servico, s: SessaoEstado, nome: str, dados: bytes, lg: str) -> N
 # ------------------------------------------------------------------ sessao
 @router.post("", response_model=Sessao, status_code=201, dependencies=[Depends(light)])
 def create(request: Request, serv: Servico = Depends(service), lg: str = Depends(language)) -> Sessao:
-    s = serv.sessoes.criar()
+    s = serv.sessoes.criar(_ip(request))
     if s is None:
         serv.metricas.evento("limite", "sessoes")
-        raise _busy(lg)
+        raise ErroApi(503, i18n.traduzir("web_servidor_cheio", lg), "aviso")
     visual = request.headers.get("x-visual", "")
     serv.metricas.evento("sessao", lg, visual if visual in _VISUALS else "outro", dispositivo(request.headers.get("user-agent", "")))
     serv.metricas.evento("pais", pais_do_cabecalho(request.headers.get("cf-ipcountry")))       # so o codigo do pais (a rede do alojamento deduz-o do IP; o IP nao se guarda)
@@ -254,7 +265,7 @@ async def upload_logo(id_: str, request: Request, serv: Servico = Depends(servic
     aviso = i18n.traduzir("err_logotipo", lg, mb=core.marca.MAX_MB)
     dados = await ler_corpo(request, core.marca.MAX_MB * 1024 * 1024, aviso)
     try:
-        core.marca.ler_logotipo(dados)
+        await asyncio.to_thread(core.marca.ler_logotipo, dados)
     except core.ErroRifas as e:
         serv.metricas.evento("logotipo", "invalido")
         raise ErroApi(422, e.em(lg), "aviso") from None

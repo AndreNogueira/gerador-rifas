@@ -43,6 +43,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 
 ### Corectat
 - **Biletele din galerie în limba aleasă**: „Nr.”, „Nume:”, „Tel.:” și textul de exemplu apăreau mereu în portugheză. Literele „Đ”, „Ď” și „ď” nu mai apar ca un pătrat. Și miniaturile din selectorul de modele urmează limba.
+- **Un site mai sigur**: limite noi pentru fișiere și imagini uriașe, PDF-uri deteriorate și prea multe cereri. Adresele IP nu mai apar în jurnalele serverului, iar pagina QR avertizează că un bilet copiat arată același cod.
 
 ## 3.104.0 — 2026-12-04
 

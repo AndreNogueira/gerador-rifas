@@ -252,8 +252,9 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_bug_descricao: "O que aconteceu?",
     web_bug_passos: "Como repetir o problema (opcional)",
     web_bug_tecnica: "Juntar informação técnica (versão, língua, navegador e ecrã)",
+    web_servidor_cheio: "O site está cheio de momento. Tente de novo daqui a uns minutos.",
     web_bug_aviso:
-      "O que escrever fica visível para a equipa no GitHub. Não escreva dados pessoais nem palavras-passe; o seu endereço IP não é enviado.",
+      "O que escrever fica público na Internet (GitHub), visível para qualquer pessoa. Não escreva dados pessoais nem palavras-passe; o seu endereço IP não é enviado.",
     web_bug_abrir: "Abrir",
     web_bug_obrigado: "Obrigado! O problema ficou registado (n.º {n}). Vamos analisá-lo.",
     web_bug_curto: "Preencha o resumo e a descrição (pelo menos 10 letras cada).",

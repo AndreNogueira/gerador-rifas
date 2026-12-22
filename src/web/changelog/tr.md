@@ -43,6 +43,7 @@
 
 ### Düzeltildi
 - **Galeri biletleri seçilen dilde**: "No", "Ad:", "Tel.:" ve örnek metin hep Portekizce çıkıyordu. "Đ", "Ď" ve "ď" harfleri artık kare olarak basılmıyor. Tasarım seçicideki küçük resimler de dile göre değişir.
+- **Daha güvenli bir site**: çok büyük dosya ve görseller, bozuk PDF'ler ve aşırı istekler için yeni sınırlar. IP adresleri artık sunucu günlüklerinde görünmüyor ve QR sayfası, kopyalanmış bir biletin aynı kodu gösterdiği konusunda uyarıyor.
 
 ## 3.104.0 — 2026-12-04
 

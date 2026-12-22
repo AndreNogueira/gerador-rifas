@@ -43,6 +43,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 
 ### Diperbaiki
 - **Tiket galeri dalam bahasa yang dipilih**: "No.", "Nama:", "Telp.:" dan teks contoh selalu muncul dalam bahasa Portugis. Huruf "Đ", "Ď" dan "ď" tidak lagi tercetak sebagai kotak. Gambar kecil di pemilih desain juga mengikuti bahasa.
+- **Situs yang lebih aman**: batas baru untuk berkas dan gambar yang sangat besar, PDF yang rusak, dan permintaan yang berlebihan. Alamat IP tidak lagi muncul di log server, dan halaman QR memperingatkan bahwa tiket salinan menampilkan kode yang sama.
 
 ## 3.104.0 — 2026-12-04
 

@@ -10,6 +10,7 @@ da resposta do destino, nem o próprio URL, vão para métricas ou logs.
 from __future__ import annotations
 
 import ipaddress
+import http.client
 import json
 import socket
 import time
@@ -39,13 +40,26 @@ def _endereco_publico(ip: str) -> bool:
     mapeado = getattr(end, "ipv4_mapped", None)               # IPv6 "::ffff:10.0.0.1" nao pode disfarcar um IPv4 privado
     if mapeado is not None:
         end = mapeado
-    return not (end.is_private or end.is_loopback or end.is_link_local or end.is_multicast or end.is_reserved or end.is_unspecified)
+    return end.is_global and not (end.is_private or end.is_loopback or end.is_link_local or end.is_multicast or end.is_reserved or end.is_unspecified)
+
+
+def forma_valida(url: str) -> bool:
+    """https, com anfitriao e porta validos e so com caracteres ASCII visiveis (sem espacos nem de controlo). Nao consulta a rede."""
+    if not url.startswith("https://") or not all("!" <= c <= "~" for c in url):
+        return False
+    try:
+        partes = urllib.parse.urlsplit(url)
+        return bool(partes.hostname) and partes.port != 0
+    except ValueError:
+        return False
 
 
 def url_e_segura(url: str) -> bool:
     """So aceita https, com um anfitriao que resolve, agora, so para IPs publicos. Nao protege contra DNS rebinding entre esta
     verificacao e o pedido a seguir (ligar diretamente ao IP ja verificado perderia a verificacao TLS do nome) — aceitavel para um
     callback por tentativas, nao para um pedido critico."""
+    if not forma_valida(url):
+        return False
     try:
         partes = urllib.parse.urlsplit(url)
         porta = partes.port or 443
@@ -55,7 +69,7 @@ def url_e_segura(url: str) -> bool:
         return False
     try:
         enderecos = socket.getaddrinfo(partes.hostname, porta, proto=socket.IPPROTO_TCP)
-    except OSError:
+    except (OSError, ValueError):                            # ValueError: um nome que nao se consegue codificar (IDNA)
         return False
     return bool(enderecos) and all(_endereco_publico(e[4][0]) for e in enderecos)
 
@@ -69,7 +83,7 @@ def enviar(url: str, corpo: dict, abrir=_abrir_padrao) -> bool:
     try:
         with abrir(pedido, TIMEOUT_S) as r:
             return 200 <= r.status < 300
-    except (urllib.error.URLError, OSError, TimeoutError):
+    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError):
         return False
 
 

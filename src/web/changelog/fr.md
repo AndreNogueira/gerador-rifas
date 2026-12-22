@@ -43,6 +43,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 
 ### Corrigé
 - **Tickets de la galerie dans la langue choisie** : « N° », « Nom : », « Tél. : » et le texte d'exemple sortaient toujours en portugais. Les lettres « Đ », « Ď » et « ď » ne s'impriment plus sous forme de carré. Les miniatures du sélecteur de modèles suivent aussi la langue.
+- **Un site plus sûr** : nouvelles limites pour les fichiers et images énormes, les PDF défectueux et les demandes trop nombreuses. Les adresses IP n'apparaissent plus dans les journaux du serveur, et la page du QR prévient qu'un billet copié affiche le même code.
 
 ## 3.104.0 — 2026-12-04
 

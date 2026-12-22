@@ -17,6 +17,8 @@ from .bd_simples import BaseSql
 
 PREFIXO = "rk_"
 CACHE_S = 60
+MAX_PEDIDOS_PENDENTES = 100                              # pedidos publicos de chave por decidir; acima disto recusam-se novos
+DIAS_PEDIDO = 90                                         # depois disto um pedido (decidido ou nao) apaga-se
 QUOTA_PADRAO = 100_000                                   # números por dia, por chave
 QUOTA_PEDIDO_PADRAO = 2_000                              # números por dia de uma chave aprovada a partir de um pedido público (B12.1)
 _ESQUEMA = (
@@ -136,8 +138,12 @@ class Chaves(BaseSql):
     def _pedido(linha: tuple) -> PedidoChave:
         return PedidoChave(id=linha[0], nome=linha[1], criado=int(linha[2]), estado=linha[3], chave_id=linha[4])
 
-    def pedir(self, nome: str) -> PedidoChave:
-        """Regista um pedido publico (nunca cria uma chave real sozinho): o dono aprova ou recusa no painel."""
+    def pedir(self, nome: str) -> PedidoChave | None:
+        """Regista um pedido publico (nunca cria uma chave real sozinho): o dono aprova ou recusa no painel.
+        None se ja ha demasiados por decidir. De caminho apaga os que tem mais de `DIAS_PEDIDO` dias."""
+        self._executar("DELETE FROM api_pedidos WHERE criado < %s", (int(self._relogio()) - DIAS_PEDIDO * 86400,))
+        if int(self._executar("SELECT COUNT(*) FROM api_pedidos WHERE estado = 'pendente'")[0][0]) >= MAX_PEDIDOS_PENDENTES:
+            return None
         id_ = secrets.token_urlsafe(9)
         self._executar("INSERT INTO api_pedidos(id, nome, criado, estado, chave_id) VALUES (%s, %s, %s, 'pendente', NULL)",
                        (id_, nome, int(self._relogio())))
@@ -145,7 +151,7 @@ class Chaves(BaseSql):
 
     def listar_pedidos(self, estado: str = "pendente") -> list[PedidoChave]:
         return [self._pedido(x) for x in
-                self._executar("SELECT id, nome, criado, estado, chave_id FROM api_pedidos WHERE estado = %s ORDER BY criado", (estado,))]
+                self._executar("SELECT id, nome, criado, estado, chave_id FROM api_pedidos WHERE estado = %s ORDER BY criado LIMIT %s", (estado, 2 * MAX_PEDIDOS_PENDENTES))]
 
     def aprovar_pedido(self, id_: str, quota: int = QUOTA_PEDIDO_PADRAO) -> tuple[InfoChave, str] | None:
         """Cria a chave de verdade e fecha o pedido. None se o pedido nao existe ou ja nao esta pendente."""

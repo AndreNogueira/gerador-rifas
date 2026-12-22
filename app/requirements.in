@@ -1,0 +1,17 @@
+# As dependencias DIRETAS da app Windows, em versoes exatas. O construir.bat instala o requirements.txt, gerado a partir daqui com todas as
+# dependencias indiretas e os hashes (um pacote trocado no PyPI faz falhar a instalacao em vez de entrar no .exe). Para atualizar, muda aqui e corre em app/:
+#   uv pip compile requirements.in -o requirements.txt --generate-hashes --python-version 3.15 --python-platform windows --no-header
+# --- a app (todas com licenca permissiva)
+pypdf==7.4.1               # BSD-3-Clause
+pypdfium2==5.15.2          # BSD-3-Clause ou Apache-2.0 (PDFium: BSD-3)
+pillow==13.0.0             # MIT-CMU (HPND)
+customtkinter==6.0.0       # MIT
+reportlab==5.1.3           # BSD (a galeria de templates: desenha os PDFs e traz a letra Vera, livre)
+# --- so para construir o .exe (ferramentas; nao fazem parte do programa)
+nuitka==4.4.4              # compilador Python->C (AGPL-3.0 a ferramenta; o programa gerado NAO herda a licenca)
+ordered-set==4.1.0
+zstandard==0.26.0          # BSD-3-Clause: comprime o .exe (tem roda para a 3.15 no Windows desde a 0.26)
+# --- so para os testes (testes\)
+fonttools==4.69.1          # MIT
+psutil==7.2.2              # BSD-3-Clause
+pytest==9.2.0              # MIT (testes de caracterizacao em ..\tests)

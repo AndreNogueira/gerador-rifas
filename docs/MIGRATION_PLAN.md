@@ -187,7 +187,7 @@ Fase 0 numa pasta nova (`src/core` na raiz), **sem tocar em `app/`** até os tes
 | Abordagem | B: FastAPI + React/Vite/TypeScript |
 | Alojamento | **Render** (Web Service gratuito, Docker, deploy automático do GitHub) |
 | Utilizadores | **Público, sem palavra-passe nem contas** (decisão de 2026-11-07; será pago mais tarde) |
-| Repositório | GitHub **privado** `AndreNogueira/gerador-rifas` com `app/`, `webapp/`, `docs/` (criado) |
+| Repositório | GitHub **público** `AndreNogueira/gerador-rifas` com `app/`, `webapp/`, `docs/` (criado) |
 | Motor | **Partilhado** (`src/core`) entre a app Windows e a webapp |
 | Pré-visualização | **PDF.js** no browser; o servidor devolve um PDF de 1 página (não PNG) |
 

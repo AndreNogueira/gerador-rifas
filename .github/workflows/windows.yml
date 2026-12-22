@@ -1,6 +1,6 @@
 # Compila a app Windows (Nuitka -> GeradorRifas.exe), corre o auto-teste e publica o .exe numa *release* do repositorio PUBLICO
 # AndreNogueira/gerador-rifas-windows (so tem um README: o GitHub nao deixa tirar os arquivos «Source code» de uma release,
-# por isso o .exe nao fica numa release deste repositorio, que tem o codigo).
+# por isso o .exe nao fica numa release deste repositorio, que tem o codigo e tambem e publico).
 # Uso: git tag windows-v2.3.0 && git push origin windows-v2.3.0   (ou «Run workflow» com o nome da etiqueta)
 # Precisa do secret RELEASES_TOKEN (fine-grained token so para o repositorio publico, Contents: Read and write; ver app/README.md).
 # Demora 15-25 min (o Nuitka traduz o Python para C e compila). NAO corre em cada push: so com a etiqueta.

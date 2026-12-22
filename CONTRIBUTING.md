@@ -19,7 +19,7 @@ O trabalho faz-se **em pull requests pequenos**: cada PR traz uma funcionalidade
 5. **Abre o PR** contra `main` e preenche o [modelo](.github/pull_request_template.md): o quê, porquê, como testaste e (se mexe na interface) uma captura de ecrã. O [CI](.github/workflows/ci.yml) corre sozinho no PR.
 6. **Merge só com o CI verde**, em *Squash and merge* (fica um commit por PR em `main`) e a branch é apagada. O `main` verde dispara o `deploy.yml`.
 
-> O GitHub gratuito não deixa **proteger a branch** `main` num repositório privado, por isso «PR + CI verde» é uma regra de equipa, não uma trava técnica. Se o repositório passar a público ou a plano pago, ativa em *Settings → Branches* (ou *Rulesets*): exigir PR, exigir os *checks* do CI e proibir *force-push*.
+> O repositório é **público**, por isso o GitHub gratuito já deixa **proteger as branches**; até o dono o ligar, «PR + CI verde» é uma regra de equipa, não uma trava técnica. Ativa-se em *Settings → Branches* (ou *Rulesets*): exigir PR, exigir os *checks* do CI e proibir *force-push*.
 
 ## Regras que não se negociam
 

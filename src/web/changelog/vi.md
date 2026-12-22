@@ -43,6 +43,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 
 ### Đã sửa
 - **Vé trong thư viện theo ngôn ngữ đã chọn**: "Số", "Tên:", "ĐT:" và văn bản mẫu trước đây luôn bằng tiếng Bồ Đào Nha. Các chữ "Đ", "Ď" và "ď" không còn in thành ô vuông. Hình thu nhỏ trong phần chọn mẫu cũng thay đổi theo ngôn ngữ.
+- **Trang web an toàn hơn**: giới hạn mới cho tệp và hình ảnh quá lớn, PDF bị hỏng và quá nhiều yêu cầu. Địa chỉ IP không còn xuất hiện trong nhật ký máy chủ, và trang QR cảnh báo rằng vé sao chép cũng hiển thị cùng mã.
 
 ## 3.104.0 — 2026-12-04
 

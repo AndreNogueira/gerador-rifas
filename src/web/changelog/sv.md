@@ -43,6 +43,7 @@
 
 ### Åtgärdat
 - **Galleriets lotter på det valda språket**: ”Nr”, ”Namn:”, ”Tel.:” och exempeltexten kom alltid på portugisiska. Bokstäverna ”Đ”, ”Ď” och ”ď” skrivs inte längre ut som en ruta. Miniatyrerna i designväljaren följer också språket.
+- **En säkrare webbplats**: nya gränser för enorma filer och bilder, trasiga PDF-filer och för många förfrågningar. IP-adresser syns inte längre i serverloggarna, och QR-sidan varnar för att en kopierad lott visar samma kod.
 
 ## 3.104.0 — 2026-12-04
 

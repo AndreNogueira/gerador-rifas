@@ -16,7 +16,7 @@ DADOS = {
         ],
         "dicas": [
             "Imprima alguns bilhetes a mais e anote o intervalo de reserva, para trocar os danificados sem repetir números.",
-            "Um código QR de verificação no bilhete confirma que foi feito por si; não prova que foi pago.",
+            "Um código QR de verificação no bilhete confirma que o código saiu deste site; não prova que foi pago nem que não é uma cópia.",
             "Guarde uma cópia da lista de bilhetes até ao fim do sorteio: é o seu registo se alguém perguntar por um número.",
         ],
         "fim": FIM["pt"],
@@ -33,7 +33,7 @@ DADOS = {
         ],
         "dicas": [
             "Print a few extra tickets and note the spare range, so you can replace damaged ones without repeating numbers.",
-            "A verification QR code on the ticket confirms you made it; it does not prove it was paid.",
+            "A verification QR code on the ticket confirms the code came from this site; it does not prove it was paid or that it is not a copy.",
             "Keep a copy of the ticket list until the draw is over: it is your record if someone asks about a number.",
         ],
         "fim": FIM["en"],
@@ -50,7 +50,7 @@ DADOS = {
         ],
         "dicas": [
             "Imprima algunos boletos de más y anote el intervalo de reserva, para cambiar los dañados sin repetir números.",
-            "Un código QR de verificación en el boleto confirma que lo hizo usted; no prueba que esté pagado.",
+            "Un código QR de verificación en el boleto confirma que el código salió de este sitio; no prueba que esté pagado ni que no sea una copia.",
             "Guarde una copia de la lista de boletos hasta el final del sorteo: es su registro si alguien pregunta por un número.",
         ],
         "fim": FIM["es"],
@@ -67,7 +67,7 @@ DADOS = {
         ],
         "dicas": [
             "Imprimez quelques billets en plus et notez la plage de réserve, pour remplacer les abîmés sans répéter de numéros.",
-            "Un code QR de vérification sur le billet confirme que c'est vous qui l'avez fait ; il ne prouve pas qu'il a été payé.",
+            "Un code QR de vérification sur le billet confirme que le code vient de ce site ; il ne prouve ni qu'il a été payé ni que ce n'est pas une copie.",
             "Gardez une copie de la liste des billets jusqu'à la fin du tirage : c'est votre registre si on vous interroge sur un numéro.",
         ],
         "fim": FIM["fr"],
@@ -84,7 +84,7 @@ DADOS = {
         ],
         "dicas": [
             "Drucken Sie ein paar Lose mehr und notieren Sie den Reservebereich, damit beschädigte ersetzt werden, ohne Nummern zu wiederholen.",
-            "Ein Prüf-QR-Code auf dem Los bestätigt, dass Sie es erstellt haben; er beweist nicht, dass es bezahlt wurde.",
+            "Ein Prüf-QR-Code auf dem Los bestätigt, dass der Code von dieser Website stammt; er beweist weder die Bezahlung noch, dass es keine Kopie ist.",
             "Bewahren Sie eine Kopie der Losliste bis nach der Ziehung auf: Sie ist Ihr Nachweis, wenn jemand nach einer Nummer fragt.",
         ],
         "fim": FIM["de"],
@@ -101,7 +101,7 @@ DADOS = {
         ],
         "dicas": [
             "Stampi qualche biglietto in più e annoti l'intervallo di riserva, per sostituire quelli danneggiati senza ripetere numeri.",
-            "Un codice QR di verifica sul biglietto conferma che l'ha fatto lei; non prova che sia stato pagato.",
+            "Un codice QR di verifica sul biglietto conferma che il codice viene da questo sito; non prova che sia stato pagato né che non sia una copia.",
             "Conservi una copia dell'elenco dei biglietti fino alla fine dell'estrazione: è il suo registro se qualcuno chiede di un numero.",
         ],
         "fim": FIM["it"],
@@ -118,7 +118,7 @@ DADOS = {
         ],
         "dicas": [
             "Print een paar loten extra en noteer het reservebereik, zodat u beschadigde kunt vervangen zonder nummers te herhalen.",
-            "Een verificatie-QR-code op het lot bevestigt dat u het gemaakt hebt; hij bewijst niet dat het betaald is.",
+            "Een verificatie-QR-code op het lot bevestigt dat de code van deze site komt; hij bewijst niet dat het betaald is of dat het geen kopie is.",
             "Bewaar een kopie van de lotenlijst tot de trekking voorbij is: het is uw administratie als iemand naar een nummer vraagt.",
         ],
         "fim": FIM["nl"],
@@ -135,7 +135,7 @@ DADOS = {
         ],
         "dicas": [
             "Wydrukuj kilka losów więcej i zapisz zakres rezerwowy, by wymieniać zniszczone bez powtarzania numerów.",
-            "Kod QR weryfikacji na losie potwierdza, że to ty go zrobiłeś; nie dowodzi, że został opłacony.",
+            "Kod QR weryfikacji na losie potwierdza, że kod pochodzi z tej strony; nie dowodzi, że los opłacono ani że nie jest kopią.",
             "Zachowaj kopię listy losów do końca losowania: to twój zapis, gdy ktoś zapyta o numer.",
         ],
         "fim": FIM["pl"],
@@ -152,7 +152,7 @@ DADOS = {
         ],
         "dicas": [
             "Skriv ut några lotter extra och anteckna reservintervallet, så byter du skadade utan att upprepa nummer.",
-            "En QR-kod för kontroll på lotten bekräftar att du gjort den; den bevisar inte att den är betald.",
+            "En QR-kod för kontroll på lotten bekräftar att koden kommer från den här webbplatsen; den bevisar inte att lotten är betald eller att den inte är en kopia.",
             "Spara en kopia av lottlistan tills dragningen är över: den är din dokumentation om någon frågar efter ett nummer.",
         ],
         "fim": FIM["sv"],
@@ -169,7 +169,7 @@ DADOS = {
         ],
         "dicas": [
             "Vytiskněte pár losů navíc a poznamenejte si rezervní rozsah, abyste poškozené nahradili bez opakování čísel.",
-            "Ověřovací QR kód na losu potvrzuje, že ho vytvořili vy; nedokazuje, že je zaplacen.",
+            "Ověřovací QR kód na losu potvrzuje, že kód pochází z tohoto webu; nedokazuje, že je zaplacen ani že nejde o kopii.",
             "Kopii seznamu losů uschovejte do konce losování: je to váš záznam, kdyby se někdo zeptal na číslo.",
         ],
         "fim": FIM["cs"],
@@ -186,7 +186,7 @@ DADOS = {
         ],
         "dicas": [
             "Tipărește câteva bilete în plus și notează intervalul de rezervă, ca să înlocuiești cele deteriorate fără să repeți numere.",
-            "Un cod QR de verificare pe bilet confirmă că l-ai făcut tu; nu dovedește că a fost plătit.",
+            "Un cod QR de verificare pe bilet confirmă că acest cod vine de pe acest site; nu dovedește că a fost plătit și nici că nu e o copie.",
             "Păstrează o copie a listei biletelor până la sfârșitul tragerii: este evidența ta dacă întreabă cineva de un număr.",
         ],
         "fim": FIM["ro"],
@@ -203,7 +203,7 @@ DADOS = {
         ],
         "dicas": [
             "Τυπώστε μερικά λαχνά παραπάνω και σημειώστε το εύρος εφεδρείας, για να αντικαθιστάτε τα χαλασμένα χωρίς επανάληψη αριθμών.",
-            "Ένας κωδικός QR επαλήθευσης στο λαχνό επιβεβαιώνει ότι τον φτιάξατε εσείς· δεν αποδεικνύει ότι πληρώθηκε.",
+            "Ένας κωδικός QR επαλήθευσης στο λαχνό επιβεβαιώνει ότι ο κωδικός προέρχεται από αυτόν τον ιστότοπο· δεν αποδεικνύει ότι πληρώθηκε ούτε ότι δεν είναι αντίγραφο.",
             "Κρατήστε αντίγραφο της λίστας λαχνών μέχρι το τέλος της κλήρωσης: είναι το αρχείο σας αν ρωτήσει κάποιος για έναν αριθμό.",
         ],
         "fim": FIM["el"],
@@ -220,7 +220,7 @@ DADOS = {
         ],
         "dicas": [
             "Напечатайте несколько билетов про запас и запишите резервный диапазон, чтобы заменять испорченные без повторов.",
-            "QR-код проверки на билете подтверждает, что билет сделали вы; он не доказывает, что билет оплачен.",
+            "QR-код проверки на билете подтверждает, что код выдан этим сайтом; он не доказывает, что билет оплачен или что это не копия.",
             "Храните копию списка билетов до конца розыгрыша: это ваша запись, если кто-то спросит про номер.",
         ],
         "fim": FIM["ru"],
@@ -237,7 +237,7 @@ DADOS = {
         ],
         "dicas": [
             "Birkaç fazla bilet basın ve yedek aralığı not edin; bozulanları numara tekrarı olmadan değiştirirsiniz.",
-            "Bilet üzerindeki doğrulama QR kodu, bileti sizin yaptığınızı doğrular; ödendiğini kanıtlamaz.",
+            "Bilet üzerindeki doğrulama QR kodu, kodun bu siteden geldiğini doğrular; ödendiğini veya kopya olmadığını kanıtlamaz.",
             "Bilet listesinin bir kopyasını çekiliş bitene kadar saklayın: biri bir numarayı sorarsa kaydınız budur.",
         ],
         "fim": FIM["tr"],
@@ -254,7 +254,7 @@ DADOS = {
         ],
         "dicas": [
             "多印几张备用券并记下备用区间，这样损坏的可以更换而不重号。",
-            "奖券上的验证二维码能确认是您制作的，但不能证明已付款。",
+            "奖券上的验证二维码能确认代码来自本网站，但不能证明已付款，也不能证明它不是复制品。",
             "把奖券名单的副本保留到开奖结束：有人问起某个号码时，这就是您的记录。",
         ],
         "fim": FIM["zh"],
@@ -271,7 +271,7 @@ DADOS = {
         ],
         "dicas": [
             "予備に数枚多く刷り、予備の範囲を記録しておくと、傷んだ券を番号の重複なく交換できます。",
-            "券の確認用QRコードは、あなたが作った券だと確認するもので、支払い済みの証明ではありません。",
+            "券の確認用QRコードは、コードがこのサイトから発行されたことを確認するもので、支払い済みであることや複製でないことの証明ではありません。",
             "抽選が終わるまで券の一覧のコピーを保管しましょう。番号を尋ねられたときの記録になります。",
         ],
         "fim": FIM["ja"],
@@ -288,7 +288,7 @@ DADOS = {
         ],
         "dicas": [
             "예비로 몇 장 더 인쇄하고 예비 범위를 적어 두면, 손상된 응모권을 번호 중복 없이 바꿀 수 있습니다.",
-            "응모권의 확인용 QR 코드는 직접 만든 것임을 확인해 줄 뿐, 결제되었다는 증거는 아닙니다.",
+            "응모권의 확인용 QR 코드는 코드가 이 사이트에서 나왔음을 확인해 줄 뿐, 결제되었다거나 복사본이 아니라는 증거는 아닙니다.",
             "추첨이 끝날 때까지 응모권 목록 사본을 보관하세요. 누가 번호를 물으면 그것이 기록이 됩니다.",
         ],
         "fim": FIM["ko"],
@@ -305,7 +305,7 @@ DADOS = {
         ],
         "dicas": [
             "कुछ टिकट ज़्यादा छापें और आरक्षित दायरा लिख लें, ताकि ख़राब टिकट बिना नंबर दोहराए बदले जा सकें।",
-            "टिकट पर सत्यापन QR कोड बताता है कि इसे आपने बनाया है; यह साबित नहीं करता कि भुगतान हुआ।",
+            "टिकट पर सत्यापन QR कोड बताता है कि कोड इसी साइट से आया है; यह साबित नहीं करता कि भुगतान हुआ या यह नक़ल नहीं है।",
             "ड्रॉ ख़त्म होने तक टिकट सूची की प्रति रखें: कोई नंबर के बारे में पूछे तो यही आपका रिकॉर्ड है।",
         ],
         "fim": FIM["hi"],
@@ -322,7 +322,7 @@ DADOS = {
         ],
         "dicas": [
             "Imprimiu unes quantes butlletes de més i anoteu l'interval de reserva, per canviar les malmeses sense repetir números.",
-            "Un codi QR de verificació a la butlleta confirma que l'heu fet vosaltres; no prova que estigui pagada.",
+            "Un codi QR de verificació a la butlleta confirma que el codi ve d'aquest lloc web; no prova que estigui pagada ni que no sigui una còpia.",
             "Deseu una còpia de la llista de butlletes fins al final del sorteig: és el vostre registre si algú pregunta per un número.",
         ],
         "fim": FIM["ca"],
@@ -339,7 +339,7 @@ DADOS = {
         ],
         "dicas": [
             "Надрукуйте кілька квитків про запас і запишіть резервний діапазон, щоб замінювати зіпсовані без повторів.",
-            "QR-код перевірки на квитку підтверджує, що його зробили ви; він не доводить, що квиток оплачено.",
+            "QR-код перевірки на квитку підтверджує, що код видано цим сайтом; він не доводить, що квиток оплачено чи що це не копія.",
             "Зберігайте копію списку квитків до кінця розіграшу: це ваш запис, якщо хтось спитає про номер.",
         ],
         "fim": FIM["uk"],
@@ -356,7 +356,7 @@ DADOS = {
         ],
         "dicas": [
             "Cetak beberapa tiket tambahan dan catat rentang cadangan, agar tiket rusak bisa diganti tanpa mengulang nomor.",
-            "Kode QR verifikasi pada tiket menegaskan bahwa Anda yang membuatnya; itu tidak membuktikan tiket sudah dibayar.",
+            "Kode QR verifikasi pada tiket menegaskan bahwa kode itu berasal dari situs ini; itu tidak membuktikan tiket sudah dibayar atau bukan salinan.",
             "Simpan salinan daftar tiket sampai pengundian selesai: itulah catatan Anda jika ada yang menanyakan sebuah nomor.",
         ],
         "fim": FIM["id"],
@@ -373,7 +373,7 @@ DADOS = {
         ],
         "dicas": [
             "In dư vài vé và ghi lại khoảng số dự phòng để thay vé hỏng mà không lặp số.",
-            "Mã QR xác minh trên vé xác nhận vé do bạn làm ra; nó không chứng minh vé đã được thanh toán.",
+            "Mã QR xác minh trên vé xác nhận mã đến từ trang này; nó không chứng minh vé đã được thanh toán hay không phải bản sao.",
             "Giữ một bản sao danh sách vé đến khi bốc thăm xong: đó là hồ sơ của bạn nếu ai hỏi về một số.",
         ],
         "fim": FIM["vi"],

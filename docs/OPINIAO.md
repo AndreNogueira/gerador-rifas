@@ -22,6 +22,8 @@ Sem isto a página existe mas diz «esta função ainda não está ativa» e o b
 2. No Render → o serviço → **Environment**: `GITHUB_ISSUES_TOKEN` = o token (**é uma palavra-passe**: nunca no repositório, no chat nem num ficheiro) e `GITHUB_REPO` = `AndreNogueira/gerador-rifas` (`dono/nome`).
 3. Cada problema vira um issue com a etiqueta **`bug-do-site`** (o GitHub cria-a à primeira vez).
 
+O repositório é **público**: o que o visitante escreve fica visível para qualquer pessoa na Internet, e o formulário e a política de privacidade dizem-no.
+
 O texto do visitante vai **sempre dentro de blocos de código** (nada de @menções que notificam gente, #referências, imagens ou ligações), o título é uma linha limpa e o **IP nunca é enviado** (`github_issues.py`). Um erro do GitHub nunca chega ao visitante tal e qual.
 
 ## Privacidade (o que fica guardado)

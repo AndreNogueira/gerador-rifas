@@ -60,6 +60,11 @@ def pasta_assets() -> Path:
     return RAIZ / "app" / "assets"
 
 
+def max_sessoes_por_ip() -> int:
+    """Sessoes em simultaneo do mesmo IP (uma escola inteira partilha um). MAX_SESSOES_IP."""
+    return _inteiro("MAX_SESSOES_IP", 30)
+
+
 def limite_upload_mb() -> int:
     """Tamanho maximo de cada ficheiro carregado (template, algarismos). MAX_UPLOAD_MB."""
     return _inteiro("MAX_UPLOAD_MB", 25)
@@ -133,8 +138,10 @@ def pedidos_leves_por_min() -> int:
 
 
 def proxies_de_confianca() -> str:
-    """De onde se aceita o cabecalho X-Forwarded-For (IPs ou redes, separados por virgulas). FORWARDED_ALLOW_IPS."""
-    return os.environ.get("FORWARDED_ALLOW_IPS", "").strip() or "127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
+    """De onde se aceita o cabecalho X-Forwarded-For (IPs ou redes, separados por virgulas). FORWARDED_ALLOW_IPS.
+    O «*» ignora-se: com ele qualquer visitante escolhia o IP que o servidor ve e os limites por IP deixavam de valer."""
+    pedidos = [p.strip() for p in os.environ.get("FORWARDED_ALLOW_IPS", "").split(",")]
+    return ",".join(p for p in pedidos if p and p != "*") or "127.0.0.1,10.0.0.0/8,172.16.0.0/12,192.168.0.0/16"
 
 
 def espera_cancelar_s() -> float:

@@ -20,8 +20,9 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTex
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import VERSAO, admin, api_v1, blog, changelog, config, faq, glossario, guias, observabilidade, rotas, rotas_ajuda, rotas_calendario, rotas_cartao_vencedor, rotas_cartaz, rotas_editor, rotas_etiquetas, rotas_galeria, rotas_guardados, rotas_listas, rotas_opiniao, rotas_precario, rotas_vales, rotas_verificar, seo, textos_legais
+from . import VERSAO, admin, api_v1, blog, changelog, config, entradas_http, faq, glossario, guias, observabilidade, rotas, rotas_ajuda, rotas_calendario, rotas_cartao_vencedor, rotas_cartaz, rotas_editor, rotas_etiquetas, rotas_galeria, rotas_guardados, rotas_listas, rotas_opiniao, rotas_precario, rotas_vales, rotas_verificar, seo, textos_legais
 from .chaves_api import Chaves
+from .corpo import TetoDoCorpo
 from .guardados_codigo import GuardadosCodigo
 from .preferencias import destino_de_raiz
 from .assets_remotos import AssetsRemotos
@@ -360,6 +361,8 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
     app = FastAPI(title="Gerador de Rifas", version=VERSAO, docs_url="/api/docs", redoc_url=None, openapi_url="/api/openapi.json",
                   lifespan=ciclo_de_vida)
     app.state.servico = servico
+    app.add_middleware(TetoDoCorpo)                          # o 1.o a juntar e o mais interior: a recusa ainda leva os cabecalhos de seguranca
+    entradas_http.tratar_entradas_invalidas(app)
     app.state.assets = assets_rem
 
     @app.exception_handler(ErroApi)
@@ -585,6 +588,8 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
         index = pasta / "index.html"
         if not index.is_file():
             return JSONResponse({"detail": "Frontend por compilar: cd src/web/frontend && pnpm install && pnpm build"}, status_code=503)
+        if "\0" in caminho:                                                          # nenhum ficheiro se chama assim (e o `resolve` rebentava)
+            return JSONResponse({"detail": "Rota inexistente"}, status_code=404)
         alvo = (pasta / caminho).resolve()
         if caminho and caminho != "index.html" and alvo.is_relative_to(pasta) and alvo.is_file():
             if alvo.suffix in _NAO_SERVIR:

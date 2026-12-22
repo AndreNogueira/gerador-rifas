@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import threading
 import time
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -71,6 +72,7 @@ class SessaoEstado:
     previa_titulo: tuple | None = None
     gerar: Geracao = field(default_factory=Geracao)
     tarefa: asyncio.Task | None = None
+    dono: str = ""                    # de que IP veio, so em memoria (para o maximo por IP): nunca se grava nem se mostra; vazio = API v1
     funil: set = field(default_factory=set)      # passos do funil (issue #241) ja contados nesta sessao: cada um conta no maximo uma vez
 
     def tocar(self) -> None:
@@ -91,6 +93,11 @@ class SessaoEstado:
         return a[1] if a[0] == "ok" else (a[3] if a[0] == "alg" else None)
 
     @property
+    def vazia(self) -> bool:
+        """Aberta no site e ainda sem nenhum ficheiro: perde-la nao custa nada (o frontend cria outra)."""
+        return bool(self.dono) and not (self.tpl_nome or self.alg_nome or self.logo_nome or self.a_correr)
+
+    @property
     def a_correr(self) -> bool:
         return self.gerar.estado in A_CORRER
 
@@ -102,20 +109,34 @@ class Sessoes:
         self.armazem = armazem
         self.maximo = maximo if maximo is not None else config.max_sessoes()
         self.validade_s = validade_s if validade_s is not None else config.validade_min() * 60
+        self.maximo_por_ip = config.max_sessoes_por_ip()
         self._todas: dict = {}
+        self._trava = threading.Lock()       # `criar` corre nas threads do servidor: contar e juntar tem de ser um so passo
 
     def __len__(self) -> int:
         return len(self._todas)
 
-    def criar(self) -> SessaoEstado | None:
-        """Uma sessao nova, ou None se ha demasiadas (depois de apagar as inativas)."""
-        if len(self._todas) >= self.maximo:
-            self.limpar()
-        if len(self._todas) >= self.maximo:
-            return None
-        s = SessaoEstado(self.armazem.nova_sessao())
-        self._todas[s.id] = s
-        return s
+    def _libertar_vazia(self, sessoes: list) -> bool:
+        """Apaga a sessao vazia ha mais tempo sem uso. False se nao ha nenhuma."""
+        velha = min((s for s in sessoes if s.vazia), key=lambda s: s.ultimo, default=None)
+        if velha is not None:
+            self.apagar(velha.id)
+        return velha is not None
+
+    def criar(self, dono: str = "") -> SessaoEstado | None:
+        """Uma sessao nova, ou None se ha demasiadas (no total ou deste `dono`), depois de apagar as inativas e, se preciso, a vazia mais antiga."""
+        with self._trava:
+            if len(self._todas) >= self.maximo:
+                self.limpar()
+            if dono:
+                dele = [s for s in list(self._todas.values()) if s.dono == dono]
+                if len(dele) >= self.maximo_por_ip and not self._libertar_vazia(dele):
+                    return None
+            if len(self._todas) >= self.maximo and not self._libertar_vazia(list(self._todas.values())):
+                return None
+            s = SessaoEstado(self.armazem.nova_sessao(), dono=dono)
+            self._todas[s.id] = s
+            return s
 
     def obter(self, id_: str) -> SessaoEstado | None:
         s = self._todas.get(id_)
@@ -136,7 +157,7 @@ class Sessoes:
     def limpar(self, agora: float | None = None) -> int:
         """Apaga as sessoes inativas (menos as que estao a gerar) e as pastas orfas. Devolve quantas sessoes."""
         agora = time.time() if agora is None else agora
-        velhas = [i for i, s in self._todas.items() if not s.a_correr and agora - s.ultimo > self.validade_s]
+        velhas = [i for i, s in list(self._todas.items()) if not s.a_correr and agora - s.ultimo > self.validade_s]
         for i in velhas:
             self.apagar(i)
         self.armazem.limpar_antigas(self.validade_s, agora)

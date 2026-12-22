@@ -198,7 +198,7 @@ const MENSAGEM_PROXY: Record<VeredictoProxy, { cor: string; texto: string }> = {
   problema: {
     cor: "erro",
     texto:
-      "ATENÇÃO: quase todos os pedidos aparecem como vindos de 1 ou 2 endereços internos, apesar de trazerem X-Forwarded-For. O servidor não confia no proxy, por isso o limite por IP é, na prática, global (uma pessoa pode esgotá-lo para todos). Define FORWARDED_ALLOW_IPS=* no serviço (o Render é o único caminho até ao contentor).",
+      "ATENÇÃO: quase todos os pedidos aparecem como vindos de 1 ou 2 endereços internos, apesar de trazerem X-Forwarded-For. O servidor não confia no proxy, por isso o limite por IP é, na prática, global (uma pessoa pode esgotá-lo para todos). Define FORWARDED_ALLOW_IPS no serviço com a rede do proxy (nunca «*»: deixava qualquer visitante inventar o IP).",
   },
 };
 

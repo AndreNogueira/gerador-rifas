@@ -26,7 +26,7 @@ docker build --target web -t gerador-rifas . && docker run --rm -p 8080:8080 ger
 |---|---|---|
 | [`ci.yml`](.github/workflows/ci.yml) | cada push e pull request (um PR só de documentação não corre) | **num PR e em `main`, a suite toda:** `ruff`, `pytest` em Linux e em Windows (Python 3.15), as métricas em Postgres, o frontend (Biome, `tsc`, Vitest, build), o e2e (Playwright) e a imagem Docker (`testes` e `web`). Custa minutos do plano do GitHub, mas apanha os problemas antes do merge; o mesmo corre-se localmente com `scripts/verificar.ps1 -Docker -E2e` |
 | [`deploy.yml`](.github/workflows/deploy.yml) | push para `main`, **só depois de o CI passar** | publica a imagem em `ghcr.io/<dono>/<repo>:latest` e `:sha-<commit>`; espera que `/health` diga `geracoes_ativas: 0` (até ~10 min, senão publica na mesma — issue #239) e manda o Render puxar essa imagem |
-| [`staging.yml`](.github/workflows/staging.yml) | push para `release/4.0.0` (Fase 4.0, nota temporária — remover com a nota equivalente em `AGENTS.md` §6; gatilho direto em `push`, não `workflow_run` após o `ci.yml`, porque o GitHub só dispara `workflow_run` para ficheiros de workflow presentes em `main` — na prática equivale ao mesmo, porque todo o merge para `release/4.0.0` já exige CI verde na PR) | publica a imagem em `ghcr.io/<dono>/<repo>:staging` e `:staging-sha-<commit>`; manda o 2.º serviço `gerador-rifas-staging` puxá-la, para rever a branch antes do merge final para `main` |
+| [`staging.yml`](.github/workflows/staging.yml) | chamado pelo `ci.yml` num push para `release/4.0.0`, só **depois** de todos os trabalhos do CI passarem (Fase 4.0, nota temporária — remover com a nota equivalente em `AGENTS.md` §6) | publica a imagem em `ghcr.io/<dono>/<repo>:staging` e `:staging-sha-<commit>`; manda o 2.º serviço `gerador-rifas-staging` puxá-la, para rever a branch antes do merge final para `main` |
 
 Alojamento: **Render** (web service gratuito, a partir de uma imagem Docker). Nenhum segredo está nos ficheiros: o repositório só usa os *secrets* abaixo.
 
@@ -48,7 +48,7 @@ Opcional (não é segredo — **Settings → Secrets and variables → Actions �
 1. **Primeiro faz um push para `main`** e espera que o `Deploy` publique a imagem (separador *Packages* do repositório). O serviço só se pode criar depois de a imagem existir.
 2. **Credencial para puxar a imagem privada** (tem de se chamar **`ghcr`**, é o nome que o `render.yaml` usa): a imagem herda a visibilidade *privada* do repositório. No GitHub cria um *Personal access token (classic)* só com o âmbito `read:packages`
    (**GitHub → Settings → Developer settings → Personal access tokens → Tokens (classic)**). No Render: **Workspace Settings → Container Registry Credentials → Add Credential** (tem de ser o mesmo *workspace* onde vais criar o serviço), *Name* = `ghcr` (exatamente, minúsculas), *Registry* = *GitHub Container Registry*, *Username* = o teu utilizador do GitHub e *Personal Access Token* = esse token. Se o Blueprint der «credentials "ghcr" not found», é porque esta credencial não existe nesse workspace ou tem outro nome.
-3. **Criar o serviço com o Blueprint:** no Render, *New → Blueprint* e escolhe este repositório (o Render pede autorização para a app GitHub dele ler o repositório privado). O [`render.yaml`](render.yaml) já define o serviço `gerador-rifas`
+3. **Criar o serviço com o Blueprint:** no Render, *New → Blueprint* e escolhe este repositório (o Render pede autorização para a app GitHub dele ler o repositório). O [`render.yaml`](render.yaml) já define o serviço `gerador-rifas`
    (imagem `ghcr.io/andrenogueira/gerador-rifas:latest`, credencial `ghcr`, plano *Free*, região Frankfurt, *Health Check Path* `/health`). O Render define `PORT` sozinho e a app ouve nessa porta. O plano gratuito adormece após 15 min sem uso (o 1.º pedido demora cerca de 1 min).
 4. Não há variáveis de ambiente **obrigatórias**; as opcionais (painel, contacto, donativos, anúncios, QR, base de dados…) estão explicadas, uma a uma, em [Variáveis de ambiente do Render](#variáveis-de-ambiente-do-render) e em [Donativos](#donativos-donativo_url).
 5. Copia o *Deploy Hook* do serviço para o secret `RENDER_DEPLOY_HOOK_URL` (tabela acima).
@@ -150,7 +150,7 @@ O Render gratuito adormece após 15 min sem pedidos de fora. O serviço chama o 
 | `RIFAS_LIMITE_SESSAO_MB` | 300 | Espaço em disco de cada sessão. |
 | `RATE_PESADOS_POR_MIN` / `RATE_LEVES_POR_MIN` | 30 / 300 | Pedidos por minuto e por IP (uploads, pré-visualizações e gerações / os restantes). |
 | `CANCELAR_ESPERA_S` | 3 | Segundos até um cancelamento mata o processo do motor. |
-| `FORWARDED_ALLOW_IPS` | redes privadas | Proxies em que se confia para ler o IP real (`X-Forwarded-For`). |
+| `FORWARDED_ALLOW_IPS` | redes privadas | Proxies em que se confia para ler o IP real (`X-Forwarded-For`). O `*` ignora-se. |
 | `API_MAX_ITENS` / `API_MAX_NUMEROS_LOTE` / `API_LOTES_ATIVOS` / `API_PEDIDOS_POR_MIN` / `API_ESPERA_MIN` | 20 / 3 × `MAX_NUMEROS` / 3 / 120 / 20 | A API pública em lote ([`docs/API.md`](docs/API.md)). |
 | `LOG_PEDIDOS` | ligado | `LOG_PEDIDOS=0` desliga o registo JSON de cada pedido ([`docs/OBSERVABILIDADE.md`](docs/OBSERVABILIDADE.md)). |
 

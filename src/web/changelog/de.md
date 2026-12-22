@@ -43,6 +43,7 @@
 
 ### Behoben
 - **Lose der Galerie in der gewählten Sprache**: „Nr.“, „Name:“, „Tel.:“ und der Beispieltext erschienen immer auf Portugiesisch. Die Buchstaben „Đ“, „Ď“ und „ď“ werden nicht mehr als Kästchen gedruckt. Auch die Miniaturbilder der Designauswahl folgen der Sprache.
+- **Eine sicherere Website**: neue Grenzen für riesige Dateien und Bilder, fehlerhafte PDFs und zu viele Anfragen. IP-Adressen erscheinen nicht mehr in den Serverprotokollen, und die QR-Seite weist darauf hin, dass ein kopiertes Los denselben Code zeigt.
 
 ## 3.104.0 — 2026-12-04
 
