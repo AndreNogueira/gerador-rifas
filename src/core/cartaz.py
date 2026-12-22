@@ -36,6 +36,8 @@ MAX_LINHA, MAX_LINHAS = 60, 4
 MAX_HORA, MAX_ATIVIDADE, MAX_PROGRAMA = 12, 60, 8
 MAX_LEGENDA_LINK, MAX_LINK = 40, 300
 ESCALA_MAX, ESCALA_MIN, PASSO_ESCALA = 1.2, 0.6, 0.05
+TITULO_MAX, TITULO_MIN = 44.0, 16.0                          # a letra do título (pt, no A4)
+TITULO_UMA_LINHA, TITULO_DUAS_LINHAS = 30.0, 36.0            # abaixo do 1.º tenta-se em duas linhas; o 2.º é o máximo que duas linhas ocupam na faixa do topo
 EXEMPLO = ("Festa de Verão", "Associação Imaginária", "Sábado, 12 de julho · a partir das 19h", "Largo da Igreja")
 
 
@@ -64,8 +66,8 @@ class Cartaz:
     link_legenda: str = ""
 
     def ou_exemplo(self) -> "Cartaz":
-        """Sem nada escrito, o cartaz de exemplo (a mesma festa inventada dos outros módulos)."""
-        if self.titulo.strip() or self.subtitulo.strip() or self.data_hora.strip() or self.local.strip():
+        """Sem nada escrito (nem no programa nem nas linhas livres), o cartaz de exemplo (a mesma festa inventada dos outros módulos)."""
+        if any(x.strip() for x in (self.titulo, self.subtitulo, self.data_hora, self.local)) or self.programa or self.linhas:
             return self
         titulo, subtitulo, data_hora, local = EXEMPLO
         return Cartaz(titulo=titulo, subtitulo=subtitulo, data_hora=data_hora, local=local, desenho=self.desenho or "quermesse")
@@ -90,7 +92,8 @@ def validar_link(link: str) -> None:
 
 
 def validar(c: Cartaz) -> None:
-    """Levanta `ErroRifas` (`err_cartaz_texto`, `err_cartaz_linhas`, `err_cartaz_programa`, `err_cartaz_link`, `err_cor`, `err_logotipo`) com o que não serve."""
+    """Levanta `ErroRifas` (`err_cartaz_titulo`, `err_cartaz_texto`, `err_cartaz_linhas`, `err_cartaz_programa`, `err_cartaz_link`, `err_cor`,
+    `err_logotipo`) com o que não serve."""
     if c.desenho not in POR_ID or c.formato not in FORMATOS or c.logo_lugar not in LOGO_LUGARES:
         raise ErroRifas("err_cartaz_texto", car="?")
     if len(c.cores) != 3 or not all(isinstance(x, str) for x in c.cores):
@@ -99,7 +102,7 @@ def validar(c: Cartaz) -> None:
         marca.cor_de_hex(x)                                                               # `err_cor` se não é #RRGGBB
     letras.registar()
     if not c.titulo.strip():
-        raise ErroRifas("err_cartaz_texto", car="?")
+        raise ErroRifas("err_cartaz_titulo")
     _texto_ok(c.titulo, MAX_TITULO)
     for texto, maximo in ((c.subtitulo, MAX_SUBTITULO), (c.data_hora, MAX_DATA_HORA), (c.local, MAX_LOCAL)):
         _texto_ok(texto, maximo)
@@ -168,21 +171,20 @@ def _dividir_duas_linhas(texto: str) -> tuple[str, str]:
 
 
 def _titulo_grande(texto: str, negrito: bool, tamanho_max: float, largura_max: float, minimo: float) -> list[tuple[str, float]]:
-    """O título em 1 ou 2 linhas, com o maior tamanho de letra que cabe: tenta numa linha só; se isso só coubesse a encolher muito ou a cortar, tenta em
-    duas (cada uma ajustada por si) e fica com a que sair maior."""
+    """O título em 1 ou 2 linhas, com a maior letra que cabe: numa linha só enquanto ficar com letra de título (`TITULO_UMA_LINHA`); abaixo disso compara
+    com as duas linhas (as duas com o mesmo tamanho, até `TITULO_DUAS_LINHAS`, o que a faixa do topo aguenta) e fica com a letra maior."""
     t1, tam1 = precario._ajustado(texto, negrito, tamanho_max, largura_max, minimo)
-    if not t1.endswith("…") or " " not in texto.strip():
+    cortado = t1 != texto
+    if tam1 >= TITULO_UMA_LINHA and not cortado:
         return [(t1, tam1)]
     a, b = _dividir_duas_linhas(texto.strip())
     if not b:
         return [(t1, tam1)]
-    ta, tama = precario._ajustado(a, negrito, tamanho_max, largura_max, minimo)
-    tb, tamb = precario._ajustado(b, negrito, tamanho_max, largura_max, minimo)
-    tam2 = min(tama, tamb)
-    if tam2 <= tam1:
+    maximo = min(tamanho_max, TITULO_DUAS_LINHAS)
+    tam2 = min(precario._ajustado(x, negrito, maximo, largura_max, minimo)[1] for x in (a, b))
+    if tam2 <= tam1 and not cortado:
         return [(t1, tam1)]
-    return [(precario._ajustado(a, negrito, tam2, largura_max, minimo)[0], tam2),
-            (precario._ajustado(b, negrito, tam2, largura_max, minimo)[0], tam2)]
+    return [(precario._ajustado(x, negrito, tam2, largura_max, minimo)[0], tam2) for x in (a, b)]
 
 
 # ------------------------------------------------------------------ o QR (genérico: só `core.qr.modulos`, sem HMAC)
@@ -295,16 +297,20 @@ def _desenhar_fundo(cv, dados: bytes, larg: float, alt: float) -> None:
 
 
 def criar_pdf(c: Cartaz) -> bytes:
-    """O PDF do cartaz (1 página). Sem nada escrito, a festa de exemplo (`ou_exemplo`). Levanta `ErroRifas` se algo não serve (ver `validar`)."""
+    """O PDF do cartaz (1 página). Sem nada escrito, a festa de exemplo (`ou_exemplo`). Levanta `ErroRifas` se algo não serve (ver `validar`).
+    A disposição faz-se sempre nas medidas do A4; no A3 e no A2 amplia-se a página inteira, por isso a composição é a mesma em todos os formatos."""
     c = c.ou_exemplo()
     validar(c)
     from reportlab.pdfgen import canvas
     d = _desenho(c)
-    larg, alt = FORMATOS[c.formato]
-    f = larg / precario.FORMATOS["A4"][0]
+    larg_papel, alt_papel = FORMATOS[c.formato]
+    ampliacao = larg_papel / precario.FORMATOS["A4"][0]
+    larg, alt = larg_papel / ampliacao, alt_papel / ampliacao
     saida = io.BytesIO()
-    cv = canvas.Canvas(saida, pagesize=(larg, alt), pageCompression=1, invariant=1)
+    cv = canvas.Canvas(saida, pagesize=(larg_papel, alt_papel), pageCompression=1, invariant=1)
     cv.setTitle(c.titulo.strip() or "Cartaz")
+    if c.formato != "A4":
+        cv.scale(ampliacao, ampliacao)
 
     # fundo cheio (sangria, sem margem branca à volta: é o que distingue o cartaz do preçário/calendário): a cor do tema, ou a imagem própria
     if c.fundo:
@@ -313,9 +319,9 @@ def criar_pdf(c: Cartaz) -> bytes:
         cv.setFillColorRGB(*d.principal)
         cv.rect(0, 0, larg, alt, stroke=0, fill=1)
 
-    pad = 30 * f
-    banda = min(max(alt * 0.22, 150 * f), 260 * f)
-    faixa_base = 18 * f
+    pad = 30
+    banda = min(max(alt * 0.22, 150), 260)
+    faixa_base = 18
 
     # a faixa larga e clara do topo: fundo, ícone grande do tema, título (1-2 linhas), logótipo (se no cabeçalho)
     cv.setFillColorRGB(*d.papel)
@@ -324,15 +330,15 @@ def criar_pdf(c: Cartaz) -> bytes:
     icone_y = alt - banda * 0.24
     precario._icone(cv, d, larg / 2, icone_y, min(banda, larg) / 2.8 / 34)
     largura_titulo = larg - 2 * pad
-    linhas_titulo = _titulo_grande(c.titulo.strip(), True, 44 * f, largura_titulo, 16 * f)
-    y_titulo = alt - banda * 0.70
+    linhas_titulo = _titulo_grande(c.titulo.strip(), True, TITULO_MAX, largura_titulo, TITULO_MIN)
+    y_titulo = alt - banda * 0.70 + (len(linhas_titulo) - 1) * linhas_titulo[0][1] * 0.56      # duas linhas ficam centradas no sítio de uma
     cv.setFillColorRGB(*d.principal)
     for texto, tam in linhas_titulo:
         cv.setFont(letras.fonte(texto, True), tam)
         cv.drawCentredString(larg / 2, y_titulo - tam * 0.32, texto)
         y_titulo -= tam * 1.12
     if c.logo and c.logo_lugar == "cabecalho":
-        lado_logo = min(56 * f, banda * 0.3)
+        lado_logo = min(56, banda * 0.3)
         cv.drawImage(precario._foto(c.logo), pad, alt - pad - lado_logo, lado_logo, lado_logo, preserveAspectRatio=True, anchor="c", mask="auto")
 
     # a faixa fina do bordo de baixo (sangria, como o preçário)
@@ -340,8 +346,8 @@ def criar_pdf(c: Cartaz) -> bytes:
 
     link = c.link.strip()
     tem_qr = bool(link)
-    zona_baixo = (104 if tem_qr else 24) * f
-    topo_painel = alt - banda - 16 * f
+    zona_baixo = 104 if tem_qr else 24
+    topo_painel = alt - banda - 16
     base_painel = faixa_base + zona_baixo
     altura_painel_disp = topo_painel - base_painel
     largura_painel = larg - 2 * pad
@@ -351,10 +357,10 @@ def criar_pdf(c: Cartaz) -> bytes:
     fundo_painel = d.papel if c.fundo else d.principal
     if c.fundo and topo_painel > faixa_base:
         cv.setFillColorRGB(*d.papel)
-        cv.roundRect(pad, faixa_base, largura_painel, topo_painel - faixa_base, 12 * f, stroke=0, fill=1)
+        cv.roundRect(pad, faixa_base, largura_painel, topo_painel - faixa_base, 12, stroke=0, fill=1)
 
     s = ESCALA_MAX
-    blocos, espaco = _blocos_do_painel(c, d, s, fundo_painel), 8 * f
+    blocos, espaco = _blocos_do_painel(c, d, s, fundo_painel), 8
     while s > ESCALA_MIN + 1e-9 and _altura_blocos(blocos, espaco * s / ESCALA_MAX) > altura_painel_disp:
         s = round(s - PASSO_ESCALA, 4)
         blocos = _blocos_do_painel(c, d, s, fundo_painel)
@@ -368,16 +374,16 @@ def criar_pdf(c: Cartaz) -> bytes:
 
     # o QR (se houver ligação) e o logótipo no rodapé
     if tem_qr:
-        lado_qr = min(76 * f, zona_baixo - 10 * f)
+        lado_qr = min(76, zona_baixo - 10)
         qr_x, qr_y = larg - pad - lado_qr, faixa_base + (zona_baixo - lado_qr) / 2
         _desenhar_qr(cv, mod_qr.modulos(link), qr_x, qr_y, lado_qr)
         if c.link_legenda.strip():
-            legenda, tam_l = precario._ajustado(c.link_legenda.strip(), False, 11 * f, larg - 2 * pad - lado_qr - 14 * f, 7 * f)
+            legenda, tam_l = precario._ajustado(c.link_legenda.strip(), False, 11, larg - 2 * pad - lado_qr - 14, 7)
             cv.setFillColorRGB(*_cor_sobre(fundo_painel))
             cv.setFont(letras.fonte(legenda), tam_l)
-            cv.drawRightString(qr_x - 14 * f, qr_y + lado_qr / 2 - tam_l * 0.35, legenda)
+            cv.drawRightString(qr_x - 14, qr_y + lado_qr / 2 - tam_l * 0.35, legenda)
     if c.logo and c.logo_lugar == "rodape":
-        lado_logo = min(50 * f, zona_baixo - 10 * f)
+        lado_logo = min(50, zona_baixo - 10)
         x_logo = pad if tem_qr else (larg - lado_logo) / 2
         cv.drawImage(precario._foto(c.logo), x_logo, faixa_base + (zona_baixo - lado_logo) / 2, lado_logo, lado_logo,
                      preserveAspectRatio=True, anchor="c", mask="auto")
@@ -414,7 +420,7 @@ def _programa(valor) -> tuple:
         if not isinstance(x, dict):
             raise ErroRifas("err_cartaz_programa", max=MAX_PROGRAMA)
         saida.append(ItemPrograma(_texto(x.get("hora")), _texto(x.get("atividade"))))
-    return tuple(saida)
+    return tuple(i for i in saida if i.hora.strip() or i.atividade.strip())          # uma linha acabada de acrescentar, ainda vazia, não conta
 
 
 def _linhas(valor) -> tuple:
@@ -422,13 +428,14 @@ def _linhas(valor) -> tuple:
         return ()
     if not isinstance(valor, (list, tuple)) or any(not isinstance(x, str) for x in valor):
         raise ErroRifas("err_cartaz_linhas", max=MAX_LINHAS)
-    return tuple(valor)
+    return tuple(x for x in valor if x.strip())                                      # idem
 
 
 def de_dict(d: dict) -> Cartaz:
     """O `Cartaz` de um dicionário (JSON): `titulo`, `subtitulo`, `data_hora`, `local`, `programa` ([{hora, atividade}]), `linhas` ([texto]),
     `desenho`, `formato`, `cores` (3 `#RRGGBB`), `logotipo` (um `data:image/…`) com `logo_lugar`, `fundo` (um `data:image/…`, a imagem de fundo
-    própria), `link`, `link_legenda`. Tipos errados e valores impossíveis dão `ErroRifas` (a validação completa é a de `validar`, que `criar_pdf` chama)."""
+    própria), `link`, `link_legenda`. As linhas do programa e as linhas livres vazias ignoram-se.
+    Tipos errados e valores impossíveis dão `ErroRifas` (a validação completa é a de `validar`, que `criar_pdf` chama)."""
     if not isinstance(d, dict):
         raise ErroRifas("err_cartaz_texto", car="?")
     return Cartaz(

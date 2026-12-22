@@ -565,6 +565,7 @@ T = {
     "err_calendario_dias": "El calendari necessita d'1 a {max} dies diferents: tots amb data (un esdeveniment) o tots sense data (una setmana tipus).",
     "err_calendario_atividades": "El calendari necessita d'1 a {max} activitats, cadascuna amb nom i com a mínim un dia.",
     "err_calendario_cheio": "El programa no cap en {max} pàgines: trieu un format més gran, la graella horària o menys activitats.",
+    "err_cartaz_titulo": "Escriviu el títol del cartell.",
     "err_cartaz_texto": "«{car}» no és un text vàlid per al cartell (massa llarg o amb un caràcter que no sabem escriure).",
     "err_cartaz_link": "L'enllaç ha de ser una adreça https:// completa i vàlida (per exemple, https://elmeuclub.cat).",
     "err_cartaz_fundo": "La imatge de fons ha de ser PNG o JPG de com a màxim {mb} MB.",

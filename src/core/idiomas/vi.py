@@ -565,6 +565,7 @@ T = {
     "err_calendario_dias": "Lịch cần từ 1 đến {max} ngày khác nhau: tất cả đều có ngày (một sự kiện) hoặc tất cả không có ngày (một tuần mẫu).",
     "err_calendario_atividades": "Lịch cần từ 1 đến {max} hoạt động, mỗi hoạt động có tên và ít nhất một ngày.",
     "err_calendario_cheio": "Chương trình không vừa trong {max} trang: hãy chọn khổ giấy lớn hơn, lưới giờ hoặc bớt hoạt động.",
+    "err_cartaz_titulo": "Hãy nhập tiêu đề áp phích.",
     "err_cartaz_texto": "«{car}» không phải là văn bản hợp lệ cho áp phích (quá dài hoặc có ký tự chúng tôi không viết được).",
     "err_cartaz_link": "Liên kết phải là một địa chỉ https:// đầy đủ và hợp lệ (ví dụ: https://clbcuatoi.vn).",
     "err_cartaz_fundo": "Ảnh nền phải là PNG hoặc JPG tối đa {mb} MB.",

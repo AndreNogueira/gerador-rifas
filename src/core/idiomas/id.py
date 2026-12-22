@@ -565,6 +565,7 @@ T = {
     "err_calendario_dias": "Kalender memerlukan 1 sampai {max} hari yang berbeda: semuanya bertanggal (sebuah acara) atau semuanya tanpa tanggal (minggu biasa).",
     "err_calendario_atividades": "Kalender memerlukan 1 sampai {max} kegiatan, masing-masing dengan nama dan minimal satu hari.",
     "err_calendario_cheio": "Acara tidak muat dalam {max} halaman: pilih ukuran lebih besar, kisi jadwal, atau kurangi kegiatan.",
+    "err_cartaz_titulo": "Tulis judul poster.",
     "err_cartaz_texto": "«{car}» bukan teks yang valid untuk poster (terlalu panjang atau ada karakter yang tidak bisa kami tulis).",
     "err_cartaz_link": "Tautan harus berupa alamat https:// yang lengkap dan valid (misalnya, https://klubsaya.id).",
     "err_cartaz_fundo": "Gambar latar belakang harus berupa PNG atau JPG maksimal {mb} MB.",

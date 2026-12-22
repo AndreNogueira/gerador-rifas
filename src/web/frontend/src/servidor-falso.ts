@@ -122,6 +122,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_calendario_manha: "Manhã",
     web_calendario_tarde: "Tarde",
     web_calendario_nao_conta: "Não conta (feriado/interrupção)",
+    err_cartaz_titulo: "Escreva o título do cartaz.",
     web_cartaz_titulo: "Cartaz da festa",
     web_cartaz_intro:
       "O anúncio de uma só página que se cola à porta, no placard da junta de freguesia ou da escola: o nome do evento, a data, a hora, o local e um QR opcional para a ligação que quiser. Nada fica guardado no servidor.",

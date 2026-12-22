@@ -5,6 +5,7 @@ import base64
 import io
 from dataclasses import replace
 
+import pypdfium2 as pdfium
 import pytest
 from core import cartaz as cz, i18n, precario
 from core.cartaz import Cartaz, ItemPrograma
@@ -70,8 +71,8 @@ def _base(**campos) -> Cartaz:
 
 
 @pytest.mark.parametrize("mudanca, chave", [
-    ({"titulo": ""}, "err_cartaz_texto"),
-    ({"titulo": "   "}, "err_cartaz_texto"),
+    ({"titulo": ""}, "err_cartaz_titulo"),
+    ({"titulo": "   "}, "err_cartaz_titulo"),
     ({"titulo": "x" * (cz.MAX_TITULO + 1)}, "err_cartaz_texto"),
     ({"titulo": "नमस्ते"}, "err_cartaz_texto"),                                            # sem letra (devanágari)
     ({"subtitulo": "x" * (cz.MAX_SUBTITULO + 1)}, "err_cartaz_texto"),
@@ -110,7 +111,7 @@ def test_o_link_vazio_nao_exige_validacao_nem_legenda():
 
 
 def test_os_erros_novos_existem_em_todas_as_linguas_com_os_mesmos_parametros():
-    for chave, params in (("err_cartaz_texto", {"car": "x"}), ("err_cartaz_link", {}),
+    for chave, params in (("err_cartaz_texto", {"car": "x"}), ("err_cartaz_titulo", {}), ("err_cartaz_link", {}),
                           ("err_cartaz_programa", {"max": cz.MAX_PROGRAMA}), ("err_cartaz_linhas", {"max": cz.MAX_LINHAS})):
         for lg in i18n.LINGUAS:
             assert i18n.traduzir(chave, lg, **params).strip()
@@ -303,10 +304,67 @@ def test_a_imagem_de_fundo_grande_demais_ou_invalida_da_err_cartaz_fundo():
     assert e.value.chave == "err_cartaz_fundo"
 
 
-def test_um_titulo_comprido_ainda_cabe_numa_pagina_em_duas_linhas():
-    c = Cartaz(titulo="Um Título Bem Comprido Para a Grande Festa de Verão")
-    pdf = cz.criar_pdf(c)
-    assert pdf.startswith(b"%PDF-") and paginas(pdf) == 1
+def _caixas(pdf: bytes) -> list[tuple[str, tuple]]:
+    """Cada letra do PDF com a sua caixa (esquerda, baixo, direita, cima), em pt do papel."""
+    doc = pdfium.PdfDocument(pdf)
+    try:
+        tp = doc[0].get_textpage()
+        return [(tp.get_text_range(i, 1), tp.get_charbox(i)) for i in range(tp.count_chars()) if tp.get_text_range(i, 1).strip()]
+    finally:
+        doc.close()
+
+
+COMPLETO = Cartaz(
+    titulo="Grande Festa Solidária dos Bombeiros Voluntários de Vale", subtitulo="Associação Imaginária", data_hora="12/07", local="Largo",
+    programa=tuple(ItemPrograma(f"{h}h", "Jantar") for h in range(15, 23)), linhas=("Entrada livre",), link="https://exemplo.pt", link_legenda="Ver mais")
+
+
+@pytest.mark.parametrize("formato", ["A3", "A2"])
+@pytest.mark.parametrize("c", [COMPLETO, Cartaz(titulo="Festa", data_hora="12/07", local="Largo")])
+def test_o_a3_e_o_a2_sao_o_a4_ampliado(c, formato):
+    """Cada letra fica no mesmo sítio da página e com a mesma proporção: nada fica com a letra do A4 num papel maior."""
+    a4, maior = _caixas(cz.criar_pdf(c)), _caixas(cz.criar_pdf(replace(c, formato=formato)))
+    (l4, h4), (lm, hm) = cz.FORMATOS["A4"], cz.FORMATOS[formato]
+    assert [x for x, _ in a4] == [x for x, _ in maior] and len(a4) > 10
+    for (_, k), (_, g) in zip(a4, maior, strict=True):
+        assert (k[0] / l4, k[1] / h4, k[2] / l4, k[3] / h4) == pytest.approx((g[0] / lm, g[1] / hm, g[2] / lm, g[3] / hm), abs=0.002)
+
+
+def test_um_titulo_comprido_sai_em_duas_linhas_com_letra_grande():
+    linhas = cz._titulo_grande(COMPLETO.titulo, True, cz.TITULO_MAX, cz.FORMATOS["A4"][0] - 60, cz.TITULO_MIN)
+    assert len(linhas) == 2 and " ".join(x for x, _ in linhas) == COMPLETO.titulo
+    assert linhas[0][1] == linhas[1][1] >= 28
+
+
+@pytest.mark.parametrize("titulo", ["Festa", "Festa de Verão", "Arraial de São João"])
+def test_um_titulo_que_cabe_bem_continua_numa_linha(titulo):
+    assert len(cz._titulo_grande(titulo, True, cz.TITULO_MAX, cz.FORMATOS["A4"][0] - 60, cz.TITULO_MIN)) == 1
+
+
+@pytest.mark.parametrize("titulo", ["Um Título Bem Comprido Para a Grande Festa de Verão", "GRANDE FESTA DOS SANTOS POPULARES", "M" * 29 + " " + "W" * 30, "祭り" * 10 + " " + "祭り" * 10])
+def test_as_duas_linhas_do_titulo_ficam_na_faixa_do_topo_e_dentro_da_pagina(titulo):
+    pdf = cz.criar_pdf(Cartaz(titulo=titulo))
+    assert paginas(pdf) == 1
+    larg, alt = cz.FORMATOS["A4"]
+    caixas = [k for _, k in _caixas(pdf)]
+    assert min(k[1] for k in caixas) > alt * 0.78 + 8 and max(k[3] for k in caixas) < alt * (1 - 0.22 * 0.42)          # abaixo do ícone e acima da faixa de enfeite
+    assert min(k[0] for k in caixas) >= 29 and max(k[2] for k in caixas) <= larg - 29
+
+
+# ------------------------------------------------------------------ o que falta diz-se pelo nome, e uma linha acabada de acrescentar não estraga nada
+def test_sem_titulo_o_erro_pede_o_titulo():
+    for d in ({"data_hora": "12 de julho", "local": "Largo"}, {"programa": [{"hora": "20h", "atividade": "Jantar"}]}, {"linhas": ["Entrada livre"]}):
+        with pytest.raises(ErroRifas) as e:
+            cz.criar_pdf(cz.de_dict(d))
+        assert e.value.chave == "err_cartaz_titulo"
+
+
+def test_as_linhas_vazias_ignoram_se():
+    c = cz.de_dict({"titulo": "Festa", "programa": [{"hora": "", "atividade": " "}, {"hora": "20h", "atividade": "Jantar"}], "linhas": ["", "  ", "Entrada livre"]})
+    assert c.programa == (ItemPrograma("20h", "Jantar"),) and c.linhas == ("Entrada livre",)
+    cz.validar(c)
+    so_vazias = cz.de_dict({"programa": [{"hora": "", "atividade": ""}], "linhas": [""]})
+    assert so_vazias.ou_exemplo().titulo == cz.EXEMPLO[0]                                      # continua a ser um cartaz por escrever
 
 
 def test_o_maximo_de_tudo_ao_mesmo_tempo_ainda_cabe_numa_pagina():
