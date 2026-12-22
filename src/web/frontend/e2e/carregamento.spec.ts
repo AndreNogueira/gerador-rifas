@@ -1,0 +1,47 @@
+import { type Browser, expect, type Page, test } from "@playwright/test";
+
+// O que se vê enquanto a página carrega e quando a rede falha (sem o motor). `pnpm e2e -g carregamento`.
+
+/** Abre uma página nova com rede e CPU lentas (telemóvel médio em 4G lento), sem *service worker* nem cache. */
+async function abrirLento(browser: Browser, largura: number, altura: number): Promise<Page> {
+  const contexto = await browser.newContext({
+    viewport: { width: largura, height: altura },
+    serviceWorkers: "block",
+    locale: "pt-PT",
+  });
+  const page = await contexto.newPage();
+  const cdp = await contexto.newCDPSession(page);
+  await cdp.send("Network.enable");
+  await cdp.send("Network.emulateNetworkConditions", {
+    offline: false,
+    latency: 150,
+    downloadThroughput: 1_600_000 / 8,
+    uploadThroughput: 750_000 / 8,
+  });
+  await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+  await page.addInitScript(() => {
+    const w = window as unknown as { saltos: number };
+    w.saltos = 0;
+    new PerformanceObserver((lista) => {
+      for (const e of lista.getEntries() as (PerformanceEntry & { value: number; hadRecentInput: boolean })[])
+        if (!e.hadRecentInput) w.saltos += e.value;
+    }).observe({ type: "layout-shift", buffered: true });
+  });
+  return page;
+}
+
+for (const [largura, altura] of [
+  [390, 844],
+  [1366, 768],
+] as const)
+  for (const caminho of ["/", "/criar", "/precario", "/editor", "/calculadora-de-rifa", "/changelog"])
+    test(`carregamento: ${caminho} não salta com a rede lenta (${largura} px)`, async ({ browser }) => {
+      const page = await abrirLento(browser, largura, altura);
+      await page.goto(caminho, { waitUntil: "networkidle" });
+      await expect(page.locator("footer.rodape")).toBeAttached();
+      await expect(page.locator("main.conteudo > p[aria-busy], .pagina > p[aria-busy]")).toHaveCount(0);
+      await page.waitForTimeout(500); // as letras e o último salto, se houver
+      const saltos = await page.evaluate(() => (window as unknown as { saltos: number }).saltos);
+      expect(saltos).toBeLessThan(0.05);
+      await page.context().close();
+    });
