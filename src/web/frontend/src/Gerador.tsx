@@ -11,6 +11,7 @@ import { OutrosGuias } from "./IndiceGuias";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
 import { MensagemComprador } from "./MensagemComprador";
+import { MeusGuardados } from "./MeusGuardados";
 import { Partilhar } from "./Partilhar";
 import { Ligacao } from "./rota";
 import { aCorrer, chaveDaPrevia, useSessao } from "./sessao";
@@ -90,6 +91,7 @@ export function Gerador({ campos, calculo, mudar, reiniciar, donativoUrl = "" }:
             <Acoes
               campos={campos}
               calculo={calculo}
+              mudar={mudar}
               donativoUrl={donativoUrl}
               aoLimpar={async () => {
                 await s.limpar();
@@ -135,11 +137,13 @@ export function Gerador({ campos, calculo, mudar, reiniciar, donativoUrl = "" }:
 function Acoes({
   campos,
   calculo,
+  mudar,
   donativoUrl,
   aoLimpar,
 }: {
   campos: Campos;
   calculo: Calculo | null;
+  mudar: (c: keyof Campos, v: string) => void;
   donativoUrl: string;
   aoLimpar: () => Promise<void>;
 }) {
@@ -263,6 +267,7 @@ function Acoes({
           <Icone nome="whatsapp" />
           {t("web_msg_comprador_botao")}
         </button>
+        <MeusGuardados campos={campos} mudar={mudar} />
       </div>
       {mostrarMsg && <MensagemComprador />}
       <progress value={progresso} max={1} data-testid="progresso" aria-label={t("gerar")} />

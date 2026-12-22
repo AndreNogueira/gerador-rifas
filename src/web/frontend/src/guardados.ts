@@ -1,0 +1,186 @@
+// «Os meus guardados»: guardar e repor o template, os algarismos e as opções entre sessões, com nome, sem contas
+// (docs/PLANO_GUARDADOS.md). Tudo fica só neste browser (IndexedDB) - nunca no servidor; o código opcional do
+// servidor (api.ts: criarCodigoGuardado/obterCodigoGuardado) leva só as opções para outro aparelho, nunca ficheiros.
+//
+// Sempre explícito (botões «Guardar para a próxima vez» / «Os meus guardados»), nunca automático: por isso é uma
+// base de dados à parte da memória automática e silenciosa do ficheiro dos algarismos (memoria.ts, «F4»), que
+// continua a funcionar exatamente como antes.
+import type { Campos } from "./api";
+
+const BASE = "rifas-guardados";
+const LOJA = "guardados";
+
+export const MAX_NOME = 60; // carateres no nome de cada guardado (core.guardados.MAX_NOME, confirmado com o dono)
+export const MAX_GUARDADOS = 20; // guardados por utilizador/dispositivo (core.guardados.MAX_GUARDADOS, idem)
+
+/** As opções de um guardado - nunca ficheiros (espelha core.guardados.Guardado / web.modelos.GuardadoCampos). */
+export interface OpcoesGuardado {
+  nome_saida: string;
+  inicio: string;
+  fim: string;
+  digitos: string;
+  modo: Campos["modo"];
+  por_ficheiro: string;
+  papel: string;
+  margem: string;
+  prefixos: string;
+  saltar: string;
+  cor_serie: string;
+  cor_numeros: string;
+}
+
+interface FicheiroGuardado {
+  nome: string;
+  tipo: string;
+  dados: ArrayBuffer;
+}
+
+interface Registo {
+  nome: string;
+  atualizadoEm: number;
+  opcoes: OpcoesGuardado;
+  template: FicheiroGuardado | null;
+  algarismos: FicheiroGuardado | null;
+}
+
+export interface InfoGuardado {
+  nome: string;
+  atualizadoEm: number;
+}
+
+export type ResultadoGuardar = "ok" | "nome_invalido" | "limite" | "indisponivel";
+
+function abrir(): Promise<IDBDatabase | null> {
+  return new Promise((resolver) => {
+    try {
+      if (typeof indexedDB === "undefined") return resolver(null);
+      const pedido = indexedDB.open(BASE, 1);
+      pedido.onupgradeneeded = () => pedido.result.createObjectStore(LOJA, { keyPath: "nome" });
+      pedido.onsuccess = () => resolver(pedido.result);
+      pedido.onerror = () => resolver(null);
+      pedido.onblocked = () => resolver(null);
+    } catch {
+      resolver(null);
+    }
+  });
+}
+
+async function usar<T>(
+  modo: IDBTransactionMode,
+  fazer: (loja: IDBObjectStore) => IDBRequest<T>,
+): Promise<T | null> {
+  const bd = await abrir();
+  if (!bd) return null;
+  try {
+    return await new Promise<T | null>((resolver) => {
+      const pedido = fazer(bd.transaction(LOJA, modo).objectStore(LOJA));
+      pedido.onsuccess = () => resolver(pedido.result);
+      pedido.onerror = () => resolver(null);
+    });
+  } catch {
+    return null;
+  } finally {
+    bd.close();
+  }
+}
+
+async function paraFicheiroGuardado(f: File | null): Promise<FicheiroGuardado | null> {
+  if (!f) return null;
+  return { nome: f.name, tipo: f.type, dados: await f.arrayBuffer() };
+}
+
+function deFicheiroGuardado(f: FicheiroGuardado | null | undefined): File | null {
+  if (!f || typeof f.nome !== "string" || Object.prototype.toString.call(f.dados) !== "[object ArrayBuffer]")
+    return null; // sem instanceof: o ArrayBuffer pode vir de outro contexto (testes)
+  return new File([f.dados], f.nome, { type: f.tipo });
+}
+
+/** A lista (nome + data), mais recente primeiro. [] se não houver nenhum ou o IndexedDB estiver indisponível. */
+export async function listar(): Promise<InfoGuardado[]> {
+  const todos = await usar<Registo[]>("readonly", (l) => l.getAll());
+  if (!todos) return [];
+  return todos
+    .map((r) => ({ nome: r.nome, atualizadoEm: r.atualizadoEm }))
+    .sort((a, b) => b.atualizadoEm - a.atualizadoEm);
+}
+
+/**
+ * Guarda (ou substitui, pelo nome) um guardado novo. `nome` sem espaços nas pontas, não vazio, até MAX_NOME
+ * carateres; `"limite"` se a lista já tem MAX_GUARDADOS e o nome é novo; `"indisponivel"` sem IndexedDB
+ * (navegação privada, bloqueado) ou se a escrita falhar por outro motivo (p.ex. sem espaço).
+ */
+export async function guardar(
+  nome: string,
+  opcoes: OpcoesGuardado,
+  template: File | null,
+  algarismos: File | null,
+): Promise<ResultadoGuardar> {
+  const limpo = nome.trim();
+  if (!limpo || limpo.length > MAX_NOME) return "nome_invalido";
+  const existentes = await listar();
+  const jaExiste = existentes.some((g) => g.nome === limpo);
+  if (!jaExiste && existentes.length >= MAX_GUARDADOS) return "limite";
+  const registo: Registo = {
+    nome: limpo,
+    atualizadoEm: Date.now(),
+    opcoes,
+    template: await paraFicheiroGuardado(template),
+    algarismos: await paraFicheiroGuardado(algarismos),
+  };
+  const r = await usar("readwrite", (l) => l.put(registo));
+  return r !== null ? "ok" : "indisponivel";
+}
+
+/** As opções e os ficheiros de um guardado (os ficheiros são `null` se nunca se chegaram a guardar), ou `null`. */
+export async function obter(
+  nome: string,
+): Promise<{ opcoes: OpcoesGuardado; template: File | null; algarismos: File | null } | null> {
+  const r = await usar<Registo | undefined>("readonly", (l) => l.get(nome));
+  if (!r) return null;
+  return {
+    opcoes: r.opcoes,
+    template: deFicheiroGuardado(r.template),
+    algarismos: deFicheiroGuardado(r.algarismos),
+  };
+}
+
+export async function apagar(nome: string): Promise<void> {
+  await usar("readwrite", (l) => l.delete(nome));
+}
+
+/** As opções de `Campos` que um guardado leva consigo (nunca o template/algarismos: esses vêm à parte). */
+export function opcoesDosCampos(c: Campos): OpcoesGuardado {
+  return {
+    nome_saida: c.nome,
+    inicio: c.inicio,
+    fim: c.fim,
+    digitos: c.digitos,
+    modo: c.modo,
+    por_ficheiro: c.max_ficheiro,
+    papel: c.papel,
+    margem: c.margem,
+    prefixos: c.prefixos,
+    saltar: c.saltar,
+    cor_serie: c.cor_serie,
+    cor_numeros: c.cor_numeros,
+  };
+}
+
+/** `atuais` com as opções do guardado repostas por cima (os campos que este módulo não guarda ficam como estavam). */
+export function camposDasOpcoes(o: OpcoesGuardado, atuais: Campos): Campos {
+  return {
+    ...atuais,
+    nome: o.nome_saida,
+    inicio: o.inicio,
+    fim: o.fim,
+    digitos: o.digitos,
+    modo: o.modo,
+    max_ficheiro: o.por_ficheiro,
+    papel: o.papel,
+    margem: o.margem,
+    prefixos: o.prefixos,
+    saltar: o.saltar,
+    cor_serie: o.cor_serie,
+    cor_numeros: o.cor_numeros,
+  };
+}

@@ -105,6 +105,29 @@ export interface Campos {
   /** «1» = o endereço do site no rodapé de cada rifa (só templates de uma rifa). */
   assinatura: string;
 }
+/** O código do servidor de «Os meus guardados» (guardados.ts): só opções, nunca ficheiros - espelha web.modelos.GuardadoCampos. */
+export interface GuardadoCampos {
+  nome: string;
+  inicio: string;
+  fim: string;
+  digitos: string;
+  modo: "varios" | "unico";
+  por_ficheiro: string;
+  papel: string;
+  margem: string;
+  prefixos: string;
+  saltar: string;
+  cor_serie: string;
+  cor_numeros: string;
+  nome_saida: string;
+}
+export interface GuardadoCodigo {
+  codigo: string;
+}
+export interface GuardadoObtido {
+  nome: string;
+  opcoes: Record<string, string>;
+}
 export interface FolhaInfo {
   ativa: boolean;
   texto: string;
@@ -598,4 +621,10 @@ export const api = {
   gerar: (id: string, campos: Campos) => pedir<Sessao>("POST", `${s(id)}/gerar`, { json: campos }),
   trabalho: (id: string, desde: number) => pedir<Trabalho>("GET", `${s(id)}/trabalho?desde=${desde}`),
   cancelar: (id: string) => pedir<Trabalho>("POST", `${s(id)}/cancelar`),
+  /** Gera um código novo com estas opções (nunca ficheiros). 422 se o nome é inválido. */
+  criarCodigoGuardado: (g: GuardadoCampos) =>
+    pedir<GuardadoCodigo>("POST", "/api/guardados/codigo", { json: g }),
+  /** As opções de um código de outro aparelho. 404 se o código é inválido ou já passou o prazo (90 dias). */
+  obterCodigoGuardado: (codigo: string) =>
+    pedir<GuardadoObtido>("GET", `/api/guardados/codigo/${encodeURIComponent(codigo)}`),
 };
