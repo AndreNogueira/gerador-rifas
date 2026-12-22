@@ -11,7 +11,7 @@ DADOS = {
         "passos": [
             ("Fixe as regras antes de vender", "Escreva e divulgue a data, a hora, o local, os prémios e o que acontece a um prémio que ninguém reclama. Confirme na câmara municipal se a rifa e o sorteio precisam de licença: as regras variam e a responsabilidade é de quem organiza."),
             ("Feche as vendas e a lista de números", "Só depois de acabar a venda fixe o intervalo de números. Decidam nas regras se sorteiam todos ou só os vendidos; se forem só os vendidos, salte os restantes. Guarde esta lista: é um dos dados que decidem o resultado."),
-            ("Escolha uma semente pública", "A semente tem de ser algo que ninguém controla e que só se conhece depois de fechadas as vendas: os números de uma lotaria pública de uma data anunciada antes, ou a aleatoriedade pública do drand. Anuncie a fonte e a data antes de vender."),
+            ("Escolha uma semente pública", "A semente tem de ser algo que ninguém controla e que só se conhece depois de fechadas as vendas: a aleatoriedade pública do drand, a uma hora anunciada antes (o botão «Usar a semente do drand» vai buscá-la). Combine o método com quem lhe der a licença antes de vender: pode haver regras próprias para o sorteio. Anuncie a fonte e a data antes de vender."),
             ("Faça o sorteio na página «Sorteio»", "Escreva o primeiro e o último número, os que se saltam, quantos prémios e a «Semente pública». O resultado sai na hora, pela ordem dos prémios (1.º, 2.º…), e a ligação que o site dá repete exatamente o mesmo sorteio."),
             ("Publique o resultado e o método", "Partilhe a ligação no grupo, no mural ou nas redes, com os quatro dados (intervalo, números saltados, quantidade e semente). Quem quiser pode repetir o sorteio e confirmar; o método está descrito, passo a passo, na ajuda."),
         ],
@@ -28,7 +28,7 @@ DADOS = {
         "passos": [
             ("Set the rules before selling", "Write down and publish the date, time, place, prizes and what happens to a prize nobody claims. Check with your local authority whether the raffle and the draw need a licence: rules vary and the organiser is responsible."),
             ("Close sales and fix the list of numbers", "Only once selling has ended fix the number range. Decide in the rules whether all numbers are drawn or only the sold ones; if only the sold ones, skip the rest. Keep this list: it is one of the inputs that decide the result."),
-            ("Choose a public seed", "The seed must be something nobody controls and that is only known after sales close: the numbers of a public lottery on a date announced beforehand, or drand's public randomness. Announce the source and the date before you sell."),
+            ("Choose a public seed", "The seed must be something nobody controls and that is only known after sales close: drand's public randomness, at a time announced beforehand. Announce the source and the date before you sell."),
             ("Run the draw on the “Draw” page", "Enter the first and last number, the numbers to skip, how many prizes and the “Public seed”. The result appears at once, in prize order (1st, 2nd…), and the link the site gives repeats exactly the same draw."),
             ("Publish the result and the method", "Share the link in the group, on the noticeboard or on social media, with the four inputs (range, skipped numbers, quantity and seed). Anyone can repeat the draw and confirm it; the method is described step by step in the help."),
         ],
@@ -45,7 +45,7 @@ DADOS = {
         "passos": [
             ("Fije las reglas antes de vender", "Escriba y divulgue la fecha, la hora, el lugar, los premios y qué pasa con un premio que nadie reclama. Consulte en el ayuntamiento si la rifa y el sorteo necesitan licencia: las reglas varían y la responsabilidad es de quien organiza."),
             ("Cierre las ventas y la lista de números", "Solo cuando acabe la venta fije el intervalo de números. Decidan en las reglas si se sortean todos o solo los vendidos; si son solo los vendidos, salte los demás. Guarde esta lista: es uno de los datos que deciden el resultado."),
-            ("Elija una semilla pública", "La semilla debe ser algo que nadie controla y que solo se conoce al cerrar las ventas: los números de una lotería pública de una fecha anunciada antes, o la aleatoriedad pública de drand. Anuncie la fuente y la fecha antes de vender."),
+            ("Elija una semilla pública", "La semilla debe ser algo que nadie controla y que solo se conoce al cerrar las ventas: la aleatoriedad pública de drand, a una hora anunciada antes. Anuncie la fuente y la fecha antes de vender."),
             ("Haga el sorteo en la página «Sorteo»", "Escriba el primer y el último número, los que se saltan, cuántos premios y la «Semilla pública». El resultado sale al instante, por orden de premios (1.º, 2.º…), y el enlace del sitio repite exactamente el mismo sorteo."),
             ("Publique el resultado y el método", "Comparta el enlace en el grupo, en el tablón o en las redes, con los cuatro datos (intervalo, números saltados, cantidad y semilla). Quien quiera puede repetir el sorteo y comprobarlo; el método está descrito paso a paso en la ayuda."),
         ],
@@ -62,7 +62,7 @@ DADOS = {
         "passos": [
             ("Fixez les règles avant de vendre", "Écrivez et diffusez la date, l'heure, le lieu, les lots et ce qui arrive à un lot que personne ne réclame. Renseignez-vous auprès de la mairie pour savoir si la tombola et le tirage demandent une autorisation : les règles varient et l'organisateur en est responsable."),
             ("Clôturez les ventes et la liste des numéros", "Ce n'est qu'après la fin de la vente qu'on fixe la plage de numéros. Décidez dans les règles si l'on tire tous les numéros ou seulement les vendus ; dans ce cas, ignorez les autres. Gardez cette liste : c'est l'une des données qui décident du résultat."),
-            ("Choisissez une graine publique", "La graine doit être quelque chose que personne ne contrôle et qu'on ne connaît qu'après la clôture des ventes : les numéros d'une loterie publique à une date annoncée avant, ou l'aléa public de drand. Annoncez la source et la date avant de vendre."),
+            ("Choisissez une graine publique", "La graine doit être quelque chose que personne ne contrôle et qu'on ne connaît qu'après la clôture des ventes : l'aléa public de drand, à une heure annoncée avant. Annoncez la source et la date avant de vendre."),
             ("Faites le tirage sur la page « Tirage »", "Saisissez le premier et le dernier numéro, ceux à ignorer, le nombre de lots et la « Graine publique ». Le résultat sort aussitôt, dans l'ordre des lots (1er, 2e…), et le lien du site refait exactement le même tirage."),
             ("Publiez le résultat et la méthode", "Partagez le lien dans le groupe, sur le panneau ou sur les réseaux, avec les quatre données (plage, numéros ignorés, quantité et graine). Chacun peut refaire le tirage et le vérifier ; la méthode est décrite pas à pas dans l'aide."),
         ],
@@ -79,7 +79,7 @@ DADOS = {
         "passos": [
             ("Regeln vor dem Verkauf festlegen", "Schreiben und veröffentlichen Sie Datum, Uhrzeit, Ort, Preise und was mit einem nicht abgeholten Preis geschieht. Fragen Sie bei Ihrer Gemeinde nach, ob Tombola und Ziehung eine Genehmigung brauchen: Die Regeln unterscheiden sich, verantwortlich ist der Veranstalter."),
             ("Verkauf beenden und Nummernliste festlegen", "Erst nach Verkaufsende legen Sie den Nummernbereich fest. Entscheiden Sie in den Regeln, ob alle Nummern gezogen werden oder nur die verkauften; dann überspringen Sie die übrigen. Bewahren Sie diese Liste auf: Sie ist eine der Eingaben, die das Ergebnis bestimmen."),
-            ("Einen öffentlichen Startwert wählen", "Der Startwert muss etwas sein, das niemand kontrolliert und das erst nach Verkaufsschluss bekannt ist: die Zahlen einer öffentlichen Lotterie an einem vorher angekündigten Datum oder die öffentliche Zufälligkeit von drand. Geben Sie Quelle und Datum vor dem Verkauf bekannt."),
+            ("Einen öffentlichen Startwert wählen", "Der Startwert muss etwas sein, das niemand kontrolliert und das erst nach Verkaufsschluss bekannt ist: die öffentliche Zufälligkeit von drand zu einer vorher angekündigten Uhrzeit. Geben Sie Quelle und Datum vor dem Verkauf bekannt."),
             ("Die Ziehung auf der Seite «Ziehung» durchführen", "Geben Sie die erste und die letzte Nummer, die zu überspringenden, die Zahl der Preise und den «Öffentlichen Startwert» ein. Das Ergebnis erscheint sofort in der Reihenfolge der Preise (1., 2.…), und der Link der Seite wiederholt genau dieselbe Ziehung."),
             ("Ergebnis und Methode veröffentlichen", "Teilen Sie den Link in der Gruppe, am Aushang oder in sozialen Netzwerken mit den vier Eingaben (Bereich, übersprungene Nummern, Anzahl und Startwert). Jeder kann die Ziehung wiederholen und prüfen; die Methode ist in der Hilfe Schritt für Schritt beschrieben."),
         ],
@@ -96,7 +96,7 @@ DADOS = {
         "passos": [
             ("Fissi le regole prima di vendere", "Scriva e diffonda data, ora, luogo, premi e cosa succede a un premio che nessuno reclama. Verifichi in comune se la lotteria e l'estrazione richiedono un'autorizzazione: le regole variano e la responsabilità è di chi organizza."),
             ("Chiuda le vendite e l'elenco dei numeri", "Solo a vendita finita fissi l'intervallo di numeri. Decidete nelle regole se si estraggono tutti o solo i venduti; se solo i venduti, salti gli altri. Conservi questo elenco: è uno dei dati che decidono il risultato."),
-            ("Scelga un seme pubblico", "Il seme deve essere qualcosa che nessuno controlla e che si conosce solo dopo la chiusura delle vendite: i numeri di una lotteria pubblica in una data annunciata prima, o la casualità pubblica di drand. Annunci la fonte e la data prima di vendere."),
+            ("Scelga un seme pubblico", "Il seme deve essere qualcosa che nessuno controlla e che si conosce solo dopo la chiusura delle vendite: la casualità pubblica di drand, a un'ora annunciata prima. Annunci la fonte e la data prima di vendere."),
             ("Faccia l'estrazione nella pagina «Estrazione»", "Scriva il primo e l'ultimo numero, quelli da saltare, quanti premi e il «Seme pubblico». Il risultato esce subito, nell'ordine dei premi (1º, 2º…), e il link del sito ripete esattamente la stessa estrazione."),
             ("Pubblichi il risultato e il metodo", "Condivida il link nel gruppo, in bacheca o sui social, con i quattro dati (intervallo, numeri saltati, quantità e seme). Chiunque può ripetere l'estrazione e verificarla; il metodo è descritto passo per passo nell'aiuto."),
         ],
@@ -113,7 +113,7 @@ DADOS = {
         "passos": [
             ("Leg de regels vast vóór de verkoop", "Schrijf en publiceer de datum, het tijdstip, de plaats, de prijzen en wat er gebeurt met een prijs die niemand komt halen. Vraag bij de gemeente na of de loterij en de trekking een vergunning nodig hebben: de regels verschillen en de organisator is verantwoordelijk."),
             ("Sluit de verkoop en de lijst met nummers", "Pas na het einde van de verkoop legt u het nummerbereik vast. Beslis in de regels of alle nummers meedoen of alleen de verkochte; bij alleen de verkochte slaat u de rest over. Bewaar deze lijst: ze is een van de gegevens die het resultaat bepalen."),
-            ("Kies een openbare seed", "De seed moet iets zijn dat niemand beheerst en dat pas na het sluiten van de verkoop bekend is: de nummers van een openbare loterij op een vooraf aangekondigde datum, of de openbare toevalligheid van drand. Kondig bron en datum aan vóór de verkoop."),
+            ("Kies een openbare seed", "De seed moet iets zijn dat niemand beheerst en dat pas na het sluiten van de verkoop bekend is: de openbare willekeur van drand, op een vooraf aangekondigd tijdstip. Kondig bron en datum aan vóór de verkoop."),
             ("Trek op de pagina «Trekking»", "Vul het eerste en het laatste nummer in, de over te slaan nummers, het aantal prijzen en de «Openbare seed». Het resultaat verschijnt meteen, in volgorde van de prijzen (1e, 2e…), en de link van de site herhaalt precies dezelfde trekking."),
             ("Publiceer het resultaat en de methode", "Deel de link in de groep, op het prikbord of op sociale media, met de vier gegevens (bereik, overgeslagen nummers, aantal en seed). Iedereen kan de trekking herhalen en controleren; de methode staat stap voor stap in de hulp."),
         ],
@@ -130,7 +130,7 @@ DADOS = {
         "passos": [
             ("Ustal zasady przed sprzedażą", "Zapisz i ogłoś datę, godzinę, miejsce, nagrody i to, co się stanie z nagrodą, po którą nikt nie przyjdzie. Zapytaj w urzędzie gminy, czy loteria i losowanie wymagają zezwolenia: przepisy bywają różne, a odpowiada organizator."),
             ("Zamknij sprzedaż i listę numerów", "Dopiero po zakończeniu sprzedaży ustal zakres numerów. Zdecydujcie w zasadach, czy losuje się wszystkie numery, czy tylko sprzedane; jeśli tylko sprzedane, pomiń resztę. Zachowaj tę listę: to jedna z danych, które decydują o wyniku."),
-            ("Wybierz publiczne ziarno", "Ziarno musi być czymś, czego nikt nie kontroluje i co znane jest dopiero po zamknięciu sprzedaży: liczby publicznej loterii w dniu ogłoszonym wcześniej albo publiczna losowość drand. Ogłoś źródło i datę przed sprzedażą."),
+            ("Wybierz publiczne ziarno", "Ziarno musi być czymś, czego nikt nie kontroluje i co znane jest dopiero po zamknięciu sprzedaży: publiczna losowość drand o godzinie ogłoszonej wcześniej. Ogłoś źródło i datę przed sprzedażą."),
             ("Przeprowadź losowanie na stronie «Losowanie»", "Wpisz pierwszy i ostatni numer, numery do pominięcia, liczbę nagród i «Publiczne ziarno». Wynik pojawia się od razu, w kolejności nagród (1., 2.…), a link ze strony powtarza dokładnie to samo losowanie."),
             ("Opublikuj wynik i metodę", "Udostępnij link w grupie, na tablicy ogłoszeń lub w sieci, razem z czterema danymi (zakres, pominięte numery, liczba i ziarno). Każdy może powtórzyć losowanie i je sprawdzić; metoda jest opisana krok po kroku w pomocy."),
         ],
@@ -147,7 +147,7 @@ DADOS = {
         "passos": [
             ("Fastställ reglerna före försäljningen", "Skriv ner och publicera datum, tid, plats, vinster och vad som händer med en vinst som ingen hämtar. Fråga kommunen om lotteriet och dragningen kräver tillstånd: reglerna varierar och arrangören ansvarar."),
             ("Avsluta försäljningen och nummerlistan", "Först när försäljningen är slut fastställer du nummerintervallet. Bestäm i reglerna om alla nummer dras eller bara de sålda; om bara de sålda hoppar du över resten. Spara listan: den är en av uppgifterna som avgör resultatet."),
-            ("Välj ett offentligt frö", "Fröet ska vara något som ingen styr och som först blir känt när försäljningen stängt: siffrorna i ett offentligt lotteri på ett datum som meddelats i förväg, eller drands offentliga slump. Meddela källan och datumet före försäljningen."),
+            ("Välj ett offentligt frö", "Fröet ska vara något som ingen styr och som först blir känt när försäljningen stängt: drands offentliga slump vid en tidpunkt som meddelats i förväg. Meddela källan och datumet före försäljningen."),
             ("Dra på sidan «Dragning»", "Skriv första och sista numret, de som ska hoppas över, antal vinster och «Offentligt frö». Resultatet kommer direkt, i vinstordning (1:a, 2:a…), och länken från sidan gör exakt samma dragning igen."),
             ("Publicera resultatet och metoden", "Dela länken i gruppen, på anslagstavlan eller i sociala medier, med de fyra uppgifterna (intervall, överhoppade nummer, antal och frö). Vem som helst kan göra om dragningen och kontrollera den; metoden beskrivs steg för steg i hjälpen."),
         ],
@@ -164,7 +164,7 @@ DADOS = {
         "passos": [
             ("Stanovte pravidla před prodejem", "Zapište a zveřejněte datum, čas, místo, ceny a co se stane s cenou, pro kterou nikdo nepřijde. Zeptejte se na obci, zda tombola a losování vyžadují povolení: pravidla se liší a odpovídá pořadatel."),
             ("Uzavřete prodej a seznam čísel", "Teprve po skončení prodeje určete rozsah čísel. V pravidlech rozhodněte, zda se losují všechna čísla, nebo jen prodaná; pokud jen prodaná, ostatní přeskočte. Seznam uložte: je to jeden z údajů, které rozhodují o výsledku."),
-            ("Zvolte veřejný zárodek", "Zárodek musí být něco, co nikdo neovládá a co se dozvíte až po uzavření prodeje: čísla veřejné loterie v předem oznámený den, nebo veřejná náhoda drand. Zdroj i datum oznamte před prodejem."),
+            ("Zvolte veřejný zárodek", "Zárodek musí být něco, co nikdo neovládá a co se dozvíte až po uzavření prodeje: veřejná náhoda drand v předem oznámenou hodinu. Zdroj i datum oznamte před prodejem."),
             ("Losujte na stránce «Losování»", "Zadejte první a poslední číslo, čísla k přeskočení, počet cen a «Veřejný zárodek». Výsledek se zobrazí hned, v pořadí cen (1., 2.…), a odkaz ze stránky zopakuje přesně totéž losování."),
             ("Zveřejněte výsledek i postup", "Sdílejte odkaz ve skupině, na nástěnce nebo na sítích spolu se čtyřmi údaji (rozsah, přeskočená čísla, počet a zárodek). Kdokoli může losování zopakovat a ověřit; postup je krok za krokem popsán v nápovědě."),
         ],
@@ -181,7 +181,7 @@ DADOS = {
         "passos": [
             ("Fixează regulile înainte de vânzare", "Scrie și publică data, ora, locul, premiile și ce se întâmplă cu un premiu pe care nu-l revendică nimeni. Verifică la primărie dacă tombola și tragerea cer autorizație: regulile diferă, iar răspunderea este a organizatorului."),
             ("Închide vânzarea și lista de numere", "Abia după încheierea vânzării fixează intervalul de numere. Hotărâți în reguli dacă se extrag toate numerele sau doar cele vândute; dacă doar cele vândute, sari peste restul. Păstrează lista: este una dintre datele care decid rezultatul."),
-            ("Alege o sămânță publică", "Sămânța trebuie să fie ceva ce nimeni nu controlează și ce se află doar după închiderea vânzării: numerele unei loterii publice la o dată anunțată din timp sau aleatoriul public drand. Anunță sursa și data înainte de vânzare."),
+            ("Alege o sămânță publică", "Sămânța trebuie să fie ceva ce nimeni nu controlează și ce se află doar după închiderea vânzării: aleatoriul public drand, la o oră anunțată din timp. Anunță sursa și data înainte de vânzare."),
             ("Fă tragerea pe pagina «Tragere»", "Scrie primul și ultimul număr, cele de sărit, câte premii sunt și «Sămânță publică». Rezultatul apare pe loc, în ordinea premiilor (1, 2…), iar linkul de pe site repetă exact aceeași tragere."),
             ("Publică rezultatul și metoda", "Distribuie linkul în grup, pe panoul de anunțuri sau pe rețele, împreună cu cele patru date (interval, numere sărite, cantitate și sămânță). Oricine poate repeta tragerea și o poate verifica; metoda e descrisă pas cu pas în ajutor."),
         ],
@@ -198,7 +198,7 @@ DADOS = {
         "passos": [
             ("Ορίστε τους κανόνες πριν πουλήσετε", "Γράψτε και ανακοινώστε την ημερομηνία, την ώρα, τον τόπο, τα δώρα και τι γίνεται με ένα δώρο που κανείς δεν διεκδικεί. Ρωτήστε στον δήμο αν η λαχειοφόρος και η κλήρωση χρειάζονται άδεια: οι κανόνες διαφέρουν και ευθύνεται ο διοργανωτής."),
             ("Κλείστε τις πωλήσεις και τη λίστα αριθμών", "Μόνο μετά το τέλος των πωλήσεων ορίστε το εύρος αριθμών. Αποφασίστε στους κανόνες αν κληρώνονται όλοι οι αριθμοί ή μόνο οι πουλημένοι· αν μόνο οι πουλημένοι, παραλείψτε τους υπόλοιπους. Κρατήστε τη λίστα: είναι ένα από τα δεδομένα που κρίνουν το αποτέλεσμα."),
-            ("Διαλέξτε δημόσιο σπόρο", "Ο σπόρος πρέπει να είναι κάτι που κανείς δεν ελέγχει και που γίνεται γνωστό μόνο μετά το κλείσιμο των πωλήσεων: οι αριθμοί ενός δημόσιου λαχείου σε ημερομηνία που ανακοινώθηκε νωρίτερα ή η δημόσια τυχαιότητα του drand. Ανακοινώστε την πηγή και την ημερομηνία πριν πουλήσετε."),
+            ("Διαλέξτε δημόσιο σπόρο", "Ο σπόρος πρέπει να είναι κάτι που κανείς δεν ελέγχει και που γίνεται γνωστό μόνο μετά το κλείσιμο των πωλήσεων: η δημόσια τυχαιότητα του drand, σε ώρα που ανακοινώθηκε νωρίτερα. Ανακοινώστε την πηγή και την ημερομηνία πριν πουλήσετε."),
             ("Κάντε την κλήρωση στη σελίδα «Κλήρωση»", "Γράψτε τον πρώτο και τον τελευταίο αριθμό, όσους παραλείπονται, πόσα δώρα και τον «Δημόσιο σπόρο». Το αποτέλεσμα βγαίνει αμέσως, με τη σειρά των δώρων (1ο, 2ο…), και ο σύνδεσμος του ιστότοπου επαναλαμβάνει ακριβώς την ίδια κλήρωση."),
             ("Δημοσιεύστε το αποτέλεσμα και τη μέθοδο", "Μοιραστείτε τον σύνδεσμο στην ομάδα, στον πίνακα ανακοινώσεων ή στα μέσα κοινωνικής δικτύωσης, μαζί με τα τέσσερα δεδομένα (εύρος, παραλειπόμενοι, ποσότητα και σπόρος). Ο καθένας μπορεί να επαναλάβει την κλήρωση και να την επαληθεύσει· η μέθοδος περιγράφεται βήμα βήμα στη βοήθεια."),
         ],
@@ -215,7 +215,7 @@ DADOS = {
         "passos": [
             ("Определите правила до продажи", "Запишите и объявите дату, время, место, призы и то, что будет с призом, за которым никто не придёт. Уточните в местной администрации, нужно ли разрешение на лотерею и розыгрыш: правила различаются, а отвечает организатор."),
             ("Закройте продажи и список номеров", "Только после окончания продаж зафиксируйте диапазон номеров. Решите в правилах, разыгрываются все номера или только проданные; если только проданные, пропустите остальные. Сохраните список: это одно из данных, определяющих результат."),
-            ("Выберите публичное зерно", "Зерно должно быть тем, что никто не контролирует и что становится известно лишь после закрытия продаж: числа публичной лотереи в заранее объявленный день или публичная случайность drand. Объявите источник и дату до начала продаж."),
+            ("Выберите публичное зерно", "Зерно должно быть тем, что никто не контролирует и что становится известно лишь после закрытия продаж: публичная случайность drand в заранее объявленное время. Объявите источник и дату до начала продаж."),
             ("Проведите розыгрыш на странице «Розыгрыш»", "Введите первый и последний номер, номера для пропуска, число призов и «Публичное зерно». Результат появляется сразу, в порядке призов (1-й, 2-й…), а ссылка сайта повторяет в точности тот же розыгрыш."),
             ("Опубликуйте результат и метод", "Поделитесь ссылкой в группе, на доске объявлений или в соцсетях вместе с четырьмя данными (диапазон, пропущенные номера, количество и зерно). Любой может повторить розыгрыш и проверить его; метод пошагово описан в справке."),
         ],
@@ -232,7 +232,7 @@ DADOS = {
         "passos": [
             ("Satıştan önce kuralları belirleyin", "Tarihi, saati, yeri, ödülleri ve kimsenin almadığı bir ödüle ne olacağını yazıp duyurun. Çekilişin ve kura töreninin izne bağlı olup olmadığını belediyeden sorun: kurallar değişir ve sorumluluk düzenleyendedir."),
             ("Satışı ve numara listesini kapatın", "Satış bittikten sonra numara aralığını belirleyin. Kurallarda tüm numaraların mı yoksa yalnızca satılanların mı çekileceğine karar verin; yalnızca satılanlarsa gerisini atlayın. Bu listeyi saklayın: sonucu belirleyen verilerden biridir."),
-            ("Herkese açık bir tohum seçin", "Tohum, kimsenin kontrol etmediği ve satış kapandıktan sonra bilinen bir şey olmalı: önceden duyurulan bir tarihteki kamusal bir piyangonun sayıları ya da drand'ın herkese açık rastgeleliği. Satıştan önce kaynağı ve tarihi duyurun."),
+            ("Herkese açık bir tohum seçin", "Tohum, kimsenin kontrol etmediği ve satış kapandıktan sonra bilinen bir şey olmalı: önceden duyurulan bir saatte drand'ın herkese açık rastgeleliği. Satıştan önce kaynağı ve tarihi duyurun."),
             ("«Çekiliş» sayfasında çekin", "İlk ve son numarayı, atlanacak numaraları, ödül sayısını ve «Herkese açık tohum»u yazın. Sonuç hemen, ödül sırasıyla (1., 2.…) çıkar ve sitenin verdiği bağlantı aynı çekilişi birebir tekrarlar."),
             ("Sonucu ve yöntemi yayımlayın", "Bağlantıyı grupta, ilan panosunda ya da sosyal medyada dört veriyle (aralık, atlanan numaralar, adet ve tohum) paylaşın. Herkes çekilişi tekrarlayıp doğrulayabilir; yöntem yardımda adım adım anlatılır."),
         ],
@@ -249,7 +249,7 @@ DADOS = {
         "passos": [
             ("销售前先定规则", "写下并公布日期、时间、地点、奖品，以及无人认领的奖品如何处理。向当地主管部门确认抽奖和开奖是否需要许可：规定各地不同，责任在主办方。"),
             ("结束销售并确定号码列表", "销售结束之后才确定号码区间。在规则里决定是抽全部号码还是只抽已售出的；若只抽已售出的，就跳过其余号码。请保存这份列表：它是决定结果的数据之一。"),
-            ("选择一颗公开种子", "种子必须是无人能控制、且要在销售结束后才知道的东西：事先公布日期的某次公开彩票的号码，或 drand 的公开随机数。请在销售前公布来源和日期。"),
+            ("选择一颗公开种子", "种子必须是无人能控制、且要在销售结束后才知道的东西：drand 在事先公布的时间产生的公开随机数。请在销售前公布来源和日期。"),
             ("在“抽奖”页面开奖", "填写第一个和最后一个号码、要跳过的号码、奖项数量和“公开种子”。结果立即出现，按奖项顺序排列（一等奖、二等奖……），网站给出的链接会原样重复同一次开奖。"),
             ("公布结果和方法", "把链接连同四项数据（区间、跳过的号码、数量和种子）分享到群里、公告栏或社交网络。任何人都可以重复开奖并核实；方法在帮助里有逐步说明。"),
         ],
@@ -266,7 +266,7 @@ DADOS = {
         "passos": [
             ("販売の前にルールを決める", "日付、時刻、場所、賞品、誰も受け取らなかった賞品の扱いを書いて公表します。抽選会や抽選に許可が必要かは、地元の担当窓口に確認してください。ルールは地域で異なり、責任は主催者にあります。"),
             ("販売を締めて番号の一覧を確定する", "販売が終わってから番号の範囲を確定します。全番号を抽選するか売れた番号だけにするかはルールで決め、売れた分だけなら残りはスキップします。この一覧は結果を決めるデータの一つなので保管してください。"),
-            ("公開シードを選ぶ", "シードは、誰も操作できず、販売締切後にしか分からないものにします。事前に告知した日の公営くじの数字や、drandの公開乱数などです。販売前に出典と日付を告知してください。"),
+            ("公開シードを選ぶ", "シードは、誰も操作できず、販売締切後にしか分からないものにします。事前に告知した時刻のdrandの公開乱数などです。販売前に出典と日付を告知してください。"),
             ("「抽選」ページで抽選する", "最初と最後の番号、スキップする番号、賞の数、「公開シード」を入力します。結果は賞の順（1等、2等…）ですぐに表示され、サイトが出すリンクはまったく同じ抽選を再現します。"),
             ("結果と方法を公表する", "リンクを、4つのデータ（範囲、スキップした番号、数、シード）とともにグループや掲示板、SNSで共有します。誰でも抽選をやり直して確認できます。方法はヘルプに手順ごとに説明されています。"),
         ],
@@ -283,7 +283,7 @@ DADOS = {
         "passos": [
             ("판매 전에 규칙을 정하세요", "날짜, 시간, 장소, 경품, 아무도 찾아가지 않은 경품의 처리 방법을 적어 공지하세요. 추첨 행사와 추첨에 허가가 필요한지 관할 기관에 확인하세요. 규정은 지역마다 다르고 책임은 주최자에게 있습니다."),
             ("판매를 마감하고 번호 목록을 확정하세요", "판매가 끝난 뒤에야 번호 범위를 확정합니다. 모든 번호를 추첨할지 팔린 번호만 할지 규칙으로 정하고, 팔린 번호만이라면 나머지는 건너뛰세요. 이 목록은 결과를 결정하는 자료 중 하나이니 보관하세요."),
-            ("공개 시드를 고르세요", "시드는 아무도 조작할 수 없고 판매가 마감된 뒤에야 알 수 있는 것이어야 합니다. 미리 공지한 날짜의 공개 복권 번호나 drand의 공개 난수가 좋은 예입니다. 판매 전에 출처와 날짜를 공지하세요."),
+            ("공개 시드를 고르세요", "시드는 아무도 조작할 수 없고 판매가 마감된 뒤에야 알 수 있는 것이어야 합니다. 미리 공지한 시각의 drand 공개 난수가 좋은 예입니다. 판매 전에 출처와 날짜를 공지하세요."),
             ("「추첨」 페이지에서 추첨하세요", "첫 번호와 마지막 번호, 건너뛸 번호, 경품 수, 「공개 시드」를 입력합니다. 결과는 경품 순서(1등, 2등…)대로 바로 나오고, 사이트가 주는 링크는 똑같은 추첨을 그대로 재현합니다."),
             ("결과와 방법을 공개하세요", "링크를 네 가지 자료(범위, 건너뛴 번호, 개수, 시드)와 함께 그룹, 게시판, SNS에 공유하세요. 누구나 추첨을 다시 해 보고 확인할 수 있으며, 방법은 도움말에 단계별로 설명되어 있습니다."),
         ],
@@ -300,7 +300,7 @@ DADOS = {
         "passos": [
             ("बेचने से पहले नियम तय करें", "तारीख़, समय, जगह, इनाम और ऐसे इनाम का क्या होगा जिसे कोई न ले, यह लिखकर बताएँ। स्थानीय प्राधिकरण से पूछें कि रैफ़ल और ड्रॉ के लिए अनुमति चाहिए या नहीं: नियम अलग-अलग होते हैं और ज़िम्मेदारी आयोजक की है।"),
             ("बिक्री और नंबरों की सूची बंद करें", "बिक्री ख़त्म होने के बाद ही नंबरों का दायरा तय करें। नियमों में तय करें कि सभी नंबर निकलेंगे या सिर्फ़ बिके हुए; सिर्फ़ बिके हुए हों तो बाक़ी छोड़ दें। यह सूची रखें: यह नतीजा तय करने वाले आँकड़ों में से एक है।"),
-            ("एक सार्वजनिक सीड चुनें", "सीड ऐसी चीज़ हो जिसे कोई नियंत्रित न करे और जो बिक्री बंद होने के बाद ही पता चले: पहले से बताई तारीख़ की किसी सार्वजनिक लॉटरी के नंबर, या drand की सार्वजनिक यादृच्छिकता। बेचने से पहले स्रोत और तारीख़ बता दें।"),
+            ("एक सार्वजनिक सीड चुनें", "सीड ऐसी चीज़ हो जिसे कोई नियंत्रित न करे और जो बिक्री बंद होने के बाद ही पता चले: पहले से बताए समय पर drand की सार्वजनिक यादृच्छिकता। बेचने से पहले स्रोत और तारीख़ बता दें।"),
             ("«ड्रॉ» पेज पर ड्रॉ करें", "पहला और आख़िरी नंबर, छोड़े जाने वाले नंबर, इनामों की संख्या और «सार्वजनिक सीड» लिखें। नतीजा तुरंत इनामों के क्रम (पहला, दूसरा…) में आता है, और साइट का दिया लिंक ठीक वही ड्रॉ दोहराता है।"),
             ("नतीजा और तरीक़ा प्रकाशित करें", "लिंक को चारों आँकड़ों (दायरा, छोड़े नंबर, संख्या और सीड) के साथ ग्रुप, नोटिस बोर्ड या सोशल मीडिया पर साझा करें। कोई भी ड्रॉ दोहराकर जाँच सकता है; तरीक़ा सहायता में चरण-दर-चरण लिखा है।"),
         ],
@@ -317,7 +317,7 @@ DADOS = {
         "passos": [
             ("Fixeu les regles abans de vendre", "Escriviu i difoneu la data, l'hora, el lloc, els premis i què passa amb un premi que ningú no reclama. Consulteu a l'ajuntament si la rifa i el sorteig necessiten llicència: les regles varien i la responsabilitat és de qui organitza."),
             ("Tanqueu les vendes i la llista de números", "Només quan s'acabi la venda fixeu l'interval de números. Decidiu a les regles si se sorteguen tots o només els venuts; si són només els venuts, ometeu la resta. Deseu aquesta llista: és una de les dades que decideixen el resultat."),
-            ("Trieu una llavor pública", "La llavor ha de ser alguna cosa que ningú no controla i que només es coneix després de tancar les vendes: els números d'una loteria pública d'una data anunciada abans, o l'aleatorietat pública de drand. Anuncieu la font i la data abans de vendre."),
+            ("Trieu una llavor pública", "La llavor ha de ser alguna cosa que ningú no controla i que només es coneix després de tancar les vendes: l'aleatorietat pública de drand, a una hora anunciada abans. Anuncieu la font i la data abans de vendre."),
             ("Feu el sorteig a la pàgina «Sorteig»", "Escriviu el primer i l'últim número, els que s'ometen, quants premis i la «Llavor pública». El resultat surt a l'instant, per ordre de premis (1r, 2n…), i l'enllaç del lloc repeteix exactament el mateix sorteig."),
             ("Publiqueu el resultat i el mètode", "Compartiu l'enllaç al grup, al tauler o a les xarxes, amb les quatre dades (interval, números omesos, quantitat i llavor). Qui vulgui pot repetir el sorteig i comprovar-lo; el mètode està descrit pas a pas a l'ajuda."),
         ],
@@ -334,7 +334,7 @@ DADOS = {
         "passos": [
             ("Визначте правила до продажу", "Запишіть і оголосіть дату, час, місце, призи та що буде з призом, за яким ніхто не прийде. З'ясуйте в місцевій владі, чи потрібен дозвіл на лотерею та розіграш: правила різняться, а відповідає організатор."),
             ("Закрийте продаж і список номерів", "Лише після завершення продажу зафіксуйте діапазон номерів. Вирішіть у правилах, чи розігруються всі номери, чи тільки продані; якщо тільки продані, пропустіть решту. Збережіть список: це одні з даних, що визначають результат."),
-            ("Оберіть публічне зерно", "Зерно має бути тим, що ніхто не контролює і що стає відомим лише після закриття продажу: числа публічної лотереї в заздалегідь оголошений день або публічна випадковість drand. Оголосіть джерело й дату до початку продажу."),
+            ("Оберіть публічне зерно", "Зерно має бути тим, що ніхто не контролює і що стає відомим лише після закриття продажу: публічна випадковість drand у заздалегідь оголошений час. Оголосіть джерело й дату до початку продажу."),
             ("Проведіть розіграш на сторінці «Розіграш»", "Введіть перший і останній номер, номери для пропуску, кількість призів і «Публічне зерно». Результат з'являється одразу, у порядку призів (1-й, 2-й…), а посилання сайту повторює точно той самий розіграш."),
             ("Оприлюдніть результат і метод", "Поділіться посиланням у групі, на дошці оголошень чи в мережах разом із чотирма даними (діапазон, пропущені номери, кількість і зерно). Будь-хто може повторити розіграш і перевірити його; метод покроково описано в довідці."),
         ],
@@ -351,7 +351,7 @@ DADOS = {
         "passos": [
             ("Tetapkan aturan sebelum menjual", "Tulis dan umumkan tanggal, jam, tempat, hadiah, dan apa yang terjadi pada hadiah yang tidak diambil siapa pun. Tanyakan ke otoritas setempat apakah undian ini perlu izin: aturan berbeda-beda dan penyelenggara yang bertanggung jawab."),
             ("Tutup penjualan dan daftar nomor", "Setelah penjualan selesai barulah tetapkan rentang nomor. Putuskan dalam aturan apakah semua nomor diundi atau hanya yang terjual; jika hanya yang terjual, lewati sisanya. Simpan daftar ini: ia salah satu data yang menentukan hasil."),
-            ("Pilih benih publik", "Benih harus sesuatu yang tidak dikendalikan siapa pun dan baru diketahui setelah penjualan ditutup: angka lotre publik pada tanggal yang diumumkan sebelumnya, atau keacakan publik drand. Umumkan sumber dan tanggalnya sebelum menjual."),
+            ("Pilih benih publik", "Benih harus sesuatu yang tidak dikendalikan siapa pun dan baru diketahui setelah penjualan ditutup: keacakan publik drand pada waktu yang diumumkan sebelumnya. Umumkan sumber dan tanggalnya sebelum menjual."),
             ("Lakukan pengundian di halaman «Pengundian»", "Tulis nomor pertama dan terakhir, nomor yang dilewati, jumlah hadiah, dan «Benih publik». Hasil muncul seketika, berurutan sesuai hadiah (ke-1, ke-2…), dan tautan dari situs mengulang pengundian yang persis sama."),
             ("Umumkan hasil dan metodenya", "Bagikan tautan di grup, papan pengumuman, atau media sosial bersama empat data (rentang, nomor yang dilewati, jumlah, dan benih). Siapa pun dapat mengulang pengundian dan memeriksanya; metodenya dijelaskan langkah demi langkah di bantuan."),
         ],
@@ -368,7 +368,7 @@ DADOS = {
         "passos": [
             ("Chốt quy định trước khi bán", "Ghi và công bố ngày, giờ, địa điểm, giải thưởng và việc xử lý giải không ai nhận. Hỏi chính quyền địa phương xem việc bốc thăm có cần giấy phép không: quy định mỗi nơi một khác và trách nhiệm thuộc về người tổ chức."),
             ("Khóa việc bán và danh sách số", "Chỉ sau khi bán xong mới chốt khoảng số. Quy định rõ là bốc thăm mọi số hay chỉ các số đã bán; nếu chỉ số đã bán thì bỏ qua phần còn lại. Hãy lưu danh sách này: đó là một trong các dữ liệu quyết định kết quả."),
-            ("Chọn hạt giống công khai", "Hạt giống phải là thứ không ai điều khiển được và chỉ biết sau khi đóng bán: các con số của một xổ số công khai vào ngày đã báo trước, hoặc tính ngẫu nhiên công khai của drand. Hãy công bố nguồn và ngày trước khi bán."),
+            ("Chọn hạt giống công khai", "Hạt giống phải là thứ không ai điều khiển được và chỉ biết sau khi đóng bán: tính ngẫu nhiên công khai của drand vào giờ đã báo trước. Hãy công bố nguồn và ngày trước khi bán."),
             ("Bốc thăm ở trang «Bốc thăm»", "Nhập số đầu và số cuối, các số cần bỏ qua, số giải và «Hạt giống công khai». Kết quả hiện ngay, theo thứ tự giải (nhất, nhì…), và liên kết của trang lặp lại đúng lần bốc thăm đó."),
             ("Công bố kết quả và phương pháp", "Chia sẻ liên kết trong nhóm, trên bảng tin hoặc mạng xã hội cùng bốn dữ liệu (khoảng số, số bỏ qua, số lượng và hạt giống). Ai cũng có thể làm lại và kiểm chứng; phương pháp được mô tả từng bước trong phần trợ giúp."),
         ],

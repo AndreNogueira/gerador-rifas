@@ -38,6 +38,8 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Ostrzeżenie o wygasającej sesji**: w kroku „Utwórz” dyskretne powiadomienie ostrzega, gdy do wygaśnięcia z powodu braku aktywności zostało kilka minut, z przyciskiem umożliwiającym kontynuację bez utraty pracy.
 - **Pełniejsza strona główna**: landing ("/") zyskuje sekcję „jak to działa” w 3 krokach, wyróżnione cechy (losowanie z możliwością weryfikacji, serie i kolory, 22 języki, bez konta i znaku wodnego), przypadki użycia połączone z prawdziwymi przewodnikami (szkoły, stowarzyszenia, kluby, straż pożarna, imprezy, kościoły) oraz skrót najczęstszych pytań, przed ostatecznym wezwaniem do utworzenia loterii.
 - **Strona główna z obrazami**: numerowany arkusz, widok narzędzia przy każdym kroku i wzory z galerii; krótsze teksty, poprawnie podany limit 30 000 numerów i dobrze widoczny przycisk na końcu. Obrazy pojawiają się w wybranym języku (także przykładowe losy i obraz widoczny przy udostępnianiu linku), a na stronie można udostępnić ją w mediach społecznościowych i zostawić komentarz.
+- **Bez Microsoft Clarity**: strona nie używa już tego narzędzia do analizy wizyt, które zapisywało pliki cookie innych firm.
+- **Ziarno losowania**: poradniki, pomoc i FAQ polecają teraz publiczną losowość drand zamiast loterii.
 
 ### Naprawione
 - **Losy z galerii w wybranym języku**: „Nr”, „Imię:”, „Tel.:” i tekst przykładowy były zawsze po portugalsku. Litery „Đ”, „Ď” i „ď” nie drukują się już jako kwadrat. Miniatury w wyborze wzorów też zmieniają się wraz z językiem.

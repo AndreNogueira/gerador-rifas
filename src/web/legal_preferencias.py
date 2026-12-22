@@ -3,7 +3,7 @@
 A língua, o tema visual e o modo claro/escuro passaram do armazenamento local para cookies primários (`rifas_lingua`, `rifas_visual`,
 `rifas_tema`, mais `rifas_aviso` para não repetir o aviso). O texto normal (`legal/<língua>.py`) ainda diz, na 1.ª frase do parágrafo «No seu
 browser», que essas preferências ficam no armazenamento local: `textos_legais.pagina("privacidade", …)` troca **sempre** essa frase (`browser`:
-só os valores do formulário ficam lá) e põe antes dela um parágrafo sobre os cookies (`cookies`). Corre antes do Clarity e dos anúncios, que
+só os valores do formulário ficam lá) e põe antes dela um parágrafo sobre os cookies (`cookies`). Corre antes dos anúncios, que
 trocam a ÚLTIMA frase do último parágrafo dessa secção (a do «sem cookies de seguimento»): por isso o parágrafo novo entra no início.
 Um texto por língua (provisório como os restantes: sem revisão nativa nem jurídica; em caso de divergência vale o português).
 """

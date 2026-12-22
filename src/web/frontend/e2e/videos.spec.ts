@@ -708,15 +708,15 @@ const CENAS: Cena[] = [
       await legenda(
         page,
         T(
-          "A semente pública: algo que ninguém controla, como o resultado de uma lotaria",
-          "The public seed: something nobody controls, like a lottery result",
+          "A semente pública: algo que ninguém controla, como a aleatoriedade do drand",
+          "The public seed: something nobody controls, like drand's randomness",
         ),
         1200,
       );
       await escrever(
         page,
         page.getByTestId("sorteio-semente"),
-        T("lotaria-2026-12-22", "lottery-2026-12-22"),
+        T("drand:5678901:9f2c4b7ae1d3", "drand:5678901:9f2c4b7ae1d3"),
       );
       await pausa(page, 800);
       await clicar(page, page.getByTestId("sorteio-sortear"));

@@ -8,7 +8,7 @@ O algoritmo (a pagina /sorteio do site faz exatamente isto no browser; este fich
  3. Baralhar parcialmente: para i = 0 .. quantos-1: r = inteiro em [0, N-i) com o contador i; trocam-se as posicoes i e i+r.
  4. Os sorteados sao as primeiras `quantos` posicoes, pela ordem em que saem (1.o, 2.o, ...).
 A honestidade do sorteio depende da semente: tem de ser uma coisa que ninguem controla e que so se conhece DEPOIS de fechadas as vendas
-(por exemplo o resultado de uma lotaria publica ou a aleatoriedade publica do drand). Ver docs/SORTEIO.md.
+(por exemplo a aleatoriedade publica do drand a uma hora anunciada antes). Ver docs/SORTEIO.md.
 """
 from __future__ import annotations
 
