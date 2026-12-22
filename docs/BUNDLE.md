@@ -14,6 +14,8 @@ A app entrega ao browser **um só CSS e um só script ligado no `index.html`** (
 
 O CI e o `Dockerfile` correm o mesmo `pnpm build`. O servidor (`src/web/app.py`) escolhe a versão comprimida pelo `Accept-Encoding` e nunca serve `.map`, `.br` ou `.gz` como ficheiros soltos (`tests/test_web_estaticos.py`).
 
+`PARTES` (`verificar-dist.mjs`) cresceu desde então: além das três acima já tem `Precario`, `Calculadora`, `CalendarioAtividades`, `Cartaz` e, desde a issue #225, `Gerador` (a própria ferramenta de rifas, em "/criar") — a landing ("/") nunca precisava do seu código e era o maior pedaço só para isso.
+
 ## Números (medidos em 2026-11-07, React 19.3, Vite 8)
 
 | | JS bruto | JS na rede | CSS bruto | CSS na rede |

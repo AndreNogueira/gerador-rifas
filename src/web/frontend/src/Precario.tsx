@@ -3,10 +3,10 @@ import { api, ErroApi, type PedidoPrecario, type PrecarioCatalogo } from "./api"
 import { CHAVE_LIGACAO_PRECARIO } from "./Cartaz";
 import { CoresELogo } from "./CoresELogo";
 import { CriarCombo } from "./CriarCombo";
+import { guardarBlob } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { Etiquetas } from "./Etiquetas";
 import { prepararFoto } from "./foto";
-import { guardarBlob } from "./Gerador";
 import { IconesArtigo, Miniatura } from "./IconesArtigo";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";

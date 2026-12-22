@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, ErroApi, type PedidoPrecario } from "./api";
+import { guardarBlob } from "./descarga";
 import { useDialogos } from "./dialogos";
-import { guardarBlob } from "./Gerador";
 import { useI18n } from "./i18n";
 
 const CHAVE = "rifas.etiquetas";

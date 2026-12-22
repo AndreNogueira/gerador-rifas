@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
-// O site fica leve para quem só gera rifas: o painel do dono, o editor, o preçário e o sorteio são ficheiros à parte (`src/preguicoso.ts`) que só se pedem quando se abre a página.
-const PARTES = /\/assets\/(Admin|Editor|Precario|Sorteio|Calculadora|CalendarioAtividades)-[^/]+\.js/;
+// O site fica leve para quem só gera rifas: o painel do dono, o editor, o preçário, o sorteio e a própria ferramenta ("/criar", desde a issue #225) são ficheiros à parte (`src/preguicoso.ts`) que só se pedem quando se abre a página.
+const PARTES = /\/assets\/(Admin|Editor|Precario|Sorteio|Calculadora|CalendarioAtividades|Gerador)-[^/]+\.js/;
 
 function partesPedidas(page: import("@playwright/test").Page): string[] {
   const nomes: string[] = [];
@@ -12,12 +12,22 @@ function partesPedidas(page: import("@playwright/test").Page): string[] {
   return nomes;
 }
 
-test("a página inicial não descarrega o painel, o editor, o preçário nem o sorteio", async ({ page }) => {
+test("a página inicial não descarrega o painel, o editor, o preçário, o sorteio nem o gerador", async ({
+  page,
+}) => {
   const pedidas = partesPedidas(page);
   await page.goto("/");
-  await expect(page.getByTestId("gerador").or(page.locator("main"))).toBeVisible();
+  await expect(page.getByTestId("landing")).toBeVisible();
   await page.waitForLoadState("networkidle");
   expect(pedidas).toEqual([]);
+});
+
+test('"/criar" descarrega só o ficheiro do gerador e funciona', async ({ page }) => {
+  const pedidas = partesPedidas(page);
+  await page.goto("/criar");
+  await expect(page.getByTestId("inicio-modelo")).toBeVisible(); // só existe na página desenhada
+  await page.waitForLoadState("networkidle");
+  expect(pedidas).toEqual(["Gerador"]);
 });
 
 test("o sorteio descarrega só o seu ficheiro e funciona", async ({ page }) => {

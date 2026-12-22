@@ -12,7 +12,6 @@ import { ProvedorDialogos } from "./dialogos";
 import { registarEcra } from "./ecra";
 import { Faq } from "./Faq";
 import { useFormulario } from "./formulario";
-import { Gerador } from "./Gerador";
 import { Glossario } from "./Glossario";
 import { GUIAS, Guia } from "./Guia";
 import { IndiceBlog } from "./IndiceBlog";
@@ -29,7 +28,9 @@ import { Ligacao, useLocalizacao } from "./rota";
 import { ProvedorSessao, useSessao } from "./sessao";
 import { useTema, useVisual } from "./tema";
 
-// carregam-se à parte, só quando se abre a página (ver `preguicoso.ts`): o painel do dono, o editor de templates e o sorteio
+// carregam-se à parte, só quando se abre a página (ver `preguicoso.ts`): o painel do dono, o editor de templates, o sorteio
+// e a própria ferramenta (desde o B5b "/" é a landing — nunca precisa do código do gerador; issue #225)
+const Gerador = preguicoso(() => import("./Gerador").then((m) => ({ default: m.Gerador })));
 const Admin = preguicoso(() => import("./Admin").then((m) => ({ default: m.Admin })));
 const Editor = preguicoso(() => import("./Editor").then((m) => ({ default: m.Editor })));
 const Sorteio = preguicoso(() => import("./Sorteio").then((m) => ({ default: m.Sorteio })));
@@ -119,8 +120,10 @@ function Application() {
   const caminho = useLocalizacao().split("?")[0] ?? "/";
   const { sessao } = useSessao();
   const { t, lingua } = useI18n();
-  // o formulário vive aqui para não se perder ao ir ao tutorial e voltar
-  const formulario = useFormulario(sessao);
+  // o formulário vive aqui para não se perder ao ir ao tutorial e voltar; o cálculo (pedido pesado ao servidor) só
+  // interessa em "/criar" — nas outras páginas (a landing incluída) era o pedido mais longo da carga, sem uso nenhum
+  // (issue #225, M7.lcp.formulario_calcula_fora_do_criar)
+  const formulario = useFormulario(sessao, caminho === "/criar");
 
   // o título de "/criar" («Gerador de Rifas: bilhetes numerados em PDF do seu Canva») não vem de `/api/textos`
   // (vive em `seo_textos`, de propósito fora dali: ver `app.py`); pede-se à parte na língua escolhida, o mesmo que o
