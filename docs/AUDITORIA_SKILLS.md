@@ -109,3 +109,91 @@ Cada achado precisa de prova (captura, medição ou forma de reproduzir) e de `f
 - `leonxlnx/taste-skill` → `design-taste-frontend`: falhou a auditoria Gen Agent Trust Hub.
 - `uxpilot-ai/frontend-design-skill` → `ui-design`: precisa de um serviço externo.
 - `autonnel/autonnel-skills` → `landing-page-conversion-audit`: 170 mil instalações para 12 estrelas no GitHub, e falhou no Snyk.
+
+## Mais 50 skills: segurança, qualidade, línguas e crescimento (2026-12-22)
+
+Continuação da lista de cima (31 a 80), sem repetir as que já lá estão nem as de SEO. As páginas foram lidas no [skills.sh](https://www.skills.sh/) nesta data, mas **nenhuma destas 50 foi instalada nem testada aqui**. A coluna «Snyk» tem o mesmo significado (✅ passou, ⚠️ aviso, ❌ falhou).
+
+| # | Repositório | Skill | Para que serve aqui | Snyk |
+|---|---|---|---|---|
+| | **Segurança e privacidade** | | | |
+| 31 | `addyosmani/agent-skills` | `security-and-hardening` | endurecer uploads, API pública e painel `/admin` | ⚠️ |
+| 32 | `openai/skills` | `security-best-practices` | regras de segurança por linguagem e *framework* (Python, FastAPI, React) | ⚠️ |
+| 33 | `cloudflare/security-audit-skill` | `security-audit` | procurar falhas com prova e correção mínima; é só leitura do código | ❌ |
+| 34 | `securityskills/skills` | `stride-threat-modeling` | mapear ameaças antes de haver contas e pagamento | ✅ |
+| 35 | `superagent-ai/skills` | `ci-cd-security` | rever `ci.yml` e `deploy.yml` (permissões, *secrets*, tags das Actions) | ✅ |
+| 36 | `superagent-ai/skills` | `skill-security` | verificar uma skill **antes** de a instalar; útil para esta própria lista | ⚠️ |
+| 37 | `trailofbits/skills` | `supply-chain-risk-auditor` | risco das dependências npm e PyPI | ⚠️ |
+| 38 | `github/awesome-copilot` | `gdpr-compliant` | RGPD: recolher e guardar menos (métricas, comentários, cópias) | ✅ |
+| | **Backend, base de dados e operação** | | | |
+| 39 | `fastapi/fastapi` | `fastapi` | boas práticas oficiais do FastAPI | ⚠️ |
+| 40 | `wshobson/agents` | `python-performance-optimization` | medir CPU e memória do motor (512 MB, 0,1 CPU no Render) | ✅ |
+| 41 | `wshobson/agents` | `async-python-patterns` | rotas, filas e *streaming* sem bloquear o servidor | ✅ |
+| 42 | `wshobson/agents` | `error-handling-patterns` | falhas de rede e novas tentativas (#296, #297) | ✅ |
+| 43 | `supabase/agent-skills` | `supabase-postgres-best-practices` | regras gerais de Postgres (ignorar as do Supabase) | ⚠️ |
+| 44 | `neondatabase/agent-skills` | `neon-postgres-egress-optimizer` | gastar menos tráfego do Neon gratuito | ✅ |
+| 45 | `addyosmani/agent-skills` | `api-and-interface-design` | evoluir a `/api/v1` sem partir quem já a usa | ✅ |
+| 46 | `wshobson/agents` | `openapi-spec-generation` | documentação e exemplos do Swagger | ✅ |
+| 47 | `github/awesome-copilot` | `multi-stage-dockerfile` | imagem Docker mais pequena e segura | ✅ |
+| 48 | `addyosmani/agent-skills` | `observability-and-instrumentation` | o que medir no painel e nos alertas, sem dados pessoais | ✅ |
+| | **Testes e qualidade** | | | |
+| 49 | `mattpocock/skills` | `tdd` | escrever primeiro o teste que falha | ✅ |
+| 50 | `wshobson/agents` | `python-testing-patterns` | *fixtures* e testes parametrizados em pytest | ✅ |
+| 51 | `github/awesome-copilot` | `pytest-coverage` | encontrar linhas do `core` sem teste | ✅ |
+| 52 | `antfu/skills` | `vitest` | testes do frontend | ✅ |
+| 53 | `anthropics/skills` | `webapp-testing` | testar a app no browser com Playwright | ⚠️ |
+| 54 | `addyosmani/agent-skills` | `code-review-and-quality` | revisão em cinco eixos antes do *merge* | ⚠️ |
+| 55 | `openai/skills` | `gh-fix-ci` | diagnosticar um CI vermelho a partir dos registos | ⚠️ |
+| 56 | `affaan-m/ecc` | `windows-desktop-e2e` | ideias para testar a app Windows (não cobre Tkinter diretamente) | ⚠️ |
+| | **Frontend, acessibilidade e línguas** | | | |
+| 57 | `antfu/skills` | `vite` | Vite 8 e divisão do *bundle* | ✅ |
+| 58 | `vercel-labs/agent-skills` | `vercel-composition-patterns` | dividir componentes grandes (`Gerador.tsx`, `Precario.tsx`) | ✅ |
+| 59 | `alinaqi/maggy` | `pwa-development` | uso sem rede e instalação no telemóvel | ✅ |
+| 60 | `addyosmani/web-quality-skills` | `accessibility` | WCAG 2.2, teclado e leitor de ecrã | ⚠️ |
+| 61 | `addyosmani/web-quality-skills` | `best-practices` | cabeçalhos, compatibilidade e erros na consola | ⚠️ |
+| 62 | `sickn33/agentic-awesome-skills` | `i18n-localization` | textos esquecidos e chaves em falta nas 23 línguas | ✅ |
+| | **Documentos, impressão e conteúdos** | | | |
+| 63 | `anthropics/skills` | `canvas-design` | novos desenhos de rifa e cartazes em PDF | ✅ |
+| 64 | `kajisho5/ffmpeg-skill` | `ffmpeg-skill` | cortar e comprimir os vídeos do tutorial | ⚠️ |
+| 65 | `content-designer/ux-writing-skill` | `ux-writing` | mensagens de erro, botões e ajudas | ✅ |
+| 66 | `addyosmani/agent-skills` | `documentation-and-adrs` | registar o porquê das decisões em `docs/` | ✅ |
+| 67 | `riekelt/technical-writer` | `writing-changelogs` | changelog claro antes de o traduzir | ✅ |
+| | **Utilizadores e experiências** | | | |
+| 68 | `refoundai/lenny-skills` | `usability-testing` | ver cinco pessoas a criar uma rifa | ✅ |
+| 69 | `uxpilot-ai/user-interview-skill` | `user-interview-guide` | guião de entrevista a escolas e associações | ⚠️ |
+| 70 | `coreyhaines31/marketingskills` | `analytics` | que eventos medir, só com as métricas próprias | ⚠️ |
+| 71 | `coreyhaines31/marketingskills` | `ab-testing` | saber se há visitas suficientes para um teste A/B | ⚠️ |
+| | **Crescimento e receita** | | | |
+| 72 | `coreyhaines31/marketingskills` | `marketing-plan` | plano a 12 meses, por fases | ⚠️ |
+| 73 | `coreyhaines31/marketingskills` | `marketing-ideas` | ideias de baixo custo para escolher | ✅ |
+| 74 | `coreyhaines31/marketingskills` | `launch` | lançamento público da 4.0.0 | ⚠️ |
+| 75 | `coreyhaines31/marketingskills` | `community-marketing` | chegar a pais, escuteiros, bombeiros e paróquias | ⚠️ |
+| 76 | `coreyhaines31/marketingskills` | `co-marketing` | parcerias com gráficas e associações | ⚠️ |
+| 77 | `coreyhaines31/marketingskills` | `referrals` | convite a partir da página do QR e da assinatura no bilhete | ⚠️ |
+| 78 | `coreyhaines31/marketingskills` | `competitor-profiling` | comparar com outros geradores de rifas | ⚠️ |
+| 79 | `coreyhaines31/marketingskills` | `pricing` | preços, quando o serviço passar a ser pago | ⚠️ |
+| 80 | `coreyhaines31/marketingskills` | `emails` | mensagens por email, só com autorização de quem as recebe | ✅ |
+
+### Por onde começar
+
+1. **Antes da 4.0.0:** 31 e 35 (segurança), 42 (falhas de rede) e 60 (acessibilidade).
+2. **No lançamento:** 72 e 74, com o `product-marketing` (16) já feito.
+3. **Antes de haver pagamentos:** 34, 38 e 79.
+
+Instala-se como na lista anterior, uma ou duas de cada vez: muitas skills ativas ao mesmo tempo dão conselhos contraditórios.
+
+### Cuidados
+
+- **Mandam as regras do `AGENTS.md`:** nada de Tailwind, bibliotecas de i18n ou novas dependências só porque a skill as usa.
+- **`analytics` e `ab-testing`:** sugerem ferramentas de terceiros. O Microsoft Clarity foi retirado por gravar visitas sem pedir consentimento (#324); usar só as métricas próprias.
+- **`security-audit`:** falhou no Snyk e o motivo não foi investigado; ler o `SKILL.md` inteiro antes de a instalar.
+- **`gdpr-compliant` e `stride-threat-modeling`:** ajudam na parte técnica, não substituem um jurista.
+
+### Excluídas desta ronda
+
+- `getsentry/skills` → `security-review`: falhou no Snyk e no Socket.
+- `coreyhaines31/marketingskills` → `social`: falhou a auditoria Gen Agent Trust Hub.
+- `coreyhaines31/marketingskills` → `directory-submissions` e `link-building`: falharam no Snyk.
+- `anthropics/skills` → `pdf`: falhou no Snyk, e o motor de PDF deste projeto é próprio (`src/core`).
+- `mattpocock/skills` → `diagnosing-bugs` e `improve-codebase-architecture`: falharam no Snyk.
+- `neondatabase/agent-skills` → `neon-postgres`: falhou no Snyk.
