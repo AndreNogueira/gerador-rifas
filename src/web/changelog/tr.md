@@ -34,6 +34,7 @@
 - **Lisans uyarısı**, oluşturucunun ilk adımında.
 - **API: istek sınırı başlıkları** tüm yanıtlarda.
 - **Oturum süresi dolmak üzere uyarısı**: "Oluştur" adımında, hareketsizlik nedeniyle süre dolmasına birkaç dakika kala göze çarpmayan bir uyarı görünür; çalışmayı kaybetmeden devam etmek için bir düğme sunar.
+- **Daha zengin ana sayfa**: açılış sayfası ("/") 3 adımlı bir "nasıl çalışır" bölümü, öne çıkanlar (doğrulanabilir çekiliş, seriler ve renkler, 22 dil, hesap veya filigran gerektirmez), gerçek kılavuzlara bağlı kullanım senaryoları (okullar, dernekler, kulüpler, itfaiye, partiler, kiliseler) ve sık sorulan sorular özeti kazanıyor; bunlar çekiliş oluşturma çağrısından önce yer alıyor.
 
 ## 3.104.0 — 2026-12-04
 

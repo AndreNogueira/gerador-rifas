@@ -34,6 +34,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Avviso sulla licenza** nel primo passo del generatore.
 - **API: intestazioni di limite di richieste** in tutte le risposte.
 - **Avviso di sessione in scadenza**: nel passaggio «Crea», un avviso discreto avvisa quando mancano pochi minuti alla scadenza per inattività, con un pulsante per continuare senza perdere il lavoro.
+- **Pagina iniziale più completa**: la landing («/») riceve una sezione «come funziona» in 3 passaggi, punti di forza (estrazione verificabile, serie e colori, 22 lingue, senza account né filigrana), casi d'uso collegati alle guide reali (scuole, associazioni, club, vigili del fuoco, feste, chiese) e un riepilogo delle domande frequenti, prima dell'invito finale a creare la lotteria.
 
 ## 3.104.0 — 2026-12-04
 
