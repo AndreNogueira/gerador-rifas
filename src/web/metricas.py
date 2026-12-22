@@ -324,7 +324,7 @@ class Metricas:
         self._eventos: list[tuple] = []
         self._amostras: list[tuple] = []
         self._pedidos: dict[tuple[int, str], list] = {}
-        self._recentes: dict[str, deque] = {"5xx": deque(maxlen=2000), "reinicio": deque(maxlen=200)}      # instantes dos ultimos erros 5xx e reinicios do motor (para os alertas)
+        self._recentes: dict[str, deque] = {"5xx": deque(maxlen=2000), "reinicio": deque(maxlen=200), "csp_violacao": deque(maxlen=2000)}      # instantes dos ultimos erros 5xx, reinicios do motor e violacoes da CSP (para os alertas)
         self._memoria_recente: deque = deque(maxlen=120)   # (ts, MB do contentor) das ultimas amostras
         self._cliente: deque = deque(maxlen=5000)          # (ts, privado, xff, hash do ip, o cabecalho do pais veio)
         self._sal = secrets.token_bytes(16)                # muda a cada arranque: nao da para ligar hashes entre arranques
@@ -337,6 +337,8 @@ class Metricas:
             self._eventos.append(linha)
             if tipo == "motor_reiniciado":
                 self._recentes["reinicio"].append(linha[0])
+            elif tipo == "csp_violacao":
+                self._recentes["csp_violacao"].append(linha[0])
         if self.observar is not None:                        # o registo estruturado e o livro de erros (observabilidade.py): nunca partem um evento
             with contextlib.suppress(Exception):
                 self.observar(*linha[1:])

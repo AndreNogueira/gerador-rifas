@@ -49,6 +49,18 @@ def test_cinco_erros_5xx_em_quinze_minutos_disparam_e_menos_nao(tmp_path, ligado
     assert "5xx" in corpo["subject"] and corpo["to"] == [DESTINO] and "5 pedidos" in corpo["text"]
 
 
+def test_trinta_violacoes_de_csp_em_quinze_minutos_disparam_e_menos_nao(tmp_path, ligado):
+    m, rel, a, est = preparar(tmp_path)
+    for _ in range(29):
+        m.evento("csp_violacao")
+    assert alertas.verificar_e_enviar(a, m, est, T0, Rede()) == "nada"
+    m.evento("csp_violacao")
+    rede = Rede()
+    assert alertas.verificar_e_enviar(a, m, est, T0 + 60, rede) == "enviado"
+    corpo = json.loads(rede.pedidos[0].data)
+    assert "CSP" in corpo["subject"] and "30 violações" in corpo["text"]
+
+
 def test_a_sondagem_do_progresso_nao_conta_como_erro(tmp_path, ligado):
     m, rel, a, est = preparar(tmp_path)
     erros(m, rel, 9, "GET /api/sessoes/{id_}/trabalho")
@@ -140,8 +152,8 @@ def admin(tmp_path, monkeypatch):
 def test_o_estado_do_relatorio_traz_as_regras_dos_alertas(admin, ligado):
     admin.post("/api/admin/entrar", json={"token": TOKEN})
     a = admin.get("/api/admin/relatorio").json()["alertas"]
-    assert a["ativo"] is True and a["espera_h"] == 6 and [r["chave"] for r in a["regras"]] == ["erros5xx", "reinicios", "memoria", "base_de_dados"]
-    assert set(a["ultimos"]) == {"erros5xx", "reinicios", "memoria", "base_de_dados"}
+    assert a["ativo"] is True and a["espera_h"] == 6 and [r["chave"] for r in a["regras"]] == ["erros5xx", "reinicios", "memoria", "base_de_dados", "csp_violacoes"]
+    assert set(a["ultimos"]) == {"erros5xx", "reinicios", "memoria", "base_de_dados", "csp_violacoes"}
 
 
 def test_o_alerta_de_teste_so_o_dono_e_so_ligado(admin, ligado, monkeypatch):

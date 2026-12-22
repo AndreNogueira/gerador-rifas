@@ -387,7 +387,8 @@ def _estado_alertas(serv: Servico) -> dict:
     regras = [{"chave": "erros5xx", "texto": f"{alertas.LIMITE_5XX} ou mais erros do servidor (5xx) em {alertas.JANELA_S // 60} minutos"},
               {"chave": "reinicios", "texto": f"{alertas.LIMITE_REINICIOS} ou mais reinícios do motor em {alertas.JANELA_S // 60} minutos"},
               {"chave": "memoria", "texto": f"memória do contentor acima de {alertas.LIMITE_MEMORIA_MB} MB (limite do Render: 512)"},
-              {"chave": "base_de_dados", "texto": f"a base de dados sem resposta há {alertas.VERIFICACOES_BD} verificações seguidas"}]
+              {"chave": "base_de_dados", "texto": f"a base de dados sem resposta há {alertas.VERIFICACOES_BD} verificações seguidas"},
+              {"chave": "csp_violacoes", "texto": f"{alertas.LIMITE_CSP_VIOLACOES} ou mais violações da CSP em {alertas.JANELA_S // 60} minutos"}]
     return {"ativo": alertas.ativos(), "espera_h": alertas.ESPERA_ENTRE_REPETICOES_S // 3600, "regras": regras,
             "ultimos": {r["chave"]: ultimos.get(r["chave"]) for r in regras}, "erro": serv.estado_alertas.ultimo_erro}
 

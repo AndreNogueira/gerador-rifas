@@ -4,7 +4,9 @@ REGRAS (avaliadas de minuto a minuto sobre o que o servidor viu nos últimos 15 
  - `erros5xx`: 5 ou mais pedidos com erro do servidor (5xx);
  - `reinicios`: o motor reiniciou 2 ou mais vezes (memória, tempo ou cancelamento);
  - `memoria`: o contentor passou de 460 MB (o Render gratuito tem 512 MB);
- - `base_de_dados`: a base das métricas não responde há 2 verificações seguidas.
+ - `base_de_dados`: a base das métricas não responde há 2 verificações seguidas;
+ - `csp_violacoes`: 30 ou mais violações da CSP (`csp_violacao`, issue #235) — acima do ruído de fundo já esperado, sinal de um script de
+   terceiros novo (ou mudado) a violar a política.
 Cada alerta só se repete passadas 6 horas (a reserva está na tabela `alertas`, na base: um arranque novo não o repete) e as condições que aparecem juntas vão num
 só e-mail. Usa o mesmo Resend e o mesmo destinatário do relatório (`RESEND_API_KEY` + `RELATORIO_EMAIL_PARA`); `ALERTAS_EMAIL=0` desliga-os.
 
@@ -25,11 +27,13 @@ JANELA_S = 900
 LIMITE_5XX = 5
 LIMITE_REINICIOS = 2
 LIMITE_MEMORIA_MB = 460
+LIMITE_CSP_VIOLACOES = 30
 ESPERA_ENTRE_REPETICOES_S = 6 * 3600
 ESPERA_APOS_FALHA_S = 900
 VERIFICACOES_BD = 2
 
-TITULOS = {"teste": "Teste de alerta", "erros5xx": "Erros do servidor (5xx)", "reinicios": "Reinícios do motor", "memoria": "Memória quase no limite", "base_de_dados": "Base de dados sem resposta"}
+TITULOS = {"teste": "Teste de alerta", "erros5xx": "Erros do servidor (5xx)", "reinicios": "Reinícios do motor", "memoria": "Memória quase no limite",
+           "base_de_dados": "Base de dados sem resposta", "csp_violacoes": "Violações da CSP a subir"}
 
 
 class AlertasEnviados(BaseSql):
@@ -76,6 +80,9 @@ def condicoes(metricas, estado: EstadoAlertas, agora: float) -> dict[str, str]:
     mem = metricas.memoria_recente(JANELA_S, agora)
     if mem is not None and mem >= LIMITE_MEMORIA_MB:
         saida["memoria"] = f"O contentor está a usar {mem:.0f} MB (o Render gratuito tem 512 MB): perto do limite, o motor pode ser morto."
+    n = metricas.recentes("csp_violacao", JANELA_S, agora)
+    if n >= LIMITE_CSP_VIOLACOES:
+        saida["csp_violacoes"] = f"{n} violações da CSP (Report-Only) nos últimos {JANELA_S // 60} minutos — provavelmente um script de terceiros novo ou mudado."
     estado.bd_falhas_seguidas = estado.bd_falhas_seguidas + 1 if getattr(metricas, "erro_bd", False) else 0
     if estado.bd_falhas_seguidas >= VERIFICACOES_BD:
         saida["base_de_dados"] = "A base de dados das métricas não responde (o painel pode mostrar dados antigos; as gravações ficam à espera no buffer)."
