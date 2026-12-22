@@ -16,6 +16,7 @@ from core import i18n, ptbr
     ("confirme na câmara municipal", "confirme na prefeitura"), ("o talão e o prémio", "o canhoto e o prêmio"), ("Acerca de…", "Sobre…"),
     ("Pode contactar-nos em {email}.", "Pode nos contatar em {email}."), ("Diga-nos", "Nos diga"), ("a roda do rato", "a roda do mouse"),
     ("no telemóvel", "no celular"), ("a palavra-passe", "a senha"), ("a equipa", "a equipe"), ("a lotaria", "a loteria"),
+    ("pagar a visita de estudo", "pagar o passeio escolar"), ("as visitas de estudo da turma", "os passeios escolares da turma"),
 ])
 def test_o_glossario(pt, br):
     assert ptbr.derivar(pt) == br
