@@ -34,6 +34,9 @@ export const chaveDaPrevia = (c: Campos): string => JSON.stringify({ ...c, nome:
 
 export const aCorrer = (s: Sessao | null): boolean => !!s && A_CORRER.includes(s.trabalho.estado);
 
+/** O servidor já não tem esta sessão (404). */
+const sessaoPerdida = (e: unknown): boolean => e instanceof ErroApi && e.estado === 404;
+
 interface Contexto {
   sessao: Sessao | null;
   /** O registo da geração (linhas já traduzidas, em ordem). */
@@ -107,6 +110,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   const [erroPrevia, setErroPrevia] = useState("");
   const [previaDe, setPreviaDe] = useState("");
   const id = useRef<string | null>(null);
+  const aAbrir = useRef<Promise<string> | null>(null); // a sessão que está a ser aberta: quem a pedir entretanto espera pela mesma
   const desde = useRef(0);
   const iniciou = useRef(false);
   const [lembrado, setLembrado] = useState<{ sessao: string; nome: string } | null>(null);
@@ -131,14 +135,54 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
     setExpiraEmBreve(false);
   }, []);
 
-  const novaSessao = useCallback(async () => aplicar(await api.criarSessao()), [aplicar]);
+  /** Cria a sessão, ou retoma a guardada se o servidor ainda a tem. */
+  const abrirSessao = useCallback(async (): Promise<string> => {
+    const anterior = guardado();
+    if (anterior) {
+      try {
+        aplicar(await api.sessao(anterior));
+        return anterior;
+      } catch (e) {
+        if (!sessaoPerdida(e)) throw e;
+        guardar(null);
+        aviso(t("web_sessao_expirada"), "aviso");
+      }
+    }
+    const s = await api.criarSessao();
+    aplicar(s);
+    return s.sessao;
+  }, [aplicar, aviso, t]);
 
+  /** O id da sessão, abrindo-a se ainda não a há. Todas as ações passam por aqui: duas seguidas partilham a mesma promessa, nunca criam duas. */
+  const garantirSessao = useCallback((): Promise<string> => {
+    if (id.current) return Promise.resolve(id.current);
+    if (!aAbrir.current)
+      aAbrir.current = abrirSessao().finally(() => {
+        aAbrir.current = null;
+      });
+    return aAbrir.current;
+  }, [abrirSessao]);
+
+  /** Esquece a sessão `sid` (o servidor já não a tem, ou apagou-se). False se entretanto já se está noutra. */
+  const largarSessao = useCallback((sid: string): boolean => {
+    if (!sid || id.current !== sid) return false;
+    id.current = null;
+    guardar(null);
+    setSessao(null);
+    setRegisto([]);
+    setErroPrevia("");
+    setPreviaDe("");
+    return true;
+  }, []);
+
+  /** Mostra o erro de um pedido feito à sessão `sid` ("" = ainda não havia sessão). */
   const falhar = useCallback(
-    async (e: unknown) => {
-      if (e instanceof ErroApi && e.estado === 404) {
+    async (e: unknown, sid = "") => {
+      if (sessaoPerdida(e)) {
         // o servidor perdeu a sessão (reiniciou, adormeceu ou apagou-a por inatividade): recomeça-se do zero
+        if (!largarSessao(sid)) return;
         try {
-          await novaSessao();
+          await garantirSessao();
           aviso(t("web_sessao_expirada"), "aviso");
         } catch (e2) {
           aviso(e2 instanceof ErroApi ? e2.message : t("web_erro_rede"), "erro");
@@ -147,38 +191,26 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       else if (e instanceof ErroRede) aviso(t("web_erro_rede"), "erro");
       else aviso(String(e), "erro");
     },
-    [aviso, novaSessao, t],
+    [aviso, garantirSessao, largarSessao, t],
   );
 
   // ---- arranque: retoma a sessão guardada (se o servidor ainda a tem) ou cria uma
   useEffect(() => {
     if (iniciou.current) return;
     iniciou.current = true;
-    (async () => {
-      const anterior = guardado();
-      try {
-        if (anterior) {
-          try {
-            aplicar(await api.sessao(anterior));
-            return;
-          } catch (e) {
-            if (!(e instanceof ErroApi && e.estado === 404)) throw e;
-            await novaSessao();
-            aviso(t("web_sessao_expirada"), "aviso");
-            return;
-          }
-        }
-        await novaSessao();
-      } catch (e) {
-        await falhar(e);
-      }
-    })();
-  }, [aplicar, aviso, falhar, novaSessao, t]);
+    garantirSessao().catch((e) => falhar(e));
+  }, [garantirSessao, falhar]);
 
   // ---- mudou a língua: pede de novo o estado (os textos vêm traduzidos do servidor)
   useEffect(() => {
-    if (!id.current || !lingua) return; // a língua mudou (ou é a 1.ª): os textos vêm traduzidos do servidor
-    api.sessao(id.current).then(aplicar).catch(falhar);
+    const sid = id.current;
+    if (!sid || !lingua) return; // a língua mudou (ou é a 1.ª): os textos vêm traduzidos do servidor
+    api
+      .sessao(sid)
+      .then((s) => {
+        if (id.current === sid) aplicar(s);
+      })
+      .catch((e) => falhar(e, sid));
   }, [lingua, aplicar, falhar]);
 
   // ---- a gerar: consulta o progresso de meio em meio segundo
@@ -201,8 +233,8 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
         if (tr.estado === "falhou" && tr.erro) aviso(tr.erro, "erro");
         if (!A_CORRER.includes(tr.estado)) return;
       } catch (e) {
-        if (e instanceof ErroApi && e.estado === 404) {
-          await falhar(e);
+        if (sessaoPerdida(e)) {
+          await falhar(e, idSessao);
           return;
         }
         if (++falhas > 20) return; // 10 s sem resposta: pára de insistir (o utilizador vê o estado parado)
@@ -230,29 +262,38 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   }, [idSessao]);
 
   const renovarSessao = useCallback(async () => {
-    if (!id.current) return;
+    const sid = id.current;
+    if (!sid) return;
     try {
-      aplicar(await api.sessao(id.current));
+      const s = await api.sessao(sid);
+      if (id.current === sid) aplicar(s);
     } catch (e) {
-      await falhar(e);
+      await falhar(e, sid);
     }
   }, [aplicar, falhar]);
 
   // ---- ações
   const executar = useCallback(
-    async (que: Exclude<Ocupado, null>, pedido: () => Promise<Sessao>, depois?: (s: Sessao) => void) => {
+    async (
+      que: Exclude<Ocupado, null>,
+      pedido: (sid: string) => Promise<Sessao>,
+      depois?: (s: Sessao) => void,
+    ) => {
       setOcupado(que);
+      let sid = "";
       try {
-        const s = await pedido();
+        sid = await garantirSessao();
+        const s = await pedido(sid);
+        if (id.current !== sid) return; // entretanto a sessão foi apagada: esta resposta já não interessa
         aplicar(s);
         depois?.(s);
       } catch (e) {
-        await falhar(e);
+        await falhar(e, sid);
       } finally {
         setOcupado(null);
       }
     },
-    [aplicar, falhar],
+    [aplicar, falhar, garantirSessao],
   );
 
   const mostrarErrosDeFicheiros = useCallback(
@@ -273,7 +314,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       if (!f || id.current !== sid) return;
       void executar(
         "algarismos",
-        () => api.algarismos(sid, f),
+        (atual) => api.algarismos(atual, f),
         (s) => {
           if (s.algarismos.estado === "ok") {
             setLembrado({ sessao: s.sessao, nome: f.name });
@@ -291,107 +332,94 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       ocupado,
       algarismosLembrados: lembrado && lembrado.sessao === sessao?.sessao ? lembrado.nome : "",
       carregarTemplate: (f) =>
-        id.current
-          ? executar(
-              "template",
-              () => api.template(id.current as string, f),
-              (s) => {
-                mostrarErrosDeFicheiros(s);
-                if (s.template.estado !== "erro") ultimoTemplate.current = f;
-              },
-            )
-          : Promise.resolve(),
+        executar(
+          "template",
+          (sid) => api.template(sid, f),
+          (s) => {
+            mostrarErrosDeFicheiros(s);
+            if (s.template.estado !== "erro") ultimoTemplate.current = f;
+          },
+        ),
       carregarAlgarismos: (f) =>
-        id.current
-          ? executar(
-              "algarismos",
-              () => api.algarismos(id.current as string, f),
-              (s) => {
-                mostrarErrosDeFicheiros(s);
-                setLembrado(null);
-                if (s.algarismos.estado === "ok") {
-                  void guardarAlgarismos(f); // para a próxima vez (F4)
-                  ultimoAlgarismos.current = f;
-                }
-              },
-            )
-          : Promise.resolve(),
-      carregarLogotipo: (f) =>
-        id.current ? executar("logotipo", () => api.logotipo(id.current as string, f)) : Promise.resolve(),
-      removerLogotipo: () =>
-        id.current
-          ? executar("logotipo", () => api.removerLogotipo(id.current as string))
-          : Promise.resolve(),
+        executar(
+          "algarismos",
+          (sid) => api.algarismos(sid, f),
+          (s) => {
+            mostrarErrosDeFicheiros(s);
+            setLembrado(null);
+            if (s.algarismos.estado === "ok") {
+              void guardarAlgarismos(f); // para a próxima vez (F4)
+              ultimoAlgarismos.current = f;
+            }
+          },
+        ),
+      carregarLogotipo: (f) => executar("logotipo", (sid) => api.logotipo(sid, f)),
+      removerLogotipo: () => executar("logotipo", (sid) => api.removerLogotipo(sid)),
       usarGaleria: (dados) =>
-        id.current
-          ? executar(
-              "template",
-              () => api.usarGaleria(id.current as string, dados),
-              (s) => {
-                mostrarErrosDeFicheiros(s);
-                setLembrado(null);
-                ultimoTemplate.current = null; // não vem de um ficheiro local: nada para "Guardar para a próxima vez"
-              },
-            )
-          : Promise.resolve(),
+        executar(
+          "template",
+          (sid) => api.usarGaleria(sid, dados),
+          (s) => {
+            mostrarErrosDeFicheiros(s);
+            setLembrado(null);
+            ultimoTemplate.current = null; // não vem de um ficheiro local: nada para "Guardar para a próxima vez"
+          },
+        ),
       usarEditor: (desenho, depois) =>
-        id.current
-          ? executar(
-              "template",
-              () => api.usarEditor(id.current as string, desenho),
-              (s) => {
-                mostrarErrosDeFicheiros(s);
-                setLembrado(null);
-                ultimoTemplate.current = null;
-                if (s.template.estado !== "erro") depois?.();
-              },
-            )
-          : Promise.resolve(),
+        executar(
+          "template",
+          (sid) => api.usarEditor(sid, desenho),
+          (s) => {
+            mostrarErrosDeFicheiros(s);
+            setLembrado(null);
+            ultimoTemplate.current = null;
+            if (s.template.estado !== "erro") depois?.();
+          },
+        ),
       usarVales: (vale, depois) =>
-        id.current
-          ? executar(
-              "template",
-              () => api.usarVales(id.current as string, vale),
-              (s) => {
-                mostrarErrosDeFicheiros(s);
-                setLembrado(null);
-                ultimoTemplate.current = null;
-                if (s.template.estado !== "erro") depois?.();
-              },
-            )
-          : Promise.resolve(),
+        executar(
+          "template",
+          (sid) => api.usarVales(sid, vale),
+          (s) => {
+            mostrarErrosDeFicheiros(s);
+            setLembrado(null);
+            ultimoTemplate.current = null;
+            if (s.template.estado !== "erro") depois?.();
+          },
+        ),
       usarEtiquetas: (pedido) =>
-        id.current
-          ? executar(
-              "template",
-              () => api.usarEtiquetas(id.current as string, pedido),
-              (s) => {
-                mostrarErrosDeFicheiros(s);
-                setLembrado(null);
-                ultimoTemplate.current = null;
-              },
-            )
-          : Promise.resolve(),
+        executar(
+          "template",
+          (sid) => api.usarEtiquetas(sid, pedido),
+          (s) => {
+            mostrarErrosDeFicheiros(s);
+            setLembrado(null);
+            ultimoTemplate.current = null;
+          },
+        ),
       erroPrevia,
       previaDe,
       pedirPrevia: async (c, automatico = false) => {
-        if (!id.current) return;
+        const sid = id.current;
+        if (!sid) return;
         const chave = chaveDaPrevia(c);
         if (!automatico) {
           await executar(
             "previa",
-            () => api.previa(id.current as string, c),
+            (atual) => api.previa(atual, c),
             () => setPreviaDe(chave),
           );
           return;
         }
         setOcupado("previa");
         try {
-          aplicar(await api.previa(id.current, c));
+          const s = await api.previa(sid, c);
+          if (id.current !== sid) return;
+          aplicar(s);
           setPreviaDe(chave);
         } catch (e) {
-          if (e instanceof ErroApi && e.estado === 404) await falhar(e);
-          else setErroPrevia(e instanceof ErroApi ? e.message : t("web_erro_rede"));
+          if (sessaoPerdida(e)) await falhar(e, sid);
+          else if (id.current === sid) setErroPrevia(e instanceof ErroApi ? e.message : t("web_erro_rede"));
         } finally {
           setOcupado(null);
         }
@@ -399,29 +427,32 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       pedirGerar: async (c, confirmacao) => {
         if (!id.current) return;
         if (confirmacao && !(await confirmar(confirmacao, t("gerar")))) return;
-        await executar("gerar", () => api.gerar(id.current as string, c));
+        await executar("gerar", (sid) => api.gerar(sid, c));
       },
       cancelar: async () => {
-        if (!id.current) return;
+        const sid = id.current;
+        if (!sid) return;
         try {
-          const tr = await api.cancelar(id.current);
-          setSessao((s) => (s ? { ...s, trabalho: tr } : s));
+          const tr = await api.cancelar(sid);
+          setSessao((s) => (s && s.sessao === sid ? { ...s, trabalho: tr } : s));
         } catch (e) {
-          await falhar(e);
+          await falhar(e, sid);
         }
       },
       limpar: async () => {
         const antigo = id.current;
         try {
-          if (antigo) await api.apagarSessao(antigo);
-          guardar(null);
+          if (antigo) {
+            await api.apagarSessao(antigo);
+            largarSessao(antigo);
+          }
           await esquecerAlgarismos(); // «Limpar tudo» apaga também o que ficou neste browser
           setLembrado(null);
           ultimoTemplate.current = null;
           ultimoAlgarismos.current = null;
-          await novaSessao();
+          await garantirSessao();
         } catch (e) {
-          await falhar(e);
+          await falhar(e, antigo ?? "");
         }
       },
       expiraEmBreve,
@@ -442,7 +473,8 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       confirmar,
       t,
       falhar,
-      novaSessao,
+      garantirSessao,
+      largarSessao,
       expiraEmBreve,
       renovarSessao,
     ],

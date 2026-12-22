@@ -67,6 +67,53 @@ describe("sessão", () => {
     await waitFor(() => expect(localStorage.getItem("rifas.sessao")).toBe("sessao1"));
   });
 
+  it("sem rede ao abrir: a primeira ação cria a sessão e segue com o pedido; sem rede, diz porquê (issue #301)", async () => {
+    let rede = false;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url: string, init?: RequestInit) =>
+        !rede && url.startsWith("/api/sessoes")
+          ? Promise.reject(new TypeError("Failed to fetch"))
+          : servidor.manejar(url, init),
+      ),
+    );
+    abrir();
+    expect(await screen.findByTestId("dialogo-texto")).toHaveTextContent("Sem ligação ao servidor.");
+    await userEvent.click(t("dialogo-ok"));
+    await waitFor(() => expect(screen.queryByTestId("dialogo-texto")).not.toBeInTheDocument());
+    // ainda sem rede: escolher um ficheiro mostra o erro habitual (antes não acontecia nada)
+    await userEvent.upload(await screen.findByTestId("upload-template"), ficheiro("a.pdf"));
+    expect(await screen.findByTestId("dialogo-texto")).toHaveTextContent("Sem ligação ao servidor.");
+    await userEvent.click(t("dialogo-ok"));
+    rede = true;
+    await userEvent.upload(t("upload-template"), ficheiro("a.pdf"));
+    await waitFor(() => expect(t("estado-template")).toHaveTextContent("5 bilhetes"));
+    expect(servidor.chamadas("POST", /\/api\/sessoes$/)).toHaveLength(1);
+    expect(screen.queryByTestId("dialogo-texto")).not.toBeInTheDocument();
+  });
+
+  it("duas ações seguidas sem sessão partilham o mesmo pedido: só se cria uma (issue #301)", async () => {
+    let soltar = () => {};
+    const porta = new Promise<void>((r) => {
+      soltar = r;
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url === "/api/sessoes") await porta;
+        return servidor.manejar(url, init);
+      }),
+    );
+    abrir();
+    await screen.findByRole("heading", { name: "Gerador de Rifas" });
+    await userEvent.upload(await screen.findByTestId("upload-template"), ficheiro("a.pdf"));
+    await userEvent.upload(t("upload-algarismos"), ficheiro("digitos.png", "image/png"));
+    soltar();
+    await waitFor(() => expect(t("estado-template")).toHaveTextContent("5 bilhetes"));
+    await waitFor(() => expect(t("estado-algarismos")).toHaveTextContent("digitos.png"));
+    expect(servidor.chamadas("POST", /\/api\/sessoes$/)).toHaveLength(1);
+  });
+
   it("pede ao servidor na língua escolhida (X-Lingua) e volta a pedir o estado quando ela muda", async () => {
     abrir();
     await screen.findByRole("heading", { name: "Gerador de Rifas" });

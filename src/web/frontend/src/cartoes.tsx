@@ -149,7 +149,7 @@ export function CartaoTemplate({
       <Carregar
         rotulo={`${t("escolher")}  (${t("c1_placeholder")})`}
         aceita=".pdf,application/pdf"
-        desativado={bloqueado || !sessao || ocupado === "template"}
+        desativado={bloqueado || ocupado === "template"}
         testid="upload-template"
         aoEscolher={aoEscolher}
       />
@@ -165,8 +165,8 @@ export function CartaoTemplate({
       <p className="suave dica" data-testid="aviso-licenca">
         {t("web_aviso_licenca")}
       </p>
-      <Galeria desativado={bloqueado || !sessao || ocupado !== null} />
-      <EtiquetasNumeradas desativado={bloqueado || !sessao || ocupado !== null} />
+      <Galeria desativado={bloqueado || ocupado !== null} />
+      <EtiquetasNumeradas desativado={bloqueado || ocupado !== null} />
       <p className="suave">
         <Ligacao para="/editor" className="editor-ligacao" data-testid="ligacao-editor">
           {t("web_editor")} →
@@ -246,7 +246,7 @@ export function CartaoAlgarismos({
       <Carregar
         rotulo={`${t("escolher")}  (${t("c2_placeholder")})`}
         aceita=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg"
-        desativado={bloqueado || !sessao || ocupado === "algarismos"}
+        desativado={bloqueado || ocupado === "algarismos"}
         testid="upload-algarismos"
         aoEscolher={aoEscolher}
       />
