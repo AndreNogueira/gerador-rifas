@@ -484,12 +484,16 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  flex: none;
   width: 1.8rem;
   height: 1.8rem;
   border-radius: 50%;
   font-weight: var(--peso-numero);
-  color: #fff;
-  background: var(--cor, var(--destaque));
+  // o texto fica na cor base do cartão (já testada em todos os temas), nunca sobre --cor a cheio: o acento
+  // (--cor) só entra no fundo ligeiro e na borda, como `.zona` acima — o branco a cheio falhava o contraste
+  // em vários temas (issue #223/#228, `contraste.spec.ts`).
+  background: color-mix(in srgb, var(--cor, var(--destaque)) 12%, var(--campo));
+  border: 2px solid color-mix(in srgb, var(--cor, var(--destaque)) 55%, transparent);
 }
 .landing-passos .passo-1 {
   --cor: var(--passo-1);
