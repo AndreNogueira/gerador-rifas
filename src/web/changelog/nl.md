@@ -38,6 +38,8 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Melding over bijna verlopen sessie**: in de stap "Maken" waarschuwt een discrete melding wanneer er nog maar enkele minuten resten voor verval door inactiviteit, met een knop om door te gaan zonder werk te verliezen.
 - **Uitgebreidere startpagina**: de landing ("/") krijgt een sectie "zo werkt het" in 3 stappen, hoogtepunten (verifieerbare trekking, series en kleuren, 22 talen, geen account of watermerk), gebruikscasussen gekoppeld aan de echte gidsen (scholen, verenigingen, clubs, brandweer, feesten, kerken) en een FAQ-samenvatting, vóór de laatste oproep om de loterij te maken.
 - **Startpagina met afbeeldingen**: het genummerde vel, een beeld van het hulpmiddel bij elke stap en ontwerpen uit de galerij; kortere teksten, de limiet van 30.000 nummers juist vermeld en een goed zichtbare knop onderaan. De afbeeldingen verschijnen in de gekozen taal (ook de voorbeeldloten en de afbeelding bij het delen van de link), en er is een plek om te delen op sociale media en een reactie achter te laten.
+- **Geen Microsoft Clarity meer**: de site gebruikt deze bezoekanalyse, die cookies van derden plaatste, niet langer.
+- **Seed van de trekking**: gidsen, hulp en FAQ raden nu de openbare willekeur van drand aan in plaats van de loterij.
 
 ### Opgelost
 - **Loten uit de galerij in de gekozen taal**: "Nr.", "Naam:", "Tel.:" en de voorbeeldtekst stonden altijd in het Portugees. De letters "Đ", "Ď" en "ď" worden niet meer als vierkantje afgedrukt. Ook de miniaturen in de ontwerpkiezer volgen de taal.

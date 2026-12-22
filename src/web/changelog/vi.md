@@ -38,6 +38,8 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Cảnh báo phiên sắp hết hạn**: ở bước "Tạo", một cảnh báo kín đáo xuất hiện khi chỉ còn vài phút trước khi hết hạn do không hoạt động, kèm theo nút để tiếp tục mà không mất công việc.
 - **Trang chủ đầy đủ hơn**: trang landing ("/") có thêm phần "cách hoạt động" gồm 3 bước, các điểm nổi bật (quay số có thể kiểm chứng, dãy số và màu sắc, 22 ngôn ngữ, không cần tài khoản hay watermark), các trường hợp sử dụng liên kết với hướng dẫn thực tế (trường học, hội đoàn, câu lạc bộ, lính cứu hỏa, tiệc, nhà thờ) và tóm tắt các câu hỏi thường gặp, trước lời mời cuối cùng để tạo vé số.
 - **Trang chủ có hình ảnh**: tờ vé đã đánh số, hình công cụ ở từng bước và các thiết kế trong thư viện; nội dung ngắn hơn, giới hạn 30.000 số được nêu đúng và nút cuối trang dễ thấy. Hình ảnh hiển thị theo ngôn ngữ đã chọn (kể cả vé mẫu và hình hiện ra khi chia sẻ liên kết), và có chỗ để chia sẻ lên mạng xã hội và để lại bình luận.
+- **Không còn Microsoft Clarity**: trang không còn dùng công cụ phân tích lượt truy cập này, vốn lưu cookie của bên thứ ba.
+- **Hạt giống bốc thăm**: hướng dẫn, trợ giúp và câu hỏi thường gặp nay khuyên dùng tính ngẫu nhiên công khai của drand thay cho xổ số.
 
 ### Đã sửa
 - **Vé trong thư viện theo ngôn ngữ đã chọn**: "Số", "Tên:", "ĐT:" và văn bản mẫu trước đây luôn bằng tiếng Bồ Đào Nha. Các chữ "Đ", "Ď" và "ď" không còn in thành ô vuông. Hình thu nhỏ trong phần chọn mẫu cũng thay đổi theo ngôn ngữ.

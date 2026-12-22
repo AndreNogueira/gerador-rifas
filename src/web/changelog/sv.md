@@ -38,6 +38,8 @@
 - **Varning om snart utgången session**: i steget "Skapa" varnar en diskret notis när bara några minuter återstår innan sessionen upphör på grund av inaktivitet, med en knapp för att fortsätta utan att förlora arbetet.
 - **Mer utförlig startsida**: landningssidan ("/") får ett avsnitt "så här fungerar det" i 3 steg, höjdpunkter (verifierbar dragning, serier och färger, 22 språk, inget konto eller vattenstämpel), användningsfall länkade till de riktiga guiderna (skolor, föreningar, klubbar, brandkårer, fester, kyrkor) och en sammanfattning av vanliga frågor, före den sista uppmaningen att skapa lotteriet.
 - **Startsida med bilder**: det numrerade arket, en vy av verktyget i varje steg och designer ur galleriet; kortare texter, gränsen på 30 000 nummer rätt angiven och en sista knapp som syns bra. Bilderna visas på det valda språket (även exempellotterna och bilden som syns när länken delas), och det finns en plats för att dela i sociala medier och lämna en kommentar.
+- **Inget Microsoft Clarity längre**: webbplatsen använder inte längre detta besöksanalysverktyg, som satte tredjepartscookies.
+- **Dragningens frö**: guider, hjälp och vanliga frågor rekommenderar nu drands offentliga slump i stället för lotteriet.
 
 ### Åtgärdat
 - **Galleriets lotter på det valda språket**: ”Nr”, ”Namn:”, ”Tel.:” och exempeltexten kom alltid på portugisiska. Bokstäverna ”Đ”, ”Ď” och ”ď” skrivs inte längre ut som en ruta. Miniatyrerna i designväljaren följer också språket.

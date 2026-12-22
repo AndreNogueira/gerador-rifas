@@ -38,6 +38,8 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Avertissement de session sur le point d'expirer** : à l'étape « Créer », un avis discret prévient quand il ne reste que quelques minutes avant expiration par inactivité, avec un bouton pour continuer sans perdre le travail.
 - **Page d'accueil plus complète** : la landing (« / ») gagne une section « comment ça marche » en 3 étapes, des points forts (tirage vérifiable, séries et couleurs, 22 langues, sans compte ni filigrane), des cas d'usage reliés aux guides réels (écoles, associations, clubs, pompiers, fêtes, églises) et un résumé de la FAQ, avant l'appel final à créer la tombola.
 - **Page d'accueil avec des images** : la feuille numérotée, une vue de l'outil à chaque étape et des dessins de la galerie ; textes plus courts, limite de 30 000 numéros correctement indiquée et bouton final bien visible. Les images s'affichent dans la langue choisie (y compris les tickets d'exemple et l'image visible lors du partage du lien), et un espace permet de partager sur les réseaux sociaux et de laisser un commentaire.
+- **Sans Microsoft Clarity** : le site n'utilise plus cet outil d'analyse des visites, qui déposait des cookies tiers.
+- **Graine du tirage** : les guides, l'aide et la FAQ recommandent désormais l'aléa public de drand au lieu de la loterie.
 
 ### Corrigé
 - **Tickets de la galerie dans la langue choisie** : « N° », « Nom : », « Tél. : » et le texte d'exemple sortaient toujours en portugais. Les lettres « Đ », « Ď » et « ď » ne s'impriment plus sous forme de carré. Les miniatures du sélecteur de modèles suivent aussi la langue.

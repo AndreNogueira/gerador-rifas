@@ -32,7 +32,9 @@ O algoritmo é público, por isso **quem escolhe a semente controla o resultado*
 - **ninguém controla** (nem quem organiza a rifa); e
 - **só se conhece depois de fechadas as vendas** (e de se saber que números foram vendidos).
 
-Boas fontes: o resultado de uma lotaria pública (os números do Euromilhões, da Lotaria Nacional…) ou a aleatoriedade pública do [drand](https://drand.love) (o botão «Usar a semente do drand» põe `drand:<ronda>:<aleatoriedade>`; para ser verificável anuncie **antes** a ronda ou a hora). **Combine a fonte da semente com os participantes antes de abrir as vendas.**
+Fonte recomendada: a aleatoriedade pública do [drand](https://drand.love) (o botão «Usar a semente do drand» põe `drand:<ronda>:<aleatoriedade>`; para ser verificável anuncie **antes** a ronda ou a hora). **Combine a fonte da semente com os participantes antes de abrir as vendas.**
+
+O site já **não recomenda a lotaria** como semente (decisão do dono, 2026-12-22, issue #304): há regulamentos municipais, como o de Lisboa, que não deixam basear os prémios nela. O campo continua a aceitar qualquer texto.
 
 ## O que isto não é
 

@@ -38,6 +38,8 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Session-expiry warning**: in the "Create" step, a discreet notice warns when only a few minutes are left before expiring from inactivity, with a button to continue without losing your work.
 - **Richer home page**: the landing ("/") gains a 3-step "how it works" section, highlights (verifiable draw, series and colours, 22 languages, no account or watermark), use cases linked to the real guides (schools, associations, clubs, firefighters, parties, churches) and an FAQ summary, before the final call to create your raffle.
 - **Home page with images**: the numbered sheet, a view of the tool in each step and designs from the gallery; shorter text, the 30,000-number limit stated correctly and a final button that stands out. The images follow the chosen language (sample tickets and the picture shown when the link is shared too), and there is a place to share on social media and leave a comment.
+- **No more Microsoft Clarity**: the site no longer uses this visit-analysis tool, which set third-party cookies.
+- **Draw seed**: guides, help and FAQ now recommend drand's public randomness instead of the lottery.
 
 ### Fixed
 - **Gallery tickets in the chosen language**: "No.", "Name:", "Tel.:" and the sample text always came out in Portuguese. The letters "Đ", "Ď" and "ď" no longer print as a square. The thumbnails in the design picker follow the language too.
