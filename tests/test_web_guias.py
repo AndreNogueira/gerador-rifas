@@ -87,7 +87,10 @@ def test_o_html_estatico_leva_o_guia_inteiro_em_cada_lingua(c, nome):
         propria, outros = corpo.split("<h2>", 1)[0], corpo.split("<h2>", 1)[1]        # o guia, e a seguir «Outros guias» (ligações aos restantes)
         assert len(re.findall(r"<h1>", corpo)) == 1 and propria.count("<li>") == guias.N_PASSOS + guias.N_DICAS, (lg, nome)
         assert outros.count("<li>") == len(guias.NOMES) - 1 and f'href="{url}"' not in outros, (lg, nome)
-        assert html.escape(g["titulo"]) in corpo and f"<title>{html.escape(g['titulo'])}" in h
+        # o <h1> (no corpo) e sempre o titulo do guia; o <title> pode ter uma variante pt-br distinta so para nao duplicar
+        # com o de Portugal nos motores de busca (issue #220, `seo._ptbr_nome`) — o <h1> fica igual de proposito
+        titulo_pagina = seo.ROTAS[caminho].titulo(lg)
+        assert html.escape(g["titulo"]) in corpo and f"<title>{html.escape(titulo_pagina)}" in h
         assert f'<link rel="canonical" href="{URL}{url}" />' in h
 
 
