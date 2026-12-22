@@ -530,6 +530,9 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
             resposta.headers.setdefault("Strict-Transport-Security", HSTS)
         if caminho.startswith(("/api/", "/health")):
             resposta.headers["X-Robots-Tag"] = "noindex, nofollow"
+        if resposta.status_code >= 500 and not caminho.startswith("/api/"):         # uma pagina (ou o /health) que rebenta tambem e um erro do servidor: conta para o alerta e para o painel
+            rota = getattr(request.scope.get("route"), "path", None) or "(sem rota)"   # so o modelo da rota, nunca o endereco pedido
+            servico.metricas.pedido(f"{request.method} {rota}", resposta.status_code, (time.perf_counter() - t0) * 1000)
         if caminho.startswith("/api/"):
             rota = getattr(request.scope.get("route"), "path", None) or "(sem rota)"
             ms = (time.perf_counter() - t0) * 1000

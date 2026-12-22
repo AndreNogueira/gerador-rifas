@@ -325,7 +325,8 @@ class Metricas:
         self._amostras: list[tuple] = []
         self._pedidos: dict[tuple[int, str], list] = {}
         self._recentes: dict[str, deque] = {"5xx": deque(maxlen=2000), "reinicio": deque(maxlen=200), "csp_violacao": deque(maxlen=2000),
-                                            "sessao": deque(maxlen=5000), "geracao": deque(maxlen=2000)}      # instantes dos ultimos erros 5xx, reinicios do motor, violacoes da CSP, sessoes novas e geracoes tentadas (para os alertas)
+                                            "sessao": deque(maxlen=5000), "geracao": deque(maxlen=2000),
+                                            "geracao_falhou": deque(maxlen=2000), "geracao_concluida": deque(maxlen=2000)}      # instantes dos ultimos erros 5xx, reinicios do motor, violacoes da CSP, sessoes novas e geracoes (tentadas, falhadas, concluidas), para os alertas
         self._memoria_recente: deque = deque(maxlen=120)   # (ts, MB do contentor) das ultimas amostras
         self._cliente: deque = deque(maxlen=5000)          # (ts, privado, xff, hash do ip, o cabecalho do pais veio)
         self._sal = secrets.token_bytes(16)                # muda a cada arranque: nao da para ligar hashes entre arranques
@@ -344,6 +345,10 @@ class Metricas:
                 self._recentes["sessao"].append(linha[0])
             elif tipo == "geracao":
                 self._recentes["geracao"].append(linha[0])
+                if linha[2] == "falhou":
+                    self._recentes["geracao_falhou"].append(linha[0])
+                elif linha[2] in ("ok", "erros"):
+                    self._recentes["geracao_concluida"].append(linha[0])
         if self.observar is not None:                        # o registo estruturado e o livro de erros (observabilidade.py): nunca partem um evento
             with contextlib.suppress(Exception):
                 self.observar(*linha[1:])
@@ -375,7 +380,7 @@ class Metricas:
 
     def recentes(self, tipo: str, janela_s: float, agora: float | None = None) -> int:
         """Quantos erros 5xx (`5xx`), reinicios do motor (`reinicio`), violacoes da CSP (`csp_violacao`), sessoes novas (`sessao`) ou geracoes
-        tentadas (`geracao`) houve nos ultimos `janela_s` segundos (em memoria, desde o arranque)."""
+        (`geracao` = todas as tentadas; `geracao_falhou`; `geracao_concluida`) houve nos ultimos `janela_s` segundos (em memoria, desde o arranque)."""
         agora = self._agora() if agora is None else agora
         with self._trava:
             return sum(1 for t in self._recentes[tipo] if agora - janela_s <= t <= agora)
@@ -805,7 +810,7 @@ class Metricas:
             pedidos["Erros do cliente (4xx)"][i] += e4
             pedidos["Erros do servidor (5xx)"][i] += e5
             hists[i] = _somar(hists.get(i, [0] * (len(LIMITES_MS) + 1)), json.loads(hist))
-        painel(sa, "pedidos", "Pedidos à API", pedidos, "Todos os pedidos ao servidor (sem a sondagem do progresso), certos e com erro.")
+        painel(sa, "pedidos", "Pedidos à API", pedidos, "Todos os pedidos à API (sem a sondagem do progresso), certos e com erro, e as páginas que deram erro do servidor (5xx).")
         painel(sa, "latencia", "Tempo de resposta", {"Mediana": [percentil(hists[i], 0.5) if i in hists else None for i in range(dias)],
                                                      "95 % até": [percentil(hists[i], 0.95) if i in hists else None for i in range(dias)]},
                "Quanto demora o servidor a responder (em milissegundos): a mediana e o valor abaixo do qual ficam 95 % dos pedidos (no resumo, o pior dia).", "linhas", " ms", "media", agregados={"95 % até": "max"})

@@ -1,7 +1,8 @@
 """Alertas imediatos por e-mail: o serviço avisa assim que algo corre mal, sem esperar pelo relatório diário.
 
 REGRAS (avaliadas de minuto a minuto sobre o que o servidor viu nos últimos 15 minutos, em memória: não dependem da base):
- - `erros5xx`: 5 ou mais pedidos com erro do servidor (5xx);
+ - `erros5xx`: 5 ou mais pedidos com erro do servidor (5xx), da API ou das páginas;
+ - `geracoes_falhadas`: 3 ou mais gerações falhadas e nenhuma concluída (as canceladas não contam para nenhum dos lados);
  - `reinicios`: o motor reiniciou 2 ou mais vezes (memória, tempo ou cancelamento);
  - `memoria`: o contentor passou de 460 MB (o Render gratuito tem 512 MB);
  - `base_de_dados`: a base das métricas não responde há 2 verificações seguidas;
@@ -29,6 +30,7 @@ from .relatorio import _CINZA, _MARCA, envelope
 
 JANELA_S = 900
 LIMITE_5XX = 5
+LIMITE_GERACOES_FALHADAS = 3
 LIMITE_REINICIOS = 2
 LIMITE_MEMORIA_MB = 460
 LIMITE_CSP_VIOLACOES = 30
@@ -38,7 +40,7 @@ ESPERA_ENTRE_REPETICOES_S = 6 * 3600
 ESPERA_APOS_FALHA_S = 900
 VERIFICACOES_BD = 2
 
-TITULOS = {"teste": "Teste de alerta", "erros5xx": "Erros do servidor (5xx)", "reinicios": "Reinícios do motor", "memoria": "Memória quase no limite",
+TITULOS = {"teste": "Teste de alerta", "erros5xx": "Erros do servidor (5xx)", "geracoes_falhadas": "Todas as gerações a falhar", "reinicios": "Reinícios do motor", "memoria": "Memória quase no limite",
            "base_de_dados": "Base de dados sem resposta", "csp_violacoes": "Violações da CSP a subir",
            "sessoes_sem_geracao": "Pico de sessões sem gerações (robô?)"}
 
@@ -81,6 +83,9 @@ def condicoes(metricas, estado: EstadoAlertas, agora: float) -> dict[str, str]:
     n = metricas.recentes("5xx", JANELA_S, agora)
     if n >= LIMITE_5XX:
         saida["erros5xx"] = f"{n} pedidos acabaram em erro do servidor (5xx) nos últimos {JANELA_S // 60} minutos."
+    n = metricas.recentes("geracao_falhou", JANELA_S, agora)
+    if n >= LIMITE_GERACOES_FALHADAS and metricas.recentes("geracao_concluida", JANELA_S, agora) == 0:
+        saida["geracoes_falhadas"] = f"{n} gerações falharam nos últimos {JANELA_S // 60} minutos e nenhuma chegou ao fim: ver «Gerações falhadas, por motivo» no painel."
     n = metricas.recentes("reinicio", JANELA_S, agora)
     if n >= LIMITE_REINICIOS:
         saida["reinicios"] = f"O motor reiniciou {n} vezes nos últimos {JANELA_S // 60} minutos (memória, tempo ou cancelamento)."
