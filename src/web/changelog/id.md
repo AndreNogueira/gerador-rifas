@@ -39,7 +39,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Halaman utama dengan gambar**: lembar bernomor, tampilan alat di setiap langkah, dan desain dari galeri; teks lebih singkat, batas 30.000 nomor dijelaskan dengan benar, dan tombol akhir yang terlihat jelas. Gambar tampil dalam bahasa yang dipilih (termasuk tiket contoh dan gambar saat tautan dibagikan), dan ada tempat untuk berbagi di media sosial serta meninggalkan komentar.
 
 ### Diperbaiki
-- **Tiket galeri dalam bahasa yang dipilih**: "No.", "Nama:", "Telp.:" dan teks contoh selalu muncul dalam bahasa Portugis. Huruf "Đ", "Ď" dan "ď" tidak lagi tercetak sebagai kotak.
+- **Tiket galeri dalam bahasa yang dipilih**: "No.", "Nama:", "Telp.:" dan teks contoh selalu muncul dalam bahasa Portugis. Huruf "Đ", "Ď" dan "ď" tidak lagi tercetak sebagai kotak. Gambar kecil di pemilih desain juga mengikuti bahasa.
 
 ## 3.104.0 — 2026-12-04
 

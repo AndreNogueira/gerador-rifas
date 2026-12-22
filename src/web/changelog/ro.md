@@ -39,7 +39,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Pagina principală cu imagini**: foaia numerotată, o vedere a instrumentului la fiecare pas și modele din galerie; texte mai scurte, limita de 30.000 de numere indicată corect și un buton final bine vizibil. Imaginile apar în limba aleasă (inclusiv biletele de exemplu și imaginea afișată la distribuirea linkului) și există un loc pentru distribuire pe rețelele sociale și pentru comentarii.
 
 ### Corectat
-- **Biletele din galerie în limba aleasă**: „Nr.”, „Nume:”, „Tel.:” și textul de exemplu apăreau mereu în portugheză. Literele „Đ”, „Ď” și „ď” nu mai apar ca un pătrat.
+- **Biletele din galerie în limba aleasă**: „Nr.”, „Nume:”, „Tel.:” și textul de exemplu apăreau mereu în portugheză. Literele „Đ”, „Ď” și „ď” nu mai apar ca un pătrat. Și miniaturile din selectorul de modele urmează limba.
 
 ## 3.104.0 — 2026-12-04
 

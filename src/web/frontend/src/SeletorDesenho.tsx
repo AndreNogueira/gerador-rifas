@@ -1,5 +1,6 @@
 import { type KeyboardEvent, useEffect, useState } from "react";
 import { createPortal } from "react-dom";
+import { useI18n } from "./i18n";
 import { Icone } from "./icones";
 import { useMenuFlutuante } from "./menu";
 
@@ -10,8 +11,8 @@ export interface OpcaoDesenho {
 
 const LARGURA_LISTA = 360; // px
 
-/** A miniatura estática de um desenho (`scripts/gerar_miniaturas_galeria.py`): o seletor mostra-as todas de uma vez sem pedir nada ao motor. */
-export const miniaturaDoDesenho = (id: string) => `/galeria/${id}.webp`;
+/** A miniatura estática de um desenho na língua da página (`scripts/gerar_miniaturas_galeria.py`): o seletor mostra-as todas de uma vez sem pedir nada ao motor. */
+export const miniaturaDoDesenho = (id: string, lingua: string) => `/galeria/${id}-${lingua}.webp`;
 
 /**
  * Uma caixa de escolha de uma só linha em que cada opção mostra um mini desenho do template («select-only combobox» do WAI-ARIA: o foco fica
@@ -30,6 +31,7 @@ export function SeletorDesenho({
   aoEscolher: (id: string) => void;
   nomeDaLista: string;
 }) {
+  const { lingua } = useI18n();
   const menu = useMenuFlutuante("esq", LARGURA_LISTA);
   const { aberto, alternar, fechar, refPainel } = menu;
   const indiceDoValor = Math.max(
@@ -108,7 +110,7 @@ export function SeletorDesenho({
         onKeyDown={aoTeclar}
         data-testid="galeria-desenho"
       >
-        {atual && <img src={miniaturaDoDesenho(atual.id)} alt="" width={96} height={27} />}
+        {atual && <img src={miniaturaDoDesenho(atual.id, lingua)} alt="" width={96} height={27} />}
         <span className="seletor-nome">{atual?.nome}</span>
         <Icone nome="baixo" tamanho={14} />
       </button>
@@ -138,7 +140,7 @@ export function SeletorDesenho({
                 onClick={() => escolher(i)}
                 onMouseMove={() => ativo !== i && setAtivo(i)}
               >
-                <img src={miniaturaDoDesenho(o.id)} alt="" width={144} height={41} loading="lazy" />
+                <img src={miniaturaDoDesenho(o.id, lingua)} alt="" width={144} height={41} loading="lazy" />
                 <span className="seletor-nome">{o.nome}</span>
               </li>
             ))}
