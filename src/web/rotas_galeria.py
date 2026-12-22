@@ -40,14 +40,15 @@ async def preview(desenho: str = Query(max_length=20), t: str = Query("", max_le
                  d: str = Query("", max_length=galeria.MAX_DATA), serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
     """O PNG do desenho com estes textos (so se desenha, nada se guarda)."""
     try:
-        r = await serv.motor.curto(trabalhos.galeria_png, desenho, t, o, tuple(p), d, 110)
+        r = await serv.motor.curto(trabalhos.galeria_png, desenho, t, o, tuple(p), d, lg, 110)
     except Ocupado:
         raise _busy(lg) from None
     except (asyncio.TimeoutError, BrokenProcessPool) as e:
         raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
     if r[0] != "ok":
         _raise_error(r, lg)
-    return Response(r[1], media_type="image/png", headers={"Cache-Control": "private, max-age=120", "X-Content-Type-Options": "nosniff"})
+    return Response(r[1], media_type="image/png", headers={
+        "Cache-Control": "private, max-age=120", "Vary": "X-Lingua, Accept-Language", "X-Content-Type-Options": "nosniff"})      # os rotulos mudam com a lingua
 
 
 @router.post("/sessoes/{id_}/galeria", response_model=Sessao, dependencies=[Depends(heavy)])
@@ -58,7 +59,7 @@ async def use(id_: str, pedido: PedidoGaleria, serv: Servico = Depends(service),
         raise _busy(lg)
     try:
         with i18n.com_lingua(lg):
-            template = galeria.criar_template(pedido.desenho, pedido.textos())
+            template = galeria.criar_template(pedido.desenho, pedido.textos(), lg)
             algarismos = galeria.criar_algarismos()
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None

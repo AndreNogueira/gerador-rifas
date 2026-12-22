@@ -38,6 +38,9 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Página de inicio más completa**: la landing («/») incorpora una sección de «cómo funciona» en 3 pasos, destacados (sorteo verificable, series y colores, 22 idiomas, sin cuenta ni marca de agua), casos de uso enlazados a las guías reales (escuelas, asociaciones, clubes, bomberos, fiestas, iglesias) y un resumen de preguntas frecuentes, antes de la llamada final a crear la rifa.
 - **Página de inicio con imágenes**: la hoja numerada, una vista de la herramienta en cada paso y diseños de la galería; textos más cortos, el límite de 30 000 números bien explicado y un botón final que se ve bien. Las imágenes aparecen en el idioma elegido (también los boletos de ejemplo y la imagen que se ve al compartir el enlace), y hay una zona para compartir en redes sociales y dejar un comentario.
 
+### Corregido
+- **Boletos de la galería en el idioma elegido**: «N.º», «Nombre:», «Tel.:» y el texto de ejemplo salían siempre en portugués. Las letras «Đ», «Ď» y «ď» ya no salen como un cuadrado.
+
 ## 3.104.0 — 2026-12-04
 
 ### Novedades

@@ -38,6 +38,9 @@
 - **Umfangreichere Startseite**: die Landingpage („/“) erhält einen 3-Schritte-Abschnitt „So funktioniert's“, Highlights (überprüfbare Ziehung, Serien und Farben, 22 Sprachen, ohne Konto oder Wasserzeichen), Anwendungsfälle mit Links zu den echten Leitfäden (Schulen, Vereine, Clubs, Feuerwehren, Feste, Kirchen) und eine FAQ-Zusammenfassung vor dem abschließenden Aufruf zur Erstellung der Tombola.
 - **Startseite mit Bildern**: der nummerierte Bogen, eine Ansicht des Werkzeugs in jedem Schritt und Designs aus der Galerie; kürzere Texte, die Grenze von 30.000 Nummern richtig angegeben und ein gut sichtbarer Knopf am Ende. Die Bilder erscheinen in der gewählten Sprache (auch die Musterlose und das Bild beim Teilen des Links), und es gibt einen Bereich zum Teilen in sozialen Netzwerken und für Kommentare.
 
+### Behoben
+- **Lose der Galerie in der gewählten Sprache**: „Nr.“, „Name:“, „Tel.:“ und der Beispieltext erschienen immer auf Portugiesisch. Die Buchstaben „Đ“, „Ď“ und „ď“ werden nicht mehr als Kästchen gedruckt.
+
 ## 3.104.0 — 2026-12-04
 
 ### Neu

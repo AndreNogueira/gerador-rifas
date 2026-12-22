@@ -249,7 +249,7 @@ class Galeria(Janela):
                 return
             try:
                 with i18n.com_lingua(lingua):
-                    png = core.png_de_pagina(galeria.criar_template(desenho, textos), 110)
+                    png = core.png_de_pagina(galeria.criar_template(desenho, textos, lingua), 110)
                 self.app.fila.put(("galeria", token, png, None))
             except Exception as e:                       # os textos que a letra nao tem, etc.
                 self.app.fila.put(("galeria", token, None, e))
@@ -272,7 +272,7 @@ class Galeria(Janela):
     def _usar(self) -> None:
         try:
             with i18n.com_lingua(i18n.atual()):
-                modelo = galeria.criar_template(self.v_desenho.get(), self._textos())
+                modelo = galeria.criar_template(self.v_desenho.get(), self._textos(), i18n.atual())
                 digitos = galeria.criar_algarismos()
         except core.ErroRifas as e:
             self.l_erro.configure(text=str(e))

@@ -24,3 +24,5 @@ Cortadas a partir das Noto Sans variáveis da Google (10–18 MB cada), peso 400
 - `letras.familia(texto)` → o nome da família ou `None`; `letras.fonte(texto, negrito)` → o nome registado no reportlab; `letras.em_falta(texto)` → a primeira letra sem família (ou `""`); `letras.largura(...)`.
 - Para acrescentar uma família: ficheiro em `src/core/fontes/`, entrada em `FAMILIAS` (a ordem é a prioridade) e o teste em `tests/test_letras.py`. Se a escrita precisar de «shaping», **não** serve (ver acima).
 - Texto novo no PDF = escolher a letra com `letras.fonte(...)`, nunca fixar `"Vera"`.
+- Os rótulos do bilhete da galeria («Nº», «Nome:», «Tel.:») e o texto de exemplo estão em `src/core/galeria_textos.py`, um por língua. O hindi usa os ingleses, por não haver letra; as imagens da página inicial, desenhadas com o Pillow, têm-nos em hindi.
+- Uma letra que o ficheiro declara mas aponta para o glifo 0 (o quadrado) conta como em falta: é o caso de Đ, Ď e ď na Vera, que por isso saem em DejaVu.

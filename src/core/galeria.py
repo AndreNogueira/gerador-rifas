@@ -12,7 +12,7 @@ import math
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import galeria_enfeites, letras
+from . import galeria_enfeites, galeria_textos, letras
 from .motor import ErroRifas
 
 LARGURA, ALTURA = 535.0, 152.0           # a rifa (pt)
@@ -21,8 +21,6 @@ TALAO = 62.0                             # largura do talao (esquerda)
 MAX_TITULO, MAX_ORGANIZACAO, MAX_PREMIO, MAX_DATA = 40, 60, 50, 60
 MIN_PREMIOS, MAX_PREMIOS = 3, 10         # quantos premios a pessoa pode escolher (as caixas na interface); a rifa tambem sai bem com menos
 POR_COLUNA = 5                           # ate 5 premios numa coluna; de 6 a 10 passam a duas colunas
-EXEMPLO = ("RIFA DE EXEMPLO", "Associação Imaginária · Festa de Exemplo",
-           ("1.º Prémio: Cabaz de exemplo", "2.º Prémio: Vale de exemplo", "3.º Prémio: Livro de exemplo"), "Sorteio: 31/12/2099")
 
 
 @dataclass(frozen=True)
@@ -35,9 +33,12 @@ class Textos:
     def vazio(self) -> bool:
         return not (self.titulo.strip() or self.organizacao.strip() or any(p.strip() for p in self.premios) or self.data.strip())
 
-    def ou_exemplo(self) -> "Textos":
-        """Sem nada escrito, o texto de exemplo (a mesma rifa inventada dos ficheiros de exemplo)."""
-        return Textos(*EXEMPLO) if self.vazio() else self
+    def ou_exemplo(self, lingua: str = "pt") -> "Textos":
+        """Sem nada escrito, o texto de exemplo em `lingua` (a mesma rifa inventada dos ficheiros de exemplo)."""
+        if not self.vazio():
+            return self
+        b = galeria_textos.bilhete(lingua)
+        return Textos(b.titulo, b.organizacao, b.premios, b.data)
 
 
 @dataclass(frozen=True)
@@ -191,7 +192,15 @@ def _enfeite(c, d: Desenho, x: float, yb: float, w: float, h: float, bx: float) 
     c.restoreState()
 
 
-def _rifa(c, d: Desenho, x: float, yb: float, w: float, h: float, textos: Textos, numero: str = "0001") -> None:
+def _rotulo(c, x: float, y: float, texto: str, tamanho: float, maximo: float) -> None:
+    """Um rotulo fixo («Nº», «Nome:», «Tel.:»), na letra que o sabe desenhar e reduzido ate caber em `maximo`."""
+    f = letras.fonte(texto)
+    c.setFont(f, _ajustar(texto, f, tamanho, maximo, 5))
+    c.drawString(x, y, texto)
+
+
+def _rifa(c, d: Desenho, x: float, yb: float, w: float, h: float, textos: Textos, numero: str = "0001",
+          rotulos: galeria_textos.Bilhete = galeria_textos.BILHETES["pt"]) -> None:
     c.saveState()
     c.setLineWidth(2)
     c.setStrokeColorRGB(*d.principal)
@@ -219,8 +228,7 @@ def _rifa(c, d: Desenho, x: float, yb: float, w: float, h: float, textos: Textos
     c.saveState()
     c.translate(x + TALAO / 2 - 12, yb + h / 2 - 8)
     c.rotate(90)
-    c.setFont("Vera", 9)
-    c.drawString(0, 0, "Nº")
+    _rotulo(c, 0, 0, rotulos.numero, 9, 40)
     c.restoreState()
     # parte principal
     bx = x + TALAO + 14
@@ -258,8 +266,7 @@ def _rifa(c, d: Desenho, x: float, yb: float, w: float, h: float, textos: Textos
     # o numero na parte principal (caixa) e os campos a preencher
     ex = x + w - 148
     c.setFillColorRGB(0.35, 0.35, 0.35)
-    c.setFont("Vera", 11)
-    c.drawString(ex - 6, yb + h - 41, "Nº")
+    _rotulo(c, ex - 6, yb + h - 41, rotulos.numero, 11, 18)            # a caixa do numero comeca 20 pt a direita
     c.setStrokeColorRGB(*d.destaque)
     c.setLineWidth(2.5)
     c.setFillColorRGB(*d.talao)
@@ -268,32 +275,31 @@ def _rifa(c, d: Desenho, x: float, yb: float, w: float, h: float, textos: Textos
     c.setFont("VeraBd", 20)
     c.drawString(ex + 14 + (100 - _largura(numero, "VeraBd", 20)) / 2, yb + h - 44, numero)
     c.setFillColorRGB(0.35, 0.35, 0.35)
-    c.setFont("Vera", 8)
     c.setLineWidth(0.6)
     c.setStrokeColorRGB(0.5, 0.5, 0.5)
     c.setDash(1, 2)
-    for i, rotulo in enumerate(("Nome:", "Tel.:")):
+    for i, rotulo in enumerate((rotulos.nome, rotulos.telefone)):
         yy = yb + h - 76 - i * 24
-        c.drawString(ex - 6, yy, rotulo)
+        _rotulo(c, ex - 6, yy, rotulo, 8, 33)                          # a linha a preencher comeca 36 pt a direita
         c.line(ex + 30, yy - 2, x + w - 14, yy - 2)
     c.setDash()
     c.restoreState()
 
 
-def criar_template(desenho: str, textos: Textos) -> bytes:
-    """O PDF do template (a pagina e a rifa, com 2 pt de folga): 1 rifa com talao, numero 0001 duas vezes. `ErroRifas` se o desenho nao existe
-    ou os textos nao cabem na letra."""
+def criar_template(desenho: str, textos: Textos, lingua: str = "pt") -> bytes:
+    """O PDF do template (a pagina e a rifa, com 2 pt de folga): 1 rifa com talao, numero 0001 duas vezes. `lingua` e a dos rotulos («Nº», «Nome:»,
+    «Tel.:») e do texto de exemplo. `ErroRifas` se o desenho nao existe ou os textos nao cabem na letra."""
     d = POR_ID.get(desenho)
     if d is None:
         raise ErroRifas("err_galeria_texto", car="?")
-    textos = textos.ou_exemplo()
+    textos = textos.ou_exemplo(lingua)
     validar(textos)
     from reportlab.pdfgen import canvas
     saida = io.BytesIO()
     c = canvas.Canvas(saida, pagesize=(LARGURA + 2 * MARGEM, ALTURA + 2 * MARGEM), pageCompression=1, invariant=1)   # invariant: mesmos bytes para os mesmos textos
     c.setFillColorRGB(1, 1, 1)
     c.rect(0, 0, LARGURA + 2 * MARGEM, ALTURA + 2 * MARGEM, stroke=0, fill=1)
-    _rifa(c, d, MARGEM, MARGEM, LARGURA, ALTURA, textos)
+    _rifa(c, d, MARGEM, MARGEM, LARGURA, ALTURA, textos, rotulos=galeria_textos.bilhete(lingua))
     c.save()
     return saida.getvalue()
 

@@ -38,6 +38,9 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Pagina iniziale più completa**: la landing («/») riceve una sezione «come funziona» in 3 passaggi, punti di forza (estrazione verificabile, serie e colori, 22 lingue, senza account né filigrana), casi d'uso collegati alle guide reali (scuole, associazioni, club, vigili del fuoco, feste, chiese) e un riepilogo delle domande frequenti, prima dell'invito finale a creare la lotteria.
 - **Pagina iniziale con immagini**: il foglio numerato, una vista dello strumento in ogni passo e disegni della galleria; testi più brevi, il limite di 30.000 numeri indicato correttamente e un pulsante finale ben visibile. Le immagini appaiono nella lingua scelta (anche i biglietti di esempio e l'immagine che si vede condividendo il link) e c'è uno spazio per condividere sui social e lasciare un commento.
 
+### Corretto
+- **Biglietti della galleria nella lingua scelta**: «N°», «Nome:», «Tel.:» e il testo di esempio uscivano sempre in portoghese. Le lettere «Đ», «Ď» e «ď» non escono più come un quadrato.
+
 ## 3.104.0 — 2026-12-04
 
 ### Novità

@@ -6,7 +6,7 @@ import pypdfium2 as pdfium
 import pytest
 
 import core
-from core import galeria
+from core import galeria, galeria_textos, i18n
 from conftest import erro_de, numeros_pdf
 
 TEXTOS = galeria.Textos("Rifa de Natal", "Associação Cultural de Exemplo", ("1.º Prémio: Um cabaz", "2.º Prémio: Um vale"), "Sorteio: 24/12/26")
@@ -114,3 +114,34 @@ def test_a_data_pode_ter_ate_60_letras_e_uma_data_comprida_cabe_na_rifa():
     assert len(comprida) <= galeria.MAX_DATA
     assert galeria.criar_template("gala", galeria.Textos(data=comprida)).startswith(b"%PDF")
     assert erro_de(galeria.criar_template, "gala", galeria.Textos(data="x" * (galeria.MAX_DATA + 1)))[1] == "err_galeria_texto"
+
+
+@pytest.mark.parametrize("lg", list(i18n.LINGUAS))
+def test_os_rotulos_e_o_exemplo_saem_na_lingua_e_o_motor_continua_a_ver_so_o_numero(tmp_path, algarismos, lg):
+    assert lg in galeria_textos.BILHETES
+    b = galeria_textos.bilhete(lg)
+    escrito = _texto(galeria.criar_template("bosque", TEXTOS, lg))
+    assert all(r in escrito for r in (b.numero, b.nome, b.telefone)) and "Rifa de Natal" in escrito       # o que a pessoa escreveu nao se traduz
+    if b.nome != "Nome:":
+        assert "Nome:" not in escrito
+    vazio = galeria.criar_template("bosque", galeria.Textos(), lg)
+    assert b.titulo in _texto(vazio) and b.data in _texto(vazio)
+    p = tmp_path / "t.pdf"
+    p.write_bytes(vazio)
+    prep = core.preparar(p, algarismos)
+    assert prep.info.n_campos == 1 and prep.info.n_numeros == {1: 2} and prep.info.primeiro == "0001"
+
+
+def test_sem_letra_para_a_lingua_os_rotulos_sao_os_ingleses_e_lingua_desconhecida_e_portugues():
+    assert galeria_textos.bilhete("hi") == galeria_textos.BILHETES["en"]                       # o reportlab nao desenha devanagari
+    assert galeria_textos.bilhete("xx") == galeria_textos.BILHETES["pt"]
+    assert [lg for lg in galeria_textos.BILHETES if lg != "hi" and galeria_textos.bilhete(lg) != galeria_textos.BILHETES[lg]] == []
+
+
+@pytest.mark.parametrize("lg", list(galeria_textos.BILHETES))
+def test_os_rotulos_cabem_antes_da_caixa_e_da_linha(lg):
+    from core import letras
+    b = galeria_textos.bilhete(lg)
+    for rotulo, tamanho, maximo in ((b.numero, 11, 18), (b.nome, 8, 33), (b.telefone, 8, 33)):
+        f = letras.fonte(rotulo)
+        assert galeria._largura(rotulo, f, galeria._ajustar(rotulo, f, tamanho, maximo, 5)) <= maximo + 0.01

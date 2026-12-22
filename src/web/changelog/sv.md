@@ -38,6 +38,9 @@
 - **Mer utförlig startsida**: landningssidan ("/") får ett avsnitt "så här fungerar det" i 3 steg, höjdpunkter (verifierbar dragning, serier och färger, 22 språk, inget konto eller vattenstämpel), användningsfall länkade till de riktiga guiderna (skolor, föreningar, klubbar, brandkårer, fester, kyrkor) och en sammanfattning av vanliga frågor, före den sista uppmaningen att skapa lotteriet.
 - **Startsida med bilder**: det numrerade arket, en vy av verktyget i varje steg och designer ur galleriet; kortare texter, gränsen på 30 000 nummer rätt angiven och en sista knapp som syns bra. Bilderna visas på det valda språket (även exempellotterna och bilden som syns när länken delas), och det finns en plats för att dela i sociala medier och lämna en kommentar.
 
+### Åtgärdat
+- **Galleriets lotter på det valda språket**: ”Nr”, ”Namn:”, ”Tel.:” och exempeltexten kom alltid på portugisiska. Bokstäverna ”Đ”, ”Ď” och ”ď” skrivs inte längre ut som en ruta.
+
 ## 3.104.0 — 2026-12-04
 
 ### Nytt

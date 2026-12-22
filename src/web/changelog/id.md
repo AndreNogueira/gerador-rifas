@@ -38,6 +38,9 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Beranda yang lebih lengkap**: landing page ("/") mendapatkan bagian "cara kerja" dalam 3 langkah, sorotan (undian yang dapat diverifikasi, seri dan warna, 22 bahasa, tanpa akun atau tanda air), studi kasus yang terhubung ke panduan asli (sekolah, perkumpulan, klub, pemadam kebakaran, pesta, gereja), dan ringkasan pertanyaan yang sering diajukan, sebelum ajakan akhir untuk membuat undian.
 - **Halaman utama dengan gambar**: lembar bernomor, tampilan alat di setiap langkah, dan desain dari galeri; teks lebih singkat, batas 30.000 nomor dijelaskan dengan benar, dan tombol akhir yang terlihat jelas. Gambar tampil dalam bahasa yang dipilih (termasuk tiket contoh dan gambar saat tautan dibagikan), dan ada tempat untuk berbagi di media sosial serta meninggalkan komentar.
 
+### Diperbaiki
+- **Tiket galeri dalam bahasa yang dipilih**: "No.", "Nama:", "Telp.:" dan teks contoh selalu muncul dalam bahasa Portugis. Huruf "Đ", "Ď" dan "ď" tidak lagi tercetak sebagai kotak.
+
 ## 3.104.0 — 2026-12-04
 
 ### Baru

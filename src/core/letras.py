@@ -50,7 +50,8 @@ def registar() -> None:
     for nome, caminho in ficheiros.items():
         if caminho.is_file():
             pdfmetrics.registerFont(TTFont(nome, str(caminho)))
-            cobertura = frozenset(pdfmetrics.getFont(nome).face.charToGlyph)
+            # o glifo 0 é o quadrado de «letra que não existe»: a Vera declara Đ, Ď e ď, mas aponta-os para lá
+            cobertura = frozenset(c for c, glifo in pdfmetrics.getFont(nome).face.charToGlyph.items() if glifo)
             if nome.startswith("DejaVu"):
                 cobertura = frozenset(c for c in cobertura if any(a <= c <= b for a, b in _BLOCOS_DEJAVU))
             _COBERTURA[nome] = cobertura
