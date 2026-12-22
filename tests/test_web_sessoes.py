@@ -129,6 +129,20 @@ def test_algarismos_ok_e_descricao_na_lingua(cliente):
     assert en["algarismos"]["texto"] != pt["algarismos"]["texto"] and "d.png" in en["algarismos"]["texto"]
 
 
+def test_funil_por_passo_conta_cada_passo_uma_so_vez(cliente):
+    """Issue #241: cada passo do funil principal conta no maximo uma vez por sessao, mesmo que se repita a acao (reenviar o
+    template, pre-visualizar duas vezes)."""
+    s = _pronta(cliente)
+    assert _enviar(cliente, s, "template", PDF_MULTI, "outra.pdf").status_code == 200       # reenviar o template nao conta outra vez
+    cliente.post(f"/api/sessoes/{s}/previa", json=_campos())
+    cliente.post(f"/api/sessoes/{s}/previa", json=_campos(inicio="2"))                      # segunda previa: tambem nao conta outra vez
+    cliente.post(f"/api/sessoes/{s}/gerar", json=_campos(fim="4"))
+    _esperar(cliente, s)
+    cliente.get(f"/api/sessoes/{s}/descarregar")
+    passos = [e[2] for e in cliente.app.state.servico.metricas._eventos if e[1] == "funil"]
+    assert passos == ["upload_concluido", "algarismos_concluido", "previa_vista", "gerar_clicado", "descarregado"]
+
+
 def test_algarismos_antes_do_template_so_ficam_a_espera(cliente):
     s = _nova(cliente)
     d = _enviar(cliente, s, "algarismos", DIGITOS, "d.png").json()

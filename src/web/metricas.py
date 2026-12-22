@@ -681,7 +681,7 @@ class Metricas:
             paineis.append(novo_painel(*args, **kwargs))
 
         eventos = agrupado(("sessao", "previa", "template", "algarismos", "geracao", "descarga", "logotipo", "galeria", "editor", "verificacao", "precario", "precario_moeda", "vales", "precario_partilha", "precario_etiquetas", "etiquetas_numeradas", "calendario",
-                            "limite", "api_geracao", "erro_http", "motor_reiniciado", "arranque", "admin", "pais", "robo_nome", "ecra", "comentario", "problema", "origem", "desempenho", "csp_violacao"), "a")
+                            "limite", "api_geracao", "erro_http", "motor_reiniciado", "arranque", "admin", "pais", "robo_nome", "ecra", "comentario", "problema", "origem", "desempenho", "csp_violacao", "funil"), "a")
         humanos = agrupado(("pagina",), "CASE WHEN c = 'robo' THEN 'Robôs' ELSE 'Pessoas' END")
         rotas = agrupado(("pagina",), "a", "AND c <> 'robo'")
         por_tema = agrupado(("sessao",), "b")
@@ -724,6 +724,10 @@ class Metricas:
             "Sessões que geraram": [round(g / s * 100, 1) if s else None for g, s in zip(gens_fim, sessoes, strict=True)],
             "Gerações descarregadas": [round(c / g * 100, 1) if g else None for c, g in zip(descargas, gens_fim, strict=True)]},
             "Que parte dos eventos de cada passo chega ao seguinte: gerações concluídas por sessão aberta e descargas por geração concluída (pode passar de 100 % se se descarregar mais de um ficheiro por geração). Contam eventos, não pessoas.", "linhas", " %", "media")
+        nomes_funil = {"upload_concluido": "Modelo carregado", "algarismos_concluido": "Algarismos escolhidos",
+                       "previa_vista": "Pré-visualização vista", "gerar_clicado": "Gerar clicado", "descarregado": "Descarregado"}
+        painel(u, "funil_passos", "Funil por passo (issue #241)", por_chave(eventos, "funil", topo=5, nome=lambda k: nomes_funil.get(k, k or "?")),
+               "Em quantas sessões se chegou a cada passo do fluxo principal (cada um conta no máximo uma vez por sessão): mostra onde se desiste, entre os extremos já cobertos acima.")
 
         f = "Funcionalidades"
         painel(f, "galeria", "Galeria de desenhos", por_chave(eventos, "galeria"), "Desenhos da galeria usados («Usar este template»), por desenho.")
