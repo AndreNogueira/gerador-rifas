@@ -1,0 +1,107 @@
+"""«Os meus guardados» - secao 7 do docs/PLANO_GUARDADOS.md: o codigo do servidor (so opcoes, nunca ficheiros, 90 dias)."""
+import pytest
+
+pytest.importorskip("fastapi", reason="a webapp precisa do grupo `web` (uv sync)")
+from fastapi.testclient import TestClient
+from web import guardados_codigo
+from web.app import criar_app
+from web.trabalhos import Motor
+
+
+@pytest.fixture(scope="module")
+def motor():
+    m = Motor(tempo_maximo_s=60)
+    yield m
+    m.parar()
+
+
+def _cliente(tmp_path, motor):
+    dist = tmp_path / "dist"
+    dist.mkdir(exist_ok=True)
+    (dist / "index.html").write_text(
+        '<html><head><!--seo:cabecalho--></head><body><div id="raiz"><!--seo:corpo--></div></body></html>', encoding="utf-8")
+    return TestClient(criar_app(frontend=dist, armazenamento=tmp_path / "dados", motor=motor))
+
+
+@pytest.fixture
+def cliente(tmp_path, motor, monkeypatch):
+    monkeypatch.delenv("DATABASE_URL", raising=False)
+    with _cliente(tmp_path, motor) as c:
+        yield c
+
+
+def _campos(**extra):
+    return {"nome": "Rifa de Natal", "inicio": "1", "fim": "500", "digitos": "4", "modo": "varios",
+            "por_ficheiro": "300", "papel": "A4", "margem": "5", "prefixos": "", "saltar": "",
+            "cor_serie": "", "cor_numeros": "", "nome_saida": "rifa-natal"} | extra
+
+
+# ------------------------------------------------------------------ nucleo (sem HTTP), com SQLite local
+def test_criar_e_obter(tmp_path):
+    bd = guardados_codigo.GuardadosCodigo(caminho=tmp_path / "g.sqlite3")
+    codigo = bd.criar("Rifa de Natal", {"inicio": "1", "fim": "500"})
+    assert len(codigo) >= 10
+    assert bd.obter(codigo) == ("Rifa de Natal", {"inicio": "1", "fim": "500"})
+
+
+def test_codigo_inexistente_devolve_none(tmp_path):
+    bd = guardados_codigo.GuardadosCodigo(caminho=tmp_path / "g.sqlite3")
+    assert bd.obter("isto-nao-existe") is None
+
+
+def test_codigo_expirado_desaparece(tmp_path):
+    agora = [1_800_000_000]
+    bd = guardados_codigo.GuardadosCodigo(caminho=tmp_path / "g.sqlite3", relogio=lambda: agora[0])
+    codigo = bd.criar("Velha", {"inicio": "1"})
+    assert bd.obter(codigo) is not None
+    agora[0] += guardados_codigo.DIAS * 86400 + 1
+    assert bd.obter(codigo) is None
+
+
+def test_criar_limpa_os_expirados_sozinho(tmp_path):
+    """A limpeza acontece dentro de `criar` (nunca num ciclo periodico - AGENTS.md §4.3): nao precisa de nenhuma
+    tarefa de fundo a consultar a base de X em X minutos."""
+    agora = [1_800_000_000]
+    bd = guardados_codigo.GuardadosCodigo(caminho=tmp_path / "g.sqlite3", relogio=lambda: agora[0])
+    velho = bd.criar("Velha", {"inicio": "1"})
+    agora[0] += guardados_codigo.DIAS * 86400 + 1
+    bd.criar("Nova", {"inicio": "2"})           # esta escrita arrasta a limpeza da antiga
+    assert bd.obter(velho) is None
+
+
+def test_nunca_guarda_bytes_de_ficheiro():
+    """Teste de privacidade explicito (espirito de tests/test_web_observabilidade.py): o esquema da tabela so
+    tem colunas de texto/numero, nenhuma para bytes de ficheiro (BLOB)."""
+    esquema = " ".join(guardados_codigo._ESQUEMA).upper()
+    assert "BLOB" not in esquema
+    for coluna in ("CODIGO TEXT", "NOME TEXT", "OPCOES TEXT", "CRIADO_EM BIGINT"):
+        assert coluna in esquema
+
+
+# ------------------------------------------------------------------ rotas HTTP
+def test_post_cria_codigo_e_get_devolve_as_opcoes(cliente):
+    r = cliente.post("/api/guardados/codigo", json=_campos())
+    assert r.status_code == 200
+    codigo = r.json()["codigo"]
+    assert codigo
+
+    r2 = cliente.get(f"/api/guardados/codigo/{codigo}")
+    assert r2.status_code == 200
+    corpo = r2.json()
+    assert corpo["nome"] == "Rifa de Natal"
+    assert corpo["opcoes"]["fim"] == "500" and corpo["opcoes"]["nome_saida"] == "rifa-natal"
+    assert "template" not in corpo["opcoes"] and "algarismos" not in corpo["opcoes"]
+
+
+def test_get_codigo_inexistente_e_404(cliente):
+    assert cliente.get("/api/guardados/codigo/isto-nao-existe").status_code == 404
+
+
+def test_post_nome_vazio_e_422(cliente):
+    r = cliente.post("/api/guardados/codigo", json=_campos(nome=""))
+    assert r.status_code == 422
+
+
+def test_post_nome_demasiado_longo_e_422(cliente):
+    r = cliente.post("/api/guardados/codigo", json=_campos(nome="x" * 61))
+    assert r.status_code == 422
