@@ -1,4 +1,4 @@
-# O que falta de verdade (auditoria consolidada, B14 — 2026-12-19)
+# O que falta de verdade (auditoria consolidada, B14 — 2026-12-19; revista em 2026-12-22)
 
 Este documento substitui a lista de "por fazer" espalhada por vários `docs/PLANO_*.md` e pelo `ROADMAP.md`. Cada um desses documentos
 continua a existir como registo histórico das decisões e do desenho técnico (nenhum foi apagado), mas o que neles estava descrito como "por
@@ -23,12 +23,28 @@ a fase:
 | Artigos a sério no blog (`/blog`); hoje só o índice + 1 artigo "em breve" | **bloqueado**: os URLs dos vídeos do YouTube têm de vir do dono, nunca se inventam | B9 |
 | Nomes de rotas internas em inglês (B1): confirmar que nenhuma página nova desde B1 nasceu com nome em português | **contínuo**: cada bloco novo tem de seguir a convenção | B1 |
 
+**Nota (2026-12-22):** entretanto fecharam-se mais issues sobre a landing da B5b (#247, página final com imagens e textos mais
+diretos, e #254, imagens por língua + partilhar + comentar) — a landing já reflete isto, fora do que esta tabela cobre.
+
 ## 2. Monetização (fora da "4.0", `docs/PLANO_PRODUTO.md`)
 
 **Por decidir pelo dono** — explicitamente adiada (2026-12-12): "a monetização (D1 contas + D2 packs pré-pagos) fica fora de 4.0, por decidir
 depois". Continua tudo válido: Render pago, Stripe Checkout, contas e histórico, parecer legal/fiscal sobre rifas em Portugal (Decreto-Lei
 n.º 310/2002 não confirma cobertura), MB Way/Multibanco, Livro de Reclamações Eletrónico. Ver `docs/PLANO_PRODUTO.md` §4–9 para os detalhes
 e as perguntas concretas ao dono (§9).
+
+**Nota (2026-12-22):** analisado em profundidade o risco de avançar já para contas de utilizador (login por email+password ou OAuth),
+a pedido do dono. Conclusão: **não é boa altura** — hoje o serviço não guarda nenhum dado pessoal (nada para roubar); contas criam essa
+superfície do zero (passwords/tokens OAuth, obrigações RGPD/LGPD) antes de as Fases 0/1 (sem contas) terem validado procura, e antes do
+parecer jurídico sobre rifas em Portugal. A única necessidade concreta já identificada (guardar os algarismos entre sessões, §1 do
+`AGENTS.md`) não precisa de contas — ver plano próprio abaixo nesta secção.
+
+### Guardar os algarismos entre sessões, sem contas (`AGENTS.md` §2, "Falta")
+
+Em planeamento com o dono (2026-12-22): a app Windows lembra o ficheiro dos algarismos via `config.json`; a webapp não tem onde guardar
+isto entre visitas. A abordagem é leve e sem login — por decidir ainda: armazenamento só no browser (IndexedDB, local ao
+dispositivo) vs. um token/código que o utilizador guarda (atravessa dispositivos, mas volta a guardar algo no servidor). Perguntas e
+decisão ficam registadas à parte enquanto o plano avança.
 
 ## 3. Conteúdo para a AdSense (`docs/PLANO_CONTEUDO_ADSENSE.md`)
 
@@ -61,8 +77,11 @@ Webmaster Tools, vídeos no YouTube, quadro no Pinterest, respostas em grupos/f�
 | **Revisão nativa das traduções `web_*`** (≈ 250 chaves, 22 línguas) | **contínuo**, precisa de falantes nativos |
 | **Monitorização do `MALLOC_ARENA_MAX=2`** (`docs/PLANO_MEMORIA.md`) | aplicado em 2026-12-04 (PR #171); **reconfirmado em 2026-12-19** (ver nota abaixo) com sinal positivo mas não conclusivo — repetir depois de um período mais longo sem deploys |
 | **Português do Brasil**: revisão por brasileiros, revisão jurídica das páginas legais, guias com exemplos próprios do Brasil (festa junina, condomínio), decisão sobre a lei das rifas no Brasil (`docs/PLANO_PTBR.md`) | infraestrutura feita (3.69.0); o resto precisa de falantes/juristas brasileiros e de uma decisão do dono |
-| **Indexação no Google** (issue [#220](https://github.com/AndreNogueira/gerador-rifas/issues/220)): homepage rastreada mas não indexada, `/editor` detetado mas não indexado, `/pt-br` e subpáginas não reconhecidos | **por investigar**: via Search Console (OpenSEO, 2026-12-21); o Bing já indexa 493 páginas sem problemas, o problema é específico do Google — rever ligações internas por língua, sitemap e renderização para o Googlebot antes de qualquer trabalho novo de conteúdo |
+| **Título/descrição `pt`/`pt-br` idênticos** (issue #220): 18 páginas saíam com o mesmo `<title>`/`<meta description>` nas duas línguas | **corrigido em código** (`_ptbr_nome`, PR #248, em `release/4.0.0`); só falta chegar a `main`/produção para o efeito em indexação poder ser medido |
+| **Zero páginas indexadas no Google** (issue [#231](https://github.com/AndreNogueira/gerador-rifas/issues/231)): 0 cliques/impressões em 3 meses, zero *backlinks* confirmados (DataForSEO) | **por investigar/construir, maioritariamente fora do código**: tecnicamente tudo correto (robots, sitemap, hreflang — issue #223); a causa provável é falta de autoridade/ligações externas, que a Google exige antes de indexar — ação é sobretudo de marketing/divulgação ao longo de semanas, não mais um PR |
 | **Domínio próprio e redirecionamento do `onrender.com`** (issue [#221](https://github.com/AndreNogueira/gerador-rifas/issues/221)): 301 de `onrender.com` para `PUBLIC_URL` assim que houver domínio próprio | **por decidir pelo dono**: preserva o que o Bing já indexou e evita conteúdo duplicado; 5 hipóteses de DNS grátis (Cloudflare, Namecheap, Porkbun, ClouDNS, ou `www` + *URL forwarding* universal); ligado à secção 3 (AdSense): subdomínios gratuitos reduzem a probabilidade de aprovação |
+| **Letra Vera não cobre `Đ`/`Ď`/`ď`** (issue [#252](https://github.com/AndreNogueira/gerador-rifas/issues/252)): `cmap` aponta para `.notdef` mas `letras.registar()` conta-as como cobertas — sai um quadrado em bilhetes com estes carateres (vietnamita, checo/eslovaco) | **por fazer, sem decisão do dono**: `src/core/letras.py::registar()`, só contar glifos com `charToGlyph` ≠ 0 |
+| **Rótulos do bilhete da galeria sempre em português** (issue [#253](https://github.com/AndreNogueira/gerador-rifas/issues/253)): «Nº», «Nome:», «Tel.:» e o `EXEMPLO` não traduzem nas outras 21 línguas | **por fazer, sem decisão do dono**: `src/core/galeria.py::_rifa()`; muda bytes dos templates, afeta também a app Windows — maior que o #252 |
 
 **Nota (2026-12-19):** sem o `ADMIN_TOKEN`, consultei diretamente o Render (`get_metrics`, `list_deploys`) e a tabela
 `sistema` no Neon (só agregados — CPU, memória, sessões; nada de privacidade). Em 7 dias a tabela recebeu escrita a
