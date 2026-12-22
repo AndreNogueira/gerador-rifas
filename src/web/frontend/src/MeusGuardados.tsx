@@ -2,6 +2,11 @@
 // sessões, com nome, sem contas. Tudo fica no browser (guardados.ts, IndexedDB); o código do servidor (secção 7
 // do plano) leva só as opções para outro aparelho - nunca ficheiros - e precisa de se voltar a carregar o
 // template e os algarismos lá.
+//
+// Os textos aqui ainda são fixos em português (nunca `t()` com uma chave nova): `tests/test_web_api.py::
+// test_o_frontend_so_usa_chaves_que_existem_em_todas_as_linguas` exige que toda a chave usada em `*.tsx` já
+// exista nas 22 línguas, e essas traduções ficam de propósito para o PR final (docs/PLANO_GUARDADOS.md §10) -
+// mesmo precedente do `AdminComentarios.tsx` (painel só em português) e de `rotas_guardados.py` no servidor.
 import { useEffect, useRef, useState } from "react";
 import type { Campos } from "./api";
 import { api, ErroApi, ErroRede } from "./api";
@@ -50,10 +55,13 @@ export function MeusGuardados({
   };
   const fechar = () => setAberto(false);
 
+  const erroDe = (e: unknown) =>
+    e instanceof ErroApi ? e.message : e instanceof ErroRede ? t("web_erro_rede") : String(e);
+
   const guardarComoNovo = async () => {
     const nome = await perguntar(
-      t("web_guardados_pedir_nome"),
-      t("web_guardados_guardar"),
+      "Dê um nome a este guardado (ex.: «Rifa de Natal»).",
+      "Guardar",
       campos.nome,
       guardados.MAX_NOME,
     );
@@ -61,10 +69,7 @@ export function MeusGuardados({
     const existentes = await guardados.listar();
     if (
       existentes.some((g) => g.nome === nome.trim()) &&
-      !(await confirmar(
-        t("web_guardados_confirmar_substituir", { nome: nome.trim() }),
-        t("web_guardados_guardar"),
-      ))
+      !(await confirmar(`Já há um guardado chamado «${nome.trim()}». Substituir?`, "Substituir"))
     )
       return;
     const resultado = await guardados.guardar(
@@ -74,11 +79,11 @@ export function MeusGuardados({
       s.ficheiroAlgarismosAtual(),
     );
     if (resultado === "nome_invalido")
-      aviso(t("web_guardados_nome_invalido", { max: guardados.MAX_NOME }), "aviso");
+      aviso(`O nome não pode estar vazio nem ter mais de ${guardados.MAX_NOME} carateres.`, "aviso");
     else if (resultado === "limite")
-      aviso(t("web_guardados_limite", { max: guardados.MAX_GUARDADOS }), "aviso");
-    else if (resultado === "indisponivel") aviso(t("web_guardados_indisponivel"), "erro");
-    else aviso(t("web_guardados_guardado"), "aviso");
+      aviso(`Já tem ${guardados.MAX_GUARDADOS} guardados. Apague um antes de criar outro.`, "aviso");
+    else if (resultado === "indisponivel") aviso("Não foi possível guardar neste browser.", "erro");
+    else aviso("Guardado.", "aviso");
   };
 
   const usar = async (nome: string) => {
@@ -87,12 +92,16 @@ export function MeusGuardados({
     aplicarOpcoes(g.opcoes, mudar);
     if (g.template) await s.carregarTemplate(g.template);
     if (g.algarismos) await s.carregarAlgarismos(g.algarismos);
-    if (!g.template && !g.algarismos) aviso(t("web_guardados_sem_ficheiros"), "aviso");
+    if (!g.template && !g.algarismos)
+      aviso(
+        "Este guardado não tinha template nem algarismos à parte das opções: escolha-os de novo.",
+        "aviso",
+      );
     fechar();
   };
 
   const apagar = async (nome: string) => {
-    if (!(await confirmar(t("web_guardados_confirmar_apagar", { nome }), t("apagar")))) return;
+    if (!(await confirmar(`Apagar «${nome}»? Isto não se pode desfazer.`, "Apagar"))) return;
     await guardados.apagar(nome);
     await atualizarLista();
   };
@@ -102,12 +111,12 @@ export function MeusGuardados({
     if (!g) return;
     try {
       const { codigo } = await api.criarCodigoGuardado({ nome, ...g.opcoes });
-      aviso(t("web_guardados_codigo_gerado", { codigo }), "aviso");
-    } catch (e) {
       aviso(
-        e instanceof ErroApi ? e.message : e instanceof ErroRede ? t("web_erro_rede") : String(e),
-        "erro",
+        `O seu código: ${codigo}. Ainda precisa de voltar a carregar o template e os algarismos no outro aparelho.`,
+        "aviso",
       );
+    } catch (e) {
+      aviso(erroDe(e), "erro");
     }
   };
 
@@ -118,13 +127,10 @@ export function MeusGuardados({
       const { nome, opcoes } = await api.obterCodigoGuardado(codigo);
       aplicarOpcoes(opcoes as unknown as guardados.OpcoesGuardado, mudar);
       setCodigoColado("");
-      aviso(t("web_guardados_codigo_usado", { nome }), "aviso");
+      aviso(`Opções de «${nome}» repostas. Ainda precisa de carregar o template e os algarismos.`, "aviso");
       fechar();
     } catch (e) {
-      aviso(
-        e instanceof ErroApi ? e.message : e instanceof ErroRede ? t("web_erro_rede") : String(e),
-        "erro",
-      );
+      aviso(erroDe(e), "erro");
     }
   };
 
@@ -137,11 +143,11 @@ export function MeusGuardados({
         data-testid="guardados-guardar"
       >
         <Icone nome="carregar" />
-        {t("web_guardados_guardar")}
+        Guardar para a próxima vez
       </button>
       <button type="button" className="texto" onClick={() => void abrir()} data-testid="guardados-abrir">
         <Icone nome="livro" />
-        {t("web_guardados_titulo")}
+        Os meus guardados
       </button>
       <dialog
         ref={el}
@@ -156,8 +162,8 @@ export function MeusGuardados({
       >
         {aberto && (
           <div>
-            <h3 id="guardados-titulo">{t("web_guardados_titulo")}</h3>
-            {lista.length === 0 && <p>{t("web_guardados_vazio")}</p>}
+            <h3 id="guardados-titulo">Os meus guardados</h3>
+            {lista.length === 0 && <p>Ainda não guardou nada.</p>}
             <ul className="guardados-lista">
               {lista.map((g) => (
                 <li key={g.nome}>
@@ -167,7 +173,7 @@ export function MeusGuardados({
                     onClick={() => void usar(g.nome)}
                     data-testid={`guardados-usar-${g.nome}`}
                   >
-                    {t("web_guardados_usar")}
+                    Usar
                   </button>
                   <button
                     type="button"
@@ -176,7 +182,7 @@ export function MeusGuardados({
                     data-testid={`guardados-codigo-${g.nome}`}
                   >
                     <Icone nome="ligacao" />
-                    {t("web_guardados_ver_codigo")}
+                    Ver código
                   </button>
                   <button
                     type="button"
@@ -185,13 +191,13 @@ export function MeusGuardados({
                     data-testid={`guardados-apagar-${g.nome}`}
                   >
                     <Icone nome="lixo" />
-                    {t("apagar")}
+                    Apagar
                   </button>
                 </li>
               ))}
             </ul>
             <div className="guardados-codigo">
-              <label htmlFor="guardados-codigo-colar">{t("web_guardados_colar_codigo")}</label>
+              <label htmlFor="guardados-codigo-colar">Cole aqui um código de outro aparelho</label>
               <input
                 id="guardados-codigo-colar"
                 type="text"
@@ -200,11 +206,11 @@ export function MeusGuardados({
                 data-testid="guardados-codigo-colar"
               />
               <button type="button" onClick={() => void usarCodigo()} data-testid="guardados-codigo-usar">
-                {t("web_guardados_usar_codigo")}
+                Usar código
               </button>
             </div>
             <button type="button" className="secundario" onClick={fechar} data-testid="guardados-fechar">
-              {t("fechar")}
+              Fechar
             </button>
           </div>
         )}

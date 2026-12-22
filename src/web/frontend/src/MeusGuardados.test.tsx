@@ -102,10 +102,9 @@ describe('"Os meus guardados"', () => {
     await userEvent.clear(t("dialogo-entrada"));
     await userEvent.type(t("dialogo-entrada"), "Mais uma");
     await userEvent.click(t("dialogo-ok"));
-    // as chaves de i18n desta funcionalidade ainda não têm tradução (de propósito: entram no PR final, docs/PLANO_GUARDADOS.md
-    // §10); o texto do aviso é por isso a própria chave (traduzir() cai nela quando não a encontra) - o que importa aqui é
-    // que o limite recusou o guardado a mais, não o texto em si.
-    await waitFor(() => expect(t("dialogo-texto")).toHaveTextContent("web_guardados_limite"));
+    await waitFor(() =>
+      expect(t("dialogo-texto")).toHaveTextContent(`Já tem ${guardados.MAX_GUARDADOS} guardados`),
+    );
     expect(await guardados.listar()).toHaveLength(guardados.MAX_GUARDADOS);
   });
 
