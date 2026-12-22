@@ -190,16 +190,17 @@ def dados(intervalo: str = "6h", serv: Servico = Depends(service)) -> dict:
     janela, passo = INTERVALOS[intervalo]
     desde = int(time.time()) - janela
     m = serv.metricas
-    return {
-        "intervalo": intervalo,
-        "desde": desde,
-        "passo_s": passo,
-        "sistema": m.serie_sistema(desde, passo),
-        "pedidos": m.serie_pedidos(desde, passo),
-        "eventos": m.serie_eventos(desde, passo),
-        "tabela_pedidos": m.tabela_pedidos(desde),
-        "resumo": m.resumo(desde),
-    }
+    with m.uma_so_descarga():
+        return {
+            "intervalo": intervalo,
+            "desde": desde,
+            "passo_s": passo,
+            "sistema": m.serie_sistema(desde, passo),
+            "pedidos": m.serie_pedidos(desde, passo),
+            "eventos": m.serie_eventos(desde, passo),
+            "tabela_pedidos": m.tabela_pedidos(desde),
+            "resumo": m.resumo(desde),
+        }
 
 
 def paineis_de_outras_tabelas(serv: Servico):

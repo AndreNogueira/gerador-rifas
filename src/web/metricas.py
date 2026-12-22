@@ -14,6 +14,7 @@ desde quando ha dados); com `DATABASE_URL` sobrevivem (ver docs/ADMIN.md e docs/
 from __future__ import annotations
 
 import contextlib
+import contextvars
 import hashlib
 import ipaddress
 import json
@@ -67,12 +68,17 @@ _ESQUEMA = (
 )
 _UPSERT_SISTEMA = ("INSERT INTO sistema VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(ts) DO UPDATE SET cpu=excluded.cpu, mem_srv=excluded.mem_srv, "
                    "mem_motor=excluded.mem_motor, mem_cont=excluded.mem_cont, disco=excluded.disco, sessoes=excluded.sessoes, geracoes=excluded.geracoes")
-_UPSERT_PEDIDOS = ("INSERT INTO pedidos VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(ts, grupo) DO UPDATE SET n=excluded.n, e4=excluded.e4, "
-                   "e5=excluded.e5, soma_ms=excluded.soma_ms, max_ms=excluded.max_ms, hist=excluded.hist")
+# o mesmo minuto gravado duas vezes SOMA na propria base; so o histograma (JSON) ja vai somado (`_gravar`). O CASE serve de maximo nos dois motores
+_UPSERT_PEDIDOS = ("INSERT INTO pedidos VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(ts, grupo) DO UPDATE SET n=pedidos.n+excluded.n, e4=pedidos.e4+excluded.e4, "
+                   "e5=pedidos.e5+excluded.e5, soma_ms=pedidos.soma_ms+excluded.soma_ms, "
+                   "max_ms=CASE WHEN excluded.max_ms > pedidos.max_ms THEN excluded.max_ms ELSE pedidos.max_ms END, hist=excluded.hist")
 INTERVALO_BD_PADRAO_MIN = 60                  # Postgres: de quanto em quanto tempo o buffer vai para a base (a computacao do Neon suspende aos 5 min)
 BUFFER_MAXIMO = 5000                          # ... ou logo que haja tantos registos por gravar
 PAUSA_APOS_FALHA_S = 30                       # sem tentar a base depois de uma falha
+LIMPEZA_CADA_S = 3600                         # de quanto em quanto tempo se apaga o que passou da retencao (nao a cada gravacao)
 BUFFER_LIMITE_FALHAS = 50_000                 # se a base estiver em baixo, o buffer nao cresce sem fim: deita fora o mais antigo
+
+_DESCARGA_FEITA: contextvars.ContextVar[bool] = contextvars.ContextVar("descarga_feita", default=False)      # dentro de `Metricas.uma_so_descarga`
 
 
 class _Sqlite:
@@ -319,6 +325,7 @@ class Metricas:
         self._armazem = _Postgres(url_bd) if url_bd else _Sqlite(caminho)
         self._intervalo_bd_s = max(60.0, float(intervalo_bd_min) * 60)
         self._ultimo_descarrego = float(relogio())
+        self._proxima_limpeza = 0.0                        # a 1.a gravacao de cada arranque limpa; depois, de `LIMPEZA_CADA_S` em `LIMPEZA_CADA_S`
         self.erro_bd = False                               # a ultima operacao na base falhou (o painel avisa)
         self._bloqueado_ate = 0.0                          # depois de uma falha, nao se volta a tentar durante um bocado (nem cada consulta do painel espera)
         self._eventos: list[tuple] = []
@@ -459,7 +466,8 @@ class Metricas:
                     atual[5] = _somar(atual[5], v[5])
 
     def descarregar(self, tudo: bool = False) -> None:
-        """Passa o buffer para a base (os minutos de pedidos ja fechados; todos se `tudo`) e apaga o que passou da retencao."""
+        """Passa o buffer para a base (os minutos de pedidos ja fechados; todos se `tudo`) e, uma vez por hora, apaga o que passou da
+        retencao (tambem sem trafego: `descarregar_periodico` chama isto na mesma). Sem nada para gravar nem para apagar nem toca na base."""
         agora = int(self._agora())
         if agora < self._bloqueado_ate:
             return                                          # a base falhou ha pouco: o buffer fica como esta ate a pausa acabar
@@ -471,10 +479,15 @@ class Metricas:
             for k in fechados:
                 del self._pedidos[k]
             self._ultimo_descarrego = float(self._agora())
+            limpar = agora >= self._proxima_limpeza
+        if not (eventos or amostras or fechados or limpar):
+            return
         with self._trava_bd:
             try:
-                self._com_nova_tentativa(lambda: self._gravar(agora, eventos, amostras, fechados))
+                self._com_nova_tentativa(lambda: self._gravar(agora, eventos, amostras, fechados, limpar))
                 self.erro_bd = False
+                if limpar:
+                    self._proxima_limpeza = agora + LIMPEZA_CADA_S
             except Exception as e:
                 self._armazem.anular()
                 self.erro_bd = True
@@ -483,20 +496,21 @@ class Metricas:
                 log.warning("metricas: nao foi possivel gravar (%s); fica no buffer", type(e).__name__)     # nunca a mensagem: pode ter o endereco da base
                 raise
 
-    def _gravar(self, agora: int, eventos: list, amostras: list, fechados: dict) -> None:
+    def _gravar(self, agora: int, eventos: list, amostras: list, fechados: dict, limpar: bool) -> None:
+        """Numa so transacao e com um numero FIXO de comandos por tabela, haja 1 ou 600 linhas (o Postgres esta noutra maquina: cada ida custa)."""
         db = self._armazem
         db.muitos("INSERT INTO eventos VALUES (?,?,?,?,?,?,?,?)", eventos)
         db.muitos(_UPSERT_SISTEMA, amostras)
-        for (ts, grupo), (n, e4, e5, soma, mx, hist) in fechados.items():
-            antigo = db.executar("SELECT n,e4,e5,soma_ms,max_ms,hist FROM pedidos WHERE ts=? AND grupo=?", (ts, grupo))
-            if antigo:
-                a = antigo[0]
-                n, e4, e5, soma, mx = n + a[0], e4 + a[1], e5 + a[2], soma + a[3], max(mx, a[4])
-                hist = _somar(hist, json.loads(a[5]))
-            db.executar(_UPSERT_PEDIDOS, (ts, grupo, n, e4, e5, soma, mx, json.dumps(hist)))
-        db.executar("DELETE FROM sistema WHERE ts < ?", (agora - RETENCAO_SISTEMA_S,))
-        db.executar("DELETE FROM pedidos WHERE ts < ?", (agora - RETENCAO_SISTEMA_S,))
-        db.executar("DELETE FROM eventos WHERE ts < ?", (agora - RETENCAO_EVENTOS_S,))
+        if fechados:
+            minutos = [ts for ts, _ in fechados]
+            hists = {(ts, grupo): json.loads(h) for ts, grupo, h in db.executar(              # as linhas que estes minutos ja tem na base (quase sempre nenhuma)
+                "SELECT ts, grupo, hist FROM pedidos WHERE ts >= ? AND ts <= ?", (min(minutos), max(minutos))) if (ts, grupo) in fechados}
+            db.muitos(_UPSERT_PEDIDOS, [(*chave, n, e4, e5, soma, mx, json.dumps(_somar(hist, hists[chave]) if chave in hists else hist))
+                                        for chave, (n, e4, e5, soma, mx, hist) in fechados.items()])
+        if limpar:
+            db.executar("DELETE FROM sistema WHERE ts < ?", (agora - RETENCAO_SISTEMA_S,))
+            db.executar("DELETE FROM pedidos WHERE ts < ?", (agora - RETENCAO_SISTEMA_S,))
+            db.executar("DELETE FROM eventos WHERE ts < ?", (agora - RETENCAO_EVENTOS_S,))
         db.confirmar()
 
     def fechar(self) -> None:
@@ -506,10 +520,21 @@ class Metricas:
             self._armazem.fechar()
 
     # ------------------------------------------------------------------ consultas (para o painel)
+    @contextlib.contextmanager
+    def uma_so_descarga(self):
+        """Para um pedido do painel que faz muitas consultas: o buffer vai para a base uma vez, no inicio, e as consultas la dentro ja nao o repetem."""
+        with contextlib.suppress(Exception):
+            self.descarregar(tudo=True)
+        ficha = _DESCARGA_FEITA.set(True)
+        try:
+            yield
+        finally:
+            _DESCARGA_FEITA.reset(ficha)
+
     def _consultar(self, sql: str, args: tuple = (), atualizar: bool = True) -> list[tuple]:
         if self._agora() < self._bloqueado_ate:
             return []                                       # a base esta em baixo: o painel mostra o aviso sem esperar por cada consulta
-        if atualizar:
+        if atualizar and not _DESCARGA_FEITA.get():
             with contextlib.suppress(Exception):
                 self.descarregar(tudo=True)                 # o painel ve sempre o que ja aconteceu (ate o minuto em curso)
         with self._trava_bd:
@@ -525,9 +550,9 @@ class Metricas:
                 log.warning("metricas: consulta falhou (%s)", type(e).__name__)
                 return []                                   # o painel mostra o aviso em vez de partir
 
-    def dados_desde(self) -> int:
+    def dados_desde(self, atualizar: bool = True) -> int:
         """O instante do dado mais antigo (ou o arranque): o painel diz «dados desde…» por causa do disco efemero."""
-        r = self._consultar("SELECT MIN(ts) FROM eventos")
+        r = self._consultar("SELECT MIN(ts) FROM eventos", atualizar=atualizar)
         return int(r[0][0]) if r and r[0][0] is not None else self.arranque
 
     def serie_sistema(self, desde: int, passo: int) -> list[dict]:
@@ -852,7 +877,7 @@ class Metricas:
 
         return {"dias": dias, "fuso_min": desvio // 60, "dias_lista": [(date(1970, 1, 1) + timedelta(days=primeiro + i)).isoformat() for i in range(dias)],
                 "retencao": {"eventos_dias": RETENCAO_EVENTOS_S // 86400, "sistema_dias": RETENCAO_SISTEMA_S // 86400},
-                "dados_desde": self.dados_desde(), "versoes": versoes, "paineis": paineis}
+                "dados_desde": self.dados_desde(atualizar=False), "versoes": versoes, "paineis": paineis}
 
     def _janelas(self, desde: int) -> list[dict]:
         """A largura da JANELA do browser (nao do ecra) por escaloes: mostra quem usa janelas pequenas num ecra grande."""

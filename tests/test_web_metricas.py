@@ -197,6 +197,77 @@ def test_sistema_serie_e_dados_desde(m, relogio):
     assert m.dados_desde() == inicio                                    # o evento `arranque`
 
 
+class Espia:
+    """Conta as idas a base (`executar`/`muitos`) e guarda o SQL de cada uma."""
+    def __init__(self, m, monkeypatch):
+        self.sql: list[str] = []
+        for nome in ("executar", "muitos"):
+            original = getattr(m._armazem, nome)
+
+            def contado(sql, args=(), original=original):
+                self.sql.append(sql)
+                return original(sql, args)
+            monkeypatch.setattr(m._armazem, nome, contado)
+
+    def apagados(self) -> int:
+        return sum(s.startswith("DELETE") for s in self.sql)
+
+
+def test_o_painel_sem_eventos_novos_nao_apaga_nem_grava_nada(m, relogio, monkeypatch):
+    m.evento("sessao", "pt", "premiado", "computador")
+    m.descarregar(tudo=True)
+    espia = Espia(m, monkeypatch)
+    relogio.t += 30                                                     # o painel atualiza-se de 30 em 30 s
+    m.resumo(0)
+    m.serie_pedidos(0, 60)
+    m.dados_desde()
+    m.evolucao(7)
+    assert espia.sql and all(s.startswith("SELECT") for s in espia.sql)
+
+
+def test_um_pedido_do_painel_descarrega_uma_so_vez(m, relogio, monkeypatch):
+    descargas = []
+    original = m.descarregar
+    monkeypatch.setattr(m, "descarregar", lambda tudo=False: descargas.append(tudo) or original(tudo))
+    with m.uma_so_descarga():
+        for _ in range(3):
+            m.evento("sessao", "pt", "premiado", "computador")          # chega trafego a meio das consultas
+            m.resumo(0)
+    assert descargas == [True]
+    assert m.resumo(0)["sessoes"] == 3                                  # fora do bloco volta a ver tudo
+
+
+def test_gravar_muitos_pedidos_faz_sempre_o_mesmo_numero_de_idas_a_base(m, relogio, monkeypatch):
+    m.descarregar(tudo=True)
+    espia = Espia(m, monkeypatch)
+    idas = []
+    for quantos in (1, 600):
+        for i in range(quantos):
+            m.pedido(f"GET /api/{i}", 200, 5)
+        espia.sql.clear()
+        m.descarregar(tudo=True)
+        idas.append(len(espia.sql))
+    assert idas[0] == idas[1] <= 4
+    assert sum(p["n"] for p in m.tabela_pedidos(0)) == 601
+
+
+def test_a_retencao_corre_de_hora_a_hora_mesmo_sem_trafego(m, relogio, monkeypatch):
+    m.evento("sessao", "pt", "premiado", "computador")
+    m.descarregar_periodico()
+    relogio.t += metricas.RETENCAO_EVENTOS_S + 10
+    m.descarregar_periodico()                                           # nada de novo no buffer: apaga o antigo na mesma
+    assert m._armazem.executar("SELECT COUNT(*) FROM eventos")[0][0] == 0
+    espia = Espia(m, monkeypatch)
+    for _ in range(100):                                                # os 50 minutos seguintes, com uma gravacao de 30 em 30 s
+        relogio.t += 30
+        m.amostrar(1, 1, 1, 1, 1, 0, 0)
+        m.descarregar()
+    assert espia.apagados() == 0
+    relogio.t += 3600
+    m.descarregar()
+    assert espia.apagados() == 3
+
+
 def test_retencao_apaga_o_antigo(m, relogio):
     m.evento("sessao", "pt", "x", "computador")
     m.amostrar(1, 1, 1, 1, 1, 0, 0)
