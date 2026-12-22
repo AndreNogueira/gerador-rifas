@@ -96,14 +96,6 @@ def _video_name(lg: str) -> str:
     return "Tutorial em vídeo" if lg == "pt-br" else base
 
 
-def _landing_name(lg: str) -> str:
-    # mesma razao do pt-br do tutorial e do video: "web_lp_nome" ("Rifas numeradas em PDF") nao tem nenhuma palavra que o
-    # glossario de core/ptbr.py mude, e o <title> de "/" saia igual em pt e pt-br (issue #219, M7.title.duplicate_across_urls).
-    # O <h1> da pagina fica igual ao de Portugal de proposito (so o <title> muda), como /video com _video_name.
-    base = _page_name("web_lp_nome")(lg)
-    return "Números de rifa em PDF" if lg == "pt-br" else base
-
-
 def _howto_name(lg: str) -> str:
     base = _page_name("web_comofazer_titulo")(lg)
     return f"{base} grátis" if lg == "pt-br" else base
@@ -126,13 +118,13 @@ def _links_de_ferramentas(lg: str) -> str:
     )
 
 
-def _guias_html(lg: str) -> str:
+def _guias_html(lg: str, menos: tuple[str, ...] = ()) -> str:
     # os guias «como fazer» já não estão no rodapé (vivem num menu do cabeçalho, que só põe as ligações no DOM aberto): são páginas de
     # entrada para os motores de pesquisa, por isso a página inicial (e `/criar`) ligam-as sempre aqui — incluindo o seu próprio índice
     # (`/como-fazer`), que sem isto não tinha nenhuma ligação de entrada. Fica num `<section>` do corpo (nunca num `<nav>`): são ligações
     # contextuais ao conteúdo, não navegação do sítio, e um rastreador só as conta como «in-body» fora de `<nav>`/`<header>`/`<footer>`.
     indice_html = f'<li><a href="{_escaped_path(lg, guias.INDICE)}">{html.escape(_page_name("web_comofazer_titulo")(lg))}</a></li>'
-    guias_html = indice_html + "".join(f'<li><a href="{_escaped_path(lg, caminho)}">{html.escape(guias.guia(nome, lg)["titulo"])}</a></li>' for nome, caminho in guias.CAMINHOS.items())
+    guias_html = indice_html + "".join(f'<li><a href="{_escaped_path(lg, caminho)}">{html.escape(guias.guia(nome, lg)["titulo"])}</a></li>' for nome, caminho in guias.CAMINHOS.items() if nome not in menos)
     guias_html += f'<li><a href="{_escaped_path(lg, "/glossario-de-rifas")}">{html.escape(glossario.dados(lg)["titulo"])}</a></li>'
     return f'<section><h2>{html.escape(_page_name("web_comofazer_titulo")(lg))}</h2><ul>{guias_html}</ul></section>'
 
@@ -175,7 +167,7 @@ def _body_landing(lg: str) -> str:
     )
     casos = "".join(
         f'<li><a href="{_escaped_path(lg, guias.CAMINHOS[nome])}">{html.escape(guias.guia(nome, lg)["titulo"])}</a>: '
-        f'{html.escape(guias.resumo(guias.guia(nome, lg)["intro"]))}</li>'
+        f'{_t(f"web_lp_caso_{nome}")}</li>'
         for nome in guias.PARA_PUBLICOS
     )
     faq_itens = "".join(
@@ -184,13 +176,15 @@ def _body_landing(lg: str) -> str:
     cta = f'<p><a href="{_escaped_path(lg, "/criar")}"><strong>{_t("web_lp_cta")}</strong></a></p>'
     return (
         f"<h1>{_t('web_lp_nome')}</h1><p>{_t('web_lp_texto')}</p>{cta}"
+        f'<p><img src="/landing/folha.webp" alt="{_t("web_lp_img_folha")}" width="640" height="906" fetchpriority="high"></p>'
         f"<section><h2>{_t('web_lp_como_titulo')}</h2><p>{_t('web_lp_como_subtitulo')}</p><ol>{passos}</ol></section>"
+        f"<section><h2>{_t('web_lp_galeria_titulo')}</h2><p>{_t('web_lp_galeria_texto')}</p></section>"
         f"<section><h2>{_t('web_lp_destaques_titulo')}</h2><p>{_t('web_lp_destaques_subtitulo')}</p><ul>{destaques}</ul></section>"
         f"<section><h2>{_t('web_lp_casos_titulo')}</h2><p>{_t('web_lp_casos_subtitulo')}</p><ul>{casos}</ul></section>"
         f'<section><h2>{_t("web_faq")}</h2><ul>{faq_itens}</ul>'
         f'<p><a href="{_escaped_path(lg, "/perguntas-frequentes")}">{_t("web_lp_faq_ver_todas")}</a></p></section>'
         f"<section><h2>{_t('web_lp_cta_final_titulo')}</h2><p>{_t('web_lp_cta_final_texto')}</p>{cta}</section>"
-        f"{_links_de_ferramentas(lg)}{_guias_html(lg)}{_linguas_html(lg)}"
+        f"{_links_de_ferramentas(lg)}{_guias_html(lg, guias.PARA_PUBLICOS)}{_linguas_html(lg)}"
     )
 
 
@@ -453,7 +447,7 @@ class Pagina:
 
 
 ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
-    Pagina("/", "d_landing", _body_landing, _landing_name),
+    Pagina("/", "d_landing", _body_landing, _page_name("web_lp_nome")),
     Pagina("/criar", "d_inicio", _body_home),
     Pagina("/tutorial", "d_tutorial", _body_tutorial, _tutorial_name),
     Pagina("/video", "d_video", _body_video, _video_name),

@@ -2,4 +2,10 @@
 aqui só ficam o nome da língua e as correções por chave (`OVERRIDES`) para o que o glossário não resolve."""
 
 NOME = "Português (Brasil)"
-OVERRIDES: dict[str, str] = {}
+OVERRIDES: dict[str, str] = {
+    # também o <title> de «/»: tem de ser diferente do de Portugal (issue #219) e caber em 65 caracteres
+    "web_lp_nome": "Bilhetes de rifa numerados para imprimir",
+    "web_lp_passo3_b": "Pronto para imprimir e cortar, com até 30 000 números de uma vez.",
+    "web_lp_caso_escolas": "Para o passeio escolar, o material da sala ou a festa de Natal.",
+    "web_lp_caso_clubes": "Para o equipamento, as viagens ou a próxima temporada.",
+}

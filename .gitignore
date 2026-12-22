@@ -39,6 +39,7 @@ app/testes/teste - *.pdf
 
 # resultados dos testes e2e (Playwright)
 test-results/
+test-results-landing/
 videos-gravados/
 playwright-report/
 

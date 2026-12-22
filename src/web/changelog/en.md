@@ -36,6 +36,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **API: request-limit headers** on every response.
 - **Session-expiry warning**: in the "Create" step, a discreet notice warns when only a few minutes are left before expiring from inactivity, with a button to continue without losing your work.
 - **Richer home page**: the landing ("/") gains a 3-step "how it works" section, highlights (verifiable draw, series and colours, 22 languages, no account or watermark), use cases linked to the real guides (schools, associations, clubs, firefighters, parties, churches) and an FAQ summary, before the final call to create your raffle.
+- **Home page with images**: the numbered sheet, a view of the tool in each step and designs from the gallery; shorter text, the 30,000-number limit stated correctly and a final button that stands out.
 
 ## 3.104.0 — 2026-12-04
 

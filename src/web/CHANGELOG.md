@@ -38,6 +38,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **API pública: cabeçalhos de limite de pedidos** (`X-RateLimit-Remaining`, `X-RateLimit-Reset`) em todas as respostas, não só ao chegar ao limite.
 - **Aviso de sessão perto de expirar**: no passo «Criar», um aviso discreto avisa quando faltam poucos minutos por inatividade, com um botão para continuar sem perder o trabalho.
 - **Página inicial mais completa**: a landing («/») ganha secções de «como funciona» em 3 passos, destaques (sorteio verificável, séries e cores, 22 línguas, sem conta nem marca de água), casos de uso ligados aos guias reais (escolas, associações, clubes, bombeiros, festas, igrejas) e um resumo das perguntas frequentes, antes do convite final a criar a rifa.
+- **Página inicial com imagens**: a folha numerada no topo, um recorte da ferramenta em cada passo, oito desenhos da galeria e um bilhete por caso de uso. Os textos ficam mais curtos e diretos, a lista de guias deixa de repetir os dos cartões, o limite de 30 000 números passa a dizer «de uma vez» (dizia «por folha», por engano) e o botão final volta a ver-se bem.
 
 ## 3.104.0 — 2026-12-04
 

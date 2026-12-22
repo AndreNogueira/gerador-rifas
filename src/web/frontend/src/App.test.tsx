@@ -401,8 +401,27 @@ describe("páginas", () => {
     expect(screen.getByText("Sorteio verificável")).toBeInTheDocument();
     await waitFor(() => expect(t("landing-caso-escolas")).toBeInTheDocument());
     expect(t("landing-caso-escolas")).toHaveTextContent("Como fazer uma rifa para a escola");
+    expect(t("landing-caso-escolas")).toHaveTextContent("Para a visita de estudo");
     await waitFor(() => expect(t("landing-faq")).toBeInTheDocument());
     expect(t("landing-faq")).toHaveTextContent("É mesmo gratuito?");
+  });
+
+  it("a landing tem imagens com dimensões fixas, só a do topo se carrega logo, e não repete os guias dos cartões (issue #247)", async () => {
+    window.history.pushState(null, "", "/");
+    abrir();
+    const landing = await screen.findByTestId("landing");
+    await waitFor(() => expect(t("landing-caso-escolas")).toBeInTheDocument());
+    const imagens = [...landing.querySelectorAll("img")];
+    for (const i of imagens) {
+      expect(i).toHaveAttribute("width");
+      expect(i).toHaveAttribute("height");
+    }
+    const logo = imagens.filter((i) => i.getAttribute("loading") !== "lazy");
+    expect(logo.map((i) => i.getAttribute("src"))).toEqual(["/landing/folha.webp"]);
+    expect(logo[0]).toHaveAccessibleName("Folha com cinco bilhetes de rifa numerados de 0001 a 0005");
+    expect(imagens.map((i) => i.getAttribute("src"))).toContain("/landing/passo-1-pt.webp");
+    expect(screen.queryByTestId("indice-escolas")).not.toBeInTheDocument();
+    expect(t("outros-guias-todos")).toHaveAttribute("href", "/como-fazer");
   });
 
   it("o «Acerca de» mostra a versão e o texto comprido do site, sem a linha das bibliotecas do Windows", async () => {

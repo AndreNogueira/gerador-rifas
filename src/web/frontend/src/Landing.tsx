@@ -5,7 +5,44 @@ import { useI18n } from "./i18n";
 import { Ligacao } from "./rota";
 
 // as mesmas de `guias.PARA_PUBLICOS` (src/web/guias/__init__.py): os guias por público, para os cartões de "casos de uso".
-const CASOS_DE_USO = ["escolas", "associacoes", "clubes", "bombeiros", "festas", "igrejas"];
+// O valor é o desenho da galeria que ilustra cada um (`public/landing/bilhete-<id>.webp`, `scripts/gerar_imagens_landing.py`).
+const CASOS_DE_USO: Record<string, string> = {
+  escolas: "escola",
+  associacoes: "festival",
+  clubes: "futebol",
+  bombeiros: "bombeiros",
+  festas: "santos",
+  igrejas: "solidaria",
+};
+const NOMES_DOS_CASOS = Object.keys(CASOS_DE_USO);
+
+/** Os desenhos em destaque (os nomes são próprios e não se traduzem, como em `Galeria.tsx`, que não se importa aqui: é do ficheiro do gerador). */
+const DESENHOS = [
+  { id: "natal", nome: "Natal" },
+  { id: "arraial", nome: "Arraial" },
+  { id: "primavera", nome: "Primavera" },
+  { id: "carnaval", nome: "Carnaval" },
+  { id: "pascoa", nome: "Páscoa" },
+  { id: "halloween", nome: "Halloween" },
+  { id: "magusto", nome: "Magusto" },
+  { id: "cinema", nome: "Cinema" },
+] as const;
+
+/** Um bilhete da galeria. Com dimensões fixas (a página não salta) e `lazy`: só a folha do topo se carrega logo (LCP, issue #225). */
+function Bilhete({ id, alt }: { id: string; alt: string }) {
+  return (
+    <img
+      className="landing-bilhete"
+      src={`/landing/bilhete-${id}.webp`}
+      alt={alt}
+      width={576}
+      height={ALTURA_BILHETE}
+      loading="lazy"
+      decoding="async"
+    />
+  );
+}
+const ALTURA_BILHETE = 167;
 
 /** As 3 primeiras perguntas da FAQ (o mesmo `/api/faq` que `Faq.tsx` usa): um resumo na landing, com ligação a todas. */
 function usePerguntasTeaser(): PerguntaFrequente[] | null {
@@ -30,30 +67,41 @@ function usePerguntasTeaser(): PerguntaFrequente[] | null {
  * `/`: a página inicial (desde o B5b uma landing explicativa com uma chamada a `/criar`, a ferramenta; ver `Gerador.tsx`,
  * agora em "/criar"). Reforçada nas issues #223/#228 a partir da pesquisa de palavras-chave e da maqueta aprovada: hero,
  * «como funciona» em 3 passos, destaques, casos de uso (ligados aos guias reais de `guias.PARA_PUBLICOS`, não a uma lista
- * genérica) e um resumo da FAQ. Sem imagens nem ícones novos (issue #225, LCP): só texto. O título vem de
+ * genérica) e um resumo da FAQ. As imagens (`public/landing/`, `scripts/gerar_imagens_landing.py`) são do próprio produto: a
+ * folha numerada no topo, um recorte da ferramenta por passo (por língua) e desenhos da galeria. O título vem de
  * `/api/textos` (`web_lp_nome`), como as outras páginas (`App.tsx`). O servidor já manda o mesmo conteúdo no HTML estático
  * para quem não corre JavaScript (`seo._body_landing`); esta versão é a que o React monta por cima.
  */
 export function Landing() {
-  const { t } = useI18n();
+  const { t, lingua } = useI18n();
   const { guias } = useGuias();
   const perguntas = usePerguntasTeaser();
-  const casos = guias?.filter((g) => CASOS_DE_USO.includes(g.nome)) ?? [];
+  const casos = guias?.filter((g) => g.nome in CASOS_DE_USO) ?? [];
 
   return (
     <div className="pagina">
       <article className="cartao texto-pagina guia landing" data-testid="landing">
         <header className="landing-hero">
-          <h1>{t("web_lp_nome")}</h1>
-          <p className="texto-longo">{t("web_lp_texto")}</p>
-          <p className="guia-ligacoes">
-            <Ligacao para="/criar" className="botao" data-testid="landing-cta">
-              {t("web_lp_cta")}
-            </Ligacao>
-            <a href="#como-funciona" className="botao secundario">
-              {t("web_lp_ver_como")}
-            </a>
-          </p>
+          <div>
+            <h1>{t("web_lp_nome")}</h1>
+            <p className="texto-longo">{t("web_lp_texto")}</p>
+            <p className="guia-ligacoes">
+              <Ligacao para="/criar" className="botao" data-testid="landing-cta">
+                {t("web_lp_cta")}
+              </Ligacao>
+              <a href="#como-funciona" className="botao secundario">
+                {t("web_lp_ver_como")}
+              </a>
+            </p>
+          </div>
+          <img
+            className="landing-folha"
+            src="/landing/folha.webp"
+            alt={t("web_lp_img_folha")}
+            width={640}
+            height={906}
+            fetchPriority="high"
+          />
         </header>
 
         <section id="como-funciona" className="landing-seccao">
@@ -64,12 +112,40 @@ export function Landing() {
           <ol className="landing-passos">
             {(["1", "2", "3"] as const).map((n) => (
               <li key={n} className={`passo-${n}`}>
+                <img
+                  className="landing-recorte"
+                  src={`/landing/passo-${n}-${lingua}.webp`}
+                  alt=""
+                  width={688}
+                  height={412}
+                  loading="lazy"
+                  decoding="async"
+                />
                 <span className="landing-numero">{n}</span>
                 <h3>{t(`web_lp_passo${n}_t`)}</h3>
                 <p>{t(`web_lp_passo${n}_b`)}</p>
               </li>
             ))}
           </ol>
+        </section>
+
+        <section className="landing-seccao" data-testid="landing-galeria">
+          <div className="landing-titulo-seccao">
+            <h2>{t("web_lp_galeria_titulo")}</h2>
+            <p>{t("web_lp_galeria_texto")}</p>
+          </div>
+          <ul className="landing-galeria">
+            {DESENHOS.map((d) => (
+              <li key={d.id}>
+                <Bilhete id={d.id} alt={d.nome} />
+              </li>
+            ))}
+          </ul>
+          <p className="guia-ligacoes">
+            <Ligacao para="/criar" className="botao secundario">
+              {t("web_lp_galeria_cta")}
+            </Ligacao>
+          </p>
         </section>
 
         <section className="landing-seccao landing-destaques">
@@ -95,8 +171,9 @@ export function Landing() {
           <ul className="landing-grelha landing-grelha-3">
             {casos.map((g) => (
               <li key={g.nome} data-testid={`landing-caso-${g.nome}`}>
+                <Bilhete id={CASOS_DE_USO[g.nome] ?? ""} alt="" />
                 <h3>{g.titulo}</h3>
-                <p>{g.resumo}</p>
+                <p>{t(`web_lp_caso_${g.nome}`)}</p>
                 <Ligacao para={g.caminho}>{t("web_lp_ver_guia")}</Ligacao>
               </li>
             ))}
@@ -143,7 +220,7 @@ export function Landing() {
             {t("mi_sobre")}
           </Ligacao>
         </p>
-        <OutrosGuias menos="" titulo={t("web_comofazer_titulo")} />
+        <OutrosGuias menos={NOMES_DOS_CASOS} titulo={t("web_comofazer_titulo")} />
       </article>
     </div>
   );

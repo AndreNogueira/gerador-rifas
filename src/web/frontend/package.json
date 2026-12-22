@@ -20,7 +20,8 @@
     "lint": "biome check .",
     "e2e": "node scripts/e2e.mjs",
     "videos": "node scripts/videos.mjs",
-    "capturas": "node scripts/capturas.mjs"
+    "capturas": "node scripts/capturas.mjs",
+    "imagens-landing": "node scripts/imagens-landing.mjs"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "5.3.2",

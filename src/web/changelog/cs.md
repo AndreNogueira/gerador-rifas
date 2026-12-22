@@ -36,6 +36,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **API: hlavičky limitu požadavků** ve všech odpovědích.
 - **Upozornění na brzké vypršení relace**: v kroku „Vytvořit“ diskrétní upozornění varuje, když zbývá jen pár minut do vypršení kvůli nečinnosti, s tlačítkem pro pokračování bez ztráty práce.
 - **Podrobnější úvodní stránka**: landing ("/") získává sekci „jak to funguje“ ve 3 krocích, přednosti (ověřitelné losování, série a barvy, 22 jazyků, bez účtu a vodoznaku), případy použití propojené se skutečnými průvodci (školy, spolky, kluby, hasiči, oslavy, kostely) a shrnutí častých dotazů, před závěrečnou výzvou k vytvoření tomboly.
+- **Úvodní stránka s obrázky**: očíslovaný list, pohled na nástroj v každém kroku a návrhy z galerie; kratší texty, správně uvedený limit 30 000 čísel a dobře viditelné tlačítko na konci.
 
 ## 3.104.0 — 2026-12-04
 
