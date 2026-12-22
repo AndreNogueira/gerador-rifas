@@ -56,6 +56,9 @@ TEXTOS = {
              "paragrafos": ["W Twojej przeglądarce (pamięć lokalna) zapisujemy Twoje preferencje: język, motyw, tryb jasny lub ciemny i ostatnie wartości formularza. "
                             "Aby nie powtarzać pracy z roku na rok, plik z cyframi może też zostać w Twojej przeglądarce (nigdy na naszym serwerze); „Wyczyść wszystko” go usuwa. "
                             "Nie używamy plików cookie reklamowych ani śledzących."]},
+            {"titulo": '„Moje zapisane”',
+             "paragrafos": ['Przycisk „Zapisz na następny raz” zapisuje szablon, cyfry i opcje, pod wybraną nazwą, wyłącznie w pana/pani własnej przeglądarce; nigdy nie trafiają na nasz serwer i można je usunąć w dowolnej chwili w tym samym oknie.',
+                            'Jeśli poprosi pan/pani o kod, aby użyć tego samego zapisu na innym urządzeniu, na serwerze zostają tylko opcje (nigdy pliki), przez 90 dni; po tym czasie kod sam przestaje działać.']},
             {"titulo": "Podstawa prawna i przechowywanie",
              "paragrafos": ["Przetwarzamy te dane na podstawie prawnie uzasadnionego interesu w świadczeniu usługi i jej zabezpieczeniu (RODO, art. 6 ust. 1 lit. f). Pliki żyją minuty; "
                             "zbiorcze liczniki nikogo nie identyfikują."]},

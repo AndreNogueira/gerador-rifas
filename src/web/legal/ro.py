@@ -56,6 +56,9 @@ TEXTOS = {
              "paragrafos": ["Păstrăm în browserul dvs. (stocare locală) preferințele: limba, tema vizuală, modul luminos sau întunecat și ultimele valori ale formularului. "
                             "Ca să nu repetați munca de la un an la altul, și fișierul cu cifre poate rămâne în browserul dvs. (niciodată pe serverul nostru); „Șterge tot” îl elimină. "
                             "Nu folosim cookie-uri publicitare sau de urmărire."]},
+            {"titulo": '„Salvările mele”',
+             "paragrafos": ['Butonul „Salvează pentru data viitoare” salvează șablonul, cifrele și opțiunile, sub numele ales, doar în browserul dvs.; nu ajung niciodată pe serverul nostru și le puteți șterge oricând în aceeași fereastră.',
+                            'Dacă cereți un cod pentru a folosi aceeași salvare pe alt dispozitiv, doar opțiunile (niciodată fișierele) rămân pe server, timp de 90 de zile; după acel termen codul încetează singur să mai funcționeze.']},
             {"titulo": "Temei legal și păstrare",
              "paragrafos": ["Prelucrăm aceste date în baza interesului legitim de a furniza serviciul și de a-l menține sigur (RGPD, articolul 6 alineatul 1 litera f). Fișierele durează minute; "
                             "contorizările agregate nu identifică pe nimeni."]},

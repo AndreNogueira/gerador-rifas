@@ -56,6 +56,9 @@ TEXTOS = {
              "paragrafos": ["Vi sparar dina inställningar i din webbläsare (lokal lagring): språk, tema, ljust eller mörkt läge och formulärets senaste värden. "
                             "För att du inte ska upprepa arbetet från år till år kan även siffrofilen finnas kvar i din webbläsare (aldrig på vår server); ”Rensa allt” tar bort den. "
                             "Vi använder inga reklam- eller spårningskakor."]},
+            {"titulo": '”Mina sparade”',
+             "paragrafos": ['Knappen ”Spara till nästa gång” sparar mallen, siffrorna och inställningarna, under det namn du väljer, bara i din egen webbläsare; de når aldrig vår server, och du kan radera dem när som helst i samma fönster.',
+                            'Om du begär en kod för att använda samma sparade inställning på en annan enhet stannar bara inställningarna (aldrig filerna) på servern, i 90 dagar; efter det slutar koden fungera av sig själv.']},
             {"titulo": "Rättslig grund och lagring",
              "paragrafos": ["Vi behandlar uppgifterna med stöd av berättigat intresse att tillhandahålla tjänsten och hålla den säker (GDPR, artikel 6.1 f). Filerna finns i minuter; "
                             "de sammanlagda räkningarna identifierar ingen."]},

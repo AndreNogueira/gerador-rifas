@@ -66,6 +66,11 @@ TEXTOS = {
              "paragrafos": ["Guardamos no seu browser (armazenamento local) as suas preferências: a língua, o tema visual, o modo claro ou escuro e os "
                             "últimos valores do formulário. Para não repetir o trabalho de um ano para o outro, o ficheiro dos algarismos também pode ficar "
                             "guardado no seu browser (nunca no nosso servidor); «Limpar tudo» apaga-o. Não usamos cookies de publicidade nem de seguimento."]},
+            {"titulo": "«Os meus guardados»",
+             "paragrafos": ["O botão «Guardar para a próxima vez» guarda o template, os algarismos e as opções, com o nome que escolher, só no seu "
+                            "próprio browser; nunca chegam ao nosso servidor, e pode apagá-los a qualquer momento na mesma janela.",
+                            "Se pedir um código para usar o mesmo guardado noutro aparelho, só as opções (nunca ficheiros) ficam no servidor, durante 90 "
+                            "dias; passado esse prazo o código deixa de funcionar sozinho."]},
             {"titulo": "Base legal e conservação",
              "paragrafos": ["Tratamos estes dados por interesse legítimo em prestar o serviço e o manter seguro (RGPD, artigo 6.º, n.º 1, alínea f). "
                             "Os ficheiros duram minutos; as contagens agregadas não identificam ninguém."]},

@@ -56,6 +56,9 @@ TEXTOS = {
              "paragrafos": ["Nous conservons dans votre navigateur (stockage local) vos préférences : la langue, le thème visuel, le mode clair ou sombre et les dernières valeurs du formulaire. "
                             "Pour ne pas refaire le travail d'une année à l'autre, le fichier des chiffres peut aussi être gardé dans votre navigateur (jamais sur notre serveur) ; « Tout effacer » le supprime. "
                             "Nous n'utilisons aucun cookie publicitaire ni de suivi."]},
+            {"titulo": '« Mes sauvegardes »',
+             "paragrafos": ["Le bouton « Enregistrer pour la prochaine fois » enregistre le modèle, les chiffres et les options, sous le nom choisi, uniquement dans votre propre navigateur ; ils n'arrivent jamais sur notre serveur, et vous pouvez les supprimer à tout moment dans la même fenêtre.",
+                            'Si vous demandez un code pour utiliser la même sauvegarde sur un autre appareil, seules les options (jamais les fichiers) restent sur le serveur, pendant 90 jours ; passé ce délai, le code cesse de fonctionner tout seul.']},
             {"titulo": "Base légale et conservation",
              "paragrafos": ["Nous traitons ces données au titre de l'intérêt légitime de fournir le service et de le sécuriser (RGPD, article 6, paragraphe 1, point f). Les fichiers durent quelques minutes ; "
                             "les comptages agrégés n'identifient personne."]},
