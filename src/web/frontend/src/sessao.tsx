@@ -73,6 +73,11 @@ interface Contexto {
   expiraEmBreve: boolean;
   /** Pedido leve que renova a sessão (já basta um `GET`: `sessoes.py::tocar()`) e esconde o aviso. */
   renovarSessao: () => Promise<void>;
+  /** O ficheiro do template tal como foi carregado («Guardar para a próxima vez» - guardados.ts); `null` se veio
+   * da galeria/editor/vales/etiquetas (sem ficheiro local) ou ainda não há nenhum. */
+  ficheiroTemplateAtual: () => File | null;
+  /** O ficheiro dos algarismos tal como foi carregado (ou lembrado do F4); `null` se ainda não há nenhum. */
+  ficheiroAlgarismosAtual: () => File | null;
 }
 
 const Ctx = createContext<Contexto | null>(null);
@@ -106,6 +111,10 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   const iniciou = useRef(false);
   const [lembrado, setLembrado] = useState<{ sessao: string; nome: string } | null>(null);
   const tentouLembrar = useRef(new Set<string>());
+  // os ficheiros do template/algarismos tal como foram carregados (para "Guardar para a próxima vez" - guardados.ts);
+  // null quando o template vem de outro sítio (galeria, editor, vales, etiquetas) e não há um ficheiro local para guardar
+  const ultimoTemplate = useRef<File | null>(null);
+  const ultimoAlgarismos = useRef<File | null>(null);
   const [expiraEmBreve, setExpiraEmBreve] = useState(false);
   // quanto falta (em segundos) a contar de quando a sessão chegou, não um alvo absoluto: o relógio do browser não tem de bater certo com o servidor
   const expira = useRef({ restantes: 0, desde: 0 });
@@ -266,8 +275,10 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
         "algarismos",
         () => api.algarismos(sid, f),
         (s) => {
-          if (s.algarismos.estado === "ok") setLembrado({ sessao: s.sessao, nome: f.name });
-          else void esquecerAlgarismos(); // já não serve (ficheiro estragado): não insiste
+          if (s.algarismos.estado === "ok") {
+            setLembrado({ sessao: s.sessao, nome: f.name });
+            ultimoAlgarismos.current = f;
+          } else void esquecerAlgarismos(); // já não serve (ficheiro estragado): não insiste
         },
       );
     });
@@ -281,7 +292,14 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       algarismosLembrados: lembrado && lembrado.sessao === sessao?.sessao ? lembrado.nome : "",
       carregarTemplate: (f) =>
         id.current
-          ? executar("template", () => api.template(id.current as string, f), mostrarErrosDeFicheiros)
+          ? executar(
+              "template",
+              () => api.template(id.current as string, f),
+              (s) => {
+                mostrarErrosDeFicheiros(s);
+                if (s.template.estado !== "erro") ultimoTemplate.current = f;
+              },
+            )
           : Promise.resolve(),
       carregarAlgarismos: (f) =>
         id.current
@@ -291,7 +309,10 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
               (s) => {
                 mostrarErrosDeFicheiros(s);
                 setLembrado(null);
-                if (s.algarismos.estado === "ok") void guardarAlgarismos(f); // para a próxima vez
+                if (s.algarismos.estado === "ok") {
+                  void guardarAlgarismos(f); // para a próxima vez (F4)
+                  ultimoAlgarismos.current = f;
+                }
               },
             )
           : Promise.resolve(),
@@ -309,6 +330,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
               (s) => {
                 mostrarErrosDeFicheiros(s);
                 setLembrado(null);
+                ultimoTemplate.current = null; // não vem de um ficheiro local: nada para "Guardar para a próxima vez"
               },
             )
           : Promise.resolve(),
@@ -320,6 +342,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
               (s) => {
                 mostrarErrosDeFicheiros(s);
                 setLembrado(null);
+                ultimoTemplate.current = null;
                 if (s.template.estado !== "erro") depois?.();
               },
             )
@@ -332,6 +355,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
               (s) => {
                 mostrarErrosDeFicheiros(s);
                 setLembrado(null);
+                ultimoTemplate.current = null;
                 if (s.template.estado !== "erro") depois?.();
               },
             )
@@ -344,6 +368,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
               (s) => {
                 mostrarErrosDeFicheiros(s);
                 setLembrado(null);
+                ultimoTemplate.current = null;
               },
             )
           : Promise.resolve(),
@@ -392,6 +417,8 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
           guardar(null);
           await esquecerAlgarismos(); // «Limpar tudo» apaga também o que ficou neste browser
           setLembrado(null);
+          ultimoTemplate.current = null;
+          ultimoAlgarismos.current = null;
           await novaSessao();
         } catch (e) {
           await falhar(e);
@@ -399,6 +426,8 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       },
       expiraEmBreve,
       renovarSessao,
+      ficheiroTemplateAtual: () => ultimoTemplate.current,
+      ficheiroAlgarismosAtual: () => ultimoAlgarismos.current,
     }),
     [
       sessao,

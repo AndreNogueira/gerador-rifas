@@ -526,6 +526,7 @@ export class ServidorFalso {
   problemasEnviados: unknown[] = [];
   problemaErro = "";
   partilhados = new Map<string, unknown>();
+  codigosGuardados = new Map<string, unknown>();
   logotipoErro = "";
   temContacto = false;
   temQr = false;
@@ -759,6 +760,22 @@ export class ServidorFalso {
         ],
         video: "",
       });
+    if (url === "/api/guardados/codigo" && metodo === "POST") {
+      const c = corpo as { nome?: string };
+      if (!c.nome || c.nome.length > 60)
+        return this.responder({ detail: "Nome do guardado inválido.", tipo: "aviso" }, 422);
+      const codigo = `gcd${this.codigosGuardados.size}xyzxyz`;
+      this.codigosGuardados.set(codigo, corpo);
+      return this.responder({ codigo });
+    }
+    if (url.startsWith("/api/guardados/codigo/")) {
+      const d = this.codigosGuardados.get(decodeURIComponent(url.slice("/api/guardados/codigo/".length))) as
+        | ({ nome: string } & Record<string, string>)
+        | undefined;
+      if (!d) return this.responder({ detail: "Código inválido ou expirado.", tipo: "aviso" }, 404);
+      const { nome, ...opcoes } = d;
+      return this.responder({ nome, opcoes });
+    }
     if (url === "/api/editor/partilhar" && init?.method === "POST") {
       const id = `abc${this.partilhados.size}xyzxyz`;
       this.partilhados.set(id, corpo);
