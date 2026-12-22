@@ -68,6 +68,8 @@ export interface Sessao {
   avisos: string[];
   /** O nome do logótipo carregado ("" = nenhum). */
   logotipo: string;
+  /** Segundos até a sessão expirar por inatividade (issue #238). */
+  expira_em: number;
   trabalho: Trabalho;
 }
 

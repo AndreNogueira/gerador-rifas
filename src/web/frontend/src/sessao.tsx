@@ -26,6 +26,8 @@ export type Ocupado = "template" | "algarismos" | "logotipo" | "previa" | "gerar
 const CHAVE = "rifas.sessao";
 const A_CORRER = ["a_gerar", "a_cancelar"];
 const INTERVALO_MS = 500;
+const AVISO_EXPIRA_S = 5 * 60; // avisar quando faltarem 5 minutos para a sessão expirar (issue #238)
+const VERIFICAR_EXPIRA_MS = 20_000;
 
 /** Os campos que mudam a página final: o nome do ficheiro e o tamanho máximo de cada um não contam. */
 export const chaveDaPrevia = (c: Campos): string => JSON.stringify({ ...c, nome: "", max_ficheiro: "" });
@@ -67,6 +69,10 @@ interface Contexto {
   algarismosLembrados: string;
   /** «Limpar tudo»: apaga os ficheiros no servidor e começa uma sessão nova. */
   limpar: () => Promise<void>;
+  /** Faltam poucos minutos para a sessão expirar por inatividade (issue #238): mostrar o aviso de continuar. */
+  expiraEmBreve: boolean;
+  /** Pedido leve que renova a sessão (já basta um `GET`: `sessoes.py::tocar()`) e esconde o aviso. */
+  renovarSessao: () => Promise<void>;
 }
 
 const Ctx = createContext<Contexto | null>(null);
@@ -100,6 +106,9 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   const iniciou = useRef(false);
   const [lembrado, setLembrado] = useState<{ sessao: string; nome: string } | null>(null);
   const tentouLembrar = useRef(new Set<string>());
+  const [expiraEmBreve, setExpiraEmBreve] = useState(false);
+  // quanto falta (em segundos) a contar de quando a sessão chegou, não um alvo absoluto: o relógio do browser não tem de bater certo com o servidor
+  const expira = useRef({ restantes: 0, desde: 0 });
 
   /** Troca o estado pelo que o servidor devolveu (com o registo completo, no idioma do pedido). */
   const aplicar = useCallback((s: Sessao) => {
@@ -109,6 +118,8 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
     setSessao(s);
     setRegisto(s.trabalho.registo);
     setErroPrevia("");
+    expira.current = { restantes: s.expira_em, desde: Date.now() };
+    setExpiraEmBreve(false);
   }, []);
 
   const novaSessao = useCallback(async () => aplicar(await api.criarSessao()), [aplicar]);
@@ -195,6 +206,28 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       clearTimeout(temporizador);
     };
   }, [rodando, idSessao, aviso, falhar]);
+
+  // ---- perto de expirar por inatividade (issue #238): só conta a partir do relógio local, sem pedir nada ao servidor
+  useEffect(() => {
+    if (!idSessao) return;
+    const verificar = () => {
+      const passados = (Date.now() - expira.current.desde) / 1000;
+      const restantes = expira.current.restantes - passados;
+      setExpiraEmBreve(restantes > 0 && restantes <= AVISO_EXPIRA_S);
+    };
+    verificar();
+    const intervalo = setInterval(verificar, VERIFICAR_EXPIRA_MS);
+    return () => clearInterval(intervalo);
+  }, [idSessao]);
+
+  const renovarSessao = useCallback(async () => {
+    if (!id.current) return;
+    try {
+      aplicar(await api.sessao(id.current));
+    } catch (e) {
+      await falhar(e);
+    }
+  }, [aplicar, falhar]);
 
   // ---- ações
   const executar = useCallback(
@@ -364,6 +397,8 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
           await falhar(e);
         }
       },
+      expiraEmBreve,
+      renovarSessao,
     }),
     [
       sessao,
@@ -379,6 +414,8 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       t,
       falhar,
       novaSessao,
+      expiraEmBreve,
+      renovarSessao,
     ],
   );
 

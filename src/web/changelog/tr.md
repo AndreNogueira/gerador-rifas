@@ -33,6 +33,7 @@
 - **Kağıt sayfa tahmini**, oluşturmadan önce özette.
 - **Lisans uyarısı**, oluşturucunun ilk adımında.
 - **API: istek sınırı başlıkları** tüm yanıtlarda.
+- **Oturum süresi dolmak üzere uyarısı**: "Oluştur" adımında, hareketsizlik nedeniyle süre dolmasına birkaç dakika kala göze çarpmayan bir uyarı görünür; çalışmayı kaybetmeden devam etmek için bir düğme sunar.
 
 ## 3.104.0 — 2026-12-04
 

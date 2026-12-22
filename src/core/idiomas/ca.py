@@ -643,4 +643,6 @@ T = {
     "web_calendario_manha": "Matí",
     "web_calendario_tarde": "Tarda",
     "web_calendario_nao_conta": "No compta (festiu/interrupció)",
+    "web_sessao_a_expirar": "La sessió caducarà aviat per inactivitat.",
+    "web_sessao_continuar": "Continuar la sessió",
 }

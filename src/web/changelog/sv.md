@@ -33,6 +33,7 @@
 - **Uppskattning av pappersark** i sammanfattningen, innan generering.
 - **Licensmeddelande** i generatorns första steg.
 - **API: rubriker för förfrågningsgräns** i alla svar.
+- **Varning om snart utgången session**: i steget "Skapa" varnar en diskret notis när bara några minuter återstår innan sessionen upphör på grund av inaktivitet, med en knapp för att fortsätta utan att förlora arbetet.
 
 ## 3.104.0 — 2026-12-04
 

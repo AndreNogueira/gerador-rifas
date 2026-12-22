@@ -33,6 +33,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Paper sheet estimate** in the summary, before generating.
 - **Licence notice** in the generator's first step.
 - **API: request-limit headers** on every response.
+- **Session-expiry warning**: in the "Create" step, a discreet notice warns when only a few minutes are left before expiring from inactivity, with a button to continue without losing your work.
 
 ## 3.104.0 — 2026-12-04
 

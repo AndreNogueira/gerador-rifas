@@ -511,6 +511,7 @@ export class ServidorFalso {
       previa: null,
       avisos: [],
       logotipo: "",
+      expira_em: 3600,
       trabalho: trabalhoLivre(),
     };
     this.sessoes.set(id, s);

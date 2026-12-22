@@ -33,6 +33,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Odhad počtu listů papíru** v souhrnu, před vygenerováním.
 - **Upozornění na licenci** v prvním kroku generátoru.
 - **API: hlavičky limitu požadavků** ve všech odpovědích.
+- **Upozornění na brzké vypršení relace**: v kroku „Vytvořit“ diskrétní upozornění varuje, když zbývá jen pár minut do vypršení kvůli nečinnosti, s tlačítkem pro pokračování bez ztráty práce.
 
 ## 3.104.0 — 2026-12-04
 

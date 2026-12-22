@@ -33,6 +33,7 @@
 - **Schätzung der Papierbögen** in der Zusammenfassung, vor dem Erzeugen.
 - **Lizenzhinweis** im ersten Schritt des Generators.
 - **API: Anfragelimit-Header** in allen Antworten.
+- **Hinweis vor Sitzungsablauf**: im Schritt „Erstellen“ warnt ein dezenter Hinweis, wenn nur noch wenige Minuten bis zum Ablauf wegen Inaktivität bleiben, mit einer Schaltfläche, um fortzufahren, ohne die Arbeit zu verlieren.
 
 ## 3.104.0 — 2026-12-04
 

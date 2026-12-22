@@ -229,7 +229,8 @@ def vista(s: SessaoEstado, lg: str, pasta: Path, desde: int = 0) -> Sessao:
         tem_modelo=tem_modelo, modelo_url=f"/api/sessoes/{s.id}/modelo.pdf" if tem_modelo else "",
         previa=PreviaInfo(n=s.previa_n, titulo=i18n.traduzir(s.previa_titulo[0], lg, **s.previa_titulo[1]),
                           url=f"/api/sessoes/{s.id}/previa.pdf?n={s.previa_n}") if s.previa_titulo else None,
-        avisos=avisos, logotipo=s.logo_nome, trabalho=_trabalho(s, lg, desde, pasta))
+        avisos=avisos, logotipo=s.logo_nome, expira_em=max(0, int(s.ultimo + config.validade_min() * 60 - time.time())),
+        trabalho=_trabalho(s, lg, desde, pasta))
 
 
 # ====================================================================== o formulario: folha, resumo, confirmacao

@@ -33,6 +33,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Estimació de fulls de paper** al resum, abans de generar.
 - **Avís de la llicència** al primer pas del generador.
 - **API: capçaleres de límit de peticions** a totes les respostes.
+- **Avís de sessió a punt de caducar**: al pas «Crear», un avís discret adverteix quan falten pocs minuts per caducar per inactivitat, amb un botó per continuar sense perdre la feina.
 
 ## 3.104.0 — 2026-12-04
 

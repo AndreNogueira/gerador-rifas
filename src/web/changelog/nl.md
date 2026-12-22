@@ -33,6 +33,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Schatting van papiervellen** in de samenvatting, vóór het genereren.
 - **Vergunningsmelding** in de eerste stap van de generator.
 - **API: verzoeklimiet-headers** in alle antwoorden.
+- **Melding over bijna verlopen sessie**: in de stap "Maken" waarschuwt een discrete melding wanneer er nog maar enkele minuten resten voor verval door inactiviteit, met een knop om door te gaan zonder werk te verliezen.
 
 ## 3.104.0 — 2026-12-04
 

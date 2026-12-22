@@ -643,4 +643,6 @@ T = {
     "web_calendario_manha": "Ранок",
     "web_calendario_tarde": "День",
     "web_calendario_nao_conta": "Не враховується (свято/перерва)",
+    "web_sessao_a_expirar": "Ваша сесія скоро закінчиться через бездіяльність.",
+    "web_sessao_continuar": "Продовжити сесію",
 }

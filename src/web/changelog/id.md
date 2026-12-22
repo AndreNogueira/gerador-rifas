@@ -33,6 +33,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Perkiraan lembar kertas** pada ringkasan, sebelum membuat.
 - **Pemberitahuan lisensi** pada langkah pertama generator.
 - **API: header batas permintaan** pada semua respons.
+- **Peringatan sesi akan segera berakhir**: pada langkah "Buat", peringatan diskret muncul saat tersisa beberapa menit sebelum berakhir karena tidak aktif, dengan tombol untuk melanjutkan tanpa kehilangan pekerjaan.
 
 ## 3.104.0 — 2026-12-04
 

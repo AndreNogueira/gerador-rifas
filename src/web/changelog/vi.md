@@ -33,6 +33,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Ước tính số tờ giấy** trong phần tóm tắt, trước khi tạo.
 - **Thông báo về giấy phép** ở bước đầu tiên của trình tạo.
 - **API: tiêu đề giới hạn yêu cầu** trong mọi phản hồi.
+- **Cảnh báo phiên sắp hết hạn**: ở bước "Tạo", một cảnh báo kín đáo xuất hiện khi chỉ còn vài phút trước khi hết hạn do không hoạt động, kèm theo nút để tiếp tục mà không mất công việc.
 
 ## 3.104.0 — 2026-12-04
 

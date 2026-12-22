@@ -6513,6 +6513,27 @@ CHAVES: dict[str, dict[str, str]] = {
         "ru": "Не считается (праздник/перерыв)", "tr": "Sayılmaz (tatil/ara)", "zh": "不计入（假日/中断）",
         "ja": "対象外（休日・中断）", "ko": "포함 안 됨(공휴일/중단)", "hi": "नहीं गिना जाता (छुट्टी/अवकाश)",
     },
+    "web_sessao_a_expirar": {
+        "pt": "A sua sessão vai expirar em breve por inatividade.",
+        "en": "Your session will expire soon due to inactivity.",
+        "es": "Su sesión caducará pronto por inactividad.", "fr": "Votre session va bientôt expirer par inactivité.",
+        "de": "Ihre Sitzung läuft wegen Inaktivität bald ab.", "it": "La sessione sta per scadere per inattività.",
+        "nl": "Uw sessie verloopt binnenkort wegens inactiviteit.", "pl": "Sesja wkrótce wygaśnie z powodu braku aktywności.",
+        "sv": "Din session upphör snart på grund av inaktivitet.", "cs": "Vaše relace brzy vyprší kvůli nečinnosti.",
+        "ro": "Sesiunea dumneavoastră va expira în curând din cauza inactivității.",
+        "el": "Η συνεδρία σας θα λήξει σύντομα λόγω αδράνειας.", "ru": "Ваша сессия скоро истечёт из-за бездействия.",
+        "tr": "Oturumunuz hareketsizlik nedeniyle yakında sona erecek.", "zh": "由于长时间未操作，您的会话即将过期。",
+        "ja": "操作がないため、まもなくセッションが期限切れになります。", "ko": "활동이 없어 세션이 곧 만료됩니다.",
+        "hi": "निष्क्रियता के कारण आपका सत्र जल्द ही समाप्त हो जाएगा।",
+    },
+    "web_sessao_continuar": {
+        "pt": "Continuar sessão", "en": "Keep session active", "es": "Mantener la sesión",
+        "fr": "Prolonger la session", "de": "Sitzung fortsetzen", "it": "Mantieni la sessione",
+        "nl": "Sessie voortzetten", "pl": "Przedłuż sesję", "sv": "Fortsätt sessionen",
+        "cs": "Pokračovat v relaci", "ro": "Continuă sesiunea", "el": "Συνέχιση συνεδρίας",
+        "ru": "Продлить сессию", "tr": "Oturumu sürdür", "zh": "继续会话", "ja": "セッションを続ける",
+        "ko": "세션 유지", "hi": "सत्र जारी रखें",
+    },
 }
 
 

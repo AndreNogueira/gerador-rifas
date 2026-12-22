@@ -33,6 +33,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Estimarea colilor de hârtie** în rezumat, înainte de generare.
 - **Notificare despre licență** în primul pas al generatorului.
 - **API: anteturi de limită a cererilor** în toate răspunsurile.
+- **Avertisment privind expirarea sesiunii**: la pasul „Creează”, un avertisment discret avertizează când mai rămân doar câteva minute până la expirare din cauza inactivității, cu un buton pentru a continua fără a pierde lucrul.
 
 ## 3.104.0 — 2026-12-04
 

@@ -643,4 +643,6 @@ T = {
     "web_calendario_manha": "Pagi",
     "web_calendario_tarde": "Siang",
     "web_calendario_nao_conta": "Tidak dihitung (libur/jeda)",
+    "web_sessao_a_expirar": "Sesi Anda akan segera berakhir karena tidak aktif.",
+    "web_sessao_continuar": "Lanjutkan sesi",
 }

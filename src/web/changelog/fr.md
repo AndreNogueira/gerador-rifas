@@ -33,6 +33,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Estimation des feuilles de papier** dans le résumé, avant de générer.
 - **Avis sur la licence** à la première étape du générateur.
 - **API : en-têtes de limite de requêtes** sur toutes les réponses.
+- **Avertissement de session sur le point d'expirer** : à l'étape « Créer », un avis discret prévient quand il ne reste que quelques minutes avant expiration par inactivité, avec un bouton pour continuer sans perdre le travail.
 
 ## 3.104.0 — 2026-12-04
 

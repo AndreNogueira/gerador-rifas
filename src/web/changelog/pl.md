@@ -33,6 +33,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Szacunek liczby arkuszy papieru** w podsumowaniu, przed generowaniem.
 - **Informacja o licencji** w pierwszym kroku generatora.
 - **API: nagłówki limitu żądań** we wszystkich odpowiedziach.
+- **Ostrzeżenie o wygasającej sesji**: w kroku „Utwórz” dyskretne powiadomienie ostrzega, gdy do wygaśnięcia z powodu braku aktywności zostało kilka minut, z przyciskiem umożliwiającym kontynuację bez utraty pracy.
 
 ## 3.104.0 — 2026-12-04
 

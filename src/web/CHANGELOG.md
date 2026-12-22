@@ -35,6 +35,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Estimativa de folhas de papel**: o resumo, antes de gerar, passa a dizer quantas folhas A4 o lote vai usar (só no modo folha, sem template).
 - **Aviso da licença**: o primeiro passo do gerador mostra agora um lembrete para confirmar a licença da rifa junto da autoridade competente.
 - **API pública: cabeçalhos de limite de pedidos** (`X-RateLimit-Remaining`, `X-RateLimit-Reset`) em todas as respostas, não só ao chegar ao limite.
+- **Aviso de sessão perto de expirar**: no passo «Criar», um aviso discreto avisa quando faltam poucos minutos por inatividade, com um botão para continuar sem perder o trabalho.
 
 ## 3.104.0 — 2026-12-04
 

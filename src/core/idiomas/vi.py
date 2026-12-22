@@ -643,4 +643,6 @@ T = {
     "web_calendario_manha": "Sáng",
     "web_calendario_tarde": "Chiều",
     "web_calendario_nao_conta": "Không tính (ngày nghỉ/gián đoạn)",
+    "web_sessao_a_expirar": "Phiên của bạn sắp hết hạn do không hoạt động.",
+    "web_sessao_continuar": "Tiếp tục phiên",
 }

@@ -76,6 +76,7 @@ class Sessao(BaseModel):
     previa: PreviaInfo | None = None
     avisos: list[str] = []         # avisos da analise do template (letras diferentes, DPI baixo...)
     logotipo: str = ""             # o nome do logotipo carregado ("" = nenhum)
+    expira_em: int = 0             # segundos até a sessão expirar por inatividade (JOB_TTL_MIN)
     trabalho: TrabalhoEstado
 
 

@@ -33,6 +33,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Stima dei fogli di carta** nel riepilogo, prima di generare.
 - **Avviso sulla licenza** nel primo passo del generatore.
 - **API: intestazioni di limite di richieste** in tutte le risposte.
+- **Avviso di sessione in scadenza**: nel passaggio «Crea», un avviso discreto avvisa quando mancano pochi minuti alla scadenza per inattività, con un pulsante per continuare senza perdere il lavoro.
 
 ## 3.104.0 — 2026-12-04
 

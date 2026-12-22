@@ -444,6 +444,7 @@ describe("sessão devolvida pelo servidor", () => {
       [
         "algarismos",
         "avisos",
+        "expira_em",
         "info",
         "logotipo",
         "modelo_url",
