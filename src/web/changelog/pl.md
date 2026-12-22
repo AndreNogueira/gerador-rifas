@@ -39,7 +39,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Strona główna z obrazami**: numerowany arkusz, widok narzędzia przy każdym kroku i wzory z galerii; krótsze teksty, poprawnie podany limit 30 000 numerów i dobrze widoczny przycisk na końcu. Obrazy pojawiają się w wybranym języku (także przykładowe losy i obraz widoczny przy udostępnianiu linku), a na stronie można udostępnić ją w mediach społecznościowych i zostawić komentarz.
 
 ### Naprawione
-- **Losy z galerii w wybranym języku**: „Nr”, „Imię:”, „Tel.:” i tekst przykładowy były zawsze po portugalsku. Litery „Đ”, „Ď” i „ď” nie drukują się już jako kwadrat.
+- **Losy z galerii w wybranym języku**: „Nr”, „Imię:”, „Tel.:” i tekst przykładowy były zawsze po portugalsku. Litery „Đ”, „Ď” i „ď” nie drukują się już jako kwadrat. Miniatury w wyborze wzorów też zmieniają się wraz z językiem.
 
 ## 3.104.0 — 2026-12-04
 

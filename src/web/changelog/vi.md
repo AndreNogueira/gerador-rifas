@@ -39,7 +39,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Trang chủ có hình ảnh**: tờ vé đã đánh số, hình công cụ ở từng bước và các thiết kế trong thư viện; nội dung ngắn hơn, giới hạn 30.000 số được nêu đúng và nút cuối trang dễ thấy. Hình ảnh hiển thị theo ngôn ngữ đã chọn (kể cả vé mẫu và hình hiện ra khi chia sẻ liên kết), và có chỗ để chia sẻ lên mạng xã hội và để lại bình luận.
 
 ### Đã sửa
-- **Vé trong thư viện theo ngôn ngữ đã chọn**: "Số", "Tên:", "ĐT:" và văn bản mẫu trước đây luôn bằng tiếng Bồ Đào Nha. Các chữ "Đ", "Ď" và "ď" không còn in thành ô vuông.
+- **Vé trong thư viện theo ngôn ngữ đã chọn**: "Số", "Tên:", "ĐT:" và văn bản mẫu trước đây luôn bằng tiếng Bồ Đào Nha. Các chữ "Đ", "Ď" và "ď" không còn in thành ô vuông. Hình thu nhỏ trong phần chọn mẫu cũng thay đổi theo ngôn ngữ.
 
 ## 3.104.0 — 2026-12-04
 

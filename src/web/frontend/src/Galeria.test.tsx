@@ -79,7 +79,7 @@ describe("galeria de templates (M4)", () => {
     expect(botao).toHaveAttribute("role", "combobox");
     expect(botao).toHaveAttribute("aria-expanded", "false");
     expect(botao).toHaveTextContent("Bosque");
-    expect(botao.querySelector("img")?.getAttribute("src")).toBe("/galeria/bosque.webp");
+    expect(botao.querySelector("img")?.getAttribute("src")).toBe("/galeria/bosque-pt.webp");
     expect(screen.queryByRole("listbox")).toBeNull();
     await userEvent.click(botao);
     expect(botao).toHaveAttribute("aria-expanded", "true");
@@ -87,13 +87,13 @@ describe("galeria de templates (M4)", () => {
     expect(opcoes).toHaveLength(DESENHOS.length);
     expect(opcoes.map((o) => o.textContent)).toEqual(DESENHOS.map((d) => d.nome));
     for (const [i, d] of DESENHOS.entries()) {
-      expect(opcoes[i]?.querySelector("img")?.getAttribute("src")).toBe(`/galeria/${d.id}.webp`);
+      expect(opcoes[i]?.querySelector("img")?.getAttribute("src")).toBe(`/galeria/${d.id}-pt.webp`);
       expect(opcoes[i]).toHaveAttribute("aria-selected", String(d.id === "bosque"));
     }
     await userEvent.click(within(screen.getByRole("listbox")).getByRole("option", { name: "Praia" }));
     expect(screen.queryByRole("listbox")).toBeNull(); // fecha ao escolher
     expect(botao).toHaveTextContent("Praia");
-    expect(botao.querySelector("img")?.getAttribute("src")).toBe("/galeria/praia.webp");
+    expect(botao.querySelector("img")?.getAttribute("src")).toBe("/galeria/praia-pt.webp");
     await waitFor(() => expect(previas().some((p) => p.url.includes("desenho=praia"))).toBe(true));
   });
 

@@ -39,7 +39,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Home page with images**: the numbered sheet, a view of the tool in each step and designs from the gallery; shorter text, the 30,000-number limit stated correctly and a final button that stands out. The images follow the chosen language (sample tickets and the picture shown when the link is shared too), and there is a place to share on social media and leave a comment.
 
 ### Fixed
-- **Gallery tickets in the chosen language**: "No.", "Name:", "Tel.:" and the sample text always came out in Portuguese. The letters "Đ", "Ď" and "ď" no longer print as a square.
+- **Gallery tickets in the chosen language**: "No.", "Name:", "Tel.:" and the sample text always came out in Portuguese. The letters "Đ", "Ď" and "ď" no longer print as a square. The thumbnails in the design picker follow the language too.
 
 ## 3.104.0 — 2026-12-04
 

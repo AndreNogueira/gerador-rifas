@@ -39,7 +39,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Page d'accueil avec des images** : la feuille numérotée, une vue de l'outil à chaque étape et des dessins de la galerie ; textes plus courts, limite de 30 000 numéros correctement indiquée et bouton final bien visible. Les images s'affichent dans la langue choisie (y compris les tickets d'exemple et l'image visible lors du partage du lien), et un espace permet de partager sur les réseaux sociaux et de laisser un commentaire.
 
 ### Corrigé
-- **Tickets de la galerie dans la langue choisie** : « N° », « Nom : », « Tél. : » et le texte d'exemple sortaient toujours en portugais. Les lettres « Đ », « Ď » et « ď » ne s'impriment plus sous forme de carré.
+- **Tickets de la galerie dans la langue choisie** : « N° », « Nom : », « Tél. : » et le texte d'exemple sortaient toujours en portugais. Les lettres « Đ », « Ď » et « ď » ne s'impriment plus sous forme de carré. Les miniatures du sélecteur de modèles suivent aussi la langue.
 
 ## 3.104.0 — 2026-12-04
 

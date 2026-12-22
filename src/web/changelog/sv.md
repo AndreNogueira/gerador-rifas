@@ -39,7 +39,7 @@
 - **Startsida med bilder**: det numrerade arket, en vy av verktyget i varje steg och designer ur galleriet; kortare texter, gränsen på 30 000 nummer rätt angiven och en sista knapp som syns bra. Bilderna visas på det valda språket (även exempellotterna och bilden som syns när länken delas), och det finns en plats för att dela i sociala medier och lämna en kommentar.
 
 ### Åtgärdat
-- **Galleriets lotter på det valda språket**: ”Nr”, ”Namn:”, ”Tel.:” och exempeltexten kom alltid på portugisiska. Bokstäverna ”Đ”, ”Ď” och ”ď” skrivs inte längre ut som en ruta.
+- **Galleriets lotter på det valda språket**: ”Nr”, ”Namn:”, ”Tel.:” och exempeltexten kom alltid på portugisiska. Bokstäverna ”Đ”, ”Ď” och ”ď” skrivs inte längre ut som en ruta. Miniatyrerna i designväljaren följer också språket.
 
 ## 3.104.0 — 2026-12-04
 
