@@ -18,18 +18,30 @@ a experimentar).
    ```
 3. Listar (`GET /api/admin/chaves`: prefixo e uso de hoje, nunca o segredo) e revogar (`DELETE /api/admin/chaves/<id>`, vale logo).
 
-### Pedir uma chave sem contactar o dono primeiro (`POST /signup`)
+### Pedir uma chave sem contactar o dono (`POST /signup` e `POST /signup/claim`)
 
-Quem quer uma chave pode pedi-la sem `X-API-Key` nenhuma:
+Sem `X-API-Key`, sem conta e sem e-mail (não se recolhe nenhum contacto):
 
 ```
 curl -H "Content-Type: application/json" -d '{"name":"Associação X"}' https://<site>/api/v1/signup
+# 201 -> {"id": "...", "claim_secret": "rcs_...", ...}        guardar o claim_secret: só aparece aqui
+curl -H "Content-Type: application/json" -d '{"claim_secret":"rcs_..."}' https://<site>/api/v1/signup/claim
+# 202 -> {"state": "pending", ...}                            ainda à espera do dono
+# 200 -> {"state": "approved", "api_key": "rk_...", ...}      aprovado: a chave, uma única vez
 ```
 
-Fica um pedido pendente (limite de 5 pedidos/minuto por IP) para o dono decidir no painel (secção "Chaves da API
-pública", pedidos por decidir): aprovar cria a chave de verdade com uma quota (por omissão 2000 números/dia) e
-mostra-a uma vez só; recusar não cria nada. Não há entrega automática da chave — quem pediu tem de ser contactado
-pelo dono por fora.
+1. O pedido fica pendente e o dono decide no painel (secção «Chaves da API pública», pedidos por decidir).
+2. **Aprovar** fixa a quota (por omissão 2000 números/dia) mas **não cria nem mostra a chave**: o dono não tem nada a entregar. Recusar também não cria nada.
+3. A chave **nasce no levantamento** e segue logo nessa resposta. Nunca esteve em claro na base: guarda-se só o SHA-256 da chave e, até ao levantamento,
+   o do `claim_secret` (tabela `api_levantamentos`). A partir daí aparece em «Chaves ativas» e pode ser revogada.
+
+- `404` igual para tudo o resto: segredo errado, pedido recusado, chave já levantada ou prazo passado (90 dias a contar do pedido). O `id` do pedido é só uma
+  referência e não dá acesso a nada.
+- Se a resposta com a chave se perder pelo caminho, não há segunda via: o dono revoga essa chave e faz-se outro pedido.
+- Aprovar e levantar são transações: dois pedidos ao mesmo tempo nunca dão duas chaves e uma falha a meio não deixa nada por metade.
+- Limites por IP: `/signup` 5 por minuto e 5 por hora (30 por hora no site todo); `/signup/claim` 10 por minuto. Respostas com `Cache-Control: no-store`.
+- **Pedidos feitos antes de existir o `claim_secret`**: ao aprová-los a chave cria-se logo e aparece uma vez no painel, como dantes, para o dono a entregar.
+- **Criar uma chave à mão** (acima) continua igual: a chave aparece uma vez ao dono.
 
 ## Fluxo de quem usa
 

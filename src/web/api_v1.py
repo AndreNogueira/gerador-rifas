@@ -29,7 +29,7 @@ from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field
 
 from . import VERSAO, callback, config, entradas_http, rotas
-from .chaves_api import InfoChave
+from .chaves_api import DIAS_PEDIDO, InfoChave
 from .limites import ler_corpo
 from .modelos import Campos, ErroApi
 from .sessoes import _ficheiros, ler_progresso, texto_de_erro, trabalho_dos_campos
@@ -44,12 +44,15 @@ Generate **several raffle-ticket jobs at once** from a single template (a *batch
 4. `GET /batches/{id}/download` (a ZIP with every PDF) or `GET /batches/{id}/items/{n}/download`.
 5. `DELETE /batches/{id}` when you are done (otherwise everything is deleted after 30 minutes without activity).
 
-Authenticate with the `X-API-Key` header. Keys are issued by the service owner. Limits (per key): requests per minute, numbers per day,
+**Getting a key** (no account, no e-mail): `POST /signup` returns a `claim_secret` — shown only once, so keep it. A person reviews the request; try
+`POST /signup/claim` with that secret from time to time. While the request waits you get `202`; once approved, you get the key, **a single time**.
+
+Authenticate with the `X-API-Key` header. Limits (per key): requests per minute, numbers per day,
 items and numbers per batch, active batches. The server generates **one job at a time**: your items wait their turn behind the website's users
 (`queued` state). Messages about the template or the numbers are returned in the language of the `X-Lingua` (or `Accept-Language`) header.
 """
 
-_cabecalho_chave = APIKeyHeader(name="X-API-Key", auto_error=False, description="API key issued by the service owner (`rk_...`).")
+_cabecalho_chave = APIKeyHeader(name="X-API-Key", auto_error=False, description="Your API key (`rk_...`): see `POST /signup`.")
 
 
 # ====================================================================== modelos (contrato publico, em ingles)
@@ -168,8 +171,22 @@ class SignupIn(BaseModel):
 
 
 class SignupOut(BaseModel):
-    id: str
-    message: str = "Request received. The service owner reviews it and shares a key with you once approved (no automated delivery)."
+    id: str = Field(description="Reference of the request (not secret).")
+    claim_secret: str = Field(description="Collects the key at `POST /signup/claim`. Shown only in this response: keep it.")
+    message: str = (f"Request received. Keep `claim_secret`: once the service owner approves the request, `POST /signup/claim` gives you the key in "
+                    f"exchange for it, a single time. The secret is valid for {DIAS_PEDIDO} days.")
+
+
+class ClaimIn(BaseModel):
+    claim_secret: str = Field(min_length=1, max_length=200, description="The `claim_secret` returned by `POST /signup`.")
+
+
+class ClaimOut(BaseModel):
+    state: Literal["pending", "approved"]
+    api_key: str = Field("", description="The key for the `X-API-Key` header. Only when `approved`, and only in this response: it cannot be shown again.")
+    key_id: str = ""
+    daily_quota_numbers: int = 0
+    message: str = ""
 
 
 # ====================================================================== estado em memoria dos lotes
@@ -438,8 +455,10 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
 
     @api.middleware("http")
     async def _cabecalhos_limite(request: Request, call_next):
-        """`X-RateLimit-*` em toda a resposta autenticada (nao so ao bater no 429): convencao comum (GitHub/Stripe)."""
+        """`no-store` nos pedidos de chave e `X-RateLimit-*` em toda a resposta autenticada (nao so ao bater no 429): convencao comum (GitHub/Stripe)."""
         resposta = await call_next(request)
+        if "/signup" in request.url.path:                       # estas respostas (e as recusas) podem levar um segredo: nenhuma cache as guarda
+            resposta.headers["Cache-Control"] = "no-store"
         chave_id = getattr(request.state, "chave_id", None)
         if chave_id is not None:
             maximo = config.api_pedidos_por_min()
@@ -638,8 +657,8 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
 
     @api.post("/signup", response_model=SignupOut, status_code=201, tags=["account"], summary="Request a key (reviewed by the owner)")
     def pedir_chave(corpo: SignupIn, request: Request) -> SignupOut:
-        """No `X-API-Key` needed. Creates a pending request for the service owner to review in the admin panel; there is no automated way
-        to fetch the key itself — this only replaces having to contact the owner first to ask for one."""
+        """No `X-API-Key` needed, and no e-mail: creates a request that the service owner approves or refuses. Keep the `claim_secret` of the
+        response (it is shown only once) and use it at `POST /signup/claim` to collect the key after the approval."""
         if not serv.limitador.permitir(rotas._ip(request), "v1-signup", 5):
             raise ErroApi(429, "Too many requests: wait a minute.", "aviso")
         nome = corpo.name.strip()
@@ -651,6 +670,23 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
         if p is None:
             raise ErroApi(503, "Too many requests are waiting for review: try again another day.", "aviso")
         serv.metricas.evento("api_v1", "pedido_chave")
-        return SignupOut(id=p.id)
+        return SignupOut(id=p.id, claim_secret=p.segredo)
+
+    @api.post("/signup/claim", response_model=ClaimOut, tags=["account"], summary="Collect the key of an approved request (once)")
+    def levantar_chave(corpo: ClaimIn, request: Request, resposta: Response) -> ClaimOut:
+        """No `X-API-Key` needed. `202` while the request waits for approval; `200` with the key once it is approved. The key is created at that moment
+        and never shown again. `404` in every other case: wrong secret, request refused, key already collected or secret expired. A person approves the
+        requests: trying a few times a day is enough."""
+        if not serv.limitador.permitir(rotas._ip(request), "v1-levantar", 10):
+            raise ErroApi(429, "Too many requests: wait a minute.", "aviso")
+        r = serv.chaves.levantar(corpo.claim_secret.strip())
+        if r is None:
+            raise ErroApi(404, "Nothing to collect: the secret is wrong or expired, the request was refused, or the key was already collected.", "erro")
+        if r == "pendente":
+            resposta.status_code = 202
+            return ClaimOut(state="pending", message="Waiting for approval: try again later.")
+        info, chave = r
+        serv.metricas.evento("api_v1", "chave_levantada")
+        return ClaimOut(state="approved", api_key=chave, key_id=info.id, daily_quota_numbers=info.quota, message="Keep this key: it is not shown again.")
 
     return api

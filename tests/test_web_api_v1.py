@@ -1,5 +1,6 @@
 """A API pública v1 (`/api/v1`): chaves, quotas, limites e a geração em lote com o motor a sério (itens em fila, descarga, cancelar, apagar)."""
 import io
+import logging
 import threading
 import time
 import zipfile
@@ -127,23 +128,84 @@ def _aprovar_em_simultaneo(ch, n=20):
     return saida
 
 
-def test_duas_aprovacoes_em_simultaneo_dao_uma_so_chave(tmp_path):
-    ch = chaves_api.Chaves(caminho=tmp_path / "k.sqlite3")
-    assert _aprovar_em_simultaneo(ch) == [1] * 20 and len(ch.listar()) == 20
+def _levantar_em_simultaneo(ch, n=20):
+    """Cada segredo de um pedido aprovado e apresentado por duas linhas de execucao ao mesmo tempo. Devolve quantas receberam uma chave em cada um."""
+    pedidos, saida = [ch.pedir(f"pedido {i}") for i in range(n)], []
+    with ThreadPoolExecutor(2) as linhas:
+        for p in pedidos:
+            assert ch.aprovar_pedido(p.id, 10).chave is None
+            partida = threading.Barrier(2)
+
+            def levantar(p=p, partida=partida):
+                partida.wait()
+                return ch.levantar(p.segredo)
+            saida.append(sum(f.result() is not None for f in [linhas.submit(levantar) for _ in range(2)]))
+    return saida
 
 
-def test_se_a_criacao_da_chave_falhar_o_pedido_volta_a_ficar_por_decidir(tmp_path, monkeypatch):
+def _sem_segredo(ch, id_):
+    """Poe um pedido como os que ja estavam na base antes de haver segredo de levantamento."""
+    ch._executar("DELETE FROM api_levantamentos WHERE pedido_id = %s", (id_,))
+
+
+def test_duas_aprovacoes_em_simultaneo_so_contam_uma(tmp_path):
     ch = chaves_api.Chaves(caminho=tmp_path / "k.sqlite3")
-    id_ = ch.pedir("a").id
+    assert _aprovar_em_simultaneo(ch) == [1] * 20
+
+
+def test_dois_levantamentos_em_simultaneo_dao_uma_so_chave(tmp_path):
+    ch = chaves_api.Chaves(caminho=tmp_path / "k.sqlite3")
+    assert _levantar_em_simultaneo(ch) == [1] * 20 and len(ch.listar()) == 20
+
+
+def test_o_segredo_e_a_chave_nunca_ficam_em_claro_na_base(tmp_path):
+    ch = chaves_api.Chaves(caminho=tmp_path / "k.sqlite3")
+    p = ch.pedir("a")
+    assert ch.levantar(p.segredo) == "pendente" and p.segredo not in repr(p)
+    ch.aprovar_pedido(p.id, 55)
+    assert ch.listar() == []                                                          # aprovado: a chave ainda nao existe
+    info, chave = ch.levantar(p.segredo)
+    assert info.quota == 55 and ch.autenticar(chave).id == info.id
+    disco = (tmp_path / "k.sqlite3").read_bytes()
+    assert chave.encode() not in disco and p.segredo.encode() not in disco
+    assert ch.levantar(p.segredo) is None                                             # uma so vez
+
+
+def test_um_pedido_recusado_ou_fora_do_prazo_nao_se_levanta(tmp_path):
+    agora = [1_800_000_000.0]
+    ch = chaves_api.Chaves(caminho=tmp_path / "k.sqlite3", relogio=lambda: agora[0])
+    recusado, velho = ch.pedir("r"), ch.pedir("v")
+    ch.recusar_pedido(recusado.id)
+    ch.aprovar_pedido(velho.id)
+    agora[0] += chaves_api.DIAS_PEDIDO * 86400 + 1
+    assert [ch.levantar(x) for x in (recusado.segredo, velho.segredo, "", "rcs_" + "x" * 32, "rk_" + "x" * 32)] == [None] * 5
+    ch.pedir("novo")                                                                  # a limpeza leva os segredos dos pedidos apagados
+    assert len(ch._executar("SELECT * FROM api_levantamentos")) == 1
+
+
+def test_um_pedido_antigo_sem_segredo_entrega_a_chave_ao_dono(tmp_path):
+    ch = chaves_api.Chaves(caminho=tmp_path / "k.sqlite3")
+    p = ch.pedir("antigo")
+    _sem_segredo(ch, p.id)
+    info, chave = ch.aprovar_pedido(p.id, 30).chave
+    assert info.quota == 30 and ch.autenticar(chave).id == info.id and ch.levantar(p.segredo) is None
+
+
+def test_se_a_criacao_da_chave_falhar_nada_fica_a_meio(tmp_path, monkeypatch):
+    ch = chaves_api.Chaves(caminho=tmp_path / "k.sqlite3")
+    p, antigo = ch.pedir("a"), ch.pedir("antigo")
+    _sem_segredo(ch, antigo.id)
+    ch.aprovar_pedido(p.id)
 
     def falhar(*_):
         raise RuntimeError("sem base")
     with monkeypatch.context() as m:
         m.setattr(ch, "_inserir_chave", falhar)
-        with pytest.raises(RuntimeError):
-            ch.aprovar_pedido(id_)
-    assert [p.id for p in ch.listar_pedidos()] == [id_] and ch.listar() == []
-    assert ch.aprovar_pedido(id_) is not None and len(ch.listar()) == 1
+        for tentar in (lambda: ch.levantar(p.segredo), lambda: ch.aprovar_pedido(antigo.id)):
+            with pytest.raises(RuntimeError):
+                tentar()
+    assert [x.id for x in ch.listar_pedidos()] == [antigo.id] and ch.listar() == []       # volta a ficar por decidir
+    assert ch.aprovar_pedido(antigo.id).chave is not None and ch.levantar(p.segredo) is not None and len(ch.listar()) == 2
 
 
 # ------------------------------------------------------------------ autenticacao e documentacao
@@ -203,20 +265,37 @@ def test_admin_cria_lista_e_revoga_chaves(tmp_path, motor, monkeypatch):
         assert c.delete(f"/api/admin/chaves/{criada['id']}").status_code == 404
 
 
-def test_signup_e_aprovacao_cria_uma_chave_de_verdade(tmp_path, motor, monkeypatch):
+def test_quem_pede_levanta_a_chave_uma_so_vez_depois_de_aprovada(tmp_path, motor, monkeypatch, caplog):
     monkeypatch.setenv("ADMIN_TOKEN", "uma-palavra-passe-longa-123")
     with TestClient(criar_app(frontend=tmp_path / "f", armazenamento=tmp_path / "d", motor=motor)) as c:
+        monkeypatch.setattr(logging.getLogger("rifas"), "propagate", True)                          # o registo estruturado tambem passa pelo `caplog`
         r = c.post("/api/v1/signup", json={"name": "Associação Y"})
-        assert r.status_code == 201 and r.json()["id"]
-        id_ = r.json()["id"]
+        assert r.status_code == 201 and r.headers["cache-control"] == "no-store" and "/signup/claim" in r.json()["message"]
+        id_, segredo = r.json()["id"], {"claim_secret": r.json()["claim_secret"]}
+        espera = c.post("/api/v1/signup/claim", json=segredo)
+        assert espera.status_code == 202 and espera.json()["state"] == "pending" and espera.json()["api_key"] == ""
         c.post("/api/admin/entrar", json={"token": "uma-palavra-passe-longa-123"})
         pendentes = c.get("/api/admin/pedidos-chave").json()
-        assert [p["nome"] for p in pendentes] == ["Associação Y"]
+        assert [p["nome"] for p in pendentes] == ["Associação Y"] and segredo["claim_secret"] not in str(pendentes)
         aprovado = c.post(f"/api/admin/pedidos-chave/{id_}/aprovar", json={"quota_dia": 777}).json()
-        assert aprovado["chave"].startswith("rk_") and aprovado["quota_dia"] == 777
-        assert c.get("/api/admin/pedidos-chave").json() == []                                      # ja nao esta pendente
-        assert c.get("/api/v1/usage", headers={"X-API-Key": aprovado["chave"]}).json()["daily_quota_numbers"] == 777
-        assert c.post(f"/api/admin/pedidos-chave/{id_}/aprovar", json={}).status_code == 404        # ja decidido
+        assert aprovado == {"nome": "Associação Y", "quota_dia": 777, "por_levantar": True}         # o painel nao ve a chave
+        assert c.get("/api/admin/pedidos-chave").json() == [] and c.get("/api/admin/chaves").json() == []
+        assert c.post(f"/api/admin/pedidos-chave/{id_}/aprovar", json={}).status_code == 404         # ja decidido
+        dada = c.post("/api/v1/signup/claim", json=segredo)
+        assert dada.status_code == 200 and dada.headers["cache-control"] == "no-store" and dada.json()["daily_quota_numbers"] == 777
+        chave = dada.json()["api_key"]
+        assert c.get("/api/v1/usage", headers={"X-API-Key": chave}).json()["name"] == "Associação Y"
+        outra_vez = c.post("/api/v1/signup/claim", json=segredo)
+        errado = c.post("/api/v1/signup/claim", json={"claim_secret": "rcs_" + "x" * 32})
+        assert outra_vez.status_code == errado.status_code == 404 and outra_vez.json() == errado.json()      # nao se distinguem
+        assert errado.headers["cache-control"] == "no-store"
+        registos = caplog.text + repr(c.app.state.servico.metricas._eventos) + str(c.get("/api/admin/auditoria").json())
+        assert "chave_levantada" in caplog.text and chave not in registos and segredo["claim_secret"] not in registos
+
+
+def test_levantar_tem_limite_de_pedidos_por_ip(cliente):
+    codigos = [cliente.post("/api/v1/signup/claim", json={"claim_secret": "rcs_" + "x" * 32}).status_code for _ in range(12)]
+    assert codigos == [404] * 10 + [429] * 2
 
 
 def test_recusar_pedido_nao_cria_chave(tmp_path, motor, monkeypatch):
@@ -510,8 +589,13 @@ def test_chaves_e_quotas_no_postgres():
 
 
 @pytest.mark.skipif(not URL_PG, reason="sem TEST_DATABASE_URL")
-def test_aprovacoes_em_simultaneo_no_postgres():
+def test_aprovacoes_e_levantamentos_em_simultaneo_no_postgres():
     ch = chaves_api.Chaves(url_bd=URL_PG)
     ch._executar("DELETE FROM api_chaves")
     ch._executar("DELETE FROM api_pedidos")
-    assert _aprovar_em_simultaneo(ch) == [1] * 20 and len(ch.listar()) == 20
+    assert _aprovar_em_simultaneo(ch) == [1] * 20
+    assert _levantar_em_simultaneo(ch) == [1] * 20 and len(ch.listar()) == 20
+    p = ch.pedir("pg")
+    assert ch.levantar(p.segredo) == "pendente"
+    _sem_segredo(ch, p.id)
+    assert ch.aprovar_pedido(p.id).chave is not None and ch.levantar(p.segredo) is None
