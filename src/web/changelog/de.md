@@ -25,6 +25,7 @@
 - **API: Self-Service-Beitritt** zu Schlüsseln mit kleinem Kontingent, ohne den Betreiber zu kontaktieren.
 - **API: Callback am Ende des Stapels**, statt nur periodischer Abfragen.
 - **API: Anfragefenster, Idempotenzschlüssel, kostenlose Validierung, Gutscheine und Etiketten pro Stapel**.
+- **API-Vorstellungsseite** (`/api-publica`, im Footer verlinkt), die erklärt, wofür sie ist, und auf die Swagger-Dokumentation verweist, wo bereits ein Schlüssel angefragt werden kann.
 
 ### Verbessert
 - **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.

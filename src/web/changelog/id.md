@@ -25,6 +25,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **API: pendaftaran mandiri** untuk kunci dengan kuota kecil, tanpa menghubungi pemilik.
 - **API: callback di akhir batch**, bukan hanya pemeriksaan berkala.
 - **API: jendela permintaan, kunci idempotensi, validasi tanpa biaya, serta voucher dan label per batch**.
+- **Halaman promosi API** (`/api-publica`, ditautkan di footer), menjelaskan kegunaannya dan menautkan ke dokumentasi Swagger, tempat kunci sudah bisa diminta.
 
 ### Ditingkatkan
 - **Tutorial dan Bantuan disatukan** menjadi satu bagian.

@@ -240,6 +240,17 @@ def _body_about(lg: str) -> str:
             f"{tutorial_html}{comofazer_html}{_back_link(lg)}")
 
 
+def _body_api(lg: str) -> str:
+    # issue #242: pagina de divulgacao da API publica v1 (ja existente em api_v1.py/chaves_api.py, sem nenhuma chave emitida por
+    # falta de visibilidade); o nome "API" e literal (nunca traduzido, como "Changelog") e o link para o Swagger tambem, por ser
+    # o caminho real do servidor
+    paragrafos = i18n.traduzir("web_api_texto", lg).split("\n\n")
+    corpo = "".join(f"<p>{html.escape(p)}</p>" for p in paragrafos if p.strip())
+    docs_html = '<p><a href="/api/v1/docs">/api/v1/docs</a></p>'
+    sobre_html = f'<p><a href="{_escaped_path(lg, "/sobre")}">{html.escape(_page_name("mi_sobre")(lg))}</a></p>'
+    return f"<h1>API</h1>{corpo}{docs_html}{sobre_html}{_back_link(lg)}"
+
+
 def _feature_text(id_: str, lg: str) -> str:
     """O corpo do tópico do tutorial desta funcionalidade, já traduzido nas 22 línguas (com o «{onde}» preenchido): reaproveitado nas
     páginas das ferramentas (`/sorteio`, `/editor`, `/precario`) para lhes dar texto real sem traduzir nada de novo — é a mesma frase
@@ -447,6 +458,7 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina("/tutorial", "d_tutorial", _body_tutorial, _tutorial_name),
     Pagina("/video", "d_video", _body_video, _video_name),
     Pagina("/sobre", "d_sobre", _body_about, _page_name("mi_sobre")),
+    Pagina("/api-publica", "d_api", _body_api, lambda lg: "API"),
     Pagina("/sorteio", "d_sorteio", _body_draw, _ptbr_nome(_page_name("web_sorteio"), "Sorteio de rifa")),
     Pagina("/editor", "d_editor", _body_editor, _ptbr_nome(_page_name("web_editor"), "Editor de modelo de rifa")),
     Pagina("/calculadora-de-rifa", "d_calculadora", _body_calculator, _ptbr_nome(_page_name("web_calculadora"), "Calculadora de lucro da rifa")),

@@ -164,6 +164,12 @@ CHAVES: dict[str, dict[str, str]] = {
         "id": "Jawaban cepat tentang Pembuat Undian: gratis, tidak pernah menyimpan berkas Anda, batas nomor, kode QR, dan pengundian yang dapat diverifikasi.",
         "vi": "Câu trả lời nhanh về Trình tạo vé số: miễn phí, không lưu tệp của bạn, giới hạn số, mã QR và việc bốc thăm có thể kiểm chứng.",
     },
+    "d_api": {
+        "ca": "API pública v1 per generar lots de butlletes de rifa numerades des d'una plantilla, amb clau pròpia i quota diària.",
+        "uk": "Публічне API v1 для створення пронумерованих лотерейних квитків із шаблону, з власним ключем і денною квотою номерів.",
+        "id": "API publik v1 untuk membuat tiket undian bernomor dari templat, dengan kunci sendiri dan kuota nomor harian.",
+        "vi": "API công khai v1 để tạo vé số đánh số từ một mẫu, với khóa riêng và hạn mức số hằng ngày.",
+    },
     "d_termos": {
         "ca": "Les normes d'ús del Generador de Rifes: què fa el servei, què no fa i qui és responsable de la rifa.",
         "uk": "Правила користування Генератором лотерей: що робить сервіс, чого не робить і хто відповідає за лотерею.",

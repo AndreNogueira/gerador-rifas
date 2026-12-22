@@ -61,7 +61,8 @@ def test_os_enderecos_sao_os_do_sitemap_e_nada_mais():
     lista = indexnow.urls(BASE)
     assert len(lista) == len(set(lista)) and len(lista) == sum(1 for p in seo.ROTAS.values() if p.indexavel and p.no_mapa) * len(i18n.LINGUAS)
     assert f"{BASE}/" in lista and f"{BASE}/en/tutorial" in lista and f"{BASE}/como-numerar-bilhetes-de-rifa" in lista
-    assert not any("/admin" in u or "/api" in u or "/opiniao" in u or "/comentarios" in u for u in lista)       # nada fora do índice
+    assert not any("/admin" in u or "/api/" in u or "/opiniao" in u or "/comentarios" in u for u in lista)      # nada fora do índice (nao "/api"
+    # a secas: issue #242 tem uma pagina real, indexavel, em "/api-publica"; o prefixo real da API e sempre "/api/", como em app.py::frontend_estatico)
 
 
 def test_o_pedido_leva_o_endereco_a_chave_e_so_enderecos_publicos(relatorios):

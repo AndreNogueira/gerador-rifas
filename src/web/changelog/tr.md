@@ -25,6 +25,7 @@
 - **API: kendi kendine üyelik** ile küçük kotalı anahtarlar, sahibiyle iletişime geçmeden.
 - **API: parti bitiminde callback**, yalnızca periyodik sorgulama yerine.
 - **API: istek penceresi, idempotans anahtarı, ücretsiz doğrulama, parti başına kupon ve etiket**.
+- **API tanıtım sayfası** (`/api-publica`, altbilgide bağlantılı), ne işe yaradığını anlatır ve zaten anahtar istenebilen Swagger belgelerine yönlendirir.
 
 ### İyileştirildi
 - **Eğitim ve Yardım birleştirildi** tek bir bölümde.

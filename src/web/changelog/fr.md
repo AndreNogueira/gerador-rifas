@@ -25,6 +25,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **API : adhésion en libre-service** à des clés avec un petit quota, sans contacter le propriétaire.
 - **API : callback à la fin du lot**, au lieu de simples consultations périodiques.
 - **API : fenêtre de requêtes, clé d’idempotence, validation sans coût, bons et étiquettes par lot**.
+- **Page de présentation de l'API** (`/api-publica`, liée dans le pied de page), expliquant à quoi elle sert et renvoyant vers la documentation Swagger, où une clé peut déjà être demandée.
 
 ### Amélioré
 - **Tutoriel et Aide unifiés** en une seule section.

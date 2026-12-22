@@ -25,6 +25,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **API: samoobsługowe dołączanie** do kluczy z małym limitem, bez kontaktu z właścicielem.
 - **API: callback po zakończeniu partii**, zamiast tylko okresowego odpytywania.
 - **API: okno żądań, klucz idempotencji, walidacja bez kosztu, bony i etykiety w partii**.
+- **Strona promująca API** (`/api-publica`, w stopce), wyjaśniająca, do czego służy, i odsyłająca do dokumentacji Swagger, gdzie można już poprosić o klucz.
 
 ### Ulepszono
 - **Samouczek i Pomoc połączone** w jedną sekcję.
