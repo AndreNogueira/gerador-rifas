@@ -1032,6 +1032,48 @@ const CENAS: Cena[] = [
     },
   },
   {
+    id: "guardados",
+    template: VARIAS,
+    rodar: async (page, T) => {
+      await legenda(
+        page,
+        T(
+          "Os meus guardados: o template, os algarismos e as opções, com um nome",
+          "My saves: the template, digits file and options, under a name",
+        ),
+        2600,
+      );
+      await clicar(page, page.getByTestId("guardados-guardar"));
+      await expect(page.getByTestId("dialogo-entrada")).toBeVisible();
+      await page.getByTestId("dialogo-entrada").fill(T("Rifa de Natal", "Christmas raffle"));
+      await legenda(page, T("Dê-lhe um nome", "Give it a name"), 1600);
+      await clicar(page, page.getByTestId("dialogo-ok"));
+      await expect(page.getByTestId("dialogo-texto")).toBeVisible();
+      await legenda(
+        page,
+        T(
+          "Fica só no seu navegador, nunca no servidor",
+          "It stays only in your browser, never on the server",
+        ),
+        2400,
+      );
+      await clicar(page, page.getByTestId("dialogo-ok"));
+      await clicar(page, page.getByTestId("guardados-abrir"));
+      await expect(
+        page.getByTestId(`guardados-usar-${T("Rifa de Natal", "Christmas raffle")}`),
+      ).toBeVisible();
+      await legenda(
+        page,
+        T(
+          "Use-o quando quiser, ou peça um código para outro aparelho",
+          "Use it whenever you like, or get a code for another device",
+        ),
+        3000,
+      );
+      await clicar(page, page.getByTestId("guardados-fechar"));
+    },
+  },
+  {
     id: "partilhar",
     rodar: async (page, T, lg) => {
       await page.goto(lg === "pt" ? "/" : `/${lg}`);
