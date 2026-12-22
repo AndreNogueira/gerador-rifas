@@ -324,7 +324,8 @@ class Metricas:
         self._eventos: list[tuple] = []
         self._amostras: list[tuple] = []
         self._pedidos: dict[tuple[int, str], list] = {}
-        self._recentes: dict[str, deque] = {"5xx": deque(maxlen=2000), "reinicio": deque(maxlen=200), "csp_violacao": deque(maxlen=2000)}      # instantes dos ultimos erros 5xx, reinicios do motor e violacoes da CSP (para os alertas)
+        self._recentes: dict[str, deque] = {"5xx": deque(maxlen=2000), "reinicio": deque(maxlen=200), "csp_violacao": deque(maxlen=2000),
+                                            "sessao": deque(maxlen=5000), "geracao": deque(maxlen=2000)}      # instantes dos ultimos erros 5xx, reinicios do motor, violacoes da CSP, sessoes novas e geracoes tentadas (para os alertas)
         self._memoria_recente: deque = deque(maxlen=120)   # (ts, MB do contentor) das ultimas amostras
         self._cliente: deque = deque(maxlen=5000)          # (ts, privado, xff, hash do ip, o cabecalho do pais veio)
         self._sal = secrets.token_bytes(16)                # muda a cada arranque: nao da para ligar hashes entre arranques
@@ -339,6 +340,10 @@ class Metricas:
                 self._recentes["reinicio"].append(linha[0])
             elif tipo == "csp_violacao":
                 self._recentes["csp_violacao"].append(linha[0])
+            elif tipo == "sessao":
+                self._recentes["sessao"].append(linha[0])
+            elif tipo == "geracao":
+                self._recentes["geracao"].append(linha[0])
         if self.observar is not None:                        # o registo estruturado e o livro de erros (observabilidade.py): nunca partem um evento
             with contextlib.suppress(Exception):
                 self.observar(*linha[1:])
@@ -369,7 +374,8 @@ class Metricas:
             self._memoria_recente.append((float(self._agora()), mem_cont if mem_cont is not None else mem_srv + mem_motor))
 
     def recentes(self, tipo: str, janela_s: float, agora: float | None = None) -> int:
-        """Quantos erros 5xx (`5xx`) ou reinicios do motor (`reinicio`) houve nos ultimos `janela_s` segundos (em memoria, desde o arranque)."""
+        """Quantos erros 5xx (`5xx`), reinicios do motor (`reinicio`), violacoes da CSP (`csp_violacao`), sessoes novas (`sessao`) ou geracoes
+        tentadas (`geracao`) houve nos ultimos `janela_s` segundos (em memoria, desde o arranque)."""
         agora = self._agora() if agora is None else agora
         with self._trava:
             return sum(1 for t in self._recentes[tipo] if agora - janela_s <= t <= agora)
