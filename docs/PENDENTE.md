@@ -41,10 +41,10 @@ parecer jurídico sobre rifas em Portugal. A única necessidade concreta já ide
 
 ### Guardar os algarismos entre sessões, sem contas (`AGENTS.md` §2, "Falta")
 
-Em planeamento com o dono (2026-12-22): a app Windows lembra o ficheiro dos algarismos via `config.json`; a webapp não tem onde guardar
-isto entre visitas. A abordagem é leve e sem login — por decidir ainda: armazenamento só no browser (IndexedDB, local ao
-dispositivo) vs. um token/código que o utilizador guarda (atravessa dispositivos, mas volta a guardar algo no servidor). Perguntas e
-decisão ficam registadas à parte enquanto o plano avança.
+Planeado com o dono (2026-12-22), por implementar noutra sessão: plano completo e já decidido em **`docs/PLANO_GUARDADOS.md`**
+("Os meus guardados" — algarismos + template + opções, vários guardados com nome, local no browser + código leve no servidor
+só para as opções, com paridade real na app Windows). **Por fazer**, sem decisão do dono por tomar (já foi tomada, ver o
+documento) — só falta abrir o PR.
 
 ## 3. Conteúdo para a AdSense (`docs/PLANO_CONTEUDO_ADSENSE.md`)
 
@@ -80,8 +80,7 @@ Webmaster Tools, vídeos no YouTube, quadro no Pinterest, respostas em grupos/f�
 | **Título/descrição `pt`/`pt-br` idênticos** (issue #220): 18 páginas saíam com o mesmo `<title>`/`<meta description>` nas duas línguas | **corrigido em código** (`_ptbr_nome`, PR #248, em `release/4.0.0`); só falta chegar a `main`/produção para o efeito em indexação poder ser medido |
 | **Zero páginas indexadas no Google** (issue [#231](https://github.com/AndreNogueira/gerador-rifas/issues/231)): 0 cliques/impressões em 3 meses, zero *backlinks* confirmados (DataForSEO) | **por investigar/construir, maioritariamente fora do código**: tecnicamente tudo correto (robots, sitemap, hreflang — issue #223); a causa provável é falta de autoridade/ligações externas, que a Google exige antes de indexar — ação é sobretudo de marketing/divulgação ao longo de semanas, não mais um PR |
 | **Domínio próprio e redirecionamento do `onrender.com`** (issue [#221](https://github.com/AndreNogueira/gerador-rifas/issues/221)): 301 de `onrender.com` para `PUBLIC_URL` assim que houver domínio próprio | **por decidir pelo dono**: preserva o que o Bing já indexou e evita conteúdo duplicado; 5 hipóteses de DNS grátis (Cloudflare, Namecheap, Porkbun, ClouDNS, ou `www` + *URL forwarding* universal); ligado à secção 3 (AdSense): subdomínios gratuitos reduzem a probabilidade de aprovação |
-| **Letra Vera não cobre `Đ`/`Ď`/`ď`** (issue [#252](https://github.com/AndreNogueira/gerador-rifas/issues/252)): `cmap` aponta para `.notdef` mas `letras.registar()` conta-as como cobertas — sai um quadrado em bilhetes com estes carateres (vietnamita, checo/eslovaco) | **por fazer, sem decisão do dono**: `src/core/letras.py::registar()`, só contar glifos com `charToGlyph` ≠ 0 |
-| **Rótulos do bilhete da galeria sempre em português** (issue [#253](https://github.com/AndreNogueira/gerador-rifas/issues/253)): «Nº», «Nome:», «Tel.:» e o `EXEMPLO` não traduzem nas outras 21 línguas | **por fazer, sem decisão do dono**: `src/core/galeria.py::_rifa()`; muda bytes dos templates, afeta também a app Windows — maior que o #252 |
+| ~~Letra Vera não cobre `Đ`/`Ď`/`ď`~~ (issue #252) e ~~rótulos do bilhete da galeria sempre em português~~ (issue #253) | **feito** (PR #255, `src/core/letras.py` e `src/core/galeria.py`), fora desta sessão |
 
 **Nota (2026-12-19):** sem o `ADMIN_TOKEN`, consultei diretamente o Render (`get_metrics`, `list_deploys`) e a tabela
 `sistema` no Neon (só agregados — CPU, memória, sessões; nada de privacidade). Em 7 dias a tabela recebeu escrita a
