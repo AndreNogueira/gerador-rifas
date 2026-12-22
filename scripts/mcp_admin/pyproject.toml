@@ -1,0 +1,23 @@
+[project]
+name = "mcp-admin-rifas"
+version = "0.1.0"
+description = "Servidor MCP de só leitura para o painel /admin do Gerador de Rifas, via CLAUDE_TOKEN (issue #233)."
+requires-python = ">=3.13"
+dependencies = [
+    "mcp>=2.3.0",
+    "httpx",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "pytest-asyncio",
+]
+
+[tool.uv]
+package = false   # ferramenta local, não é instalada: corre-se diretamente com `uv run`
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
