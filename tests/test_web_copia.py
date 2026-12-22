@@ -211,6 +211,22 @@ def test_o_restauro_recusa_colunas_e_linhas_suspeitas_antes_de_tocar_na_base():
             copia.restaurar("postgresql://nunca-se-liga.exemplo/x", {"versao": 1, "tabelas": mau})
 
 
+def test_o_restauro_recusa_uma_tabela_com_prazo_sem_a_coluna_do_prazo():
+    with pytest.raises(ErroCopia):
+        copia.restaurar("postgresql://nunca-se-liga.exemplo/x", {"versao": 1, "tabelas": {"partilhas": {"colunas": ["id", "dados"], "linhas": [["a", "{}"]]}}})
+
+
+def test_todas_as_tabelas_da_app_estao_na_copia_ou_excluidas_com_motivo():
+    """Uma tabela nova que ninguém pôs na cópia perdia-se num restauro sem ninguém dar por isso (#343)."""
+    import re
+    from pathlib import Path
+
+    criadas = {nome for f in Path(copia.__file__).parent.glob("*.py") for nome in re.findall(r"CREATE TABLE IF NOT EXISTS (\w+)\(", f.read_text(encoding="utf-8"))}
+    assert {"guardados_codigo", "partilhas", "historico_diario", "eventos"} <= criadas
+    assert criadas - set(copia.TABELAS) - set(copia.EXCLUIDAS) == set(), "tabela nova: entra em copia.TABELAS (e em _garantir_tabelas) ou em copia.EXCLUIDAS, com o motivo"
+    assert not set(copia.TABELAS) & set(copia.EXCLUIDAS) and set(copia.TABELAS) | set(copia.EXCLUIDAS) <= criadas and set(copia.PRAZOS) <= set(copia.TABELAS)
+
+
 # ------------------------------------------------------------------ o painel
 @pytest.fixture
 def admin(tmp_path, monkeypatch):
@@ -293,3 +309,37 @@ def test_postgres_exportar_e_restaurar_ida_e_volta():
     assert r2["historico_diario"] is None and r2["objetivos"] is None and o.todos() == {"sessoes": 30.5}
     r3 = copia.restaurar(URL_PG, dados, forcar=True)                                                           # --juntar: só as que faltam
     assert r3["historico_diario"] == 0 and r3["objetivos"] == 0 and h.total() == 1
+
+
+@pytest.mark.skipif(not URL_PG, reason="sem TEST_DATABASE_URL")
+def test_postgres_os_codigos_e_as_partilhas_voltam_numa_base_vazia_e_os_expirados_nao():
+    import time
+
+    import psycopg
+    from web.chaves_api import Chaves
+    from web.guardados_codigo import GuardadosCodigo
+    from web.partilhas import Partilhas
+
+    def limpar():
+        with psycopg.connect(URL_PG, autocommit=True) as lig:
+            for t in copia.TABELAS:
+                lig.execute(f"DROP TABLE IF EXISTS {t}")
+
+    limpar()
+    antes, agora = time.time() - 80 * 86400, time.time()
+    velho = GuardadosCodigo(URL_PG, relogio=lambda: antes).criar("Antigo", {"inicio": "1"})
+    codigo = GuardadosCodigo(URL_PG).criar("Rifa da escola", {"inicio": "1", "fim": "500"})
+    p_velha = Partilhas(URL_PG, relogio=lambda: antes).guardar('{"nome":"antigo"}')
+    partilha = Partilhas(URL_PG).guardar('{"nome":"cartaz"}')
+    pedido = Chaves(URL_PG).pedir("Associação")
+    dados = copia.descomprimir(copia.comprimir(copia.exportar(URL_PG)))
+    assert {n: len(dados["tabelas"][n]["linhas"]) for n in copia.PRAZOS} == {"guardados_codigo": 2, "partilhas": 2, "api_pedidos": 1}
+    assert {n: len(copia.exportar(URL_PG, agora=agora + 20 * 86400)["tabelas"][n]["linhas"]) for n in ("guardados_codigo", "partilhas")} == {"guardados_codigo": 1, "partilhas": 1}
+    limpar()                                                                                                   # uma base nova, sem nenhuma tabela
+    entraram = copia.restaurar(URL_PG, dados, agora=agora + 20 * 86400)                                         # 20 dias depois: os de há 80 dias já passaram do prazo
+    assert (entraram["guardados_codigo"], entraram["partilhas"], entraram["api_pedidos"]) == (1, 1, 1)
+    g, p = GuardadosCodigo(URL_PG), Partilhas(URL_PG)
+    assert g.obter(codigo) == ("Rifa da escola", {"inicio": "1", "fim": "500"}) and g.obter(velho) is None
+    assert p.obter(partilha) == '{"nome":"cartaz"}' and p.obter(p_velha) is None
+    assert pedido is not None and [x.nome for x in Chaves(URL_PG).listar_pedidos()] == ["Associação"]
+    limpar()
