@@ -58,6 +58,9 @@ TEXTOS = {
              "paragrafos": ["We store your preferences in your browser (local storage): the language, the visual theme, light or dark mode and the last form values. So you do not "
                             "repeat the work from one year to the next, the digits file may also be kept in your browser (never on our server); “Clear everything” erases it. "
                             "We use no advertising or tracking cookies."]},
+            {"titulo": '“My saves”',
+             "paragrafos": ['The “Save for next time” button saves the template, digits and options, under the name you choose, only in your own browser; they never reach our server, and you can delete them at any time in the same window.',
+                            'If you request a code to use the same save on another device, only the options (never files) stay on the server, for 90 days; after that the code stops working on its own.']},
             {"titulo": "Legal basis and retention",
              "paragrafos": ["We process this data on the basis of our legitimate interest in providing the service and keeping it secure (GDPR, Article 6(1)(f)). "
                             "Files last minutes; the aggregate counts identify no one."]},

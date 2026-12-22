@@ -56,6 +56,9 @@ TEXTOS = {
              "paragrafos": ["Conserviamo nel suo browser (archiviazione locale) le sue preferenze: la lingua, il tema visivo, la modalità chiara o scura e gli ultimi valori del modulo. "
                             "Per non ripetere il lavoro da un anno all'altro, anche il file delle cifre può restare nel suo browser (mai sul nostro server); «Cancella tutto» lo elimina. "
                             "Non usiamo cookie pubblicitari né di tracciamento."]},
+            {"titulo": '«I miei salvataggi»',
+             "paragrafos": ['Il pulsante «Salva per la prossima volta» salva il modello, le cifre e le opzioni, con il nome scelto, solo nel suo proprio browser; non arrivano mai al nostro server e può eliminarli in qualsiasi momento nella stessa finestra.',
+                            'Se richiede un codice per usare lo stesso salvataggio su un altro dispositivo, solo le opzioni (mai i file) restano sul server, per 90 giorni; trascorso tale termine il codice smette di funzionare da solo.']},
             {"titulo": "Base giuridica e conservazione",
              "paragrafos": ["Trattiamo questi dati per legittimo interesse a fornire il servizio e a mantenerlo sicuro (GDPR, articolo 6, paragrafo 1, lettera f). I file durano minuti; "
                             "i conteggi aggregati non identificano nessuno."]},

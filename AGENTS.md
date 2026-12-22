@@ -35,7 +35,7 @@ Passar o «Gerador de Rifas» (app Windows em `app/`, Tkinter/CustomTkinter, Pyt
 - Releases da app Windows (`.exe`) publicam-se no repositório **público** `AndreNogueira/gerador-rifas-windows` (só README, **sem código-fonte**). **Nunca criar releases no repositório privado.**
 - **Estado:** Fase 0 feita e webapp funcional (verificada em browser real e contentor 512 MB / 0.1 CPU): sessões sem contas, upload do template e dos algarismos, resumo e folha a cada tecla, pré-visualização com números reais, gerar com progresso, cancelar, descarregar (PDF ou ZIP em *streaming*), «Limpar tudo», tutorial, vídeo, «Acerca de», 22 línguas e tema claro/escuro. O motor corre num processo isolado.
 - **Medido no Render a sério** (2026-11-13, `scripts/medir_render.py`, `docs/MEDICOES.md`): ≈ **520 números/s** (5 000 ≈ 9 s, **30 000 ≈ 58 s**), CPU 0,15 toda gasta ao gerar, memória máx. ≈ 187 MiB de 512; pré-visualizar ≈ 0,1 s. `MAX_NUMEROS` = 30 000 fica conservador (o custo de o subir é a fila de «uma geração de cada vez», não a CPU nem a memória).
-- **Falta:** guardar os algarismos entre sessões (a app Windows lembra o ficheiro); capturas do tutorial são as da app Windows; sem contas/pagamento (será pago mais tarde).
+- **Falta:** capturas do tutorial são as da app Windows; sem contas/pagamento (será pago mais tarde).
 
 ---
 

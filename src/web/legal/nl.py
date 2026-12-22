@@ -56,6 +56,9 @@ TEXTOS = {
              "paragrafos": ["We bewaren in uw browser (lokale opslag) uw voorkeuren: de taal, het thema, de lichte of donkere modus en de laatste formulierwaarden. "
                             "Om het werk van jaar tot jaar niet te herhalen kan ook het cijferbestand in uw browser blijven (nooit op onze server); ‘Alles wissen’ verwijdert het. "
                             "We gebruiken geen advertentie- of volgcookies."]},
+            {"titulo": '‘Mijn opgeslagen instellingen’',
+             "paragrafos": ['De knop ‘Opslaan voor de volgende keer’ slaat de sjabloon, de cijfers en de opties op, onder de naam die u kiest, uitsluitend in uw eigen browser; ze bereiken onze server nooit, en u kunt ze op elk moment in hetzelfde venster verwijderen.',
+                            'Vraagt u een code aan om dezelfde opgeslagen instellingen op een ander apparaat te gebruiken, dan blijven alleen de opties (nooit bestanden) 90 dagen op de server staan; daarna werkt de code vanzelf niet meer.']},
             {"titulo": "Rechtsgrond en bewaartermijn",
              "paragrafos": ["We verwerken deze gegevens op grond van ons gerechtvaardigd belang om de dienst te leveren en veilig te houden (AVG, artikel 6, lid 1, onder f). Bestanden duren minuten; "
                             "de samengevoegde tellingen identificeren niemand."]},

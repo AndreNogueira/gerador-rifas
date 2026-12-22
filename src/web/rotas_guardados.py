@@ -1,15 +1,11 @@
 """Secao 7 do docs/PLANO_GUARDADOS.md: o codigo do servidor de «Os meus guardados» - so as opcoes (nunca
 ficheiros), por 90 dias, para o utilizador usar o mesmo guardado noutro aparelho.
-
-Os textos de erro aqui ainda nao estao traduzidos (chaves novas, de proposito deixadas para o bloco final do
-plano - secao 10, passo 3): seguem o mesmo precedente de `rotas_editor.py` («Partilha indisponivel», texto fixo
-em portugues) ate essa altura.
 """
 from __future__ import annotations
 
 import asyncio
 
-from core import guardados
+from core import guardados, i18n
 from core.motor import ErroRifas
 from fastapi import APIRouter, Depends
 
@@ -33,11 +29,11 @@ async def create_code(campos: GuardadoCampos, serv: Servico = Depends(service), 
     try:
         nome = guardados.validar_nome(campos.nome)
     except ErroRifas:
-        raise ErroApi(422, "Nome do guardado inválido (vazio ou demasiado longo).", "aviso") from None
+        raise ErroApi(422, i18n.traduzir("err_guardado_nome", lg, max=guardados.MAX_NOME), "aviso") from None
     try:
         codigo = await asyncio.to_thread(serv.guardados_codigo.criar, nome, _opcoes(campos))
     except Exception as e:  # noqa: BLE001 - a base de dados em baixo nao derruba o servidor
-        raise ErroApi(503, f"Erro inesperado ({_reason(e)}).", "erro") from None
+        raise ErroApi(503, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
     return GuardadoCodigo(codigo=codigo)
 
 
@@ -47,8 +43,8 @@ async def get_code(codigo: str, serv: Servico = Depends(service), lg: str = Depe
     try:
         resultado = await asyncio.to_thread(serv.guardados_codigo.obter, codigo)
     except Exception as e:  # noqa: BLE001
-        raise ErroApi(503, f"Erro inesperado ({_reason(e)}).", "erro") from None
+        raise ErroApi(503, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
     if resultado is None:
-        raise ErroApi(404, "Código inválido ou expirado.", "aviso")
+        raise ErroApi(404, i18n.traduzir("err_guardado_codigo_invalido", lg), "aviso")
     nome, opcoes = resultado
     return GuardadoObtido(nome=nome, opcoes=opcoes)

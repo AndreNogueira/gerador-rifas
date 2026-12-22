@@ -26,6 +26,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **API: callback al terminar el lote**, en vez de solo consultar periódicamente.
 - **API: ventana de peticiones, clave de idempotencia, validación sin coste, vales y etiquetas por lote**.
 - **Página de divulgación de la API** (`/api-publica`, enlazada en el pie), que explica para qué sirve y enlaza con la documentación Swagger, donde ya se puede pedir una clave.
+- **Mis guardados**: un nuevo botón guarda la plantilla, los dígitos y todas las opciones con un nombre, para reutilizarlos más tarde — todo queda solo en el navegador, nunca en el servidor. También se puede pedir un código (válido 90 días) para llevar las opciones (no los archivos) a otro dispositivo.
 
 ### Mejorado
 - **Tutorial y Ayuda unificados** en una sola sección.

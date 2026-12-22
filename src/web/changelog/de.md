@@ -26,6 +26,7 @@
 - **API: Callback am Ende des Stapels**, statt nur periodischer Abfragen.
 - **API: Anfragefenster, Idempotenzschlüssel, kostenlose Validierung, Gutscheine und Etiketten pro Stapel**.
 - **API-Vorstellungsseite** (`/api-publica`, im Footer verlinkt), die erklärt, wofür sie ist, und auf die Swagger-Dokumentation verweist, wo bereits ein Schlüssel angefragt werden kann.
+- **Meine Speicherstände**: Eine neue Schaltfläche speichert Vorlage, Ziffern und alle Optionen unter einem Namen zur späteren Wiederverwendung — alles bleibt nur im Browser, nie auf dem Server. Außerdem lässt sich ein 90 Tage gültiger Code anfordern, um die Optionen (nicht die Dateien) auf ein anderes Gerät zu übertragen.
 
 ### Verbessert
 - **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.

@@ -412,6 +412,31 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_lp_faq_ver_todas: "Ver todas as perguntas frequentes",
     web_lp_cta_final_titulo: "Pronto para criar a sua folha de bilhetes?",
     web_lp_cta_final_texto: "Carregue o modelo e tenha o PDF pronto em poucos minutos.",
+    // docs/PLANO_GUARDADOS.md: "Os meus guardados" (template, algarismos e opções com nome, sem contas)
+    err_guardado_nome: "O nome do guardado não pode estar vazio nem ter mais de {max} carateres.",
+    err_guardado_limite: "Já tem {max} guardados. Apague um antes de criar outro.",
+    err_guardado_codigo_invalido: "Código inválido ou expirado.",
+    web_guardados_guardar: "Guardar para a próxima vez",
+    web_guardados_titulo: "Os meus guardados",
+    web_guardados_vazio: "Ainda não guardou nada.",
+    web_guardados_usar: "Usar",
+    web_guardados_ver_codigo: "Ver código",
+    web_guardados_apagar: "Apagar",
+    web_guardados_colar_codigo: "Cole aqui um código de outro aparelho",
+    web_guardados_usar_codigo: "Usar código",
+    web_guardados_fechar: "Fechar",
+    web_guardados_pedir_nome: "Dê um nome a este guardado (ex.: «Rifa de Natal»).",
+    web_guardados_substituir: "Substituir",
+    web_guardados_confirmar_substituir: "Já há um guardado chamado «{nome}». Substituir?",
+    web_guardados_indisponivel: "Não foi possível guardar neste navegador.",
+    web_guardados_guardado: "Guardado.",
+    web_guardados_sem_ficheiros:
+      "Este guardado não tinha template nem algarismos além das opções: escolha-os de novo.",
+    web_guardados_confirmar_apagar: "Apagar «{nome}»? Isto não se pode desfazer.",
+    web_guardados_codigo_gerado:
+      "O seu código: {codigo}. Ainda precisa de voltar a carregar o template e os algarismos no outro aparelho.",
+    web_guardados_codigo_usado:
+      "Opções de «{nome}» repostas. Ainda precisa de carregar o template e os algarismos.",
   },
   en: {
     web_changelog_sub: "What changed, version by version.",

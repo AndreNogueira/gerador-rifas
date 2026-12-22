@@ -1013,6 +1013,35 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "문이나 게시판에 바로 붙일 수 있는 한 장짜리 행사 공고를 만드세요: 가격표 디자인 중 하나를 고르고, 제목, 날짜, 시간, 장소를 적은 뒤 일정(시간과 활동)이나 자유 문구를 추가하고, 원하는 링크(예: 공유한 가격표)로 연결되는 선택적 QR 코드를 넣으세요. {onde}",
         "hi": "दरवाज़े या सूचना पट्ट पर सीधे चिपकाने के लिए तैयार, किसी पार्टी की एक पन्ने की सूचना बनाएँ: मूल्य-सूची के डिज़ाइनों में से एक चुनें, शीर्षक, तारीख़, समय और जगह लिखें, कार्यक्रम (समय और गतिविधि) या स्वतंत्र पंक्तियाँ जोड़ें, और अपनी पसंद के किसी भी लिंक (जैसे अपनी साझा की गई मूल्य-सूची) के लिए एक वैकल्पिक QR कोड लगाएँ। {onde}",
     },
+    # ---------------------------------------------------------------- "os meus guardados" (docs/PLANO_GUARDADOS.md); so no site -
+    # a janela equivalente na app Windows (app/extras.py) fica para uma sessao com Windows e ecra (core/guardados_armazem.py ja tem a logica)
+    "tut_f_guardados_t": {
+        "pt": "Os meus guardados", "en": "My saves", "es": "Mis guardados", "fr": "Mes sauvegardes",
+        "de": "Meine Speicherstände", "it": "I miei salvataggi", "nl": "Mijn bewaarde items", "pl": "Moje zapisy",
+        "sv": "Mina sparade", "cs": "Moje uložená nastavení", "ro": "Salvările mele", "el": "Τα αποθηκευμένα μου",
+        "ru": "Мои сохранения", "tr": "Kayıtlarım", "zh": "我的保存", "ja": "保存した設定", "ko": "내 저장 항목",
+        "hi": "मेरे सहेजे हुए",
+    },
+    "tut_f_guardados_b": {
+        "pt": "Guarde o template, os algarismos e as opções com um nome («Guardar para a próxima vez») e reponha-os quando quiser, ou peça um código para usar as mesmas opções (sem ficheiros) noutro telemóvel ou computador. Tudo fica só no seu navegador, nunca no servidor. {onde}",
+        "en": "Save the template, digits file and options under a name (“Save for next time”) and bring them back whenever you like, or get a code to reuse the same options (no files) on another phone or computer. Everything stays in your browser, never on the server. {onde}",
+        "es": "Guarde la plantilla, los dígitos y las opciones con un nombre («Guardar para la próxima vez») y recupérelos cuando quiera, o pida un código para usar las mismas opciones (sin archivos) en otro teléfono u ordenador. Todo queda solo en su navegador, nunca en el servidor. {onde}",
+        "fr": "Enregistrez le modèle, les chiffres et les options sous un nom (« Enregistrer pour la prochaine fois ») et retrouvez-les quand vous voulez, ou obtenez un code pour réutiliser les mêmes options (sans fichiers) sur un autre téléphone ou ordinateur. Tout reste uniquement dans votre navigateur, jamais sur le serveur. {onde}",
+        "de": "Speichern Sie Vorlage, Ziffern-Datei und Einstellungen unter einem Namen („Für das nächste Mal speichern“) und holen Sie sie sich jederzeit zurück, oder lassen Sie sich einen Code geben, um dieselben Einstellungen (ohne Dateien) auf einem anderen Telefon oder Computer zu verwenden. Alles bleibt nur in Ihrem Browser, nie auf dem Server. {onde}",
+        "it": "Salvi il template, le cifre e le opzioni con un nome («Salva per la prossima volta») e li recuperi quando vuole, oppure richieda un codice per usare le stesse opzioni (senza file) su un altro telefono o computer. Tutto resta solo nel suo browser, mai sul server. {onde}",
+        "nl": "Bewaar de template, het cijferbestand en de instellingen onder een naam (‘Bewaren voor de volgende keer’) en haal ze op wanneer u wilt, of vraag een code aan om dezelfde instellingen (zonder bestanden) op een andere telefoon of computer te gebruiken. Alles blijft alleen in uw browser, nooit op de server. {onde}",
+        "pl": "Zapisz szablon, plik z cyframi i opcje pod nazwą („Zapisz na następny raz”) i odzyskaj je, kiedy chcesz, albo poproś o kod, żeby użyć tych samych opcji (bez plików) na innym telefonie lub komputerze. Wszystko zostaje tylko w Twojej przeglądarce, nigdy na serwerze. {onde}",
+        "sv": "Spara mallen, siffrofilen och inställningarna under ett namn (”Spara till nästa gång”) och hämta dem när du vill, eller be om en kod för att använda samma inställningar (utan filer) på en annan telefon eller dator. Allt stannar bara i din webbläsare, aldrig på servern. {onde}",
+        "cs": "Uložte šablonu, soubor s číslicemi a možnosti pod názvem („Uložit na příště“) a kdykoli si je vyzvedněte, nebo si nechte vygenerovat kód a použijte stejné možnosti (bez souborů) na jiném telefonu či počítači. Všechno zůstává jen ve vašem prohlížeči, nikdy na serveru. {onde}",
+        "ro": "Salvați șablonul, fișierul cu cifre și opțiunile sub un nume („Salvează pentru data viitoare”) și recuperați-le oricând doriți, sau cereți un cod pentru a folosi aceleași opțiuni (fără fișiere) pe alt telefon sau calculator. Totul rămâne doar în browserul dvs., niciodată pe server. {onde}",
+        "el": "Αποθηκεύστε το πρότυπο, το αρχείο ψηφίων και τις επιλογές με ένα όνομα («Αποθήκευση για την επόμενη φορά») και ανακτήστε τα όποτε θέλετε, ή ζητήστε έναν κωδικό για να χρησιμοποιήσετε τις ίδιες επιλογές (χωρίς αρχεία) σε άλλο τηλέφωνο ή υπολογιστή. Όλα μένουν μόνο στον περιηγητή σας, ποτέ στον διακομιστή. {onde}",
+        "ru": "Сохраните шаблон, файл с цифрами и настройки под именем («Сохранить на следующий раз») и возвращайтесь к ним когда угодно, или получите код, чтобы использовать те же настройки (без файлов) на другом телефоне или компьютере. Всё остаётся только в вашем браузере, никогда на сервере. {onde}",
+        "tr": "Şablonu, rakam dosyasını ve seçenekleri bir ad altında kaydedin («Bir sonraki sefer için kaydet») ve istediğinizde geri alın, ya da aynı seçenekleri (dosyalar olmadan) başka bir telefon veya bilgisayarda kullanmak için bir kod isteyin. Her şey yalnızca tarayıcınızda kalır, asla sunucuda değil. {onde}",
+        "zh": "把模板、数字文件和选项以一个名字保存起来（「保存以备下次使用」），随时取回；也可以索取一个代码，在另一部手机或电脑上使用相同的选项（不含文件）。一切只留在您的浏览器里，绝不会上传到服务器。{onde}",
+        "ja": "テンプレート、数字ファイル、オプションに名前を付けて保存し（「次回のために保存」）、いつでも呼び出せます。コードを発行してもらえば、別の携帯電話やパソコンでも同じオプション（ファイルなし）を使えます。すべてお使いのブラウザだけに残り、サーバーには残りません。{onde}",
+        "ko": "템플릿, 숫자 파일, 옵션을 이름을 붙여 저장하고(「다음을 위해 저장」) 언제든 다시 불러올 수 있습니다. 또는 코드를 발급받아 다른 휴대폰이나 컴퓨터에서 같은 옵션(파일 제외)을 사용할 수 있습니다. 모든 것은 브라우저에만 남고 서버에는 남지 않습니다. {onde}",
+        "hi": "टेम्पलेट, अंकों की फ़ाइल और विकल्पों को एक नाम देकर सहेजें («अगली बार के लिए सहेजें») और जब चाहें वापस पाएँ, या किसी दूसरे फ़ोन या कंप्यूटर पर वही विकल्प (बिना फ़ाइलों के) उपयोग करने के लिए एक कोड माँगें। सब कुछ केवल आपके ब्राउज़र में रहता है, कभी सर्वर पर नहीं। {onde}",
+    },
 }
 
 

@@ -28,6 +28,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **API pública: callback no fim do lote**: em vez de só consultar o estado periodicamente, é possível indicar um `callback_url` a avisar quando o lote terminar.
 - **API pública: janela de pedidos, chave de idempotência, validação sem custo, vales e etiquetas por lote**: o pedido de um lote aceita agora `Idempotency-Key` (evita duplicar ao repetir após uma falha de rede), um modo de validação sem gastar quota, e passa a aceitar vales e etiquetas, não só rifas numeradas.
 - **Página de divulgação da API pública** (`/api-publica`, ligada no rodapé): explica em português simples o que a API serve para automatizar lotes de rifas e aponta para o Swagger (`/api/v1/docs`), onde já é possível pedir uma chave sem contactar o dono.
+- **«Os meus guardados»**: um botão novo guarda o template, os algarismos e todas as opções com um nome à escolha, para reutilizar numa sessão futura — tudo fica só no seu navegador, nunca no servidor. Também é possível pedir um código (válido 90 dias) para levar as opções (não os ficheiros) para outro aparelho.
 
 ### Melhorado
 - **Tutorial e Ajuda unificados** numa só secção coerente, mais fácil de navegar.
