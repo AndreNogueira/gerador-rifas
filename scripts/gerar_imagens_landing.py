@@ -8,7 +8,7 @@
     uv run python scripts/gerar_imagens_landing.py          # as folhas e os bilhetes (e o resto, se houver PNG novos)
     cd src/web/frontend && pnpm imagens-landing [lg ...]    # tira os PNG (precisa de `pnpm build`) e corre este script
 
-O desenho é o da galeria (`core.galeria`); o texto vem de `textos_bilhetes_landing.py`. O hindi precisa de «shaping», que o reportlab não faz sozinho: nesse caso
+O desenho é o da galeria (`core.galeria`); o texto vem de `core.galeria_textos`. O hindi precisa de «shaping», que o reportlab não faz sozinho: nesse caso
 o Pillow desenha o texto com uma letra devanágari do sistema (`LETRAS_HINDI`). `tests/test_landing_imagens.py` verifica que estão todas, leves e com as dimensões certas.
 """
 from __future__ import annotations
@@ -22,10 +22,10 @@ RAIZ = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(RAIZ / "src"))
 
 from core import galeria, letras, png_de_pagina  # noqa: E402
+from core.galeria_textos import BILHETES, Bilhete  # noqa: E402
 from PIL import Image, ImageDraw, ImageFont, features  # noqa: E402
 from reportlab.lib.utils import ImageReader  # noqa: E402
 from reportlab.pdfgen import canvas  # noqa: E402
-from textos_bilhetes_landing import BILHETES, Bilhete  # noqa: E402
 
 FRONTEND = RAIZ / "src" / "web" / "frontend"
 SAIDA = FRONTEND / "public" / "landing"
@@ -41,31 +41,19 @@ LETRAS_HINDI = (
     ("/usr/share/fonts/truetype/freefont/FreeSans.ttf", "/usr/share/fonts/truetype/freefont/FreeSansBold.ttf"),
     ("C:/Windows/Fonts/Nirmala.ttc", "C:/Windows/Fonts/NirmalaB.ttf"),
 )
-ESPACO_ROTULO = 33.0                  # pt entre o início de «Nome:» e o da linha a preencher (`galeria._rifa`)
 NITIDEZ = 8                           # píxeis por pt no texto que o Pillow desenha
 
 
 class _Tela(canvas.Canvas):
-    """A tela do reportlab que troca os rótulos fixos do bilhete («Nº», «Nome:», «Tel.:») pelos da língua e desenha o devanágari com o Pillow."""
+    """A tela do reportlab que desenha o devanágari com o Pillow."""
 
-    def __init__(self, saida: io.BytesIO, tamanho: tuple[float, float], bilhete: Bilhete):
+    def __init__(self, saida: io.BytesIO, tamanho: tuple[float, float]):
         super().__init__(saida, pagesize=tamanho, pageCompression=1, invariant=1)
-        self._rotulos = {"Nº": bilhete.numero, "Nome:": bilhete.nome, "Tel.:": bilhete.telefone}
 
     def drawString(self, x, y, texto, *args, **kw):
-        rotulo = self._rotulos.get(texto)
-        fonte, tamanho = self._fontname, self._fontsize
-        if rotulo is not None:
-            original, texto = texto, rotulo
-            fonte = letras.fonte(texto)
-            espaco = 19.0 if original == "Nº" else ESPACO_ROTULO
-            tamanho = galeria._ajustar(texto, fonte, tamanho, espaco, 5)
         if letras.familia(texto) is None:
-            return self._com_pillow(x, y, texto, tamanho, negrito=fonte.endswith("Bd") or tamanho >= 10.5 and rotulo is None)
-        self.saveState()
-        self.setFont(fonte, tamanho)
+            return self._com_pillow(x, y, texto, self._fontsize, negrito=self._fontname.endswith("Bd"))
         super().drawString(x, y, texto, *args, **kw)
-        self.restoreState()
 
     def _com_pillow(self, x: float, y: float, texto: str, tamanho: float, negrito: bool) -> None:
         if not features.check("raqm"):
@@ -89,8 +77,8 @@ def _textos(b: Bilhete) -> galeria.Textos:
 def bilhete(desenho: str, lg: str) -> bytes:
     """O PDF de um bilhete da galeria (como `galeria.criar_template`), com o texto de `lg`."""
     b, saida = BILHETES[lg], io.BytesIO()
-    c = _Tela(saida, (galeria.LARGURA + 2 * galeria.MARGEM, galeria.ALTURA + 2 * galeria.MARGEM), b)
-    galeria._rifa(c, galeria.POR_ID[desenho], galeria.MARGEM, galeria.MARGEM, galeria.LARGURA, galeria.ALTURA, _textos(b))
+    c = _Tela(saida, (galeria.LARGURA + 2 * galeria.MARGEM, galeria.ALTURA + 2 * galeria.MARGEM))
+    galeria._rifa(c, galeria.POR_ID[desenho], galeria.MARGEM, galeria.MARGEM, galeria.LARGURA, galeria.ALTURA, _textos(b), rotulos=b)
     c.save()
     return saida.getvalue()
 
@@ -99,7 +87,7 @@ def folha(lg: str) -> bytes:
     """O PDF da folha A4 do topo: 5 bilhetes seguidos sobre o mesmo fundo do template de exemplo (`app/testes/fazer_exemplos.py`)."""
     largura, altura = 595.0, 842.0
     b, saida = BILHETES[lg], io.BytesIO()
-    c = _Tela(saida, (largura, altura), b)
+    c = _Tela(saida, (largura, altura))
     c.setFillColorRGB(0.88, 0.95, 0.94)
     c.rect(0, 0, largura, altura, stroke=0, fill=1)
     c.setFillColorRGB(0.80, 0.91, 0.90)
@@ -107,7 +95,7 @@ def folha(lg: str) -> bytes:
         c.circle((i * 97) % largura, (i * 173) % altura, 9 + (i * 7) % 14, stroke=0, fill=1)
     for k in range(5):
         galeria._rifa(c, galeria.POR_ID["bosque"], (largura - galeria.LARGURA) / 2, altura - 25 - (k + 1) * galeria.ALTURA - k * 8,
-                      galeria.LARGURA, galeria.ALTURA, _textos(b), f"{k + 1:04d}")
+                      galeria.LARGURA, galeria.ALTURA, _textos(b), f"{k + 1:04d}", b)
     c.save()
     return saida.getvalue()
 

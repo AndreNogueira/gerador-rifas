@@ -38,6 +38,9 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Pàgina d'inici més completa**: la landing («/») guanya una secció «com funciona» en 3 passos, destacats (sorteig verificable, sèries i colors, 22 idiomes, sense compte ni marca d'aigua), casos d'ús enllaçats a les guies reals (escoles, associacions, clubs, bombers, festes, esglésies) i un resum de les preguntes freqüents, abans de la crida final a crear la rifa.
 - **Pàgina d'inici amb imatges**: el full numerat, una vista de l'eina a cada pas i dissenys de la galeria; textos més curts, el límit de 30.000 números ben explicat i un botó final que es veu bé. Les imatges apareixen en la llengua triada (també les butlletes d'exemple i la imatge que es veu en compartir l'enllaç), i hi ha un espai per compartir a les xarxes socials i deixar un comentari.
 
+### Corregit
+- **Butlletes de la galeria en la llengua triada**: «Nº», «Nom:», «Tel.:» i el text d'exemple sortien sempre en portuguès. Les lletres «Đ», «Ď» i «ď» ja no surten com un quadrat.
+
 ## 3.104.0 — 2026-12-04
 
 ### Novetats

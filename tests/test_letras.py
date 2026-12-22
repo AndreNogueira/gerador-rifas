@@ -13,6 +13,8 @@ AMOSTRAS = {
     "romeno": ("Tombolă pentru școală și țară", "DejaVu"),
     "turco": ("Çekiliş — ığüşöç İĞÜŞÖÇ", "Vera"),                       # a Vera já tem o turco
     "vietnamita": ("Bốc thăm cho trường học ắ ề ộ ữ", "DejaVu"),
+    "vietnamita com Đ": ("ĐT: Đà Nẵng", "DejaVu"),
+    "checo com Ď e ď": ("Ďábel a loďka", "DejaVu"),                     # a Vera declara estas letras, mas sem desenho (issue #252)
     "grego": ("Κλήρωση για την ενορία", "DejaVu"),
     "russo": ("Лотерея для школы", "DejaVu"),
     "ucraniano": ("Лотерея для парафії ґ є і ї", "DejaVu"),
@@ -28,6 +30,14 @@ def test_cada_texto_escolhe_a_primeira_familia_que_o_tem_todo(nome):
     texto, esperada = AMOSTRAS[nome]
     assert letras.familia(texto) == esperada and letras.em_falta(texto) == ""
     assert letras.fonte(texto, negrito=True) == {"Vera": "VeraBd", "DejaVu": "DejaVuBd"}.get(esperada, esperada)
+
+
+def test_nenhuma_letra_aceite_sai_como_o_quadrado_de_letra_que_nao_existe():
+    from reportlab.pdfbase import pdfmetrics
+    letras.registar()
+    for nome, cobertura in letras._COBERTURA.items():
+        glifos = pdfmetrics.getFont(nome).face.charToGlyph
+        assert cobertura and all(glifos[c] for c in cobertura), nome
 
 
 @pytest.mark.parametrize("texto", ["हिन्दी", "العربية", "שלום", "😀", "日本語 हिन्दी", "a\x00b"])

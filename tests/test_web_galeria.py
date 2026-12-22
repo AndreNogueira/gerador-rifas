@@ -91,3 +91,11 @@ def test_o_metrico_da_galeria_so_leva_o_id_do_desenho(c, tmp_path):
     serv.metricas.descarregar(tudo=True)
     linhas = serv.metricas._consultar("SELECT tipo, a, b, c FROM eventos WHERE tipo='galeria'")
     assert linhas == [("galeria", "bosque", "", "")]
+
+
+def test_os_rotulos_do_bilhete_saem_na_lingua_do_pedido(c):
+    """Issue #253: «Nº», «Nome:» e «Tel.:» saíam sempre em português."""
+    params = {"desenho": "bosque", "t": "Raffle"}
+    imagens = [c.get("/api/galeria/previa.png", params=params, headers={"X-Lingua": lg}) for lg in ("pt", "en", "ru")]
+    assert all(r.status_code == 200 and "X-Lingua" in r.headers["vary"] for r in imagens)      # o mesmo endereço em línguas diferentes: a cache tem de as separar
+    assert len({r.content for r in imagens}) == 3

@@ -38,6 +38,9 @@
 - **Daha zengin ana sayfa**: açılış sayfası ("/") 3 adımlı bir "nasıl çalışır" bölümü, öne çıkanlar (doğrulanabilir çekiliş, seriler ve renkler, 22 dil, hesap veya filigran gerektirmez), gerçek kılavuzlara bağlı kullanım senaryoları (okullar, dernekler, kulüpler, itfaiye, partiler, kiliseler) ve sık sorulan sorular özeti kazanıyor; bunlar çekiliş oluşturma çağrısından önce yer alıyor.
 - **Görselli ana sayfa**: numaralı sayfa, her adımda aracın bir görüntüsü ve galeriden tasarımlar; daha kısa metinler, doğru belirtilen 30.000 numara sınırı ve iyi görünen bir son düğme. Görseller seçilen dilde görünür (örnek biletler ve bağlantı paylaşılırken çıkan görsel dahil); sosyal medyada paylaşmak ve yorum bırakmak için de bir alan var.
 
+### Düzeltildi
+- **Galeri biletleri seçilen dilde**: "No", "Ad:", "Tel.:" ve örnek metin hep Portekizce çıkıyordu. "Đ", "Ď" ve "ď" harfleri artık kare olarak basılmıyor.
+
 ## 3.104.0 — 2026-12-04
 
 ### Yeni

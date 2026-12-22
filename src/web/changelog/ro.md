@@ -38,6 +38,9 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Pagină de start mai bogată**: landing-ul ("/") primește o secțiune „cum funcționează” în 3 pași, puncte forte (tragere la sorți verificabilă, serii și culori, 22 de limbi, fără cont sau filigran), cazuri de utilizare legate de ghidurile reale (școli, asociații, cluburi, pompieri, petreceri, biserici) și un rezumat al întrebărilor frecvente, înainte de apelul final de a crea tombola.
 - **Pagina principală cu imagini**: foaia numerotată, o vedere a instrumentului la fiecare pas și modele din galerie; texte mai scurte, limita de 30.000 de numere indicată corect și un buton final bine vizibil. Imaginile apar în limba aleasă (inclusiv biletele de exemplu și imaginea afișată la distribuirea linkului) și există un loc pentru distribuire pe rețelele sociale și pentru comentarii.
 
+### Corectat
+- **Biletele din galerie în limba aleasă**: „Nr.”, „Nume:”, „Tel.:” și textul de exemplu apăreau mereu în portugheză. Literele „Đ”, „Ď” și „ď” nu mai apar ca un pătrat.
+
 ## 3.104.0 — 2026-12-04
 
 ### Noutăți

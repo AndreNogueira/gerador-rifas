@@ -38,6 +38,9 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Uitgebreidere startpagina**: de landing ("/") krijgt een sectie "zo werkt het" in 3 stappen, hoogtepunten (verifieerbare trekking, series en kleuren, 22 talen, geen account of watermerk), gebruikscasussen gekoppeld aan de echte gidsen (scholen, verenigingen, clubs, brandweer, feesten, kerken) en een FAQ-samenvatting, vóór de laatste oproep om de loterij te maken.
 - **Startpagina met afbeeldingen**: het genummerde vel, een beeld van het hulpmiddel bij elke stap en ontwerpen uit de galerij; kortere teksten, de limiet van 30.000 nummers juist vermeld en een goed zichtbare knop onderaan. De afbeeldingen verschijnen in de gekozen taal (ook de voorbeeldloten en de afbeelding bij het delen van de link), en er is een plek om te delen op sociale media en een reactie achter te laten.
 
+### Opgelost
+- **Loten uit de galerij in de gekozen taal**: "Nr.", "Naam:", "Tel.:" en de voorbeeldtekst stonden altijd in het Portugees. De letters "Đ", "Ď" en "ď" worden niet meer als vierkantje afgedrukt.
+
 ## 3.104.0 — 2026-12-04
 
 ### Nieuw

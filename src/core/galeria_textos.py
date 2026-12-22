@@ -1,10 +1,13 @@
-"""O texto inventado que se lê nos bilhetes da página inicial, um por língua (usado só por `gerar_imagens_landing.py`; não é texto da app).
+"""O que os bilhetes da galeria trazem escrito em cada língua: os rótulos fixos e o texto de exemplo (o que sai quando ainda não se escreveu nada).
 
 Cada entrada: título, organização, três prémios, data do sorteio, e os rótulos «Nº», «Nome:» e «Tel.:». A data é sempre 31/12/2099, escrita à maneira de cada língua.
 """
 from __future__ import annotations
 
+from functools import lru_cache
 from typing import NamedTuple
+
+from . import letras
 
 
 class Bilhete(NamedTuple):
@@ -63,5 +66,13 @@ BILHETES: dict[str, Bilhete] = {
     "id": Bilhete("CONTOH UNDIAN", "Asosiasi Khayalan · Acara Contoh",
                   ("Hadiah 1: Keranjang hadiah", "Hadiah 2: Voucer", "Hadiah 3: Buku"), "Pengundian: 31/12/2099", "No.", "Nama:", "Telp.:"),
     "vi": Bilhete("VÉ SỐ MẪU", "Hội Tưởng Tượng · Lễ Hội Mẫu",
-                  ("Giải nhất: Giỏ quà", "Giải nhì: Phiếu quà tặng", "Giải ba: Sách"), "Bốc thăm: 31/12/2099", "Số", "Tên:", "Tel.:"),
+                  ("Giải nhất: Giỏ quà", "Giải nhì: Phiếu quà tặng", "Giải ba: Sách"), "Bốc thăm: 31/12/2099", "Số", "Tên:", "ĐT:"),
 }
+
+
+@lru_cache(maxsize=None)
+def bilhete(lingua: str) -> Bilhete:
+    """Os textos de `lingua` que as letras do PDF sabem desenhar: português se a língua não existe, inglês se não há letra para ela (hindi: ver `core.letras`)."""
+    b = BILHETES.get(lingua, BILHETES["pt"])
+    todos = (b.titulo, b.organizacao, *b.premios, b.data, b.numero, b.nome, b.telefone)
+    return BILHETES["en"] if any(letras.em_falta(x) for x in todos) else b
