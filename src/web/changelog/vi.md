@@ -36,7 +36,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **API: tiêu đề giới hạn yêu cầu** trong mọi phản hồi.
 - **Cảnh báo phiên sắp hết hạn**: ở bước "Tạo", một cảnh báo kín đáo xuất hiện khi chỉ còn vài phút trước khi hết hạn do không hoạt động, kèm theo nút để tiếp tục mà không mất công việc.
 - **Trang chủ đầy đủ hơn**: trang landing ("/") có thêm phần "cách hoạt động" gồm 3 bước, các điểm nổi bật (quay số có thể kiểm chứng, dãy số và màu sắc, 22 ngôn ngữ, không cần tài khoản hay watermark), các trường hợp sử dụng liên kết với hướng dẫn thực tế (trường học, hội đoàn, câu lạc bộ, lính cứu hỏa, tiệc, nhà thờ) và tóm tắt các câu hỏi thường gặp, trước lời mời cuối cùng để tạo vé số.
-- **Trang chủ có hình ảnh**: tờ vé đã đánh số, hình công cụ ở từng bước và các thiết kế trong thư viện; nội dung ngắn hơn, giới hạn 30.000 số được nêu đúng và nút cuối trang dễ thấy.
+- **Trang chủ có hình ảnh**: tờ vé đã đánh số, hình công cụ ở từng bước và các thiết kế trong thư viện; nội dung ngắn hơn, giới hạn 30.000 số được nêu đúng và nút cuối trang dễ thấy. Hình ảnh hiển thị theo ngôn ngữ đã chọn (kể cả vé mẫu và hình hiện ra khi chia sẻ liên kết), và có chỗ để chia sẻ lên mạng xã hội và để lại bình luận.
 
 ## 3.104.0 — 2026-12-04
 

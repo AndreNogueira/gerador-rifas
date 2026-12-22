@@ -111,12 +111,15 @@ describe("o botão Partilhar no cabeçalho", () => {
     expect(botao.closest("header")).not.toBeNull();
     expect(document.querySelector("footer [data-testid^='partilhar-']")).toBeNull();
     await userEvent.click(botao);
-    const lista = screen.getByRole("list", { name: "Partilhar" });
+    // o painel do cabeçalho: a página inicial tem outra lista «Partilhar», sempre aberta, perto do fim
+    const painel = () => document.getElementById("partilhar-lista-topo");
+    const lista = painel() as HTMLElement;
+    expect(lista).toHaveAccessibleName("Partilhar");
     for (const id of ["whatsapp", "telegram", "facebook", "email"]) {
       const ligacao = within(lista).getByTestId(`partilhar-${id}`);
       expect(ligacao.querySelector("svg")).not.toBeNull(); // cada rede tem o seu ícone
     }
     await userEvent.keyboard("{Escape}");
-    expect(screen.queryByRole("list", { name: "Partilhar" })).toBeNull();
+    expect(painel()).toBeNull();
   });
 });

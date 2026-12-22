@@ -60,7 +60,7 @@ def test_cada_pagina_tem_titulo_descricao_canonico_og_e_um_h1(publico, caminho):
     assert f'<link rel="canonical" href="{esperado}" />' in h
     assert _meta(h, "property", "og:url") == esperado
     assert _meta(h, "property", "og:title") == titulo and _meta(h, "property", "og:description") == descricao
-    assert _meta(h, "property", "og:image") == f"{URL}/og-imagem.png"
+    assert _meta(h, "property", "og:image") == f"{URL}/landing/partilha-pt.jpg"
     assert _meta(h, "name", "twitter:card") == "summary_large_image"
     assert "index,follow" in _meta(h, "name", "robots")
     assert h.count("<title>") == 1 and h.count('rel="canonical"') == 1             # nada duplicado
@@ -122,7 +122,7 @@ def test_a_pagina_inicial_tem_dados_estruturados_validos(publico):
     assert app_["offers"]["availability"] == "https://schema.org/InStock" and app_["offers"]["url"] == f"{URL}/criar"
     assert app_["mainEntityOfPage"] == f"{URL}/criar"
     assert app_["publisher"] == {"@id": f"{URL}/#organizacao"} and app_["isPartOf"] == {"@id": f"{URL}/#website"}
-    assert len(app_["inLanguage"]) == len(i18n.LINGUAS) and app_["image"] == f"{URL}/og-imagem.png"
+    assert len(app_["inLanguage"]) == len(i18n.LINGUAS) and app_["image"] == f"{URL}/landing/partilha-pt.jpg"
     org = grafo["Organization"]
     assert org["name"] == "Gerador de Rifas" and org["url"] == f"{URL}/" and org["logo"] == f"{URL}/icone-512.png"
     assert org["@id"] == f"{URL}/#organizacao"
@@ -349,7 +349,7 @@ def test_os_guias_tem_article_nunca_howto(publico, monkeypatch, tmp_path):
     org = next(n for n in grafo["@graph"] if n["@type"] == "Organization")
     assert artigo["headline"] == "Como fazer uma rifa para a escola"
     assert artigo["url"] == f"{base}/rifas-para-escolas" and artigo["mainEntityOfPage"] == artigo["url"]
-    assert artigo["inLanguage"] == "pt" and artigo["image"] == f"{base}/og-imagem.png"
+    assert artigo["inLanguage"] == "pt" and artigo["image"] == f"{base}/landing/partilha-pt.jpg"
     assert artigo["publisher"] == {"@id": f"{base}/#organizacao"} and org["@id"] == f"{base}/#organizacao"
     assert artigo["datePublished"] == guias.DATAS_CRIACAO["escolas"]
     assert artigo["dateModified"] == guias.DATAS_MODIFICACAO["escolas"]

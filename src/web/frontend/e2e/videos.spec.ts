@@ -1037,6 +1037,7 @@ const CENAS: Cena[] = [
       await page.goto(lg === "pt" ? "/" : `/${lg}`);
       await legenda(page, T("Partilhar o gerador", "Share the generator"), 1800);
       const abrir = page.getByTestId("partilhar-abrir-topo");
+      const lista = page.locator("#partilhar-lista-topo"); // a página inicial tem outra, sempre aberta
       await abrir.scrollIntoViewIfNeeded();
       await legenda(
         page,
@@ -1047,7 +1048,7 @@ const CENAS: Cena[] = [
         2600,
       );
       await clicar(page, abrir);
-      await expect(page.getByTestId("partilhar-whatsapp")).toBeVisible();
+      await expect(lista.getByTestId("partilhar-whatsapp")).toBeVisible();
       await legenda(
         page,
         T(
@@ -1062,7 +1063,7 @@ const CENAS: Cena[] = [
         "partilhar-facebook",
         "partilhar-email",
       ]) {
-        await ir(page, page.getByTestId(id));
+        await ir(page, lista.getByTestId(id));
         await pausa(page, 700);
       }
       await legenda(
@@ -1073,7 +1074,7 @@ const CENAS: Cena[] = [
         ),
         2800,
       );
-      await clicar(page, page.getByTestId("partilhar-copiar"));
+      await clicar(page, lista.getByTestId("partilhar-copiar"));
       await legenda(
         page,
         T(
