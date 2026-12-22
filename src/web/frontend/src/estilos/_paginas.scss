@@ -434,16 +434,58 @@
   }
 }
 
-// A página inicial («/»): hero, «como funciona», destaques, casos de uso e CTA final (issues #223/#228). Sem imagem: só
-// texto e os números/ícones já no estilo do resto do site (sem agravar o LCP, issue #225). `.guia` (ver acima) trata do
+// A página inicial («/»): hero, «como funciona», destaques, casos de uso e CTA final (issues #223/#228), com as imagens de
+// `public/landing/` (dimensões fixas no HTML; só a folha do topo se carrega logo, issue #225). `.guia` (ver acima) trata do
 // resto (outros-guias, ligações do fim): este bloco é só as secções novas, à parte da geometria fixa (`_geometria.scss`).
 .landing-hero {
-  padding-bottom: 8px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 300px);
+  align-items: center;
+  gap: 28px;
+  padding-bottom: 18px;
   border-bottom: var(--borda) solid var(--linha);
   margin-bottom: 4px;
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+    line-height: 1.12;
+  }
+  .texto-longo {
+    margin: 0 0 16px;
+    font-size: 1.08rem;
+  }
+}
+// as imagens são papel ou recortes da ferramenta em modo claro: ficam iguais no modo escuro, com um contorno que as separa do cartão
+.landing-folha,
+.landing-recorte,
+.landing-bilhete {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.landing-folha {
+  border: 1px solid var(--linha);
+  border-radius: 6px;
+  box-shadow: 0 10px 28px rgb(0 0 0 / 18%);
+}
+.landing-recorte {
+  border: 1px solid var(--linha);
+  border-radius: calc(var(--raio-c) / 2);
+}
+.landing-bilhete {
+  border-radius: 8px;
 }
 .landing-seccao {
-  padding-top: 10px;
+  padding-top: 18px;
+}
+.landing-galeria {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  margin: 0 0 10px;
+  padding: 0;
+  list-style: none;
 }
 .landing-titulo-seccao {
   margin-bottom: 10px;
@@ -468,7 +510,10 @@
     background: var(--campo);
     border: var(--borda) solid var(--linha);
     border-radius: var(--raio-c);
-    padding: 16px 14px 14px;
+    padding: 14px;
+  }
+  .landing-recorte {
+    margin-bottom: 12px;
   }
   h3 {
     margin: 6px 0 4px;
@@ -517,6 +562,9 @@
     border-radius: var(--raio-c);
     padding: 14px;
   }
+  .landing-bilhete {
+    margin-bottom: 10px;
+  }
   h3 {
     margin: 0 0 4px;
     font-size: 1rem;
@@ -549,7 +597,14 @@
   }
   p {
     margin: 0 0 10px;
-    opacity: 0.92;
+  }
+  .guia-ligacoes {
+    justify-content: center;
+  }
+  // o fundo já é o do botão: aqui o botão inverte as cores, senão desaparece (issue #247)
+  .botao {
+    background: var(--botao-texto);
+    color: var(--botao-1);
   }
 }
 .landing-ligacoes {
@@ -558,14 +613,23 @@
   border-top: var(--borda) solid var(--linha);
 }
 @media (max-width: 860px) {
-  .landing-passos,
+  .landing-galeria,
   .landing-grelha-4,
   .landing-grelha-3 {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+@media (max-width: 720px) {
+  .landing-hero,
+  .landing-passos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .landing-folha {
+    max-width: 260px;
+    margin: 0 auto;
+  }
+}
 @media (max-width: 520px) {
-  .landing-passos,
   .landing-grelha-4,
   .landing-grelha-3 {
     grid-template-columns: 1fr;

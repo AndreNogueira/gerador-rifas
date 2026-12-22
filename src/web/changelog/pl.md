@@ -35,6 +35,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **API: nagłówki limitu żądań** we wszystkich odpowiedziach.
 - **Ostrzeżenie o wygasającej sesji**: w kroku „Utwórz” dyskretne powiadomienie ostrzega, gdy do wygaśnięcia z powodu braku aktywności zostało kilka minut, z przyciskiem umożliwiającym kontynuację bez utraty pracy.
 - **Pełniejsza strona główna**: landing ("/") zyskuje sekcję „jak to działa” w 3 krokach, wyróżnione cechy (losowanie z możliwością weryfikacji, serie i kolory, 22 języki, bez konta i znaku wodnego), przypadki użycia połączone z prawdziwymi przewodnikami (szkoły, stowarzyszenia, kluby, straż pożarna, imprezy, kościoły) oraz skrót najczęstszych pytań, przed ostatecznym wezwaniem do utworzenia loterii.
+- **Strona główna z obrazami**: numerowany arkusz, widok narzędzia przy każdym kroku i wzory z galerii; krótsze teksty, poprawnie podany limit 30 000 numerów i dobrze widoczny przycisk na końcu.
 
 ## 3.104.0 — 2026-12-04
 

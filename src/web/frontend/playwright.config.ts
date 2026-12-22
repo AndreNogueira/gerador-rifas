@@ -35,7 +35,7 @@ export default defineConfig({
   projects: [
     {
       name: "motor",
-      testMatch: /(fluxo|paginas|videos|capturas)\.spec\.ts$/,
+      testMatch: /(fluxo|paginas|videos|capturas|imagens-landing)\.spec\.ts$/,
       fullyParallel: false,
       use: { ...devices["Desktop Chrome"] },
     },

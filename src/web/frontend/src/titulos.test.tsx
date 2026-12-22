@@ -39,7 +39,9 @@ describe("título do separador", () => {
   it("a página inicial («/», a landing) tem o seu próprio título, com o nome da app", async () => {
     window.history.pushState({}, "", "/");
     abrir();
-    await waitFor(() => expect(document.title).toBe("Rifas numeradas em PDF | Gerador de Rifas"));
+    await waitFor(() =>
+      expect(document.title).toBe("Bilhetes de rifa numerados, prontos a imprimir | Gerador de Rifas"),
+    );
   });
 
   it("só há um h1 por página", async () => {

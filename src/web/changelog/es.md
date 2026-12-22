@@ -35,6 +35,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **API: cabeceras de límite de peticiones** en todas las respuestas.
 - **Aviso de sesión a punto de caducar**: en el paso «Crear», un aviso discreto avisa cuando quedan pocos minutos por inactividad, con un botón para continuar sin perder el trabajo.
 - **Página de inicio más completa**: la landing («/») incorpora una sección de «cómo funciona» en 3 pasos, destacados (sorteo verificable, series y colores, 22 idiomas, sin cuenta ni marca de agua), casos de uso enlazados a las guías reales (escuelas, asociaciones, clubes, bomberos, fiestas, iglesias) y un resumen de preguntas frecuentes, antes de la llamada final a crear la rifa.
+- **Página de inicio con imágenes**: la hoja numerada, una vista de la herramienta en cada paso y diseños de la galería; textos más cortos, el límite de 30 000 números bien explicado y un botón final que se ve bien.
 
 ## 3.104.0 — 2026-12-04
 

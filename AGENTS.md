@@ -127,6 +127,7 @@ pnpm lint                                                    # Biome 2 (`preset:
 pnpm exec playwright install chromium; pnpm build; pnpm e2e  # e2e contra app compilada (porta 8123)
 pnpm e2e -g contraste                                        # contraste WCAG AA dos 14 temas em claro/escuro
 pnpm capturas [lg ...]                                       # capturas do tutorial + `scripts/otimizar_capturas.py`
+pnpm imagens-landing [lg ...]                                # imagens da página inicial (recortes dos 3 passos por língua) -> `public/landing/`
 pnpm videos [id ...]                                         # grava .webm; na raiz: `uv run --with imageio-ffmpeg python scripts/videos_para_mp4.py`
 ```
 

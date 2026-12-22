@@ -35,6 +35,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **API: header batas permintaan** pada semua respons.
 - **Peringatan sesi akan segera berakhir**: pada langkah "Buat", peringatan diskret muncul saat tersisa beberapa menit sebelum berakhir karena tidak aktif, dengan tombol untuk melanjutkan tanpa kehilangan pekerjaan.
 - **Beranda yang lebih lengkap**: landing page ("/") mendapatkan bagian "cara kerja" dalam 3 langkah, sorotan (undian yang dapat diverifikasi, seri dan warna, 22 bahasa, tanpa akun atau tanda air), studi kasus yang terhubung ke panduan asli (sekolah, perkumpulan, klub, pemadam kebakaran, pesta, gereja), dan ringkasan pertanyaan yang sering diajukan, sebelum ajakan akhir untuk membuat undian.
+- **Halaman utama dengan gambar**: lembar bernomor, tampilan alat di setiap langkah, dan desain dari galeri; teks lebih singkat, batas 30.000 nomor dijelaskan dengan benar, dan tombol akhir yang terlihat jelas.
 
 ## 3.104.0 — 2026-12-04
 
