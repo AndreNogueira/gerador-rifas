@@ -6,6 +6,8 @@ import type { ChaveApi, PedidoChaveApi } from "./admin-api";
 
 let chaves: ChaveApi[];
 let pedidos: PedidoChaveApi[];
+/** Se definido, as respostas de «aprovar» esperam por esta promessa (um servidor lento). */
+let espera: Promise<void> | null;
 let chamadas: { metodo: string; url: string; corpo?: string }[];
 
 function json(corpo: unknown, estado = 200) {
@@ -14,6 +16,7 @@ function json(corpo: unknown, estado = 200) {
 
 beforeEach(() => {
   chamadas = [];
+  espera = null;
   chaves = [
     {
       id: "k1",
@@ -29,10 +32,11 @@ beforeEach(() => {
   pedidos = [{ id: "p1", nome: "Gráfica Lusitana", criado: 1_800_100_000 }];
   vi.stubGlobal(
     "fetch",
-    vi.fn((entrada: RequestInfo | URL, init?: RequestInit) => {
+    vi.fn(async (entrada: RequestInfo | URL, init?: RequestInit) => {
       const url = String(entrada);
       const metodo = init?.method ?? "GET";
       chamadas.push({ metodo, url, corpo: init?.body as string | undefined });
+      if (espera && url.endsWith("/aprovar")) await espera;
       if (url === "/api/admin/chaves" && metodo === "GET") return json(chaves);
       if (url === "/api/admin/chaves" && metodo === "POST") {
         const { nome, quota_dia } = JSON.parse(init?.body as string) as { nome: string; quota_dia: number };
@@ -144,6 +148,20 @@ describe("as chaves da API pública no painel", () => {
     expect(chamadas.some((c) => c.metodo === "POST" && c.url === "/api/admin/pedidos-chave/p1/aprovar")).toBe(
       true,
     );
+  });
+
+  it("um duplo clique em «Aprovar» só envia uma aprovação", async () => {
+    let responder = () => {};
+    espera = new Promise((r) => {
+      responder = r;
+    });
+    render(<AdminChaves leitura={false} aoSairDaSessao={() => {}} />);
+    await userEvent.dblClick(await screen.findByTestId("admin-chaves-aprovar-p1"));
+    expect(screen.getByTestId("admin-chaves-aprovar-p1")).toBeDisabled();
+    expect(screen.getByTestId("admin-chaves-recusar-p1")).toBeDisabled();
+    responder();
+    await waitFor(() => expect(screen.queryByTestId("admin-chaves-pedidos")).toBeNull());
+    expect(chamadas.filter((c) => c.url.endsWith("/aprovar"))).toHaveLength(1);
   });
 
   it("recusar um pedido não cria nenhuma chave", async () => {

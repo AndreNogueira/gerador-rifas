@@ -56,19 +56,20 @@ export function AdminChaves({ leitura, aoSairDaSessao }: { leitura: boolean; aoS
     setErro("");
     try {
       setNova(await adminApi.pedidoChaveAprovar(id, quotaDia || 1));
-      void carregar();
     } catch (e) {
       setErro(e instanceof Error ? e.message : "Não foi possível aprovar.");
     }
+    await carregar();
   }
 
   async function recusar(id: string) {
+    setErro("");
     try {
       await adminApi.pedidoChaveRecusar(id);
-      void carregar();
     } catch (e) {
       setErro(e instanceof Error ? e.message : "Não foi possível recusar.");
     }
+    await carregar();
   }
 
   return (
@@ -109,8 +110,8 @@ export function AdminChaves({ leitura, aoSairDaSessao }: { leitura: boolean; aoS
                 key={p.id}
                 pedido={p}
                 leitura={leitura}
-                aoAprovar={(q) => void aprovar(p.id, q)}
-                aoRecusar={() => void recusar(p.id)}
+                aoAprovar={(q) => aprovar(p.id, q)}
+                aoRecusar={() => recusar(p.id)}
               />
             ))}
           </ul>
@@ -177,10 +178,19 @@ function PedidoLinha({
 }: {
   pedido: PedidoChaveApi;
   leitura: boolean;
-  aoAprovar: (quotaDia: number) => void;
-  aoRecusar: () => void;
+  aoAprovar: (quotaDia: number) => Promise<void>;
+  aoRecusar: () => Promise<void>;
 }) {
   const [quota, setQuota] = useState("2000");
+  const [aDecidir, setADecidir] = useState(false);
+
+  /** Os dois botões ficam desligados até haver resposta: um duplo clique não decide duas vezes. */
+  async function decidir(acao: () => Promise<void>) {
+    setADecidir(true);
+    await acao();
+    setADecidir(false);
+  }
+
   return (
     <li>
       <b>{pedido.nome}</b> — {new Date(pedido.criado * 1000).toLocaleString("pt-PT")}
@@ -197,12 +207,18 @@ function PedidoLinha({
           />{" "}
           <button
             type="button"
-            onClick={() => aoAprovar(Number(quota) || 1)}
+            disabled={aDecidir}
+            onClick={() => void decidir(() => aoAprovar(Number(quota) || 1))}
             data-testid={`admin-chaves-aprovar-${pedido.id}`}
           >
             Aprovar
           </button>{" "}
-          <button type="button" onClick={aoRecusar} data-testid={`admin-chaves-recusar-${pedido.id}`}>
+          <button
+            type="button"
+            disabled={aDecidir}
+            onClick={() => void decidir(aoRecusar)}
+            data-testid={`admin-chaves-recusar-${pedido.id}`}
+          >
             Recusar
           </button>
         </>

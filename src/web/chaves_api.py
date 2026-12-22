@@ -75,11 +75,16 @@ class Chaves(BaseSql):
     # -- gestao (painel de administracao)
     def criar(self, nome: str, quota: int = QUOTA_PADRAO) -> tuple[InfoChave, str]:
         """(info, chave em claro). A chave em claro so existe aqui: nao se guarda."""
-        chave = PREFIXO + secrets.token_urlsafe(24)
+        with self._transacao() as executar:
+            return self._inserir_chave(executar, nome, quota)
+
+    def _inserir_chave(self, executar, nome: str, quota: int) -> tuple[InfoChave, str]:
+        """Cria a chave dentro de uma transacao ja aberta (`_transacao`)."""
+        chave, agora = PREFIXO + secrets.token_urlsafe(24), int(self._relogio())
         id_ = _hash(chave)[:10]
-        self._executar("INSERT INTO api_chaves(id, hash, prefixo, nome, criada, ativa, quota) VALUES (%s, %s, %s, %s, %s, 1, %s)",
-                       (id_, _hash(chave), chave[:7], nome, int(self._relogio()), quota))
-        return InfoChave(id_, nome, chave[:7], int(self._relogio()), True, quota), chave
+        executar("INSERT INTO api_chaves(id, hash, prefixo, nome, criada, ativa, quota) VALUES (%s, %s, %s, %s, %s, 1, %s)",
+                 (id_, _hash(chave), chave[:7], nome, agora, quota))
+        return InfoChave(id_, nome, chave[:7], agora, True, quota), chave
 
     def listar(self) -> list[InfoChave]:
         return [self._info(x) for x in self._executar(f"SELECT {self._COLUNAS} FROM api_chaves ORDER BY criada DESC")]
@@ -154,13 +159,16 @@ class Chaves(BaseSql):
                 self._executar("SELECT id, nome, criado, estado, chave_id FROM api_pedidos WHERE estado = %s ORDER BY criado LIMIT %s", (estado, 2 * MAX_PEDIDOS_PENDENTES))]
 
     def aprovar_pedido(self, id_: str, quota: int = QUOTA_PEDIDO_PADRAO) -> tuple[InfoChave, str] | None:
-        """Cria a chave de verdade e fecha o pedido. None se o pedido nao existe ou ja nao esta pendente."""
-        linhas = self._executar("SELECT nome FROM api_pedidos WHERE id = %s AND estado = 'pendente'", (id_,))
-        if not linhas:
-            return None
-        info, chave = self.criar(linhas[0][0], quota)
-        self._executar("UPDATE api_pedidos SET estado = 'aprovado', chave_id = %s WHERE id = %s", (info.id, id_))
-        return info, chave
+        """Cria a chave de verdade e fecha o pedido. None se o pedido nao existe ou ja nao esta pendente.
+        Tudo numa transacao que comeca por reclamar o pedido: de duas aprovacoes ao mesmo tempo so uma o apanha pendente, e se a criacao falhar
+        o pedido volta a ficar por decidir."""
+        with self._transacao() as executar:
+            linhas = executar("UPDATE api_pedidos SET estado = 'aprovado' WHERE id = %s AND estado = 'pendente' RETURNING nome", (id_,))
+            if not linhas:
+                return None
+            info, chave = self._inserir_chave(executar, linhas[0][0], quota)
+            executar("UPDATE api_pedidos SET chave_id = %s WHERE id = %s", (info.id, id_))
+            return info, chave
 
     def recusar_pedido(self, id_: str) -> bool:
         linhas = self._executar("UPDATE api_pedidos SET estado = 'recusado' WHERE id = %s AND estado = 'pendente' RETURNING id", (id_,))

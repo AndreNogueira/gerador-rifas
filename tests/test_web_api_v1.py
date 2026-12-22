@@ -1,7 +1,9 @@
 """A API pública v1 (`/api/v1`): chaves, quotas, limites e a geração em lote com o motor a sério (itens em fila, descarga, cancelar, apagar)."""
 import io
+import threading
 import time
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 import pytest
@@ -108,6 +110,40 @@ def test_o_uso_por_dia_soma_todas_as_chaves(tmp_path):
     hoje = int(1_800_000_000 // 86400)
     assert ch.uso_por_dia(hoje) == [(hoje, 35, 3, 2), (hoje + 1, 7, 1, 1)]          # (dia UTC, números, lotes, chaves usadas)
     assert ch.uso_por_dia(hoje + 1) == [(hoje + 1, 7, 1, 1)]
+
+
+def _aprovar_em_simultaneo(ch, n=20):
+    """Cada pedido e aprovado por duas linhas de execucao ao mesmo tempo. Devolve quantas aprovacoes deram certo em cada um."""
+    ids = [ch.pedir(f"pedido {i}").id for i in range(n)]
+    saida = []
+    with ThreadPoolExecutor(2) as linhas:
+        for id_ in ids:
+            partida = threading.Barrier(2)
+
+            def aprovar(id_=id_, partida=partida):
+                partida.wait()
+                return ch.aprovar_pedido(id_)
+            saida.append(sum(f.result() is not None for f in [linhas.submit(aprovar) for _ in range(2)]))
+    return saida
+
+
+def test_duas_aprovacoes_em_simultaneo_dao_uma_so_chave(tmp_path):
+    ch = chaves_api.Chaves(caminho=tmp_path / "k.sqlite3")
+    assert _aprovar_em_simultaneo(ch) == [1] * 20 and len(ch.listar()) == 20
+
+
+def test_se_a_criacao_da_chave_falhar_o_pedido_volta_a_ficar_por_decidir(tmp_path, monkeypatch):
+    ch = chaves_api.Chaves(caminho=tmp_path / "k.sqlite3")
+    id_ = ch.pedir("a").id
+
+    def falhar(*_):
+        raise RuntimeError("sem base")
+    with monkeypatch.context() as m:
+        m.setattr(ch, "_inserir_chave", falhar)
+        with pytest.raises(RuntimeError):
+            ch.aprovar_pedido(id_)
+    assert [p.id for p in ch.listar_pedidos()] == [id_] and ch.listar() == []
+    assert ch.aprovar_pedido(id_) is not None and len(ch.listar()) == 1
 
 
 # ------------------------------------------------------------------ autenticacao e documentacao
@@ -471,3 +507,11 @@ def test_chaves_e_quotas_no_postgres():
     assert ch.uso_hoje(info) == (60, 1)
     assert ch.revogar(info.id) and not ch.revogar(info.id) and ch.autenticar(chave) is None
     assert chave.encode() not in repr(ch._executar("SELECT * FROM api_chaves")).encode()           # so o hash na base
+
+
+@pytest.mark.skipif(not URL_PG, reason="sem TEST_DATABASE_URL")
+def test_aprovacoes_em_simultaneo_no_postgres():
+    ch = chaves_api.Chaves(url_bd=URL_PG)
+    ch._executar("DELETE FROM api_chaves")
+    ch._executar("DELETE FROM api_pedidos")
+    assert _aprovar_em_simultaneo(ch) == [1] * 20 and len(ch.listar()) == 20
