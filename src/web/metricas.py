@@ -314,6 +314,39 @@ def novo_painel(grupo: str, id_: str, titulo: str, series: dict[str, list], expl
             "series": [{"nome": nome, "valores": v, "agregado": (agregados or {}).get(nome, agregado)} for nome, v in series.items()]}
 
 
+# As percentagens de «Do pedido à descarga (%)»: `série -> (numerador, denominador)`, cada um uma lista de (painel, série; None = todas). A do PERÍODO é a soma
+# a dividir pela soma: a média das percentagens de cada dia dava a um dia com 1 sessão o peso de um com 676.
+_CONCLUIDAS = (("geracoes", "Concluída"), ("geracoes", "Com avisos"))
+RAZOES: dict[tuple[str, str], tuple[tuple, tuple]] = {
+    ("funil", "Sessões que geraram"): (_CONCLUIDAS, (("sessoes", "Sessões"),)),
+    ("funil", "Gerações descarregadas"): ((("descargas", None),), _CONCLUIDAS),
+}
+
+
+def razao(painel: str, serie: str, soma) -> float | None:
+    """A percentagem de uma série de `RAZOES`; `soma(painel, série ou None)` dá o total que se quer (de um dia ou de um período). None se o denominador é zero."""
+    num, den = (sum(soma(p, s) for p, s in partes) for partes in RAZOES[(painel, serie)])
+    return round(num / den * 100, 1) if den else None
+
+
+def soma_dos_paineis(paineis: list[dict], indices=slice(None)):
+    """O `soma` de `razao` para os painéis de uma `evolucao`: o total das séries nos dias `indices`."""
+    por_id = {p["id"]: p for p in paineis}
+
+    def soma(painel: str, serie: str | None) -> float:
+        return sum(v or 0 for s in por_id.get(painel, {"series": []})["series"] if serie is None or s["nome"] == serie for v in s["valores"][indices])
+    return soma
+
+
+def juntar_resumos(paineis: list[dict]) -> None:
+    """Põe em cada série de `RAZOES` o `resumo` do período inteiro (o painel mostra-o em vez da média dos dias)."""
+    soma = soma_dos_paineis(paineis)
+    for p in paineis:
+        for s in p["series"]:
+            if (p["id"], s["nome"]) in RAZOES:
+                s["resumo"] = razao(p["id"], s["nome"], soma)
+
+
 class Metricas:
     def __init__(self, caminho: Path | None = None, relogio=time.time, url_bd: str = "", intervalo_bd_min: float = INTERVALO_BD_PADRAO_MIN):
         self.caminho = caminho
@@ -594,7 +627,7 @@ class Metricas:
 
     def serie_eventos(self, desde: int, passo: int) -> list[dict]:
         linhas = self._consultar(
-            "SELECT ts/?*? AS t, tipo, COUNT(*), SUM(v2) FROM eventos WHERE ts >= ? AND tipo IN ('sessao','previa','geracao','pagina') GROUP BY t, tipo ORDER BY t",
+            "SELECT ts/?*? AS t, tipo, COUNT(*), SUM(v2) FROM eventos WHERE ts >= ? AND tipo IN ('sessao','previa','geracao','pagina') AND NOT (tipo = 'sessao' AND c = 'robo') GROUP BY t, tipo ORDER BY t",
             (passo, passo, desde))
         por_t: dict[int, dict] = {}
         for t, tipo, n, soma in linhas:
@@ -622,11 +655,13 @@ class Metricas:
         def pct(p: float) -> float | None:
             return round(duracoes[min(len(duracoes) - 1, int(p * len(duracoes)))], 1) if duracoes else None
         # funil: quantos EVENTOS de cada etapa (nao pessoas: nao se guarda nada que as identifique); cada passo e a etapa seguinte da vida de uma geracao
-        funil = [("Sessões abertas", n("sessao")), ("Template carregado", n("template", "AND a IN ('ok','alg')")),
+        sessoes = n("sessao", "AND c<>'robo'")                      # os robos (motores de busca, pre-visualizacoes de ligacoes) nao sao publico: contam a parte
+        funil = [("Sessões abertas", sessoes), ("Template carregado", n("template", "AND a IN ('ok','alg')")),
                  ("Algarismos prontos", n("algarismos", "AND a='ok'")), ("Pré-visualização", n("previa", "AND a='ok'")),
                  ("Geração concluída", sum(r[1] for r in gens if r[0] in ("ok", "erros"))), ("Descarga", n("descarga"))]
         return {
-            "sessoes": n("sessao"),
+            "sessoes": sessoes,
+            "sessoes_robos": n("sessao", "AND c='robo'"),
             "previas": {"ok": n("previa", "AND a='ok'"), "erro": n("previa", "AND a<>'ok'")},
             "templates": {"ok": n("template", "AND a='ok'"), "erro": n("template", "AND a<>'ok'")},
             "algarismos": {"ok": n("algarismos", "AND a='ok'"), "erro": n("algarismos", "AND a<>'ok'")},
@@ -637,8 +672,8 @@ class Metricas:
             "funil": [{"chave": k, "n": v} for k, v in funil],
             "duracao": {"mediana_s": pct(0.5), "p95_s": pct(0.95), "max_s": round(duracoes[-1], 1) if duracoes else None,
                         "histograma": [{"chave": k, "n": v} for k, v in zip(rotulos, hist, strict=True)]},
-            "linguas": self._contar("sessao", "a", desde),
-            "temas": self._contar("sessao", "b", desde),
+            "linguas": self._contar("sessao", "a", desde, "AND c<>'robo'"),
+            "temas": self._contar("sessao", "b", desde, "AND c<>'robo'"),
             "dispositivos": self._contar("sessao", "c", desde),
             "paises": self._contar("pais", "a", desde),
             "paginas_vistas": self._contar("pagina", "a", desde, "AND c<>'robo'"),
@@ -716,12 +751,13 @@ class Metricas:
         def painel(*args, **kwargs) -> None:
             paineis.append(novo_painel(*args, **kwargs))
 
-        eventos = agrupado(("sessao", "previa", "template", "algarismos", "geracao", "descarga", "logotipo", "galeria", "editor", "verificacao", "precario", "precario_moeda", "vales", "precario_partilha", "precario_etiquetas", "etiquetas_numeradas", "calendario",
-                            "limite", "api_geracao", "erro_http", "motor_reiniciado", "arranque", "admin", "pais", "robo_nome", "ecra", "comentario", "problema", "origem", "desempenho", "csp_violacao", "funil"), "a")
+        eventos = agrupado(("previa", "template", "algarismos", "geracao", "descarga", "logotipo", "galeria", "editor", "verificacao", "precario", "precario_moeda", "vales", "precario_partilha", "precario_etiquetas", "etiquetas_numeradas", "calendario",
+                            "limite", "api_geracao", "erro_http", "motor_reiniciado", "arranque", "admin", "robo_nome", "ecra", "comentario", "problema", "origem", "desempenho", "csp_violacao", "funil"), "a")
         humanos = agrupado(("pagina",), "CASE WHEN c = 'robo' THEN 'Robôs' ELSE 'Pessoas' END")
         rotas = agrupado(("pagina",), "a", "AND c <> 'robo'")
-        por_tema = agrupado(("sessao",), "b")
-        por_aparelho = agrupado(("sessao",), "c")
+        publico = agrupado(("sessao", "pais"), "a", "AND c <> 'robo'")
+        por_tema = agrupado(("sessao",), "b", "AND c <> 'robo'")
+        por_aparelho = agrupado(("sessao", "pais"), "c")         # do `pais` so interessa se ha linhas antigas sem classe (`robos_incluidos_ate`)
         motivos = agrupado(("geracao",), "b", "AND a = 'falhou'")
         janelas = agrupado(("ecra",), "CASE WHEN v1 < 414 THEN 'Telemóvel (< 414 px)' WHEN v1 < 768 THEN 'Telemóvel grande (414–767)' "
                                       "WHEN v1 < 1024 THEN 'Tablet (768–1023)' WHEN v1 < 1920 THEN 'Computador (1024–1919)' ELSE 'Ecrã grande (≥ 1920)' END")
@@ -730,10 +766,11 @@ class Metricas:
             return {"Certo": conta(eventos, tipo, lambda k: k == "ok"), "Com erro": conta(eventos, tipo, lambda k: k != "ok")}
 
         u = "Utilização"
-        sessoes = conta(eventos, "sessao")
+        sessoes = conta(publico, "sessao")
         gens_fim = conta(eventos, "geracao", lambda k: k in ("ok", "erros"))
         descargas = conta(eventos, "descarga")
-        painel(u, "sessoes", "Sessões abertas", {"Sessões": sessoes}, "Quantas vezes alguém abriu o gerador (uma por separador aberto). Não são pessoas distintas: não se guarda nada que as identifique.")
+        painel(u, "sessoes", "Sessões abertas", {"Sessões": sessoes, "Robôs": conta(por_aparelho, "sessao", lambda k: k == "robo")},
+               "Quantas vezes alguém abriu o gerador (uma por separador aberto), com os robôs à parte: não entram no total, nas percentagens, nas línguas nem nos países. Não são pessoas distintas: não se guarda nada que as identifique.")
         painel(u, "paginas_vistas", "Páginas vistas", {k: conta(humanos, "pagina", lambda c, k=k: c == k) for k in ("Pessoas", "Robôs")},
                "Visitas às páginas públicas, separando os robôs (motores de busca, pré-visualizações de ligações…) das pessoas.")
         painel(u, "previas", "Pré-visualizações", ok_erro("previa"), "Quantas vezes se pediu a pré-visualização com números reais, e quantas falharam.")
@@ -759,7 +796,7 @@ class Metricas:
         painel(u, "funil", "Do pedido à descarga (%)", {
             "Sessões que geraram": [round(g / s * 100, 1) if s else None for g, s in zip(gens_fim, sessoes, strict=True)],
             "Gerações descarregadas": [round(c / g * 100, 1) if g else None for c, g in zip(descargas, gens_fim, strict=True)]},
-            "Que parte dos eventos de cada passo chega ao seguinte: gerações concluídas por sessão aberta e descargas por geração concluída (pode passar de 100 % se se descarregar mais de um ficheiro por geração). Contam eventos, não pessoas.", "linhas", " %", "media")
+            "Que parte dos eventos de cada passo chega ao seguinte: gerações concluídas por sessão aberta e descargas por geração concluída (pode passar de 100 % se se descarregar mais de um ficheiro por geração). O resumo é a percentagem do período inteiro, não a média dos dias. Contam eventos, não pessoas.", "linhas", " %", "media")
         nomes_funil = {"upload_concluido": "Modelo carregado", "algarismos_concluido": "Algarismos escolhidos",
                        "previa_vista": "Pré-visualização vista", "gerar_clicado": "Gerar clicado", "descarregado": "Descarregado"}
         painel(u, "funil_passos", "Funil por passo (issue #241)", por_chave(eventos, "funil", topo=5, nome=lambda k: nomes_funil.get(k, k or "?")),
@@ -789,10 +826,10 @@ class Metricas:
         painel(f, "limites", "Limites atingidos", por_chave(eventos, "limite", topo=6), "Pedidos recusados por excederem um limite (sessões, pedidos por minuto, geração em curso…).")
 
         g = "Público"
-        painel(g, "linguas", "Línguas", por_chave(eventos, "sessao"), "A língua da interface em cada sessão aberta (as 8 mais usadas; as outras somam em «Outros»).")
+        painel(g, "linguas", "Línguas", por_chave(publico, "sessao"), "A língua da interface em cada sessão aberta (as 8 mais usadas; as outras somam em «Outros»).")
         painel(g, "temas", "Visuais (temas)", por_chave(por_tema, "sessao"), "O visual escolhido em cada sessão (o «Premiado» é o de origem).")
-        painel(g, "dispositivos", "Dispositivos", por_chave(por_aparelho, "sessao", topo=5), "O tipo de aparelho em cada sessão, pelo navegador (telemóvel, tablet, computador).")
-        painel(g, "paises", "Países", por_chave(eventos, "pais"), "O país de cada sessão (código de duas letras que a rede do alojamento acrescenta; nunca o IP).", rotulos="pais")
+        painel(g, "dispositivos", "Dispositivos", por_chave(por_aparelho, "sessao", lambda k: k != "robo", topo=5), "O tipo de aparelho em cada sessão, pelo navegador (telemóvel, tablet, computador).")
+        painel(g, "paises", "Países", por_chave(publico, "pais"), "O país de cada sessão (código de duas letras que a rede do alojamento acrescenta; nunca o IP).", rotulos="pais")
         painel(g, "robos", "Robôs (por nome)", por_chave(eventos, "robo_nome", topo=8), "Quem são os robôs que visitam as páginas públicas (motores de busca, pré-visualizações de ligações…), pelo nome de uma lista fechada de robôs conhecidos; o que não se reconhece conta como «Outro robô». O User-Agent em bruto nunca se guarda.")
         nomes_origem = {"direta": "Direta", "pesquisa": "Pesquisa (Google, Bing…)", "rede_social": "Redes sociais", "email": "E-mail", "outro_site": "Outros sites"}
         painel(g, "origens", "Origem das visitas", por_chave(eventos, "origem", topo=5, nome=lambda k: nomes_origem.get(k, k or "?")),
@@ -869,15 +906,24 @@ class Metricas:
         if extras is not None:
             paineis.extend(extras(primeiro, dias, desvio, desde))
 
+        juntar_resumos(paineis)
+        misturados = [i for d, t, k, *_ in por_aparelho if t == "pais" and not k and (i := pos(d)) is not None]      # os paises gravados antes de se separarem os robos
+
         versoes = []                                        # o dia em que cada versao arrancou pela primeira vez (as que arrancaram antes da retencao dos eventos nao aparecem)
         for v, t in sorted(ler("SELECT a, MIN(ts) FROM eventos WHERE tipo = 'arranque' AND a <> '' GROUP BY a"), key=lambda r: r[1]):
             i = pos((int(t) + desvio) // 86400)
             if i is not None:
-                versoes.append({"dia": (date(1970, 1, 1) + timedelta(days=primeiro + i)).isoformat(), "versao": v})
+                versoes.append({"dia": self._dia(primeiro + i), "versao": v})
 
-        return {"dias": dias, "fuso_min": desvio // 60, "dias_lista": [(date(1970, 1, 1) + timedelta(days=primeiro + i)).isoformat() for i in range(dias)],
+        return {"dias": dias, "fuso_min": desvio // 60, "dias_lista": [self._dia(primeiro + i) for i in range(dias)],
                 "retencao": {"eventos_dias": RETENCAO_EVENTOS_S // 86400, "sistema_dias": RETENCAO_SISTEMA_S // 86400},
-                "dados_desde": self.dados_desde(atualizar=False), "versoes": versoes, "paineis": paineis}
+                "dados_desde": self.dados_desde(atualizar=False), "versoes": versoes, "paineis": paineis,
+                "robos_incluidos_ate": self._dia(primeiro + max(misturados)) if misturados else None}
+
+    @staticmethod
+    def _dia(indice: int) -> str:
+        """O dia (`aaaa-mm-dd`) de um indice de dias desde 1970-01-01."""
+        return (date(1970, 1, 1) + timedelta(days=indice)).isoformat()
 
     def _janelas(self, desde: int) -> list[dict]:
         """A largura da JANELA do browser (nao do ecra) por escaloes: mostra quem usa janelas pequenas num ecra grande."""

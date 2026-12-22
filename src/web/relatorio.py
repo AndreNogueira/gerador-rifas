@@ -26,6 +26,7 @@ from zoneinfo import ZoneInfo
 
 from . import config, email_envio
 from .bd_simples import BaseSql
+from .metricas import RAZOES, razao, soma_dos_paineis
 from .objetivos import avaliar as avaliar_objetivos
 
 log = logging.getLogger("rifas.relatorio")
@@ -41,7 +42,7 @@ SEMANA = ("segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sext
 
 # (painel, série ou None = a soma das séries, rótulo): os números grandes do topo
 DESTAQUES = (
-    ("sessoes", None, "Sessões"), ("geracoes", None, "Gerações pedidas"), ("numeros", None, "Números gerados"), ("descargas", None, "Descargas"),
+    ("sessoes", "Sessões", "Sessões"), ("geracoes", None, "Gerações pedidas"), ("numeros", None, "Números gerados"), ("descargas", None, "Descargas"),
     ("paginas_vistas", "Pessoas", "Páginas vistas (pessoas)"), ("comentarios", None, "Comentários"), ("problemas", None, "Problemas reportados"),
     ("pedidos", "Erros do servidor (5xx)", "Erros 5xx"),
 )
@@ -185,11 +186,12 @@ PAISES = {
 }
 
 
-def _serie(s: dict, pais: bool = False) -> dict:
+def _serie(s: dict, pais: bool = False, media_certa: float | None = None) -> dict:
+    """`media_certa`: a dos dias anteriores, quando não é a média simples (as percentagens: `metricas.RAZOES`)."""
     valores = s["valores"]
     ontem = valores[-1]
     antes = [v for v in valores[:-1] if v is not None]
-    media = sum(antes) / len(antes) if antes else None
+    media = media_certa if media_certa is not None else sum(antes) / len(antes) if antes else None
     nome = s["nome"]
     if pais and nome in PAISES:
         nome = PAISES[nome] if nome == "??" else f"{PAISES[nome]} ({nome})"
@@ -242,7 +244,7 @@ def alertas(ev: dict, paineis: dict[str, dict], dia: date, inicio_ts: int) -> li
     novas = [v["versao"] for v in ev.get("versoes", []) if v["dia"] == dia.isoformat()]
     if novas:
         saida.append(("info", f"{'Chegou a versão' if len(novas) == 1 else 'Chegaram as versões'} {', '.join(novas)} neste dia."))
-    if hoje("sessoes") == 0:
+    if hoje("sessoes", "Sessões") == 0:
         saida.append(("info", "Ninguém abriu o gerador neste dia."))
     return saida
 
@@ -275,10 +277,11 @@ def montar(metricas, extras, dia: date, fuso: ZoneInfo, objetivos: dict | None =
     if ev["dias_lista"][-1] != dia.isoformat():
         raise ErroRelatorio("janela")
     paineis = {p["id"]: p for p in ev["paineis"]}
+    anteriores = soma_dos_paineis(ev["paineis"], slice(None, -1))
     grupos: dict[str, list[dict]] = {}
     inativos: list[str] = []
     for p in ev["paineis"]:
-        series = [_serie(s, p.get("rotulos") == "pais") for s in p["series"]]
+        series = [_serie(s, p.get("rotulos") == "pais", razao(p["id"], s["nome"], anteriores) if (p["id"], s["nome"]) in RAZOES else None) for s in p["series"]]
         if not any(s["ativa"] for s in series):
             inativos.append(p["titulo"])
             continue

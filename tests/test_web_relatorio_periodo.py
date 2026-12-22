@@ -70,6 +70,16 @@ def test_a_semana_soma_os_dias_e_compara_com_a_anterior(tmp_path):
     assert len(memoria["miniatura"]) == 7
 
 
+def test_as_medias_e_percentagens_do_periodo_ignoram_os_dias_sem_medicoes(tmp_path):
+    h, m = historico_com(tmp_path, date(2026, 11, 2), date(2026, 11, 15), lambda d: 0)
+    h.gravar("2026-11-09", {"sessoes": {"Sessões": 1}, "geracoes": {"Concluída": 1}, "funil": {"Sessões que geraram": 100.0}, "duracao": {"Mediana": 20.0}}, 1)
+    h.gravar("2026-11-10", {"sessoes": {"Sessões": 99}}, 1)
+    d = rp.montar_periodo(h, m, None, "semana", date(2026, 11, 9), date(2026, 11, 15), LISBOA)
+    series = {(p["titulo"], s["nome"]): s for ps in d["grupos"].values() for p in ps for s in p["series"]}
+    assert series[("Duração das gerações", "Mediana")]["valor"] == 20.0                     # não 20 a dividir por 7
+    assert series[("Do pedido à descarga (%)", "Sessões que geraram")]["valor"] == 1.0      # 1 em 100, não a média dos dias
+
+
 def test_dias_em_falta_avisam_e_sem_nenhum_nao_ha_resumo(tmp_path):
     h, m = historico_com(tmp_path, date(2026, 11, 12), date(2026, 11, 15))
     d = rp.montar_periodo(h, m, None, "semana", date(2026, 11, 9), date(2026, 11, 15), LISBOA)

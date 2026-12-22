@@ -451,3 +451,49 @@ def test_a_evolucao_nao_traz_nada_pessoal(m):
     m.cliente("203.0.113.9", True, True)
     m.evento("sessao", "pt", "x", "computador")
     assert "203.0.113.9" not in json.dumps(m.evolucao(7))
+
+
+# ------------------------------------------------------------------ robos, percentagens do periodo e a vista do historico (#345)
+def _painel(ev, id_):
+    return next(p for p in ev["paineis"] if p["id"] == id_)
+
+
+def test_os_robos_nao_contam_como_sessoes_nem_como_linguas_nem_paises(tmp_path):
+    from fastapi.testclient import TestClient
+    from web.app import criar_app
+
+    m = Metricas(None)
+    c = TestClient(criar_app(frontend=tmp_path / "x", armazenamento=tmp_path / "dados", metricas=m))
+    c.post("/api/sessoes", headers={"X-Lingua": "pt", "CF-IPCountry": "PT", "User-Agent": "Mozilla/5.0 (Windows NT 10.0) Chrome/150"})
+    for ua in ("Googlebot/2.1", "curl/9.0"):
+        c.post("/api/sessoes", headers={"X-Lingua": "en", "CF-IPCountry": "US", "User-Agent": ua})
+    r = m.resumo(0)
+    assert r["sessoes"] == 1 and r["sessoes_robos"] == 2 and r["funil"][0] == {"chave": "Sessões abertas", "n": 1}
+    assert r["linguas"] == [{"chave": "pt", "n": 1}] and r["paises"] == [{"chave": "PT", "n": 1}] and sum(t["n"] for t in r["temas"]) == 1
+    assert sum(p["sessoes"] for p in m.serie_eventos(0, 60)) == 1
+    ev = m.evolucao(7)
+    assert {s["nome"]: sum(s["valores"]) for s in _painel(ev, "sessoes")["series"]} == {"Sessões": 1, "Robôs": 2}
+    for id_, nome in (("linguas", "pt"), ("paises", "PT"), ("dispositivos", "computador")):
+        assert [s["nome"] for s in _painel(ev, id_)["series"]] == [nome]
+    assert ev["robos_incluidos_ate"] is None
+    assert not any("Googlebot" in str(x) or "US" in e for e in m._armazem.executar("SELECT tipo, a, b, c FROM eventos") for x in e)       # do robo so fica a classe
+
+
+def test_a_percentagem_do_periodo_e_soma_sobre_soma_e_nao_a_media_dos_dias(m, relogio):
+    for sessoes, geracoes in ((1, 1), (676, 0), (20, 10)):
+        for _ in range(sessoes):
+            m.evento("sessao", "pt", "premiado", "computador")
+        for _ in range(geracoes):
+            m.evento("geracao", "ok", v1=20, v2=100)
+        relogio.t += 86400
+    serie = next(s for s in _painel(m.evolucao(7), "funil")["series"] if s["nome"] == "Sessões que geraram")
+    assert [v for v in serie["valores"] if v is not None] == [100.0, 0.0, 50.0]
+    assert serie["resumo"] == 1.6                                       # 11 em 697, nao 50
+
+
+def test_os_paises_gravados_antes_de_separar_os_robos_marcam_a_data(m, relogio):
+    m.evento("pais", "US")                                              # uma linha antiga: sem dizer se foi um robo
+    relogio.t += 86400
+    m.evento("pais", "PT", c="pessoa")
+    ev = m.evolucao(7)
+    assert ev["robos_incluidos_ate"] == ev["dias_lista"][-2]

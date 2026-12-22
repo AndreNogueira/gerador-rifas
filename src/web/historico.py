@@ -16,7 +16,7 @@ from datetime import time as hora_do_dia
 from zoneinfo import ZoneInfo
 
 from .bd_simples import BaseSql
-from .metricas import DIAS_MAXIMOS, novo_painel
+from .metricas import DIAS_MAXIMOS, RAZOES, juntar_resumos, novo_painel, razao
 from .relatorio import DEPOIS_DAS, janela_do_dia
 
 DIAS_HISTORICO_MAX = 730                     # dois anos
@@ -47,16 +47,27 @@ class HistoricoDiario(BaseSql):
 
 
 def resumo_do_dia(ev: dict, i: int) -> dict:
-    """`{painel: {série: valor}}` do dia de índice `i` de uma `evolucao`: só os valores que não são zero nem «sem dados»."""
+    """`{painel: {série: valor}}` do dia de índice `i` de uma `evolucao`, sem os «sem dados». Os zeros das contagens não se gravam (uma contagem em falta É zero); os dos painéis de
+    linhas (tempos, percentagens, picos) gravam-se, porque aí uma falta quer dizer «sem dados»."""
     saida: dict[str, dict[str, float]] = {}
     for p in ev["paineis"]:
-        valores = {s["nome"]: s["valores"][i] for s in p["series"] if s["valores"][i]}
+        valores = {s["nome"]: s["valores"][i] for s in p["series"] if s["valores"][i] or (p["tipo"] == "linhas" and s["valores"][i] is not None)}
         if valores:
             saida[p["id"]] = valores
     versoes = [v["versao"] for v in ev.get("versoes", []) if v["dia"] == ev["dias_lista"][i]]
     if versoes:
         saida["_versoes"] = versoes                                # as versoes que chegaram nesse dia (para as marcas nos graficos da vista de meses)
+    ate = ev.get("robos_incluidos_ate")
+    if ate is None or ev["dias_lista"][i] > ate:
+        saida["_robos_a_parte"] = 1                                # as sessões, línguas e países deste dia já não contam robôs (os dias mais antigos não têm esta marca)
     return saida
+
+
+def soma_do_historico(linhas: dict[str, dict], dias: list[str]):
+    """O `soma` de `metricas.razao` para os resumos gravados: o total de uma série (None = todas) nos `dias`."""
+    def soma(painel: str, serie: str | None) -> float:
+        return sum(v or 0 for d in dias for n, v in linhas.get(d, {}).get(painel, {}).items() if serie is None or n == serie)
+    return soma
 
 
 def _inicio_do_dia(dia: date, fuso: ZoneInfo) -> int:
@@ -105,12 +116,19 @@ def evolucao_historica(historico, metricas, extras, fuso: ZoneInfo, dias: int, a
         for d in lista:
             for nome, v in linhas.get(d, {}).get(p["id"], {}).items():
                 total[nome] = total.get(nome, 0) + v
-        series = {n: [linhas[d][p["id"]].get(n, 0) if d in linhas and p["id"] in linhas[d] else (0 if d in linhas else None) for d in lista]
+        em_falta = None if p["tipo"] == "linhas" else 0               # um tempo ou uma percentagem que não está gravado é «sem dados»; uma contagem é zero
+        series = {n: [linhas[d].get(p["id"], {}).get(n, em_falta) if d in linhas else None for d in lista]
                   for n in sorted(total, key=lambda n: -total[n])}
+        for n in series:
+            if (p["id"], n) in RAZOES:                                 # as percentagens refazem-se das contagens: os dias antigos gravaram 0 % como «sem dados»
+                series[n] = [razao(p["id"], n, soma_do_historico(linhas, [d])) if d in linhas else None for d in lista]
         agregados = {s["nome"]: s["agregado"] for s in p["series"]}
         paineis.append(novo_painel(p["grupo"], p["id"], p["titulo"], series, p["explica"], p["tipo"], p["unidade"], p["agregado"], p["rotulos"], agregados))
+    juntar_resumos(paineis)
+    misturados = [d for d in linhas if "_robos_a_parte" not in linhas[d]]
     primeiro_dia = historico.primeiro()
     versoes = [{"dia": d, "versao": v} for d in lista for v in linhas.get(d, {}).get("_versoes", [])]
     return {"dias": dias, "fuso_min": 0, "dias_lista": lista, "origem": "historico", "dias_com_dados": len(linhas), "versoes": versoes,
+            "robos_incluidos_ate": max(misturados, default=None),
             "retencao": {"eventos_dias": DIAS_HISTORICO_MAX, "sistema_dias": DIAS_HISTORICO_MAX},
             "dados_desde": _inicio_do_dia(date.fromisoformat(primeiro_dia), fuso) if primeiro_dia else int(agora), "paineis": paineis}

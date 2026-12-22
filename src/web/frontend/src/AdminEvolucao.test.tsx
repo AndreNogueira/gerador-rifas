@@ -145,6 +145,53 @@ describe("a vista «Evolução diária»", () => {
     expect(cpu.getByText("pico")).toBeInTheDocument();
   });
 
+  it("os robôs não entram no total das sessões e as percentagens usam o resumo do período inteiro", async () => {
+    const comRobos: Evolucao = {
+      ...EVOLUCAO,
+      robos_incluidos_ate: "2027-01-13",
+      paineis: [
+        painel({
+          id: "sessoes",
+          titulo: "Sessões abertas",
+          series: [
+            { nome: "Sessões", valores: [1, 1, 3, 5] },
+            { nome: "Robôs", valores: [600, 0, 0, 76] },
+          ],
+        }),
+        {
+          ...painel({
+            id: "funil",
+            titulo: "Do pedido à descarga (%)",
+            tipo: "linhas",
+            unidade: " %",
+            series: [],
+          }),
+          agregado: "media",
+          series: [
+            { nome: "Sessões que geraram", valores: [100, 0, null, 50], agregado: "media", resumo: 1.6 },
+          ],
+        },
+      ],
+    };
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => Promise.resolve(new Response(JSON.stringify(comRobos), { status: 200 }))),
+    );
+    render(<AdminEvolucao aoSairDaSessao={() => {}} />);
+    const sessoes = within(await screen.findByTestId("evolucao-sessoes"));
+    expect(sessoes.getByText("10", { selector: "strong" })).toBeInTheDocument();
+    expect(sessoes.getByText("total no período, sem robôs")).toBeInTheDocument();
+    expect(within(screen.getByTestId("evolucao-destaques")).getByText("10")).toBeInTheDocument();
+    const linhas = screen.getAllByTestId("evolucao-tabela-linha");
+    expect(within(linhas[0] as HTMLElement).getByText("5")).toBeInTheDocument(); // o último dia, sem os 76 robôs
+    const funil = within(screen.getByTestId("evolucao-funil"));
+    expect(funil.getByText(/^1[.,]6 %$/)).toBeInTheDocument(); // e não 50 %, a média dos dias
+    expect(funil.getByText("no período")).toBeInTheDocument();
+    expect(screen.getByTestId("evolucao-robos")).toHaveTextContent(
+      "Até 13/01/2027 os países incluíam os robôs",
+    );
+  });
+
   it("mudar o período volta a pedir a evolução com esses dias", async () => {
     render(<AdminEvolucao aoSairDaSessao={() => {}} />);
     await userEvent.selectOptions(await screen.findByTestId("evolucao-periodo"), "7");

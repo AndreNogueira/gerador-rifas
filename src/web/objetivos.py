@@ -12,7 +12,7 @@ from .bd_simples import BaseSql
 
 # chave -> (painel da «Evolução», série ou None = soma das séries, rótulo): os números de contagem que se podem pôr como objetivo
 KPIS: dict[str, tuple[str, str | None, str]] = {
-    "sessoes": ("sessoes", None, "Sessões"),
+    "sessoes": ("sessoes", "Sessões", "Sessões"),
     "geracoes": ("geracoes", None, "Gerações pedidas"),
     "numeros": ("numeros", None, "Números gerados"),
     "descargas": ("descargas", None, "Descargas"),
