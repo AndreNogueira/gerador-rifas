@@ -25,6 +25,7 @@
 - **API: självbetjäningsanslutning** till nycklar med liten kvot, utan att kontakta ägaren.
 - **API: callback när partiet är klart**, istället för bara periodisk avfrågning.
 - **API: förfrågningsfönster, idempotensnyckel, kostnadsfri validering, kuponger och etiketter per parti**.
+- **API-presentationssida** (`/api-publica`, länkad i sidfoten) som förklarar vad den är till för och länkar till Swagger-dokumentationen, där en nyckel redan kan begäras.
 
 ### Förbättrat
 - **Handledning och Hjälp slogs samman** till ett enda avsnitt.

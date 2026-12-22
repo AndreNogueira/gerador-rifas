@@ -25,6 +25,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **API: self-service aanmelding** voor sleutels met een klein quotum, zonder de eigenaar te contacteren.
 - **API: callback aan het einde van de batch**, in plaats van alleen periodiek navragen.
 - **API: verzoekvenster, idempotentiesleutel, gratis validatie, waardebonnen en etiketten per batch**.
+- **API-promopagina** (`/api-publica`, gelinkt in de voettekst), die uitlegt waarvoor ze dient en verwijst naar de Swagger-documentatie, waar al een sleutel kan worden aangevraagd.
 
 ### Verbeterd
 - **Tutorial en Hulp samengevoegd** tot één sectie.

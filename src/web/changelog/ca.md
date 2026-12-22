@@ -25,6 +25,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **API: adhesió self-service** a claus amb una quota petita, sense contactar el propietari.
 - **API: callback en acabar el lot**, en lloc de només consultar periòdicament.
 - **API: finestra de peticions, clau d’idempotència, validació sense cost, vals i etiquetes per lot**.
+- **Pàgina de divulgació de l'API** (`/api-publica`, enllaçada al peu), que explica per a què serveix i enllaça amb la documentació Swagger, on ja es pot demanar una clau.
 
 ### Millorat
 - **Tutorial i Ajuda unificats** en una sola secció.

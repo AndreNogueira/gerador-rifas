@@ -61,6 +61,26 @@ def test_trinta_violacoes_de_csp_em_quinze_minutos_disparam_e_menos_nao(tmp_path
     assert "CSP" in corpo["subject"] and "30 violações" in corpo["text"]
 
 
+def test_cem_sessoes_numa_hora_sem_nenhuma_geracao_disparam_e_com_geracao_nao(tmp_path, ligado):
+    m, rel, a, est = preparar(tmp_path)
+    for _ in range(99):
+        m.evento("sessao")
+    assert alertas.verificar_e_enviar(a, m, est, T0, Rede()) == "nada"
+    m.evento("sessao")
+    rede = Rede()
+    assert alertas.verificar_e_enviar(a, m, est, T0 + 60, rede) == "enviado"
+    corpo = json.loads(rede.pedidos[0].data)
+    assert "sessões" in corpo["subject"].lower() and "100 sessões" in corpo["text"]
+
+
+def test_cem_sessoes_com_uma_geracao_no_meio_nao_dispara(tmp_path, ligado):
+    m, rel, a, est = preparar(tmp_path)
+    for _ in range(100):
+        m.evento("sessao")
+    m.evento("geracao", "ok")
+    assert alertas.verificar_e_enviar(a, m, est, T0, Rede()) == "nada"
+
+
 def test_a_sondagem_do_progresso_nao_conta_como_erro(tmp_path, ligado):
     m, rel, a, est = preparar(tmp_path)
     erros(m, rel, 9, "GET /api/sessoes/{id_}/trabalho")
@@ -152,8 +172,9 @@ def admin(tmp_path, monkeypatch):
 def test_o_estado_do_relatorio_traz_as_regras_dos_alertas(admin, ligado):
     admin.post("/api/admin/entrar", json={"token": TOKEN})
     a = admin.get("/api/admin/relatorio").json()["alertas"]
-    assert a["ativo"] is True and a["espera_h"] == 6 and [r["chave"] for r in a["regras"]] == ["erros5xx", "reinicios", "memoria", "base_de_dados", "csp_violacoes"]
-    assert set(a["ultimos"]) == {"erros5xx", "reinicios", "memoria", "base_de_dados", "csp_violacoes"}
+    assert a["ativo"] is True and a["espera_h"] == 6 and [r["chave"] for r in a["regras"]] == [
+        "erros5xx", "reinicios", "memoria", "base_de_dados", "csp_violacoes", "sessoes_sem_geracao"]
+    assert set(a["ultimos"]) == {"erros5xx", "reinicios", "memoria", "base_de_dados", "csp_violacoes", "sessoes_sem_geracao"}
 
 
 def test_o_alerta_de_teste_so_o_dono_e_so_ligado(admin, ligado, monkeypatch):

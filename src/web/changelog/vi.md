@@ -25,6 +25,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **API: đăng ký tự phục vụ** lấy khóa với hạn mức nhỏ, không cần liên hệ chủ sở hữu.
 - **API: callback khi lô hoàn tất**, thay vì chỉ kiểm tra định kỳ.
 - **API: cửa sổ yêu cầu, khóa idempotency, xác thực miễn phí, và phiếu/nhãn theo lô**.
+- **Trang giới thiệu API** (`/api-publica`, liên kết ở chân trang), giải thích công dụng và liên kết tới tài liệu Swagger, nơi đã có thể yêu cầu khóa.
 
 ### Đã cải thiện
 - **Hướng dẫn và Trợ giúp hợp nhất** thành một mục.

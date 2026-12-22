@@ -194,3 +194,31 @@ export function About({ versao, responsavel }: { versao: string; responsavel: st
     </div>
   );
 }
+
+/** issue #242: divulgação da API pública v1 (já existente em `api_v1.py`/`chaves_api.py`), ligando ao Swagger real do servidor —
+ * sem formulário próprio de pedido de chave aqui (o Swagger já tem o `POST /signup` pronto a experimentar). */
+export function Api() {
+  const { t } = useI18n();
+  const paragrafos = t("web_api_texto")
+    .split("\n\n")
+    .filter((p) => p.trim());
+  return (
+    <div className="pagina">
+      <section className="cartao sobre">
+        <h1>API</h1>
+        {paragrafos.map((p) => (
+          <p key={p} className="texto-longo">
+            {p}
+          </p>
+        ))}
+        <p>
+          <a href="/api/v1/docs">/api/v1/docs</a>
+        </p>
+        <p>
+          <Ligacao para="/sobre">{t("mi_sobre").replace(/…$/, "")}</Ligacao>
+        </p>
+        <Back />
+      </section>
+    </div>
+  );
+}

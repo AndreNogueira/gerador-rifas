@@ -109,6 +109,14 @@ def _howto_name(lg: str) -> str:
     return f"{base} grátis" if lg == "pt-br" else base
 
 
+def _ptbr_nome(nome: Callable[[str], str], ptbr: str) -> Callable[[str], str]:
+    """Varia o <title> em pt-br quando o nome de Portugal nao tem nenhuma palavra que o glossario de `core/ptbr.py` troque
+    («bilhete», «rifa» e «sorteio» ficam sempre iguais, de proposito: tambem se usam no Brasil) e o titulo saia identico
+    ao de Portugal (mesma razao do tutorial/video/landing/como-fazer, so que alargada a mais paginas: issue #220,
+    M7.title.duplicate_across_urls)."""
+    return lambda lg: ptbr if lg == "pt-br" else nome(lg)
+
+
 def _links_de_ferramentas(lg: str) -> str:
     """O tutorial, o vídeo e o «sobre»: usados tanto por `/criar` como pela página inicial."""
     return (
@@ -230,6 +238,17 @@ def _body_about(lg: str) -> str:
     comofazer_html = f'<p><a href="{_escaped_path(lg, guias.INDICE)}">{html.escape(_page_name("web_comofazer_titulo")(lg))}</a></p>'
     return (f"<h1>{html.escape(_page_name('mi_sobre')(lg))}</h1><p>{html.escape(subtitulo)}</p>{corpo}{contacto_html}"
             f"{tutorial_html}{comofazer_html}{_back_link(lg)}")
+
+
+def _body_api(lg: str) -> str:
+    # issue #242: pagina de divulgacao da API publica v1 (ja existente em api_v1.py/chaves_api.py, sem nenhuma chave emitida por
+    # falta de visibilidade); o nome "API" e literal (nunca traduzido, como "Changelog") e o link para o Swagger tambem, por ser
+    # o caminho real do servidor
+    paragrafos = i18n.traduzir("web_api_texto", lg).split("\n\n")
+    corpo = "".join(f"<p>{html.escape(p)}</p>" for p in paragrafos if p.strip())
+    docs_html = '<p><a href="/api/v1/docs">/api/v1/docs</a></p>'
+    sobre_html = f'<p><a href="{_escaped_path(lg, "/sobre")}">{html.escape(_page_name("mi_sobre")(lg))}</a></p>'
+    return f"<h1>API</h1>{corpo}{docs_html}{sobre_html}{_back_link(lg)}"
 
 
 def _feature_text(id_: str, lg: str) -> str:
@@ -439,29 +458,39 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina("/tutorial", "d_tutorial", _body_tutorial, _tutorial_name),
     Pagina("/video", "d_video", _body_video, _video_name),
     Pagina("/sobre", "d_sobre", _body_about, _page_name("mi_sobre")),
-    Pagina("/sorteio", "d_sorteio", _body_draw, _page_name("web_sorteio")),
-    Pagina("/editor", "d_editor", _body_editor, _page_name("web_editor")),
-    Pagina("/calculadora-de-rifa", "d_calculadora", _body_calculator, _page_name("web_calculadora")),
-    Pagina("/calendario-de-atividades", "d_calendario", _body_calendar, _page_name("web_calendario_titulo")),
-    Pagina("/cartaz", "d_cartaz", _body_cartaz, _page_name("web_cartaz_titulo")),
+    Pagina("/api-publica", "d_api", _body_api, lambda lg: "API"),
+    Pagina("/sorteio", "d_sorteio", _body_draw, _ptbr_nome(_page_name("web_sorteio"), "Sorteio de rifa")),
+    Pagina("/editor", "d_editor", _body_editor, _ptbr_nome(_page_name("web_editor"), "Editor de modelo de rifa")),
+    Pagina("/calculadora-de-rifa", "d_calculadora", _body_calculator, _ptbr_nome(_page_name("web_calculadora"), "Calculadora de lucro da rifa")),
+    Pagina("/calendario-de-atividades", "d_calendario", _body_calendar, _ptbr_nome(_page_name("web_calendario_titulo"), "Agenda de atividades")),
+    Pagina("/cartaz", "d_cartaz", _body_cartaz, _ptbr_nome(_page_name("web_cartaz_titulo"), "Cartaz do evento")),
     Pagina(guias.INDICE, "d_comofazer", _body_howto, _howto_name),
     Pagina(guias.CAMINHOS["escolas"], "d_guia_escolas", _body_guide("escolas"), lambda lg: guias.guia("escolas", lg)["titulo"]),
-    Pagina(guias.CAMINHOS["associacoes"], "d_guia_associacoes", _body_guide("associacoes"), lambda lg: guias.guia("associacoes", lg)["titulo"]),
-    Pagina(guias.CAMINHOS["clubes"], "d_guia_clubes", _body_guide("clubes"), lambda lg: guias.guia("clubes", lg)["titulo"]),
-    Pagina(guias.CAMINHOS["bombeiros"], "d_guia_bombeiros", _body_guide("bombeiros"), lambda lg: guias.guia("bombeiros", lg)["titulo"]),
-    Pagina(guias.CAMINHOS["festas"], "d_guia_festas", _body_guide("festas"), lambda lg: guias.guia("festas", lg)["titulo"]),
-    Pagina(guias.CAMINHOS["igrejas"], "d_guia_igrejas", _body_guide("igrejas"), lambda lg: guias.guia("igrejas", lg)["titulo"]),
+    Pagina(guias.CAMINHOS["associacoes"], "d_guia_associacoes", _body_guide("associacoes"),
+           _ptbr_nome(lambda lg: guias.guia("associacoes", lg)["titulo"], "Como organizar uma rifa para a associação")),
+    Pagina(guias.CAMINHOS["clubes"], "d_guia_clubes", _body_guide("clubes"),
+           _ptbr_nome(lambda lg: guias.guia("clubes", lg)["titulo"], "Como fazer uma rifa para o clube esportivo")),
+    Pagina(guias.CAMINHOS["bombeiros"], "d_guia_bombeiros", _body_guide("bombeiros"),
+           _ptbr_nome(lambda lg: guias.guia("bombeiros", lg)["titulo"], "Como fazer uma rifa para o corpo de bombeiros")),
+    Pagina(guias.CAMINHOS["festas"], "d_guia_festas", _body_guide("festas"),
+           _ptbr_nome(lambda lg: guias.guia("festas", lg)["titulo"], "Como fazer uma rifa para a festa junina")),
+    Pagina(guias.CAMINHOS["igrejas"], "d_guia_igrejas", _body_guide("igrejas"),
+           _ptbr_nome(lambda lg: guias.guia("igrejas", lg)["titulo"], "Como fazer uma rifa para a igreja ou paróquia")),
     Pagina("/precario", "d_precario", _body_price_list, _page_name("web_precario_titulo")),
     Pagina(guias.CAMINHOS["precario"], "d_guia_precario", _body_guide("precario"), lambda lg: guias.guia("precario", lg)["titulo"]),
-    Pagina(guias.CAMINHOS["numerar"], "d_guia_numerar", _body_guide("numerar"), lambda lg: guias.guia("numerar", lg)["titulo"]),
-    Pagina(guias.CAMINHOS["sorteio"], "d_guia_sorteio", _body_guide("sorteio"), lambda lg: guias.guia("sorteio", lg)["titulo"]),
-    Pagina(guias.CAMINHOS["quantos"], "d_guia_quantos", _body_guide("quantos"), lambda lg: guias.guia("quantos", lg)["titulo"]),
+    Pagina(guias.CAMINHOS["numerar"], "d_guia_numerar", _body_guide("numerar"),
+           _ptbr_nome(lambda lg: guias.guia("numerar", lg)["titulo"], "Como numerar os bilhetes da rifa")),
+    Pagina(guias.CAMINHOS["sorteio"], "d_guia_sorteio", _body_guide("sorteio"),
+           _ptbr_nome(lambda lg: guias.guia("sorteio", lg)["titulo"], "Como fazer o sorteio de uma rifa verificável")),
+    Pagina(guias.CAMINHOS["quantos"], "d_guia_quantos", _body_guide("quantos"),
+           _ptbr_nome(lambda lg: guias.guia("quantos", lg)["titulo"], "Quantos bilhetes de rifa imprimir e a que preço")),
     Pagina(guias.CAMINHOS["exemplo"], "d_guia_exemplo", _body_guide("exemplo"), lambda lg: guias.guia("exemplo", lg)["titulo"]),
     Pagina(guias.CAMINHOS["comparacao"], "d_guia_comparacao", _body_guide("comparacao"), lambda lg: guias.guia("comparacao", lg)["titulo"]),
-    Pagina("/glossario-de-rifas", "d_glossario", _body_glossary, lambda lg: glossario.dados(lg)["titulo"]),
-    Pagina("/perguntas-frequentes", "d_faq", _body_faq, _page_name("web_faq")),
-    Pagina("/termos", "d_termos", _body_text("termos"), lambda lg: textos_legais.pagina("termos", lg)["titulo"]),
-    Pagina("/privacidade", "d_privacidade", _body_text("privacidade"), lambda lg: textos_legais.pagina("privacidade", lg)["titulo"]),
+    Pagina("/glossario-de-rifas", "d_glossario", _body_glossary, _ptbr_nome(lambda lg: glossario.dados(lg)["titulo"], "Dicionário de termos da rifa")),
+    Pagina("/perguntas-frequentes", "d_faq", _body_faq, _ptbr_nome(_page_name("web_faq"), "Dúvidas frequentes")),
+    Pagina("/termos", "d_termos", _body_text("termos"), _ptbr_nome(lambda lg: textos_legais.pagina("termos", lg)["titulo"], "Termos de uso")),
+    Pagina("/privacidade", "d_privacidade", _body_text("privacidade"),
+           _ptbr_nome(lambda lg: textos_legais.pagina("privacidade", lg)["titulo"], "Aviso de privacidade")),
     Pagina("/contacto", "d_contacto", _body_text("contacto"), lambda lg: textos_legais.pagina("contacto", lg)["titulo"]),
     Pagina("/changelog", "d_changelog", _body_changelog, lambda lg: "Changelog"),
 )}
