@@ -130,6 +130,42 @@ def test_a_base_em_baixo_so_avisa_depois_de_duas_verificacoes(tmp_path, ligado):
     assert est.bd_falhas_seguidas == 0
 
 
+class BaseEmBaixo:
+    """A tabela `alertas` numa base que não responde: conta as tentativas."""
+    def __init__(self):
+        self.tentativas = 0
+
+    def reservar(self, *a, **k):
+        self.tentativas += 1
+        raise ConnectionError("a base nao responde")
+
+    libertar = reservar
+
+
+def test_com_a_base_em_baixo_o_alerta_sai_na_mesma_e_nao_se_repete_durante_seis_horas(tmp_path, ligado):
+    m, rel, _, est = preparar(tmp_path)
+    a, rede = BaseEmBaixo(), Rede()
+    m.erro_bd = True
+
+    def verificar(segundos):
+        m._recentes["5xx"].extend([T0 + segundos] * 6)
+        return alertas.verificar_e_enviar(a, m, est, T0 + segundos, rede)
+    assert verificar(0) == "enviado" and verificar(60) == "enviado"                            # os 5xx logo; «base de dados» à 2.ª verificação
+    assert [("5xx" in json.loads(p.data)["subject"], "Base de dados" in json.loads(p.data)["subject"]) for p in rede.pedidos] == [(True, False), (False, True)]
+    assert all(verificar(minuto * 60) == "nada" for minuto in range(2, 6 * 60, 7)) and len(rede.pedidos) == 2
+    assert a.tentativas == 2                                                                   # durante a espera nem se tenta a base
+    assert verificar(6 * 3600 + 60) == "enviado" and len(rede.pedidos) == 3
+
+
+def test_com_a_base_em_baixo_uma_falha_de_envio_tambem_volta_a_tentar(tmp_path, ligado):
+    m, rel, _, est = preparar(tmp_path)
+    erros(m, rel, 6)
+    rede = Rede(falhas=1)
+    assert alertas.verificar_e_enviar(BaseEmBaixo(), m, est, T0, rede) == "falhou" and est.avisados == {}
+    m._recentes["5xx"].extend([T0 + alertas.ESPERA_APOS_FALHA_S] * 6)
+    assert alertas.verificar_e_enviar(BaseEmBaixo(), m, est, T0 + alertas.ESPERA_APOS_FALHA_S + 1, rede) == "enviado"
+
+
 def test_uma_falha_de_envio_desfaz_a_reserva_espera_e_tenta_outra_vez(tmp_path, ligado):
     m, rel, a, est = preparar(tmp_path)
     erros(m, rel, 6)
