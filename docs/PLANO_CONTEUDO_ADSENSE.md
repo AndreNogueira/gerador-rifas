@@ -2,6 +2,19 @@
 
 A Google recusou a candidatura ao AdSense por falta de conteúdo («pouco conteúdo original e útil»). Este documento propõe o que acrescentar — texto, ferramentas e páginas — para lá chegar, e que *plugins*/*skills* do Claude Code ajudam a construir cada peça. Cruza com [`ADSENSE.md`](ADSENSE.md) (passo 5: «se recusarem por pouco conteúdo, acrescenta páginas de como fazer») e [`PENDENTE.md`](PENDENTE.md) (§3). **Estado (2026-12-21): #0, #1, #2, #3, #4 e #5 feitos (ver `docs/PENDENTE.md` §3); #6–#8 continuam por fazer.**
 
+## 0.1 Validação por dados reais de procura (OpenSEO, 2026-12-22, mercado Brasil)
+
+Pesquisa de palavras-chave à volta de "rifa para angariar/arrecadar fundos" (issue #224) confirma procura bem maior do que seria de esperar, com dificuldade quase nula — e valida a ordem já seguida:
+
+| Palavra-chave | Buscas/mês | Dificuldade |
+|---|---|---|
+| "rifa para arrecadar dinheiro" | 4400 | 0 |
+| "como fazer rifa para arrecadar dinheiro" | 720 | 1 |
+| "ideias de rifa para arrecadar dinheiro" | 480–590 | 0 |
+| "prémios bons e baratos para rifa" | 110 | 0 |
+
+As três primeiras caem diretamente no que os itens **#4** (exemplo resolvido) e **#5** (comparação rifa vs. outras formas de angariação), já feitos, respondem — confirma que a ordem seguida (secção 3) estava certa, sem necessitar de reordenar nada feito. A quarta ("prémios bons e baratos para rifa") é um sinal novo, ainda sem página própria: considerar como ângulo extra do item **#6** (checklist) ou como ideia a acrescentar à secção 1 numa futura revisão deste documento, sem abrir já um PR novo só por isto.
+
 ## 0. Antes de tudo: fechar o buraco que já existe
 
 O re-audit SEO de 2026-11-28 (depois de fundidas as reescritas de escolas/bombeiros/clubes/festas) encontrou que **`/rifas-para-associacoes` nunca foi reescrito**: o ficheiro é do PR #44 (v3.30.0), de antes de todo este esforço de diferenciação, e continua genérico — mais curto que os irmãos e a nomear os outros 5 públicos no próprio texto. É exatamente o tipo de página que motivou a recusa da Google. **Isto devia ser o próximo PR, independente de qualquer ideia nova abaixo** — mesmo padrão das reescritas já feitas (escolas, bombeiros, clubes, festas, igrejas): falar da realidade real de uma associação (direção eleita, quotas de sócios, assembleia geral, estatutos), não do genérico «rifa para a sua organização».
