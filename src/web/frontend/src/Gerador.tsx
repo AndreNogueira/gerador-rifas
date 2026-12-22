@@ -4,6 +4,7 @@ import { api, ErroApi, ErroRede } from "./api";
 import { ConviteComentario, jaConvidou } from "./Convite";
 import { CartaoAlgarismos, CartaoDestino, CartaoNumeros, CartaoTemplate } from "./cartoes";
 import { Donativo } from "./Donativo";
+import { ESPERA_PREVIA_MS, guardarBlob, nomeSeguro } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { ligacaoDosCampos } from "./formulario";
 import { OutrosGuias } from "./IndiceGuias";
@@ -14,30 +15,6 @@ import { Partilhar } from "./Partilhar";
 import { Ligacao } from "./rota";
 import { aCorrer, chaveDaPrevia, useSessao } from "./sessao";
 
-/** Um nome para o ficheiro descarregado: sem o que o Windows não aceita e sem nada de caminhos. */
-export function nomeSeguro(nome: string): string {
-  return [...nome]
-    .filter((c) => c >= " " && !'<>:"/\\|?*'.includes(c))
-    .join("")
-    .trim()
-    .replace(/^[. ]+|[. ]+$/g, "")
-    .slice(0, 80);
-}
-
-/** Entrega um Blob como descarga. */
-export function guardarBlob(blob: Blob, nome: string): void {
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = nome;
-  document.body.append(a);
-  a.click();
-  a.remove();
-  setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-/** Quanto se espera, depois da última alteração, para refazer a pré-visualização sozinha (o servidor aceita 30 pedidos pesados por minuto). */
-export const ESPERA_PREVIA_MS = 700;
 const TOPICO_ALGARISMOS = 3; // posição de «2 Algarismos» na lista do tutorial (core.tutorial.TOPICO_ALGARISMOS)
 
 interface Props {

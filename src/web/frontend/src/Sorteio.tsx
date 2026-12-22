@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
 import { api, ErroApi } from "./api";
+import { guardarBlob } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { DESENHOS } from "./Galeria";
-import { guardarBlob } from "./Gerador";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
 import { SeletorDesenho } from "./SeletorDesenho";

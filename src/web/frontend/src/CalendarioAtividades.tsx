@@ -15,8 +15,8 @@ import {
   removerDia,
   sobreposicoes,
 } from "./atividades";
+import { guardarBlob } from "./descarga";
 import { useDialogos } from "./dialogos";
-import { guardarBlob } from "./Gerador";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
 import { SeletorData } from "./SeletorData";

@@ -129,7 +129,7 @@ export interface Formulario {
   reiniciar: () => void;
 }
 
-export function useFormulario(sessao: Sessao | null): Formulario {
+export function useFormulario(sessao: Sessao | null, ativo: boolean): Formulario {
   const { lingua } = useI18n();
   const [campos, setCampos] = useState<Campos>(() => ({
     ...PADRAO,
@@ -167,7 +167,9 @@ export function useFormulario(sessao: Sessao | null): Formulario {
   const id = sessao?.sessao;
   const gatilho = `${lingua}|${chaveTemplate}`; // outra língua ou outro template: o texto e os bilhetes por página mudam
   useEffect(() => {
-    if (!id || !gatilho) return;
+    // fora de "/criar" (a landing, o tutorial, ...) o resumo não aparece em lado nenhum: pedir à mesma só atrasava
+    // essas páginas (era o pedido mais longo da carga — issue #225)
+    if (!id || !gatilho || !ativo) return;
     const controlo = new AbortController();
     const espera = setTimeout(() => {
       api
@@ -181,7 +183,7 @@ export function useFormulario(sessao: Sessao | null): Formulario {
       clearTimeout(espera);
       controlo.abort();
     };
-  }, [id, campos, gatilho]);
+  }, [id, campos, gatilho, ativo]);
 
   const mudar = useCallback(
     (campo: keyof Campos, valor: string) => setCampos((c) => ({ ...c, [campo]: valor })),

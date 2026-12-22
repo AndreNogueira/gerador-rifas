@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from "react";
 import { api, type CartazCatalogo, ErroApi, type ItemProgramaCartaz, type PedidoCartaz } from "./api";
 import { CoresELogo } from "./CoresELogo";
+import { guardarBlob } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { FUNDO_LADO, prepararFoto } from "./foto";
-import { guardarBlob } from "./Gerador";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
 
