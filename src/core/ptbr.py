@@ -33,7 +33,6 @@ FRASES = [
     (r"câmaras? municip(?:al|ais)", "prefeitura"),
     (r"juntas? de freguesia", "associação de bairro"),
     (r"acerca de", "sobre"),
-    (r"visitas? de estudo", "passeio escolar"),
     (r"de aldeia ou num arraial", "de comunidade ou numa festa junina"),
     (r"comissões? de festas", "comissão organizadora"),
     (r"próxima época", "próxima temporada"),
@@ -73,12 +72,15 @@ _GENERO = [
     ("preçário", "lista de preços", "listas de preços", "f"), ("preçários", "lista de preços", "listas de preços", "f"),
     # «cabaz» (m) -> «cesta» (f): sem isto o artigo ficava por trocar («os cestas de Natal», errado; tem de ser «as cestas de Natal»)
     ("cabaz", "cesta", "cestas", "f"), ("cabazes", "cesta", "cestas", "f"),
+    # «visita de estudo» (f) -> «passeio escolar» (m): frase fixa com o artigo à frente (issue #249); a marca de plural fica na 1.ª
+    # palavra («visitaS de estudo»), não no fim da frase, por isso o género/número olha à 1.ª palavra, não ao fim da frase inteira
+    ("visita de estudo", "passeio escolar", "passeios escolares", "m"), ("visitas de estudo", "passeio escolar", "passeios escolares", "m"),
 ]
 
 
 def _genero(texto: str) -> str:
     for pt, singular, plural, genero in _GENERO:
-        novo = plural if pt.endswith("s") else singular
+        novo = plural if pt.split(" ", 1)[0].endswith("s") else singular
         mapa = _FEM_PARA_MASC if genero == "m" else _MASC_PARA_FEM
         origem = "f" if genero == "m" else "m"
         dets = "|".join(sorted((re.escape(d) for d in (_MASC_PARA_FEM if origem == "m" else _FEM_PARA_MASC)), key=len, reverse=True))
