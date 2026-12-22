@@ -44,7 +44,7 @@ export const DESENHOS = [
   { id: "aniversario", nome: "Aniversário" },
 ] as const;
 
-/** Quantos prémios a pessoa pode escolher (`core/galeria.py`: `MIN_PREMIOS`, `MAX_PREMIOS`); a rifa passa a duas colunas a partir de 6. */
+/** Quantos prémios a pessoa pode escolher (`core/galeria.py`: `MIN_PREMIOS`, `MAX_PREMIOS`). */
 export const MIN_PREMIOS = 3;
 export const MAX_PREMIOS = 10;
 const QUANTOS = Array.from({ length: MAX_PREMIOS - MIN_PREMIOS + 1 }, (_, i) => MIN_PREMIOS + i);
