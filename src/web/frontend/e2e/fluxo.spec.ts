@@ -105,6 +105,23 @@ test.describe("o gerador, de ponta a ponta", () => {
     expect((await readFile(await pdf.path())).subarray(0, 5).toString("latin1")).toBe("%PDF-");
   });
 
+  test("recarregar mantém o prefixo, os números a saltar e o resumo (issue #295)", async ({ page }) => {
+    await prepararFicheiros(page);
+    await page.getByTestId("prefixos").fill("A-");
+    await page.getByTestId("saltar").fill("13");
+    await page.getByTestId("algarismos").fill("6");
+    await expect(page.getByTestId("resumo")).toContainText("999 números");
+    await page.reload();
+    await expect(page.getByTestId("estado-template")).toContainText("template_exemplo");
+    await expect(page.getByTestId("prefixos")).toHaveValue("A-");
+    await expect(page.getByTestId("saltar")).toHaveValue("13");
+    await expect(page.getByTestId("algarismos")).toHaveValue("6");
+    await expect(page.getByTestId("resumo")).toContainText("999 números");
+    await page.goto("/criar?de=1&ate=20&modo=varios"); // uma ligação partilhada ganha ao que lá estava
+    await expect(page.getByTestId("resumo")).toContainText("20 números");
+    await expect(page.getByTestId("saltar")).toHaveValue("");
+  });
+
   test("dois separadores: cada um gera com o seu template (issue #326)", async ({ page, context }) => {
     await prepararFicheiros(page);
     const outro = await context.newPage();
