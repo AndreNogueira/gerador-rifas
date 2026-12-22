@@ -43,6 +43,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 
 ### Fixed
 - **Gallery tickets in the chosen language**: "No.", "Name:", "Tel.:" and the sample text always came out in Portuguese. The letters "Đ", "Ď" and "ď" no longer print as a square. The thumbnails in the design picker follow the language too.
+- **A safer site**: new limits for huge files and images, malformed PDFs and too many requests. IP addresses no longer appear in the server logs, and the QR page warns that a copied ticket shows the same code.
 
 ## 3.104.0 — 2026-12-04
 

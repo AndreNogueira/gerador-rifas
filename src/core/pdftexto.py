@@ -196,6 +196,13 @@ def _cmyk(c, m, y, k) -> tuple:
     return ((1 - c) * (1 - k), (1 - m) * (1 - k), (1 - y) * (1 - k))
 
 
+MAX_FORMULARIOS = 3000          # desenhos (Form XObject) percorridos numa pagina: um PDF normal tem dezenas
+
+
+class PdfDemasiadoComplexo(Exception):
+    """A pagina repete desenhos dentro de desenhos sem fim razoavel: para-se em vez de ocupar o servidor."""
+
+
 class Extrator:
     """Corre o conteudo de uma pagina e junta as corridas de texto."""
 
@@ -204,6 +211,8 @@ class Extrator:
         self.corridas: list = []
         self.fluxos: dict = {}       # id -> (objeto, ContentStream)
         self._fontes: dict = {}
+        self._abertos: list = []     # os formularios em curso (um que se desenha a si proprio nao se volta a abrir)
+        self._formularios = 0
         rec = pagina["/Resources"].get_object() if "/Resources" in pagina else {}
         self._correr(pagina, rec, IDENT, 0)
 
@@ -222,10 +231,23 @@ class Extrator:
 
     # -- percurso
     def _correr(self, obj, recursos, ctm: tuple, prof: int) -> None:
-        if prof > 12:
+        if prof > 12 or id(obj) in self._abertos:
             return
+        if prof:
+            self._formularios += 1
+            if self._formularios > MAX_FORMULARIOS:
+                raise PdfDemasiadoComplexo("Form XObject")
+        self._abertos.append(id(obj))
         try:
-            if hasattr(obj, "get_data"):                       # Form XObject
+            self._percorrer(obj, recursos, ctm, prof)
+        finally:
+            self._abertos.pop()
+
+    def _percorrer(self, obj, recursos, ctm: tuple, prof: int) -> None:
+        try:
+            if id(obj) in self.fluxos:                         # o mesmo desenho outra vez: ja esta lido
+                cs = self.fluxos[id(obj)][1]
+            elif hasattr(obj, "get_data"):                     # Form XObject
                 cs = ContentStream(obj, self.leitor)
             else:                                              # pagina
                 cs = obj.get_contents()
@@ -298,6 +320,8 @@ class Extrator:
                             m = tuple(float(v) for v in x["/Matrix"]) if "/Matrix" in x else IDENT
                             rec = x["/Resources"].get_object() if "/Resources" in x else recursos
                             self._correr(x, rec, mul(m, est.ctm), prof + 1)
+            except PdfDemasiadoComplexo:
+                raise
             except Exception:
                 continue
 

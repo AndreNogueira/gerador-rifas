@@ -11,12 +11,12 @@ from concurrent.futures.process import BrokenProcessPool
 from typing import Annotated
 
 from core import ErroRifas, etiquetas, i18n, moeda, precario, precario_catalogo
-from fastapi import APIRouter, Depends, Query, Response
+from fastapi import APIRouter, Depends, Query, Request, Response
 from pydantic import BaseModel, Field, StringConstraints
 
 from . import partilhas, trabalhos
 from .modelos import ErroApi
-from .rotas import Ocupado, _raise_error, _reason, _busy, light, language, heavy, service, Servico
+from .rotas import Ocupado, _raise_error, _reason, _busy, light, limitar_gravacoes, language, heavy, service, Servico
 
 router = APIRouter(prefix="/api/precario", tags=["precario"])
 
@@ -185,7 +185,7 @@ class PrecarioPartilhado(BaseModel):
 
 
 @router.post("/partilhar", response_model=Partilhado, dependencies=[Depends(heavy)])
-async def share(pedido: PedidoPrecario, serv: Servico = Depends(service), lg: str = Depends(language)) -> Partilhado:
+async def share(pedido: PedidoPrecario, request: Request, serv: Servico = Depends(service), lg: str = Depends(language)) -> Partilhado:
     """Guarda o preçário (só os campos: textos, artigos, preços e aspeto) e devolve o id da ligação. Só existe com `DATABASE_URL`; 90 dias depois do último acesso apaga-se."""
     if serv.partilhas is None:
         raise ErroApi(404, "Partilha indisponível", "erro")
@@ -196,6 +196,7 @@ async def share(pedido: PedidoPrecario, serv: Servico = Depends(service), lg: st
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
     dados = json.dumps(precario.para_dict(p), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    limitar_gravacoes(serv, request, lg)
     try:
         id_ = await asyncio.to_thread(serv.partilhas.guardar, dados)
     except ValueError:

@@ -28,7 +28,7 @@ from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field
 
-from . import VERSAO, callback, config, rotas
+from . import VERSAO, callback, config, entradas_http, rotas
 from .chaves_api import InfoChave
 from .limites import ler_corpo
 from .modelos import Campos, ErroApi
@@ -428,6 +428,7 @@ async def _correr_lote(serv: rotas.Servico, lote: Lote, s, pasta: Path) -> None:
 def criar_api_v1(serv: rotas.Servico) -> FastAPI:
     api = FastAPI(title="Gerador de Rifas — public API", version=VERSAO, description=DESCRICAO, docs_url="/docs", redoc_url=None, openapi_url="/openapi.json")
     api.state.servico = serv
+    entradas_http.tratar_entradas_invalidas(api)
     api.state.lotes = Lotes()
 
     @api.exception_handler(ErroApi)
@@ -462,7 +463,7 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
             raise ErroApi(422, f"At most {config.max_itens_lote()} items per batch.", "aviso")
         if corpo.voucher is not None and corpo.label is not None:
             raise ErroApi(422, "At most one of `voucher`/`label`.", "aviso")
-        if corpo.callback_url and not corpo.callback_url.startswith("https://"):
+        if corpo.callback_url and not callback.forma_valida(corpo.callback_url):
             raise ErroApi(422, "`callback_url` must be a https:// URL.", "aviso")
         todos.limpar(serv)
         chave_idem = request.headers.get("idempotency-key", "").strip()[:200]
@@ -559,11 +560,22 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
                 raise ErroApi(e.estado, f"[items/{i}] {e.texto}", e.tipo) from None
             it.args = rotas.generation_arguments(pasta, s, it.campos, tr, None)
         total = sum(it.numeros for it in lote.itens)
-        if not serv.chaves.consumir(info, total):
-            usados, _ = serv.chaves.uso_hoje(info)
+        lote.fase = "running"                                       # reserva o lote ANTES de esperar pela base: dois `start` seguidos nao gastam a quota duas vezes
+        try:
+            coube = await asyncio.to_thread(serv.chaves.consumir, info, total)
+        except BaseException:
+            lote.fase = "preparing"
+            raise
+        if todos.obter(id_, info.id) is None or serv.sessoes.obter(s.id) is None:      # apagado enquanto se esperava
+            if coube:
+                await asyncio.to_thread(serv.chaves.devolver, info, total)
+            raise ErroApi(404, "Batch not found.", "erro")
+        if not coube:
+            lote.fase = "preparing"
+            usados, _ = await asyncio.to_thread(serv.chaves.uso_hoje, info)
             serv.metricas.evento("api_v1", "quota")
             raise ErroApi(429, f"Daily quota exceeded: {usados} of {info.quota} numbers used today, this batch needs {total}.", "aviso")
-        lote.consumido, lote.fase = total, "running"
+        lote.consumido = total
         lote.tarefa = s.tarefa = asyncio.create_task(_correr_lote(serv, lote, s, pasta))
         serv.metricas.evento("api_v1", "lote_arrancado", v2=total)
         return _vista(lote, s, pasta, lg)
@@ -630,7 +642,14 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
         to fetch the key itself — this only replaces having to contact the owner first to ask for one."""
         if not serv.limitador.permitir(rotas._ip(request), "v1-signup", 5):
             raise ErroApi(429, "Too many requests: wait a minute.", "aviso")
-        p = serv.chaves.pedir(corpo.name.strip())
+        nome = corpo.name.strip()
+        if not nome:
+            raise ErroApi(422, "`name` cannot be empty.", "aviso")
+        if not serv.limite_chaves_ip.permitir(rotas._ip(request)) or not serv.limite_chaves_total.permitir("*"):
+            raise ErroApi(429, "Too many requests: try again in an hour.", "aviso")
+        p = serv.chaves.pedir(nome)
+        if p is None:
+            raise ErroApi(503, "Too many requests are waiting for review: try again another day.", "aviso")
         serv.metricas.evento("api_v1", "pedido_chave")
         return SignupOut(id=p.id)
 

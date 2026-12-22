@@ -43,6 +43,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 
 ### Opgelost
 - **Loten uit de galerij in de gekozen taal**: "Nr.", "Naam:", "Tel.:" en de voorbeeldtekst stonden altijd in het Portugees. De letters "Đ", "Ď" en "ď" worden niet meer als vierkantje afgedrukt. Ook de miniaturen in de ontwerpkiezer volgen de taal.
+- **Een veiligere site**: nieuwe limieten voor enorme bestanden en afbeeldingen, beschadigde pdf's en te veel verzoeken. IP-adressen staan niet meer in de serverlogs, en de QR-pagina waarschuwt dat een gekopieerd lot dezelfde code toont.
 
 ## 3.104.0 — 2026-12-04
 

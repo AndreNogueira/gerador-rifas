@@ -45,6 +45,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 
 ### Corrigido
 - **Bilhetes da galeria na língua escolhida**: «Nº», «Nome:», «Tel.:» e o texto de exemplo saíam sempre em português. As letras «Đ», «Ď» e «ď» deixam de sair como um quadrado. As miniaturas do seletor de desenhos também mudam com a língua.
+- **Site mais seguro**: limites novos para ficheiros e imagens enormes, para PDFs estragados e para pedidos em excesso. Os endereços IP deixam de aparecer nos registos do servidor, e a página do QR avisa que um bilhete copiado mostra o mesmo código.
 
 ## 3.104.0 — 2026-12-04
 

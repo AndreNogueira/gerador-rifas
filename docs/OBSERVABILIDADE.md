@@ -23,7 +23,7 @@ As falhas agrupadas por **assinatura** (tipo, rota em modelo, estado, classe da 
 Tipos: **excecao** (erro não tratado → 500), **http** (resposta 5xx da API), **geracao** (geração que acabou em `erros`/`falhou`, com o motivo: `tempo`, `motor`, a chave da regra do motor), **motor_reiniciado** (OOM, tempo, cancelar tardio). Os 4xx (o utilizador a enganar-se) **não** entram.
 
 ## Privacidade (a regra do painel, aplicada também aos logs)
-**Nunca** se regista: um IP, um nome de ficheiro, o conteúdo de um ficheiro, o *User-Agent*, a **mensagem** de uma exceção (pode trazer um nome ou um texto do utilizador), nem a rota com os seus valores (usa-se o modelo `/api/sessoes/{id_}/…`, nunca o id da sessão). De uma exceção só se guarda a **classe** e o **sítio** (`ficheiro.py:linha:função`). `tests/test_web_observabilidade.py` verifica-o (inclui uma exceção com um caminho de ficheiro na mensagem).
+**Nunca** se regista: um IP, um nome de ficheiro, o conteúdo de um ficheiro, o *User-Agent*, a **mensagem** de uma exceção (pode trazer um nome ou um texto do utilizador), nem a rota com os seus valores (usa-se o modelo `/api/sessoes/{id_}/…`, nunca o id da sessão). De uma exceção só se guarda a **classe** e o **sítio** (`ficheiro.py:linha:função`). `tests/test_web_observabilidade.py` verifica-o (inclui uma exceção com um caminho de ficheiro na mensagem). O registo de acessos do uvicorn, que escrevia o IP em cada linha, está desligado em `src/web/__main__.py` (`access_log=False`); `tests/test_web_defesas.py` arranca o servidor e confirma-o.
 
 ## Como ler isto a sério
 - «O que falha?» → painel → **Erros**; ou `GET /api/admin/erros` com `Authorization: Bearer <CLAUDE_TOKEN>`.

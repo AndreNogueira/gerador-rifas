@@ -61,7 +61,7 @@ def cookie_papel(valor: str | None, agora: float | None = None) -> str | None:
         return None
     expira, _, resto = valor.partition(".")
     papel = resto.partition(".")[0]
-    if not expira.isdigit() or papel not in (PAPEL_ADMIN, PAPEL_LEITURA) or not hmac.compare_digest(valor.encode(), _assinar(int(expira), papel).encode()):
+    if not (expira.isascii() and expira.isdigit() and len(expira) <= 12) or papel not in (PAPEL_ADMIN, PAPEL_LEITURA) or not hmac.compare_digest(valor.encode(), _assinar(int(expira), papel).encode()):
         return None
     if int(expira) <= (time.time() if agora is None else agora):
         return None
@@ -145,7 +145,7 @@ async def entrar(c: Credencial, request: Request, resposta: Response, serv: Serv
     expira = int(time.time()) + DURACAO_S
     resposta.set_cookie(COOKIE, _assinar(expira, papel), max_age=DURACAO_S, path="/api/admin", httponly=True, samesite="strict",
                         secure=request.url.scheme == "https")
-    _registar(serv, "entrou" if e_admin else "entrou_leitura", papel)
+    await asyncio.to_thread(_registar, serv, "entrou" if e_admin else "entrou_leitura", papel)
     return {"ok": True, "expira": expira, "papel": papel}
 
 

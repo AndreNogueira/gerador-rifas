@@ -10,10 +10,11 @@ import io
 import re
 from dataclasses import dataclass
 
-from .motor import ErroRifas
+from .motor import ErroRifas, verificar_pixeis
 
 MAX_MB = 2
 MAX_LADO_PX = 6000               # acima disto recusa-se (uma imagem enorme comia a memoria so a abrir)
+MAX_PIXEIS = 25_000_000
 LADO_FINAL_PX = 800
 POSICOES = ("se", "sd", "ie", "id")          # superior esquerdo/direito, inferior esquerdo/direito
 TAMANHO_MIN, TAMANHO_MAX, TAMANHO_PADRAO = 10, 40, 25     # % da altura da rifa
@@ -39,6 +40,7 @@ def ler_logotipo(dados: bytes, posicao: str = "sd", tamanho: int = TAMANHO_PADRA
         im = Image.open(io.BytesIO(dados))
         if max(im.size) > MAX_LADO_PX or min(im.size) < 1:
             raise ErroRifas("err_logotipo", mb=MAX_MB)
+        verificar_pixeis(im, MAX_PIXEIS)
         im.load()
     except ErroRifas:
         raise

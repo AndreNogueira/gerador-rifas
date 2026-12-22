@@ -15,10 +15,8 @@ if exist .venv\Scripts\python.exe (
   )
 )
 if not exist .venv\Scripts\python.exe uv venv .venv --python 3.15 || exit /b 1
-uv pip install --python .venv\Scripts\python.exe -r requirements.txt || exit /b 1
-rem O zstandard (compressao do .exe) nao tem roda para a 3.15 no Windows: compila-se se houver o Visual C++ (como nos servidores do GitHub); senao o
-rem Nuitka faz o .exe sem compressao, que fica maior mas funciona igual.
-uv pip install --python .venv\Scripts\python.exe zstandard || echo AVISO: sem zstandard, o .exe fica sem compressao ^(maior^).
+rem Versoes exatas e hashes (gerado do requirements.in): um pacote diferente do esperado faz parar aqui.
+uv pip install --python .venv\Scripts\python.exe --require-hashes -r requirements.txt || exit /b 1
 .venv\Scripts\python.exe make_icon.py
 
 rem Nuitka traduz o Python para C e compila (a 1.a vez descarrega sozinho o compilador "zig", cerca de 10-20 min).

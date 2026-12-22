@@ -66,7 +66,7 @@ Ficam só no site: o QR de verificação (M6: a chave que o assina não pode est
 | F5 | **Partilhar a configuração por link** (campos no URL, nunca ficheiros) | S | `formulario.ts`, `rota.tsx` | ler/escrever os campos do pedido; validar com os mesmos limites | — |
 | F6 | **Instalar como app (PWA)** | S | `service worker` novo, `index.html` | só guarda a «casca»; a geração precisa sempre do servidor | — |
 | F7 | **Termos, Privacidade, Contacto e botão de donativo** | S | `paginas.tsx`, `seo.py` (`ROTAS`), 18 línguas | texto novo = 18 traduções e a contagem de chaves; páginas entram no sitemap | **o texto legal e o link do donativo** (MB Way/PayPal) |
-| F8 | **Confirmar o proxy e o anti-sono no Render** | XS | só leitura do `/admin` | `FORWARDED_ALLOW_IPS=*` se o painel disser «problema» | **o `ADMIN_TOKEN` e 30 min sem visitas** |
+| F8 | **Confirmar o proxy e o anti-sono no Render** | XS | só leitura do `/admin` | `FORWARDED_ALLOW_IPS` com a rede do proxy (nunca `*`) se o painel disser «problema» | **o `ADMIN_TOKEN` e 30 min sem visitas** |
 
 ## Nível 2 — Média
 

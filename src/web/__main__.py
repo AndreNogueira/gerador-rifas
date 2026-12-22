@@ -15,9 +15,11 @@ def iniciar() -> None:
     from . import config
     from .app import criar_app
 
+    # `access_log=False`: o registo do uvicorn escrevia o IP de cada visitante e o endereco completo (a politica de privacidade diz que nao);
+    # o registo da app (`observabilidade.py`) leva so o modelo da rota, o estado e a duracao.
     # O IP do cliente (para os limites por IP) vem em X-Forwarded-For quando se esta atras do proxy do Render. So se confia nesse
     # cabecalho se o pedido vem de uma rede privada (o proxy): com "*" qualquer cliente poderia inventar o IP e fugir aos limites.
-    uvicorn.run(criar_app(), host=config.host(), port=config.porta(), log_level="info", proxy_headers=True,
+    uvicorn.run(criar_app(), host=config.host(), port=config.porta(), log_level="info", access_log=False, proxy_headers=True,
                 forwarded_allow_ips=config.proxies_de_confianca())
 
 

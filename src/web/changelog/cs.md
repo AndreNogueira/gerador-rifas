@@ -43,6 +43,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 
 ### Opraveno
 - **Losy z galerie ve zvoleném jazyce**: „Č.“, „Jméno:“, „Tel.:“ a ukázkový text byly vždy v portugalštině. Písmena „Đ“, „Ď“ a „ď“ se už netisknou jako čtvereček. Jazyku se přizpůsobují i náhledy ve výběru návrhů.
+- **Bezpečnější web**: nové limity pro obrovské soubory a obrázky, poškozená PDF a příliš mnoho požadavků. IP adresy se už neobjevují v protokolech serveru a stránka QR upozorňuje, že zkopírovaný los ukazuje stejný kód.
 
 ## 3.104.0 — 2026-12-04
 

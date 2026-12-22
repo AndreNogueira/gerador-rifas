@@ -43,6 +43,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 
 ### Corretto
 - **Biglietti della galleria nella lingua scelta**: «N°», «Nome:», «Tel.:» e il testo di esempio uscivano sempre in portoghese. Le lettere «Đ», «Ď» e «ď» non escono più come un quadrato. Anche le miniature del selettore dei disegni seguono la lingua.
+- **Un sito più sicuro**: nuovi limiti per file e immagini enormi, PDF danneggiati e troppe richieste. Gli indirizzi IP non compaiono più nei registri del server e la pagina del QR avvisa che un biglietto copiato mostra lo stesso codice.
 
 ## 3.104.0 — 2026-12-04
 

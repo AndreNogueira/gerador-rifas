@@ -9,12 +9,12 @@ import json
 from concurrent.futures.process import BrokenProcessPool
 
 from core import ErroRifas, editor, galeria, i18n
-from fastapi import APIRouter, Depends, Response
+from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field
 
 from . import partilhas, trabalhos
 from .modelos import ErroApi, Sessao
-from .rotas import (Geracao, Ocupado, Servico, _analyze, _save, _raise_error, _clear_preview, _reason, _busy, _session, light, language,
+from .rotas import (Geracao, Ocupado, Servico, _analyze, _save, _raise_error, _clear_preview, _reason, _busy, _session, light, limitar_gravacoes, language,
                     heavy, service)
 from .sessoes import vista
 
@@ -105,7 +105,7 @@ class DesenhoPartilhado(BaseModel):
 
 
 @router.post("/editor/partilhar", response_model=Partilhado, dependencies=[Depends(heavy)])
-async def share(pedido: PedidoEditor, serv: Servico = Depends(service), lg: str = Depends(language)) -> Partilhado:
+async def share(pedido: PedidoEditor, request: Request, serv: Servico = Depends(service), lg: str = Depends(language)) -> Partilhado:
     """Guarda o desenho (sem imagens) e devolve o id da ligação `/editor?d=<id>`. Só existe com `DATABASE_URL` (ver `partilhas.py`)."""
     if serv.partilhas is None:
         raise ErroApi(404, "Partilha indisponível", "erro")
@@ -116,6 +116,7 @@ async def share(pedido: PedidoEditor, serv: Servico = Depends(service), lg: str 
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
     dados = json.dumps(sem, ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    limitar_gravacoes(serv, request, lg)
     try:
         id_ = await asyncio.to_thread(serv.partilhas.guardar, dados)
     except ValueError:

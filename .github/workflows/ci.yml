@@ -151,3 +151,15 @@ jobs:
       - uses: actions/checkout@v7
       - run: docker build --target testes -t gerador-rifas-testes .
       - run: docker build --target web -t gerador-rifas .
+
+  # Fase 4.0 (nota temporaria): publica o staging so depois de tudo o que esta acima passar, com o mesmo commit.
+  staging:
+    name: staging
+    if: github.event_name == 'push' && github.ref == 'refs/heads/release/4.0.0'
+    needs: [ruff, testes, postgres, frontend, e2e, docker]
+    permissions:
+      contents: read
+      packages: write
+    uses: ./.github/workflows/staging.yml
+    secrets:
+      RENDER_STAGING_DEPLOY_HOOK_URL: ${{ secrets.RENDER_STAGING_DEPLOY_HOOK_URL }}

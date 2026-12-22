@@ -34,7 +34,7 @@ def quantidade_e_paginas(tr: Trabalho, n: int) -> tuple:
     numeros a saltar o esvaziarem por completo."""
     if tr.fim < tr.inicio:
         raise ErroRifas("err_intervalo")
-    por_serie = len(series.numeros(tr.inicio, tr.fim, tr.saltar)) if tr.saltar else tr.fim - tr.inicio + 1
+    por_serie = series.quantos(tr.inicio, tr.fim, tr.saltar)
     if por_serie < 1:
         raise ErroRifas("err_intervalo")
     n_series = max(1, len(tr.prefixos))

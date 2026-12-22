@@ -43,6 +43,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 
 ### Corregit
 - **Butlletes de la galeria en la llengua triada**: «Nº», «Nom:», «Tel.:» i el text d'exemple sortien sempre en portuguès. Les lletres «Đ», «Ď» i «ď» ja no surten com un quadrat. Les miniatures del selector de dissenys també canvien amb la llengua.
+- **Un lloc web més segur**: nous límits per a fitxers i imatges enormes, PDF malmesos i excés de peticions. Les adreces IP ja no apareixen als registres del servidor, i la pàgina del QR avisa que una butlleta copiada mostra el mateix codi.
 
 ## 3.104.0 — 2026-12-04
 

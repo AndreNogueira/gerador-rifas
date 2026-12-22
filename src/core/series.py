@@ -83,15 +83,26 @@ def etiqueta(prefixo: str, indice: int) -> str:
 
 
 def numeros(inicio: int, fim: int, saltar: tuple[tuple[int, int], ...] = ()) -> list[int]:
-    """Os numeros a imprimir, por ordem, sem os que se saltam."""
+    """Os numeros a imprimir, por ordem, sem os que se saltam. Monta a lista toda: so depois de o limite de numeros ter sido verificado."""
     if not saltar:
         return list(range(inicio, fim + 1))
     return [n for n in range(inicio, fim + 1) if not any(a <= n <= b for a, b in saltar)]
 
 
+def quantos(inicio: int, fim: int, saltar: tuple[tuple[int, int], ...] = ()) -> int:
+    """`len(numeros(...))` so com contas: nunca monta a lista (o intervalo pode ser enorme e ainda nao ter passado por nenhum limite)."""
+    total, proximo = max(0, fim - inicio + 1), inicio
+    for a, b in sorted(saltar):
+        a, b = max(a, proximo), min(b, fim)
+        if a <= b:
+            total -= b - a + 1
+            proximo = b + 1
+    return total
+
+
 def contar(tr: Trabalho) -> int:
     """Quantos numeros (bilhetes) o pedido gera no total: os do intervalo sem os saltados, vezes o numero de series."""
-    return len(numeros(tr.inicio, tr.fim, tr.saltar)) * max(1, len(tr.prefixos))
+    return quantos(tr.inicio, tr.fim, tr.saltar) * max(1, len(tr.prefixos))
 
 
 def bilhetes(tr: Trabalho) -> list[tuple[str, str]]:
@@ -117,7 +128,7 @@ def validar_extras(tr: Trabalho) -> None:
         raise ErroRifas("err_prefixo", max=MAX_PREFIXO, series=MAX_SERIES)
     if len(tr.saltar) > MAX_SALTAR or any(b < a for a, b in tr.saltar):
         raise ErroRifas("err_saltar")
-    if tr.saltar and not numeros(tr.inicio, tr.fim, tr.saltar):
+    if tr.saltar and not quantos(tr.inicio, tr.fim, tr.saltar):
         raise ErroRifas("err_intervalo")                               # os saltos comem o intervalo todo
 
 
