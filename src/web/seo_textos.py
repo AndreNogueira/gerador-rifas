@@ -779,6 +779,20 @@ CHAVES["d_guia_exemplo"]["pt-br"] = (
 CHAVES["d_landing"]["pt-br"] = (
     "Transforme seu modelo do Canva em números de rifa prontos para imprimir em PDF. Grátis, sem conta — para associações, escolas e clubes."
 )
+# mesmo problema, alargado a mais paginas (issue #220, M7.description.duplicate_across_urls): nenhuma destas descricoes tinha
+# palavra do glossario de core/ptbr.py para trocar, e saiam identicas as de Portugal
+CHAVES["d_sorteio"]["pt-br"] = (
+    "Sorteie o número premiado de um jeito que qualquer pessoa consiga repetir o sorteio e conferir o resultado, com uma semente pública."
+)
+CHAVES["d_editor"]["pt-br"] = (
+    "Crie o modelo da sua rifa sem precisar do Canva: textos, retângulos, linhas e o número 0001, e use o resultado para gerar os bilhetes numerados."
+)
+CHAVES["d_guia_sorteio"]["pt-br"] = (
+    "Guia do sorteio verificável de uma rifa: regras definidas antes de vender, semente pública, faixa de números e um resultado que "
+    "qualquer pessoa repete."
+)
+CHAVES["d_termos"]["pt-br"] = "As regras de uso do Gerador de Rifas: o que o serviço faz, o que não faz e quem é responsável pela rifa."
+CHAVES["d_changelog"]["pt-br"] = "Tudo o que mudou no Gerador de Rifas, versão por versão: novidades, melhorias e correções."
 
 # Os textos editados no painel (guardados na base de dados, `seo_bd.py`): (chave, lingua) -> texto. Mandam sobre os de cima, que continuam a ser o
 # valor por omissao e o recurso se a base estiver em baixo ou o texto editado nao servir. Substitui-se o dicionario inteiro (nunca se muda no sitio).
