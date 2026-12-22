@@ -91,6 +91,10 @@ export async function medirContraste(page: Page, raiz?: string): Promise<Medicao
         )
       )
         continue;
+      // um <details> fechado esconde o conteúdo com `content-visibility`, não com `display: none`: o computed
+      // style continua a dizer "block", mas nada é pintado (exceto o <summary>, sempre visível)
+      const detalhesFechado = el.closest("details:not([open])");
+      if (detalhesFechado && !detalhesFechado.querySelector(":scope > summary")?.contains(el)) continue;
       if (el.matches(":disabled") || el.closest("[disabled], fieldset:disabled, [aria-disabled='true']"))
         continue;
       const caixas: Caixa[] = [];

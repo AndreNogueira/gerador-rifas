@@ -33,6 +33,8 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Estimació de fulls de paper** al resum, abans de generar.
 - **Avís de la llicència** al primer pas del generador.
 - **API: capçaleres de límit de peticions** a totes les respostes.
+- **Avís de sessió a punt de caducar**: al pas «Crear», un avís discret adverteix quan falten pocs minuts per caducar per inactivitat, amb un botó per continuar sense perdre la feina.
+- **Pàgina d'inici més completa**: la landing («/») guanya una secció «com funciona» en 3 passos, destacats (sorteig verificable, sèries i colors, 22 idiomes, sense compte ni marca d'aigua), casos d'ús enllaçats a les guies reals (escoles, associacions, clubs, bombers, festes, esglésies) i un resum de les preguntes freqüents, abans de la crida final a crear la rifa.
 
 ## 3.104.0 — 2026-12-04
 

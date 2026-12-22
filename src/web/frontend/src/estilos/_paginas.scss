@@ -434,6 +434,144 @@
   }
 }
 
+// A página inicial («/»): hero, «como funciona», destaques, casos de uso e CTA final (issues #223/#228). Sem imagem: só
+// texto e os números/ícones já no estilo do resto do site (sem agravar o LCP, issue #225). `.guia` (ver acima) trata do
+// resto (outros-guias, ligações do fim): este bloco é só as secções novas, à parte da geometria fixa (`_geometria.scss`).
+.landing-hero {
+  padding-bottom: 8px;
+  border-bottom: var(--borda) solid var(--linha);
+  margin-bottom: 4px;
+}
+.landing-seccao {
+  padding-top: 10px;
+}
+.landing-titulo-seccao {
+  margin-bottom: 10px;
+  h2 {
+    margin: 0 0 2px;
+  }
+  p {
+    margin: 0;
+    color: var(--suave);
+  }
+}
+.landing-passos {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    position: relative;
+    background: var(--campo);
+    border: var(--borda) solid var(--linha);
+    border-radius: var(--raio-c);
+    padding: 16px 14px 14px;
+  }
+  h3 {
+    margin: 6px 0 4px;
+    font-size: 1.02rem;
+  }
+  p {
+    margin: 0;
+    color: var(--suave);
+    font-size: 0.92rem;
+  }
+}
+.landing-numero {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 1.8rem;
+  height: 1.8rem;
+  border-radius: 50%;
+  font-weight: var(--peso-numero);
+  // o texto fica na cor base do cartão (já testada em todos os temas), nunca sobre --cor a cheio: o acento
+  // (--cor) só entra no fundo ligeiro e na borda, como `.zona` acima — o branco a cheio falhava o contraste
+  // em vários temas (issue #223/#228, `contraste.spec.ts`).
+  background: color-mix(in srgb, var(--cor, var(--destaque)) 12%, var(--campo));
+  border: 2px solid color-mix(in srgb, var(--cor, var(--destaque)) 55%, transparent);
+}
+.landing-passos .passo-1 {
+  --cor: var(--passo-1);
+}
+.landing-passos .passo-2 {
+  --cor: var(--passo-2);
+}
+.landing-passos .passo-3 {
+  --cor: var(--passo-3);
+}
+.landing-grelha {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    background: var(--campo);
+    border: var(--borda) solid var(--linha);
+    border-radius: var(--raio-c);
+    padding: 14px;
+  }
+  h3 {
+    margin: 0 0 4px;
+    font-size: 1rem;
+  }
+  p {
+    margin: 0 0 6px;
+    color: var(--suave);
+    font-size: 0.92rem;
+  }
+}
+.landing-grelha-4 {
+  grid-template-columns: repeat(4, 1fr);
+}
+.landing-grelha-3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+.landing-faq-ver-todas {
+  margin: 6px 0 0;
+}
+.landing-cta-final {
+  margin-top: 14px;
+  padding: 20px;
+  border-radius: var(--raio);
+  text-align: center;
+  background: linear-gradient(120deg, var(--botao-1), var(--botao-2));
+  color: var(--botao-texto);
+
+  h2 {
+    margin: 0 0 4px;
+  }
+  p {
+    margin: 0 0 10px;
+    opacity: 0.92;
+  }
+}
+.landing-ligacoes {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: var(--borda) solid var(--linha);
+}
+@media (max-width: 860px) {
+  .landing-passos,
+  .landing-grelha-4,
+  .landing-grelha-3 {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 520px) {
+  .landing-passos,
+  .landing-grelha-4,
+  .landing-grelha-3 {
+    grid-template-columns: 1fr;
+  }
+}
+
 // O convite ao donativo no cartão dos ficheiros gerados: uma frase e o botão, antes do «Partilhar»
 .donativo-cartao {
   display: flex;

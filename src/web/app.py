@@ -80,12 +80,12 @@ for _tipo, _extensao in (("text/javascript", ".js"), ("text/javascript", ".mjs")
 CSP_RELATORIO = (
     "default-src 'self'; "
     "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com "
-    "https://*.doubleclick.net https://fundingchoicesmessages.google.com https://www.clarity.ms https://*.clarity.ms; "
+    "https://*.doubleclick.net https://fundingchoicesmessages.google.com https://www.clarity.ms https://*.clarity.ms https://*.adtrafficquality.google; "
     "style-src 'self' 'unsafe-inline'; "
-    "img-src 'self' data: https://*.googlesyndication.com https://*.google.com https://*.gstatic.com https://*.doubleclick.net https://*.clarity.ms; "
-    "font-src 'self'; "
-    "connect-src 'self' https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://www.clarity.ms https://*.clarity.ms; "
-    "frame-src 'self' https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net; "
+    "img-src 'self' data: https://*.googlesyndication.com https://*.google.com https://*.gstatic.com https://*.doubleclick.net https://*.clarity.ms https://*.bing.com; "
+    "font-src 'self' data:; "
+    "connect-src 'self' https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://www.clarity.ms https://*.clarity.ms https://*.adtrafficquality.google; "
+    "frame-src 'self' https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://*.adtrafficquality.google; "
     "object-src 'none'; base-uri 'self'; form-action 'self'; report-uri /api/csp-relatorio"
 )
 CABECALHOS_SEGURANCA = {
@@ -134,6 +134,7 @@ class TituloInicial(BaseModel):
 class Saude(BaseModel):
     estado: str
     versao: str
+    geracoes_ativas: int = 0   # 0 ou 1 (só uma geração de cada vez em todo o servidor): o portão do deploy (issue #239) espera que chegue a 0
 
 
 class SeccaoChangelog(BaseModel):
@@ -367,8 +368,9 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
     @app.get("/health", response_model=Saude, tags=["sistema"])
     def saude() -> Saude:
         """Para o Render e para o Docker (HEALTHCHECK): 200 enquanto o servidor responde. Aceita HEAD porque os monitores externos
-        (UptimeRobot, etc.) usam-no por omissão."""
-        return Saude(estado="ok", versao=VERSAO)
+        (UptimeRobot, etc.) usam-no por omissão. `geracoes_ativas` (0 ou 1, sem dados pessoais) é o sinal que o portão do deploy
+        (issue #239, `.github/workflows/deploy.yml`) usa para não publicar a meio de uma geração de PDF."""
+        return Saude(estado="ok", versao=VERSAO, geracoes_ativas=int(servico.motor.geracao is not None))
 
     @app.get("/api/changelog", response_model=Changelog, tags=["sistema"])
     def changelog_api(resposta: Response, lg: str = Depends(rotas.language)) -> Changelog:

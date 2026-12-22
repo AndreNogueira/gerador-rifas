@@ -296,6 +296,9 @@ class Motor:
     enquanto se gera recebem logo `web_ocupado` em vez de ficarem presos atras dela."""
 
     MAX_PENDENTES = 4                 # pedidos curtos em fila para o motor (acima disto: ocupado)
+    LIMITE_RECICLAGEM = 5000          # numeros: acima disto, reciclar o processo no fim (issue #232 — o alocador do
+                                       # Python/C nao devolve ao SO a memoria de um pico grande; sem isto, o processo
+                                       # unico do ProcessPoolExecutor(1) fica cada vez mais pesado sem nenhum deploy novo)
 
     def __init__(self, tempo_maximo_s: float | None = None):
         self._pool: ProcessPoolExecutor | None = None
@@ -364,8 +367,12 @@ class Motor:
         return True
 
     async def gerar(self, sessao: str, *args):
-        """Corre a geracao de quem a reservou e liberta a vez no fim."""
+        """Corre a geracao de quem a reservou e liberta a vez no fim. Reinicia o processo depois de um lote grande
+        (`LIMITE_RECICLAGEM`): a geracao seguinte paga de novo o `preparar()` (~1 s), mas a memoria retida pelo pico
+        volta ao sistema operativo em vez de se acumular lote apos lote sem nenhum deploy novo (issue #232)."""
         try:
             return await self._correr(gerar, *args, tempo=self.tempo_maximo_s)
         finally:
             self.geracao = None
+            if len(args) > 5 and args[5] - args[4] + 1 >= self.LIMITE_RECICLAGEM:
+                self.reiniciar()

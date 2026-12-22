@@ -208,6 +208,10 @@ async def upload_template(id_: str, request: Request, serv: Servico = Depends(se
     _save(serv, s, "template.pdf", dados, lg)
     await _analyze(s, serv, pasta, lg)
     serv.metricas.evento("template", "ok" if s.analise and s.analise[0] in ("ok", "alg") else (s.analise[0] if s.analise else "erro"), v2=len(dados) / 1024)   # «alg»: o template esta bem, faltam os algarismos
+    if s.analise and s.analise[0] in ("ok", "alg") and s.passo_funil("upload_concluido"):
+        serv.metricas.evento("funil", "upload_concluido")
+    if s.analise and s.analise[0] == "ok" and s.passo_funil("algarismos_concluido"):
+        serv.metricas.evento("funil", "algarismos_concluido")
     return vista(s, lg, pasta)
 
 
@@ -233,6 +237,10 @@ async def upload_digits(id_: str, request: Request, serv: Servico = Depends(serv
     if (pasta / "template.pdf").is_file():
         await _analyze(s, serv, pasta, lg)
     serv.metricas.evento("algarismos", "ok" if s.analise is None or s.analise[0] == "ok" else s.analise[0], v2=len(dados) / 1024)
+    if s.analise and s.analise[0] in ("ok", "alg") and s.passo_funil("upload_concluido"):
+        serv.metricas.evento("funil", "upload_concluido")
+    if s.analise and s.analise[0] == "ok" and s.passo_funil("algarismos_concluido"):
+        serv.metricas.evento("funil", "algarismos_concluido")
     return vista(s, lg, pasta)
 
 
@@ -427,6 +435,8 @@ async def preview(id_: str, campos: Campos, request: Request, serv: Servico = De
         serv.metricas.evento("previa", r[0], v1=(time.perf_counter() - t0) * 1000)
         _raise_error(r, lg)
     serv.metricas.evento("previa", "ok", v1=(time.perf_counter() - t0) * 1000)
+    if s.passo_funil("previa_vista"):
+        serv.metricas.evento("funil", "previa_vista")
     _save(serv, s, "previa.pdf", r[1], lg)
     s.previa_n += 1
     s.previa_titulo = ("previa_titulo_n", {"de": tr.inicio, "ate": min(tr.fim, tr.inicio + r[2] - 1)})
@@ -509,6 +519,8 @@ async def generate(id_: str, campos: Campos, request: Request, serv: Servico = D
     qr = _qr_from_fields(campos, request, lg)
     if not serv.motor.reservar(s.id):                        # so uma geracao de cada vez em todo o servidor
         raise _busy(lg)
+    if s.passo_funil("gerar_clicado"):
+        serv.metricas.evento("funil", "gerar_clicado")
     try:
         saida_dir = pasta / "saida"
         if saida_dir.is_dir():
@@ -568,6 +580,8 @@ def download(id_: str, serv: Servico = Depends(service), lg: str = Depends(langu
     if e is None or s.gerar.estado not in ("ok", "erros"):
         raise ErroApi(404, "Nada para descarregar", "erro")
     serv.metricas.evento("descarga", e.tipo, v2=len(e.ficheiros))
+    if s.passo_funil("descarregado"):
+        serv.metricas.evento("funil", "descarregado")
     cabecalhos = {"Content-Disposition": _download_header(e.nome), "Cache-Control": "no-store"}
     if e.tipo == "pdf":
         cabecalhos["Content-Length"] = str(e.ficheiros[0].stat().st_size)

@@ -33,6 +33,8 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Estimation des feuilles de papier** dans le résumé, avant de générer.
 - **Avis sur la licence** à la première étape du générateur.
 - **API : en-têtes de limite de requêtes** sur toutes les réponses.
+- **Avertissement de session sur le point d'expirer** : à l'étape « Créer », un avis discret prévient quand il ne reste que quelques minutes avant expiration par inactivité, avec un bouton pour continuer sans perdre le travail.
+- **Page d'accueil plus complète** : la landing (« / ») gagne une section « comment ça marche » en 3 étapes, des points forts (tirage vérifiable, séries et couleurs, 22 langues, sans compte ni filigrane), des cas d'usage reliés aux guides réels (écoles, associations, clubs, pompiers, fêtes, églises) et un résumé de la FAQ, avant l'appel final à créer la tombola.
 
 ## 3.104.0 — 2026-12-04
 

@@ -153,12 +153,35 @@ def _body_home(lg: str) -> str:
 
 
 def _body_landing(lg: str) -> str:
-    """O corpo de `/` (B5b): a nova página inicial explicativa, com o convite a `/criar` e a semente do rastreio das línguas
-    (que vivia em `_body_home` antes de a ferramenta se mudar para `/criar`: a semente tem de ficar na página inicial a sério)."""
+    """O corpo de `/` (B5b, reforçado nas issues #223/#228): a página inicial explicativa — introdução, «como funciona»
+    em 3 passos, destaques, casos de uso (ligados aos guias reais de `guias.PARA_PUBLICOS`), um resumo da FAQ e um
+    convite final — com o mesmo conteúdo que `Landing.tsx`, para quem não corre JavaScript. A semente do rastreio das
+    línguas fica aqui (`_linguas_html`; vivia em `_body_home` antes de a ferramenta se mudar para `/criar`)."""
+    def _t(chave: str) -> str:
+        return html.escape(i18n.traduzir(chave, lg))
+
+    passos = "".join(f"<li><strong>{_t(f'web_lp_passo{i}_t')}:</strong> {_t(f'web_lp_passo{i}_b')}</li>" for i in (1, 2, 3))
+    destaques = "".join(
+        f"<li><strong>{_t(f'web_lp_destaque_{nome}_t')}:</strong> {_t(f'web_lp_destaque_{nome}_b')}</li>"
+        for nome in ("sorteio", "series", "linguas", "semconta")
+    )
+    casos = "".join(
+        f'<li><a href="{_escaped_path(lg, guias.CAMINHOS[nome])}">{html.escape(guias.guia(nome, lg)["titulo"])}</a>: '
+        f'{html.escape(guias.resumo(guias.guia(nome, lg)["intro"]))}</li>'
+        for nome in guias.PARA_PUBLICOS
+    )
+    faq_itens = "".join(
+        f"<li><strong>{html.escape(p['pergunta'])}</strong> {html.escape(p['resposta'])}</li>" for p in faq.perguntas(lg)[:3]
+    )
+    cta = f'<p><a href="{_escaped_path(lg, "/criar")}"><strong>{_t("web_lp_cta")}</strong></a></p>'
     return (
-        f"<h1>{html.escape(i18n.traduzir('web_lp_nome', lg))}</h1>"
-        f"<p>{html.escape(i18n.traduzir('web_lp_texto', lg))}</p>"
-        f'<p><a href="{_escaped_path(lg, "/criar")}"><strong>{html.escape(i18n.traduzir("web_lp_cta", lg))}</strong></a></p>'
+        f"<h1>{_t('web_lp_nome')}</h1><p>{_t('web_lp_texto')}</p>{cta}"
+        f"<section><h2>{_t('web_lp_como_titulo')}</h2><p>{_t('web_lp_como_subtitulo')}</p><ol>{passos}</ol></section>"
+        f"<section><h2>{_t('web_lp_destaques_titulo')}</h2><p>{_t('web_lp_destaques_subtitulo')}</p><ul>{destaques}</ul></section>"
+        f"<section><h2>{_t('web_lp_casos_titulo')}</h2><p>{_t('web_lp_casos_subtitulo')}</p><ul>{casos}</ul></section>"
+        f'<section><h2>{_t("web_faq")}</h2><ul>{faq_itens}</ul>'
+        f'<p><a href="{_escaped_path(lg, "/perguntas-frequentes")}">{_t("web_lp_faq_ver_todas")}</a></p></section>'
+        f"<section><h2>{_t('web_lp_cta_final_titulo')}</h2><p>{_t('web_lp_cta_final_texto')}</p>{cta}</section>"
         f"{_links_de_ferramentas(lg)}{_guias_html(lg)}{_linguas_html(lg)}"
     )
 

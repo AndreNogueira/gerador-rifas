@@ -372,3 +372,31 @@ progress {
     gap: 12px;
   }
 }
+
+// aviso de sessão perto de expirar (AvisoSessao.tsx, só em "/criar"): mesmo estilo do aviso dos cookies, mas no
+// canto inferior direito (acima do botão de voltar ao topo) para nunca coincidir com o dos cookies
+.aviso-sessao {
+  position: fixed;
+  right: 16px;
+  bottom: 74px;
+  z-index: 30;
+  display: grid;
+  gap: 10px;
+  max-width: min(26rem, calc(100vw - 32px));
+  padding: 14px 16px;
+  border: 1px solid var(--linha);
+  border-radius: var(--raio);
+  background: var(--cartao);
+  color: var(--texto);
+  box-shadow: var(--dialogo-sombra);
+
+  p {
+    margin: 0;
+    font-size: 0.9rem;
+  }
+
+  .botoes {
+    display: flex;
+    justify-content: flex-end;
+  }
+}

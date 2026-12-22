@@ -93,7 +93,26 @@ jobs:
     env:
       RENDER_DEPLOY_HOOK_URL: ${{ secrets.RENDER_DEPLOY_HOOK_URL }}
       IMAGEM: ${{ needs.publicar.outputs.imagem }}
+      SITE_URL: ${{ vars.SITE_URL || 'https://gerador-rifas.onrender.com' }}
     steps:
+      - name: Esperar que não haja uma geração de PDF a decorrer (issue #239)
+        # Cada deploy reinicia o servidor e apaga as sessoes em memoria: interromper uma geracao a meio
+        # (minutos de CPU ja gastos, so uma de cada vez em todo o servidor) e o caso mais grave. `/health`
+        # expoe `geracoes_ativas` (0 ou 1, sem dados pessoais) exatamente para isto. Nao bloqueia para
+        # sempre: ao fim de ~10 min publica-se na mesma, com aviso (o Render gratuito tambem pode estar
+        # a dormir, caso em que o pedido simplesmente acorda o servico e `geracoes_ativas` vem a 0).
+        run: |
+          for i in $(seq 1 20); do
+            resposta="$(curl -sS --max-time 15 "$SITE_URL/health" || echo '')"
+            ativas="$(python3 -c "import json,sys; print(json.loads(sys.argv[1] or '{}').get('geracoes_ativas', 0))" "$resposta" 2>/dev/null || echo 0)"
+            if [ "$ativas" = "0" ]; then
+              echo "Sem geracao ativa (tentativa $i/20): a continuar."
+              exit 0
+            fi
+            echo "Geracao ativa (tentativa $i/20): a esperar 30s antes de voltar a verificar."
+            sleep 30
+          done
+          echo "::notice::Ainda havia uma geracao ativa depois de ~10 min de espera; a publicar na mesma (o deploy nao pode ficar bloqueado para sempre)."
       - name: Pedir ao Render para puxar a imagem
         run: |
           if [ -z "$RENDER_DEPLOY_HOOK_URL" ]; then

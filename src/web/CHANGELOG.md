@@ -35,6 +35,8 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Estimativa de folhas de papel**: o resumo, antes de gerar, passa a dizer quantas folhas A4 o lote vai usar (só no modo folha, sem template).
 - **Aviso da licença**: o primeiro passo do gerador mostra agora um lembrete para confirmar a licença da rifa junto da autoridade competente.
 - **API pública: cabeçalhos de limite de pedidos** (`X-RateLimit-Remaining`, `X-RateLimit-Reset`) em todas as respostas, não só ao chegar ao limite.
+- **Aviso de sessão perto de expirar**: no passo «Criar», um aviso discreto avisa quando faltam poucos minutos por inatividade, com um botão para continuar sem perder o trabalho.
+- **Página inicial mais completa**: a landing («/») ganha secções de «como funciona» em 3 passos, destaques (sorteio verificável, séries e cores, 22 línguas, sem conta nem marca de água), casos de uso ligados aos guias reais (escolas, associações, clubes, bombeiros, festas, igrejas) e um resumo das perguntas frequentes, antes do convite final a criar a rifa.
 
 ## 3.104.0 — 2026-12-04
 

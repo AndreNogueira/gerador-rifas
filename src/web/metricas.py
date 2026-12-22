@@ -324,7 +324,7 @@ class Metricas:
         self._eventos: list[tuple] = []
         self._amostras: list[tuple] = []
         self._pedidos: dict[tuple[int, str], list] = {}
-        self._recentes: dict[str, deque] = {"5xx": deque(maxlen=2000), "reinicio": deque(maxlen=200)}      # instantes dos ultimos erros 5xx e reinicios do motor (para os alertas)
+        self._recentes: dict[str, deque] = {"5xx": deque(maxlen=2000), "reinicio": deque(maxlen=200), "csp_violacao": deque(maxlen=2000)}      # instantes dos ultimos erros 5xx, reinicios do motor e violacoes da CSP (para os alertas)
         self._memoria_recente: deque = deque(maxlen=120)   # (ts, MB do contentor) das ultimas amostras
         self._cliente: deque = deque(maxlen=5000)          # (ts, privado, xff, hash do ip, o cabecalho do pais veio)
         self._sal = secrets.token_bytes(16)                # muda a cada arranque: nao da para ligar hashes entre arranques
@@ -337,6 +337,8 @@ class Metricas:
             self._eventos.append(linha)
             if tipo == "motor_reiniciado":
                 self._recentes["reinicio"].append(linha[0])
+            elif tipo == "csp_violacao":
+                self._recentes["csp_violacao"].append(linha[0])
         if self.observar is not None:                        # o registo estruturado e o livro de erros (observabilidade.py): nunca partem um evento
             with contextlib.suppress(Exception):
                 self.observar(*linha[1:])
@@ -679,7 +681,7 @@ class Metricas:
             paineis.append(novo_painel(*args, **kwargs))
 
         eventos = agrupado(("sessao", "previa", "template", "algarismos", "geracao", "descarga", "logotipo", "galeria", "editor", "verificacao", "precario", "precario_moeda", "vales", "precario_partilha", "precario_etiquetas", "etiquetas_numeradas", "calendario",
-                            "limite", "api_geracao", "erro_http", "motor_reiniciado", "arranque", "admin", "pais", "robo_nome", "ecra", "comentario", "problema", "origem", "desempenho", "csp_violacao"), "a")
+                            "limite", "api_geracao", "erro_http", "motor_reiniciado", "arranque", "admin", "pais", "robo_nome", "ecra", "comentario", "problema", "origem", "desempenho", "csp_violacao", "funil"), "a")
         humanos = agrupado(("pagina",), "CASE WHEN c = 'robo' THEN 'Robôs' ELSE 'Pessoas' END")
         rotas = agrupado(("pagina",), "a", "AND c <> 'robo'")
         por_tema = agrupado(("sessao",), "b")
@@ -722,6 +724,10 @@ class Metricas:
             "Sessões que geraram": [round(g / s * 100, 1) if s else None for g, s in zip(gens_fim, sessoes, strict=True)],
             "Gerações descarregadas": [round(c / g * 100, 1) if g else None for c, g in zip(descargas, gens_fim, strict=True)]},
             "Que parte dos eventos de cada passo chega ao seguinte: gerações concluídas por sessão aberta e descargas por geração concluída (pode passar de 100 % se se descarregar mais de um ficheiro por geração). Contam eventos, não pessoas.", "linhas", " %", "media")
+        nomes_funil = {"upload_concluido": "Modelo carregado", "algarismos_concluido": "Algarismos escolhidos",
+                       "previa_vista": "Pré-visualização vista", "gerar_clicado": "Gerar clicado", "descarregado": "Descarregado"}
+        painel(u, "funil_passos", "Funil por passo (issue #241)", por_chave(eventos, "funil", topo=5, nome=lambda k: nomes_funil.get(k, k or "?")),
+               "Em quantas sessões se chegou a cada passo do fluxo principal (cada um conta no máximo uma vez por sessão): mostra onde se desiste, entre os extremos já cobertos acima.")
 
         f = "Funcionalidades"
         painel(f, "galeria", "Galeria de desenhos", por_chave(eventos, "galeria"), "Desenhos da galeria usados («Usar este template»), por desenho.")

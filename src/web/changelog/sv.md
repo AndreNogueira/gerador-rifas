@@ -33,6 +33,8 @@
 - **Uppskattning av pappersark** i sammanfattningen, innan generering.
 - **Licensmeddelande** i generatorns första steg.
 - **API: rubriker för förfrågningsgräns** i alla svar.
+- **Varning om snart utgången session**: i steget "Skapa" varnar en diskret notis när bara några minuter återstår innan sessionen upphör på grund av inaktivitet, med en knapp för att fortsätta utan att förlora arbetet.
+- **Mer utförlig startsida**: landningssidan ("/") får ett avsnitt "så här fungerar det" i 3 steg, höjdpunkter (verifierbar dragning, serier och färger, 22 språk, inget konto eller vattenstämpel), användningsfall länkade till de riktiga guiderna (skolor, föreningar, klubbar, brandkårer, fester, kyrkor) och en sammanfattning av vanliga frågor, före den sista uppmaningen att skapa lotteriet.
 
 ## 3.104.0 — 2026-12-04
 

@@ -393,6 +393,18 @@ describe("páginas", () => {
     expect(window.location.pathname).toBe("/criar");
   });
 
+  it("a landing mostra «como funciona», destaques, casos de uso ligados aos guias reais e um resumo da FAQ (issues #223/#228)", async () => {
+    window.history.pushState(null, "", "/");
+    abrir();
+    await screen.findByTestId("landing");
+    expect(screen.getByText("Como funciona")).toBeInTheDocument();
+    expect(screen.getByText("Sorteio verificável")).toBeInTheDocument();
+    await waitFor(() => expect(t("landing-caso-escolas")).toBeInTheDocument());
+    expect(t("landing-caso-escolas")).toHaveTextContent("Como fazer uma rifa para a escola");
+    await waitFor(() => expect(t("landing-faq")).toBeInTheDocument());
+    expect(t("landing-faq")).toHaveTextContent("É mesmo gratuito?");
+  });
+
   it("o «Acerca de» mostra a versão e o texto comprido do site, sem a linha das bibliotecas do Windows", async () => {
     window.history.pushState(null, "", "/sobre");
     abrir();
@@ -444,6 +456,7 @@ describe("sessão devolvida pelo servidor", () => {
       [
         "algarismos",
         "avisos",
+        "expira_em",
         "info",
         "logotipo",
         "modelo_url",

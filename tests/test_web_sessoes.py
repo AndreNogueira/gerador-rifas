@@ -1,5 +1,6 @@
 """A API das sessoes (src/web/rotas.py) com o processo do motor a sério: analisar, pre-visualizar, gerar, descarregar, cancelar,
 limpar, recuperar de um motor morto e as defesas de um servico publico (tamanho, IPs, uma geracao de cada vez)."""
+import asyncio
 import io
 import time
 import urllib.parse
@@ -127,6 +128,41 @@ def test_algarismos_ok_e_descricao_na_lingua(cliente):
     assert pt["pronto"] and pt["algarismos"]["estado"] == "ok" and pt["algarismos"]["texto"].startswith("✔ ")
     en = cliente.get(f"/api/sessoes/{s}", headers={"X-Lingua": "en"}).json()
     assert en["algarismos"]["texto"] != pt["algarismos"]["texto"] and "d.png" in en["algarismos"]["texto"]
+
+
+def test_funil_por_passo_conta_cada_passo_uma_so_vez(cliente):
+    """Issue #241: cada passo do funil principal conta no maximo uma vez por sessao, mesmo que se repita a acao (reenviar o
+    template, pre-visualizar duas vezes)."""
+    s = _pronta(cliente)
+    assert _enviar(cliente, s, "template", PDF_MULTI, "outra.pdf").status_code == 200       # reenviar o template nao conta outra vez
+    cliente.post(f"/api/sessoes/{s}/previa", json=_campos())
+    cliente.post(f"/api/sessoes/{s}/previa", json=_campos(inicio="2"))                      # segunda previa: tambem nao conta outra vez
+    cliente.post(f"/api/sessoes/{s}/gerar", json=_campos(fim="4"))
+    _esperar(cliente, s)
+    cliente.get(f"/api/sessoes/{s}/descarregar")
+    passos = [e[2] for e in cliente.app.state.servico.metricas._eventos if e[1] == "funil"]
+    assert passos == ["upload_concluido", "algarismos_concluido", "previa_vista", "gerar_clicado", "descarregado"]
+
+
+def test_motor_recicla_o_processo_depois_de_um_lote_grande(monkeypatch):
+    """Issue #232: o alocador do Python/C normalmente nao devolve ao sistema operativo a memoria de um pico grande, e o
+    processo do `ProcessPoolExecutor(1)` nunca mais recomeça sozinho sem um deploy novo. Depois de um lote de
+    `LIMITE_RECICLAGEM` numeros ou mais, reiniciar liberta essa memoria; um lote pequeno nao justifica o custo (~1 s de
+    `preparar()` no proximo pedido)."""
+    m = Motor()
+    reiniciou = []
+    monkeypatch.setattr(m, "reiniciar", lambda: reiniciou.append(1))
+
+    async def _correr_falso(fn, *args, tempo=None):
+        return ("ok", [])
+
+    monkeypatch.setattr(m, "_correr", _correr_falso)
+
+    asyncio.run(m.gerar("sessao1", "pasta", "tpl", "alg", "nome", 1, 20, None))
+    assert reiniciou == []
+
+    asyncio.run(m.gerar("sessao2", "pasta", "tpl", "alg", "nome", 1, Motor.LIMITE_RECICLAGEM, None))
+    assert reiniciou == [1]
 
 
 def test_algarismos_antes_do_template_so_ficam_a_espera(cliente):

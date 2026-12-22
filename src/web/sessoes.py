@@ -71,9 +71,17 @@ class SessaoEstado:
     previa_titulo: tuple | None = None
     gerar: Geracao = field(default_factory=Geracao)
     tarefa: asyncio.Task | None = None
+    funil: set = field(default_factory=set)      # passos do funil (issue #241) ja contados nesta sessao: cada um conta no maximo uma vez
 
     def tocar(self) -> None:
         self.ultimo = time.time()
+
+    def passo_funil(self, passo: str) -> bool:
+        """True so da primeira vez que esta sessao chega a `passo` (e fica registado): evita contar o mesmo passo duas vezes."""
+        if passo in self.funil:
+            return False
+        self.funil.add(passo)
+        return True
 
     @property
     def info(self):
@@ -221,7 +229,8 @@ def vista(s: SessaoEstado, lg: str, pasta: Path, desde: int = 0) -> Sessao:
         tem_modelo=tem_modelo, modelo_url=f"/api/sessoes/{s.id}/modelo.pdf" if tem_modelo else "",
         previa=PreviaInfo(n=s.previa_n, titulo=i18n.traduzir(s.previa_titulo[0], lg, **s.previa_titulo[1]),
                           url=f"/api/sessoes/{s.id}/previa.pdf?n={s.previa_n}") if s.previa_titulo else None,
-        avisos=avisos, logotipo=s.logo_nome, trabalho=_trabalho(s, lg, desde, pasta))
+        avisos=avisos, logotipo=s.logo_nome, expira_em=max(0, int(s.ultimo + config.validade_min() * 60 - time.time())),
+        trabalho=_trabalho(s, lg, desde, pasta))
 
 
 # ====================================================================== o formulario: folha, resumo, confirmacao

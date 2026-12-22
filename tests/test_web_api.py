@@ -39,7 +39,17 @@ def cliente(dist):
 # ------------------------------------------------------------------ /health
 def test_health_devolve_200(cliente):
     r = cliente.get("/health")
-    assert r.status_code == 200 and r.json() == {"estado": "ok", "versao": VERSAO}
+    assert r.status_code == 200 and r.json() == {"estado": "ok", "versao": VERSAO, "geracoes_ativas": 0}
+
+
+def test_health_mostra_geracoes_ativas_para_o_portao_do_deploy(cliente):
+    servico = cliente.app.state.servico
+    assert cliente.get("/health").json()["geracoes_ativas"] == 0
+    assert servico.motor.reservar("alguem")
+    try:
+        assert cliente.get("/health").json()["geracoes_ativas"] == 1
+    finally:
+        servico.motor.geracao = None
 
 
 def test_health_aceita_head_para_os_monitores_externos(cliente):
@@ -68,7 +78,7 @@ def test_lingua_por_defeito(cliente, cabecalho, esperado):
 
 def test_textos_de_cada_lingua_tem_as_mesmas_chaves_que_o_portugues(cliente):
     pt = cliente.get("/api/textos/pt").json()
-    assert pt["lingua"] == "pt" and len(pt["textos"]) == 643 and pt["textos"]["app_nome"] == "Gerador de Rifas"
+    assert pt["lingua"] == "pt" and len(pt["textos"]) == 670 and pt["textos"]["app_nome"] == "Gerador de Rifas"
     for lg in i18n.LINGUAS:
         d = cliente.get(f"/api/textos/{lg}").json()
         assert d["lingua"] == lg and d["textos"].keys() == pt["textos"].keys(), lg
