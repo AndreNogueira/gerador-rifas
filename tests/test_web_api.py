@@ -39,7 +39,17 @@ def cliente(dist):
 # ------------------------------------------------------------------ /health
 def test_health_devolve_200(cliente):
     r = cliente.get("/health")
-    assert r.status_code == 200 and r.json() == {"estado": "ok", "versao": VERSAO}
+    assert r.status_code == 200 and r.json() == {"estado": "ok", "versao": VERSAO, "geracoes_ativas": 0}
+
+
+def test_health_mostra_geracoes_ativas_para_o_portao_do_deploy(cliente):
+    servico = cliente.app.state.servico
+    assert cliente.get("/health").json()["geracoes_ativas"] == 0
+    assert servico.motor.reservar("alguem")
+    try:
+        assert cliente.get("/health").json()["geracoes_ativas"] == 1
+    finally:
+        servico.motor.geracao = None
 
 
 def test_health_aceita_head_para_os_monitores_externos(cliente):

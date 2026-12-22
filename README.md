@@ -25,7 +25,7 @@ docker build --target web -t gerador-rifas . && docker run --rm -p 8080:8080 ger
 | Workflow | Quando | O que faz |
 |---|---|---|
 | [`ci.yml`](.github/workflows/ci.yml) | cada push e pull request (um PR só de documentação não corre) | **num PR e em `main`, a suite toda:** `ruff`, `pytest` em Linux e em Windows (Python 3.15), as métricas em Postgres, o frontend (Biome, `tsc`, Vitest, build), o e2e (Playwright) e a imagem Docker (`testes` e `web`). Custa minutos do plano do GitHub, mas apanha os problemas antes do merge; o mesmo corre-se localmente com `scripts/verificar.ps1 -Docker -E2e` |
-| [`deploy.yml`](.github/workflows/deploy.yml) | push para `main`, **só depois de o CI passar** | publica a imagem em `ghcr.io/<dono>/<repo>:latest` e `:sha-<commit>`; manda o Render puxar essa imagem |
+| [`deploy.yml`](.github/workflows/deploy.yml) | push para `main`, **só depois de o CI passar** | publica a imagem em `ghcr.io/<dono>/<repo>:latest` e `:sha-<commit>`; espera que `/health` diga `geracoes_ativas: 0` (até ~10 min, senão publica na mesma — issue #239) e manda o Render puxar essa imagem |
 | [`staging.yml`](.github/workflows/staging.yml) | push para `release/4.0.0` (Fase 4.0, nota temporária — remover com a nota equivalente em `AGENTS.md` §6; gatilho direto em `push`, não `workflow_run` após o `ci.yml`, porque o GitHub só dispara `workflow_run` para ficheiros de workflow presentes em `main` — na prática equivale ao mesmo, porque todo o merge para `release/4.0.0` já exige CI verde na PR) | publica a imagem em `ghcr.io/<dono>/<repo>:staging` e `:staging-sha-<commit>`; manda o 2.º serviço `gerador-rifas-staging` puxá-la, para rever a branch antes do merge final para `main` |
 
 Alojamento: **Render** (web service gratuito, a partir de uma imagem Docker). Nenhum segredo está nos ficheiros: o repositório só usa os *secrets* abaixo.
@@ -39,6 +39,8 @@ Criam-se em **GitHub → o repositório → Settings → Secrets and variables �
 | `GITHUB_TOKEN` | — | publicar no ghcr.io | **Automático**: o GitHub cria-o em cada execução; não há nada para criar. O `deploy.yml` pede-lhe `packages: write`. |
 | `RENDER_DEPLOY_HOOK_URL` | para o passo do Render | mandar o Render fazer deploy da imagem nova | **Render → o teu serviço → Settings → Deploy Hook** → copiar o URL completo (inclui `?key=...`). Sem este secret a imagem é publicada e o passo do Render é saltado, com um aviso. |
 | `RENDER_STAGING_DEPLOY_HOOK_URL` | para o passo do Render no `staging.yml` (Fase 4.0) | mandar o Render fazer deploy do `gerador-rifas-staging` | igual ao de cima, mas do serviço **`gerador-rifas-staging`** (criado à parte, ver abaixo). Sem este secret o staging nunca se atualiza sozinho. |
+
+Opcional (não é segredo — **Settings → Secrets and variables → Actions → separador *Variables***): `SITE_URL` diz ao `deploy.yml` onde consultar o `/health` do serviço antes de publicar (ver tabela acima); por omissão usa `https://gerador-rifas.onrender.com`. Só é preciso mudar quando o domínio próprio (issue #221) estiver configurado.
 
 ### O que configurar no Render (não são secrets do GitHub)
 
