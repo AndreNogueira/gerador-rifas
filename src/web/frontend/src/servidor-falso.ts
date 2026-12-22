@@ -61,6 +61,10 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_logo_remover: "Remover logótipo",
     web_galeria: "Sem template? Escolha um da galeria",
     web_galeria_usar: "Usar este template",
+    web_galeria_exemplo_aviso:
+      "Ainda não escreveu os dados da sua rifa. Se continuar, os bilhetes saem com um título, prémios e uma data de exemplo.",
+    web_galeria_exemplo_usar: "Usar o exemplo",
+    web_galeria_exemplo_nota: "Texto de exemplo: escreva o seu nos campos abaixo.",
     web_galeria_titulo: "Título",
     web_galeria_organizacao: "Organização ou evento",
     web_galeria_premios: "Prémios (uma linha cada)",
@@ -138,6 +142,9 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_cartaz_link_legenda: "Legenda da ligação",
     web_cartaz_usar_precario: "Usar a ligação do meu preçário",
     web_cartaz_previa: "Pré-visualização do cartaz",
+    web_cartaz_exemplo_aviso:
+      "Ainda não escreveu os dados da sua festa. Se continuar, o cartaz sai com um título, uma data e um local de exemplo.",
+    web_cartaz_exemplo_nota: "Texto de exemplo: escreva o seu nos campos do cartaz.",
     web_cartaz_fundo: "Imagem de fundo própria",
     web_cartaz_fundo_escolher: "Escolher imagem de fundo",
     web_cartaz_fundo_tirar: "Tirar imagem de fundo",

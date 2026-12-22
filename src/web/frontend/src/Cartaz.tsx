@@ -73,7 +73,7 @@ function semTexto(p: PedidoCartaz): boolean {
  */
 export function Cartaz() {
   const { t, lingua } = useI18n();
-  const { aviso } = useDialogos();
+  const { aviso, confirmar } = useDialogos();
   const [cat, setCat] = useState<CartazCatalogo | null>(null);
   const [p, setP] = useState<PedidoCartaz>(() => {
     try {
@@ -165,6 +165,8 @@ export function Cartaz() {
     setP((x) => ({ ...x, linhas: x.linhas.map((l, k) => (k === i ? v : l)) }));
 
   const descarregar = async (fazer: (p: PedidoCartaz) => Promise<Blob>, nome: string) => {
+    // com tudo por escrever sai a festa de exemplo: só com a pessoa avisada
+    if (vazio && !(await confirmar(t("web_cartaz_exemplo_aviso"), t("web_galeria_exemplo_usar")))) return;
     try {
       guardarBlob(await fazer({ ...p, logotipo: logo, fundo }), nome);
     } catch (x) {
@@ -465,6 +467,11 @@ export function Cartaz() {
             />
           ) : (
             !erro && !faltaTitulo && <p aria-busy="true">{t("web_precario_a_desenhar")}</p>
+          )}
+          {vazio && previa && !erro && (
+            <p className="suave" data-testid="cartaz-exemplo-nota">
+              {t("web_cartaz_exemplo_nota")}
+            </p>
           )}
           {(erro || faltaTitulo) && (
             <p role="alert" data-testid="cartaz-erro">

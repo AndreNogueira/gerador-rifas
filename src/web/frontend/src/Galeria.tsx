@@ -8,6 +8,7 @@ import {
   MAX_DATA,
   textoDaData,
 } from "./dataSorteio";
+import { useDialogos } from "./dialogos";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
 import { SeletorData } from "./SeletorData";
@@ -72,6 +73,7 @@ function Contagem({ valor, max }: { valor: string; max: number }) {
 export function Galeria({ desativado }: { desativado: boolean }) {
   const { t, lingua } = useI18n();
   const s = useSessao();
+  const { confirmar } = useDialogos();
   const [aberto, setAberto] = useState(false);
   const [desenho, setDesenho] = useState<string>(DESENHOS[0].id);
   const [f, setF] = useState<Textos>(VAZIOS);
@@ -90,6 +92,8 @@ export function Galeria({ desativado }: { desativado: boolean }) {
 
   // a data que vai na rifa: a do calendário no formato escolhido, ou o texto escrito à mão
   const data = textoDaData({ iso: diaIso, formato, antes, livre: f.data, lingua: lingua });
+  // sem nada escrito a rifa sai com os textos de exemplo (`Textos.ou_exemplo` em `core/galeria.py`)
+  const vazio = !(f.titulo.trim() || f.organizacao.trim() || premios.length || data);
   const exemplo = diaIso || dataDeHoje(); // os formatos mostram-se com a data escolhida (ou a de hoje)
 
   // os textos só vão ao servidor depois de uma pequena espera (não a cada tecla)
@@ -133,6 +137,10 @@ export function Galeria({ desativado }: { desativado: boolean }) {
     setF((x) => ({ ...x, [campo]: valor }));
   const mudarPremio = (i: number, valor: string) =>
     setF((x) => ({ ...x, premios: x.premios.map((p, j) => (j === i ? valor : p)) }));
+  const usar = async () => {
+    if (vazio && !(await confirmar(t("web_galeria_exemplo_aviso"), t("web_galeria_exemplo_usar")))) return;
+    await s.usarGaleria({ desenho, titulo: f.titulo, organizacao: f.organizacao, premios, data });
+  };
   const nomeDoDesenho = DESENHOS.find((d) => d.id === desenho)?.nome ?? "";
 
   return (
@@ -162,6 +170,11 @@ export function Galeria({ desativado }: { desativado: boolean }) {
             height={152}
           />
         )
+      )}
+      {vazio && imagem && !erro && (
+        <p className="suave" data-testid="galeria-exemplo-nota">
+          {t("web_galeria_exemplo_nota")}
+        </p>
       )}
       <div className="linha">
         <label>
@@ -281,15 +294,7 @@ export function Galeria({ desativado }: { desativado: boolean }) {
       <button
         type="button"
         disabled={desativado || !!erro}
-        onClick={() =>
-          void s.usarGaleria({
-            desenho,
-            titulo: f.titulo,
-            organizacao: f.organizacao,
-            premios,
-            data,
-          })
-        }
+        onClick={() => void usar()}
         data-testid="galeria-usar"
       >
         {t("web_galeria_usar")}
