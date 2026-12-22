@@ -4,6 +4,10 @@ Para automatizar: um lote de N pedidos de rifas a partir de **um só template**.
 o Swagger interno do site, `/api/docs`, é outra coisa). Código: `src/web/api_v1.py`, chaves em `src/web/chaves_api.py`, testes em `tests/test_web_api_v1.py`.
 Os nomes e descrições da API são em inglês (contrato público); as mensagens sobre o template e os números saem na língua do cabeçalho `X-Lingua`.
 
+**Divulgação (issue #242):** página pública `/api-publica` (`seo._body_api`, `Api.tsx`, ligada no rodapé do site) explica em português simples o que
+esta API faz e para quem é, e aponta para `/api/v1/docs`; sem formulário próprio de pedido de chave (o Swagger já tem o `POST /signup` abaixo pronto
+a experimentar).
+
 ## Como o dono dá acesso
 
 1. No Render: `ADMIN_TOKEN` definido (já é preciso para o painel). Com `DATABASE_URL` as chaves ficam no Neon; sem ela, num SQLite efémero.

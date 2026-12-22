@@ -527,6 +527,26 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "추첨권 생성기에 대한 빠른 답변: 무료이며 파일을 저장하지 않고, 번호 제한, QR코드, 검증 가능한 추첨까지 알려드립니다.",
         "hi": "रैफ़ल जनरेटर के बारे में त्वरित जवाब: यह मुफ़्त है, आपकी फ़ाइलें कभी नहीं रखता, नंबर की सीमाएँ, QR कोड और जाँचा जा सकने वाला ड्रॉ।",
     },
+    "d_api": {
+        "pt": "API pública v1 para gerar lotes de rifas numeradas a partir de um template, com chave própria e quota diária de números.",
+        "en": "Public v1 API to generate batches of numbered raffle tickets from a template, with your own key and a daily number quota.",
+        "es": "API pública v1 para generar lotes de boletos de rifa numerados desde una plantilla, con clave propia y cuota diaria de números.",
+        "fr": "API publique v1 pour générer des lots de billets de tombola numérotés à partir d'un modèle, avec clé propre et quota quotidien.",
+        "de": "Öffentliche v1-API zum Erzeugen nummerierter Tombola-Lose aus einer Vorlage, mit eigenem Schlüssel und täglichem Nummernkontingent.",
+        "it": "API pubblica v1 per generare lotti di biglietti della lotteria numerati da un modello, con chiave propria e quota giornaliera.",
+        "nl": "Publieke v1-API voor het genereren van genummerde lotenloten uit een sjabloon, met eigen sleutel en dagelijkse nummerquota.",
+        "pl": "Publiczne API v1 do generowania numerowanych losów loteryjnych z szablonu, z własnym kluczem i dziennym limitem numerów.",
+        "sv": "Publikt v1-API för att generera numrerade lottbiljetter från en mall, med egen nyckel och daglig nummerkvot.",
+        "cs": "Veřejné API v1 pro generování číslovaných losů ze šablony, s vlastním klíčem a denní kvótou čísel.",
+        "ro": "API public v1 pentru generarea de bilete de tombolă numerotate dintr-un șablon, cu cheie proprie și cotă zilnică de numere.",
+        "el": "Δημόσιο API v1 για δημιουργία αριθμημένων λαχείων από ένα πρότυπο, με δικό σας κλειδί και ημερήσια ποσόστωση αριθμών.",
+        "ru": "Публичный API v1 для создания пронумерованных лотерейных билетов из шаблона, со своим ключом и дневной квотой номеров.",
+        "tr": "Bir şablondan numaralı çekiliş bileti oluşturmak için genel v1 API'si; kendi anahtarınız ve günlük sayı kotanızla.",
+        "zh": "公开的 v1 API，用于从模板批量生成带编号的抽奖券，拥有专属密钥和每日号码配额。",
+        "ja": "テンプレートから番号付きくじ券を生成できる公開v1 API。専用キーと1日あたりの番号上限付き。",
+        "ko": "템플릿에서 번호가 매겨진 추첨권을 생성하는 공개 v1 API. 전용 키와 일일 번호 할당량 제공.",
+        "hi": "टेम्पलेट से क्रमांकित रैफ़ल टिकट बनाने के लिए सार्वजनिक v1 API, अपनी कुंजी और दैनिक संख्या सीमा के साथ।",
+    },
     "d_termos": {
         "pt": "As regras de utilização do Gerador de Rifas: o que o serviço faz, o que não faz e quem é responsável pela rifa.",
         "en": "The rules for using the Raffle Generator: what the service does, what it does not do and who is responsible for the raffle.",
@@ -779,6 +799,20 @@ CHAVES["d_guia_exemplo"]["pt-br"] = (
 CHAVES["d_landing"]["pt-br"] = (
     "Transforme seu modelo do Canva em números de rifa prontos para imprimir em PDF. Grátis, sem conta — para associações, escolas e clubes."
 )
+# mesmo problema, alargado a mais paginas (issue #220, M7.description.duplicate_across_urls): nenhuma destas descricoes tinha
+# palavra do glossario de core/ptbr.py para trocar, e saiam identicas as de Portugal
+CHAVES["d_sorteio"]["pt-br"] = (
+    "Sorteie o número premiado de um jeito que qualquer pessoa consiga repetir o sorteio e conferir o resultado, com uma semente pública."
+)
+CHAVES["d_editor"]["pt-br"] = (
+    "Crie o modelo da sua rifa sem precisar do Canva: textos, retângulos, linhas e o número 0001, e use o resultado para gerar os bilhetes numerados."
+)
+CHAVES["d_guia_sorteio"]["pt-br"] = (
+    "Guia do sorteio verificável de uma rifa: regras definidas antes de vender, semente pública, faixa de números e um resultado que "
+    "qualquer pessoa repete."
+)
+CHAVES["d_termos"]["pt-br"] = "As regras de uso do Gerador de Rifas: o que o serviço faz, o que não faz e quem é responsável pela rifa."
+CHAVES["d_changelog"]["pt-br"] = "Tudo o que mudou no Gerador de Rifas, versão por versão: novidades, melhorias e correções."
 
 # Os textos editados no painel (guardados na base de dados, `seo_bd.py`): (chave, lingua) -> texto. Mandam sobre os de cima, que continuam a ser o
 # valor por omissao e o recurso se a base estiver em baixo ou o texto editado nao servir. Substitui-se o dicionario inteiro (nunca se muda no sitio).

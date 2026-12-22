@@ -25,6 +25,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **API: samoobslužné přihlášení** ke klíčům s malou kvótou, bez kontaktování vlastníka.
 - **API: callback po dokončení dávky**, místo pouze periodického dotazování.
 - **API: okno požadavků, klíč idempotence, bezplatné ověření, poukázky a štítky v dávce**.
+- **Stránka představující API** (`/api-publica`, odkaz v patičce), vysvětlující, k čemu slouží, a odkazující na dokumentaci Swagger, kde lze už nyní požádat o klíč.
 
 ### Vylepšeno
 - **Tutoriál a Nápověda sloučeny** do jedné sekce.

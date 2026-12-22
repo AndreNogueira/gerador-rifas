@@ -25,6 +25,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **API: self-service signup** for keys with a small quota, without contacting the owner.
 - **API: callback at the end of the batch**, instead of only periodic polling.
 - **API: request window, idempotency key, cost-free validation, and vouchers/labels per batch**.
+- **API promotion page** (`/api-publica`, linked in the footer), explaining what it's for and linking to the Swagger docs, where a key can already be requested.
 
 ### Improved
 - **Tutorial and Help unified** into one section.

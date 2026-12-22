@@ -444,6 +444,15 @@ describe("páginas", () => {
     expect(corpo.querySelectorAll("p")).toHaveLength(4); // os 3 de sempre + «quem o faz»
   });
 
+  it("a página «API» explica a API pública v1 e liga ao Swagger real (issue #242)", async () => {
+    window.history.pushState(null, "", "/api-publica");
+    abrir();
+    expect(await screen.findByRole("heading", { name: "API" })).toBeInTheDocument();
+    expect(screen.getByText(/API pública v1/)).toBeInTheDocument();
+    const docs = screen.getByRole("link", { name: "/api/v1/docs" });
+    expect(docs).toHaveAttribute("href", "/api/v1/docs");
+  });
+
   it("uma rota desconhecida mostra um 404 a sério, nunca o gerador escondido", async () => {
     window.history.pushState(null, "", "/isto-nao-existe");
     abrir();

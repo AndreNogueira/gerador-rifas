@@ -25,6 +25,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **API: adhesión self-service** a claves con cuota pequeña, sin contactar al propietario.
 - **API: callback al terminar el lote**, en vez de solo consultar periódicamente.
 - **API: ventana de peticiones, clave de idempotencia, validación sin coste, vales y etiquetas por lote**.
+- **Página de divulgación de la API** (`/api-publica`, enlazada en el pie), que explica para qué sirve y enlaza con la documentación Swagger, donde ya se puede pedir una clave.
 
 ### Mejorado
 - **Tutorial y Ayuda unificados** en una sola sección.

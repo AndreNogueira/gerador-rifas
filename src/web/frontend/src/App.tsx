@@ -22,7 +22,7 @@ import { Landing } from "./Landing";
 import { NaoEncontrada } from "./NaoEncontrada";
 import { PaginaTexto } from "./PaginaTexto";
 import { ReportarProblema } from "./Problema";
-import { About, Tutorial, Video } from "./paginas";
+import { About, Api, Tutorial, Video } from "./paginas";
 import { preguicoso } from "./preguicoso";
 import { registarServiceWorker } from "./pwa";
 import { Ligacao, useLocalizacao } from "./rota";
@@ -46,6 +46,7 @@ const Cartaz = preguicoso(() => import("./Cartaz").then((m) => ({ default: m.Car
  * entrega, já na língua escolhida (ver PaginaTexto). */
 const FIXED_TITLES_PT: Record<string, string> = {
   "/changelog": "Changelog",
+  "/api-publica": "API",
   "/admin": "Painel",
 };
 
@@ -83,6 +84,7 @@ const KNOWN_PATHS = [
   "/tutorial",
   "/video",
   "/sobre",
+  "/api-publica",
   "/sorteio",
   "/precario",
   "/editor",
@@ -219,6 +221,8 @@ function Application() {
             <Video />
           ) : caminho === "/sobre" ? (
             <About versao={versao} responsavel={publico.responsavel} />
+          ) : caminho === "/api-publica" ? (
+            <Api />
           ) : caminho === "/sorteio" ? (
             <Sorteio qr={publico.qr} />
           ) : caminho === "/precario" ? (
@@ -276,6 +280,7 @@ function Application() {
             <Ligacao para="/opiniao">{t("web_com_escrever")}</Ligacao>
             <Ligacao para="/reportar-problema">{t("web_reportar")}</Ligacao>
             <Ligacao para="/changelog">Changelog</Ligacao>
+            <Ligacao para="/api-publica">API</Ligacao>
             <Ligacao para="/termos">{t("web_termos")}</Ligacao>
             <Ligacao para="/privacidade">{t("web_privacidade")}</Ligacao>
             {publico.contacto && <Ligacao para="/contacto">{t("web_contacto")}</Ligacao>}
