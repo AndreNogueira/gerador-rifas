@@ -26,6 +26,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **API: callback aan het einde van de batch**, in plaats van alleen periodiek navragen.
 - **API: verzoekvenster, idempotentiesleutel, gratis validatie, waardebonnen en etiketten per batch**.
 - **API-promopagina** (`/api-publica`, gelinkt in de voettekst), die uitlegt waarvoor ze dient en verwijst naar de Swagger-documentatie, waar al een sleutel kan worden aangevraagd.
+- **Mijn opgeslagen instellingen**: een nieuwe knop slaat de sjabloon, de cijfers en alle opties op onder een naam, om later te hergebruiken — alles blijft alleen in de browser, nooit op de server. Er kan ook een code (90 dagen geldig) worden aangevraagd om de opties (niet de bestanden) naar een ander apparaat over te brengen.
 
 ### Verbeterd
 - **Tutorial en Hulp samengevoegd** tot één sectie.

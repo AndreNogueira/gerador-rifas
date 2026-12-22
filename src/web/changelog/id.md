@@ -26,6 +26,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **API: callback di akhir batch**, bukan hanya pemeriksaan berkala.
 - **API: jendela permintaan, kunci idempotensi, validasi tanpa biaya, serta voucher dan label per batch**.
 - **Halaman promosi API** (`/api-publica`, ditautkan di footer), menjelaskan kegunaannya dan menautkan ke dokumentasi Swagger, tempat kunci sudah bisa diminta.
+- **Simpanan saya**: tombol baru menyimpan template, berkas angka, dan semua opsi dengan sebuah nama, untuk digunakan lagi nanti — semuanya hanya tersimpan di browser, tidak pernah di server. Juga bisa meminta kode (berlaku 90 hari) untuk membawa opsi (bukan berkasnya) ke perangkat lain.
 
 ### Ditingkatkan
 - **Tutorial dan Bantuan disatukan** menjadi satu bagian.

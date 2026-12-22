@@ -26,6 +26,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **API: callback la finalul lotului**, în loc de simpla interogare periodică.
 - **API: fereastră de cereri, cheie de idempotență, validare fără cost, vouchere și etichete pe lot**.
 - **Pagină de prezentare a API-ului** (`/api-publica`, legată în subsol), care explică la ce folosește și trimite către documentația Swagger, unde se poate deja cere o cheie.
+- **Salvările mele**: un buton nou salvează șablonul, cifrele și toate opțiunile sub un nume, pentru a fi refolosite mai târziu — totul rămâne doar în browser, niciodată pe server. Se poate cere și un cod (valabil 90 de zile) pentru a duce opțiunile (nu fișierele) pe alt dispozitiv.
 
 ### Îmbunătățit
 - **Tutorial și Ajutor unificate** într-o singură secțiune.

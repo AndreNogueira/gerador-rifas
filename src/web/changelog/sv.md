@@ -26,6 +26,7 @@
 - **API: callback när partiet är klart**, istället för bara periodisk avfrågning.
 - **API: förfrågningsfönster, idempotensnyckel, kostnadsfri validering, kuponger och etiketter per parti**.
 - **API-presentationssida** (`/api-publica`, länkad i sidfoten) som förklarar vad den är till för och länkar till Swagger-dokumentationen, där en nyckel redan kan begäras.
+- **Mina sparade**: en ny knapp sparar mallen, siffrorna och alla inställningar under ett namn, för återanvändning senare — allt stannar bara i webbläsaren, aldrig på servern. Det går också att begära en kod (giltig i 90 dagar) för att föra över inställningarna (inte filerna) till en annan enhet.
 
 ### Förbättrat
 - **Handledning och Hjälp slogs samman** till ett enda avsnitt.

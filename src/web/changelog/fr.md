@@ -26,6 +26,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **API : callback à la fin du lot**, au lieu de simples consultations périodiques.
 - **API : fenêtre de requêtes, clé d’idempotence, validation sans coût, bons et étiquettes par lot**.
 - **Page de présentation de l'API** (`/api-publica`, liée dans le pied de page), expliquant à quoi elle sert et renvoyant vers la documentation Swagger, où une clé peut déjà être demandée.
+- **Mes sauvegardes** : un nouveau bouton enregistre le modèle, les chiffres et toutes les options sous un nom, pour les réutiliser plus tard — tout reste uniquement dans le navigateur, jamais sur le serveur. Il est aussi possible de demander un code (valable 90 jours) pour transporter les options (pas les fichiers) vers un autre appareil.
 
 ### Amélioré
 - **Tutoriel et Aide unifiés** en une seule section.

@@ -26,6 +26,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **API: callback po zakończeniu partii**, zamiast tylko okresowego odpytywania.
 - **API: okno żądań, klucz idempotencji, walidacja bez kosztu, bony i etykiety w partii**.
 - **Strona promująca API** (`/api-publica`, w stopce), wyjaśniająca, do czego służy, i odsyłająca do dokumentacji Swagger, gdzie można już poprosić o klucz.
+- **Moje zapisane**: nowy przycisk zapisuje szablon, plik z cyframi i wszystkie opcje pod wybraną nazwą do ponownego użycia później — wszystko zostaje tylko w przeglądarce, nigdy na serwerze. Można też poprosić o kod (ważny 90 dni), aby przenieść opcje (nie pliki) na inne urządzenie.
 
 ### Ulepszono
 - **Samouczek i Pomoc połączone** w jedną sekcję.

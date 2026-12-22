@@ -26,6 +26,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **API: callback khi lô hoàn tất**, thay vì chỉ kiểm tra định kỳ.
 - **API: cửa sổ yêu cầu, khóa idempotency, xác thực miễn phí, và phiếu/nhãn theo lô**.
 - **Trang giới thiệu API** (`/api-publica`, liên kết ở chân trang), giải thích công dụng và liên kết tới tài liệu Swagger, nơi đã có thể yêu cầu khóa.
+- **Mục đã lưu của tôi**: một nút mới lưu mẫu, tệp chữ số và mọi tùy chọn dưới một tên, để dùng lại sau này — mọi thứ chỉ ở trong trình duyệt, không bao giờ trên máy chủ. Cũng có thể yêu cầu một mã (có hiệu lực 90 ngày) để mang các tùy chọn (không phải tệp) sang thiết bị khác.
 
 ### Đã cải thiện
 - **Hướng dẫn và Trợ giúp hợp nhất** thành một mục.

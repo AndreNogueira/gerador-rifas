@@ -26,6 +26,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **API: callback at the end of the batch**, instead of only periodic polling.
 - **API: request window, idempotency key, cost-free validation, and vouchers/labels per batch**.
 - **API promotion page** (`/api-publica`, linked in the footer), explaining what it's for and linking to the Swagger docs, where a key can already be requested.
+- **My saves**: a new button saves the template, digits and all options under a name, for reuse later — everything stays only in your browser, never on the server. You can also request a 90-day code to carry the options (not the files) to another device.
 
 ### Improved
 - **Tutorial and Help unified** into one section.

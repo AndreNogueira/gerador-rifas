@@ -26,6 +26,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **API: callback po dokončení dávky**, místo pouze periodického dotazování.
 - **API: okno požadavků, klíč idempotence, bezplatné ověření, poukázky a štítky v dávce**.
 - **Stránka představující API** (`/api-publica`, odkaz v patičce), vysvětlující, k čemu slouží, a odkazující na dokumentaci Swagger, kde lze už nyní požádat o klíč.
+- **Moje uložené**: nové tlačítko uloží šablonu, číslice a všechna nastavení pod zvoleným názvem k pozdějšímu použití — vše zůstává jen ve vašem prohlížeči, nikdy na serveru. Lze také požádat o kód (platný 90 dní) pro přenos nastavení (ne souborů) na jiné zařízení.
 
 ### Vylepšeno
 - **Tutoriál a Nápověda sloučeny** do jedné sekce.

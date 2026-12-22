@@ -26,6 +26,7 @@
 - **API: parti bitiminde callback**, yalnızca periyodik sorgulama yerine.
 - **API: istek penceresi, idempotans anahtarı, ücretsiz doğrulama, parti başına kupon ve etiket**.
 - **API tanıtım sayfası** (`/api-publica`, altbilgide bağlantılı), ne işe yaradığını anlatır ve zaten anahtar istenebilen Swagger belgelerine yönlendirir.
+- **Kayıtlarım**: yeni bir düğme şablonu, rakam dosyasını ve tüm seçenekleri bir ada kaydeder, daha sonra tekrar kullanmak için — her şey yalnızca tarayıcıda kalır, hiçbir zaman sunucuda. Ayrıca seçenekleri (dosyaları değil) başka bir cihaza taşımak için 90 gün geçerli bir kod da istenebilir.
 
 ### İyileştirildi
 - **Eğitim ve Yardım birleştirildi** tek bir bölümde.
