@@ -164,6 +164,13 @@ describe("o cartaz da festa", () => {
     await u.type(screen.getByTestId("cartaz-titulo"), "Festa de Verão");
     await waitFor(() => expect(ultimo().titulo).toBe("Festa de Verão"));
     await u.click(screen.getByTestId("cartaz-recomecar"));
+    expect(screen.getByTestId("dialogo-texto")).toHaveTextContent("apaga tudo");
+    await u.click(screen.getByTestId("dialogo-cancelar"));
+    expect(screen.getByTestId("cartaz-titulo")).toHaveValue("Festa de Verão");
+    await u.click(screen.getByTestId("cartaz-recomecar"));
+    await u.click(screen.getByTestId("dialogo-ok"));
     await waitFor(() => expect(ultimo().titulo).toBe(""));
+    await u.click(screen.getByTestId("cartaz-recomecar")); // nada a perder: não pergunta
+    expect(screen.queryByTestId("dialogo-texto")).toBeNull();
   });
 });

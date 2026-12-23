@@ -33,7 +33,7 @@ const hoje = () => new Date().toISOString().slice(0, 10);
  */
 export function CalendarioAtividades() {
   const { t, lingua } = useI18n();
-  const { aviso } = useDialogos();
+  const { aviso, confirmar } = useDialogos();
   const { correr, estado } = useUmPedidoPorBotao();
   const [cat, setCat] = useState<PrecarioCatalogo | null>(null);
   const [p, setP] = useState<PedidoCalendario>(() => {
@@ -145,6 +145,13 @@ export function CalendarioAtividades() {
     } catch (x) {
       aviso(textoDoErro(x, t));
     }
+  };
+
+  const recomecar = async () => {
+    const novo = inicial(t("web_calendario_titulo"), t("web_calendario_atividade"));
+    const mexido = chave !== JSON.stringify(novo);
+    if (mexido && !(await confirmar(t("web_confirmar_apagar"), t("web_precario_recomecar")))) return;
+    setP(novo); // o rascunho guardado segue-o
   };
 
   const desenhos = cat?.desenhos ?? [];
@@ -561,14 +568,7 @@ export function CalendarioAtividades() {
               type="button"
               className="botao secundario"
               data-testid="calendario-recomecar"
-              onClick={() => {
-                try {
-                  localStorage.removeItem(CHAVE);
-                } catch {
-                  /* sem armazenamento */
-                }
-                setP(inicial(t("web_calendario_titulo"), t("web_calendario_atividade")));
-              }}
+              onClick={() => void recomecar()}
             >
               {t("web_precario_recomecar")}
             </button>

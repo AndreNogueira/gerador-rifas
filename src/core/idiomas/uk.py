@@ -450,6 +450,7 @@ T = {
     "web_precario_imagem": "Завантажити зображення",
     "web_precario_vazio": "Оберіть хоча б одну позицію, щоб побачити прайс-лист.",
     "web_precario_recomecar": "Почати заново",
+    "web_confirmar_apagar": "Буде видалено все, що ви додали на цій сторінці. Скасувати це не можна. Продовжити?",
     "web_precario_a_desenhar": "Малюємо…",
     "web_precario_preco_categoria": "Ціна категорії",
     "win_precario_guardar": "Зберегти прайс-лист…",

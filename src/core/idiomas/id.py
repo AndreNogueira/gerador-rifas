@@ -450,6 +450,7 @@ T = {
     "web_precario_imagem": "Unduh gambar",
     "web_precario_vazio": "Pilih minimal satu barang untuk melihat daftar harga.",
     "web_precario_recomecar": "Mulai ulang",
+    "web_confirmar_apagar": "Ini menghapus semua yang Anda isi di halaman ini dan tidak dapat dibatalkan. Ingin melanjutkan?",
     "web_precario_a_desenhar": "Menggambar…",
     "web_precario_preco_categoria": "Harga kategori",
     "win_precario_guardar": "Simpan daftar harga…",

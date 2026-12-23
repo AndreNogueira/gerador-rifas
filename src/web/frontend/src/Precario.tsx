@@ -222,8 +222,10 @@ export function estadoDePartilha(
   };
 }
 
-function base(cat: PrecarioCatalogo, mes: number): Estado {
+/** O preçário como vem ao escolher uma ocasião (sem dizer qual, a do mês), antes de a pessoa mexer em nada. */
+function base(cat: PrecarioCatalogo, mes: number, ocasiao = ""): Estado {
   const oc =
+    cat.ocasioes.find((o) => o.id === ocasiao) ??
     cat.ocasioes.find((o) => o.id === cat.sugerida) ??
     cat.ocasioes.find((o) => o.meses.includes(mes)) ??
     cat.ocasioes[0];
@@ -257,6 +259,45 @@ function base(cat: PrecarioCatalogo, mes: number): Estado {
     rotulo2: "",
     cores: ["", "", ""],
     logoLugar: "esquerda",
+  };
+}
+
+/** O estado inteiro num só texto, para comparar (as linhas antigas não têm todos os campos). */
+const assinatura = (e: Estado) =>
+  JSON.stringify({
+    ...e,
+    logo: e.logo || undefined,
+    linhas: e.linhas.map((l) => [
+      ...[l.artigo, l.nome, l.categoria, l.emoji, l.preco, l.preco2 ?? "", l.foto ?? ""],
+      l.combo ?? [],
+    ]),
+  });
+
+/** A pessoa mudou alguma coisa além de escolher a ocasião? */
+export const temTrabalho = (cat: PrecarioCatalogo, mes: number, e: Estado) =>
+  assinatura(e) !== assinatura(base(cat, mes, e.ocasiao));
+
+/** Outra ocasião: trocam-se só os artigos sugeridos em que a pessoa não pôs preço nem foto (nunca se perdem os outros, nem os textos livres e combos). */
+export function trocarOcasiao(cat: PrecarioCatalogo, e: Estado, id: string): Estado {
+  const o = cat.ocasioes.find((x) => x.id === id);
+  if (!o) return e;
+  const anteriores = new Map(e.linhas.filter((l) => l.artigo).map((l) => [l.artigo, l]));
+  const comTrabalho = (l: Linha | undefined) => !!l && !!(l.preco.trim() || l.preco2?.trim() || l.foto);
+  const mantidas = e.linhas.filter((l) => !l.artigo || (comTrabalho(l) && !o.artigos.includes(l.artigo)));
+  // a lista tem um limite: se não couber tudo, ficam de fora sugestões novas
+  let espaco =
+    cat.limites.linhas - mantidas.length - o.artigos.filter((a) => comTrabalho(anteriores.get(a))).length;
+  const sugeridas = o.artigos
+    .filter((a) => comTrabalho(anteriores.get(a)) || espaco-- > 0)
+    .map((a) => anteriores.get(a) ?? { chave: a, artigo: a, nome: "", categoria: "", emoji: "", preco: "" });
+  const nomeAntigo = cat.ocasioes.find((x) => x.id === e.ocasiao)?.nome ?? "";
+  return {
+    ...e,
+    ocasiao: id,
+    desenho: o.desenho,
+    cores: ["", "", ""],
+    linhas: [...sugeridas, ...mantidas],
+    titulo: !e.titulo.trim() || e.titulo === nomeAntigo ? o.nome.slice(0, cat.limites.titulo) : e.titulo,
   };
 }
 
@@ -307,7 +348,7 @@ export function pedidoDoEstado(e: Estado, padroes: [string, string] = ["P", "G"]
  */
 export function Precario({ partilha = false }: { partilha?: boolean }) {
   const { t, lingua } = useI18n();
-  const { aviso } = useDialogos();
+  const { aviso, confirmar } = useDialogos();
   const { correr, estado } = useUmPedidoPorBotao();
   const mes = useMemo(mesAtual, []);
   const [cat, setCat] = useState<PrecarioCatalogo | null>(null);
@@ -476,29 +517,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
       </div>
     );
 
-  const ocasiaoAtual = (id: string) => {
-    const o = cat.ocasioes.find((x) => x.id === id);
-    if (!o) return;
-    const anteriores = new Map(e.linhas.map((l) => [l.artigo || l.chave, l]));
-    const nomeAntigo = cat.ocasioes.find((x) => x.id === e.ocasiao)?.nome ?? "";
-    mudar({
-      ocasiao: id,
-      desenho: o.desenho,
-      cores: ["", "", ""],
-      linhas: [
-        ...o.artigos.map((a) => ({
-          chave: a,
-          artigo: a,
-          nome: "",
-          categoria: "",
-          emoji: anteriores.get(a)?.emoji ?? "",
-          preco: anteriores.get(a)?.preco ?? "",
-        })),
-        ...e.linhas.filter((l) => !l.artigo),
-      ],
-      titulo: !e.titulo.trim() || e.titulo === nomeAntigo ? o.nome.slice(0, cat.limites.titulo) : e.titulo,
-    });
-  };
+  const ocasiaoAtual = (id: string) => setE(trocarOcasiao(cat, e, id));
   const alternar = (id: string) => {
     const ja = e.linhas.some((l) => l.artigo === id);
     mudar({
@@ -590,6 +609,13 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
   const irAoPrecoMau = () => {
     if (precoMau) editor.current?.querySelector<HTMLInputElement>('input[aria-invalid="true"]')?.focus();
     return !!precoMau;
+  };
+
+  const recomecar = async () => {
+    const rotulo = t("web_precario_recomecar");
+    if (temTrabalho(cat, mes, e) && !(await confirmar(t("web_confirmar_apagar"), rotulo))) return;
+    setE(base(cat, mes)); // o rascunho guardado segue-o
+    setPesquisa("");
   };
 
   const partilharLigacao = async () => {
@@ -1160,15 +1186,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
               type="button"
               className="botao secundario"
               data-testid="precario-recomecar"
-              onClick={() => {
-                try {
-                  localStorage.removeItem(CHAVE);
-                } catch {
-                  /* sem armazenamento */
-                }
-                setE(base(cat, mes));
-                setPesquisa("");
-              }}
+              onClick={() => void recomecar()}
             >
               {t("web_precario_recomecar")}
             </button>

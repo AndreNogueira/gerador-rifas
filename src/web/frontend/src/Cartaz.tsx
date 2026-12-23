@@ -182,6 +182,14 @@ export function Cartaz() {
     });
   };
 
+  const recomecar = async () => {
+    const mexido = chave !== JSON.stringify(inicial()) || !!logo || !!fundo;
+    if (mexido && !(await confirmar(t("web_confirmar_apagar"), t("web_precario_recomecar")))) return;
+    setP(inicial()); // o rascunho guardado segue-o
+    setLogo("");
+    setFundo("");
+  };
+
   const escolherFundo = async (f: File | undefined) => {
     if (!f) return;
     try {
@@ -511,16 +519,7 @@ export function Cartaz() {
               type="button"
               className="botao secundario"
               data-testid="cartaz-recomecar"
-              onClick={() => {
-                try {
-                  localStorage.removeItem(CHAVE);
-                } catch {
-                  /* sem armazenamento */
-                }
-                setP(inicial());
-                setLogo("");
-                setFundo("");
-              }}
+              onClick={() => void recomecar()}
             >
               {t("web_precario_recomecar")}
             </button>

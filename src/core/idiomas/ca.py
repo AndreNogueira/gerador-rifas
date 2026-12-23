@@ -450,6 +450,7 @@ T = {
     "web_precario_imagem": "Baixa la imatge",
     "web_precario_vazio": "Trieu com a mínim un article per veure la llista de preus.",
     "web_precario_recomecar": "Torna a començar",
+    "web_confirmar_apagar": "Això esborra tot el que heu posat en aquesta pàgina i no es pot desfer. Voleu continuar?",
     "web_precario_a_desenhar": "S'està dibuixant…",
     "web_precario_preco_categoria": "Preu de la categoria",
     "win_precario_guardar": "Desa la llista de preus…",

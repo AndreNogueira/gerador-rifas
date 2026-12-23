@@ -450,6 +450,7 @@ T = {
     "web_precario_imagem": "Tải hình ảnh",
     "web_precario_vazio": "Chọn ít nhất một món để xem bảng giá.",
     "web_precario_recomecar": "Làm lại từ đầu",
+    "web_confirmar_apagar": "Thao tác này xóa mọi thứ bạn đã nhập trên trang này và không thể hoàn tác. Bạn có muốn tiếp tục không?",
     "web_precario_a_desenhar": "Đang vẽ…",
     "web_precario_preco_categoria": "Giá cả nhóm",
     "win_precario_guardar": "Lưu bảng giá…",

@@ -97,3 +97,20 @@ describe("o calendário de atividades", () => {
     await waitFor(() => expect(ultimo().dias[1]).toMatchObject({ conta: false }));
   });
 });
+
+describe("«Recomeçar»", () => {
+  it("sem alterações não pergunta; com alterações pede confirmação e cancelar não apaga nada", async () => {
+    const u = userEvent.setup();
+    await screen.findByTestId("calendario-previa");
+    await u.click(screen.getByTestId("calendario-recomecar"));
+    expect(screen.queryByTestId("dialogo-texto")).toBeNull();
+    const local = screen.getByTestId("calendario-atividade-0-local");
+    await u.type(local, "Palco");
+    await u.click(screen.getByTestId("calendario-recomecar"));
+    await u.click(await screen.findByTestId("dialogo-cancelar"));
+    expect(local).toHaveValue("Palco");
+    await u.click(screen.getByTestId("calendario-recomecar"));
+    await u.click(await screen.findByTestId("dialogo-ok"));
+    expect(screen.getByTestId("calendario-atividade-0-local")).toHaveValue("");
+  });
+});

@@ -69,6 +69,7 @@ describe("cada separador tem a sua sessão (issue #326)", () => {
     expect(servidor.sessoes.get("sessao2")?.template.nome).toBe("B.pdf");
     expect(a.getByTestId("estado-template")).toHaveTextContent("A.pdf");
     await userEvent.click(b.getByTestId("limpar"));
+    await userEvent.click(await b.findByTestId("dialogo-ok"));
     await waitFor(() => expect(servidor.sessoes.has("sessao2")).toBe(false));
     expect(servidor.sessoes.get("sessao1")?.template.nome).toBe("A.pdf");
   });

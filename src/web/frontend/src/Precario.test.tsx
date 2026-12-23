@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import type { PedidoEtiquetas, PedidoPrecario } from "./api";
 import { ProvedorI18n } from "./i18n";
-import { estadoInicial, paisDoBrowser, pedidoDoEstado, precoInvalido } from "./Precario";
+import { estadoInicial, paisDoBrowser, pedidoDoEstado, precoInvalido, trocarOcasiao } from "./Precario";
 import { ServidorFalso } from "./servidor-falso";
 
 let servidor: ServidorFalso;
@@ -182,6 +182,7 @@ describe("a página /precario", () => {
       expect(JSON.parse(localStorage.getItem("rifas.precario") ?? "{}").titulo).toBe("A minha festa"),
     );
     await userEvent.click(screen.getByTestId("precario-recomecar"));
+    await userEvent.click(await screen.findByTestId("dialogo-ok"));
     expect(screen.getByTestId("precario-titulo")).toHaveValue("Festa popular");
     await waitFor(() =>
       expect(JSON.parse(localStorage.getItem("rifas.precario") ?? "{}").titulo).toBe("Festa popular"),
@@ -601,5 +602,65 @@ describe("com o teclado", () => {
     (botoes().at(-1) as HTMLElement).focus();
     await userEvent.keyboard("{Enter}");
     expect(document.activeElement).toHaveTextContent(/^Preços \(/);
+  });
+});
+
+describe("trocar de ocasião e recomeçar", () => {
+  const dez = Array.from({ length: 10 }, (_, i) => `a${i}`);
+  const cat = {
+    ...CAT,
+    categorias: [
+      {
+        id: "bebidas",
+        nome: "Bebidas",
+        artigos: [...dez, "agua", "x", "y"].map((id) => ({
+          id,
+          nome: id,
+          emoji: "1f4a7",
+          icones: ["1f4a7"],
+        })),
+      },
+    ],
+    ocasioes: [
+      { id: "natal", nome: "Natal", desenho: "natal", artigos: dez, meses: [12] },
+      {
+        id: "festa",
+        nome: "Festa popular",
+        desenho: "arraial",
+        artigos: ["a0", "agua", "x", "y"],
+        meses: [6],
+      },
+    ],
+  };
+  const inicial = () => estadoInicial(cat, 12, null);
+
+  it("Natal → Festa popular → Natal mantém os 10 preços, o segundo preço e a foto", () => {
+    const e = inicial();
+    e.linhas = e.linhas.map((l, i) => ({ ...l, preco: String(i + 1), preco2: "9", foto: i ? "" : "data:x" }));
+    const festa = trocarOcasiao(cat, e, "festa");
+    expect(festa.titulo).toBe("Festa popular");
+    expect(festa.linhas.map((l) => l.artigo)).toEqual(["a0", "agua", "x", "y", ...dez.slice(1)]);
+    const volta = trocarOcasiao(cat, festa, "natal");
+    expect(volta.linhas).toEqual(e.linhas); // os que ninguém tocou («agua», «x», «y») saíram
+  });
+
+  it("não passa do limite de linhas: ficam de fora sugestões novas, nunca o que tem preço", () => {
+    const e = inicial();
+    e.linhas = e.linhas.map((l) => ({ ...l, preco: "1" }));
+    const curto = { ...cat, limites: { ...cat.limites, linhas: 11 } };
+    const festa = trocarOcasiao(curto, e, "festa");
+    expect(festa.linhas).toHaveLength(11);
+    expect(festa.linhas.filter((l) => l.preco)).toHaveLength(10);
+  });
+
+  it("«Recomeçar» sem alterações não pergunta; com um preço pergunta e cancelar deixa tudo", async () => {
+    abrir();
+    const preco = await screen.findByTestId("precario-preco-agua");
+    await userEvent.click(screen.getByTestId("precario-recomecar"));
+    expect(screen.queryByTestId("dialogo-texto")).toBeNull();
+    await userEvent.type(preco, "2");
+    await userEvent.click(screen.getByTestId("precario-recomecar"));
+    await userEvent.click(await screen.findByTestId("dialogo-cancelar"));
+    expect(preco).toHaveValue("2");
   });
 });

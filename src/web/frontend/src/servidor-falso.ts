@@ -218,6 +218,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_precario_imagem: "Descarregar imagem",
     web_precario_vazio: "Escolha pelo menos um artigo.",
     web_precario_recomecar: "Recomeçar",
+    web_confirmar_apagar: "Isto apaga tudo o que pôs nesta página e não se pode desfazer. Quer continuar?",
     web_precario_a_desenhar: "A desenhar…",
     web_precario_preco_categoria: "Preço da categoria",
     web_comofazer_titulo: "Como fazer uma rifa: guias passo a passo",
