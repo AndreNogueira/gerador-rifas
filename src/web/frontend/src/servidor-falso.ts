@@ -55,19 +55,27 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_sorteio: "Sorteio",
     web_sorteio_h1: "Sorteio online de números de rifa",
     web_sorteio_para_t: "Para que serve",
-    web_sorteio_para: "Serve para sortear números: os de uma rifa, de uma tombola ou de qualquer lista numerada. Não sorteia nomes nem comentários de redes sociais. Escreva o primeiro e o último número, diga quantos prémios há e o resultado aparece no ecrã. O sorteio faz-se no seu browser, sem conta.",
+    web_sorteio_para:
+      "Serve para sortear números: os de uma rifa, de uma tombola ou de qualquer lista numerada. Não sorteia nomes nem comentários de redes sociais. Escreva o primeiro e o último número, diga quantos prémios há e o resultado aparece no ecrã. O sorteio faz-se no seu browser, sem conta.",
     web_sorteio_passos_t: "Como fazer em três passos",
-    web_sorteio_passo1: "Escreva o primeiro e o último número da rifa e quantos quer sortear. Se houver vários prémios, pode dar um código a cada um.",
-    web_sorteio_passo2: "Depois de fechar as vendas, obtenha o código público do sorteio no drand ou escreva um código que ninguém controle.",
-    web_sorteio_passo3: "Carregue em «{sortear}», mostre o resultado e partilhe a ligação: quem a abrir vê o mesmo vencedor.",
+    web_sorteio_passo1:
+      "Escreva o primeiro e o último número da rifa e quantos quer sortear. Se houver vários prémios, pode dar um código a cada um.",
+    web_sorteio_passo2:
+      "Depois de fechar as vendas, obtenha o código público do sorteio no drand ou escreva um código que ninguém controle.",
+    web_sorteio_passo3:
+      "Carregue em «{sortear}», mostre o resultado e partilhe a ligação: quem a abrir vê o mesmo vencedor.",
     web_sorteio_codigo_t: "O que é o código público do sorteio",
-    web_sorteio_codigo: "É o texto que decide o resultado: com o mesmo intervalo, a mesma quantidade e o mesmo código saem sempre os mesmos números. Como o método é público, quem escolhesse o código poderia influenciar o resultado. Por isso o código só se deve conhecer depois de fechadas as vendas, e ninguém o pode controlar. O drand é uma fonte pública de números ao acaso que publica um valor novo a intervalos regulares. O botão escreve algo como drand:123456:8f3a…, com o número da ronda e o valor dessa ronda. Anuncie antes a hora ou a ronda que vai usar.",
+    web_sorteio_codigo:
+      "É o texto que decide o resultado: com o mesmo intervalo, a mesma quantidade e o mesmo código saem sempre os mesmos números. Como o método é público, quem escolhesse o código poderia influenciar o resultado. Por isso o código só se deve conhecer depois de fechadas as vendas, e ninguém o pode controlar. O drand é uma fonte pública de números ao acaso que publica um valor novo a intervalos regulares. O botão escreve algo como drand:123456:8f3a…, com o número da ronda e o valor dessa ronda. Anuncie antes a hora ou a ronda que vai usar.",
     web_sorteio_vendidos_t: "Só entram os bilhetes vendidos?",
-    web_sorteio_vendidos: "Entram todos os números entre o primeiro e o último, menos os que escrever em «{saltar}». Se ficaram bilhetes por vender, escreva-os aí, um a um ou por intervalos (por exemplo 13, 100-110). Faça essa lista antes de obter o código e mostre-a aos participantes, porque mudar a lista muda o resultado.",
+    web_sorteio_vendidos:
+      "Entram todos os números entre o primeiro e o último, menos os que escrever em «{saltar}». Se ficaram bilhetes por vender, escreva-os aí, um a um ou por intervalos (por exemplo 13, 100-110). Faça essa lista antes de obter o código e mostre-a aos participantes, porque mudar a lista muda o resultado.",
     web_sorteio_legal_t: "O sorteio tem valor legal?",
-    web_sorteio_legal: "Esta página não dá valor legal a uma rifa nem substitui uma autorização. Em muitos sítios é preciso licença, e a entidade que a dá pode exigir outra forma de sortear ou um júri. Confirme as regras locais antes de vender bilhetes.",
+    web_sorteio_legal:
+      "Esta página não dá valor legal a uma rifa nem substitui uma autorização. Em muitos sítios é preciso licença, e a entidade que a dá pode exigir outra forma de sortear ou um júri. Confirme as regras locais antes de vender bilhetes.",
     web_sorteio_conferir_t: "Como conferir um resultado",
-    web_sorteio_conferir: "Abra a ligação copiada, ou escreva os mesmos números, a mesma quantidade, os mesmos números saltados e o mesmo código, e carregue em «{sortear}». Quem quiser conferir sem este site encontra o método e o código do programa no guia do sorteio verificável.",
+    web_sorteio_conferir:
+      "Abra a ligação copiada, ou escreva os mesmos números, a mesma quantidade, os mesmos números saltados e o mesmo código, e carregue em «{sortear}». Quem quiser conferir sem este site encontra o método e o código do programa no guia do sorteio verificável.",
     web_sorteio_intro: "Sorteie números de forma verificável.",
     web_sorteio_quantos: "Quantos números sortear",
     web_sorteio_semente: "Código público do sorteio",
