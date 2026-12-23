@@ -1,6 +1,7 @@
 """O changelog do site: le `CHANGELOG.md` (o original, em portugues) e as traducoes `changelog/<lingua>.md` e devolve-os estruturados.
 
-Formato (o mesmo em todas as linguas): `## <versao> — <data>`, depois `### <seccao>` e itens `- texto`. O portugues e o completo; as outras 17 linguas
+Formato (o mesmo em todas as linguas): `## <versao> — <data>`, depois `### <seccao>` e itens `- texto`. Entre o titulo da versao e a primeira seccao pode haver um
+**resumo** (opcional): itens `- texto [rotulo](/caminho)`, com ligacoes internas (sem prefixo de lingua: quem o mostra acrescenta-o). O portugues e o completo; as outras 17 linguas
 tem um **resumo traduzido** de cada versao (as mesmas versoes, seccoes e itens, mais curtos; a pagina avisa-o). O texto nunca e HTML: quem o mostra
 escapa-o. Testes garantem que a primeira versao e a `VERSAO` do servico e que todas as linguas tem a mesma estrutura que o portugues.
 """
@@ -17,6 +18,8 @@ FICHEIRO = Path(__file__).with_name("CHANGELOG.md")          # o original, em po
 PASTA = Path(__file__).with_name("changelog")                # as traducoes: <lingua>.md
 _VERSAO = re.compile(r"^##\s+(\d+\.\d+\.\d+)\s*[—-]\s*(\d{4}-\d{2}-\d{2})\s*$")
 _SECCAO = re.compile(r"^###\s+(.+?)\s*$")
+# uma ligacao interna de um item do resumo: so caminhos nossos (nunca `//outro-sitio` nem `https:`); o `Changelog.tsx` reconhece o mesmo
+LIGACAO = re.compile(r"\[([^\]]+)\]\((/[a-z0-9-]+(?:/[a-z0-9-]+)*)\)")
 
 
 @dataclass
@@ -30,6 +33,7 @@ class Entrada:
     versao: str
     data: str
     seccoes: list[Seccao] = field(default_factory=list)
+    resumo: list[str] = field(default_factory=list)
 
 
 def ler(texto: str) -> list[Entrada]:
@@ -41,10 +45,12 @@ def ler(texto: str) -> list[Entrada]:
             entradas.append(Entrada(m.group(1), m.group(2)))
         elif entradas and (m := _SECCAO.match(linha)):
             entradas[-1].seccoes.append(Seccao(m.group(1)))
-        elif entradas and entradas[-1].seccoes and linha.startswith("- "):
-            entradas[-1].seccoes[-1].itens.append(linha[2:].strip())
-        elif entradas and entradas[-1].seccoes and entradas[-1].seccoes[-1].itens and linha.startswith("  ") and linha.strip():
-            entradas[-1].seccoes[-1].itens[-1] += " " + linha.strip()
+        elif entradas:
+            itens = entradas[-1].seccoes[-1].itens if entradas[-1].seccoes else entradas[-1].resumo      # antes da 1.a seccao e o resumo
+            if linha.startswith("- "):
+                itens.append(linha[2:].strip())
+            elif itens and linha.startswith("  ") and linha.strip():
+                itens[-1] += " " + linha.strip()
     return entradas
 
 
@@ -58,5 +64,8 @@ def ficheiro(lingua: str) -> Path:
 @lru_cache(maxsize=32)
 def entradas(lingua: str = "pt") -> tuple[Entrada, ...]:
     if lingua == "pt-br":                                  # o portugues do Brasil deriva-se do original (core/ptbr.py): sem ficheiro proprio, sem resumo a escrever a cada versao
-        return tuple(ler(ptbr.derivar(FICHEIRO.read_text(encoding="utf-8"))))
+        lidas = ler(ptbr.derivar(FICHEIRO.read_text(encoding="utf-8")))
+        for e in lidas:                                    # o glossario nao mexe dentro de `[..](..)`: o rotulo das ligacoes deriva-se aqui
+            e.resumo = [LIGACAO.sub(lambda m: f"[{ptbr.derivar(m[1])}]({m[2]})", i) for i in e.resumo]
+        return tuple(lidas)
     return tuple(ler(ficheiro(lingua).read_text(encoding="utf-8")))

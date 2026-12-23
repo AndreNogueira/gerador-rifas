@@ -7,7 +7,7 @@ T = {
                          "każdy 2 razy: na odcinku i na głównej części losu.\nZnaleziono: {achados}."),
     "err_sequencia": "Numery przykładowe są niekompletne: {numero} występuje {vezes} raz(y) zamiast 2 (odcinek + część główna).",
     "nenhum": "brak",
-    "err_apagar": "Nie udało się usunąć numerów przykładowych z szablonu.",
+    "err_apagar": "Nie udało się usunąć numerów przykładowych z szablonu. W Canva umieść każdy numer przykładowy w osobnym polu tekstowym i wyeksportuj PDF jeszcze raz.",
     "aviso_letra_diferente": "⚠ PDF z cyframi używa czcionki „{usada}”, a szablon używa „{pedida}”. Sprawdź w podglądzie, czy są takie same.",
     "err_img_vazia": "Obraz z cyframi wydaje się pusty (nic nie różni się od tła).",
     "err_img_simbolos": ("Na obrazie z cyframi znalazłem {n} symboli zamiast 10.\n\n"

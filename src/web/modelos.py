@@ -104,6 +104,7 @@ class Campos(BaseModel):
     qr: str = Field("", max_length=1)              # «1» = um QR de verificacao em cada rifa (so em modo folha)
     qr_posicao: str = Field("ie", max_length=2)
     qr_tamanho: str = Field("28", max_length=3)    # lado do QR em % da altura da rifa (20 a 40)
+    qr_id: str = Field("", max_length=20)          # o identificador da rifa que vai no codigo do QR («K7QM-2XWP»); vazio = sem identificador
     assinatura: str = Field("", max_length=1)      # «1» = o endereco do site no rodape de cada rifa (so em modo folha)
 
 
@@ -184,6 +185,7 @@ class GuardadoCampos(BaseModel):
     qr: str | None = Field(None, max_length=1)
     qr_posicao: str | None = Field(None, max_length=2)
     qr_tamanho: str | None = Field(None, max_length=3)
+    qr_id: str | None = Field(None, max_length=20)
     assinatura: str | None = Field(None, max_length=1)
 
 

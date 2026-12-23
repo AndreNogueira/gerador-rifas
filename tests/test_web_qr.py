@@ -1,4 +1,5 @@
 """M6 na webapp: o QR so existe com VERIFICACAO_CHAVE, e a pagina /V/<codigo> confirma (ou nao) os codigos emitidos."""
+import html
 import io
 import re
 import time
@@ -79,8 +80,8 @@ def test_com_chave_a_previa_e_a_geracao_levam_o_qr(c, monkeypatch):
     assert c.get(f"/api/sessoes/{s}/trabalho").json()["estado"] == "ok"
 
 
-def _codigo(serie="A-", numero="0001", evento="Rifa de Natal") -> str:
-    return qr.codigo(CHAVE.encode(), evento, serie, numero)
+def _codigo(serie="A-", numero="0001", evento="Rifa de Natal", identificador="") -> str:
+    return qr.codigo(CHAVE.encode(), evento, serie, numero, identificador)
 
 
 def test_a_pagina_confirma_um_codigo_emitido_com_o_aviso_e_sem_indexar(c, monkeypatch):
@@ -144,3 +145,42 @@ def test_o_qr_tem_um_teto_de_numeros_proprio(c, monkeypatch):
     r = c.post(f"/api/sessoes/{s}/gerar", json=maior, headers=h)
     assert r.status_code == 422 and "20" in r.json()["detail"]
     assert c.post(f"/api/sessoes/{s}/calcular", json={**maior, "qr": ""}, headers=h).json()["resumo"]["aviso"] is False      # sem QR o teto e o de sempre
+
+
+# ------------------------------------------------------------------ o identificador de cada rifa (#383)
+def _desenho(c, s, **extra) -> bytes:
+    campos = {**CAMPOS, "qr": "1", **extra}
+    assert c.post(f"/api/sessoes/{s}/previa", json=campos, headers={"X-Lingua": "pt"}).status_code == 200
+    return PdfReader(io.BytesIO(c.get(f"/api/sessoes/{s}/previa.pdf").content)).pages[0].get_contents().get_data()
+
+
+def test_o_identificador_do_formulario_vai_no_qr_e_repo_lo_da_a_mesma_rifa(c, monkeypatch):
+    monkeypatch.setenv("VERIFICACAO_CHAVE", CHAVE)
+    s = _sessao(c)
+    um, outro, sem = (_desenho(c, s, qr_id=i) for i in ("K7QM-2XWP", "ABCD-EFG7", ""))
+    assert um != outro and um != sem
+    assert _desenho(c, s, qr_id="k7qm2xwp") == um and _desenho(c, s) == sem
+
+
+def test_um_identificador_mal_escrito_avisa_logo_e_nao_gera(c, monkeypatch):
+    monkeypatch.setenv("VERIFICACAO_CHAVE", CHAVE)
+    s = _sessao(c)
+    h, mau = {"X-Lingua": "pt"}, {**CAMPOS, "qr": "1", "qr_id": "K7QM"}
+    resumo = c.post(f"/api/sessoes/{s}/calcular", json=mau, headers=h).json()["resumo"]
+    assert resumo["aviso"] and "8 caracteres" in resumo["texto"]
+    for rota in ("previa", "gerar"):
+        r = c.post(f"/api/sessoes/{s}/{rota}", json=mau, headers=h)
+        assert r.status_code == 422 and "K7QM-2XWP" in r.json()["detail"]
+    sem_qr = c.post(f"/api/sessoes/{s}/calcular", json={**mau, "qr": ""}, headers=h).json()["resumo"]
+    assert sem_qr["aviso"] is False                                                                     # sem QR o campo nao conta
+
+
+def test_a_pagina_mostra_o_identificador_e_explica_o_em_todas_as_linguas(c, monkeypatch):
+    from core import i18n
+    monkeypatch.setenv("VERIFICACAO_CHAVE", CHAVE)
+    for lg in i18n.LINGUAS:
+        r = c.get(f"/V/{_codigo(identificador='K7QM2XWP')}", headers={"Accept-Language": lg})
+        assert r.status_code == 200 and f'<html lang="{lg}">' in r.text and "K7QM-2XWP" in r.text, lg
+        assert html.escape(i18n.traduzir("web_qr_id_explica", lg)) in r.text and html.escape(i18n.traduzir("web_qr_aviso", lg)) in r.text
+    antigo = c.get(f"/V/{_codigo()}", headers={"Accept-Language": "pt"}).text                             # um bilhete ja impresso
+    assert "Código válido" in antigo and "Identificador" not in antigo

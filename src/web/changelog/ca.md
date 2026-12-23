@@ -4,8 +4,14 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 
 ## 4.0.0 — 2026-12-19
 
+- Ara podeu [fer el sorteig](/sorteio), compartir el resultat i descarregar la targeta del guanyador.
+- Ara podeu [fer el cartell de la festa](/cartaz), en A4, A3 o A2.
+- Ara podeu [planificar un calendari d'activitats](/calendario-de-atividades), a punt per imprimir.
+- Ara podeu [desar la plantilla i les opcions amb un nom](/criar), a «Els meus guardats».
+- Ara podeu [triar el disseny de la rifa en una galeria](/criar), sense obrir Canva.
+
 ### Novetats
-- **Guia «exemple resolt»**: nova pàgina (`/exemplo-de-rifa-resolvido`) amb un cas complet i real, de principi a fi — la rifa de Nadal d'una escola, amb l'objectiu, el preu, la tirada, les sèries per classe, les tres setmanes de venda i el sorteig, tot amb xifres concretes.
+- **Guia «exemple resolt»**: nova pàgina (`/exemplo-de-rifa-resolvido`) amb un cas complet i inventat, de principi a fi — la rifa de Nadal d'una escola, amb l'objectiu, el preu, la tirada, les sèries per classe, les tres setmanes de venda i el sorteig, tot amb xifres concretes.
 - **Guia «rifa o una altra manera»**: nova pàgina (`/rifa-ou-outra-forma-de-angariar-fundos`) que compara una rifa amb la venda de pastissos, el micromecenatge i la quota extra — l'esforç, el rendiment i la rendició de comptes de cada mètode.
 - **Enllaç de promoció a la pàgina de verificació del QR**: la pàgina que confirma el codi d'una butlleta (`/v/<codi>`) ara també mostra un enllaç al lloc, convidant qui la veu a crear la seva pròpia rifa gratis.
 - **Signatura opcional a la butlleta**: nova casella (desactivada per defecte) que mostra l'adreça del lloc en una línia petita al peu de cada butlleta, perquè qui la fotografiï o la guardi també trobi el generador.
@@ -21,7 +27,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Full de comanda per a la impremta**: PDF d’una pàgina amb les especificacions del lot.
 - **Missatge preparat per a WhatsApp** al comprador, amb el número de la rifa i l’hora del sorteig.
 - **Reconciliació de vendes en efectiu** a la calculadora de rendibilitat.
-- **Rifa amb diversos premis**, cadascun amb la seva pròpia llavor verificable.
+- **Rifa amb diversos premis**, cadascun amb el seu propi codi públic verificable.
 - **API: adhesió self-service** a claus amb una quota petita, sense contactar el propietari.
 - **API: callback en acabar el lot**, en lloc de només consultar periòdicament.
 - **API: finestra de peticions, clau d’idempotència, validació sense cost, vals i etiquetes per lot**.
@@ -30,6 +36,11 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Clau de l'API sense esperar ningú:** qui demana una clau rep un codi i la recull pel seu compte, una sola vegada, després de l'aprovació. Sense compte ni correu.
 - **Guies amb autor i data:** cada guia diu qui l'ha escrita i quan s'ha actualitzat.
 - **Tauler del propietari:** rifes generades per mida, robots comptats a part i avís quan les generacions fallen, fins i tot amb la base de dades caiguda.
+- **Compartir el resultat del sorteig:** un botó envia els números i l'enllaç perquè qualsevol els pugui comprovar.
+- **Full per a l'ajuntament:** la guia del sorteig descriu el mètode en un full, per imprimir i adjuntar a la sol·licitud d'autorització.
+- **Quantes butlletes caben en un full A4:** la guia sobre la quantitat de butlletes té una taula amb diverses mides.
+- **Canva i Word:** les preguntes freqüents expliquen com numerar butlletes fetes amb aquests programes.
+- **Editor al mòbil:** una llista permet triar qualsevol element de la butlleta, sense haver d'encertar-lo amb el dit sobre el dibuix.
 
 ### Millorat
 - **Tutorial i Ajuda unificats** en una sola secció.
@@ -51,6 +62,12 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Avís abans d'usar l'exemple:** la galeria i el cartell pregunten abans de continuar amb els textos d'exemple quan encara no s'ha escrit res.
 - **API pública:** la quota del dia torna quan un lot falla, i la documentació permet carregar els fitxers i explica els errors.
 - **Guies d'escoles i associacions:** indiquen el límit de 30.000 números, i la d'escoles comença amb un resum dels passos.
+- **Un sorteig més fàcil d'entendre:** la «llavor» passa a dir-se «codi públic del sorteig», i obtenir-lo de drand és el primer pas.
+- **Pregunta abans d'esborrar:** «Torna a començar» i «Neteja-ho tot» demanen confirmació quan hi ha feina per perdre.
+- **Descàrregues:** els botons mostren que el fitxer s'està preparant i no el descarreguen repetit.
+- **Compartir:** el botó de la capçalera envia la pàgina on sou, i els enllaços s'obren en la vostra llengua.
+- **Guies enllaçades amb les eines:** els passos porten al sorteig, a l'editor, a la calculadora i a les altres pàgines.
+- **Autorització a Portugal:** les preguntes freqüents diuen que es demana a l'ajuntament (câmara municipal), amb un enllaç a la norma.
 
 ### Corregit
 - **Butlletes de la galeria en la llengua triada**: «Nº», «Nom:», «Tel.:» i el text d'exemple sortien sempre en portuguès. Les lletres «Đ», «Ď» i «ď» ja no surten com un quadrat. Les miniatures del selector de dissenys també canvien amb la llengua.
@@ -66,6 +83,17 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Lletra gran i mòbil:** tocar un camp a l'iPhone ja no amplia la pàgina, i amb la lletra al doble ja no cal arrossegar cap als costats.
 - **Navegar amb el teclat:** el contorn es veu bé a la capçalera en tots els temes, i la capçalera ja no queda en dues línies.
 - **Còpia de seguretat:** inclou els codis d'«Els meus guardats» i els dissenys compartits per enllaç.
+- **Enllaç del sorteig:** porta sempre al resultat que hi havia a la pantalla, encara que després es canviïn els camps.
+- **Fitxers de la sessió:** ja no desapareixen al cap de 30 minuts mentre s'està fent servir la pàgina.
+- **Canviar de plantilla amb el servidor ocupat:** o canvia tot o es queda com estava; les dues ja no es barregen.
+- **«Els meus guardats»:** desa sempre el que hi ha a la pantalla i recupera totes les opcions, inclosos el QR, la signatura i les marques de tall.
+- **Llista de preus:** avisa al costat del camp quan un preu no és vàlid, i canviar d'ocasió ja no esborra els articles amb preu o foto.
+- **Llista de preus o disseny compartit:** obrir l'enllaç ja no esborra el que estàveu preparant; podeu tornar al vostre.
+- **Targeta del guanyador:** els premis i números llargs ja no surten tallats.
+- **Lectors de pantalla i teclat:** els números sortejats s'anuncien, i la foto d'un article de la llista de preus s'afegeix sense ratolí.
+- **Editor en altres llengües:** la plantilla inicial apareix en la llengua del lloc.
+- **Exemple resolt:** la guia diu que el cas és inventat i els comptes quadren.
+- **Pàgines de suport:** el registre de canvis plega les versions antigues, «Contacte» indica sempre una via que funciona, i «Pàgina no trobada» porta a l'inici i a les guies.
 
 ## 3.104.0 — 2026-12-04
 

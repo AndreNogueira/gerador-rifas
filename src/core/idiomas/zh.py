@@ -7,7 +7,7 @@ T = {
                          "每个出现 2 次：副券上一次，票面主体上一次。\n找到：{achados}。"),
     "err_sequencia": "示例编号不完整：{numero} 出现了 {vezes} 次，而不是 2 次（副券 + 主体）。",
     "nenhum": "无",
-    "err_apagar": "无法从模板中删除示例编号。",
+    "err_apagar": "无法从模板中删除示例编号。请在 Canva 中把每个示例编号单独放在一个文本框里，然后重新导出 PDF。",
     "aviso_letra_diferente": "⚠ 数字 PDF 使用的字体是“{usada}”，而模板使用的是“{pedida}”。请在预览中确认两者一致。",
     "err_img_vazia": "数字图片似乎是空的（与背景没有区别）。",
     "err_img_simbolos": ("在数字图片中找到 {n} 个符号，而不是 10 个。\n\n"

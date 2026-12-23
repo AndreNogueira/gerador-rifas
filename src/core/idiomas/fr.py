@@ -7,7 +7,7 @@ T = {
                          "chacun 2 fois : sur le talon et sur la partie principale du billet.\nTrouvé : {achados}."),
     "err_sequencia": "Les numéros d'exemple sont incomplets : le {numero} apparaît {vezes} fois au lieu de 2 (talon + partie principale).",
     "nenhum": "aucun",
-    "err_apagar": "Impossible d'effacer les numéros d'exemple du modèle.",
+    "err_apagar": "Impossible d'effacer les numéros d'exemple du modèle. Dans Canva, placez chaque numéro d'exemple dans sa propre zone de texte, puis exportez à nouveau le PDF.",
     "aviso_letra_diferente": "⚠ Le PDF des chiffres utilise la police « {usada} », mais le modèle utilise « {pedida} ». Vérifiez dans l'aperçu qu'elles sont identiques.",
     "err_img_vazia": "L'image des chiffres semble vide (rien ne diffère du fond).",
     "err_img_simbolos": ("Dans l'image des chiffres j'ai trouvé {n} symboles au lieu de 10.\n\n"

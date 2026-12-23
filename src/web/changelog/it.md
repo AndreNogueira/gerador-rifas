@@ -4,8 +4,14 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 
 ## 4.0.0 — 2026-12-19
 
+- Ora puoi [fare l'estrazione](/sorteio), condividere il risultato e scaricare la carta del vincitore.
+- Ora puoi [creare il cartellone della festa](/cartaz), in A4, A3 o A2.
+- Ora puoi [pianificare un calendario delle attività](/calendario-de-atividades), pronto da stampare.
+- Ora puoi [salvare il modello e le opzioni con un nome](/criar), in «I miei salvataggi».
+- Ora puoi [scegliere la grafica della lotteria da una galleria](/criar), senza aprire Canva.
+
 ### Novità
-- **Guida «esempio risolto»**: nuova pagina (`/exemplo-de-rifa-resolvido`) con un caso reale e completo, dall'inizio alla fine — la lotteria di Natale di una scuola, con l'obiettivo, il prezzo, la tiratura, una serie per classe, tre settimane di vendita e l'estrazione, tutto con numeri reali.
+- **Guida «esempio risolto»**: nuova pagina (`/exemplo-de-rifa-resolvido`) con un caso completo e inventato, dall'inizio alla fine — la lotteria di Natale di una scuola, con l'obiettivo, il prezzo, la tiratura, una serie per classe, tre settimane di vendita e l'estrazione, tutto con numeri concreti.
 - **Guida «lotteria o altro metodo»**: nuova pagina (`/rifa-ou-outra-forma-de-angariar-fundos`) che confronta una lotteria con la vendita di dolci, il crowdfunding e la quota extra — impegno, resa e rendicontazione di ciascun metodo.
 - **Link promozionale nella pagina di verifica del QR**: la pagina che conferma il codice di un biglietto (`/v/<codice>`) ora mostra anche un link al sito, invitando chi la vede a creare la propria lotteria gratis.
 - **Firma opzionale sul biglietto**: nuova casella (disattivata per impostazione predefinita) che mostra l'indirizzo del sito in una riga piccola a piè di ogni biglietto, così chi lo fotografa o lo conserva trova anche il generatore.
@@ -21,7 +27,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Scheda d’ordine per la tipografia**: PDF di una pagina con le specifiche del lotto.
 - **Messaggio pronto per WhatsApp** all’acquirente, con il numero del biglietto e l’orario dell’estrazione.
 - **Riconciliazione delle vendite in contanti** nel calcolatore di redditività.
-- **Lotteria con più premi**, ciascuno con il proprio seme verificabile.
+- **Lotteria con più premi**, ciascuno con il proprio codice pubblico verificabile.
 - **API: adesione self-service** a chiavi con piccola quota, senza contattare il proprietario.
 - **API: callback a fine lotto**, invece della sola interrogazione periodica.
 - **API: finestra di richieste, chiave di idempotenza, validazione senza costo, buoni ed etichette per lotto**.
@@ -30,6 +36,11 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Chiave API senza aspettare nessuno:** chi chiede una chiave riceve un codice e la ritira da sé, una sola volta, dopo l'approvazione. Senza account né e-mail.
 - **Guide con autore e data:** ogni guida «come fare» dice chi l'ha scritta e quando è stata aggiornata.
 - **Pannello del proprietario:** lotterie generate per dimensione, robot contati a parte e avviso quando le generazioni falliscono, anche con il database fuori servizio.
+- **Condividere il risultato dell'estrazione:** un pulsante invia i numeri e il link perché chiunque possa verificarli.
+- **Foglio per il comune:** la guida all'estrazione descrive il metodo in un foglio, da stampare e allegare alla richiesta di autorizzazione.
+- **Quanti biglietti stanno in un foglio A4:** la guida su quanti biglietti fare ha una tabella con vari formati.
+- **Canva e Word:** le domande frequenti spiegano come numerare i biglietti fatti con questi programmi.
+- **Editor sul telefono:** un elenco permette di scegliere qualsiasi elemento del biglietto, senza doverlo centrare col dito sul disegno.
 
 ### Migliorato
 - **Tutorial e Aiuto unificati** in un’unica sezione.
@@ -51,6 +62,12 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Avviso prima di usare l'esempio:** la galleria e il cartellone chiedono conferma prima di usare i testi di esempio, se non è stato scritto nulla.
 - **API pubblica:** la quota del giorno torna quando un lotto fallisce, e la documentazione permette di caricare i file e spiega gli errori.
 - **Guide per scuole e associazioni:** indicano il limite di 30.000 numeri, e quella per le scuole inizia con un riassunto dei passi.
+- **Un'estrazione più facile da capire:** il «seme» ora si chiama «codice pubblico dell'estrazione», e ottenerlo da drand è il primo passo.
+- **Chiede prima di cancellare:** «Ricomincia» e «Cancella tutto» chiedono conferma quando c'è del lavoro da perdere.
+- **Download:** i pulsanti mostrano che il file è in preparazione e non lo scaricano due volte.
+- **Condivisione:** il pulsante nell'intestazione invia la pagina in cui ti trovi, e i link si aprono nella tua lingua.
+- **Guide collegate agli strumenti:** i passi portano all'estrazione, all'editor, alla calcolatrice e alle altre pagine.
+- **Autorizzazione in Portogallo:** le domande frequenti dicono che si richiede al comune (câmara municipal), con un link alla norma.
 
 ### Corretto
 - **Biglietti della galleria nella lingua scelta**: «N°», «Nome:», «Tel.:» e il testo di esempio uscivano sempre in portoghese. Le lettere «Đ», «Ď» e «ď» non escono più come un quadrato. Anche le miniature del selettore dei disegni seguono la lingua.
@@ -66,6 +83,17 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Caratteri grandi e telefono:** toccare un campo su iPhone non ingrandisce più la pagina, e con il testo raddoppiato non serve più scorrere di lato.
 - **Navigazione da tastiera:** il contorno si vede bene nell'intestazione con tutti i temi, e l'intestazione non va più su due righe.
 - **Copia di sicurezza:** include i codici di «I miei salvataggi» e i disegni condivisi tramite link.
+- **Link dell'estrazione:** porta sempre al risultato che era sullo schermo, anche se poi si modificano i campi.
+- **File della sessione:** non spariscono più dopo 30 minuti mentre la pagina è in uso.
+- **Cambiare modello con il server occupato:** o cambia tutto o resta com'era; i due non si mescolano più.
+- **«I miei salvataggi»:** salva sempre ciò che è sullo schermo e ripristina tutte le opzioni, compresi QR, firma e crocini di taglio.
+- **Listino prezzi:** avvisa accanto al campo quando un prezzo non è valido, e cambiare occasione non cancella più gli articoli con prezzo o foto.
+- **Listino o grafica condivisi:** aprire il link non cancella più ciò che stavi preparando; puoi tornare al tuo.
+- **Carta del vincitore:** premi e numeri lunghi non vengono più tagliati.
+- **Lettori di schermo e tastiera:** i numeri estratti vengono annunciati, e la foto di un articolo del listino si aggiunge senza mouse.
+- **Editor in altre lingue:** il modello iniziale compare nella lingua del sito.
+- **Esempio risolto:** la guida dice che il caso è inventato e i conti tornano.
+- **Pagine di supporto:** il changelog richiude le versioni vecchie, «Contatti» indica sempre un modo che funziona, e «Pagina non trovata» porta alla pagina iniziale e alle guide.
 
 ## 3.104.0 — 2026-12-04
 

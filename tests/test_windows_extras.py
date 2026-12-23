@@ -90,6 +90,24 @@ def test_logotipo_grande_demais_recusa_se_sem_o_ler(tmp_path):
     assert erro_de(marca.ler_ficheiro, grande)[1] == "err_logotipo"
 
 
+# ------------------------------------------------------------------ galeria: os campos da janela (#350)
+def _campos_galeria(**k) -> dict:
+    return {"titulo": "", "organizacao": "", **{f"p{i}": "" for i in range(1, galeria.MAX_PREMIOS + 1)}, "data": "", "preco": "", "autorizacao": "", **k}
+
+
+def test_os_campos_da_janela_da_galeria_dao_os_textos_do_bilhete():
+    v = _campos_galeria(titulo=" Rifa ", p1="Cabaz", p3="Livro", p4="escondido", data="24/12", preco=" 2 € ", autorizacao=" 12/2026 ")
+    assert galeria.textos_de_campos(v, 3) == galeria.Textos("Rifa", "", ("Cabaz", "Livro"), "24/12", "2 €", "12/2026")
+    assert galeria.textos_de_campos(_campos_galeria(), 3).vazio()
+    assert len(galeria.textos_de_campos(_campos_galeria(preco="9" * 50), 3).preco) == galeria.MAX_PRECO
+
+
+def test_a_lista_de_tamanhos_da_janela_da_o_id_certo():
+    """Issue #368."""
+    assert [galeria.id_do_rotulo(t.rotulo()) for t in galeria.TAMANHOS] == ["grande", "medio", "pequeno"]
+    assert galeria.id_do_rotulo("outra coisa") == "grande"
+
+
 # ------------------------------------------------------------------ pré-visualização com o pedido todo (M1, M3, M5)
 @pytest.fixture(scope="module")
 def prep_galeria(tmp_path_factory):

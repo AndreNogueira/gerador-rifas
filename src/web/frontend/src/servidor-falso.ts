@@ -81,6 +81,10 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_qr: "Código QR de verificação em cada bilhete",
     web_qr_posicao: "Posição do QR",
     web_qr_tamanho: "Tamanho do QR",
+    web_qr_id: "Identificador da rifa",
+    web_qr_id_novo: "Criar outro",
+    web_qr_id_dica:
+      "Distingue a sua rifa de outras com o mesmo nome. Aparece na página que o QR abre: divulgue-o, para quem compra o poder comparar. Guarde-o: para reimprimir a mesma rifa tem de usar o mesmo. Se já imprimiu a rifa sem identificador, deixe este campo vazio.",
     web_assinatura: "Mostrar o endereço do site no rodapé do bilhete",
     web_logotipo: "Logótipo (PNG ou JPG)",
     web_logo_posicao: "Posição do logótipo",
@@ -88,6 +92,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_logo_remover: "Remover logótipo",
     web_galeria: "Sem template? Escolha um da galeria",
     web_galeria_usar: "Usar este template",
+    web_galeria_tamanho: "Bilhetes por folha A4",
+    resumo_unico_papel: "{qtd} números · 1 PDF com {paginas} folhas de papel {papel}",
     web_galeria_exemplo_aviso:
       "Ainda não escreveu os dados da sua rifa. Se continuar, os bilhetes saem com um título, prémios e uma data de exemplo.",
     web_galeria_exemplo_usar: "Usar o exemplo",
@@ -97,6 +103,9 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_galeria_premios: "Prémios (uma linha cada)",
     web_galeria_n_premios: "Quantos prémios",
     web_galeria_data: "Data do sorteio",
+    web_calc_preco_bilhete: "Preço do bilhete",
+    web_galeria_autorizacao: "Autorização n.º",
+    web_galeria_autorizacao_dica: "Opcional. Não verificamos o número: confirme com quem dá a licença.",
     web_publicidade: "Publicidade",
     web_changelog_windows: "Descarregar a app Windows (.exe)",
     web_como_fazer: "Como fazer",
@@ -551,6 +560,7 @@ export const CAMPOS_PADRAO: Campos = {
   qr: "",
   qr_posicao: "ie",
   qr_tamanho: "28",
+  qr_id: "",
   assinatura: "",
 };
 
@@ -580,6 +590,7 @@ export class ServidorFalso {
   pedidos: Pedido[] = [];
   proximoId = 1;
   itemDoChangelog = "Uma novidade de teste.";
+  resumoDoChangelog: string[] = [];
   /** a resposta ao próximo PUT de template (um teste pode pôr um erro) */
   respostaTemplate: ((s: Sessao, nome: string) => Sessao) | null = null;
   /** o estado do trabalho a devolver enquanto "gera": uma lista que se vai gastando */
@@ -1022,6 +1033,7 @@ export class ServidorFalso {
           {
             versao: "3.0.0",
             data: "2026-11-08",
+            resumo: this.resumoDoChangelog,
             seccoes: [{ titulo: "Novo", itens: [this.itemDoChangelog] }],
           },
           {
