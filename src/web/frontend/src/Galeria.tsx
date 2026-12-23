@@ -82,6 +82,9 @@ const VAZIOS: Textos = {
   preco: "",
   autorizacao: "",
 };
+/** Um valor com a moeda antes ou depois («2 €», «R$ 1,50»); «3 por 5 €» não é o preço de cada bilhete. */
+const UM_PRECO = /^\D{0,5}\d[\d.,]*\D{0,5}$/;
+
 /** Quantas letras cabem no preço e no n.º da autorização (`core/galeria.py`: `MAX_PRECO`, `MAX_AUTORIZACAO`). */
 const MAX_PRECO = 20;
 const MAX_AUTORIZACAO = 30;
@@ -102,11 +105,14 @@ function Contagem({ valor, max }: { valor: string; max: number }) {
 export function Galeria({
   desativado,
   campos,
+  mudarPreco,
   aoAlternar,
   pedido = "",
 }: {
   desativado: boolean;
   campos: Campos;
+  /** O preço escrito no bilhete serve também para a conta de quanto se angaria, em «Números» (se lá não houver já um). */
+  mudarPreco?: (preco: string) => void;
   /** Abriu-se ou fechou-se a caixa. */
   aoAlternar?: (aberta: boolean) => void;
   /** O desenho que a pessoa escolheu noutra página (`/criar?galeria=natal`): a caixa abre-se com ele, à vista. Um que não existe ignora-se. */
@@ -224,6 +230,8 @@ export function Galeria({
       autorizacao: f.autorizacao,
       tamanho: idTamanho,
     });
+    const preco = f.preco.trim();
+    if (UM_PRECO.test(preco) && !campos.preco.trim()) mudarPreco?.(preco);
   };
   const nomeDoDesenho = DESENHOS.find((d) => d.id === desenho)?.nome ?? "";
 

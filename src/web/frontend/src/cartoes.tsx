@@ -208,6 +208,7 @@ export function CartaoTemplate({
       <Galeria
         desativado={bloqueado || ocupado !== null}
         campos={campos}
+        mudarPreco={(v) => mudar("preco", v)}
         aoAlternar={aoAlternarGaleria}
         pedido={desenhoPedido}
       />

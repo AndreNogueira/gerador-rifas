@@ -301,6 +301,23 @@ describe("galeria de templates (M4)", () => {
     expect(servidor.chamadas("POST", /\/galeria$/)[0]?.corpo).toMatchObject({ preco: "2 €" });
   });
 
+  it.each([
+    ["2 €", "", "2 €"],
+    ["2 €", "3", "3"], // o que a pessoa já escreveu não se troca
+    ["3 por 5 €", "", ""], // não é o preço de cada bilhete
+  ])(
+    "o preço «%s» passa para a conta de quanto se angaria, onde estava «%s» (#369)",
+    async (preco, antes, depois) => {
+      abrir();
+      await userEvent.click((await screen.findByTestId("galeria")).querySelector("summary") as Element);
+      if (antes) await userEvent.type(t("preco"), antes);
+      await userEvent.type(t("galeria-preco"), preco);
+      await userEvent.click(t("galeria-usar"));
+      await waitFor(() => expect(t("estado-template")).toHaveTextContent("galeria"));
+      expect(t("preco")).toHaveValue(depois);
+    },
+  );
+
   it("o número da autorização vai na rifa, e a ajuda manda confirmar com quem dá a licença (#370)", async () => {
     abrir();
     await userEvent.click((await screen.findByTestId("galeria")).querySelector("summary") as Element);
