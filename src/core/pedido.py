@@ -6,11 +6,22 @@ resultado; as regras ficam aqui, sem Tkinter. Os erros sao ErroRifas (chave + pa
 from __future__ import annotations
 
 import math
+from contextlib import contextmanager
 from pathlib import Path
 
 from .i18n import t
 from . import marca, series
 from .motor import ErroRifas, InfoTemplate, Trabalho
+
+
+@contextmanager
+def _no_campo(onde: str):
+    """Os erros que sairem daqui dizem a que campo do formulario pertencem (`ErroRifas.onde`), para a interface o assinalar."""
+    try:
+        yield
+    except ErroRifas as e:
+        e.onde = onde
+        raise
 
 
 def ler_inteiro(txt: str, campo: str) -> int:
@@ -28,14 +39,22 @@ def trabalho_de_campos(saida: str, nome: str, inicio: str, fim: str, max_ficheir
     o erro que aparece primeiro) e: De, Ate, Maximo por ficheiro (so no modo «varios»), Algarismos e, por fim, os prefixos
     (series) e os numeros a saltar (opcionais: vazios nao mudam nada)."""
     saida = saida.strip()
+    with _no_campo("inicio"):
+        de = ler_inteiro(inicio, t("de"))
+    with _no_campo("fim"):
+        ate = ler_inteiro(fim, t("ate"))
+    with _no_campo("max_ficheiro"):
+        por_ficheiro = ler_inteiro(max_ficheiro, t("max_ficheiro")) if modo == "varios" else None
+    with _no_campo("digitos"):
+        n_digitos = ler_inteiro(digitos, t("algarismos"))
     tr = Trabalho(
         saida=Path(saida) if saida else Path(""),
         nome=nome.strip(),
-        inicio=ler_inteiro(inicio, t("de")), fim=ler_inteiro(fim, t("ate")),
-        por_ficheiro=ler_inteiro(max_ficheiro, t("max_ficheiro")) if modo == "varios" else None,
-        digitos=ler_inteiro(digitos, t("algarismos")))
-    tr.prefixos = series.ler_prefixos(prefixos)
-    tr.saltar = series.ler_saltar(saltar)
+        inicio=de, fim=ate, por_ficheiro=por_ficheiro, digitos=n_digitos)
+    with _no_campo("prefixos"):
+        tr.prefixos = series.ler_prefixos(prefixos)
+    with _no_campo("saltar"):
+        tr.saltar = series.ler_saltar(saltar)
     tr.cor_por_serie = bool(cor_serie)
     tr.cor_numeros = marca.cor_de_hex(cor_numeros)
     return tr
@@ -53,10 +72,12 @@ def resumo_do_pedido(tr: Trabalho, n: int, tem_template: bool, papel: str = "") 
     `papel` (p.ex. "A4"): quando se conhece o formato de papel da folha (modo sem template), o resumo diz logo
     quantas folhas desse papel o lote vai gastar, em vez de so "paginas" (B11.2)."""
     if tr.fim < tr.inicio:
-        raise ErroRifas("err_intervalo")
+        with _no_campo("fim"):
+            raise ErroRifas("err_intervalo")
     por_serie = series.quantos(tr.inicio, tr.fim, tr.saltar)
     if por_serie < 1:
-        raise ErroRifas("err_intervalo")                               # os numeros a saltar comem o intervalo todo
+        with _no_campo("saltar"):
+            raise ErroRifas("err_intervalo")                           # os numeros a saltar comem o intervalo todo
     n_series = max(1, len(tr.prefixos))
     qtd = por_serie * n_series
     paginas = math.ceil(por_serie / n) * n_series
@@ -67,7 +88,8 @@ def resumo_do_pedido(tr: Trabalho, n: int, tem_template: bool, papel: str = "") 
             return t(chave_varios, qtd=qtd, ficheiros=n_series, paginas=paginas, papel=papel), False
         return t(chave_unico, qtd=qtd, paginas=paginas, papel=papel), False
     if tr.por_ficheiro < 1:
-        raise ErroRifas("err_max")
+        with _no_campo("max_ficheiro"):
+            raise ErroRifas("err_max")
     txt = t(chave_varios, qtd=qtd, ficheiros=math.ceil(por_serie / tr.por_ficheiro) * n_series, paginas=paginas, papel=papel)
     if tem_template and tr.por_ficheiro % n:
         return t("resumo_multiplo", n=n), True

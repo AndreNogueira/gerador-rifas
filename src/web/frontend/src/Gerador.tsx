@@ -35,6 +35,17 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
   const [expandido, setExpandido] = useState(false);
   const a_gerar = aCorrer(s.sessao);
 
+  // «Gerar PDFs» sem nome: o erro fica por baixo do campo, com o foco lá, até a pessoa escrever (cada toque no botão volta a levá-la ao campo)
+  const [faltaNome, setFaltaNome] = useState(0);
+  const caixaDoNome = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (faltaNome) caixaDoNome.current?.focus();
+  }, [faltaNome]);
+  const nomeVazio = !campos.nome.trim();
+  useEffect(() => {
+    if (!nomeVazio) setFaltaNome(0);
+  }, [nomeVazio]);
+
   // A pré-visualização refaz-se sozinha quando muda algo que altera a página final (o template, os algarismos, o logótipo ou qualquer campo
   // da folha e dos números): ninguém tem de carregar em «Pré-visualizar» para ver como fica. Não corre a gerar nem com outro pedido em curso.
   const { sessao, ocupado, pedirPrevia, previaDe } = s;
@@ -90,14 +101,22 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
               }
             />
             <CartaoNumeros campos={campos} calculo={calculo} mudar={mudar} />
-            <CartaoDestino campos={campos} mudar={mudar} />
+            <CartaoDestino
+              campos={campos}
+              mudar={mudar}
+              faltaNome={faltaNome > 0 && nomeVazio}
+              caixaDoNome={caixaDoNome}
+            />
             <Acoes
               campos={campos}
               calculo={calculo}
               repor={repor}
               donativoUrl={donativoUrl}
+              aoFaltarNome={() => setFaltaNome((n) => n + 1)}
               aoLimpar={async () => {
-                if (await s.limpar()) reiniciar(); // se falhou, os campos ficam como estavam
+                if (!(await s.limpar())) return; // se falhou, os campos ficam como estavam
+                reiniciar();
+                setFaltaNome(0);
               }}
             />
           </div>
@@ -141,12 +160,14 @@ function Acoes({
   calculo,
   repor,
   donativoUrl,
+  aoFaltarNome,
   aoLimpar,
 }: {
   campos: Campos;
   calculo: Calculo | null;
   repor: Formulario["repor"];
   donativoUrl: string;
+  aoFaltarNome: () => void;
   aoLimpar: () => Promise<void>;
 }) {
   const { t } = useI18n();
@@ -184,6 +205,10 @@ function Acoes({
       aviso(ligacao, "aviso"); // sem acesso à área de transferência: mostra-se a ligação para copiar à mão
     }
   };
+  const gerar = async () => {
+    if (!campos.nome.trim()) return aoFaltarNome(); // o servidor também o verifica
+    await s.pedirGerar(campos, calculo?.confirmar ?? "");
+  };
   const registoEl = useRef<HTMLPreElement>(null);
   const linhas = s.registo.length;
   // o registo desliza para a linha mais recente
@@ -210,7 +235,7 @@ function Acoes({
         <button
           type="button"
           disabled={a_gerar ? tr?.estado === "a_cancelar" : !livre}
-          onClick={() => (a_gerar ? void s.cancelar() : void s.pedirGerar(campos, calculo?.confirmar ?? ""))}
+          onClick={() => (a_gerar ? void s.cancelar() : void gerar())}
           data-testid="gerar"
         >
           <Icone nome={a_gerar ? "fechar" : "faiscas"} />

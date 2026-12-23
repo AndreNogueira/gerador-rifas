@@ -290,16 +290,16 @@ def calcular(info, c: Campos, lg: str) -> Calculo:
             except core.ErroRifas as e:
                 folha = FolhaInfo(texto="✖ " + primeira_linha(e.em(lg)), erro=True)
         try:
-            tr_ = trabalho_dos_campos(c)
+            tr_, campo = trabalho_dos_campos(c), ""
             n = pedido.rifas_por_pagina(disp, info)
             texto, aviso = pedido.resumo_do_pedido(tr_, n, tem_template=info is not None, papel=disp.papel if disp is not None else "")
             if core.series.contar(tr_) > config.max_numeros():          # avisa-se logo, nao so ao carregar em «Gerar»
-                texto, aviso = i18n.traduzir("web_demasiados", lg, max=config.max_numeros()), True
+                texto, aviso, campo = i18n.traduzir("web_demasiados", lg, max=config.max_numeros()), True, "fim"
             elif c.qr == "1" and info is not None and escolha_folha.tem_folha(info) and core.series.contar(tr_) > config.max_numeros_qr():
-                texto, aviso = i18n.traduzir("web_demasiados", lg, max=config.max_numeros_qr()), True
-            resumo = Resumo(texto=texto, aviso=aviso, max_ativo=c.modo == "varios")
+                texto, aviso, campo = i18n.traduzir("web_demasiados", lg, max=config.max_numeros_qr()), True, "fim"
+            resumo = Resumo(texto=texto, aviso=aviso, max_ativo=c.modo == "varios", campo=campo)
         except core.ErroRifas as e:
-            resumo = Resumo(texto=e.em(lg), aviso=True, max_ativo=c.modo == "varios")
+            resumo = Resumo(texto=e.em(lg), aviso=True, max_ativo=c.modo == "varios", campo=e.onde)
     confirmar = ""
     if disp is not None and disp.n > core.AVISO_POR_PAGINA:
         confirmar = i18n.traduzir("conf_muitas", lg, n=disp.n, w=f"{disp.celula.width / core.MM:.0f}", h=f"{disp.celula.height / core.MM:.0f}")

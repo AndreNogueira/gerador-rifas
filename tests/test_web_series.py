@@ -73,3 +73,12 @@ def test_previa_e_gerar_com_series_dao_um_zip_com_um_pdf_por_serie(c):
     assert c.get(f"/api/sessoes/{s}/trabalho").json()["estado"] == "ok"
     z = zipfile.ZipFile(io.BytesIO(c.get(f"/api/sessoes/{s}/descarregar").content))
     assert sorted(z.namelist()) == ["Rifa - A - 0001 - 0006.pdf", "Rifa - B - 0001 - 0006.pdf"]
+
+
+def test_o_resumo_diz_que_campo_corrigir(c):
+    """#272: o `campo` do resumo e o que o formulario marca com `aria-invalid`; sem nada a corrigir vem vazio."""
+    s = _sessao_pronta(c)
+    campo = lambda **kw: c.post(f"/api/sessoes/{s}/calcular", json={**CAMPOS, **kw}, headers={"X-Lingua": "pt"}).json()["resumo"]["campo"]  # noqa: E731
+    assert campo() == ""
+    assert campo(inicio="abc") == "inicio" and campo(fim="999999") == "fim" and campo(saltar="x") == "saltar"
+    assert campo(max_ficheiro="7") == ""                      # «multiplo de 5» e um conselho, nao um campo mal escrito

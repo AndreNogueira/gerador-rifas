@@ -146,7 +146,8 @@ export interface FolhaInfo {
 }
 export interface Calculo {
   folha: FolhaInfo | null;
-  resumo: { texto: string; aviso: boolean; max_ativo: boolean };
+  /** `campo`: o que tem de ser corrigido (o texto diz porquê); vazio = nenhum. */
+  resumo: { texto: string; aviso: boolean; max_ativo: boolean; campo: keyof Campos | "" };
   confirmar: string;
 }
 

@@ -302,6 +302,43 @@ describe("formulário", () => {
   });
 });
 
+describe("erros junto ao campo (#272)", () => {
+  it("um número mal escrito marca o campo, explica-se por baixo dele e é anunciado", async () => {
+    abrir();
+    await waitFor(() => expect(t("resumo")).toHaveTextContent("1000 números"));
+    expect(t("resumo")).toHaveAttribute("role", "status");
+    expect(t("de")).toHaveAccessibleDescription("1000 números");
+    servidor.calculoErro = "«De» tem de ser um número inteiro.";
+    servidor.calculoCampo = "inicio";
+    await userEvent.clear(t("de"));
+    await userEvent.type(t("de"), "abc");
+    await waitFor(() => expect(t("de")).toHaveAttribute("aria-invalid", "true"));
+    expect(t("de")).toHaveAccessibleDescription("«De» tem de ser um número inteiro.");
+    expect(t("ate")).toHaveAttribute("aria-invalid", "false");
+    expect(t("resumo")).toHaveTextContent("«De» tem de ser um número inteiro.");
+  });
+
+  it("«Gerar PDFs» sem nome leva ao campo, com o erro ao lado e sem janela; o erro sai ao escrever", async () => {
+    abrir();
+    await screen.findByRole("heading", { name: "Gerador de Rifas" });
+    await waitFor(() => expect(t("upload-template")).toBeInTheDocument());
+    await carregarTemplateEAlgarismos();
+    expect(t("nome")).toHaveAttribute("aria-invalid", "false");
+    for (let vez = 0; vez < 2; vez++) {
+      await userEvent.click(t("gerar"));
+      expect(t("nome")).toHaveFocus();
+      expect(t("nome")).toHaveAttribute("aria-invalid", "true");
+      expect(t("nome")).toHaveAccessibleDescription("Escreva o nome dos ficheiros (passo 4).");
+    }
+    expect(screen.queryByTestId("dialogo-texto")).not.toBeInTheDocument();
+    expect(servidor.chamadas("POST", /gerar$/)).toHaveLength(0);
+    await userEvent.type(t("nome"), "A");
+    expect(t("nome")).toHaveAttribute("aria-invalid", "false");
+    await userEvent.clear(t("nome"));
+    expect(screen.queryByTestId("erro-nome")).not.toBeInTheDocument(); // apagar o nome não é um erro até se voltar a gerar
+  });
+});
+
 describe("pré-visualizar e gerar", () => {
   it("a pré-visualização aparece no visor com o título do servidor", async () => {
     abrir();

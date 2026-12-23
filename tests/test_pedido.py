@@ -152,3 +152,21 @@ def test_resumo_aviso_de_multiplo_ignora_papel():
     # o aviso de multiplo so acontece com template, onde nao ha formato de papel escolhido
     assert pedido.resumo_do_pedido(_tr(por_ficheiro=12), 5, True, papel="A4") == (
         "O máximo por ficheiro tem de ser múltiplo de 5.", True)
+
+
+# ------------------------------------------------------------------ #272: o erro diz a que campo pertence
+@pytest.mark.parametrize("campos, onde", [
+    (dict(inicio="abc"), "inicio"), (dict(fim=""), "fim"), (dict(max_ficheiro="x"), "max_ficheiro"), (dict(digitos="1.5"), "digitos"),
+    (dict(prefixos="A1"), "prefixos"), (dict(saltar="treze"), "saltar")])
+def test_trabalho_de_campos_diz_o_campo_do_erro(campos, onde):
+    with pytest.raises(core.ErroRifas) as e:
+        pedido.trabalho_de_campos(**_campos(**campos))
+    assert e.value.onde == onde
+
+
+@pytest.mark.parametrize("tr, onde", [
+    (dict(inicio=9, fim=3), "fim"), (dict(inicio=1, fim=3, saltar=((1, 3),)), "saltar"), (dict(por_ficheiro=0), "max_ficheiro")])
+def test_resumo_diz_o_campo_do_erro(tr, onde):
+    with pytest.raises(core.ErroRifas) as e:
+        pedido.resumo_do_pedido(_tr(**tr), 5, True)
+    assert e.value.onde == onde

@@ -441,6 +441,17 @@
   overflow-wrap: anywhere;
   min-height: 1.5em;
 }
+// o que há a corrigir num campo, logo por baixo dele. Puxado para a cor do texto: o `--erro` sozinho não chega a 4,5:1 em todos os temas
+.erro-campo {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  color: color-mix(in srgb, var(--erro) 60%, var(--texto));
+}
+.passo input[aria-invalid="true"] {
+  border-color: var(--erro);
+}
 .ajuda {
   font-size: 0.9rem;
   font-weight: 600;

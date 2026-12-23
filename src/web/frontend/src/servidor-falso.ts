@@ -386,6 +386,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     c2_ajuda: "Como criar este ficheiro?",
     c3_titulo: "Números",
     c4_titulo: "Destino",
+    err_nome: "Escreva o nome dos ficheiros (passo 4).",
     escolher: "Escolher…",
     de: "De",
     ate: "Até",
@@ -592,6 +593,9 @@ export class ServidorFalso {
   cartazErro = "";
   /** Se preenchido, a pré-visualização responde 422 com este texto. */
   previaErro = "";
+  /** Se preenchidos, o resumo do passo 3 é este aviso, por causa deste campo. */
+  calculoErro = "";
+  calculoCampo: keyof Campos | "" = "";
   anunciosCliente = "";
   anunciosSlot = "";
   partilhaEditor = false;
@@ -1188,9 +1192,12 @@ export class ServidorFalso {
       return this.responder({
         folha: null,
         resumo: {
-          texto: `${Number(c.fim) - Number(c.inicio) + 1 - (c.saltar ? c.saltar.split(",").length : 0)} números`,
+          texto:
+            this.calculoErro ||
+            `${Number(c.fim) - Number(c.inicio) + 1 - (c.saltar ? c.saltar.split(",").length : 0)} números`,
           aviso: false,
           max_ativo: c.modo === "varios",
+          campo: this.calculoCampo,
         },
         confirmar: "",
       });

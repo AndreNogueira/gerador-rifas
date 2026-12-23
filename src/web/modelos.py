@@ -120,6 +120,7 @@ class Resumo(BaseModel):
     texto: str
     aviso: bool = False
     max_ativo: bool = True         # o campo «maximo por ficheiro» so conta no modo «varios»
+    campo: str = ""                # o campo de `Campos` que tem de ser corrigido («inicio», «fim»...); vazio = nenhum
 
 
 class Calculo(BaseModel):
