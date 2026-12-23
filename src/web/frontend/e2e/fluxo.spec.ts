@@ -133,6 +133,7 @@ test.describe("o gerador, de ponta a ponta", () => {
     await outro.getByTestId("galeria-usar").click();
     await expect(outro.getByTestId("estado-template")).toContainText("galeria-");
     await outro.getByTestId("limpar").click(); // nem isto toca no trabalho do primeiro
+    await outro.getByTestId("dialogo-ok").click();
     await expect(outro.getByTestId("estado-template")).not.toContainText("galeria-");
     await expect(page.getByTestId("estado-template")).toContainText("template_exemplo");
     const f = await gerarEDescarregar(page, "Rifa do A", "10");
@@ -151,6 +152,7 @@ test.describe("o gerador, de ponta a ponta", () => {
   test("«Limpar tudo» recomeça do zero", async ({ page }) => {
     await prepararFicheiros(page);
     await page.getByTestId("limpar").click();
+    await page.getByTestId("dialogo-ok").click();
     await expect(page.getByTestId("estado-template")).not.toContainText("5 bilhetes");
     await expect(page.getByTestId("previa")).toBeDisabled();
   });

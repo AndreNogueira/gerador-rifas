@@ -4,9 +4,9 @@ import { api, ErroApi, ErroRede } from "./api";
 import { ConviteComentario, jaConvidou } from "./Convite";
 import { CartaoAlgarismos, CartaoDestino, CartaoNumeros, CartaoTemplate } from "./cartoes";
 import { Donativo } from "./Donativo";
-import { ESPERA_PREVIA_MS, guardarBlob, nomeSeguro } from "./descarga";
+import { ESPERA_PREVIA_MS, guardarBlob, nomeSeguro, useUmPedidoPorBotao } from "./descarga";
 import { useDialogos } from "./dialogos";
-import { ligacaoDosCampos } from "./formulario";
+import { ligacaoDosCampos, PADRAO } from "./formulario";
 import { OutrosGuias } from "./IndiceGuias";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
@@ -96,8 +96,7 @@ export function Gerador({ campos, calculo, mudar, reiniciar, donativoUrl = "" }:
               mudar={mudar}
               donativoUrl={donativoUrl}
               aoLimpar={async () => {
-                await s.limpar();
-                reiniciar();
+                if (await s.limpar()) reiniciar(); // se falhou, os campos ficam como estavam
               }}
             />
           </div>
@@ -150,7 +149,8 @@ function Acoes({
   aoLimpar: () => Promise<void>;
 }) {
   const { t } = useI18n();
-  const { aviso } = useDialogos();
+  const { aviso, confirmar } = useDialogos();
+  const { correr, estado } = useUmPedidoPorBotao();
   const s = useSessao();
   const sessao = s.sessao;
   const a_gerar = aCorrer(sessao);
@@ -165,6 +165,14 @@ function Acoes({
       else if (e instanceof ErroRede) aviso(t("web_erro_rede"), "erro");
       else throw e;
     }
+  };
+  /** «Limpar tudo» só pergunta quando há alguma coisa a perder: um ficheiro, um trabalho ou um campo mudado. */
+  const limparTudo = async () => {
+    const mexido =
+      !!(sessao?.template.nome || sessao?.algarismos.nome || sessao?.logotipo || s.algarismosLembrados) ||
+      (Object.keys(PADRAO) as (keyof Campos)[]).some((k) => campos[k] !== PADRAO[k]);
+    if (mexido && !(await confirmar(t("web_confirmar_apagar"), t("limpar")))) return;
+    await aoLimpar();
   };
   const copiarLigacao = async () => {
     const ligacao = ligacaoDosCampos(campos, `${window.location.origin}/criar`);
@@ -211,7 +219,7 @@ function Acoes({
           type="button"
           className="texto"
           disabled={a_gerar || !sessao || s.ocupado !== null}
-          onClick={() => void aoLimpar()}
+          onClick={() => void limparTudo()}
           data-testid="limpar"
         >
           <Icone nome="lixo" />
@@ -229,7 +237,8 @@ function Acoes({
         <button
           type="button"
           className="texto"
-          onClick={() => void exportar(() => api.listaCsv(campos), "csv")}
+          {...estado("csv")}
+          onClick={() => void correr("csv", () => exportar(() => api.listaCsv(campos), "csv"))}
           data-testid="exportar-csv"
         >
           <Icone nome="descarregar" />
@@ -238,7 +247,10 @@ function Acoes({
         <button
           type="button"
           className="texto"
-          onClick={() => void exportar(() => api.folhaDeControlo(campos), "pdf", "Controlo - ")}
+          {...estado("controlo")}
+          onClick={() =>
+            void correr("controlo", () => exportar(() => api.folhaDeControlo(campos), "pdf", "Controlo - "))
+          }
           data-testid="exportar-controlo"
         >
           <Icone nome="descarregar" />
@@ -248,11 +260,14 @@ function Acoes({
           type="button"
           className="texto"
           disabled={!sessao}
+          {...estado("ficha")}
           onClick={() =>
-            void exportar(
-              () => api.fichaEncomendaPdf(sessao?.sessao ?? "", campos),
-              "pdf",
-              "Ficha de encomenda - ",
+            void correr("ficha", () =>
+              exportar(
+                () => api.fichaEncomendaPdf(sessao?.sessao ?? "", campos),
+                "pdf",
+                "Ficha de encomenda - ",
+              ),
             )
           }
           data-testid="exportar-ficha"

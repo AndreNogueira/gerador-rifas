@@ -143,12 +143,27 @@ def test_de_dict_moeda_por_omissao_inventada_e_a_lingua_do_pedido_ganha():
     assert precario.de_dict({**base, "lingua": "en"}, "pt").lingua == "pt"
 
 
-@pytest.mark.parametrize("d", [None, [], "x", {"titulo": 3}, {"linhas": "x"}, {"linhas": [1]}, {"linhas": [{"preco": True}]}, {"linhas": [{"preco": "abc"}]}, {"linhas": [{"preco": 1.5}]},
+@pytest.mark.parametrize("d", [None, [], "x", {"titulo": 3}, {"linhas": "x"}, {"linhas": [1]}, {"linhas": [{"preco": True}]}, {"linhas": [{"preco": 1.5}]},
                                {"moeda": "EUR"}, {"moeda": {"codigo": "XXX"}}, {"moeda": {"nome": "f", "decimais": "2"}}, {"colunas": "2"}, {"colunas": True}, {"linhas": [{"artigo": 5}]}])
 def test_de_dict_recusa_tipos_errados_com_erro_traduzido(d):
     with pytest.raises(ErroRifas) as e:
         precario.de_dict(d)
     assert e.value.chave in ("err_precario_texto", "err_precario_linhas")
+
+
+# os mesmos casos estão em src/web/frontend/src/Precario.test.tsx (`precoInvalido`): se um mudar, o outro tem de mudar
+PRECOS_ACEITES = ["", "  ", "1,5", "1.50", ",5", ".5", "5.", "€ 1 234,50", "1.234.567", "1,234,567.8", "2 fichas", "R$ 12,90", "9999999", "9.999.999,99", "1.500"]
+PRECOS_RECUSADOS = ["-5", "abc", "€", ".", "1-2", "10000000", "99999999999", "10.000.000", "12,345,678.9"]
+
+
+@pytest.mark.parametrize("lingua", ["pt", "en"])
+def test_um_preco_que_nao_presta_tem_a_sua_mensagem(lingua):
+    for texto in PRECOS_ACEITES:
+        precario.de_dict({"linhas": [{"artigo": "agua", "preco": texto.strip()}]}, lingua)
+    for texto in PRECOS_RECUSADOS:
+        with pytest.raises(ErroRifas) as e:
+            precario.de_dict({"linhas": [{"artigo": "agua", "preco": texto}]}, lingua)
+        assert e.value.chave == "err_precario_preco" and f"«{texto}»" in e.value.em("pt"), texto
 
 
 # ------------------------------------------------------------------ ficheiro .precario

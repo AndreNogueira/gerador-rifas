@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { api, type CartazCatalogo, type ItemProgramaCartaz, type PedidoCartaz } from "./api";
 import { CoresELogo } from "./CoresELogo";
-import { guardarBlob } from "./descarga";
+import { guardarBlob, useUmPedidoPorBotao } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { FUNDO_LADO, prepararFoto } from "./foto";
 import { useI18n } from "./i18n";
@@ -75,6 +75,7 @@ function semTexto(p: PedidoCartaz): boolean {
 export function Cartaz() {
   const { t, lingua } = useI18n();
   const { aviso, confirmar } = useDialogos();
+  const { correr, estado } = useUmPedidoPorBotao();
   const [cat, setCat] = useState<CartazCatalogo | null>(null);
   const [p, setP] = useState<PedidoCartaz>(() => {
     try {
@@ -172,11 +173,21 @@ export function Cartaz() {
   const descarregar = async (fazer: (p: PedidoCartaz) => Promise<Blob>, nome: string) => {
     // com tudo por escrever sai a festa de exemplo: só com a pessoa avisada
     if (vazio && !(await confirmar(t("web_cartaz_exemplo_aviso"), t("web_galeria_exemplo_usar")))) return;
-    try {
-      guardarBlob(await fazer({ ...p, logotipo: logo, fundo }), nome);
-    } catch (x) {
-      aviso(textoDoErro(x, t));
-    }
+    await correr(nome, async () => {
+      try {
+        guardarBlob(await fazer({ ...p, logotipo: logo, fundo }), nome);
+      } catch (x) {
+        aviso(textoDoErro(x, t));
+      }
+    });
+  };
+
+  const recomecar = async () => {
+    const mexido = chave !== JSON.stringify(inicial()) || !!logo || !!fundo;
+    if (mexido && !(await confirmar(t("web_confirmar_apagar"), t("web_precario_recomecar")))) return;
+    setP(inicial()); // o rascunho guardado segue-o
+    setLogo("");
+    setFundo("");
   };
 
   const escolherFundo = async (f: File | undefined) => {
@@ -489,6 +500,7 @@ export function Cartaz() {
               className="botao"
               data-testid="cartaz-pdf"
               disabled={(!!erro && !semRede) || faltaTitulo}
+              {...estado("cartaz.pdf")}
               onClick={() => void descarregar(api.cartazPdf, "cartaz.pdf")}
             >
               {t("web_precario_pdf")}
@@ -498,6 +510,7 @@ export function Cartaz() {
               className="botao secundario"
               data-testid="cartaz-png"
               disabled={(!!erro && !semRede) || faltaTitulo}
+              {...estado("cartaz.png")}
               onClick={() => void descarregar(api.cartazPng, "cartaz.png")}
             >
               {t("web_precario_imagem")}
@@ -506,16 +519,7 @@ export function Cartaz() {
               type="button"
               className="botao secundario"
               data-testid="cartaz-recomecar"
-              onClick={() => {
-                try {
-                  localStorage.removeItem(CHAVE);
-                } catch {
-                  /* sem armazenamento */
-                }
-                setP(inicial());
-                setLogo("");
-                setFundo("");
-              }}
+              onClick={() => void recomecar()}
             >
               {t("web_precario_recomecar")}
             </button>

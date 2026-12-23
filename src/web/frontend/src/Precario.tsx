@@ -1,9 +1,9 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, mesAtual, type PedidoPrecario, type PrecarioCatalogo } from "./api";
 import { CHAVE_LIGACAO_PRECARIO } from "./Cartaz";
 import { CoresELogo } from "./CoresELogo";
 import { CriarCombo } from "./CriarCombo";
-import { guardarBlob } from "./descarga";
+import { guardarBlob, useUmPedidoPorBotao } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { Etiquetas } from "./Etiquetas";
 import { prepararFoto } from "./foto";
@@ -11,6 +11,7 @@ import { IconesArtigo, Miniatura } from "./IconesArtigo";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
 import { Back } from "./paginas";
+import { AvisoRascunhoAnterior, useRascunhoAnterior } from "./RascunhoAnterior";
 import { erroDeConteudo, textoDoErro, useTentarDeNovo } from "./rede";
 import { Vales } from "./Vales";
 
@@ -130,6 +131,24 @@ export function estadoInicial(cat: PrecarioCatalogo, mes: number, guardado: unkn
   return base(cat, mes);
 }
 
+const PRECO_TETO = 10_000_000; // `core/moeda.py::MAX_VALOR`
+
+/**
+ * O que se escreveu não é um preço para o servidor (`core/moeda.py::valor_de_texto`): sem algarismos, com «-» ou grande demais. Em branco serve.
+ * Nunca recusa o que ele aceita: quando a língua decide se um separador é de milhares, conta-se o valor mais pequeno.
+ */
+export function precoInvalido(texto: string): boolean {
+  const t = texto.trim();
+  if (!t) return false;
+  if (t.includes("-") || !/\p{Nd}/u.test(t)) return true;
+  const n = t.replace(/[^\p{Nd}.,]/gu, "");
+  const ultimo = Math.max(n.lastIndexOf(","), n.lastIndexOf("."));
+  const doisSeparadores = n.includes(",") && n.includes(".");
+  const soMilhares = !doisSeparadores && ultimo >= 0 && n.indexOf(n[ultimo] as string) !== ultimo;
+  const inteiros = ultimo < 0 || soMilhares ? n : n.slice(0, ultimo);
+  return Number(inteiros.replace(/[.,]/g, "")) >= PRECO_TETO;
+}
+
 /** Os milésimos de um preço como o texto que se escreve na língua (sem milhares): 1500 → «1,5» em português. */
 function textoDoPreco(milesimos: unknown, lingua: string): string {
   if (typeof milesimos !== "number" || !Number.isFinite(milesimos)) return "";
@@ -204,8 +223,10 @@ export function estadoDePartilha(
   };
 }
 
-function base(cat: PrecarioCatalogo, mes: number): Estado {
+/** O preçário como vem ao escolher uma ocasião (sem dizer qual, a do mês), antes de a pessoa mexer em nada. */
+function base(cat: PrecarioCatalogo, mes: number, ocasiao = ""): Estado {
   const oc =
+    cat.ocasioes.find((o) => o.id === ocasiao) ??
     cat.ocasioes.find((o) => o.id === cat.sugerida) ??
     cat.ocasioes.find((o) => o.meses.includes(mes)) ??
     cat.ocasioes[0];
@@ -239,6 +260,52 @@ function base(cat: PrecarioCatalogo, mes: number): Estado {
     rotulo2: "",
     cores: ["", "", ""],
     logoLugar: "esquerda",
+  };
+}
+
+/** O estado inteiro num só texto, para comparar (as linhas antigas não têm todos os campos). */
+const assinatura = (e: Estado) =>
+  JSON.stringify({
+    ...e,
+    logo: e.logo || undefined,
+    linhas: e.linhas.map((l) => [
+      ...[l.artigo, l.nome, l.categoria, l.emoji, l.preco, l.preco2 ?? "", l.foto ?? ""],
+      l.combo ?? [],
+    ]),
+  });
+
+/** O que fica neste browser: tudo menos as fotos e o logótipo. */
+const paraGuardar = (e: Estado): Estado => ({
+  ...e,
+  logo: undefined,
+  linhas: e.linhas.map(({ foto: _foto, ...resto }) => resto),
+});
+
+/** A pessoa mudou alguma coisa além de escolher a ocasião? */
+export const temTrabalho = (cat: PrecarioCatalogo, mes: number, e: Estado) =>
+  assinatura(e) !== assinatura(base(cat, mes, e.ocasiao));
+
+/** Outra ocasião: trocam-se só os artigos sugeridos em que a pessoa não pôs preço nem foto (nunca se perdem os outros, nem os textos livres e combos). */
+export function trocarOcasiao(cat: PrecarioCatalogo, e: Estado, id: string): Estado {
+  const o = cat.ocasioes.find((x) => x.id === id);
+  if (!o) return e;
+  const anteriores = new Map(e.linhas.filter((l) => l.artigo).map((l) => [l.artigo, l]));
+  const comTrabalho = (l: Linha | undefined) => !!l && !!(l.preco.trim() || l.preco2?.trim() || l.foto);
+  const mantidas = e.linhas.filter((l) => !l.artigo || (comTrabalho(l) && !o.artigos.includes(l.artigo)));
+  // a lista tem um limite: se não couber tudo, ficam de fora sugestões novas
+  let espaco =
+    cat.limites.linhas - mantidas.length - o.artigos.filter((a) => comTrabalho(anteriores.get(a))).length;
+  const sugeridas = o.artigos
+    .filter((a) => comTrabalho(anteriores.get(a)) || espaco-- > 0)
+    .map((a) => anteriores.get(a) ?? { chave: a, artigo: a, nome: "", categoria: "", emoji: "", preco: "" });
+  const nomeAntigo = cat.ocasioes.find((x) => x.id === e.ocasiao)?.nome ?? "";
+  return {
+    ...e,
+    ocasiao: id,
+    desenho: o.desenho,
+    cores: ["", "", ""],
+    linhas: [...sugeridas, ...mantidas],
+    titulo: !e.titulo.trim() || e.titulo === nomeAntigo ? o.nome.slice(0, cat.limites.titulo) : e.titulo,
   };
 }
 
@@ -289,7 +356,8 @@ export function pedidoDoEstado(e: Estado, padroes: [string, string] = ["P", "G"]
  */
 export function Precario({ partilha = false }: { partilha?: boolean }) {
   const { t, lingua } = useI18n();
-  const { aviso } = useDialogos();
+  const { aviso, confirmar } = useDialogos();
+  const { correr, estado } = useUmPedidoPorBotao();
   const mes = useMemo(mesAtual, []);
   const [cat, setCat] = useState<PrecarioCatalogo | null>(null);
   const [e, setE] = useState<Estado | null>(null);
@@ -340,6 +408,8 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
 
   // abrir uma ligação partilhada (`/precario?p=<id>`): só uma vez, quando o catálogo já chegou; depois a ligação sai do endereço
   const idPartilha = useRef(new URLSearchParams(window.location.search).get("p"));
+  const eAtual = useRef(e); // o que a pessoa escrever enquanto a ligação se abre também conta
+  eAtual.current = e;
   // biome-ignore lint/correctness/useExhaustiveDependencies: só depois de o catálogo chegar
   useEffect(() => {
     const id = idPartilha.current;
@@ -348,9 +418,16 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
     api
       .precarioPartilhado(id)
       .then((r) => {
-        const aberto = estadoDePartilha(cat, e, r.precario, lingua);
-        if (aberto) setE(aberto);
-        else setErro(t("web_precario_ligacao_invalida"));
+        const meu = eAtual.current ?? e;
+        const aberto = estadoDePartilha(cat, meu, r.precario, lingua);
+        if (aberto) {
+          anterior.guardar(
+            temTrabalho(cat, mes, meu) ? paraGuardar(meu) : null,
+            assinatura(meu),
+            assinatura(aberto),
+          );
+          setE(aberto);
+        } else setErro(t("web_precario_ligacao_invalida"));
         window.history.replaceState({}, "", window.location.pathname);
       })
       .catch((x: unknown) => setErro(textoDoErro(x, t)));
@@ -370,23 +447,22 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
   );
   const pedido = useMemo(() => (e ? pedidoDoEstado(e, padroes) : null), [e, padroes]);
   const chavePedido = pedido ? JSON.stringify(pedido) : "";
+  // o primeiro preço que o servidor recusaria: diz-se junto ao campo, sem lhe pedir nada
+  const precoMau = pedido?.linhas.flatMap((l) => [l.preco, l.preco2 ?? ""]).find(precoInvalido) ?? "";
+  const editor = useRef<HTMLDivElement>(null);
+  const tituloDaLista = useRef<HTMLHeadingElement>(null);
 
   // o rascunho: só neste browser
   useEffect(() => {
     if (!e) return;
     try {
-      localStorage.setItem(
-        CHAVE,
-        JSON.stringify({
-          ...e,
-          logo: undefined, // nem o logótipo
-          linhas: e.linhas.map(({ foto: _foto, ...resto }) => resto), // as fotos não ficam no rascunho
-        }),
-      );
+      localStorage.setItem(CHAVE, JSON.stringify(paraGuardar(e)));
     } catch {
       /* sem armazenamento */
     }
   }, [e]);
+
+  const anterior = useRascunhoAnterior<Estado>(CHAVE);
 
   // a pré-visualização (desenhada no servidor, sem guardar nada), com um pequeno atraso para não pedir a cada tecla
   // biome-ignore lint/correctness/useExhaustiveDependencies: `chavePedido` resume o pedido inteiro
@@ -394,6 +470,12 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
     if (!pedido || pedido.linhas.length === 0) {
       setPrevia("");
       setErro("");
+      return;
+    }
+    if (precoMau) {
+      contador.current++; // uma resposta que ainda venha a caminho já não conta
+      setErro("");
+      setADesenhar(false);
       return;
     }
     const ctl = new AbortController();
@@ -447,29 +529,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
       </div>
     );
 
-  const ocasiaoAtual = (id: string) => {
-    const o = cat.ocasioes.find((x) => x.id === id);
-    if (!o) return;
-    const anteriores = new Map(e.linhas.map((l) => [l.artigo || l.chave, l]));
-    const nomeAntigo = cat.ocasioes.find((x) => x.id === e.ocasiao)?.nome ?? "";
-    mudar({
-      ocasiao: id,
-      desenho: o.desenho,
-      cores: ["", "", ""],
-      linhas: [
-        ...o.artigos.map((a) => ({
-          chave: a,
-          artigo: a,
-          nome: "",
-          categoria: "",
-          emoji: anteriores.get(a)?.emoji ?? "",
-          preco: anteriores.get(a)?.preco ?? "",
-        })),
-        ...e.linhas.filter((l) => !l.artigo),
-      ],
-      titulo: !e.titulo.trim() || e.titulo === nomeAntigo ? o.nome.slice(0, cat.limites.titulo) : e.titulo,
-    });
-  };
+  const ocasiaoAtual = (id: string) => setE(trocarOcasiao(cat, e, id));
   const alternar = (id: string) => {
     const ja = e.linhas.some((l) => l.artigo === id);
     mudar({
@@ -502,6 +562,13 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
     } catch {
       aviso(t("err_editor_imagem"));
     }
+  };
+  /** Tira a linha e deixa o foco no «Tirar» do artigo seguinte (ou no título da lista, se era o último): o botão carregado desaparece. */
+  const tirar = (chave: string, ev: MouseEvent<HTMLButtonElement>) => {
+    const botoes = [...(editor.current?.querySelectorAll<HTMLElement>(".precario-tirar") ?? [])];
+    const seguinte = botoes[botoes.indexOf(ev.currentTarget) + 1] ?? tituloDaLista.current;
+    seguinte?.focus({ preventScroll: ev.detail > 0 }); // com o rato ou o dedo a página não salta
+    mudar({ linhas: e.linhas.filter((x) => x.chave !== chave) });
   };
   const mudarPreco2 = (chave: string, preco2: string) =>
     mudar({ linhas: e.linhas.map((l) => (l.chave === chave ? { ...l, preco2 } : l)) });
@@ -550,8 +617,29 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
   const sugerida = cat.ocasioes.find((o) => o.id === cat.sugerida);
   const moedaAtual = cat.moedas.find((m) => m.codigo === e.moeda);
 
+  /** Com um preço que não serve não se pede nada: leva-se a pessoa ao primeiro campo por corrigir. */
+  const irAoPrecoMau = () => {
+    if (precoMau) editor.current?.querySelector<HTMLInputElement>('input[aria-invalid="true"]')?.focus();
+    return !!precoMau;
+  };
+
+  const voltarAoMeu = async () => {
+    // só pergunta se já mexeu no que abriu
+    const mexido = assinatura(e) !== anterior.aberto && temTrabalho(cat, mes, e);
+    if (mexido && !(await confirmar(t("web_confirmar_apagar"), t("web_partilha_voltar")))) return;
+    setE(estadoInicial(cat, mes, anterior.meu));
+    anterior.largar();
+  };
+
+  const recomecar = async () => {
+    const rotulo = t("web_precario_recomecar");
+    if (temTrabalho(cat, mes, e) && !(await confirmar(t("web_confirmar_apagar"), rotulo))) return;
+    setE(base(cat, mes)); // o rascunho guardado segue-o
+    setPesquisa("");
+  };
+
   const partilharLigacao = async () => {
-    if (!pedido) return;
+    if (!pedido || irAoPrecoMau()) return;
     try {
       const r = await api.partilharPrecario(pedido);
       const url = `${window.location.origin}/precario?p=${r.id}`;
@@ -569,19 +657,24 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
   };
 
   const descarregar = async (fazer: (p: PedidoPrecario) => Promise<Blob>, nome: string) => {
-    if (!pedido) return;
-    try {
-      guardarBlob(await fazer(pedido), nome);
-    } catch (x) {
-      aviso(textoDoErro(x, t));
-    }
+    if (!pedido || irAoPrecoMau()) return;
+    await correr(nome, async () => {
+      try {
+        guardarBlob(await fazer(pedido), nome);
+      } catch (x) {
+        aviso(textoDoErro(x, t));
+      }
+    });
   };
 
   return (
     <div className="pagina precario">
       {topo}
+      {anterior.meu && (
+        <AvisoRascunhoAnterior aoVoltar={() => void voltarAoMeu()} aoFicar={anterior.largar} />
+      )}
       <div className="precario-grelha">
-        <div className="precario-editor">
+        <div className="precario-editor" ref={editor}>
           <section className="cartao texto-pagina">
             <h2>{t("web_precario_ocasiao")}</h2>
             <label>
@@ -692,7 +785,9 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
           </section>
 
           <section className="cartao texto-pagina">
-            <h2>{t("web_precario_escolhidos", { n: e.linhas.length })}</h2>
+            <h2 ref={tituloDaLista} tabIndex={-1}>
+              {t("web_precario_escolhidos", { n: e.linhas.length })}
+            </h2>
             <p className="suave">{t("web_precario_dica_preco")}</p>
             <p className="suave">{t("web_precario_icones_dica")}</p>
             <p className="suave">{t("web_precario_fotos_dica")}</p>
@@ -714,6 +809,8 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
                   </label>
                   {dela.map((l) => {
                     const oferta = l.artigo ? (artigos.get(l.artigo)?.icones ?? []) : [];
+                    const mau1 = precoInvalido(l.preco);
+                    const mau2 = e.tamanhos && precoInvalido(l.preco2 ?? "");
                     return (
                       <div className="precario-item" key={l.chave}>
                         <div className={`precario-linha${e.tamanhos ? " com-dois" : ""}`}>
@@ -733,33 +830,38 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
                             <Miniatura emoji={emojiDe(l)} className="precario-mini" />
                           )}
                           <span className="precario-nome">{nomeDe(l)}</span>
-                          {l.foto ? (
-                            <button
-                              type="button"
-                              className="precario-foto"
-                              data-testid={`precario-foto-tirar-${l.chave}`}
-                              title={t("web_precario_foto_tirar")}
-                              aria-label={`${t("web_precario_foto_tirar")}: ${nomeDe(l)}`}
-                              onClick={() => mudarFoto(l.chave, "")}
-                            >
+                          {/* o mesmo botão com e sem foto: ao juntá-la ou tirá-la o foco fica onde estava */}
+                          <button
+                            type="button"
+                            className="precario-foto"
+                            data-testid={
+                              l.foto ? `precario-foto-tirar-${l.chave}` : `precario-foto-botao-${l.chave}`
+                            }
+                            title={t(l.foto ? "web_precario_foto_tirar" : "web_precario_foto")}
+                            aria-label={`${t(l.foto ? "web_precario_foto_tirar" : "web_precario_foto")}: ${nomeDe(l)}`}
+                            onClick={(ev) => {
+                              if (l.foto) mudarFoto(l.chave, "");
+                              else (ev.currentTarget.nextElementSibling as HTMLInputElement | null)?.click();
+                            }}
+                          >
+                            {l.foto ? (
                               <img src={l.foto} alt="" width={32} height={32} />
-                            </button>
-                          ) : (
-                            <label className="precario-foto botao secundario" title={t("web_precario_foto")}>
+                            ) : (
                               <Icone nome="camara" tamanho={18} />
-                              <span className="so-leitores">{t("web_precario_foto")}</span>
-                              <input
-                                type="file"
-                                accept="image/png,image/jpeg"
-                                hidden
-                                data-testid={`precario-foto-${l.chave}`}
-                                aria-label={`${t("web_precario_foto")}: ${nomeDe(l)}`}
-                                onChange={(ev) => {
-                                  void escolherFoto(l.chave, ev.target.files?.[0]);
-                                  ev.target.value = "";
-                                }}
-                              />
-                            </label>
+                            )}
+                          </button>
+                          {!l.foto && (
+                            <input
+                              type="file"
+                              accept="image/png,image/jpeg"
+                              hidden
+                              data-testid={`precario-foto-${l.chave}`}
+                              aria-label={`${t("web_precario_foto")}: ${nomeDe(l)}`}
+                              onChange={(ev) => {
+                                void escolherFoto(l.chave, ev.target.files?.[0]);
+                                ev.target.value = "";
+                              }}
+                            />
                           )}
                           <input
                             className="precario-p1"
@@ -769,6 +871,8 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
                             placeholder={t("web_precario_preco")}
                             maxLength={24}
                             value={l.preco}
+                            aria-invalid={mau1}
+                            aria-describedby={mau1 ? `precario-mau-${l.chave}` : undefined}
                             onChange={(ev) => mudarPreco(l.chave, ev.target.value)}
                           />
                           {e.tamanhos && (
@@ -780,6 +884,8 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
                               placeholder={e.rotulo2.trim() || padroes[1]}
                               maxLength={24}
                               value={l.preco2 ?? ""}
+                              aria-invalid={mau2}
+                              aria-describedby={mau2 ? `precario-mau2-${l.chave}` : undefined}
                               onChange={(ev) => mudarPreco2(l.chave, ev.target.value)}
                             />
                           )}
@@ -788,11 +894,29 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
                             className="precario-tirar"
                             title={t("web_precario_tirar")}
                             aria-label={`${t("web_precario_tirar")}: ${nomeDe(l)}`}
-                            onClick={() => mudar({ linhas: e.linhas.filter((x) => x.chave !== l.chave) })}
+                            onClick={(ev) => tirar(l.chave, ev)}
                           >
                             <Icone nome="fechar" tamanho={16} />
                           </button>
                         </div>
+                        {mau1 && (
+                          <p
+                            id={`precario-mau-${l.chave}`}
+                            className="cor-aviso"
+                            data-testid={`precario-mau-${l.chave}`}
+                          >
+                            {t("err_precario_preco", { car: l.preco.trim() })}
+                          </p>
+                        )}
+                        {mau2 && (
+                          <p
+                            id={`precario-mau2-${l.chave}`}
+                            className="cor-aviso"
+                            data-testid={`precario-mau2-${l.chave}`}
+                          >
+                            {t("err_precario_preco", { car: (l.preco2 ?? "").trim() })}
+                          </p>
+                        )}
                         {iconesAbertos === l.chave && oferta.length > 1 && (
                           <IconesArtigo
                             chave={l.chave}
@@ -1036,11 +1160,11 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
               height={842}
             />
           ) : (
-            <p aria-busy="true">{t("web_precario_a_desenhar")}</p>
+            !precoMau && <p aria-busy="true">{t("web_precario_a_desenhar")}</p>
           )}
-          {erro && (
+          {(precoMau || erro) && (
             <p role="alert" data-testid="precario-erro">
-              {erro}
+              {precoMau ? t("err_precario_preco", { car: precoMau }) : erro}
             </p>
           )}
           {ligacao && (
@@ -1054,6 +1178,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
               className="botao"
               data-testid="precario-pdf"
               disabled={e.linhas.length === 0}
+              {...estado("precario.pdf")}
               onClick={() => void descarregar(api.precarioPdf, "precario.pdf")}
             >
               {t("web_precario_pdf")}
@@ -1063,6 +1188,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
               className="botao secundario"
               data-testid="precario-imagem"
               disabled={e.linhas.length === 0}
+              {...estado("precario.png")}
               onClick={() => void descarregar(api.precarioImagem, "precario.png")}
             >
               {t("web_precario_imagem")}
@@ -1073,7 +1199,8 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
                 className="botao secundario"
                 data-testid="precario-partilhar"
                 disabled={e.linhas.length === 0}
-                onClick={() => void partilharLigacao()}
+                {...estado("partilhar")}
+                onClick={() => void correr("partilhar", partilharLigacao)}
               >
                 {t("web_editor_partilhar")}
               </button>
@@ -1082,15 +1209,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
               type="button"
               className="botao secundario"
               data-testid="precario-recomecar"
-              onClick={() => {
-                try {
-                  localStorage.removeItem(CHAVE);
-                } catch {
-                  /* sem armazenamento */
-                }
-                setE(base(cat, mes));
-                setPesquisa("");
-              }}
+              onClick={() => void recomecar()}
             >
               {t("web_precario_recomecar")}
             </button>

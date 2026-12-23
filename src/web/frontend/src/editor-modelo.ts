@@ -77,13 +77,21 @@ export function elemento(tipo: Tipo, extra: Partial<Elemento> = {}): Elemento {
   return { ...BASE, id: novoId(), tipo, ...extra };
 }
 
+type T = (chave: string) => string;
+
+/** «Texto» na língua do site; em hindi, sem letra no PDF (`core/letras.py`), em inglês. */
+function textoNovo(t: T): string {
+  const texto = t("web_editor_texto");
+  return /\p{Script=Devanagari}/u.test(texto) ? "Text" : texto;
+}
+
 /** Um elemento novo, no meio do desenho e com valores que se veem logo. */
-export function novo(tipo: Tipo, d: Pick<Desenho, "largura" | "altura">): Elemento {
+export function novo(tipo: Tipo, d: Pick<Desenho, "largura" | "altura">, t: T): Elemento {
   const cx = Math.round(d.largura / 2);
   const cy = Math.round(d.altura / 2);
   switch (tipo) {
     case "texto":
-      return elemento("texto", { x: cx - 40, y: cy, texto: "Texto", tamanho: 16 });
+      return elemento("texto", { x: cx - 40, y: cy, texto: textoNovo(t), tamanho: 16 });
     case "retangulo":
       return elemento("retangulo", {
         x: cx - 40,
@@ -103,8 +111,11 @@ export function novo(tipo: Tipo, d: Pick<Desenho, "largura" | "altura">): Elemen
   }
 }
 
-/** Uma rifa com talão, para começar: moldura, talão com o número rodado, título, prémios, data e o número na parte principal. */
-export function modeloComTalao(): Desenho {
+/**
+ * Uma rifa com talão, para começar: moldura, talão com o número rodado, título, prémios, data e o número na parte principal.
+ * Os textos vão para o PDF, por isso saem na língua do site (em hindi, sem letra no PDF, as traduções estão em inglês).
+ */
+export function modeloComTalao(t: T): Desenho {
   return {
     largura: 535,
     altura: 152,
@@ -125,23 +136,23 @@ export function modeloComTalao(): Desenho {
       elemento("texto", {
         x: 84,
         y: 40,
-        texto: "TÍTULO DA RIFA",
+        texto: t("web_editor_ex_titulo"),
         tamanho: 21,
         cor: "#0f6e73",
         negrito: true,
       }),
-      elemento("texto", { x: 84, y: 56, texto: "Associação · Local do evento", tamanho: 9, cor: "#555555" }),
-      elemento("texto", { x: 84, y: 84, texto: "1.º Prémio: …", tamanho: 10, cor: "#222222" }),
-      elemento("texto", { x: 84, y: 98, texto: "2.º Prémio: …", tamanho: 10, cor: "#222222" }),
+      elemento("texto", { x: 84, y: 56, texto: t("web_editor_ex_local"), tamanho: 9, cor: "#555555" }),
+      elemento("texto", { x: 84, y: 84, texto: t("web_editor_ex_premio_1"), tamanho: 10, cor: "#222222" }),
+      elemento("texto", { x: 84, y: 98, texto: t("web_editor_ex_premio_2"), tamanho: 10, cor: "#222222" }),
       elemento("texto", {
         x: 84,
         y: 138,
-        texto: "Sorteio: dd/mm/aaaa",
+        texto: t("web_editor_ex_sorteio"),
         tamanho: 10,
         cor: "#0f6e73",
         negrito: true,
       }),
-      elemento("texto", { x: 392, y: 54, texto: "Nº", tamanho: 11, cor: "#555555" }),
+      elemento("texto", { x: 392, y: 54, texto: t("web_editor_ex_numero"), tamanho: 11, cor: "#555555" }),
       elemento("numero", { x: 412, y: 56, tamanho: 20, cor: "#c2410c" }),
       elemento("numero", { x: 42, y: 112, tamanho: 19, cor: "#c2410c", rot: 90 }),
     ],
