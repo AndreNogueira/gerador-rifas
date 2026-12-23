@@ -38,6 +38,7 @@
   --sombra-visor: 0 0 0 1px var(--t-verde);
 
   // fundo preto-esverdeado com as linhas de varrimento de um CRT (só pintura)
+  --cor-barra: light-dark(#0c2a12, #020603);
   --banda:
     repeating-linear-gradient(0deg, rgb(61 255 110 / 9%) 0 1px, transparent 1px 4px),
     linear-gradient(180deg, light-dark(#0c2a12, #020603), light-dark(#10381a, #07140a));

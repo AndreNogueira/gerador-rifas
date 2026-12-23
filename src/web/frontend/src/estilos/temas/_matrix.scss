@@ -52,6 +52,7 @@
   --deco-pagina-desliza: 0 400px, 90px 600px;
 
   // a faixa: quadrícula de ecrã, linhas de varrimento e um fio verde a brilhar na base
+  --cor-barra: light-dark(#c8f1d1, #00210d);
   --banda:
     repeating-linear-gradient(0deg, rgb(0 0 0 / 14%) 0 1px, transparent 1px 3px),
     linear-gradient(color-mix(in srgb, var(--t-verde) 14%, transparent) 1px, transparent 1px) 0 0 / 26px 26px,

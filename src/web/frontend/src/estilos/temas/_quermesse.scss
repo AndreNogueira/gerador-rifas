@@ -26,6 +26,7 @@
   --filtro-coluna: drop-shadow(0 6px 0 color-mix(in srgb, var(--sombra-cor) 22%, transparent));
 
   // a tenda: riscas vermelhas, lâmpadas e festo por baixo
+  --cor-barra: light-dark(#b3122b, #6e0f27);
   --banda:
     radial-gradient(circle, #fff3b0 0 0.2rem, #ffd23f 0.22rem 0.34rem, rgb(255 210 63 / 35%) 0.36rem 0.62rem, transparent 0.66rem) 0 calc(100% - 1.5rem) / 2.8rem 1.2rem repeat-x,
     repeating-linear-gradient(90deg, light-dark(#b3122b, #6e0f27) 0 2.8rem, light-dark(#d7263d, #92162f) 2.8rem 5.6rem);

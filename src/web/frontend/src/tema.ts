@@ -14,16 +14,39 @@ function lido(): Tema {
   return v === "claro" || v === "escuro" ? v : "auto";
 }
 
+/**
+ * A cor da barra do browser (`theme-color`, Android e app instalada) é a do topo da faixa atrás do cabeçalho (`--cor-barra` de cada
+ * tema). Uma variável CSS devolve o texto tal como foi escrito (`light-dark(...)`): resolve-se numa sonda invisível.
+ */
+export function atualizarCorDaBarra(): void {
+  const meta = document.querySelector('meta[name="theme-color"]');
+  if (!meta || !getComputedStyle(document.documentElement).getPropertyValue("--cor-barra").trim()) return;
+  const sonda = document.createElement("span");
+  sonda.hidden = true;
+  sonda.style.color = "var(--cor-barra)";
+  document.body.appendChild(sonda);
+  const cor = getComputedStyle(sonda).color;
+  sonda.remove();
+  if (cor) meta.setAttribute("content", cor);
+}
+
 export function aplicarTema(tema: Tema): void {
   const raiz = document.documentElement;
   if (tema === "auto")
     raiz.removeAttribute("data-tema"); // segue o sistema (prefers-color-scheme)
   else raiz.setAttribute("data-tema", tema === "claro" ? "light" : "dark");
+  atualizarCorDaBarra();
 }
 
 export function useTema(): [Tema, (t: Tema) => void] {
   const [tema, setTema] = useState<Tema>(lido);
-  useEffect(() => aplicarTema(tema), [tema]);
+  useEffect(() => {
+    aplicarTema(tema);
+    // em automático o sistema pode passar a escuro com a página aberta
+    const sistema = window.matchMedia?.("(prefers-color-scheme: dark)");
+    sistema?.addEventListener?.("change", atualizarCorDaBarra);
+    return () => sistema?.removeEventListener?.("change", atualizarCorDaBarra);
+  }, [tema]);
   const mudar = useCallback((t: Tema) => {
     setTema(t);
     guardarPreferencia("tema", t === "auto" ? null : t);
@@ -47,6 +70,7 @@ function visualLido(): Visual {
 export function aplicarVisual(visual: Visual): void {
   document.documentElement.setAttribute("data-visual", visual);
   definirVisual(visual);
+  atualizarCorDaBarra();
 }
 
 export function useVisual(): [Visual, (v: Visual) => void] {

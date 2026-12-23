@@ -26,6 +26,7 @@
   --peso-numero: 900;
 
   // luzinhas (4 cores), três camadas de neve e o verde-pinheiro por baixo
+  --cor-barra: light-dark(#0a4a2b, #06281a);
   --banda:
     radial-gradient(circle at 1.2rem 50%, #ff4d4d 0 0.26rem, transparent 0.3rem) 0 calc(100% - 2.2rem) / 4.8rem 1rem repeat-x,
     radial-gradient(circle at 2.4rem 50%, #ffd23f 0 0.26rem, transparent 0.3rem) 0 calc(100% - 2.2rem) / 4.8rem 1rem repeat-x,

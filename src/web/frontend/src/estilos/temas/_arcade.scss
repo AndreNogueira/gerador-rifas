@@ -31,6 +31,7 @@
   --filtro-coluna: drop-shadow(5px 5px 0 color-mix(in srgb, var(--sombra-cor) 70%, transparent));
   --sombra-visor: 5px 5px 0 color-mix(in srgb, var(--sombra-cor) 70%, transparent);
 
+  --cor-barra: light-dark(#2a1fb8, #12006e);
   --banda:
     repeating-linear-gradient(0deg, rgb(0 0 0 / 22%) 0 2px, transparent 2px 4px),
     linear-gradient(rgb(255 255 255 / 22%) 1px, transparent 1px) 0 0 / 2.6rem 2.6rem,

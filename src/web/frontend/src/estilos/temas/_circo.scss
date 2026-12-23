@@ -29,6 +29,7 @@
   --filtro-coluna: drop-shadow(0 6px 0 color-mix(in srgb, var(--sombra-cor) 25%, transparent));
 
   // a lona: riscas vermelhas e vinho, com o festo de triângulos recortado por baixo
+  --cor-barra: light-dark(#b50f2a, #7a0b1d);
   --banda:
     repeating-linear-gradient(90deg, light-dark(#b50f2a, #7a0b1d) 0 3rem, light-dark(#8a0c20, #560813) 3rem 6rem);
   --banda-forma: none;
