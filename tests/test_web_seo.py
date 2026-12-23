@@ -213,6 +213,13 @@ def test_agents_md(publico):
     r = publico.get("/agents.md")
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/plain")
     assert f"{URL}/api/v1/docs" in r.text and "X-API-Key" in r.text and "429" in r.text
+    # issues #321: o contacto, o pedido de chave, os tipos aceites, a galeria e a relacao com o robots.txt
+    assert f"{URL}/contacto" in r.text and "/sobre" not in r.text and "gallery" not in r.text.lower()
+    assert f"POST {URL}/api/v1/signup" in r.text and "no self-serve" not in r.text
+    linhas = r.text.splitlines()
+    assert next(x for x in linhas if "<id>/template" in x).endswith("(binary PDF only)")
+    assert "PDF" in next(x for x in linhas if "<id>/digits" in x)
+    assert "crawlers" in r.text and "does not forbid calls made with an API key" in r.text
 
 
 def test_rotas_desconhecidas_sao_404_a_serio_e_nao_se_indexam(publico):
