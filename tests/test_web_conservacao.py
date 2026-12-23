@@ -74,7 +74,7 @@ def test_o_tempo_nas_copias_e_o_pior_caso_das_posicoes_a_serio(com_copias):
         pior = max(pior, (segunda - escrita.get(p, segunda)).days // 7)
         escrita[p] = segunda
         segunda += timedelta(weeks=1)
-    assert pior == legal_conservacao.semanas_na_copia() >= copia.POSICOES
+    assert pior == legal_conservacao.semanas_na_copia() == copia.POSICOES == 8     # também na passagem de ano (com a semana do ano eram 13)
     assert all(max(_numeros(legal_conservacao.paragrafos(lg)["copias"])) == pior for lg in LINGUAS)     # o japonês escreve «1回»
 
 

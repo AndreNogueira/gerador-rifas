@@ -39,8 +39,8 @@ TABELAS: dict[str, tuple[str, str | None] | None] = {
 
 @lru_cache(maxsize=1)
 def semanas_na_copia() -> int:
-    """Quantas semanas, no máximo, passam até uma cópia semanal ser substituída. Mede-se em `copia.posicao` em vez de se supor `copia.POSICOES`: a
-    semana do ano recomeça em janeiro, e na passagem de ano algumas posições ficam mais tempo por substituir."""
+    """Quantas semanas, no máximo, passam até uma cópia semanal ser substituída. Mede-se em `copia.posicao` em vez de se supor `copia.POSICOES`:
+    se um dia a conta das posições mudar, a política continua a dizer a verdade."""
     segunda, ultima, maximo = date(2024, 1, 1), {}, 0
     for _ in range(28 * 53):                                 # 28 anos: o calendário das semanas repete-se
         posicao = copia.posicao(segunda)
