@@ -4,8 +4,14 @@
 
 ## 4.0.0 — 2026-12-19
 
+- Nu kan du [göra dragningen](/sorteio), dela resultatet och ladda ner vinnarkortet.
+- Nu kan du [göra festaffischen](/cartaz), i A4, A3 eller A2.
+- Nu kan du [planera en aktivitetskalender](/calendario-de-atividades), klar att skriva ut.
+- Nu kan du [spara mallen och inställningarna under ett namn](/criar), i ”Mina sparade”.
+- Nu kan du [välja lottens design i ett galleri](/criar), utan att öppna Canva.
+
 ### Nytt
-- **Guide med löst exempel**: ny sida (`/exemplo-de-rifa-resolvido`) med ett fullständigt, verkligt fall från början till slut — en skolas jullotteri, med målet, priset, upplagan, en serie per klass, tre veckors försäljning och dragningen, allt med riktiga siffror.
+- **Guide med löst exempel**: ny sida (`/exemplo-de-rifa-resolvido`) med ett fullständigt, påhittat fall från början till slut — en skolas jullotteri, med målet, priset, upplagan, en serie per klass, tre veckors försäljning och dragningen, allt med konkreta siffror.
 - **Guide «lotteri eller annat sätt»**: ny sida (`/rifa-ou-outra-forma-de-angariar-fundos`) som jämför ett lotteri med kakförsäljning, crowdfunding och extra avgift — insats, avkastning och redovisning för varje metod.
 - **Kampanjlänk på QR-kontrollsidan**: sidan som bekräftar en lotts kod (`/v/<kod>`) visar nu även en länk till webbplatsen, med en inbjudan att skapa ett eget lotteri gratis.
 - **Valfri signatur på lotten**: ny kryssruta (avstängd som standard) som visar webbplatsens adress på en liten rad längst ner på varje lott, så att den som fotograferar eller sparar lotten också hittar generatorn.
@@ -21,7 +27,7 @@
 - **Beställningsblankett för tryckeriet**: ensidig PDF med partiets specifikationer.
 - **Färdigt WhatsApp-meddelande** till köparen, med lottnumret och dragningstiden.
 - **Avstämning av kontantförsäljning** i lönsamhetskalkylatorn.
-- **Lotteri med flera priser**, var och en med eget verifierbart frö.
+- **Lotteri med flera priser**, var och en med en egen verifierbar offentlig kod.
 - **API: självbetjäningsanslutning** till nycklar med liten kvot, utan att kontakta ägaren.
 - **API: callback när partiet är klart**, istället för bara periodisk avfrågning.
 - **API: förfrågningsfönster, idempotensnyckel, kostnadsfri validering, kuponger och etiketter per parti**.
@@ -30,6 +36,11 @@
 - **API-nyckel utan att vänta på någon:** den som begär en nyckel får en kod och hämtar den själv, en enda gång, efter godkännande. Utan konto eller e-post.
 - **Guider med författare och datum:** varje guide anger vem som skrev den och när den uppdaterades.
 - **Ägarens panel:** genererade lotterier per storlek, robotar räknade för sig och en varning när genereringar misslyckas, även om databasen ligger nere.
+- **Dela dragningens resultat:** en knapp skickar numren och länken så att vem som helst kan kontrollera dem.
+- **Blad till kommunen:** guiden om dragningen beskriver metoden på ett blad, att skriva ut och bifoga tillståndsansökan.
+- **Hur många lotter får plats på ett A4-ark:** guiden om antalet lotter har en tabell med flera storlekar.
+- **Canva och Word:** vanliga frågor förklarar hur man numrerar lotter gjorda i de programmen.
+- **Redigeraren i mobilen:** en lista väljer valfritt element på lotten, utan att du behöver träffa det med fingret på bilden.
 
 ### Förbättrat
 - **Handledning och Hjälp slogs samman** till ett enda avsnitt.
@@ -51,6 +62,12 @@
 - **Varning innan exemplet används:** galleriet och affischen frågar innan man går vidare med exempeltexterna när inget har skrivits.
 - **Öppet API:** dagskvoten kommer tillbaka när en sats misslyckas, och i dokumentationen kan man ladda upp filer och få felen förklarade.
 - **Guider för skolor och föreningar:** de anger gränsen på 30 000 nummer, och skolguiden börjar med en sammanfattning av stegen.
+- **Dragningen är lättare att förstå:** ”fröet” heter nu ”offentlig dragningskod”, och att hämta den från drand är första steget.
+- **Frågar innan något raderas:** ”Börja om” och ”Rensa allt” ber om bekräftelse när det finns arbete att förlora.
+- **Nedladdning:** knapparna visar att filen förbereds och laddar inte ner den två gånger.
+- **Delning:** knappen i sidhuvudet skickar sidan du är på, och länkarna öppnas på ditt språk.
+- **Guider länkade till verktygen:** stegen leder till dragningen, redigeraren, kalkylatorn och de andra sidorna.
+- **Tillstånd i Portugal:** vanliga frågor säger att det söks hos kommunen (câmara municipal), med en länk till författningen.
 
 ### Åtgärdat
 - **Galleriets lotter på det valda språket**: ”Nr”, ”Namn:”, ”Tel.:” och exempeltexten kom alltid på portugisiska. Bokstäverna ”Đ”, ”Ď” och ”ď” skrivs inte längre ut som en ruta. Miniatyrerna i designväljaren följer också språket.
@@ -66,6 +83,17 @@
 - **Stor text och mobil:** att trycka i ett fält på iPhone zoomar inte längre sidan, och med dubbel textstorlek behöver man inte dra i sidled.
 - **Tangentbordsnavigering:** fokusramen syns tydligt i sidhuvudet i alla teman, och sidhuvudet bryts inte längre på två rader.
 - **Säkerhetskopian:** innehåller koderna från ”Mina sparade” och designer som delats via länk.
+- **Dragningslänken:** leder alltid till resultatet som visades på skärmen, även om fälten ändras efteråt.
+- **Sessionens filer:** försvinner inte längre efter 30 minuter medan sidan används.
+- **Byta mall när servern är upptagen:** antingen byts allt eller så blir det som förut; de två blandas inte längre.
+- **”Mina sparade”:** sparar alltid det som visas på skärmen och återställer alla inställningar, även QR-koden, signaturen och skärmärkena.
+- **Prislistan:** varnar vid fältet när ett pris inte är giltigt, och att byta tillfälle raderar inte längre artiklar med pris eller foto.
+- **Delad prislista eller design:** att öppna länken raderar inte längre det du höll på med; du kan gå tillbaka till ditt.
+- **Vinnarkortet:** långa priser och nummer klipps inte längre av.
+- **Skärmläsare och tangentbord:** de dragna numren läses upp, och ett foto till en artikel i prislistan läggs till utan mus.
+- **Redigeraren på andra språk:** startmallen visas på webbplatsens språk.
+- **Löst exempel:** guiden säger att fallet är påhittat och uträkningarna stämmer.
+- **Stödsidor:** ändringsloggen fäller ihop äldre versioner, ”Kontakt” anger alltid en väg som fungerar, och ”Sidan hittades inte” leder till startsidan och guiderna.
 
 ## 3.104.0 — 2026-12-04
 

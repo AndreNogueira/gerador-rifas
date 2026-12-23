@@ -3,14 +3,26 @@ import { api, type EntradaChangelog } from "./api";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
 import { textoDoErro } from "./rede";
+import { Ligacao } from "./rota";
 
 /** A última versão da app Windows, descarregada direto do repositório público (só tem o programa, sem código-fonte). */
 export const DESCARGA_WINDOWS =
   "https://github.com/AndreNogueira/gerador-rifas-windows/releases/latest/download/GeradorRifas.exe";
 
-/** O Markdown que os itens usam (**negrito** e `código`), sem HTML: o mesmo que `_em_linha` no `seo.py`. */
+/** Só caminhos do próprio site (o mesmo que `changelog.LIGACAO`). */
+const LIGACAO = /^\[([^\]]+)\]\((\/[a-z0-9-]+(?:\/[a-z0-9-]+)*)\)$/;
+
+/** O Markdown que os itens usam (**negrito**, `código` e ligações internas), sem HTML: o mesmo que `_em_linha` no `seo.py`. */
 function emLinha(texto: string): ReactNode[] {
-  return texto.split(/(\*\*.+?\*\*|`[^`]+`)/).map((parte, i) => {
+  return texto.split(/(\*\*.+?\*\*|`[^`]+`|\[[^\]]+\]\(\/[a-z0-9-]+(?:\/[a-z0-9-]+)*\))/).map((parte, i) => {
+    const ligacao = LIGACAO.exec(parte);
+    if (ligacao)
+      return (
+        // biome-ignore lint/suspicious/noArrayIndexKey: idem
+        <Ligacao key={i} para={ligacao[2] as string}>
+          {ligacao[1]}
+        </Ligacao>
+      );
     if (parte.startsWith("**") && parte.endsWith("**") && parte.length > 4)
       // biome-ignore lint/suspicious/noArrayIndexKey: os pedaços de um texto fixo não mudam de ordem
       return <strong key={i}>{emLinha(parte.slice(2, -2))}</strong>;
@@ -28,6 +40,13 @@ function Versao({ e }: { e: EntradaChangelog }) {
       <h2>
         {t("web_versao", { versao: e.versao })} <time dateTime={e.data}>{e.data}</time>
       </h2>
+      {!!e.resumo?.length && (
+        <ul className="resumo-versao" data-testid={`resumo-${e.versao}`}>
+          {e.resumo.map((i) => (
+            <li key={i}>{emLinha(i)}</li>
+          ))}
+        </ul>
+      )}
       {e.seccoes.map((s) => (
         <div key={s.titulo}>
           <h3>{s.titulo}</h3>

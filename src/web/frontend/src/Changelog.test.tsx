@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
@@ -54,6 +54,29 @@ describe("changelog", () => {
     expect(atual.querySelector("details")).toBeNull();
     expect(screen.getByTestId("versao-2.9.0").querySelector("details")).not.toHaveAttribute("open");
     expect(atual).toHaveAttribute("id", "3.0.0");
+  });
+
+  it("o resumo vem antes das secções, com ligações internas na língua escolhida (#312)", async () => {
+    servidor.resumoDoChangelog = [
+      "Agora pode [fazer o sorteio](/sorteio).",
+      "[fora](//exemplo.org) <b>texto</b>",
+    ];
+    window.history.pushState({}, "", "/changelog#3.0.0");
+    abrir();
+    const resumo = await screen.findByTestId("resumo-3.0.0");
+    expect(within(resumo).getByRole("link", { name: "fazer o sorteio" })).toHaveAttribute("href", "/sorteio");
+    // só caminhos do próprio site viram ligação, e o texto nunca é HTML
+    expect(within(resumo).getAllByRole("link")).toHaveLength(1);
+    expect(resumo.querySelector("b")).toBeNull();
+    const seccao = within(screen.getByTestId("versao-3.0.0")).getByRole("heading", { level: 3 });
+    expect(resumo.compareDocumentPosition(seccao) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(screen.queryByTestId("resumo-2.9.0")).toBeNull();
+    await userEvent.selectOptions(screen.getByTestId("lingua"), "en");
+    await waitFor(() =>
+      expect(screen.getByRole("link", { name: "fazer o sorteio" })).toHaveAttribute("href", "/en/sorteio"),
+    );
+    await userEvent.click(screen.getByRole("link", { name: "fazer o sorteio" }));
+    expect(window.location.pathname).toBe("/en/sorteio");
   });
 
   it("pede o changelog na língua escolhida: em português é o completo, nas outras avisa que é um resumo traduzido", async () => {
