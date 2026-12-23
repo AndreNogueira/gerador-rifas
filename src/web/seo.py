@@ -344,7 +344,7 @@ def _guide_list(lg: str, menos: str = "") -> str:
 
 
 # o guia de um TEMA liga à sua própria ferramenta (não ao gerador): `sorteio` -> `/sorteio`, `precario` -> `/precario`
-# (o mesmo mapa de `Guia.tsx`); os outros guias (por público) continuam a ligar ao gerador (`/`), que é a ferramenta deles.
+# (o mesmo mapa de `Guia.tsx`); os outros guias (por público) ligam ao gerador (`/criar`), que é a ferramenta deles.
 _GUIDE_TOOL: dict[str, tuple[str, str]] = {
     "sorteio": ("/sorteio", "web_sorteio"),
     "precario": ("/precario", "web_precario_titulo"),
@@ -352,7 +352,7 @@ _GUIDE_TOOL: dict[str, tuple[str, str]] = {
 
 
 def _tool_link(nome: str, lg: str) -> str:
-    caminho, chave = _GUIDE_TOOL.get(nome, ("/criar", "app_nome"))
+    caminho, chave = _GUIDE_TOOL.get(nome, ("/criar", "web_lp_cta"))
     return f'<p><a href="{_escaped_path(lg, caminho)}">{html.escape(i18n.traduzir(chave, lg))}</a></p>'
 
 

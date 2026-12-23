@@ -29,7 +29,8 @@ describe("guias «como fazer»", () => {
     expect(guia.querySelectorAll("ol > li")).toHaveLength(5);
     // as dicas, sem a lista «Outros guias» (que aparece quando o servidor responde: contá-la fazia o teste depender de quem chegava primeiro)
     expect(guia.querySelectorAll("ul:not(.lista-guias) > li")).toHaveLength(3);
-    expect(within(guia).getByTestId("guia-gerador")).toHaveAttribute("href", "/");
+    expect(within(guia).getByTestId("guia-gerador")).toHaveAttribute("href", "/criar");
+    expect(within(guia).getByTestId("guia-gerador")).toHaveTextContent("Criar as minhas rifas");
     // o título do separador põe-se num efeito, depois de desenhar o guia: esperar por ele em vez de o ler logo (era a causa de um teste instável)
     await waitFor(() => expect(document.title).toContain("Como fazer uma rifa para a escola"));
   });

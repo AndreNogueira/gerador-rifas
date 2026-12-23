@@ -28,7 +28,7 @@ export const GUIAS: Record<string, string> = {
 
 /**
  * O guia de um TEMA liga à sua própria ferramenta (não ao gerador de rifas): `sorteio` → `/sorteio`, `precario` → `/precario`.
- * Os outros guias (por público) continuam a ligar ao gerador (`/`), que é a ferramenta deles.
+ * Os outros guias (por público) ligam ao gerador (`/criar`), que é a ferramenta deles.
  */
 const FERRAMENTA_DO_GUIA: Record<string, { caminho: string; chave: string }> = {
   sorteio: { caminho: "/sorteio", chave: "web_sorteio" },
@@ -113,8 +113,8 @@ export function Guia({ nome, responsavel }: { nome: string; responsavel: string 
                     {t(ferramenta.chave)}
                   </Ligacao>
                 ) : (
-                  <Ligacao para="/" className="botao" data-testid="guia-gerador">
-                    {t("app_nome")}
+                  <Ligacao para="/criar" className="botao" data-testid="guia-gerador">
+                    {t("web_lp_cta")}
                   </Ligacao>
                 );
               })()}

@@ -552,3 +552,10 @@ def test_o_pedido_de_chave_do_agents_md_e_o_que_as_rotas_fazem(publico):
     dada = publico.post("/api/v1/signup/claim", json=segredo)
     assert dada.status_code == 200 and dada.json()["api_key"].startswith("rk_")           # «returns the key a single time»
     assert publico.post("/api/v1/signup/claim", json=segredo).status_code == 404
+
+
+def test_o_botao_dos_guias_leva_ao_gerador():
+    """#279: o botao principal de um guia por publico vai para `/criar` (com o prefixo da lingua) e diz o que faz."""
+    for lg, destino in (("pt", "/criar"), ("en", "/en/criar")):
+        html_ = seo.ROTAS["/rifas-para-escolas"].corpo(lg)
+        assert f'<a href="{destino}">{i18n.traduzir("web_lp_cta", lg)}</a>' in html_
