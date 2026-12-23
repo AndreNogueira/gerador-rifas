@@ -1,11 +1,14 @@
 """A API pública v1 (`/api/v1`): chaves, quotas, limites e a geração em lote com o motor a sério (itens em fila, descarga, cancelar, apagar)."""
+import asyncio
 import io
 import logging
 import threading
 import time
 import zipfile
 from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures.process import BrokenProcessPool
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -504,6 +507,118 @@ def test_a_espera_pelo_motor_tem_limite(cliente, monkeypatch):
     assert d["items"][0]["state"] == "failed" and "busy" in d["items"][0]["error"]
 
 
+# ------------------------------------------------------------------ a quota do que nao se gerou
+def _gastos(c):
+    return c.get("/api/v1/usage", headers=c.h).json()["used_today_numbers"]
+
+
+def _motor_falso(monkeypatch, *respostas):
+    """Cada geracao gasta uma resposta: `None` gera a serio, uma excecao faz de motor morto, qualquer outra coisa fica a gerar ate ser cancelada."""
+    import web.api_v1 as v1
+    a_serio, fila = v1.rotas._internal_generation, list(respostas)
+
+    async def gerar(serv, s, pasta, args):
+        r = fila.pop(0)
+        if r is None:
+            return await a_serio(serv, s, pasta, args)
+
+        async def correr(*_):
+            try:
+                if isinstance(r, BaseException):
+                    raise r
+                while s.gerar.estado == "a_gerar":
+                    await asyncio.sleep(0.02)
+                return ("cancelado",)
+            finally:
+                serv.motor.geracao = None
+        falso = SimpleNamespace(motor=SimpleNamespace(gerar=correr))
+        return await a_serio(falso, s, pasta, args)
+    monkeypatch.setattr(v1.rotas, "_internal_generation", gerar)
+
+
+def _esperar_item(c, id_, i, estado):
+    for _ in range(100):
+        if c.get(f"/api/v1/batches/{id_}", headers=c.h).json()["items"][i]["state"] == estado:
+            return
+        time.sleep(0.05)
+    raise AssertionError(f"o item {i} nunca ficou {estado}")
+
+
+def test_um_lote_que_falha_por_o_motor_estar_ocupado_devolve_a_quota(cliente, monkeypatch):
+    import web.api_v1 as v1
+    monkeypatch.setattr(v1.config, "api_espera_motor_min", lambda: 0)
+    id_ = _preparar(cliente, _itens((1, 60), (1, 40)))
+    assert cliente.serv.motor.reservar("alguem-do-site")
+    try:
+        assert cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h).status_code == 202
+        assert _gastos(cliente) == 100
+        _esperar(cliente, id_, ("failed",))
+    finally:
+        cliente.serv.motor.geracao = None
+    assert _gastos(cliente) == 0
+
+
+def test_o_motor_morto_a_meio_devolve_a_quota_e_um_lote_parcial_so_paga_o_que_entregou(cliente, monkeypatch):
+    _motor_falso(monkeypatch, BrokenProcessPool(), None, BrokenProcessPool())
+    id_ = _preparar(cliente, _itens((1, 60)))
+    cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h)
+    assert _esperar(cliente, id_)["state"] == "failed" and _gastos(cliente) == 0
+    id_ = _preparar(cliente, _itens((1, 5), (1, 90)))
+    cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h)
+    d = _esperar(cliente, id_)
+    assert [i["state"] for i in d["items"]] == ["done", "failed"] and _gastos(cliente) == 5
+
+
+def test_cancelar_em_fila_devolve_tudo(cliente):
+    id_ = _preparar(cliente, _itens((1, 60), (1, 40)))
+    assert cliente.serv.motor.reservar("alguem-do-site")
+    try:
+        cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h)
+        cliente.post(f"/api/v1/batches/{id_}/cancel", headers=cliente.h)
+        _esperar(cliente, id_, ("cancelled",))
+    finally:
+        cliente.serv.motor.geracao = None
+    assert _gastos(cliente) == 0
+
+
+@pytest.mark.parametrize("como", ["cancel", "delete"])
+def test_interromper_a_meio_paga_o_item_que_estava_a_gerar_e_devolve_os_outros(cliente, monkeypatch, como):
+    _motor_falso(monkeypatch, "a gerar")
+    id_ = _preparar(cliente, _itens((1, 30), (1, 70)))
+    cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h)
+    _esperar_item(cliente, id_, 0, "running")
+    if como == "cancel":
+        cliente.post(f"/api/v1/batches/{id_}/cancel", headers=cliente.h)
+        _esperar(cliente, id_, ("cancelled",))
+    else:
+        assert cliente.delete(f"/api/v1/batches/{id_}", headers=cliente.h).status_code == 204
+    assert _gastos(cliente) == 30
+
+
+def test_a_quota_devolve_se_ao_dia_em_que_se_gastou(tmp_path):
+    agora = [1_800_000_000.0]
+    ch = chaves_api.Chaves(caminho=tmp_path / "k.sqlite3", relogio=lambda: agora[0])
+    info, _ = ch.criar("a", 100)
+    ontem = ch.hoje()
+    ch.consumir(info, 80, ontem)
+    agora[0] += 86400
+    ch.consumir(info, 50)
+    ch.devolver(info, 30, ontem, 0)
+    assert ch.uso_por_dia(ontem) == [(ontem, 50, 1, 1), (ontem + 1, 50, 1, 1)]            # o lote continua a contar como pedido
+
+
+def test_sem_base_a_devolucao_falha_mas_o_lote_acaba(cliente, monkeypatch):
+    _motor_falso(monkeypatch, BrokenProcessPool())
+
+    def sem_base(*_):
+        raise OSError("sem base")
+    monkeypatch.setattr(cliente.serv.chaves, "devolver", sem_base)
+    id_ = _preparar(cliente, _itens((1, 5)))
+    cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h)
+    assert _esperar(cliente, id_)["state"] == "failed"
+    assert "quota_por_devolver" in repr(cliente.serv.metricas._eventos)
+
+
 def test_apagar_um_lote_a_correr_liberta_o_motor(cliente):
     id_ = _preparar(cliente, _itens((1, 900)))                                         # demora o suficiente
     cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h)
@@ -584,6 +699,8 @@ def test_chaves_e_quotas_no_postgres():
     assert ch.consumir(info, 40) and not ch.consumir(info, 1)
     ch.devolver(info, 40)
     assert ch.uso_hoje(info) == (60, 1)
+    ch.devolver(info, 10, ch.hoje(), 0)
+    assert ch.uso_hoje(info) == (50, 1)
     assert ch.revogar(info.id) and not ch.revogar(info.id) and ch.autenticar(chave) is None
     assert chave.encode() not in repr(ch._executar("SELECT * FROM api_chaves")).encode()           # so o hash na base
 

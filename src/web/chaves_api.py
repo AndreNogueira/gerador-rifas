@@ -126,22 +126,25 @@ class Chaves(BaseSql):
             self._cache[h] = (info, agora + CACHE_S)
         return info
 
-    def consumir(self, info: InfoChave, numeros: int) -> bool:
-        """Gasta `numeros` da quota de hoje de forma atomica. False (e nada se gasta) se passaria da quota."""
+    def hoje(self) -> int:
+        """O dia UTC (desde 1970) a que se desconta a quota."""
+        return _dia(self._relogio())
+
+    def consumir(self, info: InfoChave, numeros: int, dia: int | None = None) -> bool:
+        """Gasta `numeros` da quota do `dia` (por omissao hoje) de forma atomica. False (e nada se gasta) se passaria da quota."""
         if numeros > info.quota:
             return False
-        dia = _dia(self._relogio())
         linhas = self._executar(
             "INSERT INTO api_uso(chave_id, dia, numeros, lotes) VALUES (%s, %s, %s, 1) ON CONFLICT (chave_id, dia) DO UPDATE "
             "SET numeros = api_uso.numeros + EXCLUDED.numeros, lotes = api_uso.lotes + 1 WHERE api_uso.numeros + EXCLUDED.numeros <= %s RETURNING numeros",
-            (info.id, dia, numeros, info.quota))
+            (info.id, self.hoje() if dia is None else dia, numeros, info.quota))
         return bool(linhas)
 
-    def devolver(self, info: InfoChave, numeros: int) -> None:
-        """Desfaz um `consumir` (o lote nao chegou a arrancar)."""
-        dia = _dia(self._relogio())
-        self._executar("UPDATE api_uso SET numeros = CASE WHEN numeros >= %s THEN numeros - %s ELSE 0 END, lotes = CASE WHEN lotes > 0 THEN lotes - 1 ELSE 0 END "
-                       "WHERE chave_id = %s AND dia = %s", (numeros, numeros, info.id, dia))
+    def devolver(self, info: InfoChave, numeros: int, dia: int | None = None, lotes: int = 1) -> None:
+        """Desfaz (parte de) um `consumir`, no `dia` em que se gastou: um lote pode acabar ja depois da meia-noite. `lotes=0` se o lote chegou a arrancar
+        (continua a contar como pedido, so se devolvem numeros)."""
+        self._executar("UPDATE api_uso SET numeros = CASE WHEN numeros >= %s THEN numeros - %s ELSE 0 END, lotes = CASE WHEN lotes >= %s THEN lotes - %s ELSE 0 END "
+                       "WHERE chave_id = %s AND dia = %s", (numeros, numeros, lotes, lotes, info.id, self.hoje() if dia is None else dia))
 
     def uso_por_dia(self, desde_dia: int) -> list[tuple[int, int, int, int]]:
         """`(dia UTC desde 1970, numeros, lotes, chaves usadas)` de cada dia a partir de `desde_dia`, somando todas as chaves (para o painel)."""

@@ -201,17 +201,19 @@ class ItemEstado:
     erro: tuple | None = None
     feitas: int = 0
     total: int = 0
+    gasto: bool = False                              # os numeros deste item contam para a quota (ver `_correr_item`)
 
 
 @dataclass
 class Lote:
     id: str
     chave: str
+    info: InfoChave
     sessao: str
     itens: list[ItemEstado]
     fase: str = "preparing"                          # preparing | running | finished
     cancelar: bool = False
-    consumido: int = 0
+    dia_quota: int = 0                               # o dia (UTC) em que a quota foi gasta: e a esse que se devolve
     tarefa: asyncio.Task | None = None
     criado: float = field(default_factory=time.time)
     callback_url: str = ""
@@ -389,6 +391,14 @@ async def _correr_item(serv: rotas.Servico, lote: Lote, s, pasta: Path, i: int, 
         (pasta / f).unlink(missing_ok=True)
     s.gerar = rotas.Geracao(estado="a_gerar", nome=it.item.name)
     it.estado = "running"
+    try:
+        await _gerar_item(serv, s, pasta, i, it)
+    finally:                                                       # tambem quando o lote e apagado a meio (a tarefa e cancelada)
+        # So nao se paga o que falhou por si. Um item interrompido por quem o pediu paga-se: senao, arrancar e cancelar em ciclo usava o motor de graca.
+        it.gasto = it.entrega is not None or lote.cancelar
+
+
+async def _gerar_item(serv: rotas.Servico, s, pasta: Path, i: int, it: ItemEstado) -> None:
     t0 = time.perf_counter()
     await rotas._internal_generation(serv, s, pasta, it.args)         # liberta a vez do motor no fim (Motor.gerar)
     g = s.gerar
@@ -408,6 +418,18 @@ async def _correr_item(serv: rotas.Servico, lote: Lote, s, pasta: Path, i: int, 
     else:
         it.estado, it.erro = "failed", g.erro or ("exc", "unknown error")
     serv.metricas.evento("api_geracao", it.estado, v1=time.perf_counter() - t0, v2=it.numeros)
+
+
+async def _devolver_quota(serv: rotas.Servico, lote: Lote) -> None:
+    """Devolve a quota dos itens que nao se pagam: os que falharam e os que nem chegaram a comecar."""
+    numeros = sum(it.numeros for it in lote.itens if not it.gasto)
+    if not numeros:
+        return
+    try:
+        await asyncio.to_thread(serv.chaves.devolver, lote.info, numeros, lote.dia_quota, 0)
+        serv.metricas.evento("api_v1", "quota_devolvida", v2=numeros)
+    except Exception:  # noqa: BLE001 - sem base o lote acaba na mesma; fica a marca nas metricas
+        serv.metricas.evento("api_v1", "quota_por_devolver", v2=numeros)
 
 
 async def _entregar_callback(serv: rotas.Servico, lote: Lote, s, pasta: Path) -> None:
@@ -434,11 +456,14 @@ async def _correr_lote(serv: rotas.Servico, lote: Lote, s, pasta: Path) -> None:
         for it in lote.itens:
             if it.estado in ("pending", "queued", "running"):
                 it.estado = "cancelled"
-        lote.fase = "finished"
-        if lote.callback_url:                                      # nunca atrasa o fim visivel do lote (tarefa a parte)
-            tarefa = asyncio.create_task(_entregar_callback(serv, lote, s, pasta))
-            _tarefas_callback.add(tarefa)
-            tarefa.add_done_callback(_tarefas_callback.discard)
+        try:
+            await _devolver_quota(serv, lote)                      # antes do fim visivel: quem ve `failed` ja encontra a quota reposta
+        finally:
+            lote.fase = "finished"
+            if lote.callback_url:                                  # nunca atrasa o fim visivel do lote (tarefa a parte)
+                tarefa = asyncio.create_task(_entregar_callback(serv, lote, s, pasta))
+                _tarefas_callback.add(tarefa)
+                tarefa.add_done_callback(_tarefas_callback.discard)
 
 
 # ====================================================================== a aplicacao
@@ -508,7 +533,7 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
         if s is None:
             raise rotas._busy(lg)
         pasta = serv.sessoes.pasta(s)
-        lote = Lote(id=secrets.token_urlsafe(12), chave=info.id, sessao=s.id, itens=itens, callback_url=corpo.callback_url)
+        lote = Lote(id=secrets.token_urlsafe(12), chave=info.id, info=info, sessao=s.id, itens=itens, callback_url=corpo.callback_url)
         todos.criar(lote)
         if chave_idem:
             todos.registar_idem(info.id, chave_idem, lote.id)
@@ -566,7 +591,10 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
 
     @api.post("/batches/{id_}/start", response_model=BatchOut, status_code=202, tags=["batches"], summary="Start generating")
     async def arrancar(id_: str, request: Request, info: InfoChave = Depends(chave_atual), todos: Lotes = Depends(lotes), lg: str = Depends(lingua)) -> BatchOut:
-        """Validates every item against the template, spends the daily quota and queues the batch. Poll `GET /batches/{id}`."""
+        """Validates every item against the template, spends the daily quota and queues the batch. Poll `GET /batches/{id}`.
+
+        The numbers of the items that fail or never start are given back when the batch ends. An item that you interrupt (cancel or delete) while it is
+        being generated is still charged."""
         lote, s, pasta = _lote(id_, info, serv, todos)
         if lote.fase != "preparing":
             raise ErroApi(409, "The batch already started.", "aviso")
@@ -579,29 +607,30 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
                 raise ErroApi(e.estado, f"[items/{i}] {e.texto}", e.tipo) from None
             it.args = rotas.generation_arguments(pasta, s, it.campos, tr, None)
         total = sum(it.numeros for it in lote.itens)
+        lote.dia_quota = serv.chaves.hoje()
         lote.fase = "running"                                       # reserva o lote ANTES de esperar pela base: dois `start` seguidos nao gastam a quota duas vezes
         try:
-            coube = await asyncio.to_thread(serv.chaves.consumir, info, total)
+            coube = await asyncio.to_thread(serv.chaves.consumir, info, total, lote.dia_quota)
         except BaseException:
             lote.fase = "preparing"
             raise
         if todos.obter(id_, info.id) is None or serv.sessoes.obter(s.id) is None:      # apagado enquanto se esperava
             if coube:
-                await asyncio.to_thread(serv.chaves.devolver, info, total)
+                await asyncio.to_thread(serv.chaves.devolver, info, total, lote.dia_quota)
             raise ErroApi(404, "Batch not found.", "erro")
         if not coube:
             lote.fase = "preparing"
             usados, _ = await asyncio.to_thread(serv.chaves.uso_hoje, info)
             serv.metricas.evento("api_v1", "quota")
             raise ErroApi(429, f"Daily quota exceeded: {usados} of {info.quota} numbers used today, this batch needs {total}.", "aviso")
-        lote.consumido = total
         lote.tarefa = s.tarefa = asyncio.create_task(_correr_lote(serv, lote, s, pasta))
         serv.metricas.evento("api_v1", "lote_arrancado", v2=total)
         return _vista(lote, s, pasta, lg)
 
     @api.post("/batches/{id_}/cancel", response_model=BatchOut, tags=["batches"], summary="Cancel the batch")
     async def cancelar(id_: str, info: InfoChave = Depends(chave_atual), todos: Lotes = Depends(lotes), lg: str = Depends(lingua)) -> BatchOut:
-        """Stops the running item and skips the rest. What was already generated stays available until you delete the batch."""
+        """Stops the running item and skips the rest. What was already generated stays available until you delete the batch. The quota of the skipped
+        items is given back; the running item is charged."""
         lote, s, pasta = _lote(id_, info, serv, todos)
         if lote.fase == "running":
             lote.cancelar = True
@@ -609,15 +638,18 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
         return _vista(lote, s, pasta, lg)
 
     @api.delete("/batches/{id_}", status_code=204, tags=["batches"], summary="Delete the batch and its files")
-    def apagar(id_: str, info: InfoChave = Depends(chave_atual), todos: Lotes = Depends(lotes)) -> Response:
+    async def apagar(id_: str, info: InfoChave = Depends(chave_atual), todos: Lotes = Depends(lotes)) -> Response:
+        """Stops the batch if it is running and deletes everything. The quota follows the same rule as `cancel`."""
         lote = todos.obter(id_, info.id)
         if lote is not None:
+            lote.cancelar = True                                    # antes de matar o motor: o item interrompido tem de contar como cancelado
             s = serv.sessoes.obter(lote.sessao)
             if s is not None and s.a_correr and serv.motor.geracao == s.id:
                 serv.motor.reiniciar()                              # o processo esta a gerar para este lote: matar e recriar
-            lote.cancelar = True
             serv.sessoes.apagar(lote.sessao)
             todos.remover(id_)
+            if lote.tarefa is not None:
+                await asyncio.wait({lote.tarefa}, timeout=5)        # a resposta so sai com a quota ja acertada (se a base responder a tempo)
         return Response(status_code=204)
 
     def _transferir(e: saida.Entrega, nome: str | None = None) -> StreamingResponse:

@@ -61,6 +61,21 @@ Estados do lote: `waiting_files` → `ready` → `running` (`cancelling`) → `d
 Estados de cada item: `pending`, `queued` (à espera da vez do motor), `running`, `done`, `errors`, `failed`, `cancelled`.
 Fica de fora, por agora: logótipo e QR de verificação por item (só no site e na app Windows).
 
+## Quando é que a quota se gasta
+
+O `start` desconta logo todos os números do lote (é o que impede dois lotes ao mesmo tempo de passarem da quota). Quando o lote acaba, devolve-se o que não
+se deve pagar, no dia (UTC) em que foi descontado:
+
+| Item | Conta para a quota? |
+|---|---|
+| `done` ou `errors` (há ficheiros para descarregar) | sim |
+| `failed` (motor ocupado demasiado tempo, motor morto, erro interno, nenhum PDF passou a verificação) | não |
+| `cancelled` antes de começar (à espera da vez ou ainda por chegar a ele) | não |
+| interrompido **enquanto estava a ser gerado**, com `cancel` ou `DELETE` | **sim**: senão, arrancar e cancelar em ciclo usava o motor de graça |
+
+A devolução faz-se antes de o lote aparecer como acabado, por isso `GET /usage` já está certo quando o estado é final. Se o servidor reiniciar a meio de um
+lote (os lotes vivem em memória) ou a base de dados não responder nesse momento, não há devolução.
+
 ## Validar sem gastar quota (`dry_run`)
 
 `POST /batches?dry_run=true` valida os itens (nome, intervalo, prefixos, tetos) e devolve `{"dry_run": true, "items": [...], "numbers_total": N}` —
