@@ -182,6 +182,15 @@ select {
     box-shadow: var(--campo-anel), var(--campo-anel-foco);
   }
 }
+// o iOS Safari amplia o ecrã ao focar um campo com letra abaixo de 16 px: nenhum controlo herda os 0.88rem do `label`
+input:is([type], :not([type])),
+select,
+textarea {
+  font-size: 1rem;
+}
+textarea {
+  font-family: inherit;
+}
 input[type="checkbox"] {
   flex: none; // sem isto o `.opcao` esticava-o a toda a largura e a caixa ficava longe do texto
   width: 1.2rem;

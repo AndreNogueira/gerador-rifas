@@ -454,8 +454,7 @@
       width: 100%;
       min-height: 44px;
       padding: 0 2.2rem 0 10px;
-      font: inherit;
-      font-size: 0.95rem;
+      font-family: inherit;
       font-weight: 600;
       border-radius: 9px;
     }
@@ -480,7 +479,6 @@
     background: transparent;
     color: var(--pilula-texto);
     font-weight: 600;
-    font-size: 0.92rem;
     border-radius: 0;
     box-shadow: none;
 
