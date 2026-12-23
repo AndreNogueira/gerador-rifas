@@ -270,6 +270,18 @@
     display: grid;
     gap: 8px;
   }
+  .sorteados > button {
+    justify-self: start;
+  }
+  // um prémio por linha: campo, «Obter o código do drand» e «Remover», alinhados pela base do campo
+  .premios-independentes {
+    display: grid;
+    gap: 12px;
+
+    .linha {
+      align-items: end;
+    }
+  }
   ol {
     margin: 0;
     padding-left: 2rem;

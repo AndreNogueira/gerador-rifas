@@ -5,14 +5,15 @@ dúvidas, uma simulação), por isso o texto di-lo e nunca promete que a câmara
 
 EXEMPLO = {"de": 1, "ate": 100, "quantos": 3, "codigo": "semente-um", "numeros": (29, 38, 74)}
 
-# o algoritmo de `core/sorteio.py` sem as validações: corre sozinho, só com a biblioteca do Python
+# o algoritmo de `core/sorteio.py` sem as validações: corre sozinho, só com a biblioteca do Python (sem chavetas: no HTML estático seriam um marcador por preencher)
 CODIGO = '''\
 from hashlib import sha256
 
 def abaixo_de(m, codigo, i):
     j = 0
     while True:
-        resumo = sha256(f"{codigo}:{i}:{j}".encode()).digest()
+        texto = codigo + ":" + str(i) + ":" + str(j)
+        resumo = sha256(texto.encode("utf-8")).digest()
         x = int.from_bytes(resumo[:8], "big")
         if x < 2**64 - 2**64 % m:
             return x % m
