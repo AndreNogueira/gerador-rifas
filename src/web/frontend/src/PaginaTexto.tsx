@@ -22,9 +22,6 @@ export function PaginaTexto({ nome }: { nome: string }) {
       ativo = false;
     };
   }, [nome, lingua]);
-  useEffect(() => {
-    if (pagina) document.title = `${pagina.titulo} | ${t("app_nome")}`; // o título do separador acompanha a língua da página
-  }, [pagina, t]);
   return (
     <div className="pagina">
       <section className="cartao texto-pagina" data-testid={`pagina-${nome}`}>

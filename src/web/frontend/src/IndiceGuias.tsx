@@ -50,9 +50,6 @@ export function ListaDeGuias({ guias }: { guias: GuiaNaLista[] }) {
 export function IndiceGuias() {
   const { t } = useI18n();
   const { guias, fraseLimite, erro } = useGuias();
-  useEffect(() => {
-    document.title = `${t("web_comofazer_titulo")} | ${t("app_nome")}`;
-  }, [t]);
   return (
     <div className="pagina">
       <AjudaAbas />
@@ -64,8 +61,8 @@ export function IndiceGuias() {
         {guias && <ListaDeGuias guias={guias} />}
         {fraseLimite && <p>{fraseLimite}</p>}
         <p className="guia-ligacoes">
-          <Ligacao para="/" className="botao" data-testid="indice-gerador">
-            {t("app_nome")}
+          <Ligacao para="/criar" className="botao" data-testid="indice-gerador">
+            {t("web_lp_cta")}
           </Ligacao>
           <Ligacao para="/glossario-de-rifas" className="botao secundario" data-testid="indice-glossario">
             {t("web_glossario")}

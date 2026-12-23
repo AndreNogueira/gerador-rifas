@@ -24,9 +24,6 @@ export function Glossario() {
       ativo = false;
     };
   }, [lingua]);
-  useEffect(() => {
-    if (dados) document.title = `${dados.titulo} | ${t("app_nome")}`;
-  }, [dados, t]);
   return (
     <div className="pagina">
       <article className="cartao texto-pagina guia" data-testid="glossario">
