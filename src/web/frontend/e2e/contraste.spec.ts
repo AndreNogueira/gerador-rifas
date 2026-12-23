@@ -35,6 +35,7 @@ const PAGINAS = [
   "/comentarios",
   "/opiniao",
   "/reportar-problema",
+  "/calculadora-de-rifa",
 ] as const;
 
 async function abrir(page: Page, caminho: string, tema: string, modo: string) {
@@ -70,6 +71,18 @@ for (const tema of TEMAS) {
           await page.getByTestId("precario-inv-nome").fill("fichas");
           await expect(page.getByTestId("vales-previa")).toBeVisible();
           await expect(page.getByTestId("precario-previa-img")).toBeVisible(); // a do preçário também empurra os botões por baixo dela
+        }
+        if (caminho === "/calculadora-de-rifa") {
+          // com valores escritos: as duas caixas de resultados, o aviso de prejuízo, a diferença e um campo por perceber
+          await page.getByTestId("calc-custo-premios").fill("1.300");
+          await page.getByTestId("calc-preco-bilhete").fill("2");
+          await page.getByTestId("calc-n-bilhetes").fill("500");
+          await page.getByTestId("calc-outros-custos").fill("40");
+          await page.getByTestId("reconciliar-preco-bilhete").fill("2");
+          await page.getByTestId("reconciliar-vendidos").fill("10");
+          await page.getByTestId("reconciliar-entregue").fill("abc");
+          await expect(page.getByTestId("calc-aviso")).toBeVisible();
+          await expect(page.getByTestId("reconciliar-entregue-erro")).toBeVisible();
         }
         const m = await medirContraste(page);
         medidos += m.medidos;
@@ -112,6 +125,104 @@ for (const tema of TEMAS) {
       }
       info.annotations.push({ type: "medidos", description: `${medidos} elementos de texto medidos` });
       expect(medidos, "tem de medir muitos elementos (senão o teste não prova nada)").toBeGreaterThan(80);
+      expect(falhas, falhas.join("\n")).toEqual([]);
+    });
+  }
+}
+
+/** O contraste do contorno de foco contra os píxeis à volta do elemento (WCAG 1.4.11: pelo menos 3:1). */
+async function contrasteDoFoco(page: Page, seletor: string) {
+  const alvo = page.locator(seletor).first();
+  await alvo.focus(); // depois de um Tab, o foco dado por código também conta como `:focus-visible`
+  const contorno = await alvo.evaluate((el) => {
+    const comContorno = el.closest(".seletor") ?? el; // nos seletores o contorno é o da pílula (`:focus-within`)
+    const s = getComputedStyle(comContorno);
+    const r = comContorno.getBoundingClientRect();
+    return {
+      cor: s.outlineColor,
+      estilo: s.outlineStyle,
+      largura: Number.parseFloat(s.outlineWidth),
+      distancia: Number.parseFloat(s.outlineOffset),
+      caixa: { x: r.x, y: r.y, l: r.width, a: r.height },
+    };
+  });
+  expect(contorno.estilo, `${seletor}: sem contorno`).not.toBe("none");
+  // mede-se contra a faixa: o elemento esconde-se, para os seus relevos e sombras não contarem como fundo
+  await alvo.evaluate((el) => {
+    (el as HTMLElement).blur();
+    (el.closest(".seletor") ?? el).setAttribute("style", "visibility: hidden");
+  });
+  const folga = Math.ceil(contorno.distancia + contorno.largura);
+  const { x, y, l, a } = contorno.caixa;
+  const png = await page.screenshot({
+    animations: "disabled",
+    clip: { x: x - folga, y: y - folga, width: l + 2 * folga, height: a + 2 * folga },
+  });
+  await alvo.evaluate((el) => (el.closest(".seletor") ?? el).removeAttribute("style"));
+  return page.evaluate(
+    async ({ dados, cor, anel }) => {
+      const img = new Image();
+      img.src = `data:image/png;base64,${dados}`;
+      await img.decode();
+      const c = document.createElement("canvas");
+      c.width = img.width;
+      c.height = img.height;
+      const ctx = c.getContext("2d", { willReadFrequently: true }) as CanvasRenderingContext2D;
+      ctx.drawImage(img, 0, 0);
+      // a cor computada (rgb, color(), color-mix…) passa a RGB pintando-a num canvas
+      const um = document.createElement("canvas").getContext("2d") as CanvasRenderingContext2D;
+      um.fillStyle = cor;
+      um.fillRect(0, 0, 1, 1);
+      const lum = (p: Uint8ClampedArray) => {
+        const f = (v: number) => (v / 255 <= 0.03928 ? v / 255 / 12.92 : ((v / 255 + 0.055) / 1.055) ** 2.4);
+        return 0.2126 * f(p[0] ?? 0) + 0.7152 * f(p[1] ?? 0) + 0.0722 * f(p[2] ?? 0);
+      };
+      const doContorno = lum(um.getImageData(0, 0, 1, 1).data);
+      const fundo: number[] = [];
+      for (let py = 0; py < c.height; py++)
+        for (let px = 0; px < c.width; px++)
+          if (px < anel || py < anel || px >= c.width - anel || py >= c.height - anel)
+            fundo.push(lum(ctx.getImageData(px, py, 1, 1).data));
+      fundo.sort((p, q) => p - q);
+      const racio = (f: number) => (Math.max(f, doContorno) + 0.05) / (Math.min(f, doContorno) + 0.05);
+      // os percentis 10 e 90 ignoram os pontos soltos das texturas das faixas
+      return Math.min(
+        racio(fundo[Math.floor(fundo.length * 0.1)] ?? 0),
+        racio(fundo[Math.floor(fundo.length * 0.9)] ?? 0),
+      );
+    },
+    { dados: png.toString("base64"), cor: contorno.cor, anel: Math.ceil(contorno.largura) },
+  );
+}
+
+// o que fica sobre a faixa atrás do cabeçalho: o nome, as pílulas, os seletores e as abas da ajuda
+const SOBRE_A_FAIXA = [
+  ".topo .marca",
+  "[data-testid=nav-aprender]",
+  "[data-testid=nav-comentarios]",
+  "[data-testid=partilhar-abrir-topo]",
+  "[data-testid=lingua]",
+  "[data-testid=nav-burger]",
+  ".abas-ajuda a[aria-current=page]",
+  ".abas-ajuda a:not([aria-current])",
+];
+
+for (const tema of TEMAS) {
+  for (const modo of MODOS) {
+    test(`contraste do foco sobre a faixa: ${tema} (${modo})`, async ({ page }) => {
+      await page.setViewportSize({ width: 1920, height: 900 }); // tudo à vista no cabeçalho
+      await abrir(page, "/tutorial", tema, modo);
+      await page.keyboard.press("Tab");
+      const falhas: string[] = [];
+      let medidos = 0;
+      for (const seletor of SOBRE_A_FAIXA) {
+        // nos temas com letras largas algum item passa para o menu «hambúrguer» (e então é este que se mede)
+        if (!(await page.locator(seletor).first().isVisible())) continue;
+        medidos++;
+        const r = await contrasteDoFoco(page, seletor);
+        if (r < 3) falhas.push(`${seletor}  ${r.toFixed(2)} < 3`);
+      }
+      expect(medidos).toBeGreaterThanOrEqual(6);
       expect(falhas, falhas.join("\n")).toEqual([]);
     });
   }

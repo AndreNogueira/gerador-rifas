@@ -552,6 +552,7 @@ T = {
     "web_calc_lucro_percentagem": "Lợi nhuận khi bán {pct}%",
     "web_calc_aviso_prejuizo": "Dù bán hết, các số này vẫn lỗ: hãy tăng giá, bán nhiều vé hơn hoặc giảm chi phí.",
     "web_calc_como": "Mọi phép tính diễn ra ngay trên trình duyệt của bạn: không số liệu nào được gửi lên máy chủ.",
+    "web_calc_valor_invalido": "Không đọc được giá trị này. Hãy nhập, ví dụ: {exemplo}.",
     "tut_f_calculadora_t": "Máy tính lợi nhuận",
     "tut_f_calculadora_b": "Trước khi quyết định giá vé, hãy tính xem vé số có thể mang lại bao nhiêu: nhập chi phí giải thưởng, chi phí khác (in ấn, v.v.), giá vé và số vé bạn dự kiến bán được. Xem ngay doanh thu, lợi nhuận và số vé cần bán chỉ để trang trải chi phí. {onde}",
     "tut_f_reconciliar_t": "Đối soát tiền bán vé",

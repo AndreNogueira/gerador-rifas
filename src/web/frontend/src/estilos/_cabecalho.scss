@@ -454,8 +454,7 @@
       width: 100%;
       min-height: 44px;
       padding: 0 2.2rem 0 10px;
-      font: inherit;
-      font-size: 0.95rem;
+      font-family: inherit;
       font-weight: 600;
       border-radius: 9px;
     }
@@ -468,7 +467,7 @@
   padding-block: 0;
 
   &:focus-within {
-    outline: 2px solid var(--nav-ativo);
+    outline: 3px solid var(--foco-faixa);
     outline-offset: 2px;
   }
   select {
@@ -480,7 +479,6 @@
     background: transparent;
     color: var(--pilula-texto);
     font-weight: 600;
-    font-size: 0.92rem;
     border-radius: 0;
     box-shadow: none;
 
@@ -493,14 +491,28 @@
     background: #fff;
   }
 }
+// a língua: globo e código à vista; o `select` fica transparente por cima da pílula toda (a lista continua com os nomes completos)
+.seletor-lingua {
+  position: relative;
+  padding-block: 8px; // a altura das outras pílulas (o `select` já não a dá); em ecrãs de toque valem os 44 px de `_base.scss`
+  cursor: pointer;
+
+  select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+}
 // o seletor de língua mostra o nome nativo de cada uma (p.ex. «Tiếng Việt», «Čeština»): usa a letra do sistema em vez
 // da `--fonte-controlos` (a Bricolage Grotesque da marca) para não obrigar o browser a ir buscar os subconjuntos de
 // glifos latin-ext/vietnamese só para os mostrar nesta lista — um atraso no LCP e, por vezes, um salto de layout
 // (CLS) quando esses subconjuntos chegam tarde, apontado por uma auditoria externa de desempenho (não medido nos
 // testes deste repositório). Só este seletor: os outros (visual, tema) e os botões ficam com a letra da marca.
-// (e o do medidor, que tem de sair com a mesma largura: com outra letra a conta falhava e o cabeçalho partia para duas linhas)
 .seletor select[data-testid="lingua"],
-.cluster-medidor [data-item="lingua"] select,
 .menu-burger .seletor-menu select[data-testid="burger-lingua"] {
   font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
 }
@@ -528,6 +540,7 @@
 }
 .pagina {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   max-width: none; // as páginas de texto (guias, tutorial, termos…) ocupam a largura do conteúdo
 
