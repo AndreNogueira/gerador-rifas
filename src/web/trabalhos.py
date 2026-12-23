@@ -24,6 +24,8 @@ from pathlib import Path
 import core
 from core import entradas, escolha_folha, i18n
 
+from . import observabilidade
+
 
 class Ocupado(Exception):
     """O motor esta a gerar para alguem (ou ha pedidos a mais em fila): tentar de novo daqui a pouco."""
@@ -36,14 +38,23 @@ _CACHE: dict = {"chave": None, "prep": None}          # SO existe dentro do proc
 
 # ====================================================================== dentro do processo de trabalho
 def _erro(e: BaseException) -> tuple:
-    """Uma excecao como tuplo simples (viaja pelo pickle): ("cancelado",) | ("alg", chave, params, info) | ("erro", chave, params) | ("exc", texto)."""
+    """Uma excecao como tuplo simples (viaja pelo pickle): ("cancelado",) | ("alg", chave, params, info) | ("erro", chave, params) |
+    ("exc", id, classe, sitio). O texto da excecao fica aqui: pode trazer um caminho do servidor ou o nome de um ficheiro. O utilizador ve so o `id`."""
     if isinstance(e, core.Cancelado):
         return ("cancelado",)
     if isinstance(e, core.ErroAlgarismos):
-        return ("alg", e.chave, dict(e.params), e.info)
+        return ("alg", e.chave, _params(e), e.info)
     if isinstance(e, core.ErroRifas):
-        return ("erro", e.chave, dict(e.params))
-    return ("exc", f"{type(e).__name__}: {e}")
+        return ("erro", e.chave, _params(e))
+    return ("exc", observabilidade.novo_id(), type(e).__name__, observabilidade.onde(e))
+
+
+def _params(e: core.ErroRifas) -> dict:
+    """Os parametros da mensagem, sem o texto de um erro do sistema (`[Errno 28] …: '/pasta/do/servidor/…'`): fica so o motivo, sem o caminho."""
+    params, causa = dict(e.params), e.__cause__
+    if "erro" in params and isinstance(causa, OSError):
+        params["erro"] = causa.strerror or type(causa).__name__
+    return params
 
 
 def _assinatura(pasta: Path) -> tuple:
@@ -305,6 +316,7 @@ class Motor:
         self.geracao: str | None = None            # sessao que esta a gerar
         self.tempo_maximo_s = tempo_maximo_s
         self._pendentes = 0
+        self.ao_falhar = None                     # (id, classe, sitio) de cada excecao inesperada no processo (`Servico` liga-o a observabilidade)
         self.reinicios = 0                        # quantas vezes o processo foi morto e recriado (painel de administracao)
 
     # -- processo
@@ -339,13 +351,16 @@ class Motor:
     async def _correr(self, fn, *args, tempo: float | None = None):
         loop = asyncio.get_running_loop()
         try:
-            return await asyncio.wait_for(loop.run_in_executor(self.pool, fn, *args), tempo)
+            r = await asyncio.wait_for(loop.run_in_executor(self.pool, fn, *args), tempo)
         except asyncio.TimeoutError:
             self.reiniciar()
             raise
         except BrokenProcessPool:
             self.reiniciar()
             raise
+        if self.ao_falhar is not None and isinstance(r, tuple) and r[0] == "exc":
+            self.ao_falhar(*r[1:4])
+        return r
 
     # -- pedidos curtos
     async def curto(self, fn, *args):

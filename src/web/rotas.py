@@ -73,6 +73,7 @@ class Servico:
         if self.observador is None:
             self.observador = Observador(self.sessoes.armazem.raiz)
         self.metricas.observar = self.obs.evento
+        self.motor.ao_falhar = self.obs.excecao_do_motor
 
 
 router = APIRouter(prefix="/api/sessoes", tags=["sessoes"])
@@ -464,6 +465,8 @@ def _failure_reason(g: Geracao) -> str:
         return ""
     if g.erro[0] in ("erro", "alg"):
         return str(g.erro[1])
+    if len(g.erro) > 2:                                      # uma excecao inesperada: so a classe (o `id` e para o utilizador)
+        return str(g.erro[2])[:30]
     texto = str(g.erro[1])
     if texto.startswith("tempo excedido"):
         return "tempo"
@@ -503,7 +506,7 @@ async def _internal_generation(serv: Servico, s: SessaoEstado, pasta: Path, args
         elif r[0] == "cancelado":
             g.estado = "cancelado"
         else:
-            g.estado, g.erro = "falhou", (r[0], r[1], r[2]) if r[0] in ("erro", "alg") else ("exc", r[1])
+            g.estado, g.erro = "falhou", r[:3]
     except asyncio.CancelledError:
         g.estado = "cancelado"
         raise
@@ -514,7 +517,10 @@ async def _internal_generation(serv: Servico, s: SessaoEstado, pasta: Path, args
         else:
             g.estado, g.erro = "falhou", ("exc", _reason(e) + f" ({config.tempo_maximo_geracao_min()} min)" if isinstance(e, asyncio.TimeoutError) else _reason(e))
     except Exception as e:  # noqa: BLE001 - nunca um traceback para o utilizador
-        g.estado, g.erro = "falhou", ("exc", f"{type(e).__name__}: {e}")
+        falha = trabalhos._erro(e)
+        g.estado, g.erro = "falhou", falha[:3]
+        if falha[0] == "exc":
+            serv.obs.excecao_do_motor(*falha[1:])
 
 
 def generation_arguments(pasta: Path, s: SessaoEstado, campos: Campos, tr: core.Trabalho, qr: tuple | None, assinatura: str = "") -> tuple:

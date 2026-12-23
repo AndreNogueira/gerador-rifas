@@ -14,7 +14,7 @@ import shutil
 import tempfile
 import time
 from pathlib import Path
-from typing import Protocol, runtime_checkable
+from typing import Collection, Protocol, runtime_checkable
 
 ENV_ARMAZENAMENTO = "RIFAS_ARMAZENAMENTO"
 ENV_LIMITE_MB = "RIFAS_LIMITE_SESSAO_MB"
@@ -29,6 +29,7 @@ class ArmazenamentoCheio(Exception):
 @runtime_checkable
 class Armazenamento(Protocol):
     def nova_sessao(self) -> str: ...
+    def existe_sessao(self, sessao: str) -> bool: ...
     def guardar(self, sessao: str, nome: str, dados: bytes, sub: str = "") -> Path: ...
     def ler(self, sessao: str, nome: str, sub: str = "") -> bytes: ...
     def existe(self, sessao: str, nome: str, sub: str = "") -> bool: ...
@@ -37,7 +38,7 @@ class Armazenamento(Protocol):
     def pasta(self, sessao: str, sub: str = "") -> Path: ...
     def tamanho(self, sessao: str) -> int: ...
     def apagar_sessao(self, sessao: str) -> None: ...
-    def limpar_antigas(self, max_idade_s: float, agora: float | None = None) -> int: ...
+    def limpar_antigas(self, max_idade_s: float, agora: float | None = None, vivas: Collection[str] = ()) -> int: ...
 
 
 def raiz_por_defeito() -> Path:
@@ -91,6 +92,9 @@ class ArmazenamentoLocal:
         d.mkdir(parents=True, exist_ok=True)
         return d
 
+    def existe_sessao(self, sessao: str) -> bool:
+        return self._dir(sessao).is_dir()
+
     def apagar_sessao(self, sessao: str) -> None:
         shutil.rmtree(self._dir(sessao), ignore_errors=True)
 
@@ -125,13 +129,17 @@ class ArmazenamentoLocal:
         return sum(p.stat().st_size for p in d.rglob("*") if p.is_file()) if d.is_dir() else 0
 
     # -- limpeza
-    def limpar_antigas(self, max_idade_s: float, agora: float | None = None) -> int:
-        """Apaga as sessoes sem alteracoes ha mais de `max_idade_s` segundos. Devolve quantas apagou."""
+    def limpar_antigas(self, max_idade_s: float, agora: float | None = None, vivas: Collection[str] = ()) -> int:
+        """Apaga as sessoes sem alteracoes ha mais de `max_idade_s` segundos. Devolve quantas apagou.
+
+        `vivas`: os ids das que ainda estao a ser usadas, que nunca se apagam pela data dos ficheiros (quem so le nao escreve nada)."""
         agora = time.time() if agora is None else agora
         apagadas = 0
         for d in self.raiz.iterdir():
             if not (d.is_dir() and _SESSAO.match(d.name)):
                 continue                                  # so mexe nas pastas que sao sessoes
+            if d.name in vivas:
+                continue
             ultimo = max([d.stat().st_mtime] + [p.stat().st_mtime for p in d.rglob("*")])
             if agora - ultimo > max_idade_s:
                 shutil.rmtree(d, ignore_errors=True)

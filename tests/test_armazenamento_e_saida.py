@@ -127,6 +127,15 @@ def test_limpar_antigas(a):
     assert a.limpar_antigas(3600, agora + 7200) == 1            # a nova tambem fica velha mais tarde
 
 
+def test_limpar_antigas_poupa_as_sessoes_vivas(a):
+    viva, orfa = a.nova_sessao(), a.nova_sessao()
+    agora = time.time()
+    for s in (viva, orfa):
+        os.utime(a.raiz / s, (agora - 7200, agora - 7200))
+    assert a.limpar_antigas(3600, agora, vivas={viva}) == 1
+    assert a.existe_sessao(viva) and not a.existe_sessao(orfa)
+
+
 def test_sessao_com_ficheiro_recente_nao_e_apagada(a):
     s = a.nova_sessao()
     a.guardar(s, "velho.pdf", b"1")

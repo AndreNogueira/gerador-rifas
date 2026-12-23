@@ -34,7 +34,7 @@ def texto_de_erro(r: tuple, lg: str) -> str:
         return i18n.traduzir(r[1], lg, **r[2])
     if r[0] == "cancelado":
         return i18n.traduzir("cancelado", lg)
-    return i18n.traduzir("erro_inesperado", lg, erro=r[1])
+    return i18n.traduzir("erro_inesperado", lg, erro=r[1])      # um texto nosso ou o codigo da falha, nunca a mensagem da excecao
 
 
 def texto_de_linha(linha: dict, lg: str) -> str:
@@ -53,7 +53,7 @@ class Geracao:
     feitas: int = 0
     total: int = 0
     registo: list = field(default_factory=list)       # [{chave, params, texto}]
-    erro: tuple | None = None      # com «falhou»: ("erro", chave, params) | ("exc", texto)
+    erro: tuple | None = None      # com «falhou»: ("erro", chave, params) | ("exc", texto) | ("exc", id, classe)
     resultados: list = field(default_factory=list)
     entrega: saida.Entrega | None = None
     nome: str = ""
@@ -139,9 +139,15 @@ class Sessoes:
             return s
 
     def obter(self, id_: str) -> SessaoEstado | None:
+        """A sessao (que conta como usada agora), ou None se nao existe ou se a sua pasta desapareceu: sem os ficheiros, a sessao acabou."""
         s = self._todas.get(id_)
-        if s is not None:
-            s.tocar()
+        if s is None:
+            return None
+        if not self.armazem.existe_sessao(id_):
+            if not s.a_correr:
+                self.apagar(id_)
+            return None
+        s.tocar()
         return s
 
     def apagar(self, id_: str) -> None:
@@ -155,12 +161,14 @@ class Sessoes:
         return self.armazem.pasta(s.id)
 
     def limpar(self, agora: float | None = None) -> int:
-        """Apaga as sessoes inativas (menos as que estao a gerar) e as pastas orfas. Devolve quantas sessoes."""
+        """Apaga as sessoes inativas (menos as que estao a gerar) e as pastas orfas. Devolve quantas sessoes.
+
+        Quem manda e o ultimo pedido: os ficheiros de uma sessao viva ficam, por muito antigos que sejam."""
         agora = time.time() if agora is None else agora
         velhas = [i for i, s in list(self._todas.items()) if not s.a_correr and agora - s.ultimo > self.validade_s]
         for i in velhas:
             self.apagar(i)
-        self.armazem.limpar_antigas(self.validade_s, agora)
+        self.armazem.limpar_antigas(self.validade_s, agora, vivas=set(self._todas))
         return len(velhas)
 
 
