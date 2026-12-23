@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { api, type PedidoPrecario, type PrecarioCatalogo } from "./api";
+import { api, mesAtual, type PedidoPrecario, type PrecarioCatalogo } from "./api";
 import { CHAVE_LIGACAO_PRECARIO } from "./Cartaz";
 import { CoresELogo } from "./CoresELogo";
 import { CriarCombo } from "./CriarCombo";
@@ -290,7 +290,7 @@ export function pedidoDoEstado(e: Estado, padroes: [string, string] = ["P", "G"]
 export function Precario({ partilha = false }: { partilha?: boolean }) {
   const { t, lingua } = useI18n();
   const { aviso } = useDialogos();
-  const mes = useMemo(() => new Date().getMonth() + 1, []);
+  const mes = useMemo(mesAtual, []);
   const [cat, setCat] = useState<PrecarioCatalogo | null>(null);
   const [e, setE] = useState<Estado | null>(null);
   const [pesquisa, setPesquisa] = useState("");
@@ -429,9 +429,20 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
     [],
   );
 
+  // o título e a introdução não dependem do catálogo: vêem-se logo
+  const topo = (
+    <article className="cartao texto-pagina" data-testid="precario">
+      <h1>{t("web_precario_titulo")}</h1>
+      <p className="texto-longo">{t("web_precario_intro")}</p>
+      <p>
+        <Back />
+      </p>
+    </article>
+  );
   if (!cat || !e)
     return (
-      <div className="pagina">
+      <div className="pagina precario">
+        {topo}
         {erroDoCatalogo ? <p role="alert">{erroDoCatalogo}</p> : <p aria-busy="true">…</p>}
       </div>
     );
@@ -568,13 +579,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
 
   return (
     <div className="pagina precario">
-      <article className="cartao texto-pagina" data-testid="precario">
-        <h1>{t("web_precario_titulo")}</h1>
-        <p className="texto-longo">{t("web_precario_intro")}</p>
-        <p>
-          <Back />
-        </p>
-      </article>
+      {topo}
       <div className="precario-grelha">
         <div className="precario-editor">
           <section className="cartao texto-pagina">

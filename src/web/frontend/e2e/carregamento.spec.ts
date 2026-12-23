@@ -115,7 +115,9 @@ test("carregamento: sem o ficheiro do preçário o cabeçalho fica e o botão re
   await contexto.close();
 });
 
-test("carregamento: o cartaz sem rede explica-se e recupera sozinho quando ela volta", async ({ browser }) => {
+test("carregamento: o cartaz sem rede explica-se e recupera sozinho quando ela volta", async ({
+  browser,
+}) => {
   const contexto = await browser.newContext({
     viewport: { width: 390, height: 844 },
     isMobile: true,
@@ -131,5 +133,26 @@ test("carregamento: o cartaz sem rede explica-se e recupera sozinho quando ela v
   await expect(page.getByTestId("cartaz-pdf")).toBeEnabled();
   await contexto.setOffline(false);
   await expect(page.getByTestId("cartaz-erro")).toHaveCount(0);
+  await contexto.close();
+});
+
+test("carregamento: o catálogo do preçário pede-se em paralelo com o ficheiro da página", async ({
+  browser,
+}) => {
+  const contexto = await browser.newContext({ serviceWorkers: "block" });
+  const page = await contexto.newPage();
+  let soltar = () => {};
+  const espera = new Promise<void>((r) => {
+    soltar = r;
+  });
+  await page.route(/\/assets\/Precario-/, async (rota) => {
+    await espera;
+    await rota.continue();
+  });
+  const catalogo = page.waitForRequest(/\/api\/precario\/catalogo/);
+  await page.goto("/precario", { waitUntil: "commit" });
+  await catalogo; // com o ficheiro da página ainda preso
+  soltar();
+  await expect(page.getByTestId("precario-ocasiao")).toBeVisible();
   await contexto.close();
 });

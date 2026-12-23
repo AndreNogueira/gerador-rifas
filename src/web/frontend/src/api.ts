@@ -510,6 +510,19 @@ async function pedir<T>(metodo: string, url: string, opcoes: Opcoes = {}): Promi
   }
 }
 
+// O catálogo do preçário pedido antes de a página existir (enquanto o ficheiro `Precario-*.js` ainda vem a caminho): `precarioCatalogo` usa-o
+// uma vez, se for do mesmo mês e da mesma língua.
+let adiantado: { chave: string; pedido: Promise<PrecarioCatalogo> } | null = null;
+const pedirCatalogo = (mes: number) => pedir<PrecarioCatalogo>("GET", `/api/precario/catalogo?mes=${mes}`);
+export const mesAtual = () => new Date().getMonth() + 1;
+
+export function adiantarCatalogo(): void {
+  const mes = mesAtual();
+  const pedido = pedirCatalogo(mes);
+  pedido.catch(() => undefined); // a falha trata-a quem o usar
+  adiantado = { chave: `${linguaAtual}|${mes}`, pedido };
+}
+
 const s = (id: string) => `/api/sessoes/${encodeURIComponent(id)}`;
 
 export const api = {
@@ -572,7 +585,11 @@ export const api = {
   listaCsv: (campos: Campos) => pedir<Blob>("POST", "/api/exportar/lista.csv", { json: campos, bruto: true }),
   folhaDeControlo: (campos: Campos) =>
     pedir<Blob>("POST", "/api/exportar/controlo.pdf", { json: campos, bruto: true }),
-  precarioCatalogo: (mes: number) => pedir<PrecarioCatalogo>("GET", `/api/precario/catalogo?mes=${mes}`),
+  precarioCatalogo: (mes: number) => {
+    const feito = adiantado?.chave === `${linguaAtual}|${mes}` ? adiantado.pedido : null;
+    adiantado = null; // só uma vez: a seguir (outra língua, nova tentativa) pede-se mesmo
+    return feito ?? pedirCatalogo(mes);
+  },
   precarioPrevia: (p: PedidoPrecario, sinal?: AbortSignal) =>
     pedir<Blob>("POST", "/api/precario/previa.png", { json: p, bruto: true, sinal }),
   precarioPdf: (p: PedidoPrecario) => pedir<Blob>("POST", "/api/precario/pdf", { json: p, bruto: true }),

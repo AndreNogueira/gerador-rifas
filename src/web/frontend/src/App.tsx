@@ -2,7 +2,7 @@ import { Suspense, useEffect, useState } from "react";
 import { Anuncio } from "./Anuncio";
 import { AvisoCookies } from "./AvisoCookies";
 import { AvisoSessao } from "./AvisoSessao";
-import { api, type Publico } from "./api";
+import { adiantarCatalogo, api, type Publico } from "./api";
 import { Blog } from "./Blog";
 import { BotaoTopo } from "./BotaoTopo";
 import { Cabecalho } from "./Cabecalho";
@@ -36,7 +36,10 @@ const Gerador = preguicoso(() => import("./Gerador").then((m) => ({ default: m.G
 const Admin = preguicoso(() => import("./Admin").then((m) => ({ default: m.Admin })));
 const Editor = preguicoso(() => import("./Editor").then((m) => ({ default: m.Editor })));
 const Sorteio = preguicoso(() => import("./Sorteio").then((m) => ({ default: m.Sorteio })));
-const Precario = preguicoso(() => import("./Precario").then((m) => ({ default: m.Precario })));
+const Precario = preguicoso(() => {
+  adiantarCatalogo(); // em paralelo com o ficheiro da página, não depois dele
+  return import("./Precario").then((m) => ({ default: m.Precario }));
+});
 const Calculadora = preguicoso(() => import("./Calculadora").then((m) => ({ default: m.Calculadora })));
 const CalendarioAtividades = preguicoso(() =>
   import("./CalendarioAtividades").then((m) => ({ default: m.CalendarioAtividades })),
