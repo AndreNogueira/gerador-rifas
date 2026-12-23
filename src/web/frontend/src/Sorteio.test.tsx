@@ -41,6 +41,22 @@ describe("página do sorteio (M7)", () => {
     expect(window.location.search).toContain("s=semente-um"); // o endereço repete o sorteio
   });
 
+  it("o resultado entra numa região viva que já lá estava, e o foco fica no botão (#335)", async () => {
+    abrir();
+    const regiao = await screen.findByTestId("sorteio-anuncio");
+    expect(regiao).toHaveAttribute("role", "status");
+    expect(regiao).toBeEmptyDOMElement();
+    await userEvent.type(t("sorteio-semente"), "abc");
+    await userEvent.click(t("sorteio-sortear"));
+    expect(t("sorteio-anuncio")).toBe(regiao);
+    expect(regiao).toHaveTextContent(new RegExp(`^Números sorteados.*${sorteados()[0]}$`));
+    expect(regiao.querySelector("button, input, select")).toBeNull(); // só o título e os números são lidos
+    expect(t("sorteio-sortear")).toHaveFocus();
+    const antes = t("sorteio-resultado");
+    await userEvent.click(t("sorteio-sortear"));
+    expect(t("sorteio-resultado")).not.toBe(antes); // sortear o mesmo outra vez volta a anunciar
+  });
+
   it("os números a saltar não saem", async () => {
     abrir();
     await userEvent.clear(await screen.findByTestId("sorteio-ate"));

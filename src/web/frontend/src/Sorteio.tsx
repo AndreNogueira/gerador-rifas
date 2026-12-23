@@ -50,6 +50,7 @@ function lerPesquisa(pesquisa: string): Partial<Campos> & { premios?: string[] }
 interface Sorteado {
   numeros: number[];
   pesquisa: string;
+  vez: number; // muda a cada sorteio, para o mesmo resultado voltar a ser anunciado
 }
 
 /**
@@ -89,6 +90,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
     x: inicial.current.x ?? "",
   });
   const [resultado, setResultado] = useState<Sorteado | null>(null);
+  const vez = useRef(0);
   const [erro, setErro] = useState("");
 
   // B11.5: varios premios independentes (1.o, 2.o, 3.o premio...), cada um com a sua propria semente, em vez de
@@ -106,7 +108,8 @@ export function Sorteio({ qr }: { qr: boolean }) {
 
   /** Mostra os números e guarda com eles a ligação que os repete: mexer depois nos campos já não a muda. */
   const mostrar = (numeros: number[], pesquisa: string) => {
-    setResultado({ numeros, pesquisa });
+    vez.current += 1;
+    setResultado({ numeros, pesquisa, vez: vez.current });
     setNumeroEscolhido(numeros[0] ?? null);
     window.history.replaceState(null, "", window.location.pathname + pesquisa);
   };
@@ -363,89 +366,98 @@ export function Sorteio({ qr }: { qr: boolean }) {
             {erro}
           </p>
         )}
-        {resultado && (
-          <div className="sorteados" data-testid="sorteio-resultado">
-            <h2>{t("web_sorteio_resultado")}</h2>
-            <ol>
-              {resultado.numeros.map((n, i) => (
-                // biome-ignore lint/suspicious/noArrayIndexKey: a posição é o que identifica cada prémio
-                <li key={i}>{n}</li>
-              ))}
-            </ol>
-            <button
-              type="button"
-              className="texto"
-              onClick={() => void copiar()}
-              data-testid="sorteio-copiar"
-            >
-              {t("web_copiar_ligacao")}
-            </button>
-            {temVoz && (
-              <button type="button" className="texto" onClick={lerVoz} data-testid="sorteio-ler-voz">
-                {t("web_sorteio_ler_voz")}
-              </button>
+        <div className={resultado ? "sorteados" : undefined}>
+          {/* a região viva está sempre na página: só assim os leitores de ecrã anunciam os números quando entram nela (#335) */}
+          <div role="status" data-testid="sorteio-anuncio">
+            {resultado && (
+              <div className="sorteio-numeros" key={resultado.vez} data-testid="sorteio-resultado">
+                <h2>{t("web_sorteio_resultado")}</h2>
+                <ol>
+                  {resultado.numeros.map((n, i) => (
+                    // biome-ignore lint/suspicious/noArrayIndexKey: a posição é o que identifica cada prémio
+                    <li key={i}>{n}</li>
+                  ))}
+                </ol>
+              </div>
             )}
-            <div className="cartao-vencedor" data-testid="sorteio-cartao">
-              <h3>{t("web_cartao_titulo")}</h3>
-              <label>
-                {t("web_cartao_premio")}
-                <input
-                  value={premio}
-                  onChange={(e) => setPremio(e.target.value)}
-                  maxLength={60}
-                  data-testid="cartao-premio"
-                />
-              </label>
-              {resultado.numeros.length > 1 && (
-                <label>
-                  {t("web_cartao_numero_escolher")}
-                  <select
-                    value={numeroEscolhido ?? ""}
-                    onChange={(e) => setNumeroEscolhido(Number(e.target.value))}
-                    data-testid="cartao-numero"
-                  >
-                    {resultado.numeros.map((n, i) => (
-                      // biome-ignore lint/suspicious/noArrayIndexKey: a posição é o que identifica cada prémio
-                      <option key={i} value={n}>
-                        {n}
-                      </option>
-                    ))}
-                  </select>
-                </label>
-              )}
-              {qr && (
-                <label>
-                  {t("web_cartao_evento")}
-                  <input
-                    value={evento}
-                    onChange={(e) => setEvento(e.target.value)}
-                    maxLength={40}
-                    data-testid="cartao-evento"
-                  />
-                </label>
-              )}
-              {qr && <p className="suave dica">{t("web_cartao_evento_dica")}</p>}
-              <SeletorDesenho
-                opcoes={DESENHOS}
-                valor={desenhoCartao}
-                aoEscolher={setDesenhoCartao}
-                nomeDaLista={t("web_cartao_desenho")}
-              />
-              {erroCartao && (
-                <p role="alert" className="cor-aviso" data-testid="sorteio-cartao-erro">
-                  {erroCartao}
-                </p>
-              )}
+          </div>
+          {resultado && (
+            <>
               <button
                 type="button"
-                onClick={() => void descarregarCartao()}
-                data-testid="sorteio-cartao-descarregar"
+                className="texto"
+                onClick={() => void copiar()}
+                data-testid="sorteio-copiar"
               >
-                {t("web_cartao_descarregar")}
+                {t("web_copiar_ligacao")}
               </button>
-            </div>
-          </div>
-        )}
+              {temVoz && (
+                <button type="button" className="texto" onClick={lerVoz} data-testid="sorteio-ler-voz">
+                  {t("web_sorteio_ler_voz")}
+                </button>
+              )}
+              <div className="cartao-vencedor" data-testid="sorteio-cartao">
+                <h3>{t("web_cartao_titulo")}</h3>
+                <label>
+                  {t("web_cartao_premio")}
+                  <input
+                    value={premio}
+                    onChange={(e) => setPremio(e.target.value)}
+                    maxLength={60}
+                    data-testid="cartao-premio"
+                  />
+                </label>
+                {resultado.numeros.length > 1 && (
+                  <label>
+                    {t("web_cartao_numero_escolher")}
+                    <select
+                      value={numeroEscolhido ?? ""}
+                      onChange={(e) => setNumeroEscolhido(Number(e.target.value))}
+                      data-testid="cartao-numero"
+                    >
+                      {resultado.numeros.map((n, i) => (
+                        // biome-ignore lint/suspicious/noArrayIndexKey: a posição é o que identifica cada prémio
+                        <option key={i} value={n}>
+                          {n}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+                {qr && (
+                  <label>
+                    {t("web_cartao_evento")}
+                    <input
+                      value={evento}
+                      onChange={(e) => setEvento(e.target.value)}
+                      maxLength={40}
+                      data-testid="cartao-evento"
+                    />
+                  </label>
+                )}
+                {qr && <p className="suave dica">{t("web_cartao_evento_dica")}</p>}
+                <SeletorDesenho
+                  opcoes={DESENHOS}
+                  valor={desenhoCartao}
+                  aoEscolher={setDesenhoCartao}
+                  nomeDaLista={t("web_cartao_desenho")}
+                />
+                {erroCartao && (
+                  <p role="alert" className="cor-aviso" data-testid="sorteio-cartao-erro">
+                    {erroCartao}
+                  </p>
+                )}
+                <button
+                  type="button"
+                  onClick={() => void descarregarCartao()}
+                  data-testid="sorteio-cartao-descarregar"
+                >
+                  {t("web_cartao_descarregar")}
+                </button>
+              </div>
+            </>
+          )}
+        </div>
         <p className="suave">{t("web_sorteio_como")}</p>
         <Back />
       </section>
