@@ -54,6 +54,11 @@ export function comPrefixo(para: string, lingua: string | null): string {
   return `/${lingua}${caminho === "/" ? "" : caminho}${cauda}`;
 }
 
+/** O endereço completo de uma página nossa, para dar a outra pessoa: abre na língua em que se está (`https://…/en/criar`; em português sem prefixo). */
+export function enderecoPublico(para: string): string {
+  return window.location.origin + comPrefixo(para, linguaAtual ?? linguaDoCaminho());
+}
+
 /** Diz ao router a língua da interface: o URL passa a ter o prefixo certo (sem criar entrada no histórico) e as ligações atualizam-se. */
 export function definirLinguaDaRota(lingua: string): void {
   linguaAtual = lingua;

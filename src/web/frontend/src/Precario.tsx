@@ -12,6 +12,7 @@ import { useI18n } from "./i18n";
 import { Icone } from "./icones";
 import { Back } from "./paginas";
 import { erroDeConteudo, textoDoErro, useTentarDeNovo } from "./rede";
+import { enderecoPublico } from "./rota";
 import { Vales } from "./Vales";
 
 /** Uma linha do preçário: um artigo do catálogo (`artigo`) ou um texto livre (`nome`); `preco` é o que a pessoa escreveu. */
@@ -554,7 +555,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
     if (!pedido) return;
     try {
       const r = await api.partilharPrecario(pedido);
-      const url = `${window.location.origin}/precario?p=${r.id}`;
+      const url = enderecoPublico(`/precario?p=${r.id}`);
       setLigacao(url);
       setErro("");
       try {
