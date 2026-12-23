@@ -132,10 +132,10 @@ def test_a_pagina_inicial_tem_dados_estruturados_validos(publico):
     assert site["@id"] == f"{URL}/#website" and site["publisher"] == {"@id": f"{URL}/#organizacao"}
     for caminho in ("/sorteio", "/editor", "/termos", "/privacidade", "/contacto", "/changelog"):
         assert "ld+json" not in publico.get(caminho).text
-    for caminho in ("/tutorial", "/video", "/sobre"):                        # so BreadcrumbList + WebPage (issue #219): sem outros tipos
-        h = publico.get(caminho).text
+    for caminho in ("/tutorial", "/video", "/sobre"):                        # so BreadcrumbList + WebPage (issue #219) e os dois nos
+        h = publico.get(caminho).text                                        # que a WebPage refere (issue #323): sem outros tipos
         blocos = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h)]
-        assert {b["@type"] for b in blocos} <= {"BreadcrumbList", "WebPage"}
+        assert {n["@type"] for b in blocos for n in b.get("@graph", [b])} <= {"BreadcrumbList", "WebPage", "Organization", "WebSite"}
 
 
 def test_o_tutorial_leva_o_texto_real_de_todos_os_topicos(publico):
@@ -504,3 +504,34 @@ def test_o_titulo_do_sobre_diz_que_e_gratuito_e_privado_onde_o_nome_era_curto(pu
         titulo = re.search(r"<title>([^<]+)</title>", publico.get(f"{prefixo}/sobre").text).group(1)
         assert clausula in titulo, titulo
     assert "Kostenlos und privat</a>" in publico.get("/de/criar").text
+
+
+def test_ha_um_so_site_e_nenhuma_referencia_fica_por_resolver(publico):
+    """Issue #323: cada `@id` tem o mesmo `name` e `url` em todas as páginas e línguas, e tudo o que se refere está na própria página."""
+    vistos: dict[str, tuple] = {}
+
+    def nos(valor):
+        if isinstance(valor, dict):
+            yield valor
+            for v in valor.values():
+                yield from nos(v)
+        elif isinstance(valor, list):
+            for v in valor:
+                yield from nos(v)
+
+    paginas = 0
+    for caminho in seo.ROTAS:
+        for lg in i18n.LINGUAS:
+            html = publico.get(seo.caminho_na_lingua(caminho, lg)).text
+            paginas += 1
+            todos = [n for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html) for n in nos(json.loads(x))]
+            definidos = {n["@id"] for n in todos if "@id" in n and len(n) > 1}
+            referidos = {n["@id"] for n in todos if set(n) == {"@id"}}
+            assert referidos <= definidos, (caminho, lg, referidos - definidos)
+            for n in todos:
+                if "@id" in n and len(n) > 1:
+                    identidade = (n.get("name"), n.get("url"))
+                    assert vistos.setdefault(n["@id"], identidade) == identidade, (caminho, lg, n["@id"])
+    assert paginas == len(seo.ROTAS) * len(i18n.LINGUAS)
+    assert vistos[f"{URL}/#website"] == ("Gerador de Rifas", f"{URL}/")
+    assert f'"alternateName":"{i18n.traduzir("app_nome", "en")}"' in publico.get("/en/sobre").text

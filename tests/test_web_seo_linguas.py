@@ -110,7 +110,9 @@ def test_os_links_do_corpo_levam_o_prefixo_da_lingua(c):
 
 def test_o_json_ld_da_pagina_inicial_e_na_lingua(c):
     ld = re.search(r'<script type="application/ld\+json">(.*?)</script>', c.get("/es").text).group(1)
-    assert f'"url":"{URL}/es"' in ld and '"inLanguage"' in ld and "Rifas numeradas" in ld
+    # o `WebSite` é um só (issue #323: `url` sempre `/` e o nome traduzido em `alternateName`); é a ferramenta que leva a língua
+    assert f'"url":"{URL}/es/criar"' in ld and '"inLanguage"' in ld and "Rifas numeradas" in ld
+    assert f'"url":"{URL}/es"' not in ld and '"alternateName":"Generador de Rifas"' in ld
 
 
 # ------------------------------------------------------------------ redirecionamentos e 404

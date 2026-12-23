@@ -589,10 +589,14 @@ def _organization(base: str) -> dict:
 
 
 def _website(base: str, lg: str) -> dict:
-    """`WebSite` minimo (nome + url), ligado a `Organization` pelo `@id` (`publisher`). Sem `potentialAction`/`SearchAction`:
-    o site nao tem pesquisa interna e a Google retirou a caixa de pesquisa dos resultados em novembro de 2024."""
-    return {"@type": "WebSite", "@id": f"{base}/#website", "name": _app_name(lg), "url": f"{base}{caminho_na_lingua('/', lg)}",
+    """`WebSite` minimo (nome + url), ligado a `Organization` pelo `@id` (`publisher`). Ha um so site: o `@id`, o `name` e o `url` sao
+    iguais em todas as linguas, e o nome traduzido vai em `alternateName` (issue #323). Sem `potentialAction`/`SearchAction`: o site
+    nao tem pesquisa interna e a Google retirou a caixa de pesquisa dos resultados em novembro de 2024."""
+    site = {"@type": "WebSite", "@id": f"{base}/#website", "name": NOME, "url": f"{base}/",
             "publisher": {"@id": f"{base}/#organizacao"}}
+    if _app_name(lg) != NOME:
+        site["alternateName"] = _app_name(lg)
+    return site
 
 
 def _structured_data(base: str, lg: str) -> dict:
@@ -702,8 +706,10 @@ _COM_WEBPAGE = ("/sobre", "/tutorial")  # paginas sem Article/WebApplication pro
 
 def _pagina_web(pagina: Pagina, base: str, lg: str) -> dict:
     url = _url(base, pagina.caminho, lg)
-    return {"@context": "https://schema.org", "@type": "WebPage", "@id": url, "url": url, "name": pagina.titulo(lg),
-            "mainEntityOfPage": url, "about": {"@id": f"{base}/#organizacao"}, "isPartOf": {"@id": f"{base}/#website"}}
+    pagina_web = {"@type": "WebPage", "@id": url, "url": url, "name": pagina.titulo(lg), "mainEntityOfPage": url,
+                  "about": {"@id": f"{base}/#organizacao"}, "isPartOf": {"@id": f"{base}/#website"}}
+    # os dois nos referidos vao no mesmo `@graph`: nenhuma referencia fica por resolver na propria pagina
+    return {"@context": "https://schema.org", "@graph": [pagina_web, _organization(base), _website(base, lg)]}
 
 
 ADSENSE_JS = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
