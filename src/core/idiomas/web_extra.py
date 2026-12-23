@@ -7232,6 +7232,27 @@ CHAVES: dict[str, dict[str, str]] = {
         "ru": "Нет, только чёрный", "tr": "Hayır, sadece siyah", "zh": "否，仅黑色", "ja": "いいえ、黒のみ",
         "ko": "아니요, 검정색만", "hi": "नहीं, केवल काला",
     },
+    "web_ficha_numeracao": {
+        "pt": "Numeração", "en": "Numbering", "es": "Numeración", "fr": "Numérotation", "de": "Nummerierung", "it": "Numerazione", "nl": "Nummering", "pl": "Numeracja", "sv": "Numrering", "cs": "Číslování", "ro": "Numerotare", "el": "Αρίθμηση", "ru": "Нумерация", "tr": "Numaralandırma", "zh": "编号", "ja": "番号（ナンバリング）", "ko": "번호 매기기", "hi": "नंबरिंग",
+    },
+    "web_ficha_numeracao_valor": {
+        "pt": "Já incluída no PDF: não voltar a numerar", "en": "Already included in the PDF: do not number again", "es": "Ya incluida en el PDF: no volver a numerar", "fr": "Déjà incluse dans le PDF : ne pas renuméroter", "de": "Bereits im PDF enthalten: nicht erneut nummerieren", "it": "Già inclusa nel PDF: non numerare di nuovo", "nl": "Staat al in de PDF: niet opnieuw nummeren", "pl": "Jest już w pliku PDF: nie numerować ponownie", "sv": "Ingår redan i PDF-filen: numrera inte igen", "cs": "Už je součástí PDF: znovu nečíslovat", "ro": "Inclusă deja în PDF: nu numerotați din nou", "el": "Περιλαμβάνεται ήδη στο PDF: μην αριθμήσετε ξανά", "ru": "Уже есть в PDF: не нумеровать повторно", "tr": "PDF'ye zaten eklendi: yeniden numaralandırmayın", "zh": "PDF 中已包含编号，请勿重复编号", "ja": "PDFに印字済みのため、再度の番号印字は不要", "ko": "PDF에 이미 포함됨: 다시 번호를 매기지 마세요", "hi": "PDF में पहले से शामिल: दोबारा नंबर न डालें",
+    },
+    "web_ficha_picote": {
+        "pt": "Picotado entre talão e bilhete", "en": "Perforation between stub and ticket", "es": "Perforado entre la matriz y el boleto", "fr": "Perforation entre la souche et le billet", "de": "Perforation zwischen Abriss und Los", "it": "Perforazione tra matrice e biglietto", "nl": "Perforatie tussen strook en lot", "pl": "Perforacja między odcinkiem a losem", "sv": "Perforering mellan talong och lott", "cs": "Perforace mezi útržkem a losem", "ro": "Perforație între cotor și bilet", "el": "Διάτρηση μεταξύ στελέχους και λαχνού", "ru": "Перфорация между корешком и билетом", "tr": "Koçan ile bilet arasında perforaj", "zh": "存根与票券之间打齿孔线", "ja": "半券と本券の間のミシン目", "ko": "보관용과 배부용 사이 절취선(미싱)", "hi": "काउंटरफ़ॉइल और टिकट के बीच परफ़ोरेशन",
+    },
+    "web_ficha_sim": {
+        "pt": "Sim", "en": "Yes", "es": "Sí", "fr": "Oui", "de": "Ja", "it": "Sì", "nl": "Ja", "pl": "Tak", "sv": "Ja", "cs": "Ano", "ro": "Da", "el": "Ναι", "ru": "Да", "tr": "Evet", "zh": "是", "ja": "あり", "ko": "예", "hi": "हाँ",
+    },
+    "web_ficha_nao": {
+        "pt": "Não", "en": "No", "es": "No", "fr": "Non", "de": "Nein", "it": "No", "nl": "Nee", "pl": "Nie", "sv": "Nej", "cs": "Ne", "ro": "Nu", "el": "Όχι", "ru": "Нет", "tr": "Hayır", "zh": "否", "ja": "なし", "ko": "아니요", "hi": "नहीं",
+    },
+    "web_ficha_blocos": {
+        "pt": "Blocos", "en": "Booklets", "es": "Talonarios", "fr": "Carnets", "de": "Blöcke", "it": "Blocchetti", "nl": "Boekjes", "pl": "Bloczki", "sv": "Block", "cs": "Bločky", "ro": "Carnete", "el": "Μπλοκ", "ru": "Блоки", "tr": "Koçanlar", "zh": "装订成册", "ja": "冊子（とじ方）", "ko": "묶음", "hi": "गड्डियाँ",
+    },
+    "web_ficha_blocos_valor": {
+        "pt": "Blocos de: ______ bilhetes, agrafados", "en": "Booklets of: ______ tickets, stapled", "es": "Talonarios de: ______ boletos, grapados", "fr": "Carnets de : ______ billets, agrafés", "de": "Blöcke zu: ______ Losen, geheftet", "it": "Blocchetti da: ______ biglietti, spillati", "nl": "Boekjes van: ______ loten, geniet", "pl": "Bloczki po: ______ losów, zszyte", "sv": "Block om: ______ lotter, häftade", "cs": "Bločky po: ______ losech, sešité", "ro": "Carnete de: ______ bilete, capsate", "el": "Μπλοκ των: ______ λαχνών, συρραμμένα", "ru": "Блоки по: ______ билетов, на скрепке", "tr": "______ biletlik koçanlar, zımbalı", "zh": "每本 ______ 张，订书钉装订", "ja": "1冊 ______ 枚、ホチキスとじ", "ko": "______장씩 묶어 스테이플 제본", "hi": "______ टिकटों की गड्डी, स्टेपल की हुई",
+    },
     "web_ficha_acabamento": {
         "pt": "Acabamento sugerido", "en": "Suggested finish", "es": "Acabado sugerido", "fr": "Finition suggérée",
         "de": "Empfohlene Verarbeitung", "it": "Finitura suggerita", "nl": "Aanbevolen afwerking",

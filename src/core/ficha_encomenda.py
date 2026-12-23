@@ -16,7 +16,7 @@ import io
 import math
 from dataclasses import dataclass
 
-from . import galeria, letras, series
+from . import cartao_vencedor, galeria, letras, series
 from .motor import ErroRifas, Trabalho, png_de_pagina
 
 LARGURA, ALTURA = 595.3, 841.9    # A4 (pt), de pe
@@ -89,10 +89,40 @@ def quantidade_e_paginas(tr: Trabalho, n: int) -> tuple:
     return por_serie * n_series, math.ceil(por_serie / n) * n_series
 
 
+def _linhas(texto: str, fonte: str, tamanho: float) -> list:
+    """O texto em linhas que cabem entre as margens (parte entre palavras; chines e japones, sem espacos, por letra)."""
+    return cartao_vencedor._partir(texto, fonte, tamanho, LARGURA - 2 * MARGEM, cortar=True)
+
+
+def _escrever(c, texto: str, y: float, tamanho: float, negrito: bool) -> float:
+    """Escreve o texto a partir da margem esquerda, com as linhas que precisar; devolve o y da ultima."""
+    fonte = letras.fonte(texto, negrito)
+    c.setFont(fonte, tamanho)
+    for i, linha in enumerate(_linhas(texto, fonte, tamanho)):
+        y -= (tamanho * 1.25) if i else 0
+        c.drawString(MARGEM, y, linha)
+    return y
+
+
+def _caixas(c, opcoes: tuple, y: float) -> float:
+    """Quadrados por assinalar, cada um com a sua legenda, lado a lado (desenhados: nem todas as letras tem «☐»)."""
+    x = MARGEM
+    for texto in opcoes:
+        c.setLineWidth(1)
+        c.setStrokeColorRGB(0.15, 0.15, 0.15)
+        c.rect(x, y - 1, 13, 13, stroke=1, fill=0)
+        fonte = letras.fonte(texto, True)
+        c.setFont(fonte, 17)
+        c.drawString(x + 20, y, texto)
+        x += 20 + letras.largura(texto, True, 17) + 36
+    return y
+
+
 def gerar(p: Pedido, rotulos: dict) -> bytes:
     """O PDF de 1 pagina (A4) com as especificacoes do lote. `rotulos`: as legendas e os valores ja traduzidos
-    (chaves: titulo, quantidade, paginas, tamanho, tamanho_modelo, cor, cor_sim, cor_nao, acabamento,
-    acabamento_marcas, acabamento_reto)."""
+    (chaves: titulo, quantidade, paginas, tamanho, tamanho_modelo, cor, cor_sim, cor_nao, numeracao,
+    numeracao_valor, picote, sim, nao, blocos, blocos_valor, acabamento, acabamento_marcas, acabamento_reto).
+    O picotado e o numero de bilhetes por bloco ficam por preencher a mao. Nao se promete sangria nem PDF/X."""
     from reportlab.pdfgen import canvas
     letras.registar()
     d = galeria.POR_ID["bosque"]
@@ -101,31 +131,27 @@ def gerar(p: Pedido, rotulos: dict) -> bytes:
     c.setTitle(rotulos["titulo"])
 
     c.setFillColorRGB(*d.principal)
-    c.setFont("VeraBd", 22)
-    y = ALTURA - MARGEM - 22
-    c.drawString(MARGEM, y, rotulos["titulo"])
-    y -= 48
+    y = _escrever(c, rotulos["titulo"], ALTURA - MARGEM - 22, 22, True) - 30
 
     linhas = (
         (rotulos["quantidade"], str(p.quantidade)),
         (rotulos["paginas"], str(p.paginas)),
         (rotulos["tamanho"], p.tamanho or rotulos["tamanho_modelo"]),
         (rotulos["cor"], rotulos["cor_sim"] if p.cor else rotulos["cor_nao"]),
+        (rotulos["numeracao"], rotulos["numeracao_valor"]),
+        (rotulos["picote"], (rotulos["sim"], rotulos["nao"])),
+        (rotulos["blocos"], rotulos["blocos_valor"]),
         (rotulos["acabamento"], rotulos["acabamento_marcas"] if p.marcas else rotulos["acabamento_reto"]),
     )
     for rotulo, valor in linhas:
         c.setStrokeColorRGB(*d.destaque)
         c.setLineWidth(0.6)
         c.line(MARGEM, y, LARGURA - MARGEM, y)
-        y -= 22
         c.setFillColorRGB(*d.destaque)
-        c.setFont("Vera", 11)
-        c.drawString(MARGEM, y, rotulo.upper())
-        y -= 22
+        y = _escrever(c, rotulo.upper(), y - 19, 11, False) - 22
         c.setFillColorRGB(*d.principal)
-        c.setFont("VeraBd", 17)
-        c.drawString(MARGEM, y, valor)
-        y -= 26
+        y = _caixas(c, valor, y) if isinstance(valor, tuple) else _escrever(c, valor, y, 17, True)
+        y -= 18
 
     c.showPage()
     c.save()

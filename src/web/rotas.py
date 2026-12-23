@@ -430,11 +430,15 @@ def calculate_form(id_: str, campos: Campos, serv: Servico = Depends(service), l
 
 
 _ROTULOS_FICHA = ("titulo", "quantidade", "paginas", "tamanho", "tamanho_modelo", "cor", "cor_sim", "cor_nao",
+                   "numeracao", "numeracao_valor", "picote", "sim", "nao", "blocos", "blocos_valor",
                    "acabamento", "acabamento_marcas", "acabamento_reto")
 
 
 def _rotulos_ficha(lg: str) -> dict:
-    return {nome: i18n.traduzir(f"web_ficha_{nome}", lg) for nome in _ROTULOS_FICHA}
+    rotulos = {nome: i18n.traduzir(f"web_ficha_{nome}", lg) for nome in _ROTULOS_FICHA}
+    if lg != "en" and any(core.letras.em_falta(t) for t in rotulos.values()):   # hindi: sem letra para o PDF (docs/LETRAS.md)
+        return _rotulos_ficha("en")
+    return rotulos
 
 
 @router.post("/{id_}/ficha-encomenda.pdf", dependencies=[Depends(light)])

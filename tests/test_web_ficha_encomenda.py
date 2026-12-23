@@ -7,6 +7,8 @@ import pytest
 from PIL import Image
 from pypdf import PdfReader
 
+from core import i18n
+
 pytest.importorskip("fastapi", reason="a webapp precisa do grupo `web` (uv sync)")
 from fastapi.testclient import TestClient
 from web.app import criar_app
@@ -109,6 +111,13 @@ def test_modelo_a_preto_so_passa_a_cores_com_cor_nos_numeros_na_serie_ou_no_logo
     assert "Sim, a cores" in _ficha(c, s)
 
 
+def test_tem_as_linhas_da_grafica(c):
+    t = _ficha(c, _sessao(c, PDF_UMA))
+    assert "Já incluída no PDF: não voltar a numerar" in t
+    assert "PICOTADO ENTRE TALÃO E BILHETE" in t and "Sim" in t and "Não" in t
+    assert "Blocos de: ______ bilhetes, agrafados" in t
+
+
 def test_sem_template_analisado_da_409(c):
     s = c.post("/api/sessoes", headers={"X-Lingua": "pt"}).json()["sessao"]
     r = c.post(f"/api/sessoes/{s}/ficha-encomenda.pdf", json=CAMPOS, headers={"X-Lingua": "pt"})
@@ -131,3 +140,12 @@ def test_a_lingua_traduz_os_rotulos(c):
     s = _da_galeria(c, "minimal")
     texto = _ficha(c, s, "en")
     assert "Order sheet for the print shop" in texto and "No, black only" in texto
+
+
+@pytest.mark.parametrize("lg", i18n.LINGUAS)
+def test_uma_pagina_e_todas_as_letras_nas_22_linguas(c, lg):
+    """Sem o quadrado de «letra que não existe»: o texto extraído é o traduzido (o hindi, sem letra para o PDF, sai em inglês)."""
+    t = _ficha(c, _da_galeria(c, "minimal"), lg).replace("\r", "").replace("\n", "").replace(" ", "")
+    esperado = "en" if lg == "hi" else lg
+    for chave in ("titulo", "numeracao_valor", "blocos_valor", "acabamento_reto"):
+        assert i18n.traduzir(f"web_ficha_{chave}", esperado).replace(" ", "") in t
