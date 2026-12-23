@@ -102,6 +102,8 @@ export interface Campos {
   qr: string;
   qr_posicao: string;
   qr_tamanho: string;
+  /** O identificador da rifa que vai no código do QR («K7QM-2XWP», `identificador.ts`); vazio = sem identificador. */
+  qr_id: string;
   /** «1» = o endereço do site no rodapé de cada rifa (só templates de uma rifa). */
   assinatura: string;
 }
@@ -127,6 +129,7 @@ export interface GuardadoCampos {
   qr?: string;
   qr_posicao?: string;
   qr_tamanho?: string;
+  qr_id?: string;
   assinatura?: string;
 }
 export interface GuardadoCodigo {

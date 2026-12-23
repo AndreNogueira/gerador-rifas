@@ -5,6 +5,8 @@ O codigo do bilhete assina-se (HMAC-SHA256 com uma chave so do servidor, `VERIFI
 Tudo em MAIUSCULAS (base32 so tem A-Z e 2-7, e o endereco aceita-se em maiusculas): o QR usa o modo alfanumerico, que e ~40 % mais
 pequeno, e por isso lê-se melhor num bilhete pequeno. Verificar = recalcular a assinatura (nao ha nada guardado). Isto prova que o codigo
 saiu deste servico para aquele bilhete; NAO prova que foi pago nem que ganhou.
+Cada rifa pode ter um identificador ao acaso (8 letras e numeros, `Qr.identificador`), que vai dentro do codigo e aparece na pagina: distingue
+duas rifas com o mesmo nome e os mesmos numeros. Nao se guarda no servidor: quem organiza guarda-o para reimprimir a mesma rifa.
 O QR desenha-se em vetor (quadrados no PDF) num canto de cada rifa, como o logotipo: so em modo folha (template de uma rifa).
 """
 from __future__ import annotations
@@ -14,6 +16,9 @@ import hashlib
 import hmac
 import re
 from dataclasses import dataclass
+from typing import NamedTuple
+
+from .motor import ErroRifas
 
 POSICOES = ("se", "sd", "ie", "id")
 TAMANHO_MIN, TAMANHO_MAX, TAMANHO_PADRAO = 20, 40, 28           # lado do QR em % da altura da rifa
@@ -21,6 +26,16 @@ _EVENTO_OK = re.compile(r"[A-Za-z0-9 \-]{0,16}")
 _SERIE_OK = re.compile(r"[A-Za-z .\-/]{0,6}")
 _NUMERO_OK = re.compile(r"[0-9]{1,12}")
 _SEP = "|"
+_ID_OK = re.compile(r"[A-Z2-7]{8}")            # 40 bits em base32: 5 bytes dentro do codigo (sem 0, 1, 8 nem 9, faceis de confundir com letras)
+_COM_ID = b"\xff"                              # 1.o byte de um codigo com identificador; os outros sao ASCII e nunca comecam assim
+
+
+class Bilhete(NamedTuple):
+    """O que um codigo emitido diz do bilhete."""
+    evento: str
+    serie: str
+    numero: str
+    identificador: str = ""    # "" = um codigo sem identificador (todos os anteriores a ele existir)
 
 
 @dataclass(frozen=True)
@@ -30,6 +45,20 @@ class Qr:
     evento: str = ""           # o nome curto da rifa (so letras, numeros, espacos e hifen; ate 16)
     posicao: str = "ie"
     tamanho: int = TAMANHO_PADRAO
+    identificador: str = ""    # ja limpo (`identificador_limpo`); "" = codigos iguais aos de antes de haver identificador
+
+
+def identificador_limpo(texto: str) -> str:
+    """O identificador escrito por uma pessoa (minusculas, espacos e hifen aceitam-se) -> 8 caracteres, ou "" se nao ha. Levanta err_qr_id."""
+    limpo = re.sub(r"[\s\-]", "", texto).upper()
+    if limpo and not _ID_OK.fullmatch(limpo):
+        raise ErroRifas("err_qr_id")
+    return limpo
+
+
+def identificador_legivel(identificador: str) -> str:
+    """«K7QM2XWP» -> «K7QM-2XWP», como se mostra e se escreve."""
+    return f"{identificador[:4]}-{identificador[4:]}" if identificador else ""
 
 
 def evento_limpo(nome: str) -> str:
@@ -50,14 +79,16 @@ def _assinar(chave: bytes, payload: bytes) -> str:
     return _b32(hmac.new(chave, payload, hashlib.sha256).digest()[:10])           # 80 bits: de sobra para impedir falsificacoes
 
 
-def codigo(chave: bytes, evento: str, serie: str, numero: str) -> str:
+def codigo(chave: bytes, evento: str, serie: str, numero: str, identificador: str = "") -> str:
     """O codigo de um bilhete: «<payload em base32>.<assinatura em base32>» (so A-Z, 2-7 e o ponto)."""
     payload = _SEP.join((evento_limpo(evento), serie, numero)).encode("ascii")
+    if identificador:                                   # em bytes e nao em letras: o QR fica quase do mesmo tamanho
+        payload = _COM_ID + _de_b32(identificador) + payload
     return f"{_b32(payload)}.{_assinar(chave, payload)}"
 
 
-def verificar(chave: bytes, texto: str) -> tuple | None:
-    """(evento, serie, numero) se o codigo foi emitido com esta chave e nao foi alterado; senao None. Nunca levanta."""
+def ler(chave: bytes, texto: str) -> Bilhete | None:
+    """O bilhete de um codigo (com ou sem identificador) se o codigo foi emitido com esta chave e nao foi alterado; senao None. Nunca levanta."""
     try:
         parte, _, assinatura = texto.strip().partition(".")
         if not parte or not assinatura or len(texto) > 120:
@@ -65,17 +96,28 @@ def verificar(chave: bytes, texto: str) -> tuple | None:
         payload = _de_b32(parte)
         if not hmac.compare_digest(_assinar(chave, payload).encode(), assinatura.upper().encode()):
             return None
+        identificador = ""
+        if payload.startswith(_COM_ID):
+            identificador, payload = _b32(payload[1:6]), payload[6:]
+            if not _ID_OK.fullmatch(identificador):
+                return None
         evento, serie, numero = payload.decode("ascii").split(_SEP)
         if not (_EVENTO_OK.fullmatch(evento) and _SERIE_OK.fullmatch(serie) and _NUMERO_OK.fullmatch(numero)):
             return None
-        return evento, serie, numero
+        return Bilhete(evento, serie, numero, identificador)
     except Exception:  # noqa: BLE001 - lixo vindo de fora: simplesmente nao e valido
         return None
 
 
+def verificar(chave: bytes, texto: str) -> tuple | None:
+    """(evento, serie, numero) de um codigo emitido com esta chave, ou None (ver `ler`)."""
+    b = ler(chave, texto)
+    return None if b is None else b[:3]
+
+
 def url(qr: Qr, serie: str, numero: str) -> str:
     """O endereco que o QR leva, em maiusculas (modo alfanumerico do QR)."""
-    return f"{qr.base}/V/{codigo(qr.chave, qr.evento, serie, numero)}".upper()
+    return f"{qr.base}/V/{codigo(qr.chave, qr.evento, serie, numero, qr.identificador)}".upper()
 
 
 def modulos(texto: str) -> list:

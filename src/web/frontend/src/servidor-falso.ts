@@ -79,6 +79,10 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_qr: "Código QR de verificação em cada bilhete",
     web_qr_posicao: "Posição do QR",
     web_qr_tamanho: "Tamanho do QR",
+    web_qr_id: "Identificador da rifa",
+    web_qr_id_novo: "Criar outro",
+    web_qr_id_dica:
+      "Distingue a sua rifa de outras com o mesmo nome. Aparece na página que o QR abre: divulgue-o, para quem compra o poder comparar. Guarde-o: para reimprimir a mesma rifa tem de usar o mesmo. Se já imprimiu a rifa sem identificador, deixe este campo vazio.",
     web_assinatura: "Mostrar o endereço do site no rodapé do bilhete",
     web_logotipo: "Logótipo (PNG ou JPG)",
     web_logo_posicao: "Posição do logótipo",
@@ -537,6 +541,7 @@ export const CAMPOS_PADRAO: Campos = {
   qr: "",
   qr_posicao: "ie",
   qr_tamanho: "28",
+  qr_id: "",
   assinatura: "",
 };
 
