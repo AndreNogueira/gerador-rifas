@@ -31,6 +31,25 @@ test.describe("cabeçalho", () => {
     });
   }
 
+  for (const largura of [1280, 1440]) {
+    test(`num portátil (${largura}px) o menu «Criar» está no cabeçalho, numa só linha (#275)`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width: largura, height: 800 });
+      await page.goto("/");
+      await expect(page.getByTestId("nav-criar")).toBeVisible();
+      await expect(page.getByTestId("nav-comentarios")).toBeVisible();
+      await expect(page.getByTestId("nav-reportar-problema")).toBeVisible();
+      const alturas = await page.evaluate(() =>
+        [...document.querySelectorAll(".topo .marca, .topo .cluster")].map((e) => {
+          const r = e.getBoundingClientRect();
+          return r.y + r.height / 2;
+        }),
+      );
+      expect(Math.abs((alturas[0] ?? 0) - (alturas[1] ?? 99))).toBeLessThan(2); // o nome e o resto na mesma linha
+    });
+  }
+
   test("em ecrãs pequenos as opções passam para o menu «hambúrguer», que funciona", async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 800 });
     await page.goto("/");

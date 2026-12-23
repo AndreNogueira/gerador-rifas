@@ -96,10 +96,10 @@ export const SAI_PRIMEIRO: readonly ItemId[] = [
   "visual",
   "sobre",
   "ferramentas",
-  "criar",
   "lingua",
   "aprender",
   "partilhar",
+  "criar",
   "reportar",
   "comentarios",
   "donativo",
@@ -421,15 +421,21 @@ export function Cabecalho({ tema, mudarTema, visual, mudarVisual, donativoUrl = 
       </div>
     ) : null;
 
+  // no cabeçalho vê-se só o código («PT»): a lista, transparente por cima, mantém os nomes completos e é o que se abre ao tocar
+  const codigo = lingua.toUpperCase();
+  const nomeLingua = linguas.find((l) => l.codigo === lingua)?.nome ?? codigo;
+  const nomeSeletorLingua = `${t("m_idioma")}: ${nomeLingua} (${codigo})`;
   const seletorLingua = (
-    <label className="seletor">
+    <label className="seletor seletor-lingua" title={nomeLingua}>
       <Icone nome="globo" tamanho={18} />
-      <span className="so-leitores">{t("m_idioma")}</span>
+      <span className="codigo-lingua" aria-hidden="true">
+        {codigo}
+      </span>
       <select
         value={lingua}
         onChange={(e) => mudarLingua(e.target.value)}
         data-testid="lingua"
-        aria-label={t("m_idioma")}
+        aria-label={nomeSeletorLingua}
       >
         {linguas.map((l) => (
           <option key={l.codigo} value={l.codigo}>
@@ -778,17 +784,10 @@ export function Cabecalho({ tema, mudarTema, visual, mudarVisual, donativoUrl = 
           </div>
         </div>
         <div className="item-cab" data-item="lingua">
-          <label className="seletor">
+          <span className="seletor seletor-lingua">
             <Icone nome="globo" tamanho={18} />
-            <span className="so-leitores">{t("m_idioma")}</span>
-            <select value={lingua} onChange={() => undefined} tabIndex={-1}>
-              {linguas.map((l) => (
-                <option key={l.codigo} value={l.codigo}>
-                  {l.nome}
-                </option>
-              ))}
-            </select>
-          </label>
+            <span className="codigo-lingua">{codigo}</span>
+          </span>
         </div>
         <div className="item-cab" data-item="visual">
           <label className="seletor">

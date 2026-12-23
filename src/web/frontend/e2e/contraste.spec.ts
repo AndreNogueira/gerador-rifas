@@ -132,6 +132,7 @@ for (const tema of TEMAS) {
 /** O contraste do contorno de foco contra os píxeis à volta do elemento (WCAG 1.4.11: pelo menos 3:1). */
 async function contrasteDoFoco(page: Page, seletor: string) {
   const alvo = page.locator(seletor).first();
+  await expect(alvo, `${seletor}: não está à vista`).toBeVisible({ timeout: 5000 });
   await alvo.focus(); // depois de um Tab, o foco dado por código também conta como `:focus-visible`
   const contorno = await alvo.evaluate((el) => {
     const comContorno = el.closest(".seletor") ?? el; // nos seletores o contorno é o da pílula (`:focus-within`)
