@@ -424,3 +424,12 @@ def test_a_api_dos_guias_devolve_titulo_e_resumo_na_lingua(cliente):
     assert [g["nome"] for g in pt] == ["escolas", "associacoes", "clubes", "bombeiros", "festas", "igrejas", "numerar", "sorteio", "quantos", "precario", "exemplo", "comparacao"] and pt[0]["caminho"] == "/rifas-para-escolas"
     assert pt[0]["titulo"] == "Como fazer uma rifa para a escola" and pt[0]["resumo"].endswith(".") and len(pt[0]["resumo"]) <= 175
     assert cliente.get("/api/guias", headers={"X-Lingua": "en"}).json()["guias"][0]["titulo"] == "How to run a raffle for your school"
+
+
+def test_o_titulo_pt_br_das_festas_fala_da_mesma_festa_que_o_h1(publico):
+    """Issue #316: o título prometia «festa junina» e a página fala da festa de bairro."""
+    pt_br = publico.get("/pt-br/rifas-para-festas").text
+    titulo = re.search(r"<title>([^<]+)</title>", pt_br).group(1)
+    h1 = re.search(r"<h1>([^<]+)</h1>", pt_br).group(1)
+    assert "junina" not in pt_br.lower() and "bairro" in titulo and "bairro" in h1
+    assert titulo != re.search(r"<title>([^<]+)</title>", publico.get("/rifas-para-festas").text).group(1)        # issue #220

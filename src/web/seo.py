@@ -473,7 +473,7 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina(guias.CAMINHOS["bombeiros"], "d_guia_bombeiros", _body_guide("bombeiros"),
            _ptbr_nome(lambda lg: guias.guia("bombeiros", lg)["titulo"], "Como fazer uma rifa para o corpo de bombeiros")),
     Pagina(guias.CAMINHOS["festas"], "d_guia_festas", _body_guide("festas"),
-           _ptbr_nome(lambda lg: guias.guia("festas", lg)["titulo"], "Como fazer uma rifa para a festa junina")),
+           _ptbr_nome(lambda lg: guias.guia("festas", lg)["titulo"], "Como organizar uma rifa para a festa do bairro")),
     Pagina(guias.CAMINHOS["igrejas"], "d_guia_igrejas", _body_guide("igrejas"),
            _ptbr_nome(lambda lg: guias.guia("igrejas", lg)["titulo"], "Como fazer uma rifa para a igreja ou paróquia")),
     Pagina("/precario", "d_precario", _body_price_list, _page_name("web_precario_titulo")),
