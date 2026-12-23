@@ -2,7 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api, type Calculo, type Campos, type Sessao } from "./api";
 import { useI18n } from "./i18n";
 import { identificadorValido } from "./identificador";
-import { semPrefixo } from "./rota";
+import { galeriaNoEndereco, semPrefixo } from "./rota";
 
 export const PAPEIS = ["A4", "A3", "A5", "Letter", "Legal"] as const;
 
@@ -29,6 +29,7 @@ export const PADRAO: Campos = {
   qr_tamanho: "28",
   qr_id: "",
   assinatura: "",
+  preco: "",
 };
 
 // O que se lembra entre visitas. NUNCA o nome dos ficheiros (cada rifa tem o seu) nem os algarismos/folha (vêm do template).
@@ -149,7 +150,10 @@ function daLigacaoDeArranque(): Partial<Campos> {
   try {
     if (semPrefixo(window.location.pathname) !== "/criar" || !window.location.search) return {};
     const campos = camposDaLigacao(window.location.search);
-    window.history.replaceState(null, "", window.location.pathname);
+    // o desenho pedido fica: é o gerador, que só se carrega a seguir, quem o lê e apaga
+    const galeria = galeriaNoEndereco();
+    const resto = galeria ? `?${new URLSearchParams({ galeria })}` : "";
+    window.history.replaceState(null, "", window.location.pathname + resto);
     return campos;
   } catch {
     return {};

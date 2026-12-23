@@ -50,6 +50,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_prefixos: "Prefixo ou séries",
     web_prefixos_dica: "Texto antes dos algarismos.",
     web_saltar: "Saltar números",
+    web_preco_cada: "Preço de cada bilhete (opcional)",
     web_cor_serie: "Uma cor para cada série",
     web_marcas: "Marcas de corte",
     web_sorteio: "Sorteio",
@@ -90,7 +91,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_logo_posicao: "Posição do logótipo",
     web_logo_tamanho: "Tamanho do logótipo",
     web_logo_remover: "Remover logótipo",
-    web_galeria: "Sem template? Escolha um da galeria",
+    web_galeria: "Não tem modelo? Escolha um desenho pronto",
     web_galeria_usar: "Usar este template",
     web_galeria_tamanho: "Bilhetes por folha A4",
     resumo_unico_papel: "{qtd} números · 1 PDF com {paginas} folhas de papel {papel}",
@@ -400,15 +401,18 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     c1_titulo: "Template (PDF)",
     c1_placeholder: "PDF do Canva",
     c1_vazio: "Escolha o PDF do template.",
+    web_c1_vazio: "Carregue o PDF do seu modelo ou escolha um desenho pronto.",
     c1_analisar: "A analisar o template…",
     c2_titulo: "Algarismos (obrigatório)",
     c2_titulo_sem_obrigatorio: "Algarismos",
+    web_c2_galeria: "Se escolher um desenho pronto, este passo fica feito sozinho.",
     c2_placeholder: "PDF, PNG ou JPG",
     c2_analisar: "A analisar os algarismos…",
     c2_precisa: "✖ Escolha um ficheiro com os algarismos 0–9, na mesma letra dos números do template.",
     c2_ajuda: "Como criar este ficheiro?",
     c3_titulo: "Números",
     c4_titulo: "Destino",
+    err_nome: "Escreva o nome dos ficheiros (passo 4).",
     escolher: "Escolher…",
     de: "De",
     ate: "Até",
@@ -431,6 +435,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     limpar: "Limpar tudo",
     mi_expandir: "Expandir",
     mi_reduzir: "Reduzir",
+    web_imprimir_100: "Ao imprimir, escolha «Tamanho real» ou 100 %, não «Ajustar à página».",
     web_descarregar: "Descarregar",
     web_ficheiros_gerados: "PDFs gerados",
     web_nova_janela: "Abrir noutra janela",
@@ -562,6 +567,7 @@ export const CAMPOS_PADRAO: Campos = {
   qr_tamanho: "28",
   qr_id: "",
   assinatura: "",
+  preco: "",
 };
 
 const trabalhoLivre = (): Trabalho => ({
@@ -617,6 +623,11 @@ export class ServidorFalso {
   cartazErro = "";
   /** Se preenchido, a pré-visualização responde 422 com este texto. */
   previaErro = "";
+  /** Se preenchidos, o resumo do passo 3 é este aviso, por causa deste campo. */
+  calculoErro = "";
+  calculoCampo: keyof Campos | "" = "";
+  /** Se preenchido, não se percebe o preço de cada bilhete. */
+  receitaErro = "";
   anunciosCliente = "";
   anunciosSlot = "";
   partilhaEditor = false;
@@ -644,7 +655,12 @@ export class ServidorFalso {
     const id = `sessao${this.proximoId++}`;
     const s: Sessao = {
       sessao: id,
-      template: { nome: "", estado: "vazio", texto: "Escolha o PDF do template.", detalhe: "" },
+      template: {
+        nome: "",
+        estado: "vazio",
+        texto: "Carregue o PDF do seu modelo ou escolha um desenho pronto.",
+        detalhe: "",
+      },
       algarismos: { nome: "", estado: "vazio", texto: "—", detalhe: "" },
       info: null,
       pronto: false,
@@ -1214,9 +1230,17 @@ export class ServidorFalso {
       return this.responder({
         folha: null,
         resumo: {
-          texto: `${Number(c.fim) - Number(c.inicio) + 1 - (c.saltar ? c.saltar.split(",").length : 0)} números`,
+          texto:
+            this.calculoErro ||
+            `${Number(c.fim) - Number(c.inicio) + 1 - (c.saltar ? c.saltar.split(",").length : 0)} números`,
           aviso: false,
           max_ativo: c.modo === "varios",
+          campo: this.calculoCampo,
+        },
+        receita: {
+          texto: c.preco && !this.receitaErro ? `a ${c.preco} se vender todos.` : "",
+          erro: this.receitaErro,
+          exemplo: "1,50 €",
         },
         confirmar: "",
       });

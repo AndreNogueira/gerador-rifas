@@ -37,6 +37,7 @@ export interface OpcoesGuardado {
   qr_tamanho?: string;
   qr_id?: string;
   assinatura?: string;
+  preco?: string;
 }
 
 /** O campo do formulário a que corresponde cada opção. */
@@ -62,6 +63,7 @@ const CAMPO = {
   qr_tamanho: "qr_tamanho",
   qr_id: "qr_id",
   assinatura: "assinatura",
+  preco: "preco",
 } as const satisfies Record<keyof OpcoesGuardado, keyof Campos>;
 
 interface FicheiroGuardado {

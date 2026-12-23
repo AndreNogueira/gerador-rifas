@@ -18,7 +18,7 @@ from core import escolha_folha, i18n, pedido, saida
 from core.armazenamento import ArmazenamentoLocal
 
 from . import config
-from .modelos import (Calculo, Campos, EntregaInfo, Ficheiro, FolhaInfo, InfoTemplate, PreviaInfo, Resumo, Sessao, TrabalhoEstado)
+from .modelos import (Calculo, Campos, EntregaInfo, Ficheiro, FolhaInfo, InfoTemplate, PreviaInfo, Receita, Resumo, Sessao, TrabalhoEstado)
 from .trabalhos import PROGRESSO
 
 A_CORRER = ("a_gerar", "a_cancelar")
@@ -179,7 +179,7 @@ def _ficheiros(s: SessaoEstado, lg: str) -> tuple:
     a = s.analise
     tr = lambda chave, **kw: i18n.traduzir(chave, lg, **kw)  # noqa: E731
     if not s.tpl_nome or a is None:
-        tpl = Ficheiro(nome=s.tpl_nome, estado="vazio", texto=tr("c1_vazio"))
+        tpl = Ficheiro(nome=s.tpl_nome, estado="vazio", texto=tr("web_c1_vazio"))
     elif a[0] in ("ok", "alg"):
         info = a[1] if a[0] == "ok" else a[3]
         ok = tr("c1_ok_uma", primeiro=info.primeiro) if info.n_campos == 1 else tr("c1_ok", n=info.n_campos, primeiro=info.primeiro, ultimo=info.ultimo)
@@ -279,7 +279,8 @@ def folha_dos_campos(info, c: Campos):
 
 def calcular(info, c: Campos, lg: str) -> Calculo:
     """O painel da folha e o resumo do pedido para o que esta escrito (o que a app Windows mostrava a cada tecla)."""
-    folha, disp = None, None
+    folha, disp, tr_ = None, None, None
+    receita = Receita(exemplo=pedido.exemplo_de_preco(lg))
     with i18n.com_lingua(lg):
         if escolha_folha.tem_folha(info):
             try:
@@ -290,20 +291,26 @@ def calcular(info, c: Campos, lg: str) -> Calculo:
             except core.ErroRifas as e:
                 folha = FolhaInfo(texto="✖ " + primeira_linha(e.em(lg)), erro=True)
         try:
-            tr_ = trabalho_dos_campos(c)
+            tr_, campo = trabalho_dos_campos(c), ""
             com_qr = c.qr == "1" and info is not None and escolha_folha.tem_folha(info)
             if com_qr:
                 core.qr.identificador_limpo(c.qr_id)                    # um identificador mal escrito avisa-se logo
             n = pedido.rifas_por_pagina(disp, info)
             texto, aviso = pedido.resumo_do_pedido(tr_, n, tem_template=info is not None, papel=disp.papel if disp is not None else "")
             if core.series.contar(tr_) > config.max_numeros():          # avisa-se logo, nao so ao carregar em «Gerar»
-                texto, aviso = i18n.traduzir("web_demasiados", lg, max=config.max_numeros()), True
+                texto, aviso, campo = i18n.traduzir("web_demasiados", lg, max=config.max_numeros()), True, "fim"
             elif com_qr and core.series.contar(tr_) > config.max_numeros_qr():
-                texto, aviso = i18n.traduzir("web_demasiados", lg, max=config.max_numeros_qr()), True
-            resumo = Resumo(texto=texto, aviso=aviso, max_ativo=c.modo == "varios")
+                texto, aviso, campo = i18n.traduzir("web_demasiados", lg, max=config.max_numeros_qr()), True, "fim"
+            resumo = Resumo(texto=texto, aviso=aviso, max_ativo=c.modo == "varios", campo=campo)
         except core.ErroRifas as e:
-            resumo = Resumo(texto=e.em(lg), aviso=True, max_ativo=c.modo == "varios")
+            resumo = Resumo(texto=e.em(lg), aviso=True, max_ativo=c.modo == "varios", campo=e.onde)
+        try:
+            preco = pedido.ler_preco(c.preco, lg)
+            if preco and tr_ is not None and not resumo.campo:         # com um numero por corrigir nao ha conta a mostrar
+                receita.texto = pedido.texto_da_receita(tr_, preco, lg)
+        except core.ErroRifas as e:
+            receita.erro = e.em(lg)
     confirmar = ""
     if disp is not None and disp.n > core.AVISO_POR_PAGINA:
         confirmar = i18n.traduzir("conf_muitas", lg, n=disp.n, w=f"{disp.celula.width / core.MM:.0f}", h=f"{disp.celula.height / core.MM:.0f}")
-    return Calculo(folha=folha, resumo=resumo, confirmar=confirmar)
+    return Calculo(folha=folha, resumo=resumo, receita=receita, confirmar=confirmar)

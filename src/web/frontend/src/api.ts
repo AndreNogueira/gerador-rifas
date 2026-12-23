@@ -106,6 +106,8 @@ export interface Campos {
   qr_id: string;
   /** «1» = o endereço do site no rodapé de cada rifa (só templates de uma rifa). */
   assinatura: string;
+  /** O preço de cada bilhete, como a pessoa o escreveu: só para a conta do resumo. */
+  preco: string;
 }
 /** O código do servidor de «Os meus guardados» (guardados.ts): só opções, nunca ficheiros - espelha web.modelos.GuardadoCampos. */
 export interface GuardadoCampos {
@@ -131,6 +133,7 @@ export interface GuardadoCampos {
   qr_tamanho?: string;
   qr_id?: string;
   assinatura?: string;
+  preco?: string;
 }
 export interface GuardadoCodigo {
   codigo: string;
@@ -149,7 +152,10 @@ export interface FolhaInfo {
 }
 export interface Calculo {
   folha: FolhaInfo | null;
-  resumo: { texto: string; aviso: boolean; max_ativo: boolean };
+  /** `campo`: o que tem de ser corrigido (o texto diz porquê); vazio = nenhum. */
+  resumo: { texto: string; aviso: boolean; max_ativo: boolean; campo: keyof Campos | "" };
+  /** Quanto se angaria se todos os bilhetes forem vendidos (`texto`), porque não se percebeu o preço (`erro`), e um preço de `exemplo`. */
+  receita: { texto: string; erro: string; exemplo: string };
   confirmar: string;
 }
 

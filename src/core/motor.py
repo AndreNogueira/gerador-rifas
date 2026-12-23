@@ -57,6 +57,8 @@ def _sem_log(_: str) -> None:
 class ErroRifas(Exception):
     """Erro com mensagem pronta a mostrar ao utilizador (traduzida ao converter para texto)."""
 
+    onde = ""      # o campo do formulario a que o erro diz respeito («inicio», «fim», «saltar»...), quando se sabe: ver `pedido.py`
+
     def __init__(self, chave: str, **params):
         super().__init__(chave)
         self.chave, self.params = chave, params

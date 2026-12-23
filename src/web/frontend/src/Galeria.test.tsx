@@ -31,7 +31,76 @@ function abrir() {
 
 const previas = () => servidor.chamadas("GET", /\/api\/galeria\/previa\.png/);
 
+describe("chegar a /criar já com um desenho escolhido (#278)", () => {
+  const deslizou = vi.fn();
+  beforeEach(() => {
+    deslizou.mockClear();
+    HTMLElement.prototype.scrollIntoView = deslizou;
+  });
+  const escolhido = () => t("galeria-desenho").textContent;
+
+  it("da página inicial, um bilhete abre a galeria com esse desenho, à vista, e o endereço fica limpo", async () => {
+    window.history.pushState({}, "", "/");
+    abrir();
+    expect(await screen.findByTestId("landing-escolher-desenho")).toHaveAttribute(
+      "href",
+      "/criar?galeria=bosque",
+    );
+    await userEvent.click(screen.getByRole("link", { name: "Natal" }));
+    expect(await screen.findByTestId("galeria")).toHaveAttribute("open");
+    expect(escolhido()).toContain("Natal");
+    expect(deslizou.mock.contexts).toEqual([t("galeria")]);
+    await waitFor(() => expect(window.location.pathname + window.location.search).toBe("/criar"));
+    await waitFor(() => expect(previas().some((p) => p.url.includes("desenho=natal"))).toBe(true));
+  });
+
+  it("aberto diretamente pelo endereço também", async () => {
+    window.history.pushState({}, "", "/criar?galeria=cinema");
+    abrir();
+    expect(await screen.findByTestId("galeria")).toHaveAttribute("open");
+    expect(escolhido()).toContain("Cinema");
+    await waitFor(() => expect(window.location.search).toBe(""));
+  });
+
+  it.each(["", "?galeria=nao-existe"])("«/criar%s» fica como sempre: a galeria fechada", async (pesquisa) => {
+    window.history.pushState({}, "", `/criar${pesquisa}`);
+    abrir();
+    expect(await screen.findByTestId("galeria")).not.toHaveAttribute("open");
+    expect(escolhido()).toContain("Bosque");
+    expect(deslizou).not.toHaveBeenCalled();
+    await waitFor(() => expect(window.location.search).toBe(""));
+  });
+
+  it("o passo 1 mostra as duas vias antes do aviso da licença", async () => {
+    abrir();
+    const galeria = await screen.findByTestId("galeria");
+    expect(t("estado-template")).toHaveTextContent("ou escolha um desenho pronto");
+    expect(galeria.compareDocumentPosition(t("aviso-licenca"))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+});
+
 describe("galeria de templates (M4)", () => {
+  it("com a galeria aberta o passo 2 não diz «obrigatório»; ao fechá-la, ou com um modelo próprio, volta a dizer (#374)", async () => {
+    abrir();
+    const caixa = (await screen.findByTestId("galeria")).querySelector("summary") as Element;
+    const passo2 = (nome: string) => screen.findByRole("region", { name: nome });
+    await passo2("Algarismos (obrigatório)");
+    expect(t("estado-algarismos")).toHaveTextContent("Se escolher um desenho pronto, este passo fica feito");
+    await userEvent.click(caixa);
+    await passo2("Algarismos");
+    expect(t("estado-algarismos")).toHaveTextContent("Se escolher um desenho pronto, este passo fica feito");
+    await userEvent.click(caixa);
+    await passo2("Algarismos (obrigatório)");
+    await userEvent.click(caixa);
+    await passo2("Algarismos");
+    await userEvent.upload(
+      t("upload-template"),
+      new File(["%PDF-1.4 x"], "meu.pdf", { type: "application/pdf" }),
+    );
+    await passo2("Algarismos (obrigatório)"); // mesmo com a galeria aberta: o modelo próprio precisa deles
+    expect(t("estado-algarismos")).not.toHaveTextContent("Se escolher um desenho pronto");
+  });
+
   it("só pede a pré-visualização com a galeria aberta e com os textos escritos", async () => {
     abrir();
     const galeria = await screen.findByTestId("galeria");
@@ -231,6 +300,23 @@ describe("galeria de templates (M4)", () => {
     expect(screen.queryByTestId("dialogo-texto")).toBeNull();
     expect(servidor.chamadas("POST", /\/galeria$/)[0]?.corpo).toMatchObject({ preco: "2 €" });
   });
+
+  it.each([
+    ["2 €", "", "2 €"],
+    ["2 €", "3", "3"], // o que a pessoa já escreveu não se troca
+    ["3 por 5 €", "", ""], // não é o preço de cada bilhete
+  ])(
+    "o preço «%s» passa para a conta de quanto se angaria, onde estava «%s» (#369)",
+    async (preco, antes, depois) => {
+      abrir();
+      await userEvent.click((await screen.findByTestId("galeria")).querySelector("summary") as Element);
+      if (antes) await userEvent.type(t("preco"), antes);
+      await userEvent.type(t("galeria-preco"), preco);
+      await userEvent.click(t("galeria-usar"));
+      await waitFor(() => expect(t("estado-template")).toHaveTextContent("galeria"));
+      expect(t("preco")).toHaveValue(depois);
+    },
+  );
 
   it("o número da autorização vai na rifa, e a ajuda manda confirmar com quem dá a licença (#370)", async () => {
     abrir();

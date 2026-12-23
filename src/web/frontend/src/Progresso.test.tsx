@@ -60,6 +60,7 @@ beforeEach(async () => {
   await waitFor(() => expect(t("estado-template")).toHaveTextContent("5 bilhetes"));
   await pessoa.upload(t("upload-algarismos"), ficheiro("d.png", "image/png"));
   await waitFor(() => expect(t("gerar")).toBeEnabled());
+  await pessoa.type(t("nome"), "A"); // sem nome não se gera (#272)
   await pessoa.click(t("gerar"));
   await waitFor(() => expect(t("estado")).toHaveTextContent("2 / 10"));
 });

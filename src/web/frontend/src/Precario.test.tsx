@@ -542,6 +542,7 @@ describe("as etiquetas de levantamento", () => {
     expect(p.precario.linhas.at(-1)?.combo).toEqual(["agua", "bolo"]);
     expect(await screen.findByTestId("etiquetas-previa")).toBeInTheDocument();
     await userEvent.click(screen.getByTestId("etiquetas-pdf"));
+    expect(screen.getByTestId("etiquetas-imprimir-100")).toHaveTextContent("Tamanho real");
     await waitFor(() => expect(pedidosA("/api/precario/etiquetas.pdf")).toHaveLength(1));
   });
 

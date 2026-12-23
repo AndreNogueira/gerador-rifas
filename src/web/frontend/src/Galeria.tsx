@@ -82,6 +82,9 @@ const VAZIOS: Textos = {
   preco: "",
   autorizacao: "",
 };
+/** Um valor com a moeda antes ou depois («2 €», «R$ 1,50»); «3 por 5 €» não é o preço de cada bilhete. */
+const UM_PRECO = /^\D{0,5}\d[\d.,]*\D{0,5}$/;
+
 /** Quantas letras cabem no preço e no n.º da autorização (`core/galeria.py`: `MAX_PRECO`, `MAX_AUTORIZACAO`). */
 const MAX_PRECO = 20;
 const MAX_AUTORIZACAO = 30;
@@ -96,10 +99,25 @@ function Contagem({ valor, max }: { valor: string; max: number }) {
 }
 
 /**
- * «Sem template? Escolha um da galeria»: um desenho, os textos da rifa, e «Usar este template» cria o template e os algarismos na sessão.
+ * «Não tem modelo? Escolha um desenho pronto»: um desenho, os textos da rifa, e «Usar este template» cria o template e os algarismos na sessão.
  * A pré-visualização desenha-se no servidor (com os textos escritos); as letras que a Vera não tem dão um aviso em vez de uma imagem.
  */
-export function Galeria({ desativado, campos }: { desativado: boolean; campos: Campos }) {
+export function Galeria({
+  desativado,
+  campos,
+  mudarPreco,
+  aoAlternar,
+  pedido = "",
+}: {
+  desativado: boolean;
+  campos: Campos;
+  /** O preço escrito no bilhete serve também para a conta de quanto se angaria, em «Números» (se lá não houver já um). */
+  mudarPreco?: (preco: string) => void;
+  /** Abriu-se ou fechou-se a caixa. */
+  aoAlternar?: (aberta: boolean) => void;
+  /** O desenho que a pessoa escolheu noutra página (`/criar?galeria=natal`): a caixa abre-se com ele, à vista. Um que não existe ignora-se. */
+  pedido?: string;
+}) {
   const { t, lingua } = useI18n();
   const s = useSessao();
   const { confirmar } = useDialogos();
@@ -120,6 +138,16 @@ export function Galeria({ desativado, campos }: { desativado: boolean; campos: C
   const semRede = !!erro && passageira;
   const [tentativa] = useTentarDeNovo(semRede);
   const anterior = useRef("");
+  const caixa = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    const el = caixa.current;
+    if (!el || !DESENHOS.some((d) => d.id === pedido)) return;
+    setDesenho(pedido);
+    el.open = true;
+    el.querySelector("summary")?.focus({ preventScroll: true });
+    el.scrollIntoView({ block: "start", behavior: "instant" }); // a página acabou de abrir: aparece já ali, não desliza
+  }, [pedido]);
 
   // só contam os prémios das caixas que se vêem (os das caixas escondidas ficam guardados, mas não vão na rifa)
   const premios = f.premios.slice(0, quantos).filter((p) => p.trim());
@@ -202,11 +230,21 @@ export function Galeria({ desativado, campos }: { desativado: boolean; campos: C
       autorizacao: f.autorizacao,
       tamanho: idTamanho,
     });
+    const preco = f.preco.trim();
+    if (UM_PRECO.test(preco) && !campos.preco.trim()) mudarPreco?.(preco);
   };
   const nomeDoDesenho = DESENHOS.find((d) => d.id === desenho)?.nome ?? "";
 
   return (
-    <details className="galeria" data-testid="galeria" onToggle={(e) => setAberto(e.currentTarget.open)}>
+    <details
+      ref={caixa}
+      className="galeria"
+      data-testid="galeria"
+      onToggle={(e) => {
+        setAberto(e.currentTarget.open);
+        aoAlternar?.(e.currentTarget.open);
+      }}
+    >
       <summary>
         <Icone nome="paleta" />
         {t("web_galeria")}

@@ -108,7 +108,7 @@ def test_post_nome_demasiado_longo_e_422(cliente):
 
 
 RECENTES = {"porfolha": "2", "marcas": "1", "logo_posicao": "id", "logo_tamanho": "30", "qr": "1", "qr_posicao": "sd", "qr_tamanho": "35", "qr_id": "K7QM-2XWP",
-            "assinatura": "1"}
+            "assinatura": "1", "preco": "1,50"}
 
 
 def test_o_codigo_leva_a_folha_as_marcas_o_logotipo_o_qr_e_a_assinatura(cliente):
