@@ -287,6 +287,13 @@
     font-size: 0.85rem;
     line-height: 1.3;
   }
+  // puxado para a cor do texto: o `--erro` sozinho não chega a 4,5:1 sobre o cartão de alguns temas
+  .cor-erro {
+    color: color-mix(in srgb, var(--erro) 60%, var(--texto));
+  }
+  input[aria-invalid="true"] {
+    border-color: var(--erro);
+  }
 }
 .texto-pagina {
   display: grid;
