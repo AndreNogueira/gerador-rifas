@@ -212,6 +212,51 @@
   color: inherit;
   text-underline-offset: 3px;
 }
+// a caixa dos resultados: a do sorteio e as duas da calculadora
+.sorteio .sorteados,
+.calculadora .sorteados {
+  display: grid;
+  gap: 8px;
+  padding: 12px 16px;
+  border: var(--borda) solid var(--linha);
+  border-radius: var(--raio-c);
+  background: var(--campo);
+}
+// na calculadora os resultados são a resposta que se procura: valor grande e etiqueta discreta, em colunas
+.calculadora .sorteados {
+  h2,
+  p {
+    margin: 0;
+  }
+  dl {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px 18px;
+    margin: 0;
+
+    @media (min-width: 62rem) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    > div {
+      display: grid;
+      grid-template-rows: 1fr auto; // os valores de uma fila ficam na mesma linha, mesmo com etiquetas de tamanhos diferentes
+      gap: 2px;
+      min-width: 0;
+    }
+  }
+  dt {
+    font-size: 0.88rem;
+    color: var(--suave);
+  }
+  dd {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 800;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+}
 .sorteio {
   display: grid;
   gap: 12px;
@@ -220,14 +265,6 @@
   h2,
   p {
     margin: 0;
-  }
-  .sorteados {
-    display: grid;
-    gap: 8px;
-    padding: 12px 16px;
-    border: var(--borda) solid var(--linha);
-    border-radius: var(--raio-c);
-    background: var(--campo);
   }
   ol {
     margin: 0;

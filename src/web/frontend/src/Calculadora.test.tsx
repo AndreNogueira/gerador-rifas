@@ -40,6 +40,19 @@ describe("calculadora de rentabilidade (#329)", () => {
     expect(screen.queryByTestId("calc-aviso")).toBeNull();
   });
 
+  it("os resultados têm cada etiqueta com o seu valor e o acerto diz pela cor se bate certo (#271)", async () => {
+    await escrever("reconciliar-preco-bilhete", "2");
+    await escrever("reconciliar-vendidos", "10");
+    await escrever("reconciliar-entregue", "20");
+    const diferenca = screen.getByTestId("reconciliar-diferenca");
+    expect(diferenca).toHaveClass("cor-ok");
+    await userEvent.clear(screen.getByTestId("reconciliar-entregue"));
+    expect(diferenca).toHaveClass("cor-aviso");
+    for (const dd of screen.getByTestId("calc-resultados").querySelectorAll("dd"))
+      expect(dd.parentElement?.querySelector("dt")).not.toBeNull();
+    expect(screen.getByTestId("calc-resultados").querySelectorAll("dl > div")).toHaveLength(4);
+  });
+
   it("no acerto de contas «1.250» são mil duzentos e cinquenta", async () => {
     await escrever("reconciliar-preco-bilhete", "2");
     await escrever("reconciliar-vendidos", "625");

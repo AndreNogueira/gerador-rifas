@@ -180,24 +180,32 @@ export function Calculadora() {
         <div className="sorteados" data-testid="calc-resultados">
           <h2>{t("web_calc_resultados")}</h2>
           <dl>
-            <dt>{t("web_calc_receita_total")}</dt>
-            <dd data-testid="calc-receita-total" data-valor={ilegivel ? "" : r.receitaTotal}>
-              {ilegivel ? "—" : formatar(r.receitaTotal)}
-            </dd>
-            <dt>{t("web_calc_lucro_total")}</dt>
-            <dd data-testid="calc-lucro-total" data-valor={ilegivel ? "" : r.lucroTotal}>
-              {ilegivel ? "—" : formatar(r.lucroTotal)}
-            </dd>
-            <dt>{t("web_calc_equilibrio")}</dt>
-            <dd data-testid="calc-equilibrio" data-valor={ilegivel ? "" : (r.equilibrio ?? "")}>
-              {ilegivel ? "—" : (r.equilibrio ?? "—")}
-            </dd>
-            <dt>
-              {t("web_calc_lucro_percentagem", { pct: c.percentagem.trim().replace(/\s*%$/, "") || "100" })}
-            </dt>
-            <dd data-testid="calc-lucro-percentagem" data-valor={ilegivel ? "" : r.lucroPercentagem}>
-              {ilegivel ? "—" : formatar(r.lucroPercentagem)}
-            </dd>
+            <div>
+              <dt>{t("web_calc_receita_total")}</dt>
+              <dd data-testid="calc-receita-total" data-valor={ilegivel ? "" : r.receitaTotal}>
+                {ilegivel ? "—" : formatar(r.receitaTotal)}
+              </dd>
+            </div>
+            <div>
+              <dt>{t("web_calc_lucro_total")}</dt>
+              <dd data-testid="calc-lucro-total" data-valor={ilegivel ? "" : r.lucroTotal}>
+                {ilegivel ? "—" : formatar(r.lucroTotal)}
+              </dd>
+            </div>
+            <div>
+              <dt>{t("web_calc_equilibrio")}</dt>
+              <dd data-testid="calc-equilibrio" data-valor={ilegivel ? "" : (r.equilibrio ?? "")}>
+                {ilegivel ? "—" : (r.equilibrio ?? "—")}
+              </dd>
+            </div>
+            <div>
+              <dt>
+                {t("web_calc_lucro_percentagem", { pct: c.percentagem.trim().replace(/\s*%$/, "") || "100" })}
+              </dt>
+              <dd data-testid="calc-lucro-percentagem" data-valor={ilegivel ? "" : r.lucroPercentagem}>
+                {ilegivel ? "—" : formatar(r.lucroPercentagem)}
+              </dd>
+            </div>
           </dl>
           {!ilegivel && r.prejuizo && (
             <p role="alert" className="cor-aviso" data-testid="calc-aviso">
@@ -240,20 +248,28 @@ export function Calculadora() {
         </div>
         <div className="sorteados" data-testid="reconciliar-resultados">
           <dl>
-            <dt>{t("web_reconciliar_esperado")}</dt>
-            <dd data-testid="reconciliar-esperado" data-valor={recIlegivel ? "" : rec.esperado}>
-              {recIlegivel ? "—" : formatar(rec.esperado)}
-            </dd>
-            <dt>{t("web_reconciliar_diferenca")}</dt>
-            <dd data-testid="reconciliar-diferenca" data-valor={recIlegivel ? "" : rec.diferenca}>
-              {recIlegivel
-                ? "—"
-                : rec.diferenca === 0
-                  ? t("web_reconciliar_certo")
-                  : rec.diferenca < 0
-                    ? t("web_reconciliar_falta", { valor: formatar(-rec.diferenca) })
-                    : t("web_reconciliar_sobra", { valor: formatar(rec.diferenca) })}
-            </dd>
+            <div>
+              <dt>{t("web_reconciliar_esperado")}</dt>
+              <dd data-testid="reconciliar-esperado" data-valor={recIlegivel ? "" : rec.esperado}>
+                {recIlegivel ? "—" : formatar(rec.esperado)}
+              </dd>
+            </div>
+            <div>
+              <dt>{t("web_reconciliar_diferenca")}</dt>
+              <dd
+                data-testid="reconciliar-diferenca"
+                data-valor={recIlegivel ? "" : rec.diferenca}
+                className={recIlegivel ? undefined : rec.diferenca === 0 ? "cor-ok" : "cor-aviso"}
+              >
+                {recIlegivel
+                  ? "—"
+                  : rec.diferenca === 0
+                    ? t("web_reconciliar_certo")
+                    : rec.diferenca < 0
+                      ? t("web_reconciliar_falta", { valor: formatar(-rec.diferenca) })
+                      : t("web_reconciliar_sobra", { valor: formatar(rec.diferenca) })}
+              </dd>
+            </div>
           </dl>
         </div>
         <p className="suave">{t("web_calc_como")}</p>

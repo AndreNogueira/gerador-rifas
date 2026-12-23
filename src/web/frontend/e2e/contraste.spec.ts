@@ -35,6 +35,7 @@ const PAGINAS = [
   "/comentarios",
   "/opiniao",
   "/reportar-problema",
+  "/calculadora-de-rifa",
 ] as const;
 
 async function abrir(page: Page, caminho: string, tema: string, modo: string) {
@@ -69,6 +70,18 @@ for (const tema of TEMAS) {
           await page.getByTestId("precario-inventada").check();
           await page.getByTestId("precario-inv-nome").fill("fichas");
           await expect(page.getByTestId("vales-previa")).toBeVisible();
+        }
+        if (caminho === "/calculadora-de-rifa") {
+          // com valores escritos: as duas caixas de resultados, o aviso de prejuízo, a diferença e um campo por perceber
+          await page.getByTestId("calc-custo-premios").fill("1.300");
+          await page.getByTestId("calc-preco-bilhete").fill("2");
+          await page.getByTestId("calc-n-bilhetes").fill("500");
+          await page.getByTestId("calc-outros-custos").fill("40");
+          await page.getByTestId("reconciliar-preco-bilhete").fill("2");
+          await page.getByTestId("reconciliar-vendidos").fill("10");
+          await page.getByTestId("reconciliar-entregue").fill("abc");
+          await expect(page.getByTestId("calc-aviso")).toBeVisible();
+          await expect(page.getByTestId("reconciliar-entregue-erro")).toBeVisible();
         }
         const m = await medirContraste(page);
         medidos += m.medidos;
