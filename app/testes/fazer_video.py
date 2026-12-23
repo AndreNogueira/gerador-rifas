@@ -184,9 +184,10 @@ class Gravador:
                 d.rounded_rectangle((12, y - 6, pw - 12, y + 50), radius=14, fill=VERDE)
             cor_circ = VERDE_OK if i in self.feitos else (LARANJA if atual else (84, 100, 110))
             d.ellipse((26, y, 70, y + 44), fill=cor_circ)
-            marca = "✓" if i in self.feitos else str(i + 1)
-            f = fonte(26, True)
-            d.text((48, y + 22), marca, font=f, fill=BRANCO if i not in self.feitos else FUNDO, anchor="mm")
+            if i in self.feitos:            # o visto desenha-se: a Segoe UI não tem o carácter (saía um quadrado, #362)
+                d.line([(37, y + 22), (45, y + 31), (60, y + 13)], fill=FUNDO, width=5, joint="curve")
+            else:
+                d.text((48, y + 22), str(i + 1), font=fonte(26, True), fill=BRANCO, anchor="mm")
             d.text((88, y + 22), nome, font=fonte(29, atual), fill=BRANCO if (atual or i in self.feitos) else CINZA,
                    anchor="lm")
             y += 66
