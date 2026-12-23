@@ -1160,7 +1160,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
               height={842}
             />
           ) : (
-            <p aria-busy="true">{t("web_precario_a_desenhar")}</p>
+            !precoMau && <p aria-busy="true">{t("web_precario_a_desenhar")}</p>
           )}
           {(precoMau || erro) && (
             <p role="alert" data-testid="precario-erro">
