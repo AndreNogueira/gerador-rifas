@@ -27,6 +27,9 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **API: verzoekvenster, idempotentiesleutel, gratis validatie, waardebonnen en etiketten per batch**.
 - **API-promopagina** (`/api-publica`, gelinkt in de voettekst), die uitlegt waarvoor ze dient en verwijst naar de Swagger-documentatie, waar al een sleutel kan worden aangevraagd.
 - **Mijn opgeslagen instellingen**: een nieuwe knop slaat de sjabloon, de cijfers en alle opties op onder een naam, om later te hergebruiken — alles blijft alleen in de browser, nooit op de server. Er kan ook een code (90 dagen geldig) worden aangevraagd om de opties (niet de bestanden) naar een ander apparaat over te brengen.
+- **API-sleutel zonder op iemand te wachten:** wie een sleutel aanvraagt, krijgt een code en haalt hem na goedkeuring zelf op, één keer. Zonder account of e-mail.
+- **Gidsen met auteur en datum:** elke gids vermeldt wie hem schreef en wanneer hij is bijgewerkt.
+- **Paneel van de eigenaar:** gegenereerde loterijen per omvang, robots apart geteld en een waarschuwing als genereren mislukt, ook als de database uitvalt.
 
 ### Verbeterd
 - **Tutorial en Hulp samengevoegd** tot één sectie.
@@ -40,10 +43,29 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Startpagina met afbeeldingen**: het genummerde vel, een beeld van het hulpmiddel bij elke stap en ontwerpen uit de galerij; kortere teksten, de limiet van 30.000 nummers juist vermeld en een goed zichtbare knop onderaan. De afbeeldingen verschijnen in de gekozen taal (ook de voorbeeldloten en de afbeelding bij het delen van de link), en er is een plek om te delen op sociale media en een reactie achter te laten.
 - **Geen Microsoft Clarity meer**: de site gebruikt deze bezoekanalyse, die cookies van derden plaatste, niet langer.
 - **Seed van de trekking**: gidsen, hulp en FAQ raden nu de openbare willekeur van drand aan in plaats van de loterij.
+- **Pagina's verschijnen sneller:** de kop is binnen een seconde zichtbaar, ook bij traag internet, en pagina's verspringen niet meer tijdens het laden.
+- **Geïnstalleerde app:** opent meteen de generator, in de gekozen taal, en werkt al na het eerste bezoek zonder internet.
+- **Menu "Maken" zichtbaar op laptops:** in de kop wordt de taal een wereldbol met de code.
+- **Calculator:** resultaten vallen op, waarden als "1.500" of "€ 2" worden begrepen en bij onbegrijpelijke invoer volgt een melding.
+- **Poster:** op A3 en A2 dezelfde opbouw als op A4, met grote letters, en een lange titel loopt over twee regels.
+- **Waarschuwing vóór het voorbeeld:** de galerij en de poster vragen het eerst voordat je met de voorbeeldtekst verdergaat, als er nog niets is ingevuld.
+- **Openbare API:** het dagquotum komt terug als een batch mislukt, en in de documentatie kun je bestanden uploaden en worden fouten uitgelegd.
+- **Gidsen voor scholen en verenigingen:** ze noemen de grens van 30.000 nummers, en die voor scholen begint met een overzicht van de stappen.
 
 ### Opgelost
 - **Loten uit de galerij in de gekozen taal**: "Nr.", "Naam:", "Tel.:" en de voorbeeldtekst stonden altijd in het Portugees. De letters "Đ", "Ď" en "ď" worden niet meer als vierkantje afgedrukt. Ook de miniaturen in de ontwerpkiezer volgen de taal.
 - **Een veiligere site**: nieuwe limieten voor enorme bestanden en afbeeldingen, beschadigde pdf's en te veel verzoeken. IP-adressen staan niet meer in de serverlogs, en de QR-pagina waarschuwt dat een gekopieerd lot dezelfde code toont.
+- **Twee loterijen tegelijk:** elk tabblad heeft zijn eigen taak en ontwerpen lopen niet meer door elkaar.
+- **Pagina herladen:** voorvoegsel, over te slaan nummers, naam en alle andere opties blijven behouden.
+- **Netwerk valt halverwege weg:** het genereren meldt dit en gaat vanzelf verder, en een storing maakt de site niet meer leeg en wist niets.
+- **Meldingen zonder netwerk:** de hulpmiddelen zeggen wat mislukte, en voorbeelden komen terug met de verbinding.
+- **Melding van verlopen sessie:** alleen nog voor wie bestanden kwijt is, en nooit op pagina's die niets genereren.
+- **Loten uit de galerij:** een lange titel valt niet meer onder het nummer, en alle prijzen hebben dezelfde letter, ook bij 10 leesbaar.
+- **Beter leesbare poster:** de naam van de vereniging en de vrije regels zijn in elk ontwerp goed leesbaar, en zonder titel staat er wat ontbreekt.
+- **Activiteitenkalender:** elke dag staat op een uitgelijnde regel en de keuzes gebruiken de themakleur.
+- **Grote letters en telefoon:** tikken in een veld op de iPhone zoomt niet meer in, en met dubbele tekstgrootte hoef je niet meer zijwaarts te schuiven.
+- **Bediening met toetsenbord:** de focusrand is in de kop in elk thema goed zichtbaar, en de kop loopt niet meer over twee regels.
+- **Back-up:** bevat de codes van "Mijn bewaarde items" en de via een link gedeelde ontwerpen.
 
 ## 3.104.0 — 2026-12-04
 
