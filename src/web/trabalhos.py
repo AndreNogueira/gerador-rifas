@@ -22,7 +22,7 @@ from concurrent.futures.process import BrokenProcessPool
 from pathlib import Path
 
 import core
-from core import entradas, escolha_folha, i18n
+from core import entradas, escolha_folha, ficha_encomenda, i18n
 from core.armazenamento import PREFIXO_TROCA
 
 from . import observabilidade
@@ -122,6 +122,10 @@ def analisar(pasta: str, tpl_nome: str, alg_nome: str) -> tuple:
     logs: list = []
     try:
         prep = _preparado(pasta, tpl_nome, alg_nome, logs.append)
+        try:                                             # a ficha de encomenda diz se o lote e a cores (PDFium: so aqui)
+            prep.info.tem_cor = ficha_encomenda.pdf_tem_cor(prep.fundo)
+        except Exception:  # noqa: BLE001 - fica a cores, que e o valor por omissao
+            pass
         return ("ok", prep.info, _descricoes(prep), _logs(logs))
     except Exception as e:  # noqa: BLE001 - tudo volta como dados
         r = _erro(e)
