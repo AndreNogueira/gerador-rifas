@@ -1,4 +1,5 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it } from "vitest";
 import { App } from "./App";
 import { ProvedorI18n } from "./i18n";
@@ -82,6 +83,22 @@ describe("guias «como fazer»", () => {
     const guia = await screen.findByTestId("guia-sorteio");
     expect(await within(guia).findByTestId("guia-ferramenta")).toHaveAttribute("href", "/sorteio");
     expect(within(guia).queryByTestId("guia-gerador")).not.toBeInTheDocument();
+  });
+
+  it("o guia do sorteio traz a folha do método para a câmara, e o exemplo repete-se em /sorteio (#310)", async () => {
+    abrir("/sorteio-de-rifa-verificavel");
+    const folha = within(await screen.findByTestId("guia-metodo"));
+    expect(folha.getByRole("heading", { level: 2, name: "O que entregar à câmara" })).toBeInTheDocument();
+    expect(folha.getAllByRole("listitem")).toHaveLength(4);
+    await userEvent.click(folha.getByTestId("guia-metodo-exemplo"));
+    const numeros = await screen.findByTestId("sorteio-resultado");
+    expect(Array.from(numeros.querySelectorAll("li")).map((l) => l.textContent)).toEqual(["29", "38", "74"]);
+  });
+
+  it("os outros guias não têm a folha do método", async () => {
+    abrir("/rifas-para-associacoes");
+    await screen.findByRole("heading", { level: 1, name: "Como fazer uma rifa para a associação" });
+    expect(screen.queryByTestId("guia-metodo")).toBeNull();
   });
 
   it("o guia do preçário liga à sua própria ferramenta (/precario), não ao gerador", async () => {

@@ -55,21 +55,25 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_sorteio: "Sorteio",
     web_sorteio_intro: "Sorteie números de forma verificável.",
     web_sorteio_quantos: "Quantos números sortear",
-    web_sorteio_semente: "Semente pública",
-    web_sorteio_semente_dica: "Escreva algo que ninguém controla.",
+    web_sorteio_semente: "Código público do sorteio",
+    web_sorteio_semente_dica:
+      "Um código que ninguém escolhe. Com ele, qualquer pessoa repete o sorteio e confirma o vencedor. Depois de fechar as vendas, à hora que anunciou, carregue no botão para o obter do drand, uma fonte pública de números ao acaso. Em alternativa, escreva à mão um código que ninguém controle.",
     web_sorteio_sortear: "Sortear",
     web_sorteio_resultado: "Números sorteados, pela ordem em que saíram",
-    web_sorteio_drand: "Usar a semente do drand",
-    web_sorteio_drand_erro: "Não foi possível obter a semente do drand.",
+    web_sorteio_drand: "Obter o código do drand",
+    web_sorteio_drand_erro: "Não foi possível obter o código do drand. Tente outra vez ou escreva um à mão.",
     web_sorteio_como: "Para verificar, repita o sorteio com os mesmos dados.",
     web_sorteio_ler_voz: "Ler em voz alta",
+    web_sorteio_partilhar: "Partilhar resultado",
+    web_sorteio_partilhar_texto: "Números sorteados: {numeros}. Confirme aqui:",
     web_sorteio_erro_numeros:
       "Escolha um intervalo válido (até {max} números) e quantos sortear (de 1 a {quantos}).",
-    web_sorteio_erro_semente: "Escreva a semente pública (até {max} caracteres).",
-    web_sorteio_premios: "Vários prémios, cada um com a sua semente",
-    web_sorteio_premio_semente: "Semente do prémio {n}",
+    web_sorteio_erro_semente:
+      "Falta o código público do sorteio: use o botão do drand ou escreva-o (até {max} caracteres).",
+    web_sorteio_premios: "Vários prémios, cada um com o seu código",
+    web_sorteio_premio_semente: "Código público do prémio {n}",
     web_sorteio_premio_mais: "Acrescentar prémio",
-    web_sorteio_premio_vazio: "Escreva a semente de cada prémio (até {max}).",
+    web_sorteio_premio_vazio: "Falta o código público de algum prémio (até {max} prémios).",
     err_saltar: "«Saltar»: escreva números ou intervalos separados por vírgulas.",
     web_cor_numeros: "Cor dos números",
     web_qr: "Código QR de verificação em cada bilhete",
@@ -925,6 +929,19 @@ export class ServidorFalso {
         ligacoes: { sorteio: { nome: "Sorteio", caminho: "/sorteio" } },
         dicas: ["Dica 1", "Dica 2", "Dica 3"],
         fim: "O serviço é gratuito.",
+        metodo:
+          nome === "sorteio"
+            ? {
+                titulo: "O que entregar à câmara",
+                intro: "Esta exigência só foi confirmada em Lisboa.",
+                dados: "Junte os dados do seu sorteio.",
+                linguagem: "Linguagem de programação: TypeScript.",
+                passos: ["Um.", "Dois.", "Três.", "Quatro."],
+                exemplo: "Saem, por esta ordem: 29, 38, 74.",
+                codigo: 'print(sortear(1, 100, 3, "semente-um"))',
+                ligacao: "/sorteio?de=1&ate=100&n=3&s=semente-um",
+              }
+            : null,
         data_modificacao: "2026-11-27",
         frase_limite: "",
         tabela:

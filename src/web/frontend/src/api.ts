@@ -280,6 +280,16 @@ export interface PaginaDeTexto {
   aviso: string;
   seccoes: { titulo: string; paragrafos: string[] }[];
 }
+export interface MetodoDoSorteio {
+  titulo: string;
+  intro: string;
+  dados: string;
+  linguagem: string;
+  passos: string[];
+  exemplo: string;
+  codigo: string;
+  ligacao: string;
+}
 export interface GuiaDeTexto {
   titulo: string;
   intro: string;
@@ -288,6 +298,8 @@ export interface GuiaDeTexto {
   ligacoes?: Record<string, { nome: string; caminho: string }>;
   dicas: string[];
   fim: string;
+  /** Só no guia do sorteio: a descrição do método para juntar ao pedido de autorização (#310). */
+  metodo?: MetodoDoSorteio | null;
   data_modificacao: string;
   frase_limite: string;
   /** Só no guia «quantos»: quantos bilhetes cabem numa folha A4 (valores do motor). */

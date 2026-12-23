@@ -467,3 +467,38 @@ progress {
     justify-content: flex-end;
   }
 }
+
+// imprimir uma página pelo browser (a folha do método no guia do sorteio, issue #310): só o texto, em claro, sem o que serve para navegar
+@media print {
+  :root {
+    color-scheme: light !important; // o tema escuro sairia com letras claras em papel branco
+  }
+  body {
+    background: none;
+  }
+  .topo,
+  .rodape,
+  .anuncio,
+  .botao-topo,
+  .aviso-cookies,
+  .aviso-sessao,
+  .guia-ligacoes,
+  .outros-guias,
+  .voltar {
+    display: none !important;
+  }
+  .cartao {
+    border: 0 !important;
+    box-shadow: none !important;
+    background: none !important;
+  }
+  .guia-metodo {
+    break-before: page;
+
+    pre {
+      overflow: visible;
+      white-space: pre-wrap;
+      break-inside: avoid;
+    }
+  }
+}

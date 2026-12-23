@@ -63,6 +63,55 @@ def test_cada_desenho_da_galeria_da_um_pdf_valido_com_o_premio_e_o_numero(desenh
     assert "Bicicleta Azul" in t and "42" in t and "PRÉMIO" in t and "NÚMERO SORTEADO" in t
 
 
+def _caixas(pdf: bytes) -> list[tuple[str, tuple]]:
+    """Cada letra visivel da pagina com a sua caixa (esquerda, baixo, direita, cima)."""
+    doc = pdfium.PdfDocument(io.BytesIO(pdf))
+    try:
+        tp = doc[0].get_textpage()
+        letras = [(tp.get_text_range(i, 1), tp.get_charbox(i)) for i in range(tp.count_chars())]
+        return [(x, caixa) for x, caixa in letras if x.strip()]
+    finally:
+        doc.close()
+
+
+LONGO = "Fim de semana para duas pessoas no Gerês com pensão completa"      # 60 carateres, o maximo do campo
+
+
+@pytest.mark.parametrize("premio", [LONGO, LONGO.upper(), "W" * 60, "Um " + "W" * 57, "数" * 60, "Спа-выходные для двоих в горах с завтраком, обедом и ужином",
+                                    "Bicicleta"])
+@pytest.mark.parametrize("com_qr", [False, True])
+def test_premio_e_numero_compridos_ficam_dentro_da_moldura_e_sem_se_sobreporem(premio, com_qr):
+    """#360: o premio parte-se em linhas e o numero encolhe; antes perdiam-se o inicio e o fim fora da pagina."""
+    evento = "W" * cartao_vencedor.MAX_EVENTO if com_qr else ""
+    cfg = qr.Qr("https://exemplo.pt", CHAVE, qr.evento_limpo("W" * 20)) if com_qr else None
+    pdf = cartao_vencedor.gerar(Pedido(premio=premio, numero="123456789012", evento=evento, qr=cfg),
+                                rotulo_premio="Prémio", rotulo_numero="Número sorteado")
+    caixas = _caixas(pdf)
+    esquerda, direita = cartao_vencedor.MARGEM, cartao_vencedor.LARGURA - cartao_vencedor.MARGEM
+    assert all(esquerda < a and c < direita for _, (a, _b, c, _d) in caixas)
+    corrido = "".join(x for x, _ in caixas)
+    esperado = "PRÉMIO" + premio.replace(" ", "") + "NÚMEROSORTEADO" + "123456789012" + evento
+    assert corrido == esperado                                              # nada se perdeu, e por esta ordem
+    # de cima para baixo: rotulo, premio, rotulo, numero, evento, QR; nenhum bloco toca no seguinte
+    blocos, i = [], 0
+    for n in (6, len(premio.replace(" ", "")), 14, 12, len(evento)):
+        bloco = [c for _, c in caixas[i:i + n]]
+        i += n
+        if bloco:
+            blocos.append((min(c[1] for c in bloco), max(c[3] for c in bloco)))
+    assert all(baixo > cima for (baixo, _), (_, cima) in zip(blocos, blocos[1:]))
+    assert blocos[-1][0] > cartao_vencedor.MARGEM + (16 + cartao_vencedor.LADO_QR if com_qr else 0)
+
+
+def test_o_premio_so_parte_uma_palavra_quando_ela_nao_cabe_inteira():
+    from core import letras
+    letras.registar()
+    linhas, tamanho = cartao_vencedor._linhas_do_premio(LONGO, "VeraBd")
+    assert 2 <= len(linhas) <= cartao_vencedor.PREMIO_LINHAS and " ".join(linhas) == LONGO
+    assert tamanho >= cartao_vencedor.PREMIO_MIN
+    assert cartao_vencedor._linhas_do_premio("Bicicleta", "VeraBd") == (["Bicicleta"], cartao_vencedor.PREMIO_MAX)
+
+
 def test_desenho_desconhecido_cai_no_bosque_em_vez_de_rebentar():
     pdf = cartao_vencedor.gerar(Pedido(premio="Bicicleta", numero="1", desenho="não-existe"))
     assert pdf.startswith(b"%PDF-")

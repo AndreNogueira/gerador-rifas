@@ -31,7 +31,7 @@ import { useI18n } from "./i18n";
 import { prepararImagem } from "./imagem";
 import { AvisoRascunhoAnterior, useRascunhoAnterior } from "./RascunhoAnterior";
 import { textoDoErro } from "./rede";
-import { navegar } from "./rota";
+import { enderecoPublico, navegar } from "./rota";
 import { useSessao } from "./sessao";
 
 const CHAVE = "rifas.editor";
@@ -268,7 +268,7 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
   const partilhar = async () => {
     try {
       const r = await api.partilharEditor(paraEnviar(semImagens(d)));
-      const url = `${window.location.origin}/editor?d=${r.id}`;
+      const url = enderecoPublico(`/editor?d=${r.id}`);
       setLigacao(url);
       setAviso("");
       await navigator.clipboard?.writeText(url).catch(() => undefined);

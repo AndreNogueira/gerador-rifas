@@ -182,6 +182,18 @@ class ListaGuias(BaseModel):
     frase_limite: str = ""     # o limite de 30 000 números (a frase de «/sobre»), no fim do índice
 
 
+class MetodoDoSorteio(BaseModel):
+    """«O que entregar à câmara» (`guias/sorteio_metodo.py`): a descrição do método para juntar ao pedido de autorização."""
+    titulo: str
+    intro: str
+    dados: str
+    linguagem: str
+    passos: list[str]
+    exemplo: str
+    codigo: str                # Python, igual em todas as línguas
+    ligacao: str               # `/sorteio?…` que repete o exemplo
+
+
 class TabelaDaFolha(BaseModel):
     pergunta: str
     cabecalho: list[str]
@@ -203,6 +215,7 @@ class GuiaTexto(BaseModel):
     dicas: list[str]
     fim: str
     data_modificacao: str = ""  # «YYYY-MM-DD», a mesma do `dateModified`; vazio = sem data
+    metodo: MetodoDoSorteio | None = None      # só no guia do sorteio
     frase_limite: str = ""      # só nos guias onde é relevante (`seo.GUIDES_WITH_LIMIT`)
     tabela: TabelaDaFolha | None = None  # só no guia «quantos» (bilhetes por folha A4)
 

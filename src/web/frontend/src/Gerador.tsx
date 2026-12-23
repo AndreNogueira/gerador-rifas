@@ -13,7 +13,7 @@ import { Icone } from "./icones";
 import { MensagemComprador } from "./MensagemComprador";
 import { MeusGuardados } from "./MeusGuardados";
 import { Partilhar } from "./Partilhar";
-import { Ligacao } from "./rota";
+import { enderecoPublico, Ligacao } from "./rota";
 import { aCorrer, chaveDaPrevia, useSessao } from "./sessao";
 
 const TOPICO_ALGARISMOS = 3; // posição de «2 Algarismos» na lista do tutorial (core.tutorial.TOPICO_ALGARISMOS)
@@ -176,7 +176,7 @@ function Acoes({
     await aoLimpar();
   };
   const copiarLigacao = async () => {
-    const ligacao = ligacaoDosCampos(campos, `${window.location.origin}/criar`);
+    const ligacao = ligacaoDosCampos(campos, enderecoPublico("/criar"));
     try {
       await navigator.clipboard.writeText(ligacao);
       aviso(t("web_ligacao_copiada"), "aviso");
