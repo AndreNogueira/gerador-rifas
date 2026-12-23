@@ -88,7 +88,49 @@ for (const [largura, tatil, caminho, nome] of [
     soltar();
     await expect(page.locator("header.topo .cluster")).toBeVisible();
     await page.evaluate(() => document.fonts.ready);
-    expect(await geometria(page)).toEqual(casca);
+    await expect.poll(() => geometria(page)).toEqual(casca);
+    await contexto.close();
+  });
+
+for (const [visual, largura, caminho] of [
+  ["premiado", 390, "/en/precario"],
+  ["premiado", 1366, "/de/criar"],
+  ["terminal", 1366, "/"], // aqui (e no «jornal») o cabeçalho ficava em duas linhas para sempre
+  ["jornal", 390, "/"],
+] as const)
+  test(`carregamento: com as letras atrasadas o cabeçalho de ${caminho} nunca parte para duas linhas (${visual}, ${largura} px)`, async ({
+    browser,
+  }) => {
+    const contexto = await browser.newContext({
+      viewport: { width: largura, height: 800 },
+      hasTouch: largura < 500,
+      isMobile: largura < 500,
+      serviceWorkers: "block",
+    });
+    const page = await contexto.newPage();
+    await page.addInitScript((v) => {
+      localStorage.setItem("rifas.visual", v);
+      const w = window as unknown as { alturas: number[] };
+      w.alturas = [];
+      // mede-se DEPOIS de cada fotograma pintado (a mensagem só chega a seguir): dentro do `requestAnimationFrame` via-se o cabeçalho a meio do ajuste
+      const { port1, port2 } = new MessageChannel();
+      port1.onmessage = () => {
+        const topo = document.querySelector("header.topo");
+        if (topo?.querySelector(".cluster")) w.alturas.push(topo.getBoundingClientRect().height);
+        requestAnimationFrame(quadro);
+      };
+      const quadro = () => port2.postMessage(0);
+      requestAnimationFrame(quadro);
+    }, visual);
+    await page.route("**/*.woff2", async (rota) => {
+      await new Promise((r) => setTimeout(r, 400));
+      await rota.continue();
+    });
+    await page.goto(caminho, { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    await page.waitForTimeout(300);
+    const alturas = await page.evaluate(() => (window as unknown as { alturas: number[] }).alturas);
+    expect(Math.max(...alturas)).toBeLessThan(100); // uma linha tem 74 a 86 px; duas passam dos 120
     await contexto.close();
   });
 
