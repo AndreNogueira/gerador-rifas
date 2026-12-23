@@ -427,6 +427,9 @@ function Entrega({
         <Icone nome="descarregar" />
         {t("web_descarregar")} — {entrega.nome}
       </a>
+      <p className="dica" data-testid="imprimir-100">
+        {t("web_imprimir_100")}
+      </p>
       {convidar && <ConviteComentario />}
     </div>
   );

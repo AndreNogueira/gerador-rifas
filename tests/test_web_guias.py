@@ -69,6 +69,12 @@ def test_o_primeiro_passo_manda_confirmar_a_licenca_porque_as_regras_variam(nome
         assert "câmara municipal" in texto
 
 
+@pytest.mark.parametrize("lg", LINGUAS)
+def test_o_guia_de_numerar_diz_para_imprimir_em_tamanho_real(lg):
+    """#307: a mesma frase que o gerador mostra por baixo de «Descarregar», ao lado do conselho da folha de teste."""
+    assert guias.guia("numerar", lg)["passos"][4]["texto"].endswith(i18n.traduzir("web_imprimir_100", lg))
+
+
 def test_as_linguas_nao_traduzidas_caem_no_portugues():
     assert guias.guia("escolas", "xx") == guias.guia("escolas", "pt")
 

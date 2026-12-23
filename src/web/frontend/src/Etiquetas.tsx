@@ -167,6 +167,9 @@ export function Etiquetas({
           {t("web_etiquetas_ver")}
         </button>
       </div>
+      <p className="suave dica" data-testid="etiquetas-imprimir-100">
+        {t("web_imprimir_100")}
+      </p>
       {previa && (
         <img
           className="etiquetas-previa"

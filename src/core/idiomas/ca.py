@@ -648,6 +648,7 @@ T = {
     "web_blog_canal": "Mireu els vídeos al nostre canal de YouTube",
     "web_blog_video_abrir": "Reprodueix el vídeo: {titulo}",
     "web_aviso_licenca": "Heu confirmat amb l'ajuntament (o l'entitat reguladora) si aquesta rifa necessita llicència o comunicació? Les normes varien segons el país i el tipus de rifa.",
+    "web_imprimir_100": "En imprimir, trieu «Mida real» o 100 %, no «Ajusta a la pàgina».",
     "web_ficha_titulo": "Fitxa de comanda per a la impremta",
     "web_ficha_quantidade": "Quantitat",
     "web_ficha_paginas": "Pàgines",

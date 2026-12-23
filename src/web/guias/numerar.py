@@ -12,7 +12,7 @@ DADOS = {
             ("Reparta blocos pelos vendedores", "Dê a cada vendedor um intervalo (do 0001 ao 0100, do 0101 ao 0200…) ou, melhor, uma série própria com prefixo (A-, B-, C-): assim sabe-se quem vendeu o quê e dois vendedores nunca têm o mesmo número."),
             ("Confirme o número no talão e no bilhete", "O número aparece duas vezes: no talão, também chamado canhoto, que fica no livro do vendedor, e na parte que fica com o comprador. Faça o desenho com o 0001 nos dois sítios e o programa troca os dois ao mesmo tempo, sempre iguais."),
             ("Salte os números que não quer usar", "Em «Saltar números» tire os reservados (os da comissão, os que se estragaram, os que dão azar…). Os saltados não são impressos nem entram na lista; lembre-se de os tirar também do sorteio."),
-            ("Confira antes de imprimir e guarde a lista", "Veja a pré-visualização com os números reais, imprima uma folha de teste e guarde a lista de bilhetes (CSV) e a folha de controlo. Se estragar um bilhete, não reutilize o número: anote-o como anulado."),
+            ("Confira antes de imprimir e guarde a lista", "Veja a pré-visualização com os números reais, imprima uma folha de teste e guarde a lista de bilhetes (CSV) e a folha de controlo. Se estragar um bilhete, não reutilize o número: anote-o como anulado. Ao imprimir, escolha «Tamanho real» ou 100 %, não «Ajustar à página»."),
         ],
         "dicas": [
             "Imprima alguns bilhetes a mais e anote o intervalo de reserva, para trocar os danificados sem repetir números.",
@@ -29,7 +29,7 @@ DADOS = {
             ("Give each seller a block", "Give every seller a range (0001 to 0100, 0101 to 0200…) or, better, their own series with a prefix (A-, B-, C-): that way you know who sold what and two sellers never hold the same number."),
             ("Check the number on the stub and the ticket", "The number appears twice: on the stub, which stays in the seller's book, and on the part the buyer keeps. Design it with 0001 in both places and the program changes both together, always matching."),
             ("Skip the numbers you do not want", "Under “Skip numbers” remove the reserved ones (the committee's, damaged ones, unlucky ones…). Skipped numbers are not printed or listed; remember to leave them out of the draw too."),
-            ("Check before printing and keep the list", "Look at the preview with the real numbers, print a test sheet and keep the ticket list (CSV) and the control sheet. If you spoil a ticket, never reuse its number: note it as void."),
+            ("Check before printing and keep the list", "Look at the preview with the real numbers, print a test sheet and keep the ticket list (CSV) and the control sheet. If you spoil a ticket, never reuse its number: note it as void. When printing, choose “Actual size” or 100%, not “Fit to page”."),
         ],
         "dicas": [
             "Print a few extra tickets and note the spare range, so you can replace damaged ones without repeating numbers.",
@@ -46,7 +46,7 @@ DADOS = {
             ("Reparta bloques entre los vendedores", "Dé a cada vendedor un intervalo (del 0001 al 0100, del 0101 al 0200…) o, mejor, una serie propia con prefijo (A-, B-, C-): así se sabe quién vendió qué y dos vendedores nunca tienen el mismo número."),
             ("Compruebe el número en el talón y en el boleto", "El número aparece dos veces: en el talón, que se queda en el talonario del vendedor, y en la parte que se lleva el comprador. Haga el diseño con el 0001 en ambos sitios y el programa cambia los dos a la vez."),
             ("Salte los números que no quiera usar", "En «Saltar números» quite los reservados (los de la organización, los estropeados, los que dan mala suerte…). Los saltados no se imprimen ni entran en la lista; acuérdese de quitarlos también del sorteo."),
-            ("Revise antes de imprimir y guarde la lista", "Mire la vista previa con los números reales, imprima una hoja de prueba y guarde la lista de boletos (CSV) y la hoja de control. Si estropea un boleto, no reutilice su número: anótelo como anulado."),
+            ("Revise antes de imprimir y guarde la lista", "Mire la vista previa con los números reales, imprima una hoja de prueba y guarde la lista de boletos (CSV) y la hoja de control. Si estropea un boleto, no reutilice su número: anótelo como anulado. Al imprimir, elija «Tamaño real» o 100 %, no «Ajustar a la página»."),
         ],
         "dicas": [
             "Imprima algunos boletos de más y anote el intervalo de reserva, para cambiar los dañados sin repetir números.",
@@ -63,7 +63,7 @@ DADOS = {
             ("Donnez un bloc à chaque vendeur", "Donnez à chaque vendeur une plage (de 0001 à 0100, de 0101 à 0200…) ou, mieux, sa propre série avec un préfixe (A-, B-, C-) : on sait ainsi qui a vendu quoi et deux vendeurs n'ont jamais le même numéro."),
             ("Vérifiez le numéro sur le talon et le billet", "Le numéro apparaît deux fois : sur le talon, qui reste dans le carnet du vendeur, et sur la partie que garde l'acheteur. Dessinez avec 0001 aux deux endroits : le programme change les deux en même temps."),
             ("Ignorez les numéros que vous ne voulez pas", "Dans « Ignorer des numéros », retirez les numéros réservés (ceux du comité, les abîmés, ceux qui portent malheur…). Ils ne sont ni imprimés ni listés ; pensez à les retirer aussi du tirage."),
-            ("Contrôlez avant d'imprimer et gardez la liste", "Regardez l'aperçu avec les vrais numéros, imprimez une feuille d'essai et gardez la liste des billets (CSV) et la feuille de suivi. Si un billet est abîmé, ne réutilisez pas son numéro : notez-le comme annulé."),
+            ("Contrôlez avant d'imprimer et gardez la liste", "Regardez l'aperçu avec les vrais numéros, imprimez une feuille d'essai et gardez la liste des billets (CSV) et la feuille de suivi. Si un billet est abîmé, ne réutilisez pas son numéro : notez-le comme annulé. À l'impression, choisissez « Taille réelle » ou 100 %, pas « Ajuster à la page »."),
         ],
         "dicas": [
             "Imprimez quelques billets en plus et notez la plage de réserve, pour remplacer les abîmés sans répéter de numéros.",
@@ -80,7 +80,7 @@ DADOS = {
             ("Jedem Verkäufer einen Block geben", "Geben Sie jedem Verkäufer einen Bereich (0001 bis 0100, 0101 bis 0200…) oder besser eine eigene Serie mit Präfix (A-, B-, C-): So weiß man, wer was verkauft hat, und zwei Verkäufer haben nie dieselbe Nummer."),
             ("Nummer auf Abschnitt und Los prüfen", "Die Nummer steht zweimal da: auf dem Abschnitt, der im Block des Verkäufers bleibt, und auf dem Teil des Käufers. Entwerfen Sie mit 0001 an beiden Stellen; das Programm ändert beide gleichzeitig."),
             ("Unerwünschte Nummern überspringen", "Unter «Nummern überspringen» nehmen Sie reservierte heraus (die der Orga, beschädigte, Unglückszahlen…). Übersprungene werden weder gedruckt noch gelistet; lassen Sie sie auch bei der Ziehung weg."),
-            ("Vor dem Druck prüfen und die Liste aufbewahren", "Sehen Sie sich die Vorschau mit den echten Nummern an, drucken Sie ein Probeblatt und bewahren Sie die Losliste (CSV) und das Kontrollblatt auf. Ein verdorbenes Los: Nummer nie wiederverwenden, als ungültig vermerken."),
+            ("Vor dem Druck prüfen und die Liste aufbewahren", "Sehen Sie sich die Vorschau mit den echten Nummern an, drucken Sie ein Probeblatt und bewahren Sie die Losliste (CSV) und das Kontrollblatt auf. Ein verdorbenes Los: Nummer nie wiederverwenden, als ungültig vermerken. Wählen Sie beim Drucken „Tatsächliche Größe“ oder 100 %, nicht „An Seite anpassen“."),
         ],
         "dicas": [
             "Drucken Sie ein paar Lose mehr und notieren Sie den Reservebereich, damit beschädigte ersetzt werden, ohne Nummern zu wiederholen.",
@@ -97,7 +97,7 @@ DADOS = {
             ("Dia un blocco a ogni venditore", "Dia a ogni venditore un intervallo (da 0001 a 0100, da 0101 a 0200…) o, meglio, una serie propria con prefisso (A-, B-, C-): così si sa chi ha venduto cosa e due venditori non hanno mai lo stesso numero."),
             ("Controlli il numero sulla matrice e sul biglietto", "Il numero compare due volte: sulla matrice, che resta nel blocchetto del venditore, e sulla parte che tiene l'acquirente. Faccia il disegno con 0001 in entrambi i punti: il programma cambia i due insieme."),
             ("Salti i numeri che non vuole usare", "In «Salta numeri» tolga quelli riservati (dell'organizzazione, rovinati, che portano sfortuna…). I saltati non vengono stampati né elencati; si ricordi di toglierli anche dall'estrazione."),
-            ("Controlli prima di stampare e conservi l'elenco", "Guardi l'anteprima con i numeri veri, stampi un foglio di prova e conservi l'elenco dei biglietti (CSV) e il foglio di controllo. Se rovina un biglietto, non riusi il numero: lo annoti come annullato."),
+            ("Controlli prima di stampare e conservi l'elenco", "Guardi l'anteprima con i numeri veri, stampi un foglio di prova e conservi l'elenco dei biglietti (CSV) e il foglio di controllo. Se rovina un biglietto, non riusi il numero: lo annoti come annullato. Per la stampa usare «Dimensioni effettive» o 100 %, non «Adatta alla pagina»."),
         ],
         "dicas": [
             "Stampi qualche biglietto in più e annoti l'intervallo di riserva, per sostituire quelli danneggiati senza ripetere numeri.",
@@ -114,7 +114,7 @@ DADOS = {
             ("Geef elke verkoper een blok", "Geef elke verkoper een bereik (0001 tot 0100, 0101 tot 0200…) of, beter, een eigen reeks met voorvoegsel (A-, B-, C-): zo weet u wie wat verkocht heeft en hebben twee verkopers nooit hetzelfde nummer."),
             ("Controleer het nummer op strook en lot", "Het nummer staat twee keer: op de strook, die in het boekje van de verkoper blijft, en op het deel voor de koper. Ontwerp met 0001 op beide plekken; het programma wijzigt beide tegelijk."),
             ("Sla nummers over die u niet wilt", "Haal onder «Nummers overslaan» de gereserveerde weg (van de organisatie, beschadigde, ongelukscijfers…). Overgeslagen nummers worden niet geprint of vermeld; laat ze ook uit de trekking."),
-            ("Controleer voor het printen en bewaar de lijst", "Bekijk het voorbeeld met de echte nummers, print een proefblad en bewaar de lotenlijst (CSV) en het controleblad. Is een lot verpest, gebruik het nummer dan nooit opnieuw: noteer het als vervallen."),
+            ("Controleer voor het printen en bewaar de lijst", "Bekijk het voorbeeld met de echte nummers, print een proefblad en bewaar de lotenlijst (CSV) en het controleblad. Is een lot verpest, gebruik het nummer dan nooit opnieuw: noteer het als vervallen. Kies bij het afdrukken ‘Werkelijke grootte’ of 100%, niet ‘Aanpassen aan pagina’."),
         ],
         "dicas": [
             "Print een paar loten extra en noteer het reservebereik, zodat u beschadigde kunt vervangen zonder nummers te herhalen.",
@@ -131,7 +131,7 @@ DADOS = {
             ("Daj każdemu sprzedawcy blok", "Daj każdemu sprzedawcy zakres (od 0001 do 0100, od 0101 do 0200…) albo, lepiej, własną serię z prefiksem (A-, B-, C-): wiadomo wtedy, kto co sprzedał, a dwóch sprzedawców nigdy nie ma tego samego numeru."),
             ("Sprawdź numer na odcinku i na losie", "Numer jest dwa razy: na odcinku, który zostaje w bloczku sprzedawcy, i na części dla kupującego. Zaprojektuj z 0001 w obu miejscach; program zmienia oba naraz."),
             ("Pomiń numery, których nie chcesz", "W «Pomiń numery» usuń zarezerwowane (organizatorów, zniszczone, pechowe…). Pominiętych nie drukuje się ani nie wypisuje; pamiętaj, by pominąć je też w losowaniu."),
-            ("Sprawdź przed drukiem i zachowaj listę", "Obejrzyj podgląd z prawdziwymi numerami, wydrukuj próbną kartkę i zachowaj listę losów (CSV) oraz arkusz kontrolny. Zepsuty los: nie używaj numeru ponownie, zapisz go jako unieważniony."),
+            ("Sprawdź przed drukiem i zachowaj listę", "Obejrzyj podgląd z prawdziwymi numerami, wydrukuj próbną kartkę i zachowaj listę losów (CSV) oraz arkusz kontrolny. Zepsuty los: nie używaj numeru ponownie, zapisz go jako unieważniony. Podczas drukowania wybierz „Rozmiar rzeczywisty” lub 100%, a nie „Dopasuj do strony”."),
         ],
         "dicas": [
             "Wydrukuj kilka losów więcej i zapisz zakres rezerwowy, by wymieniać zniszczone bez powtarzania numerów.",
@@ -148,7 +148,7 @@ DADOS = {
             ("Ge varje säljare ett block", "Ge varje säljare ett intervall (0001 till 0100, 0101 till 0200…) eller, bättre, en egen serie med prefix (A-, B-, C-): då vet man vem som sålt vad och två säljare får aldrig samma nummer."),
             ("Kontrollera numret på talong och lott", "Numret finns två gånger: på talongen, som stannar i säljarens block, och på delen köparen behåller. Designa med 0001 på båda ställena; programmet ändrar båda samtidigt."),
             ("Hoppa över nummer du inte vill ha", "Under «Hoppa över nummer» tar du bort reserverade (arrangörens, skadade, oturssiffror…). Överhoppade skrivs inte ut eller listas; ta bort dem även i dragningen."),
-            ("Kontrollera före utskrift och spara listan", "Titta på förhandsvisningen med riktiga nummer, skriv ut ett provark och spara lottlistan (CSV) och kontrollbladet. Förstörs en lott: återanvänd aldrig numret, anteckna det som makulerat."),
+            ("Kontrollera före utskrift och spara listan", "Titta på förhandsvisningen med riktiga nummer, skriv ut ett provark och spara lottlistan (CSV) och kontrollbladet. Förstörs en lott: återanvänd aldrig numret, anteckna det som makulerat. Välj ”Verklig storlek” eller 100 % när du skriver ut, inte ”Anpassa till sidan”."),
         ],
         "dicas": [
             "Skriv ut några lotter extra och anteckna reservintervallet, så byter du skadade utan att upprepa nummer.",
@@ -165,7 +165,7 @@ DADOS = {
             ("Dejte každému prodejci blok", "Dejte každému prodejci rozsah (0001 až 0100, 0101 až 0200…) nebo lépe vlastní sérii s předponou (A-, B-, C-): víte pak, kdo co prodal, a dva prodejci nikdy nemají stejné číslo."),
             ("Zkontrolujte číslo na útržku i na losu", "Číslo je tam dvakrát: na útržku, který zůstává v bloku prodejce, a na části pro kupujícího. Navrhněte to s 0001 na obou místech; program změní obě najednou."),
             ("Přeskočte čísla, která nechcete", "V «Přeskočit čísla» odeberte rezervovaná (pořadatelů, poškozená, nešťastná…). Přeskočená se netisknou ani nevypisují; nezapomeňte je vynechat i z losování."),
-            ("Před tiskem zkontrolujte a uložte seznam", "Prohlédněte náhled se skutečnými čísly, vytiskněte zkušební list a uložte seznam losů (CSV) i kontrolní list. Zkažený los: číslo nikdy nepoužijte znovu, poznamenejte ho jako neplatné."),
+            ("Před tiskem zkontrolujte a uložte seznam", "Prohlédněte náhled se skutečnými čísly, vytiskněte zkušební list a uložte seznam losů (CSV) i kontrolní list. Zkažený los: číslo nikdy nepoužijte znovu, poznamenejte ho jako neplatné. Při tisku zvolte „Skutečná velikost“ nebo 100 %, ne „Přizpůsobit stránce“."),
         ],
         "dicas": [
             "Vytiskněte pár losů navíc a poznamenejte si rezervní rozsah, abyste poškozené nahradili bez opakování čísel.",
@@ -182,7 +182,7 @@ DADOS = {
             ("Dă fiecărui vânzător un bloc", "Dă fiecărui vânzător un interval (de la 0001 la 0100, de la 0101 la 0200…) sau, mai bine, o serie proprie cu prefix (A-, B-, C-): așa se știe cine ce a vândut și doi vânzători nu au niciodată același număr."),
             ("Verifică numărul de pe taloan și de pe bilet", "Numărul apare de două ori: pe taloan, care rămâne în carnetul vânzătorului, și pe partea pe care o păstrează cumpărătorul. Fă desenul cu 0001 în ambele locuri; programul le schimbă pe amândouă deodată."),
             ("Sari peste numerele pe care nu le vrei", "La «Sari peste numere» scoate-le pe cele rezervate (ale organizatorilor, deteriorate, cu ghinion…). Cele sărite nu se tipăresc și nu se listează; scoate-le și din tragere."),
-            ("Verifică înainte de tipărire și păstrează lista", "Uită-te la previzualizare cu numerele reale, tipărește o foaie de probă și păstrează lista biletelor (CSV) și fișa de control. Dacă strici un bilet, nu refolosi numărul: notează-l ca anulat."),
+            ("Verifică înainte de tipărire și păstrează lista", "Uită-te la previzualizare cu numerele reale, tipărește o foaie de probă și păstrează lista biletelor (CSV) și fișa de control. Dacă strici un bilet, nu refolosi numărul: notează-l ca anulat. La tipărire: „Dimensiune reală” sau 100 %, nu „Potrivire la pagină”."),
         ],
         "dicas": [
             "Tipărește câteva bilete în plus și notează intervalul de rezervă, ca să înlocuiești cele deteriorate fără să repeți numere.",
@@ -199,7 +199,7 @@ DADOS = {
             ("Δώστε σε κάθε πωλητή ένα μπλοκ", "Δώστε σε κάθε πωλητή ένα εύρος (0001 έως 0100, 0101 έως 0200…) ή, καλύτερα, δική του σειρά με πρόθεμα (A-, B-, C-): έτσι ξέρετε ποιος πούλησε τι και δύο πωλητές δεν έχουν ποτέ τον ίδιο αριθμό."),
             ("Ελέγξτε τον αριθμό στο στέλεχος και στο λαχνό", "Ο αριθμός υπάρχει δύο φορές: στο στέλεχος, που μένει στο μπλοκ του πωλητή, και στο μέρος που κρατά ο αγοραστής. Σχεδιάστε με το 0001 και στα δύο σημεία· το πρόγραμμα αλλάζει και τα δύο μαζί."),
             ("Παραλείψτε τους αριθμούς που δεν θέλετε", "Στην «Παράλειψη αριθμών» βγάλτε τους δεσμευμένους (της διοργάνωσης, φθαρμένους, γρουσούζικους…). Οι παραλειπόμενοι δεν τυπώνονται ούτε μπαίνουν στη λίστα· βγάλτε τους και από την κλήρωση."),
-            ("Ελέγξτε πριν την εκτύπωση και κρατήστε τη λίστα", "Δείτε την προεπισκόπηση με τους πραγματικούς αριθμούς, τυπώστε δοκιμαστικό φύλλο και κρατήστε τη λίστα των λαχνών (CSV) και το φύλλο ελέγχου. Αν χαλάσει ένα λαχνό, μην ξαναχρησιμοποιήσετε τον αριθμό: σημειώστε τον ως άκυρο."),
+            ("Ελέγξτε πριν την εκτύπωση και κρατήστε τη λίστα", "Δείτε την προεπισκόπηση με τους πραγματικούς αριθμούς, τυπώστε δοκιμαστικό φύλλο και κρατήστε τη λίστα των λαχνών (CSV) και το φύλλο ελέγχου. Αν χαλάσει ένα λαχνό, μην ξαναχρησιμοποιήσετε τον αριθμό: σημειώστε τον ως άκυρο. Στην εκτύπωση επιλέξτε «Πραγματικό μέγεθος» ή 100%, όχι «Προσαρμογή στη σελίδα»."),
         ],
         "dicas": [
             "Τυπώστε μερικά λαχνά παραπάνω και σημειώστε το εύρος εφεδρείας, για να αντικαθιστάτε τα χαλασμένα χωρίς επανάληψη αριθμών.",
@@ -216,7 +216,7 @@ DADOS = {
             ("Дайте каждому продавцу блок", "Дайте каждому продавцу диапазон (с 0001 по 0100, с 0101 по 0200…) или, лучше, собственную серию с префиксом (A-, B-, C-): так видно, кто что продал, и у двух продавцов не бывает одного номера."),
             ("Проверьте номер на корешке и на билете", "Номер стоит дважды: на корешке, который остаётся в книжке продавца, и на части покупателя. Сделайте макет с 0001 в обоих местах; программа меняет оба сразу."),
             ("Пропустите ненужные номера", "В «Пропустить номера» уберите зарезервированные (организаторов, испорченные, несчастливые…). Пропущенные не печатаются и не попадают в список; не забудьте убрать их и из розыгрыша."),
-            ("Проверьте перед печатью и сохраните список", "Посмотрите предпросмотр с настоящими номерами, напечатайте пробный лист и сохраните список билетов (CSV) и контрольный лист. Испортили билет — не используйте номер снова, отметьте его как аннулированный."),
+            ("Проверьте перед печатью и сохраните список", "Посмотрите предпросмотр с настоящими номерами, напечатайте пробный лист и сохраните список билетов (CSV) и контрольный лист. Испортили билет — не используйте номер снова, отметьте его как аннулированный. При печати выберите «Реальный размер» или 100 %, а не «По размеру страницы»."),
         ],
         "dicas": [
             "Напечатайте несколько билетов про запас и запишите резервный диапазон, чтобы заменять испорченные без повторов.",
@@ -233,7 +233,7 @@ DADOS = {
             ("Her satıcıya bir blok verin", "Her satıcıya bir aralık (0001–0100, 0101–0200…) ya da daha iyisi önekli kendi serisini (A-, B-, C-) verin: böylece kimin ne sattığı bilinir ve iki satıcıda asla aynı numara olmaz."),
             ("Numarayı koçanda ve biletde kontrol edin", "Numara iki kez görünür: satıcının defterinde kalan koçanda ve alıcıda kalan parçada. Tasarımı iki yerde de 0001 ile yapın; program ikisini aynı anda değiştirir."),
             ("İstemediğiniz numaraları atlayın", "«Numaraları atla» bölümünde ayrılmış olanları (organizasyonunkiler, bozulanlar, uğursuzlar…) çıkarın. Atlananlar basılmaz ve listelenmez; onları çekilişten de çıkarmayı unutmayın."),
-            ("Basmadan önce kontrol edin, listeyi saklayın", "Gerçek numaralı önizlemeye bakın, bir deneme sayfası basın ve bilet listesini (CSV) ile kontrol çizelgesini saklayın. Bir bilet bozulursa numarasını yeniden kullanmayın: iptal diye not edin."),
+            ("Basmadan önce kontrol edin, listeyi saklayın", "Gerçek numaralı önizlemeye bakın, bir deneme sayfası basın ve bilet listesini (CSV) ile kontrol çizelgesini saklayın. Bir bilet bozulursa numarasını yeniden kullanmayın: iptal diye not edin. Yazdırırken “Gerçek boyut” veya %100 seçeneğini kullanın, “Sayfaya sığdır” seçeneğini değil."),
         ],
         "dicas": [
             "Birkaç fazla bilet basın ve yedek aralığı not edin; bozulanları numara tekrarı olmadan değiştirirsiniz.",
@@ -250,7 +250,7 @@ DADOS = {
             ("给每位销售员分一段", "给每位销售员一个区间（0001 到 0100，0101 到 0200……），更好的是各自带前缀的系列（A-、B-、C-）：这样能知道谁卖了什么，两位销售员也不会拿到同一个号码。"),
             ("核对存根和奖券上的号码", "号码出现两次：一次在留在销售员本子里的存根上，一次在买家保留的部分。设计时在两处都放 0001，程序会同时改动两处，始终一致。"),
             ("跳过不想用的号码", "在“跳过号码”里去掉预留的号码（组织方的、损坏的、不吉利的……）。被跳过的号码不会打印，也不在名单里；开奖时也记得排除它们。"),
-            ("打印前检查并保存名单", "查看带真实号码的预览，打印一页试样，并保存奖券名单（CSV）和登记表。奖券弄坏了，不要再用它的号码：记为作废。"),
+            ("打印前检查并保存名单", "查看带真实号码的预览，打印一页试样，并保存奖券名单（CSV）和登记表。奖券弄坏了，不要再用它的号码：记为作废。打印时请选择“实际大小”或 100%，不要选择“适合页面”。"),
         ],
         "dicas": [
             "多印几张备用券并记下备用区间，这样损坏的可以更换而不重号。",
@@ -267,7 +267,7 @@ DADOS = {
             ("販売担当ごとに番号の塊を渡す", "担当ごとに範囲（0001〜0100、0101〜0200…）を渡すか、さらに良いのは接頭辞付きの専用シリーズ（A-、B-、C-）です。誰が何を売ったか分かり、二人が同じ番号を持つこともありません。"),
             ("半券と券の番号を確認する", "番号は2か所にあります。販売担当の綴りに残る半券と、購入者が持つ部分です。デザインの両方に0001を置けば、プログラムが両方を同時に変え、常に一致します。"),
             ("使いたくない番号を飛ばす", "「番号をスキップ」で、予約分（主催者用、傷んだもの、縁起の悪いもの…）を外します。飛ばした番号は印刷もリスト入りもしません。抽選からも外すのを忘れずに。"),
-            ("印刷前に確認して一覧を保管する", "実際の番号入りのプレビューを見て、試し刷りを1枚出し、券の一覧（CSV）と管理シートを保管します。券を傷めたら番号を再利用せず、無効として記録します。"),
+            ("印刷前に確認して一覧を保管する", "実際の番号入りのプレビューを見て、試し刷りを1枚出し、券の一覧（CSV）と管理シートを保管します。券を傷めたら番号を再利用せず、無効として記録します。印刷するときは「実際のサイズ」または 100% を選び、「ページに合わせる」は選ばないでください。"),
         ],
         "dicas": [
             "予備に数枚多く刷り、予備の範囲を記録しておくと、傷んだ券を番号の重複なく交換できます。",
@@ -284,7 +284,7 @@ DADOS = {
             ("판매자마다 번호 묶음을 나눠 주세요", "판매자마다 범위(0001~0100, 0101~0200…)를 주거나, 더 좋게는 접두사가 있는 전용 시리즈(A-, B-, C-)를 줍니다. 누가 무엇을 팔았는지 알 수 있고 두 판매자가 같은 번호를 갖지 않습니다."),
             ("부본과 응모권의 번호를 확인하세요", "번호는 두 번 나옵니다. 판매자의 장부에 남는 부본과 구매자가 갖는 부분입니다. 디자인의 두 곳에 0001을 넣으면 프로그램이 둘을 동시에 바꿔 늘 일치합니다."),
             ("쓰고 싶지 않은 번호는 건너뛰세요", "「번호 건너뛰기」에서 예약된 번호(주최 측용, 손상된 것, 불길한 것…)를 빼세요. 건너뛴 번호는 인쇄도 목록에도 들어가지 않으니 추첨에서도 빼는 것을 잊지 마세요."),
-            ("인쇄 전에 확인하고 목록을 보관하세요", "실제 번호가 든 미리보기를 보고 시험 인쇄를 한 장 해 본 뒤, 응모권 목록(CSV)과 관리 시트를 보관하세요. 응모권을 망쳤다면 번호를 다시 쓰지 말고 무효로 기록하세요."),
+            ("인쇄 전에 확인하고 목록을 보관하세요", "실제 번호가 든 미리보기를 보고 시험 인쇄를 한 장 해 본 뒤, 응모권 목록(CSV)과 관리 시트를 보관하세요. 응모권을 망쳤다면 번호를 다시 쓰지 말고 무효로 기록하세요. 인쇄할 때는 ‘실제 크기’ 또는 100%를 고르고, ‘페이지에 맞춤’은 고르지 마세요."),
         ],
         "dicas": [
             "예비로 몇 장 더 인쇄하고 예비 범위를 적어 두면, 손상된 응모권을 번호 중복 없이 바꿀 수 있습니다.",
@@ -301,7 +301,7 @@ DADOS = {
             ("हर विक्रेता को एक ब्लॉक दें", "हर विक्रेता को एक दायरा दें (0001 से 0100, 0101 से 0200…) या बेहतर, उपसर्ग वाली अपनी सीरीज़ (A-, B-, C-): इससे पता रहता है कि किसने क्या बेचा और दो विक्रेताओं के पास कभी एक नंबर नहीं होता।"),
             ("पर्ची और टिकट पर नंबर जाँचें", "नंबर दो बार आता है: पर्ची पर, जो विक्रेता की किताब में रहती है, और उस हिस्से पर जो ख़रीदार रखता है। डिज़ाइन में दोनों जगह 0001 रखें; प्रोग्राम दोनों को एक साथ बदलता है।"),
             ("जो नंबर नहीं चाहिए उन्हें छोड़ें", "«संख्याएँ छोड़ें» में आरक्षित नंबर हटाएँ (आयोजकों के, ख़राब हुए, अशुभ माने जाने वाले…)। छोड़े गए नंबर न छपते हैं न सूची में आते हैं; उन्हें ड्रॉ से भी हटाना न भूलें।"),
-            ("छापने से पहले जाँचें और सूची रखें", "असली नंबरों वाला पूर्वावलोकन देखें, एक परीक्षण पन्ना छापें और टिकटों की सूची (CSV) व नियंत्रण पत्रक रखें। टिकट बिगड़ जाए तो उसका नंबर दोबारा न लें: उसे रद्द दर्ज करें।"),
+            ("छापने से पहले जाँचें और सूची रखें", "असली नंबरों वाला पूर्वावलोकन देखें, एक परीक्षण पन्ना छापें और टिकटों की सूची (CSV) व नियंत्रण पत्रक रखें। टिकट बिगड़ जाए तो उसका नंबर दोबारा न लें: उसे रद्द दर्ज करें। छापते समय “वास्तविक आकार” या 100% चुनें, “पृष्ठ के अनुसार फ़िट करें” नहीं।"),
         ],
         "dicas": [
             "कुछ टिकट ज़्यादा छापें और आरक्षित दायरा लिख लें, ताकि ख़राब टिकट बिना नंबर दोहराए बदले जा सकें।",
@@ -318,7 +318,7 @@ DADOS = {
             ("Doneu un bloc a cada venedor", "Doneu a cada venedor un interval (del 0001 al 0100, del 0101 al 0200…) o, millor, una sèrie pròpia amb prefix (A-, B-, C-): així se sap qui ha venut què i dos venedors mai no tenen el mateix número."),
             ("Comproveu el número al taló i a la butlleta", "El número apareix dues vegades: al taló, que es queda al talonari del venedor, i a la part que s'emporta el comprador. Feu el disseny amb el 0001 als dos llocs i el programa canvia els dos alhora."),
             ("Ometeu els números que no voleu", "A «Omet números» traieu els reservats (els de l'organització, els malmesos, els que porten mala sort…). Els omesos no s'imprimeixen ni entren a la llista; recordeu-vos de treure'ls també del sorteig."),
-            ("Reviseu abans d'imprimir i deseu la llista", "Mireu la previsualització amb els números reals, imprimiu un full de prova i deseu la llista de butlletes (CSV) i el full de control. Si malmeteu una butlleta, no reutilitzeu el número: anoteu-la com a anul·lada."),
+            ("Reviseu abans d'imprimir i deseu la llista", "Mireu la previsualització amb els números reals, imprimiu un full de prova i deseu la llista de butlletes (CSV) i el full de control. Si malmeteu una butlleta, no reutilitzeu el número: anoteu-la com a anul·lada. En imprimir, trieu «Mida real» o 100 %, no «Ajusta a la pàgina»."),
         ],
         "dicas": [
             "Imprimiu unes quantes butlletes de més i anoteu l'interval de reserva, per canviar les malmeses sense repetir números.",
@@ -335,7 +335,7 @@ DADOS = {
             ("Дайте кожному продавцю блок", "Дайте кожному продавцю діапазон (від 0001 до 0100, від 0101 до 0200…) або, краще, власну серію з префіксом (A-, B-, C-): так видно, хто що продав, і в двох продавців ніколи не буде однакового номера."),
             ("Перевірте номер на корінці та на квитку", "Номер є двічі: на корінці, що лишається в книжці продавця, і на частині покупця. Зробіть макет з 0001 в обох місцях; програма змінює обидва одночасно."),
             ("Пропустіть непотрібні номери", "У «Пропустити номери» приберіть зарезервовані (організаторів, зіпсовані, нещасливі…). Пропущені не друкуються й не потрапляють у список; не забудьте прибрати їх і з розіграшу."),
-            ("Перевірте перед друком і збережіть список", "Подивіться попередній перегляд зі справжніми номерами, надрукуйте пробний аркуш і збережіть список квитків (CSV) та контрольний аркуш. Зіпсували квиток — не використовуйте номер знову, позначте його як анульований."),
+            ("Перевірте перед друком і збережіть список", "Подивіться попередній перегляд зі справжніми номерами, надрукуйте пробний аркуш і збережіть список квитків (CSV) та контрольний аркуш. Зіпсували квиток — не використовуйте номер знову, позначте його як анульований. Під час друку виберіть «Реальний розмір» або 100 %, а не «За розміром сторінки»."),
         ],
         "dicas": [
             "Надрукуйте кілька квитків про запас і запишіть резервний діапазон, щоб замінювати зіпсовані без повторів.",
@@ -352,7 +352,7 @@ DADOS = {
             ("Beri setiap penjual satu blok", "Beri tiap penjual satu rentang (0001 sampai 0100, 0101 sampai 0200…) atau, lebih baik, seri sendiri dengan awalan (A-, B-, C-): jadi terlihat siapa menjual apa dan dua penjual tidak pernah memegang nomor yang sama."),
             ("Periksa nomor di potongan dan di tiket", "Nomor muncul dua kali: pada potongan yang tetap di buku penjual, dan pada bagian yang dibawa pembeli. Buat desain dengan 0001 di kedua tempat; program mengubah keduanya sekaligus."),
             ("Lewati nomor yang tidak ingin dipakai", "Di «Lewati nomor» buang nomor yang dicadangkan (milik panitia, yang rusak, yang dianggap sial…). Nomor yang dilewati tidak dicetak dan tidak masuk daftar; jangan lupa mengeluarkannya dari pengundian."),
-            ("Periksa sebelum mencetak dan simpan daftarnya", "Lihat pratinjau dengan nomor asli, cetak satu lembar percobaan, dan simpan daftar tiket (CSV) serta lembar kontrol. Jika tiket rusak, jangan pakai ulang nomornya: catat sebagai batal."),
+            ("Periksa sebelum mencetak dan simpan daftarnya", "Lihat pratinjau dengan nomor asli, cetak satu lembar percobaan, dan simpan daftar tiket (CSV) serta lembar kontrol. Jika tiket rusak, jangan pakai ulang nomornya: catat sebagai batal. Saat mencetak, pilih “Ukuran sebenarnya” atau 100%, bukan “Sesuaikan dengan halaman”."),
         ],
         "dicas": [
             "Cetak beberapa tiket tambahan dan catat rentang cadangan, agar tiket rusak bisa diganti tanpa mengulang nomor.",
@@ -369,7 +369,7 @@ DADOS = {
             ("Giao mỗi người bán một khối số", "Giao mỗi người bán một khoảng (0001 đến 0100, 0101 đến 0200…) hoặc tốt hơn là sê-ri riêng có tiền tố (A-, B-, C-): nhờ vậy biết ai bán gì và hai người bán không bao giờ giữ cùng một số."),
             ("Kiểm tra số trên cuống và trên vé", "Số xuất hiện hai lần: trên cuống vé ở lại quyển của người bán và trên phần người mua giữ. Thiết kế với 0001 ở cả hai nơi; chương trình đổi cả hai cùng lúc."),
             ("Bỏ qua những số không muốn dùng", "Trong «Bỏ qua các số», bỏ các số đã giữ chỗ (của ban tổ chức, bị hỏng, số xui…). Số bị bỏ qua không được in và không có trong danh sách; nhớ loại chúng khỏi lần bốc thăm."),
-            ("Kiểm tra trước khi in và lưu danh sách", "Xem bản xem trước với số thật, in một tờ thử và lưu danh sách vé (CSV) cùng phiếu kiểm soát. Nếu làm hỏng một vé, đừng dùng lại số đó: ghi chú là đã hủy."),
+            ("Kiểm tra trước khi in và lưu danh sách", "Xem bản xem trước với số thật, in một tờ thử và lưu danh sách vé (CSV) cùng phiếu kiểm soát. Nếu làm hỏng một vé, đừng dùng lại số đó: ghi chú là đã hủy. Khi in, hãy chọn “Kích thước thực” hoặc 100%, không chọn “Vừa với trang”."),
         ],
         "dicas": [
             "In dư vài vé và ghi lại khoảng số dự phòng để thay vé hỏng mà không lặp số.",

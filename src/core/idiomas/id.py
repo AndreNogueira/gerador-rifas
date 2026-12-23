@@ -648,6 +648,7 @@ T = {
     "web_blog_canal": "Tonton video di kanal YouTube kami",
     "web_blog_video_abrir": "Putar video: {titulo}",
     "web_aviso_licenca": "Sudahkah Anda memastikan ke kantor kecamatan/kota (atau lembaga yang berwenang) apakah undian ini memerlukan izin atau pemberitahuan? Aturannya berbeda-beda menurut negara dan jenis undian.",
+    "web_imprimir_100": "Saat mencetak, pilih “Ukuran sebenarnya” atau 100%, bukan “Sesuaikan dengan halaman”.",
     "web_ficha_titulo": "Lembar pesanan untuk percetakan",
     "web_ficha_quantidade": "Jumlah",
     "web_ficha_paginas": "Halaman",

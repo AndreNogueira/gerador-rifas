@@ -411,6 +411,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     limpar: "Limpar tudo",
     mi_expandir: "Expandir",
     mi_reduzir: "Reduzir",
+    web_imprimir_100: "Ao imprimir, escolha «Tamanho real» ou 100 %, não «Ajustar à página».",
     web_descarregar: "Descarregar",
     web_ficheiros_gerados: "PDFs gerados",
     web_nova_janela: "Abrir noutra janela",

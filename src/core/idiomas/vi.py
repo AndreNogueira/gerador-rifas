@@ -648,6 +648,7 @@ T = {
     "web_blog_canal": "Xem video trên kênh YouTube của chúng tôi",
     "web_blog_video_abrir": "Phát video: {titulo}",
     "web_aviso_licenca": "Bạn đã kiểm tra với ủy ban xã/phường (hoặc cơ quan quản lý) xem lần bốc thăm này có cần giấy phép hay thông báo không chưa? Quy định khác nhau tùy theo quốc gia và loại hình bốc thăm.",
+    "web_imprimir_100": "Khi in, hãy chọn “Kích thước thực” hoặc 100%, không chọn “Vừa với trang”.",
     "web_ficha_titulo": "Phiếu đặt hàng cho nhà in",
     "web_ficha_quantidade": "Số lượng",
     "web_ficha_paginas": "Số trang",

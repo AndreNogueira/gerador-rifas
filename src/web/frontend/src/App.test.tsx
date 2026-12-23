@@ -422,6 +422,8 @@ describe("pré-visualizar e gerar", () => {
     const ligacao = t("descarregar");
     expect(ligacao).toHaveAttribute("href", "/api/sessoes/sessao1/descarregar");
     expect(ligacao).toHaveTextContent("Descarregar — A.pdf");
+    expect(t("imprimir-100")).toHaveTextContent("Tamanho real"); // por baixo do botão, sem o empurrar (#307)
+    expect(ligacao.nextElementSibling).toBe(t("imprimir-100"));
     expect(screen.queryByTestId("progresso")).not.toBeInTheDocument(); // a barra só se vê a gerar (#274)
     for (const depois of ["registo", "exportar-csv", "copiar-ligacao", "guardados-abrir"])
       expect(ligacao.compareDocumentPosition(t(depois))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
