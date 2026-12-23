@@ -43,6 +43,19 @@ describe("changelog", () => {
     expect(screen.getAllByRole("heading", { level: 1 })).toHaveLength(1);
   });
 
+  it("não mostra o Markdown e recolhe as versões antigas (#312)", async () => {
+    servidor.itemDoChangelog = "**Novidade:** uma `opção` nova.";
+    window.history.pushState({}, "", "/changelog");
+    abrir();
+    const atual = await screen.findByTestId("versao-3.0.0");
+    expect(atual.querySelector("strong")).toHaveTextContent("Novidade:");
+    expect(atual.querySelector("code")).toHaveTextContent("opção");
+    expect(atual.textContent).not.toMatch(/\*\*|`/);
+    expect(atual.querySelector("details")).toBeNull();
+    expect(screen.getByTestId("versao-2.9.0").querySelector("details")).not.toHaveAttribute("open");
+    expect(atual).toHaveAttribute("id", "3.0.0");
+  });
+
   it("pede o changelog na língua escolhida: em português é o completo, nas outras avisa que é um resumo traduzido", async () => {
     abrir();
     await userEvent.click(await screen.findByRole("link", { name: "Changelog" }));

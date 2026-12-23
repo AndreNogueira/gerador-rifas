@@ -163,7 +163,13 @@ function Application() {
             ) : caminho === "/video" ? (
               <Video />
             ) : caminho === "/sobre" ? (
-              <About versao={versao} responsavel={publico.responsavel} contacto={publico.contacto} />
+              <About
+                versao={versao}
+                responsavel={publico.responsavel}
+                contacto={publico.contacto}
+                donativos={!!publico.donativo_url}
+                publicidade={!!publico.anuncios_cliente}
+              />
             ) : caminho === "/api-publica" ? (
               <Api />
             ) : caminho === "/sorteio" ? (

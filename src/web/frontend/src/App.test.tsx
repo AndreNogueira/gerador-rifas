@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
@@ -585,6 +585,17 @@ describe("páginas", () => {
     expect(corpo.querySelectorAll("p")).toHaveLength(4); // os 3 de sempre + «quem o faz»
   });
 
+  it("o «Acerca de» só fala de donativos e de publicidade quando estão ligados (#349)", async () => {
+    window.history.pushState(null, "", "/sobre");
+    abrir();
+    expect(await screen.findByTestId("sobre-corpo")).not.toHaveTextContent(/donativos|publicidade/);
+    cleanup();
+    servidor.donativoUrl = "https://exemplo.pt/doar";
+    abrir();
+    await waitFor(() => expect(t("sobre-corpo")).toHaveTextContent("O serviço vive de donativos."));
+    expect(t("sobre-corpo")).not.toHaveTextContent("publicidade");
+  });
+
   it("a página «API» explica a API pública v1 e liga ao Swagger real (issue #242)", async () => {
     window.history.pushState(null, "", "/api-publica");
     abrir();
@@ -599,6 +610,9 @@ describe("páginas", () => {
     abrir();
     await screen.findByTestId("pagina-404");
     expect(screen.queryByTestId("nome")).not.toBeInTheDocument(); // o campo do gerador nao esta la
+    const pagina = screen.getByTestId("pagina-404"); // #312: a inicial e os guias, não só o «Voltar»
+    expect(pagina.querySelector('a[href="/"]')).toHaveTextContent("Gerador de Rifas");
+    expect(pagina.querySelector('a[href="/como-fazer"]')).toHaveTextContent("Como fazer uma rifa");
     expect(document.title).toBe("Página não encontrada | Gerador de Rifas");
     await userEvent.click(within(document.body).getByRole("link", { name: /Voltar/ }));
     await waitFor(() => expect(window.location.pathname).toBe("/criar")); // o «Voltar» leva à ferramenta, nunca à landing

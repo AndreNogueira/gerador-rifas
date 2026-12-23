@@ -13,6 +13,8 @@ import importlib
 from collections.abc import Callable
 from functools import lru_cache
 
+from core import i18n
+
 from . import config, legal_anuncios, legal_icones, legal_medicoes, legal_opiniao, legal_partilhas, legal_preferencias
 
 NOMES = ("termos", "privacidade", "contacto")
@@ -46,13 +48,29 @@ def _valores(frases: dict) -> dict:
     }
 
 
+def financiamento(lingua: str) -> list[str]:
+    """Como o serviço se paga, só com o que está ligado (DONATIVO_URL, ADSENSE_CLIENTE): as mesmas frases em «Acerca de» e nas perguntas
+    frequentes; sem nenhum dos dois não se diz nada (#349, #367). Sem preço nem promessas de gratuidade para sempre."""
+    ligado = (("web_sobre_donativos", config.donativo_url()), ("web_sobre_publicidade", config.adsense_cliente()))
+    return [i18n.traduzir(chave, lingua) for chave, valor in ligado if valor]
+
+
+def _ligacoes_de_contacto(lingua: str) -> list[dict]:
+    """Sem e-mail público, as vias que funcionam: os comentários e, com o GitHub configurado, «Reportar problema» (#354)."""
+    vias = [("/opiniao", "web_com_escrever")]
+    if config.github_token() and config.github_repo():
+        vias.append(("/reportar-problema", "web_reportar"))
+    return [{"para": para, "texto": i18n.traduzir(chave, lingua)} for para, chave in vias]
+
+
 def pagina(nome: str, lingua: str = "pt") -> dict:
-    """A página `nome` ({titulo, aviso, seccoes}) em `lingua` (português se não houver), com a configuração do serviço preenchida."""
+    """A página `nome` ({titulo, aviso, seccoes, ligacoes}) em `lingua` (português se não houver), com a configuração do serviço preenchida."""
     mod = _modulo(lingua)
     valores = _valores(mod.FRASES)
     saida = copy.deepcopy(mod.TEXTOS[nome])
     for s in saida["seccoes"]:
         s["paragrafos"] = [p.format_map(valores) for p in s["paragrafos"]]
+    saida["ligacoes"] = _ligacoes_de_contacto(lingua) if nome == "contacto" and not config.contacto_email() else []
     if nome == "privacidade":                                           # os cookies das preferencias (lingua, tema, modo): sempre, antes dos anuncios
         legal_preferencias.aplicar(saida, lingua if lingua in legal_preferencias.TEXTOS else "pt")
     if nome == "privacidade" and config.adsense_cliente():           # com anuncios o texto «sem anuncios» deixava de ser verdade

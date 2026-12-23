@@ -36,7 +36,7 @@ describe("o botão Donativo", () => {
 
   it("depois de gerar, o cartão traz a frase de convite e a ligação", async () => {
     mostrar("https://exemplo.pt/doar", "cartao");
-    expect(await screen.findByText(/manter o serviço gratuito/)).toBeInTheDocument();
+    expect(await screen.findByText(/pagar o alojamento/)).toBeInTheDocument();
     expect(screen.getByTestId("donativo-cartao")).toHaveAttribute("href", "https://exemplo.pt/doar");
   });
 });

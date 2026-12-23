@@ -4,9 +4,9 @@ FRASES = {
     "responsavel_sem": "Der Dienst wird von seinem Autor betrieben, der Person, die ihn online anbietet.",
     "contacto_com": "Sie erreichen uns unter {email}.",
     "contacto_sem": "Derzeit gibt es keinen öffentlichen Kontakt.",
-    "contacto_pagina_com": "Bei Fragen, Fehlern oder Vorschlägen schreiben Sie an {email}.",
-    "contacto_pagina_sem": "Derzeit gibt es keinen öffentlichen Kontakt. Schauen Sie später wieder vorbei.",
-    "atualizado": "22. Dezember 2026",
+    "contacto_pagina_com": "Bei Fragen, Fehlern oder Vorschlägen schreiben Sie an {email}. Vertreten Sie einen Verein, eine Gemeinde oder eine Druckerei? Schreiben Sie uns ebenfalls.",
+    "contacto_pagina_sem": "Derzeit gibt es keinen öffentlichen Kontakt. Sie können auf der Website einen Kommentar hinterlassen; Kommentare sind öffentlich, schreiben Sie dort also keine Kontaktdaten hinein.",
+    "atualizado": "23. Dezember 2026",
 }
 
 AVISO = ("Vorläufige Fassung, noch mit juristischer Unterstützung zu prüfen. Weicht etwas hier von dem ab, was der Dienst tut, bitten Sie uns, es zu berichtigen. "
@@ -18,8 +18,7 @@ TEXTOS = {
         "aviso": AVISO,
         "seccoes": [
             {"titulo": "Was dieser Dienst ist",
-             "paragrafos": ["Der Los-Generator erstellt aus einer PDF-Vorlage nummerierte, druckfertige Lose für eine Tombola. Mehr tut er nicht: Er verkauft keine Lose, "
-                            "nimmt kein Geld an, speichert keine Teilnehmerlisten und führt keine Ziehungen mit rechtlicher Wirkung durch.",
+             "paragrafos": ["Der Los-Generator erstellt nummerierte Lose und andere Materialien für Feste und Spendenaktionen, etwa Preislisten, Wertmarken, Etiketten, Plakate und Kalender. Außerdem gibt es eine Seite, um Zahlen zu ziehen. Er verkauft keine Lose, nimmt das Geld der Tombola nicht an und speichert keine Teilnehmerlisten. Die Ziehung hat für sich allein keinen rechtlichen Wert.",
                             "{responsavel}"]},
             {"titulo": "Wer die Tombola veranstaltet, ist dafür verantwortlich",
              "paragrafos": ["Tombolas, Verlosungen und Ziehungen unterliegen gesetzlichen Regeln (zum Beispiel Genehmigungen der Gemeinde und Vorschriften für Vereine), die je nach Fall verschieden sind. "

@@ -4,9 +4,9 @@ FRASES = {
     "responsavel_sem": "El servicio lo gestiona su autor, la persona que lo ofrece en línea.",
     "contacto_com": "Puede contactarnos en {email}.",
     "contacto_sem": "De momento no hay un contacto público.",
-    "contacto_pagina_com": "Para dudas, errores o sugerencias, escriba a {email}.",
-    "contacto_pagina_sem": "De momento no hay un contacto público. Vuelva a esta página más tarde.",
-    "atualizado": "22 de diciembre de 2026",
+    "contacto_pagina_com": "Para dudas, errores o sugerencias, escriba a {email}. ¿Representa a una asociación, un ayuntamiento o una imprenta? Escríbanos también.",
+    "contacto_pagina_sem": "De momento no hay un contacto público. Puede dejar un comentario en el sitio; los comentarios son públicos, así que no escriba allí datos de contacto.",
+    "atualizado": "23 de diciembre de 2026",
 }
 
 AVISO = ("Versión provisional, pendiente de revisión con apoyo jurídico. Si algo de aquí difiere de lo que hace el servicio, pídanos que lo corrijamos. "
@@ -18,8 +18,7 @@ TEXTOS = {
         "aviso": AVISO,
         "seccoes": [
             {"titulo": "Qué es este servicio",
-             "paragrafos": ["El Generador de Rifas crea, a partir de una plantilla en PDF, los boletos numerados de una rifa listos para imprimir. Solo hace eso: no vende boletos, "
-                            "no recibe dinero, no guarda listas de participantes y no realiza sorteos con valor legal.",
+             "paragrafos": ["El Generador de Rifas crea boletos numerados y otros materiales para fiestas y recaudaciones, como listas de precios, vales, etiquetas, carteles y calendarios. También tiene una página para sortear números. No vende boletos, no recibe el dinero de la rifa y no guarda listas de participantes. El sorteo no tiene, por sí solo, valor legal.",
                             "{responsavel}"]},
             {"titulo": "Quien organiza la rifa es responsable de ella",
              "paragrafos": ["Las rifas, tómbolas y sorteos están sujetos a normas legales (por ejemplo, licencias del ayuntamiento y reglas para asociaciones) que varían según el caso. "

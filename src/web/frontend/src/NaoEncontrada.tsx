@@ -1,5 +1,6 @@
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
+import { Ligacao } from "./rota";
 
 /**
  * 404 a sério: qualquer URL que não seja uma página conhecida nem a inicial cai aqui (nunca silenciosamente no
@@ -13,6 +14,12 @@ export function NaoEncontrada() {
       <section className="cartao texto-pagina" data-testid="pagina-404">
         <h1>{t("web_404_titulo")}</h1>
         <p>{t("web_404_texto")}</p>
+        <p>
+          <Ligacao para="/">{t("app_nome")}</Ligacao>
+        </p>
+        <p>
+          <Ligacao para="/como-fazer">{t("web_comofazer_titulo")}</Ligacao>
+        </p>
         <Back />
       </section>
     </div>

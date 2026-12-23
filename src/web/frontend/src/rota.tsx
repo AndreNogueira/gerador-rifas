@@ -54,6 +54,24 @@ export function comPrefixo(para: string, lingua: string | null): string {
   return `/${lingua}${caminho === "/" ? "" : caminho}${cauda}`;
 }
 
+// A página de onde a pessoa veio dentro do site (só o caminho, sem língua nem parâmetros): `document.referrer` não muda na navegação interna.
+let vista = semPrefixo(window.location.pathname);
+let anterior = "";
+function anotarPagina(): void {
+  const atual = semPrefixo(window.location.pathname);
+  if (atual === vista) return;
+  anterior = vista;
+  vista = atual;
+}
+window.addEventListener("popstate", anotarPagina);
+window.addEventListener(EVENTO, anotarPagina);
+
+/** A última página do site antes desta, ou "" se a pessoa chegou agora. */
+export function paginaAnterior(): string {
+  anotarPagina();
+  return anterior;
+}
+
 /** O endereço completo de uma página nossa, para dar a outra pessoa: abre na língua em que se está (`https://…/en/criar`; em português sem prefixo). */
 export function enderecoPublico(para: string): string {
   return window.location.origin + comPrefixo(para, linguaAtual ?? linguaDoCaminho());

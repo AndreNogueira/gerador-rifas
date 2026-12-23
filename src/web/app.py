@@ -159,10 +159,16 @@ class SeccaoTexto(BaseModel):
     paragrafos: list[str]
 
 
+class LigacaoTexto(BaseModel):
+    para: str
+    texto: str
+
+
 class PaginaTexto(BaseModel):
     titulo: str
     aviso: str
     seccoes: list[SeccaoTexto]
+    ligacoes: list[LigacaoTexto] = []
 
 
 class PassoGuia(BaseModel):
@@ -253,6 +259,7 @@ class PerguntaFrequente(BaseModel):
     pergunta: str
     resposta: str
     id: str = ""      # ancora (`/perguntas-frequentes#<id>`), so nas perguntas a que se liga
+    fonte: LigacaoTexto | None = None      # ligacao a um diploma ou pagina oficial
 
 
 class Faq(BaseModel):

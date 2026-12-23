@@ -63,7 +63,7 @@ def urls(base: str) -> list[str]:
     """Os endereços do sitemap (só páginas indexáveis, em todas as línguas), sem repetições, na ordem do sitemap."""
     vistos: dict[str, None] = {}
     for p in seo.ROTAS.values():
-        if p.indexavel and p.no_mapa:
+        if p.visivel and p.no_mapa:
             for lg in i18n.LINGUAS:
                 vistos[seo._url(base, p.caminho, lg)] = None
     return list(vistos)[:LIMITE_URLS]

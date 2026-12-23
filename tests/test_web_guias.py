@@ -1,13 +1,15 @@
 """As páginas de «como fazer» (escolas e associações): 18 línguas com a mesma estrutura, a API, o HTML estático para os motores de pesquisa e o sitemap."""
 import html
+import io
 import re
 
 import pytest
 
 pytest.importorskip("fastapi", reason="a webapp precisa do grupo `web` (uv sync)")
+import core
 from core import i18n
 from fastapi.testclient import TestClient
-from web import guias, seo
+from web import guias, seo, seo_textos
 from web.app import criar_app
 from web.trabalhos import Motor
 
@@ -103,6 +105,40 @@ def test_os_guias_estao_no_sitemap_e_na_navegacao_do_servidor(c):
     for nome in guias.NOMES:
         assert f"{URL}{guias.CAMINHOS[nome]}</loc>" in sitemap and f"{URL}/en{guias.CAMINHOS[nome]}</loc>" in sitemap
         assert guias.CAMINHOS[nome] in seo.ROTAS
+
+
+# --- Exemplo resolvido (#277): inventado (nenhuma língua o chama real) e com as contas certas ----------------------------------
+# «real»/«verdadeiro» em cada língua, tal como o texto antigo o dizia
+REAL = {
+    "pt": "exemplo real|caso real|números reais", "pt-br": "exemplo real|caso real|números reais", "en": "real example|real numbers",
+    "es": "ejemplo real|cifras reales", "fr": "exemple réel|vrais chiffres", "de": "echtes Beispiel|echten Zahlen", "it": "esempio reale|numeri reali",
+    "nl": "echt voorbeeld|echte cijfers", "pl": "prawdziwy przykład|prawdziwymi", "sv": "verkligt exempel|riktiga siffror",
+    "cs": "skutečný příklad|skutečnými", "ro": "exemplu real|cifre reale", "el": "πραγματικ", "ru": "реальный пример|реальными", "tr": "gerçek bir|gerçek sayı",
+    "zh": "真实", "ja": "実例|実際の数字", "ko": "실제", "hi": "असली", "ca": "exemple real|xifres reals", "uk": "реальний приклад|реальними",
+    "id": "contoh nyata|angka nyata", "vi": "ví dụ thật|con số thật",
+}
+
+
+@pytest.mark.parametrize("lingua", sorted(REAL))
+def test_exemplo_nao_se_diz_real_e_tem_100_folhas(lingua):
+    d = guias.guia("exemplo", lingua)
+    tudo = " ".join([d["titulo"], d["intro"], d["fim"], *d["dicas"], *[x for p in d["passos"] for x in (p["titulo"], p["texto"])]])
+    achado = re.search(REAL[lingua], tudo + " " + seo_textos.texto("d_guia_exemplo", lingua), re.IGNORECASE)
+    assert achado is None, (lingua, achado[0])
+    folhas = d["passos"][2]["texto"]
+    assert "100" in folhas and not re.search(r"(?<!\d)(24|21)(?!\d)", folhas), folhas
+    assert "PDF" in d["passos"][3]["texto"] and "CSV" not in d["passos"][3]["texto"]
+    assert "760" in d["fim"] and "700" in d["fim"] and "86" not in d["dicas"][2]
+
+
+def test_o_modelo_escola_do_exemplo_cabe_5_vezes_na_folha_a4():
+    """As contas do guia: 500 bilhetes a 5 por folha A4 são 100 folhas."""
+    from pypdf import PdfReader
+
+    pdf = core.galeria.criar_template("escola", core.galeria.Textos("Escola", "Festa"), "pt")
+    largura, altura = (float(v) * 25.4 / 72 for v in (PdfReader(io.BytesIO(pdf)).pages[0].mediabox[2:]))
+    assert (round(largura), round(altura)) == (190, 55)
+    assert int(210 // largura) * int(297 // altura) == 5
 
 
 # ------------------------------------------------------------------ #310: a folha do metodo do sorteio para a camara municipal

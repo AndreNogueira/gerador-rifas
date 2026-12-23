@@ -4,9 +4,9 @@ FRASES = {
     "responsavel_sem": "Tjänsten drivs av sin upphovsperson, den som gör den tillgänglig på nätet.",
     "contacto_com": "Du kan kontakta oss på {email}.",
     "contacto_sem": "För tillfället finns ingen offentlig kontakt.",
-    "contacto_pagina_com": "För frågor, fel eller förslag, skriv till {email}.",
-    "contacto_pagina_sem": "För tillfället finns ingen offentlig kontakt. Kom tillbaka till sidan senare.",
-    "atualizado": "22 december 2026",
+    "contacto_pagina_com": "För frågor, fel eller förslag, skriv till {email}. Företräder du en förening, en kommun eller ett tryckeri? Skriv till oss du också.",
+    "contacto_pagina_sem": "För tillfället finns ingen offentlig kontakt. Du kan lämna en kommentar på webbplatsen; kommentarer är offentliga, så skriv inga kontaktuppgifter där.",
+    "atualizado": "23 december 2026",
 }
 
 AVISO = ("Preliminär version, ska granskas med juridiskt stöd. Om något här skiljer sig från vad tjänsten gör, be oss rätta det. "
@@ -18,8 +18,7 @@ TEXTOS = {
         "aviso": AVISO,
         "seccoes": [
             {"titulo": "Vad tjänsten är",
-             "paragrafos": ["Lottgeneratorn skapar utifrån en PDF-mall numrerade lotter till ett lotteri, färdiga att skriva ut. Mer gör den inte: den säljer inga lotter, "
-                            "tar inte emot pengar, sparar inga deltagarlistor och gör inga dragningar med rättslig verkan.",
+             "paragrafos": ["Lottgeneratorn skapar numrerade lotter och annat material till fester och insamlingar, till exempel prislistor, kuponger, etiketter, affischer och kalendrar. Den har också en sida för att dra nummer. Den säljer inga lotter, tar inte emot lotteriets pengar och sparar inga deltagarlistor. Dragningen har inte i sig någon rättslig verkan.",
                             "{responsavel}"]},
             {"titulo": "Den som anordnar lotteriet ansvarar för det",
              "paragrafos": ["Lotterier, tombolor och dragningar omfattas av lagregler (till exempel tillstånd från kommunen och regler för föreningar) som varierar från fall till fall. "

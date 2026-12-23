@@ -44,7 +44,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_privacidade: "Privacidade",
     web_contacto: "Contacto",
     web_donativo: "Donativo",
-    web_donativo_chamada: "Foi útil? Ajude a manter o serviço gratuito com um donativo.",
+    web_donativo_chamada: "Foi útil? Ajude a pagar o alojamento com um donativo.",
     web_topo: "Voltar ao topo",
     web_algarismos_lembrados: "Reutilizámos os algarismos da última vez ({nome}).",
     web_prefixos: "Prefixo ou séries",
@@ -423,6 +423,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     sobre_texto: "{app}\nVersão {versao}\n\nGera PDFs.\n\nUsa X.",
     web_sobre_corpo:
       "**Para quem é.** {app} é para escolas e associações.\n\n**O que faz.** Numera bilhetes e arruma-os na folha.\n\n**Gratuito e privado.** Sem conta nem registo.",
+    web_sobre_donativos: "O serviço vive de donativos.",
+    web_sobre_publicidade: "O site mostra publicidade para ajudar a pagar o serviço.",
     web_sobre_quem: "**Quem o faz.** {app} é feito por {nome}.",
     web_api_texto:
       "A API pública v1 gera lotes de rifas.\n\nPeça uma chave com POST /signup e levante-a com POST /signup/claim.",
@@ -563,6 +565,7 @@ export class ServidorFalso {
   sessoes = new Map<string, Sessao>();
   pedidos: Pedido[] = [];
   proximoId = 1;
+  itemDoChangelog = "Uma novidade de teste.";
   /** a resposta ao próximo PUT de template (um teste pode pôr um erro) */
   respostaTemplate: ((s: Sessao, nome: string) => Sessao) | null = null;
   /** o estado do trabalho a devolver enquanto "gera": uma lista que se vai gastando */
@@ -825,6 +828,10 @@ export class ServidorFalso {
             titulo: `Página ${pg[1]}`,
             aviso: "Versão provisória de teste.",
             seccoes: [{ titulo: "Primeira secção", paragrafos: ["Um parágrafo de teste."] }],
+            ligacoes:
+              pg[1] === "contacto" && !this.temContacto
+                ? [{ para: "/opiniao", texto: "Deixar um comentário" }]
+                : [],
           })
         : this.responder({ detail: "x" }, 404);
     if (url === "/api/tutorial")
@@ -965,7 +972,11 @@ export class ServidorFalso {
     if (url === "/api/faq")
       return this.responder({
         perguntas: [
-          { pergunta: "É mesmo gratuito?", resposta: "Sim, é gratuito e não pede conta." },
+          {
+            pergunta: "É mesmo gratuito?",
+            resposta: "Sim, é gratuito e não pede conta.",
+            fonte: { para: "https://exemplo.pt/diploma", texto: "Diploma de teste" },
+          },
           {
             pergunta: "Os meus ficheiros ficam guardados?",
             resposta: "Não para sempre: só numa sessão temporária.",
@@ -997,7 +1008,7 @@ export class ServidorFalso {
           {
             versao: "3.0.0",
             data: "2026-11-08",
-            seccoes: [{ titulo: "Novo", itens: ["Uma novidade de teste."] }],
+            seccoes: [{ titulo: "Novo", itens: [this.itemDoChangelog] }],
           },
           {
             versao: "2.9.0",

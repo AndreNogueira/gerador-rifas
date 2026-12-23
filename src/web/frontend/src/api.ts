@@ -279,6 +279,7 @@ export interface PaginaDeTexto {
   titulo: string;
   aviso: string;
   seccoes: { titulo: string; paragrafos: string[] }[];
+  ligacoes: { para: string; texto: string }[];
 }
 export interface MetodoDoSorteio {
   titulo: string;
@@ -342,6 +343,7 @@ export interface GlossarioDeTermos {
 export interface PerguntaFrequente {
   pergunta: string;
   resposta: string;
+  fonte?: { para: string; texto: string } | null;
   /** Âncora (`/perguntas-frequentes#<id>`), só nas perguntas a que se liga. */
   id?: string;
 }

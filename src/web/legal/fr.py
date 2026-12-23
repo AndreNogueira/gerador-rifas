@@ -4,9 +4,9 @@ FRASES = {
     "responsavel_sem": "Le service est géré par son auteur, la personne qui le met en ligne.",
     "contacto_com": "Vous pouvez nous contacter à {email}.",
     "contacto_sem": "Il n'y a pas de contact public pour le moment.",
-    "contacto_pagina_com": "Pour toute question, erreur ou suggestion, écrivez à {email}.",
-    "contacto_pagina_sem": "Il n'y a pas de contact public pour le moment. Revenez sur cette page plus tard.",
-    "atualizado": "22 décembre 2026",
+    "contacto_pagina_com": "Pour toute question, erreur ou suggestion, écrivez à {email}. Vous représentez une association, une mairie ou une imprimerie ? Écrivez-nous aussi.",
+    "contacto_pagina_sem": "Il n'y a pas de contact public pour le moment. Vous pouvez laisser un commentaire sur le site ; les commentaires sont publics, n'y écrivez donc pas vos coordonnées.",
+    "atualizado": "23 décembre 2026",
 }
 
 AVISO = ("Version provisoire, à revoir avec un appui juridique. Si quelque chose ici diffère de ce que fait le service, demandez-nous de le corriger. "
@@ -18,8 +18,7 @@ TEXTOS = {
         "aviso": AVISO,
         "seccoes": [
             {"titulo": "Ce qu'est ce service",
-             "paragrafos": ["Le Générateur de tombolas crée, à partir d'un modèle PDF, les billets numérotés d'une tombola, prêts à imprimer. Il ne fait que cela : il ne vend pas de billets, "
-                            "ne reçoit pas d'argent, ne conserve pas de listes de participants et ne fait pas de tirages ayant une valeur légale.",
+             "paragrafos": ["Le Générateur de tombolas crée des billets numérotés et d'autres supports pour les fêtes et les collectes, comme des listes de prix, des bons, des étiquettes, des affiches et des calendriers. Il a aussi une page pour tirer des numéros au sort. Il ne vend pas de billets, ne reçoit pas l'argent de la tombola et ne conserve pas de listes de participants. Le tirage n'a, à lui seul, aucune valeur légale.",
                             "{responsavel}"]},
             {"titulo": "L'organisateur de la tombola en est responsable",
              "paragrafos": ["Les tombolas, loteries et tirages sont soumis à des règles légales (par exemple des autorisations de la mairie et des règles pour les associations) qui varient "

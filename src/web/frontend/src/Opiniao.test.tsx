@@ -199,6 +199,15 @@ describe("a página «Reportar problema»", () => {
     expect(screen.getByTestId("problema-abrir")).toBeDisabled();
   });
 
+  it("um relato de quem vinha de outra página do site indica essa página, sem parâmetros (#312)", async () => {
+    abrir("/cartaz?x=1");
+    await userEvent.click(await screen.findByTestId("nav-reportar-problema"));
+    await preencher();
+    await userEvent.click(screen.getByTestId("problema-abrir"));
+    await screen.findByTestId("problema-registado");
+    expect(servidor.problemasEnviados[0]).toMatchObject({ pagina: "/cartaz" });
+  });
+
   it("«Abrir» cria o problema e mostra o número", async () => {
     abrir("/reportar-problema");
     await preencher();

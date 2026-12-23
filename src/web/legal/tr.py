@@ -4,9 +4,9 @@ FRASES = {
     "responsavel_sem": "Hizmeti yazarı, yani onu çevrimiçi sunan kişi yönetir.",
     "contacto_com": "Bize {email} adresinden ulaşabilirsiniz.",
     "contacto_sem": "Şu anda herkese açık bir iletişim yok.",
-    "contacto_pagina_com": "Sorular, hatalar ya da öneriler için {email} adresine yazın.",
-    "contacto_pagina_sem": "Şu anda herkese açık bir iletişim yok. Bu sayfaya daha sonra tekrar bakın.",
-    "atualizado": "22 Aralık 2026",
+    "contacto_pagina_com": "Sorular, hatalar ya da öneriler için {email} adresine yazın. Bir derneği, bir belediyeyi ya da bir matbaayı mı temsil ediyorsunuz? Siz de bize yazın.",
+    "contacto_pagina_sem": "Şu anda herkese açık bir iletişim yok. Sitede yorum bırakabilirsiniz; yorumlar herkese açıktır, bu yüzden oraya iletişim bilgisi yazmayın.",
+    "atualizado": "23 Aralık 2026",
 }
 
 AVISO = ("Geçici sürüm; hukuki destekle gözden geçirilmelidir. Burada bir şey hizmetin yaptığından farklıysa düzeltmemizi isteyin. "
@@ -18,8 +18,7 @@ TEXTOS = {
         "aviso": AVISO,
         "seccoes": [
             {"titulo": "Bu hizmet nedir",
-             "paragrafos": ["Bilet Üreticisi, bir PDF şablondan yazdırmaya hazır, numaralı çekiliş biletleri oluşturur. Yalnızca bunu yapar: bilet satmaz, "
-                            "para almaz, katılımcı listesi tutmaz ve hukuki değeri olan çekiliş yapmaz.",
+             "paragrafos": ["Bilet Üreticisi, şenlikler ve bağış kampanyaları için numaralı biletler ve fiyat listesi, kupon, etiket, afiş ve takvim gibi başka malzemeler oluşturur. Numara çekmek için bir sayfası da vardır. Bilet satmaz, çekilişin parasını almaz ve katılımcı listesi tutmaz. Çekilişin tek başına hukuki bir değeri yoktur.",
                             "{responsavel}"]},
             {"titulo": "Çekilişi düzenleyen ondan sorumludur",
              "paragrafos": ["Çekilişler, tombalalar ve piyangolar duruma göre değişen yasal kurallara tabidir (örneğin belediye izinleri ve dernekler için kurallar). "

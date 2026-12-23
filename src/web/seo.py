@@ -257,6 +257,7 @@ def _body_about(lg: str) -> str:
     # RESPONSAVEL configurado (o mesmo nome dos Termos/Privacidade/Contacto; issue #219, retoma o PR #184 perdido em release/4.0.0)
     if nome:
         paragrafos.insert(0, i18n.traduzir("web_sobre_quem", lg, app=_app_name(lg), nome=nome))
+    paragrafos += textos_legais.financiamento(lg)
     corpo = "".join(
         "<p>" + re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", html.escape(p, quote=False)) + "</p>"
         for p in paragrafos
@@ -428,12 +429,23 @@ def _body_glossary(lg: str) -> str:
             f'<p><a href="{_escaped_path(lg, guias.INDICE)}">{html.escape(i18n.traduzir("web_comofazer_titulo", lg))}</a></p>{_back_link(lg)}')
 
 
+def _em_linha(item: str) -> str:
+    """O Markdown que os itens do changelog usam (**negrito** e `codigo`) passado a HTML, ja escapado (o mesmo que `Changelog.tsx`)."""
+    saida = re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(item, quote=False))
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", saida)
+
+
 def _body_changelog(lg: str) -> str:
     blocos = []
     for e in list(changelog.entradas(lg))[:6]:
-        itens = "".join(f"<h3>{html.escape(s.titulo)}</h3><ul>{''.join(f'<li>{html.escape(i)}</li>' for i in s.itens)}</ul>" for s in e.seccoes)
-        blocos.append(f"<section><h2>{html.escape(e.versao)} ({html.escape(e.data)})</h2>{itens}</section>")
+        itens = "".join(f"<h3>{html.escape(s.titulo)}</h3><ul>{''.join(f'<li>{_em_linha(i)}</li>' for i in s.itens)}</ul>" for s in e.seccoes)
+        blocos.append(f"<section id=\"{html.escape(e.versao)}\"><h2>{html.escape(e.versao)} ({html.escape(e.data)})</h2>{itens}</section>")
     return f"<h1>Changelog</h1><p>{html.escape(texto('d_changelog', lg))}</p>{''.join(blocos)}{_back_link(lg)}"
+
+
+def _fonte(f: dict | None) -> str:
+    """A ligacao oficial de uma resposta das perguntas frequentes (ou nada)."""
+    return f'<p><a href="{html.escape(f["para"])}" rel="noopener noreferrer">{html.escape(f["texto"])}</a></p>' if f else ""
 
 
 def _body_faq(lg: str) -> str:
@@ -442,7 +454,7 @@ def _body_faq(lg: str) -> str:
     divergencia entre o que se ve e o que se declara aos motores de busca."""
     perguntas = faq.perguntas(lg)
     ancora = lambda p: f' id="{p["id"]}"' if p["id"] else ""  # noqa: E731
-    secoes = "".join(f"<h2{ancora(p)}>{html.escape(p['pergunta'])}</h2><p>{html.escape(p['resposta'])}</p>" for p in perguntas)
+    secoes = "".join(f"<h2{ancora(p)}>{html.escape(p['pergunta'])}</h2><p>{html.escape(p['resposta'])}</p>{_fonte(p.get('fonte'))}" for p in perguntas)
     return f"<h1>{html.escape(i18n.traduzir('web_faq', lg))}</h1><p>{html.escape(texto('d_faq', lg))}</p>{secoes}{_back_link(lg)}"
 
 
@@ -478,7 +490,8 @@ def _body_text(nome: str) -> Callable[[str], str]:
         aviso = f"<p><em>{html.escape(d['aviso'])}</em></p>" if d["aviso"] else ""
         secoes = "".join(f"<section><h2>{html.escape(s['titulo'])}</h2>{''.join(f'<p>{html.escape(p)}</p>' for p in s['paragrafos'])}</section>"
                          for s in d["seccoes"])
-        return f'<h1>{html.escape(d["titulo"])}</h1>{aviso}{secoes}{_back_link(lg)}'
+        vias = "".join(f'<p><a href="{_escaped_path(lg, v["para"])}">{html.escape(v["texto"])}</a></p>' for v in d["ligacoes"])
+        return f'<h1>{html.escape(d["titulo"])}</h1>{aviso}{secoes}{vias}{_back_link(lg)}'
     return corpo
 
 
@@ -515,6 +528,12 @@ class Pagina:
     no_mapa: bool = True
     titulo_fixo: str = ""                      # paginas sem texto proprio (painel, 404): titulo e descricao fixos
     descricao_fixa: str = ""
+    so_se: Callable[[], object] | None = None  # so vai para os motores de pesquisa quando isto for verdadeiro (configuracao do servidor)
+
+    @property
+    def visivel(self) -> bool:
+        """Se vai para os motores de pesquisa agora: indexavel e, quando depende da configuracao, com ela posta."""
+        return self.indexavel and (self.so_se is None or bool(self.so_se()))
 
     def titulo(self, lg: str = "pt") -> str:                 # ate ~65 caracteres
         editado = sobreposto(f"titulo:{self.caminho}", lg)   # o titulo desta pagina editado no painel (base de dados)
@@ -525,7 +544,9 @@ class Pagina:
             return self.titulo_fixo
         if self.nome is None:
             return texto("t_inicio", lg, app=_app_name(lg))
-        return f"{self.nome(lg)} | {_app_name(lg)}"
+        titulo = f"{self.nome(lg)} | {_app_name(lg)}"
+        # a inicial aparecia cortada no Google em varias linguas: sem o nome da app quando passa das 60 letras (igual em App.tsx)
+        return self.nome(lg) if self.caminho == "/" and len(titulo) > 60 else titulo
 
     def descricao(self, lg: str = "pt") -> str:              # ate ~160 caracteres
         return self.descricao_fixa or texto(self.descricao_chave, lg)
@@ -570,7 +591,8 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina("/termos", "d_termos", _body_text("termos"), _ptbr_nome(lambda lg: textos_legais.pagina("termos", lg)["titulo"], "Termos de uso")),
     Pagina("/privacidade", "d_privacidade", _body_text("privacidade"),
            _ptbr_nome(lambda lg: textos_legais.pagina("privacidade", lg)["titulo"], "Aviso de privacidade")),
-    Pagina("/contacto", "d_contacto", _body_text("contacto"), lambda lg: textos_legais.pagina("contacto", lg)["titulo"]),
+    Pagina("/contacto", "d_contacto", _body_text("contacto"), lambda lg: textos_legais.pagina("contacto", lg)["titulo"],
+           so_se=config.contacto_email),     # sem e-mail a pagina nao tem contacto: fora do Google e do sitemap (#354)
     Pagina("/changelog", "d_changelog", _body_changelog, lambda lg: "Changelog"),
 )}
 
@@ -757,13 +779,13 @@ def header(pagina: Pagina, base: str, lg: str = "pt") -> str:
     imagem = f"{base}{_share_image(lg)}"
     titulo, descricao = pagina.titulo(lg), pagina.descricao(lg)
     alt = texto("og_alt", lg, app=_app_name(lg))
-    robots = "index,follow,max-image-preview:large" if pagina.indexavel and not config.sem_indexacao() else "noindex,nofollow"
+    robots = "index,follow,max-image-preview:large" if pagina.visivel and not config.sem_indexacao() else "noindex,nofollow"
     linhas = [
         f"<title>{_e(titulo)}</title>",
         f'<meta name="description" content="{_e(descricao)}" />',
         f'<meta name="robots" content="{robots}" />',
     ]
-    if pagina.indexavel:
+    if pagina.visivel:
         linhas.append('<link rel="alternate" type="text/plain" href="/llms.txt" />')   # quem le a pagina chega ao resumo para IA (#311)
         linhas.append(f'<link rel="canonical" href="{_e(url)}" />')
         linhas += [f'<link rel="alternate" hreflang="{i18n.bcp47(outra)}" href="{_e(_url(base, pagina.caminho, outra))}" />' for outra in i18n.LINGUAS]
@@ -785,18 +807,18 @@ def header(pagina: Pagina, base: str, lg: str = "pt") -> str:
             f'<meta name="twitter:image" content="{_e(imagem)}" />',
             f'<meta name="twitter:image:alt" content="{_e(alt)}" />',
         ]
-    migalhas = _breadcrumbs(pagina, base, lg) if pagina.indexavel else None
+    migalhas = _breadcrumbs(pagina, base, lg) if pagina.visivel else None
     if migalhas:
         linhas.append(f'<script type="application/ld+json">{_json_ld(migalhas)}</script>')
-    artigo = _article(pagina, base, lg) if pagina.indexavel else None
+    artigo = _article(pagina, base, lg) if pagina.visivel else None
     if artigo:                                                # Article + Organization (pela mesma @graph, @id) só nos guias «como fazer»
         linhas.append(f'<script type="application/ld+json">{_json_ld({"@context": "https://schema.org", "@graph": [artigo, _organization(base)]})}</script>')
     if pagina.caminho == "/perguntas-frequentes":             # FAQPage só nesta página (ver _faq_page)
         linhas.append(f'<script type="application/ld+json">{_json_ld(_faq_page(base, lg))}</script>')
-    if pagina.caminho in _COM_WEBPAGE and pagina.indexavel:   # WebPage minimo (ver _pagina_web): liga "/sobre"/"/tutorial" a Organization/WebSite
+    if pagina.caminho in _COM_WEBPAGE and pagina.visivel:   # WebPage minimo (ver _pagina_web): liga "/sobre"/"/tutorial" a Organization/WebSite
         linhas.append(f'<script type="application/ld+json">{_json_ld(_pagina_web(pagina, base, lg))}</script>')
     cliente = config.adsense_cliente()
-    if cliente and pagina.indexavel:                         # AdSense (so com ADSENSE_CLIENTE): o script traz tambem a mensagem de consentimento do EEE
+    if cliente and pagina.visivel:                         # AdSense (so com ADSENSE_CLIENTE): o script traz tambem a mensagem de consentimento do EEE
         linhas.append(f'<script async src="{ADSENSE_JS}?client={_e(cliente)}" crossorigin="anonymous"></script>')
     if pagina.caminho == "/":
         verificacao = config.google_verificacao()
@@ -848,7 +870,10 @@ ADMIN = Pagina("/admin", "", lambda lg: "<h1>Painel</h1>", indexavel=False, no_m
 
 
 def _body_404(lg: str) -> str:
-    return f"<h1>{html.escape(i18n.traduzir('web_404_titulo', lg))}</h1><p>{html.escape(i18n.traduzir('web_404_texto', lg))}</p>{_back_link(lg)}"
+    saidas = "".join(f'<p><a href="{_escaped_path(lg, para)}">{html.escape(i18n.traduzir(chave, lg))}</a></p>'
+                     for para, chave in (("/", "app_nome"), (guias.INDICE, "web_comofazer_titulo")))
+    return (f"<h1>{html.escape(i18n.traduzir('web_404_titulo', lg))}</h1><p>{html.escape(i18n.traduzir('web_404_texto', lg))}</p>"
+            f"{saidas}{_back_link(lg)}")
 
 
 def pagina_nao_encontrada() -> Pagina:
@@ -929,7 +954,7 @@ def llms(base: str) -> str:
         f"- [How many raffle tickets to make]({base}{guias.CAMINHOS['quantos']}): sizing how many tickets to print and what "
         "price to charge, before opening the generator.\n"
         f"- [Verifiable raffle draw]({base}{guias.CAMINHOS['sorteio']}): a draw method anyone can repeat and get the same "
-        "result, from a number range and a public seed.\n"
+        "result, from a number range and a public draw code (seed).\n"
         f"- [How to make a price list]({base}{guias.CAMINHOS['precario']}): pick items, type prices and print a priced menu "
         "in a few minutes.\n\n"
         "## Tools\n\n"
@@ -996,7 +1021,7 @@ def sitemap(base: str) -> str:
     global_ = _last_modified()
     datas_guias = _guide_dates()
     for p in ROTAS.values():
-        if not (p.indexavel and p.no_mapa):
+        if not (p.visivel and p.no_mapa):
             continue
         data = _lastmod(p, global_, datas_guias)
         lastmod = f"<lastmod>{data}</lastmod>" if data else ""
