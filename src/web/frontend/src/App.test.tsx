@@ -474,6 +474,25 @@ describe("pré-visualizar e gerar", () => {
 });
 
 describe("limpar tudo", () => {
+  it("sem nada para perder não pergunta; com a rede cortada não toca nos campos", async () => {
+    abrir();
+    await screen.findByRole("heading", { name: "Gerador de Rifas" });
+    await waitFor(() => expect(t("limpar")).toBeEnabled());
+    await userEvent.click(t("limpar"));
+    await waitFor(() => expect(servidor.chamadas("DELETE", /sessao1$/)).toHaveLength(1));
+    expect(screen.queryByTestId("dialogo-texto")).toBeNull();
+    await waitFor(() => expect(t("limpar")).toBeEnabled());
+    await userEvent.type(t("nome"), "Rifa");
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => Promise.reject(new TypeError("Failed to fetch"))),
+    );
+    await userEvent.click(t("limpar"));
+    await userEvent.click(await screen.findByTestId("dialogo-ok"));
+    await waitFor(() => expect(t("dialogo-texto")).toHaveTextContent("Sem ligação ao servidor."));
+    expect(t("nome")).toHaveValue("Rifa");
+  });
+
   it("apaga a sessão no servidor, cria outra e repõe o formulário", async () => {
     abrir();
     await screen.findByRole("heading", { name: "Gerador de Rifas" });
@@ -483,6 +502,7 @@ describe("limpar tudo", () => {
     await userEvent.clear(t("ate"));
     await userEvent.type(t("ate"), "77");
     await userEvent.click(t("limpar"));
+    await userEvent.click(await screen.findByTestId("dialogo-ok"));
     await waitFor(() => expect(servidor.chamadas("DELETE", /sessao1$/)).toHaveLength(1));
     await waitFor(() => expect(localStorage.getItem("rifas.sessao")).toBe("sessao2"));
     await waitFor(() => expect(t("estado-template")).toHaveTextContent("Escolha o PDF do template."));

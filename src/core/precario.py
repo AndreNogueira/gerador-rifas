@@ -784,7 +784,7 @@ def _preco(valor, lingua: str) -> int | None:
         return valor
     n = mod_moeda.valor_de_texto(valor, lingua)
     if n is None:
-        raise ErroRifas("err_precario_texto", car=valor.strip()[:14] or "?")
+        raise ErroRifas("err_precario_preco", car=valor.strip()[:14] or "?")
     return n
 
 

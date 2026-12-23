@@ -115,6 +115,11 @@ class Observabilidade:
         self.erro("excecao", rota=f"{metodo} {rota}", estado=500, excecao=classe, onde=sitio)
         self.linha("error", "excecao", id=rid, m=metodo, r=rota[:80], exc=classe, onde=sitio, v=self.versao)
 
+    def excecao_do_motor(self, rid: str, classe: str, sitio: str) -> None:
+        """Uma exceção inesperada no processo do motor, já reduzida à classe e ao sítio (`trabalhos._erro`); `rid` é o código que o utilizador viu."""
+        self.erro("excecao", rota="motor", estado=500, excecao=classe, onde=sitio)
+        self.linha("error", "excecao", id=rid, r="motor", exc=classe, onde=sitio, v=self.versao)
+
     def livro(self, desde: int = 0) -> dict:
         """Para o painel: as assinaturas (a mais recente primeiro) e o total, só do que aconteceu desde `desde`."""
         with self._trava:

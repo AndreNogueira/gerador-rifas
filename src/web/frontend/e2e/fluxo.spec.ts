@@ -133,6 +133,7 @@ test.describe("o gerador, de ponta a ponta", () => {
     await outro.getByTestId("galeria-usar").click();
     await expect(outro.getByTestId("estado-template")).toContainText("galeria-");
     await outro.getByTestId("limpar").click(); // nem isto toca no trabalho do primeiro
+    await outro.getByTestId("dialogo-ok").click();
     await expect(outro.getByTestId("estado-template")).not.toContainText("galeria-");
     await expect(page.getByTestId("estado-template")).toContainText("template_exemplo");
     const f = await gerarEDescarregar(page, "Rifa do A", "10");
@@ -148,9 +149,44 @@ test.describe("o gerador, de ponta a ponta", () => {
     await expect(reaberto.getByTestId("estado-template")).toContainText("template_exemplo");
   });
 
+  test("«Os meus guardados»: guardar depois de recarregar e repor dá a mesma folha (issue #328)", async ({
+    page,
+  }) => {
+    await page.goto("/criar");
+    await page.getByTestId("upload-template").setInputFiles(fixture("template_exemplo_1_rifa.pdf"));
+    await expect(page.getByTestId("algarismos")).toHaveValue("4");
+    await page.getByTestId("upload-algarismos").setInputFiles(fixture("digitos_exemplo.pdf"));
+    await expect(page.getByTestId("estado-algarismos")).toContainText("✔");
+    await page.getByTestId("algarismos").fill("6");
+    await page.getByTestId("porfolha").fill("2");
+    await page.getByTestId("marcas").check();
+    await expect(page.getByTestId("resumo")).toContainText("500");
+    const folha = await page.getByTestId("resumo").innerText();
+
+    await page.reload();
+    await expect(page.getByTestId("estado-template")).toContainText("✔");
+    await page.getByTestId("guardados-guardar").click();
+    await page.getByTestId("dialogo-entrada").fill("Bloco");
+    await page.getByTestId("dialogo-ok").click();
+    await expect(page.getByTestId("dialogo-texto")).toContainText("Guardado.");
+    await page.getByTestId("dialogo-ok").click();
+
+    await page.getByTestId("limpar").click();
+    await expect(page.getByTestId("estado-template")).not.toContainText("✔");
+    await page.getByTestId("guardados-abrir").click();
+    await page.getByTestId("guardados-usar-Bloco").click();
+    await expect(page.getByTestId("estado-algarismos")).toContainText("digitos_exemplo.pdf");
+    await expect(page.getByTestId("algarismos")).toHaveValue("6");
+    await expect(page.getByTestId("porfolha")).toHaveValue("2");
+    await expect(page.getByTestId("marcas")).toBeChecked();
+    await expect(page.getByTestId("resumo")).toHaveText(folha);
+    await expect(page.getByTestId("titulo-visor")).toContainText("1 a 2", { timeout: 10_000 });
+  });
+
   test("«Limpar tudo» recomeça do zero", async ({ page }) => {
     await prepararFicheiros(page);
     await page.getByTestId("limpar").click();
+    await page.getByTestId("dialogo-ok").click();
     await expect(page.getByTestId("estado-template")).not.toContainText("5 bilhetes");
     await expect(page.getByTestId("previa")).toBeDisabled();
   });

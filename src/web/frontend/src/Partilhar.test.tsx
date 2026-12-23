@@ -1,14 +1,15 @@
-import { render, screen, within } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ProvedorDialogos } from "./dialogos";
 import { ProvedorI18n } from "./i18n";
-import { enderecoParaPartilhar, ligacoesDePartilha, Partilhar } from "./Partilhar";
+import { enderecoParaPartilhar, ligacoesDePartilha, Partilhar, paginaParaPartilhar } from "./Partilhar";
 import { ServidorFalso } from "./servidor-falso";
 
 beforeEach(() => {
   localStorage.clear();
   new ServidorFalso().instalar();
+  window.history.pushState({}, "", "/");
 });
 
 async function abrir(variante: "topo" | "cartao" = "topo") {
@@ -28,6 +29,25 @@ describe("endereços e ligações de partilha", () => {
     expect(enderecoParaPartilhar("https://rifas.pt", null)).toBe("https://rifas.pt/");
     expect(enderecoParaPartilhar("https://rifas.pt", "en")).toBe("https://rifas.pt/en");
     expect(enderecoParaPartilhar("https://rifas.pt", "ja")).toBe("https://rifas.pt/ja");
+  });
+
+  it("partilha a página atual se for pública, sem parâmetros; no gerador e nas páginas sem índice, a inicial (#352)", () => {
+    expect(paginaParaPartilhar("/rifas-para-escolas")).toBe("/rifas-para-escolas");
+    expect(paginaParaPartilhar("/calculadora-de-rifa?x=1#y")).toBe("/calculadora-de-rifa");
+    expect(paginaParaPartilhar("/sorteio?de=1&ate=500&s=segredo")).toBe("/sorteio");
+    for (const fora of [
+      "/criar?nome=x",
+      "/comentarios",
+      "/opiniao",
+      "/reportar-problema",
+      "/blog",
+      "/admin",
+      "/nada",
+    ])
+      expect(paginaParaPartilhar(fora)).toBe("/");
+    expect(enderecoParaPartilhar("https://rifas.pt", "en", "/rifas-para-escolas?a=b")).toBe(
+      "https://rifas.pt/en/rifas-para-escolas",
+    );
   });
 
   it("as ligações são simples (https ou mailto), levam o texto e o endereço bem codificados e nenhum rastreio", () => {
@@ -84,6 +104,22 @@ describe("o botão Partilhar", () => {
     await userEvent.click(screen.getByTestId("partilhar-abrir-topo"));
     await userEvent.click(screen.getByTestId("partilhar-nativa"));
     expect(partilhar).toHaveBeenCalledWith(expect.objectContaining({ url: `${window.location.origin}/` }));
+  });
+
+  it("num guia partilha o guia, com o título da página; o cartão dos ficheiros continua a dar a inicial (#352)", async () => {
+    window.history.pushState({}, "", "/rifas-para-escolas?origem=x");
+    document.title = "Rifas para escolas | Gerador de Rifas";
+    await abrir();
+    await userEvent.click(screen.getByTestId("partilhar-abrir-topo"));
+    expect(screen.getByTestId("partilhar-whatsapp").getAttribute("href")).toBe(
+      `https://wa.me/?text=${encodeURIComponent(`${document.title} ${window.location.origin}/rifas-para-escolas`)}`,
+    );
+    cleanup();
+    await abrir("cartao");
+    await userEvent.click(screen.getByTestId("partilhar-abrir-cartao"));
+    expect(screen.getByTestId("partilhar-whatsapp").getAttribute("href")).toMatch(
+      new RegExp(`${encodeURIComponent(`${window.location.origin}/`)}$`),
+    );
   });
 
   it("no cartão dos ficheiros convida a partilhar", async () => {

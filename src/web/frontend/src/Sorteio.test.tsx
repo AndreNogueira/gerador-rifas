@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
@@ -20,7 +20,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 function abrir(url = "/sorteio") {
   window.history.pushState({}, "", url);
-  render(
+  return render(
     <ProvedorI18n>
       <App />
     </ProvedorI18n>,
@@ -39,6 +39,22 @@ describe("página do sorteio (M7)", () => {
     expect(sorteados()).toEqual(["29", "38", "74"]); // os mesmos vetores de tests/test_sorteio.py
     await waitFor(() => expect(document.title).toBe("Sorteio | Gerador de Rifas"));
     expect(window.location.search).toContain("s=semente-um"); // o endereço repete o sorteio
+  });
+
+  it("o resultado entra numa região viva que já lá estava, e o foco fica no botão (#335)", async () => {
+    abrir();
+    const regiao = await screen.findByTestId("sorteio-anuncio");
+    expect(regiao).toHaveAttribute("role", "status");
+    expect(regiao).toBeEmptyDOMElement();
+    await userEvent.type(t("sorteio-semente"), "abc");
+    await userEvent.click(t("sorteio-sortear"));
+    expect(t("sorteio-anuncio")).toBe(regiao);
+    expect(regiao).toHaveTextContent(new RegExp(`^Números sorteados.*${sorteados()[0]}$`));
+    expect(regiao.querySelector("button, input, select")).toBeNull(); // só o título e os números são lidos
+    expect(t("sorteio-sortear")).toHaveFocus();
+    const antes = t("sorteio-resultado");
+    await userEvent.click(t("sorteio-sortear"));
+    expect(t("sorteio-resultado")).not.toBe(antes); // sortear o mesmo outra vez volta a anunciar
   });
 
   it("os números a saltar não saem", async () => {
@@ -61,7 +77,7 @@ describe("página do sorteio (M7)", () => {
   it("avisa o que falta ou não serve, sem sortear", async () => {
     abrir();
     await userEvent.click(await screen.findByTestId("sorteio-sortear"));
-    expect(t("sorteio-erro")).toHaveTextContent("semente pública");
+    expect(t("sorteio-erro")).toHaveTextContent("código público do sorteio");
     await userEvent.type(t("sorteio-semente"), "s");
     await userEvent.clear(t("sorteio-n"));
     await userEvent.type(t("sorteio-n"), "500");
@@ -87,7 +103,33 @@ describe("página do sorteio (M7)", () => {
     await waitFor(() => expect(t("sorteio-semente")).toHaveValue("drand:123:abc123"));
     vi.stubGlobal("fetch", () => Promise.reject(new TypeError("sem rede")));
     await userEvent.click(t("sorteio-drand"));
-    expect(await screen.findByTestId("dialogo-texto")).toHaveTextContent("semente do drand");
+    expect(await screen.findByTestId("dialogo-texto")).toHaveTextContent("código do drand");
+  });
+
+  it("ir buscar o código ao drand é o caminho principal: vem antes do campo, em destaque até haver código (#375)", async () => {
+    abrir();
+    const botao = await screen.findByTestId("sorteio-drand");
+    expect(screen.getByLabelText("Código público do sorteio")).toBe(t("sorteio-semente"));
+    expect(botao.compareDocumentPosition(t("sorteio-semente"))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(t("sorteio-semente")).toHaveAccessibleDescription(/Um código que ninguém escolhe/);
+    expect(botao).not.toHaveClass("secundario");
+    await userEvent.type(t("sorteio-semente"), "abc");
+    expect(botao).toHaveClass("secundario");
+  });
+
+  it("com vários prémios, cada um vai buscar o seu código ao drand (#375)", async () => {
+    abrir("/sorteio?de=1&ate=100");
+    await userEvent.click(await screen.findByTestId("sorteio-modo-premios"));
+    await userEvent.click(t("sorteio-premio-mais"));
+    const fetchOriginal = globalThis.fetch;
+    vi.stubGlobal("fetch", (url: string, init?: RequestInit) =>
+      url === "https://api.drand.sh/public/latest"
+        ? Promise.resolve(new Response(JSON.stringify({ round: 9, randomness: "ff" }), { status: 200 }))
+        : fetchOriginal(url, init),
+    );
+    await userEvent.click(t("sorteio-premio-1-drand"));
+    await waitFor(() => expect(t("sorteio-premio-1-semente")).toHaveValue("drand:9:ff"));
+    expect(t("sorteio-premio-0-semente")).toHaveValue("");
   });
 
   it("«Copiar ligação» copia o endereço que repete o sorteio", async () => {
@@ -105,6 +147,88 @@ describe("página do sorteio (M7)", () => {
       s: "abc",
       x: "13",
     });
+  });
+
+  // #330: a ligação sai dos valores que deram o resultado; mudar os dados tira o resultado do ecrã
+  const abrirACopiar = (url: string) => {
+    const escrever = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: escrever }, configurable: true });
+    const vista = abrir(url);
+    return { escrever, fechar: vista.unmount };
+  };
+
+  it.each([
+    ["mudar «até»", () => userEvent.type(t("sorteio-ate"), "7")],
+    ["mudar quantos", () => userEvent.type(t("sorteio-n"), "0")],
+    ["mudar os que se saltam", () => userEvent.type(t("sorteio-x"), "1")],
+    ["mudar a semente", () => userEvent.type(t("sorteio-semente"), "z")],
+    ["ligar «vários prémios»", () => userEvent.click(t("sorteio-modo-premios"))],
+  ])("%s sem sortear outra vez tira o resultado e o cartão do vencedor", async (_nome, mexer) => {
+    abrir("/sorteio?de=1&ate=500&n=1&s=loto");
+    await screen.findByTestId("sorteio-resultado");
+    await mexer();
+    expect(screen.queryByTestId("sorteio-resultado")).toBeNull();
+    expect(screen.queryByTestId("sorteio-copiar")).toBeNull();
+    expect(screen.queryByTestId("sorteio-cartao")).toBeNull();
+  });
+
+  it.each([
+    ["mudar a semente de um prémio", () => userEvent.type(t("sorteio-premio-0-semente"), "z")],
+    ["remover um prémio", () => userEvent.click(t("sorteio-premio-0-remover"))],
+    ["acrescentar um prémio", () => userEvent.click(t("sorteio-premio-mais"))],
+    ["voltar a uma só semente", () => userEvent.click(t("sorteio-modo-premios"))],
+  ])("com vários prémios, %s tira o resultado", async (_nome, mexer) => {
+    abrir("/sorteio?de=1&ate=100&p=a&p=b");
+    await screen.findByTestId("sorteio-resultado");
+    await mexer();
+    expect(screen.queryByTestId("sorteio-resultado")).toBeNull();
+  });
+
+  it.each([
+    ["uma semente", "/sorteio?de=1&ate=500&n=3&s=loto+21%2F12+04+11+23&x=13"],
+    ["vários prémios", "/sorteio?de=1&ate=100&x=13&p=a&p=b%26c&p=d"],
+  ])("abrir a ligação copiada dá o resultado que estava no ecrã (%s)", async (_nome, url) => {
+    const { escrever, fechar } = abrirACopiar(url);
+    await screen.findByTestId("sorteio-resultado");
+    // mexer nos campos e sortear outra vez: a ligação é a do sorteio novo, seja como for que os números se escreveram
+    await userEvent.clear(t("sorteio-ate"));
+    await userEvent.type(t("sorteio-ate"), " 1e3 ");
+    await userEvent.clear(t("sorteio-x"));
+    await userEvent.type(t("sorteio-x"), "13 , 100 - 110,");
+    await userEvent.click(t("sorteio-sortear"));
+    const noEcra = sorteados();
+    await userEvent.click(t("sorteio-copiar"));
+    await waitFor(() => expect(escrever).toHaveBeenCalledTimes(1));
+    fechar();
+    const ligacao = new URL(escrever.mock.calls[0]?.[0] as string);
+    abrir(ligacao.pathname + ligacao.search);
+    await screen.findByTestId("sorteio-resultado");
+    expect(sorteados()).toEqual(noEcra);
+  });
+
+  it("«Partilhar resultado» só aparece com resultado e leva os números e a ligação que os repete (#352)", async () => {
+    abrir("/sorteio?de=1&ate=100&n=3&x=13");
+    await screen.findByTestId("sorteio-sortear");
+    expect(screen.queryByTestId("partilhar-resultado")).toBeNull();
+    // o do cabeçalho dá a página do sorteio, sem os dados escritos
+    await userEvent.click(t("partilhar-abrir-topo"));
+    const doTopo = document.querySelector("#partilhar-lista-topo [data-testid=partilhar-whatsapp]");
+    expect(decodeURIComponent(doTopo?.getAttribute("href") ?? "")).toMatch(/\/sorteio$/);
+    await userEvent.click(t("partilhar-abrir-topo"));
+    await userEvent.type(t("sorteio-semente"), "semente-um");
+    expect(screen.queryByTestId("partilhar-resultado")).toBeNull(); // escrita, mas ainda por sortear
+    await userEvent.click(t("sorteio-sortear"));
+    const numeros = sorteados();
+    await userEvent.click(screen.getByRole("button", { name: "Partilhar resultado" }));
+    const wa = decodeURIComponent(t("partilhar-whatsapp").getAttribute("href") ?? "");
+    expect(wa).toContain(
+      `Números sorteados: ${numeros.join(", ")}. Confirme aqui: ${window.location.origin}/sorteio?`,
+    );
+    const ligacao = new URL(wa.slice(wa.indexOf(window.location.origin)));
+    cleanup();
+    abrir(ligacao.pathname + ligacao.search);
+    await screen.findByTestId("sorteio-resultado");
+    expect(sorteados()).toEqual(numeros);
   });
 
   it("«Ler em voz alta» fala o resultado (Web Speech API); sem suporte, o botão nem aparece", async () => {
@@ -134,6 +258,11 @@ describe("página do sorteio (M7)", () => {
     abrir("/sorteio?de=1&ate=100&n=2&s=abc&x=13");
     await screen.findByTestId("sorteio-resultado");
     expect(screen.queryByTestId("sorteio-ler-voz")).toBeNull();
+  });
+
+  it("liga ao guia, que traz a folha do método para juntar ao pedido de autorização (#310)", async () => {
+    abrir();
+    expect(await screen.findByTestId("sorteio-guia")).toHaveAttribute("href", "/sorteio-de-rifa-verificavel");
   });
 
   it("B11.4: faz o cartão do vencedor com o prémio e o número já escolhido; sem evento, não há campo de evento", async () => {
@@ -221,7 +350,7 @@ describe("página do sorteio (M7)", () => {
     abrir("/sorteio?de=1&ate=100");
     await userEvent.click(await screen.findByTestId("sorteio-modo-premios"));
     await userEvent.click(t("sorteio-sortear"));
-    expect(t("sorteio-erro")).toHaveTextContent("semente de cada prémio");
+    expect(t("sorteio-erro")).toHaveTextContent("código público de algum prémio");
     expect(screen.queryByTestId("sorteio-resultado")).toBeNull();
   });
 

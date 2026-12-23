@@ -46,50 +46,6 @@ const CalendarioAtividades = preguicoso(() =>
 );
 const Cartaz = preguicoso(() => import("./Cartaz").then((m) => ({ default: m.Cartaz })));
 
-/** Páginas com título fixo: «Changelog» é um nome e o painel é só em português. Os Termos, a Privacidade e o Contacto põem o título que o servidor
- * entrega, já na língua escolhida (ver PaginaTexto). */
-const FIXED_TITLES_PT: Record<string, string> = {
-  "/changelog": "Changelog",
-  "/api-publica": "API",
-  "/admin": "Painel",
-};
-
-// O título de "/sobre" nas línguas em que o nome sozinho era curto demais (seo.py::_ABOUT_CLAUSE tem a mesma lista).
-const ABOUT_CLAUSE: Record<string, string> = {
-  pt: "Gratuito e privado",
-  "pt-br": "Gratuito e privado",
-  en: "Free and private",
-  de: "Kostenlos und privat",
-  nl: "Gratis en privé",
-};
-
-// A palavra "Tutorial" sozinha dava um <title> curto demais (seo.py::_TUTORIAL_CLAUSE tem a mesma lista; mudar aqui também lá).
-const TUTORIAL_CLAUSE: Record<string, string> = {
-  pt: "Passo a passo",
-  "pt-br": "Passo a passo, do zero",
-  en: "Step by step",
-  es: "Paso a paso",
-  fr: "Pas à pas",
-  de: "Schritt für Schritt",
-  it: "Passo dopo passo",
-  nl: "Stap voor stap",
-  pl: "Krok po kroku",
-  sv: "Steg för steg",
-  cs: "Krok za krokem",
-  ro: "Pas cu pas",
-  el: "Βήμα προς βήμα",
-  ru: "Шаг за шагом",
-  tr: "Adım adım",
-  zh: "分步指南",
-  ja: "手順ごとのガイド",
-  ko: "단계별 안내",
-  hi: "चरण-दर-चरण",
-  ca: "Pas a pas",
-  uk: "Крок за кроком",
-  id: "Langkah demi langkah",
-  vi: "Từng bước",
-};
-
 /** Os caminhos que têm página própria (fora dos guias, em `GUIAS`): o mesmo conjunto do `switch` abaixo. Um caminho
  * fora daqui (e que não seja "/") é um 404 a sério, nunca o gerador silenciosamente. */
 const KNOWN_PATHS = [
@@ -147,65 +103,27 @@ function Application() {
   // (issue #225, M7.lcp.formulario_calcula_fora_do_criar)
   const formulario = useFormulario(sessao, caminho === "/criar");
 
-  // o título de "/criar" («Gerador de Rifas: bilhetes numerados em PDF do seu Canva») não vem de `/api/textos`
-  // (vive em `seo_textos`, de propósito fora dali: ver `app.py`); pede-se à parte na língua escolhida, o mesmo que o
-  // servidor já põe no HTML estático (sem isto o <title> ficava só «Gerador de Rifas» depois de montar — regressão
-  // de SEO: `App.tsx` não tinha entrada para "/criar" no mapa de títulos). A página inicial "/" (a landing, desde o
-  // B5b) já tem o título normal via `/api/textos` (`web_lp_nome`), no mapa `traduzidas` abaixo.
-  const [tituloInicial, setTituloInicial] = useState("");
-  // biome-ignore lint/correctness/useExhaustiveDependencies: pede-se de novo quando a língua muda
+  // o <title> de cada página vem do servidor (`/api/titulos`, o mesmo que ele já põe no HTML estático, com o pt-br próprio e o
+  // editado no painel): uma só fonte (#318). Ao abrir, o título servido fica até a lista chegar; depois só muda ao navegar.
+  const [titulos, setTitulos] = useState<{ lingua: string; mapa: Record<string, string> } | null>(null);
   useEffect(() => {
     let ativo = true;
     api
-      .tituloInicial()
-      .then((r) => ativo && setTituloInicial(r.titulo))
-      .catch(() => undefined); // sem isto o separador só fica com o nome da app, nunca em branco
+      .titulos()
+      .then((r) => ativo && setTitulos({ lingua, mapa: r.titulos }))
+      .catch(() => ativo && setTitulos({ lingua, mapa: {} })); // sem isto o separador fica só com o nome da app
     return () => {
       ativo = false;
     };
   }, [lingua]);
 
-  // "/criar" tem o seu próprio efeito (precisa de `tituloInicial`, que chega à parte, async); um efeito SÓ seu para
-  // as outras páginas nunca lhe tocarem o título quando `tituloInicial` chega (nem sequer corre nessa altura).
   useEffect(() => {
-    if (caminho === "/criar") document.title = tituloInicial || t("app_nome"); // enquanto não chega, o nome (nunca em branco)
-  }, [caminho, tituloInicial, t]);
-
-  // o título do separador das outras páginas (o servidor já entrega o certo em português para quem não corre JS)
-  useEffect(() => {
-    if (caminho === "/criar") return; // o efeito acima trata-a
     const nome = t("app_nome");
-    const traduzidas: Record<string, string> = {
-      "/": t("web_lp_nome"),
-      "/tutorial": `${t("tut_titulo")} — ${TUTORIAL_CLAUSE[lingua] ?? TUTORIAL_CLAUSE.en}`,
-      "/video": lingua === "pt-br" ? "Tutorial em vídeo" : t("mi_video"),
-      "/sobre": ABOUT_CLAUSE[lingua]
-        ? `${t("mi_sobre").replace(/…$/, "")} — ${ABOUT_CLAUSE[lingua]}`
-        : t("mi_sobre"),
-      "/sorteio": t("web_sorteio"),
-      "/editor": t("web_editor"),
-      "/como-fazer": lingua === "pt-br" ? `${t("web_comofazer_titulo")} grátis` : t("web_comofazer_titulo"),
-      "/perguntas-frequentes": t("web_faq"),
-      "/blog": t("web_menu_blog"),
-      "/precario": t("web_precario_titulo"),
-      "/calculadora-de-rifa": t("web_calculadora"),
-      "/calendario-de-atividades": t("web_calendario_titulo"),
-      "/cartaz": t("web_cartaz_titulo"),
-      "/comentarios": t("web_comentarios"),
-      "/opiniao": t("web_op_titulo"),
-      "/reportar-problema": t("web_bug_titulo"),
-    };
-    const pagina = traduzidas[caminho] ?? FIXED_TITLES_PT[caminho] ?? "";
-    const conhecido = KNOWN_PATHS.includes(caminho) || !!GUIAS[caminho];
-    document.title = pagina
-      ? // a inicial, quando passa das 60 letras, fica sem o nome da app (como em `seo.py`)
-        caminho === "/" && `${pagina} | ${nome}`.length > 60
-        ? pagina
-        : `${pagina.replace(/…$/, "")} | ${nome}`
-      : conhecido
-        ? nome
-        : `${t("web_404_titulo")} | ${nome}`;
-  }, [caminho, t, lingua]);
+    if (caminho === "/admin") document.title = `Painel | ${nome}`;
+    else if (caminho !== "/" && !KNOWN_PATHS.includes(caminho) && !GUIAS[caminho])
+      document.title = `${t("web_404_titulo")} | ${nome}`;
+    else if (titulos?.lingua === lingua) document.title = titulos.mapa[caminho] ?? nome;
+  }, [caminho, t, lingua, titulos]);
 
   // o tipo de ecra, para as estatisticas (uma vez por separador; o painel do dono nao conta)
   useEffect(() => {

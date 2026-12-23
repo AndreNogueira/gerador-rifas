@@ -4,7 +4,7 @@ A página **Sorteio** (`/sorteio`) sorteia números de forma que **qualquer pess
 
 ## O que decide o resultado
 
-Só quatro coisas: o intervalo de números (e os que se saltam), **quantos** se sorteiam e a **semente pública**. Não há acaso escondido: com os mesmos quatro dados sai sempre o mesmo resultado.
+Só quatro coisas: o intervalo de números (e os que se saltam), **quantos** se sorteiam e o **código público do sorteio**. No algoritmo, no código e nas ligações (`s=`, `p=`) este código chama-se **semente**, o termo técnico; nos textos do site chama-se sempre «código público do sorteio» (issue #375), porque «semente» não diz nada a quem não é da área. Não há acaso escondido: com os mesmos quatro dados sai sempre o mesmo resultado.
 
 ## O algoritmo (a referência é `src/core/sorteio.py`; o browser faz o mesmo em `sorteador.ts`)
 
@@ -25,6 +25,8 @@ sorteio.sortear(1, 500, 4, "Lotaria 2026-12-24 12 34 45", ((13, 13), (100, 110))
 
 Os mesmos vetores estão em `tests/test_sorteio.py` (Python) e `src/web/frontend/src/sorteador.test.ts` (TypeScript): se um mudar, o outro tem de mudar; é assim que se garante que o site e a referência dão o mesmo.
 
+A mesma descrição, em 22 línguas e com o código Python que corre sozinho, está na secção «O que entregar à câmara» do guia `/sorteio-de-rifa-verificavel` (`src/web/guias/sorteio_metodo.py`, issue #310), para juntar ao pedido de autorização. A exigência só foi confirmada em [Lisboa](https://servicos.lisboa.pt/pedidos/detalhe/jogos-de-fortuna-ou-azar-autorizacao-de-exploracao) (visto em 2026-12-23): linguagem de programação, algoritmo e, se subsistirem dúvidas, uma simulação. O texto nunca diz que a câmara aceita.
+
 ## A semente é o que torna o sorteio honesto
 
 O algoritmo é público, por isso **quem escolhe a semente controla o resultado**. Para ninguém poder escolher uma semente que lhe dê um número favorável, a semente tem de ser algo que:
@@ -32,7 +34,7 @@ O algoritmo é público, por isso **quem escolhe a semente controla o resultado*
 - **ninguém controla** (nem quem organiza a rifa); e
 - **só se conhece depois de fechadas as vendas** (e de se saber que números foram vendidos).
 
-Fonte recomendada: a aleatoriedade pública do [drand](https://drand.love) (o botão «Usar a semente do drand» põe `drand:<ronda>:<aleatoriedade>`; para ser verificável anuncie **antes** a ronda ou a hora). **Combine a fonte da semente com os participantes antes de abrir as vendas.**
+Fonte recomendada: a aleatoriedade pública do [drand](https://drand.love) (o botão «Obter o código do drand» é o caminho principal na página e põe `drand:<ronda>:<aleatoriedade>`; para ser verificável anuncie **antes** a ronda ou a hora). **Combine a fonte do código com os participantes antes de abrir as vendas.**
 
 O site já **não recomenda a lotaria** como semente (decisão do dono, 2026-12-22, issue #304): há regulamentos municipais, como o de Lisboa, que não deixam basear os prémios nela. O campo continua a aceitar qualquer texto.
 

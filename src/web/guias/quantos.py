@@ -20,6 +20,9 @@ DADOS = {
             "Guarde a folha de controlo de vendas: na próxima edição, sabe quantos bilhetes vendeu de facto e faz melhores contas.",
         ],
         "fim": FIM["pt"],
+        "tabela": {"pergunta": "Quantos bilhetes de rifa cabem numa folha A4?", "tamanho": "Tamanho do bilhete (mm)", "galeria": "desenho da galeria",
+                   "exemplo": "{bilhetes} bilhetes a {por_folha} por folha são {folhas} folhas.",
+                   "nota": "Os valores mudam com o tamanho do bilhete, com a margem e com as marcas de corte: confirme no gerador antes de imprimir."},
     },
     "en": {
         "titulo": "How many raffle tickets and at what price",
@@ -37,6 +40,9 @@ DADOS = {
             "Keep the sales control sheet: next time you know how many tickets you actually sold and can do better sums.",
         ],
         "fim": FIM["en"],
+        "tabela": {"pergunta": "How many raffle tickets fit on an A4 sheet?", "tamanho": "Ticket size (mm)", "galeria": "gallery design",
+                   "exemplo": "{bilhetes} tickets at {por_folha} per sheet make {folhas} sheets.",
+                   "nota": "The figures change with the ticket size, the margin and the crop marks: check in the generator before printing."},
     },
     "es": {
         "titulo": "Cuántos boletos de rifa hacer y a qué precio",
@@ -54,6 +60,9 @@ DADOS = {
             "Guarde la hoja de control de ventas: la próxima vez sabrá cuántos boletos vendió de verdad y hará mejores cuentas.",
         ],
         "fim": FIM["es"],
+        "tabela": {"pergunta": "¿Cuántos boletos de rifa caben en una hoja A4?", "tamanho": "Tamaño del boleto (mm)", "galeria": "diseño de la galería",
+                   "exemplo": "{bilhetes} boletos a {por_folha} por hoja son {folhas} hojas.",
+                   "nota": "Las cifras cambian con el tamaño del boleto, el margen y las marcas de corte: compruébelo en el generador antes de imprimir."},
     },
     "fr": {
         "titulo": "Combien de billets et à quel prix",
@@ -71,6 +80,9 @@ DADOS = {
             "Gardez la feuille de suivi des ventes : la prochaine fois, vous saurez combien de billets vous avez réellement vendus.",
         ],
         "fim": FIM["fr"],
+        "tabela": {"pergunta": "Combien de billets de tombola tiennent sur une feuille A4 ?", "tamanho": "Taille du billet (mm)", "galeria": "modèle de la galerie",
+                   "exemplo": "{bilhetes} billets à {por_folha} par feuille font {folhas} feuilles.",
+                   "nota": "Les chiffres changent avec la taille du billet, la marge et les repères de coupe : vérifiez dans le générateur avant d'imprimer."},
     },
     "de": {
         "titulo": "Wie viele Lose drucken und zu welchem Preis",
@@ -88,6 +100,9 @@ DADOS = {
             "Bewahren Sie das Kontrollblatt auf: Beim nächsten Mal wissen Sie, wie viele Lose wirklich verkauft wurden.",
         ],
         "fim": FIM["de"],
+        "tabela": {"pergunta": "Wie viele Lose passen auf ein A4-Blatt?", "tamanho": "Losgröße (mm)", "galeria": "Entwurf aus der Galerie",
+                   "exemplo": "{bilhetes} Lose bei {por_folha} pro Blatt sind {folhas} Blätter.",
+                   "nota": "Die Werte ändern sich mit der Losgröße, dem Rand und den Schnittmarken: Prüfen Sie es vor dem Drucken im Generator."},
     },
     "it": {
         "titulo": "Quanti biglietti e a che prezzo",
@@ -105,6 +120,9 @@ DADOS = {
             "Conservi il foglio di controllo delle vendite: la prossima volta saprà quanti biglietti ha davvero venduto.",
         ],
         "fim": FIM["it"],
+        "tabela": {"pergunta": "Quanti biglietti della lotteria stanno in un foglio A4?", "tamanho": "Formato del biglietto (mm)", "galeria": "modello della galleria",
+                   "exemplo": "{bilhetes} biglietti a {por_folha} per foglio sono {folhas} fogli.",
+                   "nota": "I valori cambiano con il formato del biglietto, il margine e i crocini di taglio: controllate nel generatore prima di stampare."},
     },
     "nl": {
         "titulo": "Hoeveel loten maken en tegen welke prijs",
@@ -122,6 +140,9 @@ DADOS = {
             "Bewaar het controleblad van de verkoop: de volgende keer weet u hoeveel loten u echt verkocht en rekent u beter.",
         ],
         "fim": FIM["nl"],
+        "tabela": {"pergunta": "Hoeveel loten passen er op een A4-vel?", "tamanho": "Lotformaat (mm)", "galeria": "ontwerp uit de galerij",
+                   "exemplo": "{bilhetes} loten met {por_folha} per vel zijn {folhas} vellen.",
+                   "nota": "De aantallen veranderen met het lotformaat, de marge en de snijtekens: controleer het in de generator voordat u afdrukt."},
     },
     "pl": {
         "titulo": "Ile losów zrobić i w jakiej cenie",
@@ -139,6 +160,9 @@ DADOS = {
             "Zachowaj arkusz kontrolny sprzedaży: następnym razem będziesz wiedzieć, ile losów naprawdę sprzedano.",
         ],
         "fim": FIM["pl"],
+        "tabela": {"pergunta": "Ile losów mieści się na arkuszu A4?", "tamanho": "Rozmiar losu (mm)", "galeria": "projekt z galerii",
+                   "exemplo": "Liczba losów: {bilhetes}, na arkuszu: {por_folha}, czyli arkuszy: {folhas}.",
+                   "nota": "Wartości zależą od rozmiaru losu, marginesu i znaczników cięcia: sprawdź w generatorze przed drukiem."},
     },
     "sv": {
         "titulo": "Hur många lotter och till vilket pris",
@@ -156,6 +180,9 @@ DADOS = {
             "Spara kontrollbladet för försäljningen: nästa gång vet du hur många lotter som faktiskt såldes.",
         ],
         "fim": FIM["sv"],
+        "tabela": {"pergunta": "Hur många lotter får plats på ett A4-ark?", "tamanho": "Lottstorlek (mm)", "galeria": "design från galleriet",
+                   "exemplo": "{bilhetes} lotter med {por_folha} per ark blir {folhas} ark.",
+                   "nota": "Siffrorna ändras med lottstorlek, marginal och skärmärken: kontrollera i generatorn innan du skriver ut."},
     },
     "cs": {
         "titulo": "Kolik losů vytisknout a za jakou cenu",
@@ -173,6 +200,9 @@ DADOS = {
             "Uschovejte kontrolní list prodeje: příště budete vědět, kolik losů se skutečně prodalo.",
         ],
         "fim": FIM["cs"],
+        "tabela": {"pergunta": "Kolik losů se vejde na list A4?", "tamanho": "Rozměr losu (mm)", "galeria": "návrh z galerie",
+                   "exemplo": "Losů: {bilhetes}, na list: {por_folha}, celkem listů: {folhas}.",
+                   "nota": "Hodnoty se mění podle rozměru losu, okraje a ořezových značek: před tiskem je ověřte v generátoru."},
     },
     "ro": {
         "titulo": "Câte bilete de tombolă faci și la ce preț",
@@ -190,6 +220,9 @@ DADOS = {
             "Păstrează fișa de control a vânzărilor: data viitoare vei ști câte bilete s-au vândut cu adevărat.",
         ],
         "fim": FIM["ro"],
+        "tabela": {"pergunta": "Câte bilete de tombolă încap pe o foaie A4?", "tamanho": "Dimensiunea biletului (mm)", "galeria": "model din galerie",
+                   "exemplo": "{bilhetes} de bilete, câte {por_folha} pe foaie, înseamnă {folhas} de foi.",
+                   "nota": "Valorile se schimbă în funcție de dimensiunea biletului, de margine și de semnele de tăiere: verifică în generator înainte de tipărire."},
     },
     "el": {
         "titulo": "Πόσα λαχνά να φτιάξετε και σε ποια τιμή",
@@ -207,6 +240,9 @@ DADOS = {
             "Κρατήστε το φύλλο ελέγχου πωλήσεων: την επόμενη φορά θα ξέρετε πόσα λαχνά πουλήσατε πραγματικά.",
         ],
         "fim": FIM["el"],
+        "tabela": {"pergunta": "Πόσοι λαχνοί χωράνε σε ένα φύλλο A4;", "tamanho": "Μέγεθος λαχνού (mm)", "galeria": "σχέδιο της συλλογής",
+                   "exemplo": "{bilhetes} λαχνοί με {por_folha} ανά φύλλο κάνουν {folhas} φύλλα.",
+                   "nota": "Οι τιμές αλλάζουν με το μέγεθος του λαχνού, το περιθώριο και τα σημάδια κοπής: ελέγξτε στη γεννήτρια πριν εκτυπώσετε."},
     },
     "ru": {
         "titulo": "Сколько билетов лотереи и по какой цене",
@@ -224,6 +260,9 @@ DADOS = {
             "Сохраните контрольный лист продаж: в следующий раз вы будете знать, сколько билетов реально продано.",
         ],
         "fim": FIM["ru"],
+        "tabela": {"pergunta": "Сколько лотерейных билетов помещается на листе A4?", "tamanho": "Размер билета (мм)", "galeria": "макет из галереи",
+                   "exemplo": "Билетов: {bilhetes}, на листе: {por_folha}, всего листов: {folhas}.",
+                   "nota": "Значения зависят от размера билета, полей и меток реза: проверьте в генераторе перед печатью."},
     },
     "tr": {
         "titulo": "Kaç çekiliş bileti yapılmalı, hangi fiyata",
@@ -241,6 +280,9 @@ DADOS = {
             "Satış kontrol çizelgesini saklayın: bir dahaki sefere gerçekte kaç bilet sattığınızı bilirsiniz.",
         ],
         "fim": FIM["tr"],
+        "tabela": {"pergunta": "Bir A4 sayfasına kaç çekiliş bileti sığar?", "tamanho": "Bilet boyutu (mm)", "galeria": "galeri tasarımı",
+                   "exemplo": "Sayfa başına {por_folha} biletle {bilhetes} bilet {folhas} sayfa eder.",
+                   "nota": "Değerler bilet boyutuna, kenar boşluğuna ve kesim işaretlerine göre değişir: yazdırmadan önce oluşturucuda kontrol edin."},
     },
     "zh": {
         "titulo": "抽奖券印多少张、定什么价",
@@ -258,6 +300,9 @@ DADOS = {
             "保存好销售登记表：下一次您就知道实际卖出了多少张，算得更准。",
         ],
         "fim": FIM["zh"],
+        "tabela": {"pergunta": "一张A4纸能排多少张抽奖券？", "tamanho": "抽奖券尺寸（mm）", "galeria": "图库模板",
+                   "exemplo": "{bilhetes}张抽奖券，每页{por_folha}张，共{folhas}页。",
+                   "nota": "数值会随抽奖券尺寸、页边距和裁切标记而变化：打印前请在生成器中确认。"},
     },
     "ja": {
         "titulo": "抽選券は何枚、いくらで作るか",
@@ -275,6 +320,9 @@ DADOS = {
             "販売の管理シートを保管しましょう。次回、実際に何枚売れたかが分かり、計算が正確になります。",
         ],
         "fim": FIM["ja"],
+        "tabela": {"pergunta": "A4用紙1枚に抽選券は何枚入りますか？", "tamanho": "抽選券のサイズ（mm）", "galeria": "ギャラリーのデザイン",
+                   "exemplo": "{bilhetes}枚の抽選券は、1枚の用紙に{por_folha}枚なら{folhas}枚になります。",
+                   "nota": "枚数は抽選券のサイズ、余白、トンボによって変わります。印刷する前にジェネレーターで確認してください。"},
     },
     "ko": {
         "titulo": "응모권은 몇 장, 얼마로 만들까",
@@ -292,6 +340,9 @@ DADOS = {
             "판매 관리 시트를 보관하세요. 다음에는 실제로 몇 장이 팔렸는지 알아 더 정확히 계산할 수 있습니다.",
         ],
         "fim": FIM["ko"],
+        "tabela": {"pergunta": "A4 용지 한 장에 추첨권이 몇 장 들어가나요?", "tamanho": "추첨권 크기(mm)", "galeria": "갤러리 디자인",
+                   "exemplo": "추첨권 {bilhetes}장을 한 장에 {por_folha}장씩 넣으면 용지 {folhas}장입니다.",
+                   "nota": "수치는 추첨권 크기, 여백, 재단선에 따라 달라집니다. 인쇄하기 전에 생성기에서 확인하세요."},
     },
     "hi": {
         "titulo": "कितने रैफ़ल टिकट बनाएँ और किस दाम पर",
@@ -309,6 +360,9 @@ DADOS = {
             "बिक्री का नियंत्रण पत्रक रखें: अगली बार पता होगा कि सच में कितने टिकट बिके और हिसाब बेहतर होगा।",
         ],
         "fim": FIM["hi"],
+        "tabela": {"pergunta": "एक A4 शीट पर कितने रैफ़ल टिकट आते हैं?", "tamanho": "टिकट का आकार (mm)", "galeria": "गैलरी का डिज़ाइन",
+                   "exemplo": "{bilhetes} टिकट, हर शीट पर {por_folha}, यानी {folhas} शीट।",
+                   "nota": "ये आँकड़े टिकट के आकार, हाशिये और कटाई के निशानों के साथ बदलते हैं: छापने से पहले जनरेटर में जाँच लें।"},
     },
     "ca": {
         "titulo": "Quantes butlletes de rifa fer i a quin preu",
@@ -326,6 +380,9 @@ DADOS = {
             "Deseu el full de control de vendes: la propera vegada sabreu quantes butlletes heu venut de debò.",
         ],
         "fim": FIM["ca"],
+        "tabela": {"pergunta": "Quantes butlletes de rifa caben en un full A4?", "tamanho": "Mida de la butlleta (mm)", "galeria": "disseny de la galeria",
+                   "exemplo": "{bilhetes} butlletes a {por_folha} per full són {folhas} fulls.",
+                   "nota": "Les xifres canvien amb la mida de la butlleta, el marge i les marques de tall: comproveu-ho al generador abans d'imprimir."},
     },
     "uk": {
         "titulo": "Скільки квитків лотереї і за якою ціною",
@@ -343,6 +400,9 @@ DADOS = {
             "Збережіть контрольний аркуш продажів: наступного разу ви знатимете, скільки квитків справді продано.",
         ],
         "fim": FIM["uk"],
+        "tabela": {"pergunta": "Скільки лотерейних квитків вміщується на аркуші A4?", "tamanho": "Розмір квитка (мм)", "galeria": "макет із галереї",
+                   "exemplo": "Квитків: {bilhetes}, на аркуші: {por_folha}, усього аркушів: {folhas}.",
+                   "nota": "Значення залежать від розміру квитка, полів і міток різу: перевірте в генераторі перед друком."},
     },
     "id": {
         "titulo": "Berapa tiket undian yang dibuat dan harganya",
@@ -360,6 +420,9 @@ DADOS = {
             "Simpan lembar kontrol penjualan: lain kali Anda tahu berapa tiket yang benar-benar terjual dan menghitung lebih baik.",
         ],
         "fim": FIM["id"],
+        "tabela": {"pergunta": "Berapa tiket undian yang muat di selembar A4?", "tamanho": "Ukuran tiket (mm)", "galeria": "desain galeri",
+                   "exemplo": "{bilhetes} tiket dengan {por_folha} per lembar menjadi {folhas} lembar.",
+                   "nota": "Angkanya berubah menurut ukuran tiket, margin, dan tanda potong: periksa di generator sebelum mencetak."},
     },
     "vi": {
         "titulo": "Nên làm bao nhiêu vé bốc thăm, giá bao nhiêu",
@@ -377,5 +440,8 @@ DADOS = {
             "Giữ phiếu kiểm soát bán hàng: lần sau bạn biết thực tế bán được bao nhiêu vé và tính chính xác hơn.",
         ],
         "fim": FIM["vi"],
+        "tabela": {"pergunta": "Một tờ A4 xếp được bao nhiêu vé bốc thăm?", "tamanho": "Kích thước vé (mm)", "galeria": "mẫu trong thư viện",
+                   "exemplo": "{bilhetes} vé, mỗi tờ {por_folha} vé, là {folhas} tờ.",
+                   "nota": "Con số thay đổi theo kích thước vé, lề và dấu cắt: hãy kiểm tra trong trình tạo trước khi in."},
     },
 }

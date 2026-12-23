@@ -2,12 +2,33 @@
 import { vi } from "vitest";
 import type { Campos, Sessao, Trabalho } from "./api";
 
-/** O `<title>` de "/criar" (`/api/titulo-inicial`): o mesmo texto rico que o servidor já põe no HTML estático (`seo.ROTAS["/criar"]`,
- * fora de `TEXTOS`/`/api/textos` de propósito — ver `seo_textos.py`). A página inicial "/" (a landing, desde o B5b) já usa o título
- * normal, em `TEXTOS` (`web_lp_nome`). */
-export const TITULO_INICIAL: Record<string, string> = {
-  pt: "Gerador de Rifas: bilhetes numerados em PDF do seu Canva",
-  en: "Raffle Generator: numbered raffle tickets as PDF from Canva",
+/** Os `<title>` do servidor (`/api/titulos`, ver `seo.titulos`): só os caminhos que os testes visitam. */
+export const TITULOS: Record<string, Record<string, string>> = {
+  pt: {
+    ...Object.fromEntries(
+      (
+        [
+          ["/tutorial", "Tutorial — Passo a passo"],
+          ["/sobre", "Acerca de — Gratuito e privado"],
+          ["/sorteio", "Sorteio"],
+          ["/changelog", "Changelog"],
+          ["/comentarios", "Comentários"],
+          ["/cartaz", "Cartaz da festa"],
+          ["/calendario-de-atividades", "Calendário de atividades"],
+          ["/perguntas-frequentes", "Perguntas frequentes"],
+          ["/glossario-de-rifas", "Glossário de termos da rifa"],
+          ["/termos", "Página termos"],
+          ["/blog", "Blog"],
+          ["/blog-em-breve", "O blog está a chegar"],
+          ["/como-fazer", "Como fazer uma rifa: guias passo a passo"],
+          ["/rifas-para-escolas", "Como fazer uma rifa para a escola"],
+        ] as const
+      ).map(([caminho, nome]) => [caminho, `${nome} | Gerador de Rifas`]),
+    ),
+    "/": "Bilhetes de rifa numerados, prontos a imprimir | Gerador de Rifas",
+    "/criar": "Gerador de Rifas: bilhetes numerados em PDF do seu Canva",
+  },
+  en: { "/criar": "Raffle Generator: numbered raffle tickets as PDF from Canva" },
 };
 
 export const TEXTOS: Record<string, Record<string, string>> = {
@@ -34,21 +55,25 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_sorteio: "Sorteio",
     web_sorteio_intro: "Sorteie números de forma verificável.",
     web_sorteio_quantos: "Quantos números sortear",
-    web_sorteio_semente: "Semente pública",
-    web_sorteio_semente_dica: "Escreva algo que ninguém controla.",
+    web_sorteio_semente: "Código público do sorteio",
+    web_sorteio_semente_dica:
+      "Um código que ninguém escolhe. Com ele, qualquer pessoa repete o sorteio e confirma o vencedor. Depois de fechar as vendas, à hora que anunciou, carregue no botão para o obter do drand, uma fonte pública de números ao acaso. Em alternativa, escreva à mão um código que ninguém controle.",
     web_sorteio_sortear: "Sortear",
     web_sorteio_resultado: "Números sorteados, pela ordem em que saíram",
-    web_sorteio_drand: "Usar a semente do drand",
-    web_sorteio_drand_erro: "Não foi possível obter a semente do drand.",
+    web_sorteio_drand: "Obter o código do drand",
+    web_sorteio_drand_erro: "Não foi possível obter o código do drand. Tente outra vez ou escreva um à mão.",
     web_sorteio_como: "Para verificar, repita o sorteio com os mesmos dados.",
     web_sorteio_ler_voz: "Ler em voz alta",
+    web_sorteio_partilhar: "Partilhar resultado",
+    web_sorteio_partilhar_texto: "Números sorteados: {numeros}. Confirme aqui:",
     web_sorteio_erro_numeros:
       "Escolha um intervalo válido (até {max} números) e quantos sortear (de 1 a {quantos}).",
-    web_sorteio_erro_semente: "Escreva a semente pública (até {max} caracteres).",
-    web_sorteio_premios: "Vários prémios, cada um com a sua semente",
-    web_sorteio_premio_semente: "Semente do prémio {n}",
+    web_sorteio_erro_semente:
+      "Falta o código público do sorteio: use o botão do drand ou escreva-o (até {max} caracteres).",
+    web_sorteio_premios: "Vários prémios, cada um com o seu código",
+    web_sorteio_premio_semente: "Código público do prémio {n}",
     web_sorteio_premio_mais: "Acrescentar prémio",
-    web_sorteio_premio_vazio: "Escreva a semente de cada prémio (até {max}).",
+    web_sorteio_premio_vazio: "Falta o código público de algum prémio (até {max} prémios).",
     err_saltar: "«Saltar»: escreva números ou intervalos separados por vírgulas.",
     web_cor_numeros: "Cor dos números",
     web_qr: "Código QR de verificação em cada bilhete",
@@ -163,6 +188,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_precario_nome_artigo: "Nome do artigo",
     web_precario_escolhidos: "Preços ({n} artigos)",
     web_precario_preco: "Preço",
+    err_precario_preco: "«{car}» não é um preço válido. Escreva, por exemplo, 1,50.",
     web_precario_tirar: "Tirar",
     web_precario_dica_preco: "Sem preço, fica um traço.",
     web_precario_moeda: "País e moeda",
@@ -217,6 +243,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_precario_imagem: "Descarregar imagem",
     web_precario_vazio: "Escolha pelo menos um artigo.",
     web_precario_recomecar: "Recomeçar",
+    web_confirmar_apagar: "Isto apaga tudo o que pôs nesta página e não se pode desfazer. Quer continuar?",
     web_precario_a_desenhar: "A desenhar…",
     web_precario_preco_categoria: "Preço da categoria",
     web_comofazer_titulo: "Como fazer uma rifa: guias passo a passo",
@@ -294,6 +321,10 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_editor_partilhar: "Partilhar por ligação",
     web_editor_partilha_ok: "Ligação copiada. O desenho fica guardado 90 dias (sem imagens).",
     web_editor_ligacao_invalida: "Esta ligação já não existe ou o desenho expirou.",
+    web_partilha_guardado:
+      "Isto veio de uma ligação que abriu. O que estava a preparar ficou guardado neste browser.",
+    web_partilha_voltar: "Voltar ao meu",
+    web_partilha_ficar: "Ficar com este",
     web_editor_imagem_invalida: "Imagem inválida: use um PNG ou JPG até 1 MB.",
     web_editor_intro: "Desenhe a sua rifa sem o Canva.",
     web_editor_texto: "Texto",
@@ -301,6 +332,13 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_editor_linha: "Linha",
     web_editor_numero: "Número 0001",
     web_editor_modelo: "Começar com um modelo",
+    web_editor_elementos: "Elementos da rifa",
+    web_editor_ex_titulo: "TÍTULO DA RIFA",
+    web_editor_ex_local: "Associação · Local do evento",
+    web_editor_ex_premio_1: "1.º Prémio: …",
+    web_editor_ex_premio_2: "2.º Prémio: …",
+    web_editor_ex_sorteio: "Sorteio: dd/mm/aaaa",
+    web_editor_ex_numero: "Nº",
     web_editor_cor: "Cor",
     web_editor_contorno: "Contorno",
     web_editor_tamanho: "Tamanho",
@@ -338,11 +376,13 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     mi_sobre: "Acerca de…",
     c1_titulo: "Template (PDF)",
     c1_placeholder: "PDF do Canva",
+    c1_vazio: "Escolha o PDF do template.",
     c1_analisar: "A analisar o template…",
     c2_titulo: "Algarismos (obrigatório)",
     c2_titulo_sem_obrigatorio: "Algarismos",
     c2_placeholder: "PDF, PNG ou JPG",
     c2_analisar: "A analisar os algarismos…",
+    c2_precisa: "✖ Escolha um ficheiro com os algarismos 0–9, na mesma letra dos números do template.",
     c2_ajuda: "Como criar este ficheiro?",
     c3_titulo: "Números",
     c4_titulo: "Destino",
@@ -541,6 +581,8 @@ export class ServidorFalso {
   cartaoVencedorErro = "";
   /** Se preenchido, a ficha de encomenda (B11.6) responde 422 com este texto. */
   fichaErro = "";
+  /** Se preenchido, ir buscar os ficheiros da sessão (para «Os meus guardados») responde 429 com este texto. */
+  ficheirosErro = "";
   valesErro = "";
   /** Se preenchido, as etiquetas numeradas respondem 422 com este texto (pré-visualização e «usar»). */
   numeradasErro = "";
@@ -886,11 +928,39 @@ export class ServidorFalso {
                 ? "Como fazer o preçário de uma festa"
                 : "Como fazer uma rifa para a associação",
         intro: "Uma introdução de teste.",
-        passos: [1, 2, 3, 4, 5].map((n) => ({ titulo: `Passo ${n}`, texto: `O texto do passo ${n}.` })),
+        passos: [1, 2, 3, 4, 5].map((n) => ({
+          titulo: `Passo ${n}`,
+          texto:
+            nome === "escolas" && n === 5 ? "Use a página «{sorteio:Sorteio}»." : `O texto do passo ${n}.`,
+        })),
+        ligacoes: { sorteio: { nome: "Sorteio", caminho: "/sorteio" } },
         dicas: ["Dica 1", "Dica 2", "Dica 3"],
         fim: "O serviço é gratuito.",
+        metodo:
+          nome === "sorteio"
+            ? {
+                titulo: "O que entregar à câmara",
+                intro: "Esta exigência só foi confirmada em Lisboa.",
+                dados: "Junte os dados do seu sorteio.",
+                linguagem: "Linguagem de programação: TypeScript.",
+                passos: ["Um.", "Dois.", "Três.", "Quatro."],
+                exemplo: "Saem, por esta ordem: 29, 38, 74.",
+                codigo: 'print(sortear(1, 100, 3, "semente-um"))',
+                ligacao: "/sorteio?de=1&ate=100&n=3&s=semente-um",
+              }
+            : null,
         data_modificacao: "2026-11-27",
         frase_limite: "",
+        tabela:
+          nome === "quantos"
+            ? {
+                pergunta: "Quantos bilhetes de rifa cabem numa folha A4?",
+                cabecalho: ["Tamanho do bilhete (mm)", "Margem (mm)", "Rifas por folha"],
+                linhas: [["189 × 54 (desenho da galeria)", "5", "5"]],
+                exemplo: "500 bilhetes a 5 por folha são 100 folhas.",
+                nota: "Os valores mudam com a margem.",
+              }
+            : null,
       });
     }
     if (url === "/api/glossario")
@@ -911,6 +981,7 @@ export class ServidorFalso {
             pergunta: "Os meus ficheiros ficam guardados?",
             resposta: "Não para sempre: só numa sessão temporária.",
           },
+          { pergunta: "Como numerar no Canva?", resposta: "Escreva 0001.", id: "numerar-canva" },
         ],
       });
     if (url === "/api/blog")
@@ -954,8 +1025,8 @@ export class ServidorFalso {
           { codigo: "en", nome: "English" },
         ],
       });
-    if (url === "/api/titulo-inicial")
-      return this.responder({ titulo: TITULO_INICIAL[cab["X-Lingua"] ?? "pt"] ?? TITULO_INICIAL.pt });
+    if (url === "/api/titulos")
+      return this.responder({ titulos: TITULOS[cab["X-Lingua"] ?? "pt"] ?? TITULOS.pt });
     const t = /^\/api\/textos\/(\w+)$/.exec(url);
     if (t?.[1])
       return TEXTOS[t[1]]
@@ -968,6 +1039,18 @@ export class ServidorFalso {
       if (!this.sessoes.get(fm[1])) return this.responder({ detail: "Sessão expirada", tipo: "erro" }, 404);
       if (this.fichaErro) return this.responder({ detail: this.fichaErro, tipo: "aviso" }, 422);
       return Promise.resolve(new Response(new Blob(["%PDF"]), { status: 200 }));
+    }
+
+    const fs = /^\/api\/sessoes\/([^/?]+)\/ficheiro\/(template|algarismos)$/.exec(url);
+    if (fs?.[1]) {
+      if (this.ficheirosErro) return this.responder({ detail: this.ficheirosErro, tipo: "aviso" }, 429);
+      const f = this.sessoes.get(fs[1])?.[fs[2] as "template" | "algarismos"];
+      if (!f) return this.responder({ detail: "Sessão expirada", tipo: "erro" }, 404);
+      if (f.estado !== "ok") return this.responder(null, 204);
+      const cabecalhos = {
+        "Content-Disposition": `attachment; filename="x"; filename*=UTF-8''${encodeURIComponent(f.nome)}`,
+      };
+      return Promise.resolve(new Response(`bytes de ${f.nome}`, { status: 200, headers: cabecalhos }));
     }
 
     const m = /^\/api\/sessoes\/([^/?]+)(?:\/(\w+))?(?:\?.*)?$/.exec(url);

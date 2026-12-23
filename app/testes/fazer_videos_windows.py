@@ -332,7 +332,7 @@ def cena_editor(a, g, T):
     j = abrir(a, "editor", extras.EditorTemplates, "960x600+150+70")
     esperar(a, lambda: j._foto is not None, 8)
     g.segundos(2.4, T("Começa com um modelo de rifa com talão", "It starts with a sample ticket with a stub"))
-    titulo = next(e for e in j.m.elementos if e.texto == "TÍTULO DA RIFA")
+    titulo = next(e for e in j.m.elementos if e.texto == i18n.t("web_editor_ex_titulo"))
     x0, y0, x1, y1 = j.m.caixa(titulo.id)
     px, py = j._px((x0 + x1) / 2, (y0 + y1) / 2)
     j.tela.event_generate("<ButtonPress-1>", x=int(px), y=int(py))

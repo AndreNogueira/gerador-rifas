@@ -708,8 +708,8 @@ const CENAS: Cena[] = [
       await legenda(
         page,
         T(
-          "A semente pública: algo que ninguém controla, como a aleatoriedade do drand",
-          "The public seed: something nobody controls, like drand's randomness",
+          "O código público do sorteio: algo que ninguém controla, como a aleatoriedade do drand",
+          "The public draw code: something nobody controls, like drand's randomness",
         ),
         1200,
       );
@@ -788,7 +788,7 @@ const CENAS: Cena[] = [
       await clicar(page, page.getByTestId("sorteio-modo-premios"));
       await legenda(
         page,
-        T("Vários prémios, cada um com a sua semente", "Multiple prizes, each with its own seed"),
+        T("Vários prémios, cada um com o seu código", "Multiple prizes, each with its own code"),
         2400,
       );
       await escrever(page, page.getByTestId("sorteio-premio-0-semente"), T("1-premio-2026", "1-prize-2026"));
@@ -797,8 +797,8 @@ const CENAS: Cena[] = [
       await legenda(
         page,
         T(
-          "O 1.º e o 2.º prémio, cada um com a sua própria semente",
-          "The 1st and 2nd prize, each with its own seed",
+          "O 1.º e o 2.º prémio, cada um com o seu próprio código",
+          "The 1st and 2nd prize, each with its own code",
         ),
         2600,
       );

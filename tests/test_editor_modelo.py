@@ -3,7 +3,7 @@ Tudo sem janelas; o que se valida e desenha é `core.editor`."""
 import pytest
 
 import core
-from core import editor, editor_modelo, galeria
+from core import editor, editor_modelo, galeria, i18n, letras
 from core.editor_modelo import Modelo
 
 
@@ -35,6 +35,26 @@ def test_o_modelo_de_partida_e_valido_e_o_motor_aceita_o_template(tmp_path):
     pdf = tmp_path / "t.pdf"
     pdf.write_bytes(editor.criar_template(m.desenho()))
     assert core.preparar(pdf, algarismos).info.n_numeros == {1: 2}
+
+
+TEXTOS_EM_PORTUGUES = {"TÍTULO DA RIFA", "Associação · Local do evento", "1.º Prémio: …", "2.º Prémio: …", "Sorteio: dd/mm/aaaa"}
+
+
+@pytest.mark.parametrize("lingua", list(i18n.LINGUAS))
+def test_o_modelo_sai_na_lingua_em_uso_com_letra_no_pdf_e_sem_sobreposicoes(lingua):
+    with i18n.com_lingua(lingua):
+        m = Modelo()
+        novo = m.por_id(m.adicionar("texto"))
+    textos = [e.texto for e in m.elementos if e.tipo == "texto"]
+    assert len(textos) == 7 and not any(letras.em_falta(x) for x in textos)
+    if lingua not in ("pt", "pt-br"):
+        assert not TEXTOS_EM_PORTUGUES & set(textos)
+    if lingua == "hi":                                                    # sem letra no PDF: em inglês
+        assert "RAFFLE TITLE" in textos and novo.texto == "Text"
+    assert editor.criar_template(m.desenho()).startswith(b"%PDF")
+    titulo, *_, rotulo, _novo = (e for e in m.elementos if e.tipo == "texto")
+    principal = next(e for e in m.elementos if e.tipo == "numero")
+    assert m.caixa(titulo.id)[2] < m.caixa(rotulo.id)[0] and m.caixa(rotulo.id)[2] <= m.caixa(principal.id)[0] + 0.5
 
 
 def test_desfazer_e_refazer_repoem_o_estado_e_um_novo_passo_apaga_o_refazer(m):

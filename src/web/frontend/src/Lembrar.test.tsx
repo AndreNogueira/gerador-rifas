@@ -70,6 +70,7 @@ describe("lembrar o ficheiro dos algarismos (F4)", () => {
     await userEvent.upload(t("upload-algarismos"), ficheiro("digitos.png", "image/png"));
     await waitFor(async () => expect(await lerAlgarismos()).not.toBeNull());
     await userEvent.click(t("limpar"));
+    await userEvent.click(await screen.findByTestId("dialogo-ok"));
     await waitFor(async () => expect(await lerAlgarismos()).toBeNull());
   });
 });

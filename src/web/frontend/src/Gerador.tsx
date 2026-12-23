@@ -4,16 +4,16 @@ import { api, ErroApi, ErroRede } from "./api";
 import { ConviteComentario, jaConvidou } from "./Convite";
 import { CartaoAlgarismos, CartaoDestino, CartaoNumeros, CartaoTemplate } from "./cartoes";
 import { Donativo } from "./Donativo";
-import { ESPERA_PREVIA_MS, guardarBlob, nomeSeguro } from "./descarga";
+import { ESPERA_PREVIA_MS, guardarBlob, nomeSeguro, useUmPedidoPorBotao } from "./descarga";
 import { useDialogos } from "./dialogos";
-import { ligacaoDosCampos } from "./formulario";
+import { type Formulario, ligacaoDosCampos, PADRAO } from "./formulario";
 import { OutrosGuias } from "./IndiceGuias";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
 import { MensagemComprador } from "./MensagemComprador";
 import { MeusGuardados } from "./MeusGuardados";
 import { Partilhar } from "./Partilhar";
-import { Ligacao } from "./rota";
+import { enderecoPublico, Ligacao } from "./rota";
 import { aCorrer, chaveDaPrevia, useSessao } from "./sessao";
 
 const TOPICO_ALGARISMOS = 3; // posição de «2 Algarismos» na lista do tutorial (core.tutorial.TOPICO_ALGARISMOS)
@@ -22,13 +22,14 @@ interface Props {
   campos: Campos;
   calculo: Calculo | null;
   mudar: (c: keyof Campos, v: string) => void;
+  repor: Formulario["repor"];
   reiniciar: () => void;
   /** O `DONATIVO_URL` do servidor: vazio = nada de donativo. */
   donativoUrl?: string;
 }
 
 /** O ecrã principal: os 4 passos, as ações, o registo e o visor (o mesmo da janela da app Windows). */
-export function Gerador({ campos, calculo, mudar, reiniciar, donativoUrl = "" }: Props) {
+export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl = "" }: Props) {
   const { t } = useI18n();
   const s = useSessao();
   const [expandido, setExpandido] = useState(false);
@@ -93,11 +94,10 @@ export function Gerador({ campos, calculo, mudar, reiniciar, donativoUrl = "" }:
             <Acoes
               campos={campos}
               calculo={calculo}
-              mudar={mudar}
+              repor={repor}
               donativoUrl={donativoUrl}
               aoLimpar={async () => {
-                await s.limpar();
-                reiniciar();
+                if (await s.limpar()) reiniciar(); // se falhou, os campos ficam como estavam
               }}
             />
           </div>
@@ -139,18 +139,19 @@ export function Gerador({ campos, calculo, mudar, reiniciar, donativoUrl = "" }:
 function Acoes({
   campos,
   calculo,
-  mudar,
+  repor,
   donativoUrl,
   aoLimpar,
 }: {
   campos: Campos;
   calculo: Calculo | null;
-  mudar: (c: keyof Campos, v: string) => void;
+  repor: Formulario["repor"];
   donativoUrl: string;
   aoLimpar: () => Promise<void>;
 }) {
   const { t } = useI18n();
-  const { aviso } = useDialogos();
+  const { aviso, confirmar } = useDialogos();
+  const { correr, estado } = useUmPedidoPorBotao();
   const s = useSessao();
   const sessao = s.sessao;
   const a_gerar = aCorrer(sessao);
@@ -166,8 +167,16 @@ function Acoes({
       else throw e;
     }
   };
+  /** «Limpar tudo» só pergunta quando há alguma coisa a perder: um ficheiro, um trabalho ou um campo mudado. */
+  const limparTudo = async () => {
+    const mexido =
+      !!(sessao?.template.nome || sessao?.algarismos.nome || sessao?.logotipo || s.algarismosLembrados) ||
+      (Object.keys(PADRAO) as (keyof Campos)[]).some((k) => campos[k] !== PADRAO[k]);
+    if (mexido && !(await confirmar(t("web_confirmar_apagar"), t("limpar")))) return;
+    await aoLimpar();
+  };
   const copiarLigacao = async () => {
-    const ligacao = ligacaoDosCampos(campos, `${window.location.origin}/criar`);
+    const ligacao = ligacaoDosCampos(campos, enderecoPublico("/criar"));
     try {
       await navigator.clipboard.writeText(ligacao);
       aviso(t("web_ligacao_copiada"), "aviso");
@@ -211,7 +220,7 @@ function Acoes({
           type="button"
           className="texto"
           disabled={a_gerar || !sessao || s.ocupado !== null}
-          onClick={() => void aoLimpar()}
+          onClick={() => void limparTudo()}
           data-testid="limpar"
         >
           <Icone nome="lixo" />
@@ -229,7 +238,8 @@ function Acoes({
         <button
           type="button"
           className="texto"
-          onClick={() => void exportar(() => api.listaCsv(campos), "csv")}
+          {...estado("csv")}
+          onClick={() => void correr("csv", () => exportar(() => api.listaCsv(campos), "csv"))}
           data-testid="exportar-csv"
         >
           <Icone nome="descarregar" />
@@ -238,7 +248,10 @@ function Acoes({
         <button
           type="button"
           className="texto"
-          onClick={() => void exportar(() => api.folhaDeControlo(campos), "pdf", "Controlo - ")}
+          {...estado("controlo")}
+          onClick={() =>
+            void correr("controlo", () => exportar(() => api.folhaDeControlo(campos), "pdf", "Controlo - "))
+          }
           data-testid="exportar-controlo"
         >
           <Icone nome="descarregar" />
@@ -248,11 +261,14 @@ function Acoes({
           type="button"
           className="texto"
           disabled={!sessao}
+          {...estado("ficha")}
           onClick={() =>
-            void exportar(
-              () => api.fichaEncomendaPdf(sessao?.sessao ?? "", campos),
-              "pdf",
-              "Ficha de encomenda - ",
+            void correr("ficha", () =>
+              exportar(
+                () => api.fichaEncomendaPdf(sessao?.sessao ?? "", campos),
+                "pdf",
+                "Ficha de encomenda - ",
+              ),
             )
           }
           data-testid="exportar-ficha"
@@ -269,7 +285,7 @@ function Acoes({
           <Icone nome="whatsapp" />
           {t("web_msg_comprador_botao")}
         </button>
-        <MeusGuardados campos={campos} mudar={mudar} />
+        <MeusGuardados campos={campos} repor={repor} />
       </div>
       {mostrarMsg && <MensagemComprador />}
       <progress value={progresso} max={1} data-testid="progresso" aria-label={t("gerar")} />

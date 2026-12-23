@@ -1,4 +1,5 @@
 """SEO: <head> por rota, texto estatico para robos, robots.txt, sitemap.xml, 404 a serio e o que nao deve ser indexado."""
+import html
 import json
 import re
 from pathlib import Path
@@ -455,7 +456,7 @@ def test_robots_txt_abre_o_que_as_paginas_pedem_para_se_desenhar_e_nada_de_sesso
     """Issue #317: sem estes pedidos o `/precario`, o `/tutorial` e os textos legais ficavam vazios para quem respeita o robots.txt."""
     robots = publico.get("/robots.txt").text
     for caminho in ("/api/tutorial", "/api/tutorial/recorte/pt/vazio/topo.png", "/api/pagina/termos", "/api/changelog",
-                    "/api/precario/catalogo?mes=12", "/api/cartaz/catalogo", "/api/titulo-inicial", "/api/publico", "/api/linguas",
+                    "/api/precario/catalogo?mes=12", "/api/cartaz/catalogo", "/api/titulos", "/api/publico", "/api/linguas",
                     "/api/textos/pt", "/api/guia/escolas", "/api/guias", "/api/glossario", "/api/faq"):
         assert _o_robo_pode(robots, caminho), caminho
     for caminho in ("/api/sessoes", "/api/sessoes/abc", "/api/sessoes/abc/previa.pdf", "/api/admin/estado", "/api/admin/entrar",
@@ -553,3 +554,110 @@ def test_o_pedido_de_chave_do_agents_md_e_o_que_as_rotas_fazem(publico):
     dada = publico.post("/api/v1/signup/claim", json=segredo)
     assert dada.status_code == 200 and dada.json()["api_key"].startswith("rk_")           # «returns the key a single time»
     assert publico.post("/api/v1/signup/claim", json=segredo).status_code == 404
+
+
+def test_o_botao_dos_guias_leva_ao_gerador():
+    """#279: o botao principal de um guia por publico vai para `/criar` (com o prefixo da lingua) e diz o que faz."""
+    for lg, destino in (("pt", "/criar"), ("en", "/en/criar")):
+        html_ = seo.ROTAS["/rifas-para-escolas"].corpo(lg)
+        assert f'<a href="{destino}">{i18n.traduzir("web_lp_cta", lg)}</a>' in html_
+
+
+def test_a_tabela_de_bilhetes_por_folha_tem_os_valores_do_motor(cliente):
+    """#308: cada valor da tabela do guia «quantos» e o que o motor calcula para essa rifa numa folha A4, e esta no HTML inicial."""
+    from types import SimpleNamespace
+
+    from core import disposicao_da_folha, galeria
+    from core.motor import MM, Ret
+
+    def motor(largura, altura, margem):
+        rifa = SimpleNamespace(n_campos=1, celula=Ret(0, 0, largura * MM, altura * MM), celula_origem="pagina")
+        return disposicao_da_folha(rifa, "A4", margem).maximo
+
+    gw, gh = galeria.LARGURA / MM, galeria.ALTURA / MM
+    esperado = [("189 × 54", 5, motor(gw, gh, 5)), ("148 × 50", 0, motor(148, 50, 0)),
+                ("148 × 50", 5, motor(148, 50, 5)), ("140 × 54", 5, motor(140, 54, 5))]
+    assert [n for *_, n in esperado] == [5, 8, 6, 7]
+    for lg in i18n.LINGUAS:
+        t = guias.guia("quantos", lg)["tabela"]
+        assert [(linha[0].split(" (")[0], int(linha[1]), int(linha[2])) for linha in t["linhas"]] == esperado
+        assert "100" in t["exemplo"] and "{" not in t["exemplo"]
+        html_ = seo.ROTAS["/quantos-bilhetes-de-rifa-fazer"].corpo(lg)
+        for tamanho, margem, n in esperado:
+            assert re.search(rf"<td>{tamanho}[^<]*</td><td>{margem}</td><td>{n}</td>", html_)
+        assert html.escape(t["pergunta"]) in html_ and html.escape(t["nota"]) in html_
+    assert cliente.get("/api/guia/quantos").json()["tabela"]["linhas"]
+    assert cliente.get("/api/guia/escolas").json()["tabela"] is None
+
+
+def test_canhoto_aparece_em_pt_sem_se_repetir_em_pt_br():
+    """#311: o glossario e o guia de numeracao em pt usam tambem «canhoto»; em pt-br (onde «talao» ja e «canhoto») nao se repete."""
+    for caminho in ("/glossario-de-rifas", "/como-numerar-bilhetes-de-rifa"):
+        pt = seo.ROTAS[caminho].corpo("pt")
+        assert "canhoto" in pt and "talão" in pt.lower()
+        br = seo.ROTAS[caminho].corpo("pt-br").lower()
+        assert "canhoto" in br and "talão" not in br
+        assert "canhoto (ou canhoto)" not in br and "canhoto, também chamado canhoto" not in br
+    assert seo.ROTAS["/glossario-de-rifas"].corpo("pt").count("canhoto") == 1
+    assert seo.ROTAS["/como-numerar-bilhetes-de-rifa"].corpo("pt").count("canhoto") == 1
+
+
+def test_a_pagina_inicial_e_os_guias_ligam_ao_llms_txt(cliente):
+    """#311: `<link rel="alternate" type="text/plain" href="/llms.txt">` no cabecalho servido; a data visivel e a dos dados estruturados."""
+    ligacao = '<link rel="alternate" type="text/plain" href="/llms.txt" />'
+    for caminho in ("/", "/en", *guias.CAMINHOS.values()):
+        html_ = cliente.get(caminho).text
+        assert ligacao in html_, caminho
+        if caminho in guias.CAMINHOS.values():
+            data = re.search(r'"dateModified":"([^"]+)"', html_)[1]
+            assert f'<time datetime="{data}">' in html_
+
+
+def test_cada_guia_liga_a_pelo_menos_duas_ferramentas_dentro_dos_passos_em_todas_as_linguas():
+    """#315: ligacoes no meio do texto dos passos, com o prefixo da lingua, e nenhum marcador por trocar."""
+    for lg in i18n.LINGUAS:
+        for nome, caminho in guias.CAMINHOS.items():
+            html_ = seo.ROTAS[caminho].corpo(lg)
+            passos = re.search(r"<ol>(.*?)</ol>", html_, re.S)[1]
+            destinos = re.findall(r'<a href="([^"]+)">', passos)
+            assert len(set(destinos)) >= 2, (lg, nome, destinos)
+            assert all(d.startswith("/") and (lg == "pt" or d.startswith(f"/{lg}/")) for d in destinos), (lg, nome, destinos)
+            assert "{" not in html_ and "}" not in html_, (lg, nome)
+
+
+def test_cada_ferramenta_recebe_pelo_menos_tres_ligacoes_no_html_servido():
+    """#315: sorteio, editor, calculadora, cartaz, calendario, precario e API publica deixam de estar so no sitemap."""
+    for lg in ("pt", "en"):
+        corpos = {c: p.corpo(lg) for c, p in seo.ROTAS.items()}
+        for caminho, _ in guias.ligacoes.FERRAMENTAS.values():
+            if "#" in caminho:
+                continue                                                  # as duas perguntas da FAQ (#305) nao sao ferramentas
+            destino = f'<a href="{seo.caminho_na_lingua(caminho, lg)}">'
+            ligam = [c for c, h in corpos.items() if c != caminho and destino in h]
+            assert len(ligam) >= 3, (lg, caminho, ligam)
+
+
+def test_o_texto_de_um_passo_e_escapado_antes_de_levar_ligacoes():
+    """O texto (pode vir do painel) nunca injeta HTML: so os marcadores conhecidos passam a ligacoes."""
+    destinos = {"sorteio": {"nome": "Sorteio", "caminho": "/sorteio"}}
+    saida = seo._com_ligacoes('<b> {sorteio} {sorteio:<i>} {outro}', destinos, "en")
+    assert saida == '&lt;b&gt; <a href="/en/sorteio">Sorteio</a> <a href="/en/sorteio">&lt;i&gt;</a> {outro}'
+
+
+def test_a_faq_responde_a_como_numerar_no_canva_e_no_word_e_o_guia_liga_la():
+    """#305: as duas perguntas estao no HTML inicial, cada resposta tem menos de 60 palavras e o guia de numeracao liga a elas."""
+    from web import faq
+
+    for lg in i18n.LINGUAS:
+        perguntas = {p["id"]: p for p in faq.perguntas(lg) if p["id"]}
+        assert set(perguntas) == {"numerar-canva", "numerar-word"}
+        canva, word = perguntas["numerar-canva"], perguntas["numerar-word"]
+        assert "Canva" in canva["pergunta"] and "Word" in word["pergunta"] and "0123456789" in canva["resposta"]
+        if lg not in ("zh", "ja"):                                       # linguas sem espacos entre palavras
+            assert all(len(p["resposta"].split()) < 60 for p in perguntas.values()), lg
+        html_faq = seo.ROTAS["/perguntas-frequentes"].corpo(lg)
+        html_guia = seo.ROTAS["/como-numerar-bilhetes-de-rifa"].corpo(lg)
+        for id_, p in perguntas.items():
+            assert f'<h2 id="{id_}">{html.escape(p["pergunta"])}</h2><p>{html.escape(p["resposta"])}</p>' in html_faq
+            destino = seo.caminho_na_lingua("/perguntas-frequentes", lg) + f"#{id_}"
+            assert f'<a href="{destino}">{html.escape(p["pergunta"])}</a>' in html_guia, (lg, id_)

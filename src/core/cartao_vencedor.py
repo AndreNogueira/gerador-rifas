@@ -19,6 +19,9 @@ LARGURA, ALTURA = 419.5, 595.3           # A5 (pt), de pe
 MARGEM = 24.0
 LADO_QR = 110.0
 MAX_PREMIO, MAX_EVENTO = 60, 40
+LARGURA_TEXTO = LARGURA - 2 * MARGEM - 24  # dentro da moldura, com folga dos dois lados
+PREMIO_MAX, PREMIO_MIN, PREMIO_LINHAS = 30.0, 14.0, 3
+ENTRELINHA = 1.2
 
 
 @dataclass(frozen=True)
@@ -44,10 +47,62 @@ def validar(p: Pedido) -> None:
         raise ErroRifas("err_cartao_texto", car=falta)
 
 
-def _tamanho_que_cabe(texto: str, negrito: bool, tamanho: float, maximo: float, minimo: float) -> float:
-    while tamanho > minimo and letras.largura(texto, negrito, tamanho) > maximo:
-        tamanho -= 0.5
-    return tamanho
+def _tamanho_que_cabe(texto: str, fonte: str, tamanho: float, maximo: float) -> float:
+    """O tamanho pedido ou, se o texto passar de `maximo`, o que o faz caber a justa (a largura e proporcional ao tamanho)."""
+    from reportlab.pdfbase import pdfmetrics
+    largura = pdfmetrics.stringWidth(texto, fonte, tamanho)
+    return tamanho if largura <= maximo else tamanho * maximo / largura
+
+
+def _partir(texto: str, fonte: str, tamanho: float, maximo: float, cortar: bool) -> list[str] | None:
+    """O texto em linhas que cabem em `maximo`, partido entre palavras. Uma palavra que sozinha nao cabe: com `cortar` parte-se a
+    meio (chines e japones nao tem espacos); sem ele devolve None."""
+    from reportlab.pdfbase import pdfmetrics
+
+    def cabe(x: str) -> bool:
+        return pdfmetrics.stringWidth(x, fonte, tamanho) <= maximo
+
+    linhas, atual = [], ""
+    for palavra in texto.split():
+        junto = f"{atual} {palavra}" if atual else palavra
+        if cabe(junto):
+            atual = junto
+            continue
+        if atual and (cabe(palavra) or not cortar):
+            linhas.append(atual)
+            atual = ""
+        if cabe(palavra):
+            atual = palavra
+        elif not cortar:
+            return None
+        else:
+            atual += " " if atual else ""
+            for letra in palavra:
+                if not cabe(atual + letra):
+                    linhas.append(atual.rstrip())
+                    atual = ""
+                atual += letra
+    return [*linhas, atual] if atual else linhas
+
+
+def _linhas_do_premio(premio: str, fonte: str) -> tuple[list[str], float]:
+    """O premio com a maior letra (de `PREMIO_MAX` a `PREMIO_MIN`) em que cabe em `PREMIO_LINHAS` linhas, equilibradas: mostra-se no
+    palco. So se parte uma palavra a meio quando nem na letra mais pequena cabe inteira."""
+    for cortar in (False, True):
+        tamanho = PREMIO_MAX
+        while tamanho >= PREMIO_MIN:
+            linhas = _partir(premio, fonte, tamanho, LARGURA_TEXTO, cortar)
+            if linhas and len(linhas) <= PREMIO_LINHAS:
+                maximo = LARGURA_TEXTO                    # aperta-se a largura enquanto der o mesmo numero de linhas: nenhuma fica quase vazia
+                while maximo > LARGURA_TEXTO / 3:
+                    maximo -= 8
+                    novas = _partir(premio, fonte, tamanho, maximo, cortar)
+                    if not novas or len(novas) > len(linhas):
+                        break
+                    linhas = novas
+                return linhas, tamanho
+            tamanho -= 0.5
+    return [premio], _tamanho_que_cabe(premio, fonte, PREMIO_MIN, LARGURA_TEXTO)      # so se nem partido couber (nao ha caso conhecido)
 
 
 def _desenhar_qr(c, matriz: list, x: float, y: float, lado: float, silencio: int = 3) -> None:
@@ -92,26 +147,29 @@ def gerar(p: Pedido, rotulo_premio: str = "", rotulo_numero: str = "") -> bytes:
         c.setFillColorRGB(*d.destaque)
         c.setFont("Vera", 12)
         c.drawCentredString(LARGURA / 2, y, rotulo_premio.upper())
-        y -= 28
+        y -= 34
     c.setFillColorRGB(*d.principal)
     fonte_premio = letras.fonte(premio, negrito=True)
-    tamanho_premio = _tamanho_que_cabe(premio, True, 30, LARGURA - 2 * MARGEM - 24, 14)
+    linhas, tamanho_premio = _linhas_do_premio(premio, fonte_premio)
     c.setFont(fonte_premio, tamanho_premio)
-    c.drawCentredString(LARGURA / 2, y, premio)
+    for i, linha in enumerate(linhas):
+        if i:
+            y -= tamanho_premio * ENTRELINHA
+        c.drawCentredString(LARGURA / 2, y, linha)
 
     y -= tamanho_premio + 56
     if rotulo_numero:
         c.setFillColorRGB(*d.destaque)
         c.setFont("Vera", 12)
         c.drawCentredString(LARGURA / 2, y, rotulo_numero.upper())
-        y -= 50
+        y -= 58
     c.setFillColorRGB(*d.principal)
-    c.setFont("VeraBd", 64)
+    c.setFont("VeraBd", _tamanho_que_cabe(numero, "VeraBd", 64, LARGURA_TEXTO))
     c.drawCentredString(LARGURA / 2, y, numero)
 
     if evento:
         c.setFillColorRGB(*d.destaque)
-        c.setFont(letras.fonte(evento), 11)
+        c.setFont(letras.fonte(evento), _tamanho_que_cabe(evento, letras.fonte(evento), 11, LARGURA_TEXTO))
         c.drawCentredString(LARGURA / 2, MARGEM + (LADO_QR + 36 if p.qr is not None else 20), evento)
     if evento and p.qr is not None:
         texto_qr = qr_mod.url(p.qr, "", numero)

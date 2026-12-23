@@ -165,6 +165,14 @@ class GuardadoCampos(BaseModel):
     cor_serie: str = Field("", max_length=1)
     cor_numeros: str = Field("", max_length=7)
     nome_saida: str = Field("", max_length=200)
+    porfolha: str | None = Field(None, max_length=20)      # daqui para baixo, None = um guardado antigo, que ainda nao tinha o campo
+    marcas: str | None = Field(None, max_length=1)
+    logo_posicao: str | None = Field(None, max_length=2)
+    logo_tamanho: str | None = Field(None, max_length=3)
+    qr: str | None = Field(None, max_length=1)
+    qr_posicao: str | None = Field(None, max_length=2)
+    qr_tamanho: str | None = Field(None, max_length=3)
+    assinatura: str | None = Field(None, max_length=1)
 
 
 class GuardadoCodigo(BaseModel):

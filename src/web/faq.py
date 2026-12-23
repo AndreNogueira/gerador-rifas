@@ -1,6 +1,6 @@
 """Perguntas frequentes («FAQ»): página `/perguntas-frequentes`, API `GET /api/faq`, `FAQPage` em `seo.py`.
 
-12 perguntas e respostas, nas 23 línguas (18 lado a lado aqui; ca/uk/id/vi num ficheiro só, `faq_novas.py`; o português do Brasil deriva-se
+14 perguntas e respostas, nas 23 línguas (18 lado a lado aqui; ca/uk/id/vi num ficheiro só, `faq_novas.py`; o português do Brasil deriva-se
 do de Portugal por `core.ptbr.derivar_tudo`, como em `guias/__init__.py`). Cada resposta é texto real, tirado do que `CLAUDE.md` documenta
 (limites, privacidade dos ficheiros, QR, sorteio, línguas, app Windows): nada inventado. Os números que dependem da configuração do servidor
 (`MAX_NUMEROS`, `MAX_UPLOAD_MB`, `MAX_NUMEROS_QR`, `JOB_TTL_MIN`) e o número de línguas não se escrevem a direito: ficam como `{marcadores}`
@@ -31,7 +31,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("O que é o código QR que aparece no bilhete? Prova que foi pago?",
          "O QR, quando ativado, só confirma que aquele número saiu mesmo deste gerador — a origem do bilhete —, não que foi pago; isso continua a ser o talão e o controlo de vendas. Cada pedido com QR tem um limite próprio de números (hoje {max_qr})."),
         ("O sorteio é mesmo verificável? Como funciona?",
-         "É: o resultado depende só do intervalo de números, de quantos se sorteiam e de uma semente pública que a organização não controla (por exemplo, a aleatoriedade pública do drand). Com esses três dados, qualquer pessoa repete o cálculo no browser e confirma o mesmo resultado."),
+         "É: o resultado depende só do intervalo de números, de quantos se sorteiam e de um código público do sorteio que a organização não controla (por exemplo, a aleatoriedade pública do drand). Com esses três dados, qualquer pessoa repete o cálculo no browser e confirma o mesmo resultado."),
         ("Funciona bem no telemóvel? Posso instalar como aplicação?",
          "Sim: o site adapta-se a telemóvel e tablet, e pode instalar-se como aplicação (PWA) direto do browser, com ícone próprio e sem passar pela loja de aplicações."),
         ("Em quantas línguas está disponível?",
@@ -40,6 +40,10 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "Usa o mesmo motor de geração (a mesma arrumação da folha e numeração), mas é um programa à parte que se instala e corre sem internet depois disso; algumas funcionalidades só existem no site (o editor de modelos, o sorteio com ligação a partilhar) e outras só na aplicação (guardar o pedido num ficheiro próprio)."),
         ("Preciso de autorização ou licença para fazer uma rifa?",
          "Depende do país, da região e muitas vezes do município: nalguns sítios é preciso pedir autorização ou licença (por exemplo, à câmara municipal ou a outra autoridade), noutros não. Este serviço não sabe qual é o seu caso: confirme sempre as regras locais antes de vender bilhetes. Os guias passo a passo em {como_fazer} explicam como organizar uma rifa. O Gerador de Rifas ajuda a desenhar, numerar e sortear; não é aconselhamento legal."),
+        ("Como numerar no Canva os bilhetes de uma rifa?",
+         "Escreva 0001 no talão e no bilhete e descarregue o desenho em PDF. Noutro PDF, escreva 0123456789 com a mesma letra. Carregue os dois no gerador: ele escreve os números seguintes, iguais nas duas partes."),
+        ("Como fazer rifas numeradas no Word?",
+         "Com a impressão em série (mail merge) do Word e uma lista de números feita no Excel. Se não quiser montar isso, escolha um desenho da galeria do Gerador de Rifas e indique o primeiro e o último número."),
     ],
     "en": [
         ("Is the Raffle Generator really free?",
@@ -57,7 +61,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("What's the QR code on the ticket? Does it prove it was paid for?",
          "The QR, when enabled, only confirms the number really came from this generator — the ticket's origin —, not that it was paid for; that's still the stub's and the sales sheet's job. Each request with a QR code has its own number limit (today {max_qr})."),
         ("Is the draw really verifiable? How does it work?",
-         "Yes: the result depends only on the number range, how many are drawn and a public seed the organiser doesn't control (for example, drand's public randomness). With those three inputs, anyone can repeat the calculation in their browser and get the same result."),
+         "Yes: the result depends only on the number range, how many are drawn and a public draw code the organiser doesn't control (for example, drand's public randomness). With those three inputs, anyone can repeat the calculation in their browser and get the same result."),
         ("Does it work well on mobile? Can I install it as an app?",
          "Yes: the site adapts to phones and tablets, and can be installed as an app (PWA) straight from the browser, with its own icon and no app store needed."),
         ("How many languages is it available in?",
@@ -66,6 +70,10 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "It uses the same generation engine (the same sheet layout and numbering), but it's a separate program that installs and then runs without internet; some features only exist on the site (the template editor, the draw with a shareable link) and others only in the app (saving the request to its own file)."),
         ("Do I need a permit or authorization to run a raffle?",
          "It depends on the country, the region and often the municipality: in some places you need a permit or authorization (for example, from the local council or another authority), in others you don't. This service can't know which applies to you: always check the local rules before selling tickets. The step-by-step guides at {como_fazer} explain how to organize a raffle. The Raffle Generator helps you design, number and draw; it's not legal advice."),
+        ("How do I number raffle tickets made in Canva?",
+         "Write 0001 on the stub and on the ticket and download the design as a PDF. In another PDF, write 0123456789 in the same font. Upload both to the generator: it writes the following numbers, matching on both parts."),
+        ("How do I make numbered raffle tickets in Word?",
+         "Use Word's mail merge with a list of numbers made in Excel. If you would rather not set that up, pick a design from the Raffle Generator's gallery and enter the first and the last number."),
     ],
     "es": [
         ("¿El Generador de Rifas es realmente gratis?",
@@ -83,7 +91,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("¿Qué es el código QR del boleto? ¿Prueba que se pagó?",
          "El QR, cuando está activado, solo confirma que ese número salió realmente de este generador — el origen del boleto —, no que se pagó; eso sigue siendo cosa del talón y del control de ventas. Cada pedido con QR tiene su propio límite de números (hoy {max_qr})."),
         ("¿El sorteo es realmente verificable? ¿Cómo funciona?",
-         "Sí: el resultado depende solo del intervalo de números, de cuántos se sortean y de una semilla pública que la organización no controla (por ejemplo, la aleatoriedad pública de drand). Con esos tres datos, cualquiera puede repetir el cálculo en su navegador y obtener el mismo resultado."),
+         "Sí: el resultado depende solo del intervalo de números, de cuántos se sortean y de un código público del sorteo que la organización no controla (por ejemplo, la aleatoriedad pública de drand). Con esos tres datos, cualquiera puede repetir el cálculo en su navegador y obtener el mismo resultado."),
         ("¿Funciona bien en el móvil? ¿Puedo instalarlo como app?",
          "Sí: el sitio se adapta a móviles y tablets, y puede instalarse como app (PWA) directamente desde el navegador, con su propio icono y sin pasar por ninguna tienda de aplicaciones."),
         ("¿En cuántos idiomas está disponible?",
@@ -92,6 +100,10 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "Usa el mismo motor de generación (la misma distribución de la hoja y numeración), pero es un programa aparte que se instala y luego funciona sin internet; algunas funciones solo existen en el sitio (el editor de plantillas, el sorteo con enlace para compartir) y otras solo en la app (guardar el pedido en su propio archivo)."),
         ("¿Necesito autorización o licencia para hacer una rifa?",
          "Depende del país, de la región y muchas veces del municipio: en algunos lugares hay que pedir autorización o licencia (por ejemplo, al ayuntamiento o a otra autoridad) y en otros no. Este servicio no sabe cuál es su caso: confirme siempre las normas locales antes de vender boletos. Las guías paso a paso en {como_fazer} explican cómo organizar una rifa. El Generador de Rifas ayuda a diseñar, numerar y sortear; no es asesoramiento legal."),
+        ("¿Cómo numerar en Canva los boletos de una rifa?",
+         "Escriba 0001 en el talón y en el boleto y descargue el diseño en PDF. En otro PDF, escriba 0123456789 con la misma letra. Suba los dos al generador: él escribe los números siguientes, iguales en las dos partes."),
+        ("¿Cómo hacer boletos de rifa numerados en Word?",
+         "Con la combinación de correspondencia de Word y una lista de números hecha en Excel. Si prefiere no montarlo, elija un diseño de la galería del Generador de Rifas e indique el primer y el último número."),
     ],
     "fr": [
         ("Le Générateur de tombola est-il vraiment gratuit ?",
@@ -109,7 +121,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Qu'est-ce que le QR code sur le billet ? Prouve-t-il qu'il a été payé ?",
          "Le QR, quand il est activé, confirme seulement que ce numéro vient bien de ce générateur — l'origine du billet —, pas qu'il a été payé ; cela reste le rôle du talon et du suivi des ventes. Chaque demande avec QR a sa propre limite de numéros (aujourd'hui {max_qr})."),
         ("Le tirage est-il vraiment vérifiable ? Comment ça marche ?",
-         "Oui : le résultat ne dépend que de la plage de numéros, du nombre de tirés et d'une graine publique que l'organisateur ne contrôle pas (par exemple l'aléa public de drand). Avec ces trois données, n'importe qui peut refaire le calcul dans son navigateur et retrouver le même résultat."),
+         "Oui : le résultat ne dépend que de la plage de numéros, du nombre de tirés et d'un code public du tirage que l'organisateur ne contrôle pas (par exemple l'aléa public de drand). Avec ces trois données, n'importe qui peut refaire le calcul dans son navigateur et retrouver le même résultat."),
         ("Est-ce que ça marche bien sur mobile ? Puis-je l'installer comme application ?",
          "Oui : le site s'adapte aux téléphones et tablettes, et peut s'installer comme application (PWA) directement depuis le navigateur, avec sa propre icône et sans passer par un magasin d'applications."),
         ("En combien de langues est-il disponible ?",
@@ -118,6 +130,10 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "Elle utilise le même moteur de génération (la même mise en page de la feuille et la même numérotation), mais c'est un programme à part qui s'installe puis fonctionne sans internet ; certaines fonctions n'existent que sur le site (l'éditeur de modèles, le tirage avec un lien à partager) et d'autres seulement dans l'application (enregistrer la demande dans son propre fichier)."),
         ("Ai-je besoin d'une autorisation ou d'une licence pour organiser une tombola ?",
          "Cela dépend du pays, de la région et souvent de la commune : à certains endroits il faut demander une autorisation ou une licence (par exemple à la mairie ou à une autre autorité), ailleurs non. Ce service ne peut pas savoir quel est votre cas : vérifiez toujours les règles locales avant de vendre des billets. Les guides pas à pas sur {como_fazer} expliquent comment organiser une tombola. Le Générateur de tombola aide à concevoir, numéroter et tirer au sort ; ce n'est pas un conseil juridique."),
+        ("Comment numéroter des billets de tombola faits dans Canva ?",
+         "Écrivez 0001 sur le talon et sur le billet, puis téléchargez le modèle en PDF. Dans un autre PDF, écrivez 0123456789 dans la même police. Importez les deux dans le générateur : il écrit les numéros suivants, identiques sur les deux parties."),
+        ("Comment faire des billets de tombola numérotés dans Word ?",
+         "Avec le publipostage de Word et une liste de numéros préparée dans Excel. Si vous préférez éviter ce montage, choisissez un modèle dans la galerie du Générateur de tombola et indiquez le premier et le dernier numéro."),
     ],
     "de": [
         ("Ist der Tombola-Generator wirklich kostenlos?",
@@ -135,7 +151,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Was ist der QR-Code auf dem Los? Beweist er, dass bezahlt wurde?",
          "Der QR-Code bestätigt, wenn aktiviert, nur, dass diese Nummer wirklich von diesem Generator stammt — die Herkunft des Loses —, nicht, dass bezahlt wurde; das bleibt Aufgabe des Abschnitts und der Verkaufskontrolle. Jeder Auftrag mit QR hat ein eigenes Nummernlimit (heute {max_qr})."),
         ("Ist die Ziehung wirklich nachprüfbar? Wie funktioniert das?",
-         "Ja: Das Ergebnis hängt nur vom Nummernbereich, der Anzahl der Gezogenen und einem öffentlichen Startwert ab, den der Veranstalter nicht kontrolliert (zum Beispiel die öffentliche Zufälligkeit von drand). Mit diesen drei Angaben kann jeder die Berechnung im Browser wiederholen und dasselbe Ergebnis erhalten."),
+         "Ja: Das Ergebnis hängt nur vom Nummernbereich, der Anzahl der Gezogenen und einem öffentlichen Ziehungscode ab, den der Veranstalter nicht kontrolliert (zum Beispiel die öffentliche Zufälligkeit von drand). Mit diesen drei Angaben kann jeder die Berechnung im Browser wiederholen und dasselbe Ergebnis erhalten."),
         ("Funktioniert es gut auf dem Smartphone? Kann ich es als App installieren?",
          "Ja: Die Seite passt sich an Smartphone und Tablet an und kann direkt aus dem Browser als App (PWA) installiert werden, mit eigenem Symbol und ohne App Store."),
         ("In wie vielen Sprachen ist es verfügbar?",
@@ -144,6 +160,10 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "Sie nutzt dieselbe Erzeugungs-Engine (gleiches Blattlayout und gleiche Nummerierung), ist aber ein eigenes Programm, das installiert wird und danach ohne Internet läuft; manche Funktionen gibt es nur auf der Seite (den Vorlagen-Editor, die Ziehung mit teilbarem Link) und andere nur in der App (den Auftrag in einer eigenen Datei speichern)."),
         ("Brauche ich eine Genehmigung oder Erlaubnis für eine Tombola?",
          "Das hängt vom Land, von der Region und oft von der Gemeinde ab: an manchen Orten muss eine Genehmigung oder Erlaubnis beantragt werden (zum Beispiel bei der Gemeinde oder einer anderen Behörde), an anderen nicht. Dieser Dienst kann nicht wissen, was für Sie gilt: Prüfen Sie immer die örtlichen Regeln, bevor Sie Lose verkaufen. Die Schritt-für-Schritt-Anleitungen unter {como_fazer} erklären, wie man eine Tombola organisiert. Der Losgenerator hilft beim Gestalten, Nummerieren und Ziehen; er ist keine Rechtsberatung."),
+        ("Wie nummeriere ich in Canva gestaltete Tombola-Lose?",
+         "Schreiben Sie 0001 auf den Abriss und auf das Los und laden Sie den Entwurf als PDF herunter. Schreiben Sie in ein zweites PDF 0123456789 in derselben Schrift. Laden Sie beide in den Generator: Er setzt die weiteren Nummern, auf beiden Teilen gleich."),
+        ("Wie erstelle ich nummerierte Lose in Word?",
+         "Mit dem Seriendruck von Word und einer in Excel erstellten Nummernliste. Wenn Sie das nicht einrichten möchten, wählen Sie einen Entwurf aus der Galerie des Tombola-Generators und geben Sie die erste und die letzte Nummer an."),
     ],
     "it": [
         ("Il Generatore di lotteria è davvero gratuito?",
@@ -161,7 +181,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Cos'è il codice QR sul biglietto? Dimostra che è stato pagato?",
          "Il QR, quando attivo, confirma solo che quel numero viene davvero da questo generatore — l'origine del biglietto —, non che è stato pagato; questo resta compito della matrice e del controllo vendite. Ogni richiesta con QR ha un proprio limite di numeri (oggi {max_qr})."),
         ("L'estrazione è davvero verificabile? Come funziona?",
-         "Sì: il risultato dipende solo dall'intervallo di numeri, da quanti se ne estraggono e da un seme pubblico che l'organizzatore non controlla (per esempio la casualità pubblica di drand). Con questi tre dati, chiunque può ripetere il calcolo nel browser e ottenere lo stesso risultato."),
+         "Sì: il risultato dipende solo dall'intervallo di numeri, da quanti se ne estraggono e da un codice pubblico dell'estrazione che l'organizzatore non controlla (per esempio la casualità pubblica di drand). Con questi tre dati, chiunque può ripetere il calcolo nel browser e ottenere lo stesso risultato."),
         ("Funziona bene su cellulare? Posso installarlo come app?",
          "Sì: il sito si adatta a cellulare e tablet, e si può installare come app (PWA) direttamente dal browser, con icona propria e senza passare da nessun negozio di app."),
         ("In quante lingue è disponibile?",
@@ -170,6 +190,10 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "Usa lo stesso motore di generazione (stessa disposizione del foglio e numerazione), ma è un programma separato che si installa e poi funziona senza internet; alcune funzioni esistono solo sul sito (l'editor di modelli, l'estrazione con link da condividere) e altre solo nell'app (salvare la richiesta in un proprio file)."),
         ("Serve un'autorizzazione o una licenza per fare una lotteria?",
          "Dipende dal paese, dalla regione e spesso dal comune: in alcuni luoghi bisogna chiedere un'autorizzazione o una licenza (per esempio al comune o a un'altra autorità), in altri no. Questo servizio non può sapere qual è il tuo caso: verifica sempre le regole locali prima di vendere i biglietti. Le guide passo passo su {como_fazer} spiegano come organizzare una lotteria. Il Generatore di Lotterie aiuta a progettare, numerare ed estrarre; non è una consulenza legale."),
+        ("Come si numerano in Canva i biglietti di una lotteria?",
+         "Scrivete 0001 sulla matrice e sul biglietto e scaricate il modello in PDF. In un altro PDF, scrivete 0123456789 con lo stesso carattere. Caricate entrambi nel generatore: scrive lui i numeri successivi, uguali sulle due parti."),
+        ("Come fare biglietti numerati con Word?",
+         "Con la stampa unione di Word e un elenco di numeri preparato in Excel. Se preferite non impostarla, scegliete un modello dalla galleria del Generatore di lotterie e indicate il primo e l'ultimo numero."),
     ],
     "nl": [
         ("Is de Loterijgenerator echt gratis?",
@@ -187,7 +211,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Wat is de QR-code op het lot? Bewijst die dat het betaald is?",
          "De QR-code bevestigt, indien ingeschakeld, alleen dat dat nummer echt van deze generator komt — de herkomst van het lot —, niet dat het betaald is; dat blijft de taak van de controlestrook en de verkooplijst. Elke aanvraag met QR heeft een eigen nummerlimiet (vandaag {max_qr})."),
         ("Is de trekking echt controleerbaar? Hoe werkt dat?",
-         "Ja: het resultaat hangt alleen af van het nummerbereik, hoeveel er getrokken worden en een openbare seed die de organisator niet beheerst (bijvoorbeeld de openbare willekeur van drand). Met die drie gegevens kan iedereen de berekening in de browser herhalen en hetzelfde resultaat krijgen."),
+         "Ja: het resultaat hangt alleen af van het nummerbereik, hoeveel er getrokken worden en een openbare trekkingscode die de organisator niet beheerst (bijvoorbeeld de openbare willekeur van drand). Met die drie gegevens kan iedereen de berekening in de browser herhalen en hetzelfde resultaat krijgen."),
         ("Werkt het goed op mobiel? Kan ik het als app installeren?",
          "Ja: de site past zich aan telefoon en tablet aan, en kan rechtstreeks vanuit de browser als app (PWA) geïnstalleerd worden, met eigen icoon en zonder appwinkel."),
         ("In hoeveel talen is het beschikbaar?",
@@ -196,6 +220,10 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "Die gebruikt dezelfde generatie-engine (dezelfde vel-indeling en nummering), maar is een los programma dat geïnstalleerd wordt en daarna zonder internet werkt; sommige functies bestaan alleen op de site (de sjabloon-editor, de trekking met deelbare link) en andere alleen in de app (de aanvraag in een eigen bestand bewaren)."),
         ("Heb ik een vergunning of toestemming nodig voor een loterij?",
          "Dat hangt af van het land, de regio en vaak de gemeente: op sommige plaatsen moet u een vergunning of toestemming aanvragen (bijvoorbeeld bij de gemeente of een andere instantie), op andere niet. Deze dienst kan niet weten wat voor u geldt: controleer altijd de lokale regels voordat u loten verkoopt. De stapsgewijze handleidingen op {como_fazer} leggen uit hoe u een loterij organiseert. De Lotengenerator helpt met ontwerpen, nummeren en trekken; het is geen juridisch advies."),
+        ("Hoe nummer ik loten die ik in Canva heb gemaakt?",
+         "Zet 0001 op de strook en op het lot en download het ontwerp als PDF. Schrijf in een tweede PDF 0123456789 in hetzelfde lettertype. Upload beide in de generator: die zet de volgende nummers, op beide delen gelijk."),
+        ("Hoe maak ik genummerde loten in Word?",
+         "Met Afdruk samenvoegen van Word en een nummerlijst uit Excel. Wilt u dat niet instellen, kies dan een ontwerp uit de galerij van de Tombolagenerator en geef het eerste en het laatste nummer op."),
     ],
     "pl": [
         ("Czy Generator losów jest naprawdę darmowy?",
@@ -213,7 +241,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Czym jest kod QR na losie? Potwierdza, że zapłacono?",
          "Kod QR, gdy jest włączony, potwierdza tylko, że ten numer naprawdę pochodzi z tego generatora — pochodzenie losu —, a nie że zapłacono; to wciąż rola odcinka i kontroli sprzedaży. Każde żądanie z QR ma własny limit numerów (dziś {max_qr})."),
         ("Czy losowanie jest naprawdę weryfikowalne? Jak to działa?",
-         "Tak: wynik zależy tylko od zakresu numerów, ilu się losuje i publicznego ziarna, którego organizator nie kontroluje (na przykład publicznej losowości drand). Mając te trzy dane, każdy może powtórzyć obliczenie w przeglądarce i uzyskać ten sam wynik."),
+         "Tak: wynik zależy tylko od zakresu numerów, ilu się losuje i publicznego kodu losowania, którego organizator nie kontroluje (na przykład publicznej losowości drand). Mając te trzy dane, każdy może powtórzyć obliczenie w przeglądarce i uzyskać ten sam wynik."),
         ("Czy działa dobrze na telefonie? Mogę zainstalować jako aplikację?",
          "Tak: strona dopasowuje się do telefonu i tabletu, a można ją zainstalować jako aplikację (PWA) prosto z przeglądarki, z własną ikoną i bez sklepu z aplikacjami."),
         ("W ilu językach jest dostępna?",
@@ -222,6 +250,10 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "Używa tego samego mechanizmu generowania (tego samego układu arkusza i numeracji), ale jest osobnym programem, który instaluje się i potem działa bez internetu; niektóre funkcje istnieją tylko na stronie (edytor szablonów, losowanie z linkiem do udostępnienia), a inne tylko w aplikacji (zapis żądania we własnym pliku)."),
         ("Czy potrzebuję zezwolenia lub licencji na loterię?",
          "To zależy od kraju, regionu, a często także gminy: w niektórych miejscach trzeba uzyskać zezwolenie lub licencję (na przykład w urzędzie gminy lub u innego organu), w innych nie. Ta usługa nie wie, jak jest w Twoim przypadku: zawsze sprawdź lokalne przepisy przed sprzedażą losów. Przewodniki krok po kroku pod adresem {como_fazer} wyjaśniają, jak zorganizować loterię. Generator Losów pomaga projektować, numerować i losować; to nie jest porada prawna."),
+        ("Jak ponumerować losy zaprojektowane w Canva?",
+         "Wpisz 0001 na odcinku i na losie i pobierz projekt jako PDF. W drugim pliku PDF napisz 0123456789 tą samą czcionką. Prześlij oba do generatora: sam wpisze kolejne numery, takie same na obu częściach."),
+        ("Jak zrobić numerowane losy w Wordzie?",
+         "Za pomocą korespondencji seryjnej w Wordzie i listy numerów przygotowanej w Excelu. Jeśli wolisz tego nie ustawiać, wybierz projekt z galerii Generatora loterii i podaj pierwszy oraz ostatni numer."),
     ],
     "sv": [
         ("Är Lotterigeneratorn verkligen gratis?",
@@ -239,7 +271,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Vad är QR-koden på lotten? Bevisar den att den är betald?",
          "QR-koden bekräftar, när den är aktiverad, bara att numret verkligen kommer från denna generator — lottens ursprung —, inte att den är betald; det är fortfarande talongens och försäljningslistans uppgift. Varje begäran med QR har en egen nummergräns (idag {max_qr})."),
         ("Är dragningen verkligen kontrollerbar? Hur funkar det?",
-         "Ja: resultatet beror bara på nummerintervallet, hur många som dras och ett offentligt frö som arrangören inte kontrollerar (till exempel drands offentliga slump). Med dessa tre uppgifter kan vem som helst upprepa beräkningen i webbläsaren och få samma resultat."),
+         "Ja: resultatet beror bara på nummerintervallet, hur många som dras och en offentlig dragningskod som arrangören inte kontrollerar (till exempel drands offentliga slump). Med dessa tre uppgifter kan vem som helst upprepa beräkningen i webbläsaren och få samma resultat."),
         ("Funkar det bra på mobilen? Kan jag installera den som app?",
          "Ja: sidan anpassar sig till mobil och surfplatta, och kan installeras som app (PWA) direkt från webbläsaren, med egen ikon och utan app-butik."),
         ("På hur många språk finns den?",
@@ -248,6 +280,10 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "Den använder samma genereringsmotor (samma arkupplägg och numrering), men är ett separat program som installeras och sedan körs utan internet; vissa funktioner finns bara på sidan (malleditorn, dragningen med delbar länk) och andra bara i appen (spara begäran i en egen fil)."),
         ("Behöver jag tillstånd eller licens för ett lotteri?",
          "Det beror på land, region och ofta kommun: på vissa platser måste man söka tillstånd eller licens (till exempel hos kommunen eller en annan myndighet), på andra inte. Den här tjänsten kan inte veta vad som gäller för dig: kontrollera alltid de lokala reglerna innan du säljer lotter. Stegvisa guider på {como_fazer} förklarar hur du ordnar ett lotteri. Lottgeneratorn hjälper dig att formge, numrera och dra vinnare; det är inte juridisk rådgivning."),
+        ("Hur numrerar jag lotter som jag gjort i Canva?",
+         "Skriv 0001 på talongen och på lotten och ladda ner designen som PDF. Skriv 0123456789 med samma typsnitt i en annan PDF. Ladda upp båda i generatorn: den skriver de följande numren, lika på båda delarna."),
+        ("Hur gör jag numrerade lotter i Word?",
+         "Med Words dokumentkoppling och en nummerlista från Excel. Vill du slippa ställa in det kan du välja en design i Lotterigeneratorns galleri och ange första och sista numret."),
     ],
     "cs": [
         ("Je Generátor tomboly opravdu zdarma?",
@@ -265,7 +301,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Co je QR kód na losu? Dokazuje, že byl zaplacen?",
          "QR kód, pokud je zapnutý, jen potvrzuje, že číslo skutečně pochází z tohoto generátoru — původ losu —, ne že byl zaplacen; to zůstává úlohou útržku a kontrolního listu prodeje. Každý požadavek s QR má vlastní limit čísel (dnes {max_qr})."),
         ("Je losování opravdu ověřitelné? Jak to funguje?",
-         "Ano: výsledek závisí jen na rozsahu čísel, na tom, kolik se jich losuje, a na veřejném zárodku, který organizátor nekontroluje (například veřejná náhoda drand). S těmito třemi údaji může kdokoli zopakovat výpočet v prohlížeči a dostat stejný výsledek."),
+         "Ano: výsledek závisí jen na rozsahu čísel, na tom, kolik se jich losuje, a na veřejném kódu losování, který organizátor nekontroluje (například veřejná náhoda drand). S těmito třemi údaji může kdokoli zopakovat výpočet v prohlížeči a dostat stejný výsledek."),
         ("Funguje dobře na mobilu? Můžu ji nainstalovat jako aplikaci?",
          "Ano: stránka se přizpůsobuje mobilu a tabletu a lze ji nainstalovat jako aplikaci (PWA) přímo z prohlížeče, s vlastní ikonou a bez obchodu s aplikacemi."),
         ("V kolika jazycích je dostupná?",
@@ -274,6 +310,10 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "Používá stejné jádro generování (stejné rozvržení listu a číslování), ale je to samostatný program, který se nainstaluje a pak běží bez internetu; některé funkce existují jen na stránce (editor šablon, losování se sdílitelným odkazem) a jiné jen v aplikaci (uložení požadavku do vlastního souboru)."),
         ("Potřebuji k pořádání tomboly povolení nebo licenci?",
          "Záleží na zemi, regionu a často i obci: někde je potřeba požádat o povolení nebo licenci (například obecní úřad nebo jiný orgán), jinde ne. Tato služba nemůže vědět, co platí pro vás: před prodejem losů si vždy ověřte místní pravidla. Návody krok za krokem na {como_fazer} vysvětlují, jak tombolu uspořádat. Generátor tombol pomáhá navrhnout, očíslovat a vylosovat; nejde o právní poradenství."),
+        ("Jak očíslovat losy vytvořené v Canva?",
+         "Na ústřižek i na los napište 0001 a návrh stáhněte jako PDF. Do druhého PDF napište 0123456789 stejným písmem. Oba nahrajte do generátoru: další čísla doplní sám, stejná na obou částech."),
+        ("Jak udělat číslované losy ve Wordu?",
+         "Pomocí hromadné korespondence ve Wordu a seznamu čísel připraveného v Excelu. Pokud to nechcete nastavovat, vyberte návrh z galerie Generátoru tomboly a zadejte první a poslední číslo."),
     ],
     "ro": [
         ("Este Generatorul de tombolă chiar gratuit?",
@@ -291,7 +331,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Ce este codul QR de pe bilet? Dovedește că a fost plătit?",
          "Codul QR, când e activat, confirmă doar că acel număr vine cu adevărat din acest generator — originea biletului —, nu că a fost plătit; asta rămâne rolul cotorului și al controlului vânzărilor. Fiecare cerere cu QR are propria limită de numere (astăzi {max_qr})."),
         ("Tragerea este chiar verificabilă? Cum funcționează?",
-         "Da: rezultatul depinde doar de intervalul de numere, de câte se trag și de o sămânță publică pe care organizatorul nu o controlează (de exemplu aleatoriul public drand). Cu aceste trei date, oricine poate repeta calculul în browser și obține același rezultat."),
+         "Da: rezultatul depinde doar de intervalul de numere, de câte se trag și de un cod public al tragerii pe care organizatorul nu îl controlează (de exemplu aleatoriul public drand). Cu aceste trei date, oricine poate repeta calculul în browser și obține același rezultat."),
         ("Funcționează bine pe mobil? Îl pot instala ca aplicație?",
          "Da: site-ul se adaptează la telefon și tabletă și se poate instala ca aplicație (PWA) direct din browser, cu propria iconiță și fără magazin de aplicații."),
         ("În câte limbi este disponibil?",
@@ -300,6 +340,10 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "Folosește același motor de generare (același aranjament al foii și aceeași numerotare), dar este un program separat care se instalează și apoi rulează fără internet; unele funcții există doar pe site (editorul de șabloane, tragerea cu link de distribuit) și altele doar în aplicație (salvarea cererii într-un fișier propriu)."),
         ("Am nevoie de autorizație sau licență pentru o tombolă?",
          "Depinde de țară, de regiune și adesea de primărie: în unele locuri trebuie cerută o autorizație sau o licență (de exemplu, la primărie sau la altă autoritate), în altele nu. Acest serviciu nu poate ști care este cazul dvs.: verificați întotdeauna regulile locale înainte de a vinde bilete. Ghidurile pas cu pas de la {como_fazer} explică cum se organizează o tombolă. Generatorul de tombole ajută la design, numerotare și extragere; nu este consultanță juridică."),
+        ("Cum numerotez biletele de tombolă făcute în Canva?",
+         "Scrie 0001 pe cotor și pe bilet și descarcă modelul în PDF. Într-un alt PDF, scrie 0123456789 cu același font. Încarcă-le pe amândouă în generator: el scrie numerele următoare, identice pe ambele părți."),
+        ("Cum fac bilete numerotate în Word?",
+         "Cu îmbinarea de corespondență din Word și o listă de numere făcută în Excel. Dacă nu vrei să configurezi asta, alege un model din galeria Generatorului de tombole și indică primul și ultimul număr."),
     ],
     "el": [
         ("Είναι η Γεννήτρια λαχειοφόρου πραγματικά δωρεάν;",
@@ -317,7 +361,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Τι είναι ο κωδικός QR στο λαχνό; Αποδεικνύει ότι πληρώθηκε;",
          "Ο QR, όταν είναι ενεργός, επιβεβαιώνει μόνο ότι αυτός ο αριθμός προέρχεται πράγματι από αυτή τη γεννήτρια — την προέλευση του λαχνού —, όχι ότι πληρώθηκε· αυτό παραμένει δουλειά του στελέχους και του ελέγχου πωλήσεων. Κάθε αίτημα με QR έχει δικό του όριο αριθμών (σήμερα {max_qr})."),
         ("Η κλήρωση είναι πραγματικά επαληθεύσιμη; Πώς λειτουργεί;",
-         "Ναι: το αποτέλεσμα εξαρτάται μόνο από το εύρος αριθμών, από πόσοι κληρώνονται και από έναν δημόσιο σπόρο που ο διοργανωτής δεν ελέγχει (π.χ. η δημόσια τυχαιότητα του drand). Με αυτά τα τρία δεδομένα, οποιοσδήποτε μπορεί να επαναλάβει τον υπολογισμό στο πρόγραμμα περιήγησης και να πάρει το ίδιο αποτέλεσμα."),
+         "Ναι: το αποτέλεσμα εξαρτάται μόνο από το εύρος αριθμών, από πόσοι κληρώνονται και από έναν δημόσιο κωδικό κλήρωσης που ο διοργανωτής δεν ελέγχει (π.χ. η δημόσια τυχαιότητα του drand). Με αυτά τα τρία δεδομένα, οποιοσδήποτε μπορεί να επαναλάβει τον υπολογισμό στο πρόγραμμα περιήγησης και να πάρει το ίδιο αποτέλεσμα."),
         ("Δουλεύει καλά στο κινητό; Μπορώ να την εγκαταστήσω ως εφαρμογή;",
          "Ναι: ο ιστότοπος προσαρμόζεται σε κινητό και tablet, και μπορεί να εγκατασταθεί ως εφαρμογή (PWA) απευθείας από το πρόγραμμα περιήγησης, με δικό της εικονίδιο και χωρίς κατάστημα εφαρμογών."),
         ("Σε πόσες γλώσσες είναι διαθέσιμη;",
@@ -326,6 +370,10 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "Χρησιμοποιεί την ίδια μηχανή δημιουργίας (ίδια διάταξη φύλλου και αρίθμηση), αλλά είναι ξεχωριστό πρόγραμμα που εγκαθίσταται και μετά λειτουργεί χωρίς internet· κάποιες λειτουργίες υπάρχουν μόνο στον ιστότοπο (ο επεξεργαστής προτύπων, η κλήρωση με κοινόχρηστο σύνδεσμο) και άλλες μόνο στην εφαρμογή (αποθήκευση του αιτήματος σε δικό του αρχείο)."),
         ("Χρειάζομαι άδεια ή έγκριση για λαχειοφόρο;",
          "Εξαρτάται από τη χώρα, την περιοχή και συχνά τον δήμο: σε ορισμένα μέρη χρειάζεται άδεια ή έγκριση (για παράδειγμα από τον δήμο ή άλλη αρχή), σε άλλα όχι. Αυτή η υπηρεσία δεν μπορεί να γνωρίζει τι ισχύει για εσάς: ελέγχετε πάντα τους τοπικούς κανόνες πριν πουλήσετε λαχνούς. Οι οδηγοί βήμα προς βήμα στο {como_fazer} εξηγούν πώς να οργανώσετε μια λαχειοφόρο. Η Γεννήτρια Λαχνών βοηθά στον σχεδιασμό, την αρίθμηση και την κλήρωση· δεν αποτελεί νομική συμβουλή."),
+        ("Πώς αριθμώ λαχνούς που έφτιαξα στο Canva;",
+         "Γράψτε 0001 στο στέλεχος και στον λαχνό και κατεβάστε το σχέδιο σε PDF. Σε άλλο PDF γράψτε 0123456789 με την ίδια γραμματοσειρά. Ανεβάστε και τα δύο στη γεννήτρια: γράφει τους επόμενους αριθμούς, ίδιους και στα δύο μέρη."),
+        ("Πώς φτιάχνω αριθμημένους λαχνούς στο Word;",
+         "Με τη συγχώνευση αλληλογραφίας του Word και μια λίστα αριθμών από το Excel. Αν προτιμάτε να μην το στήσετε, διαλέξτε σχέδιο από τη συλλογή της Γεννήτριας λαχειοφόρων και δώστε τον πρώτο και τον τελευταίο αριθμό."),
     ],
     "ru": [
         ("Генератор лотереи действительно бесплатный?",
@@ -343,7 +391,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Что такое QR-код на билете? Доказывает ли он оплату?",
          "QR-код, если включён, только подтверждает, что номер действительно создан этим генератором — происхождение билета —, а не что он оплачен; это остаётся задачей корешка и листа контроля продаж. Каждый запрос с QR имеет свой лимит номеров (сегодня {max_qr})."),
         ("Розыгрыш действительно проверяемый? Как это работает?",
-         "Да: результат зависит только от диапазона номеров, количества розыгрышей и публичного зерна, которое организатор не контролирует (например, публичная случайность drand). С этими тремя данными любой может повторить расчёт в браузере и получить тот же результат."),
+         "Да: результат зависит только от диапазона номеров, количества розыгрышей и публичного кода розыгрыша, который организатор не контролирует (например, публичная случайность drand). С этими тремя данными любой может повторить расчёт в браузере и получить тот же результат."),
         ("Хорошо ли работает на мобильном? Можно установить как приложение?",
          "Да: сайт подстраивается под телефон и планшет, и его можно установить как приложение (PWA) прямо из браузера, со своей иконкой и без магазина приложений."),
         ("На скольких языках он доступен?",
@@ -352,6 +400,10 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "Оно использует тот же движок генерации (та же раскладка листа и нумерация), но это отдельная программа, которая устанавливается и затем работает без интернета; некоторые функции есть только на сайте (редактор шаблонов, розыгрыш со ссылкой для обмена), а другие только в приложении (сохранение запроса в собственном файле)."),
         ("Нужно ли разрешение или лицензия для лотереи?",
          "Это зависит от страны, региона, а часто и муниципалитета: в одних местах нужно получить разрешение или лицензию (например, в местной администрации или другом органе), в других нет. Этот сервис не может знать, что действует в вашем случае: всегда проверяйте местные правила перед продажей билетов. Пошаговые руководства по адресу {como_fazer} объясняют, как организовать лотерею. Генератор лотерей помогает оформить, пронумеровать и провести розыгрыш; это не юридическая консультация."),
+        ("Как пронумеровать лотерейные билеты, сделанные в Canva?",
+         "Напишите 0001 на корешке и на билете и скачайте макет в PDF. В другом PDF напишите 0123456789 тем же шрифтом. Загрузите оба в генератор: он сам впишет следующие номера, одинаковые на обеих частях."),
+        ("Как сделать нумерованные билеты в Word?",
+         "С помощью слияния в Word и списка номеров, подготовленного в Excel. Если не хотите это настраивать, выберите макет из галереи Генератора лотерей и укажите первый и последний номер."),
     ],
     "tr": [
         ("Çekiliş Oluşturucu gerçekten ücretsiz mi?",
@@ -369,7 +421,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Biletteki QR kodu nedir? Ödendiğini mi kanıtlıyor?",
          "QR kodu, etkinse, sadece o numaranın gerçekten bu oluşturucudan geldiğini — biletin kaynağını — doğrular, ödendiğini değil; bu hâlâ koçanın ve satış kontrol listesinin işidir. QR'lı her isteğin kendi numara sınırı vardır (bugün {max_qr})."),
         ("Çekiliş gerçekten doğrulanabilir mi? Nasıl çalışır?",
-         "Evet: sonuç yalnızca numara aralığına, kaç tanenin çekildiğine ve düzenleyicinin kontrol etmediği herkese açık bir tohuma bağlıdır (örneğin drand'ın herkese açık rastgeleliği). Bu üç bilgiyle herkes hesaplamayı tarayıcısında tekrarlayıp aynı sonucu alabilir."),
+         "Evet: sonuç yalnızca numara aralığına, kaç tanenin çekildiğine ve düzenleyicinin kontrol etmediği herkese açık bir çekiliş koduna bağlıdır (örneğin drand'ın herkese açık rastgeleliği). Bu üç bilgiyle herkes hesaplamayı tarayıcısında tekrarlayıp aynı sonucu alabilir."),
         ("Mobilde iyi çalışıyor mu? Uygulama olarak kurabilir miyim?",
          "Evet: site telefon ve tablete uyum sağlar ve tarayıcıdan doğrudan uygulama (PWA) olarak kurulabilir, kendi simgesiyle ve uygulama mağazasına gerek kalmadan."),
         ("Kaç dilde mevcut?",
@@ -378,6 +430,10 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "Aynı üretim motorunu kullanır (aynı sayfa düzeni ve numaralandırma), ama kurulduktan sonra internetsiz çalışan ayrı bir programdır; bazı özellikler sadece sitede (şablon düzenleyici, paylaşılabilir bağlantılı çekiliş), bazıları sadece uygulamada vardır (isteği kendi dosyasına kaydetme)."),
         ("Çekiliş için izin veya ruhsat gerekir mi?",
          "Bu; ülkeye, bölgeye ve çoğu zaman belediyeye bağlıdır: bazı yerlerde izin veya ruhsat almak gerekir (örneğin belediyeden ya da başka bir makamdan), bazı yerlerde gerekmez. Bu hizmet sizin durumunuzu bilemez: bilet satmadan önce her zaman yerel kuralları kontrol edin. {como_fazer} adresindeki adım adım rehberler bir çekilişin nasıl düzenleneceğini anlatır. Çekiliş Oluşturucu tasarım, numaralandırma ve çekilişte yardımcı olur; hukuki tavsiye değildir."),
+        ("Canva'da yaptığım çekiliş biletlerini nasıl numaralandırırım?",
+         "Koçana ve bilete 0001 yazıp tasarımı PDF olarak indirin. Başka bir PDF'e aynı yazı tipiyle 0123456789 yazın. İkisini de oluşturucuya yükleyin: sonraki numaraları, iki bölümde aynı olacak şekilde yazar."),
+        ("Word'de numaralı çekiliş bileti nasıl yapılır?",
+         "Word'ün adres mektup birleştirme özelliği ve Excel'de hazırlanan bir numara listesiyle. Bunu kurmak istemiyorsanız Çekiliş Oluşturucu galerisinden bir tasarım seçip ilk ve son numarayı girin."),
     ],
     "zh": [
         ("抽奖券生成器真的免费吗？",
@@ -395,7 +451,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("券上的二维码是什么？能证明已付款吗？",
          "该二维码（启用时）只能确认该号码确实来自本生成器——即券的来源——并不能证明已付款；付款仍由存根和销售控制表负责。每个带二维码的请求都有自己的号码上限（目前为 {max_qr}）。"),
         ("开奖真的可以验证吗？原理是什么？",
-         "是的：结果只取决于号码区间、抽取数量，以及主办方无法控制的公开种子（例如 drand 的公开随机数）。有了这三项数据，任何人都能在浏览器中重复计算并得到相同结果。"),
+         "是的：结果只取决于号码区间、抽取数量，以及主办方无法控制的公开抽奖码（例如 drand 的公开随机数）。有了这三项数据，任何人都能在浏览器中重复计算并得到相同结果。"),
         ("手机上好用吗？可以安装成应用吗？",
          "可以：网站能自适应手机和平板，还能直接从浏览器安装成应用（PWA），有自己的图标，无需应用商店。"),
         ("支持多少种语言？",
@@ -404,6 +460,10 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "它使用同一套生成引擎（相同的排版和编号方式），但是一个独立安装后可离线运行的程序；有些功能只有网站才有（模板编辑器、带分享链接的开奖），有些只有应用才有（把请求保存成自己的文件）。"),
         ("办抽奖需要许可或批准吗？",
          "这取决于国家、地区，往往还取决于所在城市或市镇：有些地方需要申请许可或批准（例如向市政府或其他主管部门申请），有些地方则不需要。本服务无法知道您的具体情况：卖票前请务必先查清当地规定。{como_fazer} 上的分步指南介绍了如何组织抽奖。抽奖券生成器只帮助设计、编号和开奖，不构成法律意见。"),
+        ("在Canva里做的抽奖券怎么编号？",
+         "在存根和奖券上写0001，把设计下载为PDF。再用同样的字体在另一个PDF里写0123456789。把两个文件都上传到生成器，它会写好后面的号码，两部分保持一致。"),
+        ("怎样用Word做带编号的抽奖券？",
+         "用Word的邮件合并功能，配合在Excel里做好的号码列表。如果不想这样设置，可以在抽奖生成器的图库里选一个模板，再填写第一个和最后一个号码。"),
     ],
     "ja": [
         ("くじ券ジェネレーターは本当に無料ですか？",
@@ -421,7 +481,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("くじ券のQRコードは何ですか？支払い済みの証明になりますか？",
          "QRコード（有効な場合）が確認するのは、その番号が本当にこのジェネレーターから発行されたものであること——くじ券の出所——だけで、支払い済みかどうかは証明しません。それは半券と売上管理表の役割です。QR付きの依頼には、それぞれ番号数の上限があります（現在は {max_qr}）。"),
         ("抽選は本当に検証できますか？どう機能しますか？",
-         "できます。結果は番号の範囲、何本抽選するか、そして主催者が操作できない公開シード（たとえばdrandの公開乱数）だけで決まります。この3つの情報があれば、誰でもブラウザで同じ計算をやり直し、同じ結果を確認できます。"),
+         "できます。結果は番号の範囲、何本抽選するか、そして主催者が操作できない抽選の公開コード（たとえばdrandの公開乱数）だけで決まります。この3つの情報があれば、誰でもブラウザで同じ計算をやり直し、同じ結果を確認できます。"),
         ("モバイルでも問題なく使えますか？アプリとしてインストールできますか？",
          "はい。サイトはスマートフォンやタブレットにも対応し、ブラウザから直接アプリ（PWA）としてインストールできます。独自のアイコンが付き、アプリストアも不要です。"),
         ("対応言語はいくつですか？",
@@ -430,6 +490,10 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "同じ生成エンジン（同じ用紙レイアウトと番号付け）を使いますが、別のプログラムとしてインストールし、その後はインターネットなしで動作します。テンプレートエディターや共有リンク付きの抽選などサイト限定の機能もあれば、依頼を専用ファイルとして保存するなどアプリ限定の機能もあります。"),
         ("くじを行うのに許可や届け出は必要ですか？",
          "国や地域、そして多くの場合は市区町村によって異なります。許可や届け出（たとえば市役所やその他の当局への）が必要な場所もあれば、不要な場所もあります。このサービスではお客様の場合がどうかは分かりません。券を売る前に必ず地元のルールを確認してください。{como_fazer} の手順ガイドで、くじの準備の仕方を説明しています。くじ券ジェネレーターはデザイン、番号付け、抽選を手伝うだけで、法的な助言ではありません。"),
+        ("Canvaで作った抽選券に番号を振るには？",
+         "半券と本券に0001と書き、デザインをPDFでダウンロードします。別のPDFに同じフォントで0123456789と書きます。両方をジェネレーターにアップロードすると、続きの番号が両方の部分に同じように入ります。"),
+        ("Wordで番号入りの抽選券を作るには？",
+         "Wordの差し込み印刷と、Excelで作った番号の一覧を使います。その設定が面倒な場合は、抽選ジェネレーターのギャラリーからデザインを選び、最初と最後の番号を指定してください。"),
     ],
     "ko": [
         ("추첨권 생성기는 정말 무료인가요?",
@@ -447,7 +511,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("응모권의 QR코드는 무엇인가요? 결제했다는 증거인가요?",
          "QR코드는 활성화된 경우 그 번호가 실제로 이 생성기에서 나왔다는 것—응모권의 출처—만 확인해 줄 뿐, 결제 여부를 증명하지는 않습니다. 결제 확인은 여전히 부본과 판매 관리표의 역할입니다. QR이 있는 요청마다 자체 번호 한도가 있습니다(현재 {max_qr})."),
         ("추첨은 정말 검증 가능한가요? 어떻게 작동하나요?",
-         "네. 결과는 번호 범위, 추첨할 개수, 그리고 주최자가 조작할 수 없는 공개 시드(예: drand의 공개 난수)에만 좌우됩니다. 이 세 가지 정보만 있으면 누구나 브라우저에서 같은 계산을 다시 해 보고 같은 결과를 확인할 수 있습니다."),
+         "네. 결과는 번호 범위, 추첨할 개수, 그리고 주최자가 조작할 수 없는 추첨 공개 코드(예: drand의 공개 난수)에만 좌우됩니다. 이 세 가지 정보만 있으면 누구나 브라우저에서 같은 계산을 다시 해 보고 같은 결과를 확인할 수 있습니다."),
         ("모바일에서도 잘 작동하나요? 앱으로 설치할 수 있나요?",
          "네. 사이트는 휴대폰과 태블릿에 맞춰지고, 브라우저에서 바로 앱(PWA)으로 설치할 수 있습니다. 자체 아이콘이 생기고 앱스토어도 필요 없습니다."),
         ("몇 개 언어로 제공되나요?",
@@ -456,6 +520,10 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "같은 생성 엔진(같은 용지 배치와 번호 매기기)을 사용하지만, 설치 후 인터넷 없이 실행되는 별도의 프로그램입니다. 템플릿 편집기나 공유 링크가 있는 추첨처럼 사이트에만 있는 기능도 있고, 요청을 자체 파일로 저장하는 것처럼 앱에만 있는 기능도 있습니다."),
         ("추첨을 하려면 허가나 승인이 필요한가요?",
          "국가, 지역, 그리고 흔히 지방자치단체에 따라 다릅니다. 어떤 곳에서는 허가나 승인(예: 시청이나 다른 기관)이 필요하고, 어떤 곳에서는 필요하지 않습니다. 이 서비스는 귀하의 경우가 어떤지 알 수 없으니, 응모권을 팔기 전에 항상 지역 규정을 확인하세요. {como_fazer}의 단계별 안내에서 추첨을 준비하는 방법을 설명합니다. 추첨권 생성기는 디자인, 번호 매기기, 추첨을 돕는 것일 뿐 법률 자문이 아닙니다."),
+        ("Canva에서 만든 추첨권에 번호를 어떻게 매기나요?",
+         "절취 부분과 응모권에 0001을 쓰고 디자인을 PDF로 내려받습니다. 다른 PDF에는 같은 글꼴로 0123456789를 씁니다. 두 파일을 생성기에 올리면 다음 번호를 두 부분에 똑같이 넣어 줍니다."),
+        ("Word에서 번호가 있는 추첨권은 어떻게 만드나요?",
+         "Word의 편지 병합 기능과 Excel에서 만든 번호 목록을 사용합니다. 설정이 번거롭다면 추첨 생성기 갤러리에서 디자인을 고르고 첫 번호와 마지막 번호를 입력하세요."),
     ],
     "hi": [
         ("क्या रैफ़ल जनरेटर सच में मुफ़्त है?",
@@ -473,7 +541,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("टिकट पर QR कोड क्या है? क्या यह साबित करता है कि भुगतान हो गया?",
          "QR कोड, जब सक्रिय हो, सिर्फ़ यह पुष्टि करता है कि वह नंबर सच में इस जनरेटर से निकला है — टिकट का स्रोत —, न कि भुगतान हो गया; यह अभी भी पर्ची और बिक्री नियंत्रण सूची का काम है। QR वाले हर अनुरोध की अपनी नंबर सीमा होती है (आज {max_qr})।"),
         ("क्या ड्रॉ सच में जाँचा जा सकता है? यह कैसे काम करता है?",
-         "हाँ: नतीजा केवल नंबरों के दायरे, कितने निकाले जाते हैं, और आयोजक द्वारा नियंत्रित न की जा सकने वाली एक सार्वजनिक सीड (जैसे drand की सार्वजनिक यादृच्छिकता) पर निर्भर करता है। इन तीन जानकारियों से कोई भी ब्राउज़र में वही हिसाब दोहराकर वही नतीजा पा सकता है।"),
+         "हाँ: नतीजा केवल नंबरों के दायरे, कितने निकाले जाते हैं, और आयोजक द्वारा नियंत्रित न किए जा सकने वाले ड्रॉ के एक सार्वजनिक कोड (जैसे drand की सार्वजनिक यादृच्छिकता) पर निर्भर करता है। इन तीन जानकारियों से कोई भी ब्राउज़र में वही हिसाब दोहराकर वही नतीजा पा सकता है।"),
         ("क्या यह मोबाइल पर अच्छे से चलता है? क्या इसे ऐप की तरह इंस्टॉल कर सकते हैं?",
          "हाँ: साइट मोबाइल और टैबलेट के अनुसार ढल जाती है, और इसे ब्राउज़र से सीधे ऐप (PWA) की तरह इंस्टॉल किया जा सकता है, अपने आइकॉन के साथ और ऐप स्टोर की ज़रूरत के बिना।"),
         ("यह कितनी भाषाओं में उपलब्ध है?",
@@ -482,6 +550,10 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "यह वही जनरेशन इंजन इस्तेमाल करता है (वही शीट लेआउट और नंबरिंग), लेकिन यह अलग प्रोग्राम है जो इंस्टॉल होने के बाद इंटरनेट के बिना चलता है; कुछ सुविधाएँ सिर्फ़ साइट पर हैं (टेम्पलेट एडिटर, शेयर करने योग्य लिंक वाला ड्रॉ) और कुछ सिर्फ़ ऐप में (अनुरोध को अपनी फ़ाइल में सहेजना)।"),
         ("क्या रैफ़ल के लिए अनुमति या लाइसेंस चाहिए?",
          "यह देश, क्षेत्र और अक्सर नगरपालिका पर निर्भर करता है: कुछ जगहों पर अनुमति या लाइसेंस लेना पड़ता है (जैसे नगर निकाय या किसी अन्य प्राधिकरण से), कुछ जगहों पर नहीं। यह सेवा नहीं जान सकती कि आप पर क्या लागू होता है: टिकट बेचने से पहले हमेशा स्थानीय नियम जाँच लें। {como_fazer} पर चरण-दर-चरण गाइड बताते हैं कि रैफ़ल कैसे आयोजित करें। रैफ़ल जनरेटर डिज़ाइन, नंबरिंग और ड्रॉ में मदद करता है; यह कानूनी सलाह नहीं है।"),
+        ("Canva में बने रैफ़ल टिकटों पर नंबर कैसे डालें?",
+         "स्टब और टिकट पर 0001 लिखें और डिज़ाइन PDF में डाउनलोड करें। दूसरी PDF में उसी फ़ॉन्ट में 0123456789 लिखें। दोनों जनरेटर में अपलोड करें: वह आगे के नंबर दोनों हिस्सों पर एक जैसे लिख देता है।"),
+        ("Word में नंबर वाले रैफ़ल टिकट कैसे बनाएँ?",
+         "Word के मेल मर्ज और Excel में बनी नंबरों की सूची से। अगर यह सेट नहीं करना चाहते, तो रैफ़ल जनरेटर की गैलरी से डिज़ाइन चुनें और पहला व आखिरी नंबर बताएँ।"),
     ],
 }
 
@@ -490,6 +562,8 @@ for _lg, _pares in _novas.DADOS.items():
 DADOS["pt-br"] = _ptbr.derivar_tudo(DADOS["pt"])      # o portugues do Brasil deriva-se do de Portugal (core/ptbr.py)
 
 N_PERGUNTAS = len(DADOS["pt"])
+# as perguntas a que se liga de fora (`/perguntas-frequentes#<id>`): {posicao: id}; o guia de numeracao liga a estas duas (#305)
+ANCORAS = {12: "numerar-canva", 13: "numerar-word"}
 
 
 # A quem se pede a licença em Portugal (#306, decisão do dono 2026-12-22): só em português de Portugal, com o diploma oficial (verificado no
@@ -526,7 +600,7 @@ def perguntas(lingua: str = "pt") -> list[dict]:
     lingua = lingua if lingua in DADOS else "pt"
     pares = DADOS[lingua]
     valores = _valores(lingua)
-    saida = [{"pergunta": p.format_map(valores), "resposta": r.format_map(valores)} for p, r in pares]
+    saida = [{"pergunta": p.format_map(valores), "resposta": r.format_map(valores), "id": ANCORAS.get(i, "")} for i, (p, r) in enumerate(pares)]
     if lingua == "pt":
         licenca = next(i for i, (_, r) in enumerate(pares) if "{como_fazer}" in r)     # a pergunta da licença
         saida[licenca]["resposta"] = saida[licenca]["resposta"].replace(_ANTES_DE, f" {LICENCA_PT}{_ANTES_DE}")

@@ -47,7 +47,11 @@ def test_estrutura_igual_em_todas_as_linguas(nome, lg):
     assert len(g["passos"]) == guias.N_PASSOS and len(g["dicas"]) == guias.N_DICAS
     for p in g["passos"]:
         assert 3 <= len(p["titulo"]) <= 70 and len(p["texto"]) > 50, (lg, p["titulo"])
-    for texto in [g["titulo"], g["intro"], g["fim"], *g["dicas"], *(p["titulo"] + p["texto"] for p in g["passos"])]:
+    # os passos levam marcadores `{id}`/`{id:rotulo}` para as ferramentas (#315): cada um tem de ter destino, e fora deles nao ha chavetas
+    for p in g["passos"]:
+        assert {m[1] for m in guias.ligacoes.MARCADOR.finditer(p["texto"])} <= set(g["ligacoes"]), (lg, p["titulo"])
+    passos = [p["titulo"] + guias.ligacoes.MARCADOR.sub("", p["texto"]) for p in g["passos"]]
+    for texto in [g["titulo"], g["intro"], g["fim"], *g["dicas"], *passos]:
         assert "{" not in texto and "}" not in texto and "<" not in texto, (lg, texto[:40])
 
 
@@ -86,8 +90,8 @@ def test_o_html_estatico_leva_o_guia_inteiro_em_cada_lingua(c, nome):
         h = c.get(url).text
         g = guias.guia(nome, lg)
         corpo = h.split('<div class="seo-estatico">')[1]
-        propria, outros = corpo.split("<h2>", 1)[0], corpo.split("<h2>", 1)[1]        # o guia, e a seguir «Outros guias» (ligações aos restantes)
-        assert len(re.findall(r"<h1>", corpo)) == 1 and propria.count("<li>") == guias.N_PASSOS + guias.N_DICAS, (lg, nome)
+        propria, outros = corpo.rsplit("<h2>", 1)        # o guia (o «quantos» tem um <h2> seu, a tabela), e a seguir «Outros guias» (ligações aos restantes)
+        assert len(re.findall(r"<h1>", corpo)) == 1 and propria.count("<li>") == guias.N_PASSOS + guias.N_DICAS + len(g.get("metodo", {}).get("passos", [])), (lg, nome)
         assert outros.count("<li>") == len(guias.NOMES) - 1 and f'href="{url}"' not in outros, (lg, nome)
         # o <h1> (no corpo) e sempre o titulo do guia; o <title> pode ter uma variante pt-br distinta so para nao duplicar
         # com o de Portugal nos motores de busca (issue #220, `seo._ptbr_nome`) — o <h1> fica igual de proposito
@@ -135,3 +139,38 @@ def test_o_modelo_escola_do_exemplo_cabe_5_vezes_na_folha_a4():
     largura, altura = (float(v) * 25.4 / 72 for v in (PdfReader(io.BytesIO(pdf)).pages[0].mediabox[2:]))
     assert (round(largura), round(altura)) == (190, 55)
     assert int(210 // largura) * int(297 // altura) == 5
+
+
+# ------------------------------------------------------------------ #310: a folha do metodo do sorteio para a camara municipal
+def test_o_exemplo_e_o_codigo_da_folha_sao_um_vetor_do_teste_do_sorteio(capsys):
+    from test_sorteio import VETORES
+    from web.guias.sorteio_metodo import CODIGO, EXEMPLO
+    args = (EXEMPLO["de"], EXEMPLO["ate"], EXEMPLO["quantos"], EXEMPLO["codigo"], ())
+    assert (args, list(EXEMPLO["numeros"])) in [(a, list(r)) for a, r in VETORES]
+    espaco = {}
+    exec(CODIGO, espaco)                                                        # o codigo que se entrega corre tal como esta…
+    assert capsys.readouterr().out.strip() == str(list(EXEMPLO["numeros"])) and f"# {list(EXEMPLO['numeros'])}" in CODIGO
+    for (de, ate, quantos, codigo, *resto), esperado in VETORES:                # …e da o mesmo que o site em todos os vetores
+        saltar = {n for a, b in (resto[0] if resto else ()) for n in range(a, b + 1)}
+        assert espaco["sortear"](de, ate, quantos, codigo, saltar) == list(esperado)
+
+
+@pytest.mark.parametrize("lg", LINGUAS)
+def test_a_folha_do_metodo_em_cada_lingua(c, lg):
+    m = c.get("/api/guia/sorteio", headers={"X-Lingua": lg}).json()["metodo"]
+    assert "29, 38, 74" in m["exemplo"] and "semente-um" in m["exemplo"] and "{" not in m["exemplo"]
+    assert m["ligacao"] == "/sorteio?de=1&ate=100&n=3&s=semente-um"
+    assert "TypeScript" in m["linguagem"] and "Python" in m["linguagem"] and "drand" in m["dados"]
+    assert len(m["passos"]) == 4 and "SHA-256" in m["passos"][1] and "2^64" in m["passos"][2]
+    assert ":0:0" in m["passos"][1] and ":0:1" in m["passos"][2] and ":1:0" in m["passos"][3]
+    caminho = guias.CAMINHOS["sorteio"]
+    h = c.get(caminho if lg == "pt" else f"/{lg}{caminho}").text
+    assert html.escape(m["titulo"]) in h and html.escape(m["exemplo"]) in h and html.escape(m["codigo"]) in h
+    prefixo = "" if lg == "pt" else f"/{lg}"
+    assert f'href="{prefixo}/sorteio?de=1&amp;ate=100&amp;n=3&amp;s=semente-um"' in h
+
+
+def test_a_folha_do_metodo_nao_promete_que_a_camara_aceita(c):
+    m = c.get("/api/guia/sorteio", headers={"X-Lingua": "pt"}).json()["metodo"]
+    assert "Esta exigência só foi confirmada em Lisboa" in m["intro"] and "não garante a autorização" in m["intro"]
+    assert c.get("/api/guia/escolas").json()["metodo"] is None

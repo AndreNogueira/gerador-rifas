@@ -38,7 +38,20 @@ class Guardado:
     cor_serie: str = ""
     cor_numeros: str = ""
     nome_saida: str = ""
+    # so nos guardados mais recentes. None = o guardado e anterior a este campo: ao usa-lo, o do formulario fica como esta
+    porfolha: str | None = None
+    marcas: str | None = None
+    logo_posicao: str | None = None
+    logo_tamanho: str | None = None
+    qr: str | None = None
+    qr_posicao: str | None = None
+    qr_tamanho: str | None = None
+    assinatura: str | None = None
     atualizado_em: int = 0          # epoch segundos (UTC); quem chama decide a hora
+
+
+OPCOES = ("inicio", "fim", "digitos", "modo", "por_ficheiro", "papel", "margem", "prefixos", "saltar", "cor_serie", "cor_numeros", "nome_saida")
+OPCOES_RECENTES = ("porfolha", "marcas", "logo_posicao", "logo_tamanho", "qr", "qr_posicao", "qr_tamanho", "assinatura")      # as que podem ser None
 
 
 def validar_nome(nome: str) -> str:
@@ -51,12 +64,8 @@ def validar_nome(nome: str) -> str:
 
 def opcoes(g: Guardado) -> dict:
     """Os campos de opcoes (tudo menos `nome` e `atualizado_em`), prontos a gravar/enviar - p.ex. para o codigo do
-    servidor (so opcoes, nunca ficheiros) ou para o registo no IndexedDB/guardados.json."""
-    return {
-        "inicio": g.inicio, "fim": g.fim, "digitos": g.digitos, "modo": g.modo, "por_ficheiro": g.por_ficheiro,
-        "papel": g.papel, "margem": g.margem, "prefixos": g.prefixos, "saltar": g.saltar, "cor_serie": g.cor_serie,
-        "cor_numeros": g.cor_numeros, "nome_saida": g.nome_saida,
-    }
+    servidor (so opcoes, nunca ficheiros) ou para o registo no IndexedDB/guardados.json. As que o guardado nao tem ficam de fora."""
+    return {k: v for k in OPCOES + OPCOES_RECENTES if (v := getattr(g, k)) is not None}
 
 
 def guardar(lista: list[Guardado], novo: Guardado) -> list[Guardado]:
