@@ -181,7 +181,7 @@ export function CartaoTemplate({
       <p className="suave dica" data-testid="aviso-licenca">
         {t("web_aviso_licenca")}
       </p>
-      <Galeria desativado={bloqueado || ocupado !== null} />
+      <Galeria desativado={bloqueado || ocupado !== null} campos={campos} />
       <EtiquetasNumeradas desativado={bloqueado || ocupado !== null} />
       <p className="suave">
         <Ligacao para="/editor" className="editor-ligacao" data-testid="ligacao-editor">
