@@ -14,7 +14,7 @@ import { MensagemComprador } from "./MensagemComprador";
 import { MeusGuardados } from "./MeusGuardados";
 import { Partilhar } from "./Partilhar";
 import { useResultado } from "./resultado";
-import { enderecoPublico, Ligacao } from "./rota";
+import { enderecoPublico, galeriaNoEndereco, Ligacao, navegar, useLocalizacao } from "./rota";
 import { aCorrer, chaveDaPrevia, useSessao } from "./sessao";
 
 const TOPICO_ALGARISMOS = 3; // posição de «2 Algarismos» na lista do tutorial (core.tutorial.TOPICO_ALGARISMOS)
@@ -35,6 +35,12 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
   const s = useSessao();
   const [expandido, setExpandido] = useState(false);
   const [galeriaAberta, setGaleriaAberta] = useState(false);
+  // «Escolher um desenho» na página inicial: lê-se uma vez e sai do endereço, para recarregar a página não voltar a abrir a galeria
+  const localizacao = useLocalizacao();
+  const [desenhoPedido] = useState(() => galeriaNoEndereco());
+  useEffect(() => {
+    if (galeriaNoEndereco() && localizacao.startsWith("/criar?")) navegar("/criar", true);
+  }, [localizacao]);
   const a_gerar = aCorrer(s.sessao);
 
   // no telemóvel o resultado aparece fora do ecrã: leva-se lá quem tocou no botão (`resultado.tsx`)
@@ -104,6 +110,7 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
               erroAoAbrir={s.erroAoAbrir}
               aoEscolher={(f) => void s.carregarTemplate(f)}
               aoAlternarGaleria={setGaleriaAberta}
+              desenhoPedido={desenhoPedido}
             />
             <CartaoAlgarismos
               sessao={s.sessao}

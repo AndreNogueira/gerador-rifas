@@ -160,7 +160,10 @@ export function CartaoTemplate({
   erroAoAbrir,
   aoEscolher,
   aoAlternarGaleria,
+  desenhoPedido,
 }: PropsComuns & {
+  /** O desenho da galeria que veio no endereço ("" = nenhum). */
+  desenhoPedido: string;
   aoAlternarGaleria: (aberta: boolean) => void;
   campos: Campos;
   calculo: Calculo | null;
@@ -199,18 +202,23 @@ export function CartaoTemplate({
         </Estado>
       ) : (
         <Estado cor={ficheiro ? COR_DO_ESTADO[ficheiro.estado] : "suave"} testid="estado-template">
-          {ficheiro?.texto ?? ""}
+          {ficheiro?.texto ?? t("web_c1_vazio")}
         </Estado>
       )}
-      <p className="suave dica" data-testid="aviso-licenca">
-        {t("web_aviso_licenca")}
-      </p>
-      <Galeria desativado={bloqueado || ocupado !== null} aoAlternar={aoAlternarGaleria} />
+      <Galeria
+        desativado={bloqueado || ocupado !== null}
+        aoAlternar={aoAlternarGaleria}
+        pedido={desenhoPedido}
+      />
       <EtiquetasNumeradas desativado={bloqueado || ocupado !== null} />
       <p className="suave">
         <Ligacao para="/editor" className="editor-ligacao" data-testid="ligacao-editor">
           {t("web_editor")} →
         </Ligacao>
+      </p>
+      {/* depois das duas vias (o ficheiro próprio e os desenhos prontos): primeiro o que fazer, a seguir o que confirmar */}
+      <p className="suave dica" data-testid="aviso-licenca">
+        {t("web_aviso_licenca")}
       </p>
       {sessao?.info?.tem_folha && (
         <div className="folha">

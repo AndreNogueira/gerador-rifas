@@ -225,7 +225,11 @@ describe("carregar ficheiros", () => {
   it("sem template os botões de pré-visualizar e gerar estão desativados", async () => {
     abrir();
     await screen.findByRole("heading", { name: "Gerador de Rifas" });
-    await waitFor(() => expect(t("estado-template")).toHaveTextContent("Escolha o PDF do template."));
+    await waitFor(() =>
+      expect(t("estado-template")).toHaveTextContent(
+        "Carregue o PDF do seu modelo ou escolha um desenho pronto.",
+      ),
+    );
     expect(t("previa")).toBeDisabled();
     expect(t("gerar")).toBeDisabled();
   });
@@ -574,7 +578,11 @@ describe("limpar tudo", () => {
     await userEvent.click(await screen.findByTestId("dialogo-ok"));
     await waitFor(() => expect(servidor.chamadas("DELETE", /sessao1$/)).toHaveLength(1));
     await waitFor(() => expect(localStorage.getItem("rifas.sessao")).toBe("sessao2"));
-    await waitFor(() => expect(t("estado-template")).toHaveTextContent("Escolha o PDF do template."));
+    await waitFor(() =>
+      expect(t("estado-template")).toHaveTextContent(
+        "Carregue o PDF do seu modelo ou escolha um desenho pronto.",
+      ),
+    );
     expect(t("nome")).toHaveValue("");
     expect(t("ate")).toHaveValue("1000");
   });

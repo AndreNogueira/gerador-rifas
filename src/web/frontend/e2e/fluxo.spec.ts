@@ -241,6 +241,22 @@ test.describe("o gerador, de ponta a ponta", () => {
     });
   });
 
+  test("da página inicial aos desenhos prontos, num telemóvel (issues #278 e #374)", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await page.getByTestId("landing-escolher-desenho").click();
+    const galeria = page.getByTestId("galeria");
+    await expect(galeria).toHaveAttribute("open", "");
+    await expect(galeria.locator("summary")).toBeInViewport({ ratio: 1 });
+    await expect(page.getByTestId("galeria-previa")).toBeInViewport({ ratio: 1 });
+    await expect(page).toHaveURL(/\/criar$/);
+    await expect(page.locator(".passo-2 h2")).toHaveText(/^Algarismos 0–9\s*2$/); // sem «(obrigatório)»
+    await page.goBack();
+    await page.getByRole("link", { name: "Natal", exact: true }).click();
+    await expect(page.getByTestId("galeria-desenho")).toContainText("Natal");
+    await expect(galeria.locator("summary")).toBeInViewport({ ratio: 1 });
+  });
+
   test("«Limpar tudo» recomeça do zero", async ({ page }) => {
     await prepararFicheiros(page);
     await page.getByTestId("limpar").click();

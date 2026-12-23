@@ -140,12 +140,18 @@ export function Landing() {
           <ul className="landing-galeria">
             {DESENHOS.map((d) => (
               <li key={d.id}>
-                <Bilhete id={d.id} alt={d.nome} />
+                <Ligacao para={`/criar?galeria=${d.id}`} data-testid={`landing-desenho-${d.id}`}>
+                  <Bilhete id={d.id} alt={d.nome} />
+                </Ligacao>
               </li>
             ))}
           </ul>
           <p className="guia-ligacoes">
-            <Ligacao para="/criar" className="botao secundario">
+            <Ligacao
+              para="/criar?galeria=bosque"
+              className="botao secundario"
+              data-testid="landing-escolher-desenho"
+            >
               {t("web_lp_galeria_cta")}
             </Ligacao>
           </p>

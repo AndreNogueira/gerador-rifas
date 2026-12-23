@@ -80,7 +80,9 @@ describe("cada separador tem a sua sessão (issue #326)", () => {
     const b = abrirSeparador();
     await waitFor(() => expect(criadas()).toBe(2), { timeout: 4000 });
     await waitFor(() =>
-      expect(b.getByTestId("estado-template")).toHaveTextContent("Escolha o PDF do template."),
+      expect(b.getByTestId("estado-template")).toHaveTextContent(
+        "Carregue o PDF do seu modelo ou escolha um desenho pronto.",
+      ),
     );
     expect(b.queryByTestId("sessao-perdida")).toBeNull();
     expect(screen.queryByTestId("dialogo-texto")).toBeNull();

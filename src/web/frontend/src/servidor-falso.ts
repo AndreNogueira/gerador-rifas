@@ -84,7 +84,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_logo_posicao: "Posição do logótipo",
     web_logo_tamanho: "Tamanho do logótipo",
     web_logo_remover: "Remover logótipo",
-    web_galeria: "Sem template? Escolha um da galeria",
+    web_galeria: "Não tem modelo? Escolha um desenho pronto",
     web_galeria_usar: "Usar este template",
     web_galeria_exemplo_aviso:
       "Ainda não escreveu os dados da sua rifa. Se continuar, os bilhetes saem com um título, prémios e uma data de exemplo.",
@@ -377,6 +377,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     c1_titulo: "Template (PDF)",
     c1_placeholder: "PDF do Canva",
     c1_vazio: "Escolha o PDF do template.",
+    web_c1_vazio: "Carregue o PDF do seu modelo ou escolha um desenho pronto.",
     c1_analisar: "A analisar o template…",
     c2_titulo: "Algarismos (obrigatório)",
     c2_titulo_sem_obrigatorio: "Algarismos",
@@ -624,7 +625,12 @@ export class ServidorFalso {
     const id = `sessao${this.proximoId++}`;
     const s: Sessao = {
       sessao: id,
-      template: { nome: "", estado: "vazio", texto: "Escolha o PDF do template.", detalhe: "" },
+      template: {
+        nome: "",
+        estado: "vazio",
+        texto: "Carregue o PDF do seu modelo ou escolha um desenho pronto.",
+        detalhe: "",
+      },
       algarismos: { nome: "", estado: "vazio", texto: "—", detalhe: "" },
       info: null,
       pronto: false,

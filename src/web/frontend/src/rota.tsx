@@ -112,6 +112,11 @@ export function navegar(para: string, substituir = false): void {
   window.dispatchEvent(new Event(EVENTO));
 }
 
+/** O desenho da galeria pedido no endereço (`/criar?galeria=natal`); "" se nenhum. */
+export function galeriaNoEndereco(pesquisa: string = window.location.search): string {
+  return new URLSearchParams(pesquisa).get("galeria") ?? "";
+}
+
 export function Ligacao({
   para,
   onClick,

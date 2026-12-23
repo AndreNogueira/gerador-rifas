@@ -68,16 +68,19 @@ function Contagem({ valor, max }: { valor: string; max: number }) {
 }
 
 /**
- * «Sem template? Escolha um da galeria»: um desenho, os textos da rifa, e «Usar este template» cria o template e os algarismos na sessão.
+ * «Não tem modelo? Escolha um desenho pronto»: um desenho, os textos da rifa, e «Usar este template» cria o template e os algarismos na sessão.
  * A pré-visualização desenha-se no servidor (com os textos escritos); as letras que a Vera não tem dão um aviso em vez de uma imagem.
  */
 export function Galeria({
   desativado,
   aoAlternar,
+  pedido = "",
 }: {
   desativado: boolean;
   /** Abriu-se ou fechou-se a caixa. */
   aoAlternar?: (aberta: boolean) => void;
+  /** O desenho que a pessoa escolheu noutra página (`/criar?galeria=natal`): a caixa abre-se com ele, à vista. Um que não existe ignora-se. */
+  pedido?: string;
 }) {
   const { t, lingua } = useI18n();
   const s = useSessao();
@@ -96,6 +99,16 @@ export function Galeria({
   const semRede = !!erro && passageira;
   const [tentativa] = useTentarDeNovo(semRede);
   const anterior = useRef("");
+  const caixa = useRef<HTMLDetailsElement>(null);
+
+  useEffect(() => {
+    const el = caixa.current;
+    if (!el || !DESENHOS.some((d) => d.id === pedido)) return;
+    setDesenho(pedido);
+    el.open = true;
+    el.querySelector("summary")?.focus({ preventScroll: true });
+    el.scrollIntoView({ block: "start", behavior: "instant" }); // a página acabou de abrir: aparece já ali, não desliza
+  }, [pedido]);
 
   // só contam os prémios das caixas que se vêem (os das caixas escondidas ficam guardados, mas não vão na rifa)
   const premios = f.premios.slice(0, quantos).filter((p) => p.trim());
@@ -158,6 +171,7 @@ export function Galeria({
 
   return (
     <details
+      ref={caixa}
       className="galeria"
       data-testid="galeria"
       onToggle={(e) => {

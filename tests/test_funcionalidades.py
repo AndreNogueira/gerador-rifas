@@ -100,7 +100,7 @@ def test_o_onde_diz_o_menu_no_windows_e_a_pagina_no_site():
         galeria_w = next(t for t in tutorial.lista_de_topicos("windows") if t[1] == "Galeria de templates")
         galeria_s = next(t for t in tutorial.lista_de_topicos("web") if t[1] == "Galeria de templates")
         guardar = next(t for t in tutorial.lista_de_topicos("web") if t[1].startswith("Guardar"))
-    assert "menu «Extras» → «Galeria de templates»" in galeria_w[2] and "Onde: «Sem template? Escolha um da galeria»" in galeria_s[2]
+    assert "menu «Extras» → «Galeria de templates»" in galeria_w[2] and "Onde: «Não tem modelo? Escolha um desenho pronto»" in galeria_s[2]
     assert "Onde" not in guardar[2]
 
 

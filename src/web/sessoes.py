@@ -179,7 +179,7 @@ def _ficheiros(s: SessaoEstado, lg: str) -> tuple:
     a = s.analise
     tr = lambda chave, **kw: i18n.traduzir(chave, lg, **kw)  # noqa: E731
     if not s.tpl_nome or a is None:
-        tpl = Ficheiro(nome=s.tpl_nome, estado="vazio", texto=tr("c1_vazio"))
+        tpl = Ficheiro(nome=s.tpl_nome, estado="vazio", texto=tr("web_c1_vazio"))
     elif a[0] in ("ok", "alg"):
         info = a[1] if a[0] == "ok" else a[3]
         ok = tr("c1_ok_uma", primeiro=info.primeiro) if info.n_campos == 1 else tr("c1_ok", n=info.n_campos, primeiro=info.primeiro, ultimo=info.ultimo)

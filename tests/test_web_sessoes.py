@@ -86,9 +86,9 @@ def _esperar(c, s, estados=("ok", "erros", "cancelado", "falhou"), limite=60, li
 # ------------------------------------------------------------------ sessao e uploads
 def test_nova_sessao_esta_vazia_e_traduzida(cliente):
     d = cliente.post("/api/sessoes", headers={"X-Lingua": "en"}).json()
-    assert d["template"]["estado"] == "vazio" and d["template"]["texto"] == "Choose the template PDF."
+    assert d["template"]["estado"] == "vazio" and d["template"]["texto"] == "Upload your template PDF or pick a ready-made design."
     assert d["algarismos"]["estado"] == "vazio" and d["pronto"] is False and d["info"] is None and d["trabalho"]["estado"] == "livre"
-    assert cliente.get(f"/api/sessoes/{d['sessao']}", headers={"X-Lingua": "pt"}).json()["template"]["texto"] == "Escolha o PDF do template."
+    assert cliente.get(f"/api/sessoes/{d['sessao']}", headers={"X-Lingua": "pt"}).json()["template"]["texto"] == "Carregue o PDF do seu modelo ou escolha um desenho pronto."
 
 
 def test_lingua_do_pedido_vem_do_cabecalho_ou_do_browser(cliente):
