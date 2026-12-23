@@ -1,6 +1,7 @@
 """M6 na webapp: o QR so existe com VERIFICACAO_CHAVE, e a pagina /V/<codigo> confirma (ou nao) os codigos emitidos."""
 import html
 import io
+import re
 import time
 import urllib.parse
 from pathlib import Path
@@ -59,7 +60,7 @@ def test_sem_chave_nao_ha_qr_e_pedi_lo_e_um_aviso(c):
     assert c.post(f"/api/sessoes/{s}/previa", json=CAMPOS).status_code == 200                       # sem QR continua tudo igual
     r = c.get("/V/ABC.DEF", headers={"Accept-Language": "en"})
     assert r.status_code == 404 and "not available" in r.text
-    assert 'href="https://rifas.exemplo.pt/en"' in r.text and "Made with" in r.text                 # ligação de promoção, mesmo sem QR ligado
+    assert 'href="https://rifas.exemplo.pt/en?utm_source=qr"' in r.text and "Made with" in r.text                 # ligação de promoção, mesmo sem QR ligado
 
 
 def test_com_chave_a_previa_e_a_geracao_levam_o_qr(c, monkeypatch):
@@ -89,10 +90,10 @@ def test_a_pagina_confirma_um_codigo_emitido_com_o_aviso_e_sem_indexar(c, monkey
     assert r.status_code == 200 and "Código válido" in r.text and "Bilhete A-0001" in r.text and "Rifa: Rifa de Natal" in r.text
     assert "Não prova que o bilhete foi pago" in r.text
     assert r.headers["cache-control"] == "no-store" and "noindex" in r.headers["x-robots-tag"] and 'content="noindex,nofollow"' in r.text
-    assert 'href="https://rifas.exemplo.pt/"' in r.text and "Feito com o Gerador de Rifas" in r.text    # ligação de promoção, pt sem prefixo
+    assert 'href="https://rifas.exemplo.pt/?utm_source=qr"' in r.text and "Feito com o Gerador de Rifas" in r.text    # ligação de promoção, pt sem prefixo
     pagina_en = c.get(f"/v/{_codigo().lower()}", headers={"Accept-Language": "en"}).text
     assert pagina_en.count("Valid code") == 1          # minusculas e noutra lingua
-    assert 'href="https://rifas.exemplo.pt/en"' in pagina_en and "Made with Raffle Generator" in pagina_en
+    assert 'href="https://rifas.exemplo.pt/en?utm_source=qr"' in pagina_en and "Made with Raffle Generator" in pagina_en
     sem_evento = c.get(f"/V/{_codigo(evento='')}", headers={"Accept-Language": "pt"}).text
     assert "Código válido" in sem_evento and "Rifa:" not in sem_evento
 
@@ -117,6 +118,20 @@ def test_robots_nao_deixa_indexar_as_verificacoes_e_as_metricas_so_levam_o_resul
     serv.metricas.descarregar(tudo=True)
     linhas = serv.metricas._consultar("SELECT tipo, a, b, c FROM eventos WHERE tipo='verificacao' ORDER BY a")
     assert linhas == [("verificacao", "invalido", "", ""), ("verificacao", "ok", "", "")]            # nunca o numero, a serie nem o evento
+
+
+def test_a_ligacao_da_pagina_do_qr_conta_como_campanha_e_nao_leva_nada_do_bilhete(c, monkeypatch):
+    """#353: a etiqueta é a mesma para qualquer bilhete (válido ou não), soma em «Campanhas» e não muda o endereço canónico."""
+    monkeypatch.setenv("VERIFICACAO_CHAVE", CHAVE)
+    ligacoes = {re.search(r'<a href="([^"]+)"', c.get(f"/V/{codigo}", headers={"Accept-Language": "en"}).text)[1]
+                for codigo in (_codigo(), _codigo(evento="Outra rifa"), "lixo")}
+    assert ligacoes == {"https://rifas.exemplo.pt/en?utm_source=qr"}
+    destino = urllib.parse.urlsplit(ligacoes.pop())
+    assert '<link rel="canonical" href="https://rifas.exemplo.pt/en" />' in c.get(f"{destino.path}?{destino.query}").text
+    ecra = {"ecra_l": 390, "ecra_a": 844, "janela_l": 390, "janela_a": 700, "dpr": 3, "toque": True, "campanha": urllib.parse.parse_qs(destino.query)["utm_source"][0]}
+    assert c.post("/api/ecra", json=ecra, headers={"User-Agent": "Mozilla/5.0 (iPhone)"}).status_code == 204
+    paineis = {p["id"]: p for p in c.app.state.servico.metricas.evolucao(1)["paineis"]}
+    assert [(s["nome"], s["valores"]) for s in paineis["campanhas"]["series"]] == [("qr", [1])]
 
 
 def test_o_qr_tem_um_teto_de_numeros_proprio(c, monkeypatch):

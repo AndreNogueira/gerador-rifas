@@ -117,6 +117,17 @@ describe("página do sorteio (M7)", () => {
     expect(botao).toHaveClass("secundario");
   });
 
+  it("junto ao botão do drand avisa-se que liga a um serviço externo, que recebe o IP (#382)", async () => {
+    abrir("/sorteio");
+    const botao = await screen.findByTestId("sorteio-drand");
+    expect(botao).toHaveAccessibleDescription(
+      /api\.drand\.sh, um serviço externo, que recebe o seu endereço IP/,
+    );
+    expect(t("sorteio-drand-aviso").compareDocumentPosition(botao)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    await userEvent.click(t("sorteio-modo-premios"));
+    expect(t("sorteio-premio-0-drand")).toHaveAccessibleDescription(/api\.drand\.sh/);
+  });
+
   it("com vários prémios, cada um vai buscar o seu código ao drand (#375)", async () => {
     abrir("/sorteio?de=1&ate=100");
     await userEvent.click(await screen.findByTestId("sorteio-modo-premios"));

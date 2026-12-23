@@ -436,6 +436,17 @@ export interface ComentarioPublico {
   visitante: number;
   texto: string;
 }
+/** O que se envia ao deixar um comentário. `site` é o campo-isco. */
+export interface NovoComentario {
+  texto: string;
+  anonimo: boolean;
+  nome: string;
+  /** A autorização para o citar fora da página «Comentários», e o tipo de organização que só vai com ela. */
+  citar: boolean;
+  organizacao: string;
+  site: string;
+}
+
 export interface ListaComentarios {
   total: number;
   itens: ComentarioPublico[];
@@ -687,8 +698,7 @@ export const api = {
   publico: () => pedir<Publico>("GET", "/api/publico"),
   comentarios: (antes = "") =>
     pedir<ListaComentarios>("GET", `/api/comentarios${antes ? `?antes=${encodeURIComponent(antes)}` : ""}`),
-  comentar: (c: { texto: string; anonimo: boolean; nome: string; site: string }) =>
-    pedir<{ ok: boolean }>("POST", "/api/comentarios", { json: c }),
+  comentar: (c: NovoComentario) => pedir<{ ok: boolean }>("POST", "/api/comentarios", { json: c }),
   reportarProblema: (p: {
     resumo: string;
     descricao: string;

@@ -37,9 +37,16 @@ export function paginaParaPartilhar(local: string): string {
   return PAGINAS_PARTILHAVEIS.includes(caminho) || GUIAS[caminho] ? caminho : "/";
 }
 
-/** O endereço que se partilha: a página na língua em que se está (`/en`, `/ja/sorteio`…); o português não leva prefixo. */
+/** Igual para toda a gente: só diz ao painel («Campanhas») que a visita veio de uma partilha. */
+const ETIQUETA = "?utm_source=partilha";
+
+/**
+ * O endereço que se partilha: a página na língua em que se está (`/en`, `/ja/sorteio`…); o português não leva prefixo. Só o da página inicial
+ * leva a etiqueta; o das páginas de dentro e o do resultado do sorteio (`conteudo`) ficam limpos.
+ */
 export function enderecoParaPartilhar(origem: string, lingua: string | null, local = "/"): string {
-  return `${origem}${comPrefixo(paginaParaPartilhar(local), lingua)}`;
+  const pagina = paginaParaPartilhar(local);
+  return `${origem}${comPrefixo(pagina, lingua)}${pagina === "/" ? ETIQUETA : ""}`;
 }
 
 export interface LigacaoDePartilha {

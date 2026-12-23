@@ -14,8 +14,15 @@ function json(corpo: unknown, estado = 200) {
 beforeEach(() => {
   pedidos = [];
   lista = [
-    { id: "a", pais: "PT", texto: "Muito bom, obrigado!", estado: "novo" },
-    { id: "b", pais: "??", texto: "Um comentário vindo de um país desconhecido", estado: "lido" },
+    { id: "a", pais: "PT", texto: "Muito bom, obrigado!", estado: "novo", citar: true, organizacao: "clube" },
+    {
+      id: "b",
+      pais: "??",
+      texto: "Um comentário vindo de um país desconhecido",
+      estado: "lido",
+      citar: false,
+      organizacao: "",
+    },
   ];
   vi.stubGlobal(
     "fetch",
@@ -32,6 +39,10 @@ beforeEach(() => {
         const { estado } = JSON.parse(init?.body as string);
         lista = lista.map((c) => (c.id === id ? { ...c, estado } : c));
         return json({ estado });
+      }
+      if (metodo === "POST" && url.endsWith("/nao-citar")) {
+        lista = lista.map((c) => (url.includes(`/${c.id}/`) ? { ...c, citar: false, organizacao: "" } : c));
+        return json({ citar: false });
       }
       if (metodo === "POST") {
         const marcados = lista.filter((c) => c.estado === "novo").length;
@@ -55,6 +66,19 @@ afterEach(() => {
 });
 
 describe("os comentários no painel do dono", () => {
+  it("diz quais se podem citar e deixa retirar a autorização, nunca dá-la (#355)", async () => {
+    render(<AdminComentarios leitura={false} aoSairDaSessao={() => {}} />);
+    const citacoes = async () =>
+      (await screen.findAllByTestId("admin-comentario-citar")).map((c) => c.textContent);
+    expect(await citacoes()).toEqual(["Pode citar (clube)", "Não citar"]);
+    await userEvent.click(screen.getByTestId("admin-comentario-nao-citar")); // só há um botão: o do que se pode citar
+    await waitFor(async () => expect(await citacoes()).toEqual(["Não citar", "Não citar"]));
+    expect(pedidos.some((p) => p.metodo === "POST" && p.url === "/api/admin/comentarios/a/nao-citar")).toBe(
+      true,
+    );
+    expect(screen.queryByTestId("admin-comentario-nao-citar")).toBeNull();
+  });
+
   it("mostra só o país, o texto e o estado de cada um, e quantos há por ler", async () => {
     render(<AdminComentarios leitura={false} aoSairDaSessao={() => {}} />);
     const linhas = await screen.findAllByTestId("admin-comentario");
@@ -66,7 +90,7 @@ describe("os comentários no painel do dono", () => {
     const cabecalhos = within(screen.getByTestId("admin-tabela-comentarios"))
       .getAllByRole("columnheader")
       .map((c) => c.textContent);
-    expect(cabecalhos).toEqual(["País", "Texto", "Estado", "Ações"]); // nada sobre quem escreveu, nem IP
+    expect(cabecalhos).toEqual(["País", "Texto", "Estado", "Citação", "Ações"]); // nada sobre quem escreveu, nem IP
     expect(screen.getByTestId("admin-comentarios-resumo")).toHaveTextContent("2 comentários · 1 por ler");
   });
 

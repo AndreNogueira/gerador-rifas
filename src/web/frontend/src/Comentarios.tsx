@@ -8,6 +8,8 @@ import { Ligacao } from "./rota";
 
 const MAX_TEXTO = 1000;
 const MAX_NOME = 40;
+/** Os tipos de organização que se podem indicar (`opiniao.ORGANIZACOES`: um teste confere). */
+export const ORGANIZACOES = ["escola", "associacao", "clube", "bombeiros", "festa", "paroquia", "outra"];
 
 /** Quem escreveu, como se mostra: o nome escolhido, «Anónimo(a)», ou «Visitante n.º …» (nunca mais do que isto: o servidor nem manda o resto). */
 function Autor({ c }: { c: ComentarioPublico }) {
@@ -103,12 +105,15 @@ export function Comentarios() {
 
 const letras = (s: string) => [...s].filter((c) => /[\p{L}\p{N}]/u.test(c)).length;
 
-/** A página «Deixar um comentário»: o texto e a escolha entre ficar anónimo(a) ou mostrar um nome (sem nome: «Visitante n.º …»). */
+/** A página «Deixar um comentário»: o texto e a escolha entre ficar anónimo(a) ou mostrar um nome (sem nome: «Visitante n.º …»). A
+ * autorização para citar vem desligada, e só com ela se pergunta o tipo de organização. */
 export function DeixarComentario() {
   const { t } = useI18n();
   const [texto, setTexto] = useState("");
   const [anonimo, setAnonimo] = useState(true);
   const [nome, setNome] = useState("");
+  const [citar, setCitar] = useState(false);
+  const [organizacao, setOrganizacao] = useState("");
   const [isco, setIsco] = useState("");
   const [a_enviar, setEnviar] = useState(false);
   const [enviado, setEnviado] = useState(false);
@@ -120,7 +125,14 @@ export function DeixarComentario() {
     setEnviar(true);
     setErro("");
     try {
-      await api.comentar({ texto, anonimo, nome: anonimo ? "" : nome, site: isco });
+      await api.comentar({
+        texto,
+        anonimo,
+        nome: anonimo ? "" : nome,
+        citar,
+        organizacao: citar ? organizacao : "",
+        site: isco,
+      });
       setEnviado(true);
     } catch (e) {
       setErro(textoDoErro(e, t));
@@ -200,6 +212,38 @@ export function DeixarComentario() {
                 data-testid="opiniao-nome"
               />
               <span className="suave ajuda-campo">{t("web_op_nome_ajuda")}</span>
+            </label>
+          )}
+          <div className="escolha-nome">
+            <label className="opcao">
+              <input
+                type="checkbox"
+                checked={citar}
+                onChange={(e) => setCitar(e.target.checked)}
+                aria-describedby="citar-ajuda"
+                data-testid="opiniao-citar"
+              />
+              {t("web_op_citar")}
+            </label>
+            <span className="suave ajuda-campo" id="citar-ajuda">
+              {t("web_op_citar_ajuda")}
+            </span>
+          </div>
+          {citar && (
+            <label>
+              {t("web_op_org")}
+              <select
+                value={organizacao}
+                onChange={(e) => setOrganizacao(e.target.value)}
+                data-testid="opiniao-organizacao"
+              >
+                <option value="">{t("web_op_org_nenhuma")}</option>
+                {ORGANIZACOES.map((o) => (
+                  <option key={o} value={o}>
+                    {t(`web_op_org_${o}`)}
+                  </option>
+                ))}
+              </select>
             </label>
           )}
           {/* o campo-isco: escondido das pessoas, os robôs preenchem-no e o servidor ignora-os */}

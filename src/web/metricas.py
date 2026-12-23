@@ -307,6 +307,15 @@ def _privado(ip: str) -> bool:
     return e.is_private or e.is_loopback or e.is_link_local
 
 
+_ERROS_NO_BROWSER = {"erro": "Erro", "promessa": "Promessa rejeitada", "carregamento": "Ficheiro que não carregou"}
+
+
+def nome_do_erro_no_browser(chave: str) -> str:
+    """«erro TypeError» (o tipo e a classe do evento `erro_cliente`) → «Erro (TypeError)»."""
+    tipo, _, classe = (chave or "").partition(" ")
+    return _ERROS_NO_BROWSER.get(tipo, tipo) + (f" ({classe})" if classe else "")
+
+
 def novo_painel(grupo: str, id_: str, titulo: str, series: dict[str, list], explica: str, tipo: str = "barras", unidade: str = "",
                 agregado: str = "soma", rotulos: str = "", agregados: dict[str, str] | None = None) -> dict:
     """Um painel da vista «Evolução»: `series` = {nome: [um valor por dia; None = sem dados]}; `tipo` «barras» (empilhadas) ou «linhas»; `agregado` diz
@@ -760,6 +769,8 @@ class Metricas:
         publico = agrupado(("sessao", "pais"), "a", "AND c <> 'robo'")
         por_tema = agrupado(("sessao",), "b", "AND c <> 'robo'")
         por_aparelho = agrupado(("sessao", "pais"), "c")         # do `pais` so interessa se ha linhas antigas sem classe (`robos_incluidos_ate`)
+        no_browser = agrupado(("erro_cliente",), "a || ' ' || c")
+        no_browser_paginas = agrupado(("erro_cliente",), "b")
         motivos = agrupado(("geracao",), "b", "AND a = 'falhou'")
         janelas = agrupado(("ecra",), "CASE WHEN v1 < 414 THEN 'Telemóvel (< 414 px)' WHEN v1 < 768 THEN 'Telemóvel grande (414–767)' "
                                       "WHEN v1 < 1024 THEN 'Tablet (768–1023)' WHEN v1 < 1920 THEN 'Computador (1024–1919)' ELSE 'Ecrã grande (≥ 1920)' END")
@@ -886,6 +897,9 @@ class Metricas:
                "Quanto demora o servidor a responder (em milissegundos): a mediana e o valor abaixo do qual ficam 95 % dos pedidos (no resumo, o pior dia).", "linhas", " ms", "media", agregados={"95 % até": "max"})
         painel(sa, "erros_http", "Erros por código", por_chave(eventos, "erro_http", topo=6), "Respostas de erro do servidor, por código HTTP (404, 429, 500…).")
         painel(sa, "falhas", "Gerações falhadas, por motivo", por_chave(motivos, "geracao", topo=6), "Porque falharam as gerações (motivo resumido; nunca o texto do erro).")
+        painel(sa, "erros_browser", "Erros no browser dos visitantes", por_chave(no_browser, "erro_cliente", nome=nome_do_erro_no_browser),
+               "Quantas vezes o site falhou no browser de alguém: um erro no nosso código, uma promessa rejeitada ou um ficheiro do site que não carregou, com a classe do erro. No máximo um de cada tipo por separador; os erros das extensões não contam. Nunca a mensagem do erro.")
+        painel(sa, "erros_browser_paginas", "Erros no browser, por página", por_chave(no_browser_paginas, "erro_cliente"), "Em que páginas do site aconteceram esses erros.")
         painel(sa, "motor", "Arranques e reinícios", {"Arranques do serviço": conta(eventos, "arranque"), "Reinícios do motor": conta(eventos, "motor_reiniciado")},
                "Quantas vezes o serviço arrancou (atualizações, adormecer/acordar) e o processo do motor foi reiniciado (memória, tempo ou cancelamento).")
         painel(sa, "admin", "Acessos ao painel", por_chave(eventos, "admin", topo=6), "Entradas, tentativas falhadas e bloqueios no painel, e alterações feitas nele.")

@@ -1,7 +1,7 @@
 """O que a Política de privacidade diz sobre os comentários dos visitantes e os problemas reportados (`opiniao.py`, `github_issues.py`).
 
 `textos_legais` acrescenta, no fim da página, uma secção «Comentários e problemas reportados»: o que fica guardado (texto, data, nome a mostrar e
-o país (nunca o endereço IP), que só o dono vê), o que se vê em público (nunca o IP) e o que vai para o GitHub (nunca o IP).
+o país (nunca o endereço IP), que só o dono vê), o que se vê em público (nunca o IP), a autorização para citar o comentário e como a retirar, e o que vai para o GitHub (nunca o IP).
 Um texto por língua (provisório como os restantes: sem revisão nativa nem jurídica; em caso de divergência vale o português).
 """
 from __future__ import annotations
@@ -82,10 +82,127 @@ TEXTOS: dict[str, dict] = {
 }
 
 
-def aplicar(pagina: dict, lingua: str) -> dict:
-    """A página de privacidade com a secção dos comentários e problemas, no fim (`pagina` já copiada e preenchida)."""
-    d = TEXTOS.get(lingua, TEXTOS["pt"])
-    pagina["seccoes"].append({"titulo": d["titulo"], "paragrafos": list(d["paragrafos"])})
+# A autorização para citar um comentário (#355) e como a retirar, só com as vias que existem: o e-mail público (`CONTACTO_EMAIL`) ou, sem ele, outro comentário.
+CITACAO: dict[str, dict[str, str]] = {
+    "pt": {
+        "texto": "Ao deixar um comentário pode, se quiser, autorizar-nos a citá-lo na página inicial e em mensagens de divulgação do site, com o texto exato, o nome que escolheu mostrar e o tipo de organização que indicar (por exemplo escola ou clube). Vem desligado e, sem essa autorização, não o citamos. A sua escolha fica guardada com o comentário, só o responsável do site a vê e não aparece na página «Comentários».",
+        "com_email": "Para retirar a autorização ou pedir que o comentário seja apagado, escreva para {email} e diga qual é o comentário.",
+        "sem_email": "Para retirar a autorização ou pedir que o comentário seja apagado, deixe outro comentário a dizer qual é: de momento não há um contacto por e-mail, e esse pedido também fica visível na página «Comentários».",
+    },
+    "en": {
+        "texto": "When you leave a comment you can, if you wish, allow us to quote it on the home page and in messages promoting the site, with the exact text, the name you chose to show and the type of organisation you indicate (for example school or club). It is off by default and, without that permission, we do not quote it. Your choice is stored with the comment, only the site owner sees it and it does not appear on the “Comments” page.",
+        "com_email": "To withdraw the permission or ask for the comment to be deleted, write to {email} and say which comment it is.",
+        "sem_email": "To withdraw the permission or ask for the comment to be deleted, leave another comment saying which one it is: there is no e-mail contact at the moment, and that request is also visible on the “Comments” page.",
+    },
+    "es": {
+        "texto": "Al dejar un comentario puede, si quiere, autorizarnos a citarlo en la página de inicio y en mensajes de difusión del sitio, con el texto exacto, el nombre que eligió mostrar y el tipo de organización que indique (por ejemplo escuela o club). Viene desactivado y, sin esa autorización, no lo citamos. Su elección se guarda con el comentario, solo la ve el responsable del sitio y no aparece en la página «Comentarios».",
+        "com_email": "Para retirar la autorización o pedir que se borre el comentario, escriba a {email} e indique de qué comentario se trata.",
+        "sem_email": "Para retirar la autorización o pedir que se borre el comentario, deje otro comentario indicando cuál es: por ahora no hay un contacto por correo electrónico, y esa petición también queda visible en la página «Comentarios».",
+    },
+    "fr": {
+        "texto": "En laissant un commentaire, vous pouvez, si vous le souhaitez, nous autoriser à le citer sur la page d'accueil et dans des messages de promotion du site, avec le texte exact, le nom que vous avez choisi d'afficher et le type d'organisation que vous indiquez (par exemple école ou club). L'option est désactivée par défaut et, sans cette autorisation, nous ne le citons pas. Votre choix est conservé avec le commentaire, seul le responsable du site le voit et il n'apparaît pas sur la page « Commentaires ».",
+        "com_email": "Pour retirer l'autorisation ou demander la suppression du commentaire, écrivez à {email} en précisant de quel commentaire il s'agit.",
+        "sem_email": "Pour retirer l'autorisation ou demander la suppression du commentaire, laissez un autre commentaire en précisant lequel : il n'y a pas de contact par e-mail pour le moment, et cette demande est elle aussi visible sur la page « Commentaires ».",
+    },
+    "de": {
+        "texto": "Wenn Sie einen Kommentar hinterlassen, können Sie uns auf Wunsch erlauben, ihn auf der Startseite und in Werbenachrichten für die Website zu zitieren, mit dem genauen Text, dem Namen, den Sie anzeigen lassen, und der Art der Organisation, die Sie angeben (zum Beispiel Schule oder Klub). Die Option ist standardmäßig aus, und ohne diese Erlaubnis zitieren wir ihn nicht. Ihre Entscheidung wird mit dem Kommentar gespeichert, nur der Betreiber sieht sie, und sie erscheint nicht auf der Seite „Kommentare“.",
+        "com_email": "Um die Erlaubnis zu widerrufen oder den Kommentar löschen zu lassen, schreiben Sie an {email} und nennen Sie den Kommentar.",
+        "sem_email": "Um die Erlaubnis zu widerrufen oder den Kommentar löschen zu lassen, hinterlassen Sie einen weiteren Kommentar, der sagt, um welchen es geht: Derzeit gibt es keinen Kontakt per E-Mail, und auch diese Bitte ist auf der Seite „Kommentare“ sichtbar.",
+    },
+    "it": {
+        "texto": "Lasciando un commento può, se vuole, autorizzarci a citarlo nella pagina iniziale e nei messaggi promozionali del sito, con il testo esatto, il nome che ha scelto di mostrare e il tipo di organizzazione che indica (per esempio scuola o club). L'opzione è disattivata e, senza questa autorizzazione, non lo citiamo. La sua scelta è conservata con il commento, la vede solo il responsabile del sito e non compare nella pagina «Commenti».",
+        "com_email": "Per revocare l'autorizzazione o chiedere che il commento sia eliminato, scriva a {email} e indichi di quale commento si tratta.",
+        "sem_email": "Per revocare l'autorizzazione o chiedere che il commento sia eliminato, lasci un altro commento indicando quale: al momento non c'è un contatto e-mail, e anche questa richiesta è visibile nella pagina «Commenti».",
+    },
+    "nl": {
+        "texto": "Als u een reactie achterlaat, kunt u ons desgewenst toestaan haar te citeren op de startpagina en in promotieberichten van de site, met de exacte tekst, de naam die u wilde tonen en het soort organisatie dat u opgeeft (bijvoorbeeld school of club). Dit staat standaard uit en zonder die toestemming citeren we haar niet. Uw keuze wordt bij de reactie bewaard, alleen de beheerder ziet haar en ze verschijnt niet op de pagina ‘Reacties’.",
+        "com_email": "Om de toestemming in te trekken of de reactie te laten verwijderen, schrijft u naar {email} en vermeldt u om welke reactie het gaat.",
+        "sem_email": "Om de toestemming in te trekken of de reactie te laten verwijderen, laat u een andere reactie achter waarin staat om welke het gaat: er is op dit moment geen contact per e-mail, en ook dat verzoek is zichtbaar op de pagina ‘Reacties’.",
+    },
+    "pl": {
+        "texto": "Zostawiając komentarz, możesz, jeśli chcesz, pozwolić nam cytować go na stronie głównej i w wiadomościach promujących serwis, z dokładnym tekstem, imieniem, które wybrano do wyświetlenia, i podanym rodzajem organizacji (np. szkoła lub klub). Opcja jest domyślnie wyłączona, a bez tej zgody go nie cytujemy. Twój wybór jest przechowywany razem z komentarzem, widzi go tylko administrator serwisu i nie pojawia się na stronie „Komentarze”.",
+        "com_email": "Aby wycofać zgodę lub poprosić o usunięcie komentarza, napisz na {email} i podaj, o który komentarz chodzi.",
+        "sem_email": "Aby wycofać zgodę lub poprosić o usunięcie komentarza, zostaw kolejny komentarz z informacją, o który chodzi: obecnie nie ma kontaktu e-mailowego, a taka prośba też jest widoczna na stronie „Komentarze”.",
+    },
+    "sv": {
+        "texto": "När du lämnar en kommentar kan du, om du vill, låta oss citera den på startsidan och i meddelanden som marknadsför webbplatsen, med den exakta texten, namnet du valde att visa och den typ av organisation du anger (till exempel skola eller klubb). Det är avstängt från början, och utan det tillståndet citerar vi den inte. Ditt val sparas med kommentaren, bara webbplatsens ansvarige ser det och det visas inte på sidan ”Kommentarer”.",
+        "com_email": "Vill du ta tillbaka tillståndet eller få kommentaren raderad, skriv till {email} och ange vilken kommentar det gäller.",
+        "sem_email": "Vill du ta tillbaka tillståndet eller få kommentaren raderad, lämna en ny kommentar och ange vilken det gäller: just nu finns ingen e-postkontakt, och även den begäran syns på sidan ”Kommentarer”.",
+    },
+    "cs": {
+        "texto": "Když zanecháte komentář, můžete nám, chcete-li, dovolit citovat ho na úvodní stránce a ve zprávách propagujících web, s přesným textem, jménem, které jste se rozhodli zobrazit, a typem organizace, který uvedete (např. škola nebo klub). Volba je ve výchozím stavu vypnutá a bez tohoto svolení ho necitujeme. Vaše volba se ukládá spolu s komentářem, vidí ji jen provozovatel webu a na stránce „Komentáře“ se nezobrazuje.",
+        "com_email": "Chcete-li svolení odvolat nebo požádat o smazání komentáře, napište na {email} a uveďte, o který komentář jde.",
+        "sem_email": "Chcete-li svolení odvolat nebo požádat o smazání komentáře, zanechte další komentář s uvedením, o který jde: e-mailový kontakt teď není k dispozici a i tato žádost je vidět na stránce „Komentáře“.",
+    },
+    "ro": {
+        "texto": "Când lași un comentariu poți, dacă vrei, să ne permiți să-l cităm pe pagina principală și în mesaje de promovare a site-ului, cu textul exact, numele pe care ai ales să-l afișezi și tipul de organizație pe care îl indici (de exemplu școală sau club). Opțiunea este dezactivată implicit și, fără acest acord, nu îl cităm. Alegerea ta este păstrată împreună cu comentariul, o vede doar responsabilul site-ului și nu apare pe pagina „Comentarii”.",
+        "com_email": "Ca să retragi acordul sau să ceri ștergerea comentariului, scrie la {email} și spune despre ce comentariu este vorba.",
+        "sem_email": "Ca să retragi acordul sau să ceri ștergerea comentariului, lasă alt comentariu în care spui despre care este vorba: momentan nu există un contact prin e-mail, iar această cerere este și ea vizibilă pe pagina „Comentarii”.",
+    },
+    "el": {
+        "texto": "Όταν αφήνετε ένα σχόλιο μπορείτε, αν θέλετε, να μας επιτρέψετε να το παραθέτουμε στην αρχική σελίδα και σε μηνύματα προώθησης του ιστότοπου, με το ακριβές κείμενο, το όνομα που επιλέξατε να εμφανίζεται και το είδος οργανισμού που δηλώνετε (π.χ. σχολείο ή λέσχη). Είναι απενεργοποιημένο εξαρχής και, χωρίς αυτή την άδεια, δεν το παραθέτουμε. Η επιλογή σας φυλάσσεται μαζί με το σχόλιο, τη βλέπει μόνο ο υπεύθυνος του ιστότοπου και δεν εμφανίζεται στη σελίδα «Σχόλια».",
+        "com_email": "Για να ανακαλέσετε την άδεια ή να ζητήσετε τη διαγραφή του σχολίου, γράψτε στο {email} και πείτε ποιο σχόλιο είναι.",
+        "sem_email": "Για να ανακαλέσετε την άδεια ή να ζητήσετε τη διαγραφή του σχολίου, αφήστε ένα άλλο σχόλιο λέγοντας ποιο είναι: προς το παρόν δεν υπάρχει επικοινωνία μέσω e-mail, και αυτό το αίτημα είναι επίσης ορατό στη σελίδα «Σχόλια».",
+    },
+    "ru": {
+        "texto": "Оставляя отзыв, вы можете, если хотите, разрешить нам цитировать его на главной странице и в сообщениях, рекламирующих сайт, с точным текстом, именем, которое вы решили показать, и видом организации, который вы укажете (например, школа или клуб). По умолчанию это выключено, и без такого разрешения мы его не цитируем. Ваш выбор хранится вместе с отзывом, его видит только владелец сайта, и на странице «Отзывы» он не показывается.",
+        "com_email": "Чтобы отозвать разрешение или попросить удалить отзыв, напишите на {email} и укажите, о каком отзыве речь.",
+        "sem_email": "Чтобы отозвать разрешение или попросить удалить отзыв, оставьте ещё один отзыв и укажите, о каком речь: сейчас связаться по e-mail нельзя, и такая просьба тоже видна на странице «Отзывы».",
+    },
+    "tr": {
+        "texto": "Yorum bırakırken isterseniz onu ana sayfada ve siteyi tanıtan mesajlarda alıntılamamıza izin verebilirsiniz; metnin aynısı, göstermeyi seçtiğiniz ad ve belirttiğiniz kuruluş türü (örneğin okul veya kulüp) ile. Seçenek kapalı gelir ve bu izin olmadan yorumu alıntılamayız. Seçiminiz yorumla birlikte saklanır, yalnızca site sorumlusu görür ve «Yorumlar» sayfasında görünmez.",
+        "com_email": "İzni geri almak veya yorumun silinmesini istemek için {email} adresine yazın ve hangi yorum olduğunu belirtin.",
+        "sem_email": "İzni geri almak veya yorumun silinmesini istemek için hangisi olduğunu belirten başka bir yorum bırakın: şu anda e-posta ile iletişim yok ve bu istek de «Yorumlar» sayfasında görünür.",
+    },
+    "zh": {
+        "texto": "发表评论时，您可以自愿允许我们在首页和网站宣传信息中引用它，引用时使用原文、您选择显示的名字以及您注明的组织类型（例如学校或俱乐部）。该选项默认关闭；没有这项许可，我们不会引用。您的选择与评论一起保存，仅网站负责人可见，不会出现在“评论”页面。",
+        "com_email": "如需撤回许可或要求删除评论，请写信至 {email} 并说明是哪条评论。",
+        "sem_email": "如需撤回许可或要求删除评论，请再发表一条评论说明是哪一条：目前没有电子邮件联系方式，该请求同样会显示在“评论”页面。",
+    },
+    "ja": {
+        "texto": "コメントを残すとき、希望すれば、トップページやサイトの告知メッセージでの引用を許可できます。引用するのは原文のまま、表示を選んだ名前、および示した団体の種類（例：学校、クラブ）です。初期状態ではオフで、この許可がなければ引用しません。選択はコメントとともに保存され、サイト運営者だけが見られ、「コメント」ページには表示されません。",
+        "com_email": "許可を取り消す場合やコメントの削除を希望する場合は、どのコメントかを書いて {email} までご連絡ください。",
+        "sem_email": "許可を取り消す場合やコメントの削除を希望する場合は、どのコメントかを書いた別のコメントを残してください。現在メールでの連絡先はなく、その依頼も「コメント」ページに表示されます。",
+    },
+    "ko": {
+        "texto": "댓글을 남길 때 원하시면 첫 페이지와 사이트 홍보 메시지에 인용하도록 허락할 수 있습니다. 원문 그대로, 표시하기로 한 이름, 알려 주신 단체 종류(예: 학교, 동호회)와 함께 인용합니다. 기본값은 꺼짐이며, 허락이 없으면 인용하지 않습니다. 선택은 댓글과 함께 저장되고 사이트 운영자만 볼 수 있으며 '댓글' 페이지에는 표시되지 않습니다.",
+        "com_email": "허락을 철회하거나 댓글 삭제를 요청하려면 {email}(으)로 어떤 댓글인지 알려 주세요.",
+        "sem_email": "허락을 철회하거나 댓글 삭제를 요청하려면 어떤 댓글인지 적은 다른 댓글을 남겨 주세요. 현재 이메일 연락처가 없으며, 그 요청도 '댓글' 페이지에 보입니다.",
+    },
+    "hi": {
+        "texto": "टिप्पणी छोड़ते समय आप चाहें तो हमें उसे मुखपृष्ठ पर और साइट के प्रचार संदेशों में उद्धृत करने की अनुमति दे सकते हैं, मूल पाठ, आपके चुने हुए नाम और आपके बताए संगठन के प्रकार (जैसे विद्यालय या क्लब) के साथ। यह शुरू में बंद रहता है और इस अनुमति के बिना हम उसे उद्धृत नहीं करते। आपका चुनाव टिप्पणी के साथ सहेजा जाता है, उसे केवल साइट का ज़िम्मेदार व्यक्ति देखता है और वह «टिप्पणियाँ» पेज पर नहीं दिखता।",
+        "com_email": "अनुमति वापस लेने या टिप्पणी मिटाने का अनुरोध करने के लिए {email} पर लिखें और बताएँ कि कौन-सी टिप्पणी है।",
+        "sem_email": "अनुमति वापस लेने या टिप्पणी मिटाने का अनुरोध करने के लिए एक और टिप्पणी छोड़कर बताएँ कि कौन-सी है: फ़िलहाल ईमेल से संपर्क उपलब्ध नहीं है, और वह अनुरोध भी «टिप्पणियाँ» पेज पर दिखता है।",
+    },
+    "ca": {
+        "texto": "En deixar un comentari podeu, si voleu, autoritzar-nos a citar-lo a la pàgina d'inici i en missatges de difusió del lloc, amb el text exacte, el nom que heu triat mostrar i el tipus d'organització que indiqueu (per exemple escola o club). Ve desactivat i, sense aquesta autorització, no el citem. La vostra elecció es desa amb el comentari, només la veu el responsable del lloc i no apareix a la pàgina «Comentaris».",
+        "com_email": "Per retirar l'autorització o demanar que s'esborri el comentari, escriviu a {email} i digueu quin comentari és.",
+        "sem_email": "Per retirar l'autorització o demanar que s'esborri el comentari, deixeu un altre comentari dient quin és: ara mateix no hi ha un contacte per correu electrònic, i aquesta petició també queda visible a la pàgina «Comentaris».",
+    },
+    "uk": {
+        "texto": "Залишаючи відгук, ви можете, якщо хочете, дозволити нам цитувати його на головній сторінці та в повідомленнях, що рекламують сайт, з точним текстом, ім'ям, яке ви вирішили показати, і видом організації, який ви вкажете (наприклад, школа чи клуб). Спочатку це вимкнено, і без такого дозволу ми його не цитуємо. Ваш вибір зберігається разом із відгуком, його бачить лише власник сайту, і на сторінці «Відгуки» він не показується.",
+        "com_email": "Щоб відкликати дозвіл або попросити видалити відгук, напишіть на {email} і вкажіть, про який відгук ідеться.",
+        "sem_email": "Щоб відкликати дозвіл або попросити видалити відгук, залиште ще один відгук і вкажіть, про який ідеться: наразі зв'язатися електронною поштою не можна, і таке прохання теж видно на сторінці «Відгуки».",
+    },
+    "id": {
+        "texto": "Saat meninggalkan komentar, jika mau, Anda dapat mengizinkan kami mengutipnya di halaman utama dan dalam pesan promosi situs, dengan teks persisnya, nama yang Anda pilih untuk ditampilkan, dan jenis organisasi yang Anda sebutkan (misalnya sekolah atau klub). Opsi ini nonaktif sejak awal dan, tanpa izin itu, kami tidak mengutipnya. Pilihan Anda disimpan bersama komentar, hanya dilihat pengelola situs, dan tidak muncul di halaman «Komentar».",
+        "com_email": "Untuk menarik izin atau meminta komentar dihapus, tulis ke {email} dan sebutkan komentar yang mana.",
+        "sem_email": "Untuk menarik izin atau meminta komentar dihapus, tinggalkan komentar lain yang menyebutkan komentar yang mana: saat ini tidak ada kontak email, dan permintaan itu juga terlihat di halaman «Komentar».",
+    },
+    "vi": {
+        "texto": "Khi để lại bình luận, nếu muốn, bạn có thể cho phép chúng tôi trích dẫn nó trên trang chủ và trong các thông điệp quảng bá trang, với đúng nguyên văn, tên bạn chọn hiển thị và loại tổ chức bạn cho biết (ví dụ trường học hoặc câu lạc bộ). Tùy chọn này mặc định tắt và nếu không có sự cho phép đó, chúng tôi không trích dẫn. Lựa chọn của bạn được lưu cùng bình luận, chỉ người phụ trách trang thấy và không hiện trên trang «Bình luận».",
+        "com_email": "Để rút lại sự cho phép hoặc yêu cầu xóa bình luận, hãy viết đến {email} và cho biết đó là bình luận nào.",
+        "sem_email": "Để rút lại sự cho phép hoặc yêu cầu xóa bình luận, hãy để lại một bình luận khác nói rõ đó là bình luận nào: hiện chưa có liên hệ qua email, và yêu cầu đó cũng hiển thị trên trang «Bình luận».",
+    },
+}
+
+
+def aplicar(pagina: dict, lingua: str, email: str = "") -> dict:
+    """A página de privacidade com a secção dos comentários e problemas, no fim (`pagina` já copiada e preenchida). `email`: o contacto público, se houver."""
+    d, c = TEXTOS.get(lingua, TEXTOS["pt"]), CITACAO.get(lingua, CITACAO["pt"])
+    comentario, problema = d["paragrafos"]
+    retirar = c["com_email"].format(email=email) if email else c["sem_email"]
+    pagina["seccoes"].append({"titulo": d["titulo"], "paragrafos": [comentario, f"{c['texto']} {retirar}", problema]})
     return pagina
 
 
@@ -101,3 +218,4 @@ for _lg in LINGUAS_NOVAS:
 from core import ptbr  # noqa: E402
 
 TEXTOS["pt-br"] = ptbr.derivar_tudo(TEXTOS["pt"])       # o português do Brasil deriva-se do de Portugal (core/ptbr.py)
+CITACAO["pt-br"] = ptbr.derivar_tudo(CITACAO["pt"])
