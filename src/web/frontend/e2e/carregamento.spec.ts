@@ -178,18 +178,10 @@ test("carregamento: a app abre sem rede logo à 1.ª visita, e depois de uma ver
   await abreSemRede("/criar", "Gerador de Rifas"); // onde a app instalada abre: nunca foi visitada
   await expect(page.getByTestId("upload-template").or(page.getByTestId("dialogo")).first()).toBeAttached();
 
-  // uma versão nova, aberta uma só vez com rede
+  // uma versão nova (o número vem do `/health`), aberta uma só vez com rede
+  await contexto.route("**/health", (rota) => rota.fulfill({ json: { estado: "ok", versao: "99.0.0" } }));
   await page.goto("/");
-  await page.evaluate(async () => {
-    const r = await navigator.serviceWorker.register("/sw.js?v=99.0.0", { scope: "/" });
-    const novo = r.installing ?? r.waiting ?? r.active;
-    await new Promise<void>((pronto) => {
-      const ver = () => novo?.state === "activated" && pronto();
-      novo?.addEventListener("statechange", ver);
-      ver();
-    });
-  });
-  expect(await page.evaluate(() => caches.keys())).toEqual(["rifas-casca-99.0.0"]);
+  await expect.poll(() => page.evaluate(() => caches.keys())).toEqual(["rifas-casca-99.0.0"]);
   await abreSemRede("/", inicio);
   await contexto.close();
 });

@@ -10,7 +10,7 @@ test.describe("cabeçalho", () => {
       await page.setViewportSize({ width: largura, height: 800 });
       for (const lg of LINGUAS) {
         await page.goto(`/${lg}`);
-        const nome = page.locator(".topo .nome");
+        const nome = page.locator(".topo:has(.cluster) .nome"); // o cabeçalho a sério, não a casca que se vê até o JavaScript correr
         await expect(nome).toBeVisible();
         const medida = await nome.evaluate((el) => {
           const linha = Number.parseFloat(getComputedStyle(el).lineHeight);
@@ -48,7 +48,7 @@ test.describe("cabeçalho", () => {
     for (const largura of [1600, 1100, 800, 500, 360]) {
       await page.setViewportSize({ width: largura, height: 800 });
       await page.goto("/");
-      await expect(page.locator(".topo .nome")).toBeVisible();
+      await expect(page.locator(".topo:has(.cluster) .nome")).toBeVisible();
       await page.waitForTimeout(150);
       visiveis.push(await page.locator(".cluster [data-item]").count());
     }
