@@ -320,7 +320,7 @@ def quotas_do_alojamento(serv: Servico = Depends(service)) -> dict:
 
 @router.get("/comentarios", dependencies=[Depends(exigir)])
 def comentarios_admin(estado: str = "", serv: Servico = Depends(service)) -> dict:
-    """Os comentarios dos visitantes como o dono os ve: SO o pais, o texto e o estado (mais o id, para agir). Nao interessa quem escreveu.
+    """Os comentarios dos visitantes como o dono os ve: SO o pais, o texto, o estado e se os pode citar (mais o id, para agir). Nao interessa quem escreveu.
     `estado` filtra (novo, lido, favorito, escondido); `por_ler` conta os novos, `escondidos` os que a pagina publica nao mostra."""
     c = serv.comentarios
     return {"total": c.total(), "por_ler": c.por_ler(), "escondidos": c.total() - c.total_publico(), "itens": c.para_admin(estado=estado)}
@@ -348,6 +348,15 @@ def estado_do_comentario(id_: str, e: EstadoComentario, serv: Servico = Depends(
         raise HTTPException(404, "Comentário inexistente", headers=_SEM_CACHE)
     _registar(serv, f"comentario_{e.estado}", detalhe=id_)
     return {"estado": e.estado}
+
+
+@router.post("/comentarios/{id_}/nao-citar", dependencies=[Depends(exigir_admin)])
+def nao_citar_comentario(id_: str, serv: Servico = Depends(service)) -> dict:
+    """Retira a autorizacao para citar um comentario, quando quem o escreveu o pede. So o dono, e so neste sentido: a autorizacao so a da quem escreve."""
+    if not serv.comentarios.nao_citar(id_):
+        raise HTTPException(404, "Comentário inexistente", headers=_SEM_CACHE)
+    _registar(serv, "comentario_nao_citar", detalhe=id_)
+    return {"citar": False}
 
 
 @router.delete("/comentarios/{id_}", status_code=204, dependencies=[Depends(exigir_admin)])

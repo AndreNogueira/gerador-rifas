@@ -80,7 +80,7 @@ def pagina(nome: str, lingua: str = "pt") -> dict:
     if nome == "privacidade":                                           # a origem das visitas (so categorias; metricas.categoria_de_origem): sempre
         legal_medicoes.aplicar(saida, lingua if lingua in legal_medicoes.TEXTOS else "pt")
     if nome == "privacidade":                                           # os comentarios e os problemas reportados (opiniao.py, github_issues.py): sempre
-        legal_opiniao.aplicar(saida, lingua if lingua in legal_opiniao.TEXTOS else "pt")
+        legal_opiniao.aplicar(saida, lingua if lingua in legal_opiniao.TEXTOS else "pt", config.contacto_email())
     if nome == "privacidade" and config.database_url():              # com base de dados o editor partilha desenhos por ligação (partilhas.py)
         legal_partilhas.aplicar(saida, lingua if lingua in legal_partilhas.TEXTOS else "pt")
     return saida

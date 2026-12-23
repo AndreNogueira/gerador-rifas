@@ -1,6 +1,6 @@
 // Um servidor falso (em memória) para os testes: responde às rotas de src/web com os mesmos JSON, sem rede.
 import { vi } from "vitest";
-import type { Campos, Sessao, Trabalho } from "./api";
+import type { Campos, NovoComentario, Sessao, Trabalho } from "./api";
 
 /** Os `<title>` do servidor (`/api/titulos`, ver `seo.titulos`): só os caminhos que os testes visitam. */
 export const TITULOS: Record<string, Record<string, string>> = {
@@ -273,6 +273,18 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_op_nome_ajuda: "Pode ser um apelido. Se o deixar em branco, aparece «Visitante n.º …».",
     web_op_aviso_pais:
       "Guardamos apenas o país de onde envia o comentário (nunca o endereço IP), e só o responsável do site o vê. Ver a Política de privacidade.",
+    web_op_citar: "Podem citar este comentário na página inicial e em mensagens de divulgação",
+    web_op_citar_ajuda:
+      "Opcional. Citamos só o texto exato. Guardamos esta escolha, que só o responsável do site vê; a Política de privacidade diz como a retirar.",
+    web_op_org: "Tipo de organização (opcional)",
+    web_op_org_nenhuma: "Prefiro não dizer",
+    web_op_org_escola: "Escola",
+    web_op_org_associacao: "Associação",
+    web_op_org_clube: "Clube",
+    web_op_org_bombeiros: "Bombeiros",
+    web_op_org_festa: "Comissão de festas",
+    web_op_org_paroquia: "Paróquia",
+    web_op_org_outra: "Outra",
     web_op_enviar: "Enviar comentário",
     web_op_obrigado: "Obrigado! O seu comentário já aparece na página de comentários.",
     web_op_curto: "Escreva pelo menos 5 letras.",
@@ -605,7 +617,7 @@ export class ServidorFalso {
     visitante: number;
     texto: string;
   }[] = [];
-  comentariosEnviados: { texto: string; anonimo: boolean; nome: string; site: string }[] = [];
+  comentariosEnviados: NovoComentario[] = [];
   comentarioErro = "";
   problemasEnviados: unknown[] = [];
   problemaErro = "";
@@ -782,7 +794,7 @@ export class ServidorFalso {
     }
     if (url.startsWith("/api/comentarios")) {
       if (metodo === "POST") {
-        const c = corpo as { texto: string; anonimo: boolean; nome: string; site: string };
+        const c = corpo as NovoComentario;
         if (this.comentarioErro) return this.responder({ detail: this.comentarioErro, tipo: "aviso" }, 429);
         this.comentariosEnviados.push(c);
         this.comentarios.unshift({
