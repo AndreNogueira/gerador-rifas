@@ -278,6 +278,8 @@ export interface GuiaDeTexto {
   passos: { titulo: string; texto: string }[];
   dicas: string[];
   fim: string;
+  data_modificacao: string;
+  frase_limite: string;
 }
 /** Um guia «como fazer» na lista (o índice e as ligações entre guias): o título e o resumo na língua escolhida. */
 export interface GuiaNaLista {
@@ -602,7 +604,7 @@ export const api = {
     site: string;
   }) => pedir<{ numero: number }>("POST", "/api/problemas", { json: p }),
   guia: (nome: string) => pedir<GuiaDeTexto>("GET", `/api/guia/${encodeURIComponent(nome)}`),
-  guias: () => pedir<{ guias: GuiaNaLista[] }>("GET", "/api/guias"),
+  guias: () => pedir<{ guias: GuiaNaLista[]; frase_limite?: string }>("GET", "/api/guias"),
   blog: () => pedir<{ artigos: ArtigoNaListaBlog[] }>("GET", "/api/blog"),
   artigoBlog: (nome: string) => pedir<ArtigoBlog>("GET", `/api/blog/${encodeURIComponent(nome)}`),
   glossario: () => pedir<GlossarioDeTermos>("GET", "/api/glossario"),

@@ -453,3 +453,47 @@ def test_robots_txt_abre_o_que_as_paginas_pedem_para_se_desenhar_e_nada_de_sesso
                     "/api/precario/previa.png", "/api/precario/pdf", "/api/precario/partilha/abc", "/api/cartaz/previa.png",
                     "/api/galeria/previa.png", "/api/vales/previa.png", "/api/comentarios", "/api/guardados/codigo/abc", "/admin", "/v/abc"):
         assert not _o_robo_pode(robots, caminho), caminho
+
+
+# ------------------------------------------------------------------ issue #319: o que o PR #184 mudou nos guias e no /sobre
+def test_os_guias_mostram_o_autor_e_a_data_dos_dados_estruturados(publico, monkeypatch):
+    monkeypatch.setenv("RESPONSAVEL", "Ana Silva")
+    for nome in guias.CAMINHOS:
+        for prefixo, lg in (("", "pt"), ("/de", "de")):
+            h = publico.get(f"{prefixo}{guias.CAMINHOS[nome]}").text
+            artigo = next(n for n in _grafo(h)["@graph"] if n["@type"] == "Article")
+            corpo = h.split('<div id="raiz">')[1]
+            data = artigo["dateModified"]
+            assert f'<time datetime="{data}">{i18n.traduzir("web_guia_atualizado", lg, data=data)}</time>' in corpo, (nome, lg)
+            assert i18n.traduzir("web_guia_por", lg, nome=artigo["author"]["name"]) in corpo, (nome, lg)
+            api = publico.get(f"/api/guia/{nome}", headers={"X-Lingua": lg}).json()
+            assert api["data_modificacao"] == data, (nome, lg)
+
+
+def test_sem_responsavel_o_guia_mostra_a_data_mas_nao_o_autor(publico, monkeypatch):
+    monkeypatch.delenv("RESPONSAVEL", raising=False)
+    corpo = publico.get("/rifas-para-escolas").text.split('<div id="raiz">')[1]
+    assert "<time datetime=" in corpo and ">Por " not in corpo
+
+
+def test_o_guia_das_escolas_tem_resumo_e_o_limite_aparece_em_todas_as_linguas(publico):
+    for lg in i18n.LINGUAS:
+        prefixo = "" if lg == "pt" else f"/{lg}"
+        frase = seo.limit_sentence(lg)
+        assert frase and len(frase) < 450 and re.search(r"30[\s,.]?000|3万|3만", frase), (lg, frase)
+        g = guias.guia("escolas", lg)
+        escolas = publico.get(f"{prefixo}/rifas-para-escolas").text
+        assert seo.html.escape(" · ".join(p["titulo"] for p in g["passos"])) in escolas, lg
+        for caminho in ("/rifas-para-escolas", "/rifas-para-associacoes", "/como-fazer"):
+            assert seo.html.escape(frase) in publico.get(f"{prefixo}{caminho}").text, (lg, caminho)
+        assert seo.html.escape(frase) not in publico.get(f"{prefixo}/rifas-para-clubes").text, lg
+        assert publico.get("/api/guia/escolas", headers={"X-Lingua": lg}).json()["frase_limite"] == frase
+        assert publico.get("/api/guia/clubes", headers={"X-Lingua": lg}).json()["frase_limite"] == ""
+        assert publico.get("/api/guias", headers={"X-Lingua": lg}).json()["frase_limite"] == frase
+
+
+def test_o_titulo_do_sobre_diz_que_e_gratuito_e_privado_onde_o_nome_era_curto(publico):
+    for prefixo, clausula in (("", "Gratuito e privado"), ("/en", "Free and private"), ("/de", "Kostenlos und privat")):
+        titulo = re.search(r"<title>([^<]+)</title>", publico.get(f"{prefixo}/sobre").text).group(1)
+        assert clausula in titulo, titulo
+    assert "Kostenlos und privat</a>" in publico.get("/de/criar").text

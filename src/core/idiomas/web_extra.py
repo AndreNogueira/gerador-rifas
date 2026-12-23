@@ -2409,6 +2409,20 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "모든 가이드",
         "hi": "सभी गाइड",
     },
+    # autoria e data visiveis nos guias «como fazer» (seo.py, Guia.tsx)
+    "web_guia_por": {
+        "pt": "Por {nome}", "en": "By {nome}", "es": "Por {nome}", "fr": "Par {nome}", "de": "Von {nome}", "it": "Di {nome}",
+        "nl": "Door {nome}", "pl": "Autor: {nome}", "sv": "Av {nome}", "cs": "Autor: {nome}", "ro": "De {nome}",
+        "el": "Από τον/την {nome}", "ru": "Автор: {nome}", "tr": "Yazan: {nome}", "zh": "作者：{nome}", "ja": "作成者：{nome}",
+        "ko": "작성자: {nome}", "hi": "लेखक: {nome}",
+    },
+    "web_guia_atualizado": {
+        "pt": "Atualizado em {data}", "en": "Updated {data}", "es": "Actualizado el {data}", "fr": "Mis à jour le {data}",
+        "de": "Aktualisiert am {data}", "it": "Aggiornato il {data}", "nl": "Bijgewerkt op {data}", "pl": "Zaktualizowano: {data}",
+        "sv": "Uppdaterad {data}", "cs": "Aktualizováno: {data}", "ro": "Actualizat la {data}", "el": "Ενημερώθηκε στις {data}",
+        "ru": "Обновлено: {data}", "tr": "Güncellendi: {data}", "zh": "更新于 {data}", "ja": "更新日：{data}", "ko": "업데이트: {data}",
+        "hi": "अपडेट किया गया: {data}",
+    },
     "web_op_enviar": {
         "pt": "Enviar comentário",
         "en": "Send comment",

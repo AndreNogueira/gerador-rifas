@@ -108,12 +108,42 @@ def _ptbr_nome(nome: Callable[[str], str], ptbr: str) -> Callable[[str], str]:
     return lambda lg: ptbr if lg == "pt-br" else nome(lg)
 
 
+# Só estas línguas tinham o título de «/sobre» curto demais («Info», «Acerca de»); a cláusula é o título a negrito de um parágrafo de
+# `web_sobre_corpo`, nunca texto inventado (issue #319, retoma o PR #184). App.tsx tem a mesma lista: mudar aqui também lá.
+_ABOUT_CLAUSE = {
+    "pt": "Gratuito e privado", "pt-br": "Gratuito e privado", "en": "Free and private", "de": "Kostenlos und privat",
+    "nl": "Gratis en privé",
+}
+
+
+def _about_name(lg: str) -> str:
+    nome = _page_name("mi_sobre")(lg)
+    return f"{nome} — {_ABOUT_CLAUSE[lg]}" if lg in _ABOUT_CLAUSE else nome
+
+
+_NUM_30000 = re.compile(r"30[\s,.]?000")
+
+
+def limit_sentence(lg: str) -> str:
+    """A frase de «/sobre» que diz o limite de 30 000 números (nunca texto novo): os guias das escolas e das associações e o índice
+    «como fazer» mostram-na. Sem número nessa frase na língua devolve ""."""
+    corpo = i18n.traduzir("web_sobre_corpo", lg, app=_app_name(lg))
+    for frase in re.split(r"(?<=[.!?।])\s+|(?<=。)|\n+", corpo):
+        if _NUM_30000.search(frase):
+            return frase.strip()
+    return ""
+
+
+GUIDES_WITH_LIMIT = ("escolas", "associacoes")   # guias onde o limite é relevante
+_GUIDES_WITH_SUMMARY = ("escolas",)              # resumo de uma linha sob o título, feito com os títulos dos passos
+
+
 def _links_de_ferramentas(lg: str) -> str:
     """O tutorial, o vídeo e o «sobre»: usados tanto por `/criar` como pela página inicial."""
     return (
         f'<nav><a href="{_escaped_path(lg, "/tutorial")}">{html.escape(_page_name("tut_titulo")(lg))}</a> '
         f'<a href="{_escaped_path(lg, "/video")}">{html.escape(_page_name("mi_video")(lg))}</a> '
-        f'<a href="{_escaped_path(lg, "/sobre")}">{html.escape(_page_name("mi_sobre")(lg))}</a></nav>'
+        f'<a href="{_escaped_path(lg, "/sobre")}">{html.escape(_about_name(lg))}</a></nav>'
     )
 
 
@@ -328,18 +358,31 @@ def _tool_link(nome: str, lg: str) -> str:
 def _body_guide(nome: str) -> Callable[[str], str]:
     def corpo(lg: str) -> str:
         g = guias.guia(nome, lg)
+        meta = []
+        responsavel = config.responsavel()
+        if responsavel:                              # o mesmo nome do `author` do JSON-LD
+            meta.append(f'<a href="{_escaped_path(lg, "/sobre")}">{html.escape(i18n.traduzir("web_guia_por", lg, nome=responsavel))}</a>')
+        data = guide_modified(nome)                  # a mesma data do `dateModified`
+        if data:
+            meta.append(f'<time datetime="{data}">{html.escape(i18n.traduzir("web_guia_atualizado", lg, data=data))}</time>')
+        meta_html = f"<p>{' · '.join(meta)}</p>" if meta else ""
+        resumo = f"<p>{html.escape(' · '.join(p['titulo'] for p in g['passos']))}</p>" if nome in _GUIDES_WITH_SUMMARY else ""
+        limite = limit_sentence(lg) if nome in GUIDES_WITH_LIMIT else ""
+        limite_html = f"<p>{html.escape(limite)}</p>" if limite else ""
         passos = "".join(f"<li><strong>{html.escape(p['titulo'])}.</strong> {html.escape(p['texto'])}</li>" for p in g["passos"])
         dicas = "".join(f"<li>{html.escape(d)}</li>" for d in g["dicas"])
         outros = (f'<h2>{html.escape(i18n.traduzir("web_guias_outros", lg))}</h2>{_guide_list(lg, nome)}'
                   f'<p><a href="{_escaped_path(lg, guias.INDICE)}">{html.escape(i18n.traduzir("web_guia_todos", lg))}</a></p>')
-        return (f"<h1>{html.escape(g['titulo'])}</h1><p>{html.escape(g['intro'])}</p><ol>{passos}</ol><ul>{dicas}</ul>"
-                f"<p>{html.escape(g['fim'])}</p>{_tool_link(nome, lg)}{outros}{_back_link(lg)}")
+        return (f"<h1>{html.escape(g['titulo'])}</h1>{meta_html}{resumo}<p>{html.escape(g['intro'])}</p><ol>{passos}</ol><ul>{dicas}</ul>"
+                f"<p>{html.escape(g['fim'])}</p>{limite_html}{_tool_link(nome, lg)}{outros}{_back_link(lg)}")
     return corpo
 
 
 def _body_howto(lg: str) -> str:
+    limite = limit_sentence(lg)
+    limite_html = f"<p>{html.escape(limite)}</p>" if limite else ""
     return (f"<h1>{html.escape(i18n.traduzir('web_comofazer_titulo', lg))}</h1><p>{html.escape(i18n.traduzir('web_comofazer_intro', lg))}</p>"
-            f"{_guide_list(lg)}"
+            f"{_guide_list(lg)}{limite_html}"
             f'<p><a href="{_escaped_path(lg, "/glossario-de-rifas")}">{html.escape(glossario.dados(lg)["titulo"])}</a></p>{_back_link(lg)}')
 
 
@@ -457,7 +500,7 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina("/criar", "d_inicio", _body_home),
     Pagina("/tutorial", "d_tutorial", _body_tutorial, _tutorial_name),
     Pagina("/video", "d_video", _body_video, _video_name),
-    Pagina("/sobre", "d_sobre", _body_about, _page_name("mi_sobre")),
+    Pagina("/sobre", "d_sobre", _body_about, _about_name),
     Pagina("/api-publica", "d_api", _body_api, lambda lg: "API"),
     Pagina("/sorteio", "d_sorteio", _body_draw, _ptbr_nome(_page_name("web_sorteio"), "Sorteio de rifa")),
     Pagina("/editor", "d_editor", _body_editor, _ptbr_nome(_page_name("web_editor"), "Editor de modelo de rifa")),
@@ -612,6 +655,15 @@ def _url(base: str, caminho: str, lg: str) -> str:
 _NAME_FROM_PATH: dict[str, str] = {caminho: nome for nome, caminho in guias.CAMINHOS.items()}
 
 
+def guide_modified(nome: str) -> str:
+    """A data de modificação de um guia («YYYY-MM-DD» ou ""): uma só fonte para o `dateModified`, o texto visível e a API. Prefere a
+    data gerada no deploy (`_guide_dates`); sem ela, `guias.DATAS_MODIFICACAO`."""
+    data = _guide_dates().get(nome, "")
+    if not _ISO_DATE.fullmatch(data):
+        data = guias.DATAS_MODIFICACAO.get(nome, "")
+    return data if _ISO_DATE.fullmatch(data) else ""
+
+
 def _article(pagina: Pagina, base: str, lg: str) -> dict | None:
     """`Article` dos guias «como fazer» (NUNCA `HowTo`: tipo descontinuado pela Google em setembro de 2023). `author`/`publisher` seguem o
     mesmo padrão do resto do site (`config.responsavel`, nunca inventado); `publisher` referencia a `Organization` pelo `@id` (mesma
@@ -636,10 +688,8 @@ def _article(pagina: Pagina, base: str, lg: str) -> dict | None:
     data = guias.DATAS_CRIACAO.get(nome)
     if data:
         artigo["datePublished"] = data
-    data_mod = _guide_dates().get(nome, "")
-    if not _ISO_DATE.fullmatch(data_mod):
-        data_mod = guias.DATAS_MODIFICACAO.get(nome, "")
-    if _ISO_DATE.fullmatch(data_mod):
+    data_mod = guide_modified(nome)
+    if data_mod:
         artigo["dateModified"] = data_mod
     if config.responsavel():
         artigo["author"] = _fundador(base)

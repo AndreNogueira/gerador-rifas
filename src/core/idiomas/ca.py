@@ -311,6 +311,8 @@ T = {
     "web_comofazer_intro": "Guies pas a pas per organitzar la teva rifa, de la butlleta numerada a la data del sorteig. Tria la que busques.",
     "web_guias_outros": "Altres guies",
     "web_guia_todos": "Totes les guies",
+    "web_guia_por": "Per {nome}",
+    "web_guia_atualizado": "Actualitzat el {data}",
     "web_glossario": "Glossari",
     "web_faq": "Preguntes freqüents",
     "web_inicio_modelo": "La vostra plantilla mai no es desa: només s'usa en una sessió temporal per generar les butlletes i després s'esborra del servidor.",
