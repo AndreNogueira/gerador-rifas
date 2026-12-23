@@ -665,7 +665,7 @@ def header(pagina: Pagina, base: str, lg: str = "pt") -> str:
     imagem = f"{base}{_share_image(lg)}"
     titulo, descricao = pagina.titulo(lg), pagina.descricao(lg)
     alt = texto("og_alt", lg, app=_app_name(lg))
-    robots = "index,follow,max-image-preview:large" if pagina.indexavel else "noindex,nofollow"
+    robots = "index,follow,max-image-preview:large" if pagina.indexavel and not config.sem_indexacao() else "noindex,nofollow"
     linhas = [
         f"<title>{_e(titulo)}</title>",
         f'<meta name="description" content="{_e(descricao)}" />',
@@ -766,10 +766,12 @@ def robots(base: str) -> str:
     respeitam o robots.txt mesmo nos pedidos que o JS faz ao renderizar: sem isto, viam so o "a carregar"/erro que o
     `i18n.tsx` mostra enquanto esses pedidos nao respondem. Continuam todas com `X-Robots-Tag: noindex, nofollow`
     (permitir o rastreio para desenhar/descobrir a pagina nao e o mesmo que permitir indexar a resposta da API)."""
+    # com `SEM_INDICE` (staging) nao se anuncia o sitemap; nada mais se bloqueia: o robo tem de ler as paginas para ver o `noindex`
+    anuncio = "" if config.sem_indexacao() else f"\nSitemap: {base}/sitemap.xml\n"
     return ("User-agent: *\nAllow: /\nDisallow: /api/\n"
             "Allow: /api/linguas\nAllow: /api/textos/\nAllow: /api/guia/\nAllow: /api/guias\nAllow: /api/glossario\nAllow: /api/faq\n"
             "Allow: /api/v1/docs\nAllow: /api/v1/openapi.json\n"
-            f"Disallow: /admin\nDisallow: /v/\nDisallow: /V/\n\nSitemap: {base}/sitemap.xml\n")
+            f"Disallow: /admin\nDisallow: /v/\nDisallow: /V/\n{anuncio}")
 
 
 _ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")

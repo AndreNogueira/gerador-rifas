@@ -528,7 +528,7 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
             resposta.headers.setdefault(nome, valor)
         if request.url.scheme == "https" or request.headers.get("x-forwarded-proto", "").lower() == "https":
             resposta.headers.setdefault("Strict-Transport-Security", HSTS)
-        if caminho.startswith(("/api/", "/health")):
+        if caminho.startswith(("/api/", "/health")) or config.sem_indexacao():     # `SEM_INDICE` (staging): nada se indexa
             resposta.headers["X-Robots-Tag"] = "noindex, nofollow"
         if caminho.startswith("/api/"):
             rota = getattr(request.scope.get("route"), "path", None) or "(sem rota)"
