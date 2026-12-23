@@ -7,7 +7,7 @@ T = {
                          "each one twice: on the stub and on the main part of the ticket.\nFound: {achados}."),
     "err_sequencia": "The sample numbers are incomplete: {numero} appears {vezes} time(s) instead of 2 (stub + main part).",
     "nenhum": "none",
-    "err_apagar": "Could not remove the sample numbers from the template.",
+    "err_apagar": "Could not remove the sample numbers from the template. In Canva, put each sample number in a text box of its own and export the PDF again.",
     "aviso_letra_diferente": "⚠ The digits PDF uses the font “{usada}”, but the template uses “{pedida}”. Check in the preview that they look the same.",
     "err_img_vazia": "The digits image seems to be empty (nothing differs from the background).",
     "err_img_simbolos": ("In the digits image I found {n} symbols instead of 10.\n\n"

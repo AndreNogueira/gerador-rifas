@@ -7,7 +7,7 @@ T = {
                          "ciascuno 2 volte: sulla matrice e sulla parte principale del biglietto.\nTrovato: {achados}."),
     "err_sequencia": "I numeri di esempio sono incompleti: il {numero} compare {vezes} volta/e invece di 2 (matrice + parte principale).",
     "nenhum": "nessuno",
-    "err_apagar": "Impossibile cancellare i numeri di esempio dal modello.",
+    "err_apagar": "Impossibile cancellare i numeri di esempio dal modello. In Canva, metti ogni numero di esempio in una casella di testo tutta sua ed esporta di nuovo il PDF.",
     "aviso_letra_diferente": "⚠ Il PDF delle cifre usa il carattere «{usada}», ma il modello usa «{pedida}». Controlla nell'anteprima che siano uguali.",
     "err_img_vazia": "L'immagine delle cifre sembra vuota (nulla differisce dallo sfondo).",
     "err_img_simbolos": ("Nell'immagine delle cifre ho trovato {n} simboli invece di 10.\n\n"

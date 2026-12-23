@@ -78,7 +78,7 @@ def test_lingua_por_defeito(cliente, cabecalho, esperado):
 
 def test_textos_de_cada_lingua_tem_as_mesmas_chaves_que_o_portugues(cliente):
     pt = cliente.get("/api/textos/pt").json()
-    assert pt["lingua"] == "pt" and len(pt["textos"]) == 736 and pt["textos"]["app_nome"] == "Gerador de Rifas"  # #369: +2, web_preco_cada/web_se_vender_todos (quanto se angaria se tudo for vendido); #307: +1, web_imprimir_100 (imprimir em tamanho real); #278: +1, web_c1_vazio (passo 1 vazio, só no site: modelo próprio ou desenho pronto); #374: +1, web_c2_galeria (passo 2 vazio: os desenhos prontos já trazem os algarismos); #349: +2, web_sobre_donativos/web_sobre_publicidade; issue #352: +2, web_sorteio_partilhar/web_sorteio_partilhar_texto; issue #336: +6, web_editor_ex_* (o modelo inicial do editor, que vai para o PDF); issue #287: +1, web_editor_elementos (lista dos elementos do editor); issue #299: +3, web_partilha_guardado/voltar/ficar (o rascunho que uma ligação partilhada substitui); issue #300: +1, web_confirmar_apagar (janela de «Recomeçar» e «Limpar tudo»); issue #285: +1, err_precario_preco (preço inválido junto ao campo); issue #319: +2, web_guia_por/web_guia_atualizado; issue #247 (imagens da landing): +10, web_lp_img_folha/web_lp_galeria_titulo|_texto|_cta/web_lp_caso_*; issue #242: +1, web_api_texto
+    assert pt["lingua"] == "pt" and len(pt["textos"]) == 765 and pt["textos"]["app_nome"] == "Gerador de Rifas"  # issues #274, #278, #307 e #369: +5 (/criar); issue #309: +7, web_ficha_* (numeracao, picotado e blocos); issues #382, #355 e #346: +12 (privacidade, citar um comentario, erros no browser); issue #383: +5, web_qr_id_* e err_qr_id (identificador da rifa); issue #368: +2, web_galeria_tamanho/err_galeria_nao_cabe; issue #370: +2, web_galeria_autorizacao*; issue #350: +1, err_galeria_numero; #349: +2, web_sobre_donativos/web_sobre_publicidade; issue #352: +2, web_sorteio_partilhar/web_sorteio_partilhar_texto; issue #336: +6, web_editor_ex_* (o modelo inicial do editor, que vai para o PDF); issue #287: +1, web_editor_elementos (lista dos elementos do editor); issue #299: +3, web_partilha_guardado/voltar/ficar (o rascunho que uma ligação partilhada substitui); issue #300: +1, web_confirmar_apagar (janela de «Recomeçar» e «Limpar tudo»); issue #285: +1, err_precario_preco (preço inválido junto ao campo); issue #319: +2, web_guia_por/web_guia_atualizado; issue #247 (imagens da landing): +10, web_lp_img_folha/web_lp_galeria_titulo|_texto|_cta/web_lp_caso_*; issue #242: +1, web_api_texto
     for lg in i18n.LINGUAS:
         d = cliente.get(f"/api/textos/{lg}").json()
         assert d["lingua"] == lg and d["textos"].keys() == pt["textos"].keys(), lg
@@ -130,12 +130,12 @@ def test_o_frontend_so_usa_chaves_que_existem_em_todas_as_linguas():
 
 
 def test_toda_a_rota_que_o_servidor_serve_tem_pagina_no_react():
-    """Cada rota de `seo.ROTAS`/`seo.SEM_INDICE` (200 a serio) tem de aparecer em KNOWN_PATHS ou GUIAS no App.tsx/Guia.tsx:
-    senao o React mostra o NaoEncontrada por cima de uma pagina que o servidor serve bem (ver App.tsx: KNOWN_PATHS)."""
+    """Cada rota de `seo.ROTAS`/`seo.SEM_INDICE` (200 a serio) tem de aparecer em KNOWN_PATHS (caminhos.ts) ou GUIAS (Guia.tsx):
+    senao o React mostra o NaoEncontrada por cima de uma pagina que o servidor serve bem (ver App.tsx)."""
     from web import seo
     rotas_servidor = set(seo.ROTAS) | set(seo.SEM_INDICE) | {"/admin"}
-    app_tsx = (FRONTEND_SRC / "App.tsx").read_text(encoding="utf-8")
-    paths_conhecidos = set(re.findall(r'"(/[a-z0-9-]*)"', re.search(r"KNOWN_PATHS = \[(.*?)\]", app_tsx, re.S).group(1)))
+    caminhos = (FRONTEND_SRC / "caminhos.ts").read_text(encoding="utf-8")
+    paths_conhecidos = set(re.findall(r'"(/[a-z0-9-]*)"', re.search(r"KNOWN_PATHS = \[(.*?)\]", caminhos, re.S).group(1)))
     guia_tsx = (FRONTEND_SRC / "Guia.tsx").read_text(encoding="utf-8")
     guias_react = set(re.findall(r'"(/[a-z0-9-]+)":', re.search(r"GUIAS: Record<string, string> = \{(.*?)\}", guia_tsx, re.S).group(1)))
     conhecidas_react = paths_conhecidos | guias_react | {"/"}

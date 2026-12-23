@@ -1,14 +1,16 @@
 """Comentários dos visitantes e problemas reportados: a privacidade (só o país, e só no painel; nunca o IP), as defesas e o issue do GitHub."""
 import json
 import os
+import re
 import urllib.error
+from pathlib import Path
 
 import pytest
 
 pytest.importorskip("fastapi", reason="a webapp precisa do grupo `web` (uv sync)")
 from core import i18n
 from fastapi.testclient import TestClient
-from web import config, github_issues, opiniao, seo, textos_legais
+from web import config, github_issues, legal_opiniao, opiniao, seo, textos_legais
 from web.app import criar_app
 from web.opiniao import Comentarios, LimiteHorario, limpar_texto, numero_de_visitante
 
@@ -115,7 +117,7 @@ def test_guarda_se_o_pais_e_nunca_o_ip(tmp_path):
     assert {x["texto"]: x["pais"] for x in cm.para_admin()} == {"Comentário de Portugal": "PT", "Comentário sem país": "??"}
     with sqlite3.connect(tmp_path / "c.sqlite3") as lig:
         colunas = [c[1] for c in lig.execute("PRAGMA table_info(comentarios)")]
-    assert colunas == ["id", "criado", "anonimo", "nome", "texto", "pais", "estado"]                   # não há coluna de IP
+    assert colunas == ["id", "criado", "anonimo", "nome", "texto", "pais", "estado", "citar", "organizacao"]                   # não há coluna de IP
 
 
 def test_uma_tabela_da_primeira_versao_perde_a_coluna_do_ip_e_os_ips(tmp_path):
@@ -126,7 +128,7 @@ def test_uma_tabela_da_primeira_versao_perde_a_coluna_do_ip_e_os_ips(tmp_path):
         lig.execute("CREATE TABLE comentarios(id TEXT PRIMARY KEY, criado BIGINT NOT NULL, anonimo INTEGER NOT NULL, nome TEXT NOT NULL, texto TEXT NOT NULL, ip TEXT NOT NULL)")
         lig.execute("INSERT INTO comentarios VALUES ('a', 1800000000, 1, '', 'Um comentário antigo', '203.0.113.7')")
     cm = Comentarios(caminho=ficheiro)
-    assert cm.para_admin() == [{"id": "a", "pais": "??", "texto": "Um comentário antigo", "estado": "novo"}]       # o texto fica; do IP já nada
+    assert cm.para_admin() == [{"id": "a", "pais": "??", "texto": "Um comentário antigo", "estado": "novo", "citar": False, "organizacao": ""}]       # o texto fica; do IP já nada
     cm.criar("Um novo, depois da migração", True, "", "BR")
     with sqlite3.connect(ficheiro) as lig:
         assert "ip" not in [c[1] for c in lig.execute("PRAGMA table_info(comentarios)")]
@@ -153,9 +155,20 @@ def test_um_comentario_conta_se_nas_metricas_sem_texto(c):
 def test_a_privacidade_explica_os_comentarios_e_o_pais_em_todas_as_linguas(lg):
     p = textos_legais.pagina("privacidade", lg)
     ultima = p["seccoes"][-1]
-    assert ultima["titulo"] and len(ultima["paragrafos"]) == 2
-    assert "PT" in ultima["paragrafos"][0] and "GitHub" in ultima["paragrafos"][1]
+    assert ultima["titulo"] and len(ultima["paragrafos"]) == 3
+    assert "PT" in ultima["paragrafos"][0] and "GitHub" in ultima["paragrafos"][2]
     assert "90" not in ultima["paragrafos"][0]                    # já não há prazo para apagar IPs: não se guardam
+
+
+@pytest.mark.parametrize("lg", list(i18n.LINGUAS))
+def test_a_privacidade_diz_como_retirar_a_autorizacao_so_com_as_vias_que_existem(lg, monkeypatch):
+    monkeypatch.delenv("CONTACTO_EMAIL", raising=False)
+    c = legal_opiniao.CITACAO[lg]
+    sem = textos_legais.pagina("privacidade", lg)["seccoes"][-1]["paragrafos"][1]
+    assert sem == f"{c['texto']} {c['sem_email']}" and "@" not in sem and "{" not in sem
+    monkeypatch.setenv("CONTACTO_EMAIL", "ola@exemplo.pt")
+    com = textos_legais.pagina("privacidade", lg)["seccoes"][-1]["paragrafos"][1]
+    assert com.startswith(c["texto"]) and "ola@exemplo.pt" in com and c["sem_email"] not in com and "{" not in com
 
 
 def test_as_paginas_dos_visitantes_existem_mas_ficam_fora_do_google_e_do_sitemap(c):
@@ -182,7 +195,7 @@ def test_o_painel_so_mostra_pais_e_texto(admin):
     assert admin.get("/api/admin/comentarios").status_code == 404                              # sem sessao: nao existe
     admin.post("/api/admin/entrar", json={"token": TOKEN})
     d = admin.get("/api/admin/comentarios").json()
-    assert d["total"] == 2 and all(set(i) == {"id", "pais", "texto", "estado"} for i in d["itens"])
+    assert d["total"] == 2 and all(set(i) == {"id", "pais", "texto", "estado", "citar", "organizacao"} for i in d["itens"])
     assert {i["texto"]: i["pais"] for i in d["itens"]} == {"Texto para o dono ler": "??", "Outro, vindo de Espanha": "ES"}   # sem cabeçalho: «??»
     assert "Fulano" not in json.dumps(d) and "testclient" not in json.dumps(d)                 # nem quem escreveu nem o IP
 
@@ -207,6 +220,44 @@ def test_so_o_dono_apaga_e_a_leitura_so_ve(admin):
     assert admin.delete(f"/api/admin/comentarios/{id_}").status_code == 204
     assert admin.delete(f"/api/admin/comentarios/{id_}").status_code == 404
     assert admin.get("/api/comentarios").json()["total"] == 0
+
+
+# ------------------------------------------------------------------ a autorização para citar (#355)
+def test_sem_autorizacao_o_painel_diz_nao_citar_e_nem_guarda_a_organizacao(admin):
+    comentar(admin, "Sem dizer nada sobre citar")
+    comentar(admin, "Com organização mas sem autorizar", organizacao="escola")
+    comentar(admin, "Podem citar, somos um clube", citar=True, organizacao="clube")
+    publico = admin.get("/api/comentarios")
+    assert all(set(i) == {"id", "criado", "anonimo", "nome", "visitante", "texto"} for i in publico.json()["itens"])       # a página pública não o mostra
+    assert '"citar"' not in publico.text and "organizacao" not in publico.text
+    admin.post("/api/admin/entrar", json={"token": TOKEN})
+    d = admin.get("/api/admin/comentarios").json()["itens"]
+    assert {i["texto"]: (i["citar"], i["organizacao"]) for i in d} == {
+        "Sem dizer nada sobre citar": (False, ""), "Com organização mas sem autorizar": (False, ""), "Podem citar, somos um clube": (True, "clube")}
+
+
+def test_so_o_dono_retira_a_autorizacao_e_ninguem_a_da_pelo_painel(admin):
+    comentar(admin, "Podem citar este texto", citar=True, organizacao="escola")
+    id_ = admin.get("/api/comentarios").json()["itens"][0]["id"]
+    admin.post("/api/admin/entrar", json={"token": LEITURA})
+    assert admin.post(f"/api/admin/comentarios/{id_}/nao-citar").status_code == 403
+    admin.post("/api/admin/sair")
+    admin.post("/api/admin/entrar", json={"token": TOKEN})
+    assert admin.post(f"/api/admin/comentarios/{id_}/nao-citar").json() == {"citar": False}
+    assert admin.post("/api/admin/comentarios/nao-existe/nao-citar").status_code == 404
+    admin.patch(f"/api/admin/comentarios/{id_}", json={"estado": "lido", "citar": True})             # um campo a mais não a volta a dar
+    i = admin.get("/api/admin/comentarios").json()["itens"][0]
+    assert (i["citar"], i["organizacao"], i["estado"]) == (False, "", "lido")
+    assert admin.get("/api/admin/auditoria").json()["itens"][1]["texto"] == "Retirou a autorização para citar um comentário"
+
+
+def test_um_tipo_de_organizacao_inventado_e_recusado_e_a_lista_do_formulario_e_a_mesma(c):
+    assert comentar(c, citar=True, organizacao="Escola da Maria").status_code == 422
+    assert c.get("/api/comentarios").json()["total"] == 0
+    fonte = (Path(__file__).resolve().parents[1] / "src/web/frontend/src/Comentarios.tsx").read_text(encoding="utf-8")
+    lista = re.search(r"export const ORGANIZACOES = \[(.*?)\];", fonte, re.S)[1]
+    assert tuple(re.findall(r'"(\w+)"', lista)) == opiniao.ORGANIZACOES
+    assert all(f"web_op_org_{o}" in c.get("/api/textos/pt").json()["textos"] for o in opiniao.ORGANIZACOES)
 
 
 # ------------------------------------------------------------------ problemas -> GitHub
@@ -340,10 +391,10 @@ def test_postgres_comentarios_criar_listar_paginar_apagar_e_migrar():
         lig.execute("INSERT INTO comentarios VALUES ('velho', 1800000000, 1, '', 'Antigo com IP', '203.0.113.7')")
     t = [1_800_000_000]
     cm = Comentarios(url_bd=URL_PG, relogio=lambda: t[0])
-    assert cm.para_admin() == [{"id": "velho", "pais": "??", "texto": "Antigo com IP", "estado": "novo"}]
+    assert cm.para_admin() == [{"id": "velho", "pais": "??", "texto": "Antigo com IP", "estado": "novo", "citar": False, "organizacao": ""}]
     with psycopg.connect(URL_PG) as lig:
         colunas = {c for (c,) in lig.execute("SELECT column_name FROM information_schema.columns WHERE table_name='comentarios'").fetchall()}
-    assert colunas == {"id", "criado", "anonimo", "nome", "texto", "pais", "estado"}                    # a coluna do IP desapareceu
+    assert colunas == {"id", "criado", "anonimo", "nome", "texto", "pais", "estado", "citar", "organizacao"}                    # a coluna do IP desapareceu
     ids = []
     for i in range(5):
         ids.append(cm.criar(f"Comentário {i} no Postgres", i % 2 == 0, f"Nome{i}", "PT"))
@@ -353,6 +404,10 @@ def test_postgres_comentarios_criar_listar_paginar_apagar_e_migrar():
     assert {x["id"] for x in primeira + resto} == set(ids) | {"velho"}                       # todos, sem repetir, no mesmo segundo
     assert all("pais" not in x and "ip" not in x for x in primeira + resto)
     assert cm.na_ultima_hora() >= 5
+    autorizado = cm.criar("Podem citar isto", True, "", "PT", True, "escola")
+    assert [(i["citar"], i["organizacao"]) for i in cm.para_admin() if i["id"] == autorizado] == [(True, "escola")]
+    assert cm.nao_citar(autorizado) and not cm.nao_citar("nao-existe") and not any(i["citar"] for i in cm.para_admin())
+    assert cm.apagar(autorizado)
     assert cm.apagar(ids[0]) and not cm.apagar(ids[0]) and cm.total() == 5
 
 
@@ -423,4 +478,4 @@ def test_uma_tabela_sem_a_coluna_estado_ganha_a_e_os_antigos_ficam_novos(tmp_pat
         lig.execute("CREATE TABLE comentarios(id TEXT PRIMARY KEY, criado BIGINT NOT NULL, anonimo INTEGER NOT NULL, nome TEXT NOT NULL, texto TEXT NOT NULL, pais TEXT NOT NULL DEFAULT '')")
         lig.execute("INSERT INTO comentarios VALUES ('a', 1800000000, 1, '', 'Já existia', 'PT')")
     cm = Comentarios(caminho=ficheiro)
-    assert cm.para_admin() == [{"id": "a", "pais": "PT", "texto": "Já existia", "estado": "novo"}] and cm.por_ler() == 1
+    assert cm.para_admin() == [{"id": "a", "pais": "PT", "texto": "Já existia", "estado": "novo", "citar": False, "organizacao": ""}] and cm.por_ler() == 1

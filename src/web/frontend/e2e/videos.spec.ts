@@ -282,6 +282,18 @@ const CENAS: Cena[] = [
         page.locator('[data-testid="galeria-data-calendario"] .calendario-dia:not(.fora)[data-iso$="-24"]'),
       );
       await pausa(page, 1200);
+      await escrever(page, page.getByTestId("galeria-preco"), "2 €");
+      await legenda(
+        page,
+        T("O preço e o n.º da autorização são opcionais", "The price and the licence number are optional"),
+        2400,
+      );
+      await page.getByTestId("galeria-tamanho").selectOption("medio");
+      await legenda(
+        page,
+        T("Escolha 5, 8 ou 10 bilhetes por folha A4", "Choose 5, 8 or 10 tickets per A4 sheet"),
+        2600,
+      );
       await legenda(
         page,
         T(

@@ -157,6 +157,7 @@ class InfoTemplate:
     celula: "Ret | None" = None            # so com 1 rifa: a zona da pagina que e a rifa (y para baixo)
     celula_origem: str = "pagina"          # "pagina" | "trim" | "conteudo"
     n_numeros: dict = field(default_factory=dict)   # campo -> quantas vezes o numero aparece (talao + principal = 2)
+    tem_cor: bool = True  # o modelo sem numeros tem cor (so a analise da webapp o mede; em duvida, sim): a ficha de encomenda
 
 
 def limpar_nome_fonte(nome: str) -> str:
@@ -293,7 +294,7 @@ def criar_fundo(caminho: Path, info: InfoTemplate) -> bytes:
     ex.apagar(escolhidos)
     # confirmar
     ex2 = pdftexto.Extrator(w, cp)
-    if _slots_de_tokens(ex2.tokens(PADRAO_EXEMPLO), info.caixa)[0]:
+    if any(1 <= int(tk.texto) <= info.n_campos for tk in ex2.tokens(PADRAO_EXEMPLO)):
         raise ErroRifas("err_apagar")
     saida = io.BytesIO()
     w.write(saida)

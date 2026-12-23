@@ -4,8 +4,14 @@
 
 ## 4.0.0 — 2026-12-19
 
+- Jetzt können Sie [die Ziehung durchführen](/sorteio), das Ergebnis teilen und die Gewinnerkarte herunterladen.
+- Jetzt können Sie [das Festplakat gestalten](/cartaz), in A4, A3 oder A2.
+- Jetzt können Sie [einen Aktivitätenkalender planen](/calendario-de-atividades), fertig zum Drucken.
+- Jetzt können Sie [Vorlage und Einstellungen unter einem Namen speichern](/criar), unter „Meine Speicherstände“.
+- Jetzt können Sie [das Losdesign in einer Galerie auswählen](/criar), ohne Canva zu öffnen.
+
 ### Neu
-- **Praxisbeispiel-Leitfaden**: neue Seite (`/exemplo-de-rifa-resolvido`) mit einem vollständigen, echten Fall von Anfang bis Ende — die Weihnachtstombola einer Schule, mit Ziel, Preis, Auflage, Serie pro Klasse, drei Wochen Verkauf und der Ziehung, alles mit echten Zahlen.
+- **Praxisbeispiel-Leitfaden**: neue Seite (`/exemplo-de-rifa-resolvido`) mit einem vollständigen, erfundenen Fall von Anfang bis Ende — die Weihnachtstombola einer Schule, mit Ziel, Preis, Auflage, Serie pro Klasse, drei Wochen Verkauf und der Ziehung, alles mit konkreten Zahlen.
 - **Leitfaden «Tombola oder andere Methode»**: neue Seite (`/rifa-ou-outra-forma-de-angariar-fundos`), die eine Tombola mit Kuchenverkauf, Crowdfunding und Zusatzbeitrag vergleicht — Aufwand, Ertrag und Rechenschaft jeder Methode.
 - **Werbelink auf der QR-Prüfseite**: Die Seite, die den Code eines Loses bestätigt (`/v/<code>`), zeigt jetzt auch einen Link zur Website, der zum kostenlosen Erstellen einer eigenen Tombola einlädt.
 - **Optionale Signatur auf dem Los**: neues Kästchen (standardmäßig deaktiviert), das die Adresse der Website in einer kleinen Zeile am unteren Rand jedes Loses anzeigt, damit auch wer das Los fotografiert oder aufbewahrt den Generator findet.
@@ -21,7 +27,7 @@
 - **Bestellzettel für die Druckerei**: einseitiges PDF mit den Angaben zum Los.
 - **Fertige WhatsApp-Nachricht** an den Käufer, mit der Losnummer und der Uhrzeit der Verlosung.
 - **Bargeldabgleich beim Verkauf** im Rentabilitätsrechner.
-- **Verlosung mit mehreren Preisen**, jeder mit eigenem, überprüfbarem Startwert.
+- **Verlosung mit mehreren Preisen**, jeder mit eigenem, überprüfbarem öffentlichem Code.
 - **API: Self-Service-Beitritt** zu Schlüsseln mit kleinem Kontingent, ohne den Betreiber zu kontaktieren.
 - **API: Callback am Ende des Stapels**, statt nur periodischer Abfragen.
 - **API: Anfragefenster, Idempotenzschlüssel, kostenlose Validierung, Gutscheine und Etiketten pro Stapel**.
@@ -30,6 +36,11 @@
 - **API-Schlüssel ohne Warten auf andere:** Wer einen Schlüssel beantragt, erhält einen Code und holt ihn nach der Freigabe selbst ab, nur einmal. Ohne Konto und E-Mail.
 - **Anleitungen mit Autor und Datum:** Jede Anleitung nennt, wer sie geschrieben hat und wann sie aktualisiert wurde.
 - **Betreiber-Panel:** erzeugte Tombolas nach Größe, Bots getrennt gezählt und eine Warnung bei fehlgeschlagenen Erzeugungen, auch wenn die Datenbank ausgefallen ist.
+- **Ziehungsergebnis teilen:** Ein Knopf verschickt die Nummern und den Link, damit jeder sie nachprüfen kann.
+- **Blatt für die Gemeindeverwaltung:** Der Leitfaden zur Ziehung beschreibt das Verfahren auf einem Blatt, zum Ausdrucken und Beilegen zum Genehmigungsantrag.
+- **Wie viele Lose auf ein A4-Blatt passen:** Der Leitfaden zur Losanzahl enthält eine Tabelle mit mehreren Größen.
+- **Canva und Word:** Die häufigen Fragen erklären, wie man mit diesen Programmen gestaltete Lose nummeriert.
+- **Editor auf dem Handy:** Eine Liste wählt jedes Element des Loses aus, ohne es mit dem Finger auf der Zeichnung treffen zu müssen.
 
 ### Verbessert
 - **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.
@@ -51,6 +62,12 @@
 - **Hinweis vor Nutzung des Beispiels:** Galerie und Plakat fragen nach, bevor es mit den Beispieltexten weitergeht, wenn noch nichts eingegeben wurde.
 - **Öffentliche API:** Das Tageskontingent kommt zurück, wenn ein Stapel scheitert, und in der Dokumentation lassen sich Dateien hochladen; die Fehler werden erklärt.
 - **Anleitungen für Schulen und Vereine:** Sie nennen die Grenze von 30.000 Nummern, und die für Schulen beginnt mit einer Übersicht der Schritte.
+- **Leichter verständliche Ziehung:** Der „Startwert“ heißt jetzt „öffentlicher Ziehungscode“, und ihn bei drand zu holen ist der erste Schritt.
+- **Rückfrage vor dem Löschen:** „Neu beginnen“ und „Alles zurücksetzen“ fragen nach, wenn Arbeit verloren gehen könnte.
+- **Herunterladen:** Die Knöpfe zeigen, dass die Datei vorbereitet wird, und laden sie nicht doppelt herunter.
+- **Teilen:** Der Knopf in der Kopfzeile verschickt die Seite, auf der Sie sind, und die Links öffnen sich in Ihrer Sprache.
+- **Leitfäden mit den Werkzeugen verknüpft:** Die Schritte führen zur Ziehung, zum Editor, zum Rechner und zu den anderen Seiten.
+- **Genehmigung in Portugal:** Die häufigen Fragen sagen, dass sie bei der Gemeindeverwaltung (câmara municipal) beantragt wird, mit Link zur Rechtsvorschrift.
 
 ### Behoben
 - **Lose der Galerie in der gewählten Sprache**: „Nr.“, „Name:“, „Tel.:“ und der Beispieltext erschienen immer auf Portugiesisch. Die Buchstaben „Đ“, „Ď“ und „ď“ werden nicht mehr als Kästchen gedruckt. Auch die Miniaturbilder der Designauswahl folgen der Sprache.
@@ -66,6 +83,17 @@
 - **Große Schrift und Handy:** Tippen in ein Feld am iPhone vergrößert die Seite nicht mehr, und bei doppelter Schrift muss man nicht mehr seitwärts wischen.
 - **Bedienung per Tastatur:** Der Fokusrahmen ist in der Kopfzeile in allen Designs gut sichtbar, und sie bricht nicht mehr auf zwei Zeilen um.
 - **Sicherung:** enthält die Codes von „Meine Speicherstände“ und die per Link geteilten Designs.
+- **Ziehungslink:** Er führt immer zu dem Ergebnis, das auf dem Bildschirm stand, auch wenn danach die Felder geändert werden.
+- **Dateien der Sitzung:** Sie verschwinden nicht mehr nach 30 Minuten, solange die Seite genutzt wird.
+- **Vorlagenwechsel bei ausgelastetem Server:** Entweder wird alles ausgetauscht oder alles bleibt wie zuvor; beide vermischen sich nicht mehr.
+- **„Meine Speicherstände“:** speichert immer, was auf dem Bildschirm steht, und stellt alle Einstellungen wieder her, auch QR-Code, Signatur und Schnittmarken.
+- **Preisliste:** warnt direkt am Feld, wenn ein Preis ungültig ist, und ein Wechsel des Anlasses löscht Artikel mit Preis oder Foto nicht mehr.
+- **Geteilte Preisliste oder geteiltes Design:** Das Öffnen des Links löscht nicht mehr, was Sie gerade vorbereitet haben; Sie können zu Ihrem zurückkehren.
+- **Gewinnerkarte:** Lange Preise und Nummern werden nicht mehr abgeschnitten.
+- **Screenreader und Tastatur:** Die gezogenen Nummern werden angesagt, und das Foto eines Preislisten-Artikels lässt sich ohne Maus hinzufügen.
+- **Editor in anderen Sprachen:** Die Anfangsvorlage erscheint in der Sprache der Website.
+- **Praxisbeispiel:** Der Leitfaden sagt, dass der Fall erfunden ist, und die Rechnung stimmt.
+- **Hilfeseiten:** Das Änderungsprotokoll klappt ältere Versionen ein, „Kontakt“ nennt immer einen funktionierenden Weg, und „Seite nicht gefunden“ führt zur Startseite und zu den Leitfäden.
 
 ## 3.104.0 — 2026-12-04
 

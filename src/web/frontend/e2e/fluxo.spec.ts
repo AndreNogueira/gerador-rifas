@@ -81,6 +81,7 @@ test.describe("o gerador, de ponta a ponta", () => {
     await expect(page.getByTestId("estado-algarismos")).toContainText("✔");
     await expect(page.getByTestId("papel")).toBeVisible(); // uma rifa: aparece o painel da folha
     await page.getByTestId("qr").check(); // o servidor de teste tem a chave
+    await expect(page.getByTestId("qr-id")).toHaveValue(/^[A-Z2-7]{4}-[A-Z2-7]{4}$/); // cada rifa leva o seu identificador
     await page.getByTestId("marcas").check();
     const f = await gerarEDescarregar(page, "Galeria", "10");
     expect(f.bytes.subarray(0, 5).toString("latin1")).toBe("%PDF-");

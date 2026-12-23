@@ -27,6 +27,13 @@ def test_a_miniatura_e_uma_imagem_pequena(desenho):
             assert im.format == "WEBP" and im.width == 288 and 70 <= im.height <= 90
 
 
+def test_os_tamanhos_do_frontend_sao_os_do_core():
+    texto = GALERIA_TSX.read_text(encoding="utf-8")
+    bloco = texto[texto.index("export const TAMANHOS = ["):]
+    linhas = re.findall(r'\{ id: "([a-z]+)", porFolha: (\d+), rotulo: "([^"]+)", largura: (\d+), altura: (\d+) \}', bloco[:bloco.index("] as const;")])
+    assert linhas == [(t.id, str(t.por_folha), t.rotulo(), f"{t.largura + 4:.0f}", f"{t.altura + 4:.0f}") for t in galeria.TAMANHOS]
+
+
 def test_a_lista_do_frontend_e_a_do_core_na_mesma_ordem_e_com_os_mesmos_nomes():
     texto = GALERIA_TSX.read_text(encoding="utf-8")
     bloco = texto[texto.index("export const DESENHOS = ["):texto.index("] as const;")]

@@ -22,7 +22,7 @@ from concurrent.futures.process import BrokenProcessPool
 from pathlib import Path
 
 import core
-from core import entradas, escolha_folha, i18n
+from core import entradas, escolha_folha, ficha_encomenda, i18n
 from core.armazenamento import PREFIXO_TROCA
 
 from . import observabilidade
@@ -97,11 +97,11 @@ def _marca(pasta: str, posicao: str, tamanho: str):
 
 
 def _qr(dados: tuple | None):
-    """(base, chave, evento, posicao, tamanho) -> core.qr.Qr (a chave atravessa o processo so como argumento: nao se regista em lado nenhum)."""
+    """(base, chave, evento, posicao, tamanho, identificador) -> core.qr.Qr (a chave atravessa o processo so como argumento: nao se regista em lado nenhum)."""
     if not dados:
         return None
-    base, chave, evento, posicao, tamanho = dados
-    return core.qr.Qr(base, chave.encode(), evento, posicao, tamanho)
+    base, chave, evento, posicao, tamanho, identificador = dados
+    return core.qr.Qr(base, chave.encode(), evento, posicao, tamanho, identificador)
 
 
 def _logs(lista: list) -> list:
@@ -122,6 +122,10 @@ def analisar(pasta: str, tpl_nome: str, alg_nome: str) -> tuple:
     logs: list = []
     try:
         prep = _preparado(pasta, tpl_nome, alg_nome, logs.append)
+        try:                                             # a ficha de encomenda diz se o lote e a cores (PDFium: so aqui)
+            prep.info.tem_cor = ficha_encomenda.pdf_tem_cor(prep.fundo)
+        except Exception:  # noqa: BLE001 - fica a cores, que e o valor por omissao
+            pass
         return ("ok", prep.info, _descricoes(prep), _logs(logs))
     except Exception as e:  # noqa: BLE001 - tudo volta como dados
         r = _erro(e)
@@ -141,10 +145,10 @@ def previa(pasta: str, tpl_nome: str, alg_nome: str, papel: str, margem: str, po
         return _erro(e)
 
 
-def galeria_png(desenho: str, titulo: str, organizacao: str, premios: tuple, data: str, lingua: str, dpi: int = 110) -> tuple:
-    """O PNG de um desenho da galeria com estes textos e os rotulos em `lingua`: ("ok", bytes) | erro (os textos que a letra nao tem, desenho desconhecido)."""
+def galeria_png(desenho: str, textos: core.galeria.Textos, lingua: str, tamanho: str = "grande", dpi: int = 110) -> tuple:
+    """O PNG de um desenho da galeria com estes textos, neste tamanho e com os rotulos em `lingua`: ("ok", bytes) | erro (os textos que a letra nao tem, desenho desconhecido)."""
     try:
-        pdf = core.galeria.criar_template(desenho, core.galeria.Textos(titulo, organizacao, tuple(p for p in premios if p), data), lingua)
+        pdf = core.galeria.criar_template(desenho, textos, lingua, tamanho)
         return ("ok", core.png_de_pagina(pdf, dpi))
     except Exception as e:  # noqa: BLE001
         return _erro(e)

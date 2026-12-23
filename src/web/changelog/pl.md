@@ -4,8 +4,14 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 
 ## 4.0.0 — 2026-12-19
 
+- Teraz możesz [przeprowadzić losowanie](/sorteio), udostępnić wynik i pobrać kartę zwycięzcy.
+- Teraz możesz [zrobić plakat na imprezę](/cartaz), w formacie A4, A3 lub A2.
+- Teraz możesz [zaplanować kalendarz zajęć](/calendario-de-atividades), gotowy do druku.
+- Teraz możesz [zapisać szablon i ustawienia pod nazwą](/criar), w „Moich zapisach”.
+- Teraz możesz [wybrać projekt losu z galerii](/criar), bez otwierania Canvy.
+
 ### Nowości
-- **Przewodnik «rozwiązany przykład»**: nowa strona (`/exemplo-de-rifa-resolvido`) z pełnym, prawdziwym przypadkiem od początku do końca — szkolna loteria bożonarodzeniowa, z celem, ceną, nakładem, serią na klasę, trzema tygodniami sprzedaży i losowaniem, wszystko z prawdziwymi liczbami.
+- **Przewodnik «rozwiązany przykład»**: nowa strona (`/exemplo-de-rifa-resolvido`) z pełnym, wymyślonym przypadkiem od początku do końca — szkolna loteria bożonarodzeniowa, z celem, ceną, nakładem, serią na klasę, trzema tygodniami sprzedaży i losowaniem, wszystko z konkretnymi liczbami.
 - **Przewodnik «loteria czy inny sposób»**: nowa strona (`/rifa-ou-outra-forma-de-angariar-fundos`) porównująca loterię z kiermaszem ciast, crowdfundingiem i dodatkową składką — pracę, zwrot i rozliczenie każdej metody.
 - **Link promocyjny na stronie weryfikacji kodu QR**: strona potwierdzająca kod losu (`/v/<kod>`) pokazuje teraz również link do strony, zapraszając do stworzenia własnej loterii za darmo.
 - **Opcjonalny podpis na losie**: nowe pole wyboru (domyślnie wyłączone), które pokazuje adres strony w małej linijce u dołu każdego losu, aby ten, kto go sfotografuje lub zachowa, też znalazł generator.
@@ -21,7 +27,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Karta zamówienia dla drukarni**: jednostronicowy PDF ze specyfikacją partii.
 - **Gotowa wiadomość na WhatsApp** do kupującego, z numerem losu i godziną losowania.
 - **Rozliczenie sprzedaży gotówkowej** w kalkulatorze rentowności.
-- **Loteria z kilkoma nagrodami**, każda z własnym, weryfikowalnym ziarnem.
+- **Loteria z kilkoma nagrodami**, każda z własnym, weryfikowalnym kodem publicznym.
 - **API: samoobsługowe dołączanie** do kluczy z małym limitem, bez kontaktu z właścicielem.
 - **API: callback po zakończeniu partii**, zamiast tylko okresowego odpytywania.
 - **API: okno żądań, klucz idempotencji, walidacja bez kosztu, bony i etykiety w partii**.
@@ -30,6 +36,11 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Klucz API bez czekania na nikogo:** osoba prosząca o klucz dostaje kod i po zatwierdzeniu sama go odbiera, tylko raz. Bez konta i e-maila.
 - **Poradniki z autorem i datą:** każdy poradnik podaje, kto go napisał i kiedy został zaktualizowany.
 - **Panel właściciela:** liczba loterii według wielkości, roboty liczone osobno i ostrzeżenie o nieudanym generowaniu, nawet gdy baza danych nie działa.
+- **Udostępnianie wyniku losowania:** jeden przycisk wysyła numery i link, aby każdy mógł je sprawdzić.
+- **Kartka dla urzędu gminy:** przewodnik o losowaniu opisuje metodę na jednej kartce, do wydrukowania i dołączenia do wniosku o zezwolenie.
+- **Ile losów mieści się na kartce A4:** przewodnik o liczbie losów ma tabelę z kilkoma rozmiarami.
+- **Canva i Word:** najczęstsze pytania wyjaśniają, jak ponumerować losy zrobione w tych programach.
+- **Edytor na telefonie:** lista pozwala wybrać dowolny element losu, bez trafiania w niego palcem na rysunku.
 
 ### Ulepszono
 - **Samouczek i Pomoc połączone** w jedną sekcję.
@@ -51,6 +62,12 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Ostrzeżenie przed użyciem przykładu:** galeria i plakat pytają przed przejściem dalej z przykładowymi tekstami, gdy nic jeszcze nie wpisano.
 - **Publiczne API:** dzienny limit wraca, gdy partia się nie powiedzie, a dokumentacja pozwala przesłać pliki i wyjaśnia błędy.
 - **Poradniki dla szkół i stowarzyszeń:** podają limit 30 000 numerów, a szkolny zaczyna się od streszczenia kroków.
+- **Łatwiejsze do zrozumienia losowanie:** „ziarno” nazywa się teraz „publicznym kodem losowania”, a pobranie go z drand to pierwszy krok.
+- **Pytanie przed usunięciem:** „Zacznij od nowa” i „Wyczyść wszystko” proszą o potwierdzenie, gdy można stracić pracę.
+- **Pobieranie:** przyciski pokazują, że plik jest przygotowywany, i nie pobierają go dwa razy.
+- **Udostępnianie:** przycisk w nagłówku wysyła stronę, na której jesteś, a linki otwierają się w Twoim języku.
+- **Przewodniki połączone z narzędziami:** kroki prowadzą do losowania, edytora, kalkulatora i pozostałych stron.
+- **Zezwolenie w Portugalii:** najczęstsze pytania mówią, że wnioskuje się o nie w urzędzie gminy (câmara municipal), z linkiem do przepisu.
 
 ### Naprawione
 - **Losy z galerii w wybranym języku**: „Nr”, „Imię:”, „Tel.:” i tekst przykładowy były zawsze po portugalsku. Litery „Đ”, „Ď” i „ď” nie drukują się już jako kwadrat. Miniatury w wyborze wzorów też zmieniają się wraz z językiem.
@@ -66,6 +83,17 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Duży tekst i telefon:** dotknięcie pola na iPhonie nie powiększa już strony, a przy podwojonym tekście nie trzeba przewijać w bok.
 - **Obsługa klawiaturą:** obrys jest dobrze widoczny w nagłówku w każdym motywie, a nagłówek nie łamie się na dwie linie.
 - **Kopia zapasowa:** obejmuje kody z „Moje zapisy” i wzory udostępnione linkiem.
+- **Link do losowania:** zawsze prowadzi do wyniku, który był na ekranie, nawet jeśli potem zmienisz pola.
+- **Pliki sesji:** nie znikają już po 30 minutach, gdy strona jest używana.
+- **Zmiana szablonu przy zajętym serwerze:** albo zmienia się wszystko, albo zostaje jak było; dwa szablony już się nie mieszają.
+- **„Moje zapisy”:** zapisują zawsze to, co jest na ekranie, i przywracają wszystkie ustawienia, w tym kod QR, podpis i znaczniki cięcia.
+- **Cennik:** ostrzega przy polu, gdy cena jest nieprawidłowa, a zmiana okazji nie usuwa już pozycji z ceną lub zdjęciem.
+- **Udostępniony cennik lub projekt:** otwarcie linku nie usuwa już tego, nad czym pracujesz; możesz wrócić do swojej wersji.
+- **Karta zwycięzcy:** długie nagrody i numery nie są już ucinane.
+- **Czytniki ekranu i klawiatura:** wylosowane numery są odczytywane, a zdjęcie pozycji cennika można dodać bez myszy.
+- **Edytor w innych językach:** początkowy szablon pojawia się w języku strony.
+- **Rozwiązany przykład:** przewodnik mówi, że przypadek jest wymyślony, a rachunki się zgadzają.
+- **Strony pomocnicze:** dziennik zmian zwija starsze wersje, „Kontakt” zawsze wskazuje działający sposób, a „Nie znaleziono strony” prowadzi do strony głównej i przewodników.
 
 ## 3.104.0 — 2026-12-04
 

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { api, type Calculo, type Campos, type Sessao } from "./api";
 import { useI18n } from "./i18n";
+import { identificadorValido } from "./identificador";
 import { galeriaNoEndereco, semPrefixo } from "./rota";
 
 export const PAPEIS = ["A4", "A3", "A5", "Letter", "Legal"] as const;
@@ -26,6 +27,7 @@ export const PADRAO: Campos = {
   qr: "",
   qr_posicao: "ie",
   qr_tamanho: "28",
+  qr_id: "",
   assinatura: "",
   preco: "",
 };
@@ -93,6 +95,7 @@ const NA_LIGACAO = {
   mc: "marcas",
   cn: "cor_numeros",
   qr: "qr",
+  qi: "qr_id",
 } as const satisfies Record<string, keyof Campos>;
 
 /** A ligação (`/?de=1&ate=100&…`) que repõe estes valores noutro browser. `base` = o endereço do site, com barra final. */
@@ -100,7 +103,7 @@ export function ligacaoDosCampos(campos: Campos, base: string): string {
   const p = new URLSearchParams();
   for (const [curto, campo] of Object.entries(NA_LIGACAO)) {
     const v = campos[campo as keyof Campos];
-    if (v !== "") p.set(curto, v);
+    if (v !== "" && (campo !== "qr_id" || campos.qr === "1")) p.set(curto, v);
   }
   return `${base}?${p.toString()}`;
 }
@@ -129,7 +132,11 @@ export function camposDaLigacao(pesquisa: string): Partial<Campos> {
   if (saltar && /^[0-9 ,-]{1,300}$/.test(saltar)) saida.saltar = saltar;
   if (p.get("cor") === "1") saida.cor_serie = "1";
   if (p.get("mc") === "1") saida.marcas = "1";
-  if (p.get("qr") === "1") saida.qr = "1";
+  if (p.get("qr") === "1") {
+    saida.qr = "1";
+    const qi = p.get("qi"); // a mesma rifa leva o mesmo identificador; uma ligação antiga não o traz e fica sem ele
+    if (qi && identificadorValido(qi)) saida.qr_id = qi;
+  }
   const cn = p.get("cn");
   if (cn && /^#[0-9A-Fa-f]{6}$/.test(cn)) saida.cor_numeros = cn.toUpperCase();
   const nome = p.get("nome");

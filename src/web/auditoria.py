@@ -21,6 +21,7 @@ ACOES = {
     "comentario_lido": "Marcou um comentário como lido",
     "comentario_favorito": "Marcou um comentário como favorito",
     "comentario_escondido": "Escondeu um comentário da página pública",
+    "comentario_nao_citar": "Retirou a autorização para citar um comentário",
     "comentarios_lidos": "Marcou todos os comentários como lidos",
     "chave_criada": "Criou uma chave da API",
     "chave_revogada": "Revogou uma chave da API",

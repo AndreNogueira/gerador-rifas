@@ -246,6 +246,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
           ? undefined
           : `${t("web_sorteio_drand")}: ${t("web_sorteio_premio_semente", { n: i + 1 })}`
       }
+      aria-describedby="dica-drand"
       data-testid={i === undefined ? "sorteio-drand" : `sorteio-premio-${i}-drand`}
     >
       {t("web_sorteio_drand")}
@@ -308,6 +309,10 @@ export function Sorteio({ qr }: { qr: boolean }) {
         </label>
         <p className="suave dica" id="dica-semente">
           {t("web_sorteio_semente_dica")}
+        </p>
+        {/* mesmo antes do botão: é o único que liga o browser a um serviço de fora (#382) */}
+        <p className="suave dica" id="dica-drand" data-testid="sorteio-drand-aviso">
+          {t("web_sorteio_drand_aviso")}
         </p>
         {modoPremios ? (
           <div className="premios-independentes">

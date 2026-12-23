@@ -429,16 +429,19 @@ def _body_glossary(lg: str) -> str:
             f'<p><a href="{_escaped_path(lg, guias.INDICE)}">{html.escape(i18n.traduzir("web_comofazer_titulo", lg))}</a></p>{_back_link(lg)}')
 
 
-def _em_linha(item: str) -> str:
-    """O Markdown que os itens do changelog usam (**negrito** e `codigo`) passado a HTML, ja escapado (o mesmo que `Changelog.tsx`)."""
+def _em_linha(item: str, lg: str) -> str:
+    """O Markdown que os itens do changelog usam (**negrito**, `codigo` e ligacoes internas, na lingua `lg`) passado a HTML, ja escapado
+    (o mesmo que `Changelog.tsx`)."""
     saida = re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(item, quote=False))
+    saida = changelog.LIGACAO.sub(lambda m: f'<a href="{_escaped_path(lg, m[2])}">{m[1]}</a>', saida)
     return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", saida)
 
 
 def _body_changelog(lg: str) -> str:
     blocos = []
     for e in list(changelog.entradas(lg))[:6]:
-        itens = "".join(f"<h3>{html.escape(s.titulo)}</h3><ul>{''.join(f'<li>{_em_linha(i)}</li>' for i in s.itens)}</ul>" for s in e.seccoes)
+        lista = lambda itens_: f"<ul>{''.join(f'<li>{_em_linha(i, lg)}</li>' for i in itens_)}</ul>"  # noqa: E731
+        itens = (lista(e.resumo) if e.resumo else "") + "".join(f"<h3>{html.escape(s.titulo)}</h3>{lista(s.itens)}" for s in e.seccoes)
         blocos.append(f"<section id=\"{html.escape(e.versao)}\"><h2>{html.escape(e.versao)} ({html.escape(e.data)})</h2>{itens}</section>")
     return f"<h1>Changelog</h1><p>{html.escape(texto('d_changelog', lg))}</p>{''.join(blocos)}{_back_link(lg)}"
 

@@ -102,6 +102,8 @@ export interface Campos {
   qr: string;
   qr_posicao: string;
   qr_tamanho: string;
+  /** O identificador da rifa que vai no código do QR («K7QM-2XWP», `identificador.ts`); vazio = sem identificador. */
+  qr_id: string;
   /** «1» = o endereço do site no rodapé de cada rifa (só templates de uma rifa). */
   assinatura: string;
   /** O preço de cada bilhete, como a pessoa o escreveu: só para a conta do resumo. */
@@ -129,6 +131,7 @@ export interface GuardadoCampos {
   qr?: string;
   qr_posicao?: string;
   qr_tamanho?: string;
+  qr_id?: string;
   assinatura?: string;
   preco?: string;
 }
@@ -273,12 +276,17 @@ export interface DadosGaleria {
   organizacao: string;
   premios: string[];
   data: string;
+  preco: string;
+  autorizacao: string;
+  tamanho: string;
 }
 
 export interface EntradaChangelog {
   versao: string;
   data: string;
   seccoes: { titulo: string; itens: string[] }[];
+  /** O resumo curto da versão (opcional), com ligações internas `[rótulo](/caminho)`. */
+  resumo?: string[];
 }
 
 export interface PaginaDeTexto {
@@ -434,6 +442,17 @@ export interface ComentarioPublico {
   visitante: number;
   texto: string;
 }
+/** O que se envia ao deixar um comentário. `site` é o campo-isco. */
+export interface NovoComentario {
+  texto: string;
+  anonimo: boolean;
+  nome: string;
+  /** A autorização para o citar fora da página «Comentários», e o tipo de organização que só vai com ela. */
+  citar: boolean;
+  organizacao: string;
+  site: string;
+}
+
 export interface ListaComentarios {
   total: number;
   itens: ComentarioPublico[];
@@ -585,12 +604,29 @@ export const api = {
   linguas: () => pedir<Linguas>("GET", "/api/linguas"),
   textos: (lingua: string) => pedir<Textos>("GET", `/api/textos/${encodeURIComponent(lingua)}`),
   tutorial: () => pedir<Tutorial>("GET", "/api/tutorial"),
-  /** O PNG de um desenho da galeria com estes textos (`t`, `o`, os prémios, de 3 a 10, em `p` repetido, e `d`). */
+  /** O PNG de um desenho da galeria com estes textos (`t`, `o`, os prémios, de 3 a 10, em `p` repetido, `d`, o preço em `v` e o n.º da autorização em `a`). */
   galeriaPrevia: (
-    p: { desenho: string; t: string; o: string; p: string[]; d: string },
+    p: {
+      desenho: string;
+      t: string;
+      o: string;
+      p: string[];
+      d: string;
+      v: string;
+      a: string;
+      tamanho: string;
+    },
     sinal?: AbortSignal,
   ) => {
-    const q = new URLSearchParams({ desenho: p.desenho, t: p.t, o: p.o, d: p.d });
+    const q = new URLSearchParams({
+      desenho: p.desenho,
+      t: p.t,
+      o: p.o,
+      d: p.d,
+      v: p.v,
+      a: p.a,
+      tamanho: p.tamanho,
+    });
     for (const premio of p.p) q.append("p", premio);
     return pedir<Blob>("GET", `/api/galeria/previa.png?${q.toString()}`, { bruto: true, sinal });
   },
@@ -668,8 +704,7 @@ export const api = {
   publico: () => pedir<Publico>("GET", "/api/publico"),
   comentarios: (antes = "") =>
     pedir<ListaComentarios>("GET", `/api/comentarios${antes ? `?antes=${encodeURIComponent(antes)}` : ""}`),
-  comentar: (c: { texto: string; anonimo: boolean; nome: string; site: string }) =>
-    pedir<{ ok: boolean }>("POST", "/api/comentarios", { json: c }),
+  comentar: (c: NovoComentario) => pedir<{ ok: boolean }>("POST", "/api/comentarios", { json: c }),
   reportarProblema: (p: {
     resumo: string;
     descricao: string;

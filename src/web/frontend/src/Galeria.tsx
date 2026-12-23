@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { api } from "./api";
+import { api, type Campos } from "./api";
 import {
   dataDeHoje,
   FORMATOS_DATA,
@@ -45,6 +45,22 @@ export const DESENHOS = [
   { id: "aniversario", nome: "Aniversário" },
 ] as const;
 
+/** Os tamanhos do bilhete (`core/galeria.py`: `TAMANHOS`): quantos cabem numa folha A4, e a página do template em pt (para a imagem não saltar). */
+export const TAMANHOS = [
+  { id: "grande", porFolha: 5, rotulo: "5 (189 × 54 mm)", largura: 539, altura: 156 },
+  { id: "medio", porFolha: 8, rotulo: "8 (98 × 70 mm)", largura: 283, altura: 203 },
+  { id: "pequeno", porFolha: 10, rotulo: "10 (98 × 56 mm)", largura: 283, altura: 162 },
+] as const;
+
+/** Quantos números vai ter a rifa, ou 0 se ainda não se sabe ao certo (séries e números saltados: aí é o resumo do gerador que faz as contas). */
+function quantosNumeros({ inicio, fim, prefixos, saltar }: Campos): number {
+  const [de, ate] = [inicio, fim].map((x) => (/^\d+$/.test(x.trim()) ? Number(x) : Number.NaN)) as [
+    number,
+    number,
+  ];
+  return ate >= de && !prefixos.trim() && !saltar.trim() ? ate - de + 1 : 0;
+}
+
 /** Quantos prémios a pessoa pode escolher (`core/galeria.py`: `MIN_PREMIOS`, `MAX_PREMIOS`). */
 export const MIN_PREMIOS = 3;
 export const MAX_PREMIOS = 10;
@@ -55,8 +71,20 @@ interface Textos {
   organizacao: string;
   premios: string[];
   data: string;
+  preco: string;
+  autorizacao: string;
 }
-const VAZIOS: Textos = { titulo: "", organizacao: "", premios: Array(MAX_PREMIOS).fill(""), data: "" };
+const VAZIOS: Textos = {
+  titulo: "",
+  organizacao: "",
+  premios: Array(MAX_PREMIOS).fill(""),
+  data: "",
+  preco: "",
+  autorizacao: "",
+};
+/** Quantas letras cabem no preço e no n.º da autorização (`core/galeria.py`: `MAX_PRECO`, `MAX_AUTORIZACAO`). */
+const MAX_PRECO = 20;
+const MAX_AUTORIZACAO = 30;
 
 /** O limite à vista no canto da caixa («12/50»): o `maxLength` corta em silêncio, por isso a pessoa vê quanto já escreveu e quanto cabe. */
 function Contagem({ valor, max }: { valor: string; max: number }) {
@@ -73,10 +101,12 @@ function Contagem({ valor, max }: { valor: string; max: number }) {
  */
 export function Galeria({
   desativado,
+  campos,
   aoAlternar,
   pedido = "",
 }: {
   desativado: boolean;
+  campos: Campos;
   /** Abriu-se ou fechou-se a caixa. */
   aoAlternar?: (aberta: boolean) => void;
   /** O desenho que a pessoa escolheu noutra página (`/criar?galeria=natal`): a caixa abre-se com ele, à vista. Um que não existe ignora-se. */
@@ -87,6 +117,9 @@ export function Galeria({
   const { confirmar } = useDialogos();
   const [aberto, setAberto] = useState(false);
   const [desenho, setDesenho] = useState<string>(DESENHOS[0].id);
+  const [idTamanho, setIdTamanho] = useState<string>(TAMANHOS[0].id);
+  const tamanho = TAMANHOS.find((x) => x.id === idTamanho) ?? TAMANHOS[0];
+  const numeros = quantosNumeros(campos);
   const [f, setF] = useState<Textos>(VAZIOS);
   const [quantos, setQuantos] = useState(MIN_PREMIOS);
   const [diaIso, setDiaIso] = useState(""); // a data escolhida no calendário (aaaa-mm-dd)
@@ -117,7 +150,14 @@ export function Galeria({
   // a data que vai na rifa: a do calendário no formato escolhido, ou o texto escrito à mão
   const data = textoDaData({ iso: diaIso, formato, antes, livre: f.data, lingua: lingua });
   // sem nada escrito a rifa sai com os textos de exemplo (`Textos.ou_exemplo` em `core/galeria.py`)
-  const vazio = !(f.titulo.trim() || f.organizacao.trim() || premios.length || data);
+  const vazio = !(
+    f.titulo.trim() ||
+    f.organizacao.trim() ||
+    premios.length ||
+    data ||
+    f.preco.trim() ||
+    f.autorizacao.trim()
+  );
   const exemplo = diaIso || dataDeHoje(); // os formatos mostram-se com a data escolhida (ou a de hoje)
 
   // os textos só vão ao servidor depois de uma pequena espera (não a cada tecla)
@@ -125,7 +165,7 @@ export function Galeria({
   useEffect(() => {
     const espera = setTimeout(() => setPrev({ ...f, premios, data }), 400);
     return () => clearTimeout(espera);
-  }, [f.titulo, f.organizacao, data, chavePremios]);
+  }, [f.titulo, f.organizacao, f.preco, f.autorizacao, data, chavePremios]);
 
   // a pré-visualização só se pede com a galeria aberta
   // biome-ignore lint/correctness/useExhaustiveDependencies: `tentativa` só serve para pedir de novo quando a ligação volta
@@ -134,7 +174,16 @@ export function Galeria({
     const controlo = new AbortController();
     api
       .galeriaPrevia(
-        { desenho, t: prev.titulo, o: prev.organizacao, p: prev.premios, d: prev.data },
+        {
+          desenho,
+          t: prev.titulo,
+          o: prev.organizacao,
+          p: prev.premios,
+          d: prev.data,
+          v: prev.preco,
+          a: prev.autorizacao,
+          tamanho: idTamanho,
+        },
         controlo.signal,
       )
       .then((blob) => {
@@ -150,7 +199,7 @@ export function Galeria({
         setPassageira(!erroDeConteudo(e));
       });
     return () => controlo.abort();
-  }, [aberto, desenho, prev, t, tentativa]);
+  }, [aberto, desenho, idTamanho, prev, t, tentativa]);
 
   useEffect(
     () => () => {
@@ -159,13 +208,22 @@ export function Galeria({
     [],
   );
 
-  const mudar = (campo: "titulo" | "organizacao" | "data", valor: string) =>
+  const mudar = (campo: "titulo" | "organizacao" | "data" | "preco" | "autorizacao", valor: string) =>
     setF((x) => ({ ...x, [campo]: valor }));
   const mudarPremio = (i: number, valor: string) =>
     setF((x) => ({ ...x, premios: x.premios.map((p, j) => (j === i ? valor : p)) }));
   const usar = async () => {
     if (vazio && !(await confirmar(t("web_galeria_exemplo_aviso"), t("web_galeria_exemplo_usar")))) return;
-    await s.usarGaleria({ desenho, titulo: f.titulo, organizacao: f.organizacao, premios, data });
+    await s.usarGaleria({
+      desenho,
+      titulo: f.titulo,
+      organizacao: f.organizacao,
+      premios,
+      data,
+      preco: f.preco,
+      autorizacao: f.autorizacao,
+      tamanho: idTamanho,
+    });
   };
   const nomeDoDesenho = DESENHOS.find((d) => d.id === desenho)?.nome ?? "";
 
@@ -189,6 +247,29 @@ export function Galeria({
         aoEscolher={setDesenho}
         nomeDaLista={t("web_galeria")}
       />
+      <label>
+        {t("web_galeria_tamanho")}
+        <select
+          value={idTamanho}
+          onChange={(e) => setIdTamanho(e.target.value)}
+          data-testid="galeria-tamanho"
+        >
+          {TAMANHOS.map((x) => (
+            <option key={x.id} value={x.id}>
+              {x.rotulo}
+            </option>
+          ))}
+        </select>
+      </label>
+      {numeros > 0 && (
+        <p className="suave" aria-live="polite" data-testid="galeria-folhas">
+          {t("resumo_unico_papel", {
+            qtd: numeros,
+            paginas: Math.ceil(numeros / tamanho.porFolha),
+            papel: "A4",
+          })}
+        </p>
+      )}
       {erro ? (
         <p role="alert" className="cor-aviso" data-testid="galeria-erro">
           {erro}
@@ -196,12 +277,12 @@ export function Galeria({
       ) : (
         imagem && (
           <img
-            className="galeria-previa"
+            className={`galeria-previa${tamanho.id === "grande" ? "" : " estreita"}`}
             src={imagem}
             alt={nomeDoDesenho}
             data-testid="galeria-previa"
-            width={535}
-            height={152}
+            width={tamanho.largura}
+            height={tamanho.altura}
           />
         )
       )}
@@ -325,6 +406,34 @@ export function Galeria({
           </label>
         )}
       </fieldset>
+      <label>
+        {t("web_calc_preco_bilhete")}
+        <span className="campo-contado">
+          <input
+            value={f.preco}
+            maxLength={MAX_PRECO}
+            onChange={(e) => mudar("preco", e.target.value)}
+            data-testid="galeria-preco"
+          />
+          <Contagem valor={f.preco} max={MAX_PRECO} />
+        </span>
+      </label>
+      <label>
+        {t("web_galeria_autorizacao")}
+        <span className="campo-contado">
+          <input
+            value={f.autorizacao}
+            maxLength={MAX_AUTORIZACAO}
+            onChange={(e) => mudar("autorizacao", e.target.value)}
+            aria-describedby="galeria-autorizacao-dica"
+            data-testid="galeria-autorizacao"
+          />
+          <Contagem valor={f.autorizacao} max={MAX_AUTORIZACAO} />
+        </span>
+      </label>
+      <p className="suave" id="galeria-autorizacao-dica">
+        {t("web_galeria_autorizacao_dica")}
+      </p>
       <button
         type="button"
         disabled={desativado || !!erro}

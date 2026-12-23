@@ -29,7 +29,7 @@ Regra a manter: **nada de rastreio** (a política de privacidade diz «quase nen
 
 ## O que medir (já tens o painel)
 - **Visitantes novos por semana** e **gerações concluídas** (`/admin` → Utilização e o funil); o que conta é *gerações*, não visitas.
-- **Origem:** o Search Console diz as pesquisas e as páginas; as ligações de entrada dizem onde a divulgação funcionou. Para saber que *post* trouxe quem, usa ligações com etiqueta (`/?utm_source=facebook`): o servidor ignora o que não conhece e não guarda a ligação.
+- **Origem:** o Search Console diz as pesquisas e as páginas; as ligações de entrada dizem onde a divulgação funcionou. Para saber que *post* trouxe quem, usa ligações com etiqueta (`/?utm_source=facebook`): o painel conta-as em «Campanhas (utm_source)». O servidor guarda só esse nome (letras minúsculas, algarismos, «_» e «-», até 30), nunca a ligação. O site já põe duas sozinho: `qr` na página a que o QR do bilhete leva e `partilha` no botão «Partilhar», quando a ligação é a da página inicial. A assinatura impressa fica sem etiqueta, para o endereço ser curto.
 - **Línguas:** as visitas por língua (painel → Utilização) mostram onde investir um guia novo.
 
 ## Textos prontos (português)

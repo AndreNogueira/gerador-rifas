@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from core.guardados import MAX_NOME as _MAX_NOME_GUARDADO
 
@@ -104,6 +104,7 @@ class Campos(BaseModel):
     qr: str = Field("", max_length=1)              # «1» = um QR de verificacao em cada rifa (so em modo folha)
     qr_posicao: str = Field("ie", max_length=2)
     qr_tamanho: str = Field("28", max_length=3)    # lado do QR em % da altura da rifa (20 a 40)
+    qr_id: str = Field("", max_length=20)          # o identificador da rifa que vai no codigo do QR («K7QM-2XWP»); vazio = sem identificador
     assinatura: str = Field("", max_length=1)      # «1» = o endereco do site no rodape de cada rifa (so em modo folha)
     preco: str = Field("", max_length=20)          # o preco de cada bilhete, so para a conta do resumo: nao se imprime nem vai para as metricas
 
@@ -145,6 +146,18 @@ class Desempenho(BaseModel):
     inp: int = Field(ge=0, le=10000)              # a resposta mais lenta a um clique ou tecla, em ms (0 = nao houve interacao)
 
 
+CLASSES_DE_ERRO = ("AbortError", "AggregateError", "Error", "EvalError", "InvalidStateError", "NotAllowedError", "NotFoundError", "QuotaExceededError", "RangeError",
+                   "ReferenceError", "SecurityError", "SyntaxError", "TypeError", "URIError")      # a mesma lista de `frontend/src/erroCliente.ts`
+
+
+class ErroCliente(BaseModel):
+    """O site falhou no browser de alguem: so codigos fechados. Um campo a mais (uma mensagem, uma pilha) recusa o pedido inteiro."""
+    model_config = ConfigDict(extra="forbid")
+    tipo: Literal["erro", "promessa", "carregamento"]
+    pagina: str = Field(max_length=80)            # o caminho de uma pagina do site; o que nao existir conta como «outra» (`rotas.register_client_error`)
+    classe: Literal["", "outra", *CLASSES_DE_ERRO] = ""
+
+
 class Ecra(BaseModel):
     """O que o browser diz do seu ecra (para as metricas do painel de administracao)."""
     ecra_l: int = Field(ge=100, le=20000)         # largura e altura do ECRA em px CSS
@@ -182,6 +195,7 @@ class GuardadoCampos(BaseModel):
     qr: str | None = Field(None, max_length=1)
     qr_posicao: str | None = Field(None, max_length=2)
     qr_tamanho: str | None = Field(None, max_length=3)
+    qr_id: str | None = Field(None, max_length=20)
     assinatura: str | None = Field(None, max_length=1)
     preco: str | None = Field(None, max_length=20)
 

@@ -120,7 +120,14 @@ describe("a página «Deixar um comentário»", () => {
     await userEvent.click(screen.getByTestId("opiniao-enviar"));
     expect(await screen.findByTestId("comentario-enviado")).toHaveTextContent("Obrigado!");
     expect(servidor.comentariosEnviados).toEqual([
-      { texto: "Gostei muito da aplicação.", anonimo: true, nome: "", site: "" },
+      {
+        texto: "Gostei muito da aplicação.",
+        anonimo: true,
+        nome: "",
+        citar: false,
+        organizacao: "",
+        site: "",
+      },
     ]);
     expect(screen.getByTestId("comentario-ver")).toHaveAttribute("href", "/comentarios");
   });
@@ -152,6 +159,35 @@ describe("a página «Deixar um comentário»", () => {
       nome: "Rui",
       texto: "Texto de teste dois",
     });
+  });
+
+  it("autorizar a citação é opcional: vem desligada e só com ela se pergunta (e envia) o tipo de organização (#355)", async () => {
+    abrir("/opiniao");
+    const caixa = await screen.findByTestId("opiniao-citar");
+    expect(caixa).not.toBeChecked();
+    expect(screen.queryByTestId("opiniao-organizacao")).toBeNull();
+    await userEvent.click(caixa);
+    const escolha = screen.getByTestId("opiniao-organizacao");
+    expect(escolha).toHaveValue("");
+    expect(escolha).toHaveTextContent(
+      "Prefiro não dizerEscolaAssociaçãoClubeBombeirosComissão de festasParóquiaOutra",
+    );
+    await userEvent.selectOptions(escolha, "clube");
+    await userEvent.type(screen.getByTestId("opiniao-texto"), "Gostei muito.");
+    await userEvent.click(screen.getByTestId("opiniao-enviar"));
+    await screen.findByTestId("comentario-enviado");
+    expect(servidor.comentariosEnviados[0]).toMatchObject({ citar: true, organizacao: "clube" });
+  });
+
+  it("quem volta atrás na autorização não envia o tipo de organização", async () => {
+    abrir("/opiniao");
+    await userEvent.click(await screen.findByTestId("opiniao-citar"));
+    await userEvent.selectOptions(screen.getByTestId("opiniao-organizacao"), "escola");
+    await userEvent.click(screen.getByTestId("opiniao-citar"));
+    await userEvent.type(screen.getByTestId("opiniao-texto"), "Gostei muito.");
+    await userEvent.click(screen.getByTestId("opiniao-enviar"));
+    await screen.findByTestId("comentario-enviado");
+    expect(servidor.comentariosEnviados[0]).toMatchObject({ citar: false, organizacao: "" });
   });
 
   it("um texto curto não chega a ir ao servidor", async () => {

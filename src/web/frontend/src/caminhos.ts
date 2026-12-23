@@ -1,0 +1,28 @@
+/** Os caminhos que têm página própria (fora dos guias, em `GUIAS`): o mesmo conjunto do `App.tsx`. Um caminho
+ * fora daqui (e que não seja "/") é um 404 a sério, nunca o gerador silenciosamente. */
+export const KNOWN_PATHS = [
+  "/criar",
+  "/tutorial",
+  "/video",
+  "/sobre",
+  "/api-publica",
+  "/sorteio",
+  "/precario",
+  "/editor",
+  "/calculadora-de-rifa",
+  "/calendario-de-atividades",
+  "/cartaz",
+  "/como-fazer",
+  "/glossario-de-rifas",
+  "/perguntas-frequentes",
+  "/blog",
+  "/blog-em-breve",
+  "/comentarios",
+  "/opiniao",
+  "/reportar-problema",
+  "/changelog",
+  "/termos",
+  "/privacidade",
+  "/contacto",
+  "/admin",
+];

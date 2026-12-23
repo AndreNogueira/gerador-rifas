@@ -31,7 +31,7 @@ from .alertas import EstadoAlertas
 from .copia import EstadoCopia
 from .indexnow import EstadoIndexNow
 from .relatorio import EstadoRelatorio
-from .modelos import Calculo, Campos, Desempenho, Ecra, ErroApi, Sessao, TrabalhoEstado
+from .modelos import Calculo, Campos, Desempenho, Ecra, ErroApi, ErroCliente, Sessao, TrabalhoEstado
 from .sessoes import (Geracao, SessaoEstado, Sessoes, calcular, folha_dos_campos, ler_progresso, texto_de_erro,
                       trabalho_dos_campos, vista, _trabalho)
 from .sistema import Observador
@@ -108,6 +108,7 @@ def _rate_limiter(categoria: str, maximo):
 heavy = _rate_limiter("pesado", config.pedidos_pesados_por_min)       # uploads, pre-visualizar, gerar
 light = _rate_limiter("leve", config.pedidos_leves_por_min)             # calculos do formulario, cancelar...
 csp = _rate_limiter("csp", lambda: 60)                                 # balde proprio: uma pagina com muitas violacoes nao gasta o «light» do formulario
+erro_cliente = _rate_limiter("erro_cliente", lambda: 10)                # balde proprio: tres por separador chegam e sobram
 
 
 def limitar_gravacoes(serv: Servico, request: Request, lg: str) -> None:
@@ -430,11 +431,15 @@ def calculate_form(id_: str, campos: Campos, serv: Servico = Depends(service), l
 
 
 _ROTULOS_FICHA = ("titulo", "quantidade", "paginas", "tamanho", "tamanho_modelo", "cor", "cor_sim", "cor_nao",
+                   "numeracao", "numeracao_valor", "picote", "sim", "nao", "blocos", "blocos_valor",
                    "acabamento", "acabamento_marcas", "acabamento_reto")
 
 
 def _rotulos_ficha(lg: str) -> dict:
-    return {nome: i18n.traduzir(f"web_ficha_{nome}", lg) for nome in _ROTULOS_FICHA}
+    rotulos = {nome: i18n.traduzir(f"web_ficha_{nome}", lg) for nome in _ROTULOS_FICHA}
+    if lg != "en" and any(core.letras.em_falta(t) for t in rotulos.values()):   # hindi: sem letra para o PDF (docs/LETRAS.md)
+        return _rotulos_ficha("en")
+    return rotulos
 
 
 @router.post("/{id_}/ficha-encomenda.pdf", dependencies=[Depends(light)])
@@ -450,8 +455,10 @@ def order_sheet_pdf(id_: str, campos: Campos, serv: Servico = Depends(service), 
             qtd, paginas = ficha_encomenda.quantidade_e_paginas(tr, pedido.rifas_por_pagina(disp, s.info))
     except core.ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
+    info = s.analise[1]
+    marca = trabalhos._marca(str(pasta), campos.logo_posicao, campos.logo_tamanho) if disp is not None else None
     p = ficha_encomenda.Pedido(quantidade=qtd, paginas=paginas, tamanho=disp.papel if disp is not None else "",
-                                cor=campos.cor_serie == "1" or bool(campos.cor_numeros),
+                                cor=ficha_encomenda.a_cores(info, tr, marca),
                                 marcas=bool(disp is not None and disp.marcas))
     dados = ficha_encomenda.gerar(p, _rotulos_ficha(lg))
     return Response(dados, media_type="application/pdf", headers={
@@ -460,7 +467,7 @@ def order_sheet_pdf(id_: str, campos: Campos, serv: Servico = Depends(service), 
 
 
 def _qr_from_fields(c: Campos, request: Request, lg: str) -> tuple | None:
-    """Os dados do QR de verificacao (base do site, chave, evento, canto, tamanho) ou None. Sem `VERIFICACAO_CHAVE` pedir QR e um aviso."""
+    """Os dados do QR de verificacao (base do site, chave, evento, canto, tamanho, identificador) ou None. Sem `VERIFICACAO_CHAVE` pedir QR e um aviso."""
     if c.qr != "1":
         return None
     chave = config.verificacao_chave()
@@ -468,7 +475,11 @@ def _qr_from_fields(c: Campos, request: Request, lg: str) -> tuple | None:
         raise ErroApi(422, i18n.traduzir("err_qr_indisponivel", lg), "aviso")
     posicao = c.qr_posicao if c.qr_posicao in core.qr.POSICOES else "ie"
     tamanho = min(max(int(c.qr_tamanho), core.qr.TAMANHO_MIN), core.qr.TAMANHO_MAX) if c.qr_tamanho.isdigit() else core.qr.TAMANHO_PADRAO
-    return (seo.url_publica(request), chave, core.qr.evento_limpo(c.nome), posicao, tamanho)
+    try:
+        identificador = core.qr.identificador_limpo(c.qr_id)
+    except core.ErroRifas as e:
+        raise ErroApi(422, e.em(lg), "aviso") from e
+    return (seo.url_publica(request), chave, core.qr.evento_limpo(c.nome), posicao, tamanho, identificador)
 
 
 def _assinatura_from_fields(c: Campos, request: Request) -> str:
@@ -690,6 +701,7 @@ def download(id_: str, serv: Servico = Depends(service), lg: str = Depends(langu
 router_screen = APIRouter(prefix="/api/ecra", tags=["metricas"])
 router_performance = APIRouter(prefix="/api/desempenho", tags=["metricas"])
 router_csp = APIRouter(prefix="/api/csp-relatorio", tags=["metricas"])
+router_client_error = APIRouter(prefix="/api/erro-cliente", tags=["metricas"])
 
 
 @router_csp.post("", status_code=204, dependencies=[Depends(csp)])
@@ -698,6 +710,16 @@ def register_csp_violation(serv: Servico = Depends(service)) -> Response:
     O relatorio tem o URI bloqueado e outros dados da pagina — nunca se le nem se guarda, so se conta o evento (`csp_violacao`),
     como as outras metricas sem dados pessoais (`docs/OBSERVABILIDADE.md`)."""
     serv.metricas.evento("csp_violacao")
+    return Response(status_code=204)
+
+
+@router_client_error.post("", status_code=204, dependencies=[Depends(erro_cliente)])
+def register_client_error(e: ErroCliente, request: Request, serv: Servico = Depends(service)) -> Response:
+    """O site falhou no browser de quem o visita (`erroCliente.ts`, no maximo um aviso de cada tipo por separador). Guardam-se so tres codigos de listas
+    fechadas: o tipo, a pagina e a classe do erro. Nunca a mensagem nem a pilha, que nem saem do browser. Os robos nao contam."""
+    if dispositivo(request.headers.get("user-agent", "")) != "robo":
+        pagina = e.pagina if e.pagina in seo.ROTAS or e.pagina in seo.SEM_INDICE else "outra"
+        serv.metricas.evento("erro_cliente", e.tipo, pagina, e.classe)
     return Response(status_code=204)
 
 

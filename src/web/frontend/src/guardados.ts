@@ -35,6 +35,7 @@ export interface OpcoesGuardado {
   qr?: string;
   qr_posicao?: string;
   qr_tamanho?: string;
+  qr_id?: string;
   assinatura?: string;
   preco?: string;
 }
@@ -60,6 +61,7 @@ const CAMPO = {
   qr: "qr",
   qr_posicao: "qr_posicao",
   qr_tamanho: "qr_tamanho",
+  qr_id: "qr_id",
   assinatura: "assinatura",
   preco: "preco",
 } as const satisfies Record<keyof OpcoesGuardado, keyof Campos>;
@@ -197,5 +199,7 @@ export function camposDasOpcoes(o: OpcoesGuardado): Partial<Campos> {
     const valor: unknown = o[opcao as keyof OpcoesGuardado];
     if (typeof valor === "string") campos[campo] = valor;
   }
+  // um guardado com QR anterior ao identificador é de uma rifa sem ele: não pode ficar o que estava no formulário
+  if (campos.qr !== undefined && campos.qr_id === undefined) campos.qr_id = "";
   return campos as Partial<Campos>;
 }

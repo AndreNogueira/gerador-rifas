@@ -1,6 +1,6 @@
 // Um servidor falso (em memória) para os testes: responde às rotas de src/web com os mesmos JSON, sem rede.
 import { vi } from "vitest";
-import type { Campos, Sessao, Trabalho } from "./api";
+import type { Campos, NovoComentario, Sessao, Trabalho } from "./api";
 
 /** Os `<title>` do servidor (`/api/titulos`, ver `seo.titulos`): só os caminhos que os testes visitam. */
 export const TITULOS: Record<string, Record<string, string>> = {
@@ -62,6 +62,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_sorteio_sortear: "Sortear",
     web_sorteio_resultado: "Números sorteados, pela ordem em que saíram",
     web_sorteio_drand: "Obter o código do drand",
+    web_sorteio_drand_aviso:
+      "O botão do drand liga o seu browser a api.drand.sh, um serviço externo, que recebe o seu endereço IP.",
     web_sorteio_drand_erro: "Não foi possível obter o código do drand. Tente outra vez ou escreva um à mão.",
     web_sorteio_como: "Para verificar, repita o sorteio com os mesmos dados.",
     web_sorteio_ler_voz: "Ler em voz alta",
@@ -80,6 +82,10 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_qr: "Código QR de verificação em cada bilhete",
     web_qr_posicao: "Posição do QR",
     web_qr_tamanho: "Tamanho do QR",
+    web_qr_id: "Identificador da rifa",
+    web_qr_id_novo: "Criar outro",
+    web_qr_id_dica:
+      "Distingue a sua rifa de outras com o mesmo nome. Aparece na página que o QR abre: divulgue-o, para quem compra o poder comparar. Guarde-o: para reimprimir a mesma rifa tem de usar o mesmo. Se já imprimiu a rifa sem identificador, deixe este campo vazio.",
     web_assinatura: "Mostrar o endereço do site no rodapé do bilhete",
     web_logotipo: "Logótipo (PNG ou JPG)",
     web_logo_posicao: "Posição do logótipo",
@@ -87,6 +93,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_logo_remover: "Remover logótipo",
     web_galeria: "Não tem modelo? Escolha um desenho pronto",
     web_galeria_usar: "Usar este template",
+    web_galeria_tamanho: "Bilhetes por folha A4",
+    resumo_unico_papel: "{qtd} números · 1 PDF com {paginas} folhas de papel {papel}",
     web_galeria_exemplo_aviso:
       "Ainda não escreveu os dados da sua rifa. Se continuar, os bilhetes saem com um título, prémios e uma data de exemplo.",
     web_galeria_exemplo_usar: "Usar o exemplo",
@@ -96,6 +104,9 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_galeria_premios: "Prémios (uma linha cada)",
     web_galeria_n_premios: "Quantos prémios",
     web_galeria_data: "Data do sorteio",
+    web_calc_preco_bilhete: "Preço do bilhete",
+    web_galeria_autorizacao: "Autorização n.º",
+    web_galeria_autorizacao_dica: "Opcional. Não verificamos o número: confirme com quem dá a licença.",
     web_publicidade: "Publicidade",
     web_changelog_windows: "Descarregar a app Windows (.exe)",
     web_como_fazer: "Como fazer",
@@ -274,6 +285,18 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_op_nome_ajuda: "Pode ser um apelido. Se o deixar em branco, aparece «Visitante n.º …».",
     web_op_aviso_pais:
       "Guardamos apenas o país de onde envia o comentário (nunca o endereço IP), e só o responsável do site o vê. Ver a Política de privacidade.",
+    web_op_citar: "Podem citar este comentário na página inicial e em mensagens de divulgação",
+    web_op_citar_ajuda:
+      "Opcional. Citamos o texto exato, com o nome e o tipo de organização que indicar. Guardamos esta escolha, que só o responsável do site vê; a Política de privacidade diz como a retirar.",
+    web_op_org: "Tipo de organização (opcional)",
+    web_op_org_nenhuma: "Prefiro não dizer",
+    web_op_org_escola: "Escola",
+    web_op_org_associacao: "Associação",
+    web_op_org_clube: "Clube",
+    web_op_org_bombeiros: "Bombeiros",
+    web_op_org_festa: "Comissão de festas",
+    web_op_org_paroquia: "Paróquia",
+    web_op_org_outra: "Outra",
     web_op_enviar: "Enviar comentário",
     web_op_obrigado: "Obrigado! O seu comentário já aparece na página de comentários.",
     web_op_curto: "Escreva pelo menos 5 letras.",
@@ -542,6 +565,7 @@ export const CAMPOS_PADRAO: Campos = {
   qr: "",
   qr_posicao: "ie",
   qr_tamanho: "28",
+  qr_id: "",
   assinatura: "",
   preco: "",
 };
@@ -572,6 +596,7 @@ export class ServidorFalso {
   pedidos: Pedido[] = [];
   proximoId = 1;
   itemDoChangelog = "Uma novidade de teste.";
+  resumoDoChangelog: string[] = [];
   /** a resposta ao próximo PUT de template (um teste pode pôr um erro) */
   respostaTemplate: ((s: Sessao, nome: string) => Sessao) | null = null;
   /** o estado do trabalho a devolver enquanto "gera": uma lista que se vai gastando */
@@ -616,7 +641,7 @@ export class ServidorFalso {
     visitante: number;
     texto: string;
   }[] = [];
-  comentariosEnviados: { texto: string; anonimo: boolean; nome: string; site: string }[] = [];
+  comentariosEnviados: NovoComentario[] = [];
   comentarioErro = "";
   problemasEnviados: unknown[] = [];
   problemaErro = "";
@@ -798,7 +823,7 @@ export class ServidorFalso {
     }
     if (url.startsWith("/api/comentarios")) {
       if (metodo === "POST") {
-        const c = corpo as { texto: string; anonimo: boolean; nome: string; site: string };
+        const c = corpo as NovoComentario;
         if (this.comentarioErro) return this.responder({ detail: this.comentarioErro, tipo: "aviso" }, 429);
         this.comentariosEnviados.push(c);
         this.comentarios.unshift({
@@ -1024,6 +1049,7 @@ export class ServidorFalso {
           {
             versao: "3.0.0",
             data: "2026-11-08",
+            resumo: this.resumoDoChangelog,
             seccoes: [{ titulo: "Novo", itens: [this.itemDoChangelog] }],
           },
           {
