@@ -5,7 +5,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 ## 4.0.0 — 2026-12-19
 
 ### Nouveautés
-- **Guide « exemple résolu »** : nouvelle page (`/exemplo-de-rifa-resolvido`) avec un cas complet et réel, du début à la fin — la tombola de Noël d'une école, avec l'objectif, le prix, le tirage, une série par classe, trois semaines de vente et le tirage, le tout avec des chiffres concrets.
+- **Guide « exemple résolu »** : nouvelle page (`/exemplo-de-rifa-resolvido`) avec un cas complet et inventé, du début à la fin — la tombola de Noël d'une école, avec l'objectif, le prix, le tirage, une série par classe, trois semaines de vente et le tirage, le tout avec des chiffres concrets.
 - **Guide « tombola ou autre méthode »** : nouvelle page (`/rifa-ou-outra-forma-de-angariar-fundos`) comparant une tombola à la vente de gâteaux, au financement participatif et à la cotisation extra — effort, rendement et reddition de comptes.
 - **Lien de promotion sur la page de vérification du QR** : la page qui confirme le code d'un billet (`/v/<code>`) affiche désormais aussi un lien vers le site, invitant qui la consulte à créer sa propre tombola gratuitement.
 - **Signature facultative sur le billet** : nouvelle case (désactivée par défaut) qui affiche l'adresse du site sur une petite ligne en bas de chaque billet, pour que quiconque le photographie ou le garde retrouve aussi le générateur.
@@ -21,7 +21,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Fiche de commande pour l’imprimeur** : PDF d’une page avec les spécifications du lot.
 - **Message prêt pour WhatsApp** à l’acheteur, avec le numéro du billet et l’heure du tirage.
 - **Réconciliation des ventes en espèces** dans la calculatrice de rentabilité.
-- **Tombola à plusieurs lots**, chacun avec sa propre graine vérifiable.
+- **Tombola à plusieurs lots**, chacun avec son propre code public vérifiable.
 - **API : adhésion en libre-service** à des clés avec un petit quota, sans contacter le propriétaire.
 - **API : callback à la fin du lot**, au lieu de simples consultations périodiques.
 - **API : fenêtre de requêtes, clé d’idempotence, validation sans coût, bons et étiquettes par lot**.
@@ -30,6 +30,11 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Clé d'API sans attendre personne :** la personne qui demande une clé reçoit un code et la récupère elle-même, une seule fois, après approbation. Sans compte ni e-mail.
 - **Guides avec auteur et date :** chaque guide « comment faire » indique qui l'a écrit et quand il a été mis à jour.
 - **Panneau du propriétaire :** tombolas générées par taille, robots comptés à part et alerte quand les générations échouent, même si la base de données est indisponible.
+- **Partager le résultat du tirage :** un bouton envoie les numéros et le lien pour que chacun puisse les vérifier.
+- **Feuille pour la mairie :** le guide du tirage décrit la méthode sur une feuille, à imprimer et joindre à la demande d'autorisation.
+- **Combien de billets tiennent sur une feuille A4 :** le guide sur la quantité de billets propose un tableau avec plusieurs formats.
+- **Canva et Word :** la FAQ explique comment numéroter des billets de tombola faits avec ces programmes.
+- **Éditeur sur téléphone :** une liste permet de choisir n'importe quel élément du billet, sans devoir viser juste avec le doigt sur le dessin.
 
 ### Amélioré
 - **Tutoriel et Aide unifiés** en une seule section.
@@ -51,6 +56,12 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Alerte avant d'utiliser l'exemple :** la galerie et l'affiche demandent confirmation avant d'utiliser les textes d'exemple quand rien n'a été saisi.
 - **API publique :** le quota du jour est rendu quand un lot échoue, et la documentation permet de charger les fichiers et explique les erreurs.
 - **Guides des écoles et des associations :** ils indiquent la limite de 30 000 numéros, et celui des écoles commence par un résumé des étapes.
+- **Un tirage plus facile à comprendre :** la « graine » s'appelle désormais « code public du tirage », et l'obtenir auprès de drand est la première étape.
+- **Confirmation avant d'effacer :** « Recommencer » et « Tout effacer » demandent confirmation quand il y a du travail à perdre.
+- **Téléchargements :** les boutons montrent que le fichier est en préparation et ne le téléchargent pas en double.
+- **Partage :** le bouton de l'en-tête envoie la page où vous êtes, et les liens s'ouvrent dans votre langue.
+- **Guides reliés aux outils :** les étapes mènent au tirage, à l'éditeur, à la calculatrice et aux autres pages.
+- **Autorisation au Portugal :** la FAQ indique qu'elle se demande à la mairie (câmara municipal), avec un lien vers le texte officiel.
 
 ### Corrigé
 - **Tickets de la galerie dans la langue choisie** : « N° », « Nom : », « Tél. : » et le texte d'exemple sortaient toujours en portugais. Les lettres « Đ », « Ď » et « ď » ne s'impriment plus sous forme de carré. Les miniatures du sélecteur de modèles suivent aussi la langue.
@@ -66,6 +77,17 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Grands caractères et téléphone :** toucher un champ sur iPhone n'agrandit plus la page, et avec un texte doublé il n'y a plus à faire défiler sur les côtés.
 - **Navigation au clavier :** le contour se voit bien dans l'en-tête avec tous les thèmes, et l'en-tête ne passe plus sur deux lignes.
 - **Sauvegarde :** elle inclut les codes de « Mes sauvegardes » et les modèles partagés par lien.
+- **Lien du tirage :** il mène toujours au résultat affiché à l'écran, même si l'on modifie ensuite les champs.
+- **Fichiers de la session :** ils ne disparaissent plus au bout de 30 minutes tant que la page est utilisée.
+- **Changer de modèle quand le serveur est occupé :** soit tout change, soit rien ne bouge ; les deux ne se mélangent plus.
+- **« Mes sauvegardes » :** enregistre toujours ce qui est à l'écran et rétablit toutes les options, y compris le QR code, la signature et les traits de coupe.
+- **Liste de prix :** un avertissement apparaît près du champ quand un prix n'est pas valable, et changer d'occasion n'efface plus les articles ayant un prix ou une photo.
+- **Liste de prix ou visuel partagé :** ouvrir le lien n'efface plus ce que vous prépariez ; vous pouvez revenir au vôtre.
+- **Carte du gagnant :** les lots et les numéros longs ne sont plus coupés.
+- **Lecteurs d'écran et clavier :** les numéros tirés sont annoncés, et la photo d'un article de la liste de prix s'ajoute sans souris.
+- **Éditeur dans les autres langues :** le modèle de départ s'affiche dans la langue du site.
+- **Exemple résolu :** le guide précise que le cas est inventé, et les comptes sont justes.
+- **Pages d'aide :** le journal des modifications replie les anciennes versions, « Contact » indique toujours un moyen qui fonctionne, et « Page introuvable » renvoie à l'accueil et aux guides.
 
 ## 3.104.0 — 2026-12-04
 

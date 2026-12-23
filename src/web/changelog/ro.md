@@ -5,7 +5,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 ## 4.0.0 — 2026-12-19
 
 ### Noutăți
-- **Ghid «exemplu rezolvat»**: pagină nouă (`/exemplo-de-rifa-resolvido`) cu un caz complet și real, de la început până la sfârșit — tombola de Crăciun a unei școli, cu obiectivul, prețul, tirajul, o serie pe clasă, trei săptămâni de vânzare și tragerea, toate cu cifre reale.
+- **Ghid «exemplu rezolvat»**: pagină nouă (`/exemplo-de-rifa-resolvido`) cu un caz complet, inventat, de la început până la sfârșit — tombola de Crăciun a unei școli, cu obiectivul, prețul, tirajul, o serie pe clasă, trei săptămâni de vânzare și tragerea, toate cu cifre concrete.
 - **Ghid «tombolă sau alt mod»**: pagină nouă (`/rifa-ou-outra-forma-de-angariar-fundos`) care compară o tombolă cu o vânzare de prăjituri, crowdfundingul și cotizația extra — efortul, randamentul și modul de a da socoteală.
 - **Link promoțional pe pagina de verificare a codului QR**: pagina care confirmă codul unui bilet (`/v/<cod>`) afișează acum și un link către site, invitând la crearea propriei tombole gratuit.
 - **Semnătură opțională pe bilet**: nouă casetă (dezactivată implicit) care arată adresa site-ului pe un rând mic în subsolul fiecărui bilet, ca oricine fotografiază sau păstrează biletul să găsească și generatorul.
@@ -21,7 +21,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Fișă de comandă pentru tipografie**: PDF de o pagină cu specificațiile lotului.
 - **Mesaj gata pentru WhatsApp** către cumpărător, cu numărul biletului și ora tragerii.
 - **Reconcilierea vânzărilor în numerar** în calculatorul de profitabilitate.
-- **Tombolă cu mai multe premii**, fiecare cu propriul sâmbure verificabil.
+- **Tombolă cu mai multe premii**, fiecare cu propriul cod public verificabil.
 - **API: aderare self-service** la chei cu o cotă mică, fără a contacta proprietarul.
 - **API: callback la finalul lotului**, în loc de simpla interogare periodică.
 - **API: fereastră de cereri, cheie de idempotență, validare fără cost, vouchere și etichete pe lot**.
@@ -30,6 +30,11 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Cheie API fără să aștepți pe nimeni:** cine cere o cheie primește un cod și o ridică singur, o singură dată, după aprobare. Fără cont și fără e-mail.
 - **Ghiduri cu autor și dată:** fiecare ghid spune cine l-a scris și când a fost actualizat.
 - **Panoul proprietarului:** tombole generate pe mărimi, roboți numărați separat și avertisment când generările eșuează, chiar cu baza de date oprită.
+- **Distribuirea rezultatului tragerii:** un buton trimite numerele și linkul, ca oricine să le poată verifica.
+- **Foaie pentru primărie:** ghidul tragerii descrie metoda pe o foaie, de tipărit și atașat la cererea de autorizare.
+- **Câte bilete încap pe o coală A4:** ghidul despre numărul de bilete are un tabel cu mai multe dimensiuni.
+- **Canva și Word:** întrebările frecvente explică cum se numerotează biletele făcute în aceste programe.
+- **Editorul pe telefon:** o listă alege orice element al biletului, fără să trebuiască să-l nimeriți cu degetul pe desen.
 
 ### Îmbunătățit
 - **Tutorial și Ajutor unificate** într-o singură secțiune.
@@ -51,6 +56,12 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Avertisment înainte de exemplu:** galeria și afișul întreabă înainte de a continua cu textele de exemplu, când nu s-a scris nimic.
 - **API public:** cota zilei revine când un lot eșuează, iar documentația permite încărcarea fișierelor și explică erorile.
 - **Ghidurile pentru școli și asociații:** spun limita de 30.000 de numere, iar cel pentru școli începe cu un rezumat al pașilor.
+- **Tragere mai ușor de înțeles:** „sâmburele” se numește acum „codul public al tragerii”, iar obținerea lui de la drand este primul pas.
+- **Întreabă înainte de a șterge:** „Reia de la început” și „Șterge tot” cer confirmare când există muncă de pierdut.
+- **Descărcare:** butoanele arată că fișierul se pregătește și nu îl descarcă de două ori.
+- **Distribuire:** butonul din antet trimite pagina pe care sunteți, iar linkurile se deschid în limba dumneavoastră.
+- **Ghiduri legate de unelte:** pașii duc la tragere, la editor, la calculator și la celelalte pagini.
+- **Autorizație în Portugalia:** întrebările frecvente spun că se cere la primărie (câmara municipal), cu link către actul normativ.
 
 ### Corectat
 - **Biletele din galerie în limba aleasă**: „Nr.”, „Nume:”, „Tel.:” și textul de exemplu apăreau mereu în portugheză. Literele „Đ”, „Ď” și „ď” nu mai apar ca un pătrat. Și miniaturile din selectorul de modele urmează limba.
@@ -66,6 +77,17 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Text mare și telefon:** atingerea unui câmp pe iPhone nu mai mărește pagina, iar cu textul dublat nu mai trebuie glisat lateral.
 - **Navigare cu tastatura:** conturul se vede bine în antet în toate temele, iar antetul nu mai ajunge pe două rânduri.
 - **Copie de siguranță:** include codurile din „Salvările mele” și modelele partajate prin link.
+- **Linkul tragerii:** duce mereu la rezultatul care era pe ecran, chiar dacă apoi modificați câmpurile.
+- **Fișierele sesiunii:** nu mai dispar după 30 de minute cât timp pagina este folosită.
+- **Schimbarea șablonului când serverul este ocupat:** ori se schimbă tot, ori rămâne cum era; cele două nu se mai amestecă.
+- **„Salvările mele”:** salvează mereu ce este pe ecran și restaurează toate opțiunile, inclusiv codul QR, semnătura și semnele de tăiere.
+- **Lista de prețuri:** avertizează lângă câmp când un preț nu este valid, iar schimbarea ocaziei nu mai șterge articolele cu preț sau fotografie.
+- **Listă de prețuri sau design partajat:** deschiderea linkului nu mai șterge ce pregăteați; vă puteți întoarce la varianta dumneavoastră.
+- **Cardul câștigătorului:** premiile și numerele lungi nu mai apar tăiate.
+- **Cititoare de ecran și tastatură:** numerele extrase sunt anunțate, iar fotografia unui articol din lista de prețuri se adaugă fără mouse.
+- **Editorul în alte limbi:** șablonul inițial apare în limba site-ului.
+- **Exemplu rezolvat:** ghidul spune că exemplul este inventat, iar socotelile sunt corecte.
+- **Pagini de sprijin:** jurnalul de modificări restrânge versiunile vechi, „Contact” indică mereu o cale care funcționează, iar „Pagina nu a fost găsită” duce la pagina principală și la ghiduri.
 
 ## 3.104.0 — 2026-12-04
 

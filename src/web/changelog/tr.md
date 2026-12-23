@@ -5,7 +5,7 @@
 ## 4.0.0 — 2026-12-19
 
 ### Yeni
-- **Çözümlü örnek kılavuzu**: baştan sona gerçek ve tam bir vakayı anlatan yeni sayfa (`/exemplo-de-rifa-resolvido`) — bir okulun Noel çekilişi, hedef, fiyat, baskı sayısı, sınıf başına seri, üç haftalık satış ve çekilişle, hepsi gerçek sayılarla.
+- **Çözümlü örnek kılavuzu**: baştan sona kurgu ama eksiksiz bir örneği anlatan yeni sayfa (`/exemplo-de-rifa-resolvido`) — bir okulun Noel çekilişi, hedef, fiyat, baskı sayısı, sınıf başına seri, üç haftalık satış ve çekilişle, hepsi somut sayılarla.
 - **«Çekiliş mi, başka yol mu» kılavuzu**: çekilişi kek satışı, kitle fonlaması ve ek aidatla karşılaştıran yeni sayfa (`/rifa-ou-outra-forma-de-angariar-fundos`) — her yöntemin emeği, getirisi ve hesap verme şekli.
 - **QR doğrulama sayfasında tanıtım bağlantısı**: bir biletin kodunu doğrulayan sayfa (`/v/<kod>`) artık siteye bir bağlantı da gösteriyor ve kendi çekilişinizi ücretsiz oluşturmaya davet ediyor.
 - **Biletteki isteğe bağlı imza**: her biletin altbilgisinde küçük bir satırda sitenin adresini gösteren yeni kutu (varsayılan olarak kapalı), böylece bileti fotoğraflayan veya saklayan kişi de üreticiyi bulabilir.
@@ -21,7 +21,7 @@
 - **Matbaa için sipariş fişi**: parti özelliklerini içeren tek sayfalık PDF.
 - **Alıcıya hazır WhatsApp mesajı**, bilet numarası ve çekiliş saatiyle.
 - **Nakit satış mutabakatı**, kârlılık hesaplayıcısında.
-- **Birden fazla ödüllü çekiliş**, her biri kendi doğrulanabilir tohumuyla.
+- **Birden fazla ödüllü çekiliş**, her biri kendi doğrulanabilir herkese açık koduyla.
 - **API: kendi kendine üyelik** ile küçük kotalı anahtarlar, sahibiyle iletişime geçmeden.
 - **API: parti bitiminde callback**, yalnızca periyodik sorgulama yerine.
 - **API: istek penceresi, idempotans anahtarı, ücretsiz doğrulama, parti başına kupon ve etiket**.
@@ -30,6 +30,11 @@
 - **Kimseyi beklemeden API anahtarı:** anahtar isteyen bir kod alır ve onaydan sonra anahtarı yalnızca bir kez kendisi teslim alır. Hesap ya da e-posta gerekmez.
 - **Yazarlı ve tarihli kılavuzlar:** her kılavuz kimin yazdığını ve ne zaman güncellendiğini belirtir.
 - **Sahip paneli:** boyuta göre üretilen çekilişler, ayrı sayılan robotlar ve veritabanı kapalı olsa bile üretim hatalarında uyarı.
+- **Çekiliş sonucunu paylaşma:** tek bir düğme, herkesin doğrulayabilmesi için numaraları ve bağlantıyı gönderir.
+- **Belediye için sayfa:** çekiliş rehberi yöntemi tek sayfada anlatır; yazdırıp izin başvurusuna ekleyebilirsiniz.
+- **Bir A4 sayfaya kaç bilet sığar:** bilet sayısı rehberinde çeşitli boyutları gösteren bir tablo var.
+- **Canva ve Word:** sık sorulan sorular, bu programlarda hazırlanan biletlerin nasıl numaralandırılacağını açıklıyor.
+- **Telefonda düzenleyici:** bir liste, biletin herhangi bir öğesini çizimde parmakla denk getirmeye gerek kalmadan seçer.
 
 ### İyileştirildi
 - **Eğitim ve Yardım birleştirildi** tek bir bölümde.
@@ -51,6 +56,12 @@
 - **Örneği kullanmadan önce uyarı:** henüz bir şey yazılmadıysa galeri ve afiş, örnek metinlerle devam etmeden önce sorar.
 - **Açık API:** bir toplu iş başarısız olunca günlük kota geri gelir; belgelerden dosya yüklenebilir ve hatalar açıklanır.
 - **Okul ve dernek kılavuzları:** 30.000 numara sınırını belirtir; okul kılavuzu adımların özetiyle başlar.
+- **Daha anlaşılır çekiliş:** “tohum” artık “herkese açık çekiliş kodu” olarak adlandırılıyor ve onu drand'den almak ilk adım.
+- **Silmeden önce sorar:** “Baştan başla” ve “Hepsini temizle”, kaybedilecek bir çalışma olduğunda onay ister.
+- **İndirme:** düğmeler dosyanın hazırlandığını gösterir ve aynı dosyayı iki kez indirmez.
+- **Paylaşma:** üst bölümdeki düğme bulunduğunuz sayfayı gönderir ve bağlantılar kendi dilinizde açılır.
+- **Araçlara bağlanan rehberler:** adımlar çekilişe, düzenleyiciye, hesaplayıcıya ve diğer sayfalara götürür.
+- **Portekiz'de izin:** sık sorulan sorular, iznin belediyeden (câmara municipal) istendiğini belirtiyor ve mevzuata bağlantı veriyor.
 
 ### Düzeltildi
 - **Galeri biletleri seçilen dilde**: "No", "Ad:", "Tel.:" ve örnek metin hep Portekizce çıkıyordu. "Đ", "Ď" ve "ď" harfleri artık kare olarak basılmıyor. Tasarım seçicideki küçük resimler de dile göre değişir.
@@ -66,6 +77,17 @@
 - **Büyük yazı ve telefon:** iPhone'da bir alana dokunmak artık sayfayı büyütmez; yazı iki katken yana kaydırmak gerekmez.
 - **Klavyeyle gezinme:** odak çerçevesi her temada üst bölümde iyi görünür ve üst bölüm artık iki satıra bölünmez.
 - **Yedek:** "Kayıtlarım" kodlarını ve bağlantıyla paylaşılan tasarımları içerir.
+- **Çekiliş bağlantısı:** alanları sonradan değiştirseniz bile her zaman ekranda görünen sonuca götürür.
+- **Oturum dosyaları:** sayfa kullanılırken artık 30 dakika sonra kaybolmuyor.
+- **Sunucu meşgulken şablon değiştirme:** ya her şey değişir ya da olduğu gibi kalır; ikisi artık karışmıyor.
+- **“Kayıtlarım”:** her zaman ekranda olanı kaydeder ve QR kodu, imza ve kesim işaretleri dahil tüm seçenekleri geri getirir.
+- **Fiyat listesi:** geçersiz bir fiyat olduğunda alanın yanında uyarır ve etkinlik türünü değiştirmek artık fiyatı veya fotoğrafı olan ürünleri silmiyor.
+- **Paylaşılan fiyat listesi veya tasarım:** bağlantıyı açmak artık hazırlamakta olduğunuzu silmiyor; kendinizinkine dönebilirsiniz.
+- **Kazanan kartı:** uzun ödül adları ve numaralar artık kesilmiyor.
+- **Ekran okuyucular ve klavye:** çekilen numaralar seslendiriliyor ve fiyat listesindeki bir ürünün fotoğrafı fare olmadan eklenebiliyor.
+- **Diğer dillerde düzenleyici:** başlangıç şablonu sitenin dilinde görünüyor.
+- **Çözümlü örnek:** rehber, örneğin kurgu olduğunu söylüyor ve hesaplar doğru.
+- **Destek sayfaları:** değişiklik günlüğü eski sürümleri katlıyor, “İletişim” her zaman çalışan bir yol gösteriyor ve “Sayfa bulunamadı” ana sayfaya ve rehberlere götürüyor.
 
 ## 3.104.0 — 2026-12-04
 

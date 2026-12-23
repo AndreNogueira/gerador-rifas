@@ -7,7 +7,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 ## 4.0.0 — 2026-12-19
 
 ### Novo
-- **Guia «exemplo resolvido»**: nova página (`/exemplo-de-rifa-resolvido`) com um caso completo e real, do princípio ao fim — a rifa de Natal de uma escola, com a meta, o preço, a tiragem, as séries por turma, as três semanas de venda e o sorteio, tudo com números concretos.
+- **Guia «exemplo resolvido»**: nova página (`/exemplo-de-rifa-resolvido`) com um caso completo, inventado para servir de exemplo, do princípio ao fim — a rifa de Natal de uma escola, com a meta, o preço, a tiragem, as séries por turma, as três semanas de venda e o sorteio, tudo com números concretos.
 - **Guia «rifa ou outra forma de angariar fundos?»**: nova página (`/rifa-ou-outra-forma-de-angariar-fundos`) que compara uma rifa numerada com a venda de bolos, o financiamento coletivo e a quota extra — o trabalho, o retorno e a prestação de contas de cada método — para ajudar a escolher antes de decidir.
 - **Ligação de promoção na página de verificação do QR**: a página que confirma um código do bilhete (`/v/<código>`) passa a mostrar também uma ligação ao site, convidando quem a vê a criar a sua própria rifa grátis.
 - **Assinatura opcional no bilhete**: nova caixa (desligada por omissão) que mostra o endereço do site numa linha pequena no rodapé de cada rifa, para quem fotografa ou guarda o bilhete também encontrar o gerador.
@@ -23,7 +23,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Ficha de encomenda para a gráfica**: PDF de 1 página com as especificações do lote (quantidade, tamanho do papel, cor dos números, acabamento sugerido), para entregar a uma gráfica.
 - **Mensagem pronta para WhatsApp**: a partir do número do bilhete e da hora do sorteio, um botão compõe o texto para o comprador e abre o WhatsApp já preenchido — tudo no browser, sem guardar nada.
 - **Reconciliação de vendas em numerário**: na calculadora de rentabilidade, uma nova secção compara o dinheiro entregue pelo vendedor com os bilhetes que vendeu e mostra a diferença.
-- **Rifa com vários prémios**: cada prémio sorteia-se com a sua própria semente verificável, sem repetir números já saídos aos prémios anteriores.
+- **Rifa com vários prémios**: cada prémio sorteia-se com o seu próprio código público verificável, sem repetir números já saídos aos prémios anteriores.
 - **API pública: adesão self-service**: um formulário próprio pede uma chave com quota pequena, sem ter de contactar o dono (as chaves continuam a poder ser aprovadas ou recusadas no painel de administração).
 - **API pública: callback no fim do lote**: em vez de só consultar o estado periodicamente, é possível indicar um `callback_url` a avisar quando o lote terminar.
 - **API pública: janela de pedidos, chave de idempotência, validação sem custo, vales e etiquetas por lote**: o pedido de um lote aceita agora `Idempotency-Key` (evita duplicar ao repetir após uma falha de rede), um modo de validação sem gastar quota, e passa a aceitar vales e etiquetas, não só rifas numeradas.
@@ -32,6 +32,11 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Chave da API sem esperar por ninguém:** quem pede uma chave recebe um código e levanta-a sozinho, uma única vez, depois de o pedido ser aprovado. Não é preciso conta nem e-mail.
 - **Guias com autor e data:** cada guia «como fazer» diz quem o escreveu e quando foi atualizado.
 - **Painel do dono:** mostra quantas rifas se geram por tamanho, conta os robôs à parte e avisa quando as gerações falham, mesmo com a base de dados em baixo.
+- **Partilhar o resultado do sorteio:** um botão envia os números e a ligação para qualquer pessoa os confirmar.
+- **Folha para a câmara municipal:** o guia do sorteio descreve o método numa folha, para imprimir e juntar ao pedido de autorização.
+- **Quantos bilhetes cabem numa folha A4:** o guia sobre a quantidade de bilhetes tem uma tabela com vários tamanhos.
+- **Canva e Word:** as perguntas frequentes explicam como numerar rifas feitas nestes programas.
+- **Editor no telemóvel:** uma lista escolhe qualquer elemento da rifa, sem ter de acertar com o dedo no desenho.
 
 ### Melhorado
 - **Tutorial e Ajuda unificados** numa só secção coerente, mais fácil de navegar.
@@ -53,6 +58,12 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Aviso antes de usar o exemplo:** a galeria e o cartaz perguntam antes de usar os textos de exemplo, quando ainda não se escreveu nada.
 - **API pública:** a quota do dia volta quando um lote falha, e a documentação deixa carregar os ficheiros e explica os erros.
 - **Guias das escolas e das associações:** dizem o limite de 30 000 números, e o das escolas começa com um resumo dos passos.
+- **Sorteio mais fácil de perceber:** a «semente» passa a chamar-se «código público do sorteio», e obtê-lo do drand é o primeiro passo.
+- **Pergunta antes de apagar:** «Recomeçar» e «Limpar tudo» pedem confirmação quando há trabalho a perder.
+- **Descarregar:** os botões mostram que o ficheiro está a ser preparado e não o descarregam repetido.
+- **Partilhar:** o botão do cabeçalho envia a página em que está, e as ligações abrem na sua língua.
+- **Guias ligados às ferramentas:** os passos levam ao sorteio, ao editor, à calculadora e às outras páginas.
+- **Licença em Portugal:** as perguntas frequentes dizem que se pede à câmara municipal, com ligação ao diploma.
 
 ### Corrigido
 - **Bilhetes da galeria na língua escolhida**: «Nº», «Nome:», «Tel.:» e o texto de exemplo saíam sempre em português. As letras «Đ», «Ď» e «ď» deixam de sair como um quadrado. As miniaturas do seletor de desenhos também mudam com a língua.
@@ -68,6 +79,17 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Letra grande e telemóvel:** tocar num campo no iPhone já não amplia a página, e com a letra a dobrar já não é preciso arrastar para os lados.
 - **Navegar com o teclado:** o contorno vê-se bem no cabeçalho em todos os temas, e o cabeçalho já não fica em duas linhas.
 - **Cópia de segurança:** inclui os códigos de «Os meus guardados» e os desenhos partilhados por ligação.
+- **Ligação do sorteio:** leva sempre ao resultado que estava no ecrã, mesmo que se mexa nos campos depois.
+- **Ficheiros da sessão:** já não desaparecem ao fim de 30 minutos enquanto a página está a ser usada.
+- **Trocar de template com o servidor ocupado:** ou troca tudo, ou fica como estava; os dois já não se misturam.
+- **«Os meus guardados»:** guarda sempre o que está no ecrã e repõe todas as opções, incluindo o QR, a assinatura e as marcas de corte.
+- **Preçário:** avisa junto ao campo quando um preço não é válido, e trocar a ocasião já não apaga os artigos com preço ou foto.
+- **Preçário ou desenho partilhado:** abrir a ligação já não apaga o que estava a preparar; pode voltar ao seu.
+- **Cartão do vencedor:** os prémios e números compridos já não saem cortados.
+- **Leitores de ecrã e teclado:** os números sorteados são anunciados, e a foto de um artigo do preçário junta-se sem rato.
+- **Editor noutras línguas:** o modelo inicial aparece na língua do site.
+- **Exemplo resolvido:** o guia diz que o caso é inventado e tem as contas certas.
+- **Páginas de apoio:** o changelog recolhe as versões antigas, «Contacto» indica sempre uma via que funciona, e «Página não encontrada» leva à inicial e aos guias.
 
 ## 3.104.0 — 2026-12-04
 

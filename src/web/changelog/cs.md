@@ -5,7 +5,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 ## 4.0.0 — 2026-12-19
 
 ### Novinky
-- **Vyřešený příklad (průvodce)**: nová stránka (`/exemplo-de-rifa-resolvido`) se skutečným případem od začátku do konce — vánoční tombola jedné školy, s cílem, cenou, nákladem, sériemi na třídu, třemi týdny prodeje a losováním, vše se skutečnými čísly.
+- **Vyřešený příklad (průvodce)**: nová stránka (`/exemplo-de-rifa-resolvido`) s úplným smyšleným případem od začátku do konce — vánoční tombola jedné školy, s cílem, cenou, nákladem, sériemi na třídu, třemi týdny prodeje a losováním, vše s konkrétními čísly.
 - **Průvodce «tombola, nebo jiný způsob»**: nová stránka (`/rifa-ou-outra-forma-de-angariar-fundos`) srovnávající tombolu s prodejem koláčů, crowdfundingem a mimořádným příspěvkem — práci, výnos a vyúčtování každé metody.
 - **Propagační odkaz na stránce ověření QR kódu**: stránka potvrzující kód lístku (`/v/<kód>`) nyní zobrazuje i odkaz na web, který zve k vytvoření vlastní tomboly zdarma.
 - **Volitelný podpis na lístku**: nové zaškrtávací pole (ve výchozím stavu vypnuté), které zobrazí adresu webu na malém řádku v patičce každého lístku, aby ten, kdo si lístek vyfotí nebo schová, také našel generátor.
@@ -21,7 +21,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Objednávkový list pro tiskárnu**: jednostránkové PDF se specifikacemi dávky.
 - **Hotová zpráva pro WhatsApp** kupujícímu, s číslem losu a časem losování.
 - **Vyúčtování hotovostního prodeje** v kalkulačce rentability.
-- **Tombola s více cenami**, každá s vlastním ověřitelným semínkem.
+- **Tombola s více cenami**, každá s vlastním ověřitelným veřejným kódem.
 - **API: samoobslužné přihlášení** ke klíčům s malou kvótou, bez kontaktování vlastníka.
 - **API: callback po dokončení dávky**, místo pouze periodického dotazování.
 - **API: okno požadavků, klíč idempotence, bezplatné ověření, poukázky a štítky v dávce**.
@@ -30,6 +30,11 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Klíč k API bez čekání na kohokoli:** kdo o klíč požádá, dostane kód a po schválení si klíč sám vyzvedne, jen jednou. Bez účtu a e-mailu.
 - **Průvodci s autorem a datem:** každý průvodce uvádí, kdo ho napsal a kdy byl aktualizován.
 - **Panel vlastníka:** vygenerované tomboly podle velikosti, roboti počítaní zvlášť a upozornění na neúspěšné generování, i když databáze neběží.
+- **Sdílení výsledku losování:** jedno tlačítko pošle čísla a odkaz, aby si je mohl ověřit kdokoli.
+- **List pro obecní úřad:** průvodce losováním popisuje metodu na jednom listu, k vytištění a přiložení k žádosti o povolení.
+- **Kolik losů se vejde na list A4:** průvodce o počtu losů má tabulku s několika velikostmi.
+- **Canva a Word:** časté dotazy vysvětlují, jak očíslovat losy vytvořené v těchto programech.
+- **Editor v telefonu:** seznam umožní vybrat libovolný prvek losu, aniž byste se na něj museli trefit prstem v návrhu.
 
 ### Vylepšeno
 - **Tutoriál a Nápověda sloučeny** do jedné sekce.
@@ -51,6 +56,12 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Upozornění před použitím ukázky:** galerie a plakát se zeptají, než budete pokračovat s ukázkovými texty, pokud ještě nic není napsáno.
 - **Veřejné API:** když dávka selže, denní kvóta se vrátí, a v dokumentaci lze nahrát soubory a najít vysvětlení chyb.
 - **Průvodci pro školy a spolky:** uvádějí limit 30 000 čísel a školní začíná shrnutím kroků.
+- **Srozumitelnější losování:** „semínko“ se nyní jmenuje „veřejný kód losování“ a jeho získání z drand je prvním krokem.
+- **Dotaz před smazáním:** „Začít znovu“ a „Vymazat vše“ žádají potvrzení, když by se ztratila práce.
+- **Stahování:** tlačítka ukazují, že se soubor připravuje, a nestáhnou ho dvakrát.
+- **Sdílení:** tlačítko v záhlaví pošle stránku, na které jste, a odkazy se otevřou ve vašem jazyce.
+- **Průvodci propojení s nástroji:** kroky vedou k losování, do editoru, ke kalkulačce a na další stránky.
+- **Povolení v Portugalsku:** časté dotazy uvádějí, že se o něj žádá na obecním úřadě (câmara municipal), s odkazem na předpis.
 
 ### Opraveno
 - **Losy z galerie ve zvoleném jazyce**: „Č.“, „Jméno:“, „Tel.:“ a ukázkový text byly vždy v portugalštině. Písmena „Đ“, „Ď“ a „ď“ se už netisknou jako čtvereček. Jazyku se přizpůsobují i náhledy ve výběru návrhů.
@@ -66,6 +77,17 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Velké písmo a telefon:** klepnutí do pole na iPhonu už stránku nezvětší a při dvojnásobném písmu není třeba posouvat do stran.
 - **Ovládání klávesnicí:** obrys je v záhlaví dobře vidět ve všech motivech a záhlaví se už nezalamuje na dva řádky.
 - **Záloha:** obsahuje kódy z „Moje uložená nastavení“ a návrhy sdílené odkazem.
+- **Odkaz na losování:** vždy vede na výsledek, který byl na obrazovce, i když potom pole změníte.
+- **Soubory relace:** už nezmizí po 30 minutách, dokud se stránka používá.
+- **Výměna šablony při vytíženém serveru:** buď se vymění všechno, nebo zůstane vše po starém; obě šablony se už nemíchají.
+- **„Moje uložená nastavení“:** uloží vždy to, co je na obrazovce, a obnoví všechny volby včetně QR kódu, podpisu a ořezových značek.
+- **Ceník:** upozorní přímo u pole, když cena není platná, a změna příležitosti už nesmaže položky s cenou nebo fotkou.
+- **Sdílený ceník nebo návrh:** otevření odkazu už nesmaže to, co jste připravovali; můžete se vrátit ke svému.
+- **Karta vítěze:** dlouhé ceny a čísla se už neořezávají.
+- **Čtečky obrazovky a klávesnice:** vylosovaná čísla se hlásí a fotku položky ceníku lze přidat bez myši.
+- **Editor v jiných jazycích:** výchozí šablona se zobrazí v jazyce webu.
+- **Vyřešený příklad:** průvodce uvádí, že případ je smyšlený, a výpočty sedí.
+- **Podpůrné stránky:** seznam změn sbaluje starší verze, „Kontakt“ vždy uvádí funkční cestu a „Stránka nenalezena“ vede na úvodní stránku a k průvodcům.
 
 ## 3.104.0 — 2026-12-04
 

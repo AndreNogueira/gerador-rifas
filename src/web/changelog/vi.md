@@ -5,7 +5,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 ## 4.0.0 — 2026-12-19
 
 ### Mới
-- **Hướng dẫn ví dụ đã giải**: trang mới (`/exemplo-de-rifa-resolvido`) với một trường hợp thật, đầy đủ từ đầu đến cuối — buổi bốc thăm Giáng sinh của một trường học, với mục tiêu, giá, số lượng in, sê-ri theo lớp, ba tuần bán vé và bốc thăm, tất cả với số liệu thật.
+- **Hướng dẫn ví dụ đã giải**: trang mới (`/exemplo-de-rifa-resolvido`) với một trường hợp giả định, đầy đủ từ đầu đến cuối — buổi bốc thăm Giáng sinh của một trường học, với mục tiêu, giá, số lượng in, sê-ri theo lớp, ba tuần bán vé và bốc thăm, tất cả với số liệu cụ thể.
 - **Hướng dẫn «bốc thăm hay cách khác»**: trang mới (`/rifa-ou-outra-forma-de-angariar-fundos`) so sánh bốc thăm với bán bánh, gây quỹ cộng đồng và phí thêm — công sức, lợi nhuận và cách báo cáo của mỗi phương pháp.
 - **Liên kết quảng bá trên trang xác minh QR**: trang xác nhận mã của vé (`/v/<mã>`) giờ đây cũng hiển thị liên kết đến trang web, mời người xem tạo vé số của riêng mình miễn phí.
 - **Chữ ký tùy chọn trên vé**: hộp kiểm mới (mặc định tắt) hiện địa chỉ trang web trong một dòng nhỏ ở chân mỗi vé, để ai chụp ảnh hoặc giữ vé cũng tìm thấy công cụ tạo.
@@ -21,7 +21,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Phiếu đặt hàng cho nhà in**: PDF một trang với thông số của lô.
 - **Tin nhắn WhatsApp soạn sẵn** cho người mua, kèm số vé và giờ quay số.
 - **Đối chiếu doanh thu tiền mặt** trong máy tính lợi nhuận.
-- **Xổ số nhiều giải**, mỗi giải có hạt giống kiểm chứng riêng.
+- **Xổ số nhiều giải**, mỗi giải có mã công khai kiểm chứng riêng.
 - **API: đăng ký tự phục vụ** lấy khóa với hạn mức nhỏ, không cần liên hệ chủ sở hữu.
 - **API: callback khi lô hoàn tất**, thay vì chỉ kiểm tra định kỳ.
 - **API: cửa sổ yêu cầu, khóa idempotency, xác thực miễn phí, và phiếu/nhãn theo lô**.
@@ -30,6 +30,11 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Khóa API không phải chờ ai:** người xin khóa nhận một mã và tự lấy khóa, chỉ một lần, sau khi được duyệt. Không cần tài khoản hay e-mail.
 - **Hướng dẫn có tác giả và ngày:** mỗi hướng dẫn ghi rõ ai viết và cập nhật khi nào.
 - **Bảng quản trị của chủ trang:** số vé đã tạo theo quy mô, robot được đếm riêng và có cảnh báo khi việc tạo bị lỗi, kể cả khi cơ sở dữ liệu ngừng hoạt động.
+- **Chia sẻ kết quả bốc thăm:** một nút gửi các con số và liên kết để bất kỳ ai cũng kiểm tra được.
+- **Tờ nộp cho chính quyền địa phương:** hướng dẫn bốc thăm mô tả phương pháp trên một tờ, để in và kèm theo đơn xin phép.
+- **Một tờ A4 chứa được bao nhiêu vé:** hướng dẫn về số lượng vé có bảng nhiều kích thước.
+- **Canva và Word:** mục câu hỏi thường gặp giải thích cách đánh số vé làm bằng các chương trình này.
+- **Trình chỉnh sửa trên điện thoại:** một danh sách cho chọn bất kỳ thành phần nào của vé, không cần chạm trúng bằng ngón tay trên hình.
 
 ### Đã cải thiện
 - **Hướng dẫn và Trợ giúp hợp nhất** thành một mục.
@@ -51,6 +56,12 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Nhắc trước khi dùng mẫu:** thư viện và áp phích hỏi lại trước khi đi tiếp với văn bản mẫu khi chưa nhập gì.
 - **API công khai:** hạn mức trong ngày được trả lại khi một lô thất bại, và tài liệu cho phép tải tệp lên, giải thích các lỗi.
 - **Hướng dẫn cho trường học và hội nhóm:** nêu giới hạn 30.000 số, bản cho trường học mở đầu bằng tóm tắt các bước.
+- **Bốc thăm dễ hiểu hơn:** “hạt giống” nay gọi là “mã bốc thăm công khai”, và lấy mã từ drand là bước đầu tiên.
+- **Hỏi trước khi xóa:** “Làm lại từ đầu” và “Xóa tất cả” yêu cầu xác nhận khi có công việc có thể bị mất.
+- **Tải xuống:** các nút cho thấy tệp đang được chuẩn bị và không tải trùng.
+- **Chia sẻ:** nút ở đầu trang gửi trang bạn đang xem, và liên kết mở bằng ngôn ngữ của bạn.
+- **Hướng dẫn liên kết với công cụ:** các bước dẫn đến trang bốc thăm, trình chỉnh sửa, máy tính và các trang khác.
+- **Giấy phép tại Bồ Đào Nha:** mục câu hỏi thường gặp cho biết phải xin chính quyền thành phố (câmara municipal), kèm liên kết đến văn bản quy định.
 
 ### Đã sửa
 - **Vé trong thư viện theo ngôn ngữ đã chọn**: "Số", "Tên:", "ĐT:" và văn bản mẫu trước đây luôn bằng tiếng Bồ Đào Nha. Các chữ "Đ", "Ď" và "ď" không còn in thành ô vuông. Hình thu nhỏ trong phần chọn mẫu cũng thay đổi theo ngôn ngữ.
@@ -66,6 +77,17 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Chữ lớn và điện thoại:** chạm vào ô nhập trên iPhone không còn phóng to trang, chữ gấp đôi cũng không phải kéo ngang.
 - **Điều hướng bằng bàn phím:** đường viền tiêu điểm thấy rõ ở đầu trang với mọi giao diện, đầu trang không còn thành hai dòng.
 - **Bản sao lưu:** gồm các mã của "Mục đã lưu của tôi" và các mẫu chia sẻ qua liên kết.
+- **Liên kết bốc thăm:** luôn dẫn đến kết quả đã hiện trên màn hình, kể cả khi sau đó bạn sửa các ô.
+- **Tệp của phiên:** không còn biến mất sau 30 phút khi trang đang được dùng.
+- **Đổi mẫu khi máy chủ đang bận:** hoặc đổi toàn bộ, hoặc giữ nguyên như cũ; hai mẫu không còn lẫn vào nhau.
+- **“Mục đã lưu của tôi”:** luôn lưu đúng những gì trên màn hình và khôi phục mọi tùy chọn, gồm mã QR, chữ ký và dấu cắt.
+- **Bảng giá:** cảnh báo ngay cạnh ô khi giá không hợp lệ, và đổi dịp không còn xóa các món đã có giá hoặc ảnh.
+- **Bảng giá hoặc thiết kế được chia sẻ:** mở liên kết không còn xóa thứ bạn đang chuẩn bị; bạn có thể quay lại bản của mình.
+- **Thẻ người thắng cuộc:** tên giải và con số dài không còn bị cắt.
+- **Trình đọc màn hình và bàn phím:** các số trúng được đọc lên, và ảnh của món trong bảng giá thêm được mà không cần chuột.
+- **Trình chỉnh sửa bằng ngôn ngữ khác:** mẫu ban đầu hiện bằng ngôn ngữ của trang web.
+- **Ví dụ đã giải:** hướng dẫn nói rõ trường hợp là giả định và các phép tính đúng.
+- **Các trang hỗ trợ:** nhật ký thay đổi thu gọn các phiên bản cũ, “Liên hệ” luôn chỉ ra một cách dùng được, và “Không tìm thấy trang” dẫn về trang chủ và các hướng dẫn.
 
 ## 3.104.0 — 2026-12-04
 

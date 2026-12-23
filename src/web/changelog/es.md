@@ -5,7 +5,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 ## 4.0.0 — 2026-12-19
 
 ### Novedades
-- **Guía de ejemplo resuelto**: nueva página (`/exemplo-de-rifa-resolvido`) con un caso completo y real, de principio a fin: la rifa de Navidad de un colegio, con la meta, el precio, la tirada, las series por clase, las tres semanas de venta y el sorteo, todo con cifras concretas.
+- **Guía de ejemplo resuelto**: nueva página (`/exemplo-de-rifa-resolvido`) con un caso completo e inventado, de principio a fin: la rifa de Navidad de un colegio, con la meta, el precio, la tirada, las series por clase, las tres semanas de venta y el sorteo, todo con cifras concretas.
 - **Guía «rifa u otra forma»**: nueva página (`/rifa-ou-outra-forma-de-angariar-fundos`) que compara una rifa con la venta de pasteles, el crowdfunding y la cuota extra — el esfuerzo, el rendimiento y la rendición de cuentas de cada método.
 - **Enlace de promoción en la página de verificación del QR**: la página que confirma el código de un boleto (`/v/<código>`) ahora también muestra un enlace al sitio, invitando a quien la ve a crear su propia rifa gratis.
 - **Firma opcional en el boleto**: nueva casilla (desactivada por omisión) que muestra la dirección del sitio en una línea pequeña al pie de cada boleto, para que quien lo fotografíe o lo guarde también encuentre el generador.
@@ -21,7 +21,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Hoja de pedido para la imprenta**: PDF de 1 página con las especificaciones del lote.
 - **Mensaje listo para WhatsApp** al comprador, con el número del boleto y la hora del sorteo.
 - **Conciliación de ventas en efectivo** en la calculadora de rentabilidad.
-- **Rifa con varios premios**, cada uno con su propia semilla verificable.
+- **Rifa con varios premios**, cada uno con su propio código público verificable.
 - **API: adhesión self-service** a claves con cuota pequeña, sin contactar al propietario.
 - **API: callback al terminar el lote**, en vez de solo consultar periódicamente.
 - **API: ventana de peticiones, clave de idempotencia, validación sin coste, vales y etiquetas por lote**.
@@ -30,6 +30,11 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Clave de la API sin esperar a nadie:** quien pide una clave recibe un código y la recoge por su cuenta, una sola vez, tras la aprobación. Sin cuenta ni correo.
 - **Guías con autor y fecha:** cada guía «cómo hacer» indica quién la escribió y cuándo se actualizó.
 - **Panel del propietario:** rifas generadas por tamaño, robots contados aparte y aviso cuando fallan las generaciones, incluso con la base de datos caída.
+- **Compartir el resultado del sorteo:** un botón envía los números y el enlace para que cualquiera pueda comprobarlos.
+- **Hoja para el ayuntamiento:** la guía del sorteo describe el método en una hoja, para imprimir y adjuntar a la solicitud de autorización.
+- **Cuántos boletos caben en una hoja A4:** la guía sobre la cantidad de boletos tiene una tabla con varios tamaños.
+- **Canva y Word:** las preguntas frecuentes explican cómo numerar rifas hechas con estos programas.
+- **Editor en el móvil:** una lista permite elegir cualquier elemento de la rifa, sin tener que acertar con el dedo en el dibujo.
 
 ### Mejorado
 - **Tutorial y Ayuda unificados** en una sola sección.
@@ -51,6 +56,12 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Aviso antes de usar el ejemplo:** la galería y el cartel preguntan antes de usar los textos de ejemplo cuando aún no se ha escrito nada.
 - **API pública:** la cuota del día vuelve cuando falla un lote, y la documentación permite cargar los archivos y explica los errores.
 - **Guías para colegios y asociaciones:** indican el límite de 30.000 números, y la de colegios empieza con un resumen de los pasos.
+- **Un sorteo más fácil de entender:** la «semilla» pasa a llamarse «código público del sorteo», y obtenerlo de drand es el primer paso.
+- **Pregunta antes de borrar:** «Empezar de nuevo» y «Limpiar todo» piden confirmación cuando hay trabajo que perder.
+- **Descargas:** los botones muestran que el archivo se está preparando y no lo descargan repetido.
+- **Compartir:** el botón de la cabecera envía la página en la que está, y los enlaces se abren en su idioma.
+- **Guías enlazadas con las herramientas:** los pasos llevan al sorteo, al editor, a la calculadora y a las demás páginas.
+- **Autorización en Portugal:** las preguntas frecuentes dicen que se pide al ayuntamiento (câmara municipal), con un enlace a la norma.
 
 ### Corregido
 - **Boletos de la galería en el idioma elegido**: «N.º», «Nombre:», «Tel.:» y el texto de ejemplo salían siempre en portugués. Las letras «Đ», «Ď» y «ď» ya no salen como un cuadrado. Las miniaturas del selector de diseños también cambian con el idioma.
@@ -66,6 +77,17 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Letra grande y móvil:** tocar un campo en el iPhone ya no amplía la página, y con la letra al doble ya no hay que arrastrar a los lados.
 - **Navegar con el teclado:** el contorno se ve bien en la cabecera en todos los temas, y la cabecera ya no ocupa dos líneas.
 - **Copia de seguridad:** incluye los códigos de «Mis guardados» y los diseños compartidos por enlace.
+- **Enlace del sorteo:** lleva siempre al resultado que estaba en pantalla, aunque después se cambien los campos.
+- **Archivos de la sesión:** ya no desaparecen a los 30 minutos mientras se está usando la página.
+- **Cambiar de plantilla con el servidor ocupado:** o cambia todo o queda como estaba; las dos ya no se mezclan.
+- **«Mis guardados»:** guarda siempre lo que está en pantalla y recupera todas las opciones, incluidos el QR, la firma y las marcas de corte.
+- **Lista de precios:** avisa junto al campo cuando un precio no es válido, y cambiar la ocasión ya no borra los artículos con precio o foto.
+- **Lista de precios o diseño compartido:** abrir el enlace ya no borra lo que estaba preparando; puede volver a lo suyo.
+- **Tarjeta del ganador:** los premios y números largos ya no salen cortados.
+- **Lectores de pantalla y teclado:** los números sorteados se anuncian, y la foto de un artículo de la lista de precios se añade sin ratón.
+- **Editor en otros idiomas:** la plantilla inicial aparece en el idioma del sitio.
+- **Ejemplo resuelto:** la guía dice que el caso es inventado y las cuentas están bien.
+- **Páginas de ayuda:** el registro de cambios pliega las versiones antiguas, «Contacto» indica siempre una vía que funciona, y «Página no encontrada» lleva al inicio y a las guías.
 
 ## 3.104.0 — 2026-12-04
 

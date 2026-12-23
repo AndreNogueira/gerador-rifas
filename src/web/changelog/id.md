@@ -5,7 +5,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 ## 4.0.0 — 2026-12-19
 
 ### Baru
-- **Panduan contoh selesai**: halaman baru (`/exemplo-de-rifa-resolvido`) dengan kasus nyata dan lengkap dari awal sampai akhir — undian Natal sebuah sekolah, dengan target, harga, jumlah cetak, seri per kelas, tiga minggu penjualan dan pengundian, semuanya dengan angka nyata.
+- **Panduan contoh selesai**: halaman baru (`/exemplo-de-rifa-resolvido`) dengan kasus rekaan yang lengkap dari awal sampai akhir — undian Natal sebuah sekolah, dengan target, harga, jumlah cetak, seri per kelas, tiga minggu penjualan dan pengundian, semuanya dengan angka konkret.
 - **Panduan «undian atau cara lain»**: halaman baru (`/rifa-ou-outra-forma-de-angariar-fundos`) yang membandingkan undian dengan penjualan kue, crowdfunding, dan iuran tambahan — usaha, hasil, dan pertanggungjawaban tiap metode.
 - **Tautan promosi di halaman verifikasi QR**: halaman yang mengonfirmasi kode tiket (`/v/<kode>`) kini juga menampilkan tautan ke situs, mengajak siapa pun yang melihatnya untuk membuat undian sendiri secara gratis.
 - **Tanda tangan opsional di tiket**: kotak centang baru (dinonaktifkan secara default) yang menampilkan alamat situs dalam baris kecil di footer setiap tiket, agar siapa pun yang memotret atau menyimpan tiket juga menemukan generatornya.
@@ -21,7 +21,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Lembar pesanan untuk percetakan**: PDF satu halaman berisi spesifikasi lot.
 - **Pesan siap pakai untuk WhatsApp** ke pembeli, dengan nomor tiket dan waktu pengundian.
 - **Rekonsiliasi penjualan tunai** pada kalkulator profitabilitas.
-- **Undian dengan beberapa hadiah**, masing-masing dengan benih yang dapat diverifikasi sendiri.
+- **Undian dengan beberapa hadiah**, masing-masing dengan kode publiknya sendiri yang dapat diverifikasi.
 - **API: pendaftaran mandiri** untuk kunci dengan kuota kecil, tanpa menghubungi pemilik.
 - **API: callback di akhir batch**, bukan hanya pemeriksaan berkala.
 - **API: jendela permintaan, kunci idempotensi, validasi tanpa biaya, serta voucher dan label per batch**.
@@ -30,6 +30,11 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Kunci API tanpa menunggu siapa pun:** pemohon kunci menerima sebuah kode dan mengambil kuncinya sendiri, hanya sekali, setelah disetujui. Tanpa akun atau e-mail.
 - **Panduan dengan penulis dan tanggal:** setiap panduan menyebut siapa penulisnya dan kapan diperbarui.
 - **Panel pemilik:** jumlah undian yang dibuat menurut ukuran, robot dihitung terpisah, dan peringatan saat pembuatan gagal, bahkan ketika basis data mati.
+- **Membagikan hasil pengundian:** satu tombol mengirim nomor dan tautan agar siapa pun dapat memeriksanya.
+- **Lembar untuk pemerintah kota:** panduan pengundian menjelaskan metodenya dalam satu lembar, untuk dicetak dan dilampirkan pada permohonan izin.
+- **Berapa kupon muat di selembar A4:** panduan tentang jumlah kupon memiliki tabel dengan beberapa ukuran.
+- **Canva dan Word:** tanya jawab menjelaskan cara menomori kupon undian yang dibuat dengan program tersebut.
+- **Editor di ponsel:** sebuah daftar memilih elemen kupon mana pun, tanpa harus mengenainya dengan jari pada gambar.
 
 ### Ditingkatkan
 - **Tutorial dan Bantuan disatukan** menjadi satu bagian.
@@ -51,6 +56,12 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Peringatan sebelum memakai contoh:** galeri dan poster bertanya dulu sebelum lanjut dengan teks contoh bila belum ada yang ditulis.
 - **API publik:** kuota harian kembali saat sebuah batch gagal, dan dokumentasinya bisa dipakai mengunggah berkas serta menjelaskan kesalahan.
 - **Panduan sekolah dan perkumpulan:** menyebut batas 30.000 nomor, dan panduan sekolah diawali ringkasan langkah.
+- **Pengundian lebih mudah dipahami:** “benih” kini disebut “kode publik undian”, dan mengambilnya dari drand adalah langkah pertama.
+- **Bertanya sebelum menghapus:** “Mulai ulang” dan “Bersihkan semua” meminta konfirmasi bila ada pekerjaan yang bisa hilang.
+- **Mengunduh:** tombol menunjukkan bahwa berkas sedang disiapkan dan tidak mengunduhnya dua kali.
+- **Berbagi:** tombol di header mengirim halaman yang sedang Anda buka, dan tautannya terbuka dalam bahasa Anda.
+- **Panduan terhubung ke alat:** langkah-langkahnya mengarah ke pengundian, editor, kalkulator, dan halaman lainnya.
+- **Izin di Portugal:** tanya jawab menyebutkan bahwa izin diminta kepada pemerintah kota (câmara municipal), dengan tautan ke peraturannya.
 
 ### Diperbaiki
 - **Tiket galeri dalam bahasa yang dipilih**: "No.", "Nama:", "Telp.:" dan teks contoh selalu muncul dalam bahasa Portugis. Huruf "Đ", "Ď" dan "ď" tidak lagi tercetak sebagai kotak. Gambar kecil di pemilih desain juga mengikuti bahasa.
@@ -66,6 +77,17 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Huruf besar dan ponsel:** mengetuk kolom di iPhone tidak lagi memperbesar halaman, dan dengan huruf dua kali lipat tidak perlu menggeser ke samping.
 - **Navigasi dengan keyboard:** garis fokus terlihat jelas di header pada semua tema, dan header tidak lagi menjadi dua baris.
 - **Cadangan:** mencakup kode "Simpanan saya" dan desain yang dibagikan lewat tautan.
+- **Tautan pengundian:** selalu menuju hasil yang tampil di layar, meskipun isian diubah sesudahnya.
+- **Berkas sesi:** tidak lagi hilang setelah 30 menit selama halaman sedang dipakai.
+- **Mengganti templat saat server sibuk:** semuanya berganti atau tetap seperti semula; keduanya tidak lagi tercampur.
+- **“Simpanan saya”:** selalu menyimpan apa yang ada di layar dan memulihkan semua opsi, termasuk kode QR, tanda tangan, dan tanda potong.
+- **Daftar harga:** memberi peringatan di samping kolom bila harga tidak valid, dan mengganti jenis acara tidak lagi menghapus barang yang berharga atau berfoto.
+- **Daftar harga atau desain yang dibagikan:** membuka tautan tidak lagi menghapus yang sedang Anda siapkan; Anda bisa kembali ke milik Anda.
+- **Kartu pemenang:** nama hadiah dan nomor yang panjang tidak lagi terpotong.
+- **Pembaca layar dan papan ketik:** nomor yang terundi diumumkan, dan foto barang di daftar harga dapat ditambahkan tanpa tetikus.
+- **Editor dalam bahasa lain:** templat awal tampil dalam bahasa situs.
+- **Contoh selesai:** panduan menyatakan bahwa kasusnya rekaan dan hitungannya benar.
+- **Halaman pendukung:** catatan perubahan melipat versi lama, “Kontak” selalu menunjukkan cara yang berfungsi, dan “Halaman tidak ditemukan” mengarah ke beranda dan panduan.
 
 ## 3.104.0 — 2026-12-04
 
