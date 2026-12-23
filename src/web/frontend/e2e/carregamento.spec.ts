@@ -129,6 +129,13 @@ for (const [visual, largura, caminho] of [
     await page.goto(caminho, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(300);
+    // o seletor de língua usa a letra do sistema, que muda de computador para computador: o medidor tem de sair com a mesma largura
+    const [real, medido] = await page.evaluate(() =>
+      [".cluster", ".cluster-medidor"].map(
+        (s) => document.querySelector(`${s} [data-item="lingua"]`)?.getBoundingClientRect().width ?? 0,
+      ),
+    );
+    if (real) expect(medido).toBeCloseTo(real, 0);
     const alturas = await page.evaluate(() => (window as unknown as { alturas: number[] }).alturas);
     expect(Math.max(...alturas)).toBeLessThan(100); // uma linha tem 74 a 86 px; duas passam dos 120
     await contexto.close();

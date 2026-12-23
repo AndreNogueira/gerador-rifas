@@ -107,7 +107,6 @@ export const SAI_PRIMEIRO: readonly ItemId[] = [
 ];
 const FOLGA_ENTRE_ITENS = 8; // px: o `gap` do `.cluster`
 const LARGURA_DO_BURGER = 46; // px (44 mais o contorno)
-const MARGEM_DE_ERRO = 1; // px: o seletor de língua a sério sai 1 px mais largo do que o do medidor
 
 /** Arredondada para cima: `offsetWidth` arredonda para o mais próximo, e as frações de seis botões somadas chegavam para partir a linha. */
 const larguraPorExcesso = (x: HTMLElement) =>
@@ -388,8 +387,7 @@ export function Cabecalho({ tema, mudarTema, visual, mudarVisual, donativoUrl = 
       (Number.parseFloat(css.paddingLeft) || 0) -
       (Number.parseFloat(css.paddingRight) || 0) -
       larguraPorExcesso(marca) -
-      (Number.parseFloat(css.columnGap) || 0) -
-      MARGEM_DE_ERRO;
+      (Number.parseFloat(css.columnGap) || 0);
     const larguras = new Map<ItemId, number>();
     for (const item of medidor.querySelectorAll<HTMLElement>("[data-item]"))
       larguras.set(item.dataset.item as ItemId, larguraPorExcesso(item));

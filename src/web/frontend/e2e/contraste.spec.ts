@@ -69,6 +69,7 @@ for (const tema of TEMAS) {
           await page.getByTestId("precario-inventada").check();
           await page.getByTestId("precario-inv-nome").fill("fichas");
           await expect(page.getByTestId("vales-previa")).toBeVisible();
+          await expect(page.getByTestId("precario-previa-img")).toBeVisible(); // a do preçário também empurra os botões por baixo dela
         }
         const m = await medirContraste(page);
         medidos += m.medidos;
