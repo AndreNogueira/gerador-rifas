@@ -482,10 +482,10 @@
   }
   th,
   td {
-    padding: 6px 8px;
+    padding: 6px;
     border: var(--borda) solid var(--linha);
     text-align: left;
-    overflow-wrap: anywhere;
+    overflow-wrap: normal; // a página parte em qualquer sítio: aqui as colunas estreitas partiam «Marge-m»
   }
   th {
     background: var(--campo);
