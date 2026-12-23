@@ -125,6 +125,11 @@ a {
   min-height: 100vh;
   min-height: 100svh;
 }
+// a página que falhou é curta: sem esta altura o rodapé subia para cima da faixa do cabeçalho e não se lia
+.pagina-falha {
+  align-content: start;
+  min-height: 70vh;
+}
 .icone {
   flex: none;
   vertical-align: -0.2em;

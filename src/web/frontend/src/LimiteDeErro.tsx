@@ -22,7 +22,7 @@ function Falha({ erro }: { erro: unknown }) {
     return () => window.removeEventListener("online", tentar);
   }, [deRede, tentar]);
   return (
-    <div className="pagina">
+    <div className="pagina pagina-falha">
       <section className="cartao texto-pagina" role="alert" data-testid="falha-da-pagina">
         <p>
           {deRede
