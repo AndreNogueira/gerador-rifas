@@ -19,22 +19,92 @@ export interface ResultadoCalculadora {
   prejuizo: boolean;
 }
 
-/** "1,5" ou "1.5" -> 150 (cêntimos); negativo ou inválido -> 0. */
-export function centavos(v: string): number {
-  const n = Number(v.trim().replace(",", "."));
-  return Number.isFinite(n) && n > 0 ? Math.round(n * 100) : 0;
+/** As línguas que escrevem o decimal com ponto; as outras usam a vírgula (a mesma tabela de `core/moeda.py::CONVENCOES`). */
+export const DECIMAL_COM_PONTO: ReadonlySet<string> = new Set(["en", "zh", "ja", "ko", "hi"]);
+
+// o símbolo ou o código da moeda, antes ou depois do número («2 €», «R$ 1,50», «EUR 5», «1,50 zł»)
+const MOEDA_ESCRITA = String.raw`(?:zł|zl|kr|Kč|lei|Rp|CHF|Rs|元|円|원|[A-Z]{0,3}\p{Sc}[A-Z]{0,3}|[A-Z]{3})`;
+const MOEDA_NAS_PONTAS = new RegExp(String.raw`^${MOEDA_ESCRITA}\s*|\s*${MOEDA_ESCRITA}$`, "giu");
+// o que separa milhares sem ambiguidade: espaços (os vários que o browser escreve) e o apóstrofo suíço
+const ESPACOS = /[\s'’]+/g;
+const AGRUPADO = {
+  ",": /^[1-9]\d{0,2}(,\d{3})+$|^[1-9]\d?(,\d{2})*,\d{3}$/, // o 2.º: o agrupamento indiano («1,00,000»)
+  ".": /^[1-9]\d{0,2}(\.\d{3})+$/,
+  " ": /^[1-9]\d{0,2}( \d{3})+$/,
+} as const;
+
+/** Os algarismos de uma parte inteira, com ou sem separadores de milhares; `null` se os grupos não fazem sentido. */
+function inteiro(texto: string): string | null {
+  if (/^\d+$/.test(texto)) return texto;
+  const separadores = [...new Set(texto.replace(/\d/g, ""))];
+  const s = separadores[0] as keyof typeof AGRUPADO;
+  if (separadores.length !== 1 || !AGRUPADO[s]?.test(texto)) return null;
+  return texto.replaceAll(s, "");
 }
 
-export function inteiroPositivo(v: string): number {
-  const n = Math.trunc(Number(v.trim().replace(",", ".")));
-  return Number.isFinite(n) && n > 0 ? n : 0;
+/**
+ * O que a pessoa escreveu num campo de dinheiro -> cêntimos; vazio -> 0; `null` se não se percebe (nunca se adivinha um zero).
+ * Regra de `core/moeda.py::valor_de_texto`: com os dois separadores, o último é o decimal; com um só, repetido é de milhares, e
+ * seguido de 3 algarismos depende da língua («1.500» é 1500 em português e 1,5 em inglês).
+ */
+export function lerDinheiro(v: string, lingua = "pt"): number | null {
+  const t = v.trim().replace(MOEDA_NAS_PONTAS, "").trim().replace(ESPACOS, " ");
+  if (t === "") return v.trim() === "" ? 0 : null;
+  if (!/^[\d., ]+$/.test(t) || !/\d/.test(t)) return null;
+  const decimal = DECIMAL_COM_PONTO.has(lingua) ? "." : ",";
+  let ultimo = Math.max(t.lastIndexOf(","), t.lastIndexOf("."));
+  if (ultimo >= 0) {
+    const s = t[ultimo] as string;
+    const doisSeparadores = t.includes(s === "," ? "." : ",");
+    const repetido = t.indexOf(s) !== ultimo;
+    const milhares = s !== decimal && /^[1-9]\d{0,2}[.,]\d{3}$/.test(t);
+    // «1500.000» em português: nem milhares bem agrupados nem um preço com três casas
+    const duvidoso = s !== decimal && !milhares && /^[1-9]\d{3,}[.,]\d{3}$/.test(t);
+    if (!doisSeparadores && (repetido || milhares)) ultimo = -1;
+    else if (repetido || (!doisSeparadores && duvidoso)) return null;
+  }
+  const antes = ultimo < 0 ? t : t.slice(0, ultimo);
+  const depois = ultimo < 0 ? "" : t.slice(ultimo + 1);
+  const parte = antes === "" ? "0" : inteiro(antes);
+  if (parte === null || !/^\d*$/.test(depois)) return null;
+  const n = Math.round(Number(`${parte}.${depois || "0"}`) * 100);
+  return n <= MAX_CENTIMOS ? n : null;
 }
 
-export function calcular(c: CamposCalculadora): ResultadoCalculadora {
-  const custosTotais = centavos(c.custoPremios) + centavos(c.outrosCustos);
-  const precoBilhete = centavos(c.precoBilhete);
+const MAX_CENTIMOS = 999_999_999_900; // o mesmo teto de `core/moeda.py::MAX_VALOR`, em cêntimos
+
+/** Uma quantidade (bilhetes, percentagem): não tem decimais, por isso qualquer separador de milhares sai. Vazio -> 0. */
+export function lerInteiro(v: string): number | null {
+  const t = v.trim().replace(ESPACOS, " ");
+  if (t === "") return 0;
+  const digitos = inteiro(t);
+  return digitos !== null && digitos.length <= 9 ? Number(digitos) : null;
+}
+
+/** Os campos da calculadora que têm texto que não se percebe. */
+export function camposIlegiveis(c: CamposCalculadora, lingua = "pt"): (keyof CamposCalculadora)[] {
+  return (Object.keys(c) as (keyof CamposCalculadora)[]).filter((k) => {
+    if (k === "nBilhetes") return lerInteiro(c[k]) === null;
+    if (k === "percentagem") return lerPercentagem(c[k]) === null;
+    return lerDinheiro(c[k], lingua) === null;
+  });
+}
+
+/** A percentagem vendida («80» ou «80 %»); vazio conta como 100, como o rótulo do resultado diz. */
+export function lerPercentagem(v: string): number | null {
+  const t = v.trim().replace(/\s*%$/, "");
+  return t === "" ? 100 : lerInteiro(t);
+}
+
+/** Para as contas: o que não se percebe conta como 0, mas quem mostra o resultado vê primeiro `camposIlegiveis`. */
+export const centavos = (v: string, lingua = "pt"): number => lerDinheiro(v, lingua) ?? 0;
+export const inteiroPositivo = (v: string): number => lerInteiro(v) ?? 0;
+
+export function calcular(c: CamposCalculadora, lingua = "pt"): ResultadoCalculadora {
+  const custosTotais = centavos(c.custoPremios, lingua) + centavos(c.outrosCustos, lingua);
+  const precoBilhete = centavos(c.precoBilhete, lingua);
   const nBilhetes = inteiroPositivo(c.nBilhetes);
-  const pct = Math.min(100, Math.max(0, inteiroPositivo(c.percentagem)));
+  const pct = Math.min(100, lerPercentagem(c.percentagem) ?? 0);
   const receitaTotal = precoBilhete * nBilhetes;
   const lucroTotal = receitaTotal - custosTotais;
   const receitaPercentagem = Math.round((receitaTotal * pct) / 100);

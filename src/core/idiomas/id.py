@@ -551,6 +551,7 @@ T = {
     "web_calc_lucro_percentagem": "Keuntungan jika {pct}% terjual",
     "web_calc_aviso_prejuizo": "Meski terjual habis, angka ini merugi: naikkan harga, jual lebih banyak tiket, atau kurangi biaya.",
     "web_calc_como": "Semuanya dihitung di peramban Anda: tidak satu pun angka ini dikirim ke server.",
+    "web_calc_valor_invalido": "Nilai ini tidak dapat dibaca. Tulislah, misalnya, {exemplo}.",
     "tut_f_calculadora_t": "Kalkulator profitabilitas",
     "tut_f_calculadora_b": "Sebelum menentukan harga tiket, hitung berapa yang bisa dihasilkan undian: masukkan biaya hadiah, biaya lain (cetak, dll.), harga tiket, dan berapa yang Anda perkirakan akan terjual. Langsung lihat pendapatan, keuntungan, dan berapa tiket yang harus terjual hanya untuk menutup biaya. {onde}",
     "tut_f_reconciliar_t": "Rekonsiliasi penjualan",

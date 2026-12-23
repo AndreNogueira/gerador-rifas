@@ -551,6 +551,7 @@ T = {
     "web_calc_lucro_percentagem": "Guany venent el {pct}%",
     "web_calc_aviso_prejuizo": "Encara que es vengui tot, aquests números donen pèrdues: pugeu el preu, veneu més butlletes o reduïu els costos.",
     "web_calc_como": "Tot es calcula al vostre navegador: cap d'aquests números s'envia al servidor.",
+    "web_calc_valor_invalido": "No entenem aquest valor. Escriviu, per exemple, {exemplo}.",
     "tut_f_calculadora_t": "Calculadora de rendibilitat",
     "tut_f_calculadora_b": "Abans de decidir el preu de la butlleta, calculeu quant pot donar la rifa: escriviu el cost dels premis, altres costos (impressió, etc.), el preu de la butlleta i quantes espereu vendre. Veureu de seguida els ingressos, el guany i quantes butlletes heu de vendre només per cobrir els costos. {onde}",
     "tut_f_reconciliar_t": "Reconciliar vendes",

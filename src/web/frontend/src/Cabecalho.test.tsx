@@ -57,6 +57,13 @@ describe("o que sai do cabeçalho para o menu «hambúrguer»", () => {
     expect(calcularOcultos(0, LARGURAS, sem)).toEqual(SAI_PRIMEIRO.filter((id) => id !== "donativo"));
   });
 
+  it("«Criar» sai depois da língua e de «Partilhar» (#275)", () => {
+    const sai = (id: ItemId) => SAI_PRIMEIRO.indexOf(id);
+    expect(sai("criar")).toBeGreaterThan(sai("lingua"));
+    expect(sai("criar")).toBeGreaterThan(sai("partilhar"));
+    expect(sai("criar")).toBeLessThan(sai("reportar"));
+  });
+
   it("aproveita as sobras de espaço: um item pequeno volta se couber", () => {
     const larguras = new Map<ItemId, number>(TODOS.map((id) => [id, id === "lingua" ? 300 : 100]));
     // sem o seletor de língua (300 px) sobra espaço: o «sobre» ou o «criar» (100 px) que saíram antes voltam ao cabeçalho
@@ -160,6 +167,20 @@ describe("o menu «hambúrguer» no cabeçalho", () => {
 });
 
 describe("letra do seletor de língua", () => {
+  it("no cabeçalho vê-se o código e o nome acessível é o nome inteiro (#275)", async () => {
+    new ServidorFalso().instalar();
+    window.history.pushState({}, "", "/");
+    render(
+      <ProvedorI18n>
+        <App />
+      </ProvedorI18n>,
+    );
+    const seletor = await screen.findByRole("combobox", { name: /^Idioma: Português.*\(PT\)$/ });
+    expect(seletor).toHaveAttribute("data-testid", "lingua");
+    expect(seletor.parentElement).toHaveTextContent("PT");
+    expect(within(seletor).getByRole("option", { name: /English/ })).toBeInTheDocument();
+  });
+
   it("usa a letra do sistema, não a da marca (evita descarregar glifos extra só para os nomes nativos)", () => {
     const css = sass.compile(join(__dirname, "estilos/_cabecalho.scss"), { style: "expanded" }).css;
     const bloco = css.match(/([^{}]+)\{\s*font-family:\s*system-ui[^}]*\}/);
