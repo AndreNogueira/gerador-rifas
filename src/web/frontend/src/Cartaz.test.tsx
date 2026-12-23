@@ -61,6 +61,7 @@ describe("o cartaz da festa", () => {
     montar();
     const u = userEvent.setup();
     await screen.findByTestId("cartaz-previa");
+    await u.type(screen.getByTestId("cartaz-titulo"), "Festa"); // sem título não se pede o desenho
     await u.click(screen.getByTestId("cartaz-mais-item"));
     await u.type(screen.getByTestId("cartaz-programa-0-atividade"), "Abertura");
     await waitFor(() => expect(ultimo().programa).toHaveLength(1));
@@ -88,14 +89,54 @@ describe("o cartaz da festa", () => {
     expect(screen.getByTestId("cartaz-png")).toBeDisabled();
   });
 
+  it("sem título, pede-o junto ao campo sem ir ao servidor; escrito, tudo volta a funcionar", async () => {
+    montar();
+    const u = userEvent.setup();
+    await screen.findByTestId("cartaz-previa");
+    await u.type(screen.getByTestId("cartaz-local"), "Largo");
+    expect(screen.getByTestId("cartaz-falta-titulo")).toHaveTextContent("Escreva o título do cartaz.");
+    expect(screen.getByTestId("cartaz-titulo")).toHaveAccessibleDescription("Escreva o título do cartaz.");
+    expect(screen.getByTestId("cartaz-erro")).toHaveTextContent("Escreva o título do cartaz.");
+    expect(screen.getByTestId("cartaz-pdf")).toBeDisabled();
+    await new Promise((r) => setTimeout(r, 500));
+    expect(previas().some((p) => (p.corpo as PedidoCartaz).local !== "")).toBe(false);
+    await u.type(screen.getByTestId("cartaz-titulo"), "Festa");
+    expect(screen.queryByTestId("cartaz-falta-titulo")).toBeNull();
+    expect(screen.queryByTestId("cartaz-erro")).toBeNull();
+    expect(screen.getByTestId("cartaz-pdf")).toBeEnabled();
+    await waitFor(() => expect(ultimo()).toMatchObject({ titulo: "Festa", local: "Largo" }));
+  });
+
   it("o formato vai no pedido e o PDF descarrega-se", async () => {
     montar();
     const u = userEvent.setup();
     await screen.findByTestId("cartaz-previa");
     await u.selectOptions(screen.getByTestId("cartaz-formato"), "A3");
     await waitFor(() => expect(ultimo()).toMatchObject({ formato: "A3" }));
+    await u.type(screen.getByTestId("cartaz-titulo"), "Festa");
     await u.click(screen.getByTestId("cartaz-pdf"));
     await waitFor(() => expect(servidor.pedidos.some((p) => p.url === "/api/cartaz/pdf")).toBe(true));
+  });
+
+  it("com tudo por escrever avisa que sai o exemplo, no PDF e na imagem; com um texto não avisa", async () => {
+    montar();
+    const u = userEvent.setup();
+    const pediu = (qual: string) => servidor.pedidos.filter((p) => p.url === `/api/cartaz/${qual}`).length;
+    expect(await screen.findByTestId("cartaz-exemplo-nota")).toHaveTextContent("Texto de exemplo");
+    await u.click(screen.getByTestId("cartaz-mais-item")); // uma linha vazia não conta como escrita
+    await u.click(screen.getByTestId("cartaz-pdf"));
+    expect(screen.getByTestId("dialogo-texto")).toHaveTextContent(
+      "Ainda não escreveu os dados da sua festa.",
+    );
+    await u.click(screen.getByTestId("dialogo-cancelar"));
+    expect(pediu("pdf")).toBe(0);
+    await u.click(screen.getByTestId("cartaz-png"));
+    await u.click(screen.getByTestId("dialogo-ok"));
+    await waitFor(() => expect(pediu("png")).toBe(1));
+    await u.type(screen.getByTestId("cartaz-titulo"), "Festa");
+    expect(screen.queryByTestId("cartaz-exemplo-nota")).toBeNull();
+    await u.click(screen.getByTestId("cartaz-pdf"));
+    await waitFor(() => expect(pediu("pdf")).toBe(1));
   });
 
   it("a imagem de fundo escolhida vai no pedido, tira-se e nunca fica no rascunho", async () => {

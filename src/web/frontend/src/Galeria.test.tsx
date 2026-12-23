@@ -72,6 +72,36 @@ describe("galeria de templates (M4)", () => {
     expect(await screen.findByTestId("papel")).toBeInTheDocument(); // uma rifa: aparece o painel da folha
   });
 
+  it("com tudo por escrever avisa que sai o exemplo: só muda a sessão depois de confirmar", async () => {
+    abrir();
+    await userEvent.click((await screen.findByTestId("galeria")).querySelector("summary") as Element);
+    expect(await screen.findByTestId("galeria-exemplo-nota")).toHaveTextContent("Texto de exemplo");
+    const usos = () => servidor.chamadas("POST", /\/galeria$/);
+    await userEvent.type(t("galeria-titulo"), "   "); // só espaços continua a ser vazio, como no servidor
+    await userEvent.click(t("galeria-usar"));
+    expect(t("dialogo-texto")).toHaveTextContent("Ainda não escreveu os dados da sua rifa.");
+    expect(t("dialogo-ok")).toHaveTextContent("Usar o exemplo");
+    await userEvent.click(t("dialogo-cancelar"));
+    expect(usos()).toHaveLength(0);
+    expect(t("estado-template")).not.toHaveTextContent("galeria");
+    await userEvent.click(t("galeria-usar"));
+    await userEvent.click(t("dialogo-ok"));
+    await waitFor(() => expect(usos()).toHaveLength(1));
+  });
+
+  it.each(["galeria-titulo", "galeria-premio-2"])(
+    "com um campo preenchido (%s) não há aviso",
+    async (campo) => {
+      abrir();
+      await userEvent.click((await screen.findByTestId("galeria")).querySelector("summary") as Element);
+      await userEvent.type(t(campo), "Rifa");
+      expect(screen.queryByTestId("galeria-exemplo-nota")).toBeNull();
+      await userEvent.click(t("galeria-usar"));
+      await waitFor(() => expect(servidor.chamadas("POST", /\/galeria$/)).toHaveLength(1));
+      expect(screen.queryByTestId("dialogo-texto")).toBeNull();
+    },
+  );
+
   it("o desenho escolhe-se numa caixa de uma linha, com um mini desenho em cada opção", async () => {
     abrir();
     await userEvent.click((await screen.findByTestId("galeria")).querySelector("summary") as Element);

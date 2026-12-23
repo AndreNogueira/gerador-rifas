@@ -59,6 +59,12 @@ function rascunhoValido(g: unknown): g is PedidoCartaz {
   );
 }
 
+/** Nada escrito em campo nenhum (linhas vazias não contam): o servidor desenha a festa de exemplo (`Cartaz.ou_exemplo` em `core/cartaz.py`). */
+function semTexto(p: PedidoCartaz): boolean {
+  const escritos = [p.titulo, p.subtitulo, p.data_hora, p.local, ...p.linhas];
+  return ![...escritos, ...p.programa.flatMap((i) => [i.hora, i.atividade])].some((x) => x.trim());
+}
+
 /**
  * O cartaz da festa (`/cartaz`, bloco B10): o anúncio de uma só página (título, subtítulo, data/hora, local, programa estruturado, linhas livres),
  * com o aspeto de um dos desenhos do preçário e um QR opcional para qualquer ligação https:// (com um atalho para a do preçário partilhado mais
@@ -67,7 +73,7 @@ function rascunhoValido(g: unknown): g is PedidoCartaz {
  */
 export function Cartaz() {
   const { t, lingua } = useI18n();
-  const { aviso } = useDialogos();
+  const { aviso, confirmar } = useDialogos();
   const [cat, setCat] = useState<CartazCatalogo | null>(null);
   const [p, setP] = useState<PedidoCartaz>(() => {
     try {
@@ -87,6 +93,8 @@ export function Cartaz() {
   const contador = useRef(0);
   const ficheiroFundo = useRef<HTMLInputElement>(null);
   const chave = JSON.stringify(p);
+  const vazio = semTexto(p);
+  const faltaTitulo = !vazio && !p.titulo.trim(); // pede-se junto ao campo, sem ir ao servidor
 
   useEffect(() => {
     try {
@@ -115,6 +123,12 @@ export function Cartaz() {
       localStorage.setItem(CHAVE, chave);
     } catch {
       /* sem armazenamento */
+    }
+    if (faltaTitulo) {
+      contador.current++; // uma resposta que ainda venha a caminho já não conta
+      setErro("");
+      setADesenhar(false);
+      return;
     }
     const ctl = new AbortController();
     const eu = ++contador.current;
@@ -151,6 +165,8 @@ export function Cartaz() {
     setP((x) => ({ ...x, linhas: x.linhas.map((l, k) => (k === i ? v : l)) }));
 
   const descarregar = async (fazer: (p: PedidoCartaz) => Promise<Blob>, nome: string) => {
+    // com tudo por escrever sai a festa de exemplo: só com a pessoa avisada
+    if (vazio && !(await confirmar(t("web_cartaz_exemplo_aviso"), t("web_galeria_exemplo_usar")))) return;
     try {
       guardarBlob(await fazer({ ...p, logotipo: logo, fundo }), nome);
     } catch (x) {
@@ -191,9 +207,16 @@ export function Cartaz() {
                 data-testid="cartaz-titulo"
                 maxLength={limites.titulo}
                 value={p.titulo}
+                aria-invalid={faltaTitulo}
+                aria-describedby={faltaTitulo ? "cartaz-falta-titulo" : undefined}
                 onChange={(ev) => mudar({ titulo: ev.target.value })}
               />
             </label>
+            {faltaTitulo && (
+              <p id="cartaz-falta-titulo" className="cor-aviso" data-testid="cartaz-falta-titulo">
+                {t("err_cartaz_titulo")}
+              </p>
+            )}
             <label>
               {t("web_cartaz_subtitulo")}
               <input
@@ -443,11 +466,16 @@ export function Cartaz() {
               height={842}
             />
           ) : (
-            !erro && <p aria-busy="true">{t("web_precario_a_desenhar")}</p>
+            !erro && !faltaTitulo && <p aria-busy="true">{t("web_precario_a_desenhar")}</p>
           )}
-          {erro && (
+          {vazio && previa && !erro && (
+            <p className="suave" data-testid="cartaz-exemplo-nota">
+              {t("web_cartaz_exemplo_nota")}
+            </p>
+          )}
+          {(erro || faltaTitulo) && (
             <p role="alert" data-testid="cartaz-erro">
-              {erro}
+              {faltaTitulo ? t("err_cartaz_titulo") : erro}
             </p>
           )}
           <div className="precario-acoes">
@@ -455,7 +483,7 @@ export function Cartaz() {
               type="button"
               className="botao"
               data-testid="cartaz-pdf"
-              disabled={!!erro}
+              disabled={!!erro || faltaTitulo}
               onClick={() => void descarregar(api.cartazPdf, "cartaz.pdf")}
             >
               {t("web_precario_pdf")}
@@ -464,7 +492,7 @@ export function Cartaz() {
               type="button"
               className="botao secundario"
               data-testid="cartaz-png"
-              disabled={!!erro}
+              disabled={!!erro || faltaTitulo}
               onClick={() => void descarregar(api.cartazPng, "cartaz.png")}
             >
               {t("web_precario_imagem")}
