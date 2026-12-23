@@ -27,6 +27,9 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **API: fereastră de cereri, cheie de idempotență, validare fără cost, vouchere și etichete pe lot**.
 - **Pagină de prezentare a API-ului** (`/api-publica`, legată în subsol), care explică la ce folosește și trimite către documentația Swagger, unde se poate deja cere o cheie.
 - **Salvările mele**: un buton nou salvează șablonul, cifrele și toate opțiunile sub un nume, pentru a fi refolosite mai târziu — totul rămâne doar în browser, niciodată pe server. Se poate cere și un cod (valabil 90 de zile) pentru a duce opțiunile (nu fișierele) pe alt dispozitiv.
+- **Cheie API fără să aștepți pe nimeni:** cine cere o cheie primește un cod și o ridică singur, o singură dată, după aprobare. Fără cont și fără e-mail.
+- **Ghiduri cu autor și dată:** fiecare ghid spune cine l-a scris și când a fost actualizat.
+- **Panoul proprietarului:** tombole generate pe mărimi, roboți numărați separat și avertisment când generările eșuează, chiar cu baza de date oprită.
 
 ### Îmbunătățit
 - **Tutorial și Ajutor unificate** într-o singură secțiune.
@@ -40,10 +43,29 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Pagina principală cu imagini**: foaia numerotată, o vedere a instrumentului la fiecare pas și modele din galerie; texte mai scurte, limita de 30.000 de numere indicată corect și un buton final bine vizibil. Imaginile apar în limba aleasă (inclusiv biletele de exemplu și imaginea afișată la distribuirea linkului) și există un loc pentru distribuire pe rețelele sociale și pentru comentarii.
 - **Fără Microsoft Clarity**: site-ul nu mai folosește acest instrument de analiză a vizitelor, care seta cookie-uri terțe.
 - **Sămânța tragerii**: ghidurile, ajutorul și întrebările frecvente recomandă acum aleatoriul public drand în locul loteriei.
+- **Pagini mai rapide:** antetul apare în mai puțin de o secundă, chiar cu rețea lentă, iar paginile nu mai sar la încărcare.
+- **Aplicația instalată:** se deschide direct în generator, în limba aleasă, și funcționează fără rețea imediat după prima vizită.
+- **Meniul „Creează” vizibil pe laptopuri:** în antet, limba devine un glob cu codul ei.
+- **Calculator:** rezultatele sunt evidențiate, înțelege valori ca „1.500” sau „2 €” și avertizează când nu înțelege.
+- **Afiș:** în A3 și A2 are aceeași compoziție ca în A4, cu litere mari, iar un titlu lung trece pe două rânduri.
+- **Avertisment înainte de exemplu:** galeria și afișul întreabă înainte de a continua cu textele de exemplu, când nu s-a scris nimic.
+- **API public:** cota zilei revine când un lot eșuează, iar documentația permite încărcarea fișierelor și explică erorile.
+- **Ghidurile pentru școli și asociații:** spun limita de 30.000 de numere, iar cel pentru școli începe cu un rezumat al pașilor.
 
 ### Corectat
 - **Biletele din galerie în limba aleasă**: „Nr.”, „Nume:”, „Tel.:” și textul de exemplu apăreau mereu în portugheză. Literele „Đ”, „Ď” și „ď” nu mai apar ca un pătrat. Și miniaturile din selectorul de modele urmează limba.
 - **Un site mai sigur**: limite noi pentru fișiere și imagini uriașe, PDF-uri deteriorate și prea multe cereri. Adresele IP nu mai apar în jurnalele serverului, iar pagina QR avertizează că un bilet copiat arată același cod.
+- **Două tombole deodată:** fiecare filă are propria lucrare, iar modelele nu se mai amestecă.
+- **Reîncărcarea paginii:** prefixul, numerele de sărit, numele și toate celelalte opțiuni se păstrează.
+- **Rețea care cade pe parcurs:** generarea anunță și reia singură, iar o eroare nu mai lasă site-ul gol și nu mai șterge ce s-a scris.
+- **Mesaje fără rețea:** instrumentele spun ce a eșuat, iar previzualizările revin odată cu conexiunea.
+- **Anunțul de sesiune expirată:** apare doar celor care au pierdut fișiere, niciodată pe paginile care nu generează nimic.
+- **Biletele din galerie:** un titlu lung nu mai rămâne sub număr, iar premiile au toate aceeași literă, lizibilă chiar și cu 10.
+- **Afiș mai lizibil:** numele asociației și rândurile libere se citesc bine în toate modelele, iar fără titlu se spune ce lipsește.
+- **Calendarul de activități:** fiecare zi ocupă un rând aliniat, iar alegerile folosesc culoarea temei.
+- **Text mare și telefon:** atingerea unui câmp pe iPhone nu mai mărește pagina, iar cu textul dublat nu mai trebuie glisat lateral.
+- **Navigare cu tastatura:** conturul se vede bine în antet în toate temele, iar antetul nu mai ajunge pe două rânduri.
+- **Copie de siguranță:** include codurile din „Salvările mele” și modelele partajate prin link.
 
 ## 3.104.0 — 2026-12-04
 

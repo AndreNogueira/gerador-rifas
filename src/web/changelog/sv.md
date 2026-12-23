@@ -27,6 +27,9 @@
 - **API: förfrågningsfönster, idempotensnyckel, kostnadsfri validering, kuponger och etiketter per parti**.
 - **API-presentationssida** (`/api-publica`, länkad i sidfoten) som förklarar vad den är till för och länkar till Swagger-dokumentationen, där en nyckel redan kan begäras.
 - **Mina sparade**: en ny knapp sparar mallen, siffrorna och alla inställningar under ett namn, för återanvändning senare — allt stannar bara i webbläsaren, aldrig på servern. Det går också att begära en kod (giltig i 90 dagar) för att föra över inställningarna (inte filerna) till en annan enhet.
+- **API-nyckel utan att vänta på någon:** den som begär en nyckel får en kod och hämtar den själv, en enda gång, efter godkännande. Utan konto eller e-post.
+- **Guider med författare och datum:** varje guide anger vem som skrev den och när den uppdaterades.
+- **Ägarens panel:** genererade lotterier per storlek, robotar räknade för sig och en varning när genereringar misslyckas, även om databasen ligger nere.
 
 ### Förbättrat
 - **Handledning och Hjälp slogs samman** till ett enda avsnitt.
@@ -40,10 +43,29 @@
 - **Startsida med bilder**: det numrerade arket, en vy av verktyget i varje steg och designer ur galleriet; kortare texter, gränsen på 30 000 nummer rätt angiven och en sista knapp som syns bra. Bilderna visas på det valda språket (även exempellotterna och bilden som syns när länken delas), och det finns en plats för att dela i sociala medier och lämna en kommentar.
 - **Inget Microsoft Clarity längre**: webbplatsen använder inte längre detta besöksanalysverktyg, som satte tredjepartscookies.
 - **Dragningens frö**: guider, hjälp och vanliga frågor rekommenderar nu drands offentliga slump i stället för lotteriet.
+- **Sidorna visas snabbare:** sidhuvudet syns på under en sekund, även på långsamt nät, och sidorna hoppar inte längre när de laddas.
+- **Installerad app:** öppnar direkt i generatorn, på valt språk, och fungerar utan nät redan efter första besöket.
+- **Menyn ”Skapa” syns på bärbara datorer:** i sidhuvudet blir språket en jordglob med kod.
+- **Kalkylatorn:** resultaten framhävs, värden som ”1 500” eller ”2 €” förstås, och den varnar när något inte förstås.
+- **Affischen:** A3 och A2 har samma uppbyggnad som A4, med stor text, och en lång rubrik bryts på två rader.
+- **Varning innan exemplet används:** galleriet och affischen frågar innan man går vidare med exempeltexterna när inget har skrivits.
+- **Öppet API:** dagskvoten kommer tillbaka när en sats misslyckas, och i dokumentationen kan man ladda upp filer och få felen förklarade.
+- **Guider för skolor och föreningar:** de anger gränsen på 30 000 nummer, och skolguiden börjar med en sammanfattning av stegen.
 
 ### Åtgärdat
 - **Galleriets lotter på det valda språket**: ”Nr”, ”Namn:”, ”Tel.:” och exempeltexten kom alltid på portugisiska. Bokstäverna ”Đ”, ”Ď” och ”ď” skrivs inte längre ut som en ruta. Miniatyrerna i designväljaren följer också språket.
 - **En säkrare webbplats**: nya gränser för enorma filer och bilder, trasiga PDF-filer och för många förfrågningar. IP-adresser syns inte längre i serverloggarna, och QR-sidan varnar för att en kopierad lott visar samma kod.
+- **Två lotterier samtidigt:** varje flik har sitt eget jobb och designerna blandas inte längre.
+- **Ladda om sidan:** prefix, nummer att hoppa över, namn och alla andra val finns kvar.
+- **Nätet försvinner halvvägs:** genereringen säger till och återupptas själv, och ett fel tömmer inte längre sidan eller raderar det skrivna.
+- **Meddelanden utan nät:** verktygen säger vad som misslyckades, och förhandsvisningarna kommer tillbaka med anslutningen.
+- **Meddelandet om utgången session:** visas bara för den som förlorat filer, aldrig på sidor som inte genererar något.
+- **Galleriets lotter:** en lång rubrik hamnar inte längre under numret, och alla vinster har samma text, läsbar även med 10.
+- **Tydligare affisch:** föreningens namn och de fria raderna syns bra i alla designer, och utan rubrik anges vad som saknas.
+- **Aktivitetskalendern:** varje dag har en jämn rad och valen använder temats färg.
+- **Stor text och mobil:** att trycka i ett fält på iPhone zoomar inte längre sidan, och med dubbel textstorlek behöver man inte dra i sidled.
+- **Tangentbordsnavigering:** fokusramen syns tydligt i sidhuvudet i alla teman, och sidhuvudet bryts inte längre på två rader.
+- **Säkerhetskopian:** innehåller koderna från ”Mina sparade” och designer som delats via länk.
 
 ## 3.104.0 — 2026-12-04
 

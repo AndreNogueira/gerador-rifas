@@ -27,6 +27,9 @@
 - **API: Anfragefenster, Idempotenzschlüssel, kostenlose Validierung, Gutscheine und Etiketten pro Stapel**.
 - **API-Vorstellungsseite** (`/api-publica`, im Footer verlinkt), die erklärt, wofür sie ist, und auf die Swagger-Dokumentation verweist, wo bereits ein Schlüssel angefragt werden kann.
 - **Meine Speicherstände**: Eine neue Schaltfläche speichert Vorlage, Ziffern und alle Optionen unter einem Namen zur späteren Wiederverwendung — alles bleibt nur im Browser, nie auf dem Server. Außerdem lässt sich ein 90 Tage gültiger Code anfordern, um die Optionen (nicht die Dateien) auf ein anderes Gerät zu übertragen.
+- **API-Schlüssel ohne Warten auf andere:** Wer einen Schlüssel beantragt, erhält einen Code und holt ihn nach der Freigabe selbst ab, nur einmal. Ohne Konto und E-Mail.
+- **Anleitungen mit Autor und Datum:** Jede Anleitung nennt, wer sie geschrieben hat und wann sie aktualisiert wurde.
+- **Betreiber-Panel:** erzeugte Tombolas nach Größe, Bots getrennt gezählt und eine Warnung bei fehlgeschlagenen Erzeugungen, auch wenn die Datenbank ausgefallen ist.
 
 ### Verbessert
 - **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.
@@ -40,10 +43,29 @@
 - **Startseite mit Bildern**: der nummerierte Bogen, eine Ansicht des Werkzeugs in jedem Schritt und Designs aus der Galerie; kürzere Texte, die Grenze von 30.000 Nummern richtig angegeben und ein gut sichtbarer Knopf am Ende. Die Bilder erscheinen in der gewählten Sprache (auch die Musterlose und das Bild beim Teilen des Links), und es gibt einen Bereich zum Teilen in sozialen Netzwerken und für Kommentare.
 - **Kein Microsoft Clarity mehr**: Die Website nutzt dieses Besuchsanalyse-Tool, das Drittanbieter-Cookies setzte, nicht mehr.
 - **Startwert der Ziehung**: Anleitungen, Hilfe und FAQ empfehlen jetzt die öffentliche Zufälligkeit von drand statt der Lotterie.
+- **Seiten erscheinen schneller:** Die Kopfzeile ist in unter einer Sekunde sichtbar, auch bei langsamem Netz, und die Seiten springen beim Laden nicht mehr.
+- **Installierte App:** öffnet direkt den Generator in der gewählten Sprache und funktioniert schon nach dem ersten Besuch offline.
+- **Menü „Erstellen“ auf Laptops sichtbar:** In der Kopfzeile wird die Sprache zu einem Globus mit Kürzel.
+- **Rechner:** Ergebnisse werden hervorgehoben, Werte wie „1.500“ oder „2 €“ werden verstanden, und bei Unverständlichem gibt es einen Hinweis.
+- **Plakat:** A3 und A2 haben denselben Aufbau wie A4, mit großer Schrift, und ein langer Titel umbricht auf zwei Zeilen.
+- **Hinweis vor Nutzung des Beispiels:** Galerie und Plakat fragen nach, bevor es mit den Beispieltexten weitergeht, wenn noch nichts eingegeben wurde.
+- **Öffentliche API:** Das Tageskontingent kommt zurück, wenn ein Stapel scheitert, und in der Dokumentation lassen sich Dateien hochladen; die Fehler werden erklärt.
+- **Anleitungen für Schulen und Vereine:** Sie nennen die Grenze von 30.000 Nummern, und die für Schulen beginnt mit einer Übersicht der Schritte.
 
 ### Behoben
 - **Lose der Galerie in der gewählten Sprache**: „Nr.“, „Name:“, „Tel.:“ und der Beispieltext erschienen immer auf Portugiesisch. Die Buchstaben „Đ“, „Ď“ und „ď“ werden nicht mehr als Kästchen gedruckt. Auch die Miniaturbilder der Designauswahl folgen der Sprache.
 - **Eine sicherere Website**: neue Grenzen für riesige Dateien und Bilder, fehlerhafte PDFs und zu viele Anfragen. IP-Adressen erscheinen nicht mehr in den Serverprotokollen, und die QR-Seite weist darauf hin, dass ein kopiertes Los denselben Code zeigt.
+- **Zwei Tombolas gleichzeitig:** Jeder Tab hat seinen eigenen Auftrag, und die Designs vermischen sich nicht mehr.
+- **Seite neu laden:** Präfix, auszulassende Nummern, Name und alle anderen Optionen bleiben erhalten.
+- **Netzausfall unterwegs:** Die Erzeugung meldet sich und läuft selbst weiter, und ein Ausfall leert weder die Seite noch löscht er Eingaben.
+- **Meldungen ohne Netz:** Die Werkzeuge sagen, was fehlschlug, und die Vorschauen kehren mit der Verbindung zurück.
+- **Hinweis auf abgelaufene Sitzung:** nur noch für die, die Dateien verloren haben, und nie auf Seiten, die nichts erzeugen.
+- **Lose der Galerie:** Ein langer Titel liegt nicht mehr unter der Nummer, und alle Preise haben dieselbe Schrift, lesbar auch bei 10.
+- **Besser lesbares Plakat:** Vereinsname und freie Zeilen sind in allen Designs gut lesbar, und ohne Titel wird gesagt, was fehlt.
+- **Aktivitätenkalender:** Jeder Tag belegt eine ausgerichtete Zeile, und die Auswahl nutzt die Themenfarbe.
+- **Große Schrift und Handy:** Tippen in ein Feld am iPhone vergrößert die Seite nicht mehr, und bei doppelter Schrift muss man nicht mehr seitwärts wischen.
+- **Bedienung per Tastatur:** Der Fokusrahmen ist in der Kopfzeile in allen Designs gut sichtbar, und sie bricht nicht mehr auf zwei Zeilen um.
+- **Sicherung:** enthält die Codes von „Meine Speicherstände“ und die per Link geteilten Designs.
 
 ## 3.104.0 — 2026-12-04
 

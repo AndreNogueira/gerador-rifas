@@ -27,6 +27,9 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **API: finestra de peticions, clau d’idempotència, validació sense cost, vals i etiquetes per lot**.
 - **Pàgina de divulgació de l'API** (`/api-publica`, enllaçada al peu), que explica per a què serveix i enllaça amb la documentació Swagger, on ja es pot demanar una clau.
 - **Els meus desats**: un botó nou desa la plantilla, els dígits i totes les opcions amb un nom, per reutilitzar-los més tard — tot es queda només al navegador, mai al servidor. També es pot demanar un codi (90 dies) per portar les opcions (no els fitxers) a un altre dispositiu.
+- **Clau de l'API sense esperar ningú:** qui demana una clau rep un codi i la recull pel seu compte, una sola vegada, després de l'aprovació. Sense compte ni correu.
+- **Guies amb autor i data:** cada guia diu qui l'ha escrita i quan s'ha actualitzat.
+- **Tauler del propietari:** rifes generades per mida, robots comptats a part i avís quan les generacions fallen, fins i tot amb la base de dades caiguda.
 
 ### Millorat
 - **Tutorial i Ajuda unificats** en una sola secció.
@@ -40,10 +43,29 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Pàgina d'inici amb imatges**: el full numerat, una vista de l'eina a cada pas i dissenys de la galeria; textos més curts, el límit de 30.000 números ben explicat i un botó final que es veu bé. Les imatges apareixen en la llengua triada (també les butlletes d'exemple i la imatge que es veu en compartir l'enllaç), i hi ha un espai per compartir a les xarxes socials i deixar un comentari.
 - **Sense Microsoft Clarity**: el lloc deixa d'utilitzar aquesta eina d'anàlisi de visites, que desava galetes de tercers.
 - **Llavor del sorteig**: les guies, l'ajuda i les preguntes freqüents recomanen ara l'aleatorietat pública de drand en lloc de la loteria.
+- **Pàgines més ràpides:** la capçalera es veu en menys d'un segon, fins i tot amb una xarxa lenta, i les pàgines ja no salten mentre carreguen.
+- **Aplicació instal·lada:** s'obre directament al generador, en la llengua triada, i funciona sense xarxa just després de la primera visita.
+- **Menú «Crear» a la vista en portàtils:** a la capçalera, la llengua passa a ser un globus amb el codi.
+- **Calculadora:** els resultats destaquen, entén valors com «1.500» o «2 €» i avisa quan no entén el que s'ha escrit.
+- **Cartell:** en A3 i A2 té la mateixa composició que en A4, amb lletra gran, i un títol llarg passa a dues línies.
+- **Avís abans d'usar l'exemple:** la galeria i el cartell pregunten abans de continuar amb els textos d'exemple quan encara no s'ha escrit res.
+- **API pública:** la quota del dia torna quan un lot falla, i la documentació permet carregar els fitxers i explica els errors.
+- **Guies d'escoles i associacions:** indiquen el límit de 30.000 números, i la d'escoles comença amb un resum dels passos.
 
 ### Corregit
 - **Butlletes de la galeria en la llengua triada**: «Nº», «Nom:», «Tel.:» i el text d'exemple sortien sempre en portuguès. Les lletres «Đ», «Ď» i «ď» ja no surten com un quadrat. Les miniatures del selector de dissenys també canvien amb la llengua.
 - **Un lloc web més segur**: nous límits per a fitxers i imatges enormes, PDF malmesos i excés de peticions. Les adreces IP ja no apareixen als registres del servidor, i la pàgina del QR avisa que una butlleta copiada mostra el mateix codi.
+- **Dues rifes alhora:** cada pestanya té la seva pròpia feina i els dissenys ja no es barregen.
+- **Recarregar la pàgina:** es mantenen el prefix, els números a saltar, el nom i totes les altres opcions.
+- **La xarxa falla a mitges:** la generació avisa i es reprèn sola, i una fallada ja no deixa el lloc en blanc ni esborra el que s'havia escrit.
+- **Missatges sense xarxa:** les eines diuen què ha fallat i les previsualitzacions tornen amb la connexió.
+- **Avís de sessió caducada:** només apareix a qui ha perdut fitxers, mai a les pàgines que no generen res.
+- **Butlletes de la galeria:** un títol llarg ja no queda sota el número, i tots els premis tenen la mateixa lletra, llegible fins i tot amb 10.
+- **Cartell més llegible:** el nom de l'associació i les línies lliures es llegeixen bé en tots els dissenys, i sense títol es diu què falta.
+- **Calendari d'activitats:** cada dia ocupa una línia alineada i les opcions usen el color del tema.
+- **Lletra gran i mòbil:** tocar un camp a l'iPhone ja no amplia la pàgina, i amb la lletra al doble ja no cal arrossegar cap als costats.
+- **Navegar amb el teclat:** el contorn es veu bé a la capçalera en tots els temes, i la capçalera ja no queda en dues línies.
+- **Còpia de seguretat:** inclou els codis d'«Els meus guardats» i els dissenys compartits per enllaç.
 
 ## 3.104.0 — 2026-12-04
 

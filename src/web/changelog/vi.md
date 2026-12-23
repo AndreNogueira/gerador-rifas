@@ -27,6 +27,9 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **API: cửa sổ yêu cầu, khóa idempotency, xác thực miễn phí, và phiếu/nhãn theo lô**.
 - **Trang giới thiệu API** (`/api-publica`, liên kết ở chân trang), giải thích công dụng và liên kết tới tài liệu Swagger, nơi đã có thể yêu cầu khóa.
 - **Mục đã lưu của tôi**: một nút mới lưu mẫu, tệp chữ số và mọi tùy chọn dưới một tên, để dùng lại sau này — mọi thứ chỉ ở trong trình duyệt, không bao giờ trên máy chủ. Cũng có thể yêu cầu một mã (có hiệu lực 90 ngày) để mang các tùy chọn (không phải tệp) sang thiết bị khác.
+- **Khóa API không phải chờ ai:** người xin khóa nhận một mã và tự lấy khóa, chỉ một lần, sau khi được duyệt. Không cần tài khoản hay e-mail.
+- **Hướng dẫn có tác giả và ngày:** mỗi hướng dẫn ghi rõ ai viết và cập nhật khi nào.
+- **Bảng quản trị của chủ trang:** số vé đã tạo theo quy mô, robot được đếm riêng và có cảnh báo khi việc tạo bị lỗi, kể cả khi cơ sở dữ liệu ngừng hoạt động.
 
 ### Đã cải thiện
 - **Hướng dẫn và Trợ giúp hợp nhất** thành một mục.
@@ -40,10 +43,29 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Trang chủ có hình ảnh**: tờ vé đã đánh số, hình công cụ ở từng bước và các thiết kế trong thư viện; nội dung ngắn hơn, giới hạn 30.000 số được nêu đúng và nút cuối trang dễ thấy. Hình ảnh hiển thị theo ngôn ngữ đã chọn (kể cả vé mẫu và hình hiện ra khi chia sẻ liên kết), và có chỗ để chia sẻ lên mạng xã hội và để lại bình luận.
 - **Không còn Microsoft Clarity**: trang không còn dùng công cụ phân tích lượt truy cập này, vốn lưu cookie của bên thứ ba.
 - **Hạt giống bốc thăm**: hướng dẫn, trợ giúp và câu hỏi thường gặp nay khuyên dùng tính ngẫu nhiên công khai của drand thay cho xổ số.
+- **Trang hiện nhanh hơn:** phần đầu trang hiện trong chưa đầy một giây, kể cả khi mạng chậm, và trang không còn nhảy khi đang tải.
+- **Ứng dụng đã cài:** mở thẳng trình tạo bằng ngôn ngữ đã chọn và chạy không cần mạng ngay sau lần truy cập đầu.
+- **Menu "Tạo" hiện rõ trên laptop:** ở đầu trang, ngôn ngữ thành biểu tượng quả địa cầu kèm mã.
+- **Máy tính:** kết quả được làm nổi bật, hiểu các giá trị như "1.500" hay "2 €" và báo khi không hiểu.
+- **Áp phích:** khổ A3 và A2 có cùng bố cục như A4, chữ lớn, tiêu đề dài được chia thành hai dòng.
+- **Nhắc trước khi dùng mẫu:** thư viện và áp phích hỏi lại trước khi đi tiếp với văn bản mẫu khi chưa nhập gì.
+- **API công khai:** hạn mức trong ngày được trả lại khi một lô thất bại, và tài liệu cho phép tải tệp lên, giải thích các lỗi.
+- **Hướng dẫn cho trường học và hội nhóm:** nêu giới hạn 30.000 số, bản cho trường học mở đầu bằng tóm tắt các bước.
 
 ### Đã sửa
 - **Vé trong thư viện theo ngôn ngữ đã chọn**: "Số", "Tên:", "ĐT:" và văn bản mẫu trước đây luôn bằng tiếng Bồ Đào Nha. Các chữ "Đ", "Ď" và "ď" không còn in thành ô vuông. Hình thu nhỏ trong phần chọn mẫu cũng thay đổi theo ngôn ngữ.
 - **Trang web an toàn hơn**: giới hạn mới cho tệp và hình ảnh quá lớn, PDF bị hỏng và quá nhiều yêu cầu. Địa chỉ IP không còn xuất hiện trong nhật ký máy chủ, và trang QR cảnh báo rằng vé sao chép cũng hiển thị cùng mã.
+- **Hai đợt bốc thăm cùng lúc:** mỗi thẻ trình duyệt có công việc riêng và các mẫu không còn lẫn vào nhau.
+- **Tải lại trang:** tiền tố, các số cần bỏ qua, tên và mọi tùy chọn khác đều được giữ.
+- **Mạng rớt giữa chừng:** việc tạo sẽ báo và tự tiếp tục, lỗi không còn làm trang trắng hay xóa nội dung đã nhập.
+- **Thông báo khi mất mạng:** công cụ cho biết điều gì thất bại, và bản xem trước trở lại khi có kết nối.
+- **Thông báo hết phiên:** chỉ hiện với người bị mất tệp, không bao giờ hiện ở trang không tạo gì.
+- **Vé trong thư viện:** tiêu đề dài không còn nằm dưới số, các giải thưởng dùng cùng một kiểu chữ, dễ đọc kể cả khi có 10 giải.
+- **Áp phích dễ đọc hơn:** tên hội và các dòng tự do đọc rõ ở mọi mẫu, khi thiếu tiêu đề sẽ cho biết còn thiếu gì.
+- **Lịch hoạt động:** mỗi ngày một dòng thẳng hàng, các lựa chọn dùng màu của giao diện.
+- **Chữ lớn và điện thoại:** chạm vào ô nhập trên iPhone không còn phóng to trang, chữ gấp đôi cũng không phải kéo ngang.
+- **Điều hướng bằng bàn phím:** đường viền tiêu điểm thấy rõ ở đầu trang với mọi giao diện, đầu trang không còn thành hai dòng.
+- **Bản sao lưu:** gồm các mã của "Mục đã lưu của tôi" và các mẫu chia sẻ qua liên kết.
 
 ## 3.104.0 — 2026-12-04
 
