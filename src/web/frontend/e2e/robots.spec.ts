@@ -47,3 +47,44 @@ test("com o robots.txt respeitado cada página mantém o h1 e o título servidos
     await expect.soft(page.getByTestId("dialogo-texto"), `${caminho}: abriu uma janela`).toHaveCount(0);
   }
 });
+
+// Issue #318: o React escrevia por cima o título servido (em `pt-br`, o de Portugal). A fonte é agora uma só (`/api/titulos`).
+test("depois do JavaScript o título é o servido (pt, pt-br e en) e muda ao navegar", async ({
+  page,
+  request,
+}) => {
+  test.setTimeout(400_000);
+  const mapa = await (await request.get("/sitemap.xml")).text();
+  const paginas = [
+    ...new Set(
+      [...mapa.matchAll(/hreflang="(?:pt-PT|pt|pt-BR|en)" href="([^"]+)"/g)].map(
+        (m) => new URL(m[1] ?? "").pathname,
+      ),
+    ),
+  ];
+  expect(paginas.length).toBe(31 * 3);
+  const decodificar = (s: string) =>
+    s
+      .replace(/&#x27;/g, "'")
+      .replace(/&quot;/g, '"')
+      .replace(/&amp;/g, "&");
+  const diferentes: string[] = [];
+  for (const caminho of paginas) {
+    const html = await (await request.get(caminho)).text();
+    const servido = decodificar(/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? "");
+    const titulos = page.waitForResponse((r) => r.url().endsWith("/api/titulos"));
+    await page.goto(caminho);
+    await titulos;
+    await page.waitForLoadState("networkidle");
+    const final = await page.title();
+    if (final !== servido) diferentes.push(`${caminho}: «${servido}» ≠ «${final}»`);
+  }
+  expect(diferentes).toEqual([]);
+
+  // ao navegar dentro do site o título passa a ser o da página nova (o mesmo que o servidor lhe daria)
+  await page.goto("/pt-br/como-fazer");
+  await page.waitForLoadState("networkidle");
+  const destino = await (await request.get("/pt-br/rifas-para-escolas")).text();
+  await page.getByTestId("indice-escolas").click();
+  await expect(page).toHaveTitle(decodificar(/<title>([^<]*)<\/title>/.exec(destino)?.[1] ?? ""));
+});

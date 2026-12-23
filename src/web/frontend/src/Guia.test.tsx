@@ -29,7 +29,8 @@ describe("guias «como fazer»", () => {
     expect(guia.querySelectorAll("ol > li")).toHaveLength(5);
     // as dicas, sem a lista «Outros guias» (que aparece quando o servidor responde: contá-la fazia o teste depender de quem chegava primeiro)
     expect(guia.querySelectorAll("ul:not(.lista-guias) > li")).toHaveLength(3);
-    expect(within(guia).getByTestId("guia-gerador")).toHaveAttribute("href", "/");
+    expect(within(guia).getByTestId("guia-gerador")).toHaveAttribute("href", "/criar");
+    expect(within(guia).getByTestId("guia-gerador")).toHaveTextContent("Criar as minhas rifas");
     // o título do separador põe-se num efeito, depois de desenhar o guia: esperar por ele em vez de o ler logo (era a causa de um teste instável)
     await waitFor(() => expect(document.title).toContain("Como fazer uma rifa para a escola"));
   });
@@ -41,6 +42,23 @@ describe("guias «como fazer»", () => {
       await within(guia).findByRole("heading", { level: 1, name: "Como numerar os bilhetes de uma rifa" }),
     ).toBeInTheDocument();
     expect(guia.querySelectorAll("ol > li")).toHaveLength(5);
+  });
+
+  it("os marcadores dos passos passam a ligações às ferramentas (issue #315)", async () => {
+    abrir("/rifas-para-escolas");
+    const guia = await screen.findByTestId("guia-escolas");
+    await within(guia).findByRole("heading", { level: 1 });
+    const passo = guia.querySelectorAll("ol.guia-passos > li")[4] as HTMLElement;
+    expect(within(passo).getByRole("link", { name: "Sorteio" })).toHaveAttribute("href", "/sorteio");
+    expect(passo).toHaveTextContent("Use a página «Sorteio».");
+  });
+
+  it("o guia «quantos» mostra a tabela de bilhetes por folha A4 (issue #308)", async () => {
+    abrir("/quantos-bilhetes-de-rifa-fazer");
+    const tabela = await screen.findByTestId("guia-tabela");
+    expect(within(tabela).getAllByRole("columnheader")).toHaveLength(3);
+    expect(within(tabela).getByRole("cell", { name: "189 × 54 (desenho da galeria)" })).toBeInTheDocument();
+    expect(tabela).toHaveTextContent("500 bilhetes a 5 por folha são 100 folhas.");
   });
 
   it("o guia do preçário (por tema, não por público) também tem a sua página", async () => {
