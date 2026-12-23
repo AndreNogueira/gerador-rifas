@@ -272,12 +272,24 @@ export interface PaginaDeTexto {
   aviso: string;
   seccoes: { titulo: string; paragrafos: string[] }[];
 }
+export interface MetodoDoSorteio {
+  titulo: string;
+  intro: string;
+  dados: string;
+  linguagem: string;
+  passos: string[];
+  exemplo: string;
+  codigo: string;
+  ligacao: string;
+}
 export interface GuiaDeTexto {
   titulo: string;
   intro: string;
   passos: { titulo: string; texto: string }[];
   dicas: string[];
   fim: string;
+  /** Só no guia do sorteio: a descrição do método para juntar ao pedido de autorização (#310). */
+  metodo?: MetodoDoSorteio | null;
   data_modificacao: string;
   frase_limite: string;
 }

@@ -356,6 +356,17 @@ def _tool_link(nome: str, lg: str) -> str:
     return f'<p><a href="{_escaped_path(lg, caminho)}">{html.escape(i18n.traduzir(chave, lg))}</a></p>'
 
 
+def _draw_method(g: dict, lg: str) -> str:
+    """«O que entregar à câmara» do guia do sorteio (issue #310), com o codigo e a ligacao que repete o exemplo; vazio nos outros guias."""
+    m = g.get("metodo")
+    if not m:
+        return ""
+    passos = "".join(f"<li>{html.escape(p)}</li>" for p in m["passos"])
+    return (f'<section><h2 id="metodo-do-sorteio">{html.escape(m["titulo"])}</h2><p>{html.escape(m["intro"])}</p><p>{html.escape(m["dados"])}</p>'
+            f'<p>{html.escape(m["linguagem"])}</p><ol>{passos}</ol><p><a href="{html.escape(_escaped_path(lg, "/sorteio"))}{html.escape(m["ligacao"].removeprefix("/sorteio"))}">'
+            f'{html.escape(m["exemplo"])}</a></p><pre>{html.escape(m["codigo"])}</pre></section>')
+
+
 def _body_guide(nome: str) -> Callable[[str], str]:
     def corpo(lg: str) -> str:
         g = guias.guia(nome, lg)
@@ -375,7 +386,7 @@ def _body_guide(nome: str) -> Callable[[str], str]:
         outros = (f'<h2>{html.escape(i18n.traduzir("web_guias_outros", lg))}</h2>{_guide_list(lg, nome)}'
                   f'<p><a href="{_escaped_path(lg, guias.INDICE)}">{html.escape(i18n.traduzir("web_guia_todos", lg))}</a></p>')
         return (f"<h1>{html.escape(g['titulo'])}</h1>{meta_html}{resumo}<p>{html.escape(g['intro'])}</p><ol>{passos}</ol><ul>{dicas}</ul>"
-                f"<p>{html.escape(g['fim'])}</p>{limite_html}{_tool_link(nome, lg)}{outros}{_back_link(lg)}")
+                f"{_draw_method(g, lg)}<p>{html.escape(g['fim'])}</p>{limite_html}{_tool_link(nome, lg)}{outros}{_back_link(lg)}")
     return corpo
 
 

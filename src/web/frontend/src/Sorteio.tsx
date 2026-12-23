@@ -7,6 +7,7 @@ import { useI18n } from "./i18n";
 import { Partilhar } from "./Partilhar";
 import { Back } from "./paginas";
 import { textoDoErro } from "./rede";
+import { Ligacao } from "./rota";
 import { SeletorDesenho } from "./SeletorDesenho";
 import {
   type Intervalo,
@@ -486,7 +487,12 @@ export function Sorteio({ qr }: { qr: boolean }) {
             </>
           )}
         </div>
-        <p className="suave">{t("web_sorteio_como")}</p>
+        <p className="suave">
+          {t("web_sorteio_como")}{" "}
+          <Ligacao para="/sorteio-de-rifa-verificavel" data-testid="sorteio-guia">
+            {t("web_lp_ver_guia")}
+          </Ligacao>
+        </p>
         <Back />
       </section>
     </div>

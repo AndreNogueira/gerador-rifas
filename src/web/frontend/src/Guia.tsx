@@ -103,6 +103,28 @@ export function Guia({ nome, responsavel }: { nome: string; responsavel: string 
                 <li key={d}>{d}</li>
               ))}
             </ul>
+            {guia.metodo && (
+              <section className="guia-metodo" data-testid="guia-metodo">
+                <h2>{guia.metodo.titulo}</h2>
+                <p>{guia.metodo.intro}</p>
+                <p>{guia.metodo.dados}</p>
+                <p>{guia.metodo.linguagem}</p>
+                <ol>
+                  {guia.metodo.passos.map((p) => (
+                    <li key={p}>{p}</li>
+                  ))}
+                </ol>
+                <p>
+                  <Ligacao para={guia.metodo.ligacao} data-testid="guia-metodo-exemplo">
+                    {guia.metodo.exemplo}
+                  </Ligacao>
+                </p>
+                {/* biome-ignore lint/a11y/noNoninteractiveTabindex: a caixa desliza para o lado em ecrãs estreitos e tem de se alcançar com o teclado */}
+                <pre tabIndex={0} dir="ltr">
+                  {guia.metodo.codigo}
+                </pre>
+              </section>
+            )}
             <p>{guia.fim}</p>
             {guia.frase_limite && <p>{guia.frase_limite}</p>}
             <p className="guia-ligacoes">

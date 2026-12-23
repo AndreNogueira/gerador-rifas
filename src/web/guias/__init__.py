@@ -10,7 +10,7 @@ from __future__ import annotations
 from core import ptbr as _ptbr
 
 from ..seo_textos import sobreposto
-from . import associacoes, bombeiros, clubes, comparacao, escolas, exemplo, festas, igrejas, novas, numerar, precario, quantos, sorteio
+from . import associacoes, bombeiros, clubes, comparacao, escolas, exemplo, festas, igrejas, novas, numerar, precario, quantos, sorteio, sorteio_metodo
 
 DADOS = {"escolas": escolas.DADOS, "associacoes": associacoes.DADOS, "clubes": clubes.DADOS, "bombeiros": bombeiros.DADOS, "festas": festas.DADOS, "igrejas": igrejas.DADOS}
 for _nome, _novas in (("escolas", novas.ESCOLAS), ("associacoes", novas.ASSOCIACOES), ("clubes", novas.CLUBES), ("bombeiros", novas.BOMBEIROS), ("festas", novas.FESTAS), ("igrejas", novas.IGREJAS)):
@@ -30,6 +30,8 @@ for _nome in DADOS:
 DADOS["escolas"]["pt-br"]["titulo"] = "Como organizar uma rifa na escola"
 # o mesmo problema: "Exemplo resolvido: a rifa de Natal da escola" nao tem palavra do glossario para trocar
 DADOS["exemplo"]["pt-br"]["titulo"] = "Um caso real de rifa de Natal numa escola"
+# a folha do metodo do sorteio para juntar ao pedido de autorizacao (issue #310): so o guia do sorteio a tem
+sorteio_metodo.METODO["pt-br"] = {**_ptbr.derivar_tudo(sorteio_metodo.METODO["pt"]), "titulo": "O que entregar à prefeitura"}
 N_PASSOS, N_DICAS = 5, 3
 INDICE = "/como-fazer"                                # a pagina que lista todos os guias e liga a cada um (e cada guia liga de volta)
 
@@ -88,4 +90,5 @@ def guia(nome: str, lingua: str = "pt") -> dict:
     ed = lambda chave, valor: sobreposto(f"guia.{nome}.{chave}", lingua) or valor  # noqa: E731
     return {"titulo": ed("titulo", g["titulo"]), "intro": ed("intro", g["intro"]),
             "passos": [{"titulo": ed(f"passo{i}.titulo", p["titulo"]), "texto": ed(f"passo{i}.texto", p["texto"])} for i, p in enumerate(g["passos"], 1)],
-            "dicas": [ed(f"dica{i}", d) for i, d in enumerate(g["dicas"], 1)], "fim": ed("fim", g["fim"])}
+            "dicas": [ed(f"dica{i}", d) for i, d in enumerate(g["dicas"], 1)], "fim": ed("fim", g["fim"]),
+            **({"metodo": sorteio_metodo.metodo(lingua if lingua in sorteio_metodo.METODO else "pt")} if nome == "sorteio" else {})}

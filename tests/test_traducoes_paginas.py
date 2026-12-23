@@ -153,6 +153,8 @@ def test_o_sorteio_diz_sempre_codigo_publico_e_nunca_semente(lingua):
     textos = i18n.TEXTOS[lingua]
     guia = guias.DADOS["sorteio"][lingua]
     corpo_guia = " ".join([guia["intro"], *(f"{a} {b}" for a, b in guia["passos"]), *guia["dicas"]])
+    metodo = guias.guia("sorteio", lingua)["metodo"]
+    corpo_guia += " " + " ".join([metodo[k] for k in ("titulo", "intro", "dados", "linguagem", "exemplo")] + metodo["passos"]).replace("semente-um", "")
     chaves = [k for k in textos if k.startswith("web_sorteio")] + ["tut_f_sorteio_b", "tut_f_premios_b"]
     tudo = [textos[k] for k in chaves] + [corpo_guia] + [f"{q} {r}" for q, r in faq.DADOS[lingua] if "drand" in r]
     assert len(tudo) == len(chaves) + 2

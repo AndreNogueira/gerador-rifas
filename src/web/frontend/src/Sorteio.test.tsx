@@ -260,6 +260,11 @@ describe("página do sorteio (M7)", () => {
     expect(screen.queryByTestId("sorteio-ler-voz")).toBeNull();
   });
 
+  it("liga ao guia, que traz a folha do método para juntar ao pedido de autorização (#310)", async () => {
+    abrir();
+    expect(await screen.findByTestId("sorteio-guia")).toHaveAttribute("href", "/sorteio-de-rifa-verificavel");
+  });
+
   it("B11.4: faz o cartão do vencedor com o prémio e o número já escolhido; sem evento, não há campo de evento", async () => {
     abrir("/sorteio?de=1&ate=100&n=2&s=abc&x=13");
     await screen.findByTestId("sorteio-resultado");

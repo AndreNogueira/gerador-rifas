@@ -25,6 +25,8 @@ sorteio.sortear(1, 500, 4, "Lotaria 2026-12-24 12 34 45", ((13, 13), (100, 110))
 
 Os mesmos vetores estão em `tests/test_sorteio.py` (Python) e `src/web/frontend/src/sorteador.test.ts` (TypeScript): se um mudar, o outro tem de mudar; é assim que se garante que o site e a referência dão o mesmo.
 
+A mesma descrição, em 22 línguas e com o código Python que corre sozinho, está na secção «O que entregar à câmara» do guia `/sorteio-de-rifa-verificavel` (`src/web/guias/sorteio_metodo.py`, issue #310), para juntar ao pedido de autorização. A exigência só foi confirmada em [Lisboa](https://servicos.lisboa.pt/pedidos/detalhe/jogos-de-fortuna-ou-azar-autorizacao-de-exploracao) (visto em 2026-12-23): linguagem de programação, algoritmo e, se subsistirem dúvidas, uma simulação. O texto nunca diz que a câmara aceita.
+
 ## A semente é o que torna o sorteio honesto
 
 O algoritmo é público, por isso **quem escolhe a semente controla o resultado**. Para ninguém poder escolher uma semente que lhe dê um número favorável, a semente tem de ser algo que:

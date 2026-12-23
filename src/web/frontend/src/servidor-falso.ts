@@ -40,8 +40,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_sorteio_sortear: "Sortear",
     web_sorteio_resultado: "Números sorteados, pela ordem em que saíram",
     web_sorteio_drand: "Obter o código do drand",
-    web_sorteio_drand_erro:
-      "Não foi possível obter o código do drand. Tente outra vez ou escreva um à mão.",
+    web_sorteio_drand_erro: "Não foi possível obter o código do drand. Tente outra vez ou escreva um à mão.",
     web_sorteio_como: "Para verificar, repita o sorteio com os mesmos dados.",
     web_sorteio_ler_voz: "Ler em voz alta",
     web_sorteio_partilhar: "Partilhar resultado",
@@ -887,6 +886,19 @@ export class ServidorFalso {
         passos: [1, 2, 3, 4, 5].map((n) => ({ titulo: `Passo ${n}`, texto: `O texto do passo ${n}.` })),
         dicas: ["Dica 1", "Dica 2", "Dica 3"],
         fim: "O serviço é gratuito.",
+        metodo:
+          nome === "sorteio"
+            ? {
+                titulo: "O que entregar à câmara",
+                intro: "Esta exigência só foi confirmada em Lisboa.",
+                dados: "Junte os dados do seu sorteio.",
+                linguagem: "Linguagem de programação: TypeScript.",
+                passos: ["Um.", "Dois.", "Três.", "Quatro."],
+                exemplo: "Saem, por esta ordem: 29, 38, 74.",
+                codigo: 'print(sortear(1, 100, 3, "semente-um"))',
+                ligacao: "/sorteio?de=1&ate=100&n=3&s=semente-um",
+              }
+            : null,
         data_modificacao: "2026-11-27",
         frase_limite: "",
       });
