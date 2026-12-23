@@ -247,6 +247,7 @@ T = {
     "web_sorteio_sortear": "Sorteja",
     "web_sorteio_resultado": "Números sortejats, per ordre de sortida",
     "web_sorteio_drand": "Obtén el codi de drand",
+    "web_sorteio_drand_aviso": "El botó de drand connecta el vostre navegador amb api.drand.sh, un servei extern, que rep la vostra adreça IP.",
     "web_sorteio_drand_erro": "No s'ha pogut obtenir el codi de drand. Torneu-ho a provar o escriviu-ne un a mà.",
     "web_sorteio_como": "Per verificar-ho, repetiu el sorteig amb les mateixes dades (feu servir l'enllaç). Mètode: s'ordenen els números possibles; per a cada posició i, el SHA-256 de «codi:i:j» tria una de les posicions restants i l'intercanvia amb la posició i; les primeres posicions són les guanyadores.",
     "web_sorteio_ler_voz": "Llegeix en veu alta",

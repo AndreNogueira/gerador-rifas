@@ -61,6 +61,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_sorteio_sortear: "Sortear",
     web_sorteio_resultado: "Números sorteados, pela ordem em que saíram",
     web_sorteio_drand: "Obter o código do drand",
+    web_sorteio_drand_aviso:
+      "O botão do drand liga o seu browser a api.drand.sh, um serviço externo, que recebe o seu endereço IP.",
     web_sorteio_drand_erro: "Não foi possível obter o código do drand. Tente outra vez ou escreva um à mão.",
     web_sorteio_como: "Para verificar, repita o sorteio com os mesmos dados.",
     web_sorteio_ler_voz: "Ler em voz alta",

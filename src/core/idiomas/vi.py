@@ -247,6 +247,7 @@ T = {
     "web_sorteio_sortear": "Bốc thăm",
     "web_sorteio_resultado": "Các số được bốc, theo thứ tự xuất hiện",
     "web_sorteio_drand": "Lấy mã từ drand",
+    "web_sorteio_drand_aviso": "Nút drand kết nối trình duyệt của bạn với api.drand.sh, một dịch vụ bên ngoài, dịch vụ này nhận địa chỉ IP của bạn.",
     "web_sorteio_drand_erro": "Không lấy được mã từ drand. Hãy thử lại hoặc tự nhập một mã.",
     "web_sorteio_como": "Để kiểm chứng, hãy lặp lại lần bốc thăm với cùng dữ liệu (dùng liên kết). Phương pháp: các số có thể được sắp xếp; với mỗi vị trí i, SHA-256 của “mã:i:j” chọn một trong các vị trí còn lại và hoán đổi với vị trí i; các vị trí đầu tiên là người thắng.",
     "web_sorteio_ler_voz": "Đọc to",

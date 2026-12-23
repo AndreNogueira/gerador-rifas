@@ -247,6 +247,7 @@ T = {
     "web_sorteio_sortear": "Undi",
     "web_sorteio_resultado": "Nomor yang terundi, sesuai urutan keluar",
     "web_sorteio_drand": "Ambil kode dari drand",
+    "web_sorteio_drand_aviso": "Tombol drand menghubungkan browser Anda ke api.drand.sh, layanan eksternal, yang menerima alamat IP Anda.",
     "web_sorteio_drand_erro": "Kode tidak dapat diambil dari drand. Coba lagi atau tulis sendiri.",
     "web_sorteio_como": "Untuk memverifikasi, ulangi pengundian dengan data yang sama (gunakan tautan). Metode: nomor yang mungkin diurutkan; untuk setiap posisi i, SHA-256 dari “kode:i:j” memilih salah satu posisi yang tersisa dan menukarnya dengan posisi i; posisi pertama adalah pemenang.",
     "web_sorteio_ler_voz": "Baca dengan suara keras",

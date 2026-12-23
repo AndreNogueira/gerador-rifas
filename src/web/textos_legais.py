@@ -15,7 +15,7 @@ from functools import lru_cache
 
 from core import i18n
 
-from . import config, legal_anuncios, legal_icones, legal_medicoes, legal_opiniao, legal_partilhas, legal_preferencias
+from . import config, legal_anuncios, legal_conservacao, legal_icones, legal_medicoes, legal_opiniao, legal_partilhas, legal_preferencias
 
 NOMES = ("termos", "privacidade", "contacto")
 
@@ -71,6 +71,8 @@ def pagina(nome: str, lingua: str = "pt") -> dict:
     for s in saida["seccoes"]:
         s["paragrafos"] = [p.format_map(valores) for p in s["paragrafos"]]
     saida["ligacoes"] = _ligacoes_de_contacto(lingua) if nome == "contacto" and not config.contacto_email() else []
+    if nome == "privacidade":                                           # os prazos, as copias e o drand: sempre, antes das outras (conta com a ordem do texto de base)
+        legal_conservacao.aplicar(saida, lingua if lingua in legal_conservacao.TEXTOS else "pt")
     if nome == "privacidade":                                           # os cookies das preferencias (lingua, tema, modo): sempre, antes dos anuncios
         legal_preferencias.aplicar(saida, lingua if lingua in legal_preferencias.TEXTOS else "pt")
     if nome == "privacidade" and config.adsense_cliente():           # com anuncios o texto «sem anuncios» deixava de ser verdade
