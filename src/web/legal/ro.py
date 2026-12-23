@@ -4,9 +4,9 @@ FRASES = {
     "responsavel_sem": "Serviciul este administrat de autorul său, persoana care îl pune la dispoziție online.",
     "contacto_com": "Ne puteți contacta la {email}.",
     "contacto_sem": "Momentan nu există un contact public.",
-    "contacto_pagina_com": "Pentru întrebări, erori sau sugestii, scrieți la {email}.",
-    "contacto_pagina_sem": "Momentan nu există un contact public. Reveniți pe această pagină mai târziu.",
-    "atualizado": "22 decembrie 2026",
+    "contacto_pagina_com": "Pentru întrebări, erori sau sugestii, scrieți la {email}. Reprezentați o asociație, o primărie sau o tipografie? Scrieți-ne și dumneavoastră.",
+    "contacto_pagina_sem": "Momentan nu există un contact public. Puteți lăsa un comentariu pe site; comentariile sunt publice, așa că nu scrieți acolo date de contact.",
+    "atualizado": "23 decembrie 2026",
 }
 
 AVISO = ("Versiune provizorie, de revizuit cu sprijin juridic. Dacă ceva de aici diferă de ceea ce face serviciul, cereți-ne să corectăm. "
@@ -18,8 +18,7 @@ TEXTOS = {
         "aviso": AVISO,
         "seccoes": [
             {"titulo": "Ce este acest serviciu",
-             "paragrafos": ["Generatorul de bilete creează, dintr-un șablon PDF, biletele numerotate ale unei tombole, gata de tipărit. Atât face: nu vinde bilete, "
-                            "nu primește bani, nu păstrează liste de participanți și nu face extrageri cu valoare legală.",
+             "paragrafos": ["Generatorul de bilete creează bilete numerotate și alte materiale pentru serbări și strângeri de fonduri, precum liste de prețuri, bonuri, etichete, afișe și calendare. Are și o pagină pentru extragerea de numere. Nu vinde bilete, nu primește banii tombolei și nu păstrează liste de participanți. Extragerea nu are, în sine, valoare legală.",
                             "{responsavel}"]},
             {"titulo": "Cine organizează tombola răspunde de ea",
              "paragrafos": ["Tombolele, loteriile și extragerile sunt supuse unor reguli legale (de exemplu, autorizații ale primăriei și reguli pentru asociații) care diferă de la caz la caz. "

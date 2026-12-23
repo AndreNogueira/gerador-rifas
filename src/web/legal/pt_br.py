@@ -8,6 +8,8 @@ from . import pt
 FRASES = ptbr.derivar_tudo(pt.FRASES)
 AVISO = ptbr.derivar(pt.AVISO)
 TEXTOS = ptbr.derivar_tudo(pt.TEXTOS)
+# no Brasil é a prefeitura («uma câmara» sozinha não está no glossário, que só troca «câmara municipal»)
+FRASES["contacto_pagina_com"] = FRASES["contacto_pagina_com"].replace("uma câmara", "uma prefeitura")
 
 # as rifas e os sorteios: no Brasil as regras são federais e locais e podem ser mais restritivas; o serviço não afirma nada, remete para a autoridade competente
 _REGRAS_ANTES = "As rifas, as tômbolas e os sorteios estão sujeitos a regras legais"

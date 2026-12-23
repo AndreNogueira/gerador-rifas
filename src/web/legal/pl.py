@@ -4,9 +4,9 @@ FRASES = {
     "responsavel_sem": "Serwis prowadzi jego autor, osoba, która udostępnia go w internecie.",
     "contacto_com": "Możesz się z nami skontaktować pod adresem {email}.",
     "contacto_sem": "Na razie nie ma publicznego kontaktu.",
-    "contacto_pagina_com": "W razie pytań, błędów lub sugestii napisz na {email}.",
-    "contacto_pagina_sem": "Na razie nie ma publicznego kontaktu. Wróć na tę stronę później.",
-    "atualizado": "22 grudnia 2026",
+    "contacto_pagina_com": "W razie pytań, błędów lub sugestii napisz na {email}. Reprezentujesz stowarzyszenie, urząd gminy lub drukarnię? Napisz do nas również.",
+    "contacto_pagina_sem": "Na razie nie ma publicznego kontaktu. Możesz zostawić komentarz na stronie; komentarze są publiczne, więc nie wpisuj tam danych kontaktowych.",
+    "atualizado": "23 grudnia 2026",
 }
 
 AVISO = ("Wersja tymczasowa, do sprawdzenia z pomocą prawną. Jeśli coś tutaj różni się od tego, co robi serwis, poproś nas o poprawkę. "
@@ -18,8 +18,7 @@ TEXTOS = {
         "aviso": AVISO,
         "seccoes": [
             {"titulo": "Czym jest ten serwis",
-             "paragrafos": ["Generator losów tworzy z szablonu PDF ponumerowane losy loterii, gotowe do wydruku. Robi tylko to: nie sprzedaje losów, "
-                            "nie przyjmuje pieniędzy, nie przechowuje list uczestników i nie przeprowadza losowań o skutku prawnym.",
+             "paragrafos": ["Generator losów tworzy ponumerowane losy i inne materiały na festyny i zbiórki, takie jak cenniki, bony, etykiety, plakaty i kalendarze. Ma też stronę do losowania liczb. Nie sprzedaje losów, nie przyjmuje pieniędzy z loterii i nie przechowuje list uczestników. Losowanie samo w sobie nie ma skutku prawnego.",
                             "{responsavel}"]},
             {"titulo": "Organizator loterii za nią odpowiada",
              "paragrafos": ["Loterie, tombole i losowania podlegają przepisom prawa (na przykład zezwoleniom urzędu gminy i zasadom dla stowarzyszeń), które zależą od przypadku. "

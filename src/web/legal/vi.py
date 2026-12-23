@@ -4,9 +4,9 @@ FRASES = {
     "responsavel_sem": "Dịch vụ do chính tác giả vận hành, người đưa nó lên mạng.",
     "contacto_com": "Bạn có thể liên hệ với chúng tôi tại {email}.",
     "contacto_sem": "Hiện chưa có thông tin liên hệ công khai.",
-    "contacto_pagina_com": "Nếu có câu hỏi, lỗi hoặc góp ý, hãy viết đến {email}.",
-    "contacto_pagina_sem": "Hiện chưa có thông tin liên hệ công khai. Vui lòng quay lại trang này sau.",
-    "atualizado": "22 tháng 12 năm 2026",
+    "contacto_pagina_com": "Nếu có câu hỏi, lỗi hoặc góp ý, hãy viết đến {email}. Bạn đại diện cho một hội, chính quyền địa phương hay nhà in? Hãy viết cho chúng tôi.",
+    "contacto_pagina_sem": "Hiện chưa có thông tin liên hệ công khai. Bạn có thể để lại bình luận trên trang; bình luận là công khai, nên đừng ghi thông tin liên hệ vào đó.",
+    "atualizado": "23 tháng 12 năm 2026",
 }
 
 AVISO = ("Phiên bản tạm thời, cần được xem xét lại với sự hỗ trợ pháp lý. Nếu có điều gì ở đây khác với những gì dịch vụ làm, xin hãy báo để chúng tôi sửa. "
@@ -18,8 +18,7 @@ TEXTOS = {
         "aviso": AVISO,
         "seccoes": [
             {"titulo": "Dịch vụ này là gì",
-             "paragrafos": ["Trình tạo vé số tạo, từ một mẫu PDF, các vé bốc thăm có đánh số sẵn sàng để in. Chỉ có vậy: dịch vụ không bán vé, "
-                            "không nhận tiền, không lưu danh sách người tham gia và không tổ chức bốc thăm có giá trị pháp lý.",
+             "paragrafos": ["Trình tạo vé số tạo vé có đánh số và các tài liệu khác cho lễ hội và gây quỹ, như bảng giá, phiếu đổi, nhãn, áp phích và lịch. Ngoài ra còn có một trang để bốc số. Dịch vụ không bán vé, không nhận tiền bốc thăm và không lưu danh sách người tham gia. Bản thân việc bốc thăm không có giá trị pháp lý.",
                             "{responsavel}"]},
             {"titulo": "Người tổ chức bốc thăm chịu trách nhiệm về việc đó",
              "paragrafos": ["Các cuộc bốc thăm, xổ số từ thiện và rút thăm chịu sự điều chỉnh của quy định pháp luật (ví dụ giấy phép của chính quyền địa phương và quy định dành cho hội nhóm) và khác nhau "

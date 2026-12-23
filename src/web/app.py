@@ -159,10 +159,16 @@ class SeccaoTexto(BaseModel):
     paragrafos: list[str]
 
 
+class LigacaoTexto(BaseModel):
+    para: str
+    texto: str
+
+
 class PaginaTexto(BaseModel):
     titulo: str
     aviso: str
     seccoes: list[SeccaoTexto]
+    ligacoes: list[LigacaoTexto] = []
 
 
 class PassoGuia(BaseModel):

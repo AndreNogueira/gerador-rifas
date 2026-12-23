@@ -159,10 +159,14 @@ export function About({
   versao,
   responsavel,
   contacto,
+  donativos,
+  publicidade,
 }: {
   versao: string;
   responsavel: string;
   contacto: boolean;
+  donativos: boolean;
+  publicidade: boolean;
 }) {
   const { t } = useI18n();
   const app = t("app_nome");
@@ -174,6 +178,9 @@ export function About({
   // «Quem o faz» logo a seguir ao subtítulo, e só com RESPONSAVEL configurado no servidor (o mesmo nome dos Termos/Privacidade: nunca
   // inventado nem vindo do código)
   const paragrafos = responsavel ? [t("web_sobre_quem", { app, nome: responsavel }), ...base] : base;
+  // como o serviço se paga: só o que está ligado no servidor (as mesmas frases de `textos_legais.financiamento`)
+  if (donativos) paragrafos.push(t("web_sobre_donativos"));
+  if (publicidade) paragrafos.push(t("web_sobre_publicidade"));
   return (
     <div className="pagina">
       <section className="cartao sobre">

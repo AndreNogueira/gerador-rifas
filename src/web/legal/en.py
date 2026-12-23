@@ -4,9 +4,9 @@ FRASES = {
     "responsavel_sem": "The service is run by its author, the person who makes it available online.",
     "contacto_com": "You can contact us at {email}.",
     "contacto_sem": "There is no public contact at the moment.",
-    "contacto_pagina_com": "For questions, errors or suggestions, write to {email}.",
-    "contacto_pagina_sem": "There is no public contact at the moment. Please come back to this page later.",
-    "atualizado": "December 22, 2026",
+    "contacto_pagina_com": "For questions, errors or suggestions, write to {email}. Do you represent an association, a town council or a print shop? Write to us too.",
+    "contacto_pagina_sem": "There is no public contact at the moment. You can leave a comment on the site; comments are public, so do not write contact details there.",
+    "atualizado": "December 23, 2026",
 }
 
 AVISO = ("Provisional version, to be reviewed with legal support. If anything here differs from what the service does, please ask us to correct it. "
@@ -18,8 +18,7 @@ TEXTOS = {
         "aviso": AVISO,
         "seccoes": [
             {"titulo": "What this service is",
-             "paragrafos": ["The Raffle Generator creates, from a PDF template, numbered raffle tickets ready to print. That is all it does: it does not sell tickets, "
-                            "receive money, keep lists of participants or run draws with legal value.",
+             "paragrafos": ["The Raffle Generator creates numbered tickets and other materials for parties and fundraisers, such as price lists, vouchers, labels, posters and calendars. It also has a page for drawing numbers. It does not sell tickets, does not receive the raffle money and does not keep lists of participants. The draw has no legal value on its own.",
                             "{responsavel}"]},
             {"titulo": "Whoever organizes the raffle is responsible for it",
              "paragrafos": ["Raffles, tombolas and draws are subject to legal rules (for example, licenses from the town council and rules for associations) that vary "

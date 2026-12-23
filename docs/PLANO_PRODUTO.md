@@ -2,6 +2,12 @@
 
 Escrito para o dono do projeto. Os números de preços são **hipóteses para testar**, não factos; o que foi confirmado na internet leva a fonte, e o que **não** foi confirmado está marcado com «⚠ confirmar».
 
+## Decisão do dono (2026-12-22): em 2027, só donativo
+
+Em 2027 **não há preço**: o serviço é gratuito e há só um donativo (#367). O que abaixo fala de cobrar (packs, preços, planos pagos) fica como hipótese para depois, sem data.
+Nos textos do site: não se anuncia um plano de vir a cobrar nem se promete «gratuito para sempre»; a frase dos donativos só aparece com `DONATIVO_URL` e a da publicidade só com
+`ADSENSE_CLIENTE` (`textos_legais.financiamento`); os Termos continuam a dizer que, se um dia passar a ser pago, isso é avisado antes de cobrar.
+
 ## 1. Ponto de partida
 
 - **O que existe:** uma webapp pública e sem contas que gera as rifas numeradas a partir de um template do Canva (template + algarismos → pré-visualização → PDF/ZIP), em 18 línguas e 14 temas, com painel de métricas (`/admin`), e a app Windows com o mesmo motor.

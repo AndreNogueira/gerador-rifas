@@ -27,6 +27,7 @@ def _caso(original: str, novo: str) -> str:
 
 # ------------------------------------------------------------------ (1) frases fixas
 FRASES = [
+    (r"pagar o alojamento", "pagar a hospedagem"),
     (r"ligação à internet", "conexão com a internet"),
     (r"verifique a ligação", "verifique a conexão"),
     (r"ligação copiada", "link copiado"),

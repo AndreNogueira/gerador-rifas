@@ -49,6 +49,15 @@ describe("rodapé e páginas de texto", () => {
     expect(screen.getByRole("link", { name: "Contacto" })).toBeInTheDocument();
   });
 
+  it("sem e-mail, o Contacto liga a uma via que funciona (#354)", async () => {
+    window.history.pushState(null, "", "/contacto");
+    abrir();
+    const pagina = await screen.findByTestId("pagina-contacto");
+    await waitFor(() =>
+      expect(pagina.querySelector('a[href="/opiniao"]')).toHaveTextContent("Deixar um comentário"),
+    );
+  });
+
   it("os Termos abrem com o texto do servidor, o aviso de versão provisória e o título do separador", async () => {
     abrir();
     await userEvent.click(await screen.findByRole("link", { name: "Termos" }));

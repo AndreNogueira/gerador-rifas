@@ -4,9 +4,9 @@ FRASES = {
     "responsavel_sem": "Layanan ini dikelola oleh pembuatnya, orang yang menyediakannya secara daring.",
     "contacto_com": "Anda dapat menghubungi kami di {email}.",
     "contacto_sem": "Saat ini belum ada kontak publik.",
-    "contacto_pagina_com": "Untuk pertanyaan, kesalahan atau saran, tulis ke {email}.",
-    "contacto_pagina_sem": "Saat ini belum ada kontak publik. Silakan kembali ke halaman ini nanti.",
-    "atualizado": "22 Desember 2026",
+    "contacto_pagina_com": "Untuk pertanyaan, kesalahan atau saran, tulis ke {email}. Anda mewakili perkumpulan, pemerintah daerah, atau percetakan? Silakan tulis kepada kami juga.",
+    "contacto_pagina_sem": "Saat ini belum ada kontak publik. Anda bisa meninggalkan komentar di situs; komentar bersifat publik, jadi jangan menulis data kontak di sana.",
+    "atualizado": "23 Desember 2026",
 }
 
 AVISO = ("Versi sementara, yang masih perlu ditinjau dengan dukungan hukum. Jika ada yang di sini berbeda dari yang dilakukan layanan, mohon beri tahu kami agar kami perbaiki. "
@@ -18,8 +18,7 @@ TEXTOS = {
         "aviso": AVISO,
         "seccoes": [
             {"titulo": "Layanan apa ini",
-             "paragrafos": ["Pembuat Undian membuat, dari templat PDF, tiket undian bernomor yang siap dicetak. Hanya itu yang dilakukannya: layanan ini tidak menjual tiket, "
-                            "tidak menerima uang, tidak menyimpan daftar peserta dan tidak menyelenggarakan pengundian yang bernilai hukum.",
+             "paragrafos": ["Pembuat Undian membuat tiket bernomor dan bahan lain untuk pesta dan penggalangan dana, seperti daftar harga, voucer, label, poster dan kalender. Ada juga halaman untuk mengundi nomor. Layanan ini tidak menjual tiket, tidak menerima uang undian dan tidak menyimpan daftar peserta. Pengundian itu sendiri tidak bernilai hukum.",
                             "{responsavel}"]},
             {"titulo": "Penyelenggara undian bertanggung jawab atasnya",
              "paragrafos": ["Undian, tombola dan pengundian tunduk pada aturan hukum (misalnya izin dari pemerintah daerah dan aturan untuk organisasi) yang berbeda-beda "

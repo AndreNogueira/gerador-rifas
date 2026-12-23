@@ -4,9 +4,9 @@ FRASES = {
     "responsavel_sem": "Službu provozuje její autor, osoba, která ji nabízí online.",
     "contacto_com": "Můžete nás kontaktovat na {email}.",
     "contacto_sem": "Zatím není k dispozici veřejný kontakt.",
-    "contacto_pagina_com": "S dotazy, chybami nebo návrhy pište na {email}.",
-    "contacto_pagina_sem": "Zatím není k dispozici veřejný kontakt. Vraťte se na tuto stránku později.",
-    "atualizado": "22. prosince 2026",
+    "contacto_pagina_com": "S dotazy, chybami nebo návrhy pište na {email}. Zastupujete spolek, obecní úřad nebo tiskárnu? Napište nám také.",
+    "contacto_pagina_sem": "Zatím není k dispozici veřejný kontakt. Na webu můžete zanechat komentář; komentáře jsou veřejné, takže do nich nepište kontaktní údaje.",
+    "atualizado": "23. prosince 2026",
 }
 
 AVISO = ("Předběžná verze, kterou je třeba zkontrolovat s právní pomocí. Pokud se zde něco liší od toho, co služba dělá, požádejte nás o opravu. "
@@ -18,8 +18,7 @@ TEXTOS = {
         "aviso": AVISO,
         "seccoes": [
             {"titulo": "Co tato služba je",
-             "paragrafos": ["Generátor losů vytvoří z šablony PDF očíslované losy tomboly připravené k tisku. Nic víc: neprodává losy, "
-                            "nepřijímá peníze, neukládá seznamy účastníků a neprovádí losování s právní platností.",
+             "paragrafos": ["Generátor losů vytváří očíslované losy a další materiály pro slavnosti a sbírky, například ceníky, poukázky, štítky, plakáty a kalendáře. Má také stránku pro losování čísel. Neprodává losy, nepřijímá peníze z tomboly a neukládá seznamy účastníků. Losování samo o sobě nemá právní platnost.",
                             "{responsavel}"]},
             {"titulo": "Za tombolu odpovídá ten, kdo ji pořádá",
              "paragrafos": ["Tomboly, loterie a losování podléhají zákonným pravidlům (například povolením obce a pravidlům pro spolky), která se liší podle případu. "

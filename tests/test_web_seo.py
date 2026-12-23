@@ -38,6 +38,7 @@ def cliente(tmp_path):
 @pytest.fixture
 def publico(cliente, monkeypatch):
     monkeypatch.setenv("PUBLIC_URL", URL)
+    monkeypatch.setenv("CONTACTO_EMAIL", "ola@exemplo.pt")        # sem e-mail o /contacto não se indexa (#354, test_web_paginas)
     return cliente
 
 

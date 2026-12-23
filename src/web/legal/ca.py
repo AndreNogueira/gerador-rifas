@@ -4,9 +4,9 @@ FRASES = {
     "responsavel_sem": "El servei el gestiona el seu autor, la persona que el posa en línia.",
     "contacto_com": "Podeu contactar-nos a {email}.",
     "contacto_sem": "De moment no hi ha cap contacte públic.",
-    "contacto_pagina_com": "Per a dubtes, errors o suggeriments, escriviu a {email}.",
-    "contacto_pagina_sem": "De moment no hi ha cap contacte públic. Torneu a visitar aquesta pàgina més endavant.",
-    "atualizado": "22 de desembre de 2026",
+    "contacto_pagina_com": "Per a dubtes, errors o suggeriments, escriviu a {email}. Representeu una associació, un ajuntament o una impremta? Escriviu-nos també.",
+    "contacto_pagina_sem": "De moment no hi ha cap contacte públic. Podeu deixar un comentari al lloc; els comentaris són públics, o sigui que no hi escriviu dades de contacte.",
+    "atualizado": "23 de desembre de 2026",
 }
 
 AVISO = ("Versió provisional, pendent de revisar amb suport jurídic. Si alguna cosa d'aquí difereix del que fa el servei, demaneu-nos que ho corregim. "
@@ -18,8 +18,7 @@ TEXTOS = {
         "aviso": AVISO,
         "seccoes": [
             {"titulo": "Què és aquest servei",
-             "paragrafos": ["El Generador de Rifes crea, a partir d'una plantilla en PDF, butlletes de rifa numerades llestes per imprimir. Fa només això: no ven butlletes, "
-                            "no rep diners, no guarda llistes de participants ni fa sortejos amb valor legal.",
+             "paragrafos": ["El Generador de Rifes crea butlletes numerades i altres materials per a festes i recaptacions, com ara llistes de preus, vals, etiquetes, cartells i calendaris. També té una pàgina per sortejar números. No ven butlletes, no rep els diners de la rifa i no guarda llistes de participants. El sorteig no té, per si sol, valor legal.",
                             "{responsavel}"]},
             {"titulo": "Qui organitza la rifa n'és responsable",
              "paragrafos": ["Les rifes, les tómboles i els sortejos estan subjectes a normes legals (per exemple, llicències de l'ajuntament i regles per a associacions) que varien "

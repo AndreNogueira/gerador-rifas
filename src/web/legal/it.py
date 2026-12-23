@@ -4,9 +4,9 @@ FRASES = {
     "responsavel_sem": "Il servizio è gestito dal suo autore, la persona che lo rende disponibile online.",
     "contacto_com": "Può contattarci a {email}.",
     "contacto_sem": "Al momento non c'è un contatto pubblico.",
-    "contacto_pagina_com": "Per dubbi, errori o suggerimenti scriva a {email}.",
-    "contacto_pagina_sem": "Al momento non c'è un contatto pubblico. Torni su questa pagina più tardi.",
-    "atualizado": "22 dicembre 2026",
+    "contacto_pagina_com": "Per dubbi, errori o suggerimenti scriva a {email}. Rappresenta un'associazione, un comune o una tipografia? Scriva anche a noi.",
+    "contacto_pagina_sem": "Al momento non c'è un contatto pubblico. Può lasciare un commento sul sito; i commenti sono pubblici, quindi non vi scriva i suoi recapiti.",
+    "atualizado": "23 dicembre 2026",
 }
 
 AVISO = ("Versione provvisoria, da rivedere con supporto legale. Se qualcosa qui differisce da ciò che fa il servizio, ci chieda di correggerlo. "
@@ -18,8 +18,7 @@ TEXTOS = {
         "aviso": AVISO,
         "seccoes": [
             {"titulo": "Che cos'è questo servizio",
-             "paragrafos": ["Il Generatore di rifle crea, a partire da un modello PDF, i biglietti numerati di una lotteria pronti da stampare. Fa solo questo: non vende biglietti, "
-                            "non riceve denaro, non conserva elenchi di partecipanti e non fa estrazioni con valore legale.",
+             "paragrafos": ["Il Generatore di rifle crea biglietti numerati e altri materiali per feste e raccolte fondi, come listini, buoni, etichette, manifesti e calendari. Ha anche una pagina per estrarre numeri. Non vende biglietti, non riceve il denaro della lotteria e non conserva elenchi di partecipanti. L'estrazione non ha, di per sé, valore legale.",
                             "{responsavel}"]},
             {"titulo": "Chi organizza la lotteria ne è responsabile",
              "paragrafos": ["Lotterie, tombole ed estrazioni sono soggette a norme di legge (per esempio autorizzazioni del comune e regole per le associazioni) che variano caso per caso. "

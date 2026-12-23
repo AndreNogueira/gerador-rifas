@@ -10,9 +10,9 @@ FRASES = {
     "responsavel_sem": "O serviço é gerido pelo seu autor, a pessoa que o disponibiliza em linha.",
     "contacto_com": "Pode contactar-nos em {email}.",
     "contacto_sem": "De momento não há um contacto público.",
-    "contacto_pagina_com": "Para dúvidas, erros ou sugestões, escreva para {email}.",
-    "contacto_pagina_sem": "De momento não há um contacto público. Volte a esta página mais tarde.",
-    "atualizado": "22 de dezembro de 2026",
+    "contacto_pagina_com": "Para dúvidas, erros ou sugestões, escreva para {email}. Representa uma associação, uma câmara ou uma gráfica? Escreva-nos também.",
+    "contacto_pagina_sem": "De momento não há um contacto público. Pode deixar um comentário no site; os comentários são públicos, por isso não escreva lá dados de contacto.",
+    "atualizado": "23 de dezembro de 2026",
 }
 
 AVISO = "Versão provisória, por rever com apoio jurídico. Se algo aqui for diferente do que o serviço faz, o que vale é pedir-nos que o corrijamos."
@@ -23,8 +23,7 @@ TEXTOS = {
         "aviso": AVISO,
         "seccoes": [
             {"titulo": "O que é este serviço",
-             "paragrafos": ["O Gerador de Rifas cria, a partir de um template em PDF, os bilhetes de uma rifa numerados e prontos a imprimir. "
-                            "Faz só isso: não vende bilhetes, não recebe dinheiro, não guarda listas de participantes e não faz sorteios com valor legal.",
+             "paragrafos": ["O Gerador de Rifas cria bilhetes numerados e outros materiais para festas e angariações, como preçários, vales, etiquetas, cartazes e calendários. Tem também uma página para sortear números. Não vende bilhetes, não recebe o dinheiro da rifa e não guarda listas de participantes. O sorteio não tem, por si só, valor legal.",
                             "{responsavel}"]},
             {"titulo": "Quem organiza a rifa é responsável por ela",
              "paragrafos": ["As rifas, as tômbolas e os sorteios estão sujeitos a regras legais (por exemplo, licenças da câmara municipal e regras para "

@@ -271,6 +271,7 @@ export interface PaginaDeTexto {
   titulo: string;
   aviso: string;
   seccoes: { titulo: string; paragrafos: string[] }[];
+  ligacoes: { para: string; texto: string }[];
 }
 export interface GuiaDeTexto {
   titulo: string;

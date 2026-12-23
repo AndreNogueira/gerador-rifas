@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
@@ -563,6 +563,17 @@ describe("páginas", () => {
     const corpo = await screen.findByTestId("sobre-corpo");
     await waitFor(() => expect(corpo).toHaveTextContent("Nome de Teste"));
     expect(corpo.querySelectorAll("p")).toHaveLength(4); // os 3 de sempre + «quem o faz»
+  });
+
+  it("o «Acerca de» só fala de donativos e de publicidade quando estão ligados (#349)", async () => {
+    window.history.pushState(null, "", "/sobre");
+    abrir();
+    expect(await screen.findByTestId("sobre-corpo")).not.toHaveTextContent(/donativos|publicidade/);
+    cleanup();
+    servidor.donativoUrl = "https://exemplo.pt/doar";
+    abrir();
+    await waitFor(() => expect(t("sobre-corpo")).toHaveTextContent("O serviço vive de donativos."));
+    expect(t("sobre-corpo")).not.toHaveTextContent("publicidade");
   });
 
   it("a página «API» explica a API pública v1 e liga ao Swagger real (issue #242)", async () => {

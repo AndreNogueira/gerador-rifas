@@ -257,6 +257,7 @@ def _body_about(lg: str) -> str:
     # RESPONSAVEL configurado (o mesmo nome dos Termos/Privacidade/Contacto; issue #219, retoma o PR #184 perdido em release/4.0.0)
     if nome:
         paragrafos.insert(0, i18n.traduzir("web_sobre_quem", lg, app=_app_name(lg), nome=nome))
+    paragrafos += textos_legais.financiamento(lg)
     corpo = "".join(
         "<p>" + re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", html.escape(p, quote=False)) + "</p>"
         for p in paragrafos
@@ -443,7 +444,8 @@ def _body_text(nome: str) -> Callable[[str], str]:
         aviso = f"<p><em>{html.escape(d['aviso'])}</em></p>" if d["aviso"] else ""
         secoes = "".join(f"<section><h2>{html.escape(s['titulo'])}</h2>{''.join(f'<p>{html.escape(p)}</p>' for p in s['paragrafos'])}</section>"
                          for s in d["seccoes"])
-        return f'<h1>{html.escape(d["titulo"])}</h1>{aviso}{secoes}{_back_link(lg)}'
+        vias = "".join(f'<p><a href="{_escaped_path(lg, v["para"])}">{html.escape(v["texto"])}</a></p>' for v in d["ligacoes"])
+        return f'<h1>{html.escape(d["titulo"])}</h1>{aviso}{secoes}{vias}{_back_link(lg)}'
     return corpo
 
 
@@ -480,6 +482,12 @@ class Pagina:
     no_mapa: bool = True
     titulo_fixo: str = ""                      # paginas sem texto proprio (painel, 404): titulo e descricao fixos
     descricao_fixa: str = ""
+    so_se: Callable[[], object] | None = None  # so vai para os motores de pesquisa quando isto for verdadeiro (configuracao do servidor)
+
+    @property
+    def visivel(self) -> bool:
+        """Se vai para os motores de pesquisa agora: indexavel e, quando depende da configuracao, com ela posta."""
+        return self.indexavel and (self.so_se is None or bool(self.so_se()))
 
     def titulo(self, lg: str = "pt") -> str:                 # ate ~65 caracteres
         editado = sobreposto(f"titulo:{self.caminho}", lg)   # o titulo desta pagina editado no painel (base de dados)
@@ -535,7 +543,8 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina("/termos", "d_termos", _body_text("termos"), _ptbr_nome(lambda lg: textos_legais.pagina("termos", lg)["titulo"], "Termos de uso")),
     Pagina("/privacidade", "d_privacidade", _body_text("privacidade"),
            _ptbr_nome(lambda lg: textos_legais.pagina("privacidade", lg)["titulo"], "Aviso de privacidade")),
-    Pagina("/contacto", "d_contacto", _body_text("contacto"), lambda lg: textos_legais.pagina("contacto", lg)["titulo"]),
+    Pagina("/contacto", "d_contacto", _body_text("contacto"), lambda lg: textos_legais.pagina("contacto", lg)["titulo"],
+           so_se=config.contacto_email),     # sem e-mail a pagina nao tem contacto: fora do Google e do sitemap (#354)
     Pagina("/changelog", "d_changelog", _body_changelog, lambda lg: "Changelog"),
 )}
 
@@ -722,13 +731,13 @@ def header(pagina: Pagina, base: str, lg: str = "pt") -> str:
     imagem = f"{base}{_share_image(lg)}"
     titulo, descricao = pagina.titulo(lg), pagina.descricao(lg)
     alt = texto("og_alt", lg, app=_app_name(lg))
-    robots = "index,follow,max-image-preview:large" if pagina.indexavel and not config.sem_indexacao() else "noindex,nofollow"
+    robots = "index,follow,max-image-preview:large" if pagina.visivel and not config.sem_indexacao() else "noindex,nofollow"
     linhas = [
         f"<title>{_e(titulo)}</title>",
         f'<meta name="description" content="{_e(descricao)}" />',
         f'<meta name="robots" content="{robots}" />',
     ]
-    if pagina.indexavel:
+    if pagina.visivel:
         linhas.append(f'<link rel="canonical" href="{_e(url)}" />')
         linhas += [f'<link rel="alternate" hreflang="{i18n.bcp47(outra)}" href="{_e(_url(base, pagina.caminho, outra))}" />' for outra in i18n.LINGUAS]
         linhas.append(f'<link rel="alternate" hreflang="x-default" href="{_e(_url(base, pagina.caminho, "pt"))}" />')
@@ -749,18 +758,18 @@ def header(pagina: Pagina, base: str, lg: str = "pt") -> str:
             f'<meta name="twitter:image" content="{_e(imagem)}" />',
             f'<meta name="twitter:image:alt" content="{_e(alt)}" />',
         ]
-    migalhas = _breadcrumbs(pagina, base, lg) if pagina.indexavel else None
+    migalhas = _breadcrumbs(pagina, base, lg) if pagina.visivel else None
     if migalhas:
         linhas.append(f'<script type="application/ld+json">{_json_ld(migalhas)}</script>')
-    artigo = _article(pagina, base, lg) if pagina.indexavel else None
+    artigo = _article(pagina, base, lg) if pagina.visivel else None
     if artigo:                                                # Article + Organization (pela mesma @graph, @id) só nos guias «como fazer»
         linhas.append(f'<script type="application/ld+json">{_json_ld({"@context": "https://schema.org", "@graph": [artigo, _organization(base)]})}</script>')
     if pagina.caminho == "/perguntas-frequentes":             # FAQPage só nesta página (ver _faq_page)
         linhas.append(f'<script type="application/ld+json">{_json_ld(_faq_page(base, lg))}</script>')
-    if pagina.caminho in _COM_WEBPAGE and pagina.indexavel:   # WebPage minimo (ver _pagina_web): liga "/sobre"/"/tutorial" a Organization/WebSite
+    if pagina.caminho in _COM_WEBPAGE and pagina.visivel:   # WebPage minimo (ver _pagina_web): liga "/sobre"/"/tutorial" a Organization/WebSite
         linhas.append(f'<script type="application/ld+json">{_json_ld(_pagina_web(pagina, base, lg))}</script>')
     cliente = config.adsense_cliente()
-    if cliente and pagina.indexavel:                         # AdSense (so com ADSENSE_CLIENTE): o script traz tambem a mensagem de consentimento do EEE
+    if cliente and pagina.visivel:                         # AdSense (so com ADSENSE_CLIENTE): o script traz tambem a mensagem de consentimento do EEE
         linhas.append(f'<script async src="{ADSENSE_JS}?client={_e(cliente)}" crossorigin="anonymous"></script>')
     if pagina.caminho == "/":
         verificacao = config.google_verificacao()
@@ -955,7 +964,7 @@ def sitemap(base: str) -> str:
     global_ = _last_modified()
     datas_guias = _guide_dates()
     for p in ROTAS.values():
-        if not (p.indexavel and p.no_mapa):
+        if not (p.visivel and p.no_mapa):
             continue
         data = _lastmod(p, global_, datas_guias)
         lastmod = f"<lastmod>{data}</lastmod>" if data else ""

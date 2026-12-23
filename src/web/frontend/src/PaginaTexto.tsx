@@ -3,6 +3,7 @@ import { api, type PaginaDeTexto } from "./api";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
 import { textoDoErro } from "./rede";
+import { Ligacao } from "./rota";
 
 /** Termos, privacidade e contacto: o texto vem do servidor (`textos_legais.py`) já na língua escolhida. */
 export function PaginaTexto({ nome }: { nome: string }) {
@@ -39,6 +40,11 @@ export function PaginaTexto({ nome }: { nome: string }) {
               <p key={p}>{p}</p>
             ))}
           </div>
+        ))}
+        {pagina?.ligacoes.map((l) => (
+          <p key={l.para}>
+            <Ligacao para={l.para}>{l.texto}</Ligacao>
+          </p>
         ))}
         <Back />
       </section>

@@ -4,9 +4,9 @@ FRASES = {
     "responsavel_sem": "De dienst wordt beheerd door de maker, de persoon die hem online aanbiedt.",
     "contacto_com": "U kunt ons bereiken op {email}.",
     "contacto_sem": "Er is op dit moment geen openbaar contact.",
-    "contacto_pagina_com": "Voor vragen, fouten of suggesties kunt u mailen naar {email}.",
-    "contacto_pagina_sem": "Er is op dit moment geen openbaar contact. Kom later nog eens terug.",
-    "atualizado": "22 december 2026",
+    "contacto_pagina_com": "Voor vragen, fouten of suggesties kunt u mailen naar {email}. Vertegenwoordigt u een vereniging, een gemeente of een drukkerij? Schrijf ons ook.",
+    "contacto_pagina_sem": "Er is op dit moment geen openbaar contact. U kunt op de site een reactie achterlaten; reacties zijn openbaar, schrijf er dus geen contactgegevens in.",
+    "atualizado": "23 december 2026",
 }
 
 AVISO = ("Voorlopige versie, nog na te kijken met juridische hulp. Wijkt iets hier af van wat de dienst doet, vraag ons dan het te corrigeren. "
@@ -18,8 +18,7 @@ TEXTOS = {
         "aviso": AVISO,
         "seccoes": [
             {"titulo": "Wat deze dienst is",
-             "paragrafos": ["De Loten­generator maakt uit een pdf-sjabloon genummerde loten voor een verloting, klaar om te printen. Meer doet hij niet: hij verkoopt geen loten, "
-                            "ontvangt geen geld, bewaart geen deelnemerslijsten en houdt geen trekkingen met juridische waarde.",
+             "paragrafos": ["De Loten\u00adgenerator maakt genummerde loten en ander materiaal voor feesten en inzamelingsacties, zoals prijslijsten, bonnen, etiketten, affiches en kalenders. Er is ook een pagina om nummers te trekken. Hij verkoopt geen loten, ontvangt het geld van de verloting niet en bewaart geen deelnemerslijsten. De trekking heeft op zichzelf geen juridische waarde.",
                             "{responsavel}"]},
             {"titulo": "Wie de verloting organiseert, is er verantwoordelijk voor",
              "paragrafos": ["Verlotingen, tombola's en trekkingen vallen onder wettelijke regels (bijvoorbeeld vergunningen van de gemeente en regels voor verenigingen) die per geval verschillen. "

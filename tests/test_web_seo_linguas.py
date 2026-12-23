@@ -28,6 +28,7 @@ def c(tmp_path, monkeypatch):
     for nome in ("RENDER_EXTERNAL_URL", "ADMIN_TOKEN"):
         monkeypatch.delenv(nome, raising=False)
     monkeypatch.setenv("PUBLIC_URL", URL)
+    monkeypatch.setenv("CONTACTO_EMAIL", "ola@exemplo.pt")        # sem e-mail o /contacto não se indexa (#354, test_web_paginas)
     dist = tmp_path / "dist"
     (dist / "assets").mkdir(parents=True)
     (dist / "index.html").write_text(INDEX, encoding="utf-8")
