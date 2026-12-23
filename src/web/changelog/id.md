@@ -27,6 +27,9 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **API: jendela permintaan, kunci idempotensi, validasi tanpa biaya, serta voucher dan label per batch**.
 - **Halaman promosi API** (`/api-publica`, ditautkan di footer), menjelaskan kegunaannya dan menautkan ke dokumentasi Swagger, tempat kunci sudah bisa diminta.
 - **Simpanan saya**: tombol baru menyimpan template, berkas angka, dan semua opsi dengan sebuah nama, untuk digunakan lagi nanti — semuanya hanya tersimpan di browser, tidak pernah di server. Juga bisa meminta kode (berlaku 90 hari) untuk membawa opsi (bukan berkasnya) ke perangkat lain.
+- **Kunci API tanpa menunggu siapa pun:** pemohon kunci menerima sebuah kode dan mengambil kuncinya sendiri, hanya sekali, setelah disetujui. Tanpa akun atau e-mail.
+- **Panduan dengan penulis dan tanggal:** setiap panduan menyebut siapa penulisnya dan kapan diperbarui.
+- **Panel pemilik:** jumlah undian yang dibuat menurut ukuran, robot dihitung terpisah, dan peringatan saat pembuatan gagal, bahkan ketika basis data mati.
 
 ### Ditingkatkan
 - **Tutorial dan Bantuan disatukan** menjadi satu bagian.
@@ -40,10 +43,29 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Halaman utama dengan gambar**: lembar bernomor, tampilan alat di setiap langkah, dan desain dari galeri; teks lebih singkat, batas 30.000 nomor dijelaskan dengan benar, dan tombol akhir yang terlihat jelas. Gambar tampil dalam bahasa yang dipilih (termasuk tiket contoh dan gambar saat tautan dibagikan), dan ada tempat untuk berbagi di media sosial serta meninggalkan komentar.
 - **Tanpa Microsoft Clarity**: situs tidak lagi memakai alat analisis kunjungan ini, yang menyimpan cookie pihak ketiga.
 - **Benih pengundian**: panduan, bantuan, dan tanya jawab kini menyarankan keacakan publik drand, bukan lotre.
+- **Halaman tampil lebih cepat:** header terlihat dalam kurang dari satu detik, juga di jaringan lambat, dan halaman tidak lagi melompat saat dimuat.
+- **Aplikasi terpasang:** langsung membuka generator dalam bahasa yang dipilih, dan berfungsi tanpa jaringan setelah kunjungan pertama.
+- **Menu "Buat" terlihat di laptop:** di header, bahasa menjadi ikon bola dunia dengan kodenya.
+- **Kalkulator:** hasilnya ditonjolkan, memahami nilai seperti "1.500" atau "2 €", dan memberi tahu bila tidak paham.
+- **Poster:** A3 dan A2 memiliki susunan yang sama dengan A4, huruf besar, dan judul panjang menjadi dua baris.
+- **Peringatan sebelum memakai contoh:** galeri dan poster bertanya dulu sebelum lanjut dengan teks contoh bila belum ada yang ditulis.
+- **API publik:** kuota harian kembali saat sebuah batch gagal, dan dokumentasinya bisa dipakai mengunggah berkas serta menjelaskan kesalahan.
+- **Panduan sekolah dan perkumpulan:** menyebut batas 30.000 nomor, dan panduan sekolah diawali ringkasan langkah.
 
 ### Diperbaiki
 - **Tiket galeri dalam bahasa yang dipilih**: "No.", "Nama:", "Telp.:" dan teks contoh selalu muncul dalam bahasa Portugis. Huruf "Đ", "Ď" dan "ď" tidak lagi tercetak sebagai kotak. Gambar kecil di pemilih desain juga mengikuti bahasa.
 - **Situs yang lebih aman**: batas baru untuk berkas dan gambar yang sangat besar, PDF yang rusak, dan permintaan yang berlebihan. Alamat IP tidak lagi muncul di log server, dan halaman QR memperingatkan bahwa tiket salinan menampilkan kode yang sama.
+- **Dua undian sekaligus:** setiap tab punya pekerjaannya sendiri dan desain tidak lagi tercampur.
+- **Memuat ulang halaman:** awalan, nomor yang dilewati, nama, dan semua pilihan lain tetap ada.
+- **Jaringan putus di tengah jalan:** pembuatan memberi tahu lalu berlanjut sendiri, dan kegagalan tidak lagi mengosongkan situs atau menghapus isian.
+- **Pesan tanpa jaringan:** alat menyebut apa yang gagal, dan pratinjau kembali saat koneksi pulih.
+- **Pemberitahuan sesi berakhir:** hanya muncul bagi yang kehilangan berkas, tidak pernah di halaman yang tidak membuat apa pun.
+- **Tiket galeri:** judul panjang tidak lagi tertimpa di bawah nomor, dan semua hadiah memakai huruf yang sama, terbaca bahkan dengan 10.
+- **Poster lebih mudah dibaca:** nama perkumpulan dan baris bebas terbaca jelas di semua desain, dan tanpa judul disebutkan apa yang kurang.
+- **Kalender kegiatan:** setiap hari menempati satu baris yang rata, dan pilihan memakai warna tema.
+- **Huruf besar dan ponsel:** mengetuk kolom di iPhone tidak lagi memperbesar halaman, dan dengan huruf dua kali lipat tidak perlu menggeser ke samping.
+- **Navigasi dengan keyboard:** garis fokus terlihat jelas di header pada semua tema, dan header tidak lagi menjadi dua baris.
+- **Cadangan:** mencakup kode "Simpanan saya" dan desain yang dibagikan lewat tautan.
 
 ## 3.104.0 — 2026-12-04
 

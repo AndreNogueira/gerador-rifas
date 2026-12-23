@@ -14,8 +14,8 @@ from pydantic import BaseModel, Field
 
 from . import trabalhos
 from .modelos import ErroApi, Sessao
-from .rotas import (Geracao, Ocupado, Servico, _analyze, _save, _raise_error, _clear_preview, _reason, _busy, _session, light, language,
-                    heavy, service)
+from .rotas import (Novo, Ocupado, Servico, _raise_error, _reason, _busy, _session, light, language,
+                    heavy, service, trocar_ficheiros)
 from .rotas_editor import PedidoEditor
 from .sessoes import vista
 
@@ -67,14 +67,6 @@ async def use(id_: str, pedido: PedidoNumeradas, serv: Servico = Depends(service
             algarismos = etiquetas.criar_algarismos_numerada()
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
-    for antigo in serv.sessoes.armazem.listar(s.id):
-        if antigo.startswith("algarismos."):
-            (pasta / antigo).unlink(missing_ok=True)
-    _clear_preview(s, pasta)
-    s.gerar = Geracao()
-    _save(serv, s, "template.pdf", template, lg)
-    _save(serv, s, "algarismos.pdf", algarismos, lg)
-    s.tpl_nome, s.alg_nome, s.alg_erro = f"etiquetas-{codigo}.pdf", f"etiquetas-{codigo}-algarismos.pdf", None
-    await _analyze(s, serv, pasta, lg)
+    await trocar_ficheiros(serv, s, lg, Novo(template, f"etiquetas-{codigo}.pdf"), Novo(algarismos, f"etiquetas-{codigo}-algarismos.pdf"))
     serv.metricas.evento("etiquetas_numeradas", codigo, v1=float(etiquetas.por_folha(desenho.largura, desenho.altura)))
     return vista(s, lg, pasta)

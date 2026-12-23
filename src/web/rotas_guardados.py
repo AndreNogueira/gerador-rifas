@@ -16,11 +16,7 @@ router = APIRouter(prefix="/api/guardados", tags=["guardados"])
 
 
 def _opcoes(campos: GuardadoCampos) -> dict:
-    g = guardados.Guardado(nome=campos.nome, inicio=campos.inicio, fim=campos.fim, digitos=campos.digitos,
-                           modo=campos.modo, por_ficheiro=campos.por_ficheiro, papel=campos.papel, margem=campos.margem,
-                           prefixos=campos.prefixos, saltar=campos.saltar, cor_serie=campos.cor_serie,
-                           cor_numeros=campos.cor_numeros, nome_saida=campos.nome_saida)
-    return guardados.opcoes(g)
+    return guardados.opcoes(guardados.Guardado(**campos.model_dump()))
 
 
 @router.post("/codigo", response_model=GuardadoCodigo, dependencies=[Depends(light)])

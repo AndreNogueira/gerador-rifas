@@ -410,7 +410,7 @@ foto(ed, "editor.png")
 ok(ed._foto is not None and len(ed.m.elementos) == 11, "o editor abre com o modelo e mostra o PDF a sério")
 ok(str(ed.botoes["desfazer"].cget("state")) == "disabled" and str(ed.b_usar.cget("state")) == "normal", "sem alterações não há o que desfazer; o modelo serve")
 # o rato: clicar no título seleciona-o, arrastar move-o, largar refaz a imagem
-titulo = next(e for e in ed.m.elementos if e.texto == "TÍTULO DA RIFA")
+titulo = next(e for e in ed.m.elementos if e.texto == i18n.t("web_editor_ex_titulo"))
 x0, y0, x1, y1 = ed.m.caixa(titulo.id)
 px, py = ed._px((x0 + x1) / 2, (y0 + y1) / 2)
 ed.tela.event_generate("<ButtonPress-1>", x=int(px), y=int(py))

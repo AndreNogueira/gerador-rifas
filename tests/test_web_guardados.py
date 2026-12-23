@@ -105,3 +105,28 @@ def test_post_nome_vazio_e_422(cliente):
 def test_post_nome_demasiado_longo_e_422(cliente):
     r = cliente.post("/api/guardados/codigo", json=_campos(nome="x" * 61))
     assert r.status_code == 422
+
+
+RECENTES = {"porfolha": "2", "marcas": "1", "logo_posicao": "id", "logo_tamanho": "30", "qr": "1", "qr_posicao": "sd", "qr_tamanho": "35",
+            "assinatura": "1"}
+
+
+def test_o_codigo_leva_a_folha_as_marcas_o_logotipo_o_qr_e_a_assinatura(cliente):
+    codigo = cliente.post("/api/guardados/codigo", json=_campos(**RECENTES)).json()["codigo"]
+    opcoes = cliente.get(f"/api/guardados/codigo/{codigo}").json()["opcoes"]
+    assert RECENTES.items() <= opcoes.items()
+
+
+def test_o_codigo_de_um_guardado_antigo_nao_inventa_as_opcoes_que_faltam(cliente):
+    codigo = cliente.post("/api/guardados/codigo", json=_campos()).json()["codigo"]
+    opcoes = cliente.get(f"/api/guardados/codigo/{codigo}").json()["opcoes"]
+    assert set(opcoes) == set(_campos()) - {"nome"}
+
+
+def test_o_guardado_tem_todas_as_opcoes_do_formulario():
+    """Uma opcao nova no formulario tem de entrar tambem nos guardados, senao perde-se ao repor sem ninguem dar por isso."""
+    from core import guardados
+    from web.modelos import Campos, GuardadoCampos
+    nomes = {"nome": "nome_saida", "max_ficheiro": "por_ficheiro"}
+    formulario = {nomes.get(c, c) for c in Campos.model_fields}
+    assert formulario == set(guardados.OPCOES + guardados.OPCOES_RECENTES) == set(GuardadoCampos.model_fields) - {"nome"}

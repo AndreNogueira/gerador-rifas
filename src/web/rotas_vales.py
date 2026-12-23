@@ -13,8 +13,8 @@ from pydantic import BaseModel, Field
 
 from . import trabalhos
 from .modelos import ErroApi, Sessao
-from .rotas import (Geracao, Ocupado, Servico, _analyze, _save, _raise_error, _clear_preview, _reason, _busy, _session, light, language,
-                    heavy, service)
+from .rotas import (Novo, Ocupado, Servico, _raise_error, _reason, _busy, _session, light, language,
+                    heavy, service, trocar_ficheiros)
 from .sessoes import vista
 
 router = APIRouter(prefix="/api", tags=["vales"])
@@ -60,14 +60,6 @@ async def use(id_: str, pedido: PedidoVale, serv: Servico = Depends(service), lg
             algarismos = vales.criar_algarismos()
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
-    for antigo in serv.sessoes.armazem.listar(s.id):
-        if antigo.startswith("algarismos."):
-            (pasta / antigo).unlink(missing_ok=True)
-    _clear_preview(s, pasta)
-    s.gerar = Geracao()
-    _save(serv, s, "template.pdf", template, lg)
-    _save(serv, s, "algarismos.pdf", algarismos, lg)
-    s.tpl_nome, s.alg_nome, s.alg_erro = f"vales-{vale.desenho}.pdf", f"vales-{vale.desenho}-algarismos.pdf", None
-    await _analyze(s, serv, pasta, lg)
+    await trocar_ficheiros(serv, s, lg, Novo(template, f"vales-{vale.desenho}.pdf"), Novo(algarismos, f"vales-{vale.desenho}-algarismos.pdf"))
     serv.metricas.evento("vales", vale.desenho, v1=float(vale.quantidade))
     return vista(s, lg, pasta)

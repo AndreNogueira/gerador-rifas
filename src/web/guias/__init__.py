@@ -10,7 +10,7 @@ from __future__ import annotations
 from core import ptbr as _ptbr
 
 from ..seo_textos import sobreposto
-from . import associacoes, bombeiros, clubes, comparacao, escolas, exemplo, festas, igrejas, novas, numerar, precario, quantos, sorteio, sorteio_metodo
+from . import associacoes, bombeiros, clubes, comparacao, escolas, exemplo, festas, folha, igrejas, ligacoes, novas, numerar, precario, quantos, sorteio, sorteio_metodo
 
 DADOS = {"escolas": escolas.DADOS, "associacoes": associacoes.DADOS, "clubes": clubes.DADOS, "bombeiros": bombeiros.DADOS, "festas": festas.DADOS, "igrejas": igrejas.DADOS}
 for _nome, _novas in (("escolas", novas.ESCOLAS), ("associacoes", novas.ASSOCIACOES), ("clubes", novas.CLUBES), ("bombeiros", novas.BOMBEIROS), ("festas", novas.FESTAS), ("igrejas", novas.IGREJAS)):
@@ -32,6 +32,8 @@ DADOS["escolas"]["pt-br"]["titulo"] = "Como organizar uma rifa na escola"
 DADOS["exemplo"]["pt-br"]["titulo"] = "Um caso real de rifa de Natal numa escola"
 # a folha do metodo do sorteio para juntar ao pedido de autorizacao (issue #310): so o guia do sorteio a tem
 sorteio_metodo.METODO["pt-br"] = {**_ptbr.derivar_tudo(sorteio_metodo.METODO["pt"]), "titulo": "O que entregar à prefeitura"}
+# pt explica «talao, tambem chamado canhoto» (#311); no Brasil «talao» ja se troca por «canhoto» e a explicacao repetia a palavra
+DADOS["numerar"]["pt-br"]["passos"] = [(t, x.replace(", também chamado canhoto", "")) for t, x in DADOS["numerar"]["pt-br"]["passos"]]
 N_PASSOS, N_DICAS = 5, 3
 INDICE = "/como-fazer"                                # a pagina que lista todos os guias e liga a cada um (e cada guia liga de volta)
 
@@ -48,8 +50,8 @@ DATAS_CRIACAO: dict[str, str] = {
 # memória `seo_textos.SOBREPOSTOS`): é a última data honesta que temos, nunca inventada.
 DATAS_MODIFICACAO: dict[str, str] = {
     "escolas": "2026-12-23", "associacoes": "2026-12-23", "clubes": "2026-12-22", "bombeiros": "2026-12-22",
-    "festas": "2026-12-22", "igrejas": "2026-12-22", "numerar": "2026-11-19", "sorteio": "2026-12-23",
-    "quantos": "2026-11-19", "precario": "2026-11-20", "exemplo": "2026-12-22", "comparacao": "2026-12-22",
+    "festas": "2026-12-22", "igrejas": "2026-12-22", "numerar": "2026-12-23", "sorteio": "2026-12-23",
+    "quantos": "2026-12-23", "precario": "2026-11-20", "exemplo": "2026-12-22", "comparacao": "2026-12-22",
 }
 
 
@@ -85,10 +87,16 @@ def chaves_editaveis(nome: str) -> list[str]:
 
 
 def guia(nome: str, lingua: str = "pt") -> dict:
-    """O guia `nome` na `lingua` (portugues se nao houver), com o que o painel editou por cima: {titulo, intro, passos: [{titulo, texto}], dicas: [..], fim}."""
+    """O guia `nome` na `lingua` (portugues se nao houver), com o que o painel editou por cima: {titulo, intro, passos: [{titulo, texto}], dicas: [..], fim};
+    os textos dos passos levam os marcadores das `ligacoes` as ferramentas (`ligacoes.py`)."""
     g = padrao(nome, lingua)
     ed = lambda chave, valor: sobreposto(f"guia.{nome}.{chave}", lingua) or valor  # noqa: E731
-    return {"titulo": ed("titulo", g["titulo"]), "intro": ed("intro", g["intro"]),
-            "passos": [{"titulo": ed(f"passo{i}.titulo", p["titulo"]), "texto": ed(f"passo{i}.texto", p["texto"])} for i, p in enumerate(g["passos"], 1)],
+    textos = (DADOS[nome].get(lingua) or DADOS[nome]["pt"]).get("tabela")
+    lg = lingua if lingua in DADOS[nome] else "pt"
+    passos, destinos = ligacoes.ligar(nome, lg, [{"titulo": ed(f"passo{i}.titulo", p["titulo"]), "texto": ed(f"passo{i}.texto", p["texto"])}
+                                                 for i, p in enumerate(g["passos"], 1)])
+    return {"tabela": folha.tabela(textos, lg) if textos else None,
+            "titulo": ed("titulo", g["titulo"]), "intro": ed("intro", g["intro"]),
+            "passos": passos, "ligacoes": destinos,
             "dicas": [ed(f"dica{i}", d) for i, d in enumerate(g["dicas"], 1)], "fim": ed("fim", g["fim"]),
             **({"metodo": sorteio_metodo.metodo(lingua if lingua in sorteio_metodo.METODO else "pt")} if nome == "sorteio" else {})}

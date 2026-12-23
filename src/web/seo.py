@@ -110,7 +110,7 @@ def _ptbr_nome(nome: Callable[[str], str], ptbr: str) -> Callable[[str], str]:
 
 
 # Só estas línguas tinham o título de «/sobre» curto demais («Info», «Acerca de»); a cláusula é o título a negrito de um parágrafo de
-# `web_sobre_corpo`, nunca texto inventado (issue #319, retoma o PR #184). App.tsx tem a mesma lista: mudar aqui também lá.
+# `web_sobre_corpo`, nunca texto inventado (issue #319, retoma o PR #184).
 _ABOUT_CLAUSE = {
     "pt": "Gratuito e privado", "pt-br": "Gratuito e privado", "en": "Free and private", "de": "Kostenlos und privat",
     "nl": "Gratis en privé",
@@ -268,7 +268,7 @@ def _body_about(lg: str) -> str:
     tutorial_html = f'<p><a href="{_escaped_path(lg, "/tutorial")}">{html.escape(_page_name("tut_titulo")(lg))}</a></p>'
     comofazer_html = f'<p><a href="{_escaped_path(lg, guias.INDICE)}">{html.escape(_page_name("web_comofazer_titulo")(lg))}</a></p>'
     return (f"<h1>{html.escape(_page_name('mi_sobre')(lg))}</h1><p>{html.escape(subtitulo)}</p>{corpo}{contacto_html}"
-            f"{tutorial_html}{comofazer_html}{_back_link(lg)}")
+            f"{tutorial_html}{comofazer_html}{_api_link(lg)}{_back_link(lg)}")
 
 
 def _body_api(lg: str) -> str:
@@ -344,7 +344,7 @@ def _guide_list(lg: str, menos: str = "") -> str:
 
 
 # o guia de um TEMA liga à sua própria ferramenta (não ao gerador): `sorteio` -> `/sorteio`, `precario` -> `/precario`
-# (o mesmo mapa de `Guia.tsx`); os outros guias (por público) continuam a ligar ao gerador (`/`), que é a ferramenta deles.
+# (o mesmo mapa de `Guia.tsx`); os outros guias (por público) ligam ao gerador (`/criar`), que é a ferramenta deles.
 _GUIDE_TOOL: dict[str, tuple[str, str]] = {
     "sorteio": ("/sorteio", "web_sorteio"),
     "precario": ("/precario", "web_precario_titulo"),
@@ -352,7 +352,7 @@ _GUIDE_TOOL: dict[str, tuple[str, str]] = {
 
 
 def _tool_link(nome: str, lg: str) -> str:
-    caminho, chave = _GUIDE_TOOL.get(nome, ("/criar", "app_nome"))
+    caminho, chave = _GUIDE_TOOL.get(nome, ("/criar", "web_lp_cta"))
     return f'<p><a href="{_escaped_path(lg, caminho)}">{html.escape(i18n.traduzir(chave, lg))}</a></p>'
 
 
@@ -365,6 +365,28 @@ def _draw_method(g: dict, lg: str) -> str:
     return (f'<section><h2 id="metodo-do-sorteio">{html.escape(m["titulo"])}</h2><p>{html.escape(m["intro"])}</p><p>{html.escape(m["dados"])}</p>'
             f'<p>{html.escape(m["linguagem"])}</p><ol>{passos}</ol><p><a href="{html.escape(_escaped_path(lg, "/sorteio"))}{html.escape(m["ligacao"].removeprefix("/sorteio"))}">'
             f'{html.escape(m["exemplo"])}</a></p><pre>{html.escape(m["codigo"])}</pre></section>')
+
+
+def _tabela_html(t: dict) -> str:
+    """A tabela «bilhetes por folha A4» do guia «quantos» (`guias/folha.py`), como o `Guia.tsx` a desenha."""
+    linha = lambda celulas, tag: "<tr>" + "".join(f"<{tag}>{html.escape(c)}</{tag}>" for c in celulas) + "</tr>"  # noqa: E731
+    return (f"<h2>{html.escape(t['pergunta'])}</h2><table><thead>{linha(t['cabecalho'], 'th')}</thead>"
+            f"<tbody>{''.join(linha(c, 'td') for c in t['linhas'])}</tbody></table>"
+            f"<p>{html.escape(t['exemplo'])}</p><p>{html.escape(t['nota'])}</p>")
+
+
+def _com_ligacoes(texto_: str, destinos: dict, lg: str) -> str:
+    """O texto de um passo escapado, com os marcadores `{id}`/`{id:rotulo}` trocados por ligacoes na lingua (o mesmo que o `Guia.tsx`)."""
+    def ligacao(m: re.Match) -> str:
+        destino = destinos.get(m[1])
+        if destino is None:
+            return m[0]
+        return f'<a href="{_escaped_path(lg, destino["caminho"])}">{m[2] or html.escape(destino["nome"])}</a>'
+    return guias.ligacoes.MARCADOR.sub(ligacao, html.escape(texto_))
+
+
+def _api_link(lg: str) -> str:
+    return f'<p><a href="{_escaped_path(lg, "/api-publica")}">API</a></p>'    # «API» e um nome, igual em todas as linguas
 
 
 def _body_guide(nome: str) -> Callable[[str], str]:
@@ -381,11 +403,12 @@ def _body_guide(nome: str) -> Callable[[str], str]:
         resumo = f"<p>{html.escape(' · '.join(p['titulo'] for p in g['passos']))}</p>" if nome in _GUIDES_WITH_SUMMARY else ""
         limite = limit_sentence(lg) if nome in GUIDES_WITH_LIMIT else ""
         limite_html = f"<p>{html.escape(limite)}</p>" if limite else ""
-        passos = "".join(f"<li><strong>{html.escape(p['titulo'])}.</strong> {html.escape(p['texto'])}</li>" for p in g["passos"])
+        passos = "".join(f"<li><strong>{html.escape(p['titulo'])}.</strong> {_com_ligacoes(p['texto'], g['ligacoes'], lg)}</li>" for p in g["passos"])
         dicas = "".join(f"<li>{html.escape(d)}</li>" for d in g["dicas"])
+        tabela_html = _tabela_html(g["tabela"]) if g["tabela"] else ""
         outros = (f'<h2>{html.escape(i18n.traduzir("web_guias_outros", lg))}</h2>{_guide_list(lg, nome)}'
                   f'<p><a href="{_escaped_path(lg, guias.INDICE)}">{html.escape(i18n.traduzir("web_guia_todos", lg))}</a></p>')
-        return (f"<h1>{html.escape(g['titulo'])}</h1>{meta_html}{resumo}<p>{html.escape(g['intro'])}</p><ol>{passos}</ol><ul>{dicas}</ul>"
+        return (f"<h1>{html.escape(g['titulo'])}</h1>{meta_html}{resumo}<p>{html.escape(g['intro'])}</p><ol>{passos}</ol>{tabela_html}<ul>{dicas}</ul>"
                 f"{_draw_method(g, lg)}<p>{html.escape(g['fim'])}</p>{limite_html}{_tool_link(nome, lg)}{outros}{_back_link(lg)}")
     return corpo
 
@@ -394,7 +417,7 @@ def _body_howto(lg: str) -> str:
     limite = limit_sentence(lg)
     limite_html = f"<p>{html.escape(limite)}</p>" if limite else ""
     return (f"<h1>{html.escape(i18n.traduzir('web_comofazer_titulo', lg))}</h1><p>{html.escape(i18n.traduzir('web_comofazer_intro', lg))}</p>"
-            f"{_guide_list(lg)}{limite_html}"
+            f"{_guide_list(lg)}{limite_html}{_api_link(lg)}"
             f'<p><a href="{_escaped_path(lg, "/glossario-de-rifas")}">{html.escape(glossario.dados(lg)["titulo"])}</a></p>{_back_link(lg)}')
 
 
@@ -418,7 +441,8 @@ def _body_faq(lg: str) -> str:
     como as outras). O mesmo texto formatado (`faq.perguntas`) alimenta o JSON-LD `FAQPage` em `header()`, para nunca haver
     divergencia entre o que se ve e o que se declara aos motores de busca."""
     perguntas = faq.perguntas(lg)
-    secoes = "".join(f"<h2>{html.escape(p['pergunta'])}</h2><p>{html.escape(p['resposta'])}</p>" for p in perguntas)
+    ancora = lambda p: f' id="{p["id"]}"' if p["id"] else ""  # noqa: E731
+    secoes = "".join(f"<h2{ancora(p)}>{html.escape(p['pergunta'])}</h2><p>{html.escape(p['resposta'])}</p>" for p in perguntas)
     return f"<h1>{html.escape(i18n.traduzir('web_faq', lg))}</h1><p>{html.escape(texto('d_faq', lg))}</p>{secoes}{_back_link(lg)}"
 
 
@@ -740,6 +764,7 @@ def header(pagina: Pagina, base: str, lg: str = "pt") -> str:
         f'<meta name="robots" content="{robots}" />',
     ]
     if pagina.indexavel:
+        linhas.append('<link rel="alternate" type="text/plain" href="/llms.txt" />')   # quem le a pagina chega ao resumo para IA (#311)
         linhas.append(f'<link rel="canonical" href="{_e(url)}" />')
         linhas += [f'<link rel="alternate" hreflang="{i18n.bcp47(outra)}" href="{_e(_url(base, pagina.caminho, outra))}" />' for outra in i18n.LINGUAS]
         linhas.append(f'<link rel="alternate" hreflang="x-default" href="{_e(_url(base, pagina.caminho, "pt"))}" />')
@@ -813,6 +838,11 @@ SEM_INDICE: dict[str, Pagina] = {p.caminho: p for p in (
            indexavel=False, no_mapa=False),
 )}
 
+def titulos(lg: str) -> dict[str, str]:
+    """{caminho: <title>} de todas as paginas publicas na lingua `lg`: o React usa-o ao mudar de pagina (`GET /api/titulos`, #318)."""
+    return {caminho: pagina.titulo(lg) for caminho, pagina in {**ROTAS, **SEM_INDICE}.items()}
+
+
 ADMIN = Pagina("/admin", "", lambda lg: "<h1>Painel</h1>", indexavel=False, no_mapa=False,
                titulo_fixo=f"Painel | {NOME}", descricao_fixa="Painel de administração.")
 
@@ -828,7 +858,7 @@ def pagina_nao_encontrada() -> Pagina:
 
 # o que o React pede (GET) para desenhar as paginas que se indexam: sem isto ficam vazias para quem respeita o robots.txt
 _API_DE_LEITURA = ("/api/linguas", "/api/textos/", "/api/guia/", "/api/guias", "/api/glossario", "/api/faq", "/api/tutorial",
-                   "/api/pagina/", "/api/changelog", "/api/precario/catalogo", "/api/cartaz/catalogo", "/api/titulo-inicial",
+                   "/api/pagina/", "/api/changelog", "/api/precario/catalogo", "/api/cartaz/catalogo", "/api/titulos",
                    "/api/publico")
 
 

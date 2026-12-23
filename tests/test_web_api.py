@@ -78,7 +78,7 @@ def test_lingua_por_defeito(cliente, cabecalho, esperado):
 
 def test_textos_de_cada_lingua_tem_as_mesmas_chaves_que_o_portugues(cliente):
     pt = cliente.get("/api/textos/pt").json()
-    assert pt["lingua"] == "pt" and len(pt["textos"]) == 717 and pt["textos"]["app_nome"] == "Gerador de Rifas"  # issue #319: +2, web_guia_por/web_guia_atualizado; issue #247 (imagens da landing): +10, web_lp_img_folha/web_lp_galeria_titulo|_texto|_cta/web_lp_caso_*; issue #242: +1, web_api_texto
+    assert pt["lingua"] == "pt" and len(pt["textos"]) == 729 and pt["textos"]["app_nome"] == "Gerador de Rifas"  # issue #352: +2, web_sorteio_partilhar/web_sorteio_partilhar_texto; issue #336: +6, web_editor_ex_* (o modelo inicial do editor, que vai para o PDF); issue #287: +1, web_editor_elementos (lista dos elementos do editor); issue #299: +3, web_partilha_guardado/voltar/ficar (o rascunho que uma ligação partilhada substitui); issue #300: +1, web_confirmar_apagar (janela de «Recomeçar» e «Limpar tudo»); issue #285: +1, err_precario_preco (preço inválido junto ao campo); issue #319: +2, web_guia_por/web_guia_atualizado; issue #247 (imagens da landing): +10, web_lp_img_folha/web_lp_galeria_titulo|_texto|_cta/web_lp_caso_*; issue #242: +1, web_api_texto
     for lg in i18n.LINGUAS:
         d = cliente.get(f"/api/textos/{lg}").json()
         assert d["lingua"] == lg and d["textos"].keys() == pt["textos"].keys(), lg
@@ -102,14 +102,17 @@ def test_textos_de_lingua_desconhecida_dao_404(cliente, lg):
     assert cliente.get(f"/api/textos/{lg}").status_code == 404
 
 
-def test_titulo_inicial_e_o_mesmo_que_o_servidor_poe_no_html_estatico(cliente):
+def test_titulos_sao_os_que_o_servidor_poe_no_html_estatico(cliente):
+    """#318: o React usa estes titulos ao mudar de pagina; sao os mesmos do HTML servido, com o pt-br proprio de cada pagina."""
     from web import seo
 
-    r = cliente.get("/api/titulo-inicial", headers={"X-Lingua": "pt"})
+    r = cliente.get("/api/titulos", headers={"X-Lingua": "pt"})
     assert r.status_code == 200 and r.headers["vary"].startswith("X-Lingua")
-    assert r.json()["titulo"] == seo.ROTAS["/criar"].titulo("pt")
-    en = cliente.get("/api/titulo-inicial", headers={"X-Lingua": "en"}).json()["titulo"]
-    assert en == seo.ROTAS["/criar"].titulo("en") and en != r.json()["titulo"]
+    for lg in ("pt", "pt-br", "en"):
+        titulos = cliente.get("/api/titulos", headers={"X-Lingua": lg}).json()["titulos"]
+        assert set(titulos) == set(seo.ROTAS) | set(seo.SEM_INDICE)
+        assert titulos == {c: p.titulo(lg) for c, p in {**seo.ROTAS, **seo.SEM_INDICE}.items()}
+    assert titulos["/criar"] != r.json()["titulos"]["/criar"]
 
 
 def test_o_frontend_so_usa_chaves_que_existem_em_todas_as_linguas():

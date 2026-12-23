@@ -15,7 +15,7 @@ import {
   removerDia,
   sobreposicoes,
 } from "./atividades";
-import { guardarBlob } from "./descarga";
+import { guardarBlob, useUmPedidoPorBotao } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
@@ -33,7 +33,8 @@ const hoje = () => new Date().toISOString().slice(0, 10);
  */
 export function CalendarioAtividades() {
   const { t, lingua } = useI18n();
-  const { aviso } = useDialogos();
+  const { aviso, confirmar } = useDialogos();
+  const { correr, estado } = useUmPedidoPorBotao();
   const [cat, setCat] = useState<PrecarioCatalogo | null>(null);
   const [p, setP] = useState<PedidoCalendario>(() => {
     try {
@@ -144,6 +145,13 @@ export function CalendarioAtividades() {
     } catch (x) {
       aviso(textoDoErro(x, t));
     }
+  };
+
+  const recomecar = async () => {
+    const novo = inicial(t("web_calendario_titulo"), t("web_calendario_atividade"));
+    const mexido = chave !== JSON.stringify(novo);
+    if (mexido && !(await confirmar(t("web_confirmar_apagar"), t("web_precario_recomecar")))) return;
+    setP(novo); // o rascunho guardado segue-o
   };
 
   const desenhos = cat?.desenhos ?? [];
@@ -551,7 +559,8 @@ export function CalendarioAtividades() {
               className="botao"
               data-testid="calendario-pdf"
               disabled={!!erro && !semRede}
-              onClick={() => void descarregar()}
+              {...estado("pdf")}
+              onClick={() => void correr("pdf", descarregar)}
             >
               {t("web_precario_pdf")}
             </button>
@@ -559,14 +568,7 @@ export function CalendarioAtividades() {
               type="button"
               className="botao secundario"
               data-testid="calendario-recomecar"
-              onClick={() => {
-                try {
-                  localStorage.removeItem(CHAVE);
-                } catch {
-                  /* sem armazenamento */
-                }
-                setP(inicial(t("web_calendario_titulo"), t("web_calendario_atividade")));
-              }}
+              onClick={() => void recomecar()}
             >
               {t("web_precario_recomecar")}
             </button>

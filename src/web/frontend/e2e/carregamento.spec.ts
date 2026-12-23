@@ -112,14 +112,19 @@ for (const [visual, largura, caminho] of [
       localStorage.setItem("rifas.visual", v);
       const w = window as unknown as { alturas: number[] };
       w.alturas = [];
-      // mede-se DEPOIS de cada fotograma pintado (a mensagem só chega a seguir): dentro do `requestAnimationFrame` via-se o cabeçalho a meio do ajuste
-      const { port1, port2 } = new MessageChannel();
-      port1.onmessage = () => {
+      // a altura com que cada fotograma é mesmo pintado: o `IntersectionObserver` mede-a no fim do fotograma, já depois do ajuste do cabeçalho. Lida
+      // numa mensagem a seguir à pintura, uma letra que chegasse nesse instante dava duas linhas que nunca estiveram no ecrã (falhava 1 em 3)
+      const quadro = () => {
         const topo = document.querySelector("header.topo");
-        if (topo?.querySelector(".cluster")) w.alturas.push(topo.getBoundingClientRect().height);
+        if (topo?.querySelector(".cluster")) {
+          const medida = new IntersectionObserver(([e]) => {
+            if (e) w.alturas.push(e.boundingClientRect.height);
+            medida.disconnect();
+          });
+          medida.observe(topo);
+        }
         requestAnimationFrame(quadro);
       };
-      const quadro = () => port2.postMessage(0);
       requestAnimationFrame(quadro);
     }, visual);
     await page.route("**/*.woff2", async (rota) => {
@@ -137,6 +142,7 @@ for (const [visual, largura, caminho] of [
     );
     if (real) expect(medido).toBeCloseTo(real, 0);
     const alturas = await page.evaluate(() => (window as unknown as { alturas: number[] }).alturas);
+    expect(alturas.length).toBeGreaterThan(0);
     expect(Math.max(...alturas)).toBeLessThan(100); // uma linha tem 74 a 86 px; duas passam dos 120
     await contexto.close();
   });

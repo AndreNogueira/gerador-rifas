@@ -120,6 +120,14 @@ export interface GuardadoCampos {
   cor_serie: string;
   cor_numeros: string;
   nome_saida: string;
+  porfolha?: string;
+  marcas?: string;
+  logo_posicao?: string;
+  logo_tamanho?: string;
+  qr?: string;
+  qr_posicao?: string;
+  qr_tamanho?: string;
+  assinatura?: string;
 }
 export interface GuardadoCodigo {
   codigo: string;
@@ -285,13 +293,23 @@ export interface MetodoDoSorteio {
 export interface GuiaDeTexto {
   titulo: string;
   intro: string;
+  /** O texto leva marcadores `{id}` ou `{id:rótulo}` para as `ligacoes`. */
   passos: { titulo: string; texto: string }[];
+  ligacoes?: Record<string, { nome: string; caminho: string }>;
   dicas: string[];
   fim: string;
   /** Só no guia do sorteio: a descrição do método para juntar ao pedido de autorização (#310). */
   metodo?: MetodoDoSorteio | null;
   data_modificacao: string;
   frase_limite: string;
+  /** Só no guia «quantos»: quantos bilhetes cabem numa folha A4 (valores do motor). */
+  tabela?: {
+    pergunta: string;
+    cabecalho: string[];
+    linhas: string[][];
+    exemplo: string;
+    nota: string;
+  } | null;
 }
 /** Um guia «como fazer» na lista (o índice e as ligações entre guias): o título e o resumo na língua escolhida. */
 export interface GuiaNaLista {
@@ -324,6 +342,8 @@ export interface GlossarioDeTermos {
 export interface PerguntaFrequente {
   pergunta: string;
   resposta: string;
+  /** Âncora (`/perguntas-frequentes#<id>`), só nas perguntas a que se liga. */
+  id?: string;
 }
 /** O catálogo do preçário na língua escolhida (`GET /api/precario/catalogo`): artigos por categoria (com o código do emoji que é a imagem), ocasiões, desenhos, moedas e países. */
 export interface PrecarioCatalogo {
@@ -524,6 +544,19 @@ async function pedir<T>(metodo: string, url: string, opcoes: Opcoes = {}): Promi
   }
 }
 
+/** O template ou os algarismos que a sessão tem, com o nome que lá têm; `null` se ela não tem nenhum que sirva. */
+async function ficheiroDaSessao(id: string, qual: "template" | "algarismos"): Promise<File | null> {
+  let nome = qual as string;
+  const b = await pedir<Blob | undefined>("GET", `${s(id)}/ficheiro/${qual}`, {
+    bruto: true,
+    aoResponder: (r) => {
+      const codificado = /filename\*=UTF-8''([^;]+)/.exec(r.headers.get("Content-Disposition") ?? "")?.[1];
+      if (codificado) nome = decodeURIComponent(codificado);
+    },
+  });
+  return b ? new File([await b.arrayBuffer()], nome, { type: b.type }) : null;
+}
+
 // O catálogo do preçário pedido antes de a página existir (enquanto o ficheiro `Precario-*.js` ainda vem a caminho): `precarioCatalogo` usa-o
 // uma vez, se for do mesmo mês e da mesma língua.
 let adiantado: { chave: string; pedido: Promise<PrecarioCatalogo> } | null = null;
@@ -643,7 +676,7 @@ export const api = {
   artigoBlog: (nome: string) => pedir<ArtigoBlog>("GET", `/api/blog/${encodeURIComponent(nome)}`),
   glossario: () => pedir<GlossarioDeTermos>("GET", "/api/glossario"),
   faq: () => pedir<{ perguntas: PerguntaFrequente[] }>("GET", "/api/faq"),
-  tituloInicial: () => pedir<{ titulo: string }>("GET", "/api/titulo-inicial"),
+  titulos: () => pedir<{ titulos: Record<string, string> }>("GET", "/api/titulos"),
   pagina: (nome: string) => pedir<PaginaDeTexto>("GET", `/api/pagina/${encodeURIComponent(nome)}`),
   changelog: () => pedir<{ entradas: EntradaChangelog[] }>("GET", "/api/changelog"),
   criarSessao: () => pedir<Sessao>("POST", "/api/sessoes"),
@@ -655,6 +688,7 @@ export const api = {
     pedir<Calculo>("POST", `${s(id)}/calcular`, { json: campos, sinal }),
   previa: (id: string, campos: Campos) => pedir<Sessao>("POST", `${s(id)}/previa`, { json: campos }),
   gerar: (id: string, campos: Campos) => pedir<Sessao>("POST", `${s(id)}/gerar`, { json: campos }),
+  ficheiroDaSessao,
   trabalho: (id: string, desde: number) => pedir<Trabalho>("GET", `${s(id)}/trabalho?desde=${desde}`),
   cancelar: (id: string) => pedir<Trabalho>("POST", `${s(id)}/cancelar`),
   /** Gera um código novo com estas opções (nunca ficheiros). 422 se o nome é inválido. */

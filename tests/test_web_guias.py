@@ -45,7 +45,11 @@ def test_estrutura_igual_em_todas_as_linguas(nome, lg):
     assert len(g["passos"]) == guias.N_PASSOS and len(g["dicas"]) == guias.N_DICAS
     for p in g["passos"]:
         assert 3 <= len(p["titulo"]) <= 70 and len(p["texto"]) > 50, (lg, p["titulo"])
-    for texto in [g["titulo"], g["intro"], g["fim"], *g["dicas"], *(p["titulo"] + p["texto"] for p in g["passos"])]:
+    # os passos levam marcadores `{id}`/`{id:rotulo}` para as ferramentas (#315): cada um tem de ter destino, e fora deles nao ha chavetas
+    for p in g["passos"]:
+        assert {m[1] for m in guias.ligacoes.MARCADOR.finditer(p["texto"])} <= set(g["ligacoes"]), (lg, p["titulo"])
+    passos = [p["titulo"] + guias.ligacoes.MARCADOR.sub("", p["texto"]) for p in g["passos"]]
+    for texto in [g["titulo"], g["intro"], g["fim"], *g["dicas"], *passos]:
         assert "{" not in texto and "}" not in texto and "<" not in texto, (lg, texto[:40])
 
 
@@ -84,7 +88,7 @@ def test_o_html_estatico_leva_o_guia_inteiro_em_cada_lingua(c, nome):
         h = c.get(url).text
         g = guias.guia(nome, lg)
         corpo = h.split('<div class="seo-estatico">')[1]
-        propria, outros = corpo.split("<h2>", 1)[0], corpo.split("<h2>", 1)[1]        # o guia, e a seguir «Outros guias» (ligações aos restantes)
+        propria, outros = corpo.rsplit("<h2>", 1)        # o guia (o «quantos» tem um <h2> seu, a tabela), e a seguir «Outros guias» (ligações aos restantes)
         assert len(re.findall(r"<h1>", corpo)) == 1 and propria.count("<li>") == guias.N_PASSOS + guias.N_DICAS + len(g.get("metodo", {}).get("passos", [])), (lg, nome)
         assert outros.count("<li>") == len(guias.NOMES) - 1 and f'href="{url}"' not in outros, (lg, nome)
         # o <h1> (no corpo) e sempre o titulo do guia; o <title> pode ter uma variante pt-br distinta so para nao duplicar

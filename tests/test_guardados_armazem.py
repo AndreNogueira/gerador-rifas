@@ -115,3 +115,13 @@ def test_lista_vem_mais_recente_primeiro(tmp_path):
     armazem.guardar(tmp_path, GuardadoComCaminhos(guardados.Guardado(nome="Antigo", atualizado_em=100)))
     armazem.guardar(tmp_path, GuardadoComCaminhos(guardados.Guardado(nome="Recente", atualizado_em=200)))
     assert [g.nome for g in armazem.ler(tmp_path)] == ["Recente", "Antigo"]
+
+
+def test_as_opcoes_recentes_sobrevivem_e_um_guardado_antigo_fica_sem_elas(tmp_path):
+    novo = guardados.Guardado(nome="Nova", porfolha="2", marcas="1", qr="")
+    armazem.guardar(tmp_path, GuardadoComCaminhos(novo))
+    lido = armazem.ler(tmp_path)[0].guardado
+    assert (lido.porfolha, lido.marcas, lido.qr, lido.logo_posicao) == ("2", "1", "", None)
+    (tmp_path / armazem.NOME_FICHEIRO).write_text('[{"nome": "Antiga", "digitos": "6"}]', encoding="utf-8")
+    antigo = armazem.ler(tmp_path)[0].guardado
+    assert antigo.digitos == "6" and antigo.porfolha is None and "porfolha" not in guardados.opcoes(antigo)

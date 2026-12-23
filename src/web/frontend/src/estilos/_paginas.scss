@@ -517,6 +517,21 @@
       overflow-x: auto;
     }
   }
+  // a tabela de bilhetes por folha A4 (guia «quantos»)
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  th,
+  td {
+    padding: 6px;
+    border: var(--borda) solid var(--linha);
+    text-align: left;
+    overflow-wrap: normal; // a página parte em qualquer sítio: aqui as colunas estreitas partiam «Marge-m»
+  }
+  th {
+    background: var(--campo);
+  }
   // o índice de guias e «Outros guias» no fim de cada um
   .lista-guias {
     display: grid;

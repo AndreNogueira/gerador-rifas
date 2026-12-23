@@ -29,6 +29,10 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "Fa servir el mateix motor de generació (la mateixa disposició del full i numeració), però és un programa a part que s'instal·la i després funciona sense internet; algunes funcions només existeixen al lloc (l'editor de plantilles, el sorteig amb enllaç per compartir) i altres només a l'aplicació (desar la sol·licitud en un fitxer propi)."),
         ("Necessito autorització o llicència per fer una rifa?",
          "Depèn del país, de la regió i sovint del municipi: en alguns llocs cal demanar autorització o llicència (per exemple, a l'ajuntament o a una altra autoritat) i en d'altres no. Aquest servei no pot saber quin és el vostre cas: confirmeu sempre les normes locals abans de vendre butlletes. Les guies pas a pas a {como_fazer} expliquen com organitzar una rifa. El Generador de Rifes ajuda a dissenyar, numerar i sortejar; no és assessorament legal."),
+        ("Com es numeren al Canva les butlletes d'una rifa?",
+         "Escriviu 0001 al taló i a la butlleta i baixeu el disseny en PDF. En un altre PDF, escriviu 0123456789 amb la mateixa lletra. Pugeu tots dos al generador: ell escriu els números següents, iguals a les dues parts."),
+        ("Com fer butlletes numerades al Word?",
+         "Amb la combinació de correspondència del Word i una llista de números feta a l'Excel. Si preferiu no muntar-ho, trieu un disseny de la galeria del Generador de Rifes i indiqueu el primer i l'últim número."),
     ],
     "uk": [
         ("Генератор лотерей дійсно безкоштовний?",
@@ -55,6 +59,10 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "Він використовує той самий рушій генерації (та ж розкладка аркуша й нумерація), але це окрема програма, яка встановлюється й потім працює без інтернету; деякі функції є лише на сайті (редактор шаблонів, розіграш із посиланням для поширення), а інші лише в застосунку (збереження запиту у власному файлі)."),
         ("Чи потрібен дозвіл або ліцензія для лотереї?",
          "Це залежить від країни, регіону, а часто й громади: в одних місцях треба отримати дозвіл або ліцензію (наприклад, у місцевій раді чи іншому органі), в інших — ні. Цей сервіс не може знати, що діє у вашому випадку: завжди перевіряйте місцеві правила перед продажем квитків. Покрокові посібники за адресою {como_fazer} пояснюють, як організувати лотерею. Генератор лотерей допомагає малювати, нумерувати й розігрувати; це не юридична консультація."),
+        ("Як пронумерувати лотерейні квитки, зроблені в Canva?",
+         "Напишіть 0001 на корінці та на квитку й завантажте макет у PDF. В іншому PDF напишіть 0123456789 тим самим шрифтом. Додайте обидва в генератор: він сам впише наступні номери, однакові на обох частинах."),
+        ("Як зробити нумеровані квитки у Word?",
+         "За допомогою злиття у Word і списку номерів, підготовленого в Excel. Якщо не хочете це налаштовувати, виберіть макет із галереї Генератора лотерей і вкажіть перший та останній номер."),
     ],
     "id": [
         ("Apakah Pembuat Undian benar-benar gratis?",
@@ -81,6 +89,10 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "Aplikasi ini memakai mesin pembuatan yang sama (tata letak lembar dan penomoran yang sama), tetapi merupakan program terpisah yang dipasang lalu berjalan tanpa internet; beberapa fitur hanya ada di situs (editor templat, pengundian dengan tautan untuk dibagikan) dan lainnya hanya di aplikasi (menyimpan permintaan ke berkasnya sendiri)."),
         ("Apakah saya perlu izin atau lisensi untuk membuat undian?",
          "Itu bergantung pada negara, wilayah, dan sering kali pemerintah daerah: di beberapa tempat Anda perlu mengurus izin atau lisensi (misalnya ke pemerintah kota atau otoritas lain), di tempat lain tidak. Layanan ini tidak bisa mengetahui kasus Anda: selalu periksa aturan setempat sebelum menjual tiket. Panduan langkah demi langkah di {como_fazer} menjelaskan cara menyelenggarakan undian. Pembuat Undian membantu mendesain, menomori, dan mengundi; ini bukan nasihat hukum."),
+        ("Bagaimana cara memberi nomor pada tiket undian buatan Canva?",
+         "Tulis 0001 pada potongan dan pada tiket, lalu unduh desainnya sebagai PDF. Di PDF lain, tulis 0123456789 dengan huruf yang sama. Unggah keduanya ke generator: nomor berikutnya ditulis sama pada kedua bagian."),
+        ("Bagaimana membuat tiket undian bernomor di Word?",
+         "Pakai fitur mail merge di Word dengan daftar nomor yang dibuat di Excel. Kalau tidak ingin menyetelnya, pilih desain dari galeri Generator Undian lalu isi nomor pertama dan terakhir."),
     ],
     "vi": [
         ("Trình tạo vé số có thực sự miễn phí không?",
@@ -107,5 +119,9 @@ DADOS: dict[str, list[tuple[str, str]]] = {
          "Ứng dụng dùng cùng bộ máy tạo vé (cùng cách sắp xếp trang và đánh số), nhưng là một chương trình riêng, sau khi cài có thể chạy không cần internet; một số tính năng chỉ có trên trang web (trình chỉnh sửa mẫu, bốc thăm có liên kết để chia sẻ) và một số chỉ có trên ứng dụng (lưu yêu cầu thành tệp riêng)."),
         ("Tôi có cần xin phép hoặc giấy phép để tổ chức bốc thăm không?",
          "Điều đó tùy thuộc vào quốc gia, khu vực và thường là cả chính quyền địa phương: có nơi cần xin phép hoặc giấy phép (ví dụ với ủy ban địa phương hoặc cơ quan khác), có nơi thì không. Dịch vụ này không thể biết trường hợp của bạn: hãy luôn kiểm tra quy định địa phương trước khi bán vé. Các hướng dẫn từng bước tại {como_fazer} giải thích cách tổ chức một cuộc bốc thăm. Trình tạo vé số chỉ giúp thiết kế, đánh số và bốc thăm; đây không phải là tư vấn pháp lý."),
+        ("Làm thế nào để đánh số vé bốc thăm thiết kế bằng Canva?",
+         "Ghi 0001 trên cuống và trên vé rồi tải mẫu xuống dạng PDF. Trong một tệp PDF khác, ghi 0123456789 cùng phông chữ. Tải cả hai lên trình tạo: nó ghi các số tiếp theo, giống nhau ở cả hai phần."),
+        ("Làm vé bốc thăm có đánh số trong Word như thế nào?",
+         "Dùng tính năng trộn thư của Word cùng danh sách số lập trong Excel. Nếu không muốn thiết lập, hãy chọn một mẫu trong thư viện của trình tạo vé và nhập số đầu tiên, số cuối cùng."),
     ],
 }

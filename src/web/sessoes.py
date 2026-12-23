@@ -34,7 +34,7 @@ def texto_de_erro(r: tuple, lg: str) -> str:
         return i18n.traduzir(r[1], lg, **r[2])
     if r[0] == "cancelado":
         return i18n.traduzir("cancelado", lg)
-    return i18n.traduzir("erro_inesperado", lg, erro=r[1])
+    return i18n.traduzir("erro_inesperado", lg, erro=r[1])      # um texto nosso ou o codigo da falha, nunca a mensagem da excecao
 
 
 def texto_de_linha(linha: dict, lg: str) -> str:
@@ -53,7 +53,7 @@ class Geracao:
     feitas: int = 0
     total: int = 0
     registo: list = field(default_factory=list)       # [{chave, params, texto}]
-    erro: tuple | None = None      # com «falhou»: ("erro", chave, params) | ("exc", texto)
+    erro: tuple | None = None      # com «falhou»: ("erro", chave, params) | ("exc", texto) | ("exc", id, classe)
     resultados: list = field(default_factory=list)
     entrega: saida.Entrega | None = None
     nome: str = ""
@@ -67,7 +67,8 @@ class SessaoEstado:
     alg_nome: str = ""
     logo_nome: str = ""               # o logotipo da marca propria (o ficheiro e `logotipo.png|jpg` na pasta da sessao)
     analise: tuple | None = None      # a resposta de `trabalhos.analisar`
-    alg_erro: tuple | None = None     # um ficheiro de algarismos recusado pelo tipo (nao chegou a ser guardado)
+    alg_erro: tuple | None = None     # um ficheiro de algarismos recusado pelo tipo: ("erro", chave, params, nome). Nao chegou a ser guardado: `alg_nome` continua a ser o do que esta na pasta
+    troca: asyncio.Lock = field(default_factory=asyncio.Lock)      # uma troca de ficheiros de cada vez (`rotas.trocar_ficheiros`)
     previa_n: int = 0
     previa_titulo: tuple | None = None
     gerar: Geracao = field(default_factory=Geracao)
@@ -139,9 +140,15 @@ class Sessoes:
             return s
 
     def obter(self, id_: str) -> SessaoEstado | None:
+        """A sessao (que conta como usada agora), ou None se nao existe ou se a sua pasta desapareceu: sem os ficheiros, a sessao acabou."""
         s = self._todas.get(id_)
-        if s is not None:
-            s.tocar()
+        if s is None:
+            return None
+        if not self.armazem.existe_sessao(id_):
+            if not s.a_correr:
+                self.apagar(id_)
+            return None
+        s.tocar()
         return s
 
     def apagar(self, id_: str) -> None:
@@ -155,12 +162,14 @@ class Sessoes:
         return self.armazem.pasta(s.id)
 
     def limpar(self, agora: float | None = None) -> int:
-        """Apaga as sessoes inativas (menos as que estao a gerar) e as pastas orfas. Devolve quantas sessoes."""
+        """Apaga as sessoes inativas (menos as que estao a gerar) e as pastas orfas. Devolve quantas sessoes.
+
+        Quem manda e o ultimo pedido: os ficheiros de uma sessao viva ficam, por muito antigos que sejam."""
         agora = time.time() if agora is None else agora
         velhas = [i for i, s in list(self._todas.items()) if not s.a_correr and agora - s.ultimo > self.validade_s]
         for i in velhas:
             self.apagar(i)
-        self.armazem.limpar_antigas(self.validade_s, agora)
+        self.armazem.limpar_antigas(self.validade_s, agora, vivas=set(self._todas))
         return len(velhas)
 
 
@@ -181,7 +190,7 @@ def _ficheiros(s: SessaoEstado, lg: str) -> tuple:
 
     if s.alg_erro is not None:
         msg = texto_de_erro(s.alg_erro, lg)
-        alg = Ficheiro(nome=s.alg_nome, estado="erro", texto="✖ " + primeira_linha(msg), detalhe=msg)
+        alg = Ficheiro(nome=s.alg_erro[3], estado="erro", texto="✖ " + primeira_linha(msg), detalhe=msg)
     elif a is not None and a[0] == "ok":
         alg = Ficheiro(nome=s.alg_nome, estado="ok", texto="✔ " + "; ".join(a[2].get(lg) or a[2]["pt"]))
     elif a is not None and a[0] == "alg":
