@@ -172,6 +172,7 @@ test.describe("o gerador, de ponta a ponta", () => {
     await page.getByTestId("dialogo-ok").click();
 
     await page.getByTestId("limpar").click();
+    await page.getByTestId("dialogo-ok").click();
     await expect(page.getByTestId("estado-template")).not.toContainText("✔");
     await page.getByTestId("guardados-abrir").click();
     await page.getByTestId("guardados-usar-Bloco").click();
