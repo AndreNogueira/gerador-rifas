@@ -536,6 +536,7 @@ T = {
     "tut_f_numeradas_b": "Necessiteu etiquetes amb un número diferent a cadascuna (inventari, torns, guarda-roba, adhesius)? Trieu una mida suggerida o escriviu la vostra en mil·límetres, l'estil (marc, franja o senzill), un títol i una línia inferior: el número queda al centre, tan gran com hi càpiga. En fer-les servir, el generador les numera com les butlletes (sèries, números a saltar, QR) i omple cada full amb tantes etiquetes com hi càpiguen. També podeu carregar una plantilla vostra amb el 0001 una vegada. {onde}",
     "web_404_titulo": "Pàgina no trobada",
     "web_404_texto": "Aquesta pàgina no existeix, o l'enllaç és incorrecte.",
+    "web_tentar_de_novo": "Torneu-ho a provar",
     "web_calculadora": "Calculadora de rifa",
     "web_calculadora_intro": "Calculeu el guany de la rifa abans de decidir el preu de la butlleta: el cost dels premis, altres costos i quantes butlletes espereu vendre.",
     "web_calc_custo_premios": "Cost dels premis",

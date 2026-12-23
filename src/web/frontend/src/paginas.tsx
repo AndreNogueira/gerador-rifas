@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { AjudaAbas } from "./AjudaAbas";
-import { api, ErroApi, type Tutorial as TutorialDados } from "./api";
+import { api, type Tutorial as TutorialDados } from "./api";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
+import { textoDoErro } from "./rede";
 import { Ligacao, navegar, useLocalizacao } from "./rota";
 
 function useTutorial(): { dados: TutorialDados | null; erro: string } {
-  const { lingua } = useI18n();
+  const { lingua, t } = useI18n();
   const [dados, setDados] = useState<TutorialDados | null>(null);
   const [erro, setErro] = useState("");
   // biome-ignore lint/correctness/useExhaustiveDependencies: o tutorial pede-se de novo quando a língua muda
@@ -16,7 +17,7 @@ function useTutorial(): { dados: TutorialDados | null; erro: string } {
     api
       .tutorial()
       .then((d) => ativo && setDados(d))
-      .catch((e: unknown) => ativo && setErro(e instanceof ErroApi ? e.message : String(e)));
+      .catch((e: unknown) => ativo && setErro(textoDoErro(e, t)));
     return () => {
       ativo = false;
     };

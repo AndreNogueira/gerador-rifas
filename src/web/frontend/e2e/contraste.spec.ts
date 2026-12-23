@@ -70,6 +70,7 @@ for (const tema of TEMAS) {
           await page.getByTestId("precario-inventada").check();
           await page.getByTestId("precario-inv-nome").fill("fichas");
           await expect(page.getByTestId("vales-previa")).toBeVisible();
+          await expect(page.getByTestId("precario-previa-img")).toBeVisible(); // a do preçário também empurra os botões por baixo dela
         }
         if (caminho === "/calculadora-de-rifa") {
           // com valores escritos: as duas caixas de resultados, o aviso de prejuízo, a diferença e um campo por perceber

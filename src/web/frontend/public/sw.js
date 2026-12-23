@@ -5,17 +5,52 @@
 const VERSAO = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = `rifas-casca-${VERSAO}`;
 const NUNCA = ["/api", "/health", "/admin", "/ajuda", "/videos", "/sw.js"]; // o caminho ou o que está debaixo dele
-const TEXTOS = /^\/api\/(linguas|textos\/\w+)$/;
+const TEXTOS = /^\/api\/(linguas|textos\/[\w-]+)$/; // com hífen: pt-br
+
+/** As línguas cujos textos se guardam: o português (a casca é a de `/`), a das páginas abertas e as que a cache da versão anterior já tinha. */
+async function textosEmUso() {
+  const usados = new Set(["/api/linguas", "/api/textos/pt"]);
+  for (const janela of await self.clients.matchAll({ type: "window", includeUncontrolled: true })) {
+    const lingua = /^\/([a-z]{2}(?:-[a-z]{2})?)(?=\/|$)/.exec(new URL(janela.url).pathname);
+    if (lingua) usados.add(`/api/textos/${lingua[1]}`);
+  }
+  for (const nome of await caches.keys()) {
+    if (!nome.startsWith("rifas-casca-")) continue;
+    for (const pedido of await (await caches.open(nome)).keys()) {
+      const caminho = new URL(pedido.url).pathname;
+      if (TEXTOS.test(caminho)) usados.add(caminho);
+    }
+  }
+  return [...usados];
+}
+
+async function instalar() {
+  const cache = await caches.open(CACHE);
+  // a casca de `/` pede-se SEM cookies: com o cookie da língua o servidor redirecionaria `/` para `/en` e a casca guardada seria a
+  // de outra página (ver src/preferencias.ts)
+  const casca = await fetch(new Request("/", { credentials: "omit", cache: "no-cache" }));
+  if (!casca.ok) throw new Error("sem casca");
+  const html = await casca.clone().text();
+  // sem o JavaScript e o CSS que o HTML pede a app não abre: se um deles falhar, a versão nova não se instala e fica a anterior
+  await cache.addAll([...new Set(html.match(/\/assets\/[\w.-]+\.(?:js|css)/g)), "/icone.svg"]);
+  await cache.put("/", casca);
+  // o resto é bom ter mas não impede a instalação: os textos em uso e o código do gerador, onde a app instalada abre (`casca.json` é
+  // escrito pelo `vite.config.ts`)
+  const gerador = await fetch("/casca.json", { cache: "no-store" })
+    .then((r) => (r.ok ? r.json() : []))
+    .catch(() => []);
+  const extras = [...(await textosEmUso()), ...gerador];
+  await Promise.all(
+    extras.map((caminho) =>
+      fetch(caminho)
+        .then((r) => (r.ok ? cache.put(caminho, r) : undefined))
+        .catch(() => undefined),
+    ),
+  );
+}
 
 self.addEventListener("install", (evento) => {
-  evento.waitUntil(
-    caches
-      .open(CACHE)
-      // a casca de `/` pede-se SEM cookies: com o cookie da língua o servidor redirecionaria `/` para `/en` e a casca guardada seria a
-      // de outra página (ver src/preferencias.ts)
-      .then((c) => c.addAll([new Request("/", { credentials: "omit" }), "/icone.svg"]))
-      .then(() => self.skipWaiting()),
-  );
+  evento.waitUntil(instalar().then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (evento) => {

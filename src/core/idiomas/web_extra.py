@@ -5168,6 +5168,13 @@ CHAVES: dict[str, dict[str, str]] = {
         "zh": "此页面不存在，或者链接有误。", "ja": "このページは存在しないか、リンクが間違っています。",
         "ko": "이 페이지는 존재하지 않거나 링크가 잘못되었습니다.", "hi": "यह पेज मौजूद नहीं है, या लिंक गलत है।",
     },
+    # o botão que aparece quando a página (ou os textos) não carregou: LimiteDeErro.tsx, i18n.tsx
+    "web_tentar_de_novo": {
+        "pt": "Tentar de novo", "en": "Try again", "es": "Reintentar", "fr": "Réessayer", "de": "Erneut versuchen",
+        "it": "Riprova", "nl": "Opnieuw proberen", "pl": "Spróbuj ponownie", "sv": "Försök igen", "cs": "Zkusit znovu",
+        "ro": "Încearcă din nou", "el": "Δοκιμάστε ξανά", "ru": "Повторить попытку", "tr": "Yeniden dene", "zh": "重试",
+        "ja": "もう一度試す", "ko": "다시 시도", "hi": "फिर से प्रयास करें",
+    },
     # «Algarismos 0–9» sem o «(obrigatório)»: o passo 2 usa esta versao quando o campo ja esta preenchido (upload manual ou a galeria,
     # que o faz sozinha) — o aviso de obrigatoriedade deixa de fazer sentido (cartoes.tsx, CartaoAlgarismos).
     "c2_titulo_sem_obrigatorio": {

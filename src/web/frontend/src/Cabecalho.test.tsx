@@ -33,7 +33,7 @@ describe("o que sai do cabeçalho para o menu «hambúrguer»", () => {
 
   it("tira primeiro o modo claro/escuro, depois o visual, e por aí fora, deixando lugar ao botão do menu", () => {
     expect(calcularOcultos(soma(11) - 1, LARGURAS, TODOS)).toEqual(["tema"]); // 10 itens + o botão do menu
-    expect(calcularOcultos(soma(9) + 8 + 44, LARGURAS, TODOS)).toEqual(["tema", "visual"]);
+    expect(calcularOcultos(soma(9) + 8 + 46, LARGURAS, TODOS)).toEqual(["tema", "visual"]);
   });
 
   it("quanto menos espaço, mais itens vão para o menu, sempre pela ordem de prioridade", () => {

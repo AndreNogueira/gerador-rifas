@@ -28,6 +28,7 @@ from .seo_textos import LOCALE_OG, sobreposto, texto
 NOME = "Gerador de Rifas"           # o nome em portugues; em cada lingua vem de `app_nome` (ver `_app_name`)
 MARCADOR_CABECALHO = "<!--seo:cabecalho-->"
 MARCADOR_CORPO = "<!--seo:corpo-->"
+_NOME_DA_CASCA = re.compile(r'(<div class="casca">.*?<p class="nome">)[^<]*(</p>)', re.S)
 LINGUAS_URL = tuple(lg for lg in i18n.LINGUAS if lg != "pt")      # as que tem prefixo no URL (/en/..); o portugues e o URL sem prefixo
 
 
@@ -722,6 +723,7 @@ def renderizar(html_base: str, pagina: Pagina, base: str, lg: str = "pt") -> str
     cab = header(pagina, base, lg)
     corpo = f'<div class="seo-estatico"><main>{pagina.corpo(lg)}</main></div>'
     html_base = re.sub(r'<html lang="[^"]*"', f'<html lang="{i18n.bcp47(lg)}"', html_base, count=1)
+    html_base = _NOME_DA_CASCA.sub(lambda m: f"{m[1]}{html.escape(_app_name(lg))}{m[2]}", html_base, count=1)   # o cabeçalho que se vê antes do JS
     if MARCADOR_CABECALHO in html_base:
         html_base = html_base.replace(MARCADOR_CABECALHO, cab, 1)
     else:                                                    # frontend sem marcadores (testes, desenvolvimento): antes de </head>

@@ -1,7 +1,8 @@
 import { type FormEvent, useState } from "react";
-import { api, ErroApi } from "./api";
+import { api } from "./api";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
+import { textoDoErro } from "./rede";
 import { Ligacao } from "./rota";
 
 const MAX_RESUMO = 100;
@@ -58,7 +59,7 @@ export function ReportarProblema({ ativo }: { ativo: boolean }) {
       });
       setNumero(r.numero);
     } catch (e) {
-      setErro(e instanceof ErroApi ? e.message : String(e));
+      setErro(textoDoErro(e, t));
     } finally {
       setEnviar(false);
     }

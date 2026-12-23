@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { api, ErroApi, type PedidoPrecario } from "./api";
+import { api, type PedidoPrecario } from "./api";
 import { guardarBlob } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { useI18n } from "./i18n";
+import { textoDoErro } from "./rede";
 
 const CHAVE = "rifas.etiquetas";
 const POR_FOLHA = 24;
@@ -83,7 +84,7 @@ export function Etiquetas({
     try {
       guardarBlob(await api.precarioEtiquetasPdf(p), "etiquetas.pdf");
     } catch (x) {
-      aviso(x instanceof ErroApi ? x.message : String(x));
+      aviso(textoDoErro(x, t));
     }
   };
   const ver = async () => {
@@ -94,7 +95,7 @@ export function Etiquetas({
       const b = await api.precarioEtiquetasPrevia(p);
       setPrevia(URL.createObjectURL(b));
     } catch (x) {
-      aviso(x instanceof ErroApi ? x.message : String(x));
+      aviso(textoDoErro(x, t));
     } finally {
       setA(false);
     }

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { AjudaAbas } from "./AjudaAbas";
-import { api, ErroApi, type PerguntaFrequente } from "./api";
+import { api, type PerguntaFrequente } from "./api";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
+import { textoDoErro } from "./rede";
 
 /** `/perguntas-frequentes`: perguntas e respostas reais sobre o serviço (gratuito, ficheiros, limites, QR, sorteio…), na língua
  * escolhida, num acordeão `<details>`/`<summary>` (como a galeria: `Galeria.tsx`). O servidor põe o mesmo texto no HTML estático. */
@@ -18,7 +19,7 @@ export function Faq() {
     api
       .faq()
       .then((d) => ativo && setPerguntas(d.perguntas))
-      .catch((e: unknown) => ativo && setErro(e instanceof ErroApi ? e.message : String(e)));
+      .catch((e: unknown) => ativo && setErro(textoDoErro(e, t)));
     return () => {
       ativo = false;
     };

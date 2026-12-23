@@ -536,6 +536,7 @@ T = {
     "tut_f_numeradas_b": "Bạn cần nhãn có số khác nhau trên mỗi nhãn (kiểm kê, số thứ tự, gửi đồ, nhãn dán)? Chọn một kích thước gợi ý hoặc nhập kích thước của bạn theo milimét, kiểu (khung, dải màu hoặc đơn giản), tiêu đề và dòng dưới: số nằm ở giữa, lớn nhất có thể. Khi dùng, trình tạo đánh số như vé (sê-ri, số bỏ qua, QR) và xếp mỗi trang nhiều nhãn nhất có thể. Bạn cũng có thể tải lên mẫu riêng có 0001 một lần. {onde}",
     "web_404_titulo": "Không tìm thấy trang",
     "web_404_texto": "Trang này không tồn tại, hoặc liên kết bị sai.",
+    "web_tentar_de_novo": "Thử lại",
     "web_calculadora": "Máy tính vé số",
     "web_calculadora_intro": "Tính lợi nhuận của vé số trước khi quyết định giá vé: chi phí giải thưởng, chi phí khác và số vé bạn dự kiến bán được.",
     "web_calc_custo_premios": "Chi phí giải thưởng",

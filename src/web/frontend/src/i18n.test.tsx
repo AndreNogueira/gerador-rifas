@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -24,10 +26,11 @@ describe("traduzir", () => {
 });
 
 function Amostra() {
-  const { t, lingua, linguas, mudarLingua } = useI18n();
+  const { t, lingua, linguas, mudarLingua, falhasDaLingua } = useI18n();
   return (
     <>
       <h1>{t("app_nome")}</h1>
+      <output data-testid="falhas">{falhasDaLingua}</output>
       <select value={lingua} onChange={(e) => mudarLingua(e.target.value)} aria-label="lingua">
         {linguas.map((l) => (
           <option key={l.codigo} value={l.codigo}>
@@ -166,5 +169,99 @@ describe("ProvedorI18n", () => {
       </ProvedorI18n>,
     );
     expect(await screen.findByRole("alert")).toHaveTextContent("servidor em baixo");
+  });
+
+  /** Um servidor em que os pedidos que `falha` escolher dão 502 sem JSON (como o de um proxy). */
+  function comFalhas(falha: (url: string) => boolean): ServidorFalso {
+    const servidor = new ServidorFalso();
+    const original = servidor.manejar;
+    servidor.manejar = (entrada, init) =>
+      falha(String(entrada))
+        ? Promise.resolve(new Response("<html>", { status: 502, statusText: "Bad Gateway" }))
+        : original(entrada, init);
+    return servidor.instalar();
+  }
+
+  it("mudar de língua com o servidor em baixo não desmonta nada nem guarda a língua (issue #297)", async () => {
+    let embaixo = false;
+    comFalhas((url) => embaixo && url.startsWith("/api/textos/"));
+    render(
+      <ProvedorI18n>
+        <Amostra />
+        <textarea aria-label="relato" />
+      </ProvedorI18n>,
+    );
+    await userEvent.type(await screen.findByLabelText("relato"), "a meio de escrever");
+    embaixo = true;
+    await userEvent.selectOptions(screen.getByLabelText("lingua"), "en");
+    await waitFor(() => expect(screen.getByTestId("falhas")).toHaveTextContent("1"));
+    expect(screen.getByRole("heading", { name: "Gerador de Rifas" })).toBeInTheDocument();
+    expect(screen.getByLabelText("relato")).toHaveValue("a meio de escrever");
+    expect(screen.getByLabelText("lingua")).toHaveValue("pt");
+    expect(lerCookie("rifas_lingua")).toBeNull();
+    embaixo = false; // escolhê-la outra vez já funciona, e o texto continua lá
+    await userEvent.selectOptions(screen.getByLabelText("lingua"), "en");
+    expect(await screen.findByRole("heading", { name: "Raffle Generator" })).toBeInTheDocument();
+    expect(screen.getByLabelText("relato")).toHaveValue("a meio de escrever");
+    expect(lerCookie("rifas_lingua")).toBe("en");
+  });
+
+  it("a lista de línguas em falta não esconde o site: fica a língua atual e a lista chega quando a rede volta", async () => {
+    let embaixo = true;
+    comFalhas((url) => embaixo && url === "/api/linguas");
+    render(
+      <ProvedorI18n>
+        <Amostra />
+      </ProvedorI18n>,
+    );
+    expect(await screen.findByRole("heading", { name: "Gerador de Rifas" })).toBeInTheDocument();
+    expect(screen.getByLabelText("lingua").querySelectorAll("option")).toHaveLength(1);
+    embaixo = false;
+    window.dispatchEvent(new Event("online"));
+    await waitFor(() =>
+      expect(screen.getByLabelText("lingua").querySelectorAll("option").length).toBeGreaterThan(1),
+    );
+  });
+
+  it.each(["online", "botão"])("1.ª carga sem textos: diz o que falhou e recupera (%s)", async (via) => {
+    let embaixo = true;
+    comFalhas((url) => embaixo && url.startsWith("/api/textos/"));
+    render(
+      <ProvedorI18n>
+        <Amostra />
+      </ProvedorI18n>,
+    );
+    const alerta = await screen.findByRole("alert");
+    expect(alerta).toHaveTextContent("Não foi possível falar com o servidor");
+    expect(alerta).not.toHaveTextContent("Bad Gateway");
+    embaixo = false;
+    if (via === "online") window.dispatchEvent(new Event("online"));
+    else await userEvent.click(screen.getByRole("button", { name: /Tentar de novo/ }));
+    expect(await screen.findByRole("heading", { name: "Gerador de Rifas" })).toBeInTheDocument();
+  });
+
+  it("a app instalada abre em /criar na língua guardada; o mesmo endereço sem a marca continua português (issue #334)", async () => {
+    const manifesto = JSON.parse(
+      readFileSync(join(__dirname, "..", "public", "manifest.webmanifest"), "utf8"),
+    ) as { id: string; start_url: string };
+    expect(manifesto.id).toBe("/"); // o de sempre: uma instalação antiga é a mesma app, não outra
+    expect(manifesto.start_url).toMatch(/^\/criar\?/);
+    _cookieBruto("rifas_lingua=en; Path=/");
+    window.history.replaceState(null, "", "/criar");
+    const { unmount } = render(
+      <ProvedorI18n>
+        <Amostra />
+      </ProvedorI18n>,
+    );
+    expect(await screen.findByRole("heading", { name: "Gerador de Rifas" })).toBeInTheDocument();
+    unmount();
+    window.history.replaceState(null, "", manifesto.start_url);
+    render(
+      <ProvedorI18n>
+        <Amostra />
+      </ProvedorI18n>,
+    );
+    expect(await screen.findByRole("heading", { name: "Raffle Generator" })).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/en/criar");
   });
 });

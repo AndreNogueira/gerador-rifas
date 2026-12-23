@@ -1,10 +1,11 @@
 import { useEffect, useRef, useState } from "react";
-import { api, ErroApi } from "./api";
+import { api } from "./api";
 import { guardarBlob } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { DESENHOS } from "./Galeria";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
+import { textoDoErro } from "./rede";
 import { SeletorDesenho } from "./SeletorDesenho";
 import {
   lerExcluir,
@@ -201,7 +202,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
       });
       guardarBlob(blob, "cartao-vencedor.pdf");
     } catch (x) {
-      setErroCartao(x instanceof ErroApi ? x.message : String(x));
+      setErroCartao(textoDoErro(x, t));
     }
   };
 
