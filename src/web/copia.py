@@ -1,7 +1,8 @@
 """A cópia de segurança semanal dos dados que NÃO se refazem, para o armazenamento de objetos do Neon (S3), e o restauro.
 
 O QUE VAI NA CÓPIA (só com `DATABASE_URL`, tudo na mesma base): `historico_diario` (o único registo que não se refaz: os eventos brutos duram 90 dias), `objetivos`, `auditoria`,
-`comentarios`, `seo_textos_bd` (os textos de SEO editados), `api_chaves` (só os SHA-256 das chaves da API, nunca as chaves), `api_pedidos` (os pedidos de chave), `guardados_codigo` (os
+`comentarios`, `seo_textos_bd` (os textos de SEO editados), `api_chaves` (só os SHA-256 das chaves da API, nunca as chaves), `api_pedidos` e `api_levantamentos` (os pedidos de chave e o
+SHA-256 do segredo com que se levantam: um sem o outro deixava por entregar os pedidos em curso), `guardados_codigo` (os
 códigos de «Os meus guardados») e `partilhas` (os desenhos e preçários partilhados por ligação). Cada tabela leva as colunas e as linhas. Fica num ficheiro `.json.gz`; o que fica de fora, e
 porquê, está em `EXCLUIDAS`: uma tabela nova tem de entrar numa das duas listas (`tests/test_web_copia.py` verifica-o).
 
@@ -33,7 +34,7 @@ from .relatorio import DEPOIS_DAS
 
 log = logging.getLogger("rifas.copia")
 
-TABELAS = ("historico_diario", "objetivos", "auditoria", "comentarios", "seo_textos_bd", "api_chaves", "api_pedidos", "guardados_codigo", "partilhas")
+TABELAS = ("historico_diario", "objetivos", "auditoria", "comentarios", "seo_textos_bd", "api_chaves", "api_pedidos", "api_levantamentos", "guardados_codigo", "partilhas")
 EXCLUIDAS = {                                                # as tabelas da app que NÃO vão na cópia, e porquê
     "eventos": "volumosa e com prazo; o resumo de cada dia está em `historico_diario`",
     "pedidos": "volumosa e com prazo; o resumo de cada dia está em `historico_diario`",

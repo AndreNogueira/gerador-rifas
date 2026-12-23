@@ -342,4 +342,9 @@ def test_postgres_os_codigos_e_as_partilhas_voltam_numa_base_vazia_e_os_expirado
     assert g.obter(codigo) == ("Rifa da escola", {"inicio": "1", "fim": "500"}) and g.obter(velho) is None
     assert p.obter(partilha) == '{"nome":"cartaz"}' and p.obter(p_velha) is None
     assert pedido is not None and [x.nome for x in Chaves(URL_PG).listar_pedidos()] == ["Associação"]
+    chaves = Chaves(URL_PG)                                                                                    # e quem pediu ainda levanta a chave com o segredo que recebeu
+    assert entraram["api_levantamentos"] == 1 and pedido.segredo not in json.dumps(dados)
+    assert chaves.aprovar_pedido(pedido.id, 500).chave is None
+    info, chave = chaves.levantar(pedido.segredo)
+    assert info.quota == 500 and chaves.autenticar(chave) is not None
     limpar()
