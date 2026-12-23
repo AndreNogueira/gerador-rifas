@@ -33,9 +33,6 @@ function useArtigosDoBlog(): { artigos: ArtigoNaListaBlog[] | null; erro: string
 export function IndiceBlog() {
   const { t } = useI18n();
   const { artigos, erro } = useArtigosDoBlog();
-  useEffect(() => {
-    document.title = `${t("web_menu_blog")} | ${t("app_nome")}`;
-  }, [t]);
   return (
     <div className="pagina">
       <article className="cartao texto-pagina guia" data-testid="indice-blog">
