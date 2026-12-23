@@ -54,6 +54,7 @@ T = {
     "escolher": "Cerca…",
     "c2_titulo": "Xifres 0–9 (obligatori)",
     "c2_titulo_sem_obrigatorio": "Xifres 0–9",
+    "web_c2_galeria": "Si trieu un disseny ja fet, aquest pas es completa sol.",
     "c2_placeholder": "PDF, PNG o JPG amb 0123456789",
     "c2_precisa": "✖ Trieu un fitxer amb les xifres 0–9, amb la mateixa lletra dels números de la plantilla.",
     "c2_analisar": "Llegint les xifres…",

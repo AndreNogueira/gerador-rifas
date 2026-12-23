@@ -34,6 +34,7 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
   const { t } = useI18n();
   const s = useSessao();
   const [expandido, setExpandido] = useState(false);
+  const [galeriaAberta, setGaleriaAberta] = useState(false);
   const a_gerar = aCorrer(s.sessao);
 
   // no telemóvel o resultado aparece fora do ecrã: leva-se lá quem tocou no botão (`resultado.tsx`)
@@ -102,12 +103,14 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
               perdeuFicheiros={s.perdeuFicheiros}
               erroAoAbrir={s.erroAoAbrir}
               aoEscolher={(f) => void s.carregarTemplate(f)}
+              aoAlternarGaleria={setGaleriaAberta}
             />
             <CartaoAlgarismos
               sessao={s.sessao}
               ocupado={s.ocupado}
               bloqueado={a_gerar}
               lembrado={s.algarismosLembrados}
+              galeriaAberta={galeriaAberta}
               aoEscolher={(f) => void s.carregarAlgarismos(f)}
               aoPedirAjuda={
                 <Ligacao para={`/tutorial?p=${TOPICO_ALGARISMOS}`} className="ajuda">
@@ -144,7 +147,10 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
           sessao={s.sessao}
           erro={s.erroPrevia}
           expandido={expandido}
-          aoAlternar={() => setExpandido((e) => !e)}
+          aoAlternar={() => {
+            setExpandido((e) => !e);
+            setGaleriaAberta(false); // a coluna sai do ecrã e volta com a caixa fechada
+          }}
         />
       </div>
       {avisoPronto}

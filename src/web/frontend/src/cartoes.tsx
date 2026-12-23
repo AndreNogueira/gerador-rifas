@@ -159,7 +159,9 @@ export function CartaoTemplate({
   perdeuFicheiros,
   erroAoAbrir,
   aoEscolher,
+  aoAlternarGaleria,
 }: PropsComuns & {
+  aoAlternarGaleria: (aberta: boolean) => void;
   campos: Campos;
   calculo: Calculo | null;
   /** A sessão expirou com ficheiros lá dentro: diz-se aqui, onde se carregam de novo. */
@@ -203,7 +205,7 @@ export function CartaoTemplate({
       <p className="suave dica" data-testid="aviso-licenca">
         {t("web_aviso_licenca")}
       </p>
-      <Galeria desativado={bloqueado || ocupado !== null} />
+      <Galeria desativado={bloqueado || ocupado !== null} aoAlternar={aoAlternarGaleria} />
       <EtiquetasNumeradas desativado={bloqueado || ocupado !== null} />
       <p className="suave">
         <Ligacao para="/editor" className="editor-ligacao" data-testid="ligacao-editor">
@@ -274,11 +276,25 @@ export function CartaoAlgarismos({
   aoEscolher,
   aoPedirAjuda,
   lembrado = "",
-}: PropsComuns & { aoEscolher: (f: File) => void; aoPedirAjuda: ReactNode; lembrado?: string }) {
+  galeriaAberta,
+}: PropsComuns & {
+  aoEscolher: (f: File) => void;
+  aoPedirAjuda: ReactNode;
+  lembrado?: string;
+  galeriaAberta: boolean;
+}) {
   const { t } = useI18n();
   const ficheiro = sessao?.algarismos;
-  // já preenchido (upload manual ou a galeria, que o faz sozinha): o «(obrigatório)» deixa de fazer sentido
-  const titulo = ficheiro?.estado === "ok" ? t("c2_titulo_sem_obrigatorio") : t("c2_titulo");
+  // ainda não se enviou nada: tanto pode vir um modelo próprio (que precisa dos algarismos) como um desenho da galeria (que já os traz)
+  const nadaEnviado =
+    (sessao?.template.estado ?? "vazio") === "vazio" &&
+    (ficheiro?.estado ?? "vazio") === "vazio" &&
+    !ficheiro?.nome;
+  // já preenchido (upload manual ou a galeria, que o faz sozinha), ou a caminho disso com a galeria aberta: «(obrigatório)» não faz sentido
+  const titulo =
+    ficheiro?.estado === "ok" || (nadaEnviado && galeriaAberta)
+      ? t("c2_titulo_sem_obrigatorio")
+      : t("c2_titulo");
   return (
     <Cartao passo={2} titulo={titulo}>
       <Carregar
@@ -294,7 +310,7 @@ export function CartaoAlgarismos({
         </Estado>
       ) : (
         <Estado cor={ficheiro ? COR_DO_ESTADO[ficheiro.estado] : "suave"} testid="estado-algarismos">
-          {ficheiro?.texto ?? ""}
+          {nadaEnviado ? t("web_c2_galeria") : ficheiro?.texto}
         </Estado>
       )}
       {lembrado && ficheiro?.estado === "ok" && (

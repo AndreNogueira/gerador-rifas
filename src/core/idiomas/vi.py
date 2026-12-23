@@ -54,6 +54,7 @@ T = {
     "escolher": "Duyệt…",
     "c2_titulo": "Chữ số 0–9 (bắt buộc)",
     "c2_titulo_sem_obrigatorio": "Chữ số 0–9",
+    "web_c2_galeria": "Nếu bạn chọn một thiết kế có sẵn, bước này sẽ tự hoàn tất.",
     "c2_placeholder": "PDF, PNG hoặc JPG chứa 0123456789",
     "c2_precisa": "✖ Hãy chọn tệp chứa chữ số 0–9, cùng phông với các số của mẫu.",
     "c2_analisar": "Đang đọc chữ số…",

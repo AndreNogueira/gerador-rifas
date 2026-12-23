@@ -5494,6 +5494,20 @@ CHAVES: dict[str, dict[str, str]] = {
         "ro": "Cifre 0–9", "el": "Ψηφία 0–9", "ru": "Цифры 0–9", "tr": "Rakamlar 0–9", "zh": "数字 0–9",
         "ja": "数字 0–9", "ko": "숫자 0–9", "hi": "अंक 0–9",
     },
+    # passo 2 ainda vazio: os desenhos da galeria já trazem os algarismos (issues #278 e #374)
+    "web_c2_galeria": {
+        "pt": "Se escolher um desenho pronto, este passo fica feito sozinho.", "en": "If you pick a ready-made design, this step is done for you.",
+        "es": "Si elige un diseño listo, este paso se hace solo.",
+        "fr": "Si vous choisissez un dessin prêt à l'emploi, cette étape se fait toute seule.",
+        "de": "Wenn Sie ein fertiges Design wählen, erledigt sich dieser Schritt von selbst.",
+        "it": "Se scegli un disegno già pronto, questo passo si completa da solo.",
+        "nl": "Als u een kant-en-klaar ontwerp kiest, gaat deze stap vanzelf.", "pl": "Jeśli wybierzesz gotowy wzór, ten krok wykona się sam.",
+        "sv": "Om du väljer en färdig design görs det här steget automatiskt.", "cs": "Pokud vyberete hotový návrh, tento krok se provede sám.",
+        "ro": "Dacă alegeți un model gata făcut, acest pas se completează singur.",
+        "el": "Αν επιλέξετε ένα έτοιμο σχέδιο, αυτό το βήμα γίνεται μόνο του.", "ru": "Если выбрать готовый дизайн, этот шаг выполнится сам.",
+        "tr": "Hazır bir tasarım seçerseniz bu adım kendiliğinden tamamlanır.", "zh": "如果选择现成的设计，这一步会自动完成。", "ja": "用意されたデザインを選ぶと、この手順は自動で完了します。",
+        "ko": "준비된 디자인을 고르면 이 단계는 자동으로 완료됩니다.", "hi": "तैयार डिज़ाइन चुनने पर यह चरण अपने आप पूरा हो जाता है।",
+    },
     # rótulo do menu «Ajuda» e título da página `/glossario-de-rifas` (ver `web/glossario.py`)
     "web_glossario": {
         "pt": "Glossário", "en": "Glossary", "es": "Glosario", "fr": "Glossaire", "de": "Glossar",

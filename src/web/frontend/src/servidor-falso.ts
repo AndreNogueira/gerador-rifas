@@ -380,6 +380,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     c1_analisar: "A analisar o template…",
     c2_titulo: "Algarismos (obrigatório)",
     c2_titulo_sem_obrigatorio: "Algarismos",
+    web_c2_galeria: "Se escolher um desenho pronto, este passo fica feito sozinho.",
     c2_placeholder: "PDF, PNG ou JPG",
     c2_analisar: "A analisar os algarismos…",
     c2_precisa: "✖ Escolha um ficheiro com os algarismos 0–9, na mesma letra dos números do template.",

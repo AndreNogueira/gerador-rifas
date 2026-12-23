@@ -32,6 +32,27 @@ function abrir() {
 const previas = () => servidor.chamadas("GET", /\/api\/galeria\/previa\.png/);
 
 describe("galeria de templates (M4)", () => {
+  it("com a galeria aberta o passo 2 não diz «obrigatório»; ao fechá-la, ou com um modelo próprio, volta a dizer (#374)", async () => {
+    abrir();
+    const caixa = (await screen.findByTestId("galeria")).querySelector("summary") as Element;
+    const passo2 = (nome: string) => screen.findByRole("region", { name: nome });
+    await passo2("Algarismos (obrigatório)");
+    expect(t("estado-algarismos")).toHaveTextContent("Se escolher um desenho pronto, este passo fica feito");
+    await userEvent.click(caixa);
+    await passo2("Algarismos");
+    expect(t("estado-algarismos")).toHaveTextContent("Se escolher um desenho pronto, este passo fica feito");
+    await userEvent.click(caixa);
+    await passo2("Algarismos (obrigatório)");
+    await userEvent.click(caixa);
+    await passo2("Algarismos");
+    await userEvent.upload(
+      t("upload-template"),
+      new File(["%PDF-1.4 x"], "meu.pdf", { type: "application/pdf" }),
+    );
+    await passo2("Algarismos (obrigatório)"); // mesmo com a galeria aberta: o modelo próprio precisa deles
+    expect(t("estado-algarismos")).not.toHaveTextContent("Se escolher um desenho pronto");
+  });
+
   it("só pede a pré-visualização com a galeria aberta e com os textos escritos", async () => {
     abrir();
     const galeria = await screen.findByTestId("galeria");

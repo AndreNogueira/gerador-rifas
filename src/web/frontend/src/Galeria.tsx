@@ -71,7 +71,14 @@ function Contagem({ valor, max }: { valor: string; max: number }) {
  * «Sem template? Escolha um da galeria»: um desenho, os textos da rifa, e «Usar este template» cria o template e os algarismos na sessão.
  * A pré-visualização desenha-se no servidor (com os textos escritos); as letras que a Vera não tem dão um aviso em vez de uma imagem.
  */
-export function Galeria({ desativado }: { desativado: boolean }) {
+export function Galeria({
+  desativado,
+  aoAlternar,
+}: {
+  desativado: boolean;
+  /** Abriu-se ou fechou-se a caixa. */
+  aoAlternar?: (aberta: boolean) => void;
+}) {
   const { t, lingua } = useI18n();
   const s = useSessao();
   const { confirmar } = useDialogos();
@@ -150,7 +157,14 @@ export function Galeria({ desativado }: { desativado: boolean }) {
   const nomeDoDesenho = DESENHOS.find((d) => d.id === desenho)?.nome ?? "";
 
   return (
-    <details className="galeria" data-testid="galeria" onToggle={(e) => setAberto(e.currentTarget.open)}>
+    <details
+      className="galeria"
+      data-testid="galeria"
+      onToggle={(e) => {
+        setAberto(e.currentTarget.open);
+        aoAlternar?.(e.currentTarget.open);
+      }}
+    >
       <summary>
         <Icone nome="paleta" />
         {t("web_galeria")}
