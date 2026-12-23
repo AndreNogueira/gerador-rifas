@@ -44,6 +44,14 @@ describe("guias «como fazer»", () => {
     expect(guia.querySelectorAll("ol > li")).toHaveLength(5);
   });
 
+  it("o guia «quantos» mostra a tabela de bilhetes por folha A4 (issue #308)", async () => {
+    abrir("/quantos-bilhetes-de-rifa-fazer");
+    const tabela = await screen.findByTestId("guia-tabela");
+    expect(within(tabela).getAllByRole("columnheader")).toHaveLength(3);
+    expect(within(tabela).getByRole("cell", { name: "189 × 54 (desenho da galeria)" })).toBeInTheDocument();
+    expect(tabela).toHaveTextContent("500 bilhetes a 5 por folha são 100 folhas.");
+  });
+
   it("o guia do preçário (por tema, não por público) também tem a sua página", async () => {
     abrir("/como-fazer-o-precario-de-uma-festa");
     expect(await screen.findByTestId("guia-precario")).toBeInTheDocument();

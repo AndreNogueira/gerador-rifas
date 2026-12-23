@@ -182,6 +182,14 @@ class ListaGuias(BaseModel):
     frase_limite: str = ""     # o limite de 30 000 números (a frase de «/sobre»), no fim do índice
 
 
+class TabelaDaFolha(BaseModel):
+    pergunta: str
+    cabecalho: list[str]
+    linhas: list[list[str]]
+    exemplo: str
+    nota: str
+
+
 class GuiaTexto(BaseModel):
     titulo: str
     intro: str
@@ -190,6 +198,7 @@ class GuiaTexto(BaseModel):
     fim: str
     data_modificacao: str = ""  # «YYYY-MM-DD», a mesma do `dateModified`; vazio = sem data
     frase_limite: str = ""      # só nos guias onde é relevante (`seo.GUIDES_WITH_LIMIT`)
+    tabela: TabelaDaFolha | None = None  # só no guia «quantos» (bilhetes por folha A4)
 
 
 class ArtigoNaListaBlog(BaseModel):

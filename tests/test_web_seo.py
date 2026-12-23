@@ -1,4 +1,5 @@
 """SEO: <head> por rota, texto estatico para robos, robots.txt, sitemap.xml, 404 a serio e o que nao deve ser indexado."""
+import html
 import json
 import re
 from pathlib import Path
@@ -559,3 +560,30 @@ def test_o_botao_dos_guias_leva_ao_gerador():
     for lg, destino in (("pt", "/criar"), ("en", "/en/criar")):
         html_ = seo.ROTAS["/rifas-para-escolas"].corpo(lg)
         assert f'<a href="{destino}">{i18n.traduzir("web_lp_cta", lg)}</a>' in html_
+
+
+def test_a_tabela_de_bilhetes_por_folha_tem_os_valores_do_motor(cliente):
+    """#308: cada valor da tabela do guia «quantos» e o que o motor calcula para essa rifa numa folha A4, e esta no HTML inicial."""
+    from types import SimpleNamespace
+
+    from core import disposicao_da_folha, galeria
+    from core.motor import MM, Ret
+
+    def motor(largura, altura, margem):
+        rifa = SimpleNamespace(n_campos=1, celula=Ret(0, 0, largura * MM, altura * MM), celula_origem="pagina")
+        return disposicao_da_folha(rifa, "A4", margem).maximo
+
+    gw, gh = galeria.LARGURA / MM, galeria.ALTURA / MM
+    esperado = [("189 × 54", 5, motor(gw, gh, 5)), ("148 × 50", 0, motor(148, 50, 0)),
+                ("148 × 50", 5, motor(148, 50, 5)), ("140 × 54", 5, motor(140, 54, 5))]
+    assert [n for *_, n in esperado] == [5, 8, 6, 7]
+    for lg in i18n.LINGUAS:
+        t = guias.guia("quantos", lg)["tabela"]
+        assert [(linha[0].split(" (")[0], int(linha[1]), int(linha[2])) for linha in t["linhas"]] == esperado
+        assert "100" in t["exemplo"] and "{" not in t["exemplo"]
+        html_ = seo.ROTAS["/quantos-bilhetes-de-rifa-fazer"].corpo(lg)
+        for tamanho, margem, n in esperado:
+            assert re.search(rf"<td>{tamanho}[^<]*</td><td>{margem}</td><td>{n}</td>", html_)
+        assert html.escape(t["pergunta"]) in html_ and html.escape(t["nota"]) in html_
+    assert cliente.get("/api/guia/quantos").json()["tabela"]["linhas"]
+    assert cliente.get("/api/guia/escolas").json()["tabela"] is None

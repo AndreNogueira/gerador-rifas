@@ -356,6 +356,14 @@ def _tool_link(nome: str, lg: str) -> str:
     return f'<p><a href="{_escaped_path(lg, caminho)}">{html.escape(i18n.traduzir(chave, lg))}</a></p>'
 
 
+def _tabela_html(t: dict) -> str:
+    """A tabela «bilhetes por folha A4» do guia «quantos» (`guias/folha.py`), como o `Guia.tsx` a desenha."""
+    linha = lambda celulas, tag: "<tr>" + "".join(f"<{tag}>{html.escape(c)}</{tag}>" for c in celulas) + "</tr>"  # noqa: E731
+    return (f"<h2>{html.escape(t['pergunta'])}</h2><table><thead>{linha(t['cabecalho'], 'th')}</thead>"
+            f"<tbody>{''.join(linha(c, 'td') for c in t['linhas'])}</tbody></table>"
+            f"<p>{html.escape(t['exemplo'])}</p><p>{html.escape(t['nota'])}</p>")
+
+
 def _body_guide(nome: str) -> Callable[[str], str]:
     def corpo(lg: str) -> str:
         g = guias.guia(nome, lg)
@@ -372,9 +380,10 @@ def _body_guide(nome: str) -> Callable[[str], str]:
         limite_html = f"<p>{html.escape(limite)}</p>" if limite else ""
         passos = "".join(f"<li><strong>{html.escape(p['titulo'])}.</strong> {html.escape(p['texto'])}</li>" for p in g["passos"])
         dicas = "".join(f"<li>{html.escape(d)}</li>" for d in g["dicas"])
+        tabela_html = _tabela_html(g["tabela"]) if g["tabela"] else ""
         outros = (f'<h2>{html.escape(i18n.traduzir("web_guias_outros", lg))}</h2>{_guide_list(lg, nome)}'
                   f'<p><a href="{_escaped_path(lg, guias.INDICE)}">{html.escape(i18n.traduzir("web_guia_todos", lg))}</a></p>')
-        return (f"<h1>{html.escape(g['titulo'])}</h1>{meta_html}{resumo}<p>{html.escape(g['intro'])}</p><ol>{passos}</ol><ul>{dicas}</ul>"
+        return (f"<h1>{html.escape(g['titulo'])}</h1>{meta_html}{resumo}<p>{html.escape(g['intro'])}</p><ol>{passos}</ol>{tabela_html}<ul>{dicas}</ul>"
                 f"<p>{html.escape(g['fim'])}</p>{limite_html}{_tool_link(nome, lg)}{outros}{_back_link(lg)}")
     return corpo
 

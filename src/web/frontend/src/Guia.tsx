@@ -35,6 +35,36 @@ const FERRAMENTA_DO_GUIA: Record<string, { caminho: string; chave: string }> = {
   precario: { caminho: "/precario", chave: "web_precario_titulo" },
 };
 
+function TabelaDaFolha({ tabela }: { tabela: NonNullable<GuiaDeTexto["tabela"]> }) {
+  return (
+    <section data-testid="guia-tabela">
+      <h2>{tabela.pergunta}</h2>
+      <table>
+        <thead>
+          <tr>
+            {tabela.cabecalho.map((c) => (
+              <th key={c} scope="col">
+                {c}
+              </th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          {tabela.linhas.map((linha) => (
+            <tr key={linha.join("|")}>
+              {linha.map((c, i) => (
+                <td key={tabela.cabecalho[i]}>{c}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p>{tabela.exemplo}</p>
+      <p className="suave">{tabela.nota}</p>
+    </section>
+  );
+}
+
 /**
  * «Como fazer uma rifa para a escola / a associação»: texto escrito (título, introdução, 5 passos e 3 dicas) na língua escolhida, que o servidor
  * também põe no HTML estático para os motores de pesquisa, e ligações para o gerador, o editor e o tutorial.
@@ -95,6 +125,7 @@ export function Guia({ nome, responsavel }: { nome: string; responsavel: string 
                 </li>
               ))}
             </ol>
+            {guia.tabela && <TabelaDaFolha tabela={guia.tabela} />}
             <ul className="guia-dicas">
               {guia.dicas.map((d) => (
                 <li key={d}>{d}</li>

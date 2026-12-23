@@ -905,6 +905,16 @@ export class ServidorFalso {
         fim: "O serviço é gratuito.",
         data_modificacao: "2026-11-27",
         frase_limite: "",
+        tabela:
+          nome === "quantos"
+            ? {
+                pergunta: "Quantos bilhetes de rifa cabem numa folha A4?",
+                cabecalho: ["Tamanho do bilhete (mm)", "Margem (mm)", "Rifas por folha"],
+                linhas: [["189 × 54 (desenho da galeria)", "5", "5"]],
+                exemplo: "500 bilhetes a 5 por folha são 100 folhas.",
+                nota: "Os valores mudam com a margem.",
+              }
+            : null,
       });
     }
     if (url === "/api/glossario")

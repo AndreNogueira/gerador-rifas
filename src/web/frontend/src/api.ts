@@ -280,6 +280,14 @@ export interface GuiaDeTexto {
   fim: string;
   data_modificacao: string;
   frase_limite: string;
+  /** Só no guia «quantos»: quantos bilhetes cabem numa folha A4 (valores do motor). */
+  tabela?: {
+    pergunta: string;
+    cabecalho: string[];
+    linhas: string[][];
+    exemplo: string;
+    nota: string;
+  } | null;
 }
 /** Um guia «como fazer» na lista (o índice e as ligações entre guias): o título e o resumo na língua escolhida. */
 export interface GuiaNaLista {
