@@ -16,7 +16,10 @@ function permitido(robots: string, caminho: string): boolean {
   return melhor.permite;
 }
 
-test("com o robots.txt respeitado cada página mantém o h1 e o título servidos", async ({ page, request }) => {
+test("com o robots.txt respeitado cada página mantém o h1 e o título servidos, sem abrir janelas", async ({
+  page,
+  request,
+}) => {
   test.setTimeout(240_000);
   const robots = await (await request.get("/robots.txt")).text();
   const mapa = await (await request.get("/sitemap.xml")).text();
@@ -41,5 +44,6 @@ test("com o robots.txt respeitado cada página mantém o h1 e o título servidos
     await expect.soft(page.locator(".seo-estatico"), caminho).toHaveCount(0); // o React já desenhou
     await expect.soft(page.locator("h1").first(), caminho).toHaveText(h1);
     await expect.soft(page, caminho).toHaveTitle(titulo);
+    await expect.soft(page.getByTestId("dialogo-texto"), `${caminho}: abriu uma janela`).toHaveCount(0);
   }
 });
