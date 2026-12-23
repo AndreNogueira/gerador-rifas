@@ -21,7 +21,7 @@ from urllib.parse import urlsplit
 
 from core import i18n
 
-from . import seo
+from . import config, seo
 from .relatorio import RelatoriosEnviados
 
 ENDERECO = "https://api.indexnow.org/indexnow"
@@ -41,7 +41,10 @@ class EstadoIndexNow:
 
 
 def ligado(base: str) -> bool:
-    """`INDEXNOW=0` desliga e `INDEXNOW=1` força; por omissão só no Render e com um endereço público a sério (nunca em localhost)."""
+    """`INDEXNOW=0` desliga e `INDEXNOW=1` força; por omissão só no Render e com um endereço público a sério (nunca em localhost).
+    Com `SEM_INDICE` (staging) nunca se avisa ninguém, nem com `INDEXNOW=1`."""
+    if config.sem_indexacao():
+        return False
     v = os.environ.get("INDEXNOW", "").strip().lower()
     if v in ("0", "false", "nao", "não"):
         return False

@@ -454,8 +454,7 @@
       width: 100%;
       min-height: 44px;
       padding: 0 2.2rem 0 10px;
-      font: inherit;
-      font-size: 0.95rem;
+      font-family: inherit;
       font-weight: 600;
       border-radius: 9px;
     }
@@ -468,7 +467,7 @@
   padding-block: 0;
 
   &:focus-within {
-    outline: 2px solid var(--nav-ativo);
+    outline: 3px solid var(--foco-faixa);
     outline-offset: 2px;
   }
   select {
@@ -480,7 +479,6 @@
     background: transparent;
     color: var(--pilula-texto);
     font-weight: 600;
-    font-size: 0.92rem;
     border-radius: 0;
     box-shadow: none;
 
@@ -491,6 +489,22 @@
   option {
     color: #1d1240;
     background: #fff;
+  }
+}
+// a língua: globo e código à vista; o `select` fica transparente por cima da pílula toda (a lista continua com os nomes completos)
+.seletor-lingua {
+  position: relative;
+  padding-block: 8px; // a altura das outras pílulas (o `select` já não a dá); em ecrãs de toque valem os 44 px de `_base.scss`
+  cursor: pointer;
+
+  select {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    opacity: 0;
+    cursor: pointer;
   }
 }
 // o seletor de língua mostra o nome nativo de cada uma (p.ex. «Tiếng Việt», «Čeština»): usa a letra do sistema em vez
@@ -526,6 +540,7 @@
 }
 .pagina {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   max-width: none; // as páginas de texto (guias, tutorial, termos…) ocupam a largura do conteúdo
 

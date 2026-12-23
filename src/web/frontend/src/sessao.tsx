@@ -77,6 +77,8 @@ interface Contexto {
   limpar: () => Promise<void>;
   /** A sessão perdeu-se com ficheiros lá dentro: o passo 1 diz para os carregar de novo (issue #268). */
   perdeuFicheiros: boolean;
+  /** Não foi possível abrir a sessão ao entrar no gerador (sem rede, servidor cheio): o motivo, dito no passo 1 sem abrir uma janela. */
+  erroAoAbrir: string;
   /** A gerar, mas o servidor não responde há mais de 10 s: diz-se junto do estado e continua-se a tentar (issue #296). */
   semLigacao: boolean;
   /** Faltam poucos minutos para a sessão expirar por inatividade (issue #238): mostrar o aviso de continuar. */
@@ -106,6 +108,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   const [previaDe, setPreviaDe] = useState("");
   const [semLigacao, setSemLigacao] = useState(false);
   const [perdeuFicheiros, setPerdeuFicheiros] = useState(false);
+  const [erroAoAbrir, setErroAoAbrir] = useState("");
   // só o gerador precisa de uma sessão logo ao abrir; as outras páginas (landing, guias, termos, …) nunca a pedem sozinhas (issue #268)
   const emCriar = useLocalizacao().split("?")[0] === "/criar";
   const id = useRef<string | null>(null);
@@ -128,6 +131,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   const aplicar = useCallback((s: Sessao) => {
     id.current = s.sessao;
     comFicheiros.current = temFicheiros(s);
+    setErroAoAbrir("");
     guardarSessao({ id: s.sessao, ficheiros: comFicheiros.current });
     if (s.template.estado === "ok") setPerdeuFicheiros(false);
     desde.current = s.trabalho.proximo;
@@ -217,6 +221,8 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   // ---- no gerador há sempre uma sessão: ao abri-lo, e outra vez se ela se perder
   const semSessao = sessao === null;
   const jaFalhou = useRef(false);
+  const textoDoErroAoAbrir = useRef<(e: unknown) => string>(() => "");
+  textoDoErroAoAbrir.current = (e) => (e instanceof ErroApi && e.message ? e.message : t("web_erro_rede"));
   useEffect(() => {
     if (!emCriar || !semSessao) {
       jaFalhou.current = false;
@@ -225,14 +231,14 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
     if (jaFalhou.current) return;
     let ativo = true;
     garantirSessao().catch((e) => {
-      if (!ativo) return; // já saiu do gerador: não se lhe abre uma janela noutra página
+      if (!ativo) return; // já saiu do gerador
       jaFalhou.current = true; // não insiste sozinho; a ação seguinte volta a tentar
-      void falhar(e);
+      setErroAoAbrir(textoDoErroAoAbrir.current(e)); // ninguém pediu nada: diz-se no passo 1, sem janela (issue #317)
     });
     return () => {
       ativo = false;
     };
-  }, [emCriar, semSessao, garantirSessao, falhar]);
+  }, [emCriar, semSessao, garantirSessao]);
 
   // ---- mudou a língua: pede de novo o estado (os textos vêm traduzidos do servidor)
   useEffect(() => {
@@ -529,6 +535,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
         }
       },
       perdeuFicheiros,
+      erroAoAbrir,
       semLigacao,
       expiraEmBreve,
       renovarSessao,
@@ -550,6 +557,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       falhar,
       falharEmFundo,
       perdeuFicheiros,
+      erroAoAbrir,
       semLigacao,
       garantirSessao,
       largarSessao,

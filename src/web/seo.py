@@ -28,6 +28,7 @@ from .seo_textos import LOCALE_OG, sobreposto, texto
 NOME = "Gerador de Rifas"           # o nome em portugues; em cada lingua vem de `app_nome` (ver `_app_name`)
 MARCADOR_CABECALHO = "<!--seo:cabecalho-->"
 MARCADOR_CORPO = "<!--seo:corpo-->"
+_NOME_DA_CASCA = re.compile(r'(<div class="casca">.*?<p class="nome">)[^<]*(</p>)', re.S)
 LINGUAS_URL = tuple(lg for lg in i18n.LINGUAS if lg != "pt")      # as que tem prefixo no URL (/en/..); o portugues e o URL sem prefixo
 
 
@@ -108,12 +109,42 @@ def _ptbr_nome(nome: Callable[[str], str], ptbr: str) -> Callable[[str], str]:
     return lambda lg: ptbr if lg == "pt-br" else nome(lg)
 
 
+# Só estas línguas tinham o título de «/sobre» curto demais («Info», «Acerca de»); a cláusula é o título a negrito de um parágrafo de
+# `web_sobre_corpo`, nunca texto inventado (issue #319, retoma o PR #184). App.tsx tem a mesma lista: mudar aqui também lá.
+_ABOUT_CLAUSE = {
+    "pt": "Gratuito e privado", "pt-br": "Gratuito e privado", "en": "Free and private", "de": "Kostenlos und privat",
+    "nl": "Gratis en privé",
+}
+
+
+def _about_name(lg: str) -> str:
+    nome = _page_name("mi_sobre")(lg)
+    return f"{nome} — {_ABOUT_CLAUSE[lg]}" if lg in _ABOUT_CLAUSE else nome
+
+
+_NUM_30000 = re.compile(r"30[\s,.]?000")
+
+
+def limit_sentence(lg: str) -> str:
+    """A frase de «/sobre» que diz o limite de 30 000 números (nunca texto novo): os guias das escolas e das associações e o índice
+    «como fazer» mostram-na. Sem número nessa frase na língua devolve ""."""
+    corpo = i18n.traduzir("web_sobre_corpo", lg, app=_app_name(lg))
+    for frase in re.split(r"(?<=[.!?।])\s+|(?<=。)|\n+", corpo):
+        if _NUM_30000.search(frase):
+            return frase.strip()
+    return ""
+
+
+GUIDES_WITH_LIMIT = ("escolas", "associacoes")   # guias onde o limite é relevante
+_GUIDES_WITH_SUMMARY = ("escolas",)              # resumo de uma linha sob o título, feito com os títulos dos passos
+
+
 def _links_de_ferramentas(lg: str) -> str:
     """O tutorial, o vídeo e o «sobre»: usados tanto por `/criar` como pela página inicial."""
     return (
         f'<nav><a href="{_escaped_path(lg, "/tutorial")}">{html.escape(_page_name("tut_titulo")(lg))}</a> '
         f'<a href="{_escaped_path(lg, "/video")}">{html.escape(_page_name("mi_video")(lg))}</a> '
-        f'<a href="{_escaped_path(lg, "/sobre")}">{html.escape(_page_name("mi_sobre")(lg))}</a></nav>'
+        f'<a href="{_escaped_path(lg, "/sobre")}">{html.escape(_about_name(lg))}</a></nav>'
     )
 
 
@@ -328,18 +359,31 @@ def _tool_link(nome: str, lg: str) -> str:
 def _body_guide(nome: str) -> Callable[[str], str]:
     def corpo(lg: str) -> str:
         g = guias.guia(nome, lg)
+        meta = []
+        responsavel = config.responsavel()
+        if responsavel:                              # o mesmo nome do `author` do JSON-LD
+            meta.append(f'<a href="{_escaped_path(lg, "/sobre")}">{html.escape(i18n.traduzir("web_guia_por", lg, nome=responsavel))}</a>')
+        data = guide_modified(nome)                  # a mesma data do `dateModified`
+        if data:
+            meta.append(f'<time datetime="{data}">{html.escape(i18n.traduzir("web_guia_atualizado", lg, data=data))}</time>')
+        meta_html = f"<p>{' · '.join(meta)}</p>" if meta else ""
+        resumo = f"<p>{html.escape(' · '.join(p['titulo'] for p in g['passos']))}</p>" if nome in _GUIDES_WITH_SUMMARY else ""
+        limite = limit_sentence(lg) if nome in GUIDES_WITH_LIMIT else ""
+        limite_html = f"<p>{html.escape(limite)}</p>" if limite else ""
         passos = "".join(f"<li><strong>{html.escape(p['titulo'])}.</strong> {html.escape(p['texto'])}</li>" for p in g["passos"])
         dicas = "".join(f"<li>{html.escape(d)}</li>" for d in g["dicas"])
         outros = (f'<h2>{html.escape(i18n.traduzir("web_guias_outros", lg))}</h2>{_guide_list(lg, nome)}'
                   f'<p><a href="{_escaped_path(lg, guias.INDICE)}">{html.escape(i18n.traduzir("web_guia_todos", lg))}</a></p>')
-        return (f"<h1>{html.escape(g['titulo'])}</h1><p>{html.escape(g['intro'])}</p><ol>{passos}</ol><ul>{dicas}</ul>"
-                f"<p>{html.escape(g['fim'])}</p>{_tool_link(nome, lg)}{outros}{_back_link(lg)}")
+        return (f"<h1>{html.escape(g['titulo'])}</h1>{meta_html}{resumo}<p>{html.escape(g['intro'])}</p><ol>{passos}</ol><ul>{dicas}</ul>"
+                f"<p>{html.escape(g['fim'])}</p>{limite_html}{_tool_link(nome, lg)}{outros}{_back_link(lg)}")
     return corpo
 
 
 def _body_howto(lg: str) -> str:
+    limite = limit_sentence(lg)
+    limite_html = f"<p>{html.escape(limite)}</p>" if limite else ""
     return (f"<h1>{html.escape(i18n.traduzir('web_comofazer_titulo', lg))}</h1><p>{html.escape(i18n.traduzir('web_comofazer_intro', lg))}</p>"
-            f"{_guide_list(lg)}"
+            f"{_guide_list(lg)}{limite_html}"
             f'<p><a href="{_escaped_path(lg, "/glossario-de-rifas")}">{html.escape(glossario.dados(lg)["titulo"])}</a></p>{_back_link(lg)}')
 
 
@@ -457,7 +501,7 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina("/criar", "d_inicio", _body_home),
     Pagina("/tutorial", "d_tutorial", _body_tutorial, _tutorial_name),
     Pagina("/video", "d_video", _body_video, _video_name),
-    Pagina("/sobre", "d_sobre", _body_about, _page_name("mi_sobre")),
+    Pagina("/sobre", "d_sobre", _body_about, _about_name),
     Pagina("/api-publica", "d_api", _body_api, lambda lg: "API"),
     Pagina("/sorteio", "d_sorteio", _body_draw, _ptbr_nome(_page_name("web_sorteio"), "Sorteio de rifa")),
     Pagina("/editor", "d_editor", _body_editor, _ptbr_nome(_page_name("web_editor"), "Editor de modelo de rifa")),
@@ -473,7 +517,7 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina(guias.CAMINHOS["bombeiros"], "d_guia_bombeiros", _body_guide("bombeiros"),
            _ptbr_nome(lambda lg: guias.guia("bombeiros", lg)["titulo"], "Como fazer uma rifa para o corpo de bombeiros")),
     Pagina(guias.CAMINHOS["festas"], "d_guia_festas", _body_guide("festas"),
-           _ptbr_nome(lambda lg: guias.guia("festas", lg)["titulo"], "Como fazer uma rifa para a festa junina")),
+           _ptbr_nome(lambda lg: guias.guia("festas", lg)["titulo"], "Como organizar uma rifa para a festa do bairro")),
     Pagina(guias.CAMINHOS["igrejas"], "d_guia_igrejas", _body_guide("igrejas"),
            _ptbr_nome(lambda lg: guias.guia("igrejas", lg)["titulo"], "Como fazer uma rifa para a igreja ou paróquia")),
     Pagina("/precario", "d_precario", _body_price_list, _page_name("web_precario_titulo")),
@@ -546,10 +590,14 @@ def _organization(base: str) -> dict:
 
 
 def _website(base: str, lg: str) -> dict:
-    """`WebSite` minimo (nome + url), ligado a `Organization` pelo `@id` (`publisher`). Sem `potentialAction`/`SearchAction`:
-    o site nao tem pesquisa interna e a Google retirou a caixa de pesquisa dos resultados em novembro de 2024."""
-    return {"@type": "WebSite", "@id": f"{base}/#website", "name": _app_name(lg), "url": f"{base}{caminho_na_lingua('/', lg)}",
+    """`WebSite` minimo (nome + url), ligado a `Organization` pelo `@id` (`publisher`). Ha um so site: o `@id`, o `name` e o `url` sao
+    iguais em todas as linguas, e o nome traduzido vai em `alternateName` (issue #323). Sem `potentialAction`/`SearchAction`: o site
+    nao tem pesquisa interna e a Google retirou a caixa de pesquisa dos resultados em novembro de 2024."""
+    site = {"@type": "WebSite", "@id": f"{base}/#website", "name": NOME, "url": f"{base}/",
             "publisher": {"@id": f"{base}/#organizacao"}}
+    if _app_name(lg) != NOME:
+        site["alternateName"] = _app_name(lg)
+    return site
 
 
 def _structured_data(base: str, lg: str) -> dict:
@@ -612,6 +660,15 @@ def _url(base: str, caminho: str, lg: str) -> str:
 _NAME_FROM_PATH: dict[str, str] = {caminho: nome for nome, caminho in guias.CAMINHOS.items()}
 
 
+def guide_modified(nome: str) -> str:
+    """A data de modificação de um guia («YYYY-MM-DD» ou ""): uma só fonte para o `dateModified`, o texto visível e a API. Prefere a
+    data gerada no deploy (`_guide_dates`); sem ela, `guias.DATAS_MODIFICACAO`."""
+    data = _guide_dates().get(nome, "")
+    if not _ISO_DATE.fullmatch(data):
+        data = guias.DATAS_MODIFICACAO.get(nome, "")
+    return data if _ISO_DATE.fullmatch(data) else ""
+
+
 def _article(pagina: Pagina, base: str, lg: str) -> dict | None:
     """`Article` dos guias «como fazer» (NUNCA `HowTo`: tipo descontinuado pela Google em setembro de 2023). `author`/`publisher` seguem o
     mesmo padrão do resto do site (`config.responsavel`, nunca inventado); `publisher` referencia a `Organization` pelo `@id` (mesma
@@ -636,10 +693,8 @@ def _article(pagina: Pagina, base: str, lg: str) -> dict | None:
     data = guias.DATAS_CRIACAO.get(nome)
     if data:
         artigo["datePublished"] = data
-    data_mod = _guide_dates().get(nome, "")
-    if not _ISO_DATE.fullmatch(data_mod):
-        data_mod = guias.DATAS_MODIFICACAO.get(nome, "")
-    if _ISO_DATE.fullmatch(data_mod):
+    data_mod = guide_modified(nome)
+    if data_mod:
         artigo["dateModified"] = data_mod
     if config.responsavel():
         artigo["author"] = _fundador(base)
@@ -652,8 +707,10 @@ _COM_WEBPAGE = ("/sobre", "/tutorial")  # paginas sem Article/WebApplication pro
 
 def _pagina_web(pagina: Pagina, base: str, lg: str) -> dict:
     url = _url(base, pagina.caminho, lg)
-    return {"@context": "https://schema.org", "@type": "WebPage", "@id": url, "url": url, "name": pagina.titulo(lg),
-            "mainEntityOfPage": url, "about": {"@id": f"{base}/#organizacao"}, "isPartOf": {"@id": f"{base}/#website"}}
+    pagina_web = {"@type": "WebPage", "@id": url, "url": url, "name": pagina.titulo(lg), "mainEntityOfPage": url,
+                  "about": {"@id": f"{base}/#organizacao"}, "isPartOf": {"@id": f"{base}/#website"}}
+    # os dois nos referidos vao no mesmo `@graph`: nenhuma referencia fica por resolver na propria pagina
+    return {"@context": "https://schema.org", "@graph": [pagina_web, _organization(base), _website(base, lg)]}
 
 
 ADSENSE_JS = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
@@ -665,7 +722,7 @@ def header(pagina: Pagina, base: str, lg: str = "pt") -> str:
     imagem = f"{base}{_share_image(lg)}"
     titulo, descricao = pagina.titulo(lg), pagina.descricao(lg)
     alt = texto("og_alt", lg, app=_app_name(lg))
-    robots = "index,follow,max-image-preview:large" if pagina.indexavel else "noindex,nofollow"
+    robots = "index,follow,max-image-preview:large" if pagina.indexavel and not config.sem_indexacao() else "noindex,nofollow"
     linhas = [
         f"<title>{_e(titulo)}</title>",
         f'<meta name="description" content="{_e(descricao)}" />',
@@ -722,6 +779,7 @@ def renderizar(html_base: str, pagina: Pagina, base: str, lg: str = "pt") -> str
     cab = header(pagina, base, lg)
     corpo = f'<div class="seo-estatico"><main>{pagina.corpo(lg)}</main></div>'
     html_base = re.sub(r'<html lang="[^"]*"', f'<html lang="{i18n.bcp47(lg)}"', html_base, count=1)
+    html_base = _NOME_DA_CASCA.sub(lambda m: f"{m[1]}{html.escape(_app_name(lg))}{m[2]}", html_base, count=1)   # o cabeçalho que se vê antes do JS
     if MARCADOR_CABECALHO in html_base:
         html_base = html_base.replace(MARCADOR_CABECALHO, cab, 1)
     else:                                                    # frontend sem marcadores (testes, desenvolvimento): antes de </head>
@@ -757,19 +815,27 @@ def pagina_nao_encontrada() -> Pagina:
     return Pagina("/404", "d_404", _body_404, lambda lg: i18n.traduzir("web_404_titulo", lg), indexavel=False, no_mapa=False)
 
 
+# o que o React pede (GET) para desenhar as paginas que se indexam: sem isto ficam vazias para quem respeita o robots.txt
+_API_DE_LEITURA = ("/api/linguas", "/api/textos/", "/api/guia/", "/api/guias", "/api/glossario", "/api/faq", "/api/tutorial",
+                   "/api/pagina/", "/api/changelog", "/api/precario/catalogo", "/api/cartaz/catalogo", "/api/titulo-inicial",
+                   "/api/publico")
+
+
 def robots(base: str) -> str:
     """`robots.txt`: tudo aberto (incluindo o JS e o CSS, que os robos precisam para desenhar a pagina), menos a API e o painel.
 
-    Dentro da API, algumas rotas ficam explicitamente permitidas (RFC 9309: a regra mais longa ganha): são as que o
-    proprio React pede para montar a pagina depois de o JS a reescrever (`/api/linguas`, `/api/textos/`, `/api/guia/`,
-    `/api/guias`, `/api/faq`) e a documentacao da API publica v1 (`/api/v1/docs`, `/api/v1/openapi.json`). O Googlebot e o Bingbot
+    Dentro da API, algumas rotas ficam explicitamente permitidas (RFC 9309: a regra mais longa ganha): são as de SO
+    LEITURA que o proprio React pede para montar as paginas depois de o JS as reescrever (`_API_DE_LEITURA`; nunca sessoes,
+    painel nem pre-visualizacoes, que gastam motor) e a documentacao da API publica v1 (`/api/v1/docs`, `/api/v1/openapi.json`). O Googlebot e o Bingbot
     respeitam o robots.txt mesmo nos pedidos que o JS faz ao renderizar: sem isto, viam so o "a carregar"/erro que o
     `i18n.tsx` mostra enquanto esses pedidos nao respondem. Continuam todas com `X-Robots-Tag: noindex, nofollow`
     (permitir o rastreio para desenhar/descobrir a pagina nao e o mesmo que permitir indexar a resposta da API)."""
-    return ("User-agent: *\nAllow: /\nDisallow: /api/\n"
-            "Allow: /api/linguas\nAllow: /api/textos/\nAllow: /api/guia/\nAllow: /api/guias\nAllow: /api/glossario\nAllow: /api/faq\n"
+    # com `SEM_INDICE` (staging) nao se anuncia o sitemap; nada mais se bloqueia: o robo tem de ler as paginas para ver o `noindex`
+    anuncio = "" if config.sem_indexacao() else f"\nSitemap: {base}/sitemap.xml\n"
+    permitidas = "".join(f"Allow: {rota}\n" for rota in _API_DE_LEITURA)
+    return (f"User-agent: *\nAllow: /\nDisallow: /api/\n{permitidas}"
             "Allow: /api/v1/docs\nAllow: /api/v1/openapi.json\n"
-            f"Disallow: /admin\nDisallow: /v/\nDisallow: /V/\n\nSitemap: {base}/sitemap.xml\n")
+            f"Disallow: /admin\nDisallow: /v/\nDisallow: /V/\n{anuncio}")
 
 
 _ISO_DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
@@ -849,18 +915,20 @@ def agents_md(base: str) -> str:
         "programmatically. For the human-facing summary, see /llms.txt. For the full reference, see "
         f"[{base}/api/v1/docs]({base}/api/v1/docs) (OpenAPI contract at /api/v1/openapi.json).\n\n"
         "## What this API does\n\n"
-        "Batch-generates numbered raffle-ticket PDFs from one uploaded template (Canva export or built-in gallery "
-        "design): define one or more items (a number range, optional prefixes, digit count, tickets per file), "
-        "upload the template and the digit font, start the batch, poll until done, download a ZIP.\n\n"
+        "Batch-generates numbered raffle-ticket PDFs from one uploaded PDF template (for example a Canva export), or numbers "
+        "a voucher or label that the API generates itself: define one or more items (a number range, optional prefixes, "
+        "digit count, tickets per file), upload the template and the digits, start the batch, poll until done, download a ZIP.\n\n"
         "## Authentication\n\n"
-        "Every call needs an `X-API-Key: rk_...` header. Keys are issued by the site owner on request "
-        "(there is no self-serve signup yet) — contact the address in the site's /sobre page. Each key has a "
+        "Every call needs an `X-API-Key: rk_...` header, except the two calls that get the key: "
+        f"`POST {base}/api/v1/signup` with `{{\"name\": \"...\"}}` files a request that the site owner reviews by hand and returns a "
+        f"`claim_secret` (shown once, keep it); `POST {base}/api/v1/signup/claim` with that secret answers 202 while the request "
+        f"waits and, once approved, returns the key a single time. The contact address is on {base}/contacto. Each key has a "
         "daily quota of generated ticket numbers (UTC) and a limit on concurrent batches.\n\n"
         "## Minimal flow\n\n"
         "```\n"
         f"POST   {base}/api/v1/batches            {{\"items\": [{{\"name\": \"...\", \"first\": 1, \"last\": 500}}]}}\n"
-        f"PUT    {base}/api/v1/batches/<id>/template   (binary PDF or PNG/JPG)\n"
-        f"PUT    {base}/api/v1/batches/<id>/digits      (binary PNG/JPG)\n"
+        f"PUT    {base}/api/v1/batches/<id>/template   (binary PDF only)\n"
+        f"PUT    {base}/api/v1/batches/<id>/digits      (binary PNG/JPG or PDF)\n"
         f"POST   {base}/api/v1/batches/<id>/start\n"
         f"GET    {base}/api/v1/batches/<id>             (poll until state = done)\n"
         f"GET    {base}/api/v1/batches/<id>/download    (ZIP)\n"
@@ -875,7 +943,8 @@ def agents_md(base: str) -> str:
         "app only).\n\n"
         "## Disallowed\n\n"
         f"Everything else on this site (`{base}/`) is a human interface, not an API — do not script interactions "
-        "with it; use /api/v1 instead. See /robots.txt for crawler rules.\n"
+        "with it; use /api/v1 instead. /robots.txt holds the rules for crawlers (indexing): it does not forbid calls made "
+        "with an API key to /api/v1.\n"
     )
 
 

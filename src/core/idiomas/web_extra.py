@@ -2409,6 +2409,20 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "모든 가이드",
         "hi": "सभी गाइड",
     },
+    # autoria e data visiveis nos guias «como fazer» (seo.py, Guia.tsx)
+    "web_guia_por": {
+        "pt": "Por {nome}", "en": "By {nome}", "es": "Por {nome}", "fr": "Par {nome}", "de": "Von {nome}", "it": "Di {nome}",
+        "nl": "Door {nome}", "pl": "Autor: {nome}", "sv": "Av {nome}", "cs": "Autor: {nome}", "ro": "De {nome}",
+        "el": "Από τον/την {nome}", "ru": "Автор: {nome}", "tr": "Yazan: {nome}", "zh": "作者：{nome}", "ja": "作成者：{nome}",
+        "ko": "작성자: {nome}", "hi": "लेखक: {nome}",
+    },
+    "web_guia_atualizado": {
+        "pt": "Atualizado em {data}", "en": "Updated {data}", "es": "Actualizado el {data}", "fr": "Mis à jour le {data}",
+        "de": "Aktualisiert am {data}", "it": "Aggiornato il {data}", "nl": "Bijgewerkt op {data}", "pl": "Zaktualizowano: {data}",
+        "sv": "Uppdaterad {data}", "cs": "Aktualizováno: {data}", "ro": "Actualizat la {data}", "el": "Ενημερώθηκε στις {data}",
+        "ru": "Обновлено: {data}", "tr": "Güncellendi: {data}", "zh": "更新于 {data}", "ja": "更新日：{data}", "ko": "업데이트: {data}",
+        "hi": "अपडेट किया गया: {data}",
+    },
     "web_op_enviar": {
         "pt": "Enviar comentário",
         "en": "Send comment",
@@ -5168,6 +5182,13 @@ CHAVES: dict[str, dict[str, str]] = {
         "zh": "此页面不存在，或者链接有误。", "ja": "このページは存在しないか、リンクが間違っています。",
         "ko": "이 페이지는 존재하지 않거나 링크가 잘못되었습니다.", "hi": "यह पेज मौजूद नहीं है, या लिंक गलत है।",
     },
+    # o botão que aparece quando a página (ou os textos) não carregou: LimiteDeErro.tsx, i18n.tsx
+    "web_tentar_de_novo": {
+        "pt": "Tentar de novo", "en": "Try again", "es": "Reintentar", "fr": "Réessayer", "de": "Erneut versuchen",
+        "it": "Riprova", "nl": "Opnieuw proberen", "pl": "Spróbuj ponownie", "sv": "Försök igen", "cs": "Zkusit znovu",
+        "ro": "Încearcă din nou", "el": "Δοκιμάστε ξανά", "ru": "Повторить попытку", "tr": "Yeniden dene", "zh": "重试",
+        "ja": "もう一度試す", "ko": "다시 시도", "hi": "फिर से प्रयास करें",
+    },
     # «Algarismos 0–9» sem o «(obrigatório)»: o passo 2 usa esta versao quando o campo ja esta preenchido (upload manual ou a galeria,
     # que o faz sozinha) — o aviso de obrigatoriedade deixa de fazer sentido (cartoes.tsx, CartaoAlgarismos).
     "c2_titulo_sem_obrigatorio": {
@@ -5327,6 +5348,26 @@ CHAVES: dict[str, dict[str, str]] = {
         "ja": "すべてお使いのブラウザで計算されます。これらの数字はサーバーに送られません。",
         "ko": "모든 계산은 브라우저에서 이루어집니다: 이 숫자들은 서버로 전송되지 않습니다.",
         "hi": "सब कुछ आपके ब्राउज़र में ही निकाला जाता है: इनमें से कोई भी संख्या सर्वर पर नहीं भेजी जाती।",
+    },
+    "web_calc_valor_invalido": {
+        "pt": "Não percebemos este valor. Escreva, por exemplo, {exemplo}.",
+        "en": "We could not read this value. Type it like this, for example: {exemplo}.",
+        "es": "No entendemos este valor. Escríbalo, por ejemplo, así: {exemplo}.",
+        "fr": "Nous ne comprenons pas cette valeur. Écrivez par exemple {exemplo}.",
+        "de": "Diesen Wert verstehen wir nicht. Schreiben Sie zum Beispiel {exemplo}.",
+        "it": "Non riusciamo a leggere questo valore. Scriva per esempio {exemplo}.",
+        "nl": "We begrijpen deze waarde niet. Typ bijvoorbeeld {exemplo}.",
+        "pl": "Nie rozumiemy tej wartości. Wpisz na przykład {exemplo}.",
+        "sv": "Vi förstår inte det här värdet. Skriv till exempel {exemplo}.",
+        "cs": "Této hodnotě nerozumíme. Napište například {exemplo}.",
+        "ro": "Nu înțelegem această valoare. Scrieți, de exemplu, {exemplo}.",
+        "el": "Δεν καταλαβαίνουμε αυτή την τιμή. Γράψτε, για παράδειγμα, {exemplo}.",
+        "ru": "Не удаётся прочитать это значение. Напишите, например, {exemplo}.",
+        "tr": "Bu değer anlaşılamadı. Örneğin şöyle yazın: {exemplo}.",
+        "zh": "无法识别这个数值。请按这样填写，例如：{exemplo}。",
+        "ja": "この値を読み取れません。例のように入力してください：{exemplo}",
+        "ko": "이 값을 알아볼 수 없습니다. 예를 들어 {exemplo}처럼 입력해 주세요.",
+        "hi": "यह मान समझ में नहीं आया। उदाहरण के लिए ऐसे लिखें: {exemplo}।",
     },
     # ------------------------------------------------- B11.1: reconciliação de vendas em numerário (2.a secção da pagina da calculadora)
     "web_reconciliar_titulo": {

@@ -24,7 +24,7 @@ from . import VERSAO, admin, api_v1, blog, changelog, config, entradas_http, faq
 from .chaves_api import Chaves
 from .corpo import TetoDoCorpo
 from .guardados_codigo import GuardadosCodigo
-from .preferencias import destino_de_raiz
+from .preferencias import depende_do_cookie, destino_de_raiz
 from .assets_remotos import AssetsRemotos
 from .limites import Limitador
 from . import alertas, auditoria, copia, historico, indexnow, objetivos, relatorio, relatorio_periodo, seo_textos
@@ -179,6 +179,7 @@ class GuiaNaLista(BaseModel):
 
 class ListaGuias(BaseModel):
     guias: list[GuiaNaLista]
+    frase_limite: str = ""     # o limite de 30 000 números (a frase de «/sobre»), no fim do índice
 
 
 class GuiaTexto(BaseModel):
@@ -187,6 +188,8 @@ class GuiaTexto(BaseModel):
     passos: list[PassoGuia]
     dicas: list[str]
     fim: str
+    data_modificacao: str = ""  # «YYYY-MM-DD», a mesma do `dateModified`; vazio = sem data
+    frase_limite: str = ""      # só nos guias onde é relevante (`seo.GUIDES_WITH_LIMIT`)
 
 
 class ArtigoNaListaBlog(BaseModel):
@@ -409,7 +412,7 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
         """Todos os guias «como fazer» na lingua do pedido (titulo e resumo): o indice `/como-fazer` e as ligacoes entre guias."""
         resposta.headers["Cache-Control"] = "public, max-age=300"
         resposta.headers["Vary"] = "X-Lingua, Accept-Language"
-        return ListaGuias(guias=[GuiaNaLista(**g) for g in guias.lista(lg)])
+        return ListaGuias(guias=[GuiaNaLista(**g) for g in guias.lista(lg)], frase_limite=seo.limit_sentence(lg))
 
     @app.get("/api/guia/{nome}", response_model=GuiaTexto, tags=["sistema"])
     def guia_de_como_fazer(nome: str, resposta: Response, lg: str = Depends(rotas.language)) -> GuiaTexto:
@@ -418,7 +421,8 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
             raise HTTPException(404, "Guia desconhecido")
         resposta.headers["Cache-Control"] = "public, max-age=300"
         resposta.headers["Vary"] = "X-Lingua, Accept-Language"
-        return GuiaTexto(**guias.guia(nome, lg))
+        return GuiaTexto(**guias.guia(nome, lg), data_modificacao=seo.guide_modified(nome),
+                         frase_limite=seo.limit_sentence(lg) if nome in seo.GUIDES_WITH_LIMIT else "")
 
     @app.get("/api/blog", response_model=ListaBlog, tags=["sistema"])
     def lista_de_blog(resposta: Response, lg: str = Depends(rotas.language)) -> ListaBlog:
@@ -528,7 +532,7 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
             resposta.headers.setdefault(nome, valor)
         if request.url.scheme == "https" or request.headers.get("x-forwarded-proto", "").lower() == "https":
             resposta.headers.setdefault("Strict-Transport-Security", HSTS)
-        if caminho.startswith(("/api/", "/health")):
+        if caminho.startswith(("/api/", "/health")) or config.sem_indexacao():     # `SEM_INDICE` (staging): nada se indexa
             resposta.headers["X-Robots-Tag"] = "noindex, nofollow"
         if resposta.status_code >= 500 and not caminho.startswith("/api/"):         # uma pagina (ou o /health) que rebenta tambem e um erro do servidor: conta para o alerta e para o painel
             rota = getattr(request.scope.get("route"), "path", None) or "(sem rota)"   # so o modelo da rota, nunca o endereco pedido
@@ -616,13 +620,13 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
         if rota == "/" and _LIGACAO_GERADOR.intersection(request.query_params):      # ligacoes antigas partilhadas (/?de=1&ate=100&…, a
             destino = seo.caminho_na_lingua("/criar", lg)                            # ferramenta mudou-se para /criar no B5b): preservar
             return RedirectResponse(f"{destino}?{request.url.query}", status_code=301)
-        if rota == "/" and lg == "pt":                                               # `/` (portugues) com outra lingua escolhida no seletor (cookie
+        if rota in ("/", "/criar") and lg == "pt":                                   # `/` (portugues) com outra lingua escolhida no seletor (cookie
             destino = destino_de_raiz(request)                                      # `rifas_lingua`): vai para a dela; so a raiz, nunca em cache
             if destino:                                                             # (ver preferencias.py: o URL continua a mandar na lingua)
                 return RedirectResponse(destino, status_code=302, headers={"Cache-Control": "no-store", "Vary": "Cookie"})
         base = seo.url_publica(request)
         cab = {"Cache-Control": "no-cache"}
-        if rota == "/" and lg == "pt":                                               # a resposta de `/` depende do cookie da lingua (acima)
+        if (rota == "/" and lg == "pt") or depende_do_cookie(request):               # a resposta de `/` depende do cookie da lingua (acima)
             cab["Vary"] = "Cookie"
         html_base = index.read_text(encoding="utf-8")
         if rota == "/admin" and lg == "pt":                                         # o painel: sem ADMIN_TOKEN nao existe (e so em portugues, sem prefixo)

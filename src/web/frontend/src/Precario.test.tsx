@@ -488,3 +488,40 @@ describe("as etiquetas de levantamento", () => {
     expect(await screen.findByTestId("etiquetas-zona-bebidas")).toHaveValue("Bar");
   });
 });
+
+describe("enquanto o catálogo não chega (issue #291)", () => {
+  it("o título e a introdução já estão à vista, e o catálogo só se pede uma vez", async () => {
+    let soltar = () => {};
+    const espera = new Promise<void>((r) => {
+      soltar = r;
+    });
+    let pedidos = 0;
+    const original = servidor.manejar;
+    servidor.manejar = async (entrada, init) => {
+      if (String(entrada).startsWith("/api/precario/catalogo")) {
+        pedidos += 1;
+        await espera;
+      }
+      return original(entrada, init);
+    };
+    servidor.instalar();
+    // uma cópia nova da app: o ficheiro da página (e o pedido adiantado com ele) só se carrega uma vez por módulo
+    vi.resetModules();
+    const [{ App: AppNova }, { ProvedorI18n: I18nNovo }] = await Promise.all([
+      import("./App"),
+      import("./i18n"),
+    ]);
+    window.history.pushState({}, "", "/precario");
+    render(
+      <I18nNovo>
+        <AppNova />
+      </I18nNovo>,
+    );
+    const titulo = await screen.findByRole("heading", { level: 1 });
+    expect(screen.queryByTestId("precario-ocasiao")).toBeNull();
+    soltar();
+    expect(await screen.findByTestId("precario-ocasiao")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1 })).toBe(titulo); // o mesmo: não se volta a montar
+    expect(pedidos).toBe(1);
+  });
+});

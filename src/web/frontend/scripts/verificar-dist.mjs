@@ -36,6 +36,11 @@ if (mapas.length) erros.push(`não pode haver mapas (.map): ${mapas.join(", ")}`
 // porque as páginas não o carregam como script: só o registam.
 if (!readdirSync(dist).includes("sw.js")) erros.push("falta dist/sw.js (o service worker da PWA, de public/sw.js)");
 
+// os ficheiros do gerador que o service worker guarda ao instalar (`vite.config.ts`): têm de existir todos
+const casca = JSON.parse(readFileSync(join(dist, "casca.json"), "utf8"));
+if (!casca.some((f) => f.startsWith("/assets/Gerador-"))) erros.push("dist/casca.json não traz o ficheiro do gerador");
+for (const f of casca) if (!todosJs.includes(f.replace("/assets/", ""))) erros.push(`dist/casca.json refere ${f}, que não existe`);
+
 const html = readFileSync(join(dist, "index.html"), "utf8");
 const conta = (re) => [...html.matchAll(re)].length;
 if (conta(/<link[^>]+rel="stylesheet"[^>]*>/g) !== 1) erros.push("o index.html deve ligar exatamente 1 folha de estilos");

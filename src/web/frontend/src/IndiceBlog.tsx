@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
-import { type ArtigoNaListaBlog, api, ErroApi } from "./api";
+import { type ArtigoNaListaBlog, api } from "./api";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
+import { textoDoErro } from "./rede";
 import { Ligacao } from "./rota";
 
 /** Os artigos do blog na língua escolhida (`GET /api/blog`): o mesmo que o servidor põe no HTML estático de `/blog`. */
 function useArtigosDoBlog(): { artigos: ArtigoNaListaBlog[] | null; erro: string } {
-  const { lingua } = useI18n();
+  const { lingua, t } = useI18n();
   const [artigos, setArtigos] = useState<ArtigoNaListaBlog[] | null>(null);
   const [erro, setErro] = useState("");
   // biome-ignore lint/correctness/useExhaustiveDependencies: a lista pede-se de novo quando a língua muda
@@ -17,7 +18,7 @@ function useArtigosDoBlog(): { artigos: ArtigoNaListaBlog[] | null; erro: string
     api
       .blog()
       .then((d) => ativo && setArtigos(d.artigos))
-      .catch((e: unknown) => ativo && setErro(e instanceof ErroApi ? e.message : String(e)));
+      .catch((e: unknown) => ativo && setErro(textoDoErro(e, t)));
     return () => {
       ativo = false;
     };

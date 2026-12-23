@@ -127,6 +127,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_calendario_tarde: "Tarde",
     web_calendario_nao_conta: "Não conta (feriado/interrupção)",
     err_cartaz_titulo: "Escreva o título do cartaz.",
+    web_calc_valor_invalido: "Não percebemos este valor. Escreva, por exemplo, {exemplo}.",
     web_cartaz_titulo: "Cartaz da festa",
     web_cartaz_intro:
       "O anúncio de uma só página que se cola à porta, no placard da junta de freguesia ou da escola: o nome do evento, a data, a hora, o local e um QR opcional para a ligação que quiser. Nada fica guardado no servidor.",
@@ -222,6 +223,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_comofazer_intro: "Guias passo a passo para organizar a sua rifa.",
     web_guias_outros: "Outros guias",
     web_guia_todos: "Todos os guias",
+    web_guia_por: "Por {nome}",
+    web_guia_atualizado: "Atualizado em {data}",
     web_faq: "Perguntas frequentes",
     web_inicio_modelo:
       "O seu modelo nunca fica guardado: só é usado numa sessão temporária para gerar as rifas e depois é apagado do servidor.",
@@ -371,6 +374,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_voltar: "Voltar",
     web_404_titulo: "Página não encontrada",
     web_404_texto: "Esta página não existe, ou a ligação está errada.",
+    web_tentar_de_novo: "Tentar de novo",
     web_sessao_expirada: "A sessão expirou.",
     web_erro_rede: "Sem ligação ao servidor.",
     tut_ant: "Anterior",
@@ -878,6 +882,8 @@ export class ServidorFalso {
         passos: [1, 2, 3, 4, 5].map((n) => ({ titulo: `Passo ${n}`, texto: `O texto do passo ${n}.` })),
         dicas: ["Dica 1", "Dica 2", "Dica 3"],
         fim: "O serviço é gratuito.",
+        data_modificacao: "2026-11-27",
+        frase_limite: "",
       });
     }
     if (url === "/api/glossario")

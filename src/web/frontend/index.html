@@ -30,7 +30,9 @@
   </head>
   <body>
     <noscript><p>O Gerador de Rifas precisa de JavaScript. Ative-o no browser para criar as suas rifas.</p></noscript>
-    <div id="raiz"><!--seo:corpo--></div>
+    <!-- a casca: o cabeçalho (ícone e nome, que o servidor traduz em seo.renderizar) à vista antes de o JavaScript correr. As classes são as do
+         cabeçalho a sério, para nada saltar quando o React o monta; igual a `Casca` em src/Casca.tsx -->
+    <div id="raiz"><div class="casca"><header class="topo"><div class="marca"><img src="/icone.svg" alt="" width="46" height="46" /><p class="nome">Gerador de Rifas</p></div></header><div class="conteudo"><p aria-busy="true">…</p></div></div><!--seo:corpo--></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

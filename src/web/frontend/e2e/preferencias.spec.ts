@@ -7,6 +7,7 @@ import { medirContraste } from "./ajuda-contraste";
 /** Um seletor do cabeçalho, esteja à vista ou dentro do menu «hambúrguer». */
 async function escolher(page: Page, id: "lingua" | "tema" | "visual", valor: string) {
   const direto = page.getByTestId(id);
+  await expect(page.locator(".topo .cluster")).toBeVisible(); // a app já arrancou (antes disso só há a casca)
   if (await direto.isVisible()) return direto.selectOption(valor);
   await page.getByTestId("nav-burger").click();
   await page.getByTestId(`burger-${id}`).selectOption(valor);
@@ -35,7 +36,7 @@ test("preferencias: a língua escolhida leva `/` para a sua; um URL com prefixo 
 
   await escolher(page, "lingua", "pt"); // voltar ao português apaga o cookie
   await expect(page).toHaveURL(/\/tutorial$/);
-  expect(await cookie(page, "rifas_lingua")).toBeUndefined();
+  await expect.poll(() => cookie(page, "rifas_lingua")).toBeUndefined(); // grava-se quando os textos da língua chegam
   await page.goto("/");
   await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
 });

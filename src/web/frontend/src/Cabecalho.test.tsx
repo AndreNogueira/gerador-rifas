@@ -33,7 +33,7 @@ describe("o que sai do cabeçalho para o menu «hambúrguer»", () => {
 
   it("tira primeiro o modo claro/escuro, depois o visual, e por aí fora, deixando lugar ao botão do menu", () => {
     expect(calcularOcultos(soma(11) - 1, LARGURAS, TODOS)).toEqual(["tema"]); // 10 itens + o botão do menu
-    expect(calcularOcultos(soma(9) + 8 + 44, LARGURAS, TODOS)).toEqual(["tema", "visual"]);
+    expect(calcularOcultos(soma(9) + 8 + 46, LARGURAS, TODOS)).toEqual(["tema", "visual"]);
   });
 
   it("quanto menos espaço, mais itens vão para o menu, sempre pela ordem de prioridade", () => {
@@ -55,6 +55,13 @@ describe("o que sai do cabeçalho para o menu «hambúrguer»", () => {
     const sem = TODOS.filter((id) => id !== "donativo");
     expect(calcularOcultos(soma(10), LARGURAS, sem)).toEqual([]);
     expect(calcularOcultos(0, LARGURAS, sem)).toEqual(SAI_PRIMEIRO.filter((id) => id !== "donativo"));
+  });
+
+  it("«Criar» sai depois da língua e de «Partilhar» (#275)", () => {
+    const sai = (id: ItemId) => SAI_PRIMEIRO.indexOf(id);
+    expect(sai("criar")).toBeGreaterThan(sai("lingua"));
+    expect(sai("criar")).toBeGreaterThan(sai("partilhar"));
+    expect(sai("criar")).toBeLessThan(sai("reportar"));
   });
 
   it("aproveita as sobras de espaço: um item pequeno volta se couber", () => {
@@ -160,6 +167,20 @@ describe("o menu «hambúrguer» no cabeçalho", () => {
 });
 
 describe("letra do seletor de língua", () => {
+  it("no cabeçalho vê-se o código e o nome acessível é o nome inteiro (#275)", async () => {
+    new ServidorFalso().instalar();
+    window.history.pushState({}, "", "/");
+    render(
+      <ProvedorI18n>
+        <App />
+      </ProvedorI18n>,
+    );
+    const seletor = await screen.findByRole("combobox", { name: /^Idioma: Português.*\(PT\)$/ });
+    expect(seletor).toHaveAttribute("data-testid", "lingua");
+    expect(seletor.parentElement).toHaveTextContent("PT");
+    expect(within(seletor).getByRole("option", { name: /English/ })).toBeInTheDocument();
+  });
+
   it("usa a letra do sistema, não a da marca (evita descarregar glifos extra só para os nomes nativos)", () => {
     const css = sass.compile(join(__dirname, "estilos/_cabecalho.scss"), { style: "expanded" }).css;
     const bloco = css.match(/([^{}]+)\{\s*font-family:\s*system-ui[^}]*\}/);

@@ -1,4 +1,5 @@
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { Donativo } from "./Donativo";
 import { useI18n } from "./i18n";
 import { Icone, type NomeIcone } from "./icones";
@@ -96,16 +97,20 @@ export const SAI_PRIMEIRO: readonly ItemId[] = [
   "visual",
   "sobre",
   "ferramentas",
-  "criar",
   "lingua",
   "aprender",
   "partilhar",
+  "criar",
   "reportar",
   "comentarios",
   "donativo",
 ];
 const FOLGA_ENTRE_ITENS = 8; // px: o `gap` do `.cluster`
-const LARGURA_DO_BURGER = 44; // px
+const LARGURA_DO_BURGER = 46; // px (44 mais o contorno)
+
+/** Arredondada para cima: `offsetWidth` arredonda para o mais próximo, e as frações de seis botões somadas chegavam para partir a linha. */
+const larguraPorExcesso = (x: HTMLElement) =>
+  Math.max(x.offsetWidth, Math.ceil(x.getBoundingClientRect().width));
 
 /**
  * Quais dos itens não cabem ao lado do nome da app. Usa as larguras reais (todos desenhados no medidor invisível, ver `Cabecalho`) e vai tirando por
@@ -381,31 +386,37 @@ export function Cabecalho({ tema, mudarTema, visual, mudarVisual, donativoUrl = 
       el.clientWidth -
       (Number.parseFloat(css.paddingLeft) || 0) -
       (Number.parseFloat(css.paddingRight) || 0) -
-      marca.offsetWidth -
+      larguraPorExcesso(marca) -
       (Number.parseFloat(css.columnGap) || 0);
     const larguras = new Map<ItemId, number>();
     for (const item of medidor.querySelectorAll<HTMLElement>("[data-item]"))
-      larguras.set(item.dataset.item as ItemId, item.offsetWidth);
+      larguras.set(item.dataset.item as ItemId, larguraPorExcesso(item));
     setOcultos(el.clientWidth ? calcularOcultos(disponivel, larguras, existentes) : []);
   }, [pedidos]);
 
   // volta a medir quando o espaço muda (largura da janela) ou o que se desenha muda (textos de outra língua, donativo, letras a carregar)
   // biome-ignore lint/correctness/useExhaustiveDependencies: estes valores só servem para disparar a nova medição
   useEffect(remedir, [remedir, lingua, visual, tema, donativoUrl]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: o donativo acrescenta um item ao medidor, que também se observa
   useEffect(() => {
     const el = topo.current;
-    if (!el || typeof ResizeObserver === "undefined") return;
-    let largura = el.clientWidth;
+    const medidor = medidorRef.current;
+    const marca = el?.querySelector<HTMLElement>(".marca");
+    if (!el || !medidor || !marca || typeof ResizeObserver === "undefined") return;
+    // também os itens e a marca: uma letra que chega depois de medir alarga-os e o cabeçalho partia para duas linhas (e em alguns temas
+    // ficava assim). `flushSync`: o observador corre antes de o browser pintar, por isso as duas linhas nunca chegam ao ecrã
+    const partes = [el, marca, ...medidor.querySelectorAll<HTMLElement>("[data-item]")];
+    const larguras = () => partes.map((x) => x.offsetWidth).join("|");
+    let antes = larguras();
     const observador = new ResizeObserver(() => {
-      if (el.clientWidth !== largura) {
-        largura = el.clientWidth;
-        remedir();
-      }
+      const agora = larguras();
+      if (agora === antes) return;
+      antes = agora;
+      flushSync(remedir);
     });
-    observador.observe(el);
-    void document.fonts?.ready.then(remedir);
+    for (const x of partes) observador.observe(x);
     return () => observador.disconnect();
-  }, [remedir]);
+  }, [remedir, donativoUrl]);
 
   const burger = useMenuFlutuante("dir", 320, 200);
   const fecharBurger = burger.fechar;
@@ -421,15 +432,21 @@ export function Cabecalho({ tema, mudarTema, visual, mudarVisual, donativoUrl = 
       </div>
     ) : null;
 
+  // no cabeçalho vê-se só o código («PT»): a lista, transparente por cima, mantém os nomes completos e é o que se abre ao tocar
+  const codigo = lingua.toUpperCase();
+  const nomeLingua = linguas.find((l) => l.codigo === lingua)?.nome ?? codigo;
+  const nomeSeletorLingua = `${t("m_idioma")}: ${nomeLingua} (${codigo})`;
   const seletorLingua = (
-    <label className="seletor">
+    <label className="seletor seletor-lingua" title={nomeLingua}>
       <Icone nome="globo" tamanho={18} />
-      <span className="so-leitores">{t("m_idioma")}</span>
+      <span className="codigo-lingua" aria-hidden="true">
+        {codigo}
+      </span>
       <select
         value={lingua}
         onChange={(e) => mudarLingua(e.target.value)}
         data-testid="lingua"
-        aria-label={t("m_idioma")}
+        aria-label={nomeSeletorLingua}
       >
         {linguas.map((l) => (
           <option key={l.codigo} value={l.codigo}>
@@ -778,17 +795,10 @@ export function Cabecalho({ tema, mudarTema, visual, mudarVisual, donativoUrl = 
           </div>
         </div>
         <div className="item-cab" data-item="lingua">
-          <label className="seletor">
+          <span className="seletor seletor-lingua">
             <Icone nome="globo" tamanho={18} />
-            <span className="so-leitores">{t("m_idioma")}</span>
-            <select value={lingua} onChange={() => undefined} tabIndex={-1}>
-              {linguas.map((l) => (
-                <option key={l.codigo} value={l.codigo}>
-                  {l.nome}
-                </option>
-              ))}
-            </select>
-          </label>
+            <span className="codigo-lingua">{codigo}</span>
+          </span>
         </div>
         <div className="item-cab" data-item="visual">
           <label className="seletor">

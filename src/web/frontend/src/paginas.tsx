@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { AjudaAbas } from "./AjudaAbas";
-import { api, ErroApi, type Tutorial as TutorialDados } from "./api";
+import { api, type Tutorial as TutorialDados } from "./api";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
+import { textoDoErro } from "./rede";
 import { Ligacao, navegar, useLocalizacao } from "./rota";
 
 function useTutorial(): { dados: TutorialDados | null; erro: string } {
-  const { lingua } = useI18n();
+  const { lingua, t } = useI18n();
   const [dados, setDados] = useState<TutorialDados | null>(null);
   const [erro, setErro] = useState("");
   // biome-ignore lint/correctness/useExhaustiveDependencies: o tutorial pede-se de novo quando a língua muda
@@ -16,7 +17,7 @@ function useTutorial(): { dados: TutorialDados | null; erro: string } {
     api
       .tutorial()
       .then((d) => ativo && setDados(d))
-      .catch((e: unknown) => ativo && setErro(e instanceof ErroApi ? e.message : String(e)));
+      .catch((e: unknown) => ativo && setErro(textoDoErro(e, t)));
     return () => {
       ativo = false;
     };
@@ -154,7 +155,15 @@ export function Video() {
 }
 
 /** «Acerca de»: o texto da app Windows, sem a linha das bibliotecas dela (aqui são outras). */
-export function About({ versao, responsavel }: { versao: string; responsavel: string }) {
+export function About({
+  versao,
+  responsavel,
+  contacto,
+}: {
+  versao: string;
+  responsavel: string;
+  contacto: boolean;
+}) {
   const { t } = useI18n();
   const app = t("app_nome");
   // a 1.ª linha do texto da app («Nome» e «Versão x.y.z») é o subtítulo; o texto comprido de «Acerca de» é só do site (a app Windows usa o curto)
@@ -162,8 +171,9 @@ export function About({ versao, responsavel }: { versao: string; responsavel: st
   const base = t("web_sobre_corpo", { app })
     .split("\n\n")
     .filter((p) => p.trim());
-  // «Quem o faz» só aparece com RESPONSAVEL configurado no servidor (o mesmo nome dos Termos/Privacidade: nunca inventado nem vindo do código)
-  const paragrafos = responsavel ? [...base, t("web_sobre_quem", { app, nome: responsavel })] : base;
+  // «Quem o faz» logo a seguir ao subtítulo, e só com RESPONSAVEL configurado no servidor (o mesmo nome dos Termos/Privacidade: nunca
+  // inventado nem vindo do código)
+  const paragrafos = responsavel ? [t("web_sobre_quem", { app, nome: responsavel }), ...base] : base;
   return (
     <div className="pagina">
       <section className="cartao sobre">
@@ -189,6 +199,18 @@ export function About({ versao, responsavel }: { versao: string; responsavel: st
           })}
         </div>
         <p className="suave">FastAPI · React · pypdf · pypdfium2 · Pillow</p>
+        {/* o endereço de contacto só se mostra em «/contacto»; as mesmas ligações do HTML do servidor */}
+        {contacto && (
+          <p>
+            <Ligacao para="/contacto">{t("web_contacto")}</Ligacao>
+          </p>
+        )}
+        <p>
+          <Ligacao para="/tutorial">{t("tut_titulo")}</Ligacao>
+        </p>
+        <p>
+          <Ligacao para="/como-fazer">{t("web_comofazer_titulo")}</Ligacao>
+        </p>
         <Back />
       </section>
     </div>

@@ -45,7 +45,7 @@ DATAS_CRIACAO: dict[str, str] = {
 # mesma razão tirada uma vez e fixada aqui (sem `.git` no contentor). Não cobre o editado no painel (`seo_bd.py`, sem data por chave na cache em
 # memória `seo_textos.SOBREPOSTOS`): é a última data honesta que temos, nunca inventada.
 DATAS_MODIFICACAO: dict[str, str] = {
-    "escolas": "2026-12-22", "associacoes": "2026-12-22", "clubes": "2026-12-22", "bombeiros": "2026-12-22",
+    "escolas": "2026-12-23", "associacoes": "2026-12-23", "clubes": "2026-12-22", "bombeiros": "2026-12-22",
     "festas": "2026-12-22", "igrejas": "2026-12-22", "numerar": "2026-11-19", "sorteio": "2026-12-22",
     "quantos": "2026-11-19", "precario": "2026-11-20", "exemplo": "2026-12-22", "comparacao": "2026-12-22",
 }

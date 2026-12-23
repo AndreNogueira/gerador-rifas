@@ -286,3 +286,41 @@ test.describe("páginas, sorteio e PWA", () => {
     await expect(page.locator("main")).toContainText("inválido");
   });
 });
+
+test("o calendário de atividades a 1440 px: um dia por linha, campos da mesma altura e rádios do tema (#273)", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/calendario-de-atividades");
+  await page.getByTestId("calendario-mais-dia").click();
+  await page.getByTestId("calendario-mais-dia").click();
+  const caixa = async (testid: string) => {
+    const r = await page.getByTestId(testid).boundingBox();
+    if (!r) throw new Error(testid);
+    return r;
+  };
+  for (const i of [0, 1, 2]) {
+    const campos = [
+      await caixa(`calendario-dia-${i}-semana`),
+      await caixa(`calendario-dia-${i}-titulo`),
+      await caixa(`calendario-dia-${i}-remover`),
+    ];
+    for (const c of campos) {
+      expect(Math.abs(c.y - (campos[0]?.y ?? 0))).toBeLessThan(2);
+      expect(Math.abs(c.height - (campos[0]?.height ?? 0))).toBeLessThan(2);
+    }
+    const marca = await caixa(`calendario-dia-${i}-nao-conta`);
+    const meio = marca.y + marca.height / 2;
+    expect(meio).toBeGreaterThan(campos[0]?.y ?? 0);
+    expect(meio).toBeLessThan((campos[0]?.y ?? 0) + (campos[0]?.height ?? 0));
+  }
+  const alturas = await Promise.all(
+    ["inicio", "fim", "local"].map(async (c) => (await caixa(`calendario-atividade-0-${c}`)).height),
+  );
+  const nome = (await caixa("calendario-atividade-0-nome")).height;
+  for (const a of alturas) expect(Math.abs(a - nome)).toBeLessThan(2);
+  const cor = await page
+    .getByTestId("calendario-atividade-0-manha")
+    .evaluate((e) => getComputedStyle(e).accentColor);
+  expect(cor).not.toBe("auto");
+});

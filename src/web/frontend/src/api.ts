@@ -278,6 +278,8 @@ export interface GuiaDeTexto {
   passos: { titulo: string; texto: string }[];
   dicas: string[];
   fim: string;
+  data_modificacao: string;
+  frase_limite: string;
 }
 /** Um guia «como fazer» na lista (o índice e as ligações entre guias): o título e o resumo na língua escolhida. */
 export interface GuiaNaLista {
@@ -443,7 +445,7 @@ export class ErroApi extends Error {
   }
 }
 
-/** Nao houve resposta (sem rede, servidor a reiniciar). */
+/** Não houve resposta do nosso servidor: sem rede, a reiniciar, ou respondeu outro por ele (um 502 do proxy, sem o nosso JSON). */
 export class ErroRede extends Error {}
 
 let linguaAtual = "";
@@ -488,7 +490,7 @@ async function pedir<T>(metodo: string, url: string, opcoes: Opcoes = {}): Promi
     throw new ErroRede();
   }
   if (!r.ok) {
-    let detalhe = r.statusText;
+    let detalhe = "";
     let tipo: "aviso" | "erro" = "erro";
     try {
       const d = (await r.json()) as { detail?: unknown; tipo?: "aviso" | "erro" };
@@ -497,12 +499,30 @@ async function pedir<T>(metodo: string, url: string, opcoes: Opcoes = {}): Promi
     } catch {
       /* resposta sem JSON (p.ex. um erro do proxy) */
     }
+    if (!detalhe) throw new ErroRede(); // sem texto do servidor não há nada de útil para mostrar («Bad Gateway», ou vazio em HTTP/2)
     throw new ErroApi(r.status, detalhe, tipo);
   }
   opcoes.aoResponder?.(r);
   if (r.status === 204) return undefined as T;
-  if (opcoes.bruto) return (await r.blob()) as T;
-  return (await r.json()) as T;
+  try {
+    return (opcoes.bruto ? await r.blob() : await r.json()) as T;
+  } catch (e) {
+    if (e instanceof DOMException && e.name === "AbortError") throw e;
+    throw new ErroRede(); // a ligação caiu a meio do corpo
+  }
+}
+
+// O catálogo do preçário pedido antes de a página existir (enquanto o ficheiro `Precario-*.js` ainda vem a caminho): `precarioCatalogo` usa-o
+// uma vez, se for do mesmo mês e da mesma língua.
+let adiantado: { chave: string; pedido: Promise<PrecarioCatalogo> } | null = null;
+const pedirCatalogo = (mes: number) => pedir<PrecarioCatalogo>("GET", `/api/precario/catalogo?mes=${mes}`);
+export const mesAtual = () => new Date().getMonth() + 1;
+
+export function adiantarCatalogo(): void {
+  const mes = mesAtual();
+  const pedido = pedirCatalogo(mes);
+  pedido.catch(() => undefined); // a falha trata-a quem o usar
+  adiantado = { chave: `${linguaAtual}|${mes}`, pedido };
 }
 
 const s = (id: string) => `/api/sessoes/${encodeURIComponent(id)}`;
@@ -567,7 +587,11 @@ export const api = {
   listaCsv: (campos: Campos) => pedir<Blob>("POST", "/api/exportar/lista.csv", { json: campos, bruto: true }),
   folhaDeControlo: (campos: Campos) =>
     pedir<Blob>("POST", "/api/exportar/controlo.pdf", { json: campos, bruto: true }),
-  precarioCatalogo: (mes: number) => pedir<PrecarioCatalogo>("GET", `/api/precario/catalogo?mes=${mes}`),
+  precarioCatalogo: (mes: number) => {
+    const feito = adiantado?.chave === `${linguaAtual}|${mes}` ? adiantado.pedido : null;
+    adiantado = null; // só uma vez: a seguir (outra língua, nova tentativa) pede-se mesmo
+    return feito ?? pedirCatalogo(mes);
+  },
   precarioPrevia: (p: PedidoPrecario, sinal?: AbortSignal) =>
     pedir<Blob>("POST", "/api/precario/previa.png", { json: p, bruto: true, sinal }),
   precarioPdf: (p: PedidoPrecario) => pedir<Blob>("POST", "/api/precario/pdf", { json: p, bruto: true }),
@@ -602,7 +626,7 @@ export const api = {
     site: string;
   }) => pedir<{ numero: number }>("POST", "/api/problemas", { json: p }),
   guia: (nome: string) => pedir<GuiaDeTexto>("GET", `/api/guia/${encodeURIComponent(nome)}`),
-  guias: () => pedir<{ guias: GuiaNaLista[] }>("GET", "/api/guias"),
+  guias: () => pedir<{ guias: GuiaNaLista[]; frase_limite?: string }>("GET", "/api/guias"),
   blog: () => pedir<{ artigos: ArtigoNaListaBlog[] }>("GET", "/api/blog"),
   artigoBlog: (nome: string) => pedir<ArtigoBlog>("GET", `/api/blog/${encodeURIComponent(nome)}`),
   glossario: () => pedir<GlossarioDeTermos>("GET", "/api/glossario"),

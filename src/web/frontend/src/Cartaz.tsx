@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from "react";
-import { api, type CartazCatalogo, ErroApi, type ItemProgramaCartaz, type PedidoCartaz } from "./api";
+import { api, type CartazCatalogo, type ItemProgramaCartaz, type PedidoCartaz } from "./api";
 import { CoresELogo } from "./CoresELogo";
 import { guardarBlob } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { FUNDO_LADO, prepararFoto } from "./foto";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
+import { erroDeConteudo, textoDoErro, useTentarDeNovo } from "./rede";
 
 const CHAVE = "rifas.cartaz"; // o rascunho fica só neste browser (nunca no servidor)
 /** A última ligação partilhada do preçário (`Precario.tsx`): o atalho «usar a ligação do meu preçário» lê-a daqui. */
@@ -89,6 +90,9 @@ export function Cartaz() {
   const [ligacaoPrecario, setLigacaoPrecario] = useState("");
   const [previa, setPrevia] = useState("");
   const [erro, setErro] = useState("");
+  const [passageira, setPassageira] = useState(false); // a última falha foi da ligação, não do que se escreveu
+  const semRede = !!erro && passageira;
+  const [tentativa] = useTentarDeNovo(semRede);
   const [aDesenhar, setADesenhar] = useState(false);
   const contador = useRef(0);
   const ficheiroFundo = useRef<HTMLInputElement>(null);
@@ -115,7 +119,7 @@ export function Cartaz() {
     return () => {
       ativo = false;
     };
-  }, [lingua]);
+  }, [lingua, tentativa]);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: `chave` resume o pedido inteiro (sem o logótipo nem o fundo, que não ficam no rascunho)
   useEffect(() => {
@@ -148,7 +152,8 @@ export function Cartaz() {
         .catch((x: unknown) => {
           if (x instanceof DOMException && x.name === "AbortError") return;
           if (eu !== contador.current) return;
-          setErro(x instanceof ErroApi ? x.message : String(x));
+          setErro(textoDoErro(x, t));
+          setPassageira(!erroDeConteudo(x));
           setADesenhar(false);
         });
     }, ATRASO_MS);
@@ -156,7 +161,7 @@ export function Cartaz() {
       clearTimeout(espera);
       ctl.abort();
     };
-  }, [chave, logo, fundo, lingua]);
+  }, [chave, logo, fundo, lingua, tentativa]);
 
   const mudar = (m: Partial<PedidoCartaz>) => setP((x) => ({ ...x, ...m }));
   const mudarItem = (i: number, m: Partial<ItemProgramaCartaz>) =>
@@ -170,7 +175,7 @@ export function Cartaz() {
     try {
       guardarBlob(await fazer({ ...p, logotipo: logo, fundo }), nome);
     } catch (x) {
-      aviso(x instanceof ErroApi ? x.message : String(x));
+      aviso(textoDoErro(x, t));
     }
   };
 
@@ -483,7 +488,7 @@ export function Cartaz() {
               type="button"
               className="botao"
               data-testid="cartaz-pdf"
-              disabled={!!erro || faltaTitulo}
+              disabled={(!!erro && !semRede) || faltaTitulo}
               onClick={() => void descarregar(api.cartazPdf, "cartaz.pdf")}
             >
               {t("web_precario_pdf")}
@@ -492,7 +497,7 @@ export function Cartaz() {
               type="button"
               className="botao secundario"
               data-testid="cartaz-png"
-              disabled={!!erro || faltaTitulo}
+              disabled={(!!erro && !semRede) || faltaTitulo}
               onClick={() => void descarregar(api.cartazPng, "cartaz.png")}
             >
               {t("web_precario_imagem")}

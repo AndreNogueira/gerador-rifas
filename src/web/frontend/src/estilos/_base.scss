@@ -105,6 +105,31 @@ a {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+// a casca (`Casca.tsx`, `index.html`) não tem os botões do cabeçalho: um calço com a altura deles (a de `.burger`) dá-lhe a altura certa,
+// que no telemóvel é maior do que a do ícone
+.casca .topo::after {
+  content: "";
+  height: 40px;
+
+  @media (pointer: coarse) {
+    height: 44px;
+  }
+}
+// enquanto a página carrega («…»), reserva-se a altura do ecrã: sem isto o rodapé aparecia logo por baixo e saltava quando o conteúdo
+// chegava (CLS até 0,88), e a margem do parágrafo descia o `body`. Só o «…» de uma página inteira ou do cartão dela: o «a desenhar…» das
+// pré-visualizações (dentro de `.precario-grelha`) fica de fora.
+.conteudo > p[aria-busy],
+.pagina > p[aria-busy],
+.pagina > .cartao > p[aria-busy] {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+}
+// a página que falhou é curta: sem esta altura o rodapé subia para cima da faixa do cabeçalho e não se lia
+.pagina-falha {
+  align-content: start;
+  min-height: 70vh;
+}
 .icone {
   flex: none;
   vertical-align: -0.2em;
@@ -112,6 +137,12 @@ a {
 :focus-visible {
   outline: 3px solid var(--destaque-2);
   outline-offset: 2px;
+}
+// sobre a faixa atrás do cabeçalho o contorno tem a cor do texto da faixa (o `--destaque-2` é pensado para o cartão e ali quase
+// não se via); os painéis que abrem a partir do cabeçalho são cartões e ficam como o resto
+.topo :focus-visible:not(.painel-flutuante *),
+.abas-ajuda :focus-visible {
+  outline-color: var(--foco-faixa);
 }
 
 // ---------- controlos
@@ -176,7 +207,20 @@ select {
     box-shadow: var(--campo-anel), var(--campo-anel-foco);
   }
 }
-input[type="checkbox"] {
+// o iOS Safari amplia o ecrã ao focar um campo com letra abaixo de 16 px: nenhum controlo herda os 0.88rem do `label`
+input:is([type], :not([type])),
+select,
+textarea {
+  font-size: 1rem;
+}
+textarea {
+  font-family: inherit;
+}
+input[type="range"] {
+  accent-color: var(--destaque);
+}
+input[type="checkbox"],
+input[type="radio"] {
   flex: none; // sem isto o `.opcao` esticava-o a toda a largura e a caixa ficava longe do texto
   width: 1.2rem;
   height: 1.2rem;
@@ -247,6 +291,7 @@ button.texto {
 
 label {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); // um `select` com opções compridas não alarga a página
   gap: 4px;
   font-size: 0.88rem;
   font-weight: 600;
@@ -261,6 +306,7 @@ label {
   }
 }
 fieldset {
+  min-width: 0; // por omissão um fieldset não encolhe abaixo do conteúdo
   border: 0;
   padding: 0;
   margin: 0;

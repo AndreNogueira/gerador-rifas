@@ -7,7 +7,7 @@ import { defineConfig, devices } from "@playwright/test";
 // 2 projetos, corridos em 2 fases por `scripts/e2e.mjs` (`pnpm e2e`): "motor" (fluxo.spec.ts + paginas.spec.ts —
 // geração a sério, pré-visualização do preçário/vales: tudo isto partilha o único processo de trabalho do motor,
 // `trabalhos.Motor.pool`/`.curto`, por isso workers:1) e "visual" (contraste.spec.ts + cabecalho.spec.ts +
-// leve.spec.ts + topo.spec.ts + preferencias.spec.ts — só navegação e amostragem de pixéis, nunca chamam o motor: seguro com vários
+// leve.spec.ts + topo.spec.ts + preferencias.spec.ts + robots.spec.ts + carregamento.spec.ts + telemovel.spec.ts — só navegação e amostragem de pixéis, nunca chamam o motor: seguro com vários
 // trabalhadores a sério). Um ficheiro novo entra num dos dois `testMatch` abaixo (se chamar o motor, em "motor";
 // senão, em "visual"); `scripts/e2e.mjs` corre sempre "motor" primeiro, por segurança.
 const PORTA = 8123;
@@ -41,7 +41,7 @@ export default defineConfig({
     },
     {
       name: "visual",
-      testMatch: /(contraste|cabecalho|leve|topo|preferencias)\.spec\.ts$/,
+      testMatch: /(contraste|cabecalho|leve|topo|preferencias|robots|carregamento|telemovel)\.spec\.ts$/,
       fullyParallel: true,
       use: { ...devices["Desktop Chrome"] },
     },

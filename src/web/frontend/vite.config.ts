@@ -1,12 +1,35 @@
 import react from "@vitejs/plugin-react";
+import type { Plugin } from "vite";
 import { defineConfig } from "vitest/config";
 import { ofuscar } from "./ofuscar";
 
 // Em desenvolvimento o Vite (5173) reencaminha a API para o FastAPI (python -m src.web, porta 8080).
 const api = process.env.API_URL ?? "http://127.0.0.1:8080";
 
+/** Escreve `dist/casca.json`: os ficheiros do gerador (`/criar`), que o service worker guarda ao instalar para a app instalada abrir sem rede. */
+function cascaDoGerador(): Plugin {
+  return {
+    name: "casca-do-gerador",
+    generateBundle(_, pacote) {
+      const nomes = new Set<string>();
+      const juntar = (nome: string) => {
+        const parte = pacote[nome];
+        if (nomes.has(nome) || parte?.type !== "chunk") return;
+        nomes.add(nome);
+        for (const outro of parte.imports) juntar(outro);
+      };
+      for (const parte of Object.values(pacote))
+        if (parte.type === "chunk" && parte.facadeModuleId?.endsWith("/src/Gerador.tsx"))
+          juntar(parte.fileName);
+      if (!nomes.size) this.error("casca.json: não encontrei o ficheiro do gerador (src/Gerador.tsx)");
+      const source = JSON.stringify([...nomes].map((n) => `/${n}`));
+      this.emitFile({ type: "asset", fileName: "casca.json", source });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), ofuscar()],
+  plugins: [react(), ofuscar(), cascaDoGerador()],
   server: { proxy: { "/api": api, "/health": api } },
   build: {
     outDir: "dist",
