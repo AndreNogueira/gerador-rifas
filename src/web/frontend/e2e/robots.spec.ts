@@ -16,10 +16,7 @@ function permitido(robots: string, caminho: string): boolean {
   return melhor.permite;
 }
 
-test("com o robots.txt respeitado cada página mantém o h1 e o título servidos", async ({
-  page,
-  request,
-}) => {
+test("com o robots.txt respeitado cada página mantém o h1 e o título servidos", async ({ page, request }) => {
   test.setTimeout(240_000);
   const robots = await (await request.get("/robots.txt")).text();
   const mapa = await (await request.get("/sitemap.xml")).text();
@@ -34,7 +31,10 @@ test("com o robots.txt respeitado cada página mantém o h1 e o título servidos
     const caminho = new URL(endereco).pathname;
     const html = await (await request.get(caminho)).text();
     const semEntidades = (s: string) =>
-      s.replace(/&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, "&");
+      s
+        .replace(/&#x27;/g, "'")
+        .replace(/&quot;/g, '"')
+        .replace(/&amp;/g, "&");
     const h1 = semEntidades(/<h1>([^<]+)<\/h1>/.exec(html)?.[1] ?? "");
     const titulo = semEntidades(/<title>([^<]+)<\/title>/.exec(html)?.[1] ?? "");
     await page.goto(caminho, { waitUntil: "networkidle" });
