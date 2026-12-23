@@ -41,7 +41,8 @@ def test_com_a_variavel_todas_as_paginas_e_respostas_sao_noindex(cliente, monkey
     assert "Allow: /" in robots.splitlines() and "Disallow: /" not in robots.splitlines()      # o robo tem de poder ler o noindex
 
 
-def test_sem_a_variavel_nada_muda_no_site_publico(cliente):
+def test_sem_a_variavel_nada_muda_no_site_publico(cliente, monkeypatch):
+    monkeypatch.setenv("CONTACTO_EMAIL", "ola@exemplo.pt")        # sem e-mail o /contacto não se indexa (#354, test_web_paginas)
     for caminho in seo.ROTAS:
         r = cliente.get(caminho)
         assert _robots(r.text) == "index,follow,max-image-preview:large", caminho
