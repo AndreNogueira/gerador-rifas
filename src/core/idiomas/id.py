@@ -264,6 +264,7 @@ T = {
     "web_editor_linha": "Garis",
     "web_editor_numero": "Nomor 0001",
     "web_editor_modelo": "Mulai dari contoh",
+    "web_editor_elementos": "Elemen tiket",
     "web_editor_cor": "Warna",
     "web_editor_contorno": "Kontur",
     "web_editor_tamanho": "Ukuran",

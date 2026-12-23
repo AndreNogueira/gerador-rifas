@@ -528,6 +528,23 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
           )}
         </div>
 
+        {/* escolher por uma lista: num telemóvel um texto do desenho tem poucos píxeis e não se acerta com o dedo */}
+        <label>
+          {t("web_editor_elementos")}
+          <select
+            value={sel ?? ""}
+            onChange={(ev) => setSel(ev.target.value || null)}
+            data-testid="editor-elementos"
+          >
+            <option value="">—</option>
+            {d.elementos.map((e, i) => (
+              <option key={e.id} value={e.id}>
+                {i + 1}. {rotulo(e)}
+              </option>
+            ))}
+          </select>
+        </label>
+
         <div className="editor-corpo">
           <div className="editor-tela">
             <svg

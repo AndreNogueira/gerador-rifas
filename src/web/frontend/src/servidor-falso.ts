@@ -307,6 +307,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_editor_linha: "Linha",
     web_editor_numero: "Número 0001",
     web_editor_modelo: "Começar com um modelo",
+    web_editor_elementos: "Elementos da rifa",
     web_editor_cor: "Cor",
     web_editor_contorno: "Contorno",
     web_editor_tamanho: "Tamanho",

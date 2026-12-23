@@ -130,6 +130,27 @@ describe("página do editor", () => {
 const contar = (tipo: string) =>
   within(screen.getByTestId("editor-tela")).queryAllByTestId(`el-${tipo}`).length;
 
+describe("a lista dos elementos", () => {
+  it("escolhe qualquer elemento sem tocar no desenho, com a seleção igual à do desenho", async () => {
+    abrir();
+    const lista = await screen.findByRole("combobox", { name: "Elementos da rifa" });
+    const opcoes = within(lista).getAllByRole("option").slice(1);
+    const elementos = within(screen.getByTestId("editor-tela")).getAllByRole("button");
+    expect(opcoes).toHaveLength(elementos.length);
+    for (const [i, o] of opcoes.entries()) {
+      await userEvent.selectOptions(lista, o);
+      expect(elementos[i]).toHaveAttribute("aria-pressed", "true");
+      expect(within(screen.getByTestId("editor-inspetor")).getByLabelText("X")).toBeInTheDocument();
+    }
+    await userEvent.selectOptions(lista, "4. Texto: TÍTULO DA RIFA");
+    expect(screen.getByTestId("editor-texto")).toHaveValue("TÍTULO DA RIFA");
+    fireEvent.focus(elementos[1] as Element); // escolher no desenho também muda a lista
+    expect(lista).toHaveDisplayValue("2. Retângulo");
+    await userEvent.click(screen.getByTestId("editor-apagar"));
+    expect(lista).toHaveDisplayValue("—");
+  });
+});
+
 describe("editor v2: histórico, duplicar, ordem, imagem e partilha", () => {
   it("desfazer e refazer repõem os elementos, e os botões só funcionam quando há o que desfazer", async () => {
     abrir();

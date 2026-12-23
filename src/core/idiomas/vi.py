@@ -264,6 +264,7 @@ T = {
     "web_editor_linha": "Đường kẻ",
     "web_editor_numero": "Số 0001",
     "web_editor_modelo": "Bắt đầu từ mẫu có sẵn",
+    "web_editor_elementos": "Các thành phần của vé",
     "web_editor_cor": "Màu",
     "web_editor_contorno": "Viền",
     "web_editor_tamanho": "Kích thước",

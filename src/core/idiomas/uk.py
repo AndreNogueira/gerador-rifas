@@ -264,6 +264,7 @@ T = {
     "web_editor_linha": "Лінія",
     "web_editor_numero": "Номер 0001",
     "web_editor_modelo": "Почати із зразка",
+    "web_editor_elementos": "Елементи квитка",
     "web_editor_cor": "Колір",
     "web_editor_contorno": "Контур",
     "web_editor_tamanho": "Розмір",

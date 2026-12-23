@@ -264,6 +264,7 @@ T = {
     "web_editor_linha": "Línia",
     "web_editor_numero": "Número 0001",
     "web_editor_modelo": "Comença d'un exemple",
+    "web_editor_elementos": "Elements de la butlleta",
     "web_editor_cor": "Color",
     "web_editor_contorno": "Contorn",
     "web_editor_tamanho": "Mida",
