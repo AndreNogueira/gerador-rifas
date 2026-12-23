@@ -267,6 +267,7 @@ export interface DadosGaleria {
   organizacao: string;
   premios: string[];
   data: string;
+  preco: string;
 }
 
 export interface EntradaChangelog {
@@ -579,12 +580,12 @@ export const api = {
   linguas: () => pedir<Linguas>("GET", "/api/linguas"),
   textos: (lingua: string) => pedir<Textos>("GET", `/api/textos/${encodeURIComponent(lingua)}`),
   tutorial: () => pedir<Tutorial>("GET", "/api/tutorial"),
-  /** O PNG de um desenho da galeria com estes textos (`t`, `o`, os prémios, de 3 a 10, em `p` repetido, e `d`). */
+  /** O PNG de um desenho da galeria com estes textos (`t`, `o`, os prémios, de 3 a 10, em `p` repetido, `d` e o preço em `v`). */
   galeriaPrevia: (
-    p: { desenho: string; t: string; o: string; p: string[]; d: string },
+    p: { desenho: string; t: string; o: string; p: string[]; d: string; v: string },
     sinal?: AbortSignal,
   ) => {
-    const q = new URLSearchParams({ desenho: p.desenho, t: p.t, o: p.o, d: p.d });
+    const q = new URLSearchParams({ desenho: p.desenho, t: p.t, o: p.o, d: p.d, v: p.v });
     for (const premio of p.p) q.append("p", premio);
     return pedir<Blob>("GET", `/api/galeria/previa.png?${q.toString()}`, { bruto: true, sinal });
   },

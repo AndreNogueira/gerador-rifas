@@ -95,6 +95,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_galeria_premios: "Prémios (uma linha cada)",
     web_galeria_n_premios: "Quantos prémios",
     web_galeria_data: "Data do sorteio",
+    web_calc_preco_bilhete: "Preço do bilhete",
     web_publicidade: "Publicidade",
     web_changelog_windows: "Descarregar a app Windows (.exe)",
     web_como_fazer: "Como fazer",

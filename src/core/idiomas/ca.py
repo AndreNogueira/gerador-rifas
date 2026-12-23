@@ -207,6 +207,7 @@ T = {
     "web_galeria_data_antes": "Text abans de la data (opcional)",
     "web_galeria_data": "Data del sorteig",
     "err_galeria_texto": "Aquest text no es pot fer servir a la plantilla de la galeria («{car}»): només admet les lletres disponibles (llatines, gregues, ciríl·liques, xineses, japoneses i coreanes) i textos curts.",
+    "err_galeria_numero": "El text no pot contenir «{texto}», perquè es confon amb el número de la butlleta (0001). Escriviu-lo sense els zeros del davant.",
     "err_cartao_premio": "Escriu el nom del premi (fins a {max} caràcters).",
     "err_cartao_evento": "El nom de l'esdeveniment és massa llarg (fins a {max} caràcters).",
     "err_cartao_numero": "El número sortejat ha de ser només dígits.",

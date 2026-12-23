@@ -207,6 +207,7 @@ T = {
     "web_galeria_data_antes": "Teks sebelum tanggal (opsional)",
     "web_galeria_data": "Tanggal pengundian",
     "err_galeria_texto": "Teks ini tidak dapat dipakai pada templat galeri («{car}»): hanya huruf yang tersedia (Latin, Yunani, Sirilik, Mandarin, Jepang, Korea) dan teks pendek yang diterima.",
+    "err_galeria_numero": "Teks tidak boleh memuat “{texto}” karena akan tertukar dengan nomor tiket (0001). Tulis tanpa nol di depannya.",
     "err_cartao_premio": "Tulis nama hadiah (maksimal {max} karakter).",
     "err_cartao_evento": "Nama acara terlalu panjang (maksimal {max} karakter).",
     "err_cartao_numero": "Nomor yang diundi harus hanya angka.",

@@ -165,7 +165,7 @@ class Galeria(Janela):
         self.token = 0
         self._espera = None
         self._foto = None
-        self.v = {k: tk.StringVar() for k in ("titulo", "organizacao", *(f"p{i}" for i in range(1, galeria.MAX_PREMIOS + 1)), "data")}
+        self.v = {k: tk.StringVar() for k in ("titulo", "organizacao", *(f"p{i}" for i in range(1, galeria.MAX_PREMIOS + 1)), "data", "preco")}
         self.v_n = tk.StringVar(value=str(galeria.MIN_PREMIOS))          # quantos premios (3 a 10): so os das caixas visiveis entram na rifa
         self.v_desenho = tk.StringVar(value=galeria.DESENHOS[0].id)
         self.grid_columnconfigure(1, weight=1)
@@ -198,7 +198,9 @@ class Galeria(Janela):
         self.e_premios = [app._entrada(self.f_premios, self.v[f"p{i}"]) for i in range(1, galeria.MAX_PREMIOS + 1)]
         self._mostrar_premios()
         self.etiqueta(esq, t("web_galeria_data")).pack(fill="x", pady=(4, 0))
-        app._entrada(esq, self.v["data"]).pack(fill="x", pady=(0, 10))
+        app._entrada(esq, self.v["data"]).pack(fill="x", pady=(0, 6))
+        self.etiqueta(esq, t("web_calc_preco_bilhete")).pack(fill="x")
+        app._entrada(esq, self.v["preco"]).pack(fill="x", pady=(0, 10))
         self.b_usar = app._botao(esq, t("web_galeria_usar"), self._usar, True, icone="gerar", height=42)
         self.b_usar.pack(fill="x")
         self.l_erro = self.etiqueta(esq, "", wraplength=330)
@@ -228,9 +230,7 @@ class Galeria(Janela):
         self._agendar(0)
 
     def _textos(self) -> core.galeria.Textos:
-        v = {k: x.get().strip() for k, x in self.v.items()}
-        return galeria.Textos(v["titulo"][:galeria.MAX_TITULO], v["organizacao"][:galeria.MAX_ORGANIZACAO],
-                              tuple(v[f"p{i}"][:galeria.MAX_PREMIO] for i in range(1, self._n_premios() + 1) if v[f"p{i}"]), v["data"][:galeria.MAX_DATA])
+        return galeria.textos_de_campos({k: x.get() for k, x in self.v.items()}, self._n_premios())
 
     def _agendar(self, atraso: int = 350) -> None:
         if self._espera:

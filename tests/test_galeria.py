@@ -1,9 +1,12 @@
 """M4: a galeria de templates: cada desenho e uma rifa com talao que o motor aceita, e os textos sao validados contra a letra."""
+import hashlib
 import io
+from dataclasses import replace
 from pathlib import Path
 
 import pypdfium2 as pdfium
 import pytest
+from pypdf import PdfReader
 
 import core
 from core import galeria, galeria_textos, i18n
@@ -203,3 +206,70 @@ def test_os_rotulos_cabem_antes_da_caixa_e_da_linha(lg):
     for rotulo, tamanho, maximo in ((b.numero, 11, 18), (b.nome, 8, 33), (b.telefone, 8, 33)):
         f = letras.fonte(rotulo)
         assert galeria._largura(rotulo, f, galeria._ajustar(rotulo, f, tamanho, maximo, 5)) <= maximo + 0.01
+
+
+# ------------------------------------------------------------------ o preço do bilhete (#350)
+CHEIO = galeria.Textos("RIFA GRANDE", "Associação de Exemplo · Festa Grande", PREMIOS_10, "Sorteio: quinta-feira, 31 de dezembro de 2026 às 21h")
+
+
+def _caixa_do_texto(pdf: bytes, texto: str) -> tuple:
+    """(esquerda, baixo, direita, cima) de um texto escrito no template."""
+    letras_ = _letras(pdf)
+    procurado = texto.replace(" ", "")
+    i = "".join(c for c, _, _ in letras_).index(procurado)
+    caixas = [k for _, k, _ in letras_[i:i + len(procurado)]]
+    return min(k[0] for k in caixas), min(k[1] for k in caixas), max(k[2] for k in caixas), max(k[3] for k in caixas)
+
+
+@pytest.mark.parametrize("desenho", [d.id for d in galeria.DESENHOS])
+def test_o_preco_aparece_em_todos_os_desenhos_sem_tocar_em_mais_nada(tmp_path, algarismos, desenho):
+    sem, com = galeria.criar_template(desenho, CHEIO), galeria.criar_template(desenho, replace(CHEIO, preco="2 €"))
+    esq, baixo, dir_, cima = _caixa_do_texto(com, "2 €")
+    outras = [(c, k) for c, k, _ in _letras(sem)]
+    assert not [c for c, k in outras if k[0] < dir_ + 1 and k[2] > esq - 1 and k[1] < cima + 1 and k[3] > baixo - 1]
+    assert [(c, k) for c, k, _ in _letras(com) if (c, k) in outras] == outras                 # o resto fica no mesmo sitio
+    assert baixo > galeria.MARGEM + 10 and dir_ < galeria.MARGEM + galeria.LARGURA - 24           # nem a faixa de baixo nem o losango do «Gala»
+    p = tmp_path / "t.pdf"
+    p.write_bytes(com)
+    prep = core.preparar(p, algarismos)
+    assert prep.info.n_campos == 1 and prep.info.n_numeros == {1: 2} and prep.info.primeiro == "0001"
+
+
+@pytest.mark.parametrize("preco", ["0,01 €", "1 € / 6 por 5 €", "2.000 Kz", "1000 CFA", "R$ 10,00", "2 €", "0012 pts", "10000 Kč"])
+def test_o_preco_pode_ter_algarismos_e_a_folha_sai_verificada(tmp_path, algarismos, preco):
+    p = _template(tmp_path, "gala", galeria.Textos("Rifa", preco=preco))
+    folha = core.preparar(p, algarismos).com_folha("A4", 5)
+    assert [x.ok for x in core.gerar(core.Trabalho(tmp_path / "out", "R", 1, 15, digitos=4), folha)] == [True]
+
+
+@pytest.mark.parametrize("campos", [dict(preco="0001"), dict(preco="001 €"), dict(preco="00001"), dict(preco="0002"), dict(titulo="Rifa 0001"), dict(data="n.º 0001"),
+                                    dict(premios=("Cabaz 0001",)), dict(organizacao="Assoc. 0002")])
+def test_um_numero_igual_ao_do_bilhete_e_recusado_com_a_razao(campos):
+    e = erro_de(galeria.criar_template, "bosque", galeria.Textos(**{"titulo": "Rifa", **campos}))
+    assert e[1] == "err_galeria_numero" and int(e[2]["texto"]) in (1, 2)
+
+
+def test_um_titulo_partido_ao_meio_nunca_deixa_um_0001_por_apanhar(monkeypatch):
+    """Mesmo que a leitura dos textos deixasse passar um, o PDF desenhado e lido pelo motor antes de sair."""
+    monkeypatch.setattr(galeria, "_parece_o_numero", lambda texto: "")
+    assert erro_de(galeria.criar_template, "bosque", galeria.Textos(titulo="Rifa 0001"))[1] == "err_galeria_numero"
+
+
+def test_so_com_o_preco_escrito_ja_nao_sai_o_exemplo_e_o_preco_comprido_encolhe_ou_e_recusado():
+    assert "EXEMPLO" not in _texto(galeria.criar_template("natal", galeria.Textos(preco="2 €")))
+    assert min(t for c, k, t in _letras(galeria.criar_template("natal", galeria.Textos("R", preco="1 € cada, 6 por 5 €"))) if k[1] > 15) >= galeria.LETRA_MIN
+    assert erro_de(galeria.criar_template, "natal", galeria.Textos(preco="M" * galeria.MAX_PRECO))[1] == "err_galeria_texto"
+    assert erro_de(galeria.criar_template, "natal", galeria.Textos(preco="1" * (galeria.MAX_PRECO + 1)))[1] == "err_galeria_texto"
+
+
+# Os 25 desenhos com dois pedidos (cheio e de exemplo), tal como saiam antes do preco (#350), da autorizacao (#370) e dos tamanhos (#368): SHA-256 dos operadores
+# de desenho de todos. So muda se o bilhete de sempre mudar.
+def test_sem_preco_o_bilhete_de_sempre_sai_igual():
+    h = hashlib.sha256()
+    for d in galeria.DESENHOS:
+        for t in (CHEIO, galeria.Textos()):
+            h.update(PdfReader(io.BytesIO(galeria.criar_template(d.id, t))).pages[0].get_contents().get_data())
+    assert h.hexdigest() == DE_SEMPRE
+
+
+DE_SEMPRE = "02b6018a9deba43203ab06bd1be0d666fba9b662cdb6be92370c0f8289817ccd"

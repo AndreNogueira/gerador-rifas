@@ -55,8 +55,17 @@ interface Textos {
   organizacao: string;
   premios: string[];
   data: string;
+  preco: string;
 }
-const VAZIOS: Textos = { titulo: "", organizacao: "", premios: Array(MAX_PREMIOS).fill(""), data: "" };
+const VAZIOS: Textos = {
+  titulo: "",
+  organizacao: "",
+  premios: Array(MAX_PREMIOS).fill(""),
+  data: "",
+  preco: "",
+};
+/** Quantas letras cabem no preço (`core/galeria.py`: `MAX_PRECO`). */
+const MAX_PRECO = 20;
 
 /** O limite à vista no canto da caixa («12/50»): o `maxLength` corta em silêncio, por isso a pessoa vê quanto já escreveu e quanto cabe. */
 function Contagem({ valor, max }: { valor: string; max: number }) {
@@ -97,7 +106,7 @@ export function Galeria({ desativado }: { desativado: boolean }) {
   // a data que vai na rifa: a do calendário no formato escolhido, ou o texto escrito à mão
   const data = textoDaData({ iso: diaIso, formato, antes, livre: f.data, lingua: lingua });
   // sem nada escrito a rifa sai com os textos de exemplo (`Textos.ou_exemplo` em `core/galeria.py`)
-  const vazio = !(f.titulo.trim() || f.organizacao.trim() || premios.length || data);
+  const vazio = !(f.titulo.trim() || f.organizacao.trim() || premios.length || data || f.preco.trim());
   const exemplo = diaIso || dataDeHoje(); // os formatos mostram-se com a data escolhida (ou a de hoje)
 
   // os textos só vão ao servidor depois de uma pequena espera (não a cada tecla)
@@ -105,7 +114,7 @@ export function Galeria({ desativado }: { desativado: boolean }) {
   useEffect(() => {
     const espera = setTimeout(() => setPrev({ ...f, premios, data }), 400);
     return () => clearTimeout(espera);
-  }, [f.titulo, f.organizacao, data, chavePremios]);
+  }, [f.titulo, f.organizacao, f.preco, data, chavePremios]);
 
   // a pré-visualização só se pede com a galeria aberta
   // biome-ignore lint/correctness/useExhaustiveDependencies: `tentativa` só serve para pedir de novo quando a ligação volta
@@ -114,7 +123,7 @@ export function Galeria({ desativado }: { desativado: boolean }) {
     const controlo = new AbortController();
     api
       .galeriaPrevia(
-        { desenho, t: prev.titulo, o: prev.organizacao, p: prev.premios, d: prev.data },
+        { desenho, t: prev.titulo, o: prev.organizacao, p: prev.premios, d: prev.data, v: prev.preco },
         controlo.signal,
       )
       .then((blob) => {
@@ -139,13 +148,20 @@ export function Galeria({ desativado }: { desativado: boolean }) {
     [],
   );
 
-  const mudar = (campo: "titulo" | "organizacao" | "data", valor: string) =>
+  const mudar = (campo: "titulo" | "organizacao" | "data" | "preco", valor: string) =>
     setF((x) => ({ ...x, [campo]: valor }));
   const mudarPremio = (i: number, valor: string) =>
     setF((x) => ({ ...x, premios: x.premios.map((p, j) => (j === i ? valor : p)) }));
   const usar = async () => {
     if (vazio && !(await confirmar(t("web_galeria_exemplo_aviso"), t("web_galeria_exemplo_usar")))) return;
-    await s.usarGaleria({ desenho, titulo: f.titulo, organizacao: f.organizacao, premios, data });
+    await s.usarGaleria({
+      desenho,
+      titulo: f.titulo,
+      organizacao: f.organizacao,
+      premios,
+      data,
+      preco: f.preco,
+    });
   };
   const nomeDoDesenho = DESENHOS.find((d) => d.id === desenho)?.nome ?? "";
 
@@ -297,6 +313,18 @@ export function Galeria({ desativado }: { desativado: boolean }) {
           </label>
         )}
       </fieldset>
+      <label>
+        {t("web_calc_preco_bilhete")}
+        <span className="campo-contado">
+          <input
+            value={f.preco}
+            maxLength={MAX_PRECO}
+            onChange={(e) => mudar("preco", e.target.value)}
+            data-testid="galeria-preco"
+          />
+          <Contagem valor={f.preco} max={MAX_PRECO} />
+        </span>
+      </label>
       <button
         type="button"
         disabled={desativado || !!erro}

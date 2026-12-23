@@ -84,6 +84,20 @@ def test_usar_com_textos_que_a_letra_nao_tem_nao_mexe_na_sessao(c):
     assert c.post(f"/api/sessoes/{s}/galeria", json={"desenho": "natal", "premios": [str(i) for i in range(11)]}, headers=h).status_code == 422
 
 
+def test_o_preco_vai_no_bilhete_e_um_numero_igual_ao_do_bilhete_e_recusado_com_a_razao(c):
+    """Issue #350."""
+    params, h = {"desenho": "bosque", "t": "Rifa"}, {"X-Lingua": "pt"}
+    sem, com = c.get("/api/galeria/previa.png", params=params), c.get("/api/galeria/previa.png", params={**params, "v": "2 €"})
+    assert sem.status_code == com.status_code == 200 and sem.content != com.content
+    assert c.get("/api/galeria/previa.png", params={**params, "v": "x" * 21}).status_code == 422
+    mau = c.get("/api/galeria/previa.png", params={**params, "v": "0001"}, headers=h)
+    assert mau.status_code == 422 and mau.json()["tipo"] == "aviso" and "se confunde com o número do bilhete" in mau.json()["detail"]
+    s = c.post("/api/sessoes", headers=h).json()["sessao"]
+    assert c.post(f"/api/sessoes/{s}/galeria", json={"desenho": "gala", **TEXTOS, "preco": "0001"}, headers=h).status_code == 422
+    r = c.post(f"/api/sessoes/{s}/galeria", json={"desenho": "gala", **TEXTOS, "preco": "0,01 €"}, headers=h)
+    assert r.status_code == 200 and r.json()["pronto"] and r.json()["info"]["n_campos"] == 1
+
+
 def test_o_metrico_da_galeria_so_leva_o_id_do_desenho(c, tmp_path):
     s = c.post("/api/sessoes").json()["sessao"]
     c.post(f"/api/sessoes/{s}/galeria", json={"desenho": "bosque", "titulo": "Segredo da associacao"})

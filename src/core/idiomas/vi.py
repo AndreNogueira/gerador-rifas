@@ -207,6 +207,7 @@ T = {
     "web_galeria_data_antes": "Chữ trước ngày (tùy chọn)",
     "web_galeria_data": "Ngày bốc thăm",
     "err_galeria_texto": "Không thể dùng văn bản này trong mẫu thư viện («{car}»): chỉ chấp nhận các chữ có sẵn (Latin, Hy Lạp, Kirin, Trung, Nhật, Hàn) và văn bản ngắn.",
+    "err_galeria_numero": "Văn bản không được chứa “{texto}” vì dễ nhầm với số vé (0001). Hãy viết mà không có các số 0 ở đầu.",
     "err_cartao_premio": "Nhập tên giải thưởng (tối đa {max} ký tự).",
     "err_cartao_evento": "Tên sự kiện quá dài (tối đa {max} ký tự).",
     "err_cartao_numero": "Số trúng thưởng chỉ được là chữ số.",

@@ -67,6 +67,7 @@ describe("galeria de templates (M4)", () => {
       organizacao: "",
       premios: ["1.º Cabaz", "3.º Livro"],
       data: "",
+      preco: "",
     });
     expect(t("estado-algarismos")).toHaveTextContent("Vera");
     expect(await screen.findByTestId("papel")).toBeInTheDocument(); // uma rifa: aparece o painel da folha
@@ -208,13 +209,25 @@ describe("galeria de templates (M4)", () => {
     expect([...premios.querySelectorAll(".premio-n")].map((n) => n.textContent)).toEqual(["1", "2", "3"]);
     const contagens = () =>
       [...screen.getByTestId("galeria").querySelectorAll(".contagem")].map((c) => c.textContent);
-    expect(contagens()).toEqual(["0/40", "0/60", "0/50", "0/50", "0/50", "0/20"]); // título, organização, 3 prémios, texto antes da data
+    expect(contagens()).toEqual(["0/40", "0/60", "0/50", "0/50", "0/50", "0/20", "0/20"]); // título, organização, 3 prémios, texto antes da data, preço
     await userEvent.type(t("galeria-titulo"), "Rifa");
     await userEvent.type(t("galeria-data-antes"), "Sorteio:");
     expect(contagens()[0]).toBe("4/40");
     expect(contagens()[5]).toBe("8/20");
     await userEvent.selectOptions(t("galeria-data-formato"), "livre");
-    expect(contagens().at(-1)).toBe("0/60"); // a data escrita à mão cabe 60 letras
+    expect(contagens()[5]).toBe("0/60"); // a data escrita à mão cabe 60 letras
+  });
+
+  it("o preço do bilhete vai na pré-visualização e na rifa, e sozinho já conta como escrito (#350)", async () => {
+    abrir();
+    await userEvent.click((await screen.findByTestId("galeria")).querySelector("summary") as Element);
+    expect(screen.getByLabelText(/^Preço do bilhete/)).toBe(t("galeria-preco"));
+    await userEvent.type(t("galeria-preco"), "2 €");
+    await waitFor(() => expect(previas().some((p) => p.url.includes("v=2+%E2%82%AC"))).toBe(true));
+    await userEvent.click(t("galeria-usar"));
+    await waitFor(() => expect(servidor.chamadas("POST", /\/galeria$/)).toHaveLength(1));
+    expect(screen.queryByTestId("dialogo-texto")).toBeNull();
+    expect(servidor.chamadas("POST", /\/galeria$/)[0]?.corpo).toMatchObject({ preco: "2 €" });
   });
 
   it("«Escrever à mão» troca o calendário por uma caixa de texto livre", async () => {
