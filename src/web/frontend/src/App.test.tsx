@@ -60,11 +60,121 @@ describe("sessão", () => {
     expect(servidor.chamadas("POST", /\/api\/sessoes$/)).toHaveLength(1); // não criou outra
   });
 
-  it("se o servidor perdeu a sessão, cria outra e avisa", async () => {
+  it("se o servidor perdeu a sessão com ficheiros, cria outra e avisa no passo 1, sem janela (issue #268)", async () => {
+    localStorage.setItem("rifas.sessao", "antiga");
+    localStorage.setItem("rifas.sessao.ficheiros", "1");
+    abrir();
+    expect(await screen.findByTestId("sessao-perdida")).toHaveTextContent("A sessão expirou.");
+    await waitFor(() => expect(localStorage.getItem("rifas.sessao")).toBe("sessao1"));
+    expect(screen.queryByTestId("dialogo-texto")).not.toBeInTheDocument();
+    expect(localStorage.getItem("rifas.sessao.ficheiros")).toBeNull();
+    await userEvent.upload(t("upload-template"), ficheiro("a.pdf"));
+    await waitFor(() => expect(screen.queryByTestId("sessao-perdida")).not.toBeInTheDocument());
+    expect(localStorage.getItem("rifas.sessao.ficheiros")).toBe("1"); // só um sim/não: nunca o nome
+  });
+
+  it("uma sessão vazia que expirou troca-se por outra em silêncio, ao abrir e a meio (issue #268)", async () => {
     localStorage.setItem("rifas.sessao", "antiga");
     abrir();
-    expect(await screen.findByTestId("dialogo-texto")).toHaveTextContent("A sessão expirou.");
+    await screen.findByTestId("upload-template");
     await waitFor(() => expect(localStorage.getItem("rifas.sessao")).toBe("sessao1"));
+    servidor.sessoes.clear(); // meia hora depois, o servidor já não a tem
+    await userEvent.upload(t("upload-template"), ficheiro("a.pdf"));
+    await waitFor(() => expect(t("estado-template")).toHaveTextContent("5 bilhetes")); // à primeira
+    expect(localStorage.getItem("rifas.sessao")).toBe("sessao2");
+    expect(screen.queryByTestId("dialogo-texto")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("sessao-perdida")).not.toBeInTheDocument();
+  });
+
+  it("uma ação numa sessão que se perdeu com ficheiros avisa numa janela e no passo 1", async () => {
+    abrir();
+    await screen.findByTestId("upload-template");
+    await carregarTemplateEAlgarismos();
+    servidor.sessoes.clear();
+    await userEvent.type(t("nome"), "A");
+    await userEvent.click(t("gerar"));
+    expect(await screen.findByTestId("dialogo-texto")).toHaveTextContent("A sessão expirou.");
+    expect(t("sessao-perdida")).toBeInTheDocument();
+    await waitFor(() => expect(localStorage.getItem("rifas.sessao")).toBe("sessao2"));
+  });
+
+  it.each([
+    "/",
+    "/rifas-para-escolas",
+    "/como-fazer",
+    "/perguntas-frequentes",
+    "/termos",
+    "/sorteio",
+    "/calculadora-de-rifa",
+  ])(
+    "%s não pede sessão nem abre janelas, com a sessão expirada e o servidor cheio (issue #268)",
+    async (caminho) => {
+      localStorage.setItem("rifas.sessao", "antiga");
+      localStorage.setItem("rifas.sessao.ficheiros", "1");
+      const deSessao: string[] = [];
+      vi.stubGlobal(
+        "fetch",
+        vi.fn((url: string, init?: RequestInit) => {
+          if (!url.startsWith("/api/sessoes")) return servidor.manejar(url, init);
+          deSessao.push(url);
+          const cheio = init?.method === "POST";
+          return servidor.responder({ detail: "x", tipo: "aviso" }, cheio ? 503 : 404);
+        }),
+      );
+      window.history.pushState(null, "", caminho);
+      abrir();
+      await screen.findByText("v3.0.0"); // o rodapé só aparece depois de o servidor responder
+      await new Promise((r) => setTimeout(r, 100));
+      expect(screen.queryByTestId("dialogo-texto")).not.toBeInTheDocument();
+      expect(deSessao).toEqual([]);
+    },
+  );
+
+  it("sem rede ao abrir: a primeira ação cria a sessão e segue com o pedido; sem rede, diz porquê (issue #301)", async () => {
+    let rede = false;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url: string, init?: RequestInit) =>
+        !rede && url.startsWith("/api/sessoes")
+          ? Promise.reject(new TypeError("Failed to fetch"))
+          : servidor.manejar(url, init),
+      ),
+    );
+    abrir();
+    expect(await screen.findByTestId("dialogo-texto")).toHaveTextContent("Sem ligação ao servidor.");
+    await userEvent.click(t("dialogo-ok"));
+    await waitFor(() => expect(screen.queryByTestId("dialogo-texto")).not.toBeInTheDocument());
+    // ainda sem rede: escolher um ficheiro mostra o erro habitual (antes não acontecia nada)
+    await userEvent.upload(await screen.findByTestId("upload-template"), ficheiro("a.pdf"));
+    expect(await screen.findByTestId("dialogo-texto")).toHaveTextContent("Sem ligação ao servidor.");
+    await userEvent.click(t("dialogo-ok"));
+    rede = true;
+    await userEvent.upload(t("upload-template"), ficheiro("a.pdf"));
+    await waitFor(() => expect(t("estado-template")).toHaveTextContent("5 bilhetes"));
+    expect(servidor.chamadas("POST", /\/api\/sessoes$/)).toHaveLength(1);
+    expect(screen.queryByTestId("dialogo-texto")).not.toBeInTheDocument();
+  });
+
+  it("duas ações seguidas sem sessão partilham o mesmo pedido: só se cria uma (issue #301)", async () => {
+    let soltar = () => {};
+    const porta = new Promise<void>((r) => {
+      soltar = r;
+    });
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (url: string, init?: RequestInit) => {
+        if (url === "/api/sessoes") await porta;
+        return servidor.manejar(url, init);
+      }),
+    );
+    abrir();
+    await screen.findByRole("heading", { name: "Gerador de Rifas" });
+    await userEvent.upload(await screen.findByTestId("upload-template"), ficheiro("a.pdf"));
+    await userEvent.upload(t("upload-algarismos"), ficheiro("digitos.png", "image/png"));
+    soltar();
+    await waitFor(() => expect(t("estado-template")).toHaveTextContent("5 bilhetes"));
+    await waitFor(() => expect(t("estado-algarismos")).toHaveTextContent("digitos.png"));
+    expect(servidor.chamadas("POST", /\/api\/sessoes$/)).toHaveLength(1);
   });
 
   it("pede ao servidor na língua escolhida (X-Lingua) e volta a pedir o estado quando ela muda", async () => {

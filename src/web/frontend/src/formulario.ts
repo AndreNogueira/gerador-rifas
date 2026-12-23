@@ -48,6 +48,35 @@ function lembrados(): Partial<Campos> {
   }
 }
 
+// Ao recarregar a página o template continua carregado: os campos TODOS têm de continuar também, senão gera-se outra coisa sem se dar por isso
+// (issue #295). Ficam só neste separador (`sessionStorage`), com o id da sessão a que pertencem.
+const CHAVE_DA_SESSAO = "rifas.campos.sessao";
+const MAX_VALOR = 1000; // mais do que qualquer campo aceita
+
+interface CamposDaSessao {
+  sessao: string;
+  /** A `chaveTemplate` do template a que os algarismos e as rifas por folha dizem respeito. */
+  template: string;
+  campos: Partial<Campos>;
+}
+
+/** Os campos que este separador guardou para a sessão `id`; `null` se são de outra (ou não há nenhuns). */
+function camposDaSessao(id: string): CamposDaSessao | null {
+  try {
+    const d = JSON.parse(sessionStorage.getItem(CHAVE_DA_SESSAO) ?? "null") as CamposDaSessao | null;
+    if (d?.sessao !== id || !d.campos) return null;
+    const campos: Record<string, string> = {};
+    for (const k of Object.keys(PADRAO)) {
+      const v: unknown = d.campos[k as keyof Campos];
+      if (typeof v === "string" && v.length <= MAX_VALOR) campos[k] = v;
+    }
+    if (campos.modo !== "varios" && campos.modo !== "unico") delete campos.modo;
+    return { sessao: id, template: String(d.template), campos: campos as Partial<Campos> };
+  } catch {
+    return null;
+  }
+}
+
 /** Os campos que vão na ligação para partilhar (nunca ficheiros; os algarismos e a folha vêm do template). */
 const NA_LIGACAO = {
   de: "inicio",
@@ -131,13 +160,12 @@ export interface Formulario {
 
 export function useFormulario(sessao: Sessao | null, ativo: boolean): Formulario {
   const { lingua } = useI18n();
-  const [campos, setCampos] = useState<Campos>(() => ({
-    ...PADRAO,
-    ...lembrados(),
-    ...daLigacaoDeArranque(),
-  }));
+  const [daLigacao] = useState(daLigacaoDeArranque);
+  const [campos, setCampos] = useState<Campos>(() => ({ ...PADRAO, ...lembrados(), ...daLigacao }));
   const [calculo, setCalculo] = useState<Calculo | null>(null);
   const visto = useRef("");
+  const porRepor = useRef(Object.keys(daLigacao).length === 0); // uma ligação partilhada ganha ao que este separador tinha
+  const mexidos = useRef<Partial<Campos>>({}); // o que a pessoa escreveu antes de a sessão chegar: não se lhe troca
 
   useEffect(() => {
     try {
@@ -147,11 +175,33 @@ export function useFormulario(sessao: Sessao | null, ativo: boolean): Formulario
     }
   }, [campos]);
 
-  // Template novo: os algarismos passam a ser os do desenho (0001 -> 4) e a folha volta ao máximo.
-  const digitos = sessao?.info?.digitos;
+  const id = sessao?.sessao;
   const chaveTemplate = sessao?.info
     ? `${sessao.template.nome}|${sessao.info.primeiro}|${sessao.info.n_campos}`
     : "";
+
+  // Recarregou-se a página e o servidor devolveu a mesma sessão: repõe os campos. Só na primeira sessão do separador.
+  useEffect(() => {
+    if (!id || !porRepor.current) return;
+    porRepor.current = false;
+    const guardados = camposDaSessao(id);
+    if (!guardados) return;
+    visto.current = guardados.template; // o mesmo template: os algarismos e a folha mudados à mão ficam como estavam
+    setCampos((c) => ({ ...c, ...guardados.campos, ...mexidos.current }));
+  }, [id]);
+
+  useEffect(() => {
+    if (!id) return;
+    try {
+      const d: CamposDaSessao = { sessao: id, template: chaveTemplate, campos };
+      sessionStorage.setItem(CHAVE_DA_SESSAO, JSON.stringify(d));
+    } catch {
+      /* sem armazenamento */
+    }
+  }, [id, chaveTemplate, campos]);
+
+  // Template novo: os algarismos passam a ser os do desenho (0001 -> 4) e a folha volta ao máximo.
+  const digitos = sessao?.info?.digitos;
   useEffect(() => {
     if (!chaveTemplate) {
       visto.current = "";
@@ -164,7 +214,6 @@ export function useFormulario(sessao: Sessao | null, ativo: boolean): Formulario
   }, [chaveTemplate, digitos]);
 
   // O resumo e a folha recalculam-se a cada alteração (com uma pequena espera para não pedir a cada tecla).
-  const id = sessao?.sessao;
   const gatilho = `${lingua}|${chaveTemplate}`; // outra língua ou outro template: o texto e os bilhetes por página mudam
   useEffect(() => {
     // fora de "/criar" (a landing, o tutorial, ...) o resumo não aparece em lado nenhum: pedir à mesma só atrasava
@@ -185,10 +234,13 @@ export function useFormulario(sessao: Sessao | null, ativo: boolean): Formulario
     };
   }, [id, campos, gatilho, ativo]);
 
-  const mudar = useCallback(
-    (campo: keyof Campos, valor: string) => setCampos((c) => ({ ...c, [campo]: valor })),
-    [],
-  );
-  const reiniciar = useCallback(() => setCampos({ ...PADRAO }), []);
+  const mudar = useCallback((campo: keyof Campos, valor: string) => {
+    if (porRepor.current) mexidos.current = { ...mexidos.current, [campo]: valor };
+    setCampos((c) => ({ ...c, [campo]: valor }));
+  }, []);
+  const reiniciar = useCallback(() => {
+    porRepor.current = false;
+    setCampos({ ...PADRAO });
+  }, []);
   return { campos, calculo, mudar, reiniciar };
 }

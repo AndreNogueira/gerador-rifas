@@ -21,11 +21,14 @@ import {
 import { useDialogos } from "./dialogos";
 import { useI18n } from "./i18n";
 import { esquecerAlgarismos, guardarAlgarismos, lerAlgarismos } from "./memoria";
+import { useLocalizacao } from "./rota";
+import { esquecerSessao, guardarSessao, lerSessao, reservarSessao } from "./sessaoGuardada";
 
 export type Ocupado = "template" | "algarismos" | "logotipo" | "previa" | "gerar" | null;
-const CHAVE = "rifas.sessao";
 const A_CORRER = ["a_gerar", "a_cancelar"];
 const INTERVALO_MS = 500;
+const INTERVALO_MAX_MS = 5000; // sem resposta (ou com o separador escondido) pergunta-se cada vez mais devagar, até isto
+const AVISO_REDE_MS = 10_000; // ao fim deste tempo sem uma resposta, diz-se que não há ligação
 const AVISO_EXPIRA_S = 5 * 60; // avisar quando faltarem 5 minutos para a sessão expirar (issue #238)
 const VERIFICAR_EXPIRA_MS = 20_000;
 
@@ -33,6 +36,9 @@ const VERIFICAR_EXPIRA_MS = 20_000;
 export const chaveDaPrevia = (c: Campos): string => JSON.stringify({ ...c, nome: "", max_ficheiro: "" });
 
 export const aCorrer = (s: Sessao | null): boolean => !!s && A_CORRER.includes(s.trabalho.estado);
+
+/** O servidor já não tem esta sessão (404). */
+const sessaoPerdida = (e: unknown): boolean => e instanceof ErroApi && e.estado === 404;
 
 interface Contexto {
   sessao: Sessao | null;
@@ -69,6 +75,10 @@ interface Contexto {
   algarismosLembrados: string;
   /** «Limpar tudo»: apaga os ficheiros no servidor e começa uma sessão nova. */
   limpar: () => Promise<void>;
+  /** A sessão perdeu-se com ficheiros lá dentro: o passo 1 diz para os carregar de novo (issue #268). */
+  perdeuFicheiros: boolean;
+  /** A gerar, mas o servidor não responde há mais de 10 s: diz-se junto do estado e continua-se a tentar (issue #296). */
+  semLigacao: boolean;
   /** Faltam poucos minutos para a sessão expirar por inatividade (issue #238): mostrar o aviso de continuar. */
   expiraEmBreve: boolean;
   /** Pedido leve que renova a sessão (já basta um `GET`: `sessoes.py::tocar()`) e esconde o aviso. */
@@ -82,21 +92,9 @@ interface Contexto {
 
 const Ctx = createContext<Contexto | null>(null);
 
-function guardado(): string | null {
-  try {
-    return localStorage.getItem(CHAVE);
-  } catch {
-    return null;
-  }
-}
-function guardar(id: string | null): void {
-  try {
-    if (id) localStorage.setItem(CHAVE, id);
-    else localStorage.removeItem(CHAVE);
-  } catch {
-    /* sem armazenamento */
-  }
-}
+/** Há aqui trabalho que se perde com a sessão (um ficheiro recusado não conta). */
+const temFicheiros = (s: Sessao): boolean =>
+  s.template.estado === "ok" || (s.algarismos.nome !== "" && s.algarismos.estado !== "erro") || !!s.logotipo;
 
 export function ProvedorSessao({ children }: { children: ReactNode }) {
   const { t, lingua } = useI18n();
@@ -106,9 +104,16 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   const [ocupado, setOcupado] = useState<Ocupado>(null);
   const [erroPrevia, setErroPrevia] = useState("");
   const [previaDe, setPreviaDe] = useState("");
+  const [semLigacao, setSemLigacao] = useState(false);
+  const [perdeuFicheiros, setPerdeuFicheiros] = useState(false);
+  // só o gerador precisa de uma sessão logo ao abrir; as outras páginas (landing, guias, termos, …) nunca a pedem sozinhas (issue #268)
+  const emCriar = useLocalizacao().split("?")[0] === "/criar";
   const id = useRef<string | null>(null);
+  const comFicheiros = useRef(false);
+  const aAbrir = useRef<Promise<string> | null>(null); // a sessão que está a ser aberta: quem a pedir entretanto espera pela mesma
+  const soltarReserva = useRef<(() => void) | null>(null); // a sessão é só deste separador enquanto não se soltar (issue #326)
+  const podeRetomar = useRef(true); // só a primeira sessão do separador se retoma; depois de a perder ou de «Limpar tudo» começa-se do zero
   const desde = useRef(0);
-  const iniciou = useRef(false);
   const [lembrado, setLembrado] = useState<{ sessao: string; nome: string } | null>(null);
   const tentouLembrar = useRef(new Set<string>());
   // os ficheiros do template/algarismos tal como foram carregados (para "Guardar para a próxima vez" - guardados.ts);
@@ -122,7 +127,9 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   /** Troca o estado pelo que o servidor devolveu (com o registo completo, no idioma do pedido). */
   const aplicar = useCallback((s: Sessao) => {
     id.current = s.sessao;
-    guardar(s.sessao);
+    comFicheiros.current = temFicheiros(s);
+    guardarSessao({ id: s.sessao, ficheiros: comFicheiros.current });
+    if (s.template.estado === "ok") setPerdeuFicheiros(false);
     desde.current = s.trabalho.proximo;
     setSessao(s);
     setRegisto(s.trabalho.registo);
@@ -131,90 +138,179 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
     setExpiraEmBreve(false);
   }, []);
 
-  const novaSessao = useCallback(async () => aplicar(await api.criarSessao()), [aplicar]);
+  /** Retoma a sessão guardada, se o servidor ainda a tem e nenhum outro separador a está a usar; senão cria uma. */
+  const abrirSessao = useCallback(async (): Promise<string> => {
+    const anterior = podeRetomar.current ? lerSessao() : null;
+    const soltar = anterior && (await reservarSessao(anterior.id, anterior.desteSeparador));
+    if (anterior && soltar) {
+      try {
+        aplicar(await api.sessao(anterior.id));
+        podeRetomar.current = false;
+        soltarReserva.current = soltar;
+        return anterior.id;
+      } catch (e) {
+        soltar();
+        if (!sessaoPerdida(e)) throw e;
+        esquecerSessao(anterior.id);
+        if (anterior.ficheiros) setPerdeuFicheiros(true);
+      }
+    }
+    podeRetomar.current = false;
+    const s = await api.criarSessao();
+    soltarReserva.current = await reservarSessao(s.sessao, false);
+    aplicar(s);
+    return s.sessao;
+  }, [aplicar]);
 
+  /** O id da sessão, abrindo-a se ainda não a há. Todas as ações passam por aqui: duas seguidas partilham a mesma promessa, nunca criam duas. */
+  const garantirSessao = useCallback((): Promise<string> => {
+    if (id.current) return Promise.resolve(id.current);
+    if (!aAbrir.current)
+      aAbrir.current = abrirSessao().finally(() => {
+        aAbrir.current = null;
+      });
+    return aAbrir.current;
+  }, [abrirSessao]);
+
+  /** Esquece a sessão `sid` (o servidor já não a tem, ou apagou-se). False se entretanto já se está noutra. */
+  const largarSessao = useCallback((sid: string): boolean => {
+    if (!sid || id.current !== sid) return false;
+    id.current = null;
+    comFicheiros.current = false;
+    soltarReserva.current?.();
+    soltarReserva.current = null;
+    esquecerSessao(sid);
+    setSessao(null);
+    setRegisto([]);
+    setErroPrevia("");
+    setPreviaDe("");
+    return true;
+  }, []);
+
+  /** Mostra o erro de um pedido que a pessoa fez, com a sessão `sid` ("" = ainda não havia sessão). */
   const falhar = useCallback(
-    async (e: unknown) => {
-      if (e instanceof ErroApi && e.estado === 404) {
+    async (e: unknown, sid = "") => {
+      if (sessaoPerdida(e)) {
         // o servidor perdeu a sessão (reiniciou, adormeceu ou apagou-a por inatividade): recomeça-se do zero
-        try {
-          await novaSessao();
+        const perdeu = comFicheiros.current;
+        if (!largarSessao(sid)) return;
+        if (perdeu) {
+          setPerdeuFicheiros(true);
           aviso(t("web_sessao_expirada"), "aviso");
-        } catch (e2) {
-          aviso(e2 instanceof ErroApi ? e2.message : t("web_erro_rede"), "erro");
         }
       } else if (e instanceof ErroApi) aviso(e.message, e.tipo);
       else if (e instanceof ErroRede) aviso(t("web_erro_rede"), "erro");
       else aviso(String(e), "erro");
     },
-    [aviso, novaSessao, t],
+    [aviso, largarSessao, t],
   );
 
-  // ---- arranque: retoma a sessão guardada (se o servidor ainda a tem) ou cria uma
+  /** O mesmo para um pedido que a página fez sozinha: uma sessão perdida só se diz no passo 1, sem abrir nenhuma janela. */
+  const falharEmFundo = useCallback(
+    (e: unknown, sid: string) => {
+      const perdeu = comFicheiros.current;
+      if (sessaoPerdida(e) && largarSessao(sid) && perdeu) setPerdeuFicheiros(true);
+    },
+    [largarSessao],
+  );
+
+  // ---- no gerador há sempre uma sessão: ao abri-lo, e outra vez se ela se perder
+  const semSessao = sessao === null;
+  const jaFalhou = useRef(false);
   useEffect(() => {
-    if (iniciou.current) return;
-    iniciou.current = true;
-    (async () => {
-      const anterior = guardado();
-      try {
-        if (anterior) {
-          try {
-            aplicar(await api.sessao(anterior));
-            return;
-          } catch (e) {
-            if (!(e instanceof ErroApi && e.estado === 404)) throw e;
-            await novaSessao();
-            aviso(t("web_sessao_expirada"), "aviso");
-            return;
-          }
-        }
-        await novaSessao();
-      } catch (e) {
-        await falhar(e);
-      }
-    })();
-  }, [aplicar, aviso, falhar, novaSessao, t]);
+    if (!emCriar || !semSessao) {
+      jaFalhou.current = false;
+      return;
+    }
+    if (jaFalhou.current) return;
+    let ativo = true;
+    garantirSessao().catch((e) => {
+      if (!ativo) return; // já saiu do gerador: não se lhe abre uma janela noutra página
+      jaFalhou.current = true; // não insiste sozinho; a ação seguinte volta a tentar
+      void falhar(e);
+    });
+    return () => {
+      ativo = false;
+    };
+  }, [emCriar, semSessao, garantirSessao, falhar]);
 
   // ---- mudou a língua: pede de novo o estado (os textos vêm traduzidos do servidor)
   useEffect(() => {
-    if (!id.current || !lingua) return; // a língua mudou (ou é a 1.ª): os textos vêm traduzidos do servidor
-    api.sessao(id.current).then(aplicar).catch(falhar);
-  }, [lingua, aplicar, falhar]);
+    const sid = id.current;
+    if (!sid || !lingua) return; // a língua mudou (ou é a 1.ª): os textos vêm traduzidos do servidor
+    api
+      .sessao(sid)
+      .then((s) => {
+        if (id.current === sid) aplicar(s);
+      })
+      .catch((e) => falharEmFundo(e, sid)); // sem rede ficam os textos que já lá estavam
+  }, [lingua, aplicar, falharEmFundo]);
 
-  // ---- a gerar: consulta o progresso de meio em meio segundo
+  // ---- a gerar: consulta o progresso de meio em meio segundo. Se a rede falhar nunca desiste: espaça as tentativas e volta a tentar logo que a
+  // rede regressa ou o separador reaparece (issue #296)
   const idSessao = sessao?.sessao;
   const rodando = aCorrer(sessao);
   useEffect(() => {
     if (!rodando || !idSessao) return;
     let ativo = true;
     let falhas = 0;
+    let vez = 0; // uma pergunta pendurada numa rede morta não tranca as seguintes: pode haver mais do que uma no ar
+    let recebida = 0; // a mais recente que já teve resposta: as anteriores a ela já não interessam
     let temporizador: ReturnType<typeof setTimeout>;
+    let paraAvisar: ReturnType<typeof setTimeout>;
+    const houveResposta = () => {
+      setSemLigacao(false);
+      clearTimeout(paraAvisar);
+      paraAvisar = setTimeout(() => setSemLigacao(true), AVISO_REDE_MS);
+    };
+    const agendar = (ms: number) => {
+      clearTimeout(temporizador);
+      temporizador = setTimeout(volta, document.hidden ? INTERVALO_MAX_MS : ms);
+    };
     const volta = async () => {
-      if (!ativo) return;
+      const minha = ++vez;
+      agendar(INTERVALO_MAX_MS); // se esta pergunta não tiver resposta nenhuma, faz-se outra
+      const de = desde.current;
       try {
-        const tr = await api.trabalho(idSessao, desde.current);
+        const tr = await api.trabalho(idSessao, de);
+        if (!ativo || minha < recebida) return;
+        recebida = minha;
         falhas = 0;
-        if (!ativo) return;
-        desde.current = tr.proximo;
-        if (tr.registo.length) setRegisto((r) => [...r, ...tr.registo]);
+        houveResposta();
+        const novas = tr.registo.slice(Math.max(0, desde.current - de)); // sem as linhas que outra resposta já trouxe
+        desde.current = Math.max(desde.current, tr.proximo);
+        if (novas.length) setRegisto((r) => [...r, ...novas]);
         setSessao((s) => (s && s.sessao === idSessao ? { ...s, trabalho: tr } : s));
         if (tr.estado === "falhou" && tr.erro) aviso(tr.erro, "erro");
-        if (!A_CORRER.includes(tr.estado)) return;
+        if (A_CORRER.includes(tr.estado)) agendar(INTERVALO_MS);
+        else clearTimeout(temporizador);
       } catch (e) {
-        if (e instanceof ErroApi && e.estado === 404) {
-          await falhar(e);
+        if (!ativo || minha !== vez) return;
+        if (sessaoPerdida(e)) {
+          clearTimeout(temporizador);
+          falharEmFundo(e, idSessao);
           return;
         }
-        if (++falhas > 20) return; // 10 s sem resposta: pára de insistir (o utilizador vê o estado parado)
+        if (e instanceof ErroApi && e.estado === 429) houveResposta(); // o servidor está lá: só pede mais devagar
+        agendar(Math.min(INTERVALO_MS * 2 ** falhas++, INTERVALO_MAX_MS));
       }
-      if (ativo) temporizador = setTimeout(volta, INTERVALO_MS);
     };
-    temporizador = setTimeout(volta, 300);
+    const jaTentar = () => {
+      if (!document.hidden) void volta();
+    };
+    houveResposta();
+    agendar(300);
+    window.addEventListener("online", jaTentar);
+    document.addEventListener("visibilitychange", jaTentar);
     return () => {
       ativo = false;
       clearTimeout(temporizador);
+      clearTimeout(paraAvisar);
+      setSemLigacao(false);
+      window.removeEventListener("online", jaTentar);
+      document.removeEventListener("visibilitychange", jaTentar);
     };
-  }, [rodando, idSessao, aviso, falhar]);
+  }, [rodando, idSessao, aviso, falharEmFundo]);
 
   // ---- perto de expirar por inatividade (issue #238): só conta a partir do relógio local, sem pedir nada ao servidor
   useEffect(() => {
@@ -230,29 +326,46 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   }, [idSessao]);
 
   const renovarSessao = useCallback(async () => {
-    if (!id.current) return;
+    const sid = id.current;
+    if (!sid) return;
     try {
-      aplicar(await api.sessao(id.current));
+      const s = await api.sessao(sid);
+      if (id.current === sid) aplicar(s);
     } catch (e) {
-      await falhar(e);
+      await falhar(e, sid);
     }
   }, [aplicar, falhar]);
 
   // ---- ações
   const executar = useCallback(
-    async (que: Exclude<Ocupado, null>, pedido: () => Promise<Sessao>, depois?: (s: Sessao) => void) => {
+    async (
+      que: Exclude<Ocupado, null>,
+      pedido: (sid: string) => Promise<Sessao>,
+      depois?: (s: Sessao) => void,
+    ) => {
       setOcupado(que);
+      let sid = "";
       try {
-        const s = await pedido();
+        sid = await garantirSessao();
+        let s: Sessao;
+        try {
+          s = await pedido(sid);
+        } catch (e) {
+          // a sessão expirou vazia: não se perdeu nada, por isso cria-se outra e repete-se o pedido sem incomodar ninguém
+          if (!sessaoPerdida(e) || comFicheiros.current || !largarSessao(sid)) throw e;
+          sid = await garantirSessao();
+          s = await pedido(sid);
+        }
+        if (id.current !== sid) return; // entretanto a sessão foi apagada: esta resposta já não interessa
         aplicar(s);
         depois?.(s);
       } catch (e) {
-        await falhar(e);
+        await falhar(e, sid);
       } finally {
         setOcupado(null);
       }
     },
-    [aplicar, falhar],
+    [aplicar, falhar, garantirSessao, largarSessao],
   );
 
   const mostrarErrosDeFicheiros = useCallback(
@@ -273,7 +386,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       if (!f || id.current !== sid) return;
       void executar(
         "algarismos",
-        () => api.algarismos(sid, f),
+        (atual) => api.algarismos(atual, f),
         (s) => {
           if (s.algarismos.estado === "ok") {
             setLembrado({ sessao: s.sessao, nome: f.name });
@@ -291,107 +404,94 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       ocupado,
       algarismosLembrados: lembrado && lembrado.sessao === sessao?.sessao ? lembrado.nome : "",
       carregarTemplate: (f) =>
-        id.current
-          ? executar(
-              "template",
-              () => api.template(id.current as string, f),
-              (s) => {
-                mostrarErrosDeFicheiros(s);
-                if (s.template.estado !== "erro") ultimoTemplate.current = f;
-              },
-            )
-          : Promise.resolve(),
+        executar(
+          "template",
+          (sid) => api.template(sid, f),
+          (s) => {
+            mostrarErrosDeFicheiros(s);
+            if (s.template.estado !== "erro") ultimoTemplate.current = f;
+          },
+        ),
       carregarAlgarismos: (f) =>
-        id.current
-          ? executar(
-              "algarismos",
-              () => api.algarismos(id.current as string, f),
-              (s) => {
-                mostrarErrosDeFicheiros(s);
-                setLembrado(null);
-                if (s.algarismos.estado === "ok") {
-                  void guardarAlgarismos(f); // para a próxima vez (F4)
-                  ultimoAlgarismos.current = f;
-                }
-              },
-            )
-          : Promise.resolve(),
-      carregarLogotipo: (f) =>
-        id.current ? executar("logotipo", () => api.logotipo(id.current as string, f)) : Promise.resolve(),
-      removerLogotipo: () =>
-        id.current
-          ? executar("logotipo", () => api.removerLogotipo(id.current as string))
-          : Promise.resolve(),
+        executar(
+          "algarismos",
+          (sid) => api.algarismos(sid, f),
+          (s) => {
+            mostrarErrosDeFicheiros(s);
+            setLembrado(null);
+            if (s.algarismos.estado === "ok") {
+              void guardarAlgarismos(f); // para a próxima vez (F4)
+              ultimoAlgarismos.current = f;
+            }
+          },
+        ),
+      carregarLogotipo: (f) => executar("logotipo", (sid) => api.logotipo(sid, f)),
+      removerLogotipo: () => executar("logotipo", (sid) => api.removerLogotipo(sid)),
       usarGaleria: (dados) =>
-        id.current
-          ? executar(
-              "template",
-              () => api.usarGaleria(id.current as string, dados),
-              (s) => {
-                mostrarErrosDeFicheiros(s);
-                setLembrado(null);
-                ultimoTemplate.current = null; // não vem de um ficheiro local: nada para "Guardar para a próxima vez"
-              },
-            )
-          : Promise.resolve(),
+        executar(
+          "template",
+          (sid) => api.usarGaleria(sid, dados),
+          (s) => {
+            mostrarErrosDeFicheiros(s);
+            setLembrado(null);
+            ultimoTemplate.current = null; // não vem de um ficheiro local: nada para "Guardar para a próxima vez"
+          },
+        ),
       usarEditor: (desenho, depois) =>
-        id.current
-          ? executar(
-              "template",
-              () => api.usarEditor(id.current as string, desenho),
-              (s) => {
-                mostrarErrosDeFicheiros(s);
-                setLembrado(null);
-                ultimoTemplate.current = null;
-                if (s.template.estado !== "erro") depois?.();
-              },
-            )
-          : Promise.resolve(),
+        executar(
+          "template",
+          (sid) => api.usarEditor(sid, desenho),
+          (s) => {
+            mostrarErrosDeFicheiros(s);
+            setLembrado(null);
+            ultimoTemplate.current = null;
+            if (s.template.estado !== "erro") depois?.();
+          },
+        ),
       usarVales: (vale, depois) =>
-        id.current
-          ? executar(
-              "template",
-              () => api.usarVales(id.current as string, vale),
-              (s) => {
-                mostrarErrosDeFicheiros(s);
-                setLembrado(null);
-                ultimoTemplate.current = null;
-                if (s.template.estado !== "erro") depois?.();
-              },
-            )
-          : Promise.resolve(),
+        executar(
+          "template",
+          (sid) => api.usarVales(sid, vale),
+          (s) => {
+            mostrarErrosDeFicheiros(s);
+            setLembrado(null);
+            ultimoTemplate.current = null;
+            if (s.template.estado !== "erro") depois?.();
+          },
+        ),
       usarEtiquetas: (pedido) =>
-        id.current
-          ? executar(
-              "template",
-              () => api.usarEtiquetas(id.current as string, pedido),
-              (s) => {
-                mostrarErrosDeFicheiros(s);
-                setLembrado(null);
-                ultimoTemplate.current = null;
-              },
-            )
-          : Promise.resolve(),
+        executar(
+          "template",
+          (sid) => api.usarEtiquetas(sid, pedido),
+          (s) => {
+            mostrarErrosDeFicheiros(s);
+            setLembrado(null);
+            ultimoTemplate.current = null;
+          },
+        ),
       erroPrevia,
       previaDe,
       pedirPrevia: async (c, automatico = false) => {
-        if (!id.current) return;
+        const sid = id.current;
+        if (!sid) return;
         const chave = chaveDaPrevia(c);
         if (!automatico) {
           await executar(
             "previa",
-            () => api.previa(id.current as string, c),
+            (atual) => api.previa(atual, c),
             () => setPreviaDe(chave),
           );
           return;
         }
         setOcupado("previa");
         try {
-          aplicar(await api.previa(id.current, c));
+          const s = await api.previa(sid, c);
+          if (id.current !== sid) return;
+          aplicar(s);
           setPreviaDe(chave);
         } catch (e) {
-          if (e instanceof ErroApi && e.estado === 404) await falhar(e);
-          else setErroPrevia(e instanceof ErroApi ? e.message : t("web_erro_rede"));
+          if (sessaoPerdida(e)) falharEmFundo(e, sid);
+          else if (id.current === sid) setErroPrevia(e instanceof ErroApi ? e.message : t("web_erro_rede"));
         } finally {
           setOcupado(null);
         }
@@ -399,31 +499,37 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       pedirGerar: async (c, confirmacao) => {
         if (!id.current) return;
         if (confirmacao && !(await confirmar(confirmacao, t("gerar")))) return;
-        await executar("gerar", () => api.gerar(id.current as string, c));
+        await executar("gerar", (sid) => api.gerar(sid, c));
       },
       cancelar: async () => {
-        if (!id.current) return;
+        const sid = id.current;
+        if (!sid) return;
         try {
-          const tr = await api.cancelar(id.current);
-          setSessao((s) => (s ? { ...s, trabalho: tr } : s));
+          const tr = await api.cancelar(sid);
+          setSessao((s) => (s && s.sessao === sid ? { ...s, trabalho: tr } : s));
         } catch (e) {
-          await falhar(e);
+          await falhar(e, sid);
         }
       },
       limpar: async () => {
         const antigo = id.current;
         try {
-          if (antigo) await api.apagarSessao(antigo);
-          guardar(null);
+          if (antigo) {
+            await api.apagarSessao(antigo);
+            largarSessao(antigo);
+          }
           await esquecerAlgarismos(); // «Limpar tudo» apaga também o que ficou neste browser
           setLembrado(null);
+          setPerdeuFicheiros(false);
           ultimoTemplate.current = null;
           ultimoAlgarismos.current = null;
-          await novaSessao();
+          await garantirSessao();
         } catch (e) {
-          await falhar(e);
+          await falhar(e, antigo ?? "");
         }
       },
+      perdeuFicheiros,
+      semLigacao,
       expiraEmBreve,
       renovarSessao,
       ficheiroTemplateAtual: () => ultimoTemplate.current,
@@ -442,7 +548,11 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       confirmar,
       t,
       falhar,
-      novaSessao,
+      falharEmFundo,
+      perdeuFicheiros,
+      semLigacao,
+      garantirSessao,
+      largarSessao,
       expiraEmBreve,
       renovarSessao,
     ],

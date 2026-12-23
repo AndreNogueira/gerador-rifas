@@ -1088,7 +1088,7 @@ export class ServidorFalso {
       return this.responder({
         folha: null,
         resumo: {
-          texto: `${Number(c.fim) - Number(c.inicio) + 1} números`,
+          texto: `${Number(c.fim) - Number(c.inicio) + 1 - (c.saltar ? c.saltar.split(",").length : 0)} números`,
           aviso: false,
           max_ativo: c.modo === "varios",
         },
