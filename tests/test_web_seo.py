@@ -454,7 +454,7 @@ def test_robots_txt_abre_o_que_as_paginas_pedem_para_se_desenhar_e_nada_de_sesso
     """Issue #317: sem estes pedidos o `/precario`, o `/tutorial` e os textos legais ficavam vazios para quem respeita o robots.txt."""
     robots = publico.get("/robots.txt").text
     for caminho in ("/api/tutorial", "/api/tutorial/recorte/pt/vazio/topo.png", "/api/pagina/termos", "/api/changelog",
-                    "/api/precario/catalogo?mes=12", "/api/cartaz/catalogo", "/api/titulo-inicial", "/api/publico", "/api/linguas",
+                    "/api/precario/catalogo?mes=12", "/api/cartaz/catalogo", "/api/titulos", "/api/publico", "/api/linguas",
                     "/api/textos/pt", "/api/guia/escolas", "/api/guias", "/api/glossario", "/api/faq"):
         assert _o_robo_pode(robots, caminho), caminho
     for caminho in ("/api/sessoes", "/api/sessoes/abc", "/api/sessoes/abc/previa.pdf", "/api/admin/estado", "/api/admin/entrar",

@@ -50,9 +50,6 @@ export function ListaDeGuias({ guias }: { guias: GuiaNaLista[] }) {
 export function IndiceGuias() {
   const { t } = useI18n();
   const { guias, fraseLimite, erro } = useGuias();
-  useEffect(() => {
-    document.title = `${t("web_comofazer_titulo")} | ${t("app_nome")}`;
-  }, [t]);
   return (
     <div className="pagina">
       <AjudaAbas />

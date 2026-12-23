@@ -110,7 +110,7 @@ def _ptbr_nome(nome: Callable[[str], str], ptbr: str) -> Callable[[str], str]:
 
 
 # Só estas línguas tinham o título de «/sobre» curto demais («Info», «Acerca de»); a cláusula é o título a negrito de um parágrafo de
-# `web_sobre_corpo`, nunca texto inventado (issue #319, retoma o PR #184). App.tsx tem a mesma lista: mudar aqui também lá.
+# `web_sobre_corpo`, nunca texto inventado (issue #319, retoma o PR #184).
 _ABOUT_CLAUSE = {
     "pt": "Gratuito e privado", "pt-br": "Gratuito e privado", "en": "Free and private", "de": "Kostenlos und privat",
     "nl": "Gratis en privé",
@@ -802,6 +802,11 @@ SEM_INDICE: dict[str, Pagina] = {p.caminho: p for p in (
            indexavel=False, no_mapa=False),
 )}
 
+def titulos(lg: str) -> dict[str, str]:
+    """{caminho: <title>} de todas as paginas publicas na lingua `lg`: o React usa-o ao mudar de pagina (`GET /api/titulos`, #318)."""
+    return {caminho: pagina.titulo(lg) for caminho, pagina in {**ROTAS, **SEM_INDICE}.items()}
+
+
 ADMIN = Pagina("/admin", "", lambda lg: "<h1>Painel</h1>", indexavel=False, no_mapa=False,
                titulo_fixo=f"Painel | {NOME}", descricao_fixa="Painel de administração.")
 
@@ -817,7 +822,7 @@ def pagina_nao_encontrada() -> Pagina:
 
 # o que o React pede (GET) para desenhar as paginas que se indexam: sem isto ficam vazias para quem respeita o robots.txt
 _API_DE_LEITURA = ("/api/linguas", "/api/textos/", "/api/guia/", "/api/guias", "/api/glossario", "/api/faq", "/api/tutorial",
-                   "/api/pagina/", "/api/changelog", "/api/precario/catalogo", "/api/cartaz/catalogo", "/api/titulo-inicial",
+                   "/api/pagina/", "/api/changelog", "/api/precario/catalogo", "/api/cartaz/catalogo", "/api/titulos",
                    "/api/publico")
 
 

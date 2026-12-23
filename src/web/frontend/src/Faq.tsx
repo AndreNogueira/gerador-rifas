@@ -24,9 +24,6 @@ export function Faq() {
       ativo = false;
     };
   }, [lingua]);
-  useEffect(() => {
-    document.title = `${t("web_faq")} | ${t("app_nome")}`;
-  }, [t]);
   return (
     <div className="pagina">
       <AjudaAbas />

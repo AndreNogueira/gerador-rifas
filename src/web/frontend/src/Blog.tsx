@@ -27,9 +27,6 @@ export function Blog({ nome }: { nome: string }) {
       ativo = false;
     };
   }, [nome, lingua]);
-  useEffect(() => {
-    if (artigo) document.title = `${artigo.titulo} | ${t("app_nome")}`;
-  }, [artigo, t]);
   return (
     <div className="pagina">
       <article className="cartao texto-pagina guia" data-testid={`blog-${nome}`}>

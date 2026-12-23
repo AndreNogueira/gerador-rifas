@@ -56,9 +56,6 @@ export function Guia({ nome, responsavel }: { nome: string; responsavel: string 
       ativo = false;
     };
   }, [nome, lingua]);
-  useEffect(() => {
-    if (guia) document.title = `${guia.titulo} | ${t("app_nome")}`;
-  }, [guia, t]);
   return (
     <div className="pagina">
       <article className="cartao texto-pagina guia" data-testid={`guia-${nome}`}>

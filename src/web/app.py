@@ -129,8 +129,8 @@ class Textos(BaseModel):
     textos: dict[str, str]    # chave -> texto, com {parametros} por substituir no browser
 
 
-class TituloInicial(BaseModel):
-    titulo: str
+class Titulos(BaseModel):
+    titulos: dict[str, str]     # {caminho sem prefixo de lingua: <title>}
 
 
 class Saude(BaseModel):
@@ -468,15 +468,13 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
         resposta.headers["Cache-Control"] = "public, max-age=300"
         return Textos(lingua=lingua, textos={**i18n.TEXTOS["pt"], **i18n.TEXTOS[lingua]})      # o que faltar cai no portugues
 
-    @app.get("/api/titulo-inicial", response_model=TituloInicial, tags=["textos"])
-    def titulo_inicial(resposta: Response, lg: str = Depends(rotas.language)) -> TituloInicial:
-        """O `<title>` de `/criar` (a ferramenta; a pagina inicial e a landing desde o B5b, com titulo normal via `/api/textos`) na
-        lingua do pedido (X-Lingua): o mesmo que o servidor ja poe no HTML estatico (`seo.ROTAS["/criar"].titulo`, que inclui o
-        editado no painel) — o React repoe-o depois de montar (ver `App.tsx`), porque esse titulo vem de `seo_textos` (fora de
-        `/api/textos` de proposito: nao e para o resto da interface)."""
+    @app.get("/api/titulos", response_model=Titulos, tags=["textos"])
+    def titulos(resposta: Response, lg: str = Depends(rotas.language)) -> Titulos:
+        """O `<title>` de cada pagina na lingua do pedido (X-Lingua), por caminho sem prefixo: o mesmo que o servidor ja poe no HTML
+        estatico (inclui o pt-br proprio e o editado no painel). E a unica fonte do React ao mudar de pagina (ver `App.tsx`, #318)."""
         resposta.headers["Cache-Control"] = "public, max-age=300"
         resposta.headers["Vary"] = "X-Lingua, Accept-Language"
-        return TituloInicial(titulo=seo.ROTAS["/criar"].titulo(lg))
+        return Titulos(titulos=seo.titulos(lg))
 
     app.include_router(rotas.router)
     app.include_router(rotas_ajuda.router)

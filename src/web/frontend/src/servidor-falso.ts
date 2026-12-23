@@ -2,12 +2,33 @@
 import { vi } from "vitest";
 import type { Campos, Sessao, Trabalho } from "./api";
 
-/** O `<title>` de "/criar" (`/api/titulo-inicial`): o mesmo texto rico que o servidor já põe no HTML estático (`seo.ROTAS["/criar"]`,
- * fora de `TEXTOS`/`/api/textos` de propósito — ver `seo_textos.py`). A página inicial "/" (a landing, desde o B5b) já usa o título
- * normal, em `TEXTOS` (`web_lp_nome`). */
-export const TITULO_INICIAL: Record<string, string> = {
-  pt: "Gerador de Rifas: bilhetes numerados em PDF do seu Canva",
-  en: "Raffle Generator: numbered raffle tickets as PDF from Canva",
+/** Os `<title>` do servidor (`/api/titulos`, ver `seo.titulos`): só os caminhos que os testes visitam. */
+export const TITULOS: Record<string, Record<string, string>> = {
+  pt: {
+    ...Object.fromEntries(
+      (
+        [
+          ["/tutorial", "Tutorial — Passo a passo"],
+          ["/sobre", "Acerca de — Gratuito e privado"],
+          ["/sorteio", "Sorteio"],
+          ["/changelog", "Changelog"],
+          ["/comentarios", "Comentários"],
+          ["/cartaz", "Cartaz da festa"],
+          ["/calendario-de-atividades", "Calendário de atividades"],
+          ["/perguntas-frequentes", "Perguntas frequentes"],
+          ["/glossario-de-rifas", "Glossário de termos da rifa"],
+          ["/termos", "Página termos"],
+          ["/blog", "Blog"],
+          ["/blog-em-breve", "O blog está a chegar"],
+          ["/como-fazer", "Como fazer uma rifa: guias passo a passo"],
+          ["/rifas-para-escolas", "Como fazer uma rifa para a escola"],
+        ] as const
+      ).map(([caminho, nome]) => [caminho, `${nome} | Gerador de Rifas`]),
+    ),
+    "/": "Bilhetes de rifa numerados, prontos a imprimir | Gerador de Rifas",
+    "/criar": "Gerador de Rifas: bilhetes numerados em PDF do seu Canva",
+  },
+  en: { "/criar": "Raffle Generator: numbered raffle tickets as PDF from Canva" },
 };
 
 export const TEXTOS: Record<string, Record<string, string>> = {
@@ -943,8 +964,8 @@ export class ServidorFalso {
           { codigo: "en", nome: "English" },
         ],
       });
-    if (url === "/api/titulo-inicial")
-      return this.responder({ titulo: TITULO_INICIAL[cab["X-Lingua"] ?? "pt"] ?? TITULO_INICIAL.pt });
+    if (url === "/api/titulos")
+      return this.responder({ titulos: TITULOS[cab["X-Lingua"] ?? "pt"] ?? TITULOS.pt });
     const t = /^\/api\/textos\/(\w+)$/.exec(url);
     if (t?.[1])
       return TEXTOS[t[1]]
