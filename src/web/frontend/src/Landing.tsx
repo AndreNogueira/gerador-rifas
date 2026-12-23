@@ -157,6 +157,7 @@ export function Landing() {
             <Ligacao para="/criar" className="botao secundario">
               {t("web_lp_galeria_cta")}
             </Ligacao>
+            <Ligacao para="/modelos-de-rifa">{t("web_modelos_t")}</Ligacao>
           </p>
         </section>
 

@@ -19,7 +19,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from core import i18n, tutorial
+from core import galeria, i18n, tutorial
 from fastapi import Request
 
 from . import VERSAO, blog, changelog, config, faq, glossario, guias, textos_legais
@@ -228,7 +228,7 @@ def _body_landing(lg: str) -> str:
         f"<h1>{_t('web_lp_nome')}</h1><p>{_t('web_lp_texto')}</p>{cta}"
         f'<p><img src="/landing/folha-{lg}.webp" alt="{_t("web_lp_img_folha")}" width="640" height="906" fetchpriority="high"></p>'
         f"<section><h2>{_t('web_lp_como_titulo')}</h2><p>{_t('web_lp_como_subtitulo')}</p><ol>{passos}</ol></section>"
-        f"<section><h2>{_t('web_lp_galeria_titulo')}</h2><p>{_t('web_lp_galeria_texto')}</p></section>"
+        f"<section><h2>{_t('web_lp_galeria_titulo')}</h2><p>{_t('web_lp_galeria_texto')}</p>{_templates_link(lg)}</section>"
         f"<section><h2>{_t('web_lp_destaques_titulo')}</h2><p>{_t('web_lp_destaques_subtitulo')}</p><ul>{destaques}</ul></section>"
         f"<section><h2>{_t('web_lp_casos_titulo')}</h2><p>{_t('web_lp_casos_subtitulo')}</p><ul>{casos}</ul></section>"
         f"{_party_tools_html(lg)}"
@@ -471,11 +471,49 @@ def _body_guide(nome: str) -> Callable[[str], str]:
     return corpo
 
 
+# `/modelos-de-rifa` (#313): os desenhos da galeria por ocasião (os mesmos grupos de `Modelos.tsx`); o último leva todos os outros
+_TEMPLATE_GROUPS = (
+    ("web_modelos_natal", ("natal", "inverno", "magusto", "vindima")),
+    ("web_modelos_verao", ("santos", "arraial", "quermesse", "praia", "festival")),
+    ("web_modelos_escola", ("escola", "bombeiros", "futebol")),
+)
+
+
+def template_groups() -> list[tuple[str, list[galeria.Desenho]]]:
+    vistos = {i for _, ids in _TEMPLATE_GROUPS for i in ids}
+    outros = [d for d in galeria.DESENHOS if d.id not in vistos]
+    return [(chave, [galeria.POR_ID[i] for i in ids]) for chave, ids in _TEMPLATE_GROUPS] + [("web_modelos_outras", outros)]
+
+
+def _templates_link(lg: str) -> str:
+    return f'<p><a href="{_escaped_path(lg, "/modelos-de-rifa")}">{html.escape(i18n.traduzir("web_modelos_t", lg))}</a></p>'
+
+
+def _body_templates(lg: str) -> str:
+    def t(chave: str, **valores: str) -> str:
+        return html.escape(i18n.traduzir(chave, lg, **valores))
+
+    def imagem(d: galeria.Desenho) -> str:
+        return (f'<li><a href="{_escaped_path(lg, "/criar")}#galeria-{d.id}"><img src="/galeria/{d.id}-{lg}.webp" '
+                f'alt="{t("web_modelos_alt", nome=d.nome)}" width="288" height="83" loading="lazy"></a></li>')
+
+    grupos = "".join(f"<section><h2>{t(chave)}</h2><ul>{''.join(imagem(d) for d in desenhos)}</ul></section>"
+                     for chave, desenhos in template_groups())
+    passos = "".join(f"<li>{t(f'web_modelos_passo{i}')}</li>" for i in (1, 2, 3))
+    perguntas = "".join(f"<h3>{t(f'web_modelos_{n}')}</h3><p>{t(f'web_modelos_{n}_r')}</p>" for n in ("canva", "logo", "papel"))
+    numerar = _draw_link(lg, guias.CAMINHOS["numerar"], guias.guia("numerar", lg)["titulo"])
+    tutorial_html = _draw_link(lg, "/tutorial", _page_name("tut_titulo")(lg))
+    return (f"<h1>{t('web_modelos_t')}</h1><p>{t('web_modelos_intro')}</p>{_raffle_link(lg, 'web_lp_cta')}{grupos}"
+            f"<section><h2>{t('web_modelos_folha_t')}</h2><p>{t('web_modelos_folha')}</p></section>"
+            f"<section><h2>{t('web_sorteio_passos_t')}</h2><ol>{passos}</ol></section>"
+            f"<section><h2>{t('web_faq')}</h2>{perguntas}</section>{numerar}{tutorial_html}{_back_link(lg)}")
+
+
 def _body_howto(lg: str) -> str:
     limite = limit_sentence(lg)
     limite_html = f"<p>{html.escape(limite)}</p>" if limite else ""
     return (f"<h1>{html.escape(i18n.traduzir('web_comofazer_titulo', lg))}</h1><p>{html.escape(i18n.traduzir('web_comofazer_intro', lg))}</p>"
-            f"{_guide_list(lg)}{limite_html}{_api_link(lg)}"
+            f"{_guide_list(lg)}{_templates_link(lg)}{limite_html}{_api_link(lg)}"
             f'<p><a href="{_escaped_path(lg, "/glossario-de-rifas")}">{html.escape(glossario.dados(lg)["titulo"])}</a></p>{_back_link(lg)}')
 
 
@@ -578,7 +616,7 @@ def _faq_page(base: str, lg: str) -> dict:
     }
 
 
-_TITULO_SEM_APP = ("/", "/sorteio", "/cartaz")   # títulos já descritivos: perdem o nome da app em vez de serem cortados
+_TITULO_SEM_APP = ("/", "/sorteio", "/cartaz", "/modelos-de-rifa")   # títulos já descritivos: perdem o nome da app em vez de serem cortados
 
 
 @dataclass(frozen=True)
@@ -624,6 +662,7 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina("/api-publica", "d_api", _body_api, lambda lg: "API"),
     Pagina("/sorteio", "d_sorteio", _body_draw, lambda lg: texto("t_sorteio", lg)),
     Pagina("/editor", "d_editor", _body_editor, _ptbr_nome(_page_name("web_editor"), "Editor de modelo de rifa")),
+    Pagina("/modelos-de-rifa", "d_modelos", _body_templates, _ptbr_nome(_page_name("web_modelos_t"), "Modelos de rifa para imprimir com número")),
     Pagina("/calculadora-de-rifa", "d_calculadora", _body_calculator, _ptbr_nome(_page_name("web_calculadora"), "Calculadora de lucro da rifa")),
     Pagina("/calendario-de-atividades", "d_calendario", _body_calendar, _ptbr_nome(_page_name("web_calendario_titulo"), "Agenda de atividades")),
     Pagina("/cartaz", "d_cartaz", _body_cartaz, _ptbr_nome(_page_name("web_cartaz_h1"), "Cartaz de evento para imprimir")),
@@ -1025,6 +1064,7 @@ def llms(base: str) -> str:
         "## Tools\n\n"
         f"- [Verifiable draw tool]({base}/sorteio): run the public, reproducible raffle draw in the browser.\n"
         f"- [Template editor]({base}/editor): design a raffle ticket template from scratch, no Canva account needed.\n"
+        f"- [Raffle ticket templates]({base}/modelos-de-rifa): 25 printable ticket designs with stub, numbered by the generator.\n"
         f"- [Price list generator]({base}/precario): make a priced menu/price sheet PDF for a fair or fundraiser.\n"
         f"- [Raffle profitability calculator]({base}/calculadora-de-rifa): work out the raffle's profit before setting "
         "the ticket price.\n"

@@ -59,6 +59,9 @@ export function IndiceGuias() {
         {erro && <p role="alert">{erro}</p>}
         {!guias && !erro && <p aria-busy="true">…</p>}
         {guias && <ListaDeGuias guias={guias} />}
+        <p>
+          <Ligacao para="/modelos-de-rifa">{t("web_modelos_t")}</Ligacao>
+        </p>
         {fraseLimite && <p>{fraseLimite}</p>}
         <p className="guia-ligacoes">
           <Ligacao para="/criar" className="botao" data-testid="indice-gerador">

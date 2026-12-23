@@ -168,9 +168,9 @@ def test_sitemap_so_tem_as_paginas_publicas(publico):
     assert r.status_code == 200 and r.headers["content-type"].startswith("application/xml")
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls = [e.text for e in ElementTree.fromstring(r.text).findall("s:url/s:loc", ns)]
-    paginas = ["/", "/criar", "/tutorial", "/video", "/sobre", "/api-publica", "/sorteio", "/editor", "/calculadora-de-rifa", "/calendario-de-atividades", "/cartaz", "/como-fazer", "/rifas-para-escolas", "/rifas-para-associacoes", "/rifas-para-clubes", "/rifas-para-bombeiros", "/rifas-para-festas", "/rifas-para-igrejas", "/precario", "/como-fazer-o-precario-de-uma-festa", "/como-numerar-bilhetes-de-rifa", "/sorteio-de-rifa-verificavel", "/quantos-bilhetes-de-rifa-fazer", "/exemplo-de-rifa-resolvido", "/rifa-ou-outra-forma-de-angariar-fundos", "/glossario-de-rifas", "/perguntas-frequentes", "/termos", "/privacidade", "/contacto", "/changelog"]
+    paginas = ["/", "/criar", "/tutorial", "/video", "/sobre", "/api-publica", "/sorteio", "/editor", "/modelos-de-rifa", "/calculadora-de-rifa", "/calendario-de-atividades", "/cartaz", "/como-fazer", "/rifas-para-escolas", "/rifas-para-associacoes", "/rifas-para-clubes", "/rifas-para-bombeiros", "/rifas-para-festas", "/rifas-para-igrejas", "/precario", "/como-fazer-o-precario-de-uma-festa", "/como-numerar-bilhetes-de-rifa", "/sorteio-de-rifa-verificavel", "/quantos-bilhetes-de-rifa-fazer", "/exemplo-de-rifa-resolvido", "/rifa-ou-outra-forma-de-angariar-fundos", "/glossario-de-rifas", "/perguntas-frequentes", "/termos", "/privacidade", "/contacto", "/changelog"]
     assert urls[::len(i18n.LINGUAS)] == [f"{URL}{c}" for c in paginas]                    # por pagina: primeiro o portugues (sem prefixo), depois as outras com prefixo (ver test_web_seo_linguas.py)
-    assert len(urls) == 31 * len(i18n.LINGUAS) and len(set(urls)) == len(urls)  # issue #242: +1, /api-publica
+    assert len(urls) == 32 * len(i18n.LINGUAS) and len(set(urls)) == len(urls)  # issue #242: +1, /api-publica; #313: +1, /modelos-de-rifa
 
 
 def test_sitemap_tem_lastmod_da_versao_atual(publico):
@@ -728,3 +728,18 @@ def test_as_ferramentas_ligam_ao_gerador_no_html_inicial(lg):
     for guia in ("quantos", "exemplo"):
         corpo = seo.ROTAS[guias.CAMINHOS[guia]].corpo(lg)
         assert f'<a href="{seo.caminho_na_lingua("/calculadora-de-rifa", lg)}">' in corpo, guia
+
+
+@pytest.mark.parametrize("lg", list(i18n.LINGUAS))
+def test_a_pagina_dos_modelos_mostra_os_25_desenhos(lg):
+    """#313: 25 imagens que existem, cada uma com `alt` próprio, a ligar ao gerador com o desenho escolhido."""
+    corpo = seo.ROTAS["/modelos-de-rifa"].corpo(lg)
+    imagens = re.findall(r'<a href="([^"]+)"><img src="(/galeria/[^"]+)" alt="([^"]+)"', corpo)
+    assert len(imagens) == 25 and len({a for _, _, a in imagens}) == 25
+    publico_ = Path(__file__).resolve().parents[1] / "src/web/frontend/public"
+    for destino, src, _ in imagens:
+        assert destino.startswith(seo.caminho_na_lingua("/criar", lg) + "#galeria-"), destino
+        assert (publico_ / src.lstrip("/")).is_file(), src
+    assert len(seo.ROTAS["/modelos-de-rifa"].titulo(lg)) <= 60
+    for origem in ("/", "/como-fazer"):
+        assert f'href="{seo.caminho_na_lingua("/modelos-de-rifa", lg)}"' in seo.ROTAS[origem].corpo(lg), origem

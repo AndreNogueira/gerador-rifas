@@ -45,6 +45,12 @@ export const DESENHOS = [
   { id: "aniversario", nome: "Aniversário" },
 ] as const;
 
+/** O desenho pedido no endereço (`/criar#galeria-natal`, vindo de `/modelos-de-rifa`), ou null. */
+function desenhoDoEndereco(): string | null {
+  const id = /^#galeria-([a-z]+)$/.exec(window.location.hash)?.[1];
+  return DESENHOS.some((d) => d.id === id) ? (id ?? null) : null;
+}
+
 /** Quantos prémios a pessoa pode escolher (`core/galeria.py`: `MIN_PREMIOS`, `MAX_PREMIOS`). */
 export const MIN_PREMIOS = 3;
 export const MAX_PREMIOS = 10;
@@ -75,8 +81,9 @@ export function Galeria({ desativado }: { desativado: boolean }) {
   const { t, lingua } = useI18n();
   const s = useSessao();
   const { confirmar } = useDialogos();
-  const [aberto, setAberto] = useState(false);
-  const [desenho, setDesenho] = useState<string>(DESENHOS[0].id);
+  const [pedido] = useState(desenhoDoEndereco); // vindo de um modelo: a galeria abre já com ele escolhido (#313)
+  const [aberto, setAberto] = useState(pedido !== null);
+  const [desenho, setDesenho] = useState<string>(pedido ?? DESENHOS[0].id);
   const [f, setF] = useState<Textos>(VAZIOS);
   const [quantos, setQuantos] = useState(MIN_PREMIOS);
   const [diaIso, setDiaIso] = useState(""); // a data escolhida no calendário (aaaa-mm-dd)
@@ -150,7 +157,12 @@ export function Galeria({ desativado }: { desativado: boolean }) {
   const nomeDoDesenho = DESENHOS.find((d) => d.id === desenho)?.nome ?? "";
 
   return (
-    <details className="galeria" data-testid="galeria" onToggle={(e) => setAberto(e.currentTarget.open)}>
+    <details
+      className="galeria"
+      data-testid="galeria"
+      open={aberto}
+      onToggle={(e) => setAberto(e.currentTarget.open)}
+    >
       <summary>
         <Icone nome="paleta" />
         {t("web_galeria")}

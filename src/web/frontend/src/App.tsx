@@ -45,6 +45,7 @@ const CalendarioAtividades = preguicoso(() =>
   import("./CalendarioAtividades").then((m) => ({ default: m.CalendarioAtividades })),
 );
 const Cartaz = preguicoso(() => import("./Cartaz").then((m) => ({ default: m.Cartaz })));
+const Modelos = preguicoso(() => import("./Modelos").then((m) => ({ default: m.Modelos })));
 
 /** Os caminhos que têm página própria (fora dos guias, em `GUIAS`): o mesmo conjunto do `switch` abaixo. Um caminho
  * fora daqui (e que não seja "/") é um 404 a sério, nunca o gerador silenciosamente. */
@@ -60,6 +61,7 @@ const KNOWN_PATHS = [
   "/calculadora-de-rifa",
   "/calendario-de-atividades",
   "/cartaz",
+  "/modelos-de-rifa",
   "/como-fazer",
   "/glossario-de-rifas",
   "/perguntas-frequentes",
@@ -184,6 +186,8 @@ function Application() {
               <CalendarioAtividades />
             ) : caminho === "/cartaz" ? (
               <Cartaz />
+            ) : caminho === "/modelos-de-rifa" ? (
+              <Modelos />
             ) : caminho === "/como-fazer" ? (
               <IndiceGuias />
             ) : caminho === "/glossario-de-rifas" ? (

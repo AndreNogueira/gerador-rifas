@@ -1018,3 +1018,19 @@
     overflow-wrap: anywhere;
   }
 }
+
+// ---------- /modelos-de-rifa: os desenhos da galeria lado a lado, um por linha em ecrãs estreitos
+.lista-modelos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr));
+  gap: 12px;
+  padding: 0;
+  list-style: none;
+
+  img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--raio-c);
+  }
+}

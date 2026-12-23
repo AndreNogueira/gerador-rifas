@@ -1,7 +1,8 @@
 import { expect, test } from "@playwright/test";
 
 // O site fica leve para quem só gera rifas: o painel do dono, o editor, o preçário, o sorteio e a própria ferramenta ("/criar", desde a issue #225) são ficheiros à parte (`src/preguicoso.ts`) que só se pedem quando se abre a página.
-const PARTES = /\/assets\/(Admin|Editor|Precario|Sorteio|Calculadora|CalendarioAtividades|Gerador)-[^/]+\.js/;
+const PARTES =
+  /\/assets\/(Admin|Editor|Precario|Sorteio|Calculadora|CalendarioAtividades|Modelos|Gerador)-[^/]+\.js/;
 
 function partesPedidas(page: import("@playwright/test").Page): string[] {
   const nomes: string[] = [];
@@ -68,6 +69,17 @@ test("o calendário de atividades descarrega só o seu ficheiro", async ({ page 
   await expect(page.getByTestId("calendario-mais-atividade")).toBeVisible(); // só existe na página desenhada (sem esperar pelo motor: projeto «visual»)
   await page.waitForLoadState("networkidle");
   expect(pedidas).toEqual(["CalendarioAtividades"]);
+});
+
+test("os modelos de rifa descarregam só o seu ficheiro (e o da galeria, que partilham com o gerador)", async ({
+  page,
+}) => {
+  const pedidas = partesPedidas(page);
+  await page.goto("/modelos-de-rifa");
+  await expect(page.locator(".lista-modelos img")).toHaveCount(25); // só existe na página desenhada
+  await page.waitForLoadState("networkidle");
+  expect(pedidas).toContain("Modelos");
+  expect(pedidas.filter((p) => p !== "Modelos" && p !== "Galeria")).toEqual([]);
 });
 
 test("ir da página inicial ao sorteio, dentro da app, carrega-o nessa altura", async ({ page }) => {

@@ -56,6 +56,12 @@ CHAVES: dict[str, dict[str, str]] = {
         "id": "Undi nomor pemenang agar siapa pun dapat mengulang pengundian dan memastikan hasilnya, dengan kode publik undian.",
         "vi": "Bốc các số trúng thưởng để bất kỳ ai cũng có thể lặp lại lần bốc và xác nhận kết quả, dùng mã bốc thăm công khai.",
     },
+    "d_modelos": {
+        "ca": "Trieu entre 25 models de rifa amb matriu, escriviu el nom, els premis i la data i baixeu el PDF numerat. Gratis, sense compte i sense Canva.",
+        "uk": "Виберіть із 25 шаблонів квитків з корінцем, впишіть назву, призи й дату та завантажте пронумерований PDF. Безкоштовно, без облікового запису й Canva.",
+        "id": "Pilih dari 25 template tiket undian dengan sobekan, ketik nama, hadiah, dan tanggal, lalu unduh PDF bernomor. Gratis, tanpa akun dan tanpa Canva.",
+        "vi": "Chọn trong 25 mẫu vé bốc thăm có cuống, nhập tên, giải thưởng, ngày và tải PDF đã đánh số. Miễn phí, không cần tài khoản hay Canva.",
+    },
     "d_editor": {
         "ca": "Dissenyeu la butlleta de rifa sense Canva: textos, rectangles, línies i el número 0001, i feu-la servir de plantilla per generar butlletes numerades.",
         "uk": "Створіть лотерейний квиток без Canva: тексти, прямокутники, лінії та номер 0001, і використайте його як шаблон для пронумерованих квитків.",
