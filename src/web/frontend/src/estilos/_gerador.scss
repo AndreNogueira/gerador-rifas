@@ -551,6 +551,17 @@
     padding-block: 11px;
   }
 }
+// «PDFs gerados» / «Pré-visualização…»: o resultado está pronto fora do ecrã e a pessoa está a fazer outra coisa (`resultado.tsx`).
+// Em cima, porque em baixo já ficam os avisos dos cookies e da sessão
+.aviso-pronto {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 30;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  transform: translateX(-50%);
+}
 
 // o convite a deixar um comentário depois de descarregar (Convite.tsx): um aviso discreto dentro do cartão da entrega, não uma janela
 .convite {

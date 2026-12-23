@@ -351,6 +351,24 @@ describe("pré-visualizar e gerar", () => {
     expect(screen.queryByTestId("progresso")).not.toBeInTheDocument();
   });
 
+  it("só um toque da pessoa mexe no ecrã: a pré-visualização que se refaz sozinha não (#373)", async () => {
+    const deslizou = vi.fn();
+    HTMLElement.prototype.scrollIntoView = deslizou;
+    const fora = vi
+      .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+      .mockImplementation(() => new DOMRect(0, 5000, 300, 200));
+    abrir();
+    await waitFor(() => expect(t("upload-template")).toBeInTheDocument());
+    await carregarTemplateEAlgarismos();
+    await waitFor(() => expect(t("titulo-visor")).toHaveTextContent("números 1 a 5"), { timeout: 5000 });
+    expect(deslizou).not.toHaveBeenCalled();
+    await userEvent.click(t("previa"));
+    await waitFor(() => expect(deslizou).toHaveBeenCalledTimes(1));
+    expect(deslizou.mock.contexts[0]).toBe(document.querySelector(".visor"));
+    expect(document.querySelector(".visor")).toHaveFocus();
+    fora.mockRestore();
+  });
+
   it("a pré-visualização aparece no visor com o título do servidor", async () => {
     abrir();
     await screen.findByRole("heading", { name: "Gerador de Rifas" });

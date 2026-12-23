@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { type RefObject, useEffect, useRef, useState } from "react";
 import type { Calculo, Campos, Sessao } from "./api";
 import { api, ErroApi, ErroRede } from "./api";
 import { ConviteComentario, jaConvidou } from "./Convite";
@@ -13,6 +13,7 @@ import { Icone } from "./icones";
 import { MensagemComprador } from "./MensagemComprador";
 import { MeusGuardados } from "./MeusGuardados";
 import { Partilhar } from "./Partilhar";
+import { useResultado } from "./resultado";
 import { enderecoPublico, Ligacao } from "./rota";
 import { aCorrer, chaveDaPrevia, useSessao } from "./sessao";
 
@@ -34,6 +35,20 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
   const s = useSessao();
   const [expandido, setExpandido] = useState(false);
   const a_gerar = aCorrer(s.sessao);
+
+  // no telemóvel o resultado aparece fora do ecrã: leva-se lá quem tocou no botão (`resultado.tsx`)
+  const { tocou, mostrar, aviso: avisoPronto } = useResultado();
+  const visor = useRef<HTMLElement>(null);
+  const [previasPedidas, setPreviasPedidas] = useState(0);
+  const verPrevia = async () => {
+    tocou();
+    if (await s.pedirPrevia(campos)) setPreviasPedidas((n) => n + 1);
+  };
+  const tituloDaPrevia = s.sessao?.previa?.titulo ?? "";
+  // biome-ignore lint/correctness/useExhaustiveDependencies: só quando a pessoa a pediu, nunca quando a página a refaz sozinha
+  useEffect(() => {
+    if (previasPedidas) mostrar(visor.current, tituloDaPrevia);
+  }, [previasPedidas]);
 
   // «Gerar PDFs» sem nome: o erro fica por baixo do campo, com o foco lá, até a pessoa escrever (cada toque no botão volta a levá-la ao campo)
   const [faltaNome, setFaltaNome] = useState(0);
@@ -112,6 +127,9 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
               calculo={calculo}
               repor={repor}
               donativoUrl={donativoUrl}
+              verPrevia={verPrevia}
+              tocou={tocou}
+              mostrar={mostrar}
               aoFaltarNome={() => setFaltaNome((n) => n + 1)}
               aoLimpar={async () => {
                 if (!(await s.limpar())) return; // se falhou, os campos ficam como estavam
@@ -122,12 +140,14 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
           </div>
         )}
         <Visor
+          seccao={visor}
           sessao={s.sessao}
           erro={s.erroPrevia}
           expandido={expandido}
           aoAlternar={() => setExpandido((e) => !e)}
         />
       </div>
+      {avisoPronto}
       {/* Depois do `.gerador` (nunca antes: o botão «Escolher…» é o elemento do LCP e não se pode empurrar). O servidor já
           manda este texto e estas ligações no HTML estático para quem não corre JavaScript (`seo._corpo_inicio`); sem isto,
           o React substituía-os só pelo formulário e a página inicial perdia, depois de montar, a explicação e TODAS as
@@ -160,6 +180,9 @@ function Acoes({
   calculo,
   repor,
   donativoUrl,
+  verPrevia,
+  tocou,
+  mostrar,
   aoFaltarNome,
   aoLimpar,
 }: {
@@ -167,6 +190,9 @@ function Acoes({
   calculo: Calculo | null;
   repor: Formulario["repor"];
   donativoUrl: string;
+  verPrevia: () => Promise<void>;
+  tocou: () => void;
+  mostrar: ReturnType<typeof useResultado>["mostrar"];
   aoFaltarNome: () => void;
   aoLimpar: () => Promise<void>;
 }) {
@@ -207,8 +233,22 @@ function Acoes({
   };
   const gerar = async () => {
     if (!campos.nome.trim()) return aoFaltarNome(); // o servidor também o verifica
-    await s.pedirGerar(campos, calculo?.confirmar ?? "");
+    tocou();
+    if (await s.pedirGerar(campos, calculo?.confirmar ?? "")) setPedi(true);
   };
+  // foi esta pessoa que carregou em «Gerar PDFs» (e não uma geração que já vinha a correr): mostra-se-lhe o andamento e, no fim, os ficheiros
+  const [pedi, setPedi] = useState(false);
+  const barra = useRef<HTMLProgressElement>(null);
+  const entregaEl = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!pedi) return;
+    if (a_gerar) {
+      mostrar(barra.current, "", false);
+      return;
+    }
+    setPedi(false);
+    mostrar(entregaEl.current, t("web_ficheiros_gerados"));
+  }, [pedi, a_gerar, mostrar, t]);
   const registoEl = useRef<HTMLPreElement>(null);
   const linhas = s.registo.length;
   // o registo desliza para a linha mais recente
@@ -226,7 +266,7 @@ function Acoes({
           type="button"
           className="secundario"
           disabled={!livre}
-          onClick={() => void s.pedirPrevia(campos)}
+          onClick={() => void verPrevia()}
           data-testid="previa"
         >
           <Icone nome="olho" />
@@ -253,7 +293,9 @@ function Acoes({
         </button>
       </div>
       {/* a barra só existe a gerar, por baixo dos botões: aparecer não empurra o que a pessoa está a carregar */}
-      {a_gerar && <progress value={progresso} max={1} data-testid="progresso" aria-label={t("gerar")} />}
+      {a_gerar && (
+        <progress ref={barra} value={progresso} max={1} data-testid="progresso" aria-label={t("gerar")} />
+      )}
       <p className={`estado cor-${tr?.cor ?? "suave"}`} data-testid="estado" role="status">
         {tr?.texto ?? ""}
       </p>
@@ -262,7 +304,7 @@ function Acoes({
           {t("web_erro_rede")}
         </p>
       )}
-      {tr?.entrega && !a_gerar && <Entrega entrega={tr.entrega} />}
+      {tr?.entrega && !a_gerar && <Entrega caixa={entregaEl} entrega={tr.entrega} />}
       {tr?.entrega && !a_gerar && <Donativo url={donativoUrl} variante="cartao" />}
       {tr?.entrega && !a_gerar && <Partilhar variante="cartao" />}
       {(s.registo.length > 0 || (sessao?.avisos.length ?? 0) > 0) && (
@@ -341,12 +383,19 @@ function Acoes({
   );
 }
 
-function Entrega({ entrega }: { entrega: NonNullable<Sessao["trabalho"]["entrega"]> }) {
+function Entrega({
+  entrega,
+  caixa,
+}: {
+  entrega: NonNullable<Sessao["trabalho"]["entrega"]>;
+  caixa: RefObject<HTMLDivElement | null>;
+}) {
   const [convidar, setConvidar] = useState(false);
   const { t } = useI18n();
   return (
-    <div className="entrega">
-      <h3>{t("web_ficheiros_gerados")}</h3>
+    // biome-ignore lint/a11y/useSemanticElements: um grupo com nome (recebe o foco quando os ficheiros ficam prontos); não é um <fieldset>
+    <div className="entrega" ref={caixa} tabIndex={-1} role="group" aria-labelledby="titulo-entrega">
+      <h3 id="titulo-entrega">{t("web_ficheiros_gerados")}</h3>
       <ul>
         {entrega.ficheiros.map((f) => (
           <li key={f}>{f}</li>
@@ -376,11 +425,13 @@ function sem_visor_de_pdf(): boolean {
 }
 
 function Visor({
+  seccao,
   sessao,
   erro,
   expandido,
   aoAlternar,
 }: {
+  seccao: RefObject<HTMLElement | null>;
   sessao: Sessao | null;
   erro: string;
   expandido: boolean;
@@ -395,7 +446,7 @@ function Visor({
       ? t("template_titulo")
       : t("previa_titulo");
   return (
-    <section className="visor" aria-label={titulo}>
+    <section className="visor" aria-label={titulo} ref={seccao} tabIndex={-1}>
       <div className="visor-topo">
         <h2>
           <Icone nome="olho" tamanho={22} />

@@ -206,6 +206,41 @@ test.describe("o gerador, de ponta a ponta", () => {
     expect(m.numeradas).toBeLessThanOrEqual(1);
   });
 
+  test.describe("num telemóvel pequeno", () => {
+    test.use({ viewport: { width: 360, height: 740 }, hasTouch: true });
+
+    test("quem toca em «Pré-visualizar» ou em «Gerar PDFs» vê o resultado (issue #373)", async ({ page }) => {
+      await prepararFicheiros(page);
+      await expect(page.getByTestId("titulo-visor")).toContainText("1 a 5"); // a que veio sozinha não mexeu no ecrã
+      await page.getByTestId("ate").fill("200");
+      await page.getByTestId("nome").fill("Rifa");
+      await page.getByTestId("previa").tap();
+      await expect(page.getByTestId("titulo-visor")).toBeInViewport();
+      await expect(page.locator(".visor")).toBeFocused();
+
+      // o pior caso: o botão mesmo no fundo do ecrã, com tudo o que vem a seguir por baixo
+      await page
+        .getByTestId("gerar")
+        .evaluate((b) => b.scrollIntoView({ block: "end", behavior: "instant" }));
+      await page.getByTestId("gerar").tap();
+      await expect(page.getByTestId("estado")).toBeInViewport({ ratio: 1, timeout: 1000 });
+      await expect(page.getByTestId("descarregar")).toBeInViewport({ ratio: 1 });
+
+      // a escrever noutro campo quando os ficheiros ficam prontos: o ecrã fica onde está, com um aviso à vista que leva lá
+      await page.getByTestId("ate").fill("2000");
+      await page.getByTestId("gerar").tap();
+      await expect(page.getByTestId("gerar")).toHaveText("Cancelar");
+      await page.getByTestId("de").tap();
+      const antes = await page.evaluate(() => window.scrollY);
+      await expect(page.getByTestId("aviso-pronto")).toBeInViewport({ ratio: 1 });
+      await expect(page.getByTestId("de")).toBeFocused();
+      expect(await page.evaluate(() => window.scrollY)).toBe(antes);
+      await page.getByTestId("aviso-pronto").tap();
+      await expect(page.getByTestId("descarregar")).toBeInViewport({ ratio: 1 });
+      await expect(page.getByTestId("aviso-pronto")).toHaveCount(0);
+    });
+  });
+
   test("«Limpar tudo» recomeça do zero", async ({ page }) => {
     await prepararFicheiros(page);
     await page.getByTestId("limpar").click();
