@@ -238,6 +238,19 @@
     columns: 2 8rem;
   }
 }
+// a calculadora de rentabilidade: cada campo com o que se leu (ou que não se percebeu) por baixo
+.calculadora .linha > .campo {
+  flex: 1 1 9rem;
+  display: grid;
+  gap: 4px;
+  align-content: end; // os campos de uma linha ficam alinhados mesmo quando um rótulo parte em duas linhas
+
+  small {
+    min-height: 1.3em; // reservado: o aviso ou o valor lido não empurram a página a cada tecla
+    font-size: 0.85rem;
+    line-height: 1.3;
+  }
+}
 .texto-pagina {
   display: grid;
   gap: 10px;
