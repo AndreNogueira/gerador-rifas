@@ -4,8 +4,14 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 
 ## 4.0.0 — 2026-12-19
 
+- Nu kunt u [de trekking doen](/sorteio), de uitslag delen en de winnaarskaart downloaden.
+- Nu kunt u [de feestposter maken](/cartaz), in A4, A3 of A2.
+- Nu kunt u [een activiteitenkalender plannen](/calendario-de-atividades), klaar om af te drukken.
+- Nu kunt u [het sjabloon en de opties onder een naam bewaren](/criar), in ‘Mijn bewaarde items’.
+- Nu kunt u [het lotontwerp uit een galerij kiezen](/criar), zonder Canva te openen.
+
 ### Nieuw
-- **Uitgewerkt-voorbeeldgids**: nieuwe pagina (`/exemplo-de-rifa-resolvido`) met een volledig, echt geval van begin tot eind — de kersttombola van een school, met het doel, de prijs, de oplage, een serie per klas, drie weken verkoop en de trekking, alles met echte cijfers.
+- **Uitgewerkt-voorbeeldgids**: nieuwe pagina (`/exemplo-de-rifa-resolvido`) met een volledig, verzonnen geval van begin tot eind — de kersttombola van een school, met het doel, de prijs, de oplage, een serie per klas, drie weken verkoop en de trekking, alles met concrete cijfers.
 - **Gids «loterij of andere manier»**: nieuwe pagina (`/rifa-ou-outra-forma-de-angariar-fundos`) die een loterij vergelijkt met een cake sale, crowdfunding en extra contributie — de moeite, opbrengst en verantwoording van elke methode.
 - **Promotielink op de QR-controlepagina**: de pagina die de code van een lot bevestigt (`/v/<code>`) toont nu ook een link naar de site, met een uitnodiging om gratis je eigen loterij te maken.
 - **Optionele handtekening op het lot**: nieuw selectievakje (standaard uit) dat het adres van de site in een kleine regel onderaan elk lot toont, zodat wie het lot fotografeert of bewaart de generator ook vindt.
@@ -21,7 +27,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Bestelformulier voor de drukkerij**: pdf van 1 pagina met de specificaties van de partij.
 - **Kant-en-klaar WhatsApp-bericht** aan de koper, met het lotnummer en het tijdstip van de trekking.
 - **Contante-verkoopafstemming** in de rendementscalculator.
-- **Loterij met meerdere prijzen**, elk met zijn eigen controleerbare kiemgetal.
+- **Loterij met meerdere prijzen**, elk met zijn eigen controleerbare openbare code.
 - **API: self-service aanmelding** voor sleutels met een klein quotum, zonder de eigenaar te contacteren.
 - **API: callback aan het einde van de batch**, in plaats van alleen periodiek navragen.
 - **API: verzoekvenster, idempotentiesleutel, gratis validatie, waardebonnen en etiketten per batch**.
@@ -30,6 +36,11 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **API-sleutel zonder op iemand te wachten:** wie een sleutel aanvraagt, krijgt een code en haalt hem na goedkeuring zelf op, één keer. Zonder account of e-mail.
 - **Gidsen met auteur en datum:** elke gids vermeldt wie hem schreef en wanneer hij is bijgewerkt.
 - **Paneel van de eigenaar:** gegenereerde loterijen per omvang, robots apart geteld en een waarschuwing als genereren mislukt, ook als de database uitvalt.
+- **De uitslag van de trekking delen:** één knop verstuurt de nummers en de link, zodat iedereen ze kan controleren.
+- **Blad voor de gemeente:** de gids over de trekking beschrijft de methode op één blad, om af te drukken en bij de vergunningsaanvraag te voegen.
+- **Hoeveel loten op een A4-vel passen:** de gids over het aantal loten heeft een tabel met verschillende formaten.
+- **Canva en Word:** de veelgestelde vragen leggen uit hoe u loten nummert die met deze programma's zijn gemaakt.
+- **Editor op de telefoon:** met een lijst kiest u elk onderdeel van het lot, zonder het met uw vinger op de tekening te hoeven raken.
 
 ### Verbeterd
 - **Tutorial en Hulp samengevoegd** tot één sectie.
@@ -51,6 +62,12 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Waarschuwing vóór het voorbeeld:** de galerij en de poster vragen het eerst voordat je met de voorbeeldtekst verdergaat, als er nog niets is ingevuld.
 - **Openbare API:** het dagquotum komt terug als een batch mislukt, en in de documentatie kun je bestanden uploaden en worden fouten uitgelegd.
 - **Gidsen voor scholen en verenigingen:** ze noemen de grens van 30.000 nummers, en die voor scholen begint met een overzicht van de stappen.
+- **Een trekking die makkelijker te begrijpen is:** het ‘kiemgetal’ heet nu de ‘openbare trekkingscode’, en die bij drand ophalen is de eerste stap.
+- **Vraagt het voor het wissen:** ‘Opnieuw beginnen’ en ‘Alles wissen’ vragen om bevestiging als er werk verloren kan gaan.
+- **Downloaden:** de knoppen tonen dat het bestand wordt klaargemaakt en downloaden het niet dubbel.
+- **Delen:** de knop in de kop verstuurt de pagina waarop u bent, en de links openen in uw taal.
+- **Gidsen gekoppeld aan de hulpmiddelen:** de stappen leiden naar de trekking, de editor, de calculator en de andere pagina's.
+- **Vergunning in Portugal:** de veelgestelde vragen zeggen dat u die bij de gemeente (câmara municipal) aanvraagt, met een link naar de regeling.
 
 ### Opgelost
 - **Loten uit de galerij in de gekozen taal**: "Nr.", "Naam:", "Tel.:" en de voorbeeldtekst stonden altijd in het Portugees. De letters "Đ", "Ď" en "ď" worden niet meer als vierkantje afgedrukt. Ook de miniaturen in de ontwerpkiezer volgen de taal.
@@ -66,6 +83,17 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Grote letters en telefoon:** tikken in een veld op de iPhone zoomt niet meer in, en met dubbele tekstgrootte hoef je niet meer zijwaarts te schuiven.
 - **Bediening met toetsenbord:** de focusrand is in de kop in elk thema goed zichtbaar, en de kop loopt niet meer over twee regels.
 - **Back-up:** bevat de codes van "Mijn bewaarde items" en de via een link gedeelde ontwerpen.
+- **Link van de trekking:** leidt altijd naar de uitslag die op het scherm stond, ook als u daarna de velden wijzigt.
+- **Bestanden van de sessie:** verdwijnen niet meer na 30 minuten zolang de pagina in gebruik is.
+- **Van sjabloon wisselen terwijl de server bezet is:** óf alles verandert, óf alles blijft zoals het was; de twee lopen niet meer door elkaar.
+- **‘Mijn bewaarde items’:** bewaart altijd wat op het scherm staat en herstelt alle opties, ook de QR-code, de ondertekening en de snijtekens.
+- **Prijslijst:** waarschuwt bij het veld als een prijs niet geldig is, en een andere gelegenheid kiezen wist geen artikelen met prijs of foto meer.
+- **Gedeelde prijslijst of gedeeld ontwerp:** de link openen wist niet meer waar u mee bezig was; u kunt terug naar uw eigen versie.
+- **Winnaarskaart:** lange prijzen en nummers worden niet meer afgesneden.
+- **Schermlezers en toetsenbord:** de getrokken nummers worden voorgelezen, en de foto van een artikel op de prijslijst voegt u toe zonder muis.
+- **Editor in andere talen:** het beginsjabloon verschijnt in de taal van de site.
+- **Uitgewerkt voorbeeld:** de gids zegt dat het geval verzonnen is en de berekeningen kloppen.
+- **Ondersteunende pagina's:** de changelog klapt oudere versies in, ‘Contact’ noemt altijd een weg die werkt, en ‘Pagina niet gevonden’ leidt naar de startpagina en de gidsen.
 
 ## 3.104.0 — 2026-12-04
 
