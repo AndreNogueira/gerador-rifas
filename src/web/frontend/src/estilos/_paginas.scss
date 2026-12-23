@@ -276,12 +276,23 @@
   }
 }
 // a calculadora de rentabilidade: cada campo com o que se leu (ou que não se percebeu) por baixo
-.calculadora .linha > .campo {
-  flex: 1 1 9rem;
+// rótulo, campo e aviso em três filas partilhadas: os campos de uma linha ficam alinhados com rótulos ou avisos de várias linhas
+.calculadora .linha {
   display: grid;
-  gap: 4px;
-  align-content: end; // os campos de uma linha ficam alinhados mesmo quando um rótulo parte em duas linhas
+  grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
+  row-gap: 4px;
+}
+.calculadora .linha > .campo {
+  display: grid;
+  grid-row: span 3;
+  grid-template-rows: subgrid;
 
+  > label {
+    display: contents;
+  }
+  input {
+    align-self: start;
+  }
   small {
     min-height: 1.3em; // reservado: o aviso ou o valor lido não empurram a página a cada tecla
     font-size: 0.85rem;

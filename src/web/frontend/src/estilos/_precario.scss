@@ -464,6 +464,10 @@
     }
     @media (max-width: 36rem) {
       grid-template-columns: repeat(2, minmax(0, 1fr));
+      > .precario-caixa {
+        grid-column: 1 / -1; // o texto («feriado/interrupção», noutras línguas uma só palavra comprida) precisa da linha toda
+        overflow-wrap: anywhere;
+      }
     }
   }
   .calendario-atividade {
@@ -473,9 +477,9 @@
     .calendario-nome {
       grid-column: 1 / -1;
     }
-    // sem isto os campos esticavam até à altura dos três botões de rádio ao lado
+    // sem isto os campos esticavam até à altura dos três botões de rádio ao lado; em baixo, ficam alinhados mesmo com um rótulo em duas linhas
     .precario-opcoes {
-      align-items: start;
+      align-items: end;
     }
   }
   .calendario-dias-da-atividade {
