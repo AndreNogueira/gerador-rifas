@@ -27,6 +27,10 @@ const porDia = (p: PainelDiario): (number | null)[] =>
       : p.series.reduce((a, s) => a + (s.valores[i] ?? 0), 0),
   );
 
+/** O painel das sessões traz os robôs numa série à parte: os totais são só das pessoas. */
+const semRobos = (p: PainelDiario): PainelDiario =>
+  p.id === "sessoes" ? { ...p, series: p.series.filter((s) => s.nome !== "Robôs") } : p;
+
 const temDados = (p: PainelDiario) => p.series.some((s) => s.valores.some((v) => v !== null && v !== 0));
 
 /** A variação da segunda metade do período face à primeira (só faz sentido com contagens: «soma»). */
@@ -78,7 +82,8 @@ function Painel({
     const nome = p.rotulos === "pais" ? nomePais(s.nome) : s.nome;
     return { nome, cor: corDaSerie(s.nome, i), valores: s.valores };
   });
-  const total = resumir(porDia(p), "soma");
+  const pessoas = porDia(semRobos(p));
+  const total = resumir(pessoas, "soma");
   const nomeDoResumo = { soma: "total", media: "média", max: "pico" } as const;
   return (
     <div className="grafico-bloco painel-diario" data-testid={`evolucao-${p.id}`}>
@@ -87,16 +92,20 @@ function Painel({
         <>
           {p.agregado === "soma" ? (
             <p className="resumo-diario">
-              <strong>{formatarValor(total, p)}</strong> <span>total no período</span>
-              <Tendencia valor={tendencia(porDia(p))} />
+              <strong>{formatarValor(total, p)}</strong>{" "}
+              <span>total no período{p.id === "sessoes" ? ", sem robôs" : ""}</span>
+              <Tendencia valor={tendencia(pessoas)} />
             </p>
           ) : (
             <ul className="resumo-diario resumo-series">
               {p.series.map((s, i) => (
                 <li key={s.nome}>
                   <span className="amostra" style={{ background: corDaSerie(s.nome, i) }} />
-                  {s.nome}: <strong>{formatarValor(resumir(s.valores, s.agregado), p)}</strong>{" "}
-                  <span>{nomeDoResumo[s.agregado]}</span>
+                  {s.nome}:{" "}
+                  <strong>
+                    {formatarValor(s.resumo === undefined ? resumir(s.valores, s.agregado) : s.resumo, p)}
+                  </strong>{" "}
+                  <span>{s.resumo === undefined ? nomeDoResumo[s.agregado] : "no período"}</span>
                 </li>
               ))}
             </ul>
@@ -135,7 +144,7 @@ export function paraCsv(e: Evolucao): string {
 }
 
 const DESTAQUES: [string, string, string][] = [
-  ["sessoes", "Sessões", "sessões abertas"],
+  ["sessoes", "Sessões", "abertas por pessoas"],
   ["geracoes", "Gerações", "pedidos de «Gerar»"],
   ["numeros", "Números gerados", "números de rifa escritos"],
   ["descargas", "Descargas", "ficheiros descarregados"],
@@ -152,7 +161,7 @@ function registosDiarios(
   if (!dados) return [];
   const porDiaDestaques = DESTAQUES.map(([id]) => {
     const p = dados.paineis.find((x) => x.id === id);
-    return p ? porDia(p) : null;
+    return p ? porDia(semRobos(p)) : null;
   });
   return dados.dias_lista
     .map((dia, i) => ({
@@ -270,6 +279,15 @@ export function AdminEvolucao({ aoSairDaSessao }: { aoSairDaSessao: () => void }
             ligado); os outros aparecem vazios.
           </p>
         )}
+        {dados?.robos_incluidos_ate && (
+          <p className="aviso-efemero" role="note" data-testid="evolucao-robos">
+            Até {rotuloDia(dados.robos_incluidos_ate)}/{dados.robos_incluidos_ate.slice(0, 4)}{" "}
+            {dados.origem === "historico"
+              ? "as sessões, as línguas, os visuais e os países incluíam os robôs"
+              : "os países incluíam os robôs"}
+            ; desde então contam à parte. Uma descida nessa data não é perda de visitas.
+          </p>
+        )}
         {dados && dados.origem !== "historico" && dados.dias > dados.retencao.eventos_dias && (
           <p className="aviso-efemero" role="note">
             Só se guardam {dados.retencao.eventos_dias} dias de eventos e {dados.retencao.sistema_dias} de
@@ -287,7 +305,7 @@ export function AdminEvolucao({ aoSairDaSessao }: { aoSairDaSessao: () => void }
             {DESTAQUES.map(([id, rotulo, sub]) => {
               const p = dados.paineis.find((x) => x.id === id);
               if (!p) return null;
-              const v = porDia(p);
+              const v = porDia(semRobos(p));
               return (
                 <div className="stat" key={id}>
                   <span className="rotulo">{rotulo}</span>

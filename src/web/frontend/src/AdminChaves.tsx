@@ -1,16 +1,23 @@
 import { type FormEvent, useCallback, useEffect, useState } from "react";
-import { adminApi, type ChaveApi, type ChaveCriada, NaoAutenticado, type PedidoChaveApi } from "./admin-api";
+import {
+  adminApi,
+  type ChaveApi,
+  NaoAutenticado,
+  type PedidoAprovado,
+  type PedidoChaveApi,
+} from "./admin-api";
 
 /*
  * Chaves da API pública v1 (`/api/v1`, `docs/API.md`): criar e revogar chaves à mão, e decidir os pedidos públicos de
- * self-service (`POST /api/v1/signup`, B12.1) — aprovar cria a chave de verdade, recusar não cria nada. A chave em
- * claro só aparece uma vez, na resposta de criar/aprovar; nunca se guarda aqui. Texto só em português (painel do dono).
+ * self-service (`POST /api/v1/signup`, B12.1). Aprovar não mostra a chave: quem a pediu levanta-a com o código que
+ * recebeu (`POST /api/v1/signup/claim`), e só aí é criada. A chave em claro só aparece aqui ao criar à mão (ou ao
+ * aprovar um pedido antigo, sem código), uma vez; nunca se guarda. Texto só em português (painel do dono).
  */
 export function AdminChaves({ leitura, aoSairDaSessao }: { leitura: boolean; aoSairDaSessao: () => void }) {
   const [chaves, setChaves] = useState<ChaveApi[] | null>(null);
   const [pedidos, setPedidos] = useState<PedidoChaveApi[] | null>(null);
   const [falha, setFalha] = useState(false);
-  const [nova, setNova] = useState<ChaveCriada | null>(null);
+  const [nova, setNova] = useState<PedidoAprovado | null>(null);
   const [nome, setNome] = useState("");
   const [quota, setQuota] = useState("100000");
   const [erro, setErro] = useState("");
@@ -35,7 +42,7 @@ export function AdminChaves({ leitura, aoSairDaSessao }: { leitura: boolean; aoS
     ev.preventDefault();
     setErro("");
     try {
-      setNova(await adminApi.chaveCriar(nome.trim(), Number(quota) || 1));
+      setNova({ ...(await adminApi.chaveCriar(nome.trim(), Number(quota) || 1)), por_levantar: false });
       setNome("");
       void carregar();
     } catch (e) {
@@ -56,19 +63,20 @@ export function AdminChaves({ leitura, aoSairDaSessao }: { leitura: boolean; aoS
     setErro("");
     try {
       setNova(await adminApi.pedidoChaveAprovar(id, quotaDia || 1));
-      void carregar();
     } catch (e) {
       setErro(e instanceof Error ? e.message : "Não foi possível aprovar.");
     }
+    await carregar();
   }
 
   async function recusar(id: string) {
+    setErro("");
     try {
       await adminApi.pedidoChaveRecusar(id);
-      void carregar();
     } catch (e) {
       setErro(e instanceof Error ? e.message : "Não foi possível recusar.");
     }
+    await carregar();
   }
 
   return (
@@ -77,8 +85,9 @@ export function AdminChaves({ leitura, aoSairDaSessao }: { leitura: boolean; aoS
       <p className="explica">
         Quem automatiza com a API pública (<code>/api/v1</code>, ver <code>docs/API.md</code>) precisa de uma
         chave <code>X-API-Key</code>. Criam-se aqui à mão, ou aprova-se um pedido público (
-        <code>POST /api/v1/signup</code>, sem registo nenhum do lado de quem pede). A chave em claro só
-        aparece uma vez, logo a seguir a criar/aprovar: guarde-a e partilhe-a com quem a pediu.
+        <code>POST /api/v1/signup</code>, sem registo nenhum do lado de quem pede). Uma chave criada à mão só
+        aparece uma vez: guarde-a e entregue-a. Num pedido aprovado não há nada a entregar: quem pediu levanta
+        a chave com o código que recebeu, e só nessa altura ela aparece em «Chaves ativas».
       </p>
       {falha && (
         <p role="alert" className="cor-aviso">
@@ -90,7 +99,13 @@ export function AdminChaves({ leitura, aoSairDaSessao }: { leitura: boolean; aoS
           {erro}
         </p>
       )}
-      {nova && (
+      {nova?.por_levantar && (
+        <p role="status" data-testid="admin-chaves-aprovado">
+          Pedido de <b>{nova.nome}</b> aprovado ({nova.quota_dia.toLocaleString("pt-PT")} números/dia). Quem o
+          fez levanta a chave com o código que recebeu ao pedir.
+        </p>
+      )}
+      {nova && !nova.por_levantar && (
         <p role="status" data-testid="admin-chaves-nova">
           Chave de <b>{nova.nome}</b> ({nova.prefixo}…, {nova.quota_dia.toLocaleString("pt-PT")} números/dia):{" "}
           <code>{nova.chave}</code> — só aparece aqui, uma vez.{" "}
@@ -109,8 +124,8 @@ export function AdminChaves({ leitura, aoSairDaSessao }: { leitura: boolean; aoS
                 key={p.id}
                 pedido={p}
                 leitura={leitura}
-                aoAprovar={(q) => void aprovar(p.id, q)}
-                aoRecusar={() => void recusar(p.id)}
+                aoAprovar={(q) => aprovar(p.id, q)}
+                aoRecusar={() => recusar(p.id)}
               />
             ))}
           </ul>
@@ -177,10 +192,19 @@ function PedidoLinha({
 }: {
   pedido: PedidoChaveApi;
   leitura: boolean;
-  aoAprovar: (quotaDia: number) => void;
-  aoRecusar: () => void;
+  aoAprovar: (quotaDia: number) => Promise<void>;
+  aoRecusar: () => Promise<void>;
 }) {
   const [quota, setQuota] = useState("2000");
+  const [aDecidir, setADecidir] = useState(false);
+
+  /** Os dois botões ficam desligados até haver resposta: um duplo clique não decide duas vezes. */
+  async function decidir(acao: () => Promise<void>) {
+    setADecidir(true);
+    await acao();
+    setADecidir(false);
+  }
+
   return (
     <li>
       <b>{pedido.nome}</b> — {new Date(pedido.criado * 1000).toLocaleString("pt-PT")}
@@ -197,12 +221,18 @@ function PedidoLinha({
           />{" "}
           <button
             type="button"
-            onClick={() => aoAprovar(Number(quota) || 1)}
+            disabled={aDecidir}
+            onClick={() => void decidir(() => aoAprovar(Number(quota) || 1))}
             data-testid={`admin-chaves-aprovar-${pedido.id}`}
           >
             Aprovar
           </button>{" "}
-          <button type="button" onClick={aoRecusar} data-testid={`admin-chaves-recusar-${pedido.id}`}>
+          <button
+            type="button"
+            disabled={aDecidir}
+            onClick={() => void decidir(aoRecusar)}
+            data-testid={`admin-chaves-recusar-${pedido.id}`}
+          >
             Recusar
           </button>
         </>

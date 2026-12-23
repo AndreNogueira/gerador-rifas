@@ -176,8 +176,10 @@ def create(request: Request, serv: Servico = Depends(service), lg: str = Depends
         serv.metricas.evento("limite", "sessoes")
         raise ErroApi(503, i18n.traduzir("web_servidor_cheio", lg), "aviso")
     visual = request.headers.get("x-visual", "")
-    serv.metricas.evento("sessao", lg, visual if visual in _VISUALS else "outro", dispositivo(request.headers.get("user-agent", "")))
-    serv.metricas.evento("pais", pais_do_cabecalho(request.headers.get("cf-ipcountry")))       # so o codigo do pais (a rede do alojamento deduz-o do IP; o IP nao se guarda)
+    classe = dispositivo(request.headers.get("user-agent", ""))
+    serv.metricas.evento("sessao", lg, visual if visual in _VISUALS else "outro", classe)
+    if classe != "robo":                                     # os robos nao sao publico. «pessoa» so distingue estas linhas das antigas, que os incluiam: a classe do aparelho nao se junta ao pais
+        serv.metricas.evento("pais", pais_do_cabecalho(request.headers.get("cf-ipcountry")), c="pessoa")       # so o codigo do pais (a rede do alojamento deduz-o do IP; o IP nao se guarda)
     return vista(s, lg, serv.sessoes.pasta(s))
 
 

@@ -1,7 +1,8 @@
 """Alertas imediatos por e-mail: o serviço avisa assim que algo corre mal, sem esperar pelo relatório diário.
 
 REGRAS (avaliadas de minuto a minuto sobre o que o servidor viu nos últimos 15 minutos, em memória: não dependem da base):
- - `erros5xx`: 5 ou mais pedidos com erro do servidor (5xx);
+ - `erros5xx`: 5 ou mais pedidos com erro do servidor (5xx), da API ou das páginas;
+ - `geracoes_falhadas`: 3 ou mais gerações falhadas e nenhuma concluída (as canceladas não contam para nenhum dos lados);
  - `reinicios`: o motor reiniciou 2 ou mais vezes (memória, tempo ou cancelamento);
  - `memoria`: o contentor passou de 460 MB (o Render gratuito tem 512 MB);
  - `base_de_dados`: a base das métricas não responde há 2 verificações seguidas;
@@ -10,7 +11,8 @@ REGRAS (avaliadas de minuto a minuto sobre o que o servidor viu nos últimos 15 
  - `sessoes_sem_geracao`: 100 ou mais sessões novas na última hora sem nenhuma geração tentada (nem sequer falhada) — perfil de um
    robô/scan a criar sessões sem nunca avançar no fluxo, não de tráfego real (issue #237, confirmado em 11/12: 676 sessões numa janela
    de 3 h, 97% identificadas como robô, 0 gerações).
-Cada alerta só se repete passadas 6 horas (a reserva está na tabela `alertas`, na base: um arranque novo não o repete) e as condições que aparecem juntas vão num
+Cada alerta só se repete passadas 6 horas (a reserva está na tabela `alertas`, na base: um arranque novo não o repete; com a base em baixo a espera conta-se só em
+memória e o alerta sai na mesma: um arranque novo pode repeti-lo, o que é melhor do que o silêncio) e as condições que aparecem juntas vão num
 só e-mail. Usa o mesmo Resend e o mesmo destinatário do relatório (`RESEND_API_KEY` + `RELATORIO_EMAIL_PARA`); `ALERTAS_EMAIL=0` desliga-os.
 
 PRIVACIDADE: só contagens e a hora; nunca IPs, rotas com valores nem textos de erro.
@@ -28,6 +30,7 @@ from .relatorio import _CINZA, _MARCA, envelope
 
 JANELA_S = 900
 LIMITE_5XX = 5
+LIMITE_GERACOES_FALHADAS = 3
 LIMITE_REINICIOS = 2
 LIMITE_MEMORIA_MB = 460
 LIMITE_CSP_VIOLACOES = 30
@@ -37,7 +40,7 @@ ESPERA_ENTRE_REPETICOES_S = 6 * 3600
 ESPERA_APOS_FALHA_S = 900
 VERIFICACOES_BD = 2
 
-TITULOS = {"teste": "Teste de alerta", "erros5xx": "Erros do servidor (5xx)", "reinicios": "Reinícios do motor", "memoria": "Memória quase no limite",
+TITULOS = {"teste": "Teste de alerta", "erros5xx": "Erros do servidor (5xx)", "geracoes_falhadas": "Todas as gerações a falhar", "reinicios": "Reinícios do motor", "memoria": "Memória quase no limite",
            "base_de_dados": "Base de dados sem resposta", "csp_violacoes": "Violações da CSP a subir",
            "sessoes_sem_geracao": "Pico de sessões sem gerações (robô?)"}
 
@@ -80,6 +83,9 @@ def condicoes(metricas, estado: EstadoAlertas, agora: float) -> dict[str, str]:
     n = metricas.recentes("5xx", JANELA_S, agora)
     if n >= LIMITE_5XX:
         saida["erros5xx"] = f"{n} pedidos acabaram em erro do servidor (5xx) nos últimos {JANELA_S // 60} minutos."
+    n = metricas.recentes("geracao_falhou", JANELA_S, agora)
+    if n >= LIMITE_GERACOES_FALHADAS and metricas.recentes("geracao_concluida", JANELA_S, agora) == 0:
+        saida["geracoes_falhadas"] = f"{n} gerações falharam nos últimos {JANELA_S // 60} minutos e nenhuma chegou ao fim: ver «Gerações falhadas, por motivo» no painel."
     n = metricas.recentes("reinicio", JANELA_S, agora)
     if n >= LIMITE_REINICIOS:
         saida["reinicios"] = f"O motor reiniciou {n} vezes nos últimos {JANELA_S // 60} minutos (memória, tempo ou cancelamento)."
@@ -128,17 +134,20 @@ def verificar_e_enviar(alertas, metricas, estado: EstadoAlertas, agora: float | 
     if not ativas:
         return "nada"
     novos: dict[str, str] = {}
-    try:
-        for chave, detalhe in ativas.items():
-            if agora - estado.avisados.get(chave, -1e18) < ESPERA_ENTRE_REPETICOES_S:
-                continue                                           # uma condição que continua má não faz uma consulta por minuto (o Neon pode adormecer)
-            if alertas.reservar(chave, agora):
-                novos[chave] = detalhe
-            else:
-                estado.avisados[chave] = agora - ESPERA_ENTRE_REPETICOES_S + 3600          # outro arranque já avisou: volta-se a ver daqui a 1 hora
-    except Exception:  # noqa: BLE001 - a base em baixo: tenta-se no minuto seguinte (o alerta de «base de dados» sai na mesma, se for o caso)
-        estado.proxima_tentativa = agora + 60
-        return "falhou"
+    reservados: list[str] = []
+    for chave, detalhe in ativas.items():
+        if agora - estado.avisados.get(chave, -1e18) < ESPERA_ENTRE_REPETICOES_S:
+            continue                                               # uma condição que continua má não faz uma consulta por minuto (o Neon pode adormecer)
+        try:
+            reservado = alertas.reservar(chave, agora)
+        except Exception:  # noqa: BLE001 - a base em baixo não cala o alerta (o de «base de dados» precisa disto): a espera fica só em `estado.avisados`
+            novos[chave] = detalhe
+            continue
+        if reservado:
+            novos[chave] = detalhe
+            reservados.append(chave)
+        else:
+            estado.avisados[chave] = agora - ESPERA_ENTRE_REPETICOES_S + 3600              # outro arranque já avisou: volta-se a ver daqui a 1 hora
     if not novos:
         return "nada"
     assunto, corpo, texto = montar(novos, agora, config.url_publica())
@@ -146,9 +155,10 @@ def verificar_e_enviar(alertas, metricas, estado: EstadoAlertas, agora: float | 
         email_envio.enviar(config.email_chave(), config.relatorio_remetente(), config.relatorio_destinos(), assunto, corpo, texto, abrir)
     except Exception as e:  # noqa: BLE001 - nada derruba o ciclo; só a classe fica
         for chave in novos:
-            estado.avisados.pop(chave, None)
+            estado.avisados.pop(chave, None)                    # a próxima tentativa volta a avisar
+        for chave in reservados:
             try:
-                alertas.libertar(chave)                         # a próxima tentativa volta a avisar
+                alertas.libertar(chave)
             except Exception:  # noqa: BLE001
                 pass
         estado.ultimo_erro = str(e) if isinstance(e, email_envio.ErroEmail) else type(e).__name__

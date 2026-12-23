@@ -1,8 +1,13 @@
 """A cópia de segurança semanal dos dados que NÃO se refazem, para o armazenamento de objetos do Neon (S3), e o restauro.
 
 O QUE VAI NA CÓPIA (só com `DATABASE_URL`, tudo na mesma base): `historico_diario` (o único registo que não se refaz: os eventos brutos duram 90 dias), `objetivos`, `auditoria`,
-`comentarios`, `seo_textos_bd` (os textos de SEO editados) e `api_chaves` (só os SHA-256 das chaves da API, nunca as chaves). Cada tabela leva as colunas e as linhas. Fica num ficheiro
-`.json.gz`; os eventos, pedidos e amostras do sistema ficam de fora (são volumosos e já têm o seu prazo).
+`comentarios`, `seo_textos_bd` (os textos de SEO editados), `api_chaves` (só os SHA-256 das chaves da API, nunca as chaves), `api_pedidos` e `api_levantamentos` (os pedidos de chave e o
+SHA-256 do segredo com que se levantam: um sem o outro deixava por entregar os pedidos em curso), `guardados_codigo` (os
+códigos de «Os meus guardados») e `partilhas` (os desenhos e preçários partilhados por ligação). Cada tabela leva as colunas e as linhas. Fica num ficheiro `.json.gz`; o que fica de fora, e
+porquê, está em `EXCLUIDAS`: uma tabela nova tem de entrar numa das duas listas (`tests/test_web_copia.py` verifica-o).
+
+PRAZOS: o que as pessoas criam tem 90 dias (`PRAZOS`). Uma linha que já passou do prazo não entra na cópia nem volta num restauro. Uma linha dentro do prazo pode ficar numa cópia rotativa
+até 8 semanas depois de sair da base (o tempo de essa posição ser substituída).
 
 QUANDO: na segunda-feira depois das 00:05 (hora do `RELATORIO_FUSO`), ou quando o serviço acordar se dormia; a reserva da semana (`backup:<segunda-feira>`) está na tabela `relatorios`, por
 isso um arranque novo não a repete. Cada cópia vai para uma de **8 posições rotativas** (`backups/rifas-semana-N.json.gz`, N = a semana do ano módulo 8): guardam-se as últimas 8 semanas e
@@ -24,12 +29,25 @@ from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
-from . import config, s3_simples
+from . import chaves_api, config, guardados_codigo, partilhas, s3_simples
 from .relatorio import DEPOIS_DAS
 
 log = logging.getLogger("rifas.copia")
 
-TABELAS = ("historico_diario", "objetivos", "auditoria", "comentarios", "seo_textos_bd", "api_chaves")
+TABELAS = ("historico_diario", "objetivos", "auditoria", "comentarios", "seo_textos_bd", "api_chaves", "api_pedidos", "api_levantamentos", "guardados_codigo", "partilhas")
+EXCLUIDAS = {                                                # as tabelas da app que NÃO vão na cópia, e porquê
+    "eventos": "volumosa e com prazo; o resumo de cada dia está em `historico_diario`",
+    "pedidos": "volumosa e com prazo; o resumo de cada dia está em `historico_diario`",
+    "sistema": "volumosa e com prazo; o resumo de cada dia está em `historico_diario`",
+    "api_uso": "a quota gasta por dia: numa base nova recomeça do zero",
+    "relatorios": "reservas de envio: só impedem e-mails e cópias repetidos",
+    "alertas": "reservas de envio: só impedem e-mails repetidos",
+}
+PRAZOS = {                                                   # tabela -> (a coluna com o instante que conta, quantos dias dura)
+    "guardados_codigo": ("criado_em", guardados_codigo.DIAS),
+    "partilhas": ("usado", partilhas.DIAS),
+    "api_pedidos": ("criado", chaves_api.DIAS_PEDIDO),
+}
 POSICOES = 8
 ESPERA_APOS_FALHA_S = 3600.0
 
@@ -54,8 +72,22 @@ def ativa() -> bool:
 
 
 # ------------------------------------------------------------------ exportar e restaurar
-def exportar(url_bd: str, tabelas: tuple[str, ...] = TABELAS) -> dict:
-    """Todas as linhas das `tabelas` que existem: `{versao, criado, tabelas: {nome: {colunas, linhas}}}`. Valores que o JSON não tem viram texto."""
+def _dentro_do_prazo(nome: str, colunas: list[str], linhas: list[list], agora: float) -> list[list]:
+    """As linhas que ainda não passaram do prazo da tabela (`PRAZOS`); as tabelas sem prazo ficam inteiras."""
+    if nome not in PRAZOS:
+        return linhas
+    coluna, dias = PRAZOS[nome]
+    if coluna not in colunas:
+        raise ErroCopia("tabela_invalida")
+    i, limite = colunas.index(coluna), agora - dias * 86400
+    try:
+        return [linha for linha in linhas if int(linha[i]) >= limite]
+    except (TypeError, ValueError):
+        raise ErroCopia("tabela_invalida") from None
+
+
+def exportar(url_bd: str, tabelas: tuple[str, ...] = TABELAS, agora: float | None = None) -> dict:
+    """Todas as linhas (dentro do prazo) das `tabelas` que existem: `{versao, criado, tabelas: {nome: {colunas, linhas}}}`. Valores que o JSON não tem viram texto."""
     import psycopg
 
     saida: dict[str, dict] = {}
@@ -64,7 +96,8 @@ def exportar(url_bd: str, tabelas: tuple[str, ...] = TABELAS) -> dict:
             if lig.execute("SELECT to_regclass(%s)", (f"public.{nome}",)).fetchone()[0] is None:
                 continue                                              # a tabela só existe depois de usada a 1.ª vez
             cur = lig.execute(f"SELECT * FROM {nome}")  # noqa: S608 - `nome` vem da lista fixa TABELAS
-            saida[nome] = {"colunas": [c.name for c in cur.description], "linhas": [list(r) for r in cur.fetchall()]}
+            colunas = [c.name for c in cur.description]
+            saida[nome] = {"colunas": colunas, "linhas": _dentro_do_prazo(nome, colunas, [list(r) for r in cur.fetchall()], time.time() if agora is None else agora)}
         lig.rollback()
     return {"versao": 1, "criado": datetime.now(timezone.utc).isoformat(timespec="seconds"), "tabelas": saida}
 
@@ -99,19 +132,24 @@ def _garantir_tabelas(url_bd: str) -> None:
     from .auditoria import Auditoria
 
     Auditoria(url_bd).total()
+    guardados_codigo.GuardadosCodigo(url_bd).obter("")
+    partilhas.Partilhas(url_bd).criadas_por_dia(int(time.time()))
 
 
 _NOME = re.compile(r"[a-z_][a-z0-9_]{0,62}")
 
 
-def restaurar(url_bd: str, dados: dict, forcar: bool = False) -> dict[str, int | None]:
+def restaurar(url_bd: str, dados: dict, forcar: bool = False, agora: float | None = None) -> dict[str, int | None]:
     """Põe as linhas da cópia na base `url_bd`. Por omissão só preenche tabelas VAZIAS (não duplica nem mistura com dados que já lá estão): uma tabela com linhas fica
-    como está (`None` no resultado); `forcar` junta as linhas que faltam (`ON CONFLICT DO NOTHING`). Devolve quantas linhas entraram por tabela."""
+    como está (`None` no resultado); `forcar` junta as linhas que faltam (`ON CONFLICT DO NOTHING`). O que entretanto passou do
+    prazo (`PRAZOS`) não volta. Devolve quantas linhas entraram por tabela."""
     import psycopg
 
     for nome, t in dados["tabelas"].items():
         if nome in TABELAS and (not all(_NOME.fullmatch(c) for c in t["colunas"]) or any(len(l) != len(t["colunas"]) for l in t["linhas"])):
             raise ErroCopia("tabela_invalida")                        # um ficheiro estragado ou adulterado não escreve onde quiser
+    agora = time.time() if agora is None else agora
+    validas = {nome: _dentro_do_prazo(nome, t["colunas"], t["linhas"], agora) for nome, t in dados["tabelas"].items() if nome in TABELAS}
     _garantir_tabelas(url_bd)
     entraram: dict[str, int | None] = {}
     with psycopg.connect(url_bd, connect_timeout=15) as lig:
@@ -123,7 +161,7 @@ def restaurar(url_bd: str, dados: dict, forcar: bool = False) -> dict[str, int |
                 continue
             cols = ", ".join(t["colunas"])
             marcas = ", ".join(["%s"] * len(t["colunas"]))
-            entraram[nome] = sum(lig.execute(f"INSERT INTO {nome} ({cols}) VALUES ({marcas}) ON CONFLICT DO NOTHING", linha).rowcount for linha in t["linhas"])  # noqa: S608
+            entraram[nome] = sum(lig.execute(f"INSERT INTO {nome} ({cols}) VALUES ({marcas}) ON CONFLICT DO NOTHING", linha).rowcount for linha in validas[nome])  # noqa: S608
         lig.commit()
     return entraram
 
