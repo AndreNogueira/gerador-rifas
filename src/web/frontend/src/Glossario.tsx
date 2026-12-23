@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { api, ErroApi, type GlossarioDeTermos } from "./api";
+import { api, type GlossarioDeTermos } from "./api";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
+import { textoDoErro } from "./rede";
 import { Ligacao } from "./rota";
 
 /** `/glossario-de-rifas`: termos do gerador e dos guias, explicados em linguagem simples (não é um guia «como fazer»: a forma
@@ -18,7 +19,7 @@ export function Glossario() {
     api
       .glossario()
       .then((d) => ativo && setDados(d))
-      .catch((e: unknown) => ativo && setErro(e instanceof ErroApi ? e.message : String(e)));
+      .catch((e: unknown) => ativo && setErro(textoDoErro(e, t)));
     return () => {
       ativo = false;
     };

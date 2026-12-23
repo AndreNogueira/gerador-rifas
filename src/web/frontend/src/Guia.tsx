@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
-import { api, ErroApi, type GuiaDeTexto } from "./api";
+import { api, type GuiaDeTexto } from "./api";
 import { OutrosGuias } from "./IndiceGuias";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
+import { textoDoErro } from "./rede";
 import { Ligacao } from "./rota";
 
 /** Os caminhos dos guias «como fazer» (`web/guias`): o nome na API e o URL (o servidor tem a mesma tabela em `guias.CAMINHOS`). */
@@ -46,7 +47,7 @@ export function Guia({ nome }: { nome: string }) {
     api
       .guia(nome)
       .then((d) => ativo && setGuia(d))
-      .catch((e: unknown) => ativo && setErro(e instanceof ErroApi ? e.message : String(e)));
+      .catch((e: unknown) => ativo && setErro(textoDoErro(e, t)));
     return () => {
       ativo = false;
     };

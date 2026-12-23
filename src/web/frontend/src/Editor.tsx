@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { api, ErroApi } from "./api";
+import { api } from "./api";
 import { useHistorico } from "./editor-historico";
 import {
   ASCENTE,
@@ -29,6 +29,7 @@ import {
 } from "./editor-modelo";
 import { useI18n } from "./i18n";
 import { prepararImagem } from "./imagem";
+import { textoDoErro } from "./rede";
 import { navegar } from "./rota";
 import { useSessao } from "./sessao";
 
@@ -185,10 +186,7 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
         if (aberto) substituir(aberto);
         else setAviso(t("web_editor_ligacao_invalida"));
       })
-      .catch(
-        (e: unknown) =>
-          ativo && setAviso(e instanceof ErroApi ? e.message : t("web_editor_ligacao_invalida")),
-      );
+      .catch((e: unknown) => ativo && setAviso(textoDoErro(e, t)));
     return () => {
       ativo = false;
     };
@@ -237,7 +235,7 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
       setAviso("");
       await navigator.clipboard?.writeText(url).catch(() => undefined);
     } catch (e) {
-      setAviso(e instanceof ErroApi ? e.message : t("web_editor_ligacao_invalida"));
+      setAviso(textoDoErro(e, t));
     }
   };
   const atalhos = (ev: globalThis.KeyboardEvent) => {

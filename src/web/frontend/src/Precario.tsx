@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { api, ErroApi, type PedidoPrecario, type PrecarioCatalogo } from "./api";
+import { api, type PedidoPrecario, type PrecarioCatalogo } from "./api";
 import { CHAVE_LIGACAO_PRECARIO } from "./Cartaz";
 import { CoresELogo } from "./CoresELogo";
 import { CriarCombo } from "./CriarCombo";
@@ -11,6 +11,7 @@ import { IconesArtigo, Miniatura } from "./IconesArtigo";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
 import { Back } from "./paginas";
+import { erroDeConteudo, textoDoErro, useTentarDeNovo } from "./rede";
 import { Vales } from "./Vales";
 
 /** Uma linha do preçário: um artigo do catálogo (`artigo`) ou um texto livre (`nome`); `preco` é o que a pessoa escreveu. */
@@ -296,6 +297,11 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
   const [meu, setMeu] = useState("");
   const [previa, setPrevia] = useState("");
   const [erro, setErro] = useState("");
+  const [passageira, setPassageira] = useState(false); // a última falha foi da ligação, não do que se escreveu
+  const semRede = !!erro && passageira;
+  const [tentativa] = useTentarDeNovo(semRede);
+  const [erroDoCatalogo, setErroDoCatalogo] = useState("");
+  const [tentativaDoCatalogo] = useTentarDeNovo(!!erroDoCatalogo);
   const [aDesenhar, setADesenhar] = useState(false);
   const [ligacao, setLigacao] = useState("");
   const [iconesAbertos, setIconesAbertos] = useState(""); // a chave da linha cujas imagens estão à vista
@@ -310,6 +316,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
       .then((c) => {
         if (!ativo) return;
         setCat(c);
+        setErroDoCatalogo("");
         let guardado: unknown = null;
         try {
           guardado = JSON.parse(localStorage.getItem(CHAVE) ?? "null");
@@ -325,11 +332,11 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
           return { ...antes, linhas: antes.linhas.filter((l) => !l.artigo || ids.has(l.artigo)) }; // um artigo de uma região que a língua nova não vê sai
         });
       })
-      .catch((x: unknown) => ativo && setErro(x instanceof ErroApi ? x.message : String(x)));
+      .catch((x: unknown) => ativo && setErroDoCatalogo(textoDoErro(x, t)));
     return () => {
       ativo = false;
     };
-  }, [lingua, mes]);
+  }, [lingua, mes, tentativaDoCatalogo]);
 
   // abrir uma ligação partilhada (`/precario?p=<id>`): só uma vez, quando o catálogo já chegou; depois a ligação sai do endereço
   const idPartilha = useRef(new URLSearchParams(window.location.search).get("p"));
@@ -346,7 +353,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
         else setErro(t("web_precario_ligacao_invalida"));
         window.history.replaceState({}, "", window.location.pathname);
       })
-      .catch((x: unknown) => setErro(x instanceof ErroApi ? x.message : t("web_precario_ligacao_invalida")));
+      .catch((x: unknown) => setErro(textoDoErro(x, t)));
   }, [cat, e]);
 
   const artigos = useMemo(() => {
@@ -405,7 +412,9 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
         })
         .catch((x: unknown) => {
           if (x instanceof DOMException && x.name === "AbortError") return;
-          if (eu === contador.current) setErro(x instanceof ErroApi ? x.message : String(x));
+          if (eu !== contador.current) return;
+          setErro(textoDoErro(x, t));
+          setPassageira(!erroDeConteudo(x));
         })
         .finally(() => eu === contador.current && setADesenhar(false));
     }, ATRASO_MS);
@@ -413,7 +422,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
       clearTimeout(espera);
       ctl.abort();
     };
-  }, [chavePedido, lingua]);
+  }, [chavePedido, lingua, tentativa]);
 
   const mudar = useCallback(
     (campos: Partial<Estado>) => setE((antes) => (antes ? { ...antes, ...campos } : antes)),
@@ -421,7 +430,11 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
   );
 
   if (!cat || !e)
-    return <div className="pagina">{erro ? <p role="alert">{erro}</p> : <p aria-busy="true">…</p>}</div>;
+    return (
+      <div className="pagina">
+        {erroDoCatalogo ? <p role="alert">{erroDoCatalogo}</p> : <p aria-busy="true">…</p>}
+      </div>
+    );
 
   const ocasiaoAtual = (id: string) => {
     const o = cat.ocasioes.find((x) => x.id === id);
@@ -540,7 +553,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
       }
       await navigator.clipboard?.writeText(url).catch(() => undefined);
     } catch (x) {
-      setErro(x instanceof ErroApi ? x.message : t("web_precario_ligacao_invalida"));
+      setErro(textoDoErro(x, t));
     }
   };
 
@@ -549,7 +562,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
     try {
       guardarBlob(await fazer(pedido), nome);
     } catch (x) {
-      aviso(x instanceof ErroApi ? x.message : String(x));
+      aviso(textoDoErro(x, t));
     }
   };
 

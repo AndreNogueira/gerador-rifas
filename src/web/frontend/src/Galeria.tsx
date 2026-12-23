@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { api, ErroApi } from "./api";
+import { api } from "./api";
 import {
   dataDeHoje,
   FORMATOS_DATA,
@@ -11,6 +11,7 @@ import {
 import { useDialogos } from "./dialogos";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
+import { erroDeConteudo, textoDoErro, useTentarDeNovo } from "./rede";
 import { SeletorData } from "./SeletorData";
 import { SeletorDesenho } from "./SeletorDesenho";
 import { useSessao } from "./sessao";
@@ -84,6 +85,9 @@ export function Galeria({ desativado }: { desativado: boolean }) {
   const [prev, setPrev] = useState<Textos>(VAZIOS);
   const [imagem, setImagem] = useState("");
   const [erro, setErro] = useState("");
+  const [passageira, setPassageira] = useState(false); // a última falha foi da ligação, não do que se escreveu
+  const semRede = !!erro && passageira;
+  const [tentativa] = useTentarDeNovo(semRede);
   const anterior = useRef("");
 
   // só contam os prémios das caixas que se vêem (os das caixas escondidas ficam guardados, mas não vão na rifa)
@@ -104,6 +108,7 @@ export function Galeria({ desativado }: { desativado: boolean }) {
   }, [f.titulo, f.organizacao, data, chavePremios]);
 
   // a pré-visualização só se pede com a galeria aberta
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `tentativa` só serve para pedir de novo quando a ligação volta
   useEffect(() => {
     if (!aberto) return;
     const controlo = new AbortController();
@@ -121,10 +126,11 @@ export function Galeria({ desativado }: { desativado: boolean }) {
       })
       .catch((e: unknown) => {
         if (e instanceof DOMException && e.name === "AbortError") return;
-        setErro(e instanceof ErroApi ? e.message : t("web_erro_rede"));
+        setErro(textoDoErro(e, t));
+        setPassageira(!erroDeConteudo(e));
       });
     return () => controlo.abort();
-  }, [aberto, desenho, prev, t]);
+  }, [aberto, desenho, prev, t, tentativa]);
 
   useEffect(
     () => () => {

@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { api, type EntradaChangelog, ErroApi } from "./api";
+import { api, type EntradaChangelog } from "./api";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
+import { textoDoErro } from "./rede";
 
 /** A última versão da app Windows, descarregada direto do repositório público (só tem o programa, sem código-fonte). */
 export const DESCARGA_WINDOWS =
@@ -19,7 +20,7 @@ export function Changelog() {
     api
       .changelog()
       .then((d) => ativo && setEntradas(d.entradas))
-      .catch((e: unknown) => ativo && setErro(e instanceof ErroApi ? e.message : String(e)));
+      .catch((e: unknown) => ativo && setErro(textoDoErro(e, t)));
     return () => {
       ativo = false;
     };

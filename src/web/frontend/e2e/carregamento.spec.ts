@@ -103,8 +103,7 @@ test("carregamento: sem o ficheiro do preçário o cabeçalho fica e o botão re
   });
   const page = await contexto.newPage();
   let cortado = true;
-  const cortar = (padrao: RegExp) =>
-    page.route(padrao, (rota) => (cortado ? rota.abort() : rota.continue()));
+  const cortar = (padrao: RegExp) => page.route(padrao, (rota) => (cortado ? rota.abort() : rota.continue()));
   await cortar(/\/assets\/Precario-/);
   await cortar(/\/health$/);
   await page.goto("/precario");
@@ -113,5 +112,24 @@ test("carregamento: sem o ficheiro do preçário o cabeçalho fica e o botão re
   cortado = false;
   await page.getByTestId("tentar-de-novo").click();
   await expect(page.getByTestId("precario-ocasiao")).toBeVisible();
+  await contexto.close();
+});
+
+test("carregamento: o cartaz sem rede explica-se e recupera sozinho quando ela volta", async ({ browser }) => {
+  const contexto = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    serviceWorkers: "block",
+  });
+  const page = await contexto.newPage();
+  await page.goto("/cartaz");
+  await expect(page.getByTestId("cartaz-previa")).toBeVisible();
+  await contexto.setOffline(true);
+  await page.getByTestId("cartaz-titulo").fill("Festa");
+  await expect(page.getByTestId("cartaz-erro")).toContainText("Não foi possível falar com o servidor");
+  await expect(page.getByTestId("cartaz-pdf")).toBeEnabled();
+  await contexto.setOffline(false);
+  await expect(page.getByTestId("cartaz-erro")).toHaveCount(0);
   await contexto.close();
 });
