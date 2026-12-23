@@ -137,13 +137,13 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
           <article className="cartao texto-pagina guia">
             <p data-testid="inicio-modelo">{t("web_inicio_modelo")}</p>
             <p className="guia-ligacoes">
-              <Ligacao para="/tutorial" className="botao">
+              <Ligacao para="/tutorial" className="botao secundario">
                 {t("tut_titulo")}
               </Ligacao>
-              <Ligacao para="/video" className="botao">
+              <Ligacao para="/video" className="botao secundario">
                 {t("mi_video")}
               </Ligacao>
-              <Ligacao para="/sobre" className="botao">
+              <Ligacao para="/sobre" className="botao secundario">
                 {t("mi_sobre")}
               </Ligacao>
             </p>
@@ -217,7 +217,7 @@ function Acoes({
   }, [linhas]);
   const livre = !!sessao?.pronto && !a_gerar && s.ocupado === null;
   const tr = sessao?.trabalho;
-  const progresso = tr?.total ? tr.feitas / tr.total : tr?.estado === "ok" || tr?.estado === "erros" ? 1 : 0;
+  const progresso = tr?.total ? tr.feitas / tr.total : 0;
 
   return (
     <section className="cartao acoes" aria-label={t("gerar")}>
@@ -251,70 +251,10 @@ function Acoes({
           <Icone nome="lixo" />
           {t("limpar")}
         </button>
-        <button
-          type="button"
-          className="texto"
-          onClick={() => void copiarLigacao()}
-          data-testid="copiar-ligacao"
-        >
-          <Icone nome="ligacao" />
-          {t("web_copiar_ligacao")}
-        </button>
-        <button
-          type="button"
-          className="texto"
-          {...estado("csv")}
-          onClick={() => void correr("csv", () => exportar(() => api.listaCsv(campos), "csv"))}
-          data-testid="exportar-csv"
-        >
-          <Icone nome="descarregar" />
-          {t("web_exportar_csv")}
-        </button>
-        <button
-          type="button"
-          className="texto"
-          {...estado("controlo")}
-          onClick={() =>
-            void correr("controlo", () => exportar(() => api.folhaDeControlo(campos), "pdf", "Controlo - "))
-          }
-          data-testid="exportar-controlo"
-        >
-          <Icone nome="descarregar" />
-          {t("web_folha_controlo")}
-        </button>
-        <button
-          type="button"
-          className="texto"
-          disabled={!sessao}
-          {...estado("ficha")}
-          onClick={() =>
-            void correr("ficha", () =>
-              exportar(
-                () => api.fichaEncomendaPdf(sessao?.sessao ?? "", campos),
-                "pdf",
-                "Ficha de encomenda - ",
-              ),
-            )
-          }
-          data-testid="exportar-ficha"
-        >
-          <Icone nome="descarregar" />
-          {t("web_ficha_descarregar")}
-        </button>
-        <button
-          type="button"
-          className="texto"
-          onClick={() => setMostrarMsg((v) => !v)}
-          data-testid="abrir-mensagem-comprador"
-        >
-          <Icone nome="whatsapp" />
-          {t("web_msg_comprador_botao")}
-        </button>
-        <MeusGuardados campos={campos} repor={repor} />
       </div>
-      {mostrarMsg && <MensagemComprador />}
-      <progress value={progresso} max={1} data-testid="progresso" aria-label={t("gerar")} />
-      <p className={`estado cor-${tr?.cor ?? "suave"}`} data-testid="estado" aria-live="polite">
+      {/* a barra só existe a gerar, por baixo dos botões: aparecer não empurra o que a pessoa está a carregar */}
+      {a_gerar && <progress value={progresso} max={1} data-testid="progresso" aria-label={t("gerar")} />}
+      <p className={`estado cor-${tr?.cor ?? "suave"}`} data-testid="estado" role="status">
         {tr?.texto ?? ""}
       </p>
       {s.semLigacao && (
@@ -322,14 +262,81 @@ function Acoes({
           {t("web_erro_rede")}
         </p>
       )}
+      {tr?.entrega && !a_gerar && <Entrega entrega={tr.entrega} />}
+      {tr?.entrega && !a_gerar && <Donativo url={donativoUrl} variante="cartao" />}
+      {tr?.entrega && !a_gerar && <Partilhar variante="cartao" />}
       {(s.registo.length > 0 || (sessao?.avisos.length ?? 0) > 0) && (
         <pre ref={registoEl} className="registo" data-testid="registo">
           {[...(sessao?.avisos ?? []), ...s.registo].join("\n")}
         </pre>
       )}
-      {tr?.entrega && !a_gerar && <Entrega entrega={tr.entrega} />}
-      {tr?.entrega && !a_gerar && <Donativo url={donativoUrl} variante="cartao" />}
-      {tr?.entrega && !a_gerar && <Partilhar variante="cartao" />}
+      <div className="acoes-mais">
+        <div className="acoes-grupo" data-testid="acoes-listas">
+          <button
+            type="button"
+            className="texto"
+            {...estado("csv")}
+            onClick={() => void correr("csv", () => exportar(() => api.listaCsv(campos), "csv"))}
+            data-testid="exportar-csv"
+          >
+            <Icone nome="descarregar" />
+            {t("web_exportar_csv")}
+          </button>
+          <button
+            type="button"
+            className="texto"
+            {...estado("controlo")}
+            onClick={() =>
+              void correr("controlo", () => exportar(() => api.folhaDeControlo(campos), "pdf", "Controlo - "))
+            }
+            data-testid="exportar-controlo"
+          >
+            <Icone nome="descarregar" />
+            {t("web_folha_controlo")}
+          </button>
+          <button
+            type="button"
+            className="texto"
+            disabled={!sessao}
+            {...estado("ficha")}
+            onClick={() =>
+              void correr("ficha", () =>
+                exportar(
+                  () => api.fichaEncomendaPdf(sessao?.sessao ?? "", campos),
+                  "pdf",
+                  "Ficha de encomenda - ",
+                ),
+              )
+            }
+            data-testid="exportar-ficha"
+          >
+            <Icone nome="descarregar" />
+            {t("web_ficha_descarregar")}
+          </button>
+        </div>
+        <div className="acoes-grupo" data-testid="acoes-partilhar">
+          <button
+            type="button"
+            className="texto"
+            onClick={() => void copiarLigacao()}
+            data-testid="copiar-ligacao"
+          >
+            <Icone nome="ligacao" />
+            {t("web_copiar_ligacao")}
+          </button>
+          <button
+            type="button"
+            className="texto"
+            onClick={() => setMostrarMsg((v) => !v)}
+            data-testid="abrir-mensagem-comprador"
+          >
+            <Icone nome="whatsapp" />
+            {t("web_msg_comprador_botao")}
+          </button>
+          <MeusGuardados campos={campos} repor={repor} />
+        </div>
+        {mostrarMsg && <MensagemComprador />}
+      </div>
     </section>
   );
 }

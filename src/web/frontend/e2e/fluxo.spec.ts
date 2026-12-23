@@ -184,6 +184,28 @@ test.describe("o gerador, de ponta a ponta", () => {
     await expect(page.getByTestId("titulo-visor")).toContainText("1 a 2", { timeout: 10_000 });
   });
 
+  test("as ações arrumadas: distâncias entre cartões e caixas fechadas direitas (issue #274)", async ({
+    page,
+  }) => {
+    await page.goto("/criar");
+    await expect(page.getByTestId("inicio-modelo")).toBeVisible();
+    const m = await page.evaluate(() => {
+      const caixa = (s: string) => (document.querySelector(s) as Element).getBoundingClientRect();
+      const folgas = (s: string) => {
+        const [fora, dentro] = [caixa(s), caixa(`${s} > summary`)];
+        return Math.abs(dentro.top - fora.top - (fora.bottom - dentro.bottom));
+      };
+      return {
+        entreCartoes: caixa(".inicio-mais").top - caixa(".gerador").bottom,
+        galeria: folgas('[data-testid="galeria"]'),
+        numeradas: folgas('[data-testid="numeradas"]'),
+      };
+    });
+    expect(Math.abs(m.entreCartoes - 18)).toBeLessThanOrEqual(1);
+    expect(m.galeria).toBeLessThanOrEqual(1);
+    expect(m.numeradas).toBeLessThanOrEqual(1);
+  });
+
   test("«Limpar tudo» recomeça do zero", async ({ page }) => {
     await prepararFicheiros(page);
     await page.getByTestId("limpar").click();

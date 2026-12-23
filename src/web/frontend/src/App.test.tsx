@@ -340,6 +340,17 @@ describe("erros junto ao campo (#272)", () => {
 });
 
 describe("pré-visualizar e gerar", () => {
+  it("antes de haver ficheiros, o único botão cheio é «Gerar PDFs», e não há barra (#274)", async () => {
+    abrir();
+    const pagina = await screen.findByTestId("inicio-mais");
+    const cheios = [...(pagina.parentElement?.querySelectorAll("button, a.botao") ?? [])].filter(
+      (b) =>
+        !b.matches(".secundario, .texto") && !b.closest("details, dialog, .cabecalho, .topo, .aviso-cookies"),
+    );
+    expect(cheios.map((b) => b.getAttribute("data-testid"))).toEqual(["gerar"]);
+    expect(screen.queryByTestId("progresso")).not.toBeInTheDocument();
+  });
+
   it("a pré-visualização aparece no visor com o título do servidor", async () => {
     abrir();
     await screen.findByRole("heading", { name: "Gerador de Rifas" });
@@ -381,6 +392,7 @@ describe("pré-visualizar e gerar", () => {
     await waitFor(() => expect(t("gerar")).toHaveTextContent("Cancelar"));
     expect(t("upload-template")).toBeDisabled; // nada se carrega a meio
     await waitFor(() => expect(t("estado")).toHaveTextContent("2 / 10 páginas"));
+    expect(t("progresso")).toHaveValue(0.2);
     expect(t("registo")).toHaveTextContent("A gerar «A.pdf»…");
     await waitFor(() => expect(t("estado")).toHaveTextContent("✔ 1 PDF gerado."), { timeout: 4000 });
     expect(t("registo")).toHaveTextContent("✔ A.pdf: 10 páginas");
@@ -388,7 +400,9 @@ describe("pré-visualizar e gerar", () => {
     const ligacao = t("descarregar");
     expect(ligacao).toHaveAttribute("href", "/api/sessoes/sessao1/descarregar");
     expect(ligacao).toHaveTextContent("Descarregar — A.pdf");
-    expect(t("progresso")).toHaveValue(1);
+    expect(screen.queryByTestId("progresso")).not.toBeInTheDocument(); // a barra só se vê a gerar (#274)
+    for (const depois of ["registo", "exportar-csv", "copiar-ligacao", "guardados-abrir"])
+      expect(ligacao.compareDocumentPosition(t(depois))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
   it("depois de descarregar convida a deixar um comentário, uma só vez por aparelho, e dispensa-se", async () => {
