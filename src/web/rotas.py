@@ -12,6 +12,7 @@ import urllib.parse
 from concurrent.futures.process import BrokenProcessPool
 from dataclasses import dataclass, field
 from pathlib import Path
+from typing import Callable
 
 import core
 from core import entradas, ficha_encomenda, i18n, pedido, saida
@@ -148,10 +149,62 @@ def _clear_preview(s: SessaoEstado, pasta: Path) -> None:
     (pasta / "previa.pdf").unlink(missing_ok=True)
 
 
-async def _analyze(s: SessaoEstado, serv: Servico, pasta: Path, lg: str) -> None:
-    """Le o template (e os algarismos) no processo do motor e guarda o resultado na sessao."""
+def _livre(serv: Servico, s: SessaoEstado, lg: str) -> None:
+    """Confirma que se pode mexer nos ficheiros da sessao: ainda existe e nao esta a gerar. Volta a chamar-se depois de cada espera."""
+    if serv.sessoes.obter(s.id) is not s:
+        raise ErroApi(404, "Sessão expirada", "erro")
+    if s.a_correr:
+        raise _busy(lg)
+
+
+@dataclass
+class Novo:
+    """Um ficheiro que vem para a sessao: os bytes, o nome a mostrar e o tipo REAL (`entradas.detetar_tipo`)."""
+    dados: bytes
+    nome: str
+    tipo: str = "pdf"
+
+
+async def trocar_ficheiros(serv: Servico, s: SessaoEstado, lg: str, template: Novo | None = None, algarismos: Novo | None = None,
+                           pode: Callable[[], None] = lambda: None) -> None:
+    """A unica maneira de mudar o template e os algarismos de uma sessao: analisa-os a parte e so depois troca os ficheiros, os nomes e a analise,
+    tudo de uma vez. Se o motor estiver ocupado (503) ou alguma coisa falhar, a sessao fica como estava. `pode` levanta um erro se ha outra razao para nao mexer."""
+    async with s.troca:                                      # duas trocas ao mesmo tempo: a segunda ve o que a primeira deixou
+        _livre(serv, s, lg)
+        pode()
+        pasta = serv.sessoes.pasta(s)
+        novos, manter = {}, []
+        if template is not None:
+            novos["template.pdf"] = template.dados
+        elif (pasta / "template.pdf").is_file():
+            manter.append("template.pdf")
+        if algarismos is not None:
+            novos[f"algarismos.{algarismos.tipo}"] = algarismos.dados
+        else:
+            manter += [n for n in serv.sessoes.armazem.listar(s.id) if n.startswith("algarismos.")]
+        tpl_nome = template.nome if template is not None else s.tpl_nome
+        alg_nome = algarismos.nome if algarismos is not None else s.alg_nome
+        analise = s.analise
+        try:
+            with serv.sessoes.armazem.troca(s.id, novos, manter) as troca:
+                if template is not None or manter:           # so algarismos: ainda nao ha nada para ler
+                    analise = await _analyze(serv, troca.pasta, tpl_nome, alg_nome, lg)
+                    _livre(serv, s, lg)                      # enquanto se esperava pode ter comecado uma geracao, ou a sessao ter sido apagada
+                    pode()
+                troca.aplicar()                              # daqui ate ao fim nao ha nenhuma espera: ninguem ve metade da troca
+        except ArmazenamentoCheio:
+            raise _cheio(lg) from None
+        s.tpl_nome, s.alg_nome, s.analise = tpl_nome, alg_nome, analise
+        if algarismos is not None:
+            s.alg_erro = None
+        _clear_preview(s, pasta)
+        s.gerar = Geracao()
+
+
+async def _analyze(serv: Servico, pasta: Path, tpl_nome: str, alg_nome: str, lg: str) -> tuple:
+    """Le o template (e os algarismos) de `pasta` no processo do motor."""
     try:
-        s.analise = await serv.motor.curto(trabalhos.analisar, str(pasta), s.tpl_nome, s.alg_nome)
+        return await serv.motor.curto(trabalhos.analisar, str(pasta), tpl_nome, alg_nome)
     except Ocupado:
         raise _busy(lg) from None
     except (asyncio.TimeoutError, BrokenProcessPool) as e:
@@ -162,11 +215,15 @@ def _reason(e: BaseException) -> str:
     return "tempo excedido" if isinstance(e, asyncio.TimeoutError) else "o motor foi interrompido (memória insuficiente?)"
 
 
+def _cheio(lg: str) -> ErroApi:
+    return ErroApi(413, i18n.traduzir("web_demasiado_grande", lg, mb=config.limite_sessao_mb()), "aviso")
+
+
 def _save(serv: Servico, s: SessaoEstado, nome: str, dados: bytes, lg: str) -> None:
     try:
         serv.sessoes.armazem.guardar(s.id, nome, dados)
     except ArmazenamentoCheio:
-        raise ErroApi(413, i18n.traduzir("web_demasiado_grande", lg, mb=config.limite_sessao_mb()), "aviso") from None
+        raise _cheio(lg) from None
 
 
 # ------------------------------------------------------------------ sessao
@@ -212,16 +269,17 @@ async def upload_template(id_: str, request: Request, serv: Servico = Depends(se
         raise _busy(lg)
     dados = await ler_corpo(request, config.limite_upload_mb() * 1024 * 1024, i18n.traduzir("web_demasiado_grande", lg, mb=config.limite_upload_mb()))
     nome = _client_filename(request) or "template.pdf"
-    _clear_preview(s, pasta)
-    s.gerar = Geracao()
-    s.tpl_nome = nome
     if entradas.detetar_tipo(dados) != "pdf":                # o tipo REAL, pelos bytes (o nome do cliente nao conta)
-        (pasta / "template.pdf").unlink(missing_ok=True)
-        s.analise = ("erro", "err_abrir_template", {"erro": f"«{nome}»"}, [])
+        async with s.troca:
+            _livre(serv, s, lg)
+            _clear_preview(s, pasta)
+            s.gerar = Geracao()
+            for antigo in pasta.glob("template.*"):
+                antigo.unlink(missing_ok=True)
+            s.tpl_nome, s.analise = nome, ("erro", "err_abrir_template", {"erro": f"«{nome}»"}, [])
         serv.metricas.evento("template", "tipo_invalido")
         return vista(s, lg, pasta)
-    _save(serv, s, "template.pdf", dados, lg)
-    await _analyze(s, serv, pasta, lg)
+    await trocar_ficheiros(serv, s, lg, template=Novo(dados, nome))
     serv.metricas.evento("template", "ok" if s.analise and s.analise[0] in ("ok", "alg") else (s.analise[0] if s.analise else "erro"), v2=len(dados) / 1024)   # «alg»: o template esta bem, faltam os algarismos
     if s.analise and s.analise[0] in ("ok", "alg") and s.passo_funil("upload_concluido"):
         serv.metricas.evento("funil", "upload_concluido")
@@ -239,18 +297,11 @@ async def upload_digits(id_: str, request: Request, serv: Servico = Depends(serv
     nome = _client_filename(request) or "algarismos"
     tipo = entradas.detetar_tipo(dados)
     if tipo is None:
-        s.alg_erro, s.alg_nome = ("erro", "err_formato", {}), nome
+        _livre(serv, s, lg)
+        s.alg_erro = ("erro", "err_formato", {}, nome)
         serv.metricas.evento("algarismos", "tipo_invalido")
         return vista(s, lg, pasta)
-    for antigo in serv.sessoes.armazem.listar(s.id):
-        if antigo.startswith("algarismos."):
-            (pasta / antigo).unlink(missing_ok=True)
-    _save(serv, s, f"algarismos.{tipo}", dados, lg)
-    s.alg_nome, s.alg_erro = nome, None
-    _clear_preview(s, pasta)
-    s.gerar = Geracao()
-    if (pasta / "template.pdf").is_file():
-        await _analyze(s, serv, pasta, lg)
+    await trocar_ficheiros(serv, s, lg, algarismos=Novo(dados, nome, tipo))
     serv.metricas.evento("algarismos", "ok" if s.analise is None or s.analise[0] == "ok" else s.analise[0], v2=len(dados) / 1024)
     if s.analise and s.analise[0] in ("ok", "alg") and s.passo_funil("upload_concluido"):
         serv.metricas.evento("funil", "upload_concluido")
@@ -272,9 +323,12 @@ async def upload_logo(id_: str, request: Request, serv: Servico = Depends(servic
     except core.ErroRifas as e:
         serv.metricas.evento("logotipo", "invalido")
         raise ErroApi(422, e.em(lg), "aviso") from None
+    _livre(serv, s, lg)
+    ficheiro = f"logotipo.{entradas.detetar_tipo(dados)}"
+    _save(serv, s, ficheiro, dados, lg)
     for antigo in pasta.glob("logotipo.*"):
-        antigo.unlink(missing_ok=True)
-    _save(serv, s, f"logotipo.{entradas.detetar_tipo(dados)}", dados, lg)
+        if antigo.name != ficheiro:
+            antigo.unlink(missing_ok=True)
     s.logo_nome = _client_filename(request) or "logotipo"
     _clear_preview(s, pasta)
     serv.metricas.evento("logotipo", "ok", v2=len(dados) / 1024)
@@ -318,7 +372,8 @@ def preview_pdf(id_: str, serv: Servico = Depends(service)) -> FileResponse:
 async def _png(serv: Servico, pdf: Path, lg: str) -> FileResponse:
     """O PNG da 1.a pagina de `pdf` (cache ao lado do PDF: so se refaz se o PDF mudou)."""
     cache = pdf.with_suffix(".png")
-    if not (cache.is_file() and cache.stat().st_mtime >= pdf.stat().st_mtime):
+    data = pdf.stat().st_mtime_ns
+    if not (cache.is_file() and cache.stat().st_mtime_ns >= data):
         try:
             r = await serv.motor.curto(trabalhos.png, str(pdf), 150)
         except Ocupado:
@@ -327,6 +382,8 @@ async def _png(serv: Servico, pdf: Path, lg: str) -> FileResponse:
             raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
         if r[0] != "ok":
             _raise_error(r, lg)
+        if not pdf.is_file() or pdf.stat().st_mtime_ns != data:      # o PDF mudou enquanto se desenhava: este PNG e do anterior
+            raise _busy(lg)
         cache.write_bytes(r[1])
     return FileResponse(cache, media_type="image/png", headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
@@ -437,6 +494,7 @@ async def preview(id_: str, campos: Campos, request: Request, serv: Servico = De
         raise _busy(lg)
     tr = _validate(s, campos, lg, pasta, geracao=False)
     qr = _qr_from_fields(campos, request, lg)
+    analise = s.analise
     t0 = time.perf_counter()
     try:
         r = await serv.motor.curto(trabalhos.previa, str(pasta), s.tpl_nome, s.alg_nome, campos.papel, campos.margem, campos.porfolha,
@@ -449,6 +507,9 @@ async def preview(id_: str, campos: Campos, request: Request, serv: Servico = De
     if r[0] != "ok":
         serv.metricas.evento("previa", r[0], v1=(time.perf_counter() - t0) * 1000)
         _raise_error(r, lg)
+    _session(serv, id_)                                      # apagada entretanto: nao se volta a criar a pasta
+    if s.analise is not analise:                             # trocaram-se os ficheiros enquanto se desenhava: esta previa ja nao e a deles
+        raise _busy(lg)
     serv.metricas.evento("previa", "ok", v1=(time.perf_counter() - t0) * 1000)
     if s.passo_funil("previa_vista"):
         serv.metricas.evento("funil", "previa_vista")

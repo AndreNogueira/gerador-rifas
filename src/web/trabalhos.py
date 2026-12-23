@@ -23,6 +23,7 @@ from pathlib import Path
 
 import core
 from core import entradas, escolha_folha, i18n
+from core.armazenamento import PREFIXO_TROCA
 
 from . import observabilidade
 
@@ -58,14 +59,15 @@ def _params(e: core.ErroRifas) -> dict:
 
 
 def _assinatura(pasta: Path) -> tuple:
-    fs = [f for f in sorted(pasta.iterdir()) if f.is_file() and f.name.startswith(("template.", "algarismos."))]
+    fs = [f for f in sorted(pasta.iterdir()) if f.is_file() and (f.name == "template.pdf" or f.name.startswith("algarismos."))]
     return tuple((f.name, f.stat().st_mtime_ns, f.stat().st_size) for f in fs)
 
 
 def _preparado(pasta: str, tpl_nome: str, alg_nome: str, log=None):
     """O `Preparado` desta sessao: o da cache se os ficheiros nao mudaram, senao reconstroi-se."""
     p = Path(pasta)
-    chave = (pasta, _assinatura(p))
+    sessao = p.parent if p.name.startswith(PREFIXO_TROCA) else p       # analisados a parte (`rotas.trocar_ficheiros`), os ficheiros sao os mesmos depois da troca
+    chave = (str(sessao), _assinatura(p))
     if _CACHE["chave"] == chave and _CACHE["prep"] is not None:
         return _CACHE["prep"]
     _CACHE.update(chave=None, prep=None)                 # liberta o anterior antes de construir o novo (memoria)

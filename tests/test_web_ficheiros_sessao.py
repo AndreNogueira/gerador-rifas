@@ -114,3 +114,129 @@ def test_um_erro_do_sistema_dentro_de_uma_mensagem_nao_traz_o_caminho():
             raise core.ErroRifas("err_gravar", nome="rifa.pdf", erro=str(e)) from e
     except core.ErroRifas as e:
         assert trabalhos._erro(e) == ("erro", "err_gravar", {"nome": "rifa.pdf", "erro": "No space left on device"})
+
+
+# ------------------------------------------------------------------ trocar os ficheiros: tudo ou nada (#331)
+def _estado(c, s):
+    d = c.get(f"/api/sessoes/{s}", headers=PT).json()
+    d.pop("expira_em")
+    return d
+
+
+def _no_disco(c, s):
+    return {str(p.relative_to(c.dados / s)): p.read_bytes() for p in (c.dados / s).rglob("*") if p.is_file()}
+
+
+VALE = {"desenho": "arraial", "titulo": "Festa", "moeda": "ficha", "moeda_plural": "fichas"}
+TROCAS = {
+    "template": lambda c, s: _enviar(c, s, "template", PDF_UMA, "NOVO.pdf"),
+    "algarismos": lambda c, s: _enviar(c, s, "algarismos", "digitos_exemplo.pdf", "NOVOS.pdf"),
+    "galeria": lambda c, s: c.post(f"/api/sessoes/{s}/galeria", json={"desenho": "natal"}),
+    "editor": lambda c, s: c.post(f"/api/sessoes/{s}/editor", json={"elementos": [{"tipo": "numero", "x": 20, "y": 20, "tamanho": 20}]}),
+    "vales": lambda c, s: c.post(f"/api/sessoes/{s}/vales", json=VALE),
+    "etiquetas": lambda c, s: c.post(f"/api/sessoes/{s}/etiquetas", json={}),
+}
+
+
+@pytest.mark.parametrize("troca", TROCAS)
+def test_com_o_motor_ocupado_a_sessao_fica_como_estava(cliente, motor, troca):
+    s = _pronta(cliente)
+    assert cliente.post(f"/api/sessoes/{s}/previa", json=_campos()).status_code == 200
+    antes, disco = _estado(cliente, s), _no_disco(cliente, s)
+    assert motor.reservar("outra-pessoa")
+    try:
+        assert TROCAS[troca](cliente, s).status_code == 503
+        assert _estado(cliente, s) == antes and _no_disco(cliente, s) == disco
+    finally:
+        motor.geracao = None
+    assert _gerar(cliente, s)["estado"] == "ok"
+    resumo = cliente.post(f"/api/sessoes/{s}/calcular", json=_campos(), headers=PT).json()["resumo"]["texto"]
+    from pypdf import PdfReader
+    paginas = len(PdfReader(cliente.servico.sessoes._todas[s].gerar.entrega.ficheiros[0]).pages)
+    assert f"{paginas} " in resumo and paginas == -(-20 // antes["info"]["n_campos"])      # o modelo antigo, com as contas dele
+    assert TROCAS[troca](cliente, s).json()["pronto"] is True                              # com o motor livre, troca-se
+    assert not [p for p in (cliente.dados / s).iterdir() if p.is_dir() and p.name.startswith("troca-")]
+
+
+def test_o_primeiro_template_com_o_motor_ocupado_nao_deixa_nada(cliente, motor):
+    s = cliente.post("/api/sessoes").json()["sessao"]
+    antes = _estado(cliente, s)
+    assert motor.reservar("outra-pessoa")
+    try:
+        assert _enviar(cliente, s, "template", PDF_MULTI).status_code == 503
+    finally:
+        motor.geracao = None
+    assert _estado(cliente, s) == antes and _no_disco(cliente, s) == {}
+
+
+@pytest.mark.parametrize("o_que, corpo", [("template", b"%PDF-1.4 outro"), ("template", b"nao e um PDF"), ("algarismos", b"\x89PNG\r\n\x1a\n"),
+                                          ("algarismos", b"isto nao e nada")])
+def test_um_envio_lento_que_acaba_a_meio_da_geracao_nao_mexe_em_nada(cliente, monkeypatch, o_que, corpo):
+    """Dois separadores: o envio comeca antes da geracao e o corpo so acaba de chegar quando ela ja vai a meio."""
+    from web import rotas
+    s = _pronta(cliente)
+    sessao = cliente.servico.sessoes._todas[s]
+    disco = _no_disco(cliente, s)
+
+    async def corpo_lento(*_):
+        sessao.gerar = rotas.Geracao(estado="a_gerar")
+        return corpo
+
+    monkeypatch.setattr(rotas, "ler_corpo", corpo_lento)
+    assert cliente.put(f"/api/sessoes/{s}/{o_que}", content=b"x").status_code == 503
+    assert sessao.gerar.estado == "a_gerar" and _no_disco(cliente, s) == disco and sessao.alg_erro is None
+    sessao.gerar = rotas.Geracao()
+
+
+@pytest.mark.parametrize("durante, estado", [("gerar", 503), ("apagar", 404)])
+def test_o_que_acontece_durante_a_analise_ganha_a_troca(cliente, motor, monkeypatch, durante, estado):
+    from web import rotas
+    s = _pronta(cliente)
+    sessao, analise = cliente.servico.sessoes._todas[s], cliente.servico.sessoes._todas[s].analise
+    a_serio = motor.curto
+
+    async def curto(*args):
+        r = await a_serio(*args)
+        if durante == "gerar":
+            sessao.gerar = rotas.Geracao(estado="a_gerar")
+        else:
+            cliente.servico.sessoes.apagar(s)
+        return r
+
+    monkeypatch.setattr(motor, "curto", curto)
+    assert _enviar(cliente, s, "template", PDF_UMA, "NOVO.pdf").status_code == estado
+    assert sessao.analise is analise and sessao.tpl_nome == PDF_MULTI
+    if durante == "gerar":
+        assert sessao.gerar.estado == "a_gerar" and (cliente.dados / s / "template.pdf").read_bytes() == (FX / PDF_MULTI).read_bytes()
+        sessao.gerar = rotas.Geracao()
+    else:
+        assert not (cliente.dados / s).exists()
+
+
+def test_dois_envios_ao_mesmo_tempo_acabam_com_a_analise_dos_dois(cliente):
+    from concurrent.futures import ThreadPoolExecutor
+    s = cliente.post("/api/sessoes").json()["sessao"]
+    with ThreadPoolExecutor(2) as fios:
+        envios = [fios.submit(_enviar, cliente, s, *x) for x in (("template", PDF_MULTI), ("algarismos", "digitos_exemplo.png"))]
+        assert [e.result().status_code for e in envios] == [200, 200]
+    assert cliente.get(f"/api/sessoes/{s}").json()["pronto"] is True
+
+
+def test_algarismos_recusados_nao_mudam_o_nome_dos_que_ficaram(cliente):
+    s = _pronta(cliente)
+    d = cliente.put(f"/api/sessoes/{s}/algarismos", content=b"nada", headers={"X-Nome": "mau.txt"}).json()
+    assert d["algarismos"]["nome"] == "mau.txt" and d["algarismos"]["estado"] == "erro"
+    assert cliente.servico.sessoes._todas[s].alg_nome == "digitos_exemplo.png"
+
+
+def test_a_analise_feita_a_parte_serve_a_previa_seguinte(tmp_path):
+    """Trocar os ficheiros nao obriga a ler o template outra vez (no Render custa segundos): a cache do worker vale antes e depois da troca."""
+    from core.armazenamento import ArmazenamentoLocal
+    a = ArmazenamentoLocal(tmp_path)
+    s = a.nova_sessao()
+    novos = {"template.pdf": (FX / PDF_MULTI).read_bytes(), "algarismos.png": (FX / "digitos_exemplo.png").read_bytes()}
+    with a.troca(s, novos) as t:
+        antes = trabalhos._preparado(str(t.pasta), "t.pdf", "d.png")
+        t.aplicar()
+    assert trabalhos._preparado(str(a.pasta(s)), "t.pdf", "d.png") is antes
+    trabalhos._CACHE.update(chave=None, prep=None)

@@ -251,3 +251,37 @@ def test_conteudo_de_um_pdf_grande_sai_aos_bocados(tmp_path):
     f, = _criar(tmp_path, ["g.pdf"], 1_000_000)
     pedacos = list(saida.conteudo_da_entrega(saida.entrega([_res(f)], "R")))
     assert len(pedacos) == 4 and b"".join(pedacos) == f.read_bytes()
+
+
+# ------------------------------------------------------------------ trocar ficheiros por inteiro ou nada
+def _tudo(a, s):
+    return {p.name: p.read_bytes() for p in a.pasta(s).iterdir()}
+
+
+def test_troca_so_muda_a_sessao_ao_aplicar(a):
+    s = a.nova_sessao()
+    for nome, dados in (("template.pdf", b"velho"), ("template.png", b"imagem"), ("algarismos.png", b"123")):
+        a.guardar(s, nome, dados)
+    antes = _tudo(a, s)
+    with a.troca(s, {"template.pdf": b"novo"}, manter=["algarismos.png"]) as t:
+        assert (t.pasta / "template.pdf").read_bytes() == b"novo" and (t.pasta / "algarismos.png").read_bytes() == b"123"
+    assert _tudo(a, s) == antes
+    with pytest.raises(RuntimeError), a.troca(s, {"template.pdf": b"novo"}):
+        raise RuntimeError
+    assert _tudo(a, s) == antes
+    with a.troca(s, {"template.pdf": b"novo", "algarismos.pdf": b"9"}) as t:
+        t.aplicar()
+    assert _tudo(a, s) == {"template.pdf": b"novo", "algarismos.pdf": b"9"}        # sem a imagem do template velho nem os outros algarismos
+
+
+def test_troca_respeita_o_limite_sem_contar_o_que_sai(tmp_path):
+    a = arm.ArmazenamentoLocal(tmp_path, limite_bytes=100)
+    s = a.nova_sessao()
+    a.guardar(s, "algarismos.png", b"x" * 90)
+    with a.troca(s, {"algarismos.pdf": b"y" * 100}) as t:
+        t.aplicar()
+    with pytest.raises(arm.ArmazenamentoCheio), a.troca(s, {"template.pdf": b"z"}):
+        pass
+    with pytest.raises(ValueError), a.troca(s, {"../fora.pdf": b"z"}):
+        pass
+    assert _tudo(a, s) == {"algarismos.pdf": b"y" * 100}

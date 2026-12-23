@@ -7,6 +7,7 @@ Substitui «ficheiros locais escolhidos nos dialogos» da app Windows: o utiliza
 """
 from __future__ import annotations
 
+import contextlib
 import os
 import re
 import secrets
@@ -14,10 +15,11 @@ import shutil
 import tempfile
 import time
 from pathlib import Path
-from typing import Collection, Protocol, runtime_checkable
+from typing import Collection, Iterator, Protocol, runtime_checkable
 
 ENV_ARMAZENAMENTO = "RIFAS_ARMAZENAMENTO"
 ENV_LIMITE_MB = "RIFAS_LIMITE_SESSAO_MB"
+PREFIXO_TROCA = "troca-"          # as subpastas onde se prepara uma troca de ficheiros (`ArmazenamentoLocal.troca`)
 _SESSAO = re.compile(r"^[A-Za-z0-9_-]{16,64}$")
 _NOME = re.compile(r"^[^\x00-\x1f<>:\"/\\|?*]{1,200}$")
 
@@ -53,6 +55,25 @@ def limite_por_defeito() -> int | None:
         return int(mb * 1024 * 1024) if mb > 0 else None
     except ValueError:
         return None
+
+
+def _do_mesmo(pasta: Path, nome: str) -> list:
+    """Os ficheiros de `pasta` que `nome` vem substituir: os do mesmo nome sem contar a extensao (`algarismos.png` por `algarismos.pdf`)."""
+    return [p for p in pasta.iterdir() if p.is_file() and p.stem == Path(nome).stem]
+
+
+class Troca:
+    """Os ficheiros de uma sessao como vao ficar, em `pasta`, antes de se trocarem os verdadeiros (ver `ArmazenamentoLocal.troca`)."""
+
+    def __init__(self, pasta: Path, destino: Path, nomes: Collection[str]):
+        self.pasta, self._destino, self._nomes = pasta, destino, nomes
+
+    def aplicar(self) -> None:
+        for nome in self._nomes:
+            velhos = [p for p in _do_mesmo(self._destino, nome) if p.name != nome]
+            os.replace(self.pasta / nome, self._destino / nome)
+            for p in velhos:
+                p.unlink(missing_ok=True)
 
 
 class ArmazenamentoLocal:
@@ -107,6 +128,31 @@ class ArmazenamentoLocal:
                 raise ArmazenamentoCheio(f"limite de {self.limite} bytes por sessao")
         destino.write_bytes(dados)
         return destino
+
+    @contextlib.contextmanager
+    def troca(self, sessao: str, novos: dict, manter: Collection[str] = ()) -> Iterator[Troca]:
+        """Prepara `novos` ({nome: bytes}) numa pasta a parte, ao lado dos ficheiros `manter` que ficam como estao, para se verem juntos antes de
+        valerem. So `aplicar()` muda a sessao; sem ele (ou com um erro pelo meio) os ficheiros dela ficam exatamente como estavam."""
+        destino = self._dir(sessao)
+        for nome in novos:
+            self._validar_nome(nome)
+        if self.limite is not None:
+            saem = sum(p.stat().st_size for nome in novos for p in _do_mesmo(destino, nome))
+            if self.tamanho(sessao) - saem + sum(map(len, novos.values())) > self.limite:
+                raise ArmazenamentoCheio(f"limite de {self.limite} bytes por sessao")
+        pasta = destino / (PREFIXO_TROCA + secrets.token_hex(8))
+        pasta.mkdir()
+        try:
+            for nome in manter:
+                try:
+                    os.link(destino / nome, pasta / nome)
+                except OSError:                               # um disco sem ligacoes: copia-se (com a mesma data)
+                    shutil.copy2(destino / nome, pasta / nome)
+            for nome, dados in novos.items():
+                (pasta / nome).write_bytes(dados)
+            yield Troca(pasta, destino, tuple(novos))
+        finally:
+            shutil.rmtree(pasta, ignore_errors=True)
 
     def ficheiro_local(self, sessao: str, nome: str, sub: str = "") -> Path:
         f = self._dir(sessao, sub) / self._validar_nome(nome)
