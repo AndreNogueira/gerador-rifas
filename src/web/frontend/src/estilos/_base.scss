@@ -113,6 +113,12 @@ a {
   outline: 3px solid var(--destaque-2);
   outline-offset: 2px;
 }
+// sobre a faixa atrás do cabeçalho o contorno tem a cor do texto da faixa (o `--destaque-2` é pensado para o cartão e ali quase
+// não se via); os painéis que abrem a partir do cabeçalho são cartões e ficam como o resto
+.topo :focus-visible:not(.painel-flutuante *),
+.abas-ajuda :focus-visible {
+  outline-color: var(--topo-texto);
+}
 
 // ---------- controlos
 select,
