@@ -206,6 +206,8 @@ T = {
     "web_galeria_data_livre": "Tulis sendiri",
     "web_galeria_data_antes": "Teks sebelum tanggal (opsional)",
     "web_galeria_data": "Tanggal pengundian",
+    "web_galeria_autorizacao": "Izin No.",
+    "web_galeria_autorizacao_dica": "Opsional: dicetak dengan huruf kecil di tiket. Kami tidak memeriksa nomornya: tanyakan kepada pemberi izin apa yang harus tercantum di tiket.",
     "err_galeria_texto": "Teks ini tidak dapat dipakai pada templat galeri («{car}»): hanya huruf yang tersedia (Latin, Yunani, Sirilik, Mandarin, Jepang, Korea) dan teks pendek yang diterima.",
     "err_galeria_numero": "Teks tidak boleh memuat “{texto}” karena akan tertukar dengan nomor tiket (0001). Tulis tanpa nol di depannya.",
     "err_cartao_premio": "Tulis nama hadiah (maksimal {max} karakter).",

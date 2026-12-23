@@ -165,7 +165,7 @@ class Galeria(Janela):
         self.token = 0
         self._espera = None
         self._foto = None
-        self.v = {k: tk.StringVar() for k in ("titulo", "organizacao", *(f"p{i}" for i in range(1, galeria.MAX_PREMIOS + 1)), "data", "preco")}
+        self.v = {k: tk.StringVar() for k in ("titulo", "organizacao", *(f"p{i}" for i in range(1, galeria.MAX_PREMIOS + 1)), "data", "preco", "autorizacao")}
         self.v_n = tk.StringVar(value=str(galeria.MIN_PREMIOS))          # quantos premios (3 a 10): so os das caixas visiveis entram na rifa
         self.v_desenho = tk.StringVar(value=galeria.DESENHOS[0].id)
         self.grid_columnconfigure(1, weight=1)
@@ -200,7 +200,10 @@ class Galeria(Janela):
         self.etiqueta(esq, t("web_galeria_data")).pack(fill="x", pady=(4, 0))
         app._entrada(esq, self.v["data"]).pack(fill="x", pady=(0, 6))
         self.etiqueta(esq, t("web_calc_preco_bilhete")).pack(fill="x")
-        app._entrada(esq, self.v["preco"]).pack(fill="x", pady=(0, 10))
+        app._entrada(esq, self.v["preco"]).pack(fill="x", pady=(0, 6))
+        self.etiqueta(esq, t("web_galeria_autorizacao")).pack(fill="x")
+        app._entrada(esq, self.v["autorizacao"]).pack(fill="x")
+        self.etiqueta(esq, t("web_galeria_autorizacao_dica"), wraplength=330).pack(fill="x", pady=(2, 10))
         self.b_usar = app._botao(esq, t("web_galeria_usar"), self._usar, True, icone="gerar", height=42)
         self.b_usar.pack(fill="x")
         self.l_erro = self.etiqueta(esq, "", wraplength=330)

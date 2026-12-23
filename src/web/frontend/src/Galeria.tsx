@@ -56,6 +56,7 @@ interface Textos {
   premios: string[];
   data: string;
   preco: string;
+  autorizacao: string;
 }
 const VAZIOS: Textos = {
   titulo: "",
@@ -63,9 +64,11 @@ const VAZIOS: Textos = {
   premios: Array(MAX_PREMIOS).fill(""),
   data: "",
   preco: "",
+  autorizacao: "",
 };
-/** Quantas letras cabem no preço (`core/galeria.py`: `MAX_PRECO`). */
+/** Quantas letras cabem no preço e no n.º da autorização (`core/galeria.py`: `MAX_PRECO`, `MAX_AUTORIZACAO`). */
 const MAX_PRECO = 20;
+const MAX_AUTORIZACAO = 30;
 
 /** O limite à vista no canto da caixa («12/50»): o `maxLength` corta em silêncio, por isso a pessoa vê quanto já escreveu e quanto cabe. */
 function Contagem({ valor, max }: { valor: string; max: number }) {
@@ -106,7 +109,14 @@ export function Galeria({ desativado }: { desativado: boolean }) {
   // a data que vai na rifa: a do calendário no formato escolhido, ou o texto escrito à mão
   const data = textoDaData({ iso: diaIso, formato, antes, livre: f.data, lingua: lingua });
   // sem nada escrito a rifa sai com os textos de exemplo (`Textos.ou_exemplo` em `core/galeria.py`)
-  const vazio = !(f.titulo.trim() || f.organizacao.trim() || premios.length || data || f.preco.trim());
+  const vazio = !(
+    f.titulo.trim() ||
+    f.organizacao.trim() ||
+    premios.length ||
+    data ||
+    f.preco.trim() ||
+    f.autorizacao.trim()
+  );
   const exemplo = diaIso || dataDeHoje(); // os formatos mostram-se com a data escolhida (ou a de hoje)
 
   // os textos só vão ao servidor depois de uma pequena espera (não a cada tecla)
@@ -114,7 +124,7 @@ export function Galeria({ desativado }: { desativado: boolean }) {
   useEffect(() => {
     const espera = setTimeout(() => setPrev({ ...f, premios, data }), 400);
     return () => clearTimeout(espera);
-  }, [f.titulo, f.organizacao, f.preco, data, chavePremios]);
+  }, [f.titulo, f.organizacao, f.preco, f.autorizacao, data, chavePremios]);
 
   // a pré-visualização só se pede com a galeria aberta
   // biome-ignore lint/correctness/useExhaustiveDependencies: `tentativa` só serve para pedir de novo quando a ligação volta
@@ -123,7 +133,15 @@ export function Galeria({ desativado }: { desativado: boolean }) {
     const controlo = new AbortController();
     api
       .galeriaPrevia(
-        { desenho, t: prev.titulo, o: prev.organizacao, p: prev.premios, d: prev.data, v: prev.preco },
+        {
+          desenho,
+          t: prev.titulo,
+          o: prev.organizacao,
+          p: prev.premios,
+          d: prev.data,
+          v: prev.preco,
+          a: prev.autorizacao,
+        },
         controlo.signal,
       )
       .then((blob) => {
@@ -148,7 +166,7 @@ export function Galeria({ desativado }: { desativado: boolean }) {
     [],
   );
 
-  const mudar = (campo: "titulo" | "organizacao" | "data" | "preco", valor: string) =>
+  const mudar = (campo: "titulo" | "organizacao" | "data" | "preco" | "autorizacao", valor: string) =>
     setF((x) => ({ ...x, [campo]: valor }));
   const mudarPremio = (i: number, valor: string) =>
     setF((x) => ({ ...x, premios: x.premios.map((p, j) => (j === i ? valor : p)) }));
@@ -161,6 +179,7 @@ export function Galeria({ desativado }: { desativado: boolean }) {
       premios,
       data,
       preco: f.preco,
+      autorizacao: f.autorizacao,
     });
   };
   const nomeDoDesenho = DESENHOS.find((d) => d.id === desenho)?.nome ?? "";
@@ -325,6 +344,22 @@ export function Galeria({ desativado }: { desativado: boolean }) {
           <Contagem valor={f.preco} max={MAX_PRECO} />
         </span>
       </label>
+      <label>
+        {t("web_galeria_autorizacao")}
+        <span className="campo-contado">
+          <input
+            value={f.autorizacao}
+            maxLength={MAX_AUTORIZACAO}
+            onChange={(e) => mudar("autorizacao", e.target.value)}
+            aria-describedby="galeria-autorizacao-dica"
+            data-testid="galeria-autorizacao"
+          />
+          <Contagem valor={f.autorizacao} max={MAX_AUTORIZACAO} />
+        </span>
+      </label>
+      <p className="suave" id="galeria-autorizacao-dica">
+        {t("web_galeria_autorizacao_dica")}
+      </p>
       <button
         type="button"
         disabled={desativado || !!erro}

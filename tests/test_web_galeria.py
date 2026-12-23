@@ -98,6 +98,18 @@ def test_o_preco_vai_no_bilhete_e_um_numero_igual_ao_do_bilhete_e_recusado_com_a
     assert r.status_code == 200 and r.json()["pronto"] and r.json()["info"]["n_campos"] == 1
 
 
+def test_a_autorizacao_vai_no_bilhete_e_0001_e_recusado_com_a_razao(c):
+    """Issue #370."""
+    params, h = {"desenho": "bosque", "t": "Rifa"}, {"X-Lingua": "pt"}
+    sem, com = c.get("/api/galeria/previa.png", params=params), c.get("/api/galeria/previa.png", params={**params, "a": "12/2026"})
+    assert sem.status_code == com.status_code == 200 and sem.content != com.content
+    s = c.post("/api/sessoes", headers=h).json()["sessao"]
+    mau = c.post(f"/api/sessoes/{s}/galeria", json={"desenho": "gala", **TEXTOS, "autorizacao": "Autorização 0001/2026"}, headers=h)
+    assert mau.status_code == 422 and "«0001»" in mau.json()["detail"]
+    r = c.post(f"/api/sessoes/{s}/galeria", json={"desenho": "gala", **TEXTOS, "autorizacao": "Autorização 1/2026"}, headers=h)
+    assert r.status_code == 200 and r.json()["pronto"]
+
+
 def test_o_metrico_da_galeria_so_leva_o_id_do_desenho(c, tmp_path):
     s = c.post("/api/sessoes").json()["sessao"]
     c.post(f"/api/sessoes/{s}/galeria", json={"desenho": "bosque", "titulo": "Segredo da associacao"})

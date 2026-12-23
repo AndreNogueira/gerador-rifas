@@ -1,7 +1,7 @@
 """M4: galeria de templates prontos, para quem nao sabe fazer o template no Canva.
 
 Cada desenho e UMA rifa (535 x 152 pt, 189 x 54 mm) com talao: o numero 0001 aparece duas vezes (talao e parte principal), como o motor
-exige, e a webapp enche a folha com copias. Os textos (titulo, organizacao, premios, data, preco) escreve-os quem usa. A letra e a Vera
+exige, e a webapp enche a folha com copias. Os textos (titulo, organizacao, premios, data, preco, n.o da autorizacao) escreve-os quem usa. A letra e a Vera
 (Bitstream Vera, que vem com o reportlab: livre, pode-se embeber em PDFs) e os algarismos 0-9 vem noutro PDF na mesma letra.
 Os desenhos sao originais deste projeto (nada de associacoes, marcas nem do Canva). O reportlab so se importa ao usar a galeria.
 """
@@ -13,21 +13,21 @@ import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import galeria_enfeites, galeria_textos, letras, pdftexto
+from . import galeria_enfeites, galeria_textos, i18n, letras, pdftexto
 from .motor import PADRAO_EXEMPLO, ErroRifas
 
 LARGURA, ALTURA = 535.0, 152.0           # a rifa (pt)
 MARGEM = 2.0
 TALAO = 62.0                             # largura do talao (esquerda)
 MAX_TITULO, MAX_ORGANIZACAO, MAX_PREMIO, MAX_DATA = 40, 60, 50, 60
-MAX_PRECO = 20
+MAX_PRECO, MAX_AUTORIZACAO = 20, 30
 MIN_PREMIOS, MAX_PREMIOS = 3, 10         # quantos premios a pessoa pode escolher (as caixas na interface); a rifa tambem sai bem com menos
 POR_COLUNA = 5                           # ate 5 premios vao sempre numa coluna; de 6 a 10, numa ou em duas, conforme a letra que der (`_dispor_premios`)
 TITULO_MAX, TITULO_MIN, TITULO_2_LINHAS = 21.0, 11.0, 12.0        # a letra do titulo (pt): numa linha, a mais pequena numa linha, e a maior em duas
 PREMIO_MAX, PREMIO_CHEIO, PREMIO_MIN = 9.5, 9.0, 4.5              # a letra dos premios (a mesma em todos): a maior, a maior com mais de 5 linhas e a mais pequena
 PREMIOS_CIMA, PREMIOS_TOPO, PREMIOS_BAIXO = 82.0, 91.0, 23.4      # a linha do 1.o premio, a mais alta a que pode subir (por baixo da organizacao) e o fundo (por cima da data)
 LETRA_MIN = 6.5                          # abaixo disto (pt) um texto opcional ja nao se le bem no papel: recusa-se, nao se encolhe mais
-PRECO_MAX = 15.0                         # a letra do preco
+PRECO_MAX, AUTORIZACAO_MAX = 15.0, 7.0   # a letra do preco e a do numero da autorizacao
 PREMIOS_PASSO, PREMIOS_ENTRELINHA, PREMIOS_GOTEIRA = 13.0, 1.12, 12.0       # entre linhas (pt), o minimo entre linhas (x a letra) e entre as duas colunas (pt)
 
 
@@ -38,9 +38,11 @@ class Textos:
     premios: tuple = ()
     data: str = ""
     preco: str = ""            # opcional, tal como a pessoa o escreve («2 €»)
+    autorizacao: str = ""      # opcional: o numero que a pessoa recebeu com a licenca; so se imprime, ninguem o confirma
 
     def vazio(self) -> bool:
-        return not (self.titulo.strip() or self.organizacao.strip() or any(p.strip() for p in self.premios) or self.data.strip() or self.preco.strip())
+        return not (self.titulo.strip() or self.organizacao.strip() or any(p.strip() for p in self.premios) or self.data.strip()
+                    or self.preco.strip() or self.autorizacao.strip())
 
     def ou_exemplo(self, lingua: str = "pt") -> "Textos":
         """Sem nada escrito, o texto de exemplo em `lingua` (a mesma rifa inventada dos ficheiros de exemplo)."""
@@ -51,11 +53,12 @@ class Textos:
 
 
 def textos_de_campos(v: dict, n_premios: int) -> Textos:
-    """Os textos a partir dos campos da janela da app Windows («titulo», «organizacao», «p1»…, «data», «preco»): sem espacos a volta, cortados ao limite de cada um, e
+    """Os textos a partir dos campos da janela da app Windows («titulo», «organizacao», «p1»…, «data», «preco», «autorizacao»): sem espacos a volta, cortados ao limite de cada um, e
     so com os premios escritos nas `n_premios` caixas que se veem."""
     v = {k: x.strip() for k, x in v.items()}
     return Textos(v["titulo"][:MAX_TITULO], v["organizacao"][:MAX_ORGANIZACAO],
-                  tuple(v[f"p{i}"][:MAX_PREMIO] for i in range(1, n_premios + 1) if v[f"p{i}"]), v["data"][:MAX_DATA], v["preco"][:MAX_PRECO])
+                  tuple(v[f"p{i}"][:MAX_PREMIO] for i in range(1, n_premios + 1) if v[f"p{i}"]), v["data"][:MAX_DATA], v["preco"][:MAX_PRECO],
+                  v["autorizacao"][:MAX_AUTORIZACAO])
 
 
 @dataclass(frozen=True)
@@ -197,8 +200,8 @@ def validar(textos: Textos) -> None:
     """Os textos cabem, ha letra para todos (latinas, gregas, cirilicas, vietnamitas, chines, japones e coreano: `core.letras`) e nenhum traz um numero que o motor
     confundia com o da rifa. Levanta err_galeria_texto ou err_galeria_numero."""
     _registar()
-    todos = [textos.titulo, textos.organizacao, *textos.premios, textos.data, textos.preco]
-    limites = [MAX_TITULO, MAX_ORGANIZACAO, *([MAX_PREMIO] * len(textos.premios)), MAX_DATA, MAX_PRECO]
+    todos = [textos.titulo, textos.organizacao, *textos.premios, textos.data, textos.preco, textos.autorizacao]
+    limites = [MAX_TITULO, MAX_ORGANIZACAO, *([MAX_PREMIO] * len(textos.premios)), MAX_DATA, MAX_PRECO, MAX_AUTORIZACAO]
     if len(textos.premios) > MAX_PREMIOS:
         raise ErroRifas("err_galeria_texto", car="…")
     for t, m in zip(todos, limites, strict=True):
@@ -295,18 +298,43 @@ def _letra_que_cabe(texto: str, f: str, tamanho: float, maximo: float) -> float:
     return tam
 
 
-def _canto(c, d: Desenho, x: float, yb: float, largura: float, textos: Textos) -> None:
-    """O que e opcional, no canto de baixo a direita (ao lado da data, por baixo de «Tel.:»): o preco. `x` e onde o canto comeca."""
+def _linha_autorizacao(texto: str, lingua: str) -> tuple[str, str]:
+    """(rotulo, numero) da autorizacao na lingua do bilhete (em ingles se nao ha letra para ela); sem rotulo se a pessoa ja o escreveu («Autorizacao 12/2026»)."""
+    texto = texto.strip()
+    rotulo = i18n.traduzir("web_galeria_autorizacao", lingua)
+    if letras.em_falta(rotulo):
+        rotulo = i18n.traduzir("web_galeria_autorizacao", "en")
+    return ("" if texto.casefold().startswith(rotulo.split()[0].casefold()) else rotulo), texto
+
+
+def _autorizacao(c, x: float, y: float, largura: float, rotulo: str, numero: str) -> int:
+    """Escreve a autorizacao em letra pequena, numa linha em `y` ou, se nao couber, em duas (o rotulo por cima). Devolve quantas linhas gastou."""
+    inteira = f"{rotulo} {numero}".strip()
+    f = letras.fonte(inteira)
+    linhas = [inteira]
+    if rotulo and _largura(inteira, f, LETRA_MIN) > largura:
+        linhas = [rotulo, numero]
+    c.setFillColorRGB(0.35, 0.35, 0.35)
+    for i, linha in enumerate(reversed(linhas)):
+        f = letras.fonte(linha)
+        c.setFont(f, _letra_que_cabe(linha, f, AUTORIZACAO_MAX, largura))
+        c.drawString(x, y + i * 8.5, linha)
+    return len(linhas)
+
+
+def _canto(c, d: Desenho, x: float, yb: float, largura: float, textos: Textos, lingua: str) -> None:
+    """O que e opcional, no canto de baixo a direita (ao lado da data, por baixo de «Tel.:»): o preco e o numero da autorizacao. `x` e onde o canto comeca."""
+    n = _autorizacao(c, x, yb + 13, largura, *_linha_autorizacao(textos.autorizacao, lingua)) if textos.autorizacao.strip() else 0
     preco = textos.preco.strip()
     if preco:
         f = letras.fonte(preco, True)
         c.setFillColorRGB(*d.principal)
         c.setFont(f, _letra_que_cabe(preco, f, PRECO_MAX, largura))
-        c.drawString(x, yb + 24, preco)
+        c.drawString(x, yb + (24, 27, 32)[n], preco)
 
 
 def _rifa(c, d: Desenho, x: float, yb: float, w: float, h: float, textos: Textos, numero: str = "0001",
-          rotulos: galeria_textos.Bilhete = galeria_textos.BILHETES["pt"]) -> None:
+          rotulos: galeria_textos.Bilhete = galeria_textos.BILHETES["pt"], lingua: str = "pt") -> None:
     c.saveState()
     c.setLineWidth(2)
     c.setStrokeColorRGB(*d.principal)
@@ -386,7 +414,7 @@ def _rifa(c, d: Desenho, x: float, yb: float, w: float, h: float, textos: Textos
         _rotulo(c, ex - 6, yy, rotulo, 8, 33)                          # a linha a preencher comeca 36 pt a direita
         c.line(ex + 30, yy - 2, x + w - 14, yy - 2)
     c.setDash()
-    _canto(c, d, ex - 6, yb, 128, textos)                              # ate 26 pt do bordo: ai comeca o losango do «Gala»
+    _canto(c, d, ex - 6, yb, 128, textos, lingua)                              # ate 26 pt do bordo: ai comeca o losango do «Gala»
     c.restoreState()
 
 
@@ -403,7 +431,7 @@ def criar_template(desenho: str, textos: Textos, lingua: str = "pt") -> bytes:
     c = canvas.Canvas(saida, pagesize=(LARGURA + 2 * MARGEM, ALTURA + 2 * MARGEM), pageCompression=1, invariant=1)   # invariant: mesmos bytes para os mesmos textos
     c.setFillColorRGB(1, 1, 1)
     c.rect(0, 0, LARGURA + 2 * MARGEM, ALTURA + 2 * MARGEM, stroke=0, fill=1)
-    _rifa(c, d, MARGEM, MARGEM, LARGURA, ALTURA, textos, rotulos=galeria_textos.bilhete(lingua))
+    _rifa(c, d, MARGEM, MARGEM, LARGURA, ALTURA, textos, rotulos=galeria_textos.bilhete(lingua), lingua=lingua)
     c.save()
     _confirmar_numero(saida.getvalue())
     return saida.getvalue()

@@ -206,6 +206,8 @@ T = {
     "web_galeria_data_livre": "Escriure-la a mà",
     "web_galeria_data_antes": "Text abans de la data (opcional)",
     "web_galeria_data": "Data del sorteig",
+    "web_galeria_autorizacao": "Autorització núm.",
+    "web_galeria_autorizacao_dica": "Opcional: surt en lletra petita a la butlleta. No comprovem el número: confirmeu amb qui dona la llicència què ha de dur la butlleta.",
     "err_galeria_texto": "Aquest text no es pot fer servir a la plantilla de la galeria («{car}»): només admet les lletres disponibles (llatines, gregues, ciríl·liques, xineses, japoneses i coreanes) i textos curts.",
     "err_galeria_numero": "El text no pot contenir «{texto}», perquè es confon amb el número de la butlleta (0001). Escriviu-lo sense els zeros del davant.",
     "err_cartao_premio": "Escriu el nom del premi (fins a {max} caràcters).",

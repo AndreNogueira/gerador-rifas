@@ -9,7 +9,7 @@ import pytest
 from pypdf import PdfReader
 
 import core
-from core import galeria, galeria_textos, i18n
+from core import galeria, galeria_textos, i18n, letras
 from conftest import erro_de, numeros_pdf
 
 TEXTOS = galeria.Textos("Rifa de Natal", "Associação Cultural de Exemplo", ("1.º Prémio: Um cabaz", "2.º Prémio: Um vale"), "Sorteio: 24/12/26")
@@ -201,7 +201,6 @@ def test_sem_letra_para_a_lingua_os_rotulos_sao_os_ingleses_e_lingua_desconhecid
 
 @pytest.mark.parametrize("lg", list(galeria_textos.BILHETES))
 def test_os_rotulos_cabem_antes_da_caixa_e_da_linha(lg):
-    from core import letras
     b = galeria_textos.bilhete(lg)
     for rotulo, tamanho, maximo in ((b.numero, 11, 18), (b.nome, 8, 33), (b.telefone, 8, 33)):
         f = letras.fonte(rotulo)
@@ -273,3 +272,54 @@ def test_sem_preco_o_bilhete_de_sempre_sai_igual():
 
 
 DE_SEMPRE = "02b6018a9deba43203ab06bd1be0d666fba9b662cdb6be92370c0f8289817ccd"
+
+
+# ------------------------------------------------------------------ o número da autorização (#370)
+@pytest.mark.parametrize("lg", ["pt", "de", "ru", "ja", "hi", "el"])
+@pytest.mark.parametrize("desenho", [d.id for d in galeria.DESENHOS])
+def test_a_autorizacao_aparece_com_o_preco_em_todos_os_desenhos_sem_tocar_em_mais_nada(tmp_path, algarismos, desenho, lg):
+    sem = _letras(galeria.criar_template(desenho, CHEIO, lg))
+    com = galeria.criar_template(desenho, replace(CHEIO, preco="2,50 €", autorizacao="CM-0345/2026"), lg)
+    rotulo = galeria._linha_autorizacao("x", lg)[0]
+    assert rotulo and not letras.em_falta(rotulo)
+    a, p = _caixa_do_texto(com, f"{rotulo} CM-0345/2026"), _caixa_do_texto(com, "2,50 €")
+    assert a[3] < p[1]                                                                                 # a autorização fica por baixo do preço
+    for esq, baixo, dir_, cima in (a, p):
+        assert not [c for c, k, _ in sem if k[0] < dir_ + 1 and k[2] > esq - 1 and k[1] < cima + 0.5 and k[3] > baixo - 0.5]
+        assert baixo > galeria.MARGEM + 10 and dir_ < galeria.MARGEM + galeria.LARGURA - 24
+    f = tmp_path / "t.pdf"
+    f.write_bytes(com)
+    prep = core.preparar(f, algarismos)
+    assert prep.info.n_campos == 1 and prep.info.n_numeros == {1: 2} and prep.info.primeiro == "0001"
+
+
+def test_a_autorizacao_comprida_passa_a_duas_linhas_sem_letra_ilegivel():
+    comprida = "DGAJ/2026/000345-A/Lisboa-Norte"[:galeria.MAX_AUTORIZACAO]
+    pdf = galeria.criar_template("gala", galeria.Textos("Rifa", preco="2 €", autorizacao=comprida))
+    rotulo, numero, preco = (_caixa_do_texto(pdf, x) for x in ("Autorização n.º", comprida, "2 €"))
+    assert numero[3] < rotulo[1] and rotulo[3] < preco[1]
+    assert min(t for _, k, t in _letras(pdf) if k[0] > ESQUERDA_DO_NUMERO - 1 and k[1] < 35) >= galeria.LETRA_MIN
+    assert erro_de(galeria.criar_template, "gala", galeria.Textos("R", autorizacao="M" * galeria.MAX_AUTORIZACAO))[1] == "err_galeria_texto"
+
+
+@pytest.mark.parametrize("escrito,sai", [("12/2026", "Autorização n.º 12/2026"), ("Autorização 12/2026", "Autorização 12/2026"), ("AUTORIZAÇÃO N.º 5", "AUTORIZAÇÃO N.º 5")])
+def test_o_rotulo_da_autorizacao_nao_se_repete(escrito, sai):
+    assert " ".join(galeria._linha_autorizacao(escrito, "pt")).strip() == sai
+
+
+@pytest.mark.parametrize("autorizacao", ["0001/2026", "Autorização 0001/2026", "Autorização n.º 001", "2026/0002"])
+def test_uma_autorizacao_igual_ao_numero_do_bilhete_e_recusada_com_a_razao(autorizacao):
+    assert erro_de(galeria.criar_template, "bosque", galeria.Textos("Rifa", autorizacao=autorizacao))[1] == "err_galeria_numero"
+
+
+@pytest.mark.parametrize("autorizacao", ["1/2026", "0345/2026", "000/2026", "Alvará 10001/26", "0003"])
+def test_outros_numeros_na_autorizacao_nao_atrapalham_o_motor(tmp_path, algarismos, autorizacao):
+    p = _template(tmp_path, "gala", galeria.Textos("Rifa", preco="0,01 €", autorizacao=autorizacao))
+    folha = core.preparar(p, algarismos).com_folha("A4", 5)
+    assert [x.ok for x in core.gerar(core.Trabalho(tmp_path / "out", "R", 1, 15, digitos=4), folha)] == [True]
+
+
+@pytest.mark.parametrize("lg", list(i18n.LINGUAS))
+def test_a_ajuda_da_autorizacao_nao_promete_que_a_rifa_fica_legal(lg):
+    dica = i18n.TEXTOS[lg]["web_galeria_autorizacao_dica"].lower()
+    assert not [p for p in ("legal", "legaal", "legale", "légal", "законн", "νόμιμ", "合法", "합법", "वैध", "yasal", "hợp pháp") if p in dica]

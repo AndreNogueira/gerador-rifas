@@ -206,6 +206,8 @@ T = {
     "web_galeria_data_livre": "Tự nhập",
     "web_galeria_data_antes": "Chữ trước ngày (tùy chọn)",
     "web_galeria_data": "Ngày bốc thăm",
+    "web_galeria_autorizacao": "Giấy phép số",
+    "web_galeria_autorizacao_dica": "Không bắt buộc: in bằng chữ nhỏ trên vé. Chúng tôi không kiểm tra số này: hãy hỏi cơ quan cấp phép xem trên vé phải ghi những gì.",
     "err_galeria_texto": "Không thể dùng văn bản này trong mẫu thư viện («{car}»): chỉ chấp nhận các chữ có sẵn (Latin, Hy Lạp, Kirin, Trung, Nhật, Hàn) và văn bản ngắn.",
     "err_galeria_numero": "Văn bản không được chứa “{texto}” vì dễ nhầm với số vé (0001). Hãy viết mà không có các số 0 ở đầu.",
     "err_cartao_premio": "Nhập tên giải thưởng (tối đa {max} ký tự).",
