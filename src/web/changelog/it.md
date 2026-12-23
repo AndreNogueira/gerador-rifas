@@ -48,7 +48,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Menu «Crea» visibile sui portatili:** nell'intestazione la lingua diventa un globo con il codice.
 - **Calcolatrice:** i risultati sono in evidenza, capisce valori come «1.500» o «2 €» e avvisa quando non capisce.
 - **Cartellone:** in A3 e A2 ha la stessa composizione dell'A4, con caratteri grandi, e un titolo lungo va su due righe.
-- **Avviso prima di usare l'esempio:** la galleria e il cartellone chiedono conferma prima di uscire con i testi di esempio, se non è stato scritto nulla.
+- **Avviso prima di usare l'esempio:** la galleria e il cartellone chiedono conferma prima di usare i testi di esempio, se non è stato scritto nulla.
 - **API pubblica:** la quota del giorno torna quando un lotto fallisce, e la documentazione permette di caricare i file e spiega gli errori.
 - **Guide per scuole e associazioni:** indicano il limite di 30.000 numeri, e quella per le scuole inizia con un riassunto dei passi.
 

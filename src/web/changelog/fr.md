@@ -48,7 +48,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Menu « Créer » visible sur les portables :** dans l'en-tête, la langue devient un globe avec son code.
 - **Calculateur :** les résultats sont mis en évidence, les valeurs comme « 1 500 » ou « 2 € » sont comprises, et une saisie incomprise est signalée.
 - **Affiche :** en A3 et A2, même composition qu'en A4, avec de grandes lettres, et un titre long passe sur deux lignes.
-- **Alerte avant d'utiliser l'exemple :** la galerie et l'affiche demandent confirmation avant de partir avec les textes d'exemple quand rien n'a été saisi.
+- **Alerte avant d'utiliser l'exemple :** la galerie et l'affiche demandent confirmation avant d'utiliser les textes d'exemple quand rien n'a été saisi.
 - **API publique :** le quota du jour est rendu quand un lot échoue, et la documentation permet de charger les fichiers et explique les erreurs.
 - **Guides des écoles et des associations :** ils indiquent la limite de 30 000 numéros, et celui des écoles commence par un résumé des étapes.
 

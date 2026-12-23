@@ -50,7 +50,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Menu «Criar» à vista em portáteis:** no cabeçalho, a língua passa a um globo com o código.
 - **Calculadora:** os resultados aparecem em destaque e percebe valores como «1.500» ou «2 €». Quando não percebe o que se escreveu, avisa.
 - **Cartaz:** em A3 e A2 tem a mesma composição do A4, com letra grande, e um título comprido passa para duas linhas.
-- **Aviso antes de usar o exemplo:** a galeria e o cartaz perguntam antes de sair com os textos de exemplo, quando ainda não se escreveu nada.
+- **Aviso antes de usar o exemplo:** a galeria e o cartaz perguntam antes de usar os textos de exemplo, quando ainda não se escreveu nada.
 - **API pública:** a quota do dia volta quando um lote falha, e a documentação deixa carregar os ficheiros e explica os erros.
 - **Guias das escolas e das associações:** dizem o limite de 30 000 números, e o das escolas começa com um resumo dos passos.
 

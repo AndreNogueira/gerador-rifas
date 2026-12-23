@@ -48,7 +48,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **"Create" menu visible on laptops:** in the header, the language becomes a globe with its code.
 - **Calculator:** results are highlighted, values like "1,500" or "€2" are understood, and it warns when something isn't.
 - **Poster:** A3 and A2 share the A4 layout, with large lettering, and a long title wraps onto two lines.
-- **Warning before using the sample:** the gallery and the poster ask before leaving with the sample text when nothing has been written.
+- **Warning before using the sample:** the gallery and the poster ask before using the sample text when nothing has been written yet.
 - **Public API:** the daily quota comes back when a batch fails, and the documentation lets you upload files and explains the errors.
 - **School and association guides:** they state the 30,000-number limit, and the school one opens with a summary of the steps.
 

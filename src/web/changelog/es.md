@@ -48,7 +48,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Menú «Crear» a la vista en portátiles:** en la cabecera, el idioma pasa a ser un globo con su código.
 - **Calculadora:** los resultados se destacan, entiende valores como «1.500» o «2 €» y avisa cuando no entiende lo escrito.
 - **Cartel:** en A3 y A2 tiene la misma composición que en A4, con letra grande, y un título largo pasa a dos líneas.
-- **Aviso antes de usar el ejemplo:** la galería y el cartel preguntan antes de salir con los textos de ejemplo cuando aún no se ha escrito nada.
+- **Aviso antes de usar el ejemplo:** la galería y el cartel preguntan antes de usar los textos de ejemplo cuando aún no se ha escrito nada.
 - **API pública:** la cuota del día vuelve cuando falla un lote, y la documentación permite cargar los archivos y explica los errores.
 - **Guías para colegios y asociaciones:** indican el límite de 30.000 números, y la de colegios empieza con un resumen de los pasos.
 
