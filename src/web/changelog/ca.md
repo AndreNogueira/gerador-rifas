@@ -4,6 +4,12 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 
 ## 4.0.0 — 2026-12-19
 
+- Ara podeu [fer el sorteig](/sorteio), compartir el resultat i descarregar la targeta del guanyador.
+- Ara podeu [fer el cartell de la festa](/cartaz), en A4, A3 o A2.
+- Ara podeu [planificar un calendari d'activitats](/calendario-de-atividades), a punt per imprimir.
+- Ara podeu [desar la plantilla i les opcions amb un nom](/criar), a «Els meus guardats».
+- Ara podeu [triar el disseny de la rifa en una galeria](/criar), sense obrir Canva.
+
 ### Novetats
 - **Guia «exemple resolt»**: nova pàgina (`/exemplo-de-rifa-resolvido`) amb un cas complet i inventat, de principi a fi — la rifa de Nadal d'una escola, amb l'objectiu, el preu, la tirada, les sèries per classe, les tres setmanes de venda i el sorteig, tot amb xifres concretes.
 - **Guia «rifa o una altra manera»**: nova pàgina (`/rifa-ou-outra-forma-de-angariar-fundos`) que compara una rifa amb la venda de pastissos, el micromecenatge i la quota extra — l'esforç, el rendiment i la rendició de comptes de cada mètode.

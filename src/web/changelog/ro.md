@@ -4,6 +4,12 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 
 ## 4.0.0 — 2026-12-19
 
+- Acum puteți [face tragerea](/sorteio), distribui rezultatul și descărca cardul câștigătorului.
+- Acum puteți [realiza afișul petrecerii](/cartaz), în format A4, A3 sau A2.
+- Acum puteți [planifica un calendar de activități](/calendario-de-atividades), gata de tipărit.
+- Acum puteți [salva șablonul și opțiunile cu un nume](/criar), în „Salvările mele”.
+- Acum puteți [alege designul biletului dintr-o galerie](/criar), fără să deschideți Canva.
+
 ### Noutăți
 - **Ghid «exemplu rezolvat»**: pagină nouă (`/exemplo-de-rifa-resolvido`) cu un caz complet, inventat, de la început până la sfârșit — tombola de Crăciun a unei școli, cu obiectivul, prețul, tirajul, o serie pe clasă, trei săptămâni de vânzare și tragerea, toate cu cifre concrete.
 - **Ghid «tombolă sau alt mod»**: pagină nouă (`/rifa-ou-outra-forma-de-angariar-fundos`) care compară o tombolă cu o vânzare de prăjituri, crowdfundingul și cotizația extra — efortul, randamentul și modul de a da socoteală.

@@ -4,6 +4,12 @@
 
 ## 4.0.0 — 2026-12-19
 
+- Nu kan du [göra dragningen](/sorteio), dela resultatet och ladda ner vinnarkortet.
+- Nu kan du [göra festaffischen](/cartaz), i A4, A3 eller A2.
+- Nu kan du [planera en aktivitetskalender](/calendario-de-atividades), klar att skriva ut.
+- Nu kan du [spara mallen och inställningarna under ett namn](/criar), i ”Mina sparade”.
+- Nu kan du [välja lottens design i ett galleri](/criar), utan att öppna Canva.
+
 ### Nytt
 - **Guide med löst exempel**: ny sida (`/exemplo-de-rifa-resolvido`) med ett fullständigt, påhittat fall från början till slut — en skolas jullotteri, med målet, priset, upplagan, en serie per klass, tre veckors försäljning och dragningen, allt med konkreta siffror.
 - **Guide «lotteri eller annat sätt»**: ny sida (`/rifa-ou-outra-forma-de-angariar-fundos`) som jämför ett lotteri med kakförsäljning, crowdfunding och extra avgift — insats, avkastning och redovisning för varje metod.

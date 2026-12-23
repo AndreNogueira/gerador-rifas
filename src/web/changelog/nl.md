@@ -4,6 +4,12 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 
 ## 4.0.0 — 2026-12-19
 
+- Nu kunt u [de trekking doen](/sorteio), de uitslag delen en de winnaarskaart downloaden.
+- Nu kunt u [de feestposter maken](/cartaz), in A4, A3 of A2.
+- Nu kunt u [een activiteitenkalender plannen](/calendario-de-atividades), klaar om af te drukken.
+- Nu kunt u [het sjabloon en de opties onder een naam bewaren](/criar), in ‘Mijn bewaarde items’.
+- Nu kunt u [het lotontwerp uit een galerij kiezen](/criar), zonder Canva te openen.
+
 ### Nieuw
 - **Uitgewerkt-voorbeeldgids**: nieuwe pagina (`/exemplo-de-rifa-resolvido`) met een volledig, verzonnen geval van begin tot eind — de kersttombola van een school, met het doel, de prijs, de oplage, een serie per klas, drie weken verkoop en de trekking, alles met concrete cijfers.
 - **Gids «loterij of andere manier»**: nieuwe pagina (`/rifa-ou-outra-forma-de-angariar-fundos`) die een loterij vergelijkt met een cake sale, crowdfunding en extra contributie — de moeite, opbrengst en verantwoording van elke methode.

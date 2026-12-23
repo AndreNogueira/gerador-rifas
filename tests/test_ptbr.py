@@ -16,6 +16,7 @@ from core import i18n, ptbr
     ("confirme na câmara municipal", "confirme na prefeitura"), ("o talão e o prémio", "o canhoto e o prêmio"), ("Acerca de…", "Sobre…"),
     ("Pode contactar-nos em {email}.", "Pode nos contatar em {email}."), ("Diga-nos", "Nos diga"), ("a roda do rato", "a roda do mouse"),
     ("no telemóvel", "no celular"), ("a palavra-passe", "a senha"), ("a equipa", "a equipe"), ("a lotaria", "a loteria"),
+    ("planear um calendário, pronto a imprimir", "planejar um calendário, pronto para imprimir"), ("Etiquetas prontas a imprimir", "Etiquetas prontas para imprimir"),
     ("pagar a visita de estudo", "pagar o passeio escolar"), ("as visitas de estudo da turma", "os passeios escolares da turma"),
 ])
 def test_o_glossario(pt, br):
@@ -63,6 +64,8 @@ def _todos_os_textos_derivados():
         for t in folhas(modulo.TEXTOS["pt-br"]):
             yield f"legal {modulo.__name__}", t
     for e in changelog.entradas("pt-br"):
+        for t in e.resumo:
+            yield f"changelog {e.versao} (resumo)", t
         for s in e.seccoes:
             for t in [s.titulo, *s.itens]:
                 yield f"changelog {e.versao}", t

@@ -4,6 +4,12 @@
 
 ## 4.0.0 — 2026-12-19
 
+- Jetzt können Sie [die Ziehung durchführen](/sorteio), das Ergebnis teilen und die Gewinnerkarte herunterladen.
+- Jetzt können Sie [das Festplakat gestalten](/cartaz), in A4, A3 oder A2.
+- Jetzt können Sie [einen Aktivitätenkalender planen](/calendario-de-atividades), fertig zum Drucken.
+- Jetzt können Sie [Vorlage und Einstellungen unter einem Namen speichern](/criar), unter „Meine Speicherstände“.
+- Jetzt können Sie [das Losdesign in einer Galerie auswählen](/criar), ohne Canva zu öffnen.
+
 ### Neu
 - **Praxisbeispiel-Leitfaden**: neue Seite (`/exemplo-de-rifa-resolvido`) mit einem vollständigen, erfundenen Fall von Anfang bis Ende — die Weihnachtstombola einer Schule, mit Ziel, Preis, Auflage, Serie pro Klasse, drei Wochen Verkauf und der Ziehung, alles mit konkreten Zahlen.
 - **Leitfaden «Tombola oder andere Methode»**: neue Seite (`/rifa-ou-outra-forma-de-angariar-fundos`), die eine Tombola mit Kuchenverkauf, Crowdfunding und Zusatzbeitrag vergleicht — Aufwand, Ertrag und Rechenschaft jeder Methode.

@@ -2,9 +2,15 @@
 
 Tudo o que mudou no Gerador de Rifas, da versão mais recente para a mais antiga. Este ficheiro é a única fonte: a página «Changelog» do site lê-o tal como está.
 
-Formato (para quem o edita): `## <versão> — <data>`, depois secções `### Novo`, `### Melhorado` ou `### Corrigido` com itens `- texto`. A primeira versão tem de ser igual a `VERSAO` em `src/web/__init__.py` (um teste verifica-o).
+Formato (para quem o edita): `## <versão> — <data>`, depois secções `### Novo`, `### Melhorado` ou `### Corrigido` com itens `- texto`. Antes da primeira secção, uma versão pode ter um resumo curto: itens `- texto` com uma ligação interna `[rótulo](/caminho)`, sem prefixo de língua. A primeira versão tem de ser igual a `VERSAO` em `src/web/__init__.py` (um teste verifica-o).
 
 ## 4.0.0 — 2026-12-19
+
+- Agora pode [fazer o sorteio](/sorteio), partilhar o resultado e descarregar o cartão do vencedor.
+- Agora pode [fazer o cartaz da festa](/cartaz), em A4, A3 ou A2.
+- Agora pode [planear um calendário de atividades](/calendario-de-atividades), pronto a imprimir.
+- Agora pode [guardar o template e as opções com um nome](/criar), em «Os meus guardados».
+- Agora pode [escolher o desenho da rifa numa galeria](/criar), sem abrir o Canva.
 
 ### Novo
 - **Guia «exemplo resolvido»**: nova página (`/exemplo-de-rifa-resolvido`) com um caso completo, inventado para servir de exemplo, do princípio ao fim — a rifa de Natal de uma escola, com a meta, o preço, a tiragem, as séries por turma, as três semanas de venda e o sorteio, tudo com números concretos.

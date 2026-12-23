@@ -4,6 +4,12 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 
 ## 4.0.0 — 2026-12-19
 
+- Kini Anda dapat [melakukan pengundian](/sorteio), membagikan hasilnya, dan mengunduh kartu pemenang.
+- Kini Anda dapat [membuat poster acara](/cartaz) dalam ukuran A4, A3, atau A2.
+- Kini Anda dapat [menyusun kalender kegiatan](/calendario-de-atividades) yang siap dicetak.
+- Kini Anda dapat [menyimpan templat dan opsi dengan sebuah nama](/criar), di “Simpanan saya”.
+- Kini Anda dapat [memilih desain kupon undian dari galeri](/criar) tanpa membuka Canva.
+
 ### Baru
 - **Panduan contoh selesai**: halaman baru (`/exemplo-de-rifa-resolvido`) dengan kasus rekaan yang lengkap dari awal sampai akhir — undian Natal sebuah sekolah, dengan target, harga, jumlah cetak, seri per kelas, tiga minggu penjualan dan pengundian, semuanya dengan angka konkret.
 - **Panduan «undian atau cara lain»**: halaman baru (`/rifa-ou-outra-forma-de-angariar-fundos`) yang membandingkan undian dengan penjualan kue, crowdfunding, dan iuran tambahan — usaha, hasil, dan pertanggungjawaban tiap metode.

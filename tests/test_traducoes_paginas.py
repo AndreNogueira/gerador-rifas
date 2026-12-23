@@ -21,7 +21,8 @@ MARCADOR = re.compile(r"\{(\w+)\}")
 
 
 def _estrutura(entradas):
-    return [(e.versao, e.data, [len(s.itens) for s in e.seccoes]) for e in entradas]
+    # o resumo entra na regra: o mesmo numero de itens, a ligar aos mesmos sitios e pela mesma ordem
+    return [(e.versao, e.data, [[m[1] for m in changelog.LIGACAO.findall(i)] for i in e.resumo], [len(s.itens) for s in e.seccoes]) for e in entradas]
 
 
 # ------------------------------------------------------------------ Changelog
@@ -40,6 +41,8 @@ def test_o_changelog_traduzido_tem_as_mesmas_versoes_seccoes_e_itens_que_o_portu
 def test_o_changelog_traduzido_tem_texto_a_sério(lg):
     pt = changelog.entradas("pt")
     for e, original in zip(changelog.entradas(lg), pt, strict=True):
+        for item, item_pt in zip(e.resumo, original.resumo, strict=True):
+            assert item != item_pt, (lg, e.versao, "resumo por traduzir")
         for s, so in zip(e.seccoes, original.seccoes, strict=True):
             assert s.titulo.strip() and s.titulo != so.titulo or lg == "pt", (lg, e.versao, "o título da secção está por traduzir")
             for item, item_pt in zip(s.itens, so.itens, strict=True):
@@ -127,7 +130,8 @@ def c(tmp_path):
 def test_a_api_entrega_o_changelog_e_as_paginas_na_lingua_do_pedido(c, lg):
     r = c.get("/api/changelog", headers={"X-Lingua": lg})
     assert r.status_code == 200 and "x-lingua" in r.headers["vary"].lower() and "accept-language" in r.headers["vary"].lower()
-    assert _estrutura(changelog.entradas(lg)) == [(e["versao"], e["data"], [len(s["itens"]) for s in e["seccoes"]]) for e in r.json()["entradas"]]
+    assert _estrutura(changelog.entradas(lg)) == [(e["versao"], e["data"], [[m[1] for m in changelog.LIGACAO.findall(i)] for i in e["resumo"]], [len(s["itens"]) for s in e["seccoes"]])
+                                                        for e in r.json()["entradas"]]
     pt = c.get("/api/pagina/termos", headers={"X-Lingua": "pt"}).json()
     d = c.get("/api/pagina/termos", headers={"X-Lingua": lg}).json()
     assert (d["titulo"] == pt["titulo"]) == (lg in ("pt", *DERIVADAS))

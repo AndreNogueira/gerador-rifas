@@ -4,6 +4,12 @@
 
 ## 4.0.0 — 2026-12-19
 
+- Artık [çekilişi yapabilir](/sorteio), sonucu paylaşabilir ve kazanan kartını indirebilirsiniz.
+- Artık A4, A3 veya A2 boyutunda [şenlik afişi hazırlayabilirsiniz](/cartaz).
+- Artık yazdırmaya hazır bir [etkinlik takvimi planlayabilirsiniz](/calendario-de-atividades).
+- Artık [şablonu ve seçenekleri bir adla kaydedebilirsiniz](/criar), “Kayıtlarım” bölümünde.
+- Artık Canva'yı açmadan [bilet tasarımını galeriden seçebilirsiniz](/criar).
+
 ### Yeni
 - **Çözümlü örnek kılavuzu**: baştan sona kurgu ama eksiksiz bir örneği anlatan yeni sayfa (`/exemplo-de-rifa-resolvido`) — bir okulun Noel çekilişi, hedef, fiyat, baskı sayısı, sınıf başına seri, üç haftalık satış ve çekilişle, hepsi somut sayılarla.
 - **«Çekiliş mi, başka yol mu» kılavuzu**: çekilişi kek satışı, kitle fonlaması ve ek aidatla karşılaştıran yeni sayfa (`/rifa-ou-outra-forma-de-angariar-fundos`) — her yöntemin emeği, getirisi ve hesap verme şekli.

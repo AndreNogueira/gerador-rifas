@@ -4,6 +4,12 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 
 ## 4.0.0 — 2026-12-19
 
+- Giờ đây bạn có thể [bốc thăm](/sorteio), chia sẻ kết quả và tải thẻ người thắng cuộc.
+- Giờ đây bạn có thể [làm áp phích sự kiện](/cartaz) khổ A4, A3 hoặc A2.
+- Giờ đây bạn có thể [lập lịch hoạt động](/calendario-de-atividades), sẵn sàng để in.
+- Giờ đây bạn có thể [lưu mẫu và các tùy chọn dưới một tên](/criar), trong “Mục đã lưu của tôi”.
+- Giờ đây bạn có thể [chọn thiết kế vé từ thư viện](/criar) mà không cần mở Canva.
+
 ### Mới
 - **Hướng dẫn ví dụ đã giải**: trang mới (`/exemplo-de-rifa-resolvido`) với một trường hợp giả định, đầy đủ từ đầu đến cuối — buổi bốc thăm Giáng sinh của một trường học, với mục tiêu, giá, số lượng in, sê-ri theo lớp, ba tuần bán vé và bốc thăm, tất cả với số liệu cụ thể.
 - **Hướng dẫn «bốc thăm hay cách khác»**: trang mới (`/rifa-ou-outra-forma-de-angariar-fundos`) so sánh bốc thăm với bán bánh, gây quỹ cộng đồng và phí thêm — công sức, lợi nhuận và cách báo cáo của mỗi phương pháp.

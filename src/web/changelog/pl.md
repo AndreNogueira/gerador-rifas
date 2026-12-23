@@ -4,6 +4,12 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 
 ## 4.0.0 — 2026-12-19
 
+- Teraz możesz [przeprowadzić losowanie](/sorteio), udostępnić wynik i pobrać kartę zwycięzcy.
+- Teraz możesz [zrobić plakat na imprezę](/cartaz), w formacie A4, A3 lub A2.
+- Teraz możesz [zaplanować kalendarz zajęć](/calendario-de-atividades), gotowy do druku.
+- Teraz możesz [zapisać szablon i ustawienia pod nazwą](/criar), w „Moich zapisach”.
+- Teraz możesz [wybrać projekt losu z galerii](/criar), bez otwierania Canvy.
+
 ### Nowości
 - **Przewodnik «rozwiązany przykład»**: nowa strona (`/exemplo-de-rifa-resolvido`) z pełnym, wymyślonym przypadkiem od początku do końca — szkolna loteria bożonarodzeniowa, z celem, ceną, nakładem, serią na klasę, trzema tygodniami sprzedaży i losowaniem, wszystko z konkretnymi liczbami.
 - **Przewodnik «loteria czy inny sposób»**: nowa strona (`/rifa-ou-outra-forma-de-angariar-fundos`) porównująca loterię z kiermaszem ciast, crowdfundingiem i dodatkową składką — pracę, zwrot i rozliczenie każdej metody.

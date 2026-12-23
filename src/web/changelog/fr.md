@@ -4,6 +4,12 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 
 ## 4.0.0 — 2026-12-19
 
+- Vous pouvez désormais [faire le tirage](/sorteio), partager le résultat et télécharger la carte du gagnant.
+- Vous pouvez désormais [créer l'affiche de la fête](/cartaz), en A4, A3 ou A2.
+- Vous pouvez désormais [planifier un calendrier des activités](/calendario-de-atividades), prêt à imprimer.
+- Vous pouvez désormais [enregistrer le modèle et les options sous un nom](/criar), dans « Mes sauvegardes ».
+- Vous pouvez désormais [choisir le visuel de la tombola dans une galerie](/criar), sans ouvrir Canva.
+
 ### Nouveautés
 - **Guide « exemple résolu »** : nouvelle page (`/exemplo-de-rifa-resolvido`) avec un cas complet et inventé, du début à la fin — la tombola de Noël d'une école, avec l'objectif, le prix, le tirage, une série par classe, trois semaines de vente et le tirage, le tout avec des chiffres concrets.
 - **Guide « tombola ou autre méthode »** : nouvelle page (`/rifa-ou-outra-forma-de-angariar-fundos`) comparant une tombola à la vente de gâteaux, au financement participatif et à la cotisation extra — effort, rendement et reddition de comptes.

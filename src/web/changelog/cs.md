@@ -4,6 +4,12 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 
 ## 4.0.0 — 2026-12-19
 
+- Nyní můžete [provést losování](/sorteio), sdílet výsledek a stáhnout kartu vítěze.
+- Nyní můžete [vytvořit plakát na oslavu](/cartaz), ve formátu A4, A3 nebo A2.
+- Nyní můžete [naplánovat kalendář aktivit](/calendario-de-atividades), připravený k tisku.
+- Nyní můžete [uložit šablonu a volby pod názvem](/criar), v „Moje uložená nastavení“.
+- Nyní můžete [vybrat vzhled losu z galerie](/criar), bez otevírání Canvy.
+
 ### Novinky
 - **Vyřešený příklad (průvodce)**: nová stránka (`/exemplo-de-rifa-resolvido`) s úplným smyšleným případem od začátku do konce — vánoční tombola jedné školy, s cílem, cenou, nákladem, sériemi na třídu, třemi týdny prodeje a losováním, vše s konkrétními čísly.
 - **Průvodce «tombola, nebo jiný způsob»**: nová stránka (`/rifa-ou-outra-forma-de-angariar-fundos`) srovnávající tombolu s prodejem koláčů, crowdfundingem a mimořádným příspěvkem — práci, výnos a vyúčtování každé metody.

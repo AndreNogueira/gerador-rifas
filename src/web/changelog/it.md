@@ -4,6 +4,12 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 
 ## 4.0.0 — 2026-12-19
 
+- Ora puoi [fare l'estrazione](/sorteio), condividere il risultato e scaricare la carta del vincitore.
+- Ora puoi [creare il cartellone della festa](/cartaz), in A4, A3 o A2.
+- Ora puoi [pianificare un calendario delle attività](/calendario-de-atividades), pronto da stampare.
+- Ora puoi [salvare il modello e le opzioni con un nome](/criar), in «I miei salvataggi».
+- Ora puoi [scegliere la grafica della lotteria da una galleria](/criar), senza aprire Canva.
+
 ### Novità
 - **Guida «esempio risolto»**: nuova pagina (`/exemplo-de-rifa-resolvido`) con un caso completo e inventato, dall'inizio alla fine — la lotteria di Natale di una scuola, con l'obiettivo, il prezzo, la tiratura, una serie per classe, tre settimane di vendita e l'estrazione, tutto con numeri concreti.
 - **Guida «lotteria o altro metodo»**: nuova pagina (`/rifa-ou-outra-forma-de-angariar-fundos`) che confronta una lotteria con la vendita di dolci, il crowdfunding e la quota extra — impegno, resa e rendicontazione di ciascun metodo.

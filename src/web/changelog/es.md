@@ -4,6 +4,12 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 
 ## 4.0.0 — 2026-12-19
 
+- Ahora puede [hacer el sorteo](/sorteio), compartir el resultado y descargar la tarjeta del ganador.
+- Ahora puede [hacer el cartel de la fiesta](/cartaz), en A4, A3 o A2.
+- Ahora puede [planificar un calendario de actividades](/calendario-de-atividades), listo para imprimir.
+- Ahora puede [guardar la plantilla y las opciones con un nombre](/criar), en «Mis guardados».
+- Ahora puede [elegir el diseño de la rifa en una galería](/criar), sin abrir Canva.
+
 ### Novedades
 - **Guía de ejemplo resuelto**: nueva página (`/exemplo-de-rifa-resolvido`) con un caso completo e inventado, de principio a fin: la rifa de Navidad de un colegio, con la meta, el precio, la tirada, las series por clase, las tres semanas de venta y el sorteo, todo con cifras concretas.
 - **Guía «rifa u otra forma»**: nueva página (`/rifa-ou-outra-forma-de-angariar-fundos`) que compara una rifa con la venta de pasteles, el crowdfunding y la cuota extra — el esfuerzo, el rendimiento y la rendición de cuentas de cada método.

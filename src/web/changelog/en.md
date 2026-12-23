@@ -4,6 +4,12 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 
 ## 4.0.0 — 2026-12-19
 
+- You can now [run the draw](/sorteio), share the result and download the winner's card.
+- You can now [make the party poster](/cartaz), in A4, A3 or A2.
+- You can now [plan an activity calendar](/calendario-de-atividades), ready to print.
+- You can now [save the template and the options under a name](/criar), in “My saves”.
+- You can now [pick your raffle design from a gallery](/criar), without opening Canva.
+
 ### New
 - **Worked-example guide**: new page (`/exemplo-de-rifa-resolvido`) with a complete, made-up case from start to finish — a school's Christmas raffle, with the goal, the price, the print run, series per class, three weeks of selling and the draw, all with concrete numbers.
 - **"Raffle or another way" guide**: new page (`/rifa-ou-outra-forma-de-angariar-fundos`) comparing a raffle with a bake sale, crowdfunding and extra dues — the effort, return and accountability of each method.
