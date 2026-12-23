@@ -291,11 +291,14 @@ def calcular(info, c: Campos, lg: str) -> Calculo:
                 folha = FolhaInfo(texto="✖ " + primeira_linha(e.em(lg)), erro=True)
         try:
             tr_ = trabalho_dos_campos(c)
+            com_qr = c.qr == "1" and info is not None and escolha_folha.tem_folha(info)
+            if com_qr:
+                core.qr.identificador_limpo(c.qr_id)                    # um identificador mal escrito avisa-se logo
             n = pedido.rifas_por_pagina(disp, info)
             texto, aviso = pedido.resumo_do_pedido(tr_, n, tem_template=info is not None, papel=disp.papel if disp is not None else "")
             if core.series.contar(tr_) > config.max_numeros():          # avisa-se logo, nao so ao carregar em «Gerar»
                 texto, aviso = i18n.traduzir("web_demasiados", lg, max=config.max_numeros()), True
-            elif c.qr == "1" and info is not None and escolha_folha.tem_folha(info) and core.series.contar(tr_) > config.max_numeros_qr():
+            elif com_qr and core.series.contar(tr_) > config.max_numeros_qr():
                 texto, aviso = i18n.traduzir("web_demasiados", lg, max=config.max_numeros_qr()), True
             resumo = Resumo(texto=texto, aviso=aviso, max_ativo=c.modo == "varios")
         except core.ErroRifas as e:

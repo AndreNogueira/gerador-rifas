@@ -460,7 +460,7 @@ def order_sheet_pdf(id_: str, campos: Campos, serv: Servico = Depends(service), 
 
 
 def _qr_from_fields(c: Campos, request: Request, lg: str) -> tuple | None:
-    """Os dados do QR de verificacao (base do site, chave, evento, canto, tamanho) ou None. Sem `VERIFICACAO_CHAVE` pedir QR e um aviso."""
+    """Os dados do QR de verificacao (base do site, chave, evento, canto, tamanho, identificador) ou None. Sem `VERIFICACAO_CHAVE` pedir QR e um aviso."""
     if c.qr != "1":
         return None
     chave = config.verificacao_chave()
@@ -468,7 +468,11 @@ def _qr_from_fields(c: Campos, request: Request, lg: str) -> tuple | None:
         raise ErroApi(422, i18n.traduzir("err_qr_indisponivel", lg), "aviso")
     posicao = c.qr_posicao if c.qr_posicao in core.qr.POSICOES else "ie"
     tamanho = min(max(int(c.qr_tamanho), core.qr.TAMANHO_MIN), core.qr.TAMANHO_MAX) if c.qr_tamanho.isdigit() else core.qr.TAMANHO_PADRAO
-    return (seo.url_publica(request), chave, core.qr.evento_limpo(c.nome), posicao, tamanho)
+    try:
+        identificador = core.qr.identificador_limpo(c.qr_id)
+    except core.ErroRifas as e:
+        raise ErroApi(422, e.em(lg), "aviso") from e
+    return (seo.url_publica(request), chave, core.qr.evento_limpo(c.nome), posicao, tamanho, identificador)
 
 
 def _assinatura_from_fields(c: Campos, request: Request) -> str:

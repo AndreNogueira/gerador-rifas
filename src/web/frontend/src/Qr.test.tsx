@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import type { Campos } from "./api";
 import { camposDaLigacao, ligacaoDosCampos, PADRAO } from "./formulario";
+import { camposDasOpcoes, opcoesDosCampos } from "./guardados";
 import { ProvedorI18n } from "./i18n";
 import { ServidorFalso } from "./servidor-falso";
 
@@ -70,6 +71,48 @@ describe("QR de verificação (M6)", () => {
         qr_tamanho: "34",
       });
     });
+  });
+
+  it("ao ligar cria um identificador da rifa, que se pode trocar, escrever e desligar sem o perder", async () => {
+    servidor.temQr = true;
+    abrir();
+    await comTemplate();
+    await userEvent.click(await screen.findByTestId("qr"));
+    const id = () => (t("qr-id") as HTMLInputElement).value;
+    const primeiro = id();
+    expect(primeiro).toMatch(/^[A-Z2-7]{4}-[A-Z2-7]{4}$/);
+    expect(t("qr-id")).toHaveAccessibleName("Identificador da rifa");
+    expect(t("qr-id")).toHaveAccessibleDescription(/reimprimir a mesma rifa/);
+    await userEvent.click(t("qr")); // desligar e voltar a ligar é a mesma rifa
+    await userEvent.click(t("qr"));
+    expect(id()).toBe(primeiro);
+    await userEvent.click(t("qr-id-novo"));
+    expect(id()).not.toBe(primeiro);
+    await userEvent.clear(t("qr-id"));
+    await userEvent.type(t("qr-id"), "K7QM-2XWP"); // o que se guardou, para reimprimir
+    await waitFor(() =>
+      expect(servidor.chamadas("POST", /\/calcular$/).at(-1)?.corpo).toMatchObject({
+        qr: "1",
+        qr_id: "K7QM-2XWP",
+      }),
+    );
+  });
+
+  it("os guardados levam o identificador; um anterior a ele repõe a rifa sem identificador", () => {
+    const o = opcoesDosCampos({ ...PADRAO, qr: "1", qr_id: "K7QM-2XWP" });
+    expect(camposDasOpcoes(o).qr_id).toBe("K7QM-2XWP");
+    delete o.qr_id;
+    expect(camposDasOpcoes(o).qr_id).toBe("");
+    delete o.qr;
+    expect(camposDasOpcoes(o)).not.toHaveProperty("qr_id");
+  });
+
+  it("a ligação leva o identificador, só com o QR ligado e só se for válido", () => {
+    const ligacao = ligacaoDosCampos({ ...PADRAO, qr: "1", qr_id: "K7QM-2XWP" }, "https://x/");
+    expect(camposDaLigacao(new URL(ligacao).search)).toMatchObject({ qr: "1", qr_id: "K7QM-2XWP" });
+    expect(ligacaoDosCampos({ ...PADRAO, qr_id: "K7QM-2XWP" }, "https://x/")).not.toMatch(/qi=/);
+    expect(camposDaLigacao("?qr=1&qi=mau")).toEqual({ qr: "1" });
+    expect(camposDaLigacao("?qi=K7QM-2XWP")).toEqual({});
   });
 
   it("vai na ligação partilhada", () => {

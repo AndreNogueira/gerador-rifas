@@ -97,11 +97,11 @@ def _marca(pasta: str, posicao: str, tamanho: str):
 
 
 def _qr(dados: tuple | None):
-    """(base, chave, evento, posicao, tamanho) -> core.qr.Qr (a chave atravessa o processo so como argumento: nao se regista em lado nenhum)."""
+    """(base, chave, evento, posicao, tamanho, identificador) -> core.qr.Qr (a chave atravessa o processo so como argumento: nao se regista em lado nenhum)."""
     if not dados:
         return None
-    base, chave, evento, posicao, tamanho = dados
-    return core.qr.Qr(base, chave.encode(), evento, posicao, tamanho)
+    base, chave, evento, posicao, tamanho, identificador = dados
+    return core.qr.Qr(base, chave.encode(), evento, posicao, tamanho, identificador)
 
 
 def _logs(lista: list) -> list:

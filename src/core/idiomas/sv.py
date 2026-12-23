@@ -7,7 +7,7 @@ T = {
                          "vart och ett två gånger: på talongen och på lottens huvuddel.\nHittade: {achados}."),
     "err_sequencia": "Exempelnumren är ofullständiga: {numero} förekommer {vezes} gång(er) i stället för 2 (talong + huvuddel).",
     "nenhum": "inga",
-    "err_apagar": "Kunde inte ta bort exempelnumren från mallen.",
+    "err_apagar": "Kunde inte ta bort exempelnumren från mallen. Lägg varje exempelnummer i en egen textruta i Canva och exportera PDF:en igen.",
     "aviso_letra_diferente": "⚠ Siffer-PDF:en använder typsnittet ”{usada}”, men mallen använder ”{pedida}”. Kontrollera i förhandsvisningen att de är lika.",
     "err_img_vazia": "Siffrornas bild verkar tom (inget skiljer sig från bakgrunden).",
     "err_img_simbolos": ("I siffrornas bild hittade jag {n} tecken i stället för 10.\n\n"

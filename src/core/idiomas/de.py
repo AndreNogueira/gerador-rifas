@@ -7,7 +7,7 @@ T = {
                          "jede zweimal: auf dem Abschnitt und auf dem Hauptteil des Loses.\nGefunden: {achados}."),
     "err_sequencia": "Die Beispielnummern sind unvollständig: {numero} kommt {vezes}-mal statt 2-mal vor (Abschnitt + Hauptteil).",
     "nenhum": "keine",
-    "err_apagar": "Die Beispielnummern konnten nicht aus der Vorlage entfernt werden.",
+    "err_apagar": "Die Beispielnummern konnten nicht aus der Vorlage entfernt werden. Setzen Sie in Canva jede Beispielnummer in ein eigenes Textfeld und exportieren Sie die PDF noch einmal.",
     "aviso_letra_diferente": "⚠ Die Ziffern-PDF verwendet die Schrift „{usada}“, die Vorlage aber „{pedida}“. Prüfen Sie in der Vorschau, ob sie gleich aussehen.",
     "err_img_vazia": "Das Ziffernbild scheint leer zu sein (nichts unterscheidet sich vom Hintergrund).",
     "err_img_simbolos": ("Im Ziffernbild wurden {n} Zeichen statt 10 gefunden.\n\n"
