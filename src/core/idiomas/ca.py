@@ -312,7 +312,7 @@ T = {
     "web_op_nome_ajuda": "Pot ser un sobrenom. Si el deixeu en blanc, apareix «Visitant núm. …».",
     "web_op_aviso_pais": "Només desem el país des d'on s'envia el comentari (mai l'adreça IP), i només el veu el responsable del lloc. Vegeu la Política de privadesa.",
     "web_op_citar": "Podeu citar aquest comentari a la pàgina d'inici i en missatges de difusió",
-    "web_op_citar_ajuda": "Opcional. Citem només el text exacte. Desem aquesta elecció, que només veu el responsable del lloc; la Política de privadesa diu com retirar-la.",
+    "web_op_citar_ajuda": "Opcional. Citem el text exacte, amb el nom i el tipus d'organització que indiqueu. Desem aquesta elecció, que només veu el responsable del lloc; la Política de privadesa diu com retirar-la.",
     "web_op_org": "Tipus d'organització (opcional)",
     "web_op_org_nenhuma": "Prefereixo no dir-ho",
     "web_op_org_escola": "Escola",

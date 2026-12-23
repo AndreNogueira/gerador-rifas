@@ -312,7 +312,7 @@ T = {
     "web_op_nome_ajuda": "Boleh berupa nama panggilan. Jika dikosongkan, tampil «Pengunjung no. …».",
     "web_op_aviso_pais": "Kami hanya menyimpan negara asal komentar (tidak pernah alamat IP), dan hanya pengelola situs yang dapat melihatnya. Lihat Kebijakan privasi.",
     "web_op_citar": "Komentar ini boleh dikutip di halaman utama dan dalam pesan promosi",
-    "web_op_citar_ajuda": "Opsional. Kami hanya mengutip teks persisnya. Pilihan ini kami simpan dan hanya dilihat pengelola situs; Kebijakan privasi menjelaskan cara menariknya.",
+    "web_op_citar_ajuda": "Opsional. Kami mengutip teks persisnya, dengan nama dan jenis organisasi yang Anda sebutkan. Pilihan ini kami simpan dan hanya dilihat pengelola situs; Kebijakan privasi menjelaskan cara menariknya.",
     "web_op_org": "Jenis organisasi (opsional)",
     "web_op_org_nenhuma": "Tidak ingin menyebutkan",
     "web_op_org_escola": "Sekolah",

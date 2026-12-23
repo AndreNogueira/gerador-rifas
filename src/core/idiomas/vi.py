@@ -312,7 +312,7 @@ T = {
     "web_op_nome_ajuda": "Có thể là biệt danh. Nếu để trống, sẽ hiện «Khách số …».",
     "web_op_aviso_pais": "Chúng tôi chỉ lưu quốc gia nơi bình luận được gửi (không bao giờ lưu địa chỉ IP) và chỉ người phụ trách trang xem được. Xem Chính sách quyền riêng tư.",
     "web_op_citar": "Các bạn có thể trích dẫn bình luận này trên trang chủ và trong các thông điệp quảng bá",
-    "web_op_citar_ajuda": "Không bắt buộc. Chúng tôi chỉ trích đúng nguyên văn. Chúng tôi lưu lựa chọn này và chỉ người phụ trách trang thấy; Chính sách quyền riêng tư cho biết cách rút lại.",
+    "web_op_citar_ajuda": "Không bắt buộc. Chúng tôi trích đúng nguyên văn, kèm tên và loại tổ chức bạn cho biết. Chúng tôi lưu lựa chọn này và chỉ người phụ trách trang thấy; Chính sách quyền riêng tư cho biết cách rút lại.",
     "web_op_org": "Loại tổ chức (không bắt buộc)",
     "web_op_org_nenhuma": "Không muốn cho biết",
     "web_op_org_escola": "Trường học",

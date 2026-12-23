@@ -277,7 +277,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
       "Guardamos apenas o país de onde envia o comentário (nunca o endereço IP), e só o responsável do site o vê. Ver a Política de privacidade.",
     web_op_citar: "Podem citar este comentário na página inicial e em mensagens de divulgação",
     web_op_citar_ajuda:
-      "Opcional. Citamos só o texto exato. Guardamos esta escolha, que só o responsável do site vê; a Política de privacidade diz como a retirar.",
+      "Opcional. Citamos o texto exato, com o nome e o tipo de organização que indicar. Guardamos esta escolha, que só o responsável do site vê; a Política de privacidade diz como a retirar.",
     web_op_org: "Tipo de organização (opcional)",
     web_op_org_nenhuma: "Prefiro não dizer",
     web_op_org_escola: "Escola",
