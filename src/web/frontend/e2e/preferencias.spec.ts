@@ -36,7 +36,7 @@ test("preferencias: a língua escolhida leva `/` para a sua; um URL com prefixo 
 
   await escolher(page, "lingua", "pt"); // voltar ao português apaga o cookie
   await expect(page).toHaveURL(/\/tutorial$/);
-  expect(await cookie(page, "rifas_lingua")).toBeUndefined();
+  await expect.poll(() => cookie(page, "rifas_lingua")).toBeUndefined(); // grava-se quando os textos da língua chegam
   await page.goto("/");
   await expect(page).toHaveURL(/127\.0\.0\.1:\d+\/$/);
 });
