@@ -27,6 +27,9 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **API: okno požadavků, klíč idempotence, bezplatné ověření, poukázky a štítky v dávce**.
 - **Stránka představující API** (`/api-publica`, odkaz v patičce), vysvětlující, k čemu slouží, a odkazující na dokumentaci Swagger, kde lze už nyní požádat o klíč.
 - **Moje uložené**: nové tlačítko uloží šablonu, číslice a všechna nastavení pod zvoleným názvem k pozdějšímu použití — vše zůstává jen ve vašem prohlížeči, nikdy na serveru. Lze také požádat o kód (platný 90 dní) pro přenos nastavení (ne souborů) na jiné zařízení.
+- **Klíč k API bez čekání na kohokoli:** kdo o klíč požádá, dostane kód a po schválení si klíč sám vyzvedne, jen jednou. Bez účtu a e-mailu.
+- **Průvodci s autorem a datem:** každý průvodce uvádí, kdo ho napsal a kdy byl aktualizován.
+- **Panel vlastníka:** vygenerované tomboly podle velikosti, roboti počítaní zvlášť a upozornění na neúspěšné generování, i když databáze neběží.
 
 ### Vylepšeno
 - **Tutoriál a Nápověda sloučeny** do jedné sekce.
@@ -40,10 +43,29 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Úvodní stránka s obrázky**: očíslovaný list, pohled na nástroj v každém kroku a návrhy z galerie; kratší texty, správně uvedený limit 30 000 čísel a dobře viditelné tlačítko na konci. Obrázky se zobrazují ve zvoleném jazyce (i ukázkové losy a obrázek viditelný při sdílení odkazu) a přibylo místo pro sdílení na sociálních sítích a zanechání komentáře.
 - **Bez Microsoft Clarity**: web už nepoužívá tento nástroj pro analýzu návštěv, který ukládal cookies třetích stran.
 - **Zárodek losování**: průvodci, nápověda a časté dotazy nyní doporučují veřejnou náhodu drand místo loterie.
+- **Stránky se zobrazí rychleji:** záhlaví je vidět do vteřiny i na pomalé síti a stránky při načítání už neposkakují.
+- **Nainstalovaná aplikace:** otevře rovnou generátor ve zvoleném jazyce a funguje bez sítě hned po první návštěvě.
+- **Nabídka „Vytvořit“ viditelná na noteboocích:** v záhlaví je místo jazyka glóbus s kódem.
+- **Kalkulačka:** výsledky jsou zvýrazněné, rozumí hodnotám jako „1 500“ nebo „2 €“ a upozorní, když nerozumí.
+- **Plakát:** A3 a A2 mají stejné rozvržení jako A4 s velkým písmem a dlouhý nadpis se zalomí na dva řádky.
+- **Upozornění před použitím ukázky:** galerie a plakát se zeptají, než budete pokračovat s ukázkovými texty, pokud ještě nic není napsáno.
+- **Veřejné API:** když dávka selže, denní kvóta se vrátí, a v dokumentaci lze nahrát soubory a najít vysvětlení chyb.
+- **Průvodci pro školy a spolky:** uvádějí limit 30 000 čísel a školní začíná shrnutím kroků.
 
 ### Opraveno
 - **Losy z galerie ve zvoleném jazyce**: „Č.“, „Jméno:“, „Tel.:“ a ukázkový text byly vždy v portugalštině. Písmena „Đ“, „Ď“ a „ď“ se už netisknou jako čtvereček. Jazyku se přizpůsobují i náhledy ve výběru návrhů.
 - **Bezpečnější web**: nové limity pro obrovské soubory a obrázky, poškozená PDF a příliš mnoho požadavků. IP adresy se už neobjevují v protokolech serveru a stránka QR upozorňuje, že zkopírovaný los ukazuje stejný kód.
+- **Dvě tomboly najednou:** každá karta má vlastní úlohu a návrhy se už nemíchají.
+- **Obnovení stránky:** předpona, čísla k přeskočení, název a všechny další volby zůstávají.
+- **Výpadek sítě v půlce:** generování upozorní a samo pokračuje a výpadek už nenechá web prázdný ani nesmaže zadané.
+- **Zprávy bez sítě:** nástroje řeknou, co selhalo, a náhledy se vrátí s připojením.
+- **Upozornění na vypršelou relaci:** vidí ho jen ten, kdo přišel o soubory, a nikdy na stránkách, které nic negenerují.
+- **Losy z galerie:** dlouhý nadpis už není pod číslem a všechny ceny mají stejné písmo, čitelné i při 10.
+- **Čitelnější plakát:** název spolku a volné řádky jsou dobře čitelné ve všech návrzích a bez nadpisu se řekne, co chybí.
+- **Kalendář aktivit:** každý den zabírá jeden zarovnaný řádek a volby používají barvu motivu.
+- **Velké písmo a telefon:** klepnutí do pole na iPhonu už stránku nezvětší a při dvojnásobném písmu není třeba posouvat do stran.
+- **Ovládání klávesnicí:** obrys je v záhlaví dobře vidět ve všech motivech a záhlaví se už nezalamuje na dva řádky.
+- **Záloha:** obsahuje kódy z „Moje uložená nastavení“ a návrhy sdílené odkazem.
 
 ## 3.104.0 — 2026-12-04
 

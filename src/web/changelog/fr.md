@@ -27,6 +27,9 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **API : fenêtre de requêtes, clé d’idempotence, validation sans coût, bons et étiquettes par lot**.
 - **Page de présentation de l'API** (`/api-publica`, liée dans le pied de page), expliquant à quoi elle sert et renvoyant vers la documentation Swagger, où une clé peut déjà être demandée.
 - **Mes sauvegardes** : un nouveau bouton enregistre le modèle, les chiffres et toutes les options sous un nom, pour les réutiliser plus tard — tout reste uniquement dans le navigateur, jamais sur le serveur. Il est aussi possible de demander un code (valable 90 jours) pour transporter les options (pas les fichiers) vers un autre appareil.
+- **Clé d'API sans attendre personne :** la personne qui demande une clé reçoit un code et la récupère elle-même, une seule fois, après approbation. Sans compte ni e-mail.
+- **Guides avec auteur et date :** chaque guide « comment faire » indique qui l'a écrit et quand il a été mis à jour.
+- **Panneau du propriétaire :** tombolas générées par taille, robots comptés à part et alerte quand les générations échouent, même si la base de données est indisponible.
 
 ### Amélioré
 - **Tutoriel et Aide unifiés** en une seule section.
@@ -40,10 +43,29 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Page d'accueil avec des images** : la feuille numérotée, une vue de l'outil à chaque étape et des dessins de la galerie ; textes plus courts, limite de 30 000 numéros correctement indiquée et bouton final bien visible. Les images s'affichent dans la langue choisie (y compris les tickets d'exemple et l'image visible lors du partage du lien), et un espace permet de partager sur les réseaux sociaux et de laisser un commentaire.
 - **Sans Microsoft Clarity** : le site n'utilise plus cet outil d'analyse des visites, qui déposait des cookies tiers.
 - **Graine du tirage** : les guides, l'aide et la FAQ recommandent désormais l'aléa public de drand au lieu de la loterie.
+- **Pages plus rapides :** l'en-tête s'affiche en moins d'une seconde, même sur un réseau lent, et les pages ne sautent plus au chargement.
+- **Application installée :** elle s'ouvre directement sur le générateur, dans la langue choisie, et fonctionne hors ligne dès la première visite.
+- **Menu « Créer » visible sur les portables :** dans l'en-tête, la langue devient un globe avec son code.
+- **Calculateur :** les résultats sont mis en évidence, les valeurs comme « 1 500 » ou « 2 € » sont comprises, et une saisie incomprise est signalée.
+- **Affiche :** en A3 et A2, même composition qu'en A4, avec de grandes lettres, et un titre long passe sur deux lignes.
+- **Alerte avant d'utiliser l'exemple :** la galerie et l'affiche demandent confirmation avant d'utiliser les textes d'exemple quand rien n'a été saisi.
+- **API publique :** le quota du jour est rendu quand un lot échoue, et la documentation permet de charger les fichiers et explique les erreurs.
+- **Guides des écoles et des associations :** ils indiquent la limite de 30 000 numéros, et celui des écoles commence par un résumé des étapes.
 
 ### Corrigé
 - **Tickets de la galerie dans la langue choisie** : « N° », « Nom : », « Tél. : » et le texte d'exemple sortaient toujours en portugais. Les lettres « Đ », « Ď » et « ď » ne s'impriment plus sous forme de carré. Les miniatures du sélecteur de modèles suivent aussi la langue.
 - **Un site plus sûr** : nouvelles limites pour les fichiers et images énormes, les PDF défectueux et les demandes trop nombreuses. Les adresses IP n'apparaissent plus dans les journaux du serveur, et la page du QR prévient qu'un billet copié affiche le même code.
+- **Deux tombolas à la fois :** chaque onglet a son propre travail et les modèles ne se mélangent plus.
+- **Recharger la page :** le préfixe, les numéros à sauter, le nom et toutes les autres options sont conservés.
+- **Réseau coupé en cours de route :** la génération prévient et reprend seule, et une panne ne laisse plus le site vide ni n'efface ce qui était saisi.
+- **Messages hors ligne :** les outils disent ce qui a échoué, et les aperçus reviennent avec la connexion.
+- **Avis de session expirée :** il n'apparaît qu'aux personnes ayant perdu des fichiers, jamais sur les pages qui ne génèrent rien.
+- **Tickets de la galerie :** un titre long ne passe plus sous le numéro, et tous les lots ont les mêmes caractères, lisibles même à 10.
+- **Affiche plus lisible :** le nom de l'association et les lignes libres se lisent bien sur tous les modèles, et sans titre il est indiqué ce qui manque.
+- **Calendrier des activités :** chaque jour occupe une ligne alignée, et les choix prennent la couleur du thème.
+- **Grands caractères et téléphone :** toucher un champ sur iPhone n'agrandit plus la page, et avec un texte doublé il n'y a plus à faire défiler sur les côtés.
+- **Navigation au clavier :** le contour se voit bien dans l'en-tête avec tous les thèmes, et l'en-tête ne passe plus sur deux lignes.
+- **Sauvegarde :** elle inclut les codes de « Mes sauvegardes » et les modèles partagés par lien.
 
 ## 3.104.0 — 2026-12-04
 
