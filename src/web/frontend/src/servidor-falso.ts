@@ -338,11 +338,13 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     mi_sobre: "Acerca de…",
     c1_titulo: "Template (PDF)",
     c1_placeholder: "PDF do Canva",
+    c1_vazio: "Escolha o PDF do template.",
     c1_analisar: "A analisar o template…",
     c2_titulo: "Algarismos (obrigatório)",
     c2_titulo_sem_obrigatorio: "Algarismos",
     c2_placeholder: "PDF, PNG ou JPG",
     c2_analisar: "A analisar os algarismos…",
+    c2_precisa: "✖ Escolha um ficheiro com os algarismos 0–9, na mesma letra dos números do template.",
     c2_ajuda: "Como criar este ficheiro?",
     c3_titulo: "Números",
     c4_titulo: "Destino",
@@ -538,6 +540,8 @@ export class ServidorFalso {
   cartaoVencedorErro = "";
   /** Se preenchido, a ficha de encomenda (B11.6) responde 422 com este texto. */
   fichaErro = "";
+  /** Se preenchido, ir buscar os ficheiros da sessão (para «Os meus guardados») responde 429 com este texto. */
+  ficheirosErro = "";
   valesErro = "";
   /** Se preenchido, as etiquetas numeradas respondem 422 com este texto (pré-visualização e «usar»). */
   numeradasErro = "";
@@ -957,6 +961,18 @@ export class ServidorFalso {
       if (!this.sessoes.get(fm[1])) return this.responder({ detail: "Sessão expirada", tipo: "erro" }, 404);
       if (this.fichaErro) return this.responder({ detail: this.fichaErro, tipo: "aviso" }, 422);
       return Promise.resolve(new Response(new Blob(["%PDF"]), { status: 200 }));
+    }
+
+    const fs = /^\/api\/sessoes\/([^/?]+)\/ficheiro\/(template|algarismos)$/.exec(url);
+    if (fs?.[1]) {
+      if (this.ficheirosErro) return this.responder({ detail: this.ficheirosErro, tipo: "aviso" }, 429);
+      const f = this.sessoes.get(fs[1])?.[fs[2] as "template" | "algarismos"];
+      if (!f) return this.responder({ detail: "Sessão expirada", tipo: "erro" }, 404);
+      if (f.estado !== "ok") return this.responder(null, 204);
+      const cabecalhos = {
+        "Content-Disposition": `attachment; filename="x"; filename*=UTF-8''${encodeURIComponent(f.nome)}`,
+      };
+      return Promise.resolve(new Response(`bytes de ${f.nome}`, { status: 200, headers: cabecalhos }));
     }
 
     const m = /^\/api\/sessoes\/([^/?]+)(?:\/(\w+))?(?:\?.*)?$/.exec(url);

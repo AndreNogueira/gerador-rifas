@@ -3,28 +3,17 @@
 // do plano) leva só as opções para outro aparelho - nunca ficheiros - e precisa de se voltar a carregar o
 // template e os algarismos lá.
 import { useEffect, useRef, useState } from "react";
-import type { Campos } from "./api";
+import type { Campos, Sessao } from "./api";
 import { api, ErroApi, ErroRede } from "./api";
 import { useDialogos } from "./dialogos";
+import type { Formulario } from "./formulario";
 import * as guardados from "./guardados";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
 import { textoDoErro } from "./rede";
 import { useSessao } from "./sessao";
 
-/** Aplica cada opção do guardado ao formulário, campo a campo (`mudar` só aceita um de cada vez). */
-function aplicarOpcoes(o: guardados.OpcoesGuardado, mudar: (c: keyof Campos, v: string) => void) {
-  const c = guardados.camposDasOpcoes(o, {} as Campos); // {} como base: `c` só fica com os campos que o guardado define
-  for (const chave of Object.keys(c) as (keyof Campos)[]) mudar(chave, c[chave]);
-}
-
-export function MeusGuardados({
-  campos,
-  mudar,
-}: {
-  campos: Campos;
-  mudar: (c: keyof Campos, v: string) => void;
-}) {
+export function MeusGuardados({ campos, repor }: { campos: Campos; repor: Formulario["repor"] }) {
   const { t } = useI18n();
   const { aviso, confirmar, perguntar } = useDialogos();
   const s = useSessao();
@@ -71,11 +60,13 @@ export function MeusGuardados({
       ))
     )
       return;
+    const ficheiros = await s.ficheirosDaSessao();
+    if (!ficheiros) return; // já se disse porquê: antes não guardar nada do que guardar sem o template
     const resultado = await guardados.guardar(
       nome,
       guardados.opcoesDosCampos(campos),
-      s.ficheiroTemplateAtual(),
-      s.ficheiroAlgarismosAtual(),
+      ficheiros.template,
+      ficheiros.algarismos,
     );
     if (resultado === "nome_invalido") aviso(t("err_guardado_nome", { max: guardados.MAX_NOME }), "aviso");
     else if (resultado === "limite")
@@ -87,11 +78,17 @@ export function MeusGuardados({
   const usar = async (nome: string) => {
     const g = await guardados.obter(nome);
     if (!g) return;
-    aplicarOpcoes(g.opcoes, mudar);
-    if (g.template) await s.carregarTemplate(g.template);
-    if (g.algarismos) await s.carregarAlgarismos(g.algarismos);
-    if (!g.template && !g.algarismos) aviso(t("web_guardados_sem_ficheiros"), "aviso");
-    fechar();
+    const { opcoes, template, algarismos } = g;
+    // primeiro os ficheiros e só depois as opções: um template novo traz a sua quantidade de algarismos e a folha por omissão
+    const acabar = (sessao: Sessao | null) => {
+      repor(guardados.camposDasOpcoes(opcoes), sessao);
+      if (!template && !algarismos) aviso(t("web_guardados_sem_ficheiros"), "aviso");
+      else if (!template) aviso(t("c1_vazio"), "aviso");
+      else if (!algarismos) aviso(t("c2_precisa").replace("✖ ", ""), "aviso");
+      fechar();
+    };
+    if (template || algarismos) await s.reporFicheiros({ template, algarismos }, acabar);
+    else acabar(s.sessao);
   };
 
   const apagar = async (nome: string) => {
@@ -116,7 +113,7 @@ export function MeusGuardados({
     if (!codigo) return;
     try {
       const { nome, opcoes } = await api.obterCodigoGuardado(codigo);
-      aplicarOpcoes(opcoes as unknown as guardados.OpcoesGuardado, mudar);
+      repor(guardados.camposDasOpcoes(opcoes as unknown as guardados.OpcoesGuardado), s.sessao);
       setCodigoColado("");
       aviso(t("web_guardados_codigo_usado", { nome }), "aviso");
       fechar();

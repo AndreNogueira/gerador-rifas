@@ -12,7 +12,7 @@ import urllib.parse
 from concurrent.futures.process import BrokenProcessPool
 from dataclasses import dataclass, field
 from pathlib import Path
-from typing import Callable
+from typing import Callable, Literal
 
 import core
 from core import entradas, ficha_encomenda, i18n, pedido, saida
@@ -359,6 +359,23 @@ def template_pdf(id_: str, serv: Servico = Depends(service)) -> FileResponse:
     if not (pasta / "template.pdf").is_file():
         raise ErroApi(404, "Sem template", "erro")
     return _inline_pdf(pasta / "template.pdf")
+
+
+@router.get("/{id_}/ficheiro/{qual}", dependencies=[Depends(light)], response_class=FileResponse, responses={204: {"description": "A sessão não tem este ficheiro"}})
+def session_file(id_: str, qual: Literal["template", "algarismos"], serv: Servico = Depends(service)) -> Response:
+    """O template ou os algarismos da propria sessao, tal como la estao, para «Os meus guardados» os guardar no browser de quem os carregou.
+    204 se nao ha nenhum ou se o motor nao o conseguiu ler. Nao fica nada guardado a mais: acabada a sessao, acabam os ficheiros."""
+    s, pasta = _session(serv, id_)
+    if qual == "template":
+        serve, nome = s.info is not None, s.tpl_nome
+    else:
+        serve, nome = s.analise is None or s.analise[0] != "alg", s.alg_nome
+    ficheiro = next(iter(sorted(pasta.glob("template.pdf" if qual == "template" else "algarismos.*"))), None)
+    if ficheiro is None or not serve:
+        return Response(status_code=204, headers={"Cache-Control": "no-store"})
+    tipo = {".pdf": saida.MEDIA_PDF, ".png": "image/png"}.get(ficheiro.suffix, "image/jpeg")
+    return FileResponse(ficheiro, media_type=tipo, headers={"Content-Disposition": _download_header(nome), "Cache-Control": "no-store",
+                                                             "X-Content-Type-Options": "nosniff"})
 
 
 @router.get("/{id_}/previa.pdf")

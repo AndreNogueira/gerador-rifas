@@ -27,7 +27,40 @@ export interface OpcoesGuardado {
   saltar: string;
   cor_serie: string;
   cor_numeros: string;
+  // só nos guardados mais recentes: num antigo, sem eles, estes campos do formulário ficam como estão
+  porfolha?: string;
+  marcas?: string;
+  logo_posicao?: string;
+  logo_tamanho?: string;
+  qr?: string;
+  qr_posicao?: string;
+  qr_tamanho?: string;
+  assinatura?: string;
 }
+
+/** O campo do formulário a que corresponde cada opção. */
+const CAMPO = {
+  nome_saida: "nome",
+  inicio: "inicio",
+  fim: "fim",
+  digitos: "digitos",
+  modo: "modo",
+  por_ficheiro: "max_ficheiro",
+  papel: "papel",
+  margem: "margem",
+  prefixos: "prefixos",
+  saltar: "saltar",
+  cor_serie: "cor_serie",
+  cor_numeros: "cor_numeros",
+  porfolha: "porfolha",
+  marcas: "marcas",
+  logo_posicao: "logo_posicao",
+  logo_tamanho: "logo_tamanho",
+  qr: "qr",
+  qr_posicao: "qr_posicao",
+  qr_tamanho: "qr_tamanho",
+  assinatura: "assinatura",
+} as const satisfies Record<keyof OpcoesGuardado, keyof Campos>;
 
 interface FicheiroGuardado {
   nome: string;
@@ -150,37 +183,17 @@ export async function apagar(nome: string): Promise<void> {
 
 /** As opções de `Campos` que um guardado leva consigo (nunca o template/algarismos: esses vêm à parte). */
 export function opcoesDosCampos(c: Campos): OpcoesGuardado {
-  return {
-    nome_saida: c.nome,
-    inicio: c.inicio,
-    fim: c.fim,
-    digitos: c.digitos,
-    modo: c.modo,
-    por_ficheiro: c.max_ficheiro,
-    papel: c.papel,
-    margem: c.margem,
-    prefixos: c.prefixos,
-    saltar: c.saltar,
-    cor_serie: c.cor_serie,
-    cor_numeros: c.cor_numeros,
-  };
+  return Object.fromEntries(
+    Object.entries(CAMPO).map(([opcao, campo]) => [opcao, c[campo]]),
+  ) as unknown as OpcoesGuardado;
 }
 
-/** `atuais` com as opções do guardado repostas por cima (os campos que este módulo não guarda ficam como estavam). */
-export function camposDasOpcoes(o: OpcoesGuardado, atuais: Campos): Campos {
-  return {
-    ...atuais,
-    nome: o.nome_saida,
-    inicio: o.inicio,
-    fim: o.fim,
-    digitos: o.digitos,
-    modo: o.modo,
-    max_ficheiro: o.por_ficheiro,
-    papel: o.papel,
-    margem: o.margem,
-    prefixos: o.prefixos,
-    saltar: o.saltar,
-    cor_serie: o.cor_serie,
-    cor_numeros: o.cor_numeros,
-  };
+/** Os campos do formulário que o guardado define (e só esses). */
+export function camposDasOpcoes(o: OpcoesGuardado): Partial<Campos> {
+  const campos: Record<string, string> = {};
+  for (const [opcao, campo] of Object.entries(CAMPO)) {
+    const valor: unknown = o[opcao as keyof OpcoesGuardado];
+    if (typeof valor === "string") campos[campo] = valor;
+  }
+  return campos as Partial<Campos>;
 }

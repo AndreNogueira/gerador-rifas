@@ -6,7 +6,7 @@ import { CartaoAlgarismos, CartaoDestino, CartaoNumeros, CartaoTemplate } from "
 import { Donativo } from "./Donativo";
 import { ESPERA_PREVIA_MS, guardarBlob, nomeSeguro } from "./descarga";
 import { useDialogos } from "./dialogos";
-import { ligacaoDosCampos } from "./formulario";
+import { type Formulario, ligacaoDosCampos } from "./formulario";
 import { OutrosGuias } from "./IndiceGuias";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
@@ -22,13 +22,14 @@ interface Props {
   campos: Campos;
   calculo: Calculo | null;
   mudar: (c: keyof Campos, v: string) => void;
+  repor: Formulario["repor"];
   reiniciar: () => void;
   /** O `DONATIVO_URL` do servidor: vazio = nada de donativo. */
   donativoUrl?: string;
 }
 
 /** O ecrã principal: os 4 passos, as ações, o registo e o visor (o mesmo da janela da app Windows). */
-export function Gerador({ campos, calculo, mudar, reiniciar, donativoUrl = "" }: Props) {
+export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl = "" }: Props) {
   const { t } = useI18n();
   const s = useSessao();
   const [expandido, setExpandido] = useState(false);
@@ -93,7 +94,7 @@ export function Gerador({ campos, calculo, mudar, reiniciar, donativoUrl = "" }:
             <Acoes
               campos={campos}
               calculo={calculo}
-              mudar={mudar}
+              repor={repor}
               donativoUrl={donativoUrl}
               aoLimpar={async () => {
                 await s.limpar();
@@ -139,13 +140,13 @@ export function Gerador({ campos, calculo, mudar, reiniciar, donativoUrl = "" }:
 function Acoes({
   campos,
   calculo,
-  mudar,
+  repor,
   donativoUrl,
   aoLimpar,
 }: {
   campos: Campos;
   calculo: Calculo | null;
-  mudar: (c: keyof Campos, v: string) => void;
+  repor: Formulario["repor"];
   donativoUrl: string;
   aoLimpar: () => Promise<void>;
 }) {
@@ -269,7 +270,7 @@ function Acoes({
           <Icone nome="whatsapp" />
           {t("web_msg_comprador_botao")}
         </button>
-        <MeusGuardados campos={campos} mudar={mudar} />
+        <MeusGuardados campos={campos} repor={repor} />
       </div>
       {mostrarMsg && <MensagemComprador />}
       <progress value={progresso} max={1} data-testid="progresso" aria-label={t("gerar")} />

@@ -120,6 +120,14 @@ export interface GuardadoCampos {
   cor_serie: string;
   cor_numeros: string;
   nome_saida: string;
+  porfolha?: string;
+  marcas?: string;
+  logo_posicao?: string;
+  logo_tamanho?: string;
+  qr?: string;
+  qr_posicao?: string;
+  qr_tamanho?: string;
+  assinatura?: string;
 }
 export interface GuardadoCodigo {
   codigo: string;
@@ -512,6 +520,19 @@ async function pedir<T>(metodo: string, url: string, opcoes: Opcoes = {}): Promi
   }
 }
 
+/** O template ou os algarismos que a sessão tem, com o nome que lá têm; `null` se ela não tem nenhum que sirva. */
+async function ficheiroDaSessao(id: string, qual: "template" | "algarismos"): Promise<File | null> {
+  let nome = qual as string;
+  const b = await pedir<Blob | undefined>("GET", `${s(id)}/ficheiro/${qual}`, {
+    bruto: true,
+    aoResponder: (r) => {
+      const codificado = /filename\*=UTF-8''([^;]+)/.exec(r.headers.get("Content-Disposition") ?? "")?.[1];
+      if (codificado) nome = decodeURIComponent(codificado);
+    },
+  });
+  return b ? new File([await b.arrayBuffer()], nome, { type: b.type }) : null;
+}
+
 // O catálogo do preçário pedido antes de a página existir (enquanto o ficheiro `Precario-*.js` ainda vem a caminho): `precarioCatalogo` usa-o
 // uma vez, se for do mesmo mês e da mesma língua.
 let adiantado: { chave: string; pedido: Promise<PrecarioCatalogo> } | null = null;
@@ -643,6 +664,7 @@ export const api = {
     pedir<Calculo>("POST", `${s(id)}/calcular`, { json: campos, sinal }),
   previa: (id: string, campos: Campos) => pedir<Sessao>("POST", `${s(id)}/previa`, { json: campos }),
   gerar: (id: string, campos: Campos) => pedir<Sessao>("POST", `${s(id)}/gerar`, { json: campos }),
+  ficheiroDaSessao,
   trabalho: (id: string, desde: number) => pedir<Trabalho>("GET", `${s(id)}/trabalho?desde=${desde}`),
   cancelar: (id: string) => pedir<Trabalho>("POST", `${s(id)}/cancelar`),
   /** Gera um código novo com estas opções (nunca ficheiros). 422 se o nome é inválido. */

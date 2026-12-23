@@ -240,3 +240,50 @@ def test_a_analise_feita_a_parte_serve_a_previa_seguinte(tmp_path):
         t.aplicar()
     assert trabalhos._preparado(str(a.pasta(s)), "t.pdf", "d.png") is antes
     trabalhos._CACHE.update(chave=None, prep=None)
+
+
+# ------------------------------------------------------------------ devolver a quem os carregou os ficheiros da sua sessao (#328)
+def _ficheiro(c, s, qual):
+    return c.get(f"/api/sessoes/{s}/ficheiro/{qual}")
+
+
+def test_a_sessao_devolve_os_seus_ficheiros_iguais_e_com_o_nome(cliente):
+    s = cliente.post("/api/sessoes").json()["sessao"]
+    for qual in ("template", "algarismos"):
+        r = _ficheiro(cliente, s, qual)
+        assert r.status_code == 204 and r.content == b""
+    _enviar(cliente, s, "template", PDF_MULTI, "Rifa São João.pdf")
+    _enviar(cliente, s, "algarismos", "digitos_exemplo.png", "os meus.png")
+    for qual, ficheiro, tipo, nome in (("template", PDF_MULTI, "application/pdf", "Rifa%20S%C3%A3o%20Jo%C3%A3o.pdf"),
+                                       ("algarismos", "digitos_exemplo.png", "image/png", "os%20meus.png")):
+        r = _ficheiro(cliente, s, qual)
+        assert r.status_code == 200 and r.content == (FX / ficheiro).read_bytes()
+        assert r.headers["content-type"] == tipo and r.headers["cache-control"] == "no-store" and r.headers["x-content-type-options"] == "nosniff"
+        assert r.headers["content-disposition"].startswith("attachment;") and r.headers["content-disposition"].endswith(f"filename*=UTF-8''{nome}")
+
+
+def test_os_ficheiros_da_galeria_tambem_se_devolvem_e_repoem_a_mesma_sessao(cliente):
+    a, b = (cliente.post("/api/sessoes").json()["sessao"] for _ in range(2))
+    assert cliente.post(f"/api/sessoes/{a}/galeria", json={"desenho": "natal"}).json()["pronto"]
+    for qual in ("template", "algarismos"):
+        assert cliente.put(f"/api/sessoes/{b}/{qual}", content=_ficheiro(cliente, a, qual).content).status_code == 200
+    da, db = (cliente.get(f"/api/sessoes/{s}").json() for s in (a, b))
+    assert db["pronto"] and da["info"] == db["info"]
+
+
+def test_ficheiros_so_com_o_id_da_sessao_e_so_os_dois(cliente):
+    s = _pronta(cliente)
+    assert _ficheiro(cliente, "z" * 24, "template").status_code == 404
+    for qual in ("progresso.json", "logotipo", "..%2Ftemplate", "template.pdf"):
+        assert _ficheiro(cliente, s, qual).status_code in (404, 422)
+    cliente.delete(f"/api/sessoes/{s}")
+    assert _ficheiro(cliente, s, "template").status_code == 404
+
+
+def test_um_ficheiro_que_nao_se_leu_nao_se_devolve(cliente):
+    s = cliente.post("/api/sessoes").json()["sessao"]
+    _enviar(cliente, s, "template", "digitos_exemplo.pdf")                     # um PDF sem numeros de exemplo
+    assert _ficheiro(cliente, s, "template").status_code == 204
+    s = _pronta(cliente)
+    cliente.put(f"/api/sessoes/{s}/algarismos", content=b"nada")                # recusados: valem os que la estavam
+    assert _ficheiro(cliente, s, "algarismos").content == (FX / "digitos_exemplo.png").read_bytes()
