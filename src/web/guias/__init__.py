@@ -30,6 +30,8 @@ for _nome in DADOS:
 DADOS["escolas"]["pt-br"]["titulo"] = "Como organizar uma rifa na escola"
 # o mesmo problema: "Exemplo resolvido: a rifa de Natal da escola" nao tem palavra do glossario para trocar
 DADOS["exemplo"]["pt-br"]["titulo"] = "Um caso real de rifa de Natal numa escola"
+# pt explica «talao, tambem chamado canhoto» (#311); no Brasil «talao» ja se troca por «canhoto» e a explicacao repetia a palavra
+DADOS["numerar"]["pt-br"]["passos"] = [(t, x.replace(", também chamado canhoto", "")) for t, x in DADOS["numerar"]["pt-br"]["passos"]]
 N_PASSOS, N_DICAS = 5, 3
 INDICE = "/como-fazer"                                # a pagina que lista todos os guias e liga a cada um (e cada guia liga de volta)
 

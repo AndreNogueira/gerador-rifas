@@ -587,3 +587,26 @@ def test_a_tabela_de_bilhetes_por_folha_tem_os_valores_do_motor(cliente):
         assert html.escape(t["pergunta"]) in html_ and html.escape(t["nota"]) in html_
     assert cliente.get("/api/guia/quantos").json()["tabela"]["linhas"]
     assert cliente.get("/api/guia/escolas").json()["tabela"] is None
+
+
+def test_canhoto_aparece_em_pt_sem_se_repetir_em_pt_br():
+    """#311: o glossario e o guia de numeracao em pt usam tambem «canhoto»; em pt-br (onde «talao» ja e «canhoto») nao se repete."""
+    for caminho in ("/glossario-de-rifas", "/como-numerar-bilhetes-de-rifa"):
+        pt = seo.ROTAS[caminho].corpo("pt")
+        assert "canhoto" in pt and "talão" in pt.lower()
+        br = seo.ROTAS[caminho].corpo("pt-br").lower()
+        assert "canhoto" in br and "talão" not in br
+        assert "canhoto (ou canhoto)" not in br and "canhoto, também chamado canhoto" not in br
+    assert seo.ROTAS["/glossario-de-rifas"].corpo("pt").count("canhoto") == 1
+    assert seo.ROTAS["/como-numerar-bilhetes-de-rifa"].corpo("pt").count("canhoto") == 1
+
+
+def test_a_pagina_inicial_e_os_guias_ligam_ao_llms_txt(cliente):
+    """#311: `<link rel="alternate" type="text/plain" href="/llms.txt">` no cabecalho servido; a data visivel e a dos dados estruturados."""
+    ligacao = '<link rel="alternate" type="text/plain" href="/llms.txt" />'
+    for caminho in ("/", "/en", *guias.CAMINHOS.values()):
+        html_ = cliente.get(caminho).text
+        assert ligacao in html_, caminho
+        if caminho in guias.CAMINHOS.values():
+            data = re.search(r'"dateModified":"([^"]+)"', html_)[1]
+            assert f'<time datetime="{data}">' in html_

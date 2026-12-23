@@ -738,6 +738,7 @@ def header(pagina: Pagina, base: str, lg: str = "pt") -> str:
         f'<meta name="robots" content="{robots}" />',
     ]
     if pagina.indexavel:
+        linhas.append('<link rel="alternate" type="text/plain" href="/llms.txt" />')   # quem le a pagina chega ao resumo para IA (#311)
         linhas.append(f'<link rel="canonical" href="{_e(url)}" />')
         linhas += [f'<link rel="alternate" hreflang="{i18n.bcp47(outra)}" href="{_e(_url(base, pagina.caminho, outra))}" />' for outra in i18n.LINGUAS]
         linhas.append(f'<link rel="alternate" hreflang="x-default" href="{_e(_url(base, pagina.caminho, "pt"))}" />')

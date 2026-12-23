@@ -11,7 +11,7 @@ DADOS: dict[str, dict] = {
         "intro": "Os termos que aparecem no gerador e nos guias, explicados em linguagem simples — para quem nunca organizou uma rifa.",
         "termos": [
             ("Série (e prefixo)", "Um grupo de bilhetes com números próprios, identificado por um prefixo de letras antes do número (A-0001, B-0001…). Serve para dar a cada vendedor o seu bloco, sem que dois vendedores tenham nunca o mesmo número, e pode ter uma cor diferente por série."),
-            ("Talão", "A parte do bilhete que fica com quem vende, normalmente a meio ou no canto, com o mesmo número do bilhete que fica com o comprador. Serve para controlar quem comprou o quê."),
+            ("Talão (ou canhoto)", "A parte do bilhete que fica com quem vende, normalmente a meio ou no canto, com o mesmo número do bilhete que fica com o comprador. Serve para controlar quem comprou o quê."),
             ("Sangria", "A impressão até à borda do papel, sem margem branca à volta do bilhete, para o desenho ocupar a folha toda. O oposto são as marcas de corte, que deixam sempre uma margem mínima."),
             ("Folha de controlo", "Um PDF à parte (não um bilhete), para descarregar depois de gerar os bilhetes: uma lista para anotar à mão quem levou cada bloco de números e quanto dinheiro entregou."),
             ("Sorteio verificável", "Um sorteio com uma fórmula pública: qualquer pessoa pode repetir os mesmos cálculos a partir dos números em jogo e da semente, e chegar ao mesmo resultado."),
@@ -536,6 +536,8 @@ DADOS: dict[str, dict] = {
     },
 }
 DADOS["pt-br"] = _ptbr.derivar_tudo(DADOS["pt"])      # o portugues do Brasil deriva-se do de Portugal (core/ptbr.py)
+# em pt «Talão (ou canhoto)» (#311); no Brasil «talão» ja se troca por «canhoto» e ficava «Canhoto (ou canhoto)»
+DADOS["pt-br"]["termos"] = [("Canhoto" if t.startswith("Canhoto (ou ") else t, x) for t, x in DADOS["pt-br"]["termos"]]
 
 
 def dados(lingua: str = "pt") -> dict:
