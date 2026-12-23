@@ -18,7 +18,7 @@ import {
 import { guardarBlob, useUmPedidoPorBotao } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { useI18n } from "./i18n";
-import { Back } from "./paginas";
+import { Back, LigacaoParaRifas } from "./paginas";
 import { erroDeConteudo, textoDoErro, useTentarDeNovo } from "./rede";
 import { SeletorData } from "./SeletorData";
 
@@ -163,7 +163,7 @@ export function CalendarioAtividades() {
         <h1>{t("web_calendario_titulo")}</h1>
         <p className="texto-longo">{t("web_calendario_intro")}</p>
         <p>
-          <Back />
+          <Back /> <LigacaoParaRifas />
         </p>
       </article>
       <div className="precario-grelha">

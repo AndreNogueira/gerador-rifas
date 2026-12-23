@@ -494,6 +494,11 @@ export function Sorteio({ qr }: { qr: boolean }) {
             {t("web_lp_ver_guia")}
           </Ligacao>
         </p>
+        <p>
+          <Ligacao para="/criar" data-testid="sorteio-criar">
+            {t("web_sorteio_criar")}
+          </Ligacao>
+        </p>
         <Back />
       </section>
       <SorteioTexto />

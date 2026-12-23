@@ -30,9 +30,6 @@ export function SorteioTexto() {
       <p>
         <Ligacao para="/sorteio-de-rifa-verificavel">{t("web_lp_ver_guia")}</Ligacao>
       </p>
-      <p>
-        <Ligacao para="/criar">{t("web_lp_cta")}</Ligacao>
-      </p>
     </section>
   );
 }

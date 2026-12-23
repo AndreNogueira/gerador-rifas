@@ -39,6 +39,16 @@ export function Back() {
   );
 }
 
+/** As outras ferramentas da festa chamam quem também tem rifa ao gerador (#281; o mesmo que `seo._raffle_link`). */
+export function LigacaoParaRifas() {
+  const { t } = useI18n();
+  return (
+    <Ligacao para="/criar" className="guia-ligacoes">
+      {t("web_festa_rifa")}
+    </Ligacao>
+  );
+}
+
 /** O tutorial passo a passo (os mesmos tópicos da app Windows), com «Anterior»/«Seguinte» e o tópico em `?p=`. */
 export function Tutorial() {
   const { t } = useI18n();

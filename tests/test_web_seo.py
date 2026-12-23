@@ -713,3 +713,18 @@ def test_o_sorteio_diz_o_que_faz_no_titulo_e_no_texto(lg):
 def test_o_cartaz_procura_se_como_cartaz_para_imprimir(lg):
     titulo = seo.ROTAS["/cartaz"].titulo(lg)
     assert len(titulo) <= 60 and f"<h1>{html.escape(i18n.traduzir('web_cartaz_h1', lg))}</h1>" in seo.ROTAS["/cartaz"].corpo(lg)
+
+
+@pytest.mark.parametrize("lg", ["pt", "pt-br", "en", "de"])
+def test_as_ferramentas_ligam_ao_gerador_no_html_inicial(lg):
+    """#281."""
+    criar = f'<a href="{seo.caminho_na_lingua("/criar", lg)}">'
+    for caminho in ("/sorteio", "/precario", "/calendario-de-atividades", "/cartaz", "/calculadora-de-rifa"):
+        assert criar in seo.ROTAS[caminho].corpo(lg), caminho
+    inicial = seo.ROTAS["/"].corpo(lg)
+    assert html.escape(i18n.traduzir("web_lp_ferramentas_titulo", lg)) in inicial
+    for caminho in ("/precario", "/cartaz", "/calendario-de-atividades", "/calculadora-de-rifa", "/sorteio"):
+        assert f'<a href="{seo.caminho_na_lingua(caminho, lg)}">' in inicial, caminho
+    for guia in ("quantos", "exemplo"):
+        corpo = seo.ROTAS[guias.CAMINHOS[guia]].corpo(lg)
+        assert f'<a href="{seo.caminho_na_lingua("/calculadora-de-rifa", lg)}">' in corpo, guia

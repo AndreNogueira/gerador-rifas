@@ -53,6 +53,10 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_cor_serie: "Uma cor para cada série",
     web_marcas: "Marcas de corte",
     web_sorteio: "Sorteio",
+    web_calc_criar: "Criar {n} bilhetes numerados",
+    web_sorteio_criar: "Ainda não tem bilhetes? Crie-os aqui.",
+    web_festa_rifa: "A festa também tem rifa? Crie os bilhetes numerados.",
+    web_lp_ferramentas_titulo: "Para o resto da festa",
     web_sorteio_h1: "Sorteio online de números de rifa",
     web_sorteio_para_t: "Para que serve",
     web_sorteio_para:

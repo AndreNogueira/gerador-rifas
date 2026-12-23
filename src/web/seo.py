@@ -187,6 +187,21 @@ def _share_image(lg: str) -> str:
     return f"/landing/partilha-{lg}.jpg"
 
 
+# «Para o resto da festa» na página inicial (#281): as mesmas ligações que `Landing.tsx`
+_PARTY_TOOLS = (("/precario", "web_precario_titulo"), ("/cartaz", "web_cartaz_titulo"), ("/calendario-de-atividades", "web_calendario_titulo"),
+                ("/calculadora-de-rifa", "web_calculadora"), ("/sorteio", "web_sorteio"))
+
+
+def _party_tools_html(lg: str) -> str:
+    itens = "".join(f'<li><a href="{_escaped_path(lg, c)}">{html.escape(_page_name(chave)(lg))}</a></li>' for c, chave in _PARTY_TOOLS)
+    return f"<section><h2>{html.escape(i18n.traduzir('web_lp_ferramentas_titulo', lg))}</h2><ul>{itens}</ul></section>"
+
+
+def _raffle_link(lg: str, chave: str = "web_festa_rifa") -> str:
+    """A ligação das outras ferramentas para o gerador (#281)."""
+    return f'<p><a href="{_escaped_path(lg, "/criar")}">{html.escape(i18n.traduzir(chave, lg))}</a></p>'
+
+
 def _body_landing(lg: str) -> str:
     """O corpo de `/` (B5b, reforçado nas issues #223/#228): a página inicial explicativa — introdução, «como funciona»
     em 3 passos, destaques, casos de uso (ligados aos guias reais de `guias.PARA_PUBLICOS`), um resumo da FAQ e um
@@ -216,6 +231,7 @@ def _body_landing(lg: str) -> str:
         f"<section><h2>{_t('web_lp_galeria_titulo')}</h2><p>{_t('web_lp_galeria_texto')}</p></section>"
         f"<section><h2>{_t('web_lp_destaques_titulo')}</h2><p>{_t('web_lp_destaques_subtitulo')}</p><ul>{destaques}</ul></section>"
         f"<section><h2>{_t('web_lp_casos_titulo')}</h2><p>{_t('web_lp_casos_subtitulo')}</p><ul>{casos}</ul></section>"
+        f"{_party_tools_html(lg)}"
         f'<section><h2>{_t("web_faq")}</h2><ul>{faq_itens}</ul>'
         f'<p><a href="{_escaped_path(lg, "/perguntas-frequentes")}">{_t("web_lp_faq_ver_todas")}</a></p></section>'
         f"<section><h2>{_t('web_lp_cta_final_titulo')}</h2><p>{_t('web_lp_cta_final_texto')}</p>{cta}</section>"
@@ -336,7 +352,7 @@ def _body_draw(lg: str) -> str:
             f"{seccao('para')}<section><h2>{t('web_sorteio_passos_t')}</h2><ol>{passos}</ol></section>{seccao('codigo')}"
             f"{seccao('vendidos')}{seccao('legal', _draw_link(lg, '/perguntas-frequentes#autorizacao', i18n.traduzir('web_faq', lg)))}"
             f"{seccao('conferir', _draw_link(lg, guias.CAMINHOS['sorteio'], guias.guia('sorteio', lg)['titulo']))}"
-            f"{_draw_link(lg, '/criar', i18n.traduzir('web_lp_cta', lg))}{_back_link(lg)}")
+            f"{_raffle_link(lg, 'web_sorteio_criar')}{_back_link(lg)}")
 
 
 def _body_feedback(chave: str) -> Callable[[str], str]:
@@ -351,7 +367,7 @@ def _body_price_list(lg: str) -> str:
     guia = guias.CAMINHOS["precario"]
     return (f"<h1>{html.escape(i18n.traduzir('web_precario_titulo', lg))}</h1><p>{html.escape(i18n.traduzir('web_precario_intro', lg))}</p>"
             f"<p>{html.escape(texto('d_precario', lg))}</p><p>{html.escape(_feature_text('precario', lg))}</p>"
-            f"<p><a href=\"{_escaped_path(lg, guia)}\">{html.escape(guias.guia('precario', lg)['titulo'])}</a></p>{_back_link(lg)}")
+            f"<p><a href=\"{_escaped_path(lg, guia)}\">{html.escape(guias.guia('precario', lg)['titulo'])}</a></p>{_raffle_link(lg)}{_back_link(lg)}")
 
 
 def _body_editor(lg: str) -> str:
@@ -363,19 +379,19 @@ def _body_calculator(lg: str) -> str:
     """A calculadora de rentabilidade e, logo a seguir (B11.1), a reconciliacao de vendas em numerario (`/calculadora-de-rifa`):
     aritmetica pura no browser, sem sessao nem template."""
     return (f"<h1>{html.escape(_page_name('web_calculadora')(lg))}</h1><p>{html.escape(texto('d_calculadora', lg))}</p>"
-            f"<p>{html.escape(_feature_text('calculadora', lg))}</p><p>{html.escape(_feature_text('reconciliar', lg))}</p>{_back_link(lg)}")
+            f"<p>{html.escape(_feature_text('calculadora', lg))}</p><p>{html.escape(_feature_text('reconciliar', lg))}</p>{_raffle_link(lg, 'web_lp_cta')}{_back_link(lg)}")
 
 
 def _body_calendar(lg: str) -> str:
     """O calendário de atividades (`/calendario-de-atividades`, B7): o título, a introdução, a descrição e o texto do tutorial (o resto desenha-o o React)."""
     return (f"<h1>{html.escape(_page_name('web_calendario_titulo')(lg))}</h1><p>{html.escape(i18n.traduzir('web_calendario_intro', lg))}</p>"
-            f"<p>{html.escape(texto('d_calendario', lg))}</p><p>{html.escape(_feature_text('calendario', lg))}</p>{_back_link(lg)}")
+            f"<p>{html.escape(texto('d_calendario', lg))}</p><p>{html.escape(_feature_text('calendario', lg))}</p>{_raffle_link(lg)}{_back_link(lg)}")
 
 
 def _body_cartaz(lg: str) -> str:
     """O cartaz da festa (`/cartaz`, B10): o título, a introdução, a descrição e o texto do tutorial (o resto desenha-o o React)."""
     return (f"<h1>{html.escape(_page_name('web_cartaz_h1')(lg))}</h1><p>{html.escape(i18n.traduzir('web_cartaz_intro', lg))}</p>"
-            f"<p>{html.escape(texto('d_cartaz', lg))}</p><p>{html.escape(_feature_text('cartaz', lg))}</p>{_back_link(lg)}")
+            f"<p>{html.escape(texto('d_cartaz', lg))}</p><p>{html.escape(_feature_text('cartaz', lg))}</p>{_raffle_link(lg)}{_back_link(lg)}")
 
 
 def _guide_list(lg: str, menos: str = "") -> str:
@@ -394,7 +410,8 @@ _GUIDE_TOOL: dict[str, tuple[str, str]] = {
 
 def _tool_link(nome: str, lg: str) -> str:
     caminho, chave = _GUIDE_TOOL.get(nome, ("/criar", "web_lp_cta"))
-    return f'<p><a href="{_escaped_path(lg, caminho)}">{html.escape(i18n.traduzir(chave, lg))}</a></p>'
+    ligacoes = [(caminho, chave)] + ([("/calculadora-de-rifa", "web_calculadora")] if nome in ("quantos", "exemplo") else [])
+    return "".join(f'<p><a href="{_escaped_path(lg, c)}">{html.escape(i18n.traduzir(k, lg))}</a></p>' for c, k in ligacoes)
 
 
 def _draw_method(g: dict, lg: str) -> str:
