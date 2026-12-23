@@ -91,3 +91,27 @@ for (const [largura, tatil, caminho, nome] of [
     expect(await geometria(page)).toEqual(casca);
     await contexto.close();
   });
+
+test("carregamento: sem o ficheiro do preçário o cabeçalho fica e o botão recupera a página", async ({
+  browser,
+}) => {
+  const contexto = await browser.newContext({
+    viewport: { width: 390, height: 844 },
+    isMobile: true,
+    hasTouch: true,
+    serviceWorkers: "block",
+  });
+  const page = await contexto.newPage();
+  let cortado = true;
+  const cortar = (padrao: RegExp) =>
+    page.route(padrao, (rota) => (cortado ? rota.abort() : rota.continue()));
+  await cortar(/\/assets\/Precario-/);
+  await cortar(/\/health$/);
+  await page.goto("/precario");
+  await expect(page.getByTestId("falha-da-pagina")).toContainText("Não foi possível falar com o servidor");
+  await expect(page.getByTestId("nav-burger")).toBeVisible();
+  cortado = false;
+  await page.getByTestId("tentar-de-novo").click();
+  await expect(page.getByTestId("precario-ocasiao")).toBeVisible();
+  await contexto.close();
+});

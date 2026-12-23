@@ -536,6 +536,7 @@ T = {
     "tut_f_numeradas_b": "Perlu label dengan nomor berbeda di masing-masing (inventaris, nomor antrean, penitipan, stiker)? Pilih ukuran yang disarankan atau ketik ukuran Anda sendiri dalam milimeter, gaya (bingkai, pita, atau polos), judul, dan baris bawah: nomor ada di tengah, sebesar yang muat. Saat digunakan, generator menomorinya seperti tiket (seri, nomor yang dilewati, QR) dan mengisi tiap lembar dengan label sebanyak yang muat. Anda juga bisa mengunggah template sendiri dengan 0001 sekali. {onde}",
     "web_404_titulo": "Halaman tidak ditemukan",
     "web_404_texto": "Halaman ini tidak ada, atau tautannya salah.",
+    "web_tentar_de_novo": "Coba lagi",
     "web_calculadora": "Kalkulator undian",
     "web_calculadora_intro": "Hitung keuntungan undian sebelum menentukan harga tiket: biaya hadiah, biaya lain, dan berapa tiket yang Anda perkirakan akan terjual.",
     "web_calc_custo_premios": "Biaya hadiah",

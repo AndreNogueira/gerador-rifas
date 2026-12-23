@@ -443,7 +443,7 @@ export class ErroApi extends Error {
   }
 }
 
-/** Nao houve resposta (sem rede, servidor a reiniciar). */
+/** Não houve resposta do nosso servidor: sem rede, a reiniciar, ou respondeu outro por ele (um 502 do proxy, sem o nosso JSON). */
 export class ErroRede extends Error {}
 
 let linguaAtual = "";
@@ -488,7 +488,7 @@ async function pedir<T>(metodo: string, url: string, opcoes: Opcoes = {}): Promi
     throw new ErroRede();
   }
   if (!r.ok) {
-    let detalhe = r.statusText;
+    let detalhe = "";
     let tipo: "aviso" | "erro" = "erro";
     try {
       const d = (await r.json()) as { detail?: unknown; tipo?: "aviso" | "erro" };
@@ -497,12 +497,17 @@ async function pedir<T>(metodo: string, url: string, opcoes: Opcoes = {}): Promi
     } catch {
       /* resposta sem JSON (p.ex. um erro do proxy) */
     }
+    if (!detalhe) throw new ErroRede(); // sem texto do servidor não há nada de útil para mostrar («Bad Gateway», ou vazio em HTTP/2)
     throw new ErroApi(r.status, detalhe, tipo);
   }
   opcoes.aoResponder?.(r);
   if (r.status === 204) return undefined as T;
-  if (opcoes.bruto) return (await r.blob()) as T;
-  return (await r.json()) as T;
+  try {
+    return (opcoes.bruto ? await r.blob() : await r.json()) as T;
+  } catch (e) {
+    if (e instanceof DOMException && e.name === "AbortError") throw e;
+    throw new ErroRede(); // a ligação caiu a meio do corpo
+  }
 }
 
 const s = (id: string) => `/api/sessoes/${encodeURIComponent(id)}`;
