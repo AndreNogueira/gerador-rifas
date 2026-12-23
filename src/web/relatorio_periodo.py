@@ -16,8 +16,10 @@ from datetime import date, datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from . import config, email_envio
+from .historico import soma_do_historico
+from .metricas import RAZOES, razao
 from .relatorio import (DEPOIS_DAS, DESTAQUES, ESPERA_APOS_FALHA_S, MESES, EstadoRelatorio, ErroRelatorio, _num, _variacao, assunto, ativo, em_html,
-                        em_texto, log, miniatura)
+                        dias_por_barra, em_texto, log, miniatura_do_periodo)
 
 TIPOS = ("dia", "semana", "mes")
 
@@ -84,8 +86,11 @@ def montar_periodo(historico, metricas, extras, tipo: str, ini: date, fim: date,
         raise ErroRelatorio("sem_dados")
     meta = metricas.evolucao(1, 0, extras)["paineis"]
 
+    de_linhas = {p["id"] for p in meta if p["tipo"] == "linhas"}
+
     def valores(painel: str, serie: str, lista: list[str]) -> list[float | None]:
-        return [linhas[d].get(painel, {}).get(serie, 0) if d in linhas else None for d in lista]
+        em_falta = None if painel in de_linhas else 0                  # um tempo ou uma percentagem que não está gravado é «sem dados», não zero
+        return [linhas[d].get(painel, {}).get(serie, em_falta) if d in linhas else None for d in lista]
 
     grupos: dict[str, list[dict]] = {}
     inativos: list[str] = []
@@ -97,10 +102,13 @@ def montar_periodo(historico, metricas, extras, tipo: str, ini: date, fim: date,
         for nome in sorted(nomes, key=lambda n: -sum(v or 0 for v in valores(p["id"], n, dias))):
             como = como_de.get(nome, p["agregado"])
             v, a = valores(p["id"], nome, dias), valores(p["id"], nome, dias_ant)
-            valor, antes = _agregar(v, como), _agregar(a, como)
+            if (p["id"], nome) in RAZOES:
+                valor, antes = (razao(p["id"], nome, soma_do_historico(linhas, x)) for x in (dias, dias_ant))
+            else:
+                valor, antes = _agregar(v, como), _agregar(a, como)
             totais[(p["id"], nome)] = (valor, antes)
             if valor or antes:
-                series.append({"nome": nome, "valor": valor, "media": antes, "variacao": _variacao(valor, antes), "miniatura": miniatura(v), "ativa": True})
+                series.append({"nome": nome, "valor": valor, "media": antes, "variacao": _variacao(valor, antes), "miniatura": miniatura_do_periodo(v, como), "ativa": True})
         if series:
             grupos.setdefault(p["grupo"], []).append({"titulo": p["titulo"], "unidade": p["unidade"], "series": series})
         else:
@@ -122,11 +130,12 @@ def montar_periodo(historico, metricas, extras, tipo: str, ini: date, fim: date,
     if falhas:
         avisos.append(("aviso", f"{_num(falhas)} gerações falharam neste período."))
     titulo, curto = titulos(tipo, ini, fim)
+    barra = dias_por_barra(len(dias))
     nome_ant = "semana anterior" if tipo == "semana" else "mês anterior"
     return {"dia": fim, "dias_lista": dias, "grupos": grupos, "inativos": inativos, "destaques": destaques, "alertas": avisos, "fuso": fuso.key,
             "nome": "resumo semanal" if tipo == "semana" else "resumo mensal", "titulo": titulo, "curto": curto,
             "colunas": ("Período", "Anterior", "Variação", f"{len(dias)} dias"),
-            "legenda": f"Contagens somadas no período; «Anterior» é a {nome_ant}. Médias e picos (CPU, memória, tempos) são a média e o pico dos dias. A miniatura mostra cada dia do período."}
+            "legenda": f"Contagens somadas no período; «Anterior» é a {nome_ant}. Médias e picos (CPU, memória, tempos) são a média e o pico dos dias. " + ("A miniatura mostra cada dia do período." if barra == 1 else f"Cada barra da miniatura junta {barra} dias (a média por dia, ou o pico).")}
 
 
 def construir_periodo(historico, metricas, extras, tipo: str, ini: date, fim: date, fuso: ZoneInfo) -> dict:

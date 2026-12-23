@@ -6,8 +6,8 @@ COMO FUNCIONA
    Por isso um arranque ou uma atualização a meio da noite não o duplica, e se o serviço estava a dormir à meia-noite o relatório sai assim que acorda.
    Se o envio falha, a reserva desfaz-se e tenta-se outra vez daí a uma hora.
  - O relatório usa a mesma vista da «Evolução diária» (`Metricas.evolucao`, com uma janela que acaba no fim desse dia): o dia, a média dos 7 dias anteriores, a
-   variação e uma miniatura dos 8 dias de cada série. O e-mail é só HTML em tabelas com estilos «inline» (o Gmail ignora `<style>`, SVG e scripts) e traz também
-   a versão em texto simples.
+   variação e uma miniatura dos 8 dias de cada série. O e-mail é só HTML em tabelas com estilos «inline» (o Gmail ignora `<style>`, SVG e scripts), por isso sem
+   *media queries*: a mesma disposição tem de caber num telemóvel de 360 px (dois quadros por linha, a miniatura por baixo do nome). Traz também a versão em texto simples.
  - Dias de mudança de hora (março e outubro): a janela fica uma hora desfasada nesse dia. Aceita-se.
 
 PRIVACIDADE: só os agregados do painel (contagens e códigos de país de duas letras). Nunca IPs, nomes, ficheiros, o texto dos comentários nem textos de erro.
@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import html
 import logging
+import re
 import time
 import urllib.request
 from dataclasses import dataclass, field
@@ -26,6 +27,7 @@ from zoneinfo import ZoneInfo
 
 from . import config, email_envio
 from .bd_simples import BaseSql
+from .metricas import RAZOES, razao, soma_dos_paineis
 from .objetivos import avaliar as avaliar_objetivos
 
 log = logging.getLogger("rifas.relatorio")
@@ -36,12 +38,13 @@ ESPERA_APOS_FALHA_S = 3600.0
 MEMORIA_AVISO_MB = 400               # o Render gratuito tem 512 MB
 LATENCIA_AVISO_MS = 1500
 BARRAS = "▁▂▃▄▅▆▇█"
+BARRAS_MAX = 10                       # as barras de uma miniatura: um mês com uma por dia não cabia num telemóvel
 MESES = ("janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro")
 SEMANA = ("segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo")
 
 # (painel, série ou None = a soma das séries, rótulo): os números grandes do topo
 DESTAQUES = (
-    ("sessoes", None, "Sessões"), ("geracoes", None, "Gerações pedidas"), ("numeros", None, "Números gerados"), ("descargas", None, "Descargas"),
+    ("sessoes", "Sessões", "Sessões"), ("geracoes", None, "Gerações pedidas"), ("numeros", None, "Números gerados"), ("descargas", None, "Descargas"),
     ("paginas_vistas", "Pessoas", "Páginas vistas (pessoas)"), ("comentarios", None, "Comentários"), ("problemas", None, "Problemas reportados"),
     ("pedidos", "Erros do servidor (5xx)", "Erros 5xx"),
 )
@@ -138,6 +141,18 @@ def miniatura(valores: list[float | None]) -> str:
     return "".join("·" if v is None else BARRAS[min(len(BARRAS) - 1, round(v / topo * (len(BARRAS) - 1)))] for v in valores)
 
 
+def dias_por_barra(n: int) -> int:
+    """Quantos dias junta cada barra da miniatura de um período de `n` dias (1 até `BARRAS_MAX` dias)."""
+    return -(-n // BARRAS_MAX)
+
+
+def miniatura_do_periodo(valores: list[float | None], como: str = "soma") -> str:
+    """A miniatura com `BARRAS_MAX` barras no máximo: cada uma é a média por dia do seu bloco (o último pode ser mais curto) ou, nos picos, o máximo."""
+    passo = dias_por_barra(len(valores))
+    blocos = [[v for v in valores[i:i + passo] if v is not None] for i in range(0, len(valores), passo)]
+    return miniatura([None if not b else max(b) if como == "max" else sum(b) / len(b) for b in blocos])
+
+
 # Todos os códigos ISO 3166-1 alfa-2 (países e territórios), em português (pt-PT): nenhum fica só com o código (como já faz o
 # `Intl.DisplayNames` do frontend em `Admin.tsx`). "EU" não é ISO mas a rede do alojamento usa-o por vezes para tráfego pan-europeu.
 PAISES = {
@@ -185,11 +200,12 @@ PAISES = {
 }
 
 
-def _serie(s: dict, pais: bool = False) -> dict:
+def _serie(s: dict, pais: bool = False, media_certa: float | None = None) -> dict:
+    """`media_certa`: a dos dias anteriores, quando não é a média simples (as percentagens: `metricas.RAZOES`)."""
     valores = s["valores"]
     ontem = valores[-1]
     antes = [v for v in valores[:-1] if v is not None]
-    media = sum(antes) / len(antes) if antes else None
+    media = media_certa if media_certa is not None else sum(antes) / len(antes) if antes else None
     nome = s["nome"]
     if pais and nome in PAISES:
         nome = PAISES[nome] if nome == "??" else f"{PAISES[nome]} ({nome})"
@@ -242,7 +258,7 @@ def alertas(ev: dict, paineis: dict[str, dict], dia: date, inicio_ts: int) -> li
     novas = [v["versao"] for v in ev.get("versoes", []) if v["dia"] == dia.isoformat()]
     if novas:
         saida.append(("info", f"{'Chegou a versão' if len(novas) == 1 else 'Chegaram as versões'} {', '.join(novas)} neste dia."))
-    if hoje("sessoes") == 0:
+    if hoje("sessoes", "Sessões") == 0:
         saida.append(("info", "Ninguém abriu o gerador neste dia."))
     return saida
 
@@ -275,10 +291,11 @@ def montar(metricas, extras, dia: date, fuso: ZoneInfo, objetivos: dict | None =
     if ev["dias_lista"][-1] != dia.isoformat():
         raise ErroRelatorio("janela")
     paineis = {p["id"]: p for p in ev["paineis"]}
+    anteriores = soma_dos_paineis(ev["paineis"], slice(None, -1))
     grupos: dict[str, list[dict]] = {}
     inativos: list[str] = []
     for p in ev["paineis"]:
-        series = [_serie(s, p.get("rotulos") == "pais") for s in p["series"]]
+        series = [_serie(s, p.get("rotulos") == "pais", razao(p["id"], s["nome"], anteriores) if (p["id"], s["nome"]) in RAZOES else None) for s in p["series"]]
         if not any(s["ativa"] for s in series):
             inativos.append(p["titulo"])
             continue
@@ -315,7 +332,7 @@ def em_texto(d: dict, link: str = "") -> str:
         linhas += ["ATENÇÃO", *[f"  {'!' if n == 'aviso' else '-'} {t}" for n, t in d["alertas"]], ""]
     linhas += [f"EM RESUMO ({d['colunas'][0].lower()} · {d['colunas'][1].lower()})"]
     for x in d["destaques"]:
-        linhas.append(f"  {x['rotulo']}: {_num(x['valor'], x['unidade'])} · média {_num(x['media'], x['unidade'])} · {_junta(x['variacao'])}")
+        linhas.append(f"  {x['rotulo']}: {_num(x['valor'], x['unidade'])} · {d['colunas'][1].lower()} {_num(x['media'], x['unidade'])} · {_junta(x['variacao'])}")
     if d.get("objetivos"):
         linhas += ["", "OBJETIVOS DO DIA"] + [f"  {'✔' if o['atingido'] else '✘'} {o['rotulo']}: {_num(o['ontem'])} de {_num(o['meta'])} ({o['pct']} %) · média 7 d {_num(o['media7'])} · "
                                               f"{o['dias_cumpridos']}/{o['dias']} dias cumpridos" for o in d["objetivos"]]
@@ -324,7 +341,7 @@ def em_texto(d: dict, link: str = "") -> str:
         for p in paineis:
             linhas.append(f"  {p['titulo']}")
             for s in p["series"]:
-                linhas.append(f"    {s['nome']}: {_num(s['valor'], p['unidade'])} (média {_num(s['media'], p['unidade'])}, {_junta(s['variacao'])}) {s['miniatura']}")
+                linhas.append(f"    {s['nome']}: {_num(s['valor'], p['unidade'])} ({d['colunas'][1].lower()} {_num(s['media'], p['unidade'])}, {_junta(s['variacao'])}) {s['miniatura']}")
     if d["inativos"]:
         linhas += ["", "Sem atividade: " + ", ".join(d["inativos"]) + "."]
     linhas += ["", f"Dias do fuso {d['fuso']}. Só contagens: nunca IPs, nomes, ficheiros nem textos."]
@@ -334,6 +351,18 @@ def em_texto(d: dict, link: str = "") -> str:
 
 
 _E = html.escape
+
+
+def _H(texto: str) -> str:
+    """O texto escapado para o HTML, com espaços não separáveis nos milhares: um número nunca se parte em duas linhas."""
+    return re.sub(r"(?<=\d) (?=\d{3}(?!\d))", "\u00a0", _E(texto))
+
+
+def _nome_repete_o_titulo(nome: str, titulo: str) -> bool:
+    """«Números gerados» / «Números»: escrever os dois não diz mais nada. (Um código curto, como «pt», nunca se omite.)"""
+    return len(nome) > 3 and re.search(rf"(?<!\w){re.escape(nome)}(?!\w)", titulo, re.I) is not None
+
+
 _FONTE = "font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif"
 _CINZA, _TINTA, _LINHA, _MARCA = "#5b6472", "#1d2430", "#e3e6ec", "#7a1fa2"
 
@@ -360,58 +389,56 @@ def envelope(titulo_pequeno: str, titulo_grande: str, corpo: str) -> str:
 
 def em_html(d: dict, link: str = "") -> str:
     def variacao(v: tuple[str, str]) -> str:
-        return _E(_junta(v))
+        return _H(_junta(v))
 
     p: list[str] = []
     if d["alertas"]:
-        p.append("<tr><td style='padding:16px 24px 0'>")
+        p.append("<tr><td style='padding:16px 16px 0'>")
         for nivel, texto in d["alertas"]:
             fundo, cor = _cor_aviso(nivel)
             p.append(f"<div style='background:{fundo};color:{cor};padding:8px 12px;border-radius:6px;margin-bottom:6px;font-size:14px'>"
-                     f"{'⚠ ' if nivel == 'aviso' else 'ℹ '}{_E(texto)}</div>")
+                     f"{'⚠ ' if nivel == 'aviso' else 'ℹ '}{_H(texto)}</div>")
         p.append("</td></tr>")
-    p.append("<tr><td style='padding:16px 24px 0'><table role='presentation' width='100%' cellpadding='0' cellspacing='6'>")
-    for i, x in enumerate(d["destaques"]):
-        if i % 4 == 0:
-            p.append("<tr>")
-        p.append(f"<td width='25%' valign='top' style='background:#f6f1fa;border-radius:6px;padding:10px'>"
-                 f"<div style='font-size:12px;color:{_CINZA}'>{_E(x['rotulo'])}</div>"
-                 f"<div style='font-size:24px;font-weight:700'>{_E(_num(x['valor'], x['unidade']))}</div>"
-                 f"<div style='font-size:12px;color:{_CINZA}'>média {_E(_num(x['media'], x['unidade']))} · {variacao(x['variacao'])}</div></td>")
-        if i % 4 == 3:
-            p.append("</tr>")
+    p.append("<tr><td style='padding:16px 16px 0'><table role='presentation' width='100%' cellpadding='0' cellspacing='6'>")
+    for i in range(0, len(d["destaques"]), 2):                          # dois por linha: quatro ficavam com 80 px cada um num telemóvel
+        p.append("<tr>")
+        for x in d["destaques"][i:i + 2]:
+            p.append(f"<td width='50%' valign='top' style='background:#f6f1fa;border-radius:6px;padding:10px'>"
+                     f"<div style='font-size:12px;color:{_CINZA}'>{_E(x['rotulo'])}</div>"
+                     f"<div style='font-size:24px;font-weight:700;white-space:nowrap'>{_H(_num(x['valor'], x['unidade']))}</div>"
+                     f"<div style='font-size:12px;color:{_CINZA}'>{_E(d['colunas'][1].lower())} {_H(_num(x['media'], x['unidade']))} · {variacao(x['variacao'])}</div></td>")
+        p.append("</tr>")
     p.append("</table></td></tr>")
     if d.get("objetivos"):
-        p.append(f"<tr><td style='padding:18px 24px 0'><div style='font-size:16px;font-weight:700;color:{_MARCA};margin-bottom:6px'>Objetivos do dia</div>"
+        p.append(f"<tr><td style='padding:18px 16px 0'><div style='font-size:16px;font-weight:700;color:{_MARCA};margin-bottom:6px'>Objetivos do dia</div>"
                  "<table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='font-size:13px'>")
         for o in d["objetivos"]:
             cor = "#1b7a3a" if o["atingido"] else "#b3261e"
             p.append(f"<tr><td style='padding:4px 6px;border-bottom:1px solid {_LINHA}'>{_E(o['rotulo'])}</td>"
-                     f"<td style='text-align:right;padding:4px 6px;border-bottom:1px solid {_LINHA};font-weight:600;color:{cor}'>{'✔' if o['atingido'] else '✘'} {_E(_num(o['ontem']))} de {_E(_num(o['meta']))} ({o['pct']} %)</td>"
-                     f"<td style='text-align:right;padding:4px 6px;border-bottom:1px solid {_LINHA};color:{_CINZA}'>média 7 d {_E(_num(o['media7']))} · {o['dias_cumpridos']}/{o['dias']} dias</td></tr>")
+                     f"<td style='text-align:right;padding:4px 6px;border-bottom:1px solid {_LINHA};font-weight:600;color:{cor}'>{'✔' if o['atingido'] else '✘'} {_H(_num(o['ontem']))} de {_H(_num(o['meta']))} ({o['pct']} %)</td>"
+                     f"<td style='text-align:right;padding:4px 6px;border-bottom:1px solid {_LINHA};color:{_CINZA}'>média 7 d {_H(_num(o['media7']))} · {o['dias_cumpridos']}/{o['dias']} dias</td></tr>")
         p.append("</table></td></tr>")
-    cab = f"font-size:12px;color:{_CINZA};text-align:right;padding:4px 6px;border-bottom:1px solid {_LINHA}"
+    cab = f"font-size:12px;color:{_CINZA};text-align:right;padding:4px;border-bottom:1px solid {_LINHA};white-space:nowrap"
+    celula = f"text-align:right;padding:4px;border-bottom:1px solid {_LINHA};white-space:nowrap"
     for grupo, paineis in d["grupos"].items():
-        p.append(f"<tr><td style='padding:18px 24px 0'><div style='font-size:16px;font-weight:700;color:{_MARCA};margin-bottom:6px'>{_E(grupo)}</div>"
+        p.append(f"<tr><td style='padding:18px 16px 0'><div style='font-size:16px;font-weight:700;color:{_MARCA};margin-bottom:6px'>{_E(grupo)}</div>"
                  f"<table role='presentation' width='100%' cellpadding='0' cellspacing='0' style='font-size:13px'>"
-                 f"<tr><td style='{cab};text-align:left'></td><td width='70' style='{cab}'>{_E(d['colunas'][0])}</td><td width='84' style='{cab}'>{_E(d['colunas'][1])}</td>"
-                 f"<td width='84' style='{cab}'>{_E(d['colunas'][2])}</td><td width='96' style='{cab}'>{_E(d['colunas'][3])}</td></tr>")
+                 f"<tr><td style='{cab};text-align:left'>▁▄█ {_E(d['colunas'][3])}</td>" + "".join(f"<td style='{cab}'>{_E(c)}</td>" for c in d["colunas"][:3]) + "</tr>")
         for painel in paineis:
             varias = len(painel["series"]) > 1
             if varias:
-                p.append(f"<tr><td colspan='5' style='padding:8px 6px 2px;font-weight:600'>{_E(painel['titulo'])}</td></tr>")
+                p.append(f"<tr><td colspan='4' style='padding:8px 4px 2px;font-weight:600'>{_E(painel['titulo'])}</td></tr>")
             for s in painel["series"]:
-                nome = s["nome"] if varias else painel["titulo"]
-                recuo = "padding:4px 6px 4px 18px" if varias else "padding:4px 6px"
-                p.append(f"<tr><td style='{recuo};border-bottom:1px solid {_LINHA}'>{_E(nome)}</td>"
-                         f"<td style='text-align:right;padding:4px 6px;border-bottom:1px solid {_LINHA};font-weight:600'>{_E(_num(s['valor'], painel['unidade']))}</td>"
-                         f"<td style='text-align:right;padding:4px 6px;border-bottom:1px solid {_LINHA};color:{_CINZA}'>{_E(_num(s['media'], painel['unidade']))}</td>"
-                         f"<td style='text-align:right;padding:4px 6px;border-bottom:1px solid {_LINHA};color:{_CINZA}'>{variacao(s['variacao'])}</td>"
-                         f"<td style='text-align:right;padding:4px 6px;border-bottom:1px solid {_LINHA};color:{_MARCA};letter-spacing:1px;font-family:monospace'>{s['miniatura']}</td></tr>")
+                nome = s["nome"] if varias else painel["titulo"] if _nome_repete_o_titulo(s["nome"], painel["titulo"]) else f"{painel['titulo']}: {s['nome']}"
+                p.append(f"<tr><td style='padding:4px 4px 4px {14 if varias else 4}px;border-bottom:1px solid {_LINHA};word-break:break-word'>{_H(nome)}"
+                         f"<div style='color:{_MARCA};font-size:11px;letter-spacing:1px;font-family:monospace;white-space:nowrap'>{s['miniatura']}</div></td>"
+                         f"<td style='{celula};font-weight:600'>{_H(_num(s['valor'], painel['unidade']))}</td>"
+                         f"<td style='{celula};color:{_CINZA}'>{_H(_num(s['media'], painel['unidade']))}</td>"
+                         f"<td style='{celula};color:{_CINZA}'>{variacao(s['variacao'])}</td></tr>")
         p.append("</table></td></tr>")
     if d["inativos"]:
-        p.append(f"<tr><td style='padding:16px 24px 0;font-size:13px;color:{_CINZA}'>Sem atividade neste período: {_E(', '.join(d['inativos']))}.</td></tr>")
-    p.append(f"<tr><td style='padding:18px 24px 22px;font-size:12px;color:{_CINZA}'>Os dias são os do fuso {_E(d['fuso'])}. {_E(d['legenda'])} "
+        p.append(f"<tr><td style='padding:16px 16px 0;font-size:13px;color:{_CINZA}'>Sem atividade neste período: {_E(', '.join(d['inativos']))}.</td></tr>")
+    p.append(f"<tr><td style='padding:18px 16px 22px;font-size:12px;color:{_CINZA}'>Os dias são os do fuso {_E(d['fuso'])}. {_E(d['legenda'])} "
              f"Só contagens: nunca IPs, nomes, ficheiros nem textos de visitantes.")
     if link:
         p.append(f" <a href='{_E(link, quote=True)}/admin' style='color:{_MARCA}'>Abrir o painel</a>.")

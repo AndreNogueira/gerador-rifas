@@ -58,6 +58,7 @@ export default defineConfig({
       PUBLIC_URL: URL,
       VERIFICACAO_CHAVE: "chave-so-para-os-testes-e2e-1234567890", // o QR de verificação só existe com chave
       KEEPALIVE: "0",
+      RATE_PESADOS_POR_MIN: "300", // os testes vêm todos do mesmo IP, uns a seguir aos outros: com os 30 por omissão o limite apanhava-os (429)
       RIFAS_ARMAZENAMENTO: mkdtempSync(join(tmpdir(), "rifas-e2e-")), // uma pasta nova a cada corrida: os comentários e o resto não se acumulam (há 3 comentários por IP e hora)
     },
   },

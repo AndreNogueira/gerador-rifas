@@ -1,8 +1,14 @@
 """A API pública v1 (`/api/v1`): chaves, quotas, limites e a geração em lote com o motor a sério (itens em fila, descarga, cancelar, apagar)."""
+import asyncio
 import io
+import logging
+import threading
 import time
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures.process import BrokenProcessPool
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -110,6 +116,101 @@ def test_o_uso_por_dia_soma_todas_as_chaves(tmp_path):
     assert ch.uso_por_dia(hoje + 1) == [(hoje + 1, 7, 1, 1)]
 
 
+def _aprovar_em_simultaneo(ch, n=20):
+    """Cada pedido e aprovado por duas linhas de execucao ao mesmo tempo. Devolve quantas aprovacoes deram certo em cada um."""
+    ids = [ch.pedir(f"pedido {i}").id for i in range(n)]
+    saida = []
+    with ThreadPoolExecutor(2) as linhas:
+        for id_ in ids:
+            partida = threading.Barrier(2)
+
+            def aprovar(id_=id_, partida=partida):
+                partida.wait()
+                return ch.aprovar_pedido(id_)
+            saida.append(sum(f.result() is not None for f in [linhas.submit(aprovar) for _ in range(2)]))
+    return saida
+
+
+def _levantar_em_simultaneo(ch, n=20):
+    """Cada segredo de um pedido aprovado e apresentado por duas linhas de execucao ao mesmo tempo. Devolve quantas receberam uma chave em cada um."""
+    pedidos, saida = [ch.pedir(f"pedido {i}") for i in range(n)], []
+    with ThreadPoolExecutor(2) as linhas:
+        for p in pedidos:
+            assert ch.aprovar_pedido(p.id, 10).chave is None
+            partida = threading.Barrier(2)
+
+            def levantar(p=p, partida=partida):
+                partida.wait()
+                return ch.levantar(p.segredo)
+            saida.append(sum(f.result() is not None for f in [linhas.submit(levantar) for _ in range(2)]))
+    return saida
+
+
+def _sem_segredo(ch, id_):
+    """Poe um pedido como os que ja estavam na base antes de haver segredo de levantamento."""
+    ch._executar("DELETE FROM api_levantamentos WHERE pedido_id = %s", (id_,))
+
+
+def test_duas_aprovacoes_em_simultaneo_so_contam_uma(tmp_path):
+    ch = chaves_api.Chaves(caminho=tmp_path / "k.sqlite3")
+    assert _aprovar_em_simultaneo(ch) == [1] * 20
+
+
+def test_dois_levantamentos_em_simultaneo_dao_uma_so_chave(tmp_path):
+    ch = chaves_api.Chaves(caminho=tmp_path / "k.sqlite3")
+    assert _levantar_em_simultaneo(ch) == [1] * 20 and len(ch.listar()) == 20
+
+
+def test_o_segredo_e_a_chave_nunca_ficam_em_claro_na_base(tmp_path):
+    ch = chaves_api.Chaves(caminho=tmp_path / "k.sqlite3")
+    p = ch.pedir("a")
+    assert ch.levantar(p.segredo) == "pendente" and p.segredo not in repr(p)
+    ch.aprovar_pedido(p.id, 55)
+    assert ch.listar() == []                                                          # aprovado: a chave ainda nao existe
+    info, chave = ch.levantar(p.segredo)
+    assert info.quota == 55 and ch.autenticar(chave).id == info.id
+    disco = (tmp_path / "k.sqlite3").read_bytes()
+    assert chave.encode() not in disco and p.segredo.encode() not in disco
+    assert ch.levantar(p.segredo) is None                                             # uma so vez
+
+
+def test_um_pedido_recusado_ou_fora_do_prazo_nao_se_levanta(tmp_path):
+    agora = [1_800_000_000.0]
+    ch = chaves_api.Chaves(caminho=tmp_path / "k.sqlite3", relogio=lambda: agora[0])
+    recusado, velho = ch.pedir("r"), ch.pedir("v")
+    ch.recusar_pedido(recusado.id)
+    ch.aprovar_pedido(velho.id)
+    agora[0] += chaves_api.DIAS_PEDIDO * 86400 + 1
+    assert [ch.levantar(x) for x in (recusado.segredo, velho.segredo, "", "rcs_" + "x" * 32, "rk_" + "x" * 32)] == [None] * 5
+    ch.pedir("novo")                                                                  # a limpeza leva os segredos dos pedidos apagados
+    assert len(ch._executar("SELECT * FROM api_levantamentos")) == 1
+
+
+def test_um_pedido_antigo_sem_segredo_entrega_a_chave_ao_dono(tmp_path):
+    ch = chaves_api.Chaves(caminho=tmp_path / "k.sqlite3")
+    p = ch.pedir("antigo")
+    _sem_segredo(ch, p.id)
+    info, chave = ch.aprovar_pedido(p.id, 30).chave
+    assert info.quota == 30 and ch.autenticar(chave).id == info.id and ch.levantar(p.segredo) is None
+
+
+def test_se_a_criacao_da_chave_falhar_nada_fica_a_meio(tmp_path, monkeypatch):
+    ch = chaves_api.Chaves(caminho=tmp_path / "k.sqlite3")
+    p, antigo = ch.pedir("a"), ch.pedir("antigo")
+    _sem_segredo(ch, antigo.id)
+    ch.aprovar_pedido(p.id)
+
+    def falhar(*_):
+        raise RuntimeError("sem base")
+    with monkeypatch.context() as m:
+        m.setattr(ch, "_inserir_chave", falhar)
+        for tentar in (lambda: ch.levantar(p.segredo), lambda: ch.aprovar_pedido(antigo.id)):
+            with pytest.raises(RuntimeError):
+                tentar()
+    assert [x.id for x in ch.listar_pedidos()] == [antigo.id] and ch.listar() == []       # volta a ficar por decidir
+    assert ch.aprovar_pedido(antigo.id).chave is not None and ch.levantar(p.segredo) is not None and len(ch.listar()) == 2
+
+
 # ------------------------------------------------------------------ autenticacao e documentacao
 def test_sem_chave_ou_com_chave_errada_e_401(cliente):
     assert cliente.post("/api/v1/batches", json=_itens((1, 10))).status_code == 401
@@ -152,6 +253,42 @@ def test_swagger_e_openapi_da_v1_com_o_esquema_de_seguranca(cliente):
     assert cliente.get("/api/v1/usage", headers=cliente.h).headers["x-robots-tag"].startswith("noindex")
 
 
+def test_o_openapi_chega_para_gerar_um_cliente(cliente):
+    d = cliente.get("/api/v1/openapi.json").json()
+    rotas = {(m, c): op for c, ms in d["paths"].items() for m, op in ms.items()}
+    assert set(rotas[("put", "/batches/{id_}/template")]["requestBody"]["content"]) == {"application/pdf"}
+    assert set(rotas[("put", "/batches/{id_}/digits")]["requestBody"]["content"]) == {"image/png", "image/jpeg", "application/pdf"}
+    com_chave = {k: op for k, op in rotas.items() if op.get("security")}
+    assert set(rotas) - set(com_chave) == {("post", "/signup"), ("post", "/signup/claim")}
+    for k, op in com_chave.items():
+        assert {"401", "429"} <= set(op["responses"]), k
+        assert k == ("get", "/usage") or k[1] == "/batches" or k[0] == "delete" or "404" in op["responses"], k
+    for k in (("put", "/batches/{id_}/template"), ("put", "/batches/{id_}/digits"), ("post", "/batches/{id_}/start")):
+        assert "409" in rotas[k]["responses"], k
+    for k in (("put", "/batches/{id_}/template"), ("put", "/batches/{id_}/digits"), ("post", "/batches")):
+        assert {"413", "503"} <= set(rotas[k]["responses"]), k
+    cabecalhos = {k: {p["name"] for p in op.get("parameters", []) if p["in"] == "header"} for k, op in rotas.items()}
+    assert cabecalhos[("post", "/batches")] == {"Idempotency-Key", "X-Lingua"} and "X-Lingua" in cabecalhos[("get", "/batches/{id_}")]
+    for k, op in rotas.items():                                                          # nenhuma rota declara o 422 do FastAPI, que nao e o que sai
+        for codigo, resposta in op["responses"].items():
+            esquema = resposta.get("content", {}).get("application/json", {}).get("schema", {})
+            nomes = {x["$ref"].rsplit("/", 1)[-1] for x in esquema.get("anyOf", [esquema]) if "$ref" in x}
+            if codigo[0] in "45":
+                assert nomes == ({"ApiError", "ValidationError"} if codigo == "422" else {"ApiError"}), (k, codigo)
+    assert "application/json" not in rotas[("get", "/batches/{id_}/download")]["responses"]["200"]["content"]
+
+
+def test_os_erros_tem_mesmo_o_formato_declarado(cliente):
+    from web.api_v1 import ApiError, ValidationError
+    sem_chave = cliente.get("/api/v1/usage")
+    regra = cliente.post("/api/v1/batches", json={"items": [dict(name="x", first=10, last=1)]}, headers=cliente.h)
+    forma = cliente.post("/api/v1/batches", json={"items": []}, headers=cliente.h)
+    assert [r.status_code for r in (sem_chave, regra, forma)] == [401, 422, 422]
+    ApiError(**sem_chave.json())
+    ApiError(**regra.json())
+    assert ValidationError(**forma.json()).detail[0].loc == ["body", "items"]
+
+
 def test_admin_cria_lista_e_revoga_chaves(tmp_path, motor, monkeypatch):
     monkeypatch.setenv("ADMIN_TOKEN", "uma-palavra-passe-longa-123")
     with TestClient(criar_app(frontend=tmp_path / "f", armazenamento=tmp_path / "d", motor=motor)) as c:
@@ -167,20 +304,37 @@ def test_admin_cria_lista_e_revoga_chaves(tmp_path, motor, monkeypatch):
         assert c.delete(f"/api/admin/chaves/{criada['id']}").status_code == 404
 
 
-def test_signup_e_aprovacao_cria_uma_chave_de_verdade(tmp_path, motor, monkeypatch):
+def test_quem_pede_levanta_a_chave_uma_so_vez_depois_de_aprovada(tmp_path, motor, monkeypatch, caplog):
     monkeypatch.setenv("ADMIN_TOKEN", "uma-palavra-passe-longa-123")
     with TestClient(criar_app(frontend=tmp_path / "f", armazenamento=tmp_path / "d", motor=motor)) as c:
+        monkeypatch.setattr(logging.getLogger("rifas"), "propagate", True)                          # o registo estruturado tambem passa pelo `caplog`
         r = c.post("/api/v1/signup", json={"name": "Associação Y"})
-        assert r.status_code == 201 and r.json()["id"]
-        id_ = r.json()["id"]
+        assert r.status_code == 201 and r.headers["cache-control"] == "no-store" and "/signup/claim" in r.json()["message"]
+        id_, segredo = r.json()["id"], {"claim_secret": r.json()["claim_secret"]}
+        espera = c.post("/api/v1/signup/claim", json=segredo)
+        assert espera.status_code == 202 and espera.json()["state"] == "pending" and espera.json()["api_key"] == ""
         c.post("/api/admin/entrar", json={"token": "uma-palavra-passe-longa-123"})
         pendentes = c.get("/api/admin/pedidos-chave").json()
-        assert [p["nome"] for p in pendentes] == ["Associação Y"]
+        assert [p["nome"] for p in pendentes] == ["Associação Y"] and segredo["claim_secret"] not in str(pendentes)
         aprovado = c.post(f"/api/admin/pedidos-chave/{id_}/aprovar", json={"quota_dia": 777}).json()
-        assert aprovado["chave"].startswith("rk_") and aprovado["quota_dia"] == 777
-        assert c.get("/api/admin/pedidos-chave").json() == []                                      # ja nao esta pendente
-        assert c.get("/api/v1/usage", headers={"X-API-Key": aprovado["chave"]}).json()["daily_quota_numbers"] == 777
-        assert c.post(f"/api/admin/pedidos-chave/{id_}/aprovar", json={}).status_code == 404        # ja decidido
+        assert aprovado == {"nome": "Associação Y", "quota_dia": 777, "por_levantar": True}         # o painel nao ve a chave
+        assert c.get("/api/admin/pedidos-chave").json() == [] and c.get("/api/admin/chaves").json() == []
+        assert c.post(f"/api/admin/pedidos-chave/{id_}/aprovar", json={}).status_code == 404         # ja decidido
+        dada = c.post("/api/v1/signup/claim", json=segredo)
+        assert dada.status_code == 200 and dada.headers["cache-control"] == "no-store" and dada.json()["daily_quota_numbers"] == 777
+        chave = dada.json()["api_key"]
+        assert c.get("/api/v1/usage", headers={"X-API-Key": chave}).json()["name"] == "Associação Y"
+        outra_vez = c.post("/api/v1/signup/claim", json=segredo)
+        errado = c.post("/api/v1/signup/claim", json={"claim_secret": "rcs_" + "x" * 32})
+        assert outra_vez.status_code == errado.status_code == 404 and outra_vez.json() == errado.json()      # nao se distinguem
+        assert errado.headers["cache-control"] == "no-store"
+        registos = caplog.text + repr(c.app.state.servico.metricas._eventos) + str(c.get("/api/admin/auditoria").json())
+        assert "chave_levantada" in caplog.text and chave not in registos and segredo["claim_secret"] not in registos
+
+
+def test_levantar_tem_limite_de_pedidos_por_ip(cliente):
+    codigos = [cliente.post("/api/v1/signup/claim", json={"claim_secret": "rcs_" + "x" * 32}).status_code for _ in range(12)]
+    assert codigos == [404] * 10 + [429] * 2
 
 
 def test_recusar_pedido_nao_cria_chave(tmp_path, motor, monkeypatch):
@@ -389,6 +543,118 @@ def test_a_espera_pelo_motor_tem_limite(cliente, monkeypatch):
     assert d["items"][0]["state"] == "failed" and "busy" in d["items"][0]["error"]
 
 
+# ------------------------------------------------------------------ a quota do que nao se gerou
+def _gastos(c):
+    return c.get("/api/v1/usage", headers=c.h).json()["used_today_numbers"]
+
+
+def _motor_falso(monkeypatch, *respostas):
+    """Cada geracao gasta uma resposta: `None` gera a serio, uma excecao faz de motor morto, qualquer outra coisa fica a gerar ate ser cancelada."""
+    import web.api_v1 as v1
+    a_serio, fila = v1.rotas._internal_generation, list(respostas)
+
+    async def gerar(serv, s, pasta, args):
+        r = fila.pop(0)
+        if r is None:
+            return await a_serio(serv, s, pasta, args)
+
+        async def correr(*_):
+            try:
+                if isinstance(r, BaseException):
+                    raise r
+                while s.gerar.estado == "a_gerar":
+                    await asyncio.sleep(0.02)
+                return ("cancelado",)
+            finally:
+                serv.motor.geracao = None
+        falso = SimpleNamespace(motor=SimpleNamespace(gerar=correr))
+        return await a_serio(falso, s, pasta, args)
+    monkeypatch.setattr(v1.rotas, "_internal_generation", gerar)
+
+
+def _esperar_item(c, id_, i, estado):
+    for _ in range(100):
+        if c.get(f"/api/v1/batches/{id_}", headers=c.h).json()["items"][i]["state"] == estado:
+            return
+        time.sleep(0.05)
+    raise AssertionError(f"o item {i} nunca ficou {estado}")
+
+
+def test_um_lote_que_falha_por_o_motor_estar_ocupado_devolve_a_quota(cliente, monkeypatch):
+    import web.api_v1 as v1
+    monkeypatch.setattr(v1.config, "api_espera_motor_min", lambda: 0)
+    id_ = _preparar(cliente, _itens((1, 60), (1, 40)))
+    assert cliente.serv.motor.reservar("alguem-do-site")
+    try:
+        assert cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h).status_code == 202
+        assert _gastos(cliente) == 100
+        _esperar(cliente, id_, ("failed",))
+    finally:
+        cliente.serv.motor.geracao = None
+    assert _gastos(cliente) == 0
+
+
+def test_o_motor_morto_a_meio_devolve_a_quota_e_um_lote_parcial_so_paga_o_que_entregou(cliente, monkeypatch):
+    _motor_falso(monkeypatch, BrokenProcessPool(), None, BrokenProcessPool())
+    id_ = _preparar(cliente, _itens((1, 60)))
+    cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h)
+    assert _esperar(cliente, id_)["state"] == "failed" and _gastos(cliente) == 0
+    id_ = _preparar(cliente, _itens((1, 5), (1, 90)))
+    cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h)
+    d = _esperar(cliente, id_)
+    assert [i["state"] for i in d["items"]] == ["done", "failed"] and _gastos(cliente) == 5
+
+
+def test_cancelar_em_fila_devolve_tudo(cliente):
+    id_ = _preparar(cliente, _itens((1, 60), (1, 40)))
+    assert cliente.serv.motor.reservar("alguem-do-site")
+    try:
+        cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h)
+        cliente.post(f"/api/v1/batches/{id_}/cancel", headers=cliente.h)
+        _esperar(cliente, id_, ("cancelled",))
+    finally:
+        cliente.serv.motor.geracao = None
+    assert _gastos(cliente) == 0
+
+
+@pytest.mark.parametrize("como", ["cancel", "delete"])
+def test_interromper_a_meio_paga_o_item_que_estava_a_gerar_e_devolve_os_outros(cliente, monkeypatch, como):
+    _motor_falso(monkeypatch, "a gerar")
+    id_ = _preparar(cliente, _itens((1, 30), (1, 70)))
+    cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h)
+    _esperar_item(cliente, id_, 0, "running")
+    if como == "cancel":
+        cliente.post(f"/api/v1/batches/{id_}/cancel", headers=cliente.h)
+        _esperar(cliente, id_, ("cancelled",))
+    else:
+        assert cliente.delete(f"/api/v1/batches/{id_}", headers=cliente.h).status_code == 204
+    assert _gastos(cliente) == 30
+
+
+def test_a_quota_devolve_se_ao_dia_em_que_se_gastou(tmp_path):
+    agora = [1_800_000_000.0]
+    ch = chaves_api.Chaves(caminho=tmp_path / "k.sqlite3", relogio=lambda: agora[0])
+    info, _ = ch.criar("a", 100)
+    ontem = ch.hoje()
+    ch.consumir(info, 80, ontem)
+    agora[0] += 86400
+    ch.consumir(info, 50)
+    ch.devolver(info, 30, ontem, 0)
+    assert ch.uso_por_dia(ontem) == [(ontem, 50, 1, 1), (ontem + 1, 50, 1, 1)]            # o lote continua a contar como pedido
+
+
+def test_sem_base_a_devolucao_falha_mas_o_lote_acaba(cliente, monkeypatch):
+    _motor_falso(monkeypatch, BrokenProcessPool())
+
+    def sem_base(*_):
+        raise OSError("sem base")
+    monkeypatch.setattr(cliente.serv.chaves, "devolver", sem_base)
+    id_ = _preparar(cliente, _itens((1, 5)))
+    cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h)
+    assert _esperar(cliente, id_)["state"] == "failed"
+    assert "quota_por_devolver" in repr(cliente.serv.metricas._eventos)
+
+
 def test_apagar_um_lote_a_correr_liberta_o_motor(cliente):
     id_ = _preparar(cliente, _itens((1, 900)))                                         # demora o suficiente
     cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h)
@@ -469,5 +735,20 @@ def test_chaves_e_quotas_no_postgres():
     assert ch.consumir(info, 40) and not ch.consumir(info, 1)
     ch.devolver(info, 40)
     assert ch.uso_hoje(info) == (60, 1)
+    ch.devolver(info, 10, ch.hoje(), 0)
+    assert ch.uso_hoje(info) == (50, 1)
     assert ch.revogar(info.id) and not ch.revogar(info.id) and ch.autenticar(chave) is None
     assert chave.encode() not in repr(ch._executar("SELECT * FROM api_chaves")).encode()           # so o hash na base
+
+
+@pytest.mark.skipif(not URL_PG, reason="sem TEST_DATABASE_URL")
+def test_aprovacoes_e_levantamentos_em_simultaneo_no_postgres():
+    ch = chaves_api.Chaves(url_bd=URL_PG)
+    ch._executar("DELETE FROM api_chaves")
+    ch._executar("DELETE FROM api_pedidos")
+    assert _aprovar_em_simultaneo(ch) == [1] * 20
+    assert _levantar_em_simultaneo(ch) == [1] * 20 and len(ch.listar()) == 20
+    p = ch.pedir("pg")
+    assert ch.levantar(p.segredo) == "pendente"
+    _sem_segredo(ch, p.id)
+    assert ch.aprovar_pedido(p.id).chave is not None and ch.levantar(p.segredo) is None

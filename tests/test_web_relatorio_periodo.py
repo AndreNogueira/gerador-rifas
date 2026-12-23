@@ -1,5 +1,6 @@
 """Os resumos semanal e mensal por e-mail (`web/relatorio_periodo.py`): os períodos, as somas face ao anterior, o envio único e o painel."""
 import json
+import re
 import urllib.error
 from datetime import date, timedelta
 
@@ -70,6 +71,16 @@ def test_a_semana_soma_os_dias_e_compara_com_a_anterior(tmp_path):
     assert len(memoria["miniatura"]) == 7
 
 
+def test_as_medias_e_percentagens_do_periodo_ignoram_os_dias_sem_medicoes(tmp_path):
+    h, m = historico_com(tmp_path, date(2026, 11, 2), date(2026, 11, 15), lambda d: 0)
+    h.gravar("2026-11-09", {"sessoes": {"Sessões": 1}, "geracoes": {"Concluída": 1}, "funil": {"Sessões que geraram": 100.0}, "duracao": {"Mediana": 20.0}}, 1)
+    h.gravar("2026-11-10", {"sessoes": {"Sessões": 99}}, 1)
+    d = rp.montar_periodo(h, m, None, "semana", date(2026, 11, 9), date(2026, 11, 15), LISBOA)
+    series = {(p["titulo"], s["nome"]): s for ps in d["grupos"].values() for p in ps for s in p["series"]}
+    assert series[("Duração das gerações", "Mediana")]["valor"] == 20.0                     # não 20 a dividir por 7
+    assert series[("Do pedido à descarga (%)", "Sessões que geraram")]["valor"] == 1.0      # 1 em 100, não a média dos dias
+
+
 def test_dias_em_falta_avisam_e_sem_nenhum_nao_ha_resumo(tmp_path):
     h, m = historico_com(tmp_path, date(2026, 11, 12), date(2026, 11, 15))
     d = rp.montar_periodo(h, m, None, "semana", date(2026, 11, 9), date(2026, 11, 15), LISBOA)
@@ -83,6 +94,15 @@ def test_o_email_do_resumo_tem_o_titulo_e_as_colunas_do_periodo(tmp_path):
     r = rp.construir_periodo(h, m, None, "mes", date(2026, 11, 1), date(2026, 11, 30), LISBOA)
     assert r["assunto"].startswith("Gerador de Rifas · novembro de 2026: 300 sessões") and "resumo mensal" in r["html"] and "Anterior" in r["html"]
     assert "<script" not in r["html"].lower() and CHAVE not in r["html"] + r["texto"] and DESTINO not in r["html"] + r["texto"]
+
+
+@pytest.mark.parametrize("tipo,ini,fim,total,antes", [("semana", date(2026, 11, 9), date(2026, 11, 15), 140, 70), ("mes", date(2026, 11, 1), date(2026, 11, 30), 410, 310)])
+def test_o_total_do_periodo_anterior_nao_se_chama_media(tmp_path, tipo, ini, fim, total, antes):
+    h, m = historico_com(tmp_path, date(2026, 10, 1), date(2026, 11, 30), lambda d: 20 if date(2026, 11, 9) <= d <= date(2026, 11, 19) else 10)
+    r = rp.construir_periodo(h, m, None, tipo, ini, fim, LISBOA)
+    assert f"Sessões: {total} · anterior {antes} · ▲" in r["texto"] and f"anterior {antes} · ▲" in r["html"]
+    assert not re.search(r"média[ \u00a0]*\d", r["texto"] + r["html"]) and "(média" not in r["texto"]
+    assert max(len(b) for b in re.findall("[▁▂▃▄▅▆▇█·]{5,}", r["html"])) <= 10                       # um mês cabe num telemóvel
 
 
 def test_o_diario_o_semanal_o_mensal_e_o_alerta_partilham_a_mesma_casca_html(tmp_path, ligado):

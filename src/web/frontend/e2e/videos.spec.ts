@@ -998,7 +998,10 @@ const CENAS: Cena[] = [
         ),
         2800,
       );
-      await page.evaluate(() => localStorage.removeItem("rifas.sessao")); // «um ano depois»: sessão nova, mas a memória do browser (IndexedDB) fica
+      await page.evaluate(() => {
+        localStorage.removeItem("rifas.sessao");
+        sessionStorage.clear();
+      }); // «um ano depois»: sessão nova, mas a memória do browser (IndexedDB) fica
       await page.reload();
       await legenda(
         page,
