@@ -510,6 +510,9 @@
 
   > button {
     justify-content: flex-start;
+    gap: 8px;
+    padding-inline: 6px; // a 360 px cada palavra cabe inteira na sua coluna
+    font-size: 0.95rem;
     text-align: left;
     overflow-wrap: anywhere;
   }
