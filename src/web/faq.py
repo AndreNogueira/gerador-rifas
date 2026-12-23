@@ -11,13 +11,13 @@ from __future__ import annotations
 from core import i18n
 from core import ptbr as _ptbr
 
-from . import config
+from . import config, textos_legais
 from . import faq_novas as _novas
 
 DADOS: dict[str, list[tuple[str, str]]] = {
     "pt": [
         ("O Gerador de Rifas é mesmo gratuito?",
-         "Sim, hoje é gratuito e não pede conta nem palavra-passe. O plano é vir a cobrar uma versão mais tarde, mas sem data nem preço decididos; use-o livremente enquanto isso não mudar."),
+         "Sim, é gratuito e não pede conta nem palavra-passe.{financiamento}"),
         ("Preciso de criar conta para usar o site?",
          "Não. Carregue o template, escolha os números e descarregue as rifas sem se registar em lado nenhum: não há contas, e-mails nem palavras-passe."),
         ("Quantos bilhetes de rifa posso gerar de uma vez?",
@@ -35,7 +35,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Funciona bem no telemóvel? Posso instalar como aplicação?",
          "Sim: o site adapta-se a telemóvel e tablet, e pode instalar-se como aplicação (PWA) direto do browser, com ícone próprio e sem passar pela loja de aplicações."),
         ("Em quantas línguas está disponível?",
-         "Em {n_linguas} línguas, escolhidas automaticamente pela língua do seu browser (muda-se no seletor do cabeçalho); cada língua tem o seu próprio endereço, por exemplo /en para inglês."),
+         "Em {n_linguas} línguas. O endereço principal abre em português; escolha outra no seletor do cabeçalho e o site lembra-se dela neste browser. Cada língua tem o seu próprio endereço, por exemplo /en para inglês."),
         ("A aplicação para Windows é diferente deste site?",
          "Usa o mesmo motor de geração (a mesma arrumação da folha e numeração), mas é um programa à parte que se instala e corre sem internet depois disso; algumas funcionalidades só existem no site (o editor de modelos, o sorteio com ligação a partilhar) e outras só na aplicação (guardar o pedido num ficheiro próprio)."),
         ("Preciso de autorização ou licença para fazer uma rifa?",
@@ -43,7 +43,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
     ],
     "en": [
         ("Is the Raffle Generator really free?",
-         "Yes, it's free today and asks for no account or password. The plan is to charge for a version later, but no date or price has been decided; use it freely until that changes."),
+         "Yes, it's free and asks for no account or password.{financiamento}"),
         ("Do I need to create an account to use the site?",
          "No. Upload the template, choose the numbers and download the tickets without signing up anywhere: no accounts, emails or passwords."),
         ("How many raffle tickets can I generate at once?",
@@ -61,7 +61,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Does it work well on mobile? Can I install it as an app?",
          "Yes: the site adapts to phones and tablets, and can be installed as an app (PWA) straight from the browser, with its own icon and no app store needed."),
         ("How many languages is it available in?",
-         "In {n_linguas} languages, chosen automatically from your browser's language (switch it in the header's selector); each language has its own address, for example /en for English."),
+         "In {n_linguas} languages. The main address opens in Portuguese; pick another in the header's selector and the site remembers it in this browser. Each language has its own address, for example /en for English."),
         ("Is the Windows app different from this site?",
          "It uses the same generation engine (the same sheet layout and numbering), but it's a separate program that installs and then runs without internet; some features only exist on the site (the template editor, the draw with a shareable link) and others only in the app (saving the request to its own file)."),
         ("Do I need a permit or authorization to run a raffle?",
@@ -69,7 +69,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
     ],
     "es": [
         ("¿El Generador de Rifas es realmente gratis?",
-         "Sí, hoy es gratis y no pide cuenta ni contraseña. El plan es cobrar una versión de pago más adelante, pero sin fecha ni precio decididos; úselo libremente mientras eso no cambie."),
+         "Sí, es gratis y no pide cuenta ni contraseña.{financiamento}"),
         ("¿Necesito crear una cuenta para usar el sitio?",
          "No. Suba la plantilla, elija los números y descargue las rifas sin registrarse en ningún sitio: no hay cuentas, correos ni contraseñas."),
         ("¿Cuántos boletos de rifa puedo generar de una vez?",
@@ -87,7 +87,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("¿Funciona bien en el móvil? ¿Puedo instalarlo como app?",
          "Sí: el sitio se adapta a móviles y tablets, y puede instalarse como app (PWA) directamente desde el navegador, con su propio icono y sin pasar por ninguna tienda de aplicaciones."),
         ("¿En cuántos idiomas está disponible?",
-         "En {n_linguas} idiomas, elegidos automáticamente por el idioma de su navegador (se cambia en el selector del encabezado); cada idioma tiene su propia dirección, por ejemplo /en para inglés."),
+         "En {n_linguas} idiomas. La dirección principal se abre en portugués; elija otro en el selector del encabezado y el sitio lo recuerda en este navegador. Cada idioma tiene su propia dirección, por ejemplo /en para inglés."),
         ("¿La app de Windows es distinta de este sitio?",
          "Usa el mismo motor de generación (la misma distribución de la hoja y numeración), pero es un programa aparte que se instala y luego funciona sin internet; algunas funciones solo existen en el sitio (el editor de plantillas, el sorteo con enlace para compartir) y otras solo en la app (guardar el pedido en su propio archivo)."),
         ("¿Necesito autorización o licencia para hacer una rifa?",
@@ -95,7 +95,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
     ],
     "fr": [
         ("Le Générateur de tombola est-il vraiment gratuit ?",
-         "Oui, il est gratuit aujourd'hui et ne demande ni compte ni mot de passe. L'idée est de faire payer une version plus tard, mais sans date ni prix décidés ; utilisez-le librement jusque-là."),
+         "Oui, il est gratuit et ne demande ni compte ni mot de passe.{financiamento}"),
         ("Dois-je créer un compte pour utiliser le site ?",
          "Non. Chargez le modèle, choisissez les numéros et téléchargez les billets sans vous inscrire nulle part : pas de compte, d'e-mail ni de mot de passe."),
         ("Combien de billets de tombola puis-je générer en une fois ?",
@@ -113,7 +113,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Est-ce que ça marche bien sur mobile ? Puis-je l'installer comme application ?",
          "Oui : le site s'adapte aux téléphones et tablettes, et peut s'installer comme application (PWA) directement depuis le navigateur, avec sa propre icône et sans passer par un magasin d'applications."),
         ("En combien de langues est-il disponible ?",
-         "En {n_linguas} langues, choisies automatiquement selon la langue de votre navigateur (changez-la dans le sélecteur de l'en-tête) ; chaque langue a sa propre adresse, par exemple /en pour l'anglais."),
+         "En {n_linguas} langues. L'adresse principale s'ouvre en portugais ; choisissez-en une autre dans le sélecteur de l'en-tête et le site s'en souvient dans ce navigateur. Chaque langue a sa propre adresse, par exemple /en pour l'anglais."),
         ("L'application Windows est-elle différente de ce site ?",
          "Elle utilise le même moteur de génération (la même mise en page de la feuille et la même numérotation), mais c'est un programme à part qui s'installe puis fonctionne sans internet ; certaines fonctions n'existent que sur le site (l'éditeur de modèles, le tirage avec un lien à partager) et d'autres seulement dans l'application (enregistrer la demande dans son propre fichier)."),
         ("Ai-je besoin d'une autorisation ou d'une licence pour organiser une tombola ?",
@@ -121,7 +121,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
     ],
     "de": [
         ("Ist der Tombola-Generator wirklich kostenlos?",
-         "Ja, heute ist er kostenlos und verlangt kein Konto und kein Passwort. Geplant ist, später eine kostenpflichtige Version anzubieten, aber ohne festgelegtes Datum oder Preis; nutzen Sie ihn frei, solange das nicht ändert."),
+         "Ja, er ist kostenlos und verlangt weder Konto noch Passwort.{financiamento}"),
         ("Muss ich ein Konto anlegen, um die Seite zu nutzen?",
          "Nein. Laden Sie die Vorlage hoch, wählen Sie die Nummern und laden Sie die Lose herunter, ohne sich irgendwo anzumelden: keine Konten, E-Mails oder Passwörter."),
         ("Wie viele Lose kann ich auf einmal erzeugen?",
@@ -139,7 +139,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Funktioniert es gut auf dem Smartphone? Kann ich es als App installieren?",
          "Ja: Die Seite passt sich an Smartphone und Tablet an und kann direkt aus dem Browser als App (PWA) installiert werden, mit eigenem Symbol und ohne App Store."),
         ("In wie vielen Sprachen ist es verfügbar?",
-         "In {n_linguas} Sprachen, automatisch anhand der Sprache Ihres Browsers gewählt (umschaltbar im Auswahlmenü der Kopfzeile); jede Sprache hat ihre eigene Adresse, zum Beispiel /en für Englisch."),
+         "In {n_linguas} Sprachen. Die Hauptadresse öffnet sich auf Portugiesisch; wählen Sie im Auswahlfeld in der Kopfzeile eine andere, und die Website merkt sie sich in diesem Browser. Jede Sprache hat ihre eigene Adresse, zum Beispiel /en für Englisch."),
         ("Ist die Windows-App anders als diese Seite?",
          "Sie nutzt dieselbe Erzeugungs-Engine (gleiches Blattlayout und gleiche Nummerierung), ist aber ein eigenes Programm, das installiert wird und danach ohne Internet läuft; manche Funktionen gibt es nur auf der Seite (den Vorlagen-Editor, die Ziehung mit teilbarem Link) und andere nur in der App (den Auftrag in einer eigenen Datei speichern)."),
         ("Brauche ich eine Genehmigung oder Erlaubnis für eine Tombola?",
@@ -147,7 +147,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
     ],
     "it": [
         ("Il Generatore di lotteria è davvero gratuito?",
-         "Sì, oggi è gratuito e non chiede account né password. Il piano è far pagare una versione più avanti, ma senza data né prezzo decisi; usalo liberamente finché ciò non cambia."),
+         "Sì, è gratuito e non chiede account né password.{financiamento}"),
         ("Devo creare un account per usare il sito?",
          "No. Carica il modello, scegli i numeri e scarica i biglietti senza registrarti da nessuna parte: nessun account, e-mail o password."),
         ("Quanti biglietti posso generare in una volta?",
@@ -165,7 +165,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Funziona bene su cellulare? Posso installarlo come app?",
          "Sì: il sito si adatta a cellulare e tablet, e si può installare come app (PWA) direttamente dal browser, con icona propria e senza passare da nessun negozio di app."),
         ("In quante lingue è disponibile?",
-         "In {n_linguas} lingue, scelte automaticamente dalla lingua del browser (si cambia nel selettore dell'intestazione); ogni lingua ha il proprio indirizzo, per esempio /en per l'inglese."),
+         "In {n_linguas} lingue. L'indirizzo principale si apre in portoghese; sceglietene un'altra nel selettore dell'intestazione e il sito la ricorda in questo browser. Ogni lingua ha il proprio indirizzo, per esempio /en per l'inglese."),
         ("L'app per Windows è diversa da questo sito?",
          "Usa lo stesso motore di generazione (stessa disposizione del foglio e numerazione), ma è un programma separato che si installa e poi funziona senza internet; alcune funzioni esistono solo sul sito (l'editor di modelli, l'estrazione con link da condividere) e altre solo nell'app (salvare la richiesta in un proprio file)."),
         ("Serve un'autorizzazione o una licenza per fare una lotteria?",
@@ -173,7 +173,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
     ],
     "nl": [
         ("Is de Loterijgenerator echt gratis?",
-         "Ja, vandaag is hij gratis en vraagt geen account of wachtwoord. Het plan is later voor een versie te vragen, maar zonder vastgestelde datum of prijs; gebruik hem vrij tot dat verandert."),
+         "Ja, het is gratis en vraagt geen account of wachtwoord.{financiamento}"),
         ("Moet ik een account aanmaken om de site te gebruiken?",
          "Nee. Upload het sjabloon, kies de nummers en download de loten zonder u ergens te registreren: geen accounts, e-mails of wachtwoorden."),
         ("Hoeveel loten kan ik in één keer maken?",
@@ -191,7 +191,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Werkt het goed op mobiel? Kan ik het als app installeren?",
          "Ja: de site past zich aan telefoon en tablet aan, en kan rechtstreeks vanuit de browser als app (PWA) geïnstalleerd worden, met eigen icoon en zonder appwinkel."),
         ("In hoeveel talen is het beschikbaar?",
-         "In {n_linguas} talen, automatisch gekozen op basis van de taal van uw browser (wisselen kan in de kiezer in de kop); elke taal heeft haar eigen adres, bijvoorbeeld /en voor Engels."),
+         "In {n_linguas} talen. Het hoofdadres opent in het Portugees; kies een andere in de keuzelijst bovenaan en de site onthoudt die in deze browser. Elke taal heeft een eigen adres, bijvoorbeeld /en voor Engels."),
         ("Is de Windows-app anders dan deze site?",
          "Die gebruikt dezelfde generatie-engine (dezelfde vel-indeling en nummering), maar is een los programma dat geïnstalleerd wordt en daarna zonder internet werkt; sommige functies bestaan alleen op de site (de sjabloon-editor, de trekking met deelbare link) en andere alleen in de app (de aanvraag in een eigen bestand bewaren)."),
         ("Heb ik een vergunning of toestemming nodig voor een loterij?",
@@ -199,7 +199,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
     ],
     "pl": [
         ("Czy Generator losów jest naprawdę darmowy?",
-         "Tak, dziś jest darmowy i nie wymaga konta ani hasła. Plan to wprowadzić płatną wersję później, ale bez ustalonej daty czy ceny; korzystaj swobodnie, dopóki to się nie zmieni."),
+         "Tak, jest darmowy i nie wymaga konta ani hasła.{financiamento}"),
         ("Czy muszę założyć konto, aby korzystać ze strony?",
          "Nie. Wgraj szablon, wybierz numery i pobierz losy bez rejestracji gdziekolwiek: brak kont, e-maili i haseł."),
         ("Ile losów mogę wygenerować na raz?",
@@ -217,7 +217,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Czy działa dobrze na telefonie? Mogę zainstalować jako aplikację?",
          "Tak: strona dopasowuje się do telefonu i tabletu, a można ją zainstalować jako aplikację (PWA) prosto z przeglądarki, z własną ikoną i bez sklepu z aplikacjami."),
         ("W ilu językach jest dostępna?",
-         "W {n_linguas} językach, wybieranych automatycznie na podstawie języka przeglądarki (zmienia się to w selektorze w nagłówku); każdy język ma swój własny adres, np. /en dla angielskiego."),
+         "W {n_linguas} językach. Główny adres otwiera się po portugalsku; wybierz inny język w przełączniku w nagłówku, a strona zapamięta go w tej przeglądarce. Każdy język ma własny adres, na przykład /en dla angielskiego."),
         ("Czy aplikacja na Windows różni się od tej strony?",
          "Używa tego samego mechanizmu generowania (tego samego układu arkusza i numeracji), ale jest osobnym programem, który instaluje się i potem działa bez internetu; niektóre funkcje istnieją tylko na stronie (edytor szablonów, losowanie z linkiem do udostępnienia), a inne tylko w aplikacji (zapis żądania we własnym pliku)."),
         ("Czy potrzebuję zezwolenia lub licencji na loterię?",
@@ -225,7 +225,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
     ],
     "sv": [
         ("Är Lotterigeneratorn verkligen gratis?",
-         "Ja, idag är den gratis och kräver inget konto eller lösenord. Planen är att ta betalt för en version senare, men utan bestämt datum eller pris; använd den fritt tills det ändras."),
+         "Ja, det är gratis och kräver varken konto eller lösenord.{financiamento}"),
         ("Måste jag skapa ett konto för att använda sidan?",
          "Nej. Ladda upp mallen, välj numren och ladda ner lotterna utan att registrera dig någonstans: inga konton, mejl eller lösenord."),
         ("Hur många lotter kan jag skapa på en gång?",
@@ -243,7 +243,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Funkar det bra på mobilen? Kan jag installera den som app?",
          "Ja: sidan anpassar sig till mobil och surfplatta, och kan installeras som app (PWA) direkt från webbläsaren, med egen ikon och utan app-butik."),
         ("På hur många språk finns den?",
-         "På {n_linguas} språk, valda automatiskt efter webbläsarens språk (byts i väljaren i sidhuvudet); varje språk har sin egen adress, till exempel /en för engelska."),
+         "På {n_linguas} språk. Huvudadressen öppnas på portugisiska; välj ett annat i väljaren i sidhuvudet så kommer webbplatsen ihåg det i den här webbläsaren. Varje språk har en egen adress, till exempel /en för engelska."),
         ("Är Windows-appen annorlunda än den här sidan?",
          "Den använder samma genereringsmotor (samma arkupplägg och numrering), men är ett separat program som installeras och sedan körs utan internet; vissa funktioner finns bara på sidan (malleditorn, dragningen med delbar länk) och andra bara i appen (spara begäran i en egen fil)."),
         ("Behöver jag tillstånd eller licens för ett lotteri?",
@@ -251,7 +251,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
     ],
     "cs": [
         ("Je Generátor tomboly opravdu zdarma?",
-         "Ano, dnes je zdarma a nevyžaduje účet ani heslo. Plánuje se někdy v budoucnu zpoplatnit verzi, ale bez stanoveného data či ceny; používejte ho volně, dokud se to nezmění."),
+         "Ano, je zdarma a nevyžaduje účet ani heslo.{financiamento}"),
         ("Musím si vytvořit účet, abych mohl stránku používat?",
          "Ne. Nahrajte šablonu, vyberte čísla a stáhněte losy bez registrace kdekoli: žádné účty, e-maily ani hesla."),
         ("Kolik losů mohu vytvořit najednou?",
@@ -269,7 +269,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Funguje dobře na mobilu? Můžu ji nainstalovat jako aplikaci?",
          "Ano: stránka se přizpůsobuje mobilu a tabletu a lze ji nainstalovat jako aplikaci (PWA) přímo z prohlížeče, s vlastní ikonou a bez obchodu s aplikacemi."),
         ("V kolika jazycích je dostupná?",
-         "V {n_linguas} jazycích, zvolených automaticky podle jazyka vašeho prohlížeče (lze změnit ve výběru v záhlaví); každý jazyk má svou vlastní adresu, například /en pro angličtinu."),
+         "V {n_linguas} jazycích. Hlavní adresa se otevírá v portugalštině; v přepínači v záhlaví si vyberte jiný jazyk a web si ho v tomto prohlížeči zapamatuje. Každý jazyk má vlastní adresu, například /en pro angličtinu."),
         ("Je aplikace pro Windows jiná než tato stránka?",
          "Používá stejné jádro generování (stejné rozvržení listu a číslování), ale je to samostatný program, který se nainstaluje a pak běží bez internetu; některé funkce existují jen na stránce (editor šablon, losování se sdílitelným odkazem) a jiné jen v aplikaci (uložení požadavku do vlastního souboru)."),
         ("Potřebuji k pořádání tomboly povolení nebo licenci?",
@@ -277,7 +277,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
     ],
     "ro": [
         ("Este Generatorul de tombolă chiar gratuit?",
-         "Da, astăzi este gratuit și nu cere cont sau parolă. Planul este să se taxeze o versiune mai târziu, dar fără dată sau preț stabilite; folosiți-l liber până atunci."),
+         "Da, este gratuit și nu cere cont sau parolă.{financiamento}"),
         ("Trebuie să îmi creez un cont pentru a folosi site-ul?",
          "Nu. Încărcați șablonul, alegeți numerele și descărcați biletele fără să vă înregistrați nicăieri: fără conturi, e-mailuri sau parole."),
         ("Câte bilete pot genera o dată?",
@@ -295,7 +295,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Funcționează bine pe mobil? Îl pot instala ca aplicație?",
          "Da: site-ul se adaptează la telefon și tabletă și se poate instala ca aplicație (PWA) direct din browser, cu propria iconiță și fără magazin de aplicații."),
         ("În câte limbi este disponibil?",
-         "În {n_linguas} limbi, alese automat după limba browserului (se schimbă din selectorul din antet); fiecare limbă are propria adresă, de exemplu /en pentru engleză."),
+         "În {n_linguas} limbi. Adresa principală se deschide în portugheză; alegeți alta din selectorul din antet, iar site-ul o ține minte în acest browser. Fiecare limbă are propria adresă, de exemplu /en pentru engleză."),
         ("Aplicația pentru Windows e diferită de acest site?",
          "Folosește același motor de generare (același aranjament al foii și aceeași numerotare), dar este un program separat care se instalează și apoi rulează fără internet; unele funcții există doar pe site (editorul de șabloane, tragerea cu link de distribuit) și altele doar în aplicație (salvarea cererii într-un fișier propriu)."),
         ("Am nevoie de autorizație sau licență pentru o tombolă?",
@@ -303,7 +303,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
     ],
     "el": [
         ("Είναι η Γεννήτρια λαχειοφόρου πραγματικά δωρεάν;",
-         "Ναι, σήμερα είναι δωρεάν και δεν ζητά λογαριασμό ή κωδικό. Το σχέδιο είναι να χρεωθεί μια έκδοση αργότερα, χωρίς όμως καθορισμένη ημερομηνία ή τιμή· χρησιμοποιήστε την ελεύθερα μέχρι τότε."),
+         "Ναι, είναι δωρεάν και δεν ζητά λογαριασμό ή κωδικό.{financiamento}"),
         ("Πρέπει να δημιουργήσω λογαριασμό για να χρησιμοποιήσω τον ιστότοπο;",
          "Όχι. Ανεβάστε το πρότυπο, επιλέξτε τους αριθμούς και κατεβάστε τα λαχνά χωρίς να εγγραφείτε πουθενά: καθόλου λογαριασμοί, email ή κωδικοί."),
         ("Πόσα λαχνά μπορώ να δημιουργήσω μονομιάς;",
@@ -321,7 +321,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Δουλεύει καλά στο κινητό; Μπορώ να την εγκαταστήσω ως εφαρμογή;",
          "Ναι: ο ιστότοπος προσαρμόζεται σε κινητό και tablet, και μπορεί να εγκατασταθεί ως εφαρμογή (PWA) απευθείας από το πρόγραμμα περιήγησης, με δικό της εικονίδιο και χωρίς κατάστημα εφαρμογών."),
         ("Σε πόσες γλώσσες είναι διαθέσιμη;",
-         "Σε {n_linguas} γλώσσες, επιλεγμένες αυτόματα από τη γλώσσα του προγράμματος περιήγησής σας (αλλάζει στον επιλογέα της κεφαλίδας)· κάθε γλώσσα έχει τη δική της διεύθυνση, π.χ. /en για αγγλικά."),
+         "Σε {n_linguas} γλώσσες. Η κύρια διεύθυνση ανοίγει στα πορτογαλικά· διαλέξτε άλλη από τον επιλογέα της κεφαλίδας και ο ιστότοπος τη θυμάται σε αυτό το πρόγραμμα περιήγησης. Κάθε γλώσσα έχει τη δική της διεύθυνση, για παράδειγμα /en για τα αγγλικά."),
         ("Η εφαρμογή για Windows είναι διαφορετική από αυτόν τον ιστότοπο;",
          "Χρησιμοποιεί την ίδια μηχανή δημιουργίας (ίδια διάταξη φύλλου και αρίθμηση), αλλά είναι ξεχωριστό πρόγραμμα που εγκαθίσταται και μετά λειτουργεί χωρίς internet· κάποιες λειτουργίες υπάρχουν μόνο στον ιστότοπο (ο επεξεργαστής προτύπων, η κλήρωση με κοινόχρηστο σύνδεσμο) και άλλες μόνο στην εφαρμογή (αποθήκευση του αιτήματος σε δικό του αρχείο)."),
         ("Χρειάζομαι άδεια ή έγκριση για λαχειοφόρο;",
@@ -329,7 +329,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
     ],
     "ru": [
         ("Генератор лотереи действительно бесплатный?",
-         "Да, сегодня он бесплатный и не требует учётной записи или пароля. Планируется позже сделать платную версию, но без установленной даты или цены; пользуйтесь свободно, пока это не изменится."),
+         "Да, он бесплатный и не требует учётной записи или пароля.{financiamento}"),
         ("Нужно ли создавать учётную запись, чтобы пользоваться сайтом?",
          "Нет. Загрузите шаблон, выберите номера и скачайте билеты без регистрации где-либо: никаких учётных записей, писем или паролей."),
         ("Сколько билетов можно создать за раз?",
@@ -347,7 +347,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Хорошо ли работает на мобильном? Можно установить как приложение?",
          "Да: сайт подстраивается под телефон и планшет, и его можно установить как приложение (PWA) прямо из браузера, со своей иконкой и без магазина приложений."),
         ("На скольких языках он доступен?",
-         "На {n_linguas} языках, выбираемых автоматически по языку браузера (переключается в селекторе в заголовке); у каждого языка свой адрес, например /en для английского."),
+         "На {n_linguas} языках. Основной адрес открывается на португальском; выберите другой язык в переключателе в заголовке, и сайт запомнит его в этом браузере. У каждого языка свой адрес, например /en для английского."),
         ("Отличается ли приложение для Windows от этого сайта?",
          "Оно использует тот же движок генерации (та же раскладка листа и нумерация), но это отдельная программа, которая устанавливается и затем работает без интернета; некоторые функции есть только на сайте (редактор шаблонов, розыгрыш со ссылкой для обмена), а другие только в приложении (сохранение запроса в собственном файле)."),
         ("Нужно ли разрешение или лицензия для лотереи?",
@@ -355,7 +355,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
     ],
     "tr": [
         ("Çekiliş Oluşturucu gerçekten ücretsiz mi?",
-         "Evet, bugün ücretsiz ve hesap veya şifre istemiyor. Plan daha sonra bir sürüm için ücret almak, ama henüz tarih veya fiyat belirlenmedi; bu değişene kadar özgürce kullanın."),
+         "Evet, ücretsiz ve hesap veya şifre istemiyor.{financiamento}"),
         ("Siteyi kullanmak için hesap açmam gerekiyor mu?",
          "Hayır. Şablonu yükleyin, numaraları seçin ve biletleri hiçbir yere kaydolmadan indirin: hesap, e-posta veya şifre yok."),
         ("Bir kerede kaç çekiliş bileti üretebilirim?",
@@ -373,7 +373,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Mobilde iyi çalışıyor mu? Uygulama olarak kurabilir miyim?",
          "Evet: site telefon ve tablete uyum sağlar ve tarayıcıdan doğrudan uygulama (PWA) olarak kurulabilir, kendi simgesiyle ve uygulama mağazasına gerek kalmadan."),
         ("Kaç dilde mevcut?",
-         "{n_linguas} dilde, tarayıcınızın diline göre otomatik seçilir (üst bilgideki seçiciden değiştirilir); her dilin kendi adresi vardır, örneğin İngilizce için /en."),
+         "{n_linguas} dilde. Ana adres Portekizce açılır; üst bilgideki seçiciden başka bir dil seçin, site bu tarayıcıda onu hatırlar. Her dilin kendi adresi vardır, örneğin İngilizce için /en."),
         ("Windows uygulaması bu siteden farklı mı?",
          "Aynı üretim motorunu kullanır (aynı sayfa düzeni ve numaralandırma), ama kurulduktan sonra internetsiz çalışan ayrı bir programdır; bazı özellikler sadece sitede (şablon düzenleyici, paylaşılabilir bağlantılı çekiliş), bazıları sadece uygulamada vardır (isteği kendi dosyasına kaydetme)."),
         ("Çekiliş için izin veya ruhsat gerekir mi?",
@@ -381,7 +381,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
     ],
     "zh": [
         ("抽奖券生成器真的免费吗？",
-         "是的，目前免费，不需要账号或密码。计划以后对某个版本收费，但尚未定下日期或价格；在那之前请放心使用。"),
+         "是的，免费，不需要账号或密码。{financiamento}"),
         ("使用本网站需要注册账号吗？",
          "不需要。上传模板，选择号码，下载抽奖券，全程无需在任何地方注册：没有账号、邮箱或密码。"),
         ("一次最多能生成多少张抽奖券？",
@@ -399,7 +399,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("手机上好用吗？可以安装成应用吗？",
          "可以：网站能自适应手机和平板，还能直接从浏览器安装成应用（PWA），有自己的图标，无需应用商店。"),
         ("支持多少种语言？",
-         "支持 {n_linguas} 种语言，会根据浏览器语言自动选择（可在页头的选择器中切换）；每种语言都有自己的网址，例如英语是 /en。"),
+         "支持 {n_linguas} 种语言。主网址以葡萄牙语打开；在页头的选择器中选择其他语言后，网站会在此浏览器中记住它。每种语言都有自己的网址，例如英语是 /en。"),
         ("Windows 应用和这个网站不一样吗？",
          "它使用同一套生成引擎（相同的排版和编号方式），但是一个独立安装后可离线运行的程序；有些功能只有网站才有（模板编辑器、带分享链接的开奖），有些只有应用才有（把请求保存成自己的文件）。"),
         ("办抽奖需要许可或批准吗？",
@@ -407,7 +407,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
     ],
     "ja": [
         ("くじ券ジェネレーターは本当に無料ですか？",
-         "はい、現在は無料で、アカウントやパスワードも不要です。将来有料版を導入する計画がありますが、日付も料金もまだ決まっていません。それまでは自由にお使いください。"),
+         "はい、無料で、アカウントもパスワードも不要です。{financiamento}"),
         ("サイトを使うのにアカウント登録は必要ですか？",
          "不要です。テンプレートをアップロードし、番号を選んでくじ券をダウンロードするだけで、どこにも登録しません。アカウントもメールもパスワードも不要です。"),
         ("一度に何枚のくじ券を作れますか？",
@@ -425,7 +425,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("モバイルでも問題なく使えますか？アプリとしてインストールできますか？",
          "はい。サイトはスマートフォンやタブレットにも対応し、ブラウザから直接アプリ（PWA）としてインストールできます。独自のアイコンが付き、アプリストアも不要です。"),
         ("対応言語はいくつですか？",
-         "{n_linguas} の言語に対応し、ブラウザの言語から自動的に選ばれます（ヘッダーのセレクターで切り替え可能）。各言語には専用のアドレスがあり、たとえば英語は /en です。"),
+         "{n_linguas} の言語に対応しています。トップのアドレスはポルトガル語で開きます。ヘッダーの切り替えで別の言語を選ぶと、このブラウザーで記憶されます。言語ごとに専用のアドレスがあり、たとえば英語は /en です。"),
         ("Windows版アプリはこのサイトと違いますか？",
          "同じ生成エンジン（同じ用紙レイアウトと番号付け）を使いますが、別のプログラムとしてインストールし、その後はインターネットなしで動作します。テンプレートエディターや共有リンク付きの抽選などサイト限定の機能もあれば、依頼を専用ファイルとして保存するなどアプリ限定の機能もあります。"),
         ("くじを行うのに許可や届け出は必要ですか？",
@@ -433,7 +433,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
     ],
     "ko": [
         ("추첨권 생성기는 정말 무료인가요?",
-         "네, 지금은 무료이며 계정이나 비밀번호가 필요 없습니다. 나중에 유료 버전을 도입할 계획이지만 날짜나 가격은 아직 정해지지 않았습니다. 그때까지는 자유롭게 사용하세요."),
+         "네, 무료이며 계정이나 비밀번호를 요구하지 않습니다.{financiamento}"),
         ("사이트를 쓰려면 계정을 만들어야 하나요?",
          "아니요. 템플릿을 올리고 번호를 고른 뒤 응모권을 내려받으면 됩니다. 어디에도 가입할 필요가 없고 계정, 이메일, 비밀번호도 없습니다."),
         ("한 번에 응모권을 몇 장까지 만들 수 있나요?",
@@ -451,7 +451,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("모바일에서도 잘 작동하나요? 앱으로 설치할 수 있나요?",
          "네. 사이트는 휴대폰과 태블릿에 맞춰지고, 브라우저에서 바로 앱(PWA)으로 설치할 수 있습니다. 자체 아이콘이 생기고 앱스토어도 필요 없습니다."),
         ("몇 개 언어로 제공되나요?",
-         "{n_linguas}개 언어로 제공되며, 브라우저 언어에 따라 자동으로 선택됩니다(헤더의 선택기에서 변경 가능). 각 언어는 고유한 주소를 가지며, 예를 들어 영어는 /en입니다."),
+         "{n_linguas}개 언어를 지원합니다. 기본 주소는 포르투갈어로 열립니다. 머리글의 선택기에서 다른 언어를 고르면 이 브라우저에서 기억됩니다. 언어마다 고유한 주소가 있으며, 예를 들어 영어는 /en입니다."),
         ("Windows 앱은 이 사이트와 다른가요?",
          "같은 생성 엔진(같은 용지 배치와 번호 매기기)을 사용하지만, 설치 후 인터넷 없이 실행되는 별도의 프로그램입니다. 템플릿 편집기나 공유 링크가 있는 추첨처럼 사이트에만 있는 기능도 있고, 요청을 자체 파일로 저장하는 것처럼 앱에만 있는 기능도 있습니다."),
         ("추첨을 하려면 허가나 승인이 필요한가요?",
@@ -459,7 +459,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
     ],
     "hi": [
         ("क्या रैफ़ल जनरेटर सच में मुफ़्त है?",
-         "हाँ, आज यह मुफ़्त है और किसी खाते या पासवर्ड की ज़रूरत नहीं। आगे किसी संस्करण के लिए शुल्क लेने की योजना है, पर अभी कोई तारीख़ या दाम तय नहीं है; जब तक यह न बदले, इसे आज़ादी से इस्तेमाल करें।"),
+         "हाँ, यह मुफ़्त है और कोई खाता या पासवर्ड नहीं माँगता।{financiamento}"),
         ("साइट इस्तेमाल करने के लिए खाता बनाना ज़रूरी है?",
          "नहीं। टेम्पलेट अपलोड करें, नंबर चुनें और कहीं भी पंजीकरण किए बिना टिकट डाउनलोड करें: कोई खाता, ईमेल या पासवर्ड नहीं।"),
         ("मैं एक साथ कितने रैफ़ल टिकट बना सकता हूँ?",
@@ -477,7 +477,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("क्या यह मोबाइल पर अच्छे से चलता है? क्या इसे ऐप की तरह इंस्टॉल कर सकते हैं?",
          "हाँ: साइट मोबाइल और टैबलेट के अनुसार ढल जाती है, और इसे ब्राउज़र से सीधे ऐप (PWA) की तरह इंस्टॉल किया जा सकता है, अपने आइकॉन के साथ और ऐप स्टोर की ज़रूरत के बिना।"),
         ("यह कितनी भाषाओं में उपलब्ध है?",
-         "{n_linguas} भाषाओं में, जो आपके ब्राउज़र की भाषा से अपने आप चुनी जाती हैं (हेडर के सेलेक्टर में बदली जा सकती हैं); हर भाषा का अपना पता है, जैसे अंग्रेज़ी के लिए /en।"),
+         "{n_linguas} भाषाओं में। मुख्य पता पुर्तगाली में खुलता है; हेडर के चयनकर्ता से दूसरी भाषा चुनें और साइट इसी ब्राउज़र में उसे याद रखती है। हर भाषा का अपना पता है, जैसे अंग्रेज़ी के लिए /en।"),
         ("क्या Windows ऐप इस साइट से अलग है?",
          "यह वही जनरेशन इंजन इस्तेमाल करता है (वही शीट लेआउट और नंबरिंग), लेकिन यह अलग प्रोग्राम है जो इंस्टॉल होने के बाद इंटरनेट के बिना चलता है; कुछ सुविधाएँ सिर्फ़ साइट पर हैं (टेम्पलेट एडिटर, शेयर करने योग्य लिंक वाला ड्रॉ) और कुछ सिर्फ़ ऐप में (अनुरोध को अपनी फ़ाइल में सहेजना)।"),
         ("क्या रैफ़ल के लिए अनुमति या लाइसेंस चाहिए?",
@@ -492,6 +492,20 @@ DADOS["pt-br"] = _ptbr.derivar_tudo(DADOS["pt"])      # o portugues do Brasil de
 N_PERGUNTAS = len(DADOS["pt"])
 
 
+# A quem se pede a licença em Portugal (#306, decisão do dono 2026-12-22): só em português de Portugal, com o diploma oficial (verificado no
+# Diário da República em 2026-12-23: o DL 98/2018 passa a autorização das rifas para o presidente da câmara). Sem prazos nem taxas de um município.
+LICENCA_PT = ("Em Portugal, o pedido faz-se em regra à câmara municipal (Decreto-Lei n.º 98/2018). Trate disso com antecedência, porque pode "
+              "demorar semanas, e veja o regulamento do seu concelho.")
+FONTE_LICENCA_PT = {"texto": "Decreto-Lei n.º 98/2018 (Diário da República)", "para": "https://diariodarepublica.pt/dr/detalhe/decreto-lei/98-2018-117128624"}
+_ANTES_DE = " Este serviço não sabe qual é o seu caso"     # a ressalva fica sempre no fim da resposta
+
+
+def _financiamento(lingua: str) -> str:
+    """As frases de «como se paga» que estiverem ligadas, prontas a juntar à 1.ª resposta (vazio sem DONATIVO_URL nem anúncios, #367)."""
+    junta = "" if lingua in ("zh", "ja") else " "
+    return "".join(junta + f for f in textos_legais.financiamento(lingua))
+
+
 def _valores(lingua: str = "pt") -> dict:
     """Os valores dos marcadores: a configuracao do servico, nunca inventados (como `textos_legais._valores`)."""
     milhares = lambda n: f"{n:,}".replace(",", " ")  # noqa: E731
@@ -501,6 +515,7 @@ def _valores(lingua: str = "pt") -> dict:
         "upload_mb": config.limite_upload_mb(),
         "max_qr": milhares(config.max_numeros_qr()),
         "n_linguas": len(i18n.LINGUAS),
+        "financiamento": _financiamento(lingua),
         # o endereco dos guias na lingua da pagina (como `seo.caminho_na_lingua`; `seo` importa este modulo, por isso nao se importa aqui)
         "como_fazer": "/como-fazer" if lingua == "pt" else f"/{lingua}/como-fazer",
     }
@@ -511,4 +526,9 @@ def perguntas(lingua: str = "pt") -> list[dict]:
     lingua = lingua if lingua in DADOS else "pt"
     pares = DADOS[lingua]
     valores = _valores(lingua)
-    return [{"pergunta": p.format_map(valores), "resposta": r.format_map(valores)} for p, r in pares]
+    saida = [{"pergunta": p.format_map(valores), "resposta": r.format_map(valores)} for p, r in pares]
+    if lingua == "pt":
+        licenca = next(i for i, (_, r) in enumerate(pares) if "{como_fazer}" in r)     # a pergunta da licença
+        saida[licenca]["resposta"] = saida[licenca]["resposta"].replace(_ANTES_DE, f" {LICENCA_PT}{_ANTES_DE}")
+        saida[licenca]["fonte"] = FONTE_LICENCA_PT
+    return saida

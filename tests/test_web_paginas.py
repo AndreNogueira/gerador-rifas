@@ -149,3 +149,31 @@ def test_o_changelog_e_a_404_saem_limpos_e_o_titulo_inicial_cabe(lingua, tmp_pat
         assert f'href="{prefixo or "/"}"' in corpo and f'href="{prefixo}/como-fazer"' in corpo
         titulo = re.search(r"<title>([^<]+)</title>", c.get(prefixo or "/").text)[1]
         assert len(titulo) <= 60, (lingua, titulo)
+
+
+def test_a_faq_diz_a_quem_pedir_a_licenca_em_portugal_com_a_fonte(c):
+    """#306: só em português de Portugal, com o diploma oficial, sem prazos de um município e sem perder a ressalva."""
+    pt = c.get("/api/faq", headers=PT).json()["perguntas"]
+    (r,) = [p for p in pt if p["fonte"]]
+    assert "câmara municipal (Decreto-Lei n.º 98/2018)" in r["resposta"] and r["resposta"].endswith("não é aconselhamento legal.")
+    assert r["fonte"]["para"].startswith("https://diariodarepublica.pt/") and not re.search(r"\b\d+ dias|€", r["resposta"])
+    for lg in ("pt-br", "en"):
+        outras = c.get("/api/faq", headers={"X-Lingua": lg}).json()["perguntas"]
+        assert all(p["fonte"] is None for p in outras) and "98/2018" not in str(outras)
+
+
+@pytest.mark.parametrize("lingua", list(i18n.LINGUAS))
+def test_a_faq_so_fala_de_donativos_configurados_e_diz_como_se_escolhe_a_lingua(lingua, monkeypatch):
+    """#367 e #312: sem plano de cobrar; donativos só com DONATIVO_URL; o endereço principal abre em português (não segue o browser)."""
+    from web import faq
+
+    monkeypatch.delenv("DONATIVO_URL", raising=False)
+    monkeypatch.delenv("ADSENSE_CLIENTE", raising=False)
+    sem = faq.perguntas(lingua)
+    frase = i18n.traduzir("web_sobre_donativos", lingua)
+    assert frase not in sem[0]["resposta"] and not any("{" in p["resposta"] for p in sem)
+    monkeypatch.setenv("DONATIVO_URL", "https://exemplo.pt/doar")
+    com = faq.perguntas(lingua)
+    assert com[0]["resposta"].startswith(sem[0]["resposta"]) and com[0]["resposta"].endswith(frase)
+    if lingua in ("pt", "pt-br"):
+        assert "abre em português" in sem[9]["resposta"] and "cobrar" not in sem[0]["resposta"]

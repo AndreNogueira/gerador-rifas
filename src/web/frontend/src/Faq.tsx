@@ -40,6 +40,13 @@ export function Faq() {
               <details key={p.pergunta}>
                 <summary>{p.pergunta}</summary>
                 <p>{p.resposta}</p>
+                {p.fonte && (
+                  <p>
+                    <a href={p.fonte.para} target="_blank" rel="noopener noreferrer">
+                      {p.fonte.texto}
+                    </a>
+                  </p>
+                )}
               </details>
             ))}
           </div>

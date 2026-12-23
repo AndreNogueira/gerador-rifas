@@ -29,5 +29,8 @@ describe("perguntas frequentes", () => {
     expect(detalhes.length).toBeGreaterThanOrEqual(2);
     expect(faq.querySelector("summary")?.textContent).toBe("É mesmo gratuito?");
     await waitFor(() => expect(document.title).toContain("Perguntas frequentes"));
+    const fonte = faq.querySelector("details a"); // #306: a ligação oficial, noutro separador
+    expect(fonte).toHaveAttribute("href", "https://exemplo.pt/diploma");
+    expect(fonte).toHaveAttribute("rel", "noopener noreferrer");
   });
 });

@@ -230,6 +230,7 @@ class GlossarioTexto(BaseModel):
 class PerguntaFrequente(BaseModel):
     pergunta: str
     resposta: str
+    fonte: LigacaoTexto | None = None      # ligacao a um diploma ou pagina oficial
 
 
 class Faq(BaseModel):

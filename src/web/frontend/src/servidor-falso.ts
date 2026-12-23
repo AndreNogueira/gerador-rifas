@@ -902,7 +902,11 @@ export class ServidorFalso {
     if (url === "/api/faq")
       return this.responder({
         perguntas: [
-          { pergunta: "É mesmo gratuito?", resposta: "Sim, é gratuito e não pede conta." },
+          {
+            pergunta: "É mesmo gratuito?",
+            resposta: "Sim, é gratuito e não pede conta.",
+            fonte: { para: "https://exemplo.pt/diploma", texto: "Diploma de teste" },
+          },
           {
             pergunta: "Os meus ficheiros ficam guardados?",
             resposta: "Não para sempre: só numa sessão temporária.",

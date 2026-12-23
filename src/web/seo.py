@@ -409,12 +409,17 @@ def _body_changelog(lg: str) -> str:
     return f"<h1>Changelog</h1><p>{html.escape(texto('d_changelog', lg))}</p>{''.join(blocos)}{_back_link(lg)}"
 
 
+def _fonte(f: dict | None) -> str:
+    """A ligacao oficial de uma resposta das perguntas frequentes (ou nada)."""
+    return f'<p><a href="{html.escape(f["para"])}" rel="noopener noreferrer">{html.escape(f["texto"])}</a></p>' if f else ""
+
+
 def _body_faq(lg: str) -> str:
     """`/perguntas-frequentes`: titulo, intro curta e cada pergunta/resposta (um `<h2>` por pergunta, para so haver um `<h1>` na pagina,
     como as outras). O mesmo texto formatado (`faq.perguntas`) alimenta o JSON-LD `FAQPage` em `header()`, para nunca haver
     divergencia entre o que se ve e o que se declara aos motores de busca."""
     perguntas = faq.perguntas(lg)
-    secoes = "".join(f"<h2>{html.escape(p['pergunta'])}</h2><p>{html.escape(p['resposta'])}</p>" for p in perguntas)
+    secoes = "".join(f"<h2>{html.escape(p['pergunta'])}</h2><p>{html.escape(p['resposta'])}</p>{_fonte(p.get('fonte'))}" for p in perguntas)
     return f"<h1>{html.escape(i18n.traduzir('web_faq', lg))}</h1><p>{html.escape(texto('d_faq', lg))}</p>{secoes}{_back_link(lg)}"
 
 
