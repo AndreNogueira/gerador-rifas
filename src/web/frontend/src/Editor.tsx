@@ -400,7 +400,7 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
     atual?.rot && (atual.tipo === "texto" || atual.tipo === "numero")
       ? `rotate(-${atual.rot} ${atual.x} ${atual.y})`
       : undefined;
-  const usarOk = semProblemas(p) && !!s.sessao && s.ocupado === null;
+  const usarOk = semProblemas(p) && s.ocupado === null;
 
   return (
     <div className="pagina pagina-larga">

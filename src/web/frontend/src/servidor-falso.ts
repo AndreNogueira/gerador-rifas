@@ -382,7 +382,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_sobre_corpo:
       "**Para quem é.** {app} é para escolas e associações.\n\n**O que faz.** Numera bilhetes e arruma-os na folha.\n\n**Gratuito e privado.** Sem conta nem registo.",
     web_sobre_quem: "**Quem o faz.** {app} é feito por {nome}.",
-    web_api_texto: "A API pública v1 gera lotes de rifas.\n\nPeça uma chave em /api/v1/docs.",
+    web_api_texto:
+      "A API pública v1 gera lotes de rifas.\n\nPeça uma chave com POST /signup e levante-a com POST /signup/claim.",
     web_data_escolher: "Escolher a data",
     web_data_anterior: "Mês anterior",
     web_data_seguinte: "Mês seguinte",
@@ -1091,7 +1092,7 @@ export class ServidorFalso {
       return this.responder({
         folha: null,
         resumo: {
-          texto: `${Number(c.fim) - Number(c.inicio) + 1} números`,
+          texto: `${Number(c.fim) - Number(c.inicio) + 1 - (c.saltar ? c.saltar.split(",").length : 0)} números`,
           aviso: false,
           max_ativo: c.modo === "varios",
         },

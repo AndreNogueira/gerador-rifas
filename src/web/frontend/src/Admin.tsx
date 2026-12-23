@@ -673,7 +673,10 @@ export function Admin() {
               <Numero
                 rotulo="Sessões"
                 valor={formatarNumero(r?.sessoes ?? 0)}
-                explica="Visitas que abriram o gerador (uma sessão por separador aberto, sem contas)."
+                sub={
+                  r?.sessoes_robos ? `mais ${formatarNumero(r.sessoes_robos)} de robôs, à parte` : undefined
+                }
+                explica="Visitas que abriram o gerador (uma sessão por separador aberto, sem contas). Os robôs não entram aqui, nem no funil, nas línguas ou nos países."
               />
               <Numero
                 rotulo="Pré-visualizações"

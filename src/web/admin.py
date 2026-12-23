@@ -191,16 +191,17 @@ def dados(intervalo: str = "6h", serv: Servico = Depends(service)) -> dict:
     janela, passo = INTERVALOS[intervalo]
     desde = int(time.time()) - janela
     m = serv.metricas
-    return {
-        "intervalo": intervalo,
-        "desde": desde,
-        "passo_s": passo,
-        "sistema": m.serie_sistema(desde, passo),
-        "pedidos": m.serie_pedidos(desde, passo),
-        "eventos": m.serie_eventos(desde, passo),
-        "tabela_pedidos": m.tabela_pedidos(desde),
-        "resumo": m.resumo(desde),
-    }
+    with m.uma_so_descarga():
+        return {
+            "intervalo": intervalo,
+            "desde": desde,
+            "passo_s": passo,
+            "sistema": m.serie_sistema(desde, passo),
+            "pedidos": m.serie_pedidos(desde, passo),
+            "eventos": m.serie_eventos(desde, passo),
+            "tabela_pedidos": m.tabela_pedidos(desde),
+            "resumo": m.resumo(desde),
+        }
 
 
 def paineis_de_outras_tabelas(serv: Servico):
@@ -386,6 +387,7 @@ def _estado_alertas(serv: Servico) -> dict:
     except Exception:  # noqa: BLE001
         ultimos = {}
     regras = [{"chave": "erros5xx", "texto": f"{alertas.LIMITE_5XX} ou mais erros do servidor (5xx) em {alertas.JANELA_S // 60} minutos"},
+              {"chave": "geracoes_falhadas", "texto": f"{alertas.LIMITE_GERACOES_FALHADAS} ou mais gerações falhadas em {alertas.JANELA_S // 60} minutos e nenhuma concluída"},
               {"chave": "reinicios", "texto": f"{alertas.LIMITE_REINICIOS} ou mais reinícios do motor em {alertas.JANELA_S // 60} minutos"},
               {"chave": "memoria", "texto": f"memória do contentor acima de {alertas.LIMITE_MEMORIA_MB} MB (limite do Render: 512)"},
               {"chave": "base_de_dados", "texto": f"a base de dados sem resposta há {alertas.VERIFICACOES_BD} verificações seguidas"},
@@ -531,13 +533,17 @@ def pedidos_chave(serv: Servico = Depends(service)) -> list[dict]:
 
 @router.post("/pedidos-chave/{id_}/aprovar", dependencies=[Depends(exigir_admin)])
 def aprovar_pedido_chave(id_: str, corpo: QuotaAprovar, serv: Servico = Depends(service)) -> dict:
-    """Cria a chave de verdade com esta quota. A chave em claro **só aparece nesta resposta**; o dono partilha-a com quem pediu."""
+    """Aprova com esta quota. A chave **não vem aqui**: quem a pediu levanta-a com o segredo que recebeu (`POST /api/v1/signup/claim`). Só um pedido
+    antigo, feito antes de haver segredo, traz a chave nesta resposta (uma única vez), para o dono a entregar."""
     r = serv.chaves.aprovar_pedido(id_, corpo.quota_dia)
     if r is None:
         raise HTTPException(404, "Pedido inexistente ou já decidido", headers=_SEM_CACHE)
-    info, chave = r
-    _registar(serv, "pedido_chave_aprovado", detalhe=f"{info.nome} ({info.id})")
-    return {"id": info.id, "nome": info.nome, "prefixo": info.prefixo, "quota_dia": info.quota, "chave": chave}
+    _registar(serv, "pedido_chave_aprovado", detalhe=f"{r.nome} ({r.chave[0].id if r.chave else id_})")
+    resposta = {"nome": r.nome, "quota_dia": r.quota, "por_levantar": r.chave is None}
+    if r.chave is not None:
+        info, chave = r.chave
+        resposta |= {"id": info.id, "prefixo": info.prefixo, "chave": chave}
+    return resposta
 
 
 @router.post("/pedidos-chave/{id_}/recusar", status_code=204, dependencies=[Depends(exigir_admin)])

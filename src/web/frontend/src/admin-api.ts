@@ -112,7 +112,9 @@ export interface Contagem {
   n: number;
 }
 export interface Resumo {
+  /** Sessões abertas por pessoas; as dos robôs contam à parte. */
   sessoes: number;
+  sessoes_robos: number;
   previas: { ok: number; erro: number };
   templates: { ok: number; erro: number };
   algarismos: { ok: number; erro: number };
@@ -157,6 +159,8 @@ export interface SerieDiaria {
   valores: (number | null)[];
   /** Como se resume a série no período. */
   agregado: "soma" | "media" | "max";
+  /** Só nas percentagens: a do período inteiro (soma a dividir por soma), que não é a média das dos dias; `null` = sem dados. */
+  resumo?: number | null;
 }
 export interface PainelDiario {
   id: string;
@@ -181,6 +185,8 @@ export interface Evolucao {
   versoes?: { dia: string; versao: string }[];
   /** «historico»: lido do histórico permanente (mais de 90 dias; um resumo por dia, até ontem). */
   origem?: "historico";
+  /** O último dia em que os números ainda misturam pessoas e robôs (`null` = nenhum dia do período). */
+  robos_incluidos_ate?: string | null;
   dias_com_dados?: number;
   paineis: PainelDiario[];
 }
@@ -326,6 +332,13 @@ export interface ChaveCriada {
   chave: string;
 }
 
+/** A resposta a aprovar um pedido público: a chave levanta-a quem a pediu. Só um pedido antigo (sem código de levantamento) a traz aqui. */
+export interface PedidoAprovado extends Partial<Pick<ChaveCriada, "id" | "prefixo" | "chave">> {
+  nome: string;
+  quota_dia: number;
+  por_levantar: boolean;
+}
+
 export interface PedidoChaveApi {
   id: string;
   nome: string;
@@ -413,10 +426,10 @@ export const adminApi = {
     await pedirJson(`/api/admin/chaves/${encodeURIComponent(id)}`, "DELETE");
   },
   pedidosChave: () => ver<PedidoChaveApi[]>("/api/admin/pedidos-chave"),
-  async pedidoChaveAprovar(id: string, quota_dia: number): Promise<ChaveCriada> {
+  async pedidoChaveAprovar(id: string, quota_dia: number): Promise<PedidoAprovado> {
     return (await (
       await pedirJson(`/api/admin/pedidos-chave/${encodeURIComponent(id)}/aprovar`, "POST", { quota_dia })
-    ).json()) as ChaveCriada;
+    ).json()) as PedidoAprovado;
   },
   async pedidoChaveRecusar(id: string): Promise<void> {
     await pedirJson(`/api/admin/pedidos-chave/${encodeURIComponent(id)}/recusar`, "POST");

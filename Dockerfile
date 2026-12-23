@@ -45,8 +45,11 @@ ENV HOST=0.0.0.0 PORT=8080 RIFAS_ARMAZENAMENTO=/data
 # docs/PLANO_MEMORIA.md (opcao 1): o glibc nao devolve ao SO o arena usado por uploads grandes (picos medidos no Render, nunca descem sem reiniciar).
 # Limitar os arenas reduz esse efeito, sem custo de desempenho relevante para um servico de 1 processo.
 ENV MALLOC_ARENA_MAX=2
-RUN uv sync --frozen --no-dev && useradd --create-home rifas && mkdir /data && chown rifas /data
+# O bytecode (.pyc) das dependencias e de `src` faz-se aqui: em execucao nunca se grava (PYTHONDONTWRITEBYTECODE e utilizador sem root) e, sem ele, cada
+# arranque do servidor e do processo do motor recompilava tudo no CPU pequeno do Render. Custa umas dezenas de MB na imagem.
+RUN uv sync --frozen --no-dev --compile-bytecode && useradd --create-home rifas && mkdir /data && chown rifas /data
 COPY src ./src
+RUN /opt/venv/bin/python -m compileall -q src
 COPY --from=frontend /frontend/dist ./src/web/frontend/dist
 # Sem `app/assets` (~20 MB de videos e capturas): o servidor descarrega-os no arranque do .zip em ASSETS_URL (armazenamento de objetos; docs/ASSETS.md).
 # Sem essa variavel o tutorial funciona na mesma, so que sem videos nem capturas.

@@ -19,17 +19,17 @@ import time
 from dataclasses import dataclass, field
 from pathlib import Path
 from types import SimpleNamespace
-from typing import Literal
+from typing import Any, Literal
 
 import core
 from core import entradas, i18n, saida
-from fastapi import Depends, FastAPI, Request, Response, Security
+from fastapi import Depends, FastAPI, Header, Request, Response, Security
 from fastapi.responses import JSONResponse, StreamingResponse
 from fastapi.security import APIKeyHeader
 from pydantic import BaseModel, Field
 
 from . import VERSAO, callback, config, entradas_http, rotas
-from .chaves_api import InfoChave
+from .chaves_api import DIAS_PEDIDO, InfoChave
 from .limites import ler_corpo
 from .modelos import Campos, ErroApi
 from .sessoes import _ficheiros, ler_progresso, texto_de_erro, trabalho_dos_campos
@@ -44,12 +44,15 @@ Generate **several raffle-ticket jobs at once** from a single template (a *batch
 4. `GET /batches/{id}/download` (a ZIP with every PDF) or `GET /batches/{id}/items/{n}/download`.
 5. `DELETE /batches/{id}` when you are done (otherwise everything is deleted after 30 minutes without activity).
 
-Authenticate with the `X-API-Key` header. Keys are issued by the service owner. Limits (per key): requests per minute, numbers per day,
+**Getting a key** (no account, no e-mail): `POST /signup` returns a `claim_secret` — shown only once, so keep it. A person reviews the request; try
+`POST /signup/claim` with that secret from time to time. While the request waits you get `202`; once approved, you get the key, **a single time**.
+
+Authenticate with the `X-API-Key` header. Limits (per key): requests per minute, numbers per day,
 items and numbers per batch, active batches. The server generates **one job at a time**: your items wait their turn behind the website's users
 (`queued` state). Messages about the template or the numbers are returned in the language of the `X-Lingua` (or `Accept-Language`) header.
 """
 
-_cabecalho_chave = APIKeyHeader(name="X-API-Key", auto_error=False, description="API key issued by the service owner (`rk_...`).")
+_cabecalho_chave = APIKeyHeader(name="X-API-Key", auto_error=False, description="Your API key (`rk_...`): see `POST /signup`.")
 
 
 # ====================================================================== modelos (contrato publico, em ingles)
@@ -168,8 +171,67 @@ class SignupIn(BaseModel):
 
 
 class SignupOut(BaseModel):
-    id: str
-    message: str = "Request received. The service owner reviews it and shares a key with you once approved (no automated delivery)."
+    id: str = Field(description="Reference of the request (not secret).")
+    claim_secret: str = Field(description="Collects the key at `POST /signup/claim`. Shown only in this response: keep it.")
+    message: str = (f"Request received. Keep `claim_secret`: once the service owner approves the request, `POST /signup/claim` gives you the key in "
+                    f"exchange for it, a single time. The secret is valid for {DIAS_PEDIDO} days.")
+
+
+class ClaimIn(BaseModel):
+    claim_secret: str = Field(min_length=1, max_length=200, description="The `claim_secret` returned by `POST /signup`.")
+
+
+class ClaimOut(BaseModel):
+    state: Literal["pending", "approved"]
+    api_key: str = Field("", description="The key for the `X-API-Key` header. Only when `approved`, and only in this response: it cannot be shown again.")
+    key_id: str = ""
+    daily_quota_numbers: int = 0
+    message: str = ""
+
+
+# ---------------------------------------------------------------------- os erros e os uploads no `openapi.json` (so documentacao)
+class ApiError(BaseModel):
+    """Every error raised by the service itself."""
+    detail: str = Field(description="What went wrong, ready to show. Rules about the template or the numbers come in the language of `X-Lingua`.")
+    tipo: Literal["aviso", "erro"] = Field(description="`aviso`: you can fix it (or wait) and try again. `erro`: it will not work as it is.")
+
+
+class ValidationProblem(BaseModel):
+    type: str
+    loc: list[str | int] = Field(description="Where the problem is, e.g. `[\"body\", \"items\", 0, \"last\"]`.")
+    msg: str
+
+
+class ValidationError(BaseModel):
+    """The request does not match this schema (missing field, wrong type, out of range): here `detail` is a **list**."""
+    detail: list[ValidationProblem]
+
+
+_DESCRICAO_ERROS = {
+    401: "Missing or invalid `X-API-Key`.",
+    404: "Not found: unknown or expired batch (or the batch of another key), or nothing to download.",
+    409: "The batch is not in the right state: it already started, or the files are missing or not accepted yet.",
+    413: "The request body is too large.",
+    422: "Two shapes. `detail` is a **text** when a rule of the service refuses the request (`ApiError`) and a **list** when the request does not match this schema "
+         "(`ValidationError`).",
+    429: "Too many requests per minute, too many active batches or daily quota exceeded: see `detail`.",
+    500: "The template could not be analysed (it took too long or needed too much memory).",
+    503: "The server is busy or full: try again in a moment.",
+}
+
+
+def _erros(*codigos: int) -> dict[int | str, dict[str, Any]]:
+    """O `responses=` de uma rota: os erros que ela pode mesmo devolver, com o seu formato."""
+    return {c: {"model": ApiError | ValidationError if c == 422 else ApiError, "description": _DESCRICAO_ERROS[c]} for c in codigos}
+
+
+_BINARIO = {"schema": {"type": "string", "format": "binary"}}
+
+
+def _corpo_cru(*tipos: str) -> dict:
+    """O `openapi_extra=` de um upload: o corpo e o proprio ficheiro (le-se de `request.stream()`, por isso o FastAPI nao o descobre sozinho)."""
+    return {"requestBody": {"required": True, "description": "The file itself, not a form. The type is checked from the bytes.",
+                            "content": {t: _BINARIO for t in tipos}}}
 
 
 # ====================================================================== estado em memoria dos lotes
@@ -184,17 +246,19 @@ class ItemEstado:
     erro: tuple | None = None
     feitas: int = 0
     total: int = 0
+    gasto: bool = False                              # os numeros deste item contam para a quota (ver `_correr_item`)
 
 
 @dataclass
 class Lote:
     id: str
     chave: str
+    info: InfoChave
     sessao: str
     itens: list[ItemEstado]
     fase: str = "preparing"                          # preparing | running | finished
     cancelar: bool = False
-    consumido: int = 0
+    dia_quota: int = 0                               # o dia (UTC) em que a quota foi gasta: e a esse que se devolve
     tarefa: asyncio.Task | None = None
     criado: float = field(default_factory=time.time)
     callback_url: str = ""
@@ -247,8 +311,9 @@ def lotes(request: Request) -> Lotes:
     return request.app.state.lotes
 
 
-def lingua(request: Request) -> str:
-    return rotas.language(request)
+def lingua(request: Request,
+           _x_lingua: str = Header("", alias="X-Lingua", description="Language of the messages, e.g. `pt`, `en`, `pt-br`. Default: `Accept-Language`.")) -> str:
+    return rotas.language(request)                                    # o parametro so existe para aparecer no `openapi.json`
 
 
 def chave_atual(request: Request, valor: str | None = Security(_cabecalho_chave), serv: rotas.Servico = Depends(servico)) -> InfoChave:
@@ -372,6 +437,14 @@ async def _correr_item(serv: rotas.Servico, lote: Lote, s, pasta: Path, i: int, 
         (pasta / f).unlink(missing_ok=True)
     s.gerar = rotas.Geracao(estado="a_gerar", nome=it.item.name)
     it.estado = "running"
+    try:
+        await _gerar_item(serv, s, pasta, i, it)
+    finally:                                                       # tambem quando o lote e apagado a meio (a tarefa e cancelada)
+        # So nao se paga o que falhou por si. Um item interrompido por quem o pediu paga-se: senao, arrancar e cancelar em ciclo usava o motor de graca.
+        it.gasto = it.entrega is not None or lote.cancelar
+
+
+async def _gerar_item(serv: rotas.Servico, s, pasta: Path, i: int, it: ItemEstado) -> None:
     t0 = time.perf_counter()
     await rotas._internal_generation(serv, s, pasta, it.args)         # liberta a vez do motor no fim (Motor.gerar)
     g = s.gerar
@@ -391,6 +464,18 @@ async def _correr_item(serv: rotas.Servico, lote: Lote, s, pasta: Path, i: int, 
     else:
         it.estado, it.erro = "failed", g.erro or ("exc", "unknown error")
     serv.metricas.evento("api_geracao", it.estado, v1=time.perf_counter() - t0, v2=it.numeros)
+
+
+async def _devolver_quota(serv: rotas.Servico, lote: Lote) -> None:
+    """Devolve a quota dos itens que nao se pagam: os que falharam e os que nem chegaram a comecar."""
+    numeros = sum(it.numeros for it in lote.itens if not it.gasto)
+    if not numeros:
+        return
+    try:
+        await asyncio.to_thread(serv.chaves.devolver, lote.info, numeros, lote.dia_quota, 0)
+        serv.metricas.evento("api_v1", "quota_devolvida", v2=numeros)
+    except Exception:  # noqa: BLE001 - sem base o lote acaba na mesma; fica a marca nas metricas
+        serv.metricas.evento("api_v1", "quota_por_devolver", v2=numeros)
 
 
 async def _entregar_callback(serv: rotas.Servico, lote: Lote, s, pasta: Path) -> None:
@@ -417,11 +502,14 @@ async def _correr_lote(serv: rotas.Servico, lote: Lote, s, pasta: Path) -> None:
         for it in lote.itens:
             if it.estado in ("pending", "queued", "running"):
                 it.estado = "cancelled"
-        lote.fase = "finished"
-        if lote.callback_url:                                      # nunca atrasa o fim visivel do lote (tarefa a parte)
-            tarefa = asyncio.create_task(_entregar_callback(serv, lote, s, pasta))
-            _tarefas_callback.add(tarefa)
-            tarefa.add_done_callback(_tarefas_callback.discard)
+        try:
+            await _devolver_quota(serv, lote)                      # antes do fim visivel: quem ve `failed` ja encontra a quota reposta
+        finally:
+            lote.fase = "finished"
+            if lote.callback_url:                                  # nunca atrasa o fim visivel do lote (tarefa a parte)
+                tarefa = asyncio.create_task(_entregar_callback(serv, lote, s, pasta))
+                _tarefas_callback.add(tarefa)
+                tarefa.add_done_callback(_tarefas_callback.discard)
 
 
 # ====================================================================== a aplicacao
@@ -438,8 +526,10 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
 
     @api.middleware("http")
     async def _cabecalhos_limite(request: Request, call_next):
-        """`X-RateLimit-*` em toda a resposta autenticada (nao so ao bater no 429): convencao comum (GitHub/Stripe)."""
+        """`no-store` nos pedidos de chave e `X-RateLimit-*` em toda a resposta autenticada (nao so ao bater no 429): convencao comum (GitHub/Stripe)."""
         resposta = await call_next(request)
+        if "/signup" in request.url.path:                       # estas respostas (e as recusas) podem levar um segredo: nenhuma cache as guarda
+            resposta.headers["Cache-Control"] = "no-store"
         chave_id = getattr(request.state, "chave_id", None)
         if chave_id is not None:
             maximo = config.api_pedidos_por_min()
@@ -451,8 +541,12 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
 
     seguro = [Depends(chave_atual)]
 
-    @api.post("/batches", response_model=BatchOut | DryRunOut, status_code=201, dependencies=seguro, tags=["batches"], summary="Create a batch")
-    async def criar(corpo: BatchIn, request: Request, dry_run: bool = False, info: InfoChave = Depends(chave_atual), todos: Lotes = Depends(lotes),
+    @api.post("/batches", response_model=BatchOut | DryRunOut, status_code=201, dependencies=seguro, tags=["batches"], summary="Create a batch",
+              responses=_erros(401, 404, 413, 422, 429, 500, 503))
+    async def criar(corpo: BatchIn, dry_run: bool = False,
+                    idempotency_key: str = Header("", alias="Idempotency-Key", description="Any text (the first 200 characters count). Repeating a request with the "
+                                                  "same value returns the batch created the first time, whatever the body."),
+                    info: InfoChave = Depends(chave_atual), todos: Lotes = Depends(lotes),
                     lg: str = Depends(lingua)) -> BatchOut | DryRunOut:
         """Declares the jobs. Nothing is generated yet: upload the template and the digits, then start — unless `voucher` or `label` is set,
         which generates them right away (no upload needed).
@@ -466,7 +560,7 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
         if corpo.callback_url and not callback.forma_valida(corpo.callback_url):
             raise ErroApi(422, "`callback_url` must be a https:// URL.", "aviso")
         todos.limpar(serv)
-        chave_idem = request.headers.get("idempotency-key", "").strip()[:200]
+        chave_idem = idempotency_key.strip()[:200]
         if not dry_run and chave_idem:
             id_existente = todos.idempotente(info.id, chave_idem)
             if id_existente is not None:
@@ -489,7 +583,7 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
         if s is None:
             raise rotas._busy(lg)
         pasta = serv.sessoes.pasta(s)
-        lote = Lote(id=secrets.token_urlsafe(12), chave=info.id, sessao=s.id, itens=itens, callback_url=corpo.callback_url)
+        lote = Lote(id=secrets.token_urlsafe(12), chave=info.id, info=info, sessao=s.id, itens=itens, callback_url=corpo.callback_url)
         todos.criar(lote)
         if chave_idem:
             todos.registar_idem(info.id, chave_idem, lote.id)
@@ -504,7 +598,8 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
         serv.metricas.evento("api_v1", "lote_criado", v2=len(itens))
         return _vista(lote, s, serv.sessoes.pasta(s), lg)
 
-    @api.get("/batches/{id_}", response_model=BatchOut, tags=["batches"], summary="Batch status and progress")
+    @api.get("/batches/{id_}", response_model=BatchOut, tags=["batches"], summary="Batch status and progress",
+             responses=_erros(401, 404, 422, 429))
     def ver(id_: str, info: InfoChave = Depends(chave_atual), todos: Lotes = Depends(lotes), lg: str = Depends(lingua)) -> BatchOut:
         lote, s, pasta = _lote(id_, info, serv, todos)
         return _vista(lote, s, pasta, lg)
@@ -535,19 +630,25 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
         serv.metricas.evento("api_v1", "template" if template else "algarismos", v2=len(dados) / 1024)
         return _vista(lote, s, pasta, lg)
 
-    @api.put("/batches/{id_}/template", response_model=BatchOut, dependencies=seguro, tags=["batches"], summary="Upload the template PDF (raw body)")
+    @api.put("/batches/{id_}/template", response_model=BatchOut, dependencies=seguro, tags=["batches"], summary="Upload the template PDF (raw body)",
+             responses=_erros(401, 404, 409, 413, 422, 429, 500, 503), openapi_extra=_corpo_cru("application/pdf"))
     async def carregar_template(id_: str, request: Request, info: InfoChave = Depends(chave_atual), todos: Lotes = Depends(lotes), lg: str = Depends(lingua)) -> BatchOut:
         """The raw PDF as the request body (`Content-Type: application/pdf`). The type is checked from the bytes."""
         return await _carregar(id_, request, info, todos, lg, True)
 
-    @api.put("/batches/{id_}/digits", response_model=BatchOut, dependencies=seguro, tags=["batches"], summary="Upload the digits image (raw body)")
+    @api.put("/batches/{id_}/digits", response_model=BatchOut, dependencies=seguro, tags=["batches"], summary="Upload the digits image (raw body)",
+             responses=_erros(401, 404, 409, 413, 422, 429, 500, 503), openapi_extra=_corpo_cru("image/png", "image/jpeg", "application/pdf"))
     async def carregar_algarismos(id_: str, request: Request, info: InfoChave = Depends(chave_atual), todos: Lotes = Depends(lotes), lg: str = Depends(lingua)) -> BatchOut:
         """The image (PNG/JPG) or PDF with the digits 0-9, as the raw request body."""
         return await _carregar(id_, request, info, todos, lg, False)
 
-    @api.post("/batches/{id_}/start", response_model=BatchOut, status_code=202, tags=["batches"], summary="Start generating")
+    @api.post("/batches/{id_}/start", response_model=BatchOut, status_code=202, tags=["batches"], summary="Start generating",
+              responses=_erros(401, 404, 409, 422, 429))
     async def arrancar(id_: str, request: Request, info: InfoChave = Depends(chave_atual), todos: Lotes = Depends(lotes), lg: str = Depends(lingua)) -> BatchOut:
-        """Validates every item against the template, spends the daily quota and queues the batch. Poll `GET /batches/{id}`."""
+        """Validates every item against the template, spends the daily quota and queues the batch. Poll `GET /batches/{id}`.
+
+        The numbers of the items that fail or never start are given back when the batch ends. An item that you interrupt (cancel or delete) while it is
+        being generated is still charged."""
         lote, s, pasta = _lote(id_, info, serv, todos)
         if lote.fase != "preparing":
             raise ErroApi(409, "The batch already started.", "aviso")
@@ -560,45 +661,51 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
                 raise ErroApi(e.estado, f"[items/{i}] {e.texto}", e.tipo) from None
             it.args = rotas.generation_arguments(pasta, s, it.campos, tr, None)
         total = sum(it.numeros for it in lote.itens)
+        lote.dia_quota = serv.chaves.hoje()
         lote.fase = "running"                                       # reserva o lote ANTES de esperar pela base: dois `start` seguidos nao gastam a quota duas vezes
         try:
-            coube = await asyncio.to_thread(serv.chaves.consumir, info, total)
+            coube = await asyncio.to_thread(serv.chaves.consumir, info, total, lote.dia_quota)
         except BaseException:
             lote.fase = "preparing"
             raise
         if todos.obter(id_, info.id) is None or serv.sessoes.obter(s.id) is None:      # apagado enquanto se esperava
             if coube:
-                await asyncio.to_thread(serv.chaves.devolver, info, total)
+                await asyncio.to_thread(serv.chaves.devolver, info, total, lote.dia_quota)
             raise ErroApi(404, "Batch not found.", "erro")
         if not coube:
             lote.fase = "preparing"
             usados, _ = await asyncio.to_thread(serv.chaves.uso_hoje, info)
             serv.metricas.evento("api_v1", "quota")
             raise ErroApi(429, f"Daily quota exceeded: {usados} of {info.quota} numbers used today, this batch needs {total}.", "aviso")
-        lote.consumido = total
         lote.tarefa = s.tarefa = asyncio.create_task(_correr_lote(serv, lote, s, pasta))
         serv.metricas.evento("api_v1", "lote_arrancado", v2=total)
         return _vista(lote, s, pasta, lg)
 
-    @api.post("/batches/{id_}/cancel", response_model=BatchOut, tags=["batches"], summary="Cancel the batch")
+    @api.post("/batches/{id_}/cancel", response_model=BatchOut, tags=["batches"], summary="Cancel the batch",
+              responses=_erros(401, 404, 422, 429))
     async def cancelar(id_: str, info: InfoChave = Depends(chave_atual), todos: Lotes = Depends(lotes), lg: str = Depends(lingua)) -> BatchOut:
-        """Stops the running item and skips the rest. What was already generated stays available until you delete the batch."""
+        """Stops the running item and skips the rest. What was already generated stays available until you delete the batch. The quota of the skipped
+        items is given back; the running item is charged."""
         lote, s, pasta = _lote(id_, info, serv, todos)
         if lote.fase == "running":
             lote.cancelar = True
             rotas.request_cancellation(serv, s, pasta)
         return _vista(lote, s, pasta, lg)
 
-    @api.delete("/batches/{id_}", status_code=204, tags=["batches"], summary="Delete the batch and its files")
-    def apagar(id_: str, info: InfoChave = Depends(chave_atual), todos: Lotes = Depends(lotes)) -> Response:
+    @api.delete("/batches/{id_}", status_code=204, tags=["batches"], summary="Delete the batch and its files",
+                responses=_erros(401, 422, 429))
+    async def apagar(id_: str, info: InfoChave = Depends(chave_atual), todos: Lotes = Depends(lotes)) -> Response:
+        """Stops the batch if it is running and deletes everything. The quota follows the same rule as `cancel`."""
         lote = todos.obter(id_, info.id)
         if lote is not None:
+            lote.cancelar = True                                    # antes de matar o motor: o item interrompido tem de contar como cancelado
             s = serv.sessoes.obter(lote.sessao)
             if s is not None and s.a_correr and serv.motor.geracao == s.id:
                 serv.motor.reiniciar()                              # o processo esta a gerar para este lote: matar e recriar
-            lote.cancelar = True
             serv.sessoes.apagar(lote.sessao)
             todos.remover(id_)
+            if lote.tarefa is not None:
+                await asyncio.wait({lote.tarefa}, timeout=5)        # a resposta so sai com a quota ja acertada (se a base responder a tempo)
         return Response(status_code=204)
 
     def _transferir(e: saida.Entrega, nome: str | None = None) -> StreamingResponse:
@@ -608,7 +715,8 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
         return StreamingResponse(saida.conteudo_da_entrega(e), media_type=e.media_type, headers=cab)
 
     @api.get("/batches/{id_}/items/{n}/download", tags=["batches"], summary="Download one item (PDF, or ZIP if it has several files)",
-             responses={200: {"content": {"application/pdf": {}, "application/zip": {}}}})
+             response_class=StreamingResponse,
+             responses={200: {"content": {"application/pdf": _BINARIO, "application/zip": _BINARIO}}} | _erros(401, 404, 422, 429))
     def descarregar_item(id_: str, n: int, info: InfoChave = Depends(chave_atual), todos: Lotes = Depends(lotes)) -> StreamingResponse:
         lote, _, _ = _lote(id_, info, serv, todos)
         if not 0 <= n < len(lote.itens) or lote.itens[n].entrega is None:
@@ -617,7 +725,8 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
         return _transferir(lote.itens[n].entrega)
 
     @api.get("/batches/{id_}/download", tags=["batches"], summary="Download everything as one ZIP",
-             responses={200: {"content": {"application/zip": {}}}})
+             response_class=StreamingResponse,
+             responses={200: {"content": {"application/zip": _BINARIO}}} | _erros(401, 404, 422, 429))
     def descarregar_tudo(id_: str, info: InfoChave = Depends(chave_atual), todos: Lotes = Depends(lotes)) -> StreamingResponse:
         lote, _, _ = _lote(id_, info, serv, todos)
         ficheiros = [f for it in lote.itens if it.entrega is not None for f in it.entrega.ficheiros]
@@ -626,7 +735,7 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
         serv.metricas.evento("api_v1", "descarga_lote", v2=len(ficheiros))
         return _transferir(saida.Entrega("zip", f"batch-{lote.id}.zip", saida.MEDIA_ZIP, ficheiros))
 
-    @api.get("/usage", response_model=Usage, tags=["account"], summary="Quota and usage of the key")
+    @api.get("/usage", response_model=Usage, tags=["account"], summary="Quota and usage of the key", responses=_erros(401, 429))
     def uso(info: InfoChave = Depends(chave_atual), todos: Lotes = Depends(lotes)) -> Usage:
         """Everything a key needs to self-regulate (stop before a 429, not after): daily quota, active batches, request-rate window."""
         usados, _ = serv.chaves.uso_hoje(info)
@@ -636,10 +745,11 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
                      remaining_today_numbers=max(0, info.quota - usados), active_batches=todos.ativos_da_chave(info.id),
                      requests_per_minute_limit=maximo, requests_remaining_this_minute=restantes)
 
-    @api.post("/signup", response_model=SignupOut, status_code=201, tags=["account"], summary="Request a key (reviewed by the owner)")
+    @api.post("/signup", response_model=SignupOut, status_code=201, tags=["account"], summary="Request a key (reviewed by the owner)",
+              responses=_erros(413, 422, 429, 503))
     def pedir_chave(corpo: SignupIn, request: Request) -> SignupOut:
-        """No `X-API-Key` needed. Creates a pending request for the service owner to review in the admin panel; there is no automated way
-        to fetch the key itself — this only replaces having to contact the owner first to ask for one."""
+        """No `X-API-Key` needed, and no e-mail: creates a request that the service owner approves or refuses. Keep the `claim_secret` of the
+        response (it is shown only once) and use it at `POST /signup/claim` to collect the key after the approval."""
         if not serv.limitador.permitir(rotas._ip(request), "v1-signup", 5):
             raise ErroApi(429, "Too many requests: wait a minute.", "aviso")
         nome = corpo.name.strip()
@@ -651,6 +761,24 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
         if p is None:
             raise ErroApi(503, "Too many requests are waiting for review: try again another day.", "aviso")
         serv.metricas.evento("api_v1", "pedido_chave")
-        return SignupOut(id=p.id)
+        return SignupOut(id=p.id, claim_secret=p.segredo)
+
+    @api.post("/signup/claim", response_model=ClaimOut, tags=["account"], summary="Collect the key of an approved request (once)",
+              responses={202: {"model": ClaimOut, "description": "Still waiting for approval."}} | _erros(404, 413, 422, 429))
+    def levantar_chave(corpo: ClaimIn, request: Request, resposta: Response) -> ClaimOut:
+        """No `X-API-Key` needed. `202` while the request waits for approval; `200` with the key once it is approved. The key is created at that moment
+        and never shown again. `404` in every other case: wrong secret, request refused, key already collected or secret expired. A person approves the
+        requests: trying a few times a day is enough."""
+        if not serv.limitador.permitir(rotas._ip(request), "v1-levantar", 10):
+            raise ErroApi(429, "Too many requests: wait a minute.", "aviso")
+        r = serv.chaves.levantar(corpo.claim_secret.strip())
+        if r is None:
+            raise ErroApi(404, "Nothing to collect: the secret is wrong or expired, the request was refused, or the key was already collected.", "erro")
+        if r == "pendente":
+            resposta.status_code = 202
+            return ClaimOut(state="pending", message="Waiting for approval: try again later.")
+        info, chave = r
+        serv.metricas.evento("api_v1", "chave_levantada")
+        return ClaimOut(state="approved", api_key=chave, key_id=info.id, daily_quota_numbers=info.quota, message="Keep this key: it is not shown again.")
 
     return api

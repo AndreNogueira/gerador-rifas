@@ -105,6 +105,49 @@ test.describe("o gerador, de ponta a ponta", () => {
     expect((await readFile(await pdf.path())).subarray(0, 5).toString("latin1")).toBe("%PDF-");
   });
 
+  test("recarregar mantém o prefixo, os números a saltar e o resumo (issue #295)", async ({ page }) => {
+    await prepararFicheiros(page);
+    await page.getByTestId("prefixos").fill("A-");
+    await page.getByTestId("saltar").fill("13");
+    await page.getByTestId("algarismos").fill("6");
+    await expect(page.getByTestId("resumo")).toContainText("999 números");
+    await page.reload();
+    await expect(page.getByTestId("estado-template")).toContainText("template_exemplo");
+    await expect(page.getByTestId("prefixos")).toHaveValue("A-");
+    await expect(page.getByTestId("saltar")).toHaveValue("13");
+    await expect(page.getByTestId("algarismos")).toHaveValue("6");
+    await expect(page.getByTestId("resumo")).toContainText("999 números");
+    await page.goto("/criar?de=1&ate=20&modo=varios"); // uma ligação partilhada ganha ao que lá estava
+    await expect(page.getByTestId("resumo")).toContainText("20 números");
+    await expect(page.getByTestId("saltar")).toHaveValue("");
+  });
+
+  test("dois separadores: cada um gera com o seu template (issue #326)", async ({ page, context }) => {
+    await prepararFicheiros(page);
+    const outro = await context.newPage();
+    await outro.goto("/criar");
+    await expect(outro.getByTestId("estado-template")).not.toBeEmpty();
+    await expect(outro.getByTestId("estado-template")).not.toContainText("5 bilhetes"); // sessão própria, vazia
+    await outro.getByTestId("galeria").locator("summary").click();
+    await outro.getByTestId("galeria-titulo").fill("DESENHO DO SEPARADOR B");
+    await outro.getByTestId("galeria-usar").click();
+    await expect(outro.getByTestId("estado-template")).toContainText("galeria-");
+    await outro.getByTestId("limpar").click(); // nem isto toca no trabalho do primeiro
+    await expect(outro.getByTestId("estado-template")).not.toContainText("galeria-");
+    await expect(page.getByTestId("estado-template")).toContainText("template_exemplo");
+    const f = await gerarEDescarregar(page, "Rifa do A", "10");
+    expect(f.nome).toBe("Rifa do A - 0001 - 0010.pdf");
+    await page.reload(); // recarregar retoma a mesma sessão
+    await expect(page.getByTestId("estado-template")).toContainText("template_exemplo");
+    await expect(page.getByTestId("descarregar")).toBeVisible();
+    // fechar tudo e voltar a abrir: o último trabalho continua lá
+    await outro.close();
+    const reaberto = await context.newPage();
+    await page.close();
+    await reaberto.goto("/criar");
+    await expect(reaberto.getByTestId("estado-template")).toContainText("template_exemplo");
+  });
+
   test("«Limpar tudo» recomeça do zero", async ({ page }) => {
     await prepararFicheiros(page);
     await page.getByTestId("limpar").click();

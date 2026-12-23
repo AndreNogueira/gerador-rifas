@@ -53,6 +53,13 @@ def test_a_csp_e_so_de_relatorio_e_cobre_o_que_o_site_carrega(c):
     assert "report-uri /api/csp-relatorio" in CSP_RELATORIO                              # destino same-origin (rotas.register_csp_violation)
 
 
+@pytest.mark.parametrize("diretiva,origem", [("img-src", "blob:"), ("connect-src", "https://api.drand.sh")])
+def test_a_csp_nao_conta_como_violacao_o_que_o_proprio_site_faz(diretiva, origem):
+    """As pré-visualizações são imagens `blob:` e o sorteio vai buscar a semente ao drand (#338): sem isto, cada uso contava como uma violação."""
+    diretivas = {nome: valores for nome, *valores in (d.split() for d in CSP_RELATORIO.split(";"))}
+    assert origem in diretivas[diretiva] and origem not in diretivas["default-src"] + diretivas["script-src"]
+
+
 def test_o_hsts_so_vai_com_https_e_sem_subdominios_nem_preload(c):
     assert "strict-transport-security" not in c.get("/").headers                            # http (desenvolvimento): nada
     r = c.get("/", headers={"X-Forwarded-Proto": "https"})                                  # atrás do proxy do Render

@@ -72,6 +72,7 @@ export function Gerador({ campos, calculo, mudar, reiniciar, donativoUrl = "" }:
               campos={campos}
               calculo={calculo}
               mudar={mudar}
+              perdeuFicheiros={s.perdeuFicheiros}
               aoEscolher={(f) => void s.carregarTemplate(f)}
             />
             <CartaoAlgarismos
@@ -274,6 +275,11 @@ function Acoes({
       <p className={`estado cor-${tr?.cor ?? "suave"}`} data-testid="estado" aria-live="polite">
         {tr?.texto ?? ""}
       </p>
+      {s.semLigacao && (
+        <p role="alert" className="cor-aviso" data-testid="estado-rede">
+          {t("web_erro_rede")}
+        </p>
+      )}
       {(s.registo.length > 0 || (sessao?.avisos.length ?? 0) > 0) && (
         <pre ref={registoEl} className="registo" data-testid="registo">
           {[...(sessao?.avisos ?? []), ...s.registo].join("\n")}

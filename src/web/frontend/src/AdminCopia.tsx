@@ -4,7 +4,7 @@ import { Icone } from "./icones";
 
 /*
  * A «Cópia de segurança»: toda a semana (segunda-feira, depois da meia-noite) o serviço grava no armazenamento de objetos do Neon uma cópia dos dados que não se refazem
- * (histórico, objetivos, registo de ações, comentários, textos de SEO e chaves da API em hash), em 8 posições rotativas (`copia.py`). Aqui vê-se se está ligada, quando foi a
+ * (histórico, objetivos, registo de ações, comentários, textos de SEO, chaves da API em hash, códigos dos guardados e partilhas), em 8 posições rotativas (`copia.py`). Aqui vê-se se está ligada, quando foi a
  * última, e o dono pode fazer uma agora. Texto só em português (o painel é do dono).
  */
 const quando = (ts: number) =>
@@ -56,9 +56,10 @@ export function AdminCopia({ leitura, aoSairDaSessao }: { leitura: boolean; aoSa
       <p className="explica">
         Todas as segundas-feiras, depois da meia-noite, o serviço grava no armazenamento do Neon uma cópia dos
         dados que não se refazem: o histórico diário, os objetivos, o registo de ações, os comentários, os
-        textos de SEO e as chaves da API (só o hash). Guardam-se as últimas {estado?.posicoes ?? 8} semanas,
-        em posições rotativas. O serviço só grava; mas a credencial do Neon (storage:write) também lê e apaga
-        e vale para todos os buckets do ramo: guarde-a só no Render.
+        textos de SEO, as chaves da API (só o hash) e os pedidos de chave, os códigos de «Os meus guardados» e
+        os desenhos partilhados por ligação (os três últimos só dentro dos 90 dias de prazo). Guardam-se as
+        últimas {estado?.posicoes ?? 8} semanas, em posições rotativas. O serviço só grava; mas a credencial
+        do Neon (storage:write) também lê e apaga e vale para todos os buckets do ramo: guarde-a só no Render.
       </p>
       {!estado && <p aria-busy="true">…</p>}
       {estado &&

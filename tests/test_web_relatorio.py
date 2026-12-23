@@ -353,3 +353,38 @@ def test_os_paises_aparecem_por_extenso_e_os_alertas_usam_o_singular():
     assert relatorio._serie({"nome": "KE", "valores": [1, 2]}, True)["nome"] == "Quénia (KE)"     # fora da antiga lista de ~23 paises: a tabela completa cobre-o
     assert relatorio._serie({"nome": "PT", "valores": [1, 2]})["nome"] == "PT"                 # fora dos painéis de países não se mexe
     assert relatorio._pl(1, "pedido acabou", "pedidos acabaram") == "1 pedido acabou" and relatorio._pl(3, "vez", "vezes") == "3 vezes"
+
+
+# ------------------------------------------------------------------ o que o e-mail diz e se cabe no telemóvel (#348)
+def test_com_uma_so_serie_o_motivo_o_pais_e_o_codigo_do_erro_estao_no_html_e_no_texto(tmp_path):
+    m, rel = metricas_com_dados(tmp_path)
+    rel.t = ts(2026, 11, 18, 22)
+    m.evento("erro_http", "503", "avaria")
+    r = relatorio.construir(m, None, date(2026, 11, 18), LISBOA)
+    for titulo, nome in (("Gerações falhadas, por motivo", "memoria"), ("Países", "Portugal (PT)"), ("Erros por código", "503"), ("Visuais (temas)", "premiado")):
+        assert f"{titulo}: {nome}<" in r["html"], titulo
+        assert f"  {titulo}\n    {nome}: " in r["texto"], titulo
+    assert "Números gerados<" in r["html"] and "Números gerados: Números" not in r["html"]             # o nome que só repete o título não se escreve
+
+
+def test_o_relatorio_diario_diz_media_de_sete_dias(tmp_path):
+    m, _ = metricas_com_dados(tmp_path)
+    r = relatorio.construir(m, None, date(2026, 11, 18), LISBOA)
+    assert "média 7 d 2 · ▲" in r["html"] and "Sessões: 5 · média 7 d 2 · ▲" in r["texto"]
+
+
+def test_o_html_cabe_num_telemovel_dois_quadros_por_linha_e_numeros_inteiros(tmp_path):
+    import re
+
+    m, _ = metricas_com_dados(tmp_path)
+    h = relatorio.construir(m, None, date(2026, 11, 18), LISBOA)["html"]
+    quadros = [linha.count("background:#f6f1fa") for linha in h.split("<tr>")]
+    assert max(quadros) == 2 and sum(quadros) == len(relatorio.DESTAQUES)
+    assert "6\u00a0000<" in h and not re.search(r"\d \d{3}(?!\d)", re.sub(r"<[^>]*>", "|", h))        # nenhum número se pode partir em duas linhas
+
+
+def test_a_miniatura_de_um_periodo_longo_tem_no_maximo_dez_barras():
+    assert relatorio.miniatura_do_periodo([1, 5, 10, None]) == relatorio.miniatura([1, 5, 10, None])     # até 10 dias: uma barra por dia
+    for n in (28, 30, 31):
+        assert relatorio.miniatura_do_periodo([10] * n) == "█" * -(-n // relatorio.dias_por_barra(n)) and -(-n // relatorio.dias_por_barra(n)) <= 10     # o bloco mais curto do fim não parece uma queda
+    assert relatorio.miniatura_do_periodo([None] * 8 + [0] * 8 + [2, 0, 0, 0] + [0, 0, 0, 8], "max")[-3:] == "▃▁█"

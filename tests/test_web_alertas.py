@@ -81,6 +81,56 @@ def test_cem_sessoes_com_uma_geracao_no_meio_nao_dispara(tmp_path, ligado):
     assert alertas.verificar_e_enviar(a, m, est, T0, Rede()) == "nada"
 
 
+def test_tres_geracoes_falhadas_sem_nenhuma_concluida_disparam_e_menos_nao(tmp_path, ligado):
+    m, rel, a, est = preparar(tmp_path)
+    m.evento("geracao", "falhou", "memoria")
+    m.evento("geracao", "falhou", "memoria")
+    assert alertas.verificar_e_enviar(a, m, est, T0, Rede()) == "nada"
+    m.evento("geracao", "falhou", "tempo")
+    rede = Rede()
+    assert alertas.verificar_e_enviar(a, m, est, T0 + 60, rede) == "enviado"
+    corpo = json.loads(rede.pedidos[0].data)
+    assert "gerações" in corpo["subject"] and "3 gerações falharam" in corpo["text"]
+
+
+@pytest.mark.parametrize("estado", ["ok", "erros"])
+def test_com_uma_geracao_concluida_as_falhas_nao_disparam(tmp_path, estado):
+    m, *_ = preparar(tmp_path)
+    for _ in range(20):
+        m.evento("geracao", "falhou", "err_modelo")                                             # um só modelo estranho repetido, com o serviço a funcionar para os outros
+    m.evento("geracao", estado)
+    assert alertas.condicoes(m, EstadoAlertas(), T0) == {}
+
+
+def test_as_geracoes_canceladas_nao_disparam_nem_contam_como_concluidas(tmp_path):
+    m, *_ = preparar(tmp_path)
+    for _ in range(50):
+        m.evento("geracao", "cancelado")
+    assert alertas.condicoes(m, EstadoAlertas(), T0) == {}
+    for _ in range(50):
+        m.evento("geracao", "falhou")
+    assert set(alertas.condicoes(m, EstadoAlertas(), T0)) == {"geracoes_falhadas"}
+
+
+def test_as_paginas_com_erro_500_contam_para_o_alerta_e_so_com_o_modelo_da_rota(tmp_path, monkeypatch):
+    from web import seo
+
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    (dist / "index.html").write_text(INDEX, encoding="utf-8")
+    m = Metricas(None)
+    c = TestClient(criar_app(frontend=dist, armazenamento=tmp_path / "dados", metricas=m), raise_server_exceptions=False)
+    assert c.get("/tutorial").status_code == 200 and m._pedidos == {}                           # uma página certa não conta como pedido
+
+    def rebenta(*a, **k):
+        raise RuntimeError("segredo")
+    monkeypatch.setattr(seo, "renderizar", rebenta)
+    for _ in range(alertas.LIMITE_5XX):
+        assert c.get("/tutorial?nome=privado").status_code == 500
+    assert set(alertas.condicoes(m, EstadoAlertas(), m._agora())) == {"erros5xx"}
+    assert {grupo for _, grupo in m._pedidos} == {"GET /{caminho:path}"}
+
+
 def test_a_sondagem_do_progresso_nao_conta_como_erro(tmp_path, ligado):
     m, rel, a, est = preparar(tmp_path)
     erros(m, rel, 9, "GET /api/sessoes/{id_}/trabalho")
@@ -130,6 +180,42 @@ def test_a_base_em_baixo_so_avisa_depois_de_duas_verificacoes(tmp_path, ligado):
     assert est.bd_falhas_seguidas == 0
 
 
+class BaseEmBaixo:
+    """A tabela `alertas` numa base que não responde: conta as tentativas."""
+    def __init__(self):
+        self.tentativas = 0
+
+    def reservar(self, *a, **k):
+        self.tentativas += 1
+        raise ConnectionError("a base nao responde")
+
+    libertar = reservar
+
+
+def test_com_a_base_em_baixo_o_alerta_sai_na_mesma_e_nao_se_repete_durante_seis_horas(tmp_path, ligado):
+    m, rel, _, est = preparar(tmp_path)
+    a, rede = BaseEmBaixo(), Rede()
+    m.erro_bd = True
+
+    def verificar(segundos):
+        m._recentes["5xx"].extend([T0 + segundos] * 6)
+        return alertas.verificar_e_enviar(a, m, est, T0 + segundos, rede)
+    assert verificar(0) == "enviado" and verificar(60) == "enviado"                            # os 5xx logo; «base de dados» à 2.ª verificação
+    assert [("5xx" in json.loads(p.data)["subject"], "Base de dados" in json.loads(p.data)["subject"]) for p in rede.pedidos] == [(True, False), (False, True)]
+    assert all(verificar(minuto * 60) == "nada" for minuto in range(2, 6 * 60, 7)) and len(rede.pedidos) == 2
+    assert a.tentativas == 2                                                                   # durante a espera nem se tenta a base
+    assert verificar(6 * 3600 + 60) == "enviado" and len(rede.pedidos) == 3
+
+
+def test_com_a_base_em_baixo_uma_falha_de_envio_tambem_volta_a_tentar(tmp_path, ligado):
+    m, rel, _, est = preparar(tmp_path)
+    erros(m, rel, 6)
+    rede = Rede(falhas=1)
+    assert alertas.verificar_e_enviar(BaseEmBaixo(), m, est, T0, rede) == "falhou" and est.avisados == {}
+    m._recentes["5xx"].extend([T0 + alertas.ESPERA_APOS_FALHA_S] * 6)
+    assert alertas.verificar_e_enviar(BaseEmBaixo(), m, est, T0 + alertas.ESPERA_APOS_FALHA_S + 1, rede) == "enviado"
+
+
 def test_uma_falha_de_envio_desfaz_a_reserva_espera_e_tenta_outra_vez(tmp_path, ligado):
     m, rel, a, est = preparar(tmp_path)
     erros(m, rel, 6)
@@ -173,8 +259,8 @@ def test_o_estado_do_relatorio_traz_as_regras_dos_alertas(admin, ligado):
     admin.post("/api/admin/entrar", json={"token": TOKEN})
     a = admin.get("/api/admin/relatorio").json()["alertas"]
     assert a["ativo"] is True and a["espera_h"] == 6 and [r["chave"] for r in a["regras"]] == [
-        "erros5xx", "reinicios", "memoria", "base_de_dados", "csp_violacoes", "sessoes_sem_geracao"]
-    assert set(a["ultimos"]) == {"erros5xx", "reinicios", "memoria", "base_de_dados", "csp_violacoes", "sessoes_sem_geracao"}
+        "erros5xx", "geracoes_falhadas", "reinicios", "memoria", "base_de_dados", "csp_violacoes", "sessoes_sem_geracao"]
+    assert set(a["ultimos"]) == {"erros5xx", "geracoes_falhadas", "reinicios", "memoria", "base_de_dados", "csp_violacoes", "sessoes_sem_geracao"}
 
 
 def test_o_alerta_de_teste_so_o_dono_e_so_ligado(admin, ligado, monkeypatch):

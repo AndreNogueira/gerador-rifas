@@ -113,6 +113,7 @@ const DADOS: Dados = {
   ],
   resumo: {
     sessoes: 12,
+    sessoes_robos: 40,
     previas: { ok: 20, erro: 1 },
     templates: { ok: 11, erro: 1 },
     algarismos: { ok: 10, erro: 0 },

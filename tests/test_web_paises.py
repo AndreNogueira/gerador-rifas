@@ -42,7 +42,7 @@ def test_so_o_codigo_chega_as_metricas_nunca_o_valor_bruto_nem_o_ip(cliente):
     for e in m._eventos:                                                     # nenhum evento tem o IP, e o país não viaja nas outras colunas
         assert "203.0.113" not in "".join(str(x) for x in e) and "Portugal" not in "".join(str(x) for x in e)
         if e[1] == "pais":
-            assert e[3] == e[4] == ""
+            assert e[3] == "" and e[4] == "pessoa"                                # uma palavra fixa: nem o tipo de aparelho vai ao lado do país
 
 
 def test_o_painel_sabe_se_o_cabecalho_do_pais_chega(cliente):
