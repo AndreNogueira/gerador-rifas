@@ -10,7 +10,7 @@ T = {
     "err_sem_exemplos": "Tôi không tìm thấy các số mẫu ở trang 1 của mẫu.\n\nMẫu phải chứa 0001, 0002, 0003, … (mỗi vé một số) được viết dưới dạng văn bản, mỗi số hai lần: ở cuống vé và ở phần chính của vé.\nĐã tìm thấy: {achados}.",
     "err_sequencia": "Các số mẫu chưa đầy đủ: {numero} xuất hiện {vezes} lần thay vì 2 (cuống + phần chính).",
     "nenhum": "không có",
-    "err_apagar": "Không xóa được các số mẫu khỏi mẫu.",
+    "err_apagar": "Không xóa được các số mẫu khỏi mẫu. Trong Canva, hãy đặt mỗi số mẫu vào một hộp văn bản riêng rồi xuất lại tệp PDF.",
     "aviso_letra_diferente": "⚠ Tệp PDF chữ số dùng phông “{usada}”, nhưng mẫu dùng “{pedida}”. Hãy kiểm tra trong phần xem trước xem hai phông có giống nhau không.",
     "err_img_vazia": "Ảnh chữ số có vẻ trống (không có gì khác với nền).",
     "err_img_simbolos": "Trong ảnh chữ số tôi tìm thấy {n} ký hiệu thay vì 10.\n\nẢnh chỉ được chứa 0 1 2 3 4 5 6 7 8 9, trên một dòng, từ trái sang phải, có khoảng cách nhỏ nhìn thấy được giữa các chữ số (không dính nhau).",

@@ -10,7 +10,7 @@ T = {
     "err_sem_exemplos": "No he trobat els números d'exemple a la pàgina 1 de la plantilla.\n\nLa plantilla ha de contenir 0001, 0002, 0003, … (un per butlleta) escrits com a text, cadascun dues vegades: al taló i a la part principal de la butlleta.\nTrobats: {achados}.",
     "err_sequencia": "Els números d'exemple són incomplets: {numero} apareix {vezes} vegada(es) en lloc de 2 (taló + part principal).",
     "nenhum": "cap",
-    "err_apagar": "No s'han pogut esborrar els números d'exemple de la plantilla.",
+    "err_apagar": "No s'han pogut esborrar els números d'exemple de la plantilla. Al Canva, poseu cada número d'exemple en un quadre de text només per a ell i torneu a exportar el PDF.",
     "aviso_letra_diferente": "⚠ El PDF de les xifres fa servir la lletra «{usada}», però la plantilla fa servir «{pedida}». Comproveu a la previsualització que es veuen igual.",
     "err_img_vazia": "La imatge de les xifres sembla buida (res no es diferencia del fons).",
     "err_img_simbolos": "A la imatge de les xifres he trobat {n} símbols en lloc de 10.\n\nLa imatge només ha de contenir 0 1 2 3 4 5 6 7 8 9, en una línia, d'esquerra a dreta, amb un petit espai visible entre les xifres (que no es toquin).",

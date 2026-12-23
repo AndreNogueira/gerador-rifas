@@ -10,7 +10,7 @@ T = {
     "err_sem_exemplos": "Saya tidak menemukan nomor contoh di halaman 1 templat.\n\nTemplat harus berisi 0001, 0002, 0003, … (satu per tiket) yang ditulis sebagai teks, masing-masing dua kali: di kupon dan di bagian utama tiket.\nDitemukan: {achados}.",
     "err_sequencia": "Nomor contoh tidak lengkap: {numero} muncul {vezes} kali, bukan 2 (kupon + bagian utama).",
     "nenhum": "tidak ada",
-    "err_apagar": "Tidak dapat menghapus nomor contoh dari templat.",
+    "err_apagar": "Tidak dapat menghapus nomor contoh dari templat. Di Canva, letakkan setiap nomor contoh di kotak teks tersendiri, lalu ekspor PDF lagi.",
     "aviso_letra_diferente": "⚠ PDF angka memakai font “{usada}”, tetapi templat memakai “{pedida}”. Periksa di pratinjau bahwa tampilannya sama.",
     "err_img_vazia": "Gambar angka tampak kosong (tidak ada yang berbeda dari latar belakang).",
     "err_img_simbolos": "Pada gambar angka saya menemukan {n} simbol, bukan 10.\n\nGambar hanya boleh berisi 0 1 2 3 4 5 6 7 8 9, dalam satu baris, dari kiri ke kanan, dengan jarak kecil yang terlihat di antara angka (tidak bersentuhan).",
