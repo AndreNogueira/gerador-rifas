@@ -5,6 +5,8 @@ Tudo o que o visitante lê sai já traduzido (cabeçalho `X-Lingua`). Defesas: l
 """
 from __future__ import annotations
 
+from typing import Literal
+
 from fastapi import APIRouter, Depends, Request
 from pydantic import BaseModel, Field
 
@@ -13,7 +15,7 @@ from core import i18n
 from . import VERSAO, config, github_issues
 from .modelos import ErroApi
 from .metricas import pais_do_cabecalho
-from .opiniao import NOME_MAX, POR_PAGINA, TEXTO_MAX, TEXTO_MIN, TOTAL_POR_HORA, limpar_texto
+from .opiniao import NOME_MAX, ORGANIZACOES, POR_PAGINA, TEXTO_MAX, TEXTO_MIN, TOTAL_POR_HORA, limpar_texto
 from .rotas import Servico, language, service
 
 router = APIRouter(prefix="/api", tags=["opiniao"])
@@ -31,6 +33,8 @@ class NovoComentario(BaseModel):
     texto: str = Field(max_length=TEXTO_MAX * 3)         # o corte a sério é feito depois de limpar; isto só trava corpos enormes
     anonimo: bool = True
     nome: str = Field("", max_length=NOME_MAX * 3)
+    citar: bool = False                                  # a autorização para o citar fora da página «Comentários»; sem resposta é «não»
+    organizacao: Literal["", *ORGANIZACOES] = ""
     site: str = Field("", max_length=200)                # campo-isco: escondido no formulário; um robô preenche-o
 
 
@@ -77,7 +81,8 @@ def comment(c: NovoComentario, request: Request, serv: Servico = Depends(service
         serv.metricas.evento("limite", "comentario")
         raise ErroApi(429, i18n.traduzir("web_erro_envios", lg), "aviso")
     nome = limpar_texto(c.nome, NOME_MAX, uma_linha=True)
-    serv.comentarios.criar(texto, c.anonimo, nome, pais_do_cabecalho(request.headers.get("cf-ipcountry")))        # o pais, nunca o IP
+    serv.comentarios.criar(texto, c.anonimo, nome, pais_do_cabecalho(request.headers.get("cf-ipcountry")),        # o pais, nunca o IP
+                           c.citar, c.organizacao)
     serv.metricas.evento("comentario", "anonimo" if c.anonimo else ("nome" if nome else "visitante"))     # só o tipo, nunca o texto
     return Registado()
 

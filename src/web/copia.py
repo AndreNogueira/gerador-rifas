@@ -168,7 +168,9 @@ def restaurar(url_bd: str, dados: dict, forcar: bool = False, agora: float | Non
 
 # ------------------------------------------------------------------ fazer a cópia
 def posicao(segunda: date) -> int:
-    return segunda.isocalendar().week % POSICOES
+    """Que ficheiro se substitui nesta semana. Conta as semanas sem parar: com a semana do ano, que recomeca em janeiro, havia posicoes que na passagem
+    de ano ficavam ate 13 semanas por substituir. O 6 acerta com as posicoes que a semana do ano deu em 2026."""
+    return (segunda.toordinal() // 7 + 6) % POSICOES
 
 
 def chave_do_objeto(segunda: date | None = None, manual: bool = False) -> str:

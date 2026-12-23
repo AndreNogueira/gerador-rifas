@@ -7,7 +7,7 @@ T = {
                          "her biri 2 kez: koçanda ve biletin ana kısmında.\nBulunan: {achados}."),
     "err_sequencia": "Örnek numaralar eksik: {numero} 2 yerine {vezes} kez geçiyor (koçan + ana kısım).",
     "nenhum": "yok",
-    "err_apagar": "Örnek numaralar şablondan silinemedi.",
+    "err_apagar": "Örnek numaralar şablondan silinemedi. Canva'da her örnek numarayı ayrı bir metin kutusuna koyun ve PDF'i yeniden dışa aktarın.",
     "aviso_letra_diferente": "⚠ Rakam PDF'i “{usada}” yazı tipini kullanıyor, şablon ise “{pedida}”. Önizlemede aynı olduklarını kontrol edin.",
     "err_img_vazia": "Rakam görseli boş görünüyor (arka plandan farklı bir şey yok).",
     "err_img_simbolos": ("Rakam görselinde 10 yerine {n} simge buldum.\n\n"

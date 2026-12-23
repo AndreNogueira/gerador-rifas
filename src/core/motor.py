@@ -292,7 +292,7 @@ def criar_fundo(caminho: Path, info: InfoTemplate) -> bytes:
     ex.apagar(escolhidos)
     # confirmar
     ex2 = pdftexto.Extrator(w, cp)
-    if _slots_de_tokens(ex2.tokens(PADRAO_EXEMPLO), info.caixa)[0]:
+    if any(1 <= int(tk.texto) <= info.n_campos for tk in ex2.tokens(PADRAO_EXEMPLO)):
         raise ErroRifas("err_apagar")
     saida = io.BytesIO()
     w.write(saida)

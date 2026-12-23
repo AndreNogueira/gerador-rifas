@@ -7,7 +7,7 @@ T = {
                          "cada um 2 vezes: no talão e na parte principal do bilhete.\nEncontrei: {achados}."),
     "err_sequencia": "Os números de exemplo estão incompletos: o {numero} aparece {vezes} vez(es) em vez de 2 (talão + parte principal).",
     "nenhum": "nenhum",
-    "err_apagar": "Não consegui apagar os números de exemplo do template.",
+    "err_apagar": "Não consegui apagar os números de exemplo do template. No Canva, ponha cada número de exemplo numa caixa de texto só para ele e exporte o PDF outra vez.",
     "aviso_letra_diferente": "⚠ O PDF dos algarismos usa a letra «{usada}», mas o template usa «{pedida}». Confirme na pré-visualização que são iguais.",
     "err_img_vazia": "A imagem dos algarismos parece vazia (não vejo nada diferente do fundo).",
     "err_img_simbolos": ("Na imagem dos algarismos encontrei {n} símbolos em vez de 10.\n\n"

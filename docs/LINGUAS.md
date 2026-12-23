@@ -9,7 +9,7 @@ Sem revisão por falantes nativos (o aviso das páginas legais diz que, havendo 
 A 23.ª entrada do seletor (a seguir ao português de Portugal) **não é uma tradução à mão**: deriva-se do `pt` por `core/ptbr.py` (glossário: ficheiro→arquivo, descarregar→baixar, ecrã→tela, ligação→link com o artigo no género certo,
 «carregue em»→«clique em», «a gerar»→«gerando», câmara municipal→prefeitura, RGPD→LGPD…), por isso **um texto novo em `pt` já sai em `pt-br`** sem nada a fazer. Onde fica cada coisa:
 `idiomas/pt_br.py` (nome e `OVERRIDES` por chave), `legal/pt_br.py` (páginas legais derivadas + as frases que citam a lei), e uma linha `["pt-br"] = derivar…` no fim de `seo_textos.py`, `guias/__init__.py`,
-`legal_anuncios.py`, `legal_opiniao.py`, `legal_partilhas.py` e `legal_medicoes.py`; o changelog deriva-se do `CHANGELOG.md` ao ler (sem ficheiro nem resumo a escrever). As capturas e os vídeos do tutorial são os do português
+`legal_anuncios.py`, `legal_opiniao.py`, `legal_partilhas.py`, `legal_medicoes.py` e `legal_conservacao.py`; o changelog deriva-se do `CHANGELOG.md` ao ler (sem ficheiro nem resumo a escrever). As capturas e os vídeos do tutorial são os do português
 (`tutorial.SEM_CAPTURAS_PROPRIAS`). O URL tem prefixo `/pt-br/`, o `hreflang` e o `<html lang>` levam `pt-BR` (`i18n.bcp47`) e o `Accept-Language: pt-BR` escolhe-o (`pt-PT` e `pt` continuam a dar o de Portugal).
 **Quando uma frase de Portugal sai mal no Brasil:** acrescentar uma regra a `ptbr.FRASES`/`PALAVRAS` (vale para tudo) ou, só para uma chave, a `OVERRIDES`; `tests/test_ptbr.py` tem a lista negra de palavras de Portugal
 (`ptbr.LISTA_NEGRA`) que nenhum texto derivado pode ter. Sem revisão por brasileiros nem jurídica das páginas legais: ver `PLANO_PTBR.md`.

@@ -7,7 +7,7 @@ T = {
                          "fiecare de 2 ori: pe taloane și pe partea principală a biletului.\nGăsit: {achados}."),
     "err_sequencia": "Numerele-exemplu sunt incomplete: {numero} apare de {vezes} ori în loc de 2 (talon + parte principală).",
     "nenhum": "niciunul",
-    "err_apagar": "Nu am putut șterge numerele-exemplu din șablon.",
+    "err_apagar": "Nu am putut șterge numerele-exemplu din șablon. În Canva, puneți fiecare număr-exemplu într-o casetă de text separată și exportați din nou PDF-ul.",
     "aviso_letra_diferente": "⚠ PDF-ul cu cifre folosește fontul „{usada}”, dar șablonul folosește „{pedida}”. Verificați în previzualizare că sunt identice.",
     "err_img_vazia": "Imaginea cu cifre pare goală (nimic nu diferă de fundal).",
     "err_img_simbolos": ("În imaginea cu cifre am găsit {n} simboluri în loc de 10.\n\n"

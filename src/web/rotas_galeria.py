@@ -1,7 +1,7 @@
 """M4: a galeria de templates. Uma pre-visualizacao em PNG (desenhada no processo do motor: o PDFium so la) e «usar este template»,
 que cria o template e os algarismos da galeria na sessao e continua como se tivessem sido carregados.
 
-Os textos que a pessoa escreve (titulo, organizacao, premios, data) so entram no PDF que se desenha; nao se guardam em mais lado nenhum.
+Os textos que a pessoa escreve (titulo, organizacao, premios, data, preco, n.o da autorizacao) so entram no PDF que se desenha; nao se guardam em mais lado nenhum.
 """
 from __future__ import annotations
 
@@ -28,19 +28,25 @@ class PedidoGaleria(BaseModel):
     organizacao: str = Field("", max_length=galeria.MAX_ORGANIZACAO)
     premios: list[str] = Field(default_factory=list, max_length=galeria.MAX_PREMIOS)
     data: str = Field("", max_length=galeria.MAX_DATA)
+    preco: str = Field("", max_length=galeria.MAX_PRECO)
+    autorizacao: str = Field("", max_length=galeria.MAX_AUTORIZACAO)
+    tamanho: str = Field("grande", max_length=20)          # um id de `galeria.TAMANHOS`
 
     def textos(self) -> galeria.Textos:
-        return galeria.Textos(self.titulo, self.organizacao, tuple(p[:galeria.MAX_PREMIO] for p in self.premios), self.data)
+        return galeria.Textos(self.titulo, self.organizacao, tuple(p[:galeria.MAX_PREMIO] for p in self.premios), self.data, self.preco, self.autorizacao)
 
 
 @router.get("/galeria/previa.png", dependencies=[Depends(light)])
 async def preview(desenho: str = Query(max_length=20), t: str = Query("", max_length=galeria.MAX_TITULO),
                  o: str = Query("", max_length=galeria.MAX_ORGANIZACAO),
                  p: Annotated[list[Annotated[str, StringConstraints(max_length=galeria.MAX_PREMIO)]], Query(max_length=galeria.MAX_PREMIOS)] = [],  # noqa: B006
-                 d: str = Query("", max_length=galeria.MAX_DATA), serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
+                 d: str = Query("", max_length=galeria.MAX_DATA), v: str = Query("", max_length=galeria.MAX_PRECO),
+                 a: str = Query("", max_length=galeria.MAX_AUTORIZACAO), tamanho: str = Query("grande", max_length=20),
+                 serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
     """O PNG do desenho com estes textos (so se desenha, nada se guarda)."""
     try:
-        r = await serv.motor.curto(trabalhos.galeria_png, desenho, t, o, tuple(p), d, lg, 110)
+        r = await serv.motor.curto(trabalhos.galeria_png, desenho, galeria.Textos(t, o, tuple(p), d, v, a), lg, tamanho,
+                                     110 if tamanho == "grande" else 160)
     except Ocupado:
         raise _busy(lg) from None
     except (asyncio.TimeoutError, BrokenProcessPool) as e:
@@ -59,7 +65,7 @@ async def use(id_: str, pedido: PedidoGaleria, serv: Servico = Depends(service),
         raise _busy(lg)
     try:
         with i18n.com_lingua(lg):
-            template = galeria.criar_template(pedido.desenho, pedido.textos(), lg)
+            template = galeria.criar_template(pedido.desenho, pedido.textos(), lg, pedido.tamanho)
             algarismos = galeria.criar_algarismos()
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None

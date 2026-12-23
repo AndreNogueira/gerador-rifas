@@ -7,7 +7,7 @@ T = {
                          "cada uno 2 veces: en el talón y en la parte principal del boleto.\nEncontré: {achados}."),
     "err_sequencia": "Los números de ejemplo están incompletos: el {numero} aparece {vezes} vez/veces en lugar de 2 (talón + parte principal).",
     "nenhum": "ninguno",
-    "err_apagar": "No pude borrar los números de ejemplo de la plantilla.",
+    "err_apagar": "No pude borrar los números de ejemplo de la plantilla. En Canva, ponga cada número de ejemplo en su propio cuadro de texto y exporte el PDF otra vez.",
     "aviso_letra_diferente": "⚠ El PDF de los dígitos usa la fuente «{usada}», pero la plantilla usa «{pedida}». Compruebe en la vista previa que son iguales.",
     "err_img_vazia": "La imagen de los dígitos parece vacía (no veo nada distinto del fondo).",
     "err_img_simbolos": ("En la imagen de los dígitos encontré {n} símbolos en lugar de 10.\n\n"

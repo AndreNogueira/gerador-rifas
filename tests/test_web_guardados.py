@@ -107,7 +107,7 @@ def test_post_nome_demasiado_longo_e_422(cliente):
     assert r.status_code == 422
 
 
-RECENTES = {"porfolha": "2", "marcas": "1", "logo_posicao": "id", "logo_tamanho": "30", "qr": "1", "qr_posicao": "sd", "qr_tamanho": "35",
+RECENTES = {"porfolha": "2", "marcas": "1", "logo_posicao": "id", "logo_tamanho": "30", "qr": "1", "qr_posicao": "sd", "qr_tamanho": "35", "qr_id": "K7QM-2XWP",
             "assinatura": "1"}
 
 

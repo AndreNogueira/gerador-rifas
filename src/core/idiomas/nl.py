@@ -7,7 +7,7 @@ T = {
                          "elk 2 keer: op de strook en op het hoofddeel van het lot.\nGevonden: {achados}."),
     "err_sequencia": "De voorbeeldnummers zijn onvolledig: {numero} komt {vezes}× voor in plaats van 2× (strook + hoofddeel).",
     "nenhum": "geen",
-    "err_apagar": "Kan de voorbeeldnummers niet uit het sjabloon verwijderen.",
+    "err_apagar": "Kan de voorbeeldnummers niet uit het sjabloon verwijderen. Zet in Canva elk voorbeeldnummer in een eigen tekstvak en exporteer de pdf opnieuw.",
     "aviso_letra_diferente": "⚠ De cijfers-pdf gebruikt het lettertype ‘{usada}’, maar het sjabloon gebruikt ‘{pedida}’. Controleer in het voorbeeld of ze gelijk zijn.",
     "err_img_vazia": "De cijferafbeelding lijkt leeg (niets verschilt van de achtergrond).",
     "err_img_simbolos": ("In de cijferafbeelding vond ik {n} tekens in plaats van 10.\n\n"
