@@ -536,3 +536,19 @@ def test_ha_um_so_site_e_nenhuma_referencia_fica_por_resolver(publico):
     assert paginas == len(seo.ROTAS) * len(i18n.LINGUAS)
     assert vistos[f"{URL}/#website"] == ("Gerador de Rifas", f"{URL}/")
     assert f'"alternateName":"{i18n.traduzir("app_nome", "en")}"' in publico.get("/en/sobre").text
+
+
+def test_o_pedido_de_chave_do_agents_md_e_o_que_as_rotas_fazem(publico):
+    """Segue o `agents.md`: os endereços que ele dá existem na API v1 e o pedido de chave comporta-se como lá se diz."""
+    texto = publico.get("/agents.md").text
+    rotas = publico.get("/api/v1/openapi.json").json()["paths"]
+    for caminho in ("/signup", "/signup/claim"):
+        assert f"POST {URL}/api/v1{caminho}`" in texto and "post" in rotas[caminho], caminho
+    pedido = publico.post("/api/v1/signup", json={"name": "agente"})
+    assert pedido.status_code == 201
+    segredo = {"claim_secret": pedido.json()["claim_secret"]}
+    assert publico.post("/api/v1/signup/claim", json=segredo).status_code == 202          # «answers 202 while the request waits»
+    publico.app.state.servico.chaves.aprovar_pedido(pedido.json()["id"])                    # «the site owner reviews by hand»
+    dada = publico.post("/api/v1/signup/claim", json=segredo)
+    assert dada.status_code == 200 and dada.json()["api_key"].startswith("rk_")           # «returns the key a single time»
+    assert publico.post("/api/v1/signup/claim", json=segredo).status_code == 404
