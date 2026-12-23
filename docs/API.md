@@ -61,6 +61,15 @@ Estados do lote: `waiting_files` → `ready` → `running` (`cancelling`) → `d
 Estados de cada item: `pending`, `queued` (à espera da vez do motor), `running`, `done`, `errors`, `failed`, `cancelled`.
 Fica de fora, por agora: logótipo e QR de verificação por item (só no site e na app Windows).
 
+## Erros
+
+O contrato (`/api/v1/openapi.json`) diz, rota a rota, os erros que cada uma devolve, o corpo dos uploads (o ficheiro em bruto, sem formulário) e os cabeçalhos
+`Idempotency-Key` e `X-Lingua`: chega para gerar um cliente ou para experimentar tudo no Swagger. O formato é `{"detail": "texto", "tipo": "aviso" | "erro"}`
+(`aviso`: corrige-se ou espera-se e tenta-se outra vez).
+
+**O 422 tem dois formatos**: `detail` é um **texto** quando é uma regra do serviço a recusar (intervalo inválido, números a mais) e uma **lista**
+`[{"type", "loc", "msg"}]` quando o pedido não tem a forma certa (campo em falta, tipo errado). Mantém-se assim para não partir clientes.
+
 ## Quando é que a quota se gasta
 
 O `start` desconta logo todos os números do lote (é o que impede dois lotes ao mesmo tempo de passarem da quota). Quando o lote acaba, devolve-se o que não

@@ -253,6 +253,42 @@ def test_swagger_e_openapi_da_v1_com_o_esquema_de_seguranca(cliente):
     assert cliente.get("/api/v1/usage", headers=cliente.h).headers["x-robots-tag"].startswith("noindex")
 
 
+def test_o_openapi_chega_para_gerar_um_cliente(cliente):
+    d = cliente.get("/api/v1/openapi.json").json()
+    rotas = {(m, c): op for c, ms in d["paths"].items() for m, op in ms.items()}
+    assert set(rotas[("put", "/batches/{id_}/template")]["requestBody"]["content"]) == {"application/pdf"}
+    assert set(rotas[("put", "/batches/{id_}/digits")]["requestBody"]["content"]) == {"image/png", "image/jpeg", "application/pdf"}
+    com_chave = {k: op for k, op in rotas.items() if op.get("security")}
+    assert set(rotas) - set(com_chave) == {("post", "/signup"), ("post", "/signup/claim")}
+    for k, op in com_chave.items():
+        assert {"401", "429"} <= set(op["responses"]), k
+        assert k == ("get", "/usage") or k[1] == "/batches" or k[0] == "delete" or "404" in op["responses"], k
+    for k in (("put", "/batches/{id_}/template"), ("put", "/batches/{id_}/digits"), ("post", "/batches/{id_}/start")):
+        assert "409" in rotas[k]["responses"], k
+    for k in (("put", "/batches/{id_}/template"), ("put", "/batches/{id_}/digits"), ("post", "/batches")):
+        assert {"413", "503"} <= set(rotas[k]["responses"]), k
+    cabecalhos = {k: {p["name"] for p in op.get("parameters", []) if p["in"] == "header"} for k, op in rotas.items()}
+    assert cabecalhos[("post", "/batches")] == {"Idempotency-Key", "X-Lingua"} and "X-Lingua" in cabecalhos[("get", "/batches/{id_}")]
+    for k, op in rotas.items():                                                          # nenhuma rota declara o 422 do FastAPI, que nao e o que sai
+        for codigo, resposta in op["responses"].items():
+            esquema = resposta.get("content", {}).get("application/json", {}).get("schema", {})
+            nomes = {x["$ref"].rsplit("/", 1)[-1] for x in esquema.get("anyOf", [esquema]) if "$ref" in x}
+            if codigo[0] in "45":
+                assert nomes == ({"ApiError", "ValidationError"} if codigo == "422" else {"ApiError"}), (k, codigo)
+    assert "application/json" not in rotas[("get", "/batches/{id_}/download")]["responses"]["200"]["content"]
+
+
+def test_os_erros_tem_mesmo_o_formato_declarado(cliente):
+    from web.api_v1 import ApiError, ValidationError
+    sem_chave = cliente.get("/api/v1/usage")
+    regra = cliente.post("/api/v1/batches", json={"items": [dict(name="x", first=10, last=1)]}, headers=cliente.h)
+    forma = cliente.post("/api/v1/batches", json={"items": []}, headers=cliente.h)
+    assert [r.status_code for r in (sem_chave, regra, forma)] == [401, 422, 422]
+    ApiError(**sem_chave.json())
+    ApiError(**regra.json())
+    assert ValidationError(**forma.json()).detail[0].loc == ["body", "items"]
+
+
 def test_admin_cria_lista_e_revoga_chaves(tmp_path, motor, monkeypatch):
     monkeypatch.setenv("ADMIN_TOKEN", "uma-palavra-passe-longa-123")
     with TestClient(criar_app(frontend=tmp_path / "f", armazenamento=tmp_path / "d", motor=motor)) as c:
