@@ -27,6 +27,9 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **API: okno żądań, klucz idempotencji, walidacja bez kosztu, bony i etykiety w partii**.
 - **Strona promująca API** (`/api-publica`, w stopce), wyjaśniająca, do czego służy, i odsyłająca do dokumentacji Swagger, gdzie można już poprosić o klucz.
 - **Moje zapisane**: nowy przycisk zapisuje szablon, plik z cyframi i wszystkie opcje pod wybraną nazwą do ponownego użycia później — wszystko zostaje tylko w przeglądarce, nigdy na serwerze. Można też poprosić o kod (ważny 90 dni), aby przenieść opcje (nie pliki) na inne urządzenie.
+- **Klucz API bez czekania na nikogo:** osoba prosząca o klucz dostaje kod i po zatwierdzeniu sama go odbiera, tylko raz. Bez konta i e-maila.
+- **Poradniki z autorem i datą:** każdy poradnik podaje, kto go napisał i kiedy został zaktualizowany.
+- **Panel właściciela:** liczba loterii według wielkości, roboty liczone osobno i ostrzeżenie o nieudanym generowaniu, nawet gdy baza danych nie działa.
 
 ### Ulepszono
 - **Samouczek i Pomoc połączone** w jedną sekcję.
@@ -40,10 +43,29 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Strona główna z obrazami**: numerowany arkusz, widok narzędzia przy każdym kroku i wzory z galerii; krótsze teksty, poprawnie podany limit 30 000 numerów i dobrze widoczny przycisk na końcu. Obrazy pojawiają się w wybranym języku (także przykładowe losy i obraz widoczny przy udostępnianiu linku), a na stronie można udostępnić ją w mediach społecznościowych i zostawić komentarz.
 - **Bez Microsoft Clarity**: strona nie używa już tego narzędzia do analizy wizyt, które zapisywało pliki cookie innych firm.
 - **Ziarno losowania**: poradniki, pomoc i FAQ polecają teraz publiczną losowość drand zamiast loterii.
+- **Strony pojawiają się szybciej:** nagłówek widać w mniej niż sekundę, nawet przy wolnej sieci, a strony nie przeskakują podczas ładowania.
+- **Zainstalowana aplikacja:** otwiera się od razu w generatorze, w wybranym języku, i działa bez sieci już po pierwszej wizycie.
+- **Menu „Twórz” widoczne na laptopach:** w nagłówku język to teraz globus z kodem.
+- **Kalkulator:** wyniki są wyróżnione, rozumie wartości takie jak „1 500” czy „2 €” i ostrzega, gdy czegoś nie rozumie.
+- **Plakat:** w A3 i A2 ten sam układ co w A4, z dużym pismem, a długi tytuł dzieli się na dwie linie.
+- **Ostrzeżenie przed użyciem przykładu:** galeria i plakat pytają przed przejściem dalej z przykładowymi tekstami, gdy nic jeszcze nie wpisano.
+- **Publiczne API:** dzienny limit wraca, gdy partia się nie powiedzie, a dokumentacja pozwala przesłać pliki i wyjaśnia błędy.
+- **Poradniki dla szkół i stowarzyszeń:** podają limit 30 000 numerów, a szkolny zaczyna się od streszczenia kroków.
 
 ### Naprawione
 - **Losy z galerii w wybranym języku**: „Nr”, „Imię:”, „Tel.:” i tekst przykładowy były zawsze po portugalsku. Litery „Đ”, „Ď” i „ď” nie drukują się już jako kwadrat. Miniatury w wyborze wzorów też zmieniają się wraz z językiem.
 - **Bezpieczniejsza strona**: nowe limity dla ogromnych plików i obrazów, uszkodzonych plików PDF i zbyt wielu żądań. Adresy IP nie pojawiają się już w dziennikach serwera, a strona QR ostrzega, że skopiowany los pokazuje ten sam kod.
+- **Dwie loterie naraz:** każda karta ma własne zadanie i wzory już się nie mieszają.
+- **Odświeżenie strony:** prefiks, numery do pominięcia, nazwa i wszystkie inne opcje zostają.
+- **Sieć zrywa się w trakcie:** generowanie informuje o tym i samo się wznawia, a awaria nie zostawia już pustej strony ani nie kasuje wpisów.
+- **Komunikaty bez sieci:** narzędzia mówią, co się nie udało, a podglądy wracają wraz z połączeniem.
+- **Informacja o wygasłej sesji:** widzą ją tylko ci, którzy stracili pliki, i nigdy na stronach, które nic nie generują.
+- **Losy z galerii:** długi tytuł nie wchodzi już pod numer, a wszystkie nagrody mają to samo pismo, czytelne nawet przy 10.
+- **Czytelniejszy plakat:** nazwa stowarzyszenia i wolne linie są dobrze czytelne w każdym wzorze, a bez tytułu pojawia się informacja, czego brakuje.
+- **Kalendarz zajęć:** każdy dzień to jeden wyrównany wiersz, a wybory mają kolor motywu.
+- **Duży tekst i telefon:** dotknięcie pola na iPhonie nie powiększa już strony, a przy podwojonym tekście nie trzeba przewijać w bok.
+- **Obsługa klawiaturą:** obrys jest dobrze widoczny w nagłówku w każdym motywie, a nagłówek nie łamie się na dwie linie.
+- **Kopia zapasowa:** obejmuje kody z „Moje zapisy” i wzory udostępnione linkiem.
 
 ## 3.104.0 — 2026-12-04
 
