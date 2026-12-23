@@ -408,24 +408,24 @@ CHAVES: dict[str, dict[str, str]] = {
         "hi": "कितने रैफ़ल टिकट बनाएँ और किस दाम पर: जुटाने का लक्ष्य, टिकट का दाम, गुंजाइश के साथ छपाई, हर विक्रेता के पन्ने और इनाम बनाम आमदनी।",
     },
     "d_guia_exemplo": {
-        "pt": "Exemplo resolvido de uma rifa: a meta, o preço, a tiragem, as séries por turma, as três semanas de venda e o sorteio, com números reais.",
-        "en": "A worked raffle example: the goal, the price, the print run, series per class, three weeks of selling and the draw, with real numbers.",
-        "es": "Un ejemplo resuelto de rifa: la meta, el precio, la tirada, las series por clase, tres semanas de venta y el sorteo, con cifras reales.",
-        "fr": "Un exemple résolu de tombola : l'objectif, le prix, le tirage, une série par classe, trois semaines de vente et le tirage, avec de vrais chiffres.",
-        "de": "Ein durchgerechnetes Tombola-Beispiel: Ziel, Preis, Auflage, Serie pro Klasse, drei Wochen Verkauf und die Ziehung, mit echten Zahlen.",
-        "it": "Un esempio risolto di lotteria: l'obiettivo, il prezzo, la tiratura, una serie per classe, tre settimane di vendita e l'estrazione, con numeri reali.",
-        "nl": "Een uitgewerkt tombolavoorbeeld: het doel, de prijs, de oplage, een serie per klas, drie weken verkoop en de trekking, met echte cijfers.",
-        "pl": "Rozwiązany przykład loterii: cel, cena, nakład, seria na klasę, trzy tygodnie sprzedaży i losowanie, z prawdziwymi liczbami.",
-        "sv": "Ett löst lotteriexempel: målet, priset, upplagan, en serie per klass, tre veckors försäljning och dragningen, med riktiga siffror.",
-        "cs": "Vyřešený příklad tomboly: cíl, cena, náklad, série na třídu, tři týdny prodeje a losování, se skutečnými čísly.",
-        "ro": "Un exemplu rezolvat de tombolă: obiectivul, prețul, tirajul, o serie pe clasă, trei săptămâni de vânzare și tragerea, cu cifre reale.",
-        "el": "Ένα λυμένο παράδειγμα λαχειοφόρου: ο στόχος, η τιμή, η παραγωγή, μία σειρά ανά τμήμα, τρεις εβδομάδες πωλήσεων και η κλήρωση, με πραγματικούς αριθμούς.",
-        "ru": "Разобранный пример лотереи: цель, цена, тираж, серия на класс, три недели продаж и розыгрыш — с реальными цифрами.",
-        "tr": "Çözümlü bir çekiliş örneği: hedef, fiyat, baskı sayısı, sınıf başına seri, üç haftalık satış ve çekiliş, gerçek sayılarla.",
-        "zh": "一个完整的抽奖案例：目标、定价、印量、每班一个系列、三周销售和开奖，均为真实数字。",
-        "ja": "解決済みの抽選会の例：目標、価格、印刷部数、クラスごとのシリーズ、3週間の販売、そして抽選まで、実際の数字で。",
-        "ko": "해결된 추첨 예시: 목표, 가격, 발행 수, 반별 시리즈, 3주간의 판매, 그리고 추첨까지 실제 숫자로 보여줍니다.",
-        "hi": "एक हल किया गया रैफ़ल उदाहरण: लक्ष्य, दाम, छपाई, हर कक्षा की सीरीज़, तीन हफ़्तों की बिक्री और ड्रॉ — असली आंकड़ों के साथ।",
+        "pt": "Exemplo resolvido de uma rifa: a meta, o preço, a tiragem, as séries por turma, as três semanas de venda e o sorteio, com todas as contas feitas.",
+        "en": "A worked raffle example: the goal, the price, the print run, series per class, three weeks of selling and the draw, with every sum worked out.",
+        "es": "Un ejemplo resuelto de rifa: la meta, el precio, la tirada, las series por clase, tres semanas de venta y el sorteo, con todas las cuentas hechas.",
+        "fr": "Un exemple résolu de tombola : l'objectif, le prix, le tirage, une série par classe, trois semaines de vente et le tirage, avec tous les calculs faits.",
+        "de": "Ein durchgerechnetes Tombola-Beispiel: Ziel, Preis, Auflage, Serie pro Klasse, drei Wochen Verkauf und die Ziehung, mit allen Rechnungen.",
+        "it": "Un esempio risolto di lotteria: l'obiettivo, il prezzo, la tiratura, una serie per classe, tre settimane di vendita e l'estrazione, con tutti i conti fatti.",
+        "nl": "Een uitgewerkt tombolavoorbeeld: het doel, de prijs, de oplage, een serie per klas, drie weken verkoop en de trekking, met alle sommen uitgewerkt.",
+        "pl": "Rozwiązany przykład loterii: cel, cena, nakład, seria na klasę, trzy tygodnie sprzedaży i losowanie, ze wszystkimi rachunkami.",
+        "sv": "Ett löst lotteriexempel: målet, priset, upplagan, en serie per klass, tre veckors försäljning och dragningen, med alla uträkningar.",
+        "cs": "Vyřešený příklad tomboly: cíl, cena, náklad, série na třídu, tři týdny prodeje a losování, se všemi výpočty.",
+        "ro": "Un exemplu rezolvat de tombolă: obiectivul, prețul, tirajul, o serie pe clasă, trei săptămâni de vânzare și tragerea, cu toate calculele făcute.",
+        "el": "Ένα λυμένο παράδειγμα λαχειοφόρου: ο στόχος, η τιμή, η παραγωγή, μία σειρά ανά τμήμα, τρεις εβδομάδες πωλήσεων και η κλήρωση, με όλους τους λογαριασμούς.",
+        "ru": "Разобранный пример лотереи: цель, цена, тираж, серия на класс, три недели продаж и розыгрыш — со всеми расчётами.",
+        "tr": "Çözümlü bir çekiliş örneği: hedef, fiyat, baskı sayısı, sınıf başına seri, üç haftalık satış ve çekiliş, tüm hesaplarıyla.",
+        "zh": "一个完整的抽奖案例：目标、定价、印量、每班一个系列、三周销售和开奖，账目一一算清。",
+        "ja": "解決済みの抽選会の例：目標、価格、印刷部数、クラスごとのシリーズ、3週間の販売、そして抽選まで、計算をすべて示します。",
+        "ko": "해결된 추첨 예시: 목표, 가격, 발행 수, 반별 시리즈, 3주간의 판매, 그리고 추첨까지 모든 계산을 보여줍니다.",
+        "hi": "एक हल किया गया रैफ़ल उदाहरण: लक्ष्य, दाम, छपाई, हर कक्षा की सीरीज़, तीन हफ़्तों की बिक्री और ड्रॉ — पूरे हिसाब के साथ।",
     },
     "d_guia_comparacao": {
         "pt": "Como escolher entre rifa, venda de bolos, financiamento coletivo e quota extra: o trabalho, o retorno e a prestação de contas de cada método.",
@@ -792,7 +792,7 @@ CHAVES["d_guia_escolas"]["pt-br"] = (
 )
 # o mesmo problema do d_guia_escolas: a descricao do exemplo resolvido tambem nao tinha palavra do glossario para trocar
 CHAVES["d_guia_exemplo"]["pt-br"] = (
-    "Veja um caso real de rifa de Natal numa escola, com a meta, o preço, a tiragem, as séries por turma, as vendas e o resultado do sorteio."
+    "Veja um exemplo inventado de rifa de Natal numa escola, com a meta, o preço, a tiragem, as séries por turma, as vendas e o resultado do sorteio."
 )
 # o mesmo problema outra vez: a descricao da nova pagina inicial (landing, B5b) nao tinha palavra do glossario para trocar,
 # e saia igual em pt e pt-br (issue #219, M7.description.duplicate_across_urls)

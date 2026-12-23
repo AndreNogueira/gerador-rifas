@@ -129,10 +129,10 @@ CHAVES: dict[str, dict[str, str]] = {
         "vi": "Nên làm bao nhiêu vé bốc thăm, giá bao nhiêu: mục tiêu gây quỹ, giá vé, số in có dự phòng, số tờ mỗi người bán và giải thưởng so với thu nhập.",
     },
     "d_guia_exemplo": {
-        "ca": "Un exemple resolt de rifa: l'objectiu, el preu, la tirada, les sèries per classe, tres setmanes de venda i el sorteig, amb xifres reals.",
-        "uk": "Розібраний приклад лотереї: мета, ціна, наклад, серія на клас, три тижні продажів і розіграш — з реальними цифрами.",
-        "id": "Contoh undian yang selesai: target, harga, jumlah cetak, seri per kelas, tiga minggu penjualan, dan pengundian, dengan angka nyata.",
-        "vi": "Một ví dụ bốc thăm đã giải: mục tiêu, giá, số lượng in, sê-ri theo lớp, ba tuần bán vé và bốc thăm, với các con số thật.",
+        "ca": "Un exemple resolt de rifa: l'objectiu, el preu, la tirada, les sèries per classe, tres setmanes de venda i el sorteig, amb tots els càlculs fets.",
+        "uk": "Розібраний приклад лотереї: мета, ціна, наклад, серія на клас, три тижні продажів і розіграш — з усіма розрахунками.",
+        "id": "Contoh undian yang selesai: target, harga, jumlah cetak, seri per kelas, tiga minggu penjualan, dan pengundian, dengan semua hitungannya.",
+        "vi": "Một ví dụ bốc thăm đã giải: mục tiêu, giá, số lượng in, sê-ri theo lớp, ba tuần bán vé và bốc thăm, với đầy đủ phép tính.",
     },
     "d_guia_comparacao": {
         "ca": "Com triar entre rifa, venda de pastissos, micromecenatge i quota extra: l'esforç, el rendiment i la rendició de comptes de cada mètode.",

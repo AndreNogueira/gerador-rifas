@@ -29,7 +29,7 @@ for _nome in DADOS:
 # (M7.title.duplicate_across_urls, M7.description.duplicate_across_urls entre `/rifas-para-escolas` e `/pt-br/rifas-para-escolas`).
 DADOS["escolas"]["pt-br"]["titulo"] = "Como organizar uma rifa na escola"
 # o mesmo problema: "Exemplo resolvido: a rifa de Natal da escola" nao tem palavra do glossario para trocar
-DADOS["exemplo"]["pt-br"]["titulo"] = "Um caso real de rifa de Natal numa escola"
+DADOS["exemplo"]["pt-br"]["titulo"] = "Exemplo inventado de rifa de Natal numa escola"
 N_PASSOS, N_DICAS = 5, 3
 INDICE = "/como-fazer"                                # a pagina que lista todos os guias e liga a cada um (e cada guia liga de volta)
 
@@ -47,7 +47,7 @@ DATAS_CRIACAO: dict[str, str] = {
 DATAS_MODIFICACAO: dict[str, str] = {
     "escolas": "2026-12-23", "associacoes": "2026-12-23", "clubes": "2026-12-22", "bombeiros": "2026-12-22",
     "festas": "2026-12-22", "igrejas": "2026-12-22", "numerar": "2026-11-19", "sorteio": "2026-12-22",
-    "quantos": "2026-11-19", "precario": "2026-11-20", "exemplo": "2026-12-22", "comparacao": "2026-12-22",
+    "quantos": "2026-11-19", "precario": "2026-11-20", "exemplo": "2026-12-23", "comparacao": "2026-12-22",
 }
 
 
