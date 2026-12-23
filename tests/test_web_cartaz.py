@@ -61,7 +61,7 @@ def test_o_png_para_partilhar_descarrega_se(c):
 
 
 @pytest.mark.parametrize("mudanca, trecho", [
-    ({"titulo": ""}, ""),
+    ({"titulo": ""}, "Enter the poster title."),
     ({"link": "http://exemplo.pt"}, "https://"),
     ({"programa": [{"hora": "20h", "atividade": "   "}]}, ""),
     ({"titulo": "नमस्ते"}, ""),
@@ -71,6 +71,11 @@ def test_um_cartaz_que_nao_serve_e_um_aviso_traduzido(c, mudanca, trecho):
         r = c.post(url, json={**CARTAZ, **mudanca}, headers={"X-Lingua": "en"})
         assert r.status_code == 422, (url, r.text)
         assert trecho in r.json().get("detail", "")
+
+
+def test_uma_linha_do_programa_ou_livre_ainda_vazia_nao_da_erro(c):
+    for url in ("/api/cartaz/previa.png", "/api/cartaz/pdf"):
+        assert c.post(url, json={"titulo": "Festa", "programa": [{"hora": "", "atividade": ""}], "linhas": [""]}).status_code == 200
 
 
 def test_campos_acima_dos_limites_do_pedido_sao_recusados(c):
