@@ -954,7 +954,7 @@ def llms(base: str) -> str:
         f"- [How many raffle tickets to make]({base}{guias.CAMINHOS['quantos']}): sizing how many tickets to print and what "
         "price to charge, before opening the generator.\n"
         f"- [Verifiable raffle draw]({base}{guias.CAMINHOS['sorteio']}): a draw method anyone can repeat and get the same "
-        "result, from a number range and a public seed.\n"
+        "result, from a number range and a public draw code (seed).\n"
         f"- [How to make a price list]({base}{guias.CAMINHOS['precario']}): pick items, type prices and print a priced menu "
         "in a few minutes.\n\n"
         "## Tools\n\n"

@@ -162,3 +162,27 @@ def test_o_sorteio_diz_sempre_codigo_publico_e_nunca_semente(lingua):
         assert _SEMENTE[lingua] not in texto.lower(), texto
     assert textos["web_sorteio_drand"] in corpo_guia
     assert textos["web_sorteio_premios"] in textos["tut_f_premios_b"]
+
+
+# outros nomes que as traduções davam à mesma coisa («základ», «kiem», «種»…)
+_SINONIMOS = {"cs": ("semínk", "veřejným základ", "základ losování"), "sv": ("startvärde",), "nl": ("kiem", "startwaarde"), "ru": ("сид ", "сид-"), "ja": ("種（", "公開された種"), "hi": ("बीज",),
+              "id": ("seed",), "it": ("seme,", "seme."), "pt-br": ("semente",)}
+
+
+@pytest.mark.parametrize("lingua", list(i18n.TEXTOS))
+def test_guias_descricoes_e_glossario_tambem_nao_dizem_semente(lingua):
+    """O mesmo nome em todos os guias, nas descrições para os motores de pesquisa e no glossário; só a entrada do próprio termo (e só ela) diz que também
+    se chama «semente», para quem o procurar por esse nome."""
+    from web import glossario, guias, seo_textos
+    velhos = (_SEMENTE[lingua], *_SINONIMOS.get(lingua, ()))
+    tecnico = {"cs": "semínk", "ru": "сид", "id": "seed"}.get(lingua, _SEMENTE[lingua].strip())
+    rotulo = i18n.TEXTOS[lingua]["web_sorteio_semente"]
+    textos = [(f"guia {n}", str(guias.padrao(n, lingua))) for n in guias.NOMES]
+    textos += [(k, v[lingua]) for k, v in seo_textos.CHAVES.items() if lingua in v]
+    entradas = [(t["termo"], t["definicao"]) for t in glossario.dados(lingua)["termos"]]
+    do_termo = [(t, d) for t, d in entradas if t.startswith(rotulo)]
+    assert len(do_termo) == 1 and all(tecnico in x.lower() for x in do_termo[0]), do_termo
+    textos += [(t, f"{t} {d}") for t, d in entradas if not t.startswith(rotulo)]
+    for onde, texto in textos:
+        for velho in velhos:
+            assert velho not in texto.lower(), (onde, velho)

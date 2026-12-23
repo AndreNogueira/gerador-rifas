@@ -45,10 +45,10 @@ CHAVES: dict[str, dict[str, str]] = {
         "vi": "Trình tạo vé số là gì, hoạt động ra sao và dùng những gì. Cùng một bộ máy với ứng dụng Windows, nay chạy ngay trên trình duyệt.",
     },
     "d_sorteio": {
-        "ca": "Sorteja números guanyadors de manera que qualsevol persona pugui repetir el sorteig i confirmar el resultat, amb una llavor pública.",
-        "uk": "Розіграйте виграшні номери так, щоб будь-хто міг повторити розіграш і підтвердити результат за допомогою публічного зерна.",
-        "id": "Undi nomor pemenang agar siapa pun dapat mengulang pengundian dan memastikan hasilnya, dengan benih publik.",
-        "vi": "Bốc các số trúng thưởng để bất kỳ ai cũng có thể lặp lại lần bốc và xác nhận kết quả, dùng hạt giống công khai.",
+        "ca": "Sorteja números guanyadors de manera que qualsevol persona pugui repetir el sorteig i confirmar el resultat, amb un codi públic del sorteig.",
+        "uk": "Розіграйте виграшні номери так, щоб будь-хто міг повторити розіграш і підтвердити результат за допомогою публічного коду розіграшу.",
+        "id": "Undi nomor pemenang agar siapa pun dapat mengulang pengundian dan memastikan hasilnya, dengan kode publik undian.",
+        "vi": "Bốc các số trúng thưởng để bất kỳ ai cũng có thể lặp lại lần bốc và xác nhận kết quả, dùng mã bốc thăm công khai.",
     },
     "d_editor": {
         "ca": "Dissenyeu la butlleta de rifa sense Canva: textos, rectangles, línies i el número 0001, i feu-la servir de plantilla per generar butlletes numerades.",
@@ -117,10 +117,10 @@ CHAVES: dict[str, dict[str, str]] = {
         "vi": "Cách đánh số vé bốc thăm: số chữ số phù hợp, mỗi người bán một khối, cuống vé giống vé, số bỏ qua và danh sách cần lưu lại.",
     },
     "d_guia_sorteio": {
-        "ca": "Com fer un sorteig de rifa verificable: regles abans de vendre, llavor pública, interval de números i un resultat que qualsevol pot repetir.",
-        "uk": "Як провести перевірюваний розіграш лотереї: правила до продажу, публічне зерно, діапазон номерів і результат, який може повторити будь-хто.",
-        "id": "Cara menggelar pengundian yang dapat diverifikasi: aturan sebelum menjual, benih publik, rentang nomor, dan hasil yang bisa diulang siapa pun.",
-        "vi": "Cách tổ chức bốc thăm có thể kiểm chứng: quy định trước khi bán, hạt giống công khai, khoảng số và kết quả mà ai cũng có thể làm lại.",
+        "ca": "Com fer un sorteig de rifa verificable: regles abans de vendre, codi públic del sorteig, interval de números i un resultat que qualsevol pot repetir.",
+        "uk": "Як провести перевірюваний розіграш лотереї: правила до продажу, публічний код розіграшу, діапазон номерів і результат, який може повторити будь-хто.",
+        "id": "Cara menggelar pengundian yang dapat diverifikasi: aturan sebelum menjual, kode publik undian, rentang nomor, dan hasil yang bisa diulang siapa pun.",
+        "vi": "Cách tổ chức bốc thăm có thể kiểm chứng: quy định trước khi bán, mã bốc thăm công khai, khoảng số và kết quả mà ai cũng có thể làm lại.",
     },
     "d_guia_quantos": {
         "ca": "Quantes butlletes de rifa fer i a quin preu: meta de recaptació, preu de la butlleta, tirada amb marge, fulls per venedor i premis davant ingressos.",
@@ -231,10 +231,10 @@ CHAVES: dict[str, dict[str, str]] = {
         "vi": "{app}: hai vé đánh số, một vé màu vàng có số 7 may mắn",
     },
     "d_glossario": {
-        "ca": "Què signifiquen sèrie, taló, sagnat, la llavor del sorteig, el QR de verificació i els altres termes del generador de rifes.",
-        "uk": "Що означають серія, корінець, виліт, зерно розіграшу, QR-код перевірки та інші терміни генератора лотереї.",
-        "id": "Apa arti seri, potongan tiket, bleed, benih pengundian, kode QR verifikasi, dan istilah lain pembuat undian.",
-        "vi": "Sê-ri, cuống vé, in tràn lề, hạt giống bốc thăm, mã QR xác minh và các thuật ngữ khác của trình tạo vé số nghĩa là gì.",
+        "ca": "Què signifiquen sèrie, taló, sagnat, el codi públic del sorteig, el QR de verificació i els altres termes del generador de rifes.",
+        "uk": "Що означають серія, корінець, виліт, публічний код розіграшу, QR-код перевірки та інші терміни генератора лотереї.",
+        "id": "Apa arti seri, potongan tiket, bleed, kode publik undian, kode QR verifikasi, dan istilah lain pembuat undian.",
+        "vi": "Sê-ri, cuống vé, in tràn lề, mã bốc thăm công khai, mã QR xác minh và các thuật ngữ khác của trình tạo vé số nghĩa là gì.",
     },
     "d_blog": {
         "ca": "El blog del generador de rifes: articles a partir dels vídeos del nostre canal de YouTube, per llegir amb calma.",
