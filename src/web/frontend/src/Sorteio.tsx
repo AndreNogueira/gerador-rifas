@@ -8,6 +8,7 @@ import { Back } from "./paginas";
 import { textoDoErro } from "./rede";
 import { SeletorDesenho } from "./SeletorDesenho";
 import {
+  type Intervalo,
   lerExcluir,
   MAX_NUMEROS,
   MAX_PREMIOS,
@@ -30,12 +31,12 @@ function lerPesquisa(pesquisa: string): Partial<Campos> & { premios?: string[] }
   const saida: Partial<Campos> & { premios?: string[] } = {};
   for (const k of ["de", "ate", "n"] as const) {
     const v = p.get(k);
-    if (v && /^\d{1,9}$/.test(v)) saida[k] = v;
+    if (v && /^-?\d{1,15}$/.test(v)) saida[k] = v;
   }
   const s = p.get("s");
   if (s && s.length <= MAX_SEMENTE) saida.s = s;
   const x = p.get("x");
-  if (x && /^[0-9 ,-]{1,300}$/.test(x)) saida.x = x;
+  if (x && /^[0-9 ,-]{1,1100}$/.test(x)) saida.x = x;
   // B11.5: varios premios independentes, cada um com a sua semente (um "p" por premio, pela ordem)
   const premios = p
     .getAll("p")
@@ -45,25 +46,30 @@ function lerPesquisa(pesquisa: string): Partial<Campos> & { premios?: string[] }
   return saida;
 }
 
-/** O endereço que repete este sorteio: quem o abrir vê os mesmos números. */
-export function ligacaoDoSorteio(c: Campos, base: string): string {
-  const p = new URLSearchParams({ de: c.de, ate: c.ate, n: c.n, s: c.s.trim() });
-  if (c.x.trim()) p.set("x", c.x.trim());
-  return `${base}?${p.toString()}`;
+/** O sorteio que está no ecrã: os números e a pesquisa do endereço (`?de=…`) que os repete, feita com os valores que os deram. */
+interface Sorteado {
+  numeros: number[];
+  pesquisa: string;
 }
 
-/** O endereço que repete os vários prémios independentes (B11.5): de/ate/x partilhados, um "p" por semente. */
-export function ligacaoDoSorteioPremios(
-  de: string,
-  ate: string,
-  x: string,
+/**
+ * A pesquisa do endereço que repete um sorteio, a partir dos valores já lidos e não do que está escrito nos campos («1e3» sai «1000»), para
+ * `lerPesquisa` a aceitar sempre. Com `n` é uma só semente para todos os números; sem ele (B11.5) é um «p» por prémio, pela ordem.
+ */
+export function pesquisaDoSorteio(
+  de: number,
+  ate: number,
+  excluir: Intervalo[],
   sementes: string[],
-  base: string,
+  n?: number,
 ): string {
-  const p = new URLSearchParams({ de, ate });
-  if (x.trim()) p.set("x", x.trim());
-  for (const s of sementes) p.append("p", s.trim());
-  return `${base}?${p.toString()}`;
+  const p = new URLSearchParams({ de: String(de), ate: String(ate) });
+  if (n !== undefined) {
+    p.set("n", String(n));
+    p.set("s", (sementes[0] ?? "").trim());
+  } else for (const s of sementes) p.append("p", s.trim());
+  if (excluir.length) p.set("x", excluir.map(([a, b]) => (a === b ? `${a}` : `${a}-${b}`)).join(","));
+  return `?${p.toString()}`;
 }
 
 /**
@@ -82,7 +88,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
     s: inicial.current.s ?? "",
     x: inicial.current.x ?? "",
   });
-  const [resultado, setResultado] = useState<number[] | null>(null);
+  const [resultado, setResultado] = useState<Sorteado | null>(null);
   const [erro, setErro] = useState("");
 
   // B11.5: varios premios independentes (1.o, 2.o, 3.o premio...), cada um com a sua propria semente, em vez de
@@ -98,28 +104,37 @@ export function Sorteio({ qr }: { qr: boolean }) {
   const [numeroEscolhido, setNumeroEscolhido] = useState<number | null>(null);
   const [erroCartao, setErroCartao] = useState("");
 
-  const executar = (campos: Campos) => {
+  /** Mostra os números e guarda com eles a ligação que os repete: mexer depois nos campos já não a muda. */
+  const mostrar = (numeros: number[], pesquisa: string) => {
+    setResultado({ numeros, pesquisa });
+    setNumeroEscolhido(numeros[0] ?? null);
+    window.history.replaceState(null, "", window.location.pathname + pesquisa);
+  };
+
+  /** Os dados mudaram: o resultado (e o cartão do vencedor) já não lhes corresponde. O endereço fica: recarregar repõe o último sorteio. */
+  const limpar = () => {
     setErro("");
     setResultado(null);
     setErroCartao("");
+  };
+
+  const executar = (campos: Campos) => {
+    limpar();
     const excluir = lerExcluir(campos.x);
     if (excluir === null) return setErro(t("err_saltar"));
     if (!campos.s.trim() || campos.s.trim().length > MAX_SEMENTE)
       return setErro(t("web_sorteio_erro_semente", { max: MAX_SEMENTE }));
-    const r = sortear(Number(campos.de), Number(campos.ate), Number(campos.n), campos.s, excluir);
+    const [de, ate, n] = [Number(campos.de), Number(campos.ate), Number(campos.n)];
+    const r = sortear(de, ate, n, campos.s, excluir);
     if (r === null)
       return setErro(
         t("web_sorteio_erro_numeros", { max: MAX_NUMEROS.toLocaleString("pt-PT"), quantos: MAX_QUANTOS }),
       );
-    setResultado(r);
-    setNumeroEscolhido(r[0] ?? null);
-    window.history.replaceState(null, "", ligacaoDoSorteio(campos, window.location.pathname));
+    mostrar(r, pesquisaDoSorteio(de, ate, excluir, [campos.s], n));
   };
 
   const executarPremios = (de: string, ate: string, x: string, sementes: string[]) => {
-    setErro("");
-    setResultado(null);
-    setErroCartao("");
+    limpar();
     const excluir = lerExcluir(x);
     if (excluir === null) return setErro(t("err_saltar"));
     const lista = sementes.map((s) => s.trim());
@@ -130,13 +145,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
       return setErro(
         t("web_sorteio_erro_numeros", { max: MAX_NUMEROS.toLocaleString("pt-PT"), quantos: MAX_QUANTOS }),
       );
-    setResultado(r);
-    setNumeroEscolhido(r[0] ?? null);
-    window.history.replaceState(
-      null,
-      "",
-      ligacaoDoSorteioPremios(de, ate, x, lista, window.location.pathname),
-    );
+    mostrar(r, pesquisaDoSorteio(Number(de), Number(ate), excluir, lista));
   };
 
   // uma ligação partilhada com tudo preenchido repete logo o sorteio
@@ -147,12 +156,23 @@ export function Sorteio({ qr }: { qr: boolean }) {
     else if (i.de && i.ate && i.n && i.s) executar({ de: i.de, ate: i.ate, n: i.n, s: i.s, x: i.x ?? "" });
   }, []);
 
+  const mudarPremios = (nova: (lista: string[]) => string[]) => {
+    limpar();
+    setSementesPremios(nova);
+  };
   const mudarSementePremio = (i: number, v: string) =>
-    setSementesPremios((lista) => lista.map((s, j) => (j === i ? v : s)));
-  const removerPremio = (i: number) => setSementesPremios((lista) => lista.filter((_, j) => j !== i));
-  const acrescentarPremio = () => setSementesPremios((lista) => [...lista, ""]);
+    mudarPremios((lista) => lista.map((s, j) => (j === i ? v : s)));
+  const removerPremio = (i: number) => mudarPremios((lista) => lista.filter((_, j) => j !== i));
+  const acrescentarPremio = () => mudarPremios((lista) => [...lista, ""]);
+  const mudarModo = (premios: boolean) => {
+    limpar();
+    setModoPremios(premios);
+  };
 
-  const mudar = (k: keyof Campos, v: string) => setC((x) => ({ ...x, [k]: v }));
+  const mudar = (k: keyof Campos, v: string) => {
+    limpar();
+    setC((x) => ({ ...x, [k]: v }));
+  };
 
   const usarDrand = async () => {
     try {
@@ -167,10 +187,8 @@ export function Sorteio({ qr }: { qr: boolean }) {
   };
 
   const copiar = async () => {
-    const base = `${window.location.origin}${window.location.pathname}`;
-    const ligacao = modoPremios
-      ? ligacaoDoSorteioPremios(c.de, c.ate, c.x, sementesPremios, base)
-      : ligacaoDoSorteio(c, base);
+    if (!resultado) return;
+    const ligacao = window.location.origin + window.location.pathname + resultado.pesquisa;
     try {
       await navigator.clipboard.writeText(ligacao);
       aviso(t("web_ligacao_copiada"), "aviso");
@@ -183,7 +201,9 @@ export function Sorteio({ qr }: { qr: boolean }) {
   const temVoz = typeof window !== "undefined" && "speechSynthesis" in window;
   const lerVoz = () => {
     if (!resultado) return;
-    const falar = new SpeechSynthesisUtterance(`${t("web_sorteio_resultado")}: ${resultado.join(", ")}`);
+    const falar = new SpeechSynthesisUtterance(
+      `${t("web_sorteio_resultado")}: ${resultado.numeros.join(", ")}`,
+    );
     falar.lang = document.documentElement.lang;
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(falar);
@@ -255,7 +275,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
           <input
             type="checkbox"
             checked={modoPremios}
-            onChange={(e) => setModoPremios(e.target.checked)}
+            onChange={(e) => mudarModo(e.target.checked)}
             data-testid="sorteio-modo-premios"
           />
           {t("web_sorteio_premios")}
@@ -347,7 +367,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
           <div className="sorteados" data-testid="sorteio-resultado">
             <h2>{t("web_sorteio_resultado")}</h2>
             <ol>
-              {resultado.map((n, i) => (
+              {resultado.numeros.map((n, i) => (
                 // biome-ignore lint/suspicious/noArrayIndexKey: a posição é o que identifica cada prémio
                 <li key={i}>{n}</li>
               ))}
@@ -376,7 +396,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
                   data-testid="cartao-premio"
                 />
               </label>
-              {resultado.length > 1 && (
+              {resultado.numeros.length > 1 && (
                 <label>
                   {t("web_cartao_numero_escolher")}
                   <select
@@ -384,7 +404,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
                     onChange={(e) => setNumeroEscolhido(Number(e.target.value))}
                     data-testid="cartao-numero"
                   >
-                    {resultado.map((n, i) => (
+                    {resultado.numeros.map((n, i) => (
                       // biome-ignore lint/suspicious/noArrayIndexKey: a posição é o que identifica cada prémio
                       <option key={i} value={n}>
                         {n}

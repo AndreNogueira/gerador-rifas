@@ -20,7 +20,7 @@ afterEach(() => vi.unstubAllGlobals());
 
 function abrir(url = "/sorteio") {
   window.history.pushState({}, "", url);
-  render(
+  return render(
     <ProvedorI18n>
       <App />
     </ProvedorI18n>,
@@ -105,6 +105,63 @@ describe("página do sorteio (M7)", () => {
       s: "abc",
       x: "13",
     });
+  });
+
+  // #330: a ligação sai dos valores que deram o resultado; mudar os dados tira o resultado do ecrã
+  const abrirACopiar = (url: string) => {
+    const escrever = vi.fn().mockResolvedValue(undefined);
+    Object.defineProperty(navigator, "clipboard", { value: { writeText: escrever }, configurable: true });
+    const vista = abrir(url);
+    return { escrever, fechar: vista.unmount };
+  };
+
+  it.each([
+    ["mudar «até»", () => userEvent.type(t("sorteio-ate"), "7")],
+    ["mudar quantos", () => userEvent.type(t("sorteio-n"), "0")],
+    ["mudar os que se saltam", () => userEvent.type(t("sorteio-x"), "1")],
+    ["mudar a semente", () => userEvent.type(t("sorteio-semente"), "z")],
+    ["ligar «vários prémios»", () => userEvent.click(t("sorteio-modo-premios"))],
+  ])("%s sem sortear outra vez tira o resultado e o cartão do vencedor", async (_nome, mexer) => {
+    abrir("/sorteio?de=1&ate=500&n=1&s=loto");
+    await screen.findByTestId("sorteio-resultado");
+    await mexer();
+    expect(screen.queryByTestId("sorteio-resultado")).toBeNull();
+    expect(screen.queryByTestId("sorteio-copiar")).toBeNull();
+    expect(screen.queryByTestId("sorteio-cartao")).toBeNull();
+  });
+
+  it.each([
+    ["mudar a semente de um prémio", () => userEvent.type(t("sorteio-premio-0-semente"), "z")],
+    ["remover um prémio", () => userEvent.click(t("sorteio-premio-0-remover"))],
+    ["acrescentar um prémio", () => userEvent.click(t("sorteio-premio-mais"))],
+    ["voltar a uma só semente", () => userEvent.click(t("sorteio-modo-premios"))],
+  ])("com vários prémios, %s tira o resultado", async (_nome, mexer) => {
+    abrir("/sorteio?de=1&ate=100&p=a&p=b");
+    await screen.findByTestId("sorteio-resultado");
+    await mexer();
+    expect(screen.queryByTestId("sorteio-resultado")).toBeNull();
+  });
+
+  it.each([
+    ["uma semente", "/sorteio?de=1&ate=500&n=3&s=loto+21%2F12+04+11+23&x=13"],
+    ["vários prémios", "/sorteio?de=1&ate=100&x=13&p=a&p=b%26c&p=d"],
+  ])("abrir a ligação copiada dá o resultado que estava no ecrã (%s)", async (_nome, url) => {
+    const { escrever, fechar } = abrirACopiar(url);
+    await screen.findByTestId("sorteio-resultado");
+    // mexer nos campos e sortear outra vez: a ligação é a do sorteio novo, seja como for que os números se escreveram
+    await userEvent.clear(t("sorteio-ate"));
+    await userEvent.type(t("sorteio-ate"), " 1e3 ");
+    await userEvent.clear(t("sorteio-x"));
+    await userEvent.type(t("sorteio-x"), "13 , 100 - 110,");
+    await userEvent.click(t("sorteio-sortear"));
+    const noEcra = sorteados();
+    await userEvent.click(t("sorteio-copiar"));
+    await waitFor(() => expect(escrever).toHaveBeenCalledTimes(1));
+    fechar();
+    const ligacao = new URL(escrever.mock.calls[0]?.[0] as string);
+    abrir(ligacao.pathname + ligacao.search);
+    await screen.findByTestId("sorteio-resultado");
+    expect(sorteados()).toEqual(noEcra);
   });
 
   it("«Ler em voz alta» fala o resultado (Web Speech API); sem suporte, o botão nem aparece", async () => {
