@@ -10,7 +10,7 @@ from __future__ import annotations
 from core import ptbr as _ptbr
 
 from ..seo_textos import sobreposto
-from . import associacoes, bombeiros, clubes, comparacao, escolas, exemplo, festas, folha, igrejas, novas, numerar, precario, quantos, sorteio
+from . import associacoes, bombeiros, clubes, comparacao, escolas, exemplo, festas, folha, igrejas, ligacoes, novas, numerar, precario, quantos, sorteio
 
 DADOS = {"escolas": escolas.DADOS, "associacoes": associacoes.DADOS, "clubes": clubes.DADOS, "bombeiros": bombeiros.DADOS, "festas": festas.DADOS, "igrejas": igrejas.DADOS}
 for _nome, _novas in (("escolas", novas.ESCOLAS), ("associacoes", novas.ASSOCIACOES), ("clubes", novas.CLUBES), ("bombeiros", novas.BOMBEIROS), ("festas", novas.FESTAS), ("igrejas", novas.IGREJAS)):
@@ -85,11 +85,15 @@ def chaves_editaveis(nome: str) -> list[str]:
 
 
 def guia(nome: str, lingua: str = "pt") -> dict:
-    """O guia `nome` na `lingua` (portugues se nao houver), com o que o painel editou por cima: {titulo, intro, passos: [{titulo, texto}], dicas: [..], fim}."""
+    """O guia `nome` na `lingua` (portugues se nao houver), com o que o painel editou por cima: {titulo, intro, passos: [{titulo, texto}], dicas: [..], fim};
+    os textos dos passos levam os marcadores das `ligacoes` as ferramentas (`ligacoes.py`)."""
     g = padrao(nome, lingua)
     ed = lambda chave, valor: sobreposto(f"guia.{nome}.{chave}", lingua) or valor  # noqa: E731
     textos = (DADOS[nome].get(lingua) or DADOS[nome]["pt"]).get("tabela")
-    return {"tabela": folha.tabela(textos, lingua if lingua in DADOS[nome] else "pt") if textos else None,
+    lg = lingua if lingua in DADOS[nome] else "pt"
+    passos, destinos = ligacoes.ligar(nome, lg, [{"titulo": ed(f"passo{i}.titulo", p["titulo"]), "texto": ed(f"passo{i}.texto", p["texto"])}
+                                                 for i, p in enumerate(g["passos"], 1)])
+    return {"tabela": folha.tabela(textos, lg) if textos else None,
             "titulo": ed("titulo", g["titulo"]), "intro": ed("intro", g["intro"]),
-            "passos": [{"titulo": ed(f"passo{i}.titulo", p["titulo"]), "texto": ed(f"passo{i}.texto", p["texto"])} for i, p in enumerate(g["passos"], 1)],
+            "passos": passos, "ligacoes": destinos,
             "dicas": [ed(f"dica{i}", d) for i, d in enumerate(g["dicas"], 1)], "fim": ed("fim", g["fim"])}

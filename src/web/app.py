@@ -190,10 +190,16 @@ class TabelaDaFolha(BaseModel):
     nota: str
 
 
+class LigacaoDoGuia(BaseModel):
+    nome: str
+    caminho: str              # sem prefixo de lingua; o React e o HTML servido poem-no
+
+
 class GuiaTexto(BaseModel):
     titulo: str
     intro: str
-    passos: list[PassoGuia]
+    passos: list[PassoGuia]     # o texto leva marcadores {id} ou {id:rotulo} para as `ligacoes`
+    ligacoes: dict[str, LigacaoDoGuia] = {}
     dicas: list[str]
     fim: str
     data_modificacao: str = ""  # «YYYY-MM-DD», a mesma do `dateModified`; vazio = sem data

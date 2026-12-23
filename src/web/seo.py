@@ -268,7 +268,7 @@ def _body_about(lg: str) -> str:
     tutorial_html = f'<p><a href="{_escaped_path(lg, "/tutorial")}">{html.escape(_page_name("tut_titulo")(lg))}</a></p>'
     comofazer_html = f'<p><a href="{_escaped_path(lg, guias.INDICE)}">{html.escape(_page_name("web_comofazer_titulo")(lg))}</a></p>'
     return (f"<h1>{html.escape(_page_name('mi_sobre')(lg))}</h1><p>{html.escape(subtitulo)}</p>{corpo}{contacto_html}"
-            f"{tutorial_html}{comofazer_html}{_back_link(lg)}")
+            f"{tutorial_html}{comofazer_html}{_api_link(lg)}{_back_link(lg)}")
 
 
 def _body_api(lg: str) -> str:
@@ -364,6 +364,20 @@ def _tabela_html(t: dict) -> str:
             f"<p>{html.escape(t['exemplo'])}</p><p>{html.escape(t['nota'])}</p>")
 
 
+def _com_ligacoes(texto_: str, destinos: dict, lg: str) -> str:
+    """O texto de um passo escapado, com os marcadores `{id}`/`{id:rotulo}` trocados por ligacoes na lingua (o mesmo que o `Guia.tsx`)."""
+    def ligacao(m: re.Match) -> str:
+        destino = destinos.get(m[1])
+        if destino is None:
+            return m[0]
+        return f'<a href="{_escaped_path(lg, destino["caminho"])}">{m[2] or html.escape(destino["nome"])}</a>'
+    return guias.ligacoes.MARCADOR.sub(ligacao, html.escape(texto_))
+
+
+def _api_link(lg: str) -> str:
+    return f'<p><a href="{_escaped_path(lg, "/api-publica")}">API</a></p>'    # «API» e um nome, igual em todas as linguas
+
+
 def _body_guide(nome: str) -> Callable[[str], str]:
     def corpo(lg: str) -> str:
         g = guias.guia(nome, lg)
@@ -378,7 +392,7 @@ def _body_guide(nome: str) -> Callable[[str], str]:
         resumo = f"<p>{html.escape(' · '.join(p['titulo'] for p in g['passos']))}</p>" if nome in _GUIDES_WITH_SUMMARY else ""
         limite = limit_sentence(lg) if nome in GUIDES_WITH_LIMIT else ""
         limite_html = f"<p>{html.escape(limite)}</p>" if limite else ""
-        passos = "".join(f"<li><strong>{html.escape(p['titulo'])}.</strong> {html.escape(p['texto'])}</li>" for p in g["passos"])
+        passos = "".join(f"<li><strong>{html.escape(p['titulo'])}.</strong> {_com_ligacoes(p['texto'], g['ligacoes'], lg)}</li>" for p in g["passos"])
         dicas = "".join(f"<li>{html.escape(d)}</li>" for d in g["dicas"])
         tabela_html = _tabela_html(g["tabela"]) if g["tabela"] else ""
         outros = (f'<h2>{html.escape(i18n.traduzir("web_guias_outros", lg))}</h2>{_guide_list(lg, nome)}'
@@ -392,7 +406,7 @@ def _body_howto(lg: str) -> str:
     limite = limit_sentence(lg)
     limite_html = f"<p>{html.escape(limite)}</p>" if limite else ""
     return (f"<h1>{html.escape(i18n.traduzir('web_comofazer_titulo', lg))}</h1><p>{html.escape(i18n.traduzir('web_comofazer_intro', lg))}</p>"
-            f"{_guide_list(lg)}{limite_html}"
+            f"{_guide_list(lg)}{limite_html}{_api_link(lg)}"
             f'<p><a href="{_escaped_path(lg, "/glossario-de-rifas")}">{html.escape(glossario.dados(lg)["titulo"])}</a></p>{_back_link(lg)}')
 
 

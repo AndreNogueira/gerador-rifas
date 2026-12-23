@@ -610,3 +610,32 @@ def test_a_pagina_inicial_e_os_guias_ligam_ao_llms_txt(cliente):
         if caminho in guias.CAMINHOS.values():
             data = re.search(r'"dateModified":"([^"]+)"', html_)[1]
             assert f'<time datetime="{data}">' in html_
+
+
+def test_cada_guia_liga_a_pelo_menos_duas_ferramentas_dentro_dos_passos_em_todas_as_linguas():
+    """#315: ligacoes no meio do texto dos passos, com o prefixo da lingua, e nenhum marcador por trocar."""
+    for lg in i18n.LINGUAS:
+        for nome, caminho in guias.CAMINHOS.items():
+            html_ = seo.ROTAS[caminho].corpo(lg)
+            passos = re.search(r"<ol>(.*?)</ol>", html_, re.S)[1]
+            destinos = re.findall(r'<a href="([^"]+)">', passos)
+            assert len(set(destinos)) >= 2, (lg, nome, destinos)
+            assert all(d.startswith("/") and (lg == "pt" or d.startswith(f"/{lg}/")) for d in destinos), (lg, nome, destinos)
+            assert "{" not in html_ and "}" not in html_, (lg, nome)
+
+
+def test_cada_ferramenta_recebe_pelo_menos_tres_ligacoes_no_html_servido():
+    """#315: sorteio, editor, calculadora, cartaz, calendario, precario e API publica deixam de estar so no sitemap."""
+    for lg in ("pt", "en"):
+        corpos = {c: p.corpo(lg) for c, p in seo.ROTAS.items()}
+        for caminho, _ in guias.ligacoes.FERRAMENTAS.values():
+            destino = f'<a href="{seo.caminho_na_lingua(caminho, lg)}">'
+            ligam = [c for c, h in corpos.items() if c != caminho and destino in h]
+            assert len(ligam) >= 3, (lg, caminho, ligam)
+
+
+def test_o_texto_de_um_passo_e_escapado_antes_de_levar_ligacoes():
+    """O texto (pode vir do painel) nunca injeta HTML: so os marcadores conhecidos passam a ligacoes."""
+    destinos = {"sorteio": {"nome": "Sorteio", "caminho": "/sorteio"}}
+    saida = seo._com_ligacoes('<b> {sorteio} {sorteio:<i>} {outro}', destinos, "en")
+    assert saida == '&lt;b&gt; <a href="/en/sorteio">Sorteio</a> <a href="/en/sorteio">&lt;i&gt;</a> {outro}'

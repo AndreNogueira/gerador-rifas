@@ -275,7 +275,9 @@ export interface PaginaDeTexto {
 export interface GuiaDeTexto {
   titulo: string;
   intro: string;
+  /** O texto leva marcadores `{id}` ou `{id:rótulo}` para as `ligacoes`. */
   passos: { titulo: string; texto: string }[];
+  ligacoes?: Record<string, { nome: string; caminho: string }>;
   dicas: string[];
   fim: string;
   data_modificacao: string;

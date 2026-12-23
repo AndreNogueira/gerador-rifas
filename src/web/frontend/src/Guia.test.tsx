@@ -44,6 +44,15 @@ describe("guias «como fazer»", () => {
     expect(guia.querySelectorAll("ol > li")).toHaveLength(5);
   });
 
+  it("os marcadores dos passos passam a ligações às ferramentas (issue #315)", async () => {
+    abrir("/rifas-para-escolas");
+    const guia = await screen.findByTestId("guia-escolas");
+    await within(guia).findByRole("heading", { level: 1 });
+    const passo = guia.querySelectorAll("ol.guia-passos > li")[4] as HTMLElement;
+    expect(within(passo).getByRole("link", { name: "Sorteio" })).toHaveAttribute("href", "/sorteio");
+    expect(passo).toHaveTextContent("Use a página «Sorteio».");
+  });
+
   it("o guia «quantos» mostra a tabela de bilhetes por folha A4 (issue #308)", async () => {
     abrir("/quantos-bilhetes-de-rifa-fazer");
     const tabela = await screen.findByTestId("guia-tabela");

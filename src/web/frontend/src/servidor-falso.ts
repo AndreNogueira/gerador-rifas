@@ -900,7 +900,12 @@ export class ServidorFalso {
                 ? "Como fazer o preçário de uma festa"
                 : "Como fazer uma rifa para a associação",
         intro: "Uma introdução de teste.",
-        passos: [1, 2, 3, 4, 5].map((n) => ({ titulo: `Passo ${n}`, texto: `O texto do passo ${n}.` })),
+        passos: [1, 2, 3, 4, 5].map((n) => ({
+          titulo: `Passo ${n}`,
+          texto:
+            nome === "escolas" && n === 5 ? "Use a página «{sorteio:Sorteio}»." : `O texto do passo ${n}.`,
+        })),
+        ligacoes: { sorteio: { nome: "Sorteio", caminho: "/sorteio" } },
         dicas: ["Dica 1", "Dica 2", "Dica 3"],
         fim: "O serviço é gratuito.",
         data_modificacao: "2026-11-27",

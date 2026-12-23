@@ -35,6 +35,23 @@ const FERRAMENTA_DO_GUIA: Record<string, { caminho: string; chave: string }> = {
   precario: { caminho: "/precario", chave: "web_precario_titulo" },
 };
 
+/** O texto de um passo com os marcadores `{id}`/`{id:rótulo}` trocados por ligações às ferramentas (o mesmo que o servidor faz). */
+function comLigacoes(texto: string, destinos: GuiaDeTexto["ligacoes"] = {}) {
+  // `split` com três grupos: [texto, marcador, id, rótulo, texto, …]
+  const partes = texto.split(/(\{(\w+)(?::([^{}]*))?\})/);
+  return partes.map((parte, i) => {
+    if (i % 4 === 0) return parte;
+    if (i % 4 !== 1) return null;
+    const destino = destinos[partes[i + 1] ?? ""];
+    if (!destino) return parte;
+    return (
+      <Ligacao key={partes[i + 1]} para={destino.caminho}>
+        {partes[i + 2] ?? destino.nome}
+      </Ligacao>
+    );
+  });
+}
+
 function TabelaDaFolha({ tabela }: { tabela: NonNullable<GuiaDeTexto["tabela"]> }) {
   return (
     <section data-testid="guia-tabela">
@@ -121,7 +138,7 @@ export function Guia({ nome, responsavel }: { nome: string; responsavel: string 
               {guia.passos.map((p) => (
                 <li key={p.titulo}>
                   <h2>{p.titulo}</h2>
-                  <p>{p.texto}</p>
+                  <p>{comLigacoes(p.texto, guia.ligacoes)}</p>
                 </li>
               ))}
             </ol>
