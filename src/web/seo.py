@@ -430,7 +430,8 @@ def _body_faq(lg: str) -> str:
     como as outras). O mesmo texto formatado (`faq.perguntas`) alimenta o JSON-LD `FAQPage` em `header()`, para nunca haver
     divergencia entre o que se ve e o que se declara aos motores de busca."""
     perguntas = faq.perguntas(lg)
-    secoes = "".join(f"<h2>{html.escape(p['pergunta'])}</h2><p>{html.escape(p['resposta'])}</p>" for p in perguntas)
+    ancora = lambda p: f' id="{p["id"]}"' if p["id"] else ""  # noqa: E731
+    secoes = "".join(f"<h2{ancora(p)}>{html.escape(p['pergunta'])}</h2><p>{html.escape(p['resposta'])}</p>" for p in perguntas)
     return f"<h1>{html.escape(i18n.traduzir('web_faq', lg))}</h1><p>{html.escape(texto('d_faq', lg))}</p>{secoes}{_back_link(lg)}"
 
 

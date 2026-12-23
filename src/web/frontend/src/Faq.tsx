@@ -5,6 +5,12 @@ import { useI18n } from "./i18n";
 import { Back } from "./paginas";
 import { textoDoErro } from "./rede";
 
+function mostrar(el: HTMLDetailsElement | null) {
+  if (!el) return;
+  el.open = true;
+  el.scrollIntoView?.({ block: "start" });
+}
+
 /** `/perguntas-frequentes`: perguntas e respostas reais sobre o serviço (gratuito, ficheiros, limites, QR, sorteio…), na língua
  * escolhida, num acordeão `<details>`/`<summary>` (como a galeria: `Galeria.tsx`). O servidor põe o mesmo texto no HTML estático. */
 export function Faq() {
@@ -34,7 +40,12 @@ export function Faq() {
         {perguntas && (
           <div className="faq-lista">
             {perguntas.map((p) => (
-              <details key={p.pergunta}>
+              <details
+                key={p.pergunta}
+                id={p.id || undefined}
+                // quem vem por uma ligação à pergunta (`#id`) encontra-a aberta e à vista
+                ref={p.id && window.location.hash === `#${p.id}` ? mostrar : undefined}
+              >
                 <summary>{p.pergunta}</summary>
                 <p>{p.resposta}</p>
               </details>

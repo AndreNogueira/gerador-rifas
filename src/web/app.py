@@ -239,6 +239,7 @@ class GlossarioTexto(BaseModel):
 class PerguntaFrequente(BaseModel):
     pergunta: str
     resposta: str
+    id: str = ""      # ancora (`/perguntas-frequentes#<id>`), so nas perguntas a que se liga
 
 
 class Faq(BaseModel):

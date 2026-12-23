@@ -936,6 +936,7 @@ export class ServidorFalso {
             pergunta: "Os meus ficheiros ficam guardados?",
             resposta: "Não para sempre: só numa sessão temporária.",
           },
+          { pergunta: "Como numerar no Canva?", resposta: "Escreva 0001.", id: "numerar-canva" },
         ],
       });
     if (url === "/api/blog")

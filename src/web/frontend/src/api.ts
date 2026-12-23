@@ -322,6 +322,8 @@ export interface GlossarioDeTermos {
 export interface PerguntaFrequente {
   pergunta: string;
   resposta: string;
+  /** Âncora (`/perguntas-frequentes#<id>`), só nas perguntas a que se liga. */
+  id?: string;
 }
 /** O catálogo do preçário na língua escolhida (`GET /api/precario/catalogo`): artigos por categoria (com o código do emoji que é a imagem), ocasiões, desenhos, moedas e países. */
 export interface PrecarioCatalogo {

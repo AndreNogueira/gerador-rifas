@@ -11,6 +11,8 @@ import re
 from core import i18n
 from core import ptbr as _ptbr
 
+from .. import faq
+
 # id -> (caminho sem prefixo de lingua, chave do nome em `core.i18n`; "" = o nome e o proprio texto fixo)
 FERRAMENTAS = {
     "sorteio": ("/sorteio", "web_sorteio"),
@@ -20,6 +22,9 @@ FERRAMENTAS = {
     "calendario": ("/calendario-de-atividades", "web_calendario_titulo"),
     "precario": ("/precario", "web_precario_titulo"),
     "api": ("/api-publica", ""),
+    # as duas perguntas sobre o Canva e o Word (#305): o nome e a propria pergunta, o destino a sua ancora
+    "canva": ("/perguntas-frequentes#numerar-canva", ""),
+    "word": ("/perguntas-frequentes#numerar-word", ""),
 }
 MARCADOR = re.compile(r"\{(\w+)(?::([^{}]*))?\}")
 
@@ -32,7 +37,7 @@ PASSOS: dict[str, dict[int, list[str]]] = {
     "bombeiros": _PUBLICO,
     "festas": {**_PUBLICO, 4: ["precario"]},
     "igrejas": {**_PUBLICO, 4: ["precario"]},
-    "numerar": {1: ["api"], 3: ["editor"]},
+    "numerar": {1: ["api"], 3: ["editor", "faq"]},
     "sorteio": {1: ["calendario"], 4: ["sorteio"]},
     "quantos": {3: ["calculadora"], 5: ["cartaz"]},
     "precario": {2: ["precario"], 5: ["cartaz"]},
@@ -77,6 +82,7 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "Para os preços de comida e bebida, há o «{precario}».",
         "calculadora": "A «{calculadora}» faz estas contas por si.",
         "api": "Para gerar muitos conjuntos a partir de um programa, há a «{api}».",
+        "faq": "Já tem um desenho noutro programa? Veja «{canva}» e «{word}».",
     },
     "en": {
         "editor": "You can draw the design in the “{editor}”.",
@@ -86,6 +92,7 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "For food and drink prices, there is the “{precario}”.",
         "calculadora": "The “{calculadora}” does these sums for you.",
         "api": "To generate many sets from a program, there is the “{api}”.",
+        "faq": "Already have a design from another program? See “{canva}” and “{word}”.",
     },
     "es": {
         "editor": "Puede hacer el diseño en el «{editor}».",
@@ -95,6 +102,7 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "Para los precios de comida y bebida, está el «{precario}».",
         "calculadora": "La «{calculadora}» hace estas cuentas por usted.",
         "api": "Para generar muchos juegos desde un programa, está la «{api}».",
+        "faq": "¿Ya tiene un diseño en otro programa? Vea «{canva}» y «{word}».",
     },
     "fr": {
         "editor": "Vous pouvez dessiner le modèle dans l'« {editor} ».",
@@ -104,6 +112,7 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "Pour les prix de la nourriture et des boissons, il y a le « {precario} ».",
         "calculadora": "La « {calculadora} » fait ces calculs pour vous.",
         "api": "Pour générer de nombreux jeux depuis un programme, il y a l'« {api} ».",
+        "faq": "Vous avez déjà un modèle fait avec un autre logiciel ? Voyez « {canva} » et « {word} ».",
     },
     "de": {
         "editor": "Den Entwurf können Sie im „{editor}“ erstellen.",
@@ -113,6 +122,7 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "Für die Preise von Essen und Getränken gibt es den „{precario}“.",
         "calculadora": "Der „{calculadora}“ übernimmt diese Rechnungen für Sie.",
         "api": "Um viele Sätze aus einem Programm heraus zu erzeugen, gibt es die „{api}“.",
+        "faq": "Haben Sie schon einen Entwurf aus einem anderen Programm? Siehe „{canva}“ und „{word}“.",
     },
     "it": {
         "editor": "Potete disegnare il modello nell'«{editor}».",
@@ -122,6 +132,7 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "Per i prezzi di cibo e bevande c'è il «{precario}».",
         "calculadora": "Il «{calculadora}» fa questi conti per voi.",
         "api": "Per generare molte serie da un programma c'è l'«{api}».",
+        "faq": "Avete già un modello fatto con un altro programma? Vedete «{canva}» e «{word}».",
     },
     "nl": {
         "editor": "U kunt het ontwerp maken in de “{editor}”.",
@@ -131,6 +142,7 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "Voor de prijzen van eten en drinken is er de “{precario}”.",
         "calculadora": "De “{calculadora}” maakt deze berekeningen voor u.",
         "api": "Om vanuit een programma veel reeksen te maken is er de “{api}”.",
+        "faq": "Hebt u al een ontwerp uit een ander programma? Zie “{canva}” en “{word}”.",
     },
     "pl": {
         "editor": "Projekt można narysować w narzędziu „{editor}”.",
@@ -140,6 +152,7 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "Do cen jedzenia i napojów służy „{precario}”.",
         "calculadora": "Narzędzie „{calculadora}” zrobi te obliczenia za Ciebie.",
         "api": "Do tworzenia wielu zestawów z poziomu programu służy „{api}”.",
+        "faq": "Masz już projekt z innego programu? Zobacz „{canva}” i „{word}”.",
     },
     "sv": {
         "editor": "Du kan rita designen i ”{editor}”.",
@@ -149,6 +162,7 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "För priser på mat och dryck finns ”{precario}”.",
         "calculadora": "”{calculadora}” gör de här uträkningarna åt dig.",
         "api": "För att skapa många uppsättningar från ett program finns ”{api}”.",
+        "faq": "Har du redan en design från ett annat program? Se ”{canva}” och ”{word}”.",
     },
     "cs": {
         "editor": "Návrh můžete nakreslit v nástroji „{editor}“.",
@@ -158,6 +172,7 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "Na ceny jídla a pití slouží „{precario}“.",
         "calculadora": "Nástroj „{calculadora}“ tyto výpočty udělá za vás.",
         "api": "K vytváření mnoha sad z programu slouží „{api}“.",
+        "faq": "Máte už návrh z jiného programu? Podívejte se na „{canva}“ a „{word}“.",
     },
     "ro": {
         "editor": "Poți desena modelul în „{editor}”.",
@@ -167,6 +182,7 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "Pentru prețurile la mâncare și băutură există „{precario}”.",
         "calculadora": "„{calculadora}” face aceste calcule pentru tine.",
         "api": "Pentru a genera multe seturi dintr-un program există „{api}”.",
+        "faq": "Ai deja un model făcut în alt program? Vezi „{canva}” și „{word}”.",
     },
     "el": {
         "editor": "Μπορείτε να σχεδιάσετε το πρότυπο στο εργαλείο «{editor}».",
@@ -176,6 +192,7 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "Για τις τιμές φαγητού και ποτού υπάρχει το εργαλείο «{precario}».",
         "calculadora": "Το εργαλείο «{calculadora}» κάνει αυτούς τους υπολογισμούς για εσάς.",
         "api": "Για τη δημιουργία πολλών σετ από ένα πρόγραμμα υπάρχει το «{api}».",
+        "faq": "Έχετε ήδη σχέδιο από άλλο πρόγραμμα; Δείτε «{canva}» και «{word}».",
     },
     "ru": {
         "editor": "Макет можно нарисовать в инструменте «{editor}».",
@@ -185,6 +202,7 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "Для цен на еду и напитки есть «{precario}».",
         "calculadora": "Инструмент «{calculadora}» сделает эти расчёты за вас.",
         "api": "Чтобы создавать много наборов из программы, есть «{api}».",
+        "faq": "Уже есть макет из другой программы? См. «{canva}» и «{word}».",
     },
     "tr": {
         "editor": "Tasarımı “{editor}” aracında çizebilirsiniz.",
@@ -194,6 +212,7 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "Yiyecek ve içecek fiyatları için “{precario}” var.",
         "calculadora": "“{calculadora}” bu hesapları sizin için yapar.",
         "api": "Bir programdan çok sayıda set üretmek için “{api}” var.",
+        "faq": "Başka bir programda hazır tasarımınız mı var? “{canva}” ve “{word}” yanıtlarına bakın.",
     },
     "zh": {
         "editor": "可以用“{editor}”来设计图样。",
@@ -203,6 +222,7 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "餐饮价格可以用“{precario}”来做。",
         "calculadora": "“{calculadora}”可以替您算好这些账。",
         "api": "如需通过程序批量生成多套，可使用“{api}”。",
+        "faq": "已经用其他软件做好设计了？请看“{canva}”和“{word}”。",
     },
     "ja": {
         "editor": "デザインは「{editor}」で作れます。",
@@ -212,6 +232,7 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "飲食の値段表には「{precario}」があります。",
         "calculadora": "この計算は「{calculadora}」に任せられます。",
         "api": "プログラムからまとめて作るには「{api}」があります。",
+        "faq": "ほかのソフトで作ったデザインがありますか？「{canva}」と「{word}」をご覧ください。",
     },
     "ko": {
         "editor": "디자인은 “{editor}”에서 만들 수 있습니다.",
@@ -221,6 +242,7 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "음식과 음료 가격에는 “{precario}”가 있습니다.",
         "calculadora": "이 계산은 “{calculadora}”가 대신해 줍니다.",
         "api": "프로그램에서 여러 세트를 만들려면 “{api}”를 쓰면 됩니다.",
+        "faq": "다른 프로그램에서 만든 디자인이 있나요? “{canva}” 및 “{word}” 항목을 보세요.",
     },
     "hi": {
         "editor": "डिज़ाइन आप “{editor}” में बना सकते हैं।",
@@ -230,6 +252,7 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "खाने-पीने के दामों के लिए “{precario}” है।",
         "calculadora": "“{calculadora}” ये हिसाब आपके लिए कर देता है।",
         "api": "किसी प्रोग्राम से कई सेट बनाने के लिए “{api}” है।",
+        "faq": "किसी दूसरे प्रोग्राम में डिज़ाइन पहले से बना है? “{canva}” और “{word}” देखें।",
     },
     "ca": {
         "editor": "Podeu dibuixar el disseny a l'«{editor}».",
@@ -239,6 +262,7 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "Per als preus del menjar i la beguda hi ha el «{precario}».",
         "calculadora": "La «{calculadora}» fa aquests comptes per vosaltres.",
         "api": "Per generar molts jocs des d'un programa hi ha l'«{api}».",
+        "faq": "Ja teniu un disseny fet amb un altre programa? Vegeu «{canva}» i «{word}».",
     },
     "uk": {
         "editor": "Макет можна намалювати в інструменті «{editor}».",
@@ -248,6 +272,7 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "Для цін на їжу та напої є «{precario}».",
         "calculadora": "Інструмент «{calculadora}» зробить ці розрахунки за вас.",
         "api": "Щоб створювати багато наборів із програми, є «{api}».",
+        "faq": "Уже маєте макет з іншої програми? Див. «{canva}» і «{word}».",
     },
     "id": {
         "editor": "Anda bisa membuat desainnya di “{editor}”.",
@@ -257,6 +282,7 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "Untuk harga makanan dan minuman ada “{precario}”.",
         "calculadora": "“{calculadora}” menghitungkan semua ini untuk Anda.",
         "api": "Untuk membuat banyak set dari sebuah program ada “{api}”.",
+        "faq": "Sudah punya desain dari program lain? Lihat “{canva}” dan “{word}”.",
     },
     "vi": {
         "editor": "Bạn có thể vẽ mẫu trong “{editor}”.",
@@ -266,12 +292,15 @@ FRASES: dict[str, dict[str, str]] = {
         "precario": "Với giá đồ ăn và thức uống đã có “{precario}”.",
         "calculadora": "“{calculadora}” sẽ tính giúp bạn những con số này.",
         "api": "Để tạo nhiều bộ từ một chương trình đã có “{api}”.",
+        "faq": "Đã có mẫu làm bằng chương trình khác? Xem “{canva}” và “{word}”.",
     },
 }
 FRASES["pt-br"] = _ptbr.derivar_tudo(FRASES["pt"])
 
 
 def _nome(id_: str, lingua: str) -> str:
+    if id_ in ("canva", "word"):
+        return next(p["pergunta"] for p in faq.perguntas(lingua) if p["id"] == f"numerar-{id_}")
     chave = FERRAMENTAS[id_][1]
     return i18n.traduzir(chave, lingua) if chave else id_.upper()
 
@@ -295,6 +324,11 @@ def ligar(guia: str, lingua: str, passos: list[dict]) -> tuple[list[dict], dict[
     destinos: dict[str, dict[str, str]] = {}
     for numero, ids in PASSOS.get(guia, {}).items():
         for id_ in ids:
+            if id_ == "faq":                                              # uma frase com as duas perguntas da FAQ
+                destinos.update({q: {"nome": _nome(q, lingua), "caminho": FERRAMENTAS[q][0]} for q in ("canva", "word")})
+                espaco = "" if lingua in ("zh", "ja") else " "
+                saida[numero - 1]["texto"] += f"{espaco}{FRASES[lingua]['faq']}"
+                continue
             destinos[id_] = {"nome": _nome(id_, lingua), "caminho": FERRAMENTAS[id_][0]}
             texto = saida[numero - 1]["texto"]
             if any(m[1] == id_ for m in MARCADOR.finditer(texto)):

@@ -629,6 +629,8 @@ def test_cada_ferramenta_recebe_pelo_menos_tres_ligacoes_no_html_servido():
     for lg in ("pt", "en"):
         corpos = {c: p.corpo(lg) for c, p in seo.ROTAS.items()}
         for caminho, _ in guias.ligacoes.FERRAMENTAS.values():
+            if "#" in caminho:
+                continue                                                  # as duas perguntas da FAQ (#305) nao sao ferramentas
             destino = f'<a href="{seo.caminho_na_lingua(caminho, lg)}">'
             ligam = [c for c, h in corpos.items() if c != caminho and destino in h]
             assert len(ligam) >= 3, (lg, caminho, ligam)
@@ -639,3 +641,22 @@ def test_o_texto_de_um_passo_e_escapado_antes_de_levar_ligacoes():
     destinos = {"sorteio": {"nome": "Sorteio", "caminho": "/sorteio"}}
     saida = seo._com_ligacoes('<b> {sorteio} {sorteio:<i>} {outro}', destinos, "en")
     assert saida == '&lt;b&gt; <a href="/en/sorteio">Sorteio</a> <a href="/en/sorteio">&lt;i&gt;</a> {outro}'
+
+
+def test_a_faq_responde_a_como_numerar_no_canva_e_no_word_e_o_guia_liga_la():
+    """#305: as duas perguntas estao no HTML inicial, cada resposta tem menos de 60 palavras e o guia de numeracao liga a elas."""
+    from web import faq
+
+    for lg in i18n.LINGUAS:
+        perguntas = {p["id"]: p for p in faq.perguntas(lg) if p["id"]}
+        assert set(perguntas) == {"numerar-canva", "numerar-word"}
+        canva, word = perguntas["numerar-canva"], perguntas["numerar-word"]
+        assert "Canva" in canva["pergunta"] and "Word" in word["pergunta"] and "0123456789" in canva["resposta"]
+        if lg not in ("zh", "ja"):                                       # linguas sem espacos entre palavras
+            assert all(len(p["resposta"].split()) < 60 for p in perguntas.values()), lg
+        html_faq = seo.ROTAS["/perguntas-frequentes"].corpo(lg)
+        html_guia = seo.ROTAS["/como-numerar-bilhetes-de-rifa"].corpo(lg)
+        for id_, p in perguntas.items():
+            assert f'<h2 id="{id_}">{html.escape(p["pergunta"])}</h2><p>{html.escape(p["resposta"])}</p>' in html_faq
+            destino = seo.caminho_na_lingua("/perguntas-frequentes", lg) + f"#{id_}"
+            assert f'<a href="{destino}">{html.escape(p["pergunta"])}</a>' in html_guia, (lg, id_)
