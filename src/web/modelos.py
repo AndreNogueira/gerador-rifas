@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field
 
 from core.guardados import MAX_NOME as _MAX_NOME_GUARDADO
 
@@ -133,6 +133,18 @@ class Desempenho(BaseModel):
     lcp: int = Field(ge=0, le=60000)              # tempo ate ao maior elemento da pagina aparecer, em ms
     cls: int = Field(ge=0, le=10000)              # mudancas de posicao do conteudo (CLS) vezes 1000
     inp: int = Field(ge=0, le=10000)              # a resposta mais lenta a um clique ou tecla, em ms (0 = nao houve interacao)
+
+
+CLASSES_DE_ERRO = ("AbortError", "AggregateError", "Error", "EvalError", "InvalidStateError", "NotAllowedError", "NotFoundError", "QuotaExceededError", "RangeError",
+                   "ReferenceError", "SecurityError", "SyntaxError", "TypeError", "URIError")      # a mesma lista de `frontend/src/erroCliente.ts`
+
+
+class ErroCliente(BaseModel):
+    """O site falhou no browser de alguem: so codigos fechados. Um campo a mais (uma mensagem, uma pilha) recusa o pedido inteiro."""
+    model_config = ConfigDict(extra="forbid")
+    tipo: Literal["erro", "promessa", "carregamento"]
+    pagina: str = Field(max_length=80)            # o caminho de uma pagina do site; o que nao existir conta como «outra» (`rotas.register_client_error`)
+    classe: Literal["", "outra", *CLASSES_DE_ERRO] = ""
 
 
 class Ecra(BaseModel):

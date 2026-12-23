@@ -55,7 +55,7 @@ Uma segunda vista, ao lado da «Visão geral», com **tudo o que está na base d
 | **Utilização** | sessões (pessoas; os robôs numa série à parte), páginas vistas (pessoas e robôs), pré-visualizações, templates e algarismos (certos/recusados), gerações por estado, números e páginas gerados, **rifas por tamanho** (gerações concluídas por escalão de números), descargas, duração das gerações (mediana e 95 %), funil sessão → geração → descarga (tabela `eventos`) |
 | **Funcionalidades** | galeria por desenho, editor, logótipo, verificação de QR, API pública, limites atingidos (`eventos`) |
 | **Público** | línguas, visuais, dispositivos, países, tipos de ecrã, largura da janela, páginas mais vistas (`eventos`) |
-| **Saúde** | pedidos certos/4xx/5xx e tempo de resposta (tabela `pedidos`), erros por código, falhas por motivo, arranques e reinícios do motor, acessos ao painel (`eventos`) |
+| **Saúde** | pedidos certos/4xx/5xx e tempo de resposta (tabela `pedidos`), erros por código, falhas por motivo, erros no browser dos visitantes, arranques e reinícios do motor, acessos ao painel (`eventos`) |
 | **Sistema** | CPU (média e pico), memória (servidor, motor, contentor), disco, sessões e gerações em simultâneo (tabela `sistema`) |
 | **API e partilhas** | números e lotes gastos pela API pública (`api_uso`, dias UTC) e desenhos do editor partilhados (`partilhas`, só com Postgres) |
 
@@ -78,6 +78,10 @@ O browser diz, uma vez por separador e junto com o tipo de ecrã (`ecra.ts` → 
 ## Desempenho real (grupo «Desempenho real» da «Evolução diária»)
 
 Os browsers dos visitantes medem o desempenho da página (`desempenho.ts`, a API `PerformanceObserver`) e enviam-no **uma vez por separador**, quando se sai da página (`navigator.sendBeacon` → `POST /api/desempenho`): o **LCP** (quanto demora o maior elemento a aparecer, em ms), o **CLS** (quanto o conteúdo salta de sítio, vezes 1000) e o **INP** (a resposta mais lenta a um clique ou tecla, em ms; 0 se não houve interação). **Só estes três números** e a classe do aparelho (telemóvel ou computador): sem IP, sem User-Agent, sem a página; os robôs não contam; browsers que não medem (o Safari não tem LCP/INP em todas as versões) simplesmente não enviam. O painel mostra o **percentil 75** de cada dia e classe (o que o Google usa: «bom» é LCP ≤ 2500 ms, CLS ≤ 0,1, INP ≤ 200 ms) e quantas medições houve. A Política de privacidade (22 línguas) tem o parágrafo do desempenho (`legal_medicoes.py`).
+
+## Erros no browser dos visitantes (grupo «Saúde» da «Evolução diária»)
+
+Quando o site falha no browser de alguém (um erro no nosso código, uma promessa rejeitada, um ficheiro do site que não carregou ou uma página que rebentou ao desenhar), o `erroCliente.ts` manda `POST /api/erro-cliente` com **três códigos de listas fechadas**: o tipo, a página (o caminho, sem língua nem parâmetros) e a classe do erro («TypeError»). **A mensagem e a pilha nunca saem do browser**; a pilha lê-se lá só para ver se o erro é de um ficheiro nosso (`/assets/…`), porque os das extensões não contam. No máximo um aviso de cada tipo por separador e 10 por minuto e endereço; os robôs e o painel não contam. O que não se vê: um browser em que nem o ficheiro principal chega a correr, e um erro sem pilha.
 
 ## Registo de ações (`/admin` → «Registo de ações»)
 

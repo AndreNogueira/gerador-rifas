@@ -67,6 +67,22 @@ function observar(tipo: string, aoVer: (e: PerformanceEntry[]) => void, extra: o
   }
 }
 
+/** Manda uma medida ao servidor sem esperar pela resposta (chega mesmo que a página esteja a fechar). */
+export function enviarMedida(rota: string, medida: object): void {
+  const corpo = JSON.stringify(medida);
+  try {
+    if (navigator.sendBeacon?.(rota, new Blob([corpo], { type: "application/json" }))) return;
+    void fetch(rota, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: corpo,
+      keepalive: true,
+    }).catch(() => {});
+  } catch {
+    /* as estatísticas nunca incomodam o utilizador */
+  }
+}
+
 export function iniciarDesempenho(): void {
   try {
     if (typeof PerformanceObserver === "undefined" || sessionStorage.getItem("rifas.desempenho")) return;
@@ -99,18 +115,7 @@ export function iniciarDesempenho(): void {
     } catch {
       /* ignora */
     }
-    const corpo = JSON.stringify(r);
-    try {
-      if (navigator.sendBeacon?.("/api/desempenho", new Blob([corpo], { type: "application/json" }))) return;
-      void fetch("/api/desempenho", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: corpo,
-        keepalive: true,
-      });
-    } catch {
-      /* as estatísticas nunca incomodam o utilizador */
-    }
+    enviarMedida("/api/desempenho", r);
   };
   document.addEventListener("visibilitychange", () => enviar());
   addEventListener("pagehide", () => enviar(true));

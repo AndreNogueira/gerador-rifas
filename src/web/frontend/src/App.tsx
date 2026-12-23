@@ -8,6 +8,7 @@ import { BotaoTopo } from "./BotaoTopo";
 import { Cabecalho } from "./Cabecalho";
 import { Changelog } from "./Changelog";
 import { Comentarios, DeixarComentario } from "./Comentarios";
+import { KNOWN_PATHS } from "./caminhos";
 import { iniciarDesempenho } from "./desempenho";
 import { ProvedorDialogos, useDialogos } from "./dialogos";
 import { registarEcra } from "./ecra";
@@ -45,35 +46,6 @@ const CalendarioAtividades = preguicoso(() =>
   import("./CalendarioAtividades").then((m) => ({ default: m.CalendarioAtividades })),
 );
 const Cartaz = preguicoso(() => import("./Cartaz").then((m) => ({ default: m.Cartaz })));
-
-/** Os caminhos que têm página própria (fora dos guias, em `GUIAS`): o mesmo conjunto do `switch` abaixo. Um caminho
- * fora daqui (e que não seja "/") é um 404 a sério, nunca o gerador silenciosamente. */
-const KNOWN_PATHS = [
-  "/criar",
-  "/tutorial",
-  "/video",
-  "/sobre",
-  "/api-publica",
-  "/sorteio",
-  "/precario",
-  "/editor",
-  "/calculadora-de-rifa",
-  "/calendario-de-atividades",
-  "/cartaz",
-  "/como-fazer",
-  "/glossario-de-rifas",
-  "/perguntas-frequentes",
-  "/blog",
-  "/blog-em-breve",
-  "/comentarios",
-  "/opiniao",
-  "/reportar-problema",
-  "/changelog",
-  "/termos",
-  "/privacidade",
-  "/contacto",
-  "/admin",
-];
 
 function Application() {
   const [tema, mudarTema] = useTema();
