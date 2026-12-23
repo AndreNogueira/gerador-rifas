@@ -154,9 +154,18 @@ export interface Formulario {
   /** O painel da folha e o resumo, calculados pelo servidor (null até chegar o primeiro). */
   calculo: Calculo | null;
   mudar: (campo: keyof Campos, valor: string) => void;
+  /**
+   * Repõe de uma vez os valores de um guardado. `sessao` = a que está carregada (com os ficheiros do guardado, se os tinha): o template dela já
+   * não volta a pôr os seus algarismos nem a folha. Sem template, esses dois ficam à espera do primeiro que se carregar.
+   */
+  repor: (valores: Partial<Campos>, sessao: Sessao | null) => void;
   /** «Limpar tudo»: volta aos valores iniciais. */
   reiniciar: () => void;
 }
+
+/** O que distingue um template de outro ("" = nenhum que se leia). */
+const chaveDoTemplate = (s: Sessao | null): string =>
+  s?.info ? `${s.template.nome}|${s.info.primeiro}|${s.info.n_campos}` : "";
 
 export function useFormulario(sessao: Sessao | null, ativo: boolean): Formulario {
   const { lingua } = useI18n();
@@ -165,6 +174,7 @@ export function useFormulario(sessao: Sessao | null, ativo: boolean): Formulario
   const [calculo, setCalculo] = useState<Calculo | null>(null);
   const visto = useRef("");
   const porRepor = useRef(Object.keys(daLigacao).length === 0); // uma ligação partilhada ganha ao que este separador tinha
+  const aEspera = useRef<Partial<Campos>>({}); // de um guardado sem template: os algarismos e a folha para o que se carregar a seguir
   const mexidos = useRef<Partial<Campos>>({}); // o que a pessoa escreveu antes de a sessão chegar: não se lhe troca
 
   useEffect(() => {
@@ -176,9 +186,7 @@ export function useFormulario(sessao: Sessao | null, ativo: boolean): Formulario
   }, [campos]);
 
   const id = sessao?.sessao;
-  const chaveTemplate = sessao?.info
-    ? `${sessao.template.nome}|${sessao.info.primeiro}|${sessao.info.n_campos}`
-    : "";
+  const chaveTemplate = chaveDoTemplate(sessao);
 
   // Recarregou-se a página e o servidor devolveu a mesma sessão: repõe os campos. Só na primeira sessão do separador.
   useEffect(() => {
@@ -209,7 +217,9 @@ export function useFormulario(sessao: Sessao | null, ativo: boolean): Formulario
     }
     if (chaveTemplate !== visto.current) {
       visto.current = chaveTemplate;
-      setCampos((c) => ({ ...c, digitos: String(digitos), porfolha: "" }));
+      const guardados = aEspera.current;
+      aEspera.current = {};
+      setCampos((c) => ({ ...c, digitos: String(digitos), porfolha: "", ...guardados }));
     }
   }, [chaveTemplate, digitos]);
 
@@ -236,11 +246,25 @@ export function useFormulario(sessao: Sessao | null, ativo: boolean): Formulario
 
   const mudar = useCallback((campo: keyof Campos, valor: string) => {
     if (porRepor.current) mexidos.current = { ...mexidos.current, [campo]: valor };
+    if (campo in aEspera.current) aEspera.current = { ...aEspera.current, [campo]: valor };
     setCampos((c) => ({ ...c, [campo]: valor }));
+  }, []);
+  const repor = useCallback((valores: Partial<Campos>, s: Sessao | null) => {
+    porRepor.current = false;
+    const chave = chaveDoTemplate(s);
+    const novo = chave !== "" && chave !== visto.current;
+    visto.current = chave;
+    aEspera.current = {};
+    if (!chave)
+      for (const k of ["digitos", "porfolha"] as const)
+        if (valores[k] !== undefined) aEspera.current[k] = valores[k];
+    const doTemplate = novo ? { digitos: String(s?.info?.digitos), porfolha: "" } : {};
+    setCampos((c) => ({ ...c, ...doTemplate, ...valores }));
   }, []);
   const reiniciar = useCallback(() => {
     porRepor.current = false;
+    aEspera.current = {};
     setCampos({ ...PADRAO });
   }, []);
-  return { campos, calculo, mudar, reiniciar };
+  return { campos, calculo, mudar, repor, reiniciar };
 }

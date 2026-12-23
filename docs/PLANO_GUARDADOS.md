@@ -75,7 +75,14 @@ algarismos e as opções.
 - UI: botão "Guardar para a próxima vez" (pede o nome) perto do upload; ecrã "Os meus guardados" (lista com data, "Usar" e
   "Apagar"; confirmação antes de substituir um nome já existente ou de apagar).
 - "Usar": repõe as opções no formulário e volta a enviar os ficheiros guardados para os endpoints de upload **já existentes**
-  (como se fosse um upload novo) — **zero mudança no backend de sessões**.
+  (como se fosse um upload novo). Primeiro os ficheiros e só depois as opções (`formulario.ts::repor`): um template novo traz os
+  seus algarismos e a folha por omissão.
+- "Guardar": os ficheiros vêm da própria sessão (`GET /api/sessoes/{id}/ficheiro/template|algarismos`, só com o id dela e
+  `no-store`), porque a página pode ter sido recarregada ou o template ter vindo da galeria, do editor, dos vales ou das
+  etiquetas (#328). O servidor não guarda nada a mais: acabada a sessão, acabam os ficheiros. O logótipo não fica no guardado
+  (só a posição e o tamanho dele).
+- Uma opção nova em `Campos` entra também em `core.guardados` (`OPCOES_RECENTES`), `GuardadoCampos` e `guardados.ts`
+  (`tests/test_web_guardados.py` verifica-o nos dois primeiros); um guardado antigo, sem ela, deixa o formulário como está.
 - Risco a avisar no texto da funcionalidade: o Safari/iOS pode apagar o IndexedDB sozinho se o telemóvel ficar com pouco
   espaço — isto não é um backup garantido.
 - Testes: Vitest para `guardados.ts` (precisa de mock de IndexedDB — avaliar se vale a pena uma dependência de *dev* como

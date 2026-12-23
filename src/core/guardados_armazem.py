@@ -13,12 +13,11 @@ import json
 from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
-from .guardados import MAX_GUARDADOS, MAX_NOME, Guardado, validar_nome
+from .guardados import MAX_GUARDADOS, MAX_NOME, OPCOES, OPCOES_RECENTES, Guardado, validar_nome
 from .motor import ErroRifas
 
 NOME_FICHEIRO = "guardados.json"
-_CAMPOS_GUARDADO = ("nome", "inicio", "fim", "digitos", "modo", "por_ficheiro", "papel", "margem", "prefixos",
-                     "saltar", "cor_serie", "cor_numeros", "nome_saida")
+_CAMPOS_GUARDADO = ("nome", *OPCOES)
 
 
 @dataclass
@@ -50,6 +49,7 @@ def ler(pasta_dados: Path) -> list[GuardadoComCaminhos]:
         if not isinstance(d, dict) or not isinstance(d.get("nome"), str) or not d["nome"]:
             continue
         campos = {k: str(d.get(k, "")) for k in _CAMPOS_GUARDADO}
+        campos |= {k: str(d[k]) for k in OPCOES_RECENTES if d.get(k) is not None}
         try:
             atualizado_em = int(d.get("atualizado_em", 0))
         except (TypeError, ValueError):

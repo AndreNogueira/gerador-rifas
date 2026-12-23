@@ -15,8 +15,8 @@ from pydantic import BaseModel, Field, StringConstraints
 
 from . import trabalhos
 from .modelos import ErroApi, Sessao
-from .rotas import (Geracao, Ocupado, _analyze, _save, _raise_error, _clear_preview, _reason, _busy, _session, light, language,
-                    heavy, service, Servico)
+from .rotas import (Novo, Ocupado, _raise_error, _reason, _busy, _session, light, language,
+                    heavy, service, trocar_ficheiros, Servico)
 from .sessoes import vista
 
 router = APIRouter(prefix="/api", tags=["galeria"])
@@ -63,14 +63,6 @@ async def use(id_: str, pedido: PedidoGaleria, serv: Servico = Depends(service),
             algarismos = galeria.criar_algarismos()
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
-    for antigo in serv.sessoes.armazem.listar(s.id):
-        if antigo.startswith("algarismos."):
-            (pasta / antigo).unlink(missing_ok=True)
-    _clear_preview(s, pasta)
-    s.gerar = Geracao()
-    _save(serv, s, "template.pdf", template, lg)
-    _save(serv, s, "algarismos.pdf", algarismos, lg)
-    s.tpl_nome, s.alg_nome, s.alg_erro = f"galeria-{pedido.desenho}.pdf", f"galeria-{pedido.desenho}-algarismos.pdf", None
-    await _analyze(s, serv, pasta, lg)
+    await trocar_ficheiros(serv, s, lg, Novo(template, f"galeria-{pedido.desenho}.pdf"), Novo(algarismos, f"galeria-{pedido.desenho}-algarismos.pdf"))
     serv.metricas.evento("galeria", pedido.desenho)
     return vista(s, lg, pasta)

@@ -367,7 +367,7 @@ def _contar(it: ItemEstado, lg: str, indice: int) -> int:
         raise ErroApi(422, f"[items/{indice}] {e.em(lg)}", "aviso") from None
 
 
-async def _gerar_desenho(serv: rotas.Servico, s, pasta: Path, corpo: "BatchIn", lg: str) -> None:
+async def _gerar_desenho(serv: rotas.Servico, s, corpo: "BatchIn", lg: str) -> None:
     """`voucher`/`label` (a API): gera o template e os algarismos no servidor, como `rotas_vales.use`/`rotas_etiquetas.use` fazem no site."""
     try:
         with i18n.com_lingua(lg):
@@ -379,10 +379,7 @@ async def _gerar_desenho(serv: rotas.Servico, s, pasta: Path, corpo: "BatchIn", 
                 template, algarismos = core.etiquetas.criar_template_numerada(desenho), core.etiquetas.criar_algarismos_numerada()
     except core.ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
-    rotas._save(serv, s, "template.pdf", template, lg)
-    rotas._save(serv, s, "algarismos.pdf", algarismos, lg)
-    s.tpl_nome, s.alg_nome = "template.pdf", "algarismos.pdf"
-    await rotas._analyze(s, serv, pasta, lg)
+    await rotas.trocar_ficheiros(serv, s, lg, rotas.Novo(template, "template.pdf"), rotas.Novo(algarismos, "algarismos.pdf"))
 
 
 def _estado_ficheiro(f) -> FileState:
@@ -589,7 +586,7 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
             todos.registar_idem(info.id, chave_idem, lote.id)
         if corpo.voucher is not None or corpo.label is not None:
             try:
-                await _gerar_desenho(serv, s, pasta, corpo, lg)
+                await _gerar_desenho(serv, s, corpo, lg)
             except ErroApi:
                 todos.remover(lote.id)
                 serv.sessoes.apagar(s.id)
@@ -606,27 +603,23 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
 
     async def _carregar(id_: str, request: Request, info: InfoChave, todos: Lotes, lg: str, template: bool) -> BatchOut:
         lote, s, pasta = _lote(id_, info, serv, todos)
-        if lote.fase != "preparing":
-            raise ErroApi(409, "The batch already started.", "aviso")
+
+        def por_arrancar() -> None:
+            if lote.fase != "preparing":
+                raise ErroApi(409, "The batch already started.", "aviso")
+
+        por_arrancar()
         limite = config.limite_upload_mb() * 1024 * 1024
         dados = await ler_corpo(request, limite, i18n.traduzir("web_demasiado_grande", lg, mb=config.limite_upload_mb()))
         tipo = entradas.detetar_tipo(dados)
         if template:
             if tipo != "pdf":
                 raise ErroApi(422, i18n.traduzir("err_abrir_template", lg, erro="«template»"), "aviso")
-            (pasta / "template.pdf").unlink(missing_ok=True)
-            rotas._save(serv, s, "template.pdf", dados, lg)
-            s.tpl_nome = "template.pdf"
+            await rotas.trocar_ficheiros(serv, s, lg, template=rotas.Novo(dados, "template.pdf"), pode=por_arrancar)
         else:
             if tipo is None:
                 raise ErroApi(422, i18n.traduzir("err_formato", lg), "aviso")
-            for antigo in serv.sessoes.armazem.listar(s.id):
-                if antigo.startswith("algarismos."):
-                    (pasta / antigo).unlink(missing_ok=True)
-            rotas._save(serv, s, f"algarismos.{tipo}", dados, lg)
-            s.alg_nome = "digits"
-        if (pasta / "template.pdf").is_file():
-            await rotas._analyze(s, serv, pasta, lg)
+            await rotas.trocar_ficheiros(serv, s, lg, algarismos=rotas.Novo(dados, "digits", tipo), pode=por_arrancar)
         serv.metricas.evento("api_v1", "template" if template else "algarismos", v2=len(dados) / 1024)
         return _vista(lote, s, pasta, lg)
 

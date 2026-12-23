@@ -40,6 +40,11 @@ export const aCorrer = (s: Sessao | null): boolean => !!s && A_CORRER.includes(s
 /** O servidor já não tem esta sessão (404). */
 const sessaoPerdida = (e: unknown): boolean => e instanceof ErroApi && e.estado === 404;
 
+export interface Ficheiros {
+  template: File | null;
+  algarismos: File | null;
+}
+
 interface Contexto {
   sessao: Sessao | null;
   /** O registo da geração (linhas já traduzidas, em ordem). */
@@ -86,11 +91,13 @@ interface Contexto {
   expiraEmBreve: boolean;
   /** Pedido leve que renova a sessão (já basta um `GET`: `sessoes.py::tocar()`) e esconde o aviso. */
   renovarSessao: () => Promise<void>;
-  /** O ficheiro do template tal como foi carregado («Guardar para a próxima vez» - guardados.ts); `null` se veio
-   * da galeria/editor/vales/etiquetas (sem ficheiro local) ou ainda não há nenhum. */
-  ficheiroTemplateAtual: () => File | null;
-  /** O ficheiro dos algarismos tal como foi carregado (ou lembrado do F4); `null` se ainda não há nenhum. */
-  ficheiroAlgarismosAtual: () => File | null;
+  /**
+   * Os ficheiros que a sessão tem agora, para «Guardar para a próxima vez»: pedem-se ao servidor, porque a página pode ter sido recarregada ou o
+   * template ter vindo da galeria, do editor, dos vales ou das etiquetas. `null` se não se conseguiram ir buscar (e já se disse porquê).
+   */
+  ficheirosDaSessao: () => Promise<Ficheiros | null>;
+  /** Carrega de seguida os ficheiros de um guardado; `depois` corre com a sessão já com eles (sem erro de rede nem recusa). */
+  reporFicheiros: (f: Ficheiros, depois: (s: Sessao) => void) => Promise<void>;
 }
 
 const Ctx = createContext<Contexto | null>(null);
@@ -120,10 +127,6 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   const desde = useRef(0);
   const [lembrado, setLembrado] = useState<{ sessao: string; nome: string } | null>(null);
   const tentouLembrar = useRef(new Set<string>());
-  // os ficheiros do template/algarismos tal como foram carregados (para "Guardar para a próxima vez" - guardados.ts);
-  // null quando o template vem de outro sítio (galeria, editor, vales, etiquetas) e não há um ficheiro local para guardar
-  const ultimoTemplate = useRef<File | null>(null);
-  const ultimoAlgarismos = useRef<File | null>(null);
   const [expiraEmBreve, setExpiraEmBreve] = useState(false);
   // quanto falta (em segundos) a contar de quando a sessão chegou, não um alvo absoluto: o relógio do browser não tem de bater certo com o servidor
   const expira = useRef({ restantes: 0, desde: 0 });
@@ -397,7 +400,6 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
         (s) => {
           if (s.algarismos.estado === "ok") {
             setLembrado({ sessao: s.sessao, nome: f.name });
-            ultimoAlgarismos.current = f;
           } else void esquecerAlgarismos(); // já não serve (ficheiro estragado): não insiste
         },
       );
@@ -416,7 +418,6 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
           (sid) => api.template(sid, f),
           (s) => {
             mostrarErrosDeFicheiros(s);
-            if (s.template.estado !== "erro") ultimoTemplate.current = f;
           },
         ),
       carregarAlgarismos: (f) =>
@@ -428,7 +429,6 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
             setLembrado(null);
             if (s.algarismos.estado === "ok") {
               void guardarAlgarismos(f); // para a próxima vez (F4)
-              ultimoAlgarismos.current = f;
             }
           },
         ),
@@ -441,7 +441,6 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
           (s) => {
             mostrarErrosDeFicheiros(s);
             setLembrado(null);
-            ultimoTemplate.current = null; // não vem de um ficheiro local: nada para "Guardar para a próxima vez"
           },
         ),
       usarEditor: (desenho, depois) =>
@@ -451,7 +450,6 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
           (s) => {
             mostrarErrosDeFicheiros(s);
             setLembrado(null);
-            ultimoTemplate.current = null;
             if (s.template.estado !== "erro") depois?.();
           },
         ),
@@ -462,7 +460,6 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
           (s) => {
             mostrarErrosDeFicheiros(s);
             setLembrado(null);
-            ultimoTemplate.current = null;
             if (s.template.estado !== "erro") depois?.();
           },
         ),
@@ -473,7 +470,6 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
           (s) => {
             mostrarErrosDeFicheiros(s);
             setLembrado(null);
-            ultimoTemplate.current = null;
           },
         ),
       erroPrevia,
@@ -528,8 +524,6 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
           await esquecerAlgarismos(); // «Limpar tudo» apaga também o que ficou neste browser
           setLembrado(null);
           setPerdeuFicheiros(false);
-          ultimoTemplate.current = null;
-          ultimoAlgarismos.current = null;
           await garantirSessao();
           return true;
         } catch (e) {
@@ -542,8 +536,39 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       semLigacao,
       expiraEmBreve,
       renovarSessao,
-      ficheiroTemplateAtual: () => ultimoTemplate.current,
-      ficheiroAlgarismosAtual: () => ultimoAlgarismos.current,
+      ficheirosDaSessao: async () => {
+        const sid = id.current;
+        if (!sid) return { template: null, algarismos: null };
+        try {
+          const [template, algarismos] = await Promise.all([
+            api.ficheiroDaSessao(sid, "template"),
+            api.ficheiroDaSessao(sid, "algarismos"),
+          ]);
+          return { template, algarismos };
+        } catch (e) {
+          await falhar(e, sid);
+          return null;
+        }
+      },
+      reporFicheiros: ({ template, algarismos }, depois) =>
+        executar(
+          "template",
+          async (sid) => {
+            if (algarismos) tentouLembrar.current.add(sid); // o guardado traz os seus: não se vão buscar os da última vez
+            const s = template ? await api.template(sid, template) : await api.sessao(sid);
+            if (!algarismos) return s;
+            if (id.current === sid) aplicar(s); // se os algarismos falharem a seguir, o ecrã já diz que o template é o novo
+            return api.algarismos(sid, algarismos);
+          },
+          (s) => {
+            mostrarErrosDeFicheiros(s);
+            if (algarismos) {
+              setLembrado(null);
+              if (s.algarismos.estado === "ok") void guardarAlgarismos(algarismos);
+            }
+            depois(s);
+          },
+        ),
     }),
     [
       sessao,

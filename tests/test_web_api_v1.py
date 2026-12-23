@@ -386,6 +386,37 @@ def test_lote_de_ponta_a_ponta(cliente):
     assert cliente.get("/api/v1/usage", headers=cliente.h).json()["active_batches"] == 0
 
 
+@pytest.mark.parametrize("o_que, ficheiro", [("template", "template_exemplo_1_rifa.pdf"), ("digits", "digitos_exemplo.pdf")])
+def test_com_o_motor_ocupado_o_lote_fica_com_os_ficheiros_que_tinha(cliente, motor, o_que, ficheiro):
+    id_ = _preparar(cliente, _itens((1, 10)))
+    url, pasta = f"/api/v1/batches/{id_}", next(p for p in (cliente.serv.sessoes.armazem.raiz).iterdir() if (p / "template.pdf").is_file())
+    antes, disco = cliente.get(url, headers=cliente.h).json(), {p.name: p.read_bytes() for p in pasta.iterdir()}
+    assert motor.reservar("outra-pessoa")
+    try:
+        assert cliente.put(f"{url}/{o_que}", content=(FX / ficheiro).read_bytes(), headers=cliente.h).status_code == 503
+    finally:
+        motor.geracao = None
+    assert cliente.get(url, headers=cliente.h).json() == antes and {p.name: p.read_bytes() for p in pasta.iterdir()} == disco
+
+
+def test_um_envio_que_acaba_depois_de_o_lote_arrancar_e_recusado(cliente, monkeypatch):
+    from web import api_v1
+    id_ = _preparar(cliente, _itens((1, 10)))
+    api = next(r.app for r in cliente.app.routes if getattr(r, "name", "") == "api_v1")
+    lote = api.state.lotes.obter(id_, api.state.servico.chaves.autenticar(cliente.chave).id)
+
+    async def corpo_lento(*_):
+        lote.fase = "running"
+        return (FX / "template_exemplo_1_rifa.pdf").read_bytes()
+
+    monkeypatch.setattr(api_v1, "ler_corpo", corpo_lento)
+    s = cliente.serv.sessoes._todas[lote.sessao]
+    analise = s.analise
+    assert cliente.put(f"/api/v1/batches/{id_}/template", content=b"x", headers=cliente.h).status_code == 409
+    assert s.analise is analise
+    lote.fase = "preparing"
+
+
 def test_lote_de_vales_numerados_sem_upload(cliente):
     corpo = _itens((1, 5), per_file=None) | {"voucher": {"design": "arraial", "title": "Festa", "amount": 2, "currency": "ficha", "currency_plural": "fichas"}}
     r = cliente.post("/api/v1/batches", json=corpo, headers=cliente.h)
