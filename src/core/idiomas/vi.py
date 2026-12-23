@@ -250,6 +250,8 @@ T = {
     "web_sorteio_drand_erro": "Không lấy được hạt giống drand. Hãy nhập một hạt giống khác bằng tay.",
     "web_sorteio_como": "Để kiểm chứng, hãy lặp lại lần bốc thăm với cùng dữ liệu (dùng liên kết). Phương pháp: các số có thể được sắp xếp; với mỗi vị trí i, SHA-256 của “hạt_giống:i:j” chọn một trong các vị trí còn lại và hoán đổi với vị trí i; các vị trí đầu tiên là người thắng.",
     "web_sorteio_ler_voz": "Đọc to",
+    "web_sorteio_partilhar": "Chia sẻ kết quả",
+    "web_sorteio_partilhar_texto": "Các số trúng: {numeros}. Kiểm tra tại đây:",
     "web_sorteio_erro_numeros": "Hãy chọn khoảng số hợp lệ (tối đa {max} số) và số lượng cần bốc (từ 1 đến {quantos}).",
     "web_sorteio_erro_semente": "Hãy nhập hạt giống công khai (tối đa {max} ký tự).",
     "web_sorteio_premios": "Nhiều giải thưởng, mỗi giải có hạt giống riêng",

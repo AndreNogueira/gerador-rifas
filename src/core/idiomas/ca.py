@@ -250,6 +250,8 @@ T = {
     "web_sorteio_drand_erro": "No s'ha pogut obtenir la llavor de drand. Escriviu-ne una altra a mà.",
     "web_sorteio_como": "Per verificar-ho, repetiu el sorteig amb les mateixes dades (feu servir l'enllaç). Mètode: s'ordenen els números possibles; per a cada posició i, el SHA-256 de «llavor:i:j» tria una de les posicions restants i l'intercanvia amb la posició i; les primeres posicions són les guanyadores.",
     "web_sorteio_ler_voz": "Llegeix en veu alta",
+    "web_sorteio_partilhar": "Comparteix el resultat",
+    "web_sorteio_partilhar_texto": "Números sortejats: {numeros}. Comproveu-ho aquí:",
     "web_sorteio_erro_numeros": "Trieu un interval de números vàlid (fins a {max} números) i quants se sortegen (de 1 a {quantos}).",
     "web_sorteio_erro_semente": "Escriviu la llavor pública (fins a {max} caràcters).",
     "web_sorteio_premios": "Diversos premis, cadascun amb la seva llavor",

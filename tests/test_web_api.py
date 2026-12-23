@@ -78,7 +78,7 @@ def test_lingua_por_defeito(cliente, cabecalho, esperado):
 
 def test_textos_de_cada_lingua_tem_as_mesmas_chaves_que_o_portugues(cliente):
     pt = cliente.get("/api/textos/pt").json()
-    assert pt["lingua"] == "pt" and len(pt["textos"]) == 715 and pt["textos"]["app_nome"] == "Gerador de Rifas"  # issue #319: +2, web_guia_por/web_guia_atualizado; issue #247 (imagens da landing): +10, web_lp_img_folha/web_lp_galeria_titulo|_texto|_cta/web_lp_caso_*; issue #242: +1, web_api_texto
+    assert pt["lingua"] == "pt" and len(pt["textos"]) == 717 and pt["textos"]["app_nome"] == "Gerador de Rifas"  # issue #319: +2, web_guia_por/web_guia_atualizado; issue #247 (imagens da landing): +10, web_lp_img_folha/web_lp_galeria_titulo|_texto|_cta/web_lp_caso_*; issue #242: +1, web_api_texto
     for lg in i18n.LINGUAS:
         d = cliente.get(f"/api/textos/{lg}").json()
         assert d["lingua"] == lg and d["textos"].keys() == pt["textos"].keys(), lg
@@ -137,6 +137,16 @@ def test_toda_a_rota_que_o_servidor_serve_tem_pagina_no_react():
     guias_react = set(re.findall(r'"(/[a-z0-9-]+)":', re.search(r"GUIAS: Record<string, string> = \{(.*?)\}", guia_tsx, re.S).group(1)))
     conhecidas_react = paths_conhecidos | guias_react | {"/"}
     assert rotas_servidor == conhecidas_react, rotas_servidor ^ conhecidas_react
+
+
+def test_o_partilhar_do_cabecalho_so_da_paginas_que_se_podem_indexar():
+    """#352: `PAGINAS_PARTILHAVEIS` (Partilhar.tsx) + os guias = as paginas de `seo.ROTAS`, menos o gerador (partilha-se a inicial, que o apresenta)."""
+    from web import seo
+    fonte = (FRONTEND_SRC / "Partilhar.tsx").read_text(encoding="utf-8")
+    lista = set(re.findall(r'"(/[a-z0-9-]*)"', re.search(r"PAGINAS_PARTILHAVEIS = \[(.*?)\]", fonte, re.S).group(1)))
+    guias = {p for p in seo.ROTAS if seo.ROTAS[p].descricao_chave.startswith("d_guia_")}
+    assert lista == set(seo.ROTAS) - guias - {"/criar"}
+    assert not lista & set(seo.SEM_INDICE)
 
 
 # ------------------------------------------------------------------ API desconhecida

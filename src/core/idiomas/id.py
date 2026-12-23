@@ -250,6 +250,8 @@ T = {
     "web_sorteio_drand_erro": "Tidak dapat mengambil benih drand. Ketik benih lain secara manual.",
     "web_sorteio_como": "Untuk memverifikasi, ulangi pengundian dengan data yang sama (gunakan tautan). Metode: nomor yang mungkin diurutkan; untuk setiap posisi i, SHA-256 dari “benih:i:j” memilih salah satu posisi yang tersisa dan menukarnya dengan posisi i; posisi pertama adalah pemenang.",
     "web_sorteio_ler_voz": "Baca dengan suara keras",
+    "web_sorteio_partilhar": "Bagikan hasil",
+    "web_sorteio_partilhar_texto": "Nomor yang terundi: {numeros}. Periksa di sini:",
     "web_sorteio_erro_numeros": "Pilih rentang nomor yang valid (hingga {max} nomor) dan jumlah yang diundi (1 sampai {quantos}).",
     "web_sorteio_erro_semente": "Tulis benih publik (hingga {max} karakter).",
     "web_sorteio_premios": "Beberapa hadiah, masing-masing dengan benihnya sendiri",

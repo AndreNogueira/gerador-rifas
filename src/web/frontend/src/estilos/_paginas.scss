@@ -778,6 +778,7 @@
 }
 // no cartão a lista fica por baixo do botão, na vertical, com a mesma aparência do painel do cabeçalho
 .partilhar-cartao .partilhar-lista,
+.partilhar-resultado .partilhar-lista,
 .partilhar-pagina .partilhar-lista {
   flex-basis: 100%;
   display: grid;

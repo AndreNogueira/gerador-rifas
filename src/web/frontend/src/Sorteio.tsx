@@ -4,6 +4,7 @@ import { guardarBlob } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { DESENHOS } from "./Galeria";
 import { useI18n } from "./i18n";
+import { Partilhar } from "./Partilhar";
 import { Back } from "./paginas";
 import { textoDoErro } from "./rede";
 import { SeletorDesenho } from "./SeletorDesenho";
@@ -189,9 +190,10 @@ export function Sorteio({ qr }: { qr: boolean }) {
     }
   };
 
+  // só existe com um resultado no ecrã: antes disso não há o que copiar nem partilhar (o código do sorteio não se divulga cedo demais)
+  const ligacao = resultado && window.location.origin + window.location.pathname + resultado.pesquisa;
   const copiar = async () => {
-    if (!resultado) return;
-    const ligacao = window.location.origin + window.location.pathname + resultado.pesquisa;
+    if (!ligacao) return;
     try {
       await navigator.clipboard.writeText(ligacao);
       aviso(t("web_ligacao_copiada"), "aviso");
@@ -383,6 +385,17 @@ export function Sorteio({ qr }: { qr: boolean }) {
           </div>
           {resultado && (
             <>
+              {ligacao && (
+                <Partilhar
+                  variante="resultado"
+                  conteudo={{
+                    rotulo: t("web_sorteio_partilhar"),
+                    assunto: t("web_sorteio"),
+                    texto: t("web_sorteio_partilhar_texto", { numeros: resultado.numeros.join(", ") }),
+                    url: ligacao,
+                  }}
+                />
+              )}
               <button
                 type="button"
                 className="texto"

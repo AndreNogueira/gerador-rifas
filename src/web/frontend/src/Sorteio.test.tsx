@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
@@ -178,6 +178,31 @@ describe("página do sorteio (M7)", () => {
     abrir(ligacao.pathname + ligacao.search);
     await screen.findByTestId("sorteio-resultado");
     expect(sorteados()).toEqual(noEcra);
+  });
+
+  it("«Partilhar resultado» só aparece com resultado e leva os números e a ligação que os repete (#352)", async () => {
+    abrir("/sorteio?de=1&ate=100&n=3&x=13");
+    await screen.findByTestId("sorteio-sortear");
+    expect(screen.queryByTestId("partilhar-resultado")).toBeNull();
+    // o do cabeçalho dá a página do sorteio, sem os dados escritos
+    await userEvent.click(t("partilhar-abrir-topo"));
+    const doTopo = document.querySelector("#partilhar-lista-topo [data-testid=partilhar-whatsapp]");
+    expect(decodeURIComponent(doTopo?.getAttribute("href") ?? "")).toMatch(/\/sorteio$/);
+    await userEvent.click(t("partilhar-abrir-topo"));
+    await userEvent.type(t("sorteio-semente"), "semente-um");
+    expect(screen.queryByTestId("partilhar-resultado")).toBeNull(); // escrita, mas ainda por sortear
+    await userEvent.click(t("sorteio-sortear"));
+    const numeros = sorteados();
+    await userEvent.click(screen.getByRole("button", { name: "Partilhar resultado" }));
+    const wa = decodeURIComponent(t("partilhar-whatsapp").getAttribute("href") ?? "");
+    expect(wa).toContain(
+      `Números sorteados: ${numeros.join(", ")}. Confirme aqui: ${window.location.origin}/sorteio?`,
+    );
+    const ligacao = new URL(wa.slice(wa.indexOf(window.location.origin)));
+    cleanup();
+    abrir(ligacao.pathname + ligacao.search);
+    await screen.findByTestId("sorteio-resultado");
+    expect(sorteados()).toEqual(numeros);
   });
 
   it("«Ler em voz alta» fala o resultado (Web Speech API); sem suporte, o botão nem aparece", async () => {

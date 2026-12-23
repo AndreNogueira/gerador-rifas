@@ -42,6 +42,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_sorteio_drand_erro: "Não foi possível obter a semente do drand.",
     web_sorteio_como: "Para verificar, repita o sorteio com os mesmos dados.",
     web_sorteio_ler_voz: "Ler em voz alta",
+    web_sorteio_partilhar: "Partilhar resultado",
+    web_sorteio_partilhar_texto: "Números sorteados: {numeros}. Confirme aqui:",
     web_sorteio_erro_numeros:
       "Escolha um intervalo válido (até {max} números) e quantos sortear (de 1 a {quantos}).",
     web_sorteio_erro_semente: "Escreva a semente pública (até {max} caracteres).",
