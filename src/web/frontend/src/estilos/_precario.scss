@@ -441,14 +441,29 @@
     display: grid;
     gap: 12px;
   }
+  // um dia por linha: o dia, o nome, a caixa (que pode quebrar o texto) e «Remover», alinhados em baixo com os campos
   .calendario-linha {
     display: grid;
     gap: 10px;
     align-items: end;
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-    > label {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) fit-content(11rem) auto;
+    > label:not(.precario-caixa),
+    > .seletor-data {
       display: grid;
       gap: 4px;
+      min-width: 0;
+    }
+    > label:not(.precario-caixa) > :is(input, select),
+    .seletor-data .seletor-botao,
+    > button {
+      height: 2.75rem; // todos da mesma altura (44 px)
+    }
+    > .precario-caixa {
+      min-height: 2.75rem;
+      margin: 0;
+    }
+    @media (max-width: 36rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
   .calendario-atividade {
@@ -457,6 +472,10 @@
     padding: 8px 10px;
     .calendario-nome {
       grid-column: 1 / -1;
+    }
+    // sem isto os campos esticavam até à altura dos três botões de rádio ao lado
+    .precario-opcoes {
+      align-items: start;
     }
   }
   .calendario-dias-da-atividade {

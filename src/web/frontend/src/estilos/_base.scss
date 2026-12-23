@@ -191,7 +191,11 @@ textarea {
 textarea {
   font-family: inherit;
 }
-input[type="checkbox"] {
+input[type="range"] {
+  accent-color: var(--destaque);
+}
+input[type="checkbox"],
+input[type="radio"] {
   flex: none; // sem isto o `.opcao` esticava-o a toda a largura e a caixa ficava longe do texto
   width: 1.2rem;
   height: 1.2rem;
