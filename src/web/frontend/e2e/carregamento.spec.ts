@@ -156,3 +156,40 @@ test("carregamento: o catálogo do preçário pede-se em paralelo com o ficheiro
   await expect(page.getByTestId("precario-ocasiao")).toBeVisible();
   await contexto.close();
 });
+
+test("carregamento: a app abre sem rede logo à 1.ª visita, e depois de uma versão nova", async ({
+  browser,
+}) => {
+  const contexto = await browser.newContext({ viewport: { width: 390, height: 844 } });
+  const page = await contexto.newPage();
+  const cdp = await contexto.newCDPSession(page);
+  const abreSemRede = async (caminho: string, titulo: string) => {
+    await cdp.send("Network.clearBrowserCache"); // só conta o que o service worker guardou
+    await contexto.setOffline(true);
+    await page.goto(caminho);
+    await expect(page.locator("header.topo .cluster")).toBeVisible();
+    await expect(page.locator("h1").first()).toHaveText(titulo);
+    await contexto.setOffline(false);
+  };
+  await page.goto("/");
+  const inicio = (await page.getByTestId("landing").locator("h1").textContent()) ?? "";
+  await page.evaluate(() => navigator.serviceWorker.ready);
+  await abreSemRede("/", inicio);
+  await abreSemRede("/criar", "Gerador de Rifas"); // onde a app instalada abre: nunca foi visitada
+  await expect(page.getByTestId("upload-template").or(page.getByTestId("dialogo")).first()).toBeAttached();
+
+  // uma versão nova, aberta uma só vez com rede
+  await page.goto("/");
+  await page.evaluate(async () => {
+    const r = await navigator.serviceWorker.register("/sw.js?v=99.0.0", { scope: "/" });
+    const novo = r.installing ?? r.waiting ?? r.active;
+    await new Promise<void>((pronto) => {
+      const ver = () => novo?.state === "activated" && pronto();
+      novo?.addEventListener("statechange", ver);
+      ver();
+    });
+  });
+  expect(await page.evaluate(() => caches.keys())).toEqual(["rifas-casca-99.0.0"]);
+  await abreSemRede("/", inicio);
+  await contexto.close();
+});

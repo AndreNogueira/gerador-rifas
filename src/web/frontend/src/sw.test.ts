@@ -13,21 +13,27 @@ interface Evento {
   waitUntil?: (p: Promise<unknown>) => void;
 }
 
-function carregar(versao = "1.0.0", nomesAntigos: string[] = []) {
+const HTML_DA_CASCA =
+  '<script type="module" src="/assets/index-a1.js"></script><link rel="stylesheet" href="/assets/style-b2.css">';
+
+/** `antigas`: as caches que já lá estavam e os caminhos que guardam. */
+function carregar(versao = "1.0.0", nomesAntigos: string[] = [], antigas: Record<string, string[]> = {}) {
   const ouvintes: Record<string, (e: Evento) => void> = {};
   const guardados = new Map<string, Response>();
   const apagadas: string[] = [];
   const instalados: unknown[] = [];
   const chave = (k: string | { url: string }) => (typeof k === "string" ? new URL(k, ORIGEM).href : k.url);
   const caches = {
-    open: async () => ({
+    open: async (nome: string) => ({
+      keys: async () => (antigas[nome] ?? []).map((c) => ({ url: `${ORIGEM}${c}` })),
       addAll: async (lista: unknown[]) => void instalados.push(...lista),
       put: async (k: string | { url: string }, v: Response) => void guardados.set(chave(k), v),
     }),
     match: async (k: string | { url: string }) => guardados.get(chave(k))?.clone(),
-    keys: async () => [`rifas-casca-${versao}`, ...nomesAntigos],
+    keys: async () => [`rifas-casca-${versao}`, ...nomesAntigos, ...Object.keys(antigas)],
     delete: async (n: string) => void apagadas.push(n),
   };
+  const janelas: string[] = [];
   const rede = vi.fn(async (_p: unknown) => new Response("da rede"));
   const self = {
     location: { href: `${ORIGEM}/sw.js?v=${versao}`, origin: ORIGEM },
@@ -35,7 +41,7 @@ function carregar(versao = "1.0.0", nomesAntigos: string[] = []) {
       ouvintes[tipo] = f;
     },
     skipWaiting: () => undefined,
-    clients: { claim: async () => undefined },
+    clients: { claim: async () => undefined, matchAll: async () => janelas.map((url) => ({ url })) },
   };
   // no service worker um URL relativo resolve-se contra o do próprio sw.js; no Node tem de ser absoluto
   const PedidoNaOrigem = class extends Request {
@@ -60,7 +66,17 @@ function carregar(versao = "1.0.0", nomesAntigos: string[] = []) {
       () => "ERRO",
     );
   }
-  return { pedir, rede, guardados, apagadas, ouvintes, instalados };
+  async function instalar(): Promise<void> {
+    let espera: Promise<unknown> = Promise.resolve();
+    ouvintes.install?.({
+      request: { method: "GET", url: "" },
+      waitUntil: (p) => {
+        espera = p;
+      },
+    });
+    await espera;
+  }
+  return { pedir, rede, guardados, apagadas, ouvintes, instalados, instalar, janelas };
 }
 
 describe("service worker", () => {
@@ -111,20 +127,56 @@ describe("service worker", () => {
     expect(rede).toHaveBeenCalledTimes(2); // o js (1x) e o ícone (1x)
   });
 
+  /** Uma rede que responde como o servidor; `falha` diz que caminhos não chegam. */
+  function servidor(falha: (caminho: string) => boolean = () => false) {
+    return async (p: unknown) => {
+      const caminho = new URL(typeof p === "string" ? p : (p as Request).url, ORIGEM).pathname;
+      if (falha(caminho)) throw new Error("offline");
+      if (caminho === "/") return new Response(HTML_DA_CASCA);
+      if (caminho === "/casca.json") return new Response('["/assets/Gerador-c3.js"]');
+      return new Response("da rede");
+    };
+  }
+  const caminhos = (guardados: Map<string, Response>) =>
+    [...guardados.keys()].map((u) => new URL(u).pathname);
+
   it("ao instalar, a casca de / pede-se sem cookies (o cookie da língua redirecionaria para outra página)", async () => {
-    const { ouvintes, instalados } = carregar();
-    let espera: Promise<unknown> = Promise.resolve();
-    ouvintes.install?.({
-      request: { method: "GET", url: "" },
-      waitUntil: (p) => {
-        espera = p;
-      },
-    });
-    await espera;
-    const casca = instalados[0] as Request;
+    const { instalar, rede, guardados } = carregar();
+    rede.mockImplementation(servidor());
+    await instalar();
+    const casca = rede.mock.calls[0]?.[0] as Request;
     expect(new URL(casca.url).pathname).toBe("/");
     expect(casca.credentials).toBe("omit");
-    expect(instalados[1]).toBe("/icone.svg");
+    expect(caminhos(guardados)).toContain("/");
+  });
+
+  it("ao instalar guarda tudo o que é preciso para abrir sem rede: JS, CSS, textos em uso e o gerador (issue #333)", async () => {
+    const { instalar, rede, guardados, instalados, janelas } = carregar("2.0.0", [], {
+      "rifas-casca-1.0.0": ["/", "/api/textos/pt-br"],
+    });
+    rede.mockImplementation(servidor());
+    janelas.push(`${ORIGEM}/en/criar`);
+    await instalar();
+    expect(instalados).toEqual(["/assets/index-a1.js", "/assets/style-b2.css", "/icone.svg"]);
+    expect(caminhos(guardados).sort()).toEqual([
+      "/",
+      "/api/linguas",
+      "/api/textos/en", // a da página aberta
+      "/api/textos/pt",
+      "/api/textos/pt-br", // a que a versão anterior já tinha
+      "/assets/Gerador-c3.js",
+    ]);
+  });
+
+  it("um texto ou o gerador que falhe não impede a instalação; a página inicial em falta impede", async () => {
+    const a = carregar();
+    a.rede.mockImplementation(servidor((c) => c.startsWith("/api/") || c === "/casca.json"));
+    await a.instalar();
+    expect(caminhos(a.guardados)).toEqual(["/"]);
+    const b = carregar();
+    b.rede.mockImplementation(servidor((c) => c === "/"));
+    await expect(b.instalar()).rejects.toThrow();
+    expect(b.guardados.size).toBe(0);
   });
 
   it("um redirecionamento de / (cookie da língua) nunca fica guardado como a casca", async () => {
