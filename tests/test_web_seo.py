@@ -650,7 +650,7 @@ def test_a_faq_responde_a_como_numerar_no_canva_e_no_word_e_o_guia_liga_la():
     from web import faq
 
     for lg in i18n.LINGUAS:
-        perguntas = {p["id"]: p for p in faq.perguntas(lg) if p["id"]}
+        perguntas = {p["id"]: p for p in faq.perguntas(lg) if p["id"].startswith("numerar")}
         assert set(perguntas) == {"numerar-canva", "numerar-word"}
         canva, word = perguntas["numerar-canva"], perguntas["numerar-word"]
         assert "Canva" in canva["pergunta"] and "Word" in word["pergunta"] and "0123456789" in canva["resposta"]
@@ -692,3 +692,24 @@ def test_video_tem_videoobject_com_valores_do_proprio_ficheiro(lg):
     segundos = int(m[1]) * 60 + int(m[2])
     assert abs(segundos - _duracao_mp4(raiz / "app/assets/video" / f"tutorial_{lingua}.mp4")) < 1
     assert f"/videos/tutorial_{lingua}.mp4" in seo.ROTAS["/video"].corpo(lg)
+
+
+@pytest.mark.parametrize("lg", list(i18n.LINGUAS))
+def test_o_sorteio_diz_o_que_faz_no_titulo_e_no_texto(lg):
+    """#314: título até 60 letras, o H1 do React, texto com passos e ligações ao guia, às perguntas e a `/criar`."""
+    pagina = seo.ROTAS["/sorteio"]
+    titulo, corpo = pagina.titulo(lg), pagina.corpo(lg)
+    assert titulo != i18n.traduzir("web_sorteio", lg) and len(titulo) <= 60, (lg, titulo)
+    assert f"<h1>{html.escape(i18n.traduzir('web_sorteio_h1', lg))}</h1>" in corpo
+    assert corpo.count("<h2>") >= 6 and corpo.count("<li>") == 3 and "{" not in corpo
+    for destino in ("/criar", "/sorteio-de-rifa-verificavel", "/perguntas-frequentes"):
+        assert f'href="{seo.caminho_na_lingua(destino, lg)}' in corpo
+    if lg == "pt":
+        assert len(re.sub("<[^>]+>", " ", corpo).split()) >= 300
+        assert "semente" not in corpo.lower() and "lotaria" not in corpo.lower()
+
+
+@pytest.mark.parametrize("lg", list(i18n.LINGUAS))
+def test_o_cartaz_procura_se_como_cartaz_para_imprimir(lg):
+    titulo = seo.ROTAS["/cartaz"].titulo(lg)
+    assert len(titulo) <= 60 and f"<h1>{html.escape(i18n.traduzir('web_cartaz_h1', lg))}</h1>" in seo.ROTAS["/cartaz"].corpo(lg)

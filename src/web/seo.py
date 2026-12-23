@@ -316,11 +316,27 @@ def _feature_text(id_: str, lg: str) -> str:
         return tutorial.topico_da_funcionalidade(f, "web")[2]
 
 
+def _draw_link(lg: str, caminho: str, rotulo: str) -> str:
+    caminho, _, ancora = caminho.partition("#")
+    return f'<p><a href="{_escaped_path(lg, caminho)}{"#" + ancora if ancora else ""}">{html.escape(rotulo)}</a></p>'
+
+
 def _body_draw(lg: str) -> str:
-    guia = guias.CAMINHOS["sorteio"]
-    return (f"<h1>{html.escape(_page_name('web_sorteio')(lg))}</h1><p>{html.escape(texto('d_sorteio', lg))}</p>"
-            f"<p>{html.escape(_feature_text('sorteio', lg))}</p>"
-            f"<p><a href=\"{_escaped_path(lg, guia)}\">{html.escape(guias.guia('sorteio', lg)['titulo'])}</a></p>{_back_link(lg)}")
+    """`/sorteio`: o titulo, a introducao e, por baixo da ferramenta, o mesmo texto que `SorteioTexto.tsx` mostra (#314)."""
+    nomes = {"sortear": i18n.traduzir("web_sorteio_sortear", lg), "saltar": i18n.traduzir("web_saltar", lg)}
+
+    def t(chave: str) -> str:
+        return html.escape(i18n.traduzir(chave, lg, **nomes))
+
+    def seccao(nome: str, depois: str = "") -> str:
+        return f"<section><h2>{t(f'web_sorteio_{nome}_t')}</h2><p>{t(f'web_sorteio_{nome}')}</p>{depois}</section>"
+
+    passos = "".join(f"<li>{t(f'web_sorteio_passo{i}')}</li>" for i in (1, 2, 3))
+    return (f"<h1>{t('web_sorteio_h1')}</h1><p>{html.escape(texto('d_sorteio', lg))}</p><p>{t('web_sorteio_intro')}</p>"
+            f"{seccao('para')}<section><h2>{t('web_sorteio_passos_t')}</h2><ol>{passos}</ol></section>{seccao('codigo')}"
+            f"{seccao('vendidos')}{seccao('legal', _draw_link(lg, '/perguntas-frequentes#autorizacao', i18n.traduzir('web_faq', lg)))}"
+            f"{seccao('conferir', _draw_link(lg, guias.CAMINHOS['sorteio'], guias.guia('sorteio', lg)['titulo']))}"
+            f"{_draw_link(lg, '/criar', i18n.traduzir('web_lp_cta', lg))}{_back_link(lg)}")
 
 
 def _body_feedback(chave: str) -> Callable[[str], str]:
@@ -358,7 +374,7 @@ def _body_calendar(lg: str) -> str:
 
 def _body_cartaz(lg: str) -> str:
     """O cartaz da festa (`/cartaz`, B10): o título, a introdução, a descrição e o texto do tutorial (o resto desenha-o o React)."""
-    return (f"<h1>{html.escape(_page_name('web_cartaz_titulo')(lg))}</h1><p>{html.escape(i18n.traduzir('web_cartaz_intro', lg))}</p>"
+    return (f"<h1>{html.escape(_page_name('web_cartaz_h1')(lg))}</h1><p>{html.escape(i18n.traduzir('web_cartaz_intro', lg))}</p>"
             f"<p>{html.escape(texto('d_cartaz', lg))}</p><p>{html.escape(_feature_text('cartaz', lg))}</p>{_back_link(lg)}")
 
 
@@ -545,6 +561,9 @@ def _faq_page(base: str, lg: str) -> dict:
     }
 
 
+_TITULO_SEM_APP = ("/", "/sorteio", "/cartaz")   # títulos já descritivos: perdem o nome da app em vez de serem cortados
+
+
 @dataclass(frozen=True)
 class Pagina:
     caminho: str
@@ -573,7 +592,7 @@ class Pagina:
             return texto("t_inicio", lg, app=_app_name(lg))
         titulo = f"{self.nome(lg)} | {_app_name(lg)}"
         # a inicial aparecia cortada no Google em varias linguas: sem o nome da app quando passa das 60 letras (igual em App.tsx)
-        return self.nome(lg) if self.caminho == "/" and len(titulo) > 60 else titulo
+        return self.nome(lg) if self.caminho in _TITULO_SEM_APP and len(titulo) > 60 else titulo
 
     def descricao(self, lg: str = "pt") -> str:              # ate ~160 caracteres
         return self.descricao_fixa or texto(self.descricao_chave, lg)
@@ -586,11 +605,11 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina("/video", "d_video", _body_video, _video_name),
     Pagina("/sobre", "d_sobre", _body_about, _about_name),
     Pagina("/api-publica", "d_api", _body_api, lambda lg: "API"),
-    Pagina("/sorteio", "d_sorteio", _body_draw, _ptbr_nome(_page_name("web_sorteio"), "Sorteio de rifa")),
+    Pagina("/sorteio", "d_sorteio", _body_draw, lambda lg: texto("t_sorteio", lg)),
     Pagina("/editor", "d_editor", _body_editor, _ptbr_nome(_page_name("web_editor"), "Editor de modelo de rifa")),
     Pagina("/calculadora-de-rifa", "d_calculadora", _body_calculator, _ptbr_nome(_page_name("web_calculadora"), "Calculadora de lucro da rifa")),
     Pagina("/calendario-de-atividades", "d_calendario", _body_calendar, _ptbr_nome(_page_name("web_calendario_titulo"), "Agenda de atividades")),
-    Pagina("/cartaz", "d_cartaz", _body_cartaz, _ptbr_nome(_page_name("web_cartaz_titulo"), "Cartaz do evento")),
+    Pagina("/cartaz", "d_cartaz", _body_cartaz, _ptbr_nome(_page_name("web_cartaz_h1"), "Cartaz de evento para imprimir")),
     Pagina(guias.INDICE, "d_comofazer", _body_howto, _howto_name),
     Pagina(guias.CAMINHOS["escolas"], "d_guia_escolas", _body_guide("escolas"), lambda lg: guias.guia("escolas", lg)["titulo"]),
     Pagina(guias.CAMINHOS["associacoes"], "d_guia_associacoes", _body_guide("associacoes"),

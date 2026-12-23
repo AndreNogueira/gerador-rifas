@@ -207,7 +207,7 @@ export function Cartaz() {
   return (
     <div className="pagina precario cartaz">
       <article className="cartao texto-pagina" data-testid="cartaz">
-        <h1>{t("web_cartaz_titulo")}</h1>
+        <h1>{t("web_cartaz_h1")}</h1>
         <p className="texto-longo">{t("web_cartaz_intro")}</p>
         <p>
           <Back />

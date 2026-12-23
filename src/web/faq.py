@@ -563,7 +563,7 @@ DADOS["pt-br"] = _ptbr.derivar_tudo(DADOS["pt"])      # o portugues do Brasil de
 
 N_PERGUNTAS = len(DADOS["pt"])
 # as perguntas a que se liga de fora (`/perguntas-frequentes#<id>`): {posicao: id}; o guia de numeracao liga a estas duas (#305)
-ANCORAS = {12: "numerar-canva", 13: "numerar-word"}
+ANCORAS = {11: "autorizacao", 12: "numerar-canva", 13: "numerar-word"}
 
 
 # A quem se pede a licença em Portugal (#306, decisão do dono 2026-12-22): só em português de Portugal, com o diploma oficial (verificado no

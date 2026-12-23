@@ -44,6 +44,12 @@ CHAVES: dict[str, dict[str, str]] = {
         "id": "Apa itu Pembuat Undian, cara kerjanya dan apa yang dipakainya. Mesin yang sama dengan aplikasi Windows, kini di browser.",
         "vi": "Trình tạo vé số là gì, hoạt động ra sao và dùng những gì. Cùng một bộ máy với ứng dụng Windows, nay chạy ngay trên trình duyệt.",
     },
+    "t_sorteio": {
+        "ca": "Sorteig en línia de números de rifa, gratis",
+        "uk": "Онлайн-розіграш номерів лотереї, безкоштовно",
+        "id": "Undian nomor raffle online, gratis",
+        "vi": "Bốc thăm số trúng thưởng trực tuyến miễn phí",
+    },
     "d_sorteio": {
         "ca": "Sorteja números guanyadors de manera que qualsevol persona pugui repetir el sorteig i confirmar el resultat, amb un codi públic del sorteig.",
         "uk": "Розіграйте виграшні номери так, щоб будь-хто міг повторити розіграш і підтвердити результат за допомогою публічного коду розіграшу.",

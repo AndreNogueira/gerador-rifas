@@ -127,6 +127,26 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "추첨권 생성기가 무엇이고 어떻게 작동하며 무엇을 사용하는지 안내합니다. Windows 앱과 같은 엔진을 이제 브라우저에서 씁니다.",
         "hi": "रैफ़ल जनरेटर क्या है, कैसे काम करता है और क्या इस्तेमाल करता है। Windows ऐप वाला ही इंजन, अब ब्राउज़र में।",
     },
+    "t_sorteio": {
+        "pt": "Sorteio online de números de rifa, grátis",
+        "en": "Online raffle number draw, free",
+        "es": "Sorteo online de números de rifa, gratis",
+        "fr": "Tirage de numéros de tombola en ligne gratuit",
+        "de": "Losnummern online ziehen, kostenlos",
+        "it": "Estrazione numeri lotteria online, gratis",
+        "nl": "Lotnummers online trekken, gratis",
+        "pl": "Losowanie numerów loterii online za darmo",
+        "sv": "Dra lottnummer online, gratis",
+        "cs": "Online losování čísel tomboly zdarma",
+        "ro": "Tragere online de numere de tombolă, gratuit",
+        "el": "Online κλήρωση αριθμών λαχνών, δωρεάν",
+        "ru": "Онлайн-розыгрыш номеров лотереи, бесплатно",
+        "tr": "Ücretsiz çevrim içi çekiliş numarası çekme",
+        "zh": "在线抽取抽奖券号码，免费使用",
+        "ja": "オンラインで抽選番号を選ぶ（無料）",
+        "ko": "무료 온라인 추첨 번호 뽑기",
+        "hi": "मुफ़्त ऑनलाइन रैफ़ल नंबर ड्रॉ",
+    },
     "d_sorteio": {
         "pt": "Sorteie números premiados de forma que qualquer pessoa possa repetir o sorteio e confirmar o resultado, com um código público do sorteio.",
         "en": "Draw winning numbers so that anyone can repeat the draw and confirm the result, using a public draw code.",
@@ -801,6 +821,7 @@ CHAVES["d_landing"]["pt-br"] = (
 )
 # mesmo problema, alargado a mais paginas (issue #220, M7.description.duplicate_across_urls): nenhuma destas descricoes tinha
 # palavra do glossario de core/ptbr.py para trocar, e saiam identicas as de Portugal
+CHAVES["t_sorteio"]["pt-br"] = "Sorteio online grátis de números de rifa"
 CHAVES["d_sorteio"]["pt-br"] = (
     "Sorteie o número premiado de um jeito que qualquer pessoa consiga repetir o sorteio e conferir o resultado, com um código público do sorteio."
 )
