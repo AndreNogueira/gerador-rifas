@@ -1,4 +1,7 @@
 """`core/moeda.py`: valores em inteiros (milésimos), a moeda do país, a escrita de cada língua, a leitura tolerante e a moeda inventada."""
+import re
+from pathlib import Path
+
 import pytest
 from core import i18n, letras, moeda
 from core.moeda import ErroMoeda, MoedaInventada, formatar, valor_de_texto
@@ -91,3 +94,10 @@ def test_fora_dos_limites_levanta_erro():
         formatar(-1, moeda.MOEDAS["EUR"], "pt")
     with pytest.raises(ErroMoeda):
         formatar(moeda.MAX_VALOR + 1, moeda.MOEDAS["EUR"], "pt")
+
+
+def test_a_calculadora_do_site_usa_as_mesmas_linguas_com_ponto_decimal():
+    """`rentabilidade.ts` tem a sua lista (corre no browser): se uma mudar, a outra tem de mudar. O teste está aqui porque o do frontend não vê o `core` na imagem Docker."""
+    codigo = (Path(__file__).parents[1] / "src/web/frontend/src/rentabilidade.ts").read_text(encoding="utf-8")
+    lista = re.search(r"DECIMAL_COM_PONTO[^=]*= new Set\(\[([^\]]*)\]\)", codigo).group(1)
+    assert set(re.findall(r'"([a-z-]+)"', lista)) == {lg for lg, c in moeda.CONVENCOES.items() if c.decimal == "."}

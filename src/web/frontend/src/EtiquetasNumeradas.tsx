@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { api, ErroApi, type PedidoNumeradas } from "./api";
+import { api, type PedidoNumeradas } from "./api";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
+import { erroDeConteudo, textoDoErro, useTentarDeNovo } from "./rede";
 import { useSessao } from "./sessao";
 
 /** Os formatos sugeridos (`core/etiquetas.py::FORMATOS_NUMERADAS`; um teste do servidor confere a lista): largura × altura em mm. */
@@ -40,6 +41,9 @@ export function EtiquetasNumeradas({ desativado }: { desativado: boolean }) {
   const [imagem, setImagem] = useState("");
   const [porFolha, setPorFolha] = useState(0);
   const [erro, setErro] = useState("");
+  const [passageira, setPassageira] = useState(false); // a última falha foi da ligação, não do que se escreveu
+  const semRede = !!erro && passageira;
+  const [tentativa] = useTentarDeNovo(semRede);
   const anterior = useRef("");
 
   const livre = formato === LIVRE;
@@ -71,14 +75,15 @@ export function EtiquetasNumeradas({ desativado }: { desativado: boolean }) {
         })
         .catch((e: unknown) => {
           if (e instanceof DOMException && e.name === "AbortError") return;
-          setErro(e instanceof ErroApi ? e.message : t("web_erro_rede"));
+          setErro(textoDoErro(e, t));
+          setPassageira(!erroDeConteudo(e));
         });
     }, ATRASO_MS);
     return () => {
       clearTimeout(espera);
       ctl.abort();
     };
-  }, [aberto, chave, lingua]);
+  }, [aberto, chave, lingua, tentativa]);
 
   useEffect(
     () => () => {

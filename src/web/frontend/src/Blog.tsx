@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { type ArtigoBlog, api, ErroApi } from "./api";
+import { type ArtigoBlog, api } from "./api";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
+import { textoDoErro } from "./rede";
 import { Ligacao } from "./rota";
 import { VideoYoutube } from "./VideoYoutube";
 
@@ -21,7 +22,7 @@ export function Blog({ nome }: { nome: string }) {
     api
       .artigoBlog(nome)
       .then((d) => ativo && setArtigo(d))
-      .catch((e: unknown) => ativo && setErro(e instanceof ErroApi ? e.message : String(e)));
+      .catch((e: unknown) => ativo && setErro(textoDoErro(e, t)));
     return () => {
       ativo = false;
     };

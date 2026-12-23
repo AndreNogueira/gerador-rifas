@@ -1,12 +1,13 @@
 import { useEffect, useState } from "react";
 import { AjudaAbas } from "./AjudaAbas";
-import { api, ErroApi, type GuiaNaLista } from "./api";
+import { api, type GuiaNaLista } from "./api";
 import { useI18n } from "./i18n";
+import { textoDoErro } from "./rede";
 import { Ligacao } from "./rota";
 
 /** Os guias «como fazer» na língua escolhida (o servidor devolve o título e o resumo de cada um; o mesmo que põe no HTML estático). */
 export function useGuias(): { guias: GuiaNaLista[] | null; fraseLimite: string; erro: string } {
-  const { lingua } = useI18n();
+  const { lingua, t } = useI18n();
   const [guias, setGuias] = useState<GuiaNaLista[] | null>(null);
   const [fraseLimite, setFraseLimite] = useState("");
   const [erro, setErro] = useState("");
@@ -22,7 +23,7 @@ export function useGuias(): { guias: GuiaNaLista[] | null; fraseLimite: string; 
         setGuias(d.guias);
         setFraseLimite(d.frase_limite ?? "");
       })
-      .catch((e: unknown) => ativo && setErro(e instanceof ErroApi ? e.message : String(e)));
+      .catch((e: unknown) => ativo && setErro(textoDoErro(e, t)));
     return () => {
       ativo = false;
     };

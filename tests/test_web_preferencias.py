@@ -67,6 +67,16 @@ def test_a_raiz_com_parametros_nunca_se_redireciona_pelo_cookie(c):
     assert r.status_code == 200
 
 
+def test_a_app_instalada_abre_no_gerador_na_lingua_escolhida(c):
+    """`/criar?app=1` e o `start_url` do manifesto: um so para todas as linguas (issue #334)."""
+    r = c.get("/criar?app=1", headers={"Cookie": f"{COOKIE_LINGUA}=en"}, follow_redirects=False)
+    assert r.status_code == 302 and r.headers["location"] == "/en/criar" and r.headers["cache-control"] == "no-store"
+    r = c.get("/criar?app=1", follow_redirects=False)
+    assert r.status_code == 200 and "Cookie" in r.headers["vary"]
+    for outro in ("/criar", "/criar?app=1&de=1", "/tutorial?app=1"):              # so esse endereco exato: os outros sao sempre portugueses
+        assert c.get(outro, headers={"Cookie": f"{COOKIE_LINGUA}=en"}, follow_redirects=False).status_code == 200, outro
+
+
 def test_um_robo_sem_cookies_ve_sempre_a_raiz_em_portugues(c):
     c.cookies.clear()
     r = c.get("/", headers={"User-Agent": "Googlebot/2.1", "Accept-Language": "en"})

@@ -24,7 +24,7 @@ from . import VERSAO, admin, api_v1, blog, changelog, config, entradas_http, faq
 from .chaves_api import Chaves
 from .corpo import TetoDoCorpo
 from .guardados_codigo import GuardadosCodigo
-from .preferencias import destino_de_raiz
+from .preferencias import depende_do_cookie, destino_de_raiz
 from .assets_remotos import AssetsRemotos
 from .limites import Limitador
 from . import alertas, auditoria, copia, historico, indexnow, objetivos, relatorio, relatorio_periodo, seo_textos
@@ -620,13 +620,13 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
         if rota == "/" and _LIGACAO_GERADOR.intersection(request.query_params):      # ligacoes antigas partilhadas (/?de=1&ate=100&…, a
             destino = seo.caminho_na_lingua("/criar", lg)                            # ferramenta mudou-se para /criar no B5b): preservar
             return RedirectResponse(f"{destino}?{request.url.query}", status_code=301)
-        if rota == "/" and lg == "pt":                                               # `/` (portugues) com outra lingua escolhida no seletor (cookie
+        if rota in ("/", "/criar") and lg == "pt":                                   # `/` (portugues) com outra lingua escolhida no seletor (cookie
             destino = destino_de_raiz(request)                                      # `rifas_lingua`): vai para a dela; so a raiz, nunca em cache
             if destino:                                                             # (ver preferencias.py: o URL continua a mandar na lingua)
                 return RedirectResponse(destino, status_code=302, headers={"Cache-Control": "no-store", "Vary": "Cookie"})
         base = seo.url_publica(request)
         cab = {"Cache-Control": "no-cache"}
-        if rota == "/" and lg == "pt":                                               # a resposta de `/` depende do cookie da lingua (acima)
+        if (rota == "/" and lg == "pt") or depende_do_cookie(request):               # a resposta de `/` depende do cookie da lingua (acima)
             cab["Vary"] = "Cookie"
         html_base = index.read_text(encoding="utf-8")
         if rota == "/admin" and lg == "pt":                                         # o painel: sem ADMIN_TOKEN nao existe (e so em portugues, sem prefixo)

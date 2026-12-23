@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
-import { api, ErroApi, type PaginaDeTexto } from "./api";
+import { api, type PaginaDeTexto } from "./api";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
+import { textoDoErro } from "./rede";
 
 /** Termos, privacidade e contacto: o texto vem do servidor (`textos_legais.py`) já na língua escolhida. */
 export function PaginaTexto({ nome }: { nome: string }) {
@@ -16,7 +17,7 @@ export function PaginaTexto({ nome }: { nome: string }) {
     api
       .pagina(nome)
       .then((d) => ativo && setPagina(d))
-      .catch((e: unknown) => ativo && setErro(e instanceof ErroApi ? e.message : String(e)));
+      .catch((e: unknown) => ativo && setErro(textoDoErro(e, t)));
     return () => {
       ativo = false;
     };

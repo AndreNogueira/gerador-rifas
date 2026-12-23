@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { type AtividadeCalendario, api, ErroApi, type PedidoCalendario, type PrecarioCatalogo } from "./api";
+import { type AtividadeCalendario, api, type PedidoCalendario, type PrecarioCatalogo } from "./api";
 import {
   inicial,
   MAX_ATIVIDADES,
@@ -19,6 +19,7 @@ import { guardarBlob } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
+import { erroDeConteudo, textoDoErro, useTentarDeNovo } from "./rede";
 import { SeletorData } from "./SeletorData";
 
 const CHAVE = "rifas.calendario"; // o rascunho fica só neste browser (nunca no servidor)
@@ -45,6 +46,9 @@ export function CalendarioAtividades() {
   });
   const [previa, setPrevia] = useState("");
   const [erro, setErro] = useState("");
+  const [passageira, setPassageira] = useState(false); // a última falha foi da ligação, não do que se escreveu
+  const semRede = !!erro && passageira;
+  const [tentativa] = useTentarDeNovo(semRede);
   const [aDesenhar, setADesenhar] = useState(false);
   const contador = useRef(0);
   const semana = useMemo(() => nomesDaSemana(lingua), [lingua]);
@@ -63,7 +67,7 @@ export function CalendarioAtividades() {
     return () => {
       ativo = false;
     };
-  }, [lingua]);
+  }, [lingua, tentativa]);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: `chave` resume o pedido inteiro
   useEffect(() => {
@@ -90,7 +94,8 @@ export function CalendarioAtividades() {
         .catch((x: unknown) => {
           if (x instanceof DOMException && x.name === "AbortError") return;
           if (eu !== contador.current) return;
-          setErro(x instanceof ErroApi ? x.message : String(x));
+          setErro(textoDoErro(x, t));
+          setPassageira(!erroDeConteudo(x));
           setADesenhar(false);
         });
     }, ATRASO_MS);
@@ -98,7 +103,7 @@ export function CalendarioAtividades() {
       clearTimeout(espera);
       ctl.abort();
     };
-  }, [chave, lingua]);
+  }, [chave, lingua, tentativa]);
 
   const mudar = (m: Partial<PedidoCalendario>) => setP((x) => ({ ...x, ...m }));
   const mudarDia = (i: number, m: Partial<PedidoCalendario["dias"][number]>) =>
@@ -137,7 +142,7 @@ export function CalendarioAtividades() {
     try {
       guardarBlob(await api.calendarioPdf(p), "calendario.pdf");
     } catch (x) {
-      aviso(x instanceof ErroApi ? x.message : String(x));
+      aviso(textoDoErro(x, t));
     }
   };
 
@@ -545,7 +550,7 @@ export function CalendarioAtividades() {
               type="button"
               className="botao"
               data-testid="calendario-pdf"
-              disabled={!!erro}
+              disabled={!!erro && !semRede}
               onClick={() => void descarregar()}
             >
               {t("web_precario_pdf")}

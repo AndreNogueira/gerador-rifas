@@ -2,14 +2,14 @@ import { Suspense, useEffect, useState } from "react";
 import { Anuncio } from "./Anuncio";
 import { AvisoCookies } from "./AvisoCookies";
 import { AvisoSessao } from "./AvisoSessao";
-import { api, type Publico } from "./api";
+import { adiantarCatalogo, api, type Publico } from "./api";
 import { Blog } from "./Blog";
 import { BotaoTopo } from "./BotaoTopo";
 import { Cabecalho } from "./Cabecalho";
 import { Changelog } from "./Changelog";
 import { Comentarios, DeixarComentario } from "./Comentarios";
 import { iniciarDesempenho } from "./desempenho";
-import { ProvedorDialogos } from "./dialogos";
+import { ProvedorDialogos, useDialogos } from "./dialogos";
 import { registarEcra } from "./ecra";
 import { Faq } from "./Faq";
 import { useFormulario } from "./formulario";
@@ -19,6 +19,7 @@ import { IndiceBlog } from "./IndiceBlog";
 import { IndiceGuias } from "./IndiceGuias";
 import { useI18n } from "./i18n";
 import { Landing } from "./Landing";
+import { LimiteDeErro } from "./LimiteDeErro";
 import { NaoEncontrada } from "./NaoEncontrada";
 import { PaginaTexto } from "./PaginaTexto";
 import { ReportarProblema } from "./Problema";
@@ -35,7 +36,10 @@ const Gerador = preguicoso(() => import("./Gerador").then((m) => ({ default: m.G
 const Admin = preguicoso(() => import("./Admin").then((m) => ({ default: m.Admin })));
 const Editor = preguicoso(() => import("./Editor").then((m) => ({ default: m.Editor })));
 const Sorteio = preguicoso(() => import("./Sorteio").then((m) => ({ default: m.Sorteio })));
-const Precario = preguicoso(() => import("./Precario").then((m) => ({ default: m.Precario })));
+const Precario = preguicoso(() => {
+  adiantarCatalogo(); // em paralelo com o ficheiro da página, não depois dele
+  return import("./Precario").then((m) => ({ default: m.Precario }));
+});
 const Calculadora = preguicoso(() => import("./Calculadora").then((m) => ({ default: m.Calculadora })));
 const CalendarioAtividades = preguicoso(() =>
   import("./CalendarioAtividades").then((m) => ({ default: m.CalendarioAtividades })),
@@ -131,7 +135,13 @@ function Application() {
   });
   const caminho = useLocalizacao().split("?")[0] ?? "/";
   const { sessao } = useSessao();
-  const { t, lingua } = useI18n();
+  const { t, lingua, falhasDaLingua } = useI18n();
+  const { aviso } = useDialogos();
+  // mudar de língua falhou: fica-se na que estava (com tudo o que se escreveu) e diz-se porquê
+  // biome-ignore lint/correctness/useExhaustiveDependencies: um aviso por falha, não por cada `t` novo
+  useEffect(() => {
+    if (falhasDaLingua) aviso(t("web_erro_rede"), "erro");
+  }, [falhasDaLingua]);
   // o formulário vive aqui para não se perder ao ir ao tutorial e voltar; o cálculo (pedido pesado ao servidor) só
   // interessa em "/criar" — nas outras páginas (a landing incluída) era o pedido mais longo da carga, sem uso nenhum
   // (issue #225, M7.lcp.formulario_calcula_fora_do_criar)
@@ -225,59 +235,61 @@ function Application() {
         donativoUrl={publico.donativo_url}
       />
       <main className="conteudo">
-        <Suspense fallback={<p aria-busy="true">…</p>}>
-          {caminho === "/tutorial" ? (
-            <Tutorial />
-          ) : caminho === "/video" ? (
-            <Video />
-          ) : caminho === "/sobre" ? (
-            <About versao={versao} responsavel={publico.responsavel} contacto={publico.contacto} />
-          ) : caminho === "/api-publica" ? (
-            <Api />
-          ) : caminho === "/sorteio" ? (
-            <Sorteio qr={publico.qr} />
-          ) : caminho === "/precario" ? (
-            <Precario partilha={publico.partilha_editor} />
-          ) : caminho === "/editor" ? (
-            <Editor partilha={publico.partilha_editor} />
-          ) : caminho === "/calculadora-de-rifa" ? (
-            <Calculadora />
-          ) : caminho === "/calendario-de-atividades" ? (
-            <CalendarioAtividades />
-          ) : caminho === "/cartaz" ? (
-            <Cartaz />
-          ) : caminho === "/como-fazer" ? (
-            <IndiceGuias />
-          ) : caminho === "/glossario-de-rifas" ? (
-            <Glossario />
-          ) : caminho === "/perguntas-frequentes" ? (
-            <Faq />
-          ) : caminho === "/blog" ? (
-            <IndiceBlog />
-          ) : caminho === "/blog-em-breve" ? (
-            <Blog nome="em-breve" />
-          ) : GUIAS[caminho] ? (
-            <Guia nome={GUIAS[caminho]} responsavel={publico.responsavel} />
-          ) : caminho === "/comentarios" ? (
-            <Comentarios />
-          ) : caminho === "/opiniao" ? (
-            <DeixarComentario />
-          ) : caminho === "/reportar-problema" ? (
-            <ReportarProblema ativo={publico.problemas} />
-          ) : caminho === "/changelog" ? (
-            <Changelog />
-          ) : caminho === "/termos" || caminho === "/privacidade" || caminho === "/contacto" ? (
-            <PaginaTexto nome={caminho.slice(1)} />
-          ) : caminho === "/admin" ? (
-            <Admin />
-          ) : caminho === "/criar" ? (
-            <Gerador {...formulario} donativoUrl={publico.donativo_url} />
-          ) : caminho === "/" ? (
-            <Landing />
-          ) : (
-            <NaoEncontrada />
-          )}
-        </Suspense>
+        <LimiteDeErro caminho={caminho}>
+          <Suspense fallback={<p aria-busy="true">…</p>}>
+            {caminho === "/tutorial" ? (
+              <Tutorial />
+            ) : caminho === "/video" ? (
+              <Video />
+            ) : caminho === "/sobre" ? (
+              <About versao={versao} responsavel={publico.responsavel} contacto={publico.contacto} />
+            ) : caminho === "/api-publica" ? (
+              <Api />
+            ) : caminho === "/sorteio" ? (
+              <Sorteio qr={publico.qr} />
+            ) : caminho === "/precario" ? (
+              <Precario partilha={publico.partilha_editor} />
+            ) : caminho === "/editor" ? (
+              <Editor partilha={publico.partilha_editor} />
+            ) : caminho === "/calculadora-de-rifa" ? (
+              <Calculadora />
+            ) : caminho === "/calendario-de-atividades" ? (
+              <CalendarioAtividades />
+            ) : caminho === "/cartaz" ? (
+              <Cartaz />
+            ) : caminho === "/como-fazer" ? (
+              <IndiceGuias />
+            ) : caminho === "/glossario-de-rifas" ? (
+              <Glossario />
+            ) : caminho === "/perguntas-frequentes" ? (
+              <Faq />
+            ) : caminho === "/blog" ? (
+              <IndiceBlog />
+            ) : caminho === "/blog-em-breve" ? (
+              <Blog nome="em-breve" />
+            ) : GUIAS[caminho] ? (
+              <Guia nome={GUIAS[caminho]} responsavel={publico.responsavel} />
+            ) : caminho === "/comentarios" ? (
+              <Comentarios />
+            ) : caminho === "/opiniao" ? (
+              <DeixarComentario />
+            ) : caminho === "/reportar-problema" ? (
+              <ReportarProblema ativo={publico.problemas} />
+            ) : caminho === "/changelog" ? (
+              <Changelog />
+            ) : caminho === "/termos" || caminho === "/privacidade" || caminho === "/contacto" ? (
+              <PaginaTexto nome={caminho.slice(1)} />
+            ) : caminho === "/admin" ? (
+              <Admin />
+            ) : caminho === "/criar" ? (
+              <Gerador {...formulario} donativoUrl={publico.donativo_url} />
+            ) : caminho === "/" ? (
+              <Landing />
+            ) : (
+              <NaoEncontrada />
+            )}
+          </Suspense>
+        </LimiteDeErro>
       </main>
       <Anuncio key={caminho} publico={publico} caminho={caminho} />
       <BotaoTopo />

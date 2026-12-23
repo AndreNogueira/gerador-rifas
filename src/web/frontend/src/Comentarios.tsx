@@ -1,8 +1,9 @@
 import { type FormEvent, useCallback, useEffect, useState } from "react";
-import { api, type ComentarioPublico, ErroApi, type ListaComentarios } from "./api";
+import { api, type ComentarioPublico, type ListaComentarios } from "./api";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
 import { Back } from "./paginas";
+import { textoDoErro } from "./rede";
 import { Ligacao } from "./rota";
 
 const MAX_TEXTO = 1000;
@@ -24,19 +25,22 @@ export function Comentarios() {
   const [erro, setErro] = useState("");
   const [a_carregar, setCarregar] = useState(false);
 
-  const carregar = useCallback(async (antes = "") => {
-    setCarregar(true);
-    try {
-      const d = await api.comentarios(antes);
-      setDados(d);
-      setItens((atuais) => (antes ? [...atuais, ...d.itens] : d.itens));
-      setErro("");
-    } catch (e) {
-      setErro(e instanceof ErroApi ? e.message : String(e));
-    } finally {
-      setCarregar(false);
-    }
-  }, []);
+  const carregar = useCallback(
+    async (antes = "") => {
+      setCarregar(true);
+      try {
+        const d = await api.comentarios(antes);
+        setDados(d);
+        setItens((atuais) => (antes ? [...atuais, ...d.itens] : d.itens));
+        setErro("");
+      } catch (e) {
+        setErro(textoDoErro(e, t));
+      } finally {
+        setCarregar(false);
+      }
+    },
+    [t],
+  );
 
   useEffect(() => {
     void carregar();
@@ -119,7 +123,7 @@ export function DeixarComentario() {
       await api.comentar({ texto, anonimo, nome: anonimo ? "" : nome, site: isco });
       setEnviado(true);
     } catch (e) {
-      setErro(e instanceof ErroApi ? e.message : String(e));
+      setErro(textoDoErro(e, t));
     } finally {
       setEnviar(false);
     }

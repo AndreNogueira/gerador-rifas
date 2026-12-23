@@ -7,6 +7,7 @@ import { medirContraste } from "./ajuda-contraste";
 /** Um seletor do cabeçalho, esteja à vista ou dentro do menu «hambúrguer». */
 async function escolher(page: Page, id: "lingua" | "tema" | "visual", valor: string) {
   const direto = page.getByTestId(id);
+  await expect(page.locator(".topo .cluster")).toBeVisible(); // a app já arrancou (antes disso só há a casca)
   if (await direto.isVisible()) return direto.selectOption(valor);
   await page.getByTestId("nav-burger").click();
   await page.getByTestId(`burger-${id}`).selectOption(valor);

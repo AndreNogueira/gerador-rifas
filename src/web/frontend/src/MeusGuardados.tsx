@@ -9,6 +9,7 @@ import { useDialogos } from "./dialogos";
 import * as guardados from "./guardados";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
+import { textoDoErro } from "./rede";
 import { useSessao } from "./sessao";
 
 /** Aplica cada opção do guardado ao formulário, campo a campo (`mudar` só aceita um de cada vez). */
@@ -51,7 +52,7 @@ export function MeusGuardados({
   const fechar = () => setAberto(false);
 
   const erroDe = (e: unknown) =>
-    e instanceof ErroApi ? e.message : e instanceof ErroRede ? t("web_erro_rede") : String(e);
+    e instanceof ErroApi || e instanceof ErroRede ? textoDoErro(e, t) : String(e);
 
   const guardarComoNovo = async () => {
     const nome = await perguntar(

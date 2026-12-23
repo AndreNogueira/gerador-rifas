@@ -41,6 +41,10 @@ describe("as páginas carregadas à parte", () => {
   });
 
   it("se o ficheiro já não existe (o site foi atualizado) recarrega a página UMA vez", async () => {
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async () => new Response("{}")), // o servidor responde: falta mesmo o ficheiro
+    );
     const Preguicosa = preguicoso(() =>
       Promise.reject(new Error("Failed to fetch dynamically imported module")),
     );
@@ -52,6 +56,23 @@ describe("as páginas carregadas à parte", () => {
     await vi.waitFor(() => expect(recarregar).toHaveBeenCalledTimes(1));
     expect(sessionStorage.getItem("rifas.recarregou")).toBe("1");
     expect(screen.getByText("a carregar")).toBeInTheDocument(); // entretanto nada de partido: a página vai recarregar
+  });
+
+  it("sem rede não recarrega (o browser trocava o site pela página de erro dele): deixa o erro aparecer", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
+    const erro = vi.spyOn(console, "error").mockImplementation(() => {});
+    const Preguicosa = preguicoso(() => Promise.reject(new Error("sem rede")));
+    render(
+      <Limite>
+        <Suspense fallback={<p>a carregar</p>}>
+          <Preguicosa />
+        </Suspense>
+      </Limite>,
+    );
+    expect(await screen.findByText("falhou mesmo")).toBeInTheDocument();
+    expect(recarregar).not.toHaveBeenCalled();
+    expect(sessionStorage.getItem("rifas.recarregou")).toBeNull(); // a recarga única continua por gastar
+    erro.mockRestore();
   });
 
   it("se voltar a falhar depois de recarregar não entra em ciclo: deixa o erro aparecer", async () => {

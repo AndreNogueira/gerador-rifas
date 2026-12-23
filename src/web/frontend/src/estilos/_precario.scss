@@ -4,12 +4,14 @@
     display: grid;
     gap: 18px;
     align-items: start;
+    grid-template-columns: minmax(0, 1fr);
     @media (min-width: 62rem) {
       grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     }
   }
   .precario-editor {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
   .cartao > label,
@@ -21,7 +23,7 @@
   .precario-opcoes {
     display: grid;
     gap: 10px;
-    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
     > label {
       display: grid;
       gap: 4px;
@@ -276,7 +278,7 @@
   .vales-campos {
     display: grid;
     gap: 10px;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
   }
   .vales-previa {
     display: block;
@@ -394,7 +396,7 @@
   .precario-combo-artigos {
     display: grid;
     gap: 8px;
-    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
     margin-bottom: 10px;
   }
 }
@@ -439,14 +441,33 @@
     display: grid;
     gap: 12px;
   }
+  // um dia por linha: o dia, o nome, a caixa (que pode quebrar o texto) e «Remover», alinhados em baixo com os campos
   .calendario-linha {
     display: grid;
     gap: 10px;
     align-items: end;
-    grid-template-columns: repeat(auto-fit, minmax(10rem, 1fr));
-    > label {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) fit-content(11rem) auto;
+    > label:not(.precario-caixa),
+    > .seletor-data {
       display: grid;
       gap: 4px;
+      min-width: 0;
+    }
+    > label:not(.precario-caixa) > :is(input, select),
+    .seletor-data .seletor-botao,
+    > button {
+      height: 2.75rem; // todos da mesma altura (44 px)
+    }
+    > .precario-caixa {
+      min-height: 2.75rem;
+      margin: 0;
+    }
+    @media (max-width: 36rem) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      > .precario-caixa {
+        grid-column: 1 / -1; // o texto («feriado/interrupção», noutras línguas uma só palavra comprida) precisa da linha toda
+        overflow-wrap: anywhere;
+      }
     }
   }
   .calendario-atividade {
@@ -455,6 +476,10 @@
     padding: 8px 10px;
     .calendario-nome {
       grid-column: 1 / -1;
+    }
+    // sem isto os campos esticavam até à altura dos três botões de rádio ao lado; em baixo, ficam alinhados mesmo com um rótulo em duas linhas
+    .precario-opcoes {
+      align-items: end;
     }
   }
   .calendario-dias-da-atividade {

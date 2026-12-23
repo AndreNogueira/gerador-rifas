@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useId, useState } from "react";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
 import { Back } from "./paginas";
@@ -6,8 +6,12 @@ import { reconciliar } from "./reconciliacao";
 import {
   type CamposCalculadora,
   calcular,
+  camposIlegiveis,
   centavos,
   inteiroPositivo,
+  lerDinheiro,
+  lerInteiro,
+  lerPercentagem,
   MOEDAS,
   moedaPadrao,
 } from "./rentabilidade";
@@ -18,6 +22,69 @@ function nomeMoeda(codigo: string, lingua: string): string {
   } catch {
     return codigo;
   }
+}
+
+type Tipo = "dinheiro" | "inteiro" | "percentagem";
+
+/**
+ * Um campo de número. Por baixo diz o que se leu quando o escrito não são só algarismos («1.500» → «1500,00 €»), ou que não se
+ * percebeu (nesse caso os resultados ficam com «—»: nunca se calcula com um zero que ninguém escreveu).
+ */
+function Campo({
+  rotulo,
+  valor,
+  aoMudar,
+  tipo,
+  testid,
+  lingua,
+  formatar,
+}: {
+  rotulo: string;
+  valor: string;
+  aoMudar: (v: string) => void;
+  tipo: Tipo;
+  testid: string;
+  lingua: string;
+  formatar: (centimos: number) => string;
+}) {
+  const { t } = useI18n();
+  const id = useId();
+  const lido =
+    tipo === "dinheiro"
+      ? lerDinheiro(valor, lingua)
+      : tipo === "inteiro"
+        ? lerInteiro(valor)
+        : lerPercentagem(valor);
+  const exemplo = tipo === "dinheiro" ? formatar(150_050) : tipo === "inteiro" ? "2000" : "80";
+  const mostrar = lido !== null && !/^\s*\d*\s*$/.test(valor);
+  return (
+    <div className="campo">
+      <label>
+        {rotulo}
+        <input
+          value={valor}
+          onChange={(e) => aoMudar(e.target.value)}
+          inputMode={tipo === "dinheiro" ? "decimal" : "numeric"}
+          aria-invalid={lido === null}
+          aria-describedby={id}
+          data-testid={testid}
+        />
+      </label>
+      <small id={id} aria-live="polite">
+        {lido === null ? (
+          <span className="cor-erro" data-testid={`${testid}-erro`}>
+            {t("web_calc_valor_invalido", { exemplo })}
+          </span>
+        ) : (
+          mostrar && (
+            <span className="suave" data-testid={`${testid}-lido`}>
+              = {tipo === "dinheiro" ? formatar(lido) : tipo === "percentagem" ? `${lido} %` : lido}
+            </span>
+          )
+        )}
+      </small>
+    </div>
+  );
 }
 
 /** Calculadora de rentabilidade da rifa (`/calculadora-de-rifa`): tudo calculado no browser, sem sessão nem servidor. */
@@ -32,14 +99,24 @@ export function Calculadora() {
     percentagem: "100",
   });
   const mudar = (k: keyof CamposCalculadora, v: string) => setC((x) => ({ ...x, [k]: v }));
-  const r = calcular(c);
+  const r = calcular(c, lingua);
+  const ilegivel = camposIlegiveis(c, lingua).length > 0;
   const dinheiro = new Intl.NumberFormat(lingua, { style: "currency", currency: moeda });
   const formatar = (centimos: number) => dinheiro.format(centimos / 100);
 
   const [precoBilhete, setPrecoBilhete] = useState("");
   const [vendidos, setVendidos] = useState("");
   const [entregue, setEntregue] = useState("");
-  const rec = reconciliar(centavos(precoBilhete), inteiroPositivo(vendidos), centavos(entregue));
+  const rec = reconciliar(
+    centavos(precoBilhete, lingua),
+    inteiroPositivo(vendidos),
+    centavos(entregue, lingua),
+  );
+  const recIlegivel =
+    lerDinheiro(precoBilhete, lingua) === null ||
+    lerInteiro(vendidos) === null ||
+    lerDinheiro(entregue, lingua) === null;
+  const campo = { lingua, formatar };
 
   return (
     <div className="pagina">
@@ -57,75 +134,80 @@ export function Calculadora() {
           </select>
         </label>
         <div className="linha">
-          <label>
-            {t("web_calc_custo_premios")}
-            <input
-              value={c.custoPremios}
-              onChange={(e) => mudar("custoPremios", e.target.value)}
-              inputMode="decimal"
-              data-testid="calc-custo-premios"
-            />
-          </label>
-          <label>
-            {t("web_calc_outros_custos")}
-            <input
-              value={c.outrosCustos}
-              onChange={(e) => mudar("outrosCustos", e.target.value)}
-              inputMode="decimal"
-              data-testid="calc-outros-custos"
-            />
-          </label>
+          <Campo
+            rotulo={t("web_calc_custo_premios")}
+            valor={c.custoPremios}
+            aoMudar={(v) => mudar("custoPremios", v)}
+            tipo="dinheiro"
+            testid="calc-custo-premios"
+            {...campo}
+          />
+          <Campo
+            rotulo={t("web_calc_outros_custos")}
+            valor={c.outrosCustos}
+            aoMudar={(v) => mudar("outrosCustos", v)}
+            tipo="dinheiro"
+            testid="calc-outros-custos"
+            {...campo}
+          />
         </div>
         <div className="linha">
-          <label>
-            {t("web_calc_preco_bilhete")}
-            <input
-              value={c.precoBilhete}
-              onChange={(e) => mudar("precoBilhete", e.target.value)}
-              inputMode="decimal"
-              data-testid="calc-preco-bilhete"
-            />
-          </label>
-          <label>
-            {t("web_calc_n_bilhetes")}
-            <input
-              value={c.nBilhetes}
-              onChange={(e) => mudar("nBilhetes", e.target.value)}
-              inputMode="numeric"
-              data-testid="calc-n-bilhetes"
-            />
-          </label>
-          <label>
-            {t("web_calc_percentagem")}
-            <input
-              value={c.percentagem}
-              onChange={(e) => mudar("percentagem", e.target.value)}
-              inputMode="numeric"
-              data-testid="calc-percentagem"
-            />
-          </label>
+          <Campo
+            rotulo={t("web_calc_preco_bilhete")}
+            valor={c.precoBilhete}
+            aoMudar={(v) => mudar("precoBilhete", v)}
+            tipo="dinheiro"
+            testid="calc-preco-bilhete"
+            {...campo}
+          />
+          <Campo
+            rotulo={t("web_calc_n_bilhetes")}
+            valor={c.nBilhetes}
+            aoMudar={(v) => mudar("nBilhetes", v)}
+            tipo="inteiro"
+            testid="calc-n-bilhetes"
+            {...campo}
+          />
+          <Campo
+            rotulo={t("web_calc_percentagem")}
+            valor={c.percentagem}
+            aoMudar={(v) => mudar("percentagem", v)}
+            tipo="percentagem"
+            testid="calc-percentagem"
+            {...campo}
+          />
         </div>
         <div className="sorteados" data-testid="calc-resultados">
           <h2>{t("web_calc_resultados")}</h2>
           <dl>
-            <dt>{t("web_calc_receita_total")}</dt>
-            <dd data-testid="calc-receita-total" data-valor={r.receitaTotal}>
-              {formatar(r.receitaTotal)}
-            </dd>
-            <dt>{t("web_calc_lucro_total")}</dt>
-            <dd data-testid="calc-lucro-total" data-valor={r.lucroTotal}>
-              {formatar(r.lucroTotal)}
-            </dd>
-            <dt>{t("web_calc_equilibrio")}</dt>
-            <dd data-testid="calc-equilibrio" data-valor={r.equilibrio ?? ""}>
-              {r.equilibrio ?? "—"}
-            </dd>
-            <dt>{t("web_calc_lucro_percentagem", { pct: c.percentagem.trim() || "100" })}</dt>
-            <dd data-testid="calc-lucro-percentagem" data-valor={r.lucroPercentagem}>
-              {formatar(r.lucroPercentagem)}
-            </dd>
+            <div>
+              <dt>{t("web_calc_receita_total")}</dt>
+              <dd data-testid="calc-receita-total" data-valor={ilegivel ? "" : r.receitaTotal}>
+                {ilegivel ? "—" : formatar(r.receitaTotal)}
+              </dd>
+            </div>
+            <div>
+              <dt>{t("web_calc_lucro_total")}</dt>
+              <dd data-testid="calc-lucro-total" data-valor={ilegivel ? "" : r.lucroTotal}>
+                {ilegivel ? "—" : formatar(r.lucroTotal)}
+              </dd>
+            </div>
+            <div>
+              <dt>{t("web_calc_equilibrio")}</dt>
+              <dd data-testid="calc-equilibrio" data-valor={ilegivel ? "" : (r.equilibrio ?? "")}>
+                {ilegivel ? "—" : (r.equilibrio ?? "—")}
+              </dd>
+            </div>
+            <div>
+              <dt>
+                {t("web_calc_lucro_percentagem", { pct: c.percentagem.trim().replace(/\s*%$/, "") || "100" })}
+              </dt>
+              <dd data-testid="calc-lucro-percentagem" data-valor={ilegivel ? "" : r.lucroPercentagem}>
+                {ilegivel ? "—" : formatar(r.lucroPercentagem)}
+              </dd>
+            </div>
           </dl>
-          {r.prejuizo && (
+          {!ilegivel && r.prejuizo && (
             <p role="alert" className="cor-aviso" data-testid="calc-aviso">
               {t("web_calc_aviso_prejuizo")}
             </p>
@@ -139,48 +221,55 @@ export function Calculadora() {
         </h2>
         <p className="texto-longo">{t("web_reconciliar_intro")}</p>
         <div className="linha">
-          <label>
-            {t("web_calc_preco_bilhete")}
-            <input
-              value={precoBilhete}
-              onChange={(e) => setPrecoBilhete(e.target.value)}
-              inputMode="decimal"
-              data-testid="reconciliar-preco-bilhete"
-            />
-          </label>
-          <label>
-            {t("web_reconciliar_vendidos")}
-            <input
-              value={vendidos}
-              onChange={(e) => setVendidos(e.target.value)}
-              inputMode="numeric"
-              data-testid="reconciliar-vendidos"
-            />
-          </label>
-          <label>
-            {t("web_reconciliar_entregue")}
-            <input
-              value={entregue}
-              onChange={(e) => setEntregue(e.target.value)}
-              inputMode="decimal"
-              data-testid="reconciliar-entregue"
-            />
-          </label>
+          <Campo
+            rotulo={t("web_calc_preco_bilhete")}
+            valor={precoBilhete}
+            aoMudar={setPrecoBilhete}
+            tipo="dinheiro"
+            testid="reconciliar-preco-bilhete"
+            {...campo}
+          />
+          <Campo
+            rotulo={t("web_reconciliar_vendidos")}
+            valor={vendidos}
+            aoMudar={setVendidos}
+            tipo="inteiro"
+            testid="reconciliar-vendidos"
+            {...campo}
+          />
+          <Campo
+            rotulo={t("web_reconciliar_entregue")}
+            valor={entregue}
+            aoMudar={setEntregue}
+            tipo="dinheiro"
+            testid="reconciliar-entregue"
+            {...campo}
+          />
         </div>
         <div className="sorteados" data-testid="reconciliar-resultados">
           <dl>
-            <dt>{t("web_reconciliar_esperado")}</dt>
-            <dd data-testid="reconciliar-esperado" data-valor={rec.esperado}>
-              {formatar(rec.esperado)}
-            </dd>
-            <dt>{t("web_reconciliar_diferenca")}</dt>
-            <dd data-testid="reconciliar-diferenca" data-valor={rec.diferenca}>
-              {rec.diferenca === 0
-                ? t("web_reconciliar_certo")
-                : rec.diferenca < 0
-                  ? t("web_reconciliar_falta", { valor: formatar(-rec.diferenca) })
-                  : t("web_reconciliar_sobra", { valor: formatar(rec.diferenca) })}
-            </dd>
+            <div>
+              <dt>{t("web_reconciliar_esperado")}</dt>
+              <dd data-testid="reconciliar-esperado" data-valor={recIlegivel ? "" : rec.esperado}>
+                {recIlegivel ? "—" : formatar(rec.esperado)}
+              </dd>
+            </div>
+            <div>
+              <dt>{t("web_reconciliar_diferenca")}</dt>
+              <dd
+                data-testid="reconciliar-diferenca"
+                data-valor={recIlegivel ? "" : rec.diferenca}
+                className={recIlegivel ? undefined : rec.diferenca === 0 ? "cor-ok" : "cor-aviso"}
+              >
+                {recIlegivel
+                  ? "—"
+                  : rec.diferenca === 0
+                    ? t("web_reconciliar_certo")
+                    : rec.diferenca < 0
+                      ? t("web_reconciliar_falta", { valor: formatar(-rec.diferenca) })
+                      : t("web_reconciliar_sobra", { valor: formatar(rec.diferenca) })}
+              </dd>
+            </div>
           </dl>
         </div>
         <p className="suave">{t("web_calc_como")}</p>

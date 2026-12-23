@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { api, ErroApi, type GuiaDeTexto } from "./api";
+import { api, type GuiaDeTexto } from "./api";
 import { formatarData } from "./dataSorteio";
 import { OutrosGuias } from "./IndiceGuias";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
+import { textoDoErro } from "./rede";
 import { Ligacao } from "./rota";
 
 /** Guias com um resumo de uma linha sob o título, feito com os títulos dos passos (o mesmo que o servidor põe no HTML). */
@@ -50,7 +51,7 @@ export function Guia({ nome, responsavel }: { nome: string; responsavel: string 
     api
       .guia(nome)
       .then((d) => ativo && setGuia(d))
-      .catch((e: unknown) => ativo && setErro(e instanceof ErroApi ? e.message : String(e)));
+      .catch((e: unknown) => ativo && setErro(textoDoErro(e, t)));
     return () => {
       ativo = false;
     };

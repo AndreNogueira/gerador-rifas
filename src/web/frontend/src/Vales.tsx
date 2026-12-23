@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
-import { api, ErroApi, type PedidoVale } from "./api";
+import { api, type PedidoVale } from "./api";
 import { useI18n } from "./i18n";
+import { erroDeConteudo, textoDoErro, useTentarDeNovo } from "./rede";
 import { navegar } from "./rota";
 import { useSessao } from "./sessao";
 
@@ -35,6 +36,9 @@ export function Vales({ desenho, moeda, organizacao }: Props) {
   const [org, setOrg] = useState("");
   const [previa, setPrevia] = useState("");
   const [erro, setErro] = useState("");
+  const [passageira, setPassageira] = useState(false); // a última falha foi da ligação, não do que se escreveu
+  const semRede = !!erro && passageira;
+  const [tentativa] = useTentarDeNovo(semRede);
   const contador = useRef(0);
   const q = Number.parseInt(quantidade, 10);
   const pedido: PedidoVale = {
@@ -65,14 +69,16 @@ export function Vales({ desenho, moeda, organizacao }: Props) {
         })
         .catch((x: unknown) => {
           if (x instanceof DOMException && x.name === "AbortError") return;
-          if (eu === contador.current) setErro(x instanceof ErroApi ? x.message : String(x));
+          if (eu !== contador.current) return;
+          setErro(textoDoErro(x, t));
+          setPassageira(!erroDeConteudo(x));
         });
     }, ATRASO_MS);
     return () => {
       clearTimeout(espera);
       ctl.abort();
     };
-  }, [chave, lingua]);
+  }, [chave, lingua, tentativa]);
 
   return (
     <section className="cartao texto-pagina vales" data-testid="vales">
