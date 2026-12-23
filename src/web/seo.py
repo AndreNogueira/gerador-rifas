@@ -757,19 +757,25 @@ def pagina_nao_encontrada() -> Pagina:
     return Pagina("/404", "d_404", _body_404, lambda lg: i18n.traduzir("web_404_titulo", lg), indexavel=False, no_mapa=False)
 
 
+# o que o React pede (GET) para desenhar as paginas que se indexam: sem isto ficam vazias para quem respeita o robots.txt
+_API_DE_LEITURA = ("/api/linguas", "/api/textos/", "/api/guia/", "/api/guias", "/api/glossario", "/api/faq", "/api/tutorial",
+                   "/api/pagina/", "/api/changelog", "/api/precario/catalogo", "/api/cartaz/catalogo", "/api/titulo-inicial",
+                   "/api/publico")
+
+
 def robots(base: str) -> str:
     """`robots.txt`: tudo aberto (incluindo o JS e o CSS, que os robos precisam para desenhar a pagina), menos a API e o painel.
 
-    Dentro da API, algumas rotas ficam explicitamente permitidas (RFC 9309: a regra mais longa ganha): são as que o
-    proprio React pede para montar a pagina depois de o JS a reescrever (`/api/linguas`, `/api/textos/`, `/api/guia/`,
-    `/api/guias`, `/api/faq`) e a documentacao da API publica v1 (`/api/v1/docs`, `/api/v1/openapi.json`). O Googlebot e o Bingbot
+    Dentro da API, algumas rotas ficam explicitamente permitidas (RFC 9309: a regra mais longa ganha): são as de SO
+    LEITURA que o proprio React pede para montar as paginas depois de o JS as reescrever (`_API_DE_LEITURA`; nunca sessoes,
+    painel nem pre-visualizacoes, que gastam motor) e a documentacao da API publica v1 (`/api/v1/docs`, `/api/v1/openapi.json`). O Googlebot e o Bingbot
     respeitam o robots.txt mesmo nos pedidos que o JS faz ao renderizar: sem isto, viam so o "a carregar"/erro que o
     `i18n.tsx` mostra enquanto esses pedidos nao respondem. Continuam todas com `X-Robots-Tag: noindex, nofollow`
     (permitir o rastreio para desenhar/descobrir a pagina nao e o mesmo que permitir indexar a resposta da API)."""
     # com `SEM_INDICE` (staging) nao se anuncia o sitemap; nada mais se bloqueia: o robo tem de ler as paginas para ver o `noindex`
     anuncio = "" if config.sem_indexacao() else f"\nSitemap: {base}/sitemap.xml\n"
-    return ("User-agent: *\nAllow: /\nDisallow: /api/\n"
-            "Allow: /api/linguas\nAllow: /api/textos/\nAllow: /api/guia/\nAllow: /api/guias\nAllow: /api/glossario\nAllow: /api/faq\n"
+    permitidas = "".join(f"Allow: {rota}\n" for rota in _API_DE_LEITURA)
+    return (f"User-agent: *\nAllow: /\nDisallow: /api/\n{permitidas}"
             "Allow: /api/v1/docs\nAllow: /api/v1/openapi.json\n"
             f"Disallow: /admin\nDisallow: /v/\nDisallow: /V/\n{anuncio}")
 

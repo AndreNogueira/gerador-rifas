@@ -433,3 +433,23 @@ def test_o_titulo_pt_br_das_festas_fala_da_mesma_festa_que_o_h1(publico):
     h1 = re.search(r"<h1>([^<]+)</h1>", pt_br).group(1)
     assert "junina" not in pt_br.lower() and "bairro" in titulo and "bairro" in h1
     assert titulo != re.search(r"<title>([^<]+)</title>", publico.get("/rifas-para-festas").text).group(1)        # issue #220
+
+
+def _o_robo_pode(robots: str, caminho: str) -> bool:
+    """RFC 9309: de entre as regras cujo prefixo casa, ganha a mais comprida; em empate, `Allow`."""
+    regras = [l.split(": ", 1) for l in robots.splitlines() if l.startswith(("Allow: ", "Disallow: "))]
+    casam = [(len(prefixo), tipo == "Allow") for tipo, prefixo in regras if caminho.startswith(prefixo)]
+    return max(casam)[1] if casam else True
+
+
+def test_robots_txt_abre_o_que_as_paginas_pedem_para_se_desenhar_e_nada_de_sessoes(publico):
+    """Issue #317: sem estes pedidos o `/precario`, o `/tutorial` e os textos legais ficavam vazios para quem respeita o robots.txt."""
+    robots = publico.get("/robots.txt").text
+    for caminho in ("/api/tutorial", "/api/tutorial/recorte/pt/vazio/topo.png", "/api/pagina/termos", "/api/changelog",
+                    "/api/precario/catalogo?mes=12", "/api/cartaz/catalogo", "/api/titulo-inicial", "/api/publico", "/api/linguas",
+                    "/api/textos/pt", "/api/guia/escolas", "/api/guias", "/api/glossario", "/api/faq"):
+        assert _o_robo_pode(robots, caminho), caminho
+    for caminho in ("/api/sessoes", "/api/sessoes/abc", "/api/sessoes/abc/previa.pdf", "/api/admin/estado", "/api/admin/entrar",
+                    "/api/precario/previa.png", "/api/precario/pdf", "/api/precario/partilha/abc", "/api/cartaz/previa.png",
+                    "/api/galeria/previa.png", "/api/vales/previa.png", "/api/comentarios", "/api/guardados/codigo/abc", "/admin", "/v/abc"):
+        assert not _o_robo_pode(robots, caminho), caminho
