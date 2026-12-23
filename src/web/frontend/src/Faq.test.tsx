@@ -31,3 +31,12 @@ describe("perguntas frequentes", () => {
     await waitFor(() => expect(document.title).toContain("Perguntas frequentes"));
   });
 });
+
+describe("ligação a uma pergunta (issue #305)", () => {
+  it("«#numerar-canva» abre essa pergunta", async () => {
+    abrir("/perguntas-frequentes#numerar-canva");
+    const pergunta = await screen.findByText("Como numerar no Canva?");
+    expect(pergunta.closest("details")).toHaveAttribute("open");
+    expect(screen.getByText("É mesmo gratuito?").closest("details")).not.toHaveAttribute("open");
+  });
+});

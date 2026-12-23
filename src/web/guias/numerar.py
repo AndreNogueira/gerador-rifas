@@ -10,7 +10,7 @@ DADOS = {
         "passos": [
             ("Escolha quantos bilhetes e quantos algarismos", "Conte os bilhetes que vai imprimir e use algarismos de sobra: até 9 999 bilhetes, quatro algarismos (0001). Os zeros à frente mantêm a ordem certa nas listas. Indique no programa o primeiro e o último número."),
             ("Reparta blocos pelos vendedores", "Dê a cada vendedor um intervalo (do 0001 ao 0100, do 0101 ao 0200…) ou, melhor, uma série própria com prefixo (A-, B-, C-): assim sabe-se quem vendeu o quê e dois vendedores nunca têm o mesmo número."),
-            ("Confirme o número no talão e no bilhete", "O número aparece duas vezes: no talão, que fica no livro do vendedor, e na parte que fica com o comprador. Faça o desenho com o 0001 nos dois sítios e o programa troca os dois ao mesmo tempo, sempre iguais."),
+            ("Confirme o número no talão e no bilhete", "O número aparece duas vezes: no talão, também chamado canhoto, que fica no livro do vendedor, e na parte que fica com o comprador. Faça o desenho com o 0001 nos dois sítios e o programa troca os dois ao mesmo tempo, sempre iguais."),
             ("Salte os números que não quer usar", "Em «Saltar números» tire os reservados (os da comissão, os que se estragaram, os que dão azar…). Os saltados não são impressos nem entram na lista; lembre-se de os tirar também do sorteio."),
             ("Confira antes de imprimir e guarde a lista", "Veja a pré-visualização com os números reais, imprima uma folha de teste e guarde a lista de bilhetes (CSV) e a folha de controlo. Se estragar um bilhete, não reutilize o número: anote-o como anulado."),
         ],

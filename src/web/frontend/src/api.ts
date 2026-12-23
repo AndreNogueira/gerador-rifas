@@ -275,11 +275,21 @@ export interface PaginaDeTexto {
 export interface GuiaDeTexto {
   titulo: string;
   intro: string;
+  /** O texto leva marcadores `{id}` ou `{id:rótulo}` para as `ligacoes`. */
   passos: { titulo: string; texto: string }[];
+  ligacoes?: Record<string, { nome: string; caminho: string }>;
   dicas: string[];
   fim: string;
   data_modificacao: string;
   frase_limite: string;
+  /** Só no guia «quantos»: quantos bilhetes cabem numa folha A4 (valores do motor). */
+  tabela?: {
+    pergunta: string;
+    cabecalho: string[];
+    linhas: string[][];
+    exemplo: string;
+    nota: string;
+  } | null;
 }
 /** Um guia «como fazer» na lista (o índice e as ligações entre guias): o título e o resumo na língua escolhida. */
 export interface GuiaNaLista {
@@ -312,6 +322,8 @@ export interface GlossarioDeTermos {
 export interface PerguntaFrequente {
   pergunta: string;
   resposta: string;
+  /** Âncora (`/perguntas-frequentes#<id>`), só nas perguntas a que se liga. */
+  id?: string;
 }
 /** O catálogo do preçário na língua escolhida (`GET /api/precario/catalogo`): artigos por categoria (com o código do emoji que é a imagem), ocasiões, desenhos, moedas e países. */
 export interface PrecarioCatalogo {
@@ -631,7 +643,7 @@ export const api = {
   artigoBlog: (nome: string) => pedir<ArtigoBlog>("GET", `/api/blog/${encodeURIComponent(nome)}`),
   glossario: () => pedir<GlossarioDeTermos>("GET", "/api/glossario"),
   faq: () => pedir<{ perguntas: PerguntaFrequente[] }>("GET", "/api/faq"),
-  tituloInicial: () => pedir<{ titulo: string }>("GET", "/api/titulo-inicial"),
+  titulos: () => pedir<{ titulos: Record<string, string> }>("GET", "/api/titulos"),
   pagina: (nome: string) => pedir<PaginaDeTexto>("GET", `/api/pagina/${encodeURIComponent(nome)}`),
   changelog: () => pedir<{ entradas: EntradaChangelog[] }>("GET", "/api/changelog"),
   criarSessao: () => pedir<Sessao>("POST", "/api/sessoes"),

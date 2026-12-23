@@ -102,14 +102,17 @@ def test_textos_de_lingua_desconhecida_dao_404(cliente, lg):
     assert cliente.get(f"/api/textos/{lg}").status_code == 404
 
 
-def test_titulo_inicial_e_o_mesmo_que_o_servidor_poe_no_html_estatico(cliente):
+def test_titulos_sao_os_que_o_servidor_poe_no_html_estatico(cliente):
+    """#318: o React usa estes titulos ao mudar de pagina; sao os mesmos do HTML servido, com o pt-br proprio de cada pagina."""
     from web import seo
 
-    r = cliente.get("/api/titulo-inicial", headers={"X-Lingua": "pt"})
+    r = cliente.get("/api/titulos", headers={"X-Lingua": "pt"})
     assert r.status_code == 200 and r.headers["vary"].startswith("X-Lingua")
-    assert r.json()["titulo"] == seo.ROTAS["/criar"].titulo("pt")
-    en = cliente.get("/api/titulo-inicial", headers={"X-Lingua": "en"}).json()["titulo"]
-    assert en == seo.ROTAS["/criar"].titulo("en") and en != r.json()["titulo"]
+    for lg in ("pt", "pt-br", "en"):
+        titulos = cliente.get("/api/titulos", headers={"X-Lingua": lg}).json()["titulos"]
+        assert set(titulos) == set(seo.ROTAS) | set(seo.SEM_INDICE)
+        assert titulos == {c: p.titulo(lg) for c, p in {**seo.ROTAS, **seo.SEM_INDICE}.items()}
+    assert titulos["/criar"] != r.json()["titulos"]["/criar"]
 
 
 def test_o_frontend_so_usa_chaves_que_existem_em_todas_as_linguas():
