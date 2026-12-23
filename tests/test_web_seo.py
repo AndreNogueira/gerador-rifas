@@ -216,6 +216,7 @@ def test_agents_md(publico):
     # issues #321: o contacto, o pedido de chave, os tipos aceites, a galeria e a relacao com o robots.txt
     assert f"{URL}/contacto" in r.text and "/sobre" not in r.text and "gallery" not in r.text.lower()
     assert f"POST {URL}/api/v1/signup" in r.text and "no self-serve" not in r.text
+    assert f"POST {URL}/api/v1/signup/claim" in r.text and "claim_secret" in r.text and "not returned by the API" not in r.text
     linhas = r.text.splitlines()
     assert next(x for x in linhas if "<id>/template" in x).endswith("(binary PDF only)")
     assert "PDF" in next(x for x in linhas if "<id>/digits" in x)
