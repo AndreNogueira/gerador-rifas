@@ -197,6 +197,77 @@ def test_sistema_serie_e_dados_desde(m, relogio):
     assert m.dados_desde() == inicio                                    # o evento `arranque`
 
 
+class Espia:
+    """Conta as idas a base (`executar`/`muitos`) e guarda o SQL de cada uma."""
+    def __init__(self, m, monkeypatch):
+        self.sql: list[str] = []
+        for nome in ("executar", "muitos"):
+            original = getattr(m._armazem, nome)
+
+            def contado(sql, args=(), original=original):
+                self.sql.append(sql)
+                return original(sql, args)
+            monkeypatch.setattr(m._armazem, nome, contado)
+
+    def apagados(self) -> int:
+        return sum(s.startswith("DELETE") for s in self.sql)
+
+
+def test_o_painel_sem_eventos_novos_nao_apaga_nem_grava_nada(m, relogio, monkeypatch):
+    m.evento("sessao", "pt", "premiado", "computador")
+    m.descarregar(tudo=True)
+    espia = Espia(m, monkeypatch)
+    relogio.t += 30                                                     # o painel atualiza-se de 30 em 30 s
+    m.resumo(0)
+    m.serie_pedidos(0, 60)
+    m.dados_desde()
+    m.evolucao(7)
+    assert espia.sql and all(s.startswith("SELECT") for s in espia.sql)
+
+
+def test_um_pedido_do_painel_descarrega_uma_so_vez(m, relogio, monkeypatch):
+    descargas = []
+    original = m.descarregar
+    monkeypatch.setattr(m, "descarregar", lambda tudo=False: descargas.append(tudo) or original(tudo))
+    with m.uma_so_descarga():
+        for _ in range(3):
+            m.evento("sessao", "pt", "premiado", "computador")          # chega trafego a meio das consultas
+            m.resumo(0)
+    assert descargas == [True]
+    assert m.resumo(0)["sessoes"] == 3                                  # fora do bloco volta a ver tudo
+
+
+def test_gravar_muitos_pedidos_faz_sempre_o_mesmo_numero_de_idas_a_base(m, relogio, monkeypatch):
+    m.descarregar(tudo=True)
+    espia = Espia(m, monkeypatch)
+    idas = []
+    for quantos in (1, 600):
+        for i in range(quantos):
+            m.pedido(f"GET /api/{i}", 200, 5)
+        espia.sql.clear()
+        m.descarregar(tudo=True)
+        idas.append(len(espia.sql))
+    assert idas[0] == idas[1] <= 4
+    assert sum(p["n"] for p in m.tabela_pedidos(0)) == 601
+
+
+def test_a_retencao_corre_de_hora_a_hora_mesmo_sem_trafego(m, relogio, monkeypatch):
+    m.evento("sessao", "pt", "premiado", "computador")
+    m.descarregar_periodico()
+    relogio.t += metricas.RETENCAO_EVENTOS_S + 10
+    m.descarregar_periodico()                                           # nada de novo no buffer: apaga o antigo na mesma
+    assert m._armazem.executar("SELECT COUNT(*) FROM eventos")[0][0] == 0
+    espia = Espia(m, monkeypatch)
+    for _ in range(100):                                                # os 50 minutos seguintes, com uma gravacao de 30 em 30 s
+        relogio.t += 30
+        m.amostrar(1, 1, 1, 1, 1, 0, 0)
+        m.descarregar()
+    assert espia.apagados() == 0
+    relogio.t += 3600
+    m.descarregar()
+    assert espia.apagados() == 3
+
+
 def test_retencao_apaga_o_antigo(m, relogio):
     m.evento("sessao", "pt", "x", "computador")
     m.amostrar(1, 1, 1, 1, 1, 0, 0)
@@ -380,3 +451,63 @@ def test_a_evolucao_nao_traz_nada_pessoal(m):
     m.cliente("203.0.113.9", True, True)
     m.evento("sessao", "pt", "x", "computador")
     assert "203.0.113.9" not in json.dumps(m.evolucao(7))
+
+
+# ------------------------------------------------------------------ robos, percentagens do periodo e a vista do historico (#345)
+def _painel(ev, id_):
+    return next(p for p in ev["paineis"] if p["id"] == id_)
+
+
+def test_os_robos_nao_contam_como_sessoes_nem_como_linguas_nem_paises(tmp_path):
+    from fastapi.testclient import TestClient
+    from web.app import criar_app
+
+    m = Metricas(None)
+    c = TestClient(criar_app(frontend=tmp_path / "x", armazenamento=tmp_path / "dados", metricas=m))
+    c.post("/api/sessoes", headers={"X-Lingua": "pt", "CF-IPCountry": "PT", "User-Agent": "Mozilla/5.0 (Windows NT 10.0) Chrome/150"})
+    for ua in ("Googlebot/2.1", "curl/9.0"):
+        c.post("/api/sessoes", headers={"X-Lingua": "en", "CF-IPCountry": "US", "User-Agent": ua})
+    r = m.resumo(0)
+    assert r["sessoes"] == 1 and r["sessoes_robos"] == 2 and r["funil"][0] == {"chave": "Sessões abertas", "n": 1}
+    assert r["linguas"] == [{"chave": "pt", "n": 1}] and r["paises"] == [{"chave": "PT", "n": 1}] and sum(t["n"] for t in r["temas"]) == 1
+    assert sum(p["sessoes"] for p in m.serie_eventos(0, 60)) == 1
+    ev = m.evolucao(7)
+    assert {s["nome"]: sum(s["valores"]) for s in _painel(ev, "sessoes")["series"]} == {"Sessões": 1, "Robôs": 2}
+    for id_, nome in (("linguas", "pt"), ("paises", "PT"), ("dispositivos", "computador")):
+        assert [s["nome"] for s in _painel(ev, id_)["series"]] == [nome]
+    assert ev["robos_incluidos_ate"] is None
+    assert not any("Googlebot" in str(x) or "US" in e for e in m._armazem.executar("SELECT tipo, a, b, c FROM eventos") for x in e)       # do robo so fica a classe
+
+
+def test_a_percentagem_do_periodo_e_soma_sobre_soma_e_nao_a_media_dos_dias(m, relogio):
+    for sessoes, geracoes in ((1, 1), (676, 0), (20, 10)):
+        for _ in range(sessoes):
+            m.evento("sessao", "pt", "premiado", "computador")
+        for _ in range(geracoes):
+            m.evento("geracao", "ok", v1=20, v2=100)
+        relogio.t += 86400
+    serie = next(s for s in _painel(m.evolucao(7), "funil")["series"] if s["nome"] == "Sessões que geraram")
+    assert [v for v in serie["valores"] if v is not None] == [100.0, 0.0, 50.0]
+    assert serie["resumo"] == 1.6                                       # 11 em 697, nao 50
+
+
+def test_os_paises_gravados_antes_de_separar_os_robos_marcam_a_data(m, relogio):
+    m.evento("pais", "US")                                              # uma linha antiga: sem dizer se foi um robo
+    relogio.t += 86400
+    m.evento("pais", "PT", c="pessoa")
+    ev = m.evolucao(7)
+    assert ev["robos_incluidos_ate"] == ev["dias_lista"][-2]
+
+
+# ------------------------------------------------------------------ rifas por tamanho (#347)
+def test_as_rifas_por_tamanho_somam_as_geracoes_concluidas_e_respeitam_os_limites(m, relogio):
+    for numeros in (1, 100, 101, 500, 501, 1000, 1001, 5000, 5001, 10000, 10001, 30000):
+        m.evento("geracao", "ok", v1=5, v2=numeros)
+    m.evento("geracao", "erros", v1=5, v2=500)                          # acabou, com avisos: conta
+    m.evento("geracao", "falhou", "memoria", v2=500)
+    m.evento("geracao", "cancelado", v2=500)
+    ev = m.evolucao(7)
+    tamanhos = {s["nome"]: sum(s["valores"]) for s in _painel(ev, "rifas_tamanho")["series"]}
+    assert tamanhos == {"até 100": 2, "101–500": 3, "501–1 000": 2, "1 001–5 000": 2, "5 001–10 000": 2, "mais de 10 000": 2}
+    concluidas = {s["nome"]: sum(s["valores"]) for s in _painel(ev, "geracoes")["series"]}
+    assert sum(tamanhos.values()) == concluidas["Concluída"] + concluidas["Com avisos"]

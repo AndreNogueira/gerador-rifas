@@ -190,16 +190,17 @@ def dados(intervalo: str = "6h", serv: Servico = Depends(service)) -> dict:
     janela, passo = INTERVALOS[intervalo]
     desde = int(time.time()) - janela
     m = serv.metricas
-    return {
-        "intervalo": intervalo,
-        "desde": desde,
-        "passo_s": passo,
-        "sistema": m.serie_sistema(desde, passo),
-        "pedidos": m.serie_pedidos(desde, passo),
-        "eventos": m.serie_eventos(desde, passo),
-        "tabela_pedidos": m.tabela_pedidos(desde),
-        "resumo": m.resumo(desde),
-    }
+    with m.uma_so_descarga():
+        return {
+            "intervalo": intervalo,
+            "desde": desde,
+            "passo_s": passo,
+            "sistema": m.serie_sistema(desde, passo),
+            "pedidos": m.serie_pedidos(desde, passo),
+            "eventos": m.serie_eventos(desde, passo),
+            "tabela_pedidos": m.tabela_pedidos(desde),
+            "resumo": m.resumo(desde),
+        }
 
 
 def paineis_de_outras_tabelas(serv: Servico):
@@ -385,6 +386,7 @@ def _estado_alertas(serv: Servico) -> dict:
     except Exception:  # noqa: BLE001
         ultimos = {}
     regras = [{"chave": "erros5xx", "texto": f"{alertas.LIMITE_5XX} ou mais erros do servidor (5xx) em {alertas.JANELA_S // 60} minutos"},
+              {"chave": "geracoes_falhadas", "texto": f"{alertas.LIMITE_GERACOES_FALHADAS} ou mais gerações falhadas em {alertas.JANELA_S // 60} minutos e nenhuma concluída"},
               {"chave": "reinicios", "texto": f"{alertas.LIMITE_REINICIOS} ou mais reinícios do motor em {alertas.JANELA_S // 60} minutos"},
               {"chave": "memoria", "texto": f"memória do contentor acima de {alertas.LIMITE_MEMORIA_MB} MB (limite do Render: 512)"},
               {"chave": "base_de_dados", "texto": f"a base de dados sem resposta há {alertas.VERIFICACOES_BD} verificações seguidas"},

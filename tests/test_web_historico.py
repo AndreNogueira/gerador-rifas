@@ -65,6 +65,75 @@ def test_a_vista_historica_tem_a_mesma_forma_e_marca_os_dias_sem_registo(tmp_pat
     assert date.fromisoformat(ev["dias_lista"][0]) < date(2026, 5, 4)
 
 
+# ------------------------------------------------------------------ as duas vistas (base e histórico) dão os mesmos números (#345)
+def _series(ev, id_):
+    return {s["nome"]: s for s in next(p for p in ev["paineis"] if p["id"] == id_)["series"]}
+
+
+def _media(valores):
+    reais = [v for v in valores if v is not None]
+    return sum(reais) / len(reais)
+
+
+def metricas_com_dias_vazios(tmp_path):
+    """Um dia com medições (LCP 4000 ms, uma geração de 20 s, 1 geração em 4 sessões), um com sessões e nenhuma geração, e dias sem nada."""
+    from test_web_relatorio import Relogio
+    from web.metricas import Metricas
+
+    rel = Relogio(ts(2026, 11, 9, 8))
+    m = Metricas(tmp_path / "m.sqlite3", relogio=rel)
+    rel.t = ts(2026, 11, 12, 10)
+    for _ in range(4):
+        m.evento("sessao", "pt", "premiado", "computador")
+    m.evento("geracao", "ok", v1=20.0, v2=100.0, v3=5.0)
+    m.evento("desempenho", "movel", v1=4000, v2=50, v3=100)
+    rel.t = ts(2026, 11, 14, 10)
+    for _ in range(4):
+        m.evento("sessao", "pt", "premiado", "computador")
+    rel.t = ts(2026, 11, 19, 0, 30)
+    return m
+
+
+def test_o_historico_da_os_mesmos_numeros_que_a_base_nos_dias_sem_medicoes(tmp_path):
+    m, h = metricas_com_dias_vazios(tmp_path), HistoricoDiario(caminho=tmp_path / "h.sqlite3")
+    historico.gravar_pendentes(h, m, None, LISBOA, ts(2026, 11, 19, 1))
+    base = m.evolucao(90, 0, None, ts(2026, 11, 18, 23))
+    hist = historico.evolucao_historica(h, m, None, LISBOA, 90, ts(2026, 11, 19, 12))
+    assert base["dias_lista"] == hist["dias_lista"]
+    for painel, serie, certo in (("lcp", "Telemóvel", 4000.0), ("duracao", "Mediana", 20.0)):
+        a, b = _series(base, painel)[serie]["valores"], _series(hist, painel)[serie]["valores"]
+        assert a == b and _media(b) == certo                              # antes, o histórico fazia a média com zeros
+    a, b = _series(base, "funil")["Sessões que geraram"], _series(hist, "funil")["Sessões que geraram"]
+    assert a["resumo"] == b["resumo"] == 12.5 and a["valores"] == b["valores"] and [v for v in b["valores"] if v is not None] == [25.0, 0.0]
+
+
+def test_os_dias_gravados_a_antiga_nao_viram_zeros_e_marcam_ate_quando_incluem_robos(tmp_path):
+    m, h = metricas_com_dias_vazios(tmp_path), HistoricoDiario(caminho=tmp_path / "h.sqlite3")
+    h.gravar("2026-11-10", {"sessoes": {"Sessões": 676}}, 1)               # como se gravava: sem a marca, sem os zeros
+    h.gravar("2026-11-11", {"sessoes": {"Sessões": 1}, "geracoes": {"Concluída": 1}, "funil": {"Sessões que geraram": 100.0}, "lcp": {"Telemóvel": 3000}}, 1)
+    historico.gravar_pendentes(h, m, None, LISBOA, ts(2026, 11, 19, 1))
+    ev = historico.evolucao_historica(h, m, None, LISBOA, 200, ts(2026, 11, 19, 12))
+    assert ev["robos_incluidos_ate"] == "2026-11-11"
+    assert [v for v in _series(ev, "lcp")["Telemóvel"]["valores"] if v is not None] == [3000, 4000.0]
+    s = _series(ev, "funil")["Sessões que geraram"]
+    assert [v for v in s["valores"] if v is not None] == [0.0, 100.0, 25.0, 0.0] and s["resumo"] == 0.3        # 2 em 685
+    assert _series(ev, "sessoes")["Sessões"]["valores"][-1] == 0           # uma contagem que não se gravou continua a ser zero
+
+
+def test_as_rifas_por_tamanho_entram_no_historico_e_completam_os_dias_ja_gravados(tmp_path):
+    m, h = metricas_com_dias_vazios(tmp_path), HistoricoDiario(caminho=tmp_path / "h.sqlite3")
+    h.gravar("2026-11-12", {"geracoes": {"Concluída": 1}, "sessoes": {"Sessões": 4}}, 1)        # gravado antes de existir o painel, com os eventos ainda na base
+    h.gravar("2026-11-13", {"geracoes": {"Concluída": 7}}, 1)                                   # os eventos deste dia já não estão todos: não se inventa
+    historico.gravar_pendentes(h, m, None, LISBOA, ts(2026, 11, 19, 1))
+    dias = dict(h.ler("2026-11-12", "2026-11-13"))
+    assert dias["2026-11-12"] == {"geracoes": {"Concluída": 1}, "sessoes": {"Sessões": 4}, "rifas_tamanho": {"até 100": 1}}
+    assert "rifas_tamanho" not in dias["2026-11-13"]
+    assert [d for d, _ in h.sem_tamanhos("2026-01-01", "2026-12-31")] == ["2026-11-13"]
+    ev = historico.evolucao_historica(h, m, None, LISBOA, 200, ts(2026, 11, 19, 12))
+    s = _series(ev, "rifas_tamanho")
+    assert list(s)[:2] == ["até 100", "101–500"] and sum(s["até 100"]["valores"][-9:]) == 1
+
+
 @pytest.fixture
 def admin(tmp_path, monkeypatch):
     monkeypatch.setenv("ADMIN_TOKEN", TOKEN)
@@ -95,6 +164,10 @@ def test_postgres_grava_le_e_substitui():
     with psycopg.connect(URL_PG, autocommit=True) as lig:
         lig.execute("DROP TABLE IF EXISTS historico_diario")
     h = HistoricoDiario(url_bd=URL_PG)
+    h.gravar("2026-11-01", {"geracoes": {"Concluída": 1}}, 1)
+    h.gravar("2026-11-02", {"geracoes": {"Com avisos": 1}, "rifas_tamanho": {"até 100": 1}}, 1)
+    assert h.sem_tamanhos("2026-11-01", "2026-11-30") == [("2026-11-01", {"geracoes": {"Concluída": 1}})]
+    h._executar("DELETE FROM historico_diario")
     h.gravar("2026-11-18", {"sessoes": {"Sessões": 1}}, 1)
     h.gravar("2026-11-18", {"sessoes": {"Sessões": 9}}, 2)
     h.gravar("2026-11-17", {"sessoes": {"Sessões": 3}}, 2)
