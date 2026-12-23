@@ -132,7 +132,6 @@ for (const tema of TEMAS) {
 /** O contraste do contorno de foco contra os píxeis à volta do elemento (WCAG 1.4.11: pelo menos 3:1). */
 async function contrasteDoFoco(page: Page, seletor: string) {
   const alvo = page.locator(seletor).first();
-  await expect(alvo, `${seletor}: não está à vista`).toBeVisible({ timeout: 5000 });
   await alvo.focus(); // depois de um Tab, o foco dado por código também conta como `:focus-visible`
   const contorno = await alvo.evaluate((el) => {
     const comContorno = el.closest(".seletor") ?? el; // nos seletores o contorno é o da pílula (`:focus-within`)
@@ -147,13 +146,18 @@ async function contrasteDoFoco(page: Page, seletor: string) {
     };
   });
   expect(contorno.estilo, `${seletor}: sem contorno`).not.toBe("none");
-  await alvo.evaluate((el) => (el as HTMLElement).blur());
+  // mede-se contra a faixa: o elemento esconde-se, para os seus relevos e sombras não contarem como fundo
+  await alvo.evaluate((el) => {
+    (el as HTMLElement).blur();
+    (el.closest(".seletor") ?? el).setAttribute("style", "visibility: hidden");
+  });
   const folga = Math.ceil(contorno.distancia + contorno.largura);
   const { x, y, l, a } = contorno.caixa;
   const png = await page.screenshot({
     animations: "disabled",
     clip: { x: x - folga, y: y - folga, width: l + 2 * folga, height: a + 2 * folga },
   });
+  await alvo.evaluate((el) => (el.closest(".seletor") ?? el).removeAttribute("style"));
   return page.evaluate(
     async ({ dados, cor, anel }) => {
       const img = new Image();
@@ -197,7 +201,7 @@ const SOBRE_A_FAIXA = [
   "[data-testid=nav-comentarios]",
   "[data-testid=partilhar-abrir-topo]",
   "[data-testid=lingua]",
-  "[data-testid=tema]",
+  "[data-testid=nav-burger]",
   ".abas-ajuda a[aria-current=page]",
   ".abas-ajuda a:not([aria-current])",
 ];
@@ -209,10 +213,15 @@ for (const tema of TEMAS) {
       await abrir(page, "/tutorial", tema, modo);
       await page.keyboard.press("Tab");
       const falhas: string[] = [];
+      let medidos = 0;
       for (const seletor of SOBRE_A_FAIXA) {
+        // nos temas com letras largas algum item passa para o menu «hambúrguer» (e então é este que se mede)
+        if (!(await page.locator(seletor).first().isVisible())) continue;
+        medidos++;
         const r = await contrasteDoFoco(page, seletor);
         if (r < 3) falhas.push(`${seletor}  ${r.toFixed(2)} < 3`);
       }
+      expect(medidos).toBeGreaterThanOrEqual(6);
       expect(falhas, falhas.join("\n")).toEqual([]);
     });
   }

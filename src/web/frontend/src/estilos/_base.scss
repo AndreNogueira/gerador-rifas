@@ -117,7 +117,7 @@ a {
 // não se via); os painéis que abrem a partir do cabeçalho são cartões e ficam como o resto
 .topo :focus-visible:not(.painel-flutuante *),
 .abas-ajuda :focus-visible {
-  outline-color: var(--topo-texto);
+  outline-color: var(--foco-faixa);
 }
 
 // ---------- controlos
