@@ -414,6 +414,7 @@ T = {
     "tut_f_editor_t": "Editor de plantilles",
     "tut_f_editor_b": "En lloc d'una plantilla de Canva, dissenyeu la butlleta aquí: afegiu textos, rectangles, línies i el número 0001 (una vegada, o dues si té taló), arrossegueu cada element al seu lloc i canvieu colors i mides. Premeu «Fes servir aquesta plantilla» i la resta és igual: trieu els números i genereu. Els textos no poden contenir seqüències com 0123, que es confondrien amb el número de la butlleta. Podeu desfer i refer, duplicar elements i canviar quin és a sobre; al lloc també podeu afegir el logotip i compartir el disseny per enllaç. {onde}",
     "err_precario_texto": "Aquest text no es pot fer servir a la llista de preus («{car}»): només admet les lletres disponibles (llatines, gregues, ciríl·liques, xineses, japoneses i coreanes) i textos curts.",
+    "err_precario_preco": "«{car}» no és un preu vàlid. Escriviu, per exemple, 1,50.",
     "err_precario_linhas": "La llista de preus ha de tenir entre 1 i {max} línies, totes amb un nom.",
     "web_precario": "Llista de preus",
     "web_precario_titulo": "Generador de llistes de preus per a festes",

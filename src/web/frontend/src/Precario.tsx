@@ -130,6 +130,24 @@ export function estadoInicial(cat: PrecarioCatalogo, mes: number, guardado: unkn
   return base(cat, mes);
 }
 
+const PRECO_TETO = 10_000_000; // `core/moeda.py::MAX_VALOR`
+
+/**
+ * O que se escreveu não é um preço para o servidor (`core/moeda.py::valor_de_texto`): sem algarismos, com «-» ou grande demais. Em branco serve.
+ * Nunca recusa o que ele aceita: quando a língua decide se um separador é de milhares, conta-se o valor mais pequeno.
+ */
+export function precoInvalido(texto: string): boolean {
+  const t = texto.trim();
+  if (!t) return false;
+  if (t.includes("-") || !/\p{Nd}/u.test(t)) return true;
+  const n = t.replace(/[^\p{Nd}.,]/gu, "");
+  const ultimo = Math.max(n.lastIndexOf(","), n.lastIndexOf("."));
+  const doisSeparadores = n.includes(",") && n.includes(".");
+  const soMilhares = !doisSeparadores && ultimo >= 0 && n.indexOf(n[ultimo] as string) !== ultimo;
+  const inteiros = ultimo < 0 || soMilhares ? n : n.slice(0, ultimo);
+  return Number(inteiros.replace(/[.,]/g, "")) >= PRECO_TETO;
+}
+
 /** Os milésimos de um preço como o texto que se escreve na língua (sem milhares): 1500 → «1,5» em português. */
 function textoDoPreco(milesimos: unknown, lingua: string): string {
   if (typeof milesimos !== "number" || !Number.isFinite(milesimos)) return "";
@@ -370,6 +388,9 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
   );
   const pedido = useMemo(() => (e ? pedidoDoEstado(e, padroes) : null), [e, padroes]);
   const chavePedido = pedido ? JSON.stringify(pedido) : "";
+  // o primeiro preço que o servidor recusaria: diz-se junto ao campo, sem lhe pedir nada
+  const precoMau = pedido?.linhas.flatMap((l) => [l.preco, l.preco2 ?? ""]).find(precoInvalido) ?? "";
+  const editor = useRef<HTMLDivElement>(null);
 
   // o rascunho: só neste browser
   useEffect(() => {
@@ -394,6 +415,12 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
     if (!pedido || pedido.linhas.length === 0) {
       setPrevia("");
       setErro("");
+      return;
+    }
+    if (precoMau) {
+      contador.current++; // uma resposta que ainda venha a caminho já não conta
+      setErro("");
+      setADesenhar(false);
       return;
     }
     const ctl = new AbortController();
@@ -550,8 +577,14 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
   const sugerida = cat.ocasioes.find((o) => o.id === cat.sugerida);
   const moedaAtual = cat.moedas.find((m) => m.codigo === e.moeda);
 
+  /** Com um preço que não serve não se pede nada: leva-se a pessoa ao primeiro campo por corrigir. */
+  const irAoPrecoMau = () => {
+    if (precoMau) editor.current?.querySelector<HTMLInputElement>('input[aria-invalid="true"]')?.focus();
+    return !!precoMau;
+  };
+
   const partilharLigacao = async () => {
-    if (!pedido) return;
+    if (!pedido || irAoPrecoMau()) return;
     try {
       const r = await api.partilharPrecario(pedido);
       const url = `${window.location.origin}/precario?p=${r.id}`;
@@ -569,7 +602,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
   };
 
   const descarregar = async (fazer: (p: PedidoPrecario) => Promise<Blob>, nome: string) => {
-    if (!pedido) return;
+    if (!pedido || irAoPrecoMau()) return;
     try {
       guardarBlob(await fazer(pedido), nome);
     } catch (x) {
@@ -581,7 +614,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
     <div className="pagina precario">
       {topo}
       <div className="precario-grelha">
-        <div className="precario-editor">
+        <div className="precario-editor" ref={editor}>
           <section className="cartao texto-pagina">
             <h2>{t("web_precario_ocasiao")}</h2>
             <label>
@@ -714,6 +747,8 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
                   </label>
                   {dela.map((l) => {
                     const oferta = l.artigo ? (artigos.get(l.artigo)?.icones ?? []) : [];
+                    const mau1 = precoInvalido(l.preco);
+                    const mau2 = e.tamanhos && precoInvalido(l.preco2 ?? "");
                     return (
                       <div className="precario-item" key={l.chave}>
                         <div className={`precario-linha${e.tamanhos ? " com-dois" : ""}`}>
@@ -769,6 +804,8 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
                             placeholder={t("web_precario_preco")}
                             maxLength={24}
                             value={l.preco}
+                            aria-invalid={mau1}
+                            aria-describedby={mau1 ? `precario-mau-${l.chave}` : undefined}
                             onChange={(ev) => mudarPreco(l.chave, ev.target.value)}
                           />
                           {e.tamanhos && (
@@ -780,6 +817,8 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
                               placeholder={e.rotulo2.trim() || padroes[1]}
                               maxLength={24}
                               value={l.preco2 ?? ""}
+                              aria-invalid={mau2}
+                              aria-describedby={mau2 ? `precario-mau2-${l.chave}` : undefined}
                               onChange={(ev) => mudarPreco2(l.chave, ev.target.value)}
                             />
                           )}
@@ -793,6 +832,24 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
                             <Icone nome="fechar" tamanho={16} />
                           </button>
                         </div>
+                        {mau1 && (
+                          <p
+                            id={`precario-mau-${l.chave}`}
+                            className="cor-aviso"
+                            data-testid={`precario-mau-${l.chave}`}
+                          >
+                            {t("err_precario_preco", { car: l.preco.trim() })}
+                          </p>
+                        )}
+                        {mau2 && (
+                          <p
+                            id={`precario-mau2-${l.chave}`}
+                            className="cor-aviso"
+                            data-testid={`precario-mau2-${l.chave}`}
+                          >
+                            {t("err_precario_preco", { car: (l.preco2 ?? "").trim() })}
+                          </p>
+                        )}
                         {iconesAbertos === l.chave && oferta.length > 1 && (
                           <IconesArtigo
                             chave={l.chave}
@@ -1038,9 +1095,9 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
           ) : (
             <p aria-busy="true">{t("web_precario_a_desenhar")}</p>
           )}
-          {erro && (
+          {(precoMau || erro) && (
             <p role="alert" data-testid="precario-erro">
-              {erro}
+              {precoMau ? t("err_precario_preco", { car: precoMau }) : erro}
             </p>
           )}
           {ligacao && (

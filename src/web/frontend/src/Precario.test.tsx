@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import type { PedidoEtiquetas, PedidoPrecario } from "./api";
 import { ProvedorI18n } from "./i18n";
-import { estadoInicial, paisDoBrowser, pedidoDoEstado } from "./Precario";
+import { estadoInicial, paisDoBrowser, pedidoDoEstado, precoInvalido } from "./Precario";
 import { ServidorFalso } from "./servidor-falso";
 
 let servidor: ServidorFalso;
@@ -523,5 +523,47 @@ describe("enquanto o catálogo não chega (issue #291)", () => {
     expect(await screen.findByTestId("precario-ocasiao")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1 })).toBe(titulo); // o mesmo: não se volta a montar
     expect(pedidos).toBe(1);
+  });
+});
+
+describe("um preço que não serve", () => {
+  it("só recusa o que o servidor recusa", () => {
+    // os mesmos casos estão em tests/test_precario.py: se um mudar, o outro tem de mudar
+    for (const v of [
+      ...["", "  ", "1,5", "1.50", ",5", ".5", "5.", "€ 1 234,50", "1.234.567", "1,234,567.8", "2 fichas"],
+      ...["R$ 12,90", "9999999", "9.999.999,99", "1.500"],
+    ])
+      expect(precoInvalido(v), v).toBe(false);
+    for (const v of [
+      ...["-5", "abc", "€", ".", "1-2", "10000000", "99999999999", "10.000.000", "12,345,678.9"],
+    ])
+      expect(precoInvalido(v), v).toBe(true);
+  });
+
+  it("avisa junto ao campo, não pede nada ao servidor e «Descarregar» leva ao campo", async () => {
+    abrir();
+    const campo = await screen.findByTestId("precario-preco-agua");
+    await screen.findByTestId("precario-previa-img");
+    expect(campo).toHaveAttribute("aria-invalid", "false");
+    for (const mau of ["-5", "abc"]) {
+      await userEvent.clear(campo);
+      await userEvent.type(campo, mau);
+      expect(campo).toHaveAttribute("aria-invalid", "true");
+      expect(campo).toHaveAccessibleDescription(
+        `«${mau}» não é um preço válido. Escreva, por exemplo, 1,50.`,
+      );
+    }
+    const antes = servidor.pedidos.length;
+    await userEvent.click(screen.getByTestId("precario-pdf"));
+    expect(campo).toHaveFocus();
+    await new Promise((r) => setTimeout(r, 600)); // mais do que a espera da pré-visualização
+    expect(servidor.pedidos.length).toBe(antes);
+    await userEvent.clear(campo);
+    await userEvent.type(campo, "1,50");
+    expect(campo).toHaveAttribute("aria-invalid", "false");
+    expect(screen.queryByTestId("precario-mau-agua")).toBeNull();
+    expect(screen.queryByTestId("precario-erro")).toBeNull();
+    await userEvent.click(screen.getByTestId("precario-pdf"));
+    await waitFor(() => expect(pedidosA("/api/precario/pdf")).toHaveLength(1));
   });
 });
