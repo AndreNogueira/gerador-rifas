@@ -309,7 +309,7 @@
   }
 }
 
-// Foto própria de um artigo: o botão «Foto» (um <label> sobre um <input type=file> escondido) e a miniatura que, ao carregar, tira a foto
+// Foto própria de um artigo: um só botão, que abre um <input type=file> escondido ou, já com foto, mostra a miniatura e a tira
 .precario {
   .precario-foto {
     flex: none;
@@ -328,6 +328,8 @@
     }
   }
   button.precario-foto {
+    min-height: 36px;
+    color: var(--destaque);
     padding: 0;
     border: 1px solid var(--linha);
     background: var(--campo);

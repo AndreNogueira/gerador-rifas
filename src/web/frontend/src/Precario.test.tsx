@@ -567,3 +567,39 @@ describe("um preço que não serve", () => {
     await waitFor(() => expect(pedidosA("/api/precario/pdf")).toHaveLength(1));
   });
 });
+
+describe("com o teclado", () => {
+  it("o Tab chega à câmara de cada artigo e Enter abre o seletor de ficheiros", async () => {
+    abrir();
+    const preco = await screen.findByTestId("precario-preco-agua");
+    const entrada = screen.getByTestId("precario-foto-agua");
+    const abriu = vi.fn();
+    entrada.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      abriu();
+    });
+    preco.focus();
+    await userEvent.tab({ shift: true });
+    const camara = screen.getByTestId("precario-foto-botao-agua");
+    expect(camara).toHaveFocus();
+    expect(camara).toHaveAccessibleName("Foto: Água");
+    await userEvent.keyboard("{Enter}");
+    expect(abriu).toHaveBeenCalledTimes(1);
+  });
+
+  it("depois de tirar um artigo o foco vai para o seguinte e, no último, para o título da lista", async () => {
+    abrir();
+    await screen.findByTestId("precario-preco-agua");
+    const botoes = () => screen.getAllByRole("button", { name: /^Tirar: / });
+    const total = botoes().length;
+    expect(total).toBeGreaterThan(1);
+    const seguinte = botoes()[1] as HTMLElement;
+    (botoes()[0] as HTMLElement).focus();
+    await userEvent.keyboard("{Enter}");
+    expect(botoes()).toHaveLength(total - 1);
+    expect(seguinte).toHaveFocus();
+    (botoes().at(-1) as HTMLElement).focus();
+    await userEvent.keyboard("{Enter}");
+    expect(document.activeElement).toHaveTextContent(/^Preços \(/);
+  });
+});

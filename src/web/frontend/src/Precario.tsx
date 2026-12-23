@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { api, mesAtual, type PedidoPrecario, type PrecarioCatalogo } from "./api";
 import { CHAVE_LIGACAO_PRECARIO } from "./Cartaz";
 import { CoresELogo } from "./CoresELogo";
@@ -391,6 +391,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
   // o primeiro preço que o servidor recusaria: diz-se junto ao campo, sem lhe pedir nada
   const precoMau = pedido?.linhas.flatMap((l) => [l.preco, l.preco2 ?? ""]).find(precoInvalido) ?? "";
   const editor = useRef<HTMLDivElement>(null);
+  const tituloDaLista = useRef<HTMLHeadingElement>(null);
 
   // o rascunho: só neste browser
   useEffect(() => {
@@ -529,6 +530,13 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
     } catch {
       aviso(t("err_editor_imagem"));
     }
+  };
+  /** Tira a linha e deixa o foco no «Tirar» do artigo seguinte (ou no título da lista, se era o último): o botão carregado desaparece. */
+  const tirar = (chave: string, ev: MouseEvent<HTMLButtonElement>) => {
+    const botoes = [...(editor.current?.querySelectorAll<HTMLElement>(".precario-tirar") ?? [])];
+    const seguinte = botoes[botoes.indexOf(ev.currentTarget) + 1] ?? tituloDaLista.current;
+    seguinte?.focus({ preventScroll: ev.detail > 0 }); // com o rato ou o dedo a página não salta
+    mudar({ linhas: e.linhas.filter((x) => x.chave !== chave) });
   };
   const mudarPreco2 = (chave: string, preco2: string) =>
     mudar({ linhas: e.linhas.map((l) => (l.chave === chave ? { ...l, preco2 } : l)) });
@@ -725,7 +733,9 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
           </section>
 
           <section className="cartao texto-pagina">
-            <h2>{t("web_precario_escolhidos", { n: e.linhas.length })}</h2>
+            <h2 ref={tituloDaLista} tabIndex={-1}>
+              {t("web_precario_escolhidos", { n: e.linhas.length })}
+            </h2>
             <p className="suave">{t("web_precario_dica_preco")}</p>
             <p className="suave">{t("web_precario_icones_dica")}</p>
             <p className="suave">{t("web_precario_fotos_dica")}</p>
@@ -768,33 +778,38 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
                             <Miniatura emoji={emojiDe(l)} className="precario-mini" />
                           )}
                           <span className="precario-nome">{nomeDe(l)}</span>
-                          {l.foto ? (
-                            <button
-                              type="button"
-                              className="precario-foto"
-                              data-testid={`precario-foto-tirar-${l.chave}`}
-                              title={t("web_precario_foto_tirar")}
-                              aria-label={`${t("web_precario_foto_tirar")}: ${nomeDe(l)}`}
-                              onClick={() => mudarFoto(l.chave, "")}
-                            >
+                          {/* o mesmo botão com e sem foto: ao juntá-la ou tirá-la o foco fica onde estava */}
+                          <button
+                            type="button"
+                            className="precario-foto"
+                            data-testid={
+                              l.foto ? `precario-foto-tirar-${l.chave}` : `precario-foto-botao-${l.chave}`
+                            }
+                            title={t(l.foto ? "web_precario_foto_tirar" : "web_precario_foto")}
+                            aria-label={`${t(l.foto ? "web_precario_foto_tirar" : "web_precario_foto")}: ${nomeDe(l)}`}
+                            onClick={(ev) => {
+                              if (l.foto) mudarFoto(l.chave, "");
+                              else (ev.currentTarget.nextElementSibling as HTMLInputElement | null)?.click();
+                            }}
+                          >
+                            {l.foto ? (
                               <img src={l.foto} alt="" width={32} height={32} />
-                            </button>
-                          ) : (
-                            <label className="precario-foto botao secundario" title={t("web_precario_foto")}>
+                            ) : (
                               <Icone nome="camara" tamanho={18} />
-                              <span className="so-leitores">{t("web_precario_foto")}</span>
-                              <input
-                                type="file"
-                                accept="image/png,image/jpeg"
-                                hidden
-                                data-testid={`precario-foto-${l.chave}`}
-                                aria-label={`${t("web_precario_foto")}: ${nomeDe(l)}`}
-                                onChange={(ev) => {
-                                  void escolherFoto(l.chave, ev.target.files?.[0]);
-                                  ev.target.value = "";
-                                }}
-                              />
-                            </label>
+                            )}
+                          </button>
+                          {!l.foto && (
+                            <input
+                              type="file"
+                              accept="image/png,image/jpeg"
+                              hidden
+                              data-testid={`precario-foto-${l.chave}`}
+                              aria-label={`${t("web_precario_foto")}: ${nomeDe(l)}`}
+                              onChange={(ev) => {
+                                void escolherFoto(l.chave, ev.target.files?.[0]);
+                                ev.target.value = "";
+                              }}
+                            />
                           )}
                           <input
                             className="precario-p1"
@@ -827,7 +842,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
                             className="precario-tirar"
                             title={t("web_precario_tirar")}
                             aria-label={`${t("web_precario_tirar")}: ${nomeDe(l)}`}
-                            onClick={() => mudar({ linhas: e.linhas.filter((x) => x.chave !== l.chave) })}
+                            onClick={(ev) => tirar(l.chave, ev)}
                           >
                             <Icone nome="fechar" tamanho={16} />
                           </button>
