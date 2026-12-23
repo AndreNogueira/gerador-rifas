@@ -3,7 +3,7 @@ import { api, mesAtual, type PedidoPrecario, type PrecarioCatalogo } from "./api
 import { CHAVE_LIGACAO_PRECARIO } from "./Cartaz";
 import { CoresELogo } from "./CoresELogo";
 import { CriarCombo } from "./CriarCombo";
-import { guardarBlob } from "./descarga";
+import { guardarBlob, useUmPedidoPorBotao } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { Etiquetas } from "./Etiquetas";
 import { prepararFoto } from "./foto";
@@ -308,6 +308,7 @@ export function pedidoDoEstado(e: Estado, padroes: [string, string] = ["P", "G"]
 export function Precario({ partilha = false }: { partilha?: boolean }) {
   const { t, lingua } = useI18n();
   const { aviso } = useDialogos();
+  const { correr, estado } = useUmPedidoPorBotao();
   const mes = useMemo(mesAtual, []);
   const [cat, setCat] = useState<PrecarioCatalogo | null>(null);
   const [e, setE] = useState<Estado | null>(null);
@@ -611,11 +612,13 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
 
   const descarregar = async (fazer: (p: PedidoPrecario) => Promise<Blob>, nome: string) => {
     if (!pedido || irAoPrecoMau()) return;
-    try {
-      guardarBlob(await fazer(pedido), nome);
-    } catch (x) {
-      aviso(textoDoErro(x, t));
-    }
+    await correr(nome, async () => {
+      try {
+        guardarBlob(await fazer(pedido), nome);
+      } catch (x) {
+        aviso(textoDoErro(x, t));
+      }
+    });
   };
 
   return (
@@ -1126,6 +1129,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
               className="botao"
               data-testid="precario-pdf"
               disabled={e.linhas.length === 0}
+              {...estado("precario.pdf")}
               onClick={() => void descarregar(api.precarioPdf, "precario.pdf")}
             >
               {t("web_precario_pdf")}
@@ -1135,6 +1139,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
               className="botao secundario"
               data-testid="precario-imagem"
               disabled={e.linhas.length === 0}
+              {...estado("precario.png")}
               onClick={() => void descarregar(api.precarioImagem, "precario.png")}
             >
               {t("web_precario_imagem")}
@@ -1145,7 +1150,8 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
                 className="botao secundario"
                 data-testid="precario-partilhar"
                 disabled={e.linhas.length === 0}
-                onClick={() => void partilharLigacao()}
+                {...estado("partilhar")}
+                onClick={() => void correr("partilhar", partilharLigacao)}
               >
                 {t("web_editor_partilhar")}
               </button>

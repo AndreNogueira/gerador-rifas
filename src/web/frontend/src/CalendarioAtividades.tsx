@@ -15,7 +15,7 @@ import {
   removerDia,
   sobreposicoes,
 } from "./atividades";
-import { guardarBlob } from "./descarga";
+import { guardarBlob, useUmPedidoPorBotao } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
@@ -34,6 +34,7 @@ const hoje = () => new Date().toISOString().slice(0, 10);
 export function CalendarioAtividades() {
   const { t, lingua } = useI18n();
   const { aviso } = useDialogos();
+  const { correr, estado } = useUmPedidoPorBotao();
   const [cat, setCat] = useState<PrecarioCatalogo | null>(null);
   const [p, setP] = useState<PedidoCalendario>(() => {
     try {
@@ -551,7 +552,8 @@ export function CalendarioAtividades() {
               className="botao"
               data-testid="calendario-pdf"
               disabled={!!erro && !semRede}
-              onClick={() => void descarregar()}
+              {...estado("pdf")}
+              onClick={() => void correr("pdf", descarregar)}
             >
               {t("web_precario_pdf")}
             </button>
