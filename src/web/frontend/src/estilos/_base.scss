@@ -109,6 +109,8 @@ a {
   overflow: hidden;
   clip-path: inset(50%);
   white-space: nowrap;
+  // o texto não se vê, mas o browser ia buscar os subconjuntos latin-ext e vietnamita da letra da marca só para as ligações das línguas (#293)
+  font-family: system-ui, sans-serif;
 }
 // a casca (`Casca.tsx`, `index.html`) não tem os botões do cabeçalho: um calço com a altura deles (a de `.burger`) dá-lhe a altura certa,
 // que no telemóvel é maior do que a do ícone

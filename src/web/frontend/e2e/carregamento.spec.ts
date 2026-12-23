@@ -240,3 +240,18 @@ test("carregamento: a app abre sem rede logo à 1.ª visita, e depois de uma ver
   await abreSemRede("/", inicio);
   await contexto.close();
 });
+
+test("carregamento: em português as letras pedidas são só as `latin` (#293)", async ({ page }) => {
+  for (const caminho of ["/", "/criar"]) {
+    const pedidas: string[] = [];
+    const anotar = (r: { url: () => string }) =>
+      r.url().endsWith(".woff2") && pedidas.push(r.url().split("/assets/")[1] ?? "");
+    page.on("request", anotar);
+    await page.goto(caminho, { waitUntil: "networkidle" });
+    page.off("request", anotar);
+    expect(
+      pedidas.filter((f) => !/-latin-wght/.test(f)),
+      caminho,
+    ).toEqual([]);
+  }
+});
