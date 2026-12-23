@@ -11,6 +11,7 @@ import { IconesArtigo, Miniatura } from "./IconesArtigo";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
 import { Back } from "./paginas";
+import { AvisoRascunhoAnterior, useRascunhoAnterior } from "./RascunhoAnterior";
 import { erroDeConteudo, textoDoErro, useTentarDeNovo } from "./rede";
 import { Vales } from "./Vales";
 
@@ -273,6 +274,13 @@ const assinatura = (e: Estado) =>
     ]),
   });
 
+/** O que fica neste browser: tudo menos as fotos e o logótipo. */
+const paraGuardar = (e: Estado): Estado => ({
+  ...e,
+  logo: undefined,
+  linhas: e.linhas.map(({ foto: _foto, ...resto }) => resto),
+});
+
 /** A pessoa mudou alguma coisa além de escolher a ocasião? */
 export const temTrabalho = (cat: PrecarioCatalogo, mes: number, e: Estado) =>
   assinatura(e) !== assinatura(base(cat, mes, e.ocasiao));
@@ -400,6 +408,8 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
 
   // abrir uma ligação partilhada (`/precario?p=<id>`): só uma vez, quando o catálogo já chegou; depois a ligação sai do endereço
   const idPartilha = useRef(new URLSearchParams(window.location.search).get("p"));
+  const eAtual = useRef(e); // o que a pessoa escrever enquanto a ligação se abre também conta
+  eAtual.current = e;
   // biome-ignore lint/correctness/useExhaustiveDependencies: só depois de o catálogo chegar
   useEffect(() => {
     const id = idPartilha.current;
@@ -408,9 +418,16 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
     api
       .precarioPartilhado(id)
       .then((r) => {
-        const aberto = estadoDePartilha(cat, e, r.precario, lingua);
-        if (aberto) setE(aberto);
-        else setErro(t("web_precario_ligacao_invalida"));
+        const meu = eAtual.current ?? e;
+        const aberto = estadoDePartilha(cat, meu, r.precario, lingua);
+        if (aberto) {
+          anterior.guardar(
+            temTrabalho(cat, mes, meu) ? paraGuardar(meu) : null,
+            assinatura(meu),
+            assinatura(aberto),
+          );
+          setE(aberto);
+        } else setErro(t("web_precario_ligacao_invalida"));
         window.history.replaceState({}, "", window.location.pathname);
       })
       .catch((x: unknown) => setErro(textoDoErro(x, t)));
@@ -439,18 +456,13 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
   useEffect(() => {
     if (!e) return;
     try {
-      localStorage.setItem(
-        CHAVE,
-        JSON.stringify({
-          ...e,
-          logo: undefined, // nem o logótipo
-          linhas: e.linhas.map(({ foto: _foto, ...resto }) => resto), // as fotos não ficam no rascunho
-        }),
-      );
+      localStorage.setItem(CHAVE, JSON.stringify(paraGuardar(e)));
     } catch {
       /* sem armazenamento */
     }
   }, [e]);
+
+  const anterior = useRascunhoAnterior<Estado>(CHAVE);
 
   // a pré-visualização (desenhada no servidor, sem guardar nada), com um pequeno atraso para não pedir a cada tecla
   // biome-ignore lint/correctness/useExhaustiveDependencies: `chavePedido` resume o pedido inteiro
@@ -611,6 +623,14 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
     return !!precoMau;
   };
 
+  const voltarAoMeu = async () => {
+    // só pergunta se já mexeu no que abriu
+    const mexido = assinatura(e) !== anterior.aberto && temTrabalho(cat, mes, e);
+    if (mexido && !(await confirmar(t("web_confirmar_apagar"), t("web_partilha_voltar")))) return;
+    setE(estadoInicial(cat, mes, anterior.meu));
+    anterior.largar();
+  };
+
   const recomecar = async () => {
     const rotulo = t("web_precario_recomecar");
     if (temTrabalho(cat, mes, e) && !(await confirmar(t("web_confirmar_apagar"), rotulo))) return;
@@ -650,6 +670,9 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
   return (
     <div className="pagina precario">
       {topo}
+      {anterior.meu && (
+        <AvisoRascunhoAnterior aoVoltar={() => void voltarAoMeu()} aoFicar={anterior.largar} />
+      )}
       <div className="precario-grelha">
         <div className="precario-editor" ref={editor}>
           <section className="cartao texto-pagina">

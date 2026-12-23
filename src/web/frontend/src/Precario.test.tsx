@@ -256,6 +256,73 @@ describe("partilhar por ligação", () => {
   });
 });
 
+describe("abrir uma ligação com um rascunho por acabar", () => {
+  const alheio = (titulo: string) => ({
+    linhas: [{ artigo: "bolo", nome: "", preco: "3", categoria: "", emoji: "", combo: [] }],
+    titulo,
+    desenho: "natal",
+    moeda: { codigo: "EUR" },
+  });
+  const comTitulo = (v: string) =>
+    waitFor(() => expect(screen.getByTestId("precario-titulo")).toHaveValue(v));
+
+  beforeEach(() => {
+    servidor.partilhaEditor = true;
+    servidor.partilhados.set("outro1", alheio("De outra pessoa"));
+    servidor.partilhados.set("outro2", alheio("De uma terceira"));
+  });
+
+  async function preparar() {
+    abrir();
+    await userEvent.type(await screen.findByTestId("precario-preco-agua"), "1,5");
+    await userEvent.type(screen.getByTestId("precario-preco-pizza"), "4");
+    await userEvent.clear(screen.getByTestId("precario-titulo"));
+    await userEvent.type(screen.getByTestId("precario-titulo"), "O meu");
+    cleanup();
+  }
+
+  it("«Voltar ao meu» repõe os artigos e os preços, mesmo noutra visita e depois de uma segunda ligação", async () => {
+    await preparar();
+    const antes = JSON.parse(localStorage.getItem("rifas.precario") ?? "null");
+    abrir("/precario?p=outro1");
+    await comTitulo("De outra pessoa");
+    expect(screen.getByTestId("rascunho-anterior")).toHaveAttribute("role", "status");
+    cleanup();
+    abrir("/precario?p=outro2"); // o que só veio de uma ligação não toma o lugar da cópia
+    await comTitulo("De uma terceira");
+    cleanup();
+    abrir();
+    await userEvent.click(await screen.findByTestId("rascunho-voltar"));
+    expect(screen.queryByTestId("dialogo-texto")).toBeNull();
+    await comTitulo("O meu");
+    expect(JSON.parse(localStorage.getItem("rifas.precario") ?? "null")).toEqual(antes);
+    expect(screen.queryByTestId("rascunho-anterior")).toBeNull();
+  });
+
+  it("voltar depois de mexer no que se abriu pede confirmação; «Ficar com este» esquece o anterior", async () => {
+    await preparar();
+    abrir("/precario?p=outro1");
+    await comTitulo("De outra pessoa");
+    await userEvent.type(screen.getByTestId("precario-subtitulo"), "x");
+    await userEvent.click(screen.getByTestId("rascunho-voltar"));
+    await userEvent.click(await screen.findByTestId("dialogo-cancelar"));
+    await comTitulo("De outra pessoa");
+    await userEvent.click(screen.getByTestId("rascunho-ficar"));
+    expect(screen.queryByTestId("rascunho-anterior")).toBeNull();
+    expect(localStorage.getItem("rifas.precario.anterior")).not.toContain("O meu");
+  });
+
+  it("sem rascunho não aparece nada", async () => {
+    abrir("/precario?p=outro1");
+    await comTitulo("De outra pessoa");
+    expect(screen.queryByTestId("rascunho-anterior")).toBeNull();
+    cleanup();
+    abrir("/precario?p=outro2");
+    await comTitulo("De uma terceira");
+    expect(screen.queryByTestId("rascunho-anterior")).toBeNull();
+  });
+});
+
 describe("fotos próprias", () => {
   it("uma foto escolhida vai no pedido, mostra a miniatura e tira-se; nunca fica no rascunho do browser", async () => {
     const png = new File([new Uint8Array([137, 80, 78, 71])], "f.png", { type: "image/png" });

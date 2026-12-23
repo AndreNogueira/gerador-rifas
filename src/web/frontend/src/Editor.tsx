@@ -29,6 +29,7 @@ import {
 } from "./editor-modelo";
 import { useI18n } from "./i18n";
 import { prepararImagem } from "./imagem";
+import { AvisoRascunhoAnterior, useRascunhoAnterior } from "./RascunhoAnterior";
 import { textoDoErro } from "./rede";
 import { navegar } from "./rota";
 import { useSessao } from "./sessao";
@@ -42,6 +43,8 @@ function lerDoBrowser(): Desenho {
     return modeloComTalao();
   }
 }
+
+const assinatura = (d: Desenho) => JSON.stringify(paraEnviar(d));
 
 /** A caixa (em pt) de um elemento, para o contorno de seleção: a do browser (`getBBox`) para texto, a geométrica para o resto. */
 function caixa(e: Elemento, no: SVGGraphicsElement | null) {
@@ -116,7 +119,6 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
   const {
     atual: d,
     definir,
-    substituir,
     desfazer,
     refazer,
     podeDesfazer,
@@ -148,6 +150,10 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
       // sem armazenamento (janela privada): o rascunho só dura esta visita
     }
   }, [d]);
+
+  const anterior = useRascunhoAnterior<Desenho>(CHAVE);
+  const dAtual = useRef(d); // o que se desenhar enquanto a ligação se abre também conta
+  dAtual.current = d;
 
   const p = useMemo(() => problemas(d), [d]);
 
@@ -183,14 +189,27 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
       .then((r) => {
         const aberto = dePartilha(r.desenho);
         if (!ativo) return;
-        if (aberto) substituir(aberto);
-        else setAviso(t("web_editor_ligacao_invalida"));
+        if (aberto) {
+          const meu = dAtual.current;
+          const mexido = assinatura(meu) !== assinatura(modeloComTalao());
+          anterior.guardar(mexido ? meu : null, assinatura(meu), assinatura(aberto));
+          definir(() => aberto); // e não `substituir`: «Desfazer» também traz o anterior
+          setSel(null);
+        } else setAviso(t("web_editor_ligacao_invalida"));
+        window.history.replaceState({}, "", window.location.pathname); // recarregar não volta a abri-la por cima do que se mudou
       })
       .catch((e: unknown) => ativo && setAviso(textoDoErro(e, t)));
     return () => {
       ativo = false;
     };
   }, []);
+
+  const voltarAoMeu = () => {
+    const meu = dePartilha(anterior.meu);
+    if (meu) definir(() => meu);
+    setSel(null);
+    anterior.largar();
+  };
 
   const duplicar = () => {
     if (!atual || d.elementos.length >= LIMITES.elementos) return;
@@ -402,6 +421,7 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
 
   return (
     <div className="pagina pagina-larga">
+      {anterior.meu && <AvisoRascunhoAnterior aoVoltar={voltarAoMeu} aoFicar={anterior.largar} />}
       <section className="cartao editor" data-testid="editor">
         <h1>{t("web_editor")}</h1>
         <p className="suave">{t("web_editor_intro")}</p>

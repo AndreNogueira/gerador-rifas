@@ -242,6 +242,32 @@ describe("editor v2: histórico, duplicar, ordem, imagem e partilha", () => {
     expect(enviado.elementos.some((e) => e.tipo === "imagem")).toBe(false);
   });
 
+  it("abrir um desenho partilhado não perde o que estava a meio: «Voltar ao meu» e «Desfazer» repõem-no", async () => {
+    servidor.partilhaEditor = true;
+    const base = paraEnviar(modeloComTalao());
+    servidor.partilhados.set("umidvalido1", { ...base, elementos: base.elementos.slice(-3) });
+    const abrirLigacao = async () => {
+      window.history.pushState({}, "", "/editor?d=umidvalido1");
+      abrir();
+      await waitFor(() => expect(contar("texto")).toBe(1));
+      expect(window.location.search).toBe("");
+    };
+    await abrirLigacao();
+    expect(screen.queryByTestId("rascunho-anterior")).toBeNull(); // não havia nada da pessoa
+    await userEvent.click(screen.getByTestId("editor-modelo"));
+    await userEvent.click(screen.getByTestId("add-texto"));
+    expect(contar("texto")).toBe(7);
+    cleanup();
+    await abrirLigacao();
+    await userEvent.click(screen.getByTestId("editor-desfazer"));
+    expect(contar("texto")).toBe(7);
+    await userEvent.click(screen.getByTestId("editor-refazer"));
+    expect(contar("texto")).toBe(1);
+    await userEvent.click(screen.getByTestId("rascunho-voltar"));
+    expect(contar("texto")).toBe(7);
+    expect(screen.queryByTestId("rascunho-anterior")).toBeNull();
+  });
+
   it("abre um desenho partilhado a partir do endereço; um endereço que já não existe avisa", async () => {
     servidor.partilhaEditor = true;
     const base = modeloComTalao();

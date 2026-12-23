@@ -296,6 +296,10 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_editor_partilhar: "Partilhar por ligação",
     web_editor_partilha_ok: "Ligação copiada. O desenho fica guardado 90 dias (sem imagens).",
     web_editor_ligacao_invalida: "Esta ligação já não existe ou o desenho expirou.",
+    web_partilha_guardado:
+      "Isto veio de uma ligação que abriu. O que estava a preparar ficou guardado neste browser.",
+    web_partilha_voltar: "Voltar ao meu",
+    web_partilha_ficar: "Ficar com este",
     web_editor_imagem_invalida: "Imagem inválida: use um PNG ou JPG até 1 MB.",
     web_editor_intro: "Desenhe a sua rifa sem o Canva.",
     web_editor_texto: "Texto",
