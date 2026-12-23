@@ -16,6 +16,8 @@ from .rotas import Servico, light, service
 
 router = APIRouter(tags=["verificar"])
 
+ETIQUETA = "?utm_source=qr"                 # igual para todos os bilhetes: conta a visita em «Campanhas», sem dizer nada do bilhete nem da rifa
+
 _CSS = ("body{font:16px/1.5 system-ui,sans-serif;margin:0;display:grid;place-items:center;min-height:100vh;background:#f3effe;color:#1d1240}"
         "main{max-width:30rem;margin:1rem;padding:1.5rem;border-radius:14px;background:#fff;box-shadow:0 6px 24px #0002}"
         "h1{margin:0 0 .5rem;font-size:1.3rem}.ok{color:#0a7a45}.mau{color:#b3261e}.suave{color:#6b6482;font-size:.9rem}p{margin:.5rem 0}"
@@ -42,7 +44,7 @@ def _page(lg: str, estado: str, linhas: list[str], aviso: str, promocao: tuple[s
 @router.get("/V/{codigo}", include_in_schema=False, dependencies=[Depends(light)])
 def verify_ticket(codigo: str, request: Request, serv: Servico = Depends(service)) -> HTMLResponse:
     lg = i18n.lingua_de_accept_language(request.headers.get("accept-language"))
-    promocao = (seo.url_publica(request) + seo.caminho_na_lingua("/", lg),
+    promocao = (seo.url_publica(request) + seo.caminho_na_lingua("/", lg) + ETIQUETA,
                 i18n.traduzir("web_qr_promocao", lg, nome=i18n.traduzir("app_nome", lg)))
     chave = config.verificacao_chave()
     if not chave:
