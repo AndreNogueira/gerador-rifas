@@ -10,9 +10,9 @@ import {
 } from "react";
 import { api, definirLingua, ErroApi, type Lingua } from "./api";
 import { Casca } from "./Casca";
-import { guardarPreferencia } from "./preferencias";
+import { guardarPreferencia, lerPreferencia } from "./preferencias";
 import { useTentarDeNovo } from "./rede";
-import { definirLinguaDaRota, linguaDoCaminho } from "./rota";
+import { definirLinguaDaRota, LINGUAS_COM_PREFIXO, linguaDoCaminho } from "./rota";
 
 export type Params = Record<string, string | number>;
 
@@ -34,6 +34,17 @@ interface Contexto {
   mudarLingua: (codigo: string) => void;
   /** Quantas vezes falhou mudar de língua (a interface fica na que estava). */
   falhasDaLingua: number;
+}
+
+/**
+ * A língua ao abrir: a do URL, ou português. Só o endereço em que a app instalada abre (`/criar?app=1`, o `start_url` do manifesto, um só
+ * para todas as línguas) segue a língua guardada: com rede já o servidor redireciona (`preferencias.py`); sem rede decide-se aqui.
+ */
+function linguaInicial(): string {
+  const { pathname, search } = window.location;
+  const guardada = pathname === "/criar" && search === "?app=1" ? lerPreferencia("lingua") : null;
+  const conhecida = guardada !== null && LINGUAS_COM_PREFIXO.includes(guardada);
+  return linguaDoCaminho() ?? (conhecida ? guardada : "pt");
 }
 
 /** O nome de uma língua escrito nela própria, para quando a lista do servidor não chegou. */
@@ -59,7 +70,7 @@ export function ProvedorI18n({ children }: { children: ReactNode }) {
   // (antes era em série, ~0.6 s perdidos no LCP). A app só se mostra quando as duas tiverem respondido (abaixo,
   // `linguasProntas && carregados`): sem isso o cabeçalho chegou a montar-se com o seletor de línguas ainda vazio
   // (zero <option>), por um instante, sempre que `/api/textos` respondia primeiro — um teste de contraste apanhou-o.
-  const [pedida, setPedida] = useState(() => ({ codigo: linguaDoCaminho() ?? "pt", guardar: false }));
+  const [pedida, setPedida] = useState(() => ({ codigo: linguaInicial(), guardar: false }));
   const [carregados, setCarregados] = useState<{ lingua: string; textos: Record<string, string> } | null>(
     null,
   );

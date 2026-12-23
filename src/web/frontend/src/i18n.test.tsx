@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+import { join } from "node:path";
 import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -236,5 +238,30 @@ describe("ProvedorI18n", () => {
     if (via === "online") window.dispatchEvent(new Event("online"));
     else await userEvent.click(screen.getByRole("button", { name: /Tentar de novo/ }));
     expect(await screen.findByRole("heading", { name: "Gerador de Rifas" })).toBeInTheDocument();
+  });
+
+  it("a app instalada abre em /criar na língua guardada; o mesmo endereço sem a marca continua português (issue #334)", async () => {
+    const manifesto = JSON.parse(
+      readFileSync(join(__dirname, "..", "public", "manifest.webmanifest"), "utf8"),
+    ) as { id: string; start_url: string };
+    expect(manifesto.id).toBe("/"); // o de sempre: uma instalação antiga é a mesma app, não outra
+    expect(manifesto.start_url).toMatch(/^\/criar\?/);
+    _cookieBruto("rifas_lingua=en; Path=/");
+    window.history.replaceState(null, "", "/criar");
+    const { unmount } = render(
+      <ProvedorI18n>
+        <Amostra />
+      </ProvedorI18n>,
+    );
+    expect(await screen.findByRole("heading", { name: "Gerador de Rifas" })).toBeInTheDocument();
+    unmount();
+    window.history.replaceState(null, "", manifesto.start_url);
+    render(
+      <ProvedorI18n>
+        <Amostra />
+      </ProvedorI18n>,
+    );
+    expect(await screen.findByRole("heading", { name: "Raffle Generator" })).toBeInTheDocument();
+    expect(window.location.pathname).toBe("/en/criar");
   });
 });
