@@ -45,3 +45,49 @@ for (const [largura, altura] of [
       expect(saltos).toBeLessThan(0.05);
       await page.context().close();
     });
+
+/** Onde ficam o cabeçalho, o ícone e o nome (só o que é igual na casca e no cabeçalho a sério). */
+const geometria = (page: Page) =>
+  page.evaluate(() => {
+    const caixa = (s: string) => {
+      const r = (document.querySelector(s) as Element).getBoundingClientRect();
+      return { x: r.x, y: r.y, l: r.width, a: r.height };
+    };
+    const topo = caixa(".topo");
+    return { alturaDoTopo: topo.a, icone: caixa(".topo .marca img"), nome: caixa(".topo .marca .nome") };
+  });
+
+for (const [largura, tatil, caminho, nome] of [
+  [390, true, "/", "Gerador de Rifas"],
+  [390, true, "/en/precario", "Raffle Generator"],
+  [1366, false, "/de/criar", "Tombola-Generator"],
+] as const)
+  test(`carregamento: a casca de ${caminho} tem a geometria do cabeçalho a sério (${largura} px)`, async ({
+    browser,
+  }) => {
+    const contexto = await browser.newContext({
+      viewport: { width: largura, height: 800 },
+      hasTouch: tatil,
+      isMobile: tatil,
+      serviceWorkers: "block",
+    });
+    const page = await contexto.newPage();
+    let soltar = () => {};
+    const espera = new Promise<void>((r) => {
+      soltar = r;
+    });
+    await page.route(/\/assets\/index-.*\.js/, async (rota) => {
+      await espera; // o JavaScript ainda não chegou: só o HTML e o CSS
+      await rota.continue();
+    });
+    await page.goto(caminho, { waitUntil: "commit" });
+    await expect(page.locator(".casca .nome")).toBeVisible();
+    await expect(page.locator(".casca .nome")).toHaveText(nome);
+    await page.evaluate(() => document.fonts.ready);
+    const casca = await geometria(page);
+    soltar();
+    await expect(page.locator("header.topo .cluster")).toBeVisible();
+    await page.evaluate(() => document.fonts.ready);
+    expect(await geometria(page)).toEqual(casca);
+    await contexto.close();
+  });

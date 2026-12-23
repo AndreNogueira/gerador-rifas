@@ -105,10 +105,19 @@ a {
   clip-path: inset(50%);
   white-space: nowrap;
 }
+// a casca (`Casca.tsx`, `index.html`) não tem os botões do cabeçalho: um calço com a altura deles (a de `.burger`) dá-lhe a altura certa,
+// que no telemóvel é maior do que a do ícone
+.casca .topo::after {
+  content: "";
+  height: 40px;
+
+  @media (pointer: coarse) {
+    height: 44px;
+  }
+}
 // enquanto a página carrega («…»), reserva-se a altura do ecrã: sem isto o rodapé aparecia logo por baixo e saltava quando o conteúdo
 // chegava (CLS até 0,88), e a margem do parágrafo descia o `body`. Só o «…» de uma página inteira ou do cartão dela: o «a desenhar…» das
 // pré-visualizações (dentro de `.precario-grelha`) fica de fora.
-#raiz > p[aria-busy],
 .conteudo > p[aria-busy],
 .pagina > p[aria-busy],
 .pagina > .cartao > p[aria-busy] {

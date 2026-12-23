@@ -1,5 +1,6 @@
 import { createContext, type ReactNode, useCallback, useContext, useEffect, useMemo, useState } from "react";
 import { api, definirLingua, type Lingua } from "./api";
+import { Casca } from "./Casca";
 import { guardarPreferencia } from "./preferencias";
 import { definirLinguaDaRota, linguaDoCaminho } from "./rota";
 
@@ -92,7 +93,7 @@ export function ProvedorI18n({ children }: { children: ReactNode }) {
   );
 
   if (erro) return <p role="alert">Erro / Error: {erro}</p>;
-  if (!valor) return <p aria-busy="true">…</p>;
+  if (!valor) return <Casca />;
   return <I18n.Provider value={valor}>{children}</I18n.Provider>;
 }
 
