@@ -4,9 +4,10 @@ from pathlib import Path
 
 import pypdfium2 as pdfium
 import pytest
+from PIL import Image, ImageDraw
 
 import core
-from core import ficha_encomenda
+from core import ficha_encomenda, galeria
 from core.ficha_encomenda import Pedido
 from core.motor import Trabalho
 
@@ -73,3 +74,22 @@ def test_gerar_sem_tamanho_mostra_o_rotulo_do_modelo():
     t = _texto(ficha_encomenda.gerar(p, ROTULOS))
     assert ROTULOS["tamanho_modelo"] in t
     assert ROTULOS["cor_nao"] in t and ROTULOS["acabamento_reto"] in t
+
+
+def test_a_cor_de_uma_imagem():
+    cinzentos = Image.new("RGB", (100, 100), (255, 255, 255))
+    ImageDraw.Draw(cinzentos).rectangle((0, 0, 50, 50), fill=(147, 149, 152))     # o cinzento de um preto CMYK a 50 %
+    assert not ficha_encomenda.imagem_tem_cor(cinzentos)
+    pastel = Image.new("RGB", (100, 100), (235, 250, 224))
+    assert ficha_encomenda.imagem_tem_cor(pastel)
+    ImageDraw.Draw(cinzentos).rectangle((60, 60, 63, 63), fill=(200, 30, 30))     # um so ponto vermelho ja conta
+    assert ficha_encomenda.imagem_tem_cor(cinzentos)
+
+
+@pytest.mark.parametrize("desenho", [d.id for d in galeria.DESENHOS])
+def test_na_galeria_so_o_minimalista_e_a_preto(desenho, tmp_path):
+    ficheiro = tmp_path / "t.pdf"
+    ficheiro.write_bytes(galeria.criar_template(desenho, galeria.Textos("Rifa", "Associação", ("Cabaz",), "1 de maio"), "pt"))
+    info = core.analisar_template(ficheiro)
+    info.tem_cor = ficha_encomenda.pdf_tem_cor(core.motor.criar_fundo(ficheiro, info))
+    assert ficha_encomenda.a_cores(info, _tr()) is (desenho != "minimal")

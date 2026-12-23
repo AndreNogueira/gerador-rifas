@@ -4,6 +4,7 @@ import urllib.parse
 from pathlib import Path
 
 import pytest
+from PIL import Image
 from pypdf import PdfReader
 
 pytest.importorskip("fastapi", reason="a webapp precisa do grupo `web` (uv sync)")
@@ -67,12 +68,45 @@ def test_sem_folha_o_tamanho_sai_como_o_do_modelo_carregado(c):
     assert "Corte reto com guilhotina" in texto
 
 
-def test_cor_por_serie_ou_propria_mostra_a_cores(c):
-    s = _sessao(c, PDF_UMA)
-    r = c.post(f"/api/sessoes/{s}/ficha-encomenda.pdf", json={**CAMPOS, "cor_serie": "1"}, headers={"X-Lingua": "pt"})
-    assert "Sim, a cores" in PdfReader(io.BytesIO(r.content)).pages[0].extract_text()
-    r2 = c.post(f"/api/sessoes/{s}/ficha-encomenda.pdf", json=CAMPOS, headers={"X-Lingua": "pt"})
-    assert "Não, só a preto" in PdfReader(io.BytesIO(r2.content)).pages[0].extract_text()
+def _da_galeria(c, desenho: str) -> str:
+    s = c.post("/api/sessoes", headers={"X-Lingua": "pt"}).json()["sessao"]
+    assert c.post(f"/api/sessoes/{s}/galeria", json={"desenho": desenho}, headers={"X-Lingua": "pt"}).json()["pronto"]
+    return s
+
+
+def _ficha(c, s: str, lg: str = "pt", **campos) -> str:
+    r = c.post(f"/api/sessoes/{s}/ficha-encomenda.pdf", json={**CAMPOS, **campos}, headers={"X-Lingua": lg})
+    assert r.status_code == 200
+    paginas = PdfReader(io.BytesIO(r.content)).pages
+    assert len(paginas) == 1
+    return paginas[0].extract_text()
+
+
+def _logotipo(c, s: str, cor: tuple) -> None:
+    b = io.BytesIO()
+    Image.new("RGB", (40, 40), cor).save(b, "PNG")
+    cab = {"X-Nome": "l.png", "Content-Type": "application/octet-stream", "X-Lingua": "pt"}
+    assert c.put(f"/api/sessoes/{s}/logotipo", content=b.getvalue(), headers=cab).status_code == 200
+
+
+@pytest.mark.parametrize("template", ["natal", PDF_UMA])
+def test_modelo_colorido_nunca_diz_so_a_preto(c, template):
+    s = _da_galeria(c, template) if template == "natal" else _sessao(c, template)
+    for campos in ({}, {"cor_numeros": "#000000"}):              # o fundo continua a cores
+        t = _ficha(c, s, **campos)
+        assert "Sim, a cores" in t and "só a preto" not in t
+
+
+def test_modelo_a_preto_so_passa_a_cores_com_cor_nos_numeros_na_serie_ou_no_logotipo(c):
+    s = _da_galeria(c, "minimal")
+    assert "Não, só a preto" in _ficha(c, s)
+    assert "Não, só a preto" in _ficha(c, s, cor_numeros="#333333")
+    assert "Sim, a cores" in _ficha(c, s, cor_numeros="#c81e1e")
+    assert "Sim, a cores" in _ficha(c, s, cor_serie="1", prefixos="A-,B-")
+    _logotipo(c, s, (90, 90, 90))
+    assert "Não, só a preto" in _ficha(c, s)
+    _logotipo(c, s, (20, 90, 200))
+    assert "Sim, a cores" in _ficha(c, s)
 
 
 def test_sem_template_analisado_da_409(c):
@@ -94,8 +128,6 @@ def test_saltos_que_esvaziam_tudo_dao_422(c):
 
 
 def test_a_lingua_traduz_os_rotulos(c):
-    s = _sessao(c, PDF_UMA)
-    r = c.post(f"/api/sessoes/{s}/ficha-encomenda.pdf", json=CAMPOS, headers={"X-Lingua": "en"})
-    assert r.status_code == 200
-    texto = PdfReader(io.BytesIO(r.content)).pages[0].extract_text()
+    s = _da_galeria(c, "minimal")
+    texto = _ficha(c, s, "en")
     assert "Order sheet for the print shop" in texto and "No, black only" in texto

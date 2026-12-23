@@ -5,6 +5,10 @@ das proprias rifas.
 So texto: a quantidade e as paginas saem do mesmo calculo do resumo do pedido (`pedido.resumo_do_pedido`, duplicado
 de proposito - sao so 4 linhas, nao vale a pena extrair uma funcao partilhada so para isto) e o desenho reaproveita
 as cores da galeria, como o cartao do vencedor (`cartao_vencedor.py`).
+
+Se o lote e a cores (`a_cores`) decide-se por tres coisas: o fundo do modelo (`pdf_tem_cor`, que usa o PDFium e por
+isso so corre no processo do motor, ao analisar o template), a cor dos numeros e o logotipo. Em duvida, a cores: uma
+grafica que receba «so a preto» pode imprimir o lote inteiro sem cor.
 """
 from __future__ import annotations
 
@@ -13,10 +17,54 @@ import math
 from dataclasses import dataclass
 
 from . import galeria, letras, series
-from .motor import ErroRifas, Trabalho
+from .motor import ErroRifas, Trabalho, png_de_pagina
 
 LARGURA, ALTURA = 595.3, 841.9    # A4 (pt), de pe
 MARGEM = 56.0
+
+LIMIAR_COR = 12        # diferenca entre o maior e o menor de R, G, B (0..255) a partir da qual um pixel tem cor: acima do
+                       # desvio de um preto CMYK convertido (≈ 8) e do ruido de um JPEG cinzento, abaixo de um fundo pastel
+MIN_PIXEIS_COR = 8     # pixeis com cor a partir dos quais a imagem e a cores (a 72 dpi: um ponto ja conta)
+DPI_COR = 72
+
+
+def imagem_tem_cor(imagem) -> bool:
+    """True se a imagem RGB (PIL) tem cor, ou seja, se nao se perde nada ao imprimi-la so a preto e cinzentos: False."""
+    from PIL import ImageChops
+    r, g, b = imagem.convert("RGB").split()
+    maior = ImageChops.lighter(ImageChops.lighter(r, g), b)
+    menor = ImageChops.darker(ImageChops.darker(r, g), b)
+    return sum(ImageChops.subtract(maior, menor).histogram()[LIMIAR_COR + 1:]) >= MIN_PIXEIS_COR
+
+
+def pdf_tem_cor(pdf: bytes) -> bool:
+    """`imagem_tem_cor` da 1.a pagina de um PDF. Usa o PDFium (que nao e thread-safe): no servidor, so no processo do motor."""
+    from PIL import Image
+    return imagem_tem_cor(Image.open(io.BytesIO(png_de_pagina(pdf, DPI_COR))))
+
+
+def _rgb_tem_cor(cor: tuple) -> bool:
+    return (max(cor) - min(cor)) * 255 > LIMIAR_COR
+
+
+def _logotipo_tem_cor(marca) -> bool:
+    """A cor do que se ve do logotipo (`core.marca.Marca`): sobre branco, para os pixeis transparentes nao contarem."""
+    from PIL import Image
+    tamanho = (marca.largura, marca.altura)
+    imagem = Image.frombytes("RGB", tamanho, marca.rgb)
+    if marca.alfa is not None:
+        branco = Image.new("RGB", tamanho, (255, 255, 255))
+        branco.paste(imagem, mask=Image.frombytes("L", tamanho, marca.alfa))
+        imagem = branco
+    return imagem_tem_cor(imagem)
+
+
+def a_cores(info, tr: Trabalho, marca=None) -> bool:
+    """Se o lote se imprime a cores. `info`: a analise do template (`tem_cor` = o fundo sem numeros); `marca`: o logotipo
+    que vai mesmo para a folha, ou None. A cor por serie conta sempre; a cor dos numeros pedida substitui a do modelo."""
+    cores = (tr.cor_numeros,) if tr.cor_numeros else tuple(s.cor for s in info.slots)
+    return (info.tem_cor or tr.cor_por_serie or any(_rgb_tem_cor(c) for c in cores)
+            or (marca is not None and _logotipo_tem_cor(marca)))
 
 
 @dataclass(frozen=True)
@@ -24,7 +72,7 @@ class Pedido:
     quantidade: int
     paginas: int
     tamanho: str    # formato de papel (p.ex. "A4"), so no modo folha; vazio = conforme o modelo carregado
-    cor: bool       # True = numeros a cores (por serie ou cor propria); False = so a preto
+    cor: bool       # True = o lote e a cores (`a_cores`); False = so a preto
     marcas: bool    # True = a folha tem marcas de corte impressas; False = corte reto pela grelha
 
 

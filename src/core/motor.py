@@ -155,6 +155,7 @@ class InfoTemplate:
     celula: "Ret | None" = None            # so com 1 rifa: a zona da pagina que e a rifa (y para baixo)
     celula_origem: str = "pagina"          # "pagina" | "trim" | "conteudo"
     n_numeros: dict = field(default_factory=dict)   # campo -> quantas vezes o numero aparece (talao + principal = 2)
+    tem_cor: bool = True  # o modelo sem numeros tem cor (so a analise da webapp o mede; em duvida, sim): a ficha de encomenda
 
 
 def limpar_nome_fonte(nome: str) -> str:

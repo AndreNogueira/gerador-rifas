@@ -450,8 +450,10 @@ def order_sheet_pdf(id_: str, campos: Campos, serv: Servico = Depends(service), 
             qtd, paginas = ficha_encomenda.quantidade_e_paginas(tr, pedido.rifas_por_pagina(disp, s.info))
     except core.ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
+    info = s.analise[1]
+    marca = trabalhos._marca(str(pasta), campos.logo_posicao, campos.logo_tamanho) if disp is not None else None
     p = ficha_encomenda.Pedido(quantidade=qtd, paginas=paginas, tamanho=disp.papel if disp is not None else "",
-                                cor=campos.cor_serie == "1" or bool(campos.cor_numeros),
+                                cor=ficha_encomenda.a_cores(info, tr, marca),
                                 marcas=bool(disp is not None and disp.marcas))
     dados = ficha_encomenda.gerar(p, _rotulos_ficha(lg))
     return Response(dados, media_type="application/pdf", headers={
