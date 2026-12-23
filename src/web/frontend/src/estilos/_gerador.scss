@@ -17,6 +17,7 @@
 }
 .coluna {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); // com a letra aumentada, a faixa `auto` crescia até ao conteúdo e a página rolava de lado
   gap: 18px;
   // a sombra fica fora do recorte dos entalhes de cada bilhete
   filter: var(--filtro-coluna);
@@ -26,6 +27,7 @@
 .cartao {
   --cor: var(--destaque);
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
   padding: 0 0 16px;
   background: var(--faixa-topo) top / 100% var(--faixa-topo-altura) no-repeat, var(--cartao);

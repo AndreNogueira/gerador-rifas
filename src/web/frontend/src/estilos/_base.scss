@@ -262,6 +262,7 @@ button.texto {
 
 label {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); // um `select` com opções compridas não alarga a página
   gap: 4px;
   font-size: 0.88rem;
   font-weight: 600;
@@ -276,6 +277,7 @@ label {
   }
 }
 fieldset {
+  min-width: 0; // por omissão um fieldset não encolhe abaixo do conteúdo
   border: 0;
   padding: 0;
   margin: 0;

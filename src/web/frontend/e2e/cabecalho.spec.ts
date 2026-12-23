@@ -74,7 +74,10 @@ test.describe("cabeçalho", () => {
     expect(visiveis[0]).toBeGreaterThanOrEqual(visiveis[1] ?? 0);
     for (let i = 1; i < visiveis.length; i++)
       expect(visiveis[i - 1]).toBeGreaterThanOrEqual(visiveis[i] ?? 0);
-    expect(visiveis.at(-1)).toBe(0); // 360 px: só o nome e o botão do menu
+    // 360 px: o nome e o botão do menu, e a língua se couber (desde o #275 é só o globo e o código)
+    expect(visiveis.at(-1)).toBeLessThanOrEqual(1);
+    for (const item of await page.locator(".cluster [data-item]").all())
+      await expect(item).toHaveAttribute("data-item", "lingua");
   });
 
   test("o menu «Aprender» junta o tutorial, o vídeo e os guias «Como fazer»", async ({ page }) => {

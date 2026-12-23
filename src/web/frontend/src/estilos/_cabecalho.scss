@@ -540,6 +540,7 @@
 }
 .pagina {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
   max-width: none; // as páginas de texto (guias, tutorial, termos…) ocupam a largura do conteúdo
 

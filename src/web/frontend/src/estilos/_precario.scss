@@ -4,12 +4,14 @@
     display: grid;
     gap: 18px;
     align-items: start;
+    grid-template-columns: minmax(0, 1fr);
     @media (min-width: 62rem) {
       grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
     }
   }
   .precario-editor {
     display: grid;
+    grid-template-columns: minmax(0, 1fr);
     gap: 18px;
   }
   .cartao > label,
@@ -21,7 +23,7 @@
   .precario-opcoes {
     display: grid;
     gap: 10px;
-    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr));
     > label {
       display: grid;
       gap: 4px;
@@ -276,7 +278,7 @@
   .vales-campos {
     display: grid;
     gap: 10px;
-    grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(13rem, 100%), 1fr));
   }
   .vales-previa {
     display: block;
@@ -394,7 +396,7 @@
   .precario-combo-artigos {
     display: grid;
     gap: 8px;
-    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(min(11rem, 100%), 1fr));
     margin-bottom: 10px;
   }
 }

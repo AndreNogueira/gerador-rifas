@@ -72,4 +72,41 @@ test.describe("telemóvel", () => {
     expect(medidos).toBeGreaterThan(60);
     expect(falhas, falhas.join("\n")).toEqual([]);
   });
+
+  /** Quanto a página passa da largura do ecrã (0 = não há de arrastar para os lados) e o que sai fora. */
+  const transbordo = (page: Page) =>
+    page.evaluate(() => {
+      const largura = document.documentElement.clientWidth;
+      const passa = document.documentElement.scrollWidth - largura;
+      const culpados =
+        passa > 0
+          ? [...document.querySelectorAll<HTMLElement>(".conteudo *, .rodape *")]
+              .filter((e) => e.getBoundingClientRect().right > largura + 0.5)
+              .map(
+                (e) =>
+                  `${e.tagName.toLowerCase()}.${e.className} ${Math.round(e.getBoundingClientRect().right)}`,
+              )
+              .slice(0, 8)
+          : [];
+      return { passa, culpados };
+    });
+
+  for (const rota of ["/criar", "/precario"]) {
+    test(`com a letra a 200 % ${rota} não transborda a 390 px (#288)`, async ({ page }) => {
+      await abrir(page, rota);
+      await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+      await page.evaluate(() => document.fonts.ready);
+      const t = await transbordo(page);
+      expect(t.passa, t.culpados.join("\n")).toBeLessThanOrEqual(0);
+    });
+  }
+
+  for (const rota of ["/privacidade", "/el/precario"]) {
+    test(`${rota} não transborda a 320 px (#288)`, async ({ page }) => {
+      await page.setViewportSize({ width: 320, height: 700 });
+      await abrir(page, rota);
+      const t = await transbordo(page);
+      expect(t.passa, t.culpados.join("\n")).toBeLessThanOrEqual(0);
+    });
+  }
 });
