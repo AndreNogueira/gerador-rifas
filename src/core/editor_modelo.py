@@ -13,7 +13,7 @@ import itertools
 import time
 from dataclasses import asdict, dataclass, field
 
-from . import editor
+from . import editor, i18n, letras
 from .motor import ErroRifas, verificar_pixeis
 
 MAX_HISTORICO = 50
@@ -56,22 +56,34 @@ class El:
         return d
 
 
+def _texto_novo() -> str:
+    """«Texto» na língua em uso, ou em inglês se o PDF não tem letra para ela."""
+    texto = i18n.t("web_editor_texto")
+    return i18n.traduzir("web_editor_texto", "en") if letras.em_falta(texto) else texto
+
+
 def _el(tipo: str, **kw) -> El:
     return El(tipo=tipo, **kw)
 
 
-def modelo_com_talao() -> dict:
-    """A rifa com talão com que o editor começa (a mesma do site): moldura, talão com o número rodado, título, prémios, data e o número principal."""
+def modelo_com_talao(lingua: str | None = None) -> dict:
+    """A rifa com talão com que o editor começa (a mesma do site): moldura, talão com o número rodado, título, prémios, data e o número principal.
+    Os textos vão para o PDF: saem em `lingua` (a que está em uso, se não se disser); em hindi, sem letra no PDF, as traduções estão em inglês."""
+    lg = lingua or i18n.atual()
+
+    def t(chave: str) -> str:
+        return i18n.traduzir(f"web_editor_ex_{chave}", lg)
+
     return {"largura": 535, "altura": 152, "fundo": "#ffffff", "elementos": [
         _el("retangulo", x=2, y=2, w=531, h=148, cor="#fffdf5", contorno="#0f6e73", espessura=2, raio=10).para_dict(),
         _el("retangulo", x=3, y=3, w=60, h=146, cor="#e6f4f1", raio=9).para_dict(),
         _el("linha", x=64, y=8, w=0, h=136, contorno="#0f6e73", espessura=1, tracejado=True).para_dict(),
-        _el("texto", x=84, y=40, texto="TÍTULO DA RIFA", tamanho=21, cor="#0f6e73", negrito=True).para_dict(),
-        _el("texto", x=84, y=56, texto="Associação · Local do evento", tamanho=9, cor="#555555").para_dict(),
-        _el("texto", x=84, y=84, texto="1.º Prémio: …", tamanho=10, cor="#222222").para_dict(),
-        _el("texto", x=84, y=98, texto="2.º Prémio: …", tamanho=10, cor="#222222").para_dict(),
-        _el("texto", x=84, y=138, texto="Sorteio: dd/mm/aaaa", tamanho=10, cor="#0f6e73", negrito=True).para_dict(),
-        _el("texto", x=392, y=54, texto="Nº", tamanho=11, cor="#555555").para_dict(),
+        _el("texto", x=84, y=40, texto=t("titulo"), tamanho=21, cor="#0f6e73", negrito=True).para_dict(),
+        _el("texto", x=84, y=56, texto=t("local"), tamanho=9, cor="#555555").para_dict(),
+        _el("texto", x=84, y=84, texto=t("premio_1"), tamanho=10, cor="#222222").para_dict(),
+        _el("texto", x=84, y=98, texto=t("premio_2"), tamanho=10, cor="#222222").para_dict(),
+        _el("texto", x=84, y=138, texto=t("sorteio"), tamanho=10, cor="#0f6e73", negrito=True).para_dict(),
+        _el("texto", x=392, y=54, texto=t("numero"), tamanho=11, cor="#555555").para_dict(),
         _el("numero", x=412, y=56, tamanho=20, cor="#c2410c", negrito=True, texto=editor.NUMERO).para_dict(),
         _el("numero", x=42, y=112, tamanho=19, cor="#c2410c", negrito=True, texto=editor.NUMERO, rot=90).para_dict(),
     ]}
@@ -161,7 +173,7 @@ class Modelo:
             return None
         cx, cy = round(self.largura / 2), round(self.altura / 2)
         novo = {
-            "texto": lambda: _el("texto", x=cx - 40, y=cy, texto="Texto", tamanho=16),
+            "texto": lambda: _el("texto", x=cx - 40, y=cy, texto=_texto_novo(), tamanho=16),
             "retangulo": lambda: _el("retangulo", x=cx - 40, y=cy - 20, w=80, h=40, cor="#dbeafe", contorno="#1e3a8a", espessura=1.5),
             "linha": lambda: _el("linha", x=cx - 50, y=cy, w=100, h=0, contorno="#555555", espessura=1.5),
             "numero": lambda: _el("numero", x=cx - 30, y=cy, tamanho=20, cor="#c2410c", negrito=True, texto=editor.NUMERO),

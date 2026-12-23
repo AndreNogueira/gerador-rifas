@@ -36,11 +36,11 @@ import { useSessao } from "./sessao";
 
 const CHAVE = "rifas.editor";
 
-function lerDoBrowser(): Desenho {
+function lerDoBrowser(): Desenho | null {
   try {
-    return lerGuardado(localStorage.getItem(CHAVE)) ?? modeloComTalao();
+    return lerGuardado(localStorage.getItem(CHAVE));
   } catch {
-    return modeloComTalao();
+    return null;
   }
 }
 
@@ -116,14 +116,21 @@ function Cor({ valor, aoMudar, rotulo }: { valor: string; aoMudar: (v: string) =
 export function Editor({ partilha = false }: { partilha?: boolean }) {
   const { t } = useI18n();
   const s = useSessao();
+  const modelo = useRef<Desenho | null>(null); // o modelo com que a página abriu: enquanto ninguém lhe mexer, não é um rascunho
   const {
     atual: d,
     definir,
+    substituir,
     desfazer,
     refazer,
     podeDesfazer,
     podeRefazer,
-  } = useHistorico<Desenho>(lerDoBrowser);
+  } = useHistorico<Desenho>(() => {
+    const guardado = lerDoBrowser();
+    if (guardado) return guardado;
+    modelo.current ??= modeloComTalao(t);
+    return modelo.current;
+  });
   const setD = (alterar: (x: Desenho) => Desenho, chave?: string) => definir(alterar, chave);
   const [aviso, setAviso] = useState("");
   const [ligacao, setLigacao] = useState("");
@@ -145,11 +152,23 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
 
   useEffect(() => {
     try {
-      localStorage.setItem(CHAVE, JSON.stringify(d));
+      if (d === modelo.current) localStorage.removeItem(CHAVE);
+      else localStorage.setItem(CHAVE, JSON.stringify(d));
     } catch {
       // sem armazenamento (janela privada): o rascunho só dura esta visita
     }
   }, [d]);
+
+  // outra língua: o modelo em que ninguém mexeu passa a estar nela (um rascunho nunca muda)
+  const tDoModelo = useRef(t);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: só quando a língua muda
+  useEffect(() => {
+    if (tDoModelo.current === t) return;
+    tDoModelo.current = t;
+    if (d !== modelo.current) return;
+    modelo.current = modeloComTalao(t);
+    substituir(modelo.current);
+  }, [t]);
 
   const anterior = useRascunhoAnterior<Desenho>(CHAVE);
   const dAtual = useRef(d); // o que se desenhar enquanto a ligação se abre também conta
@@ -191,7 +210,7 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
         if (!ativo) return;
         if (aberto) {
           const meu = dAtual.current;
-          const mexido = assinatura(meu) !== assinatura(modeloComTalao());
+          const mexido = assinatura(meu) !== assinatura(modeloComTalao(t));
           anterior.guardar(mexido ? meu : null, assinatura(meu), assinatura(aberto));
           definir(() => aberto); // e não `substituir`: «Desfazer» também traz o anterior
           setSel(null);
@@ -235,7 +254,7 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
     try {
       const im = await prepararImagem(f);
       const e: Elemento = {
-        ...novo("imagem", d),
+        ...novo("imagem", d, t),
         dados: im.dados,
         ...tamanhoDaImagem(im.largura, im.altura),
       };
@@ -270,7 +289,7 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
 
   const acrescentar = (tipo: Tipo) => {
     if (d.elementos.length >= LIMITES.elementos) return;
-    const e = novo(tipo, d);
+    const e = novo(tipo, d, t);
     setD((x) => ({ ...x, elementos: [...x.elementos, e] }));
     setSel(e.id);
   };
@@ -462,7 +481,7 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
             type="button"
             className="secundario"
             onClick={() => {
-              setD(() => modeloComTalao());
+              setD(() => modeloComTalao(t));
               setSel(null);
             }}
             data-testid="editor-modelo"

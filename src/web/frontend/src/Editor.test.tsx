@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import { lerGuardado, modeloComTalao, PADRAO_NUMERO, paraEnviar, problemas } from "./editor-modelo";
 import { ProvedorI18n } from "./i18n";
-import { ServidorFalso } from "./servidor-falso";
+import { ServidorFalso, TEXTOS } from "./servidor-falso";
 
 vi.mock("./imagem", () => ({
   prepararImagem: vi.fn(async (f: File) => {
@@ -14,6 +14,7 @@ vi.mock("./imagem", () => ({
 }));
 
 let servidor: ServidorFalso;
+const pt = (chave: string) => TEXTOS.pt?.[chave] ?? chave;
 
 beforeEach(() => {
   localStorage.clear();
@@ -32,7 +33,7 @@ function abrir() {
 
 describe("o desenho (editor-modelo)", () => {
   it("o modelo é uma rifa com talão: o número duas vezes, sem texto que o motor confunda", () => {
-    const d = modeloComTalao();
+    const d = modeloComTalao(pt);
     expect(d.elementos.filter((e) => e.tipo === "numero")).toHaveLength(2);
     expect(problemas(d)).toEqual({ numero: false, digitos: "", elementos: false });
   });
@@ -44,7 +45,7 @@ describe("o desenho (editor-modelo)", () => {
   });
 
   it("paraEnviar tira os ids e o contorno de um retângulo sem espessura", () => {
-    const d = modeloComTalao();
+    const d = modeloComTalao(pt);
     const envio = paraEnviar({
       ...d,
       elementos: d.elementos.slice(0, 1).map((e) => ({ ...e, contorno: "#112233", espessura: 0 })),
@@ -61,7 +62,7 @@ describe("o desenho (editor-modelo)", () => {
         JSON.stringify({ largura: 535, altura: 152, fundo: "#ffffff", elementos: [{ tipo: "foto" }] }),
       ),
     ).toBeNull();
-    const bom = lerGuardado(JSON.stringify(paraEnviar(modeloComTalao())));
+    const bom = lerGuardado(JSON.stringify(paraEnviar(modeloComTalao(pt))));
     expect(bom?.elementos).toHaveLength(11);
   });
 });
@@ -265,7 +266,7 @@ describe("editor v2: histórico, duplicar, ordem, imagem e partilha", () => {
 
   it("abrir um desenho partilhado não perde o que estava a meio: «Voltar ao meu» e «Desfazer» repõem-no", async () => {
     servidor.partilhaEditor = true;
-    const base = paraEnviar(modeloComTalao());
+    const base = paraEnviar(modeloComTalao(pt));
     servidor.partilhados.set("umidvalido1", { ...base, elementos: base.elementos.slice(-3) });
     const abrirLigacao = async () => {
       window.history.pushState({}, "", "/editor?d=umidvalido1");
@@ -291,7 +292,7 @@ describe("editor v2: histórico, duplicar, ordem, imagem e partilha", () => {
 
   it("abre um desenho partilhado a partir do endereço; um endereço que já não existe avisa", async () => {
     servidor.partilhaEditor = true;
-    const base = modeloComTalao();
+    const base = modeloComTalao(pt);
     servidor.partilhados.set("umidvalido1", {
       ...paraEnviar(base),
       elementos: paraEnviar(base)
@@ -314,5 +315,59 @@ describe("editor v2: histórico, duplicar, ordem, imagem e partilha", () => {
       </ProvedorI18n>,
     );
     expect(await screen.findByTestId("editor-aviso")).toHaveTextContent("expirou");
+  });
+});
+
+describe("o modelo na língua do site (issue #336)", () => {
+  const EM_ALEMAO: Record<string, string> = {
+    web_editor_ex_titulo: "TITEL DER TOMBOLA",
+    web_editor_ex_local: "Verein · Veranstaltungsort",
+    web_editor_ex_premio_1: "1. Preis: …",
+    web_editor_ex_premio_2: "2. Preis: …",
+    web_editor_ex_sorteio: "Ziehung: TT.MM.JJJJ",
+    web_editor_ex_numero: "Nr.",
+    web_editor_texto: "Text",
+  };
+  const textos = () =>
+    within(screen.getByTestId("editor-tela"))
+      .getAllByTestId("el-texto")
+      .map((e) => e.textContent);
+  const alemao = Object.values(EM_ALEMAO).slice(0, 6);
+  const tPt = TEXTOS.pt as Record<string, string>;
+  const emPortugues = Object.keys(EM_ALEMAO).map((c) => tPt[c]);
+
+  beforeEach(() => {
+    TEXTOS.de = { ...tPt, ...EM_ALEMAO };
+  });
+  afterEach(() => {
+    delete TEXTOS.de;
+  });
+
+  it("/de/editor abre sem nenhum texto em português, e um texto novo também", async () => {
+    window.history.pushState({}, "", "/de/editor");
+    abrir();
+    await screen.findByTestId("editor-tela");
+    expect(textos()).toEqual(alemao);
+    await userEvent.click(screen.getByTestId("add-texto"));
+    expect(textos().at(-1)).toBe("Text");
+    await userEvent.click(screen.getByTestId("editor-modelo"));
+    expect(textos()).toEqual(alemao);
+  });
+
+  it("um rascunho guardado não muda; o modelo em que ninguém mexeu não fica guardado", async () => {
+    abrir();
+    await screen.findByTestId("editor-tela");
+    expect(textos()).toEqual(emPortugues.slice(0, 6));
+    expect(localStorage.getItem("rifas.editor")).toBeNull();
+    cleanup();
+    window.history.pushState({}, "", "/de/editor");
+    abrir();
+    await screen.findByTestId("editor-tela");
+    expect(textos()).toEqual(alemao);
+    cleanup();
+    localStorage.setItem("rifas.editor", JSON.stringify(modeloComTalao(pt)));
+    abrir();
+    await screen.findByTestId("editor-tela");
+    expect(textos()).toEqual(emPortugues.slice(0, 6));
   });
 });

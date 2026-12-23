@@ -31,6 +31,12 @@ export function useHistorico<T>(inicial: () => T) {
     });
   }, []);
 
+  /** Troca o estado e apaga o histórico (o modelo inicial noutra língua). */
+  const substituir = useCallback((novo: T) => {
+    grupo.current = null;
+    setEstado({ atual: novo, passado: [], futuro: [] });
+  }, []);
+
   const desfazer = useCallback(() => {
     grupo.current = null;
     setEstado((e) => {
@@ -52,6 +58,7 @@ export function useHistorico<T>(inicial: () => T) {
   return {
     atual: estado.atual,
     definir,
+    substituir,
     desfazer,
     refazer,
     podeDesfazer: estado.passado.length > 0,
