@@ -137,7 +137,8 @@ def test_a_pagina_inicial_tem_dados_estruturados_validos(publico):
     for caminho in ("/tutorial", "/video", "/sobre"):                        # so BreadcrumbList + WebPage (issue #219) e os dois nos
         h = publico.get(caminho).text                                        # que a WebPage refere (issue #323): sem outros tipos
         blocos = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h)]
-        assert {n["@type"] for b in blocos for n in b.get("@graph", [b])} <= {"BreadcrumbList", "WebPage", "Organization", "WebSite"}
+        proprios = {"VideoObject"} if caminho == "/video" else set()      # issue #322
+        assert {n["@type"] for b in blocos for n in b.get("@graph", [b])} <= {"BreadcrumbList", "WebPage", "Organization", "WebSite"} | proprios
 
 
 def test_o_tutorial_leva_o_texto_real_de_todos_os_topicos(publico):
