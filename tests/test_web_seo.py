@@ -661,3 +661,33 @@ def test_a_faq_responde_a_como_numerar_no_canva_e_no_word_e_o_guia_liga_la():
             assert f'<h2 id="{id_}">{html.escape(p["pergunta"])}</h2><p>{html.escape(p["resposta"])}</p>' in html_faq
             destino = seo.caminho_na_lingua("/perguntas-frequentes", lg) + f"#{id_}"
             assert f'<a href="{destino}">{html.escape(p["pergunta"])}</a>' in html_guia, (lg, id_)
+
+
+def _duracao_mp4(ficheiro) -> float:
+    """A duração em segundos, lida do átomo `mvhd` (sem ffmpeg)."""
+    dados = ficheiro.read_bytes()
+    i = dados.index(b"mvhd") + 4
+    if dados[i] == 1:
+        escala, total = int.from_bytes(dados[i + 20:i + 24], "big"), int.from_bytes(dados[i + 24:i + 32], "big")
+    else:
+        escala, total = int.from_bytes(dados[i + 12:i + 16], "big"), int.from_bytes(dados[i + 16:i + 20], "big")
+    return total / escala
+
+
+@pytest.mark.parametrize("lg", ["pt", "pt-br", "en", "de"])
+def test_video_tem_videoobject_com_valores_do_proprio_ficheiro(lg):
+    """#322: os campos obrigatórios do `VideoObject`, a capa que existe e a duração que é mesmo a do vídeo."""
+    cabecalho = seo.header(seo.ROTAS["/video"], URL, lg)
+    blocos = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', cabecalho, re.S)]
+    video = next(b for b in blocos if b["@type"] == "VideoObject")
+    lingua = "pt" if lg.startswith("pt") else "en"
+    assert video["name"] and video["description"] and video["inLanguage"] == lingua
+    assert video["thumbnailUrl"] == f"{URL}/capas/tutorial_{lingua}.jpg"
+    assert video["contentUrl"] == f"{URL}/videos/tutorial_{lingua}.mp4"
+    assert re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+00:00", video["uploadDate"])
+    raiz = Path(__file__).resolve().parents[1]
+    assert (raiz / "src/web/frontend/public/capas" / f"tutorial_{lingua}.jpg").is_file()
+    m = re.fullmatch(r"PT(\d+)M(\d+)S", video["duration"])
+    segundos = int(m[1]) * 60 + int(m[2])
+    assert abs(segundos - _duracao_mp4(raiz / "app/assets/video" / f"tutorial_{lingua}.mp4")) < 1
+    assert f"/videos/tutorial_{lingua}.mp4" in seo.ROTAS["/video"].corpo(lg)

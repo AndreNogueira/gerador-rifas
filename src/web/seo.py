@@ -239,8 +239,32 @@ def _body_tutorial(lg: str) -> str:
     )
 
 
+# O vídeo tutorial que o site mostra, por língua do vídeo: (duração ISO 8601, data em que o ficheiro foi publicado). São os valores
+# reais do ficheiro em `app/assets/video` (tests/test_web_seo.py confere a duração): ao regravar, atualizam-se os dois.
+VIDEOS_TUTORIAL = {
+    "pt": ("PT1M32S", "2026-12-17T12:38:17+00:00"),
+    "en": ("PT1M32S", "2026-12-17T12:38:17+00:00"),
+}
+
+
+def _video_lang(lg: str) -> str:
+    """A língua do vídeo que o leitor mostra (a regra de `core.tutorial`): o português para pt e pt-br, o inglês para as outras."""
+    return "pt" if lg in ("pt", "pt-br") else "en"
+
+
+def _video_object(pagina: Pagina, base: str, lg: str) -> dict:
+    """`VideoObject` de `/video`: nome e descrição são os da página, o resto é do próprio ficheiro (#322)."""
+    lingua = _video_lang(lg)
+    duracao, data = VIDEOS_TUTORIAL[lingua]
+    url = _url(base, pagina.caminho, lg)
+    return {"@context": "https://schema.org", "@type": "VideoObject", "name": pagina.titulo(lg).rsplit(" | ", 1)[0],
+            "description": pagina.descricao(lg), "thumbnailUrl": f"{base}/capas/tutorial_{lingua}.jpg", "uploadDate": data,
+            "duration": duracao, "contentUrl": f"{base}/videos/tutorial_{lingua}.mp4", "inLanguage": lingua,
+            "mainEntityOfPage": url}
+
+
 def _body_video(lg: str) -> str:
-    video = "tutorial_pt.mp4" if lg == "pt" else "tutorial_en.mp4"
+    video = f"tutorial_{_video_lang(lg)}.mp4"
     tutorial_html = f'<p><a href="{_escaped_path(lg, "/tutorial")}">{html.escape(_page_name("tut_titulo")(lg))}</a></p>'
     return (
         f"<h1>{html.escape(_page_name('mi_video')(lg))}</h1><p>{html.escape(texto('d_video', lg))}</p>"
@@ -816,6 +840,8 @@ def header(pagina: Pagina, base: str, lg: str = "pt") -> str:
     artigo = _article(pagina, base, lg) if pagina.visivel else None
     if artigo:                                                # Article + Organization (pela mesma @graph, @id) só nos guias «como fazer»
         linhas.append(f'<script type="application/ld+json">{_json_ld({"@context": "https://schema.org", "@graph": [artigo, _organization(base)]})}</script>')
+    if pagina.caminho == "/video" and pagina.visivel:
+        linhas.append(f'<script type="application/ld+json">{_json_ld(_video_object(pagina, base, lg))}</script>')
     if pagina.caminho == "/perguntas-frequentes":             # FAQPage só nesta página (ver _faq_page)
         linhas.append(f'<script type="application/ld+json">{_json_ld(_faq_page(base, lg))}</script>')
     if pagina.caminho in _COM_WEBPAGE and pagina.visivel:   # WebPage minimo (ver _pagina_web): liga "/sobre"/"/tutorial" a Organization/WebSite

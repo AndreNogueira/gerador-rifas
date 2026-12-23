@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { AjudaAbas } from "./AjudaAbas";
 import { api, type Tutorial as TutorialDados } from "./api";
+import { capaDoVideo } from "./capas";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
 import { textoDoErro } from "./rede";
@@ -88,6 +89,7 @@ export function Tutorial() {
                     <video
                       className="video"
                       src={topico.video}
+                      poster={capaDoVideo(topico.video)}
                       controls
                       preload="metadata"
                       aria-label={`${t("tut_ver_video")}: ${topico.titulo}`}
@@ -152,7 +154,14 @@ export function Video() {
       {!dados && !erro && <p aria-busy="true">…</p>}
       {dados &&
         (dados.video ? (
-          <video className="video" src={dados.video} controls preload="metadata" data-testid="video">
+          <video
+            className="video"
+            src={dados.video}
+            poster={capaDoVideo(dados.video)}
+            controls
+            preload="metadata"
+            data-testid="video"
+          >
             <track kind="captions" />
           </video>
         ) : (
