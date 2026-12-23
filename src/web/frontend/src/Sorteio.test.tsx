@@ -77,7 +77,7 @@ describe("página do sorteio (M7)", () => {
   it("avisa o que falta ou não serve, sem sortear", async () => {
     abrir();
     await userEvent.click(await screen.findByTestId("sorteio-sortear"));
-    expect(t("sorteio-erro")).toHaveTextContent("semente pública");
+    expect(t("sorteio-erro")).toHaveTextContent("código público do sorteio");
     await userEvent.type(t("sorteio-semente"), "s");
     await userEvent.clear(t("sorteio-n"));
     await userEvent.type(t("sorteio-n"), "500");
@@ -103,7 +103,33 @@ describe("página do sorteio (M7)", () => {
     await waitFor(() => expect(t("sorteio-semente")).toHaveValue("drand:123:abc123"));
     vi.stubGlobal("fetch", () => Promise.reject(new TypeError("sem rede")));
     await userEvent.click(t("sorteio-drand"));
-    expect(await screen.findByTestId("dialogo-texto")).toHaveTextContent("semente do drand");
+    expect(await screen.findByTestId("dialogo-texto")).toHaveTextContent("código do drand");
+  });
+
+  it("ir buscar o código ao drand é o caminho principal: vem antes do campo, em destaque até haver código (#375)", async () => {
+    abrir();
+    const botao = await screen.findByTestId("sorteio-drand");
+    expect(screen.getByLabelText("Código público do sorteio")).toBe(t("sorteio-semente"));
+    expect(botao.compareDocumentPosition(t("sorteio-semente"))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+    expect(t("sorteio-semente")).toHaveAccessibleDescription(/Um código que ninguém escolhe/);
+    expect(botao).not.toHaveClass("secundario");
+    await userEvent.type(t("sorteio-semente"), "abc");
+    expect(botao).toHaveClass("secundario");
+  });
+
+  it("com vários prémios, cada um vai buscar o seu código ao drand (#375)", async () => {
+    abrir("/sorteio?de=1&ate=100");
+    await userEvent.click(await screen.findByTestId("sorteio-modo-premios"));
+    await userEvent.click(t("sorteio-premio-mais"));
+    const fetchOriginal = globalThis.fetch;
+    vi.stubGlobal("fetch", (url: string, init?: RequestInit) =>
+      url === "https://api.drand.sh/public/latest"
+        ? Promise.resolve(new Response(JSON.stringify({ round: 9, randomness: "ff" }), { status: 200 }))
+        : fetchOriginal(url, init),
+    );
+    await userEvent.click(t("sorteio-premio-1-drand"));
+    await waitFor(() => expect(t("sorteio-premio-1-semente")).toHaveValue("drand:9:ff"));
+    expect(t("sorteio-premio-0-semente")).toHaveValue("");
   });
 
   it("«Copiar ligação» copia o endereço que repete o sorteio", async () => {
@@ -319,7 +345,7 @@ describe("página do sorteio (M7)", () => {
     abrir("/sorteio?de=1&ate=100");
     await userEvent.click(await screen.findByTestId("sorteio-modo-premios"));
     await userEvent.click(t("sorteio-sortear"));
-    expect(t("sorteio-erro")).toHaveTextContent("semente de cada prémio");
+    expect(t("sorteio-erro")).toHaveTextContent("código público de algum prémio");
     expect(screen.queryByTestId("sorteio-resultado")).toBeNull();
   });
 

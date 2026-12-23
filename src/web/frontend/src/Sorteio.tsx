@@ -75,7 +75,7 @@ export function pesquisaDoSorteio(
 }
 
 /**
- * Sorteio verificável (M7): o resultado só depende dos números, de quantos se sorteiam, dos números saltados e da semente pública;
+ * Sorteio verificável (M7): o resultado só depende dos números, de quantos se sorteiam, dos números saltados e do código público (a «semente» do algoritmo);
  * qualquer pessoa repete o sorteio com a ligação. O sorteio em si faz-se todo no browser, sem nada ir ao servidor; só o cartão do
  * vencedor (B11.4, opcional, depois de haver resultado) pede ao servidor o PDF já pronto, com o QR de verificação se houver evento.
  */
@@ -178,13 +178,16 @@ export function Sorteio({ qr }: { qr: boolean }) {
     setC((x) => ({ ...x, [k]: v }));
   };
 
-  const usarDrand = async () => {
+  /** Vai buscar o código ao drand para o campo único ou, com vários prémios, para o do prémio `i`. */
+  const usarDrand = async (i?: number) => {
     try {
       const r = await fetch("https://api.drand.sh/public/latest");
       const d = (await r.json()) as { round?: number; randomness?: string };
       if (!r.ok || typeof d.round !== "number" || typeof d.randomness !== "string")
         throw new Error("resposta inesperada");
-      mudar("s", `drand:${d.round}:${d.randomness}`);
+      const codigo = `drand:${d.round}:${d.randomness}`;
+      if (i === undefined) mudar("s", codigo);
+      else mudarSementePremio(i, codigo);
     } catch {
       aviso(t("web_sorteio_drand_erro"), "aviso");
     }
@@ -230,6 +233,23 @@ export function Sorteio({ qr }: { qr: boolean }) {
       setErroCartao(textoDoErro(x, t));
     }
   };
+
+  // o caminho principal para o código do sorteio: em destaque enquanto o campo está vazio; escrevê-lo à mão fica como alternativa (#375)
+  const botaoDrand = (codigo: string, i?: number) => (
+    <button
+      type="button"
+      className={codigo.trim() ? "secundario" : undefined}
+      onClick={() => void usarDrand(i)}
+      aria-label={
+        i === undefined
+          ? undefined
+          : `${t("web_sorteio_drand")}: ${t("web_sorteio_premio_semente", { n: i + 1 })}`
+      }
+      data-testid={i === undefined ? "sorteio-drand" : `sorteio-premio-${i}-drand`}
+    >
+      {t("web_sorteio_drand")}
+    </button>
+  );
 
   return (
     <div className="pagina">
@@ -285,6 +305,9 @@ export function Sorteio({ qr }: { qr: boolean }) {
           />
           {t("web_sorteio_premios")}
         </label>
+        <p className="suave dica" id="dica-semente">
+          {t("web_sorteio_semente_dica")}
+        </p>
         {modoPremios ? (
           <div className="premios-independentes">
             {sementesPremios.map((semente, i) => (
@@ -297,9 +320,11 @@ export function Sorteio({ qr }: { qr: boolean }) {
                     onChange={(e) => mudarSementePremio(i, e.target.value)}
                     maxLength={MAX_SEMENTE}
                     autoComplete="off"
+                    aria-describedby="dica-semente"
                     data-testid={`sorteio-premio-${i}-semente`}
                   />
                 </label>
+                {botaoDrand(semente, i)}
                 {sementesPremios.length > 1 && (
                   <button
                     type="button"
@@ -334,6 +359,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
           </div>
         ) : (
           <>
+            <div className="botoes">{botaoDrand(c.s)}</div>
             <label>
               {t("web_sorteio_semente")}
               <input
@@ -345,18 +371,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
                 data-testid="sorteio-semente"
               />
             </label>
-            <p className="suave dica" id="dica-semente">
-              {t("web_sorteio_semente_dica")}
-            </p>
             <div className="botoes">
-              <button
-                type="button"
-                className="secundario"
-                onClick={() => void usarDrand()}
-                data-testid="sorteio-drand"
-              >
-                {t("web_sorteio_drand")}
-              </button>
               <button type="button" onClick={() => executar(c)} data-testid="sorteio-sortear">
                 {t("web_sorteio_sortear")}
               </button>

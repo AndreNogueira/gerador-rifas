@@ -137,3 +137,26 @@ def test_a_api_entrega_o_changelog_e_as_paginas_na_lingua_do_pedido(c, lg):
 def test_sem_cabecalho_de_lingua_vale_a_do_browser_e_uma_desconhecida_cai_no_ingles(c):
     assert c.get("/api/pagina/termos", headers={"Accept-Language": "fr-FR,fr;q=0.9"}).json()["titulo"] == "Conditions d'utilisation"
     assert c.get("/api/pagina/termos", headers={"X-Lingua": "xx"}).json()["titulo"] == "Terms of use"
+
+
+# ------------------------------------------------------------------ #375: «código público do sorteio», nunca «semente»
+# a palavra técnica (a «semente» do algoritmo) em cada língua, que não pode voltar aos textos do sorteio
+_SEMENTE = {"pt": "sement", "pt-br": "sement", "en": "seed", "es": "semilla", "fr": "graine", "de": "startwert", "it": "seme ", "nl": "seed", "pl": "ziarn",
+            "sv": "frö", "cs": "zárod", "ro": "sămân", "el": "σπόρ", "ru": "зерн", "tr": "tohum", "zh": "种子", "ja": "シード", "ko": "시드", "hi": "सीड",
+            "ca": "llavor", "uk": "зерн", "id": "benih", "vi": "hạt giống"}
+
+
+@pytest.mark.parametrize("lingua", list(i18n.TEXTOS))
+def test_o_sorteio_diz_sempre_codigo_publico_e_nunca_semente(lingua):
+    """Rótulo, ajuda, erros, FAQ, guia e tutorial com o mesmo nome; e o guia cita o rótulo e o botão da página tal como lá estão."""
+    from web import faq, guias
+    textos = i18n.TEXTOS[lingua]
+    guia = guias.DADOS["sorteio"][lingua]
+    corpo_guia = " ".join([guia["intro"], *(f"{a} {b}" for a, b in guia["passos"]), *guia["dicas"]])
+    chaves = [k for k in textos if k.startswith("web_sorteio")] + ["tut_f_sorteio_b", "tut_f_premios_b"]
+    tudo = [textos[k] for k in chaves] + [corpo_guia] + [f"{q} {r}" for q, r in faq.DADOS[lingua] if "drand" in r]
+    assert len(tudo) == len(chaves) + 2
+    for texto in tudo:
+        assert _SEMENTE[lingua] not in texto.lower(), texto
+    assert textos["web_sorteio_drand"] in corpo_guia
+    assert textos["web_sorteio_premios"] in textos["tut_f_premios_b"]
