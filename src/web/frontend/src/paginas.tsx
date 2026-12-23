@@ -49,15 +49,13 @@ export function Tutorial() {
     ? Math.min(Math.max(Number.isFinite(pedido) ? pedido : 0, 0), topicos.length - 1)
     : 0;
   const ir = (i: number) => navegar(`/tutorial?p=${i}`, true);
-  const topico = topicos[atual];
-
   return (
     <div className="pagina">
       <AjudaAbas />
       <h1>{t("tut_titulo")}</h1>
       {erro && <p role="alert">{erro}</p>}
       {!dados && !erro && <p aria-busy="true">…</p>}
-      {topico && (
+      {topicos.length > 0 && (
         <div className="tutorial">
           <nav className="topicos" aria-label={t("tut_titulo")} data-testid="topicos">
             {topicos.map((p, i) => (
@@ -73,55 +71,68 @@ export function Tutorial() {
               </button>
             ))}
           </nav>
-          <article className="cartao" data-testid="topico">
-            <h2>{topico.titulo}</h2>
-            <p className="texto-longo">{topico.texto}</p>
-            {topico.video && (
-              <video
-                className="video"
-                src={topico.video}
-                controls
-                preload="metadata"
-                aria-label={`${t("tut_ver_video")}: ${topico.titulo}`}
-                data-testid="video-topico"
-              >
-                <track kind="captions" />
-              </video>
-            )}
-            {topico.imagens.map((img) => (
-              <img
-                key={img.url}
-                src={img.url}
-                alt={topico.titulo}
-                loading="lazy"
-                className="imagem-tutorial"
-                style={img.largura ? { width: `min(100%, ${img.largura}px)` } : undefined}
-              />
-            ))}
-            <div className="botoes">
-              <button
-                type="button"
-                className="secundario"
-                disabled={atual === 0}
-                onClick={() => ir(atual - 1)}
-              >
-                <Icone nome="anterior" />
-                {t("tut_ant")}
-              </button>
-              <button
-                type="button"
-                className="secundario"
-                disabled={atual >= topicos.length - 1}
-                onClick={() => ir(atual + 1)}
-              >
-                {t("tut_seg")}
-                <Icone nome="seguinte" />
-              </button>
-              <span className="suave">
-                {atual + 1} / {topicos.length}
-              </span>
-            </div>
-          </article>
+          {/* todos os tópicos ficam na página (motores de pesquisa e Ctrl+F veem o mesmo que o HTML do servidor); só o
+              escolhido está à vista, e só ele carrega o vídeo e as imagens (#320) */}
+          {topicos.map((topico, i) => (
+            <article
+              key={topico.menu}
+              className="cartao"
+              hidden={i !== atual}
+              data-testid={i === atual ? "topico" : undefined}
+            >
+              <h2>{topico.titulo}</h2>
+              <p className="texto-longo">{topico.texto}</p>
+              {i === atual && (
+                <>
+                  {topico.video && (
+                    <video
+                      className="video"
+                      src={topico.video}
+                      controls
+                      preload="metadata"
+                      aria-label={`${t("tut_ver_video")}: ${topico.titulo}`}
+                      data-testid="video-topico"
+                    >
+                      <track kind="captions" />
+                    </video>
+                  )}
+                  {topico.imagens.map((img) => (
+                    <img
+                      key={img.url}
+                      src={img.url}
+                      alt={topico.titulo}
+                      loading="lazy"
+                      className="imagem-tutorial"
+                      style={img.largura ? { width: `min(100%, ${img.largura}px)` } : undefined}
+                    />
+                  ))}
+                  <div className="botoes">
+                    <button
+                      type="button"
+                      className="secundario"
+                      disabled={atual === 0}
+                      onClick={() => ir(atual - 1)}
+                    >
+                      <Icone nome="anterior" />
+                      {t("tut_ant")}
+                    </button>
+                    <button
+                      type="button"
+                      className="secundario"
+                      disabled={atual >= topicos.length - 1}
+                      onClick={() => ir(atual + 1)}
+                    >
+                      {t("tut_seg")}
+                      <Icone nome="seguinte" />
+                    </button>
+                    <span className="suave">
+                      {atual + 1} / {topicos.length}
+                    </span>
+                  </div>
+                </>
+              )}
+            </article>
+          ))}
         </div>
       )}
       <Back />

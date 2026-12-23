@@ -89,6 +89,10 @@
   gap: 18px;
   grid-template-columns: minmax(0, 18rem) minmax(0, 1fr);
   align-items: start;
+
+  > article[hidden] {
+    display: none; // o `.cartao` é uma grelha, que ganharia ao atributo `hidden`
+  }
 }
 @media (max-width: 800px) {
   .tutorial {

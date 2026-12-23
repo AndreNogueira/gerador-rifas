@@ -33,4 +33,18 @@ describe("tutorial", () => {
     await userEvent.click(screen.getByRole("button", { name: /Anterior|tut_ant/ }));
     expect(screen.queryByTestId("video-topico")).toBeNull();
   });
+
+  it("todos os tópicos ficam na página, só o escolhido à vista, e só ele carrega o vídeo (#320)", async () => {
+    abrir("/tutorial?p=1");
+    await screen.findByTestId("topico");
+    const artigos = document.querySelectorAll(".tutorial > article");
+    expect(artigos.length).toBe(screen.getByTestId("topicos").querySelectorAll("button").length);
+    for (const a of artigos) {
+      expect(a.querySelector("h2")?.textContent).toBeTruthy();
+      expect(a.querySelector("p")?.textContent).toBeTruthy();
+    }
+    expect([...artigos].filter((a) => !(a as HTMLElement).hidden)).toHaveLength(1);
+    expect(document.querySelectorAll(".tutorial video")).toHaveLength(1);
+    expect(document.querySelectorAll(".tutorial article[hidden] :is(video, img)")).toHaveLength(0);
+  });
 });
