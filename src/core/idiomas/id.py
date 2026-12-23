@@ -311,6 +311,8 @@ T = {
     "web_comofazer_intro": "Panduan langkah demi langkah untuk mengadakan undian Anda, dari tiket bernomor hingga tanggal pengundian. Pilih yang Anda cari.",
     "web_guias_outros": "Panduan lainnya",
     "web_guia_todos": "Semua panduan",
+    "web_guia_por": "Oleh {nome}",
+    "web_guia_atualizado": "Diperbarui {data}",
     "web_glossario": "Glosarium",
     "web_faq": "Pertanyaan umum",
     "web_inicio_modelo": "Templat Anda tidak pernah disimpan: hanya dipakai dalam sesi sementara untuk membuat tiket, lalu dihapus dari server.",

@@ -6,9 +6,10 @@ import { textoDoErro } from "./rede";
 import { Ligacao } from "./rota";
 
 /** Os guias «como fazer» na língua escolhida (o servidor devolve o título e o resumo de cada um; o mesmo que põe no HTML estático). */
-export function useGuias(): { guias: GuiaNaLista[] | null; erro: string } {
+export function useGuias(): { guias: GuiaNaLista[] | null; fraseLimite: string; erro: string } {
   const { lingua, t } = useI18n();
   const [guias, setGuias] = useState<GuiaNaLista[] | null>(null);
+  const [fraseLimite, setFraseLimite] = useState("");
   const [erro, setErro] = useState("");
   // biome-ignore lint/correctness/useExhaustiveDependencies: a lista pede-se de novo quando a língua muda
   useEffect(() => {
@@ -17,13 +18,17 @@ export function useGuias(): { guias: GuiaNaLista[] | null; erro: string } {
     setErro("");
     api
       .guias()
-      .then((d) => ativo && setGuias(d.guias))
+      .then((d) => {
+        if (!ativo) return;
+        setGuias(d.guias);
+        setFraseLimite(d.frase_limite ?? "");
+      })
       .catch((e: unknown) => ativo && setErro(textoDoErro(e, t)));
     return () => {
       ativo = false;
     };
   }, [lingua]);
-  return { guias, erro };
+  return { guias, fraseLimite, erro };
 }
 
 export function ListaDeGuias({ guias }: { guias: GuiaNaLista[] }) {
@@ -44,7 +49,7 @@ export function ListaDeGuias({ guias }: { guias: GuiaNaLista[] }) {
 /** `/como-fazer`: a página que lista todos os guias (a porta de entrada para quem procura «como fazer uma rifa»). */
 export function IndiceGuias() {
   const { t } = useI18n();
-  const { guias, erro } = useGuias();
+  const { guias, fraseLimite, erro } = useGuias();
   useEffect(() => {
     document.title = `${t("web_comofazer_titulo")} | ${t("app_nome")}`;
   }, [t]);
@@ -57,6 +62,7 @@ export function IndiceGuias() {
         {erro && <p role="alert">{erro}</p>}
         {!guias && !erro && <p aria-busy="true">…</p>}
         {guias && <ListaDeGuias guias={guias} />}
+        {fraseLimite && <p>{fraseLimite}</p>}
         <p className="guia-ligacoes">
           <Ligacao para="/" className="botao" data-testid="indice-gerador">
             {t("app_nome")}

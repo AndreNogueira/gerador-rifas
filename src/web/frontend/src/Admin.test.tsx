@@ -342,6 +342,20 @@ describe("painel de administração", () => {
     expect(screen.getByTestId("admin-openapi")).toHaveAttribute("href", "/api/v1/openapi.json");
   });
 
+  it("avisa quando o site está fora dos motores de pesquisa (SEM_INDICE) e não diz nada sem a variável", async () => {
+    ESTADO = { ...ESTADO_INICIAL, sem_indice: true };
+    const { unmount } = render(<Admin />);
+    await userEvent.type(await screen.findByTestId("admin-token"), palavraCerta);
+    await userEvent.click(screen.getByTestId("admin-entrar"));
+    await screen.findByRole("heading", { name: "Agora" });
+    expect(screen.getByTestId("admin-sem-indice")).toHaveTextContent(/fora dos motores de pesquisa/);
+    unmount();
+    ESTADO = ESTADO_INICIAL;
+    render(<Admin />);
+    await screen.findByRole("heading", { name: "Agora" });
+    expect(screen.queryByTestId("admin-sem-indice")).not.toBeInTheDocument();
+  });
+
   it("com a base Postgres a funcionar diz que as métricas sobrevivem; se ela falhar, avisa", async () => {
     ESTADO = {
       ...ESTADO_INICIAL,

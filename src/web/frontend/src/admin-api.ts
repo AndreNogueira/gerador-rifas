@@ -27,6 +27,8 @@ export interface Estado {
   arranque: number;
   dados_desde: number;
   dados_efemeros: boolean;
+  /** O site está fora dos motores de pesquisa (`SEM_INDICE`, só no staging). */
+  sem_indice?: boolean;
   base_de_dados: { tipo: "sqlite" | "postgres"; erro: boolean; intervalo_min: number };
   sistema: Sistema;
   limites: Record<string, number | string>;

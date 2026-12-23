@@ -311,6 +311,8 @@ T = {
     "web_comofazer_intro": "Hướng dẫn từng bước để tổ chức bốc thăm, từ vé đánh số đến ngày bốc thăm. Hãy chọn nội dung bạn cần.",
     "web_guias_outros": "Hướng dẫn khác",
     "web_guia_todos": "Tất cả hướng dẫn",
+    "web_guia_por": "Bởi {nome}",
+    "web_guia_atualizado": "Cập nhật {data}",
     "web_glossario": "Thuật ngữ",
     "web_faq": "Câu hỏi thường gặp",
     "web_inicio_modelo": "Mẫu của bạn không bao giờ được lưu: nó chỉ được dùng trong một phiên tạm thời để tạo vé, rồi bị xóa khỏi máy chủ.",

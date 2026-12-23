@@ -33,3 +33,6 @@ services:
       # Sem anti-sono de proposito: o staging pode adormecer aos 15 min sem problema (poupa as 750 h/mes gratuitas).
       - key: KEEPALIVE
         value: "0"
+      # O staging e uma copia do site publico: fica fora dos motores de pesquisa (noindex em tudo, sem IndexNow). NUNCA na producao.
+      - key: SEM_INDICE
+        value: "1"

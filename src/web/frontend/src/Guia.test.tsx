@@ -73,3 +73,25 @@ describe("guias «como fazer»", () => {
     expect(within(guia).queryByTestId("guia-gerador")).not.toBeInTheDocument();
   });
 });
+
+describe("autoria, data e resumo dos guias (issue #319)", () => {
+  it("mostra «Por …» e a data dos dados estruturados, e o resumo só no guia das escolas", async () => {
+    const servidor = new ServidorFalso();
+    servidor.responsavel = "Ana Silva";
+    servidor.instalar();
+    abrir("/rifas-para-escolas");
+    const guia = await screen.findByTestId("guia-escolas");
+    expect(await within(guia).findByTestId("guia-autor")).toHaveTextContent("Por Ana Silva");
+    expect(within(guia).getByTestId("guia-data")).toHaveAttribute("datetime", "2026-11-27");
+    expect(within(guia).getByTestId("guia-data")).toHaveTextContent(/Atualizado em 27 de novembro de 2026/);
+    expect(within(guia).getByTestId("guia-resumo")).toHaveTextContent("Passo 1 · Passo 2");
+  });
+
+  it("sem responsável configurado não há autor, e os outros guias não têm resumo", async () => {
+    abrir("/rifas-para-clubes");
+    const guia = await screen.findByTestId("guia-clubes");
+    expect(await within(guia).findByTestId("guia-data")).toBeInTheDocument();
+    expect(within(guia).queryByTestId("guia-autor")).not.toBeInTheDocument();
+    expect(within(guia).queryByTestId("guia-resumo")).not.toBeInTheDocument();
+  });
+});

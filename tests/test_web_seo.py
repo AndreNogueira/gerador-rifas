@@ -132,10 +132,10 @@ def test_a_pagina_inicial_tem_dados_estruturados_validos(publico):
     assert site["@id"] == f"{URL}/#website" and site["publisher"] == {"@id": f"{URL}/#organizacao"}
     for caminho in ("/sorteio", "/editor", "/termos", "/privacidade", "/contacto", "/changelog"):
         assert "ld+json" not in publico.get(caminho).text
-    for caminho in ("/tutorial", "/video", "/sobre"):                        # so BreadcrumbList + WebPage (issue #219): sem outros tipos
-        h = publico.get(caminho).text
+    for caminho in ("/tutorial", "/video", "/sobre"):                        # so BreadcrumbList + WebPage (issue #219) e os dois nos
+        h = publico.get(caminho).text                                        # que a WebPage refere (issue #323): sem outros tipos
         blocos = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h)]
-        assert {b["@type"] for b in blocos} <= {"BreadcrumbList", "WebPage"}
+        assert {n["@type"] for b in blocos for n in b.get("@graph", [b])} <= {"BreadcrumbList", "WebPage", "Organization", "WebSite"}
 
 
 def test_o_tutorial_leva_o_texto_real_de_todos_os_topicos(publico):
@@ -213,6 +213,14 @@ def test_agents_md(publico):
     r = publico.get("/agents.md")
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/plain")
     assert f"{URL}/api/v1/docs" in r.text and "X-API-Key" in r.text and "429" in r.text
+    # issues #321: o contacto, o pedido de chave, os tipos aceites, a galeria e a relacao com o robots.txt
+    assert f"{URL}/contacto" in r.text and "/sobre" not in r.text and "gallery" not in r.text.lower()
+    assert f"POST {URL}/api/v1/signup" in r.text and "no self-serve" not in r.text
+    assert f"POST {URL}/api/v1/signup/claim" in r.text and "claim_secret" in r.text and "not returned by the API" not in r.text
+    linhas = r.text.splitlines()
+    assert next(x for x in linhas if "<id>/template" in x).endswith("(binary PDF only)")
+    assert "PDF" in next(x for x in linhas if "<id>/digits" in x)
+    assert "crawlers" in r.text and "does not forbid calls made with an API key" in r.text
 
 
 def test_rotas_desconhecidas_sao_404_a_serio_e_nao_se_indexam(publico):
@@ -424,3 +432,123 @@ def test_a_api_dos_guias_devolve_titulo_e_resumo_na_lingua(cliente):
     assert [g["nome"] for g in pt] == ["escolas", "associacoes", "clubes", "bombeiros", "festas", "igrejas", "numerar", "sorteio", "quantos", "precario", "exemplo", "comparacao"] and pt[0]["caminho"] == "/rifas-para-escolas"
     assert pt[0]["titulo"] == "Como fazer uma rifa para a escola" and pt[0]["resumo"].endswith(".") and len(pt[0]["resumo"]) <= 175
     assert cliente.get("/api/guias", headers={"X-Lingua": "en"}).json()["guias"][0]["titulo"] == "How to run a raffle for your school"
+
+
+def test_o_titulo_pt_br_das_festas_fala_da_mesma_festa_que_o_h1(publico):
+    """Issue #316: o título prometia «festa junina» e a página fala da festa de bairro."""
+    pt_br = publico.get("/pt-br/rifas-para-festas").text
+    titulo = re.search(r"<title>([^<]+)</title>", pt_br).group(1)
+    h1 = re.search(r"<h1>([^<]+)</h1>", pt_br).group(1)
+    assert "junina" not in pt_br.lower() and "bairro" in titulo and "bairro" in h1
+    assert titulo != re.search(r"<title>([^<]+)</title>", publico.get("/rifas-para-festas").text).group(1)        # issue #220
+
+
+def _o_robo_pode(robots: str, caminho: str) -> bool:
+    """RFC 9309: de entre as regras cujo prefixo casa, ganha a mais comprida; em empate, `Allow`."""
+    regras = [l.split(": ", 1) for l in robots.splitlines() if l.startswith(("Allow: ", "Disallow: "))]
+    casam = [(len(prefixo), tipo == "Allow") for tipo, prefixo in regras if caminho.startswith(prefixo)]
+    return max(casam)[1] if casam else True
+
+
+def test_robots_txt_abre_o_que_as_paginas_pedem_para_se_desenhar_e_nada_de_sessoes(publico):
+    """Issue #317: sem estes pedidos o `/precario`, o `/tutorial` e os textos legais ficavam vazios para quem respeita o robots.txt."""
+    robots = publico.get("/robots.txt").text
+    for caminho in ("/api/tutorial", "/api/tutorial/recorte/pt/vazio/topo.png", "/api/pagina/termos", "/api/changelog",
+                    "/api/precario/catalogo?mes=12", "/api/cartaz/catalogo", "/api/titulo-inicial", "/api/publico", "/api/linguas",
+                    "/api/textos/pt", "/api/guia/escolas", "/api/guias", "/api/glossario", "/api/faq"):
+        assert _o_robo_pode(robots, caminho), caminho
+    for caminho in ("/api/sessoes", "/api/sessoes/abc", "/api/sessoes/abc/previa.pdf", "/api/admin/estado", "/api/admin/entrar",
+                    "/api/precario/previa.png", "/api/precario/pdf", "/api/precario/partilha/abc", "/api/cartaz/previa.png",
+                    "/api/galeria/previa.png", "/api/vales/previa.png", "/api/comentarios", "/api/guardados/codigo/abc", "/admin", "/v/abc"):
+        assert not _o_robo_pode(robots, caminho), caminho
+
+
+# ------------------------------------------------------------------ issue #319: o que o PR #184 mudou nos guias e no /sobre
+def test_os_guias_mostram_o_autor_e_a_data_dos_dados_estruturados(publico, monkeypatch):
+    monkeypatch.setenv("RESPONSAVEL", "Ana Silva")
+    for nome in guias.CAMINHOS:
+        for prefixo, lg in (("", "pt"), ("/de", "de")):
+            h = publico.get(f"{prefixo}{guias.CAMINHOS[nome]}").text
+            artigo = next(n for n in _grafo(h)["@graph"] if n["@type"] == "Article")
+            corpo = h.split('<div id="raiz">')[1]
+            data = artigo["dateModified"]
+            assert f'<time datetime="{data}">{i18n.traduzir("web_guia_atualizado", lg, data=data)}</time>' in corpo, (nome, lg)
+            assert i18n.traduzir("web_guia_por", lg, nome=artigo["author"]["name"]) in corpo, (nome, lg)
+            api = publico.get(f"/api/guia/{nome}", headers={"X-Lingua": lg}).json()
+            assert api["data_modificacao"] == data, (nome, lg)
+
+
+def test_sem_responsavel_o_guia_mostra_a_data_mas_nao_o_autor(publico, monkeypatch):
+    monkeypatch.delenv("RESPONSAVEL", raising=False)
+    corpo = publico.get("/rifas-para-escolas").text.split('<div id="raiz">')[1]
+    assert "<time datetime=" in corpo and ">Por " not in corpo
+
+
+def test_o_guia_das_escolas_tem_resumo_e_o_limite_aparece_em_todas_as_linguas(publico):
+    for lg in i18n.LINGUAS:
+        prefixo = "" if lg == "pt" else f"/{lg}"
+        frase = seo.limit_sentence(lg)
+        assert frase and len(frase) < 450 and re.search(r"30[\s,.]?000|3万|3만", frase), (lg, frase)
+        g = guias.guia("escolas", lg)
+        escolas = publico.get(f"{prefixo}/rifas-para-escolas").text
+        assert seo.html.escape(" · ".join(p["titulo"] for p in g["passos"])) in escolas, lg
+        for caminho in ("/rifas-para-escolas", "/rifas-para-associacoes", "/como-fazer"):
+            assert seo.html.escape(frase) in publico.get(f"{prefixo}{caminho}").text, (lg, caminho)
+        assert seo.html.escape(frase) not in publico.get(f"{prefixo}/rifas-para-clubes").text, lg
+        assert publico.get("/api/guia/escolas", headers={"X-Lingua": lg}).json()["frase_limite"] == frase
+        assert publico.get("/api/guia/clubes", headers={"X-Lingua": lg}).json()["frase_limite"] == ""
+        assert publico.get("/api/guias", headers={"X-Lingua": lg}).json()["frase_limite"] == frase
+
+
+def test_o_titulo_do_sobre_diz_que_e_gratuito_e_privado_onde_o_nome_era_curto(publico):
+    for prefixo, clausula in (("", "Gratuito e privado"), ("/en", "Free and private"), ("/de", "Kostenlos und privat")):
+        titulo = re.search(r"<title>([^<]+)</title>", publico.get(f"{prefixo}/sobre").text).group(1)
+        assert clausula in titulo, titulo
+    assert "Kostenlos und privat</a>" in publico.get("/de/criar").text
+
+
+def test_ha_um_so_site_e_nenhuma_referencia_fica_por_resolver(publico):
+    """Issue #323: cada `@id` tem o mesmo `name` e `url` em todas as páginas e línguas, e tudo o que se refere está na própria página."""
+    vistos: dict[str, tuple] = {}
+
+    def nos(valor):
+        if isinstance(valor, dict):
+            yield valor
+            for v in valor.values():
+                yield from nos(v)
+        elif isinstance(valor, list):
+            for v in valor:
+                yield from nos(v)
+
+    paginas = 0
+    for caminho in seo.ROTAS:
+        for lg in i18n.LINGUAS:
+            html = publico.get(seo.caminho_na_lingua(caminho, lg)).text
+            paginas += 1
+            todos = [n for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html) for n in nos(json.loads(x))]
+            definidos = {n["@id"] for n in todos if "@id" in n and len(n) > 1}
+            referidos = {n["@id"] for n in todos if set(n) == {"@id"}}
+            assert referidos <= definidos, (caminho, lg, referidos - definidos)
+            for n in todos:
+                if "@id" in n and len(n) > 1:
+                    identidade = (n.get("name"), n.get("url"))
+                    assert vistos.setdefault(n["@id"], identidade) == identidade, (caminho, lg, n["@id"])
+    assert paginas == len(seo.ROTAS) * len(i18n.LINGUAS)
+    assert vistos[f"{URL}/#website"] == ("Gerador de Rifas", f"{URL}/")
+    assert f'"alternateName":"{i18n.traduzir("app_nome", "en")}"' in publico.get("/en/sobre").text
+
+
+def test_o_pedido_de_chave_do_agents_md_e_o_que_as_rotas_fazem(publico):
+    """Segue o `agents.md`: os endereços que ele dá existem na API v1 e o pedido de chave comporta-se como lá se diz."""
+    texto = publico.get("/agents.md").text
+    rotas = publico.get("/api/v1/openapi.json").json()["paths"]
+    for caminho in ("/signup", "/signup/claim"):
+        assert f"POST {URL}/api/v1{caminho}`" in texto and "post" in rotas[caminho], caminho
+    pedido = publico.post("/api/v1/signup", json={"name": "agente"})
+    assert pedido.status_code == 201
+    segredo = {"claim_secret": pedido.json()["claim_secret"]}
+    assert publico.post("/api/v1/signup/claim", json=segredo).status_code == 202          # «answers 202 while the request waits»
+    publico.app.state.servico.chaves.aprovar_pedido(pedido.json()["id"])                    # «the site owner reviews by hand»
+    dada = publico.post("/api/v1/signup/claim", json=segredo)
+    assert dada.status_code == 200 and dada.json()["api_key"].startswith("rk_")           # «returns the key a single time»
+    assert publico.post("/api/v1/signup/claim", json=segredo).status_code == 404

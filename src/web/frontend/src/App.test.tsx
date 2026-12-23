@@ -141,9 +141,9 @@ describe("sessão", () => {
       ),
     );
     abrir();
-    expect(await screen.findByTestId("dialogo-texto")).toHaveTextContent("Sem ligação ao servidor.");
-    await userEvent.click(t("dialogo-ok"));
-    await waitFor(() => expect(screen.queryByTestId("dialogo-texto")).not.toBeInTheDocument());
+    // ao entrar ninguém pediu nada: o motivo vê-se no passo 1, sem janela (issue #317)
+    expect(await screen.findByTestId("sessao-por-abrir")).toHaveTextContent("Sem ligação ao servidor.");
+    expect(screen.queryByTestId("dialogo-texto")).not.toBeInTheDocument();
     // ainda sem rede: escolher um ficheiro mostra o erro habitual (antes não acontecia nada)
     await userEvent.upload(await screen.findByTestId("upload-template"), ficheiro("a.pdf"));
     expect(await screen.findByTestId("dialogo-texto")).toHaveTextContent("Sem ligação ao servidor.");
@@ -153,6 +153,7 @@ describe("sessão", () => {
     await waitFor(() => expect(t("estado-template")).toHaveTextContent("5 bilhetes"));
     expect(servidor.chamadas("POST", /\/api\/sessoes$/)).toHaveLength(1);
     expect(screen.queryByTestId("dialogo-texto")).not.toBeInTheDocument();
+    expect(screen.queryByTestId("sessao-por-abrir")).not.toBeInTheDocument();
   });
 
   it("duas ações seguidas sem sessão partilham o mesmo pedido: só se cria uma (issue #301)", async () => {

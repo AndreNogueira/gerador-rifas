@@ -223,6 +223,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_comofazer_intro: "Guias passo a passo para organizar a sua rifa.",
     web_guias_outros: "Outros guias",
     web_guia_todos: "Todos os guias",
+    web_guia_por: "Por {nome}",
+    web_guia_atualizado: "Atualizado em {data}",
     web_faq: "Perguntas frequentes",
     web_inicio_modelo:
       "O seu modelo nunca fica guardado: só é usado numa sessão temporária para gerar as rifas e depois é apagado do servidor.",
@@ -880,6 +882,8 @@ export class ServidorFalso {
         passos: [1, 2, 3, 4, 5].map((n) => ({ titulo: `Passo ${n}`, texto: `O texto do passo ${n}.` })),
         dicas: ["Dica 1", "Dica 2", "Dica 3"],
         fim: "O serviço é gratuito.",
+        data_modificacao: "2026-11-27",
+        frase_limite: "",
       });
     }
     if (url === "/api/glossario")

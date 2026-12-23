@@ -352,6 +352,13 @@ export function Admin() {
             Sair
           </button>
         </div>
+        {estado.sem_indice && (
+          <p className="aviso-efemero" role="alert" data-testid="admin-sem-indice">
+            <b>Este site está fora dos motores de pesquisa</b> (variável <code>SEM_INDICE</code> ligada):
+            todas as páginas levam <code>noindex</code> e o IndexNow está desligado. Só deve estar assim no
+            staging; no site público, apague a variável.
+          </p>
+        )}
         {estado.dados_efemeros && (
           <p className="aviso-efemero" role="note">
             <b>Os dados são temporários.</b> O plano gratuito do Render apaga o disco quando o serviço

@@ -168,6 +168,7 @@ def estado(request: Request, serv: Servico = Depends(service), papel: str = Depe
         "arranque": serv.metricas.arranque,
         "dados_desde": serv.metricas.dados_desde(),
         "dados_efemeros": config.metricas_efemeras() and not serv.metricas.persistente,
+        "sem_indice": config.sem_indexacao(),
         "base_de_dados": serv.metricas.estado_bd(),
         "sistema": atual,
         "limites": {"max_sessoes": serv.sessoes.maximo, "max_numeros": config.max_numeros(), "max_upload_mb": config.limite_upload_mb(),

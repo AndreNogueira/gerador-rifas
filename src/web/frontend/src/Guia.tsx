@@ -1,10 +1,14 @@
 import { useEffect, useState } from "react";
 import { api, type GuiaDeTexto } from "./api";
+import { formatarData } from "./dataSorteio";
 import { OutrosGuias } from "./IndiceGuias";
 import { useI18n } from "./i18n";
 import { Back } from "./paginas";
 import { textoDoErro } from "./rede";
 import { Ligacao } from "./rota";
+
+/** Guias com um resumo de uma linha sob o título, feito com os títulos dos passos (o mesmo que o servidor põe no HTML). */
+const COM_RESUMO = new Set(["escolas"]);
 
 /** Os caminhos dos guias «como fazer» (`web/guias`): o nome na API e o URL (o servidor tem a mesma tabela em `guias.CAMINHOS`). */
 export const GUIAS: Record<string, string> = {
@@ -35,7 +39,7 @@ const FERRAMENTA_DO_GUIA: Record<string, { caminho: string; chave: string }> = {
  * «Como fazer uma rifa para a escola / a associação»: texto escrito (título, introdução, 5 passos e 3 dicas) na língua escolhida, que o servidor
  * também põe no HTML estático para os motores de pesquisa, e ligações para o gerador, o editor e o tutorial.
  */
-export function Guia({ nome }: { nome: string }) {
+export function Guia({ nome, responsavel }: { nome: string; responsavel: string }) {
   const { lingua, t } = useI18n();
   const [guia, setGuia] = useState<GuiaDeTexto | null>(null);
   const [erro, setErro] = useState("");
@@ -63,6 +67,28 @@ export function Guia({ nome }: { nome: string }) {
         {!guia && !erro && <p aria-busy="true">…</p>}
         {guia && (
           <>
+            <p className="suave guia-meta">
+              {responsavel && (
+                <>
+                  <Ligacao para="/sobre" data-testid="guia-autor">
+                    {t("web_guia_por", { nome: responsavel })}
+                  </Ligacao>
+                  {guia.data_modificacao && " · "}
+                </>
+              )}
+              {guia.data_modificacao && (
+                <time dateTime={guia.data_modificacao} data-testid="guia-data">
+                  {t("web_guia_atualizado", {
+                    data: formatarData(guia.data_modificacao, "longo", lingua),
+                  })}
+                </time>
+              )}
+            </p>
+            {COM_RESUMO.has(nome) && (
+              <p className="suave" data-testid="guia-resumo">
+                {guia.passos.map((p) => p.titulo).join(" · ")}
+              </p>
+            )}
             <p className="texto-longo">{guia.intro}</p>
             <ol className="guia-passos">
               {guia.passos.map((p) => (
@@ -78,6 +104,7 @@ export function Guia({ nome }: { nome: string }) {
               ))}
             </ul>
             <p>{guia.fim}</p>
+            {guia.frase_limite && <p>{guia.frase_limite}</p>}
             <p className="guia-ligacoes">
               {(() => {
                 const ferramenta = FERRAMENTA_DO_GUIA[nome];

@@ -179,6 +179,7 @@ class GuiaNaLista(BaseModel):
 
 class ListaGuias(BaseModel):
     guias: list[GuiaNaLista]
+    frase_limite: str = ""     # o limite de 30 000 números (a frase de «/sobre»), no fim do índice
 
 
 class GuiaTexto(BaseModel):
@@ -187,6 +188,8 @@ class GuiaTexto(BaseModel):
     passos: list[PassoGuia]
     dicas: list[str]
     fim: str
+    data_modificacao: str = ""  # «YYYY-MM-DD», a mesma do `dateModified`; vazio = sem data
+    frase_limite: str = ""      # só nos guias onde é relevante (`seo.GUIDES_WITH_LIMIT`)
 
 
 class ArtigoNaListaBlog(BaseModel):
@@ -409,7 +412,7 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
         """Todos os guias «como fazer» na lingua do pedido (titulo e resumo): o indice `/como-fazer` e as ligacoes entre guias."""
         resposta.headers["Cache-Control"] = "public, max-age=300"
         resposta.headers["Vary"] = "X-Lingua, Accept-Language"
-        return ListaGuias(guias=[GuiaNaLista(**g) for g in guias.lista(lg)])
+        return ListaGuias(guias=[GuiaNaLista(**g) for g in guias.lista(lg)], frase_limite=seo.limit_sentence(lg))
 
     @app.get("/api/guia/{nome}", response_model=GuiaTexto, tags=["sistema"])
     def guia_de_como_fazer(nome: str, resposta: Response, lg: str = Depends(rotas.language)) -> GuiaTexto:
@@ -418,7 +421,8 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
             raise HTTPException(404, "Guia desconhecido")
         resposta.headers["Cache-Control"] = "public, max-age=300"
         resposta.headers["Vary"] = "X-Lingua, Accept-Language"
-        return GuiaTexto(**guias.guia(nome, lg))
+        return GuiaTexto(**guias.guia(nome, lg), data_modificacao=seo.guide_modified(nome),
+                         frase_limite=seo.limit_sentence(lg) if nome in seo.GUIDES_WITH_LIMIT else "")
 
     @app.get("/api/blog", response_model=ListaBlog, tags=["sistema"])
     def lista_de_blog(resposta: Response, lg: str = Depends(rotas.language)) -> ListaBlog:
@@ -528,7 +532,7 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
             resposta.headers.setdefault(nome, valor)
         if request.url.scheme == "https" or request.headers.get("x-forwarded-proto", "").lower() == "https":
             resposta.headers.setdefault("Strict-Transport-Security", HSTS)
-        if caminho.startswith(("/api/", "/health")):
+        if caminho.startswith(("/api/", "/health")) or config.sem_indexacao():     # `SEM_INDICE` (staging): nada se indexa
             resposta.headers["X-Robots-Tag"] = "noindex, nofollow"
         if resposta.status_code >= 500 and not caminho.startswith("/api/"):         # uma pagina (ou o /health) que rebenta tambem e um erro do servidor: conta para o alerta e para o painel
             rota = getattr(request.scope.get("route"), "path", None) or "(sem rota)"   # so o modelo da rota, nunca o endereco pedido

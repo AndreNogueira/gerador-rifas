@@ -54,6 +54,15 @@ const FIXED_TITLES_PT: Record<string, string> = {
   "/admin": "Painel",
 };
 
+// O título de "/sobre" nas línguas em que o nome sozinho era curto demais (seo.py::_ABOUT_CLAUSE tem a mesma lista).
+const ABOUT_CLAUSE: Record<string, string> = {
+  pt: "Gratuito e privado",
+  "pt-br": "Gratuito e privado",
+  en: "Free and private",
+  de: "Kostenlos und privat",
+  nl: "Gratis en privé",
+};
+
 // A palavra "Tutorial" sozinha dava um <title> curto demais (seo.py::_TUTORIAL_CLAUSE tem a mesma lista; mudar aqui também lá).
 const TUTORIAL_CLAUSE: Record<string, string> = {
   pt: "Passo a passo",
@@ -170,7 +179,9 @@ function Application() {
       "/": t("web_lp_nome"),
       "/tutorial": `${t("tut_titulo")} — ${TUTORIAL_CLAUSE[lingua] ?? TUTORIAL_CLAUSE.en}`,
       "/video": lingua === "pt-br" ? "Tutorial em vídeo" : t("mi_video"),
-      "/sobre": t("mi_sobre"),
+      "/sobre": ABOUT_CLAUSE[lingua]
+        ? `${t("mi_sobre").replace(/…$/, "")} — ${ABOUT_CLAUSE[lingua]}`
+        : t("mi_sobre"),
       "/sorteio": t("web_sorteio"),
       "/editor": t("web_editor"),
       "/como-fazer": lingua === "pt-br" ? `${t("web_comofazer_titulo")} grátis` : t("web_comofazer_titulo"),
@@ -231,7 +242,7 @@ function Application() {
             ) : caminho === "/video" ? (
               <Video />
             ) : caminho === "/sobre" ? (
-              <About versao={versao} responsavel={publico.responsavel} />
+              <About versao={versao} responsavel={publico.responsavel} contacto={publico.contacto} />
             ) : caminho === "/api-publica" ? (
               <Api />
             ) : caminho === "/sorteio" ? (
@@ -257,7 +268,7 @@ function Application() {
             ) : caminho === "/blog-em-breve" ? (
               <Blog nome="em-breve" />
             ) : GUIAS[caminho] ? (
-              <Guia nome={GUIAS[caminho]} />
+              <Guia nome={GUIAS[caminho]} responsavel={publico.responsavel} />
             ) : caminho === "/comentarios" ? (
               <Comentarios />
             ) : caminho === "/opiniao" ? (

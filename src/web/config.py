@@ -309,6 +309,12 @@ def metricas_bd_min() -> float:
         return 60.0
 
 
+def sem_indexacao() -> bool:
+    """`SEM_INDICE=1`: este site fica fora dos motores de pesquisa (`noindex` em toda a resposta, sem sitemap anunciado e sem IndexNow).
+    So para o staging, que e uma copia do site publico. Desligado por omissao: ligado no servico publico tirava-o do Google."""
+    return os.environ.get("SEM_INDICE", "").strip().lower() in ("1", "true", "sim")
+
+
 def metricas_efemeras() -> bool:
     """Se as metricas se perdem quando o servico reinicia: no Render (variavel RENDER) o disco e efemero, a menos que o dono diga onde
     fica um disco persistente (RIFAS_METRICAS)."""
