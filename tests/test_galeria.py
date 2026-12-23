@@ -103,6 +103,64 @@ def test_de_3_a_10_premios_em_todos_os_desenhos_o_motor_continua_a_ver_so_o_nume
     assert all(f"{i}.º Prémio" in texto for i in range(1, n + 1))                           # todos os premios estao desenhados
 
 
+def _letras(pdf: bytes) -> list[tuple[str, tuple, float]]:
+    """Cada letra do template com a sua caixa (esquerda, baixo, direita, cima) e o tamanho, em pt."""
+    doc = pdfium.PdfDocument(io.BytesIO(pdf))
+    try:
+        tp = doc[0].get_textpage()
+        todas = [(tp.get_text_range(i, 1), tp.get_charbox(i), pdfium.raw.FPDFText_GetFontSize(tp.raw, i)) for i in range(tp.count_chars())]
+        tp.close()
+        return [x for x in todas if x[0].strip()]
+    finally:
+        doc.close()
+
+
+ESQUERDA_DO_NUMERO = galeria.MARGEM + galeria.LARGURA - 148 - 6                                 # onde comeca o «Nº» da parte principal
+
+
+@pytest.mark.parametrize("titulo", ["GRANDE RIFA SOLIDÁRIA DOS BOMBEIROS 2027", "Grande Rifa Solidária dos Bombeiros 2027", "M" * 40, "W" * 40, "A " + "M" * 38,
+                                    "抽" * 40, "БОЛЬШАЯ БЛАГОТВОРИТЕЛЬНАЯ ЛОТЕРЕЯ ГОРОДА"])
+def test_um_titulo_comprido_nunca_toca_no_numero(titulo):
+    assert len(titulo) <= galeria.MAX_TITULO
+    caixas = _letras(galeria.criar_template("bosque", galeria.Textos(titulo=titulo)))
+    escrito = "".join(c for c, _, _ in caixas)
+    inicio = escrito.index(titulo.replace(" ", ""))
+    do_titulo = caixas[inicio:inicio + len(titulo.replace(" ", ""))]
+    assert max(k[2] for _, k, _ in do_titulo) < ESQUERDA_DO_NUMERO - 4
+    assert min(t for _, _, t in do_titulo) >= 8
+
+
+def test_um_titulo_que_ja_cabia_continua_numa_linha_com_a_mesma_letra():
+    galeria._registar()
+    assert galeria._partir_titulo("Rifa de Natal", "VeraBd", 253) == (["Rifa de Natal"], 21.0)
+    linhas, tam = galeria._partir_titulo("GRANDE RIFA SOLIDÁRIA DOS BOMBEIROS 2027", "VeraBd", 253)
+    assert linhas == ["GRANDE RIFA SOLIDÁRIA", "DOS BOMBEIROS 2027"] and tam == 12
+
+
+@pytest.mark.parametrize("n", range(1, galeria.MAX_PREMIOS + 1))
+@pytest.mark.parametrize("texto", ["Cabaz de Natal com produtos regionais e vinhos", "Vale", "M" * 45, "抽" * 45])
+def test_os_premios_tem_todos_a_mesma_letra_legivel_e_nao_saem_do_seu_espaco(n, texto):
+    galeria._registar()
+    premios = [(f"{i}.º " + texto)[:45] if i % 3 else "Livro" for i in range(1, n + 1)]
+    tam, dispostos = galeria._dispor_premios(premios, 299)
+    assert 6.5 <= tam <= galeria.PREMIO_MAX and [t for t, *_ in dispostos] == premios
+    colunas = sorted({x for _, _, x, _ in dispostos})
+    for t, f, x, y in dispostos:
+        seguinte = next((c for c in colunas if c > x), 299 + 8)
+        assert x + galeria._largura(t, f, tam) <= seguinte - 8 + 0.01
+        assert 23 <= y - 0.24 * tam and y <= 91
+    for x in colunas:                                                                           # as linhas de uma coluna nao se sobrepoem
+        ys = [y for *_, cx, y in dispostos if cx == x]
+        assert all(a - b >= tam * 1.1 for a, b in zip(ys, ys[1:], strict=False))
+
+
+def test_seis_premios_compridos_ficam_com_letra_de_9_pt_no_pdf():
+    premios = tuple(f"{i}.º Cabaz de Natal com produtos regionais e vinho" for i in range(1, 7))
+    tamanhos = {round(t, 2) for c, k, t in _letras(galeria.criar_template("bosque", galeria.Textos(premios=premios)))
+                if k[0] > galeria.TALAO + 10 and k[2] < ESQUERDA_DO_NUMERO - 1}
+    assert tamanhos == {9.0}
+
+
 def test_o_maximo_de_premios_e_10_e_o_minimo_pedido_3():
     assert (galeria.MIN_PREMIOS, galeria.MAX_PREMIOS) == (3, 10)
     assert galeria.criar_template("bosque", galeria.Textos(premios=PREMIOS_10)).startswith(b"%PDF")

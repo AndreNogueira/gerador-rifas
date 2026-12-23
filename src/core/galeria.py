@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import io
 import math
+import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -20,7 +21,11 @@ MARGEM = 2.0
 TALAO = 62.0                             # largura do talao (esquerda)
 MAX_TITULO, MAX_ORGANIZACAO, MAX_PREMIO, MAX_DATA = 40, 60, 50, 60
 MIN_PREMIOS, MAX_PREMIOS = 3, 10         # quantos premios a pessoa pode escolher (as caixas na interface); a rifa tambem sai bem com menos
-POR_COLUNA = 5                           # ate 5 premios numa coluna; de 6 a 10 passam a duas colunas
+POR_COLUNA = 5                           # ate 5 premios vao sempre numa coluna; de 6 a 10, numa ou em duas, conforme a letra que der (`_dispor_premios`)
+TITULO_MAX, TITULO_MIN, TITULO_2_LINHAS = 21.0, 11.0, 12.0        # a letra do titulo (pt): numa linha, a mais pequena numa linha, e a maior em duas
+PREMIO_MAX, PREMIO_CHEIO, PREMIO_MIN = 9.5, 9.0, 4.5              # a letra dos premios (a mesma em todos): a maior, a maior com mais de 5 linhas e a mais pequena
+PREMIOS_CIMA, PREMIOS_TOPO, PREMIOS_BAIXO = 82.0, 91.0, 23.4      # a linha do 1.o premio, a mais alta a que pode subir (por baixo da organizacao) e o fundo (por cima da data)
+PREMIOS_PASSO, PREMIOS_ENTRELINHA, PREMIOS_GOTEIRA = 13.0, 1.12, 12.0       # entre linhas (pt), o minimo entre linhas (x a letra) e entre as duas colunas (pt)
 
 
 @dataclass(frozen=True)
@@ -106,6 +111,54 @@ def _ajustar(texto: str, fonte: str, tamanho: float, maximo: float, minimo: floa
     while tamanho > minimo and _largura(texto, fonte, tamanho) > maximo:
         tamanho -= 0.5
     return tamanho
+
+
+def _partir_titulo(texto: str, fonte: str, maximo: float) -> tuple[list[str], float]:
+    """O titulo em 1 linha ou, se nem na letra minima cabe em `maximo` pt, em 2 (com a mesma letra), para nunca chegar ao «Nº» nem a caixa do numero.
+    Parte-se entre palavras; so uma palavra enorme (ou um texto sem espacos, como em chines) se parte a meio."""
+    tam = _ajustar(texto, fonte, TITULO_MAX, maximo, TITULO_MIN)
+    if _largura(texto, fonte, tam) <= maximo:
+        return [texto], tam
+    texto = texto.strip()
+    palavras = [(texto[:i].rstrip(), texto[i:].lstrip()) for i, c in enumerate(texto) if c == " "]
+    letras_ = [(texto[:i].rstrip(), texto[i:].lstrip()) for i in range(1, len(texto)) if not unicodedata.combining(texto[i])]
+    for cortes, minimo in ((palavras, 8.0), (letras_, 1.0)):
+        if not cortes:
+            continue
+        linhas = min(cortes, key=lambda par: max(_largura(x, fonte, 10) for x in par))
+        tam = min(_ajustar(x, fonte, TITULO_2_LINHAS, maximo, minimo) for x in linhas)
+        if all(_largura(x, fonte, tam) <= maximo for x in linhas):
+            break
+    return list(linhas), tam
+
+
+def _dispor_premios(premios: list[str], largura: float) -> tuple[float, list[tuple[str, str, float, float]]]:
+    """A letra dos premios (a mesma em todos) e, para cada um, (texto, fonte, x, y) a contar do canto de baixo da rifa e da margem dos textos.
+    Com mais de `POR_COLUNA`, experimenta-se numa coluna de linhas mais juntas e em duas colunas repartidas conforme o texto; fica a letra maior."""
+    if not premios:
+        return PREMIO_MAX, []
+    fontes = [letras.fonte(p) for p in premios]
+    em = [_largura(p, f, 1) for p, f in zip(premios, fontes, strict=True)]                       # a largura de cada um com letra de 1 pt
+    n = len(premios)
+
+    def letra(filas: int, em_total: float, livre: float) -> float:
+        altura = (PREMIOS_TOPO - PREMIOS_BAIXO) / ((filas - 1) * PREMIOS_ENTRELINHA + 0.24)        # 0,24: o que as letras descem abaixo da ultima linha
+        cabe = min(PREMIO_MAX if filas <= POR_COLUNA else PREMIO_CHEIO, livre / max(em_total, 0.01), altura)
+        return max(PREMIO_MIN, math.floor(cabe * 4) / 4)                                          # de 0,25 em 0,25 pt
+
+    filas, tam = n, letra(n, max(em), largura)
+    if n > POR_COLUNA:
+        for k in range((n + 1) // 2, POR_COLUNA + 1):                                              # k premios na 1.a coluna, os outros na 2.a
+            t2 = letra(k, max(em[:k]) + max(em[k:]), largura - PREMIOS_GOTEIRA)
+            if t2 > tam or (t2 == tam and filas == n):                                            # com a mesma letra, as duas colunas ficam mais folgadas
+                filas, tam = k, t2
+    x2 = 0.0
+    if filas < n:                                                                                  # a 2.a coluna comeca a meio, ou onde os textos deixarem
+        x2 = min(max(largura / 2 + PREMIOS_GOTEIRA / 2, max(em[:filas]) * tam + PREMIOS_GOTEIRA), largura - max(em[filas:]) * tam)
+    p, y = PREMIOS_PASSO, PREMIOS_CIMA
+    if filas > POR_COLUNA:                                                                         # a coluna cheia sobe e aperta as linhas para caber
+        p, y = min(tam * 1.3, (PREMIOS_TOPO - PREMIOS_BAIXO - tam * 0.24) / (filas - 1)), PREMIOS_TOPO
+    return tam, [(texto, f, x2 if i >= filas else 0.0, y - (i % filas) * p) for i, (texto, f) in enumerate(zip(premios, fontes, strict=True))]
 
 
 def validar(textos: Textos) -> None:
@@ -234,29 +287,26 @@ def _rifa(c, d: Desenho, x: float, yb: float, w: float, h: float, textos: Textos
     bx = x + TALAO + 14
     _enfeite(c, d, x, yb, w, h, bx)
     largura_titulo = (w - 148 - 12) - (bx + 44)
+    linhas = []
     if textos.titulo.strip():
         f = letras.fonte(textos.titulo, True)
-        tam = _ajustar(textos.titulo, f, 21, largura_titulo, 11)
+        linhas, tam = _partir_titulo(textos.titulo, f, largura_titulo)
         c.setFillColorRGB(*d.principal)
         c.setFont(f, tam)
-        c.drawString(bx + 44, yb + h - 33, textos.titulo)
+        for i, linha in enumerate(linhas):
+            c.drawString(bx + 44, yb + h - (33 if len(linhas) == 1 else 25 + i * 12.5), linha)
     if textos.organizacao.strip():
         f = letras.fonte(textos.organizacao)
         tam = _ajustar(textos.organizacao, f, 8.5, largura_titulo, 5.5)
         c.setFillColorRGB(0.35, 0.35, 0.35)
         c.setFont(f, tam)
-        c.drawString(bx + 44, yb + h - 47, textos.organizacao)
+        c.drawString(bx + 44, yb + h - (48 if len(linhas) > 1 else 47), textos.organizacao)
     c.setFillColorRGB(0.15, 0.15, 0.15)
     premios = [p for p in textos.premios if p.strip()]
-    colunas = 2 if len(premios) > POR_COLUNA else 1
-    espaco = w - 148 - 12 - bx + x                                    # a largura que ha para os premios
-    larg_coluna = (espaco - 12) / 2 if colunas == 2 else espaco
-    for i, linha in enumerate(premios):
-        coluna, fila = divmod(i, POR_COLUNA) if colunas == 2 else (0, i)
-        f = letras.fonte(linha)
-        tam = _ajustar(linha, f, 9.5 if colunas == 1 else 8, larg_coluna, 6 if colunas == 1 else 4.5)
+    tam, dispostos = _dispor_premios(premios, w - 148 - 12 - bx + x)   # a largura que ha para os premios
+    for linha, f, dx, dy in dispostos:
         c.setFont(f, tam)
-        c.drawString(bx + coluna * (larg_coluna + 12), yb + h - 70 - fila * 13, linha)
+        c.drawString(bx + dx, yb + dy, linha)
     if textos.data.strip():
         f = letras.fonte(textos.data, True)
         tam = _ajustar(textos.data, f, 10.5, w - 148 - 12 - bx + x, 7)

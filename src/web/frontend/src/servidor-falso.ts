@@ -61,6 +61,10 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_logo_remover: "Remover logótipo",
     web_galeria: "Sem template? Escolha um da galeria",
     web_galeria_usar: "Usar este template",
+    web_galeria_exemplo_aviso:
+      "Ainda não escreveu os dados da sua rifa. Se continuar, os bilhetes saem com um título, prémios e uma data de exemplo.",
+    web_galeria_exemplo_usar: "Usar o exemplo",
+    web_galeria_exemplo_nota: "Texto de exemplo: escreva o seu nos campos abaixo.",
     web_galeria_titulo: "Título",
     web_galeria_organizacao: "Organização ou evento",
     web_galeria_premios: "Prémios (uma linha cada)",
@@ -122,6 +126,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_calendario_manha: "Manhã",
     web_calendario_tarde: "Tarde",
     web_calendario_nao_conta: "Não conta (feriado/interrupção)",
+    err_cartaz_titulo: "Escreva o título do cartaz.",
     web_cartaz_titulo: "Cartaz da festa",
     web_cartaz_intro:
       "O anúncio de uma só página que se cola à porta, no placard da junta de freguesia ou da escola: o nome do evento, a data, a hora, o local e um QR opcional para a ligação que quiser. Nada fica guardado no servidor.",
@@ -137,6 +142,9 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_cartaz_link_legenda: "Legenda da ligação",
     web_cartaz_usar_precario: "Usar a ligação do meu preçário",
     web_cartaz_previa: "Pré-visualização do cartaz",
+    web_cartaz_exemplo_aviso:
+      "Ainda não escreveu os dados da sua festa. Se continuar, o cartaz sai com um título, uma data e um local de exemplo.",
+    web_cartaz_exemplo_nota: "Texto de exemplo: escreva o seu nos campos do cartaz.",
     web_cartaz_fundo: "Imagem de fundo própria",
     web_cartaz_fundo_escolher: "Escolher imagem de fundo",
     web_cartaz_fundo_tirar: "Tirar imagem de fundo",
@@ -372,7 +380,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_sobre_corpo:
       "**Para quem é.** {app} é para escolas e associações.\n\n**O que faz.** Numera bilhetes e arruma-os na folha.\n\n**Gratuito e privado.** Sem conta nem registo.",
     web_sobre_quem: "**Quem o faz.** {app} é feito por {nome}.",
-    web_api_texto: "A API pública v1 gera lotes de rifas.\n\nPeça uma chave em /api/v1/docs.",
+    web_api_texto:
+      "A API pública v1 gera lotes de rifas.\n\nPeça uma chave com POST /signup e levante-a com POST /signup/claim.",
     web_data_escolher: "Escolher a data",
     web_data_anterior: "Mês anterior",
     web_data_seguinte: "Mês seguinte",

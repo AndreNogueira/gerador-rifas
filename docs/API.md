@@ -18,18 +18,30 @@ a experimentar).
    ```
 3. Listar (`GET /api/admin/chaves`: prefixo e uso de hoje, nunca o segredo) e revogar (`DELETE /api/admin/chaves/<id>`, vale logo).
 
-### Pedir uma chave sem contactar o dono primeiro (`POST /signup`)
+### Pedir uma chave sem contactar o dono (`POST /signup` e `POST /signup/claim`)
 
-Quem quer uma chave pode pedi-la sem `X-API-Key` nenhuma:
+Sem `X-API-Key`, sem conta e sem e-mail (não se recolhe nenhum contacto):
 
 ```
 curl -H "Content-Type: application/json" -d '{"name":"Associação X"}' https://<site>/api/v1/signup
+# 201 -> {"id": "...", "claim_secret": "rcs_...", ...}        guardar o claim_secret: só aparece aqui
+curl -H "Content-Type: application/json" -d '{"claim_secret":"rcs_..."}' https://<site>/api/v1/signup/claim
+# 202 -> {"state": "pending", ...}                            ainda à espera do dono
+# 200 -> {"state": "approved", "api_key": "rk_...", ...}      aprovado: a chave, uma única vez
 ```
 
-Fica um pedido pendente (limite de 5 pedidos/minuto por IP) para o dono decidir no painel (secção "Chaves da API
-pública", pedidos por decidir): aprovar cria a chave de verdade com uma quota (por omissão 2000 números/dia) e
-mostra-a uma vez só; recusar não cria nada. Não há entrega automática da chave — quem pediu tem de ser contactado
-pelo dono por fora.
+1. O pedido fica pendente e o dono decide no painel (secção «Chaves da API pública», pedidos por decidir).
+2. **Aprovar** fixa a quota (por omissão 2000 números/dia) mas **não cria nem mostra a chave**: o dono não tem nada a entregar. Recusar também não cria nada.
+3. A chave **nasce no levantamento** e segue logo nessa resposta. Nunca esteve em claro na base: guarda-se só o SHA-256 da chave e, até ao levantamento,
+   o do `claim_secret` (tabela `api_levantamentos`). A partir daí aparece em «Chaves ativas» e pode ser revogada.
+
+- `404` igual para tudo o resto: segredo errado, pedido recusado, chave já levantada ou prazo passado (90 dias a contar do pedido). O `id` do pedido é só uma
+  referência e não dá acesso a nada.
+- Se a resposta com a chave se perder pelo caminho, não há segunda via: o dono revoga essa chave e faz-se outro pedido.
+- Aprovar e levantar são transações: dois pedidos ao mesmo tempo nunca dão duas chaves e uma falha a meio não deixa nada por metade.
+- Limites por IP: `/signup` 5 por minuto e 5 por hora (30 por hora no site todo); `/signup/claim` 10 por minuto. Respostas com `Cache-Control: no-store`.
+- **Pedidos feitos antes de existir o `claim_secret`**: ao aprová-los a chave cria-se logo e aparece uma vez no painel, como dantes, para o dono a entregar.
+- **Criar uma chave à mão** (acima) continua igual: a chave aparece uma vez ao dono.
 
 ## Fluxo de quem usa
 
@@ -48,6 +60,30 @@ curl -X DELETE -H "X-API-Key: rk_..." https://<site>/api/v1/batches/<id>
 Estados do lote: `waiting_files` → `ready` → `running` (`cancelling`) → `done` | `done_with_errors` | `failed` | `cancelled`.
 Estados de cada item: `pending`, `queued` (à espera da vez do motor), `running`, `done`, `errors`, `failed`, `cancelled`.
 Fica de fora, por agora: logótipo e QR de verificação por item (só no site e na app Windows).
+
+## Erros
+
+O contrato (`/api/v1/openapi.json`) diz, rota a rota, os erros que cada uma devolve, o corpo dos uploads (o ficheiro em bruto, sem formulário) e os cabeçalhos
+`Idempotency-Key` e `X-Lingua`: chega para gerar um cliente ou para experimentar tudo no Swagger. O formato é `{"detail": "texto", "tipo": "aviso" | "erro"}`
+(`aviso`: corrige-se ou espera-se e tenta-se outra vez).
+
+**O 422 tem dois formatos**: `detail` é um **texto** quando é uma regra do serviço a recusar (intervalo inválido, números a mais) e uma **lista**
+`[{"type", "loc", "msg"}]` quando o pedido não tem a forma certa (campo em falta, tipo errado). Mantém-se assim para não partir clientes.
+
+## Quando é que a quota se gasta
+
+O `start` desconta logo todos os números do lote (é o que impede dois lotes ao mesmo tempo de passarem da quota). Quando o lote acaba, devolve-se o que não
+se deve pagar, no dia (UTC) em que foi descontado:
+
+| Item | Conta para a quota? |
+|---|---|
+| `done` ou `errors` (há ficheiros para descarregar) | sim |
+| `failed` (motor ocupado demasiado tempo, motor morto, erro interno, nenhum PDF passou a verificação) | não |
+| `cancelled` antes de começar (à espera da vez ou ainda por chegar a ele) | não |
+| interrompido **enquanto estava a ser gerado**, com `cancel` ou `DELETE` | **sim**: senão, arrancar e cancelar em ciclo usava o motor de graça |
+
+A devolução faz-se antes de o lote aparecer como acabado, por isso `GET /usage` já está certo quando o estado é final. Se o servidor reiniciar a meio de um
+lote (os lotes vivem em memória) ou a base de dados não responder nesse momento, não há devolução.
 
 ## Validar sem gastar quota (`dry_run`)
 
