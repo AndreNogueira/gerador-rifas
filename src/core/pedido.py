@@ -9,8 +9,8 @@ import math
 from contextlib import contextmanager
 from pathlib import Path
 
-from .i18n import t
-from . import marca, series
+from .i18n import t, traduzir
+from . import marca, moeda, series
 from .motor import ErroRifas, InfoTemplate, Trabalho
 
 
@@ -94,6 +94,35 @@ def resumo_do_pedido(tr: Trabalho, n: int, tem_template: bool, papel: str = "") 
     if tem_template and tr.por_ficheiro % n:
         return t("resumo_multiplo", n=n), True
     return txt, False
+
+
+def ler_preco(txt: str, lingua: str) -> tuple[int, moeda.Moeda] | None:
+    """O «Preco de cada bilhete» -> (milesimos, moeda), ja arredondado as casas da moeda; None se esta vazio ou e zero (nao ha conta a fazer).
+    Le como a lingua escreve («1.500» sao mil e quinhentos em portugues). Levanta web_calc_valor_invalido se nao se percebe."""
+    if not txt.strip():
+        return None
+    m, valor = moeda.moeda_escrita(txt, lingua), moeda.valor_de_texto(txt, lingua)
+    if m is None or valor is None:
+        with _no_campo("preco"):
+            raise ErroRifas("web_calc_valor_invalido", exemplo=exemplo_de_preco(lingua))
+    casa = 10 ** (3 - m.decimais)
+    valor = (valor + casa // 2) // casa * casa
+    return (valor, m) if valor else None
+
+
+def exemplo_de_preco(lingua: str) -> str:
+    """Um preco escrito como se escreve na lingua («1,50 €»): diz de uma vez a moeda e o formato."""
+    m = moeda.moeda_por_omissao(lingua)
+    return moeda.formatar(1500 if m.decimais else 1_000_000, m, lingua)
+
+
+def texto_da_receita(tr: Trabalho, preco: tuple[int, moeda.Moeda], lingua: str) -> str:
+    """Quanto se angaria se todos os bilhetes do lote (series contadas, saltados de fora) forem vendidos. Uma conta, nao uma previsao."""
+    valor, m = preco
+    n = series.contar(tr)
+    total = valor * n
+    return traduzir("web_se_vender_todos", lingua, n=moeda.numero(n * 1000, 0, lingua, n * 1000), preco=moeda.formatar(valor, m, lingua),
+                    total=moeda.formatar(total, m, lingua, total))
 
 
 def previa_png(prep, tr: Trabalho, dpi: int = 200) -> bytes:

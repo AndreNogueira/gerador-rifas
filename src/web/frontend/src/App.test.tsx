@@ -306,6 +306,28 @@ describe("formulário", () => {
   });
 });
 
+describe("quanto se angaria se tudo for vendido (#369)", () => {
+  it("com o preço mostra a conta e a calculadora, sem refazer a pré-visualização", async () => {
+    abrir();
+    await waitFor(() => expect(t("upload-template")).toBeInTheDocument());
+    await carregarTemplateEAlgarismos();
+    await waitFor(() => expect(t("titulo-visor")).toHaveTextContent("números 1 a 5"), { timeout: 5000 });
+    expect(t("preco")).toHaveAttribute("placeholder", "1,50 €");
+    expect(t("receita")).toBeEmptyDOMElement();
+    expect(screen.queryByTestId("ligacao-calculadora")).not.toBeInTheDocument();
+    await userEvent.type(t("preco"), "2");
+    await waitFor(() => expect(t("receita")).toHaveTextContent("a 2 se vender todos."));
+    expect(t("ligacao-calculadora")).toHaveAttribute("href", "/calculadora-de-rifa");
+    await new Promise((r) => setTimeout(r, 1200));
+    expect(servidor.chamadas("POST", /previa$/)).toHaveLength(1);
+    servidor.receitaErro = "Não percebemos este valor.";
+    await userEvent.type(t("preco"), "x");
+    await waitFor(() => expect(t("preco")).toHaveAttribute("aria-invalid", "true"));
+    expect(t("preco")).toHaveAccessibleDescription("Não percebemos este valor.");
+    expect(t("gerar")).toBeEnabled(); // é opcional: não impede de gerar
+  });
+});
+
 describe("erros junto ao campo (#272)", () => {
   it("um número mal escrito marca o campo, explica-se por baixo dele e é anunciado", async () => {
     abrir();

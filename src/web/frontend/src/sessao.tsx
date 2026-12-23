@@ -32,8 +32,9 @@ const AVISO_REDE_MS = 10_000; // ao fim deste tempo sem uma resposta, diz-se que
 const AVISO_EXPIRA_S = 5 * 60; // avisar quando faltarem 5 minutos para a sessão expirar (issue #238)
 const VERIFICAR_EXPIRA_MS = 20_000;
 
-/** Os campos que mudam a página final: o nome do ficheiro e o tamanho máximo de cada um não contam. */
-export const chaveDaPrevia = (c: Campos): string => JSON.stringify({ ...c, nome: "", max_ficheiro: "" });
+/** Os campos que mudam a página final: o nome do ficheiro, o tamanho máximo de cada um e o preço (que só serve para a conta) não contam. */
+export const chaveDaPrevia = (c: Campos): string =>
+  JSON.stringify({ ...c, nome: "", max_ficheiro: "", preco: "" });
 
 export const aCorrer = (s: Sessao | null): boolean => !!s && A_CORRER.includes(s.trabalho.estado);
 

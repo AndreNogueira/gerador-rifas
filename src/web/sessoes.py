@@ -18,7 +18,7 @@ from core import escolha_folha, i18n, pedido, saida
 from core.armazenamento import ArmazenamentoLocal
 
 from . import config
-from .modelos import (Calculo, Campos, EntregaInfo, Ficheiro, FolhaInfo, InfoTemplate, PreviaInfo, Resumo, Sessao, TrabalhoEstado)
+from .modelos import (Calculo, Campos, EntregaInfo, Ficheiro, FolhaInfo, InfoTemplate, PreviaInfo, Receita, Resumo, Sessao, TrabalhoEstado)
 from .trabalhos import PROGRESSO
 
 A_CORRER = ("a_gerar", "a_cancelar")
@@ -279,7 +279,8 @@ def folha_dos_campos(info, c: Campos):
 
 def calcular(info, c: Campos, lg: str) -> Calculo:
     """O painel da folha e o resumo do pedido para o que esta escrito (o que a app Windows mostrava a cada tecla)."""
-    folha, disp = None, None
+    folha, disp, tr_ = None, None, None
+    receita = Receita(exemplo=pedido.exemplo_de_preco(lg))
     with i18n.com_lingua(lg):
         if escolha_folha.tem_folha(info):
             try:
@@ -300,7 +301,13 @@ def calcular(info, c: Campos, lg: str) -> Calculo:
             resumo = Resumo(texto=texto, aviso=aviso, max_ativo=c.modo == "varios", campo=campo)
         except core.ErroRifas as e:
             resumo = Resumo(texto=e.em(lg), aviso=True, max_ativo=c.modo == "varios", campo=e.onde)
+        try:
+            preco = pedido.ler_preco(c.preco, lg)
+            if preco and tr_ is not None and not resumo.campo:         # com um numero por corrigir nao ha conta a mostrar
+                receita.texto = pedido.texto_da_receita(tr_, preco, lg)
+        except core.ErroRifas as e:
+            receita.erro = e.em(lg)
     confirmar = ""
     if disp is not None and disp.n > core.AVISO_POR_PAGINA:
         confirmar = i18n.traduzir("conf_muitas", lg, n=disp.n, w=f"{disp.celula.width / core.MM:.0f}", h=f"{disp.celula.height / core.MM:.0f}")
-    return Calculo(folha=folha, resumo=resumo, confirmar=confirmar)
+    return Calculo(folha=folha, resumo=resumo, receita=receita, confirmar=confirmar)

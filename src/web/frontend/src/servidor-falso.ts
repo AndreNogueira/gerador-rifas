@@ -50,6 +50,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_prefixos: "Prefixo ou séries",
     web_prefixos_dica: "Texto antes dos algarismos.",
     web_saltar: "Saltar números",
+    web_preco_cada: "Preço de cada bilhete (opcional)",
     web_cor_serie: "Uma cor para cada série",
     web_marcas: "Marcas de corte",
     web_sorteio: "Sorteio",
@@ -542,6 +543,7 @@ export const CAMPOS_PADRAO: Campos = {
   qr_posicao: "ie",
   qr_tamanho: "28",
   assinatura: "",
+  preco: "",
 };
 
 const trabalhoLivre = (): Trabalho => ({
@@ -599,6 +601,8 @@ export class ServidorFalso {
   /** Se preenchidos, o resumo do passo 3 é este aviso, por causa deste campo. */
   calculoErro = "";
   calculoCampo: keyof Campos | "" = "";
+  /** Se preenchido, não se percebe o preço de cada bilhete. */
+  receitaErro = "";
   anunciosCliente = "";
   anunciosSlot = "";
   partilhaEditor = false;
@@ -1206,6 +1210,11 @@ export class ServidorFalso {
           aviso: false,
           max_ativo: c.modo === "varios",
           campo: this.calculoCampo,
+        },
+        receita: {
+          texto: c.preco && !this.receitaErro ? `a ${c.preco} se vender todos.` : "",
+          erro: this.receitaErro,
+          exemplo: "1,50 €",
         },
         confirmar: "",
       });

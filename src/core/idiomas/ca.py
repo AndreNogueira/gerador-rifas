@@ -562,6 +562,8 @@ T = {
     "web_calc_custo_premios": "Cost dels premis",
     "web_calc_outros_custos": "Altres costos (impressió, etc.)",
     "web_calc_preco_bilhete": "Preu de la butlleta",
+    "web_preco_cada": "Preu de cada butlleta (opcional)",
+    "web_se_vender_todos": "{n} butlletes a {preco} = {total} si les veneu totes.",
     "web_calc_n_bilhetes": "Nombre de butlletes",
     "web_calc_percentagem": "Butlletes venudes (%)",
     "web_calc_moeda": "Moneda",

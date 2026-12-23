@@ -5578,6 +5578,27 @@ CHAVES: dict[str, dict[str, str]] = {
         "ro": "Prețul biletului", "el": "Τιμή λαχείου", "ru": "Цена билета", "tr": "Bilet fiyatı", "zh": "票价",
         "ja": "チケットの値段", "ko": "티켓 가격", "hi": "टिकट की कीमत",
     },
+    # no gerador, junto ao resumo do passo 3 (issue #369)
+    "web_preco_cada": {
+        "pt": "Preço de cada bilhete (opcional)", "en": "Price of each ticket (optional)", "es": "Precio de cada boleto (opcional)",
+        "fr": "Prix de chaque billet (facultatif)", "de": "Preis pro Los (optional)", "it": "Prezzo di ogni biglietto (facoltativo)",
+        "nl": "Prijs per lot (optioneel)", "pl": "Cena jednego losu (opcjonalnie)", "sv": "Pris per lott (valfritt)",
+        "cs": "Cena jednoho losu (nepovinné)", "ro": "Prețul fiecărui bilet (opțional)", "el": "Τιμή κάθε λαχείου (προαιρετικά)",
+        "ru": "Цена одного билета (необязательно)", "tr": "Bir biletin fiyatı (isteğe bağlı)", "zh": "每张票的价格（可选）", "ja": "チケット1枚の値段（任意）",
+        "ko": "티켓 한 장 가격(선택 사항)", "hi": "हर टिकट की कीमत (वैकल्पिक)",
+    },
+    # diz sempre «se vender todos»: é uma conta, não uma previsão
+    "web_se_vender_todos": {
+        "pt": "{n} bilhetes a {preco} = {total} se vender todos.", "en": "{n} tickets at {preco} = {total} if you sell them all.",
+        "es": "{n} boletos a {preco} = {total} si los vende todos.", "fr": "{n} billets à {preco} = {total} si vous les vendez tous.",
+        "de": "{n} Lose zu {preco} = {total}, wenn Sie alle verkaufen.", "it": "{n} biglietti a {preco} = {total} se li vendi tutti.",
+        "nl": "{n} loten à {preco} = {total} als u ze allemaal verkoopt.", "pl": "Losy: {n} po {preco} = {total}, jeśli sprzedasz wszystkie.",
+        "sv": "{n} lotter à {preco} = {total} om du säljer alla.", "cs": "Losy: {n} po {preco} = {total}, pokud prodáte všechny.",
+        "ro": "{n} × {preco} = {total} dacă vindeți toate biletele.", "el": "{n} λαχεία προς {preco} = {total} αν τα πουλήσετε όλα.",
+        "ru": "Билеты: {n} по {preco} = {total}, если продать все.", "tr": "{n} bilet × {preco} = hepsini satarsanız {total}.",
+        "zh": "{n} 张票，每张 {preco}，全部售出可得 {total}。", "ja": "{n} 枚 × {preco} = すべて売れた場合 {total}", "ko": "티켓 {n}장 × {preco} = 모두 팔면 {total}",
+        "hi": "{n} टिकट, हर एक {preco} = सभी बिकने पर {total}।",
+    },
     "web_calc_n_bilhetes": {
         "pt": "Número de bilhetes", "en": "Number of tickets", "es": "Número de boletos", "fr": "Nombre de billets",
         "de": "Anzahl der Lose", "it": "Numero di biglietti", "nl": "Aantal loten", "pl": "Liczba losów",

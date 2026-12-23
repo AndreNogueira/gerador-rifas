@@ -450,6 +450,10 @@
   overflow-wrap: anywhere;
   color: color-mix(in srgb, var(--erro) 60%, var(--texto));
 }
+.receita {
+  margin: 0;
+  font-weight: 600;
+}
 .passo input[aria-invalid="true"] {
   border-color: var(--erro);
 }

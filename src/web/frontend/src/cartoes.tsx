@@ -342,6 +342,7 @@ export function CartaoNumeros({
 }) {
   const { t } = useI18n();
   const resumo = calculo?.resumo;
+  const receita = calculo?.receita;
   const mau = resumo?.campo;
   /** O estado de cada campo: o que está mal aponta para o erro por baixo dele; os outros, para o resumo. */
   const estado = (campo: keyof Campos, dica = "") => ({
@@ -454,6 +455,29 @@ export function CartaoNumeros({
       <Estado cor={resumo?.aviso ? "aviso" : "suave"} testid="resumo" id="resumo-numeros" anunciar>
         {resumo?.texto ?? ""}
       </Estado>
+      <label>
+        {t("web_preco_cada")}
+        <input
+          value={campos.preco}
+          onChange={(e) => mudar("preco", e.target.value)}
+          placeholder={receita?.exemplo}
+          inputMode="decimal"
+          maxLength={20}
+          autoComplete="off"
+          aria-invalid={!!receita?.erro}
+          aria-describedby={receita?.erro ? "erro-preco" : "receita"}
+          data-testid="preco"
+        />
+      </label>
+      {receita?.erro && <ErroDoCampo id="erro-preco">{receita.erro}</ErroDoCampo>}
+      <p className="receita" id="receita" role="status" data-testid="receita">
+        {receita?.texto}
+      </p>
+      {receita?.texto && (
+        <Ligacao para="/calculadora-de-rifa" className="ajuda" data-testid="ligacao-calculadora">
+          {t("web_calculadora")} →
+        </Ligacao>
+      )}
     </Cartao>
   );
 }

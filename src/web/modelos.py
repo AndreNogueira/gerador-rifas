@@ -105,6 +105,7 @@ class Campos(BaseModel):
     qr_posicao: str = Field("ie", max_length=2)
     qr_tamanho: str = Field("28", max_length=3)    # lado do QR em % da altura da rifa (20 a 40)
     assinatura: str = Field("", max_length=1)      # «1» = o endereco do site no rodape de cada rifa (so em modo folha)
+    preco: str = Field("", max_length=20)          # o preco de cada bilhete, so para a conta do resumo: nao se imprime nem vai para as metricas
 
 
 class FolhaInfo(BaseModel):
@@ -123,9 +124,17 @@ class Resumo(BaseModel):
     campo: str = ""                # o campo de `Campos` que tem de ser corrigido («inicio», «fim»...); vazio = nenhum
 
 
+class Receita(BaseModel):
+    """Quanto se angaria se todos os bilhetes forem vendidos."""
+    texto: str = ""                # vazio sem preco (ou com um numero por corrigir)
+    erro: str = ""                 # o preco nao se percebe
+    exemplo: str = ""              # um preco como se escreve na lingua do pedido
+
+
 class Calculo(BaseModel):
     folha: FolhaInfo | None = None   # None: o template nao e de uma so rifa
     resumo: Resumo
+    receita: Receita = Receita()
     confirmar: str = ""            # texto a confirmar antes de gerar (muitas rifas por folha), vazio se nao e preciso
 
 
@@ -174,6 +183,7 @@ class GuardadoCampos(BaseModel):
     qr_posicao: str | None = Field(None, max_length=2)
     qr_tamanho: str | None = Field(None, max_length=3)
     assinatura: str | None = Field(None, max_length=1)
+    preco: str | None = Field(None, max_length=20)
 
 
 class GuardadoCodigo(BaseModel):

@@ -562,6 +562,8 @@ T = {
     "web_calc_custo_premios": "Вартість призів",
     "web_calc_outros_custos": "Інші витрати (друк тощо)",
     "web_calc_preco_bilhete": "Ціна квитка",
+    "web_preco_cada": "Ціна одного квитка (необов'язково)",
+    "web_se_vender_todos": "Квитки: {n} по {preco} = {total}, якщо продати всі.",
     "web_calc_n_bilhetes": "Кількість квитків",
     "web_calc_percentagem": "Продано квитків (%)",
     "web_calc_moeda": "Валюта",

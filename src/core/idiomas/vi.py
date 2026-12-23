@@ -562,6 +562,8 @@ T = {
     "web_calc_custo_premios": "Chi phí giải thưởng",
     "web_calc_outros_custos": "Chi phí khác (in ấn, v.v.)",
     "web_calc_preco_bilhete": "Giá vé",
+    "web_preco_cada": "Giá mỗi vé (không bắt buộc)",
+    "web_se_vender_todos": "{n} vé, mỗi vé {preco} = {total} nếu bán hết.",
     "web_calc_n_bilhetes": "Số lượng vé",
     "web_calc_percentagem": "Vé đã bán (%)",
     "web_calc_moeda": "Đơn vị tiền tệ",

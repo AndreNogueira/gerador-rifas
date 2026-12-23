@@ -82,3 +82,27 @@ def test_o_resumo_diz_que_campo_corrigir(c):
     assert campo() == ""
     assert campo(inicio="abc") == "inicio" and campo(fim="999999") == "fim" and campo(saltar="x") == "saltar"
     assert campo(max_ficheiro="7") == ""                      # «multiplo de 5» e um conselho, nao um campo mal escrito
+
+
+def test_a_receita_aparece_com_o_preco_e_nao_estorva_o_resto(c):
+    """#369: a conta usa os numeros verdadeiros do lote; um preco mal escrito e so do seu campo; sem preco (ou com um numero por corrigir) nao ha conta."""
+    s = _sessao_pronta(c)
+    calc = lambda lg="pt", **kw: c.post(f"/api/sessoes/{s}/calcular", json={**CAMPOS, **kw}, headers={"X-Lingua": lg}).json()  # noqa: E731
+    assert calc()["receita"] == {"texto": "", "erro": "", "exemplo": "1,50 €"}
+    assert calc(preco="2", prefixos="A-, B-", saltar="3")["receita"]["texto"] == "22 bilhetes a 2,00 € = 44,00 € se vender todos."
+    assert calc("en", preco="2")["receita"]["texto"] == "12 tickets at $2.00 = $24.00 if you sell them all."
+    mau = calc(preco="dois")
+    assert "1,50 €" in mau["receita"]["erro"] and mau["receita"]["texto"] == "" and mau["resumo"]["campo"] == ""
+    assert calc(preco="2", inicio="abc")["receita"]["texto"] == "" and calc(preco="2", fim="5000")["receita"]["texto"] == ""
+
+
+def test_o_preco_nao_vai_para_as_metricas(c, monkeypatch):
+    s = _sessao_pronta(c)
+    eventos = []
+    monkeypatch.setattr(c.app.state.servico.metricas, "evento", lambda *a, **kw: eventos.append((a, kw)))
+    assert c.post(f"/api/sessoes/{s}/gerar", json={**CAMPOS, "preco": "7,77"}, headers={"X-Lingua": "pt"}).status_code == 202
+    for _ in range(100):
+        if c.get(f"/api/sessoes/{s}/trabalho").json()["estado"] == "ok":
+            break
+        time.sleep(0.1)
+    assert eventos and "7,77" not in str(eventos) and "7770" not in str(eventos)

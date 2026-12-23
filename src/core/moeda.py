@@ -152,14 +152,30 @@ def valor_de_texto(texto: str, lingua: str = "en") -> int | None:
     return mil if 0 <= mil <= MAX_VALOR else None
 
 
+def moeda_escrita(texto: str, lingua: str) -> Moeda | None:
+    """A moeda de um preço escrito à mão («£1», «2 R$», «5 CHF», «1 euro»); sem nenhuma, a da língua. Uma que sirva para várias («$») é a da língua, se for uma delas.
+    `None` se há ali outra coisa («2 x 1», «3 fichas»): quem chama diz que não percebeu, em vez de trocar a moeda à pessoa."""
+    padrao = moeda_por_omissao(lingua)
+    marcas = re.sub(r"[\d.,\s'’]+", " ", texto or "").split()
+    if not marcas:
+        return padrao
+    if len(marcas) > 1:
+        return None
+    m = marcas[0].casefold()
+    if m in ("euro", "euros"):
+        return MOEDAS["EUR"]
+    iguais = [x for x in MOEDAS.values() if m in (x.codigo.casefold(), x.simbolo.casefold())]
+    return padrao if padrao in iguais else (iguais[0] if iguais else None)
+
+
 def _arredondar(milesimos: int, decimais: int) -> int:
     """Em unidades da menor casa da moeda (centimos): meio para cima."""
     return int((Decimal(milesimos) / Decimal(10 ** (3 - decimais))).to_integral_value(ROUND_HALF_UP))
 
 
-def numero(milesimos: int, decimais: int, lingua: str) -> str:
-    """Só o número, como a língua o escreve («1 234,50», «1,234.50»)."""
-    if not 0 <= milesimos <= MAX_VALOR:
+def numero(milesimos: int, decimais: int, lingua: str, limite: int = MAX_VALOR) -> str:
+    """Só o número, como a língua o escreve («1 234,50», «1,234.50»). `limite`: o de um preço, por omissão; a soma de muitos pode ser maior."""
+    if not 0 <= milesimos <= limite:
         raise ErroMoeda("valor fora dos limites")
     c = CONVENCOES.get(lingua, _PADRAO)
     unidades = _arredondar(milesimos, decimais)
@@ -174,10 +190,10 @@ def numero(milesimos: int, decimais: int, lingua: str) -> str:
     return texto + (c.decimal + str(fracao).zfill(decimais) if decimais else "")
 
 
-def formatar(milesimos: int, moeda: Moeda | MoedaInventada, lingua: str) -> str:
+def formatar(milesimos: int, moeda: Moeda | MoedaInventada, lingua: str, limite: int = MAX_VALOR) -> str:
     """O preço como se escreve na `lingua`: «1,50 €», «€1.50», «R$ 1,50», «1,50 zł», «3 fichas», «Rp1.500»."""
     c = CONVENCOES.get(lingua, _PADRAO)
-    n = numero(milesimos, moeda.decimais, lingua)
+    n = numero(milesimos, moeda.decimais, lingua, limite)
     if isinstance(moeda, MoedaInventada):
         return f"{moeda.nome} {n}" if moeda.antes else f"{n} {moeda.nome}"
     if c.antes:

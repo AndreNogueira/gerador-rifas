@@ -170,3 +170,41 @@ def test_resumo_diz_o_campo_do_erro(tr, onde):
     with pytest.raises(core.ErroRifas) as e:
         pedido.resumo_do_pedido(_tr(**tr), 5, True)
     assert e.value.onde == onde
+
+
+# ------------------------------------------------------------------ #369: quanto se angaria se tudo for vendido
+@pytest.mark.parametrize("txt, lingua, preco", [
+    ("1", "pt", "1,00 €"), ("1.500", "pt", "1500,00 €"), ("1.500", "en", "$1.50"), ("2,5 €", "pt", "2,50 €"), ("1 euro", "pt", "1,00 €"), ("£1", "en", "£1.00"),
+    ("R$ 2", "pt", "2,00 R$"), ("2", "pt-br", "R$ 2,00"), ("$3", "pt", "3,00 $"), ("5000", "vi", "5.000 ₫"), ("1,005", "pt", "1,01 €")])
+def test_ler_preco_na_moeda_e_no_formato_da_lingua(txt, lingua, preco):
+    valor, m = pedido.ler_preco(txt, lingua)
+    assert core.moeda.formatar(valor, m, lingua) == preco
+
+
+@pytest.mark.parametrize("txt", ["", "  ", "0", "0,00 €", "0,001"])
+def test_sem_preco_nao_ha_conta(txt):
+    assert pedido.ler_preco(txt, "pt") is None
+
+
+@pytest.mark.parametrize("txt", ["abc", "-1", "2x1", "1e3", "3 fichas", "99999999999"])
+def test_um_preco_que_nao_se_percebe_diz_o_campo_e_da_um_exemplo(txt):
+    with pytest.raises(core.ErroRifas) as e:
+        pedido.ler_preco(txt, "pt")
+    assert e.value.onde == "preco" and "1,50 €" in e.value.em("pt")
+
+
+def test_a_receita_conta_as_series_e_deixa_de_fora_os_saltados():
+    tr = _tr(inicio=1, fim=1000, prefixos=("A-", "B-"), saltar=((13, 13), (101, 109)))
+    assert pedido.texto_da_receita(tr, pedido.ler_preco("1,50", "pt"), "pt") == "1980 bilhetes a 1,50 € = 2970,00 € se vender todos."
+    assert pedido.texto_da_receita(_tr(fim=30_000), pedido.ler_preco("0,10", "pt"), "pt") == "30 000 bilhetes a 0,10 € = 3000,00 € se vender todos."
+
+
+def test_a_receita_pode_passar_do_maior_preco():
+    """30 000 bilhetes a 50 000 dongs passam do teto de UM preco (`moeda.MAX_VALOR`), que e do cartaz e nao da soma."""
+    assert "1.500.000.000 ₫" in pedido.texto_da_receita(_tr(fim=30_000), pedido.ler_preco("50000", "vi"), "vi")
+
+
+def test_a_receita_diz_sempre_se_vender_todos_em_cada_lingua():
+    for lg in core.i18n.LINGUAS:
+        txt = pedido.texto_da_receita(_tr(), pedido.ler_preco("2", lg), lg)
+        assert "{" not in txt and core.moeda.formatar(200_000, core.moeda.moeda_por_omissao(lg), lg) in txt

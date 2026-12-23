@@ -562,6 +562,8 @@ T = {
     "web_calc_custo_premios": "Biaya hadiah",
     "web_calc_outros_custos": "Biaya lain (cetak, dll.)",
     "web_calc_preco_bilhete": "Harga tiket",
+    "web_preco_cada": "Harga per tiket (opsional)",
+    "web_se_vender_todos": "{n} tiket seharga {preco} = {total} jika semuanya terjual.",
     "web_calc_n_bilhetes": "Jumlah tiket",
     "web_calc_percentagem": "Tiket terjual (%)",
     "web_calc_moeda": "Mata uang",
