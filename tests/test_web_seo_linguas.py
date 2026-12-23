@@ -1,4 +1,5 @@
 """SEO por língua: um URL por língua (`/en/tutorial`), HTML na língua do URL, `hreflang`, canónico e sitemap com as 18 alternativas."""
+import html
 import re
 import unicodedata
 from pathlib import Path
@@ -99,7 +100,8 @@ def test_o_titulo_da_pagina_inicial_leva_o_nome_da_app_na_lingua(c):
 def test_o_tutorial_e_o_changelog_em_html_vem_traduzidos(c):
     assert "Step by step" in c.get("/en/tutorial").text or "step by step" in c.get("/en/tutorial").text.lower()
     primeira = changelog.entradas("en")[0]
-    assert primeira.seccoes[0].itens[0][:30].replace("**", "") in c.get("/en/changelog").text.replace("**", "")
+    item = primeira.seccoes[0].itens[0].replace("**", "").replace("`", "")                  # no HTML o Markdown vai em etiquetas (#312)
+    assert html.unescape(item[:30]) in html.unescape(re.sub(r"<[^>]+>", "", c.get("/en/changelog").text))
     assert "Terms" in re.search(r"<h1>([^<]+)</h1>", c.get("/en/termos").text).group(1)
 
 

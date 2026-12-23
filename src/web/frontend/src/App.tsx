@@ -198,7 +198,10 @@ function Application() {
     const pagina = traduzidas[caminho] ?? FIXED_TITLES_PT[caminho] ?? "";
     const conhecido = KNOWN_PATHS.includes(caminho) || !!GUIAS[caminho];
     document.title = pagina
-      ? `${pagina.replace(/…$/, "")} | ${nome}`
+      ? // a inicial, quando passa das 60 letras, fica sem o nome da app (como em `seo.py`)
+        caminho === "/" && `${pagina} | ${nome}`.length > 60
+        ? pagina
+        : `${pagina.replace(/…$/, "")} | ${nome}`
       : conhecido
         ? nome
         : `${t("web_404_titulo")} | ${nome}`;

@@ -3,7 +3,7 @@ import { api } from "./api";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
 import { textoDoErro } from "./rede";
-import { Ligacao } from "./rota";
+import { Ligacao, paginaAnterior } from "./rota";
 
 const MAX_RESUMO = 100;
 const MAX_TEXTO = 4000;
@@ -20,6 +20,8 @@ export function informacaoTecnica(): string {
 
 /** A página de onde a pessoa veio (só o caminho, e só se for do próprio site). */
 export function paginaDeOrigem(): string {
+  const dentro = paginaAnterior(); // navegação interna; o `referrer` só serve quando a página se abriu de raiz
+  if (dentro && dentro !== "/reportar-problema") return dentro.slice(0, 100);
   try {
     const r = new URL(document.referrer);
     return r.origin === window.location.origin ? r.pathname.slice(0, 100) : "";

@@ -395,11 +395,17 @@ def _body_glossary(lg: str) -> str:
             f'<p><a href="{_escaped_path(lg, guias.INDICE)}">{html.escape(i18n.traduzir("web_comofazer_titulo", lg))}</a></p>{_back_link(lg)}')
 
 
+def _em_linha(item: str) -> str:
+    """O Markdown que os itens do changelog usam (**negrito** e `codigo`) passado a HTML, ja escapado (o mesmo que `Changelog.tsx`)."""
+    saida = re.sub(r"`([^`]+)`", r"<code>\1</code>", html.escape(item, quote=False))
+    return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", saida)
+
+
 def _body_changelog(lg: str) -> str:
     blocos = []
     for e in list(changelog.entradas(lg))[:6]:
-        itens = "".join(f"<h3>{html.escape(s.titulo)}</h3><ul>{''.join(f'<li>{html.escape(i)}</li>' for i in s.itens)}</ul>" for s in e.seccoes)
-        blocos.append(f"<section><h2>{html.escape(e.versao)} ({html.escape(e.data)})</h2>{itens}</section>")
+        itens = "".join(f"<h3>{html.escape(s.titulo)}</h3><ul>{''.join(f'<li>{_em_linha(i)}</li>' for i in s.itens)}</ul>" for s in e.seccoes)
+        blocos.append(f"<section id=\"{html.escape(e.versao)}\"><h2>{html.escape(e.versao)} ({html.escape(e.data)})</h2>{itens}</section>")
     return f"<h1>Changelog</h1><p>{html.escape(texto('d_changelog', lg))}</p>{''.join(blocos)}{_back_link(lg)}"
 
 
@@ -498,7 +504,9 @@ class Pagina:
             return self.titulo_fixo
         if self.nome is None:
             return texto("t_inicio", lg, app=_app_name(lg))
-        return f"{self.nome(lg)} | {_app_name(lg)}"
+        titulo = f"{self.nome(lg)} | {_app_name(lg)}"
+        # a inicial aparecia cortada no Google em varias linguas: sem o nome da app quando passa das 60 letras (igual em App.tsx)
+        return self.nome(lg) if self.caminho == "/" and len(titulo) > 60 else titulo
 
     def descricao(self, lg: str = "pt") -> str:              # ate ~160 caracteres
         return self.descricao_fixa or texto(self.descricao_chave, lg)
@@ -816,7 +824,10 @@ ADMIN = Pagina("/admin", "", lambda lg: "<h1>Painel</h1>", indexavel=False, no_m
 
 
 def _body_404(lg: str) -> str:
-    return f"<h1>{html.escape(i18n.traduzir('web_404_titulo', lg))}</h1><p>{html.escape(i18n.traduzir('web_404_texto', lg))}</p>{_back_link(lg)}"
+    saidas = "".join(f'<p><a href="{_escaped_path(lg, para)}">{html.escape(i18n.traduzir(chave, lg))}</a></p>'
+                     for para, chave in (("/", "app_nome"), (guias.INDICE, "web_comofazer_titulo")))
+    return (f"<h1>{html.escape(i18n.traduzir('web_404_titulo', lg))}</h1><p>{html.escape(i18n.traduzir('web_404_texto', lg))}</p>"
+            f"{saidas}{_back_link(lg)}")
 
 
 def pagina_nao_encontrada() -> Pagina:

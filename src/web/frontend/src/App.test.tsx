@@ -590,6 +590,9 @@ describe("páginas", () => {
     abrir();
     await screen.findByTestId("pagina-404");
     expect(screen.queryByTestId("nome")).not.toBeInTheDocument(); // o campo do gerador nao esta la
+    const pagina = screen.getByTestId("pagina-404"); // #312: a inicial e os guias, não só o «Voltar»
+    expect(pagina.querySelector('a[href="/"]')).toHaveTextContent("Gerador de Rifas");
+    expect(pagina.querySelector('a[href="/como-fazer"]')).toHaveTextContent("Como fazer uma rifa");
     expect(document.title).toBe("Página não encontrada | Gerador de Rifas");
     await userEvent.click(within(document.body).getByRole("link", { name: /Voltar/ }));
     await waitFor(() => expect(window.location.pathname).toBe("/criar")); // o «Voltar» leva à ferramenta, nunca à landing

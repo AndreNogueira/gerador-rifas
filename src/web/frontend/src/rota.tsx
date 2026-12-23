@@ -54,6 +54,24 @@ export function comPrefixo(para: string, lingua: string | null): string {
   return `/${lingua}${caminho === "/" ? "" : caminho}${cauda}`;
 }
 
+// A página de onde a pessoa veio dentro do site (só o caminho, sem língua nem parâmetros): `document.referrer` não muda na navegação interna.
+let vista = semPrefixo(window.location.pathname);
+let anterior = "";
+function anotarPagina(): void {
+  const atual = semPrefixo(window.location.pathname);
+  if (atual === vista) return;
+  anterior = vista;
+  vista = atual;
+}
+window.addEventListener("popstate", anotarPagina);
+window.addEventListener(EVENTO, anotarPagina);
+
+/** A última página do site antes desta, ou "" se a pessoa chegou agora. */
+export function paginaAnterior(): string {
+  anotarPagina();
+  return anterior;
+}
+
 /** Diz ao router a língua da interface: o URL passa a ter o prefixo certo (sem criar entrada no histórico) e as ligações atualizam-se. */
 export function definirLinguaDaRota(lingua: string): void {
   linguaAtual = lingua;

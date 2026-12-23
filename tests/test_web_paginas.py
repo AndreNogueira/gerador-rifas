@@ -1,4 +1,6 @@
 """Termos, privacidade e contacto: o texto vem de uma so fonte, nada pessoal esta no repositorio e a configuracao (env) e validada."""
+import re
+
 import pytest
 
 pytest.importorskip("fastapi", reason="a webapp precisa do grupo `web` (uv sync)")
@@ -132,3 +134,18 @@ def test_os_termos_dizem_o_que_o_site_faz_e_a_contribuicao_nao_promete_gratuidad
     promessa = {"pt": "gratuito", "pt-br": "gratuito", "en": "free", "es": "gratuito", "fr": "gratuit", "de": "kostenlos", "it": "gratuito"}
     if lingua in promessa:
         assert promessa[lingua] not in i18n.traduzir("web_donativo_chamada", lingua)
+
+
+@pytest.mark.parametrize("lingua", list(i18n.LINGUAS))
+def test_o_changelog_e_a_404_saem_limpos_e_o_titulo_inicial_cabe(lingua, tmp_path):
+    """#312: sem `**` nem crases à vista no changelog, a 404 liga à inicial e aos guias, e o título de «/» não passa das 60 letras."""
+    prefixo = "" if lingua == "pt" else f"/{lingua}"
+    with TestClient(_com_frontend(tmp_path)) as c:
+        h = c.get(f"{prefixo}/changelog").text.split('<div id="raiz">')[1]
+        assert "**" not in h and "`" not in h and 'id="4.0.0"' in h
+        e404 = c.get(f"{prefixo}/nao-existe")
+        assert e404.status_code == 404
+        corpo = e404.text.split('<div id="raiz">')[1]
+        assert f'href="{prefixo or "/"}"' in corpo and f'href="{prefixo}/como-fazer"' in corpo
+        titulo = re.search(r"<title>([^<]+)</title>", c.get(prefixo or "/").text)[1]
+        assert len(titulo) <= 60, (lingua, titulo)
