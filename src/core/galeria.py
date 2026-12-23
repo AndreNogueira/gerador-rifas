@@ -515,15 +515,16 @@ def _rifa_estreita(c, d: Desenho, x: float, yb: float, w: float, h: float, texto
 
     # em cima, ao lado do icone
     y = yb + h - 20
+    cabeca = largura - 42 - (12 if d.enfeite == "losangos" else 0)     # o losango do canto do «Gala» tambem esta em cima
     if textos.titulo.strip():
         f = letras.fonte(textos.titulo, True)
-        linhas, tam = _em_linhas(textos.titulo, f, largura - 42, 17, 11 if folgada else 9.5)
+        linhas, tam = _em_linhas(textos.titulo, f, cabeca, 17, 11 if folgada else 9.5)
         y = escrever(linhas, f, tam, bx + 42, yb + h - (32 if len(linhas) == 1 else 29), tam * 1.12, d.principal)
     if textos.organizacao.strip():
         f = letras.fonte(textos.organizacao)
-        linhas, tam = _em_linhas(textos.organizacao, f, largura - 42, 8.5, 7.5 if folgada else LETRA_MIN)
+        linhas, tam = _em_linhas(textos.organizacao, f, cabeca, 8.5, 7.5 if folgada else LETRA_MIN)
         y = escrever(linhas, f, tam, bx + 42, y - 11.5, tam * 1.12, cinza)
-    premios_cima = min(y - 12, yb + h - 60)                            # por baixo do icone
+    premios_cima = min(y - 12, yb + h - (64 if folgada else 60))       # por baixo do icone
     # em baixo: a data e a autorizacao, na mesma linha se couberem as duas
     y = yb + 13
     datas, f_data, tam_data = [], "Vera", 0.0
