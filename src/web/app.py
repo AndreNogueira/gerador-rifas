@@ -148,6 +148,7 @@ class EntradaChangelog(BaseModel):
     versao: str
     data: str
     seccoes: list[SeccaoChangelog]
+    resumo: list[str] = []      # o resumo curto da versao (opcional), com ligacoes internas `[rotulo](/caminho)`
 
 
 class Changelog(BaseModel):
@@ -422,7 +423,7 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
         """O changelog (`src/web/CHANGELOG.md`: o original, em portugues; `changelog/<lingua>.md`: um resumo traduzido) na lingua do pedido (X-Lingua)."""
         resposta.headers["Cache-Control"] = "public, max-age=300"
         resposta.headers["Vary"] = "X-Lingua, Accept-Language"        # a resposta depende da lingua: as caches nao a podem misturar
-        return Changelog(entradas=[EntradaChangelog(versao=e.versao, data=e.data, seccoes=[SeccaoChangelog(titulo=s.titulo, itens=s.itens)
+        return Changelog(entradas=[EntradaChangelog(versao=e.versao, data=e.data, resumo=e.resumo, seccoes=[SeccaoChangelog(titulo=s.titulo, itens=s.itens)
                                                                                            for s in e.seccoes]) for e in changelog.entradas(lg)])
 
     @app.get("/api/publico", response_model=Publico, tags=["sistema"])

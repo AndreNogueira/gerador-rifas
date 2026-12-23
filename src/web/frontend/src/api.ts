@@ -276,6 +276,8 @@ export interface EntradaChangelog {
   versao: string;
   data: string;
   seccoes: { titulo: string; itens: string[] }[];
+  /** O resumo curto da versão (opcional), com ligações internas `[rótulo](/caminho)`. */
+  resumo?: string[];
 }
 
 export interface PaginaDeTexto {

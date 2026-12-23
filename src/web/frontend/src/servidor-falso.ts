@@ -571,6 +571,7 @@ export class ServidorFalso {
   pedidos: Pedido[] = [];
   proximoId = 1;
   itemDoChangelog = "Uma novidade de teste.";
+  resumoDoChangelog: string[] = [];
   /** a resposta ao próximo PUT de template (um teste pode pôr um erro) */
   respostaTemplate: ((s: Sessao, nome: string) => Sessao) | null = null;
   /** o estado do trabalho a devolver enquanto "gera": uma lista que se vai gastando */
@@ -1013,6 +1014,7 @@ export class ServidorFalso {
           {
             versao: "3.0.0",
             data: "2026-11-08",
+            resumo: this.resumoDoChangelog,
             seccoes: [{ titulo: "Novo", itens: [this.itemDoChangelog] }],
           },
           {
