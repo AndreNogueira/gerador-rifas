@@ -226,6 +226,11 @@
     border: var(--borda) solid var(--linha);
     border-radius: var(--raio-c);
     background: #fff;
+
+    // os bilhetes de meia largura da folha: à mesma largura ficavam muito maiores do que os outros
+    &.estreita {
+      max-width: 20rem;
+    }
   }
   // as caixas de texto com o limite à vista («12/50» no canto)
   .campo-contado {

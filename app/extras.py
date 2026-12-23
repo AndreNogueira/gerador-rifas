@@ -168,6 +168,7 @@ class Galeria(Janela):
         self.v = {k: tk.StringVar() for k in ("titulo", "organizacao", *(f"p{i}" for i in range(1, galeria.MAX_PREMIOS + 1)), "data", "preco", "autorizacao")}
         self.v_n = tk.StringVar(value=str(galeria.MIN_PREMIOS))          # quantos premios (3 a 10): so os das caixas visiveis entram na rifa
         self.v_desenho = tk.StringVar(value=galeria.DESENHOS[0].id)
+        self.v_tamanho = tk.StringVar(value=galeria.TAMANHOS[0].rotulo())                # quantos por folha A4 (e as medidas)
         self.grid_columnconfigure(1, weight=1)
         self.grid_rowconfigure(0, weight=1)
         esq = ctk.CTkScrollableFrame(self, fg_color="transparent", width=340)          # com 10 premios a coluna nao cabe no ecra: rola
@@ -179,6 +180,12 @@ class Galeria(Janela):
             dropdown_hover_color=C["acento_suave"], font=ctk.CTkFont(FONTE, 13), command=self._desenho)
         self.seg.set(galeria.DESENHOS[0].nome)
         self.seg.pack(fill="x", pady=(0, 8))
+        self.etiqueta(esq, t("web_galeria_tamanho")).pack(fill="x")
+        self.menu_tamanho = ctk.CTkOptionMenu(
+            esq, values=[x.rotulo() for x in galeria.TAMANHOS], variable=self.v_tamanho, corner_radius=8, height=34, fg_color=C["campo"],
+            button_color=C["borda"], button_hover_color=C["acento_suave"], text_color=C["texto"], dropdown_fg_color=C["cartao"],
+            dropdown_text_color=C["texto"], dropdown_hover_color=C["acento_suave"], font=ctk.CTkFont(FONTE, 13), command=lambda _: self._agendar(0))
+        self.menu_tamanho.pack(fill="x", pady=(0, 8))
         for chave, rotulo, maximo in (("titulo", t("web_galeria_titulo"), galeria.MAX_TITULO),
                                       ("organizacao", t("web_galeria_organizacao"), galeria.MAX_ORGANIZACAO)):
             self.etiqueta(esq, rotulo).pack(fill="x")
@@ -232,6 +239,9 @@ class Galeria(Janela):
         self.v_desenho.set(next(d.id for d in galeria.DESENHOS if d.nome == nome))
         self._agendar(0)
 
+    def _tamanho(self) -> str:
+        return galeria.id_do_rotulo(self.v_tamanho.get())
+
     def _textos(self) -> core.galeria.Textos:
         return galeria.textos_de_campos({k: x.get() for k, x in self.v.items()}, self._n_premios())
 
@@ -243,7 +253,7 @@ class Galeria(Janela):
     def _desenhar(self) -> None:
         self._espera = None
         self.token += 1
-        token, desenho, textos = self.token, self.v_desenho.get(), self._textos()
+        token, desenho, textos, tamanho = self.token, self.v_desenho.get(), self._textos(), self._tamanho()
         lingua = i18n.atual()
         gc.collect()                                     # ver App._analisar: o lixo do Tk apanha-se no fio principal
 
@@ -252,7 +262,7 @@ class Galeria(Janela):
                 return
             try:
                 with i18n.com_lingua(lingua):
-                    png = core.png_de_pagina(galeria.criar_template(desenho, textos, lingua), 110)
+                    png = core.png_de_pagina(galeria.criar_template(desenho, textos, lingua, tamanho), 110 if tamanho == "grande" else 160)
                 self.app.fila.put(("galeria", token, png, None))
             except Exception as e:                       # os textos que a letra nao tem, etc.
                 self.app.fila.put(("galeria", token, None, e))
@@ -275,7 +285,7 @@ class Galeria(Janela):
     def _usar(self) -> None:
         try:
             with i18n.com_lingua(i18n.atual()):
-                modelo = galeria.criar_template(self.v_desenho.get(), self._textos(), i18n.atual())
+                modelo = galeria.criar_template(self.v_desenho.get(), self._textos(), i18n.atual(), self._tamanho())
                 digitos = galeria.criar_algarismos()
         except core.ErroRifas as e:
             self.l_erro.configure(text=str(e))

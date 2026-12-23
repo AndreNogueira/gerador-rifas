@@ -269,6 +269,7 @@ export interface DadosGaleria {
   data: string;
   preco: string;
   autorizacao: string;
+  tamanho: string;
 }
 
 export interface EntradaChangelog {
@@ -583,10 +584,27 @@ export const api = {
   tutorial: () => pedir<Tutorial>("GET", "/api/tutorial"),
   /** O PNG de um desenho da galeria com estes textos (`t`, `o`, os prémios, de 3 a 10, em `p` repetido, `d`, o preço em `v` e o n.º da autorização em `a`). */
   galeriaPrevia: (
-    p: { desenho: string; t: string; o: string; p: string[]; d: string; v: string; a: string },
+    p: {
+      desenho: string;
+      t: string;
+      o: string;
+      p: string[];
+      d: string;
+      v: string;
+      a: string;
+      tamanho: string;
+    },
     sinal?: AbortSignal,
   ) => {
-    const q = new URLSearchParams({ desenho: p.desenho, t: p.t, o: p.o, d: p.d, v: p.v, a: p.a });
+    const q = new URLSearchParams({
+      desenho: p.desenho,
+      t: p.t,
+      o: p.o,
+      d: p.d,
+      v: p.v,
+      a: p.a,
+      tamanho: p.tamanho,
+    });
     for (const premio of p.p) q.append("p", premio);
     return pedir<Blob>("GET", `/api/galeria/previa.png?${q.toString()}`, { bruto: true, sinal });
   },

@@ -86,6 +86,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_logo_remover: "Remover logótipo",
     web_galeria: "Sem template? Escolha um da galeria",
     web_galeria_usar: "Usar este template",
+    web_galeria_tamanho: "Bilhetes por folha A4",
+    resumo_unico_papel: "{qtd} números · 1 PDF com {paginas} folhas de papel {papel}",
     web_galeria_exemplo_aviso:
       "Ainda não escreveu os dados da sua rifa. Se continuar, os bilhetes saem com um título, prémios e uma data de exemplo.",
     web_galeria_exemplo_usar: "Usar o exemplo",

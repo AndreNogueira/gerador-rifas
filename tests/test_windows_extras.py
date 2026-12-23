@@ -102,6 +102,12 @@ def test_os_campos_da_janela_da_galeria_dao_os_textos_do_bilhete():
     assert len(galeria.textos_de_campos(_campos_galeria(preco="9" * 50), 3).preco) == galeria.MAX_PRECO
 
 
+def test_a_lista_de_tamanhos_da_janela_da_o_id_certo():
+    """Issue #368."""
+    assert [galeria.id_do_rotulo(t.rotulo()) for t in galeria.TAMANHOS] == ["grande", "medio", "pequeno"]
+    assert galeria.id_do_rotulo("outra coisa") == "grande"
+
+
 # ------------------------------------------------------------------ pré-visualização com o pedido todo (M1, M3, M5)
 @pytest.fixture(scope="module")
 def prep_galeria(tmp_path_factory):

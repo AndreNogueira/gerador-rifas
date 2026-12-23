@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { api } from "./api";
+import { api, type Campos } from "./api";
 import {
   dataDeHoje,
   FORMATOS_DATA,
@@ -45,6 +45,22 @@ export const DESENHOS = [
   { id: "aniversario", nome: "Aniversário" },
 ] as const;
 
+/** Os tamanhos do bilhete (`core/galeria.py`: `TAMANHOS`): quantos cabem numa folha A4, e a página do template em pt (para a imagem não saltar). */
+export const TAMANHOS = [
+  { id: "grande", porFolha: 5, rotulo: "5 (189 × 54 mm)", largura: 539, altura: 156 },
+  { id: "medio", porFolha: 8, rotulo: "8 (98 × 70 mm)", largura: 283, altura: 203 },
+  { id: "pequeno", porFolha: 10, rotulo: "10 (98 × 56 mm)", largura: 283, altura: 162 },
+] as const;
+
+/** Quantos números vai ter a rifa, ou 0 se ainda não se sabe ao certo (séries e números saltados: aí é o resumo do gerador que faz as contas). */
+function quantosNumeros({ inicio, fim, prefixos, saltar }: Campos): number {
+  const [de, ate] = [inicio, fim].map((x) => (/^\d+$/.test(x.trim()) ? Number(x) : Number.NaN)) as [
+    number,
+    number,
+  ];
+  return ate >= de && !prefixos.trim() && !saltar.trim() ? ate - de + 1 : 0;
+}
+
 /** Quantos prémios a pessoa pode escolher (`core/galeria.py`: `MIN_PREMIOS`, `MAX_PREMIOS`). */
 export const MIN_PREMIOS = 3;
 export const MAX_PREMIOS = 10;
@@ -83,12 +99,15 @@ function Contagem({ valor, max }: { valor: string; max: number }) {
  * «Sem template? Escolha um da galeria»: um desenho, os textos da rifa, e «Usar este template» cria o template e os algarismos na sessão.
  * A pré-visualização desenha-se no servidor (com os textos escritos); as letras que a Vera não tem dão um aviso em vez de uma imagem.
  */
-export function Galeria({ desativado }: { desativado: boolean }) {
+export function Galeria({ desativado, campos }: { desativado: boolean; campos: Campos }) {
   const { t, lingua } = useI18n();
   const s = useSessao();
   const { confirmar } = useDialogos();
   const [aberto, setAberto] = useState(false);
   const [desenho, setDesenho] = useState<string>(DESENHOS[0].id);
+  const [idTamanho, setIdTamanho] = useState<string>(TAMANHOS[0].id);
+  const tamanho = TAMANHOS.find((x) => x.id === idTamanho) ?? TAMANHOS[0];
+  const numeros = quantosNumeros(campos);
   const [f, setF] = useState<Textos>(VAZIOS);
   const [quantos, setQuantos] = useState(MIN_PREMIOS);
   const [diaIso, setDiaIso] = useState(""); // a data escolhida no calendário (aaaa-mm-dd)
@@ -141,6 +160,7 @@ export function Galeria({ desativado }: { desativado: boolean }) {
           d: prev.data,
           v: prev.preco,
           a: prev.autorizacao,
+          tamanho: idTamanho,
         },
         controlo.signal,
       )
@@ -157,7 +177,7 @@ export function Galeria({ desativado }: { desativado: boolean }) {
         setPassageira(!erroDeConteudo(e));
       });
     return () => controlo.abort();
-  }, [aberto, desenho, prev, t, tentativa]);
+  }, [aberto, desenho, idTamanho, prev, t, tentativa]);
 
   useEffect(
     () => () => {
@@ -180,6 +200,7 @@ export function Galeria({ desativado }: { desativado: boolean }) {
       data,
       preco: f.preco,
       autorizacao: f.autorizacao,
+      tamanho: idTamanho,
     });
   };
   const nomeDoDesenho = DESENHOS.find((d) => d.id === desenho)?.nome ?? "";
@@ -196,6 +217,29 @@ export function Galeria({ desativado }: { desativado: boolean }) {
         aoEscolher={setDesenho}
         nomeDaLista={t("web_galeria")}
       />
+      <label>
+        {t("web_galeria_tamanho")}
+        <select
+          value={idTamanho}
+          onChange={(e) => setIdTamanho(e.target.value)}
+          data-testid="galeria-tamanho"
+        >
+          {TAMANHOS.map((x) => (
+            <option key={x.id} value={x.id}>
+              {x.rotulo}
+            </option>
+          ))}
+        </select>
+      </label>
+      {numeros > 0 && (
+        <p className="suave" aria-live="polite" data-testid="galeria-folhas">
+          {t("resumo_unico_papel", {
+            qtd: numeros,
+            paginas: Math.ceil(numeros / tamanho.porFolha),
+            papel: "A4",
+          })}
+        </p>
+      )}
       {erro ? (
         <p role="alert" className="cor-aviso" data-testid="galeria-erro">
           {erro}
@@ -203,12 +247,12 @@ export function Galeria({ desativado }: { desativado: boolean }) {
       ) : (
         imagem && (
           <img
-            className="galeria-previa"
+            className={`galeria-previa${tamanho.id === "grande" ? "" : " estreita"}`}
             src={imagem}
             alt={nomeDoDesenho}
             data-testid="galeria-previa"
-            width={535}
-            height={152}
+            width={tamanho.largura}
+            height={tamanho.altura}
           />
         )
       )}

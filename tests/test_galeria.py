@@ -323,3 +323,87 @@ def test_outros_numeros_na_autorizacao_nao_atrapalham_o_motor(tmp_path, algarism
 def test_a_ajuda_da_autorizacao_nao_promete_que_a_rifa_fica_legal(lg):
     dica = i18n.TEXTOS[lg]["web_galeria_autorizacao_dica"].lower()
     assert not [p for p in ("legal", "legaal", "legale", "légal", "законн", "νόμιμ", "合法", "합법", "वैध", "yasal", "hợp pháp") if p in dica]
+
+
+# ------------------------------------------------------------------ bilhetes mais pequenos (#368)
+PEQUENOS = [t.id for t in galeria.TAMANHOS if t.id != "grande"]
+
+
+def _pedido(lg: str, n: int) -> galeria.Textos:
+    b = galeria_textos.bilhete(lg)
+    return galeria.Textos(b.titulo, b.organizacao, tuple(f"{i}. {b.premios[1].split(':')[-1].split('：')[-1].strip()}" for i in range(1, n + 1)), b.data, "2 €", "0345/2026")
+
+
+@pytest.mark.parametrize("t", galeria.TAMANHOS, ids=[t.id for t in galeria.TAMANHOS])
+def test_cabem_na_a4_tantos_como_a_lista_diz(tmp_path, algarismos, t):
+    p = tmp_path / "t.pdf"
+    p.write_bytes(galeria.criar_template("gala", galeria.Textos(), tamanho=t.id))
+    prep = core.preparar(p, algarismos)
+    assert prep.com_folha("A4", 5).por_pagina == t.por_folha == prep.com_folha("A4", 5).disp.maximo
+    assert galeria.id_do_rotulo(t.rotulo()) == t.id
+    assert [x.rotulo() for x in galeria.TAMANHOS] == ["5 (189 × 54 mm)", "8 (98 × 70 mm)", "10 (98 × 56 mm)"]
+
+
+@pytest.mark.parametrize("n", [0, 3, 10])
+@pytest.mark.parametrize("tamanho", PEQUENOS)
+@pytest.mark.parametrize("desenho", [d.id for d in galeria.DESENHOS])
+def test_cada_desenho_pequeno_tem_talao_e_numero_e_a_folha_sai_verificada(tmp_path, algarismos, desenho, tamanho, n):
+    p = tmp_path / "t.pdf"
+    p.write_bytes(galeria.criar_template(desenho, _pedido("pt", n), "pt", tamanho))
+    prep = core.preparar(p, algarismos)
+    assert prep.info.n_campos == 1 and prep.info.n_numeros == {1: 2} and prep.info.primeiro == "0001"
+    talao, principal = sorted(s.origem[0] for s in prep.info.slots)
+    assert talao < galeria.MARGEM + galeria.TALAO_ESTREITO < principal                                    # um em cada parte
+    r = core.gerar(core.Trabalho(tmp_path / "out", "R", 1, 20, digitos=4), prep.com_folha("A4", 5))
+    assert [x.ok for x in r] == [True]
+
+
+@pytest.mark.parametrize("n", [0, 3, 10])
+@pytest.mark.parametrize("tamanho", PEQUENOS)
+@pytest.mark.parametrize("lg", list(i18n.LINGUAS))
+def test_nos_pequenos_nada_se_sobrepoe_nem_sai_do_bilhete_nem_fica_ilegivel(lg, tamanho, n):
+    t = galeria.TAMANHO_POR_ID[tamanho]
+    pedido = _pedido(lg, n)
+    try:
+        caixas = _letras(galeria.criar_template("gala", pedido, lg, tamanho))
+    except core.ErroRifas as e:
+        assert e.chave == "err_galeria_nao_cabe" and n == 10                                               # so se recusa quando ha muitos premios
+        return
+    escrito = "".join(c for c, _, _ in caixas)
+    assert all(p.replace(" ", "") in escrito for p in pedido.premios) and "2€" in escrito and "0345/2026" in escrito
+    assert min(tam for _, _, tam in caixas) >= 5.5 and (n == 0 or min(tam for c, _, tam in caixas[escrito.index(pedido.premios[0].replace(" ", "")):][:4]) >= galeria.LETRA_MIN)
+    principal = [k for _, k, _ in caixas if k[0] > galeria.MARGEM + galeria.TALAO_ESTREITO]
+    assert max(k[2] for k in principal) < galeria.MARGEM + t.largura - 8
+    assert min(k[1] for k in principal) > galeria.MARGEM + 9.5 and max(k[3] for k in principal) < galeria.MARGEM + t.altura - 12
+    for i, a in enumerate(principal):
+        for b in principal[i + 1:]:
+            assert min(a[2], b[2]) - max(a[0], b[0]) < 1.2 or min(a[3], b[3]) - max(a[1], b[1]) < 0.6, (a, b)
+
+
+@pytest.mark.parametrize("tamanho", PEQUENOS)
+def test_premios_que_nao_cabem_sao_recusados_e_nunca_encolhidos(tamanho):
+    compridos = tuple(("Cabaz de Natal com produtos regionais, vinhos e doces ")[:47] + f"{i:03d}"[-3:] for i in range(11, 21))
+    e = erro_de(galeria.criar_template, "bosque", galeria.Textos("RIFA GRANDE", "Associação", compridos, "Sorteio: 24/12/2026"), "pt", "pequeno")
+    assert e[1] == "err_galeria_nao_cabe"
+    for quantos in range(1, 11):                                                                        # ou cabem todos com letra que se le, ou nao sai bilhete
+        try:
+            caixas = _letras(galeria.criar_template("bosque", galeria.Textos("RIFA", premios=compridos[:quantos]), "pt", tamanho))
+        except core.ErroRifas as x:
+            assert x.chave == "err_galeria_nao_cabe" and quantos > 3
+            continue
+        assert "".join(c for c, _, _ in caixas).count("CabazdeNatal") == quantos
+        assert min(t for c, _, t in caixas if c == "z") >= galeria.LETRA_MIN
+
+
+@pytest.mark.parametrize("tamanho", PEQUENOS)
+@pytest.mark.parametrize("lg", list(i18n.LINGUAS))
+def test_o_bilhete_de_exemplo_cabe_em_todos_os_tamanhos_e_linguas(lg, tamanho):
+    assert galeria_textos.bilhete(lg).data.replace(" ", "") in _texto(galeria.criar_template("natal", galeria.Textos(), lg, tamanho)).replace(" ", "")
+
+
+def test_nos_pequenos_a_autorizacao_e_o_preco_seguem_as_mesmas_regras():
+    assert erro_de(galeria.criar_template, "gala", galeria.Textos("R", preco="0001"), "pt", "medio")[1] == "err_galeria_numero"
+    assert erro_de(galeria.criar_template, "gala", galeria.Textos("R", autorizacao="0001/2026"), "pt", "pequeno")[1] == "err_galeria_numero"
+    em_duas = _letras(galeria.criar_template("gala", galeria.Textos("R", preco="M" * galeria.MAX_PRECO), "pt", "pequeno"))      # ao lado do numero ha duas linhas
+    assert len({round(k[1]) for c, k, t in em_duas if c == "M"}) == 2 and min(t for c, _, t in em_duas if c == "M") >= galeria.LETRA_MIN
+    assert erro_de(galeria.criar_template, "gala", TEXTOS, "pt", "gigante")[1] == "err_galeria_texto"

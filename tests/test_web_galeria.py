@@ -110,6 +110,22 @@ def test_a_autorizacao_vai_no_bilhete_e_0001_e_recusado_com_a_razao(c):
     assert r.status_code == 200 and r.json()["pronto"]
 
 
+def test_o_tamanho_do_bilhete_muda_a_folha_e_os_premios_que_nao_cabem_sao_recusados(c):
+    """Issue #368."""
+    h = {"X-Lingua": "pt"}
+    s = c.post("/api/sessoes", headers=h).json()["sessao"]
+    campos = dict(nome="Rifa", inicio="1", fim="40", digitos="4", modo="unico", max_ficheiro="300", papel="A4", margem="5", porfolha="")
+    for tamanho, folhas in (("grande", 8), ("medio", 5), ("pequeno", 4)):
+        r = c.post(f"/api/sessoes/{s}/galeria", json={"desenho": "gala", **TEXTOS, "tamanho": tamanho}, headers=h)
+        assert r.status_code == 200 and r.json()["pronto"]
+        assert f"{folhas} folhas" in c.post(f"/api/sessoes/{s}/calcular", json=campos, headers=h).json()["resumo"]["texto"]
+        assert c.get("/api/galeria/previa.png", params={"desenho": "gala", "tamanho": tamanho}).content[:8] == PNG
+    muitos = {"desenho": "gala", "titulo": "Rifa", "premios": ["Cabaz de Natal com produtos regionais e vinhos"] * 10, "tamanho": "pequeno"}
+    mau = c.post(f"/api/sessoes/{s}/galeria", json=muitos, headers=h)
+    assert mau.status_code == 422 and mau.json()["tipo"] == "aviso" and "Escreva menos prémios" in mau.json()["detail"]
+    assert c.get("/api/galeria/previa.png", params={"desenho": "gala", "tamanho": "gigante"}).status_code == 422
+
+
 def test_o_metrico_da_galeria_so_leva_o_id_do_desenho(c, tmp_path):
     s = c.post("/api/sessoes").json()["sessao"]
     c.post(f"/api/sessoes/{s}/galeria", json={"desenho": "bosque", "titulo": "Segredo da associacao"})

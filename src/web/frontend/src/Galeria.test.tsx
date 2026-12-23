@@ -69,6 +69,7 @@ describe("galeria de templates (M4)", () => {
       data: "",
       preco: "",
       autorizacao: "",
+      tamanho: "grande",
     });
     expect(t("estado-algarismos")).toHaveTextContent("Vera");
     expect(await screen.findByTestId("papel")).toBeInTheDocument(); // uma rifa: aparece o painel da folha
@@ -240,6 +241,27 @@ describe("galeria de templates (M4)", () => {
     await userEvent.click(t("galeria-usar"));
     await waitFor(() => expect(servidor.chamadas("POST", /\/galeria$/)).toHaveLength(1));
     expect(servidor.chamadas("POST", /\/galeria$/)[0]?.corpo).toMatchObject({ autorizacao: "12/2026" });
+  });
+
+  it("o tamanho do bilhete muda a pré-visualização, as folhas que se gastam e a rifa (#368)", async () => {
+    abrir();
+    await userEvent.click((await screen.findByTestId("galeria")).querySelector("summary") as Element);
+    const tamanho = screen.getByLabelText("Bilhetes por folha A4") as HTMLSelectElement;
+    expect([...tamanho.options].map((o) => o.textContent)).toEqual([
+      "5 (189 × 54 mm)",
+      "8 (98 × 70 mm)",
+      "10 (98 × 56 mm)",
+    ]);
+    await userEvent.clear(screen.getByLabelText("Até"));
+    await userEvent.type(screen.getByLabelText("Até"), "500");
+    expect(t("galeria-folhas")).toHaveTextContent("500 números · 1 PDF com 100 folhas de papel A4");
+    await userEvent.selectOptions(tamanho, "medio");
+    expect(t("galeria-folhas")).toHaveTextContent("com 63 folhas");
+    await waitFor(() => expect(previas().some((p) => p.url.includes("tamanho=medio"))).toBe(true));
+    await userEvent.type(t("galeria-titulo"), "Rifa");
+    await userEvent.click(t("galeria-usar"));
+    await waitFor(() => expect(servidor.chamadas("POST", /\/galeria$/)).toHaveLength(1));
+    expect(servidor.chamadas("POST", /\/galeria$/)[0]?.corpo).toMatchObject({ tamanho: "medio" });
   });
 
   it("«Escrever à mão» troca o calendário por uma caixa de texto livre", async () => {

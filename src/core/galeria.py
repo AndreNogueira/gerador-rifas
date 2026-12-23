@@ -1,6 +1,6 @@
 """M4: galeria de templates prontos, para quem nao sabe fazer o template no Canva.
 
-Cada desenho e UMA rifa (535 x 152 pt, 189 x 54 mm) com talao: o numero 0001 aparece duas vezes (talao e parte principal), como o motor
+Cada desenho e UMA rifa (535 x 152 pt, 189 x 54 mm; ha mais dois tamanhos, `TAMANHOS`) com talao: o numero 0001 aparece duas vezes (talao e parte principal), como o motor
 exige, e a webapp enche a folha com copias. Os textos (titulo, organizacao, premios, data, preco, n.o da autorizacao) escreve-os quem usa. A letra e a Vera
 (Bitstream Vera, que vem com o reportlab: livre, pode-se embeber em PDFs) e os algarismos 0-9 vem noutro PDF na mesma letra.
 Os desenhos sao originais deste projeto (nada de associacoes, marcas nem do Canva). O reportlab so se importa ao usar a galeria.
@@ -32,6 +32,25 @@ PREMIOS_PASSO, PREMIOS_ENTRELINHA, PREMIOS_GOTEIRA = 13.0, 1.12, 12.0       # en
 
 
 @dataclass(frozen=True)
+class Tamanho:
+    id: str
+    largura: float             # pt, a rifa sem a folga da pagina (`MARGEM`)
+    altura: float
+    por_folha: int             # quantas cabem numa A4 com a margem do costume (5 mm): o motor confirma-o nos testes
+
+    def rotulo(self) -> str:
+        """«8 (98 × 70 mm)»: igual em todas as linguas."""
+        return f"{self.por_folha} ({self.largura / _PT_POR_MM:.0f} × {self.altura / _PT_POR_MM:.0f} mm)"
+
+
+# O de sempre (uma tira a toda a largura da folha) e dois de meia largura, em 2 colunas de 4 e de 5: a mesma rifa com outra arrumacao (`_rifa_estreita`)
+TAMANHOS = (Tamanho("grande", LARGURA, ALTURA, 5), Tamanho("medio", 279.0, 199.0, 8), Tamanho("pequeno", 279.0, 158.0, 10))
+TAMANHO_POR_ID = {t.id: t for t in TAMANHOS}
+_PT_POR_MM = 72 / 25.4
+TALAO_ESTREITO = 48.0                    # largura do talao nos tamanhos de meia largura
+
+
+@dataclass(frozen=True)
 class Textos:
     titulo: str = ""
     organizacao: str = ""
@@ -50,6 +69,11 @@ class Textos:
             return self
         b = galeria_textos.bilhete(lingua)
         return Textos(b.titulo, b.organizacao, b.premios, b.data)
+
+
+def id_do_rotulo(rotulo: str) -> str:
+    """O id do tamanho a partir do que a lista da app Windows mostra (`Tamanho.rotulo`); o de sempre se nao for nenhum."""
+    return next((t.id for t in TAMANHOS if t.rotulo() == rotulo), TAMANHOS[0].id)
 
 
 def textos_de_campos(v: dict, n_premios: int) -> Textos:
@@ -147,31 +171,38 @@ def _partir_titulo(texto: str, fonte: str, maximo: float) -> tuple[list[str], fl
     return list(linhas), tam
 
 
-def _dispor_premios(premios: list[str], largura: float) -> tuple[float, list[tuple[str, str, float, float]]]:
+def _dispor_premios(premios: list[str], largura: float, cima: float | None = None,
+                    baixo: float = PREMIOS_BAIXO) -> tuple[float, list[tuple[str, str, float, float]]]:
     """A letra dos premios (a mesma em todos) e, para cada um, (texto, fonte, x, y) a contar do canto de baixo da rifa e da margem dos textos.
-    Com mais de `POR_COLUNA`, experimenta-se numa coluna de linhas mais juntas e em duas colunas repartidas conforme o texto; fica a letra maior."""
+    Com mais de `POR_COLUNA`, experimenta-se numa coluna de linhas mais juntas e em duas colunas repartidas conforme o texto; fica a letra maior.
+    Com `cima` (a linha mais alta) e `baixo` (o fundo) o espaco e outro, o dos tamanhos de meia largura: ai as linhas apertam-se e ha duas colunas logo que ajude."""
     if not premios:
         return PREMIO_MAX, []
     fontes = [letras.fonte(p) for p in premios]
     em = [_largura(p, f, 1) for p, f in zip(premios, fontes, strict=True)]                       # a largura de cada um com letra de 1 pt
     n = len(premios)
+    topo = PREMIOS_TOPO if cima is None else cima
 
     def letra(filas: int, em_total: float, livre: float) -> float:
-        altura = (PREMIOS_TOPO - PREMIOS_BAIXO) / ((filas - 1) * PREMIOS_ENTRELINHA + 0.24)        # 0,24: o que as letras descem abaixo da ultima linha
+        altura = (topo - baixo) / ((filas - 1) * PREMIOS_ENTRELINHA + 0.24)        # 0,24: o que as letras descem abaixo da ultima linha
         cabe = min(PREMIO_MAX if filas <= POR_COLUNA else PREMIO_CHEIO, livre / max(em_total, 0.01), altura)
         return max(PREMIO_MIN, math.floor(cabe * 4) / 4)                                          # de 0,25 em 0,25 pt
 
     filas, tam = n, letra(n, max(em), largura)
-    if n > POR_COLUNA:
-        for k in range((n + 1) // 2, POR_COLUNA + 1):                                              # k premios na 1.a coluna, os outros na 2.a
+    if n > POR_COLUNA or cima is not None:
+        for k in range((n + 1) // 2, min(POR_COLUNA + 1, n)):                                              # k premios na 1.a coluna, os outros na 2.a
             t2 = letra(k, max(em[:k]) + max(em[k:]), largura - PREMIOS_GOTEIRA)
-            if t2 > tam or (t2 == tam and filas == n):                                            # com a mesma letra, as duas colunas ficam mais folgadas
+            if t2 > tam or (t2 == tam and filas == n and n > POR_COLUNA):                                            # com a mesma letra, as duas colunas ficam mais folgadas
                 filas, tam = k, t2
     x2 = 0.0
     if filas < n:                                                                                  # a 2.a coluna comeca a meio, ou onde os textos deixarem
         x2 = min(max(largura / 2 + PREMIOS_GOTEIRA / 2, max(em[:filas]) * tam + PREMIOS_GOTEIRA), largura - max(em[filas:]) * tam)
     p, y = PREMIOS_PASSO, PREMIOS_CIMA
-    if filas > POR_COLUNA:                                                                         # a coluna cheia sobe e aperta as linhas para caber
+    if cima is not None:
+        y = cima
+        if filas > 1:
+            p = min(PREMIOS_PASSO, tam * 1.5, (cima - baixo - tam * 0.24) / (filas - 1))
+    elif filas > POR_COLUNA:                                                                         # a coluna cheia sobe e aperta as linhas para caber
         p, y = min(tam * 1.3, (PREMIOS_TOPO - PREMIOS_BAIXO - tam * 0.24) / (filas - 1)), PREMIOS_TOPO
     return tam, [(texto, f, x2 if i >= filas else 0.0, y - (i % filas) * p) for i, (texto, f) in enumerate(zip(premios, fontes, strict=True))]
 
@@ -333,9 +364,8 @@ def _canto(c, d: Desenho, x: float, yb: float, largura: float, textos: Textos, l
         c.drawString(x, yb + (24, 27, 32)[n], preco)
 
 
-def _rifa(c, d: Desenho, x: float, yb: float, w: float, h: float, textos: Textos, numero: str = "0001",
-          rotulos: galeria_textos.Bilhete = galeria_textos.BILHETES["pt"], lingua: str = "pt") -> None:
-    c.saveState()
+def _papel_e_talao(c, d: Desenho, x: float, yb: float, w: float, h: float, talao: float, numero: str, rotulos: galeria_textos.Bilhete) -> None:
+    """O fundo da rifa e o talao a esquerda, com o numero a subir."""
     c.setLineWidth(2)
     c.setStrokeColorRGB(*d.principal)
     c.setFillColorRGB(*d.papel)
@@ -343,27 +373,33 @@ def _rifa(c, d: Desenho, x: float, yb: float, w: float, h: float, textos: Textos
     # talao (esquerda), tracejado a separar
     c.setFillColorRGB(*d.talao)
     c.setLineWidth(0)
-    c.roundRect(x + 1, yb + 1, TALAO, h - 2, 9, stroke=0, fill=1)
-    c.rect(x + TALAO - 12, yb + 1, 12, h - 2, stroke=0, fill=1)
+    c.roundRect(x + 1, yb + 1, talao, h - 2, 9, stroke=0, fill=1)
+    c.rect(x + talao - 12, yb + 1, 12, h - 2, stroke=0, fill=1)
     c.setStrokeColorRGB(*d.principal)
     c.setLineWidth(1)
     c.setDash(3, 3)
-    c.line(x + TALAO, yb + 6, x + TALAO, yb + h - 6)
+    c.line(x + talao, yb + 6, x + talao, yb + h - 6)
     c.setDash()
     # numero do talao (a subir)
     c.setFillColorRGB(*d.destaque)
     c.saveState()
-    c.translate(x + TALAO / 2 + 6, yb + h / 2 - 25)
+    c.translate(x + talao / 2 + 6, yb + h / 2 - 25)
     c.rotate(90)
     c.setFont("VeraBd", 19)
     c.drawString(0, 0, numero)
     c.restoreState()
     c.setFillColorRGB(0.35, 0.35, 0.35)
     c.saveState()
-    c.translate(x + TALAO / 2 - 12, yb + h / 2 - 8)
+    c.translate(x + talao / 2 - 12, yb + h / 2 - 8)
     c.rotate(90)
     _rotulo(c, 0, 0, rotulos.numero, 9, 40)
     c.restoreState()
+
+
+def _rifa(c, d: Desenho, x: float, yb: float, w: float, h: float, textos: Textos, numero: str = "0001",
+          rotulos: galeria_textos.Bilhete = galeria_textos.BILHETES["pt"], lingua: str = "pt") -> None:
+    c.saveState()
+    _papel_e_talao(c, d, x, yb, w, h, TALAO, numero, rotulos)
     # parte principal
     bx = x + TALAO + 14
     _enfeite(c, d, x, yb, w, h, bx)
@@ -418,23 +454,176 @@ def _rifa(c, d: Desenho, x: float, yb: float, w: float, h: float, textos: Textos
     c.restoreState()
 
 
-def criar_template(desenho: str, textos: Textos, lingua: str = "pt") -> bytes:
+def _nao_cabe() -> ErroRifas:
+    return ErroRifas("err_galeria_nao_cabe")
+
+
+def _em_linhas(texto: str, f: str, maximo: float, maior: float, maior_2: float) -> tuple[list[str], float]:
+    """O texto numa linha (letra entre `maior` e `maior_2`) ou em duas (de `maior_2` para baixo), partido entre palavras ou, sem espacos, a meio de uma; se nem com
+    a letra mais pequena que se le (`LETRA_MIN`) cabe em `maximo` pt, err_galeria_nao_cabe."""
+    texto = texto.strip()
+    tam = _ajustar(texto, f, maior, maximo, maior_2)
+    if _largura(texto, f, tam) <= maximo:
+        return [texto], tam
+    palavras = [(texto[:i].rstrip(), texto[i:].lstrip()) for i, c in enumerate(texto) if c == " "]
+    letras_ = [(texto[:i].rstrip(), texto[i:].lstrip()) for i in range(1, len(texto)) if not unicodedata.combining(texto[i])]
+    for cortes in (palavras, letras_):
+        if cortes:
+            linhas = [t.strip(" ·") for t in min(cortes, key=lambda par: max(_largura(t, f, 10) for t in par))]          # «Associação · Festa»: o ponto sai
+            tam = min(_ajustar(t, f, maior_2, maximo, LETRA_MIN) for t in linhas)
+            if all(_largura(t, f, tam) <= maximo for t in linhas):
+                return linhas, tam
+    raise _nao_cabe()
+
+
+def _enfeite_estreito(c, d: Desenho, x: float, yb: float, w: float, h: float, bx: float) -> None:
+    """O enfeite nos tamanhos de meia largura. Os motivos contam com o talao de 62 pt e, em cima, com a coluna do numero a direita (que aqui nao ha): recua-se `x` e
+    desenha-se a faixa de cima noutra passagem, com a rifa a fingir que e mais larga, cada passagem recortada ao seu lugar."""
+    recuo = TALAO - TALAO_ESTREITO
+    passagens = [(0.0, h, 0.0)]                                        # (de, ate, largura a mais)
+    if d.enfeite in galeria_enfeites.MOTIVOS:
+        passagens = [(0.0, h - 15, 0.0), (h - 15, h, 144.0)]
+    for de, ate, mais in passagens:
+        c.saveState()
+        p = c.beginPath()
+        p.rect(x + TALAO_ESTREITO + 2, yb + de, w - TALAO_ESTREITO - 4, ate - de)
+        c.clipPath(p, stroke=0, fill=0)
+        _enfeite(c, d, x - recuo, yb, w + recuo + mais, h, bx)
+        c.restoreState()
+
+
+def _rifa_estreita(c, d: Desenho, x: float, yb: float, w: float, h: float, textos: Textos, numero: str, rotulos: galeria_textos.Bilhete, lingua: str,
+                   folgada: bool) -> None:
+    """A rifa de meia largura: de cima para baixo, o titulo e a organizacao, os premios, o numero com o preco ao lado, «Nome» e «Tel.» e, no fundo, a data e a
+    autorizacao. Os premios ficam com o que sobrar; se nao couberem com letra que se leia, err_galeria_nao_cabe.
+    `folgada`: uma linha para «Nome» e outra para «Tel.», e o titulo parte-se em dois antes de encolher muito; senao poupa-se altura para os premios."""
+    c.saveState()
+    _papel_e_talao(c, d, x, yb, w, h, TALAO_ESTREITO, numero, rotulos)
+    bx = x + TALAO_ESTREITO + 14
+    largura = x + w - 10 - bx
+    fundo = largura - 14                                               # as linhas de baixo param antes do losango do «Gala»
+    _enfeite_estreito(c, d, x, yb, w, h, bx)
+    cinza = (0.35, 0.35, 0.35)
+
+    def escrever(linhas: list[str], f: str, tam: float, px: float, y: float, passo: float, cor: tuple) -> float:
+        """As linhas a partir de `y` para baixo; devolve onde ficou a ultima."""
+        c.setFillColorRGB(*cor)
+        c.setFont(f, tam)
+        for i, linha in enumerate(linhas):
+            c.drawString(px, y - i * passo, linha)
+        return y - (len(linhas) - 1) * passo
+
+    # em cima, ao lado do icone
+    y = yb + h - 20
+    if textos.titulo.strip():
+        f = letras.fonte(textos.titulo, True)
+        linhas, tam = _em_linhas(textos.titulo, f, largura - 42, 17, 11 if folgada else 9.5)
+        y = escrever(linhas, f, tam, bx + 42, yb + h - (32 if len(linhas) == 1 else 29), tam * 1.12, d.principal)
+    if textos.organizacao.strip():
+        f = letras.fonte(textos.organizacao)
+        linhas, tam = _em_linhas(textos.organizacao, f, largura - 42, 8.5, 7.5 if folgada else LETRA_MIN)
+        y = escrever(linhas, f, tam, bx + 42, y - 11.5, tam * 1.12, cinza)
+    premios_cima = min(y - 12, yb + h - 60)                            # por baixo do icone
+    # em baixo: a data e a autorizacao, na mesma linha se couberem as duas
+    y = yb + 13
+    datas, f_data, tam_data = [], "Vera", 0.0
+    if textos.data.strip():
+        f_data = letras.fonte(textos.data, True)
+        datas, tam_data = _em_linhas(textos.data, f_data, fundo, 10, 8)
+    if textos.autorizacao.strip():
+        rotulo, n_aut = _linha_autorizacao(textos.autorizacao, lingua)
+        inteira = f"{rotulo} {n_aut}".strip()
+        f = letras.fonte(inteira)
+        livre = fundo - 10 - _largura(inteira, f, LETRA_MIN)
+        if len(datas) == 1 and _largura(datas[0], f_data, 8.5) <= livre:                       # a data encolhe um nada para poupar uma linha aos premios
+            tam_data = _ajustar(datas[0], f_data, tam_data, livre, 8.5)
+            livre = fundo - 10 - _largura(datas[0], f_data, tam_data)
+            _autorizacao(c, bx + fundo - _largura(inteira, f, _ajustar(inteira, f, AUTORIZACAO_MAX, livre, LETRA_MIN)), y, livre, rotulo, n_aut)
+        else:
+            y += _autorizacao(c, bx, y, fundo, rotulo, n_aut) * 8.5 + 1.5
+    if datas:
+        y += (len(datas) - 1) * tam_data * 1.12
+        escrever(datas, f_data, tam_data, bx, y, tam_data * 1.12, d.principal)
+        y += tam_data * 0.75 + 0.5
+    # «Nome» e «Tel.»: uma linha para cada um ou os dois na mesma
+    c.setFillColorRGB(*cinza)
+    c.setLineWidth(0.6)
+    c.setStrokeColorRGB(0.5, 0.5, 0.5)
+    c.setDash(1, 2)
+
+    def campo(rotulo: str, x0: float, x1: float, y: float) -> None:
+        _rotulo(c, x0, y, rotulo, 8, 33)
+        f = letras.fonte(rotulo)
+        c.line(x0 + _largura(rotulo, f, _ajustar(rotulo, f, 8, 33, 5)) + 3, y - 2, x1, y - 2)
+
+    y += 14 if folgada else 13
+    if folgada:
+        campo(rotulos.telefone, bx, bx + largura, y)
+        y += 17
+        campo(rotulos.nome, bx, bx + largura, y)
+    else:
+        campo(rotulos.nome, bx, bx + largura * 0.56, y)
+        campo(rotulos.telefone, bx + largura * 0.56 + 6, bx + largura, y)
+    c.setDash()
+    # o numero, e o preco ao lado
+    y += 9
+    alto, tam_numero = (26, 20) if h > 180 else (21, 17)
+    _rotulo(c, bx, y + alto / 2 - 4, rotulos.numero, 11, 18)
+    c.setStrokeColorRGB(*d.destaque)
+    c.setLineWidth(2)
+    c.setFillColorRGB(*d.talao)
+    c.roundRect(bx + 20, y, 92, alto, 7, stroke=1, fill=1)
+    c.setFillColorRGB(*d.destaque)
+    c.setFont("VeraBd", tam_numero)
+    c.drawString(bx + 20 + (92 - _largura(numero, "VeraBd", tam_numero)) / 2, y + alto / 2 - tam_numero * 0.365, numero)
+    if textos.preco.strip():
+        f = letras.fonte(textos.preco, True)
+        linhas, tam = _em_linhas(textos.preco, f, largura - 122, 16, 10)
+        meio = y + alto / 2 - tam * 0.365
+        escrever(linhas, f, tam, bx + 122, meio + (len(linhas) - 1) * tam * 0.56, tam * 1.12, d.principal)
+    # no meio, os premios
+    tam, dispostos = _dispor_premios([p for p in textos.premios if p.strip()], largura, premios_cima, y + alto + 2)
+    if tam < LETRA_MIN:
+        raise _nao_cabe()
+    c.setFillColorRGB(0.15, 0.15, 0.15)
+    for linha, f, dx, py in dispostos:
+        c.setFont(f, tam)
+        c.drawString(bx + dx, py, linha)
+    c.restoreState()
+
+
+def _desenhar(d: Desenho, t: Tamanho, textos: Textos, lingua: str, folgada: bool) -> bytes:
+    from reportlab.pdfgen import canvas
+    largura, altura = t.largura + 2 * MARGEM, t.altura + 2 * MARGEM
+    saida = io.BytesIO()
+    c = canvas.Canvas(saida, pagesize=(largura, altura), pageCompression=1, invariant=1)   # invariant: mesmos bytes para os mesmos textos
+    c.setFillColorRGB(1, 1, 1)
+    c.rect(0, 0, largura, altura, stroke=0, fill=1)
+    rotulos = galeria_textos.bilhete(lingua)
+    if t.largura == LARGURA:
+        _rifa(c, d, MARGEM, MARGEM, t.largura, t.altura, textos, rotulos=rotulos, lingua=lingua)
+    else:
+        _rifa_estreita(c, d, MARGEM, MARGEM, t.largura, t.altura, textos, "0001", rotulos, lingua, folgada)
+    c.save()
+    return saida.getvalue()
+
+
+def criar_template(desenho: str, textos: Textos, lingua: str = "pt", tamanho: str = "grande") -> bytes:
     """O PDF do template (a pagina e a rifa, com 2 pt de folga): 1 rifa com talao, numero 0001 duas vezes. `lingua` e a dos rotulos («Nº», «Nome:»,
-    «Tel.:») e do texto de exemplo. `ErroRifas` se o desenho nao existe ou os textos nao cabem na letra."""
-    d = POR_ID.get(desenho)
-    if d is None:
+    «Tel.:») e do texto de exemplo; `tamanho`, um id de `TAMANHOS`. `ErroRifas` se o desenho ou o tamanho nao existem ou os textos nao cabem."""
+    d, t = POR_ID.get(desenho), TAMANHO_POR_ID.get(tamanho)
+    if d is None or t is None:
         raise ErroRifas("err_galeria_texto", car="?")
     textos = textos.ou_exemplo(lingua)
     validar(textos)
-    from reportlab.pdfgen import canvas
-    saida = io.BytesIO()
-    c = canvas.Canvas(saida, pagesize=(LARGURA + 2 * MARGEM, ALTURA + 2 * MARGEM), pageCompression=1, invariant=1)   # invariant: mesmos bytes para os mesmos textos
-    c.setFillColorRGB(1, 1, 1)
-    c.rect(0, 0, LARGURA + 2 * MARGEM, ALTURA + 2 * MARGEM, stroke=0, fill=1)
-    _rifa(c, d, MARGEM, MARGEM, LARGURA, ALTURA, textos, rotulos=galeria_textos.bilhete(lingua), lingua=lingua)
-    c.save()
-    _confirmar_numero(saida.getvalue())
-    return saida.getvalue()
+    try:                                                               # o medio so se aperta se os premios precisarem do espaco
+        pdf = _desenhar(d, t, textos, lingua, t.id == "medio")
+    except ErroRifas as e:
+        if t.id != "medio" or e.chave != "err_galeria_nao_cabe":
+            raise
+        pdf = _desenhar(d, t, textos, lingua, False)
+    _confirmar_numero(pdf)
+    return pdf
 
 
 def criar_algarismos() -> bytes:

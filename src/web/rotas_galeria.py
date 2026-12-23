@@ -30,6 +30,7 @@ class PedidoGaleria(BaseModel):
     data: str = Field("", max_length=galeria.MAX_DATA)
     preco: str = Field("", max_length=galeria.MAX_PRECO)
     autorizacao: str = Field("", max_length=galeria.MAX_AUTORIZACAO)
+    tamanho: str = Field("grande", max_length=20)          # um id de `galeria.TAMANHOS`
 
     def textos(self) -> galeria.Textos:
         return galeria.Textos(self.titulo, self.organizacao, tuple(p[:galeria.MAX_PREMIO] for p in self.premios), self.data, self.preco, self.autorizacao)
@@ -40,10 +41,12 @@ async def preview(desenho: str = Query(max_length=20), t: str = Query("", max_le
                  o: str = Query("", max_length=galeria.MAX_ORGANIZACAO),
                  p: Annotated[list[Annotated[str, StringConstraints(max_length=galeria.MAX_PREMIO)]], Query(max_length=galeria.MAX_PREMIOS)] = [],  # noqa: B006
                  d: str = Query("", max_length=galeria.MAX_DATA), v: str = Query("", max_length=galeria.MAX_PRECO),
-                 a: str = Query("", max_length=galeria.MAX_AUTORIZACAO), serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
+                 a: str = Query("", max_length=galeria.MAX_AUTORIZACAO), tamanho: str = Query("grande", max_length=20),
+                 serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
     """O PNG do desenho com estes textos (so se desenha, nada se guarda)."""
     try:
-        r = await serv.motor.curto(trabalhos.galeria_png, desenho, galeria.Textos(t, o, tuple(p), d, v, a), lg, 110)
+        r = await serv.motor.curto(trabalhos.galeria_png, desenho, galeria.Textos(t, o, tuple(p), d, v, a), lg, tamanho,
+                                     110 if tamanho == "grande" else 160)
     except Ocupado:
         raise _busy(lg) from None
     except (asyncio.TimeoutError, BrokenProcessPool) as e:
@@ -62,7 +65,7 @@ async def use(id_: str, pedido: PedidoGaleria, serv: Servico = Depends(service),
         raise _busy(lg)
     try:
         with i18n.com_lingua(lg):
-            template = galeria.criar_template(pedido.desenho, pedido.textos(), lg)
+            template = galeria.criar_template(pedido.desenho, pedido.textos(), lg, pedido.tamanho)
             algarismos = galeria.criar_algarismos()
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
