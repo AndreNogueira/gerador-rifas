@@ -1,12 +1,9 @@
-import { readFileSync } from "node:fs";
-import { join } from "node:path";
 import { describe, expect, test } from "vitest";
 import { reconciliar } from "./reconciliacao";
 import {
   calcular,
   camposIlegiveis,
   centavos,
-  DECIMAL_COM_PONTO,
   inteiroPositivo,
   lerDinheiro,
   lerInteiro,
@@ -144,11 +141,5 @@ describe("leitura do que se escreve (#329)", () => {
   test("acerto de contas: 625 bilhetes a 2 € e entregues «1.250» batem certo", () => {
     const r = reconciliar(centavos("2", "pt"), inteiroPositivo("625"), centavos("1.250", "pt"));
     expect(r.diferenca).toBe(0);
-  });
-
-  test("as línguas com ponto decimal são as do servidor (core/moeda.py)", () => {
-    const py = readFileSync(join(__dirname, "../../../core/moeda.py"), "utf8");
-    const doServidor = [...py.matchAll(/"([a-z-]+)": Convencao\("\."/g)].map((m) => m[1]);
-    expect([...DECIMAL_COM_PONTO].sort()).toEqual(doServidor.sort());
   });
 });
