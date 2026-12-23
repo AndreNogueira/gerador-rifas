@@ -291,16 +291,6 @@ export interface MetodoDoSorteio {
   codigo: string;
   ligacao: string;
 }
-export interface MetodoDoSorteio {
-  titulo: string;
-  intro: string;
-  dados: string;
-  linguagem: string;
-  passos: string[];
-  exemplo: string;
-  codigo: string;
-  ligacao: string;
-}
 export interface GuiaDeTexto {
   titulo: string;
   intro: string;
