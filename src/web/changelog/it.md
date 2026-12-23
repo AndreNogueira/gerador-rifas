@@ -27,6 +27,9 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **API: finestra di richieste, chiave di idempotenza, validazione senza costo, buoni ed etichette per lotto**.
 - **Pagina di presentazione dell'API** (`/api-publica`, collegata nel piè di pagina), che spiega a cosa serve e rimanda alla documentazione Swagger, dove è già possibile richiedere una chiave.
 - **I miei salvataggi**: un nuovo pulsante salva il modello, le cifre e tutte le opzioni con un nome, da riutilizzare più avanti — tutto resta solo nel browser, mai sul server. È anche possibile richiedere un codice (valido 90 giorni) per portare le opzioni (non i file) su un altro dispositivo.
+- **Chiave API senza aspettare nessuno:** chi chiede una chiave riceve un codice e la ritira da sé, una sola volta, dopo l'approvazione. Senza account né e-mail.
+- **Guide con autore e data:** ogni guida «come fare» dice chi l'ha scritta e quando è stata aggiornata.
+- **Pannello del proprietario:** lotterie generate per dimensione, robot contati a parte e avviso quando le generazioni falliscono, anche con il database fuori servizio.
 
 ### Migliorato
 - **Tutorial e Aiuto unificati** in un’unica sezione.
@@ -40,10 +43,29 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Pagina iniziale con immagini**: il foglio numerato, una vista dello strumento in ogni passo e disegni della galleria; testi più brevi, il limite di 30.000 numeri indicato correttamente e un pulsante finale ben visibile. Le immagini appaiono nella lingua scelta (anche i biglietti di esempio e l'immagine che si vede condividendo il link) e c'è uno spazio per condividere sui social e lasciare un commento.
 - **Senza Microsoft Clarity**: il sito non usa più questo strumento di analisi delle visite, che impostava cookie di terze parti.
 - **Seme dell'estrazione**: guide, aiuto e FAQ ora consigliano la casualità pubblica di drand invece della lotteria.
+- **Pagine più veloci:** l'intestazione compare in meno di un secondo, anche con rete lenta, e le pagine non saltano più mentre si caricano.
+- **App installata:** si apre direttamente sul generatore, nella lingua scelta, e funziona senza rete già dopo la prima visita.
+- **Menu «Crea» visibile sui portatili:** nell'intestazione la lingua diventa un globo con il codice.
+- **Calcolatrice:** i risultati sono in evidenza, capisce valori come «1.500» o «2 €» e avvisa quando non capisce.
+- **Cartellone:** in A3 e A2 ha la stessa composizione dell'A4, con caratteri grandi, e un titolo lungo va su due righe.
+- **Avviso prima di usare l'esempio:** la galleria e il cartellone chiedono conferma prima di uscire con i testi di esempio, se non è stato scritto nulla.
+- **API pubblica:** la quota del giorno torna quando un lotto fallisce, e la documentazione permette di caricare i file e spiega gli errori.
+- **Guide per scuole e associazioni:** indicano il limite di 30.000 numeri, e quella per le scuole inizia con un riassunto dei passi.
 
 ### Corretto
 - **Biglietti della galleria nella lingua scelta**: «N°», «Nome:», «Tel.:» e il testo di esempio uscivano sempre in portoghese. Le lettere «Đ», «Ď» e «ď» non escono più come un quadrato. Anche le miniature del selettore dei disegni seguono la lingua.
 - **Un sito più sicuro**: nuovi limiti per file e immagini enormi, PDF danneggiati e troppe richieste. Gli indirizzi IP non compaiono più nei registri del server e la pagina del QR avvisa che un biglietto copiato mostra lo stesso codice.
+- **Due lotterie insieme:** ogni scheda ha il proprio lavoro e i disegni non si mescolano più.
+- **Ricaricare la pagina:** prefisso, numeri da saltare, nome e tutte le altre opzioni restano.
+- **Rete che cade a metà:** la generazione avvisa e riprende da sola, e un guasto non lascia più il sito bianco né cancella quanto scritto.
+- **Messaggi senza rete:** gli strumenti dicono cosa è fallito e le anteprime tornano con la connessione.
+- **Avviso di sessione scaduta:** compare solo a chi ha perso file, mai nelle pagine che non generano nulla.
+- **Biglietti della galleria:** un titolo lungo non finisce più sotto il numero, e i premi hanno tutti lo stesso carattere, leggibile anche con 10.
+- **Cartellone più leggibile:** il nome dell'associazione e le righe libere si leggono bene in tutti i disegni, e senza titolo si dice cosa manca.
+- **Calendario delle attività:** ogni giorno occupa una riga allineata e le scelte usano il colore del tema.
+- **Caratteri grandi e telefono:** toccare un campo su iPhone non ingrandisce più la pagina, e con il testo raddoppiato non serve più scorrere di lato.
+- **Navigazione da tastiera:** il contorno si vede bene nell'intestazione con tutti i temi, e l'intestazione non va più su due righe.
+- **Copia di sicurezza:** include i codici di «I miei salvataggi» e i disegni condivisi tramite link.
 
 ## 3.104.0 — 2026-12-04
 

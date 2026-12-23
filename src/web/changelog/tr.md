@@ -27,6 +27,9 @@
 - **API: istek penceresi, idempotans anahtarı, ücretsiz doğrulama, parti başına kupon ve etiket**.
 - **API tanıtım sayfası** (`/api-publica`, altbilgide bağlantılı), ne işe yaradığını anlatır ve zaten anahtar istenebilen Swagger belgelerine yönlendirir.
 - **Kayıtlarım**: yeni bir düğme şablonu, rakam dosyasını ve tüm seçenekleri bir ada kaydeder, daha sonra tekrar kullanmak için — her şey yalnızca tarayıcıda kalır, hiçbir zaman sunucuda. Ayrıca seçenekleri (dosyaları değil) başka bir cihaza taşımak için 90 gün geçerli bir kod da istenebilir.
+- **Kimseyi beklemeden API anahtarı:** anahtar isteyen bir kod alır ve onaydan sonra anahtarı yalnızca bir kez kendisi teslim alır. Hesap ya da e-posta gerekmez.
+- **Yazarlı ve tarihli kılavuzlar:** her kılavuz kimin yazdığını ve ne zaman güncellendiğini belirtir.
+- **Sahip paneli:** boyuta göre üretilen çekilişler, ayrı sayılan robotlar ve veritabanı kapalı olsa bile üretim hatalarında uyarı.
 
 ### İyileştirildi
 - **Eğitim ve Yardım birleştirildi** tek bir bölümde.
@@ -40,10 +43,29 @@
 - **Görselli ana sayfa**: numaralı sayfa, her adımda aracın bir görüntüsü ve galeriden tasarımlar; daha kısa metinler, doğru belirtilen 30.000 numara sınırı ve iyi görünen bir son düğme. Görseller seçilen dilde görünür (örnek biletler ve bağlantı paylaşılırken çıkan görsel dahil); sosyal medyada paylaşmak ve yorum bırakmak için de bir alan var.
 - **Microsoft Clarity kaldırıldı**: site, üçüncü taraf çerezleri kaydeden bu ziyaret analizi aracını artık kullanmıyor.
 - **Çekiliş tohumu**: kılavuzlar, yardım ve SSS artık piyango yerine drand'ın herkese açık rastgeleliğini öneriyor.
+- **Sayfalar daha hızlı görünüyor:** yavaş ağda bile üst bölüm bir saniyeden kısa sürede görünür ve sayfalar yüklenirken artık zıplamaz.
+- **Yüklü uygulama:** seçilen dilde doğrudan üreticide açılır ve ilk ziyaretten hemen sonra internetsiz çalışır.
+- **"Oluştur" menüsü dizüstünde görünür:** üst bölümde dil, kodu yazan bir küreye dönüştü.
+- **Hesaplayıcı:** sonuçlar öne çıkar, "1.500" veya "2 €" gibi değerleri anlar, anlamadığında uyarır.
+- **Afiş:** A3 ve A2'de A4 ile aynı düzen ve büyük yazı; uzun başlık iki satıra geçer.
+- **Örneği kullanmadan önce uyarı:** henüz bir şey yazılmadıysa galeri ve afiş, örnek metinlerle devam etmeden önce sorar.
+- **Açık API:** bir toplu iş başarısız olunca günlük kota geri gelir; belgelerden dosya yüklenebilir ve hatalar açıklanır.
+- **Okul ve dernek kılavuzları:** 30.000 numara sınırını belirtir; okul kılavuzu adımların özetiyle başlar.
 
 ### Düzeltildi
 - **Galeri biletleri seçilen dilde**: "No", "Ad:", "Tel.:" ve örnek metin hep Portekizce çıkıyordu. "Đ", "Ď" ve "ď" harfleri artık kare olarak basılmıyor. Tasarım seçicideki küçük resimler de dile göre değişir.
 - **Daha güvenli bir site**: çok büyük dosya ve görseller, bozuk PDF'ler ve aşırı istekler için yeni sınırlar. IP adresleri artık sunucu günlüklerinde görünmüyor ve QR sayfası, kopyalanmış bir biletin aynı kodu gösterdiği konusunda uyarıyor.
+- **Aynı anda iki çekiliş:** her sekmenin kendi işi var ve tasarımlar artık karışmıyor.
+- **Sayfayı yenilemek:** ön ek, atlanacak numaralar, ad ve diğer tüm seçenekler korunur.
+- **Ağ yarıda koparsa:** üretim uyarır ve kendiliğinden sürer; bir arıza artık siteyi boş bırakmaz ve yazılanları silmez.
+- **İnternetsiz mesajlar:** araçlar neyin başarısız olduğunu söyler ve bağlantı dönünce önizlemeler geri gelir.
+- **Oturum süresi doldu uyarısı:** yalnızca dosya kaybedenlere gösterilir, hiçbir şey üretmeyen sayfalarda hiç çıkmaz.
+- **Galeri biletleri:** uzun başlık artık numaranın altında kalmıyor, tüm ödüller aynı yazıda ve 10 ödülle bile okunuyor.
+- **Daha okunaklı afiş:** dernek adı ve serbest satırlar tüm tasarımlarda iyi okunur; başlık yoksa neyin eksik olduğu söylenir.
+- **Etkinlik takvimi:** her gün hizalı tek bir satırdadır ve seçimler tema rengini kullanır.
+- **Büyük yazı ve telefon:** iPhone'da bir alana dokunmak artık sayfayı büyütmez; yazı iki katken yana kaydırmak gerekmez.
+- **Klavyeyle gezinme:** odak çerçevesi her temada üst bölümde iyi görünür ve üst bölüm artık iki satıra bölünmez.
+- **Yedek:** "Kayıtlarım" kodlarını ve bağlantıyla paylaşılan tasarımları içerir.
 
 ## 3.104.0 — 2026-12-04
 

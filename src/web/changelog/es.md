@@ -27,6 +27,9 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **API: ventana de peticiones, clave de idempotencia, validación sin coste, vales y etiquetas por lote**.
 - **Página de divulgación de la API** (`/api-publica`, enlazada en el pie), que explica para qué sirve y enlaza con la documentación Swagger, donde ya se puede pedir una clave.
 - **Mis guardados**: un nuevo botón guarda la plantilla, los dígitos y todas las opciones con un nombre, para reutilizarlos más tarde — todo queda solo en el navegador, nunca en el servidor. También se puede pedir un código (válido 90 días) para llevar las opciones (no los archivos) a otro dispositivo.
+- **Clave de la API sin esperar a nadie:** quien pide una clave recibe un código y la recoge por su cuenta, una sola vez, tras la aprobación. Sin cuenta ni correo.
+- **Guías con autor y fecha:** cada guía «cómo hacer» indica quién la escribió y cuándo se actualizó.
+- **Panel del propietario:** rifas generadas por tamaño, robots contados aparte y aviso cuando fallan las generaciones, incluso con la base de datos caída.
 
 ### Mejorado
 - **Tutorial y Ayuda unificados** en una sola sección.
@@ -40,10 +43,29 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Página de inicio con imágenes**: la hoja numerada, una vista de la herramienta en cada paso y diseños de la galería; textos más cortos, el límite de 30 000 números bien explicado y un botón final que se ve bien. Las imágenes aparecen en el idioma elegido (también los boletos de ejemplo y la imagen que se ve al compartir el enlace), y hay una zona para compartir en redes sociales y dejar un comentario.
 - **Sin Microsoft Clarity**: el sitio deja de usar esta herramienta de análisis de visitas, que guardaba cookies de terceros.
 - **Semilla del sorteo**: las guías, la ayuda y las preguntas frecuentes recomiendan ahora la aleatoriedad pública de drand en lugar de la lotería.
+- **Páginas más rápidas:** la cabecera aparece en menos de un segundo, incluso con una red lenta, y las páginas ya no dan saltos al cargar.
+- **App instalada:** se abre directamente en el generador, en el idioma elegido, y funciona sin conexión desde la primera visita.
+- **Menú «Crear» a la vista en portátiles:** en la cabecera, el idioma pasa a ser un globo con su código.
+- **Calculadora:** los resultados se destacan, entiende valores como «1.500» o «2 €» y avisa cuando no entiende lo escrito.
+- **Cartel:** en A3 y A2 tiene la misma composición que en A4, con letra grande, y un título largo pasa a dos líneas.
+- **Aviso antes de usar el ejemplo:** la galería y el cartel preguntan antes de salir con los textos de ejemplo cuando aún no se ha escrito nada.
+- **API pública:** la cuota del día vuelve cuando falla un lote, y la documentación permite cargar los archivos y explica los errores.
+- **Guías para colegios y asociaciones:** indican el límite de 30.000 números, y la de colegios empieza con un resumen de los pasos.
 
 ### Corregido
 - **Boletos de la galería en el idioma elegido**: «N.º», «Nombre:», «Tel.:» y el texto de ejemplo salían siempre en portugués. Las letras «Đ», «Ď» y «ď» ya no salen como un cuadrado. Las miniaturas del selector de diseños también cambian con el idioma.
 - **Un sitio más seguro**: nuevos límites para archivos e imágenes enormes, PDF dañados y exceso de peticiones. Las direcciones IP dejan de aparecer en los registros del servidor, y la página del QR avisa de que un boleto copiado muestra el mismo código.
+- **Dos rifas a la vez:** cada pestaña tiene su propio trabajo y los diseños ya no se mezclan.
+- **Recargar la página:** se conservan el prefijo, los números a saltar, el nombre y todas las demás opciones.
+- **La red falla a medias:** la generación avisa y se reanuda sola, y un fallo ya no deja el sitio en blanco ni borra lo escrito.
+- **Mensajes sin conexión:** las herramientas dicen qué falló y las vistas previas vuelven al recuperar la conexión.
+- **Aviso de sesión caducada:** solo aparece a quien perdió archivos, nunca en las páginas que no generan nada.
+- **Boletos de la galería:** un título largo ya no queda bajo el número, y todos los premios tienen la misma letra, legible incluso con 10.
+- **Cartel más legible:** el nombre de la asociación y las líneas libres se leen bien en todos los diseños, y sin título se indica qué falta.
+- **Calendario de actividades:** cada día ocupa una fila alineada y las opciones usan el color del tema.
+- **Letra grande y móvil:** tocar un campo en el iPhone ya no amplía la página, y con la letra al doble ya no hay que arrastrar a los lados.
+- **Navegar con el teclado:** el contorno se ve bien en la cabecera en todos los temas, y la cabecera ya no ocupa dos líneas.
+- **Copia de seguridad:** incluye los códigos de «Mis guardados» y los diseños compartidos por enlace.
 
 ## 3.104.0 — 2026-12-04
 

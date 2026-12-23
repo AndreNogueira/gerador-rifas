@@ -29,6 +29,9 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **API pública: janela de pedidos, chave de idempotência, validação sem custo, vales e etiquetas por lote**: o pedido de um lote aceita agora `Idempotency-Key` (evita duplicar ao repetir após uma falha de rede), um modo de validação sem gastar quota, e passa a aceitar vales e etiquetas, não só rifas numeradas.
 - **Página de divulgação da API pública** (`/api-publica`, ligada no rodapé): explica em português simples o que a API serve para automatizar lotes de rifas e aponta para o Swagger (`/api/v1/docs`), onde já é possível pedir uma chave sem contactar o dono.
 - **«Os meus guardados»**: um botão novo guarda o template, os algarismos e todas as opções com um nome à escolha, para reutilizar numa sessão futura — tudo fica só no seu navegador, nunca no servidor. Também é possível pedir um código (válido 90 dias) para levar as opções (não os ficheiros) para outro aparelho.
+- **Chave da API sem esperar por ninguém:** quem pede uma chave recebe um código e levanta-a sozinho, uma única vez, depois de o pedido ser aprovado. Não é preciso conta nem e-mail.
+- **Guias com autor e data:** cada guia «como fazer» diz quem o escreveu e quando foi atualizado.
+- **Painel do dono:** mostra quantas rifas se geram por tamanho, conta os robôs à parte e avisa quando as gerações falham, mesmo com a base de dados em baixo.
 
 ### Melhorado
 - **Tutorial e Ajuda unificados** numa só secção coerente, mais fácil de navegar.
@@ -42,10 +45,29 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Página inicial com imagens**: a folha numerada no topo, um recorte da ferramenta em cada passo, oito desenhos da galeria e um bilhete por caso de uso. Os textos ficam mais curtos e diretos, a lista de guias deixa de repetir os dos cartões, o limite de 30 000 números passa a dizer «de uma vez» (dizia «por folha», por engano) e o botão final volta a ver-se bem. As imagens aparecem na língua escolhida (os bilhetes de exemplo e a imagem que se vê ao partilhar a ligação também), e há uma zona para partilhar nas redes sociais e deixar um comentário.
 - **Sem Microsoft Clarity**: o site deixa de usar esta ferramenta de análise de visitas, que gravava cookies de terceiros. Ficam só as estatísticas próprias, anónimas, descritas na Política de privacidade.
 - **Semente do sorteio**: os guias, a ajuda e as perguntas frequentes passam a recomendar a aleatoriedade pública do drand e deixam de sugerir a lotaria, que alguns regulamentos municipais não aceitam.
+- **Páginas mais rápidas a aparecer:** o cabeçalho vê-se em menos de um segundo, mesmo com rede lenta, e as páginas já não saltam enquanto carregam.
+- **App instalada:** abre diretamente no gerador, na língua escolhida, e funciona sem rede logo depois da primeira visita.
+- **Menu «Criar» à vista em portáteis:** no cabeçalho, a língua passa a um globo com o código.
+- **Calculadora:** os resultados aparecem em destaque e percebe valores como «1.500» ou «2 €». Quando não percebe o que se escreveu, avisa.
+- **Cartaz:** em A3 e A2 tem a mesma composição do A4, com letra grande, e um título comprido passa para duas linhas.
+- **Aviso antes de usar o exemplo:** a galeria e o cartaz perguntam antes de sair com os textos de exemplo, quando ainda não se escreveu nada.
+- **API pública:** a quota do dia volta quando um lote falha, e a documentação deixa carregar os ficheiros e explica os erros.
+- **Guias das escolas e das associações:** dizem o limite de 30 000 números, e o das escolas começa com um resumo dos passos.
 
 ### Corrigido
 - **Bilhetes da galeria na língua escolhida**: «Nº», «Nome:», «Tel.:» e o texto de exemplo saíam sempre em português. As letras «Đ», «Ď» e «ď» deixam de sair como um quadrado. As miniaturas do seletor de desenhos também mudam com a língua.
 - **Site mais seguro**: limites novos para ficheiros e imagens enormes, para PDFs estragados e para pedidos em excesso. Os endereços IP deixam de aparecer nos registos do servidor, e a página do QR avisa que um bilhete copiado mostra o mesmo código.
+- **Duas rifas ao mesmo tempo:** cada separador tem o seu próprio trabalho e os desenhos já não se misturam.
+- **Recarregar a página:** o prefixo, os números a saltar, o nome e todas as outras opções mantêm-se.
+- **Rede a falhar a meio:** a geração avisa e retoma sozinha, e uma falha já não deixa o site em branco nem apaga o que se escreveu.
+- **Mensagens sem rede:** as ferramentas dizem o que falhou, e as pré-visualizações voltam sozinhas quando a ligação regressa.
+- **Aviso de sessão expirada:** só aparece a quem perdeu ficheiros, e nunca nas páginas que não geram nada.
+- **Bilhetes da galeria:** um título comprido já não fica por baixo do número, e os prémios têm todos a mesma letra, legível mesmo com 10.
+- **Cartaz mais legível:** o nome da associação e as linhas livres leem-se bem em todos os desenhos, e sem título diz-se o que falta.
+- **Calendário de atividades:** cada dia ocupa uma linha alinhada, e as escolhas usam a cor do tema.
+- **Letra grande e telemóvel:** tocar num campo no iPhone já não amplia a página, e com a letra a dobrar já não é preciso arrastar para os lados.
+- **Navegar com o teclado:** o contorno vê-se bem no cabeçalho em todos os temas, e o cabeçalho já não fica em duas linhas.
+- **Cópia de segurança:** inclui os códigos de «Os meus guardados» e os desenhos partilhados por ligação.
 
 ## 3.104.0 — 2026-12-04
 
