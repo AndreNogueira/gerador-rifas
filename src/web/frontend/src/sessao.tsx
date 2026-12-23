@@ -79,7 +79,8 @@ interface Contexto {
   /** O nome do ficheiro dos algarismos reutilizado da última vez nesta sessão ("" se não houve). */
   algarismosLembrados: string;
   /** «Limpar tudo»: apaga os ficheiros no servidor e começa uma sessão nova. */
-  limpar: () => Promise<void>;
+  /** Devolve se correu bem (se não, os ficheiros continuam cá). */
+  limpar: () => Promise<boolean>;
   /** A sessão perdeu-se com ficheiros lá dentro: o passo 1 diz para os carregar de novo (issue #268). */
   perdeuFicheiros: boolean;
   /** Não foi possível abrir a sessão ao entrar no gerador (sem rede, servidor cheio): o motivo, dito no passo 1 sem abrir uma janela. */
@@ -524,8 +525,10 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
           setLembrado(null);
           setPerdeuFicheiros(false);
           await garantirSessao();
+          return true;
         } catch (e) {
           await falhar(e, antigo ?? "");
+          return false;
         }
       },
       perdeuFicheiros,

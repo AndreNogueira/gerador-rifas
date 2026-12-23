@@ -99,6 +99,7 @@ describe("recarregar a página (issue #295)", () => {
   it("«Limpar tudo» apaga também o que ficou para recarregar", async () => {
     const pagina = await preencher();
     await userEvent.click(t("limpar"));
+    await userEvent.click(await screen.findByTestId("dialogo-ok"));
     await waitFor(() => expect(t("nome")).toHaveValue(""));
     expect(JSON.stringify({ ...sessionStorage })).not.toContain("Secreta");
     pagina.unmount();

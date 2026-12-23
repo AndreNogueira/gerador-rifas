@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { api, type PedidoPrecario } from "./api";
-import { guardarBlob } from "./descarga";
+import { guardarBlob, useUmPedidoPorBotao } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { useI18n } from "./i18n";
 import { textoDoErro } from "./rede";
@@ -45,10 +45,10 @@ export function Etiquetas({
 }) {
   const { t } = useI18n();
   const { aviso } = useDialogos();
+  const { correr, estado } = useUmPedidoPorBotao();
   const [g, setG] = useState<Guardado>(lerGuardado);
   const [previa, setPrevia] = useState("");
   const [copiasTexto, setCopiasTexto] = useState(String(g.copias)); // o que se escreve (pode estar vazio a meio); `g.copias` é sempre 1 a 99
-  const [a, setA] = useState(false);
 
   useEffect(() => {
     try {
@@ -90,14 +90,11 @@ export function Etiquetas({
   const ver = async () => {
     const p = pedidoEtiquetas();
     if (!p) return;
-    setA(true);
     try {
       const b = await api.precarioEtiquetasPrevia(p);
       setPrevia(URL.createObjectURL(b));
     } catch (x) {
       aviso(textoDoErro(x, t));
-    } finally {
-      setA(false);
     }
   };
 
@@ -154,7 +151,8 @@ export function Etiquetas({
           className="botao"
           data-testid="etiquetas-pdf"
           disabled={!pedido || total === 0}
-          onClick={() => void descarregar()}
+          {...estado("pdf")}
+          onClick={() => void correr("pdf", descarregar)}
         >
           {t("web_etiquetas_pdf")}
         </button>
@@ -162,8 +160,9 @@ export function Etiquetas({
           type="button"
           className="botao secundario"
           data-testid="etiquetas-ver"
-          disabled={!pedido || total === 0 || a}
-          onClick={() => void ver()}
+          disabled={!pedido || total === 0}
+          {...estado("ver")}
+          onClick={() => void correr("ver", ver)}
         >
           {t("web_etiquetas_ver")}
         </button>

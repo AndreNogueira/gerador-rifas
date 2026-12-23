@@ -4,7 +4,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import type { PedidoEtiquetas, PedidoPrecario } from "./api";
 import { ProvedorI18n } from "./i18n";
-import { estadoInicial, paisDoBrowser, pedidoDoEstado } from "./Precario";
+import { estadoInicial, paisDoBrowser, pedidoDoEstado, precoInvalido, trocarOcasiao } from "./Precario";
 import { ServidorFalso } from "./servidor-falso";
 
 let servidor: ServidorFalso;
@@ -182,6 +182,7 @@ describe("a página /precario", () => {
       expect(JSON.parse(localStorage.getItem("rifas.precario") ?? "{}").titulo).toBe("A minha festa"),
     );
     await userEvent.click(screen.getByTestId("precario-recomecar"));
+    await userEvent.click(await screen.findByTestId("dialogo-ok"));
     expect(screen.getByTestId("precario-titulo")).toHaveValue("Festa popular");
     await waitFor(() =>
       expect(JSON.parse(localStorage.getItem("rifas.precario") ?? "{}").titulo).toBe("Festa popular"),
@@ -252,6 +253,73 @@ describe("partilhar por ligação", () => {
     abrir("/precario?p=naoexiste1");
     expect(await screen.findByTestId("precario-erro")).toHaveTextContent("já não existe");
     expect(screen.getByTestId("precario-preco-agua")).toBeInTheDocument();
+  });
+});
+
+describe("abrir uma ligação com um rascunho por acabar", () => {
+  const alheio = (titulo: string) => ({
+    linhas: [{ artigo: "bolo", nome: "", preco: "3", categoria: "", emoji: "", combo: [] }],
+    titulo,
+    desenho: "natal",
+    moeda: { codigo: "EUR" },
+  });
+  const comTitulo = (v: string) =>
+    waitFor(() => expect(screen.getByTestId("precario-titulo")).toHaveValue(v));
+
+  beforeEach(() => {
+    servidor.partilhaEditor = true;
+    servidor.partilhados.set("outro1", alheio("De outra pessoa"));
+    servidor.partilhados.set("outro2", alheio("De uma terceira"));
+  });
+
+  async function preparar() {
+    abrir();
+    await userEvent.type(await screen.findByTestId("precario-preco-agua"), "1,5");
+    await userEvent.type(screen.getByTestId("precario-preco-pizza"), "4");
+    await userEvent.clear(screen.getByTestId("precario-titulo"));
+    await userEvent.type(screen.getByTestId("precario-titulo"), "O meu");
+    cleanup();
+  }
+
+  it("«Voltar ao meu» repõe os artigos e os preços, mesmo noutra visita e depois de uma segunda ligação", async () => {
+    await preparar();
+    const antes = JSON.parse(localStorage.getItem("rifas.precario") ?? "null");
+    abrir("/precario?p=outro1");
+    await comTitulo("De outra pessoa");
+    expect(screen.getByTestId("rascunho-anterior")).toHaveAttribute("role", "status");
+    cleanup();
+    abrir("/precario?p=outro2"); // o que só veio de uma ligação não toma o lugar da cópia
+    await comTitulo("De uma terceira");
+    cleanup();
+    abrir();
+    await userEvent.click(await screen.findByTestId("rascunho-voltar"));
+    expect(screen.queryByTestId("dialogo-texto")).toBeNull();
+    await comTitulo("O meu");
+    expect(JSON.parse(localStorage.getItem("rifas.precario") ?? "null")).toEqual(antes);
+    expect(screen.queryByTestId("rascunho-anterior")).toBeNull();
+  });
+
+  it("voltar depois de mexer no que se abriu pede confirmação; «Ficar com este» esquece o anterior", async () => {
+    await preparar();
+    abrir("/precario?p=outro1");
+    await comTitulo("De outra pessoa");
+    await userEvent.type(screen.getByTestId("precario-subtitulo"), "x");
+    await userEvent.click(screen.getByTestId("rascunho-voltar"));
+    await userEvent.click(await screen.findByTestId("dialogo-cancelar"));
+    await comTitulo("De outra pessoa");
+    await userEvent.click(screen.getByTestId("rascunho-ficar"));
+    expect(screen.queryByTestId("rascunho-anterior")).toBeNull();
+    expect(localStorage.getItem("rifas.precario.anterior")).not.toContain("O meu");
+  });
+
+  it("sem rascunho não aparece nada", async () => {
+    abrir("/precario?p=outro1");
+    await comTitulo("De outra pessoa");
+    expect(screen.queryByTestId("rascunho-anterior")).toBeNull();
+    cleanup();
+    abrir("/precario?p=outro2");
+    await comTitulo("De uma terceira");
+    expect(screen.queryByTestId("rascunho-anterior")).toBeNull();
   });
 });
 
@@ -523,5 +591,143 @@ describe("enquanto o catálogo não chega (issue #291)", () => {
     expect(await screen.findByTestId("precario-ocasiao")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 1 })).toBe(titulo); // o mesmo: não se volta a montar
     expect(pedidos).toBe(1);
+  });
+});
+
+describe("um preço que não serve", () => {
+  it("só recusa o que o servidor recusa", () => {
+    // os mesmos casos estão em tests/test_precario.py: se um mudar, o outro tem de mudar
+    for (const v of [
+      ...["", "  ", "1,5", "1.50", ",5", ".5", "5.", "€ 1 234,50", "1.234.567", "1,234,567.8", "2 fichas"],
+      ...["R$ 12,90", "9999999", "9.999.999,99", "1.500"],
+    ])
+      expect(precoInvalido(v), v).toBe(false);
+    for (const v of [
+      ...["-5", "abc", "€", ".", "1-2", "10000000", "99999999999", "10.000.000", "12,345,678.9"],
+    ])
+      expect(precoInvalido(v), v).toBe(true);
+  });
+
+  it("avisa junto ao campo, não pede nada ao servidor e «Descarregar» leva ao campo", async () => {
+    abrir();
+    const campo = await screen.findByTestId("precario-preco-agua");
+    await screen.findByTestId("precario-previa-img");
+    expect(campo).toHaveAttribute("aria-invalid", "false");
+    for (const mau of ["-5", "abc"]) {
+      await userEvent.clear(campo);
+      await userEvent.type(campo, mau);
+      expect(campo).toHaveAttribute("aria-invalid", "true");
+      expect(campo).toHaveAccessibleDescription(
+        `«${mau}» não é um preço válido. Escreva, por exemplo, 1,50.`,
+      );
+    }
+    const antes = servidor.pedidos.length;
+    await userEvent.click(screen.getByTestId("precario-pdf"));
+    expect(campo).toHaveFocus();
+    await new Promise((r) => setTimeout(r, 600)); // mais do que a espera da pré-visualização
+    expect(servidor.pedidos.length).toBe(antes);
+    await userEvent.clear(campo);
+    await userEvent.type(campo, "1,50");
+    expect(campo).toHaveAttribute("aria-invalid", "false");
+    expect(screen.queryByTestId("precario-mau-agua")).toBeNull();
+    expect(screen.queryByTestId("precario-erro")).toBeNull();
+    await userEvent.click(screen.getByTestId("precario-pdf"));
+    await waitFor(() => expect(pedidosA("/api/precario/pdf")).toHaveLength(1));
+  });
+});
+
+describe("com o teclado", () => {
+  it("o Tab chega à câmara de cada artigo e Enter abre o seletor de ficheiros", async () => {
+    abrir();
+    const preco = await screen.findByTestId("precario-preco-agua");
+    const entrada = screen.getByTestId("precario-foto-agua");
+    const abriu = vi.fn();
+    entrada.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      abriu();
+    });
+    preco.focus();
+    await userEvent.tab({ shift: true });
+    const camara = screen.getByTestId("precario-foto-botao-agua");
+    expect(camara).toHaveFocus();
+    expect(camara).toHaveAccessibleName("Foto: Água");
+    await userEvent.keyboard("{Enter}");
+    expect(abriu).toHaveBeenCalledTimes(1);
+  });
+
+  it("depois de tirar um artigo o foco vai para o seguinte e, no último, para o título da lista", async () => {
+    abrir();
+    await screen.findByTestId("precario-preco-agua");
+    const botoes = () => screen.getAllByRole("button", { name: /^Tirar: / });
+    const total = botoes().length;
+    expect(total).toBeGreaterThan(1);
+    const seguinte = botoes()[1] as HTMLElement;
+    (botoes()[0] as HTMLElement).focus();
+    await userEvent.keyboard("{Enter}");
+    expect(botoes()).toHaveLength(total - 1);
+    expect(seguinte).toHaveFocus();
+    (botoes().at(-1) as HTMLElement).focus();
+    await userEvent.keyboard("{Enter}");
+    expect(document.activeElement).toHaveTextContent(/^Preços \(/);
+  });
+});
+
+describe("trocar de ocasião e recomeçar", () => {
+  const dez = Array.from({ length: 10 }, (_, i) => `a${i}`);
+  const cat = {
+    ...CAT,
+    categorias: [
+      {
+        id: "bebidas",
+        nome: "Bebidas",
+        artigos: [...dez, "agua", "x", "y"].map((id) => ({
+          id,
+          nome: id,
+          emoji: "1f4a7",
+          icones: ["1f4a7"],
+        })),
+      },
+    ],
+    ocasioes: [
+      { id: "natal", nome: "Natal", desenho: "natal", artigos: dez, meses: [12] },
+      {
+        id: "festa",
+        nome: "Festa popular",
+        desenho: "arraial",
+        artigos: ["a0", "agua", "x", "y"],
+        meses: [6],
+      },
+    ],
+  };
+  const inicial = () => estadoInicial(cat, 12, null);
+
+  it("Natal → Festa popular → Natal mantém os 10 preços, o segundo preço e a foto", () => {
+    const e = inicial();
+    e.linhas = e.linhas.map((l, i) => ({ ...l, preco: String(i + 1), preco2: "9", foto: i ? "" : "data:x" }));
+    const festa = trocarOcasiao(cat, e, "festa");
+    expect(festa.titulo).toBe("Festa popular");
+    expect(festa.linhas.map((l) => l.artigo)).toEqual(["a0", "agua", "x", "y", ...dez.slice(1)]);
+    const volta = trocarOcasiao(cat, festa, "natal");
+    expect(volta.linhas).toEqual(e.linhas); // os que ninguém tocou («agua», «x», «y») saíram
+  });
+
+  it("não passa do limite de linhas: ficam de fora sugestões novas, nunca o que tem preço", () => {
+    const e = inicial();
+    e.linhas = e.linhas.map((l) => ({ ...l, preco: "1" }));
+    const curto = { ...cat, limites: { ...cat.limites, linhas: 11 } };
+    const festa = trocarOcasiao(curto, e, "festa");
+    expect(festa.linhas).toHaveLength(11);
+    expect(festa.linhas.filter((l) => l.preco)).toHaveLength(10);
+  });
+
+  it("«Recomeçar» sem alterações não pergunta; com um preço pergunta e cancelar deixa tudo", async () => {
+    abrir();
+    const preco = await screen.findByTestId("precario-preco-agua");
+    await userEvent.click(screen.getByTestId("precario-recomecar"));
+    expect(screen.queryByTestId("dialogo-texto")).toBeNull();
+    await userEvent.type(preco, "2");
+    await userEvent.click(screen.getByTestId("precario-recomecar"));
+    await userEvent.click(await screen.findByTestId("dialogo-cancelar"));
+    expect(preco).toHaveValue("2");
   });
 });

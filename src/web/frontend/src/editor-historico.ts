@@ -31,7 +31,7 @@ export function useHistorico<T>(inicial: () => T) {
     });
   }, []);
 
-  /** Troca o estado e apaga o histórico (abrir um desenho partilhado, recomeçar). */
+  /** Troca o estado e apaga o histórico (o modelo inicial noutra língua). */
   const substituir = useCallback((novo: T) => {
     grupo.current = null;
     setEstado({ atual: novo, passado: [], futuro: [] });
