@@ -164,14 +164,14 @@ def de_dict(d: dict, limites: tuple | None = None) -> Desenho:
     elementos = d.get("elementos", [])
     if not isinstance(elementos, (list, tuple)) or len(elementos) > MAX_ELEMENTOS:
         raise ErroRifas("err_editor_limite", campo="elementos")
+    if sum(1 for x in elementos if isinstance(x, dict) and x.get("tipo") == "imagem") > MAX_IMAGENS:      # antes de abrir a primeira imagem
+        raise ErroRifas("err_editor_limite", campo="imagens")
     (lmin, lmax), (amin, amax) = limites or ((LARGURA_MIN, LARGURA_MAX), (ALTURA_MIN, ALTURA_MAX))
     desenho = Desenho(
         largura=_num(d.get("largura", 535), "largura", lmin, lmax),
         altura=_num(d.get("altura", 152), "altura", amin, amax),
         fundo=_cor(d.get("fundo", "#ffffff"), "fundo", False),
         elementos=tuple(_elemento(x) for x in elementos))
-    if sum(1 for x in desenho.elementos if x.tipo == "imagem") > MAX_IMAGENS:
-        raise ErroRifas("err_editor_limite", campo="imagens")
     n = sum(1 for x in desenho.elementos if x.tipo == _TIPO_NUMERO)
     if n not in (1, 2):
         raise ErroRifas("err_editor_numero")
