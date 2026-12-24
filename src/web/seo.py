@@ -950,10 +950,20 @@ def header(pagina: Pagina, base: str, lg: str = "pt") -> str:
     return "\n    ".join(linhas)
 
 
+def _info_nav(lg: str) -> str:
+    """As ligações do rodapé do React (`App.tsx`: Changelog, Termos, Privacidade e, só com e-mail configurado, Contacto) no fim do HTML
+    estático de todas as páginas: sem JavaScript não havia como lá chegar (#415). O React substitui `#raiz`, por isso não há rodapé a dobrar."""
+    ligacoes = [("/changelog", "Changelog"), ("/termos", i18n.traduzir("web_termos", lg)), ("/privacidade", i18n.traduzir("web_privacidade", lg))]
+    if config.contacto_email():
+        ligacoes.append(("/contacto", i18n.traduzir("web_contacto", lg)))
+    itens = " ".join(f'<a href="{_escaped_path(lg, c)}">{html.escape(nome)}</a>' for c, nome in ligacoes)
+    return f'<nav aria-label="{_e(i18n.traduzir("web_rodape_info", lg))}">{itens}</nav>'
+
+
 def renderizar(html_base: str, pagina: Pagina, base: str, lg: str = "pt") -> str:
     """O `index.html` compilado com o `<head>` e o corpo estatico desta pagina, na lingua `lg` (tambem o `<html lang>`)."""
     cab = header(pagina, base, lg)
-    corpo = f'<div class="seo-estatico"><main>{pagina.corpo(lg)}</main></div>'
+    corpo = f'<div class="seo-estatico"><main>{pagina.corpo(lg)}</main>{_info_nav(lg)}</div>'
     html_base = re.sub(r'<html lang="[^"]*"', f'<html lang="{i18n.bcp47(lg)}"', html_base, count=1)
     html_base = _NOME_DA_CASCA.sub(lambda m: f"{m[1]}{html.escape(_app_name(lg))}{m[2]}", html_base, count=1)   # o cabeçalho que se vê antes do JS
     sem_js = html.escape(texto("sem_js", lg, app=_app_name(lg)))

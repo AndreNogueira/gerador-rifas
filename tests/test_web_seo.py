@@ -679,6 +679,36 @@ def test_cada_ferramenta_recebe_pelo_menos_tres_ligacoes_no_html_servido():
             assert len(ligam) >= 3, (lg, caminho, ligam)
 
 
+def _ligacoes_internas_de_entrada() -> dict[str, set[str]]:
+    """{caminho do sitemap: os outros caminhos do sitemap que ligam para ele}, sem um pedido por página (gera o HTML diretamente)."""
+    mapa = ElementTree.fromstring(seo.sitemap(URL))
+    paginas = {loc.text.removeprefix(URL) or "/" for loc in mapa.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+    entradas: dict[str, set[str]] = {caminho: set() for caminho in paginas}
+    for caminho in paginas:
+        lg, resto = seo.separar_lingua(caminho.lstrip("/"))
+        pagina = seo.ROTAS["/" + resto]
+        for destino in re.findall(r'<a href="([^"#?]+)', seo.renderizar(INDEX, pagina, URL, lg)):
+            if destino != caminho and destino in entradas:
+                entradas[destino].add(caminho)
+    return entradas
+
+
+@pytest.mark.parametrize("email", ["ola@exemplo.pt", ""])
+def test_todas_as_paginas_do_sitemap_tem_ligacoes_de_entrada(monkeypatch, email):
+    monkeypatch.setenv("CONTACTO_EMAIL", email)
+    entradas = _ligacoes_internas_de_entrada()
+    assert [c for c, origens in entradas.items() if not origens] == []
+    for lg in i18n.LINGUAS:
+        for caminho in ("/termos", "/privacidade", "/changelog") + (("/contacto",) if email else ()):
+            destino = seo.caminho_na_lingua(caminho, lg)
+            na_lingua = [o for o in entradas[destino] if seo.separar_lingua(o.lstrip("/"))[0] == lg]
+            assert len(na_lingua) >= 2, (destino, na_lingua)
+        h = seo.renderizar(INDEX, seo.ROTAS["/criar"], URL, lg)
+        rodape = h.split('<div class="seo-estatico">')[1].split("</main>")[1]
+        assert f'<nav aria-label="{html.escape(i18n.traduzir("web_rodape_info", lg))}">' in rodape
+        assert (f'href="{seo.caminho_na_lingua("/contacto", lg)}"' in h) is bool(email)
+
+
 def test_o_texto_de_um_passo_e_escapado_antes_de_levar_ligacoes():
     """O texto (pode vir do painel) nunca injeta HTML: so os marcadores conhecidos passam a ligacoes."""
     destinos = {"sorteio": {"nome": "Sorteio", "caminho": "/sorteio"}}
