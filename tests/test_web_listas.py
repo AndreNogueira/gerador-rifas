@@ -55,8 +55,10 @@ def test_folha_de_controlo_em_pdf_com_titulo_e_numeros(c):
     assert "Controlo - Rifa de Natal.pdf" in urllib.parse.unquote(r.headers["content-disposition"])
 
 
-def test_folha_de_controlo_numa_lingua_que_a_helvetica_nao_escreve_sai_em_ingles(c):
-    r = c.post("/api/exportar/controlo.pdf", json={**CAMPOS, "fim": "3"}, headers={"X-Lingua": "el"})
+@pytest.mark.parametrize("lingua, titulo, contacto", [("el", "Лотерея Łódź: Έλεγχος πωλήσεων", "Επαφή"), ("hi", "Лотерея Łódź: Sales control sheet", "Contact")])
+def test_folha_de_controlo_com_letras_de_fora_da_europa_ocidental(c, lingua, titulo, contacto):
+    """Grego: na língua da pessoa; hindi, sem letra: em inglês. O nome sai sempre como se escreveu."""
+    r = c.post("/api/exportar/controlo.pdf", json={**CAMPOS, "nome": "Лотерея Łódź", "fim": "3"}, headers={"X-Lingua": lingua})
     doc = pdfium.PdfDocument(io.BytesIO(r.content))
     try:
         tp = doc[0].get_textpage()
@@ -64,7 +66,7 @@ def test_folha_de_controlo_numa_lingua_que_a_helvetica_nao_escreve_sai_em_ingles
         tp.close()
     finally:
         doc.close()
-    assert "Sales control sheet" in texto and "Contact" in texto and "0001" in texto
+    assert titulo in texto and contacto in texto and "0001" in texto and "?" not in texto
 
 
 @pytest.mark.parametrize("campos,fragmento", [

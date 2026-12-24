@@ -2,6 +2,7 @@
 a legibilidade do painel sobre o fundo cheio (`d.principal`, ou `d.papel` com imagem de fundo própria), o PDF nos 3 formatos verticais, o QR
 genérico, a imagem de fundo própria (cobre a página, nunca se guarda) e o ficheiro `.cartaz`."""
 import base64
+import ctypes
 import io
 from dataclasses import replace
 
@@ -232,6 +233,36 @@ def test_as_cores_escolhidas_mudam_o_contraste_calculado_sobre_elas():
     d = cz._desenho(Cartaz(titulo="x", desenho="natal", cores=("#808080", "", "")))
     assert precario.hex_de(d.principal) == "#808080"
     assert precario._contraste(cz._cor_sobre(d.principal), d.principal) >= 4.5
+
+
+def _cor_do_titulo_no_pdf(pdf: bytes, titulo: str) -> tuple:
+    """A cor de preenchimento com que a primeira letra do título ficou mesmo escrita."""
+    doc = pdfium.PdfDocument(pdf)
+    try:
+        tp = doc[0].get_textpage()
+        i = tp.get_text_range().index(titulo)
+        r, g, b, a = (ctypes.c_uint() for _ in range(4))
+        assert pdfium.raw.FPDFText_GetFillColor(tp, i, r, g, b, a)
+        return tuple(v.value / 255 for v in (r, g, b))
+    finally:
+        doc.close()
+
+
+@pytest.mark.parametrize("principal, papel", [
+    ("#F5D76E", "#FFFDF5"), ("#FFFFFF", "#FFFFFF"), ("#000000", "#000000"), ("#808080", "#808080"), ("#767676", "#777777"), ("#FF0000", "#00A000"),
+    ("#102040", "#000000"), ("#FFFF00", "#FFFFFF"), ("#FFFFFF", ""), ("", "#123456"), ("#1F5A3A", "#FFFDF5"), ("#0000FF", "#0000F0")])
+def test_o_titulo_le_se_com_quaisquer_cores_proprias(principal, papel):
+    for destaque in ("", principal):                               # as três iguais também
+        c = Cartaz(titulo="Festa", local="Largo", cores=(principal, destaque, papel))
+        cor = _cor_do_titulo_no_pdf(cz.criar_pdf(c), "Festa")
+        assert precario._contraste(cor, cz._desenho(c).papel) >= 2.99       # 3:1; o PDFium devolve a cor arredondada a 8 bits
+
+
+def test_o_titulo_so_muda_de_cor_quando_nao_se_lia():
+    for d in cz.DESENHOS:
+        assert cz._cor_do_titulo(d) == d.principal, d.id
+    bom = cz._desenho(Cartaz(titulo="x", cores=("#1F5A3A", "", "#FFFDF5")))
+    assert cz._cor_do_titulo(bom) == bom.principal
 
 
 # ------------------------------------------------------------------ o PDF

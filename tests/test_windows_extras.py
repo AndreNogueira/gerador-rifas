@@ -40,8 +40,10 @@ def test_exportar_folha_pdf_e_linguas_sem_as_letras_do_pdf_saem_em_ingles():
     assert nome == "Controlo - Rifa de Natal.pdf" and pdf.startswith(b"%PDF")
     import pypdf
     assert "Controlo de vendas" in pypdf.PdfReader(io.BytesIO(pdf)).pages[0].extract_text()
-    _, pdf_ru = controlo.exportar_folha(_tr(nome=""), [("", "001")], "ru")             # o russo nao cabe na Helvetica: inglês
-    assert "Sales control sheet" in pypdf.PdfReader(io.BytesIO(pdf_ru)).pages[0].extract_text()
+    _, pdf_ru = controlo.exportar_folha(_tr(nome=""), [("", "001")], "ru")
+    assert "Контроль продаж" in pypdf.PdfReader(io.BytesIO(pdf_ru)).pages[0].extract_text()
+    _, pdf_hi = controlo.exportar_folha(_tr(nome=""), [("", "001")], "hi")             # não há letra para o hindi: inglês
+    assert "Sales control sheet" in pypdf.PdfReader(io.BytesIO(pdf_hi)).pages[0].extract_text()
 
 
 # ------------------------------------------------------------------ sorteio (M7)

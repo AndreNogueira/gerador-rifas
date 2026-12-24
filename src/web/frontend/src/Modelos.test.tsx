@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import { ProvedorI18n } from "./i18n";
@@ -34,7 +34,7 @@ describe("modelos de rifa (#313)", () => {
     HTMLElement.prototype.scrollIntoView = vi.fn(); // o jsdom não a tem
     abrir("/criar?galeria=natal");
     const galeria = await screen.findByTestId("galeria");
-    expect(galeria).toHaveAttribute("open");
+    await waitFor(() => expect(galeria).toHaveAttribute("open")); // abre-se num efeito, logo a seguir a aparecer
     expect(screen.getByTestId("galeria-desenho")).toHaveTextContent("Natal");
   });
 });

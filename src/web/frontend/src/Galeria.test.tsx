@@ -47,7 +47,7 @@ describe("chegar a /criar já com um desenho escolhido (#278)", () => {
       "/criar?galeria=bosque",
     );
     await userEvent.click(screen.getByRole("link", { name: "Natal" }));
-    expect(await screen.findByTestId("galeria")).toHaveAttribute("open");
+    await waitFor(() => expect(screen.getByTestId("galeria")).toHaveAttribute("open"));
     expect(escolhido()).toContain("Natal");
     expect(deslizou.mock.contexts).toEqual([t("galeria")]);
     await waitFor(() => expect(window.location.pathname + window.location.search).toBe("/criar"));
@@ -57,7 +57,7 @@ describe("chegar a /criar já com um desenho escolhido (#278)", () => {
   it("aberto diretamente pelo endereço também", async () => {
     window.history.pushState({}, "", "/criar?galeria=cinema");
     abrir();
-    expect(await screen.findByTestId("galeria")).toHaveAttribute("open");
+    await waitFor(() => expect(screen.getByTestId("galeria")).toHaveAttribute("open"));
     expect(escolhido()).toContain("Cinema");
     await waitFor(() => expect(window.location.search).toBe(""));
   });
