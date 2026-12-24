@@ -4,6 +4,8 @@ import time
 from pathlib import Path
 
 import pypdfium2 as pdfium
+import pytest
+from pypdf import PdfReader
 
 import core
 from core import controlo, series
@@ -84,7 +86,7 @@ def test_folha_vazia_tem_uma_pagina_e_o_texto_perigoso_nao_parte_o_pdf():
     assert len(_textos(controlo.folha_de_controlo("x", [], ("a", "b", "c", "d")))) == 1
     pdf = controlo.folha_de_controlo("Rifa (2026) \\ 系列", ["A)-1", "(B"], ("N", "Nome", "C", "P"))   # parenteses, barra e chines
     texto = _textos(pdf)[0]
-    assert "Rifa (2026)" in texto and "A)-1" in texto and "(B" in texto and "?" in texto
+    assert "Rifa (2026) \\ 系列" in texto and "A)-1" in texto and "(B" in texto and "?" not in texto
 
 
 def test_folha_de_30000_bilhetes_e_rapida_e_tem_834_paginas():
@@ -95,3 +97,71 @@ def test_folha_de_30000_bilhetes_e_rapida_e_tem_834_paginas():
         assert len(doc) == 834 and time.perf_counter() - t0 < 15                         # 30 000 / 36 = 833,3
     finally:
         doc.close()
+
+
+# ------------------------------------------------------------------ nomes e línguas fora da Europa Ocidental (#425)
+def _folha(nome: str, lingua: str = "pt", n: int = 40) -> tuple[bytes, list]:
+    """(PDF, texto de cada página lido pelo pypdf)."""
+    pdf = controlo.exportar_folha(_t(nome=nome), [("", f"{i:05d}") for i in range(1, n + 1)], lingua)[1]
+    return pdf, [p.extract_text() for p in PdfReader(io.BytesIO(pdf)).pages]
+
+
+@pytest.mark.parametrize("lingua, titulo", [
+    ("pt", "Лотерея Łódź: Controlo de vendas"), ("ru", "Новогодняя лотерея: Контроль продаж"), ("pl", "Loteria Żółć: Kontrola sprzedaży"),
+    ("cs", "Příšerně žluťoučký kůň: Kontrola prodeje"), ("ja", "夏祭り抽選会: 販売管理表"), ("pt", "夏祭り抽選会: Controlo de vendas"),
+    ("vi", "축제 복권: Phiếu kiểm soát bán vé"), ("el", "Λαχείο: Έλεγχος πωλήσεων"), ("ru", "Rifa: Контроль продаж")])
+def test_o_nome_e_a_lingua_saem_com_as_suas_letras_em_todas_as_paginas(lingua, titulo):
+    pdf, paginas = _folha(titulo.split(":")[0], lingua)
+    lido = _textos(pdf)                                            # e também pelo PDFium
+    assert len(paginas) == len(lido) == 2
+    for texto in (*paginas, *lido):
+        assert titulo in texto and "?" not in texto
+
+
+@pytest.mark.parametrize("lingua", core.i18n.LINGUAS)
+def test_a_folha_sai_na_lingua_da_pessoa_e_so_em_ingles_se_nao_houver_letra(lingua):
+    _pdf, (texto,) = _folha("Łódź", lingua, 3)
+    usada = "en" if lingua == "hi" else lingua
+    for chave in core.i18n.traduzir("web_csv_cabecalho", usada).split(";")[1:]:
+        assert chave in texto
+    assert f"Łódź: {core.i18n.traduzir('web_folha_titulo', usada)}" in texto and "?" not in texto
+
+
+@pytest.mark.parametrize("nome", ["दिवाली", "يانصيب", "הגרלה", "Rifa दिवाली", "🎉"])
+def test_um_nome_sem_letra_fica_fora_do_titulo(nome):
+    _pdf, (texto,) = _folha(nome, "pt", 3)
+    assert texto.startswith("Controlo de vendas") and "?" not in texto
+
+
+@pytest.mark.parametrize("nome, escrito", [
+    ("Festa 🎉 2️⃣", "Festa 2"), ("Ło\u0301dz\u0301", "Łódź"), ("Festa\tde\x00 Verão", "Festa de Verão"), ("Quem ganha?", "Quem ganha?")])
+def test_os_emojis_saem_do_nome_e_o_ponto_de_interrogacao_da_pessoa_fica(nome, escrito):
+    _pdf, (texto,) = _folha(nome, "pt", 3)
+    assert f"{escrito}: Controlo de vendas" in texto
+
+
+@pytest.mark.parametrize("nome, lingua", [("W" * 200, "pt"), ("Ж" * 200, "ru"), ("抽" * 200, "ja"), ("Associação de Moradores do Bairro Alto e Arredores", "vi")])
+def test_um_nome_comprido_nao_tapa_o_numero_da_pagina_nem_o_titulo(nome, lingua):
+    pdf, (texto,) = _folha(nome, lingua, 3)
+    assert core.i18n.traduzir("web_folha_titulo", lingua) in texto and nome[0] in texto
+    doc = pdfium.PdfDocument(pdf)
+    try:
+        tp = doc[0].get_textpage()
+        lido = tp.get_text_range()
+        fim = lido.index(core.i18n.traduzir("web_folha_titulo", lingua)) + len(core.i18n.traduzir("web_folha_titulo", lingua)) - 1
+        assert tp.get_charbox(fim)[2] <= tp.get_charbox(lido.index("1 / 1"))[0]
+    finally:
+        doc.close()
+
+
+def test_a_letra_entra_uma_so_vez_e_so_com_os_carateres_usados():
+    pequena, grande = (len(_folha("Лотерея", "ru", n)[0]) for n in (36, 36 * 50))
+    latina = len(_folha("Rifa", "pt", 36 * 50)[0])
+    assert pequena < 40_000                                        # a DejaVu inteira tem 700 KB
+    assert grande < latina + 40_000                                # 50 páginas não levam 50 letras
+    assert len(_folha("夏祭り抽選会", "ja", 36)[0]) < 40_000       # e a Noto japonesa, 2 MB
+
+
+def test_uma_folha_so_com_letras_ocidentais_continua_sem_letras_embebidas():
+    pdf, _ = _folha("Rifa de São João", "pt")
+    assert b"FontFile" not in pdf and len(pdf) < 5000
