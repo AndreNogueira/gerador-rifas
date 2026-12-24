@@ -222,6 +222,18 @@ def test_calendario_da_janela_windows_tem_periodo_e_dia_que_nao_conta():
     assert ca.criar_pdf(c).startswith(b"%PDF")
 
 
+# ------------------------------------------------------------------ cartela de 100 números (#371)
+def test_cartela_da_janela_windows_o_mesmo_dicionario_do_site_e_o_sorteio_com_o_intervalo():
+    """A janela (app/extras.Cartela) monta o dicionário do site a partir das caixas, desenha com `criar_pdf` e passa `cartela.intervalo` ao sorteio."""
+    from core import cartela
+    for inicio, numeros in ((0, range(100)), (1, range(1, 101))):
+        c = cartela.de_dict({"titulo": " Rifa ", "premio": "", "preco": "1,50", "data": "", "inicio": inicio})
+        assert c == cartela.Cartela(titulo="Rifa", preco="1,50", inicio=inicio) and cartela.criar_pdf(c, "pt").startswith(b"%PDF")
+        de, ate = cartela.intervalo(c)
+        assert sorted(sorteio.pedido(str(de), str(ate), "100", "codigo", "")) == list(numeros)
+    assert erro_de(cartela.criar_pdf, cartela.de_dict({"preco": "barato"}), "pt")[1] == "web_calc_valor_invalido"
+
+
 # ------------------------------------------------------------------ cartaz da festa (B10)
 def test_cartaz_da_janela_windows_o_mesmo_dicionario_do_site():
     """A janela «Cartaz da festa» (app/extras.Cartaz) começa pelo exemplo do `core` (como o site), monta o mesmo dicionário de `cartaz.para_dict`

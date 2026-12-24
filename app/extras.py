@@ -20,7 +20,7 @@ from PIL import Image
 
 import ambiente          # noqa: F401  (poe ..\src no sys.path)
 import core
-from core import calendario_atividades, cartaz, editor, editor_modelo, etiquetas, galeria, i18n, marca, moeda, precario, precario_catalogo, sorteio, vales
+from core import calendario_atividades, cartaz, cartela, editor, editor_modelo, etiquetas, galeria, i18n, marca, moeda, precario, precario_catalogo, sorteio, vales
 from core.i18n import t
 from core.tema import hex_para_rgb
 from tema import C, FONTE
@@ -2029,6 +2029,121 @@ class Calendario(Janela):
             return None
         self.l_erro.configure(text="")
         return Path(destino)
+
+    def destroy(self) -> None:
+        if self._espera:
+            self.after_cancel(self._espera)
+            self._espera = None
+        self.token += 1
+        super().destroy()
+
+
+# ------------------------------------------------------------------ cartela de 100 números (issue #371)
+class Cartela(Janela):
+    """A cartela de 100 números na app Windows: a mesma folha do site (`core.cartela`), com pré-visualização viva (desenhada no pool da app e entregue
+    por `App._ev_cartela`), «Guardar PDF» e a passagem ao sorteio já com o intervalo certo. Nada se guarda além do PDF que a pessoa escolher."""
+
+    def __init__(self, app):
+        super().__init__(app, t("web_cartela_titulo"), 980, 760)
+        self.lingua = i18n.atual()
+        self.token = 0
+        self._espera = None
+        self._foto = None
+        self.campos = {k: tk.StringVar() for k in ("titulo", "premio", "preco", "data")}
+        self.v_inicio = tk.IntVar(value=0)
+        self.grid_columnconfigure(1, weight=1)
+        self.grid_rowconfigure(0, weight=1)
+        esq = ctk.CTkScrollableFrame(self, fg_color="transparent", width=360)
+        esq.grid(row=0, column=0, sticky="ns", padx=(14, 0), pady=12)
+        self.etiqueta(esq, t("web_cartela_intro"), wraplength=340).pack(fill="x", pady=(0, 6))
+        self.etiqueta(esq, t("c3_titulo")).pack(fill="x")
+        for inicio, rotulo in ((0, "00–99"), (1, "1–100")):
+            ctk.CTkRadioButton(esq, text=rotulo, variable=self.v_inicio, value=inicio, text_color=C["texto"], fg_color=C["acento"],
+                               hover_color=C["acento_h"], border_color=C["borda"], font=ctk.CTkFont(FONTE, 13)).pack(anchor="w", pady=2)
+        for k, rotulo in (("titulo", "web_precario_campo_titulo"), ("premio", "web_cartao_premio"), ("preco", "web_cartela_preco"),
+                          ("data", "web_galeria_data")):
+            self.etiqueta(esq, t(rotulo)).pack(fill="x", pady=(6, 0))
+            app._entrada(esq, self.campos[k]).pack(fill="x")
+        self.etiqueta(esq, t("web_cartela_dica"), wraplength=340).pack(fill="x", pady=(6, 0))
+        self.b_pdf = app._botao(esq, t("win_precario_pdf"), self._guardar_pdf, True, icone="gerar", height=40)
+        self.b_pdf.pack(fill="x", pady=(10, 4))
+        self.b_sorteio = app._botao(esq, "", self._sorteio, height=34)
+        self.b_sorteio.pack(fill="x", pady=2)
+        self.l_erro = self.etiqueta(esq, "", wraplength=340)
+        self.l_erro.configure(text_color=C["erro"])
+        self.l_erro.pack(fill="x", pady=(6, 0))
+        self.previa = ctk.CTkLabel(self, text="…", fg_color=C["visor"], corner_radius=12, text_color=C["suave"])
+        self.previa.grid(row=0, column=1, sticky="nsew", padx=14, pady=12)
+        for v in (*self.campos.values(), self.v_inicio):
+            v.trace_add("write", lambda *_: self._mudou())
+        self._mudou(0)
+
+    def cartela(self) -> "cartela.Cartela":
+        """O `core.cartela.Cartela` do que está na janela (o mesmo dicionário do site)."""
+        return cartela.de_dict({**{k: v.get() for k, v in self.campos.items()}, "inicio": self.v_inicio.get()})
+
+    def _mudou(self, atraso: int = 350) -> None:
+        de, ate = cartela.intervalo(self.cartela())
+        self.b_sorteio.configure(text=t("web_cartela_sortear", de=de, ate=ate))
+        if self._espera:
+            self.after_cancel(self._espera)
+        self._espera = self.after(atraso, self._desenhar)
+
+    def _desenhar(self) -> None:
+        self._espera = None
+        self.token += 1
+        token, lingua, c = self.token, self.lingua, self.cartela()
+        gc.collect()                                     # ver App._analisar: o lixo do Tk apanha-se no fio principal
+
+        def trabalho() -> None:
+            if token != self.token:
+                return
+            try:
+                self.app.fila.put(("cartela", token, core.png_de_pagina(cartela.criar_pdf(c, lingua), 110), None))
+            except Exception as e:                       # noqa: BLE001 - texto comprido demais, letras que faltam, preço que não se percebe
+                self.app.fila.put(("cartela", token, None, e))
+        self.app.pool.submit(trabalho)
+
+    def resultado(self, token: int, png: bytes | None, erro: Exception | None) -> None:
+        if token != self.token or not self.winfo_exists():
+            return
+        self.l_erro.configure(text="" if erro is None else (str(erro) if isinstance(erro, core.ErroRifas) else t("erro_inesperado", erro=erro)))
+        if png is None:
+            return
+        import io
+        im = Image.open(io.BytesIO(png))
+        self.update_idletasks()
+        im.thumbnail((max(self.previa.winfo_width() - 20, 200), max(self.previa.winfo_height() - 20, 200)), Image.LANCZOS)
+        self._foto = ctk.CTkImage(light_image=im, dark_image=im, size=im.size)
+        self.previa.configure(image=self._foto, text="")
+
+    def _guardar_pdf(self, destino: str | None = None) -> Path | None:
+        try:
+            pdf = cartela.criar_pdf(self.cartela(), self.lingua)
+        except core.ErroRifas as e:
+            self.l_erro.configure(text=str(e))
+            return None
+        destino = destino or filedialog.asksaveasfilename(parent=self, title=t("web_cartela_titulo"), initialdir=self.app._dir_de(self.app.v_saida),
+                                                          initialfile="cartela.pdf", defaultextension=".pdf",
+                                                          filetypes=[("PDF", "*.pdf"), (t("dlg_tipo_todos"), "*.*")])
+        if not destino:
+            return None
+        try:
+            Path(destino).write_bytes(pdf)
+        except OSError as e:
+            messagebox.showerror(t("app_nome"), t("erro_inesperado", erro=e))
+            return None
+        self.l_erro.configure(text="")
+        return Path(destino)
+
+    def _sorteio(self) -> None:
+        """Abre a janela do sorteio (ou traz para a frente a que já está aberta) com o primeiro e o último número da cartela."""
+        de, ate = cartela.intervalo(self.cartela())
+        self.app._abrir_extra("sorteio", Sorteio)
+        j = self.app.w_extras["sorteio"]
+        j.v_de.set(str(de))
+        j.v_ate.set(str(ate))
+        j.v_saltar.set("")                               # os números a saltar são os da rifa que está na janela principal
 
     def destroy(self) -> None:
         if self._espera:
