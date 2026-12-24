@@ -184,6 +184,16 @@ def test_imagem_enorme_em_pixeis_e_mais_de_cinco_imagens_sao_recusadas(monkeypat
     assert erro_de(editor.de_dict, _desenho([dict(tipo="imagem", x=0, y=0, w=0, h=10, dados=_data_url())]))[:2] == ("ErroRifas", "err_editor_limite")
 
 
+def test_imagens_a_mais_recusam_se_sem_abrir_nenhuma(monkeypatch):
+    abertas = []
+    monkeypatch.setattr(editor, "_imagem", lambda dados: abertas.append(1) or b"")
+    def com(n):
+        return _desenho([dict(tipo="imagem", x=i, y=0, w=5, h=5, dados="x") for i in range(n)])
+    assert erro_de(editor.de_dict, com(editor.MAX_IMAGENS + 1))[:2] == ("ErroRifas", "err_editor_limite") and not abertas
+    editor.de_dict(com(editor.MAX_IMAGENS))
+    assert len(abertas) == editor.MAX_IMAGENS
+
+
 def test_a_imagem_e_recodificada_sem_metadados():
     import base64
     import io

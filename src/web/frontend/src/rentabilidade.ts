@@ -14,6 +14,7 @@ export interface ResultadoCalculadora {
   receitaTotal: number; // cêntimos
   lucroTotal: number; // cêntimos
   equilibrio: number | null; // bilhetes; null sem preço
+  percentagem: number; // a que se usou nas contas (nunca acima de 100)
   receitaPercentagem: number; // cêntimos
   lucroPercentagem: number; // cêntimos
   prejuizo: boolean;
@@ -113,6 +114,7 @@ export function calcular(c: CamposCalculadora, lingua = "pt"): ResultadoCalculad
     receitaTotal,
     lucroTotal,
     equilibrio: precoBilhete > 0 ? Math.ceil(custosTotais / precoBilhete) : null,
+    percentagem: pct,
     receitaPercentagem,
     lucroPercentagem: receitaPercentagem - custosTotais,
     prejuizo: lucroTotal < 0,

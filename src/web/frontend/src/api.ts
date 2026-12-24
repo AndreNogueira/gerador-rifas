@@ -484,6 +484,8 @@ export interface Publico {
   problemas: boolean;
   /** Nome de quem gere o serviço (o mesmo dos Termos/Privacidade); vazio = não mostrar quem o faz em «Acerca de». */
   responsavel: string;
+  /** Quantos números, no máximo, num pedido de geração (`MAX_NUMEROS`). */
+  max_numeros: number;
 }
 
 export interface Imagem {

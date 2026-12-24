@@ -276,6 +276,7 @@ class Publico(BaseModel):
     partilha_editor: bool = False   # o editor pode partilhar desenhos por ligacao (so com DATABASE_URL)
     problemas: bool = False         # «Reportar problema» esta ligado (GITHUB_ISSUES_TOKEN e GITHUB_REPO)
     responsavel: str = ""           # nome de quem gere o servico (RESPONSAVEL): vazio = nao mostrar quem o faz em «Acerca de» (o mesmo nome dos Termos/Privacidade)
+    max_numeros: int                # quantos numeros, no maximo, num pedido de geracao (MAX_NUMEROS): a calculadora avisa antes de ir ao gerador
 
 
 async def _limpeza_periodica(servico: Servico, cada_s: float) -> None:
@@ -433,7 +434,7 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
         return Publico(donativo_url=config.donativo_url(), contacto=bool(config.contacto_email()), qr=bool(config.verificacao_chave()),
                        anuncios_cliente=config.adsense_cliente(), anuncios_slot=config.adsense_slot(),
                        partilha_editor=servico.partilhas is not None, problemas=bool(config.github_token() and config.github_repo()),
-                       responsavel=config.responsavel())
+                       responsavel=config.responsavel(), max_numeros=config.max_numeros())
 
     @app.get("/api/pagina/{nome}", response_model=PaginaTexto, tags=["sistema"])
     def pagina_de_texto(nome: str, resposta: Response, lg: str = Depends(rotas.language)) -> PaginaTexto:

@@ -79,6 +79,9 @@ export const TEXTOS: Record<string, Record<string, string>> = {
       "O papel A4 normal serve. Se os bilhetes vão andar em bolsos, um papel mais grosso, como o de 160 g/m², aguenta melhor. Confirme o que a sua impressora aceita.",
     web_modelos_alt: "Modelo de rifa «{nome}», com talão",
     web_calc_criar: "Criar {n} bilhetes numerados",
+    web_calc_lucro_percentagem: "Lucro a vender {pct}%",
+    web_calc_dividir:
+      "Cada pedido leva no máximo {max} números. Para {total} bilhetes, divida por vários pedidos ({pedidos}); este botão prepara o primeiro, de 1 a {max}.",
     web_sorteio_criar: "Ainda não tem bilhetes? Crie-os aqui.",
     web_festa_rifa: "A festa também tem rifa? Crie os bilhetes numerados.",
     web_lp_ferramentas_titulo: "Para o resto da festa",
@@ -195,6 +198,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_calendario_data: "Data",
     web_calendario_nome_dia: "Nome do dia (opcional)",
     web_calendario_mais_dia: "Acrescentar dia",
+    web_calendario_semana_cheia:
+      "Os 7 dias da semana já estão no calendário. Para juntar mais dias, escolha «Dias com data».",
     web_calendario_domingo: "A semana começa ao domingo",
     web_calendario_atividades: "Atividades",
     web_calendario_atividade: "Atividade",
@@ -933,6 +938,7 @@ export class ServidorFalso {
         anuncios_slot: this.anunciosSlot,
         partilha_editor: this.partilhaEditor,
         problemas: this.problemasAtivos,
+        max_numeros: 30000,
         responsavel: this.responsavel,
       });
     const pg = /^\/api\/pagina\/(\w+)$/.exec(url);
@@ -1142,7 +1148,7 @@ export class ServidorFalso {
       });
     if (url === "/api/titulos")
       return this.responder({ titulos: TITULOS[cab["X-Lingua"] ?? "pt"] ?? TITULOS.pt });
-    const t = /^\/api\/textos\/(\w+)$/.exec(url);
+    const t = /^\/api\/textos\/([\w-]+)$/.exec(url);
     if (t?.[1])
       return TEXTOS[t[1]]
         ? this.responder({ lingua: t[1], textos: { ...TEXTOS.pt, ...TEXTOS[t[1]] } })

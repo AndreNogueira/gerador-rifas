@@ -88,8 +88,11 @@ function Campo({
   );
 }
 
-/** Calculadora de rentabilidade da rifa (`/calculadora-de-rifa`): tudo calculado no browser, sem sessão nem servidor. */
-export function Calculadora() {
+/**
+ * Calculadora de rentabilidade da rifa (`/calculadora-de-rifa`): tudo calculado no browser, sem sessão nem servidor. `maximo` é quantos números
+ * leva um pedido de geração (`MAX_NUMEROS`, de `/api/publico`); 0 enquanto não se sabe.
+ */
+export function Calculadora({ maximo }: { maximo: number }) {
   const { t, lingua } = useI18n();
   const [moeda, setMoeda] = useState(() => moedaPadrao(lingua));
   const [c, setC] = useState<CamposCalculadora>({
@@ -119,6 +122,12 @@ export function Calculadora() {
     lerDinheiro(entregue, lingua) === null;
   const campo = { lingua, formatar };
   const quantos = lerInteiro(c.nBilhetes) ?? 0;
+
+  // enquanto não se sabe o limite por pedido (0), o botão leva a quantidade toda e é o gerador que avisa
+  const excede = maximo > 0 && quantos > maximo;
+  const noPedido = excede ? maximo : quantos;
+  const numero = new Intl.NumberFormat(localeDe(lingua));
+  const idDividir = useId();
 
   return (
     <div className="pagina">
@@ -202,7 +211,9 @@ export function Calculadora() {
             </div>
             <div>
               <dt>
-                {t("web_calc_lucro_percentagem", { pct: c.percentagem.trim().replace(/\s*%$/, "") || "100" })}
+                {t("web_calc_lucro_percentagem", {
+                  pct: lerPercentagem(c.percentagem) === null ? "—" : r.percentagem,
+                })}
               </dt>
               <dd data-testid="calc-lucro-percentagem" data-valor={ilegivel ? "" : r.lucroPercentagem}>
                 {ilegivel ? "—" : formatar(r.lucroPercentagem)}
@@ -216,15 +227,25 @@ export function Calculadora() {
           )}
         </div>
         {/* a quantidade escrita segue para o gerador (`ate`, como em «Copiar ligação»): carrega-se a página, que é quando a ligação se lê */}
-        {quantos > 0 && (
+        {noPedido > 0 && (
           <p>
             <a
               className="botao"
-              href={comPrefixo(`/criar?de=1&ate=${quantos}`, lingua)}
+              href={comPrefixo(`/criar?de=1&ate=${noPedido}`, lingua)}
+              aria-describedby={excede ? idDividir : undefined}
               data-testid="calc-criar"
             >
-              {t("web_calc_criar", { n: quantos })}
+              {t("web_calc_criar", { n: noPedido })}
             </a>
+          </p>
+        )}
+        {excede && (
+          <p id={idDividir} className="cor-aviso" data-testid="calc-dividir">
+            {t("web_calc_dividir", {
+              max: numero.format(maximo),
+              total: numero.format(quantos),
+              pedidos: Math.ceil(quantos / maximo),
+            })}
           </p>
         )}
         <p className="suave">{t("web_calc_como")}</p>
