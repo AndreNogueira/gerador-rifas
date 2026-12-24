@@ -8,8 +8,9 @@
 from __future__ import annotations
 
 import re
+import unicodedata
 from dataclasses import dataclass
-from decimal import ROUND_HALF_UP, Decimal, InvalidOperation
+from decimal import ROUND_HALF_UP, Decimal
 
 MAX_VALOR = 9_999_999_999           # milésimos: quase dez milhões de unidades; acima disto o preço não cabe numa linha do cartaz nem faz sentido
 MAX_NOME_INVENTADA = 14
@@ -120,36 +121,60 @@ def validar_inventada(m: MoedaInventada) -> MoedaInventada:
 
 
 # ------------------------------------------------------------------ valores
-def valor_de_texto(texto: str, lingua: str = "en") -> int | None:
-    """O que a pessoa escreveu → milésimos («1,5» → 1500; «€ 1 234,50» → 1234500); `None` se não é um preço (vazio, letras, negativo).
+# As moedas que se podem escrever junto ao número, em minúsculas: os códigos, os símbolos com letras e outras formas correntes. `rentabilidade.ts` tem a mesma lista.
+ESCRITAS = frozenset({m.codigo.casefold() for m in MOEDAS.values()} | {m.simbolo.casefold() for m in MOEDAS.values() if not re.search(r"[$£¥₠-⃏]", m.simbolo)}
+                     | {"euro", "euros", "zl", "rs", "元", "円", "원"})
+_SINAL = "[$¢-¥₠-⃏＄￠￡￥￦]"                        # os sinais de moeda, com ou sem letras à volta («US$», «R$»)
+_MOEDA = f"(?:[A-Z]{{0,3}}{_SINAL}[A-Z]{{0,3}}|{'|'.join(sorted(map(re.escape, ESCRITAS), key=len, reverse=True))})"
+_MOEDA_NAS_PONTAS = re.compile(rf"^{_MOEDA}\s*|\s*{_MOEDA}$", re.IGNORECASE)
+_NOME = rf"[^\W\d_][^\d,-]{{0,{MAX_NOME_INVENTADA - 1}}}"              # o nome de uma moeda inventada: só vale separado do número por um espaço
+_NOME_NAS_PONTAS = re.compile(rf"^{_NOME}\s+(?=[\d.,])|\s+{_NOME}$")
+_AGRUPADO = {
+    ",": re.compile(r"[1-9]\d{0,2}(,\d{3})+|[1-9]\d?(,\d{2})*,\d{3}"),       # o 2.º: o agrupamento indiano («1,00,000»)
+    ".": re.compile(r"[1-9]\d{0,2}(\.\d{3})+"),
+    " ": re.compile(r"[1-9]\d{0,2}( \d{3})+"),
+}
+_MAX_TEXTO = 60
 
-    Com os dois separadores, o último é o decimal; só com um, depende da língua: «1.500» é 1500 em português e 1,5 em inglês.
+
+def _parte_inteira(texto: str) -> str | None:
+    """Os algarismos de uma parte inteira, com ou sem separadores de milhares; `None` se os grupos não fazem sentido."""
+    separadores = set(re.sub(r"\d", "", texto))
+    if not separadores:
+        return texto or "0"
+    s = separadores.pop()
+    return texto.replace(s, "") if not separadores and _AGRUPADO[s].fullmatch(texto) else None
+
+
+def valor_de_texto(texto: str, lingua: str = "en") -> int | None:
+    """O que a pessoa escreveu → milésimos («1,5» → 1500; «€ 1 234,50» → 1234500); `None` se não se percebe (vazio, letras coladas, negativo, grupos
+    mal formados): nunca se adivinha (#393). À volta do número só pode estar a moeda ou, depois de um espaço, o nome de uma inventada («2 fichas»).
+
+    A mesma regra de `rentabilidade.ts::lerDinheiro`: com os dois separadores, o último é o decimal; com um só, repetido é de milhares, e seguido de
+    3 algarismos depende da língua: «1.500» é 1500 em português e 1,5 em inglês. Um grupo de milhares nunca começa por zero: «0.500» é meio.
     """
-    t = re.sub(r"[^\d.,\s  '’-]", "", texto or "").replace(" ", " ").replace(" ", " ").strip()
-    if not t or "-" in t or not re.search(r"\d", t):
+    t = (texto or "").strip()
+    if len(t) > _MAX_TEXTO:
         return None
-    t = t.replace("'", "").replace("’", "").replace(" ", "")
-    convencao = CONVENCOES.get(lingua, _PADRAO)
-    if "," in t and "." in t:                              # os dois: o ultimo e o decimal, o outro agrupa os milhares
-        ultimo = max(t.rfind(","), t.rfind("."))
-        parte_inteira, fracao = re.sub(r"[.,]", "", t[:ultimo]), t[ultimo + 1:]
-    elif "," in t or "." in t:
-        sep = "," if "," in t else "."
-        antes, _, depois = t.rpartition(sep)
-        if t.count(sep) > 1 or (len(depois) == 3 and sep != convencao.decimal):     # «1.234.567» ou «1.500» (em português): milhares
-            parte_inteira, fracao = t.replace(sep, ""), ""
-        else:
-            parte_inteira, fracao = antes, depois
-    else:
-        parte_inteira, fracao = t, ""
-    if not parte_inteira.isdigit() and not (parte_inteira == "" and fracao.isdigit()):
+    t = "".join(str(unicodedata.decimal(c)) if c.isdecimal() else c for c in t)      # «२» também é um algarismo
+    t = re.sub(r"[\s'’]+", " ", _MOEDA_NAS_PONTAS.sub("", _NOME_NAS_PONTAS.sub("", t)).strip())
+    if not re.fullmatch(r"[\d., ]*\d[\d., ]*", t):
         return None
-    try:
-        d = Decimal(f"{parte_inteira or '0'}.{fracao or '0'}")
-    except InvalidOperation:
+    ultimo = max(t.rfind(","), t.rfind("."))
+    if ultimo >= 0:
+        sep = t[ultimo]
+        dois, repetido = "," in t and "." in t, t.count(sep) > 1
+        so_milhares = sep != CONVENCOES.get(lingua, _PADRAO).decimal
+        if not dois and (repetido or (so_milhares and re.fullmatch(r"[1-9]\d{0,2}[.,]\d{3}", t))):
+            ultimo = -1                                    # «1.234.567» ou «1.500» (em português): milhares
+        elif repetido or (not dois and so_milhares and re.fullmatch(r"[1-9]\d{3,}[.,]\d{3}", t)):
+            return None                                    # «1500.000» em português: nem milhares bem agrupados nem um preço com três casas
+    inteira, fracao = (t, "") if ultimo < 0 else (t[:ultimo], t[ultimo + 1:])
+    inteira = _parte_inteira(inteira)
+    if inteira is None or not re.fullmatch(r"\d*", fracao):
         return None
-    mil = int((d * 1000).to_integral_value(ROUND_HALF_UP))
-    return mil if 0 <= mil <= MAX_VALOR else None
+    mil = int((Decimal(f"{inteira}.{fracao or '0'}") * 1000).to_integral_value(ROUND_HALF_UP))
+    return mil if mil <= MAX_VALOR else None
 
 
 def moeda_escrita(texto: str, lingua: str) -> Moeda | None:

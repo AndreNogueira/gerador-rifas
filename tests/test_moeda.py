@@ -23,6 +23,38 @@ def test_o_que_nao_e_preco_da_none(texto):
     assert valor_de_texto(texto or "", "pt") is None
 
 
+# os mesmos casos de `rentabilidade.test.ts` (`lerDinheiro`, em cêntimos): se um mudar, o outro tem de mudar
+@pytest.mark.parametrize("texto, lingua, centimos", [
+    ("1.000", "pt", 100_000), ("1.000,50", "pt", 100_050), ("1 000", "pt", 100_000), ("1\u00a0000,50\u00a0€", "fr", 100_050), ("1\u202f000,50\u00a0€", "fr", 100_050),
+    ("2 €", "pt", 200), ("€2.50", "en", 250), ("R$ 1.500,00", "pt-br", 150_000), ("1,000", "en", 100_000), ("1,000.5", "en", 100_050), ("1.500", "en", 150), ("1,500", "de", 150),
+    ("1.500", "de", 150_000), ("1'500.00", "de", 150_000), ("1’500.00", "de", 150_000), ("1,00,000", "hi", 10_000_000), ("1,00,000.50", "hi", 10_000_050), ("1.234.567", "pt", 123_456_700),
+    ("1,5", "pt", 150), ("1.50", "pt", 150), ("1,5", "en", 150), ("0.500", "pt", 50), ("0,500", "en", 50), (".500", "pt", 50), (",5", "pt", 50), ("12.", "en", 1200),
+    ("2 euros", "pt", 200), ("2euros", "pt", 200), ("US$ 5", "en", 500), ("5 Ft", "hu", 500), ("1500Kč", "cs", 150_000), ("2 zl", "pl", 200), ("5 eur", "pt", 500), ("1500円", "ja", 150_000),
+])
+def test_o_mesmo_texto_vale_o_mesmo_que_na_calculadora(texto, lingua, centimos):
+    assert valor_de_texto(texto, lingua) == centimos * 10
+
+
+@pytest.mark.parametrize("texto", ["2abc", "abc2", "2x1", "2x", "abc", "-5", "2 ou 3", "1.5.0", "1,2,3", "2 5", "1500.000", "1.000,5,0", "0.500.000", "1.50.000,5", "€", "1e3", ".", "5 %", "2²", "1" * 5000])
+def test_o_que_esta_mal_escrito_nao_se_adivinha(texto):
+    """#393: um engano não pode sair impresso com outro valor."""
+    assert valor_de_texto(texto, "pt") is None
+
+
+@pytest.mark.parametrize("texto, esperado", [
+    ("2 fichas", 2000), ("fichas 2", 2000), ("1.500 fichas verdes", 1_500_000), ("2 жетони", 2000), ("3 चिप", 3000), ("S/. 5", 5000), ("2fichas", None), ("2 fichas 3", None), ("२,५", 2500)])
+def test_o_nome_da_moeda_inventada_aceita_se_separado_por_um_espaco(texto, esperado):
+    assert valor_de_texto(texto, "pt") == esperado
+
+
+def test_o_que_se_formata_le_se_de_volta_em_todas_as_linguas_e_moedas():
+    for lg in i18n.LINGUAS:
+        for m in moeda.MOEDAS.values():
+            valor = 1_234_567_000 if m.decimais == 0 else 1_234_567_500
+            escrito = formatar(valor, m, lg)
+            assert valor_de_texto(escrito, lg) == valor, (lg, m.codigo, escrito)
+
+
 def test_nunca_se_usa_float_nos_valores():
     assert valor_de_texto("0,10", "pt") + valor_de_texto("0,20", "pt") == valor_de_texto("0,30", "pt") == 300     # 0,1 + 0,2 em float dava 0,30000000000000004
     assert isinstance(valor_de_texto("1,5", "pt"), int) and isinstance(moeda.numero(1500, 2, "pt"), str)
@@ -101,3 +133,9 @@ def test_a_calculadora_do_site_usa_as_mesmas_linguas_com_ponto_decimal():
     codigo = (Path(__file__).parents[1] / "src/web/frontend/src/rentabilidade.ts").read_text(encoding="utf-8")
     lista = re.search(r"DECIMAL_COM_PONTO[^=]*= new Set\(\[([^\]]*)\]\)", codigo).group(1)
     assert set(re.findall(r'"([a-z-]+)"', lista)) == {lg for lg, c in moeda.CONVENCOES.items() if c.decimal == "."}
+
+
+def test_a_calculadora_do_site_conhece_as_mesmas_moedas():
+    codigo = (Path(__file__).parents[1] / "src/web/frontend/src/rentabilidade.ts").read_text(encoding="utf-8")
+    lista = set(re.search(r'MOEDAS_ESCRITAS =\s*"([^"]*)"', codigo).group(1).split())
+    assert lista == set(moeda.ESCRITAS)
