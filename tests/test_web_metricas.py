@@ -177,6 +177,26 @@ def test_evento_geracao_e_gravado_tambem_no_modo_unico(m, monkeypatch):
     assert r["geracoes"] == {"ok": 1} and r["numeros"] == 500 and r["paginas"] == 100
 
 
+@pytest.mark.parametrize("fim,por_ficheiro,prefixos,saltar,numeros,modo", [
+    (2500, None, tuple("ABCDEFGHIJKL"), (), 30_000, "varios"),       # 12 series: um PDF por serie
+    (2500, 2500, tuple("ABCDEFGHIJKL"), (), 30_000, "varios"),
+    (500, 450, (), ((1, 50),), 450, "unico"),                        # sem os 50 saltados cabe tudo num ficheiro
+    (500, 449, (), ((1, 50),), 450, "varios"),
+    (100, None, ("A", "B"), ((10, 19), (90, 200)), 158, "varios"),
+])
+def test_evento_geracao_conta_as_series_e_nao_conta_os_saltados(m, monkeypatch, fim, por_ficheiro, prefixos, saltar, numeros, modo):
+    """Issue #420: o painel e os relatorios somam `v2`; tem de ser a conta do limite de numeros (`core.series.contar`)."""
+    monkeypatch.setattr("web.rotas._internal_generation", lambda *a, **k: asyncio.sleep(0))
+    serv = type("Servico", (), {"metricas": m})()
+    s = SessaoEstado("s1", gerar=Geracao(estado="ok", total=100))
+    args = ("p", "t", "a", "nome", 1, fim, por_ficheiro, 4, "A4", "5", "", prefixos, saltar, False)
+
+    asyncio.run(_generation(serv, s, Path("."), args))
+
+    m.descarregar(tudo=True)
+    assert m._consultar("SELECT c, v2 FROM eventos WHERE tipo='geracao'") == [(modo, numeros)]
+
+
 def test_series_agrupam_por_ponto(m, relogio):
     for i in range(3):
         m.evento("sessao", "pt", "x", "computador")

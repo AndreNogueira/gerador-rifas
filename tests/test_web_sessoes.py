@@ -165,6 +165,29 @@ def test_motor_recicla_o_processo_depois_de_um_lote_grande(monkeypatch):
     assert reiniciou == [1]
 
 
+def test_motor_recicla_pelos_numeros_que_se_imprimem_e_nao_pelo_intervalo(monkeypatch):
+    """Issue #420: 12 series de 2500 sao 30 000 numeros (o maximo) e o processo nao reiniciava; e o que se salta nao conta."""
+    m = Motor()
+    reiniciou = []
+    monkeypatch.setattr(m, "reiniciar", lambda: reiniciou.append(1))
+
+    async def _correr_falso(fn, *args, tempo=None):
+        return ("ok", [])
+
+    monkeypatch.setattr(m, "_correr", _correr_falso)
+
+    def gerar(fim: int, prefixos: tuple = (), saltar: tuple = ()) -> int:
+        reiniciou.clear()
+        assert m.reservar("s")
+        asyncio.run(m.gerar("s", "pasta", "tpl", "alg", "nome", 1, fim, None, 4, "A4", "5", "", prefixos, saltar, False, False))
+        return len(reiniciou)
+
+    assert gerar(2500, prefixos=tuple("ABCDEFGHIJKL")) == 1
+    assert gerar(2500) == 0
+    assert gerar(Motor.LIMITE_RECICLAGEM, saltar=((1, 10),)) == 0
+    assert gerar(Motor.LIMITE_RECICLAGEM + 10, saltar=((1, 10),)) == 1
+
+
 def test_algarismos_antes_do_template_so_ficam_a_espera(cliente):
     s = _nova(cliente)
     d = _enviar(cliente, s, "algarismos", DIGITOS, "d.png").json()

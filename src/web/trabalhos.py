@@ -307,6 +307,16 @@ def gerar(pasta: str, tpl_nome: str, alg_nome: str, nome: str, inicio: int, fim:
         prog.fechar()
 
 
+def tamanho_do_pedido(_pasta: str, _tpl_nome: str, _alg_nome: str, _nome: str, inicio: int, fim: int, por_ficheiro: int | None = None,
+                      _digitos: int = 4, _papel: str = "", _margem: str = "", _porfolha: str = "", prefixos: tuple = (), saltar: tuple = (),
+                      *_resto) -> tuple[int, bool]:
+    """(quantos numeros sao, se saem em varios ficheiros) de um pedido com os argumentos de `gerar`. Conta as series e os numeros saltados com
+    `core.series.contar`, a mesma conta do limite de numeros (issue #420). Corre no servidor: nao toca no motor."""
+    numeros = core.series.contar(core.Trabalho(saida=Path(), inicio=inicio, fim=fim, prefixos=prefixos, saltar=saltar))
+    series = max(1, len(prefixos))                       # cada serie tem os seus ficheiros, mesmo com «um so PDF»
+    return numeros, series > 1 or (por_ficheiro is not None and por_ficheiro < numeros)
+
+
 def _iniciar() -> None:
     """Corre uma vez ao arrancar o processo: o resto das importacoes (PIL, pypdfium2) faz-se ja aqui, nao no 1.o pedido."""
     from core import motor  # noqa: F401
@@ -404,5 +414,5 @@ class Motor:
             return await self._correr(gerar, *args, tempo=self.tempo_maximo_s)
         finally:
             self.geracao = None
-            if len(args) > 5 and args[5] - args[4] + 1 >= self.LIMITE_RECICLAGEM:
+            if len(args) > 5 and tamanho_do_pedido(*args)[0] >= self.LIMITE_RECICLAGEM:
                 self.reiniciar()
