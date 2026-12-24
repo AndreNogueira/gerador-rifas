@@ -154,7 +154,7 @@ function Application() {
             ) : caminho === "/editor" ? (
               <Editor partilha={publico.partilha_editor} />
             ) : caminho === "/calculadora-de-rifa" ? (
-              <Calculadora />
+              <Calculadora maximo={publico.max_numeros} />
             ) : caminho === "/calendario-de-atividades" ? (
               <CalendarioAtividades />
             ) : caminho === "/cartaz" ? (

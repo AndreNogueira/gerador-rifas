@@ -1,10 +1,8 @@
-import { useEffect, useId, useState } from "react";
-import { api } from "./api";
+import { useId, useState } from "react";
 import { localeDe, useI18n } from "./i18n";
 import { Icone } from "./icones";
 import { Back } from "./paginas";
 import { reconciliar } from "./reconciliacao";
-import { useTentarDeNovo } from "./rede";
 import {
   type CamposCalculadora,
   calcular,
@@ -90,8 +88,11 @@ function Campo({
   );
 }
 
-/** Calculadora de rentabilidade da rifa (`/calculadora-de-rifa`): tudo calculado no browser, sem sessão nem servidor. */
-export function Calculadora() {
+/**
+ * Calculadora de rentabilidade da rifa (`/calculadora-de-rifa`): tudo calculado no browser, sem sessão nem servidor. `maximo` é quantos números
+ * leva um pedido de geração (`MAX_NUMEROS`, de `/api/publico`); 0 enquanto não se sabe.
+ */
+export function Calculadora({ maximo }: { maximo: number }) {
   const { t, lingua } = useI18n();
   const [moeda, setMoeda] = useState(() => moedaPadrao(lingua));
   const [c, setC] = useState<CamposCalculadora>({
@@ -122,26 +123,9 @@ export function Calculadora() {
   const campo = { lingua, formatar };
   const quantos = lerInteiro(c.nBilhetes) ?? 0;
 
-  // o limite de números por pedido é do servidor (`MAX_NUMEROS`): sem o saber, não se oferece um pedido que o gerador podia recusar
-  const [maximo, setMaximo] = useState(0);
-  const [semMaximo, setSemMaximo] = useState(false);
-  const [tentativa] = useTentarDeNovo(semMaximo);
-  // biome-ignore lint/correctness/useExhaustiveDependencies: `tentativa` só serve para pedir de novo
-  useEffect(() => {
-    let ativo = true;
-    api
-      .publico()
-      .then((p) => {
-        if (!ativo) return;
-        setMaximo(p.max_numeros);
-        setSemMaximo(false);
-      })
-      .catch(() => ativo && setSemMaximo(true));
-    return () => {
-      ativo = false;
-    };
-  }, [tentativa]);
-  const noPedido = Math.min(quantos, maximo);
+  // enquanto não se sabe o limite por pedido (0), o botão leva a quantidade toda e é o gerador que avisa
+  const excede = maximo > 0 && quantos > maximo;
+  const noPedido = excede ? maximo : quantos;
   const numero = new Intl.NumberFormat(localeDe(lingua));
   const idDividir = useId();
 
@@ -248,14 +232,14 @@ export function Calculadora() {
             <a
               className="botao"
               href={comPrefixo(`/criar?de=1&ate=${noPedido}`, lingua)}
-              aria-describedby={quantos > maximo ? idDividir : undefined}
+              aria-describedby={excede ? idDividir : undefined}
               data-testid="calc-criar"
             >
               {t("web_calc_criar", { n: noPedido })}
             </a>
           </p>
         )}
-        {noPedido > 0 && quantos > maximo && (
+        {excede && (
           <p id={idDividir} className="cor-aviso" data-testid="calc-dividir">
             {t("web_calc_dividir", {
               max: numero.format(maximo),

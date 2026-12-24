@@ -19,7 +19,7 @@ beforeEach(async () => {
 const montar = () =>
   render(
     <ProvedorI18n>
-      <Calculadora />
+      <Calculadora maximo={30000} />
     </ProvedorI18n>,
   );
 afterEach(() => vi.unstubAllGlobals());
