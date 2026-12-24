@@ -25,8 +25,9 @@ const folgas = (page: Page) =>
 for (const tipo of ["texto", "numero"])
   test(`o contorno de um ${tipo} rodado fica à volta dele (#445)`, async ({ page }, info) => {
     await page.goto("/editor");
+    await expect(page.getByTestId("editor-tela")).toBeVisible();
+    await page.evaluate(() => document.fonts.ready); // a caixa mede-se ao selecionar: com a letra já carregada
     await page.getByTestId(`add-${tipo}`).click();
-    await page.evaluate(() => document.fonts.ready);
     await expect.poll(() => folgas(page)).toEqual([2, 2, 2, 2]);
     await page.getByTestId("editor-rodar").check();
     await expect.poll(() => folgas(page), { timeout: 5000 }).toEqual([2, 2, 2, 2]);
