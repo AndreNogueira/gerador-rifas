@@ -19,6 +19,7 @@ a fase:
 | Reverter a nota temporária do `AGENTS.md` §6 ("Fase 4.0 em curso") e abrir o PR final `release/4.0.0` → `main` | **por decidir pelo dono**: esta sessão (2026-12-19) escreveu os changelogs e fez a auditoria (B13/B14) mas foi explicitamente instruída a **não fazer merge para `main`** — o dono quer continuar a acrescentar funcionalidades/correções antes de fechar a fase | B13 |
 | Vídeo Windows (`fazer_videos_windows.py`) + `teste_extras.py` + entrada "windows" em `core/tutorial.py::FUNCIONALIDADES` para o **calendário de atividades** (B7) e as **etiquetas numeradas** (B8) | **local**: precisa de Windows com ecrã; não verificável numa sessão na nuvem | B7-local, B8-local |
 | Idem para o **cartaz da festa** (B10): janela "Cartaz da festa" já existe na app Windows, falta só o vídeo/`teste_extras.py` | **local** | B10-local |
+| Vídeos da **cartela de 100 números** (#371), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (sem ele o tópico, já traduzido, não aparece no tutorial) | **bloqueado**: gravar e publicar o `.zip` precisa da chave do bucket (`docs/ASSETS.md`); o de Windows precisa também de ecrã. As cenas estão escritas: `cena_cartela` em `fazer_videos_windows.py` e a do site mais abaixo | #371 |
 | Paridade na app Windows (`app/extras.py` + `app.tutorial.py`) para: ficha de encomenda (B11.6), mensagem WhatsApp (B11.7), reconciliação de vendas em numerário (B11.1), vários prémios no sorteio (B11.5) | **por decidir pelo dono** (decisão de 2026-12-19 registada na tabela de progresso: "ambiente sem ecrã, não verificável aqui") — ou justificação formal de que não faz sentido (ex.: B11.7/B11.1 são só-browser por natureza) | B11.1/.5/.6/.7 |
 | Artigos a sério no blog (`/blog`); hoje só o índice + 1 artigo "em breve" | **bloqueado**: os URLs dos vídeos do YouTube têm de vir do dono, nunca se inventam | B9 |
 | Nomes de rotas internas em inglês (B1): confirmar que nenhuma página nova desde B1 nasceu com nome em português | **contínuo**: cada bloco novo tem de seguir a convenção | B1 |
@@ -105,3 +106,32 @@ com o dono antes de o dar como perdido.
 Sempre que um item daqui for feito, risca-o ou remove-o (com a entrada correspondente no Changelog). Sempre que surgir um item novo "por
 fazer" que não caiba num PR já em curso, acrescenta-o aqui em vez de o deixar só na cabeça de quem o descobriu. O `ROADMAP.md` aponta para
 aqui em vez de duplicar esta lista.
+
+## Cena do vídeo da cartela (#371), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, depois da do cartaz, no mesmo commit que os vídeos `web_cartela_pt.mp4`/`web_cartela_en.mp4` e que a
+`Funcionalidade("cartela", …)`: `tests/test_funcionalidades.py` recusa uma cena sem funcionalidade e uma funcionalidade sem vídeo.
+
+```ts
+  {
+    id: "cartela",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/cartela-de-rifa" : `/${lg}/cartela-de-rifa`);
+      await expect(page.getByTestId("cartela-previa")).toBeVisible();
+      await legenda(page, T("Cartela de 100 números", "100-number raffle sheet"), 2000);
+      await escrever(page, page.getByTestId("cartela-titulo"), T("Rifa da Turma", "Class raffle"));
+      await escrever(page, page.getByTestId("cartela-premio"), T("Cabaz de Natal", "Christmas hamper"));
+      await escrever(page, page.getByTestId("cartela-preco"), T("1,50", "1.50"));
+      await legenda(page, T("O que deixar vazio não se imprime", "Anything left empty is not printed"), 1800);
+      await ir(page, page.getByTestId("cartela-previa"));
+      await legenda(page, T("Cada quadrado tem espaço para um nome", "Each square has room for a name"), 2400);
+      await clicar(page, page.getByTestId("cartela-inicio-1"));
+      await legenda(page, T("De 00 a 99 ou de 1 a 100", "From 00 to 99 or from 1 to 100"), 2000);
+      await ir(page, page.getByTestId("cartela-pdf"));
+      await legenda(page, T("Pronta a imprimir em PDF", "Ready to print as a PDF"), 2000);
+      await clicar(page, page.getByTestId("cartela-sorteio"));
+      await expect(page.getByTestId("sorteio-ate")).toHaveValue("100");
+      await legenda(page, T("No fim, o sorteio com os números certos", "At the end, the draw with the right numbers"), 2400);
+    },
+  },
+```

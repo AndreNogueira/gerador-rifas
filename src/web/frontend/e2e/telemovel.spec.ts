@@ -14,6 +14,7 @@ const ROTAS = [
   "/calculadora-de-rifa",
   "/calendario-de-atividades",
   "/cartaz",
+  "/cartela-de-rifa",
   "/como-fazer",
   "/glossario-de-rifas",
   "/perguntas-frequentes",

@@ -98,6 +98,10 @@ FUNCIONALIDADES = (
     # B10: o cartaz da festa. A app Windows ja o tem (menu «Extras», `app/extras.py::Cartaz`), mas a plataforma "windows" so entra aqui
     # com o video `windows_cartaz_<lg>.mp4` gravado (`fazer_videos_windows.py`, so em Windows: sub-bloco B10-local)
     Funcionalidade("cartaz", ("web",), "web_cartaz_titulo"),
+    # #371: a cartela de 100 numeros existe no site (`/cartela-de-rifa`) e na app Windows (menu «Extras», `app/extras.py::Cartela`), com o topico
+    # `tut_f_cartela_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados (docs/ASSETS.md: precisa da chave do bucket).
+    # Ao gravar: Funcionalidade("cartela", PLATAFORMAS, "web_cartela_titulo", ("win_m_extras", "web_cartela_titulo")) - ou so ("web",) enquanto
+    # faltar o de Windows -, a cena de docs/PENDENTE.md em e2e/videos.spec.ts e `cena_cartela` em CENAS (app/testes/fazer_videos_windows.py).
     # docs/PLANO_GUARDADOS.md: guardar e repor o template, os algarismos e as opcoes com nome, sem contas (core/guardados.py).
     # A plataforma "windows" so entra aqui com a janela em app/extras.py (core/guardados_armazem.py ja tem a logica, mas a
     # janela precisa de uma sessao com Windows e ecra para ser escrita e verificada - decisao do dono, 2026-12-22).

@@ -168,7 +168,7 @@ def test_sitemap_so_tem_as_paginas_publicas(publico):
     assert r.status_code == 200 and r.headers["content-type"].startswith("application/xml")
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls = [e.text for e in ElementTree.fromstring(r.text).findall("s:url/s:loc", ns)]
-    paginas = ["/", "/criar", "/tutorial", "/video", "/sobre", "/api-publica", "/sorteio", "/editor", "/modelos-de-rifa", "/calculadora-de-rifa", "/calendario-de-atividades", "/cartaz", "/como-fazer", "/rifas-para-escolas", "/rifas-para-associacoes", "/rifas-para-clubes", "/rifas-para-bombeiros", "/rifas-para-festas", "/rifas-para-igrejas", "/precario", "/como-fazer-o-precario-de-uma-festa", "/como-numerar-bilhetes-de-rifa", "/sorteio-de-rifa-verificavel", "/quantos-bilhetes-de-rifa-fazer", "/exemplo-de-rifa-resolvido", "/rifa-ou-outra-forma-de-angariar-fundos", "/glossario-de-rifas", "/perguntas-frequentes", "/termos", "/privacidade", "/contacto", "/changelog"]
+    paginas = ["/", "/criar", "/tutorial", "/video", "/sobre", "/api-publica", "/sorteio", "/editor", "/modelos-de-rifa", "/calculadora-de-rifa", "/calendario-de-atividades", "/cartaz", "/cartela-de-rifa", "/como-fazer", "/rifas-para-escolas", "/rifas-para-associacoes", "/rifas-para-clubes", "/rifas-para-bombeiros", "/rifas-para-festas", "/rifas-para-igrejas", "/precario", "/como-fazer-o-precario-de-uma-festa", "/como-numerar-bilhetes-de-rifa", "/sorteio-de-rifa-verificavel", "/quantos-bilhetes-de-rifa-fazer", "/exemplo-de-rifa-resolvido", "/rifa-ou-outra-forma-de-angariar-fundos", "/glossario-de-rifas", "/perguntas-frequentes", "/termos", "/privacidade", "/contacto", "/changelog"]
     assert urls[::len(i18n.LINGUAS)] == [f"{URL}{c}" for c in paginas]                    # por pagina: primeiro o portugues (sem prefixo), depois as outras com prefixo (ver test_web_seo_linguas.py)
     assert len(urls) == 32 * len(i18n.LINGUAS) and len(set(urls)) == len(urls)  # issue #242: +1, /api-publica; #313: +1, /modelos-de-rifa
 
@@ -206,7 +206,7 @@ def test_llms_txt(publico):
     r = publico.get("/llms.txt")
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/plain")
     assert f"{URL}/como-fazer" in r.text and f"{URL}/api/v1/docs" in r.text
-    for caminho in ("/sorteio", "/editor", "/precario", "/calculadora-de-rifa", "/calendario-de-atividades"):
+    for caminho in ("/sorteio", "/editor", "/precario", "/calculadora-de-rifa", "/calendario-de-atividades", "/cartela-de-rifa"):
         assert f"{URL}{caminho}" in r.text
     for nome in ("numerar", "sorteio", "quantos", "precario"):
         assert f"{URL}{guias.CAMINHOS[nome]}" in r.text
@@ -715,15 +715,25 @@ def test_o_cartaz_procura_se_como_cartaz_para_imprimir(lg):
     assert len(titulo) <= 60 and f"<h1>{html.escape(i18n.traduzir('web_cartaz_h1', lg))}</h1>" in seo.ROTAS["/cartaz"].corpo(lg)
 
 
+@pytest.mark.parametrize("lg", list(i18n.LINGUAS))
+def test_a_cartela_tem_titulo_e_descricao_que_cabem_no_google_e_liga_ao_sorteio(lg):
+    """#371."""
+    p = seo.ROTAS["/cartela-de-rifa"]
+    assert len(p.titulo(lg)) <= 60 and "100" in p.titulo(lg) and 60 <= len(p.descricao(lg)) <= 160
+    corpo = p.corpo(lg)
+    assert f"<h1>{html.escape(i18n.traduzir('web_cartela_h1', lg))}</h1>" in corpo
+    assert f'<a href="{seo.caminho_na_lingua("/sorteio", lg)}">' in corpo
+
+
 @pytest.mark.parametrize("lg", ["pt", "pt-br", "en", "de"])
 def test_as_ferramentas_ligam_ao_gerador_no_html_inicial(lg):
     """#281."""
     criar = f'<a href="{seo.caminho_na_lingua("/criar", lg)}">'
-    for caminho in ("/sorteio", "/precario", "/calendario-de-atividades", "/cartaz", "/calculadora-de-rifa"):
+    for caminho in ("/sorteio", "/precario", "/calendario-de-atividades", "/cartaz", "/cartela-de-rifa", "/calculadora-de-rifa"):
         assert criar in seo.ROTAS[caminho].corpo(lg), caminho
     inicial = seo.ROTAS["/"].corpo(lg)
     assert html.escape(i18n.traduzir("web_lp_ferramentas_titulo", lg)) in inicial
-    for caminho in ("/precario", "/cartaz", "/calendario-de-atividades", "/calculadora-de-rifa", "/sorteio"):
+    for caminho in ("/precario", "/cartaz", "/calendario-de-atividades", "/cartela-de-rifa", "/calculadora-de-rifa", "/sorteio"):
         assert f'<a href="{seo.caminho_na_lingua(caminho, lg)}">' in inicial, caminho
     for guia in ("quantos", "exemplo"):
         corpo = seo.ROTAS[guias.CAMINHOS[guia]].corpo(lg)

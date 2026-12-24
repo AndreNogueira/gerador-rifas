@@ -196,6 +196,15 @@ def cartaz_png(pedido: dict, lingua: str, dpi: int = 110) -> tuple:
         return _erro(e)
 
 
+def cartela_png(pedido: dict, lingua: str, dpi: int = 110) -> tuple:
+    """O PNG da cartela de 100 numeros (o dicionario de `core.cartela.de_dict`): ("ok", bytes) | erro (texto comprido demais ou com letras que o PDF
+    nao tem, preco que nao se percebe)."""
+    try:
+        return ("ok", core.png_de_pagina(core.cartela.criar_pdf(core.cartela.de_dict(pedido), lingua), dpi))
+    except Exception as e:  # noqa: BLE001
+        return _erro(e)
+
+
 def vale_png(vale: dict, lingua: str, dpi: int = 110) -> tuple:
     """O PNG de um vale de fichas (o dicionario de `core.vales.de_dict`): ("ok", bytes) | erro (letras que a Vera nao tem, quantidade fora dos limites, algarismos que o motor confundiria)."""
     try:
