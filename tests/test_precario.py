@@ -338,6 +338,19 @@ def test_ha_um_maximo_de_fotos():
     assert precario.criar_pdf(Precario(linhas=muitas.linhas[:precario.MAX_FOTOS])).startswith(b"%PDF")
 
 
+def test_fotos_a_mais_recusam_se_sem_abrir_nenhuma(monkeypatch):
+    abertas = []
+    monkeypatch.setattr(precario, "foto_de_dados", lambda dados: abertas.append(1) or b"x")
+
+    def com(n):
+        return {"linhas": [{"nome": f"A{i}", "foto": "x"} for i in range(n)]}
+    with pytest.raises(ErroRifas) as e:
+        precario.de_dict(com(precario.MAX_FOTOS + 1), "pt")
+    assert e.value.chave == "err_editor_limite" and not abertas
+    precario.de_dict(com(precario.MAX_FOTOS), "pt")
+    assert len(abertas) == precario.MAX_FOTOS
+
+
 # ------------------------------------------------------------------ imagens alternativas dos artigos
 def test_um_artigo_aceita_as_suas_imagens_alternativas_e_o_pdf_muda():
     alternativas = cat.ARTIGOS["agua"].icones
