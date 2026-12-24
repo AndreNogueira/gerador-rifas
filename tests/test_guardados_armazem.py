@@ -1,6 +1,8 @@
 """Testes de core.guardados_armazem: «Os meus guardados» em disco (app Windows), docs/PLANO_GUARDADOS.md §5."""
 import json
 
+import pytest
+
 from core import guardados, guardados_armazem as armazem
 from core.guardados_armazem import GuardadoComCaminhos
 from conftest import erro_de
@@ -125,3 +127,92 @@ def test_as_opcoes_recentes_sobrevivem_e_um_guardado_antigo_fica_sem_elas(tmp_pa
     (tmp_path / armazem.NOME_FICHEIRO).write_text('[{"nome": "Antiga", "digitos": "6"}]', encoding="utf-8")
     antigo = armazem.ler(tmp_path)[0].guardado
     assert antigo.digitos == "6" and antigo.porfolha is None and "porfolha" not in guardados.opcoes(antigo)
+
+
+# ------------------------------------------------------------------ nada se perde em silêncio (#428)
+def _ficheiros(pasta):
+    return sorted(f.name for f in pasta.iterdir())
+
+
+COPIA = armazem.NOME_FICHEIRO + ".estragado"
+
+
+def test_um_ficheiro_cortado_fica_numa_copia_antes_de_se_escrever_por_cima(tmp_path):
+    f = tmp_path / armazem.NOME_FICHEIRO
+    armazem.guardar(tmp_path, _g("a"))
+    armazem.guardar(tmp_path, _g("b"))
+    cortado = f.read_bytes()[:-20]
+    f.write_bytes(cortado)
+    assert [g.nome for g in armazem.guardar(tmp_path, _g("c"))] == ["c"]
+    assert (tmp_path / COPIA).read_bytes() == cortado and b'"a"' in cortado and b'"b"' in cortado
+    assert [g.nome for g in armazem.ler(tmp_path)] == ["c"]
+    armazem.guardar(tmp_path, _g("d"))                                     # o ficheiro já está bom: não há mais cópias
+    assert _ficheiros(tmp_path) == [armazem.NOME_FICHEIRO, COPIA]
+
+
+def test_uma_copia_que_ja_existe_nao_se_perde(tmp_path):
+    f = tmp_path / armazem.NOME_FICHEIRO
+    for estragado in (b"[primeiro", b"[segundo", b"[primeiro"):            # o 3.º é igual ao 1.º: não se repete
+        f.write_bytes(estragado)
+        armazem.guardar(tmp_path, _g("x"))
+    assert _ficheiros(tmp_path) == [armazem.NOME_FICHEIRO, COPIA, COPIA + "-2"]
+    assert (tmp_path / COPIA).read_bytes() == b"[primeiro" and (tmp_path / (COPIA + "-2")).read_bytes() == b"[segundo"
+
+
+def test_um_guardado_invalido_no_meio_nao_apaga_os_outros(tmp_path):
+    f = tmp_path / armazem.NOME_FICHEIRO
+    original = '[{"nome": "a", "fim": "5"}, {"nome": 7}, {"nome": "b", "atualizado_em": Infinity}, "x", {"nome": "c"}]'
+    f.write_text(original, encoding="utf-8")
+    assert [g.nome for g in armazem.ler(tmp_path)] == ["a", "b", "c"]
+    armazem.guardar(tmp_path, _g("d"))
+    assert [g.nome for g in armazem.ler(tmp_path)] == ["a", "b", "c", "d"]
+    assert (tmp_path / COPIA).read_text(encoding="utf-8") == original       # os dois que não se leram ficam na cópia
+
+
+def test_so_ler_ou_apagar_o_que_nao_existe_nao_mexe_num_ficheiro_estragado(tmp_path):
+    (tmp_path / armazem.NOME_FICHEIRO).write_bytes(b"[cortado")
+    assert armazem.ler(tmp_path) == [] and armazem.apagar(tmp_path, "a") == []
+    assert _ficheiros(tmp_path) == [armazem.NOME_FICHEIRO]
+    assert (tmp_path / armazem.NOME_FICHEIRO).read_bytes() == b"[cortado"
+
+
+@pytest.mark.parametrize("onde", ["mkstemp", "fsync", "replace"])           # sem permissão, disco cheio, ficheiro aberto noutro programa
+def test_uma_gravacao_que_falha_da_erro_e_deixa_tudo_como_estava(tmp_path, monkeypatch, onde):
+    armazem.guardar(tmp_path, _g("a"))
+    antes = (tmp_path / armazem.NOME_FICHEIRO).read_bytes()
+
+    def falha(*_a, **_k):
+        raise PermissionError(13, "Permission denied", str(tmp_path / "segredo"))
+    monkeypatch.setattr(armazem.tempfile if onde == "mkstemp" else armazem.os, onde, falha)
+    for operacao in ((armazem.guardar, tmp_path, _g("z")), (armazem.apagar, tmp_path, "a"), (armazem.renomear, tmp_path, "a", "b")):
+        _tipo, chave, params = erro_de(*operacao)
+        assert chave == "err_gravar" and params == {"nome": armazem.NOME_FICHEIRO, "erro": "Permission denied"}
+    assert _ficheiros(tmp_path) == [armazem.NOME_FICHEIRO]                  # sem temporários
+    assert (tmp_path / armazem.NOME_FICHEIRO).read_bytes() == antes
+
+
+def test_se_a_copia_falhar_nao_se_escreve_por_cima(tmp_path, monkeypatch):
+    f = tmp_path / armazem.NOME_FICHEIRO
+    f.write_bytes(b"[cortado")
+    trocar = armazem.os.replace
+
+    def falha_na_copia(de, para):
+        if str(para).endswith(".estragado"):
+            raise OSError(28, "No space left on device")
+        trocar(de, para)
+    monkeypatch.setattr(armazem.os, "replace", falha_na_copia)
+    assert erro_de(armazem.guardar, tmp_path, _g("a"))[1] == "err_gravar"
+    assert f.read_bytes() == b"[cortado" and _ficheiros(tmp_path) == [armazem.NOME_FICHEIRO]
+
+
+def test_um_ficheiro_que_nao_se_consegue_abrir_nao_se_substitui(tmp_path):
+    (tmp_path / armazem.NOME_FICHEIRO).mkdir()                              # ler dá OSError, como um ficheiro sem permissão
+    assert armazem.ler(tmp_path) == []
+    assert erro_de(armazem.guardar, tmp_path, _g("a"))[1] == "err_gravar"
+    assert _ficheiros(tmp_path) == [armazem.NOME_FICHEIRO]
+
+
+def test_um_caminho_que_nao_se_escreve_em_utf8_da_erro(tmp_path):
+    novo = GuardadoComCaminhos(guardados.Guardado(nome="a"), template_caminho="C:\\\ud800.pdf")
+    assert erro_de(armazem.guardar, tmp_path, novo)[1] == "err_gravar"
+    assert _ficheiros(tmp_path) == []
