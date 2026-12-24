@@ -48,6 +48,17 @@ def test_sem_nada_escrito_ou_exemplo_da_a_festa_inventada_e_com_algo_fica_como_e
     assert escrito.ou_exemplo() == escrito
 
 
+def test_o_exemplo_respeita_o_formato_as_cores_as_imagens_e_a_ligacao():
+    """#386: só os textos são de exemplo; o resto é o que a pessoa escolheu."""
+    escolhas = Cartaz(subtitulo="  ", formato="A2", desenho="natal", cores=("#102030", "", "#FFFFFF"), logo=_logo(), logo_lugar="rodape", fundo=_fundo(),
+                      link="https://exemplo.pt", link_legenda="Ver mais")
+    titulo, subtitulo, data_hora, local = cz.EXEMPLO
+    assert escolhas.ou_exemplo() == replace(escolhas, titulo=titulo, subtitulo=subtitulo, data_hora=data_hora, local=local)
+    pagina = PdfReader(io.BytesIO(cz.criar_pdf(escolhas))).pages[0]
+    assert (float(pagina.mediabox.width), float(pagina.mediabox.height)) == pytest.approx(cz.FORMATOS["A2"], abs=0.1)
+    assert "Festa de Verão" in pagina.extract_text() and "Ver mais" in pagina.extract_text()
+
+
 # ------------------------------------------------------------------ validação do link
 @pytest.mark.parametrize("link", [
     "https://exemplo.pt", "https://exemplo.pt/rifa?id=1", "https://sub.exemplo.pt:8080/x",

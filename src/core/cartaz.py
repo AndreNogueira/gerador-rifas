@@ -66,11 +66,12 @@ class Cartaz:
     link_legenda: str = ""
 
     def ou_exemplo(self) -> "Cartaz":
-        """Sem nada escrito (nem no programa nem nas linhas livres), o cartaz de exemplo (a mesma festa inventada dos outros módulos)."""
+        """Sem nada escrito (nem no programa nem nas linhas livres), os textos de exemplo (a mesma festa inventada dos outros módulos), com o formato, as cores, as
+        imagens e a ligação que se escolheram."""
         if any(x.strip() for x in (self.titulo, self.subtitulo, self.data_hora, self.local)) or self.programa or self.linhas:
             return self
         titulo, subtitulo, data_hora, local = EXEMPLO
-        return Cartaz(titulo=titulo, subtitulo=subtitulo, data_hora=data_hora, local=local, desenho=self.desenho or "quermesse")
+        return replace(self, titulo=titulo, subtitulo=subtitulo, data_hora=data_hora, local=local, desenho=self.desenho or "quermesse")
 
 
 # ------------------------------------------------------------------ validação
