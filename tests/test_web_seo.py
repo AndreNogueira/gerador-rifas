@@ -132,7 +132,7 @@ def test_a_pagina_inicial_tem_dados_estruturados_validos(publico):
     site = grafo["WebSite"]
     assert site["url"] == f"{URL}/" and "potentialAction" not in site
     assert site["@id"] == f"{URL}/#website" and site["publisher"] == {"@id": f"{URL}/#organizacao"}
-    for caminho in ("/sorteio", "/editor", "/termos", "/privacidade", "/contacto", "/changelog"):
+    for caminho in ("/sorteio", "/editor", "/termos", "/privacidade", "/contacto"):
         assert "ld+json" not in publico.get(caminho).text
     for caminho in ("/tutorial", "/video", "/sobre"):                        # so BreadcrumbList + WebPage (issue #219) e os dois nos
         h = publico.get(caminho).text                                        # que a WebPage refere (issue #323): sem outros tipos
@@ -707,6 +707,35 @@ def test_todas_as_paginas_do_sitemap_tem_ligacoes_de_entrada(monkeypatch, email)
         rodape = h.split('<div class="seo-estatico">')[1].split("</main>")[1]
         assert f'<nav aria-label="{html.escape(i18n.traduzir("web_rodape_info", lg))}">' in rodape
         assert (f'href="{seo.caminho_na_lingua("/contacto", lg)}"' in h) is bool(email)
+
+
+def _json_lds(h: str) -> dict[str, dict]:
+    blocos = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h)]
+    return {no["@type"]: no for bloco in blocos for no in bloco.get("@graph", [bloco])}
+
+
+def _texto_visivel(fragmento: str) -> str:
+    return html.unescape(re.sub(r"<[^>]+>", "", fragmento))
+
+
+@pytest.mark.parametrize("lg", list(i18n.LINGUAS))
+def test_o_glossario_e_o_changelog_tem_dados_estruturados_iguais_ao_que_se_ve(lg):
+    h = seo.renderizar(INDEX, seo.ROTAS["/glossario-de-rifas"], URL, lg)
+    lds = _json_lds(h)
+    termos = lds["DefinedTermSet"]["hasDefinedTerm"]
+    assert all(t["@type"] == "DefinedTerm" for t in termos) and len(termos) >= 5
+    visiveis = [(_texto_visivel(t), _texto_visivel(d)) for t, d in re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", h)]
+    assert [(t["name"], t["description"]) for t in termos] == visiveis
+    assert lds["DefinedTermSet"]["name"] == _texto_visivel(re.search(r"<h1>(.*?)</h1>", h)[1])
+    assert [p["name"] for p in lds["BreadcrumbList"]["itemListElement"]][-1] == lds["DefinedTermSet"]["name"]
+    assert "Article" not in lds
+
+    h = seo.renderizar(INDEX, seo.ROTAS["/changelog"], URL, lg)
+    lds = _json_lds(h)
+    ultima = changelog.entradas(lg)[0].data
+    assert lds["WebPage"]["dateModified"] == ultima and ultima in _texto_visivel(h.split("<main>")[1])
+    assert lds["BreadcrumbList"]["itemListElement"][-1]["item"] == URL + seo.caminho_na_lingua("/changelog", lg)
+    assert "Article" not in lds
 
 
 def test_o_texto_de_um_passo_e_escapado_antes_de_levar_ligacoes():

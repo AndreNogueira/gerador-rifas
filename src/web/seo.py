@@ -806,6 +806,7 @@ def _structured_data(base: str, lg: str) -> dict:
 
 _BREADCRUMBS_SIMPLES: dict[str, Callable[[str], str]] = {
     "/sobre": _page_name("mi_sobre"), "/tutorial": _page_name("tut_titulo"), "/video": _page_name("mi_video"),
+    "/glossario-de-rifas": lambda lg: glossario.dados(lg)["titulo"], "/changelog": lambda lg: "Changelog",
 }  # paginas de 1 so nivel (Inicio > <pagina>) sem Article/guia proprio (issue #219, retoma o PR #184 perdido em release/4.0.0)
 
 
@@ -874,7 +875,7 @@ def _article(pagina: Pagina, base: str, lg: str) -> dict | None:
     return artigo
 
 
-_COM_WEBPAGE = ("/sobre", "/tutorial")  # paginas sem Article/WebApplication proprio: ficavam orfas no grafo de entidades;
+_COM_WEBPAGE = ("/sobre", "/tutorial", "/changelog")  # paginas sem Article/WebApplication proprio: ficavam orfas no grafo de entidades;
 # um `WebPage` minimo liga-as a `Organization`/`WebSite` em vez de inventar nada (issue #219, retoma o PR #184 perdido em release/4.0.0)
 
 
@@ -882,8 +883,18 @@ def _pagina_web(pagina: Pagina, base: str, lg: str) -> dict:
     url = _url(base, pagina.caminho, lg)
     pagina_web = {"@type": "WebPage", "@id": url, "url": url, "name": pagina.titulo(lg), "mainEntityOfPage": url,
                   "about": {"@id": f"{base}/#organizacao"}, "isPartOf": {"@id": f"{base}/#website"}}
+    if pagina.caminho == "/changelog" and (data := _last_modified()):   # a data da última versão, a mesma do `<lastmod>` e do título visível
+        pagina_web["dateModified"] = data
     # os dois nos referidos vao no mesmo `@graph`: nenhuma referencia fica por resolver na propria pagina
     return {"@context": "https://schema.org", "@graph": [pagina_web, _organization(base), _website(base, lg)]}
+
+
+def _glossary_terms(base: str, lg: str) -> dict:
+    """`DefinedTermSet` de `/glossario-de-rifas`, com um `DefinedTerm` por termo: só os textos que a página mostra (#429)."""
+    g = glossario.dados(lg)
+    return {"@context": "https://schema.org", "@type": "DefinedTermSet", "name": g["titulo"], "description": g["intro"],
+            "url": _url(base, "/glossario-de-rifas", lg), "inLanguage": i18n.bcp47(lg),
+            "hasDefinedTerm": [{"@type": "DefinedTerm", "name": t["termo"], "description": t["definicao"]} for t in g["termos"]]}
 
 
 ADSENSE_JS = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
@@ -931,9 +942,11 @@ def header(pagina: Pagina, base: str, lg: str = "pt") -> str:
         linhas.append(f'<script type="application/ld+json">{_json_ld({"@context": "https://schema.org", "@graph": [artigo, _organization(base)]})}</script>')
     if pagina.caminho == "/video" and pagina.visivel:
         linhas.append(f'<script type="application/ld+json">{_json_ld(_video_object(pagina, base, lg))}</script>')
+    if pagina.caminho == "/glossario-de-rifas" and pagina.visivel:
+        linhas.append(f'<script type="application/ld+json">{_json_ld(_glossary_terms(base, lg))}</script>')
     if pagina.caminho == "/perguntas-frequentes":             # FAQPage só nesta página (ver _faq_page)
         linhas.append(f'<script type="application/ld+json">{_json_ld(_faq_page(base, lg))}</script>')
-    if pagina.caminho in _COM_WEBPAGE and pagina.visivel:   # WebPage minimo (ver _pagina_web): liga "/sobre"/"/tutorial" a Organization/WebSite
+    if pagina.caminho in _COM_WEBPAGE and pagina.visivel:   # WebPage minimo (ver _pagina_web): liga-as a Organization/WebSite
         linhas.append(f'<script type="application/ld+json">{_json_ld(_pagina_web(pagina, base, lg))}</script>')
     cliente = config.adsense_cliente()
     if cliente and pagina.visivel:                         # AdSense (so com ADSENSE_CLIENTE): o script traz tambem a mensagem de consentimento do EEE
