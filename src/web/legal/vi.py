@@ -59,7 +59,7 @@ TEXTOS = {
                             "Chúng tôi không dùng cookie quảng cáo hay theo dõi."]},
             {"titulo": '“Mục đã lưu của tôi”',
              "paragrafos": ['Nút “Lưu cho lần sau” lưu mẫu, chữ số và các tùy chọn, dưới tên bạn chọn, chỉ trong trình duyệt riêng của bạn; chúng không bao giờ đến máy chủ của chúng tôi, và bạn có thể xóa chúng bất cứ lúc nào trong cùng cửa sổ đó.',
-                            'Nếu bạn yêu cầu một mã để dùng cùng mục đã lưu trên thiết bị khác, chỉ các tùy chọn (không bao giờ là tệp) được giữ trên máy chủ, trong 90 ngày; sau thời hạn đó mã sẽ tự ngừng hoạt động.']},
+                            'Nếu bạn yêu cầu một mã để dùng cùng mục đã lưu trên thiết bị khác, chỉ các tùy chọn và tên bạn đặt (không bao giờ là tệp) được giữ trên máy chủ, trong 90 ngày; sau thời hạn đó mã sẽ tự ngừng hoạt động.']},
             {"titulo": "Cơ sở pháp lý và thời hạn lưu giữ",
              "paragrafos": ["Chúng tôi xử lý dữ liệu này dựa trên lợi ích hợp pháp của chúng tôi trong việc cung cấp dịch vụ và giữ cho dịch vụ an toàn (GDPR, Điều 6(1)(f)). "
                             "Các tệp chỉ tồn tại vài phút; các số đếm tổng hợp không nhận dạng ai."]},

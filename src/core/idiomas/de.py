@@ -1,6 +1,6 @@
 NOME = "Deutsch"
 T = {
-    "err_abrir_template": "Die Vorlagen-PDF konnte nicht geöffnet werden:\n{erro}",
+    "err_abrir_template": "Diese Datei konnte nicht als PDF geöffnet werden:\n{erro}\n\nWählen Sie in Canva „Teilen“ › „Herunterladen“ › „PDF zum Drucken“ und laden Sie die neue Datei hoch.",
     "err_sem_paginas": "Die Vorlagen-PDF hat keine Seiten.",
     "err_sem_exemplos": ("Auf Seite 1 der Vorlage wurden keine Beispielnummern gefunden.\n\n"
                          "Die Vorlage muss 0001, 0002, 0003, … (eine pro Los) als Text enthalten, "
@@ -18,7 +18,7 @@ T = {
     "aviso_mais_largos": "⚠ Die Ziffern im Bild wirken breiter als die der Vorlage (Nummer {texto}). Prüfen Sie, ob es dieselbe Schrift ist.",
     "aviso_dpi_baixo": "⚠ Das Ziffernbild hat eine niedrige Auflösung (~{dpi} dpi auf Papier). Verwenden Sie ein größeres Bild für gute Druckqualität.",
     "info_dpi": "Auflösung der Ziffern: ~{dpi} dpi auf Papier.",
-    "log_template": "Vorlage: {n} Lose pro Seite; Beispielnummern {primeiro}–{ultimo}.",
+    "log_template": "Vorlage: {n} {n:Los|Lose} pro Seite; Beispielnummern {primeiro}–{ultimo}.",
     "aviso_paginas_template": "⚠ Die Vorlage hat {n} Seiten; nur die erste wird verwendet.",
     "err_sem_ficheiro_algarismos": ("Die Datei mit den Ziffern 0–9 fehlt (Schritt 2).\n\n"
                                     "Das kann eine aus Canva exportierte PDF mit dem Text 0123456789 in derselben Schrift wie die Losnummern sein "
@@ -38,12 +38,12 @@ T = {
     "err_max_multiplo": ("Das Maximum pro Datei ({max}) muss ein Vielfaches von {n} (Lose pro Seite) sein, "
                          "sonst blieben Lose ohne Nummer in der Mitte.\nVorschlag: {sug}."),
     "aviso_algarismos": "⚠ Die Vorlage wurde für {exemplo} Ziffern entworfen und verwendet {largura}; die Nummern wurden auf {pct} % verkleinert, damit sie passen.",
-    "aviso_multiplo": "⚠ {qtd} Nummern sind kein Vielfaches von {n}; auf der letzten Seite bleiben einige Lose ohne Nummer.",
+    "aviso_multiplo": "⚠ {qtd} {qtd:Nummer ist|Nummern sind} kein Vielfaches von {n}; auf der letzten Seite bleiben einige Lose ohne Nummer.",
     "err_pasta": "Der Zielordner konnte nicht erstellt werden:\n{erro}",
     "err_gravar": "„{nome}“ konnte nicht gespeichert werden.\nFalls die Datei in einem anderen Programm geöffnet ist, schließen Sie sie und versuchen Sie es erneut.\n{erro}",
-    "log_a_gerar": "Erzeuge „{nome}“ ({paginas} Seiten)…",
-    "log_pronto_ok": "✔ {nome}: {paginas} Seiten, {mb} MB",
-    "log_pronto_erro": "✖ {nome}: {paginas} Seiten, {mb} MB — {n} Prüffehler: {primeiro}",
+    "log_a_gerar": "Erzeuge „{nome}“ ({paginas} {paginas:Seite|Seiten})…",
+    "log_pronto_ok": "✔ {nome}: {paginas} {paginas:Seite|Seiten}, {mb} MB",
+    "log_pronto_erro": "✖ {nome}: {paginas} {paginas:Seite|Seiten}, {mb} MB — {n} Prüffehler: {primeiro}",
     "ver_paginas": "Seiten: {tem} statt {esperado}",
     "ver_pagina": "Seite {i}: erwartet {esperado}, gefunden {achado}",
     "cancelado": "Abgebrochen.",
@@ -66,10 +66,10 @@ T = {
     "modo_varios": "Mehrere PDFs",
     "modo_unico": "Eine PDF",
     "max_ficheiro": "Maximale Nummern pro Datei",
-    "resumo_unico": "{qtd} Nummern · 1 PDF mit {paginas} Seiten",
-    "resumo_unico_papel": "{qtd} Nummern · 1 PDF mit {paginas} Blatt {papel}-Papier",
-    "resumo_varios": "{qtd} Nummern · {ficheiros} PDF(s) · {paginas} Seiten insgesamt",
-    "resumo_varios_papel": "{qtd} Nummern · {ficheiros} PDF(s) · {paginas} Blatt {papel}-Papier insgesamt",
+    "resumo_unico": "{qtd} {qtd:Nummer|Nummern} · 1 PDF mit {paginas} {paginas:Seite|Seiten}",
+    "resumo_unico_papel": "{qtd} {qtd:Nummer|Nummern} · 1 PDF mit {paginas} Blatt {papel}-Papier",
+    "resumo_varios": "{qtd} {qtd:Nummer|Nummern} · {ficheiros} {ficheiros:PDF|PDFs} · {paginas} {paginas:Seite|Seiten} insgesamt",
+    "resumo_varios_papel": "{qtd} {qtd:Nummer|Nummern} · {ficheiros} {ficheiros:PDF|PDFs} · {paginas} Blatt {papel}-Papier insgesamt",
     "resumo_multiplo": "Das Maximum pro Datei muss ein Vielfaches von {n} sein.",
     "c4_titulo": "Ziel",
     "c4_placeholder": "Ordner zum Speichern der PDFs",
@@ -87,7 +87,7 @@ T = {
     "est_a_gerar": "Wird erzeugt…",
     "est_a_cancelar": "Wird abgebrochen…",
     "est_progresso": "{a} / {b} Seiten",
-    "est_ok": "✔ {n} PDF(s) erzeugt und geprüft.",
+    "est_ok": "✔ {n} {n:PDF|PDFs} erzeugt und geprüft.",
     "est_erros": "Mit Prüffehlern in {n} Datei(en) beendet.",
     "est_cancelado": "Abgebrochen. Bereits fertige PDFs bleiben im Ordner.",
     "est_falhou": "✖ Fehlgeschlagen.",

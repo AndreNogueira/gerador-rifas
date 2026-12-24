@@ -57,7 +57,7 @@ TEXTOS = {
                             "Nu folosim cookie-uri publicitare sau de urmărire."]},
             {"titulo": '„Salvările mele”',
              "paragrafos": ['Butonul „Salvează pentru data viitoare” salvează șablonul, cifrele și opțiunile, sub numele ales, doar în browserul dvs.; nu ajung niciodată pe serverul nostru și le puteți șterge oricând în aceeași fereastră.',
-                            'Dacă cereți un cod pentru a folosi aceeași salvare pe alt dispozitiv, doar opțiunile (niciodată fișierele) rămân pe server, timp de 90 de zile; după acel termen codul încetează singur să mai funcționeze.']},
+                            'Dacă cereți un cod pentru a folosi aceeași salvare pe alt dispozitiv, doar opțiunile și numele pe care i l-ați dat (niciodată fișierele) rămân pe server, timp de 90 de zile; după acel termen codul încetează singur să mai funcționeze.']},
             {"titulo": "Temei legal și păstrare",
              "paragrafos": ["Prelucrăm aceste date în baza interesului legitim de a furniza serviciul și de a-l menține sigur (RGPD, articolul 6 alineatul 1 litera f). Fișierele durează minute; "
                             "contorizările agregate nu identifică pe nimeni."]},

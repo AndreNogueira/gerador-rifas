@@ -1,6 +1,6 @@
 NOME = "Nederlands"
 T = {
-    "err_abrir_template": "Kan de sjabloon-pdf niet openen:\n{erro}",
+    "err_abrir_template": "Dit bestand kan niet als pdf worden geopend:\n{erro}\n\nKies in Canva ‘Delen’ › ‘Downloaden’ › ‘Pdf voor afdrukken’ en upload het nieuwe bestand.",
     "err_sem_paginas": "De sjabloon-pdf heeft geen pagina's.",
     "err_sem_exemplos": ("Ik vond de voorbeeldnummers niet op pagina 1 van het sjabloon.\n\n"
                          "Het sjabloon moet 0001, 0002, 0003, … (één per lot) als tekst bevatten, "
@@ -18,7 +18,7 @@ T = {
     "aviso_mais_largos": "⚠ De cijfers in de afbeelding lijken breder dan die van het sjabloon (nummer {texto}). Controleer of het hetzelfde lettertype is.",
     "aviso_dpi_baixo": "⚠ De cijferafbeelding heeft een lage resolutie (~{dpi} dpi op papier). Gebruik een grotere afbeelding voor goede printkwaliteit.",
     "info_dpi": "Resolutie van de cijfers: ~{dpi} dpi op papier.",
-    "log_template": "Sjabloon: {n} loten per pagina; voorbeeldnummers {primeiro}–{ultimo}.",
+    "log_template": "Sjabloon: {n} {n:lot|loten} per pagina; voorbeeldnummers {primeiro}–{ultimo}.",
     "aviso_paginas_template": "⚠ Het sjabloon heeft {n} pagina's; alleen de eerste wordt gebruikt.",
     "err_sem_ficheiro_algarismos": ("Het bestand met de cijfers 0–9 ontbreekt (stap 2).\n\n"
                                     "Dat kan een uit Canva geëxporteerde pdf zijn met de tekst 0123456789 in hetzelfde lettertype als de lotnummers, "
@@ -38,12 +38,12 @@ T = {
     "err_max_multiplo": ("Het maximum per bestand ({max}) moet een veelvoud van {n} (loten per pagina) zijn, "
                          "anders blijven er loten zonder nummer in het midden.\nSuggestie: {sug}."),
     "aviso_algarismos": "⚠ Het sjabloon is ontworpen voor {exemplo} cijfers en gebruikt er {largura}; de nummers zijn verkleind tot {pct}% zodat ze passen.",
-    "aviso_multiplo": "⚠ {qtd} nummers is geen veelvoud van {n}; op de laatste pagina blijven sommige loten zonder nummer.",
+    "aviso_multiplo": "⚠ {qtd} {qtd:nummer|nummers} is geen veelvoud van {n}; op de laatste pagina blijven sommige loten zonder nummer.",
     "err_pasta": "Kan de doelmap niet maken:\n{erro}",
     "err_gravar": "Kan ‘{nome}’ niet opslaan.\nAls het bestand in een ander programma openstaat, sluit het dan en probeer opnieuw.\n{erro}",
-    "log_a_gerar": "‘{nome}’ wordt gemaakt ({paginas} pagina's)…",
-    "log_pronto_ok": "✔ {nome}: {paginas} pagina's, {mb} MB",
-    "log_pronto_erro": "✖ {nome}: {paginas} pagina's, {mb} MB — {n} controlefout(en): {primeiro}",
+    "log_a_gerar": "‘{nome}’ wordt gemaakt ({paginas} {paginas:pagina|pagina's})…",
+    "log_pronto_ok": "✔ {nome}: {paginas} {paginas:pagina|pagina's}, {mb} MB",
+    "log_pronto_erro": "✖ {nome}: {paginas} {paginas:pagina|pagina's}, {mb} MB — {n} {n:controlefout|controlefouten}: {primeiro}",
     "ver_paginas": "pagina's: {tem} in plaats van {esperado}",
     "ver_pagina": "pagina {i}: verwacht {esperado} maar gevonden {achado}",
     "cancelado": "Geannuleerd.",
@@ -66,10 +66,10 @@ T = {
     "modo_varios": "Meerdere pdf's",
     "modo_unico": "Eén pdf",
     "max_ficheiro": "Maximum aantal nummers per bestand",
-    "resumo_unico": "{qtd} nummers · 1 pdf met {paginas} pagina's",
-    "resumo_unico_papel": "{qtd} nummers · 1 pdf met {paginas} vel {papel}-papier",
-    "resumo_varios": "{qtd} nummers · {ficheiros} pdf's · {paginas} pagina's in totaal",
-    "resumo_varios_papel": "{qtd} nummers · {ficheiros} pdf's · {paginas} vel {papel}-papier in totaal",
+    "resumo_unico": "{qtd} {qtd:nummer|nummers} · 1 pdf met {paginas} {paginas:pagina|pagina's}",
+    "resumo_unico_papel": "{qtd} {qtd:nummer|nummers} · 1 pdf met {paginas} vel {papel}-papier",
+    "resumo_varios": "{qtd} {qtd:nummer|nummers} · {ficheiros} {ficheiros:pdf|pdf's} · {paginas} {paginas:pagina|pagina's} in totaal",
+    "resumo_varios_papel": "{qtd} {qtd:nummer|nummers} · {ficheiros} {ficheiros:pdf|pdf's} · {paginas} vel {papel}-papier in totaal",
     "resumo_multiplo": "Het maximum per bestand moet een veelvoud van {n} zijn.",
     "c4_titulo": "Bestemming",
     "c4_placeholder": "Map om de pdf's op te slaan",
@@ -87,7 +87,7 @@ T = {
     "est_a_gerar": "Bezig met maken…",
     "est_a_cancelar": "Annuleren…",
     "est_progresso": "{a} / {b} pagina's",
-    "est_ok": "✔ {n} pdf's gemaakt en gecontroleerd.",
+    "est_ok": "✔ {n} {n:pdf|pdf's} gemaakt en gecontroleerd.",
     "est_erros": "Klaar met controlefouten in {n} bestand(en).",
     "est_cancelado": "Geannuleerd. De al voltooide pdf's blijven in de map.",
     "est_falhou": "✖ Mislukt.",

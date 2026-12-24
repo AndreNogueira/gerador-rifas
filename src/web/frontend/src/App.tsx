@@ -203,7 +203,7 @@ function Application() {
       {versao && (
         <footer className="rodape">
           <span>v{versao}</span>
-          <nav aria-label="Informação">
+          <nav aria-label={t("web_rodape_info")}>
             <Ligacao para="/comentarios">{t("web_comentarios")}</Ligacao>
             <Ligacao para="/opiniao">{t("web_com_escrever")}</Ligacao>
             <Ligacao para="/reportar-problema">{t("web_reportar")}</Ligacao>

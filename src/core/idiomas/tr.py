@@ -1,6 +1,6 @@
 NOME = "Türkçe"
 T = {
-    "err_abrir_template": "Şablon PDF'i açılamadı:\n{erro}",
+    "err_abrir_template": "Bu dosya PDF olarak açılamadı:\n{erro}\n\nCanva'da “Paylaş” › “İndir” › “PDF Baskı” seçeneğini kullanın ve yeni dosyayı yükleyin.",
     "err_sem_paginas": "Şablon PDF'inde sayfa yok.",
     "err_sem_exemplos": ("Şablonun 1. sayfasında örnek numaralar bulunamadı.\n\n"
                          "Şablonda 0001, 0002, 0003, … (bilet başına bir tane) metin olarak yazılı olmalı, "

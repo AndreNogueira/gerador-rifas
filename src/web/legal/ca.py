@@ -59,7 +59,7 @@ TEXTOS = {
                             "No fem servir galetes de publicitat ni de seguiment."]},
             {"titulo": '«Els meus desats»',
              "paragrafos": ['«Desa per a la pròxima vegada» desa la plantilla, els dígits i les opcions, amb el nom que trieu, només al vostre propi navegador; mai arriben al nostre servidor, i podeu esborrar-los en qualsevol moment a la mateixa finestra.',
-                            'Si demaneu un codi per utilitzar el mateix desat en un altre dispositiu, només les opcions (mai fitxers) queden al servidor, durant 90 dies; passat aquest termini el codi deixa de funcionar sol.']},
+                            'Si demaneu un codi per utilitzar el mateix desat en un altre dispositiu, només les opcions i el nom que li heu donat (mai fitxers) queden al servidor, durant 90 dies; passat aquest termini el codi deixa de funcionar sol.']},
             {"titulo": "Base jurídica i conservació",
              "paragrafos": ["Tractem aquestes dades sobre la base del nostre interès legítim a oferir el servei i mantenir-lo segur (RGPD, article 6.1.f). "
                             "Els fitxers duren minuts; els recomptes agregats no identifiquen ningú."]},

@@ -1,6 +1,6 @@
 NOME = "English"
 T = {
-    "err_abrir_template": "Could not open the template PDF:\n{erro}",
+    "err_abrir_template": "This file could not be opened as a PDF:\n{erro}\n\nIn Canva, choose “Share” › “Download” › “PDF Print” and upload the new file.",
     "err_sem_paginas": "The template PDF has no pages.",
     "err_sem_exemplos": ("I could not find the sample numbers on page 1 of the template.\n\n"
                          "The template must contain 0001, 0002, 0003, … (one per ticket) written as text, "
@@ -18,7 +18,7 @@ T = {
     "aviso_mais_largos": "⚠ The digits in the image look wider than the template's (number {texto}). Check that it is the same font.",
     "aviso_dpi_baixo": "⚠ The digits image has low resolution (~{dpi} dpi on paper). Use a larger image for good print quality.",
     "info_dpi": "Digits resolution: ~{dpi} dpi on paper.",
-    "log_template": "Template: {n} tickets per page; sample numbers {primeiro}–{ultimo}.",
+    "log_template": "Template: {n} {n:ticket|tickets} per page; sample numbers {primeiro}–{ultimo}.",
     "aviso_paginas_template": "⚠ The template has {n} pages; only the 1st is used.",
     "err_sem_ficheiro_algarismos": ("The file with the digits 0–9 is missing (step 2).\n\n"
                                     "It can be a PDF exported from Canva with the text 0123456789 in the same font as the raffle numbers, "
@@ -38,12 +38,12 @@ T = {
     "err_max_multiplo": ("The maximum per file ({max}) must be a multiple of {n} (tickets per page), "
                          "otherwise tickets without a number would be left in the middle.\nSuggestion: {sug}."),
     "aviso_algarismos": "⚠ The template was designed for {exemplo} digits and will use {largura}; the numbers were scaled down to {pct}% to fit.",
-    "aviso_multiplo": "⚠ {qtd} numbers is not a multiple of {n}; on the last page some tickets will have no number.",
+    "aviso_multiplo": "⚠ {qtd} {qtd:number|numbers} is not a multiple of {n}; on the last page some tickets will have no number.",
     "err_pasta": "Could not create the destination folder:\n{erro}",
     "err_gravar": "Could not save “{nome}”.\nIf the file is open in another program, close it and try again.\n{erro}",
-    "log_a_gerar": "Generating “{nome}” ({paginas} pages)…",
-    "log_pronto_ok": "✔ {nome}: {paginas} pages, {mb} MB",
-    "log_pronto_erro": "✖ {nome}: {paginas} pages, {mb} MB — {n} verification error(s): {primeiro}",
+    "log_a_gerar": "Generating “{nome}” ({paginas} {paginas:page|pages})…",
+    "log_pronto_ok": "✔ {nome}: {paginas} {paginas:page|pages}, {mb} MB",
+    "log_pronto_erro": "✖ {nome}: {paginas} {paginas:page|pages}, {mb} MB — {n} {n:verification error|verification errors}: {primeiro}",
     "ver_paginas": "pages: {tem} instead of {esperado}",
     "ver_pagina": "page {i}: expected {esperado} but found {achado}",
     "cancelado": "Cancelled.",
@@ -66,10 +66,10 @@ T = {
     "modo_varios": "Several PDFs",
     "modo_unico": "Single PDF",
     "max_ficheiro": "Maximum numbers per file",
-    "resumo_unico": "{qtd} numbers · 1 PDF with {paginas} pages",
-    "resumo_unico_papel": "{qtd} numbers · 1 PDF with {paginas} sheets of {papel} paper",
-    "resumo_varios": "{qtd} numbers · {ficheiros} PDF(s) · {paginas} pages in total",
-    "resumo_varios_papel": "{qtd} numbers · {ficheiros} PDF(s) · {paginas} sheets of {papel} paper in total",
+    "resumo_unico": "{qtd} {qtd:number|numbers} · 1 PDF with {paginas} {paginas:page|pages}",
+    "resumo_unico_papel": "{qtd} {qtd:number|numbers} · 1 PDF with {paginas} {paginas:sheet|sheets} of {papel} paper",
+    "resumo_varios": "{qtd} {qtd:number|numbers} · {ficheiros} {ficheiros:PDF|PDFs} · {paginas} {paginas:page|pages} in total",
+    "resumo_varios_papel": "{qtd} {qtd:number|numbers} · {ficheiros} {ficheiros:PDF|PDFs} · {paginas} {paginas:sheet|sheets} of {papel} paper in total",
     "resumo_multiplo": "The maximum per file must be a multiple of {n}.",
     "c4_titulo": "Destination",
     "c4_placeholder": "Folder where the PDFs will be saved",
@@ -87,7 +87,7 @@ T = {
     "est_a_gerar": "Generating…",
     "est_a_cancelar": "Cancelling…",
     "est_progresso": "{a} / {b} pages",
-    "est_ok": "✔ {n} PDF(s) generated and verified.",
+    "est_ok": "✔ {n} {n:PDF|PDFs} generated and verified.",
     "est_erros": "Finished with verification errors in {n} file(s).",
     "est_cancelado": "Cancelled. The PDFs already finished stay in the folder.",
     "est_falhou": "✖ Failed.",

@@ -1,6 +1,6 @@
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { api, type ComentarioPublico, type ListaComentarios } from "./api";
-import { useI18n } from "./i18n";
+import { localeDe, useI18n } from "./i18n";
 import { Icone } from "./icones";
 import { Back } from "./paginas";
 import { textoDoErro } from "./rede";
@@ -49,7 +49,7 @@ export function Comentarios() {
   }, [carregar]);
 
   const dia = (segundos: number) =>
-    new Date(segundos * 1000).toLocaleDateString(lingua === "pt" ? "pt-PT" : lingua, {
+    new Date(segundos * 1000).toLocaleDateString(localeDe(lingua), {
       day: "numeric",
       month: "short",
       year: "numeric",

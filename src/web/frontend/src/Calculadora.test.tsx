@@ -27,7 +27,13 @@ describe("calculadora de rentabilidade (#329)", () => {
     await escrever("calc-n-bilhetes", "2.000");
     expect(valor("calc-receita-total")).toBe("200000");
     expect(valor("calc-lucro-total")).toBe("50000");
-    expect(screen.getByTestId("calc-custo-premios-lido").textContent).toContain("1.500,00");
+    expect(screen.getByTestId("calc-custo-premios-lido").textContent).toBe("= 1500,00\u00a0€");
+  });
+
+  it("em português escreve o dinheiro como em Portugal, e não como no Brasil (#337)", async () => {
+    await escrever("calc-preco-bilhete", "7,5");
+    await escrever("calc-n-bilhetes", "2000");
+    expect(screen.getByTestId("calc-receita-total").textContent).toBe("15\u00a0000,00\u00a0€");
   });
 
   it("o que não se percebe é avisado junto ao campo e não conta como zero", async () => {

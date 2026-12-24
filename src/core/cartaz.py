@@ -471,13 +471,13 @@ def de_bytes(dados: bytes) -> Cartaz:
     """O cartaz de um ficheiro `.cartaz`. `err_pedido_ficheiro` se não é um ficheiro nosso, é grande demais ou está estragado; os campos validam-se
     como em `de_dict`."""
     if not isinstance(dados, (bytes, bytearray)) or len(dados) > MAX_BYTES:
-        raise ErroRifas("err_pedido_ficheiro")
+        raise ErroRifas("err_pedido_ficheiro", ext=EXTENSAO)
     try:
         d = json.loads(bytes(dados).decode("utf-8-sig"))
     except (UnicodeDecodeError, ValueError):
-        raise ErroRifas("err_pedido_ficheiro") from None
+        raise ErroRifas("err_pedido_ficheiro", ext=EXTENSAO) from None
     if not isinstance(d, dict) or d.get("formato") != FORMATO_FICHEIRO or not isinstance(d.get("cartaz"), dict):
-        raise ErroRifas("err_pedido_ficheiro")
+        raise ErroRifas("err_pedido_ficheiro", ext=EXTENSAO)
     c = de_dict(d["cartaz"])
     validar(c)
     return c

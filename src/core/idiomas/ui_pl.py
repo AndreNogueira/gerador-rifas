@@ -60,7 +60,7 @@ T = {
                "• Język i motyw (jasny/ciemny) zmienisz w menu; kolory podążają za Windows."),
     'err_folha_varias': 'Na arkuszu można powielać tylko template z jednym losem.',
     'err_rifa_grande': 'Los ({w} × {h} mm) nie mieści się na arkuszu {papel} z marginesami {margem} mm.\n\nWybierz większy papier, zmniejsz margines lub zaprojektuj mniejszy los.',
-    'log_folha': 'Arkusz {papel}: {n} losów na arkuszu (po {w} × {h} mm).',
+    'log_folha': 'Arkusz {papel}: losy na arkuszu: {n} (po {w} × {h} mm).',
     'aviso_muitas': '⚠ {n} losów na arkuszu: będą bardzo małe i trudne do wycięcia. Sprawdź rozmiar losu.',
     'c1_ok_uma': '✔ Template z 1 losem · numer przykładowy {primeiro}',
     'lay_info': 'Template ma jeden los: program wypełnia arkusz kopiami, tyloma, ile się zmieści.',

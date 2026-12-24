@@ -108,6 +108,8 @@ test.describe("imagens da página inicial", () => {
       const { textos } = (await (await request.get(`/api/textos/${lg}`)).json()) as {
         textos: Record<string, string>;
       };
+      const nLinguas = ((await (await request.get("/api/linguas")).json()) as { linguas: unknown[] }).linguas
+        .length;
       const icone = (await readFile(join(import.meta.dirname, "..", "public", "icone.svg"))).toString(
         "base64",
       );
@@ -120,7 +122,7 @@ test.describe("imagens da página inicial", () => {
       await page.goto(lg === "pt" ? "/" : `/${lg}`);
       await expect(page.getByTestId("landing")).toBeVisible();
       await page.evaluate(
-        ({ textos, icone }) => {
+        ({ textos, icone, nLinguas }) => {
           const el = (etiqueta: string, estilo: string, texto = "") => {
             const e = document.createElement(etiqueta);
             e.style.cssText = estilo;
@@ -149,7 +151,7 @@ test.describe("imagens da página inicial", () => {
             el(
               "span",
               "background:#ffd84d;color:#2a1065;border-radius:99px;padding:10px 24px",
-              textos.web_lp_destaque_linguas_t,
+              (textos.web_lp_destaque_linguas_t ?? "").replace("{n_linguas}", String(nLinguas)),
             ),
             el(
               "span",
@@ -166,7 +168,7 @@ test.describe("imagens da página inicial", () => {
             titulo.style.fontSize = `${t}px`;
           return img.decode();
         },
-        { textos, icone },
+        { textos, icone, nLinguas },
       );
       await page.evaluate(() => document.fonts.ready);
       await page.screenshot({ path: join(SAIDA, `partilha-${lg}.png`) });

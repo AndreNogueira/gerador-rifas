@@ -21,10 +21,10 @@ CHAVES: dict[str, dict[str, str]] = {
         "vi": "Vé số đánh số dạng PDF từ mẫu Canva: chọn số, xem trước rồi tải về. Miễn phí, không cần đăng ký.",
     },
     "d_landing": {
-        "ca": "Converteix la vostra plantilla de Canva en bitllets de rifa numerats en PDF. Gratuït, sense compte, per a associacions i escoles.",
-        "uk": "Перетворіть шаблон Canva на пронумеровані лотерейні квитки в PDF. Безкоштовно, без акаунта — для асоціацій і шкіл.",
-        "id": "Ubah templat Canva Anda menjadi tiket undian bernomor dalam PDF. Gratis, tanpa akun — untuk asosiasi dan sekolah.",
-        "vi": "Biến mẫu Canva thành vé số đánh số dạng PDF. Miễn phí, không cần tài khoản — dành cho hội nhóm và trường học.",
+        "ca": "Bitllets de rifa numerats en PDF, des de la vostra plantilla de Canva o d'un disseny preparat. Gratis, sense compte, per a associacions, escoles i impremtes.",
+        "uk": "Пронумеровані лотерейні квитки в PDF із шаблону Canva або готового дизайну. Безкоштовно, без акаунта, для асоціацій, шкіл і друкарень.",
+        "id": "Tiket undian bernomor dalam PDF, dari templat Canva Anda atau desain siap pakai. Gratis, tanpa akun, untuk asosiasi, sekolah, dan percetakan.",
+        "vi": "Vé số đánh số dạng PDF, từ mẫu Canva của bạn hoặc thiết kế có sẵn. Miễn phí, không cần tài khoản, cho hội nhóm, trường học và nhà in.",
     },
     "d_tutorial": {
         "ca": "Pas a pas: prepareu la plantilla a Canva, creeu el fitxer de xifres, trieu els números i genereu els PDF de la rifa.",
@@ -235,6 +235,12 @@ CHAVES: dict[str, dict[str, str]] = {
         "uk": "Шаблон і цифри використовуються лише для створення квитків і видаляються із сервера після {min} хв бездіяльності або коли ви натискаєте «Очистити все».",
         "id": "Templat dan angka hanya dipakai untuk membuat tiket Anda dan dihapus dari server setelah {min} menit tanpa aktivitas, atau saat Anda menekan “Bersihkan semua”.",
         "vi": "Mẫu và các chữ số chỉ được dùng để tạo vé của bạn và bị xóa khỏi máy chủ sau {min} phút không hoạt động, hoặc khi bạn bấm “Xóa tất cả”.",
+    },
+    "sem_js": {
+        "ca": "{app} necessita JavaScript. Activeu-lo al navegador per crear les vostres rifes.",
+        "uk": "{app}: для роботи потрібен JavaScript. Увімкніть його в браузері, щоб створити квитки.",
+        "id": "{app} memerlukan JavaScript. Aktifkan di peramban untuk membuat tiket Anda.",
+        "vi": "{app} cần JavaScript. Hãy bật JavaScript trong trình duyệt để tạo vé của bạn.",
     },
     "voltar": {
         "ca": "Torna a {app}",

@@ -57,7 +57,7 @@ TEXTOS = {
                             "Reklam ya da izleme çerezleri kullanmayız."]},
             {"titulo": '“Kayıtlarım”',
              "paragrafos": ['“Bir sonraki sefer için kaydet” düğmesi, şablonu, rakamları ve seçenekleri, seçtiğiniz adla, yalnızca kendi tarayıcınızda kaydeder; bunlar hiçbir zaman sunucumuza ulaşmaz ve aynı pencerede istediğiniz an silebilirsiniz.',
-                            'Aynı kaydı başka bir cihazda kullanmak için bir kod isterseniz, yalnızca seçenekler (dosyalar değil) 90 gün boyunca sunucuda kalır; bu sürenin ardından kod kendiliğinden çalışmayı bırakır.']},
+                            'Aynı kaydı başka bir cihazda kullanmak için bir kod isterseniz, yalnızca seçenekler ve verdiğiniz ad (dosyalar değil) 90 gün boyunca sunucuda kalır; bu sürenin ardından kod kendiliğinden çalışmayı bırakır.']},
             {"titulo": "Hukuki dayanak ve saklama",
              "paragrafos": ["Bu verileri, hizmeti sunma ve güvenli tutma konusundaki meşru menfaat temelinde işleriz (GDPR, madde 6/1-f). Dosyalar dakikalarca durur; "
                             "toplu sayımlar kimseyi tanımlamaz."]},

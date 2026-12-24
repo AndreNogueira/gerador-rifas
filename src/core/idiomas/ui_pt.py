@@ -59,7 +59,7 @@ T = {
                "• Pode mudar a língua e o tema (claro/escuro) nos menus; as cores acompanham o Windows."),
     'err_folha_varias': 'Só um template com uma única rifa pode ser repetido na folha.',
     'err_rifa_grande': 'A rifa ({w} × {h} mm) não cabe numa folha {papel} com margens de {margem} mm.\n\nEscolha um papel maior, reduza a margem ou desenhe a rifa mais pequena.',
-    'log_folha': 'Folha {papel}: {n} rifas por folha ({w} × {h} mm cada).',
+    'log_folha': 'Folha {papel}: {n} {n:rifa|rifas} por folha ({w} × {h} mm cada).',
     'aviso_muitas': '⚠ {n} rifas por folha: ficam muito pequenas e difíceis de recortar. Confirme o tamanho da rifa.',
     'c1_ok_uma': '✔ Template com 1 rifa · número de exemplo {primeiro}',
     'lay_info': 'O template tem uma só rifa: o programa enche a folha com cópias, o máximo que couber.',

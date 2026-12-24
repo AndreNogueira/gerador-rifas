@@ -60,7 +60,7 @@ T = {
                "• Vous pouvez changer la langue et le thème (clair/sombre) dans les menus ; les couleurs suivent Windows."),
     'err_folha_varias': 'Seul un template avec un seul billet peut être répété sur la feuille.',
     'err_rifa_grande': 'Le billet ({w} × {h} mm) ne tient pas sur une feuille {papel} avec des marges de {margem} mm.\n\nChoisissez un papier plus grand, réduisez la marge ou dessinez un billet plus petit.',
-    'log_folha': 'Feuille {papel} : {n} billets par feuille ({w} × {h} mm chacun).',
+    'log_folha': 'Feuille {papel} : {n} {n:billet|billets} par feuille ({w} × {h} mm chacun).',
     'aviso_muitas': '⚠ {n} billets par feuille : ils seront très petits et difficiles à découper. Vérifiez la taille du billet.',
     'c1_ok_uma': "✔ Template avec 1 billet · numéro d'exemple {primeiro}",
     'lay_info': 'Le template contient un seul billet : le programme remplit la feuille de copies, autant que possible.',

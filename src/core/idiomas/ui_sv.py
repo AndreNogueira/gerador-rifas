@@ -59,7 +59,7 @@ T = {
                "• Språk och tema (ljust/mörkt) ändrar du i menyerna; färgerna följer Windows."),
     'err_folha_varias': 'Bara en mall med en enda lott kan upprepas på arket.',
     'err_rifa_grande': 'Lotten ({w} × {h} mm) ryms inte på ett {papel}-ark med {margem} mm marginal.\n\nVälj större papper, minska marginalen eller gör lotten mindre.',
-    'log_folha': '{papel}-ark: {n} lotter per ark ({w} × {h} mm styck).',
+    'log_folha': '{papel}-ark: {n} {n:lott|lotter} per ark ({w} × {h} mm styck).',
     'aviso_muitas': '⚠ {n} lotter per ark: de blir mycket små och svåra att klippa ut. Kontrollera lottens storlek.',
     'c1_ok_uma': '✔ Mall med 1 lott · exempelnummer {primeiro}',
     'lay_info': 'Mallen har en enda lott: programmet fyller arket med kopior, så många som ryms.',

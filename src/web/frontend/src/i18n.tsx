@@ -16,13 +16,26 @@ import { definirLinguaDaRota, LINGUAS_COM_PREFIXO, linguaDoCaminho } from "./rot
 
 export type Params = Record<string, string | number>;
 
-/** Troca {parametros} pelos valores; o que não vier nos parâmetros fica como está (igual ao `str.format` do motor). */
+/** A língua para o `Intl`: «pt» sozinho é, para os browsers, o do Brasil («€ 1.500,00»); o do site é o de Portugal («1500,00 €»). */
+export function localeDe(lingua: string): string {
+  return lingua === "pt" ? "pt-PT" : lingua;
+}
+
+/**
+ * Troca {parametros} pelos valores; o que não vier nos parâmetros fica como está. `{n:página|páginas}` escreve a primeira palavra quando `n` é 1
+ * e a segunda nos outros casos (igual a `core/i18n.py`).
+ */
 export function traduzir(textos: Record<string, string>, chave: string, params?: Params): string {
   const texto = textos[chave];
   if (texto === undefined) return chave;
   if (!params) return texto;
-  return texto.replace(/\{(\w+)\}/g, (inteiro, nome: string) =>
-    nome in params ? String(params[nome]) : inteiro,
+  return texto.replace(
+    /\{(\w+)(?::([^{}|]*)\|([^{}|]*))?\}/g,
+    (inteiro, nome: string, singular?: string, plural?: string) => {
+      if (!(nome in params)) return inteiro;
+      if (singular === undefined) return String(params[nome]);
+      return (params[nome] === 1 ? singular : plural) ?? "";
+    },
   );
 }
 

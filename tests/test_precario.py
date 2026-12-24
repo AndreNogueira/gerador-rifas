@@ -181,7 +181,7 @@ def test_o_ficheiro_do_precario_ida_e_volta():
 def test_ficheiro_estragado_ou_alheio_e_recusado(dados):
     with pytest.raises(ErroRifas) as e:
         precario.de_bytes(dados)
-    assert e.value.chave == "err_pedido_ficheiro"
+    assert e.value.chave == "err_pedido_ficheiro" and ".precario" in e.value.em("pt")        # diz que ficheiro escolher
 
 
 # ------------------------------------------------------------------ o quadro negro

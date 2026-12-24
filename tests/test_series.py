@@ -111,10 +111,10 @@ def test_trabalho_de_campos_com_extras_e_a_ordem_dos_erros():
 
 def test_resumo_com_series_e_saltos():
     r = lambda **kw: pedido.resumo_do_pedido(pedido.trabalho_de_campos(**_campos(**kw)), 5, True)
-    assert r(prefixos="A-, B-") == ("24 números · 6 PDF(s) · 6 páginas no total", False)
-    assert r(prefixos="A-, B-", max_ficheiro="10")[0] == "24 números · 4 PDF(s) · 6 páginas no total"
-    assert r(prefixos="A-, B-", modo="unico")[0] == "24 números · 2 PDF(s) · 6 páginas no total"           # um PDF por serie
-    assert r(saltar="1-2", max_ficheiro="10")[0] == "10 números · 1 PDF(s) · 2 páginas no total"
+    assert r(prefixos="A-, B-") == ("24 números · 6 PDFs · 6 páginas no total", False)
+    assert r(prefixos="A-, B-", max_ficheiro="10")[0] == "24 números · 4 PDFs · 6 páginas no total"
+    assert r(prefixos="A-, B-", modo="unico")[0] == "24 números · 2 PDFs · 6 páginas no total"           # um PDF por serie
+    assert r(saltar="1-2", max_ficheiro="10")[0] == "10 números · 1 PDF · 2 páginas no total"
     assert r(modo="unico")[0] == "12 números · 1 PDF com 3 páginas"                                        # sem extras, igual a sempre
     assert erro_de(pedido.resumo_do_pedido, pedido.trabalho_de_campos(**_campos(fim="3", saltar="1-3")), 5, True)[1] == "err_intervalo"
 

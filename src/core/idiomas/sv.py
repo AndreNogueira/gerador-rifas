@@ -1,6 +1,6 @@
 NOME = "Svenska"
 T = {
-    "err_abrir_template": "Kunde inte öppna mall-PDF:en:\n{erro}",
+    "err_abrir_template": "Filen kunde inte öppnas som PDF:\n{erro}\n\nVälj ”Dela” › ”Ladda ner” › ”PDF för utskrift” i Canva och ladda upp den nya filen.",
     "err_sem_paginas": "Mall-PDF:en har inga sidor.",
     "err_sem_exemplos": ("Hittade inga exempelnummer på sida 1 i mallen.\n\n"
                          "Mallen måste innehålla 0001, 0002, 0003, … (ett per lott) som text, "
@@ -18,7 +18,7 @@ T = {
     "aviso_mais_largos": "⚠ Siffrorna i bilden verkar bredare än mallens (nummer {texto}). Kontrollera att det är samma typsnitt.",
     "aviso_dpi_baixo": "⚠ Siffrornas bild har låg upplösning (~{dpi} dpi på papper). Använd en större bild för bra utskriftskvalitet.",
     "info_dpi": "Siffrornas upplösning: ~{dpi} dpi på papper.",
-    "log_template": "Mall: {n} lotter per sida; exempelnummer {primeiro}–{ultimo}.",
+    "log_template": "Mall: {n} {n:lott|lotter} per sida; exempelnummer {primeiro}–{ultimo}.",
     "aviso_paginas_template": "⚠ Mallen har {n} sidor; bara den första används.",
     "err_sem_ficheiro_algarismos": ("Filen med siffrorna 0–9 saknas (steg 2).\n\n"
                                     "Det kan vara en PDF exporterad från Canva med texten 0123456789 i samma typsnitt som lottnumren, "
@@ -41,9 +41,9 @@ T = {
     "aviso_multiplo": "⚠ {qtd} nummer är inte en multipel av {n}; på sista sidan blir några lotter utan nummer.",
     "err_pasta": "Kunde inte skapa målmappen:\n{erro}",
     "err_gravar": "Kunde inte spara ”{nome}”.\nOm filen är öppen i ett annat program, stäng den och försök igen.\n{erro}",
-    "log_a_gerar": "Skapar ”{nome}” ({paginas} sidor)…",
-    "log_pronto_ok": "✔ {nome}: {paginas} sidor, {mb} MB",
-    "log_pronto_erro": "✖ {nome}: {paginas} sidor, {mb} MB — {n} kontrollfel: {primeiro}",
+    "log_a_gerar": "Skapar ”{nome}” ({paginas} {paginas:sida|sidor})…",
+    "log_pronto_ok": "✔ {nome}: {paginas} {paginas:sida|sidor}, {mb} MB",
+    "log_pronto_erro": "✖ {nome}: {paginas} {paginas:sida|sidor}, {mb} MB — {n} kontrollfel: {primeiro}",
     "ver_paginas": "sidor: {tem} i stället för {esperado}",
     "ver_pagina": "sida {i}: förväntade {esperado} men hittade {achado}",
     "cancelado": "Avbrutet.",
@@ -66,10 +66,10 @@ T = {
     "modo_varios": "Flera PDF:er",
     "modo_unico": "En PDF",
     "max_ficheiro": "Max antal nummer per fil",
-    "resumo_unico": "{qtd} nummer · 1 PDF med {paginas} sidor",
+    "resumo_unico": "{qtd} nummer · 1 PDF med {paginas} {paginas:sida|sidor}",
     "resumo_unico_papel": "{qtd} nummer · 1 PDF med {paginas} ark {papel}-papper",
-    "resumo_varios": "{qtd} nummer · {ficheiros} PDF:er · {paginas} sidor totalt",
-    "resumo_varios_papel": "{qtd} nummer · {ficheiros} PDF:er · {paginas} ark {papel}-papper totalt",
+    "resumo_varios": "{qtd} nummer · {ficheiros} {ficheiros:PDF|PDF:er} · {paginas} {paginas:sida|sidor} totalt",
+    "resumo_varios_papel": "{qtd} nummer · {ficheiros} {ficheiros:PDF|PDF:er} · {paginas} ark {papel}-papper totalt",
     "resumo_multiplo": "Maxvärdet per fil måste vara en multipel av {n}.",
     "c4_titulo": "Mål",
     "c4_placeholder": "Mapp där PDF:erna sparas",
@@ -87,7 +87,7 @@ T = {
     "est_a_gerar": "Skapar…",
     "est_a_cancelar": "Avbryter…",
     "est_progresso": "{a} / {b} sidor",
-    "est_ok": "✔ {n} PDF:er skapade och kontrollerade.",
+    "est_ok": "✔ {n} {n:PDF skapad och kontrollerad|PDF:er skapade och kontrollerade}.",
     "est_erros": "Klart med kontrollfel i {n} fil(er).",
     "est_cancelado": "Avbrutet. Redan färdiga PDF:er finns kvar i mappen.",
     "est_falhou": "✖ Misslyckades.",

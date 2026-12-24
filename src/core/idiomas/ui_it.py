@@ -60,7 +60,7 @@ T = {
                "• Puoi cambiare lingua e tema (chiaro/scuro) nei menu; i colori seguono Windows."),
     'err_folha_varias': 'Solo un template con un unico biglietto può essere ripetuto sul foglio.',
     'err_rifa_grande': 'Il biglietto ({w} × {h} mm) non entra in un foglio {papel} con margini di {margem} mm.\n\nScelga una carta più grande, riduca il margine o disegni un biglietto più piccolo.',
-    'log_folha': 'Foglio {papel}: {n} biglietti per foglio ({w} × {h} mm ciascuno).',
+    'log_folha': 'Foglio {papel}: {n} {n:biglietto|biglietti} per foglio ({w} × {h} mm ciascuno).',
     'aviso_muitas': '⚠ {n} biglietti per foglio: saranno molto piccoli e difficili da ritagliare. Controlli la dimensione del biglietto.',
     'c1_ok_uma': '✔ Template con 1 biglietto · numero di esempio {primeiro}',
     'lay_info': 'Il template ha un solo biglietto: il programma riempie il foglio di copie, quante ne entrano.',

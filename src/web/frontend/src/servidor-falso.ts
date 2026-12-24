@@ -145,14 +145,15 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_galeria: "Não tem modelo? Escolha um desenho pronto",
     web_galeria_usar: "Usar este template",
     web_galeria_tamanho: "Bilhetes por folha A4",
-    resumo_unico_papel: "{qtd} números · 1 PDF com {paginas} folhas de papel {papel}",
+    resumo_unico_papel:
+      "{qtd} {qtd:número|números} · 1 PDF com {paginas} {paginas:folha|folhas} de papel {papel}",
     web_galeria_exemplo_aviso:
       "Ainda não escreveu os dados da sua rifa. Se continuar, os bilhetes saem com um título, prémios e uma data de exemplo.",
     web_galeria_exemplo_usar: "Usar o exemplo",
     web_galeria_exemplo_nota: "Texto de exemplo: escreva o seu nos campos abaixo.",
     web_galeria_titulo: "Título",
     web_galeria_organizacao: "Organização ou evento",
-    web_galeria_premios: "Prémios (uma linha cada)",
+    web_galeria_premios: "Prémios",
     web_galeria_n_premios: "Quantos prémios",
     web_galeria_data: "Data do sorteio",
     web_calc_preco_bilhete: "Preço do bilhete",
@@ -308,7 +309,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_precario_foto: "Foto",
     web_precario_foto_tirar: "Tirar a foto",
     web_precario_fotos_dica: "Pode pôr a sua foto em cada artigo.",
-    err_editor_imagem: "A imagem não presta.",
+    err_editor_imagem: "Não foi possível usar esta imagem. Escolha um PNG ou JPG até 1 MB e 2000 px de lado.",
     web_precario_tamanhos: "Dois tamanhos (dois preços por artigo)",
     web_precario_rotulos: "Nomes dos dois tamanhos",
     web_precario_tamanho_1: "Pequeno",
@@ -338,6 +339,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_cookies_ok: "OK",
     web_cookies_esquecer: "Esquecer as minhas escolhas",
     web_reportar: "Reportar problema",
+    web_rodape_info: "Informação",
     web_op_titulo: "Deixe o seu comentário",
     web_op_intro:
       "Diga-nos o que acha do {app}: o que correu bem, o que falta e o que podemos melhorar. Lemos tudo.",
@@ -543,7 +545,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_lp_destaque_sorteio_b: "O resultado pode ser confirmado por qualquer pessoa.",
     web_lp_destaque_series_t: "Séries e cores por grupo",
     web_lp_destaque_series_b: "Separe por turma, equipa ou vendedor.",
-    web_lp_destaque_linguas_t: "22 línguas",
+    web_lp_destaque_linguas_t: "{n_linguas} línguas",
     web_lp_destaque_linguas_b: "Interface e tutorial completos.",
     web_lp_destaque_semconta_t: "Sem conta, sem marca de água",
     web_lp_destaque_semconta_b: "O seu modelo nunca fica guardado.",
@@ -562,7 +564,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     // docs/PLANO_GUARDADOS.md: "Os meus guardados" (template, algarismos e opções com nome, sem contas)
     err_guardado_nome: "O nome do guardado não pode estar vazio nem ter mais de {max} carateres.",
     err_guardado_limite: "Já tem {max} guardados. Apague um antes de criar outro.",
-    err_guardado_codigo_invalido: "Código inválido ou expirado.",
+    err_guardado_codigo_invalido:
+      "Este código não existe ou já expirou. Peça um código novo no aparelho onde guardou.",
     web_guardados_guardar: "Guardar para a próxima vez",
     web_guardados_titulo: "Os meus guardados",
     web_guardados_vazio: "Ainda não guardou nada.",
@@ -605,6 +608,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     previa: "Preview",
     limpar: "Clear all",
     web_sessao_expirada: "The session expired.",
+    web_rodape_info: "Information",
   },
 };
 
@@ -970,7 +974,7 @@ export class ServidorFalso {
       const d = this.codigosGuardados.get(decodeURIComponent(url.slice("/api/guardados/codigo/".length))) as
         | ({ nome: string } & Record<string, string>)
         | undefined;
-      if (!d) return this.responder({ detail: "Código inválido ou expirado.", tipo: "aviso" }, 404);
+      if (!d) return this.responder({ detail: "Este código não existe ou já expirou.", tipo: "aviso" }, 404);
       const { nome, ...opcoes } = d;
       return this.responder({ nome, opcoes });
     }

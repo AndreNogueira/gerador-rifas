@@ -1,6 +1,6 @@
 NOME = "हिन्दी"
 T = {
-    "err_abrir_template": "टेम्पलेट PDF नहीं खुल सका:\n{erro}",
+    "err_abrir_template": "यह फ़ाइल PDF के रूप में नहीं खुल सकी:\n{erro}\n\nCanva में “शेयर करें” › “डाउनलोड करें” › “PDF प्रिंट” चुनें और नई फ़ाइल अपलोड करें।",
     "err_sem_paginas": "टेम्पलेट PDF में कोई पृष्ठ नहीं है।",
     "err_sem_exemplos": ("टेम्पलेट के पृष्ठ 1 पर उदाहरण संख्याएँ नहीं मिलीं।\n\n"
                          "टेम्पलेट में 0001, 0002, 0003, … (प्रति टिकट एक) पाठ के रूप में होने चाहिए, "
@@ -38,7 +38,7 @@ T = {
     "err_max_multiplo": ("प्रति फ़ाइल अधिकतम ({max}) {n} (प्रति पृष्ठ टिकट) का गुणज होना चाहिए, "
                          "वरना बीच में बिना संख्या वाले टिकट रह जाएँगे।\nसुझाव: {sug}।"),
     "aviso_algarismos": "⚠ टेम्पलेट {exemplo} अंकों के लिए बना है और {largura} अंक इस्तेमाल करेगा; समाने के लिए संख्याओं का आकार {pct}% कर दिया गया।",
-    "aviso_multiplo": "⚠ {qtd} संख्याएँ {n} का गुणज नहीं हैं; अंतिम पृष्ठ पर कुछ टिकट बिना संख्या के रहेंगे।",
+    "aviso_multiplo": "⚠ {qtd} {qtd:संख्या|संख्याएँ} {n} का गुणज {qtd:नहीं है|नहीं हैं}; अंतिम पृष्ठ पर कुछ टिकट बिना संख्या के रहेंगे।",
     "err_pasta": "गंतव्य फ़ोल्डर नहीं बन सका:\n{erro}",
     "err_gravar": "“{nome}” सहेजा नहीं जा सका।\nयदि फ़ाइल किसी अन्य प्रोग्राम में खुली है तो उसे बंद करके दोबारा कोशिश करें।\n{erro}",
     "log_a_gerar": "“{nome}” बन रही है ({paginas} पृष्ठ)…",
@@ -66,10 +66,10 @@ T = {
     "modo_varios": "कई PDF",
     "modo_unico": "एक PDF",
     "max_ficheiro": "प्रति फ़ाइल अधिकतम संख्याएँ",
-    "resumo_unico": "{qtd} संख्याएँ · {paginas} पृष्ठ का 1 PDF",
-    "resumo_unico_papel": "{qtd} संख्याएँ · {papel} कागज़ की {paginas} शीट का 1 PDF",
-    "resumo_varios": "{qtd} संख्याएँ · {ficheiros} PDF · कुल {paginas} पृष्ठ",
-    "resumo_varios_papel": "{qtd} संख्याएँ · {ficheiros} PDF · कुल {papel} कागज़ की {paginas} शीट",
+    "resumo_unico": "{qtd} {qtd:संख्या|संख्याएँ} · {paginas} पृष्ठ का 1 PDF",
+    "resumo_unico_papel": "{qtd} {qtd:संख्या|संख्याएँ} · {papel} कागज़ की {paginas} शीट का 1 PDF",
+    "resumo_varios": "{qtd} {qtd:संख्या|संख्याएँ} · {ficheiros} PDF · कुल {paginas} पृष्ठ",
+    "resumo_varios_papel": "{qtd} {qtd:संख्या|संख्याएँ} · {ficheiros} PDF · कुल {papel} कागज़ की {paginas} शीट",
     "resumo_multiplo": "प्रति फ़ाइल अधिकतम {n} का गुणज होना चाहिए।",
     "c4_titulo": "गंतव्य",
     "c4_placeholder": "PDF सहेजने का फ़ोल्डर",
@@ -87,7 +87,7 @@ T = {
     "est_a_gerar": "बन रहा है…",
     "est_a_cancelar": "रद्द हो रहा है…",
     "est_progresso": "{a} / {b} पृष्ठ",
-    "est_ok": "✔ {n} PDF बने और सत्यापित हुए।",
+    "est_ok": "✔ {n} PDF {n:बना और सत्यापित हुआ|बने और सत्यापित हुए}।",
     "est_erros": "{n} फ़ाइल(ओं) में सत्यापन त्रुटियों के साथ पूरा हुआ।",
     "est_cancelado": "रद्द किया गया। पूरे हो चुके PDF फ़ोल्डर में रहेंगे।",
     "est_falhou": "✖ विफल।",

@@ -103,15 +103,15 @@ def test_resumo_ficheiro_unico():
 
 
 def test_resumo_varios_ficheiros():
-    assert pedido.resumo_do_pedido(_tr(por_ficheiro=50), 5, True) == ("100 números · 2 PDF(s) · 20 páginas no total", False)
-    assert pedido.resumo_do_pedido(_tr(fim=101, por_ficheiro=50), 1, True)[0] == "101 números · 3 PDF(s) · 101 páginas no total"
+    assert pedido.resumo_do_pedido(_tr(por_ficheiro=50), 5, True) == ("100 números · 2 PDFs · 20 páginas no total", False)
+    assert pedido.resumo_do_pedido(_tr(fim=101, por_ficheiro=50), 1, True)[0] == "101 números · 3 PDFs · 101 páginas no total"
 
 
 def test_resumo_aviso_de_multiplo_so_com_template():
     assert pedido.resumo_do_pedido(_tr(por_ficheiro=12), 5, True) == (
         "O máximo por ficheiro tem de ser múltiplo de 5.", True)
     # sem template carregado nao ha aviso (n vale 1 por defeito) e mostra-se o resumo normal
-    assert pedido.resumo_do_pedido(_tr(por_ficheiro=12), 5, False) == ("100 números · 9 PDF(s) · 20 páginas no total", False)
+    assert pedido.resumo_do_pedido(_tr(por_ficheiro=12), 5, False) == ("100 números · 9 PDFs · 20 páginas no total", False)
 
 
 def test_resumo_erros_e_a_ordem():
@@ -130,7 +130,17 @@ def test_resumo_nao_chama_validar():
 
 
 def test_resumo_um_numero_so():
-    assert pedido.resumo_do_pedido(_tr(inicio=7, fim=7), 5, True)[0] == "1 números · 1 PDF com 1 páginas"
+    assert pedido.resumo_do_pedido(_tr(inicio=7, fim=7), 5, True)[0] == "1 número · 1 PDF com 1 página"
+    assert pedido.resumo_do_pedido(_tr(inicio=7, fim=7, por_ficheiro=1), 1, False)[0] == "1 número · 1 PDF · 1 página no total"
+    assert pedido.resumo_do_pedido(_tr(inicio=7, fim=7), 1, False, papel="A4")[0] == "1 número · 1 PDF com 1 folha de papel A4"
+
+
+def test_resumo_no_singular_nas_outras_linguas():
+    esperado = {"en": "1 number · 1 PDF with 1 page", "de": "1 Nummer · 1 PDF mit 1 Seite", "fr": "1 numéro · 1 PDF de 1 page", "ru": "Номера: 1 · 1 PDF · страницы: 1",
+                "pt-br": "1 número · 1 PDF com 1 página", "ja": "1 個の番号 · 1 ページの PDF 1 つ"}
+    for lg, texto in esperado.items():
+        with core.i18n.com_lingua(lg):
+            assert pedido.resumo_do_pedido(_tr(inicio=7, fim=7), 5, True)[0] == texto
 
 
 # ------------------------------------------------------------------ B11.2: estimativa de folhas de papel
@@ -140,7 +150,7 @@ def test_resumo_com_papel_diz_folhas_em_vez_de_paginas():
 
 def test_resumo_com_papel_e_varios_ficheiros():
     assert pedido.resumo_do_pedido(_tr(por_ficheiro=50), 5, False, papel="A4") == (
-        "100 números · 2 PDF(s) · 20 folhas de papel A4 no total", False)
+        "100 números · 2 PDFs · 20 folhas de papel A4 no total", False)
 
 
 def test_resumo_sem_papel_mantem_paginas():

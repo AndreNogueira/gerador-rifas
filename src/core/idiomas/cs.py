@@ -1,6 +1,6 @@
 NOME = "Čeština"
 T = {
-    "err_abrir_template": "Nepodařilo se otevřít PDF šablony:\n{erro}",
+    "err_abrir_template": "Tento soubor se nepodařilo otevřít jako PDF:\n{erro}\n\nV Canvě zvolte „Sdílet“ › „Stáhnout“ › „Tiskové PDF“ a nahrajte nový soubor.",
     "err_sem_paginas": "PDF šablony nemá žádné stránky.",
     "err_sem_exemplos": ("Na straně 1 šablony jsem nenašel vzorová čísla.\n\n"
                          "Šablona musí obsahovat 0001, 0002, 0003, … (jedno na los) jako text, "
@@ -18,7 +18,7 @@ T = {
     "aviso_mais_largos": "⚠ Číslice v obrázku působí širší než v šabloně (číslo {texto}). Zkontrolujte, že jde o stejné písmo.",
     "aviso_dpi_baixo": "⚠ Obrázek s číslicemi má nízké rozlišení (~{dpi} dpi na papíře). Pro kvalitní tisk použijte větší obrázek.",
     "info_dpi": "Rozlišení číslic: ~{dpi} dpi na papíře.",
-    "log_template": "Šablona: {n} losů na stránku; vzorová čísla {primeiro}–{ultimo}.",
+    "log_template": "Šablona: losy na stránku: {n}; vzorová čísla {primeiro}–{ultimo}.",
     "aviso_paginas_template": "⚠ Šablona má {n} stran; použije se jen první.",
     "err_sem_ficheiro_algarismos": ("Chybí soubor s číslicemi 0–9 (krok 2).\n\n"
                                     "Může to být PDF exportované z Canvy s textem 0123456789 stejným písmem jako čísla losů, "
@@ -38,12 +38,12 @@ T = {
     "err_max_multiplo": ("Maximum na soubor ({max}) musí být násobkem {n} (losů na stránku), "
                          "jinak by uprostřed zůstaly losy bez čísla.\nNávrh: {sug}."),
     "aviso_algarismos": "⚠ Šablona byla navržena pro {exemplo} číslic a použije {largura}; velikost čísel byla zmenšena na {pct} %, aby se vešla.",
-    "aviso_multiplo": "⚠ {qtd} čísel není násobkem {n}; na poslední stránce zůstanou některé losy bez čísla.",
+    "aviso_multiplo": "⚠ Počet čísel ({qtd}) není násobkem {n}; na poslední stránce zůstanou některé losy bez čísla.",
     "err_pasta": "Nepodařilo se vytvořit cílovou složku:\n{erro}",
     "err_gravar": "Nepodařilo se uložit „{nome}“.\nPokud je soubor otevřený v jiném programu, zavřete ho a zkuste to znovu.\n{erro}",
-    "log_a_gerar": "Vytvářím „{nome}“ ({paginas} stran)…",
-    "log_pronto_ok": "✔ {nome}: {paginas} stran, {mb} MB",
-    "log_pronto_erro": "✖ {nome}: {paginas} stran, {mb} MB — chyb kontroly: {n}: {primeiro}",
+    "log_a_gerar": "Vytvářím „{nome}“ (strany: {paginas})…",
+    "log_pronto_ok": "✔ {nome}: {mb} MB, strany: {paginas}",
+    "log_pronto_erro": "✖ {nome}: {mb} MB, strany: {paginas} — chyb kontroly: {n}: {primeiro}",
     "ver_paginas": "stran: {tem} místo {esperado}",
     "ver_pagina": "strana {i}: očekáváno {esperado}, nalezeno {achado}",
     "cancelado": "Zrušeno.",
@@ -66,10 +66,10 @@ T = {
     "modo_varios": "Více PDF",
     "modo_unico": "Jedno PDF",
     "max_ficheiro": "Maximum čísel na soubor",
-    "resumo_unico": "{qtd} čísel · 1 PDF s {paginas} stranami",
-    "resumo_unico_papel": "{qtd} čísel · 1 PDF s {paginas} listy papíru {papel}",
-    "resumo_varios": "{qtd} čísel · {ficheiros} PDF · celkem {paginas} stran",
-    "resumo_varios_papel": "{qtd} čísel · {ficheiros} PDF · celkem {paginas} listů papíru {papel}",
+    "resumo_unico": "Čísla: {qtd} · 1 PDF · strany: {paginas}",
+    "resumo_unico_papel": "Čísla: {qtd} · 1 PDF · listy papíru {papel}: {paginas}",
+    "resumo_varios": "Čísla: {qtd} · PDF: {ficheiros} · strany celkem: {paginas}",
+    "resumo_varios_papel": "Čísla: {qtd} · PDF: {ficheiros} · listy papíru {papel} celkem: {paginas}",
     "resumo_multiplo": "Maximum na soubor musí být násobkem {n}.",
     "c4_titulo": "Cíl",
     "c4_placeholder": "Složka pro uložení PDF",

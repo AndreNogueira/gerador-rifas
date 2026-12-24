@@ -106,3 +106,18 @@ def test_nenhum_modulo_com_tabela_ficou_de_fora():
     for m in (auditoria, chaves_api, guardados_codigo, historico, metricas, objetivos, opiniao, partilhas, seo_bd):
         criadas |= set(re.findall(r"CREATE TABLE IF NOT EXISTS (\w+)", open(m.__file__, encoding="utf-8").read()))
     assert criadas <= set(legal_conservacao.TABELAS)
+
+
+# «o nome» em cada língua, na frase do código de «Os meus guardados»
+NOME_DO_GUARDADO = {
+    "pt": "o nome", "pt-br": "o nome", "en": "the name", "es": "el nombre", "fr": "le nom", "de": "Name", "it": "il nome", "nl": "de naam", "pl": "nazwa",
+    "sv": "namnet", "cs": "název", "ro": "numele", "el": "το όνομα", "ru": "название", "tr": "ad ", "zh": "名称", "ja": "名前", "ko": "이름", "hi": "नाम",
+    "ca": "el nom", "uk": "назва", "id": "nama", "vi": "tên",
+}
+
+
+@pytest.mark.parametrize("lg", LINGUAS)
+def test_os_guardados_dizem_que_o_nome_tambem_fica_no_servidor(lg):
+    """`guardados_codigo` guarda o nome e as opções: a frase da política tem de dizer as duas coisas (#283)."""
+    frase = next(p for s in textos_legais.pagina("privacidade", lg)["seccoes"] for p in s["paragrafos"] if "90" in p and re.search(r"[(（]", p.split("90")[0]))
+    assert NOME_DO_GUARDADO[lg] in frase, (lg, frase)

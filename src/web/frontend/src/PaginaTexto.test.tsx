@@ -38,6 +38,13 @@ describe("rodapé e páginas de texto", () => {
     expect(screen.queryByTestId("donativo")).toBeNull();
   });
 
+  it("a navegação do rodapé anuncia-se na língua da página (#337)", async () => {
+    window.history.pushState(null, "", "/en/termos");
+    abrir();
+    expect(await screen.findByRole("navigation", { name: "Information" })).toBeInTheDocument();
+    expect(screen.queryByRole("navigation", { name: "Informação" })).toBeNull();
+  });
+
   it("com contacto e donativo configurados aparecem; o donativo abre noutro separador sem referrer", async () => {
     servidor.donativoUrl = "https://exemplo.pt/doar";
     servidor.temContacto = true;
