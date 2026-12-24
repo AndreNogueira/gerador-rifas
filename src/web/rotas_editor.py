@@ -70,6 +70,11 @@ async def preview(pedido: PedidoEditor, serv: Servico = Depends(service), lg: st
     return Response(r[1], media_type="image/png", headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
 
+def _build_files(d: dict, lg: str) -> tuple[bytes, bytes]:
+    with i18n.com_lingua(lg):
+        return editor.criar_template(editor.de_dict(d)), galeria.criar_algarismos()
+
+
 @router.post("/sessoes/{id_}/editor", response_model=Sessao, dependencies=[Depends(heavy)])
 async def use(id_: str, pedido: PedidoEditor, serv: Servico = Depends(service), lg: str = Depends(language)) -> Sessao:
     """«Usar este template»: o desenho e os algarismos passam a ser os da sessão (como se tivessem sido carregados)."""
@@ -77,9 +82,7 @@ async def use(id_: str, pedido: PedidoEditor, serv: Servico = Depends(service), 
     if s.a_correr:
         raise _busy(lg)
     try:
-        with i18n.com_lingua(lg):
-            template = editor.criar_template(editor.de_dict(pedido.desenho()))
-            algarismos = galeria.criar_algarismos()
+        template, algarismos = await asyncio.to_thread(_build_files, pedido.desenho(), lg)
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
     await trocar_ficheiros(serv, s, lg, Novo(template, "editor.pdf"), Novo(algarismos, "editor-algarismos.pdf"))
