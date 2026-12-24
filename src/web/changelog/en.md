@@ -41,6 +41,13 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **How many tickets fit on an A4 sheet:** the guide on how many tickets to make has a table with several sizes.
 - **Canva and Word:** the FAQ explains how to number raffle tickets made in these programs.
 - **Editor on phones:** a list selects any element of the ticket, with no need to hit it on the drawing with your finger.
+- **Smaller tickets:** in the gallery, choose 5, 8 or 10 tickets per A4 sheet and see straight away how many sheets you will use.
+- **Price and licence on the ticket:** two optional fields in the gallery designs. The licence number is printed in small type.
+- **How much you will raise:** type the price of each ticket and see the sum, if you sell them all.
+- **Start from a design:** on the home page, tap a design to open the generator with it already chosen.
+- **Raffle identifier in the QR code:** tells your raffle apart from others with the same name. Keep it to reprint the same raffle.
+- **Quoting a comment:** when you comment, you can let us quote it. It is optional and off by default.
+- **Printable raffle ticket templates:** a new page with the 25 designs by occasion; each one opens the generator with it already chosen.
 
 ### Improved
 - **Tutorial and Help unified** into one section.
@@ -53,7 +60,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Richer home page**: the landing ("/") gains a 3-step "how it works" section, highlights (verifiable draw, series and colours, 22 languages, no account or watermark), use cases linked to the real guides (schools, associations, clubs, firefighters, parties, churches) and an FAQ summary, before the final call to create your raffle.
 - **Home page with images**: the numbered sheet, a view of the tool in each step and designs from the gallery; shorter text, the 30,000-number limit stated correctly and a final button that stands out. The images follow the chosen language (sample tickets and the picture shown when the link is shared too), and there is a place to share on social media and leave a comment.
 - **No more Microsoft Clarity**: the site no longer uses this visit-analysis tool, which set third-party cookies.
-- **Draw seed**: guides, help and FAQ now recommend drand's public randomness instead of the lottery.
+- **Public draw code**: guides, help and FAQ now recommend drand's public randomness instead of the lottery.
 - **Pages appear faster:** the header shows in under a second, even on a slow network, and pages no longer jump while loading.
 - **Installed app:** opens straight into the generator, in the chosen language, and works offline right after the first visit.
 - **"Create" menu visible on laptops:** in the header, the language becomes a globe with its code.
@@ -68,6 +75,15 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Sharing:** the header button sends the page you are on, and the links open in your language.
 - **Guides linked to the tools:** the steps take you to the draw, the editor, the calculator and the other pages.
 - **Permit in Portugal:** the FAQ says it is requested from the town hall, with a link to the law.
+- **Errors next to the field:** in “Create”, the explanation appears below what needs fixing, and “Generate PDFs” without a name takes you straight to the field.
+- **Result in view:** the progress and the finished files appear right below “Generate PDFs”, and the screen takes you there.
+- **Print at the right size:** when you download, we remind you to choose “Actual size” or 100%.
+- **Order sheet for the print shop:** it says the numbering is already in the PDF and has room for the perforation and the booklets.
+- **Privacy policy:** it says how long each thing is kept, what stays in the backups and when the draw connects to an external service.
+- **Failures in your browser:** the site learns that a page failed from just three codes, with nothing that identifies you.
+- **The draw explained:** the page says how to draw, why the result can be checked and how to leave out unsold tickets.
+- **Connected tools:** from the price list, the poster, the calendar and the calculator you can reach the generator, and the calculator takes the number of tickets with it.
+- **Browser bar:** on phones, it takes the colour of the chosen theme.
 
 ### Fixed
 - **Gallery tickets in the chosen language**: "No.", "Name:", "Tel.:" and the sample text always came out in Portuguese. The letters "Đ", "Ď" and "ď" no longer print as a square. The thumbnails in the design picker follow the language too.
@@ -94,6 +110,13 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Editor in other languages:** the starting template appears in the site's language.
 - **Worked example:** the guide says the case is made up and its sums are right.
 - **Support pages:** the changelog folds away older versions, “Contact” always shows a way that works, and “Page not found” leads to the home page and the guides.
+- **Number among other words:** if the sample number is in the same text box as other words, they stay in place and the number no longer prints on top of them.
+- **Digits with a ready-made design:** if you use the gallery, they are no longer shown as required.
+- **Text with “0001”:** the gallery explains what to change when some text can be mistaken for the ticket number.
+- **Order sheet for the print shop:** it no longer says “black only” when the tickets are in colour, and it is readable in Russian, Greek, Chinese, Japanese and Korean.
+- **Backups:** across the new year they are also replaced after 8 weeks.
+- **Tutorial:** every topic stays on the page, so the browser's search finds them.
+- **Videos:** those that looked blank before playing now have a cover image.
 
 ## 3.104.0 — 2026-12-04
 

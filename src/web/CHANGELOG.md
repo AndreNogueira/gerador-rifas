@@ -43,6 +43,13 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Quantos bilhetes cabem numa folha A4:** o guia sobre a quantidade de bilhetes tem uma tabela com vários tamanhos.
 - **Canva e Word:** as perguntas frequentes explicam como numerar rifas feitas nestes programas.
 - **Editor no telemóvel:** uma lista escolhe qualquer elemento da rifa, sem ter de acertar com o dedo no desenho.
+- **Bilhetes mais pequenos:** na galeria escolhe 5, 8 ou 10 bilhetes por folha A4 e vê logo quantas folhas vai gastar.
+- **Preço e autorização no bilhete:** dois campos opcionais nos desenhos da galeria. O número da autorização sai em letra pequena.
+- **Quanto vai angariar:** escreva o preço de cada bilhete e veja a conta, se vender todos.
+- **Começar por um desenho:** na página inicial, toque num desenho para abrir o gerador já com ele escolhido.
+- **Identificador da rifa no QR:** distingue a sua rifa de outras com o mesmo nome. Guarde-o para reimprimir a mesma rifa.
+- **Citar um comentário:** ao comentar, pode autorizar que o citemos. É opcional e vem desligado.
+- **Modelos de rifa para imprimir:** uma página nova com os 25 desenhos por ocasião; cada um abre o gerador já escolhido.
 
 ### Melhorado
 - **Tutorial e Ajuda unificados** numa só secção coerente, mais fácil de navegar.
@@ -55,7 +62,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Página inicial mais completa**: a landing («/») ganha secções de «como funciona» em 3 passos, destaques (sorteio verificável, séries e cores, 22 línguas, sem conta nem marca de água), casos de uso ligados aos guias reais (escolas, associações, clubes, bombeiros, festas, igrejas) e um resumo das perguntas frequentes, antes do convite final a criar a rifa.
 - **Página inicial com imagens**: a folha numerada no topo, um recorte da ferramenta em cada passo, oito desenhos da galeria e um bilhete por caso de uso. Os textos ficam mais curtos e diretos, a lista de guias deixa de repetir os dos cartões, o limite de 30 000 números passa a dizer «de uma vez» (dizia «por folha», por engano) e o botão final volta a ver-se bem. As imagens aparecem na língua escolhida (os bilhetes de exemplo e a imagem que se vê ao partilhar a ligação também), e há uma zona para partilhar nas redes sociais e deixar um comentário.
 - **Sem Microsoft Clarity**: o site deixa de usar esta ferramenta de análise de visitas, que gravava cookies de terceiros. Ficam só as estatísticas próprias, anónimas, descritas na Política de privacidade.
-- **Semente do sorteio**: os guias, a ajuda e as perguntas frequentes passam a recomendar a aleatoriedade pública do drand e deixam de sugerir a lotaria, que alguns regulamentos municipais não aceitam.
+- **Código público do sorteio**: os guias, a ajuda e as perguntas frequentes passam a recomendar a aleatoriedade pública do drand e deixam de sugerir a lotaria, que alguns regulamentos municipais não aceitam.
 - **Páginas mais rápidas a aparecer:** o cabeçalho vê-se em menos de um segundo, mesmo com rede lenta, e as páginas já não saltam enquanto carregam.
 - **App instalada:** abre diretamente no gerador, na língua escolhida, e funciona sem rede logo depois da primeira visita.
 - **Menu «Criar» à vista em portáteis:** no cabeçalho, a língua passa a um globo com o código.
@@ -70,6 +77,15 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Partilhar:** o botão do cabeçalho envia a página em que está, e as ligações abrem na sua língua.
 - **Guias ligados às ferramentas:** os passos levam ao sorteio, ao editor, à calculadora e às outras páginas.
 - **Licença em Portugal:** as perguntas frequentes dizem que se pede à câmara municipal, com ligação ao diploma.
+- **Erros junto ao campo:** em «Criar», a explicação aparece por baixo do que há a corrigir, e «Gerar PDFs» sem nome leva diretamente ao campo.
+- **Resultado à vista:** o andamento e os ficheiros prontos ficam logo por baixo de «Gerar PDFs», e o ecrã leva-o até lá.
+- **Imprimir no tamanho certo:** ao descarregar, lembramos que deve escolher «Tamanho real» ou 100 %.
+- **Ficha para a gráfica:** diz que a numeração já vem no PDF e tem espaço para o picotado e os blocos.
+- **Política de privacidade:** diz quanto tempo se guarda cada coisa, o que fica nas cópias de segurança e quando o sorteio liga a um serviço externo.
+- **Falhas no seu browser:** o site fica a saber que uma página falhou só por três códigos, sem nada que o identifique.
+- **Sorteio explicado:** a página diz como sortear, porque o resultado se pode confirmar e como deixar de fora os bilhetes por vender.
+- **Ferramentas ligadas:** do preçário, do cartaz, do calendário e da calculadora chega-se ao gerador, e a calculadora leva a quantidade de bilhetes.
+- **Barra do browser:** no telemóvel, toma a cor do tema escolhido.
 
 ### Corrigido
 - **Bilhetes da galeria na língua escolhida**: «Nº», «Nome:», «Tel.:» e o texto de exemplo saíam sempre em português. As letras «Đ», «Ď» e «ď» deixam de sair como um quadrado. As miniaturas do seletor de desenhos também mudam com a língua.
@@ -96,6 +112,13 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Editor noutras línguas:** o modelo inicial aparece na língua do site.
 - **Exemplo resolvido:** o guia diz que o caso é inventado e tem as contas certas.
 - **Páginas de apoio:** o changelog recolhe as versões antigas, «Contacto» indica sempre uma via que funciona, e «Página não encontrada» leva à inicial e aos guias.
+- **Número no meio de outras palavras:** se o número de exemplo estiver na mesma caixa de texto que outras palavras, elas ficam no sítio e o número já não sai por cima.
+- **Algarismos com um desenho pronto:** quem usa a galeria já não os vê como obrigatórios.
+- **Textos com «0001»:** a galeria explica o que mudar quando um texto se confunde com o número do bilhete.
+- **Ficha para a gráfica:** já não diz «só a preto» quando as rifas são a cores, e lê-se em russo, grego, chinês, japonês e coreano.
+- **Cópias de segurança:** na passagem de ano também se substituem ao fim de 8 semanas.
+- **Tutorial:** todos os tópicos ficam na página, por isso a pesquisa do browser encontra-os.
+- **Vídeos:** os que apareciam em branco antes de tocar têm agora uma imagem de capa.
 
 ## 3.104.0 — 2026-12-04
 

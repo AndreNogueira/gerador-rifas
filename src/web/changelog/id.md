@@ -41,6 +41,13 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Berapa kupon muat di selembar A4:** panduan tentang jumlah kupon memiliki tabel dengan beberapa ukuran.
 - **Canva dan Word:** tanya jawab menjelaskan cara menomori kupon undian yang dibuat dengan program tersebut.
 - **Editor di ponsel:** sebuah daftar memilih elemen kupon mana pun, tanpa harus mengenainya dengan jari pada gambar.
+- **Tiket lebih kecil:** di galeri, pilih 5, 8, atau 10 tiket per lembar A4 dan langsung lihat berapa lembar yang akan terpakai.
+- **Harga dan izin pada tiket:** dua kolom opsional pada desain galeri. Nomor izin dicetak dengan huruf kecil.
+- **Berapa dana yang terkumpul:** tulis harga tiap tiket dan lihat hitungannya, jika semuanya terjual.
+- **Mulai dari desain:** di halaman utama, ketuk sebuah desain untuk membuka generator dengan desain itu sudah terpilih.
+- **Kode pengenal undian di QR:** membedakan undian Anda dari undian lain yang bernama sama. Simpan untuk mencetak ulang undian yang sama.
+- **Mengutip komentar:** saat berkomentar, Anda dapat mengizinkan kami mengutipnya. Ini opsional dan nonaktif sejak awal.
+- **Template tiket undian siap cetak:** halaman baru berisi 25 desain menurut acara; masing-masing membuka generator dengan desain itu sudah terpilih.
 
 ### Ditingkatkan
 - **Tutorial dan Bantuan disatukan** menjadi satu bagian.
@@ -53,7 +60,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Beranda yang lebih lengkap**: landing page ("/") mendapatkan bagian "cara kerja" dalam 3 langkah, sorotan (undian yang dapat diverifikasi, seri dan warna, 22 bahasa, tanpa akun atau tanda air), studi kasus yang terhubung ke panduan asli (sekolah, perkumpulan, klub, pemadam kebakaran, pesta, gereja), dan ringkasan pertanyaan yang sering diajukan, sebelum ajakan akhir untuk membuat undian.
 - **Halaman utama dengan gambar**: lembar bernomor, tampilan alat di setiap langkah, dan desain dari galeri; teks lebih singkat, batas 30.000 nomor dijelaskan dengan benar, dan tombol akhir yang terlihat jelas. Gambar tampil dalam bahasa yang dipilih (termasuk tiket contoh dan gambar saat tautan dibagikan), dan ada tempat untuk berbagi di media sosial serta meninggalkan komentar.
 - **Tanpa Microsoft Clarity**: situs tidak lagi memakai alat analisis kunjungan ini, yang menyimpan cookie pihak ketiga.
-- **Benih pengundian**: panduan, bantuan, dan tanya jawab kini menyarankan keacakan publik drand, bukan lotre.
+- **Kode publik undian**: panduan, bantuan, dan tanya jawab kini menyarankan keacakan publik drand, bukan lotre.
 - **Halaman tampil lebih cepat:** header terlihat dalam kurang dari satu detik, juga di jaringan lambat, dan halaman tidak lagi melompat saat dimuat.
 - **Aplikasi terpasang:** langsung membuka generator dalam bahasa yang dipilih, dan berfungsi tanpa jaringan setelah kunjungan pertama.
 - **Menu "Buat" terlihat di laptop:** di header, bahasa menjadi ikon bola dunia dengan kodenya.
@@ -68,6 +75,15 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Berbagi:** tombol di header mengirim halaman yang sedang Anda buka, dan tautannya terbuka dalam bahasa Anda.
 - **Panduan terhubung ke alat:** langkah-langkahnya mengarah ke pengundian, editor, kalkulator, dan halaman lainnya.
 - **Izin di Portugal:** tanya jawab menyebutkan bahwa izin diminta kepada pemerintah kota (câmara municipal), dengan tautan ke peraturannya.
+- **Kesalahan di samping kolom:** di "Buat", penjelasan muncul di bawah hal yang perlu diperbaiki, dan "Buat PDF" tanpa nama langsung membawa ke kolomnya.
+- **Hasil langsung terlihat:** kemajuan dan berkas yang sudah siap berada tepat di bawah "Buat PDF", dan layar membawa Anda ke sana.
+- **Cetak pada ukuran yang benar:** saat mengunduh, kami mengingatkan untuk memilih “Ukuran sebenarnya” atau 100%.
+- **Lembar pesanan untuk percetakan:** menyebutkan bahwa penomoran sudah ada di PDF dan menyediakan tempat untuk perforasi dan buku kupon.
+- **Kebijakan privasi:** menjelaskan berapa lama tiap hal disimpan, apa yang tertinggal di cadangan, dan kapan undian terhubung ke layanan luar.
+- **Kegagalan di browser Anda:** situs hanya mengetahui bahwa sebuah halaman gagal dari tiga kode, tanpa apa pun yang mengenali Anda.
+- **Penjelasan undian:** halaman menjelaskan cara mengundi, mengapa hasilnya dapat diperiksa, dan cara mengecualikan tiket yang belum terjual.
+- **Alat yang saling terhubung:** dari daftar harga, poster, kalender, dan kalkulator Anda bisa menuju generator, dan kalkulator membawa jumlah tiketnya.
+- **Bilah browser:** di ponsel, warnanya mengikuti tema yang dipilih.
 
 ### Diperbaiki
 - **Tiket galeri dalam bahasa yang dipilih**: "No.", "Nama:", "Telp.:" dan teks contoh selalu muncul dalam bahasa Portugis. Huruf "Đ", "Ď" dan "ď" tidak lagi tercetak sebagai kotak. Gambar kecil di pemilih desain juga mengikuti bahasa.
@@ -94,6 +110,13 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Editor dalam bahasa lain:** templat awal tampil dalam bahasa situs.
 - **Contoh selesai:** panduan menyatakan bahwa kasusnya rekaan dan hitungannya benar.
 - **Halaman pendukung:** catatan perubahan melipat versi lama, “Kontak” selalu menunjukkan cara yang berfungsi, dan “Halaman tidak ditemukan” mengarah ke beranda dan panduan.
+- **Nomor di antara kata lain:** jika nomor contoh berada dalam kotak teks yang sama dengan kata lain, kata-kata itu tetap di tempatnya dan nomor tidak lagi tercetak menimpanya.
+- **Digit pada desain siap pakai:** pengguna galeri tidak lagi melihatnya sebagai wajib.
+- **Teks berisi "0001":** galeri menjelaskan apa yang perlu diubah ketika sebuah teks bisa tertukar dengan nomor tiket.
+- **Lembar pesanan untuk percetakan:** tidak lagi menulis "hanya hitam" ketika tiketnya berwarna, dan terbaca dalam bahasa Rusia, Yunani, Tionghoa, Jepang, dan Korea.
+- **Cadangan:** pada pergantian tahun pun diganti setelah 8 minggu.
+- **Tutorial:** semua topik tetap ada di halaman, sehingga pencarian browser menemukannya.
+- **Video:** yang tampak putih sebelum diputar kini punya gambar sampul.
 
 ## 3.104.0 — 2026-12-04
 

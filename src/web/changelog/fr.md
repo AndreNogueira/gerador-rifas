@@ -41,6 +41,13 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Combien de billets tiennent sur une feuille A4 :** le guide sur la quantité de billets propose un tableau avec plusieurs formats.
 - **Canva et Word :** la FAQ explique comment numéroter des billets de tombola faits avec ces programmes.
 - **Éditeur sur téléphone :** une liste permet de choisir n'importe quel élément du billet, sans devoir viser juste avec le doigt sur le dessin.
+- **Billets plus petits :** dans la galerie, choisissez 5, 8 ou 10 billets par feuille A4 et voyez aussitôt combien de feuilles vous allez utiliser.
+- **Prix et autorisation sur le billet :** deux champs facultatifs dans les dessins de la galerie. Le numéro d'autorisation s'imprime en petits caractères.
+- **Combien vous allez récolter :** saisissez le prix de chaque billet et voyez le total, si vous les vendez tous.
+- **Partir d'un dessin :** sur la page d'accueil, touchez un dessin pour ouvrir le générateur avec celui-ci déjà choisi.
+- **Identifiant de la tombola dans le QR :** il distingue votre tombola d'autres portant le même nom. Gardez-le pour réimprimer la même tombola.
+- **Citer un commentaire :** en commentant, vous pouvez nous autoriser à le citer. C'est facultatif et désactivé par défaut.
+- **Modèles de billets de tombola à imprimer :** une nouvelle page avec les 25 dessins classés par occasion ; chacun ouvre le générateur avec le dessin déjà choisi.
 
 ### Amélioré
 - **Tutoriel et Aide unifiés** en une seule section.
@@ -53,7 +60,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Page d'accueil plus complète** : la landing (« / ») gagne une section « comment ça marche » en 3 étapes, des points forts (tirage vérifiable, séries et couleurs, 22 langues, sans compte ni filigrane), des cas d'usage reliés aux guides réels (écoles, associations, clubs, pompiers, fêtes, églises) et un résumé de la FAQ, avant l'appel final à créer la tombola.
 - **Page d'accueil avec des images** : la feuille numérotée, une vue de l'outil à chaque étape et des dessins de la galerie ; textes plus courts, limite de 30 000 numéros correctement indiquée et bouton final bien visible. Les images s'affichent dans la langue choisie (y compris les tickets d'exemple et l'image visible lors du partage du lien), et un espace permet de partager sur les réseaux sociaux et de laisser un commentaire.
 - **Sans Microsoft Clarity** : le site n'utilise plus cet outil d'analyse des visites, qui déposait des cookies tiers.
-- **Graine du tirage** : les guides, l'aide et la FAQ recommandent désormais l'aléa public de drand au lieu de la loterie.
+- **Code public du tirage** : les guides, l'aide et la FAQ recommandent désormais l'aléa public de drand au lieu de la loterie.
 - **Pages plus rapides :** l'en-tête s'affiche en moins d'une seconde, même sur un réseau lent, et les pages ne sautent plus au chargement.
 - **Application installée :** elle s'ouvre directement sur le générateur, dans la langue choisie, et fonctionne hors ligne dès la première visite.
 - **Menu « Créer » visible sur les portables :** dans l'en-tête, la langue devient un globe avec son code.
@@ -68,6 +75,15 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Partage :** le bouton de l'en-tête envoie la page où vous êtes, et les liens s'ouvrent dans votre langue.
 - **Guides reliés aux outils :** les étapes mènent au tirage, à l'éditeur, à la calculatrice et aux autres pages.
 - **Autorisation au Portugal :** la FAQ indique qu'elle se demande à la mairie (câmara municipal), avec un lien vers le texte officiel.
+- **Erreurs à côté du champ :** dans « Créer », l'explication apparaît sous ce qu'il faut corriger, et « Générer les PDF » sans nom mène directement au champ.
+- **Résultat bien visible :** la progression et les fichiers prêts apparaissent juste sous « Générer les PDF », et l'écran vous y conduit.
+- **Imprimer à la bonne taille :** au téléchargement, nous vous rappelons de choisir « Taille réelle » ou 100 %.
+- **Fiche de commande pour l'imprimeur :** elle précise que la numérotation figure déjà dans le PDF et prévoit une place pour la perforation et les carnets.
+- **Politique de confidentialité :** elle dit combien de temps chaque chose est conservée, ce qui reste dans les sauvegardes et quand le tirage se connecte à un service externe.
+- **Pannes dans votre navigateur :** le site apprend qu'une page a échoué par trois codes seulement, sans rien qui vous identifie.
+- **Le tirage expliqué :** la page dit comment tirer au sort, pourquoi le résultat peut être vérifié et comment écarter les billets non vendus.
+- **Outils reliés :** depuis la liste de prix, l'affiche, le calendrier et la calculatrice on accède au générateur, et la calculatrice y reporte la quantité de billets.
+- **Barre du navigateur :** sur téléphone, elle prend la couleur du thème choisi.
 
 ### Corrigé
 - **Tickets de la galerie dans la langue choisie** : « N° », « Nom : », « Tél. : » et le texte d'exemple sortaient toujours en portugais. Les lettres « Đ », « Ď » et « ď » ne s'impriment plus sous forme de carré. Les miniatures du sélecteur de modèles suivent aussi la langue.
@@ -94,6 +110,13 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Éditeur dans les autres langues :** le modèle de départ s'affiche dans la langue du site.
 - **Exemple résolu :** le guide précise que le cas est inventé, et les comptes sont justes.
 - **Pages d'aide :** le journal des modifications replie les anciennes versions, « Contact » indique toujours un moyen qui fonctionne, et « Page introuvable » renvoie à l'accueil et aux guides.
+- **Numéro au milieu d'autres mots :** si le numéro d'exemple se trouve dans la même zone de texte que d'autres mots, ceux-ci restent à leur place et le numéro ne s'imprime plus par-dessus.
+- **Chiffres avec un dessin prêt :** avec la galerie, ils ne sont plus affichés comme obligatoires.
+- **Textes avec « 0001 » :** la galerie explique quoi changer quand un texte se confond avec le numéro du billet.
+- **Fiche de commande pour l'imprimeur :** elle ne dit plus « en noir uniquement » quand les billets sont en couleur, et elle est lisible en russe, en grec, en chinois, en japonais et en coréen.
+- **Sauvegardes :** au passage d'une année à l'autre, elles sont elles aussi remplacées au bout de 8 semaines.
+- **Tutoriel :** tous les sujets restent sur la page, la recherche du navigateur les trouve donc.
+- **Vidéos :** celles qui apparaissaient blanches avant la lecture ont maintenant une image de couverture.
 
 ## 3.104.0 — 2026-12-04
 

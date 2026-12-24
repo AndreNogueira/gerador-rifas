@@ -41,6 +41,13 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Câte bilete încap pe o coală A4:** ghidul despre numărul de bilete are un tabel cu mai multe dimensiuni.
 - **Canva și Word:** întrebările frecvente explică cum se numerotează biletele făcute în aceste programe.
 - **Editorul pe telefon:** o listă alege orice element al biletului, fără să trebuiască să-l nimeriți cu degetul pe desen.
+- **Bilete mai mici:** în galerie alegeți 5, 8 sau 10 bilete pe foaie A4 și vedeți imediat câte foi veți folosi.
+- **Preț și autorizație pe bilet:** două câmpuri opționale în modelele din galerie. Numărul autorizației se tipărește cu litere mici.
+- **Cât veți strânge:** scrieți prețul fiecărui bilet și vedeți calculul, dacă le vindeți pe toate.
+- **Începeți de la un model:** pe pagina principală, atingeți un model pentru a deschide generatorul cu el deja ales.
+- **Identificatorul tombolei în codul QR:** deosebește tombola dumneavoastră de altele cu același nume. Păstrați-l pentru a retipări aceeași tombolă.
+- **Citarea unui comentariu:** când comentați, ne puteți permite să îl cităm. Este opțional și dezactivat implicit.
+- **Modele de bilete de tombolă de tipărit:** o pagină nouă cu cele 25 de modele pe ocazii; fiecare deschide generatorul cu modelul deja ales.
 
 ### Îmbunătățit
 - **Tutorial și Ajutor unificate** într-o singură secțiune.
@@ -53,7 +60,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Pagină de start mai bogată**: landing-ul ("/") primește o secțiune „cum funcționează” în 3 pași, puncte forte (tragere la sorți verificabilă, serii și culori, 22 de limbi, fără cont sau filigran), cazuri de utilizare legate de ghidurile reale (școli, asociații, cluburi, pompieri, petreceri, biserici) și un rezumat al întrebărilor frecvente, înainte de apelul final de a crea tombola.
 - **Pagina principală cu imagini**: foaia numerotată, o vedere a instrumentului la fiecare pas și modele din galerie; texte mai scurte, limita de 30.000 de numere indicată corect și un buton final bine vizibil. Imaginile apar în limba aleasă (inclusiv biletele de exemplu și imaginea afișată la distribuirea linkului) și există un loc pentru distribuire pe rețelele sociale și pentru comentarii.
 - **Fără Microsoft Clarity**: site-ul nu mai folosește acest instrument de analiză a vizitelor, care seta cookie-uri terțe.
-- **Sămânța tragerii**: ghidurile, ajutorul și întrebările frecvente recomandă acum aleatoriul public drand în locul loteriei.
+- **Codul public al tragerii**: ghidurile, ajutorul și întrebările frecvente recomandă acum aleatoriul public drand în locul loteriei.
 - **Pagini mai rapide:** antetul apare în mai puțin de o secundă, chiar cu rețea lentă, iar paginile nu mai sar la încărcare.
 - **Aplicația instalată:** se deschide direct în generator, în limba aleasă, și funcționează fără rețea imediat după prima vizită.
 - **Meniul „Creează” vizibil pe laptopuri:** în antet, limba devine un glob cu codul ei.
@@ -68,6 +75,15 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Distribuire:** butonul din antet trimite pagina pe care sunteți, iar linkurile se deschid în limba dumneavoastră.
 - **Ghiduri legate de unelte:** pașii duc la tragere, la editor, la calculator și la celelalte pagini.
 - **Autorizație în Portugalia:** întrebările frecvente spun că se cere la primărie (câmara municipal), cu link către actul normativ.
+- **Erori lângă câmp:** în „Creează”, explicația apare sub ceea ce trebuie corectat, iar „Generează PDF-uri” fără nume duce direct la câmp.
+- **Rezultatul la vedere:** progresul și fișierele gata apar chiar sub „Generează PDF-uri”, iar ecranul vă duce acolo.
+- **Tipărire la dimensiunea corectă:** la descărcare, vă reamintim să alegeți „Dimensiune reală” sau 100 %.
+- **Fișă de comandă pentru tipografie:** spune că numerotarea este deja în PDF și are loc pentru perforație și carnete.
+- **Politica de confidențialitate:** spune cât timp se păstrează fiecare lucru, ce rămâne în copiile de siguranță și când tragerea se conectează la un serviciu extern.
+- **Erori în browserul dumneavoastră:** site-ul află că o pagină a dat greș doar din trei coduri, fără nimic care să vă identifice.
+- **Tragerea explicată:** pagina spune cum se trage, de ce rezultatul poate fi verificat și cum lăsați deoparte biletele nevândute.
+- **Unelte legate între ele:** din lista de prețuri, afiș, calendar și calculator se ajunge la generator, iar calculatorul duce cu el numărul de bilete.
+- **Bara browserului:** pe telefon, ia culoarea temei alese.
 
 ### Corectat
 - **Biletele din galerie în limba aleasă**: „Nr.”, „Nume:”, „Tel.:” și textul de exemplu apăreau mereu în portugheză. Literele „Đ”, „Ď” și „ď” nu mai apar ca un pătrat. Și miniaturile din selectorul de modele urmează limba.
@@ -94,6 +110,13 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Editorul în alte limbi:** șablonul inițial apare în limba site-ului.
 - **Exemplu rezolvat:** ghidul spune că exemplul este inventat, iar socotelile sunt corecte.
 - **Pagini de sprijin:** jurnalul de modificări restrânge versiunile vechi, „Contact” indică mereu o cale care funcționează, iar „Pagina nu a fost găsită” duce la pagina principală și la ghiduri.
+- **Număr printre alte cuvinte:** dacă numărul de exemplu este în aceeași casetă de text cu alte cuvinte, acestea rămân la locul lor, iar numărul nu se mai tipărește peste ele.
+- **Cifre la un model gata făcut:** cine folosește galeria nu le mai vede ca obligatorii.
+- **Texte cu „0001”:** galeria explică ce trebuie schimbat când un text se confundă cu numărul biletului.
+- **Fișă de comandă pentru tipografie:** nu mai spune „doar negru” când biletele sunt color și se poate citi în rusă, greacă, chineză, japoneză și coreeană.
+- **Copii de siguranță:** și la trecerea dintre ani sunt înlocuite după 8 săptămâni.
+- **Tutorial:** toate subiectele rămân în pagină, așa că le găsește căutarea din browser.
+- **Videoclipuri:** cele care apăreau albe înainte de redare au acum o imagine de copertă.
 
 ## 3.104.0 — 2026-12-04
 

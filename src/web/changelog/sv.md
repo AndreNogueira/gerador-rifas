@@ -41,6 +41,13 @@
 - **Hur många lotter får plats på ett A4-ark:** guiden om antalet lotter har en tabell med flera storlekar.
 - **Canva och Word:** vanliga frågor förklarar hur man numrerar lotter gjorda i de programmen.
 - **Redigeraren i mobilen:** en lista väljer valfritt element på lotten, utan att du behöver träffa det med fingret på bilden.
+- **Mindre lotter:** välj 5, 8 eller 10 lotter per A4-ark i galleriet och se direkt hur många ark som går åt.
+- **Pris och tillstånd på lotten:** två valfria fält i galleriets designer. Tillståndsnumret skrivs ut med liten stil.
+- **Hur mycket ni får in:** skriv priset per lott och se summan, om ni säljer alla.
+- **Börja med en design:** tryck på en design på startsidan för att öppna generatorn med den redan vald.
+- **Lotteriets id-kod i QR-koden:** skiljer ert lotteri från andra med samma namn. Spara den för att kunna trycka om samma lotteri.
+- **Citera en kommentar:** när ni kommenterar kan ni låta oss citera den. Det är valfritt och avstängt från början.
+- **Lottmallar att skriva ut:** en ny sida med de 25 designerna efter tillfälle; var och en öffnar generatorn med designen redan vald.
 
 ### Förbättrat
 - **Handledning och Hjälp slogs samman** till ett enda avsnitt.
@@ -53,7 +60,7 @@
 - **Mer utförlig startsida**: landningssidan ("/") får ett avsnitt "så här fungerar det" i 3 steg, höjdpunkter (verifierbar dragning, serier och färger, 22 språk, inget konto eller vattenstämpel), användningsfall länkade till de riktiga guiderna (skolor, föreningar, klubbar, brandkårer, fester, kyrkor) och en sammanfattning av vanliga frågor, före den sista uppmaningen att skapa lotteriet.
 - **Startsida med bilder**: det numrerade arket, en vy av verktyget i varje steg och designer ur galleriet; kortare texter, gränsen på 30 000 nummer rätt angiven och en sista knapp som syns bra. Bilderna visas på det valda språket (även exempellotterna och bilden som syns när länken delas), och det finns en plats för att dela i sociala medier och lämna en kommentar.
 - **Inget Microsoft Clarity längre**: webbplatsen använder inte längre detta besöksanalysverktyg, som satte tredjepartscookies.
-- **Dragningens frö**: guider, hjälp och vanliga frågor rekommenderar nu drands offentliga slump i stället för lotteriet.
+- **Offentlig dragningskod**: guider, hjälp och vanliga frågor rekommenderar nu drands offentliga slump i stället för lotteriet.
 - **Sidorna visas snabbare:** sidhuvudet syns på under en sekund, även på långsamt nät, och sidorna hoppar inte längre när de laddas.
 - **Installerad app:** öppnar direkt i generatorn, på valt språk, och fungerar utan nät redan efter första besöket.
 - **Menyn ”Skapa” syns på bärbara datorer:** i sidhuvudet blir språket en jordglob med kod.
@@ -68,6 +75,15 @@
 - **Delning:** knappen i sidhuvudet skickar sidan du är på, och länkarna öppnas på ditt språk.
 - **Guider länkade till verktygen:** stegen leder till dragningen, redigeraren, kalkylatorn och de andra sidorna.
 - **Tillstånd i Portugal:** vanliga frågor säger att det söks hos kommunen (câmara municipal), med en länk till författningen.
+- **Fel intill fältet:** i ”Skapa” visas förklaringen under det som behöver rättas, och ”Skapa PDF:er” utan namn tar er direkt till fältet.
+- **Resultatet i sikte:** förloppet och de färdiga filerna hamnar direkt under ”Skapa PDF:er”, och skärmen tar er dit.
+- **Skriv ut i rätt storlek:** vid nedladdning påminner vi om att välja ”Verklig storlek” eller 100 %.
+- **Beställningsblad till tryckeriet:** det säger att numreringen redan finns i PDF-filen och har plats för perforeringen och blocken.
+- **Integritetspolicy:** den säger hur länge allt sparas, vad som finns kvar i säkerhetskopiorna och när dragningen ansluter till en extern tjänst.
+- **Fel i er webbläsare:** webbplatsen får veta att en sida har slutat fungera enbart genom tre koder, utan något som identifierar er.
+- **Dragningen förklarad:** sidan säger hur man drar, varför resultatet går att kontrollera och hur man utelämnar osålda lotter.
+- **Sammankopplade verktyg:** från prislistan, affischen, kalendern och kalkylatorn kommer man till generatorn, och kalkylatorn tar med antalet lotter.
+- **Webbläsarfältet:** på mobilen får det det valda temats färg.
 
 ### Åtgärdat
 - **Galleriets lotter på det valda språket**: ”Nr”, ”Namn:”, ”Tel.:” och exempeltexten kom alltid på portugisiska. Bokstäverna ”Đ”, ”Ď” och ”ď” skrivs inte längre ut som en ruta. Miniatyrerna i designväljaren följer också språket.
@@ -94,6 +110,13 @@
 - **Redigeraren på andra språk:** startmallen visas på webbplatsens språk.
 - **Löst exempel:** guiden säger att fallet är påhittat och uträkningarna stämmer.
 - **Stödsidor:** ändringsloggen fäller ihop äldre versioner, ”Kontakt” anger alltid en väg som fungerar, och ”Sidan hittades inte” leder till startsidan och guiderna.
+- **Nummer bland andra ord:** om exempelnumret står i samma textruta som andra ord ligger de kvar på sin plats, och numret skrivs inte längre över dem.
+- **Siffror med en färdig design:** den som använder galleriet ser dem inte längre som obligatoriska.
+- **Texter med ”0001”:** galleriet förklarar vad som ska ändras när en text kan förväxlas med lottnumret.
+- **Beställningsblad till tryckeriet:** det säger inte längre ”endast svart” när lotterna är i färg, och går att läsa på ryska, grekiska, kinesiska, japanska och koreanska.
+- **Säkerhetskopior:** även över årsskiftet ersätts de efter 8 veckor.
+- **Handledning:** alla ämnen ligger kvar på sidan, så webbläsarens sökning hittar dem.
+- **Videor:** de som såg vita ut före uppspelning har nu en omslagsbild.
 
 ## 3.104.0 — 2026-12-04
 
