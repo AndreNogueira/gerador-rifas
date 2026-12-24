@@ -10,7 +10,7 @@ from core.motor import ErroRifas
 from fastapi import APIRouter, Depends, Request
 
 from .modelos import ErroApi, GuardadoCampos, GuardadoCodigo, GuardadoObtido
-from .rotas import Servico, _reason, language, light, limitar_gravacoes, service
+from .rotas import Servico, base_indisponivel, language, light, limitar_gravacoes, service
 
 router = APIRouter(prefix="/api/guardados", tags=["guardados"])
 
@@ -31,8 +31,8 @@ async def create_code(campos: GuardadoCampos, request: Request, serv: Servico = 
         codigo = await asyncio.to_thread(serv.guardados_codigo.criar, nome, _opcoes(campos))
     except UnicodeEncodeError:
         raise                                                              # texto que nao e Unicode valido: 422 (ver app.py)
-    except Exception as e:  # noqa: BLE001 - a base de dados em baixo nao derruba o servidor
-        raise ErroApi(503, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
+    except Exception:  # noqa: BLE001 - a base de dados em baixo nao derruba o servidor
+        raise base_indisponivel(lg) from None
     return GuardadoCodigo(codigo=codigo)
 
 
@@ -41,8 +41,8 @@ async def get_code(codigo: str, serv: Servico = Depends(service), lg: str = Depe
     """(nome, opções) do código, ou 404 se não existe ou já passou o prazo (90 dias)."""
     try:
         resultado = await asyncio.to_thread(serv.guardados_codigo.obter, codigo)
-    except Exception as e:  # noqa: BLE001
-        raise ErroApi(503, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
+    except Exception:  # noqa: BLE001
+        raise base_indisponivel(lg) from None
     if resultado is None:
         raise ErroApi(404, i18n.traduzir("err_guardado_codigo_invalido", lg), "aviso")
     nome, opcoes = resultado

@@ -58,12 +58,12 @@ T = {
                "• „Nie udało się zapisać”: zamknij PDF, jeśli jest otwarty w innym programie.\n"
                "• Więcej cyfr niż w projekcie: rozmiar zmniejsza się automatycznie (ostrzeżenie w dzienniku).\n"
                "• Język i motyw (jasny/ciemny) zmienisz w menu; kolory podążają za Windows."),
-    'err_folha_varias': 'Na arkuszu można powielać tylko template z jednym losem.',
+    'err_folha_varias': 'Na arkuszu można powielać tylko szablon z jednym losem.',
     'err_rifa_grande': 'Los ({w} × {h} mm) nie mieści się na arkuszu {papel} z marginesami {margem} mm.\n\nWybierz większy papier, zmniejsz margines lub zaprojektuj mniejszy los.',
     'log_folha': 'Arkusz {papel}: losy na arkuszu: {n} (po {w} × {h} mm).',
     'aviso_muitas': '⚠ {n} losów na arkuszu: będą bardzo małe i trudne do wycięcia. Sprawdź rozmiar losu.',
-    'c1_ok_uma': '✔ Template z 1 losem · numer przykładowy {primeiro}',
-    'lay_info': 'Template ma jeden los: program wypełnia arkusz kopiami, tyloma, ile się zmieści.',
+    'c1_ok_uma': '✔ Szablon z 1 losem · numer przykładowy {primeiro}',
+    'lay_info': 'Szablon ma jeden los: program wypełnia arkusz kopiami, tyloma, ile się zmieści.',
     'lay_papel': 'Papier',
     'lay_margem': 'Margines (mm)',
     'lay_por_folha': 'Losów na arkuszu',
@@ -74,11 +74,11 @@ T = {
     'conf_muitas': 'Za chwilę powstanie {n} losów na arkuszu (po {w} × {h} mm). To bardzo dużo: będą małe i trudne do wycięcia.\n\nKontynuować?',
     'mi_video': 'Wideo-instrukcja',
     'video_falta': 'Nie znaleziono filmu ({nome}).',
-    'tut_t_uma': 'Jeden los w template',
+    'tut_t_uma': 'Jeden los w szablonie',
     'tut_b_uma': 'Nie trzeba projektować całego arkusza. W Canva utwórz stronę o rozmiarze jednego losu („Rozmiar niestandardowy”, np. 19 × 5,5 cm) i wpisz tylko jeden numer przykładowy, 0001 (na odcinku i na części głównej albo tylko w jednym miejscu).\n\nPo wybraniu tego PDF program widzi, że jest jeden los, i pokazuje „{papel}”, „{margem}” oraz „{porfolha}”: wypełnia arkusz kopiami losu, tyloma, ile się zmieści (obracając je o 90°, jeśli zmieści się więcej), i numeruje je po kolei. Podgląd pokazuje arkusz tak, jak zostanie wydrukowany.\n\n• Papier (A4, A3, A5, Letter, Legal) i margines (drukarki nie drukują do krawędzi) można zmienić.\n• Jeśli strona PDF jest większa niż los, program przycina narysowany obszar.\n• „{porfolha}” zaczyna od maksimum; można poprosić o mniej.\n• Jeśli mieści się dużo losów (więcej niż 24), program ostrzega: są małe i trudne do wycięcia.\n• Jeśli Twój PDF ma już kilka losów na stronie (0001, 0002, …), wszystko działa jak dotąd.',
     'tut_video': 'Wolisz film? Otwórz menu „{ajuda}” › „{video}”.',
     'limpar': 'Wyczyść wszystko',
-    'tut_limpar': 'Po zakończeniu „{limpar}” (lub menu „{ficheiro}” › „{limpar}”) czyści wszystko — template, cyfry, folder, nazwę, numery i podgląd — abyś mógł zacząć kolejną loterię.',
+    'tut_limpar': 'Po zakończeniu „{limpar}” (lub menu „{ficheiro}” › „{limpar}”) czyści wszystko — szablon, cyfry, folder, nazwę, numery i podgląd — abyś mógł zacząć kolejną loterię.',
 }
 
 # --- interface web (src/web)

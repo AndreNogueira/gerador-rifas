@@ -482,7 +482,7 @@ export function Admin() {
                 rotulo="Disco"
                 valor={`${sis.disco_usado_mb.toFixed(1)} MB`}
                 sub={`${Math.round(sis.disco_livre_mb)} MB livres`}
-                explica={`Os ficheiros das sessões (templates e PDFs gerados). Apagam-se ao fim de ${estado.limites.validade_min} minutos sem atividade.`}
+                explica={`Os ficheiros das sessões (modelos e PDFs gerados). Apagam-se ao fim de ${estado.limites.validade_min} minutos sem atividade.`}
               />
               <Numero
                 rotulo="Sessões ativas"

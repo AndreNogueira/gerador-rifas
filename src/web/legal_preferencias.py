@@ -13,7 +13,7 @@ from .legal_anuncios import trocar_primeira_frase
 
 TEXTOS: dict[str, dict[str, str]] = {
     "pt": {
-        "browser": "Guardamos no seu browser (armazenamento local) os últimos valores do formulário e os rascunhos do preçário, do cartaz, do calendário de atividades, das etiquetas e do editor de templates; ficam lá até os mudar ou até apagar os dados deste site no browser.",
+        "browser": "Guardamos no seu browser (armazenamento local) os últimos valores do formulário e os rascunhos do preçário, do cartaz, do calendário de atividades, das etiquetas e do editor de modelos; ficam lá até os mudar ou até apagar os dados deste site no browser.",
         "cookies": "As suas preferências (a língua, o tema visual e o modo claro ou escuro) ficam em cookies deste site no seu browser (rifas_lingua, rifas_visual e rifas_tema), mais um (rifas_aviso) que só lembra que já viu o aviso sobre eles. Guardam apenas o código do que escolheu (por exemplo «en» ou «escuro»), duram um ano e não servem para o identificar nem para seguimento. O nosso servidor só lê o da língua: quem abre a página inicial em português depois de ter escolhido outra língua é levado para essa. Escolher a opção automática apaga o cookie correspondente, e «Esquecer as minhas escolhas», no aviso, apaga-os todos.",
     },
     "en": {

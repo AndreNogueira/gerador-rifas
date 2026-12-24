@@ -58,12 +58,12 @@ T = {
                "• “Opslaan mislukt”: sluit de PDF als die in een ander programma openstaat.\n"
                "• Meer cijfers dan het ontwerp: de grootte wordt automatisch verkleind (melding in het logboek).\n"
                "• Taal en thema (licht/donker) wijzig je in de menu’s; de kleuren volgen Windows."),
-    'err_folha_varias': 'Alleen een template met één los kan op het vel worden herhaald.',
+    'err_folha_varias': 'Alleen een sjabloon met één los kan op het vel worden herhaald.',
     'err_rifa_grande': 'Het lot ({w} × {h} mm) past niet op een {papel}-vel met {margem} mm marge.\n\nKies groter papier, verklein de marge of ontwerp een kleiner lot.',
     'log_folha': '{papel}-vel: {n} {n:lot|loten} per vel (elk {w} × {h} mm).',
     'aviso_muitas': '⚠ {n} loten per vel: ze worden erg klein en lastig uit te knippen. Controleer het formaat van het lot.',
-    'c1_ok_uma': '✔ Template met 1 lot · voorbeeldnummer {primeiro}',
-    'lay_info': 'De template heeft één lot: het programma vult het vel met kopieën, zoveel als er passen.',
+    'c1_ok_uma': '✔ Sjabloon met 1 lot · voorbeeldnummer {primeiro}',
+    'lay_info': 'Het sjabloon heeft één lot: het programma vult het vel met kopieën, zoveel als er passen.',
     'lay_papel': 'Papier',
     'lay_margem': 'Marge (mm)',
     'lay_por_folha': 'Loten per vel',
@@ -74,11 +74,11 @@ T = {
     'conf_muitas': 'U gaat {n} loten per vel maken (elk {w} × {h} mm). Dat is veel: ze worden klein en lastig uit te knippen.\n\nDoorgaan?',
     'mi_video': 'Videohandleiding',
     'video_falta': 'Ik kon de video niet vinden ({nome}).',
-    'tut_t_uma': 'Eén los in de template',
+    'tut_t_uma': 'Eén los in het sjabloon',
     'tut_b_uma': 'U hoeft niet het hele vel te ontwerpen. Maak in Canva een pagina met het formaat van één lot (‘Aangepast formaat’, bijvoorbeeld 19 × 5,5 cm) en schrijf slechts één voorbeeldnummer, 0001 (op de strook en op het hoofddeel, of op één plek).\n\nAls u die pdf kiest, ziet het programma dat er één lot is en toont ‘{papel}’, ‘{margem}’ en ‘{porfolha}’: het vult het vel met kopieën van het lot, zoveel als er passen (90° gedraaid als er dan meer passen), en nummert ze op volgorde. Het voorbeeld toont het vel zoals het wordt afgedrukt.\n\n• Het papier (A4, A3, A5, Letter, Legal) en de marge (printers printen niet tot de rand) kunnen worden gewijzigd.\n• Is de pdf-pagina groter dan het lot, dan snijdt het programma het getekende gebied bij.\n• ‘{porfolha}’ begint bij het maximum; u kunt minder vragen.\n• Passen er veel loten (meer dan 24), dan waarschuwt het programma: ze zijn klein en lastig uit te knippen.\n• Heeft uw pdf al meerdere loten per pagina (0001, 0002, …), dan werkt alles zoals voorheen.',
     'tut_video': 'Liever een video? Open het menu ‘{ajuda}’ › ‘{video}’.',
     'limpar': 'Alles wissen',
-    'tut_limpar': 'Als alles klaar is, zet ‘{limpar}’ (of menu ‘{ficheiro}’ › ‘{limpar}’) alles terug — template, cijfers, map, naam, nummers en voorbeeld — zodat u een nieuwe loterij kunt beginnen.',
+    'tut_limpar': 'Als alles klaar is, zet ‘{limpar}’ (of menu ‘{ficheiro}’ › ‘{limpar}’) alles terug — sjabloon, cijfers, map, naam, nummers en voorbeeld — zodat u een nieuwe loterij kunt beginnen.',
 }
 
 # --- interface web (src/web)

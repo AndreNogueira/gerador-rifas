@@ -67,7 +67,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
       "Cada bilhete tem a rifa e o talão lado a lado, com o mesmo número nos dois: o talão fica com quem vende e a rifa com quem compra. O gerador arruma vários bilhetes por folha, mostra a folha antes de gerar e, se quiser, acrescenta marcas de corte para a guilhotina ou a tesoura. Os números seguem a ordem que escolher e o PDF sai pronto para a impressora de casa ou para a gráfica.",
     web_modelos_passo1: "Carregue no desenho de que gostar: o gerador abre com ele já escolhido.",
     web_modelos_passo2:
-      "Escreva o nome da rifa, quem organiza, os prémios e a data, e carregue em «Usar este template».",
+      "Escreva o nome da rifa, quem organiza, os prémios e a data, e carregue em «Usar este desenho».",
     web_modelos_passo3: "Diga até que número quer, dê um nome aos ficheiros, gere e descarregue o PDF.",
     web_modelos_canva: "Já tenho um modelo feito no Canva. Posso usá-lo?",
     web_modelos_canva_r:
@@ -146,7 +146,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_logo_tamanho: "Tamanho do logótipo",
     web_logo_remover: "Remover logótipo",
     web_galeria: "Não tem modelo? Escolha um desenho pronto",
-    web_galeria_usar: "Usar este template",
+    web_galeria_usar: "Usar este desenho",
     web_galeria_tamanho: "Bilhetes por folha A4",
     resumo_unico_papel:
       "{qtd} {qtd:número|números} · 1 PDF com {paginas} {paginas:folha|folhas} de papel {papel}",
@@ -385,6 +385,10 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_bug_passos: "Como repetir o problema (opcional)",
     web_bug_tecnica: "Juntar informação técnica (versão, língua, navegador e ecrã)",
     web_servidor_cheio: "O site está cheio de momento. Tente de novo daqui a uns minutos.",
+    web_base_indisponivel:
+      "Neste momento não é possível guardar nem abrir ligações e códigos. Tente de novo daqui a pouco.",
+    web_motor_interrompido: "o motor foi interrompido (memória insuficiente?)",
+    web_motor_tempo: "tempo excedido ({n} min)",
     web_bug_aviso:
       "O que escrever fica público na Internet (GitHub), visível para qualquer pessoa. Não escreva dados pessoais nem palavras-passe; o seu endereço IP não é enviado.",
     web_bug_abrir: "Abrir",
@@ -405,7 +409,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_partilhar: "Partilhar",
     web_partilhar_texto: "Gerador de Rifas: bilhetes de rifa numerados em PDF, grátis e sem registo.",
     web_partilhar_chamada: "Gostou? Partilhe com quem também faz rifas.",
-    web_editor: "Editor de templates",
+    web_editor: "Editor de modelos",
     web_editor_desfazer: "Desfazer",
     web_editor_refazer: "Refazer",
     web_editor_duplicar: "Duplicar",
@@ -468,17 +472,17 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     tut_titulo: "Tutorial",
     mi_video: "Vídeo tutorial",
     mi_sobre: "Acerca de…",
-    c1_titulo: "Template (PDF)",
+    c1_titulo: "Modelo do bilhete (PDF)",
     c1_placeholder: "PDF do Canva",
-    c1_vazio: "Escolha o PDF do template.",
+    c1_vazio: "Escolha o PDF do modelo.",
     web_c1_vazio: "Carregue o PDF do seu modelo ou escolha um desenho pronto.",
-    c1_analisar: "A analisar o template…",
-    c2_titulo: "Algarismos (obrigatório)",
-    c2_titulo_sem_obrigatorio: "Algarismos",
+    c1_analisar: "A analisar o modelo…",
+    c2_titulo: "Letra dos números (0 a 9)",
+    c2_titulo_sem_obrigatorio: "Letra dos números (0 a 9)",
     web_c2_galeria: "Se escolher um desenho pronto, este passo fica feito sozinho.",
     c2_placeholder: "PDF, PNG ou JPG",
     c2_analisar: "A analisar os algarismos…",
-    c2_precisa: "✖ Escolha um ficheiro com os algarismos 0–9, na mesma letra dos números do template.",
+    c2_precisa: "✖ Escolha um ficheiro com os algarismos 0–9, na mesma letra dos números do modelo.",
     c2_ajuda: "Como criar este ficheiro?",
     c3_titulo: "Números",
     c4_titulo: "Destino",
@@ -498,8 +502,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     lay_por_folha: "Rifas por folha",
     previa: "Pré-visualizar",
     previa_titulo: "Pré-visualização",
-    previa_vazio: "Escolha o template.",
-    template_titulo: "Template",
+    previa_vazio: "Escolha o modelo.",
+    template_titulo: "Modelo",
     gerar: "Gerar PDFs",
     cancelar: "Cancelar",
     limpar: "Limpar tudo",
@@ -586,12 +590,12 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_guardados_indisponivel: "Não foi possível guardar neste navegador.",
     web_guardados_guardado: "Guardado.",
     web_guardados_sem_ficheiros:
-      "Este guardado não tinha template nem algarismos além das opções: escolha-os de novo.",
+      "Este guardado não tinha modelo nem algarismos além das opções: escolha-os de novo.",
     web_guardados_confirmar_apagar: "Apagar «{nome}»? Isto não se pode desfazer.",
     web_guardados_codigo_gerado:
-      "O seu código: {codigo}. Ainda precisa de voltar a carregar o template e os algarismos no outro aparelho.",
+      "O seu código: {codigo}. Ainda precisa de voltar a carregar o modelo e os algarismos no outro aparelho.",
     web_guardados_codigo_usado:
-      "Opções de «{nome}» repostas. Ainda precisa de carregar o template e os algarismos.",
+      "Opções de «{nome}» repostas. Ainda precisa de carregar o modelo e os algarismos.",
   },
   en: {
     web_changelog_sub: "What changed, version by version.",
@@ -957,11 +961,11 @@ export class ServidorFalso {
     if (url === "/api/tutorial")
       return this.responder({
         topicos: [
-          { menu: "1   Template", titulo: "Template (PDF)", texto: "Escolha o template.", imagens: [] },
+          { menu: "1   Modelo", titulo: "Modelo do bilhete (PDF)", texto: "Escolha o modelo.", imagens: [] },
           {
-            menu: "Galeria de templates",
-            titulo: "Galeria de templates",
-            texto: "Sem template do Canva? Escolha um desenho.",
+            menu: "Galeria de desenhos",
+            titulo: "Galeria de desenhos",
+            texto: "Sem modelo do Canva? Escolha um desenho.",
             imagens: [],
             video: "/videos/web_galeria_pt.mp4",
           },

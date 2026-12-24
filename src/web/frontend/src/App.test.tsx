@@ -1,10 +1,10 @@
 import { cleanup, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { App } from "./App";
 import type { Sessao, Trabalho } from "./api";
 import { ProvedorI18n } from "./i18n";
-import { ServidorFalso } from "./servidor-falso";
+import { ServidorFalso, TEXTOS } from "./servidor-falso";
 
 let servidor: ServidorFalso;
 
@@ -200,20 +200,27 @@ describe("carregar ficheiros", () => {
     expect(t("upload-algarismos")).toHaveAttribute("aria-label", expect.stringContaining("PNG"));
     await carregarTemplateEAlgarismos();
     expect(servidor.chamadas("PUT", /template$/)[0]?.nome).toBe("Rifa Natal.pdf");
-    expect(t("titulo-visor")).toHaveTextContent("Template");
+    expect(t("titulo-visor")).toHaveTextContent("Modelo");
     expect(t("visor")).toHaveAttribute("src", "/api/sessoes/sessao1/modelo.pdf#view=FitH");
     expect(t("previa")).toBeEnabled();
     expect(t("gerar")).toBeEnabled();
   });
 
   it("o título do passo 2 só diz «(obrigatório)» enquanto o campo está vazio", async () => {
+    // em pt os dois títulos são iguais (#280); distinguem-se aqui para se ver qual dos dois o cartão usa
+    const pt = TEXTOS.pt as Record<string, string>;
+    const original = pt.c2_titulo as string;
+    pt.c2_titulo = "Letra dos números (obrigatório)";
+    onTestFinished(() => {
+      pt.c2_titulo = original;
+    });
     abrir();
     await screen.findByRole("heading", { name: "Gerador de Rifas" });
     await waitFor(() => expect(t("upload-template")).toBeInTheDocument());
-    expect(screen.getByRole("region", { name: "Algarismos (obrigatório)" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Letra dos números (obrigatório)" })).toBeInTheDocument();
     await carregarTemplateEAlgarismos();
-    expect(screen.queryByRole("region", { name: "Algarismos (obrigatório)" })).not.toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "Algarismos" })).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Letra dos números (obrigatório)" })).not.toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Letra dos números (0 a 9)" })).toBeInTheDocument();
   });
 
   it("B11.3: o 1.º passo mostra o aviso da licença, sem guardar nenhuma resposta", async () => {

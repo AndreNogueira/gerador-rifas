@@ -2,6 +2,7 @@
 import pytest
 
 pytest.importorskip("fastapi", reason="a webapp precisa do grupo `web` (uv sync)")
+from core import i18n
 from fastapi.testclient import TestClient
 from web import guardados_codigo
 from web.app import criar_app
@@ -130,3 +131,22 @@ def test_o_guardado_tem_todas_as_opcoes_do_formulario():
     nomes = {"nome": "nome_saida", "max_ficheiro": "por_ficheiro"}
     formulario = {nomes.get(c, c) for c in Campos.model_fields}
     assert formulario == set(guardados.OPCOES + guardados.OPCOES_RECENTES) == set(GuardadoCampos.model_fields) - {"nome"}
+
+
+# ------------------------------------------------------------------ a base de dados em baixo (#421)
+FALHA_BD = "connection to server at base.exemplo.invalid failed: a frase que nunca se mostra"
+
+
+def test_com_a_base_em_baixo_a_mensagem_e_da_base_na_lingua_do_pedido(cliente, monkeypatch, capfd):
+    def falha(*_a, **_k):
+        raise RuntimeError(FALHA_BD)
+
+    serv = cliente.app.state.servico
+    monkeypatch.setattr(serv.guardados_codigo, "criar", falha)
+    monkeypatch.setattr(serv.guardados_codigo, "obter", falha)
+    for lg in i18n.LINGUAS:
+        for r in (cliente.post("/api/guardados/codigo", json=_campos(), headers={"X-Lingua": lg}),
+                  cliente.get("/api/guardados/codigo/abcdefghijkl", headers={"X-Lingua": lg})):
+            assert r.status_code == 503 and r.json()["detail"] == i18n.traduzir("web_base_indisponivel", lg)
+    serv.metricas.descarregar(tudo=True)
+    assert "exemplo.invalid" not in str(serv.metricas._consultar("SELECT * FROM eventos")) + str(serv.obs.livro()) + "".join(capfd.readouterr())

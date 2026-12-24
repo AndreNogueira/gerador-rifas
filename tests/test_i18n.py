@@ -23,7 +23,7 @@ def test_linguas_e_ordem():
 
 def test_todas_as_linguas_tem_285_chaves_iguais_ao_portugues():
     ref = TEXTOS["pt"]
-    assert len(ref) == 816                  # issue #423: +1, web_calendario_semana_cheia; issue #424: +1, web_calc_dividir; issue #337: +1, web_rodape_info; issue #371: +10, *_cartela_* (cartela de 100 numeros); onda 3E: +38 (modelos-de-rifa, texto do sorteio, ligacoes entre ferramentas); issues #274, #278, #307 e #369: +5 (/criar); issue #309: +7, web_ficha_* (numeracao, picotado e blocos); issues #382, #355 e #346: +12 (privacidade, citar um comentario, erros no browser); issue #383: +5, web_qr_id_* e err_qr_id (identificador da rifa); issue #368: +2, web_galeria_tamanho/err_galeria_nao_cabe; issue #370: +2, web_galeria_autorizacao/web_galeria_autorizacao_dica; issue #350: +1, err_galeria_numero; #349: +2, web_sobre_donativos/web_sobre_publicidade; issue #352: +2, web_sorteio_partilhar/web_sorteio_partilhar_texto; issue #336: +6, web_editor_ex_* (o modelo inicial do editor, que vai para o PDF); issue #287: +1, web_editor_elementos (lista dos elementos do editor); issue #299: +3, web_partilha_guardado/voltar/ficar (o rascunho que uma ligação partilhada substitui); issue #300: +1, web_confirmar_apagar (janela de «Recomeçar» e «Limpar tudo»); issue #285: +1, err_precario_preco (preço inválido junto ao campo); issue #319: +2, web_guia_por/web_guia_atualizado (autoria e data visíveis nos guias); issue #297: +1, web_tentar_de_novo; issue #329: +1, web_calc_valor_invalido (calculadora de rentabilidade); issue #276: +5, web_galeria_exemplo_*/web_cartaz_exemplo_*; issue #359: +1, err_cartaz_titulo; web_servidor_cheio: +1; docs/PLANO_GUARDADOS.md: +23, err_guardado_*/web_guardados_*/tut_f_guardados_* — "os meus guardados" (guardar e repor template, algarismos e opções com nome, sem contas); falta a janela da app Windows (core/guardados_armazem.py já tem a lógica), decisão do dono 2026-12-22; issue #247 (imagens da landing): +10, web_lp_img_folha/web_lp_galeria_titulo|_texto|_cta/web_lp_caso_*; issue #242: +1, web_api_texto — texto da página /api (promove a API pública v1 já existente); issues #223/#228: +25, web_lp_ver_como/web_lp_como_*/web_lp_passo[1-3]_*/web_lp_destaques_*/web_lp_destaque_linguas_*/web_lp_destaque_semconta_*/web_lp_destaque_sorteio_*/web_lp_destaque_series_*/web_lp_casos_*/web_lp_ver_guia/web_lp_faq_ver_todas/web_lp_cta_final_* — secções novas da landing (como funciona, destaques, casos de uso, faq, cta final); issue #238: +2, web_sessao_a_expirar/web_sessao_continuar — aviso de sessão perto de expirar por inatividade, só em "/criar"; 150 da app + 11 web (web_*) + 316 em web_extra.py + 66 em textos_novos.py e tutoriais.py (B5b: +3, web_lp_*; B5c: +8, web_menu_*/web_brevemente; B6: +3, web_cookies_*; B7: +31, err_calendario_*/web_calendario_*/tut_f_calendario_*; B8: +15, err_numeradas_*/web_numeradas_*/tut_f_numeradas_*; B9: +2, web_blog_canal/web_blog_video_abrir; B10: +28, err_cartaz_*/web_cartaz_*/web_precario_logo_cabecalho/tut_f_cartaz_*/win_cartaz_guardar/win_cartaz_abrir — imagem de fundo própria e janela Windows, decisão do dono 2026-12-18; B11.2: +2, resumo_unico_papel/resumo_varios_papel — estimativa de folhas de papel no resumo antes de gerar; B11.8: +1, web_sorteio_ler_voz — ler o número sorteado em voz alta, Web Speech API; B11.3: +1, web_aviso_licenca — checklist da licença no 1.º passo do gerador; B11.4: +14, err_cartao_*/web_cartao_*/tut_f_vencedor_* — cartão do vencedor, dentro da página do sorteio; B11.6: +12, web_ficha_* — ficha de encomenda para a gráfica, no passo «Números» do gerador; falta o tópico do tutorial, o seu vídeo — bloqueado pela issue #208 em e2e/videos.spec.ts — e a paridade Windows, decisão do dono 2026-12-19; B11.7: +12, web_msg_comprador_*/tut_f_whatsapp_* — mensagem pronta para WhatsApp a um comprador, no passo «Números»; falta a paridade Windows, decisão do dono 2026-12-19; B11.1: +11, web_reconciliar_*/tut_f_reconciliar_* — reconciliação de vendas em numerário, 2.ª secção da página `/calculadora-de-rifa`; falta a paridade Windows, decisão do dono 2026-12-19; B11.5: +6, web_sorteio_premio_*/tut_f_premios_* — vários prémios independentes, cada um com a sua semente, na página do sorteio; falta a paridade Windows, decisão do dono 2026-12-19; calendário — manhã/tarde e dias que não contam: +4, web_calendario_hora_exata/web_calendario_manha/web_calendario_tarde/web_calendario_nao_conta — atividades com período do dia em vez de hora exata, e dias (feriados/interrupções) que ficam em branco; falta a paridade Windows, decisão do dono 2026-12-19; crescimento: +1, web_qr_promocao — ligação ao site na página de verificação do QR; crescimento: +3, web_assinatura/tut_f_assinatura_t/tut_f_assinatura_b — caixa «mostrar o endereço do gerador no rodapé do bilhete», desligada por omissão; falta a paridade Windows, decisão do dono 2026-12-21)
+    assert len(ref) == 819                  # issue #421: +3, web_base_indisponivel e web_motor_*; issue #423: +1, web_calendario_semana_cheia; issue #424: +1, web_calc_dividir; issue #337: +1, web_rodape_info; issue #371: +10, *_cartela_* (cartela de 100 numeros); onda 3E: +38 (modelos-de-rifa, texto do sorteio, ligacoes entre ferramentas); issues #274, #278, #307 e #369: +5 (/criar); issue #309: +7, web_ficha_* (numeracao, picotado e blocos); issues #382, #355 e #346: +12 (privacidade, citar um comentario, erros no browser); issue #383: +5, web_qr_id_* e err_qr_id (identificador da rifa); issue #368: +2, web_galeria_tamanho/err_galeria_nao_cabe; issue #370: +2, web_galeria_autorizacao/web_galeria_autorizacao_dica; issue #350: +1, err_galeria_numero; #349: +2, web_sobre_donativos/web_sobre_publicidade; issue #352: +2, web_sorteio_partilhar/web_sorteio_partilhar_texto; issue #336: +6, web_editor_ex_* (o modelo inicial do editor, que vai para o PDF); issue #287: +1, web_editor_elementos (lista dos elementos do editor); issue #299: +3, web_partilha_guardado/voltar/ficar (o rascunho que uma ligação partilhada substitui); issue #300: +1, web_confirmar_apagar (janela de «Recomeçar» e «Limpar tudo»); issue #285: +1, err_precario_preco (preço inválido junto ao campo); issue #319: +2, web_guia_por/web_guia_atualizado (autoria e data visíveis nos guias); issue #297: +1, web_tentar_de_novo; issue #329: +1, web_calc_valor_invalido (calculadora de rentabilidade); issue #276: +5, web_galeria_exemplo_*/web_cartaz_exemplo_*; issue #359: +1, err_cartaz_titulo; web_servidor_cheio: +1; docs/PLANO_GUARDADOS.md: +23, err_guardado_*/web_guardados_*/tut_f_guardados_* — "os meus guardados" (guardar e repor template, algarismos e opções com nome, sem contas); falta a janela da app Windows (core/guardados_armazem.py já tem a lógica), decisão do dono 2026-12-22; issue #247 (imagens da landing): +10, web_lp_img_folha/web_lp_galeria_titulo|_texto|_cta/web_lp_caso_*; issue #242: +1, web_api_texto — texto da página /api (promove a API pública v1 já existente); issues #223/#228: +25, web_lp_ver_como/web_lp_como_*/web_lp_passo[1-3]_*/web_lp_destaques_*/web_lp_destaque_linguas_*/web_lp_destaque_semconta_*/web_lp_destaque_sorteio_*/web_lp_destaque_series_*/web_lp_casos_*/web_lp_ver_guia/web_lp_faq_ver_todas/web_lp_cta_final_* — secções novas da landing (como funciona, destaques, casos de uso, faq, cta final); issue #238: +2, web_sessao_a_expirar/web_sessao_continuar — aviso de sessão perto de expirar por inatividade, só em "/criar"; 150 da app + 11 web (web_*) + 316 em web_extra.py + 66 em textos_novos.py e tutoriais.py (B5b: +3, web_lp_*; B5c: +8, web_menu_*/web_brevemente; B6: +3, web_cookies_*; B7: +31, err_calendario_*/web_calendario_*/tut_f_calendario_*; B8: +15, err_numeradas_*/web_numeradas_*/tut_f_numeradas_*; B9: +2, web_blog_canal/web_blog_video_abrir; B10: +28, err_cartaz_*/web_cartaz_*/web_precario_logo_cabecalho/tut_f_cartaz_*/win_cartaz_guardar/win_cartaz_abrir — imagem de fundo própria e janela Windows, decisão do dono 2026-12-18; B11.2: +2, resumo_unico_papel/resumo_varios_papel — estimativa de folhas de papel no resumo antes de gerar; B11.8: +1, web_sorteio_ler_voz — ler o número sorteado em voz alta, Web Speech API; B11.3: +1, web_aviso_licenca — checklist da licença no 1.º passo do gerador; B11.4: +14, err_cartao_*/web_cartao_*/tut_f_vencedor_* — cartão do vencedor, dentro da página do sorteio; B11.6: +12, web_ficha_* — ficha de encomenda para a gráfica, no passo «Números» do gerador; falta o tópico do tutorial, o seu vídeo — bloqueado pela issue #208 em e2e/videos.spec.ts — e a paridade Windows, decisão do dono 2026-12-19; B11.7: +12, web_msg_comprador_*/tut_f_whatsapp_* — mensagem pronta para WhatsApp a um comprador, no passo «Números»; falta a paridade Windows, decisão do dono 2026-12-19; B11.1: +11, web_reconciliar_*/tut_f_reconciliar_* — reconciliação de vendas em numerário, 2.ª secção da página `/calculadora-de-rifa`; falta a paridade Windows, decisão do dono 2026-12-19; B11.5: +6, web_sorteio_premio_*/tut_f_premios_* — vários prémios independentes, cada um com a sua semente, na página do sorteio; falta a paridade Windows, decisão do dono 2026-12-19; calendário — manhã/tarde e dias que não contam: +4, web_calendario_hora_exata/web_calendario_manha/web_calendario_tarde/web_calendario_nao_conta — atividades com período do dia em vez de hora exata, e dias (feriados/interrupções) que ficam em branco; falta a paridade Windows, decisão do dono 2026-12-19; crescimento: +1, web_qr_promocao — ligação ao site na página de verificação do QR; crescimento: +3, web_assinatura/tut_f_assinatura_t/tut_f_assinatura_b — caixa «mostrar o endereço do gerador no rodapé do bilhete», desligada por omissão; falta a paridade Windows, decisão do dono 2026-12-21)
     for lg, textos in TEXTOS.items():
         assert textos.keys() == ref.keys(), lg
 
@@ -188,3 +188,55 @@ def test_pt_br_vem_do_pt_pelo_glossario_e_as_chaves_sao_as_mesmas():
     pt, br = TEXTOS["pt"], TEXTOS["pt-br"]
     mudadas = [k for k in pt if pt[k] != br[k]]
     assert len(mudadas) > 50 and all(isinstance(br[k], str) for k in br)
+
+
+# #280: em português o ficheiro da pessoa chama-se «modelo» (e os da galeria «desenhos»), nunca «template». A única exceção é a entrada do
+# glossário «Modelo (ou template)», para quem procura a palavra inglesa.
+_EXCECOES_TEMPLATE = ("Modelo (ou template)",)
+_TEMPLATE = re.compile(r"(?<![\w{/.-])templat", re.I)   # não apanha {parâmetros}, nomes de chaves nem endereços
+
+
+def _folhas(o):
+    if isinstance(o, str):
+        yield o
+    elif isinstance(o, dict):
+        for v in o.values():
+            yield from _folhas(v)
+    elif isinstance(o, (list, tuple)):
+        for v in o:
+            yield from _folhas(v)
+
+
+def _com_template(textos):
+    achados = []
+    for origem, texto in textos:
+        for e in _EXCECOES_TEMPLATE:
+            texto = texto.replace(e, "")
+        achados += [(origem, texto[max(0, m.start() - 40):m.end() + 40]) for m in _TEMPLATE.finditer(texto)]
+    return achados
+
+
+@pytest.mark.parametrize("lg", ["pt", "pt-br"])
+def test_em_portugues_diz_se_modelo_e_nunca_template(lg):
+    from core import tutorial
+    from web import faq, glossario, guias, legal_partilhas, legal_preferencias, seo, textos_legais
+
+    textos = [(f"interface {k}", v) for k, v in i18n.TEXTOS[lg].items()]
+    textos += [("faq", t) for t in _folhas(faq.perguntas(lg))]
+    textos += [("glossário", t) for t in _folhas(glossario.dados(lg))]
+    textos += [(f"guia {n}", t) for n in guias.NOMES for t in _folhas(guias.DADOS[n][lg])]
+    textos += [(f"legal {n}", t) for n in textos_legais.NOMES for t in _folhas(textos_legais.pagina(n, lg))]
+    textos += [(m.__name__, t) for m in (legal_partilhas, legal_preferencias) for t in _folhas(m.TEXTOS[lg])]
+    with i18n.com_lingua(lg):
+        textos += [(f"tutorial {p}", t) for p in tutorial.PLATAFORMAS for t in _folhas(tutorial.lista_de_topicos(p))]
+    # as páginas como o servidor as entrega (título, descrição, dados estruturados e corpo); o registo de alterações é história
+    casca = '<html lang="pt"><head><!--seo:cabecalho--></head><body><div id="raiz"><!--seo:corpo--></div></body></html>'
+    textos += [(f"página {p.caminho}", seo.renderizar(casca, p, "https://exemplo.pt", lg))
+               for p in seo.ROTAS.values() if p.caminho not in ("/changelog", "/novidades")]
+    assert not _com_template(textos), _com_template(textos)[:10]
+
+
+@pytest.mark.parametrize("lg", ["es", "fr", "it", "nl", "pl"])
+def test_a_interface_nao_deixa_template_perdido(lg):
+    achados = _com_template((k, v) for k, v in i18n.TEXTOS[lg].items())
+    assert not achados, achados

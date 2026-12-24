@@ -58,12 +58,12 @@ T = {
                "• «No pude guardar»: cierre el PDF si está abierto en otro programa.\n"
                "• Más dígitos que el diseño: el tamaño se reduce automáticamente (aviso en el registro).\n"
                "• Puede cambiar el idioma y el tema (claro/oscuro) en los menús; los colores siguen a Windows."),
-    'err_folha_varias': 'Solo se puede repetir en la hoja un template con un único boleto.',
+    'err_folha_varias': 'Solo se puede repetir en la hoja una plantilla con un único boleto.',
     'err_rifa_grande': 'El boleto ({w} × {h} mm) no cabe en una hoja {papel} con márgenes de {margem} mm.\n\nElija un papel más grande, reduzca el margen o diseñe un boleto más pequeño.',
     'log_folha': 'Hoja {papel}: {n} {n:boleto|boletos} por hoja ({w} × {h} mm cada uno).',
     'aviso_muitas': '⚠ {n} boletos por hoja: quedan muy pequeños y difíciles de recortar. Revise el tamaño del boleto.',
-    'c1_ok_uma': '✔ Template con 1 boleto · número de ejemplo {primeiro}',
-    'lay_info': 'El template tiene un solo boleto: el programa llena la hoja con copias, todas las que quepan.',
+    'c1_ok_uma': '✔ Plantilla con 1 boleto · número de ejemplo {primeiro}',
+    'lay_info': 'La plantilla tiene un solo boleto: el programa llena la hoja con copias, todas las que quepan.',
     'lay_papel': 'Papel',
     'lay_margem': 'Margen (mm)',
     'lay_por_folha': 'Boletos por hoja',
@@ -74,11 +74,11 @@ T = {
     'conf_muitas': 'Va a generar {n} boletos por hoja ({w} × {h} mm cada uno). Es un valor muy alto: quedan pequeños y difíciles de recortar.\n\n¿Continuar?',
     'mi_video': 'Vídeo tutorial',
     'video_falta': 'No encontré el vídeo ({nome}).',
-    'tut_t_uma': 'Un solo boleto en el template',
+    'tut_t_uma': 'Un solo boleto en la plantilla',
     'tut_b_uma': 'No hace falta diseñar toda la hoja. En Canva, cree una página del tamaño de un boleto («Tamaño personalizado», por ejemplo 19 × 5,5 cm) y escriba un solo número de ejemplo, 0001 (en la matriz y en la parte principal, o solo en un sitio).\n\nAl elegir ese PDF, el programa ve que hay un solo boleto y muestra «{papel}», «{margem}» y «{porfolha}»: llena la hoja con copias del boleto, todas las que quepan (las gira 90° si así caben más), y las numera en orden. La vista previa muestra la hoja tal como saldrá.\n\n• Se pueden cambiar el papel (A4, A3, A5, Letter, Legal) y el margen (las impresoras no imprimen hasta el borde).\n• Si la página del PDF es mayor que el boleto, el programa recorta la zona dibujada.\n• «{porfolha}» empieza en el máximo; puede pedir menos.\n• Si caben muchos boletos (más de 24), el programa avisa: quedan pequeños y difíciles de recortar.\n• Si su PDF ya tiene varios boletos por página (0001, 0002, …), todo funciona como antes.',
     'tut_video': '¿Prefiere verlo en vídeo? Abra el menú «{ajuda}» › «{video}».',
     'limpar': 'Limpiar todo',
-    'tut_limpar': 'Al terminar, «{limpar}» (o menú «{ficheiro}» › «{limpar}») lo deja todo limpio — template, dígitos, carpeta, nombre, números y vista previa — para empezar otra rifa.',
+    'tut_limpar': 'Al terminar, «{limpar}» (o menú «{ficheiro}» › «{limpar}») lo deja todo limpio — plantilla, dígitos, carpeta, nombre, números y vista previa — para empezar otra rifa.',
 }
 
 # --- interface web (src/web)

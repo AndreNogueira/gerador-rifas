@@ -51,11 +51,11 @@ FONTES = Path(os.environ.get("RIFAS_FONTES") or Path(os.environ.get("WINDIR", r"
 TEXTOS = {
     "pt": {
         "titulo": "Gerador de Rifas", "sub": "Tutorial em vídeo",
-        "passos": ["Template", "Algarismos", "Números", "Pasta e nome", "Pré-visualizar", "Gerar", "Só uma rifa?"],
-        "t": ["Escolha o template", "Escolha os algarismos 0–9", "Diga que números quer", "Pasta e nome dos ficheiros",
-              "Pré-visualizar", "Gerar", "O template só tem uma rifa?"],
+        "passos": ["Modelo", "Algarismos", "Números", "Pasta e nome", "Pré-visualizar", "Gerar", "Só uma rifa?"],
+        "t": ["Escolha o modelo", "Escolha os algarismos 0–9", "Diga que números quer", "Pasta e nome dos ficheiros",
+              "Pré-visualizar", "Gerar", "O modelo só tem uma rifa?"],
         "d": ["O PDF do Canva, com os números de exemplo 0001, 0002, 0003…",
-              "Um ficheiro com 0123456789 na mesma letra do template (PDF, PNG ou JPG).",
+              "Um ficheiro com 0123456789 na mesma letra do modelo (PDF, PNG ou JPG).",
               "Por exemplo de 1 a 300, em PDFs de 100 números cada um.",
               "Escolha a pasta e escreva o nome. O programa nunca escolhe o nome por si.",
               "Confira a letra, o tamanho e a posição dos números antes de gerar tudo.",

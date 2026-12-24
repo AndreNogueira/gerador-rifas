@@ -34,6 +34,8 @@ def texto_de_erro(r: tuple, lg: str) -> str:
         return i18n.traduzir(r[1], lg, **r[2])
     if r[0] == "cancelado":
         return i18n.traduzir("cancelado", lg)
+    if r[0] == "motor":                                         # passou do tempo ou morreu (`rotas._falha_do_motor`): traduz-se aqui, na lingua de quem le
+        return i18n.traduzir("erro_inesperado", lg, erro=i18n.traduzir(r[2], lg, **r[3]))
     return i18n.traduzir("erro_inesperado", lg, erro=r[1])      # um texto nosso ou o codigo da falha, nunca a mensagem da excecao
 
 
@@ -53,7 +55,7 @@ class Geracao:
     feitas: int = 0
     total: int = 0
     registo: list = field(default_factory=list)       # [{chave, params, texto}]
-    erro: tuple | None = None      # com «falhou»: ("erro", chave, params) | ("exc", texto) | ("exc", id, classe)
+    erro: tuple | None = None      # com «falhou»: ("erro", chave, params) | ("motor", etiqueta, chave, params) | ("exc", id, classe)
     resultados: list = field(default_factory=list)
     entrega: saida.Entrega | None = None
     nome: str = ""

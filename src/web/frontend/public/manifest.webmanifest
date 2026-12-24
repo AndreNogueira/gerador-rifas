@@ -1,7 +1,7 @@
 {
   "name": "Gerador de Rifas",
   "short_name": "Rifas",
-  "description": "Gera os bilhetes numerados das tuas rifas a partir de um template do Canva.",
+  "description": "Gera os bilhetes numerados das tuas rifas a partir de um modelo do Canva.",
   "id": "/",
   "start_url": "/criar?app=1",
   "display": "standalone",

@@ -58,12 +58,12 @@ T = {
                "• «Impossibile salvare»: chiudi il PDF se è aperto in un altro programma.\n"
                "• Più cifre del disegno: la dimensione si riduce automaticamente (avviso nel registro).\n"
                "• Puoi cambiare lingua e tema (chiaro/scuro) nei menu; i colori seguono Windows."),
-    'err_folha_varias': 'Solo un template con un unico biglietto può essere ripetuto sul foglio.',
+    'err_folha_varias': 'Solo un modello con un unico biglietto può essere ripetuto sul foglio.',
     'err_rifa_grande': 'Il biglietto ({w} × {h} mm) non entra in un foglio {papel} con margini di {margem} mm.\n\nScelga una carta più grande, riduca il margine o disegni un biglietto più piccolo.',
     'log_folha': 'Foglio {papel}: {n} {n:biglietto|biglietti} per foglio ({w} × {h} mm ciascuno).',
     'aviso_muitas': '⚠ {n} biglietti per foglio: saranno molto piccoli e difficili da ritagliare. Controlli la dimensione del biglietto.',
-    'c1_ok_uma': '✔ Template con 1 biglietto · numero di esempio {primeiro}',
-    'lay_info': 'Il template ha un solo biglietto: il programma riempie il foglio di copie, quante ne entrano.',
+    'c1_ok_uma': '✔ Modello con 1 biglietto · numero di esempio {primeiro}',
+    'lay_info': 'Il modello ha un solo biglietto: il programma riempie il foglio di copie, quante ne entrano.',
     'lay_papel': 'Carta',
     'lay_margem': 'Margine (mm)',
     'lay_por_folha': 'Biglietti per foglio',
@@ -74,11 +74,11 @@ T = {
     'conf_muitas': 'Sta per generare {n} biglietti per foglio ({w} × {h} mm ciascuno). Sono molti: saranno piccoli e difficili da ritagliare.\n\nContinuare?',
     'mi_video': 'Video tutorial',
     'video_falta': 'Non ho trovato il video ({nome}).',
-    'tut_t_uma': 'Un solo biglietto nel template',
+    'tut_t_uma': 'Un solo biglietto nel modello',
     'tut_b_uma': "Non serve disegnare tutto il foglio. In Canva crei una pagina grande quanto un biglietto («Dimensioni personalizzate», ad esempio 19 × 5,5 cm) e scriva un solo numero di esempio, 0001 (sulla matrice e sulla parte principale, o in un solo punto).\n\nScegliendo quel PDF, il programma vede che c'è un solo biglietto e mostra «{papel}», «{margem}» e «{porfolha}»: riempie il foglio di copie del biglietto, quante ne entrano (ruotandole di 90° se così ne entrano di più), e le numera in ordine. L'anteprima mostra il foglio come verrà stampato.\n\n• La carta (A4, A3, A5, Letter, Legal) e il margine (le stampanti non stampano fino al bordo) si possono cambiare.\n• Se la pagina del PDF è più grande del biglietto, il programma ritaglia la zona disegnata.\n• «{porfolha}» parte dal massimo; può chiederne meno.\n• Se ne entrano molti (più di 24), il programma avvisa: sono piccoli e difficili da ritagliare.\n• Se il suo PDF ha già più biglietti per pagina (0001, 0002, …), tutto funziona come prima.",
     'tut_video': 'Preferisce un video? Apra il menu «{ajuda}» › «{video}».',
     'limpar': 'Cancella tutto',
-    'tut_limpar': "Al termine, «{limpar}» (o menu «{ficheiro}» › «{limpar}») azzera tutto — template, cifre, cartella, nome, numeri e anteprima — per iniziare un'altra lotteria.",
+    'tut_limpar': "Al termine, «{limpar}» (o menu «{ficheiro}» › «{limpar}») azzera tutto — modello, cifre, cartella, nome, numeri e anteprima — per iniziare un'altra lotteria.",
 }
 
 # --- interface web (src/web)
