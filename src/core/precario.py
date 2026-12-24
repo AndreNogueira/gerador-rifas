@@ -841,6 +841,8 @@ def de_dict(d: dict, lingua: str | None = None) -> Precario:
     linhas = d.get("linhas") or []
     if not isinstance(linhas, (list, tuple)) or any(not isinstance(x, dict) for x in linhas):
         raise ErroRifas("err_precario_linhas", max=MAX_LINHAS)
+    if sum(1 for x in linhas if x.get("foto")) > MAX_FOTOS:                                  # antes de abrir a primeira foto
+        raise ErroRifas("err_editor_limite", campo="fotos")
     colunas = d.get("colunas", 0)
     if isinstance(colunas, bool) or not isinstance(colunas, int):
         raise ErroRifas("err_precario_texto", car="?")

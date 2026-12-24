@@ -184,18 +184,23 @@ class PrecarioPartilhado(BaseModel):
     precario: dict                              # o formato de `core.precario.para_dict` (preços em milésimos: não dependem da língua de quem abre)
 
 
+def _shared_data(d: dict, lg: str) -> str:
+    """O JSON que se guarda; só do que o gerador aceita."""
+    with i18n.com_lingua(lg):
+        p = precario.de_dict(d, lg)
+        precario.validar(p)
+    return json.dumps(precario.para_dict(p), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+
+
 @router.post("/partilhar", response_model=Partilhado, dependencies=[Depends(heavy)])
 async def share(pedido: PedidoPrecario, request: Request, serv: Servico = Depends(service), lg: str = Depends(language)) -> Partilhado:
     """Guarda o preçário (só os campos: textos, artigos, preços e aspeto) e devolve o id da ligação. Só existe com `DATABASE_URL`; 90 dias depois do último acesso apaga-se."""
     if serv.partilhas is None:
         raise ErroApi(404, "Partilha indisponível", "erro")
     try:
-        with i18n.com_lingua(lg):
-            p = precario.de_dict(pedido.model_dump(), lg)
-            precario.validar(p)                                # só se guarda o que o gerador aceita
+        dados = await asyncio.to_thread(_shared_data, pedido.model_dump(), lg)
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
-    dados = json.dumps(precario.para_dict(p), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     limitar_gravacoes(serv, request, lg)
     try:
         id_ = await asyncio.to_thread(serv.partilhas.guardar, dados)
