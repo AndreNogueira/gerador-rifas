@@ -5,7 +5,7 @@
  * `calendario.ts` seriam o mesmo ficheiro.
  */
 import type { AtividadeCalendario, DiaCalendario, PedidoCalendario } from "./api";
-import { dataNumerica, msDeIso } from "./calendario";
+import { dataNumerica, msDeIso, somarDias } from "./calendario";
 import { localeDe } from "./i18n";
 
 /** Os mesmos limites de `core/calendario_atividades.py`. */
@@ -126,6 +126,24 @@ export function mudarTipoDeDias(p: PedidoCalendario, comDatas: boolean, hoje: st
         : { ...d, semana: diaDaSemana(d), data: "" },
     ),
   };
+}
+
+/** Na semana tipo, os 7 dias já estão todos usados: um dia a mais seria um repetido, que o servidor recusa. */
+export function semanaCheia(p: PedidoCalendario): boolean {
+  return !p.dias.some((d) => d.data) && new Set(p.dias.map((d) => d.semana)).size >= 7;
+}
+
+/** O dia de «Acrescentar dia»: com datas, o seguinte à data mais tardia da lista (que pode não estar por ordem), ou `hoje` se não há nenhuma;
+ * na semana tipo, o primeiro dia da semana ainda por usar. */
+export function diaNovo(p: PedidoCalendario, hoje: string): DiaCalendario {
+  if (p.dias.some((d) => d.data)) {
+    const datas = p.dias.map((d) => d.data).filter((d) => !Number.isNaN(msDeIso(d)));
+    const maisTardia = datas.sort().at(-1);
+    return { semana: 0, titulo: "", conta: true, data: maisTardia ? somarDias(maisTardia, 1) : hoje };
+  }
+  const usados = new Set(p.dias.map((d) => d.semana));
+  const livre = [0, 1, 2, 3, 4, 5, 6].find((s) => !usados.has(s)) ?? 0;
+  return { semana: livre, data: "", titulo: "", conta: true };
 }
 
 /** O calendário com que a página abre: sexta, sábado e domingo, com uma atividade (para a pré-visualização aparecer logo). */

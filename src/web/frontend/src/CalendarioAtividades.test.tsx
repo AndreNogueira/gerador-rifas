@@ -1,8 +1,9 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import type { PedidoCalendario } from "./api";
+import { inicial } from "./atividades";
 import { ProvedorI18n } from "./i18n";
 import { ServidorFalso } from "./servidor-falso";
 
@@ -17,12 +18,15 @@ beforeEach(() => {
   URL.createObjectURL = vi.fn(() => "blob:previa");
   URL.revokeObjectURL = vi.fn();
   window.history.pushState({}, "", "/calendario-de-atividades");
+  montar();
+});
+
+const montar = () =>
   render(
     <ProvedorI18n>
       <App />
     </ProvedorI18n>,
   );
-});
 
 describe("o calendário de atividades", () => {
   it("abre com três dias e uma atividade, e mostra logo a pré-visualização", async () => {
@@ -95,6 +99,60 @@ describe("o calendário de atividades", () => {
     expect(screen.getByTestId("calendario-atividade-0-dia-1")).toBeDisabled();
     await waitFor(() => expect(ultimo().atividades[0]?.dias).toEqual([0]));
     await waitFor(() => expect(ultimo().dias[1]).toMatchObject({ conta: false }));
+  });
+});
+
+describe("«Acrescentar dia» (#423)", () => {
+  const fuso = process.env.TZ;
+  afterEach(() => {
+    vi.useRealTimers();
+    if (fuso === undefined) delete process.env.TZ;
+    else process.env.TZ = fuso;
+  });
+  const datas = () => ultimo().dias.map((d) => d.data);
+
+  it("às 21h30 em Nova Iorque os dias com data começam hoje, não amanhã", async () => {
+    const u = userEvent.setup();
+    await screen.findByTestId("calendario-previa");
+    process.env.TZ = "America/New_York";
+    vi.setSystemTime(new Date("2026-12-25T02:30:00Z")); // 24/12 às 21h30
+    await u.click(screen.getByTestId("calendario-com-datas"));
+    await waitFor(() => expect(datas()).toEqual(["2026-12-24", "2026-12-25", "2026-12-26"]));
+  });
+
+  it("com datas fora de ordem, o dia novo é o seguinte à data mais tardia", async () => {
+    const u = userEvent.setup();
+    const dia = (data: string) => ({ semana: 0, data, titulo: "", conta: true });
+    const rascunho = {
+      ...inicial("Calendário", "Atividade"),
+      dias: [dia("2026-06-13"), dia("2026-06-11"), dia("2026-06-12")],
+    };
+    cleanup();
+    localStorage.setItem("rifas.calendario", JSON.stringify(rascunho));
+    montar();
+    await u.click(await screen.findByTestId("calendario-mais-dia"));
+    await waitFor(() => expect(datas()).toEqual(["2026-06-13", "2026-06-11", "2026-06-12", "2026-06-14"]));
+  });
+
+  it("na semana tipo com os 7 dias usados o botão desativa-se e diz porquê", async () => {
+    const u = userEvent.setup();
+    await screen.findByTestId("calendario-previa");
+    const botao = screen.getByTestId("calendario-mais-dia");
+    for (let i = 0; i < 4; i++) await u.click(botao);
+    expect(botao).toBeDisabled();
+    expect(botao).toHaveAccessibleDescription(/7 dias da semana/);
+    await waitFor(() => expect(ultimo().dias.map((d) => d.semana)).toEqual([4, 5, 6, 0, 1, 2, 3]));
+  });
+
+  it("com datas, o botão não passa dos 14 dias", async () => {
+    const u = userEvent.setup();
+    await screen.findByTestId("calendario-previa");
+    await u.click(screen.getByTestId("calendario-com-datas"));
+    const botao = screen.getByTestId("calendario-mais-dia");
+    for (let i = 0; i < 15; i++) await u.click(botao);
+    expect(botao).toBeDisabled();
+    await waitFor(() => expect(new Set(datas()).size).toBe(14));
+    expect(datas()).toHaveLength(14);
   });
 });
 
