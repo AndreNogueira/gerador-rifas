@@ -197,3 +197,67 @@ Instala-se como na lista anterior, uma ou duas de cada vez: muitas skills ativas
 - `anthropics/skills` → `pdf`: falhou no Snyk, e o motor de PDF deste projeto é próprio (`src/core`).
 - `mattpocock/skills` → `diagnosing-bugs` e `improve-codebase-architecture`: falharam no Snyk.
 - `neondatabase/agent-skills` → `neon-postgres`: falhou no Snyk.
+
+## Mais 20 skills: revisão de código (2026-12-24)
+
+Fonte: skills.sh, com o resultado do Snyk visto a 2026-12-24. Nenhuma foi instalada neste repositório.
+
+| # | Repositório | Skill | Para que serve aqui | Snyk |
+|---|---|---|---|---|
+| | **Revisão geral** | | | |
+| 81 | `mattpocock/skills` | `code-review` | rever uma alteração contra as regras do repositório e contra a issue | ⚠️ |
+| 82 | `getsentry/skills` | `find-bugs` | procurar bugs e falhas de segurança nas alterações do ramo | ✅ |
+| 83 | `sanyuan0704/sanyuan-skills` | `code-review-expert` | revisão por gravidade: desenho, segurança e código morto | ✅ |
+| 84 | `awesome-skills/code-review-skill` | `code-review-skill` | guias de revisão por linguagem (Python, React, TypeScript) | ✅ |
+| 85 | `cursor/plugins` | `thermo-nuclear-code-quality-review` | revisão muito exigente da estrutura e da facilidade de manter | ✅ |
+| 86 | `addyosmani/agent-skills` | `doubt-driven-development` | tentar desmentir cada conclusão antes de a aceitar | ⚠️ |
+| 87 | `obra/superpowers` | `receiving-code-review` | confirmar cada comentário de revisão antes de o aplicar | ⚠️ |
+| | **Python, FastAPI e Postgres** | | | |
+| 88 | `existential-birds/beagle` | `fastapi-code-review` | rotas, validação e trabalho pesado em rotas `async` | ✅ |
+| 89 | `existential-birds/beagle` | `review-python` | tipos, erros e exceções engolidas (no skills.sh ainda aparece como `python-code-review`) | ✅ |
+| 90 | `existential-birds/beagle` | `pytest-code-review` | qualidade dos testes, *fixtures* e *mocks* | ✅ |
+| 91 | `wshobson/agents` | `python-anti-patterns` | lista de más práticas em Python | ✅ |
+| 92 | `github/awesome-copilot` | `postgresql-code-review` | consultas, índices e tipos do Postgres | ✅ |
+| | **React e TypeScript** | | | |
+| 93 | `dotneet/claude-code-marketplace` | `typescript-react-reviewer` | efeitos, estado e tipos no React 19 (repositório pequeno) | ✅ |
+| 94 | `giuseppe-trisciuoglio/developer-kit` | `react-code-review` | componentes, *hooks*, acessibilidade e desempenho | ✅ |
+| | **Segurança** | | | |
+| 95 | `trailofbits/skills` | `differential-review` | segurança de uma alteração, com o histórico do código | ⚠️ |
+| 96 | `trailofbits/skills` | `variant-analysis` | a partir de um bug, procurar outros iguais | ✅ |
+| 97 | `trailofbits/skills` | `fp-check` | decidir se um achado é real ou falso alarme | ⚠️ |
+| 98 | `trailofbits/skills` | `sharp-edges` | API e configurações fáceis de usar mal (aviso no Socket) | ✅ |
+| | **Simplificar** | | | |
+| 99 | `addyosmani/agent-skills` | `code-simplification` | simplificar sem mudar o que o código faz | ✅ |
+| 100 | `cursor/plugins` | `deslop` | retirar comentários e defesas inúteis | ✅ |
+
+### O que encontraram
+
+Leu-se o `SKILL.md` de cada uma e aplicaram-se em conjunto à `release/4.0.0`, numa só revisão, sem as instalar nem correr os seus scripts.
+Só se abriu issue do que se confirmou, quase sempre a reproduzir o problema:
+
+| Issue | Problema |
+|---|---|
+| #420 | Pedidos com séries: o motor não se recicla e o painel conta números a menos |
+| #421 | Base de dados em baixo: a mensagem culpa a memória do motor, em português |
+| #422 | `/editor`: uma ligação partilhada recusada dá erro 500 |
+| #423 | Calendário: data de amanhã à noite e dias repetidos |
+| #424 | Calculadora: percentagem acima de 100 e formato do dinheiro |
+| #425 | Folha de controlo: nomes noutros alfabetos saem com «?» |
+| #426 | Cartaz: título ilegível com cores próprias |
+| #427 | Painel: os cartazes não aparecem |
+| #428 | «Os meus guardados» no Windows: perda de dados e falha escondida |
+| #429 | Dados estruturados no glossário e no changelog (veio do relatório do Ahrefs) |
+
+**O que ficou por ler:** a revisão deu prioridade ao código novo da 4.0.0. Não cobriu por inteiro o motor (`motor.py`, `pdftexto.py`), o preçário, a galeria, o SEO,
+os relatórios, os ecrãs do painel nem a interface da app Windows.
+
+### Por onde começar com estas
+
+1. **Primeiro o que já vem com o Claude Code:** `/code-review`, `/security-review` e `/simplify`.
+2. **Se for para instalar três:** 82 (bugs), 88 (FastAPI) e 96 (bugs repetidos).
+3. **Não instalar as 20:** muitas repetem-se e algumas dão conselhos contrários ao `AGENTS.md`.
+
+### Excluídas da revisão de código
+
+Falharam no Snyk: `obra/superpowers` → `requesting-code-review`, `google-gemini/gemini-cli` → `code-reviewer`, `millionco/react-doctor` → `react-doctor` e
+`coderabbitai/skills` → `code-review`.
