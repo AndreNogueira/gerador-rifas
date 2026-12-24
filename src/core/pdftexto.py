@@ -13,7 +13,12 @@ import math
 import re
 from dataclasses import dataclass, field
 
-from pypdf.generic import ByteStringObject, ContentStream, IndirectObject
+from pypdf.generic import ArrayObject, ByteStringObject, ContentStream, FloatObject, IndirectObject
+
+try:                                    # larguras das 14 letras de base do PDF (Helvetica, Times, ...), que podem vir sem /Widths
+    from pypdf._codecs.core_font_metrics import CORE_FONT_METRICS
+except ImportError:
+    CORE_FONT_METRICS = {}
 
 IDENT = (1.0, 0.0, 0.0, 1.0, 0.0, 0.0)
 
@@ -110,8 +115,22 @@ class InfoFonte:
                     self.larg = {first + i: _num(w) for i, w in enumerate(ws.get_object())}
                 desc = obj.get("/FontDescriptor")
                 self.dw = _num(desc.get_object().get("/MissingWidth", 500)) if desc is not None else 500.0
+                if ws is None:
+                    self._larguras_de_base()
+                if obj.get("/Subtype") == "/Type3":             # as larguras vem na escala da propria letra, nao em milesimos
+                    k = abs(_num(obj["/FontMatrix"][0])) * 1000
+                    self.larg, self.dw = {c: w * k for c, w in self.larg.items()}, self.dw * k
         except Exception:
             pass
+
+    def _larguras_de_base(self) -> None:
+        """Uma das 14 letras de base sem /Widths: as larguras sao as da norma (sem isto, contava-se 500 para tudo)."""
+        letra = CORE_FONT_METRICS.get(self.nome)
+        if letra is None:
+            return
+        for cod in range(32, 256):
+            ch = self.tounicode.get(cod) or bytes([cod]).decode("cp1252", "replace")
+            self.larg[cod] = float(letra.character_widths.get(ch, letra.character_widths.get("default", self.dw)))
 
     def _ler_w(self, w) -> None:
         if w is None:
@@ -162,7 +181,8 @@ class Corrida:
     avanco: float            # comprimento do texto, em pt
     local: tuple             # (id do fluxo, indice do operador) - para apagar
     adv_chars: list = field(default_factory=list)   # avanco de cada caractere (pt)
-    simples: bool = False    # True se o operador tem uma so string (Tj)
+    kern: list = field(default_factory=list)        # quanto de cada avanco e o ajuste do TJ que vem a seguir ao caractere (pt)
+    ajustes: list = field(default_factory=list)     # o numero de um TJ que avanca o mesmo que cada caractere (sem o kern)
 
 
 @dataclass
@@ -184,6 +204,7 @@ class _Est:
     tc: float = 0.0
     tw: float = 0.0
     th: float = 1.0
+    ts: float = 0.0
     lead: float = 0.0
     tm: tuple = IDENT
     tlm: tuple = IDENT
@@ -278,6 +299,8 @@ class Extrator:
                     est.tw = float(ops[0])
                 elif op == b"Tz":
                     est.th = float(ops[0]) / 100
+                elif op == b"Ts":
+                    est.ts = float(ops[0])
                 elif op == b"TL":
                     est.lead = float(ops[0])
                 elif op == b"Tm":
@@ -309,9 +332,11 @@ class Extrator:
                     if op in (b"'", b'"'):
                         est.tlm = mul(_trans(0, -est.lead), est.tlm)
                         est.tm = est.tlm
-                    self._mostrar(est, [ops[-1]], (chave, i), True)
+                    if op == b'"':
+                        est.tw, est.tc = float(ops[0]), float(ops[1])
+                    self._mostrar(est, [ops[-1]], (chave, i))
                 elif op == b"TJ":
-                    self._mostrar(est, list(ops[0]), (chave, i), False)
+                    self._mostrar(est, list(ops[0]), (chave, i))
                 elif op == b"Do":
                     xo = recursos.get("/XObject")
                     if xo is not None and ops[0] in xo.get_object():
@@ -325,35 +350,42 @@ class Extrator:
             except Exception:
                 continue
 
-    def _mostrar(self, est: _Est, itens: list, local: tuple, simples: bool) -> None:
+    def _mostrar(self, est: _Est, itens: list, local: tuple) -> None:
         f = est.fonte
         if f is None:
             return
-        M = mul(est.tm, est.ctm)
+        M = mul(_trans(0, est.ts), mul(est.tm, est.ctm))
         escala = math.hypot(M[0], M[1]) or 1.0
-        origem = (M[4], M[5])
         direcao = (M[0] / escala, M[1] / escala)
-        codigos, chars, advs, adv = [], [], [], 0.0
+        corpo = est.tam * est.th
+        codigos, chars, advs, kern, ajustes, adv, antes = [], [], [], [], [], 0.0, 0.0
         for it in itens:
             if isinstance(it, (int, float)):
-                d = -float(it) / 1000 * est.tam * est.th
+                d = -float(it) / 1000 * corpo
                 est.tm = mul(_trans(d, 0), est.tm)
-                adv += d
                 if advs:
+                    adv += d
                     advs[-1] += d * escala      # o ajuste (kerning) conta para o caractere anterior
+                    kern[-1] += d * escala
+                else:
+                    antes += d                  # um ajuste antes do 1.o caractere muda o sitio onde o texto comeca
                 continue
             for cod, ch in f.decodificar(_bytes_de(it)):
-                w = f.largura(cod) / 1000 * est.tam * est.th + est.tc + (est.tw if ch == " " else 0.0)
+                # o Tw so vale para o codigo 32 de um byte (norma do PDF): nas letras CID nao se aplica
+                w = f.largura(cod) / 1000 * corpo + (est.tc + (est.tw if f.n_bytes == 1 and cod == 32 else 0.0)) * est.th
                 est.tm = mul(_trans(w, 0), est.tm)
                 adv += w
                 codigos.append(cod)
                 chars.append(ch)
                 advs.append(w * escala)
+                kern.append(0.0)
+                ajustes.append(-w * 1000 / corpo if corpo else 0.0)
         if codigos:
+            origem = mul(_trans(antes, 0), M)[4:]
             self.corridas.append(Corrida(
                 texto="".join(chars), codigos=codigos, chars=chars, fonte=f, fonte_nome=est.fonte_nome,
                 tamanho=est.tam * escala, cor=est.cor, origem=origem, direcao=direcao,
-                avanco=adv * escala, local=local, adv_chars=advs, simples=simples))
+                avanco=adv * escala, local=local, adv_chars=advs, kern=kern, ajustes=ajustes))
 
     # -- tokens (numeros dentro do texto, mesmo que cada caractere venha num Tj separado)
     def tokens(self, padrao) -> list:
@@ -388,40 +420,79 @@ class Extrator:
                 cs = g[m.start():m.end()]
                 saida.append(Token(
                     texto=m.group(0), corrida=self.corridas[cs[0][0]], origem=cs[0][2],
-                    avanco=sum(self.corridas[ri].adv_chars[k] for ri, k, _ in cs),
+                    avanco=sum(self.corridas[ri].adv_chars[k] for ri, k, _ in cs) - self.corridas[cs[-1][0]].kern[cs[-1][1]],
                     chars=[(ri, k) for ri, k, _ in cs]))
         return saida
 
     # -- apagar
     def apagar(self, tokens: list) -> None:
-        """Apaga do conteudo os caracteres dos tokens e regrava os fluxos alterados."""
-        por_run: dict = {}
+        """Apaga do conteudo os caracteres dos tokens e regrava os fluxos alterados. O resto do texto fica onde estava: cada caractere
+        apagado a meio de um texto da lugar a um ajuste do mesmo tamanho (operador TJ)."""
+        por_local: dict = {}         # (fluxo, operador) -> (corrida, {caracteres a apagar}); o mesmo desenho pode aparecer varias vezes
         for t in tokens:
             for ri, k in t.chars:
-                por_run.setdefault(ri, set()).add(k)
-        mudancas: dict = {}          # chave do fluxo -> {indice do operador: None | (operandos, operador)}
-        for ri, ks in por_run.items():
-            c = self.corridas[ri]
-            chave, i = c.local
-            operandos, op = self.fluxos[chave][1].operations[i]
-            if len(ks) >= len(c.chars):
-                mudancas.setdefault(chave, {})[i] = None                 # remove o operador todo
-            elif c.simples and op in (b"Tj", b"'", b'"'):
-                dados = _bytes_de(operandos[-1])
-                n = c.fonte.n_bytes
-                novo = b"".join(dados[j * n:(j + 1) * n] for j in range(len(c.chars)) if j not in ks)
-                mudancas.setdefault(chave, {})[i] = (list(operandos[:-1]) + [ByteStringObject(novo)], op)
+                c = self.corridas[ri]
+                por_local.setdefault(c.local, (c, set()))[1].add(k)
+        inteiros = {local for local, (c, ks) in por_local.items() if len(ks) >= len(c.chars)}
+        mudancas: dict = {}          # fluxo -> {indice do operador: [(operandos, operador), ...]}
+        for (chave, i), (c, ks) in por_local.items():
+            avancar = self._ha_texto_a_seguir(chave, i, inteiros)
+            mudancas.setdefault(chave, {})[i] = _sem_caracteres(*self.fluxos[chave][1].operations[i], c, ks, avancar)
         for chave, mud in mudancas.items():
             obj, cs = self.fluxos[chave]
             novas = []
             for k, o in enumerate(cs.operations):
-                if k in mud:
-                    if mud[k] is not None:
-                        novas.append(mud[k])
-                else:
-                    novas.append(o)
+                novas.extend(mud.get(k, (o,)))
             cs.operations = novas
             if hasattr(obj, "get_data"):              # Form XObject
                 obj.set_data(cs.get_data())
             else:                                     # pagina
                 obj.replace_contents(cs)
+
+    def _ha_texto_a_seguir(self, chave: int, i: int, inteiros: set) -> bool:
+        """True se um texto que fica comeca onde este operador acaba (sem uma posicao nova pelo meio)."""
+        for k, (_, op) in enumerate(self.fluxos[chave][1].operations[i + 1:], i + 1):
+            if op in (b"Tj", b"TJ") and (chave, k) not in inteiros:
+                return True
+            if op in (b"BT", b"ET", b"Tm", b"Td", b"TD", b"T*", b"'", b'"'):
+                return False
+        return False
+
+
+def _sem_caracteres(operandos, op: bytes, c: Corrida, ks: set, avancar: bool) -> list:
+    """Os operadores que substituem um operador de texto sem os caracteres `ks` (indices). Com `avancar`, o fim fica no mesmo sitio."""
+    itens: list = []
+
+    def ajuste(v: float) -> None:
+        if itens and isinstance(itens[-1], float):
+            itens[-1] += v
+        else:
+            itens.append(float(v))
+
+    j, n = 0, c.fonte.n_bytes
+    for it in (operandos[0] if op == b"TJ" else [operandos[-1]]):
+        if isinstance(it, (int, float)):
+            ajuste(it)
+            continue
+        dados, fica = _bytes_de(it), b""
+        for p in range(0, len(dados) - n + 1, n):
+            if j in ks:
+                if fica:
+                    itens.append(fica)
+                    fica = b""
+                ajuste(c.ajustes[j])
+            else:
+                fica += dados[p:p + n]
+            j += 1
+        if fica:
+            itens.append(fica)
+    if not avancar and itens and isinstance(itens[-1], float):
+        itens.pop()
+    saida = []
+    if op == b'"':                                    # estes dois operadores tambem mudam de linha (e o «"» muda os espacos)
+        saida += [([operandos[0]], b"Tw"), ([operandos[1]], b"Tc")]
+    if op in (b"'", b'"'):
+        saida.append(([], b"T*"))
+    if itens:
+        saida.append(([ArrayObject(FloatObject(round(x, 4)) if isinstance(x, float) else ByteStringObject(x) for x in itens)], b"TJ"))
+    return saida

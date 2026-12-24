@@ -31,7 +31,76 @@ function abrir() {
 
 const previas = () => servidor.chamadas("GET", /\/api\/galeria\/previa\.png/);
 
+describe("chegar a /criar já com um desenho escolhido (#278)", () => {
+  const deslizou = vi.fn();
+  beforeEach(() => {
+    deslizou.mockClear();
+    HTMLElement.prototype.scrollIntoView = deslizou;
+  });
+  const escolhido = () => t("galeria-desenho").textContent;
+
+  it("da página inicial, um bilhete abre a galeria com esse desenho, à vista, e o endereço fica limpo", async () => {
+    window.history.pushState({}, "", "/");
+    abrir();
+    expect(await screen.findByTestId("landing-escolher-desenho")).toHaveAttribute(
+      "href",
+      "/criar?galeria=bosque",
+    );
+    await userEvent.click(screen.getByRole("link", { name: "Natal" }));
+    expect(await screen.findByTestId("galeria")).toHaveAttribute("open");
+    expect(escolhido()).toContain("Natal");
+    expect(deslizou.mock.contexts).toEqual([t("galeria")]);
+    await waitFor(() => expect(window.location.pathname + window.location.search).toBe("/criar"));
+    await waitFor(() => expect(previas().some((p) => p.url.includes("desenho=natal"))).toBe(true));
+  });
+
+  it("aberto diretamente pelo endereço também", async () => {
+    window.history.pushState({}, "", "/criar?galeria=cinema");
+    abrir();
+    expect(await screen.findByTestId("galeria")).toHaveAttribute("open");
+    expect(escolhido()).toContain("Cinema");
+    await waitFor(() => expect(window.location.search).toBe(""));
+  });
+
+  it.each(["", "?galeria=nao-existe"])("«/criar%s» fica como sempre: a galeria fechada", async (pesquisa) => {
+    window.history.pushState({}, "", `/criar${pesquisa}`);
+    abrir();
+    expect(await screen.findByTestId("galeria")).not.toHaveAttribute("open");
+    expect(escolhido()).toContain("Bosque");
+    expect(deslizou).not.toHaveBeenCalled();
+    await waitFor(() => expect(window.location.search).toBe(""));
+  });
+
+  it("o passo 1 mostra as duas vias antes do aviso da licença", async () => {
+    abrir();
+    const galeria = await screen.findByTestId("galeria");
+    expect(t("estado-template")).toHaveTextContent("ou escolha um desenho pronto");
+    expect(galeria.compareDocumentPosition(t("aviso-licenca"))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
+  });
+});
+
 describe("galeria de templates (M4)", () => {
+  it("com a galeria aberta o passo 2 não diz «obrigatório»; ao fechá-la, ou com um modelo próprio, volta a dizer (#374)", async () => {
+    abrir();
+    const caixa = (await screen.findByTestId("galeria")).querySelector("summary") as Element;
+    const passo2 = (nome: string) => screen.findByRole("region", { name: nome });
+    await passo2("Algarismos (obrigatório)");
+    expect(t("estado-algarismos")).toHaveTextContent("Se escolher um desenho pronto, este passo fica feito");
+    await userEvent.click(caixa);
+    await passo2("Algarismos");
+    expect(t("estado-algarismos")).toHaveTextContent("Se escolher um desenho pronto, este passo fica feito");
+    await userEvent.click(caixa);
+    await passo2("Algarismos (obrigatório)");
+    await userEvent.click(caixa);
+    await passo2("Algarismos");
+    await userEvent.upload(
+      t("upload-template"),
+      new File(["%PDF-1.4 x"], "meu.pdf", { type: "application/pdf" }),
+    );
+    await passo2("Algarismos (obrigatório)"); // mesmo com a galeria aberta: o modelo próprio precisa deles
+    expect(t("estado-algarismos")).not.toHaveTextContent("Se escolher um desenho pronto");
+  });
+
   it("só pede a pré-visualização com a galeria aberta e com os textos escritos", async () => {
     abrir();
     const galeria = await screen.findByTestId("galeria");
@@ -67,6 +136,9 @@ describe("galeria de templates (M4)", () => {
       organizacao: "",
       premios: ["1.º Cabaz", "3.º Livro"],
       data: "",
+      preco: "",
+      autorizacao: "",
+      tamanho: "grande",
     });
     expect(t("estado-algarismos")).toHaveTextContent("Vera");
     expect(await screen.findByTestId("papel")).toBeInTheDocument(); // uma rifa: aparece o painel da folha
@@ -208,13 +280,74 @@ describe("galeria de templates (M4)", () => {
     expect([...premios.querySelectorAll(".premio-n")].map((n) => n.textContent)).toEqual(["1", "2", "3"]);
     const contagens = () =>
       [...screen.getByTestId("galeria").querySelectorAll(".contagem")].map((c) => c.textContent);
-    expect(contagens()).toEqual(["0/40", "0/60", "0/50", "0/50", "0/50", "0/20"]); // título, organização, 3 prémios, texto antes da data
+    expect(contagens()).toEqual(["0/40", "0/60", "0/50", "0/50", "0/50", "0/20", "0/20", "0/30"]); // título, organização, 3 prémios, texto antes da data, preço, autorização
     await userEvent.type(t("galeria-titulo"), "Rifa");
     await userEvent.type(t("galeria-data-antes"), "Sorteio:");
     expect(contagens()[0]).toBe("4/40");
     expect(contagens()[5]).toBe("8/20");
     await userEvent.selectOptions(t("galeria-data-formato"), "livre");
-    expect(contagens().at(-1)).toBe("0/60"); // a data escrita à mão cabe 60 letras
+    expect(contagens()[5]).toBe("0/60"); // a data escrita à mão cabe 60 letras
+  });
+
+  it("o preço do bilhete vai na pré-visualização e na rifa, e sozinho já conta como escrito (#350)", async () => {
+    abrir();
+    await userEvent.click((await screen.findByTestId("galeria")).querySelector("summary") as Element);
+    expect(screen.getByLabelText(/^Preço do bilhete/)).toBe(t("galeria-preco"));
+    await userEvent.type(t("galeria-preco"), "2 €");
+    await waitFor(() => expect(previas().some((p) => p.url.includes("v=2+%E2%82%AC"))).toBe(true));
+    await userEvent.click(t("galeria-usar"));
+    await waitFor(() => expect(servidor.chamadas("POST", /\/galeria$/)).toHaveLength(1));
+    expect(screen.queryByTestId("dialogo-texto")).toBeNull();
+    expect(servidor.chamadas("POST", /\/galeria$/)[0]?.corpo).toMatchObject({ preco: "2 €" });
+  });
+
+  it.each([
+    ["2 €", "", "2 €"],
+    ["2 €", "3", "3"], // o que a pessoa já escreveu não se troca
+    ["3 por 5 €", "", ""], // não é o preço de cada bilhete
+  ])(
+    "o preço «%s» passa para a conta de quanto se angaria, onde estava «%s» (#369)",
+    async (preco, antes, depois) => {
+      abrir();
+      await userEvent.click((await screen.findByTestId("galeria")).querySelector("summary") as Element);
+      if (antes) await userEvent.type(t("preco"), antes);
+      await userEvent.type(t("galeria-preco"), preco);
+      await userEvent.click(t("galeria-usar"));
+      await waitFor(() => expect(t("estado-template")).toHaveTextContent("galeria"));
+      expect(t("preco")).toHaveValue(depois);
+    },
+  );
+
+  it("o número da autorização vai na rifa, e a ajuda manda confirmar com quem dá a licença (#370)", async () => {
+    abrir();
+    await userEvent.click((await screen.findByTestId("galeria")).querySelector("summary") as Element);
+    expect(t("galeria-autorizacao")).toHaveAccessibleDescription(/confirme com quem dá a licença/);
+    await userEvent.type(t("galeria-autorizacao"), "12/2026");
+    await waitFor(() => expect(previas().some((p) => p.url.includes("a=12%2F2026"))).toBe(true));
+    await userEvent.click(t("galeria-usar"));
+    await waitFor(() => expect(servidor.chamadas("POST", /\/galeria$/)).toHaveLength(1));
+    expect(servidor.chamadas("POST", /\/galeria$/)[0]?.corpo).toMatchObject({ autorizacao: "12/2026" });
+  });
+
+  it("o tamanho do bilhete muda a pré-visualização, as folhas que se gastam e a rifa (#368)", async () => {
+    abrir();
+    await userEvent.click((await screen.findByTestId("galeria")).querySelector("summary") as Element);
+    const tamanho = screen.getByLabelText("Bilhetes por folha A4") as HTMLSelectElement;
+    expect([...tamanho.options].map((o) => o.textContent)).toEqual([
+      "5 (189 × 54 mm)",
+      "8 (98 × 70 mm)",
+      "10 (98 × 56 mm)",
+    ]);
+    await userEvent.clear(screen.getByLabelText("Até"));
+    await userEvent.type(screen.getByLabelText("Até"), "500");
+    expect(t("galeria-folhas")).toHaveTextContent("500 números · 1 PDF com 100 folhas de papel A4");
+    await userEvent.selectOptions(tamanho, "medio");
+    expect(t("galeria-folhas")).toHaveTextContent("com 63 folhas");
+    await waitFor(() => expect(previas().some((p) => p.url.includes("tamanho=medio"))).toBe(true));
+    await userEvent.type(t("galeria-titulo"), "Rifa");
+    await userEvent.click(t("galeria-usar"));
+    await waitFor(() => expect(servidor.chamadas("POST", /\/galeria$/)).toHaveLength(1));
+    expect(servidor.chamadas("POST", /\/galeria$/)[0]?.corpo).toMatchObject({ tamanho: "medio" });
   });
 
   it("«Escrever à mão» troca o calendário por uma caixa de texto livre", async () => {

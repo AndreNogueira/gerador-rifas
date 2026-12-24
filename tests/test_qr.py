@@ -62,6 +62,51 @@ def test_o_url_vai_em_maiusculas_e_o_qr_e_pequeno():
     assert qr.modulos(qr.url(q, "A-", "0002")) != m
 
 
+# ------------------------------------------------------------------ o identificador de cada rifa (#383)
+ID, OUTRO = "K7QM2XWP", "ABCDEFG7"
+# feitos antes de haver identificador: estes bilhetes ja estao impressos
+IMPRESSOS = [("KJUWMYJAJZQXIYLMPRAS27BQGA2DE.2A7LGIXXAHGZDK5K", ("Rifa Natal", "A-", "0042")),
+             ("PR6DC.5DZPN5YO27YX6NLV", ("", "", "1")),
+             ("KJUWMYJAMRSSATTBORQWYIBSGB6ECQSDIRCS27BRGIZTINJWG44DSMBRGI.XWJJJAYXP4HGTKFH", ("Rifa de Natal 20", "ABCDE-", "123456789012"))]
+
+
+@pytest.mark.parametrize("impresso, bilhete", IMPRESSOS)
+def test_os_codigos_ja_impressos_continuam_a_valer_e_a_fazer_se_iguais(impresso, bilhete):
+    assert qr.ler(CHAVE, impresso) == (*bilhete, "") and qr.verificar(CHAVE, impresso) == bilhete
+    assert qr.codigo(CHAVE, *bilhete) == impresso                                          # sem identificador, reimprimir da o mesmo codigo
+
+
+def test_duas_rifas_com_o_mesmo_nome_e_numeros_tem_codigos_diferentes():
+    a, b, sem = (qr.codigo(CHAVE, "Rifa Natal", "A-", "0042", i) for i in (ID, OUTRO, ""))
+    assert len({a, b, sem}) == 3 and re.fullmatch(r"[A-Z2-7]+\.[A-Z2-7]+", a)
+    assert qr.ler(CHAVE, a) == ("Rifa Natal", "A-", "0042", ID) and qr.ler(CHAVE, b.lower()).identificador == OUTRO
+    assert qr.codigo(CHAVE, "Rifa Natal", "A-", "0042", ID) == a                           # com o mesmo identificador reimprime-se a mesma rifa
+    assert qr.ler(CHAVE, a.split(".")[0] + "." + b.split(".")[1]) is None and qr.ler(b"outra-chave-completamente-diferente", a) is None
+
+
+def test_um_identificador_cortado_nunca_vale_mesmo_assinado():
+    for payload in (b"\xff", b"\xffabc", b"\xffabcde", b"\xffabcdeRifa|A-", b"\xfe12345Rifa|A-|0001"):
+        assert qr.ler(CHAVE, f"{qr._b32(payload)}.{qr._assinar(CHAVE, payload)}") is None, payload
+
+
+def test_o_identificador_aceita_se_como_uma_pessoa_o_escreve():
+    assert qr.identificador_limpo(" k7qm-2xwp ") == qr.identificador_limpo("K7QM 2XWP") == ID and qr.identificador_limpo(" ") == ""
+    assert qr.identificador_legivel(ID) == "K7QM-2XWP" and qr.identificador_legivel("") == ""
+    for mau in ("K7QM", "K7QM-2XW0", "K7QM-2XWPA", "K7QM|2XWP", "ÀÀÀÀÀÀÀÀ"):
+        with pytest.raises(core.ErroRifas) as e:
+            qr.identificador_limpo(mau)
+        assert e.value.chave == "err_qr_id"
+
+
+@requer_segno
+@pytest.mark.parametrize("base, evento, serie, numero, modulos", [
+    ("https://gerador-rifas.onrender.com", "Rifa de Natal", "A-", "0001", 33),              # um caso comum: o mesmo tamanho de QR
+    ("https://gerador-rifas.onrender.com", "Rifa de Natal 20", "ABCDE-", "123456789012", 37)])      # o maior possivel: um degrau acima
+def test_o_identificador_quase_nao_aperta_o_qr(base, evento, serie, numero, modulos):
+    q = qr.Qr(base, CHAVE, evento, identificador=ID)
+    assert len(qr.modulos(qr.url(q, serie, numero))) == modulos
+
+
 # ------------------------------------------------------------------ o desenho
 @pytest.fixture(scope="module")
 def prep1(fx):

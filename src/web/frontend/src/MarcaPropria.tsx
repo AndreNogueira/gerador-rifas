@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, type Campos } from "./api";
 import { useI18n } from "./i18n";
+import { novoIdentificador } from "./identificador";
 import { aCorrer, useSessao } from "./sessao";
 
 const POSICOES = [
@@ -130,40 +131,69 @@ export function MarcaPropria({
                 <input
                   type="checkbox"
                   checked={campos.qr === "1"}
-                  onChange={(e) => mudar("qr", e.target.checked ? "1" : "")}
+                  onChange={(e) => {
+                    mudar("qr", e.target.checked ? "1" : "");
+                    if (e.target.checked && !campos.qr_id) mudar("qr_id", novoIdentificador());
+                  }}
                   data-testid="qr"
                 />
                 {t("web_qr")}
               </label>
               {campos.qr === "1" && (
-                <div className="linha extras">
+                <>
+                  <div className="linha extras">
+                    <label>
+                      {t("web_qr_posicao")}
+                      <select
+                        value={campos.qr_posicao}
+                        onChange={(e) => mudar("qr_posicao", e.target.value)}
+                        data-testid="qr-posicao"
+                      >
+                        {POSICOES.map((p) => (
+                          <option key={p.id} value={p.id}>
+                            {p.seta}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                    <label>
+                      {t("web_qr_tamanho")}
+                      <input
+                        type="range"
+                        min={20}
+                        max={40}
+                        step={2}
+                        value={Number(campos.qr_tamanho) || 28}
+                        onChange={(e) => mudar("qr_tamanho", e.target.value)}
+                        data-testid="qr-tamanho"
+                      />
+                    </label>
+                  </div>
                   <label>
-                    {t("web_qr_posicao")}
-                    <select
-                      value={campos.qr_posicao}
-                      onChange={(e) => mudar("qr_posicao", e.target.value)}
-                      data-testid="qr-posicao"
-                    >
-                      {POSICOES.map((p) => (
-                        <option key={p.id} value={p.id}>
-                          {p.seta}
-                        </option>
-                      ))}
-                    </select>
-                  </label>
-                  <label>
-                    {t("web_qr_tamanho")}
+                    {t("web_qr_id")}
                     <input
-                      type="range"
-                      min={20}
-                      max={40}
-                      step={2}
-                      value={Number(campos.qr_tamanho) || 28}
-                      onChange={(e) => mudar("qr_tamanho", e.target.value)}
-                      data-testid="qr-tamanho"
+                      value={campos.qr_id}
+                      onChange={(e) => mudar("qr_id", e.target.value)}
+                      maxLength={20}
+                      autoComplete="off"
+                      autoCapitalize="characters"
+                      spellCheck={false}
+                      aria-describedby="qr-id-dica"
+                      data-testid="qr-id"
                     />
                   </label>
-                </div>
+                  <button
+                    type="button"
+                    className="texto"
+                    onClick={() => mudar("qr_id", novoIdentificador())}
+                    data-testid="qr-id-novo"
+                  >
+                    {t("web_qr_id_novo")}
+                  </button>
+                  <p className="suave dica" id="qr-id-dica">
+                    {t("web_qr_id_dica")}
+                  </p>
+                </>
               )}
             </>
           )}

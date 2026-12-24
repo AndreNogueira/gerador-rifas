@@ -32,8 +32,9 @@ const AVISO_REDE_MS = 10_000; // ao fim deste tempo sem uma resposta, diz-se que
 const AVISO_EXPIRA_S = 5 * 60; // avisar quando faltarem 5 minutos para a sessão expirar (issue #238)
 const VERIFICAR_EXPIRA_MS = 20_000;
 
-/** Os campos que mudam a página final: o nome do ficheiro e o tamanho máximo de cada um não contam. */
-export const chaveDaPrevia = (c: Campos): string => JSON.stringify({ ...c, nome: "", max_ficheiro: "" });
+/** Os campos que mudam a página final: o nome do ficheiro, o tamanho máximo de cada um e o preço (que só serve para a conta) não contam. */
+export const chaveDaPrevia = (c: Campos): string =>
+  JSON.stringify({ ...c, nome: "", max_ficheiro: "", preco: "" });
 
 export const aCorrer = (s: Sessao | null): boolean => !!s && A_CORRER.includes(s.trabalho.estado);
 
@@ -68,13 +69,15 @@ interface Contexto {
    * Pede a pré-visualização com números reais. `automatico` = foi o próprio ecrã a pedir (a pessoa mexeu em algo): não abre janelas de erro,
    * o motivo fica em `erroPrevia` e aparece junto ao visor.
    */
-  pedirPrevia: (c: Campos, automatico?: boolean) => Promise<void>;
+  /** Devolve se há uma pré-visualização nova. */
+  pedirPrevia: (c: Campos, automatico?: boolean) => Promise<boolean>;
   /** Porque falhou a última pré-visualização automática ("" = nada a mostrar). */
   erroPrevia: string;
   /** `chaveDaPrevia` dos campos com que se fez a pré-visualização que se vê ("" = nenhuma). */
   previaDe: string;
   /** `confirmacao`: texto a confirmar antes de gerar (muitas rifas por folha); vazio = não pergunta. */
-  pedirGerar: (c: Campos, confirmacao: string) => Promise<void>;
+  /** Devolve se a geração começou. */
+  pedirGerar: (c: Campos, confirmacao: string) => Promise<boolean>;
   cancelar: () => Promise<void>;
   /** O nome do ficheiro dos algarismos reutilizado da última vez nesta sessão ("" se não houve). */
   algarismosLembrados: string;
@@ -347,12 +350,13 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   }, [aplicar, falhar]);
 
   // ---- ações
-  const executar = useCallback(
+  /** Faz um pedido com a sessão e aplica a resposta; devolve se correu bem (se não, já se disse porquê). */
+  const tentar = useCallback(
     async (
       que: Exclude<Ocupado, null>,
       pedido: (sid: string) => Promise<Sessao>,
       depois?: (s: Sessao) => void,
-    ) => {
+    ): Promise<boolean> => {
       setOcupado(que);
       let sid = "";
       try {
@@ -366,16 +370,24 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
           sid = await garantirSessao();
           s = await pedido(sid);
         }
-        if (id.current !== sid) return; // entretanto a sessão foi apagada: esta resposta já não interessa
+        if (id.current !== sid) return false; // entretanto a sessão foi apagada: esta resposta já não interessa
         aplicar(s);
         depois?.(s);
+        return true;
       } catch (e) {
         await falhar(e, sid);
+        return false;
       } finally {
         setOcupado(null);
       }
     },
     [aplicar, falhar, garantirSessao, largarSessao],
+  );
+  const executar = useCallback(
+    async (...pedido: Parameters<typeof tentar>): Promise<void> => {
+      await tentar(...pedido);
+    },
+    [tentar],
   );
 
   const mostrarErrosDeFicheiros = useCallback(
@@ -476,33 +488,33 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       previaDe,
       pedirPrevia: async (c, automatico = false) => {
         const sid = id.current;
-        if (!sid) return;
+        if (!sid) return false;
         const chave = chaveDaPrevia(c);
-        if (!automatico) {
-          await executar(
+        if (!automatico)
+          return tentar(
             "previa",
             (atual) => api.previa(atual, c),
             () => setPreviaDe(chave),
           );
-          return;
-        }
         setOcupado("previa");
         try {
           const s = await api.previa(sid, c);
-          if (id.current !== sid) return;
+          if (id.current !== sid) return false;
           aplicar(s);
           setPreviaDe(chave);
+          return true;
         } catch (e) {
           if (sessaoPerdida(e)) falharEmFundo(e, sid);
           else if (id.current === sid) setErroPrevia(e instanceof ErroApi ? e.message : t("web_erro_rede"));
+          return false;
         } finally {
           setOcupado(null);
         }
       },
       pedirGerar: async (c, confirmacao) => {
-        if (!id.current) return;
-        if (confirmacao && !(await confirmar(confirmacao, t("gerar")))) return;
-        await executar("gerar", (sid) => api.gerar(sid, c));
+        if (!id.current) return false;
+        if (confirmacao && !(await confirmar(confirmacao, t("gerar")))) return false;
+        return tentar("gerar", (sid) => api.gerar(sid, c));
       },
       cancelar: async () => {
         const sid = id.current;
@@ -577,6 +589,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       erroPrevia,
       previaDe,
       lembrado,
+      tentar,
       executar,
       aplicar,
       mostrarErrosDeFicheiros,

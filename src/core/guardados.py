@@ -46,12 +46,14 @@ class Guardado:
     qr: str | None = None
     qr_posicao: str | None = None
     qr_tamanho: str | None = None
+    qr_id: str | None = None        # sem ele, um guardado com QR e de uma rifa sem identificador
     assinatura: str | None = None
+    preco: str | None = None
     atualizado_em: int = 0          # epoch segundos (UTC); quem chama decide a hora
 
 
 OPCOES = ("inicio", "fim", "digitos", "modo", "por_ficheiro", "papel", "margem", "prefixos", "saltar", "cor_serie", "cor_numeros", "nome_saida")
-OPCOES_RECENTES = ("porfolha", "marcas", "logo_posicao", "logo_tamanho", "qr", "qr_posicao", "qr_tamanho", "assinatura")      # as que podem ser None
+OPCOES_RECENTES = ("porfolha", "marcas", "logo_posicao", "logo_tamanho", "qr", "qr_posicao", "qr_tamanho", "qr_id", "assinatura", "preco")      # as que podem ser None
 
 
 def validar_nome(nome: str) -> str:

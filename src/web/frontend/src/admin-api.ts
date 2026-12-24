@@ -197,6 +197,10 @@ export interface ComentarioDoDono {
   pais: string;
   texto: string;
   estado: EstadoComentario;
+  /** Se quem escreveu autorizou a citação fora da página «Comentários» (sem resposta: não). */
+  citar: boolean;
+  /** O tipo de organização que indicou (`opiniao.ORGANIZACOES`), ou vazio. */
+  organizacao: string;
 }
 
 /** O que o dono faz com cada comentário: «escondido» tira-o da página pública sem o apagar. */
@@ -454,7 +458,7 @@ export const adminApi = {
       "DELETE",
     );
   },
-  /** Os comentários como o dono os vê: só o país, o texto e o estado (`estado` filtra por um deles). */
+  /** Os comentários como o dono os vê: só o país, o texto, o estado e se os pode citar (`estado` filtra por um deles). */
   comentarios: (estado: EstadoComentario | "" = "") =>
     ver<ComentariosDoDono>(`/api/admin/comentarios${estado ? `?estado=${estado}` : ""}`),
   async comentarioEstado(id: string, estado: EstadoComentario): Promise<void> {
@@ -462,6 +466,9 @@ export const adminApi = {
   },
   async comentariosLidos(): Promise<void> {
     await pedirJson("/api/admin/comentarios/lidos", "POST");
+  },
+  async comentarioNaoCitar(id: string): Promise<void> {
+    await pedirJson(`/api/admin/comentarios/${encodeURIComponent(id)}/nao-citar`, "POST");
   },
   async apagarComentario(id: string): Promise<void> {
     await pedirJson(`/api/admin/comentarios/${encodeURIComponent(id)}`, "DELETE");

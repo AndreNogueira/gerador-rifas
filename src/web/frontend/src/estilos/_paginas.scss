@@ -625,6 +625,10 @@
   margin: 0 0 10px;
   padding: 0;
   list-style: none;
+
+  a {
+    display: block; // o bilhete inteiro é a ligação para o gerador já com esse desenho
+  }
 }
 .landing-titulo-seccao {
   margin-bottom: 10px;

@@ -738,7 +738,7 @@ def test_a_pagina_dos_modelos_mostra_os_25_desenhos(lg):
     assert len(imagens) == 25 and len({a for _, _, a in imagens}) == 25
     publico_ = Path(__file__).resolve().parents[1] / "src/web/frontend/public"
     for destino, src, _ in imagens:
-        assert destino.startswith(seo.caminho_na_lingua("/criar", lg) + "#galeria-"), destino
+        assert destino.startswith(seo.caminho_na_lingua("/criar", lg) + "?galeria="), destino
         assert (publico_ / src.lstrip("/")).is_file(), src
     assert len(seo.ROTAS["/modelos-de-rifa"].titulo(lg)) <= 60
     for origem in ("/", "/como-fazer"):

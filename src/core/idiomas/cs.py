@@ -7,7 +7,7 @@ T = {
                          "každé 2×: na útržku a na hlavní části losu.\nNalezeno: {achados}."),
     "err_sequencia": "Vzorová čísla jsou neúplná: {numero} se vyskytuje {vezes}× místo 2× (útržek + hlavní část).",
     "nenhum": "žádná",
-    "err_apagar": "Nepodařilo se odstranit vzorová čísla ze šablony.",
+    "err_apagar": "Nepodařilo se odstranit vzorová čísla ze šablony. V Canvě dejte každé vzorové číslo do samostatného textového pole a exportujte PDF znovu.",
     "aviso_letra_diferente": "⚠ PDF s číslicemi používá písmo „{usada}“, ale šablona používá „{pedida}“. Zkontrolujte v náhledu, že jsou stejná.",
     "err_img_vazia": "Obrázek s číslicemi se zdá být prázdný (nic se neliší od pozadí).",
     "err_img_simbolos": ("V obrázku s číslicemi jsem našel {n} znaků místo 10.\n\n"

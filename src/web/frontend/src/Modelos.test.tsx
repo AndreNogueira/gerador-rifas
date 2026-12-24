@@ -26,12 +26,12 @@ describe("modelos de rifa (#313)", () => {
     expect(imagens).toHaveLength(25);
     expect(screen.getByRole("img", { name: /Natal/ }).closest("a")).toHaveAttribute(
       "href",
-      "/criar#galeria-natal",
+      "/criar?galeria=natal",
     );
   });
 
-  it("`/criar#galeria-natal` abre a galeria com o Natal escolhido", async () => {
-    abrir("/criar#galeria-natal");
+  it("`/criar?galeria=natal` abre a galeria com o Natal escolhido", async () => {
+    abrir("/criar?galeria=natal");
     const galeria = await screen.findByTestId("galeria");
     expect(galeria).toHaveAttribute("open");
     expect(screen.getByTestId("galeria-desenho")).toHaveTextContent("Natal");

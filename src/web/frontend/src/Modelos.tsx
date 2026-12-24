@@ -16,7 +16,7 @@ const TODOS: [string, string[]][] = [
 ];
 const nomeDe = (id: string) => DESENHOS.find((d) => d.id === id)?.nome ?? id;
 
-/** `/modelos-de-rifa` (#313): os desenhos da galeria; carregar num abre o gerador com ele já escolhido (`/criar#galeria-<id>`). */
+/** `/modelos-de-rifa` (#313): os desenhos da galeria; carregar num abre o gerador com ele já escolhido (`/criar?galeria=<id>`). */
 export function Modelos() {
   const { t, lingua } = useI18n();
   return (
@@ -35,7 +35,7 @@ export function Modelos() {
             <ul className="lista-modelos">
               {ids.map((id) => (
                 <li key={id}>
-                  <Ligacao para={`/criar#galeria-${id}`}>
+                  <Ligacao para={`/criar?galeria=${id}`}>
                     <img
                       src={`/galeria/${id}-${lingua}.webp`}
                       alt={t("web_modelos_alt", { nome: nomeDe(id) })}

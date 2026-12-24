@@ -1,4 +1,4 @@
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, type RefObject, useEffect, useRef, useState } from "react";
 import type { Calculo, Campos, Cor, Ficheiro, Sessao } from "./api";
 import { EtiquetasNumeradas } from "./EtiquetasNumeradas";
 import { PAPEIS } from "./formulario";
@@ -41,9 +41,31 @@ export function Cartao({ passo, titulo, children }: { passo: number; titulo: str
   );
 }
 
-function Estado({ cor, testid, children }: { cor: Cor; testid: string; children: ReactNode }) {
+function Estado({
+  cor,
+  testid,
+  id,
+  anunciar = false,
+  children,
+}: {
+  cor: Cor;
+  testid: string;
+  id?: string;
+  /** Um leitor de ecrã lê o texto quando ele muda. */
+  anunciar?: boolean;
+  children: ReactNode;
+}) {
   return (
-    <p className={`estado cor-${cor}`} data-testid={testid}>
+    <p className={`estado cor-${cor}`} data-testid={testid} id={id} role={anunciar ? "status" : undefined}>
+      {children}
+    </p>
+  );
+}
+
+/** Porque é que um campo tem de ser corrigido, logo por baixo dele (o campo aponta para aqui com `aria-describedby`). */
+function ErroDoCampo({ id, children }: { id: string; children: ReactNode }) {
+  return (
+    <p className="erro-campo" id={id} data-testid={id}>
       {children}
     </p>
   );
@@ -137,7 +159,12 @@ export function CartaoTemplate({
   perdeuFicheiros,
   erroAoAbrir,
   aoEscolher,
+  aoAlternarGaleria,
+  desenhoPedido,
 }: PropsComuns & {
+  /** O desenho da galeria que veio no endereço ("" = nenhum). */
+  desenhoPedido: string;
+  aoAlternarGaleria: (aberta: boolean) => void;
   campos: Campos;
   calculo: Calculo | null;
   /** A sessão expirou com ficheiros lá dentro: diz-se aqui, onde se carregam de novo. */
@@ -175,18 +202,25 @@ export function CartaoTemplate({
         </Estado>
       ) : (
         <Estado cor={ficheiro ? COR_DO_ESTADO[ficheiro.estado] : "suave"} testid="estado-template">
-          {ficheiro?.texto ?? ""}
+          {ficheiro?.texto ?? t("web_c1_vazio")}
         </Estado>
       )}
-      <p className="suave dica" data-testid="aviso-licenca">
-        {t("web_aviso_licenca")}
-      </p>
-      <Galeria desativado={bloqueado || ocupado !== null} />
+      <Galeria
+        desativado={bloqueado || ocupado !== null}
+        campos={campos}
+        mudarPreco={(v) => mudar("preco", v)}
+        aoAlternar={aoAlternarGaleria}
+        pedido={desenhoPedido}
+      />
       <EtiquetasNumeradas desativado={bloqueado || ocupado !== null} />
       <p className="suave">
         <Ligacao para="/editor" className="editor-ligacao" data-testid="ligacao-editor">
           {t("web_editor")} →
         </Ligacao>
+      </p>
+      {/* depois das duas vias (o ficheiro próprio e os desenhos prontos): primeiro o que fazer, a seguir o que confirmar */}
+      <p className="suave dica" data-testid="aviso-licenca">
+        {t("web_aviso_licenca")}
       </p>
       {sessao?.info?.tem_folha && (
         <div className="folha">
@@ -252,11 +286,25 @@ export function CartaoAlgarismos({
   aoEscolher,
   aoPedirAjuda,
   lembrado = "",
-}: PropsComuns & { aoEscolher: (f: File) => void; aoPedirAjuda: ReactNode; lembrado?: string }) {
+  galeriaAberta,
+}: PropsComuns & {
+  aoEscolher: (f: File) => void;
+  aoPedirAjuda: ReactNode;
+  lembrado?: string;
+  galeriaAberta: boolean;
+}) {
   const { t } = useI18n();
   const ficheiro = sessao?.algarismos;
-  // já preenchido (upload manual ou a galeria, que o faz sozinha): o «(obrigatório)» deixa de fazer sentido
-  const titulo = ficheiro?.estado === "ok" ? t("c2_titulo_sem_obrigatorio") : t("c2_titulo");
+  // ainda não se enviou nada: tanto pode vir um modelo próprio (que precisa dos algarismos) como um desenho da galeria (que já os traz)
+  const nadaEnviado =
+    (sessao?.template.estado ?? "vazio") === "vazio" &&
+    (ficheiro?.estado ?? "vazio") === "vazio" &&
+    !ficheiro?.nome;
+  // já preenchido (upload manual ou a galeria, que o faz sozinha), ou a caminho disso com a galeria aberta: «(obrigatório)» não faz sentido
+  const titulo =
+    ficheiro?.estado === "ok" || (nadaEnviado && galeriaAberta)
+      ? t("c2_titulo_sem_obrigatorio")
+      : t("c2_titulo");
   return (
     <Cartao passo={2} titulo={titulo}>
       <Carregar
@@ -272,7 +320,7 @@ export function CartaoAlgarismos({
         </Estado>
       ) : (
         <Estado cor={ficheiro ? COR_DO_ESTADO[ficheiro.estado] : "suave"} testid="estado-algarismos">
-          {ficheiro?.texto ?? ""}
+          {nadaEnviado ? t("web_c2_galeria") : ficheiro?.texto}
         </Estado>
       )}
       {lembrado && ficheiro?.estado === "ok" && (
@@ -296,6 +344,15 @@ export function CartaoNumeros({
 }) {
   const { t } = useI18n();
   const resumo = calculo?.resumo;
+  const receita = calculo?.receita;
+  const mau = resumo?.campo;
+  /** O estado de cada campo: o que está mal aponta para o erro por baixo dele; os outros, para o resumo. */
+  const estado = (campo: keyof Campos, dica = "") => ({
+    "aria-invalid": mau === campo,
+    "aria-describedby": [dica, mau === campo ? "erro-numeros" : "resumo-numeros"].filter(Boolean).join(" "),
+  });
+  const erroDe = (...campos: (keyof Campos)[]) =>
+    mau && campos.includes(mau) && <ErroDoCampo id="erro-numeros">{resumo?.texto}</ErroDoCampo>;
   return (
     <Cartao passo={3} titulo={t("c3_titulo")}>
       <div className="linha">
@@ -306,6 +363,7 @@ export function CartaoNumeros({
             onChange={(e) => mudar("inicio", e.target.value)}
             inputMode="numeric"
             data-testid="de"
+            {...estado("inicio")}
           />
         </label>
         <label>
@@ -315,6 +373,7 @@ export function CartaoNumeros({
             onChange={(e) => mudar("fim", e.target.value)}
             inputMode="numeric"
             data-testid="ate"
+            {...estado("fim")}
           />
         </label>
         <label>
@@ -324,9 +383,11 @@ export function CartaoNumeros({
             onChange={(e) => mudar("digitos", e.target.value)}
             inputMode="numeric"
             data-testid="algarismos"
+            {...estado("digitos")}
           />
         </label>
       </div>
+      {erroDe("inicio", "fim", "digitos")}
       <fieldset className="modo" data-testid="modo">
         {(["varios", "unico"] as const).map((m) => (
           <label key={m} className="opcao">
@@ -349,8 +410,10 @@ export function CartaoNumeros({
           disabled={campos.modo !== "varios"}
           inputMode="numeric"
           data-testid="max-ficheiro"
+          {...estado("max_ficheiro")}
         />
       </label>
+      {erroDe("max_ficheiro")}
       <div className="linha extras">
         <label>
           {t("web_prefixos")}
@@ -360,8 +423,8 @@ export function CartaoNumeros({
             placeholder="A-   /   A-, B-, C-"
             maxLength={120}
             autoComplete="off"
-            aria-describedby="dica-prefixos"
             data-testid="prefixos"
+            {...estado("prefixos", "dica-prefixos")}
           />
         </label>
         <label>
@@ -373,9 +436,11 @@ export function CartaoNumeros({
             maxLength={300}
             autoComplete="off"
             data-testid="saltar"
+            {...estado("saltar")}
           />
         </label>
       </div>
+      {erroDe("prefixos", "saltar")}
       <p className="suave dica" id="dica-prefixos">
         {t("web_prefixos_dica")}
       </p>
@@ -389,9 +454,32 @@ export function CartaoNumeros({
         {t("web_cor_serie")}
       </label>
       <MarcaPropria campos={campos} mudar={mudar} />
-      <Estado cor={resumo?.aviso ? "aviso" : "suave"} testid="resumo">
+      <Estado cor={resumo?.aviso ? "aviso" : "suave"} testid="resumo" id="resumo-numeros" anunciar>
         {resumo?.texto ?? ""}
       </Estado>
+      <label>
+        {t("web_preco_cada")}
+        <input
+          value={campos.preco}
+          onChange={(e) => mudar("preco", e.target.value)}
+          placeholder={receita?.exemplo}
+          inputMode="decimal"
+          maxLength={20}
+          autoComplete="off"
+          aria-invalid={!!receita?.erro}
+          aria-describedby={receita?.erro ? "erro-preco" : "receita"}
+          data-testid="preco"
+        />
+      </label>
+      {receita?.erro && <ErroDoCampo id="erro-preco">{receita.erro}</ErroDoCampo>}
+      <p className="receita" id="receita" role="status" data-testid="receita">
+        {receita?.texto}
+      </p>
+      {receita?.texto && (
+        <Ligacao para="/calculadora-de-rifa" className="ajuda" data-testid="ligacao-calculadora">
+          {t("web_calculadora")} →
+        </Ligacao>
+      )}
     </Cartao>
   );
 }
@@ -399,9 +487,14 @@ export function CartaoNumeros({
 export function CartaoDestino({
   campos,
   mudar,
+  faltaNome,
+  caixaDoNome,
 }: {
   campos: Campos;
   mudar: (c: keyof Campos, v: string) => void;
+  /** Carregou-se em «Gerar PDFs» sem nome: diz-se por baixo do campo. */
+  faltaNome: boolean;
+  caixaDoNome: RefObject<HTMLInputElement | null>;
 }) {
   const { t } = useI18n();
   return (
@@ -409,13 +502,18 @@ export function CartaoDestino({
       <label>
         {t("nome_ficheiros")}
         <input
+          ref={caixaDoNome}
           value={campos.nome}
           onChange={(e) => mudar("nome", e.target.value)}
           placeholder={t("nome_placeholder")}
           maxLength={200}
+          aria-required="true"
+          aria-invalid={faltaNome}
+          aria-describedby={faltaNome ? "erro-nome" : undefined}
           data-testid="nome"
         />
       </label>
+      {faltaNome && <ErroDoCampo id="erro-nome">{t("err_nome")}</ErroDoCampo>}
     </Cartao>
   );
 }

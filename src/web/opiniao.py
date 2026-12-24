@@ -4,6 +4,9 @@ PRIVACIDADE (a Política de privacidade das 22 línguas diz exatamente isto, `le
  - o comentário guarda-se com o texto, a data, o nome que a pessoa quiser mostrar (ou nenhum) e o **país** de onde veio (`CF-IPCountry`, o mesmo código de duas letras
    das estatísticas; `??` se não vier). **Nunca o endereço IP**: o limite de comentários por hora conta-se em memória e esquece-se (`LimiteHorario`);
  - a página pública nunca devolve o país nem o id interno do visitante: só o texto, o nome a mostrar e o dia; o país só o dono vê, no painel;
+ - a autorização para citar o comentário fora da página «Comentários» (`citar`) é opcional e vem desligada; só com ela se guarda o tipo de organização, se a
+   pessoa o disser. Os comentários sem resposta (os antigos) são «não citar». Só o dono vê as duas coisas, no painel, onde pode retirar a autorização a quem o
+   pedir, mas nunca dá-la por ninguém. O que se cita, e onde, é sempre escolhido à mão;
  - quem escolhe ficar anónimo não tem nome; quem escolhe mostrar nome e não escreve nenhum aparece como «Visitante n.º ####» (um número tirado do id do comentário).
 O texto de um comentário nunca vai para os registos nem para as métricas (só «houve um comentário», anónimo ou com nome).
 """
@@ -27,12 +30,15 @@ TOTAL_POR_HORA = 100                               # e no site inteiro (trava um
 
 _ESQUEMA = (
     "CREATE TABLE IF NOT EXISTS comentarios(id TEXT PRIMARY KEY, criado BIGINT NOT NULL, anonimo INTEGER NOT NULL, nome TEXT NOT NULL, "
-    "texto TEXT NOT NULL, pais TEXT NOT NULL DEFAULT '', estado TEXT NOT NULL DEFAULT 'novo')",
+    "texto TEXT NOT NULL, pais TEXT NOT NULL DEFAULT '', estado TEXT NOT NULL DEFAULT 'novo', citar INTEGER NOT NULL DEFAULT 0, "
+    "organizacao TEXT NOT NULL DEFAULT '')",
     "CREATE INDEX IF NOT EXISTS ix_comentarios_criado ON comentarios(criado)",
 )
 # a 1.ª versao guardava o endereco IP: numa tabela que ja exista acrescenta-se o pais e APAGA-SE a coluna do IP (e tudo o que tinha)
 _MIGRACOES = ("ALTER TABLE comentarios ADD COLUMN pais TEXT NOT NULL DEFAULT ''", "ALTER TABLE comentarios DROP COLUMN ip",
-              "ALTER TABLE comentarios ADD COLUMN estado TEXT NOT NULL DEFAULT 'novo'")
+              "ALTER TABLE comentarios ADD COLUMN estado TEXT NOT NULL DEFAULT 'novo'",
+              "ALTER TABLE comentarios ADD COLUMN citar INTEGER NOT NULL DEFAULT 0", "ALTER TABLE comentarios ADD COLUMN organizacao TEXT NOT NULL DEFAULT ''")
+ORGANIZACOES = ("escola", "associacao", "clube", "bombeiros", "festa", "paroquia", "outra")      # o tipo que quem autoriza a citação pode indicar
 ESTADOS = ("novo", "lido", "favorito", "escondido")   # o que o dono faz com cada comentário; «escondido» deixa de aparecer na página pública (sem o apagar)
 _CONTROLO = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f​-‏‪-‮⁦-⁩]")      # controlo e marcas que invertem/escondem texto
 
@@ -87,15 +93,17 @@ class Comentarios(BaseSql):
             for m in _MIGRACOES:
                 with contextlib.suppress(Exception):            # «a coluna ja existe» / «nao existe»: o que se queria ja esta feito
                     super()._executar(m)
-            super()._executar("SELECT pais, estado FROM comentarios LIMIT 1")      # falha se a migracao nao chegou ao fim: tenta-se outra vez no pedido seguinte
+            super()._executar("SELECT pais, estado, citar, organizacao FROM comentarios LIMIT 1")      # falha se a migracao nao chegou ao fim: tenta-se outra vez no pedido seguinte
             self._migrado = True
         return super()._executar(sql, args)
 
-    def criar(self, texto: str, anonimo: bool, nome: str, pais: str) -> str:
-        """Guarda um comentário (já limpo e validado) e devolve o id. `pais`: o código de duas letras (ou `??`); nunca o endereço IP."""
+    def criar(self, texto: str, anonimo: bool, nome: str, pais: str, citar: bool = False, organizacao: str = "") -> str:
+        """Guarda um comentário (já limpo e validado) e devolve o id. `pais`: o código de duas letras (ou `??`); nunca o endereço IP.
+        `organizacao` (um de `ORGANIZACOES`) só se guarda com a autorização para citar: sem ela não serve para nada."""
         id_ = secrets.token_urlsafe(8)
-        self._executar("INSERT INTO comentarios(id, criado, anonimo, nome, texto, pais) VALUES (%s, %s, %s, %s, %s, %s)",
-                       (id_, int(self._relogio()), 1 if anonimo else 0, "" if anonimo else nome, texto, pais[:2] if pais else "??"))
+        self._executar("INSERT INTO comentarios(id, criado, anonimo, nome, texto, pais, citar, organizacao) VALUES (%s, %s, %s, %s, %s, %s, %s, %s)",
+                       (id_, int(self._relogio()), 1 if anonimo else 0, "" if anonimo else nome, texto, pais[:2] if pais else "??",
+                        1 if citar else 0, organizacao if citar and organizacao in ORGANIZACOES else ""))
         return id_
 
     def na_ultima_hora(self) -> int:
@@ -129,11 +137,12 @@ class Comentarios(BaseSql):
         return int(self._executar("SELECT COUNT(*) FROM comentarios WHERE estado = 'novo'")[0][0])
 
     def para_admin(self, limite: int = 500, estado: str = "") -> list[dict]:
-        """O que o dono vê: o id (para agir), o país de onde veio, o texto e o estado (novo, lido, favorito, escondido). Mais nada (não interessa quem escreveu).
+        """O que o dono vê: o id (para agir), o país de onde veio, o texto, o estado (novo, lido, favorito, escondido) e se o
+        pode citar (com o tipo de organização, se a pessoa o disse). Mais nada (não interessa quem escreveu).
         `estado` filtra por um deles."""
         onde, args = ("WHERE estado = %s", (estado, limite)) if estado in ESTADOS else ("", (limite,))
-        return [{"id": i, "pais": p or "??", "texto": t, "estado": e} for i, p, t, e in
-                self._executar(f"SELECT id, pais, texto, estado FROM comentarios {onde} ORDER BY criado DESC, id DESC LIMIT %s", args)]    # noqa: S608 - `onde` e constante
+        return [{"id": i, "pais": p or "??", "texto": t, "estado": e, "citar": bool(c), "organizacao": o} for i, p, t, e, c, o in
+                self._executar(f"SELECT id, pais, texto, estado, citar, organizacao FROM comentarios {onde} ORDER BY criado DESC, id DESC LIMIT %s", args)]    # noqa: S608 - `onde` e constante
 
     def definir_estado(self, id_: str, estado: str) -> bool:
         """Muda o estado de um comentário; False se não existe ou o estado é inválido."""
@@ -141,6 +150,10 @@ class Comentarios(BaseSql):
             return False
         self._executar("UPDATE comentarios SET estado = %s WHERE id = %s", (estado, id_))
         return True
+
+    def nao_citar(self, id_: str) -> bool:
+        """Retira a autorização para citar (a pedido de quem escreveu) e o tipo de organização; False se o comentário não existe. Não há forma de a dar."""
+        return bool(self._executar("UPDATE comentarios SET citar = 0, organizacao = '' WHERE id = %s RETURNING id", (id_,)))
 
     def marcar_lidos(self) -> int:
         """Todos os «novo» passam a «lido»; devolve quantos."""

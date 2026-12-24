@@ -1,5 +1,6 @@
 import { Component, type ReactNode, useCallback, useEffect, useState } from "react";
 import { api, ErroRede } from "./api";
+import { avisarErroDaPagina } from "./erroCliente";
 import { useI18n } from "./i18n";
 
 /** O que fica no lugar da página que falhou. Só recarrega depois de o servidor responder: sem rede o browser trocava o site pela página de erro dele. */
@@ -48,6 +49,9 @@ export class LimiteDeErro extends Component<Props, { erro: unknown; falhou: bool
   state = { erro: null as unknown, falhou: false };
   static getDerivedStateFromError(erro: unknown) {
     return { erro, falhou: true };
+  }
+  componentDidCatch(erro: unknown) {
+    avisarErroDaPagina(erro);
   }
   componentDidUpdate(antes: Props) {
     if (this.state.falhou && antes.caminho !== this.props.caminho)

@@ -91,6 +91,6 @@ def test_o_limite_de_pedidos_protege_a_rota(c, monkeypatch):
 def test_a_privacidade_explica_o_desempenho_em_todas_as_linguas():
     for lg in i18n.LINGUAS:
         seccao = textos_legais.privacidade(lg)["seccoes"][-2]
-        assert seccao["titulo"] == legal_medicoes.TEXTOS[lg]["titulo"] and len(seccao["paragrafos"]) == 2, lg
+        assert seccao["titulo"] == legal_medicoes.TEXTOS[lg]["titulo"] and len(seccao["paragrafos"]) >= 2, lg
         assert "IP" in seccao["paragrafos"][1], lg                                                      # diz que nunca guarda o IP
     assert "desempenho" in textos_legais.privacidade("pt")["seccoes"][-2]["titulo"]

@@ -136,7 +136,7 @@
   // a mesma caixa (traço, raio, fundo) de «.carregar»: a galeria é uma alternativa com o MESMO peso visual ao PDF do Canva,
   // não um link secundário por baixo dele (ver `CartaoTemplate` em cartoes.tsx)
   display: grid;
-  gap: 10px;
+  gap: 0; // fechada, o conteúdo escondido do <details> também conta como uma linha da grelha: com espaço, sobrava em baixo
   border: 2px var(--zona-estilo) color-mix(in srgb, var(--cor) 55%, var(--linha));
   border-radius: calc(var(--raio-c) + 2px);
   padding: 10px;
@@ -145,6 +145,7 @@
   // aberta, a caixa volta a ficar transparente: o conteúdo (campos, texto suave) é o mesmo de sempre e não deve ler-se
   // sobre a tinta de --cor (o teste de contraste dos 14 temas mede o texto desta caixa aberta, em claro e escuro)
   &[open] {
+    gap: 10px;
     border-color: transparent;
     background: transparent;
     padding: 10px 0 0;
@@ -226,6 +227,11 @@
     border: var(--borda) solid var(--linha);
     border-radius: var(--raio-c);
     background: #fff;
+
+    // os bilhetes de meia largura da folha: à mesma largura ficavam muito maiores do que os outros
+    &.estreita {
+      max-width: 20rem;
+    }
   }
   // as caixas de texto com o limite à vista («12/50» no canto)
   .campo-contado {
@@ -441,6 +447,21 @@
   overflow-wrap: anywhere;
   min-height: 1.5em;
 }
+// o que há a corrigir num campo, logo por baixo dele. Puxado para a cor do texto: o `--erro` sozinho não chega a 4,5:1 em todos os temas
+.erro-campo {
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+  color: color-mix(in srgb, var(--erro) 60%, var(--texto));
+}
+.receita {
+  margin: 0;
+  font-weight: 600;
+}
+.passo input[aria-invalid="true"] {
+  border-color: var(--erro);
+}
 .ajuda {
   font-size: 0.9rem;
   font-weight: 600;
@@ -479,6 +500,32 @@
     }
   }
 }
+// o resto das ações, por baixo de uma linha: «listas e folhas» e «partilhar e guardar», cada grupo em 2 colunas (1 com a letra muito aumentada)
+.acoes-mais {
+  display: grid;
+  gap: 16px;
+  margin-top: 6px;
+  padding-top: 14px;
+  border-top: 1px solid var(--linha);
+}
+.acoes-grupo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(8.5rem, 50% - 4px)), 1fr));
+  gap: 8px;
+
+  > button {
+    justify-content: flex-start;
+    gap: 8px;
+    padding-inline: 6px; // a 360 px cada palavra cabe inteira na sua coluna
+    font-size: 0.95rem;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+}
+// o cartão dos guias fica à mesma distância que os cartões da coluna entre si
+.inicio-mais {
+  margin-top: 18px;
+}
 .registo {
   margin: 0;
   max-height: 9rem;
@@ -515,6 +562,17 @@
     background: linear-gradient(120deg, var(--entrega-1), var(--entrega-2));
     padding-block: 11px;
   }
+}
+// «PDFs gerados» / «Pré-visualização…»: o resultado está pronto fora do ecrã e a pessoa está a fazer outra coisa (`resultado.tsx`).
+// Em cima, porque em baixo já ficam os avisos dos cookies e da sessão
+.aviso-pronto {
+  position: fixed;
+  top: 12px;
+  left: 50%;
+  z-index: 30;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+  transform: translateX(-50%);
 }
 
 // o convite a deixar um comentário depois de descarregar (Convite.tsx): um aviso discreto dentro do cartão da entrega, não uma janela

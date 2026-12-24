@@ -25,10 +25,10 @@ async function abrir(variante: "topo" | "cartao" = "topo") {
 
 describe("endereços e ligações de partilha", () => {
   it("o endereço leva a língua do URL; o português fica em /", () => {
-    expect(enderecoParaPartilhar("https://rifas.pt", "pt")).toBe("https://rifas.pt/");
-    expect(enderecoParaPartilhar("https://rifas.pt", null)).toBe("https://rifas.pt/");
-    expect(enderecoParaPartilhar("https://rifas.pt", "en")).toBe("https://rifas.pt/en");
-    expect(enderecoParaPartilhar("https://rifas.pt", "ja")).toBe("https://rifas.pt/ja");
+    expect(enderecoParaPartilhar("https://rifas.pt", "pt")).toBe("https://rifas.pt/?utm_source=partilha");
+    expect(enderecoParaPartilhar("https://rifas.pt", null)).toBe("https://rifas.pt/?utm_source=partilha");
+    expect(enderecoParaPartilhar("https://rifas.pt", "en")).toBe("https://rifas.pt/en?utm_source=partilha");
+    expect(enderecoParaPartilhar("https://rifas.pt", "ja")).toBe("https://rifas.pt/ja?utm_source=partilha");
   });
 
   it("partilha a página atual se for pública, sem parâmetros; no gerador e nas páginas sem índice, a inicial (#352)", () => {
@@ -83,7 +83,9 @@ describe("o botão Partilhar", () => {
     const wa = within(lista).getByTestId("partilhar-whatsapp");
     expect(wa).toHaveAttribute("target", "_blank");
     expect(wa).toHaveAttribute("rel", "noopener noreferrer");
-    expect(wa.getAttribute("href")).toContain(encodeURIComponent(`${window.location.origin}/`));
+    expect(wa.getAttribute("href")).toContain(
+      encodeURIComponent(`${window.location.origin}/?utm_source=partilha`),
+    );
     expect(within(lista).queryByTestId("partilhar-nativa")).not.toBeInTheDocument();
   });
 
@@ -93,7 +95,7 @@ describe("o botão Partilhar", () => {
     await abrir();
     await userEvent.click(screen.getByTestId("partilhar-abrir-topo"));
     await userEvent.click(screen.getByTestId("partilhar-copiar"));
-    expect(escrever).toHaveBeenCalledWith(`${window.location.origin}/`);
+    expect(escrever).toHaveBeenCalledWith(`${window.location.origin}/?utm_source=partilha`);
     expect(await screen.findByText("Ligação copiada.")).toBeInTheDocument();
   });
 
@@ -103,7 +105,9 @@ describe("o botão Partilhar", () => {
     await abrir();
     await userEvent.click(screen.getByTestId("partilhar-abrir-topo"));
     await userEvent.click(screen.getByTestId("partilhar-nativa"));
-    expect(partilhar).toHaveBeenCalledWith(expect.objectContaining({ url: `${window.location.origin}/` }));
+    expect(partilhar).toHaveBeenCalledWith(
+      expect.objectContaining({ url: `${window.location.origin}/?utm_source=partilha` }),
+    );
   });
 
   it("num guia partilha o guia, com o título da página; o cartão dos ficheiros continua a dar a inicial (#352)", async () => {
@@ -118,8 +122,26 @@ describe("o botão Partilhar", () => {
     await abrir("cartao");
     await userEvent.click(screen.getByTestId("partilhar-abrir-cartao"));
     expect(screen.getByTestId("partilhar-whatsapp").getAttribute("href")).toMatch(
-      new RegExp(`${encodeURIComponent(`${window.location.origin}/`)}$`),
+      new RegExp(`${encodeURIComponent(`${window.location.origin}/?utm_source=partilha`)}$`),
     );
+  });
+
+  it("o resultado do sorteio partilha-se tal como está, sem etiqueta (#353)", async () => {
+    const url = `${window.location.origin}/sorteio?de=1&ate=10&s=abc`;
+    render(
+      <ProvedorI18n>
+        <ProvedorDialogos>
+          <Partilhar
+            variante="resultado"
+            conteudo={{ rotulo: "Partilhar o resultado", assunto: "Sorteio", texto: "Saiu o 7", url }}
+          />
+        </ProvedorDialogos>
+      </ProvedorI18n>,
+    );
+    await userEvent.click(await screen.findByTestId("partilhar-abrir-resultado"));
+    const href = screen.getByTestId("partilhar-whatsapp").getAttribute("href") ?? "";
+    expect(href).toBe(`https://wa.me/?text=${encodeURIComponent(`Saiu o 7 ${url}`)}`);
+    expect(href).not.toContain("utm_source");
   });
 
   it("no cartão dos ficheiros convida a partilhar", async () => {

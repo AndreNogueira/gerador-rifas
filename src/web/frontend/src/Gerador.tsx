@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { type RefObject, useEffect, useRef, useState } from "react";
 import type { Calculo, Campos, Sessao } from "./api";
 import { api, ErroApi, ErroRede } from "./api";
 import { ConviteComentario, jaConvidou } from "./Convite";
@@ -13,7 +13,8 @@ import { Icone } from "./icones";
 import { MensagemComprador } from "./MensagemComprador";
 import { MeusGuardados } from "./MeusGuardados";
 import { Partilhar } from "./Partilhar";
-import { enderecoPublico, Ligacao } from "./rota";
+import { useResultado } from "./resultado";
+import { enderecoPublico, galeriaNoEndereco, Ligacao, navegar, useLocalizacao } from "./rota";
 import { aCorrer, chaveDaPrevia, useSessao } from "./sessao";
 
 const TOPICO_ALGARISMOS = 3; // posição de «2 Algarismos» na lista do tutorial (core.tutorial.TOPICO_ALGARISMOS)
@@ -33,7 +34,39 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
   const { t } = useI18n();
   const s = useSessao();
   const [expandido, setExpandido] = useState(false);
+  const [galeriaAberta, setGaleriaAberta] = useState(false);
+  // «Escolher um desenho» na página inicial: lê-se uma vez e sai do endereço, para recarregar a página não voltar a abrir a galeria
+  const localizacao = useLocalizacao();
+  const [desenhoPedido] = useState(() => galeriaNoEndereco());
+  useEffect(() => {
+    if (galeriaNoEndereco() && localizacao.startsWith("/criar?")) navegar("/criar", true);
+  }, [localizacao]);
   const a_gerar = aCorrer(s.sessao);
+
+  // no telemóvel o resultado aparece fora do ecrã: leva-se lá quem tocou no botão (`resultado.tsx`)
+  const { tocou, mostrar, aviso: avisoPronto } = useResultado();
+  const visor = useRef<HTMLElement>(null);
+  const [previasPedidas, setPreviasPedidas] = useState(0);
+  const verPrevia = async () => {
+    tocou();
+    if (await s.pedirPrevia(campos)) setPreviasPedidas((n) => n + 1);
+  };
+  const tituloDaPrevia = s.sessao?.previa?.titulo ?? "";
+  // biome-ignore lint/correctness/useExhaustiveDependencies: só quando a pessoa a pediu, nunca quando a página a refaz sozinha
+  useEffect(() => {
+    if (previasPedidas) mostrar(visor.current, tituloDaPrevia);
+  }, [previasPedidas]);
+
+  // «Gerar PDFs» sem nome: o erro fica por baixo do campo, com o foco lá, até a pessoa escrever (cada toque no botão volta a levá-la ao campo)
+  const [faltaNome, setFaltaNome] = useState(0);
+  const caixaDoNome = useRef<HTMLInputElement>(null);
+  useEffect(() => {
+    if (faltaNome) caixaDoNome.current?.focus();
+  }, [faltaNome]);
+  const nomeVazio = !campos.nome.trim();
+  useEffect(() => {
+    if (!nomeVazio) setFaltaNome(0);
+  }, [nomeVazio]);
 
   // A pré-visualização refaz-se sozinha quando muda algo que altera a página final (o template, os algarismos, o logótipo ou qualquer campo
   // da folha e dos números): ninguém tem de carregar em «Pré-visualizar» para ver como fica. Não corre a gerar nem com outro pedido em curso.
@@ -76,12 +109,15 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
               perdeuFicheiros={s.perdeuFicheiros}
               erroAoAbrir={s.erroAoAbrir}
               aoEscolher={(f) => void s.carregarTemplate(f)}
+              aoAlternarGaleria={setGaleriaAberta}
+              desenhoPedido={desenhoPedido}
             />
             <CartaoAlgarismos
               sessao={s.sessao}
               ocupado={s.ocupado}
               bloqueado={a_gerar}
               lembrado={s.algarismosLembrados}
+              galeriaAberta={galeriaAberta}
               aoEscolher={(f) => void s.carregarAlgarismos(f)}
               aoPedirAjuda={
                 <Ligacao para={`/tutorial?p=${TOPICO_ALGARISMOS}`} className="ajuda">
@@ -90,25 +126,41 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
               }
             />
             <CartaoNumeros campos={campos} calculo={calculo} mudar={mudar} />
-            <CartaoDestino campos={campos} mudar={mudar} />
+            <CartaoDestino
+              campos={campos}
+              mudar={mudar}
+              faltaNome={faltaNome > 0 && nomeVazio}
+              caixaDoNome={caixaDoNome}
+            />
             <Acoes
               campos={campos}
               calculo={calculo}
               repor={repor}
               donativoUrl={donativoUrl}
+              verPrevia={verPrevia}
+              tocou={tocou}
+              mostrar={mostrar}
+              aoFaltarNome={() => setFaltaNome((n) => n + 1)}
               aoLimpar={async () => {
-                if (await s.limpar()) reiniciar(); // se falhou, os campos ficam como estavam
+                if (!(await s.limpar())) return; // se falhou, os campos ficam como estavam
+                reiniciar();
+                setFaltaNome(0);
               }}
             />
           </div>
         )}
         <Visor
+          seccao={visor}
           sessao={s.sessao}
           erro={s.erroPrevia}
           expandido={expandido}
-          aoAlternar={() => setExpandido((e) => !e)}
+          aoAlternar={() => {
+            setExpandido((e) => !e);
+            setGaleriaAberta(false); // a coluna sai do ecrã e volta com a caixa fechada
+          }}
         />
       </div>
+      {avisoPronto}
       {/* Depois do `.gerador` (nunca antes: o botão «Escolher…» é o elemento do LCP e não se pode empurrar). O servidor já
           manda este texto e estas ligações no HTML estático para quem não corre JavaScript (`seo._corpo_inicio`); sem isto,
           o React substituía-os só pelo formulário e a página inicial perdia, depois de montar, a explicação e TODAS as
@@ -118,13 +170,13 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
           <article className="cartao texto-pagina guia">
             <p data-testid="inicio-modelo">{t("web_inicio_modelo")}</p>
             <p className="guia-ligacoes">
-              <Ligacao para="/tutorial" className="botao">
+              <Ligacao para="/tutorial" className="botao secundario">
                 {t("tut_titulo")}
               </Ligacao>
-              <Ligacao para="/video" className="botao">
+              <Ligacao para="/video" className="botao secundario">
                 {t("mi_video")}
               </Ligacao>
-              <Ligacao para="/sobre" className="botao">
+              <Ligacao para="/sobre" className="botao secundario">
                 {t("mi_sobre")}
               </Ligacao>
             </p>
@@ -141,12 +193,20 @@ function Acoes({
   calculo,
   repor,
   donativoUrl,
+  verPrevia,
+  tocou,
+  mostrar,
+  aoFaltarNome,
   aoLimpar,
 }: {
   campos: Campos;
   calculo: Calculo | null;
   repor: Formulario["repor"];
   donativoUrl: string;
+  verPrevia: () => Promise<void>;
+  tocou: () => void;
+  mostrar: ReturnType<typeof useResultado>["mostrar"];
+  aoFaltarNome: () => void;
   aoLimpar: () => Promise<void>;
 }) {
   const { t } = useI18n();
@@ -184,6 +244,24 @@ function Acoes({
       aviso(ligacao, "aviso"); // sem acesso à área de transferência: mostra-se a ligação para copiar à mão
     }
   };
+  const gerar = async () => {
+    if (!campos.nome.trim()) return aoFaltarNome(); // o servidor também o verifica
+    tocou();
+    if (await s.pedirGerar(campos, calculo?.confirmar ?? "")) setPedi(true);
+  };
+  // foi esta pessoa que carregou em «Gerar PDFs» (e não uma geração que já vinha a correr): mostra-se-lhe o andamento e, no fim, os ficheiros
+  const [pedi, setPedi] = useState(false);
+  const barra = useRef<HTMLProgressElement>(null);
+  const entregaEl = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    if (!pedi) return;
+    if (a_gerar) {
+      mostrar(barra.current, "", false);
+      return;
+    }
+    setPedi(false);
+    mostrar(entregaEl.current, t("web_ficheiros_gerados"));
+  }, [pedi, a_gerar, mostrar, t]);
   const registoEl = useRef<HTMLPreElement>(null);
   const linhas = s.registo.length;
   // o registo desliza para a linha mais recente
@@ -192,7 +270,7 @@ function Acoes({
   }, [linhas]);
   const livre = !!sessao?.pronto && !a_gerar && s.ocupado === null;
   const tr = sessao?.trabalho;
-  const progresso = tr?.total ? tr.feitas / tr.total : tr?.estado === "ok" || tr?.estado === "erros" ? 1 : 0;
+  const progresso = tr?.total ? tr.feitas / tr.total : 0;
 
   return (
     <section className="cartao acoes" aria-label={t("gerar")}>
@@ -201,7 +279,7 @@ function Acoes({
           type="button"
           className="secundario"
           disabled={!livre}
-          onClick={() => void s.pedirPrevia(campos)}
+          onClick={() => void verPrevia()}
           data-testid="previa"
         >
           <Icone nome="olho" />
@@ -210,7 +288,7 @@ function Acoes({
         <button
           type="button"
           disabled={a_gerar ? tr?.estado === "a_cancelar" : !livre}
-          onClick={() => (a_gerar ? void s.cancelar() : void s.pedirGerar(campos, calculo?.confirmar ?? ""))}
+          onClick={() => (a_gerar ? void s.cancelar() : void gerar())}
           data-testid="gerar"
         >
           <Icone nome={a_gerar ? "fechar" : "faiscas"} />
@@ -226,70 +304,12 @@ function Acoes({
           <Icone nome="lixo" />
           {t("limpar")}
         </button>
-        <button
-          type="button"
-          className="texto"
-          onClick={() => void copiarLigacao()}
-          data-testid="copiar-ligacao"
-        >
-          <Icone nome="ligacao" />
-          {t("web_copiar_ligacao")}
-        </button>
-        <button
-          type="button"
-          className="texto"
-          {...estado("csv")}
-          onClick={() => void correr("csv", () => exportar(() => api.listaCsv(campos), "csv"))}
-          data-testid="exportar-csv"
-        >
-          <Icone nome="descarregar" />
-          {t("web_exportar_csv")}
-        </button>
-        <button
-          type="button"
-          className="texto"
-          {...estado("controlo")}
-          onClick={() =>
-            void correr("controlo", () => exportar(() => api.folhaDeControlo(campos), "pdf", "Controlo - "))
-          }
-          data-testid="exportar-controlo"
-        >
-          <Icone nome="descarregar" />
-          {t("web_folha_controlo")}
-        </button>
-        <button
-          type="button"
-          className="texto"
-          disabled={!sessao}
-          {...estado("ficha")}
-          onClick={() =>
-            void correr("ficha", () =>
-              exportar(
-                () => api.fichaEncomendaPdf(sessao?.sessao ?? "", campos),
-                "pdf",
-                "Ficha de encomenda - ",
-              ),
-            )
-          }
-          data-testid="exportar-ficha"
-        >
-          <Icone nome="descarregar" />
-          {t("web_ficha_descarregar")}
-        </button>
-        <button
-          type="button"
-          className="texto"
-          onClick={() => setMostrarMsg((v) => !v)}
-          data-testid="abrir-mensagem-comprador"
-        >
-          <Icone nome="whatsapp" />
-          {t("web_msg_comprador_botao")}
-        </button>
-        <MeusGuardados campos={campos} repor={repor} />
       </div>
-      {mostrarMsg && <MensagemComprador />}
-      <progress value={progresso} max={1} data-testid="progresso" aria-label={t("gerar")} />
-      <p className={`estado cor-${tr?.cor ?? "suave"}`} data-testid="estado" aria-live="polite">
+      {/* a barra só existe a gerar, por baixo dos botões: aparecer não empurra o que a pessoa está a carregar */}
+      {a_gerar && (
+        <progress ref={barra} value={progresso} max={1} data-testid="progresso" aria-label={t("gerar")} />
+      )}
+      <p className={`estado cor-${tr?.cor ?? "suave"}`} data-testid="estado" role="status">
         {tr?.texto ?? ""}
       </p>
       {s.semLigacao && (
@@ -297,24 +317,98 @@ function Acoes({
           {t("web_erro_rede")}
         </p>
       )}
+      {tr?.entrega && !a_gerar && <Entrega caixa={entregaEl} entrega={tr.entrega} />}
+      {tr?.entrega && !a_gerar && <Donativo url={donativoUrl} variante="cartao" />}
+      {tr?.entrega && !a_gerar && <Partilhar variante="cartao" />}
       {(s.registo.length > 0 || (sessao?.avisos.length ?? 0) > 0) && (
         <pre ref={registoEl} className="registo" data-testid="registo">
           {[...(sessao?.avisos ?? []), ...s.registo].join("\n")}
         </pre>
       )}
-      {tr?.entrega && !a_gerar && <Entrega entrega={tr.entrega} />}
-      {tr?.entrega && !a_gerar && <Donativo url={donativoUrl} variante="cartao" />}
-      {tr?.entrega && !a_gerar && <Partilhar variante="cartao" />}
+      <div className="acoes-mais">
+        <div className="acoes-grupo" data-testid="acoes-listas">
+          <button
+            type="button"
+            className="texto"
+            {...estado("csv")}
+            onClick={() => void correr("csv", () => exportar(() => api.listaCsv(campos), "csv"))}
+            data-testid="exportar-csv"
+          >
+            <Icone nome="descarregar" />
+            {t("web_exportar_csv")}
+          </button>
+          <button
+            type="button"
+            className="texto"
+            {...estado("controlo")}
+            onClick={() =>
+              void correr("controlo", () => exportar(() => api.folhaDeControlo(campos), "pdf", "Controlo - "))
+            }
+            data-testid="exportar-controlo"
+          >
+            <Icone nome="descarregar" />
+            {t("web_folha_controlo")}
+          </button>
+          <button
+            type="button"
+            className="texto"
+            disabled={!sessao}
+            {...estado("ficha")}
+            onClick={() =>
+              void correr("ficha", () =>
+                exportar(
+                  () => api.fichaEncomendaPdf(sessao?.sessao ?? "", campos),
+                  "pdf",
+                  "Ficha de encomenda - ",
+                ),
+              )
+            }
+            data-testid="exportar-ficha"
+          >
+            <Icone nome="descarregar" />
+            {t("web_ficha_descarregar")}
+          </button>
+        </div>
+        <div className="acoes-grupo" data-testid="acoes-partilhar">
+          <button
+            type="button"
+            className="texto"
+            onClick={() => void copiarLigacao()}
+            data-testid="copiar-ligacao"
+          >
+            <Icone nome="ligacao" />
+            {t("web_copiar_ligacao")}
+          </button>
+          <button
+            type="button"
+            className="texto"
+            onClick={() => setMostrarMsg((v) => !v)}
+            data-testid="abrir-mensagem-comprador"
+          >
+            <Icone nome="whatsapp" />
+            {t("web_msg_comprador_botao")}
+          </button>
+          <MeusGuardados campos={campos} repor={repor} />
+        </div>
+        {mostrarMsg && <MensagemComprador />}
+      </div>
     </section>
   );
 }
 
-function Entrega({ entrega }: { entrega: NonNullable<Sessao["trabalho"]["entrega"]> }) {
+function Entrega({
+  entrega,
+  caixa,
+}: {
+  entrega: NonNullable<Sessao["trabalho"]["entrega"]>;
+  caixa: RefObject<HTMLDivElement | null>;
+}) {
   const [convidar, setConvidar] = useState(false);
   const { t } = useI18n();
   return (
-    <div className="entrega">
-      <h3>{t("web_ficheiros_gerados")}</h3>
+    // biome-ignore lint/a11y/useSemanticElements: um grupo com nome (recebe o foco quando os ficheiros ficam prontos); não é um <fieldset>
+    <div className="entrega" ref={caixa} tabIndex={-1} role="group" aria-labelledby="titulo-entrega">
+      <h3 id="titulo-entrega">{t("web_ficheiros_gerados")}</h3>
       <ul>
         {entrega.ficheiros.map((f) => (
           <li key={f}>{f}</li>
@@ -333,6 +427,9 @@ function Entrega({ entrega }: { entrega: NonNullable<Sessao["trabalho"]["entrega
         <Icone nome="descarregar" />
         {t("web_descarregar")} — {entrega.nome}
       </a>
+      <p className="dica" data-testid="imprimir-100">
+        {t("web_imprimir_100")}
+      </p>
       {convidar && <ConviteComentario />}
     </div>
   );
@@ -344,11 +441,13 @@ function sem_visor_de_pdf(): boolean {
 }
 
 function Visor({
+  seccao,
   sessao,
   erro,
   expandido,
   aoAlternar,
 }: {
+  seccao: RefObject<HTMLElement | null>;
   sessao: Sessao | null;
   erro: string;
   expandido: boolean;
@@ -363,7 +462,7 @@ function Visor({
       ? t("template_titulo")
       : t("previa_titulo");
   return (
-    <section className="visor" aria-label={titulo}>
+    <section className="visor" aria-label={titulo} ref={seccao} tabIndex={-1}>
       <div className="visor-topo">
         <h2>
           <Icone nome="olho" tamanho={22} />

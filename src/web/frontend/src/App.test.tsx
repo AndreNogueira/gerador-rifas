@@ -225,7 +225,11 @@ describe("carregar ficheiros", () => {
   it("sem template os botões de pré-visualizar e gerar estão desativados", async () => {
     abrir();
     await screen.findByRole("heading", { name: "Gerador de Rifas" });
-    await waitFor(() => expect(t("estado-template")).toHaveTextContent("Escolha o PDF do template."));
+    await waitFor(() =>
+      expect(t("estado-template")).toHaveTextContent(
+        "Carregue o PDF do seu modelo ou escolha um desenho pronto.",
+      ),
+    );
     expect(t("previa")).toBeDisabled();
     expect(t("gerar")).toBeDisabled();
   });
@@ -302,7 +306,95 @@ describe("formulário", () => {
   });
 });
 
+describe("quanto se angaria se tudo for vendido (#369)", () => {
+  it("com o preço mostra a conta e a calculadora, sem refazer a pré-visualização", async () => {
+    abrir();
+    await waitFor(() => expect(t("upload-template")).toBeInTheDocument());
+    await carregarTemplateEAlgarismos();
+    await waitFor(() => expect(t("titulo-visor")).toHaveTextContent("números 1 a 5"), { timeout: 5000 });
+    expect(t("preco")).toHaveAttribute("placeholder", "1,50 €");
+    expect(t("receita")).toBeEmptyDOMElement();
+    expect(screen.queryByTestId("ligacao-calculadora")).not.toBeInTheDocument();
+    await userEvent.type(t("preco"), "2");
+    await waitFor(() => expect(t("receita")).toHaveTextContent("a 2 se vender todos."));
+    expect(t("ligacao-calculadora")).toHaveAttribute("href", "/calculadora-de-rifa");
+    await new Promise((r) => setTimeout(r, 1200));
+    expect(servidor.chamadas("POST", /previa$/)).toHaveLength(1);
+    servidor.receitaErro = "Não percebemos este valor.";
+    await userEvent.type(t("preco"), "x");
+    await waitFor(() => expect(t("preco")).toHaveAttribute("aria-invalid", "true"));
+    expect(t("preco")).toHaveAccessibleDescription("Não percebemos este valor.");
+    expect(t("gerar")).toBeEnabled(); // é opcional: não impede de gerar
+  });
+});
+
+describe("erros junto ao campo (#272)", () => {
+  it("um número mal escrito marca o campo, explica-se por baixo dele e é anunciado", async () => {
+    abrir();
+    await waitFor(() => expect(t("resumo")).toHaveTextContent("1000 números"));
+    expect(t("resumo")).toHaveAttribute("role", "status");
+    expect(t("de")).toHaveAccessibleDescription("1000 números");
+    servidor.calculoErro = "«De» tem de ser um número inteiro.";
+    servidor.calculoCampo = "inicio";
+    await userEvent.clear(t("de"));
+    await userEvent.type(t("de"), "abc");
+    await waitFor(() => expect(t("de")).toHaveAttribute("aria-invalid", "true"));
+    expect(t("de")).toHaveAccessibleDescription("«De» tem de ser um número inteiro.");
+    expect(t("ate")).toHaveAttribute("aria-invalid", "false");
+    expect(t("resumo")).toHaveTextContent("«De» tem de ser um número inteiro.");
+  });
+
+  it("«Gerar PDFs» sem nome leva ao campo, com o erro ao lado e sem janela; o erro sai ao escrever", async () => {
+    abrir();
+    await screen.findByRole("heading", { name: "Gerador de Rifas" });
+    await waitFor(() => expect(t("upload-template")).toBeInTheDocument());
+    await carregarTemplateEAlgarismos();
+    expect(t("nome")).toHaveAttribute("aria-invalid", "false");
+    for (let vez = 0; vez < 2; vez++) {
+      await userEvent.click(t("gerar"));
+      expect(t("nome")).toHaveFocus();
+      expect(t("nome")).toHaveAttribute("aria-invalid", "true");
+      expect(t("nome")).toHaveAccessibleDescription("Escreva o nome dos ficheiros (passo 4).");
+    }
+    expect(screen.queryByTestId("dialogo-texto")).not.toBeInTheDocument();
+    expect(servidor.chamadas("POST", /gerar$/)).toHaveLength(0);
+    await userEvent.type(t("nome"), "A");
+    expect(t("nome")).toHaveAttribute("aria-invalid", "false");
+    await userEvent.clear(t("nome"));
+    expect(screen.queryByTestId("erro-nome")).not.toBeInTheDocument(); // apagar o nome não é um erro até se voltar a gerar
+  });
+});
+
 describe("pré-visualizar e gerar", () => {
+  it("antes de haver ficheiros, o único botão cheio é «Gerar PDFs», e não há barra (#274)", async () => {
+    abrir();
+    const pagina = await screen.findByTestId("inicio-mais");
+    const cheios = [...(pagina.parentElement?.querySelectorAll("button, a.botao") ?? [])].filter(
+      (b) =>
+        !b.matches(".secundario, .texto") && !b.closest("details, dialog, .cabecalho, .topo, .aviso-cookies"),
+    );
+    expect(cheios.map((b) => b.getAttribute("data-testid"))).toEqual(["gerar"]);
+    expect(screen.queryByTestId("progresso")).not.toBeInTheDocument();
+  });
+
+  it("só um toque da pessoa mexe no ecrã: a pré-visualização que se refaz sozinha não (#373)", async () => {
+    const deslizou = vi.fn();
+    HTMLElement.prototype.scrollIntoView = deslizou;
+    const fora = vi
+      .spyOn(HTMLElement.prototype, "getBoundingClientRect")
+      .mockImplementation(() => new DOMRect(0, 5000, 300, 200));
+    abrir();
+    await waitFor(() => expect(t("upload-template")).toBeInTheDocument());
+    await carregarTemplateEAlgarismos();
+    await waitFor(() => expect(t("titulo-visor")).toHaveTextContent("números 1 a 5"), { timeout: 5000 });
+    expect(deslizou).not.toHaveBeenCalled();
+    await userEvent.click(t("previa"));
+    await waitFor(() => expect(deslizou).toHaveBeenCalledTimes(1));
+    expect(deslizou.mock.contexts[0]).toBe(document.querySelector(".visor"));
+    expect(document.querySelector(".visor")).toHaveFocus();
+    fora.mockRestore();
+  });
+
   it("a pré-visualização aparece no visor com o título do servidor", async () => {
     abrir();
     await screen.findByRole("heading", { name: "Gerador de Rifas" });
@@ -344,6 +436,7 @@ describe("pré-visualizar e gerar", () => {
     await waitFor(() => expect(t("gerar")).toHaveTextContent("Cancelar"));
     expect(t("upload-template")).toBeDisabled; // nada se carrega a meio
     await waitFor(() => expect(t("estado")).toHaveTextContent("2 / 10 páginas"));
+    expect(t("progresso")).toHaveValue(0.2);
     expect(t("registo")).toHaveTextContent("A gerar «A.pdf»…");
     await waitFor(() => expect(t("estado")).toHaveTextContent("✔ 1 PDF gerado."), { timeout: 4000 });
     expect(t("registo")).toHaveTextContent("✔ A.pdf: 10 páginas");
@@ -351,7 +444,11 @@ describe("pré-visualizar e gerar", () => {
     const ligacao = t("descarregar");
     expect(ligacao).toHaveAttribute("href", "/api/sessoes/sessao1/descarregar");
     expect(ligacao).toHaveTextContent("Descarregar — A.pdf");
-    expect(t("progresso")).toHaveValue(1);
+    expect(t("imprimir-100")).toHaveTextContent("Tamanho real"); // por baixo do botão, sem o empurrar (#307)
+    expect(ligacao.nextElementSibling).toBe(t("imprimir-100"));
+    expect(screen.queryByTestId("progresso")).not.toBeInTheDocument(); // a barra só se vê a gerar (#274)
+    for (const depois of ["registo", "exportar-csv", "copiar-ligacao", "guardados-abrir"])
+      expect(ligacao.compareDocumentPosition(t(depois))).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
   });
 
   it("depois de descarregar convida a deixar um comentário, uma só vez por aparelho, e dispensa-se", async () => {
@@ -505,7 +602,11 @@ describe("limpar tudo", () => {
     await userEvent.click(await screen.findByTestId("dialogo-ok"));
     await waitFor(() => expect(servidor.chamadas("DELETE", /sessao1$/)).toHaveLength(1));
     await waitFor(() => expect(localStorage.getItem("rifas.sessao")).toBe("sessao2"));
-    await waitFor(() => expect(t("estado-template")).toHaveTextContent("Escolha o PDF do template."));
+    await waitFor(() =>
+      expect(t("estado-template")).toHaveTextContent(
+        "Carregue o PDF do seu modelo ou escolha um desenho pronto.",
+      ),
+    );
     expect(t("nome")).toHaveValue("");
     expect(t("ate")).toHaveValue("1000");
   });

@@ -255,3 +255,32 @@ test("carregamento: em português as letras pedidas são só as `latin` (#293)",
     ).toEqual([]);
   }
 });
+
+test("um erro e uma promessa rejeitada no site dão um aviso cada ao servidor, sem a mensagem (#346)", async ({
+  page,
+}) => {
+  await page.addInitScript(() =>
+    Object.defineProperty(navigator, "sendBeacon", { value: undefined, configurable: true }),
+  ); // sem ele usa-se o `fetch`, e o Playwright vê o corpo do pedido
+  const avisos: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().endsWith("/api/erro-cliente")) avisos.push(r.postData() ?? "");
+  });
+  await page.route("**/assets/avaria.js", (rota) =>
+    rota.fulfill({
+      contentType: "text/javascript",
+      body: 'Promise.reject(new RangeError("rifa da Maria")); setTimeout(() => { throw new TypeError("rifa da Maria"); }); setTimeout(() => { throw new TypeError("outra vez"); });',
+    }),
+  );
+  await page.goto("/sorteio");
+  await expect(page.getByTestId("sorteio-drand")).toBeVisible();
+  const resposta = page.waitForResponse("**/api/erro-cliente");
+  await page.addScriptTag({ url: "/assets/avaria.js" });
+  expect((await resposta).status()).toBe(204);
+  await expect.poll(() => avisos.length).toBe(2);
+  await page.waitForTimeout(300); // o segundo erro igual não dá outro aviso
+  expect(avisos.map((a) => JSON.parse(a)).sort((a, b) => a.tipo.localeCompare(b.tipo))).toEqual([
+    { tipo: "erro", pagina: "/sorteio", classe: "TypeError" },
+    { tipo: "promessa", pagina: "/sorteio", classe: "RangeError" },
+  ]);
+});

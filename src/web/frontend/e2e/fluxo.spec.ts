@@ -81,6 +81,7 @@ test.describe("o gerador, de ponta a ponta", () => {
     await expect(page.getByTestId("estado-algarismos")).toContainText("✔");
     await expect(page.getByTestId("papel")).toBeVisible(); // uma rifa: aparece o painel da folha
     await page.getByTestId("qr").check(); // o servidor de teste tem a chave
+    await expect(page.getByTestId("qr-id")).toHaveValue(/^[A-Z2-7]{4}-[A-Z2-7]{4}$/); // cada rifa leva o seu identificador
     await page.getByTestId("marcas").check();
     const f = await gerarEDescarregar(page, "Galeria", "10");
     expect(f.bytes.subarray(0, 5).toString("latin1")).toBe("%PDF-");
@@ -182,6 +183,79 @@ test.describe("o gerador, de ponta a ponta", () => {
     await expect(page.getByTestId("marcas")).toBeChecked();
     await expect(page.getByTestId("resumo")).toHaveText(folha);
     await expect(page.getByTestId("titulo-visor")).toContainText("1 a 2", { timeout: 10_000 });
+  });
+
+  test("as ações arrumadas: distâncias entre cartões e caixas fechadas direitas (issue #274)", async ({
+    page,
+  }) => {
+    await page.goto("/criar");
+    await expect(page.getByTestId("inicio-modelo")).toBeVisible();
+    const m = await page.evaluate(() => {
+      const caixa = (s: string) => (document.querySelector(s) as Element).getBoundingClientRect();
+      const folgas = (s: string) => {
+        const [fora, dentro] = [caixa(s), caixa(`${s} > summary`)];
+        return Math.abs(dentro.top - fora.top - (fora.bottom - dentro.bottom));
+      };
+      return {
+        entreCartoes: caixa(".inicio-mais").top - caixa(".gerador").bottom,
+        galeria: folgas('[data-testid="galeria"]'),
+        numeradas: folgas('[data-testid="numeradas"]'),
+      };
+    });
+    expect(Math.abs(m.entreCartoes - 18)).toBeLessThanOrEqual(1);
+    expect(m.galeria).toBeLessThanOrEqual(1);
+    expect(m.numeradas).toBeLessThanOrEqual(1);
+  });
+
+  test.describe("num telemóvel pequeno", () => {
+    test.use({ viewport: { width: 360, height: 740 }, hasTouch: true });
+
+    test("quem toca em «Pré-visualizar» ou em «Gerar PDFs» vê o resultado (issue #373)", async ({ page }) => {
+      await prepararFicheiros(page);
+      await expect(page.getByTestId("titulo-visor")).toContainText("1 a 5"); // a que veio sozinha não mexeu no ecrã
+      await page.getByTestId("ate").fill("200");
+      await page.getByTestId("nome").fill("Rifa");
+      await page.getByTestId("previa").tap();
+      await expect(page.getByTestId("titulo-visor")).toBeInViewport();
+      await expect(page.locator(".visor")).toBeFocused();
+
+      // o pior caso: o botão mesmo no fundo do ecrã, com tudo o que vem a seguir por baixo
+      await page
+        .getByTestId("gerar")
+        .evaluate((b) => b.scrollIntoView({ block: "end", behavior: "instant" }));
+      await page.getByTestId("gerar").tap();
+      await expect(page.getByTestId("estado")).toBeInViewport({ ratio: 1, timeout: 1000 });
+      await expect(page.getByTestId("descarregar")).toBeInViewport({ ratio: 1 });
+
+      // a escrever noutro campo quando os ficheiros ficam prontos: o ecrã fica onde está, com um aviso à vista que leva lá
+      await page.getByTestId("ate").fill("2000");
+      await page.getByTestId("gerar").tap();
+      await expect(page.getByTestId("gerar")).toHaveText("Cancelar");
+      await page.getByTestId("de").tap();
+      const antes = await page.evaluate(() => window.scrollY);
+      await expect(page.getByTestId("aviso-pronto")).toBeInViewport({ ratio: 1 });
+      await expect(page.getByTestId("de")).toBeFocused();
+      expect(await page.evaluate(() => window.scrollY)).toBe(antes);
+      await page.getByTestId("aviso-pronto").tap();
+      await expect(page.getByTestId("descarregar")).toBeInViewport({ ratio: 1 });
+      await expect(page.getByTestId("aviso-pronto")).toHaveCount(0);
+    });
+  });
+
+  test("da página inicial aos desenhos prontos, num telemóvel (issues #278 e #374)", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await page.getByTestId("landing-escolher-desenho").click();
+    const galeria = page.getByTestId("galeria");
+    await expect(galeria).toHaveAttribute("open", "");
+    await expect(galeria.locator("summary")).toBeInViewport({ ratio: 1 });
+    await expect(page.getByTestId("galeria-previa")).toBeInViewport({ ratio: 1 });
+    await expect(page).toHaveURL(/\/criar$/);
+    await expect(page.locator(".passo-2 h2")).toHaveText(/^Algarismos 0–9\s*2$/); // sem «(obrigatório)»
+    await page.goBack();
+    await page.getByRole("link", { name: "Natal", exact: true }).click();
+    await expect(page.getByTestId("galeria-desenho")).toContainText("Natal");
+    await expect(galeria.locator("summary")).toBeInViewport({ ratio: 1 });
   });
 
   test("«Limpar tudo» recomeça do zero", async ({ page }) => {

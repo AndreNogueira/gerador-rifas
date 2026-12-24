@@ -517,6 +517,7 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
     app.include_router(rotas_ajuda.router)
     app.include_router(rotas.router_screen)
     app.include_router(rotas.router_performance)
+    app.include_router(rotas.router_client_error)
     app.include_router(rotas.router_csp)
     app.include_router(rotas_listas.router)
     app.include_router(rotas_galeria.router)

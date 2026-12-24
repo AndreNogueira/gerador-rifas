@@ -494,7 +494,7 @@ def _body_templates(lg: str) -> str:
         return html.escape(i18n.traduzir(chave, lg, **valores))
 
     def imagem(d: galeria.Desenho) -> str:
-        return (f'<li><a href="{_escaped_path(lg, "/criar")}#galeria-{d.id}"><img src="/galeria/{d.id}-{lg}.webp" '
+        return (f'<li><a href="{_escaped_path(lg, "/criar")}?galeria={d.id}"><img src="/galeria/{d.id}-{lg}.webp" '
                 f'alt="{t("web_modelos_alt", nome=d.nome)}" width="288" height="83" loading="lazy"></a></li>')
 
     grupos = "".join(f"<section><h2>{t(chave)}</h2><ul>{''.join(imagem(d) for d in desenhos)}</ul></section>"

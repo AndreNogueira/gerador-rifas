@@ -11,7 +11,7 @@ import {
 import { Icone } from "./icones";
 
 /*
- * A vista «Comentários» do painel: SÓ o país e o texto de cada comentário, com o estado que o dono lhe dá (novo, lido, favorito, escondido) e o botão de apagar.
+ * A vista «Comentários» do painel: SÓ o país e o texto de cada comentário, se o pode citar, e o estado que o dono lhe dá (novo, lido, favorito, escondido) e o botão de apagar.
  * «Escondido» tira o comentário da página pública sem o apagar. Não se mostra nem se guarda para aqui quem escreveu: não interessa, e o endereço IP nem sequer
  * se guarda (`opiniao.py`). Texto só em português (o painel é do dono).
  */
@@ -26,6 +26,17 @@ const NOME_ESTADO: Record<EstadoComentario, string> = {
   lido: "Lido",
   favorito: "Favorito",
   escondido: "Escondido",
+};
+
+/** Os tipos de organização de `opiniao.ORGANIZACOES`. */
+const NOME_ORGANIZACAO: Record<string, string> = {
+  escola: "escola",
+  associacao: "associação",
+  clube: "clube",
+  bombeiros: "bombeiros",
+  festa: "comissão de festas",
+  paroquia: "paróquia",
+  outra: "outra organização",
 };
 
 export function AdminComentarios({
@@ -70,6 +81,11 @@ export function AdminComentarios({
     await agir(() => adminApi.apagarComentario(c.id), "Não foi possível apagar.");
   }
 
+  async function naoCitar(c: ComentarioDoDono) {
+    if (!window.confirm("Retirar a autorização para citar este comentário? Não a pode voltar a dar.")) return;
+    await agir(() => adminApi.comentarioNaoCitar(c.id), "Não foi possível retirar a autorização.");
+  }
+
   const mudar = (c: ComentarioDoDono, estado: EstadoComentario) =>
     agir(() => adminApi.comentarioEstado(c.id, estado), "Não foi possível mudar o estado.");
 
@@ -80,7 +96,9 @@ export function AdminComentarios({
         O que as pessoas escreveram na página «Comentários», só com o <b>país</b> de onde vieram e o texto
         (quem escreveu não interessa: não se mostra; e o endereço IP nem se guarda). Cada comentário tem um
         estado: <b>novo</b> até o marcar, <b>lido</b>, <b>favorito</b> ou <b>escondido</b> (deixa de aparecer
-        na página pública, mas não se perde). Se for spam ou abuso, apague-o.
+        na página pública, mas não se perde). Se for spam ou abuso, apague-o. Só pode citar fora da página
+        «Comentários» os que dizem <b>pode citar</b>, com o texto exato; se quem escreveu pedir para retirar a
+        autorização, retire-a aqui.
       </p>
       {falha && (
         <p role="alert" className="cor-aviso">
@@ -130,12 +148,13 @@ export function AdminComentarios({
           ) : (
             <div className="tabela-rolavel">
               <table data-testid="admin-tabela-comentarios">
-                <caption className="so-leitores">Comentários: país, texto e estado</caption>
+                <caption className="so-leitores">Comentários: país, texto, estado e citação</caption>
                 <thead>
                   <tr>
                     <th scope="col">País</th>
                     <th scope="col">Texto</th>
                     <th scope="col">Estado</th>
+                    <th scope="col">Citação</th>
                     {!leitura && <th scope="col">Ações</th>}
                   </tr>
                 </thead>
@@ -151,6 +170,10 @@ export function AdminComentarios({
                         >
                           {NOME_ESTADO[c.estado]}
                         </span>
+                      </td>
+                      <td data-testid="admin-comentario-citar">
+                        {c.citar ? "Pode citar" : "Não citar"}
+                        {c.citar && c.organizacao && ` (${NOME_ORGANIZACAO[c.organizacao] ?? c.organizacao})`}
                       </td>
                       {!leitura && (
                         <td className="acoes-comentario">
@@ -181,6 +204,16 @@ export function AdminComentarios({
                           >
                             {c.estado === "escondido" ? "Mostrar" : "Esconder"}
                           </button>
+                          {c.citar && (
+                            <button
+                              type="button"
+                              className="texto"
+                              onClick={() => void naoCitar(c)}
+                              data-testid="admin-comentario-nao-citar"
+                            >
+                              Retirar citação
+                            </button>
+                          )}
                           <button
                             type="button"
                             className="texto"
