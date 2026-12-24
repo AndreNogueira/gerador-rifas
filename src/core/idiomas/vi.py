@@ -677,6 +677,7 @@ T = {
     "web_calendario_data": "Ngày tháng",
     "web_calendario_nome_dia": "Tên ngày (không bắt buộc)",
     "web_calendario_mais_dia": "Thêm ngày",
+    "web_calendario_semana_cheia": "Cả 7 ngày trong tuần đã có trong lịch. Để thêm ngày, hãy chọn “Ngày có ngày tháng”.",
     "web_calendario_domingo": "Tuần bắt đầu từ Chủ Nhật",
     "web_calendario_atividades": "Hoạt động",
     "web_calendario_atividade": "Tên hoạt động",

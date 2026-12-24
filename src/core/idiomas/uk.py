@@ -677,6 +677,7 @@ T = {
     "web_calendario_data": "Дата",
     "web_calendario_nome_dia": "Назва дня (необов'язково)",
     "web_calendario_mais_dia": "Додати день",
+    "web_calendario_semana_cheia": "Усі 7 днів тижня вже є в календарі. Щоб додати ще дні, виберіть «Дні з датою».",
     "web_calendario_domingo": "Тиждень починається з неділі",
     "web_calendario_atividades": "Заняття",
     "web_calendario_atividade": "Заняття",

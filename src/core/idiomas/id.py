@@ -677,6 +677,7 @@ T = {
     "web_calendario_data": "Tanggal",
     "web_calendario_nome_dia": "Nama hari (opsional)",
     "web_calendario_mais_dia": "Tambah hari",
+    "web_calendario_semana_cheia": "Ketujuh hari dalam seminggu sudah ada di kalender. Untuk menambah hari lagi, pilih “Hari bertanggal”.",
     "web_calendario_domingo": "Minggu dimulai hari Minggu",
     "web_calendario_atividades": "Kegiatan",
     "web_calendario_atividade": "Kegiatan",

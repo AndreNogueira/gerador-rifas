@@ -195,6 +195,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_calendario_data: "Data",
     web_calendario_nome_dia: "Nome do dia (opcional)",
     web_calendario_mais_dia: "Acrescentar dia",
+    web_calendario_semana_cheia:
+      "Os 7 dias da semana já estão no calendário. Para juntar mais dias, escolha «Dias com data».",
     web_calendario_domingo: "A semana começa ao domingo",
     web_calendario_atividades: "Atividades",
     web_calendario_atividade: "Atividade",

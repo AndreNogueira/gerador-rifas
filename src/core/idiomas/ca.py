@@ -677,6 +677,7 @@ T = {
     "web_calendario_data": "Data",
     "web_calendario_nome_dia": "Nom del dia (opcional)",
     "web_calendario_mais_dia": "Afegeix un dia",
+    "web_calendario_semana_cheia": "Els 7 dies de la setmana ja són al calendari. Per afegir més dies, trieu «Dies amb data».",
     "web_calendario_domingo": "La setmana comença en diumenge",
     "web_calendario_atividades": "Activitats",
     "web_calendario_atividade": "Activitat",
