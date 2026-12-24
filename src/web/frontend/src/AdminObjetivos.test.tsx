@@ -73,17 +73,18 @@ describe("os objetivos diários no painel", () => {
     expect(screen.getByTestId("admin-objetivos")).toHaveTextContent("2026-11-18");
   });
 
-  it("guardar envia a meta (com vírgula decimal) e confirma", async () => {
+  it("«1.000» é guardado como mil e o campo confirma", async () => {
     render(<AdminObjetivos leitura={false} aoSairDaSessao={() => {}} />);
     const campo = await screen.findByTestId("objetivo-meta-numeros");
-    await userEvent.type(campo, "5000,5");
+    await userEvent.type(campo, "1.000");
     await userEvent.click(screen.getByTestId("objetivo-guardar-numeros"));
     expect(await screen.findByTestId("admin-objetivos-guardado")).toHaveTextContent(
       "Objetivo de «Números gerados» guardado",
     );
-    expect(pedidos.some((p) => p.metodo === "PUT" && p.corpo === '{"chave":"numeros","meta":5000.5}')).toBe(
-      true,
-    );
+    expect(pedidos.filter((p) => p.metodo === "PUT").map((p) => p.corpo)).toEqual([
+      '{"chave":"numeros","meta":1000}',
+    ]);
+    await waitFor(() => expect(campo).toHaveValue("1000"));
   });
 
   it("deixar o campo vazio apaga o objetivo", async () => {
@@ -96,12 +97,37 @@ describe("os objetivos diários no painel", () => {
     );
   });
 
-  it("uma meta inválida nem chega ao servidor", async () => {
+  it.each(["-3", "0", "1,5", "abc"])(
+    "a meta inválida «%s» dá uma mensagem e nem chega ao servidor",
+    async (v) => {
+      render(<AdminObjetivos leitura={false} aoSairDaSessao={() => {}} />);
+      await userEvent.type(await screen.findByTestId("objetivo-meta-numeros"), v);
+      await userEvent.click(screen.getByTestId("objetivo-guardar-numeros"));
+      expect(await screen.findByRole("alert")).toHaveTextContent("maior que zero");
+      expect(pedidos.some((p) => p.metodo === "PUT")).toBe(false);
+    },
+  );
+
+  it("guardar uma meta não repõe as outras linhas por guardar", async () => {
     render(<AdminObjetivos leitura={false} aoSairDaSessao={() => {}} />);
-    await userEvent.type(await screen.findByTestId("objetivo-meta-numeros"), "-3");
-    await userEvent.click(screen.getByTestId("objetivo-guardar-numeros"));
-    expect(await screen.findByRole("alert")).toHaveTextContent("maior que zero");
-    expect(pedidos.some((p) => p.metodo === "PUT")).toBe(false);
+    await userEvent.type(await screen.findByTestId("objetivo-meta-numeros"), "500");
+    const geracoes = screen.getByTestId("objetivo-meta-geracoes");
+    await userEvent.clear(geracoes);
+    await userEvent.type(geracoes, "20");
+    await userEvent.click(screen.getByTestId("objetivo-guardar-geracoes"));
+    await screen.findByTestId("admin-objetivos-guardado");
+    await waitFor(() => expect(pedidos.filter((p) => p.metodo === "GET")).toHaveLength(2));
+    expect(screen.getByTestId("objetivo-meta-numeros")).toHaveValue("500");
+    expect(geracoes).toHaveValue("20");
+  });
+
+  it("um novo pedido ao servidor não apaga o que está por guardar", async () => {
+    const { rerender } = render(<AdminObjetivos leitura={false} aoSairDaSessao={() => {}} />);
+    await userEvent.type(await screen.findByTestId("objetivo-meta-numeros"), "500");
+    rerender(<AdminObjetivos leitura={false} aoSairDaSessao={() => {}} />);
+    await waitFor(() => expect(pedidos).toHaveLength(2));
+    await new Promise((r) => setTimeout(r, 20));
+    expect(screen.getByTestId("objetivo-meta-numeros")).toHaveValue("500");
   });
 
   it("um erro do servidor ao guardar mostra a mensagem", async () => {

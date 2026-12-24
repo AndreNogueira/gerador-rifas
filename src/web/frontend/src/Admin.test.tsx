@@ -258,6 +258,8 @@ beforeEach(() => {
         });
       if (url.startsWith("/api/admin/dados"))
         return json({ ...DADOS, intervalo: new URL(url, "http://x").searchParams.get("intervalo") });
+      if (url.startsWith("/api/admin/evolucao")) return json({}, 500); // um 404 seria «sem sessão»
+      if (url === "/api/admin/objetivos") return json({ dia: "2026-11-18", kpis: [] });
       if (url === "/api/admin/chaves") return json([]);
       if (url === "/api/admin/pedidos-chave") return json([]);
       return json({}, 404);
@@ -392,6 +394,22 @@ describe("painel de administração", () => {
     await userEvent.click(screen.getByTestId("admin-entrar"));
     await userEvent.selectOptions(await screen.findByTestId("admin-intervalo"), "7d");
     await waitFor(() => expect(pedidos.some((p) => p.url === "/api/admin/dados?intervalo=7d")).toBe(true));
+  });
+
+  it("atualizar o painel não volta a pedir os objetivos (a meta que se escreve não se perde)", async () => {
+    render(<Admin />);
+    await userEvent.type(await screen.findByTestId("admin-token"), palavraCerta);
+    await userEvent.click(screen.getByTestId("admin-entrar"));
+    await userEvent.click(await screen.findByTestId("admin-vista-evolucao"));
+    await screen.findByTestId("admin-objetivos");
+    const vezes = (url: string) => pedidos.filter((p) => p.url === url).length;
+    await userEvent.click(
+      within(screen.getByRole("region", { name: "Estado do painel" })).getByRole("button", {
+        name: "Atualizar",
+      }),
+    );
+    await waitFor(() => expect(vezes("/api/admin/estado")).toBeGreaterThan(1));
+    expect(vezes("/api/admin/objetivos")).toBe(1);
   });
 
   it("sair volta ao ecrã de entrada", async () => {

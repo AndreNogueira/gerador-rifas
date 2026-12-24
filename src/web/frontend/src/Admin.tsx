@@ -222,6 +222,8 @@ export function Admin() {
     "geral",
   );
   const [falha, setFalha] = useState("");
+  // identidade fixa: os painéis têm-na nas dependências do pedido e, a mudar a cada desenho, voltavam a pedir tudo (#449)
+  const semSessao = useCallback(() => setFase("entrar"), []);
 
   const carregarEstado = useCallback(async () => {
     try {
@@ -431,23 +433,23 @@ export function Admin() {
 
       {vista === "evolucao" && (
         <>
-          <AdminObjetivos leitura={estado.papel === "leitura"} aoSairDaSessao={() => setFase("entrar")} />
-          <AdminEvolucao aoSairDaSessao={() => setFase("entrar")} />
+          <AdminObjetivos leitura={estado.papel === "leitura"} aoSairDaSessao={semSessao} />
+          <AdminEvolucao aoSairDaSessao={semSessao} />
         </>
       )}
-      {vista === "auditoria" && <AdminAuditoria aoSairDaSessao={() => setFase("entrar")} />}
+      {vista === "auditoria" && <AdminAuditoria aoSairDaSessao={semSessao} />}
       {vista === "relatorio" && (
-        <AdminRelatorio leitura={estado.papel === "leitura"} aoSairDaSessao={() => setFase("entrar")} />
+        <AdminRelatorio leitura={estado.papel === "leitura"} aoSairDaSessao={semSessao} />
       )}
       {vista === "comentarios" && (
-        <AdminComentarios leitura={estado.papel === "leitura"} aoSairDaSessao={() => setFase("entrar")} />
+        <AdminComentarios leitura={estado.papel === "leitura"} aoSairDaSessao={semSessao} />
       )}
 
       {vista === "geral" && (
         <>
-          <AdminQuotas aoSairDaSessao={() => setFase("entrar")} />
-          <AdminCopia leitura={estado.papel === "leitura"} aoSairDaSessao={() => setFase("entrar")} />
-          <AdminChaves leitura={estado.papel === "leitura"} aoSairDaSessao={() => setFase("entrar")} />
+          <AdminQuotas aoSairDaSessao={semSessao} />
+          <AdminCopia leitura={estado.papel === "leitura"} aoSairDaSessao={semSessao} />
+          <AdminChaves leitura={estado.papel === "leitura"} aoSairDaSessao={semSessao} />
           <Seccao
             id="agora"
             titulo="Agora"
