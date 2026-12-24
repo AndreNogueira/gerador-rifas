@@ -146,13 +146,24 @@ def _cor_suave_sobre(rgb_fundo):
     return cor
 
 
-def _cor_realce_sobre(d, rgb_fundo):
-    """A cor de destaque do tema (ou uma aproximação dela à cor do texto) com pelo menos 3:1 de contraste sobre `rgb_fundo`."""
-    alvo, cor, k = _cor_sobre(rgb_fundo), d.destaque, 0.0
+def _legivel_sobre(base, rgb_fundo):
+    """A cor `base` tal e qual se já tem 3:1 de contraste sobre `rgb_fundo` (o mínimo para texto grande); senão, uma aproximação dela ao preto ou ao
+    branco (`_cor_sobre`), o que contrastar mais: chega sempre lá, mesmo com `base` igual ao fundo."""
+    alvo, cor, k = _cor_sobre(rgb_fundo), base, 0.0
     while precario._contraste(cor, rgb_fundo) < 3.0 and k < 1.0:
         k += 0.1
-        cor = precario._misturar(d.destaque, alvo, k)
+        cor = precario._misturar(base, alvo, k)
     return cor
+
+
+def _cor_realce_sobre(d, rgb_fundo):
+    """A cor de destaque do tema (ou uma aproximação dela à cor do texto) com pelo menos 3:1 de contraste sobre `rgb_fundo`."""
+    return _legivel_sobre(d.destaque, rgb_fundo)
+
+
+def _cor_do_titulo(d):
+    """A cor principal sobre a faixa clara do topo (a cor do papel): com cores próprias parecidas, ou iguais, o título desaparecia (#426)."""
+    return _legivel_sobre(d.principal, d.papel)
 
 
 def _dividir_duas_linhas(texto: str) -> tuple[str, str]:
@@ -332,7 +343,7 @@ def criar_pdf(c: Cartaz) -> bytes:
     largura_titulo = larg - 2 * pad
     linhas_titulo = _titulo_grande(c.titulo.strip(), True, TITULO_MAX, largura_titulo, TITULO_MIN)
     y_titulo = alt - banda * 0.70 + (len(linhas_titulo) - 1) * linhas_titulo[0][1] * 0.56      # duas linhas ficam centradas no sítio de uma
-    cv.setFillColorRGB(*d.principal)
+    cv.setFillColorRGB(*_cor_do_titulo(d))
     for texto, tam in linhas_titulo:
         cv.setFont(letras.fonte(texto, True), tam)
         cv.drawCentredString(larg / 2, y_titulo - tam * 0.32, texto)
