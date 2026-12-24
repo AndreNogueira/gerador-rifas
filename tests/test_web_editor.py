@@ -89,3 +89,25 @@ def test_o_evento_do_editor_so_leva_codigos_e_numeros(c):
     serv.metricas.descarregar(tudo=True)
     linhas = serv.metricas._consultar("SELECT tipo, a, b, c, v1 FROM eventos WHERE tipo='editor'")
     assert linhas == [("editor", "usar", "", "", 4.0)]            # nada do que se escreveu («Segredo da associacao»)
+
+
+@pytest.mark.parametrize("rota, corpo", [("editor", desenho()), ("etiquetas", {"desenho": dict(
+    largura=85, altura=42, fundo="#ffffff", elementos=[dict(tipo="numero", x=42, y=30, tamanho=16, alinhamento="c")])})])
+def test_o_desenho_faz_se_fora_do_ciclo_do_servidor(c, monkeypatch, rota, corpo):
+    import asyncio
+
+    from core import editor
+    no_ciclo = []
+
+    def espiar(*args, _original=editor.criar_template, **kw):
+        try:
+            asyncio.get_running_loop()
+            no_ciclo.append(True)
+        except RuntimeError:
+            no_ciclo.append(False)
+        return _original(*args, **kw)
+
+    monkeypatch.setattr(editor, "criar_template", espiar)
+    s = c.post("/api/sessoes").json()["sessao"]
+    assert c.post(f"/api/sessoes/{s}/{rota}", json=corpo).status_code == 200
+    assert no_ciclo == [False]
