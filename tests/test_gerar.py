@@ -62,7 +62,7 @@ def test_gerar_varios_ficheiros(tmp_path, prep5):
 def test_gerar_com_digitos_a_mais_avisa_e_reduz(tmp_path, prep5):
     logs = []
     core.gerar(core.Trabalho(tmp_path, "T", 1, 5, digitos=6), prep5, log=logs.append)
-    assert "⚠ O template foi desenhado para 4 algarismos e vai usar 6; o tamanho dos números foi reduzido para 67% para caberem." in logs
+    assert "⚠ O modelo foi desenhado para 4 algarismos e vai usar 6; o tamanho dos números foi reduzido para 67% para caberem." in logs
 
 
 def test_gerar_valida_antes_de_escrever(tmp_path, prep5):

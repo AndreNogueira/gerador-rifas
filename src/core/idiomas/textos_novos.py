@@ -18,7 +18,7 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "시리즈, 색상, 로고…", "hi": "श्रृंखला, रंग और लोगो…",
     },
     "win_galeria": {
-        "pt": "Galeria de templates…", "en": "Template gallery…", "es": "Galería de plantillas…", "fr": "Galerie de modèles…",
+        "pt": "Galeria de desenhos…", "en": "Template gallery…", "es": "Galería de plantillas…", "fr": "Galerie de modèles…",
         "de": "Vorlagengalerie…", "it": "Galleria di modelli…", "nl": "Sjabloongalerij…", "pl": "Galeria szablonów…",
         "sv": "Mallgalleri…", "cs": "Galerie šablon…", "ro": "Galerie de șabloane…", "el": "Συλλογή προτύπων…",
         "ru": "Галерея шаблонов…", "tr": "Şablon galerisi…", "zh": "模板库…", "ja": "テンプレートギャラリー…",

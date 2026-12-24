@@ -58,12 +58,12 @@ T = {
                "• « Impossible d’enregistrer » : fermez le PDF s’il est ouvert dans un autre programme.\n"
                "• Plus de chiffres que le dessin : la taille diminue automatiquement (avertissement dans le journal).\n"
                "• Vous pouvez changer la langue et le thème (clair/sombre) dans les menus ; les couleurs suivent Windows."),
-    'err_folha_varias': 'Seul un template avec un seul billet peut être répété sur la feuille.',
+    'err_folha_varias': 'Seul un modèle avec un seul billet peut être répété sur la feuille.',
     'err_rifa_grande': 'Le billet ({w} × {h} mm) ne tient pas sur une feuille {papel} avec des marges de {margem} mm.\n\nChoisissez un papier plus grand, réduisez la marge ou dessinez un billet plus petit.',
     'log_folha': 'Feuille {papel} : {n} {n:billet|billets} par feuille ({w} × {h} mm chacun).',
     'aviso_muitas': '⚠ {n} billets par feuille : ils seront très petits et difficiles à découper. Vérifiez la taille du billet.',
-    'c1_ok_uma': "✔ Template avec 1 billet · numéro d'exemple {primeiro}",
-    'lay_info': 'Le template contient un seul billet : le programme remplit la feuille de copies, autant que possible.',
+    'c1_ok_uma': "✔ Modèle avec 1 billet · numéro d'exemple {primeiro}",
+    'lay_info': 'Le modèle contient un seul billet : le programme remplit la feuille de copies, autant que possible.',
     'lay_papel': 'Papier',
     'lay_margem': 'Marge (mm)',
     'lay_por_folha': 'Billets par feuille',
@@ -74,11 +74,11 @@ T = {
     'conf_muitas': "Vous allez générer {n} billets par feuille ({w} × {h} mm chacun). C'est beaucoup : ils seront petits et difficiles à découper.\n\nContinuer ?",
     'mi_video': 'Tutoriel vidéo',
     'video_falta': "Je n'ai pas trouvé la vidéo ({nome}).",
-    'tut_t_uma': 'Un seul billet dans le template',
+    'tut_t_uma': 'Un seul billet dans le modèle',
     'tut_b_uma': "Pas besoin de dessiner toute la feuille. Dans Canva, créez une page de la taille d'un billet (« Taille personnalisée », par exemple 19 × 5,5 cm) et écrivez un seul numéro d'exemple, 0001 (sur le talon et sur la partie principale, ou à un seul endroit).\n\nEn choisissant ce PDF, le programme voit qu'il n'y a qu'un billet et affiche « {papel} », « {margem} » et « {porfolha} » : il remplit la feuille de copies du billet, autant que possible (en les pivotant de 90° si cela en fait tenir plus), et les numérote dans l'ordre. L'aperçu montre la feuille telle qu'elle sera imprimée.\n\n• Le papier (A4, A3, A5, Letter, Legal) et la marge (les imprimantes n'impriment pas jusqu'au bord) sont modifiables.\n• Si la page du PDF est plus grande que le billet, le programme rogne la zone dessinée.\n• « {porfolha} » commence au maximum ; vous pouvez en demander moins.\n• Si beaucoup de billets tiennent (plus de 24), le programme vous prévient : ils sont petits et difficiles à découper.\n• Si votre PDF contient déjà plusieurs billets par page (0001, 0002, …), tout fonctionne comme avant.",
     'tut_video': 'Vous préférez une vidéo ? Ouvrez le menu « {ajuda} » › « {video} ».',
     'limpar': 'Tout effacer',
-    'tut_limpar': "Quand c'est terminé, « {limpar} » (ou menu « {ficheiro} » › « {limpar} ») remet tout à zéro — template, chiffres, dossier, nom, numéros et aperçu — pour commencer une autre tombola.",
+    'tut_limpar': "Quand c'est terminé, « {limpar} » (ou menu « {ficheiro} » › « {limpar} ») remet tout à zéro — modèle, chiffres, dossier, nom, numéros et aperçu — pour commencer une autre tombola.",
 }
 
 # --- interface web (src/web)

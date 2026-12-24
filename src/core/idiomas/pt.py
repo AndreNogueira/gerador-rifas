@@ -1,25 +1,25 @@
 NOME = "Português (Portugal)"
 T = {
     "err_abrir_template": "Não foi possível abrir este ficheiro como PDF:\n{erro}\n\nNo Canva, abra «Partilhar», descarregue como «PDF para impressão» e carregue o ficheiro novo.",
-    "err_sem_paginas": "O PDF do template não tem páginas.",
-    "err_sem_exemplos": ("Não encontrei os números de exemplo na 1.ª página do template.\n\n"
-                         "O template tem de ter 0001, 0002, 0003, … (um por bilhete) escritos como texto, "
+    "err_sem_paginas": "O PDF do modelo não tem páginas.",
+    "err_sem_exemplos": ("Não encontrei os números de exemplo na 1.ª página do modelo.\n\n"
+                         "O modelo tem de ter 0001, 0002, 0003, … (um por bilhete) escritos como texto, "
                          "cada um 2 vezes: no talão e na parte principal do bilhete.\nEncontrei: {achados}."),
     "err_sequencia": "Os números de exemplo estão incompletos: o {numero} aparece {vezes} vez(es) em vez de 2 (talão + parte principal).",
     "nenhum": "nenhum",
-    "err_apagar": "Não consegui apagar os números de exemplo do template. No Canva, ponha cada número de exemplo numa caixa de texto só para ele e exporte o PDF outra vez.",
-    "aviso_letra_diferente": "⚠ O PDF dos algarismos usa a letra «{usada}», mas o template usa «{pedida}». Confirme na pré-visualização que são iguais.",
+    "err_apagar": "Não consegui apagar os números de exemplo do modelo. No Canva, ponha cada número de exemplo numa caixa de texto só para ele e exporte o PDF outra vez.",
+    "aviso_letra_diferente": "⚠ O PDF dos algarismos usa a letra «{usada}», mas o modelo usa «{pedida}». Confirme na pré-visualização que são iguais.",
     "err_img_vazia": "A imagem dos algarismos parece vazia (não vejo nada diferente do fundo).",
     "err_img_simbolos": ("Na imagem dos algarismos encontrei {n} símbolos em vez de 10.\n\n"
                          "A imagem deve ter só 0 1 2 3 4 5 6 7 8 9, numa linha, da esquerda para a direita, "
                          "com um pequeno espaço visível entre cada algarismo (sem se tocarem)."),
     "err_abrir_ficheiro": "Não consegui abrir «{nome}»:\n{erro}",
-    "err_medir": "Não consegui medir o número de exemplo {texto} no template.",
-    "aviso_mais_largos": "⚠ Os algarismos da imagem parecem mais largos do que os do template (número {texto}). Confirme que é a mesma letra.",
+    "err_medir": "Não consegui medir o número de exemplo {texto} no modelo.",
+    "aviso_mais_largos": "⚠ Os algarismos da imagem parecem mais largos do que os do modelo (número {texto}). Confirme que é a mesma letra.",
     "aviso_dpi_baixo": "⚠ A imagem dos algarismos tem pouca resolução (~{dpi} dpi no papel). Use uma imagem maior para imprimir com qualidade.",
     "info_dpi": "Resolução dos algarismos: ~{dpi} dpi no papel.",
-    "log_template": "Template: {n} {n:bilhete|bilhetes} por página; números de exemplo {primeiro}–{ultimo}.",
-    "aviso_paginas_template": "⚠ O template tem {n} páginas; só a 1.ª é usada.",
+    "log_template": "Modelo: {n} {n:bilhete|bilhetes} por página; números de exemplo {primeiro}–{ultimo}.",
+    "aviso_paginas_template": "⚠ O modelo tem {n} páginas; só a 1.ª é usada.",
     "err_sem_ficheiro_algarismos": ("Falta o ficheiro com os algarismos 0–9 (passo 2).\n\n"
                                     "Pode ser um PDF exportado do Canva com o texto 0123456789 na mesma letra dos números da rifa, "
                                     "ou uma imagem PNG/JPG com os algarismos."),
@@ -28,7 +28,7 @@ T = {
     "err_usar_ficheiro": "Não consegui usar «{nome}»:\n{erro}",
     "log_pdf_imagem": "O PDF não tem texto com os 10 algarismos; vou usá-lo como imagem.",
     "log_imagem_ok": "Imagem dos algarismos: 10 símbolos reconhecidos (altura {altura}px).",
-    "aviso_varias_letras": "⚠ O template usa mais do que uma letra nos números; o mesmo ficheiro serve para todas.",
+    "aviso_varias_letras": "⚠ O modelo usa mais do que uma letra nos números; o mesmo ficheiro serve para todas.",
     "desc_letra_pdf": "letra «{nome}» extraída de {pdf}",
     "desc_imagem": "imagem {nome}",
     "err_intervalo": "O número final tem de ser maior ou igual ao inicial.",
@@ -37,7 +37,7 @@ T = {
     "err_max": "O máximo por ficheiro tem de ser pelo menos 1.",
     "err_max_multiplo": ("O máximo por ficheiro ({max}) tem de ser múltiplo de {n} (bilhetes por página), "
                          "senão ficam bilhetes sem número a meio.\nSugestão: {sug}."),
-    "aviso_algarismos": "⚠ O template foi desenhado para {exemplo} algarismos e vai usar {largura}; o tamanho dos números foi reduzido para {pct}% para caberem.",
+    "aviso_algarismos": "⚠ O modelo foi desenhado para {exemplo} algarismos e vai usar {largura}; o tamanho dos números foi reduzido para {pct}% para caberem.",
     "aviso_multiplo": "⚠ {qtd} {qtd:número|números} não é múltiplo de {n}; na última página alguns bilhetes ficam sem número.",
     "err_pasta": "Não consegui criar a pasta de destino:\n{erro}",
     "err_gravar": "Não consegui gravar «{nome}».\nSe o ficheiro estiver aberto noutro programa, feche-o e tente de novo.\n{erro}",
@@ -48,15 +48,15 @@ T = {
     "ver_pagina": "página {i}: esperado {esperado} mas tem {achado}",
     "cancelado": "Cancelado.",
     "app_nome": "Gerador de Rifas",
-    "c1_titulo": "Template (PDF)",
+    "c1_titulo": "Modelo do bilhete (PDF)",
     "c1_placeholder": "PDF exportado do Canva com 0001, 0002, …",
-    "c1_vazio": "Escolha o PDF do template.",
-    "c1_analisar": "A analisar o template…",
+    "c1_vazio": "Escolha o PDF do modelo.",
+    "c1_analisar": "A analisar o modelo…",
     "c1_ok": "✔ {n} bilhetes por página · números de exemplo {primeiro}–{ultimo}",
     "escolher": "Escolher…",
-    "c2_titulo": "Algarismos 0–9 (obrigatório)",
+    "c2_titulo": "Letra dos números (0 a 9)",
     "c2_placeholder": "PDF, PNG ou JPG com 0123456789",
-    "c2_precisa": "✖ Escolha um ficheiro com os algarismos 0–9, na mesma letra dos números do template.",
+    "c2_precisa": "✖ Escolha um ficheiro com os algarismos 0–9, na mesma letra dos números do modelo.",
     "c2_analisar": "A ler os algarismos…",
     "c2_ajuda": "Como criar este ficheiro?",
     "c3_titulo": "Números",
@@ -81,8 +81,8 @@ T = {
     "abrir_pasta": "Abrir pasta dos PDFs",
     "previa_titulo": "Pré-visualização",
     "previa_titulo_n": "Pré-visualização · números {de} a {ate}",
-    "previa_vazio": "Escolha o template para o ver aqui.",
-    "template_titulo": "Template",
+    "previa_vazio": "Escolha o modelo para o ver aqui.",
+    "template_titulo": "Modelo",
     "zoom_ajustar": "Ajustar",
     "est_a_gerar": "A gerar…",
     "est_a_cancelar": "A cancelar…",
@@ -97,7 +97,7 @@ T = {
     "existem": "Já existem {n} ficheiro(s) com estes nomes:\n\n{lista}\n\nSubstituir?",
     "sair_a_gerar": "Está a gerar PDFs. Cancelar e sair?",
     "erro_inesperado": "Erro inesperado: {erro}",
-    "dlg_template": "Template (PDF)",
+    "dlg_template": "Modelo do bilhete (PDF)",
     "dlg_algarismos": "Ficheiro com os algarismos 0–9",
     "dlg_destino": "Pasta de destino",
     "dlg_tipo_pdf": "PDF",
@@ -105,12 +105,12 @@ T = {
     "dlg_tipo_todos": "Todos",
     "ajuda_titulo": "Como criar o ficheiro dos algarismos",
     "ajuda_texto": (
-        "O programa escreve os números com a mesma letra do template, por isso precisa de ver os dez algarismos 0 a 9 nessa letra.\n\n"
+        "O programa escreve os números com a mesma letra do modelo, por isso precisa de ver os dez algarismos 0 a 9 nessa letra.\n\n"
         "1.  PDF do Canva (recomendado)\n"
         "    No Canva, escreva 0123456789 com a mesma letra (e peso) dos números da rifa e descarregue em PDF. "
         "A letra é copiada do PDF: o resultado fica vetorial e idêntico ao original. A cor e o tamanho não importam.\n\n"
         "2.  Imagem PNG ou JPG\n"
         "    Só 0 1 2 3 4 5 6 7 8 9, numa linha, da esquerda para a direita, com um pequeno espaço entre cada algarismo "
-        "(sem se tocarem), na mesma letra do template. Fundo transparente ou liso. A cor não importa. "
+        "(sem se tocarem), na mesma letra do modelo. Fundo transparente ou liso. A cor não importa. "
         "Quanto maior a imagem, melhor a impressão (algarismos com pelo menos 100 px de altura)."),
 }

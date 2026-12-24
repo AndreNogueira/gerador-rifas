@@ -68,7 +68,7 @@ CHAVES: dict[str, dict[str, str]] = {
         "hi": "अपने Canva टेम्पलेट या तैयार डिज़ाइन से क्रमांकित रैफ़ल टिकट PDF में। मुफ़्त, बिना खाते के, एसोसिएशन, स्कूलों और प्रिंटिंग प्रेस के लिए।",
     },
     "d_tutorial": {
-        "pt": "Passo a passo para preparar o template no Canva, criar o ficheiro dos algarismos, escolher os números e gerar os PDFs das rifas.",
+        "pt": "Passo a passo para preparar o modelo no Canva, criar o ficheiro dos algarismos, escolher os números e gerar os PDFs das rifas.",
         "en": "Step by step: prepare the template in Canva, create the digits file, choose the numbers and generate the raffle PDFs.",
         "es": "Paso a paso para preparar la plantilla en Canva, crear el archivo de dígitos, elegir los números y generar los PDF de las rifas.",
         "fr": "Pas à pas : préparer le modèle dans Canva, créer le fichier des chiffres, choisir les numéros et générer les PDF des tickets.",
@@ -188,7 +188,7 @@ CHAVES: dict[str, dict[str, str]] = {
         "hi": "प्रतिपर्ण वाले 25 रैफ़ल टिकट टेम्पलेट में से चुनें, नाम, इनाम और तारीख लिखें और क्रमांकित PDF डाउनलोड करें। मुफ़्त, बिना खाते और Canva के।",
     },
     "d_editor": {
-        "pt": "Desenhe a sua rifa sem o Canva: textos, retângulos, linhas e o número 0001, e use o resultado como template para gerar os bilhetes numerados.",
+        "pt": "Desenhe a sua rifa sem o Canva: textos, retângulos, linhas e o número 0001, e use o resultado como modelo para gerar os bilhetes numerados.",
         "en": "Design your raffle ticket without Canva: texts, rectangles, lines and the number 0001, then use it as the template to generate numbered tickets.",
         "es": "Diseñe su rifa sin Canva: textos, rectángulos, líneas y el número 0001, y úsela como plantilla para generar los boletos numerados.",
         "fr": "Dessinez votre billet de tombola sans Canva : textes, rectangles, lignes et numéro 0001, puis utilisez-le comme modèle pour générer les billets numérotés.",
@@ -588,7 +588,7 @@ CHAVES: dict[str, dict[str, str]] = {
         "hi": "रैफ़ल जनरेटर के बारे में त्वरित जवाब: यह मुफ़्त है, आपकी फ़ाइलें कभी नहीं रखता, नंबर की सीमाएँ, QR कोड और जाँचा जा सकने वाला ड्रॉ।",
     },
     "d_api": {
-        "pt": "API pública v1 para gerar lotes de rifas numeradas a partir de um template, com chave própria e quota diária de números.",
+        "pt": "API pública v1 para gerar lotes de rifas numeradas a partir de um modelo, com chave própria e quota diária de números.",
         "en": "Public v1 API to generate batches of numbered raffle tickets from a template, with your own key and a daily number quota.",
         "es": "API pública v1 para generar lotes de boletos de rifa numerados desde una plantilla, con clave propia y cuota diaria de números.",
         "fr": "API publique v1 pour générer des lots de billets de tombola numérotés à partir d'un modèle, avec clé propre et quota quotidien.",
@@ -708,7 +708,7 @@ CHAVES: dict[str, dict[str, str]] = {
         "hi": "यह पेज मौजूद नहीं है, या लिंक गलत है। रैफ़ल जनरेटर पर वापस जाएँ।",
     },
     "intro": {
-        "pt": "Crie rifas numeradas em PDF a partir de um template do Canva: escolha os números, veja a pré-visualização e descarregue os PDFs prontos a imprimir. É grátis, não precisa de registo e funciona em 22 línguas.",
+        "pt": "Crie rifas numeradas em PDF a partir de um modelo do Canva: escolha os números, veja a pré-visualização e descarregue os PDFs prontos a imprimir. É grátis, não precisa de registo e funciona em 22 línguas.",
         "en": "Create numbered raffle tickets as PDF from a Canva template: pick the numbers, preview them and download print-ready PDFs. It is free, needs no sign-up and works in 22 languages.",
         "es": "Cree rifas numeradas en PDF a partir de una plantilla de Canva: elija los números, vea la vista previa y descargue los PDF listos para imprimir. Es gratis, no necesita registro y funciona en 22 idiomas.",
         "fr": "Créez des tickets numérotés en PDF à partir d'un modèle Canva : choisissez les numéros, prévisualisez et téléchargez des PDF prêts à imprimer. C'est gratuit, sans inscription et en 22 langues.",
@@ -734,7 +734,7 @@ CHAVES: dict[str, dict[str, str]] = {
         "ja": "使い方", "ko": "사용 방법", "hi": "यह कैसे काम करता है",
     },
     "ficheiros": {
-        "pt": "O template e os algarismos servem só para gerar as suas rifas e são apagados do servidor passados {min} minutos sem atividade, ou quando carrega em «Limpar tudo».",
+        "pt": "O modelo e os algarismos servem só para gerar as suas rifas e são apagados do servidor passados {min} minutos sem atividade, ou quando carrega em «Limpar tudo».",
         "en": "The template and the digits are used only to generate your tickets and are deleted from the server after {min} minutes of inactivity, or when you press “Clear all”.",
         "es": "La plantilla y los dígitos solo sirven para generar sus rifas y se borran del servidor tras {min} minutos sin actividad, o al pulsar «Borrar todo».",
         "fr": "Le modèle et les chiffres ne servent qu'à générer vos tickets et sont effacés du serveur après {min} minutes d'inactivité, ou quand vous cliquez sur « Tout effacer ».",

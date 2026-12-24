@@ -179,7 +179,7 @@ def cena_lista(a, g, T):
     a.e_nome.delete(0, "end")
     a.e_nome.insert(0, T("Rifa de Natal", "Christmas raffle"))
     a.v_nome.set(a.e_nome.get())
-    g.segundos(2.4, T("Não precisa de template: usa só o intervalo e o nome", "No template needed: it only uses the range and the name"))
+    g.segundos(2.4, T("Não precisa de modelo: usa só o intervalo e o nome", "No template needed: it only uses the range and the name"))
     pasta = Path(tempfile.mkdtemp(prefix="rifas-video-"))
     filedialog.asksaveasfilename = lambda **k: str(pasta / k["initialfile"])
     g.segundos(1.6, T("Menu «Extras» → «Exportar lista (CSV)…»", "Menu “Extras” → “Export list (CSV)…”"))
@@ -205,7 +205,7 @@ def cena_pedido(a, g, T):
     filedialog.askopenfilename = lambda **k: str(destino)
     g.segundos(1.8, T("Menu «Extras» → «Guardar pedido…»", "Menu “Extras” → “Save request…”"))
     a._guardar_pedido()
-    g.segundos(3.0, T("Fica um ficheiro .rifas: sem template, sem algarismos e sem caminhos", "A .rifas file: no template, no digits and no paths"))
+    g.segundos(3.0, T("Fica um ficheiro .rifas: sem modelo, sem algarismos e sem caminhos", "A .rifas file: no template, no digits and no paths"))
     a._limpar_tudo()
     a.update()
     g.segundos(2.4, T("No ano seguinte (aqui, com tudo limpo)…", "Next year (here, with everything cleared)…"))
@@ -229,8 +229,8 @@ def cena_marcas(a, g, T):
 
 
 def cena_galeria(a, g, T):
-    g.segundos(2.0, T("Sem template do Canva? Use a galeria", "No Canva template? Use the gallery"))
-    g.segundos(1.2, T("Menu «Extras» → «Galeria de templates…»", "Menu “Extras” → “Template gallery…”"))
+    g.segundos(2.0, T("Sem modelo do Canva? Use a galeria", "No Canva template? Use the gallery"))
+    g.segundos(1.2, T("Menu «Extras» → «Galeria de desenhos…»", "Menu “Extras” → “Template gallery…”"))
     j = abrir(a, "galeria", extras.Galeria, "+160+110")
     esperar(a, lambda: j._foto is not None, 8)
     j.seg.set("Natal")
@@ -249,7 +249,7 @@ def cena_galeria(a, g, T):
     j._agendar(0)
     esperar(a, lambda: False, 1.0)
     g.segundos(2.4, T("Escolha 5, 8 ou 10 bilhetes por folha A4", "Choose 5, 8 or 10 tickets per A4 sheet"))
-    g.segundos(1.2, T("«Usar este template»: o template e os algarismos ficam prontos", "“Use this template”: the template and the digits are ready"))
+    g.segundos(1.2, T("«Usar este desenho»: o modelo e os algarismos ficam prontos", "“Use this template”: the template and the digits are ready"))
     j._usar()
     esperar(a, lambda: a.prep is not None)
     g.segundos(3.4)
@@ -335,7 +335,7 @@ def cena_etiquetas(a, g, T):
 
 def cena_editor(a, g, T):
     g.segundos(2.0, T("Sem Canva? Desenhe a sua rifa no editor", "No Canva? Design your ticket in the editor"))
-    g.segundos(1.2, T("Menu «Extras» → «Editor de templates…»", "Menu “Extras” → “Template editor…”"))
+    g.segundos(1.2, T("Menu «Extras» → «Editor de modelos…»", "Menu “Extras” → “Template editor…”"))
     j = abrir(a, "editor", extras.EditorTemplates, "960x600+150+70")
     esperar(a, lambda: j._foto is not None, 8)
     g.segundos(2.4, T("Começa com um modelo de rifa com talão", "It starts with a sample ticket with a stub"))
@@ -372,7 +372,7 @@ def cena_editor(a, g, T):
     g.segundos(2.0, T("Junte textos, retângulos, linhas e o número 0001 (uma ou duas vezes)",
                       "Add texts, rectangles, lines and the number 0001 (once or twice)"))
     j._a_apagar()
-    g.segundos(1.0, T("«Usar este template»: o template e os algarismos ficam prontos", "“Use this template”: the template and the digits are ready"))
+    g.segundos(1.0, T("«Usar este desenho»: o modelo e os algarismos ficam prontos", "“Use this template”: the template and the digits are ready"))
     j._usar()
     esperar(a, lambda: a.prep is not None)
     g.segundos(3.0)

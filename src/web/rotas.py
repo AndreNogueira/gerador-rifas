@@ -372,7 +372,7 @@ def _inline_pdf(caminho: Path) -> FileResponse:
 def template_pdf(id_: str, serv: Servico = Depends(service)) -> FileResponse:
     s, pasta = _session(serv, id_)
     if not (pasta / "template.pdf").is_file():
-        raise ErroApi(404, "Sem template", "erro")
+        raise ErroApi(404, "Sem modelo", "erro")
     return _inline_pdf(pasta / "template.pdf")
 
 
@@ -424,7 +424,7 @@ async def _png(serv: Servico, pdf: Path, lg: str) -> FileResponse:
 async def template_png(id_: str, serv: Servico = Depends(service), lg: str = Depends(language)) -> FileResponse:
     s, pasta = _session(serv, id_)
     if not (pasta / "template.pdf").is_file():
-        raise ErroApi(404, "Sem template", "erro")
+        raise ErroApi(404, "Sem modelo", "erro")
     return await _png(serv, pasta / "template.pdf", lg)
 
 

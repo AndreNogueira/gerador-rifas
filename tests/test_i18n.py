@@ -188,3 +188,55 @@ def test_pt_br_vem_do_pt_pelo_glossario_e_as_chaves_sao_as_mesmas():
     pt, br = TEXTOS["pt"], TEXTOS["pt-br"]
     mudadas = [k for k in pt if pt[k] != br[k]]
     assert len(mudadas) > 50 and all(isinstance(br[k], str) for k in br)
+
+
+# #280: em português o ficheiro da pessoa chama-se «modelo» (e os da galeria «desenhos»), nunca «template». A única exceção é a entrada do
+# glossário «Modelo (ou template)», para quem procura a palavra inglesa.
+_EXCECOES_TEMPLATE = ("Modelo (ou template)",)
+_TEMPLATE = re.compile(r"(?<![\w{/.-])templat", re.I)   # não apanha {parâmetros}, nomes de chaves nem endereços
+
+
+def _folhas(o):
+    if isinstance(o, str):
+        yield o
+    elif isinstance(o, dict):
+        for v in o.values():
+            yield from _folhas(v)
+    elif isinstance(o, (list, tuple)):
+        for v in o:
+            yield from _folhas(v)
+
+
+def _com_template(textos):
+    achados = []
+    for origem, texto in textos:
+        for e in _EXCECOES_TEMPLATE:
+            texto = texto.replace(e, "")
+        achados += [(origem, texto[max(0, m.start() - 40):m.end() + 40]) for m in _TEMPLATE.finditer(texto)]
+    return achados
+
+
+@pytest.mark.parametrize("lg", ["pt", "pt-br"])
+def test_em_portugues_diz_se_modelo_e_nunca_template(lg):
+    from core import tutorial
+    from web import faq, glossario, guias, legal_partilhas, legal_preferencias, seo, textos_legais
+
+    textos = [(f"interface {k}", v) for k, v in i18n.TEXTOS[lg].items()]
+    textos += [("faq", t) for t in _folhas(faq.perguntas(lg))]
+    textos += [("glossário", t) for t in _folhas(glossario.dados(lg))]
+    textos += [(f"guia {n}", t) for n in guias.NOMES for t in _folhas(guias.DADOS[n][lg])]
+    textos += [(f"legal {n}", t) for n in textos_legais.NOMES for t in _folhas(textos_legais.pagina(n, lg))]
+    textos += [(m.__name__, t) for m in (legal_partilhas, legal_preferencias) for t in _folhas(m.TEXTOS[lg])]
+    with i18n.com_lingua(lg):
+        textos += [(f"tutorial {p}", t) for p in tutorial.PLATAFORMAS for t in _folhas(tutorial.lista_de_topicos(p))]
+    # as páginas como o servidor as entrega (título, descrição, dados estruturados e corpo); o registo de alterações é história
+    casca = '<html lang="pt"><head><!--seo:cabecalho--></head><body><div id="raiz"><!--seo:corpo--></div></body></html>'
+    textos += [(f"página {p.caminho}", seo.renderizar(casca, p, "https://exemplo.pt", lg))
+               for p in seo.ROTAS.values() if p.caminho not in ("/changelog", "/novidades")]
+    assert not _com_template(textos), _com_template(textos)[:10]
+
+
+@pytest.mark.parametrize("lg", ["es", "fr", "it", "nl", "pl"])
+def test_a_interface_nao_deixa_template_perdido(lg):
+    achados = _com_template((k, v) for k, v in i18n.TEXTOS[lg].items())
+    assert not achados, achados

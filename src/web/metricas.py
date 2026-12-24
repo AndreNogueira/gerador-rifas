@@ -667,7 +667,7 @@ class Metricas:
             return round(duracoes[min(len(duracoes) - 1, int(p * len(duracoes)))], 1) if duracoes else None
         # funil: quantos EVENTOS de cada etapa (nao pessoas: nao se guarda nada que as identifique); cada passo e a etapa seguinte da vida de uma geracao
         sessoes = n("sessao", "AND c<>'robo'")                      # os robos (motores de busca, pre-visualizacoes de ligacoes) nao sao publico: contam a parte
-        funil = [("Sessões abertas", sessoes), ("Template carregado", n("template", "AND a IN ('ok','alg')")),
+        funil = [("Sessões abertas", sessoes), ("Modelo carregado", n("template", "AND a IN ('ok','alg')")),
                  ("Algarismos prontos", n("algarismos", "AND a='ok'")), ("Pré-visualização", n("previa", "AND a='ok'")),
                  ("Geração concluída", sum(r[1] for r in gens if r[0] in ("ok", "erros"))), ("Descarga", n("descarga"))]
         return {
@@ -787,7 +787,7 @@ class Metricas:
         painel(u, "paginas_vistas", "Páginas vistas", {k: conta(humanos, "pagina", lambda c, k=k: c == k) for k in ("Pessoas", "Robôs")},
                "Visitas às páginas públicas, separando os robôs (motores de busca, pré-visualizações de ligações…) das pessoas.")
         painel(u, "previas", "Pré-visualizações", ok_erro("previa"), "Quantas vezes se pediu a pré-visualização com números reais, e quantas falharam.")
-        painel(u, "templates", "Templates carregados", ok_erro("template"), "PDFs de template enviados (ou escolhidos da galeria) e quantos foram recusados.")
+        painel(u, "templates", "Modelos carregados", ok_erro("template"), "PDFs de modelo enviados (ou escolhidos da galeria) e quantos foram recusados.")
         painel(u, "algarismos", "Algarismos carregados", ok_erro("algarismos"), "Ficheiros com os algarismos 0–9 enviados e quantos foram recusados.")
         nomes_estado = {"ok": "Concluída", "erros": "Com avisos", "falhou": "Falhou", "cancelado": "Cancelada"}
         painel(u, "geracoes", "Gerações", por_chave(eventos, "geracao", topo=6, nome=lambda k: nomes_estado.get(k, k or "?")),
@@ -822,7 +822,7 @@ class Metricas:
                "Em quantas sessões se chegou a cada passo do fluxo principal (cada um conta no máximo uma vez por sessão): mostra onde se desiste, entre os extremos já cobertos acima.")
 
         f = "Funcionalidades"
-        painel(f, "galeria", "Galeria de desenhos", por_chave(eventos, "galeria"), "Desenhos da galeria usados («Usar este template»), por desenho.")
+        painel(f, "galeria", "Galeria de desenhos", por_chave(eventos, "galeria"), "Desenhos da galeria usados («Usar este desenho»), por desenho.")
         painel(f, "precario", "Preçários descarregados", por_chave(eventos, "precario", topo=6), "Preçários descarregados (PDF ou imagem), por desenho. Só o desenho, o formato e o tamanho da lista: nunca títulos, artigos nem preços.")
         painel(f, "precario_moeda", "Moeda dos preçários", por_chave(eventos, "precario_moeda", topo=6), "A moeda dos preçários descarregados («inventada» se foi uma moeda criada pela pessoa; o nome dela nunca se guarda).")
         painel(f, "vales", "Vales de fichas", por_chave(eventos, "vales", topo=6), "Vales numerados criados («Criar vales numerados»), por desenho. Só o desenho e a quantidade de cada vale: nunca títulos, nomes de moeda nem organizações.")
@@ -834,7 +834,7 @@ class Metricas:
         painel(f, "cartaz", "Cartazes", por_chave(eventos, "cartaz", topo=6), "Cartazes descarregados (PDF ou imagem), por desenho. Só o desenho, o formato e se havia QR, logótipo ou fundo próprio: nunca títulos, datas, locais nem ligações.")
         painel(f, "cartela", "Cartelas de 100 números", por_chave(eventos, "cartela", topo=2), "Cartelas de 100 números descarregadas (PDF), por numeração (0-99 ou 1-100). Só o intervalo: nunca textos nem preços.")
         nomes_editor = {"usar": "Usado", "partilhar": "Partilhado"}
-        painel(f, "editor", "Editor de templates", por_chave(eventos, "editor", topo=5, nome=lambda k: nomes_editor.get(k, k or "?")), "Desenhos do editor usados para gerar e desenhos partilhados por ligação.")
+        painel(f, "editor", "Editor de modelos", por_chave(eventos, "editor", topo=5, nome=lambda k: nomes_editor.get(k, k or "?")), "Desenhos do editor usados para gerar e desenhos partilhados por ligação.")
         painel(f, "logotipo", "Logótipo", ok_erro("logotipo"), "Logótipos enviados e quantos foram recusados (tipo ou tamanho).")
         painel(f, "verificacao", "Verificação de bilhetes (QR)", por_chave(eventos, "verificacao", topo=4), "Quantas vezes se leu o QR de um bilhete e o resultado: origem confirmada, código inválido ou indisponível.")
         painel(f, "api_geracao", "API pública (pedidos em lote)", por_chave(eventos, "api_geracao", topo=5), "Itens gerados pela API pública v1, por resultado.")

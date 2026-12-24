@@ -165,7 +165,7 @@ def _base(plataforma: str = "windows") -> list:
         ("1   " + curto(t("c1_titulo")), t("c1_titulo"), t("tut_b1"), [("fixa", "modelo.jpg"), ("rec", "a", "c1")]),
         ("      " + t("tut_t_uma"), t("tut_t_uma"), t("tut_b_uma", **ps),
          [("fixa", "modelo1.jpg"), ("rec", "c", "c1"), ("fixa", "folha.png")]),
-        ("2   " + curto(t("c2_titulo")), t("ajuda_titulo"), t("ajuda_texto"), [("fixa", "digitos.png"), ("rec", "a", "c2")]),
+        ("2   " + t("c2_titulo_sem_obrigatorio"), t("ajuda_titulo"), t("ajuda_texto"), [("fixa", "digitos.png"), ("rec", "a", "c2")]),
         ("3   " + curto(t("c3_titulo")), t("c3_titulo"), t("tut_b3", **ps), [("rec", "a", "c3")]),
         # no site nao ha pasta a escolher: o browser descarrega o(s) ficheiro(s) (`tut_b4_web`, so o 1.º paragrafo muda)
         ("4   " + curto(t("c4_titulo")), t("c4_titulo"), t("tut_b4_web") if plataforma == "web" else t("tut_b4"), [("rec", "a", "c4")]),

@@ -175,7 +175,7 @@ const CENAS: Cena[] = [
       await legenda(
         page,
         T(
-          "Não precisa de template: usa só o intervalo e o nome",
+          "Não precisa de modelo: usa só o intervalo e o nome",
           "No template needed: it only uses the range and the name",
         ),
         2600,
@@ -252,7 +252,7 @@ const CENAS: Cena[] = [
       await page.goto(lg === "pt" ? "/criar" : `/${lg}/criar`);
       await legenda(
         page,
-        T("Sem template do Canva? Use a galeria", "No Canva template? Use the gallery"),
+        T("Sem modelo do Canva? Use a galeria", "No Canva template? Use the gallery"),
         2200,
       );
       await clicar(page, page.getByTestId("galeria").locator("summary"));
@@ -314,7 +314,7 @@ const CENAS: Cena[] = [
       await legenda(
         page,
         T(
-          "«Usar este template»: o template e os algarismos ficam prontos",
+          "«Usar este desenho»: o modelo e os algarismos ficam prontos",
           "“Use this template”: the template and the digits are ready",
         ),
         3200,
@@ -451,7 +451,7 @@ const CENAS: Cena[] = [
       await legenda(
         page,
         T(
-          "«Usar este template»: o template e os algarismos ficam prontos",
+          "«Usar este desenho»: o modelo e os algarismos ficam prontos",
           "“Use this template”: the template and the digits are ready",
         ),
         3200,
@@ -1024,7 +1024,7 @@ const CENAS: Cena[] = [
       await page.reload();
       await legenda(
         page,
-        T("Um ano depois: basta carregar o template", "A year later: just load the template"),
+        T("Um ano depois: basta carregar o modelo", "A year later: just load the template"),
         1000,
       );
       await carregar(page, page.getByTestId("upload-template"), fixture(VARIAS[0]));
@@ -1060,7 +1060,7 @@ const CENAS: Cena[] = [
       await legenda(
         page,
         T(
-          "Os meus guardados: o template, os algarismos e as opções, com um nome",
+          "Os meus guardados: o modelo, os algarismos e as opções, com um nome",
           "My saves: the template, digits file and options, under a name",
         ),
         2600,
@@ -1341,7 +1341,7 @@ const TUTORIAL: Cena = {
     await page.goto(lg === "pt" ? "/criar" : `/${lg}/criar`);
     await expect(page.getByTestId("upload-template")).toBeAttached();
     await legenda(page, T("Criar rifas numeradas, passo a passo", "Numbered raffle tickets, step by step"));
-    await legenda(page, T("1. Carregue o seu template em PDF", "1. Load your PDF template"), 800);
+    await legenda(page, T("1. Carregue o seu modelo em PDF", "1. Load your PDF template"), 800);
     await carregar(page, page.getByTestId("upload-template"), fixture(VARIAS[0]));
     await expect(page.getByTestId("estado-template")).toContainText("✔");
     await pausa(page);
