@@ -214,3 +214,36 @@ def test_etiquetas_de_levantamento_pelo_pdf_e_pela_previa_e_as_metricas_so_levam
     assert linhas and all(x[1] in ("1-24", "25-120", "121-600", "601+") and x[2] == "" for x in linhas)
     tudo = str(serv.metricas._consultar("SELECT * FROM eventos"))
     assert "secreta" not in tudo and "Bar" not in tudo
+
+
+def test_os_desenhos_fazem_se_um_de_cada_vez_e_a_fila_tem_um_maximo(c, monkeypatch):
+    import threading
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    from web import rotas, rotas_precario
+    trinco, vistos, largar = threading.Lock(), {"agora": 0, "maximo": 0}, threading.Event()
+
+    def lento(d, lg):
+        with trinco:
+            vistos["agora"] += 1
+            vistos["maximo"] = max(vistos["maximo"], vistos["agora"])
+        largar.wait(20)
+        with trinco:
+            vistos["agora"] -= 1
+        return b"%PDF-"
+    monkeypatch.setattr(rotas_precario, "_build_pdf", lento)
+    serv = c.app.state.servico
+    pedido = {"linhas": [{"artigo": "agua", "preco": "1"}]}
+    with ThreadPoolExecutor(rotas.MAX_DESENHOS) as ex:
+        futuros = [ex.submit(c.post, "/api/precario/pdf", json=pedido) for _ in range(rotas.MAX_DESENHOS)]
+        try:
+            limite = time.monotonic() + 20
+            while serv._desenhos_pendentes < rotas.MAX_DESENHOS and time.monotonic() < limite:
+                time.sleep(0.01)
+            r = c.post("/api/precario/pdf", json=pedido)                       # a fila esta cheia
+            assert r.status_code == 503 and r.json()["tipo"] == "aviso"
+        finally:
+            largar.set()
+        assert [f.result().status_code for f in futuros] == [200] * rotas.MAX_DESENHOS
+    assert vistos["maximo"] == 1 and serv._desenhos_pendentes == 0
+    assert c.post("/api/precario/pdf", json=pedido).status_code == 200         # e volta a aceitar

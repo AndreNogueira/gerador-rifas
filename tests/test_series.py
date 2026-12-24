@@ -203,3 +203,19 @@ def test_previa_com_prefixo_cor_e_saltos(prep5):
     finally:
         doc.close()
     assert "A-" in texto and "0001" in texto and "0004" in texto and "0002" not in texto and "0003" not in texto
+
+
+def test_numeros_salta_os_intervalos_inteiros(monkeypatch):
+    def range_curto(*a):                                                           # nunca se percorre o intervalo todo, so o que sobra
+        assert len(range(*a)) <= 1000
+        return range(*a)
+    monkeypatch.setattr(series, "range", range_curto, raising=False)
+    saltar = ((5, 9), (7, 12), (1, 2), (20, 30), (22, 25))
+    assert series.numeros(1, 32, saltar) == [n for n in range(1, 33) if not any(a <= n <= b for a, b in saltar)]
+    assert series.numeros(6, 8, ((1, 50),)) == []
+    quase_tudo = ((11, 2_999_989),)                                              # 20 numeros de um intervalo enorme: conta o que sobra
+    assert series.numeros(1, 2_999_999, quase_tudo) == [*range(1, 11), *range(2_999_990, 3_000_000)]
+    tr = _t(inicio=1, fim=2_999_999, digitos=7, saltar=quase_tudo, por_ficheiro=10)
+    assert series.contar(tr) == len(series.bilhetes(tr)) == 20
+    assert [len(p.numeros) for p in series.planear_partes(tr, 5)] == [10, 10]
+    assert pedido.resumo_do_pedido(tr, 5, False)[1] is False

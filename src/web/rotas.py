@@ -9,6 +9,7 @@ import asyncio
 import shutil
 import time
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -36,6 +37,9 @@ from .sessoes import (Geracao, SessaoEstado, Sessoes, calcular, folha_dos_campos
                       trabalho_dos_campos, vista, _trabalho)
 from .sistema import Observador
 from .trabalhos import CANCELAR, PROGRESSO, Motor, Ocupado
+
+
+MAX_DESENHOS = 4                  # desenhos neste processo, contando com o que esta a correr (acima disto: ocupado)
 
 
 @dataclass
@@ -74,7 +78,23 @@ class Servico:
         if self.observador is None:
             self.observador = Observador(self.sessoes.armazem.raiz)
         self.metricas.observar = self.obs.evento
+        self._desenhos, self._desenhos_pendentes = ThreadPoolExecutor(1, thread_name_prefix="desenhos"), 0
         self.motor.ao_falhar = self.obs.excecao_do_motor
+
+    async def desenhar(self, lg: str, fn, *args):
+        """Corre `fn(*args)` fora do ciclo do servidor, uma de cada vez: o que abre imagens ou desenha PDFs neste processo.
+        Com a fila cheia (`MAX_DESENHOS`) responde logo «ocupado»."""
+        if self._desenhos_pendentes >= MAX_DESENHOS:
+            raise _busy(lg)
+        self._desenhos_pendentes += 1
+        try:
+            return await asyncio.get_running_loop().run_in_executor(self._desenhos, fn, *args)
+        finally:
+            self._desenhos_pendentes -= 1
+
+    def parar(self) -> None:
+        self.motor.parar()
+        self._desenhos.shutdown(wait=False, cancel_futures=True)
 
 
 router = APIRouter(prefix="/api/sessoes", tags=["sessoes"])
@@ -334,7 +354,7 @@ async def upload_logo(id_: str, request: Request, serv: Servico = Depends(servic
     aviso = i18n.traduzir("err_logotipo", lg, mb=core.marca.MAX_MB)
     dados = await ler_corpo(request, core.marca.MAX_MB * 1024 * 1024, aviso)
     try:
-        await asyncio.to_thread(core.marca.ler_logotipo, dados)
+        await serv.desenhar(lg, core.marca.ler_logotipo, dados)
     except core.ErroRifas as e:
         serv.metricas.evento("logotipo", "invalido")
         raise ErroApi(422, e.em(lg), "aviso") from None
@@ -457,11 +477,18 @@ def _rotulos_ficha(lg: str) -> dict:
 
 
 @router.post("/{id_}/ficha-encomenda.pdf", dependencies=[Depends(light)])
-def order_sheet_pdf(id_: str, campos: Campos, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
+async def order_sheet_pdf(id_: str, campos: Campos, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
     """B11.6: o PDF de 1 pagina com as especificacoes do lote (quantidade, paginas, tamanho, cor, acabamento) para
     entregar a uma grafica local; nao chama o motor, so a aritmetica do resumo (`_validate` + `quantidade_e_paginas`)
     e o reportlab."""
     s, pasta = _session(serv, id_)
+    dados = await serv.desenhar(lg, _order_sheet, s, pasta, campos, lg)
+    return Response(dados, media_type="application/pdf", headers={
+        "Content-Disposition": "attachment; filename=ficha-encomenda.pdf",
+        "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
+
+
+def _order_sheet(s: SessaoEstado, pasta: Path, campos: Campos, lg: str) -> bytes:
     tr = _validate(s, campos, lg, pasta, geracao=False)
     try:
         with i18n.com_lingua(lg):
@@ -474,10 +501,7 @@ def order_sheet_pdf(id_: str, campos: Campos, serv: Servico = Depends(service), 
     p = ficha_encomenda.Pedido(quantidade=qtd, paginas=paginas, tamanho=disp.papel if disp is not None else "",
                                 cor=ficha_encomenda.a_cores(info, tr, marca),
                                 marcas=bool(disp is not None and disp.marcas))
-    dados = ficha_encomenda.gerar(p, _rotulos_ficha(lg))
-    return Response(dados, media_type="application/pdf", headers={
-        "Content-Disposition": "attachment; filename=ficha-encomenda.pdf",
-        "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
+    return ficha_encomenda.gerar(p, _rotulos_ficha(lg))
 
 
 def _qr_from_fields(c: Campos, request: Request, lg: str) -> tuple | None:
@@ -522,7 +546,7 @@ def _validate(s: SessaoEstado, c: Campos, lg: str, pasta: Path, geracao: bool) -
                 if c.qr == "1" and disp is not None and core.series.contar(tr) > config.max_numeros_qr():
                     raise core.ErroRifas("web_demasiados", max=config.max_numeros_qr())      # o QR custa CPU: teto proprio
                 tr.saida = pasta / "saida"
-                core.planear(tr, pedido.rifas_por_pagina(disp, s.info))        # valida tudo antes de comecar
+                core.validar(tr, pedido.rifas_por_pagina(disp, s.info))        # valida tudo antes de comecar
             return tr
     except core.ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None

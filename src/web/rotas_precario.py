@@ -132,7 +132,7 @@ def _build_pdf(d: dict, lg: str) -> bytes:
 async def pdf(pedido: PedidoPrecario, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
     """O PDF do preçário (1 a 5 páginas, pronto a imprimir), descarregado."""
     try:
-        dados = await asyncio.to_thread(_build_pdf, pedido.model_dump(), lg)
+        dados = await serv.desenhar(lg, _build_pdf, pedido.model_dump(), lg)
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
     _track_event(serv, pedido)
@@ -154,7 +154,7 @@ def _build_labels(d: dict, lg: str) -> tuple[bytes, int]:
 async def labels_pdf(pedido: PedidoEtiquetas, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
     """O PDF das etiquetas de levantamento (folhas A4 com 24 senhas e guias de corte), descarregado. As métricas só levam a classe do total de senhas: nunca zonas, nomes nem preços."""
     try:
-        dados, n = await asyncio.to_thread(_build_labels, pedido.model_dump(), lg)
+        dados, n = await serv.desenhar(lg, _build_labels, pedido.model_dump(), lg)
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
     serv.metricas.evento("precario_etiquetas", _label_count_class(n))
@@ -198,7 +198,7 @@ async def share(pedido: PedidoPrecario, request: Request, serv: Servico = Depend
     if serv.partilhas is None:
         raise ErroApi(404, "Partilha indisponível", "erro")
     try:
-        dados = await asyncio.to_thread(_shared_data, pedido.model_dump(), lg)
+        dados = await serv.desenhar(lg, _shared_data, pedido.model_dump(), lg)
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
     limitar_gravacoes(serv, request, lg)

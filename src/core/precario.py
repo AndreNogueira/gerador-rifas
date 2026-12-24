@@ -23,6 +23,7 @@ CARTOES = "A6x4"                 # cartões de mesa: o preçário em A6 e 4 por 
 MAX_FOTOS = 20                   # fotos próprias por preçário (cada uma ocupa bytes no PDF)
 FOTO_LADO = 192                  # pixéis do lado maior de uma foto depois de reduzida (chega para a linha do preçário, mesmo em A3)
 MAX_FOTO_BYTES = 8_000_000       # o ficheiro que se aceita (a app Windows lê-o do disco; o browser já manda uma foto reduzida)
+MAX_PIXEIS_DADOS = 6_000_000     # de uma imagem que chega em `data:` (o browser já a manda reduzida: no máximo 2000 px de lado)
 LOGO_LADO = 480                  # pixéis do lado maior do logótipo depois de reduzido (chega para 4 cm a 300 dpi)
 MAX_LOGO_BYTES = 2_000_000       # o ficheiro do logótipo que se aceita (como o das rifas, `core.marca`)
 FUNDO_LADO = 2000                # pixéis do lado maior de uma imagem de fundo (cartaz, B10) depois de reduzida: cobre um A2 a ~120 dpi, nítido a uma certa distância
@@ -233,7 +234,7 @@ def _foto(dados: bytes):
     return ImageReader(io.BytesIO(dados))
 
 
-def _reduzida(bruto: bytes, lado: int, maximo: int, chave: str, **params) -> bytes:
+def _reduzida(bruto: bytes, lado: int, maximo: int, chave: str, pixeis: int = marca.MAX_PIXEIS, **params) -> bytes:
     """Uma imagem pronta para o PDF: só PNG ou JPG a sério (o tipo real, não o nome), reduzida a `lado` px e recodificada (sem EXIF nem nada que não sejam pixéis):
     JPG se não tem transparência, PNG se tem. `ErroRifas(chave)` se não presta."""
     from PIL import Image, ImageOps, UnidentifiedImageError
@@ -243,7 +244,7 @@ def _reduzida(bruto: bytes, lado: int, maximo: int, chave: str, **params) -> byt
         with Image.open(io.BytesIO(bytes(bruto))) as im:
             if im.format not in ("PNG", "JPEG") or min(im.size) < 1 or max(im.size) > 12000:
                 raise ErroRifas(chave, **params)
-            verificar_pixeis(im, marca.MAX_PIXEIS)
+            verificar_pixeis(im, pixeis)
             im.draft("RGB", (lado * 2, lado * 2))                   # um JPG grande descomprime-se logo reduzido (so faz algo em JPG)
             im.load()
             im.thumbnail((lado, lado), Image.LANCZOS)               # reduzir primeiro: rodar o original custava outra copia inteira
@@ -258,14 +259,14 @@ def _reduzida(bruto: bytes, lado: int, maximo: int, chave: str, **params) -> byt
     return saida.getvalue()
 
 
-def foto_de_bytes(bruto: bytes) -> bytes:
+def foto_de_bytes(bruto: bytes, pixeis: int = marca.MAX_PIXEIS) -> bytes:
     """A foto de um artigo pronta para o PDF (`FOTO_LADO` px). `err_editor_imagem` se não presta."""
-    return _reduzida(bruto, FOTO_LADO, MAX_FOTO_BYTES, "err_editor_imagem")
+    return _reduzida(bruto, FOTO_LADO, MAX_FOTO_BYTES, "err_editor_imagem", pixeis)
 
 
-def logo_de_bytes(bruto: bytes) -> bytes:
+def logo_de_bytes(bruto: bytes, pixeis: int = marca.MAX_PIXEIS) -> bytes:
     """O logótipo pronto para o PDF (`LOGO_LADO` px, até 2 MB de ficheiro). `err_logotipo` se não presta."""
-    return _reduzida(bruto, LOGO_LADO, MAX_LOGO_BYTES, "err_logotipo", mb=marca.MAX_MB)
+    return _reduzida(bruto, LOGO_LADO, MAX_LOGO_BYTES, "err_logotipo", pixeis, mb=marca.MAX_MB)
 
 
 def _de_dados(dados, ler, maximo: int, chave: str, **params) -> bytes:
@@ -276,7 +277,7 @@ def _de_dados(dados, ler, maximo: int, chave: str, **params) -> bytes:
     if not m or len(m.group(2)) > maximo * 4 // 3 + 8:
         raise ErroRifas(chave, **params)
     try:
-        return ler(base64.b64decode(m.group(2), validate=False))
+        return ler(base64.b64decode(m.group(2), validate=False), MAX_PIXEIS_DADOS)
     except binascii.Error:
         raise ErroRifas(chave, **params) from None
 
@@ -291,10 +292,10 @@ def logo_de_dados(dados) -> bytes:
     return _de_dados(dados, logo_de_bytes, MAX_LOGO_BYTES, "err_logotipo", mb=marca.MAX_MB)
 
 
-def fundo_de_bytes(bruto: bytes) -> bytes:
+def fundo_de_bytes(bruto: bytes, pixeis: int = marca.MAX_PIXEIS) -> bytes:
     """A imagem de fundo do cartaz (B10) pronta para o PDF (`FUNDO_LADO` px, até 8 MB de ficheiro). `err_cartaz_fundo` se não presta. Como o
     logótipo, nunca se guarda: só entra no PDF dessa chamada."""
-    return _reduzida(bruto, FUNDO_LADO, MAX_FUNDO_BYTES, "err_cartaz_fundo", mb=MAX_FUNDO_BYTES // 1_000_000)
+    return _reduzida(bruto, FUNDO_LADO, MAX_FUNDO_BYTES, "err_cartaz_fundo", pixeis, mb=MAX_FUNDO_BYTES // 1_000_000)
 
 
 def fundo_de_dados(dados) -> bytes:

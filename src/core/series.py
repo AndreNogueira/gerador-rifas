@@ -86,7 +86,13 @@ def numeros(inicio: int, fim: int, saltar: tuple[tuple[int, int], ...] = ()) -> 
     """Os numeros a imprimir, por ordem, sem os que se saltam. Monta a lista toda: so depois de o limite de numeros ter sido verificado."""
     if not saltar:
         return list(range(inicio, fim + 1))
-    return [n for n in range(inicio, fim + 1) if not any(a <= n <= b for a, b in saltar)]
+    saida: list[int] = []
+    proximo = inicio
+    for a, b in sorted(saltar):                  # de salto em salto: nunca percorre os numeros saltados
+        saida.extend(range(proximo, min(a - 1, fim) + 1))
+        proximo = max(proximo, b + 1)
+    saida.extend(range(proximo, fim + 1))
+    return saida
 
 
 def quantos(inicio: int, fim: int, saltar: tuple[tuple[int, int], ...] = ()) -> int:

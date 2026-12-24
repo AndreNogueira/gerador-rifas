@@ -806,6 +806,7 @@ PAPEIS = {"A4": (595.276, 841.89), "A3": (841.89, 1190.551), "A5": (419.528, 595
 MM = 72 / 25.4
 MARGEM_MM = 5                  # margem por defeito (as impressoras nao imprimem junto ao bordo)
 AVISO_POR_PAGINA = 24          # acima disto as rifas ficam muito pequenas: avisa-se o utilizador
+MAX_POR_FOLHA = 3000           # tecto de rifas numa folha (uma A3 cheia de rifas de 7 x 7 mm leva cerca de 2500)
 ESPACO_MAX_MM = 15             # tecto do espaco entre rifas quando ha marcas de corte (o resto da folga fica so na margem)
 _EPS = 0.01
 
@@ -833,25 +834,36 @@ class Disposicao:
 
 def _arrumar(aw: float, ah: float, cw: float, ch: float) -> list:
     """Maximo de retangulos cw x ch (rodados 90 graus ou nao) numa area aw x ah: dois blocos de grelha separados por
-    um corte reto (vertical ou horizontal). Devolve [(x, y, rot)] com a origem no canto superior esquerdo."""
+    um corte reto (vertical ou horizontal). Devolve [(x, y, rot)] com a origem no canto superior esquerdo.
+    As hipoteses comparam-se so com contas; monta-se apenas a lista da melhor (no maximo `MAX_POR_FOLHA` rifas)."""
     tam = {0: (cw, ch), 90: (ch, cw)}
 
-    def grelha(x0, y0, larg, alt, rot):
+    def linhas_colunas(larg, alt, rot):
         w, h = tam[rot]
-        nc, nl = int((larg + _EPS) // w), int((alt + _EPS) // h)
-        return [(x0 + c * w, y0 + r * h, rot) for r in range(nl) for c in range(nc)]
-    melhor: list = []
+        return max(0, int((alt + _EPS) // h)), max(0, int((larg + _EPS) // w))
+
+    melhor, chave = (), (0, 0)
     for a in (0, 90):
         b = 90 - a
         wa, ha = tam[a]
-        candidatos = [grelha(0, 0, k * wa, ah, a) + grelha(k * wa, 0, aw - k * wa, ah, b)
-                      for k in range(int((aw + _EPS) // wa) + 1)]
-        candidatos += [grelha(0, 0, aw, k * ha, a) + grelha(0, k * ha, aw, ah - k * ha, b)
-                       for k in range(int((ah + _EPS) // ha) + 1)]
-        for c in candidatos:       # mais rifas; a igualdade, menos rodadas
-            if (len(c), -sum(1 for p in c if p[2])) > (len(melhor), -sum(1 for p in melhor if p[2])):
-                melhor = c
-    return melhor
+        cortes = [((0, 0, k * wa, ah, a), (k * wa, 0, aw - k * wa, ah, b)) for k in range(int((aw + _EPS) // wa) + 1)]
+        cortes += [((0, 0, aw, k * ha, a), (0, k * ha, aw, ah - k * ha, b)) for k in range(int((ah + _EPS) // ha) + 1)]
+        for blocos in cortes:       # mais rifas; a igualdade, menos rodadas
+            n = {}
+            for _, _, larg, alt, rot in blocos:
+                nl, nc = linhas_colunas(larg, alt, rot)
+                n[rot] = nl * nc
+            if (n[0] + n[90], -n[90]) > chave:
+                melhor, chave = blocos, (n[0] + n[90], -n[90])
+    pos: list = []
+    for x0, y0, larg, alt, rot in melhor:
+        w, h = tam[rot]
+        nl, nc = linhas_colunas(larg, alt, rot)
+        for r in range(nl):
+            if len(pos) >= MAX_POR_FOLHA:
+                break
+            pos += [(x0 + c * w, y0 + r * h, rot) for c in range(nc)]
+    return pos[:MAX_POR_FOLHA]
 
 
 def _espacar(pos: list, aw: float, ah: float, cw: float, ch: float) -> list:
@@ -899,7 +911,7 @@ def disposicao_da_folha(info: InfoTemplate, papel: str, margem_mm: float, n: int
     if info.n_campos != 1 or info.celula is None:
         raise ErroRifas("err_folha_varias")
     cel = info.celula
-    cw, ch = cel.width, cel.height
+    cw, ch = max(cel.width, 1.0), max(cel.height, 1.0)          # nunca menos de 1 pt de lado
     margem = max(0.0, margem_mm) * MM
     W0, H0 = PAPEIS[papel]
     melhor = None

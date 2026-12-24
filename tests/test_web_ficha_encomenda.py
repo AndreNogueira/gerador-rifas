@@ -149,3 +149,13 @@ def test_uma_pagina_e_todas_as_letras_nas_22_linguas(c, lg):
     esperado = "en" if lg == "hi" else lg
     for chave in ("titulo", "numeracao_valor", "blocos_valor", "acabamento_reto"):
         assert i18n.traduzir(f"web_ficha_{chave}", esperado).replace(" ", "") in t
+
+
+def test_a_ficha_faz_se_na_fila_dos_desenhos(c, monkeypatch):
+    import threading
+    from web import trabalhos
+    onde, ler = [], trabalhos._marca
+    monkeypatch.setattr(trabalhos, "_marca", lambda *a: onde.append(threading.current_thread().name) or ler(*a))
+    s = _sessao(c, PDF_UMA)
+    assert c.post(f"/api/sessoes/{s}/ficha-encomenda.pdf", json=CAMPOS, headers={"X-Lingua": "pt"}).status_code == 200
+    assert len(onde) == 1 and onde[0].startswith("desenhos")
