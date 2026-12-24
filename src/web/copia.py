@@ -9,8 +9,9 @@ porquê, está em `EXCLUIDAS`: uma tabela nova tem de entrar numa das duas lista
 PRAZOS: o que as pessoas criam tem 90 dias (`PRAZOS`). Uma linha que já passou do prazo não entra na cópia nem volta num restauro. Uma linha dentro do prazo pode ficar numa cópia rotativa
 até 8 semanas depois de sair da base (o tempo de essa posição ser substituída).
 
-QUANDO: na segunda-feira depois das 00:05 (hora do `RELATORIO_FUSO`), ou quando o serviço acordar se dormia; a reserva da semana (`backup:<segunda-feira>`) está na tabela `relatorios`, por
-isso um arranque novo não a repete. Cada cópia vai para uma de **8 posições rotativas** (`backups/rifas-semana-N.json.gz`, N = a semana do ano módulo 8): guardam-se as últimas 8 semanas e
+QUANDO: na segunda-feira depois das 00:05 (hora do `RELATORIO_FUSO`), ou quando o serviço acordar se dormia. Na tabela `relatorios`, `backup:<segunda-feira>` só se grava DEPOIS do envio: diz
+que a cópia dessa semana existe, e um arranque novo não a repete. Enquanto se faz, a reserva `RESERVA` impede duas ao mesmo tempo; passa do prazo ao fim de `VALIDADE_RESERVA_S`, por isso uma
+cópia interrompida a meio (o serviço reiniciou) retoma-se. Repeti-la não faz mal: vai para a mesma posição. Cada cópia vai para uma de **8 posições rotativas** (`backups/rifas-semana-N.json.gz`, N = a semana do ano módulo 8): guardam-se as últimas 8 semanas e
 o serviço só usa o `PUT` (nunca lista nem apaga). ATENÇÃO: a credencial do Neon `storage:write` **também lê e apaga** e vale para TODOS os buckets do ramo (o Neon não a limita a um bucket nem a só escrever),
 por isso uma fuga dela deixa ler e apagar as cópias: guarda-se só no Render, como a `DATABASE_URL` (que já dá acesso a tudo o que está nas cópias).
 
@@ -52,6 +53,8 @@ PRAZOS = {                                                   # tabela -> (a colu
 SEM_CHAVE = ("auditoria",)                                    # sem chave primária nem única: o `ON CONFLICT` nunca encontra conflito e as repetidas contam-se à mão (`_que_faltam`)
 POSICOES = 8
 ESPERA_APOS_FALHA_S = 3600.0
+RESERVA = "reserva:backup"                                   # uma só linha, que cada semana reaproveita. Não começa por `backup:`: o painel (`ultimo("backup")`) não a vê
+VALIDADE_RESERVA_S = 900                                     # muito mais do que uma cópia demora
 
 
 class ErroCopia(Exception):
@@ -225,14 +228,18 @@ def fazer_se_devido(relatorios, estado: EstadoCopia, agora: float | None = None,
     if agora < estado.proxima_tentativa:
         return "espera"
     try:
-        if not relatorios.reservar(chave, agora):
+        if relatorios.existe(chave):
             estado.tratadas.add(chave)
             return "ja_feita"
+        if not relatorios.reservar(RESERVA, agora, VALIDADE_RESERVA_S):
+            estado.proxima_tentativa = agora + VALIDADE_RESERVA_S     # outro arranque está a fazê-la, ou parou a meio: volta-se a ver quando a reserva passar do prazo
+            return "espera"
     except Exception:  # noqa: BLE001 - a base em baixo: tenta-se daqui a pouco
         estado.proxima_tentativa = agora + 300
         return "falhou"
     try:
         r = fazer(segunda, False, abrir)
+        relatorios.reservar(chave, agora)                             # só agora: a cópia já está no armazenamento
     except ErroCopia as e:
         motivo = str(e)
     except Exception as e:  # noqa: BLE001 - nada derruba o ciclo do serviço
@@ -243,7 +250,7 @@ def fazer_se_devido(relatorios, estado: EstadoCopia, agora: float | None = None,
         log.info("copia de seguranca feita: %s (%d bytes)", r["chave"], r["bytes"])
         return "feita"
     try:
-        relatorios.libertar(chave)                                    # desfaz a reserva: a próxima tentativa volta a fazer a cópia
+        relatorios.libertar(RESERVA)                                  # desfaz a reserva: a próxima tentativa volta a fazer a cópia
     except Exception:  # noqa: BLE001
         log.warning("copia: nao consegui desfazer a reserva de %s", chave)
     estado.ultimo_erro, estado.ultimo_erro_em = motivo, agora

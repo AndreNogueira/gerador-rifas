@@ -58,9 +58,14 @@ class RelatoriosEnviados(BaseSql):
     """Os dias cujo relatório já foi reservado/enviado: é o que impede dois envios do mesmo dia (dois arranques sobrepostos, uma atualização a meio da noite)."""
     ESQUEMA = ("CREATE TABLE IF NOT EXISTS relatorios(dia TEXT PRIMARY KEY, enviado BIGINT NOT NULL)",)
 
-    def reservar(self, dia: str, agora: float) -> bool:
-        """True só para quem consegue a reserva (a primeira): esse é quem envia."""
-        return bool(self._executar("INSERT INTO relatorios(dia, enviado) VALUES (%s, %s) ON CONFLICT (dia) DO NOTHING RETURNING dia", (dia, int(agora))))
+    def reservar(self, dia: str, agora: float, validade_s: float | None = None) -> bool:
+        """True só para quem consegue a reserva (a primeira): esse é quem envia. Com `validade_s`, uma reserva mais velha do que isso já não conta."""
+        conflito, args = ("NOTHING", ()) if validade_s is None else ("UPDATE SET enviado = excluded.enviado WHERE relatorios.enviado <= %s", (int(agora - validade_s),))
+        return bool(self._executar(f"INSERT INTO relatorios(dia, enviado) VALUES (%s, %s) ON CONFLICT (dia) DO {conflito} RETURNING dia",  # noqa: S608 - `conflito` e uma constante
+                                   (dia, int(agora), *args)))
+
+    def existe(self, dia: str) -> bool:
+        return bool(self._executar("SELECT 1 FROM relatorios WHERE dia = %s", (dia,)))
 
     def libertar(self, dia: str) -> None:
         self._executar("DELETE FROM relatorios WHERE dia = %s", (dia,))
