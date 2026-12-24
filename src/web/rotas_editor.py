@@ -82,7 +82,7 @@ async def use(id_: str, pedido: PedidoEditor, serv: Servico = Depends(service), 
     if s.a_correr:
         raise _busy(lg)
     try:
-        template, algarismos = await asyncio.to_thread(_build_files, pedido.desenho(), lg)
+        template, algarismos = await serv.desenhar(lg, _build_files, pedido.desenho(), lg)
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
     await trocar_ficheiros(serv, s, lg, Novo(template, "editor.pdf"), Novo(algarismos, "editor-algarismos.pdf"))

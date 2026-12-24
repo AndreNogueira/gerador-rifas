@@ -105,7 +105,7 @@ def _build_pdf(d: dict, lg: str) -> bytes:
 async def pdf(pedido: PedidoCartaz, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
     """O PDF do cartaz (1 página, pronto a imprimir), descarregado."""
     try:
-        dados = await asyncio.to_thread(_build_pdf, pedido.model_dump(), lg)
+        dados = await serv.desenhar(lg, _build_pdf, pedido.model_dump(), lg)
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
     _track_event(serv, pedido)
