@@ -5,11 +5,13 @@ import io
 import time
 import urllib.parse
 import zipfile
+from concurrent.futures.process import BrokenProcessPool
 from pathlib import Path
 
 import pytest
 
 pytest.importorskip("fastapi", reason="a webapp precisa do grupo `web` (uv sync)")
+from core import i18n
 from fastapi.testclient import TestClient
 from pypdf import PdfReader
 
@@ -186,6 +188,29 @@ def test_motor_recicla_pelos_numeros_que_se_imprimem_e_nao_pelo_intervalo(monkey
     assert gerar(2500) == 0
     assert gerar(Motor.LIMITE_RECICLAGEM, saltar=((1, 10),)) == 0
     assert gerar(Motor.LIMITE_RECICLAGEM + 10, saltar=((1, 10),)) == 1
+
+
+@pytest.mark.parametrize("excecao, etiqueta, chave", [(asyncio.TimeoutError, "tempo", "web_motor_tempo"), (BrokenProcessPool, "motor", "web_motor_interrompido")])
+def test_o_motor_em_baixo_diz_se_na_lingua_do_pedido_e_classifica_se_sem_ler_o_texto(cliente, monkeypatch, excecao, etiqueta, chave):
+    """Issue #421: as duas frases saiam em portugues em qualquer lingua, e as metricas reconheciam a falha pelo texto."""
+    s = _pronta(cliente)
+
+    async def _falha(*_a, **_k):
+        raise excecao
+
+    monkeypatch.setattr(cliente.app.state.servico.motor, "_correr", _falha)
+
+    def frase(lg, minutos):
+        return i18n.traduzir("erro_inesperado", lg, erro=i18n.traduzir(chave, lg, n=minutos))
+
+    r = cliente.post(f"/api/sessoes/{s}/previa", json=_campos(), headers={"X-Lingua": "de"})
+    assert r.status_code == 500 and r.json()["detail"] == frase("de", 2)
+    assert cliente.post(f"/api/sessoes/{s}/gerar", json=_campos(), headers={"X-Lingua": "en"}).status_code == 202
+    assert _esperar(cliente, s, lingua="en")["erro"] == frase("en", config.tempo_maximo_geracao_min())
+    assert _esperar(cliente, s, lingua="ja")["erro"] == frase("ja", config.tempo_maximo_geracao_min())           # quem muda de lingua a meio tambem a ve traduzida
+    m = cliente.app.state.servico.metricas
+    m.descarregar(tudo=True)
+    assert m._consultar("SELECT a, b FROM eventos WHERE tipo='geracao'") == [("falhou", etiqueta)]
 
 
 def test_algarismos_antes_do_template_so_ficam_a_espera(cliente):

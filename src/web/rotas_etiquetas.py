@@ -47,7 +47,7 @@ async def preview(pedido: PedidoNumeradas, serv: Servico = Depends(service), lg:
     except Ocupado:
         raise _busy(lg) from None
     except (asyncio.TimeoutError, BrokenProcessPool) as e:
-        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
+        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e, lg)), "erro") from None
     if r[0] != "ok":
         _raise_error(r, lg)
     return Response(r[1], media_type="image/png",

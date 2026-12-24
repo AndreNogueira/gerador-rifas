@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 
 from . import partilhas, trabalhos
 from .modelos import ErroApi, Sessao
-from .rotas import (Novo, Ocupado, Servico, _raise_error, _reason, _busy, _session, light, limitar_gravacoes, language,
+from .rotas import (Novo, Ocupado, Servico, _raise_error, _reason, _busy, _session, base_indisponivel, light, limitar_gravacoes, language,
                     heavy, service, trocar_ficheiros)
 from .sessoes import vista
 
@@ -64,7 +64,7 @@ async def preview(pedido: PedidoEditor, serv: Servico = Depends(service), lg: st
     except Ocupado:
         raise _busy(lg) from None
     except (asyncio.TimeoutError, BrokenProcessPool) as e:
-        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
+        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e, lg)), "erro") from None
     if r[0] != "ok":
         _raise_error(r, lg)
     return Response(r[1], media_type="image/png", headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
@@ -113,8 +113,8 @@ async def share(pedido: PedidoEditor, request: Request, serv: Servico = Depends(
         id_ = await asyncio.to_thread(serv.partilhas.guardar, dados)
     except ValueError:
         raise ErroApi(413, i18n.traduzir("err_editor_limite", lg, campo="tamanho"), "aviso") from None
-    except Exception as e:  # noqa: BLE001 - a base de dados em baixo nao derruba o servidor
-        raise ErroApi(503, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
+    except Exception:  # noqa: BLE001 - a base de dados em baixo nao derruba o servidor
+        raise base_indisponivel(lg) from None
     serv.metricas.evento("editor", "partilhar", v1=float(len(sem["elementos"])))
     return Partilhado(id=id_)
 
@@ -128,8 +128,8 @@ async def get_shared(id_: str, serv: Servico = Depends(service), lg: str = Depen
         raise invalido
     try:
         dados = await asyncio.to_thread(serv.partilhas.obter, id_)
-    except Exception as e:  # noqa: BLE001
-        raise ErroApi(503, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
+    except Exception:  # noqa: BLE001
+        raise base_indisponivel(lg) from None
     if dados is None:
         raise invalido
     try:

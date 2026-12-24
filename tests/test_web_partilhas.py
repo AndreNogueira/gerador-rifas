@@ -275,3 +275,17 @@ def test_o_metrico_da_partilha_do_precario_so_conta(com_bd):
     serv.metricas.descarregar(tudo=True)
     assert serv.metricas._consultar("SELECT tipo, a, b, c FROM eventos WHERE tipo='precario_partilha'") == [("precario_partilha", "criar", "", "")]
     assert "Festa da escola" not in str(serv.metricas._consultar("SELECT * FROM eventos"))
+
+
+# ------------------------------------------------------------------ a base de dados em baixo (#421)
+@pytest.mark.parametrize("lg", ["pt", "en", "ja", "uk"])
+def test_com_a_base_em_baixo_nenhuma_resposta_fala_do_motor(com_bd, monkeypatch, lg):
+    def falha(*_a):
+        raise RuntimeError("connection to server at base.exemplo.invalid failed")
+
+    monkeypatch.setattr(com_bd.mem, "guardar", falha)
+    monkeypatch.setattr(com_bd.mem, "obter", falha)
+    h = {"X-Lingua": lg}
+    respostas = [com_bd.post("/api/editor/partilhar", json=desenho(), headers=h), com_bd.get("/api/editor/partilha/abcdefgh12", headers=h),
+                 com_bd.post("/api/precario/partilhar", json=PRECARIO, headers=h), com_bd.get("/api/precario/partilha/abcdefgh12", headers=h)]
+    assert [(r.status_code, r.json()["detail"]) for r in respostas] == [(503, i18n.traduzir("web_base_indisponivel", lg))] * 4

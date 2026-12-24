@@ -34,6 +34,7 @@ class Ocupado(Exception):
 
 PROGRESSO = "progresso.json"
 CANCELAR = "cancelar"
+TEMPO_CURTO_S = 120                                   # quanto pode demorar um pedido curto (analisar, pre-visualizar)
 _CACHE: dict = {"chave": None, "prep": None}          # SO existe dentro do processo de trabalho
 
 
@@ -394,7 +395,7 @@ class Motor:
             raise Ocupado()
         self._pendentes += 1
         try:
-            return await self._correr(fn, *args, tempo=120)
+            return await self._correr(fn, *args, tempo=TEMPO_CURTO_S)
         finally:
             self._pendentes -= 1
 
