@@ -135,12 +135,14 @@ def test_funil_por_passo_conta_cada_passo_uma_so_vez(cliente):
     template, pre-visualizar duas vezes)."""
     s = _pronta(cliente)
     assert _enviar(cliente, s, "template", PDF_MULTI, "outra.pdf").status_code == 200       # reenviar o template nao conta outra vez
+    metricas = cliente.app.state.servico.metricas
+    metricas.descarregar(tudo=True)                                                         # como a amostragem periodica, que pode calhar a meio
     cliente.post(f"/api/sessoes/{s}/previa", json=_campos())
     cliente.post(f"/api/sessoes/{s}/previa", json=_campos(inicio="2"))                      # segunda previa: tambem nao conta outra vez
     cliente.post(f"/api/sessoes/{s}/gerar", json=_campos(fim="4"))
     _esperar(cliente, s)
     cliente.get(f"/api/sessoes/{s}/descarregar")
-    passos = [e[2] for e in cliente.app.state.servico.metricas._eventos if e[1] == "funil"]
+    passos = [a for (a,) in metricas._consultar("SELECT a FROM eventos WHERE tipo = 'funil' ORDER BY rowid")]     # descarrega o resto e le tudo da base
     assert passos == ["upload_concluido", "algarismos_concluido", "previa_vista", "gerar_clicado", "descarregado"]
 
 
