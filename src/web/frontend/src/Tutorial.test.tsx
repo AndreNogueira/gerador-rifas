@@ -23,13 +23,13 @@ function abrir(caminho: string) {
 describe("tutorial", () => {
   it("os tópicos de base não têm vídeo e o de uma funcionalidade mostra o seu vídeo (com nome acessível)", async () => {
     abrir("/tutorial?p=0");
-    expect(await screen.findByTestId("topico")).toHaveTextContent("Escolha o template.");
+    expect(await screen.findByTestId("topico")).toHaveTextContent("Escolha o modelo.");
     expect(screen.queryByTestId("video-topico")).toBeNull();
     await userEvent.click(screen.getByTestId("topico-1"));
     const video = await screen.findByTestId("video-topico");
     expect(video).toHaveAttribute("src", "/videos/web_galeria_pt.mp4");
     expect(video).toHaveAttribute("controls");
-    expect(video).toHaveAccessibleName("Ver o vídeo deste tópico: Galeria de templates");
+    expect(video).toHaveAccessibleName("Ver o vídeo deste tópico: Galeria de desenhos");
     await userEvent.click(screen.getByRole("button", { name: /Anterior|tut_ant/ }));
     expect(screen.queryByTestId("video-topico")).toBeNull();
   });

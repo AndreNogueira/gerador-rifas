@@ -8,7 +8,7 @@ from __future__ import annotations
 
 TEXTOS: dict[str, dict] = {
     "pt": {"titulo": "Desenhos partilhados", "paragrafos": [
-        "Se carregar em «Partilhar por ligação» no Editor de templates, o desenho (formas, textos e cores, sem imagens) fica guardado no nosso servidor, com um endereço difícil de adivinhar, durante 90 dias depois do último acesso, e qualquer pessoa com a ligação pode abri-lo. Não guardamos o seu endereço IP nem outros dados sobre quem partilha: não escreva no desenho dados pessoais nem segredos. Um desenho que não partilhe só é enviado ao servidor para criar o template e apaga-se com a sessão."]},
+        "Se carregar em «Partilhar por ligação» no Editor de modelos, o desenho (formas, textos e cores, sem imagens) fica guardado no nosso servidor, com um endereço difícil de adivinhar, durante 90 dias depois do último acesso, e qualquer pessoa com a ligação pode abri-lo. Não guardamos o seu endereço IP nem outros dados sobre quem partilha: não escreva no desenho dados pessoais nem segredos. Um desenho que não partilhe só é enviado ao servidor para criar o modelo e apaga-se com a sessão."]},
     "en": {"titulo": "Shared designs", "paragrafos": [
         "If you press “Share by link” in the Template editor, the design (shapes, texts and colors, without images) is stored on our server, under an address that is hard to guess, for 90 days after its last access, and anyone with the link can open it. We do not store your IP address or other data about who shares: do not write personal data or secrets in the design. A design you do not share is only sent to the server to create the template and is deleted with the session."]},
     "es": {"titulo": "Diseños compartidos", "paragrafos": [

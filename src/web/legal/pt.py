@@ -34,7 +34,7 @@ TEXTOS = {
                             "há limites de tamanho dos ficheiros, de números por pedido ({max_numeros}) e de pedidos por minuto, "
                             "e uma geração de cada vez."]},
             {"titulo": "Os seus ficheiros",
-             "paragrafos": ["O template e os algarismos servem só para gerar as suas rifas e são apagados do servidor passados {validade} "
+             "paragrafos": ["O modelo e os algarismos servem só para gerar as suas rifas e são apagados do servidor passados {validade} "
                             "minutos sem atividade, ou quando carrega em «Limpar tudo». Não os usamos para mais nada. Continuam a ser seus: só tem de "
                             "ter o direito de usar o que carrega (imagens, letras, logótipos)."]},
             {"titulo": "Sem garantias",
@@ -55,7 +55,7 @@ TEXTOS = {
              "paragrafos": ["Não há contas, nem anúncios, nem ferramentas de seguimento de terceiros. Os seus ficheiros são apagados do servidor em "
                             "{validade} minutos. As estatísticas de utilização são só números agregados."]},
             {"titulo": "Que dados tratamos",
-             "paragrafos": ["Os ficheiros que carrega (template e algarismos) são tratados só para gerar as rifas, ficam numa pasta temporária do servidor e "
+             "paragrafos": ["Os ficheiros que carrega (modelo e algarismos) são tratados só para gerar as rifas, ficam numa pasta temporária do servidor e "
                             "são apagados passados {validade} minutos sem atividade ou quando carrega em «Limpar tudo».",
                             "Para saber como o serviço é usado, registamos contagens: quantas visitas, gerações e descargas, a língua e o tema escolhidos e o "
                             "tipo de ecrã. Registamos também o país da visita (só o código, por exemplo «PT»), que a rede do alojamento deduz do endereço IP; o IP em si não o guardamos. Nunca registamos endereços IP, nomes de ficheiros, o conteúdo dos ficheiros nem o programa de navegação completo.",
@@ -66,7 +66,7 @@ TEXTOS = {
                             "últimos valores do formulário. Para não repetir o trabalho de um ano para o outro, o ficheiro dos algarismos também pode ficar "
                             "guardado no seu browser (nunca no nosso servidor); «Limpar tudo» apaga-o. Não usamos cookies de publicidade nem de seguimento."]},
             {"titulo": "«Os meus guardados»",
-             "paragrafos": ["O botão «Guardar para a próxima vez» guarda o template, os algarismos e as opções, com o nome que escolher, só no seu "
+             "paragrafos": ["O botão «Guardar para a próxima vez» guarda o modelo, os algarismos e as opções, com o nome que escolher, só no seu "
                             "próprio browser; nunca chegam ao nosso servidor, e pode apagá-los a qualquer momento na mesma janela.",
                             "Se pedir um código para usar o mesmo guardado noutro aparelho, só as opções e o nome que lhe deu (nunca ficheiros) ficam no servidor, durante 90 "
                             "dias; passado esse prazo o código deixa de funcionar sozinho."]},
@@ -86,7 +86,7 @@ TEXTOS = {
         "seccoes": [
             {"titulo": "Fale connosco",
              "paragrafos": ["{contacto_pagina}",
-                            "Se encontrar um erro, diga-nos o que fez e o que esperava; não envie o seu template com dados pessoais."]},
+                            "Se encontrar um erro, diga-nos o que fez e o que esperava; não envie o seu modelo com dados pessoais."]},
         ],
     },
 }

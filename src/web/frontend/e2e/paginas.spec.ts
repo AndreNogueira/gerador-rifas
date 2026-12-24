@@ -240,7 +240,7 @@ test.describe("páginas, sorteio e PWA", () => {
     page,
   }) => {
     await page.goto("/tutorial?p=11");
-    await expect(page.getByTestId("topico")).toContainText("Galeria de templates");
+    await expect(page.getByTestId("topico")).toContainText("Galeria de desenhos");
     const video = page.getByTestId("video-topico");
     await expect(video).toBeVisible();
     await expect

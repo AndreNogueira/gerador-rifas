@@ -226,7 +226,7 @@ CHAVES: dict[str, dict[str, str]] = {
         "hi": "अपने टेम्पलेट का PDF अपलोड करें या तैयार डिज़ाइन चुनें।",
     },
     "web_galeria_usar": {
-        "pt": "Usar este template", "en": "Use this template", "es": "Usar esta plantilla", "fr": "Utiliser ce modèle",
+        "pt": "Usar este desenho", "en": "Use this template", "es": "Usar esta plantilla", "fr": "Utiliser ce modèle",
         "de": "Diese Vorlage verwenden", "it": "Usa questo modello", "nl": "Dit sjabloon gebruiken", "pl": "Użyj tego szablonu",
         "sv": "Använd den här mallen", "cs": "Použít tuto šablonu", "ro": "Folosește acest șablon", "el": "Χρήση αυτού του προτύπου",
         "ru": "Использовать этот шаблон", "tr": "Bu şablonu kullan", "zh": "使用此模板", "ja": "このテンプレートを使う",
@@ -407,7 +407,7 @@ CHAVES: dict[str, dict[str, str]] = {
         "hi": "वैकल्पिक: टिकट पर छोटे अक्षरों में छपता है। हम इस संख्या की जाँच नहीं करते: टिकट पर क्या होना चाहिए, यह अनुमति देने वाले से पूछें।",
     },
     "err_galeria_texto": {
-        "pt": "O texto não pode ser usado no template da galeria («{car}»): só aceita as letras disponíveis (latinas, gregas, cirílicas, chinesas, japonesas e coreanas) e textos curtos.",
+        "pt": "O texto não pode ser usado no desenho da galeria («{car}»): só aceita as letras disponíveis (latinas, gregas, cirílicas, chinesas, japonesas e coreanas) e textos curtos.",
         "en": "This text can't be used in the gallery template (“{car}”): only the supported letters (Latin, Greek, Cyrillic, Chinese, Japanese, Korean) and short texts are accepted.",
         "es": "Este texto no se puede usar en la plantilla de la galería («{car}»): solo admite las letras disponibles (latinas, griegas, cirílicas, chinas, japonesas y coreanas) y textos cortos.",
         "fr": "Ce texte ne peut pas être utilisé dans le modèle de la galerie (« {car} ») : seules les lettres disponibles (latines, grecques, cyrilliques, chinoises, japonaises et coréennes) et les textes courts sont acceptés.",
@@ -1555,7 +1555,7 @@ CHAVES: dict[str, dict[str, str]] = {
         "hi": "बिक्री नियंत्रण",
     },
     "web_editor": {
-        "pt": "Editor de templates",
+        "pt": "Editor de modelos",
         "en": "Template editor",
         "es": "Editor de plantillas",
         "fr": "Éditeur de modèles",
@@ -1575,7 +1575,7 @@ CHAVES: dict[str, dict[str, str]] = {
         "hi": "टेम्पलेट संपादक",
     },
     "web_editor_intro": {
-        "pt": "Desenhe a sua rifa sem o Canva: junte textos, retângulos, linhas e o número 0001 (uma vez, ou duas se tiver talão), arraste para arrumar e carregue em «Usar este template».",
+        "pt": "Desenhe a sua rifa sem o Canva: junte textos, retângulos, linhas e o número 0001 (uma vez, ou duas se tiver talão), arraste para arrumar e carregue em «Usar este desenho».",
         "en": "Design your raffle ticket without Canva: add texts, rectangles, lines and the number 0001 (once, or twice if it has a stub), drag to arrange, then press “Use this template”.",
         "es": "Diseñe su rifa sin Canva: añada textos, rectángulos, líneas y el número 0001 (una vez, o dos si tiene talón), arrastre para colocarlos y pulse «Usar esta plantilla».",
         "fr": "Dessinez votre billet sans Canva : ajoutez des textes, des rectangles, des lignes et le numéro 0001 (une fois, ou deux avec un talon), faites glisser pour organiser, puis cliquez sur « Utiliser ce modèle ».",
@@ -2672,7 +2672,7 @@ CHAVES: dict[str, dict[str, str]] = {
         "ja": "サービスの費用をまかなうため、サイトには広告が表示されます。", "ko": "서비스 비용에 보태기 위해 사이트에 광고가 표시됩니다.", "hi": "सेवा का खर्च उठाने में मदद के लिए साइट पर विज्ञापन दिखाए जाते हैं।",
     },
     "web_sobre_corpo": {
-        "pt": "**Para quem é.** {app} é para escolas, associações, clubes, bombeiros, comissões de festas e paróquias que fazem rifas e querem bilhetes numerados, prontos a imprimir, sem comprar programas nem saber de design.\n\n**O que faz.** Parte de um template do Canva, de um dos desenhos prontos da galeria ou do editor do site, escreve o número em cada bilhete (0001, 0002, 0003…) e arruma-os na folha. Gera até 30 000 números de uma vez, em PDF, com séries e prefixos (A-, B-…), cores, logótipo, marcas de corte e, se quiser, um QR para confirmar que o bilhete é verdadeiro.\n\n**Para depois da impressão.** Pode descarregar a lista dos bilhetes (CSV) e uma folha de controlo de vendas, e fazer o sorteio aqui mesmo, de forma verificável: o método é público e qualquer pessoa pode repeti-lo e confirmar o resultado.\n\n**Gratuito e privado.** Não precisa de conta nem de registo. O seu template nunca é guardado e os ficheiros gerados saem do servidor quando carrega em «Limpar tudo» ou pouco depois. Só se contam as visitas em agregado, sem endereços IP nem dados pessoais (ver a Política de privacidade).\n\n**Onde usar.** No browser, no computador ou no telemóvel, em {n_linguas} línguas, com tema claro e escuro e vários aspetos visuais. Há também uma app para Windows com o mesmo motor e uma API para automatizar lotes de bilhetes.",
+        "pt": "**Para quem é.** {app} é para escolas, associações, clubes, bombeiros, comissões de festas e paróquias que fazem rifas e querem bilhetes numerados, prontos a imprimir, sem comprar programas nem saber de design.\n\n**O que faz.** Parte de um modelo do Canva, de um dos desenhos prontos da galeria ou do editor do site, escreve o número em cada bilhete (0001, 0002, 0003…) e arruma-os na folha. Gera até 30 000 números de uma vez, em PDF, com séries e prefixos (A-, B-…), cores, logótipo, marcas de corte e, se quiser, um QR para confirmar que o bilhete é verdadeiro.\n\n**Para depois da impressão.** Pode descarregar a lista dos bilhetes (CSV) e uma folha de controlo de vendas, e fazer o sorteio aqui mesmo, de forma verificável: o método é público e qualquer pessoa pode repeti-lo e confirmar o resultado.\n\n**Gratuito e privado.** Não precisa de conta nem de registo. O seu modelo nunca é guardado e os ficheiros gerados saem do servidor quando carrega em «Limpar tudo» ou pouco depois. Só se contam as visitas em agregado, sem endereços IP nem dados pessoais (ver a Política de privacidade).\n\n**Onde usar.** No browser, no computador ou no telemóvel, em {n_linguas} línguas, com tema claro e escuro e vários aspetos visuais. Há também uma app para Windows com o mesmo motor e uma API para automatizar lotes de bilhetes.",
         "en": "**Who it is for.** {app} is for schools, associations, clubs, fire brigades, festival committees and parishes that run raffles and want numbered tickets, ready to print, without buying software or knowing design.\n\n**What it does.** It starts from a Canva template, one of the ready-made designs in the gallery or the site's editor, writes the number on every ticket (0001, 0002, 0003…) and lays them out on the sheet. It makes up to 30,000 numbers at once, as PDF, with series and prefixes (A-, B-…), colours, a logo, cut marks and, if you want, a QR code to confirm a ticket is genuine.\n\n**After printing.** You can download the ticket list (CSV) and a sales control sheet, and run the draw right here in a verifiable way: the method is public and anyone can repeat it and confirm the result.\n\n**Free and private.** No account or sign-up needed. Your template is never stored and the generated files leave the server when you press “Clear all” or shortly after. Visits are only counted in aggregate, with no IP addresses or personal data (see the Privacy policy).\n\n**Where to use it.** In the browser, on a computer or a phone, in {n_linguas} languages, with a light and a dark theme and several visual styles. There is also a Windows app with the same engine and an API to automate batches of tickets.",
         "es": "**Para quién es.** {app} es para escuelas, asociaciones, clubes, bomberos, comisiones de fiestas y parroquias que hacen rifas y quieren boletos numerados, listos para imprimir, sin comprar programas ni saber de diseño.\n\n**Qué hace.** Parte de una plantilla de Canva, de uno de los diseños listos de la galería o del editor del sitio, escribe el número en cada boleto (0001, 0002, 0003…) y los coloca en la hoja. Genera hasta 30 000 números de una vez, en PDF, con series y prefijos (A-, B-…), colores, logotipo, marcas de corte y, si quiere, un QR para confirmar que el boleto es auténtico.\n\n**Después de imprimir.** Puede descargar la lista de boletos (CSV) y una hoja de control de ventas, y hacer el sorteo aquí mismo, de forma verificable: el método es público y cualquiera puede repetirlo y confirmar el resultado.\n\n**Gratuito y privado.** No necesita cuenta ni registro. Su plantilla nunca se guarda y los archivos generados salen del servidor cuando pulsa «Limpiar todo» o poco después. Las visitas solo se cuentan de forma agregada, sin direcciones IP ni datos personales (vea la Política de privacidad).\n\n**Dónde usarlo.** En el navegador, en el ordenador o en el móvil, en {n_linguas} idiomas, con tema claro y oscuro y varios aspectos visuales. También hay una app para Windows con el mismo motor y una API para automatizar lotes de boletos.",
         "fr": "**Pour qui.** {app} s'adresse aux écoles, associations, clubs, pompiers, comités des fêtes et paroisses qui organisent des tombolas et veulent des tickets numérotés, prêts à imprimer, sans acheter de logiciel ni savoir faire du graphisme.\n\n**Ce qu'il fait.** À partir d'un modèle Canva, de l'un des dessins prêts à l'emploi de la galerie ou de l'éditeur du site, il écrit le numéro sur chaque ticket (0001, 0002, 0003…) et les range sur la feuille. Il crée jusqu'à 30 000 numéros d'un coup, en PDF, avec séries et préfixes (A-, B-…), couleurs, logo, traits de coupe et, si vous le souhaitez, un QR pour confirmer qu'un ticket est authentique.\n\n**Après l'impression.** Vous pouvez télécharger la liste des tickets (CSV) et une feuille de suivi des ventes, et faire le tirage ici même, de façon vérifiable : la méthode est publique et chacun peut la refaire et confirmer le résultat.\n\n**Gratuit et privé.** Aucun compte ni inscription. Votre modèle n'est jamais conservé et les fichiers créés quittent le serveur quand vous appuyez sur « Tout effacer » ou peu après. Les visites ne sont comptées qu'en agrégat, sans adresse IP ni donnée personnelle (voir la Politique de confidentialité).\n\n**Où l'utiliser.** Dans le navigateur, sur ordinateur ou mobile, en {n_linguas} langues, avec un thème clair et sombre et plusieurs styles visuels. Il existe aussi une application Windows avec le même moteur et une API pour automatiser des lots de tickets.",
@@ -2693,7 +2693,7 @@ CHAVES: dict[str, dict[str, str]] = {
     },
     # issue #242: pagina /api, promove a API publica v1 ja existente (api_v1.py); o link para /api/v1/docs e literal, nao traduzido
     "web_api_texto": {
-        "pt": "A API pública v1 deixa gerar lotes de rifas numeradas a partir de um só template, sem usar a interface — para quem já tem o próprio sistema de vendas ou quer automatizar encomendas grandes.\n\nCada pedido usa uma chave própria (X-API-Key) com quota diária de números. Para ter uma, não precisa de conta nem de e-mail: na página abaixo, use POST /signup e guarde o código claim_secret da resposta, que só aparece essa vez. Uma pessoa aprova os pedidos, por isso pode demorar; depois da aprovação, POST /signup/claim entrega a chave em troca desse código, uma única vez.",
+        "pt": "A API pública v1 deixa gerar lotes de rifas numeradas a partir de um só modelo, sem usar a interface — para quem já tem o próprio sistema de vendas ou quer automatizar encomendas grandes.\n\nCada pedido usa uma chave própria (X-API-Key) com quota diária de números. Para ter uma, não precisa de conta nem de e-mail: na página abaixo, use POST /signup e guarde o código claim_secret da resposta, que só aparece essa vez. Uma pessoa aprova os pedidos, por isso pode demorar; depois da aprovação, POST /signup/claim entrega a chave em troca desse código, uma única vez.",
         "en": "The public v1 API lets you generate batches of numbered raffle tickets from a single template, without using the interface — for anyone who already has their own sales system or wants to automate large orders.\n\nEach request uses its own key (X-API-Key) with a daily number quota. You need no account or e-mail to get one: on the page below, use POST /signup and keep the claim_secret code from the response, which is shown only that once. A person approves the requests, so it may take a while; after approval, POST /signup/claim gives you the key in exchange for that code, a single time.",
         "es": "La API pública v1 permite generar lotes de boletos de rifa numerados a partir de una sola plantilla, sin usar la interfaz — para quien ya tiene su propio sistema de ventas o quiere automatizar pedidos grandes.\n\nCada solicitud usa una clave propia (X-API-Key) con una cuota diaria de números. Para obtenerla no hace falta cuenta ni correo electrónico: en la página de abajo, use POST /signup y guarde el código claim_secret de la respuesta, que solo aparece esa vez. Una persona aprueba las peticiones, así que puede tardar; tras la aprobación, POST /signup/claim le entrega la clave a cambio de ese código, una sola vez.",
         "fr": "L'API publique v1 permet de générer des lots de billets de tombola numérotés à partir d'un seul modèle, sans passer par l'interface — pour qui a déjà son propre système de vente ou veut automatiser de grosses commandes.\n\nChaque requête utilise sa propre clé (X-API-Key) avec un quota quotidien de numéros. Pour l'obtenir, pas besoin de compte ni d'e-mail : sur la page ci-dessous, utilisez POST /signup et conservez le code claim_secret de la réponse, qui ne s'affiche que cette fois-là. Une personne approuve les demandes, cela peut donc prendre du temps ; après l'approbation, POST /signup/claim vous remet la clé en échange de ce code, une seule fois.",
@@ -6363,7 +6363,7 @@ CHAVES: dict[str, dict[str, str]] = {
     # «Algarismos 0–9» sem o «(obrigatório)»: o passo 2 usa esta versao quando o campo ja esta preenchido (upload manual ou a galeria,
     # que o faz sozinha) — o aviso de obrigatoriedade deixa de fazer sentido (cartoes.tsx, CartaoAlgarismos).
     "c2_titulo_sem_obrigatorio": {
-        "pt": "Algarismos 0–9", "en": "Digits 0–9", "es": "Dígitos 0–9", "fr": "Chiffres 0–9", "de": "Ziffern 0–9",
+        "pt": "Letra dos números (0 a 9)", "en": "Digits 0–9", "es": "Dígitos 0–9", "fr": "Chiffres 0–9", "de": "Ziffern 0–9",
         "it": "Cifre 0–9", "nl": "Cijfers 0–9", "pl": "Cyfry 0–9", "sv": "Siffror 0–9", "cs": "Číslice 0–9",
         "ro": "Cifre 0–9", "el": "Ψηφία 0–9", "ru": "Цифры 0–9", "tr": "Rakamlar 0–9", "zh": "数字 0–9",
         "ja": "数字 0–9", "ko": "숫자 0–9", "hi": "अंक 0–9",
@@ -7291,7 +7291,7 @@ CHAVES: dict[str, dict[str, str]] = {
         "hi": "जो डिज़ाइन पसंद हो, उस पर दबाएँ: जनरेटर उसी को चुनकर खुलता है।",
     },
     "web_modelos_passo2": {
-        "pt": "Escreva o nome da rifa, quem organiza, os prémios e a data, e carregue em «Usar este template».",
+        "pt": "Escreva o nome da rifa, quem organiza, os prémios e a data, e carregue em «Usar este desenho».",
         "en": "Type the raffle name, the organiser, the prizes and the date, and press “Use this template”.",
         "es": "Escriba el nombre de la rifa, quién organiza, los premios y la fecha, y pulse «Usar esta plantilla».",
         "fr": "Saisissez le nom de la tombola, l'organisateur, les lots et la date, puis appuyez sur « Utiliser ce modèle ».",
@@ -9182,13 +9182,13 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "저장했습니다.", "hi": "सहेज लिया गया।",
     },
     "web_guardados_sem_ficheiros": {
-        "pt": "Este guardado não tinha template nem algarismos além das opções: escolha-os de novo.",
+        "pt": "Este guardado não tinha modelo nem algarismos além das opções: escolha-os de novo.",
         "en": "This save had no template or digits file besides the options: choose them again.",
         "es": "Este guardado no tenía plantilla ni archivo de dígitos además de las opciones: elíjalos de nuevo.",
         "fr": "Cette sauvegarde n'avait ni modèle ni fichier des chiffres en plus des options : choisissez-les à nouveau.",
         "de": "Dieser Speicherstand hatte außer den Einstellungen keine Vorlage und keine Ziffern-Datei: wählen Sie sie erneut aus.",
-        "it": "Questo salvataggio non aveva il template né il file delle cifre oltre alle opzioni: li scelga di nuovo.",
-        "nl": "Dit bewaarde item had naast de instellingen geen template of cijferbestand: kies ze opnieuw.",
+        "it": "Questo salvataggio non aveva il modello né il file delle cifre oltre alle opzioni: li scelga di nuovo.",
+        "nl": "Dit bewaarde item had naast de instellingen geen sjabloon of cijferbestand: kies ze opnieuw.",
         "pl": "Ten zapis nie zawierał szablonu ani pliku z cyframi poza opcjami: wybierz je ponownie.",
         "sv": "Detta sparade hade varken mall eller siffrofil utöver inställningarna: välj dem igen.",
         "cs": "Toto uložené nastavení nemělo kromě možností žádnou šablonu ani soubor s číslicemi: vyberte je znovu.",
@@ -9222,13 +9222,13 @@ CHAVES: dict[str, dict[str, str]] = {
         "hi": "«{nome}» मिटाएँ? इसे वापस नहीं किया जा सकता।",
     },
     "web_guardados_codigo_gerado": {
-        "pt": "O seu código: {codigo}. Ainda precisa de voltar a carregar o template e os algarismos no outro aparelho.",
+        "pt": "O seu código: {codigo}. Ainda precisa de voltar a carregar o modelo e os algarismos no outro aparelho.",
         "en": "Your code: {codigo}. You'll still need to upload the template and digits file again on the other device.",
         "es": "Su código: {codigo}. Todavía tiene que volver a cargar la plantilla y los dígitos en el otro dispositivo.",
         "fr": "Votre code : {codigo}. Il faudra encore recharger le modèle et les chiffres sur l'autre appareil.",
         "de": "Ihr Code: {codigo}. Sie müssen die Vorlage und die Ziffern-Datei auf dem anderen Gerät noch einmal hochladen.",
-        "it": "Il suo codice: {codigo}. Dovrà comunque ricaricare il template e le cifre sull'altro dispositivo.",
-        "nl": "Uw code: {codigo}. U moet de template en het cijferbestand nog opnieuw uploaden op het andere apparaat.",
+        "it": "Il suo codice: {codigo}. Dovrà comunque ricaricare il modello e le cifre sull'altro dispositivo.",
+        "nl": "Uw code: {codigo}. U moet het sjabloon en het cijferbestand nog opnieuw uploaden op het andere apparaat.",
         "pl": "Twój kod: {codigo}. Nadal trzeba będzie wczytać szablon i plik z cyframi na drugim urządzeniu.",
         "sv": "Din kod: {codigo}. Du behöver fortfarande ladda upp mallen och siffrofilen igen på den andra enheten.",
         "cs": "Váš kód: {codigo}. Na druhém zařízení je stále potřeba znovu nahrát šablonu a soubor s číslicemi.",
@@ -9242,13 +9242,13 @@ CHAVES: dict[str, dict[str, str]] = {
         "hi": "आपका कोड: {codigo}। दूसरे डिवाइस पर अभी भी टेम्पलेट और अंकों की फ़ाइल दोबारा अपलोड करनी होगी।",
     },
     "web_guardados_codigo_usado": {
-        "pt": "Opções de «{nome}» repostas. Ainda precisa de carregar o template e os algarismos.",
+        "pt": "Opções de «{nome}» repostas. Ainda precisa de carregar o modelo e os algarismos.",
         "en": "Options from “{nome}” restored. You'll still need to upload the template and digits file.",
         "es": "Opciones de «{nome}» restablecidas. Todavía tiene que cargar la plantilla y los dígitos.",
         "fr": "Options de « {nome} » rétablies. Il faut encore charger le modèle et les chiffres.",
         "de": "Einstellungen von „{nome}“ übernommen. Vorlage und Ziffern-Datei müssen noch hochgeladen werden.",
-        "it": "Opzioni di «{nome}» ripristinate. Deve ancora caricare il template e le cifre.",
-        "nl": "Instellingen van ‘{nome}’ hersteld. U moet de template en het cijferbestand nog uploaden.",
+        "it": "Opzioni di «{nome}» ripristinate. Deve ancora caricare il modello e le cifre.",
+        "nl": "Instellingen van ‘{nome}’ hersteld. U moet het sjabloon en het cijferbestand nog uploaden.",
         "pl": "Opcje z „{nome}” przywrócone. Nadal trzeba wczytać szablon i plik z cyframi.",
         "sv": "Inställningar från ”{nome}” återställda. Du behöver fortfarande ladda upp mallen och siffrofilen.",
         "cs": "Možnosti z „{nome}“ obnoveny. Stále je potřeba nahrát šablonu a soubor s číslicemi.",

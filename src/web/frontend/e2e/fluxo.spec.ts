@@ -251,7 +251,7 @@ test.describe("o gerador, de ponta a ponta", () => {
     await expect(galeria.locator("summary")).toBeInViewport({ ratio: 1 });
     await expect(page.getByTestId("galeria-previa")).toBeInViewport({ ratio: 1 });
     await expect(page).toHaveURL(/\/criar$/);
-    await expect(page.locator(".passo-2 h2")).toHaveText(/^Algarismos 0–9\s*2$/); // sem «(obrigatório)»
+    await expect(page.locator(".passo-2 h2")).toHaveText(/^Letra dos números \(0 a 9\)\s*2$/); // sem «(obrigatório)»
     await page.goBack();
     await page.getByRole("link", { name: "Natal", exact: true }).click();
     await expect(page.getByTestId("galeria-desenho")).toContainText("Natal");
