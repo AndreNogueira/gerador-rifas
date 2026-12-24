@@ -83,10 +83,19 @@ class RelatoriosEnviados(BaseSql):
 class EstadoRelatorio:
     """O que o painel mostra do envio (em memória: o `ultimo` verdadeiro está na base)."""
     proxima_tentativa: float = 0.0
+    proximos_resumos: dict[str, float] = field(default_factory=dict)         # `semana` / `mes` -> quando se volta a tentar: um resumo que falhe não atrasa o diário nem o outro
     ultimo_erro: str = ""
     ultimo_erro_em: float = 0.0
+    ultimo_erro_de: str = ""                                 # `dia`, `semana` ou `mes`: só um envio certo do mesmo relatório apaga o erro
     dia_tratado: str = ""                                    # o último relatório diário já enviado (ou visto como enviado): sem consultas até à meia-noite seguinte
     periodicos_tratados: set[str] = field(default_factory=set)       # chaves dos resumos semanal/mensal já decididos (`relatorio_periodo.py`)
+
+    def falhou(self, tipo: str, motivo: str, agora: float) -> None:
+        self.ultimo_erro, self.ultimo_erro_em, self.ultimo_erro_de = motivo, agora, tipo
+
+    def correu_bem(self, tipo: str) -> None:
+        if self.ultimo_erro_de == tipo:
+            self.ultimo_erro = self.ultimo_erro_de = ""
 
 
 # ------------------------------------------------------------------ o dia e o fuso
@@ -114,6 +123,8 @@ def mascarar(email: str) -> str:
 def _num(v: float | None, unidade: str = "") -> str:
     if v is None:
         return "—"
+    if 0.0005 <= abs(v) < 0.9995:                                # abaixo de 1 uma casa não chega: um CLS de 0,05 (bom) e um de 0,149 (a melhorar) liam-se ambos «0,1»
+        return f"{v:.3f}".rstrip("0").replace(".", ",") + unidade
     texto = f"{round(v):,}".replace(",", " ") if abs(v - round(v)) < 0.05 or abs(v) >= 1000 else f"{v:,.1f}".replace(",", " ").replace(".", ",")
     return f"{texto}{unidade}"
 
@@ -497,7 +508,8 @@ def enviar_se_devido(relatorios, metricas, extras, estado: EstadoRelatorio, agor
         if not relatorios.reservar(chave, agora):
             estado.dia_tratado = chave
             return "ja_enviado"
-    except Exception:  # noqa: BLE001 - a base de dados em baixo: tenta-se daqui a pouco
+    except Exception as e:  # noqa: BLE001 - a base de dados em baixo: tenta-se daqui a pouco
+        estado.falhou("dia", f"base: {type(e).__name__}", agora)
         estado.proxima_tentativa = agora + 300
         return "falhou"
     try:
@@ -507,7 +519,7 @@ def enviar_se_devido(relatorios, metricas, extras, estado: EstadoRelatorio, agor
     except Exception as e:  # noqa: BLE001 - nada pode derrubar o ciclo do serviço
         motivo = type(e).__name__
     else:
-        estado.ultimo_erro = ""
+        estado.correu_bem("dia")
         estado.dia_tratado = chave
         log.info("relatorio diario enviado: %s", chave)
         return "enviado"
@@ -515,7 +527,7 @@ def enviar_se_devido(relatorios, metricas, extras, estado: EstadoRelatorio, agor
         relatorios.libertar(chave)                             # desfaz a reserva: a próxima tentativa volta a enviar
     except Exception:  # noqa: BLE001
         log.warning("relatorio: nao consegui desfazer a reserva de %s", chave)
-    estado.ultimo_erro, estado.ultimo_erro_em = motivo, agora
+    estado.falhou("dia", motivo, agora)
     estado.proxima_tentativa = agora + ESPERA_APOS_FALHA_S
     log.warning("relatorio diario falhou (%s)", motivo)
     return "falhou"

@@ -234,7 +234,8 @@ def fazer_se_devido(relatorios, estado: EstadoCopia, agora: float | None = None,
         if not relatorios.reservar(RESERVA, agora, VALIDADE_RESERVA_S):
             estado.proxima_tentativa = agora + VALIDADE_RESERVA_S     # outro arranque está a fazê-la, ou parou a meio: volta-se a ver quando a reserva passar do prazo
             return "espera"
-    except Exception:  # noqa: BLE001 - a base em baixo: tenta-se daqui a pouco
+    except Exception as e:  # noqa: BLE001 - a base em baixo: tenta-se daqui a pouco
+        estado.ultimo_erro, estado.ultimo_erro_em = f"base: {type(e).__name__}", agora
         estado.proxima_tentativa = agora + 300
         return "falhou"
     try:

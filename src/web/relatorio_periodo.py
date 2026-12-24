@@ -158,12 +158,14 @@ def enviar_periodicos_se_devido(relatorios, historico, metricas, extras, estado:
     agora = time.time() if agora is None else agora
     fuso = ZoneInfo(config.relatorio_fuso())
     local = datetime.fromtimestamp(agora, fuso)
-    if local.time() < DEPOIS_DAS or agora < estado.proxima_tentativa:
+    if local.time() < DEPOIS_DAS:
         return []
     enviados: list[str] = []
     for tipo in ("semana", "mes"):
         if tipo == "mes" and local.day > 7:
             continue                                               # um mês que acabou há mais de uma semana já não vale a pena enviar
+        if agora < estado.proximos_resumos.get(tipo, 0.0):
+            continue
         ini, fim = ultimo_completo(tipo, local.date())
         chave = chave_de(tipo, ini)
         if chave in estado.periodicos_tratados:
@@ -177,9 +179,10 @@ def enviar_periodicos_se_devido(relatorios, historico, metricas, extras, estado:
             if not relatorios.reservar(chave, agora):
                 estado.periodicos_tratados.add(chave)
                 continue
-        except Exception:  # noqa: BLE001 - a base em baixo: tenta-se daqui a pouco
-            estado.proxima_tentativa = agora + 300
-            return enviados
+        except Exception as e:  # noqa: BLE001 - a base em baixo: tenta-se daqui a pouco
+            estado.falhou(tipo, f"base: {type(e).__name__}", agora)
+            estado.proximos_resumos[tipo] = agora + 300
+            continue
         try:
             enviar_periodo(historico, metricas, extras, tipo, ini, fim, fuso, abrir)
         except (email_envio.ErroEmail, ErroRelatorio) as e:
@@ -190,13 +193,13 @@ def enviar_periodicos_se_devido(relatorios, historico, metricas, extras, estado:
             log.info("resumo %s enviado: %s", tipo, chave)
             enviados.append(chave)
             estado.periodicos_tratados.add(chave)
+            estado.correu_bem(tipo)
             continue
         try:
             relatorios.libertar(chave)
         except Exception:  # noqa: BLE001
             log.warning("resumo: nao consegui desfazer a reserva de %s", chave)
-        estado.ultimo_erro, estado.ultimo_erro_em = motivo, agora
-        estado.proxima_tentativa = agora + ESPERA_APOS_FALHA_S
+        estado.falhou(tipo, motivo, agora)
+        estado.proximos_resumos[tipo] = agora + ESPERA_APOS_FALHA_S
         log.warning("resumo %s falhou (%s)", tipo, motivo)
-        return enviados
     return enviados

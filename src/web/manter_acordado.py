@@ -10,6 +10,7 @@ deploy); e as horas gratuitas do Render (750 por mes e por conta) so chegam para
 from __future__ import annotations
 
 import asyncio
+import http.client
 import time
 import urllib.error
 import urllib.request
@@ -35,7 +36,7 @@ def chamar(url: str, tempo_s: float = 20.0) -> tuple[bool, float]:
         pedido = urllib.request.Request(url, headers={"User-Agent": "gerador-rifas-manter-acordado"})
         with urllib.request.urlopen(pedido, timeout=tempo_s) as r:  # noqa: S310 - o URL vem da configuracao (http/https validado)
             ok = r.status == 200
-    except (urllib.error.URLError, OSError, ValueError):
+    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError):
         ok = False
     return ok, (time.perf_counter() - t0) * 1000
 
