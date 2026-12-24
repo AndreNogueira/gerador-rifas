@@ -48,6 +48,7 @@
 - **QR kodunda çekiliş kimliği:** çekilişinizi aynı adlı diğerlerinden ayırır. Aynı çekilişi yeniden basmak için saklayın.
 - **Yorumdan alıntı:** yorum yaparken onu alıntılamamıza izin verebilirsiniz. İsteğe bağlıdır ve varsayılan olarak kapalıdır.
 - **Yazdırılabilir çekiliş bileti şablonları:** 25 tasarımı etkinliklere göre gösteren yeni bir sayfa; her biri oluşturucuyu o tasarım seçili olarak açar.
+- **100 numaralı çekiliş tablosu:** her numarayı alan kişinin adını elle yazmak için 00'dan 99'a veya 1'den 100'e kadar 100 kutulu bir A4 sayfası. Sonunda çekilişe bağlantı verir.
 
 ### İyileştirildi
 - **Eğitim ve Yardım birleştirildi** tek bir bölümde.
@@ -84,6 +85,12 @@
 - **Çekiliş açıklaması:** sayfa nasıl çekiliş yapılacağını, sonucun neden doğrulanabildiğini ve satılmayan biletlerin nasıl dışarıda bırakılacağını anlatır.
 - **Birbirine bağlı araçlar:** fiyat listesi, afiş, takvim ve hesap makinesinden oluşturucuya ulaşılır; hesap makinesi bilet sayısını da aktarır.
 - **Tarayıcı çubuğu:** telefonda seçilen temanın rengini alır.
+- **“template” yerine “modelo”:** Portekizce sürümde Canva dosyasının adı artık bütün sayfalarda aynı.
+- **Hata iletileri:** sırada ne yapılacağını, Canva düğmelerinin kendi dilinizdeki adlarıyla söylüyor.
+- **Ana sayfa, “Hakkında” ve sık sorulan sorular:** hepsi 23 dil diyor ve şablonunuza ne olduğunu daha iyi anlatıyor.
+- **Satış kontrol çizelgesi:** çekilişin adı ve sütun başlıkları Rusça, Yunanca, Lehçe, Çekçe, Çince, Japonca ve Korece okunuyor.
+- **Hesaplayıcı:** istek başına numara sınırı aşıldığında kaç isteğe bölmeniz gerektiğini söyleyip ilkini hazırlıyor.
+- **Arama sonuçları:** sayfa açıklamaları birçok dilde daha eksiksiz.
 
 ### Düzeltildi
 - **Galeri biletleri seçilen dilde**: "No", "Ad:", "Tel.:" ve örnek metin hep Portekizce çıkıyordu. "Đ", "Ď" ve "ď" harfleri artık kare olarak basılmıyor. Tasarım seçicideki küçük resimler de dile göre değişir.
@@ -117,6 +124,13 @@
 - **Yedekler:** yıl geçişinde de 8 hafta sonra yenileriyle değiştirilir.
 - **Eğitim:** tüm konular sayfada kalır, böylece tarayıcının araması onları bulur.
 - **Videolar:** oynatılmadan önce beyaz görünenlerin artık bir kapak görseli var.
+- **Tekil ve çoğul:** tek bilette artık “1 numara” ve “1 sayfa” yazıyor, dosya boyutu da dilinizin virgülünü veya noktasını kullanıyor.
+- **Hesaplayıcıda para:** Portekiz'de “1500,00 €” yazılır ve kâr, hesaba katılan yüzdeyi gösteriyor.
+- **Etkinlik takvimi:** bulunduğunuz yerdeki bugünün tarihinden başlıyor ve “Gün ekle” artık gün tekrarlamıyor.
+- **Afiş başlığı:** hangi renkleri seçerseniz seçin okunuyor.
+- **Bağlantılar ve kodlar:** kaydetmek veya açmak mümkün olmadığında ileti bunu açıkça söylüyor; bir tasarıma ait olmayan bağlantı da artık düzenleyicide beklenmedik hata vermiyor.
+- **JavaScript olmadan:** uyarı sayfanın dilinde çıkıyor; Koşullar, Gizlilik ve değişiklik günlüğü bağlantıları da orada.
+- **Gizlilik politikası:** kod istediğinizde bir kayda verdiğiniz adın da sunucuda kaldığını belirtiyor.
 
 ## 3.104.0 — 2026-12-04
 

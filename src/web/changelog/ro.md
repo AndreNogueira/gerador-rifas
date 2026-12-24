@@ -48,6 +48,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Identificatorul tombolei în codul QR:** deosebește tombola dumneavoastră de altele cu același nume. Păstrați-l pentru a retipări aceeași tombolă.
 - **Citarea unui comentariu:** când comentați, ne puteți permite să îl cităm. Este opțional și dezactivat implicit.
 - **Modele de bilete de tombolă de tipărit:** o pagină nouă cu cele 25 de modele pe ocazii; fiecare deschide generatorul cu modelul deja ales.
+- **Foaie de tombolă cu 100 de numere:** o coală A4 cu 100 de căsuțe, de la 00 la 99 sau de la 1 la 100, pentru a scrie de mână numele celui care ia fiecare număr. La final, trimite la tragere.
 
 ### Îmbunătățit
 - **Tutorial și Ajutor unificate** într-o singură secțiune.
@@ -84,6 +85,12 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Tragerea explicată:** pagina spune cum se trage, de ce rezultatul poate fi verificat și cum lăsați deoparte biletele nevândute.
 - **Unelte legate între ele:** din lista de prețuri, afiș, calendar și calculator se ajunge la generator, iar calculatorul duce cu el numărul de bilete.
 - **Bara browserului:** pe telefon, ia culoarea temei alese.
+- **„Modelo” în loc de „template”:** în versiunea portugheză, fișierul din Canva are acum același nume pe toate paginile.
+- **Mesaje de eroare:** spun ce aveți de făcut în continuare, cu numele butoanelor din Canva în limba dumneavoastră.
+- **Pagina de start, „Despre” și întrebările frecvente:** toate spun 23 de limbi și explică mai bine ce se întâmplă cu șablonul dumneavoastră.
+- **Fișa de control a vânzărilor:** numele tombolei și capetele de tabel se citesc în rusă, greacă, poloneză, cehă, chineză, japoneză și coreeană.
+- **Calculator:** peste limita de numere pe cerere, spune în câte cereri să împărțiți și o pregătește pe prima.
+- **Rezultatele căutării:** descrierile paginilor sunt mai complete în mai multe limbi.
 
 ### Corectat
 - **Biletele din galerie în limba aleasă**: „Nr.”, „Nume:”, „Tel.:” și textul de exemplu apăreau mereu în portugheză. Literele „Đ”, „Ď” și „ď” nu mai apar ca un pătrat. Și miniaturile din selectorul de modele urmează limba.
@@ -117,6 +124,13 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Copii de siguranță:** și la trecerea dintre ani sunt înlocuite după 8 săptămâni.
 - **Tutorial:** toate subiectele rămân în pagină, așa că le găsește căutarea din browser.
 - **Videoclipuri:** cele care apăreau albe înainte de redare au acum o imagine de copertă.
+- **Singular și plural:** cu un singur bilet se citește „1 număr” și „1 pagină”, iar dimensiunea fișierelor folosește virgula sau punctul limbii dumneavoastră.
+- **Bani în calculator:** în Portugalia se scrie „1500,00 €”, iar profitul arată procentul folosit în calcule.
+- **Calendar de activități:** începe cu ziua de azi de acolo unde sunteți, iar „Adăugați o zi” nu mai repetă zilele.
+- **Titlul afișului:** se citește cu orice culori alegeți.
+- **Legături și coduri:** când nu se poate salva sau deschide, mesajul spune exact asta, iar o legătură care nu este a unui model grafic nu mai dă o eroare neașteptată în editor.
+- **Fără JavaScript:** avertismentul apare în limba paginii, iar legăturile către Termeni, Confidențialitate și jurnalul modificărilor sunt și ele acolo.
+- **Politica de confidențialitate:** spune că numele dat unei salvări rămâne și el pe server când cereți un cod.
 
 ## 3.104.0 — 2026-12-04
 

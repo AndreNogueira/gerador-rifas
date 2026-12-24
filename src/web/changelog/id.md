@@ -48,6 +48,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Kode pengenal undian di QR:** membedakan undian Anda dari undian lain yang bernama sama. Simpan untuk mencetak ulang undian yang sama.
 - **Mengutip komentar:** saat berkomentar, Anda dapat mengizinkan kami mengutipnya. Ini opsional dan nonaktif sejak awal.
 - **Template tiket undian siap cetak:** halaman baru berisi 25 desain menurut acara; masing-masing membuka generator dengan desain itu sudah terpilih.
+- **Lembar undian 100 nomor:** satu halaman A4 berisi 100 kotak, dari 00 sampai 99 atau dari 1 sampai 100, untuk menulis tangan nama orang yang mengambil setiap nomor. Di akhir, ada tautan ke pengundian.
 
 ### Ditingkatkan
 - **Tutorial dan Bantuan disatukan** menjadi satu bagian.
@@ -84,6 +85,12 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Penjelasan undian:** halaman menjelaskan cara mengundi, mengapa hasilnya dapat diperiksa, dan cara mengecualikan tiket yang belum terjual.
 - **Alat yang saling terhubung:** dari daftar harga, poster, kalender, dan kalkulator Anda bisa menuju generator, dan kalkulator membawa jumlah tiketnya.
 - **Bilah browser:** di ponsel, warnanya mengikuti tema yang dipilih.
+- **“Modelo” menggantikan “template”:** dalam versi bahasa Portugis, berkas Canva kini bernama sama di semua halaman.
+- **Pesan kesalahan:** kini memberi tahu langkah berikutnya, dengan nama tombol Canva dalam bahasa Anda.
+- **Beranda, “Tentang” dan pertanyaan umum:** semuanya menyebut 23 bahasa dan menjelaskan lebih baik apa yang terjadi pada templat Anda.
+- **Lembar kontrol penjualan:** nama undian dan judul kolom terbaca dalam bahasa Rusia, Yunani, Polandia, Ceko, Tionghoa, Jepang dan Korea.
+- **Kalkulator:** di atas batas nomor per permintaan, kalkulator menyebut perlu dibagi menjadi berapa permintaan dan menyiapkan yang pertama.
+- **Hasil pencarian:** deskripsi halaman lebih lengkap dalam beberapa bahasa.
 
 ### Diperbaiki
 - **Tiket galeri dalam bahasa yang dipilih**: "No.", "Nama:", "Telp.:" dan teks contoh selalu muncul dalam bahasa Portugis. Huruf "Đ", "Ď" dan "ď" tidak lagi tercetak sebagai kotak. Gambar kecil di pemilih desain juga mengikuti bahasa.
@@ -117,6 +124,13 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Cadangan:** pada pergantian tahun pun diganti setelah 8 minggu.
 - **Tutorial:** semua topik tetap ada di halaman, sehingga pencarian browser menemukannya.
 - **Video:** yang tampak putih sebelum diputar kini punya gambar sampul.
+- **Tunggal dan jamak:** dengan satu tiket kini terbaca “1 nomor” dan “1 halaman”, dan ukuran berkas memakai koma atau titik sesuai bahasa Anda.
+- **Uang di kalkulator:** di Portugal ditulis “1500,00 €”, dan keuntungan menampilkan persentase yang dipakai dalam hitungan.
+- **Kalender kegiatan:** dimulai dari tanggal hari ini di tempat Anda, dan “Tambah hari” tidak lagi mengulang hari.
+- **Judul poster:** terbaca dengan warna apa pun yang Anda pilih.
+- **Tautan dan kode:** bila tidak dapat menyimpan atau membuka, pesannya mengatakan hal itu, dan tautan yang bukan untuk sebuah desain tidak lagi memunculkan kesalahan tak terduga di editor.
+- **Tanpa JavaScript:** pemberitahuan tampil dalam bahasa halaman, dan tautan ke Ketentuan, Privasi dan catatan perubahan juga ada.
+- **Kebijakan privasi:** menyatakan bahwa nama yang diberikan pada simpanan juga tersimpan di server saat Anda meminta kode.
 
 ## 3.104.0 — 2026-12-04
 

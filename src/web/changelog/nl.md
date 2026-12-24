@@ -48,6 +48,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Kenmerk van de loterij in de QR-code:** onderscheidt uw loterij van andere met dezelfde naam. Bewaar het om dezelfde loterij opnieuw af te drukken.
 - **Een reactie citeren:** bij het reageren kunt u ons toestaan die te citeren. Dat is optioneel en staat standaard uit.
 - **Loten om af te drukken:** een nieuwe pagina met de 25 ontwerpen per gelegenheid; elk opent de generator met het ontwerp al gekozen.
+- **Loterijvel met 100 vakjes:** een A4-blad met 100 vakjes, van 00 tot 99 of van 1 tot 100, om met de hand de naam te schrijven van wie elk nummer neemt. Onderaan verwijst het naar de trekking.
 
 ### Verbeterd
 - **Tutorial en Hulp samengevoegd** tot één sectie.
@@ -84,6 +85,12 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **De trekking uitgelegd:** de pagina zegt hoe u trekt, waarom het resultaat te controleren is en hoe u onverkochte loten weglaat.
 - **Verbonden hulpmiddelen:** vanuit de prijslijst, de poster, de kalender en de rekenmachine komt u bij de generator, en de rekenmachine neemt het aantal loten mee.
 - **Browserbalk:** op de telefoon krijgt die de kleur van het gekozen thema.
+- **“Modelo” in plaats van “template”:** in de Portugese versie heeft het Canva-bestand nu op alle pagina's dezelfde naam.
+- **Foutmeldingen:** ze zeggen wat u daarna moet doen, met de namen van de Canva-knoppen in uw taal.
+- **Startpagina, “Over” en veelgestelde vragen:** ze noemen allemaal 23 talen en leggen beter uit wat er met uw sjabloon gebeurt.
+- **Controleblad voor de verkoop:** de naam van de loterij en de kolomkoppen zijn leesbaar in het Russisch, Grieks, Pools, Tsjechisch, Chinees, Japans en Koreaans.
+- **Rekenaar:** boven de limiet van nummers per aanvraag zegt hij in hoeveel aanvragen u moet splitsen en bereidt de eerste voor.
+- **Zoekresultaten:** de paginabeschrijvingen zijn in meerdere talen vollediger.
 
 ### Opgelost
 - **Loten uit de galerij in de gekozen taal**: "Nr.", "Naam:", "Tel.:" en de voorbeeldtekst stonden altijd in het Portugees. De letters "Đ", "Ď" en "ď" worden niet meer als vierkantje afgedrukt. Ook de miniaturen in de ontwerpkiezer volgen de taal.
@@ -117,6 +124,13 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Back-ups:** ook rond de jaarwisseling worden ze na 8 weken vervangen.
 - **Tutorial:** alle onderwerpen blijven op de pagina, dus de zoekfunctie van de browser vindt ze.
 - **Video's:** die er vóór het afspelen wit uitzagen, hebben nu een omslagafbeelding.
+- **Enkelvoud en meervoud:** bij één lot staat er nu “1 nummer” en “1 pagina”, en de bestandsgrootte gebruikt de komma of punt van uw taal.
+- **Bedragen in de rekenaar:** in Portugal schrijft men “1500,00 €”, en de winst toont het percentage dat in de berekening is gebruikt.
+- **Activiteitenkalender:** hij begint op de datum van vandaag waar u bent, en “Dag toevoegen” herhaalt geen dagen meer.
+- **Titel van de poster:** leesbaar met elke kleur die u kiest.
+- **Links en codes:** als opslaan of openen niet lukt, zegt de melding precies dat, en een link die niet van een ontwerp is geeft geen onverwachte fout meer in de editor.
+- **Zonder JavaScript:** de melding verschijnt in de taal van de pagina, en de links naar Voorwaarden, Privacy en het wijzigingenlog staan er ook.
+- **Privacybeleid:** het zegt dat ook de naam van een bewaard item op de server blijft als u een code aanvraagt.
 
 ## 3.104.0 — 2026-12-04
 

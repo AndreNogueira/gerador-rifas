@@ -48,6 +48,7 @@
 - **Kennung der Tombola im QR-Code:** unterscheidet Ihre Tombola von anderen mit demselben Namen. Bewahren Sie sie auf, um dieselbe Tombola nachzudrucken.
 - **Kommentar zitieren:** Beim Kommentieren können Sie uns erlauben, ihn zu zitieren. Das ist freiwillig und standardmäßig ausgeschaltet.
 - **Losvorlagen zum Ausdrucken:** eine neue Seite mit den 25 Designs nach Anlass; jedes öffnet den Generator mit dem Design bereits ausgewählt.
+- **Losblatt mit 100 Feldern:** ein A4-Blatt mit 100 Kästchen, von 00 bis 99 oder von 1 bis 100, um von Hand den Namen der Person einzutragen, die jede Nummer nimmt. Am Ende führt es zur Ziehung.
 
 ### Verbessert
 - **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.
@@ -84,6 +85,12 @@
 - **Die Ziehung erklärt:** Die Seite sagt, wie man zieht, warum sich das Ergebnis nachprüfen lässt und wie man unverkaufte Lose auslässt.
 - **Verbundene Werkzeuge:** Von Preisliste, Plakat, Kalender und Rechner gelangt man zum Generator, und der Rechner nimmt die Anzahl der Lose mit.
 - **Browserleiste:** Auf dem Handy übernimmt sie die Farbe des gewählten Designs.
+- **„Modelo“ statt „template“:** in der portugiesischen Fassung heißt die Canva-Datei jetzt auf allen Seiten gleich.
+- **Fehlermeldungen:** sie sagen, was als Nächstes zu tun ist, mit den Namen der Canva-Schaltflächen in Ihrer Sprache.
+- **Startseite, „Über“ und häufige Fragen:** alle nennen 23 Sprachen und erklären besser, was mit Ihrer Vorlage geschieht.
+- **Kontrollblatt für den Verkauf:** der Name der Tombola und die Überschriften sind auf Russisch, Griechisch, Polnisch, Tschechisch, Chinesisch, Japanisch und Koreanisch lesbar.
+- **Rechner:** oberhalb der Höchstzahl an Nummern pro Auftrag sagt er, auf wie viele Aufträge aufzuteilen ist, und bereitet den ersten vor.
+- **Suchergebnisse:** die Seitenbeschreibungen sind in mehreren Sprachen vollständiger.
 
 ### Behoben
 - **Lose der Galerie in der gewählten Sprache**: „Nr.“, „Name:“, „Tel.:“ und der Beispieltext erschienen immer auf Portugiesisch. Die Buchstaben „Đ“, „Ď“ und „ď“ werden nicht mehr als Kästchen gedruckt. Auch die Miniaturbilder der Designauswahl folgen der Sprache.
@@ -117,6 +124,13 @@
 - **Sicherungskopien:** Auch über den Jahreswechsel werden sie nach 8 Wochen ersetzt.
 - **Tutorial:** Alle Themen bleiben auf der Seite, daher findet sie die Suche des Browsers.
 - **Videos:** Die vor dem Abspielen weiß erschienen, haben jetzt ein Titelbild.
+- **Einzahl und Mehrzahl:** bei nur einem Los steht jetzt „1 Nummer“ und „1 Seite“, und die Dateigröße verwendet das Komma oder den Punkt Ihrer Sprache.
+- **Geldbeträge im Rechner:** in Portugal schreibt man „1500,00 €“, und beim Gewinn steht der Prozentsatz, mit dem gerechnet wurde.
+- **Aktivitätenkalender:** er beginnt mit dem heutigen Tag an Ihrem Ort, und „Tag hinzufügen“ wiederholt keine Tage mehr.
+- **Titel des Plakats:** er ist mit jeder gewählten Farbe lesbar.
+- **Links und Codes:** wenn Speichern oder Öffnen nicht möglich ist, sagt die Meldung genau das, und ein Link, der zu keinem Entwurf gehört, löst im Editor keinen unerwarteten Fehler mehr aus.
+- **Ohne JavaScript:** der Hinweis erscheint in der Sprache der Seite, und die Links zu Nutzungsbedingungen, Datenschutz und Änderungsprotokoll sind ebenfalls da.
+- **Datenschutzerklärung:** sie sagt, dass auch der Name eines Speicherstands auf dem Server bleibt, wenn Sie einen Code anfordern.
 
 ## 3.104.0 — 2026-12-04
 

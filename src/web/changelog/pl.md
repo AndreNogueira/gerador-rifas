@@ -48,6 +48,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Identyfikator loterii w kodzie QR:** odróżnia Twoją loterię od innych o tej samej nazwie. Zachowaj go, aby wydrukować ponownie tę samą loterię.
 - **Cytowanie komentarza:** komentując, możesz pozwolić nam go zacytować. To opcjonalne i domyślnie wyłączone.
 - **Wzory losów do druku:** nowa strona z 25 wzorami według okazji; każdy otwiera generator z już wybranym wzorem.
+- **Arkusz loterii na 100 numerów:** kartka A4 ze 100 polami, od 00 do 99 lub od 1 do 100, do ręcznego wpisywania imienia osoby, która bierze dany numer. Na końcu prowadzi do losowania.
 
 ### Ulepszono
 - **Samouczek i Pomoc połączone** w jedną sekcję.
@@ -84,6 +85,12 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Losowanie wyjaśnione:** strona mówi, jak losować, dlaczego wynik można sprawdzić i jak pominąć niesprzedane losy.
 - **Połączone narzędzia:** z cennika, plakatu, kalendarza i kalkulatora przechodzi się do generatora, a kalkulator przenosi liczbę losów.
 - **Pasek przeglądarki:** na telefonie przyjmuje kolor wybranego motywu.
+- **„Modelo” zamiast „template”:** w wersji portugalskiej plik z Canvy ma teraz tę samą nazwę na wszystkich stronach.
+- **Komunikaty o błędach:** mówią, co zrobić dalej, z nazwami przycisków Canvy w Twoim języku.
+- **Strona główna, „O aplikacji” i najczęstsze pytania:** wszędzie podane są 23 języki i lepiej wyjaśniono, co dzieje się z Twoim szablonem.
+- **Arkusz kontrolny sprzedaży:** nazwę loterii i nagłówki da się odczytać po rosyjsku, grecku, polsku, czesku, chińsku, japońsku i koreańsku.
+- **Kalkulator:** powyżej limitu numerów na jedno zlecenie podaje, na ile zleceń je podzielić, i przygotowuje pierwsze.
+- **Wyniki wyszukiwania:** opisy stron są pełniejsze w kilku językach.
 
 ### Naprawione
 - **Losy z galerii w wybranym języku**: „Nr”, „Imię:”, „Tel.:” i tekst przykładowy były zawsze po portugalsku. Litery „Đ”, „Ď” i „ď” nie drukują się już jako kwadrat. Miniatury w wyborze wzorów też zmieniają się wraz z językiem.
@@ -117,6 +124,13 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Kopie zapasowe:** na przełomie roku również są zastępowane po 8 tygodniach.
 - **Samouczek:** wszystkie tematy pozostają na stronie, więc wyszukiwarka przeglądarki je znajduje.
 - **Filmy:** te, które przed odtworzeniem były białe, mają teraz obraz okładki.
+- **Liczba pojedyncza i mnoga:** przy jednym losie widać teraz „1 numer” i „1 strona”, a rozmiar plików używa przecinka lub kropki Twojego języka.
+- **Kwoty w kalkulatorze:** w Portugalii pisze się „1500,00 €”, a zysk pokazuje procent użyty w obliczeniach.
+- **Kalendarz zajęć:** zaczyna się od dzisiejszej daty tam, gdzie jesteś, a „Dodaj dzień” nie powtarza już dni.
+- **Tytuł plakatu:** jest czytelny przy dowolnych wybranych kolorach.
+- **Linki i kody:** gdy nie można zapisać lub otworzyć, komunikat mówi właśnie to, a link, który nie prowadzi do projektu, nie powoduje już nieoczekiwanego błędu w edytorze.
+- **Bez JavaScriptu:** informacja pojawia się w języku strony i są też linki do Regulaminu, Prywatności i dziennika zmian.
+- **Polityka prywatności:** informuje, że nazwa nadana zapisowi także zostaje na serwerze, gdy poprosisz o kod.
 
 ## 3.104.0 — 2026-12-04
 

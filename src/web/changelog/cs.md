@@ -48,6 +48,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Identifikátor tomboly v QR kódu:** odliší vaši tombolu od jiných se stejným názvem. Uschovejte si ho, abyste mohli stejnou tombolu vytisknout znovu.
 - **Citování komentáře:** při psaní komentáře nám můžete dovolit ho citovat. Je to nepovinné a ve výchozím stavu vypnuté.
 - **Vzory losů k vytištění:** nová stránka s 25 návrhy podle příležitosti; každý otevře generátor s už vybraným návrhem.
+- **Tombolový arch na 100 čísel:** list A4 se 100 políčky, od 00 do 99 nebo od 1 do 100, na ruční zápis jména toho, kdo si číslo vezme. Na konci odkazuje na losování.
 
 ### Vylepšeno
 - **Tutoriál a Nápověda sloučeny** do jedné sekce.
@@ -84,6 +85,12 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Vysvětlené losování:** stránka říká, jak losovat, proč lze výsledek ověřit a jak vynechat neprodané losy.
 - **Propojené nástroje:** z ceníku, plakátu, kalendáře a kalkulačky se dostanete do generátoru a kalkulačka s sebou přenese počet losů.
 - **Lišta prohlížeče:** v telefonu převezme barvu zvoleného motivu.
+- **„Modelo“ místo „template“:** v portugalské verzi má nyní soubor z Canvy na všech stránkách stejný název.
+- **Chybová hlášení:** říkají, co dělat dál, s názvy tlačítek Canvy ve vašem jazyce.
+- **Úvodní stránka, „O aplikaci“ a časté dotazy:** všude je uvedeno 23 jazyků a lépe se vysvětluje, co se děje s vaší šablonou.
+- **Kontrolní list prodeje:** název tomboly a záhlaví jsou čitelné v ruštině, řečtině, polštině, češtině, čínštině, japonštině a korejštině.
+- **Kalkulátor:** nad limit čísel na jeden požadavek řekne, na kolik požadavků je rozdělit, a připraví první.
+- **Výsledky vyhledávání:** popisy stránek jsou v několika jazycích úplnější.
 
 ### Opraveno
 - **Losy z galerie ve zvoleném jazyce**: „Č.“, „Jméno:“, „Tel.:“ a ukázkový text byly vždy v portugalštině. Písmena „Đ“, „Ď“ a „ď“ se už netisknou jako čtvereček. Jazyku se přizpůsobují i náhledy ve výběru návrhů.
@@ -117,6 +124,13 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Záložní kopie:** i na přelomu roku se nahrazují po 8 týdnech.
 - **Výukový průvodce:** všechna témata zůstávají na stránce, takže je vyhledávání v prohlížeči najde.
 - **Videa:** ta, která byla před spuštěním bílá, mají nyní úvodní obrázek.
+- **Jednotné a množné číslo:** u jediného lístku nyní čtete „1 číslo“ a „1 stránka“ a velikost souborů používá čárku nebo tečku vašeho jazyka.
+- **Peníze v kalkulátoru:** v Portugalsku se píše „1500,00 €“ a zisk ukazuje procento, které se opravdu použilo ve výpočtu.
+- **Kalendář aktivit:** začíná dnešním dnem tam, kde jste, a „Přidat den“ už dny neopakuje.
+- **Název plakátu:** je čitelný s jakýmikoli zvolenými barvami.
+- **Odkazy a kódy:** když nelze uložit nebo otevřít, hlášení to přesně řekne, a odkaz, který nepatří k návrhu, už v editoru nezpůsobí neočekávanou chybu.
+- **Bez JavaScriptu:** upozornění se zobrazí v jazyce stránky a jsou tam i odkazy na Podmínky, Soukromí a seznam změn.
+- **Zásady ochrany soukromí:** uvádějí, že na serveru zůstává i název uloženého nastavení, když si vyžádáte kód.
 
 ## 3.104.0 — 2026-12-04
 

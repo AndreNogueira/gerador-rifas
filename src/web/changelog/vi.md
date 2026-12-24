@@ -48,6 +48,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Mã nhận dạng của đợt bốc thăm trong mã QR:** phân biệt đợt của bạn với các đợt khác trùng tên. Hãy giữ lại để in lại đúng đợt đó.
 - **Trích dẫn bình luận:** khi bình luận, bạn có thể cho phép chúng tôi trích dẫn. Đây là tùy chọn và mặc định tắt.
 - **Mẫu vé số bốc thăm để in:** trang mới với 25 thiết kế xếp theo dịp; mỗi thiết kế mở trình tạo với thiết kế đó đã được chọn.
+- **Bảng bốc thăm 100 số:** một trang A4 với 100 ô, từ 00 đến 99 hoặc từ 1 đến 100, để viết tay tên người nhận từng số. Cuối trang có liên kết đến phần bốc thăm.
 
 ### Đã cải thiện
 - **Hướng dẫn và Trợ giúp hợp nhất** thành một mục.
@@ -84,6 +85,12 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Giải thích việc bốc thăm:** trang cho biết cách bốc thăm, vì sao kết quả có thể kiểm tra được và cách loại ra những vé chưa bán.
 - **Công cụ liên kết với nhau:** từ bảng giá, áp phích, lịch và máy tính đều đến được trình tạo, và máy tính mang theo số lượng vé.
 - **Thanh trình duyệt:** trên điện thoại, thanh này lấy màu của chủ đề đã chọn.
+- **“Modelo” thay cho “template”:** trong bản tiếng Bồ Đào Nha, tệp Canva nay có cùng một tên trên mọi trang.
+- **Thông báo lỗi:** cho biết cần làm gì tiếp theo, với tên các nút của Canva bằng ngôn ngữ của bạn.
+- **Trang chủ, “Giới thiệu” và câu hỏi thường gặp:** đều ghi 23 ngôn ngữ và giải thích rõ hơn điều gì xảy ra với mẫu của bạn.
+- **Phiếu kiểm soát bán vé:** tên đợt bốc thăm và tiêu đề cột đọc được bằng tiếng Nga, Hy Lạp, Ba Lan, Séc, Trung, Nhật và Hàn.
+- **Máy tính:** khi vượt giới hạn số trong mỗi yêu cầu, máy cho biết cần chia thành mấy yêu cầu và chuẩn bị yêu cầu đầu tiên.
+- **Kết quả tìm kiếm:** mô tả trang đầy đủ hơn bằng nhiều ngôn ngữ.
 
 ### Đã sửa
 - **Vé trong thư viện theo ngôn ngữ đã chọn**: "Số", "Tên:", "ĐT:" và văn bản mẫu trước đây luôn bằng tiếng Bồ Đào Nha. Các chữ "Đ", "Ď" và "ď" không còn in thành ô vuông. Hình thu nhỏ trong phần chọn mẫu cũng thay đổi theo ngôn ngữ.
@@ -117,6 +124,13 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Bản sao lưu:** khi sang năm mới cũng được thay sau 8 tuần.
 - **Hướng dẫn:** mọi chủ đề đều nằm trên trang, nên tính năng tìm kiếm của trình duyệt tìm được.
 - **Video:** những video trắng xóa trước khi phát nay đã có ảnh bìa.
+- **Số ít và số nhiều:** khi chỉ có một vé, nay hiển thị “1 số” và “1 trang”, và dung lượng tệp dùng dấu phẩy hoặc dấu chấm theo ngôn ngữ của bạn.
+- **Tiền trong máy tính:** ở Bồ Đào Nha viết là “1500,00 €”, và lợi nhuận hiển thị đúng tỷ lệ phần trăm đã đưa vào phép tính.
+- **Lịch hoạt động:** bắt đầu từ ngày hôm nay ở nơi bạn đang ở, và “Thêm ngày” không còn lặp ngày.
+- **Tiêu đề áp phích:** đọc được với bất kỳ màu nào bạn chọn.
+- **Liên kết và mã:** khi không thể lưu hoặc mở, thông báo nói đúng như vậy, và liên kết không phải của một thiết kế không còn gây lỗi bất ngờ trong trình chỉnh sửa.
+- **Không có JavaScript:** thông báo hiện bằng ngôn ngữ của trang, và có cả liên kết đến Điều khoản, Quyền riêng tư và nhật ký thay đổi.
+- **Chính sách quyền riêng tư:** cho biết tên đặt cho mục đã lưu cũng được giữ trên máy chủ khi bạn yêu cầu mã.
 
 ## 3.104.0 — 2026-12-04
 

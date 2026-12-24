@@ -48,6 +48,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Identificador de la rifa en el QR:** distingue su rifa de otras con el mismo nombre. Guárdelo para reimprimir la misma rifa.
 - **Citar un comentario:** al comentar, puede autorizarnos a citarlo. Es opcional y viene desactivado.
 - **Plantillas de rifa para imprimir:** una página nueva con los 25 diseños por ocasión; cada uno abre el generador ya elegido.
+- **Hoja de rifa de 100 números:** una hoja A4 con 100 casillas, de 00 a 99 o de 1 a 100, para escribir a mano el nombre de quien se queda con cada número. Al final, enlaza con el sorteo.
 
 ### Mejorado
 - **Tutorial y Ayuda unificados** en una sola sección.
@@ -84,6 +85,12 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **El sorteo explicado:** la página dice cómo sortear, por qué se puede comprobar el resultado y cómo dejar fuera los boletos sin vender.
 - **Herramientas conectadas:** desde la lista de precios, el cartel, el calendario y la calculadora se llega al generador, y la calculadora lleva la cantidad de boletos.
 - **Barra del navegador:** en el móvil, toma el color del tema elegido.
+- **«Modelo» en vez de «template»:** en la versión portuguesa, el archivo de Canva tiene ahora el mismo nombre en todas las páginas.
+- **Mensajes de error:** dicen qué hacer a continuación, con los nombres de los botones de Canva en su idioma.
+- **Página de inicio, «Acerca de» y preguntas frecuentes:** todas dicen 23 idiomas y explican mejor qué pasa con su plantilla.
+- **Hoja de control de ventas:** el nombre de la rifa y los encabezados se leen en ruso, griego, polaco, checo, chino, japonés y coreano.
+- **Calculadora:** por encima del límite de números por pedido, indica en cuántos pedidos dividir y prepara el primero.
+- **Resultados de búsqueda:** las descripciones de las páginas son más completas en varios idiomas.
 
 ### Corregido
 - **Boletos de la galería en el idioma elegido**: «N.º», «Nombre:», «Tel.:» y el texto de ejemplo salían siempre en portugués. Las letras «Đ», «Ď» y «ď» ya no salen como un cuadrado. Las miniaturas del selector de diseños también cambian con el idioma.
@@ -117,6 +124,13 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Copias de seguridad:** en el cambio de año también se sustituyen al cabo de 8 semanas.
 - **Tutorial:** todos los temas quedan en la página, así que la búsqueda del navegador los encuentra.
 - **Vídeos:** los que se veían en blanco antes de reproducirse tienen ahora una imagen de portada.
+- **Singular y plural:** con una sola rifa se lee «1 número» y «1 página», y el tamaño de los archivos usa la coma o el punto de su idioma.
+- **Dinero en la calculadora:** en Portugal se escribe «1500,00 €», y el beneficio muestra el porcentaje que entró en las cuentas.
+- **Calendario de actividades:** empieza en el día de hoy donde usted está, y «Añadir día» ya no repite días.
+- **Título del cartel:** se lee con cualesquiera colores que elija.
+- **Enlaces y códigos:** cuando no se puede guardar o abrir, el mensaje lo dice así, y un enlace que no es de un diseño ya no provoca un error inesperado en el editor.
+- **Sin JavaScript:** el aviso sale en el idioma de la página, y también están los enlaces a los Términos, la Privacidad y el registro de cambios.
+- **Política de privacidad:** dice que el nombre dado a un guardado también queda en el servidor cuando pide un código.
 
 ## 3.104.0 — 2026-12-04
 

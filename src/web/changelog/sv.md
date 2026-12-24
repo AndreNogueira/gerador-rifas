@@ -48,6 +48,7 @@
 - **Lotteriets id-kod i QR-koden:** skiljer ert lotteri från andra med samma namn. Spara den för att kunna trycka om samma lotteri.
 - **Citera en kommentar:** när ni kommenterar kan ni låta oss citera den. Det är valfritt och avstängt från början.
 - **Lottmallar att skriva ut:** en ny sida med de 25 designerna efter tillfälle; var och en öffnar generatorn med designen redan vald.
+- **Lottlista med 100 rutor:** ett A4-ark med 100 rutor, från 00 till 99 eller från 1 till 100, för att för hand skriva namnet på den som tar varje nummer. Längst ner länkar det till dragningen.
 
 ### Förbättrat
 - **Handledning och Hjälp slogs samman** till ett enda avsnitt.
@@ -84,6 +85,12 @@
 - **Dragningen förklarad:** sidan säger hur man drar, varför resultatet går att kontrollera och hur man utelämnar osålda lotter.
 - **Sammankopplade verktyg:** från prislistan, affischen, kalendern och kalkylatorn kommer man till generatorn, och kalkylatorn tar med antalet lotter.
 - **Webbläsarfältet:** på mobilen får det det valda temats färg.
+- **”Modelo” i stället för ”template”:** i den portugisiska versionen har Canva-filen nu samma namn på alla sidor.
+- **Felmeddelanden:** de säger vad du ska göra härnäst, med namnen på Canvas knappar på ditt språk.
+- **Startsidan, ”Om” och vanliga frågor:** alla anger 23 språk och förklarar bättre vad som händer med din mall.
+- **Kontrollblad för försäljningen:** lotteriets namn och rubrikerna går att läsa på ryska, grekiska, polska, tjeckiska, kinesiska, japanska och koreanska.
+- **Kalkylatorn:** över gränsen för antal nummer per beställning säger den hur många beställningar du ska dela upp i och förbereder den första.
+- **Sökresultat:** sidbeskrivningarna är fylligare på flera språk.
 
 ### Åtgärdat
 - **Galleriets lotter på det valda språket**: ”Nr”, ”Namn:”, ”Tel.:” och exempeltexten kom alltid på portugisiska. Bokstäverna ”Đ”, ”Ď” och ”ď” skrivs inte längre ut som en ruta. Miniatyrerna i designväljaren följer också språket.
@@ -117,6 +124,13 @@
 - **Säkerhetskopior:** även över årsskiftet ersätts de efter 8 veckor.
 - **Handledning:** alla ämnen ligger kvar på sidan, så webbläsarens sökning hittar dem.
 - **Videor:** de som såg vita ut före uppspelning har nu en omslagsbild.
+- **Singular och plural:** med en enda lott står det nu ”1 nummer” och ”1 sida”, och filstorleken använder decimaltecknet på ditt språk.
+- **Pengar i kalkylatorn:** i Portugal skrivs det ”1500,00 €”, och vinsten visar den procent som använts i beräkningen.
+- **Aktivitetskalendern:** den börjar på dagens datum där du befinner dig, och ”Lägg till dag” upprepar inte längre dagar.
+- **Affischens titel:** den går att läsa med vilka färger du än väljer.
+- **Länkar och koder:** när det inte går att spara eller öppna säger meddelandet just det, och en länk som inte gäller en design ger inte längre ett oväntat fel i redigeraren.
+- **Utan JavaScript:** meddelandet visas på sidans språk, och länkarna till Villkor, Integritet och ändringsloggen finns också där.
+- **Integritetspolicyn:** den säger att namnet på en sparad post också ligger kvar på servern när du begär en kod.
 
 ## 3.104.0 — 2026-12-04
 

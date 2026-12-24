@@ -48,6 +48,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Identifiant de la tombola dans le QR :** il distingue votre tombola d'autres portant le même nom. Gardez-le pour réimprimer la même tombola.
 - **Citer un commentaire :** en commentant, vous pouvez nous autoriser à le citer. C'est facultatif et désactivé par défaut.
 - **Modèles de billets de tombola à imprimer :** une nouvelle page avec les 25 dessins classés par occasion ; chacun ouvre le générateur avec le dessin déjà choisi.
+- **Grille de tombola 100 cases :** une feuille A4 avec 100 cases, de 00 à 99 ou de 1 à 100, pour écrire à la main le nom de la personne qui prend chaque numéro. À la fin, elle mène au tirage.
 
 ### Amélioré
 - **Tutoriel et Aide unifiés** en une seule section.
@@ -84,6 +85,12 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Le tirage expliqué :** la page dit comment tirer au sort, pourquoi le résultat peut être vérifié et comment écarter les billets non vendus.
 - **Outils reliés :** depuis la liste de prix, l'affiche, le calendrier et la calculatrice on accède au générateur, et la calculatrice y reporte la quantité de billets.
 - **Barre du navigateur :** sur téléphone, elle prend la couleur du thème choisi.
+- **« Modelo » au lieu de « template » :** dans la version portugaise, le fichier Canva porte désormais le même nom sur toutes les pages.
+- **Messages d'erreur :** ils disent quoi faire ensuite, avec les noms des boutons de Canva dans votre langue.
+- **Page d'accueil, « À propos » et questions fréquentes :** toutes indiquent 23 langues et expliquent mieux ce que devient votre modèle.
+- **Feuille de suivi des ventes :** le nom de la tombola et les en-têtes sont lisibles en russe, grec, polonais, tchèque, chinois, japonais et coréen.
+- **Calculateur :** au-delà de la limite de numéros par demande, il indique en combien de demandes diviser et prépare la première.
+- **Résultats de recherche :** les descriptions des pages sont plus complètes dans plusieurs langues.
 
 ### Corrigé
 - **Tickets de la galerie dans la langue choisie** : « N° », « Nom : », « Tél. : » et le texte d'exemple sortaient toujours en portugais. Les lettres « Đ », « Ď » et « ď » ne s'impriment plus sous forme de carré. Les miniatures du sélecteur de modèles suivent aussi la langue.
@@ -117,6 +124,13 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Sauvegardes :** au passage d'une année à l'autre, elles sont elles aussi remplacées au bout de 8 semaines.
 - **Tutoriel :** tous les sujets restent sur la page, la recherche du navigateur les trouve donc.
 - **Vidéos :** celles qui apparaissaient blanches avant la lecture ont maintenant une image de couverture.
+- **Singulier et pluriel :** avec un seul billet, on lit « 1 numéro » et « 1 page », et la taille des fichiers utilise la virgule ou le point de votre langue.
+- **Argent dans le calculateur :** au Portugal on écrit « 1500,00 € », et le bénéfice affiche le pourcentage pris en compte dans les calculs.
+- **Calendrier des activités :** il commence à la date du jour là où vous êtes, et « Ajouter un jour » ne répète plus les jours.
+- **Titre de l'affiche :** il reste lisible quelles que soient les couleurs choisies.
+- **Liens et codes :** quand il n'est pas possible d'enregistrer ou d'ouvrir, le message le dit clairement, et un lien qui n'est pas celui d'un dessin ne provoque plus d'erreur inattendue dans l'éditeur.
+- **Sans JavaScript :** l'avis s'affiche dans la langue de la page, et les liens vers les Conditions, la Confidentialité et le journal des modifications y sont aussi.
+- **Politique de confidentialité :** elle précise que le nom donné à une sauvegarde reste aussi sur le serveur quand vous demandez un code.
 
 ## 3.104.0 — 2026-12-04
 

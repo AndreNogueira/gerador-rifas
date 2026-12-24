@@ -48,6 +48,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Raffle identifier in the QR code:** tells your raffle apart from others with the same name. Keep it to reprint the same raffle.
 - **Quoting a comment:** when you comment, you can let us quote it. It is optional and off by default.
 - **Printable raffle ticket templates:** a new page with the 25 designs by occasion; each one opens the generator with it already chosen.
+- **100-number raffle sheet:** an A4 page with 100 squares, from 00 to 99 or from 1 to 100, to write by hand the name of whoever takes each number. At the end, it links to the draw.
 
 ### Improved
 - **Tutorial and Help unified** into one section.
@@ -84,6 +85,12 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **The draw explained:** the page says how to draw, why the result can be checked and how to leave out unsold tickets.
 - **Connected tools:** from the price list, the poster, the calendar and the calculator you can reach the generator, and the calculator takes the number of tickets with it.
 - **Browser bar:** on phones, it takes the colour of the chosen theme.
+- **“Modelo” instead of “template”:** in the Portuguese version, the Canva file now has the same name on every page.
+- **Error messages:** they say what to do next, with the names of Canva's buttons in your language.
+- **Home page, “About” and FAQ:** they all say 23 languages and explain better what happens to your template.
+- **Sales control sheet:** the raffle name and the column headings are readable in Russian, Greek, Polish, Czech, Chinese, Japanese and Korean.
+- **Calculator:** above the limit of numbers per request, it says how many requests to split into and prepares the first one.
+- **Search results:** page descriptions are more complete in several languages.
 
 ### Fixed
 - **Gallery tickets in the chosen language**: "No.", "Name:", "Tel.:" and the sample text always came out in Portuguese. The letters "Đ", "Ď" and "ď" no longer print as a square. The thumbnails in the design picker follow the language too.
@@ -117,6 +124,13 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Backups:** across the new year they are also replaced after 8 weeks.
 - **Tutorial:** every topic stays on the page, so the browser's search finds them.
 - **Videos:** those that looked blank before playing now have a cover image.
+- **Singular and plural:** with a single raffle ticket you now read “1 number” and “1 page”, and file sizes use your language's decimal comma or point.
+- **Money in the calculator:** in Portugal it is written “1500,00 €”, and the profit shows the percentage actually used in the sums.
+- **Activity calendar:** it starts on today's date where you are, and “Add a day” no longer repeats days.
+- **Poster title:** it is readable with any colours you choose.
+- **Links and codes:** when something can't be saved or opened, the message says exactly that, and a link that isn't for a design no longer causes an unexpected error in the editor.
+- **Without JavaScript:** the notice appears in the page's language, and the links to the Terms, Privacy and Changelog are there too.
+- **Privacy policy:** it says that the name given to a saved item is also kept on the server when you ask for a code.
 
 ## 3.104.0 — 2026-12-04
 

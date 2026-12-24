@@ -34,7 +34,7 @@ def test_o_resumo_da_4_0_liga_a_paginas_que_existem_em_todas_as_linguas(lg):
 
 def test_o_resumo_do_pt_br_deriva_tambem_o_texto_das_ligacoes():
     resumo = " ".join(changelog.entradas("pt-br")[0].resumo)
-    assert "[salvar o template" in resumo and "Os meus salvos" in resumo and "guardar" not in resumo
+    assert "[salvar o modelo" in resumo and "Os meus salvos" in resumo and "guardar" not in resumo
 
 
 @pytest.mark.parametrize("lg", ["pt", "pt-br", "en", "de", "ja"])

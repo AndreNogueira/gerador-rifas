@@ -9,7 +9,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - Agora pode [fazer o sorteio](/sorteio), partilhar o resultado e descarregar o cartão do vencedor.
 - Agora pode [fazer o cartaz da festa](/cartaz), em A4, A3 ou A2.
 - Agora pode [planear um calendário de atividades](/calendario-de-atividades), pronto a imprimir.
-- Agora pode [guardar o template e as opções com um nome](/criar), em «Os meus guardados».
+- Agora pode [guardar o modelo e as opções com um nome](/criar), em «Os meus guardados».
 - Agora pode [escolher o desenho da rifa numa galeria](/criar), sem abrir o Canva.
 
 ### Novo
@@ -21,7 +21,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Menu superior reorganizado**: ocupa agora toda a largura do cabeçalho, com as ligações agrupadas por «Criar», «Aprender» e «Ferramentas»; em ecrãs estreitos continua tudo acessível pelo menu hambúrguer.
 - **Aviso de cookies**: a língua, o tema e o contraste passam a guardar-se em cookies (antes só no browser, sem aviso); aparece só da primeira vez que uma escolha é guardada, não tapa a página, e pode ser esquecido a qualquer momento.
 - **Calendário de atividades**: nova ferramenta para planear vários dias da semana, cada um com a sua configuração (período do dia, dias que não contam), pronta a imprimir.
-- **Etiquetas numeradas com template próprio**: além das etiquetas fixas de 24 por folha A4, agora é possível escolher o tamanho e o formato das etiquetas e tê-las numeradas automaticamente, aproveitando o máximo de cada folha.
+- **Etiquetas numeradas com desenho próprio**: além das etiquetas fixas de 24 por folha A4, agora é possível escolher o tamanho e o formato das etiquetas e tê-las numeradas automaticamente, aproveitando o máximo de cada folha.
 - **Blog**: página em `/blog`, nas 23 línguas; os artigos, a partir dos vídeos do canal de YouTube, chegam em breve.
 - **Cartaz da festa**: novo gerador de cartazes em A4, A3 ou A2, com o programa da festa, imagem de fundo própria e um código QR (por exemplo, para o preçário).
 - **Ler o número sorteado em voz alta**: botão na página do Sorteio que lê o resultado em voz alta no browser, útil em salões ruidosos.
@@ -34,7 +34,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **API pública: callback no fim do lote**: em vez de só consultar o estado periodicamente, é possível indicar um `callback_url` a avisar quando o lote terminar.
 - **API pública: janela de pedidos, chave de idempotência, validação sem custo, vales e etiquetas por lote**: o pedido de um lote aceita agora `Idempotency-Key` (evita duplicar ao repetir após uma falha de rede), um modo de validação sem gastar quota, e passa a aceitar vales e etiquetas, não só rifas numeradas.
 - **Página de divulgação da API pública** (`/api-publica`, ligada no rodapé): explica em português simples o que a API serve para automatizar lotes de rifas e aponta para o Swagger (`/api/v1/docs`), onde já é possível pedir uma chave sem contactar o dono.
-- **«Os meus guardados»**: um botão novo guarda o template, os algarismos e todas as opções com um nome à escolha, para reutilizar numa sessão futura — tudo fica no seu navegador. Só se pedir um código (válido 90 dias) para levar as opções (não os ficheiros) para outro aparelho é que o servidor guarda essas opções e o nome.
+- **«Os meus guardados»**: um botão novo guarda o modelo, os algarismos e todas as opções com um nome à escolha, para reutilizar numa sessão futura — tudo fica no seu navegador. Só se pedir um código (válido 90 dias) para levar as opções (não os ficheiros) para outro aparelho é que o servidor guarda essas opções e o nome.
 - **Chave da API sem esperar por ninguém:** quem pede uma chave recebe um código e levanta-a sozinho, uma única vez, depois de o pedido ser aprovado. Não é preciso conta nem e-mail.
 - **Guias com autor e data:** cada guia «como fazer» diz quem o escreveu e quando foi atualizado.
 - **Painel do dono:** mostra quantas rifas se geram por tamanho, conta os robôs à parte e avisa quando as gerações falham, mesmo com a base de dados em baixo.
@@ -50,6 +50,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Identificador da rifa no QR:** distingue a sua rifa de outras com o mesmo nome. Guarde-o para reimprimir a mesma rifa.
 - **Citar um comentário:** ao comentar, pode autorizar que o citemos. É opcional e vem desligado.
 - **Modelos de rifa para imprimir:** uma página nova com os 25 desenhos por ocasião; cada um abre o gerador já escolhido.
+- **Cartela de 100 números:** uma folha A4 com 100 quadrados, de 00 a 99 ou de 1 a 100, para escrever à mão o nome de quem fica com cada número. No fim, liga ao sorteio.
 
 ### Melhorado
 - **Tutorial e Ajuda unificados** numa só secção coerente, mais fácil de navegar.
@@ -86,6 +87,12 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Sorteio explicado:** a página diz como sortear, porque o resultado se pode confirmar e como deixar de fora os bilhetes por vender.
 - **Ferramentas ligadas:** do preçário, do cartaz, do calendário e da calculadora chega-se ao gerador, e a calculadora leva a quantidade de bilhetes.
 - **Barra do browser:** no telemóvel, toma a cor do tema escolhido.
+- **«Modelo» em vez de «template»:** em português, o ficheiro do Canva tem agora o mesmo nome em todas as páginas.
+- **Mensagens de erro:** dizem o que fazer a seguir, com os nomes dos botões do Canva na sua língua.
+- **Página inicial, «Acerca de» e perguntas frequentes:** dizem todas 23 línguas e explicam melhor o que acontece ao seu modelo.
+- **Folha de controlo de vendas:** o nome da rifa e os cabeçalhos leem-se em russo, grego, polaco, checo, chinês, japonês e coreano.
+- **Calculadora:** acima do limite de números por pedido, diz em quantos pedidos dividir e prepara o primeiro.
+- **Resultados de pesquisa:** as descrições das páginas ficaram mais completas em várias línguas.
 
 ### Corrigido
 - **Bilhetes da galeria na língua escolhida**: «Nº», «Nome:», «Tel.:» e o texto de exemplo saíam sempre em português. As letras «Đ», «Ď» e «ď» deixam de sair como um quadrado. As miniaturas do seletor de desenhos também mudam com a língua.
@@ -103,7 +110,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Cópia de segurança:** inclui os códigos de «Os meus guardados» e os desenhos partilhados por ligação.
 - **Ligação do sorteio:** leva sempre ao resultado que estava no ecrã, mesmo que se mexa nos campos depois.
 - **Ficheiros da sessão:** já não desaparecem ao fim de 30 minutos enquanto a página está a ser usada.
-- **Trocar de template com o servidor ocupado:** ou troca tudo, ou fica como estava; os dois já não se misturam.
+- **Trocar de modelo com o servidor ocupado:** ou troca tudo, ou fica como estava; os dois já não se misturam.
 - **«Os meus guardados»:** guarda sempre o que está no ecrã e repõe todas as opções, incluindo o QR, a assinatura e as marcas de corte.
 - **Preçário:** avisa junto ao campo quando um preço não é válido, e trocar a ocasião já não apaga os artigos com preço ou foto.
 - **Preçário ou desenho partilhado:** abrir a ligação já não apaga o que estava a preparar; pode voltar ao seu.
@@ -119,6 +126,13 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Cópias de segurança:** na passagem de ano também se substituem ao fim de 8 semanas.
 - **Tutorial:** todos os tópicos ficam na página, por isso a pesquisa do browser encontra-os.
 - **Vídeos:** os que apareciam em branco antes de tocar têm agora uma imagem de capa.
+- **Singular e plural:** com uma só rifa, lê-se «1 número» e «1 página», e o tamanho dos ficheiros usa a vírgula ou o ponto da sua língua.
+- **Dinheiro na calculadora:** em Portugal escreve-se «1500,00 €», e o lucro mostra a percentagem que entrou nas contas.
+- **Calendário de atividades:** começa no dia de hoje onde está, e «Acrescentar dia» já não repete dias.
+- **Título do cartaz:** lê-se com quaisquer cores que escolha.
+- **Ligações e códigos:** quando não é possível guardar ou abrir, a mensagem diz isso mesmo, e uma ligação que não é de um desenho já não dá um erro inesperado no editor.
+- **Sem JavaScript:** o aviso sai na língua da página, e as ligações para os Termos, a Privacidade e o Changelog também lá estão.
+- **Política de privacidade:** diz que o nome dado a um guardado também fica no servidor quando pede um código.
 
 ## 3.104.0 — 2026-12-04
 

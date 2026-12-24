@@ -48,6 +48,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Identificativo della lotteria nel QR:** distingue la tua lotteria da altre con lo stesso nome. Conservalo per ristampare la stessa lotteria.
 - **Citare un commento:** quando commenti, puoi autorizzarci a citarlo. È facoltativo e disattivato per impostazione predefinita.
 - **Modelli di biglietti della lotteria da stampare:** una nuova pagina con i 25 disegni per occasione; ognuno apre il generatore con il disegno già scelto.
+- **Griglia da 100 numeri:** un foglio A4 con 100 caselle, da 00 a 99 o da 1 a 100, per scrivere a mano il nome di chi prende ogni numero. Alla fine rimanda all'estrazione.
 
 ### Migliorato
 - **Tutorial e Aiuto unificati** in un’unica sezione.
@@ -84,6 +85,12 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **L'estrazione spiegata:** la pagina dice come estrarre, perché il risultato si può verificare e come escludere i biglietti invenduti.
 - **Strumenti collegati:** dal listino prezzi, dal manifesto, dal calendario e dalla calcolatrice si arriva al generatore, e la calcolatrice porta con sé la quantità di biglietti.
 - **Barra del browser:** sul telefono prende il colore del tema scelto.
+- **«Modelo» invece di «template»:** nella versione portoghese, il file di Canva ha ora lo stesso nome in tutte le pagine.
+- **Messaggi di errore:** dicono cosa fare dopo, con i nomi dei pulsanti di Canva nella sua lingua.
+- **Pagina iniziale, «Informazioni» e domande frequenti:** tutte indicano 23 lingue e spiegano meglio che cosa succede al suo modello.
+- **Foglio di controllo delle vendite:** il nome della lotteria e le intestazioni si leggono in russo, greco, polacco, ceco, cinese, giapponese e coreano.
+- **Calcolatrice:** oltre il limite di numeri per richiesta, dice in quante richieste dividere e prepara la prima.
+- **Risultati di ricerca:** le descrizioni delle pagine sono più complete in diverse lingue.
 
 ### Corretto
 - **Biglietti della galleria nella lingua scelta**: «N°», «Nome:», «Tel.:» e il testo di esempio uscivano sempre in portoghese. Le lettere «Đ», «Ď» e «ď» non escono più come un quadrato. Anche le miniature del selettore dei disegni seguono la lingua.
@@ -117,6 +124,13 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Copie di sicurezza:** anche a cavallo tra un anno e l'altro vengono sostituite dopo 8 settimane.
 - **Tutorial:** tutti gli argomenti restano nella pagina, quindi la ricerca del browser li trova.
 - **Video:** quelli che apparivano bianchi prima della riproduzione hanno ora un'immagine di copertina.
+- **Singolare e plurale:** con un solo biglietto si legge «1 numero» e «1 pagina», e la dimensione dei file usa la virgola o il punto della sua lingua.
+- **Importi nella calcolatrice:** in Portogallo si scrive «1500,00 €», e il guadagno mostra la percentuale usata nei calcoli.
+- **Calendario delle attività:** parte dal giorno di oggi dove si trova, e «Aggiungi giorno» non ripete più i giorni.
+- **Titolo del cartellone:** si legge con qualsiasi colore scelga.
+- **Link e codici:** quando non è possibile salvare o aprire, il messaggio dice proprio questo, e un link che non è di un disegno non provoca più un errore inatteso nell'editor.
+- **Senza JavaScript:** l'avviso appare nella lingua della pagina, e ci sono anche i link a Termini, Privacy e registro delle modifiche.
+- **Informativa sulla privacy:** dice che anche il nome dato a un salvataggio resta sul server quando si richiede un codice.
 
 ## 3.104.0 — 2026-12-04
 

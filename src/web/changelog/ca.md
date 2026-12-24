@@ -48,6 +48,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Identificador de la rifa al QR:** distingeix la vostra rifa d'altres amb el mateix nom. Deseu-lo per reimprimir la mateixa rifa.
 - **Citar un comentari:** en comentar, podeu autoritzar-nos a citar-lo. És opcional i ve desactivat.
 - **Models de rifa per imprimir:** una pàgina nova amb els 25 dissenys per ocasió; cadascun obre el generador amb el disseny ja triat.
+- **Graella de rifa de 100 números:** un full A4 amb 100 caselles, del 00 al 99 o de l'1 al 100, per escriure a mà el nom de qui es queda cada número. Al final, enllaça amb el sorteig.
 
 ### Millorat
 - **Tutorial i Ajuda unificats** en una sola secció.
@@ -84,6 +85,12 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **El sorteig explicat:** la pàgina diu com sortejar, per què es pot comprovar el resultat i com deixar fora les butlletes no venudes.
 - **Eines connectades:** des de la llista de preus, el cartell, el calendari i la calculadora s'arriba al generador, i la calculadora hi porta la quantitat de butlletes.
 - **Barra del navegador:** al mòbil, agafa el color del tema triat.
+- **«Modelo» en lloc de «template»:** en la versió portuguesa, el fitxer del Canva té ara el mateix nom a totes les pàgines.
+- **Missatges d'error:** diuen què cal fer després, amb els noms dels botons del Canva en la seva llengua.
+- **Pàgina d'inici, «Quant a» i preguntes freqüents:** totes diuen 23 llengües i expliquen millor què passa amb la seva plantilla.
+- **Full de control de vendes:** el nom de la rifa i les capçaleres es llegeixen en rus, grec, polonès, txec, xinès, japonès i coreà.
+- **Calculadora:** per sobre del límit de números per petició, diu en quantes peticions cal dividir i prepara la primera.
+- **Resultats de cerca:** les descripcions de les pàgines són més completes en diverses llengües.
 
 ### Corregit
 - **Butlletes de la galeria en la llengua triada**: «Nº», «Nom:», «Tel.:» i el text d'exemple sortien sempre en portuguès. Les lletres «Đ», «Ď» i «ď» ja no surten com un quadrat. Les miniatures del selector de dissenys també canvien amb la llengua.
@@ -117,6 +124,13 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Còpies de seguretat:** en el canvi d'any també se substitueixen al cap de 8 setmanes.
 - **Tutorial:** tots els temes queden a la pàgina, així que la cerca del navegador els troba.
 - **Vídeos:** els que es veien en blanc abans de reproduir-se tenen ara una imatge de portada.
+- **Singular i plural:** amb una sola rifa es llegeix «1 número» i «1 pàgina», i la mida dels fitxers fa servir la coma o el punt de la seva llengua.
+- **Diners a la calculadora:** a Portugal s'escriu «1500,00 €», i el benefici mostra el percentatge que ha entrat als comptes.
+- **Calendari d'activitats:** comença el dia d'avui allà on és, i «Afegeix un dia» ja no repeteix dies.
+- **Títol del cartell:** es llegeix amb qualssevol colors que triï.
+- **Enllaços i codis:** quan no es pot desar o obrir, el missatge ho diu així, i un enllaç que no és d'un disseny ja no dona un error inesperat a l'editor.
+- **Sense JavaScript:** l'avís surt en la llengua de la pàgina, i també hi ha els enllaços a les Condicions, la Privadesa i el registre de canvis.
+- **Política de privadesa:** diu que el nom donat a un desat també queda al servidor quan demana un codi.
 
 ## 3.104.0 — 2026-12-04
 
