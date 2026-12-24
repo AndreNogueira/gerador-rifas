@@ -41,6 +41,13 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Cuántos boletos caben en una hoja A4:** la guía sobre la cantidad de boletos tiene una tabla con varios tamaños.
 - **Canva y Word:** las preguntas frecuentes explican cómo numerar rifas hechas con estos programas.
 - **Editor en el móvil:** una lista permite elegir cualquier elemento de la rifa, sin tener que acertar con el dedo en el dibujo.
+- **Boletos más pequeños:** en la galería elija 5, 8 o 10 boletos por hoja A4 y vea enseguida cuántas hojas va a gastar.
+- **Precio y autorización en el boleto:** dos campos opcionales en los diseños de la galería. El número de la autorización sale en letra pequeña.
+- **Cuánto va a recaudar:** escriba el precio de cada boleto y vea la cuenta, si los vende todos.
+- **Empezar por un diseño:** en la página de inicio, toque un diseño para abrir el generador con él ya elegido.
+- **Identificador de la rifa en el QR:** distingue su rifa de otras con el mismo nombre. Guárdelo para reimprimir la misma rifa.
+- **Citar un comentario:** al comentar, puede autorizarnos a citarlo. Es opcional y viene desactivado.
+- **Plantillas de rifa para imprimir:** una página nueva con los 25 diseños por ocasión; cada uno abre el generador ya elegido.
 
 ### Mejorado
 - **Tutorial y Ayuda unificados** en una sola sección.
@@ -53,7 +60,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Página de inicio más completa**: la landing («/») incorpora una sección de «cómo funciona» en 3 pasos, destacados (sorteo verificable, series y colores, 22 idiomas, sin cuenta ni marca de agua), casos de uso enlazados a las guías reales (escuelas, asociaciones, clubes, bomberos, fiestas, iglesias) y un resumen de preguntas frecuentes, antes de la llamada final a crear la rifa.
 - **Página de inicio con imágenes**: la hoja numerada, una vista de la herramienta en cada paso y diseños de la galería; textos más cortos, el límite de 30 000 números bien explicado y un botón final que se ve bien. Las imágenes aparecen en el idioma elegido (también los boletos de ejemplo y la imagen que se ve al compartir el enlace), y hay una zona para compartir en redes sociales y dejar un comentario.
 - **Sin Microsoft Clarity**: el sitio deja de usar esta herramienta de análisis de visitas, que guardaba cookies de terceros.
-- **Semilla del sorteo**: las guías, la ayuda y las preguntas frecuentes recomiendan ahora la aleatoriedad pública de drand en lugar de la lotería.
+- **Código público del sorteo**: las guías, la ayuda y las preguntas frecuentes recomiendan ahora la aleatoriedad pública de drand en lugar de la lotería.
 - **Páginas más rápidas:** la cabecera aparece en menos de un segundo, incluso con una red lenta, y las páginas ya no dan saltos al cargar.
 - **App instalada:** se abre directamente en el generador, en el idioma elegido, y funciona sin conexión desde la primera visita.
 - **Menú «Crear» a la vista en portátiles:** en la cabecera, el idioma pasa a ser un globo con su código.
@@ -68,6 +75,15 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Compartir:** el botón de la cabecera envía la página en la que está, y los enlaces se abren en su idioma.
 - **Guías enlazadas con las herramientas:** los pasos llevan al sorteo, al editor, a la calculadora y a las demás páginas.
 - **Autorización en Portugal:** las preguntas frecuentes dicen que se pide al ayuntamiento (câmara municipal), con un enlace a la norma.
+- **Errores junto al campo:** en «Crear», la explicación aparece debajo de lo que hay que corregir, y «Generar PDF» sin nombre lleva directamente al campo.
+- **Resultado a la vista:** el progreso y los archivos listos quedan justo debajo de «Generar PDF», y la pantalla le lleva hasta allí.
+- **Imprimir al tamaño correcto:** al descargar, le recordamos que debe elegir «Tamaño real» o 100 %.
+- **Hoja de pedido para la imprenta:** indica que la numeración ya viene en el PDF y tiene espacio para el perforado y los talonarios.
+- **Política de privacidad:** dice cuánto tiempo se guarda cada cosa, qué queda en las copias de seguridad y cuándo el sorteo se conecta a un servicio externo.
+- **Fallos en su navegador:** el sitio sabe que una página ha fallado solo por tres códigos, sin nada que le identifique.
+- **El sorteo explicado:** la página dice cómo sortear, por qué se puede comprobar el resultado y cómo dejar fuera los boletos sin vender.
+- **Herramientas conectadas:** desde la lista de precios, el cartel, el calendario y la calculadora se llega al generador, y la calculadora lleva la cantidad de boletos.
+- **Barra del navegador:** en el móvil, toma el color del tema elegido.
 
 ### Corregido
 - **Boletos de la galería en el idioma elegido**: «N.º», «Nombre:», «Tel.:» y el texto de ejemplo salían siempre en portugués. Las letras «Đ», «Ď» y «ď» ya no salen como un cuadrado. Las miniaturas del selector de diseños también cambian con el idioma.
@@ -94,6 +110,13 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Editor en otros idiomas:** la plantilla inicial aparece en el idioma del sitio.
 - **Ejemplo resuelto:** la guía dice que el caso es inventado y las cuentas están bien.
 - **Páginas de ayuda:** el registro de cambios pliega las versiones antiguas, «Contacto» indica siempre una vía que funciona, y «Página no encontrada» lleva al inicio y a las guías.
+- **Número entre otras palabras:** si el número de ejemplo está en el mismo cuadro de texto que otras palabras, estas se quedan en su sitio y el número ya no sale encima.
+- **Dígitos con un diseño listo:** quien usa la galería ya no los ve como obligatorios.
+- **Textos con «0001»:** la galería explica qué cambiar cuando un texto se confunde con el número del boleto.
+- **Hoja de pedido para la imprenta:** ya no dice «solo en negro» cuando las rifas son en color, y se lee en ruso, griego, chino, japonés y coreano.
+- **Copias de seguridad:** en el cambio de año también se sustituyen al cabo de 8 semanas.
+- **Tutorial:** todos los temas quedan en la página, así que la búsqueda del navegador los encuentra.
+- **Vídeos:** los que se veían en blanco antes de reproducirse tienen ahora una imagen de portada.
 
 ## 3.104.0 — 2026-12-04
 
