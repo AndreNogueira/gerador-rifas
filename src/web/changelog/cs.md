@@ -20,8 +20,8 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Upozornění na cookies**: jazyk, motiv a kontrast se nyní ukládají do cookies, s nenápadným upozorněním poprvé.
 - **Kalendář akcí**: nový nástroj pro plánování několika dnů v týdnu, každý s vlastním nastavením.
 - **Číslované štítky s vlastní šablonou**: velikost a formát na výběr, automatické číslování.
-- **Blog** na `/blog`, ve 23 jazycích, s prvním zveřejněným článkem.
-- **Plakát na oslavu**: nový generátor ve formátu A4/A3/A2 z ceníku, s programem akce.
+- **Blog**: stránka na `/blog`, ve 23 jazycích; články budou brzy.
+- **Plakát na oslavu**: nový generátor ve formátu A4/A3/A2 s programem akce, vlastním obrázkem na pozadí a QR kódem (například na ceník).
 - **Přečtení vylosovaného čísla nahlas**: tlačítko na stránce Losování.
 - **Karta vítěze**: PDF s cenou, vylosovaným číslem a ověřovacím QR kódem.
 - **Objednávkový list pro tiskárnu**: jednostránkové PDF se specifikacemi dávky.
@@ -32,7 +32,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **API: callback po dokončení dávky**, místo pouze periodického dotazování.
 - **API: okno požadavků, klíč idempotence, bezplatné ověření, poukázky a štítky v dávce**.
 - **Stránka představující API** (`/api-publica`, odkaz v patičce), vysvětlující, k čemu slouží, a odkazující na dokumentaci Swagger, kde lze už nyní požádat o klíč.
-- **Moje uložené**: nové tlačítko uloží šablonu, číslice a všechna nastavení pod zvoleným názvem k pozdějšímu použití — vše zůstává jen ve vašem prohlížeči, nikdy na serveru. Lze také požádat o kód (platný 90 dní) pro přenos nastavení (ne souborů) na jiné zařízení.
+- **Moje uložené**: nové tlačítko uloží šablonu, číslice a všechna nastavení pod zvoleným názvem k pozdějšímu použití — vše zůstává ve vašem prohlížeči. Jen když si vyžádáte kód (platný 90 dní) pro přenos nastavení (ne souborů) na jiné zařízení, uloží server tato nastavení a název.
 - **Klíč k API bez čekání na kohokoli:** kdo o klíč požádá, dostane kód a po schválení si klíč sám vyzvedne, jen jednou. Bez účtu a e-mailu.
 - **Průvodci s autorem a datem:** každý průvodce uvádí, kdo ho napsal a kdy byl aktualizován.
 - **Panel vlastníka:** vygenerované tomboly podle velikosti, roboti počítaní zvlášť a upozornění na neúspěšné generování, i když databáze neběží.
@@ -48,6 +48,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Identifikátor tomboly v QR kódu:** odliší vaši tombolu od jiných se stejným názvem. Uschovejte si ho, abyste mohli stejnou tombolu vytisknout znovu.
 - **Citování komentáře:** při psaní komentáře nám můžete dovolit ho citovat. Je to nepovinné a ve výchozím stavu vypnuté.
 - **Vzory losů k vytištění:** nová stránka s 25 návrhy podle příležitosti; každý otevře generátor s už vybraným návrhem.
+- **Tombolový arch na 100 čísel:** list A4 se 100 políčky, od 00 do 99 nebo od 1 do 100, na ruční zápis jména toho, kdo si číslo vezme. Na konci odkazuje na losování.
 
 ### Vylepšeno
 - **Tutoriál a Nápověda sloučeny** do jedné sekce.
@@ -57,7 +58,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Upozornění na licenci** v prvním kroku generátoru.
 - **API: hlavičky limitu požadavků** ve všech odpovědích.
 - **Upozornění na brzké vypršení relace**: v kroku „Vytvořit“ diskrétní upozornění varuje, když zbývá jen pár minut do vypršení kvůli nečinnosti, s tlačítkem pro pokračování bez ztráty práce.
-- **Podrobnější úvodní stránka**: landing ("/") získává sekci „jak to funguje“ ve 3 krocích, přednosti (ověřitelné losování, série a barvy, 22 jazyků, bez účtu a vodoznaku), případy použití propojené se skutečnými průvodci (školy, spolky, kluby, hasiči, oslavy, kostely) a shrnutí častých dotazů, před závěrečnou výzvou k vytvoření tomboly.
+- **Podrobnější úvodní stránka**: landing ("/") získává sekci „jak to funguje“ ve 3 krocích, přednosti (ověřitelné losování, série a barvy, 23 jazyků, bez účtu a vodoznaku), případy použití propojené se skutečnými průvodci (školy, spolky, kluby, hasiči, oslavy, kostely) a shrnutí častých dotazů, před závěrečnou výzvou k vytvoření tomboly.
 - **Úvodní stránka s obrázky**: očíslovaný list, pohled na nástroj v každém kroku a návrhy z galerie; kratší texty, správně uvedený limit 30 000 čísel a dobře viditelné tlačítko na konci. Obrázky se zobrazují ve zvoleném jazyce (i ukázkové losy a obrázek viditelný při sdílení odkazu) a přibylo místo pro sdílení na sociálních sítích a zanechání komentáře.
 - **Bez Microsoft Clarity**: web už nepoužívá tento nástroj pro analýzu návštěv, který ukládal cookies třetích stran.
 - **Veřejný kód losování**: průvodci, nápověda a časté dotazy nyní doporučují veřejnou náhodu drand místo loterie.
@@ -84,6 +85,12 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Vysvětlené losování:** stránka říká, jak losovat, proč lze výsledek ověřit a jak vynechat neprodané losy.
 - **Propojené nástroje:** z ceníku, plakátu, kalendáře a kalkulačky se dostanete do generátoru a kalkulačka s sebou přenese počet losů.
 - **Lišta prohlížeče:** v telefonu převezme barvu zvoleného motivu.
+- **„Modelo“ místo „template“:** v portugalské verzi má nyní soubor z Canvy na všech stránkách stejný název.
+- **Chybová hlášení:** říkají, co dělat dál, s názvy tlačítek Canvy ve vašem jazyce.
+- **Úvodní stránka, „O aplikaci“ a časté dotazy:** všude je uvedeno 23 jazyků a lépe se vysvětluje, co se děje s vaší šablonou.
+- **Kontrolní list prodeje:** název tomboly a záhlaví jsou čitelné v ruštině, řečtině, polštině, češtině, čínštině, japonštině a korejštině.
+- **Kalkulátor:** nad limit čísel na jeden požadavek řekne, na kolik požadavků je rozdělit, a připraví první.
+- **Výsledky vyhledávání:** popisy stránek jsou v několika jazycích úplnější.
 
 ### Opraveno
 - **Losy z galerie ve zvoleném jazyce**: „Č.“, „Jméno:“, „Tel.:“ a ukázkový text byly vždy v portugalštině. Písmena „Đ“, „Ď“ a „ď“ se už netisknou jako čtvereček. Jazyku se přizpůsobují i náhledy ve výběru návrhů.
@@ -117,6 +124,13 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Záložní kopie:** i na přelomu roku se nahrazují po 8 týdnech.
 - **Výukový průvodce:** všechna témata zůstávají na stránce, takže je vyhledávání v prohlížeči najde.
 - **Videa:** ta, která byla před spuštěním bílá, mají nyní úvodní obrázek.
+- **Jednotné a množné číslo:** u jediného lístku nyní čtete „1 číslo“ a „1 stránka“ a velikost souborů používá čárku nebo tečku vašeho jazyka.
+- **Peníze v kalkulátoru:** v Portugalsku se píše „1500,00 €“ a zisk ukazuje procento, které se opravdu použilo ve výpočtu.
+- **Kalendář aktivit:** začíná dnešním dnem tam, kde jste, a „Přidat den“ už dny neopakuje.
+- **Název plakátu:** je čitelný s jakýmikoli zvolenými barvami.
+- **Odkazy a kódy:** když nelze uložit nebo otevřít, hlášení to přesně řekne, a odkaz, který nepatří k návrhu, už v editoru nezpůsobí neočekávanou chybu.
+- **Bez JavaScriptu:** upozornění se zobrazí v jazyce stránky a jsou tam i odkazy na Podmínky, Soukromí a seznam změn.
+- **Zásady ochrany soukromí:** uvádějí, že na serveru zůstává i název uloženého nastavení, když si vyžádáte kód.
 
 ## 3.104.0 — 2026-12-04
 

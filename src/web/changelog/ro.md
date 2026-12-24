@@ -20,8 +20,8 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Notificare despre cookie-uri**: limba, tema și contrastul se salvează acum în cookie-uri, cu o notificare discretă prima dată.
 - **Calendar de activități**: unealtă nouă pentru a planifica mai multe zile din săptămână, fiecare cu propria configurație.
 - **Etichete numerotate cu șablon propriu**: dimensiune și format la alegere, numerotare automată.
-- **Blog** la `/blog`, în 23 de limbi, cu primul articol publicat.
-- **Afiș de petrecere**: generator nou în A4/A3/A2 pornind de la lista de prețuri, cu programul evenimentului.
+- **Blog**: pagină la `/blog`, în 23 de limbi; articolele vin în curând.
+- **Afiș de petrecere**: generator nou în A4/A3/A2, cu programul petrecerii, imagine de fundal proprie și un cod QR (de exemplu, către lista de prețuri).
 - **Citirea cu voce tare a numărului extras**: buton pe pagina Tragerii.
 - **Cardul câștigătorului**: PDF cu premiul, numărul extras și codul QR de verificare.
 - **Fișă de comandă pentru tipografie**: PDF de o pagină cu specificațiile lotului.
@@ -32,7 +32,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **API: callback la finalul lotului**, în loc de simpla interogare periodică.
 - **API: fereastră de cereri, cheie de idempotență, validare fără cost, vouchere și etichete pe lot**.
 - **Pagină de prezentare a API-ului** (`/api-publica`, legată în subsol), care explică la ce folosește și trimite către documentația Swagger, unde se poate deja cere o cheie.
-- **Salvările mele**: un buton nou salvează șablonul, cifrele și toate opțiunile sub un nume, pentru a fi refolosite mai târziu — totul rămâne doar în browser, niciodată pe server. Se poate cere și un cod (valabil 90 de zile) pentru a duce opțiunile (nu fișierele) pe alt dispozitiv.
+- **Salvările mele**: un buton nou salvează șablonul, cifrele și toate opțiunile sub un nume, pentru a fi refolosite mai târziu — totul rămâne în browser. Doar dacă cereți un cod (valabil 90 de zile) pentru a duce opțiunile (nu fișierele) pe alt dispozitiv, serverul păstrează acele opțiuni și numele.
 - **Cheie API fără să aștepți pe nimeni:** cine cere o cheie primește un cod și o ridică singur, o singură dată, după aprobare. Fără cont și fără e-mail.
 - **Ghiduri cu autor și dată:** fiecare ghid spune cine l-a scris și când a fost actualizat.
 - **Panoul proprietarului:** tombole generate pe mărimi, roboți numărați separat și avertisment când generările eșuează, chiar cu baza de date oprită.
@@ -48,6 +48,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Identificatorul tombolei în codul QR:** deosebește tombola dumneavoastră de altele cu același nume. Păstrați-l pentru a retipări aceeași tombolă.
 - **Citarea unui comentariu:** când comentați, ne puteți permite să îl cităm. Este opțional și dezactivat implicit.
 - **Modele de bilete de tombolă de tipărit:** o pagină nouă cu cele 25 de modele pe ocazii; fiecare deschide generatorul cu modelul deja ales.
+- **Foaie de tombolă cu 100 de numere:** o coală A4 cu 100 de căsuțe, de la 00 la 99 sau de la 1 la 100, pentru a scrie de mână numele celui care ia fiecare număr. La final, trimite la tragere.
 
 ### Îmbunătățit
 - **Tutorial și Ajutor unificate** într-o singură secțiune.
@@ -57,7 +58,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Notificare despre licență** în primul pas al generatorului.
 - **API: anteturi de limită a cererilor** în toate răspunsurile.
 - **Avertisment privind expirarea sesiunii**: la pasul „Creează”, un avertisment discret avertizează când mai rămân doar câteva minute până la expirare din cauza inactivității, cu un buton pentru a continua fără a pierde lucrul.
-- **Pagină de start mai bogată**: landing-ul ("/") primește o secțiune „cum funcționează” în 3 pași, puncte forte (tragere la sorți verificabilă, serii și culori, 22 de limbi, fără cont sau filigran), cazuri de utilizare legate de ghidurile reale (școli, asociații, cluburi, pompieri, petreceri, biserici) și un rezumat al întrebărilor frecvente, înainte de apelul final de a crea tombola.
+- **Pagină de start mai bogată**: landing-ul ("/") primește o secțiune „cum funcționează” în 3 pași, puncte forte (tragere la sorți verificabilă, serii și culori, 23 de limbi, fără cont sau filigran), cazuri de utilizare legate de ghidurile reale (școli, asociații, cluburi, pompieri, petreceri, biserici) și un rezumat al întrebărilor frecvente, înainte de apelul final de a crea tombola.
 - **Pagina principală cu imagini**: foaia numerotată, o vedere a instrumentului la fiecare pas și modele din galerie; texte mai scurte, limita de 30.000 de numere indicată corect și un buton final bine vizibil. Imaginile apar în limba aleasă (inclusiv biletele de exemplu și imaginea afișată la distribuirea linkului) și există un loc pentru distribuire pe rețelele sociale și pentru comentarii.
 - **Fără Microsoft Clarity**: site-ul nu mai folosește acest instrument de analiză a vizitelor, care seta cookie-uri terțe.
 - **Codul public al tragerii**: ghidurile, ajutorul și întrebările frecvente recomandă acum aleatoriul public drand în locul loteriei.
@@ -84,6 +85,12 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Tragerea explicată:** pagina spune cum se trage, de ce rezultatul poate fi verificat și cum lăsați deoparte biletele nevândute.
 - **Unelte legate între ele:** din lista de prețuri, afiș, calendar și calculator se ajunge la generator, iar calculatorul duce cu el numărul de bilete.
 - **Bara browserului:** pe telefon, ia culoarea temei alese.
+- **„Modelo” în loc de „template”:** în versiunea portugheză, fișierul din Canva are acum același nume pe toate paginile.
+- **Mesaje de eroare:** spun ce aveți de făcut în continuare, cu numele butoanelor din Canva în limba dumneavoastră.
+- **Pagina de start, „Despre” și întrebările frecvente:** toate spun 23 de limbi și explică mai bine ce se întâmplă cu șablonul dumneavoastră.
+- **Fișa de control a vânzărilor:** numele tombolei și capetele de tabel se citesc în rusă, greacă, poloneză, cehă, chineză, japoneză și coreeană.
+- **Calculator:** peste limita de numere pe cerere, spune în câte cereri să împărțiți și o pregătește pe prima.
+- **Rezultatele căutării:** descrierile paginilor sunt mai complete în mai multe limbi.
 
 ### Corectat
 - **Biletele din galerie în limba aleasă**: „Nr.”, „Nume:”, „Tel.:” și textul de exemplu apăreau mereu în portugheză. Literele „Đ”, „Ď” și „ď” nu mai apar ca un pătrat. Și miniaturile din selectorul de modele urmează limba.
@@ -117,6 +124,13 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Copii de siguranță:** și la trecerea dintre ani sunt înlocuite după 8 săptămâni.
 - **Tutorial:** toate subiectele rămân în pagină, așa că le găsește căutarea din browser.
 - **Videoclipuri:** cele care apăreau albe înainte de redare au acum o imagine de copertă.
+- **Singular și plural:** cu un singur bilet se citește „1 număr” și „1 pagină”, iar dimensiunea fișierelor folosește virgula sau punctul limbii dumneavoastră.
+- **Bani în calculator:** în Portugalia se scrie „1500,00 €”, iar profitul arată procentul folosit în calcule.
+- **Calendar de activități:** începe cu ziua de azi de acolo unde sunteți, iar „Adăugați o zi” nu mai repetă zilele.
+- **Titlul afișului:** se citește cu orice culori alegeți.
+- **Legături și coduri:** când nu se poate salva sau deschide, mesajul spune exact asta, iar o legătură care nu este a unui model grafic nu mai dă o eroare neașteptată în editor.
+- **Fără JavaScript:** avertismentul apare în limba paginii, iar legăturile către Termeni, Confidențialitate și jurnalul modificărilor sunt și ele acolo.
+- **Politica de confidențialitate:** spune că numele dat unei salvări rămâne și el pe server când cereți un cod.
 
 ## 3.104.0 — 2026-12-04
 

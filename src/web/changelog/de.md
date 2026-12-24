@@ -20,8 +20,8 @@
 - **Cookie-Hinweis**: Sprache, Thema und Kontrast werden nun per Cookie gespeichert, mit einem dezenten Hinweis beim ersten Mal.
 - **Aktivitätskalender**: neues Werkzeug, um mehrere Wochentage zu planen, jeder mit eigener Konfiguration.
 - **Nummerierte Etiketten mit eigener Vorlage**: Größe und Format wählbar, automatische Nummerierung.
-- **Blog** unter `/blog`, in 23 Sprachen, mit dem ersten veröffentlichten Artikel.
-- **Festplakat**: neuer Generator in A4/A3/A2 aus der Preisliste, mit dem Programm der Veranstaltung.
+- **Blog**: Seite unter `/blog`, in 23 Sprachen; Artikel folgen in Kürze.
+- **Festplakat**: neuer Generator in A4/A3/A2 mit dem Programm des Festes, eigenem Hintergrundbild und einem QR-Code (zum Beispiel für die Preisliste).
 - **Die gezogene Zahl vorlesen lassen**: Schaltfläche auf der Verlosungsseite.
 - **Gewinnerkarte**: PDF mit dem Preis, der gezogenen Zahl und dem Prüf-QR-Code.
 - **Bestellzettel für die Druckerei**: einseitiges PDF mit den Angaben zum Los.
@@ -32,7 +32,7 @@
 - **API: Callback am Ende des Stapels**, statt nur periodischer Abfragen.
 - **API: Anfragefenster, Idempotenzschlüssel, kostenlose Validierung, Gutscheine und Etiketten pro Stapel**.
 - **API-Vorstellungsseite** (`/api-publica`, im Footer verlinkt), die erklärt, wofür sie ist, und auf die Swagger-Dokumentation verweist, wo bereits ein Schlüssel angefragt werden kann.
-- **Meine Speicherstände**: Eine neue Schaltfläche speichert Vorlage, Ziffern und alle Optionen unter einem Namen zur späteren Wiederverwendung — alles bleibt nur im Browser, nie auf dem Server. Außerdem lässt sich ein 90 Tage gültiger Code anfordern, um die Optionen (nicht die Dateien) auf ein anderes Gerät zu übertragen.
+- **Meine Speicherstände**: Eine neue Schaltfläche speichert Vorlage, Ziffern und alle Optionen unter einem Namen zur späteren Wiederverwendung — alles bleibt im Browser. Nur wenn Sie einen 90 Tage gültigen Code anfordern, um die Optionen (nicht die Dateien) auf ein anderes Gerät zu übertragen, speichert der Server diese Optionen und den Namen.
 - **API-Schlüssel ohne Warten auf andere:** Wer einen Schlüssel beantragt, erhält einen Code und holt ihn nach der Freigabe selbst ab, nur einmal. Ohne Konto und E-Mail.
 - **Anleitungen mit Autor und Datum:** Jede Anleitung nennt, wer sie geschrieben hat und wann sie aktualisiert wurde.
 - **Betreiber-Panel:** erzeugte Tombolas nach Größe, Bots getrennt gezählt und eine Warnung bei fehlgeschlagenen Erzeugungen, auch wenn die Datenbank ausgefallen ist.
@@ -48,6 +48,7 @@
 - **Kennung der Tombola im QR-Code:** unterscheidet Ihre Tombola von anderen mit demselben Namen. Bewahren Sie sie auf, um dieselbe Tombola nachzudrucken.
 - **Kommentar zitieren:** Beim Kommentieren können Sie uns erlauben, ihn zu zitieren. Das ist freiwillig und standardmäßig ausgeschaltet.
 - **Losvorlagen zum Ausdrucken:** eine neue Seite mit den 25 Designs nach Anlass; jedes öffnet den Generator mit dem Design bereits ausgewählt.
+- **Losblatt mit 100 Feldern:** ein A4-Blatt mit 100 Kästchen, von 00 bis 99 oder von 1 bis 100, um von Hand den Namen der Person einzutragen, die jede Nummer nimmt. Am Ende führt es zur Ziehung.
 
 ### Verbessert
 - **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.
@@ -57,7 +58,7 @@
 - **Lizenzhinweis** im ersten Schritt des Generators.
 - **API: Anfragelimit-Header** in allen Antworten.
 - **Hinweis vor Sitzungsablauf**: im Schritt „Erstellen“ warnt ein dezenter Hinweis, wenn nur noch wenige Minuten bis zum Ablauf wegen Inaktivität bleiben, mit einer Schaltfläche, um fortzufahren, ohne die Arbeit zu verlieren.
-- **Umfangreichere Startseite**: die Landingpage („/“) erhält einen 3-Schritte-Abschnitt „So funktioniert's“, Highlights (überprüfbare Ziehung, Serien und Farben, 22 Sprachen, ohne Konto oder Wasserzeichen), Anwendungsfälle mit Links zu den echten Leitfäden (Schulen, Vereine, Clubs, Feuerwehren, Feste, Kirchen) und eine FAQ-Zusammenfassung vor dem abschließenden Aufruf zur Erstellung der Tombola.
+- **Umfangreichere Startseite**: die Landingpage („/“) erhält einen 3-Schritte-Abschnitt „So funktioniert's“, Highlights (überprüfbare Ziehung, Serien und Farben, 23 Sprachen, ohne Konto oder Wasserzeichen), Anwendungsfälle mit Links zu den echten Leitfäden (Schulen, Vereine, Clubs, Feuerwehren, Feste, Kirchen) und eine FAQ-Zusammenfassung vor dem abschließenden Aufruf zur Erstellung der Tombola.
 - **Startseite mit Bildern**: der nummerierte Bogen, eine Ansicht des Werkzeugs in jedem Schritt und Designs aus der Galerie; kürzere Texte, die Grenze von 30.000 Nummern richtig angegeben und ein gut sichtbarer Knopf am Ende. Die Bilder erscheinen in der gewählten Sprache (auch die Musterlose und das Bild beim Teilen des Links), und es gibt einen Bereich zum Teilen in sozialen Netzwerken und für Kommentare.
 - **Kein Microsoft Clarity mehr**: Die Website nutzt dieses Besuchsanalyse-Tool, das Drittanbieter-Cookies setzte, nicht mehr.
 - **Öffentlicher Ziehungscode**: Anleitungen, Hilfe und FAQ empfehlen jetzt die öffentliche Zufälligkeit von drand statt der Lotterie.
@@ -84,6 +85,12 @@
 - **Die Ziehung erklärt:** Die Seite sagt, wie man zieht, warum sich das Ergebnis nachprüfen lässt und wie man unverkaufte Lose auslässt.
 - **Verbundene Werkzeuge:** Von Preisliste, Plakat, Kalender und Rechner gelangt man zum Generator, und der Rechner nimmt die Anzahl der Lose mit.
 - **Browserleiste:** Auf dem Handy übernimmt sie die Farbe des gewählten Designs.
+- **„Modelo“ statt „template“:** in der portugiesischen Fassung heißt die Canva-Datei jetzt auf allen Seiten gleich.
+- **Fehlermeldungen:** sie sagen, was als Nächstes zu tun ist, mit den Namen der Canva-Schaltflächen in Ihrer Sprache.
+- **Startseite, „Über“ und häufige Fragen:** alle nennen 23 Sprachen und erklären besser, was mit Ihrer Vorlage geschieht.
+- **Kontrollblatt für den Verkauf:** der Name der Tombola und die Überschriften sind auf Russisch, Griechisch, Polnisch, Tschechisch, Chinesisch, Japanisch und Koreanisch lesbar.
+- **Rechner:** oberhalb der Höchstzahl an Nummern pro Auftrag sagt er, auf wie viele Aufträge aufzuteilen ist, und bereitet den ersten vor.
+- **Suchergebnisse:** die Seitenbeschreibungen sind in mehreren Sprachen vollständiger.
 
 ### Behoben
 - **Lose der Galerie in der gewählten Sprache**: „Nr.“, „Name:“, „Tel.:“ und der Beispieltext erschienen immer auf Portugiesisch. Die Buchstaben „Đ“, „Ď“ und „ď“ werden nicht mehr als Kästchen gedruckt. Auch die Miniaturbilder der Designauswahl folgen der Sprache.
@@ -117,6 +124,13 @@
 - **Sicherungskopien:** Auch über den Jahreswechsel werden sie nach 8 Wochen ersetzt.
 - **Tutorial:** Alle Themen bleiben auf der Seite, daher findet sie die Suche des Browsers.
 - **Videos:** Die vor dem Abspielen weiß erschienen, haben jetzt ein Titelbild.
+- **Einzahl und Mehrzahl:** bei nur einem Los steht jetzt „1 Nummer“ und „1 Seite“, und die Dateigröße verwendet das Komma oder den Punkt Ihrer Sprache.
+- **Geldbeträge im Rechner:** in Portugal schreibt man „1500,00 €“, und beim Gewinn steht der Prozentsatz, mit dem gerechnet wurde.
+- **Aktivitätenkalender:** er beginnt mit dem heutigen Tag an Ihrem Ort, und „Tag hinzufügen“ wiederholt keine Tage mehr.
+- **Titel des Plakats:** er ist mit jeder gewählten Farbe lesbar.
+- **Links und Codes:** wenn Speichern oder Öffnen nicht möglich ist, sagt die Meldung genau das, und ein Link, der zu keinem Entwurf gehört, löst im Editor keinen unerwarteten Fehler mehr aus.
+- **Ohne JavaScript:** der Hinweis erscheint in der Sprache der Seite, und die Links zu Nutzungsbedingungen, Datenschutz und Änderungsprotokoll sind ebenfalls da.
+- **Datenschutzerklärung:** sie sagt, dass auch der Name eines Speicherstands auf dem Server bleibt, wenn Sie einen Code anfordern.
 
 ## 3.104.0 — 2026-12-04
 

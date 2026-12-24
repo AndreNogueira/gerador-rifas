@@ -20,8 +20,8 @@
 - **Cookiemeddelande**: språk, tema och kontrast sparas nu i cookies, med ett diskret meddelande första gången.
 - **Aktivitetskalender**: nytt verktyg för att planera flera veckodagar, var och en med egen inställning.
 - **Numrerade etiketter med egen mall**: storlek och format valbart, automatisk numrering.
-- **Blogg** på `/blog`, på 23 språk, med den första publicerade artikeln.
-- **Festaffisch**: ny generator i A4/A3/A2 utifrån prislistan, med evenemangets program.
+- **Blogg**: sida på `/blog`, på 23 språk; artiklar kommer snart.
+- **Festaffisch**: ny generator i A4/A3/A2, med festens program, egen bakgrundsbild och en QR-kod (till exempel till prislistan).
 - **Läsa upp det dragna numret**: knapp på Dragningens sida.
 - **Vinnarkort**: PDF med priset, det dragna numret och verifierings-QR-koden.
 - **Beställningsblankett för tryckeriet**: ensidig PDF med partiets specifikationer.
@@ -32,7 +32,7 @@
 - **API: callback när partiet är klart**, istället för bara periodisk avfrågning.
 - **API: förfrågningsfönster, idempotensnyckel, kostnadsfri validering, kuponger och etiketter per parti**.
 - **API-presentationssida** (`/api-publica`, länkad i sidfoten) som förklarar vad den är till för och länkar till Swagger-dokumentationen, där en nyckel redan kan begäras.
-- **Mina sparade**: en ny knapp sparar mallen, siffrorna och alla inställningar under ett namn, för återanvändning senare — allt stannar bara i webbläsaren, aldrig på servern. Det går också att begära en kod (giltig i 90 dagar) för att föra över inställningarna (inte filerna) till en annan enhet.
+- **Mina sparade**: en ny knapp sparar mallen, siffrorna och alla inställningar under ett namn, för återanvändning senare — allt stannar i webbläsaren. Bara om du begär en kod (giltig i 90 dagar) för att föra över inställningarna (inte filerna) till en annan enhet sparar servern de inställningarna och namnet.
 - **API-nyckel utan att vänta på någon:** den som begär en nyckel får en kod och hämtar den själv, en enda gång, efter godkännande. Utan konto eller e-post.
 - **Guider med författare och datum:** varje guide anger vem som skrev den och när den uppdaterades.
 - **Ägarens panel:** genererade lotterier per storlek, robotar räknade för sig och en varning när genereringar misslyckas, även om databasen ligger nere.
@@ -48,6 +48,7 @@
 - **Lotteriets id-kod i QR-koden:** skiljer ert lotteri från andra med samma namn. Spara den för att kunna trycka om samma lotteri.
 - **Citera en kommentar:** när ni kommenterar kan ni låta oss citera den. Det är valfritt och avstängt från början.
 - **Lottmallar att skriva ut:** en ny sida med de 25 designerna efter tillfälle; var och en öffnar generatorn med designen redan vald.
+- **Lottlista med 100 rutor:** ett A4-ark med 100 rutor, från 00 till 99 eller från 1 till 100, för att för hand skriva namnet på den som tar varje nummer. Längst ner länkar det till dragningen.
 
 ### Förbättrat
 - **Handledning och Hjälp slogs samman** till ett enda avsnitt.
@@ -57,7 +58,7 @@
 - **Licensmeddelande** i generatorns första steg.
 - **API: rubriker för förfrågningsgräns** i alla svar.
 - **Varning om snart utgången session**: i steget "Skapa" varnar en diskret notis när bara några minuter återstår innan sessionen upphör på grund av inaktivitet, med en knapp för att fortsätta utan att förlora arbetet.
-- **Mer utförlig startsida**: landningssidan ("/") får ett avsnitt "så här fungerar det" i 3 steg, höjdpunkter (verifierbar dragning, serier och färger, 22 språk, inget konto eller vattenstämpel), användningsfall länkade till de riktiga guiderna (skolor, föreningar, klubbar, brandkårer, fester, kyrkor) och en sammanfattning av vanliga frågor, före den sista uppmaningen att skapa lotteriet.
+- **Mer utförlig startsida**: landningssidan ("/") får ett avsnitt "så här fungerar det" i 3 steg, höjdpunkter (verifierbar dragning, serier och färger, 23 språk, inget konto eller vattenstämpel), användningsfall länkade till de riktiga guiderna (skolor, föreningar, klubbar, brandkårer, fester, kyrkor) och en sammanfattning av vanliga frågor, före den sista uppmaningen att skapa lotteriet.
 - **Startsida med bilder**: det numrerade arket, en vy av verktyget i varje steg och designer ur galleriet; kortare texter, gränsen på 30 000 nummer rätt angiven och en sista knapp som syns bra. Bilderna visas på det valda språket (även exempellotterna och bilden som syns när länken delas), och det finns en plats för att dela i sociala medier och lämna en kommentar.
 - **Inget Microsoft Clarity längre**: webbplatsen använder inte längre detta besöksanalysverktyg, som satte tredjepartscookies.
 - **Offentlig dragningskod**: guider, hjälp och vanliga frågor rekommenderar nu drands offentliga slump i stället för lotteriet.
@@ -84,6 +85,12 @@
 - **Dragningen förklarad:** sidan säger hur man drar, varför resultatet går att kontrollera och hur man utelämnar osålda lotter.
 - **Sammankopplade verktyg:** från prislistan, affischen, kalendern och kalkylatorn kommer man till generatorn, och kalkylatorn tar med antalet lotter.
 - **Webbläsarfältet:** på mobilen får det det valda temats färg.
+- **”Modelo” i stället för ”template”:** i den portugisiska versionen har Canva-filen nu samma namn på alla sidor.
+- **Felmeddelanden:** de säger vad du ska göra härnäst, med namnen på Canvas knappar på ditt språk.
+- **Startsidan, ”Om” och vanliga frågor:** alla anger 23 språk och förklarar bättre vad som händer med din mall.
+- **Kontrollblad för försäljningen:** lotteriets namn och rubrikerna går att läsa på ryska, grekiska, polska, tjeckiska, kinesiska, japanska och koreanska.
+- **Kalkylatorn:** över gränsen för antal nummer per beställning säger den hur många beställningar du ska dela upp i och förbereder den första.
+- **Sökresultat:** sidbeskrivningarna är fylligare på flera språk.
 
 ### Åtgärdat
 - **Galleriets lotter på det valda språket**: ”Nr”, ”Namn:”, ”Tel.:” och exempeltexten kom alltid på portugisiska. Bokstäverna ”Đ”, ”Ď” och ”ď” skrivs inte längre ut som en ruta. Miniatyrerna i designväljaren följer också språket.
@@ -117,6 +124,13 @@
 - **Säkerhetskopior:** även över årsskiftet ersätts de efter 8 veckor.
 - **Handledning:** alla ämnen ligger kvar på sidan, så webbläsarens sökning hittar dem.
 - **Videor:** de som såg vita ut före uppspelning har nu en omslagsbild.
+- **Singular och plural:** med en enda lott står det nu ”1 nummer” och ”1 sida”, och filstorleken använder decimaltecknet på ditt språk.
+- **Pengar i kalkylatorn:** i Portugal skrivs det ”1500,00 €”, och vinsten visar den procent som använts i beräkningen.
+- **Aktivitetskalendern:** den börjar på dagens datum där du befinner dig, och ”Lägg till dag” upprepar inte längre dagar.
+- **Affischens titel:** den går att läsa med vilka färger du än väljer.
+- **Länkar och koder:** när det inte går att spara eller öppna säger meddelandet just det, och en länk som inte gäller en design ger inte längre ett oväntat fel i redigeraren.
+- **Utan JavaScript:** meddelandet visas på sidans språk, och länkarna till Villkor, Integritet och ändringsloggen finns också där.
+- **Integritetspolicyn:** den säger att namnet på en sparad post också ligger kvar på servern när du begär en kod.
 
 ## 3.104.0 — 2026-12-04
 

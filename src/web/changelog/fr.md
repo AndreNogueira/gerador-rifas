@@ -20,8 +20,8 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Avis sur les cookies** : la langue, le thème et le contraste sont désormais enregistrés via des cookies, avec un avis discret la première fois.
 - **Calendrier d’activités** : nouvel outil pour planifier plusieurs jours de la semaine, chacun avec sa propre configuration.
 - **Étiquettes numérotées avec modèle personnalisé** : taille et format au choix, numérotation automatique.
-- **Blog** sur `/blog`, en 23 langues, avec le premier article publié.
-- **Affiche de la fête** : nouveau générateur en A4/A3/A2 à partir du tarif, avec le programme de l’événement.
+- **Blog** : page sur `/blog`, en 23 langues ; les articles arrivent bientôt.
+- **Affiche de la fête** : nouveau générateur en A4/A3/A2, avec le programme de la fête, une image de fond personnelle et un code QR (par exemple, vers le tarif).
 - **Lire le numéro tiré à voix haute** : bouton sur la page du Tirage.
 - **Carte du gagnant** : PDF avec le prix, le numéro tiré et le QR code de vérification.
 - **Fiche de commande pour l’imprimeur** : PDF d’une page avec les spécifications du lot.
@@ -32,7 +32,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **API : callback à la fin du lot**, au lieu de simples consultations périodiques.
 - **API : fenêtre de requêtes, clé d’idempotence, validation sans coût, bons et étiquettes par lot**.
 - **Page de présentation de l'API** (`/api-publica`, liée dans le pied de page), expliquant à quoi elle sert et renvoyant vers la documentation Swagger, où une clé peut déjà être demandée.
-- **Mes sauvegardes** : un nouveau bouton enregistre le modèle, les chiffres et toutes les options sous un nom, pour les réutiliser plus tard — tout reste uniquement dans le navigateur, jamais sur le serveur. Il est aussi possible de demander un code (valable 90 jours) pour transporter les options (pas les fichiers) vers un autre appareil.
+- **Mes sauvegardes** : un nouveau bouton enregistre le modèle, les chiffres et toutes les options sous un nom, pour les réutiliser plus tard — tout reste dans le navigateur. Ce n'est que si vous demandez un code (valable 90 jours) pour transporter les options (pas les fichiers) vers un autre appareil que le serveur conserve ces options et le nom.
 - **Clé d'API sans attendre personne :** la personne qui demande une clé reçoit un code et la récupère elle-même, une seule fois, après approbation. Sans compte ni e-mail.
 - **Guides avec auteur et date :** chaque guide « comment faire » indique qui l'a écrit et quand il a été mis à jour.
 - **Panneau du propriétaire :** tombolas générées par taille, robots comptés à part et alerte quand les générations échouent, même si la base de données est indisponible.
@@ -48,6 +48,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Identifiant de la tombola dans le QR :** il distingue votre tombola d'autres portant le même nom. Gardez-le pour réimprimer la même tombola.
 - **Citer un commentaire :** en commentant, vous pouvez nous autoriser à le citer. C'est facultatif et désactivé par défaut.
 - **Modèles de billets de tombola à imprimer :** une nouvelle page avec les 25 dessins classés par occasion ; chacun ouvre le générateur avec le dessin déjà choisi.
+- **Grille de tombola 100 cases :** une feuille A4 avec 100 cases, de 00 à 99 ou de 1 à 100, pour écrire à la main le nom de la personne qui prend chaque numéro. À la fin, elle mène au tirage.
 
 ### Amélioré
 - **Tutoriel et Aide unifiés** en une seule section.
@@ -57,7 +58,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Avis sur la licence** à la première étape du générateur.
 - **API : en-têtes de limite de requêtes** sur toutes les réponses.
 - **Avertissement de session sur le point d'expirer** : à l'étape « Créer », un avis discret prévient quand il ne reste que quelques minutes avant expiration par inactivité, avec un bouton pour continuer sans perdre le travail.
-- **Page d'accueil plus complète** : la landing (« / ») gagne une section « comment ça marche » en 3 étapes, des points forts (tirage vérifiable, séries et couleurs, 22 langues, sans compte ni filigrane), des cas d'usage reliés aux guides réels (écoles, associations, clubs, pompiers, fêtes, églises) et un résumé de la FAQ, avant l'appel final à créer la tombola.
+- **Page d'accueil plus complète** : la landing (« / ») gagne une section « comment ça marche » en 3 étapes, des points forts (tirage vérifiable, séries et couleurs, 23 langues, sans compte ni filigrane), des cas d'usage reliés aux guides réels (écoles, associations, clubs, pompiers, fêtes, églises) et un résumé de la FAQ, avant l'appel final à créer la tombola.
 - **Page d'accueil avec des images** : la feuille numérotée, une vue de l'outil à chaque étape et des dessins de la galerie ; textes plus courts, limite de 30 000 numéros correctement indiquée et bouton final bien visible. Les images s'affichent dans la langue choisie (y compris les tickets d'exemple et l'image visible lors du partage du lien), et un espace permet de partager sur les réseaux sociaux et de laisser un commentaire.
 - **Sans Microsoft Clarity** : le site n'utilise plus cet outil d'analyse des visites, qui déposait des cookies tiers.
 - **Code public du tirage** : les guides, l'aide et la FAQ recommandent désormais l'aléa public de drand au lieu de la loterie.
@@ -84,6 +85,12 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Le tirage expliqué :** la page dit comment tirer au sort, pourquoi le résultat peut être vérifié et comment écarter les billets non vendus.
 - **Outils reliés :** depuis la liste de prix, l'affiche, le calendrier et la calculatrice on accède au générateur, et la calculatrice y reporte la quantité de billets.
 - **Barre du navigateur :** sur téléphone, elle prend la couleur du thème choisi.
+- **« Modelo » au lieu de « template » :** dans la version portugaise, le fichier Canva porte désormais le même nom sur toutes les pages.
+- **Messages d'erreur :** ils disent quoi faire ensuite, avec les noms des boutons de Canva dans votre langue.
+- **Page d'accueil, « À propos » et questions fréquentes :** toutes indiquent 23 langues et expliquent mieux ce que devient votre modèle.
+- **Feuille de suivi des ventes :** le nom de la tombola et les en-têtes sont lisibles en russe, grec, polonais, tchèque, chinois, japonais et coréen.
+- **Calculateur :** au-delà de la limite de numéros par demande, il indique en combien de demandes diviser et prépare la première.
+- **Résultats de recherche :** les descriptions des pages sont plus complètes dans plusieurs langues.
 
 ### Corrigé
 - **Tickets de la galerie dans la langue choisie** : « N° », « Nom : », « Tél. : » et le texte d'exemple sortaient toujours en portugais. Les lettres « Đ », « Ď » et « ď » ne s'impriment plus sous forme de carré. Les miniatures du sélecteur de modèles suivent aussi la langue.
@@ -117,6 +124,13 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Sauvegardes :** au passage d'une année à l'autre, elles sont elles aussi remplacées au bout de 8 semaines.
 - **Tutoriel :** tous les sujets restent sur la page, la recherche du navigateur les trouve donc.
 - **Vidéos :** celles qui apparaissaient blanches avant la lecture ont maintenant une image de couverture.
+- **Singulier et pluriel :** avec un seul billet, on lit « 1 numéro » et « 1 page », et la taille des fichiers utilise la virgule ou le point de votre langue.
+- **Argent dans le calculateur :** au Portugal on écrit « 1500,00 € », et le bénéfice affiche le pourcentage pris en compte dans les calculs.
+- **Calendrier des activités :** il commence à la date du jour là où vous êtes, et « Ajouter un jour » ne répète plus les jours.
+- **Titre de l'affiche :** il reste lisible quelles que soient les couleurs choisies.
+- **Liens et codes :** quand il n'est pas possible d'enregistrer ou d'ouvrir, le message le dit clairement, et un lien qui n'est pas celui d'un dessin ne provoque plus d'erreur inattendue dans l'éditeur.
+- **Sans JavaScript :** l'avis s'affiche dans la langue de la page, et les liens vers les Conditions, la Confidentialité et le journal des modifications y sont aussi.
+- **Politique de confidentialité :** elle précise que le nom donné à une sauvegarde reste aussi sur le serveur quand vous demandez un code.
 
 ## 3.104.0 — 2026-12-04
 

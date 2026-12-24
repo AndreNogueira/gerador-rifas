@@ -20,8 +20,8 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Thông báo cookie**: ngôn ngữ, giao diện và độ tương phản giờ được lưu bằng cookie, với thông báo kín đáo lần đầu.
 - **Lịch hoạt động**: công cụ mới để lên kế hoạch nhiều ngày trong tuần, mỗi ngày có cấu hình riêng.
 - **Nhãn đánh số với mẫu riêng**: kích thước và định dạng tùy chọn, đánh số tự động.
-- **Blog** tại `/blog`, bằng 23 ngôn ngữ, với bài viết đầu tiên đã đăng.
-- **Áp phích sự kiện**: trình tạo mới khổ A4/A3/A2 từ bảng giá, kèm chương trình sự kiện.
+- **Blog**: trang tại `/blog`, bằng 23 ngôn ngữ; bài viết sẽ sớm có.
+- **Áp phích sự kiện**: trình tạo mới khổ A4/A3/A2, kèm chương trình sự kiện, ảnh nền của riêng bạn và mã QR (ví dụ, tới bảng giá).
 - **Đọc to số đã quay**: nút mới trên trang Quay số.
 - **Thẻ người thắng cuộc**: PDF có giải thưởng, số đã quay và mã QR xác minh.
 - **Phiếu đặt hàng cho nhà in**: PDF một trang với thông số của lô.
@@ -32,7 +32,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **API: callback khi lô hoàn tất**, thay vì chỉ kiểm tra định kỳ.
 - **API: cửa sổ yêu cầu, khóa idempotency, xác thực miễn phí, và phiếu/nhãn theo lô**.
 - **Trang giới thiệu API** (`/api-publica`, liên kết ở chân trang), giải thích công dụng và liên kết tới tài liệu Swagger, nơi đã có thể yêu cầu khóa.
-- **Mục đã lưu của tôi**: một nút mới lưu mẫu, tệp chữ số và mọi tùy chọn dưới một tên, để dùng lại sau này — mọi thứ chỉ ở trong trình duyệt, không bao giờ trên máy chủ. Cũng có thể yêu cầu một mã (có hiệu lực 90 ngày) để mang các tùy chọn (không phải tệp) sang thiết bị khác.
+- **Mục đã lưu của tôi**: một nút mới lưu mẫu, tệp chữ số và mọi tùy chọn dưới một tên, để dùng lại sau này — mọi thứ nằm trong trình duyệt. Chỉ khi bạn yêu cầu một mã (có hiệu lực 90 ngày) để mang các tùy chọn (không phải tệp) sang thiết bị khác, máy chủ mới lưu các tùy chọn đó và tên.
 - **Khóa API không phải chờ ai:** người xin khóa nhận một mã và tự lấy khóa, chỉ một lần, sau khi được duyệt. Không cần tài khoản hay e-mail.
 - **Hướng dẫn có tác giả và ngày:** mỗi hướng dẫn ghi rõ ai viết và cập nhật khi nào.
 - **Bảng quản trị của chủ trang:** số vé đã tạo theo quy mô, robot được đếm riêng và có cảnh báo khi việc tạo bị lỗi, kể cả khi cơ sở dữ liệu ngừng hoạt động.
@@ -48,6 +48,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Mã nhận dạng của đợt bốc thăm trong mã QR:** phân biệt đợt của bạn với các đợt khác trùng tên. Hãy giữ lại để in lại đúng đợt đó.
 - **Trích dẫn bình luận:** khi bình luận, bạn có thể cho phép chúng tôi trích dẫn. Đây là tùy chọn và mặc định tắt.
 - **Mẫu vé số bốc thăm để in:** trang mới với 25 thiết kế xếp theo dịp; mỗi thiết kế mở trình tạo với thiết kế đó đã được chọn.
+- **Bảng bốc thăm 100 số:** một trang A4 với 100 ô, từ 00 đến 99 hoặc từ 1 đến 100, để viết tay tên người nhận từng số. Cuối trang có liên kết đến phần bốc thăm.
 
 ### Đã cải thiện
 - **Hướng dẫn và Trợ giúp hợp nhất** thành một mục.
@@ -57,7 +58,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Thông báo về giấy phép** ở bước đầu tiên của trình tạo.
 - **API: tiêu đề giới hạn yêu cầu** trong mọi phản hồi.
 - **Cảnh báo phiên sắp hết hạn**: ở bước "Tạo", một cảnh báo kín đáo xuất hiện khi chỉ còn vài phút trước khi hết hạn do không hoạt động, kèm theo nút để tiếp tục mà không mất công việc.
-- **Trang chủ đầy đủ hơn**: trang landing ("/") có thêm phần "cách hoạt động" gồm 3 bước, các điểm nổi bật (quay số có thể kiểm chứng, dãy số và màu sắc, 22 ngôn ngữ, không cần tài khoản hay watermark), các trường hợp sử dụng liên kết với hướng dẫn thực tế (trường học, hội đoàn, câu lạc bộ, lính cứu hỏa, tiệc, nhà thờ) và tóm tắt các câu hỏi thường gặp, trước lời mời cuối cùng để tạo vé số.
+- **Trang chủ đầy đủ hơn**: trang landing ("/") có thêm phần "cách hoạt động" gồm 3 bước, các điểm nổi bật (quay số có thể kiểm chứng, dãy số và màu sắc, 23 ngôn ngữ, không cần tài khoản hay watermark), các trường hợp sử dụng liên kết với hướng dẫn thực tế (trường học, hội đoàn, câu lạc bộ, lính cứu hỏa, tiệc, nhà thờ) và tóm tắt các câu hỏi thường gặp, trước lời mời cuối cùng để tạo vé số.
 - **Trang chủ có hình ảnh**: tờ vé đã đánh số, hình công cụ ở từng bước và các thiết kế trong thư viện; nội dung ngắn hơn, giới hạn 30.000 số được nêu đúng và nút cuối trang dễ thấy. Hình ảnh hiển thị theo ngôn ngữ đã chọn (kể cả vé mẫu và hình hiện ra khi chia sẻ liên kết), và có chỗ để chia sẻ lên mạng xã hội và để lại bình luận.
 - **Không còn Microsoft Clarity**: trang không còn dùng công cụ phân tích lượt truy cập này, vốn lưu cookie của bên thứ ba.
 - **Mã bốc thăm công khai**: hướng dẫn, trợ giúp và câu hỏi thường gặp nay khuyên dùng tính ngẫu nhiên công khai của drand thay cho xổ số.
@@ -84,6 +85,12 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Giải thích việc bốc thăm:** trang cho biết cách bốc thăm, vì sao kết quả có thể kiểm tra được và cách loại ra những vé chưa bán.
 - **Công cụ liên kết với nhau:** từ bảng giá, áp phích, lịch và máy tính đều đến được trình tạo, và máy tính mang theo số lượng vé.
 - **Thanh trình duyệt:** trên điện thoại, thanh này lấy màu của chủ đề đã chọn.
+- **“Modelo” thay cho “template”:** trong bản tiếng Bồ Đào Nha, tệp Canva nay có cùng một tên trên mọi trang.
+- **Thông báo lỗi:** cho biết cần làm gì tiếp theo, với tên các nút của Canva bằng ngôn ngữ của bạn.
+- **Trang chủ, “Giới thiệu” và câu hỏi thường gặp:** đều ghi 23 ngôn ngữ và giải thích rõ hơn điều gì xảy ra với mẫu của bạn.
+- **Phiếu kiểm soát bán vé:** tên đợt bốc thăm và tiêu đề cột đọc được bằng tiếng Nga, Hy Lạp, Ba Lan, Séc, Trung, Nhật và Hàn.
+- **Máy tính:** khi vượt giới hạn số trong mỗi yêu cầu, máy cho biết cần chia thành mấy yêu cầu và chuẩn bị yêu cầu đầu tiên.
+- **Kết quả tìm kiếm:** mô tả trang đầy đủ hơn bằng nhiều ngôn ngữ.
 
 ### Đã sửa
 - **Vé trong thư viện theo ngôn ngữ đã chọn**: "Số", "Tên:", "ĐT:" và văn bản mẫu trước đây luôn bằng tiếng Bồ Đào Nha. Các chữ "Đ", "Ď" và "ď" không còn in thành ô vuông. Hình thu nhỏ trong phần chọn mẫu cũng thay đổi theo ngôn ngữ.
@@ -117,6 +124,13 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Bản sao lưu:** khi sang năm mới cũng được thay sau 8 tuần.
 - **Hướng dẫn:** mọi chủ đề đều nằm trên trang, nên tính năng tìm kiếm của trình duyệt tìm được.
 - **Video:** những video trắng xóa trước khi phát nay đã có ảnh bìa.
+- **Số ít và số nhiều:** khi chỉ có một vé, nay hiển thị “1 số” và “1 trang”, và dung lượng tệp dùng dấu phẩy hoặc dấu chấm theo ngôn ngữ của bạn.
+- **Tiền trong máy tính:** ở Bồ Đào Nha viết là “1500,00 €”, và lợi nhuận hiển thị đúng tỷ lệ phần trăm đã đưa vào phép tính.
+- **Lịch hoạt động:** bắt đầu từ ngày hôm nay ở nơi bạn đang ở, và “Thêm ngày” không còn lặp ngày.
+- **Tiêu đề áp phích:** đọc được với bất kỳ màu nào bạn chọn.
+- **Liên kết và mã:** khi không thể lưu hoặc mở, thông báo nói đúng như vậy, và liên kết không phải của một thiết kế không còn gây lỗi bất ngờ trong trình chỉnh sửa.
+- **Không có JavaScript:** thông báo hiện bằng ngôn ngữ của trang, và có cả liên kết đến Điều khoản, Quyền riêng tư và nhật ký thay đổi.
+- **Chính sách quyền riêng tư:** cho biết tên đặt cho mục đã lưu cũng được giữ trên máy chủ khi bạn yêu cầu mã.
 
 ## 3.104.0 — 2026-12-04
 

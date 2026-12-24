@@ -20,8 +20,8 @@
 - **Çerez bildirimi**: dil, tema ve kontrast artık çerezlerde saklanıyor, ilk seferde göze batmayan bir bildirimle.
 - **Etkinlik takvimi**: haftanın birkaç gününü, her biri kendi ayarıyla planlamak için yeni araç.
 - **Kendi şablonuyla numaralı etiketler**: boyut ve biçim seçilebilir, otomatik numaralandırma.
-- **Blog**, `/blog` adresinde, 23 dilde, yayınlanan ilk yazıyla.
-- **Parti afişi**: fiyat listesinden A4/A3/A2 boyutunda yeni oluşturucu, etkinlik programıyla.
+- **Blog**: `/blog` adresinde 23 dilde sayfa; yazılar yakında.
+- **Parti afişi**: A4/A3/A2 boyutunda yeni oluşturucu; parti programı, kendi arka plan görseliniz ve bir QR koduyla (örneğin fiyat listesi için).
 - **Çekilen numarayı sesli okutma**: Çekiliş sayfasında bir düğme.
 - **Kazanan kartı**: ödülü, çekilen numarayı ve doğrulama QR kodunu içeren PDF.
 - **Matbaa için sipariş fişi**: parti özelliklerini içeren tek sayfalık PDF.
@@ -32,7 +32,7 @@
 - **API: parti bitiminde callback**, yalnızca periyodik sorgulama yerine.
 - **API: istek penceresi, idempotans anahtarı, ücretsiz doğrulama, parti başına kupon ve etiket**.
 - **API tanıtım sayfası** (`/api-publica`, altbilgide bağlantılı), ne işe yaradığını anlatır ve zaten anahtar istenebilen Swagger belgelerine yönlendirir.
-- **Kayıtlarım**: yeni bir düğme şablonu, rakam dosyasını ve tüm seçenekleri bir ada kaydeder, daha sonra tekrar kullanmak için — her şey yalnızca tarayıcıda kalır, hiçbir zaman sunucuda. Ayrıca seçenekleri (dosyaları değil) başka bir cihaza taşımak için 90 gün geçerli bir kod da istenebilir.
+- **Kayıtlarım**: yeni bir düğme şablonu, rakam dosyasını ve tüm seçenekleri bir ada kaydeder, daha sonra tekrar kullanmak için — her şey tarayıcıda kalır. Sunucu, yalnızca seçenekleri (dosyaları değil) başka bir cihaza taşımak için 90 gün geçerli bir kod isterseniz bu seçenekleri ve adı saklar.
 - **Kimseyi beklemeden API anahtarı:** anahtar isteyen bir kod alır ve onaydan sonra anahtarı yalnızca bir kez kendisi teslim alır. Hesap ya da e-posta gerekmez.
 - **Yazarlı ve tarihli kılavuzlar:** her kılavuz kimin yazdığını ve ne zaman güncellendiğini belirtir.
 - **Sahip paneli:** boyuta göre üretilen çekilişler, ayrı sayılan robotlar ve veritabanı kapalı olsa bile üretim hatalarında uyarı.
@@ -48,6 +48,7 @@
 - **QR kodunda çekiliş kimliği:** çekilişinizi aynı adlı diğerlerinden ayırır. Aynı çekilişi yeniden basmak için saklayın.
 - **Yorumdan alıntı:** yorum yaparken onu alıntılamamıza izin verebilirsiniz. İsteğe bağlıdır ve varsayılan olarak kapalıdır.
 - **Yazdırılabilir çekiliş bileti şablonları:** 25 tasarımı etkinliklere göre gösteren yeni bir sayfa; her biri oluşturucuyu o tasarım seçili olarak açar.
+- **100 numaralı çekiliş tablosu:** her numarayı alan kişinin adını elle yazmak için 00'dan 99'a veya 1'den 100'e kadar 100 kutulu bir A4 sayfası. Sonunda çekilişe bağlantı verir.
 
 ### İyileştirildi
 - **Eğitim ve Yardım birleştirildi** tek bir bölümde.
@@ -57,7 +58,7 @@
 - **Lisans uyarısı**, oluşturucunun ilk adımında.
 - **API: istek sınırı başlıkları** tüm yanıtlarda.
 - **Oturum süresi dolmak üzere uyarısı**: "Oluştur" adımında, hareketsizlik nedeniyle süre dolmasına birkaç dakika kala göze çarpmayan bir uyarı görünür; çalışmayı kaybetmeden devam etmek için bir düğme sunar.
-- **Daha zengin ana sayfa**: açılış sayfası ("/") 3 adımlı bir "nasıl çalışır" bölümü, öne çıkanlar (doğrulanabilir çekiliş, seriler ve renkler, 22 dil, hesap veya filigran gerektirmez), gerçek kılavuzlara bağlı kullanım senaryoları (okullar, dernekler, kulüpler, itfaiye, partiler, kiliseler) ve sık sorulan sorular özeti kazanıyor; bunlar çekiliş oluşturma çağrısından önce yer alıyor.
+- **Daha zengin ana sayfa**: açılış sayfası ("/") 3 adımlı bir "nasıl çalışır" bölümü, öne çıkanlar (doğrulanabilir çekiliş, seriler ve renkler, 23 dil, hesap veya filigran gerektirmez), gerçek kılavuzlara bağlı kullanım senaryoları (okullar, dernekler, kulüpler, itfaiye, partiler, kiliseler) ve sık sorulan sorular özeti kazanıyor; bunlar çekiliş oluşturma çağrısından önce yer alıyor.
 - **Görselli ana sayfa**: numaralı sayfa, her adımda aracın bir görüntüsü ve galeriden tasarımlar; daha kısa metinler, doğru belirtilen 30.000 numara sınırı ve iyi görünen bir son düğme. Görseller seçilen dilde görünür (örnek biletler ve bağlantı paylaşılırken çıkan görsel dahil); sosyal medyada paylaşmak ve yorum bırakmak için de bir alan var.
 - **Microsoft Clarity kaldırıldı**: site, üçüncü taraf çerezleri kaydeden bu ziyaret analizi aracını artık kullanmıyor.
 - **Herkese açık çekiliş kodu**: kılavuzlar, yardım ve SSS artık piyango yerine drand'ın herkese açık rastgeleliğini öneriyor.
@@ -84,6 +85,12 @@
 - **Çekiliş açıklaması:** sayfa nasıl çekiliş yapılacağını, sonucun neden doğrulanabildiğini ve satılmayan biletlerin nasıl dışarıda bırakılacağını anlatır.
 - **Birbirine bağlı araçlar:** fiyat listesi, afiş, takvim ve hesap makinesinden oluşturucuya ulaşılır; hesap makinesi bilet sayısını da aktarır.
 - **Tarayıcı çubuğu:** telefonda seçilen temanın rengini alır.
+- **“template” yerine “modelo”:** Portekizce sürümde Canva dosyasının adı artık bütün sayfalarda aynı.
+- **Hata iletileri:** sırada ne yapılacağını, Canva düğmelerinin kendi dilinizdeki adlarıyla söylüyor.
+- **Ana sayfa, “Hakkında” ve sık sorulan sorular:** hepsi 23 dil diyor ve şablonunuza ne olduğunu daha iyi anlatıyor.
+- **Satış kontrol çizelgesi:** çekilişin adı ve sütun başlıkları Rusça, Yunanca, Lehçe, Çekçe, Çince, Japonca ve Korece okunuyor.
+- **Hesaplayıcı:** istek başına numara sınırı aşıldığında kaç isteğe bölmeniz gerektiğini söyleyip ilkini hazırlıyor.
+- **Arama sonuçları:** sayfa açıklamaları birçok dilde daha eksiksiz.
 
 ### Düzeltildi
 - **Galeri biletleri seçilen dilde**: "No", "Ad:", "Tel.:" ve örnek metin hep Portekizce çıkıyordu. "Đ", "Ď" ve "ď" harfleri artık kare olarak basılmıyor. Tasarım seçicideki küçük resimler de dile göre değişir.
@@ -117,6 +124,13 @@
 - **Yedekler:** yıl geçişinde de 8 hafta sonra yenileriyle değiştirilir.
 - **Eğitim:** tüm konular sayfada kalır, böylece tarayıcının araması onları bulur.
 - **Videolar:** oynatılmadan önce beyaz görünenlerin artık bir kapak görseli var.
+- **Tekil ve çoğul:** tek bilette artık “1 numara” ve “1 sayfa” yazıyor, dosya boyutu da dilinizin virgülünü veya noktasını kullanıyor.
+- **Hesaplayıcıda para:** Portekiz'de “1500,00 €” yazılır ve kâr, hesaba katılan yüzdeyi gösteriyor.
+- **Etkinlik takvimi:** bulunduğunuz yerdeki bugünün tarihinden başlıyor ve “Gün ekle” artık gün tekrarlamıyor.
+- **Afiş başlığı:** hangi renkleri seçerseniz seçin okunuyor.
+- **Bağlantılar ve kodlar:** kaydetmek veya açmak mümkün olmadığında ileti bunu açıkça söylüyor; bir tasarıma ait olmayan bağlantı da artık düzenleyicide beklenmedik hata vermiyor.
+- **JavaScript olmadan:** uyarı sayfanın dilinde çıkıyor; Koşullar, Gizlilik ve değişiklik günlüğü bağlantıları da orada.
+- **Gizlilik politikası:** kod istediğinizde bir kayda verdiğiniz adın da sunucuda kaldığını belirtiyor.
 
 ## 3.104.0 — 2026-12-04
 

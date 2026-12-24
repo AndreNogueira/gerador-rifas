@@ -20,8 +20,8 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Avís de cookies**: la llengua, el tema i el contrast ara es desen en cookies, amb un avís discret la primera vegada.
 - **Calendari d’activitats**: nova eina per planificar diversos dies de la setmana, cadascun amb la seva configuració.
 - **Etiquetes numerades amb plantilla pròpia**: mida i format a triar, numeració automàtica.
-- **Blog** a `/blog`, en 23 llengües, amb el primer article publicat.
-- **Cartell de la festa**: nou generador en A4/A3/A2 a partir de la llista de preus, amb el programa de l’esdeveniment.
+- **Blog**: pàgina a `/blog`, en 23 llengües; els articles arribaran aviat.
+- **Cartell de la festa**: nou generador en A4/A3/A2, amb el programa de la festa, imatge de fons pròpia i un codi QR (per exemple, per a la llista de preus).
 - **Llegir el número sortejat en veu alta**: botó a la pàgina del Sorteig.
 - **Targeta del guanyador**: PDF amb el premi, el número sortejat i el codi QR de verificació.
 - **Full de comanda per a la impremta**: PDF d’una pàgina amb les especificacions del lot.
@@ -32,7 +32,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **API: callback en acabar el lot**, en lloc de només consultar periòdicament.
 - **API: finestra de peticions, clau d’idempotència, validació sense cost, vals i etiquetes per lot**.
 - **Pàgina de divulgació de l'API** (`/api-publica`, enllaçada al peu), que explica per a què serveix i enllaça amb la documentació Swagger, on ja es pot demanar una clau.
-- **Els meus desats**: un botó nou desa la plantilla, els dígits i totes les opcions amb un nom, per reutilitzar-los més tard — tot es queda només al navegador, mai al servidor. També es pot demanar un codi (90 dies) per portar les opcions (no els fitxers) a un altre dispositiu.
+- **Els meus desats**: un botó nou desa la plantilla, els dígits i totes les opcions amb un nom, per reutilitzar-los més tard — tot es queda al navegador. Només si demana un codi (vàlid 90 dies) per portar les opcions (no els fitxers) a un altre dispositiu, el servidor desa aquestes opcions i el nom.
 - **Clau de l'API sense esperar ningú:** qui demana una clau rep un codi i la recull pel seu compte, una sola vegada, després de l'aprovació. Sense compte ni correu.
 - **Guies amb autor i data:** cada guia diu qui l'ha escrita i quan s'ha actualitzat.
 - **Tauler del propietari:** rifes generades per mida, robots comptats a part i avís quan les generacions fallen, fins i tot amb la base de dades caiguda.
@@ -48,6 +48,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Identificador de la rifa al QR:** distingeix la vostra rifa d'altres amb el mateix nom. Deseu-lo per reimprimir la mateixa rifa.
 - **Citar un comentari:** en comentar, podeu autoritzar-nos a citar-lo. És opcional i ve desactivat.
 - **Models de rifa per imprimir:** una pàgina nova amb els 25 dissenys per ocasió; cadascun obre el generador amb el disseny ja triat.
+- **Graella de rifa de 100 números:** un full A4 amb 100 caselles, del 00 al 99 o de l'1 al 100, per escriure a mà el nom de qui es queda cada número. Al final, enllaça amb el sorteig.
 
 ### Millorat
 - **Tutorial i Ajuda unificats** en una sola secció.
@@ -57,7 +58,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Avís de la llicència** al primer pas del generador.
 - **API: capçaleres de límit de peticions** a totes les respostes.
 - **Avís de sessió a punt de caducar**: al pas «Crear», un avís discret adverteix quan falten pocs minuts per caducar per inactivitat, amb un botó per continuar sense perdre la feina.
-- **Pàgina d'inici més completa**: la landing («/») guanya una secció «com funciona» en 3 passos, destacats (sorteig verificable, sèries i colors, 22 idiomes, sense compte ni marca d'aigua), casos d'ús enllaçats a les guies reals (escoles, associacions, clubs, bombers, festes, esglésies) i un resum de les preguntes freqüents, abans de la crida final a crear la rifa.
+- **Pàgina d'inici més completa**: la landing («/») guanya una secció «com funciona» en 3 passos, destacats (sorteig verificable, sèries i colors, 23 idiomes, sense compte ni marca d'aigua), casos d'ús enllaçats a les guies reals (escoles, associacions, clubs, bombers, festes, esglésies) i un resum de les preguntes freqüents, abans de la crida final a crear la rifa.
 - **Pàgina d'inici amb imatges**: el full numerat, una vista de l'eina a cada pas i dissenys de la galeria; textos més curts, el límit de 30.000 números ben explicat i un botó final que es veu bé. Les imatges apareixen en la llengua triada (també les butlletes d'exemple i la imatge que es veu en compartir l'enllaç), i hi ha un espai per compartir a les xarxes socials i deixar un comentari.
 - **Sense Microsoft Clarity**: el lloc deixa d'utilitzar aquesta eina d'anàlisi de visites, que desava galetes de tercers.
 - **Codi públic del sorteig**: les guies, l'ajuda i les preguntes freqüents recomanen ara l'aleatorietat pública de drand en lloc de la loteria.
@@ -84,6 +85,12 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **El sorteig explicat:** la pàgina diu com sortejar, per què es pot comprovar el resultat i com deixar fora les butlletes no venudes.
 - **Eines connectades:** des de la llista de preus, el cartell, el calendari i la calculadora s'arriba al generador, i la calculadora hi porta la quantitat de butlletes.
 - **Barra del navegador:** al mòbil, agafa el color del tema triat.
+- **«Modelo» en lloc de «template»:** en la versió portuguesa, el fitxer del Canva té ara el mateix nom a totes les pàgines.
+- **Missatges d'error:** diuen què cal fer després, amb els noms dels botons del Canva en la seva llengua.
+- **Pàgina d'inici, «Quant a» i preguntes freqüents:** totes diuen 23 llengües i expliquen millor què passa amb la seva plantilla.
+- **Full de control de vendes:** el nom de la rifa i les capçaleres es llegeixen en rus, grec, polonès, txec, xinès, japonès i coreà.
+- **Calculadora:** per sobre del límit de números per petició, diu en quantes peticions cal dividir i prepara la primera.
+- **Resultats de cerca:** les descripcions de les pàgines són més completes en diverses llengües.
 
 ### Corregit
 - **Butlletes de la galeria en la llengua triada**: «Nº», «Nom:», «Tel.:» i el text d'exemple sortien sempre en portuguès. Les lletres «Đ», «Ď» i «ď» ja no surten com un quadrat. Les miniatures del selector de dissenys també canvien amb la llengua.
@@ -117,6 +124,13 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Còpies de seguretat:** en el canvi d'any també se substitueixen al cap de 8 setmanes.
 - **Tutorial:** tots els temes queden a la pàgina, així que la cerca del navegador els troba.
 - **Vídeos:** els que es veien en blanc abans de reproduir-se tenen ara una imatge de portada.
+- **Singular i plural:** amb una sola rifa es llegeix «1 número» i «1 pàgina», i la mida dels fitxers fa servir la coma o el punt de la seva llengua.
+- **Diners a la calculadora:** a Portugal s'escriu «1500,00 €», i el benefici mostra el percentatge que ha entrat als comptes.
+- **Calendari d'activitats:** comença el dia d'avui allà on és, i «Afegeix un dia» ja no repeteix dies.
+- **Títol del cartell:** es llegeix amb qualssevol colors que triï.
+- **Enllaços i codis:** quan no es pot desar o obrir, el missatge ho diu així, i un enllaç que no és d'un disseny ja no dona un error inesperat a l'editor.
+- **Sense JavaScript:** l'avís surt en la llengua de la pàgina, i també hi ha els enllaços a les Condicions, la Privadesa i el registre de canvis.
+- **Política de privadesa:** diu que el nom donat a un desat també queda al servidor quan demana un codi.
 
 ## 3.104.0 — 2026-12-04
 
