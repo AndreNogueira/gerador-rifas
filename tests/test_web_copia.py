@@ -348,3 +348,30 @@ def test_postgres_os_codigos_e_as_partilhas_voltam_numa_base_vazia_e_os_expirado
     info, chave = chaves.levantar(pedido.segredo)
     assert info.quota == 500 and chaves.autenticar(chave) is not None
     limpar()
+
+
+@pytest.mark.skipif(not URL_PG, reason="sem TEST_DATABASE_URL")
+def test_postgres_juntar_duas_vezes_nao_repete_a_auditoria():
+    """A `auditoria` não tem chave: cada `--juntar` voltava a pôr todas as linhas (#435)."""
+    import psycopg
+    from web.auditoria import Auditoria
+    from web.opiniao import Comentarios
+
+    with psycopg.connect(URL_PG, autocommit=True) as lig:
+        for t in copia.TABELAS:
+            lig.execute(f"DROP TABLE IF EXISTS {t}")
+    a = Auditoria(url_bd=URL_PG)
+    for ts_, acao in ((1_800_000_000, "entrou"), (1_800_000_060, "comentarios_lidos"), (1_800_000_060, "comentarios_lidos")):        # a mesma ação duas vezes no mesmo segundo
+        a.registar(acao, "admin", "", ts_)
+    Comentarios(url_bd=URL_PG).criar("Um comentário", False, "Rui", "PT")
+    dados = copia.descomprimir(copia.comprimir(copia.exportar(URL_PG)))
+    for _ in range(2):
+        r = copia.restaurar(URL_PG, dados, forcar=True)
+        assert (r["auditoria"], r["comentarios"], a.total()) == (0, 0, 3)
+    with psycopg.connect(URL_PG, autocommit=True) as lig:
+        lig.execute("DELETE FROM auditoria WHERE acao = 'comentarios_lidos'")
+    a.registar("objetivo", "admin", "sessoes: 30", 1_800_000_120)                                              # uma linha que a cópia não tem fica
+    assert copia.restaurar(URL_PG, dados, forcar=True)["auditoria"] == 2 and a.total() == 4                       # só voltam as que faltam, com as repetidas
+    with psycopg.connect(URL_PG) as lig:                                                                          # as outras tabelas da cópia têm chave: o `ON CONFLICT` chega
+        com_chave = {n for (n,) in lig.execute("SELECT c.relname FROM pg_index i JOIN pg_class c ON c.oid = i.indrelid WHERE i.indisunique")}
+    assert set(copia.TABELAS) - com_chave == set(copia.SEM_CHAVE)

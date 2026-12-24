@@ -25,6 +25,7 @@ import logging
 import re
 import time
 import urllib.request
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
@@ -48,6 +49,7 @@ PRAZOS = {                                                   # tabela -> (a colu
     "partilhas": ("usado", partilhas.DIAS),
     "api_pedidos": ("criado", chaves_api.DIAS_PEDIDO),
 }
+SEM_CHAVE = ("auditoria",)                                    # sem chave primária nem única: o `ON CONFLICT` nunca encontra conflito e as repetidas contam-se à mão (`_que_faltam`)
 POSICOES = 8
 ESPERA_APOS_FALHA_S = 3600.0
 
@@ -136,12 +138,24 @@ def _garantir_tabelas(url_bd: str) -> None:
     partilhas.Partilhas(url_bd).criadas_por_dia(int(time.time()))
 
 
+def _que_faltam(lig, nome: str, colunas: str, linhas: list[list]) -> list[list]:
+    """As `linhas` que a tabela ainda não tem. Conta as repetidas: duas ações iguais no mesmo segundo são duas linhas verdadeiras e ficam duas."""
+    ja_la = Counter(lig.execute(f"SELECT {colunas} FROM {nome}").fetchall())  # noqa: S608 - `nome` esta em TABELAS e as colunas passaram por `_NOME`
+    faltam = []
+    for linha in linhas:
+        if ja_la[tuple(linha)] > 0:
+            ja_la[tuple(linha)] -= 1
+        else:
+            faltam.append(linha)
+    return faltam
+
+
 _NOME = re.compile(r"[a-z_][a-z0-9_]{0,62}")
 
 
 def restaurar(url_bd: str, dados: dict, forcar: bool = False, agora: float | None = None) -> dict[str, int | None]:
     """Põe as linhas da cópia na base `url_bd`. Por omissão só preenche tabelas VAZIAS (não duplica nem mistura com dados que já lá estão): uma tabela com linhas fica
-    como está (`None` no resultado); `forcar` junta as linhas que faltam (`ON CONFLICT DO NOTHING`). O que entretanto passou do
+    como está (`None` no resultado); `forcar` junta as linhas que faltam (`ON CONFLICT DO NOTHING`; na `auditoria`, que não tem chave, `_que_faltam`). O que entretanto passou do
     prazo (`PRAZOS`) não volta. Devolve quantas linhas entraram por tabela."""
     import psycopg
 
@@ -161,7 +175,8 @@ def restaurar(url_bd: str, dados: dict, forcar: bool = False, agora: float | Non
                 continue
             cols = ", ".join(t["colunas"])
             marcas = ", ".join(["%s"] * len(t["colunas"]))
-            entraram[nome] = sum(lig.execute(f"INSERT INTO {nome} ({cols}) VALUES ({marcas}) ON CONFLICT DO NOTHING", linha).rowcount for linha in validas[nome])  # noqa: S608
+            linhas = _que_faltam(lig, nome, cols, validas[nome]) if nome in SEM_CHAVE else validas[nome]
+            entraram[nome] = sum(lig.execute(f"INSERT INTO {nome} ({cols}) VALUES ({marcas}) ON CONFLICT DO NOTHING", linha).rowcount for linha in linhas)  # noqa: S608
         lig.commit()
     return entraram
 
