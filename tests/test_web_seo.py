@@ -132,7 +132,7 @@ def test_a_pagina_inicial_tem_dados_estruturados_validos(publico):
     site = grafo["WebSite"]
     assert site["url"] == f"{URL}/" and "potentialAction" not in site
     assert site["@id"] == f"{URL}/#website" and site["publisher"] == {"@id": f"{URL}/#organizacao"}
-    for caminho in ("/sorteio", "/editor", "/termos", "/privacidade", "/contacto", "/changelog"):
+    for caminho in ("/sorteio", "/editor", "/termos", "/privacidade", "/contacto"):
         assert "ld+json" not in publico.get(caminho).text
     for caminho in ("/tutorial", "/video", "/sobre"):                        # so BreadcrumbList + WebPage (issue #219) e os dois nos
         h = publico.get(caminho).text                                        # que a WebPage refere (issue #323): sem outros tipos
@@ -677,6 +677,72 @@ def test_cada_ferramenta_recebe_pelo_menos_tres_ligacoes_no_html_servido():
             destino = f'<a href="{seo.caminho_na_lingua(caminho, lg)}">'
             ligam = [c for c, h in corpos.items() if c != caminho and destino in h]
             assert len(ligam) >= 3, (lg, caminho, ligam)
+
+
+def _ligacoes_internas_de_entrada() -> dict[str, set[str]]:
+    """{caminho do sitemap: os outros caminhos do sitemap que ligam para ele}, sem um pedido por página (gera o HTML diretamente)."""
+    mapa = ElementTree.fromstring(seo.sitemap(URL))
+    paginas = {loc.text.removeprefix(URL) or "/" for loc in mapa.iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")}
+    entradas: dict[str, set[str]] = {caminho: set() for caminho in paginas}
+    for caminho in paginas:
+        lg, resto = seo.separar_lingua(caminho.lstrip("/"))
+        pagina = seo.ROTAS["/" + resto]
+        for destino in re.findall(r'<a href="([^"#?]+)', seo.renderizar(INDEX, pagina, URL, lg)):
+            if destino != caminho and destino in entradas:
+                entradas[destino].add(caminho)
+    return entradas
+
+
+@pytest.mark.parametrize("email", ["ola@exemplo.pt", ""])
+def test_todas_as_paginas_do_sitemap_tem_ligacoes_de_entrada(monkeypatch, email):
+    monkeypatch.setenv("CONTACTO_EMAIL", email)
+    entradas = _ligacoes_internas_de_entrada()
+    assert [c for c, origens in entradas.items() if not origens] == []
+    for lg in i18n.LINGUAS:
+        for caminho in ("/termos", "/privacidade", "/changelog") + (("/contacto",) if email else ()):
+            destino = seo.caminho_na_lingua(caminho, lg)
+            na_lingua = [o for o in entradas[destino] if seo.separar_lingua(o.lstrip("/"))[0] == lg]
+            assert len(na_lingua) >= 2, (destino, na_lingua)
+        h = seo.renderizar(INDEX, seo.ROTAS["/criar"], URL, lg)
+        rodape = h.split('<div class="seo-estatico">')[1].split("</main>")[1]
+        assert f'<nav aria-label="{html.escape(i18n.traduzir("web_rodape_info", lg))}">' in rodape
+        assert (f'href="{seo.caminho_na_lingua("/contacto", lg)}"' in h) is bool(email)
+
+
+def _json_lds(h: str) -> dict[str, dict]:
+    blocos = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h)]
+    return {no["@type"]: no for bloco in blocos for no in bloco.get("@graph", [bloco])}
+
+
+def _texto_visivel(fragmento: str) -> str:
+    return html.unescape(re.sub(r"<[^>]+>", "", fragmento))
+
+
+@pytest.mark.parametrize("lg", list(i18n.LINGUAS))
+def test_o_glossario_e_o_changelog_tem_dados_estruturados_iguais_ao_que_se_ve(lg):
+    h = seo.renderizar(INDEX, seo.ROTAS["/glossario-de-rifas"], URL, lg)
+    lds = _json_lds(h)
+    termos = lds["DefinedTermSet"]["hasDefinedTerm"]
+    assert all(t["@type"] == "DefinedTerm" for t in termos) and len(termos) >= 5
+    visiveis = [(_texto_visivel(t), _texto_visivel(d)) for t, d in re.findall(r"<dt>(.*?)</dt><dd>(.*?)</dd>", h)]
+    assert [(t["name"], t["description"]) for t in termos] == visiveis
+    assert lds["DefinedTermSet"]["name"] == _texto_visivel(re.search(r"<h1>(.*?)</h1>", h)[1])
+    assert [p["name"] for p in lds["BreadcrumbList"]["itemListElement"]][-1] == lds["DefinedTermSet"]["name"]
+    assert "Article" not in lds
+
+    h = seo.renderizar(INDEX, seo.ROTAS["/changelog"], URL, lg)
+    lds = _json_lds(h)
+    ultima = changelog.entradas(lg)[0].data
+    assert lds["WebPage"]["dateModified"] == ultima and ultima in _texto_visivel(h.split("<main>")[1])
+    assert lds["BreadcrumbList"]["itemListElement"][-1]["item"] == URL + seo.caminho_na_lingua("/changelog", lg)
+    assert "Article" not in lds
+
+
+@pytest.mark.parametrize("lg", [lg for lg in i18n.LINGUAS if lg not in ("zh", "ja", "ko")])
+def test_as_descricoes_tem_entre_100_e_160_caracteres(lg):
+    """#416: abaixo de 100 o motor de pesquisa desperdiça o espaço. Em chinês, japonês e coreano menos caracteres dizem o mesmo
+    (ficam com o mínimo de `test_titulos_e_descricoes_cabem_no_resultado_de_pesquisa`, em `test_web_seo_linguas.py`)."""
+    assert {c: len(p.descricao(lg)) for c, p in seo.ROTAS.items() if not 100 <= len(p.descricao(lg)) <= 160} == {}
 
 
 def test_o_texto_de_um_passo_e_escapado_antes_de_levar_ligacoes():
