@@ -673,6 +673,21 @@ def test_limite_de_pedidos_pesados_por_ip(cliente, monkeypatch):
     assert r.status_code == 429 and r.json()["tipo"] == "aviso"
 
 
+def test_passar_o_limite_por_minuto_nao_fala_de_geracoes_mas_o_servidor_ocupado_sim(cliente, motor, monkeypatch):
+    """#391: o 429 do limite e o 503 do motor ocupado tinham a mesma mensagem."""
+    from core import i18n
+    s = _pronta(cliente)
+    assert motor.reservar("outra")                                                       # alguem esta a gerar
+    try:
+        ocupado = cliente.post(f"/api/sessoes/{s}/previa", json=_campos(), headers={"X-Lingua": "pt"})
+    finally:
+        motor.geracao = None
+    assert ocupado.status_code == 503 and ocupado.json()["detail"] == i18n.TEXTOS["pt"]["web_ocupado"] == "Já há uma geração em curso. Tente de novo daqui a pouco."
+    monkeypatch.setenv("RATE_LEVES_POR_MIN", "1")
+    limite = cliente.post(f"/api/sessoes/{s}/calcular", json=_campos(), headers={"X-Lingua": "pt"})
+    assert limite.status_code == 429 and limite.json() == {"detail": "Fez muitos pedidos seguidos. Espere um minuto e tente de novo.", "tipo": "aviso"}
+
+
 def test_limite_de_pedidos_leves_por_ip(cliente, monkeypatch):
     monkeypatch.setenv("RATE_LEVES_POR_MIN", "4")
     codigos = [cliente.post("/api/sessoes").status_code for _ in range(6)]

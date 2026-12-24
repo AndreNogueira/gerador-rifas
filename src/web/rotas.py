@@ -121,7 +121,7 @@ def _rate_limiter(categoria: str, maximo):
     def verificar(request: Request, serv: Servico = Depends(service)) -> None:
         if not serv.limitador.permitir(_ip(request), categoria, maximo()):
             serv.metricas.evento("limite", categoria)
-            raise ErroApi(429, i18n.traduzir("web_ocupado", language(request)), "aviso")
+            raise ErroApi(429, i18n.traduzir("web_muitos_pedidos", language(request)), "aviso")
     return verificar
 
 

@@ -78,6 +78,7 @@ T.update({
     'web_descarregar': '다운로드',
     'web_demasiado_grande': '파일이 제한({mb} MB)보다 큽니다.',
     'web_ocupado': '이미 생성 중입니다. 잠시 후 다시 시도하세요.',
+    'web_muitos_pedidos': '짧은 시간에 요청이 너무 많았습니다. 1분 후 다시 시도하세요.',
     'web_voltar': '뒤로',
     'web_ficheiros_gerados': '생성된 PDF',
     'web_nova_janela': '새 창에서 열기',

@@ -76,6 +76,7 @@ T.update({
     'web_descarregar': '下载',
     'web_demasiado_grande': '文件超过大小限制（{mb} MB）。',
     'web_ocupado': '已有生成任务在进行，请稍后再试。',
+    'web_muitos_pedidos': '您连续操作过于频繁，请等待一分钟后再试。',
     'web_voltar': '返回',
     'web_ficheiros_gerados': '已生成的 PDF',
     'web_nova_janela': '在新窗口中打开',
