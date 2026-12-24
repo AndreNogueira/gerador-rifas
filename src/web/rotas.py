@@ -209,11 +209,25 @@ async def _analyze(serv: Servico, pasta: Path, tpl_nome: str, alg_nome: str, lg:
     except Ocupado:
         raise _busy(lg) from None
     except (asyncio.TimeoutError, BrokenProcessPool) as e:
-        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
+        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e, lg)), "erro") from None
 
 
-def _reason(e: BaseException) -> str:
-    return "tempo excedido" if isinstance(e, asyncio.TimeoutError) else "o motor foi interrompido (memória insuficiente?)"
+def _falha_do_motor(e: BaseException, minutos: int) -> tuple:
+    """O motor passou do tempo ou morreu: ("motor", etiqueta das metricas, chave da mensagem, parametros). So para `TimeoutError` e `BrokenProcessPool`."""
+    if isinstance(e, asyncio.TimeoutError):
+        return ("motor", "tempo", "web_motor_tempo", {"n": minutos})
+    return ("motor", "motor", "web_motor_interrompido", {})
+
+
+def _reason(e: BaseException, lg: str) -> str:
+    """Porque falhou um pedido curto ao motor, na lingua do pedido."""
+    _, _, chave, params = _falha_do_motor(e, trabalhos.TEMPO_CURTO_S // 60)
+    return i18n.traduzir(chave, lg, **params)
+
+
+def base_indisponivel(lg: str) -> ErroApi:
+    """A base de dados falhou ao guardar ou abrir uma ligacao ou um codigo (issue #421). A excecao nao se mostra nem se regista: pode trazer o endereco da base."""
+    return ErroApi(503, i18n.traduzir("web_base_indisponivel", lg), "erro")
 
 
 def _cheio(lg: str) -> ErroApi:
@@ -397,7 +411,7 @@ async def _png(serv: Servico, pdf: Path, lg: str) -> FileResponse:
         except Ocupado:
             raise _busy(lg) from None
         except (asyncio.TimeoutError, BrokenProcessPool) as e:
-            raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
+            raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e, lg)), "erro") from None
         if r[0] != "ok":
             _raise_error(r, lg)
         if not pdf.is_file() or pdf.stat().st_mtime_ns != data:      # o PDF mudou enquanto se desenhava: este PNG e do anterior
@@ -531,7 +545,7 @@ async def preview(id_: str, campos: Campos, request: Request, serv: Servico = De
     except Ocupado:
         raise _busy(lg) from None
     except (asyncio.TimeoutError, BrokenProcessPool) as e:
-        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
+        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e, lg)), "erro") from None
     if r[0] != "ok":
         serv.metricas.evento("previa", r[0], v1=(time.perf_counter() - t0) * 1000)
         _raise_error(r, lg)
@@ -552,16 +566,11 @@ def _failure_reason(g: Geracao) -> str:
     """Uma etiqueta CURTA e sem dados do utilizador para a falha de uma geracao (a chave da regra do motor, ou a categoria)."""
     if g.erro is None:
         return ""
-    if g.erro[0] in ("erro", "alg"):
+    if g.erro[0] in ("erro", "alg", "motor"):                # a chave da regra; ou «tempo» / «motor» (`_falha_do_motor`)
         return str(g.erro[1])
     if len(g.erro) > 2:                                      # uma excecao inesperada: so a classe (o `id` e para o utilizador)
         return str(g.erro[2])[:30]
-    texto = str(g.erro[1])
-    if texto.startswith("tempo excedido"):
-        return "tempo"
-    if "motor foi interrompido" in texto:
-        return "motor"
-    return texto.split(":", 1)[0][:30]
+    return "outro"
 
 
 async def _generation(serv: Servico, s: SessaoEstado, pasta: Path, args: tuple) -> None:
@@ -571,11 +580,9 @@ async def _generation(serv: Servico, s: SessaoEstado, pasta: Path, args: tuple) 
         await _internal_generation(serv, s, pasta, args)
     finally:
         g = s.gerar
-        numeros = max(0, args[5] - args[4] + 1)
-        # args[6] (tr.por_ficheiro) e None no modo "unico" (core/pedido.py): tratar como "unico" diretamente, em vez
-        # de comparar None >= numeros (TypeError, issue #201 — o evento nunca era gravado nesse modo).
+        numeros, varios = trabalhos.tamanho_do_pedido(*args)
         serv.metricas.evento("geracao", g.estado, _failure_reason(g),
-                             "unico" if args[6] is None or args[6] >= numeros else "varios",
+                             "varios" if varios else "unico",
                              v1=time.perf_counter() - t0, v2=numeros, v3=g.total or 0)
 
 
@@ -604,7 +611,7 @@ async def _internal_generation(serv: Servico, s: SessaoEstado, pasta: Path, args
         if g.estado == "a_cancelar":                         # o processo foi morto de proposito para cancelar (`_force_cancel`)
             g.estado = "cancelado"
         else:
-            g.estado, g.erro = "falhou", ("exc", _reason(e) + f" ({config.tempo_maximo_geracao_min()} min)" if isinstance(e, asyncio.TimeoutError) else _reason(e))
+            g.estado, g.erro = "falhou", _falha_do_motor(e, config.tempo_maximo_geracao_min())
     except Exception as e:  # noqa: BLE001 - nunca um traceback para o utilizador
         falha = trabalhos._erro(e)
         g.estado, g.erro = "falhou", falha[:3]

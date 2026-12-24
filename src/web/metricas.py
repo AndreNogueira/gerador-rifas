@@ -762,7 +762,7 @@ class Metricas:
         def painel(*args, **kwargs) -> None:
             paineis.append(novo_painel(*args, **kwargs))
 
-        eventos = agrupado(("previa", "template", "algarismos", "geracao", "descarga", "logotipo", "galeria", "editor", "verificacao", "precario", "precario_moeda", "vales", "precario_partilha", "precario_etiquetas", "etiquetas_numeradas", "calendario",
+        eventos = agrupado(("previa", "template", "algarismos", "geracao", "descarga", "logotipo", "galeria", "editor", "verificacao", "precario", "precario_moeda", "vales", "precario_partilha", "precario_etiquetas", "etiquetas_numeradas", "calendario", "cartaz", "cartela",
                             "limite", "api_geracao", "erro_http", "motor_reiniciado", "arranque", "admin", "robo_nome", "ecra", "comentario", "problema", "origem", "desempenho", "csp_violacao", "funil"), "a")
         humanos = agrupado(("pagina",), "CASE WHEN c = 'robo' THEN 'Robôs' ELSE 'Pessoas' END")
         rotas = agrupado(("pagina",), "a", "AND c <> 'robo'")
@@ -831,6 +831,8 @@ class Metricas:
         painel(f, "etiquetas_numeradas", "Etiquetas numeradas", por_chave(eventos, "etiquetas_numeradas", topo=6),
                "Etiquetas numeradas usadas («Usar estas etiquetas»), por formato (65x35…, «livre» ou «proprio» se veio do editor). Só o formato: nunca títulos nem textos.")
         painel(f, "calendario", "Calendários de atividades", por_chave(eventos, "calendario", topo=4), "Calendários de atividades descarregados (PDF), por disposição (lista ou grelha). Só a disposição, o formato e a classe do número de atividades: nunca nomes, locais nem horas.")
+        painel(f, "cartaz", "Cartazes", por_chave(eventos, "cartaz", topo=6), "Cartazes descarregados (PDF ou imagem), por desenho. Só o desenho, o formato e se havia QR, logótipo ou fundo próprio: nunca títulos, datas, locais nem ligações.")
+        painel(f, "cartela", "Cartelas de 100 números", por_chave(eventos, "cartela", topo=2), "Cartelas de 100 números descarregadas (PDF), por numeração (0-99 ou 1-100). Só o intervalo: nunca textos nem preços.")
         nomes_editor = {"usar": "Usado", "partilhar": "Partilhado"}
         painel(f, "editor", "Editor de templates", por_chave(eventos, "editor", topo=5, nome=lambda k: nomes_editor.get(k, k or "?")), "Desenhos do editor usados para gerar e desenhos partilhados por ligação.")
         painel(f, "logotipo", "Logótipo", ok_erro("logotipo"), "Logótipos enviados e quantos foram recusados (tipo ou tamanho).")

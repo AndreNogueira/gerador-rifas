@@ -142,10 +142,11 @@ def test_passado_o_prazo_a_ligacao_deixa_de_existir_e_cada_acesso_renova(com_bd)
     assert com_bd.get(f"/api/editor/partilha/{id_}").status_code == 404
 
 
-def test_o_guardado_que_o_editor_ja_nao_aceita_nunca_sai(com_bd):
-    com_bd.mem.linhas["lixo12345678"] = [json.dumps({"largura": 9999, "altura": 152, "fundo": "#fff", "elementos": []}), com_bd.mem.agora]
-    r = com_bd.get("/api/editor/partilha/lixo12345678")                              # de.dict recusa: nunca devolve um desenho que o editor recusaria (500, com o id do pedido)
-    assert r.status_code == 500 and "9999" not in r.text and r.json()["id"] == r.headers["x-request-id"]
+@pytest.mark.parametrize("dados", [json.dumps({"largura": 9999, "altura": 152, "fundo": "#fff", "elementos": []}), "{isto nao e JSON", "[]"])
+def test_o_guardado_que_o_editor_ja_nao_aceita_nunca_sai_e_da_404(com_bd, dados):
+    com_bd.mem.linhas["lixo12345678"] = [dados, com_bd.mem.agora]
+    r = com_bd.get("/api/editor/partilha/lixo12345678", headers={"X-Lingua": "en"})     # nunca devolve um desenho que o editor recusaria, nem conta como erro 5xx (#422)
+    assert r.status_code == 404 and "9999" not in r.text and "no longer exists" in r.json()["detail"]
 
 
 def test_nada_sobre_quem_partilha_fica_guardado_nem_nas_metricas(com_bd):
@@ -261,6 +262,13 @@ def test_um_precario_que_nao_presta_nao_se_guarda_e_o_de_outra_coisa_nao_abre(co
     assert com_bd.get("/api/precario/partilha/naoexiste12", headers={"X-Lingua": "en"}).json()["detail"].startswith("This link")
 
 
+def test_a_ligacao_de_um_precario_nao_abre_no_editor(com_bd):
+    p = com_bd.post("/api/precario/partilhar", json=PRECARIO).json()["id"]
+    r = com_bd.get(f"/api/editor/partilha/{p}", headers={"X-Lingua": "en"})
+    assert r.status_code == 404 and "no longer exists" in r.json()["detail"]              # o mesmo armazenamento, outra coisa: 404 e nunca 500 (#422)
+    assert com_bd.get(f"/api/precario/partilha/{p}").status_code == 200
+
+
 def test_partilhar_um_precario_prepara_se_fora_do_ciclo_do_servidor(com_bd, monkeypatch):
     import asyncio
 
@@ -286,3 +294,17 @@ def test_o_metrico_da_partilha_do_precario_so_conta(com_bd):
     serv.metricas.descarregar(tudo=True)
     assert serv.metricas._consultar("SELECT tipo, a, b, c FROM eventos WHERE tipo='precario_partilha'") == [("precario_partilha", "criar", "", "")]
     assert "Festa da escola" not in str(serv.metricas._consultar("SELECT * FROM eventos"))
+
+
+# ------------------------------------------------------------------ a base de dados em baixo (#421)
+@pytest.mark.parametrize("lg", ["pt", "en", "ja", "uk"])
+def test_com_a_base_em_baixo_nenhuma_resposta_fala_do_motor(com_bd, monkeypatch, lg):
+    def falha(*_a):
+        raise RuntimeError("connection to server at base.exemplo.invalid failed")
+
+    monkeypatch.setattr(com_bd.mem, "guardar", falha)
+    monkeypatch.setattr(com_bd.mem, "obter", falha)
+    h = {"X-Lingua": lg}
+    respostas = [com_bd.post("/api/editor/partilhar", json=desenho(), headers=h), com_bd.get("/api/editor/partilha/abcdefgh12", headers=h),
+                 com_bd.post("/api/precario/partilhar", json=PRECARIO, headers=h), com_bd.get("/api/precario/partilha/abcdefgh12", headers=h)]
+    assert [(r.status_code, r.json()["detail"]) for r in respostas] == [(503, i18n.traduzir("web_base_indisponivel", lg))] * 4

@@ -385,6 +385,10 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_bug_passos: "Como repetir o problema (opcional)",
     web_bug_tecnica: "Juntar informação técnica (versão, língua, navegador e ecrã)",
     web_servidor_cheio: "O site está cheio de momento. Tente de novo daqui a uns minutos.",
+    web_base_indisponivel:
+      "Neste momento não é possível guardar nem abrir ligações e códigos. Tente de novo daqui a pouco.",
+    web_motor_interrompido: "o motor foi interrompido (memória insuficiente?)",
+    web_motor_tempo: "tempo excedido ({n} min)",
     web_bug_aviso:
       "O que escrever fica público na Internet (GitHub), visível para qualquer pessoa. Não escreva dados pessoais nem palavras-passe; o seu endereço IP não é enviado.",
     web_bug_abrir: "Abrir",
