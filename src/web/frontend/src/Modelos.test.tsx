@@ -31,6 +31,7 @@ describe("modelos de rifa (#313)", () => {
   });
 
   it("`/criar?galeria=natal` abre a galeria com o Natal escolhido", async () => {
+    HTMLElement.prototype.scrollIntoView = vi.fn(); // o jsdom não a tem
     abrir("/criar?galeria=natal");
     const galeria = await screen.findByTestId("galeria");
     expect(galeria).toHaveAttribute("open");
