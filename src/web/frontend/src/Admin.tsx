@@ -29,6 +29,7 @@ import {
   Rosca,
 } from "./graficos";
 import { Icone } from "./icones";
+import { useTentarDeNovo } from "./rede";
 
 /*
  * O painel de administração (`/admin`). Só existe se o servidor tiver `ADMIN_TOKEN`; sem sessão pede a palavra-passe.
@@ -247,9 +248,12 @@ export function Admin() {
     }
   }, [intervalo]);
 
+  // sem o 1.º pedido não há painel: mostra a falha e volta a tentar (sozinho ou no botão)
+  const [tentativa, tentarDeNovo] = useTentarDeNovo(fase === "a_ver" && falha !== "");
+  // biome-ignore lint/correctness/useExhaustiveDependencies: cada tentativa repete o pedido
   useEffect(() => {
     void carregarEstado();
-  }, [carregarEstado]);
+  }, [carregarEstado, tentativa]);
 
   useEffect(() => {
     if (fase !== "dentro") return;
@@ -268,7 +272,18 @@ export function Admin() {
     return (
       <div className="pagina admin">
         <h1>Painel</h1>
-        <p aria-busy="true">…</p>
+        {falha ? (
+          <div className="botoes">
+            <p role="alert" className="cor-aviso">
+              {falha}
+            </p>
+            <button type="button" onClick={tentarDeNovo}>
+              Tentar de novo
+            </button>
+          </div>
+        ) : (
+          <p aria-busy="true">…</p>
+        )}
       </div>
     );
   if (fase === "entrar")

@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AdminComentarios } from "./AdminComentarios";
@@ -172,5 +172,28 @@ describe("os comentários no painel do dono", () => {
     expect(screen.queryByTestId("admin-comentario-esconder")).toBeNull();
     expect(screen.queryByTestId("admin-comentarios-todos-lidos")).toBeNull();
     expect(screen.getByTestId("admin-comentarios-resumo")).toHaveTextContent("1 por ler");
+  });
+
+  it("uma resposta atrasada de outro filtro não substitui a lista do filtro escolhido", async () => {
+    const servidor = globalThis.fetch;
+    let soltar = () => {};
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (entrada: RequestInfo | URL, init?: RequestInit) => {
+        const resposta = servidor(entrada, init);
+        if (String(entrada).endsWith("estado=novo"))
+          await new Promise<void>((r) => {
+            soltar = r;
+          });
+        return resposta;
+      }),
+    );
+    render(<AdminComentarios leitura={false} aoSairDaSessao={() => {}} />);
+    await screen.findByTestId("admin-tabela-comentarios");
+    await userEvent.click(screen.getByTestId("admin-comentarios-filtro-novo"));
+    await userEvent.click(screen.getByTestId("admin-comentarios-filtro-favorito"));
+    await screen.findByText("Nenhum comentário neste estado.");
+    await act(async () => soltar());
+    expect(screen.getByText("Nenhum comentário neste estado.")).toBeInTheDocument();
   });
 });

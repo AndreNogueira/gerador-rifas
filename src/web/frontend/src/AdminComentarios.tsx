@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { nomePais } from "./AdminEvolucao";
 import {
   adminApi,
@@ -50,15 +50,24 @@ export function AdminComentarios({
   const [filtro, setFiltro] = useState<EstadoComentario | "">("");
   const [falha, setFalha] = useState("");
 
+  const ultimo = useRef(0);
+
   const carregar = useCallback(async () => {
+    const pedido = ++ultimo.current;
     try {
-      setDados(await adminApi.comentarios(filtro));
+      const d = await adminApi.comentarios(filtro);
+      if (pedido !== ultimo.current) return; // resposta de um filtro que já não é o escolhido
+      setDados(d);
       setFalha("");
     } catch (e) {
+      if (pedido !== ultimo.current) return;
       if (e instanceof NaoAutenticado) aoSairDaSessao();
       else setFalha("Não foi possível carregar os comentários.");
     }
   }, [aoSairDaSessao, filtro]);
+  // depois de uma ação recarrega o filtro escolhido agora, não o de quando se carregou no botão
+  const recarregar = useRef(carregar);
+  recarregar.current = carregar;
 
   useEffect(() => {
     void carregar();
@@ -69,7 +78,7 @@ export function AdminComentarios({
   async function agir(tarefa: () => Promise<unknown>, erro: string) {
     try {
       await tarefa();
-      await carregar();
+      await recarregar.current();
     } catch (e) {
       if (e instanceof NaoAutenticado) aoSairDaSessao();
       else setFalha(e instanceof ErroEntrada ? e.message : erro);

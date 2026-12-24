@@ -190,6 +190,7 @@ interface Pedido {
 let pedidos: Pedido[];
 let autenticado: boolean;
 const palavraCerta = "palavra-certa-123";
+vi.mock("./dialogos", () => ({ useDialogos: () => ({ confirmar: async () => true }) }));
 
 function json(corpo: unknown, estado = 200) {
   return Promise.resolve(
@@ -410,6 +411,22 @@ describe("painel de administração", () => {
     );
     await waitFor(() => expect(vezes("/api/admin/estado")).toBeGreaterThan(1));
     expect(vezes("/api/admin/objetivos")).toBe(1);
+  });
+
+  it("se o 1.º pedido falhar mostra a falha, e «Tentar de novo» abre o painel", async () => {
+    const servidor = globalThis.fetch;
+    let falhar = true;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((entrada: RequestInfo | URL, init?: RequestInit) =>
+        falhar ? json({}, 500) : servidor(entrada, init),
+      ),
+    );
+    render(<Admin />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Não foi possível atualizar");
+    falhar = false;
+    await userEvent.click(screen.getByRole("button", { name: "Tentar de novo" }));
+    expect(await screen.findByTestId("admin-token")).toBeInTheDocument();
   });
 
   it("sair volta ao ecrã de entrada", async () => {
