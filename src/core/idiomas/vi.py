@@ -612,6 +612,7 @@ T = {
     "web_calc_lucro_total": "Lợi nhuận nếu bán hết",
     "web_calc_equilibrio": "Số vé để trang trải chi phí",
     "web_calc_criar": "Tạo {n} vé đánh số",
+    "web_calc_dividir": "Mỗi yêu cầu tối đa {max} số. Với {total} vé, hãy chia thành nhiều yêu cầu ({pedidos}); nút này chuẩn bị yêu cầu đầu tiên, từ 1 đến {max}.",
     "web_calc_lucro_percentagem": "Lợi nhuận khi bán {pct}%",
     "web_calc_aviso_prejuizo": "Dù bán hết, các số này vẫn lỗ: hãy tăng giá, bán nhiều vé hơn hoặc giảm chi phí.",
     "web_calc_como": "Mọi phép tính diễn ra ngay trên trình duyệt của bạn: không số liệu nào được gửi lên máy chủ.",

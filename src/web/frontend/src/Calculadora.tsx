@@ -1,8 +1,10 @@
-import { useId, useState } from "react";
+import { useEffect, useId, useState } from "react";
+import { api } from "./api";
 import { localeDe, useI18n } from "./i18n";
 import { Icone } from "./icones";
 import { Back } from "./paginas";
 import { reconciliar } from "./reconciliacao";
+import { useTentarDeNovo } from "./rede";
 import {
   type CamposCalculadora,
   calcular,
@@ -120,6 +122,29 @@ export function Calculadora() {
   const campo = { lingua, formatar };
   const quantos = lerInteiro(c.nBilhetes) ?? 0;
 
+  // o limite de números por pedido é do servidor (`MAX_NUMEROS`): sem o saber, não se oferece um pedido que o gerador podia recusar
+  const [maximo, setMaximo] = useState(0);
+  const [semMaximo, setSemMaximo] = useState(false);
+  const [tentativa] = useTentarDeNovo(semMaximo);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: `tentativa` só serve para pedir de novo
+  useEffect(() => {
+    let ativo = true;
+    api
+      .publico()
+      .then((p) => {
+        if (!ativo) return;
+        setMaximo(p.max_numeros);
+        setSemMaximo(false);
+      })
+      .catch(() => ativo && setSemMaximo(true));
+    return () => {
+      ativo = false;
+    };
+  }, [tentativa]);
+  const noPedido = Math.min(quantos, maximo);
+  const numero = new Intl.NumberFormat(localeDe(lingua));
+  const idDividir = useId();
+
   return (
     <div className="pagina">
       <section className="cartao calculadora">
@@ -202,7 +227,9 @@ export function Calculadora() {
             </div>
             <div>
               <dt>
-                {t("web_calc_lucro_percentagem", { pct: c.percentagem.trim().replace(/\s*%$/, "") || "100" })}
+                {t("web_calc_lucro_percentagem", {
+                  pct: lerPercentagem(c.percentagem) === null ? "—" : r.percentagem,
+                })}
               </dt>
               <dd data-testid="calc-lucro-percentagem" data-valor={ilegivel ? "" : r.lucroPercentagem}>
                 {ilegivel ? "—" : formatar(r.lucroPercentagem)}
@@ -216,15 +243,25 @@ export function Calculadora() {
           )}
         </div>
         {/* a quantidade escrita segue para o gerador (`ate`, como em «Copiar ligação»): carrega-se a página, que é quando a ligação se lê */}
-        {quantos > 0 && (
+        {noPedido > 0 && (
           <p>
             <a
               className="botao"
-              href={comPrefixo(`/criar?de=1&ate=${quantos}`, lingua)}
+              href={comPrefixo(`/criar?de=1&ate=${noPedido}`, lingua)}
+              aria-describedby={quantos > maximo ? idDividir : undefined}
               data-testid="calc-criar"
             >
-              {t("web_calc_criar", { n: quantos })}
+              {t("web_calc_criar", { n: noPedido })}
             </a>
+          </p>
+        )}
+        {noPedido > 0 && quantos > maximo && (
+          <p id={idDividir} className="cor-aviso" data-testid="calc-dividir">
+            {t("web_calc_dividir", {
+              max: numero.format(maximo),
+              total: numero.format(quantos),
+              pedidos: Math.ceil(quantos / maximo),
+            })}
           </p>
         )}
         <p className="suave">{t("web_calc_como")}</p>

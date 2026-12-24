@@ -62,6 +62,7 @@ function Application() {
     partilha_editor: false,
     problemas: false,
     responsavel: "",
+    max_numeros: 0,
   });
   const caminho = useLocalizacao().split("?")[0] ?? "/";
   const { sessao } = useSessao();

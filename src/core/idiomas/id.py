@@ -612,6 +612,7 @@ T = {
     "web_calc_lucro_total": "Keuntungan jika terjual habis",
     "web_calc_equilibrio": "Tiket untuk menutup biaya",
     "web_calc_criar": "Buat {n} tiket bernomor",
+    "web_calc_dividir": "Setiap permintaan memuat paling banyak {max} nomor. Untuk {total} tiket, bagi menjadi beberapa permintaan ({pedidos}); tombol ini menyiapkan yang pertama, dari 1 sampai {max}.",
     "web_calc_lucro_percentagem": "Keuntungan jika {pct}% terjual",
     "web_calc_aviso_prejuizo": "Meski terjual habis, angka ini merugi: naikkan harga, jual lebih banyak tiket, atau kurangi biaya.",
     "web_calc_como": "Semuanya dihitung di peramban Anda: tidak satu pun angka ini dikirim ke server.",
