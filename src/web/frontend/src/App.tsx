@@ -62,6 +62,7 @@ function Application() {
     partilha_editor: false,
     problemas: false,
     responsavel: "",
+    max_numeros: 0,
   });
   const caminho = useLocalizacao().split("?")[0] ?? "/";
   const { sessao } = useSessao();
@@ -153,7 +154,7 @@ function Application() {
             ) : caminho === "/editor" ? (
               <Editor partilha={publico.partilha_editor} />
             ) : caminho === "/calculadora-de-rifa" ? (
-              <Calculadora />
+              <Calculadora maximo={publico.max_numeros} />
             ) : caminho === "/calendario-de-atividades" ? (
               <CalendarioAtividades />
             ) : caminho === "/cartaz" ? (

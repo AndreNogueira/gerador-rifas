@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { type AtividadeCalendario, api, type PedidoCalendario, type PrecarioCatalogo } from "./api";
 import {
+  diaNovo,
   inicial,
   MAX_ATIVIDADES,
   MAX_DIA,
@@ -13,8 +14,10 @@ import {
   nomesDaSemana,
   rascunhoValido,
   removerDia,
+  semanaCheia,
   sobreposicoes,
 } from "./atividades";
+import { dataDeHoje } from "./dataSorteio";
 import { guardarBlob, useUmPedidoPorBotao } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { useI18n } from "./i18n";
@@ -24,7 +27,6 @@ import { SeletorData } from "./SeletorData";
 
 const CHAVE = "rifas.calendario"; // o rascunho fica só neste browser (nunca no servidor)
 const ATRASO_MS = 400;
-const hoje = () => new Date().toISOString().slice(0, 10);
 
 /**
  * O calendário de atividades (`/calendario-de-atividades`, bloco B7): os dias (uma semana tipo ou dias com data), as atividades (cada uma escrita uma só vez,
@@ -54,6 +56,7 @@ export function CalendarioAtividades() {
   const contador = useRef(0);
   const semana = useMemo(() => nomesDaSemana(lingua), [lingua]);
   const comDatas = p.dias.some((d) => d.data);
+  const cheia = semanaCheia(p);
   const avisos = sobreposicoes(p);
   const chave = JSON.stringify(p);
 
@@ -112,23 +115,7 @@ export function CalendarioAtividades() {
   const mudarAtividade = (i: number, m: Partial<AtividadeCalendario>) =>
     setP((x) => ({ ...x, atividades: x.atividades.map((a, k) => (k === i ? { ...a, ...m } : a)) }));
 
-  const acrescentarDia = () =>
-    setP((x) => {
-      const ultimo = x.dias[x.dias.length - 1];
-      const usados = new Set(x.dias.map((d) => d.semana));
-      const livre = [0, 1, 2, 3, 4, 5, 6].find((s) => !usados.has(s)) ?? 0;
-      const novo = comDatas
-        ? {
-            semana: 0,
-            titulo: "",
-            conta: true,
-            data: ultimo?.data
-              ? new Date(Date.parse(`${ultimo.data}T00:00:00Z`) + 86_400_000).toISOString().slice(0, 10)
-              : hoje(),
-          }
-        : { semana: livre, data: "", titulo: "", conta: true };
-      return { ...x, dias: [...x.dias, novo] };
-    });
+  const acrescentarDia = () => setP((x) => ({ ...x, dias: [...x.dias, diaNovo(x, dataDeHoje())] }));
 
   const acrescentarAtividade = () =>
     setP((x) => ({
@@ -178,7 +165,7 @@ export function CalendarioAtividades() {
                   name="calendario-tipo"
                   data-testid="calendario-semana-tipo"
                   checked={!comDatas}
-                  onChange={() => setP((x) => mudarTipoDeDias(x, false, hoje()))}
+                  onChange={() => setP((x) => mudarTipoDeDias(x, false, dataDeHoje()))}
                 />
                 {t("web_calendario_semana_tipo")}
               </label>
@@ -188,7 +175,7 @@ export function CalendarioAtividades() {
                   name="calendario-tipo"
                   data-testid="calendario-com-datas"
                   checked={comDatas}
-                  onChange={() => setP((x) => mudarTipoDeDias(x, true, hoje()))}
+                  onChange={() => setP((x) => mudarTipoDeDias(x, true, dataDeHoje()))}
                 />
                 {t("web_calendario_com_datas")}
               </label>
@@ -254,11 +241,17 @@ export function CalendarioAtividades() {
               type="button"
               className="botao secundario"
               data-testid="calendario-mais-dia"
-              disabled={p.dias.length >= MAX_DIAS}
+              disabled={p.dias.length >= MAX_DIAS || cheia}
+              aria-describedby={cheia ? "calendario-semana-cheia" : undefined}
               onClick={acrescentarDia}
             >
               {t("web_calendario_mais_dia")}
             </button>
+            {cheia && (
+              <p id="calendario-semana-cheia" className="suave" data-testid="calendario-semana-cheia">
+                {t("web_calendario_semana_cheia")}
+              </p>
+            )}
             {!comDatas && (
               <label className="precario-caixa">
                 <input

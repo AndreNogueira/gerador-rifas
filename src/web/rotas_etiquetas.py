@@ -54,6 +54,13 @@ async def preview(pedido: PedidoNumeradas, serv: Servico = Depends(service), lg:
                     headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "X-Por-Folha": str(int(r[2]))})
 
 
+def _build_files(d: dict, lg: str) -> tuple[str, int, bytes, bytes]:
+    with i18n.com_lingua(lg):
+        codigo, desenho = etiquetas.numeradas_de_dict(d)
+        return (codigo, etiquetas.por_folha(desenho.largura, desenho.altura), etiquetas.criar_template_numerada(desenho),
+                etiquetas.criar_algarismos_numerada())
+
+
 @router.post("/sessoes/{id_}/etiquetas", response_model=Sessao, dependencies=[Depends(heavy)])
 async def use(id_: str, pedido: PedidoNumeradas, serv: Servico = Depends(service), lg: str = Depends(language)) -> Sessao:
     """«Usar estas etiquetas»: o template da etiqueta e os algarismos passam a ser os da sessão (como se tivessem sido carregados)."""
@@ -61,12 +68,9 @@ async def use(id_: str, pedido: PedidoNumeradas, serv: Servico = Depends(service
     if s.a_correr:
         raise _busy(lg)
     try:
-        with i18n.com_lingua(lg):
-            codigo, desenho = etiquetas.numeradas_de_dict(pedido.pedido())
-            template = etiquetas.criar_template_numerada(desenho)
-            algarismos = etiquetas.criar_algarismos_numerada()
+        codigo, por_folha, template, algarismos = await asyncio.to_thread(_build_files, pedido.pedido(), lg)
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
     await trocar_ficheiros(serv, s, lg, Novo(template, f"etiquetas-{codigo}.pdf"), Novo(algarismos, f"etiquetas-{codigo}-algarismos.pdf"))
-    serv.metricas.evento("etiquetas_numeradas", codigo, v1=float(etiquetas.por_folha(desenho.largura, desenho.altura)))
+    serv.metricas.evento("etiquetas_numeradas", codigo, v1=float(por_folha))
     return vista(s, lg, pasta)
