@@ -471,7 +471,8 @@ SEM_PAINEL = {
 def _tipos_gravados() -> set[str]:
     """Os tipos de todos os `….evento("tipo", …)` de `src/web`, lidos do codigo."""
     tipos = set()
-    for f in sorted(Path(metricas.__file__).parent.rglob("*.py")):
+    raiz = Path(metricas.__file__).parent
+    for f in sorted(x for pasta in raiz.iterdir() if pasta.name != "frontend" for x in ([pasta] if pasta.suffix == ".py" else pasta.rglob("*.py"))):     # sem o node_modules
         for no in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
             if isinstance(no, ast.Call) and isinstance(no.func, ast.Attribute) and no.func.attr == "evento":
                 tipo = no.args[0] if no.args else None
