@@ -1,5 +1,5 @@
 import { useId, useState } from "react";
-import { useI18n } from "./i18n";
+import { localeDe, useI18n } from "./i18n";
 import { Icone } from "./icones";
 import { Back } from "./paginas";
 import { reconciliar } from "./reconciliacao";
@@ -102,7 +102,7 @@ export function Calculadora() {
   const mudar = (k: keyof CamposCalculadora, v: string) => setC((x) => ({ ...x, [k]: v }));
   const r = calcular(c, lingua);
   const ilegivel = camposIlegiveis(c, lingua).length > 0;
-  const dinheiro = new Intl.NumberFormat(lingua, { style: "currency", currency: moeda });
+  const dinheiro = new Intl.NumberFormat(localeDe(lingua), { style: "currency", currency: moeda });
   const formatar = (centimos: number) => dinheiro.format(centimos / 100);
 
   const [precoBilhete, setPrecoBilhete] = useState("");
