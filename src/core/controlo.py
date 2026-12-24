@@ -96,8 +96,8 @@ def _titulo_que_cabe(nome: str, titulo: str, letra) -> tuple[list, float]:
 
     def largura(n):                                                         # a 1 pt
         return sum(stringWidth(t, f, 1000) for t, f in pecas(n)) / 1000
-    nome = nome[:_TITULO_MAX]
-    cortado = nome
+    cortado = nome[:_TITULO_MAX].rstrip()
+    nome = cortado + "…" if len(nome) > _TITULO_MAX else nome
     while cortado and largura(nome) * _TITULO_MINIMO > _LARGURA_TITULO:
         cortado = cortado[:-1].rstrip()
         nome = cortado + "…" if cortado else ""

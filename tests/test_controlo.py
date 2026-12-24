@@ -165,3 +165,10 @@ def test_a_letra_entra_uma_so_vez_e_so_com_os_carateres_usados():
 def test_uma_folha_so_com_letras_ocidentais_continua_sem_letras_embebidas():
     pdf, _ = _folha("Rifa de São João", "pt")
     assert b"FontFile" not in pdf and len(pdf) < 5000
+
+
+def test_um_nome_maior_do_que_o_maximo_acaba_em_reticencias():
+    """Cortado a meio sem nada, parecia outro nome (#425)."""
+    pdf = controlo.folha_de_controlo("Controlo de vendas", ["0001"], ("Número", "Nome", "Contacto", "Pago"), "Rifa " + "ab " * 40)
+    texto = PdfReader(io.BytesIO(pdf)).pages[0].extract_text()
+    assert "ab…: Controlo de vendas" in texto
