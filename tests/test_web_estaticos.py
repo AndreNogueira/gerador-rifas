@@ -93,7 +93,7 @@ def test_o_dist_real_tem_um_js_principal_um_css_sem_mapas_e_so_as_partes_conheci
     principais = [n for n in todos if n.startswith("index-")]
     assert len(principais) == 1 and len(list(assets.glob("*.css"))) == 1
     # o principal, as 8 paginas a parte e, so quando o Vite decide separa-los, os pedacos partilhados (jsx-runtime, i18n,
-    # rolldown-runtime, e os que duas ou mais partes partilham entre si: Galeria, SeletorData, descarga, RascunhoAnterior -- issue #225): nunca outra coisa
+    # rolldown-runtime, e os que duas ou mais partes partilham entre si: Galeria, SeletorData, descarga, RascunhoAnterior, rentabilidade -- issue #225): nunca outra coisa
     assert {n.split("-")[0] for n in todos} <= {
         "index",
         "Admin",
@@ -113,6 +113,7 @@ def test_o_dist_real_tem_um_js_principal_um_css_sem_mapas_e_so_as_partes_conheci
         "SeletorData",
         "descarga",
         "RascunhoAnterior",
+        "rentabilidade",
     }
     assert {
         "index",
