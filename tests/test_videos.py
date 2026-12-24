@@ -5,15 +5,17 @@ from pathlib import Path
 import pytest
 
 RAIZ = Path(__file__).resolve().parents[1]
+SCRIPT = RAIZ / "scripts" / "videos_para_mp4.py"
 
 
 def _conversor():
-    spec = importlib.util.spec_from_file_location("videos_para_mp4", RAIZ / "scripts" / "videos_para_mp4.py")
+    spec = importlib.util.spec_from_file_location("videos_para_mp4", SCRIPT)
     modulo = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(modulo)
     return modulo
 
 
+@pytest.mark.skipif(not SCRIPT.exists(), reason="a imagem de testes não leva os scripts")
 def test_corte_avanca_ate_a_pagina_estar_desenhada():
     conversor = _conversor()
     branco, desenhado = bytes([255]) * 64, bytes([255, 20]) * 32
