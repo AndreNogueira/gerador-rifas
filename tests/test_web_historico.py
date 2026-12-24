@@ -47,6 +47,72 @@ def test_a_base_em_baixo_nao_grava_zeros_falsos(tmp_path):
     assert historico.gravar_pendentes(h, m, None, LISBOA, ts(2026, 11, 19, 1)) == 0 and h.total() == 0
 
 
+class TabelaDaApi:
+    """`Chaves.uso_por_dia` e `Partilhas.criadas_por_dia`: falham as primeiras `falhas` vezes."""
+    def __init__(self, falhas):
+        self.falhas, self.chamadas = falhas, 0
+
+    def _ler(self, linhas):
+        self.chamadas += 1
+        if self.falhas > 0:
+            self.falhas -= 1
+            raise RuntimeError("a base nao respondeu")
+        return linhas
+
+    def uso_por_dia(self, desde):
+        return self._ler([((date(2026, 11, 18) - date(1970, 1, 1)).days, 700, 3, 1)])
+
+    def criadas_por_dia(self, desde, desvio_s=0):
+        return self._ler([((date(2026, 11, 18) - date(1970, 1, 1)).days, 4)])
+
+
+@pytest.mark.parametrize("em_baixo", ["chaves", "partilhas"])
+def test_um_dia_a_que_faltam_numeros_nao_se_grava_e_corrige_se_a_seguir(tmp_path, em_baixo, caplog):
+    """Uma falha às 00:10 deixava o dia sem `api_numeros` para sempre (#454)."""
+    from types import SimpleNamespace
+
+    from web import admin
+
+    m, h = preparar(tmp_path)
+    tabelas = {"chaves": TabelaDaApi(0), "partilhas": TabelaDaApi(0)} | {em_baixo: TabelaDaApi(1)}
+    extras = admin.paineis_de_outras_tabelas(SimpleNamespace(**tabelas), exigir=True)
+    assert historico.gravar_pendentes(h, m, extras, LISBOA, ts(2026, 11, 19, 0, 10)) == 0 and h.total() == 0
+    outro = HistoricoDiario(caminho=tmp_path / "h.sqlite3")                                         # mesmo depois de reiniciar
+    assert historico.gravar_pendentes(outro, m, extras, LISBOA, ts(2026, 11, 19, 0, 15)) == 9
+    dia = dict(outro.ler("2026-11-18", "2026-11-18"))["2026-11-18"]
+    assert dia["api_numeros"] == {"Números": 700} and dia["partilhas"] == {"Criados": 4}
+    assert "RuntimeError" in caplog.text and "nao respondeu" not in caplog.text                       # só a classe
+
+
+def test_uma_falha_que_nao_passa_nao_mantem_a_base_acordada(tmp_path):
+    from types import SimpleNamespace
+
+    from web import admin
+
+    m, h = preparar(tmp_path)
+    chaves = TabelaDaApi(10**6)
+    extras = admin.paineis_de_outras_tabelas(SimpleNamespace(chaves=chaves, partilhas=None), exigir=True)
+    for ronda in range(23 * 12):                                                                    # um dia de rondas de 5 em 5 minutos
+        historico.gravar_pendentes(h, m, extras, LISBOA, ts(2026, 11, 19, 0, 10) + ronda * 300)
+    assert chaves.chamadas <= 27 and h.total() == 0 and h.feito_ate == ""
+
+
+def test_uma_consulta_sem_resposta_a_meio_tambem_conta(tmp_path):
+    """As primeiras consultas ainda na pausa de uma falha e as últimas já com resposta: `erro_bd` acaba em falso, mas o dia tinha zeros falsos."""
+    m, h = preparar(tmp_path)
+    original, vezes = m._consultar, []
+
+    def consultar(*a, **k):
+        vezes.append(1)
+        if len(vezes) == 1:
+            m.sem_resposta += 1
+            return []
+        return original(*a, **k)
+    m._consultar = consultar
+    assert historico.gravar_pendentes(h, m, None, LISBOA, ts(2026, 11, 19, 1)) == 0 and m.erro_bd is False and h.total() == 0
+    assert historico.gravar_pendentes(h, m, None, LISBOA, ts(2026, 11, 19, 1, 5)) == 9
+
+
 def test_regravar_um_dia_substitui_o_resumo(tmp_path):
     _, h = preparar(tmp_path)
     h.gravar("2026-11-18", {"sessoes": {"Sessões": 1}}, 1)

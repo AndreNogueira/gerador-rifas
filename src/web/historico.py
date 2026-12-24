@@ -10,6 +10,7 @@ o desvio horário de ontem (um dia de mudança de hora fica uma hora desfasado).
 from __future__ import annotations
 
 import json
+import logging
 import time
 from datetime import date, datetime, timedelta
 from datetime import time as hora_do_dia
@@ -19,11 +20,21 @@ from .bd_simples import BaseSql
 from .metricas import _CONCLUIDAS, DIAS_MAXIMOS, RAZOES, juntar_resumos, novo_painel, razao
 from .relatorio import DEPOIS_DAS, janela_do_dia
 
+log = logging.getLogger("rifas.historico")
+
 DIAS_HISTORICO_MAX = 730                     # dois anos
+ESPERA_REPETIR_S = 300.0                     # depois de uma falha, a dobrar de cada vez…
+ESPERA_MAXIMA_S = 3600.0                     # …até aqui: uma falha que não passa não pode manter o Neon acordado
+
+
+class DadosEmFalta(Exception):
+    """A base não respondeu a alguma das consultas do dia."""
 
 
 class HistoricoDiario(BaseSql):
     feito_ate = ""                       # o último dia («aaaa-mm-dd») já tratado, em memória: depois disso as rondas de 5 minutos nem tocam na base (o Neon pode adormecer)
+    falhas = 0                           # quantas vezes seguidas não se conseguiu gravar o dia
+    proxima_tentativa = 0.0
     ESQUEMA = ("CREATE TABLE IF NOT EXISTS historico_diario(dia TEXT PRIMARY KEY, dados TEXT NOT NULL, criado BIGINT NOT NULL)",)
 
     def gravar(self, dia: str, dados: dict, agora: float) -> None:
@@ -91,22 +102,36 @@ def _inicio_do_dia(dia: date, fuso: ZoneInfo) -> int:
 
 
 def gravar_pendentes(historico, metricas, extras, fuso: ZoneInfo, agora: float | None = None) -> int:
-    """Depois das 00:05 grava o dia de ontem (e, na 1.ª vez, os dias que ainda estão na base). Devolve quantos dias gravou."""
+    """Depois das 00:05 grava o dia de ontem (e, na 1.ª vez, os dias que ainda estão na base). Devolve quantos dias gravou. Se a base falhar, nenhum dia fica gravado com
+    números a menos: volta-se a tentar daí a 5 minutos, depois 10, 20… até 1 hora (os eventos ficam 90 dias na base: não se perde nada)."""
     agora = time.time() if agora is None else agora
     local = datetime.fromtimestamp(agora, fuso)
     if historico is None or local.time() < DEPOIS_DAS:
         return 0
     ontem = local.date() - timedelta(days=1)
-    if historico.feito_ate == ontem.isoformat():
-        return 0                                                   # já tratado: nenhuma consulta até à meia-noite seguinte
+    if historico.feito_ate == ontem.isoformat() or agora < historico.proxima_tentativa:
+        return 0                                                   # já tratado (ou falhou há pouco): nenhuma consulta
+    try:
+        n = _gravar_ate(historico, metricas, extras, fuso, ontem, agora)
+    except Exception as e:  # noqa: BLE001 - só a classe: a mensagem pode ter o endereço da base
+        historico.falhas += 1
+        historico.proxima_tentativa = agora + min(ESPERA_MAXIMA_S, ESPERA_REPETIR_S * 2 ** min(historico.falhas - 1, 10))
+        log.warning("historico: o dia %s ficou por gravar (%s)", ontem.isoformat(), type(e).__name__)
+        return 0
+    historico.falhas = 0
+    historico.feito_ate = ontem.isoformat()                        # (um dia anterior ao 1.º registo não tem nada para gravar: também é «tratado»)
+    return n
+
+
+def _gravar_ate(historico, metricas, extras, fuso: ZoneInfo, ontem: date, agora: float) -> int:
     existentes = historico.dias((ontem - timedelta(days=DIAS_MAXIMOS)).isoformat(), ontem.isoformat())
     if ontem.isoformat() in existentes:
-        historico.feito_ate = ontem.isoformat()
         return 0
     desvio, _, fim = janela_do_dia(ontem, fuso)
+    antes = metricas.sem_resposta
     ev = metricas.evolucao(DIAS_MAXIMOS, desvio, extras, fim)
-    if getattr(metricas, "erro_bd", False):
-        return 0                                                   # a base em baixo daria zeros falsos: tenta-se daqui a 5 minutos
+    if metricas.erro_bd or metricas.sem_resposta != antes:
+        raise DadosEmFalta                                         # uma consulta sem resposta daria zeros falsos
     n = 0
     for i, dia in enumerate(ev["dias_lista"]):
         if dia in existentes or _inicio_do_dia(date.fromisoformat(dia), fuso) < ev["dados_desde"]:      # antes do 1.º registo está vazio por não haver dados
@@ -114,7 +139,6 @@ def gravar_pendentes(historico, metricas, extras, fuso: ZoneInfo, agora: float |
         historico.gravar(dia, resumo_do_dia(ev, i), agora)
         n += 1
     _completar_tamanhos(historico, ev, agora)
-    historico.feito_ate = ontem.isoformat()                        # (um dia anterior ao 1.º registo não tem nada para gravar: também é «tratado»)
     return n
 
 

@@ -317,7 +317,8 @@ async def _relatorio_diario(servico: Servico, cada_s: float) -> None:
     while True:
         extras = admin.paineis_de_outras_tabelas(servico)
         with contextlib.suppress(Exception):
-            await asyncio.to_thread(historico.gravar_pendentes, servico.historico, servico.metricas, extras, ZoneInfo(config.relatorio_fuso()))
+            await asyncio.to_thread(historico.gravar_pendentes, servico.historico, servico.metricas,
+                                    admin.paineis_de_outras_tabelas(servico, exigir=True), ZoneInfo(config.relatorio_fuso()))
         with contextlib.suppress(Exception):
             await asyncio.to_thread(copia.fazer_se_devido, servico.relatorios, servico.estado_copia)
         with contextlib.suppress(Exception):

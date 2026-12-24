@@ -204,8 +204,9 @@ def dados(intervalo: str = "6h", serv: Servico = Depends(service)) -> dict:
         }
 
 
-def paineis_de_outras_tabelas(serv: Servico):
-    """Os paineis que vem de fora das metricas: o gasto da API publica (por dia UTC, como a quota) e as partilhas do editor (so com Postgres)."""
+def paineis_de_outras_tabelas(serv: Servico, exigir: bool = False):
+    """Os paineis que vem de fora das metricas: o gasto da API publica (por dia UTC, como a quota) e as partilhas do editor (so com Postgres).
+    Uma tabela que falhe fica de fora; com `exigir` o erro passa a quem chama (o historico nao pode gravar um dia a que faltam numeros)."""
     def extras(primeiro: int, dias: int, desvio: int, desde: int) -> list[dict]:
         saida: list[dict] = []
         try:
@@ -218,7 +219,8 @@ def paineis_de_outras_tabelas(serv: Servico):
             saida.append(novo_painel("API e partilhas", "api_lotes", "API pública: lotes e chaves", {"Lotes": lotes, "Chaves usadas": chaves},
                                      "Quantos lotes se pediram à API pública e quantas chaves distintas foram usadas em cada dia (dias UTC).", "linhas", "", "max"))
         except Exception:  # noqa: BLE001 - uma tabela em baixo nao pode estragar o resto da vista
-            pass
+            if exigir:
+                raise
         if serv.partilhas is not None:
             try:
                 criadas = [0.0] * dias
@@ -228,7 +230,8 @@ def paineis_de_outras_tabelas(serv: Servico):
                 saida.append(novo_painel("API e partilhas", "partilhas", "Desenhos partilhados (editor)", {"Criados": criadas},
                                          "Quantos desenhos do editor se partilharam por ligação em cada dia (só contam os que ainda não passaram do prazo de 90 dias sem acessos)."))
             except Exception:  # noqa: BLE001
-                pass
+                if exigir:
+                    raise
         return saida
     return extras
 
@@ -399,7 +402,7 @@ def _estado_alertas(serv: Servico) -> dict:
               {"chave": "geracoes_falhadas", "texto": f"{alertas.LIMITE_GERACOES_FALHADAS} ou mais gerações falhadas em {alertas.JANELA_S // 60} minutos e nenhuma concluída"},
               {"chave": "reinicios", "texto": f"{alertas.LIMITE_REINICIOS} ou mais reinícios do motor em {alertas.JANELA_S // 60} minutos"},
               {"chave": "memoria", "texto": f"memória do contentor acima de {alertas.LIMITE_MEMORIA_MB} MB (limite do Render: 512)"},
-              {"chave": "base_de_dados", "texto": f"a base de dados sem resposta há {alertas.VERIFICACOES_BD} verificações seguidas"},
+              {"chave": "base_de_dados", "texto": f"a base de dados sem resposta há {alertas.VERIFICACOES_BD} verificações seguidas (e já falhou mais do que uma tentativa)"},
               {"chave": "csp_violacoes", "texto": f"{alertas.LIMITE_CSP_VIOLACOES} ou mais violações da CSP em {alertas.JANELA_S // 60} minutos"},
               {"chave": "sessoes_sem_geracao",
                "texto": f"{alertas.LIMITE_SESSOES_SEM_GERACAO} ou mais sessões novas em {alertas.JANELA_SESSOES_S // 60} minutos sem nenhuma geração"}]

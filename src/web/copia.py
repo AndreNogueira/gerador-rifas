@@ -32,6 +32,7 @@ from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from . import chaves_api, config, guardados_codigo, partilhas, s3_simples
+from .bd_simples import ligar
 from .relatorio import DEPOIS_DAS
 
 log = logging.getLogger("rifas.copia")
@@ -53,6 +54,7 @@ PRAZOS = {                                                   # tabela -> (a colu
 SEM_CHAVE = ("auditoria",)                                    # sem chave primária nem única: o `ON CONFLICT` nunca encontra conflito e as repetidas contam-se à mão (`_que_faltam`)
 POSICOES = 8
 ESPERA_APOS_FALHA_S = 3600.0
+PRAZO_SQL_S = 600.0                                          # por comando: ler ou repor uma tabela inteira demora mais do que as consultas do serviço
 RESERVA = "reserva:backup"                                   # uma só linha, que cada semana reaproveita. Não começa por `backup:`: o painel (`ultimo("backup")`) não a vê
 VALIDADE_RESERVA_S = 900                                     # muito mais do que uma cópia demora
 
@@ -93,10 +95,8 @@ def _dentro_do_prazo(nome: str, colunas: list[str], linhas: list[list], agora: f
 
 def exportar(url_bd: str, tabelas: tuple[str, ...] = TABELAS, agora: float | None = None) -> dict:
     """Todas as linhas (dentro do prazo) das `tabelas` que existem: `{versao, criado, tabelas: {nome: {colunas, linhas}}}`. Valores que o JSON não tem viram texto."""
-    import psycopg
-
     saida: dict[str, dict] = {}
-    with psycopg.connect(url_bd, connect_timeout=15) as lig:
+    with ligar(url_bd, PRAZO_SQL_S) as lig:
         for nome in tabelas:
             if lig.execute("SELECT to_regclass(%s)", (f"public.{nome}",)).fetchone()[0] is None:
                 continue                                              # a tabela só existe depois de usada a 1.ª vez
@@ -160,8 +160,6 @@ def restaurar(url_bd: str, dados: dict, forcar: bool = False, agora: float | Non
     """Põe as linhas da cópia na base `url_bd`. Por omissão só preenche tabelas VAZIAS (não duplica nem mistura com dados que já lá estão): uma tabela com linhas fica
     como está (`None` no resultado); `forcar` junta as linhas que faltam (`ON CONFLICT DO NOTHING`; na `auditoria`, que não tem chave, `_que_faltam`). O que entretanto passou do
     prazo (`PRAZOS`) não volta. Devolve quantas linhas entraram por tabela."""
-    import psycopg
-
     for nome, t in dados["tabelas"].items():
         if nome in TABELAS and (not all(_NOME.fullmatch(c) for c in t["colunas"]) or any(len(l) != len(t["colunas"]) for l in t["linhas"])):
             raise ErroCopia("tabela_invalida")                        # um ficheiro estragado ou adulterado não escreve onde quiser
@@ -169,7 +167,7 @@ def restaurar(url_bd: str, dados: dict, forcar: bool = False, agora: float | Non
     validas = {nome: _dentro_do_prazo(nome, t["colunas"], t["linhas"], agora) for nome, t in dados["tabelas"].items() if nome in TABELAS}
     _garantir_tabelas(url_bd)
     entraram: dict[str, int | None] = {}
-    with psycopg.connect(url_bd, connect_timeout=15) as lig:
+    with ligar(url_bd, PRAZO_SQL_S) as lig:
         for nome, t in dados["tabelas"].items():
             if nome not in TABELAS:
                 continue                                              # só as tabelas conhecidas
