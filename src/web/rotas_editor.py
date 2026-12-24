@@ -121,15 +121,20 @@ async def share(pedido: PedidoEditor, request: Request, serv: Servico = Depends(
 
 @router.get("/editor/partilha/{id_}", response_model=DesenhoPartilhado, dependencies=[Depends(light)])
 async def get_shared(id_: str, serv: Servico = Depends(service), lg: str = Depends(language)) -> DesenhoPartilhado:
-    """O desenho partilhado (já validado outra vez, para só sair o que o editor conhece). 404 se o id não existe ou o prazo acabou."""
+    """O desenho partilhado (já validado outra vez, para só sair o que o editor conhece). 404 se o id não existe, o prazo acabou,
+    a partilha é de outra coisa (um preçário) ou o editor já não a aceita."""
+    invalido = ErroApi(404, i18n.traduzir("web_editor_ligacao_invalida", lg), "aviso")
     if serv.partilhas is None or not partilhas.ID.fullmatch(id_):
-        raise ErroApi(404, i18n.traduzir("web_editor_ligacao_invalida", lg), "aviso")
+        raise invalido
     try:
         dados = await asyncio.to_thread(serv.partilhas.obter, id_)
     except Exception as e:  # noqa: BLE001
         raise ErroApi(503, i18n.traduzir("erro_inesperado", lg, erro=_reason(e)), "erro") from None
     if dados is None:
-        raise ErroApi(404, i18n.traduzir("web_editor_ligacao_invalida", lg), "aviso")
-    desenho = json.loads(dados)
-    editor.de_dict(desenho)                                        # nunca devolve algo que o editor recusaria
+        raise invalido
+    try:
+        desenho = json.loads(dados)
+        editor.de_dict(desenho)                                    # nunca devolve algo que o editor recusaria
+    except (ValueError, ErroRifas):
+        raise invalido from None
     return DesenhoPartilhado(desenho=desenho, sem_imagens=True)
