@@ -52,7 +52,7 @@ def resumo_do_pedido(tr: Trabalho, n: int, tem_template: bool) -> tuple:
     Nao chama core.validar (por isso, p.ex., inicio < 0 nao e recusado aqui)."""
     if tr.fim < tr.inicio:
         raise ErroRifas("err_intervalo")
-    por_serie = len(series.numeros(tr.inicio, tr.fim, tr.saltar)) if tr.saltar else tr.fim - tr.inicio + 1
+    por_serie = series.quantos(tr.inicio, tr.fim, tr.saltar)
     if por_serie < 1:
         raise ErroRifas("err_intervalo")                               # os numeros a saltar comem o intervalo todo
     n_series = max(1, len(tr.prefixos))

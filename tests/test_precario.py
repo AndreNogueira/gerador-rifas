@@ -1,4 +1,5 @@
 """O preçário (`core/precario.py`): o PDF sai em todas as línguas e temas, com os preços na moeda certa, o ajuste de letra e de páginas, e recusa o que o PDF não consegue escrever."""
+import base64
 import io
 
 import core
@@ -475,3 +476,30 @@ def test_um_combo_nao_e_um_artigo_e_vai_e_volta_pelo_dicionario_e_pelo_ficheiro_
     for mau in ("agua", [1, 2], ["agua", 3]):
         with pytest.raises(ErroRifas):
             precario.de_dict({"linhas": [{"combo": mau}]})
+
+
+def _png_de(largura, altura) -> bytes:
+    from PIL import Image
+    b = io.BytesIO()
+    Image.new("1", (largura, altura)).save(b, "PNG")
+    return b.getvalue()
+
+
+def test_as_imagens_tem_um_maximo_de_pixeis():
+    for ler, chave in ((precario.foto_de_bytes, "err_editor_imagem"), (precario.logo_de_bytes, "err_logotipo")):
+        assert ler(_png_de(2500, 2500))
+        with pytest.raises(ErroRifas) as e:
+            ler(_png_de(5001, 5001))
+        assert e.value.chave == chave
+    assert precario.logo_de_dados("data:image/png;base64," + base64.b64encode(_png_de(2000, 2000)).decode())       # o que o browser manda
+    with pytest.raises(ErroRifas) as e:                                                                            # em `data:` o tecto e mais baixo
+        precario.logo_de_dados("data:image/png;base64," + base64.b64encode(_png_de(2500, 2500)).decode())
+    assert e.value.chave == "err_logotipo"
+
+
+def test_fotos_a_mais_recusam_se_sem_abrir_nenhuma(monkeypatch):
+    abertas = []
+    monkeypatch.setattr(precario, "foto_de_dados", lambda dados: abertas.append(1) or b"x")
+    with pytest.raises(ErroRifas) as e:
+        precario.de_dict({"linhas": [{"nome": f"A{i}", "foto": "x"} for i in range(precario.MAX_FOTOS + 1)]}, "pt")
+    assert e.value.chave == "err_editor_limite" and not abertas
