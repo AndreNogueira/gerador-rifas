@@ -41,6 +41,13 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Ile losów mieści się na kartce A4:** przewodnik o liczbie losów ma tabelę z kilkoma rozmiarami.
 - **Canva i Word:** najczęstsze pytania wyjaśniają, jak ponumerować losy zrobione w tych programach.
 - **Edytor na telefonie:** lista pozwala wybrać dowolny element losu, bez trafiania w niego palcem na rysunku.
+- **Mniejsze losy:** w galerii wybierz 5, 8 lub 10 losów na arkuszu A4 i od razu zobacz, ile arkuszy zużyjesz.
+- **Cena i zezwolenie na losie:** dwa opcjonalne pola we wzorach z galerii. Numer zezwolenia drukuje się małą czcionką.
+- **Ile uzbierasz:** wpisz cenę jednego losu i zobacz wynik, jeśli sprzedasz wszystkie.
+- **Zacznij od wzoru:** na stronie głównej dotknij wzoru, aby otworzyć generator z już wybranym wzorem.
+- **Identyfikator loterii w kodzie QR:** odróżnia Twoją loterię od innych o tej samej nazwie. Zachowaj go, aby wydrukować ponownie tę samą loterię.
+- **Cytowanie komentarza:** komentując, możesz pozwolić nam go zacytować. To opcjonalne i domyślnie wyłączone.
+- **Wzory losów do druku:** nowa strona z 25 wzorami według okazji; każdy otwiera generator z już wybranym wzorem.
 
 ### Ulepszono
 - **Samouczek i Pomoc połączone** w jedną sekcję.
@@ -53,7 +60,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Pełniejsza strona główna**: landing ("/") zyskuje sekcję „jak to działa” w 3 krokach, wyróżnione cechy (losowanie z możliwością weryfikacji, serie i kolory, 22 języki, bez konta i znaku wodnego), przypadki użycia połączone z prawdziwymi przewodnikami (szkoły, stowarzyszenia, kluby, straż pożarna, imprezy, kościoły) oraz skrót najczęstszych pytań, przed ostatecznym wezwaniem do utworzenia loterii.
 - **Strona główna z obrazami**: numerowany arkusz, widok narzędzia przy każdym kroku i wzory z galerii; krótsze teksty, poprawnie podany limit 30 000 numerów i dobrze widoczny przycisk na końcu. Obrazy pojawiają się w wybranym języku (także przykładowe losy i obraz widoczny przy udostępnianiu linku), a na stronie można udostępnić ją w mediach społecznościowych i zostawić komentarz.
 - **Bez Microsoft Clarity**: strona nie używa już tego narzędzia do analizy wizyt, które zapisywało pliki cookie innych firm.
-- **Ziarno losowania**: poradniki, pomoc i FAQ polecają teraz publiczną losowość drand zamiast loterii.
+- **Publiczny kod losowania**: poradniki, pomoc i FAQ polecają teraz publiczną losowość drand zamiast loterii.
 - **Strony pojawiają się szybciej:** nagłówek widać w mniej niż sekundę, nawet przy wolnej sieci, a strony nie przeskakują podczas ładowania.
 - **Zainstalowana aplikacja:** otwiera się od razu w generatorze, w wybranym języku, i działa bez sieci już po pierwszej wizycie.
 - **Menu „Twórz” widoczne na laptopach:** w nagłówku język to teraz globus z kodem.
@@ -68,6 +75,15 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Udostępnianie:** przycisk w nagłówku wysyła stronę, na której jesteś, a linki otwierają się w Twoim języku.
 - **Przewodniki połączone z narzędziami:** kroki prowadzą do losowania, edytora, kalkulatora i pozostałych stron.
 - **Zezwolenie w Portugalii:** najczęstsze pytania mówią, że wnioskuje się o nie w urzędzie gminy (câmara municipal), z linkiem do przepisu.
+- **Błędy przy polu:** w „Utwórz” wyjaśnienie pojawia się pod tym, co trzeba poprawić, a „Generuj PDF” bez nazwy prowadzi prosto do pola.
+- **Wynik na widoku:** postęp i gotowe pliki są tuż pod „Generuj PDF”, a ekran przewija się do nich.
+- **Druk we właściwym rozmiarze:** przy pobieraniu przypominamy, aby wybrać „Rozmiar rzeczywisty” lub 100%.
+- **Karta zamówienia dla drukarni:** informuje, że numeracja jest już w pliku PDF, i ma miejsce na perforację i bloczki.
+- **Polityka prywatności:** mówi, jak długo przechowuje się każdą rzecz, co zostaje w kopiach zapasowych i kiedy losowanie łączy się z usługą zewnętrzną.
+- **Błędy w Twojej przeglądarce:** serwis dowiaduje się o błędzie strony tylko z trzech kodów, bez niczego, co Cię identyfikuje.
+- **Losowanie wyjaśnione:** strona mówi, jak losować, dlaczego wynik można sprawdzić i jak pominąć niesprzedane losy.
+- **Połączone narzędzia:** z cennika, plakatu, kalendarza i kalkulatora przechodzi się do generatora, a kalkulator przenosi liczbę losów.
+- **Pasek przeglądarki:** na telefonie przyjmuje kolor wybranego motywu.
 
 ### Naprawione
 - **Losy z galerii w wybranym języku**: „Nr”, „Imię:”, „Tel.:” i tekst przykładowy były zawsze po portugalsku. Litery „Đ”, „Ď” i „ď” nie drukują się już jako kwadrat. Miniatury w wyborze wzorów też zmieniają się wraz z językiem.
@@ -94,6 +110,13 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Edytor w innych językach:** początkowy szablon pojawia się w języku strony.
 - **Rozwiązany przykład:** przewodnik mówi, że przypadek jest wymyślony, a rachunki się zgadzają.
 - **Strony pomocnicze:** dziennik zmian zwija starsze wersje, „Kontakt” zawsze wskazuje działający sposób, a „Nie znaleziono strony” prowadzi do strony głównej i przewodników.
+- **Numer wśród innych słów:** jeśli przykładowy numer jest w tym samym polu tekstowym co inne słowa, zostają one na miejscu, a numer nie drukuje się już na nich.
+- **Cyfry przy gotowym wzorze:** kto korzysta z galerii, nie widzi ich już jako wymaganych.
+- **Teksty z „0001”:** galeria wyjaśnia, co zmienić, gdy tekst można pomylić z numerem losu.
+- **Karta zamówienia dla drukarni:** nie mówi już „tylko czarny”, gdy losy są kolorowe, i jest czytelna po rosyjsku, grecku, chińsku, japońsku i koreańsku.
+- **Kopie zapasowe:** na przełomie roku również są zastępowane po 8 tygodniach.
+- **Samouczek:** wszystkie tematy pozostają na stronie, więc wyszukiwarka przeglądarki je znajduje.
+- **Filmy:** te, które przed odtworzeniem były białe, mają teraz obraz okładki.
 
 ## 3.104.0 — 2026-12-04
 

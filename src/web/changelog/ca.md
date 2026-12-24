@@ -41,6 +41,13 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Quantes butlletes caben en un full A4:** la guia sobre la quantitat de butlletes té una taula amb diverses mides.
 - **Canva i Word:** les preguntes freqüents expliquen com numerar butlletes fetes amb aquests programes.
 - **Editor al mòbil:** una llista permet triar qualsevol element de la butlleta, sense haver d'encertar-lo amb el dit sobre el dibuix.
+- **Butlletes més petites:** a la galeria trieu 5, 8 o 10 butlletes per full A4 i vegeu de seguida quants fulls gastareu.
+- **Preu i autorització a la butlleta:** dos camps opcionals als dissenys de la galeria. El número de l'autorització surt en lletra petita.
+- **Quant recaptareu:** escriviu el preu de cada butlleta i vegeu el compte, si les veneu totes.
+- **Començar per un disseny:** a la pàgina d'inici, toqueu un disseny per obrir el generador amb aquest disseny ja triat.
+- **Identificador de la rifa al QR:** distingeix la vostra rifa d'altres amb el mateix nom. Deseu-lo per reimprimir la mateixa rifa.
+- **Citar un comentari:** en comentar, podeu autoritzar-nos a citar-lo. És opcional i ve desactivat.
+- **Models de rifa per imprimir:** una pàgina nova amb els 25 dissenys per ocasió; cadascun obre el generador amb el disseny ja triat.
 
 ### Millorat
 - **Tutorial i Ajuda unificats** en una sola secció.
@@ -53,7 +60,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Pàgina d'inici més completa**: la landing («/») guanya una secció «com funciona» en 3 passos, destacats (sorteig verificable, sèries i colors, 22 idiomes, sense compte ni marca d'aigua), casos d'ús enllaçats a les guies reals (escoles, associacions, clubs, bombers, festes, esglésies) i un resum de les preguntes freqüents, abans de la crida final a crear la rifa.
 - **Pàgina d'inici amb imatges**: el full numerat, una vista de l'eina a cada pas i dissenys de la galeria; textos més curts, el límit de 30.000 números ben explicat i un botó final que es veu bé. Les imatges apareixen en la llengua triada (també les butlletes d'exemple i la imatge que es veu en compartir l'enllaç), i hi ha un espai per compartir a les xarxes socials i deixar un comentari.
 - **Sense Microsoft Clarity**: el lloc deixa d'utilitzar aquesta eina d'anàlisi de visites, que desava galetes de tercers.
-- **Llavor del sorteig**: les guies, l'ajuda i les preguntes freqüents recomanen ara l'aleatorietat pública de drand en lloc de la loteria.
+- **Codi públic del sorteig**: les guies, l'ajuda i les preguntes freqüents recomanen ara l'aleatorietat pública de drand en lloc de la loteria.
 - **Pàgines més ràpides:** la capçalera es veu en menys d'un segon, fins i tot amb una xarxa lenta, i les pàgines ja no salten mentre carreguen.
 - **Aplicació instal·lada:** s'obre directament al generador, en la llengua triada, i funciona sense xarxa just després de la primera visita.
 - **Menú «Crear» a la vista en portàtils:** a la capçalera, la llengua passa a ser un globus amb el codi.
@@ -68,6 +75,15 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Compartir:** el botó de la capçalera envia la pàgina on sou, i els enllaços s'obren en la vostra llengua.
 - **Guies enllaçades amb les eines:** els passos porten al sorteig, a l'editor, a la calculadora i a les altres pàgines.
 - **Autorització a Portugal:** les preguntes freqüents diuen que es demana a l'ajuntament (câmara municipal), amb un enllaç a la norma.
+- **Errors al costat del camp:** a «Crear», l'explicació apareix a sota del que cal corregir, i «Genera els PDF» sense nom porta directament al camp.
+- **Resultat a la vista:** el progrés i els fitxers a punt queden just a sota de «Genera els PDF», i la pantalla us hi porta.
+- **Imprimir a la mida correcta:** en baixar, us recordem que heu de triar «Mida real» o 100 %.
+- **Fitxa de comanda per a la impremta:** diu que la numeració ja ve al PDF i té espai per al trepat i els talonaris.
+- **Política de privadesa:** diu quant de temps es guarda cada cosa, què queda a les còpies de seguretat i quan el sorteig es connecta a un servei extern.
+- **Errors al vostre navegador:** el lloc sap que una pàgina ha fallat només per tres codis, sense res que us identifiqui.
+- **El sorteig explicat:** la pàgina diu com sortejar, per què es pot comprovar el resultat i com deixar fora les butlletes no venudes.
+- **Eines connectades:** des de la llista de preus, el cartell, el calendari i la calculadora s'arriba al generador, i la calculadora hi porta la quantitat de butlletes.
+- **Barra del navegador:** al mòbil, agafa el color del tema triat.
 
 ### Corregit
 - **Butlletes de la galeria en la llengua triada**: «Nº», «Nom:», «Tel.:» i el text d'exemple sortien sempre en portuguès. Les lletres «Đ», «Ď» i «ď» ja no surten com un quadrat. Les miniatures del selector de dissenys també canvien amb la llengua.
@@ -94,6 +110,13 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Editor en altres llengües:** la plantilla inicial apareix en la llengua del lloc.
 - **Exemple resolt:** la guia diu que el cas és inventat i els comptes quadren.
 - **Pàgines de suport:** el registre de canvis plega les versions antigues, «Contacte» indica sempre una via que funciona, i «Pàgina no trobada» porta a l'inici i a les guies.
+- **Número entre altres paraules:** si el número d'exemple és al mateix quadre de text que altres paraules, aquestes es queden al seu lloc i el número ja no surt a sobre.
+- **Dígits amb un disseny ja fet:** qui fa servir la galeria ja no els veu com a obligatoris.
+- **Textos amb «0001»:** la galeria explica què cal canviar quan un text es confon amb el número de la butlleta.
+- **Fitxa de comanda per a la impremta:** ja no diu «només en negre» quan les rifes són en color, i es llegeix en rus, grec, xinès, japonès i coreà.
+- **Còpies de seguretat:** en el canvi d'any també se substitueixen al cap de 8 setmanes.
+- **Tutorial:** tots els temes queden a la pàgina, així que la cerca del navegador els troba.
+- **Vídeos:** els que es veien en blanc abans de reproduir-se tenen ara una imatge de portada.
 
 ## 3.104.0 — 2026-12-04
 

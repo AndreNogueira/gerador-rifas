@@ -41,6 +41,13 @@
 - **Bir A4 sayfaya kaç bilet sığar:** bilet sayısı rehberinde çeşitli boyutları gösteren bir tablo var.
 - **Canva ve Word:** sık sorulan sorular, bu programlarda hazırlanan biletlerin nasıl numaralandırılacağını açıklıyor.
 - **Telefonda düzenleyici:** bir liste, biletin herhangi bir öğesini çizimde parmakla denk getirmeye gerek kalmadan seçer.
+- **Daha küçük biletler:** galeride A4 sayfası başına 5, 8 veya 10 bilet seçin ve kaç sayfa harcayacağınızı hemen görün.
+- **Bilette fiyat ve izin:** galeri tasarımlarında iki isteğe bağlı alan. İzin numarası küçük puntoyla basılır.
+- **Ne kadar toplayacaksınız:** bir biletin fiyatını yazın ve hepsini satarsanız çıkan hesabı görün.
+- **Bir tasarımla başlayın:** ana sayfada bir tasarıma dokunun, oluşturucu o tasarım seçili olarak açılsın.
+- **QR kodunda çekiliş kimliği:** çekilişinizi aynı adlı diğerlerinden ayırır. Aynı çekilişi yeniden basmak için saklayın.
+- **Yorumdan alıntı:** yorum yaparken onu alıntılamamıza izin verebilirsiniz. İsteğe bağlıdır ve varsayılan olarak kapalıdır.
+- **Yazdırılabilir çekiliş bileti şablonları:** 25 tasarımı etkinliklere göre gösteren yeni bir sayfa; her biri oluşturucuyu o tasarım seçili olarak açar.
 
 ### İyileştirildi
 - **Eğitim ve Yardım birleştirildi** tek bir bölümde.
@@ -53,7 +60,7 @@
 - **Daha zengin ana sayfa**: açılış sayfası ("/") 3 adımlı bir "nasıl çalışır" bölümü, öne çıkanlar (doğrulanabilir çekiliş, seriler ve renkler, 22 dil, hesap veya filigran gerektirmez), gerçek kılavuzlara bağlı kullanım senaryoları (okullar, dernekler, kulüpler, itfaiye, partiler, kiliseler) ve sık sorulan sorular özeti kazanıyor; bunlar çekiliş oluşturma çağrısından önce yer alıyor.
 - **Görselli ana sayfa**: numaralı sayfa, her adımda aracın bir görüntüsü ve galeriden tasarımlar; daha kısa metinler, doğru belirtilen 30.000 numara sınırı ve iyi görünen bir son düğme. Görseller seçilen dilde görünür (örnek biletler ve bağlantı paylaşılırken çıkan görsel dahil); sosyal medyada paylaşmak ve yorum bırakmak için de bir alan var.
 - **Microsoft Clarity kaldırıldı**: site, üçüncü taraf çerezleri kaydeden bu ziyaret analizi aracını artık kullanmıyor.
-- **Çekiliş tohumu**: kılavuzlar, yardım ve SSS artık piyango yerine drand'ın herkese açık rastgeleliğini öneriyor.
+- **Herkese açık çekiliş kodu**: kılavuzlar, yardım ve SSS artık piyango yerine drand'ın herkese açık rastgeleliğini öneriyor.
 - **Sayfalar daha hızlı görünüyor:** yavaş ağda bile üst bölüm bir saniyeden kısa sürede görünür ve sayfalar yüklenirken artık zıplamaz.
 - **Yüklü uygulama:** seçilen dilde doğrudan üreticide açılır ve ilk ziyaretten hemen sonra internetsiz çalışır.
 - **"Oluştur" menüsü dizüstünde görünür:** üst bölümde dil, kodu yazan bir küreye dönüştü.
@@ -68,6 +75,15 @@
 - **Paylaşma:** üst bölümdeki düğme bulunduğunuz sayfayı gönderir ve bağlantılar kendi dilinizde açılır.
 - **Araçlara bağlanan rehberler:** adımlar çekilişe, düzenleyiciye, hesaplayıcıya ve diğer sayfalara götürür.
 - **Portekiz'de izin:** sık sorulan sorular, iznin belediyeden (câmara municipal) istendiğini belirtiyor ve mevzuata bağlantı veriyor.
+- **Alanın yanında hatalar:** “Oluştur” bölümünde açıklama düzeltilmesi gereken yerin altında görünür; ad yazılmadan “PDF oluştur” seçilirse doğrudan alana gidilir.
+- **Sonuç gözünüzün önünde:** ilerleme ve hazır dosyalar “PDF oluştur” düğmesinin hemen altında görünür ve ekran sizi oraya götürür.
+- **Doğru boyutta yazdırın:** indirirken “Gerçek boyut” veya %100 seçmenizi hatırlatırız.
+- **Matbaa için sipariş formu:** numaralandırmanın PDF'te zaten bulunduğunu belirtir; perforaj ve koçanlar için yer vardır.
+- **Gizlilik politikası:** her şeyin ne kadar süre saklandığını, yedeklerde nelerin kaldığını ve çekilişin ne zaman harici bir hizmete bağlandığını açıklar.
+- **Tarayıcınızdaki hatalar:** site bir sayfanın hata verdiğini yalnızca üç koddan öğrenir; sizi tanımlayan hiçbir şey yoktur.
+- **Çekiliş açıklaması:** sayfa nasıl çekiliş yapılacağını, sonucun neden doğrulanabildiğini ve satılmayan biletlerin nasıl dışarıda bırakılacağını anlatır.
+- **Birbirine bağlı araçlar:** fiyat listesi, afiş, takvim ve hesap makinesinden oluşturucuya ulaşılır; hesap makinesi bilet sayısını da aktarır.
+- **Tarayıcı çubuğu:** telefonda seçilen temanın rengini alır.
 
 ### Düzeltildi
 - **Galeri biletleri seçilen dilde**: "No", "Ad:", "Tel.:" ve örnek metin hep Portekizce çıkıyordu. "Đ", "Ď" ve "ď" harfleri artık kare olarak basılmıyor. Tasarım seçicideki küçük resimler de dile göre değişir.
@@ -94,6 +110,13 @@
 - **Diğer dillerde düzenleyici:** başlangıç şablonu sitenin dilinde görünüyor.
 - **Çözümlü örnek:** rehber, örneğin kurgu olduğunu söylüyor ve hesaplar doğru.
 - **Destek sayfaları:** değişiklik günlüğü eski sürümleri katlıyor, “İletişim” her zaman çalışan bir yol gösteriyor ve “Sayfa bulunamadı” ana sayfaya ve rehberlere götürüyor.
+- **Başka kelimeler arasındaki numara:** örnek numara başka kelimelerle aynı metin kutusundaysa onlar yerinde kalır ve numara artık üzerlerine basılmaz.
+- **Hazır tasarımda rakamlar:** galeriyi kullananlara artık zorunlu olarak gösterilmez.
+- **“0001” içeren metinler:** bir metin bilet numarasıyla karışıyorsa galeri neyi değiştireceğinizi açıklar.
+- **Matbaa için sipariş formu:** biletler renkliyken artık “sadece siyah” demiyor; Rusça, Yunanca, Çince, Japonca ve Korece okunabiliyor.
+- **Yedekler:** yıl geçişinde de 8 hafta sonra yenileriyle değiştirilir.
+- **Eğitim:** tüm konular sayfada kalır, böylece tarayıcının araması onları bulur.
+- **Videolar:** oynatılmadan önce beyaz görünenlerin artık bir kapak görseli var.
 
 ## 3.104.0 — 2026-12-04
 
