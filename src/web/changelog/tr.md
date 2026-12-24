@@ -20,8 +20,8 @@
 - **Çerez bildirimi**: dil, tema ve kontrast artık çerezlerde saklanıyor, ilk seferde göze batmayan bir bildirimle.
 - **Etkinlik takvimi**: haftanın birkaç gününü, her biri kendi ayarıyla planlamak için yeni araç.
 - **Kendi şablonuyla numaralı etiketler**: boyut ve biçim seçilebilir, otomatik numaralandırma.
-- **Blog**, `/blog` adresinde, 23 dilde, yayınlanan ilk yazıyla.
-- **Parti afişi**: fiyat listesinden A4/A3/A2 boyutunda yeni oluşturucu, etkinlik programıyla.
+- **Blog**: `/blog` adresinde 23 dilde sayfa; yazılar yakında.
+- **Parti afişi**: A4/A3/A2 boyutunda yeni oluşturucu; parti programı, kendi arka plan görseliniz ve bir QR koduyla (örneğin fiyat listesi için).
 - **Çekilen numarayı sesli okutma**: Çekiliş sayfasında bir düğme.
 - **Kazanan kartı**: ödülü, çekilen numarayı ve doğrulama QR kodunu içeren PDF.
 - **Matbaa için sipariş fişi**: parti özelliklerini içeren tek sayfalık PDF.
@@ -32,7 +32,7 @@
 - **API: parti bitiminde callback**, yalnızca periyodik sorgulama yerine.
 - **API: istek penceresi, idempotans anahtarı, ücretsiz doğrulama, parti başına kupon ve etiket**.
 - **API tanıtım sayfası** (`/api-publica`, altbilgide bağlantılı), ne işe yaradığını anlatır ve zaten anahtar istenebilen Swagger belgelerine yönlendirir.
-- **Kayıtlarım**: yeni bir düğme şablonu, rakam dosyasını ve tüm seçenekleri bir ada kaydeder, daha sonra tekrar kullanmak için — her şey yalnızca tarayıcıda kalır, hiçbir zaman sunucuda. Ayrıca seçenekleri (dosyaları değil) başka bir cihaza taşımak için 90 gün geçerli bir kod da istenebilir.
+- **Kayıtlarım**: yeni bir düğme şablonu, rakam dosyasını ve tüm seçenekleri bir ada kaydeder, daha sonra tekrar kullanmak için — her şey tarayıcıda kalır. Sunucu, yalnızca seçenekleri (dosyaları değil) başka bir cihaza taşımak için 90 gün geçerli bir kod isterseniz bu seçenekleri ve adı saklar.
 - **Kimseyi beklemeden API anahtarı:** anahtar isteyen bir kod alır ve onaydan sonra anahtarı yalnızca bir kez kendisi teslim alır. Hesap ya da e-posta gerekmez.
 - **Yazarlı ve tarihli kılavuzlar:** her kılavuz kimin yazdığını ve ne zaman güncellendiğini belirtir.
 - **Sahip paneli:** boyuta göre üretilen çekilişler, ayrı sayılan robotlar ve veritabanı kapalı olsa bile üretim hatalarında uyarı.
@@ -57,7 +57,7 @@
 - **Lisans uyarısı**, oluşturucunun ilk adımında.
 - **API: istek sınırı başlıkları** tüm yanıtlarda.
 - **Oturum süresi dolmak üzere uyarısı**: "Oluştur" adımında, hareketsizlik nedeniyle süre dolmasına birkaç dakika kala göze çarpmayan bir uyarı görünür; çalışmayı kaybetmeden devam etmek için bir düğme sunar.
-- **Daha zengin ana sayfa**: açılış sayfası ("/") 3 adımlı bir "nasıl çalışır" bölümü, öne çıkanlar (doğrulanabilir çekiliş, seriler ve renkler, 22 dil, hesap veya filigran gerektirmez), gerçek kılavuzlara bağlı kullanım senaryoları (okullar, dernekler, kulüpler, itfaiye, partiler, kiliseler) ve sık sorulan sorular özeti kazanıyor; bunlar çekiliş oluşturma çağrısından önce yer alıyor.
+- **Daha zengin ana sayfa**: açılış sayfası ("/") 3 adımlı bir "nasıl çalışır" bölümü, öne çıkanlar (doğrulanabilir çekiliş, seriler ve renkler, 23 dil, hesap veya filigran gerektirmez), gerçek kılavuzlara bağlı kullanım senaryoları (okullar, dernekler, kulüpler, itfaiye, partiler, kiliseler) ve sık sorulan sorular özeti kazanıyor; bunlar çekiliş oluşturma çağrısından önce yer alıyor.
 - **Görselli ana sayfa**: numaralı sayfa, her adımda aracın bir görüntüsü ve galeriden tasarımlar; daha kısa metinler, doğru belirtilen 30.000 numara sınırı ve iyi görünen bir son düğme. Görseller seçilen dilde görünür (örnek biletler ve bağlantı paylaşılırken çıkan görsel dahil); sosyal medyada paylaşmak ve yorum bırakmak için de bir alan var.
 - **Microsoft Clarity kaldırıldı**: site, üçüncü taraf çerezleri kaydeden bu ziyaret analizi aracını artık kullanmıyor.
 - **Herkese açık çekiliş kodu**: kılavuzlar, yardım ve SSS artık piyango yerine drand'ın herkese açık rastgeleliğini öneriyor.

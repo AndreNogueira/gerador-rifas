@@ -22,8 +22,8 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Aviso de cookies**: a língua, o tema e o contraste passam a guardar-se em cookies (antes só no browser, sem aviso); aparece só da primeira vez que uma escolha é guardada, não tapa a página, e pode ser esquecido a qualquer momento.
 - **Calendário de atividades**: nova ferramenta para planear vários dias da semana, cada um com a sua configuração (período do dia, dias que não contam), pronta a imprimir.
 - **Etiquetas numeradas com template próprio**: além das etiquetas fixas de 24 por folha A4, agora é possível escolher o tamanho e o formato das etiquetas e tê-las numeradas automaticamente, aproveitando o máximo de cada folha.
-- **Blog**: novo índice em `/blog`, nas 23 línguas, com o primeiro artigo publicado e mais a caminho a partir dos vídeos do canal de YouTube.
-- **Cartaz da festa**: novo gerador de cartazes em A4, A3 ou A2 a partir do preçário, com o programa da festa e imagem de fundo própria.
+- **Blog**: página em `/blog`, nas 23 línguas; os artigos, a partir dos vídeos do canal de YouTube, chegam em breve.
+- **Cartaz da festa**: novo gerador de cartazes em A4, A3 ou A2, com o programa da festa, imagem de fundo própria e um código QR (por exemplo, para o preçário).
 - **Ler o número sorteado em voz alta**: botão na página do Sorteio que lê o resultado em voz alta no browser, útil em salões ruidosos.
 - **Cartão do vencedor**: PDF de 1 página com o prémio, o número sorteado e o código QR de verificação, pronto para mostrar no momento do sorteio.
 - **Ficha de encomenda para a gráfica**: PDF de 1 página com as especificações do lote (quantidade, tamanho do papel, cor dos números, acabamento sugerido), para entregar a uma gráfica.
@@ -34,7 +34,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **API pública: callback no fim do lote**: em vez de só consultar o estado periodicamente, é possível indicar um `callback_url` a avisar quando o lote terminar.
 - **API pública: janela de pedidos, chave de idempotência, validação sem custo, vales e etiquetas por lote**: o pedido de um lote aceita agora `Idempotency-Key` (evita duplicar ao repetir após uma falha de rede), um modo de validação sem gastar quota, e passa a aceitar vales e etiquetas, não só rifas numeradas.
 - **Página de divulgação da API pública** (`/api-publica`, ligada no rodapé): explica em português simples o que a API serve para automatizar lotes de rifas e aponta para o Swagger (`/api/v1/docs`), onde já é possível pedir uma chave sem contactar o dono.
-- **«Os meus guardados»**: um botão novo guarda o template, os algarismos e todas as opções com um nome à escolha, para reutilizar numa sessão futura — tudo fica só no seu navegador, nunca no servidor. Também é possível pedir um código (válido 90 dias) para levar as opções (não os ficheiros) para outro aparelho.
+- **«Os meus guardados»**: um botão novo guarda o template, os algarismos e todas as opções com um nome à escolha, para reutilizar numa sessão futura — tudo fica no seu navegador. Só se pedir um código (válido 90 dias) para levar as opções (não os ficheiros) para outro aparelho é que o servidor guarda essas opções e o nome.
 - **Chave da API sem esperar por ninguém:** quem pede uma chave recebe um código e levanta-a sozinho, uma única vez, depois de o pedido ser aprovado. Não é preciso conta nem e-mail.
 - **Guias com autor e data:** cada guia «como fazer» diz quem o escreveu e quando foi atualizado.
 - **Painel do dono:** mostra quantas rifas se geram por tamanho, conta os robôs à parte e avisa quando as gerações falham, mesmo com a base de dados em baixo.
@@ -55,11 +55,11 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Tutorial e Ajuda unificados** numa só secção coerente, mais fácil de navegar.
 - **Painel de administração**: a tabela de registos diários passa a ser paginada, da mais recente para a mais antiga.
 - **Emails do relatório unificados**: as três cadências (diário, semanal, mensal) passam a partilhar o mesmo gerador de HTML; mais países aparecem com nome nas estatísticas e mais robôs são reconhecidos pelo nome em vez de caírem todos em «outro».
-- **Estimativa de folhas de papel**: o resumo, antes de gerar, passa a dizer quantas folhas A4 o lote vai usar (só no modo folha, sem template).
+- **Estimativa de folhas de papel**: o resumo, antes de gerar, passa a dizer quantas folhas de papel o lote vai usar, quando o programa enche a folha (modelo com uma só rifa).
 - **Aviso da licença**: o primeiro passo do gerador mostra agora um lembrete para confirmar a licença da rifa junto da autoridade competente.
 - **API pública: cabeçalhos de limite de pedidos** (`X-RateLimit-Remaining`, `X-RateLimit-Reset`) em todas as respostas, não só ao chegar ao limite.
 - **Aviso de sessão perto de expirar**: no passo «Criar», um aviso discreto avisa quando faltam poucos minutos por inatividade, com um botão para continuar sem perder o trabalho.
-- **Página inicial mais completa**: a landing («/») ganha secções de «como funciona» em 3 passos, destaques (sorteio verificável, séries e cores, 22 línguas, sem conta nem marca de água), casos de uso ligados aos guias reais (escolas, associações, clubes, bombeiros, festas, igrejas) e um resumo das perguntas frequentes, antes do convite final a criar a rifa.
+- **Página inicial mais completa**: a landing («/») ganha secções de «como funciona» em 3 passos, destaques (sorteio verificável, séries e cores, 23 línguas, sem conta nem marca de água), casos de uso ligados aos guias reais (escolas, associações, clubes, bombeiros, festas, igrejas) e um resumo das perguntas frequentes, antes do convite final a criar a rifa.
 - **Página inicial com imagens**: a folha numerada no topo, um recorte da ferramenta em cada passo, oito desenhos da galeria e um bilhete por caso de uso. Os textos ficam mais curtos e diretos, a lista de guias deixa de repetir os dos cartões, o limite de 30 000 números passa a dizer «de uma vez» (dizia «por folha», por engano) e o botão final volta a ver-se bem. As imagens aparecem na língua escolhida (os bilhetes de exemplo e a imagem que se vê ao partilhar a ligação também), e há uma zona para partilhar nas redes sociais e deixar um comentário.
 - **Sem Microsoft Clarity**: o site deixa de usar esta ferramenta de análise de visitas, que gravava cookies de terceiros. Ficam só as estatísticas próprias, anónimas, descritas na Política de privacidade.
 - **Código público do sorteio**: os guias, a ajuda e as perguntas frequentes passam a recomendar a aleatoriedade pública do drand e deixam de sugerir a lotaria, que alguns regulamentos municipais não aceitam.

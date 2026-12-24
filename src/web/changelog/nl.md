@@ -20,8 +20,8 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Cookiemelding**: taal, thema en contrast worden nu in cookies bewaard, met een discrete melding de eerste keer.
 - **Activiteitenkalender**: nieuw hulpmiddel om meerdere dagen van de week te plannen, elk met zijn eigen instellingen.
 - **Genummerde etiketten met eigen sjabloon**: grootte en formaat naar keuze, automatische nummering.
-- **Blog** op `/blog`, in 23 talen, met het eerste gepubliceerde artikel.
-- **Feestposter**: nieuwe generator in A4/A3/A2 vanuit de prijslijst, met het programma van het evenement.
+- **Blog**: pagina op `/blog`, in 23 talen; artikelen volgen binnenkort.
+- **Feestposter**: nieuwe generator in A4/A3/A2, met het programma van het feest, een eigen achtergrondafbeelding en een QR-code (bijvoorbeeld naar de prijslijst).
 - **Het getrokken nummer laten voorlezen**: knop op de pagina van de Trekking.
 - **Winnaarskaart**: pdf met de prijs, het getrokken nummer en de verificatie-QR-code.
 - **Bestelformulier voor de drukkerij**: pdf van 1 pagina met de specificaties van de partij.
@@ -32,7 +32,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **API: callback aan het einde van de batch**, in plaats van alleen periodiek navragen.
 - **API: verzoekvenster, idempotentiesleutel, gratis validatie, waardebonnen en etiketten per batch**.
 - **API-promopagina** (`/api-publica`, gelinkt in de voettekst), die uitlegt waarvoor ze dient en verwijst naar de Swagger-documentatie, waar al een sleutel kan worden aangevraagd.
-- **Mijn opgeslagen instellingen**: een nieuwe knop slaat de sjabloon, de cijfers en alle opties op onder een naam, om later te hergebruiken — alles blijft alleen in de browser, nooit op de server. Er kan ook een code (90 dagen geldig) worden aangevraagd om de opties (niet de bestanden) naar een ander apparaat over te brengen.
+- **Mijn opgeslagen instellingen**: een nieuwe knop slaat de sjabloon, de cijfers en alle opties op onder een naam, om later te hergebruiken — alles blijft in de browser. Alleen als u een code (90 dagen geldig) aanvraagt om de opties (niet de bestanden) naar een ander apparaat over te brengen, bewaart de server die opties en de naam.
 - **API-sleutel zonder op iemand te wachten:** wie een sleutel aanvraagt, krijgt een code en haalt hem na goedkeuring zelf op, één keer. Zonder account of e-mail.
 - **Gidsen met auteur en datum:** elke gids vermeldt wie hem schreef en wanneer hij is bijgewerkt.
 - **Paneel van de eigenaar:** gegenereerde loterijen per omvang, robots apart geteld en een waarschuwing als genereren mislukt, ook als de database uitvalt.
@@ -57,7 +57,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Vergunningsmelding** in de eerste stap van de generator.
 - **API: verzoeklimiet-headers** in alle antwoorden.
 - **Melding over bijna verlopen sessie**: in de stap "Maken" waarschuwt een discrete melding wanneer er nog maar enkele minuten resten voor verval door inactiviteit, met een knop om door te gaan zonder werk te verliezen.
-- **Uitgebreidere startpagina**: de landing ("/") krijgt een sectie "zo werkt het" in 3 stappen, hoogtepunten (verifieerbare trekking, series en kleuren, 22 talen, geen account of watermerk), gebruikscasussen gekoppeld aan de echte gidsen (scholen, verenigingen, clubs, brandweer, feesten, kerken) en een FAQ-samenvatting, vóór de laatste oproep om de loterij te maken.
+- **Uitgebreidere startpagina**: de landing ("/") krijgt een sectie "zo werkt het" in 3 stappen, hoogtepunten (verifieerbare trekking, series en kleuren, 23 talen, geen account of watermerk), gebruikscasussen gekoppeld aan de echte gidsen (scholen, verenigingen, clubs, brandweer, feesten, kerken) en een FAQ-samenvatting, vóór de laatste oproep om de loterij te maken.
 - **Startpagina met afbeeldingen**: het genummerde vel, een beeld van het hulpmiddel bij elke stap en ontwerpen uit de galerij; kortere teksten, de limiet van 30.000 nummers juist vermeld en een goed zichtbare knop onderaan. De afbeeldingen verschijnen in de gekozen taal (ook de voorbeeldloten en de afbeelding bij het delen van de link), en er is een plek om te delen op sociale media en een reactie achter te laten.
 - **Geen Microsoft Clarity meer**: de site gebruikt deze bezoekanalyse, die cookies van derden plaatste, niet langer.
 - **Openbare trekkingscode**: gidsen, hulp en FAQ raden nu de openbare willekeur van drand aan in plaats van de loterij.

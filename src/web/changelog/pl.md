@@ -20,8 +20,8 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Informacja o plikach cookie**: język, motyw i kontrast są teraz zapisywane w plikach cookie, z dyskretnym komunikatem za pierwszym razem.
 - **Kalendarz aktywności**: nowe narzędzie do planowania kilku dni tygodnia, każdy z własną konfiguracją.
 - **Numerowane etykiety z własnym szablonem**: rozmiar i format do wyboru, automatyczna numeracja.
-- **Blog** pod `/blog`, w 23 językach, z pierwszym opublikowanym artykułem.
-- **Plakat imprezy**: nowy generator w A4/A3/A2 na bazie cennika, z programem wydarzenia.
+- **Blog**: strona pod `/blog`, w 23 językach; artykuły pojawią się wkrótce.
+- **Plakat imprezy**: nowy generator w A4/A3/A2, z programem imprezy, własnym obrazem w tle i kodem QR (na przykład do cennika).
 - **Odczytanie wylosowanego numeru na głos**: przycisk na stronie Losowania.
 - **Karta zwycięzcy**: PDF z nagrodą, wylosowanym numerem i kodem QR do weryfikacji.
 - **Karta zamówienia dla drukarni**: jednostronicowy PDF ze specyfikacją partii.
@@ -32,7 +32,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **API: callback po zakończeniu partii**, zamiast tylko okresowego odpytywania.
 - **API: okno żądań, klucz idempotencji, walidacja bez kosztu, bony i etykiety w partii**.
 - **Strona promująca API** (`/api-publica`, w stopce), wyjaśniająca, do czego służy, i odsyłająca do dokumentacji Swagger, gdzie można już poprosić o klucz.
-- **Moje zapisane**: nowy przycisk zapisuje szablon, plik z cyframi i wszystkie opcje pod wybraną nazwą do ponownego użycia później — wszystko zostaje tylko w przeglądarce, nigdy na serwerze. Można też poprosić o kod (ważny 90 dni), aby przenieść opcje (nie pliki) na inne urządzenie.
+- **Moje zapisane**: nowy przycisk zapisuje szablon, plik z cyframi i wszystkie opcje pod wybraną nazwą do ponownego użycia później — wszystko zostaje w przeglądarce. Tylko jeśli poprosisz o kod (ważny 90 dni), aby przenieść opcje (nie pliki) na inne urządzenie, serwer przechowuje te opcje i nazwę.
 - **Klucz API bez czekania na nikogo:** osoba prosząca o klucz dostaje kod i po zatwierdzeniu sama go odbiera, tylko raz. Bez konta i e-maila.
 - **Poradniki z autorem i datą:** każdy poradnik podaje, kto go napisał i kiedy został zaktualizowany.
 - **Panel właściciela:** liczba loterii według wielkości, roboty liczone osobno i ostrzeżenie o nieudanym generowaniu, nawet gdy baza danych nie działa.
@@ -57,7 +57,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Informacja o licencji** w pierwszym kroku generatora.
 - **API: nagłówki limitu żądań** we wszystkich odpowiedziach.
 - **Ostrzeżenie o wygasającej sesji**: w kroku „Utwórz” dyskretne powiadomienie ostrzega, gdy do wygaśnięcia z powodu braku aktywności zostało kilka minut, z przyciskiem umożliwiającym kontynuację bez utraty pracy.
-- **Pełniejsza strona główna**: landing ("/") zyskuje sekcję „jak to działa” w 3 krokach, wyróżnione cechy (losowanie z możliwością weryfikacji, serie i kolory, 22 języki, bez konta i znaku wodnego), przypadki użycia połączone z prawdziwymi przewodnikami (szkoły, stowarzyszenia, kluby, straż pożarna, imprezy, kościoły) oraz skrót najczęstszych pytań, przed ostatecznym wezwaniem do utworzenia loterii.
+- **Pełniejsza strona główna**: landing ("/") zyskuje sekcję „jak to działa” w 3 krokach, wyróżnione cechy (losowanie z możliwością weryfikacji, serie i kolory, 23 języki, bez konta i znaku wodnego), przypadki użycia połączone z prawdziwymi przewodnikami (szkoły, stowarzyszenia, kluby, straż pożarna, imprezy, kościoły) oraz skrót najczęstszych pytań, przed ostatecznym wezwaniem do utworzenia loterii.
 - **Strona główna z obrazami**: numerowany arkusz, widok narzędzia przy każdym kroku i wzory z galerii; krótsze teksty, poprawnie podany limit 30 000 numerów i dobrze widoczny przycisk na końcu. Obrazy pojawiają się w wybranym języku (także przykładowe losy i obraz widoczny przy udostępnianiu linku), a na stronie można udostępnić ją w mediach społecznościowych i zostawić komentarz.
 - **Bez Microsoft Clarity**: strona nie używa już tego narzędzia do analizy wizyt, które zapisywało pliki cookie innych firm.
 - **Publiczny kod losowania**: poradniki, pomoc i FAQ polecają teraz publiczną losowość drand zamiast loterii.

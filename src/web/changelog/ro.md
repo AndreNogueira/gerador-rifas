@@ -20,8 +20,8 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Notificare despre cookie-uri**: limba, tema și contrastul se salvează acum în cookie-uri, cu o notificare discretă prima dată.
 - **Calendar de activități**: unealtă nouă pentru a planifica mai multe zile din săptămână, fiecare cu propria configurație.
 - **Etichete numerotate cu șablon propriu**: dimensiune și format la alegere, numerotare automată.
-- **Blog** la `/blog`, în 23 de limbi, cu primul articol publicat.
-- **Afiș de petrecere**: generator nou în A4/A3/A2 pornind de la lista de prețuri, cu programul evenimentului.
+- **Blog**: pagină la `/blog`, în 23 de limbi; articolele vin în curând.
+- **Afiș de petrecere**: generator nou în A4/A3/A2, cu programul petrecerii, imagine de fundal proprie și un cod QR (de exemplu, către lista de prețuri).
 - **Citirea cu voce tare a numărului extras**: buton pe pagina Tragerii.
 - **Cardul câștigătorului**: PDF cu premiul, numărul extras și codul QR de verificare.
 - **Fișă de comandă pentru tipografie**: PDF de o pagină cu specificațiile lotului.
@@ -32,7 +32,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **API: callback la finalul lotului**, în loc de simpla interogare periodică.
 - **API: fereastră de cereri, cheie de idempotență, validare fără cost, vouchere și etichete pe lot**.
 - **Pagină de prezentare a API-ului** (`/api-publica`, legată în subsol), care explică la ce folosește și trimite către documentația Swagger, unde se poate deja cere o cheie.
-- **Salvările mele**: un buton nou salvează șablonul, cifrele și toate opțiunile sub un nume, pentru a fi refolosite mai târziu — totul rămâne doar în browser, niciodată pe server. Se poate cere și un cod (valabil 90 de zile) pentru a duce opțiunile (nu fișierele) pe alt dispozitiv.
+- **Salvările mele**: un buton nou salvează șablonul, cifrele și toate opțiunile sub un nume, pentru a fi refolosite mai târziu — totul rămâne în browser. Doar dacă cereți un cod (valabil 90 de zile) pentru a duce opțiunile (nu fișierele) pe alt dispozitiv, serverul păstrează acele opțiuni și numele.
 - **Cheie API fără să aștepți pe nimeni:** cine cere o cheie primește un cod și o ridică singur, o singură dată, după aprobare. Fără cont și fără e-mail.
 - **Ghiduri cu autor și dată:** fiecare ghid spune cine l-a scris și când a fost actualizat.
 - **Panoul proprietarului:** tombole generate pe mărimi, roboți numărați separat și avertisment când generările eșuează, chiar cu baza de date oprită.
@@ -57,7 +57,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Notificare despre licență** în primul pas al generatorului.
 - **API: anteturi de limită a cererilor** în toate răspunsurile.
 - **Avertisment privind expirarea sesiunii**: la pasul „Creează”, un avertisment discret avertizează când mai rămân doar câteva minute până la expirare din cauza inactivității, cu un buton pentru a continua fără a pierde lucrul.
-- **Pagină de start mai bogată**: landing-ul ("/") primește o secțiune „cum funcționează” în 3 pași, puncte forte (tragere la sorți verificabilă, serii și culori, 22 de limbi, fără cont sau filigran), cazuri de utilizare legate de ghidurile reale (școli, asociații, cluburi, pompieri, petreceri, biserici) și un rezumat al întrebărilor frecvente, înainte de apelul final de a crea tombola.
+- **Pagină de start mai bogată**: landing-ul ("/") primește o secțiune „cum funcționează” în 3 pași, puncte forte (tragere la sorți verificabilă, serii și culori, 23 de limbi, fără cont sau filigran), cazuri de utilizare legate de ghidurile reale (școli, asociații, cluburi, pompieri, petreceri, biserici) și un rezumat al întrebărilor frecvente, înainte de apelul final de a crea tombola.
 - **Pagina principală cu imagini**: foaia numerotată, o vedere a instrumentului la fiecare pas și modele din galerie; texte mai scurte, limita de 30.000 de numere indicată corect și un buton final bine vizibil. Imaginile apar în limba aleasă (inclusiv biletele de exemplu și imaginea afișată la distribuirea linkului) și există un loc pentru distribuire pe rețelele sociale și pentru comentarii.
 - **Fără Microsoft Clarity**: site-ul nu mai folosește acest instrument de analiză a vizitelor, care seta cookie-uri terțe.
 - **Codul public al tragerii**: ghidurile, ajutorul și întrebările frecvente recomandă acum aleatoriul public drand în locul loteriei.

@@ -20,8 +20,8 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Avís de cookies**: la llengua, el tema i el contrast ara es desen en cookies, amb un avís discret la primera vegada.
 - **Calendari d’activitats**: nova eina per planificar diversos dies de la setmana, cadascun amb la seva configuració.
 - **Etiquetes numerades amb plantilla pròpia**: mida i format a triar, numeració automàtica.
-- **Blog** a `/blog`, en 23 llengües, amb el primer article publicat.
-- **Cartell de la festa**: nou generador en A4/A3/A2 a partir de la llista de preus, amb el programa de l’esdeveniment.
+- **Blog**: pàgina a `/blog`, en 23 llengües; els articles arribaran aviat.
+- **Cartell de la festa**: nou generador en A4/A3/A2, amb el programa de la festa, imatge de fons pròpia i un codi QR (per exemple, per a la llista de preus).
 - **Llegir el número sortejat en veu alta**: botó a la pàgina del Sorteig.
 - **Targeta del guanyador**: PDF amb el premi, el número sortejat i el codi QR de verificació.
 - **Full de comanda per a la impremta**: PDF d’una pàgina amb les especificacions del lot.
@@ -32,7 +32,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **API: callback en acabar el lot**, en lloc de només consultar periòdicament.
 - **API: finestra de peticions, clau d’idempotència, validació sense cost, vals i etiquetes per lot**.
 - **Pàgina de divulgació de l'API** (`/api-publica`, enllaçada al peu), que explica per a què serveix i enllaça amb la documentació Swagger, on ja es pot demanar una clau.
-- **Els meus desats**: un botó nou desa la plantilla, els dígits i totes les opcions amb un nom, per reutilitzar-los més tard — tot es queda només al navegador, mai al servidor. També es pot demanar un codi (90 dies) per portar les opcions (no els fitxers) a un altre dispositiu.
+- **Els meus desats**: un botó nou desa la plantilla, els dígits i totes les opcions amb un nom, per reutilitzar-los més tard — tot es queda al navegador. Només si demana un codi (vàlid 90 dies) per portar les opcions (no els fitxers) a un altre dispositiu, el servidor desa aquestes opcions i el nom.
 - **Clau de l'API sense esperar ningú:** qui demana una clau rep un codi i la recull pel seu compte, una sola vegada, després de l'aprovació. Sense compte ni correu.
 - **Guies amb autor i data:** cada guia diu qui l'ha escrita i quan s'ha actualitzat.
 - **Tauler del propietari:** rifes generades per mida, robots comptats a part i avís quan les generacions fallen, fins i tot amb la base de dades caiguda.
@@ -57,7 +57,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Avís de la llicència** al primer pas del generador.
 - **API: capçaleres de límit de peticions** a totes les respostes.
 - **Avís de sessió a punt de caducar**: al pas «Crear», un avís discret adverteix quan falten pocs minuts per caducar per inactivitat, amb un botó per continuar sense perdre la feina.
-- **Pàgina d'inici més completa**: la landing («/») guanya una secció «com funciona» en 3 passos, destacats (sorteig verificable, sèries i colors, 22 idiomes, sense compte ni marca d'aigua), casos d'ús enllaçats a les guies reals (escoles, associacions, clubs, bombers, festes, esglésies) i un resum de les preguntes freqüents, abans de la crida final a crear la rifa.
+- **Pàgina d'inici més completa**: la landing («/») guanya una secció «com funciona» en 3 passos, destacats (sorteig verificable, sèries i colors, 23 idiomes, sense compte ni marca d'aigua), casos d'ús enllaçats a les guies reals (escoles, associacions, clubs, bombers, festes, esglésies) i un resum de les preguntes freqüents, abans de la crida final a crear la rifa.
 - **Pàgina d'inici amb imatges**: el full numerat, una vista de l'eina a cada pas i dissenys de la galeria; textos més curts, el límit de 30.000 números ben explicat i un botó final que es veu bé. Les imatges apareixen en la llengua triada (també les butlletes d'exemple i la imatge que es veu en compartir l'enllaç), i hi ha un espai per compartir a les xarxes socials i deixar un comentari.
 - **Sense Microsoft Clarity**: el lloc deixa d'utilitzar aquesta eina d'anàlisi de visites, que desava galetes de tercers.
 - **Codi públic del sorteig**: les guies, l'ajuda i les preguntes freqüents recomanen ara l'aleatorietat pública de drand en lloc de la loteria.

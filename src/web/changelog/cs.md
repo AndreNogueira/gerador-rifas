@@ -20,8 +20,8 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Upozornění na cookies**: jazyk, motiv a kontrast se nyní ukládají do cookies, s nenápadným upozorněním poprvé.
 - **Kalendář akcí**: nový nástroj pro plánování několika dnů v týdnu, každý s vlastním nastavením.
 - **Číslované štítky s vlastní šablonou**: velikost a formát na výběr, automatické číslování.
-- **Blog** na `/blog`, ve 23 jazycích, s prvním zveřejněným článkem.
-- **Plakát na oslavu**: nový generátor ve formátu A4/A3/A2 z ceníku, s programem akce.
+- **Blog**: stránka na `/blog`, ve 23 jazycích; články budou brzy.
+- **Plakát na oslavu**: nový generátor ve formátu A4/A3/A2 s programem akce, vlastním obrázkem na pozadí a QR kódem (například na ceník).
 - **Přečtení vylosovaného čísla nahlas**: tlačítko na stránce Losování.
 - **Karta vítěze**: PDF s cenou, vylosovaným číslem a ověřovacím QR kódem.
 - **Objednávkový list pro tiskárnu**: jednostránkové PDF se specifikacemi dávky.
@@ -32,7 +32,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **API: callback po dokončení dávky**, místo pouze periodického dotazování.
 - **API: okno požadavků, klíč idempotence, bezplatné ověření, poukázky a štítky v dávce**.
 - **Stránka představující API** (`/api-publica`, odkaz v patičce), vysvětlující, k čemu slouží, a odkazující na dokumentaci Swagger, kde lze už nyní požádat o klíč.
-- **Moje uložené**: nové tlačítko uloží šablonu, číslice a všechna nastavení pod zvoleným názvem k pozdějšímu použití — vše zůstává jen ve vašem prohlížeči, nikdy na serveru. Lze také požádat o kód (platný 90 dní) pro přenos nastavení (ne souborů) na jiné zařízení.
+- **Moje uložené**: nové tlačítko uloží šablonu, číslice a všechna nastavení pod zvoleným názvem k pozdějšímu použití — vše zůstává ve vašem prohlížeči. Jen když si vyžádáte kód (platný 90 dní) pro přenos nastavení (ne souborů) na jiné zařízení, uloží server tato nastavení a název.
 - **Klíč k API bez čekání na kohokoli:** kdo o klíč požádá, dostane kód a po schválení si klíč sám vyzvedne, jen jednou. Bez účtu a e-mailu.
 - **Průvodci s autorem a datem:** každý průvodce uvádí, kdo ho napsal a kdy byl aktualizován.
 - **Panel vlastníka:** vygenerované tomboly podle velikosti, roboti počítaní zvlášť a upozornění na neúspěšné generování, i když databáze neběží.
@@ -57,7 +57,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Upozornění na licenci** v prvním kroku generátoru.
 - **API: hlavičky limitu požadavků** ve všech odpovědích.
 - **Upozornění na brzké vypršení relace**: v kroku „Vytvořit“ diskrétní upozornění varuje, když zbývá jen pár minut do vypršení kvůli nečinnosti, s tlačítkem pro pokračování bez ztráty práce.
-- **Podrobnější úvodní stránka**: landing ("/") získává sekci „jak to funguje“ ve 3 krocích, přednosti (ověřitelné losování, série a barvy, 22 jazyků, bez účtu a vodoznaku), případy použití propojené se skutečnými průvodci (školy, spolky, kluby, hasiči, oslavy, kostely) a shrnutí častých dotazů, před závěrečnou výzvou k vytvoření tomboly.
+- **Podrobnější úvodní stránka**: landing ("/") získává sekci „jak to funguje“ ve 3 krocích, přednosti (ověřitelné losování, série a barvy, 23 jazyků, bez účtu a vodoznaku), případy použití propojené se skutečnými průvodci (školy, spolky, kluby, hasiči, oslavy, kostely) a shrnutí častých dotazů, před závěrečnou výzvou k vytvoření tomboly.
 - **Úvodní stránka s obrázky**: očíslovaný list, pohled na nástroj v každém kroku a návrhy z galerie; kratší texty, správně uvedený limit 30 000 čísel a dobře viditelné tlačítko na konci. Obrázky se zobrazují ve zvoleném jazyce (i ukázkové losy a obrázek viditelný při sdílení odkazu) a přibylo místo pro sdílení na sociálních sítích a zanechání komentáře.
 - **Bez Microsoft Clarity**: web už nepoužívá tento nástroj pro analýzu návštěv, který ukládal cookies třetích stran.
 - **Veřejný kód losování**: průvodci, nápověda a časté dotazy nyní doporučují veřejnou náhodu drand místo loterie.

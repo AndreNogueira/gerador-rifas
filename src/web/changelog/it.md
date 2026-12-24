@@ -20,8 +20,8 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Avviso sui cookie**: lingua, tema e contrasto ora si salvano nei cookie, con un avviso discreto la prima volta.
 - **Calendario delle attività**: nuovo strumento per pianificare più giorni della settimana, ciascuno con la propria configurazione.
 - **Etichette numerate con modello proprio**: dimensione e formato a scelta, numerazione automatica.
-- **Blog** su `/blog`, in 23 lingue, con il primo articolo pubblicato.
-- **Manifesto della festa**: nuovo generatore in A4/A3/A2 dal listino prezzi, con il programma dell’evento.
+- **Blog**: pagina su `/blog`, in 23 lingue; gli articoli arriveranno presto.
+- **Manifesto della festa**: nuovo generatore in A4/A3/A2, con il programma della festa, un'immagine di sfondo propria e un codice QR (per esempio, per il listino prezzi).
 - **Leggere ad alta voce il numero estratto**: pulsante nella pagina dell’Estrazione.
 - **Cartolina del vincitore**: PDF con il premio, il numero estratto e il QR code di verifica.
 - **Scheda d’ordine per la tipografia**: PDF di una pagina con le specifiche del lotto.
@@ -32,7 +32,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **API: callback a fine lotto**, invece della sola interrogazione periodica.
 - **API: finestra di richieste, chiave di idempotenza, validazione senza costo, buoni ed etichette per lotto**.
 - **Pagina di presentazione dell'API** (`/api-publica`, collegata nel piè di pagina), che spiega a cosa serve e rimanda alla documentazione Swagger, dove è già possibile richiedere una chiave.
-- **I miei salvataggi**: un nuovo pulsante salva il modello, le cifre e tutte le opzioni con un nome, da riutilizzare più avanti — tutto resta solo nel browser, mai sul server. È anche possibile richiedere un codice (valido 90 giorni) per portare le opzioni (non i file) su un altro dispositivo.
+- **I miei salvataggi**: un nuovo pulsante salva il modello, le cifre e tutte le opzioni con un nome, da riutilizzare più avanti — tutto resta nel browser. Solo se si richiede un codice (valido 90 giorni) per portare le opzioni (non i file) su un altro dispositivo, il server conserva quelle opzioni e il nome.
 - **Chiave API senza aspettare nessuno:** chi chiede una chiave riceve un codice e la ritira da sé, una sola volta, dopo l'approvazione. Senza account né e-mail.
 - **Guide con autore e data:** ogni guida «come fare» dice chi l'ha scritta e quando è stata aggiornata.
 - **Pannello del proprietario:** lotterie generate per dimensione, robot contati a parte e avviso quando le generazioni falliscono, anche con il database fuori servizio.
@@ -57,7 +57,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Avviso sulla licenza** nel primo passo del generatore.
 - **API: intestazioni di limite di richieste** in tutte le risposte.
 - **Avviso di sessione in scadenza**: nel passaggio «Crea», un avviso discreto avvisa quando mancano pochi minuti alla scadenza per inattività, con un pulsante per continuare senza perdere il lavoro.
-- **Pagina iniziale più completa**: la landing («/») riceve una sezione «come funziona» in 3 passaggi, punti di forza (estrazione verificabile, serie e colori, 22 lingue, senza account né filigrana), casi d'uso collegati alle guide reali (scuole, associazioni, club, vigili del fuoco, feste, chiese) e un riepilogo delle domande frequenti, prima dell'invito finale a creare la lotteria.
+- **Pagina iniziale più completa**: la landing («/») riceve una sezione «come funziona» in 3 passaggi, punti di forza (estrazione verificabile, serie e colori, 23 lingue, senza account né filigrana), casi d'uso collegati alle guide reali (scuole, associazioni, club, vigili del fuoco, feste, chiese) e un riepilogo delle domande frequenti, prima dell'invito finale a creare la lotteria.
 - **Pagina iniziale con immagini**: il foglio numerato, una vista dello strumento in ogni passo e disegni della galleria; testi più brevi, il limite di 30.000 numeri indicato correttamente e un pulsante finale ben visibile. Le immagini appaiono nella lingua scelta (anche i biglietti di esempio e l'immagine che si vede condividendo il link) e c'è uno spazio per condividere sui social e lasciare un commento.
 - **Senza Microsoft Clarity**: il sito non usa più questo strumento di analisi delle visite, che impostava cookie di terze parti.
 - **Codice pubblico dell'estrazione**: guide, aiuto e FAQ ora consigliano la casualità pubblica di drand invece della lotteria.

@@ -20,8 +20,8 @@
 - **Cookie-Hinweis**: Sprache, Thema und Kontrast werden nun per Cookie gespeichert, mit einem dezenten Hinweis beim ersten Mal.
 - **Aktivitätskalender**: neues Werkzeug, um mehrere Wochentage zu planen, jeder mit eigener Konfiguration.
 - **Nummerierte Etiketten mit eigener Vorlage**: Größe und Format wählbar, automatische Nummerierung.
-- **Blog** unter `/blog`, in 23 Sprachen, mit dem ersten veröffentlichten Artikel.
-- **Festplakat**: neuer Generator in A4/A3/A2 aus der Preisliste, mit dem Programm der Veranstaltung.
+- **Blog**: Seite unter `/blog`, in 23 Sprachen; Artikel folgen in Kürze.
+- **Festplakat**: neuer Generator in A4/A3/A2 mit dem Programm des Festes, eigenem Hintergrundbild und einem QR-Code (zum Beispiel für die Preisliste).
 - **Die gezogene Zahl vorlesen lassen**: Schaltfläche auf der Verlosungsseite.
 - **Gewinnerkarte**: PDF mit dem Preis, der gezogenen Zahl und dem Prüf-QR-Code.
 - **Bestellzettel für die Druckerei**: einseitiges PDF mit den Angaben zum Los.
@@ -32,7 +32,7 @@
 - **API: Callback am Ende des Stapels**, statt nur periodischer Abfragen.
 - **API: Anfragefenster, Idempotenzschlüssel, kostenlose Validierung, Gutscheine und Etiketten pro Stapel**.
 - **API-Vorstellungsseite** (`/api-publica`, im Footer verlinkt), die erklärt, wofür sie ist, und auf die Swagger-Dokumentation verweist, wo bereits ein Schlüssel angefragt werden kann.
-- **Meine Speicherstände**: Eine neue Schaltfläche speichert Vorlage, Ziffern und alle Optionen unter einem Namen zur späteren Wiederverwendung — alles bleibt nur im Browser, nie auf dem Server. Außerdem lässt sich ein 90 Tage gültiger Code anfordern, um die Optionen (nicht die Dateien) auf ein anderes Gerät zu übertragen.
+- **Meine Speicherstände**: Eine neue Schaltfläche speichert Vorlage, Ziffern und alle Optionen unter einem Namen zur späteren Wiederverwendung — alles bleibt im Browser. Nur wenn Sie einen 90 Tage gültigen Code anfordern, um die Optionen (nicht die Dateien) auf ein anderes Gerät zu übertragen, speichert der Server diese Optionen und den Namen.
 - **API-Schlüssel ohne Warten auf andere:** Wer einen Schlüssel beantragt, erhält einen Code und holt ihn nach der Freigabe selbst ab, nur einmal. Ohne Konto und E-Mail.
 - **Anleitungen mit Autor und Datum:** Jede Anleitung nennt, wer sie geschrieben hat und wann sie aktualisiert wurde.
 - **Betreiber-Panel:** erzeugte Tombolas nach Größe, Bots getrennt gezählt und eine Warnung bei fehlgeschlagenen Erzeugungen, auch wenn die Datenbank ausgefallen ist.
@@ -57,7 +57,7 @@
 - **Lizenzhinweis** im ersten Schritt des Generators.
 - **API: Anfragelimit-Header** in allen Antworten.
 - **Hinweis vor Sitzungsablauf**: im Schritt „Erstellen“ warnt ein dezenter Hinweis, wenn nur noch wenige Minuten bis zum Ablauf wegen Inaktivität bleiben, mit einer Schaltfläche, um fortzufahren, ohne die Arbeit zu verlieren.
-- **Umfangreichere Startseite**: die Landingpage („/“) erhält einen 3-Schritte-Abschnitt „So funktioniert's“, Highlights (überprüfbare Ziehung, Serien und Farben, 22 Sprachen, ohne Konto oder Wasserzeichen), Anwendungsfälle mit Links zu den echten Leitfäden (Schulen, Vereine, Clubs, Feuerwehren, Feste, Kirchen) und eine FAQ-Zusammenfassung vor dem abschließenden Aufruf zur Erstellung der Tombola.
+- **Umfangreichere Startseite**: die Landingpage („/“) erhält einen 3-Schritte-Abschnitt „So funktioniert's“, Highlights (überprüfbare Ziehung, Serien und Farben, 23 Sprachen, ohne Konto oder Wasserzeichen), Anwendungsfälle mit Links zu den echten Leitfäden (Schulen, Vereine, Clubs, Feuerwehren, Feste, Kirchen) und eine FAQ-Zusammenfassung vor dem abschließenden Aufruf zur Erstellung der Tombola.
 - **Startseite mit Bildern**: der nummerierte Bogen, eine Ansicht des Werkzeugs in jedem Schritt und Designs aus der Galerie; kürzere Texte, die Grenze von 30.000 Nummern richtig angegeben und ein gut sichtbarer Knopf am Ende. Die Bilder erscheinen in der gewählten Sprache (auch die Musterlose und das Bild beim Teilen des Links), und es gibt einen Bereich zum Teilen in sozialen Netzwerken und für Kommentare.
 - **Kein Microsoft Clarity mehr**: Die Website nutzt dieses Besuchsanalyse-Tool, das Drittanbieter-Cookies setzte, nicht mehr.
 - **Öffentlicher Ziehungscode**: Anleitungen, Hilfe und FAQ empfehlen jetzt die öffentliche Zufälligkeit von drand statt der Lotterie.

@@ -20,8 +20,8 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Thông báo cookie**: ngôn ngữ, giao diện và độ tương phản giờ được lưu bằng cookie, với thông báo kín đáo lần đầu.
 - **Lịch hoạt động**: công cụ mới để lên kế hoạch nhiều ngày trong tuần, mỗi ngày có cấu hình riêng.
 - **Nhãn đánh số với mẫu riêng**: kích thước và định dạng tùy chọn, đánh số tự động.
-- **Blog** tại `/blog`, bằng 23 ngôn ngữ, với bài viết đầu tiên đã đăng.
-- **Áp phích sự kiện**: trình tạo mới khổ A4/A3/A2 từ bảng giá, kèm chương trình sự kiện.
+- **Blog**: trang tại `/blog`, bằng 23 ngôn ngữ; bài viết sẽ sớm có.
+- **Áp phích sự kiện**: trình tạo mới khổ A4/A3/A2, kèm chương trình sự kiện, ảnh nền của riêng bạn và mã QR (ví dụ, tới bảng giá).
 - **Đọc to số đã quay**: nút mới trên trang Quay số.
 - **Thẻ người thắng cuộc**: PDF có giải thưởng, số đã quay và mã QR xác minh.
 - **Phiếu đặt hàng cho nhà in**: PDF một trang với thông số của lô.
@@ -32,7 +32,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **API: callback khi lô hoàn tất**, thay vì chỉ kiểm tra định kỳ.
 - **API: cửa sổ yêu cầu, khóa idempotency, xác thực miễn phí, và phiếu/nhãn theo lô**.
 - **Trang giới thiệu API** (`/api-publica`, liên kết ở chân trang), giải thích công dụng và liên kết tới tài liệu Swagger, nơi đã có thể yêu cầu khóa.
-- **Mục đã lưu của tôi**: một nút mới lưu mẫu, tệp chữ số và mọi tùy chọn dưới một tên, để dùng lại sau này — mọi thứ chỉ ở trong trình duyệt, không bao giờ trên máy chủ. Cũng có thể yêu cầu một mã (có hiệu lực 90 ngày) để mang các tùy chọn (không phải tệp) sang thiết bị khác.
+- **Mục đã lưu của tôi**: một nút mới lưu mẫu, tệp chữ số và mọi tùy chọn dưới một tên, để dùng lại sau này — mọi thứ nằm trong trình duyệt. Chỉ khi bạn yêu cầu một mã (có hiệu lực 90 ngày) để mang các tùy chọn (không phải tệp) sang thiết bị khác, máy chủ mới lưu các tùy chọn đó và tên.
 - **Khóa API không phải chờ ai:** người xin khóa nhận một mã và tự lấy khóa, chỉ một lần, sau khi được duyệt. Không cần tài khoản hay e-mail.
 - **Hướng dẫn có tác giả và ngày:** mỗi hướng dẫn ghi rõ ai viết và cập nhật khi nào.
 - **Bảng quản trị của chủ trang:** số vé đã tạo theo quy mô, robot được đếm riêng và có cảnh báo khi việc tạo bị lỗi, kể cả khi cơ sở dữ liệu ngừng hoạt động.
@@ -57,7 +57,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Thông báo về giấy phép** ở bước đầu tiên của trình tạo.
 - **API: tiêu đề giới hạn yêu cầu** trong mọi phản hồi.
 - **Cảnh báo phiên sắp hết hạn**: ở bước "Tạo", một cảnh báo kín đáo xuất hiện khi chỉ còn vài phút trước khi hết hạn do không hoạt động, kèm theo nút để tiếp tục mà không mất công việc.
-- **Trang chủ đầy đủ hơn**: trang landing ("/") có thêm phần "cách hoạt động" gồm 3 bước, các điểm nổi bật (quay số có thể kiểm chứng, dãy số và màu sắc, 22 ngôn ngữ, không cần tài khoản hay watermark), các trường hợp sử dụng liên kết với hướng dẫn thực tế (trường học, hội đoàn, câu lạc bộ, lính cứu hỏa, tiệc, nhà thờ) và tóm tắt các câu hỏi thường gặp, trước lời mời cuối cùng để tạo vé số.
+- **Trang chủ đầy đủ hơn**: trang landing ("/") có thêm phần "cách hoạt động" gồm 3 bước, các điểm nổi bật (quay số có thể kiểm chứng, dãy số và màu sắc, 23 ngôn ngữ, không cần tài khoản hay watermark), các trường hợp sử dụng liên kết với hướng dẫn thực tế (trường học, hội đoàn, câu lạc bộ, lính cứu hỏa, tiệc, nhà thờ) và tóm tắt các câu hỏi thường gặp, trước lời mời cuối cùng để tạo vé số.
 - **Trang chủ có hình ảnh**: tờ vé đã đánh số, hình công cụ ở từng bước và các thiết kế trong thư viện; nội dung ngắn hơn, giới hạn 30.000 số được nêu đúng và nút cuối trang dễ thấy. Hình ảnh hiển thị theo ngôn ngữ đã chọn (kể cả vé mẫu và hình hiện ra khi chia sẻ liên kết), và có chỗ để chia sẻ lên mạng xã hội và để lại bình luận.
 - **Không còn Microsoft Clarity**: trang không còn dùng công cụ phân tích lượt truy cập này, vốn lưu cookie của bên thứ ba.
 - **Mã bốc thăm công khai**: hướng dẫn, trợ giúp và câu hỏi thường gặp nay khuyên dùng tính ngẫu nhiên công khai của drand thay cho xổ số.

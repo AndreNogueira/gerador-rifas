@@ -20,8 +20,8 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Aviso de cookies**: el idioma, el tema y el contraste pasan a guardarse en cookies, con un aviso discreto la primera vez.
 - **Calendario de actividades**: nueva herramienta para planear varios días de la semana, cada uno con su propia configuración.
 - **Etiquetas numeradas con plantilla propia**: tamaño y formato a elegir, con numeración automática.
-- **Blog** en `/blog`, en 23 idiomas, con el primer artículo publicado.
-- **Cartel de la fiesta**: nuevo generador en A4/A3/A2 a partir de la lista de precios, con el programa del evento.
+- **Blog**: página en `/blog`, en 23 idiomas; los artículos llegarán pronto.
+- **Cartel de la fiesta**: nuevo generador en A4/A3/A2, con el programa de la fiesta, imagen de fondo propia y un código QR (por ejemplo, para la lista de precios).
 - **Leer el número sorteado en voz alta**: botón en la página del Sorteo.
 - **Tarjeta del ganador**: PDF con el premio, el número sorteado y el código QR de verificación.
 - **Hoja de pedido para la imprenta**: PDF de 1 página con las especificaciones del lote.
@@ -32,7 +32,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **API: callback al terminar el lote**, en vez de solo consultar periódicamente.
 - **API: ventana de peticiones, clave de idempotencia, validación sin coste, vales y etiquetas por lote**.
 - **Página de divulgación de la API** (`/api-publica`, enlazada en el pie), que explica para qué sirve y enlaza con la documentación Swagger, donde ya se puede pedir una clave.
-- **Mis guardados**: un nuevo botón guarda la plantilla, los dígitos y todas las opciones con un nombre, para reutilizarlos más tarde — todo queda solo en el navegador, nunca en el servidor. También se puede pedir un código (válido 90 días) para llevar las opciones (no los archivos) a otro dispositivo.
+- **Mis guardados**: un nuevo botón guarda la plantilla, los dígitos y todas las opciones con un nombre, para reutilizarlos más tarde — todo queda en el navegador. Solo si pide un código (válido 90 días) para llevar las opciones (no los archivos) a otro dispositivo, el servidor guarda esas opciones y el nombre.
 - **Clave de la API sin esperar a nadie:** quien pide una clave recibe un código y la recoge por su cuenta, una sola vez, tras la aprobación. Sin cuenta ni correo.
 - **Guías con autor y fecha:** cada guía «cómo hacer» indica quién la escribió y cuándo se actualizó.
 - **Panel del propietario:** rifas generadas por tamaño, robots contados aparte y aviso cuando fallan las generaciones, incluso con la base de datos caída.
@@ -57,7 +57,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Aviso de la licencia** en el primer paso del generador.
 - **API: cabeceras de límite de peticiones** en todas las respuestas.
 - **Aviso de sesión a punto de caducar**: en el paso «Crear», un aviso discreto avisa cuando quedan pocos minutos por inactividad, con un botón para continuar sin perder el trabajo.
-- **Página de inicio más completa**: la landing («/») incorpora una sección de «cómo funciona» en 3 pasos, destacados (sorteo verificable, series y colores, 22 idiomas, sin cuenta ni marca de agua), casos de uso enlazados a las guías reales (escuelas, asociaciones, clubes, bomberos, fiestas, iglesias) y un resumen de preguntas frecuentes, antes de la llamada final a crear la rifa.
+- **Página de inicio más completa**: la landing («/») incorpora una sección de «cómo funciona» en 3 pasos, destacados (sorteo verificable, series y colores, 23 idiomas, sin cuenta ni marca de agua), casos de uso enlazados a las guías reales (escuelas, asociaciones, clubes, bomberos, fiestas, iglesias) y un resumen de preguntas frecuentes, antes de la llamada final a crear la rifa.
 - **Página de inicio con imágenes**: la hoja numerada, una vista de la herramienta en cada paso y diseños de la galería; textos más cortos, el límite de 30 000 números bien explicado y un botón final que se ve bien. Las imágenes aparecen en el idioma elegido (también los boletos de ejemplo y la imagen que se ve al compartir el enlace), y hay una zona para compartir en redes sociales y dejar un comentario.
 - **Sin Microsoft Clarity**: el sitio deja de usar esta herramienta de análisis de visitas, que guardaba cookies de terceros.
 - **Código público del sorteo**: las guías, la ayuda y las preguntas frecuentes recomiendan ahora la aleatoriedad pública de drand en lugar de la lotería.

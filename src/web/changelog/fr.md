@@ -20,8 +20,8 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Avis sur les cookies** : la langue, le thème et le contraste sont désormais enregistrés via des cookies, avec un avis discret la première fois.
 - **Calendrier d’activités** : nouvel outil pour planifier plusieurs jours de la semaine, chacun avec sa propre configuration.
 - **Étiquettes numérotées avec modèle personnalisé** : taille et format au choix, numérotation automatique.
-- **Blog** sur `/blog`, en 23 langues, avec le premier article publié.
-- **Affiche de la fête** : nouveau générateur en A4/A3/A2 à partir du tarif, avec le programme de l’événement.
+- **Blog** : page sur `/blog`, en 23 langues ; les articles arrivent bientôt.
+- **Affiche de la fête** : nouveau générateur en A4/A3/A2, avec le programme de la fête, une image de fond personnelle et un code QR (par exemple, vers le tarif).
 - **Lire le numéro tiré à voix haute** : bouton sur la page du Tirage.
 - **Carte du gagnant** : PDF avec le prix, le numéro tiré et le QR code de vérification.
 - **Fiche de commande pour l’imprimeur** : PDF d’une page avec les spécifications du lot.
@@ -32,7 +32,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **API : callback à la fin du lot**, au lieu de simples consultations périodiques.
 - **API : fenêtre de requêtes, clé d’idempotence, validation sans coût, bons et étiquettes par lot**.
 - **Page de présentation de l'API** (`/api-publica`, liée dans le pied de page), expliquant à quoi elle sert et renvoyant vers la documentation Swagger, où une clé peut déjà être demandée.
-- **Mes sauvegardes** : un nouveau bouton enregistre le modèle, les chiffres et toutes les options sous un nom, pour les réutiliser plus tard — tout reste uniquement dans le navigateur, jamais sur le serveur. Il est aussi possible de demander un code (valable 90 jours) pour transporter les options (pas les fichiers) vers un autre appareil.
+- **Mes sauvegardes** : un nouveau bouton enregistre le modèle, les chiffres et toutes les options sous un nom, pour les réutiliser plus tard — tout reste dans le navigateur. Ce n'est que si vous demandez un code (valable 90 jours) pour transporter les options (pas les fichiers) vers un autre appareil que le serveur conserve ces options et le nom.
 - **Clé d'API sans attendre personne :** la personne qui demande une clé reçoit un code et la récupère elle-même, une seule fois, après approbation. Sans compte ni e-mail.
 - **Guides avec auteur et date :** chaque guide « comment faire » indique qui l'a écrit et quand il a été mis à jour.
 - **Panneau du propriétaire :** tombolas générées par taille, robots comptés à part et alerte quand les générations échouent, même si la base de données est indisponible.
@@ -57,7 +57,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Avis sur la licence** à la première étape du générateur.
 - **API : en-têtes de limite de requêtes** sur toutes les réponses.
 - **Avertissement de session sur le point d'expirer** : à l'étape « Créer », un avis discret prévient quand il ne reste que quelques minutes avant expiration par inactivité, avec un bouton pour continuer sans perdre le travail.
-- **Page d'accueil plus complète** : la landing (« / ») gagne une section « comment ça marche » en 3 étapes, des points forts (tirage vérifiable, séries et couleurs, 22 langues, sans compte ni filigrane), des cas d'usage reliés aux guides réels (écoles, associations, clubs, pompiers, fêtes, églises) et un résumé de la FAQ, avant l'appel final à créer la tombola.
+- **Page d'accueil plus complète** : la landing (« / ») gagne une section « comment ça marche » en 3 étapes, des points forts (tirage vérifiable, séries et couleurs, 23 langues, sans compte ni filigrane), des cas d'usage reliés aux guides réels (écoles, associations, clubs, pompiers, fêtes, églises) et un résumé de la FAQ, avant l'appel final à créer la tombola.
 - **Page d'accueil avec des images** : la feuille numérotée, une vue de l'outil à chaque étape et des dessins de la galerie ; textes plus courts, limite de 30 000 numéros correctement indiquée et bouton final bien visible. Les images s'affichent dans la langue choisie (y compris les tickets d'exemple et l'image visible lors du partage du lien), et un espace permet de partager sur les réseaux sociaux et de laisser un commentaire.
 - **Sans Microsoft Clarity** : le site n'utilise plus cet outil d'analyse des visites, qui déposait des cookies tiers.
 - **Code public du tirage** : les guides, l'aide et la FAQ recommandent désormais l'aléa public de drand au lieu de la loterie.

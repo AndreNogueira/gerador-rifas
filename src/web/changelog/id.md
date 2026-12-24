@@ -20,8 +20,8 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Pemberitahuan cookie**: bahasa, tema, dan kontras kini disimpan dalam cookie, dengan pemberitahuan ringkas pertama kali.
 - **Kalender kegiatan**: alat baru untuk merencanakan beberapa hari dalam seminggu, masing-masing dengan pengaturannya sendiri.
 - **Label bernomor dengan templat sendiri**: ukuran dan format dapat dipilih, penomoran otomatis.
-- **Blog** di `/blog`, dalam 23 bahasa, dengan artikel pertama terbit.
-- **Poster acara**: generator baru dalam A4/A3/A2 dari daftar harga, dengan susunan acara.
+- **Blog**: halaman di `/blog`, dalam 23 bahasa; artikel segera hadir.
+- **Poster acara**: generator baru dalam A4/A3/A2, dengan susunan acara, gambar latar sendiri dan kode QR (misalnya, untuk daftar harga).
 - **Membacakan nomor yang terundi**: tombol di halaman Pengundian.
 - **Kartu pemenang**: PDF berisi hadiah, nomor yang terundi, dan kode QR verifikasi.
 - **Lembar pesanan untuk percetakan**: PDF satu halaman berisi spesifikasi lot.
@@ -32,7 +32,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **API: callback di akhir batch**, bukan hanya pemeriksaan berkala.
 - **API: jendela permintaan, kunci idempotensi, validasi tanpa biaya, serta voucher dan label per batch**.
 - **Halaman promosi API** (`/api-publica`, ditautkan di footer), menjelaskan kegunaannya dan menautkan ke dokumentasi Swagger, tempat kunci sudah bisa diminta.
-- **Simpanan saya**: tombol baru menyimpan template, berkas angka, dan semua opsi dengan sebuah nama, untuk digunakan lagi nanti — semuanya hanya tersimpan di browser, tidak pernah di server. Juga bisa meminta kode (berlaku 90 hari) untuk membawa opsi (bukan berkasnya) ke perangkat lain.
+- **Simpanan saya**: tombol baru menyimpan template, berkas angka, dan semua opsi dengan sebuah nama, untuk digunakan lagi nanti — semuanya tersimpan di browser. Hanya jika Anda meminta kode (berlaku 90 hari) untuk membawa opsi (bukan berkasnya) ke perangkat lain, server menyimpan opsi tersebut dan namanya.
 - **Kunci API tanpa menunggu siapa pun:** pemohon kunci menerima sebuah kode dan mengambil kuncinya sendiri, hanya sekali, setelah disetujui. Tanpa akun atau e-mail.
 - **Panduan dengan penulis dan tanggal:** setiap panduan menyebut siapa penulisnya dan kapan diperbarui.
 - **Panel pemilik:** jumlah undian yang dibuat menurut ukuran, robot dihitung terpisah, dan peringatan saat pembuatan gagal, bahkan ketika basis data mati.
@@ -57,7 +57,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Pemberitahuan lisensi** pada langkah pertama generator.
 - **API: header batas permintaan** pada semua respons.
 - **Peringatan sesi akan segera berakhir**: pada langkah "Buat", peringatan diskret muncul saat tersisa beberapa menit sebelum berakhir karena tidak aktif, dengan tombol untuk melanjutkan tanpa kehilangan pekerjaan.
-- **Beranda yang lebih lengkap**: landing page ("/") mendapatkan bagian "cara kerja" dalam 3 langkah, sorotan (undian yang dapat diverifikasi, seri dan warna, 22 bahasa, tanpa akun atau tanda air), studi kasus yang terhubung ke panduan asli (sekolah, perkumpulan, klub, pemadam kebakaran, pesta, gereja), dan ringkasan pertanyaan yang sering diajukan, sebelum ajakan akhir untuk membuat undian.
+- **Beranda yang lebih lengkap**: landing page ("/") mendapatkan bagian "cara kerja" dalam 3 langkah, sorotan (undian yang dapat diverifikasi, seri dan warna, 23 bahasa, tanpa akun atau tanda air), studi kasus yang terhubung ke panduan asli (sekolah, perkumpulan, klub, pemadam kebakaran, pesta, gereja), dan ringkasan pertanyaan yang sering diajukan, sebelum ajakan akhir untuk membuat undian.
 - **Halaman utama dengan gambar**: lembar bernomor, tampilan alat di setiap langkah, dan desain dari galeri; teks lebih singkat, batas 30.000 nomor dijelaskan dengan benar, dan tombol akhir yang terlihat jelas. Gambar tampil dalam bahasa yang dipilih (termasuk tiket contoh dan gambar saat tautan dibagikan), dan ada tempat untuk berbagi di media sosial serta meninggalkan komentar.
 - **Tanpa Microsoft Clarity**: situs tidak lagi memakai alat analisis kunjungan ini, yang menyimpan cookie pihak ketiga.
 - **Kode publik undian**: panduan, bantuan, dan tanya jawab kini menyarankan keacakan publik drand, bukan lotre.

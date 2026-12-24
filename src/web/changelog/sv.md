@@ -20,8 +20,8 @@
 - **Cookiemeddelande**: språk, tema och kontrast sparas nu i cookies, med ett diskret meddelande första gången.
 - **Aktivitetskalender**: nytt verktyg för att planera flera veckodagar, var och en med egen inställning.
 - **Numrerade etiketter med egen mall**: storlek och format valbart, automatisk numrering.
-- **Blogg** på `/blog`, på 23 språk, med den första publicerade artikeln.
-- **Festaffisch**: ny generator i A4/A3/A2 utifrån prislistan, med evenemangets program.
+- **Blogg**: sida på `/blog`, på 23 språk; artiklar kommer snart.
+- **Festaffisch**: ny generator i A4/A3/A2, med festens program, egen bakgrundsbild och en QR-kod (till exempel till prislistan).
 - **Läsa upp det dragna numret**: knapp på Dragningens sida.
 - **Vinnarkort**: PDF med priset, det dragna numret och verifierings-QR-koden.
 - **Beställningsblankett för tryckeriet**: ensidig PDF med partiets specifikationer.
@@ -32,7 +32,7 @@
 - **API: callback när partiet är klart**, istället för bara periodisk avfrågning.
 - **API: förfrågningsfönster, idempotensnyckel, kostnadsfri validering, kuponger och etiketter per parti**.
 - **API-presentationssida** (`/api-publica`, länkad i sidfoten) som förklarar vad den är till för och länkar till Swagger-dokumentationen, där en nyckel redan kan begäras.
-- **Mina sparade**: en ny knapp sparar mallen, siffrorna och alla inställningar under ett namn, för återanvändning senare — allt stannar bara i webbläsaren, aldrig på servern. Det går också att begära en kod (giltig i 90 dagar) för att föra över inställningarna (inte filerna) till en annan enhet.
+- **Mina sparade**: en ny knapp sparar mallen, siffrorna och alla inställningar under ett namn, för återanvändning senare — allt stannar i webbläsaren. Bara om du begär en kod (giltig i 90 dagar) för att föra över inställningarna (inte filerna) till en annan enhet sparar servern de inställningarna och namnet.
 - **API-nyckel utan att vänta på någon:** den som begär en nyckel får en kod och hämtar den själv, en enda gång, efter godkännande. Utan konto eller e-post.
 - **Guider med författare och datum:** varje guide anger vem som skrev den och när den uppdaterades.
 - **Ägarens panel:** genererade lotterier per storlek, robotar räknade för sig och en varning när genereringar misslyckas, även om databasen ligger nere.
@@ -57,7 +57,7 @@
 - **Licensmeddelande** i generatorns första steg.
 - **API: rubriker för förfrågningsgräns** i alla svar.
 - **Varning om snart utgången session**: i steget "Skapa" varnar en diskret notis när bara några minuter återstår innan sessionen upphör på grund av inaktivitet, med en knapp för att fortsätta utan att förlora arbetet.
-- **Mer utförlig startsida**: landningssidan ("/") får ett avsnitt "så här fungerar det" i 3 steg, höjdpunkter (verifierbar dragning, serier och färger, 22 språk, inget konto eller vattenstämpel), användningsfall länkade till de riktiga guiderna (skolor, föreningar, klubbar, brandkårer, fester, kyrkor) och en sammanfattning av vanliga frågor, före den sista uppmaningen att skapa lotteriet.
+- **Mer utförlig startsida**: landningssidan ("/") får ett avsnitt "så här fungerar det" i 3 steg, höjdpunkter (verifierbar dragning, serier och färger, 23 språk, inget konto eller vattenstämpel), användningsfall länkade till de riktiga guiderna (skolor, föreningar, klubbar, brandkårer, fester, kyrkor) och en sammanfattning av vanliga frågor, före den sista uppmaningen att skapa lotteriet.
 - **Startsida med bilder**: det numrerade arket, en vy av verktyget i varje steg och designer ur galleriet; kortare texter, gränsen på 30 000 nummer rätt angiven och en sista knapp som syns bra. Bilderna visas på det valda språket (även exempellotterna och bilden som syns när länken delas), och det finns en plats för att dela i sociala medier och lämna en kommentar.
 - **Inget Microsoft Clarity längre**: webbplatsen använder inte längre detta besöksanalysverktyg, som satte tredjepartscookies.
 - **Offentlig dragningskod**: guider, hjälp och vanliga frågor rekommenderar nu drands offentliga slump i stället för lotteriet.
