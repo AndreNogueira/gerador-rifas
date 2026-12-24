@@ -33,6 +33,7 @@
   --filtro-coluna: drop-shadow(0 10px 16px color-mix(in srgb, var(--sombra-cor) 28%, transparent));
 
   // a faixa: azul-noite com os raios de leque dourados e o recorte em degraus
+  --cor-barra: light-dark(#0b1a33, #070c19);
   --banda:
     repeating-conic-gradient(from 270deg at 50% 118%, rgb(230 197 110 / 22%) 0 2.5deg, transparent 2.5deg 9deg),
     linear-gradient(180deg, light-dark(#0b1a33, #070c19), light-dark(#14284d, #0f1a33) 80%, light-dark(#0b1a33, #070c19));

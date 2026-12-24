@@ -8,6 +8,15 @@ import { Ligacao } from "./rota";
 
 // as mesmas de `guias.PARA_PUBLICOS` (src/web/guias/__init__.py): os guias por público, para os cartões de "casos de uso".
 // O valor é o desenho da galeria que ilustra cada um (`public/landing/bilhete-<id>-<lg>.webp`, `scripts/gerar_imagens_landing.py`).
+// «Para o resto da festa» (#281): as mesmas ligações que `seo._party_tools_html`
+const FERRAMENTAS_DA_FESTA = [
+  ["/precario", "web_precario_titulo"],
+  ["/cartaz", "web_cartaz_titulo"],
+  ["/calendario-de-atividades", "web_calendario_titulo"],
+  ["/calculadora-de-rifa", "web_calculadora"],
+  ["/sorteio", "web_sorteio"],
+] as const;
+
 const CASOS_DE_USO: Record<string, string> = {
   escolas: "escola",
   associacoes: "festival",
@@ -154,6 +163,7 @@ export function Landing() {
             >
               {t("web_lp_galeria_cta")}
             </Ligacao>
+            <Ligacao para="/modelos-de-rifa">{t("web_modelos_t")}</Ligacao>
           </p>
         </section>
 
@@ -187,6 +197,19 @@ export function Landing() {
               </li>
             ))}
           </ul>
+        </section>
+
+        <section className="landing-seccao" data-testid="landing-ferramentas">
+          <div className="landing-titulo-seccao">
+            <h2>{t("web_lp_ferramentas_titulo")}</h2>
+          </div>
+          <p className="guia-ligacoes">
+            {FERRAMENTAS_DA_FESTA.map(([para, chave]) => (
+              <Ligacao key={para} para={para} className="botao secundario">
+                {t(chave)}
+              </Ligacao>
+            ))}
+          </p>
         </section>
 
         {perguntas && perguntas.length > 0 && (

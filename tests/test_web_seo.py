@@ -137,7 +137,8 @@ def test_a_pagina_inicial_tem_dados_estruturados_validos(publico):
     for caminho in ("/tutorial", "/video", "/sobre"):                        # so BreadcrumbList + WebPage (issue #219) e os dois nos
         h = publico.get(caminho).text                                        # que a WebPage refere (issue #323): sem outros tipos
         blocos = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h)]
-        assert {n["@type"] for b in blocos for n in b.get("@graph", [b])} <= {"BreadcrumbList", "WebPage", "Organization", "WebSite"}
+        proprios = {"VideoObject"} if caminho == "/video" else set()      # issue #322
+        assert {n["@type"] for b in blocos for n in b.get("@graph", [b])} <= {"BreadcrumbList", "WebPage", "Organization", "WebSite"} | proprios
 
 
 def test_o_tutorial_leva_o_texto_real_de_todos_os_topicos(publico):
@@ -167,9 +168,9 @@ def test_sitemap_so_tem_as_paginas_publicas(publico):
     assert r.status_code == 200 and r.headers["content-type"].startswith("application/xml")
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls = [e.text for e in ElementTree.fromstring(r.text).findall("s:url/s:loc", ns)]
-    paginas = ["/", "/criar", "/tutorial", "/video", "/sobre", "/api-publica", "/sorteio", "/editor", "/calculadora-de-rifa", "/calendario-de-atividades", "/cartaz", "/como-fazer", "/rifas-para-escolas", "/rifas-para-associacoes", "/rifas-para-clubes", "/rifas-para-bombeiros", "/rifas-para-festas", "/rifas-para-igrejas", "/precario", "/como-fazer-o-precario-de-uma-festa", "/como-numerar-bilhetes-de-rifa", "/sorteio-de-rifa-verificavel", "/quantos-bilhetes-de-rifa-fazer", "/exemplo-de-rifa-resolvido", "/rifa-ou-outra-forma-de-angariar-fundos", "/glossario-de-rifas", "/perguntas-frequentes", "/termos", "/privacidade", "/contacto", "/changelog"]
+    paginas = ["/", "/criar", "/tutorial", "/video", "/sobre", "/api-publica", "/sorteio", "/editor", "/modelos-de-rifa", "/calculadora-de-rifa", "/calendario-de-atividades", "/cartaz", "/como-fazer", "/rifas-para-escolas", "/rifas-para-associacoes", "/rifas-para-clubes", "/rifas-para-bombeiros", "/rifas-para-festas", "/rifas-para-igrejas", "/precario", "/como-fazer-o-precario-de-uma-festa", "/como-numerar-bilhetes-de-rifa", "/sorteio-de-rifa-verificavel", "/quantos-bilhetes-de-rifa-fazer", "/exemplo-de-rifa-resolvido", "/rifa-ou-outra-forma-de-angariar-fundos", "/glossario-de-rifas", "/perguntas-frequentes", "/termos", "/privacidade", "/contacto", "/changelog"]
     assert urls[::len(i18n.LINGUAS)] == [f"{URL}{c}" for c in paginas]                    # por pagina: primeiro o portugues (sem prefixo), depois as outras com prefixo (ver test_web_seo_linguas.py)
-    assert len(urls) == 31 * len(i18n.LINGUAS) and len(set(urls)) == len(urls)  # issue #242: +1, /api-publica
+    assert len(urls) == 32 * len(i18n.LINGUAS) and len(set(urls)) == len(urls)  # issue #242: +1, /api-publica; #313: +1, /modelos-de-rifa
 
 
 def test_sitemap_tem_lastmod_da_versao_atual(publico):
@@ -649,7 +650,7 @@ def test_a_faq_responde_a_como_numerar_no_canva_e_no_word_e_o_guia_liga_la():
     from web import faq
 
     for lg in i18n.LINGUAS:
-        perguntas = {p["id"]: p for p in faq.perguntas(lg) if p["id"]}
+        perguntas = {p["id"]: p for p in faq.perguntas(lg) if p["id"].startswith("numerar")}
         assert set(perguntas) == {"numerar-canva", "numerar-word"}
         canva, word = perguntas["numerar-canva"], perguntas["numerar-word"]
         assert "Canva" in canva["pergunta"] and "Word" in word["pergunta"] and "0123456789" in canva["resposta"]
@@ -661,3 +662,84 @@ def test_a_faq_responde_a_como_numerar_no_canva_e_no_word_e_o_guia_liga_la():
             assert f'<h2 id="{id_}">{html.escape(p["pergunta"])}</h2><p>{html.escape(p["resposta"])}</p>' in html_faq
             destino = seo.caminho_na_lingua("/perguntas-frequentes", lg) + f"#{id_}"
             assert f'<a href="{destino}">{html.escape(p["pergunta"])}</a>' in html_guia, (lg, id_)
+
+
+def _duracao_mp4(ficheiro) -> float:
+    """A duração em segundos, lida do átomo `mvhd` (sem ffmpeg)."""
+    dados = ficheiro.read_bytes()
+    i = dados.index(b"mvhd") + 4
+    if dados[i] == 1:
+        escala, total = int.from_bytes(dados[i + 20:i + 24], "big"), int.from_bytes(dados[i + 24:i + 32], "big")
+    else:
+        escala, total = int.from_bytes(dados[i + 12:i + 16], "big"), int.from_bytes(dados[i + 16:i + 20], "big")
+    return total / escala
+
+
+@pytest.mark.parametrize("lg", ["pt", "pt-br", "en", "de"])
+def test_video_tem_videoobject_com_valores_do_proprio_ficheiro(lg):
+    """#322: os campos obrigatórios do `VideoObject`, a capa que existe e a duração que é mesmo a do vídeo."""
+    cabecalho = seo.header(seo.ROTAS["/video"], URL, lg)
+    blocos = [json.loads(b) for b in re.findall(r'<script type="application/ld\+json">(.*?)</script>', cabecalho, re.S)]
+    video = next(b for b in blocos if b["@type"] == "VideoObject")
+    lingua = "pt" if lg.startswith("pt") else "en"
+    assert video["name"] and video["description"] and video["inLanguage"] == lingua
+    assert video["thumbnailUrl"] == f"{URL}/capas/tutorial_{lingua}.jpg"
+    assert video["contentUrl"] == f"{URL}/videos/tutorial_{lingua}.mp4"
+    assert re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\+00:00", video["uploadDate"])
+    raiz = Path(__file__).resolve().parents[1]
+    assert (raiz / "src/web/frontend/public/capas" / f"tutorial_{lingua}.jpg").is_file()
+    m = re.fullmatch(r"PT(\d+)M(\d+)S", video["duration"])
+    segundos = int(m[1]) * 60 + int(m[2])
+    assert abs(segundos - _duracao_mp4(raiz / "app/assets/video" / f"tutorial_{lingua}.mp4")) < 1
+    assert f"/videos/tutorial_{lingua}.mp4" in seo.ROTAS["/video"].corpo(lg)
+
+
+@pytest.mark.parametrize("lg", list(i18n.LINGUAS))
+def test_o_sorteio_diz_o_que_faz_no_titulo_e_no_texto(lg):
+    """#314: título até 60 letras, o H1 do React, texto com passos e ligações ao guia, às perguntas e a `/criar`."""
+    pagina = seo.ROTAS["/sorteio"]
+    titulo, corpo = pagina.titulo(lg), pagina.corpo(lg)
+    assert titulo != i18n.traduzir("web_sorteio", lg) and len(titulo) <= 60, (lg, titulo)
+    assert f"<h1>{html.escape(i18n.traduzir('web_sorteio_h1', lg))}</h1>" in corpo
+    assert corpo.count("<h2>") >= 6 and corpo.count("<li>") == 3 and "{" not in corpo
+    for destino in ("/criar", "/sorteio-de-rifa-verificavel", "/perguntas-frequentes"):
+        assert f'href="{seo.caminho_na_lingua(destino, lg)}' in corpo
+    if lg == "pt":
+        assert len(re.sub("<[^>]+>", " ", corpo).split()) >= 300
+        assert "semente" not in corpo.lower() and "lotaria" not in corpo.lower()
+
+
+@pytest.mark.parametrize("lg", list(i18n.LINGUAS))
+def test_o_cartaz_procura_se_como_cartaz_para_imprimir(lg):
+    titulo = seo.ROTAS["/cartaz"].titulo(lg)
+    assert len(titulo) <= 60 and f"<h1>{html.escape(i18n.traduzir('web_cartaz_h1', lg))}</h1>" in seo.ROTAS["/cartaz"].corpo(lg)
+
+
+@pytest.mark.parametrize("lg", ["pt", "pt-br", "en", "de"])
+def test_as_ferramentas_ligam_ao_gerador_no_html_inicial(lg):
+    """#281."""
+    criar = f'<a href="{seo.caminho_na_lingua("/criar", lg)}">'
+    for caminho in ("/sorteio", "/precario", "/calendario-de-atividades", "/cartaz", "/calculadora-de-rifa"):
+        assert criar in seo.ROTAS[caminho].corpo(lg), caminho
+    inicial = seo.ROTAS["/"].corpo(lg)
+    assert html.escape(i18n.traduzir("web_lp_ferramentas_titulo", lg)) in inicial
+    for caminho in ("/precario", "/cartaz", "/calendario-de-atividades", "/calculadora-de-rifa", "/sorteio"):
+        assert f'<a href="{seo.caminho_na_lingua(caminho, lg)}">' in inicial, caminho
+    for guia in ("quantos", "exemplo"):
+        corpo = seo.ROTAS[guias.CAMINHOS[guia]].corpo(lg)
+        assert f'<a href="{seo.caminho_na_lingua("/calculadora-de-rifa", lg)}">' in corpo, guia
+
+
+@pytest.mark.parametrize("lg", list(i18n.LINGUAS))
+def test_a_pagina_dos_modelos_mostra_os_25_desenhos(lg):
+    """#313: 25 imagens que existem, cada uma com `alt` próprio, a ligar ao gerador com o desenho escolhido."""
+    corpo = seo.ROTAS["/modelos-de-rifa"].corpo(lg)
+    imagens = re.findall(r'<a href="([^"]+)"><img src="(/galeria/[^"]+)" alt="([^"]+)"', corpo)
+    assert len(imagens) == 25 and len({a for _, _, a in imagens}) == 25
+    publico_ = Path(__file__).resolve().parents[1] / "src/web/frontend/public"
+    for destino, src, _ in imagens:
+        assert destino.startswith(seo.caminho_na_lingua("/criar", lg) + "?galeria="), destino
+        assert (publico_ / src.lstrip("/")).is_file(), src
+    assert len(seo.ROTAS["/modelos-de-rifa"].titulo(lg)) <= 60
+    for origem in ("/", "/como-fazer"):
+        assert f'href="{seo.caminho_na_lingua("/modelos-de-rifa", lg)}"' in seo.ROTAS[origem].corpo(lg), origem

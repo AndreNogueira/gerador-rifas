@@ -15,6 +15,7 @@ import {
   MOEDAS,
   moedaPadrao,
 } from "./rentabilidade";
+import { comPrefixo } from "./rota";
 
 function nomeMoeda(codigo: string, lingua: string): string {
   try {
@@ -117,6 +118,7 @@ export function Calculadora() {
     lerInteiro(vendidos) === null ||
     lerDinheiro(entregue, lingua) === null;
   const campo = { lingua, formatar };
+  const quantos = lerInteiro(c.nBilhetes) ?? 0;
 
   return (
     <div className="pagina">
@@ -213,6 +215,18 @@ export function Calculadora() {
             </p>
           )}
         </div>
+        {/* a quantidade escrita segue para o gerador (`ate`, como em «Copiar ligação»): carrega-se a página, que é quando a ligação se lê */}
+        {quantos > 0 && (
+          <p>
+            <a
+              className="botao"
+              href={comPrefixo(`/criar?de=1&ate=${quantos}`, lingua)}
+              data-testid="calc-criar"
+            >
+              {t("web_calc_criar", { n: quantos })}
+            </a>
+          </p>
+        )}
         <p className="suave">{t("web_calc_como")}</p>
       </section>
       <section className="cartao calculadora" data-testid="reconciliar">

@@ -127,6 +127,26 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "추첨권 생성기가 무엇이고 어떻게 작동하며 무엇을 사용하는지 안내합니다. Windows 앱과 같은 엔진을 이제 브라우저에서 씁니다.",
         "hi": "रैफ़ल जनरेटर क्या है, कैसे काम करता है और क्या इस्तेमाल करता है। Windows ऐप वाला ही इंजन, अब ब्राउज़र में।",
     },
+    "t_sorteio": {
+        "pt": "Sorteio online de números de rifa, grátis",
+        "en": "Online raffle number draw, free",
+        "es": "Sorteo online de números de rifa, gratis",
+        "fr": "Tirage de numéros de tombola en ligne gratuit",
+        "de": "Losnummern online ziehen, kostenlos",
+        "it": "Estrazione numeri lotteria online, gratis",
+        "nl": "Lotnummers online trekken, gratis",
+        "pl": "Losowanie numerów loterii online za darmo",
+        "sv": "Dra lottnummer online, gratis",
+        "cs": "Online losování čísel tomboly zdarma",
+        "ro": "Tragere online de numere de tombolă, gratuit",
+        "el": "Online κλήρωση αριθμών λαχνών, δωρεάν",
+        "ru": "Онлайн-розыгрыш номеров лотереи, бесплатно",
+        "tr": "Ücretsiz çevrim içi çekiliş numarası çekme",
+        "zh": "在线抽取抽奖券号码，免费使用",
+        "ja": "オンラインで抽選番号を選ぶ（無料）",
+        "ko": "무료 온라인 추첨 번호 뽑기",
+        "hi": "मुफ़्त ऑनलाइन रैफ़ल नंबर ड्रॉ",
+    },
     "d_sorteio": {
         "pt": "Sorteie números premiados de forma que qualquer pessoa possa repetir o sorteio e confirmar o resultado, com um código público do sorteio.",
         "en": "Draw winning numbers so that anyone can repeat the draw and confirm the result, using a public draw code.",
@@ -146,6 +166,26 @@ CHAVES: dict[str, dict[str, str]] = {
         "ja": "抽選の公開コードを使い、誰でも抽選をやり直して結果を確認できる形で当選番号を抽選します。",
         "ko": "추첨 공개 코드를 사용해 누구나 추첨을 다시 해 보고 결과를 확인할 수 있게 당첨 번호를 뽑습니다.",
         "hi": "ड्रॉ के सार्वजनिक कोड से विजेता नंबर ऐसे चुनें कि कोई भी ड्रॉ दोहराकर नतीजा जाँच सके।",
+    },
+    "d_modelos": {
+        "pt": "Escolha entre 25 modelos de rifa com talão, escreva o nome, os prémios e a data e descarregue o PDF numerado. Grátis, sem conta e sem Canva.",
+        "en": "Choose from 25 raffle ticket templates with a stub, type the name, prizes and date and download the numbered PDF. Free, no account, no Canva.",
+        "es": "Elija entre 25 plantillas de rifa con talón, escriba el nombre, los premios y la fecha y descargue el PDF numerado. Gratis, sin cuenta y sin Canva.",
+        "fr": "Choisissez parmi 25 modèles de billets de tombola à souche, saisissez nom, lots et date et téléchargez le PDF numéroté. Gratuit, sans compte ni Canva.",
+        "de": "Wählen Sie aus 25 Losvorlagen mit Abriss, geben Sie Name, Preise und Datum ein und laden Sie das nummerierte PDF. Kostenlos, ohne Konto und Canva.",
+        "it": "Scelga tra 25 modelli di biglietti con matrice, scriva nome, premi e data e scarichi il PDF numerato. Gratis, senza account e senza Canva.",
+        "nl": "Kies uit 25 lotsjablonen met controlestrook, typ naam, prijzen en datum en download de genummerde PDF. Gratis, zonder account en zonder Canva.",
+        "pl": "Wybierz jeden z 25 wzorów losów z odcinkiem, wpisz nazwę, nagrody i datę i pobierz ponumerowany PDF. Za darmo, bez konta i bez Canvy.",
+        "sv": "Välj bland 25 lottmallar med talong, skriv namn, vinster och datum och ladda ned den numrerade PDF-filen. Gratis, utan konto och utan Canva.",
+        "cs": "Vyberte si z 25 vzorů losů s ústřižkem, zadejte název, ceny a datum a stáhněte očíslované PDF. Zdarma, bez účtu a bez Canvy.",
+        "ro": "Alegeți dintre 25 de modele de bilete cu talon, scrieți numele, premiile și data și descărcați PDF-ul numerotat. Gratuit, fără cont și fără Canva.",
+        "el": "Διαλέξτε από 25 πρότυπα λαχνών με απόκομμα, γράψτε όνομα, δώρα και ημερομηνία και κατεβάστε το αριθμημένο PDF. Δωρεάν, χωρίς λογαριασμό και Canva.",
+        "ru": "Выберите один из 25 шаблонов билетов с корешком, впишите название, призы и дату и скачайте PDF с номерами. Бесплатно, без регистрации и Canva.",
+        "tr": "Koçanlı 25 bilet şablonundan birini seçin, adı, ödülleri ve tarihi yazın, numaralı PDF'yi indirin. Ücretsiz, hesapsız ve Canva'sız.",
+        "zh": "从 25 款带存根的抽奖券模板中选择，填写名称、奖品和日期，下载已编号的 PDF。免费，无需账号，无需 Canva。",
+        "ja": "半券付き抽選券テンプレート25種類から選び、名称・賞品・日付を入力して番号入りPDFをダウンロード。無料、アカウント不要、Canva不要。",
+        "ko": "보관증이 있는 추첨권 템플릿 25가지 중에서 고르고 이름, 상품, 날짜를 입력해 번호가 매겨진 PDF를 내려받으세요. 무료, 계정·Canva 불필요.",
+        "hi": "प्रतिपर्ण वाले 25 रैफ़ल टिकट टेम्पलेट में से चुनें, नाम, इनाम और तारीख लिखें और क्रमांकित PDF डाउनलोड करें। मुफ़्त, बिना खाते और Canva के।",
     },
     "d_editor": {
         "pt": "Desenhe a sua rifa sem o Canva: textos, retângulos, linhas e o número 0001, e use o resultado como template para gerar os bilhetes numerados.",
@@ -801,8 +841,12 @@ CHAVES["d_landing"]["pt-br"] = (
 )
 # mesmo problema, alargado a mais paginas (issue #220, M7.description.duplicate_across_urls): nenhuma destas descricoes tinha
 # palavra do glossario de core/ptbr.py para trocar, e saiam identicas as de Portugal
+CHAVES["t_sorteio"]["pt-br"] = "Sorteio online grátis de números de rifa"
 CHAVES["d_sorteio"]["pt-br"] = (
     "Sorteie o número premiado de um jeito que qualquer pessoa consiga repetir o sorteio e conferir o resultado, com um código público do sorteio."
+)
+CHAVES["d_modelos"]["pt-br"] = (
+    "Escolha entre 25 modelos de rifa com canhoto, escreva o nome, os prêmios e a data e baixe o PDF numerado. Grátis, sem cadastro e sem Canva."
 )
 CHAVES["d_editor"]["pt-br"] = (
     "Crie o modelo da sua rifa sem precisar do Canva: textos, retângulos, linhas e o número 0001, e use o resultado para gerar os bilhetes numerados."

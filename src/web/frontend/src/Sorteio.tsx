@@ -9,6 +9,7 @@ import { Back } from "./paginas";
 import { textoDoErro } from "./rede";
 import { Ligacao } from "./rota";
 import { SeletorDesenho } from "./SeletorDesenho";
+import { SorteioTexto } from "./SorteioTexto";
 import {
   type Intervalo,
   lerExcluir,
@@ -256,7 +257,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
   return (
     <div className="pagina">
       <section className="cartao sorteio">
-        <h1>{t("web_sorteio")}</h1>
+        <h1>{t("web_sorteio_h1")}</h1>
         <p className="texto-longo">{t("web_sorteio_intro")}</p>
         <div className="linha">
           <label>
@@ -498,8 +499,14 @@ export function Sorteio({ qr }: { qr: boolean }) {
             {t("web_lp_ver_guia")}
           </Ligacao>
         </p>
+        <p>
+          <Ligacao para="/criar" data-testid="sorteio-criar">
+            {t("web_sorteio_criar")}
+          </Ligacao>
+        </p>
         <Back />
       </section>
+      <SorteioTexto />
     </div>
   );
 }

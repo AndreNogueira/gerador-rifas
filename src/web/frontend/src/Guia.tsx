@@ -185,6 +185,11 @@ export function Guia({ nome, responsavel }: { nome: string; responsavel: string 
                   </Ligacao>
                 );
               })()}
+              {(nome === "quantos" || nome === "exemplo") && (
+                <Ligacao para="/calculadora-de-rifa" className="botao secundario">
+                  {t("web_calculadora")}
+                </Ligacao>
+              )}
               <Ligacao para="/editor" className="botao secundario">
                 {t("web_editor")}
               </Ligacao>

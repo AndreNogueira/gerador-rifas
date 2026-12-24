@@ -38,6 +38,7 @@
   --sombra-visor: 4px 4px 0 var(--t-rosa);
 
   // a faixa: quatro círculos de tinta sobre papel claro, que se multiplicam onde se cruzam
+  --cor-barra: light-dark(#f3efe6, #e9e4d6);
   --banda:
     radial-gradient(circle at 16% 38%, #ffe800 0 5.2rem, transparent 5.25rem),
     radial-gradient(circle at 60% 52%, var(--t-azul) 0 7rem, transparent 7.05rem),

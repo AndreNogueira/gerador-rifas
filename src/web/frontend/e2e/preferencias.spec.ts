@@ -9,8 +9,9 @@ async function escolher(page: Page, id: "lingua" | "tema" | "visual", valor: str
   const direto = page.getByTestId(id);
   await expect(page.locator(".topo .cluster")).toBeVisible(); // a app já arrancou (antes disso só há a casca)
   if (await direto.isVisible()) return direto.selectOption(valor);
-  await page.getByTestId("nav-burger").click();
-  await page.getByTestId(`burger-${id}`).selectOption(valor);
+  const noMenu = page.getByTestId(`burger-${id}`);
+  if (!(await noMenu.isVisible())) await page.getByTestId("nav-burger").click(); // o menu pode já estar aberto
+  await noMenu.selectOption(valor);
 }
 
 async function cookie(page: Page, nome: string): Promise<string | undefined> {
@@ -80,4 +81,22 @@ test("preferencias: «Esquecer as minhas escolhas» apaga os cookies; o aviso te
   await page.getByTestId("aviso-cookies-esquecer").click();
   await expect(page.getByTestId("aviso-cookies")).toBeHidden();
   expect(await cookie(page, "rifas_tema")).toBeUndefined();
+});
+
+test("preferencias: a barra do browser (theme-color) tem a cor do topo do tema e do modo (#289)", async ({
+  page,
+}) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/criar");
+  const barra = () => page.locator('meta[name="theme-color"]').getAttribute("content");
+  await escolher(page, "visual", "premiado");
+  await expect.poll(barra).toBe("rgb(74, 31, 214)");
+  await escolher(page, "visual", "natal");
+  await expect.poll(barra).toBe("rgb(10, 74, 43)");
+  await escolher(page, "tema", "escuro");
+  await expect.poll(barra).toBe("rgb(6, 40, 26)");
+  await escolher(page, "tema", "auto");
+  await expect.poll(barra).toBe("rgb(10, 74, 43)");
+  await page.emulateMedia({ colorScheme: "dark" }); // o sistema muda com a página aberta
+  await expect.poll(barra).toBe("rgb(6, 40, 26)");
 });

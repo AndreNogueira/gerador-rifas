@@ -71,7 +71,8 @@ def get_tutorial(request: Request, lg: str = Depends(language)) -> Tutorial:
                     lista.append(Imagem(url=f"/api/tutorial/recorte/{lg}/{img[1]}/{img[2]}.png", largura=round(r[1])))
         v = tutorial.video_da_funcionalidade(pasta_video, "web", id_, lg) if id_ else None
         saida.append(Topico(menu=menu, titulo=titulo, texto=texto, imagens=lista, video=f"/videos/{v.name}" if v else ""))
-    video = tutorial.ficheiro_video(config.pasta_assets() / "video", lg)
+    # o tutorial gravado do próprio site (`site_tutorial_<lg>.mp4`), quando existir; o `tutorial_<lg>.mp4` é o da app Windows (#362)
+    video = tutorial.video_da_funcionalidade(pasta_video, "site", "tutorial", lg) or tutorial.ficheiro_video(pasta_video, lg)
     return Tutorial(topicos=saida, video=f"/videos/{video.name}" if video else "")
 
 

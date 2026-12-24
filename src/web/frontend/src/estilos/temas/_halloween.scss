@@ -30,6 +30,7 @@
   --filtro-coluna: drop-shadow(0 8px 14px color-mix(in srgb, var(--sombra-cor) 30%, transparent));
 
   // a lua, três morcegos (triângulos) e o roxo da noite por baixo
+  --cor-barra: light-dark(#2a0f45, #1a0a2c);
   --banda:
     radial-gradient(circle at 86% 42%, #ffe9a8 0 1.5rem, rgb(255 233 168 / 28%) 1.55rem 2.6rem, transparent 2.7rem),
     radial-gradient(circle at 24% 38%, #000 0 0.2rem, transparent 0.24rem) 0 0 / 14rem 100% no-repeat,

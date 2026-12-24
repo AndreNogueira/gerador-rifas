@@ -5,7 +5,7 @@ import { guardarBlob, useUmPedidoPorBotao } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { FUNDO_LADO, prepararFoto } from "./foto";
 import { useI18n } from "./i18n";
-import { Back } from "./paginas";
+import { Back, LigacaoParaRifas } from "./paginas";
 import { erroDeConteudo, textoDoErro, useTentarDeNovo } from "./rede";
 
 const CHAVE = "rifas.cartaz"; // o rascunho fica só neste browser (nunca no servidor)
@@ -207,10 +207,10 @@ export function Cartaz() {
   return (
     <div className="pagina precario cartaz">
       <article className="cartao texto-pagina" data-testid="cartaz">
-        <h1>{t("web_cartaz_titulo")}</h1>
+        <h1>{t("web_cartaz_h1")}</h1>
         <p className="texto-longo">{t("web_cartaz_intro")}</p>
         <p>
-          <Back />
+          <Back /> <LigacaoParaRifas />
         </p>
       </article>
       <div className="precario-grelha">

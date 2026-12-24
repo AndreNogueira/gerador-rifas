@@ -19,7 +19,7 @@ from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
 
-from core import i18n, tutorial
+from core import galeria, i18n, tutorial
 from fastapi import Request
 
 from . import VERSAO, blog, changelog, config, faq, glossario, guias, textos_legais
@@ -187,6 +187,21 @@ def _share_image(lg: str) -> str:
     return f"/landing/partilha-{lg}.jpg"
 
 
+# «Para o resto da festa» na página inicial (#281): as mesmas ligações que `Landing.tsx`
+_PARTY_TOOLS = (("/precario", "web_precario_titulo"), ("/cartaz", "web_cartaz_titulo"), ("/calendario-de-atividades", "web_calendario_titulo"),
+                ("/calculadora-de-rifa", "web_calculadora"), ("/sorteio", "web_sorteio"))
+
+
+def _party_tools_html(lg: str) -> str:
+    itens = "".join(f'<li><a href="{_escaped_path(lg, c)}">{html.escape(_page_name(chave)(lg))}</a></li>' for c, chave in _PARTY_TOOLS)
+    return f"<section><h2>{html.escape(i18n.traduzir('web_lp_ferramentas_titulo', lg))}</h2><ul>{itens}</ul></section>"
+
+
+def _raffle_link(lg: str, chave: str = "web_festa_rifa") -> str:
+    """A ligação das outras ferramentas para o gerador (#281)."""
+    return f'<p><a href="{_escaped_path(lg, "/criar")}">{html.escape(i18n.traduzir(chave, lg))}</a></p>'
+
+
 def _body_landing(lg: str) -> str:
     """O corpo de `/` (B5b, reforçado nas issues #223/#228): a página inicial explicativa — introdução, «como funciona»
     em 3 passos, destaques, casos de uso (ligados aos guias reais de `guias.PARA_PUBLICOS`), um resumo da FAQ e um
@@ -213,9 +228,10 @@ def _body_landing(lg: str) -> str:
         f"<h1>{_t('web_lp_nome')}</h1><p>{_t('web_lp_texto')}</p>{cta}"
         f'<p><img src="/landing/folha-{lg}.webp" alt="{_t("web_lp_img_folha")}" width="640" height="906" fetchpriority="high"></p>'
         f"<section><h2>{_t('web_lp_como_titulo')}</h2><p>{_t('web_lp_como_subtitulo')}</p><ol>{passos}</ol></section>"
-        f"<section><h2>{_t('web_lp_galeria_titulo')}</h2><p>{_t('web_lp_galeria_texto')}</p></section>"
+        f"<section><h2>{_t('web_lp_galeria_titulo')}</h2><p>{_t('web_lp_galeria_texto')}</p>{_templates_link(lg)}</section>"
         f"<section><h2>{_t('web_lp_destaques_titulo')}</h2><p>{_t('web_lp_destaques_subtitulo')}</p><ul>{destaques}</ul></section>"
         f"<section><h2>{_t('web_lp_casos_titulo')}</h2><p>{_t('web_lp_casos_subtitulo')}</p><ul>{casos}</ul></section>"
+        f"{_party_tools_html(lg)}"
         f'<section><h2>{_t("web_faq")}</h2><ul>{faq_itens}</ul>'
         f'<p><a href="{_escaped_path(lg, "/perguntas-frequentes")}">{_t("web_lp_faq_ver_todas")}</a></p></section>'
         f"<section><h2>{_t('web_lp_cta_final_titulo')}</h2><p>{_t('web_lp_cta_final_texto')}</p>{cta}</section>"
@@ -239,8 +255,32 @@ def _body_tutorial(lg: str) -> str:
     )
 
 
+# O vídeo tutorial que o site mostra, por língua do vídeo: (duração ISO 8601, data em que o ficheiro foi publicado). São os valores
+# reais do ficheiro em `app/assets/video` (tests/test_web_seo.py confere a duração): ao regravar, atualizam-se os dois.
+VIDEOS_TUTORIAL = {
+    "pt": ("PT1M32S", "2026-12-17T12:38:17+00:00"),
+    "en": ("PT1M32S", "2026-12-17T12:38:17+00:00"),
+}
+
+
+def _video_lang(lg: str) -> str:
+    """A língua do vídeo que o leitor mostra (a regra de `core.tutorial`): o português para pt e pt-br, o inglês para as outras."""
+    return "pt" if lg in ("pt", "pt-br") else "en"
+
+
+def _video_object(pagina: Pagina, base: str, lg: str) -> dict:
+    """`VideoObject` de `/video`: nome e descrição são os da página, o resto é do próprio ficheiro (#322)."""
+    lingua = _video_lang(lg)
+    duracao, data = VIDEOS_TUTORIAL[lingua]
+    url = _url(base, pagina.caminho, lg)
+    return {"@context": "https://schema.org", "@type": "VideoObject", "name": pagina.titulo(lg).rsplit(" | ", 1)[0],
+            "description": pagina.descricao(lg), "thumbnailUrl": f"{base}/capas/tutorial_{lingua}.jpg", "uploadDate": data,
+            "duration": duracao, "contentUrl": f"{base}/videos/tutorial_{lingua}.mp4", "inLanguage": lingua,
+            "mainEntityOfPage": url}
+
+
 def _body_video(lg: str) -> str:
-    video = "tutorial_pt.mp4" if lg == "pt" else "tutorial_en.mp4"
+    video = f"tutorial_{_video_lang(lg)}.mp4"
     tutorial_html = f'<p><a href="{_escaped_path(lg, "/tutorial")}">{html.escape(_page_name("tut_titulo")(lg))}</a></p>'
     return (
         f"<h1>{html.escape(_page_name('mi_video')(lg))}</h1><p>{html.escape(texto('d_video', lg))}</p>"
@@ -292,11 +332,27 @@ def _feature_text(id_: str, lg: str) -> str:
         return tutorial.topico_da_funcionalidade(f, "web")[2]
 
 
+def _draw_link(lg: str, caminho: str, rotulo: str) -> str:
+    caminho, _, ancora = caminho.partition("#")
+    return f'<p><a href="{_escaped_path(lg, caminho)}{"#" + ancora if ancora else ""}">{html.escape(rotulo)}</a></p>'
+
+
 def _body_draw(lg: str) -> str:
-    guia = guias.CAMINHOS["sorteio"]
-    return (f"<h1>{html.escape(_page_name('web_sorteio')(lg))}</h1><p>{html.escape(texto('d_sorteio', lg))}</p>"
-            f"<p>{html.escape(_feature_text('sorteio', lg))}</p>"
-            f"<p><a href=\"{_escaped_path(lg, guia)}\">{html.escape(guias.guia('sorteio', lg)['titulo'])}</a></p>{_back_link(lg)}")
+    """`/sorteio`: o titulo, a introducao e, por baixo da ferramenta, o mesmo texto que `SorteioTexto.tsx` mostra (#314)."""
+    nomes = {"sortear": i18n.traduzir("web_sorteio_sortear", lg), "saltar": i18n.traduzir("web_saltar", lg)}
+
+    def t(chave: str) -> str:
+        return html.escape(i18n.traduzir(chave, lg, **nomes))
+
+    def seccao(nome: str, depois: str = "") -> str:
+        return f"<section><h2>{t(f'web_sorteio_{nome}_t')}</h2><p>{t(f'web_sorteio_{nome}')}</p>{depois}</section>"
+
+    passos = "".join(f"<li>{t(f'web_sorteio_passo{i}')}</li>" for i in (1, 2, 3))
+    return (f"<h1>{t('web_sorteio_h1')}</h1><p>{html.escape(texto('d_sorteio', lg))}</p><p>{t('web_sorteio_intro')}</p>"
+            f"{seccao('para')}<section><h2>{t('web_sorteio_passos_t')}</h2><ol>{passos}</ol></section>{seccao('codigo')}"
+            f"{seccao('vendidos')}{seccao('legal', _draw_link(lg, '/perguntas-frequentes#autorizacao', i18n.traduzir('web_faq', lg)))}"
+            f"{seccao('conferir', _draw_link(lg, guias.CAMINHOS['sorteio'], guias.guia('sorteio', lg)['titulo']))}"
+            f"{_raffle_link(lg, 'web_sorteio_criar')}{_back_link(lg)}")
 
 
 def _body_feedback(chave: str) -> Callable[[str], str]:
@@ -311,7 +367,7 @@ def _body_price_list(lg: str) -> str:
     guia = guias.CAMINHOS["precario"]
     return (f"<h1>{html.escape(i18n.traduzir('web_precario_titulo', lg))}</h1><p>{html.escape(i18n.traduzir('web_precario_intro', lg))}</p>"
             f"<p>{html.escape(texto('d_precario', lg))}</p><p>{html.escape(_feature_text('precario', lg))}</p>"
-            f"<p><a href=\"{_escaped_path(lg, guia)}\">{html.escape(guias.guia('precario', lg)['titulo'])}</a></p>{_back_link(lg)}")
+            f"<p><a href=\"{_escaped_path(lg, guia)}\">{html.escape(guias.guia('precario', lg)['titulo'])}</a></p>{_raffle_link(lg)}{_back_link(lg)}")
 
 
 def _body_editor(lg: str) -> str:
@@ -323,19 +379,19 @@ def _body_calculator(lg: str) -> str:
     """A calculadora de rentabilidade e, logo a seguir (B11.1), a reconciliacao de vendas em numerario (`/calculadora-de-rifa`):
     aritmetica pura no browser, sem sessao nem template."""
     return (f"<h1>{html.escape(_page_name('web_calculadora')(lg))}</h1><p>{html.escape(texto('d_calculadora', lg))}</p>"
-            f"<p>{html.escape(_feature_text('calculadora', lg))}</p><p>{html.escape(_feature_text('reconciliar', lg))}</p>{_back_link(lg)}")
+            f"<p>{html.escape(_feature_text('calculadora', lg))}</p><p>{html.escape(_feature_text('reconciliar', lg))}</p>{_raffle_link(lg, 'web_lp_cta')}{_back_link(lg)}")
 
 
 def _body_calendar(lg: str) -> str:
     """O calendário de atividades (`/calendario-de-atividades`, B7): o título, a introdução, a descrição e o texto do tutorial (o resto desenha-o o React)."""
     return (f"<h1>{html.escape(_page_name('web_calendario_titulo')(lg))}</h1><p>{html.escape(i18n.traduzir('web_calendario_intro', lg))}</p>"
-            f"<p>{html.escape(texto('d_calendario', lg))}</p><p>{html.escape(_feature_text('calendario', lg))}</p>{_back_link(lg)}")
+            f"<p>{html.escape(texto('d_calendario', lg))}</p><p>{html.escape(_feature_text('calendario', lg))}</p>{_raffle_link(lg)}{_back_link(lg)}")
 
 
 def _body_cartaz(lg: str) -> str:
     """O cartaz da festa (`/cartaz`, B10): o título, a introdução, a descrição e o texto do tutorial (o resto desenha-o o React)."""
-    return (f"<h1>{html.escape(_page_name('web_cartaz_titulo')(lg))}</h1><p>{html.escape(i18n.traduzir('web_cartaz_intro', lg))}</p>"
-            f"<p>{html.escape(texto('d_cartaz', lg))}</p><p>{html.escape(_feature_text('cartaz', lg))}</p>{_back_link(lg)}")
+    return (f"<h1>{html.escape(_page_name('web_cartaz_h1')(lg))}</h1><p>{html.escape(i18n.traduzir('web_cartaz_intro', lg))}</p>"
+            f"<p>{html.escape(texto('d_cartaz', lg))}</p><p>{html.escape(_feature_text('cartaz', lg))}</p>{_raffle_link(lg)}{_back_link(lg)}")
 
 
 def _guide_list(lg: str, menos: str = "") -> str:
@@ -354,7 +410,8 @@ _GUIDE_TOOL: dict[str, tuple[str, str]] = {
 
 def _tool_link(nome: str, lg: str) -> str:
     caminho, chave = _GUIDE_TOOL.get(nome, ("/criar", "web_lp_cta"))
-    return f'<p><a href="{_escaped_path(lg, caminho)}">{html.escape(i18n.traduzir(chave, lg))}</a></p>'
+    ligacoes = [(caminho, chave)] + ([("/calculadora-de-rifa", "web_calculadora")] if nome in ("quantos", "exemplo") else [])
+    return "".join(f'<p><a href="{_escaped_path(lg, c)}">{html.escape(i18n.traduzir(k, lg))}</a></p>' for c, k in ligacoes)
 
 
 def _draw_method(g: dict, lg: str) -> str:
@@ -414,11 +471,49 @@ def _body_guide(nome: str) -> Callable[[str], str]:
     return corpo
 
 
+# `/modelos-de-rifa` (#313): os desenhos da galeria por ocasião (os mesmos grupos de `Modelos.tsx`); o último leva todos os outros
+_TEMPLATE_GROUPS = (
+    ("web_modelos_natal", ("natal", "inverno", "magusto", "vindima")),
+    ("web_modelos_verao", ("santos", "arraial", "quermesse", "praia", "festival")),
+    ("web_modelos_escola", ("escola", "bombeiros", "futebol")),
+)
+
+
+def template_groups() -> list[tuple[str, list[galeria.Desenho]]]:
+    vistos = {i for _, ids in _TEMPLATE_GROUPS for i in ids}
+    outros = [d for d in galeria.DESENHOS if d.id not in vistos]
+    return [(chave, [galeria.POR_ID[i] for i in ids]) for chave, ids in _TEMPLATE_GROUPS] + [("web_modelos_outras", outros)]
+
+
+def _templates_link(lg: str) -> str:
+    return f'<p><a href="{_escaped_path(lg, "/modelos-de-rifa")}">{html.escape(i18n.traduzir("web_modelos_t", lg))}</a></p>'
+
+
+def _body_templates(lg: str) -> str:
+    def t(chave: str, **valores: str) -> str:
+        return html.escape(i18n.traduzir(chave, lg, **valores))
+
+    def imagem(d: galeria.Desenho) -> str:
+        return (f'<li><a href="{_escaped_path(lg, "/criar")}?galeria={d.id}"><img src="/galeria/{d.id}-{lg}.webp" '
+                f'alt="{t("web_modelos_alt", nome=d.nome)}" width="288" height="83" loading="lazy"></a></li>')
+
+    grupos = "".join(f"<section><h2>{t(chave)}</h2><ul>{''.join(imagem(d) for d in desenhos)}</ul></section>"
+                     for chave, desenhos in template_groups())
+    passos = "".join(f"<li>{t(f'web_modelos_passo{i}')}</li>" for i in (1, 2, 3))
+    perguntas = "".join(f"<h3>{t(f'web_modelos_{n}')}</h3><p>{t(f'web_modelos_{n}_r')}</p>" for n in ("canva", "logo", "papel"))
+    numerar = _draw_link(lg, guias.CAMINHOS["numerar"], guias.guia("numerar", lg)["titulo"])
+    tutorial_html = _draw_link(lg, "/tutorial", _page_name("tut_titulo")(lg))
+    return (f"<h1>{t('web_modelos_t')}</h1><p>{t('web_modelos_intro')}</p>{_raffle_link(lg, 'web_lp_cta')}{grupos}"
+            f"<section><h2>{t('web_modelos_folha_t')}</h2><p>{t('web_modelos_folha')}</p></section>"
+            f"<section><h2>{t('web_sorteio_passos_t')}</h2><ol>{passos}</ol></section>"
+            f"<section><h2>{t('web_faq')}</h2>{perguntas}</section>{numerar}{tutorial_html}{_back_link(lg)}")
+
+
 def _body_howto(lg: str) -> str:
     limite = limit_sentence(lg)
     limite_html = f"<p>{html.escape(limite)}</p>" if limite else ""
     return (f"<h1>{html.escape(i18n.traduzir('web_comofazer_titulo', lg))}</h1><p>{html.escape(i18n.traduzir('web_comofazer_intro', lg))}</p>"
-            f"{_guide_list(lg)}{limite_html}{_api_link(lg)}"
+            f"{_guide_list(lg)}{_templates_link(lg)}{limite_html}{_api_link(lg)}"
             f'<p><a href="{_escaped_path(lg, "/glossario-de-rifas")}">{html.escape(glossario.dados(lg)["titulo"])}</a></p>{_back_link(lg)}')
 
 
@@ -521,6 +616,9 @@ def _faq_page(base: str, lg: str) -> dict:
     }
 
 
+_TITULO_SEM_APP = ("/", "/sorteio", "/cartaz", "/modelos-de-rifa")   # títulos já descritivos: perdem o nome da app em vez de serem cortados
+
+
 @dataclass(frozen=True)
 class Pagina:
     caminho: str
@@ -549,7 +647,7 @@ class Pagina:
             return texto("t_inicio", lg, app=_app_name(lg))
         titulo = f"{self.nome(lg)} | {_app_name(lg)}"
         # a inicial aparecia cortada no Google em varias linguas: sem o nome da app quando passa das 60 letras (igual em App.tsx)
-        return self.nome(lg) if self.caminho == "/" and len(titulo) > 60 else titulo
+        return self.nome(lg) if self.caminho in _TITULO_SEM_APP and len(titulo) > 60 else titulo
 
     def descricao(self, lg: str = "pt") -> str:              # ate ~160 caracteres
         return self.descricao_fixa or texto(self.descricao_chave, lg)
@@ -562,11 +660,12 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina("/video", "d_video", _body_video, _video_name),
     Pagina("/sobre", "d_sobre", _body_about, _about_name),
     Pagina("/api-publica", "d_api", _body_api, lambda lg: "API"),
-    Pagina("/sorteio", "d_sorteio", _body_draw, _ptbr_nome(_page_name("web_sorteio"), "Sorteio de rifa")),
+    Pagina("/sorteio", "d_sorteio", _body_draw, lambda lg: texto("t_sorteio", lg)),
     Pagina("/editor", "d_editor", _body_editor, _ptbr_nome(_page_name("web_editor"), "Editor de modelo de rifa")),
+    Pagina("/modelos-de-rifa", "d_modelos", _body_templates, _ptbr_nome(_page_name("web_modelos_t"), "Modelos de rifa para imprimir com número")),
     Pagina("/calculadora-de-rifa", "d_calculadora", _body_calculator, _ptbr_nome(_page_name("web_calculadora"), "Calculadora de lucro da rifa")),
     Pagina("/calendario-de-atividades", "d_calendario", _body_calendar, _ptbr_nome(_page_name("web_calendario_titulo"), "Agenda de atividades")),
-    Pagina("/cartaz", "d_cartaz", _body_cartaz, _ptbr_nome(_page_name("web_cartaz_titulo"), "Cartaz do evento")),
+    Pagina("/cartaz", "d_cartaz", _body_cartaz, _ptbr_nome(_page_name("web_cartaz_h1"), "Cartaz de evento para imprimir")),
     Pagina(guias.INDICE, "d_comofazer", _body_howto, _howto_name),
     Pagina(guias.CAMINHOS["escolas"], "d_guia_escolas", _body_guide("escolas"), lambda lg: guias.guia("escolas", lg)["titulo"]),
     Pagina(guias.CAMINHOS["associacoes"], "d_guia_associacoes", _body_guide("associacoes"),
@@ -816,6 +915,8 @@ def header(pagina: Pagina, base: str, lg: str = "pt") -> str:
     artigo = _article(pagina, base, lg) if pagina.visivel else None
     if artigo:                                                # Article + Organization (pela mesma @graph, @id) só nos guias «como fazer»
         linhas.append(f'<script type="application/ld+json">{_json_ld({"@context": "https://schema.org", "@graph": [artigo, _organization(base)]})}</script>')
+    if pagina.caminho == "/video" and pagina.visivel:
+        linhas.append(f'<script type="application/ld+json">{_json_ld(_video_object(pagina, base, lg))}</script>')
     if pagina.caminho == "/perguntas-frequentes":             # FAQPage só nesta página (ver _faq_page)
         linhas.append(f'<script type="application/ld+json">{_json_ld(_faq_page(base, lg))}</script>')
     if pagina.caminho in _COM_WEBPAGE and pagina.visivel:   # WebPage minimo (ver _pagina_web): liga "/sobre"/"/tutorial" a Organization/WebSite
@@ -963,6 +1064,7 @@ def llms(base: str) -> str:
         "## Tools\n\n"
         f"- [Verifiable draw tool]({base}/sorteio): run the public, reproducible raffle draw in the browser.\n"
         f"- [Template editor]({base}/editor): design a raffle ticket template from scratch, no Canva account needed.\n"
+        f"- [Raffle ticket templates]({base}/modelos-de-rifa): 25 printable ticket designs with stub, numbered by the generator.\n"
         f"- [Price list generator]({base}/precario): make a priced menu/price sheet PDF for a fair or fundraiser.\n"
         f"- [Raffle profitability calculator]({base}/calculadora-de-rifa): work out the raffle's profit before setting "
         "the ticket price.\n"

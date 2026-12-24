@@ -25,6 +25,7 @@ const PAGINAS = [
   "/",
   "/criar",
   "/sorteio",
+  "/modelos-de-rifa",
   "/tutorial",
   "/termos",
   "/editor",

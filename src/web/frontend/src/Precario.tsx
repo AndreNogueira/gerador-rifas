@@ -10,7 +10,7 @@ import { prepararFoto } from "./foto";
 import { IconesArtigo, Miniatura } from "./IconesArtigo";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
-import { Back } from "./paginas";
+import { Back, LigacaoParaRifas } from "./paginas";
 import { AvisoRascunhoAnterior, useRascunhoAnterior } from "./RascunhoAnterior";
 import { erroDeConteudo, textoDoErro, useTentarDeNovo } from "./rede";
 import { enderecoPublico } from "./rota";
@@ -518,7 +518,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
       <h1>{t("web_precario_titulo")}</h1>
       <p className="texto-longo">{t("web_precario_intro")}</p>
       <p>
-        <Back />
+        <Back /> <LigacaoParaRifas />
       </p>
     </article>
   );

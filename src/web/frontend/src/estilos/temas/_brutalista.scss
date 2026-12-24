@@ -33,6 +33,7 @@
   --sombra-visor: 6px 6px 0 var(--t-solida);
 
   // faixa rosa chapada com um traço preto na base
+  --cor-barra: var(--destaque-2);
   --banda:
     linear-gradient(180deg, transparent calc(62% - 3px), #0a0a0a calc(62% - 3px) 62%, transparent 62%),
     linear-gradient(180deg, var(--destaque-2) 0 62%, transparent 62%);

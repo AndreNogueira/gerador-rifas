@@ -11,6 +11,8 @@ const GRAVAR = !!process.env.GRAVAR_VIDEOS;
 const DESTINO = join(import.meta.dirname, "..", "videos-gravados"); // fora de test-results: o Playwright apaga essa pasta a cada execução
 const LOGOTIPO = join(import.meta.dirname, "ficheiros", "logotipo.png");
 const TAMANHO = { width: 1280, height: 720 };
+// o endereço que as caixas «copiar ligação» mostram no vídeo, em vez do servidor onde se grava (#362)
+const ENDERECO_PUBLICO = "https://gerador-rifas.onrender.com";
 type Lg = "pt" | "en";
 type Texto = (pt: string, en: string) => string;
 
@@ -41,6 +43,10 @@ const PALCO = `
     addEventListener("mousemove", (e) => { c.style.transform = "translate(" + e.clientX + "px," + e.clientY + "px)"; }, true);
   };
   if (document.body) montar(); else addEventListener("DOMContentLoaded", montar);
+  setInterval(() => {
+    for (const c of document.querySelectorAll("input, textarea"))
+      if (c.value.includes(location.origin)) c.value = c.value.split(location.origin).join("${ENDERECO_PUBLICO}");
+  }, 100);
 })();`;
 
 const pausa = (page: Page, ms = 1800) => page.waitForTimeout(ms);
@@ -103,6 +109,7 @@ const VARIAS = ["template_exemplo.pdf", "digitos_exemplo.pdf"] as const;
 
 interface Cena {
   id: string;
+  prefixo?: string;
   template?: readonly [string, string];
   rodar: (page: Page, T: Texto, lg: Lg) => Promise<void>;
 }
@@ -1324,6 +1331,42 @@ const CENAS: Cena[] = [
   },
 ];
 
+// O tutorial principal do site (`/video`), gravado do próprio site: o `tutorial_<lg>.mp4` é o da app Windows (#362). Não é uma
+// funcionalidade do registo, por isso fica fora de `CENAS` e o ficheiro chama-se `site_tutorial_<lg>.mp4`.
+const TUTORIAL_ID = "tutorial";
+const TUTORIAL: Cena = {
+  id: TUTORIAL_ID,
+  prefixo: "site",
+  rodar: async (page, T, lg) => {
+    await page.goto(lg === "pt" ? "/criar" : `/${lg}/criar`);
+    await expect(page.getByTestId("upload-template")).toBeAttached();
+    await legenda(page, T("Criar rifas numeradas, passo a passo", "Numbered raffle tickets, step by step"));
+    await legenda(page, T("1. Carregue o seu template em PDF", "1. Load your PDF template"), 800);
+    await carregar(page, page.getByTestId("upload-template"), fixture(VARIAS[0]));
+    await expect(page.getByTestId("estado-template")).toContainText("✔");
+    await pausa(page);
+    await legenda(page, T("2. Carregue os algarismos de 0 a 9", "2. Load the digits 0 to 9"), 800);
+    await carregar(page, page.getByTestId("upload-algarismos"), fixture(VARIAS[1]));
+    await expect(page.getByTestId("estado-algarismos")).toContainText("✔");
+    await pausa(page);
+    await legenda(page, T("3. Escreva até que número quer", "3. Type the last number you want"), 800);
+    await escrever(page, page.getByTestId("ate"), "250");
+    await expect(page.getByTestId("visor")).toBeVisible({ timeout: 30_000 });
+    await legenda(
+      page,
+      T("A pré-visualização mostra os números reais", "The preview shows the real numbers"),
+      3000,
+    );
+    await legenda(page, T("4. Dê um nome aos ficheiros", "4. Name your files"), 800);
+    await escrever(page, page.getByTestId("nome"), T("Rifa da escola", "School raffle"));
+    await legenda(page, T("5. Gere e descarregue", "5. Generate and download"), 800);
+    await clicar(page, page.getByTestId("gerar"));
+    await expect(page.getByTestId("descarregar")).toBeVisible({ timeout: 60_000 });
+    await clicar(page, page.getByTestId("descarregar"));
+    await legenda(page, T("Pronto a imprimir", "Ready to print"), 3000);
+  },
+};
+
 async function gravar(browser: Browser, baseURL: string, cena: Cena, lg: Lg) {
   const dir = join(DESTINO, `.tmp-${cena.id}-${lg}`);
   const contexto = await browser.newContext({
@@ -1346,7 +1389,7 @@ async function gravar(browser: Browser, baseURL: string, cena: Cena, lg: Lg) {
   await legenda(page, "", 700);
   const video = page.video();
   await contexto.close();
-  const nome = `web_${cena.id}_${lg}`;
+  const nome = `${cena.prefixo ?? "web"}_${cena.id}_${lg}`;
   await video?.saveAs(join(DESTINO, `${nome}.webm`));
   await writeFile(join(DESTINO, `${nome}.json`), JSON.stringify({ corte: Math.max(0, corte - 0.2) }));
 }
@@ -1356,7 +1399,7 @@ test.describe("vídeos das funcionalidades", () => {
   test.describe.configure({ mode: "serial" });
   test.setTimeout(240_000);
   const so = process.env.GRAVAR_VIDEOS === "1" ? null : process.env.GRAVAR_VIDEOS?.split(","); // GRAVAR_VIDEOS=series,qr grava só essas
-  for (const cena of CENAS) {
+  for (const cena of [TUTORIAL, ...CENAS]) {
     if (so && !so.includes(cena.id)) continue;
     for (const lg of ["pt", "en"] as const) {
       test(`${cena.id} (${lg})`, async ({ browser, baseURL }) => {

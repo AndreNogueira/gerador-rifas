@@ -46,6 +46,7 @@ const CalendarioAtividades = preguicoso(() =>
   import("./CalendarioAtividades").then((m) => ({ default: m.CalendarioAtividades })),
 );
 const Cartaz = preguicoso(() => import("./Cartaz").then((m) => ({ default: m.Cartaz })));
+const Modelos = preguicoso(() => import("./Modelos").then((m) => ({ default: m.Modelos })));
 
 function Application() {
   const [tema, mudarTema] = useTema();
@@ -156,6 +157,8 @@ function Application() {
               <CalendarioAtividades />
             ) : caminho === "/cartaz" ? (
               <Cartaz />
+            ) : caminho === "/modelos-de-rifa" ? (
+              <Modelos />
             ) : caminho === "/como-fazer" ? (
               <IndiceGuias />
             ) : caminho === "/glossario-de-rifas" ? (

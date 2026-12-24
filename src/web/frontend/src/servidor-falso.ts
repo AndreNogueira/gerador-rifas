@@ -54,6 +54,56 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_cor_serie: "Uma cor para cada série",
     web_marcas: "Marcas de corte",
     web_sorteio: "Sorteio",
+    web_modelos_t: "Modelos de rifa para imprimir, já numerados",
+    web_modelos_intro:
+      "São 25 desenhos originais de rifa com talão. Escolha um, escreva o nome, os prémios e a data, e o gerador numera os bilhetes e faz o PDF para imprimir. Não precisa de conta nem de saber desenhar.",
+    web_modelos_natal: "Natal, inverno e magusto",
+    web_modelos_verao: "Santos Populares, arraial e verão",
+    web_modelos_escola: "Escola, bombeiros e futebol",
+    web_modelos_outras: "Outras ocasiões",
+    web_modelos_folha_t: "Como fica na folha",
+    web_modelos_folha:
+      "Cada bilhete tem a rifa e o talão lado a lado, com o mesmo número nos dois: o talão fica com quem vende e a rifa com quem compra. O gerador arruma vários bilhetes por folha, mostra a folha antes de gerar e, se quiser, acrescenta marcas de corte para a guilhotina ou a tesoura. Os números seguem a ordem que escolher e o PDF sai pronto para a impressora de casa ou para a gráfica.",
+    web_modelos_passo1: "Carregue no desenho de que gostar: o gerador abre com ele já escolhido.",
+    web_modelos_passo2:
+      "Escreva o nome da rifa, quem organiza, os prémios e a data, e carregue em «Usar este template».",
+    web_modelos_passo3: "Diga até que número quer, dê um nome aos ficheiros, gere e descarregue o PDF.",
+    web_modelos_canva: "Já tenho um modelo feito no Canva. Posso usá-lo?",
+    web_modelos_canva_r:
+      "Sim. Exporte o desenho em PDF com o número 0001 nos sítios onde o número deve ficar e carregue-o no gerador em vez de escolher um destes.",
+    web_modelos_logo: "Posso pôr o logótipo da associação?",
+    web_modelos_logo_r: "Sim. Há um campo para o logótipo, em PNG ou JPG, que sai impresso em cada rifa.",
+    web_modelos_papel: "Que papel devo usar?",
+    web_modelos_papel_r:
+      "O papel A4 normal serve. Se os bilhetes vão andar em bolsos, um papel mais grosso, como o de 160 g/m², aguenta melhor. Confirme o que a sua impressora aceita.",
+    web_modelos_alt: "Modelo de rifa «{nome}», com talão",
+    web_calc_criar: "Criar {n} bilhetes numerados",
+    web_sorteio_criar: "Ainda não tem bilhetes? Crie-os aqui.",
+    web_festa_rifa: "A festa também tem rifa? Crie os bilhetes numerados.",
+    web_lp_ferramentas_titulo: "Para o resto da festa",
+    web_sorteio_h1: "Sorteio online de números de rifa",
+    web_sorteio_para_t: "Para que serve",
+    web_sorteio_para:
+      "Serve para sortear números: os de uma rifa, de uma tombola ou de qualquer lista numerada. Não sorteia nomes nem comentários de redes sociais. Escreva o primeiro e o último número, diga quantos prémios há e o resultado aparece no ecrã. O sorteio faz-se no seu browser, sem conta.",
+    web_sorteio_passos_t: "Como fazer em três passos",
+    web_sorteio_passo1:
+      "Escreva o primeiro e o último número da rifa e quantos quer sortear. Se houver vários prémios, pode dar um código a cada um.",
+    web_sorteio_passo2:
+      "Depois de fechar as vendas, obtenha o código público do sorteio no drand ou escreva um código que ninguém controle.",
+    web_sorteio_passo3:
+      "Carregue em «{sortear}», mostre o resultado e partilhe a ligação: quem a abrir vê o mesmo vencedor.",
+    web_sorteio_codigo_t: "O que é o código público do sorteio",
+    web_sorteio_codigo:
+      "É o texto que decide o resultado: com o mesmo intervalo, a mesma quantidade e o mesmo código saem sempre os mesmos números. Como o método é público, quem escolhesse o código poderia influenciar o resultado. Por isso o código só se deve conhecer depois de fechadas as vendas, e ninguém o pode controlar. O drand é uma fonte pública de números ao acaso que publica um valor novo a intervalos regulares. O botão escreve algo como drand:123456:8f3a…, com o número da ronda e o valor dessa ronda. Anuncie antes a hora ou a ronda que vai usar.",
+    web_sorteio_vendidos_t: "Só entram os bilhetes vendidos?",
+    web_sorteio_vendidos:
+      "Entram todos os números entre o primeiro e o último, menos os que escrever em «{saltar}». Se ficaram bilhetes por vender, escreva-os aí, um a um ou por intervalos (por exemplo 13, 100-110). Faça essa lista antes de obter o código e mostre-a aos participantes, porque mudar a lista muda o resultado.",
+    web_sorteio_legal_t: "O sorteio tem valor legal?",
+    web_sorteio_legal:
+      "Esta página não dá valor legal a uma rifa nem substitui uma autorização. Em muitos sítios é preciso licença, e a entidade que a dá pode exigir outra forma de sortear ou um júri. Confirme as regras locais antes de vender bilhetes.",
+    web_sorteio_conferir_t: "Como conferir um resultado",
+    web_sorteio_conferir:
+      "Abra a ligação copiada, ou escreva os mesmos números, a mesma quantidade, os mesmos números saltados e o mesmo código, e carregue em «{sortear}». Quem quiser conferir sem este site encontra o método e o código do programa no guia do sorteio verificável.",
     web_sorteio_intro: "Sorteie números de forma verificável.",
     web_sorteio_quantos: "Quantos números sortear",
     web_sorteio_semente: "Código público do sorteio",
@@ -166,6 +216,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     err_cartaz_titulo: "Escreva o título do cartaz.",
     web_calc_valor_invalido: "Não percebemos este valor. Escreva, por exemplo, {exemplo}.",
     web_cartaz_titulo: "Cartaz da festa",
+    web_cartaz_h1: "Cartaz de festa para imprimir",
     web_cartaz_intro:
       "O anúncio de uma só página que se cola à porta, no placard da junta de freguesia ou da escola: o nome do evento, a data, a hora, o local e um QR opcional para a ligação que quiser. Nada fica guardado no servidor.",
     web_cartaz_subtitulo: "Subtítulo",
