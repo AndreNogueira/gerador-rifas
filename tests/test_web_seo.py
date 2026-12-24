@@ -738,6 +738,13 @@ def test_o_glossario_e_o_changelog_tem_dados_estruturados_iguais_ao_que_se_ve(lg
     assert "Article" not in lds
 
 
+@pytest.mark.parametrize("lg", [lg for lg in i18n.LINGUAS if lg not in ("zh", "ja", "ko")])
+def test_as_descricoes_tem_entre_100_e_160_caracteres(lg):
+    """#416: abaixo de 100 o motor de pesquisa desperdiça o espaço. Em chinês, japonês e coreano menos caracteres dizem o mesmo
+    (ficam com o mínimo de `test_titulos_e_descricoes_cabem_no_resultado_de_pesquisa`, em `test_web_seo_linguas.py`)."""
+    assert {c: len(p.descricao(lg)) for c, p in seo.ROTAS.items() if not 100 <= len(p.descricao(lg)) <= 160} == {}
+
+
 def test_o_texto_de_um_passo_e_escapado_antes_de_levar_ligacoes():
     """O texto (pode vir do painel) nunca injeta HTML: so os marcadores conhecidos passam a ligacoes."""
     destinos = {"sorteio": {"nome": "Sorteio", "caminho": "/sorteio"}}

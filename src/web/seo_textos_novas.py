@@ -18,7 +18,7 @@ CHAVES: dict[str, dict[str, str]] = {
         "ca": "Rifes numerades en PDF a partir d'una plantilla de Canva: trieu els números, mireu la previsualització i baixeu-les. Gratis i sense registre.",
         "uk": "Пронумеровані лотерейні квитки в PDF із шаблону Canva: виберіть номери, перегляньте та завантажте. Безкоштовно й без реєстрації.",
         "id": "Tiket undian bernomor dalam PDF dari templat Canva: pilih nomor, lihat pratinjau, lalu unduh. Gratis dan tanpa pendaftaran.",
-        "vi": "Vé số đánh số dạng PDF từ mẫu Canva: chọn số, xem trước rồi tải về. Miễn phí, không cần đăng ký.",
+        "vi": "Vé số đánh số dạng PDF từ mẫu Canva: chọn số, xem trước rồi tải về. Miễn phí, không cần đăng ký. Tải về PDF hoặc ZIP.",
     },
     "d_landing": {
         "ca": "Bitllets de rifa numerats en PDF, des de la vostra plantilla de Canva o d'un disseny preparat. Gratis, sense compte, per a associacions, escoles i impremtes.",
@@ -30,13 +30,13 @@ CHAVES: dict[str, dict[str, str]] = {
         "ca": "Pas a pas: prepareu la plantilla a Canva, creeu el fitxer de xifres, trieu els números i genereu els PDF de la rifa.",
         "uk": "Крок за кроком: підготуйте шаблон у Canva, створіть файл із цифрами, виберіть номери й створіть PDF лотереї.",
         "id": "Langkah demi langkah: siapkan templat di Canva, buat berkas angka, pilih nomor, lalu buat PDF undian.",
-        "vi": "Từng bước: chuẩn bị mẫu trong Canva, tạo tệp chữ số, chọn các số rồi tạo tệp PDF vé số.",
+        "vi": "Từng bước: chuẩn bị mẫu trong Canva, tạo tệp chữ số, chọn các số rồi tạo tệp PDF vé số. Không cần tài khoản.",
     },
     "d_video": {
         "ca": "Mireu com generar butlletes de rifa numerades en PDF, de la plantilla de Canva fins al PDF llest per imprimir.",
         "uk": "Дивіться, як створити пронумеровані лотерейні квитки в PDF: від шаблону Canva до готового до друку PDF.",
-        "id": "Tonton cara membuat tiket undian bernomor dalam PDF, dari templat Canva sampai PDF siap cetak.",
-        "vi": "Xem cách tạo vé số đánh số dạng PDF, từ mẫu Canva đến tệp PDF sẵn sàng để in.",
+        "id": "Tonton cara membuat tiket undian bernomor dalam PDF, dari templat Canva sampai PDF siap cetak. Videonya berbahasa Inggris, sekitar 1,5 menit.",
+        "vi": "Xem cách tạo vé số đánh số dạng PDF, từ mẫu Canva đến tệp PDF sẵn sàng để in. Video bằng tiếng Anh, dài khoảng một phút rưỡi.",
     },
     "d_sobre": {
         "ca": "Què és el Generador de Rifes, com funciona i què fa servir. El mateix motor que l'aplicació per a Windows, ara al navegador.",
@@ -186,7 +186,7 @@ CHAVES: dict[str, dict[str, str]] = {
         "ca": "API pública v1 per generar lots de butlletes de rifa numerades des d'una plantilla, amb clau pròpia i quota diària.",
         "uk": "Публічне API v1 для створення пронумерованих лотерейних квитків із шаблону, з власним ключем і денною квотою номерів.",
         "id": "API publik v1 untuk membuat tiket undian bernomor dari templat, dengan kunci sendiri dan kuota nomor harian.",
-        "vi": "API công khai v1 để tạo vé số đánh số từ một mẫu, với khóa riêng và hạn mức số hằng ngày.",
+        "vi": "API công khai v1 để tạo vé số đánh số từ một mẫu, với khóa riêng và hạn mức số hằng ngày. Có tài liệu trực tuyến.",
     },
     "d_termos": {
         "ca": "Les normes d'ús del Generador de Rifes: què fa el servei, què no fa i qui és responsable de la rifa.",
@@ -204,13 +204,13 @@ CHAVES: dict[str, dict[str, str]] = {
         "ca": "Com contactar amb qui gestiona el Generador de Rifes: dubtes, errors i suggeriments sobre les vostres butlletes numerades.",
         "uk": "Як зв'язатися з тим, хто веде Генератор лотерей: питання, помилки та пропозиції щодо ваших пронумерованих квитків.",
         "id": "Cara menghubungi pengelola Pembuat Undian: pertanyaan, kesalahan dan saran tentang tiket bernomor Anda.",
-        "vi": "Cách liên hệ với người vận hành Trình tạo vé số: câu hỏi, lỗi và góp ý về vé đánh số của bạn.",
+        "vi": "Cách liên hệ với người vận hành Trình tạo vé số: câu hỏi, lỗi và góp ý về vé đánh số của bạn. Liên hệ qua email.",
     },
     "d_changelog": {
-        "ca": "Tot el que ha canviat al Generador de Rifes, versió a versió: novetats, millores i correccions.",
-        "uk": "Усе, що змінилося в Генераторі лотерей, версія за версією: нові функції, покращення й виправлення.",
-        "id": "Semua yang berubah di Pembuat Undian, versi demi versi: fitur baru, peningkatan dan perbaikan.",
-        "vi": "Mọi thay đổi của Trình tạo vé số, từng phiên bản: tính năng mới, cải tiến và sửa lỗi.",
+        "ca": "Tot el que ha canviat al Generador de Rifes, versió a versió: novetats, millores i correccions. Amb la data de cadascuna.",
+        "uk": "Усе, що змінилося в Генераторі лотерей, версія за версією: нові функції, покращення й виправлення. Із датою кожної версії.",
+        "id": "Semua yang berubah di Pembuat Undian, versi demi versi: fitur baru, peningkatan dan perbaikan. Lengkap dengan tanggalnya.",
+        "vi": "Mọi thay đổi của Trình tạo vé số, từng phiên bản: tính năng mới, cải tiến và sửa lỗi. Kèm ngày của từng phiên bản.",
     },
     "d_404": {
         "ca": "Aquesta pàgina no existeix, o l'enllaç és incorrecte. Torneu al Generador de Rifes.",
