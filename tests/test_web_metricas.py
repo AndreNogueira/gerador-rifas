@@ -1,4 +1,5 @@
 """Metricas (src/web/metricas.py): agregacao, histogramas, retencao, privacidade e o proxy."""
+import ast
 import asyncio
 import json
 import os
@@ -9,6 +10,7 @@ import pytest
 
 pytest.importorskip("fastapi", reason="a webapp precisa do grupo `web` (uv sync)")
 from web import metricas
+from web.historico import resumo_do_dia
 from web.metricas import INTERVALOS, Metricas, dispositivo, nome_do_robo, percentil
 from web.rotas import _generation
 from web.sessoes import Geracao, SessaoEstado
@@ -458,6 +460,53 @@ def test_a_evolucao_cobre_todos_os_tipos_de_evento_que_se_gravam(m, relogio):
         assert _serie(d, id_, nome) == [1], id_
     assert _serie(d, "motor", "Reinícios do motor") == [1] and _serie(d, "motor", "Arranques do serviço") == [1]
     assert _serie(d, "janelas", "Telemóvel (< 414 px)") == [1]
+
+
+# Eventos que a app grava e que a «Evolução diária» nao mostra, cada um com a razao. Um tipo novo tem de ganhar um painel ou entrar aqui (issue #427).
+SEM_PAINEL = {
+    "api_v1": "passos internos da API publica: os numeros, os lotes e as chaves por dia vem da tabela api_uso (`admin.paineis_de_outras_tabelas`) e os itens gerados do evento api_geracao",
+}
+
+
+def _tipos_gravados() -> set[str]:
+    """Os tipos de todos os `….evento("tipo", …)` de `src/web`, lidos do codigo."""
+    tipos = set()
+    for f in sorted(Path(metricas.__file__).parent.rglob("*.py")):
+        for no in ast.walk(ast.parse(f.read_text(encoding="utf-8"))):
+            if isinstance(no, ast.Call) and isinstance(no.func, ast.Attribute) and no.func.attr == "evento":
+                tipo = no.args[0] if no.args else None
+                assert isinstance(tipo, ast.Constant) and isinstance(tipo.value, str), f"{f.name}:{no.lineno}: o tipo do evento tem de ser um texto fixo"
+                tipos.add(tipo.value)
+    return tipos
+
+
+def test_todos_os_eventos_que_a_app_grava_estao_num_painel_ou_nas_excecoes(m):
+    def totais() -> dict:
+        return {(p["id"], s["nome"]): sum(v or 0 for v in s["valores"]) for p in m.evolucao(1)["paineis"] for s in p["series"]}
+
+    tipos = _tipos_gravados()
+    assert len(tipos) > 30 and {"cartaz", "cartela", "calendario", "geracao", "arranque"} <= tipos          # a procura no codigo funciona
+    sem_painel, antes = set(), totais()
+    for tipo in sorted(tipos):
+        m.evento(tipo, "movel" if tipo == "desempenho" else "x", "y", "z", v1=1, v2=1, v3=1)       # o desempenho só tem duas classes fixas
+        depois = totais()
+        if all(v <= antes.get(k, 0) for k, v in depois.items()):
+            sem_painel.add(tipo)
+        antes = depois
+    assert sem_painel == set(SEM_PAINEL)                    # a mais: um evento que ninguem ve; a menos: uma excecao que ja nao faz falta
+
+
+def test_os_cartazes_e_as_cartelas_aparecem_por_dia_e_passam_ao_historico(m, relogio):
+    m.evento("cartaz", "natal", "A3", "qr_logo")
+    relogio.t += DIA
+    m.evento("cartaz", "natal", "A4", "nada")
+    m.evento("cartaz", "gala", "A4", "nada")
+    m.evento("cartela", "0-99")
+    d = m.evolucao(2)
+    assert _painel(d, "cartaz")["titulo"] == "Cartazes" and _serie(d, "cartaz", "natal") == [1, 1] and _serie(d, "cartaz", "gala") == [0, 1]
+    assert _serie(d, "cartela", "0-99") == [0, 1]
+    dia = resumo_do_dia(d, 1)                               # o que o historico permanente guarda
+    assert dia["cartaz"] == {"natal": 1, "gala": 1} and dia["cartela"] == {"0-99": 1}
 
 
 def test_a_evolucao_sem_dados_nao_parte_e_os_dias_sao_limitados(m):
