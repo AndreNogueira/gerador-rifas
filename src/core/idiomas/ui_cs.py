@@ -58,7 +58,7 @@ T = {
                "• Jazyk a motiv (světlý/tmavý) změníte v nabídkách; barvy sledují Windows."),
     'err_folha_varias': 'Na list lze opakovat jen šablonu s jediným losem.',
     'err_rifa_grande': 'Los ({w} × {h} mm) se nevejde na list {papel} s okraji {margem} mm.\n\nZvolte větší papír, zmenšete okraj nebo navrhněte menší los.',
-    'log_folha': 'List {papel}: {n} losů na list (každý {w} × {h} mm).',
+    'log_folha': 'List {papel}: losy na list: {n} (každý {w} × {h} mm).',
     'aviso_muitas': '⚠ {n} losů na list: budou velmi malé a těžko se vystřihují. Zkontrolujte velikost losu.',
     'c1_ok_uma': '✔ Šablona s 1 losem · vzorové číslo {primeiro}',
     'lay_info': 'Šablona obsahuje jediný los: program zaplní list kopiemi, kolik se jich vejde.',

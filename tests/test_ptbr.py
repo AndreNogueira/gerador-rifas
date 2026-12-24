@@ -83,3 +83,7 @@ def test_os_parametros_sao_os_mesmos_do_portugues_em_toda_a_interface():
     marca = re.compile(r"\{(\w+)\}")
     for k, v in i18n.TEXTOS["pt"].items():
         assert set(marca.findall(v)) == set(marca.findall(i18n.TEXTOS["pt-br"][k])), k
+
+
+def test_as_palavras_do_plural_tambem_se_derivam():
+    assert ptbr.derivar("{ficheiros} {ficheiros:ficheiro novo|ficheiros novos}") == "{ficheiros} {ficheiros:arquivo novo|arquivos novos}"

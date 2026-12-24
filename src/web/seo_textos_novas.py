@@ -230,6 +230,12 @@ CHAVES: dict[str, dict[str, str]] = {
         "id": "Templat dan angka hanya dipakai untuk membuat tiket Anda dan dihapus dari server setelah {min} menit tanpa aktivitas, atau saat Anda menekan “Bersihkan semua”.",
         "vi": "Mẫu và các chữ số chỉ được dùng để tạo vé của bạn và bị xóa khỏi máy chủ sau {min} phút không hoạt động, hoặc khi bạn bấm “Xóa tất cả”.",
     },
+    "sem_js": {
+        "ca": "{app} necessita JavaScript. Activeu-lo al navegador per crear les vostres rifes.",
+        "uk": "{app}: для роботи потрібен JavaScript. Увімкніть його в браузері, щоб створити квитки.",
+        "id": "{app} memerlukan JavaScript. Aktifkan di peramban untuk membuat tiket Anda.",
+        "vi": "{app} cần JavaScript. Hãy bật JavaScript trong trình duyệt để tạo vé của bạn.",
+    },
     "voltar": {
         "ca": "Torna a {app}",
         "uk": "Назад до {app}",

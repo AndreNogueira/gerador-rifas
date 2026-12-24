@@ -4,6 +4,8 @@
  * código usa) e contam-se em UTC para o fuso nunca mudar o dia.
  */
 
+import { localeDe } from "./i18n";
+
 export interface Celula {
   iso: string;
   dia: number;
@@ -14,11 +16,6 @@ const DIA_MS = 86_400_000;
 /** O que o calendário aguenta navegar (o pedido à rifa só leva texto, mas anos absurdos só confundem). */
 export const ANO_MINIMO = 1970;
 export const ANO_MAXIMO = 2100;
-
-/** A língua do calendário: o português do site é o de Portugal (a semana começa à segunda-feira), as outras seguem o código. */
-export function localeDoCalendario(lingua: string): string {
-  return lingua === "pt" ? "pt-PT" : lingua;
-}
 
 /** `aaaa-mm-dd` de um instante UTC. */
 export function isoDe(ms: number): string {
@@ -65,7 +62,7 @@ export function limitar(iso: string): string {
  */
 export function primeiroDiaDaSemana(lingua: string): number {
   if (lingua === "pt") return 1; // o CLDR põe Portugal a começar ao domingo, mas os calendários e as agendas portuguesas começam à segunda-feira
-  const locale = localeDoCalendario(lingua);
+  const locale = localeDe(lingua);
   try {
     const l = new Intl.Locale(locale) as Intl.Locale & {
       getWeekInfo?: () => { firstDay: number };
@@ -104,7 +101,7 @@ export function nomesDosDias(lingua: string, primeiroDia: number): string[] {
 function formatador(lingua: string, opcoes: Intl.DateTimeFormatOptions): Intl.DateTimeFormat {
   const base = { ...opcoes, timeZone: "UTC" };
   try {
-    return new Intl.DateTimeFormat(`${localeDoCalendario(lingua)}-u-nu-latn`, base);
+    return new Intl.DateTimeFormat(`${localeDe(lingua)}-u-nu-latn`, base);
   } catch {
     return new Intl.DateTimeFormat("en-GB", base);
   }

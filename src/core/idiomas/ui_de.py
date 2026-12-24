@@ -60,7 +60,7 @@ T = {
                "• Sprache und Design (hell/dunkel) lassen sich in den Menüs ändern; die Farben folgen Windows."),
     'err_folha_varias': 'Nur eine Vorlage mit einem einzigen Los kann auf dem Blatt wiederholt werden.',
     'err_rifa_grande': 'Das Los ({w} × {h} mm) passt nicht auf ein {papel}-Blatt mit {margem} mm Rand.\n\nWählen Sie ein größeres Papier, verkleinern Sie den Rand oder gestalten Sie ein kleineres Los.',
-    'log_folha': '{papel}-Blatt: {n} Lose pro Blatt (je {w} × {h} mm).',
+    'log_folha': '{papel}-Blatt: {n} {n:Los|Lose} pro Blatt (je {w} × {h} mm).',
     'aviso_muitas': '⚠ {n} Lose pro Blatt: sie werden sehr klein und schwer auszuschneiden. Prüfen Sie die Losgröße.',
     'c1_ok_uma': '✔ Vorlage mit 1 Los · Beispielnummer {primeiro}',
     'lay_info': 'Die Vorlage enthält ein einziges Los: Das Programm füllt das Blatt mit Kopien, so viele wie passen.',

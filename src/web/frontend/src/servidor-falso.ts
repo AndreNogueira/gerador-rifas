@@ -144,7 +144,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_galeria: "Não tem modelo? Escolha um desenho pronto",
     web_galeria_usar: "Usar este template",
     web_galeria_tamanho: "Bilhetes por folha A4",
-    resumo_unico_papel: "{qtd} números · 1 PDF com {paginas} folhas de papel {papel}",
+    resumo_unico_papel:
+      "{qtd} {qtd:número|números} · 1 PDF com {paginas} {paginas:folha|folhas} de papel {papel}",
     web_galeria_exemplo_aviso:
       "Ainda não escreveu os dados da sua rifa. Se continuar, os bilhetes saem com um título, prémios e uma data de exemplo.",
     web_galeria_exemplo_usar: "Usar o exemplo",
@@ -326,6 +327,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_cookies_ok: "OK",
     web_cookies_esquecer: "Esquecer as minhas escolhas",
     web_reportar: "Reportar problema",
+    web_rodape_info: "Informação",
     web_op_titulo: "Deixe o seu comentário",
     web_op_intro:
       "Diga-nos o que acha do {app}: o que correu bem, o que falta e o que podemos melhorar. Lemos tudo.",
@@ -593,6 +595,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     previa: "Preview",
     limpar: "Clear all",
     web_sessao_expirada: "The session expired.",
+    web_rodape_info: "Information",
   },
 };
 

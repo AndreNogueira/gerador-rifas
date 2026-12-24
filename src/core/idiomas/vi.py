@@ -332,6 +332,7 @@ T = {
     "web_menu_no_precario": "Trong bảng giá",
     "web_comentarios": "Bình luận",
     "web_reportar": "Báo lỗi",
+    "web_rodape_info": "Thông tin",
     "web_op_titulo": "Để lại bình luận của bạn",
     "web_op_intro": "Hãy cho chúng tôi biết bạn nghĩ gì về {app}: điều gì tốt, điều gì còn thiếu và chúng tôi có thể cải thiện gì. Chúng tôi đọc tất cả.",
     "web_op_texto": "Bình luận của bạn",

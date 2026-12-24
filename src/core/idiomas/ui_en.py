@@ -59,7 +59,7 @@ T = {
                "• You can change the language and the theme (light/dark) in the menus; the colours follow Windows."),
     'err_folha_varias': 'Only a template with a single ticket can be repeated on the sheet.',
     'err_rifa_grande': 'The ticket ({w} × {h} mm) does not fit on a {papel} sheet with {margem} mm margins.\n\nChoose a larger paper, reduce the margin or design a smaller ticket.',
-    'log_folha': '{papel} sheet: {n} tickets per sheet ({w} × {h} mm each).',
+    'log_folha': '{papel} sheet: {n} {n:ticket|tickets} per sheet ({w} × {h} mm each).',
     'aviso_muitas': '⚠ {n} tickets per sheet: they will be very small and hard to cut out. Check the ticket size.',
     'c1_ok_uma': '✔ Template with 1 ticket · sample number {primeiro}',
     'lay_info': 'The template has a single ticket: the program fills the sheet with copies, as many as fit.',

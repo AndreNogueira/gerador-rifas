@@ -5,7 +5,8 @@
  * `calendario.ts` seriam o mesmo ficheiro.
  */
 import type { AtividadeCalendario, DiaCalendario, PedidoCalendario } from "./api";
-import { dataNumerica, localeDoCalendario, msDeIso } from "./calendario";
+import { dataNumerica, msDeIso } from "./calendario";
+import { localeDe } from "./i18n";
 
 /** Os mesmos limites de `core/calendario_atividades.py`. */
 export const MAX_DIAS = 14;
@@ -41,11 +42,11 @@ export function intervalo(a: AtividadeCalendario): [number, number] {
 
 /** Os 7 nomes dos dias da semana na língua do site, de segunda a domingo (com maiúscula: «Segunda-feira»). */
 export function nomesDaSemana(lingua: string): string[] {
-  const f = new Intl.DateTimeFormat(localeDoCalendario(lingua), { weekday: "long", timeZone: "UTC" });
+  const f = new Intl.DateTimeFormat(localeDe(lingua), { weekday: "long", timeZone: "UTC" });
   // 1 de janeiro de 2024 foi uma segunda-feira
   return Array.from({ length: 7 }, (_, k) => {
     const nome = f.format(new Date(Date.UTC(2024, 0, 1 + k)));
-    return nome.charAt(0).toLocaleUpperCase(localeDoCalendario(lingua)) + nome.slice(1);
+    return nome.charAt(0).toLocaleUpperCase(localeDe(lingua)) + nome.slice(1);
   });
 }
 

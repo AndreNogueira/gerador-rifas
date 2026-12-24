@@ -39,7 +39,8 @@ def test_gerar_ficheiro_unico(tmp_path, prep5):
     assert prog == [(1, 3), (2, 3), (3, 3)]                                     # conta paginas
     assert logs[0] == "⚠ 12 números não é múltiplo de 5; na última página alguns bilhetes ficam sem número."
     assert logs[1] == "A gerar «Teste - 0001 - 0012.pdf» (3 páginas)…"
-    assert logs[2].startswith("✔ Teste - 0001 - 0012.pdf: 3 páginas, ")
+    assert logs[2].startswith("✔ Teste - 0001 - 0012.pdf: 3 páginas, 0,")          # em portugues, a virgula
+    assert " 3 pages, 0." in logs[2].em("en") and " 3 Seiten, 0," in logs[2].em("de")
 
 
 def test_numeros_escritos_em_cada_pagina(tmp_path, prep5):

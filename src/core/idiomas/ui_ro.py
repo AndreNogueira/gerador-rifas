@@ -59,7 +59,7 @@ T = {
                "• Poți schimba limba și tema (luminoasă/întunecată) din meniuri; culorile urmează Windows."),
     'err_folha_varias': 'Pe foaie se poate repeta doar un șablon cu un singur bilet.',
     'err_rifa_grande': 'Biletul ({w} × {h} mm) nu încape pe o foaie {papel} cu margini de {margem} mm.\n\nAlegeți o hârtie mai mare, micșorați marginea sau desenați un bilet mai mic.',
-    'log_folha': 'Foaie {papel}: {n} bilete pe foaie ({w} × {h} mm fiecare).',
+    'log_folha': 'Foaie {papel}: bilete pe foaie: {n} ({w} × {h} mm fiecare).',
     'aviso_muitas': '⚠ {n} bilete pe foaie: vor fi foarte mici și greu de tăiat. Verificați dimensiunea biletului.',
     'c1_ok_uma': '✔ Șablon cu 1 bilet · număr-exemplu {primeiro}',
     'lay_info': 'Șablonul are un singur bilet: programul umple foaia cu copii, câte încap.',

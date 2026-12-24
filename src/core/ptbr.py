@@ -13,7 +13,8 @@ from __future__ import annotations
 import re
 
 # ------------------------------------------------------------------ o que se protege
-_PROTEGIDO = re.compile(r"(\{[^{}]*\}|<[^<>]*>|https?://\S+|`[^`]*`|\[[^\]]*\]\([^)]*\))")
+# de «{n:ficheiro|ficheiros}» protege-se so o nome do parametro: as duas palavras sao texto
+_PROTEGIDO = re.compile(r"(\{\w+:(?=[^{}]*\|)|\{[^{}|]*\}|<[^<>]*>|https?://\S+|`[^`]*`|\[[^\]]*\]\([^)]*\))")
 
 
 def _caso(original: str, novo: str) -> str:

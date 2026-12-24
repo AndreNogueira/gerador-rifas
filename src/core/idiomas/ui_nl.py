@@ -60,7 +60,7 @@ T = {
                "• Taal en thema (licht/donker) wijzig je in de menu’s; de kleuren volgen Windows."),
     'err_folha_varias': 'Alleen een template met één los kan op het vel worden herhaald.',
     'err_rifa_grande': 'Het lot ({w} × {h} mm) past niet op een {papel}-vel met {margem} mm marge.\n\nKies groter papier, verklein de marge of ontwerp een kleiner lot.',
-    'log_folha': '{papel}-vel: {n} loten per vel (elk {w} × {h} mm).',
+    'log_folha': '{papel}-vel: {n} {n:lot|loten} per vel (elk {w} × {h} mm).',
     'aviso_muitas': '⚠ {n} loten per vel: ze worden erg klein en lastig uit te knippen. Controleer het formaat van het lot.',
     'c1_ok_uma': '✔ Template met 1 lot · voorbeeldnummer {primeiro}',
     'lay_info': 'De template heeft één lot: het programma vult het vel met kopieën, zoveel als er passen.',

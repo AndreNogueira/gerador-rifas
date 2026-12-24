@@ -60,7 +60,7 @@ T = {
                "• Puede cambiar el idioma y el tema (claro/oscuro) en los menús; los colores siguen a Windows."),
     'err_folha_varias': 'Solo se puede repetir en la hoja un template con un único boleto.',
     'err_rifa_grande': 'El boleto ({w} × {h} mm) no cabe en una hoja {papel} con márgenes de {margem} mm.\n\nElija un papel más grande, reduzca el margen o diseñe un boleto más pequeño.',
-    'log_folha': 'Hoja {papel}: {n} boletos por hoja ({w} × {h} mm cada uno).',
+    'log_folha': 'Hoja {papel}: {n} {n:boleto|boletos} por hoja ({w} × {h} mm cada uno).',
     'aviso_muitas': '⚠ {n} boletos por hoja: quedan muy pequeños y difíciles de recortar. Revise el tamaño del boleto.',
     'c1_ok_uma': '✔ Template con 1 boleto · número de ejemplo {primeiro}',
     'lay_info': 'El template tiene un solo boleto: el programa llena la hoja con copias, todas las que quepan.',

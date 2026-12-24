@@ -91,6 +91,18 @@ describe("página do sorteio (M7)", () => {
     expect(screen.queryByTestId("sorteio-resultado")).toBeNull();
   });
 
+  it.each([
+    ["/sorteio", "até 1 000 000 números"],
+    ["/en/sorteio", "até 1,000,000 números"],
+  ])("em %s, o limite de números escreve-se como nessa língua (#337)", async (url, texto) => {
+    abrir(url);
+    await userEvent.type(await screen.findByTestId("sorteio-semente"), "s");
+    await userEvent.clear(t("sorteio-n"));
+    await userEvent.type(t("sorteio-n"), "500");
+    await userEvent.click(t("sorteio-sortear"));
+    expect(t("sorteio-erro")).toHaveTextContent(texto);
+  });
+
   it("a semente do drand preenche o campo; se falhar avisa", async () => {
     abrir();
     const fetchOriginal = globalThis.fetch;

@@ -3,6 +3,10 @@
 Os textos estao em idiomas/<codigo>.py. Se faltar uma chave numa lingua usa o portugues. Os erros do motor
 guardam a chave e os parametros e so sao traduzidos quando se mostram, por isso mudam de lingua em tempo real.
 
+Singular e plural: «{n} {n:página|páginas}» escreve a primeira palavra quando `n` e 1 e a segunda nos outros casos (o browser faz o mesmo, em
+`i18n.tsx`). Nas linguas com mais de duas formas escreve-se uma frase neutra («Страницы: 4»). Um numero com casas decimais (os MB) sai com o
+separador decimal da lingua.
+
 A lingua atual e GLOBAL (uma por processo): serve a app Windows; a webapp tera de a tornar por pedido (Fase 1).
 """
 from __future__ import annotations
@@ -12,7 +16,9 @@ import contextvars
 import locale
 import os
 import re
+import string
 
+from . import moeda
 from .idiomas import NOMES as LINGUAS, TEXTOS
 
 _atual = "pt"                       # lingua global (a app Windows: uma por processo)
@@ -43,12 +49,27 @@ def com_lingua(lingua: str):
         _do_pedido.reset(token)
 
 
+class _Formatador(string.Formatter):
+    """O `str.format` com as duas coisas que dependem da lingua: `{n:singular|plural}` e as casas decimais."""
+
+    def __init__(self, lingua: str):
+        self.lingua = lingua
+
+    def format_field(self, value, format_spec: str) -> str:
+        singular, barra, plural = format_spec.partition("|")
+        if barra:
+            return singular if value == 1 else plural
+        if isinstance(value, float) and not format_spec:
+            return moeda.numero(round(value * 1000), 1, self.lingua)
+        return super().format_field(value, format_spec)
+
+
 def traduzir(chave: str, lingua: str, **kw) -> str:
     """Funcao pura: o texto de `chave` em `lingua` (portugues se faltar), sem usar a lingua global nem a do pedido."""
     txt = TEXTOS.get(lingua, {}).get(chave)
     if txt is None:
         txt = TEXTOS["pt"][chave]
-    return txt.format(**kw) if kw else txt
+    return _Formatador(lingua).format(txt, **kw) if kw else txt
 
 
 def t(chave: str, **kw) -> str:

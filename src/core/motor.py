@@ -1347,7 +1347,7 @@ def gerar(tr: Trabalho, prep: Preparado, log: Log = _sem_log,
         erros = verificar(destino, linhas, prep, largura)
         r = Resultado(destino, len(linhas), erros)
         resultados.append(r)
-        mb = f"{destino.stat().st_size / 1e6:.1f}"
+        mb = destino.stat().st_size / 1e6                                  # a casa decimal escreve-se na lingua (core.i18n)
         if r.ok:
             log(msg("log_pronto_ok", nome=destino.name, paginas=len(linhas), mb=mb))
         else:

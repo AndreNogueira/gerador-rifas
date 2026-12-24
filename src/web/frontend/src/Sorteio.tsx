@@ -3,7 +3,7 @@ import { api } from "./api";
 import { guardarBlob } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { DESENHOS } from "./Galeria";
-import { useI18n } from "./i18n";
+import { localeDe, useI18n } from "./i18n";
 import { Partilhar } from "./Partilhar";
 import { Back } from "./paginas";
 import { textoDoErro } from "./rede";
@@ -82,7 +82,7 @@ export function pesquisaDoSorteio(
  * vencedor (B11.4, opcional, depois de haver resultado) pede ao servidor o PDF já pronto, com o QR de verificação se houver evento.
  */
 export function Sorteio({ qr }: { qr: boolean }) {
-  const { t } = useI18n();
+  const { t, lingua } = useI18n();
   const { aviso } = useDialogos();
   const inicial = useRef(lerPesquisa(window.location.search));
   const [c, setC] = useState<Campos>({
@@ -134,7 +134,10 @@ export function Sorteio({ qr }: { qr: boolean }) {
     const r = sortear(de, ate, n, campos.s, excluir);
     if (r === null)
       return setErro(
-        t("web_sorteio_erro_numeros", { max: MAX_NUMEROS.toLocaleString("pt-PT"), quantos: MAX_QUANTOS }),
+        t("web_sorteio_erro_numeros", {
+          max: MAX_NUMEROS.toLocaleString(localeDe(lingua)),
+          quantos: MAX_QUANTOS,
+        }),
       );
     mostrar(r, pesquisaDoSorteio(de, ate, excluir, [campos.s], n));
   };
@@ -149,7 +152,10 @@ export function Sorteio({ qr }: { qr: boolean }) {
     const r = sortearPremios(Number(de), Number(ate), lista, excluir);
     if (r === null)
       return setErro(
-        t("web_sorteio_erro_numeros", { max: MAX_NUMEROS.toLocaleString("pt-PT"), quantos: MAX_QUANTOS }),
+        t("web_sorteio_erro_numeros", {
+          max: MAX_NUMEROS.toLocaleString(localeDe(lingua)),
+          quantos: MAX_QUANTOS,
+        }),
       );
     mostrar(r, pesquisaDoSorteio(Number(de), Number(ate), excluir, lista));
   };

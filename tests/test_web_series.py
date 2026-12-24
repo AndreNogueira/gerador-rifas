@@ -45,7 +45,7 @@ def _sessao_pronta(c) -> str:
 def test_o_resumo_conta_series_e_saltos(c):
     s = _sessao_pronta(c)
     r = c.post(f"/api/sessoes/{s}/calcular", json={**CAMPOS, "prefixos": "A-, B-", "saltar": "3"}, headers={"X-Lingua": "pt"}).json()
-    assert r["resumo"]["texto"] == "22 números · 6 PDF(s) · 6 páginas no total"      # 11 por serie x 2; 3 ficheiros de 5, 5 e 1 por serie
+    assert r["resumo"]["texto"] == "22 números · 6 PDFs · 6 páginas no total"      # 11 por serie x 2; 3 ficheiros de 5, 5 e 1 por serie
     erro = c.post(f"/api/sessoes/{s}/calcular", json={**CAMPOS, "prefixos": "A1"}, headers={"X-Lingua": "pt"}).json()["resumo"]
     assert erro["aviso"] and "prefixo" in erro["texto"]
     en = c.post(f"/api/sessoes/{s}/calcular", json={**CAMPOS, "saltar": "x"}, headers={"X-Lingua": "en"}).json()["resumo"]

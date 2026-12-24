@@ -282,6 +282,16 @@ def test_o_index_real_tem_os_marcadores():
     assert seo.MARCADOR_CABECALHO in html and seo.MARCADOR_CORPO in html and "<title>" not in html
 
 
+def test_o_aviso_sem_javascript_sai_na_lingua_da_pagina(publico, monkeypatch):
+    def aviso(caminho):
+        return re.search(r"<noscript>(.*?)</noscript>", publico.get(caminho).text, re.S)[1]
+    assert aviso("/criar") == "<p>O Gerador de Rifas precisa de JavaScript. Ative-o no browser para criar as suas rifas.</p>"
+    assert aviso("/de/criar") == "<p>Tombola-Generator benötigt JavaScript. Aktivieren Sie es im Browser, um Ihre Lose zu erstellen.</p>"
+    assert len({aviso(seo.caminho_na_lingua("/criar", lg)) for lg in i18n.LINGUAS}) == len(i18n.LINGUAS)
+    monkeypatch.setattr(seo, "_app_name", lambda lg: "<b>x</b>")
+    assert "<b>" not in aviso("/de/criar") and "&lt;b&gt;" in aviso("/de/criar")          # escapado, como o resto
+
+
 def test_a_pagina_inicial_liga_aos_guias_em_todas_as_linguas(cliente):
     """Os guias saíram do rodapé (vivem num menu do cabeçalho): o HTML estático da página inicial é o que os liga para os robôs."""
     for lg in i18n.LINGUAS:

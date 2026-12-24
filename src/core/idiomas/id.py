@@ -332,6 +332,7 @@ T = {
     "web_menu_no_precario": "Di dalam daftar harga",
     "web_comentarios": "Komentar",
     "web_reportar": "Laporkan masalah",
+    "web_rodape_info": "Informasi",
     "web_op_titulo": "Tinggalkan komentar Anda",
     "web_op_intro": "Ceritakan pendapat Anda tentang {app}: apa yang berjalan baik, apa yang kurang, dan apa yang bisa kami perbaiki. Kami membaca semuanya.",
     "web_op_texto": "Komentar Anda",
