@@ -9,6 +9,7 @@ import asyncio
 import shutil
 import time
 import urllib.parse
+from concurrent.futures import ThreadPoolExecutor
 from concurrent.futures.process import BrokenProcessPool
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -35,6 +36,9 @@ from .sessoes import (Geracao, SessaoEstado, Sessoes, calcular, folha_dos_campos
                       trabalho_dos_campos, vista, _trabalho)
 from .sistema import Observador
 from .trabalhos import CANCELAR, PROGRESSO, Motor, Ocupado
+
+
+MAX_DESENHOS = 4                  # desenhos neste processo, contando com o que esta a correr (acima disto: ocupado)
 
 
 @dataclass
@@ -68,6 +72,22 @@ class Servico:
         if self.observador is None:
             self.observador = Observador(self.sessoes.armazem.raiz)
         self.metricas.observar = self.obs.evento
+        self._desenhos, self._desenhos_pendentes = ThreadPoolExecutor(1, thread_name_prefix="desenhos"), 0
+
+    async def desenhar(self, lg: str, fn, *args):
+        """Corre `fn(*args)` fora do ciclo do servidor, uma de cada vez: o que abre imagens ou desenha PDFs neste processo.
+        Com a fila cheia (`MAX_DESENHOS`) responde logo «ocupado»."""
+        if self._desenhos_pendentes >= MAX_DESENHOS:
+            raise _ocupado(lg)
+        self._desenhos_pendentes += 1
+        try:
+            return await asyncio.get_running_loop().run_in_executor(self._desenhos, fn, *args)
+        finally:
+            self._desenhos_pendentes -= 1
+
+    def parar(self) -> None:
+        self.motor.parar()
+        self._desenhos.shutdown(wait=False, cancel_futures=True)
 
 
 router = APIRouter(prefix="/api/sessoes", tags=["sessoes"])
@@ -245,10 +265,14 @@ async def carregar_logotipo(id_: str, request: Request, serv: Servico = Depends(
     aviso = i18n.traduzir("err_logotipo", lg, mb=core.marca.MAX_MB)
     dados = await ler_corpo(request, core.marca.MAX_MB * 1024 * 1024, aviso)
     try:
-        core.marca.ler_logotipo(dados)
+        await serv.desenhar(lg, core.marca.ler_logotipo, dados)
     except core.ErroRifas as e:
         serv.metricas.evento("logotipo", "invalido")
         raise ErroApi(422, e.em(lg), "aviso") from None
+    if serv.sessoes.obter(s.id) is not s:                    # a sessao foi apagada enquanto se validava
+        raise ErroApi(404, "Sessão expirada", "erro")
+    if s.a_correr:                                           # ou comecou uma geracao
+        raise _ocupado(lg)
     for antigo in pasta.glob("logotipo.*"):
         antigo.unlink(missing_ok=True)
     _guardar(serv, s, f"logotipo.{entradas.detetar_tipo(dados)}", dados, lg)
@@ -362,7 +386,7 @@ def _validar(s: SessaoEstado, c: Campos, lg: str, pasta: Path, geracao: bool) ->
                 if c.qr == "1" and disp is not None and core.series.contar(tr) > config.max_numeros_qr():
                     raise core.ErroRifas("web_demasiados", max=config.max_numeros_qr())      # o QR custa CPU: teto proprio
                 tr.saida = pasta / "saida"
-                core.planear(tr, pedido.rifas_por_pagina(disp, s.info))        # valida tudo antes de comecar
+                core.validar(tr, pedido.rifas_por_pagina(disp, s.info))        # valida tudo antes de comecar
             return tr
     except core.ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None

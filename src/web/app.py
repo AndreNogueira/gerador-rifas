@@ -327,7 +327,7 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
             vigia.cancel()
             if acordado is not None:
                 acordado.cancel()
-            servico.motor.parar()
+            servico.parar()
             with contextlib.suppress(Exception):
                 servico.metricas.fechar()
 

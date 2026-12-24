@@ -132,7 +132,7 @@ def _criar_pdf(d: dict, lg: str) -> bytes:
 async def pdf(pedido: PedidoPrecario, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Response:
     """O PDF do preçário (1 a 5 páginas, pronto a imprimir), descarregado."""
     try:
-        dados = await asyncio.to_thread(_criar_pdf, pedido.model_dump(), lg)
+        dados = await serv.desenhar(lg, _criar_pdf, pedido.model_dump(), lg)
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
     _evento(serv, pedido)
@@ -154,7 +154,7 @@ def _criar_etiquetas(d: dict, lg: str) -> tuple[bytes, int]:
 async def etiquetas_pdf(pedido: PedidoEtiquetas, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Response:
     """O PDF das etiquetas de levantamento (folhas A4 com 24 senhas e guias de corte), descarregado. As métricas só levam a classe do total de senhas: nunca zonas, nomes nem preços."""
     try:
-        dados, n = await asyncio.to_thread(_criar_etiquetas, pedido.model_dump(), lg)
+        dados, n = await serv.desenhar(lg, _criar_etiquetas, pedido.model_dump(), lg)
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
     serv.metricas.evento("precario_etiquetas", _classe_de_etiquetas(n))
@@ -184,18 +184,22 @@ class PrecarioPartilhado(BaseModel):
     precario: dict                              # o formato de `core.precario.para_dict` (preços em milésimos: não dependem da língua de quem abre)
 
 
+def _dados_da_partilha(d: dict, lg: str) -> str:
+    with i18n.com_lingua(lg):
+        p = precario.de_dict(d, lg)
+        precario.validar(p)                                    # só se guarda o que o gerador aceita
+        return json.dumps(precario.para_dict(p), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+
+
 @router.post("/partilhar", response_model=Partilhado, dependencies=[Depends(pesado)])
 async def partilhar(pedido: PedidoPrecario, serv: Servico = Depends(servico), lg: str = Depends(lingua)) -> Partilhado:
     """Guarda o preçário (só os campos: textos, artigos, preços e aspeto) e devolve o id da ligação. Só existe com `DATABASE_URL`; 90 dias depois do último acesso apaga-se."""
     if serv.partilhas is None:
         raise ErroApi(404, "Partilha indisponível", "erro")
     try:
-        with i18n.com_lingua(lg):
-            p = precario.de_dict(pedido.model_dump(), lg)
-            precario.validar(p)                                # só se guarda o que o gerador aceita
+        dados = await serv.desenhar(lg, _dados_da_partilha, pedido.model_dump(), lg)
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
-    dados = json.dumps(precario.para_dict(p), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
     try:
         id_ = await asyncio.to_thread(serv.partilhas.guardar, dados)
     except ValueError:

@@ -177,3 +177,28 @@ def test_disposicao_com_o_template_de_exemplo(fx):
                          ("Letter", 0): (5, 0, 612.0, 792.0), ("A4", 12): (3, 0, 841.89, 595.28)}
     d = core.disposicao_da_folha(info, "A4", 5)
     assert d.origem == "pagina" and d.celula == info.celula
+
+
+@pytest.mark.parametrize("aw, ah, cw, ch", [(566.9, 813.5, 141.7, 198.4), (813.5, 566.9, 200, 85), (841.89, 1190.55, 300, 210), (500, 700, 120, 120), (300, 300, 299, 40)])
+def test_arrumar_escolhe_a_melhor_hipotese(aw, ah, cw, ch):
+    """O mesmo resultado de montar todas as hipoteses, uma a uma, e ficar com a primeira das melhores."""
+    tam = {0: (cw, ch), 90: (ch, cw)}
+
+    def grelha(x0, y0, larg, alt, rot):
+        w, h = tam[rot]
+        return [(x0 + c * w, y0 + li * h, rot) for li in range(int((alt + 0.01) // h)) for c in range(int((larg + 0.01) // w))]
+    melhor: list = []
+    for a in (0, 90):
+        wa, ha = tam[a]
+        hipoteses = [grelha(0, 0, k * wa, ah, a) + grelha(k * wa, 0, aw - k * wa, ah, 90 - a) for k in range(int((aw + 0.01) // wa) + 1)]
+        hipoteses += [grelha(0, 0, aw, k * ha, a) + grelha(0, k * ha, aw, ah - k * ha, 90 - a) for k in range(int((ah + 0.01) // ha) + 1)]
+        for h in hipoteses:
+            if (len(h), -sum(1 for p in h if p[2])) > (len(melhor), -sum(1 for p in melhor if p[2])):
+                melhor = h
+    assert core._arrumar(aw, ah, cw, ch) == melhor
+
+
+def test_uma_folha_tem_um_maximo_de_rifas():
+    d = _disp(4, 4, papel="A3", margem=0)
+    assert d.n == d.maximo == core.motor.MAX_POR_FOLHA
+    assert _disp(7.1, 7.1, papel="A3", margem=0).n < core.motor.MAX_POR_FOLHA           # uma rifa pequena mas possivel nao chega ao tecto

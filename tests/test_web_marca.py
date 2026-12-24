@@ -103,3 +103,25 @@ def test_cor_invalida_e_um_aviso_traduzido(c):
     assert r["resumo"]["aviso"] and "#RRGGBB" in r["resumo"]["texto"]
     assert c.post(f"/api/sessoes/{s}/previa", json={**CAMPOS, "cor_numeros": "azul"}, headers={"X-Lingua": "en"}).status_code == 422
     assert c.post(f"/api/sessoes/{s}/gerar", json={**CAMPOS, "cor_numeros": "#12"}, headers={"X-Lingua": "en"}).status_code == 422
+
+
+def test_limpar_enquanto_se_valida_o_logotipo_nao_deixa_nada_guardado(c, monkeypatch):
+    import threading
+    import core.marca
+    s = c.post("/api/sessoes").json()["sessao"]
+    ler, entrou, largar, saida = core.marca.ler_logotipo, threading.Event(), threading.Event(), {}
+
+    def lento(*a, **k):
+        entrou.set()
+        largar.wait(20)
+        return ler(*a, **k)
+    monkeypatch.setattr(core.marca, "ler_logotipo", lento)
+    b = io.BytesIO()
+    Image.new("RGB", (10, 10)).save(b, "PNG")
+    envio = threading.Thread(target=lambda: saida.setdefault("r", c.put(f"/api/sessoes/{s}/logotipo", content=b.getvalue()).status_code))
+    envio.start()
+    assert entrou.wait(20)
+    assert c.delete(f"/api/sessoes/{s}").status_code == 204
+    largar.set()
+    envio.join(20)
+    assert saida["r"] == 404 and not list(c.app.state.servico.sessoes.armazem.raiz.rglob("logotipo.*"))
