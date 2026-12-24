@@ -91,7 +91,8 @@ def _marca(pasta: str, posicao: str, tamanho: str):
     """O logotipo da sessao (se ha) pronto a embeber, com a posicao e o tamanho pedidos; None se nao ha logotipo."""
     for f in sorted(Path(pasta).glob("logotipo.*")):
         try:
-            return core.marca.ler_logotipo(f.read_bytes(), posicao, int(tamanho) if str(tamanho).isdigit() else core.marca.TAMANHO_PADRAO)
+            n = core.pedido.inteiro_ou_nada(str(tamanho))
+            return core.marca.ler_logotipo(f.read_bytes(), posicao, core.marca.TAMANHO_PADRAO if n is None else n)
         except core.ErroRifas:
             return None
     return None

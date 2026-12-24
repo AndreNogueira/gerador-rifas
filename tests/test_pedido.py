@@ -29,6 +29,13 @@ def test_ler_inteiro_aceita_algarismos_unicode():
     assert pedido.ler_inteiro("٣٣", "x") == 33        # quirk herdado do int(): digitos arabes tambem servem
 
 
+# ------------------------------------------------------------------ inteiro_ou_nada (#436)
+@pytest.mark.parametrize("txt, valor", [("5", 5), ("007", 7), ("9" * 12, 999_999_999_999), ("9" * 13, None), ("9" * 5000, None), ("", None), ("²", None), ("1²", None), ("٣", None),
+                                        ("-1", None), ("+1", None), (" 1", None), ("1_0", None), ("1.0", None)])
+def test_inteiro_ou_nada_so_aceita_algarismos_ascii_e_poucos(txt, valor):
+    assert pedido.inteiro_ou_nada(txt) == valor
+
+
 # ------------------------------------------------------------------ trabalho_de_campos
 def test_trabalho_de_campos_varios():
     tr = pedido.trabalho_de_campos(**_campos())

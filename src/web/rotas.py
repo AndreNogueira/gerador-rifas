@@ -512,7 +512,8 @@ def _qr_from_fields(c: Campos, request: Request, lg: str) -> tuple | None:
     if not chave:
         raise ErroApi(422, i18n.traduzir("err_qr_indisponivel", lg), "aviso")
     posicao = c.qr_posicao if c.qr_posicao in core.qr.POSICOES else "ie"
-    tamanho = min(max(int(c.qr_tamanho), core.qr.TAMANHO_MIN), core.qr.TAMANHO_MAX) if c.qr_tamanho.isdigit() else core.qr.TAMANHO_PADRAO
+    n = pedido.inteiro_ou_nada(c.qr_tamanho)
+    tamanho = core.qr.TAMANHO_PADRAO if n is None else min(max(n, core.qr.TAMANHO_MIN), core.qr.TAMANHO_MAX)
     try:
         identificador = core.qr.identificador_limpo(c.qr_id)
     except core.ErroRifas as e:

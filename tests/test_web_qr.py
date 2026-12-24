@@ -184,3 +184,14 @@ def test_a_pagina_mostra_o_identificador_e_explica_o_em_todas_as_linguas(c, monk
         assert html.escape(i18n.traduzir("web_qr_id_explica", lg)) in r.text and html.escape(i18n.traduzir("web_qr_aviso", lg)) in r.text
     antigo = c.get(f"/V/{_codigo()}", headers={"Accept-Language": "pt"}).text                             # um bilhete ja impresso
     assert "Código válido" in antigo and "Identificador" not in antigo
+
+
+def test_um_tamanho_do_qr_invalido_usa_o_valor_por_omissao(c, monkeypatch):
+    """#436: «²» passa no `isdigit()` e rebentava no `int()`."""
+    monkeypatch.setenv("VERIFICACAO_CHAVE", CHAVE)
+    s = _sessao(c)
+    paginas = []
+    for tamanho in ("²", str(qr.TAMANHO_PADRAO)):
+        assert c.post(f"/api/sessoes/{s}/previa", json={**CAMPOS, "qr": "1", "qr_tamanho": tamanho}).status_code == 200
+        paginas.append(PdfReader(io.BytesIO(c.get(f"/api/sessoes/{s}/previa.pdf").content)).pages[0].get_contents().get_data())
+    assert paginas[0] == paginas[1]

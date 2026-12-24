@@ -24,6 +24,12 @@ def _no_campo(onde: str):
         raise
 
 
+def inteiro_ou_nada(txt: str, maximo: int = 12) -> int | None:
+    """Um numero escrito so com algarismos ASCII, ate `maximo` deles; senao None. Para o que vem de fora sem um campo a assinalar (tamanhos, cursores,
+    cabecalhos): `isdigit()` sozinho aceita «²», que o `int()` recusa, e textos de qualquer tamanho (#436)."""
+    return int(txt) if txt.isascii() and txt.isdigit() and len(txt) <= maximo else None
+
+
 def ler_inteiro(txt: str, campo: str) -> int:
     """int(txt.strip()), com o erro `int_invalido` (e o nome traduzido do campo) se nao for um inteiro.
     Aceita o que o int() do Python aceita: «+5», « 12 », «1_000»; recusa «1.0» e «»."""

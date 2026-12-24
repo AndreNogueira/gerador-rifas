@@ -4,6 +4,7 @@ from __future__ import annotations
 import time
 from collections import deque
 
+from core.pedido import inteiro_ou_nada
 from fastapi import Request
 
 from .modelos import ErroApi
@@ -48,8 +49,8 @@ class Limitador:
 async def ler_corpo(request: Request, limite_bytes: int, texto_demasiado_grande: str) -> bytes:
     """O corpo do pedido, com um teto: recusa logo pelo Content-Length e corta o fluxo se mentir ou se nao o indicar
     (um POST de 1 GB nunca chega ao disco nem a memoria)."""
-    declarado = request.headers.get("content-length", "")
-    if declarado.isdigit() and int(declarado) > limite_bytes:
+    declarado = inteiro_ou_nada(request.headers.get("content-length", ""), 20)
+    if declarado is not None and declarado > limite_bytes:
         raise ErroApi(413, texto_demasiado_grande, "aviso")
     partes, total = [], 0
     async for bloco in request.stream():
