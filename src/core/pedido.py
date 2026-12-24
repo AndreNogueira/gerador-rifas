@@ -108,11 +108,12 @@ def ler_preco(txt: str, lingua: str) -> tuple[int, moeda.Moeda] | None:
     if not txt.strip():
         return None
     m, valor = moeda.moeda_escrita(txt, lingua), moeda.valor_de_texto(txt, lingua)
-    if m is None or valor is None:
+    if m is not None and valor is not None:
+        casa = 10 ** (3 - m.decimais)
+        valor = (valor + casa // 2) // casa * casa
+    if m is None or valor is None or valor > moeda.MAX_VALOR:         # arredondado, pode passar do teto («9999999,999»)
         with _no_campo("preco"):
             raise ErroRifas("web_calc_valor_invalido", exemplo=exemplo_de_preco(lingua))
-    casa = 10 ** (3 - m.decimais)
-    valor = (valor + casa // 2) // casa * casa
     return (valor, m) if valor else None
 
 

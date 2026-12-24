@@ -86,7 +86,10 @@ def validar_link(link: str) -> None:
     """`ErroRifas('err_cartaz_link')` se `link` (já sem espaços à volta) não é uma URL `https://` bem formada."""
     if not 1 <= len(link) <= MAX_LINK or any(c.isspace() or c == "\x00" for c in link):
         raise ErroRifas("err_cartaz_link")
-    partes = urlsplit(link)
+    try:
+        partes = urlsplit(link)
+    except ValueError:                                                                    # «https://[a.b»: um endereço IPv6 por fechar
+        raise ErroRifas("err_cartaz_link") from None
     if partes.scheme != "https" or not partes.netloc or "." not in partes.netloc:
         raise ErroRifas("err_cartaz_link")
 

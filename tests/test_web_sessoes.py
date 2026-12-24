@@ -291,6 +291,26 @@ def test_calcular_erros_viram_avisos_no_resumo(cliente):
     assert cliente.post(f"/api/sessoes/{s}/calcular", json=_campos(inicio="5", fim="1")).json()["resumo"]["aviso"] is True
 
 
+def test_calcular_le_o_preco_sem_adivinhar_nem_rebentar(cliente):
+    """#457: «9999999,999» passava do teto ao arredondar (erro 500) e «0.500» valia 500 €."""
+    s = _nova(cliente)
+
+    def receita(preco):
+        r = cliente.post(f"/api/sessoes/{s}/calcular", json=_campos(fim="4", preco=preco), headers={"X-Lingua": "pt"})
+        assert r.status_code == 200
+        return r.json()["receita"]
+
+    assert "1,50 €" in receita("9999999,999")["erro"] and receita("9999999,999")["texto"] == ""
+    assert "4 bilhetes a 0,50 €" in receita("0.500")["texto"]
+
+
+def test_previa_com_o_primeiro_numero_negativo_e_um_aviso(cliente):
+    s = _pronta(cliente)
+    for rota in ("previa", "ficha-encomenda.pdf"):
+        r = cliente.post(f"/api/sessoes/{s}/{rota}", json=_campos(inicio="-5"), headers={"X-Lingua": "pt"})
+        assert r.status_code == 422 and r.json() == {"detail": "Confirme «De», «Até» e «Algarismos».", "tipo": "aviso"}, r.text
+
+
 def test_calcular_avisa_logo_se_passa_do_teto_de_numeros(cliente, monkeypatch):
     monkeypatch.setenv("MAX_NUMEROS", "50")
     s = _pronta(cliente)

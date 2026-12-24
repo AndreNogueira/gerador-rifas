@@ -961,7 +961,7 @@ class App(ctk.CTk):
             return
         try:
             tr = self._trabalho(com_logotipo=True)
-            if tr.fim < tr.inicio or not 1 <= tr.digitos <= core.MAX_DIGITOS:
+            if not 0 <= tr.inicio <= tr.fim or not 1 <= tr.digitos <= core.MAX_DIGITOS:
                 raise core.ErroRifas("conf_numeros")
             core.series.validar_extras(tr)
         except core.ErroRifas as e:

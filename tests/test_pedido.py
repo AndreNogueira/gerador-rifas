@@ -203,7 +203,7 @@ def test_sem_preco_nao_ha_conta(txt):
     assert pedido.ler_preco(txt, "pt") is None
 
 
-@pytest.mark.parametrize("txt", ["abc", "-1", "2x1", "1e3", "3 fichas", "99999999999"])
+@pytest.mark.parametrize("txt", ["abc", "-1", "2x1", "1e3", "3 fichas", "99999999999", "9999999,999", "2abc", "1.5.0"])
 def test_um_preco_que_nao_se_percebe_diz_o_campo_e_da_um_exemplo(txt):
     with pytest.raises(core.ErroRifas) as e:
         pedido.ler_preco(txt, "pt")

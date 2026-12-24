@@ -58,7 +58,7 @@ def test_os_links_https_bem_formados_passam(link):
 
 @pytest.mark.parametrize("link", [
     "http://exemplo.pt", "ftp://exemplo.pt", "exemplo.pt", "https://", "https://x", "javascript:alert(1)",
-    "https://exemplo .pt", "https://exemplo.pt\n", "", "x" * 301, "https://" + "x" * 300,
+    "https://exemplo .pt", "https://exemplo.pt\n", "https://[a.b", "https://a]b.pt", "", "x" * 301, "https://" + "x" * 300,
 ])
 def test_os_links_invalidos_dao_err_cartaz_link(link):
     with pytest.raises(ErroRifas) as e:

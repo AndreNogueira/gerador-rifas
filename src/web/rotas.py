@@ -536,7 +536,7 @@ def _validate(s: SessaoEstado, c: Campos, lg: str, pasta: Path, geracao: bool) -
     try:
         with i18n.com_lingua(lg):
             tr = trabalho_dos_campos(c)
-            if not geracao and (not 1 <= tr.digitos <= core.MAX_DIGITOS or tr.fim < tr.inicio):
+            if not geracao and (not 1 <= tr.digitos <= core.MAX_DIGITOS or not 0 <= tr.inicio <= tr.fim):
                 raise core.ErroRifas("conf_numeros")             # a pre-visualizacao pede numeros validos; ao gerar, quem fala e o motor
             disp, _ = folha_dos_campos(s.info, c)
             if geracao:
