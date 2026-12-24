@@ -30,6 +30,9 @@ export const LINGUAS_COM_PREFIXO = [
   "id",
   "vi",
 ];
+/** Quantas línguas tem o site: as que levam prefixo e o português. */
+export const N_LINGUAS = LINGUAS_COM_PREFIXO.length + 1;
+
 const PREFIXO = new RegExp(`^/(${LINGUAS_COM_PREFIXO.join("|")})(?=/|$)`);
 let linguaAtual: string | null = null;
 

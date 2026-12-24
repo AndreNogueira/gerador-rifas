@@ -57,7 +57,7 @@ TEXTOS = {
                             "Vi använder inga reklam- eller spårningskakor."]},
             {"titulo": '”Mina sparade”',
              "paragrafos": ['Knappen ”Spara till nästa gång” sparar mallen, siffrorna och inställningarna, under det namn du väljer, bara i din egen webbläsare; de når aldrig vår server, och du kan radera dem när som helst i samma fönster.',
-                            'Om du begär en kod för att använda samma sparade inställning på en annan enhet stannar bara inställningarna (aldrig filerna) på servern, i 90 dagar; efter det slutar koden fungera av sig själv.']},
+                            'Om du begär en kod för att använda samma sparade inställning på en annan enhet stannar bara inställningarna och namnet du gav (aldrig filerna) på servern, i 90 dagar; efter det slutar koden fungera av sig själv.']},
             {"titulo": "Rättslig grund och lagring",
              "paragrafos": ["Vi behandlar uppgifterna med stöd av berättigat intresse att tillhandahålla tjänsten och hålla den säker (GDPR, artikel 6.1 f). Filerna finns i minuter; "
                             "de sammanlagda räkningarna identifierar ingen."]},

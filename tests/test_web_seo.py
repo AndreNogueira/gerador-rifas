@@ -10,8 +10,8 @@ import pytest
 pytest.importorskip("fastapi", reason="a webapp precisa do grupo `web` (uv sync)")
 from fastapi.testclient import TestClient
 from web import app as modulo_app
-from core import i18n, tutorial
-from web import changelog, guias, seo
+from core import galeria, i18n, tutorial
+from web import changelog, guias, seo, seo_textos
 from web.app import criar_app
 
 INDEX = (
@@ -208,8 +208,39 @@ def test_llms_txt(publico):
     assert f"{URL}/como-fazer" in r.text and f"{URL}/api/v1/docs" in r.text
     for caminho in ("/sorteio", "/editor", "/precario", "/calculadora-de-rifa", "/calendario-de-atividades"):
         assert f"{URL}{caminho}" in r.text
-    for nome in ("numerar", "sorteio", "quantos", "precario"):
+    for caminho in ("/criar)", "/cartaz", "/modelos-de-rifa", "/perguntas-frequentes", "/glossario-de-rifas"):          # issue #283
+        assert f"{URL}{caminho}" in r.text
+    for nome in ("numerar", "sorteio", "quantos", "precario", "comparacao"):
         assert f"{URL}{guias.CAMINHOS[nome]}" in r.text
+    assert f"{len(i18n.LINGUAS)} languages" in r.text and f"{len(galeria.DESENHOS)} printable" in r.text
+
+
+@pytest.mark.parametrize("lg", list(i18n.LINGUAS))
+def test_uma_so_contagem_de_linguas_na_pagina_inicial_no_sobre_e_na_faq(publico, lg):
+    """#283: o numero sai sempre de `i18n.LINGUAS` (o portugues do Brasil conta), e o de desenhos nunca se escreve no /sobre."""
+    for chave in ("web_lp_destaque_linguas_t", "web_sobre_corpo"):
+        assert "{n_linguas}" in i18n.TEXTOS[lg][chave] and "22" not in i18n.TEXTOS[lg][chave], chave
+    assert "24" not in i18n.TEXTOS[lg]["web_sobre_corpo"]
+    total = str(len(i18n.LINGUAS))
+    assert i18n.traduzir("web_lp_destaque_linguas_t", lg, n_linguas=total) in publico.get(seo.caminho_na_lingua("/", lg)).text
+    for caminho in ("/sobre", "/perguntas-frequentes"):
+        corpo = publico.get(seo.caminho_na_lingua(caminho, lg)).text.split('<div class="seo-estatico">')[1]
+        assert re.search(rf"(?<!\d){total}(?!\d)", corpo) and "{n_linguas}" not in corpo, caminho
+
+
+def test_os_textos_que_dizem_quantos_desenhos_ha_dizem_os_que_ha():
+    for lg, textos in i18n.TEXTOS.items():
+        for texto in (textos["web_modelos_intro"], textos["tut_f_galeria_b"], seo_textos.CHAVES["d_modelos"][lg]):
+            assert str(len(galeria.DESENHOS)) in texto, lg
+
+
+def test_a_frase_dos_alunos_so_esta_no_guia_das_escolas():
+    escolas = guias.guia("escolas", "pt")["fim"]
+    assert "alunos" in escolas
+    for nome in ("numerar", "quantos", "sorteio", "precario", "comparacao"):
+        for lg in i18n.LINGUAS:
+            assert guias.guia(nome, lg)["fim"] != guias.guia("escolas", lg)["fim"], (nome, lg)
+        assert guias.guia(nome, "pt")["fim"] == "O serviço é gratuito, sem registo, e não guarda os seus ficheiros. Pode começar agora mesmo."
 
 
 def test_agents_md(publico):

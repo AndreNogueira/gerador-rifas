@@ -4,7 +4,7 @@ import { OutrosGuias, useGuias } from "./IndiceGuias";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
 import { Partilhar } from "./Partilhar";
-import { Ligacao } from "./rota";
+import { Ligacao, N_LINGUAS } from "./rota";
 
 // as mesmas de `guias.PARA_PUBLICOS` (src/web/guias/__init__.py): os guias por público, para os cartões de "casos de uso".
 // O valor é o desenho da galeria que ilustra cada um (`public/landing/bilhete-<id>-<lg>.webp`, `scripts/gerar_imagens_landing.py`).
@@ -175,7 +175,7 @@ export function Landing() {
           <ul className="landing-grelha landing-grelha-4">
             {(["sorteio", "series", "linguas", "semconta"] as const).map((nome) => (
               <li key={nome}>
-                <h3>{t(`web_lp_destaque_${nome}_t`)}</h3>
+                <h3>{t(`web_lp_destaque_${nome}_t`, { n_linguas: N_LINGUAS })}</h3>
                 <p>{t(`web_lp_destaque_${nome}_b`)}</p>
               </li>
             ))}

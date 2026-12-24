@@ -59,7 +59,7 @@ TEXTOS = {
                             "We use no advertising or tracking cookies."]},
             {"titulo": '“My saves”',
              "paragrafos": ['The “Save for next time” button saves the template, digits and options, under the name you choose, only in your own browser; they never reach our server, and you can delete them at any time in the same window.',
-                            'If you request a code to use the same save on another device, only the options (never files) stay on the server, for 90 days; after that the code stops working on its own.']},
+                            'If you request a code to use the same save on another device, only the options and the name you gave it (never files) stay on the server, for 90 days; after that the code stops working on its own.']},
             {"titulo": "Legal basis and retention",
              "paragrafos": ["We process this data on the basis of our legitimate interest in providing the service and keeping it secure (GDPR, Article 6(1)(f)). "
                             "Files last minutes; the aggregate counts identify no one."]},

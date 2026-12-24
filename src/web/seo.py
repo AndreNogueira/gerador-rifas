@@ -126,10 +126,14 @@ def _about_name(lg: str) -> str:
 _NUM_30000 = re.compile(r"30[\s,.]?000")
 
 
+def _about_text(lg: str) -> str:
+    return i18n.traduzir("web_sobre_corpo", lg, app=_app_name(lg), n_linguas=len(i18n.LINGUAS))
+
+
 def limit_sentence(lg: str) -> str:
     """A frase de «/sobre» que diz o limite de 30 000 números (nunca texto novo): os guias das escolas e das associações e o índice
     «como fazer» mostram-na. Sem número nessa frase na língua devolve ""."""
-    corpo = i18n.traduzir("web_sobre_corpo", lg, app=_app_name(lg))
+    corpo = _about_text(lg)
     for frase in re.split(r"(?<=[.!?।])\s+|(?<=。)|\n+", corpo):
         if _NUM_30000.search(frase):
             return frase.strip()
@@ -208,12 +212,12 @@ def _body_landing(lg: str) -> str:
     em 3 passos, destaques, casos de uso (ligados aos guias reais de `guias.PARA_PUBLICOS`), um resumo da FAQ e um
     convite final — com o mesmo conteúdo que `Landing.tsx`, para quem não corre JavaScript. A semente do rastreio das
     línguas fica aqui (`_linguas_html`; vivia em `_body_home` antes de a ferramenta se mudar para `/criar`)."""
-    def _t(chave: str) -> str:
-        return html.escape(i18n.traduzir(chave, lg))
+    def _t(chave: str, **params) -> str:
+        return html.escape(i18n.traduzir(chave, lg, **params))
 
     passos = "".join(f"<li><strong>{_t(f'web_lp_passo{i}_t')}:</strong> {_t(f'web_lp_passo{i}_b')}</li>" for i in (1, 2, 3))
     destaques = "".join(
-        f"<li><strong>{_t(f'web_lp_destaque_{nome}_t')}:</strong> {_t(f'web_lp_destaque_{nome}_b')}</li>"
+        f"<li><strong>{_t(f'web_lp_destaque_{nome}_t', n_linguas=len(i18n.LINGUAS))}:</strong> {_t(f'web_lp_destaque_{nome}_b')}</li>"
         for nome in ("sorteio", "series", "linguas", "semconta")
     )
     casos = "".join(
@@ -292,7 +296,7 @@ def _body_video(lg: str) -> str:
 def _body_about(lg: str) -> str:
     # a 1.ª linha do texto da app («Nome» e «Versão x.y.z») e o texto comprido do site, com o título de cada parágrafo a negrito
     subtitulo = i18n.traduzir("sobre_texto", lg, app=_app_name(lg), versao=VERSAO).split("\n\n")[0].replace("\n", " · ")
-    paragrafos = i18n.traduzir("web_sobre_corpo", lg, app=_app_name(lg)).split("\n\n")
+    paragrafos = _about_text(lg).split("\n\n")
     nome = config.responsavel()
     # «quem o faz» logo a seguir ao subtítulo (não ao fundo, onde um resumo de texto automático o pode nunca alcançar) e só com
     # RESPONSAVEL configurado (o mesmo nome dos Termos/Privacidade/Contacto; issue #219, retoma o PR #184 perdido em release/4.0.0)
@@ -1052,7 +1056,8 @@ def llms(base: str) -> str:
     return (
         f"# {NOME}\n\n"
         "> Free web tool that generates numbered raffle ticket PDFs from a Canva template or a built-in gallery design: pick a "
-        "number range, preview with real numbers and download (PDF or ZIP). No sign-up, 22 languages.\n\n"
+        "number range, preview with real numbers and download (PDF or ZIP). "
+        f"No sign-up, {len(i18n.LINGUAS)} languages.\n\n"
         "## Guides\n\n"
         f"- [How-to guides index]({base}{guias.INDICE}): all step-by-step raffle guides, for schools, associations, clubs, "
         "fire brigades, parties and churches, plus the topical guides below.\n"
@@ -1063,11 +1068,19 @@ def llms(base: str) -> str:
         f"- [Verifiable raffle draw]({base}{guias.CAMINHOS['sorteio']}): a draw method anyone can repeat and get the same "
         "result, from a number range and a public draw code (seed).\n"
         f"- [How to make a price list]({base}{guias.CAMINHOS['precario']}): pick items, type prices and print a priced menu "
-        "in a few minutes.\n\n"
+        "in a few minutes.\n"
+        f"- [Raffle or another way to raise funds]({base}{guias.CAMINHOS['comparacao']}): how a raffle compares with other "
+        "ways of raising money, to choose before starting.\n"
+        f"- [Frequently asked questions]({base}/perguntas-frequentes): price, limits, privacy, QR codes, languages and permits.\n"
+        f"- [Raffle glossary]({base}/glossario-de-rifas): the words used in raffles and ticket printing, explained.\n\n"
         "## Tools\n\n"
+        f"- [Raffle ticket generator]({base}/criar): the main tool. Upload a template or pick a design, choose the numbers and "
+        "download the print-ready PDF.\n"
         f"- [Verifiable draw tool]({base}/sorteio): run the public, reproducible raffle draw in the browser.\n"
         f"- [Template editor]({base}/editor): design a raffle ticket template from scratch, no Canva account needed.\n"
-        f"- [Raffle ticket templates]({base}/modelos-de-rifa): 25 printable ticket designs with stub, numbered by the generator.\n"
+        f"- [Raffle ticket templates]({base}/modelos-de-rifa): {len(galeria.DESENHOS)} printable ticket designs with stub, "
+        "numbered by the generator.\n"
+        f"- [Raffle poster maker]({base}/cartaz): make a poster PDF announcing the raffle, the prizes and the draw date.\n"
         f"- [Price list generator]({base}/precario): make a priced menu/price sheet PDF for a fair or fundraiser.\n"
         f"- [Raffle profitability calculator]({base}/calculadora-de-rifa): work out the raffle's profit before setting "
         "the ticket price.\n"

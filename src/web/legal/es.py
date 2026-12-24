@@ -57,7 +57,7 @@ TEXTOS = {
                             "No usamos cookies de publicidad ni de seguimiento."]},
             {"titulo": '«Mis guardados»',
              "paragrafos": ['El botón «Guardar para la próxima vez» guarda la plantilla, los dígitos y las opciones, con el nombre que elija, solo en su propio navegador; nunca llegan a nuestro servidor, y puede eliminarlos en cualquier momento en la misma ventana.',
-                            'Si pide un código para usar el mismo guardado en otro dispositivo, solo las opciones (nunca archivos) quedan en el servidor, durante 90 días; pasado ese plazo el código deja de funcionar solo.']},
+                            'Si pide un código para usar el mismo guardado en otro dispositivo, solo las opciones y el nombre que le dio (nunca archivos) quedan en el servidor, durante 90 días; pasado ese plazo el código deja de funcionar solo.']},
             {"titulo": "Base legal y conservación",
              "paragrafos": ["Tratamos estos datos por interés legítimo en prestar el servicio y mantenerlo seguro (RGPD, artículo 6.1.f). Los archivos duran minutos; "
                             "los recuentos agregados no identifican a nadie."]},

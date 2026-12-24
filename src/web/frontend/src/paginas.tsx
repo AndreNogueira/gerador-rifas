@@ -5,7 +5,7 @@ import { capaDoVideo } from "./capas";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
 import { textoDoErro } from "./rede";
-import { Ligacao, navegar, useLocalizacao } from "./rota";
+import { Ligacao, N_LINGUAS, navegar, useLocalizacao } from "./rota";
 
 function useTutorial(): { dados: TutorialDados | null; erro: string } {
   const { lingua, t } = useI18n();
@@ -202,7 +202,7 @@ export function About({
   const app = t("app_nome");
   // a 1.ª linha do texto da app («Nome» e «Versão x.y.z») é o subtítulo; o texto comprido de «Acerca de» é só do site (a app Windows usa o curto)
   const subtitulo = t("sobre_texto", { app, versao }).split("\n\n")[0] ?? "";
-  const base = t("web_sobre_corpo", { app })
+  const base = t("web_sobre_corpo", { app, n_linguas: N_LINGUAS })
     .split("\n\n")
     .filter((p) => p.trim());
   // «Quem o faz» logo a seguir ao subtítulo, e só com RESPONSAVEL configurado no servidor (o mesmo nome dos Termos/Privacidade: nunca

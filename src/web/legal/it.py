@@ -57,7 +57,7 @@ TEXTOS = {
                             "Non usiamo cookie pubblicitari né di tracciamento."]},
             {"titulo": '«I miei salvataggi»',
              "paragrafos": ['Il pulsante «Salva per la prossima volta» salva il modello, le cifre e le opzioni, con il nome scelto, solo nel suo proprio browser; non arrivano mai al nostro server e può eliminarli in qualsiasi momento nella stessa finestra.',
-                            'Se richiede un codice per usare lo stesso salvataggio su un altro dispositivo, solo le opzioni (mai i file) restano sul server, per 90 giorni; trascorso tale termine il codice smette di funzionare da solo.']},
+                            'Se richiede un codice per usare lo stesso salvataggio su un altro dispositivo, solo le opzioni e il nome che gli ha dato (mai i file) restano sul server, per 90 giorni; trascorso tale termine il codice smette di funzionare da solo.']},
             {"titulo": "Base giuridica e conservazione",
              "paragrafos": ["Trattiamo questi dati per legittimo interesse a fornire il servizio e a mantenerlo sicuro (GDPR, articolo 6, paragrafo 1, lettera f). I file durano minuti; "
                             "i conteggi aggregati non identificano nessuno."]},

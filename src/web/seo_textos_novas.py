@@ -21,10 +21,10 @@ CHAVES: dict[str, dict[str, str]] = {
         "vi": "Vé số đánh số dạng PDF từ mẫu Canva: chọn số, xem trước rồi tải về. Miễn phí, không cần đăng ký.",
     },
     "d_landing": {
-        "ca": "Converteix la vostra plantilla de Canva en bitllets de rifa numerats en PDF. Gratuït, sense compte, per a associacions i escoles.",
-        "uk": "Перетворіть шаблон Canva на пронумеровані лотерейні квитки в PDF. Безкоштовно, без акаунта — для асоціацій і шкіл.",
-        "id": "Ubah templat Canva Anda menjadi tiket undian bernomor dalam PDF. Gratis, tanpa akun — untuk asosiasi dan sekolah.",
-        "vi": "Biến mẫu Canva thành vé số đánh số dạng PDF. Miễn phí, không cần tài khoản — dành cho hội nhóm và trường học.",
+        "ca": "Bitllets de rifa numerats en PDF, des de la vostra plantilla de Canva o d'un disseny preparat. Gratis, sense compte, per a associacions, escoles i impremtes.",
+        "uk": "Пронумеровані лотерейні квитки в PDF із шаблону Canva або готового дизайну. Безкоштовно, без акаунта, для асоціацій, шкіл і друкарень.",
+        "id": "Tiket undian bernomor dalam PDF, dari templat Canva Anda atau desain siap pakai. Gratis, tanpa akun, untuk asosiasi, sekolah, dan percetakan.",
+        "vi": "Vé số đánh số dạng PDF, từ mẫu Canva của bạn hoặc thiết kế có sẵn. Miễn phí, không cần tài khoản, cho hội nhóm, trường học và nhà in.",
     },
     "d_tutorial": {
         "ca": "Pas a pas: prepareu la plantilla a Canva, creeu el fitxer de xifres, trieu els números i genereu els PDF de la rifa.",

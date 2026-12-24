@@ -1,4 +1,26 @@
-"""O que os guias partilham: a frase final («o serviço é gratuito, sem registo…»), igual em todos, tirada do guia das escolas (uma só fonte, as 22 línguas)."""
-from . import escolas, novas
+"""O que os guias por tema partilham: a frase final («o serviço é gratuito, sem registo…»), nas 22 línguas. O guia das escolas tem a sua, que fala dos alunos."""
 
-FIM = {lg: d["fim"] for lg, d in {**escolas.DADOS, **novas.ESCOLAS}.items()}
+FIM = {
+    "pt": "O serviço é gratuito, sem registo, e não guarda os seus ficheiros. Pode começar agora mesmo.",
+    "en": "The service is free, needs no sign-up and does not keep your files. You can start right now.",
+    "es": "El servicio es gratuito, sin registro, y no guarda sus archivos. Puede empezar ahora mismo.",
+    "fr": "Le service est gratuit, sans inscription, et ne conserve pas vos fichiers. Vous pouvez commencer dès maintenant.",
+    "de": "Der Dienst ist kostenlos, ohne Anmeldung, und speichert Ihre Dateien nicht. Sie können sofort loslegen.",
+    "it": "Il servizio è gratuito, senza registrazione, e non conserva i suoi file. Può iniziare subito.",
+    "nl": "De dienst is gratis, zonder registratie, en bewaart uw bestanden niet. U kunt meteen beginnen.",
+    "pl": "Usługa jest bezpłatna, bez rejestracji, i nie przechowuje waszych plików. Możecie zacząć od razu.",
+    "sv": "Tjänsten är gratis, kräver ingen registrering och sparar inte era filer. Ni kan börja direkt.",
+    "cs": "Služba je zdarma, bez registrace, a neukládá vaše soubory. Můžete začít hned.",
+    "ro": "Serviciul este gratuit, fără înregistrare, și nu păstrează fișierele voastre. Puteți începe chiar acum.",
+    "el": "Η υπηρεσία είναι δωρεάν, χωρίς εγγραφή, και δεν αποθηκεύει τα αρχεία σας. Μπορείτε να ξεκινήσετε αμέσως.",
+    "ru": "Сервис бесплатный, без регистрации, и не хранит ваши файлы. Можно начинать прямо сейчас.",
+    "tr": "Hizmet ücretsizdir, kayıt gerektirmez ve dosyalarınızı saklamaz. Hemen başlayabilirsiniz.",
+    "zh": "该服务免费，无需注册，不会保存您的文件。现在就可以开始。",
+    "ja": "サービスは無料で登録不要、ファイルは保存されません。今すぐ始められます。",
+    "ko": "서비스는 무료이고 가입이 필요 없으며, 파일을 저장하지 않습니다. 지금 바로 시작하세요.",
+    "hi": "सेवा मुफ़्त है, पंजीकरण नहीं चाहिए, और आपकी फ़ाइलें सहेजी नहीं जातीं। आप अभी शुरू कर सकते हैं।",
+    "ca": "El servei és gratuït, no cal registre i no guarda els vostres fitxers. Podeu començar ara mateix.",
+    "uk": "Сервіс безкоштовний, без реєстрації, і не зберігає ваших файлів. Можна починати вже зараз.",
+    "id": "Layanan ini gratis, tanpa pendaftaran, dan tidak menyimpan berkas Anda. Anda bisa mulai sekarang.",
+    "vi": "Dịch vụ miễn phí, không cần đăng ký, và không lưu tệp của bạn. Bạn có thể bắt đầu ngay.",
+}

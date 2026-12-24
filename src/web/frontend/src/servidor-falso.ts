@@ -533,7 +533,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_lp_destaque_sorteio_b: "O resultado pode ser confirmado por qualquer pessoa.",
     web_lp_destaque_series_t: "Séries e cores por grupo",
     web_lp_destaque_series_b: "Separe por turma, equipa ou vendedor.",
-    web_lp_destaque_linguas_t: "22 línguas",
+    web_lp_destaque_linguas_t: "{n_linguas} línguas",
     web_lp_destaque_linguas_b: "Interface e tutorial completos.",
     web_lp_destaque_semconta_t: "Sem conta, sem marca de água",
     web_lp_destaque_semconta_b: "O seu modelo nunca fica guardado.",

@@ -57,7 +57,7 @@ TEXTOS = {
                             "Wir verwenden keine Werbe- oder Tracking-Cookies."]},
             {"titulo": '„Meine Speicherstände“',
              "paragrafos": ['Die Schaltfläche „Für nächstes Mal speichern“ speichert Vorlage, Ziffern und Optionen unter dem gewählten Namen nur in Ihrem eigenen Browser; sie erreichen nie unseren Server, und Sie können sie jederzeit im selben Fenster löschen.',
-                            'Fordern Sie einen Code an, um denselben Speicherstand auf einem anderen Gerät zu nutzen, bleiben nur die Optionen (nie Dateien) 90 Tage lang auf dem Server; danach funktioniert der Code von selbst nicht mehr.']},
+                            'Fordern Sie einen Code an, um denselben Speicherstand auf einem anderen Gerät zu nutzen, bleiben nur die Optionen und der von Ihnen vergebene Name (nie Dateien) 90 Tage lang auf dem Server; danach funktioniert der Code von selbst nicht mehr.']},
             {"titulo": "Rechtsgrundlage und Speicherdauer",
              "paragrafos": ["Wir verarbeiten diese Daten aufgrund unseres berechtigten Interesses, den Dienst zu erbringen und sicher zu halten (DSGVO, Art. 6 Abs. 1 Buchst. f). Dateien bestehen Minuten; "
                             "die zusammengefassten Zahlen identifizieren niemanden."]},

@@ -59,7 +59,7 @@ TEXTOS = {
                             "Kami tidak memakai cookie iklan atau pelacakan."]},
             {"titulo": '“Simpanan saya”',
              "paragrafos": ['Tombol “Simpan untuk lain kali” menyimpan template, angka, dan opsi, dengan nama pilihan Anda, hanya di browser Anda sendiri; tidak pernah sampai ke server kami, dan Anda dapat menghapusnya kapan saja di jendela yang sama.',
-                            'Jika Anda meminta kode untuk memakai simpanan yang sama di perangkat lain, hanya opsi (bukan berkas) yang tersimpan di server, selama 90 hari; setelah itu kode berhenti berfungsi dengan sendirinya.']},
+                            'Jika Anda meminta kode untuk memakai simpanan yang sama di perangkat lain, hanya opsi dan nama yang Anda berikan (bukan berkas) yang tersimpan di server, selama 90 hari; setelah itu kode berhenti berfungsi dengan sendirinya.']},
             {"titulo": "Dasar hukum dan retensi",
              "paragrafos": ["Kami memproses data ini berdasarkan kepentingan sah kami untuk menyediakan layanan dan menjaganya tetap aman (GDPR, Pasal 6(1)(f)). "
                             "Berkas hanya bertahan beberapa menit; hitungan agregat tidak mengidentifikasi siapa pun."]},

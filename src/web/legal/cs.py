@@ -57,7 +57,7 @@ TEXTOS = {
                             "Nepoužíváme reklamní ani sledovací cookies."]},
             {"titulo": '„Moje uložené“',
              "paragrafos": ['Tlačítko „Uložit pro příště“ uloží šablonu, číslice a nastavení, pod zvoleným názvem, jen ve vašem vlastním prohlížeči; nikdy se nedostanou na náš server a kdykoli je můžete v témže okně smazat.',
-                            'Pokud požádáte o kód pro použití stejného uloženého nastavení na jiném zařízení, na serveru zůstanou jen tato nastavení (nikdy soubory), a to po 90 dní; po uplynutí této doby kód sám přestane fungovat.']},
+                            'Pokud požádáte o kód pro použití stejného uloženého nastavení na jiném zařízení, na serveru zůstanou jen tato nastavení a název, který jste jim dali (nikdy soubory), a to po 90 dní; po uplynutí této doby kód sám přestane fungovat.']},
             {"titulo": "Právní základ a uchovávání",
              "paragrafos": ["Tyto údaje zpracováváme na základě oprávněného zájmu poskytovat službu a udržovat ji bezpečnou (GDPR, čl. 6 odst. 1 písm. f). Soubory vydrží minuty; "
                             "souhrnné počty nikoho neidentifikují."]},
