@@ -108,3 +108,114 @@ describe("recarregar a página (issue #295)", () => {
     expect(t("prefixos")).toHaveValue("");
   });
 });
+
+describe("a sessão perde-se com a página aberta (issue #443)", () => {
+  const HORA = 3_600_000; // a validade do servidor simulado
+  const consultas = () => servidor.chamadas("GET", /^\/api\/sessoes\/\w+\?/);
+  const voltarAoSeparador = () => document.dispatchEvent(new Event("visibilitychange"));
+  const passar = (ms: number) => {
+    const agora = Date.now() + ms;
+    vi.spyOn(Date, "now").mockImplementation(() => agora);
+  };
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it("sem ficheiros: o resumo segue com uma sessão nova, sem avisos", async () => {
+    abrir();
+    await waitFor(() => expect(t("resumo")).toHaveTextContent("1000 números"));
+    servidor.sessoes.clear();
+    await escrever("ate", "50");
+    await waitFor(() => expect(t("resumo")).toHaveTextContent("50 números"));
+    expect(screen.queryByTestId("sessao-perdida")).toBeNull();
+    expect(screen.queryByTestId("dialogo-texto")).toBeNull();
+  });
+
+  it("com ficheiros: mudar um campo basta para o passo 1 dizer que é preciso carregá-los outra vez", async () => {
+    await preencher();
+    servidor.sessoes.clear();
+    await escrever("ate", "50");
+    expect(await screen.findByTestId("sessao-perdida")).toHaveTextContent("A sessão expirou");
+    expect(screen.queryByTestId("dialogo-texto")).toBeNull();
+  });
+
+  it("passado o prazo, voltar ao separador tira a ligação de descarga que já não funciona", async () => {
+    await preencher();
+    servidor.passos = [
+      {
+        estado: "ok",
+        feitas: 1,
+        total: 1,
+        texto: "Pronto",
+        cor: "ok",
+        registo: [],
+        proximo: 0,
+        entrega: { tipo: "pdf", nome: "Rifa.pdf", url: "/x", ficheiros: ["Rifa.pdf"], total: 1 },
+        erro: "",
+      },
+    ];
+    await userEvent.upload(t("upload-algarismos"), ficheiro("digitos.pdf"));
+    await waitFor(() => expect(t("gerar")).toBeEnabled());
+    await userEvent.click(t("gerar"));
+    await screen.findByTestId("descarregar");
+    const antes = consultas().length;
+    voltarAoSeparador(); // ainda dentro do prazo: não se pergunta, porque perguntar renovava a sessão
+    expect(consultas()).toHaveLength(antes);
+    servidor.sessoes.clear();
+    passar(HORA + 5 * 60_000);
+    voltarAoSeparador();
+    await waitFor(() => expect(screen.queryByTestId("descarregar")).toBeNull());
+    expect(t("sessao-perdida")).toBeInTheDocument();
+    expect(consultas()).toHaveLength(antes + 1);
+  });
+
+  it("no fim do prazo pergunta sozinha, uma só vez, mesmo sem resposta; e só depois de o servidor a ter apagado", async () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "Date"] });
+    abrir();
+    await vi.waitFor(() => expect(t("resumo")).toHaveTextContent("1000 números"));
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url: string, init?: RequestInit) => {
+        void servidor.manejar(url, init);
+        return Promise.reject(new TypeError("Failed to fetch"));
+      }),
+    );
+    const antes = consultas().length;
+    await vi.advanceTimersByTimeAsync(HORA + 60_000); // a limpeza do servidor corre de minuto a minuto: antes dela, perguntar renovava
+    expect(consultas()).toHaveLength(antes);
+    await vi.advanceTimersByTimeAsync(10 * 60_000);
+    expect(consultas()).toHaveLength(antes + 1);
+  });
+
+  it("carregar outra vez o mesmo ficheiro não troca o que se escreveu, nem depois de recarregar a página", async () => {
+    const pagina = await preencher();
+    servidor.sessoes.clear();
+    await escrever("ate", "50");
+    await screen.findByTestId("sessao-perdida");
+    await waitFor(() => expect(sessionStorage.getItem("rifas.sessao")).toBe("sessao2"));
+    pagina.unmount();
+    abrir();
+    await waitFor(() => expect(t("prefixos")).toHaveValue("A-"));
+    await userEvent.upload(t("upload-template"), ficheiro("Rifa.pdf"));
+    await waitFor(() => expect(t("estado-template")).toHaveTextContent("5 bilhetes"));
+    expect(t("algarismos")).toHaveValue("6");
+    expect(t("prefixos")).toHaveValue("A-");
+  });
+
+  it("outro ficheiro continua a trazer os seus algarismos", async () => {
+    await preencher();
+    await userEvent.upload(t("upload-template"), ficheiro("Outra.pdf"));
+    await waitFor(() => expect(t("algarismos")).toHaveValue("4"));
+  });
+
+  it("«Limpar tudo» seguido do mesmo ficheiro repõe os valores do modelo", async () => {
+    await preencher();
+    await userEvent.click(t("limpar"));
+    await userEvent.click(await screen.findByTestId("dialogo-ok"));
+    await waitFor(() => expect(t("nome")).toHaveValue(""));
+    await escrever("algarismos", "7");
+    await userEvent.upload(t("upload-template"), ficheiro("Rifa.pdf"));
+    await waitFor(() => expect(t("algarismos")).toHaveValue("4"));
+  });
+});

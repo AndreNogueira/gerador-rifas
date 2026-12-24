@@ -31,6 +31,7 @@ const INTERVALO_MAX_MS = 5000; // sem resposta (ou com o separador escondido) pe
 const AVISO_REDE_MS = 10_000; // ao fim deste tempo sem uma resposta, diz-se que não há ligação
 const AVISO_EXPIRA_S = 5 * 60; // avisar quando faltarem 5 minutos para a sessão expirar (issue #238)
 const VERIFICAR_EXPIRA_MS = 20_000;
+const FOLGA_EXPIRA_S = 90; // o servidor apaga as sessões fora de prazo de minuto a minuto: perguntar antes disso ressuscitava-a
 
 /** Os campos que mudam a página final: o nome do ficheiro, o tamanho máximo de cada um e o preço (que só serve para a conta) não contam. */
 export const chaveDaPrevia = (c: Campos): string =>
@@ -94,6 +95,8 @@ interface Contexto {
   expiraEmBreve: boolean;
   /** Pedido leve que renova a sessão (já basta um `GET`: `sessoes.py::tocar()`) e esconde o aviso. */
   renovarSessao: () => Promise<void>;
+  /** Um pedido que a página fez sozinha falhou: se foi por a sessão `sid` já não existir, larga-a (e diz-se no passo 1). */
+  falharEmFundo: (e: unknown, sid: string) => void;
   /**
    * Os ficheiros que a sessão tem agora, para «Guardar para a próxima vez»: pedem-se ao servidor, porque a página pode ter sido recarregada ou o
    * template ter vindo da galeria, do editor, dos vales ou das etiquetas. `null` se não se conseguiram ir buscar (e já se disse porquê).
@@ -133,6 +136,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   const [expiraEmBreve, setExpiraEmBreve] = useState(false);
   // quanto falta (em segundos) a contar de quando a sessão chegou, não um alvo absoluto: o relógio do browser não tem de bater certo com o servidor
   const expira = useRef({ restantes: 0, desde: 0 });
+  const perguntado = useRef<object | null>(null); // o prazo (`expira.current`) que já passou e pelo qual já se perguntou
 
   /** Troca o estado pelo que o servidor devolveu (com o registo completo, no idioma do pedido). */
   const aplicar = useCallback((s: Sessao) => {
@@ -325,18 +329,35 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
     };
   }, [rodando, idSessao, aviso, falharEmFundo]);
 
-  // ---- perto de expirar por inatividade (issue #238): só conta a partir do relógio local, sem pedir nada ao servidor
+  // ---- perto de expirar por inatividade (issue #238): só conta a partir do relógio local. Passado o prazo pergunta-se ao servidor se ainda a tem,
+  // uma só vez porque perguntar renova-a, e outra ao voltar ao separador se essa ficou sem resposta (issue #443)
   useEffect(() => {
     if (!idSessao) return;
-    const verificar = () => {
-      const passados = (Date.now() - expira.current.desde) / 1000;
-      const restantes = expira.current.restantes - passados;
-      setExpiraEmBreve(restantes > 0 && restantes <= AVISO_EXPIRA_S);
+    const verificar = (outraVez = false) => {
+      const prazo = expira.current;
+      const restantes = prazo.restantes - (Date.now() - prazo.desde) / 1000;
+      const acabou = restantes <= -FOLGA_EXPIRA_S;
+      setExpiraEmBreve(!acabou && restantes <= AVISO_EXPIRA_S);
+      if (!acabou || (perguntado.current === prazo && !outraVez)) return;
+      perguntado.current = prazo;
+      api
+        .sessao(idSessao)
+        .then((s) => {
+          if (id.current === idSessao && expira.current === prazo) aplicar(s); // senão já chegou um estado mais novo
+        })
+        .catch((e) => falharEmFundo(e, idSessao));
+    };
+    const aoVoltar = () => {
+      if (!document.hidden) verificar(true);
     };
     verificar();
     const intervalo = setInterval(verificar, VERIFICAR_EXPIRA_MS);
-    return () => clearInterval(intervalo);
-  }, [idSessao]);
+    document.addEventListener("visibilitychange", aoVoltar);
+    return () => {
+      clearInterval(intervalo);
+      document.removeEventListener("visibilitychange", aoVoltar);
+    };
+  }, [idSessao, aplicar, falharEmFundo]);
 
   const renovarSessao = useCallback(async () => {
     const sid = id.current;
@@ -548,6 +569,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       semLigacao,
       expiraEmBreve,
       renovarSessao,
+      falharEmFundo,
       ficheirosDaSessao: async () => {
         const sid = id.current;
         if (!sid) return { template: null, algarismos: null };

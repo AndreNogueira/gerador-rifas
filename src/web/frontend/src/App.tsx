@@ -65,7 +65,7 @@ function Application() {
     max_numeros: 0,
   });
   const caminho = useLocalizacao().split("?")[0] ?? "/";
-  const { sessao } = useSessao();
+  const { sessao, falharEmFundo } = useSessao();
   const { t, lingua, falhasDaLingua } = useI18n();
   const { aviso } = useDialogos();
   // mudar de língua falhou: fica-se na que estava (com tudo o que se escreveu) e diz-se porquê
@@ -76,7 +76,7 @@ function Application() {
   // o formulário vive aqui para não se perder ao ir ao tutorial e voltar; o cálculo (pedido pesado ao servidor) só
   // interessa em "/criar" — nas outras páginas (a landing incluída) era o pedido mais longo da carga, sem uso nenhum
   // (issue #225, M7.lcp.formulario_calcula_fora_do_criar)
-  const formulario = useFormulario(sessao, caminho === "/criar");
+  const formulario = useFormulario(sessao, caminho === "/criar", falharEmFundo);
 
   // o <title> de cada página vem do servidor (`/api/titulos`, o mesmo que ele já põe no HTML estático, com o pt-br próprio e o
   // editado no painel): uma só fonte (#318). Ao abrir, o título servido fica até a lista chegar; depois só muda ao navegar.
