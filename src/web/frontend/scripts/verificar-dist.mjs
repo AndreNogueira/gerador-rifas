@@ -14,7 +14,7 @@ const ficheiros = readdirSync(assets);
 const erros = [];
 
 // as únicas partes que se carregam à parte (o nome do ficheiro leva o da página: `Admin-<hash>.js`); uma parte nova tem de se acrescentar aqui de propósito
-const PARTES = ["Admin", "Editor", "Precario", "Sorteio", "Calculadora", "CalendarioAtividades", "Cartaz", "Modelos", "Gerador"];
+const PARTES = ["Admin", "Editor", "Precario", "Sorteio", "Calculadora", "CalendarioAtividades", "Cartaz", "Cartela", "Modelos", "Gerador"];
 // os pedaços que o principal e as partes partilham (o runtime do JSX, e por vezes outro módulo pequeno que o empacotador decida
 // separar, como o i18n, quando há páginas preguiçosas a mais) ou que duas ou mais partes partilham entre si (p. ex. `Galeria`
 // e `SeletorData`, entre o Sorteio e o Calendário de Atividades; `descarga`, entre o Gerador e as outras ferramentas que também

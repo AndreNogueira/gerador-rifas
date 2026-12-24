@@ -77,6 +77,7 @@ describe("quando a rede volta", () => {
 
   it.each([
     ["/cartaz", "cartaz"],
+    ["/cartela-de-rifa", "cartela"],
     ["/calendario-de-atividades", "calendario"],
   ])("%s: a descarga nunca se desativa e a pré-visualização volta sozinha", async (caminho, nome) => {
     const voltar = abrir(caminho, `/api/${nome}/previa.png`);

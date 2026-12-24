@@ -403,6 +403,25 @@ def cena_marca(a, g, T):
     g.segundos(4.0, T("O logótipo e a cor aparecem em cada rifa", "The logo and the color appear on every ticket"))
 
 
+def cena_cartela(a, g, T):
+    """#371. Falta gravar em Windows com ecrã: só entra em CENAS com o vídeo e com "windows" em `core/tutorial.py` (tests/test_funcionalidades.py)."""
+    g.segundos(1.8, T("Cartela de 100 números", "100-number raffle sheet"))
+    g.segundos(1.2, T("Menu «Extras» → «Cartela de 100 números…»", "Menu “Extras” → “100-number raffle sheet…”"))
+    j = abrir(a, "cartela", extras.Cartela, "+120+40")
+    esperar(a, lambda: j._foto is not None)
+    g.legenda = T("Título, prémio, preço e data são opcionais", "Title, prize, price and date are optional")
+    g.escrever(j.campos["titulo"], T("Rifa da Turma", "Class raffle"), 2)
+    g.escrever(j.campos["premio"], T("Cabaz de Natal", "Christmas hamper"), 2)
+    g.escrever(j.campos["preco"], T("1,50", "1.50"), 1)
+    g.segundos(2.4, T("Cada quadrado tem espaço para o nome, escrito à mão", "Each square has room for a handwritten name"))
+    j.v_inicio.set(1)
+    g.segundos(2.0, T("De 00 a 99 ou de 1 a 100", "From 00 to 99 or from 1 to 100"))
+    j._sorteio()
+    g.segundos(3.0, T("No fim, o sorteio abre com os números certos", "At the end, the draw opens with the right numbers"))
+    a.w_extras["sorteio"].destroy()
+    j.destroy()
+
+
 def cena_sorteio(a, g, T):
     g.segundos(1.8, T("Sorteio verificável", "Verifiable draw"))
     g.segundos(1.2, T("Menu «Extras» → «Sorteio…»", "Menu “Extras” → “Draw…”"))
