@@ -1,6 +1,6 @@
 NOME = "Français"
 T = {
-    "err_abrir_template": "Impossible d'ouvrir le PDF du modèle :\n{erro}",
+    "err_abrir_template": "Impossible d'ouvrir ce fichier en tant que PDF :\n{erro}\n\nDans Canva, choisissez « Partager » › « Télécharger » › « PDF pour impression », puis importez le nouveau fichier.",
     "err_sem_paginas": "Le PDF du modèle n'a aucune page.",
     "err_sem_exemplos": ("Je n'ai pas trouvé les numéros d'exemple sur la page 1 du modèle.\n\n"
                          "Le modèle doit contenir 0001, 0002, 0003, … (un par billet) écrits en texte, "

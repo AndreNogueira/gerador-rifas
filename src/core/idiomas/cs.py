@@ -1,6 +1,6 @@
 NOME = "Čeština"
 T = {
-    "err_abrir_template": "Nepodařilo se otevřít PDF šablony:\n{erro}",
+    "err_abrir_template": "Tento soubor se nepodařilo otevřít jako PDF:\n{erro}\n\nV Canvě zvolte „Sdílet“ › „Stáhnout“ › „Tiskové PDF“ a nahrajte nový soubor.",
     "err_sem_paginas": "PDF šablony nemá žádné stránky.",
     "err_sem_exemplos": ("Na straně 1 šablony jsem nenašel vzorová čísla.\n\n"
                          "Šablona musí obsahovat 0001, 0002, 0003, … (jedno na los) jako text, "

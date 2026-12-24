@@ -1,6 +1,6 @@
 NOME = "Nederlands"
 T = {
-    "err_abrir_template": "Kan de sjabloon-pdf niet openen:\n{erro}",
+    "err_abrir_template": "Dit bestand kan niet als pdf worden geopend:\n{erro}\n\nKies in Canva ‘Delen’ › ‘Downloaden’ › ‘Pdf voor afdrukken’ en upload het nieuwe bestand.",
     "err_sem_paginas": "De sjabloon-pdf heeft geen pagina's.",
     "err_sem_exemplos": ("Ik vond de voorbeeldnummers niet op pagina 1 van het sjabloon.\n\n"
                          "Het sjabloon moet 0001, 0002, 0003, … (één per lot) als tekst bevatten, "

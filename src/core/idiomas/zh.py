@@ -1,6 +1,6 @@
 NOME = "简体中文"
 T = {
-    "err_abrir_template": "无法打开模板 PDF：\n{erro}",
+    "err_abrir_template": "无法将此文件作为 PDF 打开：\n{erro}\n\n请在 Canva 中依次选择“分享”›“下载”›“PDF打印”，然后上传新文件。",
     "err_sem_paginas": "模板 PDF 没有页面。",
     "err_sem_exemplos": ("在模板第 1 页上没有找到示例编号。\n\n"
                          "模板中必须以文字形式包含 0001、0002、0003……（每张票一个），"

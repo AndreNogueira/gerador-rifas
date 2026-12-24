@@ -1,6 +1,6 @@
 NOME = "Română"
 T = {
-    "err_abrir_template": "Nu am putut deschide PDF-ul șablonului:\n{erro}",
+    "err_abrir_template": "Acest fișier nu a putut fi deschis ca PDF:\n{erro}\n\nÎn Canva, alegeți „Partajează” › „Descarcă” › „PDF pentru imprimare” și încărcați fișierul nou.",
     "err_sem_paginas": "PDF-ul șablonului nu are pagini.",
     "err_sem_exemplos": ("Nu am găsit numerele-exemplu pe pagina 1 a șablonului.\n\n"
                          "Șablonul trebuie să conțină 0001, 0002, 0003, … (câte unul pe bilet) scrise ca text, "

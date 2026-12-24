@@ -1,6 +1,6 @@
 NOME = "Deutsch"
 T = {
-    "err_abrir_template": "Die Vorlagen-PDF konnte nicht geöffnet werden:\n{erro}",
+    "err_abrir_template": "Diese Datei konnte nicht als PDF geöffnet werden:\n{erro}\n\nWählen Sie in Canva „Teilen“ › „Herunterladen“ › „PDF zum Drucken“ und laden Sie die neue Datei hoch.",
     "err_sem_paginas": "Die Vorlagen-PDF hat keine Seiten.",
     "err_sem_exemplos": ("Auf Seite 1 der Vorlage wurden keine Beispielnummern gefunden.\n\n"
                          "Die Vorlage muss 0001, 0002, 0003, … (eine pro Los) als Text enthalten, "

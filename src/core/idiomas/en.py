@@ -1,6 +1,6 @@
 NOME = "English"
 T = {
-    "err_abrir_template": "Could not open the template PDF:\n{erro}",
+    "err_abrir_template": "This file could not be opened as a PDF:\n{erro}\n\nIn Canva, choose “Share” › “Download” › “PDF Print” and upload the new file.",
     "err_sem_paginas": "The template PDF has no pages.",
     "err_sem_exemplos": ("I could not find the sample numbers on page 1 of the template.\n\n"
                          "The template must contain 0001, 0002, 0003, … (one per ticket) written as text, "

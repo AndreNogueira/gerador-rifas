@@ -1,6 +1,6 @@
 NOME = "Svenska"
 T = {
-    "err_abrir_template": "Kunde inte öppna mall-PDF:en:\n{erro}",
+    "err_abrir_template": "Filen kunde inte öppnas som PDF:\n{erro}\n\nVälj ”Dela” › ”Ladda ner” › ”PDF för utskrift” i Canva och ladda upp den nya filen.",
     "err_sem_paginas": "Mall-PDF:en har inga sidor.",
     "err_sem_exemplos": ("Hittade inga exempelnummer på sida 1 i mallen.\n\n"
                          "Mallen måste innehålla 0001, 0002, 0003, … (ett per lott) som text, "

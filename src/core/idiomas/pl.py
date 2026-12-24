@@ -1,6 +1,6 @@
 NOME = "Polski"
 T = {
-    "err_abrir_template": "Nie udało się otworzyć pliku PDF szablonu:\n{erro}",
+    "err_abrir_template": "Nie udało się otworzyć tego pliku jako PDF:\n{erro}\n\nW Canva wybierz „Udostępnij” › „Pobierz” › „PDF do druku” i prześlij nowy plik.",
     "err_sem_paginas": "Plik PDF szablonu nie ma stron.",
     "err_sem_exemplos": ("Nie znalazłem numerów przykładowych na stronie 1 szablonu.\n\n"
                          "Szablon musi zawierać 0001, 0002, 0003, … (po jednym na los) jako tekst, "

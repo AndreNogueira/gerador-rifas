@@ -106,6 +106,21 @@ def test_cada_erro_do_motor_tem_texto_em_todas_as_linguas():
             assert k in TEXTOS[lg], (lg, k)
 
 
+def test_os_erros_dizem_o_passo_seguinte():
+    """#282: o que falhou e, a seguir, o que fazer. Os nomes dos botoes sao os da ajuda oficial do Canva em cada lingua."""
+    assert i18n.traduzir("err_abrir_template", "pt", erro="«x.pdf»") == (
+        "Não foi possível abrir este ficheiro como PDF:\n«x.pdf»\n\n"
+        "No Canva, abra «Partilhar», descarregue como «PDF para impressão» e carregue o ficheiro novo.")
+    assert "“Share” › “Download” › “PDF Print”" in TEXTOS["en"]["err_abrir_template"]
+    assert "«Compartilhar»" in TEXTOS["pt-br"]["err_abrir_template"]
+    for lg, textos in TEXTOS.items():
+        problema, _, passo = textos["err_abrir_template"].partition("\n\n")
+        assert "{erro}" in problema and "Canv" in passo and "PDF" in passo.upper(), lg
+        assert "PNG" in textos["err_editor_imagem"] and "2000" in textos["err_editor_imagem"], lg
+        assert "{ext}" in textos["err_pedido_ficheiro"], lg
+        assert len(re.findall(r"[.。।]", textos["err_guardado_codigo_invalido"])) >= 2, lg       # duas frases: o problema e o que fazer
+
+
 def test_detetar_devolve_uma_lingua_suportada():
     # a parte do Windows (kernel32) nao se testa; so se garante que o resultado e sempre uma lingua valida
     assert i18n.detetar() in i18n.LINGUAS

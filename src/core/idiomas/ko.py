@@ -1,6 +1,6 @@
 NOME = "한국어"
 T = {
-    "err_abrir_template": "템플릿 PDF를 열 수 없습니다:\n{erro}",
+    "err_abrir_template": "이 파일을 PDF로 열 수 없습니다:\n{erro}\n\nCanva에서 ‘공유’ › ‘다운로드’ › ‘PDF 인쇄’를 선택한 뒤 새 파일을 업로드하세요.",
     "err_sem_paginas": "템플릿 PDF에 페이지가 없습니다.",
     "err_sem_exemplos": ("템플릿 1페이지에서 예시 번호를 찾지 못했습니다.\n\n"
                          "템플릿에는 0001, 0002, 0003 …(티켓당 하나)이 텍스트로 들어 있어야 하며, "

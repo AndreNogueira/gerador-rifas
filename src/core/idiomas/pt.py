@@ -1,6 +1,6 @@
 NOME = "Português (Portugal)"
 T = {
-    "err_abrir_template": "Não consegui abrir o PDF do template:\n{erro}",
+    "err_abrir_template": "Não foi possível abrir este ficheiro como PDF:\n{erro}\n\nNo Canva, abra «Partilhar», descarregue como «PDF para impressão» e carregue o ficheiro novo.",
     "err_sem_paginas": "O PDF do template não tem páginas.",
     "err_sem_exemplos": ("Não encontrei os números de exemplo na 1.ª página do template.\n\n"
                          "O template tem de ter 0001, 0002, 0003, … (um por bilhete) escritos como texto, "

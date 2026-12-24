@@ -145,7 +145,7 @@ def criar_algarismos() -> bytes:
 def de_dict(d: dict) -> Vale:
     """O vale de um dicionário (a API): campos em falta ficam por omissão e o tipo de cada um valida-se."""
     if not isinstance(d, dict):
-        raise ErroRifas("err_pedido_ficheiro")
+        raise ErroRifas("err_pedido_ficheiro", ext=".rifas")
 
     def texto(k: str) -> str:
         v = d.get(k, "")

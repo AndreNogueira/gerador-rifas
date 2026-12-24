@@ -56,16 +56,16 @@ def para_bytes(campos: dict) -> bytes:
 def de_bytes(dados: bytes) -> dict:
     """Os campos de um ficheiro de pedido. `err_pedido_ficheiro` se não é um ficheiro nosso (ou é grande demais ou está estragado)."""
     if not isinstance(dados, (bytes, bytearray)) or len(dados) > MAX_BYTES:
-        raise ErroRifas("err_pedido_ficheiro")
+        raise ErroRifas("err_pedido_ficheiro", ext=EXTENSAO)
     try:
         d = json.loads(bytes(dados).decode("utf-8-sig"))
     except (ValueError, UnicodeDecodeError):
-        raise ErroRifas("err_pedido_ficheiro") from None
+        raise ErroRifas("err_pedido_ficheiro", ext=EXTENSAO) from None
     if not isinstance(d, dict) or d.get("formato") != FORMATO or not isinstance(d.get("campos"), dict):
-        raise ErroRifas("err_pedido_ficheiro")
+        raise ErroRifas("err_pedido_ficheiro", ext=EXTENSAO)
     campos = {k: v for k, v in d["campos"].items() if k in CAMPOS and CAMPOS[k](v)}
     if not campos:
-        raise ErroRifas("err_pedido_ficheiro")
+        raise ErroRifas("err_pedido_ficheiro", ext=EXTENSAO)
     if "margem" in campos:
         campos["margem"] = campos["margem"].replace(",", ".")
     return campos

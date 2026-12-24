@@ -199,7 +199,7 @@ def test_o_ficheiro_vai_e_volta_e_nunca_leva_o_logotipo_nem_o_fundo():
 def test_um_ficheiro_estragado_da_err_pedido_ficheiro(dados):
     with pytest.raises(ErroRifas) as e:
         cz.de_bytes(dados)
-    assert e.value.chave == "err_pedido_ficheiro"
+    assert e.value.chave == "err_pedido_ficheiro" and ".cartaz" in e.value.em("pt")          # diz que ficheiro escolher
 
 
 # ------------------------------------------------------------------ a legibilidade do painel (contraste sobre o fundo cheio, nunca sobre papel)

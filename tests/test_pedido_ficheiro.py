@@ -44,7 +44,7 @@ def test_a_margem_com_virgula_normaliza_se():
 def test_ficheiros_alheios_ou_estragados_dao_err_pedido_ficheiro(dados):
     with pytest.raises(core.ErroRifas) as e:
         pf.de_bytes(dados)
-    assert e.value.chave == "err_pedido_ficheiro"
+    assert e.value.chave == "err_pedido_ficheiro" and ".rifas" in e.value.em("pt")
 
 
 def test_os_campos_abertos_servem_ao_pedido_do_motor():

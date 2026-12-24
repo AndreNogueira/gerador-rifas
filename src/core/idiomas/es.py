@@ -1,6 +1,6 @@
 NOME = "Español"
 T = {
-    "err_abrir_template": "No pude abrir el PDF de la plantilla:\n{erro}",
+    "err_abrir_template": "No se pudo abrir este archivo como PDF:\n{erro}\n\nEn Canva, elija «Compartir» › «Descargar» › «PDF para impresión» y suba el archivo nuevo.",
     "err_sem_paginas": "El PDF de la plantilla no tiene páginas.",
     "err_sem_exemplos": ("No encontré los números de ejemplo en la página 1 de la plantilla.\n\n"
                          "La plantilla debe tener 0001, 0002, 0003, … (uno por boleto) escritos como texto, "
