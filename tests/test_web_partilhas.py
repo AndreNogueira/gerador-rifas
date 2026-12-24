@@ -261,6 +261,25 @@ def test_um_precario_que_nao_presta_nao_se_guarda_e_o_de_outra_coisa_nao_abre(co
     assert com_bd.get("/api/precario/partilha/naoexiste12", headers={"X-Lingua": "en"}).json()["detail"].startswith("This link")
 
 
+def test_partilhar_um_precario_prepara_se_fora_do_ciclo_do_servidor(com_bd, monkeypatch):
+    import asyncio
+
+    from core import precario
+    no_ciclo = []
+
+    def espiar(*args, _original=precario.de_dict, **kw):
+        try:
+            asyncio.get_running_loop()
+            no_ciclo.append(True)
+        except RuntimeError:
+            no_ciclo.append(False)
+        return _original(*args, **kw)
+
+    monkeypatch.setattr(precario, "de_dict", espiar)
+    assert com_bd.post("/api/precario/partilhar", json=PRECARIO).status_code == 200
+    assert no_ciclo == [False]
+
+
 def test_o_metrico_da_partilha_do_precario_so_conta(com_bd):
     com_bd.post("/api/precario/partilhar", json=PRECARIO)
     serv = com_bd.app.state.servico
