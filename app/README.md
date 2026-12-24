@@ -17,10 +17,11 @@ O menu **Extras** abre janelas à parte (a janela principal e as capturas do tut
 
 - **Séries, cor e logótipo…**: prefixos (`A-, B-, C-`: cada série tem os seus PDFs), números a saltar (`13, 100-110`), uma cor para cada série, a **cor dos números**, o **logótipo** da associação
   (PNG ou JPG até 2 MB, num canto de cada rifa, só em templates de uma rifa) e as **marcas de corte** nas margens da folha (margem de pelo menos 3 mm).
-- **Galeria de templates…**: 24 desenhos prontos (Bosque, Quermesse, Natal, Páscoa, Futebol, Cinema…) com título, organização, prémios e data; «Usar este template» cria o template e os algarismos. Os textos podem ter latim estendido, vietnamita, grego, cirílico, chinês, japonês e coreano (não hindi, árabe nem hebraico).
+- **Galeria de templates…**: 25 desenhos prontos (Bosque, Quermesse, Natal, Páscoa, Futebol, Cinema…) com título, organização, prémios e data; «Usar este template» cria o template e os algarismos. Os textos podem ter latim estendido, vietnamita, grego, cirílico, chinês, japonês e coreano (não hindi, árabe nem hebraico).
 - **Sorteio…**: sorteio verificável (a mesma resposta que a página do site) com um código público do sorteio; há um botão para a aleatoriedade do drand (precisa de internet).
 - **Exportar lista (CSV)** e **Folha de controlo (PDF)**: a lista dos bilhetes do pedido (com prefixos e saltos) para o Excel, e uma tabela A4 para marcar quem pagou. Não precisam de template.
 - **Editor de templates…**: desenha-se a rifa (textos, retângulos, linhas, o número 0001 e **imagens** PNG ou JPG) com o rato e o teclado; desfazer/refazer (Ctrl+Z, Ctrl+Y), duplicar (Ctrl+D), ordem de desenho; «Usar este template» cria o template e os algarismos.
+- **Preçário…**, **Etiquetas numeradas…**, **Calendário de atividades…**, **Cartaz…** e **Cartela…**: as mesmas ferramentas do site, na app.
 - **Guardar pedido…** e **Abrir pedido…**: um ficheiro `.rifas` com os números, o modo, o papel, a margem, o nome dos ficheiros, as séries, os números a saltar, as cores, as marcas de corte e o canto/tamanho do logótipo. Nunca leva o template, os algarismos, a pasta de destino nem o logótipo (são caminhos do seu computador). É o equivalente do «Copiar ligação» do site.
 - **Ver → Visual**: Automático (o **Natal** em dezembro) ou um dos **14 visuais** do site (Premiado, Quermesse, Arcade, Brutalista, Risografia, Janela 98, Gala, Matrix Gamer, Natal, Halloween, Praia, Jornal antigo, Terminal verde, Cartaz de circo): só mudam as cores (a faixa, as letras e os fundos do site não passam para o Tk); claro e escuro são independentes.
 
@@ -50,7 +51,7 @@ também se arrasta (mostra uma linha fina e aplica a largura ao largar).
 No fim, cada PDF é **verificado automaticamente** (nº de páginas e números de cada página). Quando a geração acaba
 aparecem **Abrir pasta** e **Limpar tudo** (também em Ficheiro › Limpar tudo): volta ao estado de um arranque novo — sem
 template, algarismos, pasta nem nome, números por defeito, pré-visualização, progresso e registo vazios (a língua, o tema e
-o papel/margem das folhas mantêm-se). `testes	este_limpar.py` confere-o.
+o papel/margem das folhas mantêm-se). `testes\teste_limpar.py` confere-o.
 
 ## Uma só rifa no template (o programa enche a folha)
 
@@ -80,13 +81,13 @@ Barra de menus própria (segue o tema claro/escuro):
 |---|---|
 | **Ficheiro** | Abrir template (Ctrl+O) · Escolher ficheiro dos algarismos · Escolher pasta de destino (Ctrl+L) · Pré-visualizar (Ctrl+P) · Gerar / Cancelar (Ctrl+G, F5) · Abrir pasta dos PDFs · **Limpar tudo** · Sair |
 | **Ver** | Aumentar / diminuir zoom (Ctrl+ + / −) · Ajustar à janela (Ctrl+0) · Expandir / reduzir a pré-visualização (F11) · Tema: igual ao Windows / claro / escuro |
-| **Idioma** | as 18 línguas (o seletor 🌐 do canto também fica à mão) |
+| **Idioma** | as 23 línguas (o seletor 🌐 do canto também fica à mão) |
 | **Ajuda** | **Tutorial passo a passo** (F1) · **Vídeo tutorial** · Como criar o ficheiro dos algarismos · Acerca de |
 
-O **tutorial** (F1) tem 8 páginas — visão geral, os 4 passos, «uma só rifa no template», pré-visualizar/gerar e dicas —
-com imagens: um template de exemplo **inventado** («Rifa de Exemplo», para ficar claro que não é de ninguém) com os
+O **tutorial** (F1) tem 8 páginas de base — visão geral, os 4 passos, «uma só rifa no template», pré-visualizar/gerar e dicas —
+seguidas de um tópico por funcionalidade (`core/tutorial.py::FUNCIONALIDADES`), com imagens: um template de exemplo **inventado** («Rifa de Exemplo», para ficar claro que não é de ninguém) com os
 números realçados, os algarismos e **capturas da própria janela na língua escolhida**. As imagens estão em
-`assets\ajuda\` e refazem-se com `python testes\fazer_ajuda.py` (abre a janela real, em 18 línguas, e fotografa-a; só
+`assets\ajuda\` e refazem-se com `python testes\fazer_ajuda.py` (abre a janela real, em todas as línguas, e fotografa-a; só
 as capturas do passo «uma só rifa»: `python testes\fazer_ajuda.py c`).
 
 O **vídeo tutorial** (Ajuda › Vídeo tutorial; ~1,5 min, sem som, com legendas) mostra os 4 passos, pré-visualizar,
@@ -101,12 +102,12 @@ Os ficheiros de exemplo (`exemplos\`) são todos inventados e gerados por `teste
 
 ## Línguas e tema
 
-18 línguas, à escolha no cabeçalho (🌐): Português, English, Español, Français, Deutsch, Italiano, Nederlands, Polski,
-Svenska, Čeština, Română, Ελληνικά, Русский, Türkçe, 简体中文, 日本語, 한국어, हिन्दी. No 1.º arranque usa a língua do
+23 línguas, à escolha no cabeçalho (🌐): Português, Português (Brasil), English, Español, Français, Deutsch, Italiano, Nederlands, Polski,
+Svenska, Čeština, Română, Ελληνικά, Русский, Türkçe, 简体中文, 日本語, 한국어, हिन्दी,
+Català, Українська, Bahasa Indonesia, Tiếng Việt. No 1.º arranque usa a língua do
 Windows (ou inglês). As escolhas (língua, tema, ficheiro dos algarismos, pasta, números) ficam em
 `%APPDATA%\GeradorRifas\config.json`; **o template e o nome dos ficheiros nunca são guardados**.
-Para acrescentar uma língua: copiar `..\src\core\idiomas\pt.py` e `ui_pt.py` para `<codigo>.py` e `ui_<codigo>.py`,
-traduzir e juntar o código em `..\src\core\idiomas\__init__.py`; depois `python testes\fazer_ajuda.py` para as capturas do tutorial.
+Para acrescentar uma língua: ver `..\docs\LINGUAS.md`; depois `python testes\fazer_ajuda.py` para as capturas do tutorial.
 
 ## Cores
 
@@ -175,14 +176,14 @@ Para correr sem construir: `.venv\Scripts\python.exe app.py`.
 O fluxo `.github/workflows/windows.yml` compila o `.exe` num servidor Windows do GitHub (15–25 min), corre o
 `--selftest` e anexa `GeradorRifas.exe` + `GeradorRifas.exe.sha256` a uma *release* **do repositório público
 `AndreNogueira/gerador-rifas-windows`** (o GitHub não deixa tirar os arquivos «Source code» de uma release: por isso o
-`.exe` vai para um repositório que só tem um README, e o código fica no repositório privado):
+`.exe` vai para um repositório que só tem um README, e o código fica neste repositório):
 
 ```
 git tag windows-v2.3.0 && git push origin windows-v2.3.0      # ou Actions › Windows › Run workflow
 ```
 **Uma vez:** criar um *fine-grained personal access token* (GitHub › Settings › Developer settings), só para o repositório
 `gerador-rifas-windows`, com *Contents: Read and write*, e guardá-lo como *secret* **`RELEASES_TOKEN`** no repositório
-privado (Settings › Secrets and variables › Actions). O `GITHUB_TOKEN` automático só escreve no próprio repositório.
+do código (Settings › Secrets and variables › Actions). O `GITHUB_TOKEN` automático só escreve no próprio repositório.
 O `.exe` do GitHub sai **sem assinatura** (`SEM_ASSINATURA=1`; um certificado autoassinado criado no servidor não vale
 nada). Para publicar um `.exe` assinado, construa em casa e use
 `gh release upload windows-v2.3.0 dist\GeradorRifas.exe --clobber --repo AndreNogueira/gerador-rifas-windows`.
@@ -203,7 +204,7 @@ O `.exe` é assinado (Authenticode) por `assinar.ps1`, chamado no fim de `constr
 
 ## Testes
 
-- `GeradorRifas.exe --selftest C:\pasta\teste` – sem janela: confere as traduções (mesmas chaves e marcadores nas 18
+- `GeradorRifas.exe --selftest C:\pasta\teste` – sem janela: confere as traduções (mesmas chaves e marcadores nas 23
   línguas), constrói e reconstrói a janela em cada língua e gera PDFs com PDF e com PNG de algarismos
   (`selftest.txt` → `RESULTADO: OK`).
 - `testes\gerar_template_aleatorio.py <pasta> <semente> <n> [rotação|-] [algarismos]` – template aleatório (página,
@@ -211,7 +212,7 @@ O `.exe` é assinado (Authenticode) por `assinar.ps1`, chamado no fim de `constr
   (2, 3, 4, 5, 8, 12, 14 e 24 por página; 4, 6 e 8 algarismos; talão a 0°, 90°, 180° e 270°).
 - `testes\teste_5000.py <pasta> <saída> pdf|png [N]` – gera N (5000) rifas em cada template (1 PDF + vários),
   com verificação; `testes\comparar_rotas.py` compara a rota PDF com a rota imagem; `testes\teste_digitos.py` – mais
-  algarismos e 1 milhão de números; `testes\teste_gui.py` – percorre a janela real (zoom, expandir, 18 línguas, nome
+  algarismos e 1 milhão de números; `testes\teste_gui.py` – percorre a janela real (zoom, expandir, todas as línguas, nome
   obrigatório, geração).
 - `testes\teste_folha.py <exemplos> <saída>` – o modo «uma só rifa»: contas de arrumação feitas à mão, 42 tamanhos de
   rifa (nenhuma sai da folha nem se sobrepõe), A4/A3/Letter com várias margens, algarismos em PDF e em imagem, rifa
@@ -234,6 +235,7 @@ Tk (Windows), que obrigavam a repintar todos os widgets do CustomTkinter a cada 
 - `assets\ajuda\` imagens do tutorial · `assets\video\` vídeos do tutorial
 - `app.py` janela principal e menus · `visor.py` pré-visualização · `ajuda.py` tutorial · `widgets.py` painel
   deslocável, barra de menus, dicas e a otimização de redimensionamento · `tema.py` cores do Windows · `icones.py` ícones
+- `extras.py` janelas do menu «Extras»
 - `ambiente.py` põe `..\src` no caminho de importação (e guarda o que é do Windows) · **`..\src\core\`** o motor e toda a lógica sem janela:
   `motor.py`, `pdftexto.py` (leitura/edição do texto dos PDF), `i18n.py` + `idiomas\` (textos), `pedido.py`, `escolha_folha.py`, `config.py`, `tutorial.py`, `autoteste.py`
 - `exemplos\` template e algarismos de exemplo · `assets\icon.ico`, `make_icon.py` ícone

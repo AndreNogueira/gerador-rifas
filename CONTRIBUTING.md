@@ -23,10 +23,10 @@ O trabalho faz-se **em pull requests pequenos**: cada PR traz uma funcionalidade
 
 ## Regras que não se negociam
 
-Estão explicadas em [`CLAUDE.md`](CLAUDE.md); em resumo:
+Estão explicadas em [`AGENTS.md`](AGENTS.md) (§4); em resumo:
 
 - **`src/core` é só lógica**: nada de Tkinter, Windows ou FastAPI. Qualquer alteração ao `core` só entra com os testes a passar (antes e depois) e **tem de continuar a funcionar para a app Windows**.
-- **Textos da interface**: todos vêm do servidor, já traduzidos. Uma chave nova custa **18 traduções** (`src/core/idiomas/ui_*.py`) e muda a contagem em `tests/test_i18n.py`. Se não souberes uma língua, escreve a tua melhor tradução e diz no PR que precisa de revisão nativa.
+- **Textos da interface**: todos vêm do servidor, já traduzidos. Uma chave nova é escrita em todas as línguas (`AGENTS.md` §4.3 e §9). Se não souberes uma língua, escreve a tua melhor tradução e diz no PR que precisa de revisão nativa.
 - **Versões**: sempre as últimas estáveis, **fixadas exatamente** (`uv.lock`, `pnpm-lock.yaml`, tags do Docker). Nada de intervalos flutuantes. O Dependabot propõe as atualizações em PRs.
 - **Sem segredos** no repositório. Credenciais só como *secrets* do GitHub / variáveis do Render.
 - **Uploads são território hostil**: validar o tipo real, limites de tamanho/números/tempo, nunca usar nomes do cliente.
@@ -37,18 +37,16 @@ Estão explicadas em [`CLAUDE.md`](CLAUDE.md); em resumo:
 | Quero… | Onde mexer | Atenção |
 |---|---|---|
 | Mudar a interface | `src/web/frontend/src` | Biome (`pnpm lint`), `tsc` (`pnpm tipos`), Vitest (`pnpm teste`); atualiza o `servidor-falso.ts` se a API mudar |
-| Adicionar um tema visual | `src/web/frontend/src/temas/<id>.css`, `temas.ts`, `main.tsx` | receita e variáveis em [`docs/TEMAS.md`](docs/TEMAS.md); capturas em claro e escuro no PR |
+| Adicionar um tema visual | `src/web/frontend/src/estilos/temas/` e `src/web/frontend/src/temas.ts` | receita completa em [`docs/TEMAS.md`](docs/TEMAS.md); capturas em claro e escuro no PR |
 | Adicionar um endpoint | `src/web/rotas.py` (+ `modelos.py`) | testa em `tests/test_web_api.py`; erros por `ErroApi`; respeita os limites de `limites.py` |
-| Adicionar um texto | os 18 `src/core/idiomas/ui_*.py` + `servidor-falso.ts` | `tests/test_i18n.py` conta as chaves |
-| Mexer no motor | `src/core` | os testes do `core`, `teste_folha`/`teste_canva` e a app Windows (ver `CLAUDE.md`) |
+| Adicionar um texto | `src/core/idiomas/` + `servidor-falso.ts` | que ficheiros e que contagens de chaves: [`AGENTS.md`](AGENTS.md) §9 («Textos & i18n») |
+| Mexer no motor | `src/core` | verificações em [`AGENTS.md`](AGENTS.md) §4.1 e §5 |
 | Mudar o deploy | `.github/workflows`, `Dockerfile`, `render.yaml` | só se testa de verdade em `main`; faz PRs pequenos |
 
 ## Funcionalidade de utilizador: tutorial, vídeo e tradução (regra)
 
-Uma funcionalidade que o utilizador vê só está feita quando tem **um tópico no tutorial** (nas 18 línguas), **um vídeo por plataforma** (pt e en, gravado da própria interface),
-**uma entrada no Changelog** (pt + resumo nas outras 17 línguas) e, se faz sentido, **a mesma funcionalidade na app Windows**. O registo é `core/tutorial.py::FUNCIONALIDADES`; os passos,
-os comandos para gravar os vídeos e os testes que a verificam estão em [`CLAUDE.md`](CLAUDE.md) (secção «REGRA: funcionalidade de utilizador»). `tests/test_funcionalidades.py` e
-`tests/test_traducoes_paginas.py` falham se faltar alguma coisa.
+Uma funcionalidade que o utilizador vê só está feita quando tem tópico no tutorial, vídeos, entrada no Changelog e, se faz sentido, a mesma funcionalidade na app Windows.
+A regra completa, os ficheiros a mexer e os testes que a verificam estão em [`AGENTS.md`](AGENTS.md) §4.4; os comandos para gravar os vídeos, na §5.
 
 ## Versão e *rollback*
 
