@@ -222,6 +222,20 @@ async def trocar_ficheiros(serv: Servico, s: SessaoEstado, lg: str, template: No
         s.gerar = Geracao()
 
 
+def contar_ficheiros(serv: Servico, s: SessaoEstado, template: bytes | None = None, algarismos: bytes | None = None) -> None:
+    """Regista nas metricas os ficheiros que acabaram de entrar na sessao e os passos do funil a que ela chegou: so o resultado da analise e o tamanho.
+    Chama-se nas rotas do site DEPOIS de `trocar_ficheiros`, e nunca la dentro: a API v1 tambem a usa e tem as contagens dela."""
+    estado = s.analise[0] if s.analise else None
+    if template is not None:
+        serv.metricas.evento("template", "ok" if estado in ("ok", "alg") else estado or "erro", v2=len(template) / 1024)   # «alg»: o template esta bem, faltam os algarismos
+    if algarismos is not None:
+        serv.metricas.evento("algarismos", estado or "ok", v2=len(algarismos) / 1024)
+    if estado in ("ok", "alg") and s.passo_funil("upload_concluido"):
+        serv.metricas.evento("funil", "upload_concluido")
+    if estado == "ok" and s.passo_funil("algarismos_concluido"):
+        serv.metricas.evento("funil", "algarismos_concluido")
+
+
 async def _analyze(serv: Servico, pasta: Path, tpl_nome: str, alg_nome: str, lg: str) -> tuple:
     """Le o template (e os algarismos) de `pasta` no processo do motor."""
     try:
@@ -315,11 +329,7 @@ async def upload_template(id_: str, request: Request, serv: Servico = Depends(se
         serv.metricas.evento("template", "tipo_invalido")
         return vista(s, lg, pasta)
     await trocar_ficheiros(serv, s, lg, template=Novo(dados, nome))
-    serv.metricas.evento("template", "ok" if s.analise and s.analise[0] in ("ok", "alg") else (s.analise[0] if s.analise else "erro"), v2=len(dados) / 1024)   # «alg»: o template esta bem, faltam os algarismos
-    if s.analise and s.analise[0] in ("ok", "alg") and s.passo_funil("upload_concluido"):
-        serv.metricas.evento("funil", "upload_concluido")
-    if s.analise and s.analise[0] == "ok" and s.passo_funil("algarismos_concluido"):
-        serv.metricas.evento("funil", "algarismos_concluido")
+    contar_ficheiros(serv, s, template=dados)
     return vista(s, lg, pasta)
 
 
@@ -337,11 +347,7 @@ async def upload_digits(id_: str, request: Request, serv: Servico = Depends(serv
         serv.metricas.evento("algarismos", "tipo_invalido")
         return vista(s, lg, pasta)
     await trocar_ficheiros(serv, s, lg, algarismos=Novo(dados, nome, tipo))
-    serv.metricas.evento("algarismos", "ok" if s.analise is None or s.analise[0] == "ok" else s.analise[0], v2=len(dados) / 1024)
-    if s.analise and s.analise[0] in ("ok", "alg") and s.passo_funil("upload_concluido"):
-        serv.metricas.evento("funil", "upload_concluido")
-    if s.analise and s.analise[0] == "ok" and s.passo_funil("algarismos_concluido"):
-        serv.metricas.evento("funil", "algarismos_concluido")
+    contar_ficheiros(serv, s, algarismos=dados)
     return vista(s, lg, pasta)
 
 

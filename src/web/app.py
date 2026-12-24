@@ -287,15 +287,24 @@ async def _limpeza_periodica(servico: Servico, cada_s: float) -> None:
             servico.sessoes.limpar()
 
 
+def _contar_reinicios(servico: Servico, vistos: tuple[int, int]) -> tuple[int, int]:
+    """Um evento por cada reinicio do motor desde `vistos` = (avarias, reciclagens); devolve os totais de agora. As reciclagens sao planeadas (um lote grande
+    acabou e liberta-se a memoria): contam a parte e nao alertam."""
+    agora = (servico.motor.avarias, servico.motor.reciclagens)
+    for _ in range(agora[0] - vistos[0]):
+        servico.metricas.evento("motor_reiniciado")
+    for _ in range(agora[1] - vistos[1]):
+        servico.metricas.evento("motor_reciclado")
+    return agora
+
+
 async def _amostrar(servico: Servico, cada_s: float) -> None:
     """De `cada_s` em `cada_s` segundos: uma amostra do sistema (CPU, memoria, disco), os reinicios do motor e o buffer para o disco."""
-    anteriores = servico.motor.reinicios
+    vistos = (servico.motor.avarias, servico.motor.reciclagens)
     while True:
         with contextlib.suppress(Exception):
-            d = await asyncio.to_thread(servico.observador.ler, len(servico.sessoes), servico.motor.geracao is not None, servico.motor.reinicios)
-            for _ in range(servico.motor.reinicios - anteriores):
-                servico.metricas.evento("motor_reiniciado")
-            anteriores = servico.motor.reinicios
+            d = await asyncio.to_thread(servico.observador.ler, len(servico.sessoes), servico.motor.geracao is not None, servico.motor.avarias)
+            vistos = _contar_reinicios(servico, vistos)
             servico.metricas.amostrar(d["cpu"], d["mem_servidor_mb"], d["mem_motor_mb"], d["mem_contentor_mb"], d["disco_usado_mb"],
                                       d["sessoes_ativas"], int(d["geracao_em_curso"]))
             await asyncio.to_thread(servico.metricas.descarregar_periodico)

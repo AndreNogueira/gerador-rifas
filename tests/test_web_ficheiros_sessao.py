@@ -138,6 +138,27 @@ TROCAS = {
 }
 
 
+def _eventos(c):
+    c.servico.metricas.descarregar(tudo=True)
+    return c.servico.metricas._consultar("SELECT tipo, a, b, c, v1, v2, v3 FROM eventos WHERE tipo IN ('template', 'algarismos', 'funil') ORDER BY rowid")
+
+
+@pytest.mark.parametrize("origem", ["galeria", "editor", "vales", "etiquetas"])
+def test_quem_nao_carrega_ficheiros_tambem_entra_no_funil(cliente, origem):
+    """O funil e «Modelos carregados» só conheciam os uploads (#453). Só contagens: nem títulos, nem nomes de ficheiros, nem qual a origem."""
+    s = cliente.post("/api/sessoes").json()["sessao"]
+    assert TROCAS[origem](cliente, s).json()["pronto"]
+    linhas = _eventos(cliente)
+    assert [x[:2] for x in linhas] == [("template", "ok"), ("algarismos", "ok"), ("funil", "upload_concluido"), ("funil", "algarismos_concluido")]
+    assert all(x[2:4] == ("", "") and x[4] == x[6] == 0 for x in linhas) and linhas[0][5] > 0
+    tudo = json.dumps(cliente.servico.metricas._consultar("SELECT * FROM eventos"), ensure_ascii=False).lower()
+    assert not any(x in tudo for x in (".pdf", "festa", "ficha", s.lower()))
+    resumo = {f["chave"]: f["n"] for f in cliente.servico.metricas.resumo(0)["funil"]}
+    assert resumo["Modelo carregado"] == resumo["Algarismos prontos"] == 1
+    assert TROCAS[origem](cliente, s).status_code == 200                                    # outra vez na mesma sessão: conta mais um modelo, mas o passo do funil só uma vez
+    assert [x[0] for x in _eventos(cliente)].count("funil") == 2
+
+
 @pytest.mark.parametrize("troca", TROCAS)
 def test_com_o_motor_ocupado_a_sessao_fica_como_estava(cliente, motor, troca):
     s = _pronta(cliente)

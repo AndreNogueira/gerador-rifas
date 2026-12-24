@@ -160,7 +160,7 @@ def sair() -> Response:
 def estado(request: Request, serv: Servico = Depends(service), papel: str = Depends(exigir)) -> dict:
     """O que se passa AGORA: sistema, limites, proxy e desde quando ha dados."""
     agora = int(time.time())
-    atual = serv.observador.ler(len(serv.sessoes), serv.motor.geracao is not None, serv.motor.reinicios)
+    atual = serv.observador.ler(len(serv.sessoes), serv.motor.geracao is not None, serv.motor.avarias)
     return {
         "papel": papel,
         "versao": VERSAO,

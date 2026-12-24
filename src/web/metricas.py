@@ -763,7 +763,7 @@ class Metricas:
             paineis.append(novo_painel(*args, **kwargs))
 
         eventos = agrupado(("previa", "template", "algarismos", "geracao", "descarga", "logotipo", "galeria", "editor", "verificacao", "precario", "precario_moeda", "vales", "precario_partilha", "precario_etiquetas", "etiquetas_numeradas", "calendario", "cartaz", "cartela",
-                            "limite", "api_geracao", "erro_http", "motor_reiniciado", "arranque", "admin", "robo_nome", "ecra", "comentario", "problema", "origem", "desempenho", "csp_violacao", "funil"), "a")
+                            "limite", "api_geracao", "erro_http", "motor_reiniciado", "motor_reciclado", "arranque", "admin", "robo_nome", "ecra", "comentario", "problema", "origem", "desempenho", "csp_violacao", "funil"), "a")
         humanos = agrupado(("pagina",), "CASE WHEN c = 'robo' THEN 'Robôs' ELSE 'Pessoas' END")
         rotas = agrupado(("pagina",), "a", "AND c <> 'robo'")
         publico = agrupado(("sessao", "pais"), "a", "AND c <> 'robo'")
@@ -787,8 +787,8 @@ class Metricas:
         painel(u, "paginas_vistas", "Páginas vistas", {k: conta(humanos, "pagina", lambda c, k=k: c == k) for k in ("Pessoas", "Robôs")},
                "Visitas às páginas públicas, separando os robôs (motores de busca, pré-visualizações de ligações…) das pessoas.")
         painel(u, "previas", "Pré-visualizações", ok_erro("previa"), "Quantas vezes se pediu a pré-visualização com números reais, e quantas falharam.")
-        painel(u, "templates", "Modelos carregados", ok_erro("template"), "PDFs de modelo enviados (ou escolhidos da galeria) e quantos foram recusados.")
-        painel(u, "algarismos", "Algarismos carregados", ok_erro("algarismos"), "Ficheiros com os algarismos 0–9 enviados e quantos foram recusados.")
+        painel(u, "templates", "Modelos carregados", ok_erro("template"), "Modelos que passaram a ser os de uma sessão (PDF enviado, galeria, editor, vales ou etiquetas) e quantos foram recusados.")
+        painel(u, "algarismos", "Algarismos carregados", ok_erro("algarismos"), "Algarismos 0–9 que passaram a ser os de uma sessão (ficheiro enviado, ou os que vêm com a galeria, o editor, os vales e as etiquetas) e quantos foram recusados.")
         nomes_estado = {"ok": "Concluída", "erros": "Com avisos", "falhou": "Falhou", "cancelado": "Cancelada"}
         painel(u, "geracoes", "Gerações", por_chave(eventos, "geracao", topo=6, nome=lambda k: nomes_estado.get(k, k or "?")),
                "Cada pedido de «Gerar»: concluídas, com avisos, falhadas e canceladas pelo utilizador.")
@@ -902,8 +902,8 @@ class Metricas:
         painel(sa, "erros_browser", "Erros no browser dos visitantes", por_chave(no_browser, "erro_cliente", nome=nome_do_erro_no_browser),
                "Quantas vezes o site falhou no browser de alguém: um erro no nosso código, uma promessa rejeitada ou um ficheiro do site que não carregou, com a classe do erro. No máximo um de cada tipo por separador; os erros das extensões não contam. Nunca a mensagem do erro.")
         painel(sa, "erros_browser_paginas", "Erros no browser, por página", por_chave(no_browser_paginas, "erro_cliente"), "Em que páginas do site aconteceram esses erros.")
-        painel(sa, "motor", "Arranques e reinícios", {"Arranques do serviço": conta(eventos, "arranque"), "Reinícios do motor": conta(eventos, "motor_reiniciado")},
-               "Quantas vezes o serviço arrancou (atualizações, adormecer/acordar) e o processo do motor foi reiniciado (memória, tempo ou cancelamento).")
+        painel(sa, "motor", "Arranques e reinícios", {"Arranques do serviço": conta(eventos, "arranque"), "Reinícios do motor": conta(eventos, "motor_reiniciado"), "Reciclagens planeadas": conta(eventos, "motor_reciclado")},
+               "Quantas vezes o serviço arrancou (atualizações, adormecer/acordar) e o processo do motor foi reiniciado (memória, tempo ou cancelamento). As reciclagens são de propósito, para libertar a memória depois de uma geração grande: não são avarias.")
         painel(sa, "admin", "Acessos ao painel", por_chave(eventos, "admin", topo=6), "Entradas, tentativas falhadas e bloqueios no painel, e alterações feitas nele.")
         painel(sa, "csp", "Violações da CSP (relatório)", {"Violações": conta(eventos, "csp_violacao")},
                "Quantas vezes o browser avisou de algo que a política de segurança de conteúdo bloquearia (hoje só em modo de relatório: nada é bloqueado a sério).")

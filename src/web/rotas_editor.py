@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 from . import partilhas, trabalhos
 from .modelos import ErroApi, Sessao
 from .rotas import (Novo, Ocupado, Servico, _raise_error, _reason, _busy, _session, base_indisponivel, light, limitar_gravacoes, language,
-                    heavy, service, trocar_ficheiros)
+                    contar_ficheiros, heavy, service, trocar_ficheiros)
 from .sessoes import vista
 
 router = APIRouter(prefix="/api", tags=["editor"])
@@ -86,6 +86,7 @@ async def use(id_: str, pedido: PedidoEditor, serv: Servico = Depends(service), 
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
     await trocar_ficheiros(serv, s, lg, Novo(template, "editor.pdf"), Novo(algarismos, "editor-algarismos.pdf"))
+    contar_ficheiros(serv, s, template, algarismos)
     serv.metricas.evento("editor", "usar", v1=float(len(pedido.elementos)))
     return vista(s, lg, pasta)
 
