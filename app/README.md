@@ -17,10 +17,10 @@ O menu **Extras** abre janelas à parte (a janela principal e as capturas do tut
 
 - **Séries, cor e logótipo…**: prefixos (`A-, B-, C-`: cada série tem os seus PDFs), números a saltar (`13, 100-110`), uma cor para cada série, a **cor dos números**, o **logótipo** da associação
   (PNG ou JPG até 2 MB, num canto de cada rifa, só em templates de uma rifa) e as **marcas de corte** nas margens da folha (margem de pelo menos 3 mm).
-- **Galeria de templates…**: 25 desenhos prontos (Bosque, Quermesse, Natal, Páscoa, Futebol, Cinema…) com título, organização, prémios e data; «Usar este template» cria o template e os algarismos. Os textos podem ter latim estendido, vietnamita, grego, cirílico, chinês, japonês e coreano (não hindi, árabe nem hebraico).
+- **Galeria de desenhos…**: 25 desenhos prontos (Bosque, Quermesse, Natal, Páscoa, Futebol, Cinema…) com título, organização, prémios e data; «Usar este desenho» cria o modelo e os algarismos. Os textos podem ter latim estendido, vietnamita, grego, cirílico, chinês, japonês e coreano (não hindi, árabe nem hebraico).
 - **Sorteio…**: sorteio verificável (a mesma resposta que a página do site) com um código público do sorteio; há um botão para a aleatoriedade do drand (precisa de internet).
 - **Exportar lista (CSV)** e **Folha de controlo (PDF)**: a lista dos bilhetes do pedido (com prefixos e saltos) para o Excel, e uma tabela A4 para marcar quem pagou. Não precisam de template.
-- **Editor de templates…**: desenha-se a rifa (textos, retângulos, linhas, o número 0001 e **imagens** PNG ou JPG) com o rato e o teclado; desfazer/refazer (Ctrl+Z, Ctrl+Y), duplicar (Ctrl+D), ordem de desenho; «Usar este template» cria o template e os algarismos.
+- **Editor de modelos…**: desenha-se a rifa (textos, retângulos, linhas, o número 0001 e **imagens** PNG ou JPG) com o rato e o teclado; desfazer/refazer (Ctrl+Z, Ctrl+Y), duplicar (Ctrl+D), ordem de desenho; «Usar este desenho» cria o modelo e os algarismos.
 - **Preçário…**, **Etiquetas numeradas…**, **Calendário de atividades…**, **Cartaz…** e **Cartela…**: as mesmas ferramentas do site, na app.
 - **Guardar pedido…** e **Abrir pedido…**: um ficheiro `.rifas` com os números, o modo, o papel, a margem, o nome dos ficheiros, as séries, os números a saltar, as cores, as marcas de corte e o canto/tamanho do logótipo. Nunca leva o template, os algarismos, a pasta de destino nem o logótipo (são caminhos do seu computador). É o equivalente do «Copiar ligação» do site.
 - **Ver → Visual**: Automático (o **Natal** em dezembro) ou um dos **14 visuais** do site (Premiado, Quermesse, Arcade, Brutalista, Risografia, Janela 98, Gala, Matrix Gamer, Natal, Halloween, Praia, Jornal antigo, Terminal verde, Cartaz de circo): só mudam as cores (a faixa, as letras e os fundos do site não passam para o Tk); claro e escuro são independentes.
@@ -30,13 +30,13 @@ Cada funcionalidade tem o seu tópico no tutorial (F1) com um vídeo gravado da 
 
 ## Como usar
 
-1. **Template (PDF)** – o PDF exportado do Canva com `0001`, `0002`, … em cada bilhete (cada número 2 vezes: talão +
+1. **Modelo do bilhete (PDF)** – o PDF exportado do Canva com `0001`, `0002`, … em cada bilhete (cada número 2 vezes: talão +
    parte principal). O programa deteta sozinho quantos bilhetes há por página (testado de 2 a 24) e a orientação do
    texto do talão (a subir, a descer, na horizontal ou invertido). O número de algarismos dos exemplos
    (0001 → 4) passa a ser o valor por defeito do passo 3. **O campo começa sempre vazio**: o template não é
    preenchido sozinho nem guardado entre sessões (cada rifa tem o seu). **Se o template só tiver uma rifa**, aparecem
-   o papel, a margem e as rifas por folha (ver «Uma só rifa no template»).
-2. **Algarismos 0–9 (obrigatório)** – um ficheiro com os dez algarismos **na mesma letra** dos números do template
+   o papel, a margem e as rifas por folha (ver «Uma só rifa no modelo»).
+2. **Letra dos números (0 a 9)**, obrigatório – um ficheiro com os dez algarismos **na mesma letra** dos números do template
    (ver abaixo). O programa não procura letras no computador.
 3. **Números** – `De` / `Até`, quantos algarismos, e *Vários PDFs* (máximo por ficheiro, múltiplo dos bilhetes por
    página) ou *Um único PDF*.
@@ -53,7 +53,7 @@ aparecem **Abrir pasta** e **Limpar tudo** (também em Ficheiro › Limpar tudo)
 template, algarismos, pasta nem nome, números por defeito, pré-visualização, progresso e registo vazios (a língua, o tema e
 o papel/margem das folhas mantêm-se). `testes\teste_limpar.py` confere-o.
 
-## Uma só rifa no template (o programa enche a folha)
+## Uma só rifa no modelo (o programa enche a folha)
 
 Não é preciso desenhar a folha toda: no Canva basta uma página com o tamanho da rifa («Tamanho personalizado»,
 p. ex. 19 × 5,5 cm) com **um** número de exemplo, `0001` (no talão e na parte principal, ou só num sítio). Ao escolher
@@ -79,12 +79,12 @@ Barra de menus própria (segue o tema claro/escuro):
 
 | Menu | Opções |
 |---|---|
-| **Ficheiro** | Abrir template (Ctrl+O) · Escolher ficheiro dos algarismos · Escolher pasta de destino (Ctrl+L) · Pré-visualizar (Ctrl+P) · Gerar / Cancelar (Ctrl+G, F5) · Abrir pasta dos PDFs · **Limpar tudo** · Sair |
+| **Ficheiro** | Abrir modelo (Ctrl+O) · Escolher ficheiro dos algarismos · Escolher pasta de destino (Ctrl+L) · Pré-visualizar (Ctrl+P) · Gerar / Cancelar (Ctrl+G, F5) · Abrir pasta dos PDFs · **Limpar tudo** · Sair |
 | **Ver** | Aumentar / diminuir zoom (Ctrl+ + / −) · Ajustar à janela (Ctrl+0) · Expandir / reduzir a pré-visualização (F11) · Tema: igual ao Windows / claro / escuro |
 | **Idioma** | as 23 línguas (o seletor 🌐 do canto também fica à mão) |
 | **Ajuda** | **Tutorial passo a passo** (F1) · **Vídeo tutorial** · Como criar o ficheiro dos algarismos · Acerca de |
 
-O **tutorial** (F1) tem 8 páginas de base — visão geral, os 4 passos, «uma só rifa no template», pré-visualizar/gerar e dicas —
+O **tutorial** (F1) tem 8 páginas de base — visão geral, os 4 passos, «uma só rifa no modelo», pré-visualizar/gerar e dicas —
 seguidas de um tópico por funcionalidade (`core/tutorial.py::FUNCIONALIDADES`), com imagens: um template de exemplo **inventado** («Rifa de Exemplo», para ficar claro que não é de ninguém) com os
 números realçados, os algarismos e **capturas da própria janela na língua escolhida**. As imagens estão em
 `assets\ajuda\` e refazem-se com `python testes\fazer_ajuda.py` (abre a janela real, em todas as línguas, e fotografa-a; só
