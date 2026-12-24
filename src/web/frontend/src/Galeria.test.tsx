@@ -1,10 +1,10 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, onTestFinished, vi } from "vitest";
 import { App } from "./App";
 import { DESENHOS } from "./Galeria";
 import { ProvedorI18n } from "./i18n";
-import { ServidorFalso } from "./servidor-falso";
+import { ServidorFalso, TEXTOS } from "./servidor-falso";
 
 let servidor: ServidorFalso;
 const t = (id: string) => screen.getByTestId(id);
@@ -81,23 +81,30 @@ describe("chegar a /criar já com um desenho escolhido (#278)", () => {
 
 describe("galeria de templates (M4)", () => {
   it("com a galeria aberta o passo 2 não diz «obrigatório»; ao fechá-la, ou com um modelo próprio, volta a dizer (#374)", async () => {
+    // em pt os dois títulos são iguais (#280); distinguem-se aqui para se ver qual dos dois o cartão usa
+    const pt = TEXTOS.pt as Record<string, string>;
+    const original = pt.c2_titulo as string;
+    pt.c2_titulo = "Letra dos números (obrigatório)";
+    onTestFinished(() => {
+      pt.c2_titulo = original;
+    });
     abrir();
     const caixa = (await screen.findByTestId("galeria")).querySelector("summary") as Element;
     const passo2 = (nome: string) => screen.findByRole("region", { name: nome });
-    await passo2("Algarismos (obrigatório)");
+    await passo2("Letra dos números (obrigatório)");
     expect(t("estado-algarismos")).toHaveTextContent("Se escolher um desenho pronto, este passo fica feito");
     await userEvent.click(caixa);
-    await passo2("Algarismos");
+    await passo2("Letra dos números (0 a 9)");
     expect(t("estado-algarismos")).toHaveTextContent("Se escolher um desenho pronto, este passo fica feito");
     await userEvent.click(caixa);
-    await passo2("Algarismos (obrigatório)");
+    await passo2("Letra dos números (obrigatório)");
     await userEvent.click(caixa);
-    await passo2("Algarismos");
+    await passo2("Letra dos números (0 a 9)");
     await userEvent.upload(
       t("upload-template"),
       new File(["%PDF-1.4 x"], "meu.pdf", { type: "application/pdf" }),
     );
-    await passo2("Algarismos (obrigatório)"); // mesmo com a galeria aberta: o modelo próprio precisa deles
+    await passo2("Letra dos números (obrigatório)"); // mesmo com a galeria aberta: o modelo próprio precisa deles
     expect(t("estado-algarismos")).not.toHaveTextContent("Se escolher um desenho pronto");
   });
 

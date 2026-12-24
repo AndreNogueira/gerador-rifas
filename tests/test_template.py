@@ -155,7 +155,7 @@ def test_preparar_com_pdf_e_com_imagem(fx):
 def test_preparar_regista_o_que_encontrou(fx):
     logs = []
     core.preparar(fx("template_exemplo.pdf"), fx("digitos_exemplo.pdf"), log=logs.append)
-    assert logs[0] == "Template: 5 bilhetes por página; números de exemplo 0001–0005."
+    assert logs[0] == "Modelo: 5 bilhetes por página; números de exemplo 0001–0005."
 
 
 @pytest.mark.parametrize("semente", [1, 3, 5, 9, 10])
