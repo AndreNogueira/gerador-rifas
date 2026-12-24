@@ -41,6 +41,13 @@
 - **Wie viele Lose auf ein A4-Blatt passen:** Der Leitfaden zur Losanzahl enthält eine Tabelle mit mehreren Größen.
 - **Canva und Word:** Die häufigen Fragen erklären, wie man mit diesen Programmen gestaltete Lose nummeriert.
 - **Editor auf dem Handy:** Eine Liste wählt jedes Element des Loses aus, ohne es mit dem Finger auf der Zeichnung treffen zu müssen.
+- **Kleinere Lose:** Wählen Sie in der Galerie 5, 8 oder 10 Lose pro A4-Blatt und sehen Sie sofort, wie viele Blätter Sie brauchen.
+- **Preis und Genehmigung auf dem Los:** zwei optionale Felder bei den Galerie-Designs. Die Genehmigungsnummer wird klein gedruckt.
+- **Wie viel zusammenkommt:** Geben Sie den Preis pro Los ein und sehen Sie die Summe, wenn Sie alle verkaufen.
+- **Mit einem Design beginnen:** Tippen Sie auf der Startseite auf ein Design, um den Generator mit diesem Design zu öffnen.
+- **Kennung der Tombola im QR-Code:** unterscheidet Ihre Tombola von anderen mit demselben Namen. Bewahren Sie sie auf, um dieselbe Tombola nachzudrucken.
+- **Kommentar zitieren:** Beim Kommentieren können Sie uns erlauben, ihn zu zitieren. Das ist freiwillig und standardmäßig ausgeschaltet.
+- **Losvorlagen zum Ausdrucken:** eine neue Seite mit den 25 Designs nach Anlass; jedes öffnet den Generator mit dem Design bereits ausgewählt.
 
 ### Verbessert
 - **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.
@@ -53,7 +60,7 @@
 - **Umfangreichere Startseite**: die Landingpage („/“) erhält einen 3-Schritte-Abschnitt „So funktioniert's“, Highlights (überprüfbare Ziehung, Serien und Farben, 22 Sprachen, ohne Konto oder Wasserzeichen), Anwendungsfälle mit Links zu den echten Leitfäden (Schulen, Vereine, Clubs, Feuerwehren, Feste, Kirchen) und eine FAQ-Zusammenfassung vor dem abschließenden Aufruf zur Erstellung der Tombola.
 - **Startseite mit Bildern**: der nummerierte Bogen, eine Ansicht des Werkzeugs in jedem Schritt und Designs aus der Galerie; kürzere Texte, die Grenze von 30.000 Nummern richtig angegeben und ein gut sichtbarer Knopf am Ende. Die Bilder erscheinen in der gewählten Sprache (auch die Musterlose und das Bild beim Teilen des Links), und es gibt einen Bereich zum Teilen in sozialen Netzwerken und für Kommentare.
 - **Kein Microsoft Clarity mehr**: Die Website nutzt dieses Besuchsanalyse-Tool, das Drittanbieter-Cookies setzte, nicht mehr.
-- **Startwert der Ziehung**: Anleitungen, Hilfe und FAQ empfehlen jetzt die öffentliche Zufälligkeit von drand statt der Lotterie.
+- **Öffentlicher Ziehungscode**: Anleitungen, Hilfe und FAQ empfehlen jetzt die öffentliche Zufälligkeit von drand statt der Lotterie.
 - **Seiten erscheinen schneller:** Die Kopfzeile ist in unter einer Sekunde sichtbar, auch bei langsamem Netz, und die Seiten springen beim Laden nicht mehr.
 - **Installierte App:** öffnet direkt den Generator in der gewählten Sprache und funktioniert schon nach dem ersten Besuch offline.
 - **Menü „Erstellen“ auf Laptops sichtbar:** In der Kopfzeile wird die Sprache zu einem Globus mit Kürzel.
@@ -68,6 +75,15 @@
 - **Teilen:** Der Knopf in der Kopfzeile verschickt die Seite, auf der Sie sind, und die Links öffnen sich in Ihrer Sprache.
 - **Leitfäden mit den Werkzeugen verknüpft:** Die Schritte führen zur Ziehung, zum Editor, zum Rechner und zu den anderen Seiten.
 - **Genehmigung in Portugal:** Die häufigen Fragen sagen, dass sie bei der Gemeindeverwaltung (câmara municipal) beantragt wird, mit Link zur Rechtsvorschrift.
+- **Fehler direkt beim Feld:** Unter „Erstellen“ erscheint die Erklärung unter dem, was zu korrigieren ist, und „PDFs erzeugen“ ohne Namen führt direkt zum Feld.
+- **Ergebnis im Blick:** Der Fortschritt und die fertigen Dateien stehen direkt unter „PDFs erzeugen“, und der Bildschirm bringt Sie dorthin.
+- **In der richtigen Größe drucken:** Beim Herunterladen erinnern wir Sie daran, „Tatsächliche Größe“ oder 100 % zu wählen.
+- **Bestellzettel für die Druckerei:** Er sagt, dass die Nummerierung schon im PDF ist, und hat Platz für die Perforation und die Blöcke.
+- **Datenschutzerklärung:** Sie sagt, wie lange was gespeichert wird, was in den Sicherungskopien bleibt und wann die Ziehung einen externen Dienst anspricht.
+- **Fehler in Ihrem Browser:** Die Website erfährt nur durch drei Codes, dass eine Seite fehlgeschlagen ist, ohne etwas, das Sie identifiziert.
+- **Die Ziehung erklärt:** Die Seite sagt, wie man zieht, warum sich das Ergebnis nachprüfen lässt und wie man unverkaufte Lose auslässt.
+- **Verbundene Werkzeuge:** Von Preisliste, Plakat, Kalender und Rechner gelangt man zum Generator, und der Rechner nimmt die Anzahl der Lose mit.
+- **Browserleiste:** Auf dem Handy übernimmt sie die Farbe des gewählten Designs.
 
 ### Behoben
 - **Lose der Galerie in der gewählten Sprache**: „Nr.“, „Name:“, „Tel.:“ und der Beispieltext erschienen immer auf Portugiesisch. Die Buchstaben „Đ“, „Ď“ und „ď“ werden nicht mehr als Kästchen gedruckt. Auch die Miniaturbilder der Designauswahl folgen der Sprache.
@@ -94,6 +110,13 @@
 - **Editor in anderen Sprachen:** Die Anfangsvorlage erscheint in der Sprache der Website.
 - **Praxisbeispiel:** Der Leitfaden sagt, dass der Fall erfunden ist, und die Rechnung stimmt.
 - **Hilfeseiten:** Das Änderungsprotokoll klappt ältere Versionen ein, „Kontakt“ nennt immer einen funktionierenden Weg, und „Seite nicht gefunden“ führt zur Startseite und zu den Leitfäden.
+- **Nummer zwischen anderen Wörtern:** Steht die Beispielnummer im selben Textfeld wie andere Wörter, bleiben diese an ihrem Platz, und die Nummer wird nicht mehr darübergedruckt.
+- **Ziffern bei einem fertigen Design:** Wer die Galerie nutzt, sieht sie nicht mehr als Pflichtfeld.
+- **Texte mit „0001“:** Die Galerie erklärt, was zu ändern ist, wenn sich ein Text mit der Losnummer verwechseln lässt.
+- **Bestellzettel für die Druckerei:** Er sagt bei farbigen Losen nicht mehr „nur Schwarz“ und ist auf Russisch, Griechisch, Chinesisch, Japanisch und Koreanisch lesbar.
+- **Sicherungskopien:** Auch über den Jahreswechsel werden sie nach 8 Wochen ersetzt.
+- **Tutorial:** Alle Themen bleiben auf der Seite, daher findet sie die Suche des Browsers.
+- **Videos:** Die vor dem Abspielen weiß erschienen, haben jetzt ein Titelbild.
 
 ## 3.104.0 — 2026-12-04
 

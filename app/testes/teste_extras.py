@@ -379,6 +379,26 @@ ficheiros = sorted(p.name for p in (SAIDA / "pdfs").glob("*.pdf"))
 ok(len(ficheiros) == 1, f"gera um PDF ({ficheiros})")
 ok(a.st_estado is not None and a.st_estado[0] == "est_ok", "geracao com prefixo, cor, logotipo e marcas termina sem erros")
 
+# --- cartela de 100 numeros (#371): previa, PDF, erro no campo e passagem ao sorteio com o 0 incluido
+a._abrir_extra("cartela", extras.Cartela)
+c = a.w_extras["cartela"]
+c.campos["titulo"].set("Rifa da Turma")
+c.campos["preco"].set("1,50")
+pump(20, lambda: c._foto is not None)
+ok(c._foto is not None and c.l_erro.cget("text") == "", "cartela: previa desenhada")
+foto(c, "cartela.png")
+destino = c._guardar_pdf(str(SAIDA / "cartela.pdf"))
+ok(destino is not None and destino.read_bytes() == core.cartela.criar_pdf(c.cartela(), c.lingua), "cartela: o PDF e o do core")
+c.campos["preco"].set("barato")
+ok(c._guardar_pdf(str(SAIDA / "nao.pdf")) is None and c.l_erro.cget("text") != "", "cartela: preco que nao se percebe da aviso")
+c._sorteio()
+s = a.w_extras["sorteio"]
+s.v_quantos.set("100")
+s.v_semente.set("codigo")
+ok((s.v_de.get(), s.v_ate.get()) == ("0", "99") and sorted(s.sortear() or []) == list(range(100)), "cartela: o sorteio abre de 0 a 99")
+s.destroy()
+c.destroy()
+
 # --- sorteio verificavel (a mesma resposta que o site)
 a.v_inicio.set("1"); a.v_fim.set("100"); a.v_saltar.set("13")
 a._abrir_extra("sorteio", extras.Sorteio)

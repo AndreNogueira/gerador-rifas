@@ -80,6 +80,12 @@ CHAVES: dict[str, dict[str, str]] = {
         "id": "Buat kalender kegiatan sebuah pesta atau jadwal mingguan klub: hari, jam, dan tempat, dalam daftar atau kisi. PDF gratis.",
         "vi": "Lập lịch hoạt động cho một lễ hội hoặc thời khóa biểu hằng tuần của câu lạc bộ: ngày, giờ và địa điểm, dạng danh sách hoặc lưới. PDF miễn phí.",
     },
+    "d_cartela": {
+        "ca": "Full A4 amb 100 números (00–99 o 1–100) per a una rifa petita: títol, premi, preu, data i espai per al nom. PDF gratuït, sense registre.",
+        "uk": "Аркуш A4 зі 100 номерами (00–99 або 1–100) для маленької лотереї: назва, приз, ціна, дата й місце для імені. Безкоштовний PDF, без реєстрації.",
+        "id": "Lembar A4 dengan 100 nomor (00–99 atau 1–100) untuk undian kecil: judul, hadiah, harga, tanggal, dan ruang untuk nama. PDF gratis, tanpa daftar.",
+        "vi": "Tờ A4 có 100 số (00–99 hoặc 1–100) cho buổi bốc thăm nhỏ: tiêu đề, giải thưởng, giá, ngày và chỗ viết tên. PDF miễn phí, không cần đăng ký.",
+    },
     "d_cartaz": {
         "ca": "Feu el cartell d'una festa: títol, data, hora, lloc, programa i un codi QR opcional per a qualsevol enllaç que vulgueu. PDF gratuït, en A4, A3 o A2.",
         "uk": "Складіть афішу свята: назва, дата, час, місце, програма і необов'язковий QR-код на будь-яке посилання. Безкоштовний PDF, у A4, A3 або A2.",

@@ -22,6 +22,7 @@ const PAGINAS_PARTILHAVEIS = [
   "/calculadora-de-rifa",
   "/calendario-de-atividades",
   "/cartaz",
+  "/cartela-de-rifa",
   "/modelos-de-rifa",
   "/como-fazer",
   "/glossario-de-rifas",

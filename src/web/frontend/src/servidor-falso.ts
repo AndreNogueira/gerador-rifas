@@ -14,6 +14,7 @@ export const TITULOS: Record<string, Record<string, string>> = {
           ["/changelog", "Changelog"],
           ["/comentarios", "Comentários"],
           ["/cartaz", "Cartaz da festa"],
+          ["/cartela-de-rifa", "Cartela de rifa de 100 números para imprimir"],
           ["/calendario-de-atividades", "Calendário de atividades"],
           ["/perguntas-frequentes", "Perguntas frequentes"],
           ["/glossario-de-rifas", "Glossário de termos da rifa"],
@@ -214,6 +215,17 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_calendario_manha: "Manhã",
     web_calendario_tarde: "Tarde",
     web_calendario_nao_conta: "Não conta (feriado/interrupção)",
+    err_cartela_texto:
+      "«{car}» não é um texto válido para a cartela (comprido demais ou com uma letra que não sabemos escrever).",
+    web_cartela_titulo: "Cartela de 100 números",
+    web_cartela_h1: "Cartela de rifa de 100 números para imprimir",
+    web_cartela_intro:
+      "Para uma rifa pequena não precisa de bilhetes: imprima uma folha A4 com 100 quadrados e escreva em cada um o nome de quem ficou com esse número. Nada fica guardado no servidor.",
+    web_cartela_preco: "Preço por número",
+    web_cartela_dica:
+      "Tudo é opcional: o que deixar vazio não se imprime, e sem nada o cimo da folha fica em branco para escrever à mão.",
+    web_cartela_sortear: "Fazer o sorteio, de {de} a {ate}",
+    web_cartela_previa: "Pré-visualização da cartela",
     err_cartaz_titulo: "Escreva o título do cartaz.",
     web_calc_valor_invalido: "Não percebemos este valor. Escreva, por exemplo, {exemplo}.",
     web_cartaz_titulo: "Cartaz da festa",
@@ -676,6 +688,8 @@ export class ServidorFalso {
   calendarioErro = "";
   /** Se preenchido, o cartaz responde 422 com este texto (pré-visualização, PDF e PNG). */
   cartazErro = "";
+  /** Se preenchido, a cartela responde 422 com este texto. */
+  cartelaErro = "";
   /** Se preenchido, a pré-visualização responde 422 com este texto. */
   previaErro = "";
   /** Se preenchidos, o resumo do passo 3 é este aviso, por causa deste campo. */
@@ -839,6 +853,10 @@ export class ServidorFalso {
     if (url === "/api/calendario/previa.png" || url === "/api/calendario/pdf") {
       if (this.calendarioErro) return this.responder({ detail: this.calendarioErro, tipo: "aviso" }, 422);
       return Promise.resolve(new Response(new Blob([url.endsWith("pdf") ? "%PDF" : "png"]), { status: 200 }));
+    }
+    if (url === "/api/cartela/previa.png" || url === "/api/cartela/pdf") {
+      if (this.cartelaErro) return this.responder({ detail: this.cartelaErro, tipo: "aviso" }, 422);
+      return Promise.resolve(new Response(new Blob(["%PDF-"]), { status: 200 }));
     }
     if (url === "/api/cartaz/previa.png" || url === "/api/cartaz/pdf" || url === "/api/cartaz/png") {
       if (this.cartazErro) return this.responder({ detail: this.cartazErro, tipo: "aviso" }, 422);

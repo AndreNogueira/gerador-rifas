@@ -41,6 +41,13 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Hoeveel loten op een A4-vel passen:** de gids over het aantal loten heeft een tabel met verschillende formaten.
 - **Canva en Word:** de veelgestelde vragen leggen uit hoe u loten nummert die met deze programma's zijn gemaakt.
 - **Editor op de telefoon:** met een lijst kiest u elk onderdeel van het lot, zonder het met uw vinger op de tekening te hoeven raken.
+- **Kleinere loten:** kies in de galerij 5, 8 of 10 loten per A4-vel en zie meteen hoeveel vellen u gebruikt.
+- **Prijs en vergunning op het lot:** twee optionele velden bij de ontwerpen uit de galerij. Het vergunningsnummer wordt klein afgedrukt.
+- **Hoeveel u ophaalt:** vul de prijs per lot in en zie het totaal, als u alles verkoopt.
+- **Beginnen met een ontwerp:** tik op de startpagina op een ontwerp om de generator te openen met dat ontwerp al gekozen.
+- **Kenmerk van de loterij in de QR-code:** onderscheidt uw loterij van andere met dezelfde naam. Bewaar het om dezelfde loterij opnieuw af te drukken.
+- **Een reactie citeren:** bij het reageren kunt u ons toestaan die te citeren. Dat is optioneel en staat standaard uit.
+- **Loten om af te drukken:** een nieuwe pagina met de 25 ontwerpen per gelegenheid; elk opent de generator met het ontwerp al gekozen.
 
 ### Verbeterd
 - **Tutorial en Hulp samengevoegd** tot één sectie.
@@ -53,7 +60,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Uitgebreidere startpagina**: de landing ("/") krijgt een sectie "zo werkt het" in 3 stappen, hoogtepunten (verifieerbare trekking, series en kleuren, 22 talen, geen account of watermerk), gebruikscasussen gekoppeld aan de echte gidsen (scholen, verenigingen, clubs, brandweer, feesten, kerken) en een FAQ-samenvatting, vóór de laatste oproep om de loterij te maken.
 - **Startpagina met afbeeldingen**: het genummerde vel, een beeld van het hulpmiddel bij elke stap en ontwerpen uit de galerij; kortere teksten, de limiet van 30.000 nummers juist vermeld en een goed zichtbare knop onderaan. De afbeeldingen verschijnen in de gekozen taal (ook de voorbeeldloten en de afbeelding bij het delen van de link), en er is een plek om te delen op sociale media en een reactie achter te laten.
 - **Geen Microsoft Clarity meer**: de site gebruikt deze bezoekanalyse, die cookies van derden plaatste, niet langer.
-- **Seed van de trekking**: gidsen, hulp en FAQ raden nu de openbare willekeur van drand aan in plaats van de loterij.
+- **Openbare trekkingscode**: gidsen, hulp en FAQ raden nu de openbare willekeur van drand aan in plaats van de loterij.
 - **Pagina's verschijnen sneller:** de kop is binnen een seconde zichtbaar, ook bij traag internet, en pagina's verspringen niet meer tijdens het laden.
 - **Geïnstalleerde app:** opent meteen de generator, in de gekozen taal, en werkt al na het eerste bezoek zonder internet.
 - **Menu "Maken" zichtbaar op laptops:** in de kop wordt de taal een wereldbol met de code.
@@ -68,6 +75,15 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Delen:** de knop in de kop verstuurt de pagina waarop u bent, en de links openen in uw taal.
 - **Gidsen gekoppeld aan de hulpmiddelen:** de stappen leiden naar de trekking, de editor, de calculator en de andere pagina's.
 - **Vergunning in Portugal:** de veelgestelde vragen zeggen dat u die bij de gemeente (câmara municipal) aanvraagt, met een link naar de regeling.
+- **Fouten bij het veld:** bij ‘Maken’ verschijnt de uitleg onder wat moet worden verbeterd, en ‘Pdf's maken’ zonder naam brengt u direct naar het veld.
+- **Resultaat in beeld:** de voortgang en de klare bestanden staan direct onder ‘Pdf's maken’, en het scherm brengt u ernaartoe.
+- **Op de juiste grootte afdrukken:** bij het downloaden herinneren we u eraan ‘Werkelijke grootte’ of 100% te kiezen.
+- **Bestelformulier voor de drukkerij:** het vermeldt dat de nummering al in de pdf staat en heeft ruimte voor de perforatie en de boekjes.
+- **Privacybeleid:** het zegt hoe lang alles wordt bewaard, wat in de back-ups blijft en wanneer de trekking verbinding maakt met een externe dienst.
+- **Fouten in uw browser:** de site hoort alleen via drie codes dat een pagina is mislukt, zonder iets dat u identificeert.
+- **De trekking uitgelegd:** de pagina zegt hoe u trekt, waarom het resultaat te controleren is en hoe u onverkochte loten weglaat.
+- **Verbonden hulpmiddelen:** vanuit de prijslijst, de poster, de kalender en de rekenmachine komt u bij de generator, en de rekenmachine neemt het aantal loten mee.
+- **Browserbalk:** op de telefoon krijgt die de kleur van het gekozen thema.
 
 ### Opgelost
 - **Loten uit de galerij in de gekozen taal**: "Nr.", "Naam:", "Tel.:" en de voorbeeldtekst stonden altijd in het Portugees. De letters "Đ", "Ď" en "ď" worden niet meer als vierkantje afgedrukt. Ook de miniaturen in de ontwerpkiezer volgen de taal.
@@ -94,6 +110,13 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Editor in andere talen:** het beginsjabloon verschijnt in de taal van de site.
 - **Uitgewerkt voorbeeld:** de gids zegt dat het geval verzonnen is en de berekeningen kloppen.
 - **Ondersteunende pagina's:** de changelog klapt oudere versies in, ‘Contact’ noemt altijd een weg die werkt, en ‘Pagina niet gevonden’ leidt naar de startpagina en de gidsen.
+- **Nummer tussen andere woorden:** staat het voorbeeldnummer in hetzelfde tekstvak als andere woorden, dan blijven die op hun plaats en komt het nummer er niet meer overheen.
+- **Cijfers bij een kant-en-klaar ontwerp:** wie de galerij gebruikt, ziet ze niet meer als verplicht.
+- **Teksten met ‘0001’:** de galerij legt uit wat u moet aanpassen als een tekst op het lotnummer lijkt.
+- **Bestelformulier voor de drukkerij:** het zegt niet meer ‘alleen zwart’ als de loten in kleur zijn, en is leesbaar in het Russisch, Grieks, Chinees, Japans en Koreaans.
+- **Back-ups:** ook rond de jaarwisseling worden ze na 8 weken vervangen.
+- **Tutorial:** alle onderwerpen blijven op de pagina, dus de zoekfunctie van de browser vindt ze.
+- **Video's:** die er vóór het afspelen wit uitzagen, hebben nu een omslagafbeelding.
 
 ## 3.104.0 — 2026-12-04
 

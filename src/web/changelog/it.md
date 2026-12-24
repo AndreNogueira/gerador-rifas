@@ -41,6 +41,13 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Quanti biglietti stanno in un foglio A4:** la guida su quanti biglietti fare ha una tabella con vari formati.
 - **Canva e Word:** le domande frequenti spiegano come numerare i biglietti fatti con questi programmi.
 - **Editor sul telefono:** un elenco permette di scegliere qualsiasi elemento del biglietto, senza doverlo centrare col dito sul disegno.
+- **Biglietti più piccoli:** nella galleria scegli 5, 8 o 10 biglietti per foglio A4 e vedi subito quanti fogli userai.
+- **Prezzo e autorizzazione sul biglietto:** due campi facoltativi nei disegni della galleria. Il numero dell'autorizzazione esce in caratteri piccoli.
+- **Quanto raccoglierai:** scrivi il prezzo di ogni biglietto e vedi il totale, se li vendi tutti.
+- **Partire da un disegno:** nella pagina iniziale, tocca un disegno per aprire il generatore con quel disegno già scelto.
+- **Identificativo della lotteria nel QR:** distingue la tua lotteria da altre con lo stesso nome. Conservalo per ristampare la stessa lotteria.
+- **Citare un commento:** quando commenti, puoi autorizzarci a citarlo. È facoltativo e disattivato per impostazione predefinita.
+- **Modelli di biglietti della lotteria da stampare:** una nuova pagina con i 25 disegni per occasione; ognuno apre il generatore con il disegno già scelto.
 
 ### Migliorato
 - **Tutorial e Aiuto unificati** in un’unica sezione.
@@ -53,7 +60,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Pagina iniziale più completa**: la landing («/») riceve una sezione «come funziona» in 3 passaggi, punti di forza (estrazione verificabile, serie e colori, 22 lingue, senza account né filigrana), casi d'uso collegati alle guide reali (scuole, associazioni, club, vigili del fuoco, feste, chiese) e un riepilogo delle domande frequenti, prima dell'invito finale a creare la lotteria.
 - **Pagina iniziale con immagini**: il foglio numerato, una vista dello strumento in ogni passo e disegni della galleria; testi più brevi, il limite di 30.000 numeri indicato correttamente e un pulsante finale ben visibile. Le immagini appaiono nella lingua scelta (anche i biglietti di esempio e l'immagine che si vede condividendo il link) e c'è uno spazio per condividere sui social e lasciare un commento.
 - **Senza Microsoft Clarity**: il sito non usa più questo strumento di analisi delle visite, che impostava cookie di terze parti.
-- **Seme dell'estrazione**: guide, aiuto e FAQ ora consigliano la casualità pubblica di drand invece della lotteria.
+- **Codice pubblico dell'estrazione**: guide, aiuto e FAQ ora consigliano la casualità pubblica di drand invece della lotteria.
 - **Pagine più veloci:** l'intestazione compare in meno di un secondo, anche con rete lenta, e le pagine non saltano più mentre si caricano.
 - **App installata:** si apre direttamente sul generatore, nella lingua scelta, e funziona senza rete già dopo la prima visita.
 - **Menu «Crea» visibile sui portatili:** nell'intestazione la lingua diventa un globo con il codice.
@@ -68,6 +75,15 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Condivisione:** il pulsante nell'intestazione invia la pagina in cui ti trovi, e i link si aprono nella tua lingua.
 - **Guide collegate agli strumenti:** i passi portano all'estrazione, all'editor, alla calcolatrice e alle altre pagine.
 - **Autorizzazione in Portogallo:** le domande frequenti dicono che si richiede al comune (câmara municipal), con un link alla norma.
+- **Errori accanto al campo:** in «Crea», la spiegazione compare sotto ciò che va corretto, e «Genera PDF» senza nome porta direttamente al campo.
+- **Risultato in vista:** l'avanzamento e i file pronti compaiono subito sotto «Genera PDF», e lo schermo ti porta lì.
+- **Stampare nella misura giusta:** quando scarichi, ti ricordiamo di scegliere «Dimensioni effettive» o 100 %.
+- **Scheda d'ordine per la tipografia:** dice che la numerazione è già nel PDF e ha spazio per la perforazione e i blocchetti.
+- **Informativa sulla privacy:** dice per quanto tempo si conserva ogni cosa, che cosa resta nelle copie di sicurezza e quando l'estrazione si collega a un servizio esterno.
+- **Errori nel tuo browser:** il sito viene a sapere che una pagina ha avuto un problema solo da tre codici, senza nulla che ti identifichi.
+- **L'estrazione spiegata:** la pagina dice come estrarre, perché il risultato si può verificare e come escludere i biglietti invenduti.
+- **Strumenti collegati:** dal listino prezzi, dal manifesto, dal calendario e dalla calcolatrice si arriva al generatore, e la calcolatrice porta con sé la quantità di biglietti.
+- **Barra del browser:** sul telefono prende il colore del tema scelto.
 
 ### Corretto
 - **Biglietti della galleria nella lingua scelta**: «N°», «Nome:», «Tel.:» e il testo di esempio uscivano sempre in portoghese. Le lettere «Đ», «Ď» e «ď» non escono più come un quadrato. Anche le miniature del selettore dei disegni seguono la lingua.
@@ -94,6 +110,13 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Editor in altre lingue:** il modello iniziale compare nella lingua del sito.
 - **Esempio risolto:** la guida dice che il caso è inventato e i conti tornano.
 - **Pagine di supporto:** il changelog richiude le versioni vecchie, «Contatti» indica sempre un modo che funziona, e «Pagina non trovata» porta alla pagina iniziale e alle guide.
+- **Numero in mezzo ad altre parole:** se il numero di esempio è nella stessa casella di testo di altre parole, queste restano al loro posto e il numero non viene più stampato sopra.
+- **Cifre con un disegno già pronto:** chi usa la galleria non le vede più come obbligatorie.
+- **Testi con «0001»:** la galleria spiega che cosa cambiare quando un testo si confonde con il numero del biglietto.
+- **Scheda d'ordine per la tipografia:** non dice più «solo in nero» quando i biglietti sono a colori, e si legge in russo, greco, cinese, giapponese e coreano.
+- **Copie di sicurezza:** anche a cavallo tra un anno e l'altro vengono sostituite dopo 8 settimane.
+- **Tutorial:** tutti gli argomenti restano nella pagina, quindi la ricerca del browser li trova.
+- **Video:** quelli che apparivano bianchi prima della riproduzione hanno ora un'immagine di copertina.
 
 ## 3.104.0 — 2026-12-04
 

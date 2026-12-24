@@ -34,6 +34,7 @@ const CRIAR: readonly {
   nota?: string;
 }[] = [
   { id: "rifas", para: "/criar", chave: "web_menu_rifas", icone: "bilhete" },
+  { id: "cartela", para: "/cartela-de-rifa", chave: "web_cartela_titulo", icone: "grelha" },
   { id: "etiquetas", para: "/precario", chave: "web_etiquetas_titulo", nota: "web_menu_no_precario" },
   { id: "vales", para: "/precario", chave: "web_vales_titulo", nota: "web_menu_no_precario" },
   { id: "precario", para: "/precario", chave: "web_precario", icone: "lista" },
@@ -198,7 +199,8 @@ const estaEmCriar = (caminho: string) =>
   caminho === "/criar" ||
   caminho === "/precario" ||
   caminho === "/calendario-de-atividades" ||
-  caminho === "/cartaz";
+  caminho === "/cartaz" ||
+  caminho === "/cartela-de-rifa";
 
 function ItensDeFerramentas({
   caminho,

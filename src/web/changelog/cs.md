@@ -41,6 +41,13 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Kolik losů se vejde na list A4:** průvodce o počtu losů má tabulku s několika velikostmi.
 - **Canva a Word:** časté dotazy vysvětlují, jak očíslovat losy vytvořené v těchto programech.
 - **Editor v telefonu:** seznam umožní vybrat libovolný prvek losu, aniž byste se na něj museli trefit prstem v návrhu.
+- **Menší losy:** v galerii vyberte 5, 8 nebo 10 losů na list A4 a hned uvidíte, kolik listů spotřebujete.
+- **Cena a povolení na losu:** dvě nepovinná pole u návrhů z galerie. Číslo povolení se tiskne malým písmem.
+- **Kolik vyberete:** napište cenu jednoho losu a uvidíte součet, pokud prodáte všechny.
+- **Začněte návrhem:** na úvodní stránce klepněte na návrh a generátor se otevře s už vybraným návrhem.
+- **Identifikátor tomboly v QR kódu:** odliší vaši tombolu od jiných se stejným názvem. Uschovejte si ho, abyste mohli stejnou tombolu vytisknout znovu.
+- **Citování komentáře:** při psaní komentáře nám můžete dovolit ho citovat. Je to nepovinné a ve výchozím stavu vypnuté.
+- **Vzory losů k vytištění:** nová stránka s 25 návrhy podle příležitosti; každý otevře generátor s už vybraným návrhem.
 
 ### Vylepšeno
 - **Tutoriál a Nápověda sloučeny** do jedné sekce.
@@ -53,7 +60,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Podrobnější úvodní stránka**: landing ("/") získává sekci „jak to funguje“ ve 3 krocích, přednosti (ověřitelné losování, série a barvy, 22 jazyků, bez účtu a vodoznaku), případy použití propojené se skutečnými průvodci (školy, spolky, kluby, hasiči, oslavy, kostely) a shrnutí častých dotazů, před závěrečnou výzvou k vytvoření tomboly.
 - **Úvodní stránka s obrázky**: očíslovaný list, pohled na nástroj v každém kroku a návrhy z galerie; kratší texty, správně uvedený limit 30 000 čísel a dobře viditelné tlačítko na konci. Obrázky se zobrazují ve zvoleném jazyce (i ukázkové losy a obrázek viditelný při sdílení odkazu) a přibylo místo pro sdílení na sociálních sítích a zanechání komentáře.
 - **Bez Microsoft Clarity**: web už nepoužívá tento nástroj pro analýzu návštěv, který ukládal cookies třetích stran.
-- **Zárodek losování**: průvodci, nápověda a časté dotazy nyní doporučují veřejnou náhodu drand místo loterie.
+- **Veřejný kód losování**: průvodci, nápověda a časté dotazy nyní doporučují veřejnou náhodu drand místo loterie.
 - **Stránky se zobrazí rychleji:** záhlaví je vidět do vteřiny i na pomalé síti a stránky při načítání už neposkakují.
 - **Nainstalovaná aplikace:** otevře rovnou generátor ve zvoleném jazyce a funguje bez sítě hned po první návštěvě.
 - **Nabídka „Vytvořit“ viditelná na noteboocích:** v záhlaví je místo jazyka glóbus s kódem.
@@ -68,6 +75,15 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Sdílení:** tlačítko v záhlaví pošle stránku, na které jste, a odkazy se otevřou ve vašem jazyce.
 - **Průvodci propojení s nástroji:** kroky vedou k losování, do editoru, ke kalkulačce a na další stránky.
 - **Povolení v Portugalsku:** časté dotazy uvádějí, že se o něj žádá na obecním úřadě (câmara municipal), s odkazem na předpis.
+- **Chyby u pole:** v části „Vytvořit“ se vysvětlení zobrazí pod tím, co je třeba opravit, a „Vytvořit PDF“ bez názvu vás zavede přímo k poli.
+- **Výsledek na očích:** průběh a hotové soubory jsou hned pod „Vytvořit PDF“ a obrazovka vás k nim posune.
+- **Tisk ve správné velikosti:** při stahování připomínáme, abyste zvolili „Skutečná velikost“ nebo 100 %.
+- **Objednávkový list pro tiskárnu:** uvádí, že číslování už je v PDF, a má místo pro perforaci a bločky.
+- **Zásady ochrany osobních údajů:** říkají, jak dlouho se co uchovává, co zůstává v záložních kopiích a kdy se losování připojuje k externí službě.
+- **Chyby ve vašem prohlížeči:** web se dozví, že stránka selhala, jen ze tří kódů, bez čehokoli, co by vás identifikovalo.
+- **Vysvětlené losování:** stránka říká, jak losovat, proč lze výsledek ověřit a jak vynechat neprodané losy.
+- **Propojené nástroje:** z ceníku, plakátu, kalendáře a kalkulačky se dostanete do generátoru a kalkulačka s sebou přenese počet losů.
+- **Lišta prohlížeče:** v telefonu převezme barvu zvoleného motivu.
 
 ### Opraveno
 - **Losy z galerie ve zvoleném jazyce**: „Č.“, „Jméno:“, „Tel.:“ a ukázkový text byly vždy v portugalštině. Písmena „Đ“, „Ď“ a „ď“ se už netisknou jako čtvereček. Jazyku se přizpůsobují i náhledy ve výběru návrhů.
@@ -94,6 +110,13 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Editor v jiných jazycích:** výchozí šablona se zobrazí v jazyce webu.
 - **Vyřešený příklad:** průvodce uvádí, že případ je smyšlený, a výpočty sedí.
 - **Podpůrné stránky:** seznam změn sbaluje starší verze, „Kontakt“ vždy uvádí funkční cestu a „Stránka nenalezena“ vede na úvodní stránku a k průvodcům.
+- **Číslo mezi jinými slovy:** pokud je ukázkové číslo ve stejném textovém poli jako jiná slova, zůstanou na místě a číslo se už netiskne přes ně.
+- **Číslice u hotového návrhu:** kdo používá galerii, už je nevidí jako povinné.
+- **Texty s „0001“:** galerie vysvětlí, co změnit, když se text plete s číslem losu.
+- **Objednávkový list pro tiskárnu:** už neuvádí „pouze černobíle“, když jsou losy barevné, a je čitelný v ruštině, řečtině, čínštině, japonštině a korejštině.
+- **Záložní kopie:** i na přelomu roku se nahrazují po 8 týdnech.
+- **Výukový průvodce:** všechna témata zůstávají na stránce, takže je vyhledávání v prohlížeči najde.
+- **Videa:** ta, která byla před spuštěním bílá, mají nyní úvodní obrázek.
 
 ## 3.104.0 — 2026-12-04
 

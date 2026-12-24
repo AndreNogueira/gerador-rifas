@@ -41,6 +41,13 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Một tờ A4 chứa được bao nhiêu vé:** hướng dẫn về số lượng vé có bảng nhiều kích thước.
 - **Canva và Word:** mục câu hỏi thường gặp giải thích cách đánh số vé làm bằng các chương trình này.
 - **Trình chỉnh sửa trên điện thoại:** một danh sách cho chọn bất kỳ thành phần nào của vé, không cần chạm trúng bằng ngón tay trên hình.
+- **Vé nhỏ hơn:** trong thư viện thiết kế, chọn 5, 8 hoặc 10 vé trên một tờ A4 và thấy ngay sẽ tốn bao nhiêu tờ.
+- **Giá và giấy phép trên vé:** hai ô không bắt buộc trong các thiết kế của thư viện. Số giấy phép được in bằng chữ nhỏ.
+- **Sẽ quyên được bao nhiêu:** nhập giá mỗi vé và xem phép tính, nếu bán hết.
+- **Bắt đầu từ một thiết kế:** ở trang chủ, chạm vào một thiết kế để mở trình tạo với thiết kế đó đã được chọn.
+- **Mã nhận dạng của đợt bốc thăm trong mã QR:** phân biệt đợt của bạn với các đợt khác trùng tên. Hãy giữ lại để in lại đúng đợt đó.
+- **Trích dẫn bình luận:** khi bình luận, bạn có thể cho phép chúng tôi trích dẫn. Đây là tùy chọn và mặc định tắt.
+- **Mẫu vé số bốc thăm để in:** trang mới với 25 thiết kế xếp theo dịp; mỗi thiết kế mở trình tạo với thiết kế đó đã được chọn.
 
 ### Đã cải thiện
 - **Hướng dẫn và Trợ giúp hợp nhất** thành một mục.
@@ -53,7 +60,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Trang chủ đầy đủ hơn**: trang landing ("/") có thêm phần "cách hoạt động" gồm 3 bước, các điểm nổi bật (quay số có thể kiểm chứng, dãy số và màu sắc, 22 ngôn ngữ, không cần tài khoản hay watermark), các trường hợp sử dụng liên kết với hướng dẫn thực tế (trường học, hội đoàn, câu lạc bộ, lính cứu hỏa, tiệc, nhà thờ) và tóm tắt các câu hỏi thường gặp, trước lời mời cuối cùng để tạo vé số.
 - **Trang chủ có hình ảnh**: tờ vé đã đánh số, hình công cụ ở từng bước và các thiết kế trong thư viện; nội dung ngắn hơn, giới hạn 30.000 số được nêu đúng và nút cuối trang dễ thấy. Hình ảnh hiển thị theo ngôn ngữ đã chọn (kể cả vé mẫu và hình hiện ra khi chia sẻ liên kết), và có chỗ để chia sẻ lên mạng xã hội và để lại bình luận.
 - **Không còn Microsoft Clarity**: trang không còn dùng công cụ phân tích lượt truy cập này, vốn lưu cookie của bên thứ ba.
-- **Hạt giống bốc thăm**: hướng dẫn, trợ giúp và câu hỏi thường gặp nay khuyên dùng tính ngẫu nhiên công khai của drand thay cho xổ số.
+- **Mã bốc thăm công khai**: hướng dẫn, trợ giúp và câu hỏi thường gặp nay khuyên dùng tính ngẫu nhiên công khai của drand thay cho xổ số.
 - **Trang hiện nhanh hơn:** phần đầu trang hiện trong chưa đầy một giây, kể cả khi mạng chậm, và trang không còn nhảy khi đang tải.
 - **Ứng dụng đã cài:** mở thẳng trình tạo bằng ngôn ngữ đã chọn và chạy không cần mạng ngay sau lần truy cập đầu.
 - **Menu "Tạo" hiện rõ trên laptop:** ở đầu trang, ngôn ngữ thành biểu tượng quả địa cầu kèm mã.
@@ -68,6 +75,15 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Chia sẻ:** nút ở đầu trang gửi trang bạn đang xem, và liên kết mở bằng ngôn ngữ của bạn.
 - **Hướng dẫn liên kết với công cụ:** các bước dẫn đến trang bốc thăm, trình chỉnh sửa, máy tính và các trang khác.
 - **Giấy phép tại Bồ Đào Nha:** mục câu hỏi thường gặp cho biết phải xin chính quyền thành phố (câmara municipal), kèm liên kết đến văn bản quy định.
+- **Lỗi ngay cạnh ô nhập:** trong "Tạo", lời giải thích hiện bên dưới chỗ cần sửa, và bấm "Tạo PDF" khi chưa có tên sẽ đưa thẳng đến ô đó.
+- **Kết quả ngay trước mắt:** tiến trình và các tệp đã xong nằm ngay dưới "Tạo PDF", và màn hình đưa bạn đến đó.
+- **In đúng kích thước:** khi tải xuống, chúng tôi nhắc bạn chọn “Kích thước thực” hoặc 100%.
+- **Phiếu đặt hàng cho nhà in:** ghi rõ số thứ tự đã có sẵn trong PDF và có chỗ cho đường răng cưa và cuốn vé.
+- **Chính sách quyền riêng tư:** cho biết mỗi thứ được lưu bao lâu, những gì còn trong bản sao lưu và khi nào việc bốc thăm kết nối đến dịch vụ bên ngoài.
+- **Lỗi trên trình duyệt của bạn:** trang web chỉ biết một trang bị lỗi qua ba mã, không có gì nhận dạng bạn.
+- **Giải thích việc bốc thăm:** trang cho biết cách bốc thăm, vì sao kết quả có thể kiểm tra được và cách loại ra những vé chưa bán.
+- **Công cụ liên kết với nhau:** từ bảng giá, áp phích, lịch và máy tính đều đến được trình tạo, và máy tính mang theo số lượng vé.
+- **Thanh trình duyệt:** trên điện thoại, thanh này lấy màu của chủ đề đã chọn.
 
 ### Đã sửa
 - **Vé trong thư viện theo ngôn ngữ đã chọn**: "Số", "Tên:", "ĐT:" và văn bản mẫu trước đây luôn bằng tiếng Bồ Đào Nha. Các chữ "Đ", "Ď" và "ď" không còn in thành ô vuông. Hình thu nhỏ trong phần chọn mẫu cũng thay đổi theo ngôn ngữ.
@@ -94,6 +110,13 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Trình chỉnh sửa bằng ngôn ngữ khác:** mẫu ban đầu hiện bằng ngôn ngữ của trang web.
 - **Ví dụ đã giải:** hướng dẫn nói rõ trường hợp là giả định và các phép tính đúng.
 - **Các trang hỗ trợ:** nhật ký thay đổi thu gọn các phiên bản cũ, “Liên hệ” luôn chỉ ra một cách dùng được, và “Không tìm thấy trang” dẫn về trang chủ và các hướng dẫn.
+- **Số nằm giữa các chữ khác:** nếu số mẫu nằm cùng hộp văn bản với các chữ khác, các chữ đó giữ nguyên chỗ và số không còn in đè lên.
+- **Tệp chữ số khi dùng thiết kế có sẵn:** người dùng thư viện không còn thấy mục này là bắt buộc.
+- **Văn bản có "0001":** thư viện giải thích cần sửa gì khi một đoạn chữ dễ lẫn với số vé.
+- **Phiếu đặt hàng cho nhà in:** không còn ghi "chỉ đen trắng" khi vé in màu, và đọc được bằng tiếng Nga, Hy Lạp, Trung, Nhật và Hàn.
+- **Bản sao lưu:** khi sang năm mới cũng được thay sau 8 tuần.
+- **Hướng dẫn:** mọi chủ đề đều nằm trên trang, nên tính năng tìm kiếm của trình duyệt tìm được.
+- **Video:** những video trắng xóa trước khi phát nay đã có ảnh bìa.
 
 ## 3.104.0 — 2026-12-04
 

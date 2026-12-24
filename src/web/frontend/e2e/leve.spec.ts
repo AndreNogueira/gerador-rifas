@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 // O site fica leve para quem só gera rifas: o painel do dono, o editor, o preçário, o sorteio e a própria ferramenta ("/criar", desde a issue #225) são ficheiros à parte (`src/preguicoso.ts`) que só se pedem quando se abre a página.
 const PARTES =
-  /\/assets\/(Admin|Editor|Precario|Sorteio|Calculadora|CalendarioAtividades|Modelos|Gerador)-[^/]+\.js/;
+  /\/assets\/(Admin|Editor|Precario|Sorteio|Calculadora|CalendarioAtividades|Cartela|Modelos|Gerador)-[^/]+\.js/;
 
 function partesPedidas(page: import("@playwright/test").Page): string[] {
   const nomes: string[] = [];
@@ -69,6 +69,14 @@ test("o calendário de atividades descarrega só o seu ficheiro", async ({ page 
   await expect(page.getByTestId("calendario-mais-atividade")).toBeVisible(); // só existe na página desenhada (sem esperar pelo motor: projeto «visual»)
   await page.waitForLoadState("networkidle");
   expect(pedidas).toEqual(["CalendarioAtividades"]);
+});
+
+test("a cartela de 100 números descarrega só o seu ficheiro", async ({ page }) => {
+  const pedidas = partesPedidas(page);
+  await page.goto("/cartela-de-rifa");
+  await expect(page.getByTestId("cartela-titulo")).toBeVisible(); // só existe na página desenhada
+  await page.waitForLoadState("networkidle");
+  expect(pedidas).toEqual(["Cartela"]);
 });
 
 test("os modelos de rifa descarregam só o seu ficheiro (e o da galeria, que partilham com o gerador)", async ({

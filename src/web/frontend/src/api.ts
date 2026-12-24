@@ -224,6 +224,15 @@ export interface PedidoCalendario {
   domingo_primeiro: boolean;
 }
 
+/** O corpo de `POST /api/cartela/{previa.png,pdf}` (`core/cartela.py`): nada se guarda, os textos só entram na folha que se desenha. */
+export interface PedidoCartela {
+  titulo: string;
+  premio: string;
+  preco: string;
+  data: string;
+  inicio: 0 | 1;
+}
+
 /** O catálogo do cartaz (`GET /api/cartaz/catalogo`): os desenhos (e as suas três cores), os formatos, os lugares do logótipo e os limites de cada campo. */
 export interface CartazCatalogo {
   desenhos: { id: string; nome: string; cores: string[] }[];
@@ -696,6 +705,9 @@ export const api = {
     pedir<Blob>("POST", "/api/cartao-vencedor.pdf", { json: p, bruto: true }),
   calendarioPdf: (p: PedidoCalendario) =>
     pedir<Blob>("POST", "/api/calendario/pdf", { json: p, bruto: true }),
+  cartelaPrevia: (p: PedidoCartela, sinal?: AbortSignal) =>
+    pedir<Blob>("POST", "/api/cartela/previa.png", { json: p, bruto: true, sinal }),
+  cartelaPdf: (p: PedidoCartela) => pedir<Blob>("POST", "/api/cartela/pdf", { json: p, bruto: true }),
   cartazCatalogo: () => pedir<CartazCatalogo>("GET", "/api/cartaz/catalogo"),
   cartazPrevia: (p: PedidoCartaz, sinal?: AbortSignal) =>
     pedir<Blob>("POST", "/api/cartaz/previa.png", { json: p, bruto: true, sinal }),

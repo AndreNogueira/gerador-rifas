@@ -54,6 +54,7 @@ describe("as ferramentas ligam ao gerador (#281)", () => {
       "/precario",
       "/cartaz",
       "/calendario-de-atividades",
+      "/cartela-de-rifa",
       "/calculadora-de-rifa",
       "/sorteio",
     ]);
