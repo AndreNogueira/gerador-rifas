@@ -363,14 +363,17 @@ describe("página do sorteio (M7)", () => {
     abrir("/sorteio?de=1&ate=100&n=1&s=abc");
     await screen.findByTestId("sorteio-resultado");
     await userEvent.type(await screen.findByTestId("cartao-evento"), "Festa da Escola");
+    await userEvent.type(t("cartao-identificador"), "K7QM-2XWP");
     await userEvent.click(t("sorteio-cartao-descarregar"));
     await waitFor(() =>
       expect(servidor.pedidos.some((p) => p.url === "/api/cartao-vencedor.pdf")).toBe(true),
     );
     const pedido = servidor.pedidos.find((p) => p.url === "/api/cartao-vencedor.pdf")?.corpo as {
       evento: string;
+      identificador: string;
     };
     expect(pedido.evento).toBe("Festa da Escola");
+    expect(pedido.identificador).toBe("K7QM-2XWP");
   });
 
   it("B11.4: um erro do servidor aparece junto ao botão de descarregar", async () => {

@@ -121,6 +121,15 @@ def test_os_erros_dizem_o_passo_seguinte():
         assert len(re.findall(r"[.。।]", textos["err_guardado_codigo_invalido"])) >= 2, lg       # duas frases: o problema e o que fazer
 
 
+def test_o_tutorial_da_galeria_diz_os_alfabetos_que_as_letras_aceitam():
+    # #409: os desenhos aceitam grego, cirílico, chinês, japonês e coreano (`core/letras.py`), não só o latino
+    grego = {"pt": "grego", "en": "Greek", "es": "griego", "fr": "grec", "de": "griechische", "it": "greco", "nl": "Griekse", "pl": "grecki", "sv": "grekiska",
+             "cs": "řečtinu", "ro": "grec", "el": "ελληνικό", "ru": "греческий", "tr": "Yunan", "zh": "希腊", "ja": "ギリシャ", "ko": "그리스", "hi": "ग्रीक",
+             "ca": "grec", "uk": "грецьку", "id": "Yunani", "vi": "Hy Lạp"}
+    for lg, palavra in grego.items():
+        assert palavra in i18n.traduzir("tut_f_galeria_b", lg, onde=""), lg
+
+
 def test_detetar_devolve_uma_lingua_suportada():
     # a parte do Windows (kernel32) nao se testa; so se garante que o resultado e sempre uma lingua valida
     assert i18n.detetar() in i18n.LINGUAS

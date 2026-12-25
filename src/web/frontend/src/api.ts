@@ -441,6 +441,7 @@ export interface PedidoCartaoVencedor {
   numero: string;
   desenho?: string;
   evento?: string;
+  identificador?: string;
 }
 export interface ComentarioPublico {
   id: string;

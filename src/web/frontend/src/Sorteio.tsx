@@ -112,6 +112,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
   // B11.4: o cartao do vencedor (premio + numero sorteado + QR opcional), pedido ao servidor so quando se carrega em descarregar
   const [premio, setPremio] = useState("");
   const [evento, setEvento] = useState("");
+  const [identificador, setIdentificador] = useState("");
   const [desenhoCartao, setDesenhoCartao] = useState<string>(DESENHOS[0].id);
   const [numeroEscolhido, setNumeroEscolhido] = useState<number | null>(null);
   const [erroCartao, setErroCartao] = useState("");
@@ -246,6 +247,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
         numero: String(numeroEscolhido),
         desenho: desenhoCartao,
         evento,
+        identificador,
       });
       guardarBlob(blob, "cartao-vencedor.pdf");
     } catch (x) {
@@ -494,6 +496,20 @@ export function Sorteio({ qr }: { qr: boolean }) {
                   </label>
                 )}
                 {qr && <p className="suave dica">{t("web_cartao_evento_dica")}</p>}
+                {qr && (
+                  <label>
+                    {t("web_qr_id")}
+                    <input
+                      value={identificador}
+                      onChange={(e) => setIdentificador(e.target.value)}
+                      maxLength={20}
+                      autoComplete="off"
+                      autoCapitalize="characters"
+                      spellCheck={false}
+                      data-testid="cartao-identificador"
+                    />
+                  </label>
+                )}
                 <SeletorDesenho
                   opcoes={DESENHOS}
                   valor={desenhoCartao}
