@@ -63,7 +63,7 @@ ARTIGOS = {
             ]},
             {"titulo": "O número e o talão", "paragrafos": [
                 "Há uma regra que não convém esquecer. O número 0001 aparece uma vez, ou duas se tiver talão. Com talão, a mesma numeração sai nos dois lados: um fica com quem vende e o outro vai com quem compra. No dia do sorteio é isso que resolve as dúvidas.",
-                "Os outros textos não podem ter sequências como 0123, porque o gerador confundia-as com o número do bilhete. Uma data ou um número de telefone escritos normalmente não costumam ser problema; se o editor recusar um texto, separe os algarismos com espaços.",
+                "Os outros textos não podem ter sequências como 0123, porque o gerador confundia-as com o número do bilhete. As datas não são problema. Num telefone, um grupo solto que comece por zero, como o 000 de «912 000 123», é recusado: escreva o número sem espaços.",
             ]},
             {"titulo": "Arrumar as peças", "paragrafos": [
                 "Arraste cada elemento para o sítio. Se algo ficou escondido atrás de um retângulo, use {t:web_editor_frente}. Para repetir uma linha de prémio, use {t:web_editor_duplicar} e mude só o texto. Se se enganar, há {t:web_editor_desfazer} e {t:web_editor_refazer}. Também pode escolher a cor do fundo, rodar um texto 90 graus (útil no talão) e mudar o tamanho do bilhete.",

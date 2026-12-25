@@ -63,7 +63,7 @@ ARTIGOS = {
             ]},
             {"titulo": "The number and the stub", "paragrafos": [
                 "One rule matters here. The number 0001 appears once, or twice if the ticket has a stub. With a stub, the same number is printed on both sides: one stays with the seller and the other goes to the buyer. On draw day this is what settles questions.",
-                "Your other text must not contain runs such as 0123, because the generator would mistake them for the ticket number. Ordinary dates and phone numbers are usually fine; if the editor rejects a line, space the digits out.",
+                "Your other text must not contain runs such as 0123, because the generator would mistake them for the ticket number. Dates are fine. In a phone number, a separate group starting with zero, such as the 000 in “912 000 123”, is rejected: type the number without spaces.",
             ]},
             {"titulo": "Arranging the pieces", "paragrafos": [
                 "Drag each element into place. If something is hidden behind a rectangle, use {t:web_editor_frente}. To repeat a prize line, press {t:web_editor_duplicar} and change only the words. If you slip, there are {t:web_editor_desfazer} and {t:web_editor_refazer}. You can also choose the background colour, turn text by 90 degrees, which helps on a narrow stub, and change the ticket size.",

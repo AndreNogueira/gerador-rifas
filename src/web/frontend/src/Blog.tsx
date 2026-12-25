@@ -35,7 +35,7 @@ export function Blog({ nome }: { nome: string }) {
           <>
             <p className="texto-longo">{artigo.resumo}</p>
             {artigo.seccoes.map((s) => (
-              <section key={s.titulo}>
+              <section key={s.titulo} className="guia-seccao">
                 <h2>{s.titulo}</h2>
                 {s.paragrafos.map((p) => (
                   <p key={p} className="texto-longo">

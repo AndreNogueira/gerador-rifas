@@ -478,6 +478,10 @@
 
 // os guias «como fazer» (`Guia.tsx`): passos numerados e dicas, no mesmo cartão das páginas de texto
 .guia {
+  .guia-seccao {
+    display: grid;
+    gap: 10px;
+  }
   .guia-passos {
     display: grid;
     gap: 14px;
