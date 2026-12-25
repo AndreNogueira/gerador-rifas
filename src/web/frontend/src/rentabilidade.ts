@@ -83,7 +83,14 @@ export function lerDinheiro(v: string, lingua = "pt"): number | null {
   return n <= MAX_CENTIMOS ? n : null;
 }
 
-const MAX_CENTIMOS = 999_999_999; // o teto de `core/moeda.py::MAX_VALOR` (milésimos), em cêntimos
+const MAX_CENTIMOS = 999_999_999_900; // custos e totais: em dongs ou rupias, dezenas de milhões são valores normais
+const MAX_PRECO = 999_999_999; // o de um bilhete: o teto de `core/moeda.py::MAX_VALOR` (milésimos), em cêntimos
+
+/** O preço de um bilhete: como `lerDinheiro`, com o teto que o servidor aceita. */
+export function lerPreco(v: string, lingua = "pt"): number | null {
+  const n = lerDinheiro(v, lingua);
+  return n !== null && n <= MAX_PRECO ? n : null;
+}
 
 /** Uma quantidade (bilhetes, percentagem): não tem decimais, por isso qualquer separador de milhares sai. Vazio -> 0. */
 export function lerInteiro(v: string): number | null {
@@ -98,7 +105,7 @@ export function camposIlegiveis(c: CamposCalculadora, lingua = "pt"): (keyof Cam
   return (Object.keys(c) as (keyof CamposCalculadora)[]).filter((k) => {
     if (k === "nBilhetes") return lerInteiro(c[k]) === null;
     if (k === "percentagem") return lerPercentagem(c[k]) === null;
-    return lerDinheiro(c[k], lingua) === null;
+    return (k === "precoBilhete" ? lerPreco : lerDinheiro)(c[k], lingua) === null;
   });
 }
 

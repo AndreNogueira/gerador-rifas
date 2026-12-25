@@ -12,6 +12,7 @@ import {
   lerDinheiro,
   lerInteiro,
   lerPercentagem,
+  lerPreco,
   MOEDAS,
   moedaPadrao,
 } from "./rentabilidade";
@@ -25,7 +26,7 @@ function nomeMoeda(codigo: string, lingua: string): string {
   }
 }
 
-type Tipo = "dinheiro" | "inteiro" | "percentagem";
+type Tipo = "dinheiro" | "preco" | "inteiro" | "percentagem";
 
 /**
  * Um campo de número. Por baixo diz o que se leu quando o escrito não são só algarismos («1.500» → «1500,00 €»), ou que não se
@@ -50,13 +51,13 @@ function Campo({
 }) {
   const { t } = useI18n();
   const id = useId();
-  const lido =
-    tipo === "dinheiro"
-      ? lerDinheiro(valor, lingua)
-      : tipo === "inteiro"
-        ? lerInteiro(valor)
-        : lerPercentagem(valor);
-  const exemplo = tipo === "dinheiro" ? formatar(150_050) : tipo === "inteiro" ? "2000" : "80";
+  const eDinheiro = tipo === "dinheiro" || tipo === "preco";
+  const lido = eDinheiro
+    ? (tipo === "preco" ? lerPreco : lerDinheiro)(valor, lingua)
+    : tipo === "inteiro"
+      ? lerInteiro(valor)
+      : lerPercentagem(valor);
+  const exemplo = eDinheiro ? formatar(150_050) : tipo === "inteiro" ? "2000" : "80";
   const mostrar = lido !== null && !/^\s*\d*\s*$/.test(valor);
   return (
     <div className="campo">
@@ -65,7 +66,7 @@ function Campo({
         <input
           value={valor}
           onChange={(e) => aoMudar(e.target.value)}
-          inputMode={tipo === "dinheiro" ? "decimal" : "numeric"}
+          inputMode={eDinheiro ? "decimal" : "numeric"}
           aria-invalid={lido === null}
           aria-describedby={id}
           data-testid={testid}
@@ -79,7 +80,7 @@ function Campo({
         ) : (
           mostrar && (
             <span className="suave" data-testid={`${testid}-lido`}>
-              = {tipo === "dinheiro" ? formatar(lido) : tipo === "percentagem" ? `${lido} %` : lido}
+              = {eDinheiro ? formatar(lido) : tipo === "percentagem" ? `${lido} %` : lido}
             </span>
           )
         )}
@@ -117,7 +118,7 @@ export function Calculadora({ maximo }: { maximo: number }) {
     centavos(entregue, lingua),
   );
   const recIlegivel =
-    lerDinheiro(precoBilhete, lingua) === null ||
+    lerPreco(precoBilhete, lingua) === null ||
     lerInteiro(vendidos) === null ||
     lerDinheiro(entregue, lingua) === null;
   const campo = { lingua, formatar };
@@ -167,7 +168,7 @@ export function Calculadora({ maximo }: { maximo: number }) {
             rotulo={t("web_calc_preco_bilhete")}
             valor={c.precoBilhete}
             aoMudar={(v) => mudar("precoBilhete", v)}
-            tipo="dinheiro"
+            tipo="preco"
             testid="calc-preco-bilhete"
             {...campo}
           />
@@ -260,7 +261,7 @@ export function Calculadora({ maximo }: { maximo: number }) {
             rotulo={t("web_calc_preco_bilhete")}
             valor={precoBilhete}
             aoMudar={setPrecoBilhete}
-            tipo="dinheiro"
+            tipo="preco"
             testid="reconciliar-preco-bilhete"
             {...campo}
           />
