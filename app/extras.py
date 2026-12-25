@@ -20,7 +20,7 @@ from PIL import Image
 
 import ambiente          # noqa: F401  (poe ..\src no sys.path)
 import core
-from core import calendario_atividades, cartaz, cartela, editor, editor_modelo, etiquetas, galeria, i18n, marca, moeda, precario, precario_catalogo, sorteio, vales
+from core import calendario_atividades, cartaz, cartela, editor, editor_modelo, etiquetas, galeria, guardados, guardados_armazem as armazem, i18n, marca, moeda, precario, precario_catalogo, sorteio, vales
 from core.i18n import t
 from core.tema import hex_para_rgb
 from tema import C, FONTE
@@ -30,11 +30,15 @@ CANTOS = (("se", "↖"), ("sd", "↗"), ("ie", "↙"), ("id", "↘"))
 
 
 class Janela(ctk.CTkToplevel):
-    """Base: janela filha da principal, no mesmo estilo, que fecha com Esc."""
+    """Base: janela filha da principal, no mesmo estilo, que fecha com Esc. As de edição (`EDICAO`) não: o que lá se faz não está em mais lado
+    nenhum, por isso dizem em `estado()` o que têm e, se mudou desde `marcar_guardada()`, perguntam antes de fechar (#446)."""
+
+    EDICAO = False
 
     def __init__(self, app, titulo: str, largura: int, altura: int):
         super().__init__(app)
         self.app = app
+        self._guardado = None
         self.title(titulo)
         self.geometry(f"{largura}x{altura}")
         self.minsize(largura - 80, min(altura, 420))
@@ -42,8 +46,47 @@ class Janela(ctk.CTkToplevel):
         ico = BASE / "assets" / "icon.ico"
         if ico.exists():
             self.after(250, lambda: self._icone(ico))
-        self.bind("<Escape>", lambda e=None: self.destroy())
+        if not self.EDICAO:
+            self.bind("<Escape>", lambda e=None: self.destroy())
+        self.protocol("WM_DELETE_WINDOW", self.fechar)
         self.after(120, self.focus_force)
+
+    def estado(self):
+        """O que a pessoa fez nesta janela, numa forma que se compara com `==` (só as de edição)."""
+        return None
+
+    def marcar_guardada(self) -> None:
+        self._guardado = self.estado()
+
+    def pode_fechar(self) -> bool:
+        """True se não há nada a perder, ou se a pessoa diz que sim."""
+        if self.estado() == self._guardado:
+            return True
+        self.deiconify()
+        self.lift()
+        return messagebox.askyesno(t("app_nome"), t("win_fechar_alterada", nome=self.title()), parent=self, icon="warning", default="no")
+
+    def fechar(self) -> None:
+        """O X da janela."""
+        if self.pode_fechar():
+            self.destroy()
+
+    def _desenhar_png(self, nome: str, destino: str, pdf: bytes) -> None:
+        """Desenha a 1.ª página do `pdf` no worker da app (o PDFium só corre lá, #448) e grava-a em `destino` quando chegar, por `App._ev_imagem`:
+        durante uma geração só no fim dela. Até lá o botão fica desligado."""
+        self.b_imagem.configure(state="disabled")
+        fila = self.app.fila
+        gc.collect()                                     # ver App._analisar: o lixo do Tk apanha-se no fio principal
+
+        def trabalho() -> None:
+            try:
+                fila.put(("imagem", nome, destino, core.png_de_pagina(pdf, 150), None))
+            except Exception as e:                       # noqa: BLE001 - mostra-se na janela
+                fila.put(("imagem", nome, destino, None, e))
+        self.app.pool.submit(trabalho)
+
+    def mudou_o_tema(self) -> None:
+        """A janela principal refez-se com outro modo ou visual; esta fica como está (os widgets do CustomTkinter seguem o claro/escuro sozinhos)."""
 
     def _icone(self, ico: Path) -> None:
         try:
@@ -66,6 +109,14 @@ class Janela(ctk.CTkToplevel):
             ctk.CTkLabel(c, text=titulo, anchor="w", text_color=C["texto"], font=ctk.CTkFont(FONTE, 14, "bold")).pack(
                 fill="x", padx=16, pady=(11, 4))
         return c
+
+
+def _limitar(var, maximo: int) -> None:
+    """A caixa ligada a `var` não aceita mais do que `maximo` letras: o que se vê é o que se desenha e o que se guarda."""
+    def cortar(*_):
+        if len(var.get()) > maximo:
+            var.set(var.get()[:maximo])
+    var.trace_add("write", cortar)
 
 
 # ------------------------------------------------------------------ séries, cor, logótipo e marcas de corte
@@ -154,6 +205,120 @@ class Opcoes(Janela):
                 except Exception:
                     pass
         super().destroy()
+
+
+# ------------------------------------------------------------------ os meus guardados (#266)
+class Guardados(Janela):
+    """«Os meus guardados»: guardar com um nome o que está na janela principal (as opções e os caminhos do modelo e dos algarismos), usar, mudar o nome e
+    apagar. O ficheiro (`guardados.json` na pasta de dados) e os limites são de `core.guardados_armazem`; o que se guarda e se repõe, de
+    `App._guardado_atual` e `App._usar_guardado`."""
+
+    def __init__(self, app):
+        super().__init__(app, t("web_guardados_titulo"), 640, 560)
+        self.pasta = app.pasta_dados
+        self.v_nome, self.v_novo = tk.StringVar(value=app.v_nome.get().strip()[:guardados.MAX_NOME]), tk.StringVar()
+        self.a_renomear = ""                             # o guardado cujo nome se está a mudar
+        for v in (self.v_nome, self.v_novo):
+            _limitar(v, guardados.MAX_NOME)
+        c = self.cartao(t("win_guardar"))
+        self.etiqueta(c, t("web_guardados_pedir_nome"), wraplength=570).pack(fill="x", padx=16)
+        linha = ctk.CTkFrame(c, fg_color="transparent")
+        linha.pack(fill="x", padx=16, pady=(4, 12))
+        app._entrada(linha, self.v_nome).pack(side="left", fill="x", expand=True)
+        app._botao(linha, t("win_guardar"), self.guardar, True, width=150, height=36).pack(side="left", padx=(8, 0))
+        self.l_estado = self.etiqueta(self, "", wraplength=600)
+        self.l_estado.pack(fill="x", padx=18, pady=(8, 0))
+        self.f_lista = ctk.CTkScrollableFrame(self, fg_color="transparent")
+        self.f_lista.pack(fill="both", expand=True, padx=8, pady=(4, 12))
+        self._montar(armazem.ler(self.pasta))
+
+    def _montar(self, lista: list) -> None:
+        self.lista = lista = sorted(lista, key=lambda g: -g.guardado.atualizado_em)
+        for w in self.f_lista.winfo_children():
+            w.destroy()
+        if not lista:
+            self.etiqueta(self.f_lista, t("web_guardados_vazio")).pack(fill="x", padx=8, pady=8)
+        for g in lista:
+            ln = ctk.CTkFrame(self.f_lista, fg_color=C["cartao"], corner_radius=8)
+            ln.pack(fill="x", pady=3)
+            botoes = ctk.CTkFrame(ln, fg_color="transparent")          # primeiro os botões: um nome comprido corta-se, eles não
+            botoes.pack(side="right", padx=8, pady=8)
+            if g.nome == self.a_renomear:
+                e = self.app._entrada(ln, self.v_novo)
+                e.pack(side="left", fill="x", expand=True, padx=(8, 0))
+                e.bind("<Return>", lambda _=None: self.renomear())
+                self.app._botao(botoes, t("win_guardados_renomear"), self.renomear, True, width=110, height=32).pack(side="left")
+                self.app._botao(botoes, t("cancelar"), lambda: self._mudar_nome(""), width=90, height=32).pack(side="left", padx=(6, 0))
+                e.focus_set()
+                continue
+            self.etiqueta(ln, g.nome, suave=False).pack(side="left", fill="x", expand=True, padx=(12, 0))
+            self.app._botao(botoes, t("web_guardados_usar"), lambda g=g: self.usar(g), True, width=80, height=32).pack(side="left")
+            self.app._botao(botoes, t("win_guardados_renomear"), lambda g=g: self._mudar_nome(g.nome), width=110, height=32).pack(side="left", padx=6)
+            self.app._botao(botoes, t("web_guardados_apagar"), lambda g=g: self.apagar(g), width=80, height=32).pack(side="left")
+
+    def _mudar_nome(self, nome: str) -> None:
+        self.a_renomear = nome
+        self.v_novo.set(nome)
+        self._montar(self.lista)
+
+    def _com_nome(self, nome: str):
+        return next((g for g in self.lista if g.nome == nome), None)
+
+    def _substituir(self, nome: str) -> bool:
+        return messagebox.askyesno(t("app_nome"), t("web_guardados_confirmar_substituir", nome=nome), parent=self)
+
+    def _mudar(self, mudar, sai=None) -> bool:
+        """Corre `mudar()`, que devolve a lista nova, e mostra-a; `sai` é o guardado que deixou de existir. False (e o erro na janela) se não se conseguiu."""
+        try:
+            self._montar(mudar())
+        except core.ErroRifas as e:
+            self.l_estado.configure(text=str(e), text_color=C["erro"])
+            return False
+        if sai is not None:
+            usados = {c for g in self.lista for c in (g.template_caminho, g.algarismos_caminho)}
+            armazem.apagar_copias(self.pasta, sai, usados | {self.app.v_template.get(), self.app.v_alg.get()})
+        self.l_estado.configure(text="", text_color=C["suave"])
+        return True
+
+    # -- os botões (também usados pelos testes)
+    def guardar(self) -> bool:
+        nome = self.v_nome.get().strip()
+        antigo = self._com_nome(nome)
+        if antigo is not None and not self._substituir(nome):
+            return False
+
+        def gravar() -> list:
+            guardados.validar_nome(nome)                              # antes de copiar ficheiros para um guardado que não se vai criar
+            return armazem.guardar(self.pasta, self.app._guardado_atual(nome))
+        if not self._mudar(gravar, antigo):
+            return False
+        self.l_estado.configure(text=t("win_guardado", nome=nome), text_color=C["ok"])
+        return True
+
+    def usar(self, g) -> None:
+        if self.app.a_gerar:                                          # como as escolhas da janela principal, que ficam desligadas
+            return
+        self.destroy()
+        self.app._usar_guardado(g)
+
+    def renomear(self) -> bool:
+        antigo, novo = self.a_renomear, self.v_novo.get().strip()
+        outro = self._com_nome(novo) if novo != antigo else None
+        if outro is not None and not self._substituir(novo):
+            return False
+
+        def mudar() -> list:
+            if outro is not None:
+                armazem.apagar(self.pasta, novo)
+            lista = armazem.renomear(self.pasta, antigo, novo)
+            self.a_renomear = ""
+            return lista
+        return self._mudar(mudar, outro)
+
+    def apagar(self, g) -> bool:
+        if not messagebox.askyesno(t("app_nome"), t("web_guardados_confirmar_apagar", nome=g.nome), parent=self, icon="warning", default="no"):
+            return False
+        return self._mudar(lambda: armazem.apagar(self.pasta, g.nome), g)
 
 
 # ------------------------------------------------------------------ galeria de templates
@@ -368,6 +533,7 @@ class EditorTemplates(Janela):
     janelas); o que se vê é o PDF a sério (letra Vera) desenhado no worker da app e mostrado como imagem, e por cima desenham-se só a seleção e a pega.
     Arrastar mostra uma caixa tracejada e a imagem refaz-se ao largar."""
 
+    EDICAO = True
     MARGEM = 10
 
     def __init__(self, app):
@@ -415,7 +581,15 @@ class EditorTemplates(Janela):
             self.bind(seq, lambda e, f=f: None if isinstance(self.focus_get(), tk.Entry) else f())
         self._inspetor()
         self._estado_botoes()
+        self.marcar_guardada()
         self.after(60, self._ajustar)
+
+    def estado(self) -> dict:
+        return self.m.para_dict()
+
+    def mudou_o_tema(self) -> None:
+        self.tela.configure(bg=self._cor("visor"))
+        self._pintar_selecao()
 
     def _cor(self, chave: str) -> str:
         """Uma cor da paleta para o `tk.Canvas`, que (ao contrário dos widgets do CustomTkinter) não aceita o par «claro escuro»."""
@@ -771,6 +945,8 @@ class Precario(Janela):
     moeda (a do país da língua ou uma inventada) e aspeto, com a pré-visualização desenhada no worker da app (o PDFium só corre lá; chega por `App._ev_precario`) e «Guardar PDF»,
     «Guardar imagem» e o ficheiro `.precario` (só os campos). Diferença para o site: a moeda escolhe-se numa lista de moedas (o Tk não tem os nomes dos países)."""
 
+    EDICAO = True
+
     def __init__(self, app):
         super().__init__(app, t("web_precario"), 1120, 760)
         self.lingua = i18n.atual()
@@ -802,6 +978,9 @@ class Precario(Janela):
         self.v_inv_nome, self.v_inv_casas = tk.StringVar(), tk.StringVar(value="0")
         self.v_formato, self.v_orientacao, self.v_colunas = tk.StringVar(value="A4"), tk.StringVar(), tk.StringVar()
         self.v_desenho, self.v_ocasiao = tk.StringVar(value="quermesse"), tk.StringVar()
+        for v, maximo in ((self.v_titulo, precario.MAX_TITULO), (self.v_subtitulo, precario.MAX_SUBTITULO), (self.v_rodape, precario.MAX_RODAPE),
+                          (self.v_rotulo1, precario.MAX_ROTULO), (self.v_rotulo2, precario.MAX_ROTULO)):
+            _limitar(v, maximo)
         self._orientacoes = {"vertical": t("web_precario_vertical"), "horizontal": t("web_precario_horizontal")}
         self._colunas = {0: t("web_precario_auto"), 1: "1", 2: "2", 3: "3"}
         self._formatos = {f: (t("web_precario_cartoes") if f == precario.CARTOES else f) for f in precario.FORMATOS}
@@ -910,7 +1089,8 @@ class Precario(Janela):
         self._atualizar_cores()
         self.b_pdf = app._botao(esq, t("win_precario_pdf"), self._guardar_pdf, True, icone="gerar", height=40)
         self.b_pdf.pack(fill="x", pady=(8, 4))
-        app._botao(esq, t("win_precario_imagem"), self._guardar_imagem, height=34).pack(fill="x", pady=2)
+        self.b_imagem = app._botao(esq, t("win_precario_imagem"), self._guardar_imagem, height=34)
+        self.b_imagem.pack(fill="x", pady=2)
         app._botao(esq, t("web_vales_titulo") + "…", self._vales, height=34).pack(fill="x", pady=2)
         app._botao(esq, t("web_etiquetas_titulo") + "…", self._etiquetas, height=34).pack(fill="x", pady=2)
         app._botao(esq, t("win_precario_guardar"), self._guardar_ficheiro, height=34).pack(fill="x", pady=2)
@@ -925,7 +1105,16 @@ class Precario(Janela):
         inicial = self.sugerida or (self.ocasioes[0] if self.ocasioes else None)
         if inicial is not None:
             self._escolher_ocasiao(self._nome_ocasiao(inicial))
+        self.marcar_guardada()
         self._agendar(0)
+
+    def estado(self) -> tuple:
+        def preco(precos, ln):
+            return precos[ln["chave"]].get() if ln["chave"] in precos else ""
+        campos = (self.v_titulo, self.v_subtitulo, self.v_rodape, self.v_desenho, self.v_formato, self.v_orientacao, self.v_colunas, self.v_imagens, self.v_moeda,
+                  self.v_inventada, self.v_inv_nome, self.v_inv_antes, self.v_inv_casas, self.v_tamanhos, self.v_rotulo1, self.v_rotulo2, self.v_logo_lugar)
+        linhas = [{**ln, "chave": "", "preco": preco(self.v_preco, ln), "preco2": preco(self.v_preco2, ln), "foto": self.fotos.get(ln["chave"], b"")} for ln in self.linhas]
+        return [v.get() for v in campos], linhas, list(self.cores), self.logo
 
     # -- widgets
     def _menu(self, pai, valores, comando, variavel=None, largura=None) -> ctk.CTkOptionMenu:
@@ -1178,6 +1367,12 @@ class Precario(Janela):
     # -- o preçário e a pré-visualização
     def precario(self) -> "precario.Precario":
         """O `core.precario.Precario` do que está na janela (levanta `ErroRifas` se um preço não se lê)."""
+        nome = " ".join(self.v_inv_nome.get().split())
+        if self.v_inventada.get() and nome:
+            m = moeda.MoedaInventada(nome, self.v_inv_antes.get(), int(self.v_inv_casas.get() or 0))
+        else:
+            m = moeda.MOEDAS[self._moedas.get(self.v_moeda.get(), "EUR")]
+        casa = 10 ** (3 - m.decimais)                                # às casas da moeda, como se desenha: é o que volta do ficheiro
         linhas = []
         for ln in self.linhas:
             texto = self.v_preco[ln["chave"]].get().strip() if ln["chave"] in self.v_preco else ""
@@ -1186,25 +1381,22 @@ class Precario(Janela):
                 preco = moeda.valor_de_texto(texto, self.lingua)
                 if preco is None:
                     raise core.ErroRifas("err_precario_texto", car=texto[:14])
+                preco = (preco + casa // 2) // casa * casa
             texto2 = self.v_preco2[ln["chave"]].get().strip() if self.v_tamanhos.get() and ln["chave"] in self.v_preco2 else ""
             preco2 = None
             if texto2:
                 preco2 = moeda.valor_de_texto(texto2, self.lingua)
                 if preco2 is None:
                     raise core.ErroRifas("err_precario_texto", car=texto2[:14])
+                preco2 = (preco2 + casa // 2) // casa * casa
             linhas.append(precario.Linha(ln["artigo"], ln["nome"], preco, ln["categoria"], ln["emoji"], preco2, self.fotos.get(ln["chave"], b""), tuple(ln.get("combo", ()))))
-        nome = " ".join(self.v_inv_nome.get().split())
-        if self.v_inventada.get() and nome:
-            m = moeda.MoedaInventada(nome, self.v_inv_antes.get(), int(self.v_inv_casas.get() or 0))
-        else:
-            m = moeda.MOEDAS[self._moedas.get(self.v_moeda.get(), "EUR")]
         orientacao = next((k for k, v in self._orientacoes.items() if v == self.v_orientacao.get()), "vertical")
         colunas = next((k for k, v in self._colunas.items() if v == self.v_colunas.get()), 0)
         formato = next((k for k, v in self._formatos.items() if v == self.v_formato.get()), "A4")
         return precario.Precario(linhas=tuple(linhas), titulo=self.v_titulo.get().strip()[:precario.MAX_TITULO], subtitulo=self.v_subtitulo.get().strip()[:precario.MAX_SUBTITULO],
                                  rodape=self.v_rodape.get().strip()[:precario.MAX_RODAPE], desenho=self.v_desenho.get() or "quermesse", formato=formato,
                                  orientacao=orientacao, colunas=colunas, imagens=self.v_imagens.get(), moeda=m, lingua=self.lingua,
-                                 tamanhos=self.v_tamanhos.get(), rotulos=(self.v_rotulo1.get().strip() or t("web_precario_tamanho_1"), self.v_rotulo2.get().strip() or t("web_precario_tamanho_2")),
+                                 tamanhos=self.v_tamanhos.get(), rotulos=(self.v_rotulo1.get().strip() or i18n.traduzir("web_precario_tamanho_1", self.lingua), self.v_rotulo2.get().strip() or i18n.traduzir("web_precario_tamanho_2", self.lingua)),
                                  cores=tuple(self.cores), logo=self.logo, logo_lugar=next((k for k, v in self._logo_lugares.items() if v == self.v_logo_lugar.get()), "esquerda"))
 
     def _agendar(self, atraso: int = 350) -> None:
@@ -1255,7 +1447,8 @@ class Precario(Janela):
         self.previa.configure(image=self._foto, text="")
 
     # -- guardar e abrir
-    def _guardar(self, titulo: str, extensao: str, tipo: str, dados, destino: str | None = None) -> Path | None:
+    def _guardar(self, titulo: str, extensao: str, tipo: str, dados, destino: str | None = None, gravar=None) -> Path | None:
+        """Pergunta onde guardar e grava o que `dados` devolve (ou entrega-o a `gravar(destino, conteudo)`). O caminho, ou None se desistiu/falhou."""
         try:
             conteudo = dados(self.precario())
         except core.ErroRifas as e:
@@ -1266,7 +1459,7 @@ class Precario(Janela):
         if not destino:
             return None
         try:
-            Path(destino).write_bytes(conteudo)
+            (gravar or (lambda onde, x: Path(onde).write_bytes(x)))(destino, conteudo)
         except OSError as e:
             messagebox.showerror(t("app_nome"), t("erro_inesperado", erro=e))
             return None
@@ -1305,10 +1498,15 @@ class Precario(Janela):
         return self._guardar(t("win_precario_pdf"), ".pdf", "PDF", lambda p: _com_lingua(p.lingua, precario.criar_pdf, p), destino)
 
     def _guardar_imagem(self, destino: str | None = None) -> Path | None:
-        return self._guardar(t("win_precario_imagem"), ".png", "PNG", lambda p: core.png_de_pagina(_com_lingua(p.lingua, precario.criar_pdf, p), 150), destino)
+        """O caminho onde a imagem vai ficar: grava-se quando o worker a tiver desenhado."""
+        return self._guardar(t("win_precario_imagem"), ".png", "PNG", lambda p: _com_lingua(p.lingua, precario.criar_pdf, p), destino,
+                             lambda onde, pdf: self._desenhar_png("precario", onde, pdf))
 
     def _guardar_ficheiro(self, destino: str | None = None) -> Path | None:
-        return self._guardar(t("win_precario_guardar"), precario.EXTENSAO, "Preçário", precario.para_bytes, destino)
+        f = self._guardar(t("win_precario_guardar"), precario.EXTENSAO, "Preçário", precario.para_bytes, destino)
+        if f is not None:
+            self.marcar_guardada()
+        return f
 
     def _abrir_ficheiro(self, ficheiro: str | None = None) -> bool:
         """Pergunta que preçário abrir (ou recebe o `ficheiro`, nos testes) e repõe a janela. False se desistiu ou o ficheiro não serve."""
@@ -1379,6 +1577,7 @@ class Precario(Janela):
         finally:
             self._a_aplicar = False
         self._precos()
+        self.marcar_guardada()
 
 
 # ------------------------------------------------------------------ etiquetas de levantamento do preçário
@@ -1766,6 +1965,8 @@ class Calendario(Janela):
     local. A pré-visualização desenha-se no worker da app (o PDFium só corre lá) e chega por `App._ev_calendario`; «Guardar PDF» grava o calendário
     inteiro. Começa pelo exemplo do `core` (o mesmo do site)."""
 
+    EDICAO = True
+
     def __init__(self, app):
         super().__init__(app, t("web_calendario_titulo"), 1120, 760)
         self.lingua = i18n.atual()
@@ -1795,7 +1996,8 @@ class Calendario(Janela):
         self.etiqueta(esq, t("web_calendario_dias"), suave=False).pack(fill="x", pady=(6, 0))
         self.f_dias = ctk.CTkFrame(esq, fg_color="transparent")
         self.f_dias.pack(fill="x")
-        app._botao(esq, t("web_calendario_mais_dia"), self._mais_dia, height=32).pack(anchor="w", pady=(2, 8))
+        self.b_mais_dia = app._botao(esq, t("web_calendario_mais_dia"), self._mais_dia, height=32)
+        self.b_mais_dia.pack(anchor="w", pady=(2, 8))
         self.etiqueta(esq, t("web_calendario_atividades"), suave=False).pack(fill="x", pady=(6, 0))
         self.f_atividades = ctk.CTkFrame(esq, fg_color="transparent")
         self.f_atividades.pack(fill="x")
@@ -1823,6 +2025,10 @@ class Calendario(Janela):
         for v in (self.v_titulo, self.v_subtitulo, self.v_rodape, self.v_desenho, self.v_disposicao, self.v_formato, self.v_orientacao):
             v.trace_add("write", lambda *_: self._agendar())
         self.aplicar(calendario_atividades.exemplo(self.lingua))
+        self.marcar_guardada()
+
+    def estado(self) -> dict:
+        return self.dicionario()
 
     def _menu(self, pai, valores, variavel, largura=None) -> ctk.CTkOptionMenu:
         kw = {"width": largura} if largura else {}
@@ -1881,11 +2087,21 @@ class Calendario(Janela):
                 "dias": [self._var(tk.BooleanVar, i in dias) for i in range(len(self.dias))]}
 
     # -- linhas
-    def _mais_dia(self) -> None:
+    def _dia_novo(self) -> int | None:
+        """O dia da semana de «Acrescentar dia»: o primeiro por usar a seguir ao último da lista; None se já não cabe nenhum (a semana tipo está cheia,
+        como em `atividades.ts::semanaCheia`, ou há `MAX_DIAS`). Com datas o que conta é a data, que se escreve à mão."""
         if len(self.dias) >= calendario_atividades.MAX_DIAS:
+            return None
+        semanas = [self._semanas.index(d["semana"].get()) for d in self.dias]
+        com_datas = any(d["data"].get().strip() for d in self.dias)
+        seguintes = [(semanas[-1] + k) % 7 for k in range(1, 8)]
+        return seguintes[0] if com_datas else next((s for s in seguintes if s not in semanas), None)
+
+    def _mais_dia(self) -> None:
+        semana = self._dia_novo()
+        if semana is None:
             return
-        anterior = self._semanas.index(self.dias[-1]["semana"].get()) if self.dias else 4
-        self.dias.append(self._novo_dia(anterior + 1))
+        self.dias.append(self._novo_dia(semana))
         for a in self.atividades:
             a["dias"].append(self._var(tk.BooleanVar, False))
         self._montar()
@@ -1970,6 +2186,7 @@ class Calendario(Janela):
     def _agendar(self, atraso: int = 350) -> None:
         if self._a_montar:
             return
+        self.b_mais_dia.configure(state="disabled" if self._dia_novo() is None else "normal")
         if self._espera:
             self.after_cancel(self._espera)
         self._espera = self.after(atraso, self._desenhar)
@@ -2162,6 +2379,8 @@ class Cartaz(Janela):
     app (o PDFium só corre lá) e chega por `App._ev_cartaz`; «Guardar PDF»/«Guardar imagem» gravam o cartaz inteiro, e o ficheiro `.cartaz` guarda só
     os campos (nunca o logótipo nem o fundo). Começa pelo exemplo do `core` (o mesmo do site)."""
 
+    EDICAO = True
+
     def __init__(self, app):
         super().__init__(app, t("web_cartaz_titulo"), 1120, 760)
         self.lingua = i18n.atual()
@@ -2181,6 +2400,9 @@ class Cartaz(Janela):
         self._logo_lugares = {l: t(f"web_precario_logo_{l}") for l in cartaz.LOGO_LUGARES}
         self.v_logo_lugar.set(self._logo_lugares["cabecalho"])
         self.v_link, self.v_link_legenda = tk.StringVar(), tk.StringVar()
+        for v, maximo in ((self.v_titulo, cartaz.MAX_TITULO), (self.v_subtitulo, cartaz.MAX_SUBTITULO), (self.v_data_hora, cartaz.MAX_DATA_HORA),
+                          (self.v_local, cartaz.MAX_LOCAL), (self.v_link_legenda, cartaz.MAX_LEGENDA_LINK)):
+            _limitar(v, maximo)
         self.grid_columnconfigure(1, weight=1)
         self.grid_rowconfigure(0, weight=1)
         esq = ctk.CTkScrollableFrame(self, fg_color="transparent", width=460)
@@ -2228,7 +2450,8 @@ class Cartaz(Janela):
         app._entrada(esq, self.v_link_legenda, placeholder_text=t("web_cartaz_link_legenda")).pack(fill="x")
         self.b_pdf = app._botao(esq, t("win_precario_pdf"), self._guardar_pdf, True, icone="gerar", height=40)
         self.b_pdf.pack(fill="x", pady=(10, 4))
-        app._botao(esq, t("win_precario_imagem"), self._guardar_imagem, height=34).pack(fill="x", pady=2)
+        self.b_imagem = app._botao(esq, t("win_precario_imagem"), self._guardar_imagem, height=34)
+        self.b_imagem.pack(fill="x", pady=2)
         app._botao(esq, t("win_cartaz_guardar"), self._guardar_ficheiro, height=34).pack(fill="x", pady=2)
         app._botao(esq, t("win_cartaz_abrir"), self._abrir_ficheiro, height=34).pack(fill="x", pady=2)
         self.l_erro = self.etiqueta(esq, "", wraplength=440)
@@ -2254,6 +2477,8 @@ class Cartaz(Janela):
     # -- programa e linhas livres
     def _nova_linha_programa(self, hora: str = "", atividade: str = "") -> dict:
         h, a = tk.StringVar(value=hora), tk.StringVar(value=atividade)
+        _limitar(h, cartaz.MAX_HORA)
+        _limitar(a, cartaz.MAX_ATIVIDADE)
         h.trace_add("write", lambda *_: self._agendar())
         a.trace_add("write", lambda *_: self._agendar())
         return {"hora": h, "atividade": a}
@@ -2271,9 +2496,7 @@ class Cartaz(Janela):
     def _mais_linha(self) -> None:
         if len(self.linhas) >= cartaz.MAX_LINHAS:
             return
-        v = tk.StringVar()
-        v.trace_add("write", lambda *_: self._agendar())
-        self.linhas.append(v)
+        self.linhas.append(self._var_linha(""))
         self._montar()
 
     def _tirar_linha(self, i: int) -> None:
@@ -2390,13 +2613,13 @@ class Cartaz(Janela):
     def cartaz(self) -> "cartaz.Cartaz":
         """O `core.cartaz.Cartaz` do que está na janela (levanta `ErroRifas` se um campo não serve)."""
         programa = tuple(cartaz.ItemPrograma(h.get().strip()[:cartaz.MAX_HORA], a.get().strip()[:cartaz.MAX_ATIVIDADE])
-                         for h, a in ((i["hora"], i["atividade"]) for i in self.programa) if a.get().strip())
+                         for h, a in ((i["hora"], i["atividade"]) for i in self.programa) if h.get().strip() or a.get().strip())       # uma hora sem atividade dá o erro do `core`, não desaparece
         linhas = tuple(v.get().strip()[:cartaz.MAX_LINHA] for v in self.linhas if v.get().strip())
         return cartaz.Cartaz(titulo=self.v_titulo.get().strip()[:cartaz.MAX_TITULO], subtitulo=self.v_subtitulo.get().strip()[:cartaz.MAX_SUBTITULO],
                              data_hora=self.v_data_hora.get().strip()[:cartaz.MAX_DATA_HORA], local=self.v_local.get().strip()[:cartaz.MAX_LOCAL],
                              programa=programa, linhas=linhas, desenho=self.v_desenho.get() or "quermesse", formato=self.v_formato.get() or "A4",
                              cores=tuple(self.cores), logo=self.logo, logo_lugar=next((k for k, v in self._logo_lugares.items() if v == self.v_logo_lugar.get()), "cabecalho"),
-                             fundo=self.fundo, link=self.v_link.get().strip()[:cartaz.MAX_LINK], link_legenda=self.v_link_legenda.get().strip()[:cartaz.MAX_LEGENDA_LINK])
+                             fundo=self.fundo, link=self.v_link.get().strip(), link_legenda=self.v_link_legenda.get().strip()[:cartaz.MAX_LEGENDA_LINK])
 
     def dicionario(self) -> dict:
         return cartaz.para_dict(self.cartaz())
@@ -2424,9 +2647,16 @@ class Cartaz(Janela):
         finally:
             self._a_aplicar = False
         self._montar()
+        self.marcar_guardada()
+
+    def estado(self) -> tuple:
+        campos = (self.v_titulo, self.v_subtitulo, self.v_data_hora, self.v_local, self.v_desenho, self.v_formato, self.v_logo_lugar, self.v_link, self.v_link_legenda)
+        return ([v.get() for v in campos], [(i["hora"].get(), i["atividade"].get()) for i in self.programa], [v.get() for v in self.linhas],
+                list(self.cores), self.logo, self.fundo)
 
     def _var_linha(self, valor: str) -> tk.StringVar:
         v = tk.StringVar(value=valor)
+        _limitar(v, cartaz.MAX_LINHA)
         v.trace_add("write", lambda *_: self._agendar())
         return v
 
@@ -2474,7 +2704,8 @@ class Cartaz(Janela):
         self.previa.configure(image=self._foto, text="")
 
     # -- guardar e abrir
-    def _guardar(self, titulo: str, extensao: str, tipo: str, dados, destino: str | None = None) -> Path | None:
+    def _guardar(self, titulo: str, extensao: str, tipo: str, dados, destino: str | None = None, gravar=None) -> Path | None:
+        """Pergunta onde guardar e grava o que `dados` devolve (ou entrega-o a `gravar(destino, conteudo)`). O caminho, ou None se desistiu/falhou."""
         try:
             conteudo = dados(self.cartaz())
         except core.ErroRifas as e:
@@ -2486,7 +2717,7 @@ class Cartaz(Janela):
         if not destino:
             return None
         try:
-            Path(destino).write_bytes(conteudo)
+            (gravar or (lambda onde, x: Path(onde).write_bytes(x)))(destino, conteudo)
         except OSError as e:
             messagebox.showerror(t("app_nome"), t("erro_inesperado", erro=e))
             return None
@@ -2497,10 +2728,15 @@ class Cartaz(Janela):
         return self._guardar(t("win_precario_pdf"), ".pdf", "PDF", lambda c: _com_lingua(self.lingua, cartaz.criar_pdf, c), destino)
 
     def _guardar_imagem(self, destino: str | None = None) -> Path | None:
-        return self._guardar(t("win_precario_imagem"), ".png", "PNG", lambda c: core.png_de_pagina(_com_lingua(self.lingua, cartaz.criar_pdf, c), 150), destino)
+        """O caminho onde a imagem vai ficar: grava-se quando o worker a tiver desenhado."""
+        return self._guardar(t("win_precario_imagem"), ".png", "PNG", lambda c: _com_lingua(self.lingua, cartaz.criar_pdf, c), destino,
+                             lambda onde, pdf: self._desenhar_png("cartaz", onde, pdf))
 
     def _guardar_ficheiro(self, destino: str | None = None) -> Path | None:
-        return self._guardar(t("win_cartaz_guardar"), cartaz.EXTENSAO, "Cartaz", cartaz.para_bytes, destino)
+        f = self._guardar(t("win_cartaz_guardar"), cartaz.EXTENSAO, "Cartaz", cartaz.para_bytes, destino)
+        if f is not None:
+            self.marcar_guardada()
+        return f
 
     def _abrir_ficheiro(self, ficheiro: str | None = None) -> bool:
         """Pergunta que cartaz abrir (ou recebe o `ficheiro`, nos testes) e repõe a janela. False se desistiu ou o ficheiro não serve."""

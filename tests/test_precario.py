@@ -1,6 +1,7 @@
 """O preçário (`core/precario.py`): o PDF sai em todas as línguas e temas, com os preços na moeda certa, o ajuste de letra e de páginas, e recusa o que o PDF não consegue escrever."""
 import base64
 import io
+import json
 
 import core
 import pytest
@@ -183,6 +184,28 @@ def test_ficheiro_estragado_ou_alheio_e_recusado(dados):
     with pytest.raises(ErroRifas) as e:
         precario.de_bytes(dados)
     assert e.value.chave == "err_pedido_ficheiro" and ".precario" in e.value.em("pt")        # diz que ficheiro escolher
+
+
+@pytest.mark.parametrize("mau,chave", [
+    (Precario(linhas=(Linha("agua", preco2=-5),)), "err_precario_texto"), (Precario(linhas=(Linha("agua", preco2=moeda.MAX_VALOR + 1),), tamanhos=True), "err_precario_texto"),
+    (Precario(linhas=(Linha("agua"),), rotulos=("Extragrande", "G")), "err_precario_texto"), (Precario(linhas=(Linha(nome="Bolo 🎂"),)), "err_precario_texto"),
+    (Precario(linhas=(Linha("agua"),) * 13, formato=precario.CARTOES), "err_precario_linhas"),
+])
+def test_o_que_nao_se_voltava_a_abrir_nao_se_escreve(mau, chave):
+    """#447. Um segundo preço impossível também se recusa ao abrir: passava aqui e rebentava ao escrevê-lo na janela ou no PDF."""
+    with pytest.raises(ErroRifas) as e:
+        precario.para_bytes(mau)
+    assert e.value.chave == chave
+    ficheiro = json.dumps({"formato": precario.FORMATO_FICHEIRO, "versao": 1, "precario": precario.para_dict(mau)}).encode()
+    with pytest.raises(ErroRifas) as e:
+        precario.de_bytes(ficheiro)
+    assert e.value.chave == chave
+
+
+def test_o_maior_precario_possivel_cabe_no_ficheiro():
+    combo = tuple(sorted(cat.ARTIGOS, key=len)[-precario.MAX_COMBO:])
+    p = Precario(linhas=(Linha(nome="抽" * precario.MAX_NOME, preco=moeda.MAX_VALOR, preco2=moeda.MAX_VALOR, categoria="menus", combo=combo),) * precario.MAX_LINHAS, tamanhos=True)
+    assert precario.de_bytes(precario.para_bytes(p)) == p
 
 
 # ------------------------------------------------------------------ o quadro negro

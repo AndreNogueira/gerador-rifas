@@ -13,17 +13,22 @@ uma gravacao que falha levanta `err_gravar`, com o ficheiro anterior como estava
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import tempfile
 from dataclasses import asdict, dataclass, field, replace
 from pathlib import Path
 
-from .guardados import MAX_GUARDADOS, MAX_NOME, OPCOES, OPCOES_RECENTES, Guardado, validar_nome
+from . import pedido_ficheiro
+from .guardados import MAX_GUARDADOS, MAX_NOME, OPCOES, OPCOES_RECENTES, Guardado, opcoes, validar_nome
 from .motor import ErroRifas
 
 NOME_FICHEIRO = "guardados.json"
 SUFIXO_COPIA = ".estragado"
+PASTA_FICHEIROS = "guardados"          # copias dos ficheiros que so existiam numa pasta temporaria (galeria, editor, etiquetas e vales)
+_NO_PEDIDO = {"nome_saida": "nome", "por_ficheiro": "max_ficheiro", "logo_posicao": "logo_pos", "logo_tamanho": "logo_tam"}     # as outras opcoes chamam-se igual
+_SIM_NAO = ("cor_serie", "marcas")
 _CAMPOS_GUARDADO = ("nome", *OPCOES)
 
 
@@ -190,3 +195,44 @@ def renomear(pasta_dados: Path, nome_antigo: str, nome_novo: str) -> list[Guarda
             _gravar(pasta_dados, lista, a_salvar)
             return lista
     return lista
+
+
+# ------------------------------------------------------------------ da janela principal para um guardado e de volta
+def de_pedido(nome: str, campos: dict, template: str, algarismos: str, agora: int) -> GuardadoComCaminhos:
+    """O guardado com os `campos` do pedido (os de `pedido_ficheiro.CAMPOS`) e os caminhos dos dois ficheiros. Levanta o erro do campo que nao se
+    voltava a ler (`pedido_ficheiro.normalizar`)."""
+    c = pedido_ficheiro.normalizar(campos)
+    valores = {k: c[_NO_PEDIDO.get(k, k)] for k in (*OPCOES, *OPCOES_RECENTES) if _NO_PEDIDO.get(k, k) in c}
+    valores |= {k: "1" if valores[k] else "" for k in _SIM_NAO if k in valores}                # como no site
+    return GuardadoComCaminhos(Guardado(nome, **valores, atualizado_em=agora), template, algarismos)
+
+
+def para_pedido(g: GuardadoComCaminhos) -> dict:
+    """Os campos do pedido que o guardado tem; os que nao servem (um ficheiro mudado a mao) ficam de fora, como em `pedido_ficheiro.de_bytes`."""
+    campos = {_NO_PEDIDO.get(k, k): v == "1" if k in _SIM_NAO else v for k, v in opcoes(g.guardado).items()}
+    return {k: v for k, v in campos.items() if k in pedido_ficheiro.CAMPOS and pedido_ficheiro.CAMPOS[k](v)}
+
+
+def copiar_ficheiro(pasta_dados: Path, origem: str) -> str:
+    """Copia para a pasta de dados um ficheiro que a app criou numa pasta temporaria e devolve o caminho novo; o mesmo conteudo da sempre o mesmo ficheiro.
+    Levanta `err_gravar`."""
+    try:
+        origem = Path(origem)
+        dados = origem.read_bytes()
+        destino = Path(pasta_dados) / PASTA_FICHEIROS / f"{origem.stem}-{hashlib.sha256(dados).hexdigest()[:16]}{origem.suffix}"
+        if not destino.exists():
+            destino.parent.mkdir(parents=True, exist_ok=True)
+            _escrever(destino, dados)
+        return str(destino)
+    except OSError as e:
+        raise _erro_ao_gravar(e) from e
+
+
+def apagar_copias(pasta_dados: Path, antigo: GuardadoComCaminhos, em_uso: set[str]) -> None:
+    """Apaga as copias (`copiar_ficheiro`) do guardado que saiu da lista, menos as que estao `em_uso`. Nunca toca em ficheiros da pessoa."""
+    for caminho in {antigo.template_caminho, antigo.algarismos_caminho} - em_uso:
+        if caminho and Path(caminho).parent == Path(pasta_dados) / PASTA_FICHEIROS:
+            try:
+                Path(caminho).unlink(missing_ok=True)
+            except OSError:
+                pass

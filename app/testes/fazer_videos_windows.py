@@ -422,6 +422,31 @@ def cena_cartela(a, g, T):
     j.destroy()
 
 
+def cena_guardados(a, g, T):
+    """#266. Falta gravar em Windows com ecrã: só entra em CENAS (com UMA_RIFA) com o vídeo e com "windows" em `core/tutorial.py`, como a da cartela."""
+    a.pasta_dados = Path(tempfile.mkdtemp(prefix="rifas-video-"))          # nunca os guardados de quem grava
+    nome = T("Rifa de Natal", "Christmas raffle")
+    g.segundos(1.8, T("Os meus guardados", "My saved raffles"))
+    a.v_fim.set("500")
+    a.v_prefixos.set("A-, B-")
+    g.segundos(2.4, T("O modelo, os algarismos e as opções estão prontos", "The template, the digits and the options are ready"))
+    g.segundos(1.2, T("Menu «Extras» → «Os meus guardados…»", "Menu “Extras” → “My saved raffles…”"))
+    j = abrir(a, "guardados", extras.Guardados, "+300+90")
+    g.legenda = T("Dê um nome e carregue em «Guardar como»", "Type a name and press “Save as”")
+    g.escrever(j.v_nome, nome, 2)
+    j.guardar()
+    g.segundos(2.6)
+    j.destroy()
+    a._limpar_tudo()
+    a.update()
+    g.segundos(2.4, T("No ano seguinte (aqui, com tudo limpo)…", "Next year (here, with everything cleared)…"))
+    j = abrir(a, "guardados", extras.Guardados, "+300+90")
+    g.segundos(2.0, T("…carregue em «Usar»", "…press “Use”"))
+    j.usar(j.lista[0])
+    esperar(a, lambda: a.prep is not None)
+    g.segundos(3.6, T("O modelo, os algarismos e as opções voltam", "The template, the digits and the options are back"))
+
+
 def cena_sorteio(a, g, T):
     g.segundos(1.8, T("Sorteio verificável", "Verifiable draw"))
     g.segundos(1.2, T("Menu «Extras» → «Sorteio…»", "Menu “Extras” → “Draw…”"))

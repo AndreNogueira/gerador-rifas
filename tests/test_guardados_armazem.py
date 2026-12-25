@@ -1,5 +1,6 @@
 """Testes de core.guardados_armazem: «Os meus guardados» em disco (app Windows), docs/PLANO_GUARDADOS.md §5."""
 import json
+from pathlib import Path
 
 import pytest
 
@@ -216,3 +217,34 @@ def test_um_caminho_que_nao_se_escreve_em_utf8_da_erro(tmp_path):
     novo = GuardadoComCaminhos(guardados.Guardado(nome="a"), template_caminho="C:\\\ud800.pdf")
     assert erro_de(armazem.guardar, tmp_path, novo)[1] == "err_gravar"
     assert _ficheiros(tmp_path) == []
+
+
+# ------------------------------------------------------------------ da janela da app para o guardado e de volta (#266)
+CAMPOS = {"inicio": "1", "fim": "500", "digitos": "4", "max_ficheiro": "300", "modo": "unico", "papel": "A3", "margem": "7", "porfolha": "12",
+          "nome": "Rifa Natal", "prefixos": "A-, B-", "saltar": "13", "cor_serie": True, "marcas": False, "cor_numeros": "#c2410c", "logo_pos": "ie", "logo_tam": "30"}
+
+
+def test_os_campos_do_pedido_vao_e_voltam_pelo_ficheiro(tmp_path):
+    g = armazem.de_pedido("A", CAMPOS, "m.pdf", "a.png", 123)
+    assert (g.guardado.nome_saida, g.guardado.por_ficheiro, g.guardado.cor_serie, g.guardado.marcas, g.guardado.qr) == ("Rifa Natal", "300", "1", "", None)
+    armazem.guardar(tmp_path, g)
+    (lido,) = armazem.ler(tmp_path)
+    assert lido == g and armazem.para_pedido(lido) == CAMPOS
+
+
+def test_um_campo_que_nao_se_volta_a_ler_nao_se_guarda_e_um_estragado_fica_de_fora():
+    assert erro_de(armazem.de_pedido, "A", {**CAMPOS, "fim": "abc"}, "", "", 0)[1] == "int_invalido"
+    assert set(CAMPOS) - set(armazem.para_pedido(_g(fim="abc", papel="Z9"))) == {"fim", "papel", "porfolha", "marcas", "logo_pos", "logo_tam"}
+
+
+def test_as_copias_so_se_apagam_na_pasta_delas_e_se_ninguem_as_usa(tmp_path):
+    meu = tmp_path / "meu.pdf"
+    meu.write_bytes(b"x")
+    copia = armazem.copiar_ficheiro(tmp_path / "dados", str(meu))
+    assert copia == armazem.copiar_ficheiro(tmp_path / "dados", str(meu)) and Path(copia).read_bytes() == b"x"
+    g = GuardadoComCaminhos(guardados.Guardado("A"), copia, str(meu))
+    armazem.apagar_copias(tmp_path / "dados", g, {copia})
+    assert Path(copia).exists()
+    armazem.apagar_copias(tmp_path / "dados", g, set())
+    assert not Path(copia).exists() and meu.exists()
+    assert erro_de(armazem.copiar_ficheiro, tmp_path / "dados", str(tmp_path / "nao.pdf"))[1] == "err_gravar"

@@ -38,6 +38,9 @@ def test_ler_config_tolerante(tmp_path):
     assert config.ler_config(tmp_path / "mau.json") == {}
     (tmp_path / "vazio.json").write_text("", encoding="utf-8")
     assert config.ler_config(tmp_path / "vazio.json") == {}
+    for i, texto in enumerate(("[]", "null", "3", '"texto"')):          # JSON valido que nao e um objeto (#448)
+        (tmp_path / f"{i}.json").write_text(texto, encoding="utf-8")
+        assert config.ler_config(tmp_path / f"{i}.json") == {}
 
 
 def test_gravar_config_ignora_erros(tmp_path):
