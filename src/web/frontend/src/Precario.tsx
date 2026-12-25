@@ -554,8 +554,12 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
     mudar({ linhas: e.linhas.map((l) => (l.chave === chave ? { ...l, preco } : l)) });
   const mudarIcone = (chave: string, emoji: string) =>
     mudar({ linhas: e.linhas.map((l) => (l.chave === chave ? { ...l, emoji } : l)) });
+  // parte do estado mais recente: a foto chega depois de um `await` e entretanto pode ter-se escrito mais
   const mudarFoto = (chave: string, foto: string) =>
-    mudar({ linhas: e.linhas.map((l) => (l.chave === chave ? { ...l, foto } : l)) });
+    setE(
+      (antes) =>
+        antes && { ...antes, linhas: antes.linhas.map((l) => (l.chave === chave ? { ...l, foto } : l)) },
+    );
   const escolherFoto = async (chave: string, ficheiro: File | undefined) => {
     if (!ficheiro) return;
     try {

@@ -346,6 +346,29 @@ describe("fotos próprias", () => {
     });
     vi.unstubAllGlobals();
   });
+
+  it("o que se escreve enquanto a foto é preparada não se perde", async () => {
+    const png = new File([new Uint8Array([137, 80, 78, 71])], "f.png", { type: "image/png" });
+    let acabar = () => {};
+    const preparada = new Promise<void>((ok) => {
+      acabar = ok;
+    });
+    vi.stubGlobal("createImageBitmap", async () => {
+      await preparada;
+      return { width: 400, height: 200, close: () => undefined };
+    });
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
+      drawImage: () => undefined,
+    } as never);
+    vi.spyOn(HTMLCanvasElement.prototype, "toDataURL").mockReturnValue("data:image/png;base64,AAAA");
+    abrir();
+    await userEvent.upload(await screen.findByTestId("precario-foto-agua"), png);
+    await userEvent.type(screen.getByTestId("precario-preco-agua"), "1,50");
+    acabar();
+    expect(await screen.findByTestId("precario-foto-tirar-agua")).toBeInTheDocument();
+    expect(screen.getByTestId("precario-preco-agua")).toHaveValue("1,50");
+    vi.unstubAllGlobals();
+  });
 });
 
 describe("as imagens à escolha de cada artigo", () => {
