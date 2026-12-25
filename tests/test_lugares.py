@@ -5,7 +5,7 @@ from functools import lru_cache
 import core
 import pypdfium2 as pdfium
 import pytest
-from core import galeria, lugares, marca, qr
+from core import galeria, lugares, marca, qr, series
 from conftest import pdf_sintetico
 from PIL import Image
 
@@ -191,6 +191,20 @@ def test_o_prefixo_fica_dentro_da_caixa_e_nao_toca_no_rotulo(desenho, tamanho, d
         assert not [1 for c in (*principal, *talao) for r in rotulos if lugares.tocam(c, r)], prefixo
         ocupado = lugares.caixas_dos_numeros(prep.info, (prefixo,))                              # o que o logótipo e o QR evitam é o que está desenhado
         assert all(any(o[0] <= c[0] and o[1] <= c[1] and c[2] <= o[2] and c[3] <= o[3] for o in ocupado) for c in (*principal, *talao)), prefixo
+
+
+@pytest.mark.parametrize("tamanho", [t.id for t in galeria.TAMANHOS])
+def test_o_j_do_arial_bold_tambem_fica_longe_do_contorno(tamanho):
+    """O Windows desenha a Helvetica-Bold com o Arial Bold, onde o «j» sai 0,046 do tamanho para tras da origem: em Linux nao se via."""
+    prep, _ = _modelo("bosque", tamanho)
+    info, s = prep.info, next(s for s in prep.info.slots if s.campo == 1 and s.rot == 0)
+    for prefixo in ("jgy.-/", "jjjjjj", "j-"):
+        escala, desvio = lugares.encaixe(info, s, "0001", prefixo)
+        tinta = escala * (-0.15 * s.tamanho - series.largura_do_prefixo(prefixo, s.tamanho) - 0.046 * s.tamanho) + desvio
+        contorno = s.avanco / 2 - lugares.caixa_do_numero(info.largura, info.altura)[0] / 2 + 2.5          # o que `_caixa_e_rotulos` mede (o traço e a folga do PDFium)
+        assert tinta > contorno + 1, (prefixo, tinta - contorno)
+        x = info.caixa[0] + s.origem[0] + tinta
+        assert any(c[0] <= x <= c[2] for c in lugares.caixas_dos_numeros(info, (prefixo,))), prefixo
 
 
 def test_so_se_encaixa_com_prefixo_e_nos_desenhos_da_galeria(fx):

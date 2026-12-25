@@ -65,6 +65,12 @@ def _espaco_do_numero(info, slot) -> tuple | None:
     return info.caixa[1] + 9.0 - y, logo[1] - 1.5 - y
 
 
+def _para_a_esquerda(prefixo: str, tam: float) -> float:
+    """O que a tinta do prefixo sai para tras de onde ele comeca: so o «j», e so no Arial Bold (0,046 do tamanho), que o Windows usa em vez da
+    Helvetica-Bold (nao vai dentro do PDF)."""
+    return 0.05 * tam if prefixo[:1] == "j" else 0.0
+
+
 def encaixe(info, slot, num: str, prefixo: str) -> tuple | None:
     """(escala, deslocamento) para o prefixo e o numero caberem os dois no espaco do numero (#483): cada ponto `u` do sentido da escrita passa a
     `escala * u + deslocamento`. Na caixa ficam centrados; no talao so se mexem se nao couberem. None = ficam onde estao."""
@@ -76,7 +82,7 @@ def encaixe(info, slot, num: str, prefixo: str) -> tuple | None:
     tam = slot.tamanho * fator_ajuste(slot, num)
     bloco = slot.avanco * min(1.0, len(num) / max(len(slot.texto), 1))
     fim = slot.avanco / 2 + bloco / 2
-    inicio = fim - bloco - 0.15 * tam - largura_do_prefixo(prefixo, tam)
+    inicio = fim - bloco - 0.15 * tam - largura_do_prefixo(prefixo, tam) - _para_a_esquerda(prefixo, tam)
     escala = min(1.0, (espaco[1] - espaco[0]) / (fim - inicio))
     if slot.rot == 0 and set(prefixo) & set("gjpqy"):                                 # as pernas destas letras tambem ficam dentro da caixa
         escala = min(escala, (caixa_do_numero(info.largura, info.altura)[1] / 2 - 1.5) / (0.63 * tam))
@@ -102,7 +108,7 @@ def caixas_dos_numeros(info, prefixos: tuple = ()) -> list[tuple]:
         us = []
         for p in [p for p in prefixos if p] or [""]:
             k, d = encaixe(info, s, s.texto, p) or (1.0, 0.0)
-            us += [k * (-(0.15 * s.tamanho + largura_do_prefixo(p, s.tamanho) if p else 0.0)) + d - 1, k * s.avanco + d + 1]
+            us += [k * (-(0.15 * s.tamanho + largura_do_prefixo(p, s.tamanho) + _para_a_esquerda(p, s.tamanho) if p else 0.0)) + d - 1, k * s.avanco + d + 1]
         eu, ev = EIXOS[s.rot]
         pts = [(s.origem[0] + eu[0] * u + ev[0] * v, s.origem[1] + eu[1] * u + ev[1] * v)
                for u in (min(us), max(us)) for v in (-0.8 * s.tamanho, (0.22 if any(prefixos) else 0.05) * s.tamanho)]
