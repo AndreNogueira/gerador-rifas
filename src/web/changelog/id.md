@@ -153,6 +153,11 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Satu tiket:** tertulis «1 tiket» pada nilai yang akan dikumpulkan, dan peringatan tidak lagi memuat kata dengan «(s)».
 - **Aplikasi Windows (versi berikutnya):** mengganti tema atau bahasa tidak lagi menutup daftar harga, poster, kalender, atau editor, dan keluar dengan perubahan yang belum disimpan akan bertanya dulu. Berkas yang disimpan terbuka kembali seperti semula.
 - **Kebijakan privasi:** menjelaskan apa yang terjadi saat Anda menonton video YouTube di blog.
+- **Seri pada desain siap pakai:** awalan («A-») muat di dalam kotak nomor dan di kupon, tanpa menutupi «No.».
+- **Pemberitahuan sesi:** «akan segera berakhir» tidak lagi muncul saat Anda sedang mengetik di generator.
+- **Gambar di poster dan editor:** pesan untuk gambar yang ditolak menyebutkan batas yang benar, dan editor tidak pernah melebihi 5 gambar.
+- **Daftar harga di aplikasi Windows (versi berikutnya):** membuka berkas atau memilih acara lain tidak lagi menghapus pekerjaan tanpa bertanya.
+- **Teks:** bahasa Portugis Brasil, label pengambilan dalam bahasa Rusia, Polandia, dan Ukraina, serta penjelasan tutorial tentang bleed telah diperbaiki.
 
 ## 3.104.0 — 2026-12-04
 

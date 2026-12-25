@@ -52,7 +52,7 @@ def catalog(resposta: Response, lg: str = Depends(language)) -> dict:
         "logo_lugares": list(cartaz.LOGO_LUGARES),
         "limites": {"titulo": cartaz.MAX_TITULO, "subtitulo": cartaz.MAX_SUBTITULO, "data_hora": cartaz.MAX_DATA_HORA, "local": cartaz.MAX_LOCAL,
                     "linha": cartaz.MAX_LINHA, "linhas": cartaz.MAX_LINHAS, "hora": cartaz.MAX_HORA, "atividade": cartaz.MAX_ATIVIDADE,
-                    "programa": cartaz.MAX_PROGRAMA, "legenda_link": cartaz.MAX_LEGENDA_LINK, "link": cartaz.MAX_LINK, "fundo_mb": precario.MAX_FUNDO_BYTES // 1_000_000},
+                    "programa": cartaz.MAX_PROGRAMA, "legenda_link": cartaz.MAX_LEGENDA_LINK, "link": cartaz.MAX_LINK},
     }
 
 

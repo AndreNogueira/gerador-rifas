@@ -116,7 +116,7 @@ def test_os_erros_dizem_o_passo_seguinte():
     for lg, textos in TEXTOS.items():
         problema, _, passo = textos["err_abrir_template"].partition("\n\n")
         assert "{erro}" in problema and "Canv" in passo and "PDF" in passo.upper(), lg
-        assert "PNG" in textos["err_editor_imagem"] and "2000" in textos["err_editor_imagem"], lg
+        assert "PNG" in textos["err_editor_imagem"] and "{mb}" in textos["err_editor_imagem"] and "{px}" in textos["err_editor_imagem"], lg
         assert "{ext}" in textos["err_pedido_ficheiro"], lg
         assert len(re.findall(r"[.。।]", textos["err_guardado_codigo_invalido"])) >= 2, lg       # duas frases: o problema e o que fazer
 

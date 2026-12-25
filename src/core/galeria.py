@@ -447,10 +447,11 @@ def _rifa(c, d: Desenho, x: float, yb: float, w: float, h: float, textos: Textos
     c.setStrokeColorRGB(*d.destaque)
     c.setLineWidth(2.5)
     c.setFillColorRGB(*d.talao)
-    c.roundRect(ex + 14, yb + h - 52, 100, 30, 8, stroke=1, fill=1)
+    caixa, alto = lugares.caixa_do_numero(w, h)
+    c.roundRect(ex + 14, yb + h - 52, caixa, alto, 8, stroke=1, fill=1)
     c.setFillColorRGB(*d.destaque)
     c.setFont("VeraBd", 20)
-    c.drawString(ex + 14 + (100 - _largura(numero, "VeraBd", 20)) / 2, yb + h - 44, numero)
+    c.drawString(ex + 14 + (caixa - _largura(numero, "VeraBd", 20)) / 2, yb + h - 44, numero)
     c.setFillColorRGB(0.35, 0.35, 0.35)
     c.setLineWidth(0.6)
     c.setStrokeColorRGB(0.5, 0.5, 0.5)
@@ -583,15 +584,15 @@ def _rifa_estreita(c, d: Desenho, x: float, yb: float, w: float, h: float, texto
     c.setDash()
     # o numero, e o preco ao lado
     y += 9
-    alto, tam_numero = (26, 20) if h > 180 else (21, 17)
+    (caixa, alto), tam_numero = lugares.caixa_do_numero(w, h), 20 if h > 180 else 17
     _rotulo(c, bx, y + alto / 2 - 4, rotulos.numero, 11, 18)
     c.setStrokeColorRGB(*d.destaque)
     c.setLineWidth(2)
     c.setFillColorRGB(*d.talao)
-    c.roundRect(bx + 20, y, 92, alto, 7, stroke=1, fill=1)
+    c.roundRect(bx + 20, y, caixa, alto, 7, stroke=1, fill=1)
     c.setFillColorRGB(*d.destaque)
     c.setFont("VeraBd", tam_numero)
-    c.drawString(bx + 20 + (92 - _largura(numero, "VeraBd", tam_numero)) / 2, y + alto / 2 - tam_numero * 0.365, numero)
+    c.drawString(bx + 20 + (caixa - _largura(numero, "VeraBd", tam_numero)) / 2, y + alto / 2 - tam_numero * 0.365, numero)
     if textos.preco.strip():
         f = letras.fonte(textos.preco, True)
         linhas, tam = _em_linhas(textos.preco, f, largura - 122, 16, 10)

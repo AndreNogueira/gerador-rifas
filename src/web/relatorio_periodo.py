@@ -148,7 +148,8 @@ def construir_periodo(historico, metricas, extras, tipo: str, ini: date, fim: da
 def enviar_periodo(historico, metricas, extras, tipo: str, ini: date, fim: date, fuso: ZoneInfo, abrir=urllib.request.urlopen, teste: bool = False) -> str:
     r = construir_periodo(historico, metricas, extras, tipo, ini, fim, fuso)
     return email_envio.enviar(config.email_chave(), config.relatorio_remetente(), config.relatorio_destinos(),
-                              ("[Teste] " if teste else "") + r["assunto"], r["html"], r["texto"], abrir)
+                              ("[Teste] " if teste else "") + r["assunto"], r["html"], r["texto"], abrir,
+                              unico="" if teste else f"relatorio:{chave_de(tipo, ini)}")
 
 
 def enviar_periodicos_se_devido(relatorios, historico, metricas, extras, estado: EstadoRelatorio, agora: float | None = None, abrir=urllib.request.urlopen) -> list[str]:

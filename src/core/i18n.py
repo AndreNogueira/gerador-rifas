@@ -29,7 +29,7 @@ ENV_LINGUA = "RIFAS_LINGUA"         # variavel de ambiente: forca a lingua por d
 def definir(lingua: str) -> None:
     """Muda a lingua GLOBAL (a app Windows). Numa webapp use `com_lingua` (por pedido)."""
     global _atual
-    _atual = lingua if lingua in LINGUAS else "pt"
+    _atual = lingua if isinstance(lingua, str) and lingua in LINGUAS else "pt"          # o config.json pode trazer outra coisa
 
 
 def atual() -> str:

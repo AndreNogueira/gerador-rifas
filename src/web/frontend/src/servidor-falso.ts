@@ -255,6 +255,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_cartaz_fundo: "Imagem de fundo própria",
     web_cartaz_fundo_escolher: "Escolher imagem de fundo",
     web_cartaz_fundo_tirar: "Tirar imagem de fundo",
+    err_cartaz_fundo: "A imagem de fundo tem de ser PNG ou JPG com no máximo {mb} MB.",
     web_cartaz_fundo_dica: "PNG ou JPG. Nunca se guarda: só entra no cartaz que descarregar.",
     web_etiquetas_titulo: "Etiquetas de levantamento",
     web_comentarios: "Comentários",
@@ -314,7 +315,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_precario_foto: "Foto",
     web_precario_foto_tirar: "Tirar a foto",
     web_precario_fotos_dica: "Pode pôr a sua foto em cada artigo.",
-    err_editor_imagem: "Não foi possível usar esta imagem. Escolha um PNG ou JPG até 1 MB e 2000 px de lado.",
+    err_editor_imagem:
+      "Não foi possível usar esta imagem. Escolha um PNG ou JPG até {mb} MB e {px} px de lado.",
     err_foto: "Não foi possível usar esta fotografia. Escolha um PNG ou JPG até {mb} MB.",
     web_precario_tamanhos: "Dois tamanhos (dois preços por artigo)",
     web_precario_rotulos: "Nomes dos dois tamanhos",
@@ -427,7 +429,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
       "Isto veio de uma ligação que abriu. O que estava a preparar ficou guardado neste browser.",
     web_partilha_voltar: "Voltar ao meu",
     web_partilha_ficar: "Ficar com este",
-    web_editor_imagem_invalida: "Imagem inválida: use um PNG ou JPG até 1 MB.",
+    web_editor_imagem_invalida: "Imagem inválida: use um PNG ou JPG até {mb} MB.",
     web_editor_intro: "Desenhe a sua rifa sem o Canva.",
     web_editor_texto: "Texto",
     web_editor_retangulo: "Retângulo",
@@ -906,7 +908,6 @@ export class ServidorFalso {
           programa: 8,
           legenda_link: 40,
           link: 300,
-          fundo_mb: 8,
         },
       });
     }

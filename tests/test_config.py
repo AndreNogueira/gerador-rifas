@@ -3,7 +3,9 @@
 import json
 from pathlib import Path
 
-from core import config
+import pytest
+
+from core import config, i18n
 
 
 # ------------------------------------------------------------------ pasta_de_dados
@@ -72,6 +74,18 @@ def test_preferencias_papel_e_modo_validados():
     assert config.preferencias({"papel": "A3", "modo": "unico"}) == {"papel": "A3", "modo": "unico"}
     assert config.preferencias({"papel": "B5", "modo": "outro"}) == {}
     assert config.preferencias({"papel": "a4"}) == {}                         # sensivel a maiusculas
+
+
+@pytest.mark.parametrize("estragado", [["A4"], {"a": 1}, 3, None])
+def test_um_config_estragado_nao_impede_o_arranque(estragado):
+    """Uma lista ou um objeto não se procuram num dicionário: dava `TypeError` e a app não abria (#491)."""
+    assert config.preferencias({"papel": estragado, "modo": estragado, "visual": estragado}) == {}
+    antes = i18n.atual()
+    try:
+        i18n.definir(estragado)
+        assert i18n.atual() == "pt"
+    finally:
+        i18n.definir(antes)
 
 
 def test_preferencias_esquece_algarismos_que_ja_nao_existem(tmp_path):

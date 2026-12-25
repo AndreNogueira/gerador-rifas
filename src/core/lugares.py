@@ -4,6 +4,7 @@ um sitio onde nao tapem o numero.
 Nos desenhos da galeria a arrumacao conhece-se: `core.galeria` escreve no PDF (`/Keywords`, com `texto_das_zonas`) os espacos livres daquela rifa, e o
 logotipo e o QR vao para o que os deixar maiores, reduzidos ate caberem. Nos outros modelos usa-se o canto do costume ou, se la houver um numero, o
 primeiro canto que nao toque em nenhum. Um canto escolhido pela pessoa respeita-se sempre: so se avisa (`tapa_numero`) quando fica por cima de um numero.
+Pela mesma razao sabe-se o espaco de cada numero desses desenhos, e o prefixo de uma serie cabe la dentro (`encaixe`, #483).
 Tudo em coordenadas do PDF do modelo (pt, y para cima); um retangulo e (x0, y0, x1, y1).
 """
 from __future__ import annotations
@@ -44,6 +45,57 @@ def tocam(a: tuple, b: tuple) -> bool:
     return a[0] < b[2] and b[0] < a[2] and a[1] < b[3] and b[1] < a[3]
 
 
+def caixa_do_numero(largura: float, altura: float) -> tuple[float, float]:
+    """(largura, altura) da caixa a volta do numero, na parte principal dos desenhos da galeria, conforme o tamanho da rifa (`galeria.TAMANHOS`)."""
+    if largura > 400:
+        return 100.0, 30.0
+    return 92.0, 26.0 if altura > 180 else 21.0
+
+
+def _espaco_do_numero(info, slot) -> tuple | None:
+    """(inicio, fim) do que o prefixo e o numero podem ocupar no sentido da escrita, a contar da origem do `slot`: a caixa da parte principal ou, no talao,
+    do fundo da rifa ate ao sitio do logotipo. None nos modelos que nao sao da galeria."""
+    logo = next((r for quem, r in info.zonas if quem == "logo"), None)               # o primeiro e o do talao
+    if logo is None or slot.rot not in (0, 90):
+        return None
+    if slot.rot == 0:
+        meio, metade = slot.avanco / 2, caixa_do_numero(info.largura, info.altura)[0] / 2 - 4.0
+        return meio - metade, meio + metade
+    y = info.caixa[3] - slot.origem[1]
+    return info.caixa[1] + 9.0 - y, logo[1] - 1.5 - y
+
+
+def _para_a_esquerda(prefixo: str, tam: float) -> float:
+    """O que a tinta do prefixo sai para tras de onde ele comeca: so o «j», e so no Arial Bold (0,046 do tamanho), que o Windows usa em vez da
+    Helvetica-Bold (nao vai dentro do PDF)."""
+    return 0.05 * tam if prefixo[:1] == "j" else 0.0
+
+
+def encaixe(info, slot, num: str, prefixo: str) -> tuple | None:
+    """(escala, deslocamento) para o prefixo e o numero caberem os dois no espaco do numero (#483): cada ponto `u` do sentido da escrita passa a
+    `escala * u + deslocamento`. Na caixa ficam centrados; no talao so se mexem se nao couberem. None = ficam onde estao."""
+    from .motor import fator_ajuste
+    from .series import largura_do_prefixo
+    espaco = _espaco_do_numero(info, slot) if prefixo else None
+    if espaco is None:
+        return None
+    tam = slot.tamanho * fator_ajuste(slot, num)
+    bloco = slot.avanco * min(1.0, len(num) / max(len(slot.texto), 1))
+    fim = slot.avanco / 2 + bloco / 2
+    inicio = fim - bloco - 0.15 * tam - largura_do_prefixo(prefixo, tam) - _para_a_esquerda(prefixo, tam)
+    escala = min(1.0, (espaco[1] - espaco[0]) / (fim - inicio))
+    if slot.rot == 0 and set(prefixo) & set("gjpqy"):                                 # as pernas destas letras tambem ficam dentro da caixa
+        escala = min(escala, (caixa_do_numero(info.largura, info.altura)[1] / 2 - 1.5) / (0.63 * tam))
+    comprimento = (fim - inicio) * escala
+    if slot.rot == 0:
+        novo = (espaco[0] + espaco[1] - comprimento) / 2
+    elif inicio >= espaco[0]:
+        return None
+    else:
+        novo = max(espaco[0], min(fim, espaco[1]) - comprimento)
+    return escala, novo - inicio * escala
+
+
 def caixas_dos_numeros(info, prefixos: tuple = ()) -> list[tuple]:
     """O que ocupa cada numero da rifa: os algarismos do modelo e, para tras deles, o prefixo mais comprido do pedido (o mesmo em todas as series, para
     o logotipo e o QR nao mudarem de sitio de uma para a outra). Com mais algarismos do que no modelo tudo encolhe: cabe na mesma."""
@@ -53,10 +105,13 @@ def caixas_dos_numeros(info, prefixos: tuple = ()) -> list[tuple]:
     for s in info.slots:
         if s.campo != 1:
             continue
-        extra = max((0.15 * s.tamanho + largura_do_prefixo(p, s.tamanho) for p in prefixos if p), default=0.0)
+        us = []
+        for p in [p for p in prefixos if p] or [""]:
+            k, d = encaixe(info, s, s.texto, p) or (1.0, 0.0)
+            us += [k * (-(0.15 * s.tamanho + largura_do_prefixo(p, s.tamanho) + _para_a_esquerda(p, s.tamanho) if p else 0.0)) + d - 1, k * s.avanco + d + 1]
         eu, ev = EIXOS[s.rot]
         pts = [(s.origem[0] + eu[0] * u + ev[0] * v, s.origem[1] + eu[1] * u + ev[1] * v)
-               for u in (-extra - 1, s.avanco + 1) for v in (-0.8 * s.tamanho, (0.22 if extra else 0.05) * s.tamanho)]
+               for u in (min(us), max(us)) for v in (-0.8 * s.tamanho, (0.22 if any(prefixos) else 0.05) * s.tamanho)]
         xs, ys = [p[0] + info.caixa[0] for p in pts], [info.caixa[3] - p[1] for p in pts]
         caixas.append((min(xs), min(ys), max(xs), max(ys)))
     return caixas

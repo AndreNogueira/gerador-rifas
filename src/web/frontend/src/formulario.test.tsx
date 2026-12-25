@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
@@ -168,6 +168,20 @@ describe("a sessão perde-se com a página aberta (issue #443)", () => {
     await waitFor(() => expect(screen.queryByTestId("descarregar")).toBeNull());
     expect(t("sessao-perdida")).toBeInTheDocument();
     expect(consultas()).toHaveLength(antes + 1);
+  });
+
+  it("quem está a escrever não vê o aviso «vai expirar»; quem para, vê (issue #474)", async () => {
+    vi.useFakeTimers({ toFake: ["setInterval", "clearInterval", "Date"] });
+    abrir();
+    await vi.waitFor(() => expect(t("resumo")).toHaveTextContent("1000 números"));
+    for (const ate of ["50", "60", "70"]) {
+      await vi.advanceTimersByTimeAsync(HORA / 2);
+      expect(screen.queryByTestId("aviso-sessao")).toBeNull();
+      fireEvent.change(t("ate"), { target: { value: ate } });
+      await vi.waitFor(() => expect(t("resumo")).toHaveTextContent(`${ate} números`));
+    }
+    await vi.advanceTimersByTimeAsync(HORA - 4 * 60_000);
+    expect(t("aviso-sessao")).toBeInTheDocument();
   });
 
   it("no fim do prazo pergunta sozinha, uma só vez, mesmo sem resposta; e só depois de o servidor a ter apagado", async () => {

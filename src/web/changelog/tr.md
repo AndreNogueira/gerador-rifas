@@ -153,6 +153,11 @@
 - **Tek bilet:** toplanacak tutarda «1 bilet» yazar ve uyarılarda artık «(s)» içeren kelimeler yok.
 - **Windows uygulaması (sonraki sürüm):** temayı veya dili değiştirmek artık fiyat listesini, afişi, takvimi ya da düzenleyiciyi kapatmaz; değişikliklerle çıkmadan önce sorulur. Kaydedilen dosyalar aynen yeniden açılır.
 - **Gizlilik politikası:** blogdaki bir YouTube videosunu izlediğinizde ne olduğunu açıklar.
+- **Hazır tasarımlarda seriler:** önek («A-») numara kutusuna ve koçana sığar, «No» yazısını kapatmaz.
+- **Oturum uyarısı:** «sona ermek üzere» uyarısı artık oluşturucuda yazarken çıkmaz.
+- **Afiş ve düzenleyicideki görseller:** reddedilen görselin iletisi doğru sınırı söyler ve düzenleyici 5 görseli asla aşmaz.
+- **Windows uygulamasında fiyat listesi (sonraki sürüm):** bir dosya açmak veya başka bir etkinlik seçmek artık çalışmanızı sormadan silmez.
+- **Metinler:** Brezilya Portekizcesi, Rusça, Lehçe ve Ukraynaca teslim etiketleri ve kılavuzun taşma payı hakkında söylediği düzeltildi.
 
 ## 3.104.0 — 2026-12-04
 

@@ -153,6 +153,11 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Un solo biglietto:** si legge «1 biglietto» nell’importo da raccogliere, e gli avvisi non hanno più parole con «(s)».
 - **App Windows (prossima versione):** cambiare tema o lingua non chiude più il listino, il manifesto, il calendario né l’editor, e uscire con modifiche non salvate chiede prima conferma. I file salvati si riaprono uguali.
 - **Informativa sulla privacy:** spiega cosa succede quando si guarda un video di YouTube sul blog.
+- **Serie nei modelli pronti:** il prefisso («A-») sta dentro il riquadro del numero e sulla matrice, senza coprire il «N°».
+- **Avviso di sessione:** «sta per scadere» non appare più mentre si scrive nel generatore.
+- **Immagini nel manifesto e nell’editor:** il messaggio di un’immagine rifiutata indica il limite giusto, e l’editor non supera mai le 5 immagini.
+- **Listino nell’app Windows (prossima versione):** aprire un file o scegliere un’altra occasione non cancella più il lavoro senza chiedere.
+- **Testi:** corretti il portoghese del Brasile, le etichette di ritiro in russo, polacco e ucraino e ciò che il tutorial dice dell’abbondanza.
 
 ## 3.104.0 — 2026-12-04
 

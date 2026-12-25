@@ -153,6 +153,11 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Jeden los:** w kwocie do zebrania widnieje „1 los”, a komunikaty nie zawierają już słów z „(s)”.
 - **Aplikacja Windows (następna wersja):** zmiana motywu lub języka już nie zamyka cennika, plakatu, kalendarza ani edytora, a wyjście z niezapisanymi zmianami najpierw pyta. Zapisane pliki znów otwierają się tak samo.
 - **Polityka prywatności:** mówi, co się dzieje, gdy oglądasz film z YouTube na blogu.
+- **Serie w gotowych wzorach:** prefiks („A-”) mieści się w ramce numeru i na odcinku, nie zasłaniając „Nr”.
+- **Powiadomienie o sesji:** „wkrótce wygaśnie” nie pojawia się już, gdy piszesz w generatorze.
+- **Obrazy na plakacie i w edytorze:** komunikat o odrzuconym obrazie podaje właściwy limit, a edytor nigdy nie przekracza 5 obrazów.
+- **Cennik w aplikacji Windows (następna wersja):** otwarcie pliku lub wybór innej okazji nie kasuje już pracy bez pytania.
+- **Teksty:** poprawiono brazylijski portugalski, etykiety odbioru po rosyjsku, polsku i ukraińsku oraz to, co samouczek mówi o spadach.
 
 ## 3.104.0 — 2026-12-04
 

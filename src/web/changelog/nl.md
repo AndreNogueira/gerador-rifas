@@ -153,6 +153,11 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Eén lot:** er staat ‘1 lot’ in het bedrag dat moet worden opgehaald, en de meldingen bevatten geen woorden meer met ‘(s)’.
 - **Windows-app (volgende versie):** het wisselen van thema of taal sluit de prijslijst, het affiche, de kalender of de editor niet meer, en bij afsluiten met onopgeslagen wijzigingen wordt eerst gevraagd. Opgeslagen bestanden openen weer hetzelfde.
 - **Privacybeleid:** legt uit wat er gebeurt als u op de blog een YouTube-video bekijkt.
+- **Series op kant-en-klare ontwerpen:** het voorvoegsel (‘A-’) past in het nummervak en op de controlestrook, zonder het ‘Nr.’ te bedekken.
+- **Sessiemelding:** ‘verloopt binnenkort’ verschijnt niet meer terwijl u in de generator typt.
+- **Afbeeldingen in het affiche en de editor:** de melding bij een geweigerde afbeelding noemt de juiste limiet, en de editor komt nooit boven 5 afbeeldingen.
+- **Prijslijst in de Windows-app (volgende versie):** een bestand openen of een andere gelegenheid kiezen wist uw werk niet meer zonder te vragen.
+- **Teksten:** verbeterd zijn het Braziliaans-Portugees, de ophaaletiketten in het Russisch, Pools en Oekraïens en wat de handleiding over afloop zegt.
 
 ## 3.104.0 — 2026-12-04
 

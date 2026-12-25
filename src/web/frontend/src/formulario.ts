@@ -182,6 +182,7 @@ export function useFormulario(
   sessao: Sessao | null,
   ativo: boolean,
   aoFalhar: (e: unknown, sid: string) => void,
+  aoResponder: (sid: string) => void,
 ): Formulario {
   const { lingua } = useI18n();
   const [daLigacao] = useState(daLigacaoDeArranque);
@@ -244,14 +245,17 @@ export function useFormulario(
     const espera = setTimeout(() => {
       api
         .calcular(id, campos, controlo.signal)
-        .then(setCalculo)
+        .then((c) => {
+          setCalculo(c);
+          aoResponder(id);
+        })
         .catch((e) => aoFalhar(e, id)); // um cálculo perdido não é um erro (o seguinte corrige), mas a sessão pode já não existir
     }, 250);
     return () => {
       clearTimeout(espera);
       controlo.abort();
     };
-  }, [id, campos, gatilho, ativo, aoFalhar]);
+  }, [id, campos, gatilho, ativo, aoFalhar, aoResponder]);
 
   const mudar = useCallback((campo: keyof Campos, valor: string) => {
     if (porRepor.current) mexidos.current = { ...mexidos.current, [campo]: valor };

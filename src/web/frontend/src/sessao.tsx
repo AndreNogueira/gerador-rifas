@@ -99,6 +99,8 @@ interface Contexto {
   renovarSessao: () => Promise<void>;
   /** Um pedido que a página fez sozinha falhou: se foi por a sessão `sid` já não existir, larga-a (e diz-se no passo 1). */
   falharEmFundo: (e: unknown, sid: string) => void;
+  /** O servidor respondeu bem a um pedido da sessão `sid` que não traz o estado dela: o prazo recomeçou lá e recomeça aqui (issue #474). */
+  sessaoRenovada: (sid: string) => void;
   /**
    * Os ficheiros que a sessão tem agora, para «Guardar para a próxima vez»: pedem-se ao servidor, porque a página pode ter sido recarregada ou o
    * template ter vindo da galeria, do editor, dos vales ou das etiquetas. `null` se não se conseguiram ir buscar (e já se disse porquê).
@@ -153,6 +155,12 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
     setRegisto(s.trabalho.registo);
     setErroPrevia("");
     expira.current = { restantes: s.expira_em, desde: Date.now() };
+    setExpiraEmBreve(false);
+  }, []);
+
+  const sessaoRenovada = useCallback((sid: string) => {
+    if (id.current !== sid) return;
+    expira.current = { restantes: expira.current.restantes, desde: Date.now() };
     setExpiraEmBreve(false);
   }, []);
 
@@ -590,6 +598,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       expiraEmBreve,
       renovarSessao,
       falharEmFundo,
+      sessaoRenovada,
       ficheirosDaSessao: async () => {
         const sid = id.current;
         if (!sid) return { template: null, algarismos: null };
@@ -640,6 +649,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       t,
       falhar,
       falharEmFundo,
+      sessaoRenovada,
       perdeuFicheiros,
       erroAoAbrir,
       semLigacao,

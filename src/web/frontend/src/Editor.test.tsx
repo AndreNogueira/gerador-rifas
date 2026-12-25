@@ -1,12 +1,14 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import { lerGuardado, modeloComTalao, PADRAO_NUMERO, paraEnviar, problemas } from "./editor-modelo";
 import { ProvedorI18n } from "./i18n";
+import { MAX_ORIGINAL_MB } from "./imagem";
 import { ServidorFalso, TEXTOS } from "./servidor-falso";
 
-vi.mock("./imagem", () => ({
+vi.mock("./imagem", async (original) => ({
+  ...(await original<typeof import("./imagem")>()),
   prepararImagem: vi.fn(async (f: File) => {
     if (f.type !== "image/png") throw new Error("tipo");
     return { dados: "data:image/png;base64,iVBORw0KGgo=", largura: 200, altura: 100 };
@@ -255,13 +257,31 @@ describe("editor v2: histórico, duplicar, ordem, imagem e partilha", () => {
     expect(screen.getByTestId("editor-duplicar")).toBeEnabled();
   });
 
+  it("com 4 imagens, duas escolhidas de seguida deixam 5 e o desenho continua a servir (#475)", async () => {
+    abrir();
+    const ficheiro = await screen.findByTestId("editor-ficheiro");
+    const logo = new File(["x"], "logo.png", { type: "image/png" });
+    await userEvent.upload(ficheiro, logo);
+    await waitFor(() => expect(contar("imagem")).toBe(1));
+    for (let n = 2; n <= 4; n++) await userEvent.click(screen.getByTestId("editor-duplicar"));
+    expect(contar("imagem")).toBe(4);
+    fireEvent.change(ficheiro, { target: { files: [logo] } });
+    fireEvent.change(ficheiro, { target: { files: [logo] } });
+    await waitFor(() => expect(contar("imagem")).toBeGreaterThan(4));
+    await act(async () => undefined);
+    expect(contar("imagem")).toBe(5);
+    expect(screen.getByTestId("editor-usar")).toBeEnabled();
+  });
+
   it("uma imagem inválida mostra o aviso e não entra no desenho", async () => {
     abrir();
     await screen.findByTestId("editor-tela");
     fireEvent.change(screen.getByTestId("editor-ficheiro"), {
       target: { files: [new File(["x"], "x.gif", { type: "image/gif" })] },
     });
-    expect(await screen.findByTestId("editor-aviso")).toHaveTextContent("PNG ou JPG");
+    expect(await screen.findByTestId("editor-aviso")).toHaveTextContent(
+      `PNG ou JPG até ${MAX_ORIGINAL_MB} MB`,
+    );
     expect(contar("imagem")).toBe(0);
   });
 

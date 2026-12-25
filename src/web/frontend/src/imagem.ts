@@ -9,12 +9,14 @@ export interface ImagemPronta {
 }
 
 const TIPOS = ["image/png", "image/jpeg"];
-const MAX_ORIGINAL = 12 * 1024 * 1024;
+/** O maior ficheiro que o browser aceita para reduzir (o que a mensagem de erro diz). */
+export const MAX_ORIGINAL_MB = 12;
 
 const bytesDe = (dataUrl: string) => Math.floor(((dataUrl.length - dataUrl.indexOf(",") - 1) * 3) / 4);
 
 export async function prepararImagem(ficheiro: File): Promise<ImagemPronta> {
-  if (!TIPOS.includes(ficheiro.type) || ficheiro.size > MAX_ORIGINAL) throw new Error("tipo");
+  if (!TIPOS.includes(ficheiro.type) || ficheiro.size > MAX_ORIGINAL_MB * 1024 * 1024)
+    throw new Error("tipo");
   const bitmap = await createImageBitmap(ficheiro);
   try {
     const k = Math.min(1, LIMITES.imagemLado / Math.max(bitmap.width, bitmap.height));

@@ -153,6 +153,11 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Jeden los:** v částce k výběru se čte „1 los“ a upozornění už neobsahují slova s „(s)“.
 - **Aplikace pro Windows (příští verze):** změna motivu nebo jazyka už nezavírá ceník, plakát, kalendář ani editor, a odchod s neuloženými změnami se nejdřív zeptá. Uložené soubory se otevírají stejně jako dřív.
 - **Zásady ochrany osobních údajů:** popisují, co se stane, když si na blogu prohlédnete video z YouTube.
+- **Série u hotových návrhů:** předpona („A-“) se vejde do rámečku čísla i na útržek a nezakrývá „Č.“.
+- **Upozornění na relaci:** „brzy vyprší“ se už nezobrazuje, když v generátoru píšete.
+- **Obrázky na plakátu a v editoru:** zpráva o odmítnutém obrázku uvádí správný limit a editor nikdy nepřekročí 5 obrázků.
+- **Ceník v aplikaci pro Windows (příští verze):** otevření souboru nebo volba jiné příležitosti už nesmaže práci bez zeptání.
+- **Texty:** opravena brazilská portugalština, štítky k vyzvednutí v ruštině, polštině a ukrajinštině a to, co návod říká o spadávce.
 
 ## 3.104.0 — 2026-12-04
 

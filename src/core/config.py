@@ -62,7 +62,7 @@ def preferencias(cfg: dict, caminhos: bool = True) -> dict:
             saida[chave] = str(cfg[chave])
     if cfg.get("visual") in VISUAIS_CONFIG:
         saida["visual"] = cfg["visual"]
-    if cfg.get("papel") in PAPEIS:
+    if cfg.get("papel") in tuple(PAPEIS):         # tuplo: num dicionario, uma lista ou um objeto dava TypeError
         saida["papel"] = cfg["papel"]
     if cfg.get("modo") in MODOS:
         saida["modo"] = cfg["modo"]

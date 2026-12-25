@@ -167,6 +167,11 @@ export interface Problemas {
   elementos: boolean;
 }
 
+/** Cabe mais uma imagem no desenho (nos dois limites: o das imagens e o dos elementos)? */
+export const cabeImagem = (d: Desenho) =>
+  d.elementos.length < LIMITES.elementos &&
+  d.elementos.filter((e) => e.tipo === "imagem").length < LIMITES.imagens;
+
 export function problemas(d: Desenho): Problemas {
   const n = d.elementos.filter((e) => e.tipo === "numero").length;
   const mau = d.elementos.find((e) => e.tipo === "texto" && PADRAO_NUMERO.test(e.texto));

@@ -102,11 +102,51 @@ def test_guardar_ou_abrir_o_ficheiro_deixa_a_janela_sem_alteracoes(mundo, tmp_pa
         assert f is not None and j.pode_fechar()
         j.v_titulo.set("Outro")
         assert not j.pode_fechar()
-        assert j._abrir_ficheiro(str(f)) and j.pode_fechar()
+        mundo.resposta = True                                                     # abrir por cima do que mudou pergunta (#490)
+        assert j._abrir_ficheiro(str(f))
+        mundo.resposta = False
+        assert j.pode_fechar()
         j._guardar_pdf(str(tmp_path / "x.pdf"))
         j.v_titulo.set("Outra vez")
         j._guardar_pdf(str(tmp_path / "x.pdf"))                                   # um PDF não se volta a abrir: não conta como guardado
         assert not j.pode_fechar()
+
+
+# ------------------------------------------------------------------ o que troca o trabalho por outro (#490)
+@pytest.mark.parametrize("nome", ["precario", "cartaz"])
+def test_abrir_um_ficheiro_por_cima_de_alteracoes_pergunta_primeiro(mundo, tmp_path, nome):
+    j = mundo.abrir(nome)
+    f = str(j._guardar_ficheiro(str(tmp_path / f"x.{nome}")))
+    assert j._abrir_ficheiro(f) and mundo.perguntas == []                          # nada a perder: não pergunta
+    EDITAR[nome](j)
+    antes = j.estado()
+    assert not j._abrir_ficheiro(f) and j.estado() == antes and len(mundo.perguntas) == 1
+    mau = tmp_path / f"mau.{nome}"
+    mau.write_bytes(b"x")
+    assert not j._abrir_ficheiro(str(mau)) and len(mundo.perguntas) == 1           # um ficheiro que não serve não troca nada: nem se pergunta
+    mundo.resposta = True
+    assert j._abrir_ficheiro(f) and j.estado() != antes and len(mundo.perguntas) == 2
+
+
+def test_escolher_outra_ocasiao_pergunta_so_se_houver_alteracoes_e_ao_desistir_o_menu_volta(mundo):
+    j = mundo.abrir("precario")
+    a, b, c = (j._nome_ocasiao(o) for o in j.ocasioes[:3])
+
+    def escolher(nome):
+        j.m_ocasiao.set(nome)                                                      # o que o menu a sério faz antes de chamar o comando
+        j.m_ocasiao.cget("command")(nome)
+    for nome in (a, b, c):                                                         # de ocasião em ocasião, sem mexer em nada
+        escolher(nome)
+    assert mundo.perguntas == [] and j.pode_fechar()
+    j.linhas[0]["nome"] = "Bifana da casa"
+    antes = j.estado()
+    escolher(a)
+    assert len(mundo.perguntas) == 1 and j.estado() == antes and j.m_ocasiao.get() == c
+    mundo.resposta = True
+    escolher(a)
+    assert j.estado() != antes and j.m_ocasiao.get() == a and j.v_ocasiao.get() == j.ocasioes[0].id
+    mundo.resposta = False
+    assert not j.pode_fechar()                                                     # o que não se trocou (o título, as linhas livres) continua por guardar
 
 
 # ------------------------------------------------------------------ o que se guarda volta a abrir igual (#447)
@@ -147,6 +187,7 @@ def test_o_precario_guardado_volta_igual(mundo, tmp_path):
     assert j._guardar_ficheiro(str(f)) == f
     j.v_titulo.set("Outra")
     j.v_preco[chave].set("9")
+    mundo.resposta = True
     assert j._abrir_ficheiro(str(f)) and j.precario() == antes
 
 
@@ -161,6 +202,7 @@ def test_um_cartaz_que_nao_se_voltava_a_abrir_nao_se_guarda_e_diz_porque(mundo, 
     antes = j.cartaz()
     assert j._guardar_ficheiro(str(f)) == f
     j.v_titulo.set("Outro")
+    mundo.resposta = True
     assert j._abrir_ficheiro(str(f)) and j.cartaz() == antes
 
 

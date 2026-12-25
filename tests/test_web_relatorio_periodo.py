@@ -145,6 +145,7 @@ def test_no_dia_1_sai_o_mes_e_na_quarta_ainda_se_apanha_a_semana_que_dormiu(tmp_
     h, m, r, est = preparar(tmp_path)
     rede = Rede()
     assert rp.enviar_periodicos_se_devido(r, h, m, None, est, ts(2026, 12, 2, 8), rede) == ["semana:2026-11-23", "mes:2026-11"]           # o serviço dormia na segunda e no dia 1
+    assert [p.get_header("Idempotency-key") for p in rede.pedidos] == ["relatorio:semana:2026-11-23", "relatorio:mes:2026-11"]
     assert "novembro de 2026" in json.loads(rede.pedidos[1].data)["subject"]
 
 

@@ -17,6 +17,7 @@ parte: `AGENTS.md` §4.3 proíbe acordar o Neon de minuto a minuto sem uma escri
 from __future__ import annotations
 
 import json
+import re
 import secrets
 import time
 
@@ -24,6 +25,7 @@ from .bd_simples import BaseSql
 
 DIAS = 90
 TAMANHO_CODIGO = 9                       # secrets.token_urlsafe(9): 12 carateres, 72 bits
+CODIGO = re.compile(r"[A-Za-z0-9_-]{12}")
 _ESQUEMA = ("CREATE TABLE IF NOT EXISTS guardados_codigo(codigo TEXT PRIMARY KEY, nome TEXT NOT NULL, opcoes TEXT NOT NULL, "
             "criado_em BIGINT NOT NULL)",)
 
@@ -52,7 +54,10 @@ class GuardadosCodigo(BaseSql):
         raise RuntimeError("sem codigo livre")
 
     def obter(self, codigo: str) -> tuple[str, dict] | None:
-        """(nome, opções) ou None se o código não existe ou já passou o prazo."""
+        """(nome, opções) ou None se o código não existe ou já passou o prazo. O que não tem a forma de um código nosso nem vai à
+        base: um carácter nulo é um erro no Postgres, e passava por «base em baixo» (#476)."""
+        if not CODIGO.fullmatch(codigo):
+            return None
         linhas = self._executar("SELECT nome, opcoes FROM guardados_codigo WHERE codigo = %s AND criado_em >= %s",
                                 (codigo, self._expirado_antes()))
         if not linhas:

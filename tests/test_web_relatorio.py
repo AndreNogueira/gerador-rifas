@@ -1,5 +1,6 @@
 """O relatório diário por e-mail (`web/relatorio.py`): o dia certo, o envio único, a falha que se repete, a privacidade e o painel."""
 import http.client
+import io
 import json
 import logging
 import os
@@ -275,14 +276,45 @@ def test_uma_resposta_cortada_a_meio_e_uma_falha_como_as_outras(monkeypatch):
 
     def cai(*a, **k):
         raise http.client.BadStatusLine("x")
-    with pytest.raises(email_envio.ErroEmail, match="^IncompleteRead$"):
-        email_envio.enviar(CHAVE, "a@x.pt", [DESTINO], "a", "h", "t", cortada)
+    with pytest.raises(email_envio.ErroEmail, match="^BadStatusLine$"):
+        email_envio.enviar(CHAVE, "a@x.pt", [DESTINO], "a", "h", "t", cai)
     with pytest.raises(github_issues.ErroGithub, match="^IncompleteRead$"):
         github_issues.criar_issue("tok", "dono/repo", "T", "B", abrir=cortada)
     with pytest.raises(s3_simples.ErroS3, match="^BadStatusLine$"):
         s3_simples.gravar("https://s3.exemplo.pt", "r", "b", "k", b"x", "id", "segredo", abrir=cai)
     monkeypatch.setattr(manter_acordado.urllib.request, "urlopen", cai)
     assert manter_acordado.chamar("https://x.exemplo.pt/health")[0] is False                       # no anti-sono, parava a tarefa até ao arranque seguinte
+
+
+def test_um_200_cortado_a_meio_conta_como_enviado_e_nao_repete_o_email(tmp_path, ligado):
+    """O serviço aceitou o e-mail; por a resposta chegar cortada, o relatório voltava a sair de hora a hora (#472)."""
+    m, rel, est = preparar(tmp_path)
+    pedidos = []
+
+    def cortada(pedido, timeout=0):
+        pedidos.append(pedido)
+        return Cortada()
+    assert relatorio.enviar_se_devido(rel, m, None, est, ts(2026, 11, 19, 1), cortada) == "enviado"
+    for estado in (est, relatorio.EstadoRelatorio()):                                             # o mesmo processo e um arranque novo
+        assert relatorio.enviar_se_devido(rel, m, None, estado, ts(2026, 11, 19, 3), cortada) == "ja_enviado"
+    assert len(pedidos) == 1
+
+
+def test_a_chave_de_idempotencia_so_tem_o_tipo_e_o_dia_e_e_a_mesma_em_cada_tentativa(tmp_path, ligado):
+    m, rel, est = preparar(tmp_path)
+    rede = Rede(falhas=1, erro=TimeoutError())                                                     # sem resposta: não se sabe se o e-mail saiu
+    assert relatorio.enviar_se_devido(rel, m, None, est, ts(2026, 11, 19, 1), rede) == "falhou"
+    assert relatorio.enviar_se_devido(rel, m, None, est, ts(2026, 11, 19, 2, 10), rede) == "enviado"
+    assert [p.get_header("Idempotency-key") for p in rede.pedidos] == ["relatorio:dia:2026-11-18"] * 2
+    relatorio.enviar_relatorio(m, None, date(2026, 11, 18), LISBOA, rede, teste=True)
+    assert rede.pedidos[-1].get_header("Idempotency-key") is None                                  # um teste pode repetir-se
+
+
+@pytest.mark.parametrize(("nome", "resultado"), [("invalid_idempotent_request", "enviado"), ("concurrent_idempotent_requests", "falhou")])
+def test_o_409_do_mesmo_relatorio_ja_aceite_nao_se_repete(tmp_path, ligado, nome, resultado):
+    m, rel, est = preparar(tmp_path)
+    erro = urllib.error.HTTPError(email_envio.API, 409, "x", {}, io.BytesIO(json.dumps({"name": nome}).encode()))
+    assert relatorio.enviar_se_devido(rel, m, None, est, ts(2026, 11, 19, 1), Rede(falhas=1, erro=erro)) == resultado
 
 
 def test_o_email_envio_recusa_sem_chave_ou_destino():

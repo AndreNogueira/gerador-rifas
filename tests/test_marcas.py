@@ -6,7 +6,7 @@ import pytest
 from pypdf import PdfReader
 
 import core
-from core import escolha_folha
+from core import escolha_folha, i18n
 from conftest import erro_de, numeros_pdf
 
 MM = core.MM
@@ -102,3 +102,46 @@ def test_o_talao_e_o_canhoto_ja_levam_o_mesmo_numero_duas_vezes(tmp_path, prep1)
 def test_o_template_de_varias_rifas_nao_tem_folha_nem_marcas(fx):
     prep5 = core.preparar(fx("template_exemplo.pdf"), fx("digitos_exemplo.pdf"))
     assert prep5.disp is None and not escolha_folha.tem_folha(prep5.info)
+
+
+def test_o_modelo_com_sangria_sai_cortado_pela_linha_de_corte_e_sem_a_sangria(tmp_path):
+    """O que o tutorial diz da sangria (#480): a rifa é o que está dentro da TrimBox; o que está fora não chega à folha, nem com marcas de corte."""
+    import pypdfium2 as pdfium
+    from reportlab.pdfgen import canvas
+
+    from core import galeria
+    modelo, digitos, sangria = tmp_path / "m.pdf", tmp_path / "d.pdf", 3 * MM
+    c = canvas.Canvas(str(modelo), pagesize=(200 + 2 * sangria, 100 + 2 * sangria))
+    c.setFillColorRGB(1, 0, 0)                                            # a sangria a vermelho, a rifa a verde
+    c.rect(0, 0, 200 + 2 * sangria, 100 + 2 * sangria, stroke=0, fill=1)
+    c.setFillColorRGB(0.6, 0.9, 0.6)
+    c.rect(sangria, sangria, 200, 100, stroke=0, fill=1)
+    c.setFillColorRGB(0, 0, 0)
+    c.setFont("Helvetica-Bold", 24)
+    c.drawString(80, 50, "0001")
+    c.setTrimBox((sangria, sangria, sangria + 200, sangria + 100))
+    c.showPage()
+    c.save()
+    digitos.write_bytes(galeria.criar_algarismos())
+    prep = _folha(core.preparar(modelo, digitos), True, espacos=True)
+    assert (round(prep.disp.celula.width), round(prep.disp.celula.height)) == (200, 100)
+    doc = pdfium.PdfDocument(core.pdf_da_previa(prep, 1, 4))
+    r, g, _b = doc[0].render(scale=2).to_pil().convert("RGB").split()
+    doc.close()
+    vermelhos = sum(a > 200 and b < 60 for a, b in zip(r.tobytes(), g.tobytes(), strict=True))          # vermelho cheio: a borda suavizada nao conta
+    assert vermelhos == 0
+
+
+# a palavra da sangria em cada língua, a mesma no tutorial e no guia das gráficas
+SANGRIA = {"pt": "não acrescenta sangria", "pt-br": "não acrescenta sangria", "en": "does not add bleed", "es": "no añade sangrado", "fr": "n'ajoute pas de fond perdu",
+           "de": "fügt keinen Beschnitt hinzu", "it": "non aggiunge l'abbondanza", "nl": "voegt geen afloop toe", "pl": "nie dodaje spadów", "sv": "lägger inte till utfall",
+           "cs": "nepřidává spadávku", "ro": "nu adaugă margini de tăiere (bleed)", "el": "δεν προσθέτει ξακρίσματα (bleed)", "ru": "не добавляет вылеты под обрез",
+           "tr": "taşma payı eklemez", "zh": "不会添加出血", "ja": "塗り足しを追加", "ko": "도련(블리드)을 추가하지 않", "hi": "ब्लीड नहीं जोड़ता", "ca": "no afegeix sagnat",
+           "uk": "не додає вильотів під обріз", "id": "tidak menambahkan bleed", "vi": "không thêm phần tràn lề"}
+
+
+@pytest.mark.parametrize("lg", list(i18n.LINGUAS))
+def test_o_tutorial_e_o_guia_das_graficas_dizem_o_mesmo_da_sangria(lg):
+    graficas = pytest.importorskip("web.guias.graficas", reason="a webapp precisa do grupo `web` (uv sync)")
+    assert SANGRIA[lg] in graficas.DADOS[lg]["dicas"][2]
+    assert SANGRIA[lg] in i18n.TEXTOS[lg]["tut_f_marcas_b"]

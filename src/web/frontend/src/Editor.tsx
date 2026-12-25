@@ -11,6 +11,7 @@ import { api } from "./api";
 import { useHistorico } from "./editor-historico";
 import {
   ASCENTE,
+  cabeImagem,
   type Desenho,
   dePartilha,
   type Elemento,
@@ -28,7 +29,7 @@ import {
   tamanhoDaImagem,
 } from "./editor-modelo";
 import { useI18n } from "./i18n";
-import { prepararImagem } from "./imagem";
+import { MAX_ORIGINAL_MB, prepararImagem } from "./imagem";
 import { AvisoRascunhoAnterior, useRascunhoAnterior } from "./RascunhoAnterior";
 import { textoDoErro } from "./rede";
 import { enderecoPublico, navegar } from "./rota";
@@ -230,9 +231,9 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
     anterior.largar();
   };
 
-  const imagensCheias = d.elementos.filter((e) => e.tipo === "imagem").length >= LIMITES.imagens;
+  const imagensCheias = !cabeImagem(d);
   const podeDuplicar =
-    !!atual && d.elementos.length < LIMITES.elementos && !(atual.tipo === "imagem" && imagensCheias);
+    !!atual && (atual.tipo === "imagem" ? !imagensCheias : d.elementos.length < LIMITES.elementos);
   const duplicar = () => {
     if (!atual || !podeDuplicar) return;
     const copia: Elemento = { ...atual, id: novoId(), x: atual.x + 10, y: atual.y + 10 };
@@ -260,11 +261,12 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
         dados: im.dados,
         ...tamanhoDaImagem(im.largura, im.altura),
       };
-      setD((x) => ({ ...x, elementos: [...x.elementos, e] }));
+      // conta-se outra vez aqui: outra imagem, ou outro elemento, pode ter entrado enquanto esta se preparava (issue #475)
+      setD((x) => (cabeImagem(x) ? { ...x, elementos: [...x.elementos, e] } : x));
       setSel(e.id);
       setAviso("");
     } catch {
-      setAviso(t("web_editor_imagem_invalida"));
+      setAviso(t("web_editor_imagem_invalida", { mb: MAX_ORIGINAL_MB }));
     }
   };
   const partilhar = async () => {

@@ -153,6 +153,11 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **One ticket:** the amount to raise now reads “1 ticket”, and the warnings no longer have words with “(s)”.
 - **Windows app (next version):** changing the theme or language no longer closes the price list, poster, calendar or editor, and quitting with unsaved changes asks first. Saved files open the same as before.
 - **Privacy policy:** says what happens when you watch a YouTube video on the blog.
+- **Series on ready-made designs:** the prefix (“A-”) fits inside the number box and on the stub, without covering the “No.”.
+- **Session notice:** “about to expire” no longer appears while you are typing in the generator.
+- **Images in the poster and the editor:** the message for a rejected image gives the right limit, and the editor never goes over 5 images.
+- **Price list in the Windows app (next version):** opening a file or choosing another occasion no longer erases your work without asking.
+- **Texts:** corrected the Brazilian Portuguese, the pick-up tickets in Russian, Polish and Ukrainian, and what the tutorial says about bleed.
 
 ## 3.104.0 — 2026-12-04
 
