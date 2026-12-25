@@ -573,7 +573,7 @@ T = {
     "web_precario_combo_nenhum": "— немає —",
     "web_precario_combo_nome": "Назва комбо (необов'язково)",
     "web_precario_combo_juntar": "Додати комбо",
-    "web_etiquetas_levantar": "Отримати:",
+    "web_etiquetas_levantar": "Отримати",
     "web_etiquetas_menu": "Меню",
     "err_etiquetas": "Для етикеток потрібно від 1 до {max} копій на позицію та допустимі назви зон.",
     "err_etiquetas_limite": "Забагато етикеток: не більше {max} за один запит (зменште кількість копій або позицій).",

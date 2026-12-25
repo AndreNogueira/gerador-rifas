@@ -1,5 +1,6 @@
 """As etiquetas (senhas) de levantamento (`core/etiquetas.py`): uma por cópia de cada artigo, com a zona onde se levanta, agrupadas por zona; os combos dão uma senha por artigo."""
 import io
+from dataclasses import replace
 
 import pytest
 from core import etiquetas, i18n, moeda, precario_catalogo as cat
@@ -60,6 +61,15 @@ def test_sai_em_todas_as_linguas_e_moedas(lg):
     p = Precario(linhas=(Linha(artigo="agua", preco=1000), Linha(artigo="bolo", preco=2000), Linha(combo=("agua", "bolo"))), titulo="Festa", lingua=lg, moeda=moeda.moeda_por_omissao(lg))
     pdf = etiquetas.criar_pdf(Etiquetas(p, {"bebidas": "Bar", "doces": "Doces"}, copias=2))
     assert pdf.startswith(b"%PDF") and len(PdfReader(io.BytesIO(pdf)).pages) == 1
+
+
+@pytest.mark.parametrize("lg", list(i18n.LINGUAS))
+def test_a_faixa_do_levantamento_tem_um_so_dois_pontos(lg):
+    """O código junta «: » ao rótulo; em russo, polaco e ucraniano a tradução já o trazia: «Получить:: Bar» (#482)."""
+    assert not i18n.traduzir("web_etiquetas_levantar", lg).rstrip().endswith((":", "："))
+    texto = texto_do_pdf(etiquetas.criar_pdf(base(copias=1, precario=replace(base().precario, lingua=lg))))
+    faixas = [linha for linha in texto.splitlines() if linha.endswith("Bar")]
+    assert faixas and all(linha.count(":") == 1 for linha in faixas), faixas
 
 
 def test_nomes_compridos_quebram_em_duas_linhas_ou_cortam_com_reticencias():
