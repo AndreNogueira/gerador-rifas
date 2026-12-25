@@ -1,4 +1,4 @@
-import { cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
@@ -253,6 +253,22 @@ describe("editor v2: histórico, duplicar, ordem, imagem e partilha", () => {
     expect(screen.getByTestId("editor-usar")).toBeEnabled();
     fireEvent.focus(screen.getAllByTestId("el-texto")[0] as HTMLElement); // o resto continua a poder duplicar-se
     expect(screen.getByTestId("editor-duplicar")).toBeEnabled();
+  });
+
+  it("com 4 imagens, duas escolhidas de seguida deixam 5 e o desenho continua a servir (#475)", async () => {
+    abrir();
+    const ficheiro = await screen.findByTestId("editor-ficheiro");
+    const logo = new File(["x"], "logo.png", { type: "image/png" });
+    await userEvent.upload(ficheiro, logo);
+    await waitFor(() => expect(contar("imagem")).toBe(1));
+    for (let n = 2; n <= 4; n++) await userEvent.click(screen.getByTestId("editor-duplicar"));
+    expect(contar("imagem")).toBe(4);
+    fireEvent.change(ficheiro, { target: { files: [logo] } });
+    fireEvent.change(ficheiro, { target: { files: [logo] } });
+    await waitFor(() => expect(contar("imagem")).toBeGreaterThan(4));
+    await act(async () => undefined);
+    expect(contar("imagem")).toBe(5);
+    expect(screen.getByTestId("editor-usar")).toBeEnabled();
   });
 
   it("uma imagem inválida mostra o aviso e não entra no desenho", async () => {
