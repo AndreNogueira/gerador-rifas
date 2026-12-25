@@ -21,6 +21,7 @@ import {
 import { useDialogos } from "./dialogos";
 import { useI18n } from "./i18n";
 import { esquecerAlgarismos, guardarAlgarismos, lerAlgarismos } from "./memoria";
+import { erroDeConteudo, textoDoErro } from "./rede";
 import { useLocalizacao } from "./rota";
 import { esquecerSessao, guardarSessao, lerSessao, reservarSessao } from "./sessaoGuardada";
 
@@ -74,11 +75,12 @@ interface Contexto {
   pedirPrevia: (c: Campos, automatico?: boolean) => Promise<boolean>;
   /** Porque falhou a última pré-visualização automática ("" = nada a mostrar). */
   erroPrevia: string;
+  /** Essa falha passa sozinha (sem rede, servidor ocupado): vale a pena voltar a tentar sem ninguém mudar nada. */
+  erroPreviaPassageiro: boolean;
   /** `chaveDaPrevia` dos campos com que se fez a pré-visualização que se vê ("" = nenhuma). */
   previaDe: string;
-  /** `confirmacao`: texto a confirmar antes de gerar (muitas rifas por folha); vazio = não pergunta. */
-  /** Devolve se a geração começou. */
-  pedirGerar: (c: Campos, confirmacao: string) => Promise<boolean>;
+  /** Pergunta primeiro ao servidor se há algo a confirmar com estes campos (muitas rifas por folha). Devolve se a geração começou. */
+  pedirGerar: (c: Campos) => Promise<boolean>;
   cancelar: () => Promise<void>;
   /** O nome do ficheiro dos algarismos reutilizado da última vez nesta sessão ("" se não houve). */
   algarismosLembrados: string;
@@ -119,6 +121,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   const [registo, setRegisto] = useState<string[]>([]);
   const [ocupado, setOcupado] = useState<Ocupado>(null);
   const [erroPrevia, setErroPrevia] = useState("");
+  const [previaPassageira, setPreviaPassageira] = useState(false); // a última falha não foi do que se pediu
   const [previaDe, setPreviaDe] = useState("");
   const [semLigacao, setSemLigacao] = useState(false);
   const [perdeuFicheiros, setPerdeuFicheiros] = useState(false);
@@ -506,6 +509,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
           },
         ),
       erroPrevia,
+      erroPreviaPassageiro: !!erroPrevia && previaPassageira,
       previaDe,
       pedirPrevia: async (c, automatico = false) => {
         const sid = id.current;
@@ -526,16 +530,32 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
           return true;
         } catch (e) {
           if (sessaoPerdida(e)) falharEmFundo(e, sid);
-          else if (id.current === sid) setErroPrevia(e instanceof ErroApi ? e.message : t("web_erro_rede"));
+          else if (id.current === sid) {
+            setErroPrevia(textoDoErro(e, t));
+            // um 500 é o motor a falhar (ou a esgotar o tempo) com este template: repetir só o voltava a ocupar
+            setPreviaPassageira(!erroDeConteudo(e) && !(e instanceof ErroApi && e.estado === 500));
+          }
           return false;
         } finally {
           setOcupado(null);
         }
       },
-      pedirGerar: async (c, confirmacao) => {
-        if (!id.current) return false;
+      pedirGerar: async (c) => {
+        const sid = id.current;
+        if (!sid) return false;
+        let confirmacao: string;
+        setOcupado("gerar");
+        try {
+          confirmacao = (await api.calcular(sid, c)).confirmar; // o cálculo que está no ecrã pode ainda ser o do campo anterior (issue #444)
+        } catch (e) {
+          await falhar(e, sid);
+          return false;
+        } finally {
+          setOcupado(null);
+        }
+        if (id.current !== sid) return false;
         if (confirmacao && !(await confirmar(confirmacao, t("gerar")))) return false;
-        return tentar("gerar", (sid) => api.gerar(sid, c));
+        return tentar("gerar", (atual) => api.gerar(atual, c));
       },
       cancelar: async () => {
         const sid = id.current;
@@ -609,6 +629,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       registo,
       ocupado,
       erroPrevia,
+      previaPassageira,
       previaDe,
       lembrado,
       tentar,

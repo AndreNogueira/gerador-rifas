@@ -205,6 +205,23 @@ def test_previa_com_prefixo_cor_e_saltos(prep5):
     assert "A-" in texto and "0001" in texto and "0004" in texto and "0002" not in texto and "0003" not in texto
 
 
+@pytest.mark.parametrize("kw, de, ate", [
+    (dict(inicio=1, fim=500, saltar=((1, 100),)), "0101", "0105"),                          # os saltados nao contam (#444)
+    (dict(inicio=1, fim=500, saltar=((2, 3), (5, 90))), "0001", "0093"),
+    (dict(inicio=1, fim=500, prefixos=("A-", "B-")), "A-0001", "A-0005"),                   # a 1.a serie, com o prefixo que se ve na folha
+    (dict(inicio=1, fim=500, prefixos=("A-",), saltar=((1, 100),)), "A-0101", "A-0105"),
+    (dict(inicio=7, fim=9), "0007", "0009"), (dict(inicio=9998, fim=12000), "09998", "10002"),
+])
+def test_titulo_da_previa_diz_o_que_a_folha_mostra(tmp_path, prep5, kw, de, ate):
+    tr = _t(**kw)
+    chave, numeros = pedido.titulo_da_previa(tr, prep5.por_pagina)
+    assert (chave, numeros) == ("previa_titulo_n", {"de": de, "ate": ate})
+    pdf = tmp_path / "previa.pdf"
+    pdf.write_bytes(core.pdf_da_previa(prep5, tr.inicio, tr.digitos, tr.fim, tr.prefixos[0] if tr.prefixos else "", None, tr.saltar))
+    desenhados = [x for folha in numeros_pdf(pdf, max(tr.digitos, len(str(tr.fim)))) for x in folha]
+    assert (min(desenhados), max(desenhados)) == (de.split("-")[-1], ate.split("-")[-1])
+
+
 def test_numeros_salta_os_intervalos_inteiros(monkeypatch):
     def range_curto(*a):                                                           # nunca se percorre o intervalo todo, so o que sobra
         assert len(range(*a)) <= 1000

@@ -535,8 +535,10 @@ def _validate(s: SessaoEstado, c: Campos, lg: str, pasta: Path, geracao: bool) -
     try:
         with i18n.com_lingua(lg):
             tr = trabalho_dos_campos(c)
-            if not geracao and (not 1 <= tr.digitos <= core.MAX_DIGITOS or tr.fim < tr.inicio):
-                raise core.ErroRifas("conf_numeros")             # a pre-visualizacao pede numeros validos; ao gerar, quem fala e o motor
+            if not geracao:                                      # a pre-visualizacao pede numeros validos; ao gerar, quem fala e o motor
+                if not 1 <= tr.digitos <= core.MAX_DIGITOS or tr.fim < tr.inicio:
+                    raise core.ErroRifas("conf_numeros")
+                core.series.validar_extras(tr)                   # p. ex. os saltos comem o intervalo todo: nao ha nada a desenhar
             disp, _ = folha_dos_campos(s.info, c)
             if geracao:
                 if not tr.nome:
@@ -581,7 +583,7 @@ async def preview(id_: str, campos: Campos, request: Request, serv: Servico = De
         serv.metricas.evento("funil", "previa_vista")
     _save(serv, s, "previa.pdf", r[1], lg)
     s.previa_n += 1
-    s.previa_titulo = ("previa_titulo_n", {"de": tr.inicio, "ate": min(tr.fim, tr.inicio + r[2] - 1)})
+    s.previa_titulo = pedido.titulo_da_previa(tr, r[2])
     return vista(s, lg, pasta)
 
 
