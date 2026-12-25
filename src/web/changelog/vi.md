@@ -153,6 +153,11 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Chỉ một vé:** số tiền cần gây quỹ hiển thị «1 vé», và thông báo không còn từ có «(s)».
 - **Ứng dụng Windows (phiên bản tới):** đổi giao diện hoặc ngôn ngữ không còn đóng bảng giá, áp phích, lịch hay trình chỉnh sửa; thoát khi còn thay đổi chưa lưu sẽ hỏi trước. Các file đã lưu mở lại y như cũ.
 - **Chính sách bảo mật:** giải thích điều gì xảy ra khi bạn xem video YouTube trên blog.
+- **Sê-ri trên các thiết kế có sẵn:** tiền tố («A-») nằm gọn trong ô số và trên cuống vé, không che chữ «Số».
+- **Thông báo phiên:** «sắp hết hạn» không còn hiện khi bạn đang gõ trong trình tạo.
+- **Ảnh trong áp phích và trình chỉnh sửa:** thông báo khi ảnh bị từ chối nêu đúng giới hạn, và trình chỉnh sửa không bao giờ vượt quá 5 ảnh.
+- **Bảng giá trong ứng dụng Windows (phiên bản tới):** mở file hoặc chọn dịp khác không còn xóa công việc mà không hỏi.
+- **Văn bản:** đã sửa tiếng Bồ Đào Nha Brazil, nhãn nhận hàng bằng tiếng Nga, Ba Lan và Ukraina, và phần hướng dẫn nói về tràn lề.
 
 ## 3.104.0 — 2026-12-04
 

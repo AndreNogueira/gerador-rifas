@@ -155,6 +155,11 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Um só bilhete:** lê-se «1 bilhete» no valor a angariar, e os avisos já não têm palavras com «(s)».
 - **App Windows (próxima versão):** mudar o tema ou a língua já não fecha o preçário, o cartaz, o calendário nem o editor, e sair com alterações pergunta primeiro. Os ficheiros guardados voltam a abrir iguais.
 - **Política de privacidade:** diz o que acontece quando vê um vídeo do YouTube no blog.
+- **Séries nos desenhos prontos:** o prefixo («A-») cabe dentro da caixa do número e no talão, sem passar por cima do «Nº».
+- **Aviso de sessão:** «vai expirar» já não aparece a quem está a escrever no gerador.
+- **Imagens no cartaz e no editor:** a mensagem de uma imagem recusada diz o limite certo, e o editor nunca passa das 5 imagens.
+- **Preçário na app Windows (próxima versão):** abrir um ficheiro ou escolher outra ocasião já não apaga o trabalho sem perguntar.
+- **Textos:** corrigidos o português do Brasil, as senhas de levantamento em russo, polaco e ucraniano e o que o tutorial diz da sangria.
 
 ## 3.104.0 — 2026-12-04
 

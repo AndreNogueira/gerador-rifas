@@ -153,6 +153,11 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Un singur bilet:** în valoarea de strâns se citește „1 bilet”, iar avertismentele nu mai au cuvinte cu „(s)”.
 - **Aplicația Windows (versiunea următoare):** schimbarea temei sau a limbii nu mai închide lista de prețuri, afișul, calendarul sau editorul, iar ieșirea cu modificări nesalvate întreabă mai întâi. Fișierele salvate se deschid ca înainte.
 - **Politica de confidențialitate:** spune ce se întâmplă când vedeți un clip YouTube pe blog.
+- **Serii la modelele gata făcute:** prefixul („A-”) încape în caseta numărului și pe cotor, fără să acopere „Nr.”.
+- **Avizul de sesiune:** „va expira” nu mai apare cât timp scrieți în generator.
+- **Imagini în afiș și în editor:** mesajul unei imagini refuzate spune limita corectă, iar editorul nu depășește niciodată 5 imagini.
+- **Lista de prețuri în aplicația Windows (versiunea următoare):** deschiderea unui fișier sau alegerea altei ocazii nu mai șterge munca fără să întrebe.
+- **Texte:** corectate portugheza braziliană, etichetele de ridicare în rusă, poloneză și ucraineană și ce spune tutorialul despre marginile de tăiere (bleed).
 
 ## 3.104.0 — 2026-12-04
 

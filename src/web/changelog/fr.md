@@ -153,6 +153,11 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Un seul billet :** on lit « 1 billet » dans le montant à collecter, et les avertissements ne contiennent plus de mots avec « (s) ».
 - **Application Windows (prochaine version) :** changer de thème ou de langue ne ferme plus la liste de prix, l’affiche, le calendrier ni l’éditeur, et quitter avec des modifications non enregistrées demande d’abord confirmation. Les fichiers enregistrés se rouvrent à l’identique.
 - **Politique de confidentialité :** indique ce qui se passe lorsque vous regardez une vidéo YouTube sur le blog.
+- **Séries sur les modèles prêts à l’emploi :** le préfixe (« A- ») tient dans le cadre du numéro et sur le talon, sans recouvrir le « N° ».
+- **Avis de session :** « va bientôt expirer » n’apparaît plus pendant que vous écrivez dans le générateur.
+- **Images de l’affiche et de l’éditeur :** le message d’une image refusée indique la bonne limite, et l’éditeur ne dépasse jamais 5 images.
+- **Liste de prix dans l’application Windows (prochaine version) :** ouvrir un fichier ou choisir une autre occasion n’efface plus votre travail sans demander.
+- **Textes :** corrigés le portugais du Brésil, les étiquettes de retrait en russe, polonais et ukrainien, et ce que dit le tutoriel sur le fond perdu.
 
 ## 3.104.0 — 2026-12-04
 

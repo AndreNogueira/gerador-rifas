@@ -153,6 +153,11 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Un solo boleto:** se lee «1 boleto» en el importe a recaudar, y los avisos ya no tienen palabras con «(s)».
 - **App de Windows (próxima versión):** cambiar el tema o el idioma ya no cierra la lista de precios, el cartel, el calendario ni el editor, y salir con cambios sin guardar pregunta antes. Los archivos guardados vuelven a abrirse iguales.
 - **Política de privacidad:** explica qué ocurre cuando ve un vídeo de YouTube en el blog.
+- **Series en los diseños listos:** el prefijo («A-») cabe dentro del recuadro del número y en el talón, sin tapar el «N.º».
+- **Aviso de sesión:** «caducará pronto» ya no aparece mientras escribe en el generador.
+- **Imágenes en el cartel y en el editor:** el mensaje de una imagen rechazada indica el límite correcto, y el editor nunca pasa de 5 imágenes.
+- **Lista de precios en la app de Windows (próxima versión):** abrir un archivo o elegir otra ocasión ya no borra el trabajo sin preguntar.
+- **Textos:** corregidos el portugués de Brasil, las etiquetas de recogida en ruso, polaco y ucraniano, y lo que dice el tutorial sobre el sangrado.
 
 ## 3.104.0 — 2026-12-04
 

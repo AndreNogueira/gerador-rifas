@@ -153,6 +153,11 @@
 - **En enda lott:** i beloppet som ska samlas in står ”1 lott”, och varningarna innehåller inte längre ord med ”(s)”.
 - **Windows-appen (nästa version):** att byta tema eller språk stänger inte längre prislistan, affischen, kalendern eller redigeraren, och att avsluta med osparade ändringar frågar först. Sparade filer öppnas som förut.
 - **Integritetspolicyn:** säger vad som händer när du tittar på en YouTube-video i bloggen.
+- **Serier i färdiga mallar:** prefixet (”A-”) får plats i nummerrutan och på kontrolldelen utan att täcka ”Nr”.
+- **Sessionsmeddelandet:** ”upphör snart” visas inte längre medan du skriver i generatorn.
+- **Bilder i affischen och redigeraren:** meddelandet om en nekad bild anger rätt gräns, och redigeraren går aldrig över 5 bilder.
+- **Prislistan i Windows-appen (nästa version):** att öppna en fil eller välja ett annat tillfälle raderar inte längre ditt arbete utan att fråga.
+- **Texter:** rättade är brasiliansk portugisiska, hämtningsetiketterna på ryska, polska och ukrainska och det guiden säger om utfall.
 
 ## 3.104.0 — 2026-12-04
 

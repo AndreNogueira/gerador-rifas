@@ -153,6 +153,11 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Una sola butlleta:** es llegeix «1 butlleta» a l’import a recaptar, i els avisos ja no tenen paraules amb «(s)».
 - **App de Windows (pròxima versió):** canviar el tema o la llengua ja no tanca la llista de preus, el cartell, el calendari ni l’editor, i sortir amb canvis sense desar pregunta abans. Els fitxers desats tornen a obrir-se iguals.
 - **Política de privacitat:** explica què passa quan veieu un vídeo de YouTube al blog.
+- **Sèries als dissenys fets:** el prefix («A-») cap dins del requadre del número i al taló, sense tapar el «Nº».
+- **Avís de sessió:** «caducarà aviat» ja no apareix mentre escriviu al generador.
+- **Imatges al cartell i a l’editor:** el missatge d’una imatge rebutjada diu el límit correcte, i l’editor no passa mai de 5 imatges.
+- **Llista de preus a l’app de Windows (pròxima versió):** obrir un fitxer o triar una altra ocasió ja no esborra la feina sense preguntar.
+- **Textos:** corregits el portuguès del Brasil, les etiquetes de recollida en rus, polonès i ucraïnès i el que diu el tutorial sobre el sagnat.
 
 ## 3.104.0 — 2026-12-04
 

@@ -153,6 +153,11 @@
 - **Ein einziges Los:** Im Betrag zum Sammeln steht „1 Los“, und die Hinweise enthalten keine Wörter mehr mit „(s)“.
 - **Windows-App (nächste Version):** Ein Wechsel von Design oder Sprache schließt die Preisliste, das Plakat, den Kalender oder den Editor nicht mehr, und beim Beenden mit ungespeicherten Änderungen wird zuerst nachgefragt. Gespeicherte Dateien öffnen sich wie zuvor.
 - **Datenschutzerklärung:** Sie erklärt, was passiert, wenn Sie im Blog ein YouTube-Video ansehen.
+- **Serien bei fertigen Designs:** Das Präfix („A-“) passt in das Nummernfeld und auf den Abschnitt, ohne das „Nr.“ zu verdecken.
+- **Sitzungshinweis:** „läuft bald ab“ erscheint nicht mehr, während Sie im Generator schreiben.
+- **Bilder im Plakat und im Editor:** Die Meldung zu einem abgelehnten Bild nennt die richtige Grenze, und der Editor überschreitet nie 5 Bilder.
+- **Preisliste in der Windows-App (nächste Version):** Eine Datei öffnen oder einen anderen Anlass wählen löscht Ihre Arbeit nicht mehr ohne Nachfrage.
+- **Texte:** Korrigiert wurden das brasilianische Portugiesisch, die Abholetiketten auf Russisch, Polnisch und Ukrainisch und die Aussage der Anleitung zum Beschnitt.
 
 ## 3.104.0 — 2026-12-04
 
