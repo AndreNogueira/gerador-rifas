@@ -1,4 +1,4 @@
-"""Guia «Como fazer uma rifa para a festa de bairro» nas 18 línguas (SEO e página `/rifas-para-festas`): festas de rua, de bairro ou de aldeia (a festa de verão,
+"""Guia «Como fazer uma rifa para a festa de bairro» em todas as línguas (SEO e página `/rifas-para-festas`): festas de rua, de bairro ou de aldeia (a festa de verão,
 a passagem de ano, a festa do padroeiro), organizadas por uma comissão de moradores ou só um grupo de vizinhos, sem associação formal por trás — por isso o 1.º
 passo também manda definir já quem fica responsável pelo dinheiro e pelos prémios, e não só confirmar a licença. Cada língua: título, introdução, 5 passos
 (título, texto), 3 dicas e uma frase final. As traduções não tiveram revisão nativa; as regras de licença variam por país, por isso o 1.º passo manda confirmar

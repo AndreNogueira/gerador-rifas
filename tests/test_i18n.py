@@ -1,4 +1,4 @@
-"""Caracterizacao: textos das 18 linguas (idiomas/) e i18n.t / i18n.definir.
+"""Caracterizacao: textos de todas as linguas (idiomas/) e i18n.t / i18n.definir.
 
 Nota: o teste de paridade abaixo verifica os DADOS (i18n.TEXTOS). A mesma verificacao existe em app.verificar_traducoes(),
 mas essa vive em app.py (Tkinter) e por isso nao se importa aqui - ver «Não testável ainda» no docs/MIGRATION_PLAN.md.
@@ -249,3 +249,16 @@ def test_em_portugues_diz_se_modelo_e_nunca_template(lg):
 def test_a_interface_nao_deixa_template_perdido(lg):
     achados = _com_template((k, v) for k, v in i18n.TEXTOS[lg].items())
     assert not achados, achados
+
+
+def test_um_so_bilhete_no_singular_mesmo_quando_o_numero_ja_chega_escrito():
+    """O resumo passa os numeros ja formatados (`"1"`, `"1 000"`): com um so dizia «1 bilhetes» (#459)."""
+    assert i18n.traduzir("web_se_vender_todos", "pt", n="1", preco="2,00 €", total="2,00 €") == "1 bilhete a 2,00 € = 2,00 € se vender todos."
+    assert i18n.traduzir("web_se_vender_todos", "de", n="1 000", preco="2 €", total="2 000 €").startswith("1 000 Lose ")
+    assert i18n.traduzir("est_erros", "pt", n=1).endswith("1 ficheiro.") and i18n.traduzir("est_erros", "pt", n=2).endswith("2 ficheiros.")
+
+
+def test_nenhum_texto_tem_plurais_entre_parenteses():
+    chaves = ("err_sequencia", "est_erros", "existem", "web_etiquetas_total")
+    assert not [(lg, k) for lg in i18n.LINGUAS if lg != "ko" for k in chaves       # em coreano, «이(가)» e uma particula, nao um plural
+                if re.search(r"\w\([^\W\d_]{1,4}\)|vez/veces|volta/e|foglio/i", i18n.TEXTOS[lg][k])]

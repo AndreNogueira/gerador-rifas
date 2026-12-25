@@ -1,4 +1,4 @@
-"""Guia «Como fazer uma rifa para o clube» nas 18 línguas (SEO e página `/rifas-para-clubes`): clubes desportivos e recreativos (equipamento, deslocações, a época,
+"""Guia «Como fazer uma rifa para o clube» em todas as línguas (SEO e página `/rifas-para-clubes`): clubes desportivos e recreativos (equipamento, deslocações, a época,
 o torneio ou a gala anual), onde a rifa vende sobretudo aos próprios sócios e às famílias dos atletas — por isso a decisão passa pela direção, as cores do clube
 entram no desenho e há números reservados para patrocinadores. Cada língua: título, introdução, 5 passos (título, texto), 3 dicas e uma frase final. As traduções
 não tiveram revisão nativa; as regras de licença variam por país, por isso o 1.º passo manda confirmar na câmara municipal. Os nomes da interface («Prefixo ou

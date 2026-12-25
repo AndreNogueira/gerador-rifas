@@ -1,7 +1,7 @@
 """Gerador de Rifas - interface (Windows).
 
 Escolhe o template em PDF, o ficheiro com os algarismos 0-9, os numeros, a pasta de destino e o nome dos
-ficheiros; gera os PDFs das rifas. A logica esta em core.py; os textos em idiomas/ (18 linguas).
+ficheiros; gera os PDFs das rifas. A logica esta em core.py; os textos em idiomas/ (todas as linguas).
 Visor em visor.py, componentes leves em widgets.py, cores do Windows em tema.py, icones em icones.py e
 tutorial em ajuda.py.
 Teste automatico sem janela: GeradorRifas.exe --selftest <pasta>

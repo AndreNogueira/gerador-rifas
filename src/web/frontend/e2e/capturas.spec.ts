@@ -103,7 +103,7 @@ test.describe("capturas do tutorial do site", () => {
 
       // c: um template de uma só rifa (painel da folha)
       await page.goto(base);
-      await page.waitForLoadState("networkidle"); // as 18 línguas vêm da API: só se carrega depois de o texto estar na página
+      await page.waitForLoadState("networkidle"); // todas as línguas vêm da API: só se carrega depois de o texto estar na página
       await carregar(page, "upload-template", "estado-template", fixture("template_exemplo_1_rifa.pdf"));
       await expect(page.getByTestId("papel")).toBeVisible();
       await page.waitForTimeout(600);

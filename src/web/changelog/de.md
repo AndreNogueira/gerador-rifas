@@ -20,7 +20,7 @@
 - **Cookie-Hinweis**: Sprache, Thema und Kontrast werden nun per Cookie gespeichert, mit einem dezenten Hinweis beim ersten Mal.
 - **Aktivitätskalender**: neues Werkzeug, um mehrere Wochentage zu planen, jeder mit eigener Konfiguration.
 - **Nummerierte Etiketten mit eigener Vorlage**: Größe und Format wählbar, automatische Nummerierung.
-- **Blog**: Seite unter `/blog`, in 23 Sprachen; Artikel folgen in Kürze.
+- **Blog**: Seite unter `/blog`, in 23 Sprachen, mit einem langen Artikel zu jedem der neun Videos des Kanals. Das Video wird erst mit YouTube verbunden, nachdem Sie darauf geklickt haben.
 - **Festplakat**: neuer Generator in A4/A3/A2 mit dem Programm des Festes, eigenem Hintergrundbild und einem QR-Code (zum Beispiel für die Preisliste).
 - **Die gezogene Zahl vorlesen lassen**: Schaltfläche auf der Verlosungsseite.
 - **Gewinnerkarte**: PDF mit dem Preis, der gezogenen Zahl und dem Prüf-QR-Code.
@@ -49,6 +49,7 @@
 - **Kommentar zitieren:** Beim Kommentieren können Sie uns erlauben, ihn zu zitieren. Das ist freiwillig und standardmäßig ausgeschaltet.
 - **Losvorlagen zum Ausdrucken:** eine neue Seite mit den 25 Designs nach Anlass; jedes öffnet den Generator mit dem Design bereits ausgewählt.
 - **Losblatt mit 100 Feldern:** ein A4-Blatt mit 100 Kästchen, von 00 bis 99 oder von 1 bis 100, um von Hand den Namen der Person einzutragen, die jede Nummer nimmt. Am Ende führt es zur Ziehung.
+- **Leitfaden für Druckereien:** eine Seite für alle, die Verlosungen für ihre Kunden drucken, von der Bestellung bis zur Lieferung, verlinkt von der Startseite, der API und dem Bestellblatt.
 
 ### Verbessert
 - **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.
@@ -91,6 +92,12 @@
 - **Kontrollblatt für den Verkauf:** der Name der Tombola und die Überschriften sind auf Russisch, Griechisch, Polnisch, Tschechisch, Chinesisch, Japanisch und Koreanisch lesbar.
 - **Rechner:** oberhalb der Höchstzahl an Nummern pro Auftrag sagt er, auf wie viele Aufträge aufzuteilen ist, und bereitet den ersten vor.
 - **Suchergebnisse:** die Seitenbeschreibungen sind in mehreren Sprachen vollständiger.
+- **Logo und QR an der richtigen Stelle:** mit der Position „Automatisch“ liegen sie in einem freien Bereich des Loses. Verdecken sie eine Nummer, warnt die Vorschau.
+- **Preise, wie man sie schreibt:** Der Lospreis und der Rechner erkennen mehr Währungen, etwa „kr. 5“ oder „50.000đ“. Ein falsch geschriebener Preis wird abgelehnt statt geraten.
+- **Gutscheine nach Größe:** Bei einer Preisliste mit zwei Größen wird für jede ein Gutschein ausgegeben, mit dem jeweiligen Preis.
+- **Ziehung und Genehmigung:** Anleitung und FAQ erklären drand und weisen darauf hin, dass in Portugal die Methode vor dem Verkauf mit der Gemeinde (câmara municipal) abzustimmen ist.
+- **Gewinnerkarte:** Sie akzeptiert die Kennung der Verlosung, und die Bildunterschriften sind in allen Sprachen gut lesbar.
+- **Besitzerbereich:** Die Ziele, die gerade eingetragen werden, gehen nicht mehr verloren, und ein kurzer Datenbankausfall hinterlässt keine Lücken mehr in der Statistik.
 
 ### Behoben
 - **Lose der Galerie in der gewählten Sprache**: „Nr.“, „Name:“, „Tel.:“ und der Beispieltext erschienen immer auf Portugiesisch. Die Buchstaben „Đ“, „Ď“ und „ď“ werden nicht mehr als Kästchen gedruckt. Auch die Miniaturbilder der Designauswahl folgen der Sprache.
@@ -131,6 +138,21 @@
 - **Links und Codes:** wenn Speichern oder Öffnen nicht möglich ist, sagt die Meldung genau das, und ein Link, der zu keinem Entwurf gehört, löst im Editor keinen unerwarteten Fehler mehr aus.
 - **Ohne JavaScript:** der Hinweis erscheint in der Sprache der Seite, und die Links zu Nutzungsbedingungen, Datenschutz und Änderungsprotokoll sind ebenfalls da.
 - **Datenschutzerklärung:** sie sagt, dass auch der Name eines Speicherstands auf dem Server bleibt, wenn Sie einen Code anfordern.
+- **Genehmigung in Brasilien:** In brasilianischem Portugiesisch verweisen die Leitfäden, die FAQ und der Hinweis des Generators auf das Ministério da Fazenda, nicht auf die Stadtverwaltung.
+- **Sitzung abgelaufen:** Die Seite warnt und entfernt den Download, der nicht mehr funktionierte.
+- **Vorschau:** Der Titel zeigt die Nummern auf dem Bogen, auch bei Sprüngen und Serien, und wenn der Server ausgelastet ist, versucht es die Seite selbst erneut.
+- **Viele Lose pro Bogen:** Bei mehr als 24 fragt „PDFs erzeugen“ immer nach einer Bestätigung.
+- **Gedrehte oder beschnittene Vorlagen:** Die Nummern erscheinen gerade, oder die Seite sagt, warum die PDF nicht passt.
+- **Ähnliche Serien:** „a-“ und „A-“ löschen einander nicht mehr die Dateien, und ein Präfix mit Schrägstrich funktioniert jetzt.
+- **Name der Verlosung im QR:** Buchstaben mit Akzent bleiben erhalten, ohne Akzent, statt zu verschwinden.
+- **Ungültige Werte:** Einige führten zu einem unerwarteten Fehler; jetzt sagt die Meldung, was zu korrigieren ist.
+- **Verlosungseditor:** Die Umrandung folgt gedrehten Texten, und „Duplizieren“ hält das Bildlimit ein.
+- **Beispielplakat:** Es übernimmt Format, Farben, Logo und Hintergrund, die Sie gewählt haben.
+- **Preisliste ohne Verluste:** Was Sie schreiben, während ein Foto vorbereitet wird, bleibt erhalten, und Titel und Kombis folgen der Sprache.
+- **Verlosung mit mehreren Preisen:** Der drand-Code geht an den richtigen Preis, und ein leeres Feld zählt nicht mehr als null.
+- **Ein einziges Los:** Im Betrag zum Sammeln steht „1 Los“, und die Hinweise enthalten keine Wörter mehr mit „(s)“.
+- **Windows-App (nächste Version):** Ein Wechsel von Design oder Sprache schließt die Preisliste, das Plakat, den Kalender oder den Editor nicht mehr, und beim Beenden mit ungespeicherten Änderungen wird zuerst nachgefragt. Gespeicherte Dateien öffnen sich wie zuvor.
+- **Datenschutzerklärung:** Sie erklärt, was passiert, wenn Sie im Blog ein YouTube-Video ansehen.
 
 ## 3.104.0 — 2026-12-04
 

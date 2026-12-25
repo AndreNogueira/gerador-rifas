@@ -1,4 +1,4 @@
-"""Os tutoriais das funcionalidades (um tópico por funcionalidade, nas 18 línguas) e o texto «Onde».
+"""Os tutoriais das funcionalidades (um tópico por funcionalidade, em todas as línguas) e o texto «Onde».
 
 Regra do projeto (CLAUDE.md): uma funcionalidade de utilizador só está feita quando tem um tópico aqui (título `tut_f_<id>_t`, texto
 `tut_f_<id>_b`), um vídeo (`app/assets/video/<plataforma>_<id>_<lg>.mp4`, pelo menos em pt e en) e uma entrada no Changelog, tudo traduzido.

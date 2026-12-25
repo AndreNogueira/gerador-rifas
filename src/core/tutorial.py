@@ -33,7 +33,7 @@ VIDEO_FUNC_MIN_BYTES = 20_000     # os videos das funcionalidades sao curtos (gr
 @dataclass(frozen=True)
 class Funcionalidade:
     """Uma funcionalidade de utilizador, com o seu topico no tutorial e o seu video. REGRA (CLAUDE.md): uma funcionalidade de utilizador so esta
-    feita quando esta na lista FUNCIONALIDADES, com texto nas 18 linguas (`tut_f_<id>_t` e `_b`, em idiomas/tutoriais.py) e um video por plataforma
+    feita quando esta na lista FUNCIONALIDADES, com texto em todas as linguas (`tut_f_<id>_t` e `_b`, em idiomas/tutoriais.py) e um video por plataforma
     (`<plataforma>_<id>_pt.mp4` e `_en.mp4` em assets/video/). `web`/`windows` dizem onde ela esta (chave do texto «Onde»)."""
     id: str
     plataformas: tuple

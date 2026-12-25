@@ -20,7 +20,7 @@
 - **Cookiemeddelande**: språk, tema och kontrast sparas nu i cookies, med ett diskret meddelande första gången.
 - **Aktivitetskalender**: nytt verktyg för att planera flera veckodagar, var och en med egen inställning.
 - **Numrerade etiketter med egen mall**: storlek och format valbart, automatisk numrering.
-- **Blogg**: sida på `/blog`, på 23 språk; artiklar kommer snart.
+- **Blogg**: sida på `/blog`, på 23 språk, med en lång artikel för var och en av kanalens nio videor. Videon kopplas till YouTube först när man klickar på den.
 - **Festaffisch**: ny generator i A4/A3/A2, med festens program, egen bakgrundsbild och en QR-kod (till exempel till prislistan).
 - **Läsa upp det dragna numret**: knapp på Dragningens sida.
 - **Vinnarkort**: PDF med priset, det dragna numret och verifierings-QR-koden.
@@ -49,6 +49,7 @@
 - **Citera en kommentar:** när ni kommenterar kan ni låta oss citera den. Det är valfritt och avstängt från början.
 - **Lottmallar att skriva ut:** en ny sida med de 25 designerna efter tillfälle; var och en öffnar generatorn med designen redan vald.
 - **Lottlista med 100 rutor:** ett A4-ark med 100 rutor, från 00 till 99 eller från 1 till 100, för att för hand skriva namnet på den som tar varje nummer. Längst ner länkar det till dragningen.
+- **Guide för tryckerier:** en sida för dem som trycker lotterier åt kunder, från beställning till leverans, länkad från startsidan, från API:t och från beställningsblanketten.
 
 ### Förbättrat
 - **Handledning och Hjälp slogs samman** till ett enda avsnitt.
@@ -91,6 +92,12 @@
 - **Kontrollblad för försäljningen:** lotteriets namn och rubrikerna går att läsa på ryska, grekiska, polska, tjeckiska, kinesiska, japanska och koreanska.
 - **Kalkylatorn:** över gränsen för antal nummer per beställning säger den hur många beställningar du ska dela upp i och förbereder den första.
 - **Sökresultat:** sidbeskrivningarna är fylligare på flera språk.
+- **Logotyp och QR på rätt plats:** med läget ”Automatiskt” hamnar de i ett ledigt utrymme på lotten. Om de täcker ett nummer varnar förhandsvisningen.
+- **Priser som man skriver dem:** lottens pris och kalkylatorn känner igen fler valutor, som ”kr. 5” eller ”50.000đ”. Ett felskrivet pris avvisas i stället för att gissas.
+- **Kuponger efter storlek:** i en prislista med två storlekar blir det en kupong för varje, med sitt eget pris.
+- **Dragning och tillstånd:** guiden och vanliga frågor förklarar drand och påminner om att metoden i Portugal ska stämmas av med kommunen innan försäljningen.
+- **Vinnarkortet:** tar emot lotteriets identifierare, och bildtexterna går bra att läsa på alla språk.
+- **Ägarens panel:** målen som håller på att skrivas går inte längre förlorade, och ett kort databasavbrott lämnar inga hål i statistiken.
 
 ### Åtgärdat
 - **Galleriets lotter på det valda språket**: ”Nr”, ”Namn:”, ”Tel.:” och exempeltexten kom alltid på portugisiska. Bokstäverna ”Đ”, ”Ď” och ”ď” skrivs inte längre ut som en ruta. Miniatyrerna i designväljaren följer också språket.
@@ -131,6 +138,21 @@
 - **Länkar och koder:** när det inte går att spara eller öppna säger meddelandet just det, och en länk som inte gäller en design ger inte längre ett oväntat fel i redigeraren.
 - **Utan JavaScript:** meddelandet visas på sidans språk, och länkarna till Villkor, Integritet och ändringsloggen finns också där.
 - **Integritetspolicyn:** den säger att namnet på en sparad post också ligger kvar på servern när du begär en kod.
+- **Tillstånd i Brasilien:** i brasiliansk portugisiska hänvisar guider, vanliga frågor och generatorns varning till Ministério da Fazenda, och inte till kommunen.
+- **Sessionen har gått ut:** sidan varnar och tar bort nedladdningen som inte längre fungerade.
+- **Förhandsvisning:** rubriken visar siffrorna som finns på arket, även vid hopp och serier, och när servern är upptagen försöker den igen av sig själv.
+- **Många lotter per ark:** med fler än 24 frågar ”Skapa PDF:er” alltid efter bekräftelse.
+- **Mallar med sidan roterad 90 grader eller beskurna:** siffrorna blir raka, eller så säger sidan varför PDF:en inte duger.
+- **Liknande serier:** ”a-” och ”A-” raderar inte längre varandras filer, och ett prefix med snedstreck fungerar nu.
+- **Lotterinamnet i QR:** bokstäver med accenter behålls, utan accenter, i stället för att försvinna.
+- **Ogiltiga värden:** vissa gav ett oväntat fel; nu säger meddelandet vad som ska rättas.
+- **Lotteriredigeraren:** konturen följer de roterade texterna, och ”Duplicera” respekterar gränsen för bilder.
+- **Affischexemplet:** följer formatet, färgerna, logotypen och bakgrunden du valde.
+- **Prislistan utan förluster:** det du skriver medan ett foto förbereds finns kvar, och rubriken och kombinationerna följer språket.
+- **Dragning med flera vinster:** drand-koden går till rätt vinst, och ett tomt fält räknas inte längre som noll.
+- **En enda lott:** i beloppet som ska samlas in står ”1 lott”, och varningarna innehåller inte längre ord med ”(s)”.
+- **Windows-appen (nästa version):** att byta tema eller språk stänger inte längre prislistan, affischen, kalendern eller redigeraren, och att avsluta med osparade ändringar frågar först. Sparade filer öppnas som förut.
+- **Integritetspolicyn:** säger vad som händer när du tittar på en YouTube-video i bloggen.
 
 ## 3.104.0 — 2026-12-04
 

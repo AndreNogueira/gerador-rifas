@@ -20,7 +20,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Avviso sui cookie**: lingua, tema e contrasto ora si salvano nei cookie, con un avviso discreto la prima volta.
 - **Calendario delle attività**: nuovo strumento per pianificare più giorni della settimana, ciascuno con la propria configurazione.
 - **Etichette numerate con modello proprio**: dimensione e formato a scelta, numerazione automatica.
-- **Blog**: pagina su `/blog`, in 23 lingue; gli articoli arriveranno presto.
+- **Blog**: pagina su `/blog`, in 23 lingue, con un articolo lungo per ciascuno dei nove video del canale. Il video si collega a YouTube solo dopo che vi si clicca sopra.
 - **Manifesto della festa**: nuovo generatore in A4/A3/A2, con il programma della festa, un'immagine di sfondo propria e un codice QR (per esempio, per il listino prezzi).
 - **Leggere ad alta voce il numero estratto**: pulsante nella pagina dell’Estrazione.
 - **Cartolina del vincitore**: PDF con il premio, il numero estratto e il QR code di verifica.
@@ -49,6 +49,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Citare un commento:** quando commenti, puoi autorizzarci a citarlo. È facoltativo e disattivato per impostazione predefinita.
 - **Modelli di biglietti della lotteria da stampare:** una nuova pagina con i 25 disegni per occasione; ognuno apre il generatore con il disegno già scelto.
 - **Griglia da 100 numeri:** un foglio A4 con 100 caselle, da 00 a 99 o da 1 a 100, per scrivere a mano il nome di chi prende ogni numero. Alla fine rimanda all'estrazione.
+- **Guida per le tipografie:** una pagina per chi stampa lotterie per i propri clienti, dall’ordine alla consegna, collegata dalla home page, dall’API e dalla scheda d’ordine.
 
 ### Migliorato
 - **Tutorial e Aiuto unificati** in un’unica sezione.
@@ -91,6 +92,12 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Foglio di controllo delle vendite:** il nome della lotteria e le intestazioni si leggono in russo, greco, polacco, ceco, cinese, giapponese e coreano.
 - **Calcolatrice:** oltre il limite di numeri per richiesta, dice in quante richieste dividere e prepara la prima.
 - **Risultati di ricerca:** le descrizioni delle pagine sono più complete in diverse lingue.
+- **Logo e QR nel posto giusto:** con la posizione «Automatico» si collocano in uno spazio libero della lotteria. Se coprono un numero, l’anteprima avvisa.
+- **Prezzi come si scrivono:** il prezzo del biglietto e il calcolatore riconoscono più valute, come «kr. 5» o «50.000đ». Un prezzo scritto male viene rifiutato invece di essere indovinato.
+- **Buoni per formato:** in un listino con due formati, esce un buono per ciascuno, con il suo prezzo.
+- **Estrazione e licenza:** la guida e le domande frequenti spiegano drand e ricordano che, in Portogallo, il metodo va concordato con il comune prima di vendere.
+- **Scheda del vincitore:** accetta l’identificativo della lotteria, e le didascalie si leggono bene in tutte le lingue.
+- **Pannello del proprietario:** gli obiettivi in fase di scrittura non si perdono più, e una breve interruzione del database non lascia più buchi nelle statistiche.
 
 ### Corretto
 - **Biglietti della galleria nella lingua scelta**: «N°», «Nome:», «Tel.:» e il testo di esempio uscivano sempre in portoghese. Le lettere «Đ», «Ď» e «ď» non escono più come un quadrato. Anche le miniature del selettore dei disegni seguono la lingua.
@@ -131,6 +138,21 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Link e codici:** quando non è possibile salvare o aprire, il messaggio dice proprio questo, e un link che non è di un disegno non provoca più un errore inatteso nell'editor.
 - **Senza JavaScript:** l'avviso appare nella lingua della pagina, e ci sono anche i link a Termini, Privacy e registro delle modifiche.
 - **Informativa sulla privacy:** dice che anche il nome dato a un salvataggio resta sul server quando si richiede un codice.
+- **Licenza in Brasile:** in portoghese del Brasile, le guide, le domande frequenti e l’avviso del generatore rimandano al Ministério da Fazenda, e non al comune.
+- **Sessione scaduta:** la pagina avvisa e rimuove il download che non funzionava più.
+- **Anteprima:** il titolo mostra i numeri presenti nel foglio, anche con salti e serie, e con il server occupato riprova da sola.
+- **Molti biglietti per foglio:** con più di 24, «Genera PDF» chiede sempre conferma.
+- **Modelli ruotati o ritagliati:** i numeri escono dritti, oppure la pagina dice perché il PDF non va bene.
+- **Serie simili:** «a-» e «A-» non cancellano più i file l’una dell’altra, e un prefisso con barra ora funziona.
+- **Nome della lotteria nel QR:** le lettere accentate si mantengono, senza accento, invece di scomparire.
+- **Valori non validi:** alcuni davano un errore imprevisto; ora il messaggio dice cosa correggere.
+- **Editor delle lotterie:** il contorno segue i testi ruotati, e «Duplica» rispetta il limite di immagini.
+- **Manifesto di esempio:** rispetta il formato, i colori, il logo e lo sfondo scelti.
+- **Listino senza perdite:** quello che si scrive mentre una foto viene preparata si conserva, e il titolo e i combo seguono la lingua.
+- **Estrazione con più premi:** il codice di drand va al premio giusto, e un campo vuoto non conta più come zero.
+- **Un solo biglietto:** si legge «1 biglietto» nell’importo da raccogliere, e gli avvisi non hanno più parole con «(s)».
+- **App Windows (prossima versione):** cambiare tema o lingua non chiude più il listino, il manifesto, il calendario né l’editor, e uscire con modifiche non salvate chiede prima conferma. I file salvati si riaprono uguali.
+- **Informativa sulla privacy:** spiega cosa succede quando si guarda un video di YouTube sul blog.
 
 ## 3.104.0 — 2026-12-04
 

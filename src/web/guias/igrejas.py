@@ -1,4 +1,4 @@
-"""Guia «Como fazer uma rifa para a paróquia» nas 18 línguas (SEO e página `/rifas-para-igrejas`): paróquias e comunidades religiosas (festas do padroeiro, quermesses,
+"""Guia «Como fazer uma rifa para a paróquia» em todas as línguas (SEO e página `/rifas-para-igrejas`): paróquias e comunidades religiosas (festas do padroeiro, quermesses,
 obras, cabazes de Natal, catequese). Cada língua: título, introdução, 5 passos (título, texto), 3 dicas e uma frase final. As traduções não tiveram revisão nativa; as regras
 de licença variam por região, por isso o 1.º passo manda confirmar com a autoridade competente (nunca se afirma qual é: varia entre Portugal e o Brasil e dentro de cada
 um). O 2.º passo e as dicas levam a confiança (sorteio verificável, prestar contas do dinheiro) de propósito: é a maior dúvida de quem nunca comprou uma rifa paroquial.

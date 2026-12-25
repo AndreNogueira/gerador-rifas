@@ -20,7 +20,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Aviso de cookies**: el idioma, el tema y el contraste pasan a guardarse en cookies, con un aviso discreto la primera vez.
 - **Calendario de actividades**: nueva herramienta para planear varios días de la semana, cada uno con su propia configuración.
 - **Etiquetas numeradas con plantilla propia**: tamaño y formato a elegir, con numeración automática.
-- **Blog**: página en `/blog`, en 23 idiomas; los artículos llegarán pronto.
+- **Blog**: página en `/blog`, en 23 idiomas, con un artículo largo por cada uno de los nueve vídeos del canal. El vídeo solo se conecta con YouTube después de hacer clic en él.
 - **Cartel de la fiesta**: nuevo generador en A4/A3/A2, con el programa de la fiesta, imagen de fondo propia y un código QR (por ejemplo, para la lista de precios).
 - **Leer el número sorteado en voz alta**: botón en la página del Sorteo.
 - **Tarjeta del ganador**: PDF con el premio, el número sorteado y el código QR de verificación.
@@ -49,6 +49,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Citar un comentario:** al comentar, puede autorizarnos a citarlo. Es opcional y viene desactivado.
 - **Plantillas de rifa para imprimir:** una página nueva con los 25 diseños por ocasión; cada uno abre el generador ya elegido.
 - **Hoja de rifa de 100 números:** una hoja A4 con 100 casillas, de 00 a 99 o de 1 a 100, para escribir a mano el nombre de quien se queda con cada número. Al final, enlaza con el sorteo.
+- **Guía para imprentas:** una página para quienes imprimen rifas para sus clientes, desde el pedido hasta la entrega, enlazada desde la página de inicio, la API y la hoja de pedido.
 
 ### Mejorado
 - **Tutorial y Ayuda unificados** en una sola sección.
@@ -91,6 +92,12 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Hoja de control de ventas:** el nombre de la rifa y los encabezados se leen en ruso, griego, polaco, checo, chino, japonés y coreano.
 - **Calculadora:** por encima del límite de números por pedido, indica en cuántos pedidos dividir y prepara el primero.
 - **Resultados de búsqueda:** las descripciones de las páginas son más completas en varios idiomas.
+- **Logotipo y QR en su sitio:** con la posición «Automático», se colocan en un espacio libre de la rifa. Si tapan un número, la vista previa avisa.
+- **Precios como se escriben:** el precio del boleto y la calculadora reconocen más monedas, como «kr. 5» o «50.000đ». Un precio mal escrito se rechaza en lugar de adivinarse.
+- **Vales por tamaño:** en una lista de precios con dos tamaños, sale un vale para cada uno, con su precio.
+- **Sorteo y licencia:** la guía y las preguntas frecuentes explican drand y recuerdan que, en Portugal, el método debe acordarse con el ayuntamiento antes de vender.
+- **Tarjeta del ganador:** acepta el identificador de la rifa, y las leyendas se leen bien en todos los idiomas.
+- **Panel del dueño:** las metas que se están escribiendo ya no se pierden, y una caída breve de la base de datos ya no deja huecos en las estadísticas.
 
 ### Corregido
 - **Boletos de la galería en el idioma elegido**: «N.º», «Nombre:», «Tel.:» y el texto de ejemplo salían siempre en portugués. Las letras «Đ», «Ď» y «ď» ya no salen como un cuadrado. Las miniaturas del selector de diseños también cambian con el idioma.
@@ -131,6 +138,21 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Enlaces y códigos:** cuando no se puede guardar o abrir, el mensaje lo dice así, y un enlace que no es de un diseño ya no provoca un error inesperado en el editor.
 - **Sin JavaScript:** el aviso sale en el idioma de la página, y también están los enlaces a los Términos, la Privacidad y el registro de cambios.
 - **Política de privacidad:** dice que el nombre dado a un guardado también queda en el servidor cuando pide un código.
+- **Licencia en Brasil:** en portugués de Brasil, las guías, las preguntas frecuentes y el aviso del generador remiten al Ministério da Fazenda, y no al ayuntamiento.
+- **Sesión caducada:** la página avisa y retira la descarga que ya no funcionaba.
+- **Vista previa:** el título muestra los números que hay en la hoja, incluso con saltos y series, y si el servidor está ocupado vuelve a intentarlo sola.
+- **Muchas rifas por hoja:** con más de 24, «Generar PDF» pide siempre confirmación.
+- **Plantillas giradas o recortadas:** los números salen derechos, o la página indica por qué el PDF no sirve.
+- **Series parecidas:** «a-» y «A-» ya no se borran los archivos la una a la otra, y un prefijo con barra ya funciona.
+- **Nombre de la rifa en el QR:** las letras con tilde se mantienen, sin la tilde, en lugar de desaparecer.
+- **Valores no válidos:** algunos daban un error inesperado; ahora el mensaje dice qué corregir.
+- **Editor de rifas:** el contorno sigue los textos girados, y «Duplicar» respeta el límite de imágenes.
+- **Cartel de ejemplo:** respeta el formato, los colores, el logotipo y el fondo que eligió.
+- **Lista de precios sin pérdidas:** lo que escribe mientras se prepara una fotografía se conserva, y el título y los combos siguen el idioma.
+- **Sorteo con varios premios:** el código de drand va al premio correcto, y un campo vacío ya no cuenta como cero.
+- **Un solo boleto:** se lee «1 boleto» en el importe a recaudar, y los avisos ya no tienen palabras con «(s)».
+- **App de Windows (próxima versión):** cambiar el tema o el idioma ya no cierra la lista de precios, el cartel, el calendario ni el editor, y salir con cambios sin guardar pregunta antes. Los archivos guardados vuelven a abrirse iguales.
+- **Política de privacidad:** explica qué ocurre cuando ve un vídeo de YouTube en el blog.
 
 ## 3.104.0 — 2026-12-04
 

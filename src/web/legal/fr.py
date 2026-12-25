@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Il n'y a pas de contact public pour le moment.",
     "contacto_pagina_com": "Pour toute question, erreur ou suggestion, écrivez à {email}. Vous représentez une association, une mairie ou une imprimerie ? Écrivez-nous aussi.",
     "contacto_pagina_sem": "Il n'y a pas de contact public pour le moment. Vous pouvez laisser un commentaire sur le site ; les commentaires sont publics, n'y écrivez donc pas vos coordonnées.",
-    "atualizado": "23 décembre 2026",
+    "atualizado": "25 décembre 2026",
 }
 
 AVISO = ("Version provisoire, à revoir avec un appui juridique. Si quelque chose ici diffère de ce que fait le service, demandez-nous de le corriger. "
@@ -54,7 +54,8 @@ TEXTOS = {
             {"titulo": "Dans votre navigateur",
              "paragrafos": ["Nous conservons dans votre navigateur (stockage local) vos préférences : la langue, le thème visuel, le mode clair ou sombre et les dernières valeurs du formulaire. "
                             "Pour ne pas refaire le travail d'une année à l'autre, le fichier des chiffres peut aussi être gardé dans votre navigateur (jamais sur notre serveur) ; « Tout effacer » le supprime. "
-                            "Nous n'utilisons aucun cookie publicitaire ni de suivi."]},
+                            "Nous n'utilisons aucun cookie publicitaire ni de suivi.",
+                            "Les vidéos du blog sont hébergées sur YouTube, qui appartient à Google. Le lecteur vidéo ne s’ouvre que lorsque vous cliquez sur la vidéo ; à partir de là, YouTube reçoit votre adresse IP et applique ses propres règles de confidentialité."]},
             {"titulo": '« Mes sauvegardes »',
              "paragrafos": ["Le bouton « Enregistrer pour la prochaine fois » enregistre le modèle, les chiffres et les options, sous le nom choisi, uniquement dans votre propre navigateur ; ils n'arrivent jamais sur notre serveur, et vous pouvez les supprimer à tout moment dans la même fenêtre.",
                             'Si vous demandez un code pour utiliser la même sauvegarde sur un autre appareil, seuls les options et le nom que vous lui avez donné (jamais les fichiers) restent sur le serveur, pendant 90 jours ; passé ce délai, le code cesse de fonctionner tout seul.']},

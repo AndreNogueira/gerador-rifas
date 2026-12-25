@@ -1,5 +1,5 @@
 """AdSense: desligado por omissao (nada da Google em lado nenhum), e com ADSENSE_CLIENTE o script no <head> das paginas publicas, o /ads.txt, o que o
-frontend recebe em /api/publico e a Politica de privacidade a dizer a verdade nas 18 linguas."""
+frontend recebe em /api/publico e a Politica de privacidade a dizer a verdade em todas as linguas."""
 
 import pytest
 

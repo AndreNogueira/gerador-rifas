@@ -1,6 +1,6 @@
 """A regra «funcionalidade de utilizador = tutorial + vídeo (+ changelog), tudo traduzido» (CLAUDE.md), verificada por máquina.
 
-`core.tutorial.FUNCIONALIDADES` é a lista das funcionalidades de utilizador. Cada uma tem de ter: um tópico no tutorial nas 18 línguas (`tut_f_<id>_t/_b`), um
+`core.tutorial.FUNCIONALIDADES` é a lista das funcionalidades de utilizador. Cada uma tem de ter: um tópico no tutorial em todas as línguas (`tut_f_<id>_t/_b`), um
 vídeo por plataforma em pt e en (`app/assets/video/<plataforma>_<id>_<lg>.mp4`) e uma cena no script que o grava (site: `e2e/videos.spec.ts`;
 app Windows: `app/testes/fazer_videos_windows.py`). Quem acrescenta uma funcionalidade e se esquece de uma destas coisas faz falhar este ficheiro."""
 import re

@@ -20,7 +20,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Avís de cookies**: la llengua, el tema i el contrast ara es desen en cookies, amb un avís discret la primera vegada.
 - **Calendari d’activitats**: nova eina per planificar diversos dies de la setmana, cadascun amb la seva configuració.
 - **Etiquetes numerades amb plantilla pròpia**: mida i format a triar, numeració automàtica.
-- **Blog**: pàgina a `/blog`, en 23 llengües; els articles arribaran aviat.
+- **Blog**: pàgina a `/blog`, en 23 llengües, amb un article llarg per cadascun dels nou vídeos del canal. El vídeo només es connecta a YouTube després de fer clic a sobre.
 - **Cartell de la festa**: nou generador en A4/A3/A2, amb el programa de la festa, imatge de fons pròpia i un codi QR (per exemple, per a la llista de preus).
 - **Llegir el número sortejat en veu alta**: botó a la pàgina del Sorteig.
 - **Targeta del guanyador**: PDF amb el premi, el número sortejat i el codi QR de verificació.
@@ -49,6 +49,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Citar un comentari:** en comentar, podeu autoritzar-nos a citar-lo. És opcional i ve desactivat.
 - **Models de rifa per imprimir:** una pàgina nova amb els 25 dissenys per ocasió; cadascun obre el generador amb el disseny ja triat.
 - **Graella de rifa de 100 números:** un full A4 amb 100 caselles, del 00 al 99 o de l'1 al 100, per escriure a mà el nom de qui es queda cada número. Al final, enllaça amb el sorteig.
+- **Guia per a impremtes:** una pàgina per a qui imprimeix rifes per als seus clients, des de la comanda fins al lliurament, enllaçada des de la pàgina d’inici, de l’API i de la fitxa de comanda.
 
 ### Millorat
 - **Tutorial i Ajuda unificats** en una sola secció.
@@ -91,6 +92,12 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Full de control de vendes:** el nom de la rifa i les capçaleres es llegeixen en rus, grec, polonès, txec, xinès, japonès i coreà.
 - **Calculadora:** per sobre del límit de números per petició, diu en quantes peticions cal dividir i prepara la primera.
 - **Resultats de cerca:** les descripcions de les pàgines són més completes en diverses llengües.
+- **Logotip i QR al lloc correcte:** amb la posició «Automàtic», es col·loquen en un espai lliure de la rifa. Si tapen un número, la previsualització avisa.
+- **Preus tal com s’escriuen:** el preu de la butlleta i la calculadora reconeixen més monedes, com «kr. 5» o «50.000đ». Un preu mal escrit es rebutja en lloc d’endevinar-lo.
+- **Vals per mida:** en una llista de preus amb dues mides, en surt un val per a cadascuna, amb el seu preu.
+- **Sorteig i llicència:** la guia i les preguntes freqüents expliquen drand i recorden que, a Portugal, el mètode s’ha de pactar amb l’ajuntament abans de vendre.
+- **Targeta del guanyador:** accepta l’identificador de la rifa, i les llegendes es llegeixen bé en totes les llengües.
+- **Tauler del propietari:** els objectius que s’estan escrivint ja no es perden, i una caiguda curta de la base de dades ja no deixa forats a les estadístiques.
 
 ### Corregit
 - **Butlletes de la galeria en la llengua triada**: «Nº», «Nom:», «Tel.:» i el text d'exemple sortien sempre en portuguès. Les lletres «Đ», «Ď» i «ď» ja no surten com un quadrat. Les miniatures del selector de dissenys també canvien amb la llengua.
@@ -131,6 +138,21 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Enllaços i codis:** quan no es pot desar o obrir, el missatge ho diu així, i un enllaç que no és d'un disseny ja no dona un error inesperat a l'editor.
 - **Sense JavaScript:** l'avís surt en la llengua de la pàgina, i també hi ha els enllaços a les Condicions, la Privadesa i el registre de canvis.
 - **Política de privadesa:** diu que el nom donat a un desat també queda al servidor quan demana un codi.
+- **Llicència al Brasil:** en portuguès del Brasil, les guies, les preguntes freqüents i l’avís del generador remeten al Ministério da Fazenda, i no a l’ajuntament.
+- **Sessió caducada:** la pàgina avisa i retira la descàrrega que ja no funcionava.
+- **Previsualització:** el títol mostra els números que hi ha al full, fins i tot amb salts i sèries, i amb el servidor ocupat torna a intentar-ho sola.
+- **Moltes rifes per full:** amb més de 24, «Genera els PDF» demana sempre confirmació.
+- **Plantilles girades o retallades:** els números surten drets, o la pàgina diu per què el PDF no serveix.
+- **Sèries semblants:** «a-» i «A-» ja no esborren els fitxers l’una de l’altra, i un prefix amb barra ja funciona.
+- **Nom de la rifa al QR:** les lletres amb accent es mantenen, sense l’accent, en lloc de desaparèixer.
+- **Valors no vàlids:** alguns donaven un error inesperat; ara el missatge diu què cal corregir.
+- **Editor de rifes:** el contorn segueix els textos girats, i «Duplica» respecta el límit d’imatges.
+- **Cartell d’exemple:** respecta el format, els colors, el logotip i el fons que heu triat.
+- **Llista de preus sense pèrdues:** el que escriviu mentre es prepara una fotografia es conserva, i el títol i els combos segueixen la llengua.
+- **Sorteig amb diversos premis:** el codi de drand va al premi correcte, i un camp buit ja no compta com a zero.
+- **Una sola butlleta:** es llegeix «1 butlleta» a l’import a recaptar, i els avisos ja no tenen paraules amb «(s)».
+- **App de Windows (pròxima versió):** canviar el tema o la llengua ja no tanca la llista de preus, el cartell, el calendari ni l’editor, i sortir amb canvis sense desar pregunta abans. Els fitxers desats tornen a obrir-se iguals.
+- **Política de privacitat:** explica què passa quan veieu un vídeo de YouTube al blog.
 
 ## 3.104.0 — 2026-12-04
 

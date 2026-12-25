@@ -20,7 +20,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Notificare despre cookie-uri**: limba, tema și contrastul se salvează acum în cookie-uri, cu o notificare discretă prima dată.
 - **Calendar de activități**: unealtă nouă pentru a planifica mai multe zile din săptămână, fiecare cu propria configurație.
 - **Etichete numerotate cu șablon propriu**: dimensiune și format la alegere, numerotare automată.
-- **Blog**: pagină la `/blog`, în 23 de limbi; articolele vin în curând.
+- **Blog**: pagină la `/blog`, în 23 de limbi, cu un articol lung pentru fiecare dintre cele nouă clipuri ale canalului. Clipul se conectează la YouTube abia după ce faceți clic pe el.
 - **Afiș de petrecere**: generator nou în A4/A3/A2, cu programul petrecerii, imagine de fundal proprie și un cod QR (de exemplu, către lista de prețuri).
 - **Citirea cu voce tare a numărului extras**: buton pe pagina Tragerii.
 - **Cardul câștigătorului**: PDF cu premiul, numărul extras și codul QR de verificare.
@@ -49,6 +49,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Citarea unui comentariu:** când comentați, ne puteți permite să îl cităm. Este opțional și dezactivat implicit.
 - **Modele de bilete de tombolă de tipărit:** o pagină nouă cu cele 25 de modele pe ocazii; fiecare deschide generatorul cu modelul deja ales.
 - **Foaie de tombolă cu 100 de numere:** o coală A4 cu 100 de căsuțe, de la 00 la 99 sau de la 1 la 100, pentru a scrie de mână numele celui care ia fiecare număr. La final, trimite la tragere.
+- **Ghid pentru tipografii:** o pagină pentru cei care tipăresc loterii pentru clienți, de la comandă până la livrare, legată de pagina principală, de API și de fișa de comandă.
 
 ### Îmbunătățit
 - **Tutorial și Ajutor unificate** într-o singură secțiune.
@@ -91,6 +92,12 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Fișa de control a vânzărilor:** numele tombolei și capetele de tabel se citesc în rusă, greacă, poloneză, cehă, chineză, japoneză și coreeană.
 - **Calculator:** peste limita de numere pe cerere, spune în câte cereri să împărțiți și o pregătește pe prima.
 - **Rezultatele căutării:** descrierile paginilor sunt mai complete în mai multe limbi.
+- **Logo și QR la locul potrivit:** cu poziția „Automat”, ajung într-un spațiu liber al biletului. Dacă acoperă un număr, previzualizarea avertizează.
+- **Prețurile scrise așa cum se scriu:** prețul biletului și calculatorul recunosc mai multe monede, precum „kr. 5” sau „50.000đ”. Un preț scris greșit este refuzat, nu ghicit.
+- **Vouchere după mărime:** pe o listă de prețuri cu două mărimi se generează câte un voucher pentru fiecare, cu prețul lui.
+- **Tragere și autorizație:** ghidul și întrebările frecvente explică drand și amintesc că, în Portugalia, metoda trebuie convenită cu primăria înainte de vânzare.
+- **Cardul câștigătorului:** acceptă identificatorul loteriei, iar legendele se citesc bine în toate limbile.
+- **Panoul proprietarului:** obiectivele care se scriu acum nu se mai pierd, iar o scurtă cădere a bazei de date nu mai lasă goluri în statistici.
 
 ### Corectat
 - **Biletele din galerie în limba aleasă**: „Nr.”, „Nume:”, „Tel.:” și textul de exemplu apăreau mereu în portugheză. Literele „Đ”, „Ď” și „ď” nu mai apar ca un pătrat. Și miniaturile din selectorul de modele urmează limba.
@@ -131,6 +138,21 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Legături și coduri:** când nu se poate salva sau deschide, mesajul spune exact asta, iar o legătură care nu este a unui model grafic nu mai dă o eroare neașteptată în editor.
 - **Fără JavaScript:** avertismentul apare în limba paginii, iar legăturile către Termeni, Confidențialitate și jurnalul modificărilor sunt și ele acolo.
 - **Politica de confidențialitate:** spune că numele dat unei salvări rămâne și el pe server când cereți un cod.
+- **Autorizație în Brazilia:** în portugheza din Brazilia, ghidurile, întrebările frecvente și avertismentul generatorului trimit la Ministério da Fazenda, nu la primărie.
+- **Sesiune expirată:** pagina avertizează și elimină descărcarea care nu mai funcționa.
+- **Previzualizare:** titlul arată numerele care sunt pe foaie, chiar și cu sărituri și serii, iar când serverul este ocupat reîncearcă singur.
+- **Multe bilete pe foaie:** cu peste 24, „Generează PDF-uri” cere mereu confirmare.
+- **Șabloane cu pagina rotită la 90 de grade sau decupate:** numerele ies drepte, sau pagina spune de ce PDF-ul nu este potrivit.
+- **Serii asemănătoare:** „a-” și „A-” nu mai șterg fișierele una alteia, iar un prefix cu bară funcționează acum.
+- **Numele loteriei în QR:** literele cu diacritice rămân, fără diacritice, în loc să dispară.
+- **Valori nevalide:** unele provocau o eroare neașteptată; acum mesajul spune ce trebuie corectat.
+- **Editorul de loterii:** conturul urmărește textele rotite, iar „Duplică” respectă limita de imagini.
+- **Afișul de exemplu:** respectă formatul, culorile, logo-ul și fundalul pe care le-ați ales.
+- **Lista de prețuri fără pierderi:** ce scrieți cât timp se pregătește o fotografie rămâne, iar titlul și combinațiile urmează limba.
+- **Tragere cu mai multe premii:** codul drand ajunge la premiul corect, iar un câmp gol nu mai contează ca zero.
+- **Un singur bilet:** în valoarea de strâns se citește „1 bilet”, iar avertismentele nu mai au cuvinte cu „(s)”.
+- **Aplicația Windows (versiunea următoare):** schimbarea temei sau a limbii nu mai închide lista de prețuri, afișul, calendarul sau editorul, iar ieșirea cu modificări nesalvate întreabă mai întâi. Fișierele salvate se deschid ca înainte.
+- **Politica de confidențialitate:** spune ce se întâmplă când vedeți un clip YouTube pe blog.
 
 ## 3.104.0 — 2026-12-04
 

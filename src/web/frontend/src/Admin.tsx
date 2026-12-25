@@ -33,7 +33,7 @@ import { useTentarDeNovo } from "./rede";
 
 /*
  * O painel de administração (`/admin`). Só existe se o servidor tiver `ADMIN_TOKEN`; sem sessão pede a palavra-passe.
- * EXCEÇÃO DELIBERADA: os textos estão só em português (é um painel do dono, não da interface pública das 18 línguas).
+ * EXCEÇÃO DELIBERADA: os textos estão só em português (é um painel do dono, não da interface pública de todas as línguas).
  */
 
 const JANELAS: Record<string, number> = {

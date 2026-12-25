@@ -20,7 +20,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Avis sur les cookies** : la langue, le thème et le contraste sont désormais enregistrés via des cookies, avec un avis discret la première fois.
 - **Calendrier d’activités** : nouvel outil pour planifier plusieurs jours de la semaine, chacun avec sa propre configuration.
 - **Étiquettes numérotées avec modèle personnalisé** : taille et format au choix, numérotation automatique.
-- **Blog** : page sur `/blog`, en 23 langues ; les articles arrivent bientôt.
+- **Blog** : page sur `/blog`, en 23 langues, avec un long article pour chacune des neuf vidéos de la chaîne. La vidéo ne se connecte à YouTube qu’après un clic dessus.
 - **Affiche de la fête** : nouveau générateur en A4/A3/A2, avec le programme de la fête, une image de fond personnelle et un code QR (par exemple, vers le tarif).
 - **Lire le numéro tiré à voix haute** : bouton sur la page du Tirage.
 - **Carte du gagnant** : PDF avec le prix, le numéro tiré et le QR code de vérification.
@@ -49,6 +49,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Citer un commentaire :** en commentant, vous pouvez nous autoriser à le citer. C'est facultatif et désactivé par défaut.
 - **Modèles de billets de tombola à imprimer :** une nouvelle page avec les 25 dessins classés par occasion ; chacun ouvre le générateur avec le dessin déjà choisi.
 - **Grille de tombola 100 cases :** une feuille A4 avec 100 cases, de 00 à 99 ou de 1 à 100, pour écrire à la main le nom de la personne qui prend chaque numéro. À la fin, elle mène au tirage.
+- **Guide pour les imprimeurs :** une page pour celles et ceux qui impriment des tombolas pour leurs clients, de la commande à la livraison, reliée depuis la page d’accueil, l’API et la fiche de commande.
 
 ### Amélioré
 - **Tutoriel et Aide unifiés** en une seule section.
@@ -91,6 +92,12 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Feuille de suivi des ventes :** le nom de la tombola et les en-têtes sont lisibles en russe, grec, polonais, tchèque, chinois, japonais et coréen.
 - **Calculateur :** au-delà de la limite de numéros par demande, il indique en combien de demandes diviser et prépare la première.
 - **Résultats de recherche :** les descriptions des pages sont plus complètes dans plusieurs langues.
+- **Logo et QR au bon endroit :** avec la position « Automatique », ils se placent dans un espace libre du billet. Si un numéro est couvert, l’aperçu vous en avertit.
+- **Prix tels qu’on les écrit :** le prix du billet et la calculatrice reconnaissent davantage de devises, comme « kr. 5 » ou « 50.000đ ». Un prix mal écrit est refusé au lieu d’être deviné.
+- **Bons par taille :** sur une liste de prix à deux tailles, un bon à jetons est produit pour chacune, avec son prix.
+- **Tirage et autorisation :** le guide et la FAQ expliquent drand et rappellent qu’au Portugal, la méthode doit être convenue avec la mairie avant la vente.
+- **Carte du gagnant :** accepte l’identifiant de la tombola, et les légendes se lisent bien dans toutes les langues.
+- **Tableau du propriétaire :** les objectifs en cours de saisie ne se perdent plus, et une courte panne de base de données ne laisse plus de trous dans les statistiques.
 
 ### Corrigé
 - **Tickets de la galerie dans la langue choisie** : « N° », « Nom : », « Tél. : » et le texte d'exemple sortaient toujours en portugais. Les lettres « Đ », « Ď » et « ď » ne s'impriment plus sous forme de carré. Les miniatures du sélecteur de modèles suivent aussi la langue.
@@ -131,6 +138,21 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Liens et codes :** quand il n'est pas possible d'enregistrer ou d'ouvrir, le message le dit clairement, et un lien qui n'est pas celui d'un dessin ne provoque plus d'erreur inattendue dans l'éditeur.
 - **Sans JavaScript :** l'avis s'affiche dans la langue de la page, et les liens vers les Conditions, la Confidentialité et le journal des modifications y sont aussi.
 - **Politique de confidentialité :** elle précise que le nom donné à une sauvegarde reste aussi sur le serveur quand vous demandez un code.
+- **Autorisation au Brésil :** en portugais du Brésil, les guides, la FAQ et l’avis du générateur renvoient au Ministério da Fazenda, et non à la mairie.
+- **Session expirée :** la page en avertit et retire le téléchargement qui ne fonctionnait plus.
+- **Aperçu :** le titre affiche les numéros présents sur la feuille, même avec des sauts et des séries, et lorsque le serveur est occupé, il réessaie tout seul.
+- **Beaucoup de billets par feuille :** au-delà de 24, « Générer les PDF » demande toujours confirmation.
+- **Modèles pivotés ou recadrés :** les numéros sortent droits, ou la page indique pourquoi le PDF ne convient pas.
+- **Séries similaires :** « a- » et « A- » n’effacent plus les fichiers l’un de l’autre, et un préfixe avec barre oblique fonctionne désormais.
+- **Nom de la tombola dans le QR :** les lettres accentuées sont conservées, sans l’accent, au lieu de disparaître.
+- **Valeurs invalides :** certaines provoquaient une erreur inattendue ; le message indique désormais quoi corriger.
+- **Éditeur de tombolas :** le contour suit les textes pivotés, et « Dupliquer » respecte la limite d’images.
+- **Affiche d’exemple :** respecte le format, les couleurs, le logo et le fond que vous avez choisis.
+- **Liste de prix sans pertes :** ce que vous écrivez pendant la préparation d’une photo est conservé, et le titre et les combinés suivent la langue.
+- **Tirage à plusieurs lots :** le code de drand va au bon lot, et un champ vide ne compte plus comme zéro.
+- **Un seul billet :** on lit « 1 billet » dans le montant à collecter, et les avertissements ne contiennent plus de mots avec « (s) ».
+- **Application Windows (prochaine version) :** changer de thème ou de langue ne ferme plus la liste de prix, l’affiche, le calendrier ni l’éditeur, et quitter avec des modifications non enregistrées demande d’abord confirmation. Les fichiers enregistrés se rouvrent à l’identique.
+- **Politique de confidentialité :** indique ce qui se passe lorsque vous regardez une vidéo YouTube sur le blog.
 
 ## 3.104.0 — 2026-12-04
 

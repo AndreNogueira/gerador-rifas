@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "För tillfället finns ingen offentlig kontakt.",
     "contacto_pagina_com": "För frågor, fel eller förslag, skriv till {email}. Företräder du en förening, en kommun eller ett tryckeri? Skriv till oss du också.",
     "contacto_pagina_sem": "För tillfället finns ingen offentlig kontakt. Du kan lämna en kommentar på webbplatsen; kommentarer är offentliga, så skriv inga kontaktuppgifter där.",
-    "atualizado": "23 december 2026",
+    "atualizado": "25 december 2026",
 }
 
 AVISO = ("Preliminär version, ska granskas med juridiskt stöd. Om något här skiljer sig från vad tjänsten gör, be oss rätta det. "
@@ -54,7 +54,8 @@ TEXTOS = {
             {"titulo": "I din webbläsare",
              "paragrafos": ["Vi sparar dina inställningar i din webbläsare (lokal lagring): språk, tema, ljust eller mörkt läge och formulärets senaste värden. "
                             "För att du inte ska upprepa arbetet från år till år kan även siffrofilen finnas kvar i din webbläsare (aldrig på vår server); ”Rensa allt” tar bort den. "
-                            "Vi använder inga reklam- eller spårningskakor."]},
+                            "Vi använder inga reklam- eller spårningskakor.",
+                            "Bloggens videor ligger på YouTube, som ägs av Google. Spelaren öppnas först när du klickar på videon; från och med då får YouTube din IP-adress och tillämpar sina egna integritetsregler."]},
             {"titulo": '”Mina sparade”',
              "paragrafos": ['Knappen ”Spara till nästa gång” sparar mallen, siffrorna och inställningarna, under det namn du väljer, bara i din egen webbläsare; de når aldrig vår server, och du kan radera dem när som helst i samma fönster.',
                             'Om du begär en kod för att använda samma sparade inställning på en annan enhet stannar bara inställningarna och namnet du gav (aldrig filerna) på servern, i 90 dagar; efter det slutar koden fungera av sig själv.']},

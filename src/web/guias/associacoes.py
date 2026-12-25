@@ -1,4 +1,4 @@
-"""Guia «Como fazer uma rifa para a associação» nas 18 línguas (SEO e página `/rifas-para-associacoes`): associações culturais ou recreativas (ranchos
+"""Guia «Como fazer uma rifa para a associação» em todas as línguas (SEO e página `/rifas-para-associacoes`): associações culturais ou recreativas (ranchos
 folclóricos, bibliotecas, grupos de teatro, salas de leitura…), onde a direção decide e responde à assembleia geral, os sócios pagam quota e a rifa é
 uma das poucas receitas que a direção gere por conta própria, sem esperar pela quota seguinte. Cada língua: título, introdução, 5 passos (título,
 texto), 3 dicas e uma frase final. As traduções não tiveram revisão nativa; as regras de licença variam por país, por isso o 1.º passo manda confirmar

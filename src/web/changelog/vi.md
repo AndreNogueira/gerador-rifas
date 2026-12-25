@@ -20,7 +20,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Thông báo cookie**: ngôn ngữ, giao diện và độ tương phản giờ được lưu bằng cookie, với thông báo kín đáo lần đầu.
 - **Lịch hoạt động**: công cụ mới để lên kế hoạch nhiều ngày trong tuần, mỗi ngày có cấu hình riêng.
 - **Nhãn đánh số với mẫu riêng**: kích thước và định dạng tùy chọn, đánh số tự động.
-- **Blog**: trang tại `/blog`, bằng 23 ngôn ngữ; bài viết sẽ sớm có.
+- **Blog**: trang `/blog`, bằng 23 ngôn ngữ, có một bài viết dài cho mỗi video trong chín video của kênh. Video chỉ kết nối với YouTube sau khi bạn nhấp vào nó.
 - **Áp phích sự kiện**: trình tạo mới khổ A4/A3/A2, kèm chương trình sự kiện, ảnh nền của riêng bạn và mã QR (ví dụ, tới bảng giá).
 - **Đọc to số đã quay**: nút mới trên trang Quay số.
 - **Thẻ người thắng cuộc**: PDF có giải thưởng, số đã quay và mã QR xác minh.
@@ -49,6 +49,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Trích dẫn bình luận:** khi bình luận, bạn có thể cho phép chúng tôi trích dẫn. Đây là tùy chọn và mặc định tắt.
 - **Mẫu vé số bốc thăm để in:** trang mới với 25 thiết kế xếp theo dịp; mỗi thiết kế mở trình tạo với thiết kế đó đã được chọn.
 - **Bảng bốc thăm 100 số:** một trang A4 với 100 ô, từ 00 đến 99 hoặc từ 1 đến 100, để viết tay tên người nhận từng số. Cuối trang có liên kết đến phần bốc thăm.
+- **Hướng dẫn cho xưởng in:** trang mới dành cho người in vé bốc thăm cho khách hàng, từ đơn hàng đến giao hàng, được liên kết từ trang chủ, API và phiếu đặt hàng.
 
 ### Đã cải thiện
 - **Hướng dẫn và Trợ giúp hợp nhất** thành một mục.
@@ -91,6 +92,12 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Phiếu kiểm soát bán vé:** tên đợt bốc thăm và tiêu đề cột đọc được bằng tiếng Nga, Hy Lạp, Ba Lan, Séc, Trung, Nhật và Hàn.
 - **Máy tính:** khi vượt giới hạn số trong mỗi yêu cầu, máy cho biết cần chia thành mấy yêu cầu và chuẩn bị yêu cầu đầu tiên.
 - **Kết quả tìm kiếm:** mô tả trang đầy đủ hơn bằng nhiều ngôn ngữ.
+- **Logo và QR đúng chỗ:** với vị trí «Tự động», chúng nằm trong khoảng trống của vé. Nếu che một số, bản xem trước sẽ cảnh báo.
+- **Cách ghi giá:** giá vé và máy tính nhận diện thêm nhiều tiền tệ, như «kr. 5» hoặc «50.000đ». Giá ghi sai bị từ chối thay vì bị đoán.
+- **Phiếu ăn theo kích cỡ:** với bảng giá có hai kích cỡ, mỗi kích cỡ sẽ có một phiếu ăn kèm giá riêng.
+- **Bốc thăm và giấy phép:** hướng dẫn và câu hỏi thường gặp giải thích drand, và nhắc rằng ở Bồ Đào Nha cần thống nhất phương pháp với chính quyền thành phố trước khi bán.
+- **Thẻ người thắng:** nhận mã định danh của đợt bốc thăm, và chú thích dễ đọc ở mọi ngôn ngữ.
+- **Bảng điều khiển chủ sở hữu:** các mục tiêu đang soạn không còn bị mất, và một lần gián đoạn ngắn của cơ sở dữ liệu không để lại khoảng trống trong thống kê.
 
 ### Đã sửa
 - **Vé trong thư viện theo ngôn ngữ đã chọn**: "Số", "Tên:", "ĐT:" và văn bản mẫu trước đây luôn bằng tiếng Bồ Đào Nha. Các chữ "Đ", "Ď" và "ď" không còn in thành ô vuông. Hình thu nhỏ trong phần chọn mẫu cũng thay đổi theo ngôn ngữ.
@@ -131,6 +138,21 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Liên kết và mã:** khi không thể lưu hoặc mở, thông báo nói đúng như vậy, và liên kết không phải của một thiết kế không còn gây lỗi bất ngờ trong trình chỉnh sửa.
 - **Không có JavaScript:** thông báo hiện bằng ngôn ngữ của trang, và có cả liên kết đến Điều khoản, Quyền riêng tư và nhật ký thay đổi.
 - **Chính sách quyền riêng tư:** cho biết tên đặt cho mục đã lưu cũng được giữ trên máy chủ khi bạn yêu cầu mã.
+- **Giấy phép ở Brazil:** trong tiếng Bồ Đào Nha của Brazil, hướng dẫn, câu hỏi thường gặp và thông báo của trình tạo đều dẫn đến Ministério da Fazenda, thay vì chính quyền thành phố.
+- **Phiên hết hạn:** trang thông báo và gỡ nút tải xuống không còn hoạt động.
+- **Xem trước:** tiêu đề hiển thị các số có trên tờ, kể cả khi có số bị bỏ qua và sê-ri, và khi máy chủ bận thì tự thử lại.
+- **Nhiều vé trên một tờ:** khi có hơn 24, «Tạo PDF» luôn yêu cầu xác nhận.
+- **Mẫu bị xoay 90 độ hoặc cắt xén:** các số được in đúng, hoặc trang cho biết vì sao PDF không dùng được.
+- **Sê-ri giống nhau:** «a-» và «A-» không còn xóa file của nhau, và tiền tố có dấu gạch chéo cũng đã hoạt động.
+- **Tên đợt bốc thăm trên QR:** chữ có dấu được giữ lại dưới dạng không dấu, thay vì biến mất.
+- **Giá trị không hợp lệ:** một số gây lỗi bất ngờ; giờ thông báo cho biết cần sửa gì.
+- **Trình chỉnh sửa vé:** đường viền theo các chữ đã xoay, và «Nhân đôi» tôn trọng giới hạn hình ảnh.
+- **Áp phích mẫu:** giữ đúng khổ, màu, logo và nền bạn đã chọn.
+- **Bảng giá không mất dữ liệu:** những gì bạn gõ trong lúc ảnh đang được xử lý vẫn được giữ, và tiêu đề cùng combo theo đúng ngôn ngữ.
+- **Bốc thăm nhiều giải:** mã drand đi đúng giải, và ô trống không còn được tính là số 0.
+- **Chỉ một vé:** số tiền cần gây quỹ hiển thị «1 vé», và thông báo không còn từ có «(s)».
+- **Ứng dụng Windows (phiên bản tới):** đổi giao diện hoặc ngôn ngữ không còn đóng bảng giá, áp phích, lịch hay trình chỉnh sửa; thoát khi còn thay đổi chưa lưu sẽ hỏi trước. Các file đã lưu mở lại y như cũ.
+- **Chính sách bảo mật:** giải thích điều gì xảy ra khi bạn xem video YouTube trên blog.
 
 ## 3.104.0 — 2026-12-04
 

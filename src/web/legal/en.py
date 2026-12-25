@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "There is no public contact at the moment.",
     "contacto_pagina_com": "For questions, errors or suggestions, write to {email}. Do you represent an association, a town council or a print shop? Write to us too.",
     "contacto_pagina_sem": "There is no public contact at the moment. You can leave a comment on the site; comments are public, so do not write contact details there.",
-    "atualizado": "December 23, 2026",
+    "atualizado": "December 25, 2026",
 }
 
 AVISO = ("Provisional version, to be reviewed with legal support. If anything here differs from what the service does, please ask us to correct it. "
@@ -56,7 +56,8 @@ TEXTOS = {
             {"titulo": "In your browser",
              "paragrafos": ["We store your preferences in your browser (local storage): the language, the visual theme, light or dark mode and the last form values. So you do not "
                             "repeat the work from one year to the next, the digits file may also be kept in your browser (never on our server); “Clear everything” erases it. "
-                            "We use no advertising or tracking cookies."]},
+                            "We use no advertising or tracking cookies.",
+                            "The blog videos are on YouTube, owned by Google. The player only opens when you click the video; from then on, YouTube receives your IP address and applies its own privacy rules."]},
             {"titulo": '“My saves”',
              "paragrafos": ['The “Save for next time” button saves the template, digits and options, under the name you choose, only in your own browser; they never reach our server, and you can delete them at any time in the same window.',
                             'If you request a code to use the same save on another device, only the options and the name you gave it (never files) stay on the server, for 90 days; after that the code stops working on its own.']},
