@@ -13,6 +13,7 @@ from types import SimpleNamespace
 import pytest
 
 pytest.importorskip("fastapi", reason="a webapp precisa do grupo `web` (uv sync)")
+from conftest import eventos_gravados
 from fastapi.testclient import TestClient
 from pypdf import PdfReader
 from web import chaves_api
@@ -68,19 +69,6 @@ def _esperar(c, id_, estados=("done", "done_with_errors", "failed", "cancelled")
             return d
         time.sleep(0.2)
     raise AssertionError(f"o lote nao acabou a tempo: {d}")
-
-
-def _eventos(serv, deve_haver: str) -> str:
-    """Os eventos ja gravados na tabela, nunca o buffer em memoria: o ciclo de gravacao pode esvazia-lo a meio do teste. Espera por `deve_haver`,
-    porque o ciclo pode ter tirado o buffer e ainda nao o ter gravado."""
-    fim = time.time() + 10
-    while True:
-        serv.metricas.descarregar(tudo=True)
-        texto = repr(serv.metricas._consultar("SELECT * FROM eventos"))
-        if deve_haver in texto or time.time() > fim:
-            assert deve_haver in texto, texto
-            return texto
-        time.sleep(0.05)
 
 
 # ------------------------------------------------------------------ chaves
@@ -341,7 +329,7 @@ def test_quem_pede_levanta_a_chave_uma_so_vez_depois_de_aprovada(tmp_path, motor
         errado = c.post("/api/v1/signup/claim", json={"claim_secret": "rcs_" + "x" * 32})
         assert outra_vez.status_code == errado.status_code == 404 and outra_vez.json() == errado.json()      # nao se distinguem
         assert errado.headers["cache-control"] == "no-store"
-        registos = caplog.text + _eventos(c.app.state.servico, "chave_levantada") + str(c.get("/api/admin/auditoria").json())
+        registos = caplog.text + repr(eventos_gravados(c.app.state.servico.metricas, "chave_levantada")) + str(c.get("/api/admin/auditoria").json())
         assert "chave_levantada" in caplog.text and chave[:20] not in registos and segredo["claim_secret"][:20] not in registos     # o evento corta aos 40
 
 
@@ -719,7 +707,7 @@ def test_sem_base_a_devolucao_falha_mas_o_lote_acaba(cliente, monkeypatch):
     id_ = _preparar(cliente, _itens((1, 5)))
     cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h)
     assert _esperar(cliente, id_)["state"] == "failed"
-    _eventos(cliente.serv, "quota_por_devolver")
+    eventos_gravados(cliente.serv.metricas, "quota_por_devolver")
 
 
 def test_apagar_um_lote_a_correr_liberta_o_motor(cliente):
@@ -744,7 +732,7 @@ def test_as_metricas_da_api_nao_levam_a_chave(cliente):
     id_ = _preparar(cliente, _itens((1, 5)))
     cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h)
     _esperar(cliente, id_)
-    texto = _eventos(cliente.serv, "api_geracao")
+    texto = repr(eventos_gravados(cliente.serv.metricas, "api_geracao"))
     assert cliente.chave not in texto and cliente.chave[:7] not in texto.replace("api_v1", "") and "Rifa 0" not in texto
     assert "lote_arrancado" in texto and "api_geracao" in texto
 

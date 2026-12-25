@@ -6,6 +6,9 @@ Nunca importam app.py / ajuda.py / tema.py / widgets.py (puxam o Tkinter e o Win
 """
 from __future__ import annotations
 
+import contextlib
+import threading
+import time
 from pathlib import Path
 
 import pytest
@@ -82,3 +85,34 @@ def erro_de(funcao, *args, **kw):
     except Exception as e:  # noqa: BLE001 - queremos ver qualquer tipo
         return type(e).__name__, getattr(e, "chave", None), getattr(e, "params", None)
     raise AssertionError("nao levantou nenhum erro")
+
+
+def eventos_gravados(metricas, deve_haver: str, quantos: int = 1) -> list:
+    """Todos os eventos ja gravados na tabela, nunca o buffer em memoria: o ciclo de gravacao pode esvazia-lo a meio do teste. Espera por `quantos`
+    com o texto `deve_haver`, porque o ciclo pode ter tirado o buffer e ainda nao o ter gravado."""
+    fim = time.time() + 10
+    while True:
+        metricas.descarregar(tudo=True)
+        linhas = metricas._consultar("SELECT * FROM eventos")
+        if sum(deve_haver in repr(linha) for linha in linhas) >= quantos or time.time() > fim:
+            assert sum(deve_haver in repr(linha) for linha in linhas) >= quantos, linhas
+            return linhas
+        time.sleep(0.05)
+
+
+@contextlib.contextmanager
+def ciclo_de_gravacao_encurtado(metricas):
+    """O ciclo que grava as metricas, de minuto a minuto no servidor, aqui de milissegundo a milissegundo: um teste que leia o buffer falha logo (#486)."""
+    parar = threading.Event()
+
+    def ciclo():
+        while not parar.wait(0.001):
+            metricas.descarregar(tudo=True)
+
+    fio = threading.Thread(target=ciclo, daemon=True)
+    fio.start()
+    try:
+        yield
+    finally:
+        parar.set()
+        fio.join()
