@@ -478,7 +478,8 @@ def enviar_relatorio(metricas, extras, dia: date, fuso: ZoneInfo, abrir=urllib.r
     """Monta e envia o relatório de `dia`; devolve o id do e-mail. `teste` põe «[Teste]» no assunto."""
     r = construir(metricas, extras, dia, fuso, objetivos)
     return email_envio.enviar(config.email_chave(), config.relatorio_remetente(), config.relatorio_destinos(),
-                              ("[Teste] " if teste else "") + r["assunto"], r["html"], r["texto"], abrir)
+                              ("[Teste] " if teste else "") + r["assunto"], r["html"], r["texto"], abrir,
+                              unico="" if teste else f"relatorio:dia:{dia.isoformat()}")
 
 
 def _metas(objetivos) -> dict:
