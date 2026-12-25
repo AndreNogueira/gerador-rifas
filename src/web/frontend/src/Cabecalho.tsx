@@ -1,3 +1,4 @@
+import { BLOG } from "./caminhos";
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { Donativo } from "./Donativo";
@@ -301,7 +302,7 @@ const estaEmAprender = (caminho: string) =>
   AJUDA.some((g) => g.para === caminho) ||
   caminho === "/como-fazer" ||
   caminho === "/glossario-de-rifas" ||
-  caminho === "/blog-em-breve" ||
+  !!BLOG[caminho] ||
   MENU_COMO_FAZER.some((g) => g.para === caminho);
 
 /**

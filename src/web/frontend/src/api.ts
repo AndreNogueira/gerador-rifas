@@ -349,12 +349,14 @@ export interface ArtigoNaListaBlog {
   titulo: string;
   resumo: string;
 }
-/** Um artigo do blog (B9) por inteiro: `video_id` vazio enquanto não há vídeo real ligado (os URLs vêm do dono). */
+/** Um artigo do blog (B9) por inteiro: o texto por secções (com os marcadores das `ligacoes`), o vídeo e os guias relacionados. */
 export interface ArtigoBlog {
   titulo: string;
   resumo: string;
-  corpo: string[];
+  seccoes: { titulo: string; paragrafos: string[]; lista: string[] }[];
   video_id: string;
+  ligacoes: NonNullable<GuiaDeTexto["ligacoes"]>;
+  guias: { caminho: string; titulo: string }[];
 }
 /** O glossário de termos da rifa na língua escolhida (`GET /api/glossario`). */
 export interface GlossarioDeTermos {

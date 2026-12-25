@@ -8,7 +8,7 @@ import { BotaoTopo } from "./BotaoTopo";
 import { Cabecalho } from "./Cabecalho";
 import { Changelog } from "./Changelog";
 import { Comentarios, DeixarComentario } from "./Comentarios";
-import { KNOWN_PATHS } from "./caminhos";
+import { BLOG, KNOWN_PATHS } from "./caminhos";
 import { iniciarDesempenho } from "./desempenho";
 import { ProvedorDialogos, useDialogos } from "./dialogos";
 import { registarEcra } from "./ecra";
@@ -171,8 +171,8 @@ function Application() {
               <Faq />
             ) : caminho === "/blog" ? (
               <IndiceBlog />
-            ) : caminho === "/blog-em-breve" ? (
-              <Blog nome="em-breve" />
+            ) : BLOG[caminho] ? (
+              <Blog key={caminho} nome={BLOG[caminho]} />
             ) : GUIAS[caminho] ? (
               <Guia nome={GUIAS[caminho]} responsavel={publico.responsavel} />
             ) : caminho === "/comentarios" ? (

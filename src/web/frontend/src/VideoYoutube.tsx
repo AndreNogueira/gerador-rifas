@@ -7,7 +7,7 @@ const YOUTUBE_CANAL = "https://www.youtube.com/@RaffleTicketMaker";
 /**
  * Um vídeo do blog (B9): *facade* de clique-para-carregar, nunca um `<iframe>` automático (menos pedidos a terceiros
  * até a pessoa escolher ver o vídeo). Só depois do clique entra o `youtube-nocookie.com` (menos cookies do que
- * `youtube.com`). Sem `videoId` ainda (o artigo de exemplo `em-breve`), mostra uma ligação ao canal verdadeiro — nunca
+ * `youtube.com`). Sem `videoId`, mostra uma ligação ao canal verdadeiro — nunca
  * um vídeo inventado (CLAUDE.md §4: os URLs vêm do dono).
  */
 export function VideoYoutube({ videoId, titulo }: { videoId: string; titulo: string }) {
