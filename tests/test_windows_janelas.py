@@ -297,6 +297,34 @@ def test_acrescentar_dia_da_o_proximo_dia_livre_e_desliga_se_com_a_semana_cheia(
     assert len(j.dias) == 14 and j.b_mais_dia.cget("state") == "disabled"
 
 
+# ------------------------------------------------------------------ numerar por pilha (#498)
+def test_a_ordem_dos_numeros_vai_no_pedido_e_um_ficheiro_antigo_e_folha_a_folha(mundo, tmp_path, monkeypatch):
+    app, f = mundo.app, tmp_path / "x.rifas"
+    monkeypatch.setattr(mundo.A.filedialog, "asksaveasfilename", lambda **k: str(f))
+    app._abrir_extra("opcoes", mundo.X.Opcoes)                                      # a janela constroi-se com as duas ordens
+    assert app._trabalho().por_pilha is False and app._guardar_pedido() == f
+    antigo = tmp_path / "antigo.rifas"
+    antigo.write_text(f.read_text(encoding="utf-8").replace('"por_pilha": false,', ""), encoding="utf-8")
+    assert "por_pilha" not in antigo.read_text(encoding="utf-8")
+    app.v_por_pilha.set(True)
+    assert app._trabalho().por_pilha is True and app._guardar_pedido() == f
+    app._limpar_tudo()
+    assert app.v_por_pilha.get() is False
+    assert app._abrir_pedido(str(f)) and app.v_por_pilha.get() is True
+    assert app._abrir_pedido(str(antigo)) and app.v_por_pilha.get() is False
+
+
+@pytest.mark.parametrize("guardada", [True, False, None])                          # None: um guardado anterior a esta opcao
+def test_a_ordem_dos_numeros_vai_num_guardado_e_um_antigo_e_folha_a_folha(mundo, guardada):
+    app, armazem = mundo.app, mundo.A.core.guardados_armazem
+    campos = app._campos_do_pedido() | {"por_pilha": guardada}
+    if guardada is None:
+        del campos["por_pilha"]
+    app.v_por_pilha.set(True)
+    app._usar_guardado(armazem.de_pedido("R", campos, "", "", 1))
+    assert app.v_por_pilha.get() is bool(guardada)
+
+
 # ------------------------------------------------------------------ os meus guardados (#266)
 def _guardados(mundo):
     mundo.app._abrir_extra("guardados", mundo.X.Guardados)
