@@ -523,6 +523,37 @@ ok(not ed.winfo_exists(), "a janela do editor fecha")
 a._limpar_tudo()
 pump(0.3)
 
+# --- os meus guardados (#266): guardar com nome, usar, mudar o nome e apagar; numa pasta à parte, nunca os de quem corre o teste
+a.pasta_dados = Path(tempfile.mkdtemp(prefix="guardados-"))
+a.usar_galeria("natal", galeria.criar_template("natal", galeria.Textos("Rifa de Natal", "", (), "")), galeria.criar_algarismos())
+pump(40, lambda: a.prep is not None)
+a.v_fim.set("500"); a.v_digitos.set("5"); a.v_prefixos.set("A-, B-"); a.v_porfolha.set("3")
+a._abrir_extra("guardados", extras.Guardados)
+gu = a.w_extras["guardados"]
+pump(0.5)
+foto(gu, "guardados_vazio.png")
+for nome in ("Rifa de Natal", "Rifa da escola com um nome comprido, quase no limite de 60"):
+    gu.v_nome.set(nome)
+    ok(gu.guardar(), f"guarda «{nome}»")
+gu._mudar_nome("Rifa de Natal"); pump(0.3)
+foto(gu, "guardados_nome.png")
+gu.v_novo.set("Natal 2026")
+ok(gu.renomear() and {g.nome for g in gu.lista} >= {"Natal 2026"}, "muda o nome")
+pump(0.3)
+foto(gu, "guardados.png")
+a._limpar_tudo()
+gu.usar(gu._com_nome("Natal 2026"))
+pump(40, lambda: a.prep is not None)
+ok(a.prep is not None and (a.v_fim.get(), a.v_digitos.get(), a.v_prefixos.get(), a.v_porfolha.get()) == ("500", "5", "A-, B-", "3"),
+   "«Usar» repõe o modelo da galeria, os algarismos e as opções depois de «Limpar tudo»")
+a._limpar_tudo()
+a._abrir_extra("guardados", extras.Guardados)
+gu = a.w_extras["guardados"]
+for g_ in list(gu.lista):
+    gu.apagar(g_)
+ok(gu.lista == [] and not list((a.pasta_dados / "guardados").iterdir()), "apagar tira os guardados e as cópias dos ficheiros")
+gu.destroy()
+
 # --- calendário de atividades: «Acrescentar dia» não repete dias e desliga-se com a semana cheia (#438)
 a._abrir_extra("calendario", extras.Calendario)
 ca = a.w_extras["calendario"]
@@ -576,7 +607,7 @@ pump(0.3)
 for lg in i18n.LINGUAS:
     a._mudar_lingua(i18n.LINGUAS[lg])
     pump(0.15)
-    for nome, cls in (("opcoes", extras.Opcoes), ("editor", extras.EditorTemplates), ("sorteio", extras.Sorteio)):
+    for nome, cls in (("opcoes", extras.Opcoes), ("editor", extras.EditorTemplates), ("sorteio", extras.Sorteio), ("guardados", extras.Guardados)):
         a._abrir_extra(nome, cls)
         a.w_extras[nome].update()
         a.w_extras[nome].destroy()

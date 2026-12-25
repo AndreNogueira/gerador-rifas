@@ -93,7 +93,7 @@ def selftest(destino: Path) -> int:
                 tut.update()
             tut.destroy()
         app._mudar_lingua(i18n.LINGUAS["pt"])
-        for classe in (extras.Opcoes, extras.Galeria, extras.Precario, extras.EditorTemplates, extras.EtiquetasNumeradas, extras.Sorteio, extras.Calendario):       # as janelas «Extras» abrem
+        for classe in (extras.Opcoes, extras.Galeria, extras.Precario, extras.EditorTemplates, extras.EtiquetasNumeradas, extras.Sorteio, extras.Calendario, extras.Guardados):       # as janelas «Extras» abrem
             j = classe(app)
             j.update()
             j.destroy()
@@ -115,6 +115,7 @@ class App(ctk.CTk):
     def __init__(self, usar_config: bool = True) -> None:
         super().__init__()
         self.usar_config = usar_config
+        self.pasta_dados = DADOS                           # onde ficam «Os meus guardados»
         self.cfg = ler_config() if usar_config else {}
         modo = self.cfg.get("tema") if usar_config else "light"
         self.modo_tema = modo if modo in MODOS_TEMA else "system"
@@ -655,6 +656,7 @@ class App(ctk.CTk):
         m.add_separator()
         m.add_command(label=t("win_guardar_pedido"), command=self._guardar_pedido)
         m.add_command(label=t("win_abrir_pedido"), command=self._abrir_pedido, state=livre)
+        m.add_command(label=t("web_guardados_titulo") + "…", command=lambda: self._abrir_extra("guardados", extras.Guardados), state=livre)
 
     def _preencher_idioma(self, m: tk.Menu) -> None:
         self.v_lingua.set(i18n.atual())
@@ -1169,6 +1171,29 @@ class App(ctk.CTk):
             self._recalcular_folha()
         self._resumo()
         self._guardar_config()
+
+    def _guardado_atual(self, nome: str) -> core.guardados_armazem.GuardadoComCaminhos:
+        """O que esta na janela, pronto para «Os meus guardados». O modelo e os algarismos da galeria vivem numa pasta temporaria: guarda-se uma copia."""
+        ficheiros = [self.v_template.get(), self.v_alg.get()]
+        novo = core.guardados_armazem.de_pedido(nome, self._campos_do_pedido(), *ficheiros, int(time.time()))
+        if self._pasta_galeria is not None:
+            novo.template_caminho, novo.algarismos_caminho = (
+                core.guardados_armazem.copiar_ficheiro(self.pasta_dados, f) if f and Path(f).parent == self._pasta_galeria else f for f in ficheiros)
+        return novo
+
+    def _usar_guardado(self, g: core.guardados_armazem.GuardadoComCaminhos) -> None:
+        """Repoe um guardado: os campos, o modelo e os algarismos dele. A pasta de destino fica; o logotipo sai (nao faz parte do guardado)."""
+        campos, saida = {**self._campos_do_pedido(), **core.guardados_armazem.para_pedido(g)}, self.v_saida.get()
+        self._limpar_tudo()
+        self.v_saida.set(saida)
+        self.v_alg.set(g.algarismos_caminho)
+        if g.template_caminho:
+            self.v_template.set(g.template_caminho)
+            self._info_template_anterior = str(Path(g.template_caminho))        # nao e um modelo novo: valem os algarismos e a folha do guardado
+        self._aplicar_pedido(campos)
+        self._analisar()
+        if not g.template_caminho and not g.algarismos_caminho:
+            messagebox.showwarning(t("app_nome"), t("web_guardados_sem_ficheiros"))
 
     def usar_galeria(self, desenho: str, modelo: bytes, algarismos: bytes) -> None:
         """«Usar este template» da galeria: guarda o template e os algarismos numa pasta temporaria e continua como se os tivesse escolhido."""

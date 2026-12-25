@@ -441,6 +441,7 @@ T = {
     "web_versao": "Versió {versao}",
     "win_fechar": "Tanca",
     "win_fechar_alterada": "«{nome}» té canvis. Si tanqueu la finestra, es perdran. Voleu tancar-la igualment?",
+    "win_guardados_renomear": "Canvia el nom",
     "tut_onde_menu": "On: menú «{menu}» → «{item}».",
     "tut_onde_web": "On: «{item}».",
     "tut_ver_video": "Mira el vídeo d'aquest tema",

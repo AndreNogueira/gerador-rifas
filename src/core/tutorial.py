@@ -103,8 +103,9 @@ FUNCIONALIDADES = (
     # Ao gravar: Funcionalidade("cartela", PLATAFORMAS, "web_cartela_titulo", ("win_m_extras", "web_cartela_titulo")) - ou so ("web",) enquanto
     # faltar o de Windows -, a cena de docs/PENDENTE.md em e2e/videos.spec.ts e `cena_cartela` em CENAS (app/testes/fazer_videos_windows.py).
     # docs/PLANO_GUARDADOS.md: guardar e repor o template, os algarismos e as opcoes com nome, sem contas (core/guardados.py).
-    # A plataforma "windows" so entra aqui com a janela em app/extras.py (core/guardados_armazem.py ja tem a logica, mas a
-    # janela precisa de uma sessao com Windows e ecra para ser escrita e verificada - decisao do dono, 2026-12-22).
+    # #266: a janela ja existe na app Windows (`app/extras.py::Guardados`), mas a plataforma "windows" so entra aqui com os videos
+    # windows_guardados_pt.mp4 e windows_guardados_en.mp4. Ao grava-los: Funcionalidade("guardados", PLATAFORMAS, "web_guardados_titulo",
+    # ("win_m_extras", "web_guardados_titulo")) e `cena_guardados` em CENAS (app/testes/fazer_videos_windows.py).
     Funcionalidade("guardados", ("web",), "web_guardados_titulo"),
 )
 

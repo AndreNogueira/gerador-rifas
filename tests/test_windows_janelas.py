@@ -253,3 +253,108 @@ def test_acrescentar_dia_da_o_proximo_dia_livre_e_desliga_se_com_a_semana_cheia(
     for _ in range(9):
         j._mais_dia()
     assert len(j.dias) == 14 and j.b_mais_dia.cget("state") == "disabled"
+
+
+# ------------------------------------------------------------------ os meus guardados (#266)
+def _guardados(mundo):
+    mundo.app._abrir_extra("guardados", mundo.X.Guardados)
+    return mundo.app.w_extras["guardados"]
+
+
+def _analisar_ate_ao_fim(mundo):
+    mundo.app.pool.submit(lambda: None).result(timeout=60)
+    while not mundo.app.fila.empty():
+        mundo.app._ler_fila()
+
+
+def test_guardar_e_usar_repoe_as_opcoes_o_modelo_e_os_algarismos(mundo, tmp_path, fx):
+    app, modelo, algarismos = mundo.app, str(fx("template_exemplo_1_rifa.pdf")), str(fx("digitos_exemplo.png"))
+    app.v_template.set(modelo)
+    app.v_alg.set(algarismos)
+    app._analisar()
+    _analisar_ate_ao_fim(mundo)
+    app.v_fim.set("500 ")
+    app.v_digitos.set("6")                                                         # não os do modelo: ao repor não podem voltar a 4
+    app.v_porfolha.set("3")
+    app.v_prefixos.set("A-, B-")
+    app.v_cor_serie.set(True)
+    j = _guardados(mundo)
+    j.v_nome.set(" Rifa de Natal ")
+    assert j.guardar() and [g.nome for g in j.lista] == ["Rifa de Natal"]
+    j.destroy()
+    app._limpar_tudo()
+    app.v_saida.set(str(tmp_path))
+    app.v_marcas.set(True)
+    j = _guardados(mundo)
+    j.usar(j.lista[0])
+    _analisar_ate_ao_fim(mundo)
+    assert not j.winfo_exists() and app.prep is not None and mundo.avisos == []
+    assert (app.v_template.get(), app.v_alg.get(), app.v_saida.get()) == (modelo, algarismos, str(tmp_path))
+    assert (app.v_fim.get(), app.v_digitos.get(), app.v_porfolha.get(), app.v_prefixos.get()) == ("500", "6", "3", "A-, B-")
+    assert app.v_cor_serie.get() is True and app.v_marcas.get() is False
+
+
+def test_um_modelo_da_galeria_guarda_se_numa_copia_que_sai_com_o_ultimo_guardado_que_a_usa(mundo):
+    app, galeria = mundo.app, mundo.A.core.galeria
+    app.usar_galeria("natal", galeria.criar_template("natal", galeria.Textos("Rifa", "", (), "")), galeria.criar_algarismos())
+    j = _guardados(mundo)
+    for nome in ("A", "B"):
+        j.v_nome.set(nome)
+        assert j.guardar()
+    copias = list((app.pasta_dados / "guardados").iterdir())
+    app._limpar_tudo()                                                             # a pasta temporária da galeria desaparece
+    assert len(copias) == 2 and all(f.is_file() for f in copias)
+    mundo.resposta = True
+    assert j.apagar(j.lista[0]) and all(f.is_file() for f in copias)               # ainda há outro a usá-las
+    j.usar(j.lista[0])
+    _analisar_ate_ao_fim(mundo)
+    assert app.prep is not None and app.v_template.get() in map(str, copias)
+    app._limpar_tudo()
+    j = _guardados(mundo)
+    assert j.apagar(j.lista[0]) and j.lista == [] and not any(f.exists() for f in copias)
+
+
+def test_apagar_e_substituir_perguntam_e_nunca_apagam_os_ficheiros_da_pessoa(mundo, tmp_path):
+    app, modelo = mundo.app, tmp_path / "modelo.pdf"
+    modelo.write_bytes(b"%PDF-")
+    app.v_template.set(str(modelo))
+    j = _guardados(mundo)
+    j.v_nome.set("A")
+    assert j.guardar()
+    app.v_template.set("")
+    app.v_fim.set("77")
+    assert not j.guardar() and not j.apagar(j.lista[0]) and len(mundo.perguntas) == 2 and j.lista[0].guardado.fim == "1000"
+    mundo.resposta = True
+    assert j.guardar() and len(j.lista) == 1 and j.lista[0].guardado.fim == "77"
+    assert j.apagar(j.lista[0]) and j.lista == [] and modelo.is_file()
+
+
+def test_mudar_o_nome_e_os_erros_ficam_escritos_na_janela(mundo):
+    j = _guardados(mundo)
+    assert not j.guardar() and "60" in j.l_estado.cget("text")                     # sem nome
+    for nome in ("A", "B"):
+        j.v_nome.set(nome)
+        j.guardar()
+    j._mudar_nome("A")
+    j.v_novo.set("Rifa da escola")
+    assert j.renomear() and {g.nome for g in j.lista} == {"Rifa da escola", "B"} and j.a_renomear == ""
+    j._mudar_nome("B")
+    j.v_novo.set("Rifa da escola")
+    assert not j.renomear() and len(j.lista) == 2 and len(mundo.perguntas) == 1    # já há um: pergunta, e «Não» não mexe em nada
+    mundo.resposta = True
+    assert j.renomear() and [g.nome for g in j.lista] == ["Rifa da escola"]
+    mundo.app.v_fim.set("muitos")
+    j.v_nome.set("C")
+    assert not j.guardar() and "«Até»" in j.l_estado.cget("text") and len(j.lista) == 1
+
+
+def test_um_guardado_sem_ficheiros_avisa_e_durante_uma_geracao_nao_se_usa(mundo):
+    j = _guardados(mundo)
+    j.v_nome.set("A")
+    j.guardar()
+    mundo.app.a_gerar = True
+    j.usar(j.lista[0])
+    assert j.winfo_exists()
+    mundo.app.a_gerar = False
+    j.usar(j.lista[0])
+    assert not j.winfo_exists() and len(mundo.avisos) == 1

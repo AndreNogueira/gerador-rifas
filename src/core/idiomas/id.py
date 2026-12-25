@@ -441,6 +441,7 @@ T = {
     "web_versao": "Versi {versao}",
     "win_fechar": "Tutup",
     "win_fechar_alterada": "“{nome}” memiliki perubahan. Jika jendela ditutup, perubahan itu akan hilang. Tetap tutup?",
+    "win_guardados_renomear": "Ganti nama",
     "tut_onde_menu": "Di mana: menu «{menu}» → «{item}».",
     "tut_onde_web": "Di mana: «{item}».",
     "tut_ver_video": "Tonton video topik ini",

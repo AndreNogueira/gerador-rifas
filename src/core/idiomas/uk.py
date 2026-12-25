@@ -441,6 +441,7 @@ T = {
     "web_versao": "Версія {versao}",
     "win_fechar": "Закрити",
     "win_fechar_alterada": "У вікні «{nome}» є зміни. Якщо закрити його, вони зникнуть. Усе одно закрити?",
+    "win_guardados_renomear": "Перейменувати",
     "tut_onde_menu": "Де: меню «{menu}» → «{item}».",
     "tut_onde_web": "Де: «{item}».",
     "tut_ver_video": "Дивитися відео цієї теми",

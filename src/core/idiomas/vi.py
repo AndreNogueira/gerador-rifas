@@ -441,6 +441,7 @@ T = {
     "web_versao": "Phiên bản {versao}",
     "win_fechar": "Đóng",
     "win_fechar_alterada": "“{nome}” có thay đổi. Nếu đóng cửa sổ, các thay đổi sẽ bị mất. Vẫn đóng?",
+    "win_guardados_renomear": "Đổi tên",
     "tut_onde_menu": "Ở đâu: menu «{menu}» → «{item}».",
     "tut_onde_web": "Ở đâu: «{item}».",
     "tut_ver_video": "Xem video của chủ đề này",

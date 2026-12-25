@@ -102,6 +102,26 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "‘{nome}’ 창에 변경한 내용이 있습니다. 창을 닫으면 사라집니다. 그래도 닫을까요?",
         "hi": "“{nome}” में बदलाव हैं। विंडो बंद करने पर वे खो जाएँगे। फिर भी बंद करें?",
     },
+    "win_guardados_renomear": {
+        "pt": "Mudar o nome",
+        "en": "Rename",
+        "es": "Cambiar el nombre",
+        "fr": "Renommer",
+        "de": "Umbenennen",
+        "it": "Rinomina",
+        "nl": "Naam wijzigen",
+        "pl": "Zmień nazwę",
+        "sv": "Byt namn",
+        "cs": "Přejmenovat",
+        "ro": "Redenumește",
+        "el": "Μετονομασία",
+        "ru": "Переименовать",
+        "tr": "Yeniden adlandır",
+        "zh": "重命名",
+        "ja": "名前を変更",
+        "ko": "이름 바꾸기",
+        "hi": "नाम बदलें",
+    },
 }
 
 

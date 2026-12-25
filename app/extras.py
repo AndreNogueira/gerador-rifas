@@ -20,7 +20,7 @@ from PIL import Image
 
 import ambiente          # noqa: F401  (poe ..\src no sys.path)
 import core
-from core import calendario_atividades, cartaz, cartela, editor, editor_modelo, etiquetas, galeria, i18n, marca, moeda, precario, precario_catalogo, sorteio, vales
+from core import calendario_atividades, cartaz, cartela, editor, editor_modelo, etiquetas, galeria, guardados, guardados_armazem as armazem, i18n, marca, moeda, precario, precario_catalogo, sorteio, vales
 from core.i18n import t
 from core.tema import hex_para_rgb
 from tema import C, FONTE
@@ -204,6 +204,120 @@ class Opcoes(Janela):
                 except Exception:
                     pass
         super().destroy()
+
+
+# ------------------------------------------------------------------ os meus guardados (#266)
+class Guardados(Janela):
+    """«Os meus guardados»: guardar com um nome o que está na janela principal (as opções e os caminhos do modelo e dos algarismos), usar, mudar o nome e
+    apagar. O ficheiro (`guardados.json` na pasta de dados) e os limites são de `core.guardados_armazem`; o que se guarda e se repõe, de
+    `App._guardado_atual` e `App._usar_guardado`."""
+
+    def __init__(self, app):
+        super().__init__(app, t("web_guardados_titulo"), 640, 560)
+        self.pasta = app.pasta_dados
+        self.v_nome, self.v_novo = tk.StringVar(value=app.v_nome.get().strip()[:guardados.MAX_NOME]), tk.StringVar()
+        self.a_renomear = ""                             # o guardado cujo nome se está a mudar
+        for v in (self.v_nome, self.v_novo):
+            _limitar(v, guardados.MAX_NOME)
+        c = self.cartao(t("win_guardar"))
+        self.etiqueta(c, t("web_guardados_pedir_nome"), wraplength=570).pack(fill="x", padx=16)
+        linha = ctk.CTkFrame(c, fg_color="transparent")
+        linha.pack(fill="x", padx=16, pady=(4, 12))
+        app._entrada(linha, self.v_nome).pack(side="left", fill="x", expand=True)
+        app._botao(linha, t("win_guardar"), self.guardar, True, width=150, height=36).pack(side="left", padx=(8, 0))
+        self.l_estado = self.etiqueta(self, "", wraplength=600)
+        self.l_estado.pack(fill="x", padx=18, pady=(8, 0))
+        self.f_lista = ctk.CTkScrollableFrame(self, fg_color="transparent")
+        self.f_lista.pack(fill="both", expand=True, padx=8, pady=(4, 12))
+        self._montar(armazem.ler(self.pasta))
+
+    def _montar(self, lista: list) -> None:
+        self.lista = lista = sorted(lista, key=lambda g: -g.guardado.atualizado_em)
+        for w in self.f_lista.winfo_children():
+            w.destroy()
+        if not lista:
+            self.etiqueta(self.f_lista, t("web_guardados_vazio")).pack(fill="x", padx=8, pady=8)
+        for g in lista:
+            ln = ctk.CTkFrame(self.f_lista, fg_color=C["cartao"], corner_radius=8)
+            ln.pack(fill="x", pady=3)
+            botoes = ctk.CTkFrame(ln, fg_color="transparent")          # primeiro os botões: um nome comprido corta-se, eles não
+            botoes.pack(side="right", padx=8, pady=8)
+            if g.nome == self.a_renomear:
+                e = self.app._entrada(ln, self.v_novo)
+                e.pack(side="left", fill="x", expand=True, padx=(8, 0))
+                e.bind("<Return>", lambda _=None: self.renomear())
+                self.app._botao(botoes, t("win_guardados_renomear"), self.renomear, True, width=110, height=32).pack(side="left")
+                self.app._botao(botoes, t("cancelar"), lambda: self._mudar_nome(""), width=90, height=32).pack(side="left", padx=(6, 0))
+                e.focus_set()
+                continue
+            self.etiqueta(ln, g.nome, suave=False).pack(side="left", fill="x", expand=True, padx=(12, 0))
+            self.app._botao(botoes, t("web_guardados_usar"), lambda g=g: self.usar(g), True, width=80, height=32).pack(side="left")
+            self.app._botao(botoes, t("win_guardados_renomear"), lambda g=g: self._mudar_nome(g.nome), width=110, height=32).pack(side="left", padx=6)
+            self.app._botao(botoes, t("web_guardados_apagar"), lambda g=g: self.apagar(g), width=80, height=32).pack(side="left")
+
+    def _mudar_nome(self, nome: str) -> None:
+        self.a_renomear = nome
+        self.v_novo.set(nome)
+        self._montar(self.lista)
+
+    def _com_nome(self, nome: str):
+        return next((g for g in self.lista if g.nome == nome), None)
+
+    def _substituir(self, nome: str) -> bool:
+        return messagebox.askyesno(t("app_nome"), t("web_guardados_confirmar_substituir", nome=nome), parent=self)
+
+    def _mudar(self, mudar, sai=None) -> bool:
+        """Corre `mudar()`, que devolve a lista nova, e mostra-a; `sai` é o guardado que deixou de existir. False (e o erro na janela) se não se conseguiu."""
+        try:
+            self._montar(mudar())
+        except core.ErroRifas as e:
+            self.l_estado.configure(text=str(e), text_color=C["erro"])
+            return False
+        if sai is not None:
+            usados = {c for g in self.lista for c in (g.template_caminho, g.algarismos_caminho)}
+            armazem.apagar_copias(self.pasta, sai, usados | {self.app.v_template.get(), self.app.v_alg.get()})
+        self.l_estado.configure(text="", text_color=C["suave"])
+        return True
+
+    # -- os botões (também usados pelos testes)
+    def guardar(self) -> bool:
+        nome = self.v_nome.get().strip()
+        antigo = self._com_nome(nome)
+        if antigo is not None and not self._substituir(nome):
+            return False
+
+        def gravar() -> list:
+            guardados.validar_nome(nome)                              # antes de copiar ficheiros para um guardado que não se vai criar
+            return armazem.guardar(self.pasta, self.app._guardado_atual(nome))
+        if not self._mudar(gravar, antigo):
+            return False
+        self.l_estado.configure(text=t("win_guardado", nome=nome), text_color=C["ok"])
+        return True
+
+    def usar(self, g) -> None:
+        if self.app.a_gerar:                                          # como as escolhas da janela principal, que ficam desligadas
+            return
+        self.destroy()
+        self.app._usar_guardado(g)
+
+    def renomear(self) -> bool:
+        antigo, novo = self.a_renomear, self.v_novo.get().strip()
+        outro = self._com_nome(novo) if novo != antigo else None
+        if outro is not None and not self._substituir(novo):
+            return False
+
+        def mudar() -> list:
+            if outro is not None:
+                armazem.apagar(self.pasta, novo)
+            lista = armazem.renomear(self.pasta, antigo, novo)
+            self.a_renomear = ""
+            return lista
+        return self._mudar(mudar, outro)
+
+    def apagar(self, g) -> bool:
+        if not messagebox.askyesno(t("app_nome"), t("web_guardados_confirmar_apagar", nome=g.nome), parent=self, icon="warning", default="no"):
+            return False
+        return self._mudar(lambda: armazem.apagar(self.pasta, g.nome), g)
 
 
 # ------------------------------------------------------------------ galeria de templates
