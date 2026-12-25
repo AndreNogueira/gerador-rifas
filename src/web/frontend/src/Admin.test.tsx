@@ -1,4 +1,4 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Admin, nomesDosPaises } from "./Admin";
@@ -395,6 +395,38 @@ describe("painel de administração", () => {
     await userEvent.click(screen.getByTestId("admin-entrar"));
     await userEvent.selectOptions(await screen.findByTestId("admin-intervalo"), "7d");
     await waitFor(() => expect(pedidos.some((p) => p.url === "/api/admin/dados?intervalo=7d")).toBe(true));
+  });
+
+  it("uma resposta atrasada de outro intervalo não substitui a do escolhido", async () => {
+    const servidor = fetch;
+    let soltar = () => {};
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (entrada: RequestInfo | URL, init?: RequestInit) => {
+        const intervalo = /admin\/dados\?intervalo=(\w+)/.exec(String(entrada))?.[1];
+        if (!intervalo) return servidor(entrada, init);
+        if (intervalo === "6h")
+          await new Promise<void>((r) => {
+            soltar = r;
+          });
+        const [linha] = DADOS.tabela_pedidos;
+        return new Response(
+          JSON.stringify({
+            ...DADOS,
+            intervalo,
+            tabela_pedidos: [{ ...linha, pedido: `GET /de-${intervalo}` }],
+          }),
+        );
+      }),
+    );
+    render(<Admin />);
+    await userEvent.type(await screen.findByTestId("admin-token"), palavraCerta);
+    await userEvent.click(screen.getByTestId("admin-entrar"));
+    await userEvent.selectOptions(await screen.findByTestId("admin-intervalo"), "7d");
+    const tabela = await screen.findByTestId("admin-tabela-pedidos");
+    await waitFor(() => expect(tabela).toHaveTextContent("GET /de-7d"));
+    await act(async () => soltar());
+    expect(screen.getByTestId("admin-tabela-pedidos")).toHaveTextContent("GET /de-7d");
   });
 
   it("atualizar o painel não volta a pedir os objetivos (a meta que se escreve não se perde)", async () => {

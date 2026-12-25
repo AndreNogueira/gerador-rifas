@@ -1,4 +1,4 @@
-import { type FormEvent, type ReactNode, useCallback, useEffect, useState } from "react";
+import { type FormEvent, type ReactNode, useCallback, useEffect, useRef, useState } from "react";
 import { AdminAuditoria } from "./AdminAuditoria";
 import { AdminChaves } from "./AdminChaves";
 import { AdminComentarios } from "./AdminComentarios";
@@ -240,9 +240,12 @@ export function Admin() {
     }
   }, []);
 
+  const ultimo = useRef(0);
   const carregarDados = useCallback(async () => {
+    const pedido = ++ultimo.current;
     try {
-      setDados(await adminApi.dados(intervalo));
+      const novos = await adminApi.dados(intervalo);
+      if (pedido === ultimo.current) setDados(novos); // senão é a resposta de um intervalo que já não é o escolhido
     } catch (e) {
       if (e instanceof NaoAutenticado) setFase("entrar");
     }
