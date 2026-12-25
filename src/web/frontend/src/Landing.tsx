@@ -26,8 +26,9 @@ const CASOS_DE_USO: Record<string, string> = {
   festas: "santos",
   igrejas: "solidaria",
 };
+const NOMES_DOS_CASOS = Object.keys(CASOS_DE_USO);
 // os guias que a página já mostra noutra secção: os cartões de cima e «Para gráficas» (em `seo._body_landing`, os mesmos)
-const GUIAS_JA_MOSTRADOS = [...Object.keys(CASOS_DE_USO), "graficas"];
+const GUIAS_JA_MOSTRADOS = [...NOMES_DOS_CASOS, "graficas"];
 
 /** Os desenhos em destaque (os nomes são próprios e não se traduzem, como em `Galeria.tsx`, que não se importa aqui: é do ficheiro do gerador). */
 const DESENHOS = [
