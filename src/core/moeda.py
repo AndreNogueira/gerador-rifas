@@ -80,7 +80,6 @@ CONVENCOES: dict[str, Convencao] = {
     "ca": Convencao(",", ".", False, True), "uk": Convencao(",", " ", False, True), "id": Convencao(",", ".", True, False), "vi": Convencao(",", ".", False, True),
 }
 _PADRAO = CONVENCOES["en"]
-_SO_O_PONTO_E_DECIMAL = {lg for lg, c in CONVENCOES.items() if c.decimal == "."}
 
 
 class ErroMoeda(ValueError):

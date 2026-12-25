@@ -569,7 +569,6 @@ FONTE_LICENCA_BR = {"texto": "As rifas são permitidas no Brasil? (Ministério d
 _LICENCA = next(i for i, (_, r) in enumerate(DADOS["pt"]) if "{como_fazer}" in r)      # a pergunta da licença
 DADOS["pt-br"][_LICENCA] = (DADOS["pt-br"][_LICENCA][0], LICENCA_BR + DADOS["pt-br"][_LICENCA][1][DADOS["pt-br"][_LICENCA][1].index("Os guias passo a passo"):])
 
-N_PERGUNTAS = len(DADOS["pt"])
 # as perguntas a que se liga de fora (`/perguntas-frequentes#<id>`): {posicao: id}; o guia de numeracao liga a estas duas (#305)
 ANCORAS = {11: "autorizacao", 12: "numerar-canva", 13: "numerar-word"}
 

@@ -127,7 +127,6 @@ DESENHOS += (
 )
 POR_ID = {d.id: d for d in DESENHOS}
 assert len(POR_ID) == len(DESENHOS) == 25
-_REGISTADA = False             # (a registar das letras e do `core.letras`)
 
 
 def _fontes() -> Path:

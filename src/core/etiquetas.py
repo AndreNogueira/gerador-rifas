@@ -66,10 +66,6 @@ def validar(e: Etiquetas) -> None:
         raise ErroRifas("err_etiquetas_limite", max=MAX_SENHAS)
 
 
-def _categoria_de(ln: precario.Linha) -> str:
-    return cat.ARTIGOS[ln.artigo].categoria if ln.artigo else (ln.categoria or "extras")
-
-
 def senhas(e: Etiquetas) -> list[Senha]:
     """As senhas pela ordem em que se imprimem: por zona (a ordem em que aparecem nas secções) e, dentro de cada uma, por artigo, com as `copias` de cada artigo seguidas."""
     p = e.precario

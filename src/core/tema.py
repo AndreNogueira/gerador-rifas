@@ -69,11 +69,6 @@ def paleta_de_cor(base) -> list:
             misturar(base, (0, 0, 0), 0.4), misturar(base, (0, 0, 0), 0.6)]
 
 
-def _par(claro, escuro) -> tuple:
-    return (rgb_para_hex(claro) if not isinstance(claro, str) else claro,
-            rgb_para_hex(escuro) if not isinstance(escuro, str) else escuro)
-
-
 def construir(p: list) -> dict:
     """Paleta da app a partir dos 7 tons de destaque: {nome: (cor no modo claro, cor no modo escuro)}."""
     base_c, hover_c = p[3], p[4]                       # modo claro: o destaque tal como o Windows o usa
