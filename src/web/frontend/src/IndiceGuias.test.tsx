@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it } from "vitest";
 import { App } from "./App";
 import { ProvedorI18n } from "./i18n";
@@ -33,7 +33,9 @@ describe("o índice dos guias «como fazer»", () => {
       "href",
       "/rifas-para-associacoes",
     );
-    expect(document.title).toBe("Como fazer uma rifa: guias passo a passo | Gerador de Rifas");
+    await waitFor(() =>
+      expect(document.title).toBe("Como fazer uma rifa: guias passo a passo | Gerador de Rifas"),
+    ); // vem de outro pedido (/api/titulos)
   });
 
   it("no fim de cada guia há ligações para os outros guias (nunca para si próprio) e para o índice", async () => {
