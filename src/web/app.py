@@ -504,7 +504,7 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
 
     @app.get("/api/linguas", response_model=Linguas, tags=["textos"])
     def linguas(accept_language: str | None = Header(default=None)) -> Linguas:
-        """As 18 linguas e a que corresponde ao browser (cabecalho Accept-Language)."""
+        """Todas as linguas e a que corresponde ao browser (cabecalho Accept-Language)."""
         return Linguas(por_defeito=i18n.lingua_de_accept_language(accept_language),
                        linguas=[Lingua(codigo=c, nome=n) for c, n in i18n.LINGUAS.items()])
 

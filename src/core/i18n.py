@@ -58,7 +58,7 @@ class _Formatador(string.Formatter):
     def format_field(self, value, format_spec: str) -> str:
         singular, barra, plural = format_spec.partition("|")
         if barra:
-            return singular if value == 1 else plural
+            return singular if str(value) == "1" else plural       # ha numeros que ja chegam escritos ("1", "1 000")
         if isinstance(value, float) and not format_spec:
             return moeda.numero(round(value * 1000), 1, self.lingua)
         return super().format_field(value, format_spec)

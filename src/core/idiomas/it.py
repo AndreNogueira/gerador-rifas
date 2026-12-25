@@ -5,7 +5,7 @@ T = {
     "err_sem_exemplos": ("Non ho trovato i numeri di esempio nella pagina 1 del modello.\n\n"
                          "Il modello deve contenere 0001, 0002, 0003, … (uno per biglietto) scritti come testo, "
                          "ciascuno 2 volte: sulla matrice e sulla parte principale del biglietto.\nTrovato: {achados}."),
-    "err_sequencia": "I numeri di esempio sono incompleti: il {numero} compare {vezes} volta/e invece di 2 (matrice + parte principale).",
+    "err_sequencia": "I numeri di esempio sono incompleti: il {numero} compare {vezes} {vezes:volta|volte} invece di 2 (matrice + parte principale).",
     "nenhum": "nessuno",
     "err_apagar": "Impossibile cancellare i numeri di esempio dal modello. In Canva, metti ogni numero di esempio in una casella di testo tutta sua ed esporta di nuovo il PDF.",
     "aviso_letra_diferente": "⚠ Il PDF delle cifre usa il carattere «{usada}», ma il modello usa «{pedida}». Controlla nell'anteprima che siano uguali.",
@@ -94,7 +94,7 @@ T = {
     "int_invalido": "«{campo}» deve essere un numero intero.",
     "conf_numeros": "Controlla «Da», «A» e «Cifre».",
     "falta_pasta": "Scegli la cartella di destinazione (passo 4).",
-    "existem": "Esistono già {n} file con questi nomi:\n\n{lista}\n\nSostituire?",
+    "existem": "{n:Esiste|Esistono} già {n} file con {n:questo nome|questi nomi}:\n\n{lista}\n\nSostituire?",
     "sair_a_gerar": "Sono in corso di generazione dei PDF. Annullare e uscire?",
     "erro_inesperado": "Errore imprevisto: {erro}",
     "dlg_template": "Modello (PDF)",

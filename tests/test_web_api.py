@@ -122,7 +122,7 @@ def test_titulos_sao_os_que_o_servidor_poe_no_html_estatico(cliente):
 
 
 def test_o_frontend_so_usa_chaves_que_existem_em_todas_as_linguas():
-    """Cada t("chave") e cada chave de PASSOS no React tem de existir nas 18 linguas (senao o utilizador ve o nome da chave)."""
+    """Cada t("chave") e cada chave de PASSOS no React tem de existir em todas as linguas (senao o utilizador ve o nome da chave)."""
     usadas = set()
     for f in FRONTEND_SRC.glob("*.tsx"):
         if f.name.endswith(".test.tsx"):

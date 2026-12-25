@@ -12,7 +12,7 @@ FRASES = {
     "contacto_sem": "De momento não há um contacto público.",
     "contacto_pagina_com": "Para dúvidas, erros ou sugestões, escreva para {email}. Representa uma associação, uma câmara ou uma gráfica? Escreva-nos também.",
     "contacto_pagina_sem": "De momento não há um contacto público. Pode deixar um comentário no site; os comentários são públicos, por isso não escreva lá dados de contacto.",
-    "atualizado": "23 de dezembro de 2026",
+    "atualizado": "25 de dezembro de 2026",
 }
 
 AVISO = "Versão provisória, por rever com apoio jurídico. Se algo aqui for diferente do que o serviço faz, o que vale é pedir-nos que o corrijamos."
@@ -64,7 +64,9 @@ TEXTOS = {
             {"titulo": "No seu browser",
              "paragrafos": ["Guardamos no seu browser (armazenamento local) as suas preferências: a língua, o tema visual, o modo claro ou escuro e os "
                             "últimos valores do formulário. Para não repetir o trabalho de um ano para o outro, o ficheiro dos algarismos também pode ficar "
-                            "guardado no seu browser (nunca no nosso servidor); «Limpar tudo» apaga-o. Não usamos cookies de publicidade nem de seguimento."]},
+                            "guardado no seu browser (nunca no nosso servidor); «Limpar tudo» apaga-o. Não usamos cookies de publicidade nem de seguimento.",
+                            "Os vídeos do blog estão no YouTube, da Google. O leitor só abre quando carrega no vídeo; a partir daí, o YouTube recebe o seu "
+                            "endereço IP e aplica as suas próprias regras de privacidade."]},
             {"titulo": "«Os meus guardados»",
              "paragrafos": ["O botão «Guardar para a próxima vez» guarda o modelo, os algarismos e as opções, com o nome que escolher, só no seu "
                             "próprio browser; nunca chegam ao nosso servidor, e pode apagá-los a qualquer momento na mesma janela.",

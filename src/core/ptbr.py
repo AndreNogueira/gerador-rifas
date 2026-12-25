@@ -145,7 +145,7 @@ PALAVRAS = {
     "sítio": "lugar", "sítios": "lugares", "freguesia": "bairro", "freguesias": "bairros",
     "controlo": "controle", "contacto": "contato", "contactos": "contatos", "connosco": "conosco", "quota": "cota", "quotas": "cotas",
     "aspeto": "aspecto", "aspetos": "aspectos", "deteta": "detecta", "detetar": "detectar", "detetado": "detectado", "facto": "fato", "factos": "fatos",
-    "prémio": "prêmio", "prémios": "prêmios", "económico": "econômico", "económica": "econômica", "secção": "seção", "secções": "seções",
+    "prémio": "prêmio", "prémios": "prêmios", "económico": "econômico", "anónimo": "anônimo", "anónima": "anônima", "anónimos": "anônimos", "anónimas": "anônimas", "económica": "econômica", "secção": "seção", "secções": "seções",
     "polaco": "polonês", "checo": "tcheco", "perspetiva": "perspectiva", "gerir": "administrar", "gerido": "administrado", "largar": "soltar",
     "planear": "planejar", "planeia": "planeja", "planeie": "planeje",
     "acerca": "sobre", "angariar": "arrecadar", "angariação": "arrecadação", "angariado": "arrecadado", "angaria": "arrecada", "aldeia": "comunidade", "rgpd": "LGPD", "cnpd": "ANPD", "depressa": "rápido", "browser": "navegador", "browsers": "navegadores", "logótipo": "logotipo", "logótipos": "logotipos", "partilhar": "compartilhar", "partilhe": "compartilhe", "partilhado": "compartilhado", "partilhados": "compartilhados", "partilha": "compartilha", "partilham": "compartilham", "partilhamos": "compartilhamos", "partilhas": "compartilhamentos", "agradeça": "agradeça", "em baixo": "embaixo", "autocarro": "ônibus", "bué": "muito",

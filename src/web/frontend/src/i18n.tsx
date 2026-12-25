@@ -34,7 +34,7 @@ export function traduzir(textos: Record<string, string>, chave: string, params?:
     (inteiro, nome: string, singular?: string, plural?: string) => {
       if (!(nome in params)) return inteiro;
       if (singular === undefined) return String(params[nome]);
-      return (params[nome] === 1 ? singular : plural) ?? "";
+      return (String(params[nome]) === "1" ? singular : plural) ?? "";
     },
   );
 }

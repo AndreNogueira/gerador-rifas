@@ -147,6 +147,8 @@ pedir explicitamente, por `CLAUDE.md`).
    antecipadamente falharia logo este teste. `VERSAO` só passa a `4.0.0` no bloco final (B13), já com as entradas reais de tudo
    o que foi entregue, nas 22 línguas (`test_o_changelog_traduzido_tem_as_mesmas_versoes_seccoes_e_itens_que_o_portugues` exige
    contagens idênticas). Cada bloco reconta as chaves de i18n antes de abrir PR.
+   **Substituído em 2026-12-19:** vale a regra do `AGENTS.md` §6: `VERSAO` já está em `4.0.0` e os itens novos entram na secção
+   `## 4.0.0` que já existe, em todas as línguas; nos trabalhos em vários PRs, num só PR no fim (#459).
 5. **Ambiente na nuvem é só Linux:** usar `sh scripts/verificar.sh`; não correm lá testes Windows, Nuitka, `teste_extras.py`,
    `fazer_videos_windows.py`. Cada bloco está marcado **web-ok** ou **local-only**.
 

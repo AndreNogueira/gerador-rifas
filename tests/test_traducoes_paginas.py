@@ -1,4 +1,4 @@
-"""O Changelog e as páginas legais (Termos, Privacidade, Contacto) existem nas 18 línguas, com a mesma estrutura do português.
+"""O Changelog e as páginas legais (Termos, Privacidade, Contacto) existem em todas as línguas, com a mesma estrutura do português.
 
 Regra do projeto (CLAUDE.md): o texto novo de uma funcionalidade e a sua entrada no Changelog traduzem-se para todas as línguas; sem estes testes a regra
 apodrecia na versão seguinte. Os testes não avaliam a qualidade da tradução (não houve revisão nativa), só que nada falta nem sobra."""
@@ -34,7 +34,7 @@ def test_ha_um_changelog_por_lingua_e_nenhum_a_mais():
 @pytest.mark.parametrize("lg", ESTRUTURA)
 def test_o_changelog_traduzido_tem_as_mesmas_versoes_seccoes_e_itens_que_o_portugues(lg):
     assert _estrutura(changelog.entradas(lg)) == _estrutura(changelog.entradas("pt")), (
-        f"changelog/{lg}.md tem de ter as mesmas versões, datas, secções e nº de itens que o CHANGELOG.md (acrescenta a versão nova às 17 línguas)")
+        f"changelog/{lg}.md tem de ter as mesmas versões, datas, secções e nº de itens que o CHANGELOG.md (acrescenta a versão nova às outras línguas)")
 
 
 @pytest.mark.parametrize("lg", OUTRAS)

@@ -22,7 +22,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Aviso de cookies**: a língua, o tema e o contraste passam a guardar-se em cookies (antes só no browser, sem aviso); aparece só da primeira vez que uma escolha é guardada, não tapa a página, e pode ser esquecido a qualquer momento.
 - **Calendário de atividades**: nova ferramenta para planear vários dias da semana, cada um com a sua configuração (período do dia, dias que não contam), pronta a imprimir.
 - **Etiquetas numeradas com desenho próprio**: além das etiquetas fixas de 24 por folha A4, agora é possível escolher o tamanho e o formato das etiquetas e tê-las numeradas automaticamente, aproveitando o máximo de cada folha.
-- **Blog**: página em `/blog`, nas 23 línguas; os artigos, a partir dos vídeos do canal de YouTube, chegam em breve.
+- **Blog**: página em `/blog`, nas 23 línguas, com um artigo longo por cada um dos nove vídeos do canal. O vídeo só se liga ao YouTube depois de carregar nele.
 - **Cartaz da festa**: novo gerador de cartazes em A4, A3 ou A2, com o programa da festa, imagem de fundo própria e um código QR (por exemplo, para o preçário).
 - **Ler o número sorteado em voz alta**: botão na página do Sorteio que lê o resultado em voz alta no browser, útil em salões ruidosos.
 - **Cartão do vencedor**: PDF de 1 página com o prémio, o número sorteado e o código QR de verificação, pronto para mostrar no momento do sorteio.
@@ -51,6 +51,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Citar um comentário:** ao comentar, pode autorizar que o citemos. É opcional e vem desligado.
 - **Modelos de rifa para imprimir:** uma página nova com os 25 desenhos por ocasião; cada um abre o gerador já escolhido.
 - **Cartela de 100 números:** uma folha A4 com 100 quadrados, de 00 a 99 ou de 1 a 100, para escrever à mão o nome de quem fica com cada número. No fim, liga ao sorteio.
+- **Guia para gráficas:** uma página para quem imprime rifas para clientes, do pedido à entrega, ligada da página inicial, da API e da ficha de encomenda.
 
 ### Melhorado
 - **Tutorial e Ajuda unificados** numa só secção coerente, mais fácil de navegar.
@@ -93,6 +94,12 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Folha de controlo de vendas:** o nome da rifa e os cabeçalhos leem-se em russo, grego, polaco, checo, chinês, japonês e coreano.
 - **Calculadora:** acima do limite de números por pedido, diz em quantos pedidos dividir e prepara o primeiro.
 - **Resultados de pesquisa:** as descrições das páginas ficaram mais completas em várias línguas.
+- **Logótipo e QR no sítio certo:** com a posição «Automático», ficam num espaço livre da rifa. Se taparem um número, a pré-visualização avisa.
+- **Preços como se escrevem:** o preço do bilhete e a calculadora reconhecem mais moedas, como «kr. 5» ou «50.000đ». Um preço mal escrito é recusado em vez de adivinhado.
+- **Senhas por tamanho:** num preçário com dois tamanhos, sai uma senha para cada um, com o seu preço.
+- **Sorteio e licença:** o guia e as perguntas frequentes explicam o drand e lembram que, em Portugal, o método se combina com a câmara antes de vender.
+- **Cartão do vencedor:** aceita o identificador da rifa, e as legendas leem-se bem em todas as línguas.
+- **Painel do dono:** as metas que se estão a escrever já não se perdem, e uma falha curta da base de dados já não deixa buracos nas estatísticas.
 
 ### Corrigido
 - **Bilhetes da galeria na língua escolhida**: «Nº», «Nome:», «Tel.:» e o texto de exemplo saíam sempre em português. As letras «Đ», «Ď» e «ď» deixam de sair como um quadrado. As miniaturas do seletor de desenhos também mudam com a língua.
@@ -133,6 +140,21 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Ligações e códigos:** quando não é possível guardar ou abrir, a mensagem diz isso mesmo, e uma ligação que não é de um desenho já não dá um erro inesperado no editor.
 - **Sem JavaScript:** o aviso sai na língua da página, e as ligações para os Termos, a Privacidade e o Changelog também lá estão.
 - **Política de privacidade:** diz que o nome dado a um guardado também fica no servidor quando pede um código.
+- **Licença no Brasil:** em português do Brasil, os guias, as perguntas frequentes e o aviso do gerador remetem para o Ministério da Fazenda, e não para a prefeitura.
+- **Sessão expirada:** a página avisa e retira a descarga que já não funcionava.
+- **Pré-visualização:** o título mostra os números que estão na folha, mesmo com saltos e séries, e com o servidor ocupado volta a tentar sozinha.
+- **Muitas rifas por folha:** com mais de 24, «Gerar PDFs» pede sempre confirmação.
+- **Modelos rodados ou recortados:** os números saem direitos, ou a página diz porque o PDF não serve.
+- **Séries parecidas:** «a-» e «A-» já não apagam os ficheiros uma da outra, e um prefixo com barra já funciona.
+- **Nome da rifa no QR:** as letras com acento mantêm-se, sem o acento, em vez de desaparecerem.
+- **Valores inválidos:** alguns davam um erro inesperado; agora a mensagem diz o que corrigir.
+- **Editor de rifas:** o contorno acompanha os textos rodados, e «Duplicar» respeita o limite de imagens.
+- **Cartaz de exemplo:** respeita o formato, as cores, o logótipo e o fundo que escolheu.
+- **Preçário sem perdas:** o que escreve enquanto uma fotografia é preparada mantém-se, e o título e os combos acompanham a língua.
+- **Sorteio com vários prémios:** o código do drand vai para o prémio certo, e um campo vazio já não conta como zero.
+- **Um só bilhete:** lê-se «1 bilhete» no valor a angariar, e os avisos já não têm palavras com «(s)».
+- **App Windows (próxima versão):** mudar o tema ou a língua já não fecha o preçário, o cartaz, o calendário nem o editor, e sair com alterações pergunta primeiro. Os ficheiros guardados voltam a abrir iguais.
+- **Política de privacidade:** diz o que acontece quando vê um vídeo do YouTube no blog.
 
 ## 3.104.0 — 2026-12-04
 

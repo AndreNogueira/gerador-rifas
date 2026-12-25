@@ -1,4 +1,4 @@
-"""Guia «Como fazer uma rifa para os bombeiros» nas 18 línguas (SEO e página `/rifas-para-bombeiros`): pensado para corporações de bombeiros voluntários, que
+"""Guia «Como fazer uma rifa para os bombeiros» em todas as línguas (SEO e página `/rifas-para-bombeiros`): pensado para corporações de bombeiros voluntários, que
 decidem internamente (direção ou comando), têm um motivo concreto (viatura, mangueiras, equipamento de proteção individual, aniversário da corporação), vendem
 porta a porta com bombeiros fardados, e usam as cores/emblema da corporação e o QR de verificação para manter a confiança da comunidade que compra ano após ano.
 Cada língua: título, introdução, 5 passos (título, texto), 3 dicas e uma frase final. As traduções não tiveram revisão nativa; as regras de licença variam por

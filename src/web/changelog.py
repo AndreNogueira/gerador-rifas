@@ -1,7 +1,7 @@
 """O changelog do site: le `CHANGELOG.md` (o original, em portugues) e as traducoes `changelog/<lingua>.md` e devolve-os estruturados.
 
 Formato (o mesmo em todas as linguas): `## <versao> — <data>`, depois `### <seccao>` e itens `- texto`. Entre o titulo da versao e a primeira seccao pode haver um
-**resumo** (opcional): itens `- texto [rotulo](/caminho)`, com ligacoes internas (sem prefixo de lingua: quem o mostra acrescenta-o). O portugues e o completo; as outras 17 linguas
+**resumo** (opcional): itens `- texto [rotulo](/caminho)`, com ligacoes internas (sem prefixo de lingua: quem o mostra acrescenta-o). O portugues e o completo; as outras linguas
 tem um **resumo traduzido** de cada versao (as mesmas versoes, seccoes e itens, mais curtos; a pagina avisa-o). O texto nunca e HTML: quem o mostra
 escapa-o. Testes garantem que a primeira versao e a `VERSAO` do servico e que todas as linguas tem a mesma estrutura que o portugues.
 """

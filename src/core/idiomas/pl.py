@@ -5,7 +5,7 @@ T = {
     "err_sem_exemplos": ("Nie znalazłem numerów przykładowych na stronie 1 szablonu.\n\n"
                          "Szablon musi zawierać 0001, 0002, 0003, … (po jednym na los) jako tekst, "
                          "każdy 2 razy: na odcinku i na głównej części losu.\nZnaleziono: {achados}."),
-    "err_sequencia": "Numery przykładowe są niekompletne: {numero} występuje {vezes} raz(y) zamiast 2 (odcinek + część główna).",
+    "err_sequencia": "Numery przykładowe są niekompletne: {numero} występuje {vezes}× zamiast 2× (odcinek + część główna).",
     "nenhum": "brak",
     "err_apagar": "Nie udało się usunąć numerów przykładowych z szablonu. W Canva umieść każdy numer przykładowy w osobnym polu tekstowym i wyeksportuj PDF jeszcze raz.",
     "aviso_letra_diferente": "⚠ PDF z cyframi używa czcionki „{usada}”, a szablon używa „{pedida}”. Sprawdź w podglądzie, czy są takie same.",

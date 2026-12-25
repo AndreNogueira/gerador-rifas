@@ -1,4 +1,4 @@
-"""Guia «Como fazer uma rifa para a escola» nas 18 línguas (SEO e página `/rifas-para-escolas`): pensado para quem decide e vende — a associação de pais ou o
+"""Guia «Como fazer uma rifa para a escola» em todas as línguas (SEO e página `/rifas-para-escolas`): pensado para quem decide e vende — a associação de pais ou o
 conselho pedagógico, com os próprios pais e, com supervisão de um adulto, os alunos mais velhos a vender. Contexto real (visita de estudo, festa de Natal,
 material da sala), calendário escolar (reunião de pais, fim de período) e, em destaque e não só numa dica, o aviso para nunca pôr nomes de crianças nem outros
 dados pessoais nos bilhetes. Cada língua: título, introdução, 5 passos (título, texto), 3 dicas e uma frase final. As traduções não tiveram revisão nativa;

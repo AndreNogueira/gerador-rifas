@@ -24,6 +24,7 @@ describe("traduzir", () => {
     const plural = { p: "{n} {n:página|páginas} de {papel}" };
     expect(traduzir(plural, "p", { n: 1, papel: "A4" })).toBe("1 página de A4");
     expect(traduzir(plural, "p", { n: 4, papel: "A4" })).toBe("4 páginas de A4");
+    expect(traduzir(plural, "p", { n: "1", papel: "A4" })).toBe("1 página de A4"); // há números que já chegam escritos (#459)
   });
   it("chave desconhecida devolve a própria chave", () => {
     expect(traduzir(textos, "nao_existe")).toBe("nao_existe");
