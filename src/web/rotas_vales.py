@@ -14,7 +14,7 @@ from pydantic import BaseModel, Field
 from . import trabalhos
 from .modelos import ErroApi, Sessao
 from .rotas import (Novo, Ocupado, Servico, _raise_error, _reason, _busy, _session, light, language,
-                    heavy, service, trocar_ficheiros)
+                    contar_ficheiros, heavy, service, trocar_ficheiros)
 from .sessoes import vista
 
 router = APIRouter(prefix="/api", tags=["vales"])
@@ -61,5 +61,6 @@ async def use(id_: str, pedido: PedidoVale, serv: Servico = Depends(service), lg
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
     await trocar_ficheiros(serv, s, lg, Novo(template, f"vales-{vale.desenho}.pdf"), Novo(algarismos, f"vales-{vale.desenho}-algarismos.pdf"))
+    contar_ficheiros(serv, s, template, algarismos)
     serv.metricas.evento("vales", vale.desenho, v1=float(vale.quantidade))
     return vista(s, lg, pasta)

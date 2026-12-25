@@ -192,6 +192,46 @@ def test_motor_recicla_pelos_numeros_que_se_imprimem_e_nao_pelo_intervalo(monkey
     assert gerar(Motor.LIMITE_RECICLAGEM + 10, saltar=((1, 10),)) == 1
 
 
+def test_a_reciclagem_planeada_conta_a_parte_e_nao_alerta(monkeypatch, tmp_path):
+    """Duas rifas grandes em 15 minutos davam o alerta «o motor reiniciou 2 vezes» (#453)."""
+    from types import SimpleNamespace
+
+    from web import alertas, app
+    from web.metricas import Metricas
+
+    m = Motor()
+    monkeypatch.setattr(m, "_novo", lambda: SimpleNamespace(shutdown=lambda **k: None))
+
+    async def correr(fn, *args, tempo=None):
+        m.pool  # noqa: B018 - o processo existe enquanto se gera
+        return ("ok", [])
+
+    async def correr_e_estourar(fn, *args, tempo=None):
+        m.pool  # noqa: B018
+        m.reiniciar()                                                                       # como `_correr` faz quando passa do tempo ou o processo morre
+        raise asyncio.TimeoutError
+
+    metricas = Metricas(tmp_path / "m.sqlite3")
+    servico, vistos = SimpleNamespace(motor=m, metricas=metricas), (0, 0)
+    pedido = ("pasta", "tpl", "alg", "nome", 1, Motor.LIMITE_RECICLAGEM, None)
+    monkeypatch.setattr(m, "_correr", correr)
+    for _ in range(2):
+        asyncio.run(m.gerar("s", *pedido))
+        vistos = app._contar_reinicios(servico, vistos)
+    assert (m.avarias, m.reciclagens, vistos) == (0, 2, (0, 2))
+    agora = metricas._agora()
+    assert alertas.condicoes(metricas, alertas.EstadoAlertas(), agora) == {} and metricas.resumo(0)["reinicios_motor"] == 0
+    serie = {s["nome"]: s["valores"][-1] for p in metricas.evolucao(1)["paineis"] if p["id"] == "motor" for s in p["series"]}
+    assert serie["Reinícios do motor"] == 0 and serie["Reciclagens planeadas"] == 2
+
+    monkeypatch.setattr(m, "_correr", correr_e_estourar)                                     # uma avaria num lote grande continua a ser UMA avaria
+    for _ in range(2):
+        with pytest.raises(asyncio.TimeoutError):
+            asyncio.run(m.gerar("s", *pedido))
+        vistos = app._contar_reinicios(servico, vistos)
+    assert vistos == (2, 2) and list(alertas.condicoes(metricas, alertas.EstadoAlertas(), metricas._agora())) == ["reinicios"]
+
+
 @pytest.mark.parametrize("excecao, etiqueta, chave", [(asyncio.TimeoutError, "tempo", "web_motor_tempo"), (BrokenProcessPool, "motor", "web_motor_interrompido")])
 def test_o_motor_em_baixo_diz_se_na_lingua_do_pedido_e_classifica_se_sem_ler_o_texto(cliente, monkeypatch, excecao, etiqueta, chave):
     """Issue #421: as duas frases saiam em portugues em qualquer lingua, e as metricas reconheciam a falha pelo texto."""
