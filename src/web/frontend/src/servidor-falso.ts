@@ -320,6 +320,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_precario_tamanho_1: "Pequeno",
     web_precario_tamanho_2: "Grande",
     web_precario_previa: "Pré-visualização do preçário",
+    web_etiquetas_total: "{n} etiquetas em {folhas} folha(s) A4, para cortar pelas guias.",
     web_precario_pdf: "Descarregar PDF",
     web_precario_imagem: "Descarregar imagem",
     web_precario_vazio: "Escolha pelo menos um artigo.",

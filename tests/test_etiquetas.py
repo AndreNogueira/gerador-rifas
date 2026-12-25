@@ -101,3 +101,70 @@ def test_as_etiquetas_creditam_uma_biblioteca_so_quando_a_usa_de_verdade():
     assert "Twemoji" not in texto_do_pdf(etiquetas.criar_pdf(sem))
     t = texto_do_pdf(etiquetas.criar_pdf(com))
     assert "Twemoji" in t and "CC BY 4.0" in t
+
+
+# ------------------------------------------------------------------ dois tamanhos e o crédito das imagens (#452)
+def com_tamanhos(*linhas, **campos) -> Etiquetas:
+    return Etiquetas(Precario(linhas=linhas, tamanhos=True, rotulos=("Pequena", "Grande"), lingua="pt"), {"alcool": "Bar"}, **{"copias": 2, **campos})
+
+
+def test_com_dois_tamanhos_ha_uma_senha_por_tamanho_com_o_nome_o_rotulo_e_o_preco_dele():
+    e = com_tamanhos(Linha(artigo="cerveja", preco=1500, preco2=2500))
+    assert [(s.nome, s.tamanho, s.preco) for s in etiquetas.senhas(e)] == [("Cerveja", "Pequena", 1500)] * 2 + [("Cerveja", "Grande", 2500)] * 2
+    texto = texto_do_pdf(etiquetas.criar_pdf(e))
+    assert [texto.count(x) for x in ("Cerveja", "Pequena", "Grande", "1,50 €", "2,50 €")] == [4, 2, 2, 2, 2]
+    sem_preco = texto_do_pdf(etiquetas.criar_pdf(com_tamanhos(Linha(artigo="cerveja", preco=1500, preco2=2500), preco=False)))
+    assert "€" not in sem_preco and sem_preco.count("Grande") == 2                       # sem os preços, o tamanho continua a ver-se
+
+
+def test_so_ha_senhas_dos_tamanhos_que_a_linha_tem_e_dos_dois_se_os_precos_estao_em_branco():
+    e = com_tamanhos(Linha(artigo="cerveja", preco=1500), Linha(artigo="agua", preco2=1000), Linha(artigo="cafe"), copias=1)
+    assert sorted((s.nome, s.tamanho, s.preco) for s in etiquetas.senhas(e) if s.preco) == [("Cerveja", "Pequena", 1500), ("Água", "Grande", 1000)]
+    assert [s.tamanho for s in etiquetas.senhas(e) if s.preco is None] == ["Pequena", "Grande"]
+    desligado = Precario(linhas=(Linha(artigo="cerveja", preco=1500, preco2=2500),), lingua="pt")
+    assert [(s.tamanho, s.preco) for s in etiquetas.senhas(Etiquetas(desligado, copias=1))] == [("", 1500)]
+
+
+def test_um_combo_com_dois_tamanhos_da_as_senhas_dos_seus_artigos_em_cada_um():
+    ss = etiquetas.senhas(com_tamanhos(Linha(combo=("bifana", "cerveja"), nome="Menu", preco=3500, preco2=4500), copias=1))
+    assert sorted((s.nome, s.tamanho, s.menu) for s in ss) == [("Bifana", "Grande", "Menu"), ("Bifana", "Pequena", "Menu"), ("Cerveja", "Grande", "Menu"), ("Cerveja", "Pequena", "Menu")]
+
+
+def test_o_maximo_de_senhas_conta_os_dois_tamanhos():
+    linhas = tuple(Linha(nome=f"Artigo {i}", categoria="extras", preco=1000, preco2=2000) for i in range(30))
+    assert len(etiquetas.senhas(com_tamanhos(*linhas, copias=20))) == etiquetas.MAX_SENHAS
+    etiquetas.validar(com_tamanhos(*linhas, copias=20))
+    with pytest.raises(ErroRifas) as e:
+        etiquetas.validar(com_tamanhos(*linhas, copias=21))
+    assert e.value.chave == "err_etiquetas_limite"
+
+
+TWEMOJI = next(i for i in cat.ARTIGOS["agua"].icones if i.startswith("twemoji:"))
+
+
+@pytest.mark.parametrize("lg", LINGUAS)
+def test_o_credito_sai_numa_letra_que_o_sabe_escrever_nas_senhas_e_no_precario(lg):
+    """Em russo, grego, chinês… saía em quadradinhos (sempre na Vera); em hindi, sem letra no PDF, sai em inglês."""
+    from core import letras, precario
+    from reportlab.pdfbase import pdfmetrics
+    credito = cat.texto_creditos({"twemoji"}, lg)
+    assert credito == i18n.traduzir("web_precario_creditos", "en" if lg == "hi" else lg, fontes="Twemoji (CC BY 4.0)") and not letras.em_falta(credito)
+    face = pdfmetrics.getFont(letras.fonte(credito)).face.name
+    p = Precario(linhas=(Linha(artigo="agua", preco=1000, emoji=TWEMOJI),), lingua=lg)
+    for pdf in (etiquetas.criar_pdf(Etiquetas(p, copias=1)), precario.criar_pdf(p)):
+        achados = []
+        PdfReader(io.BytesIO(pdf)).pages[0].extract_text(visitor_text=lambda t, _c, _t, f, _s, a=achados: a.append((t.strip(), str((f or {}).get("/BaseFont")))))
+        assert (credito, face.decode() if isinstance(face, bytes) else face) in [(t, f.split("+")[-1]) for t, f in achados]
+
+
+def test_so_se_creditam_as_imagens_desenhadas():
+    """Com as imagens desligadas, ou com uma fotografia em vez do ícone, não há crédito: nem nas senhas nem no preçário."""
+    from core import precario
+    from PIL import Image
+    b = io.BytesIO()
+    Image.new("RGB", (40, 40), (200, 30, 30)).save(b, "JPEG")
+    linha = Linha(artigo="agua", preco=1000, emoji=TWEMOJI)
+    for p, ha in ((Precario(linhas=(linha,), lingua="pt"), True), (Precario(linhas=(linha,), imagens=False, lingua="pt"), False),
+                  (Precario(linhas=(Linha(artigo="agua", preco=1000, emoji=TWEMOJI, foto=b.getvalue()),), lingua="pt"), False)):
+        assert ("Twemoji" in texto_do_pdf(etiquetas.criar_pdf(Etiquetas(p, copias=1)))) is ha
+        assert ("Twemoji" in texto_do_pdf(precario.criar_pdf(p))) is ha

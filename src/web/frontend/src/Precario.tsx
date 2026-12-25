@@ -351,6 +351,10 @@ export function pedidoDoEstado(e: Estado, padroes: [string, string] = ["P", "G"]
   };
 }
 
+/** Quantos tamanhos de uma linha dão etiqueta: os que têm preço ou, sem nenhum preço, os dois (a mesma conta de `core/etiquetas.py`). */
+export const tamanhosDaLinha = (l: Pick<Linha, "preco" | "preco2">, tamanhos: boolean) =>
+  tamanhos && !l.preco.trim() === !l.preco2?.trim() ? 2 : 1;
+
 /**
  * O gerador de preçários: escolhe-se a ocasião (e o tema), os artigos, os preços (na moeda do país ou numa inventada) e o aspeto; a pré-visualização
  * desenha-se no servidor a cada alteração e o PDF (ou a imagem) descarrega-se. Nada se guarda no servidor; o rascunho fica só neste browser.
@@ -593,7 +597,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
   for (const l of e.linhas) {
     for (const a of l.combo ?? [l.artigo]) {
       usadas.add(l.combo ? (artigos.get(a)?.categoria ?? "extras") : categoriaDe(l));
-      totalSenhas++;
+      totalSenhas += tamanhosDaLinha(l, e.tamanhos);
     }
   }
   const secoes = cat.categorias.filter((c) => usadas.has(c.id)).map(({ id, nome }) => ({ id, nome }));

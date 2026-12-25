@@ -210,6 +210,19 @@ describe("dois tamanhos", () => {
     });
   });
 
+  it("o total das etiquetas de levantamento conta os tamanhos que têm preço (#452)", async () => {
+    abrir();
+    const n = async () =>
+      Number((await screen.findByTestId("etiquetas-total")).textContent?.match(/\d+/)?.[0]);
+    await userEvent.type(await screen.findByTestId("precario-preco-agua"), "1");
+    const um = await n();
+    const artigos = um / 10;
+    await userEvent.click(screen.getByTestId("precario-tamanhos"));
+    expect(await n()).toBe(um + (artigos - 1) * 10); // os artigos sem preço nenhum dão os dois tamanhos; a água só tem o primeiro
+    await userEvent.type(await screen.findByTestId("precario-preco2-agua"), "1,8");
+    expect(await n()).toBe(2 * um);
+  });
+
   it("desligados, o segundo preço nem vai no pedido", async () => {
     abrir();
     await userEvent.click(await screen.findByTestId("precario-tamanhos"));
