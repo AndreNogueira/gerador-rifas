@@ -860,3 +860,16 @@ def test_a_pagina_dos_modelos_mostra_os_25_desenhos(lg):
     assert len(seo.ROTAS["/modelos-de-rifa"].titulo(lg)) <= 60
     for origem in ("/", "/como-fazer"):
         assert f'href="{seo.caminho_na_lingua("/modelos-de-rifa", lg)}"' in seo.ROTAS[origem].corpo(lg), origem
+
+
+@pytest.mark.parametrize("lg", ["pt", "pt-br", "en", "de"])
+def test_os_guias_ficam_na_pagina_inicial_e_o_gerador_so_liga_ao_indice(lg):
+    """A inicial liga a cada guia uma só vez, antes das perguntas frequentes; `/criar` liga só ao índice (o mesmo que o React mostra)."""
+    inicial, criar = seo.ROTAS["/"].corpo(lg), seo.ROTAS["/criar"].corpo(lg)
+    for caminho in guias.CAMINHOS.values():
+        ligacao = f'href="{seo.caminho_na_lingua(caminho, lg)}"'
+        assert inicial.count(ligacao) == 1, caminho
+        assert ligacao not in criar, caminho
+    indice = f'href="{seo.caminho_na_lingua(guias.INDICE, lg)}"'
+    assert inicial.count(indice) == 1 and criar.count(indice) == 1
+    assert inicial.index(indice) < inicial.index(f'href="{seo.caminho_na_lingua("/perguntas-frequentes", lg)}"')

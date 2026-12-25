@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { api, type PerguntaFrequente } from "./api";
-import { OutrosGuias, useGuias } from "./IndiceGuias";
+import { useGuias } from "./IndiceGuias";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
 import { Partilhar } from "./Partilhar";
@@ -26,7 +26,8 @@ const CASOS_DE_USO: Record<string, string> = {
   festas: "santos",
   igrejas: "solidaria",
 };
-const NOMES_DOS_CASOS = Object.keys(CASOS_DE_USO);
+// os guias que a página já mostra noutra secção: os cartões de cima e «Para gráficas» (em `seo._body_landing`, os mesmos)
+const GUIAS_JA_MOSTRADOS = [...Object.keys(CASOS_DE_USO), "graficas"];
 
 /** Os desenhos em destaque (os nomes são próprios e não se traduzem, como em `Galeria.tsx`, que não se importa aqui: é do ficheiro do gerador). */
 const DESENHOS = [
@@ -90,6 +91,7 @@ export function Landing() {
   const { guias } = useGuias();
   const perguntas = usePerguntasTeaser();
   const casos = guias?.filter((g) => g.nome in CASOS_DE_USO) ?? [];
+  const outrosGuias = guias?.filter((g) => !GUIAS_JA_MOSTRADOS.includes(g.nome)) ?? [];
 
   return (
     <div className="pagina">
@@ -226,6 +228,22 @@ export function Landing() {
           </p>
         </section>
 
+        <section className="landing-seccao" data-testid="landing-guias">
+          <div className="landing-titulo-seccao">
+            <h2>{t("web_comofazer_titulo")}</h2>
+          </div>
+          <p className="guia-ligacoes">
+            {outrosGuias.map((g) => (
+              <Ligacao key={g.nome} para={g.caminho} className="botao secundario">
+                {g.titulo}
+              </Ligacao>
+            ))}
+            <Ligacao para="/como-fazer" className="botao secundario" data-testid="landing-guias-todos">
+              {t("web_guia_todos")}
+            </Ligacao>
+          </p>
+        </section>
+
         {perguntas && perguntas.length > 0 && (
           <section className="landing-seccao" data-testid="landing-faq">
             <div className="landing-titulo-seccao">
@@ -287,7 +305,6 @@ export function Landing() {
             {t("mi_sobre")}
           </Ligacao>
         </p>
-        <OutrosGuias menos={NOMES_DOS_CASOS} titulo={t("web_comofazer_titulo")} />
       </article>
     </div>
   );

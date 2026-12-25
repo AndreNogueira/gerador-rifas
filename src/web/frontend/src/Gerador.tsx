@@ -7,7 +7,6 @@ import { Donativo } from "./Donativo";
 import { ESPERA_PREVIA_MS, guardarBlob, nomeSeguro, useUmPedidoPorBotao } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { type Formulario, ligacaoDosCampos, PADRAO } from "./formulario";
-import { OutrosGuias } from "./IndiceGuias";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
 import { MensagemComprador } from "./MensagemComprador";
@@ -165,8 +164,8 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
       {avisoPronto}
       {/* Depois do `.gerador` (nunca antes: o botão «Escolher…» é o elemento do LCP e não se pode empurrar). O servidor já
           manda este texto e estas ligações no HTML estático para quem não corre JavaScript (`seo._corpo_inicio`); sem isto,
-          o React substituía-os só pelo formulário e a página inicial perdia, depois de montar, a explicação e TODAS as
-          ligações aos guias «como fazer» (achado de SEO: ficavam só dentro do menu «Ajuda», que um motor de busca não abre). */}
+          o React substituía-os só pelo formulário. Dos guias «como fazer» só vai a ligação ao índice: quem está aqui já está a
+          fazer a rifa, e a lista deles vive na página inicial e em `/como-fazer`. */}
       {!expandido && (
         <div className="pagina inicio-mais" data-testid="inicio-mais">
           <article className="cartao texto-pagina guia">
@@ -181,8 +180,10 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
               <Ligacao para="/sobre" className="botao secundario">
                 {t("mi_sobre")}
               </Ligacao>
+              <Ligacao para="/como-fazer" className="botao secundario" data-testid="inicio-guias">
+                {t("web_guia_todos")}
+              </Ligacao>
             </p>
-            <OutrosGuias menos="" titulo={t("web_comofazer_titulo")} />
           </article>
         </div>
       )}
