@@ -121,7 +121,7 @@ def _rate_limiter(categoria: str, maximo):
     def verificar(request: Request, serv: Servico = Depends(service)) -> None:
         if not serv.limitador.permitir(_ip(request), categoria, maximo()):
             serv.metricas.evento("limite", categoria)
-            raise ErroApi(429, i18n.traduzir("web_ocupado", language(request)), "aviso")
+            raise ErroApi(429, i18n.traduzir("web_muitos_pedidos", language(request)), "aviso")
     return verificar
 
 
@@ -483,18 +483,20 @@ def _rotulos_ficha(lg: str) -> dict:
 
 
 @router.post("/{id_}/ficha-encomenda.pdf", dependencies=[Depends(light)])
-async def order_sheet_pdf(id_: str, campos: Campos, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
+async def order_sheet_pdf(id_: str, campos: Campos, request: Request, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
     """B11.6: o PDF de 1 pagina com as especificacoes do lote (quantidade, paginas, tamanho, cor, acabamento) para
     entregar a uma grafica local; nao chama o motor, so a aritmetica do resumo (`_validate` + `quantidade_e_paginas`)
     e o reportlab."""
     s, pasta = _session(serv, id_)
-    dados = await serv.desenhar(lg, _order_sheet, s, pasta, campos, lg)
+    # quem recebe a ficha e a grafica: o endereco do guia dela (issue #356); so o endereco, que se le em qualquer lingua
+    guia = seo.url_publica(request) + seo.caminho_na_lingua("/rifas-para-graficas", lg)
+    dados = await serv.desenhar(lg, _order_sheet, s, pasta, campos, lg, guia)
     return Response(dados, media_type="application/pdf", headers={
         "Content-Disposition": "attachment; filename=ficha-encomenda.pdf",
         "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
 
-def _order_sheet(s: SessaoEstado, pasta: Path, campos: Campos, lg: str) -> bytes:
+def _order_sheet(s: SessaoEstado, pasta: Path, campos: Campos, lg: str, rodape: str) -> bytes:
     tr = _validate(s, campos, lg, pasta, geracao=False)
     try:
         with i18n.com_lingua(lg):
@@ -507,7 +509,7 @@ def _order_sheet(s: SessaoEstado, pasta: Path, campos: Campos, lg: str) -> bytes
     p = ficha_encomenda.Pedido(quantidade=qtd, paginas=paginas, tamanho=disp.papel if disp is not None else "",
                                 cor=ficha_encomenda.a_cores(info, tr, marca),
                                 marcas=bool(disp is not None and disp.marcas))
-    return ficha_encomenda.gerar(p, _rotulos_ficha(lg))
+    return ficha_encomenda.gerar(p, {**_rotulos_ficha(lg), "rodape": rodape})
 
 
 def _qr_from_fields(c: Campos, request: Request, lg: str) -> tuple | None:
@@ -518,7 +520,8 @@ def _qr_from_fields(c: Campos, request: Request, lg: str) -> tuple | None:
     if not chave:
         raise ErroApi(422, i18n.traduzir("err_qr_indisponivel", lg), "aviso")
     posicao = c.qr_posicao if c.qr_posicao in core.qr.POSICOES else "ie"
-    tamanho = min(max(int(c.qr_tamanho), core.qr.TAMANHO_MIN), core.qr.TAMANHO_MAX) if c.qr_tamanho.isdigit() else core.qr.TAMANHO_PADRAO
+    n = pedido.inteiro_ou_nada(c.qr_tamanho)
+    tamanho = core.qr.TAMANHO_PADRAO if n is None else min(max(n, core.qr.TAMANHO_MIN), core.qr.TAMANHO_MAX)
     try:
         identificador = core.qr.identificador_limpo(c.qr_id)
     except core.ErroRifas as e:
@@ -541,8 +544,10 @@ def _validate(s: SessaoEstado, c: Campos, lg: str, pasta: Path, geracao: bool) -
     try:
         with i18n.com_lingua(lg):
             tr = trabalho_dos_campos(c)
-            if not geracao and (not 1 <= tr.digitos <= core.MAX_DIGITOS or tr.fim < tr.inicio):
-                raise core.ErroRifas("conf_numeros")             # a pre-visualizacao pede numeros validos; ao gerar, quem fala e o motor
+            if not geracao:                                      # a pre-visualizacao pede numeros validos; ao gerar, quem fala e o motor
+                if not 1 <= tr.digitos <= core.MAX_DIGITOS or not 0 <= tr.inicio <= tr.fim:
+                    raise core.ErroRifas("conf_numeros")
+                core.series.validar_extras(tr)                   # p. ex. os saltos comem o intervalo todo: nao ha nada a desenhar
             disp, _ = folha_dos_campos(s.info, c)
             if geracao:
                 if not tr.nome:
@@ -587,7 +592,7 @@ async def preview(id_: str, campos: Campos, request: Request, serv: Servico = De
         serv.metricas.evento("funil", "previa_vista")
     _save(serv, s, "previa.pdf", r[1], lg)
     s.previa_n += 1
-    s.previa_titulo = ("previa_titulo_n", {"de": tr.inicio, "ate": min(tr.fim, tr.inicio + r[2] - 1)})
+    s.previa_titulo = pedido.titulo_da_previa(tr, r[2])
     return vista(s, lg, pasta)
 
 

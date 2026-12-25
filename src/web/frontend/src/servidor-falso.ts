@@ -385,6 +385,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_bug_descricao: "O que aconteceu?",
     web_bug_passos: "Como repetir o problema (opcional)",
     web_bug_tecnica: "Juntar informação técnica (versão, língua, navegador e ecrã)",
+    web_muitos_pedidos: "Fez muitos pedidos seguidos. Espere um minuto e tente de novo.",
     web_servidor_cheio: "O site está cheio de momento. Tente de novo daqui a uns minutos.",
     web_base_indisponivel:
       "Neste momento não é possível guardar nem abrir ligações e códigos. Tente de novo daqui a pouco.",
@@ -565,6 +566,9 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_lp_galeria_cta: "Escolher um desenho",
     web_lp_caso_escolas: "Para a visita de estudo, o material da sala ou a festa de Natal.",
     web_lp_caso_associacoes: "Para pagar as atividades do ano sem depender só das quotas.",
+    web_graficas_t: "Para gráficas",
+    web_graficas_b:
+      "O cliente traz os bilhetes já numerados num PDF. Veja o que confirmar antes de imprimir, como fazer os blocos e como preparar as rifas por ele.",
     web_lp_casos_titulo: "Para cada tipo de angariação",
     web_lp_casos_subtitulo: "Guias próprios, com os passos e os cuidados de cada caso.",
     web_lp_ver_guia: "Ver guia",
@@ -704,6 +708,10 @@ export class ServidorFalso {
   cartelaErro = "";
   /** Se preenchido, a pré-visualização responde 422 com este texto. */
   previaErro = "";
+  /** A pré-visualização é recusada por o servidor estar ocupado (503): passa sozinho. */
+  previaOcupada = false;
+  /** O texto a confirmar antes de gerar (mais de 24 rifas por folha), conforme os campos de cada cálculo. */
+  confirmar: (c: Campos) => string = () => "";
   /** Se preenchidos, o resumo do passo 3 é este aviso, por causa deste campo. */
   calculoErro = "";
   calculoCampo: keyof Campos | "" = "";
@@ -1328,16 +1336,18 @@ export class ServidorFalso {
           erro: this.receitaErro,
           exemplo: "1,50 €",
         },
-        confirmar: "",
+        confirmar: this.confirmar(c),
       });
     }
     if (acao === "previa") {
+      if (this.previaOcupada)
+        return this.responder({ detail: "O servidor está ocupado.", tipo: "aviso" }, 503);
       if (this.previaErro) return this.responder({ detail: this.previaErro, tipo: "aviso" }, 422);
       const novo: Sessao = {
         ...s,
         previa: {
           n: (s.previa?.n ?? 0) + 1,
-          titulo: "Pré-visualização · números 1 a 5",
+          titulo: "Pré-visualização · números 0001 a 0005",
           url: `/api/sessoes/${id}/previa.pdf?n=${(s.previa?.n ?? 0) + 1}`,
         },
       };

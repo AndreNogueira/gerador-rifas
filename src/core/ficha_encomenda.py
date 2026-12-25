@@ -122,7 +122,8 @@ def gerar(p: Pedido, rotulos: dict) -> bytes:
     """O PDF de 1 pagina (A4) com as especificacoes do lote. `rotulos`: as legendas e os valores ja traduzidos
     (chaves: titulo, quantidade, paginas, tamanho, tamanho_modelo, cor, cor_sim, cor_nao, numeracao,
     numeracao_valor, picote, sim, nao, blocos, blocos_valor, acabamento, acabamento_marcas, acabamento_reto).
-    O picotado e o numero de bilhetes por bloco ficam por preencher a mao. Nao se promete sangria nem PDF/X."""
+    O picotado e o numero de bilhetes por bloco ficam por preencher a mao. Nao se promete sangria nem PDF/X.
+    `rotulos["rodape"]` (opcional): uma linha pequena no fundo, com o endereco do guia para graficas."""
     from reportlab.pdfgen import canvas
     letras.registar()
     d = galeria.POR_ID["bosque"]
@@ -152,6 +153,9 @@ def gerar(p: Pedido, rotulos: dict) -> bytes:
         c.setFillColorRGB(*d.principal)
         y = _caixas(c, valor, y) if isinstance(valor, tuple) else _escrever(c, valor, y, 17, True)
         y -= 18
+    if rotulos.get("rodape"):
+        c.setFillColorRGB(*d.destaque)
+        _escrever(c, rotulos["rodape"], MARGEM / 2, 10, False)
 
     c.showPage()
     c.save()

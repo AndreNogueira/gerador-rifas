@@ -10,17 +10,17 @@ from __future__ import annotations
 from core import ptbr as _ptbr
 
 from ..seo_textos import sobreposto
-from . import associacoes, bombeiros, clubes, comparacao, escolas, exemplo, festas, folha, igrejas, ligacoes, novas, numerar, precario, quantos, sorteio, sorteio_metodo
+from . import associacoes, bombeiros, clubes, comparacao, escolas, exemplo, festas, folha, graficas, igrejas, ligacoes, novas, numerar, precario, pt_br, quantos, sorteio, sorteio_metodo
 
 DADOS = {"escolas": escolas.DADOS, "associacoes": associacoes.DADOS, "clubes": clubes.DADOS, "bombeiros": bombeiros.DADOS, "festas": festas.DADOS, "igrejas": igrejas.DADOS}
 for _nome, _novas in (("escolas", novas.ESCOLAS), ("associacoes", novas.ASSOCIACOES), ("clubes", novas.CLUBES), ("bombeiros", novas.BOMBEIROS), ("festas", novas.FESTAS), ("igrejas", novas.IGREJAS)):
     DADOS[_nome].update(_novas)                       # as linguas de um ficheiro so (docs/LINGUAS.md)
 PARA_PUBLICOS = tuple(DADOS)                         # os guias por PUBLICO (`/rifas-para-<nome>`): o 1.o passo manda confirmar a licenca na camara municipal
 DADOS.update({"numerar": numerar.DADOS, "sorteio": sorteio.DADOS, "quantos": quantos.DADOS, "precario": precario.DADOS, "exemplo": exemplo.DADOS,
-              "comparacao": comparacao.DADOS})   # os guias por TEMA (as 22 linguas no proprio modulo)
+              "comparacao": comparacao.DADOS, "graficas": graficas.DADOS})   # os guias por TEMA (as 22 linguas no proprio modulo)
 CAMINHOS = {nome: f"/rifas-para-{nome}" for nome in PARA_PUBLICOS}
 CAMINHOS.update({"numerar": "/como-numerar-bilhetes-de-rifa", "sorteio": "/sorteio-de-rifa-verificavel", "quantos": "/quantos-bilhetes-de-rifa-fazer", "precario": "/como-fazer-o-precario-de-uma-festa", "exemplo": "/exemplo-de-rifa-resolvido",
-                 "comparacao": "/rifa-ou-outra-forma-de-angariar-fundos"})
+                 "comparacao": "/rifa-ou-outra-forma-de-angariar-fundos", "graficas": "/rifas-para-graficas"})
 NOMES = tuple(DADOS)
 for _nome in DADOS:
     DADOS[_nome]["pt-br"] = _ptbr.derivar_tudo(DADOS[_nome]["pt"])      # o portugues do Brasil deriva-se do de Portugal (core/ptbr.py)
@@ -31,7 +31,9 @@ DADOS["escolas"]["pt-br"]["titulo"] = "Como organizar uma rifa na escola"
 # o mesmo problema: "Exemplo resolvido: a rifa de Natal da escola" nao tem palavra do glossario para trocar
 DADOS["exemplo"]["pt-br"]["titulo"] = "Exemplo inventado de rifa de Natal numa escola"
 # a folha do metodo do sorteio para juntar ao pedido de autorizacao (issue #310): so o guia do sorteio a tem
-sorteio_metodo.METODO["pt-br"] = {**_ptbr.derivar_tudo(sorteio_metodo.METODO["pt"]), "titulo": "O que entregar à prefeitura"}
+sorteio_metodo.METODO["pt-br"] = {**_ptbr.derivar_tudo(sorteio_metodo.METODO["pt"]), **pt_br.METODO}
+# a licença de uma rifa não se pede à prefeitura (issue #303): textos próprios
+pt_br.adaptar(DADOS)
 # pt explica «talao, tambem chamado canhoto» (#311); no Brasil «talao» ja se troca por «canhoto» e a explicacao repetia a palavra
 DADOS["numerar"]["pt-br"]["passos"] = [(t, x.replace(", também chamado canhoto", "")) for t, x in DADOS["numerar"]["pt-br"]["passos"]]
 N_PASSOS, N_DICAS = 5, 3
@@ -43,15 +45,15 @@ INDICE = "/como-fazer"                                # a pagina que lista todos
 DATAS_CRIACAO: dict[str, str] = {
     "escolas": "2026-11-14", "associacoes": "2026-11-14", "clubes": "2026-11-14", "bombeiros": "2026-11-14",
     "festas": "2026-11-14", "igrejas": "2026-11-14", "numerar": "2026-11-19", "sorteio": "2026-11-19",
-    "quantos": "2026-11-19", "precario": "2026-11-20", "exemplo": "2026-12-19", "comparacao": "2026-12-21",
+    "quantos": "2026-11-19", "precario": "2026-11-20", "exemplo": "2026-12-19", "comparacao": "2026-12-21", "graficas": "2026-12-25",
 }
 # `dateModified`: a data do commit MAIS RECENTE que tocou o ficheiro `<nome>.py` (`git log -1 --format=%cs -- src/web/guias/<nome>.py`), pela
 # mesma razão tirada uma vez e fixada aqui (sem `.git` no contentor). Não cobre o editado no painel (`seo_bd.py`, sem data por chave na cache em
 # memória `seo_textos.SOBREPOSTOS`): é a última data honesta que temos, nunca inventada.
 DATAS_MODIFICACAO: dict[str, str] = {
     "escolas": "2026-12-23", "associacoes": "2026-12-23", "clubes": "2026-12-23", "bombeiros": "2026-12-23",
-    "festas": "2026-12-23", "igrejas": "2026-12-23", "numerar": "2026-12-23", "sorteio": "2026-12-23",
-    "quantos": "2026-12-23", "precario": "2026-11-20", "exemplo": "2026-12-23", "comparacao": "2026-12-23",
+    "festas": "2026-12-23", "igrejas": "2026-12-23", "numerar": "2026-12-23", "sorteio": "2026-12-25",
+    "quantos": "2026-12-23", "precario": "2026-11-20", "exemplo": "2026-12-23", "comparacao": "2026-12-23", "graficas": "2026-12-25",
 }
 
 

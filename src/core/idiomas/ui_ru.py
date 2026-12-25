@@ -84,6 +84,7 @@ T.update({
     'web_descarregar': 'Скачать',
     'web_demasiado_grande': 'Файл больше лимита ({mb} МБ).',
     'web_ocupado': 'Уже идёт создание файлов. Повторите попытку через минуту.',
+    'web_muitos_pedidos': 'Вы отправили слишком много запросов подряд. Подождите минуту и повторите попытку.',
     'web_voltar': 'Назад',
     'web_ficheiros_gerados': 'Созданные PDF',
     'web_nova_janela': 'Открыть в новом окне',

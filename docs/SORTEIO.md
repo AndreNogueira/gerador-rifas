@@ -34,9 +34,9 @@ O algoritmo é público, por isso **quem escolhe a semente controla o resultado*
 - **ninguém controla** (nem quem organiza a rifa); e
 - **só se conhece depois de fechadas as vendas** (e de se saber que números foram vendidos).
 
-Fonte recomendada: a aleatoriedade pública do [drand](https://drand.love) (o botão «Obter o código do drand» é o caminho principal na página e põe `drand:<ronda>:<aleatoriedade>`; para ser verificável anuncie **antes** a ronda ou a hora). **Combine a fonte do código com os participantes antes de abrir as vendas.**
+Fonte recomendada: a aleatoriedade pública do [drand](https://drand.love) (o botão «Obter o código do drand» é o caminho principal na página e põe `drand:<ronda>:<aleatoriedade>`; para ser verificável anuncie **antes** a ronda ou a hora). **Combine a fonte do código com os participantes antes de abrir as vendas** e, em Portugal, o método com a câmara municipal: o regulamento pode ter regras próprias.
 
-O site já **não recomenda a lotaria** como semente (decisão do dono, 2026-12-22, issue #304): há regulamentos municipais, como o de Lisboa, que não deixam basear os prémios nela. O campo continua a aceitar qualquer texto.
+O site já **não recomenda a lotaria** como semente (decisão do dono, 2026-12-22, issue #304): há regulamentos municipais, como o de Lisboa, que não deixam basear os prémios nela. No Brasil é o contrário: a Lei 5.768/1971 (art. 4.º, § 1.º, alínea d) prevê, nas rifas autorizadas, os resultados da Loteria Federal, e os textos de `pt-br` dizem-no (`web/guias/pt_br.py`), sem prometer que o nosso método serve. O campo continua a aceitar qualquer texto.
 
 ## O que isto não é
 

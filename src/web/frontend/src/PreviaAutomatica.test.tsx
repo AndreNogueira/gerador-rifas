@@ -79,12 +79,28 @@ describe("pré-visualização automática", () => {
     expect(await screen.findByTestId("previa-erro", {}, ESPERA)).toHaveTextContent("O número final");
     expect(screen.queryByRole("dialog")).toBeNull();
     const pedidos = previas().length;
+    window.dispatchEvent(new Event("online"));
     await new Promise((r) => setTimeout(r, ESPERA_PREVIA_MS + 400));
     expect(previas()).toHaveLength(pedidos); // não insiste até algo mudar
     servidor.previaErro = "";
     fireEvent.change(t("algarismos"), { target: { value: "6" } });
     await waitFor(() => expect(screen.queryByTestId("previa-erro")).toBeNull(), ESPERA);
   });
+
+  it("com o servidor ocupado volta a tentar sozinha, com a espera das outras páginas, e logo que a rede regressa (#444)", async () => {
+    servidor.previaOcupada = true;
+    await abrirComTemplateEAlgarismos();
+    expect(await screen.findByTestId("previa-erro", {}, ESPERA)).toHaveTextContent("ocupado");
+    expect(previas()).toHaveLength(1);
+    await new Promise((r) => setTimeout(r, 2000));
+    expect(previas()).toHaveLength(1); // a primeira espera é de 3 s
+    window.dispatchEvent(new Event("online"));
+    await waitFor(() => expect(previas()).toHaveLength(2), ESPERA);
+    servidor.previaOcupada = false;
+    await waitFor(() => expect(previas()).toHaveLength(3), { timeout: 10_000 }); // sem evento nenhum
+    await waitFor(() => expect(screen.queryByTestId("previa-erro")).toBeNull());
+    await waitFor(() => expect(t("visor").getAttribute("src")).toContain("/previa.pdf?n=1"));
+  }, 20_000);
 
   it("não pede nada sem template e algarismos", async () => {
     render(
@@ -96,5 +112,47 @@ describe("pré-visualização automática", () => {
     fireEvent.change(t("algarismos"), { target: { value: "6" } });
     await new Promise((r) => setTimeout(r, ESPERA_PREVIA_MS + 400));
     expect(previas()).toHaveLength(0);
+  });
+});
+
+describe("«Gerar PDFs» logo a seguir a mudar um campo (#444)", () => {
+  const gerados = () => servidor.chamadas("POST", /\/gerar$/);
+
+  async function prontoParaGerar() {
+    servidor.confirmar = (c) => (c.fim === "50" ? "São 30 rifas por folha. Continuar?" : "");
+    await abrirComTemplateEAlgarismos();
+    fireEvent.change(t("nome"), { target: { value: "Rifa" } });
+    await waitFor(() => expect(t("resumo")).toHaveTextContent("1000 números"));
+    await waitFor(() => expect(t("gerar")).toBeEnabled());
+  }
+  /** O formulário só calcula 250 ms depois da última mudança: carregar já no botão apanha o cálculo anterior. */
+  const mudarEGerar = () => {
+    fireEvent.change(t("ate"), { target: { value: "50" } });
+    fireEvent.click(t("gerar"));
+  };
+
+  it("pergunta pelas rifas por folha do que se está a pedir", async () => {
+    await prontoParaGerar();
+    mudarEGerar();
+    expect(await screen.findByTestId("dialogo-texto")).toHaveTextContent("São 30 rifas por folha");
+    expect(gerados()).toHaveLength(0);
+    await userEvent.click(t("dialogo-ok"));
+    await waitFor(() => expect(gerados()).toHaveLength(1));
+    expect(gerados()[0]?.corpo).toMatchObject({ fim: "50" });
+  });
+
+  it("sem conseguir calcular não gera, e diz porquê", async () => {
+    await prontoParaGerar();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((url: string, init?: RequestInit) =>
+        url.endsWith("/calcular")
+          ? Promise.reject(new TypeError("Failed to fetch"))
+          : servidor.manejar(url, init),
+      ),
+    );
+    mudarEGerar();
+    expect(await screen.findByTestId("dialogo-texto")).toBeInTheDocument();
+    expect(gerados()).toHaveLength(0);
   });
 });

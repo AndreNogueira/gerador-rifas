@@ -180,3 +180,81 @@ def test_a_folha_do_metodo_nao_promete_que_a_camara_aceita(c):
     m = c.get("/api/guia/sorteio", headers={"X-Lingua": "pt"}).json()["metodo"]
     assert "Esta exigência só foi confirmada em Lisboa" in m["intro"] and "não garante a autorização" in m["intro"]
     assert c.get("/api/guia/escolas").json()["metodo"] is None
+
+
+# ------------------------------------------------------------------ #303: no Brasil a licença de uma rifa não se pede à prefeitura
+def test_nenhuma_pagina_do_brasil_indica_a_prefeitura_como_autoridade_da_rifa():
+    """Em todas as páginas e em toda a interface (também a da app Windows). No guia do preçário a licença é a do evento: aí pode ficar."""
+    preco = guias.CAMINHOS["precario"]
+    com = [caminho for caminho, p in seo.ROTAS.items() if caminho != preco
+           and "prefeitura" in f"{p.titulo('pt-br')} {p.descricao('pt-br')} {p.corpo('pt-br')}".lower()]
+    assert com == []
+    assert [k for k, v in i18n.TEXTOS["pt-br"].items() if "prefeitura" in v.lower()] == []
+    assert "prefeitura" in seo.ROTAS[preco].corpo("pt-br")
+
+
+def test_no_brasil_remete_para_o_ministerio_da_fazenda_sem_dizer_que_e_proibido():
+    textos = [guias.guia(n, "pt-br")["passos"][0]["texto"] for n in (*guias.PARA_PUBLICOS, "sorteio")]
+    textos += [guias.guia("comparacao", "pt-br")["passos"][2]["texto"], i18n.TEXTOS["pt-br"]["web_aviso_licenca"]]
+    for x in textos:
+        assert "Ministério da Fazenda" in x and "autorização prévia" in x and "proibid" not in x, x
+    assert "Portugal" not in guias.guia("igrejas", "pt-br")["passos"][0]["texto"]
+
+
+# ------------------------------------------------------------------ #304: o drand em vez da lotaria nacional
+@pytest.mark.parametrize("lg", LINGUAS)
+def test_o_guia_e_a_faq_explicam_o_que_e_o_drand(lg):
+    """«A aleatoriedade pública do drand» não diz nada a quem vende rifas: tem de lá estar o que é (uma fonte pública de números ao acaso)."""
+    from web import faq
+
+    # o nome que a dica do campo do sorteio dá ao drand em cada língua (as declinações mudam: basta a raiz de «ao acaso»/«aleatórios»)
+    fonte = {"pt": "ao acaso", "pt-br": "ao acaso", "en": "random numbers", "es": "al azar", "fr": "nombres aléatoires", "de": "Zufallszahlen", "it": "numeri casuali",
+             "nl": "willekeurige getallen", "pl": "liczb losowych", "sv": "slumptal", "cs": "náhodných čísel", "ro": "numere aleatorii", "el": "τυχαίων αριθμών",
+             "ru": "случайных чисел", "tr": "rastgele sayı", "zh": "公共随机数来源", "ja": "乱数源", "ko": "난수 제공처", "hi": "बेतरतीब संख्याओं", "ca": "a l'atzar",
+             "uk": "випадкових чисел", "id": "angka acak", "vi": "số ngẫu nhiên"}[lg]
+    assert fonte in i18n.traduzir("web_sorteio_semente_dica", lg)
+    for texto in (guias.guia("sorteio", lg)["passos"][2]["texto"], next(p["resposta"] for p in faq.perguntas(lg) if "drand" in p["resposta"])):
+        assert "drand" in texto and fonte in texto, texto
+
+
+@pytest.mark.parametrize("lg", LINGUAS)
+def test_nenhuma_pagina_sugere_a_lotaria_nacional(lg):
+    sorteios = r"lotaria|eurom[iy]l|eurojackpot|totoloto|national lottery|loter[ií]a (nacional|de navidad)|loterie nationale|staatsloterij|lotteria italia|superenalotto|宝くじ|双色球"
+    achadas = [(caminho, m[0]) for caminho, p in seo.ROTAS.items() if caminho != "/changelog" and (m := re.search(sorteios, p.corpo(lg), re.IGNORECASE))]
+    assert achadas == []
+
+
+def test_o_guia_do_sorteio_manda_combinar_o_metodo_antes_de_vender():
+    """Em Portugal com a câmara municipal; no Brasil a lei federal prevê a Loteria Federal nas rifas autorizadas."""
+    passo = {lg: guias.guia("sorteio", lg)["passos"][2]["texto"] for lg in ("pt", "pt-br")}
+    assert "Combine o método com a câmara municipal antes de vender" in passo["pt"] and "Loteria" not in passo["pt"]
+    for x in (passo["pt-br"], guias.guia("sorteio", "pt-br")["metodo"]["intro"], i18n.traduzir("web_sorteio_legal", "pt-br")):
+        assert "lei federal prevê" in x and "Loteria Federal" in x, x
+
+
+# ------------------------------------------------------------------ #356: a página para gráficas
+@pytest.mark.parametrize("lg", LINGUAS)
+def test_o_guia_das_graficas_liga_a_api_e_ao_contacto_e_nao_promete_o_que_nao_ha(lg):
+    g = guias.guia("graficas", lg)
+    assert {"api", "contacto", "editor"} == set(g["ligacoes"])
+    tudo = " ".join([g["intro"], *g["dicas"], *[p["texto"] for p in g["passos"]]])
+    assert "PDF/X" in g["dicas"][2] and tudo.count("PDF/X") == 1        # só aparece na dica que diz que não existe
+    assert not re.search(r"[€$£¥]|@", tudo) and re.search(r"30[ .,\u00a0]000", tudo) and "A-0001" in tudo
+    corpo = seo.ROTAS[guias.CAMINHOS["graficas"]].corpo(lg)
+    for destino in ("/api-publica", "/contacto", "/editor"):
+        assert f'href="{seo.caminho_na_lingua(destino, lg)}"' in corpo
+
+
+@pytest.mark.parametrize("lg", LINGUAS)
+def test_a_pagina_inicial_e_a_da_api_ligam_ao_guia_das_graficas(lg):
+    destino = f'href="{seo.caminho_na_lingua("/rifas-para-graficas", lg)}">{html.escape(i18n.traduzir("web_graficas_t", lg))}</a>'
+    assert destino in seo.ROTAS["/"].corpo(lg) and destino in seo.ROTAS["/api-publica"].corpo(lg)
+
+
+def test_o_que_o_guia_das_graficas_afirma_e_o_que_o_gerador_faz():
+    """Os números do texto vêm do código: se um limite ou um papel mudar, o guia (nas 22 línguas) tem de mudar com ele."""
+    from web import config
+
+    passos = [p["texto"] for p in guias.guia("graficas", "pt")["passos"]]
+    assert config.max_numeros() == 30_000 and "30 000" in passos[0]
+    assert ", ".join(["A4", "A3", "A5", "Letter"]) + " ou Legal" in passos[3] and set(core.motor.PAPEIS) == {"A4", "A3", "A5", "Letter", "Legal"}

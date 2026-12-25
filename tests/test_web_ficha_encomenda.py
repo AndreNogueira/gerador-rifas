@@ -118,6 +118,14 @@ def test_tem_as_linhas_da_grafica(c):
     assert "Blocos de: ______ bilhetes, agrafados" in t
 
 
+@pytest.mark.parametrize("lg", ["pt", "en", "hi"])
+def test_leva_o_endereco_do_guia_para_graficas(c, monkeypatch, lg):
+    """#356: quem recebe a ficha é a gráfica; o endereço é o do guia dela, na língua da página."""
+    monkeypatch.setenv("PUBLIC_URL", "https://rifas.exemplo.pt")
+    esperado = "https://rifas.exemplo.pt/rifas-para-graficas" if lg == "pt" else f"https://rifas.exemplo.pt/{lg}/rifas-para-graficas"
+    assert esperado in _ficha(c, _da_galeria(c, "minimal"), lg)
+
+
 def test_sem_template_analisado_da_409(c):
     s = c.post("/api/sessoes", headers={"X-Lingua": "pt"}).json()["sessao"]
     r = c.post(f"/api/sessoes/{s}/ficha-encomenda.pdf", json=CAMPOS, headers={"X-Lingua": "pt"})

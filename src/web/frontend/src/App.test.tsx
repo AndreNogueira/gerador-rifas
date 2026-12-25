@@ -318,7 +318,9 @@ describe("quanto se angaria se tudo for vendido (#369)", () => {
     abrir();
     await waitFor(() => expect(t("upload-template")).toBeInTheDocument());
     await carregarTemplateEAlgarismos();
-    await waitFor(() => expect(t("titulo-visor")).toHaveTextContent("números 1 a 5"), { timeout: 5000 });
+    await waitFor(() => expect(t("titulo-visor")).toHaveTextContent("números 0001 a 0005"), {
+      timeout: 5000,
+    });
     expect(t("preco")).toHaveAttribute("placeholder", "1,50 €");
     expect(t("receita")).toBeEmptyDOMElement();
     expect(screen.queryByTestId("ligacao-calculadora")).not.toBeInTheDocument();
@@ -393,7 +395,9 @@ describe("pré-visualizar e gerar", () => {
     abrir();
     await waitFor(() => expect(t("upload-template")).toBeInTheDocument());
     await carregarTemplateEAlgarismos();
-    await waitFor(() => expect(t("titulo-visor")).toHaveTextContent("números 1 a 5"), { timeout: 5000 });
+    await waitFor(() => expect(t("titulo-visor")).toHaveTextContent("números 0001 a 0005"), {
+      timeout: 5000,
+    });
     expect(deslizou).not.toHaveBeenCalled();
     await userEvent.click(t("previa"));
     await waitFor(() => expect(deslizou).toHaveBeenCalledTimes(1));
@@ -408,7 +412,7 @@ describe("pré-visualizar e gerar", () => {
     await waitFor(() => expect(t("upload-template")).toBeInTheDocument());
     await carregarTemplateEAlgarismos();
     await userEvent.click(t("previa"));
-    await waitFor(() => expect(t("titulo-visor")).toHaveTextContent("números 1 a 5"));
+    await waitFor(() => expect(t("titulo-visor")).toHaveTextContent("números 0001 a 0005"));
     expect(t("visor").getAttribute("src")).toContain("/previa.pdf?n=1");
     expect(servidor.chamadas("POST", /previa$/)[0]?.corpo).toMatchObject({
       inicio: "1",
@@ -664,6 +668,14 @@ describe("páginas", () => {
     expect(t("outros-guias-todos")).toHaveAttribute("href", "/como-fazer");
   });
 
+  it("a landing tem uma secção para gráficas com ligação ao guia delas (issue #356)", async () => {
+    window.history.pushState(null, "", "/");
+    abrir();
+    const seccao = within(await screen.findByTestId("landing-graficas"));
+    expect(seccao.getByRole("heading", { name: "Para gráficas" })).toBeInTheDocument();
+    expect(seccao.getByRole("link", { name: "Ver guia" })).toHaveAttribute("href", "/rifas-para-graficas");
+  });
+
   it("a landing deixa partilhar nas redes e comentar, sem ter de abrir nenhum menu", async () => {
     window.history.pushState(null, "", "/");
     abrir();
@@ -711,6 +723,10 @@ describe("páginas", () => {
     expect(screen.getByText(/API pública v1/)).toBeInTheDocument();
     const docs = screen.getByRole("link", { name: "/api/v1/docs" });
     expect(docs).toHaveAttribute("href", "/api/v1/docs");
+    expect(screen.getByRole("link", { name: "Para gráficas" })).toHaveAttribute(
+      "href",
+      "/rifas-para-graficas",
+    );
   });
 
   it("uma rota desconhecida mostra um 404 a sério, nunca o gerador escondido", async () => {

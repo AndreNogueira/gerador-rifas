@@ -157,9 +157,19 @@ def test_a_faq_diz_a_quem_pedir_a_licenca_em_portugal_com_a_fonte(c):
     (r,) = [p for p in pt if p["fonte"]]
     assert "câmara municipal (Decreto-Lei n.º 98/2018)" in r["resposta"] and r["resposta"].endswith("não é aconselhamento legal.")
     assert r["fonte"]["para"].startswith("https://diariodarepublica.pt/") and not re.search(r"\b\d+ dias|€", r["resposta"])
+    outras = c.get("/api/faq", headers={"X-Lingua": "en"}).json()["perguntas"]
+    assert all(p["fonte"] is None for p in outras)
     for lg in ("pt-br", "en"):
-        outras = c.get("/api/faq", headers={"X-Lingua": lg}).json()["perguntas"]
-        assert all(p["fonte"] is None for p in outras) and "98/2018" not in str(outras)
+        assert "98/2018" not in c.get("/api/faq", headers={"X-Lingua": lg}).text
+
+
+def test_a_faq_do_brasil_liga_ao_ministerio_da_fazenda(c):
+    """#303: a licença de uma rifa não se pede à prefeitura; remete para a fonte oficial, sem dar aconselhamento."""
+    (r,) = [p for p in c.get("/api/faq", headers={"X-Lingua": "pt-br"}).json()["perguntas"] if p["fonte"]]
+    assert r["fonte"]["para"].startswith("https://www.gov.br/fazenda/") and "autorização prévia" in r["resposta"]
+    assert "prefeitura" not in r["resposta"] and r["resposta"].endswith("não é aconselhamento legal.")
+    from web import seo
+    assert f'href="{r["fonte"]["para"]}"' in seo.ROTAS["/perguntas-frequentes"].corpo("pt-br")
 
 
 @pytest.mark.parametrize("lingua", list(i18n.LINGUAS))

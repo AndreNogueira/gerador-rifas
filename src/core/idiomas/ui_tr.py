@@ -85,6 +85,7 @@ T.update({
     'web_descarregar': 'İndir',
     'web_demasiado_grande': 'Dosya sınırdan büyük ({mb} MB).',
     'web_ocupado': 'Zaten bir oluşturma işlemi sürüyor. Birazdan tekrar deneyin.',
+    'web_muitos_pedidos': 'Art arda çok fazla istek gönderdiniz. Bir dakika bekleyip tekrar deneyin.',
     'web_voltar': 'Geri',
     'web_ficheiros_gerados': "Oluşturulan PDF'ler",
     'web_nova_janela': 'Yeni pencerede aç',

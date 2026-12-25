@@ -236,6 +236,7 @@ def _body_landing(lg: str) -> str:
         f"<section><h2>{_t('web_lp_galeria_titulo')}</h2><p>{_t('web_lp_galeria_texto')}</p>{_templates_link(lg)}</section>"
         f"<section><h2>{_t('web_lp_destaques_titulo')}</h2><p>{_t('web_lp_destaques_subtitulo')}</p><ul>{destaques}</ul></section>"
         f"<section><h2>{_t('web_lp_casos_titulo')}</h2><p>{_t('web_lp_casos_subtitulo')}</p><ul>{casos}</ul></section>"
+        f"<section><h2>{_t('web_graficas_t')}</h2><p>{_t('web_graficas_b')}</p>{_print_shops_link(lg)}</section>"
         f"{_party_tools_html(lg)}"
         f'<section><h2>{_t("web_faq")}</h2><ul>{faq_itens}</ul>'
         f'<p><a href="{_escaped_path(lg, "/perguntas-frequentes")}">{_t("web_lp_faq_ver_todas")}</a></p></section>'
@@ -317,6 +318,10 @@ def _body_about(lg: str) -> str:
             f"{tutorial_html}{comofazer_html}{_api_link(lg)}{_back_link(lg)}")
 
 
+def _print_shops_link(lg: str) -> str:
+    return _draw_link(lg, guias.CAMINHOS["graficas"], i18n.traduzir("web_graficas_t", lg))
+
+
 def _body_api(lg: str) -> str:
     # issue #242: pagina de divulgacao da API publica v1 (ja existente em api_v1.py/chaves_api.py, sem nenhuma chave emitida por
     # falta de visibilidade); o nome "API" e literal (nunca traduzido, como "Changelog") e o link para o Swagger tambem, por ser
@@ -325,7 +330,7 @@ def _body_api(lg: str) -> str:
     corpo = "".join(f"<p>{html.escape(p)}</p>" for p in paragrafos if p.strip())
     docs_html = '<p><a href="/api/v1/docs">/api/v1/docs</a></p>'
     sobre_html = f'<p><a href="{_escaped_path(lg, "/sobre")}">{html.escape(_page_name("mi_sobre")(lg))}</a></p>'
-    return f"<h1>API</h1>{corpo}{docs_html}{sobre_html}{_back_link(lg)}"
+    return f"<h1>API</h1>{corpo}{docs_html}{_print_shops_link(lg)}{sobre_html}{_back_link(lg)}"
 
 
 def _feature_text(id_: str, lg: str) -> str:
@@ -702,6 +707,8 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
            _ptbr_nome(lambda lg: guias.guia("quantos", lg)["titulo"], "Quantos bilhetes de rifa imprimir e a que preço")),
     Pagina(guias.CAMINHOS["exemplo"], "d_guia_exemplo", _body_guide("exemplo"), lambda lg: guias.guia("exemplo", lg)["titulo"]),
     Pagina(guias.CAMINHOS["comparacao"], "d_guia_comparacao", _body_guide("comparacao"), lambda lg: guias.guia("comparacao", lg)["titulo"]),
+    Pagina(guias.CAMINHOS["graficas"], "d_guia_graficas", _body_guide("graficas"),
+           _ptbr_nome(lambda lg: guias.guia("graficas", lg)["titulo"], "Rifas numeradas: guia para a gráfica")),
     Pagina("/glossario-de-rifas", "d_glossario", _body_glossary, _ptbr_nome(lambda lg: glossario.dados(lg)["titulo"], "Dicionário de termos da rifa")),
     Pagina("/perguntas-frequentes", "d_faq", _body_faq, _ptbr_nome(_page_name("web_faq"), "Dúvidas frequentes")),
     Pagina("/termos", "d_termos", _body_text("termos"), _ptbr_nome(lambda lg: textos_legais.pagina("termos", lg)["titulo"], "Termos de uso")),
@@ -1103,6 +1110,8 @@ def llms(base: str) -> str:
         "in a few minutes.\n"
         f"- [Raffle or another way to raise funds]({base}{guias.CAMINHOS['comparacao']}): how a raffle compares with other "
         "ways of raising money, to choose before starting.\n"
+        f"- [Raffle tickets for print shops]({base}{guias.CAMINHOS['graficas']}): what to check before printing tickets that come "
+        "already numbered in a PDF, crop marks, booklets and preparing the tickets for a customer.\n"
         f"- [Frequently asked questions]({base}/perguntas-frequentes): price, limits, privacy, QR codes, languages and permits.\n"
         f"- [Raffle glossary]({base}/glossario-de-rifas): the words used in raffles and ticket printing, explained.\n\n"
         "## Tools\n\n"

@@ -1377,9 +1377,17 @@ def pdf_da_previa(prep: Preparado, inicio: int, digitos: int, fim: int | None = 
                   cor: tuple | None = None, saltar: tuple = (), marca=None, qr=None, assinatura: str = "") -> bytes:
     """PDF de 1 pagina (bytes) com os primeiros numeros do intervalo: o que `pagina_previa` desenha, mas ainda vetorial
     (a webapp mostra-o no browser com PDF.js). `prefixo`, `cor` e `saltar`: como num pedido com series (ver series.py)."""
-    n = prep.por_pagina
+    linhas = [numeros_da_previa(prep.por_pagina, inicio, digitos, fim, saltar)]
+    doc = _montar(linhas, prep, prefixo=prefixo, cor=cor, marca=marca, qr=qr, assinatura=assinatura)
+    buf = io.BytesIO()
+    doc.gravar(buf)
+    return buf.getvalue()
+
+
+def numeros_da_previa(n: int, inicio: int, digitos: int, fim: int | None = None, saltar: tuple = ()) -> list[str]:
+    """Os numeros (sem prefixo) que `pdf_da_previa` desenha numa folha de `n` rifas: os primeiros `n` do intervalo que nao se saltam."""
     largura = max(digitos, len(str(fim if fim is not None else inicio + n)))
-    if saltar:      # os numeros a saltar nao entram: os primeiros `n` que sobram
+    if saltar:
         primeiros: list = []
         i, ultimo = inicio, inicio + n + sum(b - a + 1 for a, b in saltar) if fim is None else fim
         while len(primeiros) < n and i <= ultimo:       # avanca de salto em salto: nunca percorre o intervalo todo
@@ -1389,14 +1397,9 @@ def pdf_da_previa(prep: Preparado, inicio: int, digitos: int, fim: int | None = 
                 i += 1
             else:
                 i = salto + 1
-        linhas = [[f"{i:0{largura}d}" for i in primeiros]]
-    else:
-        ultimo = inicio + n - 1 if fim is None else min(fim, inicio + n - 1)
-        linhas = linhas_de_numeros(inicio, ultimo, n, largura)[:1]
-    doc = _montar(linhas, prep, prefixo=prefixo, cor=cor, marca=marca, qr=qr, assinatura=assinatura)
-    buf = io.BytesIO()
-    doc.gravar(buf)
-    return buf.getvalue()
+        return [f"{i:0{largura}d}" for i in primeiros]
+    ultimo = inicio + n - 1 if fim is None else min(fim, inicio + n - 1)
+    return [f"{i:0{largura}d}" for i in range(inicio, ultimo + 1)]
 
 
 def pagina_template(caminho: Path, dpi: int = 90) -> bytes:

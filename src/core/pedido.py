@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .i18n import t, traduzir
 from . import marca, moeda, series
-from .motor import ErroRifas, InfoTemplate, Trabalho
+from .motor import ErroRifas, InfoTemplate, Trabalho, numeros_da_previa
 
 
 @contextmanager
@@ -22,6 +22,12 @@ def _no_campo(onde: str):
     except ErroRifas as e:
         e.onde = onde
         raise
+
+
+def inteiro_ou_nada(txt: str, maximo: int = 12) -> int | None:
+    """Um numero escrito so com algarismos ASCII, ate `maximo` deles; senao None. Para o que vem de fora sem um campo a assinalar (tamanhos, cursores,
+    cabecalhos): `isdigit()` sozinho aceita «²», que o `int()` recusa, e textos de qualquer tamanho (#436)."""
+    return int(txt) if txt.isascii() and txt.isdigit() and len(txt) <= maximo else None
 
 
 def ler_inteiro(txt: str, campo: str) -> int:
@@ -102,11 +108,12 @@ def ler_preco(txt: str, lingua: str) -> tuple[int, moeda.Moeda] | None:
     if not txt.strip():
         return None
     m, valor = moeda.moeda_escrita(txt, lingua), moeda.valor_de_texto(txt, lingua)
-    if m is None or valor is None:
+    if m is not None and valor is not None:
+        casa = 10 ** (3 - m.decimais)
+        valor = (valor + casa // 2) // casa * casa
+    if m is None or valor is None or valor > moeda.MAX_VALOR:         # arredondado, pode passar do teto («9999999,999»)
         with _no_campo("preco"):
             raise ErroRifas("web_calc_valor_invalido", exemplo=exemplo_de_preco(lingua))
-    casa = 10 ** (3 - m.decimais)
-    valor = (valor + casa // 2) // casa * casa
     return (valor, m) if valor else None
 
 
@@ -123,6 +130,14 @@ def texto_da_receita(tr: Trabalho, preco: tuple[int, moeda.Moeda], lingua: str) 
     total = valor * n
     return traduzir("web_se_vender_todos", lingua, n=moeda.numero(n * 1000, 0, lingua, n * 1000), preco=moeda.formatar(valor, m, lingua),
                     total=moeda.formatar(total, m, lingua, total))
+
+
+def titulo_da_previa(tr: Trabalho, n: int) -> tuple[str, dict]:
+    """(chave, parametros) do titulo da pre-visualizacao do pedido `tr` com `n` rifas por pagina: o primeiro e o ultimo numero que la estao
+    desenhados, com o prefixo da 1.a serie. Igual na app Windows e na webapp."""
+    nums = numeros_da_previa(n, tr.inicio, tr.digitos, tr.fim, tr.saltar)
+    prefixo = tr.prefixos[0] if tr.prefixos else ""
+    return "previa_titulo_n", {"de": prefixo + nums[0], "ate": prefixo + nums[-1]}
 
 
 def previa_png(prep, tr: Trabalho, dpi: int = 200) -> bytes:

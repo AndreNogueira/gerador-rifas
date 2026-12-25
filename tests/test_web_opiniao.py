@@ -479,3 +479,34 @@ def test_uma_tabela_sem_a_coluna_estado_ganha_a_e_os_antigos_ficam_novos(tmp_pat
         lig.execute("INSERT INTO comentarios VALUES ('a', 1800000000, 1, '', 'Já existia', 'PT')")
     cm = Comentarios(caminho=ficheiro)
     assert cm.para_admin() == [{"id": "a", "pais": "PT", "texto": "Já existia", "estado": "novo", "citar": False, "organizacao": ""}] and cm.por_ler() == 1
+
+
+# ------------------------------------------------------------------ #436 e #457: um cursor que não é nosso mostra a primeira página
+CURSORES_MAUS = ["²~a", "9" * 30 + "~a", "1800000000~a\x00b", "1800000000~", "~a", "x~a", "-5~a"]
+
+
+@pytest.mark.parametrize("antes", CURSORES_MAUS)
+def test_um_cursor_invalido_mostra_a_primeira_pagina(c, antes):
+    comentar(c)
+    r = c.get("/api/comentarios", params={"antes": antes})
+    assert r.status_code == 200 and len(r.json()["itens"]) == 1
+
+
+def test_um_cursor_com_o_caracter_nulo_nem_chega_a_base(tmp_path, monkeypatch):
+    """O SQLite aceita-o; o Postgres recusa-o com um erro (#457)."""
+    cm = Comentarios(caminho=tmp_path / "c.sqlite3")
+    args = []
+    monkeypatch.setattr(cm, "_executar", lambda sql, a=(): args.append(a) or [])
+    cm.publicos("1800000000~a\x00b")
+    assert args == [(opiniao.POR_PAGINA,)]
+
+
+@pytest.mark.skipif(not URL_PG, reason="sem TEST_DATABASE_URL")
+@pytest.mark.parametrize("antes", CURSORES_MAUS)
+def test_postgres_um_cursor_invalido_mostra_a_primeira_pagina(antes):
+    cm = Comentarios(url_bd=URL_PG)
+    id_ = cm.criar("Um comentário no Postgres", True, "", "PT")
+    try:
+        assert any(x["id"] == id_ for x in cm.publicos(antes))
+    finally:
+        cm.apagar(id_)

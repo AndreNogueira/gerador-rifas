@@ -893,9 +893,9 @@ class App(ctk.CTk):
             self.v_saida.get(), self.v_nome.get(), self.v_inicio.get(), self.v_fim.get(), self.v_max.get(),
             self.v_digitos.get(), self.modo, self.v_prefixos.get(), self.v_saltar.get(), self.v_cor_serie.get(), self.v_cor_numeros.get())
         if com_logotipo and self.v_logo.get():
-            tam = self.v_logo_tam.get().strip()
+            tam = core.pedido.inteiro_ou_nada(self.v_logo_tam.get().strip())
             tr.marca = core.marca.ler_ficheiro(self.v_logo.get(), self.v_logo_pos.get(),
-                                               int(tam) if tam.isdigit() else core.marca.TAMANHO_PADRAO)
+                                               core.marca.TAMANHO_PADRAO if tam is None else tam)
         return tr
 
     def _resumo(self) -> None:
@@ -961,7 +961,7 @@ class App(ctk.CTk):
             return
         try:
             tr = self._trabalho(com_logotipo=True)
-            if tr.fim < tr.inicio or not 1 <= tr.digitos <= core.MAX_DIGITOS:
+            if not 0 <= tr.inicio <= tr.fim or not 1 <= tr.digitos <= core.MAX_DIGITOS:
                 raise core.ErroRifas("conf_numeros")
             core.series.validar_extras(tr)
         except core.ErroRifas as e:
@@ -1307,8 +1307,7 @@ class App(ctk.CTk):
             self._estado_botoes()
             return
         self._mostrar_pil(Image.open(io.BytesIO(png)),
-                          ("previa_titulo_n", {"de": tr.inicio, "ate": min(tr.fim, tr.inicio + n - 1)}),
-                          manter_zoom=True)
+                          core.pedido.titulo_da_previa(tr, n), manter_zoom=True)
         self._estado_botoes()
 
     def _ev_previa_erro(self, e: Exception) -> None:

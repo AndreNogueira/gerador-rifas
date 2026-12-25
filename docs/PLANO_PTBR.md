@@ -28,6 +28,8 @@
 3. **Prefixo do URL:** `/pt-br/` (recomendado, igual às outras línguas) ou usar um domínio `.com.br` mais tarde (não depende deste plano).
 4. **Antes ou depois do preçário?** Recomendo **antes**: é pequeno (≈ 1–2 dias), tudo o que se fizer depois (guias, preçário, moedas) já nasce nas 23 línguas, e a procura no Brasil é grande.
 
+> **Ponto 1, resolvido em 2026-12-25 (issue #303):** os textos de pt-br sobre a licença são próprios (`web/guias/pt_br.py`, `faq.py`, `core/idiomas/pt_br.py`) e remetem para o Ministério da Fazenda, nunca para a prefeitura. **Falta a revisão jurídica brasileira.**
+
 ## Riscos
 
 - **Conteúdo quase duplicado** `pt` vs `pt-BR`: o `hreflang` existe exatamente para isto, mas os guias têm de ser **adaptados** (exemplos, vocabulário, ocasiões), não clonados; o Google trata como páginas diferentes quando servem públicos diferentes.

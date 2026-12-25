@@ -308,3 +308,17 @@ def test_um_ficheiro_que_nao_se_leu_nao_se_devolve(cliente):
     s = _pronta(cliente)
     cliente.put(f"/api/sessoes/{s}/algarismos", content=b"nada")                # recusados: valem os que la estavam
     assert _ficheiro(cliente, s, "algarismos").content == (FX / "digitos_exemplo.png").read_bytes()
+
+
+# ------------------------------------------------------------------ o titulo da previa (#444)
+@pytest.mark.parametrize("campos, titulo", [
+    (dict(fim="500", saltar="1-100"), "números 0101 a 0105"), (dict(fim="500", prefixos="A-, B-"), "números A-0001 a A-0005"),
+])
+def test_o_titulo_da_previa_diz_os_numeros_que_a_folha_mostra(cliente, campos, titulo):
+    r = cliente.post(f"/api/sessoes/{_pronta(cliente)}/previa", json=_campos(**campos), headers=PT)
+    assert r.status_code == 200 and r.json()["previa"]["titulo"].endswith(titulo), r.text
+
+
+def test_saltar_todos_os_numeros_e_um_aviso_e_nao_uma_folha_vazia(cliente):
+    r = cliente.post(f"/api/sessoes/{_pronta(cliente)}/previa", json=_campos(saltar="1-20"), headers=PT)
+    assert (r.status_code, r.json()["tipo"]) == (422, "aviso"), r.text

@@ -78,6 +78,7 @@ T.update({
     'web_descarregar': 'ダウンロード',
     'web_demasiado_grande': 'ファイルが上限（{mb} MB）を超えています。',
     'web_ocupado': 'すでに生成中です。しばらくしてからもう一度お試しください。',
+    'web_muitos_pedidos': '短時間に操作が集中しました。1 分ほど待ってからもう一度お試しください。',
     'web_voltar': '戻る',
     'web_ficheiros_gerados': '生成した PDF',
     'web_nova_janela': '新しいウィンドウで開く',

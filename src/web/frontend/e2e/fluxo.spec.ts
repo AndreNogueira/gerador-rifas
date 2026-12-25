@@ -27,7 +27,7 @@ async function gerarEDescarregar(page: Page, nome: string, ate = "12") {
 test.describe("o gerador, de ponta a ponta", () => {
   test("a pré-visualização aparece e refaz-se sozinha, sem carregar no botão", async ({ page }) => {
     await prepararFicheiros(page);
-    await expect(page.getByTestId("titulo-visor")).toContainText("1 a 5", { timeout: 10_000 }); // veio sozinha
+    await expect(page.getByTestId("titulo-visor")).toContainText("0001 a 0005", { timeout: 10_000 }); // veio sozinha
     const primeira = await page.getByTestId("visor").getAttribute("src");
     await page.getByTestId("algarismos").fill("6");
     await expect(page.getByTestId("visor")).not.toHaveAttribute("src", primeira ?? "", { timeout: 10_000 }); // outro `n`: refez-se
@@ -39,7 +39,7 @@ test.describe("o gerador, de ponta a ponta", () => {
     await page.getByTestId("ate").fill("12");
     await page.getByTestId("nome").fill("Rifa E2E");
     await page.getByTestId("previa").click();
-    await expect(page.getByTestId("titulo-visor")).toContainText("1 a 5");
+    await expect(page.getByTestId("titulo-visor")).toContainText("0001 a 0005");
     await expect(page.getByTestId("visor")).toBeVisible();
     const f = await gerarEDescarregar(page, "Rifa E2E");
     expect(f.nome).toBe("Rifa E2E - 0001 - 0012.pdf");
@@ -182,7 +182,7 @@ test.describe("o gerador, de ponta a ponta", () => {
     await expect(page.getByTestId("porfolha")).toHaveValue("2");
     await expect(page.getByTestId("marcas")).toBeChecked();
     await expect(page.getByTestId("resumo")).toHaveText(folha);
-    await expect(page.getByTestId("titulo-visor")).toContainText("1 a 2", { timeout: 10_000 });
+    await expect(page.getByTestId("titulo-visor")).toContainText("000001 a 000002", { timeout: 10_000 });
   });
 
   test("as ações arrumadas: distâncias entre cartões e caixas fechadas direitas (issue #274)", async ({
@@ -212,7 +212,7 @@ test.describe("o gerador, de ponta a ponta", () => {
 
     test("quem toca em «Pré-visualizar» ou em «Gerar PDFs» vê o resultado (issue #373)", async ({ page }) => {
       await prepararFicheiros(page);
-      await expect(page.getByTestId("titulo-visor")).toContainText("1 a 5"); // a que veio sozinha não mexeu no ecrã
+      await expect(page.getByTestId("titulo-visor")).toContainText("0001 a 0005"); // a que veio sozinha não mexeu no ecrã
       await page.getByTestId("ate").fill("200");
       await page.getByTestId("nome").fill("Rifa");
       await page.getByTestId("previa").tap();

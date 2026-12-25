@@ -66,11 +66,12 @@ class Cartaz:
     link_legenda: str = ""
 
     def ou_exemplo(self) -> "Cartaz":
-        """Sem nada escrito (nem no programa nem nas linhas livres), o cartaz de exemplo (a mesma festa inventada dos outros módulos)."""
+        """Sem nada escrito (nem no programa nem nas linhas livres), os textos de exemplo (a mesma festa inventada dos outros módulos), com o formato, as cores, as
+        imagens e a ligação que se escolheram."""
         if any(x.strip() for x in (self.titulo, self.subtitulo, self.data_hora, self.local)) or self.programa or self.linhas:
             return self
         titulo, subtitulo, data_hora, local = EXEMPLO
-        return Cartaz(titulo=titulo, subtitulo=subtitulo, data_hora=data_hora, local=local, desenho=self.desenho or "quermesse")
+        return replace(self, titulo=titulo, subtitulo=subtitulo, data_hora=data_hora, local=local, desenho=self.desenho or "quermesse")
 
 
 # ------------------------------------------------------------------ validação
@@ -86,7 +87,10 @@ def validar_link(link: str) -> None:
     """`ErroRifas('err_cartaz_link')` se `link` (já sem espaços à volta) não é uma URL `https://` bem formada."""
     if not 1 <= len(link) <= MAX_LINK or any(c.isspace() or c == "\x00" for c in link):
         raise ErroRifas("err_cartaz_link")
-    partes = urlsplit(link)
+    try:
+        partes = urlsplit(link)
+    except ValueError:                                                                    # «https://[a.b»: um endereço IPv6 por fechar
+        raise ErroRifas("err_cartaz_link") from None
     if partes.scheme != "https" or not partes.netloc or "." not in partes.netloc:
         raise ErroRifas("err_cartaz_link")
 
