@@ -34,7 +34,7 @@ IMAGENS = [
     ("GET", "/api/sessoes/{s}/modelo.png", None, "png", 150),
     ("GET", "/api/sessoes/{s}/previa.png", None, "png", 150),
 ]
-PREVIA = ("POST", "/api/sessoes/{s}/previa", {"nome": "Rifa", "inicio": "1", "fim": "20", "digitos": "4", "modo": "unico", "papel": "A4", "margem": "5"}, "previa", "")
+PREVIA = ("POST", "/api/sessoes/{s}/previa", {"nome": "Rifa", "inicio": "1", "fim": "20", "digitos": "4", "modo": "unico", "papel": "A4", "margem": "5"}, "previa", ())
 LER = ("PUT", "/api/sessoes/{s}/template", (FX / "template_exemplo_1_rifa.pdf").read_bytes(), "analisar", "digitos_exemplo.png")
 TODAS = [*IMAGENS, PREVIA, LER]
 

@@ -8,7 +8,7 @@ from __future__ import annotations
 
 import asyncio
 
-from core import ErroRifas, cartao_vencedor, i18n
+from core import ErroRifas, cartao_vencedor, i18n, letras
 from core import qr as qr_mod
 from fastapi import APIRouter, Depends, Request, Response
 from pydantic import BaseModel, Field
@@ -42,7 +42,7 @@ def _build_pdf(pedido: PedidoCartaoVencedor, qr: qr_mod.Qr | None, lg: str) -> b
     with i18n.com_lingua(lg):
         p = cartao_vencedor.Pedido(premio=pedido.premio, numero=pedido.numero, desenho=pedido.desenho or "bosque",
                                    evento=pedido.evento, qr=qr)
-        return cartao_vencedor.gerar(p, rotulo_premio=i18n.t("web_cartao_premio"), rotulo_numero=i18n.t("web_cartao_rotulo_numero"))
+        return cartao_vencedor.gerar(p, rotulo_premio=letras.rotulo("web_cartao_premio", lg), rotulo_numero=letras.rotulo("web_cartao_rotulo_numero", lg))
 
 
 @router.post("/cartao-vencedor.pdf", dependencies=[Depends(heavy)])

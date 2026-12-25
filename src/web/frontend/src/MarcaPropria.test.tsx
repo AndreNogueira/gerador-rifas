@@ -63,6 +63,7 @@ describe("marca própria (M5)", () => {
     await userEvent.upload(await screen.findByTestId("upload-logotipo"), imagem("minha associacao.png"));
     await waitFor(() => expect(t("logotipo-nome")).toHaveTextContent("minha associacao.png"));
     expect(servidor.chamadas("PUT", /\/logotipo$/)).toHaveLength(1);
+    expect(t("logo-posicao")).toHaveDisplayValue("Automático"); // por omissão é o servidor que escolhe um sítio livre (#408)
     await userEvent.selectOptions(t("logo-posicao"), "ie");
     fireEvent.change(t("logo-tamanho"), { target: { value: "35" } });
     await waitFor(() => {
@@ -95,5 +96,22 @@ describe("marca própria (M5)", () => {
     expect(ligacaoDosCampos(PADRAO, "https://x/")).not.toMatch(/cn=|logo/);
     expect(camposDaLigacao("?cn=azul")).toEqual({});
     expect(camposDaLigacao("?cn=%23GGGGGG")).toEqual({});
+  });
+
+  it("um logótipo por cima do número avisa-se junto à pré-visualização e deixa gerar (#408)", async () => {
+    umaRifa();
+    servidor.avisoPrevia = "O logótipo está por cima de um número.";
+    abrir();
+    await userEvent.upload(
+      await screen.findByTestId("upload-template"),
+      new File(["%PDF-1.4 x"], "uma.pdf", { type: "application/pdf" }),
+    );
+    await userEvent.upload(await screen.findByTestId("upload-algarismos"), imagem("0-9.png"));
+    expect(screen.queryByTestId("previa-aviso")).toBeNull();
+    await waitFor(() => expect(t("previa")).toBeEnabled());
+    await userEvent.click(t("previa"));
+    expect(await screen.findByTestId("previa-aviso")).toHaveTextContent("por cima de um número");
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(t("gerar")).toBeEnabled();
   });
 });

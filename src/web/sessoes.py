@@ -73,6 +73,7 @@ class SessaoEstado:
     troca: asyncio.Lock = field(default_factory=asyncio.Lock)      # uma troca de ficheiros de cada vez (`rotas.trocar_ficheiros`)
     previa_n: int = 0
     previa_titulo: tuple | None = None
+    previa_tapa: bool = False                 # o logotipo ou o QR dessa previa fica por cima de um numero
     gerar: Geracao = field(default_factory=Geracao)
     tarefa: asyncio.Task | None = None
     dono: str = ""                    # de que IP veio, so em memoria (para o maximo por IP): nunca se grava nem se mostra; vazio = API v1
@@ -260,7 +261,8 @@ def vista(s: SessaoEstado, lg: str, pasta: Path, desde: int = 0) -> Sessao:
         pronto=s.analise is not None and s.analise[0] == "ok",
         tem_modelo=tem_modelo, modelo_url=f"/api/sessoes/{s.id}/modelo.pdf" if tem_modelo else "",
         previa=PreviaInfo(n=s.previa_n, titulo=i18n.traduzir(s.previa_titulo[0], lg, **s.previa_titulo[1]),
-                          url=f"/api/sessoes/{s.id}/previa.pdf?n={s.previa_n}") if s.previa_titulo else None,
+                          url=f"/api/sessoes/{s.id}/previa.pdf?n={s.previa_n}",
+                          aviso=i18n.traduzir("aviso_tapa_numero", lg) if s.previa_tapa else "") if s.previa_titulo else None,
         avisos=avisos, logotipo=s.logo_nome, expira_em=max(0, int(s.ultimo + config.validade_min() * 60 - time.time())),
         trabalho=_trabalho(s, lg, desde, pasta))
 

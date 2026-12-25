@@ -45,6 +45,7 @@ class PreviaInfo(BaseModel):
     n: int                         # muda a cada pre-visualizacao (evita a cache do visor)
     titulo: str
     url: str
+    aviso: str = ""                # o logotipo ou o QR por cima de um numero: avisa-se, mas pode gerar-se
 
 
 class EntregaInfo(BaseModel):
@@ -98,11 +99,11 @@ class Campos(BaseModel):
     saltar: str = Field("", max_length=300)        # «13, 100-110»: numeros que nunca se imprimem
     cor_serie: str = Field("", max_length=1)       # «1» = uma cor para cada serie
     marcas: str = Field("", max_length=1)          # «1» = marcas de corte nas margens da folha (so templates de uma rifa)
-    logo_posicao: str = Field("sd", max_length=2)  # onde fica o logotipo em cada rifa: se | sd | ie | id
+    logo_posicao: str = Field("", max_length=2)    # onde fica o logotipo em cada rifa: se | sd | ie | id; vazio = um sitio livre (core.lugares)
     logo_tamanho: str = Field("25", max_length=3)  # altura do logotipo em % da rifa (10 a 40)
     cor_numeros: str = Field("", max_length=7)     # «#RRGGBB»: a cor dos numeros (vazio = a do template)
     qr: str = Field("", max_length=1)              # «1» = um QR de verificacao em cada rifa (so em modo folha)
-    qr_posicao: str = Field("ie", max_length=2)
+    qr_posicao: str = Field("", max_length=2)      # como `logo_posicao`
     qr_tamanho: str = Field("28", max_length=3)    # lado do QR em % da altura da rifa (20 a 40)
     qr_id: str = Field("", max_length=20)          # o identificador da rifa que vai no codigo do QR («K7QM-2XWP»); vazio = sem identificador
     assinatura: str = Field("", max_length=1)      # «1» = o endereco do site no rodape de cada rifa (so em modo folha)

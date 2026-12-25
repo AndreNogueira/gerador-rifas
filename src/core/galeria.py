@@ -13,7 +13,7 @@ import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
-from . import galeria_enfeites, galeria_textos, i18n, letras, pdftexto
+from . import galeria_enfeites, galeria_textos, i18n, letras, lugares, pdftexto
 from .motor import PADRAO_EXEMPLO, ErroRifas
 
 LARGURA, ALTURA = 535.0, 152.0           # a rifa (pt)
@@ -395,8 +395,19 @@ def _papel_e_talao(c, d: Desenho, x: float, yb: float, w: float, h: float, talao
     c.restoreState()
 
 
+def _zona_do_talao(x: float, yb: float, h: float, talao: float) -> tuple:
+    """O logotipo vai para o cimo do talao, por cima do numero (o prefixo de uma serie cresce para baixo)."""
+    return "logo", (x + 4, yb + h / 2 + 30, x + talao - 4, yb + h - 4)
+
+
+def _zona_do_icone(bx: float, yb: float, h: float, largura: float, cimo_dos_premios: float) -> tuple:
+    """O QR (que leva fundo branco) fica no lugar do icone, na parte que o comprador guarda: ao lado do titulo e por cima dos premios."""
+    return "qr", (bx, cimo_dos_premios + 1.5, bx + largura, yb + h - 4)
+
+
 def _rifa(c, d: Desenho, x: float, yb: float, w: float, h: float, textos: Textos, numero: str = "0001",
-          rotulos: galeria_textos.Bilhete = galeria_textos.BILHETES["pt"], lingua: str = "pt") -> None:
+          rotulos: galeria_textos.Bilhete = galeria_textos.BILHETES["pt"], lingua: str = "pt") -> list:
+    """Desenha a rifa e devolve os espacos livres para o logotipo e o QR (`lugares.texto_das_zonas`)."""
     c.saveState()
     _papel_e_talao(c, d, x, yb, w, h, TALAO, numero, rotulos)
     # parte principal
@@ -451,6 +462,10 @@ def _rifa(c, d: Desenho, x: float, yb: float, w: float, h: float, textos: Textos
     c.setDash()
     _canto(c, d, ex - 6, yb, 128, textos, lingua)                              # ate 26 pt do bordo: ai comeca o losango do «Gala»
     c.restoreState()
+    zonas = [_zona_do_talao(x, yb, h, TALAO)]
+    if not textos.preco.strip() and not textos.autorizacao.strip():          # o canto de baixo a direita esta vazio, por baixo de «Tel.:»
+        zonas += [("logo", (ex - 6, yb + 10, ex + 122, yb + h - 103)), ("qr", (ex - 6, yb + 10, ex + 36, yb + h - 103))]
+    return [*zonas, _zona_do_icone(bx, yb, h, 42, yb + max((dy for *_, dy in dispostos), default=0.0) + tam * 0.78)]
 
 
 def _nao_cabe() -> ErroRifas:
@@ -492,9 +507,10 @@ def _enfeite_estreito(c, d: Desenho, x: float, yb: float, w: float, h: float, bx
 
 
 def _rifa_estreita(c, d: Desenho, x: float, yb: float, w: float, h: float, textos: Textos, numero: str, rotulos: galeria_textos.Bilhete, lingua: str,
-                   folgada: bool) -> None:
+                   folgada: bool) -> list:
     """A rifa de meia largura: de cima para baixo, o titulo e a organizacao, os premios, o numero com o preco ao lado, «Nome» e «Tel.» e, no fundo, a data e a
     autorizacao. Os premios ficam com o que sobrar; se nao couberem com letra que se leia, err_galeria_nao_cabe.
+    Devolve os espacos livres para o logotipo e o QR, como `_rifa`.
     `folgada`: uma linha para «Nome» e outra para «Tel.», e o titulo parte-se em dois antes de encolher muito; senao poupa-se altura para os premios."""
     c.saveState()
     _papel_e_talao(c, d, x, yb, w, h, TALAO_ESTREITO, numero, rotulos)
@@ -590,6 +606,10 @@ def _rifa_estreita(c, d: Desenho, x: float, yb: float, w: float, h: float, texto
         c.setFont(f, tam)
         c.drawString(bx + dx, py, linha)
     c.restoreState()
+    zonas = [_zona_do_talao(x, yb, h, TALAO_ESTREITO)]
+    if not textos.preco.strip():                                       # ao lado do numero, onde iria o preco
+        zonas.append(("logo", (bx + 118, y - 1, bx + largura, y + alto + 1)))
+    return [*zonas, _zona_do_icone(bx, yb, h, 40.5, premios_cima + tam * 0.78)]
 
 
 def _desenhar(d: Desenho, t: Tamanho, textos: Textos, lingua: str, folgada: bool) -> bytes:
@@ -601,9 +621,10 @@ def _desenhar(d: Desenho, t: Tamanho, textos: Textos, lingua: str, folgada: bool
     c.rect(0, 0, largura, altura, stroke=0, fill=1)
     rotulos = galeria_textos.bilhete(lingua)
     if t.largura == LARGURA:
-        _rifa(c, d, MARGEM, MARGEM, t.largura, t.altura, textos, rotulos=rotulos, lingua=lingua)
+        zonas = _rifa(c, d, MARGEM, MARGEM, t.largura, t.altura, textos, rotulos=rotulos, lingua=lingua)
     else:
-        _rifa_estreita(c, d, MARGEM, MARGEM, t.largura, t.altura, textos, "0001", rotulos, lingua, folgada)
+        zonas = _rifa_estreita(c, d, MARGEM, MARGEM, t.largura, t.altura, textos, "0001", rotulos, lingua, folgada)
+    c.setKeywords(lugares.texto_das_zonas(zonas))                       # nada disto se ve: diz ao motor onde ha espaco para o logotipo e o QR
     c.save()
     return saida.getvalue()
 

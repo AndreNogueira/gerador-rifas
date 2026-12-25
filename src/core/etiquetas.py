@@ -3,6 +3,7 @@ o nome, o preço (opcional) e **onde se levanta** (a zona de cada secção: «Ba
 
 - **Combos:** um combo dá uma senha por cada artigo que o compõe, cada uma com a zona da sua secção (a bifana levanta-se na cozinha, a cerveja no bar) e o nome do combo por cima;
   é a ligação entre os combos entre secções e as zonas de levantamento.
+- **Dois tamanhos:** cada tamanho tem as suas senhas, com o rótulo («P», «G») e o preço dele: ver `_tamanhos_de`. Vale também para os combos.
 - **Zonas:** uma cor por zona (até 8 cores que se distinguem de longe) na faixa de baixo; as senhas saem agrupadas por zona e por artigo para cortar e entregar às equipas.
 - **Sem numeração:** as senhas são iguais entre si (fotocopiam-se); para vales numerados e verificáveis, vales de fichas (`core/vales.py`).
 Nada se guarda: os textos só entram no PDF. Os mesmos limites de letras do preçário (`core/letras.py`): um texto que o PDF não escreve dá `err_precario_texto`.
@@ -19,7 +20,7 @@ import io
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
-from . import editor, galeria, i18n, letras, moeda as mod_moeda, precario, precario_catalogo as cat
+from . import editor, galeria, letras, moeda as mod_moeda, precario, precario_catalogo as cat
 from .motor import MARGEM_MM, MM, PAPEIS, ErroRifas, InfoTemplate, Ret, disposicao_da_folha
 
 MAX_COPIAS = 99                   # senhas de cada artigo
@@ -46,6 +47,7 @@ class Senha:
     foto: bytes = b""
     preco: int | None = None
     zona: str = ""
+    tamanho: str = ""                               # o rótulo do tamanho («P», «G»), num preçário com dois tamanhos
     menu: str = ""                                  # o nome do combo de que esta senha faz parte (vazio = artigo avulso)
 
 
@@ -66,20 +68,30 @@ def validar(e: Etiquetas) -> None:
         raise ErroRifas("err_etiquetas_limite", max=MAX_SENHAS)
 
 
+def _tamanhos_de(ln: precario.Linha, p: precario.Precario) -> list[tuple[str, int | None]]:
+    """[(rótulo, preço)] de cada tamanho em que a linha se vende: os que têm preço ou, sem nenhum (escrevem-se à mão no preçário), os dois.
+    Sem `tamanhos`, um só e sem rótulo. O site faz a mesma conta (`tamanhosDaLinha`, em `Precario.tsx`)."""
+    if not p.tamanhos:
+        return [("", ln.preco)]
+    todos = [(r.strip(), v) for r, v in zip(p.rotulos, (ln.preco, ln.preco2), strict=True)]
+    return [x for x in todos if x[1] is not None] or todos
+
+
 def senhas(e: Etiquetas) -> list[Senha]:
-    """As senhas pela ordem em que se imprimem: por zona (a ordem em que aparecem nas secções) e, dentro de cada uma, por artigo, com as `copias` de cada artigo seguidas."""
+    """As senhas pela ordem em que se imprimem: por zona (a ordem em que aparecem nas secções) e, dentro de cada uma, por artigo, com as `copias` de cada artigo (e tamanho) seguidas."""
     p = e.precario
     tipos: list[Senha] = []
     for c, linhas in precario._agrupar(p):
         for ln in linhas:
             nome = precario._nome_da_linha(ln, p.lingua)
-            if ln.combo:
-                for a in ln.combo:
-                    art = cat.ARTIGOS[a]
-                    tipos.append(Senha(cat.nome_imprimivel(art, p.lingua), art.emoji, b"", None, _zona_de(e, art.categoria), nome))
-            else:
-                emoji = ln.emoji or (cat.ARTIGOS[ln.artigo].emoji if ln.artigo else "")
-                tipos.append(Senha(nome, emoji, ln.foto, ln.preco if e.preco else None, _zona_de(e, c)))
+            for tamanho, preco in _tamanhos_de(ln, p):
+                if ln.combo:
+                    for a in ln.combo:
+                        art = cat.ARTIGOS[a]
+                        tipos.append(Senha(cat.nome_imprimivel(art, p.lingua), art.emoji, b"", None, _zona_de(e, art.categoria), tamanho, nome))
+                else:
+                    emoji = ln.emoji or (cat.ARTIGOS[ln.artigo].emoji if ln.artigo else "")
+                    tipos.append(Senha(nome, emoji, ln.foto, preco if e.preco else None, _zona_de(e, c), tamanho))
     ordem_zonas: dict[str, int] = {}
     for s in tipos:
         ordem_zonas.setdefault(s.zona, len(ordem_zonas))
@@ -94,12 +106,6 @@ def zonas_em_uso(e: Etiquetas) -> list[str]:
         if s.zona and s.zona not in vistas:
             vistas.append(s.zona)
     return vistas
-
-
-def _rotulo(chave: str, lingua: str, **par) -> str:
-    """Um texto fixo da senha na língua do preçário (ou em inglês se o PDF não tem as letras dela)."""
-    t = i18n.traduzir(chave, lingua, **par)
-    return t if not letras.em_falta(t) else i18n.traduzir(chave, "en", **par)
 
 
 def _linhas_do_nome(nome: str, negrito: bool, largura: float, max_linhas: int, grande: float, pequeno: float) -> tuple[list[str], float]:
@@ -148,7 +154,7 @@ def _senha(c, e: Etiquetas, d, s: Senha, x: float, y: float, w: float, h: float,
         c.setFillColorRGB(*cor_zona)
         c.rect(x, y, w, alt_zona, stroke=0, fill=1)
         texto_zona = (0.12, 0.12, 0.12) if precario._luminancia(cor_zona) >= 0.58 else (1.0, 1.0, 1.0)
-        rotulo = f"{_rotulo('web_etiquetas_levantar', lg)}: {s.zona}"
+        rotulo = f"{letras.rotulo('web_etiquetas_levantar', lg)}: {s.zona}"
         t, tam = precario._ajustado(rotulo, True, 12, w - 14, 6.5)
         c.setFillColorRGB(*texto_zona)
         c.setFont(letras.fonte(t, True), tam)
@@ -170,11 +176,12 @@ def _senha(c, e: Etiquetas, d, s: Senha, x: float, y: float, w: float, h: float,
     linhas, tam = _linhas_do_nome(s.nome, True, larg_texto, 2, 17, 8)
     extra_menu = bool(s.menu)
     preco = mod_moeda.formatar(s.preco, p.moeda, lg) if s.preco is not None else ""
-    n_blocos = len(linhas) + (1 if preco else 0) + (1 if extra_menu else 0)
-    altura_bloco = len(linhas) * tam * 1.12 + (16 if preco else 0) + (9 if extra_menu else 0)
+    pe = [x for x in ((s.tamanho, cor_texto), (preco, precario._cor_realce(d))) if x[0]]          # a linha do fundo: o rótulo do tamanho e o preço
+    n_blocos = len(linhas) + (1 if pe else 0) + (1 if extra_menu else 0)
+    altura_bloco = len(linhas) * tam * 1.12 + (16 if pe else 0) + (9 if extra_menu else 0)
     y_texto = centro_y + altura_bloco / 2 if n_blocos else centro_y
     if extra_menu:
-        t, tam_m = precario._ajustado(f"{_rotulo('web_etiquetas_menu', lg)}: {s.menu}", False, 7.5, larg_texto, 5.5)
+        t, tam_m = precario._ajustado(f"{letras.rotulo('web_etiquetas_menu', lg)}: {s.menu}", False, 7.5, larg_texto, 5.5)
         c.setFillColorRGB(*(precario._cor_suave(d)))
         c.setFont(letras.fonte(t), tam_m)
         y_texto -= 7
@@ -186,10 +193,14 @@ def _senha(c, e: Etiquetas, d, s: Senha, x: float, y: float, w: float, h: float,
         c.setFont(letras.fonte(ln, True), tam)
         c.drawString(x0, y_texto, ln)
         y_texto -= tam * 0.12
-    if preco:
-        c.setFillColorRGB(*precario._cor_realce(d))
-        c.setFont(letras.fonte(preco, True), 11.5)
-        c.drawString(x0, y_texto - 13.5, preco)
+    if pe:                                                                     # cada um na sua letra: juntos podiam não caber em nenhuma
+        larguras = [letras.largura(t, True, 11.5) for t, _ in pe]
+        k = min(1.0, larg_texto / (sum(larguras) + 7 * (len(pe) - 1))) if s.tamanho else 1.0
+        for (t, cor), larg in zip(pe, larguras, strict=True):
+            c.setFillColorRGB(*cor)
+            c.setFont(letras.fonte(t, True), 11.5 * k)
+            c.drawString(x0, y_texto - 13.5, t)
+            x0 += (larg + 7) * k
 
 
 def criar_pdf(e: Etiquetas) -> bytes:
@@ -202,7 +213,7 @@ def criar_pdf(e: Etiquetas) -> bytes:
     larg, alt = precario.FORMATOS["A4"]
     w, h = (larg - 2 * MARGEM) / COLUNAS, (alt - 2 * MARGEM) / LINHAS
     por_folha = COLUNAS * LINHAS
-    creditos = cat.texto_creditos(cat.fontes_usadas(s.emoji for s in todas if s.emoji), e.precario.lingua)
+    creditos = cat.texto_creditos(cat.fontes_usadas(s.emoji for s in todas if e.precario.imagens and s.emoji and not s.foto), e.precario.lingua)
     saida = io.BytesIO()
     c = canvas.Canvas(saida, pagesize=(larg, alt), pageCompression=1, invariant=1)
     c.setTitle((e.precario.titulo.strip() or "Etiquetas") + " (etiquetas)")
@@ -221,7 +232,7 @@ def criar_pdf(e: Etiquetas) -> bytes:
         c.setDash()
         if creditos:
             c.setFillColorRGB(*CINZA)
-            c.setFont("Vera", 5.5)
+            c.setFont(letras.fonte(creditos), 5.5)
             c.drawString(MARGEM - 6, 4, creditos)
         c.showPage()
     c.save()

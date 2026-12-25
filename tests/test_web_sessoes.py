@@ -15,7 +15,7 @@ from core import i18n
 from fastapi.testclient import TestClient
 from pypdf import PdfReader
 
-from web import config
+from web import config, trabalhos
 from web.app import criar_app
 from web.trabalhos import Motor
 
@@ -575,15 +575,27 @@ def test_cancelar_a_meio(cliente):
     assert cliente.get(f"/api/sessoes/{s}/descarregar").status_code == 404
 
 
-def test_cancelar_mata_o_motor_se_nao_parar_a_tempo(cliente, monkeypatch):
+def _motor_surdo(pasta, *_):
+    """No lugar de `trabalhos.gerar`, no processo do motor: avisa que comecou e nunca consulta o cancelamento, como ao gravar ou verificar o PDF."""
+    Path(pasta, "surdo").touch()
+    time.sleep(60)
+
+
+def test_cancelar_mata_o_motor_se_nao_parar_a_tempo(cliente, motor, monkeypatch):
     """Gravar e verificar o PDF nao consultam o cancelamento: passada a espera, o processo do motor e morto e o estado e «cancelado»."""
     monkeypatch.setenv("CANCELAR_ESPERA_S", "0")
+    monkeypatch.setattr(trabalhos, "gerar", _motor_surdo)
     s = _pronta(cliente, PDF_UMA)
-    cliente.post(f"/api/sessoes/{s}/gerar", json=_campos(fim="100000", modo="unico", porfolha="1"))
-    time.sleep(0.5)
+    cliente.post(f"/api/sessoes/{s}/gerar", json=_campos())
+    fim = time.time() + 30
+    while not list(cliente.dados.rglob("surdo")):
+        assert time.time() < fim
+        time.sleep(0.05)
+    antes = motor.reinicios
     assert cliente.post(f"/api/sessoes/{s}/cancelar").json()["estado"] == "a_cancelar"
     t = _esperar(cliente, s, limite=20)
     assert t["estado"] == "cancelado" and t["entrega"] is None and t["erro"] == ""
+    assert motor.reinicios == antes + 1
     assert cliente.post(f"/api/sessoes/{s}/previa", json=_campos()).status_code == 200          # o motor recriou-se e esta livre
 
 

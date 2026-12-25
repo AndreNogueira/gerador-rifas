@@ -607,11 +607,11 @@ def _categoria(c, p: Precario, d, categoria: str, x: float, y_topo: float, largu
 
 def emojis_desenhados(linhas, imagens: bool) -> list:
     """Os ids de ícone que `_item` desenha a sério para estas linhas (sem imagens, nenhum; um combo usa sempre a
-    imagem de omissão do catálogo — nunca precisa de crédito, por isso nem entra). Usado para saber que bibliotecas
+    imagem de omissão do catálogo — nunca precisa de crédito, por isso nem entra; com fotografia própria, é ela que se desenha). Usado para saber que bibliotecas
     creditar (`cat.fontes_usadas`/`cat.texto_creditos`): o preçário e as etiquetas chamam-no cada um com as suas linhas."""
     if not imagens:
         return []
-    return [e for ln in linhas if not ln.combo
+    return [e for ln in linhas if not ln.combo and not ln.foto
             for e in [ln.emoji or (cat.ARTIGOS[ln.artigo].emoji if ln.artigo else "")] if e]
 
 
@@ -716,7 +716,7 @@ def criar_pdf(p: Precario) -> bytes:
             c.drawRightString(qx + qw - 14 * f, qy + 14 * f, f"{n + 1}/{len(paginas)}")
         if creditos:
             c.setFillColorRGB(*_cor_rodape(d))
-            c.setFont("Vera", 6.5 * f)
+            c.setFont(letras.fonte(creditos), 6.5 * f)
             c.drawString(qx + 14 * f, qy + 14 * f, creditos)
         c.showPage()
     c.save()
