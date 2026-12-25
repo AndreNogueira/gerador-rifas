@@ -283,11 +283,14 @@ Três das listas de cima, vistas outra vez na mesma data, não mudaram: 14 `brea
 
 | Skill | Conclusão |
 |---|---|
-| 14, 31, 60, 103, 104, 106 | só texto e exemplos, sem scripts: podem instalar-se |
+| 14, 31, 60, 101 a 104 e 106 | só texto e exemplos, sem scripts: podem instalar-se |
 | 105 `video-editing` | **não instalar**: pede a chave `ELEVENLABS_API_KEY`, envia texto para a ElevenLabs e a fal.ai, e traz instaladores Lua que escrevem fora do projeto. Os comandos de FFmpeg servem para consulta |
-| 101 e 102 | ainda por ler: a sessão de 2026-12-25 não teve acesso aos dois repositórios. Ler o `SKILL.md` antes de instalar |
 
 As skills ficam em `.claude/skills`. O `.gitignore` já ignora a pasta `.claude/` toda (a primeira regra é `/*`), tal como o `skills-lock.json` que o instalador cria.
+
+### O que encontraram
+
+Correram-se cinco (14, 31, 60, 101 e 102) na `release/4.0.0`. As issues #524 a #532, #534 e #535 têm o que se reproduziu; o índice, com o que ficou por cobrir, é a #533.
 
 ### Excluídas desta ronda
 
