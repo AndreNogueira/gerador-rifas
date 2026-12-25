@@ -57,6 +57,20 @@ describe("página do sorteio (M7)", () => {
     expect(t("sorteio-resultado")).not.toBe(antes); // sortear o mesmo outra vez volta a anunciar
   });
 
+  it("com «De» vazio não há sorteio, nem com um prémio de cada vez (#399)", async () => {
+    abrir();
+    await userEvent.type(await screen.findByTestId("sorteio-semente"), "abc");
+    await userEvent.clear(t("sorteio-de"));
+    await userEvent.click(t("sorteio-sortear"));
+    expect(t("sorteio-erro")).toHaveTextContent("Escolha um intervalo");
+    expect(screen.queryByTestId("sorteio-resultado")).toBeNull();
+    await userEvent.click(t("sorteio-modo-premios"));
+    await userEvent.type(t("sorteio-premio-0-semente"), "abc");
+    await userEvent.click(t("sorteio-sortear"));
+    expect(t("sorteio-erro")).toHaveTextContent("Escolha um intervalo");
+    expect(screen.queryByTestId("sorteio-resultado")).toBeNull();
+  });
+
   it("os números a saltar não saem", async () => {
     abrir();
     await userEvent.clear(await screen.findByTestId("sorteio-ate"));
@@ -138,6 +152,30 @@ describe("página do sorteio (M7)", () => {
     expect(t("sorteio-drand-aviso").compareDocumentPosition(botao)).toBe(Node.DOCUMENT_POSITION_FOLLOWING);
     await userEvent.click(t("sorteio-modo-premios"));
     expect(t("sorteio-premio-0-drand")).toHaveAccessibleDescription(/api\.drand\.sh/);
+  });
+
+  it("remover um prémio enquanto o código de outro está a chegar não o põe no prémio errado (#461)", async () => {
+    let chegar = () => {};
+    const espera = new Promise<void>((ok) => {
+      chegar = ok;
+    });
+    const original = globalThis.fetch;
+    vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+      if (url !== "https://api.drand.sh/public/latest") return original(url, init);
+      await espera;
+      return new Response(JSON.stringify({ round: 7, randomness: "ff" }));
+    });
+    abrir();
+    await userEvent.click(await screen.findByTestId("sorteio-modo-premios"));
+    await userEvent.click(t("sorteio-premio-mais"));
+    await userEvent.click(t("sorteio-premio-mais"));
+    for (const [i, v] of ["um", "dois", "três"].entries())
+      await userEvent.type(t(`sorteio-premio-${i}-semente`), v);
+    await userEvent.click(t("sorteio-premio-1-drand"));
+    await userEvent.click(t("sorteio-premio-0-remover"));
+    chegar();
+    await waitFor(() => expect(t("sorteio-premio-0-semente")).toHaveValue("drand:7:ff"));
+    expect(t("sorteio-premio-1-semente")).toHaveValue("três");
   });
 
   it("com vários prémios, cada um vai buscar o seu código ao drand (#375)", async () => {
@@ -325,14 +363,17 @@ describe("página do sorteio (M7)", () => {
     abrir("/sorteio?de=1&ate=100&n=1&s=abc");
     await screen.findByTestId("sorteio-resultado");
     await userEvent.type(await screen.findByTestId("cartao-evento"), "Festa da Escola");
+    await userEvent.type(t("cartao-identificador"), "K7QM-2XWP");
     await userEvent.click(t("sorteio-cartao-descarregar"));
     await waitFor(() =>
       expect(servidor.pedidos.some((p) => p.url === "/api/cartao-vencedor.pdf")).toBe(true),
     );
     const pedido = servidor.pedidos.find((p) => p.url === "/api/cartao-vencedor.pdf")?.corpo as {
       evento: string;
+      identificador: string;
     };
     expect(pedido.evento).toBe("Festa da Escola");
+    expect(pedido.identificador).toBe("K7QM-2XWP");
   });
 
   it("B11.4: um erro do servidor aparece junto ao botão de descarregar", async () => {

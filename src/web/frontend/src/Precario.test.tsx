@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
-import type { PedidoEtiquetas, PedidoPrecario } from "./api";
+import type { PedidoEtiquetas, PedidoPrecario, PrecarioCatalogo } from "./api";
 import { ProvedorI18n } from "./i18n";
 import { estadoInicial, paisDoBrowser, pedidoDoEstado, precoInvalido, trocarOcasiao } from "./Precario";
 import { ServidorFalso } from "./servidor-falso";
@@ -346,6 +346,37 @@ describe("fotos próprias", () => {
     });
     vi.unstubAllGlobals();
   });
+
+  it("uma foto que o browser não aceita diz o limite do preçário, não o do editor", async () => {
+    const grande = new File(["x"], "f.png", { type: "image/png" });
+    Object.defineProperty(grande, "size", { value: 13 * 1024 * 1024 });
+    abrir();
+    await userEvent.upload(await screen.findByTestId("precario-foto-agua"), grande);
+    expect(await screen.findByTestId("dialogo-texto")).toHaveTextContent("PNG ou JPG até 12 MB.");
+  });
+
+  it("o que se escreve enquanto a foto é preparada não se perde", async () => {
+    const png = new File([new Uint8Array([137, 80, 78, 71])], "f.png", { type: "image/png" });
+    let acabar = () => {};
+    const preparada = new Promise<void>((ok) => {
+      acabar = ok;
+    });
+    vi.stubGlobal("createImageBitmap", async () => {
+      await preparada;
+      return { width: 400, height: 200, close: () => undefined };
+    });
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
+      drawImage: () => undefined,
+    } as never);
+    vi.spyOn(HTMLCanvasElement.prototype, "toDataURL").mockReturnValue("data:image/png;base64,AAAA");
+    abrir();
+    await userEvent.upload(await screen.findByTestId("precario-foto-agua"), png);
+    await userEvent.type(screen.getByTestId("precario-preco-agua"), "1,50");
+    acabar();
+    expect(await screen.findByTestId("precario-foto-tirar-agua")).toBeInTheDocument();
+    expect(screen.getByTestId("precario-preco-agua")).toHaveValue("1,50");
+    vi.unstubAllGlobals();
+  });
 });
 
 describe("as imagens à escolha de cada artigo", () => {
@@ -460,6 +491,66 @@ describe("as cores e o logótipo", () => {
   });
 });
 
+/** Em inglês o catálogo falso traz outros nomes. */
+function catalogoTraduzido(mudar: (c: PrecarioCatalogo) => void) {
+  const original = globalThis.fetch;
+  vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+    const r = await original(url, init);
+    if (!url.startsWith("/api/precario/catalogo") || document.documentElement.lang !== "en") return r;
+    const c = (await r.json()) as PrecarioCatalogo;
+    mudar(c);
+    return new Response(JSON.stringify(c), { headers: { "Content-Type": "application/json" } });
+  });
+}
+
+describe("a ocasião e o título", () => {
+  const emIngles = () =>
+    catalogoTraduzido((c) => {
+      (c.ocasioes[0] as PrecarioCatalogo["ocasioes"][number]).nome = "Village fete";
+    });
+  const titulo = () => screen.getByTestId("precario-titulo");
+
+  it("uma ligação aberta não diz a ocasião: o seletor não mostra uma errada", async () => {
+    servidor.partilhaEditor = true;
+    servidor.partilhados.set("outro1", {
+      linhas: [{ artigo: "bolo", nome: "", preco: "3", categoria: "", emoji: "", combo: [] }],
+      titulo: "De outra pessoa",
+      desenho: "natal",
+      moeda: { codigo: "EUR" },
+    });
+    abrir("/precario?p=outro1");
+    await waitFor(() => expect(titulo()).toHaveValue("De outra pessoa"));
+    expect(screen.getByTestId("precario-ocasiao")).toHaveValue("");
+    await userEvent.selectOptions(screen.getByTestId("precario-ocasiao"), "natal");
+    expect(screen.getByTestId("precario-ocasiao")).toHaveValue("natal");
+  });
+
+  it("sem mexer, o título segue a língua e «Recomeçar» não pergunta", async () => {
+    abrir();
+    await screen.findByTestId("precario-preco-agua");
+    emIngles();
+    await userEvent.selectOptions(screen.getByTestId("lingua"), "en");
+    await waitFor(() => expect(titulo()).toHaveValue("Village fete"));
+    await userEvent.click(screen.getByTestId("precario-recomecar"));
+    expect(screen.queryByTestId("dialogo-texto")).toBeNull();
+  });
+
+  it("com um preço posto o título ainda segue a língua, mesmo noutra visita; um título escrito fica", async () => {
+    abrir();
+    await userEvent.type(await screen.findByTestId("precario-preco-agua"), "2");
+    cleanup();
+    emIngles();
+    abrir("/en/precario");
+    await waitFor(() => expect(titulo()).toHaveValue("Village fete"));
+    await userEvent.clear(titulo());
+    await userEvent.type(titulo(), "Mine");
+    await userEvent.selectOptions(screen.getByTestId("lingua"), "pt");
+    await screen.findByText("Gerador de preçários para festas");
+    expect(titulo()).toHaveValue("Mine");
+    expect(screen.getByTestId("precario-preco-agua")).toHaveValue("2");
+  });
+});
+
 describe("os combos", () => {
   it("junta 2 a 4 artigos de secções diferentes numa linha de «Menus e combos» e o pedido leva-os", async () => {
     abrir();
@@ -518,6 +609,40 @@ describe("os combos", () => {
       { titulo: "M", linhas: [linha(["agua", "bolo"])] },
     );
     expect(comOutro.linhas[0]?.combo).toEqual(["agua", "bolo"]);
+  });
+});
+
+describe("um combo com um artigo que a língua não oferece (#461)", () => {
+  /** Em inglês o bolo deixa de se poder escolher. */
+  const semBoloEmIngles = () =>
+    catalogoTraduzido((c) => {
+      for (const x of c.categorias) x.artigos = x.artigos.filter((a) => a.id !== "bolo");
+      c.fora = [{ id: "bolo", nome: "Bolo do país", emoji: "1f370", categoria: "doces" }];
+    });
+  const linha = () => screen.getByText("Água + Bolo do país");
+
+  it("ao mudar de língua mantém-se, com o nome do artigo", async () => {
+    abrir();
+    await userEvent.selectOptions(await screen.findByTestId("precario-combo-artigo-1"), "agua");
+    await userEvent.selectOptions(screen.getByTestId("precario-combo-artigo-2"), "bolo");
+    await userEvent.click(screen.getByTestId("precario-combo-juntar"));
+    semBoloEmIngles();
+    await userEvent.selectOptions(screen.getByTestId("lingua"), "en");
+    await waitFor(() => expect(linha()).toBeInTheDocument());
+    expect(screen.queryByText("Água + bolo")).toBeNull();
+  });
+
+  it("ao abrir uma ligação também se mantém", async () => {
+    servidor.partilhaEditor = true;
+    servidor.partilhados.set("outro1", {
+      linhas: [{ artigo: "", nome: "", preco: "3", categoria: "menus", emoji: "", combo: ["agua", "bolo"] }],
+      titulo: "Menus",
+      desenho: "natal",
+      moeda: { codigo: "EUR" },
+    });
+    semBoloEmIngles();
+    abrir("/en/precario?p=outro1");
+    await waitFor(() => expect(linha()).toBeInTheDocument());
   });
 });
 

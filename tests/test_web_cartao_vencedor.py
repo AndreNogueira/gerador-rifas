@@ -66,6 +66,24 @@ def test_sem_logica_nova_de_verificacao_o_qr_do_cartao_confirma_na_pagina_de_sem
     assert pagina.status_code == 200 and "Código válido" in pagina.text and "Festa da escola" in pagina.text
 
 
+def test_com_identificador_a_pagina_do_cartao_mostra_o(c, monkeypatch):
+    from core import qr
+    monkeypatch.setenv("VERIFICACAO_CHAVE", CHAVE)
+    enderecos = []
+    original = qr.url
+    monkeypatch.setattr(qr, "url", lambda *a: enderecos.append(original(*a)) or enderecos[-1])
+    r = c.post("/api/cartao-vencedor.pdf", json={**PEDIDO, "evento": "Festa da escola", "identificador": "k7qm-2xwp"})
+    assert r.status_code == 200
+    pagina = c.get(f"/V/{enderecos[-1].rsplit('/', 1)[1]}", headers={"Accept-Language": "pt"})
+    assert pagina.status_code == 200 and "K7QM-2XWP" in pagina.text and "Identificador da rifa" in pagina.text
+
+
+def test_um_identificador_mal_escrito_avisa(c, monkeypatch):
+    monkeypatch.setenv("VERIFICACAO_CHAVE", CHAVE)
+    r = c.post("/api/cartao-vencedor.pdf", json={**PEDIDO, "evento": "Festa", "identificador": "abc"}, headers={"X-Lingua": "pt"})
+    assert r.status_code == 422 and "8 caracteres" in r.json()["detail"]
+
+
 @pytest.mark.parametrize(("campo", "valor", "esperado"), [
     ("premio", "", "prize"),
     ("premio", "x" * 61, "prize"),
