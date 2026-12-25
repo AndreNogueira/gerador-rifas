@@ -111,3 +111,44 @@ test.describe("telemóvel", () => {
     });
   }
 });
+
+// #433: sem JavaScript o aviso tem de se ler (ficava texto escuro sobre a faixa escura do topo). Sem scripts não dá para usar o `medirContraste`,
+// por isso o aviso tem de ter fundo opaco e comparam-se as duas cores.
+for (const modo of ["light", "dark"] as const)
+  test(`sem JavaScript o aviso lê-se (${modo})`, async ({ browser }) => {
+    const contexto = await browser.newContext({ javaScriptEnabled: false, colorScheme: modo });
+    const page = await contexto.newPage();
+    await page.goto("/criar");
+    const [texto, fundo] = await page.locator("noscript p").evaluate((e) => {
+      const rgb = (c: string) => (c.match(/[\d.]+/g) ?? []).map(Number);
+      const s = getComputedStyle(e);
+      return [rgb(s.color), rgb(s.backgroundColor)];
+    });
+    expect(fundo?.[3] ?? 1, "o aviso tem fundo próprio").toBe(1);
+    const luz = (c: number[] = []) =>
+      c.slice(0, 3).reduce((soma, v, i) => {
+        const x = v / 255;
+        const linear = x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+        return soma + linear * ([0.2126, 0.7152, 0.0722][i] as number);
+      }, 0.05);
+    const [a, b] = [luz(texto), luz(fundo)];
+    expect(Math.max(a, b) / Math.min(a, b)).toBeGreaterThanOrEqual(4.5);
+    await contexto.close();
+  });
+
+// #433: o «€» não passa sozinho para a linha seguinte
+test.describe("calculadora a 390 px", () => {
+  test.use({ viewport: { width: 390, height: 844 } });
+
+  test("um valor grande da calculadora fica numa linha", async ({ page }) => {
+    await abrir(page, "/calculadora-de-rifa");
+    await page.getByTestId("calc-preco-bilhete").fill("9999999");
+    await page.getByTestId("calc-n-bilhetes").fill("100");
+    const valor = page.getByTestId("calc-receita-total");
+    await expect(valor).toContainText("00,00");
+    const linhas = await valor.evaluate(
+      (e) => e.getBoundingClientRect().height / Number.parseFloat(getComputedStyle(e).lineHeight),
+    );
+    expect(Math.round(linhas)).toBe(1);
+  });
+});

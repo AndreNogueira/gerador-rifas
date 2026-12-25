@@ -4,10 +4,12 @@ export const FOTO_LADO = 192;
 export const LOGO_LADO = 480;
 export const FUNDO_LADO = 2000;
 const TIPOS = ["image/png", "image/jpeg"];
-const MAX_ORIGINAL = 12 * 1024 * 1024;
+/** O maior ficheiro que o browser aceita para reduzir (o que as mensagens de erro das fotos e do logótipo dizem). */
+export const MAX_ORIGINAL_MB = 12;
 
 export async function prepararFoto(ficheiro: File, lado = FOTO_LADO): Promise<string> {
-  if (!TIPOS.includes(ficheiro.type) || ficheiro.size > MAX_ORIGINAL) throw new Error("tipo");
+  if (!TIPOS.includes(ficheiro.type) || ficheiro.size > MAX_ORIGINAL_MB * 1024 * 1024)
+    throw new Error("tipo");
   const bitmap = await createImageBitmap(ficheiro);
   try {
     const k = Math.min(1, lado / Math.max(bitmap.width, bitmap.height));

@@ -76,6 +76,9 @@ export function pesquisaDoSorteio(
   return `?${p.toString()}`;
 }
 
+/** O número de um campo; vazio não é 0 (`Number("")` é 0): é inválido, para o aviso aparecer. */
+const numeroDe = (v: string) => (v.trim() ? Number(v) : Number.NaN);
+
 /**
  * Sorteio verificável (M7): o resultado só depende dos números, de quantos se sorteiam, dos números saltados e do código público (a «semente» do algoritmo);
  * qualquer pessoa repete o sorteio com a ligação. O sorteio em si faz-se todo no browser, sem nada ir ao servidor; só o cartão do
@@ -100,11 +103,16 @@ export function Sorteio({ qr }: { qr: boolean }) {
   // todos saidos de uma so semente; sobre o mesmo lote (de/ate/x). Partilha o resto da pagina com o modo normal
   // (resultado, ler em voz alta, cartao do vencedor): so muda como `resultado` e calculado.
   const [modoPremios, setModoPremios] = useState(Boolean(inicial.current.premios));
-  const [sementesPremios, setSementesPremios] = useState<string[]>(inicial.current.premios ?? [""]);
+  // cada prémio tem o seu número: o código do drand pode chegar depois de se remover outro prémio
+  const [premios, setPremios] = useState(() =>
+    (inicial.current.premios ?? [""]).map((semente, id) => ({ id, semente })),
+  );
+  const proximoPremio = useRef(premios.length);
 
   // B11.4: o cartao do vencedor (premio + numero sorteado + QR opcional), pedido ao servidor so quando se carrega em descarregar
   const [premio, setPremio] = useState("");
   const [evento, setEvento] = useState("");
+  const [identificador, setIdentificador] = useState("");
   const [desenhoCartao, setDesenhoCartao] = useState<string>(DESENHOS[0].id);
   const [numeroEscolhido, setNumeroEscolhido] = useState<number | null>(null);
   const [erroCartao, setErroCartao] = useState("");
@@ -130,7 +138,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
     if (excluir === null) return setErro(t("err_saltar"));
     if (!campos.s.trim() || campos.s.trim().length > MAX_SEMENTE)
       return setErro(t("web_sorteio_erro_semente", { max: MAX_SEMENTE }));
-    const [de, ate, n] = [Number(campos.de), Number(campos.ate), Number(campos.n)];
+    const [de, ate, n] = [numeroDe(campos.de), numeroDe(campos.ate), numeroDe(campos.n)];
     const r = sortear(de, ate, n, campos.s, excluir);
     if (r === null)
       return setErro(
@@ -149,7 +157,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
     const lista = sementes.map((s) => s.trim());
     if (lista.length < 1 || lista.length > MAX_PREMIOS || lista.some((s) => !s || s.length > MAX_SEMENTE))
       return setErro(t("web_sorteio_premio_vazio", { max: MAX_PREMIOS }));
-    const r = sortearPremios(Number(de), Number(ate), lista, excluir);
+    const r = sortearPremios(numeroDe(de), numeroDe(ate), lista, excluir);
     if (r === null)
       return setErro(
         t("web_sorteio_erro_numeros", {
@@ -157,7 +165,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
           quantos: MAX_QUANTOS,
         }),
       );
-    mostrar(r, pesquisaDoSorteio(Number(de), Number(ate), excluir, lista));
+    mostrar(r, pesquisaDoSorteio(numeroDe(de), numeroDe(ate), excluir, lista));
   };
 
   // uma ligação partilhada com tudo preenchido repete logo o sorteio
@@ -168,14 +176,18 @@ export function Sorteio({ qr }: { qr: boolean }) {
     else if (i.de && i.ate && i.n && i.s) executar({ de: i.de, ate: i.ate, n: i.n, s: i.s, x: i.x ?? "" });
   }, []);
 
-  const mudarPremios = (nova: (lista: string[]) => string[]) => {
+  const mudarPremios = (nova: (lista: typeof premios) => typeof premios) => {
     limpar();
-    setSementesPremios(nova);
+    setPremios(nova);
   };
-  const mudarSementePremio = (i: number, v: string) =>
-    mudarPremios((lista) => lista.map((s, j) => (j === i ? v : s)));
-  const removerPremio = (i: number) => mudarPremios((lista) => lista.filter((_, j) => j !== i));
-  const acrescentarPremio = () => mudarPremios((lista) => [...lista, ""]);
+  /** Sem o prémio `id` na lista (removeu-se entretanto), não muda nada. */
+  const mudarSementePremio = (id: number, semente: string) =>
+    mudarPremios((lista) => lista.map((p) => (p.id === id ? { id, semente } : p)));
+  const removerPremio = (id: number) => mudarPremios((lista) => lista.filter((p) => p.id !== id));
+  const acrescentarPremio = () => {
+    const id = proximoPremio.current++;
+    mudarPremios((lista) => [...lista, { id, semente: "" }]);
+  };
   const mudarModo = (premios: boolean) => {
     limpar();
     setModoPremios(premios);
@@ -186,16 +198,16 @@ export function Sorteio({ qr }: { qr: boolean }) {
     setC((x) => ({ ...x, [k]: v }));
   };
 
-  /** Vai buscar o código ao drand para o campo único ou, com vários prémios, para o do prémio `i`. */
-  const usarDrand = async (i?: number) => {
+  /** Vai buscar o código ao drand para o campo único ou, com vários prémios, para o do prémio `id`. */
+  const usarDrand = async (id?: number) => {
     try {
       const r = await fetch("https://api.drand.sh/public/latest");
       const d = (await r.json()) as { round?: number; randomness?: string };
       if (!r.ok || typeof d.round !== "number" || typeof d.randomness !== "string")
         throw new Error("resposta inesperada");
       const codigo = `drand:${d.round}:${d.randomness}`;
-      if (i === undefined) mudar("s", codigo);
-      else mudarSementePremio(i, codigo);
+      if (id === undefined) mudar("s", codigo);
+      else mudarSementePremio(id, codigo);
     } catch {
       aviso(t("web_sorteio_drand_erro"), "aviso");
     }
@@ -235,6 +247,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
         numero: String(numeroEscolhido),
         desenho: desenhoCartao,
         evento,
+        identificador,
       });
       guardarBlob(blob, "cartao-vencedor.pdf");
     } catch (x) {
@@ -243,11 +256,11 @@ export function Sorteio({ qr }: { qr: boolean }) {
   };
 
   // o caminho principal para o código do sorteio: em destaque enquanto o campo está vazio; escrevê-lo à mão fica como alternativa (#375)
-  const botaoDrand = (codigo: string, i?: number) => (
+  const botaoDrand = (codigo: string, i?: number, id?: number) => (
     <button
       type="button"
       className={codigo.trim() ? "secundario" : undefined}
-      onClick={() => void usarDrand(i)}
+      onClick={() => void usarDrand(id)}
       aria-label={
         i === undefined
           ? undefined
@@ -323,26 +336,25 @@ export function Sorteio({ qr }: { qr: boolean }) {
         </p>
         {modoPremios ? (
           <div className="premios-independentes">
-            {sementesPremios.map((semente, i) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: a posição é o que identifica cada prémio
-              <div className="linha" key={i}>
+            {premios.map(({ id, semente }, i) => (
+              <div className="linha" key={id}>
                 <label>
                   {t("web_sorteio_premio_semente", { n: i + 1 })}
                   <input
                     value={semente}
-                    onChange={(e) => mudarSementePremio(i, e.target.value)}
+                    onChange={(e) => mudarSementePremio(id, e.target.value)}
                     maxLength={MAX_SEMENTE}
                     autoComplete="off"
                     aria-describedby="dica-semente"
                     data-testid={`sorteio-premio-${i}-semente`}
                   />
                 </label>
-                {botaoDrand(semente, i)}
-                {sementesPremios.length > 1 && (
+                {botaoDrand(semente, i, id)}
+                {premios.length > 1 && (
                   <button
                     type="button"
                     className="secundario"
-                    onClick={() => removerPremio(i)}
+                    onClick={() => removerPremio(id)}
                     data-testid={`sorteio-premio-${i}-remover`}
                   >
                     {t("web_calendario_remover")}
@@ -351,7 +363,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
               </div>
             ))}
             <div className="botoes">
-              {sementesPremios.length < MAX_PREMIOS && (
+              {premios.length < MAX_PREMIOS && (
                 <button
                   type="button"
                   className="secundario"
@@ -363,7 +375,14 @@ export function Sorteio({ qr }: { qr: boolean }) {
               )}
               <button
                 type="button"
-                onClick={() => executarPremios(c.de, c.ate, c.x, sementesPremios)}
+                onClick={() =>
+                  executarPremios(
+                    c.de,
+                    c.ate,
+                    c.x,
+                    premios.map((p) => p.semente),
+                  )
+                }
                 data-testid="sorteio-sortear"
               >
                 {t("web_sorteio_sortear")}
@@ -477,6 +496,20 @@ export function Sorteio({ qr }: { qr: boolean }) {
                   </label>
                 )}
                 {qr && <p className="suave dica">{t("web_cartao_evento_dica")}</p>}
+                {qr && (
+                  <label>
+                    {t("web_qr_id")}
+                    <input
+                      value={identificador}
+                      onChange={(e) => setIdentificador(e.target.value)}
+                      maxLength={20}
+                      autoComplete="off"
+                      autoCapitalize="characters"
+                      spellCheck={false}
+                      data-testid="cartao-identificador"
+                    />
+                  </label>
+                )}
                 <SeletorDesenho
                   opcoes={DESENHOS}
                   valor={desenhoCartao}

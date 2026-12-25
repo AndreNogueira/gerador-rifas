@@ -260,8 +260,8 @@ def _reduzida(bruto: bytes, lado: int, maximo: int, chave: str, pixeis: int = ma
 
 
 def foto_de_bytes(bruto: bytes, pixeis: int = marca.MAX_PIXEIS) -> bytes:
-    """A foto de um artigo pronta para o PDF (`FOTO_LADO` px). `err_editor_imagem` se não presta."""
-    return _reduzida(bruto, FOTO_LADO, MAX_FOTO_BYTES, "err_editor_imagem", pixeis)
+    """A foto de um artigo pronta para o PDF (`FOTO_LADO` px). `err_foto` se não presta."""
+    return _reduzida(bruto, FOTO_LADO, MAX_FOTO_BYTES, "err_foto", pixeis, mb=MAX_FOTO_BYTES // 1_000_000)
 
 
 def logo_de_bytes(bruto: bytes, pixeis: int = marca.MAX_PIXEIS) -> bytes:
@@ -284,7 +284,7 @@ def _de_dados(dados, ler, maximo: int, chave: str, **params) -> bytes:
 
 def foto_de_dados(dados) -> bytes:
     """A foto de um `data:image/png|jpeg;base64,…` (o que o browser envia, já reduzido): ver `foto_de_bytes`."""
-    return _de_dados(dados, foto_de_bytes, MAX_FOTO_BYTES, "err_editor_imagem")
+    return _de_dados(dados, foto_de_bytes, MAX_FOTO_BYTES, "err_foto", mb=MAX_FOTO_BYTES // 1_000_000)
 
 
 def logo_de_dados(dados) -> bytes:
