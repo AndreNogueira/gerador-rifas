@@ -13,6 +13,7 @@ import { Icone } from "./icones";
 import { MensagemComprador } from "./MensagemComprador";
 import { MeusGuardados } from "./MeusGuardados";
 import { Partilhar } from "./Partilhar";
+import { useTentarDeNovo } from "./rede";
 import { useResultado } from "./resultado";
 import { enderecoPublico, galeriaNoEndereco, Ligacao, navegar, useLocalizacao } from "./rota";
 import { aCorrer, chaveDaPrevia, useSessao } from "./sessao";
@@ -74,7 +75,9 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
   const livre = !!sessao?.pronto && !a_gerar && ocupado === null;
   const chaveCampos = chaveDaPrevia(campos);
   const precisa = !!sessao && (sessao.previa === null || chaveCampos !== previaDe); // o que se vê já não é o que se pede
+  const [vez] = useTentarDeNovo(s.erroPreviaPassageiro);
   const tentativa = JSON.stringify([
+    vez,
     chaveCampos,
     sessao?.sessao,
     sessao?.template,
@@ -88,7 +91,7 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
   useEffect(() => {
     if (!livre || !precisa || ultimaTentativa.current === tentativa) return;
     const espera = setTimeout(() => {
-      ultimaTentativa.current = tentativa; // se falhar, não se repete até algo mudar
+      ultimaTentativa.current = tentativa; // se falhar, não se repete até algo mudar (ou, numa falha passageira, até `vez`)
       void pedirPrevia(campos, true);
     }, ESPERA_PREVIA_MS);
     return () => clearTimeout(espera);
@@ -134,7 +137,6 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
             />
             <Acoes
               campos={campos}
-              calculo={calculo}
               repor={repor}
               donativoUrl={donativoUrl}
               verPrevia={verPrevia}
@@ -190,7 +192,6 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
 
 function Acoes({
   campos,
-  calculo,
   repor,
   donativoUrl,
   verPrevia,
@@ -200,7 +201,6 @@ function Acoes({
   aoLimpar,
 }: {
   campos: Campos;
-  calculo: Calculo | null;
   repor: Formulario["repor"];
   donativoUrl: string;
   verPrevia: () => Promise<void>;
@@ -247,7 +247,7 @@ function Acoes({
   const gerar = async () => {
     if (!campos.nome.trim()) return aoFaltarNome(); // o servidor também o verifica
     tocou();
-    if (await s.pedirGerar(campos, calculo?.confirmar ?? "")) setPedi(true);
+    if (await s.pedirGerar(campos)) setPedi(true);
   };
   // foi esta pessoa que carregou em «Gerar PDFs» (e não uma geração que já vinha a correr): mostra-se-lhe o andamento e, no fim, os ficheiros
   const [pedi, setPedi] = useState(false);

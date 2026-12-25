@@ -1,10 +1,12 @@
 """A app Windows 2.4: a lógica das funcionalidades «Extras» (exportar a lista, sorteio, logótipo, pré-visualização com séries, visual por
 época) está em `core` e testa-se aqui sem janelas. A ligação à interface (menus, diálogos) tem o seu teste em app/testes/teste_extras.py
 (precisa de ecrã). Nunca importar app.py: puxa o Tkinter."""
+import ast
 import io
 from dataclasses import replace
 from datetime import date
 from pathlib import Path
+from unittest.mock import Mock
 
 import pytest
 from PIL import Image
@@ -138,6 +140,20 @@ def test_previa_png_com_logotipo(prep_galeria, tmp_path):
     sem = pedido.previa_png(prep_galeria, _tr(fim=5), dpi=80)
     com = pedido.previa_png(prep_galeria, _tr(fim=5, marca=marca.ler_ficheiro(_png(tmp_path, (200, 100)), "sd", 30)), dpi=80)
     assert _png_cor(com, (30, 140, 90), 20) > _png_cor(sem, (30, 140, 90), 20) + 100         # o logotipo (verde) aparece na rifa
+
+
+def test_o_titulo_da_previa_na_app_diz_os_numeros_da_folha():
+    """`App._ev_previa` tirado de app.py sem o importar (puxa o Tkinter) e corrido com uma janela a fingir."""
+    ficheiro = Path(__file__).resolve().parent.parent / "app" / "app.py"
+    if not ficheiro.is_file():
+        pytest.skip("sem a pasta app/")
+    metodo = next(n for n in ast.walk(ast.parse(ficheiro.read_text(encoding="utf-8"))) if isinstance(n, ast.FunctionDef) and n.name == "_ev_previa")
+    ambiente = {"core": core, "io": io, "Image": Image}
+    exec(compile(ast.Module([metodo], []), str(ficheiro), "exec"), ambiente)  # noqa: S102
+    janela, png = Mock(), io.BytesIO()
+    Image.new("RGB", (2, 2)).save(png, "PNG")
+    ambiente["_ev_previa"](janela, png.getvalue(), _tr(fim=500, digitos=4, saltar=((1, 100),), prefixos=("A-",)), 5)
+    assert janela._mostrar_pil.call_args.args[1] == ("previa_titulo_n", {"de": "A-0101", "ate": "A-0105"})
 
 
 # ------------------------------------------------------------------ visual por época (F1) e contraste das paletas (M10)

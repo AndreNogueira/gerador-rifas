@@ -178,12 +178,16 @@ export interface Formulario {
 const chaveDoTemplate = (s: Sessao | null): string =>
   s?.info ? `${s.template.nome}|${s.info.primeiro}|${s.info.n_campos}` : "";
 
-export function useFormulario(sessao: Sessao | null, ativo: boolean): Formulario {
+export function useFormulario(
+  sessao: Sessao | null,
+  ativo: boolean,
+  aoFalhar: (e: unknown, sid: string) => void,
+): Formulario {
   const { lingua } = useI18n();
   const [daLigacao] = useState(daLigacaoDeArranque);
   const [campos, setCampos] = useState<Campos>(() => ({ ...PADRAO, ...lembrados(), ...daLigacao }));
   const [calculo, setCalculo] = useState<Calculo | null>(null);
-  const visto = useRef("");
+  const visto = useRef(""); // só se esquece em «Limpar tudo»: se a sessão se perder, o mesmo template volta sem trocar o que se escreveu (issue #443)
   const porRepor = useRef(Object.keys(daLigacao).length === 0); // uma ligação partilhada ganha ao que este separador tinha
   const aEspera = useRef<Partial<Campos>>({}); // de um guardado sem template: os algarismos e a folha para o que se carregar a seguir
   const mexidos = useRef<Partial<Campos>>({}); // o que a pessoa escreveu antes de a sessão chegar: não se lhe troca
@@ -212,21 +216,17 @@ export function useFormulario(sessao: Sessao | null, ativo: boolean): Formulario
   useEffect(() => {
     if (!id) return;
     try {
-      const d: CamposDaSessao = { sessao: id, template: chaveTemplate, campos };
+      const d: CamposDaSessao = { sessao: id, template: visto.current, campos };
       sessionStorage.setItem(CHAVE_DA_SESSAO, JSON.stringify(d));
     } catch {
       /* sem armazenamento */
     }
-  }, [id, chaveTemplate, campos]);
+  }, [id, campos]);
 
   // Template novo: os algarismos passam a ser os do desenho (0001 -> 4) e a folha volta ao máximo.
   const digitos = sessao?.info?.digitos;
   useEffect(() => {
-    if (!chaveTemplate) {
-      visto.current = "";
-      return;
-    }
-    if (chaveTemplate !== visto.current) {
+    if (chaveTemplate && chaveTemplate !== visto.current) {
       visto.current = chaveTemplate;
       const guardados = aEspera.current;
       aEspera.current = {};
@@ -245,15 +245,13 @@ export function useFormulario(sessao: Sessao | null, ativo: boolean): Formulario
       api
         .calcular(id, campos, controlo.signal)
         .then(setCalculo)
-        .catch(() => {
-          /* um cálculo perdido não é um erro: o seguinte corrige */
-        });
+        .catch((e) => aoFalhar(e, id)); // um cálculo perdido não é um erro (o seguinte corrige), mas a sessão pode já não existir
     }, 250);
     return () => {
       clearTimeout(espera);
       controlo.abort();
     };
-  }, [id, campos, gatilho, ativo]);
+  }, [id, campos, gatilho, ativo, aoFalhar]);
 
   const mudar = useCallback((campo: keyof Campos, valor: string) => {
     if (porRepor.current) mexidos.current = { ...mexidos.current, [campo]: valor };
@@ -275,6 +273,7 @@ export function useFormulario(sessao: Sessao | null, ativo: boolean): Formulario
   const reiniciar = useCallback(() => {
     porRepor.current = false;
     aEspera.current = {};
+    visto.current = "";
     setCampos({ ...PADRAO });
   }, []);
   return { campos, calculo, mudar, repor, reiniciar };

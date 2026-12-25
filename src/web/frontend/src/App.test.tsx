@@ -318,7 +318,9 @@ describe("quanto se angaria se tudo for vendido (#369)", () => {
     abrir();
     await waitFor(() => expect(t("upload-template")).toBeInTheDocument());
     await carregarTemplateEAlgarismos();
-    await waitFor(() => expect(t("titulo-visor")).toHaveTextContent("números 1 a 5"), { timeout: 5000 });
+    await waitFor(() => expect(t("titulo-visor")).toHaveTextContent("números 0001 a 0005"), {
+      timeout: 5000,
+    });
     expect(t("preco")).toHaveAttribute("placeholder", "1,50 €");
     expect(t("receita")).toBeEmptyDOMElement();
     expect(screen.queryByTestId("ligacao-calculadora")).not.toBeInTheDocument();
@@ -393,7 +395,9 @@ describe("pré-visualizar e gerar", () => {
     abrir();
     await waitFor(() => expect(t("upload-template")).toBeInTheDocument());
     await carregarTemplateEAlgarismos();
-    await waitFor(() => expect(t("titulo-visor")).toHaveTextContent("números 1 a 5"), { timeout: 5000 });
+    await waitFor(() => expect(t("titulo-visor")).toHaveTextContent("números 0001 a 0005"), {
+      timeout: 5000,
+    });
     expect(deslizou).not.toHaveBeenCalled();
     await userEvent.click(t("previa"));
     await waitFor(() => expect(deslizou).toHaveBeenCalledTimes(1));
@@ -408,7 +412,7 @@ describe("pré-visualizar e gerar", () => {
     await waitFor(() => expect(t("upload-template")).toBeInTheDocument());
     await carregarTemplateEAlgarismos();
     await userEvent.click(t("previa"));
-    await waitFor(() => expect(t("titulo-visor")).toHaveTextContent("números 1 a 5"));
+    await waitFor(() => expect(t("titulo-visor")).toHaveTextContent("números 0001 a 0005"));
     expect(t("visor").getAttribute("src")).toContain("/previa.pdf?n=1");
     expect(servidor.chamadas("POST", /previa$/)[0]?.corpo).toMatchObject({
       inicio: "1",

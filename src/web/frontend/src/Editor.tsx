@@ -46,7 +46,7 @@ function lerDoBrowser(): Desenho | null {
 
 const assinatura = (d: Desenho) => JSON.stringify(paraEnviar(d));
 
-/** A caixa (em pt) de um elemento, para o contorno de seleção: a do browser (`getBBox`) para texto, a geométrica para o resto. */
+/** A caixa (em pt) de um elemento, para o contorno de seleção: a do browser (`getBBox` do <g>, que já conta com a rotação do texto) para texto, a geométrica para o resto. */
 function caixa(e: Elemento, no: SVGGraphicsElement | null) {
   if (e.tipo === "retangulo" || e.tipo === "linha" || e.tipo === "imagem") {
     return {
@@ -230,8 +230,11 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
     anterior.largar();
   };
 
+  const imagensCheias = d.elementos.filter((e) => e.tipo === "imagem").length >= LIMITES.imagens;
+  const podeDuplicar =
+    !!atual && d.elementos.length < LIMITES.elementos && !(atual.tipo === "imagem" && imagensCheias);
   const duplicar = () => {
-    if (!atual || d.elementos.length >= LIMITES.elementos) return;
+    if (!atual || !podeDuplicar) return;
     const copia: Elemento = { ...atual, id: novoId(), x: atual.x + 10, y: atual.y + 10 };
     setD((x) => ({ ...x, elementos: [...x.elementos, copia] }));
     setSel(copia.id);
@@ -249,8 +252,7 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
     });
   };
   const juntarImagem = async (f: File | undefined) => {
-    if (!f) return;
-    if (d.elementos.filter((e) => e.tipo === "imagem").length >= LIMITES.imagens) return;
+    if (!f || imagensCheias) return;
     try {
       const im = await prepararImagem(f);
       const e: Elemento = {
@@ -431,11 +433,6 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
     );
   };
 
-  // com a caixa do <text> rodada, o getBBox já vem na unidade do elemento: para o contorno basta desenhá-la com a mesma rotação
-  const rotacaoSel =
-    atual?.rot && (atual.tipo === "texto" || atual.tipo === "numero")
-      ? `rotate(-${atual.rot} ${atual.x} ${atual.y})`
-      : undefined;
   const usarOk = semProblemas(p) && s.ocupado === null;
 
   return (
@@ -461,7 +458,7 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
             type="button"
             className="secundario"
             onClick={() => ficheiro.current?.click()}
-            disabled={d.elementos.filter((e) => e.tipo === "imagem").length >= LIMITES.imagens}
+            disabled={imagensCheias}
             data-testid="add-imagem"
           >
             + {t("web_editor_imagem")}
@@ -511,7 +508,7 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
           <button
             type="button"
             className="secundario"
-            disabled={!atual}
+            disabled={!podeDuplicar}
             onClick={duplicar}
             data-testid="editor-duplicar"
           >
@@ -590,11 +587,6 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
                     y={selecionado.y - 2}
                     width={selecionado.w + 4}
                     height={selecionado.h + 4}
-                    transform={
-                      atual.tipo === "retangulo" || atual.tipo === "linha" || atual.tipo === "imagem"
-                        ? undefined
-                        : rotacaoSel
-                    }
                   />
                 </g>
               )}
