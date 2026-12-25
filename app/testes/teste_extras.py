@@ -515,6 +515,42 @@ ok(not ed.winfo_exists(), "a janela do editor fecha")
 a._limpar_tudo()
 pump(0.3)
 
+# --- mudar o tema, a língua ou o modo não fecha as janelas de edição nem perde o que lá está; o Esc não as fecha e o X pergunta (#446)
+perguntas: list = []
+messagebox.askyesno = lambda *a, **k: perguntas.append(str(a[1])) or False
+edicao = {"precario": extras.Precario, "cartaz": extras.Cartaz, "calendario": extras.Calendario, "editor": extras.EditorTemplates}
+for nome, cls in edicao.items():
+    a._abrir_extra(nome, cls)
+pump(1.0)
+a.w_extras["precario"].v_meu.set("Bolo da avó"); a.w_extras["precario"]._juntar()
+a.w_extras["cartaz"].v_titulo.set("Arraial")
+a.w_extras["calendario"]._mais_atividade()
+a.w_extras["editor"].acrescentar("texto")
+pump(1.5)
+antes = {n: a.w_extras[n].estado() for n in edicao}
+a._mudar_lingua("English"); pump(0.4)
+a._definir_tema("dark"); pump(0.4)
+a._definir_visual("natal"); pump(1.0)
+ok(all(a.w_extras[n].winfo_exists() and a.w_extras[n].estado() == antes[n] for n in edicao), "mudar a língua, o modo e o visual não fecha as janelas de edição nem perde nada")
+for n in edicao:
+    a.w_extras[n].lift()
+    foto(a.w_extras[n], f"escuro_{n}.png")
+    a.w_extras[n].focus_force()
+    a.w_extras[n].event_generate("<Escape>")
+pump(0.3)
+ok(all(a.w_extras[n].winfo_exists() for n in edicao) and not perguntas, "o Esc não fecha as janelas de edição")
+a._fechar()
+ok(a.winfo_exists() and len(perguntas) == 1, "sair da app com janelas alteradas pergunta, e «Não» fica")
+for n in edicao:
+    a.w_extras[n].fechar()
+ok(all(a.w_extras[n].winfo_exists() for n in edicao) and len(perguntas) == 5, "o X de cada janela alterada pergunta, e «Não» fica")
+messagebox.askyesno = lambda *a, **k: True
+for n in edicao:
+    a.w_extras[n].fechar()
+ok(not any(a.w_extras[n].winfo_exists() for n in edicao), "com «Sim» fecham")
+a._definir_visual("auto"); a._definir_tema("light"); a._mudar_lingua(i18n.LINGUAS["pt"])
+pump(0.3)
+
 # --- as 22 linguas: os menus e as janelas abrem sem faltar texto
 for lg in i18n.LINGUAS:
     a._mudar_lingua(i18n.LINGUAS[lg])

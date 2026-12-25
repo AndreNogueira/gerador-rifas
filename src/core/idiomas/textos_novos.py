@@ -82,6 +82,26 @@ CHAVES: dict[str, dict[str, str]] = {
         "pl": "Zamknij", "sv": "Stäng", "cs": "Zavřít", "ro": "Închide", "el": "Κλείσιμο", "ru": "Закрыть", "tr": "Kapat",
         "zh": "关闭", "ja": "閉じる", "ko": "닫기", "hi": "बंद करें",
     },
+    "win_fechar_alterada": {
+        "pt": "«{nome}» tem alterações. Se fechar a janela, perdem-se. Fechar mesmo assim?",
+        "en": "“{nome}” has changes. If you close the window, they will be lost. Close anyway?",
+        "es": "«{nome}» tiene cambios. Si cierra la ventana, se perderán. ¿Cerrar de todos modos?",
+        "fr": "« {nome} » contient des modifications. Si vous fermez la fenêtre, elles seront perdues. Fermer quand même ?",
+        "de": "„{nome}“ enthält Änderungen. Wenn Sie das Fenster schließen, gehen sie verloren. Trotzdem schließen?",
+        "it": "«{nome}» contiene modifiche. Se chiude la finestra, andranno perse. Chiudere comunque?",
+        "nl": "‘{nome}’ bevat wijzigingen. Als u het venster sluit, gaan ze verloren. Toch sluiten?",
+        "pl": "Okno „{nome}” zawiera zmiany. Po zamknięciu zostaną utracone. Zamknąć mimo to?",
+        "sv": "”{nome}” har ändringar. Om du stänger fönstret går de förlorade. Vill du stänga ändå?",
+        "cs": "Okno „{nome}“ obsahuje změny. Když ho zavřete, přijdete o ně. Přesto zavřít?",
+        "ro": "„{nome}” conține modificări. Dacă închideți fereastra, se pierd. Închideți oricum?",
+        "el": "Το παράθυρο «{nome}» έχει αλλαγές. Αν το κλείσετε, θα χαθούν. Να κλείσει ούτως ή άλλως;",
+        "ru": "В окне «{nome}» есть изменения. Если закрыть его, они будут потеряны. Всё равно закрыть?",
+        "tr": "“{nome}” penceresinde değişiklikler var. Pencereyi kapatırsanız kaybolurlar. Yine de kapatılsın mı?",
+        "zh": "“{nome}”有更改。关闭窗口后这些更改会丢失。仍要关闭吗？",
+        "ja": "「{nome}」には変更があります。ウィンドウを閉じると失われます。それでも閉じますか？",
+        "ko": "‘{nome}’ 창에 변경한 내용이 있습니다. 창을 닫으면 사라집니다. 그래도 닫을까요?",
+        "hi": "“{nome}” में बदलाव हैं। विंडो बंद करने पर वे खो जाएँगे। फिर भी बंद करें?",
+    },
 }
 
 

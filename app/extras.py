@@ -30,11 +30,15 @@ CANTOS = (("se", "↖"), ("sd", "↗"), ("ie", "↙"), ("id", "↘"))
 
 
 class Janela(ctk.CTkToplevel):
-    """Base: janela filha da principal, no mesmo estilo, que fecha com Esc."""
+    """Base: janela filha da principal, no mesmo estilo, que fecha com Esc. As de edição (`EDICAO`) não: o que lá se faz não está em mais lado
+    nenhum, por isso dizem em `estado()` o que têm e, se mudou desde `marcar_guardada()`, perguntam antes de fechar (#446)."""
+
+    EDICAO = False
 
     def __init__(self, app, titulo: str, largura: int, altura: int):
         super().__init__(app)
         self.app = app
+        self._guardado = None
         self.title(titulo)
         self.geometry(f"{largura}x{altura}")
         self.minsize(largura - 80, min(altura, 420))
@@ -42,8 +46,33 @@ class Janela(ctk.CTkToplevel):
         ico = BASE / "assets" / "icon.ico"
         if ico.exists():
             self.after(250, lambda: self._icone(ico))
-        self.bind("<Escape>", lambda e=None: self.destroy())
+        if not self.EDICAO:
+            self.bind("<Escape>", lambda e=None: self.destroy())
+        self.protocol("WM_DELETE_WINDOW", self.fechar)
         self.after(120, self.focus_force)
+
+    def estado(self):
+        """O que a pessoa fez nesta janela, numa forma que se compara com `==` (só as de edição)."""
+        return None
+
+    def marcar_guardada(self) -> None:
+        self._guardado = self.estado()
+
+    def pode_fechar(self) -> bool:
+        """True se não há nada a perder, ou se a pessoa diz que sim."""
+        if self.estado() == self._guardado:
+            return True
+        self.deiconify()
+        self.lift()
+        return messagebox.askyesno(t("app_nome"), t("win_fechar_alterada", nome=self.title()), parent=self, icon="warning", default="no")
+
+    def fechar(self) -> None:
+        """O X da janela."""
+        if self.pode_fechar():
+            self.destroy()
+
+    def mudou_o_tema(self) -> None:
+        """A janela principal refez-se com outro modo ou visual; esta fica como está (os widgets do CustomTkinter seguem o claro/escuro sozinhos)."""
 
     def _icone(self, ico: Path) -> None:
         try:
@@ -367,6 +396,7 @@ class EditorTemplates(Janela):
     janelas); o que se vê é o PDF a sério (letra Vera) desenhado no worker da app e mostrado como imagem, e por cima desenham-se só a seleção e a pega.
     Arrastar mostra uma caixa tracejada e a imagem refaz-se ao largar."""
 
+    EDICAO = True
     MARGEM = 10
 
     def __init__(self, app):
@@ -414,7 +444,15 @@ class EditorTemplates(Janela):
             self.bind(seq, lambda e, f=f: None if isinstance(self.focus_get(), tk.Entry) else f())
         self._inspetor()
         self._estado_botoes()
+        self.marcar_guardada()
         self.after(60, self._ajustar)
+
+    def estado(self) -> dict:
+        return self.m.para_dict()
+
+    def mudou_o_tema(self) -> None:
+        self.tela.configure(bg=self._cor("visor"))
+        self._pintar_selecao()
 
     def _cor(self, chave: str) -> str:
         """Uma cor da paleta para o `tk.Canvas`, que (ao contrário dos widgets do CustomTkinter) não aceita o par «claro escuro»."""
@@ -770,6 +808,8 @@ class Precario(Janela):
     moeda (a do país da língua ou uma inventada) e aspeto, com a pré-visualização desenhada no worker da app (o PDFium só corre lá; chega por `App._ev_precario`) e «Guardar PDF»,
     «Guardar imagem» e o ficheiro `.precario` (só os campos). Diferença para o site: a moeda escolhe-se numa lista de moedas (o Tk não tem os nomes dos países)."""
 
+    EDICAO = True
+
     def __init__(self, app):
         super().__init__(app, t("web_precario"), 1120, 760)
         self.lingua = i18n.atual()
@@ -924,7 +964,16 @@ class Precario(Janela):
         inicial = self.sugerida or (self.ocasioes[0] if self.ocasioes else None)
         if inicial is not None:
             self._escolher_ocasiao(self._nome_ocasiao(inicial))
+        self.marcar_guardada()
         self._agendar(0)
+
+    def estado(self) -> tuple:
+        def preco(precos, ln):
+            return precos[ln["chave"]].get() if ln["chave"] in precos else ""
+        campos = (self.v_titulo, self.v_subtitulo, self.v_rodape, self.v_desenho, self.v_formato, self.v_orientacao, self.v_colunas, self.v_imagens, self.v_moeda,
+                  self.v_inventada, self.v_inv_nome, self.v_inv_antes, self.v_inv_casas, self.v_tamanhos, self.v_rotulo1, self.v_rotulo2, self.v_logo_lugar)
+        linhas = [{**ln, "chave": "", "preco": preco(self.v_preco, ln), "preco2": preco(self.v_preco2, ln), "foto": self.fotos.get(ln["chave"], b"")} for ln in self.linhas]
+        return [v.get() for v in campos], linhas, list(self.cores), self.logo
 
     # -- widgets
     def _menu(self, pai, valores, comando, variavel=None, largura=None) -> ctk.CTkOptionMenu:
@@ -1203,7 +1252,7 @@ class Precario(Janela):
         return precario.Precario(linhas=tuple(linhas), titulo=self.v_titulo.get().strip()[:precario.MAX_TITULO], subtitulo=self.v_subtitulo.get().strip()[:precario.MAX_SUBTITULO],
                                  rodape=self.v_rodape.get().strip()[:precario.MAX_RODAPE], desenho=self.v_desenho.get() or "quermesse", formato=formato,
                                  orientacao=orientacao, colunas=colunas, imagens=self.v_imagens.get(), moeda=m, lingua=self.lingua,
-                                 tamanhos=self.v_tamanhos.get(), rotulos=(self.v_rotulo1.get().strip() or t("web_precario_tamanho_1"), self.v_rotulo2.get().strip() or t("web_precario_tamanho_2")),
+                                 tamanhos=self.v_tamanhos.get(), rotulos=(self.v_rotulo1.get().strip() or i18n.traduzir("web_precario_tamanho_1", self.lingua), self.v_rotulo2.get().strip() or i18n.traduzir("web_precario_tamanho_2", self.lingua)),
                                  cores=tuple(self.cores), logo=self.logo, logo_lugar=next((k for k, v in self._logo_lugares.items() if v == self.v_logo_lugar.get()), "esquerda"))
 
     def _agendar(self, atraso: int = 350) -> None:
@@ -1307,7 +1356,10 @@ class Precario(Janela):
         return self._guardar(t("win_precario_imagem"), ".png", "PNG", lambda p: core.png_de_pagina(_com_lingua(p.lingua, precario.criar_pdf, p), 150), destino)
 
     def _guardar_ficheiro(self, destino: str | None = None) -> Path | None:
-        return self._guardar(t("win_precario_guardar"), precario.EXTENSAO, "Preçário", precario.para_bytes, destino)
+        f = self._guardar(t("win_precario_guardar"), precario.EXTENSAO, "Preçário", precario.para_bytes, destino)
+        if f is not None:
+            self.marcar_guardada()
+        return f
 
     def _abrir_ficheiro(self, ficheiro: str | None = None) -> bool:
         """Pergunta que preçário abrir (ou recebe o `ficheiro`, nos testes) e repõe a janela. False se desistiu ou o ficheiro não serve."""
@@ -1378,6 +1430,7 @@ class Precario(Janela):
         finally:
             self._a_aplicar = False
         self._precos()
+        self.marcar_guardada()
 
 
 # ------------------------------------------------------------------ etiquetas de levantamento do preçário
@@ -1765,6 +1818,8 @@ class Calendario(Janela):
     local. A pré-visualização desenha-se no worker da app (o PDFium só corre lá) e chega por `App._ev_calendario`; «Guardar PDF» grava o calendário
     inteiro. Começa pelo exemplo do `core` (o mesmo do site)."""
 
+    EDICAO = True
+
     def __init__(self, app):
         super().__init__(app, t("web_calendario_titulo"), 1120, 760)
         self.lingua = i18n.atual()
@@ -1822,6 +1877,10 @@ class Calendario(Janela):
         for v in (self.v_titulo, self.v_subtitulo, self.v_rodape, self.v_desenho, self.v_disposicao, self.v_formato, self.v_orientacao):
             v.trace_add("write", lambda *_: self._agendar())
         self.aplicar(calendario_atividades.exemplo(self.lingua))
+        self.marcar_guardada()
+
+    def estado(self) -> dict:
+        return self.dicionario()
 
     def _menu(self, pai, valores, variavel, largura=None) -> ctk.CTkOptionMenu:
         kw = {"width": largura} if largura else {}
@@ -2161,6 +2220,8 @@ class Cartaz(Janela):
     app (o PDFium só corre lá) e chega por `App._ev_cartaz`; «Guardar PDF»/«Guardar imagem» gravam o cartaz inteiro, e o ficheiro `.cartaz` guarda só
     os campos (nunca o logótipo nem o fundo). Começa pelo exemplo do `core` (o mesmo do site)."""
 
+    EDICAO = True
+
     def __init__(self, app):
         super().__init__(app, t("web_cartaz_titulo"), 1120, 760)
         self.lingua = i18n.atual()
@@ -2423,6 +2484,12 @@ class Cartaz(Janela):
         finally:
             self._a_aplicar = False
         self._montar()
+        self.marcar_guardada()
+
+    def estado(self) -> tuple:
+        campos = (self.v_titulo, self.v_subtitulo, self.v_data_hora, self.v_local, self.v_desenho, self.v_formato, self.v_logo_lugar, self.v_link, self.v_link_legenda)
+        return ([v.get() for v in campos], [(i["hora"].get(), i["atividade"].get()) for i in self.programa], [v.get() for v in self.linhas],
+                list(self.cores), self.logo, self.fundo)
 
     def _var_linha(self, valor: str) -> tk.StringVar:
         v = tk.StringVar(value=valor)
@@ -2499,7 +2566,10 @@ class Cartaz(Janela):
         return self._guardar(t("win_precario_imagem"), ".png", "PNG", lambda c: core.png_de_pagina(_com_lingua(self.lingua, cartaz.criar_pdf, c), 150), destino)
 
     def _guardar_ficheiro(self, destino: str | None = None) -> Path | None:
-        return self._guardar(t("win_cartaz_guardar"), cartaz.EXTENSAO, "Cartaz", cartaz.para_bytes, destino)
+        f = self._guardar(t("win_cartaz_guardar"), cartaz.EXTENSAO, "Cartaz", cartaz.para_bytes, destino)
+        if f is not None:
+            self.marcar_guardada()
+        return f
 
     def _abrir_ficheiro(self, ficheiro: str | None = None) -> bool:
         """Pergunta que cartaz abrir (ou recebe o `ficheiro`, nos testes) e repõe a janela. False se desistiu ou o ficheiro não serve."""

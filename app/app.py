@@ -757,7 +757,10 @@ class App(ctk.CTk):
         topico = self.tut.indice if (self.tut is not None and self.tut.winfo_exists()) else None
         self._estado_visor = self.visor.estado()
         for w in self.winfo_children():
-            w.destroy()
+            if isinstance(w, extras.Janela):           # as janelas «Extras» ficam: o que la se escreveu nao esta em mais lado nenhum (#446)
+                w.mudou_o_tema()
+            else:
+                w.destroy()
         self.tut = None
         self._sub_tema = None
         self._sub_visual = None
@@ -842,6 +845,8 @@ class App(ctk.CTk):
 
     def _fechar(self) -> None:
         if self.a_gerar and not messagebox.askyesno(t("app_nome"), t("sair_a_gerar")):
+            return
+        if not all(w.pode_fechar() for w in self.winfo_children() if isinstance(w, extras.Janela)):
             return
         self.cancelar.set()
         self._guardar_config()
