@@ -4,9 +4,11 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import { lerGuardado, modeloComTalao, PADRAO_NUMERO, paraEnviar, problemas } from "./editor-modelo";
 import { ProvedorI18n } from "./i18n";
+import { MAX_ORIGINAL_MB } from "./imagem";
 import { ServidorFalso, TEXTOS } from "./servidor-falso";
 
-vi.mock("./imagem", () => ({
+vi.mock("./imagem", async (original) => ({
+  ...(await original<typeof import("./imagem")>()),
   prepararImagem: vi.fn(async (f: File) => {
     if (f.type !== "image/png") throw new Error("tipo");
     return { dados: "data:image/png;base64,iVBORw0KGgo=", largura: 200, altura: 100 };
@@ -277,7 +279,9 @@ describe("editor v2: histórico, duplicar, ordem, imagem e partilha", () => {
     fireEvent.change(screen.getByTestId("editor-ficheiro"), {
       target: { files: [new File(["x"], "x.gif", { type: "image/gif" })] },
     });
-    expect(await screen.findByTestId("editor-aviso")).toHaveTextContent("PNG ou JPG");
+    expect(await screen.findByTestId("editor-aviso")).toHaveTextContent(
+      `PNG ou JPG até ${MAX_ORIGINAL_MB} MB`,
+    );
     expect(contar("imagem")).toBe(0);
   });
 

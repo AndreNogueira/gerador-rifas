@@ -179,6 +179,7 @@ def test_o_tipo_real_conta_nao_o_que_o_texto_diz():
 def test_imagem_enorme_em_pixeis_e_mais_de_cinco_imagens_sao_recusadas(monkeypatch):
     grande = _desenho([dict(tipo="imagem", x=0, y=0, w=10, h=10, dados=_data_url(tamanho=(2100, 4)))])
     assert erro_de(editor.de_dict, grande)[:2] == ("ErroRifas", "err_editor_imagem")
+    assert erro_de(editor.de_dict, grande)[2] == {"mb": editor.MAX_IMAGEM_BYTES // 1_000_000, "px": editor.MAX_IMAGEM_LADO}
     seis = _desenho([dict(tipo="imagem", x=i, y=0, w=5, h=5, dados=_data_url()) for i in range(6)])
     assert erro_de(editor.de_dict, seis)[:2] == ("ErroRifas", "err_editor_limite")
     assert erro_de(editor.de_dict, _desenho([dict(tipo="imagem", x=0, y=0, w=0, h=10, dados=_data_url())]))[:2] == ("ErroRifas", "err_editor_limite")

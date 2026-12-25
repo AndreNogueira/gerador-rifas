@@ -59,6 +59,16 @@ def test_so_aceita_png_e_jpg_a_serio():
     assert m.por_id(m.adicionar_imagem(_jpg())).dados.startswith("data:image/jpeg")
 
 
+def test_a_mensagem_diz_os_limites_do_ficheiro_que_se_escolhe(monkeypatch):
+    """Dizia «até 1 MB e 2000 px», mas aceita (e reduz) até 25 MB e 12 000 px (#484)."""
+    lado, mb = editor_modelo.MAX_ORIGINAL_PX, editor_modelo.MAX_ORIGINAL_MB
+    assert (mb, lado) == (25, 12000) and editor_modelo.imagem_para_dados(_png(lado, 4))[1] == editor_modelo.IMAGEM_LADO_PX
+    for mau in (_png(lado + 1, 4), _png() + b"\0" * mb * 1024 * 1024):
+        with pytest.raises(core.ErroRifas) as e:
+            Modelo().adicionar_imagem(mau)
+        assert e.value.params == {"mb": mb, "px": lado} and f"{mb} MB" in str(e.value) and f"{lado} px" in str(e.value)
+
+
 def test_teto_de_imagens_desfazer_duplicar_e_caixa():
     m = Modelo()
     ids = [m.adicionar_imagem(_png(40, 40)) for _ in range(editor.MAX_IMAGENS)]

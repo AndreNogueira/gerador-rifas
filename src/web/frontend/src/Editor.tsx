@@ -29,7 +29,7 @@ import {
   tamanhoDaImagem,
 } from "./editor-modelo";
 import { useI18n } from "./i18n";
-import { prepararImagem } from "./imagem";
+import { MAX_ORIGINAL_MB, prepararImagem } from "./imagem";
 import { AvisoRascunhoAnterior, useRascunhoAnterior } from "./RascunhoAnterior";
 import { textoDoErro } from "./rede";
 import { enderecoPublico, navegar } from "./rota";
@@ -266,7 +266,7 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
       setSel(e.id);
       setAviso("");
     } catch {
-      setAviso(t("web_editor_imagem_invalida"));
+      setAviso(t("web_editor_imagem_invalida", { mb: MAX_ORIGINAL_MB }));
     }
   };
   const partilhar = async () => {

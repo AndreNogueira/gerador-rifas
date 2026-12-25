@@ -252,7 +252,6 @@ export interface CartazCatalogo {
     programa: number;
     legenda_link: number;
     link: number;
-    fundo_mb: number;
   };
 }
 /** Uma linha do programa estruturado do cartaz (`core.cartaz.ItemPrograma`): a hora (texto livre curto) e a atividade. */

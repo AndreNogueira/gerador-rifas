@@ -20,6 +20,7 @@ MAX_HISTORICO = 50
 JUNTAR_S = 1.2                                   # alterações seguidas ao mesmo valor, a menos de 1,2 s, são um só passo
 TOLERANCIA = 4.0                                 # pt à volta de uma linha ou de um contorno para a apanhar com o rato
 IMAGEM_LADO_PX = 600                             # a imagem junta-se reduzida a 600 px (o mesmo que o site) e com o limite de bytes do `core.editor`
+MAX_ORIGINAL_MB, MAX_ORIGINAL_PX = 25, 12_000        # o maior ficheiro que se aceita para reduzir (a mensagem de erro di-lo)
 ASSINATURA_PNG = bytes.fromhex("89504e470d0a1a0a")
 ASSINATURA_JPG = bytes.fromhex("ffd8ff")
 IMAGEM_CABE_PT = (160.0, 80.0)                   # entra a caber numa caixa de 160 × 80 pt, na proporção original, sem ampliar
@@ -296,18 +297,18 @@ def imagem_para_dados(bruto: bytes) -> tuple[str, int, int]:
     """(`data:image/…;base64,…`, largura, altura) de uma imagem PNG ou JPG (o tipo real, não o nome), reduzida a `IMAGEM_LADO_PX` e sempre abaixo do limite
     de bytes do `core.editor`: PNG se tem transparência, JPEG nos outros casos. `ErroRifas("err_editor_imagem")` se não presta."""
     from PIL import Image, UnidentifiedImageError
-    if not (bruto.startswith(ASSINATURA_PNG) or bruto.startswith(ASSINATURA_JPG)) or len(bruto) > 25 * 1024 * 1024:
-        raise ErroRifas("err_editor_imagem")
+    if not (bruto.startswith(ASSINATURA_PNG) or bruto.startswith(ASSINATURA_JPG)) or len(bruto) > MAX_ORIGINAL_MB * 1024 * 1024:
+        raise editor.erro_da_imagem(MAX_ORIGINAL_MB, MAX_ORIGINAL_PX)
     try:
         im = Image.open(io.BytesIO(bruto))
-        if max(im.size) > 12000 or min(im.size) < 1:
-            raise ErroRifas("err_editor_imagem")
+        if max(im.size) > MAX_ORIGINAL_PX or min(im.size) < 1:
+            raise editor.erro_da_imagem(MAX_ORIGINAL_MB, MAX_ORIGINAL_PX)
         verificar_pixeis(im)
         im.load()
     except ErroRifas:
         raise
     except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
-        raise ErroRifas("err_editor_imagem") from None
+        raise editor.erro_da_imagem(MAX_ORIGINAL_MB, MAX_ORIGINAL_PX) from None
     im = im.convert("RGBA")
     if max(im.size) > IMAGEM_LADO_PX:
         im.thumbnail((IMAGEM_LADO_PX, IMAGEM_LADO_PX), Image.LANCZOS)
@@ -324,4 +325,4 @@ def imagem_para_dados(bruto: bytes) -> tuple[str, int, int]:
             tipo = "jpeg"
         if saida.tell() <= editor.MAX_IMAGEM_BYTES * 9 // 10:
             return f"data:image/{tipo};base64,{base64.b64encode(saida.getvalue()).decode('ascii')}", im.width, im.height
-    raise ErroRifas("err_editor_imagem")
+    raise editor.erro_da_imagem(MAX_ORIGINAL_MB, MAX_ORIGINAL_PX)

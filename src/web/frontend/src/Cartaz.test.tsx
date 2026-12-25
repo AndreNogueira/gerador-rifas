@@ -4,7 +4,9 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import type { PedidoCartaz } from "./api";
 import { CHAVE_LIGACAO_PRECARIO } from "./Cartaz";
+import { MAX_ORIGINAL_MB } from "./foto";
 import { ProvedorI18n } from "./i18n";
+import { MAX_ORIGINAL_MB as MAX_NO_EDITOR } from "./imagem";
 import { ServidorFalso } from "./servidor-falso";
 
 let servidor: ServidorFalso;
@@ -154,6 +156,30 @@ describe("o cartaz da festa", () => {
     expect(localStorage.getItem("rifas.cartaz") ?? "").not.toContain("FFFF");
     await userEvent.click(screen.getByTestId("cartaz-fundo-tirar"));
     await waitFor(() => expect(ultimo().fundo).toBe(""));
+    vi.unstubAllGlobals();
+  });
+
+  it.each([
+    ["Cartaz", "/cartaz", "cartaz-fundo", MAX_ORIGINAL_MB],
+    ["Editor", "/editor", "editor-ficheiro", MAX_NO_EDITOR],
+  ])("%s: a imagem recusada diz o limite que a recusou (#484)", async (_, pagina, campo, mb) => {
+    window.history.pushState({}, "", pagina);
+    vi.stubGlobal("createImageBitmap", async () => ({ width: 10, height: 10, close: () => undefined }));
+    vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue({
+      drawImage: () => undefined,
+    } as never);
+    vi.spyOn(HTMLCanvasElement.prototype, "toDataURL").mockReturnValue("data:image/png;base64,FFFF");
+    const ficheiro = (bytes: number) => {
+      const f = new File(["x"], "f.png", { type: "image/png" });
+      Object.defineProperty(f, "size", { value: bytes });
+      return f;
+    };
+    montar();
+    await userEvent.upload(await screen.findByTestId(campo), ficheiro(mb * 1024 * 1024 + 1));
+    expect(await screen.findByText(new RegExp(`${mb} MB`))).toBeInTheDocument();
+    expect(document.querySelector('[src$="FFFF"], [href$="FFFF"]')).toBeNull();
+    await userEvent.upload(screen.getByTestId(campo), ficheiro(mb * 1024 * 1024)); // no limite ainda entra
+    await waitFor(() => expect(document.querySelector('[src$="FFFF"], [href$="FFFF"]')).not.toBeNull());
     vi.unstubAllGlobals();
   });
 

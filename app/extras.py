@@ -726,7 +726,7 @@ class EditorTemplates(Janela):
         try:
             novo = self.m.adicionar_imagem(Path(ficheiro).read_bytes())
         except (core.ErroRifas, OSError) as e:
-            self.l_erro.configure(text=t("web_editor_imagem_invalida") if isinstance(e, OSError) else str(e))
+            self.l_erro.configure(text=t("web_editor_imagem_invalida", mb=editor_modelo.MAX_ORIGINAL_MB) if isinstance(e, OSError) else str(e))
             return
         if novo is not None:
             self.sel = novo

@@ -3,7 +3,7 @@ import { api, type CartazCatalogo, type ItemProgramaCartaz, type PedidoCartaz } 
 import { CoresELogo } from "./CoresELogo";
 import { guardarBlob, useUmPedidoPorBotao } from "./descarga";
 import { useDialogos } from "./dialogos";
-import { FUNDO_LADO, prepararFoto } from "./foto";
+import { FUNDO_LADO, MAX_ORIGINAL_MB, prepararFoto } from "./foto";
 import { useI18n } from "./i18n";
 import { Back, LigacaoParaRifas } from "./paginas";
 import { erroDeConteudo, textoDoErro, useTentarDeNovo } from "./rede";
@@ -26,7 +26,6 @@ const LIMITES_OMISSAO = {
   programa: 8,
   legenda_link: 40,
   link: 300,
-  fundo_mb: 8,
 };
 
 function inicial(): PedidoCartaz {
@@ -195,7 +194,7 @@ export function Cartaz() {
     try {
       setFundo(await prepararFoto(f, FUNDO_LADO));
     } catch {
-      aviso(t("err_cartaz_fundo", { mb: limites.fundo_mb }));
+      aviso(t("err_cartaz_fundo", { mb: MAX_ORIGINAL_MB }));
     }
   };
 
