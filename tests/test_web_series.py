@@ -106,3 +106,41 @@ def test_o_preco_nao_vai_para_as_metricas(c, monkeypatch):
             break
         time.sleep(0.1)
     assert eventos and "7,77" not in str(eventos) and "7770" not in str(eventos)
+
+
+# ------------------------------------------------------------------ #498: numerar por pilha
+def _ate_ao_fim(c, s) -> dict:
+    for _ in range(300):
+        t = c.get(f"/api/sessoes/{s}/trabalho").json()
+        if t["estado"] in ("ok", "erros", "falhou", "cancelado"):
+            return t
+        time.sleep(0.1)
+    raise AssertionError("a geracao nao acabou")
+
+
+def test_por_pilha_na_previa_no_zip_na_lista_e_na_ficha(c, tmp_path):
+    from conftest import numeros_pdf
+    from core.motor import linhas_de_numeros
+    from pypdf import PdfReader
+
+    def folhas_do(pdf: bytes) -> list:
+        (tmp_path / "x.pdf").write_bytes(pdf)
+        return [sorted(set(x)) for x in numeros_pdf(tmp_path / "x.pdf", 4)]
+    s, h = _sessao_pronta(c), {"X-Lingua": "pt"}
+    campos = {**CAMPOS, "fim": "23", "max_ficheiro": "15", "por_pilha": "1"}
+    r = c.post(f"/api/sessoes/{s}/previa", json=campos, headers=h)
+    assert r.status_code == 200 and r.json()["previa"]["titulo"] == "Pré-visualização · por pilha, 1.ª folha: 0001, 0004, 0007…"
+    previa = c.get(r.json()["previa"]["url"]).content
+    assert c.post(f"/api/sessoes/{s}/gerar", json=campos, headers=h).status_code == 202 and _ate_ao_fim(c, s)["estado"] == "ok"
+    z = zipfile.ZipFile(io.BytesIO(c.get(f"/api/sessoes/{s}/descarregar").content))
+    assert sorted(z.namelist()) == ["Rifa - 0001 - 0015.pdf", "Rifa - 0016 - 0023.pdf"]
+    for nome, a, b in (("Rifa - 0001 - 0015.pdf", 1, 15), ("Rifa - 0016 - 0023.pdf", 16, 23)):
+        folhas = folhas_do(z.read(nome))
+        assert folhas == linhas_de_numeros(a, b, 5, 4, True)                          # cada ficheiro e uma pilha
+        if a == 1:
+            assert folhas_do(previa) == folhas[:1]
+    listas = [c.post("/api/exportar/lista.csv", json={**campos, "por_pilha": v}, headers=h).content for v in ("", "1")]
+    assert listas[0] == listas[1]                                                    # a lista continua crescente
+    fichas = [PdfReader(io.BytesIO(c.post(f"/api/sessoes/{s}/ficha-encomenda.pdf", json={**campos, "por_pilha": v}, headers=h).content)).pages[0].extract_text()
+              for v in ("", "1")]
+    assert "ORDEM DOS NÚMEROS" not in fichas[0] and "ORDEM DOS NÚMEROS" in fichas[1] and "Por pilha: cortar juntas" in fichas[1]

@@ -481,10 +481,12 @@ _ROTULOS_FICHA = ("titulo", "quantidade", "paginas", "tamanho", "tamanho_modelo"
                    "acabamento", "acabamento_marcas", "acabamento_reto")
 
 
-def _rotulos_ficha(lg: str) -> dict:
+def _rotulos_ficha(lg: str, por_pilha: bool = False) -> dict:
     rotulos = {nome: i18n.traduzir(f"web_ficha_{nome}", lg) for nome in _ROTULOS_FICHA}
+    if por_pilha:
+        rotulos |= {"ordem": i18n.traduzir("web_ordem", lg), "ordem_pilha": i18n.traduzir("web_ficha_ordem_pilha", lg)}
     if lg != "en" and any(core.letras.em_falta(t) for t in rotulos.values()):   # hindi: sem letra para o PDF (docs/LETRAS.md)
-        return _rotulos_ficha("en")
+        return _rotulos_ficha("en", por_pilha)
     return rotulos
 
 
@@ -515,7 +517,7 @@ def _order_sheet(s: SessaoEstado, pasta: Path, campos: Campos, lg: str, rodape: 
     p = ficha_encomenda.Pedido(quantidade=qtd, paginas=paginas, tamanho=disp.papel if disp is not None else "",
                                 cor=ficha_encomenda.a_cores(info, tr, marca),
                                 marcas=bool(disp is not None and disp.marcas))
-    return ficha_encomenda.gerar(p, {**_rotulos_ficha(lg), "rodape": rodape})
+    return ficha_encomenda.gerar(p, {**_rotulos_ficha(lg, tr.por_pilha), "rodape": rodape})
 
 
 def _qr_from_fields(c: Campos, request: Request, lg: str) -> tuple | None:
@@ -581,7 +583,8 @@ async def preview(id_: str, campos: Campos, request: Request, serv: Servico = De
     t0 = time.perf_counter()
     r = await _pedir_ao_motor(serv, lg, trabalhos.previa, str(pasta), s.tpl_nome, s.alg_nome, campos.papel, campos.margem, campos.porfolha,
                                tr.inicio, tr.fim, tr.digitos, tr.prefixos[0] if tr.prefixos else "", core.series.cor_da_serie(tr, 0) or tr.cor_numeros, tr.saltar, campos.marcas == "1",
-                               campos.logo_posicao, campos.logo_tamanho, qr, _assinatura_from_fields(campos, request), tr.prefixos)
+                               campos.logo_posicao, campos.logo_tamanho, qr, _assinatura_from_fields(campos, request), tr.prefixos,
+                               tr.por_pilha, tr.por_ficheiro)
     if r[0] != "ok":
         serv.metricas.evento("previa", r[0], v1=(time.perf_counter() - t0) * 1000)
         _raise_error(r, lg)
@@ -659,7 +662,7 @@ def generation_arguments(pasta: Path, s: SessaoEstado, campos: Campos, tr: core.
     """Os argumentos de `trabalhos.gerar` (partilhado com a API publica em lote, que nao passa `assinatura`)."""
     return (str(pasta), s.tpl_nome, s.alg_nome, tr.nome, tr.inicio, tr.fim, tr.por_ficheiro, tr.digitos, campos.papel, campos.margem,
             campos.porfolha, tr.prefixos, tr.saltar, tr.cor_por_serie, campos.marcas == "1", campos.logo_posicao, campos.logo_tamanho,
-            tr.cor_numeros, qr, assinatura)
+            tr.cor_numeros, qr, assinatura, tr.por_pilha)
 
 
 @router.post("/{id_}/gerar", response_model=Sessao, status_code=202, dependencies=[Depends(heavy)])

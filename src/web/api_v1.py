@@ -70,6 +70,9 @@ class Item(BaseModel):
     paper: str = Field("A4", max_length=20, description="Paper for templates with a single ticket (e.g. A4, A3, Letter).")
     margin_mm: float = Field(5, ge=0, le=100, description="Sheet margin in mm (single-ticket templates).")
     per_sheet: int | None = Field(None, ge=1, le=200, description="Tickets per sheet (default: as many as fit).")
+    order: Literal["sheet", "stack"] = Field("sheet", description="Order of the numbers in each PDF. `sheet`: they run from ticket to ticket across each sheet. "
+                                             "`stack`: each position on the sheet has consecutive numbers from the first sheet of the file to the last, so that, when all "
+                                             "the sheets of one PDF are cut together, every pile comes out in order.")
     cut_marks: bool = Field(False, description="Cut marks in the sheet margins (single-ticket templates).")
 
 
@@ -352,7 +355,7 @@ def _campos(it: Item, lg: str, indice: int) -> Campos:
     return Campos(nome=it.name, inicio=str(it.first), fim=str(it.last), digitos=str(it.digits), modo="varios" if it.per_file else "unico",
                   max_ficheiro=str(it.per_file or 300), papel=it.paper, margem=f"{it.margin_mm:g}", porfolha=str(it.per_sheet or ""),
                   prefixos=", ".join(prefixos), saltar=it.skip, cor_serie="1" if it.color_per_series else "", marcas="1" if it.cut_marks else "",
-                  cor_numeros=it.number_color)
+                  cor_numeros=it.number_color, por_pilha="1" if it.order == "stack" else "")
 
 
 def _contar(it: ItemEstado, lg: str, indice: int) -> int:
