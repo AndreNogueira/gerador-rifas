@@ -4,7 +4,7 @@ por artigo, como os guias. Aqui fica só o que não se traduz (caminho, vídeo, 
 
 No texto dos artigos há três tipos de marcadores, que os tradutores mantêm:
 - `{id}` ou `{id:rotulo}`: ligação a uma página do site (o mecanismo de `guias/ligacoes.py`); o rótulo traduz-se, o id não;
-- `{t:chave}`: o nome de um botão ou campo, tal como aparece na interface nessa língua (`core.i18n`);
+- `{t:chave}`: o nome de um botão ou campo, tal como aparece na interface nessa língua (`core.i18n`), já com as aspas dela;
 - `{max_numeros}`, `{max_qr}`, `{min}`, `{upload_mb}`, `{n_linguas}`, `{desenhos}`: valores que vêm da configuração do serviço.
 """
 from __future__ import annotations
@@ -108,10 +108,20 @@ def _texto(nome: str, lingua: str) -> dict:
     return TEXTOS.get(lingua, {}).get(nome) or TEXTOS["pt"][nome]
 
 
+# as aspas de cada língua, à volta dos nomes de botões e campos («De», «Até» e outros nomes curtos confundiam-se com a frase)
+_ASPAS = dict.fromkeys(("pt", "pt-br", "es", "it", "ca", "el", "ru", "uk"), "«»") | {
+    "de": "„“", "cs": "„“", "pl": "„”", "ro": "„”", "sv": "””", "ja": "「」"}
+
+
+def _botao(chave: str, lingua: str) -> str:
+    nome = i18n.traduzir(chave, lingua).rstrip("…")
+    return f"«\u00a0{nome}\u00a0»" if lingua == "fr" else _ASPAS.get(lingua, "“”")[0] + nome + _ASPAS.get(lingua, "“”")[1]
+
+
 def _preencher(texto: str, lingua: str) -> str:
     def valor(m: re.Match) -> str:
         if m[1].startswith("t:"):
-            return i18n.traduzir(m[1][2:], lingua).rstrip("…")
+            return _botao(m[1][2:], lingua)
         if m[1] == "desenhos":
             return str(len(galeria.DESENHOS))
         return str(faq._valores(lingua)[m[1]])

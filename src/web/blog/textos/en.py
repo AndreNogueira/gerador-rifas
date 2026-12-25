@@ -90,7 +90,7 @@ ARTIGOS = {
         "seccoes": [
             {"titulo": "A finished design with nothing to export", "paragrafos": [
                 "Making a ticket from nothing takes time, and getting the stub right takes longer. So the generator includes {desenhos} original designs, each with a stub and the number already in place. You need no Canva, no exported PDF and no digits file: the gallery takes care of it.",
-                "There are designs for Christmas, Easter, Carnival, summer fairs, chestnut and harvest festivals, others for schools, fire brigades and football, and some more neutral ones such as Gala or Minimalist. You can see them all on the {modelos:raffle ticket templates page}.",
+                "There are designs for Christmas, Easter, Carnival, summer fairs, chestnut and harvest festivals, others for schools, fire brigades and football, and some more neutral ones such as Gala or Minimalista. You can see them all on the {modelos:raffle ticket templates page}.",
             ]},
             {"titulo": "Open the gallery and choose", "paragrafos": [
                 "In the {criar:ticket generator}, press {t:web_galeria}. Browse the designs and pick the one that suits the occasion. Think about your printer too: light backgrounds use less ink, and if you print in black and white a high-contrast design holds up better.",
