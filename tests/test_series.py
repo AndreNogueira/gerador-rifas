@@ -82,6 +82,21 @@ def test_um_pdf_por_serie_no_modo_unico_e_um_prefixo_so_nao_muda_os_nomes():
     assert [(p.destino.name, p.prefixo) for p in um] == [("R - 0001 - 0012.pdf", "A-")]
 
 
+@pytest.mark.parametrize("txt", ["A-, a-", "Ab-, aB.", "A/B-, AB-"])
+def test_series_que_dariam_o_mesmo_ficheiro_no_windows_recusam_se(txt):
+    """O Windows não distingue maiúsculas nos nomes: o PDF da segunda série apagava o da primeira (#458)."""
+    assert erro_de(series.ler_prefixos, txt)[1] == "err_prefixo"
+    assert erro_de(series.planear_partes, _t(fim=9, prefixos=tuple(p.strip() for p in txt.split(","))), 5)[1] == "err_prefixo"
+
+
+def test_uma_serie_com_barra_gera_com_um_nome_de_ficheiro_seguro(tmp_path, prep5):
+    t = _t(fim=5, prefixos=series.ler_prefixos("A/B-, C-"), saida=tmp_path)
+    r = core.gerar(t, prep5)
+    assert [x.caminho.relative_to(tmp_path).as_posix() for x in r] == ["R - AB - 0001 - 0005.pdf", "R - C - 0001 - 0005.pdf"] and all(x.ok for x in r)
+    assert "A/B-" in textos_pdf(r[0].caminho)[0]                                          # na rifa a série escreve-se como a pessoa a escreveu
+    assert {s for s, _ in series.bilhetes(t)} == {"A/B", "C"}
+
+
 def test_os_numeros_saltados_nao_entram_e_os_nomes_usam_o_1_e_o_ultimo_impressos():
     partes = series.planear_partes(_t(fim=8, por_ficheiro=5, saltar=((1, 1), (3, 3))), 5)
     assert [(p.destino.name, p.numeros) for p in partes] == [("R - 0002 - 0007.pdf", [2, 4, 5, 6, 7]), ("R - 0008 - 0008.pdf", [8])]

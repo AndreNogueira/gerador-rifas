@@ -36,6 +36,8 @@ export interface PreviaInfo {
   n: number;
   titulo: string;
   url: string;
+  /** O logótipo ou o QR por cima de um número ("" = nada): só avisa, pode gerar-se na mesma. */
+  aviso: string;
 }
 export interface EntregaInfo {
   tipo: "pdf" | "zip";

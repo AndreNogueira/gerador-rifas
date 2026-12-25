@@ -4,7 +4,9 @@ import { useI18n } from "./i18n";
 import { novoIdentificador } from "./identificador";
 import { aCorrer, useSessao } from "./sessao";
 
+// vazio: o servidor escolhe um sítio que não tape o número (`core/lugares.py`)
 const POSICOES = [
+  { id: "", seta: "" },
   { id: "se", seta: "↖" },
   { id: "sd", seta: "↗" },
   { id: "ie", seta: "↙" },
@@ -98,7 +100,7 @@ export function MarcaPropria({
               >
                 {POSICOES.map((p) => (
                   <option key={p.id} value={p.id}>
-                    {p.seta}
+                    {p.seta || t("web_precario_auto")}
                   </option>
                 ))}
               </select>
@@ -151,7 +153,7 @@ export function MarcaPropria({
                       >
                         {POSICOES.map((p) => (
                           <option key={p.id} value={p.id}>
-                            {p.seta}
+                            {p.seta || t("web_precario_auto")}
                           </option>
                         ))}
                       </select>

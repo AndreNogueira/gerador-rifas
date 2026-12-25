@@ -136,13 +136,14 @@ def analisar(pasta: str, tpl_nome: str, alg_nome: str) -> tuple:
 
 def previa(pasta: str, tpl_nome: str, alg_nome: str, papel: str, margem: str, porfolha: str,
            inicio: int, fim: int, digitos: int, prefixo: str = "", cor: tuple | None = None, saltar: tuple = (),
-           marcas: bool = False, logo_posicao: str = "sd", logo_tamanho: str = "25", qr: tuple | None = None,
-           assinatura: str = "") -> tuple:
-    """PDF de 1 pagina com os primeiros numeros: ("ok", bytes, por_pagina) | erro. `prefixo`, `cor` e `saltar`: ver core.series."""
+           marcas: bool = False, logo_posicao: str = "", logo_tamanho: str = "25", qr: tuple | None = None,
+           assinatura: str = "", prefixos: tuple = ()) -> tuple:
+    """PDF de 1 pagina com os primeiros numeros: ("ok", bytes, por_pagina, o logotipo ou o QR tapa um numero?) | erro. `prefixo`, `cor` e `saltar`: ver core.series."""
     try:
         prep = _com_folha(_preparado(pasta, tpl_nome, alg_nome), papel, margem, porfolha, marcas)
-        return ("ok", core.pdf_da_previa(prep, inicio, digitos, fim, prefixo, cor, saltar, _marca(pasta, logo_posicao, logo_tamanho), _qr(qr),
-                                         assinatura), prep.por_pagina)
+        marca, qr_ = _marca(pasta, logo_posicao, logo_tamanho), _qr(qr)
+        return ("ok", core.pdf_da_previa(prep, inicio, digitos, fim, prefixo, cor, saltar, marca, qr_, assinatura, prefixos), prep.por_pagina,
+                core.lugares.tapa_numero(prep, marca, qr_, prefixos))
     except Exception as e:  # noqa: BLE001
         return _erro(e)
 
@@ -291,7 +292,7 @@ class _Progresso:
 
 def gerar(pasta: str, tpl_nome: str, alg_nome: str, nome: str, inicio: int, fim: int, por_ficheiro: int | None,
           digitos: int, papel: str, margem: str, porfolha: str, prefixos: tuple = (), saltar: tuple = (),
-          cor_por_serie: bool = False, marcas: bool = False, logo_posicao: str = "sd", logo_tamanho: str = "25",
+          cor_por_serie: bool = False, marcas: bool = False, logo_posicao: str = "", logo_tamanho: str = "25",
           cor_numeros: tuple | None = None, qr: tuple | None = None, assinatura: str = "") -> tuple:
     """Gera os PDFs para `<pasta>/saida`. ("ok", [Resultado]) | ("cancelado",) | erro. O registo vai para `progresso.json`."""
     p = Path(pasta)

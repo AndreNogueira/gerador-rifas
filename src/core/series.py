@@ -53,7 +53,7 @@ def ler_prefixos(txt: str) -> tuple[str, ...]:
     for p in itens:
         if not _PREFIXO_OK.fullmatch(p):
             raise ErroRifas("err_prefixo", max=MAX_PREFIXO, series=MAX_SERIES)
-    if len({etiqueta(p, 0) for p in itens}) != len(itens):          # «A-» e «A.» dariam o mesmo nome de ficheiro
+    if _repetidas(itens):
         raise ErroRifas("err_prefixo", max=MAX_PREFIXO, series=MAX_SERIES)
     return tuple(itens)
 
@@ -78,8 +78,18 @@ def ler_saltar(txt: str) -> tuple[tuple[int, int], ...]:
 
 
 def etiqueta(prefixo: str, indice: int) -> str:
-    """O que identifica a serie no nome dos ficheiros: o prefixo sem os separadores nas pontas («A-» -> «A»)."""
+    """O que identifica a serie nas listas e (ver `_no_nome`) no nome dos ficheiros: o prefixo sem os separadores nas pontas («A-» -> «A»)."""
     return prefixo.strip(_SEPARADORES) or f"serie{indice + 1}"
+
+
+def _no_nome(prefixo: str, indice: int) -> str:
+    """A `etiqueta` tal como entra no nome dos ficheiros («A/B» -> «AB»: a barra separava pastas)."""
+    return nome_seguro(etiqueta(prefixo, indice))
+
+
+def _repetidas(prefixos) -> bool:
+    """Duas series dariam o mesmo nome de ficheiro («A-» e «A.»)? O Windows nao distingue maiusculas: «A-» e «a-» tambem."""
+    return len({_no_nome(p, 0).casefold() for p in prefixos}) != len(prefixos)
 
 
 def numeros(inicio: int, fim: int, saltar: tuple[tuple[int, int], ...] = ()) -> list[int]:
@@ -130,7 +140,7 @@ def validar_extras(tr: Trabalho) -> None:
     """Prefixos, saltos e serie: o que `motor.validar` nao conhece. Levanta ErroRifas."""
     if len(tr.prefixos) > MAX_SERIES or any(not _PREFIXO_OK.fullmatch(p) for p in tr.prefixos):
         raise ErroRifas("err_prefixo", max=MAX_PREFIXO, series=MAX_SERIES)
-    if len({etiqueta(p, 0) for p in tr.prefixos}) != len(tr.prefixos):
+    if _repetidas(tr.prefixos):
         raise ErroRifas("err_prefixo", max=MAX_PREFIXO, series=MAX_SERIES)
     if len(tr.saltar) > MAX_SALTAR or any(b < a for a, b in tr.saltar):
         raise ErroRifas("err_saltar")
@@ -160,7 +170,7 @@ def planear_partes(tr: Trabalho, por_pagina: int) -> list[Parte]:
     for i, prefixo in enumerate(series):
         cor = cor_da_serie(tr, i) or tr.cor_numeros
         blocos = [nums] if tr.por_ficheiro is None else [nums[k:k + tr.por_ficheiro] for k in range(0, len(nums), tr.por_ficheiro)]
-        nome = f"{base} - {etiqueta(prefixo, i)}" if com_serie else base
+        nome = f"{base} - {_no_nome(prefixo, i)}" if com_serie else base
         for bloco in blocos:
             partes.append(Parte(tr.saida / f"{nome} - {bloco[0]:0{largura}d} - {bloco[-1]:0{largura}d}.pdf", bloco, prefixo, cor))
     return partes

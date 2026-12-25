@@ -45,10 +45,27 @@ def test_so_se_aceita_o_que_o_servico_emitiu_mesmo_com_a_chave_certa():
         assert qr.verificar(CHAVE, codigo) is None, (evento, serie, numero)
 
 
-def test_evento_limpo_deixa_so_ascii_seguro_ate_16():
-    assert qr.evento_limpo("Rifa de Natal 2026!") == "Rifa de Natal 20"
-    assert qr.evento_limpo("Ação Ñandú <b>x</b>") == "Ao and bxb"
+def test_evento_limpo_deixa_so_ascii_seguro_ate_ao_limite():
+    assert qr.evento_limpo("Rifa de Natal 2026!") == "Rifa de Natal 2026"
+    assert qr.evento_limpo("Ação Ñandú <b>x</b>") == "Acao Nandu bxb"                         # decisão do dono (#462): sai só o acento
     assert qr.evento_limpo("  a   b  ") == "a b" and qr.evento_limpo("日本語") == ""
+
+
+@pytest.mark.parametrize("nome, limpo", [
+    ("Festa de São João", "Festa de Sao Joao"), ("Sa\u0303o Joa\u0303o", "Sao Joao"), ("São João", "Sao Joao"),       # o acento junto ou à parte
+    ("Straße", "Strasse"), ("Łódź", "Lodz"), ("Smørrebrød", "Smorrebrod"), ("Đà Nẵng", "Da Nang"), ("Ægir œuvre", "AEgir oeuvre"),
+    ("Işık", "Isik"), ("1.ª Rifa", "1a Rifa"), ("½ dúzia", "duzia"),                                                    # «½» não vira «12»
+    ("Праздник 2026", "2026"), ("Γιορτή", ""), ("축제", ""), ("お祭り", ""), ("मेला", ""),                                 # sem letras ASCII correspondentes
+    ("ß" * 16, "s" * qr.MAX_EVENTO), ("ﷺ" * 16, "")])
+def test_o_nome_perde_so_o_acento_e_nunca_passa_do_limite(nome, limpo):
+    assert qr.evento_limpo(nome) == limpo and qr.evento_limpo(limpo) == limpo
+    assert qr.verificar(CHAVE, qr.codigo(CHAVE, nome, "A-", "0042")) == (limpo, "A-", "0042")
+
+
+def test_os_bilhetes_impressos_com_o_nome_sem_as_letras_acentuadas_continuam_validos():
+    """Feitos antes da #462, com o nome «Festa de São João»: o nome vai dentro do código, por isso continuam a mostrar o que levavam."""
+    assert qr.ler(CHAVE, "IZSXG5DBEBSGKICTN4QEU33PPRAS27BQGA2DE.ZNNF2RUPTN6R3OWM") == ("Festa de So Joo", "A-", "0042", "")
+    assert qr.ler(CHAVE, "75L6BTK6Z5DGK43UMEQGIZJAKNXSASTPN56ECLL4GAYDIMQ.6AZY72JGD4U3QUAL") == ("Festa de So Joo", "A-", "0042", ID)
 
 
 @requer_segno

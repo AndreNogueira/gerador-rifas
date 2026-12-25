@@ -1,6 +1,6 @@
 """M5: marca propria: o logotipo da associacao em cada rifa e a cor dos numeros.
 
-O logotipo (PNG ou JPG, ate 2 MB) desenha-se num canto de CADA rifa quando o template e de uma so rifa (a que a folha repete): e a unica
+O logotipo (PNG ou JPG, ate 2 MB) desenha-se num canto (o escolhido ou, com a posicao `lugares.AUTO`, um livre) de CADA rifa quando o template e de uma so rifa (a que a folha repete): e a unica
 situacao em que se sabe onde a rifa comeca e acaba. Reduz-se a 800 px (de sobra para imprimir em 15 mm a 300 dpi) e a transparencia
 do PNG mantem-se. A cor dos numeros e um `#RRGGBB`; com series coloridas (M1) a cor da serie ganha.
 """
@@ -10,6 +10,7 @@ import io
 import re
 from dataclasses import dataclass
 
+from .lugares import AUTO
 from .motor import ErroRifas, verificar_pixeis
 
 MAX_MB = 2
@@ -46,7 +47,7 @@ def ler_logotipo(dados: bytes, posicao: str = "sd", tamanho: int = TAMANHO_PADRA
         raise
     except (UnidentifiedImageError, OSError, ValueError, Image.DecompressionBombError):
         raise ErroRifas("err_logotipo", mb=MAX_MB) from None
-    if posicao not in POSICOES:
+    if posicao not in (*POSICOES, AUTO):
         posicao = "sd"
     tamanho = min(max(int(tamanho), TAMANHO_MIN), TAMANHO_MAX)
     im = im.convert("RGBA")

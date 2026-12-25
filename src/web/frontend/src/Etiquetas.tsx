@@ -40,7 +40,7 @@ export function Etiquetas({
   pedido: PedidoPrecario | null;
   /** As secções que as etiquetas levam (as dos artigos escolhidos e as dos artigos dos combos), pela ordem do catálogo. */
   secoes: { id: string; nome: string }[];
-  /** Quantos artigos diferentes dão etiqueta (um combo conta um por artigo). */
+  /** Quantas etiquetas diferentes há (um combo conta uma por artigo; com dois tamanhos, uma por tamanho com preço). */
   total: number;
 }) {
   const { t } = useI18n();
