@@ -163,6 +163,7 @@ T = {
     "web_descarregar": "Tải về",
     "web_demasiado_grande": "Tệp lớn hơn giới hạn ({mb} MB).",
     "web_ocupado": "Đang có một lượt tạo khác. Hãy thử lại sau giây lát.",
+    "web_muitos_pedidos": "Bạn đã gửi quá nhiều yêu cầu liên tiếp. Hãy chờ một phút rồi thử lại.",
     "web_voltar": "Quay lại",
     "web_ficheiros_gerados": "PDF đã tạo",
     "web_nova_janela": "Mở trong cửa sổ mới",

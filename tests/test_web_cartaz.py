@@ -63,6 +63,7 @@ def test_o_png_para_partilhar_descarrega_se(c):
 @pytest.mark.parametrize("mudanca, trecho", [
     ({"titulo": ""}, "Enter the poster title."),
     ({"link": "http://exemplo.pt"}, "https://"),
+    ({"link": "https://[a.b"}, "https://"),
     ({"programa": [{"hora": "20h", "atividade": "   "}]}, ""),
     ({"titulo": "नमस्ते"}, ""),
 ])

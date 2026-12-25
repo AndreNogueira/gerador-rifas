@@ -85,6 +85,7 @@ T.update({
     'web_descarregar': 'Descarcă',
     'web_demasiado_grande': 'Fișierul depășește limita ({mb} MB).',
     'web_ocupado': 'O generare este deja în curs. Încercați din nou peste puțin timp.',
+    'web_muitos_pedidos': 'Ați trimis prea multe cereri la rând. Așteptați un minut și încercați din nou.',
     'web_voltar': 'Înapoi',
     'web_ficheiros_gerados': 'PDF-uri generate',
     'web_nova_janela': 'Deschide într-o fereastră nouă',

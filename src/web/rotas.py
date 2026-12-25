@@ -121,7 +121,7 @@ def _rate_limiter(categoria: str, maximo):
     def verificar(request: Request, serv: Servico = Depends(service)) -> None:
         if not serv.limitador.permitir(_ip(request), categoria, maximo()):
             serv.metricas.evento("limite", categoria)
-            raise ErroApi(429, i18n.traduzir("web_ocupado", language(request)), "aviso")
+            raise ErroApi(429, i18n.traduzir("web_muitos_pedidos", language(request)), "aviso")
     return verificar
 
 
@@ -518,7 +518,8 @@ def _qr_from_fields(c: Campos, request: Request, lg: str) -> tuple | None:
     if not chave:
         raise ErroApi(422, i18n.traduzir("err_qr_indisponivel", lg), "aviso")
     posicao = c.qr_posicao if c.qr_posicao in core.qr.POSICOES else "ie"
-    tamanho = min(max(int(c.qr_tamanho), core.qr.TAMANHO_MIN), core.qr.TAMANHO_MAX) if c.qr_tamanho.isdigit() else core.qr.TAMANHO_PADRAO
+    n = pedido.inteiro_ou_nada(c.qr_tamanho)
+    tamanho = core.qr.TAMANHO_PADRAO if n is None else min(max(n, core.qr.TAMANHO_MIN), core.qr.TAMANHO_MAX)
     try:
         identificador = core.qr.identificador_limpo(c.qr_id)
     except core.ErroRifas as e:
@@ -542,7 +543,7 @@ def _validate(s: SessaoEstado, c: Campos, lg: str, pasta: Path, geracao: bool) -
         with i18n.com_lingua(lg):
             tr = trabalho_dos_campos(c)
             if not geracao:                                      # a pre-visualizacao pede numeros validos; ao gerar, quem fala e o motor
-                if not 1 <= tr.digitos <= core.MAX_DIGITOS or tr.fim < tr.inicio:
+                if not 1 <= tr.digitos <= core.MAX_DIGITOS or not 0 <= tr.inicio <= tr.fim:
                     raise core.ErroRifas("conf_numeros")
                 core.series.validar_extras(tr)                   # p. ex. os saltos comem o intervalo todo: nao ha nada a desenhar
             disp, _ = folha_dos_campos(s.info, c)

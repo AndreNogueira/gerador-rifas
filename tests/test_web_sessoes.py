@@ -331,6 +331,26 @@ def test_calcular_erros_viram_avisos_no_resumo(cliente):
     assert cliente.post(f"/api/sessoes/{s}/calcular", json=_campos(inicio="5", fim="1")).json()["resumo"]["aviso"] is True
 
 
+def test_calcular_le_o_preco_sem_adivinhar_nem_rebentar(cliente):
+    """#457: «9999999,999» passava do teto ao arredondar (erro 500) e «0.500» valia 500 €."""
+    s = _nova(cliente)
+
+    def receita(preco):
+        r = cliente.post(f"/api/sessoes/{s}/calcular", json=_campos(fim="4", preco=preco), headers={"X-Lingua": "pt"})
+        assert r.status_code == 200
+        return r.json()["receita"]
+
+    assert "1,50 €" in receita("9999999,999")["erro"] and receita("9999999,999")["texto"] == ""
+    assert "4 bilhetes a 0,50 €" in receita("0.500")["texto"]
+
+
+def test_previa_com_o_primeiro_numero_negativo_e_um_aviso(cliente):
+    s = _pronta(cliente)
+    for rota in ("previa", "ficha-encomenda.pdf"):
+        r = cliente.post(f"/api/sessoes/{s}/{rota}", json=_campos(inicio="-5"), headers={"X-Lingua": "pt"})
+        assert r.status_code == 422 and r.json() == {"detail": "Confirme «De», «Até» e «Algarismos».", "tipo": "aviso"}, r.text
+
+
 def test_calcular_avisa_logo_se_passa_do_teto_de_numeros(cliente, monkeypatch):
     monkeypatch.setenv("MAX_NUMEROS", "50")
     s = _pronta(cliente)
@@ -691,6 +711,21 @@ def test_limite_de_pedidos_pesados_por_ip(cliente, monkeypatch):
     assert codigos[:3] == [200] * 3 and codigos[3:] == [429, 429]
     r = cliente.put(f"/api/sessoes/{s}/algarismos", content=b"GIF89a", headers={"X-Lingua": "en"})
     assert r.status_code == 429 and r.json()["tipo"] == "aviso"
+
+
+def test_passar_o_limite_por_minuto_nao_fala_de_geracoes_mas_o_servidor_ocupado_sim(cliente, motor, monkeypatch):
+    """#391: o 429 do limite e o 503 do motor ocupado tinham a mesma mensagem."""
+    from core import i18n
+    s = _pronta(cliente)
+    assert motor.reservar("outra")                                                       # alguem esta a gerar
+    try:
+        ocupado = cliente.post(f"/api/sessoes/{s}/previa", json=_campos(), headers={"X-Lingua": "pt"})
+    finally:
+        motor.geracao = None
+    assert ocupado.status_code == 503 and ocupado.json()["detail"] == i18n.TEXTOS["pt"]["web_ocupado"] == "Já há uma geração em curso. Tente de novo daqui a pouco."
+    monkeypatch.setenv("RATE_LEVES_POR_MIN", "1")
+    limite = cliente.post(f"/api/sessoes/{s}/calcular", json=_campos(), headers={"X-Lingua": "pt"})
+    assert limite.status_code == 429 and limite.json() == {"detail": "Fez muitos pedidos seguidos. Espere um minuto e tente de novo.", "tipo": "aviso"}
 
 
 def test_limite_de_pedidos_leves_por_ip(cliente, monkeypatch):

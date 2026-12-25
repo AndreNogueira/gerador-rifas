@@ -384,6 +384,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_bug_descricao: "O que aconteceu?",
     web_bug_passos: "Como repetir o problema (opcional)",
     web_bug_tecnica: "Juntar informação técnica (versão, língua, navegador e ecrã)",
+    web_muitos_pedidos: "Fez muitos pedidos seguidos. Espere um minuto e tente de novo.",
     web_servidor_cheio: "O site está cheio de momento. Tente de novo daqui a uns minutos.",
     web_base_indisponivel:
       "Neste momento não é possível guardar nem abrir ligações e códigos. Tente de novo daqui a pouco.",

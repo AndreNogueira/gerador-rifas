@@ -167,7 +167,7 @@ class DryRunOut(BaseModel):
 
 
 class SignupIn(BaseModel):
-    name: str = Field(min_length=1, max_length=60, description="Who the key is for (an association, a printing shop...).")
+    name: str = Field(min_length=1, max_length=60, pattern=r"^[^\x00]*$", description="Who the key is for (an association, a printing shop...).")
 
 
 class SignupOut(BaseModel):
@@ -343,10 +343,15 @@ def _lote(id_: str, info: InfoChave, serv: rotas.Servico, todos: Lotes) -> tuple
 
 
 # ====================================================================== conversao e vista
-def _campos(it: Item) -> Campos:
+def _campos(it: Item, lg: str, indice: int) -> Campos:
+    """Os campos do site com os valores do item. Os prefixos leem-se ja aqui: por ler, podiam nao caber no campo (e eram um erro 500)."""
+    try:
+        prefixos = core.series.ler_prefixos(", ".join(it.prefixes))
+    except core.ErroRifas as e:
+        raise ErroApi(422, f"[items/{indice}] {e.em(lg)}", "aviso") from None
     return Campos(nome=it.name, inicio=str(it.first), fim=str(it.last), digitos=str(it.digits), modo="varios" if it.per_file else "unico",
                   max_ficheiro=str(it.per_file or 300), papel=it.paper, margem=f"{it.margin_mm:g}", porfolha=str(it.per_sheet or ""),
-                  prefixos=", ".join(it.prefixes), saltar=it.skip, cor_serie="1" if it.color_per_series else "", marcas="1" if it.cut_marks else "",
+                  prefixos=", ".join(prefixos), saltar=it.skip, cor_serie="1" if it.color_per_series else "", marcas="1" if it.cut_marks else "",
                   cor_numeros=it.number_color)
 
 
@@ -565,7 +570,7 @@ def criar_api_v1(serv: rotas.Servico) -> FastAPI:
                 return _vista(lote, s, pasta, lg)
         if not dry_run and todos.ativos_da_chave(info.id) >= config.api_lotes_ativos():
             raise ErroApi(429, f"At most {config.api_lotes_ativos()} active batches per key: delete one first.", "aviso")
-        itens = [ItemEstado(item=x, campos=_campos(x)) for x in corpo.items]
+        itens = [ItemEstado(item=x, campos=_campos(x, lg, i)) for i, x in enumerate(corpo.items)]
         for i, it in enumerate(itens):
             it.numeros = _contar(it, lg, i)
         total = sum(it.numeros for it in itens)

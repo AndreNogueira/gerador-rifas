@@ -86,6 +86,7 @@ T.update({
     'web_descarregar': 'Downloaden',
     'web_demasiado_grande': 'Het bestand is groter dan de limiet ({mb} MB).',
     'web_ocupado': 'Er is al een generatie bezig. Probeer het zo opnieuw.',
+    'web_muitos_pedidos': 'U heeft te veel verzoeken achter elkaar gedaan. Wacht een minuut en probeer het opnieuw.',
     'web_voltar': 'Terug',
     'web_ficheiros_gerados': "Gegenereerde pdf's",
     'web_nova_janela': 'Openen in een nieuw venster',

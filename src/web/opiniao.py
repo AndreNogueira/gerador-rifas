@@ -20,6 +20,8 @@ import time
 from collections import deque
 from pathlib import Path
 
+from core.pedido import inteiro_ou_nada
+
 from .bd_simples import BaseSql
 
 TEXTO_MIN, TEXTO_MAX = 5, 1000
@@ -40,6 +42,7 @@ _MIGRACOES = ("ALTER TABLE comentarios ADD COLUMN pais TEXT NOT NULL DEFAULT ''"
               "ALTER TABLE comentarios ADD COLUMN citar INTEGER NOT NULL DEFAULT 0", "ALTER TABLE comentarios ADD COLUMN organizacao TEXT NOT NULL DEFAULT ''")
 ORGANIZACOES = ("escola", "associacao", "clube", "bombeiros", "festa", "paroquia", "outra")      # o tipo que quem autoriza a citação pode indicar
 ESTADOS = ("novo", "lido", "favorito", "escondido")   # o que o dono faz com cada comentário; «escondido» deixa de aparecer na página pública (sem o apagar)
+_ID = re.compile(r"[A-Za-z0-9_-]+")                 # o que `secrets.token_urlsafe` escreve
 _CONTROLO = re.compile(r"[\x00-\x08\x0b\x0c\x0e-\x1f\x7f​-‏‪-‮⁦-⁩]")      # controlo e marcas que invertem/escondem texto
 
 
@@ -112,11 +115,12 @@ class Comentarios(BaseSql):
     def publicos(self, antes: str = "", limite: int = POR_PAGINA) -> list[dict]:
         """Os mais recentes primeiro, SÓ o que a página pública pode mostrar: o texto, o nome (ou nenhum / o número de visitante) e a data. `antes`: o cursor
         `«criado»~«id»` do último já mostrado (paginação estável mesmo com vários comentários no mesmo segundo)."""
-        criado_antes, _, id_antes = antes.partition("~")
-        if antes and criado_antes.isdigit() and id_antes:
+        segundos, _, id_antes = antes.partition("~")
+        criado_antes = inteiro_ou_nada(segundos)
+        if criado_antes is not None and _ID.fullmatch(id_antes):                # um cursor que nao e nosso mostra a primeira pagina
             linhas = self._executar(
                 "SELECT id, criado, anonimo, nome, texto FROM comentarios WHERE estado <> 'escondido' AND (criado < %s OR (criado = %s AND id < %s)) "
-                "ORDER BY criado DESC, id DESC LIMIT %s", (int(criado_antes), int(criado_antes), id_antes, limite))
+                "ORDER BY criado DESC, id DESC LIMIT %s", (criado_antes, criado_antes, id_antes, limite))
         else:
             linhas = self._executar("SELECT id, criado, anonimo, nome, texto FROM comentarios WHERE estado <> 'escondido' ORDER BY criado DESC, id DESC LIMIT %s", (limite,))
         saida = []
