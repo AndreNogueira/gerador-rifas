@@ -78,19 +78,15 @@ export function IndiceGuias() {
 
 /**
  * No fim de cada guia: as ligações para os outros guias e para o índice (ligações internas que ajudam quem lê e quem indexa).
- * «/criar» reutiliza-o sem excluir nenhum (`menos=""`), a página inicial excluindo os que já mostra em cartões (uma lista), e com o título do índice (`titulo`), para os seus próprios
- * guias e a sua ligação de entrada sobreviverem à montagem do React (ver `Gerador.tsx`): sem isto, a página inicial perdia
- * TODAS estas ligações depois de montar (só existiam no HTML estático do servidor, que o React substitui).
  */
-export function OutrosGuias({ menos, titulo }: { menos: string | readonly string[]; titulo?: string }) {
+export function OutrosGuias({ menos }: { menos: string }) {
   const { t } = useI18n();
   const { guias } = useGuias();
   if (!guias) return null;
-  const excluidos = typeof menos === "string" ? [menos] : menos;
   return (
     <section className="outros-guias" data-testid="outros-guias">
-      <h2>{titulo ?? t("web_guias_outros")}</h2>
-      <ListaDeGuias guias={guias.filter((g) => !excluidos.includes(g.nome))} />
+      <h2>{t("web_guias_outros")}</h2>
+      <ListaDeGuias guias={guias.filter((g) => g.nome !== menos)} />
       <p>
         <Ligacao para="/como-fazer" data-testid="outros-guias-todos">
           {t("web_guia_todos")}

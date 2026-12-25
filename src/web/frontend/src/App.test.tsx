@@ -383,6 +383,9 @@ describe("pré-visualizar e gerar", () => {
         !b.matches(".secundario, .texto") && !b.closest("details, dialog, .cabecalho, .topo, .aviso-cookies"),
     );
     expect(cheios.map((b) => b.getAttribute("data-testid"))).toEqual(["gerar"]);
+    // dos guias só a ligação ao índice: quem está aqui já está a fazer a rifa
+    expect(within(pagina).getByTestId("inicio-guias")).toHaveAttribute("href", "/como-fazer");
+    expect(within(pagina).queryByTestId("outros-guias")).toBeNull();
     expect(screen.queryByTestId("progresso")).not.toBeInTheDocument();
   });
 
@@ -665,7 +668,24 @@ describe("páginas", () => {
     expect(imagens.map((i) => i.getAttribute("src"))).toContain("/landing/passo-1-pt.webp");
     expect(imagens.every((i) => i.getAttribute("src")?.endsWith("-pt.webp"))).toBe(true); // todas na língua da página
     expect(screen.queryByTestId("indice-escolas")).not.toBeInTheDocument();
-    expect(t("outros-guias-todos")).toHaveAttribute("href", "/como-fazer");
+    expect(screen.queryByTestId("outros-guias")).not.toBeInTheDocument();
+  });
+
+  it("a landing mostra os outros guias só pelo título, antes das perguntas frequentes e sem repetir nenhum", async () => {
+    window.history.pushState(null, "", "/");
+    abrir();
+    const landing = await screen.findByTestId("landing");
+    const seccao = await screen.findByTestId("landing-guias");
+    const faq = await screen.findByTestId("landing-faq");
+    await waitFor(() => expect(within(seccao).getAllByRole("link").length).toBeGreaterThan(1));
+    expect(seccao.compareDocumentPosition(faq) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(within(seccao).getByRole("link", { name: "Todos os guias" })).toHaveAttribute(
+      "href",
+      "/como-fazer",
+    );
+    for (const a of within(seccao).getAllByRole("link"))
+      expect(landing.querySelectorAll(`a[href="${a.getAttribute("href")}"]`)).toHaveLength(1);
+    expect(seccao.querySelector('a[href="/rifas-para-graficas"]')).toBeNull();
   });
 
   it("a landing tem uma secção para gráficas com ligação ao guia delas (issue #356)", async () => {

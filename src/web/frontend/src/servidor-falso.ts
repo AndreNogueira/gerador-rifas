@@ -1054,6 +1054,18 @@ export class ServidorFalso {
             titulo: "Como fazer uma rifa para a associação",
             resumo: "Bilhetes numerados em minutos.",
           },
+          {
+            nome: "numerar",
+            caminho: "/como-numerar-bilhetes-de-rifa",
+            titulo: "Como numerar os bilhetes de uma rifa",
+            resumo: "Numerar bem os bilhetes evita números repetidos.",
+          },
+          {
+            nome: "graficas",
+            caminho: "/rifas-para-graficas",
+            titulo: "Rifas numeradas: guia para gráficas",
+            resumo: "O cliente chega com as rifas já numeradas num PDF.",
+          },
         ],
       });
     if (url.startsWith("/api/guia/")) {

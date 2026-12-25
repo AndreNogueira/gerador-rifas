@@ -148,15 +148,15 @@ _GUIDES_WITH_SUMMARY = ("escolas",)              # resumo de uma linha sob o tí
 def _links_de_ferramentas(lg: str) -> str:
     """O tutorial, o vídeo e o «sobre»: usados tanto por `/criar` como pela página inicial."""
     return (
-        f'<nav><a href="{_escaped_path(lg, "/tutorial")}">{html.escape(_page_name("tut_titulo")(lg))}</a> '
+        f'<p><a href="{_escaped_path(lg, "/tutorial")}">{html.escape(_page_name("tut_titulo")(lg))}</a> '
         f'<a href="{_escaped_path(lg, "/video")}">{html.escape(_page_name("mi_video")(lg))}</a> '
-        f'<a href="{_escaped_path(lg, "/sobre")}">{html.escape(_about_name(lg))}</a></nav>'
+        f'<a href="{_escaped_path(lg, "/sobre")}">{html.escape(_about_name(lg))}</a></p>'
     )
 
 
-def _guias_html(lg: str, menos: tuple[str, ...] = ()) -> str:
+def _guias_html(lg: str, menos: tuple[str, ...]) -> str:
     # os guias «como fazer» já não estão no rodapé (vivem num menu do cabeçalho, que só põe as ligações no DOM aberto): são páginas de
-    # entrada para os motores de pesquisa, por isso a página inicial (e `/criar`) ligam-as sempre aqui — incluindo o seu próprio índice
+    # entrada para os motores de pesquisa, por isso a página inicial liga-as sempre aqui — incluindo o seu próprio índice
     # (`/como-fazer`), que sem isto não tinha nenhuma ligação de entrada. Fica num `<section>` do corpo (nunca num `<nav>`): são ligações
     # contextuais ao conteúdo, não navegação do sítio, e um rastreador só as conta como «in-body» fora de `<nav>`/`<header>`/`<footer>`.
     indice_html = f'<li><a href="{_escaped_path(lg, guias.INDICE)}">{html.escape(_page_name("web_comofazer_titulo")(lg))}</a></li>'
@@ -180,11 +180,13 @@ def _body_home(lg: str) -> str:
     with i18n.com_lingua(lg):
         topicos = tutorial.lista_de_topicos("web")
     passos = "".join(f"<li><strong>{html.escape(topicos[i][1])}.</strong> {html.escape(topicos[i][2].split(chr(10) * 2)[0])}</li>" for i in (1, 3, 4, 5))
+    # dos guias só a ligação ao índice, como no React: quem chega aqui já vem fazer a rifa
+    indice = f'<p><a href="{_escaped_path(lg, guias.INDICE)}">{html.escape(_page_name("web_comofazer_titulo")(lg))}</a></p>'
     return (
         f"<h1>{html.escape(_app_name(lg))}</h1><p>{html.escape(texto('intro', lg))}</p>"
         f"<h2>{html.escape(texto('como', lg))}</h2><ol>{passos}</ol>"
         f"<p>{html.escape(texto('ficheiros', lg, min=config.validade_min()))}</p>"
-        f"{_links_de_ferramentas(lg)}{_guias_html(lg)}"
+        f"{_links_de_ferramentas(lg)}{indice}"
     )
 
 
@@ -238,13 +240,13 @@ def _body_landing(lg: str) -> str:
         f"<section><h2>{_t('web_lp_destaques_titulo')}</h2><p>{_t('web_lp_destaques_subtitulo')}</p><ul>{destaques}</ul></section>"
         f"<section><h2>{_t('web_lp_casos_titulo')}</h2><p>{_t('web_lp_casos_subtitulo')}</p><ul>{casos}</ul></section>"
         f"<section><h2>{_t('web_graficas_t')}</h2><p>{_t('web_graficas_b')}</p>{_print_shops_link(lg)}</section>"
-        f"{_party_tools_html(lg)}"
+        f"{_party_tools_html(lg)}{_guias_html(lg, (*guias.PARA_PUBLICOS, 'graficas'))}"
         f'<section><h2>{_t("web_faq")}</h2><ul>{faq_itens}</ul>'
         f'<p><a href="{_escaped_path(lg, "/perguntas-frequentes")}">{_t("web_lp_faq_ver_todas")}</a></p></section>'
         f"<section><h2>{_t('web_lp_cta_final_titulo')}</h2><p>{_t('web_lp_cta_final_texto')}</p>{cta}</section>"
         f'<p><a href="{_escaped_path(lg, "/comentarios")}">{_t("web_comentarios")}</a> · '
         f'<a href="{_escaped_path(lg, "/opiniao")}">{_t("web_com_escrever")}</a></p>'
-        f"{_links_de_ferramentas(lg)}{_guias_html(lg, guias.PARA_PUBLICOS)}{_linguas_html(lg)}"
+        f"{_links_de_ferramentas(lg)}{_linguas_html(lg)}"
     )
 
 
