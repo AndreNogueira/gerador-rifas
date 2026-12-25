@@ -428,6 +428,7 @@ T = {
     "web_partilha_ficar": "Giữ bản này",
     "web_editor_imagem_invalida": "Ảnh không hợp lệ: hãy dùng PNG hoặc JPG tối đa 1 MB.",
     "err_editor_imagem": "Không dùng được ảnh này. Hãy chọn ảnh PNG hoặc JPG tối đa 1 MB và 2000 px mỗi cạnh.",
+    "err_foto": "Không dùng được ảnh chụp này. Hãy chọn ảnh PNG hoặc JPG tối đa {mb} MB.",
     "web_changelog_windows": "Tải ứng dụng Windows (.exe)",
     "win_m_extras": "Tiện ích",
     "win_opcoes": "Sê-ri, màu và logo…",

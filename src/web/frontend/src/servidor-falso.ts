@@ -315,6 +315,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_precario_foto_tirar: "Tirar a foto",
     web_precario_fotos_dica: "Pode pôr a sua foto em cada artigo.",
     err_editor_imagem: "Não foi possível usar esta imagem. Escolha um PNG ou JPG até 1 MB e 2000 px de lado.",
+    err_foto: "Não foi possível usar esta fotografia. Escolha um PNG ou JPG até {mb} MB.",
     web_precario_tamanhos: "Dois tamanhos (dois preços por artigo)",
     web_precario_rotulos: "Nomes dos dois tamanhos",
     web_precario_tamanho_1: "Pequeno",

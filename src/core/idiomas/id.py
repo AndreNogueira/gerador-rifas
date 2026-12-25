@@ -428,6 +428,7 @@ T = {
     "web_partilha_ficar": "Tetap pakai yang ini",
     "web_editor_imagem_invalida": "Gambar tidak valid: gunakan PNG atau JPG hingga 1 MB.",
     "err_editor_imagem": "Gambar ini tidak dapat digunakan. Pilih PNG atau JPG hingga 1 MB dan 2000 px per sisi.",
+    "err_foto": "Foto ini tidak dapat digunakan. Pilih PNG atau JPG hingga {mb} MB.",
     "web_changelog_windows": "Unduh aplikasi Windows (.exe)",
     "win_m_extras": "Tambahan",
     "win_opcoes": "Seri, warna dan logo…",

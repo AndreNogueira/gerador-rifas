@@ -1069,7 +1069,7 @@ class Precario(Janela):
         try:
             self.fotos[chave] = precario.foto_de_bytes(Path(ficheiro).read_bytes())
         except (core.ErroRifas, OSError) as e:
-            self.l_erro.configure(text=str(e) if isinstance(e, core.ErroRifas) else t("err_editor_imagem"))
+            self.l_erro.configure(text=str(e) if isinstance(e, core.ErroRifas) else t("err_foto", mb=precario.MAX_FOTO_BYTES // 1_000_000))
             return False
         self.l_erro.configure(text="")
         self._precos()

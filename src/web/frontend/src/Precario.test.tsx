@@ -347,6 +347,14 @@ describe("fotos próprias", () => {
     vi.unstubAllGlobals();
   });
 
+  it("uma foto que o browser não aceita diz o limite do preçário, não o do editor", async () => {
+    const grande = new File(["x"], "f.png", { type: "image/png" });
+    Object.defineProperty(grande, "size", { value: 13 * 1024 * 1024 });
+    abrir();
+    await userEvent.upload(await screen.findByTestId("precario-foto-agua"), grande);
+    expect(await screen.findByTestId("dialogo-texto")).toHaveTextContent("PNG ou JPG até 12 MB.");
+  });
+
   it("o que se escreve enquanto a foto é preparada não se perde", async () => {
     const png = new File([new Uint8Array([137, 80, 78, 71])], "f.png", { type: "image/png" });
     let acabar = () => {};

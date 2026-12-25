@@ -310,7 +310,7 @@ def test_a_foto_reduz_se_e_recodifica_sem_metadados():
 def test_uma_foto_que_nao_e_png_nem_jpg_a_serio_e_recusada(mau):
     with pytest.raises(ErroRifas) as e:
         precario.foto_de_bytes(mau)
-    assert e.value.chave == "err_editor_imagem"
+    assert (e.value.chave, e.value.params) == ("err_foto", {"mb": 8})
 
 
 def test_a_foto_vem_num_data_url_e_so_png_ou_jpg_passam():
@@ -514,7 +514,7 @@ def _png_de(largura, altura) -> bytes:
 
 
 def test_as_imagens_tem_um_maximo_de_pixeis():
-    for ler, chave in ((precario.foto_de_bytes, "err_editor_imagem"), (precario.logo_de_bytes, "err_logotipo")):
+    for ler, chave in ((precario.foto_de_bytes, "err_foto"), (precario.logo_de_bytes, "err_logotipo")):
         assert ler(_png_de(2500, 2500))
         with pytest.raises(ErroRifas) as e:
             ler(_png_de(5001, 5001))

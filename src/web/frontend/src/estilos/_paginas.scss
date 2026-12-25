@@ -252,6 +252,11 @@
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
+    // no telemóvel, um por linha: em duas colunas um valor grande partia e o «€» passava sozinho para a linha seguinte
+    @media (max-width: 30rem) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
     > div {
       display: grid;
       grid-template-rows: 1fr auto; // os valores de uma fila ficam na mesma linha, mesmo com etiquetas de tamanhos diferentes

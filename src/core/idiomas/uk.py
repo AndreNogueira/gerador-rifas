@@ -428,6 +428,7 @@ T = {
     "web_partilha_ficar": "Залишити цей",
     "web_editor_imagem_invalida": "Недійсне зображення: використайте PNG або JPG до 1 МБ.",
     "err_editor_imagem": "Не вдалося використати це зображення. Виберіть PNG або JPG до 1 МБ і до 2000 px за стороною.",
+    "err_foto": "Не вдалося використати цю фотографію. Виберіть PNG або JPG до {mb} МБ.",
     "web_changelog_windows": "Завантажити застосунок для Windows (.exe)",
     "win_m_extras": "Додатково",
     "win_opcoes": "Серії, колір і логотип…",

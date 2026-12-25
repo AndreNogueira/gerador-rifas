@@ -428,6 +428,7 @@ T = {
     "web_partilha_ficar": "Queda't amb aquest",
     "web_editor_imagem_invalida": "Imatge no vàlida: feu servir un PNG o JPG d'un màxim d'1 MB.",
     "err_editor_imagem": "No s'ha pogut fer servir aquesta imatge. Trieu un PNG o JPG de fins a 1 MB i 2000 px per costat.",
+    "err_foto": "No s'ha pogut fer servir aquesta fotografia. Trieu un PNG o JPG de fins a {mb} MB.",
     "web_changelog_windows": "Baixa l'aplicació per a Windows (.exe)",
     "win_m_extras": "Extres",
     "win_opcoes": "Sèries, color i logotip…",

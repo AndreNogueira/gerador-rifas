@@ -6,7 +6,7 @@ import { CriarCombo } from "./CriarCombo";
 import { guardarBlob, useUmPedidoPorBotao } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { Etiquetas } from "./Etiquetas";
-import { prepararFoto } from "./foto";
+import { MAX_ORIGINAL_MB, prepararFoto } from "./foto";
 import { IconesArtigo, Miniatura } from "./IconesArtigo";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
@@ -582,7 +582,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
     try {
       mudarFoto(chave, await prepararFoto(ficheiro));
     } catch {
-      aviso(t("err_editor_imagem"));
+      aviso(t("err_foto", { mb: MAX_ORIGINAL_MB }));
     }
   };
   /** Tira a linha e deixa o foco no «Tirar» do artigo seguinte (ou no título da lista, se era o último): o botão carregado desaparece. */
