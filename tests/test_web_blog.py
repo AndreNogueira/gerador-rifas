@@ -6,6 +6,7 @@ import json
 import re
 import unicodedata
 from collections import Counter
+from pathlib import Path
 
 import pytest
 
@@ -142,7 +143,7 @@ def test_o_html_inicial_leva_o_texto_todo_as_ligacoes_e_os_dados_estruturados(c,
         nos = {n["@type"]: n for b in blocos for n in b.get("@graph", [b])}
         video, artigo = nos["VideoObject"], nos["BlogPosting"]
         assert (video["uploadDate"], video["duration"], video["name"]) == (a.data, a.duracao, a.video_titulo)
-        assert a.video_id in video["thumbnailUrl"] and artigo["video"] == {"@id": video["@id"]} and artigo["headline"] == dados["titulo"]
+        assert video["thumbnailUrl"].endswith(f"/blog/{nome}.webp") and artigo["video"] == {"@id": video["@id"]} and artigo["headline"] == dados["titulo"]
         assert nos["BreadcrumbList"]["itemListElement"][1]["item"] == f"{URL}{prefixo}/blog"
 
 
@@ -161,3 +162,8 @@ def test_o_blog_esta_no_sitemap_e_no_llms_e_o_exemplo_antigo_redireciona(c):
 def test_o_texto_traduzido_nao_e_o_portugues(lg):
     for nome in blog.NOMES:
         assert blog.artigo(nome, lg)["titulo"] != blog.artigo(nome, "pt")["titulo"]
+
+
+def test_a_miniatura_de_cada_video_e_do_proprio_site():
+    pasta = Path(__file__).resolve().parents[1] / "src/web/frontend/public/blog"
+    assert {p.stem for p in pasta.glob("*.webp")} == set(blog.NOMES)

@@ -84,7 +84,7 @@ CSP_RELATORIO = (
     "script-src 'self' 'unsafe-inline' https://pagead2.googlesyndication.com https://*.googlesyndication.com https://*.google.com "
     "https://*.doubleclick.net https://fundingchoicesmessages.google.com https://*.adtrafficquality.google; "
     "style-src 'self' 'unsafe-inline'; "
-    "img-src 'self' data: blob: https://*.googlesyndication.com https://*.google.com https://*.gstatic.com https://*.doubleclick.net https://i.ytimg.com; "
+    "img-src 'self' data: blob: https://*.googlesyndication.com https://*.google.com https://*.gstatic.com https://*.doubleclick.net; "
     "font-src 'self' data:; "
     "connect-src 'self' https://api.drand.sh https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google; "
     "frame-src 'self' https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://*.adtrafficquality.google https://www.youtube-nocookie.com; "

@@ -11,7 +11,7 @@ SECCOES = {
     ("galeria", 3): {
         "titulo": "Data, prêmios e letras",
         "paragrafos": [
-            "A data pode sair no formato do seu idioma, com um texto antes, como «Sorteio em». Os prêmios ficam todos com a mesma letra, que encolhe quando são muitos ou compridos, por isso escreva curto: «Cesta de Natal» lê-se melhor do que uma frase. A letra dos desenhos só tem o alfabeto latino; se escrever em outro alfabeto, aparece um aviso.",
+            "A data pode sair no formato do seu idioma, com um texto antes, como «Sorteio em». Os prêmios ficam todos com a mesma letra, que encolhe quando são muitos ou compridos, por isso escreva curto: «Cesta de Natal» lê-se melhor do que uma frase. Os textos podem ir em alfabeto latino, grego ou cirílico, e também em chinês, japonês ou coreano. Em hindi, árabe ou hebraico aparece um aviso, porque os desenhos não têm essas letras.",
             "O número da autorização é opcional e sai em letra pequena. O site não o verifica: confirme no Ministério da Fazenda, quando a autorização prévia for necessária, o que o bilhete tem de trazer.",
         ],
     },

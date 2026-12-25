@@ -80,7 +80,7 @@ ARTIGOS = {
             ]},
             {"titulo": "Guardar o desenho para outra altura", "paragrafos": [
                 "Quando o serviço o permite, o botão {t:web_editor_partilhar} copia uma ligação para o desenho. Fica guardado 90 dias, sem as imagens, e quem tiver a ligação pode abri-lo, por isso não escreva lá dados pessoais. É uma boa forma de pedir a um colega que reveja os textos.",
-                "Depois de gerar os bilhetes, veja também o guia sobre impressão em gráfica se a tiragem for grande: há cuidados com as margens e o corte que poupam uma reimpressão.",
+                "Depois de gerar os bilhetes, veja também o {graficas:guia de impressão em gráfica} se a tiragem for grande: há cuidados com as margens e o corte que poupam uma reimpressão.",
             ]},
         ],
     },
@@ -105,7 +105,7 @@ ARTIGOS = {
                 "O preço do bilhete e o número da autorização, se os quiser impressos.",
             ]},
             {"titulo": "Data, prémios e letras", "paragrafos": [
-                "A data pode sair no formato da sua língua, com um texto antes, como «Sorteio a». Os prémios ficam todos com a mesma letra, que encolhe quando são muitos ou compridos, por isso escreva curto: «Cabaz de Natal» lê-se melhor do que uma frase. A letra dos desenhos só tem o alfabeto latino; se escrever noutro alfabeto, aparece um aviso.",
+                "A data pode sair no formato da sua língua, com um texto antes, como «Sorteio a». Os prémios ficam todos com a mesma letra, que encolhe quando são muitos ou compridos, por isso escreva curto: «Cabaz de Natal» lê-se melhor do que uma frase. Os textos podem ir em alfabeto latino, grego ou cirílico, e também em chinês, japonês ou coreano. Em hindi, árabe ou hebraico aparece um aviso, porque os desenhos não têm essas letras.",
                 "O número da autorização é opcional e sai em letra pequena. O site não o verifica: pergunte a quem passa a licença o que o bilhete tem de trazer. Em Portugal é a câmara municipal.",
             ]},
             {"titulo": "Quantos bilhetes por folha", "paragrafos": [
@@ -185,7 +185,7 @@ ARTIGOS = {
             ]},
             {"titulo": "O logótipo", "paragrafos": [
                 "O campo {t:web_logotipo} aparece quando o modelo é de um só bilhete, repetido na folha. É o caso dos desenhos da galeria, do editor e de muitos modelos do Canva. Aceita PNG ou JPG até 2 MB, e o PNG mantém a transparência, por isso um emblema sem fundo fica melhor.",
-                "Depois escolha o canto em {t:web_logo_posicao} e a dimensão em {t:web_logo_tamanho}, entre 10 % e 40 % da altura do bilhete. O logótipo sai em todos os bilhetes, não só no primeiro.",
+                "Em {t:web_logo_posicao}, a opção {t:web_precario_auto} procura um sítio onde o emblema não tape o número; se preferir, escolha um canto. Acerte a dimensão em {t:web_logo_tamanho}, entre 10 % e 40 % da altura do bilhete. O logótipo sai em todos os bilhetes, não só no primeiro.",
                 "Se o seu PDF já tem vários bilhetes por página, o campo não aparece. Nesse caso ponha o emblema no desenho antes de exportar, ou exporte um bilhete só e deixe o gerador montar a folha.",
             ]},
             {"titulo": "Cores por série", "paragrafos": [
@@ -193,7 +193,7 @@ ARTIGOS = {
                 "É útil para separar bilhetes de adulto e de criança, duas secções do clube ou dois sorteios no mesmo dia. Quem está na banca vê logo de que série é o talão que tem na mão.",
             ]},
             {"titulo": "Ver antes de imprimir", "paragrafos": [
-                "Carregue em {t:previa} depois de cada mudança. Confirme que o emblema não tapa o número, o preço nem a data. Se tapar, mude de canto ou diminua o tamanho. Uma imagem pequena esticada fica desfocada no papel, por isso use o ficheiro original e não uma captura tirada de uma rede social.",
+                "Carregue em {t:previa} depois de cada mudança. Confirme que o emblema não tapa o número, o preço nem a data. Se tapar um número, o site avisa; mude de canto ou diminua o tamanho. Uma imagem pequena esticada fica desfocada no papel, por isso use o ficheiro original e não uma captura tirada de uma rede social.",
                 "Se for imprimir a preto e branco, imagine o resultado: duas cores diferentes podem dar o mesmo cinzento. Nesse caso confie no prefixo, não na cor, para distinguir as séries.",
             ]},
             {"titulo": "Três exemplos", "paragrafos": [
@@ -266,7 +266,7 @@ ARTIGOS = {
                 "Em caso de dúvida, o que resolve é o talão e a lista de vendas: quem ficou com aquele número, quando pagou e a quem. O QR é uma ajuda para confirmar os dados do bilhete, não substitui esse registo.",
             ]},
             {"titulo": "Como ligar", "paragrafos": [
-                "Na página {criar:para criar as rifas}, escolha o modelo e os números como habitualmente. Se o modelo é de um só bilhete repetido na folha, aparece a caixa {t:web_qr} entre as opções. Ligue-a e ajuste {t:web_qr_posicao} e {t:web_qr_tamanho}, para o código não tapar nada importante.",
+                "Na página {criar:para criar as rifas}, escolha o modelo e os números como habitualmente. Se o modelo é de um só bilhete repetido na folha, aparece a caixa {t:web_qr} entre as opções. Ligue-a. Em {t:web_qr_posicao}, a opção {t:web_precario_auto} foge dos números; também pode escolher um canto e mudar {t:web_qr_tamanho}. Veja sempre a pré-visualização, para o código não tapar nada importante.",
                 "Há um limite próprio: até {max_qr} números por pedido com QR, menos do que os {max_numeros} sem ele. Se a caixa não aparecer, ou o modelo já tem vários bilhetes por página, ou a opção não está ativa no serviço.",
             ]},
             {"titulo": "O identificador da rifa", "paragrafos": [
@@ -358,7 +358,7 @@ ARTIGOS = {
             {"titulo": "O que o site conta", "paragrafos": [
                 "Para saber se o serviço é usado, registam-se contagens: visitas, gerações, descargas, a língua, o tema, o tipo de ecrã e o código do país. A política diz que não se guardam endereços IP nem nomes de ficheiros nem o conteúdo deles. O endereço IP é usado em memória, por instantes, para limitar pedidos e travar abusos, e o fornecedor de alojamento pode registá-lo nos seus registos técnicos.",
                 "A {privacidade:política de privacidade} é o texto que vale. Leia-a, sobretudo se representa uma escola ou uma entidade com regras próprias sobre dados.",
-                "Nos artigos do blog, a miniatura do vídeo vem dos servidores do YouTube. O leitor do vídeo só é carregado quando carrega nele.",
+                "Nos artigos do blog, a imagem do vídeo vem deste site. O leitor do YouTube só abre depois de carregar nela, e a partir daí o seu browser fala com o YouTube.",
             ]},
             {"titulo": "Trabalhar a várias mãos", "paragrafos": [
                 "Sem contas, a partilha faz-se com ficheiros. Quem prepara a rifa envia o PDF a quem imprime, e a lista CSV a quem regista as vendas. Para outra pessoa repetir o trabalho, junte o modelo, o ficheiro dos algarismos e a ligação copiada, que traz os números e as opções.",

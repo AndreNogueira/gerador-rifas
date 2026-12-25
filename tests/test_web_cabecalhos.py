@@ -54,9 +54,9 @@ def test_a_csp_e_so_de_relatorio_e_cobre_o_que_o_site_carrega(c):
 
 
 @pytest.mark.parametrize("diretiva,origem", [("img-src", "blob:"), ("connect-src", "https://api.drand.sh"),
-                                             ("frame-src", "https://www.youtube-nocookie.com"), ("img-src", "https://i.ytimg.com")])
+                                             ("frame-src", "https://www.youtube-nocookie.com")])
 def test_a_csp_nao_conta_como_violacao_o_que_o_proprio_site_faz(diretiva, origem):
-    """As pré-visualizações são imagens `blob:` o sorteio vai buscar a semente ao drand (#338) e os artigos do blog mostram a miniatura e o leitor do YouTube (#388): sem isto, cada uso contava como uma violação."""
+    """As pré-visualizações são imagens `blob:` o sorteio vai buscar a semente ao drand (#338) e os artigos do blog abrem o leitor do YouTube (#388): sem isto, cada uso contava como uma violação."""
     diretivas = {nome: valores for nome, *valores in (d.split() for d in CSP_RELATORIO.split(";"))}
     assert origem in diretivas[diretiva] and origem not in diretivas["default-src"] + diretivas["script-src"]
 

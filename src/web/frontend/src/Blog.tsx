@@ -51,7 +51,7 @@ export function Blog({ nome }: { nome: string }) {
                 )}
               </section>
             ))}
-            <VideoYoutube videoId={artigo.video_id} titulo={artigo.titulo} />
+            <VideoYoutube videoId={artigo.video_id} titulo={artigo.titulo} imagem={`/blog/${nome}.webp`} />
             <h2>{t("web_comofazer_titulo")}</h2>
             <ul className="lista-guias">
               {artigo.guias.map((g) => (

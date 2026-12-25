@@ -61,6 +61,7 @@ CAMINHOS = {nome: a.caminho for nome, a in ARTIGOS.items()}
 DESTINOS = {k: v for k, v in ligacoes.FERRAMENTAS.items() if v[1]} | {
     "api": ligacoes.FERRAMENTAS["api"],
     "criar": ("/criar", "web_lp_cta"),
+    "graficas": ("/rifas-para-graficas", "web_comofazer_titulo"),        # sempre com rótulo próprio
     "modelos": ("/modelos-de-rifa", "web_modelos_t"),
     "tutorial": ("/tutorial", "tut_titulo"),
     "faq": ("/perguntas-frequentes", "web_faq"),

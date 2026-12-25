@@ -80,7 +80,7 @@ ARTIGOS = {
             ]},
             {"titulo": "Saving the design for later", "paragrafos": [
                 "Where the service allows it, {t:web_editor_partilhar} copies a link to your design. It is kept for 90 days, without the images, and anyone with the link can open it, so do not put personal details in it. It is a good way to ask a colleague to proofread.",
-                "If the print run is large, read the guide for print shops too: a few checks on margins and cutting can save a reprint.",
+                "If the print run is large, read the {graficas:guide to print shops} too: a few checks on margins and cutting can save a reprint.",
             ]},
         ],
     },
@@ -103,7 +103,7 @@ ARTIGOS = {
                 "The ticket price and the licence number, if you want them printed.",
             ]},
             {"titulo": "Date, prizes and lettering", "paragrafos": [
-                "The date can appear in your language's format, with a few words in front such as “Draw on”. All prizes share one type size, which shrinks when there are many or long ones, so keep them short: “Christmas hamper” reads better than a full sentence. The lettering covers the Latin alphabet only; if you type another alphabet, a warning appears.",
+                "The date can appear in your language's format, with a few words in front such as “Draw on”. All prizes share one type size, which shrinks when there are many or long ones, so keep them short: “Christmas hamper” reads better than a full sentence. You can write in the Latin, Greek or Cyrillic alphabets, and also in Chinese, Japanese or Korean. Hindi, Arabic and Hebrew bring up a warning, because the designs do not have those letters.",
                 "The licence number is optional and printed small. The site does not check it: ask whoever issues the licence what your ticket has to carry.",
             ]},
             {"titulo": "How many tickets per sheet", "paragrafos": [
@@ -181,7 +181,7 @@ ARTIGOS = {
             ]},
             {"titulo": "The logo", "paragrafos": [
                 "The {t:web_logotipo} field appears when your design is a single ticket repeated across the sheet. That covers the gallery designs, the editor and many Canva files. It accepts PNG or JPG up to 2 MB, and PNG keeps transparency, so a badge without a background looks better.",
-                "Then choose the corner under {t:web_logo_posicao} and the size under {t:web_logo_tamanho}, between 10% and 40% of the ticket height. The logo prints on every ticket, not just the first.",
+                "Under {t:web_logo_posicao}, the {t:web_precario_auto} option looks for a spot where the badge does not cover the number; you can also pick a corner. Set the size under {t:web_logo_tamanho}, between 10% and 40% of the ticket height. The logo prints on every ticket, not just the first.",
                 "If your PDF already has several tickets per page, the field does not appear. In that case add the badge to the design before exporting, or export a single ticket and let the generator build the sheet.",
             ]},
             {"titulo": "A colour for each series", "paragrafos": [
@@ -189,7 +189,7 @@ ARTIGOS = {
                 "This helps to separate adult and child tickets, two sections of a club or two draws on the same day. Whoever is on the stall can see at once which series a stub belongs to.",
             ]},
             {"titulo": "Look before you print", "paragrafos": [
-                "Press {t:previa} after each change. Make sure the badge does not cover the number, the price or the date. If it does, move it to another corner or make it smaller. A small image stretched up looks blurred on paper, so use the original file rather than a screenshot from social media. One printed test sheet shows both the colour and the sharpness.",
+                "Press {t:previa} after each change. Make sure the badge does not cover the number, the price or the date. If it covers a number, the site warns you; move it to another corner or make it smaller. A small image stretched up looks blurred on paper, so use the original file rather than a screenshot from social media. One printed test sheet shows both the colour and the sharpness.",
                 "If you will print in black and white, picture the result: two different colours can turn into the same grey. In that case rely on the prefix, not the colour, to tell series apart.",
             ]},
             {"titulo": "Three examples", "paragrafos": [
@@ -260,7 +260,7 @@ ARTIGOS = {
                 "When in doubt, the stub and your sales record decide: who took that number, when they paid and to whom. The QR code helps to confirm the details on a ticket; it does not replace that record.",
             ]},
             {"titulo": "How to switch it on", "paragrafos": [
-                "In the {criar:ticket generator}, choose your design and numbers as usual. If the design is a single ticket repeated on the sheet, the {t:web_qr} box appears among the options. Tick it and adjust {t:web_qr_posicao} and {t:web_qr_tamanho} so the code covers nothing important.",
+                "In the {criar:ticket generator}, choose your design and numbers as usual. If the design is a single ticket repeated on the sheet, the {t:web_qr} box appears among the options. Tick it. Under {t:web_qr_posicao}, the {t:web_precario_auto} option keeps clear of the numbers; you can also pick a corner and change {t:web_qr_tamanho}. Always check the preview, so the code covers nothing important.",
                 "It has its own limit: up to {max_qr} numbers per request with QR codes, fewer than the {max_numeros} allowed without. If the box does not appear, either your design already has several tickets per page or the option is not enabled on the service.",
             ]},
             {"titulo": "The raffle identifier", "paragrafos": [
@@ -352,7 +352,7 @@ ARTIGOS = {
             {"titulo": "What the site counts", "paragrafos": [
                 "To learn whether the service is used, it records counts: visits, generations, downloads, language, theme, screen type and country code. The policy says that IP addresses, file names and file contents are not stored. The IP address is used in memory for a moment to limit requests and curb abuse, and the hosting provider may record it in its technical logs.",
                 "The {privacidade:privacy policy} is the text that counts. Read it, especially if you represent a school or a body with its own data rules.",
-                "In these blog articles the video thumbnail comes from YouTube's servers. The video player itself only loads when you click it.",
+                "In these blog articles the video image comes from this site. The YouTube player only opens after you click it, and from then on your browser talks to YouTube.",
             ]},
             {"titulo": "Working as a team", "paragrafos": [
                 "Without accounts, you share by sharing files. Whoever prepares the raffle sends the PDF to whoever prints it, and the CSV list to whoever records sales. For someone else to redo the job, send them the design, the digits file and the copied link, which carries the numbers and options.",

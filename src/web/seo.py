@@ -620,7 +620,7 @@ def _blog_posting(pagina: Pagina, base: str, lg: str) -> dict:
     nome = _BLOG_POR_CAMINHO[pagina.caminho]
     a = blog.ARTIGOS[nome]
     url = _url(base, pagina.caminho, lg)
-    miniatura = f"https://i.ytimg.com/vi/{a.video_id}/maxresdefault.jpg"
+    miniatura = f"{base}/blog/{nome}.webp"
     titulo = blog.artigo(nome, lg)["titulo"]
     video = {"@type": "VideoObject", "@id": f"{url}#video", "name": a.video_titulo, "description": pagina.descricao(lg),
              "thumbnailUrl": miniatura, "uploadDate": a.data, "duration": a.duracao, "inLanguage": "en",
