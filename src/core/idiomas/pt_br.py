@@ -8,4 +8,6 @@ OVERRIDES: dict[str, str] = {
     "web_lp_passo3_b": "Pronto para imprimir e cortar, com até 30 000 números de uma vez.",
     "web_lp_caso_escolas": "Para o passeio escolar, o material da sala ou a festa de Natal.",
     "web_lp_caso_clubes": "Para o equipamento, as viagens ou a próxima temporada.",
+    # a licença de uma rifa não se pede à prefeitura (issue #303; as fontes estão em `web/guias/pt_br.py`)
+    "web_aviso_licenca": "No Brasil, as rifas são reguladas por lei federal e, em regra, dependem de autorização prévia. Confira as regras no site do Ministério da Fazenda antes de vender.",
 }

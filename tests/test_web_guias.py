@@ -180,3 +180,22 @@ def test_a_folha_do_metodo_nao_promete_que_a_camara_aceita(c):
     m = c.get("/api/guia/sorteio", headers={"X-Lingua": "pt"}).json()["metodo"]
     assert "Esta exigência só foi confirmada em Lisboa" in m["intro"] and "não garante a autorização" in m["intro"]
     assert c.get("/api/guia/escolas").json()["metodo"] is None
+
+
+# ------------------------------------------------------------------ #303: no Brasil a licença de uma rifa não se pede à prefeitura
+def test_nenhuma_pagina_do_brasil_indica_a_prefeitura_como_autoridade_da_rifa():
+    """Em todas as páginas e em toda a interface (também a da app Windows). No guia do preçário a licença é a do evento: aí pode ficar."""
+    preco = guias.CAMINHOS["precario"]
+    com = [caminho for caminho, p in seo.ROTAS.items() if caminho != preco
+           and "prefeitura" in f"{p.titulo('pt-br')} {p.descricao('pt-br')} {p.corpo('pt-br')}".lower()]
+    assert com == []
+    assert [k for k, v in i18n.TEXTOS["pt-br"].items() if "prefeitura" in v.lower()] == []
+    assert "prefeitura" in seo.ROTAS[preco].corpo("pt-br")
+
+
+def test_no_brasil_remete_para_o_ministerio_da_fazenda_sem_dizer_que_e_proibido():
+    textos = [guias.guia(n, "pt-br")["passos"][0]["texto"] for n in (*guias.PARA_PUBLICOS, "sorteio")]
+    textos += [guias.guia("comparacao", "pt-br")["passos"][2]["texto"], i18n.TEXTOS["pt-br"]["web_aviso_licenca"]]
+    for x in textos:
+        assert "Ministério da Fazenda" in x and "autorização prévia" in x and "proibid" not in x, x
+    assert "Portugal" not in guias.guia("igrejas", "pt-br")["passos"][0]["texto"]

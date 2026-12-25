@@ -560,6 +560,14 @@ DADOS: dict[str, list[tuple[str, str]]] = {
 for _lg, _pares in _novas.DADOS.items():
     DADOS[_lg] = _pares
 DADOS["pt-br"] = _ptbr.derivar_tudo(DADOS["pt"])      # o portugues do Brasil deriva-se do de Portugal (core/ptbr.py)
+# ... menos a licença: no Brasil não se pede à prefeitura (issue #303; as fontes estão em `guias/pt_br.py`). Sem revisão jurídica.
+LICENCA_BR = ("No Brasil, as rifas são reguladas por lei federal (Lei 5.768/1971) e, em regra, dependem de autorização prévia. Segundo o Ministério da "
+              "Fazenda, o sorteio com venda de bilhetes só é permitido a entidades beneficentes. Este serviço não sabe qual é o seu caso: confira as "
+              "regras no site do ministério antes de vender. ")
+FONTE_LICENCA_BR = {"texto": "As rifas são permitidas no Brasil? (Ministério da Fazenda)",
+                    "para": "https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas/apostas-de-quota-fixa/tire-suas-duvidas/rifas/as-rifas-sao-permitidas-no"}
+_LICENCA = next(i for i, (_, r) in enumerate(DADOS["pt"]) if "{como_fazer}" in r)      # a pergunta da licença
+DADOS["pt-br"][_LICENCA] = (DADOS["pt-br"][_LICENCA][0], LICENCA_BR + DADOS["pt-br"][_LICENCA][1][DADOS["pt-br"][_LICENCA][1].index("Os guias passo a passo"):])
 
 N_PERGUNTAS = len(DADOS["pt"])
 # as perguntas a que se liga de fora (`/perguntas-frequentes#<id>`): {posicao: id}; o guia de numeracao liga a estas duas (#305)
@@ -603,7 +611,8 @@ def perguntas(lingua: str = "pt") -> list[dict]:
     valores = _valores(lingua)
     saida = [{"pergunta": p.format_map(valores), "resposta": r.format_map(valores), "id": ANCORAS.get(i, "")} for i, (p, r) in enumerate(pares)]
     if lingua == "pt":
-        licenca = next(i for i, (_, r) in enumerate(pares) if "{como_fazer}" in r)     # a pergunta da licença
-        saida[licenca]["resposta"] = saida[licenca]["resposta"].replace(_ANTES_DE, f" {LICENCA_PT}{_ANTES_DE}")
-        saida[licenca]["fonte"] = FONTE_LICENCA_PT
+        saida[_LICENCA]["resposta"] = saida[_LICENCA]["resposta"].replace(_ANTES_DE, f" {LICENCA_PT}{_ANTES_DE}")
+        saida[_LICENCA]["fonte"] = FONTE_LICENCA_PT
+    if lingua == "pt-br":
+        saida[_LICENCA]["fonte"] = FONTE_LICENCA_BR
     return saida

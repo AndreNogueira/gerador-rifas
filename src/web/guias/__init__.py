@@ -10,7 +10,7 @@ from __future__ import annotations
 from core import ptbr as _ptbr
 
 from ..seo_textos import sobreposto
-from . import associacoes, bombeiros, clubes, comparacao, escolas, exemplo, festas, folha, igrejas, ligacoes, novas, numerar, precario, quantos, sorteio, sorteio_metodo
+from . import associacoes, bombeiros, clubes, comparacao, escolas, exemplo, festas, folha, igrejas, ligacoes, novas, numerar, precario, pt_br, quantos, sorteio, sorteio_metodo
 
 DADOS = {"escolas": escolas.DADOS, "associacoes": associacoes.DADOS, "clubes": clubes.DADOS, "bombeiros": bombeiros.DADOS, "festas": festas.DADOS, "igrejas": igrejas.DADOS}
 for _nome, _novas in (("escolas", novas.ESCOLAS), ("associacoes", novas.ASSOCIACOES), ("clubes", novas.CLUBES), ("bombeiros", novas.BOMBEIROS), ("festas", novas.FESTAS), ("igrejas", novas.IGREJAS)):
@@ -31,7 +31,9 @@ DADOS["escolas"]["pt-br"]["titulo"] = "Como organizar uma rifa na escola"
 # o mesmo problema: "Exemplo resolvido: a rifa de Natal da escola" nao tem palavra do glossario para trocar
 DADOS["exemplo"]["pt-br"]["titulo"] = "Exemplo inventado de rifa de Natal numa escola"
 # a folha do metodo do sorteio para juntar ao pedido de autorizacao (issue #310): so o guia do sorteio a tem
-sorteio_metodo.METODO["pt-br"] = {**_ptbr.derivar_tudo(sorteio_metodo.METODO["pt"]), "titulo": "O que entregar à prefeitura"}
+sorteio_metodo.METODO["pt-br"] = {**_ptbr.derivar_tudo(sorteio_metodo.METODO["pt"]), **pt_br.METODO}
+# a licença de uma rifa não se pede à prefeitura (issue #303): textos próprios
+pt_br.adaptar(DADOS)
 # pt explica «talao, tambem chamado canhoto» (#311); no Brasil «talao» ja se troca por «canhoto» e a explicacao repetia a palavra
 DADOS["numerar"]["pt-br"]["passos"] = [(t, x.replace(", também chamado canhoto", "")) for t, x in DADOS["numerar"]["pt-br"]["passos"]]
 N_PASSOS, N_DICAS = 5, 3
