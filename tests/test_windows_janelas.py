@@ -105,3 +105,76 @@ def test_guardar_ou_abrir_o_ficheiro_deixa_a_janela_sem_alteracoes(mundo, tmp_pa
         j.v_titulo.set("Outra vez")
         j._guardar_pdf(str(tmp_path / "x.pdf"))                                   # um PDF não se volta a abrir: não conta como guardado
         assert not j.pode_fechar()
+
+
+# ------------------------------------------------------------------ o que se guarda volta a abrir igual (#447)
+def _precario_simples(j):
+    j.linhas, j.v_preco, j.v_preco2 = [], {}, {}
+    j.v_titulo.set("Festa")
+    j.v_meu.set("Bolo")
+    j._juntar()
+
+
+def test_um_precario_que_nao_se_voltava_a_abrir_nao_se_guarda_e_diz_porque(mundo, tmp_path):
+    j, f = mundo.abrir("precario"), tmp_path / "x.precario"
+    _precario_simples(j)
+    j.v_meu.set("Bolo 🎂")
+    j._juntar()
+    assert j._guardar_ficheiro(str(f)) is None and not f.exists() and "🎂" in j.l_erro.cget("text")
+    _precario_simples(j)
+    for i in range(12):
+        j.v_meu.set(f"Artigo {'abcdefghijkl'[i]}")
+        j._juntar()
+    j.v_formato.set(j._formatos["A6x4"])                                          # 13 artigos num cartão de 12
+    assert j._guardar_ficheiro(str(f)) is None and not f.exists() and "12" in j.l_erro.cget("text")
+    assert not j.pode_fechar()
+
+
+def test_o_precario_guardado_volta_igual(mundo, tmp_path):
+    j, f = mundo.abrir("precario"), tmp_path / "x.precario"
+    _precario_simples(j)
+    j.v_tamanhos.set(True)
+    j._precos()
+    j.v_rotulo1.set("Extra-grande")                                                # 12 letras: a caixa fica com as 10 que cabem
+    assert j.v_rotulo1.get() == "Extra-gran"
+    chave = j.linhas[0]["chave"]
+    j.v_preco[chave].set("1,505")
+    j.v_preco2[chave].set("2")
+    antes = j.precario()
+    assert (antes.linhas[0].preco, antes.linhas[0].preco2) == (1510, 2000)         # o preço às casas da moeda, como se desenha
+    assert j._guardar_ficheiro(str(f)) == f
+    j.v_titulo.set("Outra")
+    j.v_preco[chave].set("9")
+    assert j._abrir_ficheiro(str(f)) and j.precario() == antes
+
+
+def test_um_cartaz_que_nao_se_voltava_a_abrir_nao_se_guarda_e_diz_porque(mundo, tmp_path):
+    j, f = mundo.abrir("cartaz"), tmp_path / "x.cartaz"
+    for estragar, consertar in ((lambda: j.v_titulo.set(""), lambda: j.v_titulo.set("Festa")),
+                                (lambda: j.v_link.set("www.festa.pt"), lambda: j.v_link.set("https://www.festa.pt")),
+                                (lambda: (j._mais_item(), j.programa[-1]["hora"].set("21h")), lambda: j.programa[-1]["atividade"].set("Jantar"))):
+        estragar()
+        assert j._guardar_ficheiro(str(f)) is None and not f.exists() and j.l_erro.cget("text")
+        consertar()
+    antes = j.cartaz()
+    assert j._guardar_ficheiro(str(f)) == f
+    j.v_titulo.set("Outro")
+    assert j._abrir_ficheiro(str(f)) and j.cartaz() == antes
+
+
+def test_o_pedido_guardado_volta_igual_ou_diz_o_campo_que_nao_serve(mundo, tmp_path, monkeypatch):
+    app, f = mundo.app, tmp_path / "x.rifas"
+    monkeypatch.setattr(mundo.A.filedialog, "asksaveasfilename", lambda **k: str(f))
+    saltar = ", ".join(f"{i * 1_000_000}-{i * 1_000_000 + 9}" for i in range(1, 51))   # 50 intervalos, o máximo do motor
+    assert len(saltar) > 400
+    app.v_fim.set("99999 ")
+    app.v_max.set("1_000")
+    app.v_saltar.set(saltar)
+    assert app._guardar_pedido() == f
+    app._limpar_tudo()
+    app.v_saltar.set("7")
+    assert app._abrir_pedido(str(f))
+    assert (app.v_fim.get(), app.v_max.get(), app.v_saltar.get()) == ("99999", "1000", saltar)
+    f.unlink()
+    app.v_fim.set("muitos")
+    assert app._guardar_pedido() is None and not f.exists() and mundo.avisos == ["«Até» tem de ser um número inteiro."]

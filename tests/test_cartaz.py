@@ -214,6 +214,15 @@ def test_um_ficheiro_estragado_da_err_pedido_ficheiro(dados):
     assert e.value.chave == "err_pedido_ficheiro" and ".cartaz" in e.value.em("pt")          # diz que ficheiro escolher
 
 
+@pytest.mark.parametrize("mau,chave", [(Cartaz(), "err_cartaz_titulo"), (Cartaz(titulo="Festa", link="www.festa.pt"), "err_cartaz_link"),
+                                       (Cartaz(titulo="Festa", programa=(ItemPrograma("21h", ""),)), "err_cartaz_programa")])
+def test_um_cartaz_que_nao_se_voltava_a_abrir_nao_se_escreve(mau, chave):
+    """#447."""
+    with pytest.raises(ErroRifas) as e:
+        cz.para_bytes(mau)
+    assert e.value.chave == chave
+
+
 # ------------------------------------------------------------------ a legibilidade do painel (contraste sobre o fundo cheio, nunca sobre papel)
 @pytest.mark.parametrize("id_", [d.id for d in cz.DESENHOS])
 def test_o_texto_do_painel_le_se_bem_sobre_o_fundo_cheio_em_todos_os_temas(id_):

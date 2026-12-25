@@ -9,8 +9,10 @@ from __future__ import annotations
 import json
 import re
 
-from . import marca
+from . import marca, series
+from .i18n import t
 from .motor import PAPEIS, ErroRifas
+from .pedido import inteiro_ou_nada
 
 FORMATO = "gerador-de-rifas-pedido"
 VERSAO = 1
@@ -21,6 +23,14 @@ _NUM = re.compile(r"\d{1,9}")
 _COR = re.compile(r"#[0-9a-fA-F]{6}")
 _MODOS = ("varios", "unico")
 _PAPEIS = tuple(PAPEIS)
+MAX_NOME = 120
+MAX_PREFIXOS = series.MAX_SERIES * (series.MAX_PREFIXO + 2)          # todas as séries, separadas por «, »
+MAX_SALTAR = series.MAX_SALTAR * len("999999999-999999999, ")        # todos os intervalos que o motor aceita
+
+
+# os campos com um número: a chave do nome com que aparecem na janela
+_ROTULOS = {"inicio": "de", "fim": "ate", "digitos": "algarismos", "max_ficheiro": "max_ficheiro", "margem": "lay_margem", "porfolha": "lay_por_folha",
+            "logo_tam": "web_logo_tamanho"}
 
 
 def _texto(maximo: int):
@@ -36,15 +46,45 @@ CAMPOS = {                       # campo -> validação (True se o valor serve)
     "papel": lambda v: v in _PAPEIS,
     "margem": lambda v: isinstance(v, str) and bool(re.fullmatch(r"\d{1,3}([.,]\d{1,2})?", v)),
     "porfolha": lambda v: isinstance(v, str) and (v == "" or bool(_NUM.fullmatch(v))),
-    "nome": _texto(120),
-    "prefixos": _texto(80),
-    "saltar": _texto(400),
+    "nome": _texto(MAX_NOME),
+    "prefixos": _texto(MAX_PREFIXOS),
+    "saltar": _texto(MAX_SALTAR),
     "cor_serie": lambda v: isinstance(v, bool),
     "marcas": lambda v: isinstance(v, bool),
     "cor_numeros": lambda v: isinstance(v, str) and (v == "" or bool(_COR.fullmatch(v))),
     "logo_pos": lambda v: v in marca.POSICOES,
     "logo_tam": lambda v: isinstance(v, str) and bool(_NUM.fullmatch(v)),
 }
+
+
+def _como_a_app_le(campo: str, v: str, modo: str) -> str:
+    """O texto do campo escrito da forma que o ficheiro aceita, com o mesmo valor que a app lhe dá («99999 » → «99999», «1_000» → «1000»)."""
+    if campo == "saltar":
+        return ", ".join(str(a) if a == b else f"{a}-{b}" for a, b in series.ler_saltar(v))
+    if campo == "prefixos":
+        return ", ".join(series.ler_prefixos(v))
+    if campo == "logo_tam":                                          # vazio ou o que não é um número: a app usa o tamanho por omissão
+        n = inteiro_ou_nada(v.strip())
+        return str(marca.TAMANHO_PADRAO if n is None else n)
+    if campo in ("nome", "cor_numeros") or (campo == "porfolha" and not v.strip()):
+        return v.strip()
+    try:
+        return str(int(v))
+    except ValueError:
+        return "300" if campo == "max_ficheiro" and modo == "unico" else v      # num só ficheiro o máximo não conta (a caixa está desativada)
+
+
+def normalizar(campos: dict) -> dict:
+    """Os `campos` prontos a guardar. O que não coubesse no ficheiro ficava de fora sem ninguém saber (#447): levanta o erro desse campo."""
+    prontos = dict(campos)
+    for k, serve in CAMPOS.items():
+        if k not in prontos or serve(prontos[k]):
+            continue
+        if isinstance(prontos[k], str):
+            prontos[k] = _como_a_app_le(k, prontos[k], str(campos.get("modo")))
+        if not serve(prontos[k]):
+            raise ErroRifas("int_invalido", campo=t(_ROTULOS[k])) if k in _ROTULOS else ErroRifas("err_cor" if k == "cor_numeros" else "err_nome")
+    return prontos
 
 
 def para_bytes(campos: dict) -> bytes:

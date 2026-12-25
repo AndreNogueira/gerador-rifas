@@ -421,6 +421,8 @@ class App(ctk.CTk):
             self.e_nome.insert(0, self.v_nome.get())
 
         def ao_escrever(_=None):
+            if len(self.e_nome.get()) > core.pedido_ficheiro.MAX_NOME:        # o que cabe em «Guardar pedido»
+                self.e_nome.delete(core.pedido_ficheiro.MAX_NOME, "end")
             self.v_nome.set(self.e_nome.get())
             self.e_nome.configure(border_color=C["borda"])
         self.e_nome.bind("<KeyRelease>", ao_escrever)
@@ -1106,7 +1108,12 @@ class App(ctk.CTk):
                 "cor_numeros": self.v_cor_numeros.get(), "logo_pos": self.v_logo_pos.get(), "logo_tam": self.v_logo_tam.get()}
 
     def _guardar_pedido(self) -> Path | None:
-        """Pergunta onde guardar e escreve o pedido. O caminho, ou None se desistiu/falhou."""
+        """Pergunta onde guardar e escreve o pedido. O caminho, ou None se desistiu/falhou ou se um campo nao se consegue guardar (e diz qual)."""
+        try:
+            campos = core.pedido_ficheiro.normalizar(self._campos_do_pedido())
+        except core.ErroRifas as e:
+            messagebox.showwarning(t("app_nome"), str(e))
+            return None
         base = core.nome_seguro(self.v_nome.get()) or "pedido"
         p = filedialog.asksaveasfilename(title=t("win_guardar_pedido").rstrip("…"), initialdir=self._dir_de(self.v_saida), initialfile=base + core.pedido_ficheiro.EXTENSAO,
                                          defaultextension=core.pedido_ficheiro.EXTENSAO,
@@ -1114,7 +1121,7 @@ class App(ctk.CTk):
         if not p:
             return None
         try:
-            Path(p).write_bytes(core.pedido_ficheiro.para_bytes(self._campos_do_pedido()))
+            Path(p).write_bytes(core.pedido_ficheiro.para_bytes(campos))
         except OSError as e:
             messagebox.showerror(t("app_nome"), t("erro_inesperado", erro=e))
             return None

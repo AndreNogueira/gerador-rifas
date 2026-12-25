@@ -478,8 +478,11 @@ MAX_BYTES = 20_000
 
 
 def para_bytes(c: Cartaz) -> bytes:
-    """O ficheiro (UTF-8) com o cartaz: o mesmo dicionário de `para_dict`, com o formato e a versão."""
-    return (json.dumps({"formato": FORMATO_FICHEIRO, "versao": VERSAO_FICHEIRO, "cartaz": para_dict(c)}, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    """O ficheiro (UTF-8) com o cartaz: o mesmo dicionário de `para_dict`, com o formato e a versão. Um cartaz que `de_bytes` não voltasse a abrir
+    levanta já o erro (#447): nunca se escreve um ficheiro que não serve."""
+    dados = (json.dumps({"formato": FORMATO_FICHEIRO, "versao": VERSAO_FICHEIRO, "cartaz": para_dict(c)}, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    de_bytes(dados)
+    return dados
 
 
 def de_bytes(dados: bytes) -> Cartaz:

@@ -97,6 +97,14 @@ class Janela(ctk.CTkToplevel):
         return c
 
 
+def _limitar(var, maximo: int) -> None:
+    """A caixa ligada a `var` não aceita mais do que `maximo` letras: o que se vê é o que se desenha e o que se guarda."""
+    def cortar(*_):
+        if len(var.get()) > maximo:
+            var.set(var.get()[:maximo])
+    var.trace_add("write", cortar)
+
+
 # ------------------------------------------------------------------ séries, cor, logótipo e marcas de corte
 class Opcoes(Janela):
     def __init__(self, app):
@@ -841,6 +849,9 @@ class Precario(Janela):
         self.v_inv_nome, self.v_inv_casas = tk.StringVar(), tk.StringVar(value="0")
         self.v_formato, self.v_orientacao, self.v_colunas = tk.StringVar(value="A4"), tk.StringVar(), tk.StringVar()
         self.v_desenho, self.v_ocasiao = tk.StringVar(value="quermesse"), tk.StringVar()
+        for v, maximo in ((self.v_titulo, precario.MAX_TITULO), (self.v_subtitulo, precario.MAX_SUBTITULO), (self.v_rodape, precario.MAX_RODAPE),
+                          (self.v_rotulo1, precario.MAX_ROTULO), (self.v_rotulo2, precario.MAX_ROTULO)):
+            _limitar(v, maximo)
         self._orientacoes = {"vertical": t("web_precario_vertical"), "horizontal": t("web_precario_horizontal")}
         self._colunas = {0: t("web_precario_auto"), 1: "1", 2: "2", 3: "3"}
         self._formatos = {f: (t("web_precario_cartoes") if f == precario.CARTOES else f) for f in precario.FORMATOS}
@@ -1226,6 +1237,12 @@ class Precario(Janela):
     # -- o preçário e a pré-visualização
     def precario(self) -> "precario.Precario":
         """O `core.precario.Precario` do que está na janela (levanta `ErroRifas` se um preço não se lê)."""
+        nome = " ".join(self.v_inv_nome.get().split())
+        if self.v_inventada.get() and nome:
+            m = moeda.MoedaInventada(nome, self.v_inv_antes.get(), int(self.v_inv_casas.get() or 0))
+        else:
+            m = moeda.MOEDAS[self._moedas.get(self.v_moeda.get(), "EUR")]
+        casa = 10 ** (3 - m.decimais)                                # às casas da moeda, como se desenha: é o que volta do ficheiro
         linhas = []
         for ln in self.linhas:
             texto = self.v_preco[ln["chave"]].get().strip() if ln["chave"] in self.v_preco else ""
@@ -1234,18 +1251,15 @@ class Precario(Janela):
                 preco = moeda.valor_de_texto(texto, self.lingua)
                 if preco is None:
                     raise core.ErroRifas("err_precario_texto", car=texto[:14])
+                preco = (preco + casa // 2) // casa * casa
             texto2 = self.v_preco2[ln["chave"]].get().strip() if self.v_tamanhos.get() and ln["chave"] in self.v_preco2 else ""
             preco2 = None
             if texto2:
                 preco2 = moeda.valor_de_texto(texto2, self.lingua)
                 if preco2 is None:
                     raise core.ErroRifas("err_precario_texto", car=texto2[:14])
+                preco2 = (preco2 + casa // 2) // casa * casa
             linhas.append(precario.Linha(ln["artigo"], ln["nome"], preco, ln["categoria"], ln["emoji"], preco2, self.fotos.get(ln["chave"], b""), tuple(ln.get("combo", ()))))
-        nome = " ".join(self.v_inv_nome.get().split())
-        if self.v_inventada.get() and nome:
-            m = moeda.MoedaInventada(nome, self.v_inv_antes.get(), int(self.v_inv_casas.get() or 0))
-        else:
-            m = moeda.MOEDAS[self._moedas.get(self.v_moeda.get(), "EUR")]
         orientacao = next((k for k, v in self._orientacoes.items() if v == self.v_orientacao.get()), "vertical")
         colunas = next((k for k, v in self._colunas.items() if v == self.v_colunas.get()), 0)
         formato = next((k for k, v in self._formatos.items() if v == self.v_formato.get()), "A4")
@@ -2241,6 +2255,9 @@ class Cartaz(Janela):
         self._logo_lugares = {l: t(f"web_precario_logo_{l}") for l in cartaz.LOGO_LUGARES}
         self.v_logo_lugar.set(self._logo_lugares["cabecalho"])
         self.v_link, self.v_link_legenda = tk.StringVar(), tk.StringVar()
+        for v, maximo in ((self.v_titulo, cartaz.MAX_TITULO), (self.v_subtitulo, cartaz.MAX_SUBTITULO), (self.v_data_hora, cartaz.MAX_DATA_HORA),
+                          (self.v_local, cartaz.MAX_LOCAL), (self.v_link_legenda, cartaz.MAX_LEGENDA_LINK)):
+            _limitar(v, maximo)
         self.grid_columnconfigure(1, weight=1)
         self.grid_rowconfigure(0, weight=1)
         esq = ctk.CTkScrollableFrame(self, fg_color="transparent", width=460)
@@ -2314,6 +2331,8 @@ class Cartaz(Janela):
     # -- programa e linhas livres
     def _nova_linha_programa(self, hora: str = "", atividade: str = "") -> dict:
         h, a = tk.StringVar(value=hora), tk.StringVar(value=atividade)
+        _limitar(h, cartaz.MAX_HORA)
+        _limitar(a, cartaz.MAX_ATIVIDADE)
         h.trace_add("write", lambda *_: self._agendar())
         a.trace_add("write", lambda *_: self._agendar())
         return {"hora": h, "atividade": a}
@@ -2331,9 +2350,7 @@ class Cartaz(Janela):
     def _mais_linha(self) -> None:
         if len(self.linhas) >= cartaz.MAX_LINHAS:
             return
-        v = tk.StringVar()
-        v.trace_add("write", lambda *_: self._agendar())
-        self.linhas.append(v)
+        self.linhas.append(self._var_linha(""))
         self._montar()
 
     def _tirar_linha(self, i: int) -> None:
@@ -2450,13 +2467,13 @@ class Cartaz(Janela):
     def cartaz(self) -> "cartaz.Cartaz":
         """O `core.cartaz.Cartaz` do que está na janela (levanta `ErroRifas` se um campo não serve)."""
         programa = tuple(cartaz.ItemPrograma(h.get().strip()[:cartaz.MAX_HORA], a.get().strip()[:cartaz.MAX_ATIVIDADE])
-                         for h, a in ((i["hora"], i["atividade"]) for i in self.programa) if a.get().strip())
+                         for h, a in ((i["hora"], i["atividade"]) for i in self.programa) if h.get().strip() or a.get().strip())       # uma hora sem atividade dá o erro do `core`, não desaparece
         linhas = tuple(v.get().strip()[:cartaz.MAX_LINHA] for v in self.linhas if v.get().strip())
         return cartaz.Cartaz(titulo=self.v_titulo.get().strip()[:cartaz.MAX_TITULO], subtitulo=self.v_subtitulo.get().strip()[:cartaz.MAX_SUBTITULO],
                              data_hora=self.v_data_hora.get().strip()[:cartaz.MAX_DATA_HORA], local=self.v_local.get().strip()[:cartaz.MAX_LOCAL],
                              programa=programa, linhas=linhas, desenho=self.v_desenho.get() or "quermesse", formato=self.v_formato.get() or "A4",
                              cores=tuple(self.cores), logo=self.logo, logo_lugar=next((k for k, v in self._logo_lugares.items() if v == self.v_logo_lugar.get()), "cabecalho"),
-                             fundo=self.fundo, link=self.v_link.get().strip()[:cartaz.MAX_LINK], link_legenda=self.v_link_legenda.get().strip()[:cartaz.MAX_LEGENDA_LINK])
+                             fundo=self.fundo, link=self.v_link.get().strip(), link_legenda=self.v_link_legenda.get().strip()[:cartaz.MAX_LEGENDA_LINK])
 
     def dicionario(self) -> dict:
         return cartaz.para_dict(self.cartaz())
@@ -2493,6 +2510,7 @@ class Cartaz(Janela):
 
     def _var_linha(self, valor: str) -> tk.StringVar:
         v = tk.StringVar(value=valor)
+        _limitar(v, cartaz.MAX_LINHA)
         v.trace_add("write", lambda *_: self._agendar())
         return v
 
