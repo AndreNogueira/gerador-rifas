@@ -1,6 +1,6 @@
-import { BLOG } from "./caminhos";
 import { type ReactNode, useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import { BLOG } from "./caminhos";
 import { Donativo } from "./Donativo";
 import { useI18n } from "./i18n";
 import { Icone, type NomeIcone } from "./icones";
