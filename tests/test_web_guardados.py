@@ -95,7 +95,18 @@ def test_post_cria_codigo_e_get_devolve_as_opcoes(cliente):
 
 
 def test_get_codigo_inexistente_e_404(cliente):
-    assert cliente.get("/api/guardados/codigo/isto-nao-existe").status_code == 404
+    assert cliente.get("/api/guardados/codigo/isto-nao-exi").status_code == 404
+
+
+@pytest.mark.parametrize("codigo", ["abcdefghijk%00", "abc", "abcdefghijklm", "abcdefghij%C3%A7a", "abcdefghijkl%0A", "abcdefghijk'"])
+def test_um_codigo_mal_formado_e_404_sem_ir_a_base(cliente, monkeypatch, codigo):
+    """O Postgres recusa o carácter nulo e o pedido dava 503 «base indisponível» (#476)."""
+    def consultou(*_a, **_k):
+        raise RuntimeError("foi à base")
+
+    monkeypatch.setattr(cliente.app.state.servico.guardados_codigo, "_executar", consultou)
+    r = cliente.get(f"/api/guardados/codigo/{codigo}", headers={"X-Lingua": "pt"})
+    assert (r.status_code, r.json()["detail"]) == (404, i18n.traduzir("err_guardado_codigo_invalido", "pt"))
 
 
 def test_post_nome_vazio_e_422(cliente):
