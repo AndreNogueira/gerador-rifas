@@ -15,6 +15,7 @@ import base64
 import hashlib
 import hmac
 import re
+import unicodedata
 from dataclasses import dataclass
 from typing import NamedTuple
 
@@ -22,10 +23,15 @@ from .motor import ErroRifas
 
 POSICOES = ("se", "sd", "ie", "id")
 TAMANHO_MIN, TAMANHO_MAX, TAMANHO_PADRAO = 20, 40, 28           # lado do QR em % da altura da rifa
-_EVENTO_OK = re.compile(r"[A-Za-z0-9 \-]{0,16}")
+MAX_EVENTO = 20            # letras do nome dentro do codigo (ate #462 eram 16, e «Festa de Sao Joao» tem 17): os codigos antigos cabem na mesma
+_EVENTO_OK = re.compile(r"[A-Za-z0-9 \-]{0,%d}" % MAX_EVENTO)
 _SERIE_OK = re.compile(r"[A-Za-z .\-/]{0,6}")
 _NUMERO_OK = re.compile(r"[0-9]{1,12}")
 _SEP = "|"
+# letras latinas que a NFKD nao decompoe (o traco ou a ligadura fazem parte da letra): como se escrevem so com ASCII
+_SEM_DECOMPOSICAO = str.maketrans({"ß": "ss", "ẞ": "SS", "æ": "ae", "Æ": "AE", "œ": "oe", "Œ": "OE", "ø": "o", "Ø": "O", "ł": "l", "Ł": "L",
+                                   "đ": "d", "Đ": "D", "ð": "d", "Ð": "D", "þ": "th", "Þ": "Th", "ı": "i", "ħ": "h", "Ħ": "H",
+                                   "ŧ": "t", "Ŧ": "T", "ŋ": "n", "Ŋ": "N", "ə": "e", "Ə": "E"})
 _ID_OK = re.compile(r"[A-Z2-7]{8}")            # 40 bits em base32: 5 bytes dentro do codigo (sem 0, 1, 8 nem 9, faceis de confundir com letras)
 _COM_ID = b"\xff"                              # 1.o byte de um codigo com identificador; os outros sao ASCII e nunca comecam assim
 
@@ -42,7 +48,7 @@ class Bilhete(NamedTuple):
 class Qr:
     base: str                  # o endereco publico do site, sem barra final (https://...)
     chave: bytes
-    evento: str = ""           # o nome curto da rifa (so letras, numeros, espacos e hifen; ate 16)
+    evento: str = ""           # o nome curto da rifa (so letras, numeros, espacos e hifen; ate `MAX_EVENTO`)
     posicao: str = "ie"
     tamanho: int = TAMANHO_PADRAO
     identificador: str = ""    # ja limpo (`identificador_limpo`); "" = codigos iguais aos de antes de haver identificador
@@ -62,9 +68,12 @@ def identificador_legivel(identificador: str) -> str:
 
 
 def evento_limpo(nome: str) -> str:
-    """O nome da rifa reduzido ao que o QR aceita: ASCII (letras, numeros, espaco, hifen), ate 16 caracteres."""
-    ascii_ = "".join(c for c in nome if c.isascii() and (c.isalnum() or c in " -"))
-    return " ".join(ascii_.split())[:16].strip()
+    """O nome da rifa reduzido ao que o QR aceita: ASCII (letras, numeros, espaco, hifen), ate `MAX_EVENTO`. As letras latinas perdem so o acento
+    («São João» -> «Sao Joao»); as de alfabetos sem correspondencia em ASCII (grego, cirilico, chines...) saem. So se decompoem letras: «½» nao vira «12».
+    O corte e no fim, porque uma letra pode dar duas («ß» -> «ss»)."""
+    simples = "".join(unicodedata.normalize("NFKD", c) if c.isalpha() else c for c in nome.translate(_SEM_DECOMPOSICAO))
+    ascii_ = "".join(c for c in simples if c.isascii() and (c.isalnum() or c in " -"))
+    return " ".join(ascii_.split())[:MAX_EVENTO].strip()
 
 
 def _b32(dados: bytes) -> str:
