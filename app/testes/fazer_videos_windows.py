@@ -430,7 +430,7 @@ def cena_sorteio(a, g, T):
     j.v_ate.set("500")
     j.v_quantos.set("3")
     g.segundos(2.4, T("O intervalo de números e quantos sortear", "The range of numbers and how many to draw"))
-    g.legenda = T("A semente pública: algo que ninguém controla, como a aleatoriedade do drand", "The public seed: something nobody controls, like drand's randomness")
+    g.legenda = T("O código público do sorteio: algo que ninguém controla, como a aleatoriedade do drand", "The public draw code: something nobody controls, like drand's randomness")
     g.escrever(j.v_semente, T("drand:5678901:9f2c4b7ae1d3", "drand:5678901:9f2c4b7ae1d3"), 2)
     g.segundos(1.0)
     j.sortear()

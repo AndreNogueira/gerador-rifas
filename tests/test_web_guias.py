@@ -199,3 +199,34 @@ def test_no_brasil_remete_para_o_ministerio_da_fazenda_sem_dizer_que_e_proibido(
     for x in textos:
         assert "Ministério da Fazenda" in x and "autorização prévia" in x and "proibid" not in x, x
     assert "Portugal" not in guias.guia("igrejas", "pt-br")["passos"][0]["texto"]
+
+
+# ------------------------------------------------------------------ #304: o drand em vez da lotaria nacional
+@pytest.mark.parametrize("lg", LINGUAS)
+def test_o_guia_e_a_faq_explicam_o_que_e_o_drand(lg):
+    """«A aleatoriedade pública do drand» não diz nada a quem vende rifas: tem de lá estar o que é (uma fonte pública de números ao acaso)."""
+    from web import faq
+
+    # o nome que a dica do campo do sorteio dá ao drand em cada língua (as declinações mudam: basta a raiz de «ao acaso»/«aleatórios»)
+    fonte = {"pt": "ao acaso", "pt-br": "ao acaso", "en": "random numbers", "es": "al azar", "fr": "nombres aléatoires", "de": "Zufallszahlen", "it": "numeri casuali",
+             "nl": "willekeurige getallen", "pl": "liczb losowych", "sv": "slumptal", "cs": "náhodných čísel", "ro": "numere aleatorii", "el": "τυχαίων αριθμών",
+             "ru": "случайных чисел", "tr": "rastgele sayı", "zh": "公共随机数来源", "ja": "乱数源", "ko": "난수 제공처", "hi": "बेतरतीब संख्याओं", "ca": "a l'atzar",
+             "uk": "випадкових чисел", "id": "angka acak", "vi": "số ngẫu nhiên"}[lg]
+    assert fonte in i18n.traduzir("web_sorteio_semente_dica", lg)
+    for texto in (guias.guia("sorteio", lg)["passos"][2]["texto"], next(p["resposta"] for p in faq.perguntas(lg) if "drand" in p["resposta"])):
+        assert "drand" in texto and fonte in texto, texto
+
+
+@pytest.mark.parametrize("lg", LINGUAS)
+def test_nenhuma_pagina_sugere_a_lotaria_nacional(lg):
+    sorteios = r"lotaria|eurom[iy]l|eurojackpot|totoloto|national lottery|loter[ií]a (nacional|de navidad)|loterie nationale|staatsloterij|lotteria italia|superenalotto|宝くじ|双色球"
+    achadas = [(caminho, m[0]) for caminho, p in seo.ROTAS.items() if caminho != "/changelog" and (m := re.search(sorteios, p.corpo(lg), re.IGNORECASE))]
+    assert achadas == []
+
+
+def test_o_guia_do_sorteio_manda_combinar_o_metodo_antes_de_vender():
+    """Em Portugal com a câmara municipal; no Brasil a lei federal prevê a Loteria Federal nas rifas autorizadas."""
+    passo = {lg: guias.guia("sorteio", lg)["passos"][2]["texto"] for lg in ("pt", "pt-br")}
+    assert "Combine o método com a câmara municipal antes de vender" in passo["pt"] and "Loteria" not in passo["pt"]
+    for x in (passo["pt-br"], guias.guia("sorteio", "pt-br")["metodo"]["intro"], i18n.traduzir("web_sorteio_legal", "pt-br")):
+        assert "lei federal prevê" in x and "Loteria Federal" in x, x
