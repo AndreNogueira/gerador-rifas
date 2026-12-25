@@ -51,8 +51,13 @@ describe("changelog", () => {
     expect(atual.querySelector("strong")).toHaveTextContent("Novidade:");
     expect(atual.querySelector("code")).toHaveTextContent("opção");
     expect(atual.textContent).not.toMatch(/\*\*|`/);
-    expect(atual.querySelector("details")).toBeNull();
-    expect(screen.getByTestId("versao-2.9.0").querySelector("details")).not.toHaveAttribute("open");
+    // a mais recente vem aberta, mas fecha-se como as outras; o título aparece uma só vez
+    expect(atual.querySelector("details")).toHaveAttribute("open");
+    await userEvent.click(within(atual).getByRole("heading", { level: 2 }));
+    expect(atual.querySelector("details")).not.toHaveAttribute("open");
+    const antiga = screen.getByTestId("versao-2.9.0");
+    expect(antiga.querySelector("details")).not.toHaveAttribute("open");
+    expect(antiga.querySelectorAll("h2")).toHaveLength(1);
     expect(atual).toHaveAttribute("id", "3.0.0");
   });
 
@@ -68,7 +73,12 @@ describe("changelog", () => {
     // só caminhos do próprio site viram ligação, e o texto nunca é HTML
     expect(within(resumo).getAllByRole("link")).toHaveLength(1);
     expect(resumo.querySelector("b")).toBeNull();
+    // com resumo, as secções vêm recolhidas e dizem quantos pontos têm
     const seccao = within(screen.getByTestId("versao-3.0.0")).getByRole("heading", { level: 3 });
+    expect(seccao).toHaveTextContent("(1)");
+    expect(seccao.closest("details")).not.toHaveAttribute("open");
+    await userEvent.click(seccao);
+    expect(seccao.closest("details")).toHaveAttribute("open");
     expect(resumo.compareDocumentPosition(seccao) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.queryByTestId("resumo-2.9.0")).toBeNull();
     await userEvent.selectOptions(screen.getByTestId("lingua"), "en");

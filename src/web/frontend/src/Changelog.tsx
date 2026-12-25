@@ -33,31 +33,45 @@ function emLinha(texto: string): ReactNode[] {
   });
 }
 
-function Versao({ e }: { e: EntradaChangelog }) {
+/** Uma versão, que abre e fecha. Numa versão com resumo (as grandes), cada secção também: fica à vista só o que importa e quantos pontos há. */
+function Versao({ e, aberta }: { e: EntradaChangelog; aberta: boolean }) {
   const { t } = useI18n();
-  return (
-    <>
-      <h2>
-        {t("web_versao", { versao: e.versao })} <time dateTime={e.data}>{e.data}</time>
-      </h2>
-      {!!e.resumo?.length && (
-        <ul className="resumo-versao" data-testid={`resumo-${e.versao}`}>
-          {e.resumo.map((i) => (
-            <li key={i}>{emLinha(i)}</li>
-          ))}
-        </ul>
-      )}
-      {e.seccoes.map((s) => (
-        <div key={s.titulo}>
-          <h3>{s.titulo}</h3>
-          <ul>
-            {s.itens.map((i) => (
-              <li key={i}>{emLinha(i)}</li>
-            ))}
-          </ul>
-        </div>
+  const recolher = !!e.resumo?.length;
+  const lista = (itens: string[]) => (
+    <ul>
+      {itens.map((i) => (
+        <li key={i}>{emLinha(i)}</li>
       ))}
-    </>
+    </ul>
+  );
+  return (
+    <details className="versao" open={aberta}>
+      <summary>
+        <h2>
+          {t("web_versao", { versao: e.versao })} <time dateTime={e.data}>{e.data}</time>
+        </h2>
+      </summary>
+      <div className="versao-corpo">
+        {recolher && <div data-testid={`resumo-${e.versao}`}>{lista(e.resumo as string[])}</div>}
+        {e.seccoes.map((s) =>
+          recolher ? (
+            <details key={s.titulo} className="versao-seccao">
+              <summary>
+                <h3>
+                  {s.titulo} <span className="suave">({s.itens.length})</span>
+                </h3>
+              </summary>
+              {lista(s.itens)}
+            </details>
+          ) : (
+            <div key={s.titulo}>
+              <h3>{s.titulo}</h3>
+              {lista(s.itens)}
+            </div>
+          ),
+        )}
+      </div>
+    </details>
   );
 }
 
@@ -107,17 +121,7 @@ export function Changelog() {
         {!entradas && !erro && <p aria-busy="true">…</p>}
         {entradas?.map((e, i) => (
           <article key={e.versao} id={e.versao} data-testid={`versao-${e.versao}`}>
-            {i === 0 || window.location.hash === `#${e.versao}` ? (
-              <Versao e={e} />
-            ) : (
-              // as versões antigas ficam recolhidas: a lista toda era comprida demais
-              <details>
-                <summary>
-                  {t("web_versao", { versao: e.versao })} <time dateTime={e.data}>{e.data}</time>
-                </summary>
-                <Versao e={e} />
-              </details>
-            )}
+            <Versao e={e} aberta={i === 0 || window.location.hash === `#${e.versao}`} />
           </article>
         ))}
         <Back />

@@ -11,9 +11,9 @@
 - Nu kan du [välja lottens design i ett galleri](/criar), utan att öppna Canva.
 
 ### Nytt
-- **Guide med löst exempel**: ny sida (`/exemplo-de-rifa-resolvido`) med ett fullständigt, påhittat fall från början till slut — en skolas jullotteri, med målet, priset, upplagan, en serie per klass, tre veckors försäljning och dragningen, allt med konkreta siffror.
-- **Guide «lotteri eller annat sätt»**: ny sida (`/rifa-ou-outra-forma-de-angariar-fundos`) som jämför ett lotteri med kakförsäljning, crowdfunding och extra avgift — insats, avkastning och redovisning för varje metod.
-- **Kampanjlänk på QR-kontrollsidan**: sidan som bekräftar en lotts kod (`/v/<kod>`) visar nu även en länk till webbplatsen, med en inbjudan att skapa ett eget lotteri gratis.
+- **[Guide med löst exempel](/exemplo-de-rifa-resolvido)**: ny sida med ett fullständigt, påhittat fall från början till slut — en skolas jullotteri, med målet, priset, upplagan, en serie per klass, tre veckors försäljning och dragningen, allt med konkreta siffror.
+- **[Guide «lotteri eller annat sätt»](/rifa-ou-outra-forma-de-angariar-fundos)**: ny sida som jämför ett lotteri med kakförsäljning, crowdfunding och extra avgift — insats, avkastning och redovisning för varje metod.
+- **Kampanjlänk på QR-kontrollsidan**: sidan som bekräftar en lotts kod visar nu även en länk till webbplatsen, med en inbjudan att skapa ett eget lotteri gratis.
 - **Valfri signatur på lotten**: ny kryssruta (avstängd som standard) som visar webbplatsens adress på en liten rad längst ner på varje lott, så att den som fotograferar eller sparar lotten också hittar generatorn.
 - **Ny startsida**: `/` förklarar nu tjänsten; generatorn flyttar till `/criar`, med omdirigeringar från gamla länkar.
 - **Omorganiserad toppmeny** efter kategori (Skapa, Lär dig, Verktyg), nu över hela sidhuvudets bredd.
@@ -59,8 +59,8 @@
 - **Licensmeddelande** i generatorns första steg.
 - **API: rubriker för förfrågningsgräns** i alla svar.
 - **Varning om snart utgången session**: i steget "Skapa" varnar en diskret notis när bara några minuter återstår innan sessionen upphör på grund av inaktivitet, med en knapp för att fortsätta utan att förlora arbetet.
-- **Mer utförlig startsida**: landningssidan ("/") får ett avsnitt "så här fungerar det" i 3 steg, höjdpunkter (verifierbar dragning, serier och färger, 23 språk, inget konto eller vattenstämpel), användningsfall länkade till de riktiga guiderna (skolor, föreningar, klubbar, brandkårer, fester, kyrkor) och en sammanfattning av vanliga frågor, före den sista uppmaningen att skapa lotteriet.
-- **Startsida med bilder**: det numrerade arket, en vy av verktyget i varje steg och designer ur galleriet; kortare texter, gränsen på 30 000 nummer rätt angiven och en sista knapp som syns bra. Bilderna visas på det valda språket (även exempellotterna och bilden som syns när länken delas), och det finns en plats för att dela i sociala medier och lämna en kommentar.
+- **Mer utförlig startsida**: så fungerar det i tre steg, användningsfall med länkar till guiderna och en sammanfattning av vanliga frågor.
+- **Startsida med bilder**: det numrerade arket, ett utsnitt av varje steg och designer från galleriet, på valt språk. Texterna är kortare.
 - **Inget Microsoft Clarity längre**: webbplatsen använder inte längre detta besöksanalysverktyg, som satte tredjepartscookies.
 - **Offentlig dragningskod**: guider, hjälp och vanliga frågor rekommenderar nu drands offentliga slump i stället för lotteriet.
 - **Sidorna visas snabbare:** sidhuvudet syns på under en sekund, även på långsamt nät, och sidorna hoppar inte längre när de laddas.

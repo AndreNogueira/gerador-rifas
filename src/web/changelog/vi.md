@@ -11,9 +11,9 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - Giờ đây bạn có thể [chọn thiết kế vé từ thư viện](/criar) mà không cần mở Canva.
 
 ### Mới
-- **Hướng dẫn ví dụ đã giải**: trang mới (`/exemplo-de-rifa-resolvido`) với một trường hợp giả định, đầy đủ từ đầu đến cuối — buổi bốc thăm Giáng sinh của một trường học, với mục tiêu, giá, số lượng in, sê-ri theo lớp, ba tuần bán vé và bốc thăm, tất cả với số liệu cụ thể.
-- **Hướng dẫn «bốc thăm hay cách khác»**: trang mới (`/rifa-ou-outra-forma-de-angariar-fundos`) so sánh bốc thăm với bán bánh, gây quỹ cộng đồng và phí thêm — công sức, lợi nhuận và cách báo cáo của mỗi phương pháp.
-- **Liên kết quảng bá trên trang xác minh QR**: trang xác nhận mã của vé (`/v/<mã>`) giờ đây cũng hiển thị liên kết đến trang web, mời người xem tạo vé số của riêng mình miễn phí.
+- **[Hướng dẫn ví dụ đã giải](/exemplo-de-rifa-resolvido)**: trang mới với một trường hợp giả định, đầy đủ từ đầu đến cuối — buổi bốc thăm Giáng sinh của một trường học, với mục tiêu, giá, số lượng in, sê-ri theo lớp, ba tuần bán vé và bốc thăm, tất cả với số liệu cụ thể.
+- **[Hướng dẫn «bốc thăm hay cách khác»](/rifa-ou-outra-forma-de-angariar-fundos)**: trang mới so sánh bốc thăm với bán bánh, gây quỹ cộng đồng và phí thêm — công sức, lợi nhuận và cách báo cáo của mỗi phương pháp.
+- **Liên kết quảng bá trên trang xác minh QR**: trang xác nhận mã của vé giờ đây cũng hiển thị liên kết đến trang web, mời người xem tạo vé số của riêng mình miễn phí.
 - **Chữ ký tùy chọn trên vé**: hộp kiểm mới (mặc định tắt) hiện địa chỉ trang web trong một dòng nhỏ ở chân mỗi vé, để ai chụp ảnh hoặc giữ vé cũng tìm thấy công cụ tạo.
 - **Trang chủ mới**: `/` giờ đây giải thích về dịch vụ; trình tạo chuyển sang `/criar`, có chuyển hướng từ các liên kết cũ.
 - **Menu trên được sắp xếp lại** theo danh mục (Tạo, Học, Công cụ), giờ chiếm toàn bộ chiều rộng đầu trang.
@@ -59,8 +59,8 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Thông báo về giấy phép** ở bước đầu tiên của trình tạo.
 - **API: tiêu đề giới hạn yêu cầu** trong mọi phản hồi.
 - **Cảnh báo phiên sắp hết hạn**: ở bước "Tạo", một cảnh báo kín đáo xuất hiện khi chỉ còn vài phút trước khi hết hạn do không hoạt động, kèm theo nút để tiếp tục mà không mất công việc.
-- **Trang chủ đầy đủ hơn**: trang landing ("/") có thêm phần "cách hoạt động" gồm 3 bước, các điểm nổi bật (quay số có thể kiểm chứng, dãy số và màu sắc, 23 ngôn ngữ, không cần tài khoản hay watermark), các trường hợp sử dụng liên kết với hướng dẫn thực tế (trường học, hội đoàn, câu lạc bộ, lính cứu hỏa, tiệc, nhà thờ) và tóm tắt các câu hỏi thường gặp, trước lời mời cuối cùng để tạo vé số.
-- **Trang chủ có hình ảnh**: tờ vé đã đánh số, hình công cụ ở từng bước và các thiết kế trong thư viện; nội dung ngắn hơn, giới hạn 30.000 số được nêu đúng và nút cuối trang dễ thấy. Hình ảnh hiển thị theo ngôn ngữ đã chọn (kể cả vé mẫu và hình hiện ra khi chia sẻ liên kết), và có chỗ để chia sẻ lên mạng xã hội và để lại bình luận.
+- **Trang chủ đầy đủ hơn**: cách hoạt động trong ba bước, các trường hợp sử dụng có liên kết đến hướng dẫn và tóm tắt câu hỏi thường gặp.
+- **Trang chủ có hình ảnh**: tờ vé đã đánh số, hình cắt của từng bước và các thiết kế trong thư viện, bằng ngôn ngữ bạn chọn. Nội dung ngắn gọn hơn.
 - **Không còn Microsoft Clarity**: trang không còn dùng công cụ phân tích lượt truy cập này, vốn lưu cookie của bên thứ ba.
 - **Mã bốc thăm công khai**: hướng dẫn, trợ giúp và câu hỏi thường gặp nay khuyên dùng tính ngẫu nhiên công khai của drand thay cho xổ số.
 - **Trang hiện nhanh hơn:** phần đầu trang hiện trong chưa đầy một giây, kể cả khi mạng chậm, và trang không còn nhảy khi đang tải.

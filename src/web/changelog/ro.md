@@ -11,9 +11,9 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - Acum puteți [alege designul biletului dintr-o galerie](/criar), fără să deschideți Canva.
 
 ### Noutăți
-- **Ghid «exemplu rezolvat»**: pagină nouă (`/exemplo-de-rifa-resolvido`) cu un caz complet, inventat, de la început până la sfârșit — tombola de Crăciun a unei școli, cu obiectivul, prețul, tirajul, o serie pe clasă, trei săptămâni de vânzare și tragerea, toate cu cifre concrete.
-- **Ghid «tombolă sau alt mod»**: pagină nouă (`/rifa-ou-outra-forma-de-angariar-fundos`) care compară o tombolă cu o vânzare de prăjituri, crowdfundingul și cotizația extra — efortul, randamentul și modul de a da socoteală.
-- **Link promoțional pe pagina de verificare a codului QR**: pagina care confirmă codul unui bilet (`/v/<cod>`) afișează acum și un link către site, invitând la crearea propriei tombole gratuit.
+- **[Ghid «exemplu rezolvat»](/exemplo-de-rifa-resolvido)**: pagină nouă cu un caz complet, inventat, de la început până la sfârșit — tombola de Crăciun a unei școli, cu obiectivul, prețul, tirajul, o serie pe clasă, trei săptămâni de vânzare și tragerea, toate cu cifre concrete.
+- **[Ghid «tombolă sau alt mod»](/rifa-ou-outra-forma-de-angariar-fundos)**: pagină nouă care compară o tombolă cu o vânzare de prăjituri, crowdfundingul și cotizația extra — efortul, randamentul și modul de a da socoteală.
+- **Link promoțional pe pagina de verificare a codului QR**: pagina care confirmă codul unui bilet afișează acum și un link către site, invitând la crearea propriei tombole gratuit.
 - **Semnătură opțională pe bilet**: nouă casetă (dezactivată implicit) care arată adresa site-ului pe un rând mic în subsolul fiecărui bilet, ca oricine fotografiază sau păstrează biletul să găsească și generatorul.
 - **Pagină principală nouă**: `/` explică acum serviciul; generatorul se mută la `/criar`, cu redirecționări de la linkurile vechi.
 - **Meniu de sus reorganizat** pe categorii (Creează, Învață, Unelte), acum pe toată lățimea antetului.
@@ -59,8 +59,8 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Notificare despre licență** în primul pas al generatorului.
 - **API: anteturi de limită a cererilor** în toate răspunsurile.
 - **Avertisment privind expirarea sesiunii**: la pasul „Creează”, un avertisment discret avertizează când mai rămân doar câteva minute până la expirare din cauza inactivității, cu un buton pentru a continua fără a pierde lucrul.
-- **Pagină de start mai bogată**: landing-ul ("/") primește o secțiune „cum funcționează” în 3 pași, puncte forte (tragere la sorți verificabilă, serii și culori, 23 de limbi, fără cont sau filigran), cazuri de utilizare legate de ghidurile reale (școli, asociații, cluburi, pompieri, petreceri, biserici) și un rezumat al întrebărilor frecvente, înainte de apelul final de a crea tombola.
-- **Pagina principală cu imagini**: foaia numerotată, o vedere a instrumentului la fiecare pas și modele din galerie; texte mai scurte, limita de 30.000 de numere indicată corect și un buton final bine vizibil. Imaginile apar în limba aleasă (inclusiv biletele de exemplu și imaginea afișată la distribuirea linkului) și există un loc pentru distribuire pe rețelele sociale și pentru comentarii.
+- **Pagină de start mai bogată**: cum funcționează în trei pași, cazuri de utilizare cu linkuri către ghiduri și un rezumat al întrebărilor frecvente.
+- **Pagina principală cu imagini**: foaia numerotată, un decupaj din fiecare pas și modele din galerie, în limba aleasă. Textele sunt mai scurte.
 - **Fără Microsoft Clarity**: site-ul nu mai folosește acest instrument de analiză a vizitelor, care seta cookie-uri terțe.
 - **Codul public al tragerii**: ghidurile, ajutorul și întrebările frecvente recomandă acum aleatoriul public drand în locul loteriei.
 - **Pagini mai rapide:** antetul apare în mai puțin de o secundă, chiar cu rețea lentă, iar paginile nu mai sar la încărcare.

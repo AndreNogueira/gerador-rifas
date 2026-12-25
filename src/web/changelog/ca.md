@@ -11,9 +11,9 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - Ara podeu [triar el disseny de la rifa en una galeria](/criar), sense obrir Canva.
 
 ### Novetats
-- **Guia «exemple resolt»**: nova pàgina (`/exemplo-de-rifa-resolvido`) amb un cas complet i inventat, de principi a fi — la rifa de Nadal d'una escola, amb l'objectiu, el preu, la tirada, les sèries per classe, les tres setmanes de venda i el sorteig, tot amb xifres concretes.
-- **Guia «rifa o una altra manera»**: nova pàgina (`/rifa-ou-outra-forma-de-angariar-fundos`) que compara una rifa amb la venda de pastissos, el micromecenatge i la quota extra — l'esforç, el rendiment i la rendició de comptes de cada mètode.
-- **Enllaç de promoció a la pàgina de verificació del QR**: la pàgina que confirma el codi d'una butlleta (`/v/<codi>`) ara també mostra un enllaç al lloc, convidant qui la veu a crear la seva pròpia rifa gratis.
+- **[Guia «exemple resolt»](/exemplo-de-rifa-resolvido)**: nova pàgina amb un cas complet i inventat, de principi a fi — la rifa de Nadal d'una escola, amb l'objectiu, el preu, la tirada, les sèries per classe, les tres setmanes de venda i el sorteig, tot amb xifres concretes.
+- **[Guia «rifa o una altra manera»](/rifa-ou-outra-forma-de-angariar-fundos)**: nova pàgina que compara una rifa amb la venda de pastissos, el micromecenatge i la quota extra — l'esforç, el rendiment i la rendició de comptes de cada mètode.
+- **Enllaç de promoció a la pàgina de verificació del QR**: la pàgina que confirma el codi d'una butlleta ara també mostra un enllaç al lloc, convidant qui la veu a crear la seva pròpia rifa gratis.
 - **Signatura opcional a la butlleta**: nova casella (desactivada per defecte) que mostra l'adreça del lloc en una línia petita al peu de cada butlleta, perquè qui la fotografiï o la guardi també trobi el generador.
 - **Nova pàgina d’inici**: `/` ara explica el servei; el generador es mou a `/criar`, amb redireccions des dels enllaços antics.
 - **Menú superior reorganitzat** per categories (Crear, Aprendre, Eines), ara a tota l’amplada de la capçalera.
@@ -59,8 +59,8 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Avís de la llicència** al primer pas del generador.
 - **API: capçaleres de límit de peticions** a totes les respostes.
 - **Avís de sessió a punt de caducar**: al pas «Crear», un avís discret adverteix quan falten pocs minuts per caducar per inactivitat, amb un botó per continuar sense perdre la feina.
-- **Pàgina d'inici més completa**: la landing («/») guanya una secció «com funciona» en 3 passos, destacats (sorteig verificable, sèries i colors, 23 idiomes, sense compte ni marca d'aigua), casos d'ús enllaçats a les guies reals (escoles, associacions, clubs, bombers, festes, esglésies) i un resum de les preguntes freqüents, abans de la crida final a crear la rifa.
-- **Pàgina d'inici amb imatges**: el full numerat, una vista de l'eina a cada pas i dissenys de la galeria; textos més curts, el límit de 30.000 números ben explicat i un botó final que es veu bé. Les imatges apareixen en la llengua triada (també les butlletes d'exemple i la imatge que es veu en compartir l'enllaç), i hi ha un espai per compartir a les xarxes socials i deixar un comentari.
+- **Pàgina d'inici més completa**: com funciona en tres passos, casos d’ús amb enllaç a les guies i un resum de les preguntes freqüents.
+- **Pàgina d'inici amb imatges**: el full numerat, un retall de cada pas i dissenys de la galeria, en la llengua triada. Els textos són més curts.
 - **Sense Microsoft Clarity**: el lloc deixa d'utilitzar aquesta eina d'anàlisi de visites, que desava galetes de tercers.
 - **Codi públic del sorteig**: les guies, l'ajuda i les preguntes freqüents recomanen ara l'aleatorietat pública de drand en lloc de la loteria.
 - **Pàgines més ràpides:** la capçalera es veu en menys d'un segon, fins i tot amb una xarxa lenta, i les pàgines ja no salten mentre carreguen.

@@ -11,9 +11,9 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - Kini Anda dapat [memilih desain kupon undian dari galeri](/criar) tanpa membuka Canva.
 
 ### Baru
-- **Panduan contoh selesai**: halaman baru (`/exemplo-de-rifa-resolvido`) dengan kasus rekaan yang lengkap dari awal sampai akhir — undian Natal sebuah sekolah, dengan target, harga, jumlah cetak, seri per kelas, tiga minggu penjualan dan pengundian, semuanya dengan angka konkret.
-- **Panduan «undian atau cara lain»**: halaman baru (`/rifa-ou-outra-forma-de-angariar-fundos`) yang membandingkan undian dengan penjualan kue, crowdfunding, dan iuran tambahan — usaha, hasil, dan pertanggungjawaban tiap metode.
-- **Tautan promosi di halaman verifikasi QR**: halaman yang mengonfirmasi kode tiket (`/v/<kode>`) kini juga menampilkan tautan ke situs, mengajak siapa pun yang melihatnya untuk membuat undian sendiri secara gratis.
+- **[Panduan contoh selesai](/exemplo-de-rifa-resolvido)**: halaman baru dengan kasus rekaan yang lengkap dari awal sampai akhir — undian Natal sebuah sekolah, dengan target, harga, jumlah cetak, seri per kelas, tiga minggu penjualan dan pengundian, semuanya dengan angka konkret.
+- **[Panduan «undian atau cara lain»](/rifa-ou-outra-forma-de-angariar-fundos)**: halaman baru yang membandingkan undian dengan penjualan kue, crowdfunding, dan iuran tambahan — usaha, hasil, dan pertanggungjawaban tiap metode.
+- **Tautan promosi di halaman verifikasi QR**: halaman yang mengonfirmasi kode tiket kini juga menampilkan tautan ke situs, mengajak siapa pun yang melihatnya untuk membuat undian sendiri secara gratis.
 - **Tanda tangan opsional di tiket**: kotak centang baru (dinonaktifkan secara default) yang menampilkan alamat situs dalam baris kecil di footer setiap tiket, agar siapa pun yang memotret atau menyimpan tiket juga menemukan generatornya.
 - **Halaman beranda baru**: `/` kini menjelaskan layanan ini; generator pindah ke `/criar`, dengan pengalihan dari tautan lama.
 - **Menu atas yang ditata ulang** berdasarkan kategori (Buat, Pelajari, Alat), kini selebar header.
@@ -59,8 +59,8 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Pemberitahuan lisensi** pada langkah pertama generator.
 - **API: header batas permintaan** pada semua respons.
 - **Peringatan sesi akan segera berakhir**: pada langkah "Buat", peringatan diskret muncul saat tersisa beberapa menit sebelum berakhir karena tidak aktif, dengan tombol untuk melanjutkan tanpa kehilangan pekerjaan.
-- **Beranda yang lebih lengkap**: landing page ("/") mendapatkan bagian "cara kerja" dalam 3 langkah, sorotan (undian yang dapat diverifikasi, seri dan warna, 23 bahasa, tanpa akun atau tanda air), studi kasus yang terhubung ke panduan asli (sekolah, perkumpulan, klub, pemadam kebakaran, pesta, gereja), dan ringkasan pertanyaan yang sering diajukan, sebelum ajakan akhir untuk membuat undian.
-- **Halaman utama dengan gambar**: lembar bernomor, tampilan alat di setiap langkah, dan desain dari galeri; teks lebih singkat, batas 30.000 nomor dijelaskan dengan benar, dan tombol akhir yang terlihat jelas. Gambar tampil dalam bahasa yang dipilih (termasuk tiket contoh dan gambar saat tautan dibagikan), dan ada tempat untuk berbagi di media sosial serta meninggalkan komentar.
+- **Beranda yang lebih lengkap**: cara kerja dalam tiga langkah, contoh penggunaan dengan tautan ke panduan, dan ringkasan FAQ.
+- **Halaman utama dengan gambar**: lembar bernomor, cuplikan tiap langkah, dan desain dari galeri, dalam bahasa yang dipilih. Teksnya lebih singkat.
 - **Tanpa Microsoft Clarity**: situs tidak lagi memakai alat analisis kunjungan ini, yang menyimpan cookie pihak ketiga.
 - **Kode publik undian**: panduan, bantuan, dan tanya jawab kini menyarankan keacakan publik drand, bukan lotre.
 - **Halaman tampil lebih cepat:** header terlihat dalam kurang dari satu detik, juga di jaringan lambat, dan halaman tidak lagi melompat saat dimuat.
