@@ -121,7 +121,7 @@ def _rate_limiter(categoria: str, maximo):
     def verificar(request: Request, serv: Servico = Depends(service)) -> None:
         if not serv.limitador.permitir(_ip(request), categoria, maximo()):
             serv.metricas.evento("limite", categoria)
-            raise ErroApi(429, i18n.traduzir("web_ocupado", language(request)), "aviso")
+            raise ErroApi(429, i18n.traduzir("web_muitos_pedidos", language(request)), "aviso")
     return verificar
 
 
@@ -222,6 +222,20 @@ async def trocar_ficheiros(serv: Servico, s: SessaoEstado, lg: str, template: No
         s.gerar = Geracao()
 
 
+def contar_ficheiros(serv: Servico, s: SessaoEstado, template: bytes | None = None, algarismos: bytes | None = None) -> None:
+    """Regista nas metricas os ficheiros que acabaram de entrar na sessao e os passos do funil a que ela chegou: so o resultado da analise e o tamanho.
+    Chama-se nas rotas do site DEPOIS de `trocar_ficheiros`, e nunca la dentro: a API v1 tambem a usa e tem as contagens dela."""
+    estado = s.analise[0] if s.analise else None
+    if template is not None:
+        serv.metricas.evento("template", "ok" if estado in ("ok", "alg") else estado or "erro", v2=len(template) / 1024)   # «alg»: o template esta bem, faltam os algarismos
+    if algarismos is not None:
+        serv.metricas.evento("algarismos", estado or "ok", v2=len(algarismos) / 1024)
+    if estado in ("ok", "alg") and s.passo_funil("upload_concluido"):
+        serv.metricas.evento("funil", "upload_concluido")
+    if estado == "ok" and s.passo_funil("algarismos_concluido"):
+        serv.metricas.evento("funil", "algarismos_concluido")
+
+
 async def _analyze(serv: Servico, pasta: Path, tpl_nome: str, alg_nome: str, lg: str) -> tuple:
     """Le o template (e os algarismos) de `pasta` no processo do motor."""
     try:
@@ -315,11 +329,7 @@ async def upload_template(id_: str, request: Request, serv: Servico = Depends(se
         serv.metricas.evento("template", "tipo_invalido")
         return vista(s, lg, pasta)
     await trocar_ficheiros(serv, s, lg, template=Novo(dados, nome))
-    serv.metricas.evento("template", "ok" if s.analise and s.analise[0] in ("ok", "alg") else (s.analise[0] if s.analise else "erro"), v2=len(dados) / 1024)   # «alg»: o template esta bem, faltam os algarismos
-    if s.analise and s.analise[0] in ("ok", "alg") and s.passo_funil("upload_concluido"):
-        serv.metricas.evento("funil", "upload_concluido")
-    if s.analise and s.analise[0] == "ok" and s.passo_funil("algarismos_concluido"):
-        serv.metricas.evento("funil", "algarismos_concluido")
+    contar_ficheiros(serv, s, template=dados)
     return vista(s, lg, pasta)
 
 
@@ -337,11 +347,7 @@ async def upload_digits(id_: str, request: Request, serv: Servico = Depends(serv
         serv.metricas.evento("algarismos", "tipo_invalido")
         return vista(s, lg, pasta)
     await trocar_ficheiros(serv, s, lg, algarismos=Novo(dados, nome, tipo))
-    serv.metricas.evento("algarismos", "ok" if s.analise is None or s.analise[0] == "ok" else s.analise[0], v2=len(dados) / 1024)
-    if s.analise and s.analise[0] in ("ok", "alg") and s.passo_funil("upload_concluido"):
-        serv.metricas.evento("funil", "upload_concluido")
-    if s.analise and s.analise[0] == "ok" and s.passo_funil("algarismos_concluido"):
-        serv.metricas.evento("funil", "algarismos_concluido")
+    contar_ficheiros(serv, s, algarismos=dados)
     return vista(s, lg, pasta)
 
 
@@ -514,7 +520,8 @@ def _qr_from_fields(c: Campos, request: Request, lg: str) -> tuple | None:
     if not chave:
         raise ErroApi(422, i18n.traduzir("err_qr_indisponivel", lg), "aviso")
     posicao = c.qr_posicao if c.qr_posicao in core.qr.POSICOES else "ie"
-    tamanho = min(max(int(c.qr_tamanho), core.qr.TAMANHO_MIN), core.qr.TAMANHO_MAX) if c.qr_tamanho.isdigit() else core.qr.TAMANHO_PADRAO
+    n = pedido.inteiro_ou_nada(c.qr_tamanho)
+    tamanho = core.qr.TAMANHO_PADRAO if n is None else min(max(n, core.qr.TAMANHO_MIN), core.qr.TAMANHO_MAX)
     try:
         identificador = core.qr.identificador_limpo(c.qr_id)
     except core.ErroRifas as e:
@@ -537,8 +544,10 @@ def _validate(s: SessaoEstado, c: Campos, lg: str, pasta: Path, geracao: bool) -
     try:
         with i18n.com_lingua(lg):
             tr = trabalho_dos_campos(c)
-            if not geracao and (not 1 <= tr.digitos <= core.MAX_DIGITOS or tr.fim < tr.inicio):
-                raise core.ErroRifas("conf_numeros")             # a pre-visualizacao pede numeros validos; ao gerar, quem fala e o motor
+            if not geracao:                                      # a pre-visualizacao pede numeros validos; ao gerar, quem fala e o motor
+                if not 1 <= tr.digitos <= core.MAX_DIGITOS or not 0 <= tr.inicio <= tr.fim:
+                    raise core.ErroRifas("conf_numeros")
+                core.series.validar_extras(tr)                   # p. ex. os saltos comem o intervalo todo: nao ha nada a desenhar
             disp, _ = folha_dos_campos(s.info, c)
             if geracao:
                 if not tr.nome:
@@ -583,7 +592,7 @@ async def preview(id_: str, campos: Campos, request: Request, serv: Servico = De
         serv.metricas.evento("funil", "previa_vista")
     _save(serv, s, "previa.pdf", r[1], lg)
     s.previa_n += 1
-    s.previa_titulo = ("previa_titulo_n", {"de": tr.inicio, "ate": min(tr.fim, tr.inicio + r[2] - 1)})
+    s.previa_titulo = pedido.titulo_da_previa(tr, r[2])
     return vista(s, lg, pasta)
 
 

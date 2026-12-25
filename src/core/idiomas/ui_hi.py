@@ -79,6 +79,7 @@ T.update({
     'web_descarregar': 'डाउनलोड',
     'web_demasiado_grande': 'फ़ाइल सीमा ({mb} MB) से बड़ी है।',
     'web_ocupado': 'एक जनरेशन पहले से चल रही है। थोड़ी देर बाद फिर कोशिश करें।',
+    'web_muitos_pedidos': 'आपने लगातार बहुत अधिक अनुरोध किए हैं। एक मिनट रुकें और फिर कोशिश करें।',
     'web_voltar': 'वापस',
     'web_ficheiros_gerados': 'बनाए गए PDF',
     'web_nova_janela': 'नई विंडो में खोलें',

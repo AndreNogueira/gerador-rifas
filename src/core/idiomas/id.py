@@ -163,6 +163,7 @@ T = {
     "web_descarregar": "Unduh",
     "web_demasiado_grande": "Berkas melebihi batas ({mb} MB).",
     "web_ocupado": "Pembuatan lain sedang berlangsung. Coba lagi sebentar lagi.",
+    "web_muitos_pedidos": "Anda mengirim terlalu banyak permintaan berturut-turut. Tunggu satu menit, lalu coba lagi.",
     "web_voltar": "Kembali",
     "web_ficheiros_gerados": "PDF yang dibuat",
     "web_nova_janela": "Buka di jendela baru",

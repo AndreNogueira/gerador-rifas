@@ -9,6 +9,7 @@ SEGURANÇA
 """
 from __future__ import annotations
 
+import http.client
 import json
 import re
 import urllib.error
@@ -63,6 +64,6 @@ def criar_issue(token: str, repo: str, titulo: str, corpo: str, abrir=urllib.req
         with abrir(pedido, timeout=10) as r:
             dados = json.loads(r.read().decode("utf-8"))
         numero = int(dados["number"])
-    except (urllib.error.URLError, OSError, ValueError, KeyError, TypeError) as e:
+    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError, KeyError, TypeError) as e:
         raise ErroGithub(type(e).__name__) from None          # só a classe: a mensagem pode trazer o endereço ou o token
     return numero

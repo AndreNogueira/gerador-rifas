@@ -1,4 +1,5 @@
 """O relatório diário por e-mail (`web/relatorio.py`): o dia certo, o envio único, a falha que se repete, a privacidade e o painel."""
+import http.client
 import json
 import logging
 import os
@@ -142,6 +143,12 @@ def test_os_numeros_formatam_se_em_portugues():
     assert relatorio.mascarar("ana@exemplo.pt") == "a**@exemplo.pt"
 
 
+def test_abaixo_de_um_ha_casas_que_cheguem_para_ler_o_cls():
+    """0,05 (bom) e 0,149 (a melhorar) saíam ambos «0,1» (#455)."""
+    assert [relatorio._num(v) for v in (0.05, 0.149, 0.1, 0.0004, 0, 1, 1.26, 0.999, -0.25)] == ["0,05", "0,149", "0,1", "0", "0", "1", "1,3", "0,999", "-0,25"]
+    assert relatorio._num(0.5, " %") == "0,5 %"
+
+
 def test_os_alertas_apanham_erros_memoria_e_reinicios():
     def painel(id_, **series):
         return {"id": id_, "series": [{"nome": n, "valores": v} for n, v in series.items()]}
@@ -244,6 +251,38 @@ def test_a_base_em_baixo_ou_o_servidor_de_email_morto_nao_levantam_excecoes(tmp_
     rede = Rede(falhas=1, erro=urllib.error.URLError(f"https://api.resend.com falhou para {DESTINO} com {CHAVE}"))
     assert relatorio.enviar_se_devido(rel, m, None, est, ts(2026, 11, 19, 1), rede) == "falhou"
     assert est.ultimo_erro == "URLError" and DESTINO not in est.ultimo_erro and CHAVE not in est.ultimo_erro      # só a classe
+
+
+class Cortada:
+    """Uma resposta cortada a meio: `IncompleteRead` é uma `HTTPException`, não um `OSError`."""
+    status = 200
+
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        return False
+
+    def read(self, *a):
+        raise http.client.IncompleteRead(b"", 10)
+
+
+def test_uma_resposta_cortada_a_meio_e_uma_falha_como_as_outras(monkeypatch):
+    from web import github_issues, manter_acordado, s3_simples
+
+    def cortada(*a, **k):
+        return Cortada()
+
+    def cai(*a, **k):
+        raise http.client.BadStatusLine("x")
+    with pytest.raises(email_envio.ErroEmail, match="^IncompleteRead$"):
+        email_envio.enviar(CHAVE, "a@x.pt", [DESTINO], "a", "h", "t", cortada)
+    with pytest.raises(github_issues.ErroGithub, match="^IncompleteRead$"):
+        github_issues.criar_issue("tok", "dono/repo", "T", "B", abrir=cortada)
+    with pytest.raises(s3_simples.ErroS3, match="^BadStatusLine$"):
+        s3_simples.gravar("https://s3.exemplo.pt", "r", "b", "k", b"x", "id", "segredo", abrir=cai)
+    monkeypatch.setattr(manter_acordado.urllib.request, "urlopen", cai)
+    assert manter_acordado.chamar("https://x.exemplo.pt/health")[0] is False                       # no anti-sono, parava a tarefa até ao arranque seguinte
 
 
 def test_o_email_envio_recusa_sem_chave_ou_destino():

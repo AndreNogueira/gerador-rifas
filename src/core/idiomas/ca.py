@@ -163,6 +163,7 @@ T = {
     "web_descarregar": "Baixa",
     "web_demasiado_grande": "El fitxer supera el límit ({mb} MB).",
     "web_ocupado": "Hi ha una altra generació en curs. Torneu-ho a provar d'aquí a un moment.",
+    "web_muitos_pedidos": "Heu fet massa peticions seguides. Espereu un minut i torneu-ho a provar.",
     "web_voltar": "Enrere",
     "web_ficheiros_gerados": "PDF generats",
     "web_nova_janela": "Obre en una finestra nova",

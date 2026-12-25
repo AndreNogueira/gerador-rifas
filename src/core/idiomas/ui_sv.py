@@ -85,6 +85,7 @@ T.update({
     'web_descarregar': 'Ladda ner',
     'web_demasiado_grande': 'Filen är större än gränsen ({mb} MB).',
     'web_ocupado': 'En generering pågår redan. Försök igen om en stund.',
+    'web_muitos_pedidos': 'Du har gjort för många förfrågningar i rad. Vänta en minut och försök igen.',
     'web_voltar': 'Tillbaka',
     'web_ficheiros_gerados': 'Genererade PDF-filer',
     'web_nova_janela': 'Öppna i nytt fönster',

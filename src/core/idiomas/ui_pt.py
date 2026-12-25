@@ -85,6 +85,7 @@ T.update({
     'web_descarregar': 'Descarregar',
     'web_demasiado_grande': 'O ficheiro é maior do que o limite ({mb} MB).',
     'web_ocupado': 'Já há uma geração em curso. Tente de novo daqui a pouco.',
+    'web_muitos_pedidos': 'Fez muitos pedidos seguidos. Espere um minuto e tente de novo.',
     'web_voltar': 'Voltar',
     'web_ficheiros_gerados': 'PDFs gerados',
     'web_nova_janela': 'Abrir noutra janela',

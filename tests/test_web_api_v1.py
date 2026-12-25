@@ -337,6 +337,14 @@ def test_levantar_tem_limite_de_pedidos_por_ip(cliente):
     assert codigos == [404] * 10 + [429] * 2
 
 
+def test_o_caracter_nulo_no_nome_do_pedido_recusa_se_antes_da_base(cliente, monkeypatch):
+    """#457: o Postgres nao o guarda (erro 500); o SQLite dos testes aceita-o, por isso se confirma que nem la chega."""
+    chegaram = []
+    monkeypatch.setattr(cliente.serv.chaves, "pedir", chegaram.append)
+    r = cliente.post("/api/v1/signup", json={"name": "Clube\x00"})
+    assert r.status_code == 422 and r.json()["detail"][0]["loc"] == ["body", "name"] and chegaram == []
+
+
 def test_recusar_pedido_nao_cria_chave(tmp_path, motor, monkeypatch):
     monkeypatch.setenv("ADMIN_TOKEN", "uma-palavra-passe-longa-123")
     with TestClient(criar_app(frontend=tmp_path / "f", armazenamento=tmp_path / "d", motor=motor)) as c:
@@ -425,6 +433,7 @@ def test_lote_de_vales_numerados_sem_upload(cliente):
     assert cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h).status_code == 202
     d = _esperar(cliente, id_)
     assert d["state"] == "done", d
+    assert cliente.app.state.servico.metricas._consultar("SELECT tipo FROM eventos WHERE tipo IN ('funil', 'template', 'algarismos')") == []      # o funil é o do site (#453)
 
 
 def test_lote_de_etiquetas_numeradas_sem_upload(cliente):
@@ -474,6 +483,20 @@ def test_limites_do_lote(cliente, monkeypatch):
     assert cliente.post("/api/v1/batches", json=_itens((1, 20), (1, 20)), headers=cliente.h).status_code == 422
     r = cliente.post("/api/v1/batches", json={"items": [dict(name="x", first=10, last=1)]}, headers=cliente.h)
     assert r.status_code == 422 and r.json()["detail"].startswith("[items/0]")
+
+
+@pytest.mark.parametrize("prefixos", [["A" * 121], ["A" * 6 + " " * 120, "B1"]])
+def test_um_prefixo_comprido_demais_e_um_aviso_do_item(cliente, prefixos):
+    """#457: passava do tamanho do campo do site e dava erro 500."""
+    itens = _itens((1, 5))
+    itens["items"].append(dict(name="x", first=1, last=5, prefixes=prefixos))
+    r = cliente.post("/api/v1/batches", json=itens, headers=cliente.h)
+    assert r.status_code == 422 and r.json()["tipo"] == "aviso" and r.json()["detail"].startswith("[items/1]"), r.text
+
+
+def test_os_espacos_a_volta_dos_prefixos_nao_contam(cliente):
+    r = cliente.post("/api/v1/batches", json=_itens((1, 5), prefixes=["A-" + " " * 200, "B-"]), headers=cliente.h)
+    assert r.status_code == 201 and r.json()["numbers_total"] == 10, r.text
 
 
 def test_a_quota_diaria_recusa_o_arranque_sem_gastar(cliente):

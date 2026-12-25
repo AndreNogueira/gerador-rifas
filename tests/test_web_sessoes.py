@@ -192,6 +192,46 @@ def test_motor_recicla_pelos_numeros_que_se_imprimem_e_nao_pelo_intervalo(monkey
     assert gerar(Motor.LIMITE_RECICLAGEM + 10, saltar=((1, 10),)) == 1
 
 
+def test_a_reciclagem_planeada_conta_a_parte_e_nao_alerta(monkeypatch, tmp_path):
+    """Duas rifas grandes em 15 minutos davam o alerta «o motor reiniciou 2 vezes» (#453)."""
+    from types import SimpleNamespace
+
+    from web import alertas, app
+    from web.metricas import Metricas
+
+    m = Motor()
+    monkeypatch.setattr(m, "_novo", lambda: SimpleNamespace(shutdown=lambda **k: None))
+
+    async def correr(fn, *args, tempo=None):
+        m.pool  # noqa: B018 - o processo existe enquanto se gera
+        return ("ok", [])
+
+    async def correr_e_estourar(fn, *args, tempo=None):
+        m.pool  # noqa: B018
+        m.reiniciar()                                                                       # como `_correr` faz quando passa do tempo ou o processo morre
+        raise asyncio.TimeoutError
+
+    metricas = Metricas(tmp_path / "m.sqlite3")
+    servico, vistos = SimpleNamespace(motor=m, metricas=metricas), (0, 0)
+    pedido = ("pasta", "tpl", "alg", "nome", 1, Motor.LIMITE_RECICLAGEM, None)
+    monkeypatch.setattr(m, "_correr", correr)
+    for _ in range(2):
+        asyncio.run(m.gerar("s", *pedido))
+        vistos = app._contar_reinicios(servico, vistos)
+    assert (m.avarias, m.reciclagens, vistos) == (0, 2, (0, 2))
+    agora = metricas._agora()
+    assert alertas.condicoes(metricas, alertas.EstadoAlertas(), agora) == {} and metricas.resumo(0)["reinicios_motor"] == 0
+    serie = {s["nome"]: s["valores"][-1] for p in metricas.evolucao(1)["paineis"] if p["id"] == "motor" for s in p["series"]}
+    assert serie["Reinícios do motor"] == 0 and serie["Reciclagens planeadas"] == 2
+
+    monkeypatch.setattr(m, "_correr", correr_e_estourar)                                     # uma avaria num lote grande continua a ser UMA avaria
+    for _ in range(2):
+        with pytest.raises(asyncio.TimeoutError):
+            asyncio.run(m.gerar("s", *pedido))
+        vistos = app._contar_reinicios(servico, vistos)
+    assert vistos == (2, 2) and list(alertas.condicoes(metricas, alertas.EstadoAlertas(), metricas._agora())) == ["reinicios"]
+
+
 @pytest.mark.parametrize("excecao, etiqueta, chave", [(asyncio.TimeoutError, "tempo", "web_motor_tempo"), (BrokenProcessPool, "motor", "web_motor_interrompido")])
 def test_o_motor_em_baixo_diz_se_na_lingua_do_pedido_e_classifica_se_sem_ler_o_texto(cliente, monkeypatch, excecao, etiqueta, chave):
     """Issue #421: as duas frases saiam em portugues em qualquer lingua, e as metricas reconheciam a falha pelo texto."""
@@ -289,6 +329,26 @@ def test_calcular_erros_viram_avisos_no_resumo(cliente):
     s = _pronta(cliente)
     assert cliente.post(f"/api/sessoes/{s}/calcular", json=_campos(fim="abc")).json()["resumo"]["aviso"] is True
     assert cliente.post(f"/api/sessoes/{s}/calcular", json=_campos(inicio="5", fim="1")).json()["resumo"]["aviso"] is True
+
+
+def test_calcular_le_o_preco_sem_adivinhar_nem_rebentar(cliente):
+    """#457: «9999999,999» passava do teto ao arredondar (erro 500) e «0.500» valia 500 €."""
+    s = _nova(cliente)
+
+    def receita(preco):
+        r = cliente.post(f"/api/sessoes/{s}/calcular", json=_campos(fim="4", preco=preco), headers={"X-Lingua": "pt"})
+        assert r.status_code == 200
+        return r.json()["receita"]
+
+    assert "1,50 €" in receita("9999999,999")["erro"] and receita("9999999,999")["texto"] == ""
+    assert "4 bilhetes a 0,50 €" in receita("0.500")["texto"]
+
+
+def test_previa_com_o_primeiro_numero_negativo_e_um_aviso(cliente):
+    s = _pronta(cliente)
+    for rota in ("previa", "ficha-encomenda.pdf"):
+        r = cliente.post(f"/api/sessoes/{s}/{rota}", json=_campos(inicio="-5"), headers={"X-Lingua": "pt"})
+        assert r.status_code == 422 and r.json() == {"detail": "Confirme «De», «Até» e «Algarismos».", "tipo": "aviso"}, r.text
 
 
 def test_calcular_avisa_logo_se_passa_do_teto_de_numeros(cliente, monkeypatch):
@@ -651,6 +711,21 @@ def test_limite_de_pedidos_pesados_por_ip(cliente, monkeypatch):
     assert codigos[:3] == [200] * 3 and codigos[3:] == [429, 429]
     r = cliente.put(f"/api/sessoes/{s}/algarismos", content=b"GIF89a", headers={"X-Lingua": "en"})
     assert r.status_code == 429 and r.json()["tipo"] == "aviso"
+
+
+def test_passar_o_limite_por_minuto_nao_fala_de_geracoes_mas_o_servidor_ocupado_sim(cliente, motor, monkeypatch):
+    """#391: o 429 do limite e o 503 do motor ocupado tinham a mesma mensagem."""
+    from core import i18n
+    s = _pronta(cliente)
+    assert motor.reservar("outra")                                                       # alguem esta a gerar
+    try:
+        ocupado = cliente.post(f"/api/sessoes/{s}/previa", json=_campos(), headers={"X-Lingua": "pt"})
+    finally:
+        motor.geracao = None
+    assert ocupado.status_code == 503 and ocupado.json()["detail"] == i18n.TEXTOS["pt"]["web_ocupado"] == "Já há uma geração em curso. Tente de novo daqui a pouco."
+    monkeypatch.setenv("RATE_LEVES_POR_MIN", "1")
+    limite = cliente.post(f"/api/sessoes/{s}/calcular", json=_campos(), headers={"X-Lingua": "pt"})
+    assert limite.status_code == 429 and limite.json() == {"detail": "Fez muitos pedidos seguidos. Espere um minuto e tente de novo.", "tipo": "aviso"}
 
 
 def test_limite_de_pedidos_leves_por_ip(cliente, monkeypatch):

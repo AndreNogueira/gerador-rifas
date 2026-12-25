@@ -8,6 +8,7 @@ SEGURANÇA
 """
 from __future__ import annotations
 
+import http.client
 import json
 import urllib.error
 import urllib.request
@@ -32,5 +33,5 @@ def enviar(chave: str, de: str, para: list[str], assunto: str, html: str, texto:
             return str(json.loads(r.read().decode("utf-8")).get("id", ""))
     except urllib.error.HTTPError as e:
         raise ErroEmail(f"HTTP {e.code}") from None
-    except (urllib.error.URLError, OSError, ValueError, TypeError, AttributeError) as e:
+    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError, TypeError, AttributeError) as e:
         raise ErroEmail(type(e).__name__) from None

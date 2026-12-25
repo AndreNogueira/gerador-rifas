@@ -84,6 +84,7 @@ T.update({
     'web_descarregar': 'Stáhnout',
     'web_demasiado_grande': 'Soubor je větší než limit ({mb} MB).',
     'web_ocupado': 'Generování již probíhá. Zkuste to za chvíli znovu.',
+    'web_muitos_pedidos': 'Odeslali jste příliš mnoho požadavků za sebou. Počkejte minutu a zkuste to znovu.',
     'web_voltar': 'Zpět',
     'web_ficheiros_gerados': 'Vygenerované PDF',
     'web_nova_janela': 'Otevřít v novém okně',

@@ -103,3 +103,27 @@ def test_cor_invalida_e_um_aviso_traduzido(c):
     assert r["resumo"]["aviso"] and "#RRGGBB" in r["resumo"]["texto"]
     assert c.post(f"/api/sessoes/{s}/previa", json={**CAMPOS, "cor_numeros": "azul"}, headers={"X-Lingua": "en"}).status_code == 422
     assert c.post(f"/api/sessoes/{s}/gerar", json={**CAMPOS, "cor_numeros": "#12"}, headers={"X-Lingua": "en"}).status_code == 422
+
+
+def test_um_tamanho_do_logotipo_invalido_usa_o_valor_por_omissao(c):
+    """#436 e #457: «²» passa no `isdigit()` e rebentava no `int()`."""
+    s = _sessao(c)
+    assert _subir(c, s, _logo()).status_code == 200
+    paginas = []
+    for tamanho in ("²", "25"):
+        assert c.post(f"/api/sessoes/{s}/previa", json={**CAMPOS, "logo_tamanho": tamanho}).status_code == 200
+        paginas.append(PdfReader(io.BytesIO(c.get(f"/api/sessoes/{s}/previa.pdf").content)).pages[0].get_contents().get_data())
+    assert paginas[0] == paginas[1]
+
+
+def test_um_content_length_que_nao_e_um_numero_nao_rebenta():
+    import asyncio
+
+    from fastapi import Request
+    from web.limites import ler_corpo
+
+    async def receber():
+        return {"type": "http.request", "body": b"abc", "more_body": False}
+
+    pedido = Request({"type": "http", "headers": [(b"content-length", "²".encode("latin-1"))]}, receber)
+    assert asyncio.run(ler_corpo(pedido, 10, "")) == b"abc"
