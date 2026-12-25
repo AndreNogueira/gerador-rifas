@@ -545,9 +545,9 @@ def _em_linha(item: str, lg: str) -> str:
     return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", saida)
 
 
-# O HTML estatico do /changelog fica abaixo de 15 KB (#417); o resto da pagina (<head> e navegacao) gasta ate ~10 KB. A versao mais recente so vai
+# O HTML estatico do /changelog fica abaixo de 15 KB (#417); o resto da pagina (<head> e navegacao) gasta ate ~11 KB. A versao mais recente so vai
 # por inteiro se couber aqui; senao, e nas outras, vai o resumo (se o tiver). O React mostra sempre tudo (`GET /api/changelog`).
-MAX_CHANGELOG_POR_INTEIRO = 4500                                # bytes em UTF-8: cirilico, grego e hindi gastam 2 a 3 por letra
+MAX_CHANGELOG_POR_INTEIRO = 4000                                # bytes em UTF-8: cirilico, grego e hindi gastam 2 a 3 por letra
 
 
 def _body_changelog(lg: str) -> str:
