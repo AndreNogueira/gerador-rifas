@@ -100,7 +100,7 @@ def test_o_titulo_da_pagina_inicial_leva_o_nome_da_app_na_lingua(c):
 def test_o_tutorial_e_o_changelog_em_html_vem_traduzidos(c):
     assert "Step by step" in c.get("/en/tutorial").text or "step by step" in c.get("/en/tutorial").text.lower()
     primeira = changelog.entradas("en")[0]
-    item = primeira.seccoes[0].itens[0].replace("**", "").replace("`", "")                  # no HTML o Markdown vai em etiquetas (#312)
+    item = changelog.LIGACAO.sub(r"\1", primeira.resumo[0]).replace("**", "").replace("`", "")  # no HTML o Markdown vai em etiquetas (#312); a 4.0.0 so leva o resumo (#417)
     assert html.unescape(item[:30]) in html.unescape(re.sub(r"<[^>]+>", "", c.get("/en/changelog").text))
     assert "Terms" in re.search(r"<h1>([^<]+)</h1>", c.get("/en/termos").text).group(1)
 

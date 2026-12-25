@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import re
 
-from . import marca
+from . import lugares, marca
 from .motor import PAPEIS, ErroRifas
 
 FORMATO = "gerador-de-rifas-pedido"
@@ -42,7 +42,7 @@ CAMPOS = {                       # campo -> validação (True se o valor serve)
     "cor_serie": lambda v: isinstance(v, bool),
     "marcas": lambda v: isinstance(v, bool),
     "cor_numeros": lambda v: isinstance(v, str) and (v == "" or bool(_COR.fullmatch(v))),
-    "logo_pos": lambda v: v in marca.POSICOES,
+    "logo_pos": lambda v: v in (*marca.POSICOES, lugares.AUTO),
     "logo_tam": lambda v: isinstance(v, str) and bool(_NUM.fullmatch(v)),
 }
 

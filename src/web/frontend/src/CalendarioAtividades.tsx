@@ -73,10 +73,27 @@ export function CalendarioAtividades() {
     };
   }, [lingua, tentativa]);
 
+  // outra língua: o título e a atividade com que a página abre, se ninguém lhes mexeu, passam a estar nela
+  const tAnterior = useRef(t);
+  useEffect(() => {
+    const antes = tAnterior.current;
+    if (antes === t) return;
+    tAnterior.current = t;
+    const trocar = (v: string, id: string) => (v === antes(id) ? t(id) : v);
+    setP((x) => ({
+      ...x,
+      titulo: trocar(x.titulo, "web_calendario_titulo"),
+      atividades: x.atividades.map((a) => ({ ...a, nome: trocar(a.nome, "web_calendario_atividade") })),
+    }));
+  }, [t]);
+
   // biome-ignore lint/correctness/useExhaustiveDependencies: `chave` resume o pedido inteiro
   useEffect(() => {
     try {
-      localStorage.setItem(CHAVE, chave);
+      // o ponto de partida não se guarda: ao voltar, abre na língua em que o site estiver
+      if (chave === JSON.stringify(inicial(t("web_calendario_titulo"), t("web_calendario_atividade"))))
+        localStorage.removeItem(CHAVE);
+      else localStorage.setItem(CHAVE, chave);
     } catch {
       /* sem armazenamento */
     }

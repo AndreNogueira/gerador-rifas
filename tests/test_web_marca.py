@@ -10,6 +10,7 @@ from pypdf import PdfReader
 
 pytest.importorskip("fastapi", reason="a webapp precisa do grupo `web` (uv sync)")
 from fastapi.testclient import TestClient
+from core import i18n
 from web.app import criar_app
 from web.trabalhos import Motor
 
@@ -95,6 +96,20 @@ def test_o_logotipo_e_a_cor_chegam_a_previa_e_ao_pdf(c):
     c.post(f"/api/sessoes/{s}/previa", json=campos, headers=h)
     sem = PdfReader(io.BytesIO(c.get(f"/api/sessoes/{s}/previa.pdf").content)).pages[0].get_contents().get_data().decode("latin-1")
     assert "/Logo Do" not in sem and "0 0 1 rg" in sem
+
+
+def test_um_canto_escolhido_por_cima_do_numero_avisa_na_previa_e_deixa_gerar(c):
+    s = _sessao(c)
+    _subir(c, s, _logo())
+    def previa(**kw):
+        r = c.post(f"/api/sessoes/{s}/previa", json={**CAMPOS, **kw}, headers={"X-Lingua": "en"})
+        assert r.status_code == 200
+        return r.json()["previa"]["aviso"]
+    assert previa(logo_posicao="ie", logo_tamanho="40") == i18n.traduzir("aviso_tapa_numero", "en")      # no talão do exemplo, por cima do número
+    assert c.get(f"/api/sessoes/{s}", headers={"X-Lingua": "pt"}).json()["previa"]["aviso"] == i18n.traduzir("aviso_tapa_numero", "pt")
+    assert previa(logo_tamanho="40") == ""                                                              # sem escolher, fica num sítio livre
+    r = c.post(f"/api/sessoes/{s}/gerar", json={**CAMPOS, "logo_posicao": "ie", "logo_tamanho": "40"})
+    assert r.status_code == 202
 
 
 def test_cor_invalida_e_um_aviso_traduzido(c):

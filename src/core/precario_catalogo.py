@@ -175,13 +175,13 @@ def fontes_usadas(ids_icones) -> set:
 def texto_creditos(fontes: set, lingua: str) -> str:
     """O crédito a mostrar (rodapé do PDF, «Acerca»): vazio se nenhuma das `fontes` pedir crédito (filtra outra vez
     por `credito`, mesmo que quem chamou já tenha passado por `fontes_usadas`: nunca credita a mais). Os nomes das
-    bibliotecas e das licenças são nomes próprios e não se traduzem (como os dos temas); só a frase à volta muda de língua."""
+    bibliotecas e das licenças são nomes próprios e não se traduzem (como os dos temas); só a frase à volta muda de língua (em inglês se não há letra para ela)."""
     a_creditar = sorted(f for f in fontes if f in FONTES_EXTRA and FONTES_EXTRA[f].credito)
     if not a_creditar:
         return ""
-    from . import i18n
+    from . import letras
     nomes = ", ".join(f"{FONTES_EXTRA[f].nome} ({FONTES_EXTRA[f].licenca})" for f in a_creditar)
-    return i18n.traduzir("web_precario_creditos", lingua, fontes=nomes)
+    return letras.rotulo("web_precario_creditos", lingua, fontes=nomes)
 
 
 def artigos_da_lingua(lingua: str) -> list[Artigo]:
@@ -208,4 +208,6 @@ def catalogo(lingua: str, mes: int | None = None) -> dict:
                         "artigos": [{"id": a.id, "nome": nome(a, lingua), "emoji": a.emoji, "icones": list(a.icones)} for a in artigos_da_lingua(lingua) if a.categoria == c.id]} for c in CATEGORIAS.values()],
         "ocasioes": [{"id": o.id, "nome": nome(o, lingua), "desenho": o.desenho, "artigos": [a for a in o.artigos if a in ids], "meses": list(o.meses)} for o in ocasioes_da_lingua(lingua)],
         "sugerida": sugerida.id if sugerida else "",
+        # os artigos que a língua não oferece: não se escolhem, mas um combo que já os tem continua, com o nome certo
+        "fora": [{"id": a.id, "nome": nome(a, lingua), "emoji": a.emoji, "categoria": a.categoria} for a in ARTIGOS.values() if a.id not in ids],
     }

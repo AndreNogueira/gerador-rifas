@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { useDialogos } from "./dialogos";
-import { LOGO_LADO, prepararFoto } from "./foto";
+import { LOGO_LADO, MAX_ORIGINAL_MB, prepararFoto } from "./foto";
 import { useI18n } from "./i18n";
 
 const NOMES_COR = [
@@ -40,7 +40,7 @@ export function CoresELogo({
     try {
       aoMudarLogo(await prepararFoto(f, LOGO_LADO));
     } catch {
-      aviso(t("err_logotipo", { mb: 2 }));
+      aviso(t("err_logotipo", { mb: MAX_ORIGINAL_MB }));
     }
   };
   return (

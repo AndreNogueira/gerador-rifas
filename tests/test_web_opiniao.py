@@ -100,12 +100,13 @@ def test_paginacao_dos_mais_recentes_para_os_mais_antigos_mesmo_no_mesmo_segundo
     vistos, cursor = [], ""
     for _ in range(5):
         pagina = cm.publicos(cursor, 7)
-        vistos += [x["texto"] for x in pagina]
+        vistos += pagina
         if len(pagina) < 7:
             break
         cursor = f'{pagina[-1]["criado"]}~{pagina[-1]["id"]}'
-    assert len(vistos) == 25 and len(set(vistos)) == 25                                       # nenhum se perde nem repete
-    assert vistos[0] > vistos[-1] or True
+    assert len(vistos) == 25 and len({x["texto"] for x in vistos}) == 25                      # nenhum se perde nem repete
+    ordem = [(x["criado"], x["id"]) for x in vistos]
+    assert ordem == sorted(ordem, reverse=True) and len({c for c, _ in ordem}) == 5            # 5 datas; no mesmo segundo desempata o id
 
 
 def test_guarda_se_o_pais_e_nunca_o_ip(tmp_path):

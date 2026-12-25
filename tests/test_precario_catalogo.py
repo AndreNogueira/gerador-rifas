@@ -12,6 +12,15 @@ def test_os_dados_cobrem_todas_as_linguas_do_site():
         assert all(n.strip() and len(n) <= cat.MAX_NOME and "|" not in n for n in item.nomes.values()), item.id
 
 
+def test_os_artigos_que_a_lingua_nao_oferece_levam_o_nome():
+    # um combo que já os tem mantém-se ao mudar de língua (#461): a interface precisa do nome, nunca do código
+    c = cat.catalogo("en")
+    oferecidos = {a["id"] for x in c["categorias"] for a in x["artigos"]}
+    fora = {a["id"]: a for a in c["fora"]}
+    assert fora["bifana"]["nome"] == "Bifana" and fora["bifana"]["categoria"] in cat.CATEGORIAS
+    assert not oferecidos & set(fora) and oferecidos | set(fora) == set(cat.ARTIGOS)
+
+
 def test_o_tamanho_do_catalogo():
     assert len(cat.ARTIGOS) >= 90 and len(cat.OCASIOES) >= 12 and len(cat.CATEGORIAS) == 8
     assert {a.categoria for a in cat.ARTIGOS.values()} == set(cat.CATEGORIAS) - {"menus"}      # nenhuma categoria vazia (os «Menus e combos» só têm os combos que a pessoa junta)

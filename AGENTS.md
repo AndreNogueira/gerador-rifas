@@ -206,6 +206,7 @@ src/core/    lógica pura, SEM UI nem Windows (usado pela app Windows e pela web
   galeria.py        M4: desenhos de rifa com talão (Bosque, Quermesse, Natal, Gala…; lista em `DESENHOS`, contagem conferida no próprio módulo e em tests/test_galeria.py) via reportlab + core/letras.py (Vera/DejaVu/Noto Sans; sem hindi/árabe/hebraico: docs/LETRAS.md)
   editor.py         X1: Desenho (retângulo/linha/texto/número em pt, y para baixo) -> PDF; valida letras, 0001 1x/2x, recusa 0 + ≥2 algarismos (err_editor_digitos); web/rotas_editor.py + Editor.tsx
   marca.py          M5: logótipo PNG/JPG ≤ 2 MB reduzido a 800 px com alfa, desenhado só em modo folha; cor de série ganha à cor dos números; PUT|DELETE /api/sessoes/{id}/logotipo
+  lugares.py        onde ficam o logótipo e o QR em cada rifa: canto escolhido ou automático (zonas livres que `galeria.py` escreve no `/Keywords` do PDF; noutros modelos, um canto sem números) e aviso `aviso_tapa_numero`
   qr.py             M6: QR por bilhete sem BD (base32(evento|serie|numero).HMAC-SHA256 80 bits, URL …/V/<codigo> maiúsculas, segno mask fixa); GET /v|V/{codigo} (sem JS, noindex, no-store)
   tutorial.py       8 tópicos base + FUNCIONALIDADES por plataforma; idiomas/tutoriais.py em todas as línguas
   sorteio.py        M7: sorteio verificável em Python (espelhado em web/frontend/src/sorteador.ts com mesmos vetores nos testes); SHA-256(semente:contador:j) com rejeição; docs/SORTEIO.md

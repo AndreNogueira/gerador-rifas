@@ -551,11 +551,20 @@ def _em_linha(item: str, lg: str) -> str:
     return re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", saida)
 
 
+# O HTML estatico do /changelog fica abaixo de 15 KB (#417); o resto da pagina (<head> e navegacao) gasta ate ~11 KB. A versao mais recente so vai
+# por inteiro se couber aqui; senao, e nas outras, vai o resumo (se o tiver). O React mostra sempre tudo (`GET /api/changelog`).
+MAX_CHANGELOG_POR_INTEIRO = 4000                                # bytes em UTF-8: cirilico, grego e hindi gastam 2 a 3 por letra
+
+
 def _body_changelog(lg: str) -> str:
     blocos = []
-    for e in list(changelog.entradas(lg))[:6]:
+    for i, e in enumerate(changelog.entradas(lg)[:6]):
         lista = lambda itens_: f"<ul>{''.join(f'<li>{_em_linha(i, lg)}</li>' for i in itens_)}</ul>"  # noqa: E731
-        itens = (lista(e.resumo) if e.resumo else "") + "".join(f"<h3>{html.escape(s.titulo)}</h3>{lista(s.itens)}" for s in e.seccoes)
+        itens = lista(e.resumo) if e.resumo else ""
+        if i == 0:
+            inteira = itens + "".join(f"<h3>{html.escape(s.titulo)}</h3>{lista(s.itens)}" for s in e.seccoes)
+            if len(inteira.encode()) <= MAX_CHANGELOG_POR_INTEIRO:
+                itens = inteira
         blocos.append(f"<section id=\"{html.escape(e.versao)}\"><h2>{html.escape(e.versao)} ({html.escape(e.data)})</h2>{itens}</section>")
     return f"<h1>Changelog</h1><p>{html.escape(texto('d_changelog', lg))}</p>{''.join(blocos)}{_back_link(lg)}"
 

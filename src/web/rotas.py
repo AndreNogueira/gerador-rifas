@@ -519,7 +519,7 @@ def _qr_from_fields(c: Campos, request: Request, lg: str) -> tuple | None:
     chave = config.verificacao_chave()
     if not chave:
         raise ErroApi(422, i18n.traduzir("err_qr_indisponivel", lg), "aviso")
-    posicao = c.qr_posicao if c.qr_posicao in core.qr.POSICOES else "ie"
+    posicao = c.qr_posicao if c.qr_posicao in core.qr.POSICOES else core.lugares.AUTO
     n = pedido.inteiro_ou_nada(c.qr_tamanho)
     tamanho = core.qr.TAMANHO_PADRAO if n is None else min(max(n, core.qr.TAMANHO_MIN), core.qr.TAMANHO_MAX)
     try:
@@ -576,7 +576,7 @@ async def preview(id_: str, campos: Campos, request: Request, serv: Servico = De
     try:
         r = await serv.motor.curto(trabalhos.previa, str(pasta), s.tpl_nome, s.alg_nome, campos.papel, campos.margem, campos.porfolha,
                                    tr.inicio, tr.fim, tr.digitos, tr.prefixos[0] if tr.prefixos else "", core.series.cor_da_serie(tr, 0) or tr.cor_numeros, tr.saltar, campos.marcas == "1",
-                                   campos.logo_posicao, campos.logo_tamanho, qr, _assinatura_from_fields(campos, request))
+                                   campos.logo_posicao, campos.logo_tamanho, qr, _assinatura_from_fields(campos, request), tr.prefixos)
     except Ocupado:
         raise _busy(lg) from None
     except (asyncio.TimeoutError, BrokenProcessPool) as e:
@@ -592,7 +592,7 @@ async def preview(id_: str, campos: Campos, request: Request, serv: Servico = De
         serv.metricas.evento("funil", "previa_vista")
     _save(serv, s, "previa.pdf", r[1], lg)
     s.previa_n += 1
-    s.previa_titulo = pedido.titulo_da_previa(tr, r[2])
+    s.previa_titulo, s.previa_tapa = pedido.titulo_da_previa(tr, r[2]), r[3]
     return vista(s, lg, pasta)
 
 
