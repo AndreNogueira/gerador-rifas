@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { adminApi, ErroEntrada, type ItemSeo, NaoAutenticado, type VistaSeo } from "./admin-api";
 
 /*
@@ -123,11 +123,16 @@ export function AdminSeo({ leitura = false }: { leitura?: boolean }) {
   const [filtro, setFiltro] = useState("");
   const [falha, setFalha] = useState("");
 
+  const ultimo = useRef(0);
+
   const carregar = useCallback(async () => {
+    const pedido = ++ultimo.current;
+    setFalha("");
     try {
-      setVista(await adminApi.seoVer(lingua));
-      setFalha("");
+      const v = await adminApi.seoVer(lingua);
+      if (pedido === ultimo.current) setVista(v);
     } catch (e) {
+      if (pedido !== ultimo.current) return; // uma resposta de outra língua já não interessa
       setFalha(
         e instanceof NaoAutenticado
           ? "A sessão expirou: recarregue a página."
@@ -135,11 +140,16 @@ export function AdminSeo({ leitura = false }: { leitura?: boolean }) {
       );
     }
   }, [lingua]);
+  // depois de guardar recarrega a língua escolhida agora, não a de quando se carregou no botão
+  const recarregar = useRef(carregar);
+  recarregar.current = carregar;
 
   useEffect(() => {
     if (aberto) void carregar();
   }, [aberto, carregar]);
 
+  // os textos à vista têm de ser os da língua escolhida: senão «Guardar» gravava-os noutra (#450)
+  const daLingua = vista?.lingua === lingua;
   const itens = (vista?.itens ?? []).filter((i) => {
     const f = filtro.trim().toLowerCase();
     return (
@@ -196,7 +206,8 @@ export function AdminSeo({ leitura = false }: { leitura?: boolean }) {
           <input type="search" value={filtro} onChange={(e) => setFiltro(e.target.value)} />
         </label>
       </div>
-      {vista && (
+      {aberto && !daLingua && !falha && <p aria-busy="true">…</p>}
+      {vista && daLingua && (
         <ul className="seo-lista">
           {itens.map((i) => (
             <Linha
@@ -204,7 +215,7 @@ export function AdminSeo({ leitura = false }: { leitura?: boolean }) {
               item={i}
               lingua={lingua}
               vista={vista}
-              aoMudar={() => void carregar()}
+              aoMudar={() => void recarregar.current()}
               leitura={leitura}
             />
           ))}

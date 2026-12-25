@@ -159,6 +159,81 @@ def test_o_buffer_nao_cresce_sem_fim_com_a_base_em_baixo(relogio):
     m.fechar()
 
 
+class Instavel(metricas._Sqlite):
+    """Uma base «externa» que falha as primeiras `falhas` vezes (um SQLite em memoria a fazer de Postgres)."""
+    tipo = "postgres"
+
+    def __init__(self, falhas):
+        super().__init__(None)
+        self.falhas, self.tentativas = falhas, []
+
+    def _tentar(self):
+        self.tentativas.append(1)
+        if self.falhas > 0:
+            self.falhas -= 1
+            raise RuntimeError("a base nao respondeu")
+
+    def muitos(self, sql, linhas):
+        if linhas:
+            self._tentar()
+        super().muitos(sql, linhas)
+
+
+def _andar(m, relogio, minutos, a_cada_minuto=lambda minuto: None):
+    """O servico a trabalhar: uma amostra e a gravacao periodica de 30 em 30 s, o vigia de minuto a minuto. Devolve os minutos em que se tentou gravar."""
+    tentou = []
+    for meio in range(1, minutos * 2 + 1):
+        relogio.t += 30
+        m.amostrar(1, 1, 1, 1, 1, 0, 0)
+        antes = len(m._armazem.tentativas)
+        try:
+            m.descarregar_periodico()
+        except RuntimeError:
+            pass
+        if len(m._armazem.tentativas) > antes:
+            tentou.append(meio / 2)
+        if meio % 2 == 0:
+            a_cada_minuto(meio // 2)
+    return tentou
+
+
+def test_uma_falha_curta_repete_se_ao_fim_de_poucos_minutos_e_nao_da_alerta(relogio):
+    """Uma falha de um instante deixava as metricas uma hora sem gravar e com o alerta da base do minuto 1 ao 59 (#454)."""
+    from web import alertas
+
+    m = Metricas(None, relogio=relogio, url_bd=URL_EM_BAIXO)
+    m._armazem, estado, avisos = Instavel(1), alertas.EstadoAlertas(), []
+    tentou = _andar(m, relogio, 130, lambda minuto: avisos.extend(alertas.condicoes(m, estado, relogio())))
+    assert tentou == [60, 62, 122]                                      # a gravacao da hora falhou, repetiu-se 2 minutos depois e voltou ao ritmo normal
+    assert avisos == [] and m.erro_bd is False
+    assert len(m._armazem.executar("SELECT ts FROM sistema")) == 244     # nada se perdeu
+    m.fechar()
+
+
+def test_uma_falha_que_nao_passa_espera_cada_vez_mais_e_da_um_alerta(relogio):
+    from web import alertas
+
+    m = Metricas(None, relogio=relogio, url_bd=URL_EM_BAIXO)
+    m._armazem, estado, avisos = Instavel(10**6), alertas.EstadoAlertas(), {}
+    tentou = _andar(m, relogio, 12 * 60, lambda minuto: avisos.update({c: minuto for c in alertas.condicoes(m, estado, relogio()) if c not in avisos}))
+    esperas = [b - a for a, b in zip(tentou, tentou[1:])]
+    assert esperas[:6] == [2, 4, 8, 16, 32, 60] and set(esperas[5:]) == {60}      # no fim, tantas vezes como sem falhas: o Neon pode adormecer
+    assert avisos == {"base_de_dados": 63}                                # so depois de a segunda tentativa tambem falhar
+    n = len(m._armazem.tentativas)
+    m._eventos.extend([m._eventos[0]] * BUFFER_MAXIMO)                    # o buffer cheio nao passa a frente da espera
+    m.descarregar_periodico()
+    assert len(m._armazem.tentativas) == n
+    m._armazem.falhas = 0
+    m.fechar()
+
+
+def test_as_ligacoes_ao_postgres_abrem_se_todas_na_mesma_funcao():
+    from pathlib import Path
+
+    com_ligacao = {f.name for f in Path(metricas.__file__).parent.glob("*.py") if "psycopg.connect(" in f.read_text(encoding="utf-8")}
+    assert com_ligacao == {"bd_simples.py"}
+
+
 # ------------------------------------------------------------------ Postgres a sério
 @precisa_de_pg
 def test_os_dados_sobrevivem_a_um_reinicio(pg, relogio):
@@ -216,3 +291,32 @@ def test_recupera_quando_a_base_volta(pg, relogio):
     relogio.t += metricas.PAUSA_APOS_FALHA_S + 1
     pg.descarregar(tudo=True)
     assert pg.erro_bd is False and pg.resumo(0)["sessoes"] == 1         # nada se perdeu entretanto
+
+
+@precisa_de_pg
+def test_todas_as_ligacoes_tem_prazos_que_nao_ficam_na_sessao(pg):
+    """`SET LOCAL`: o prazo acaba com a transacao, por isso nao passa a quem usar a seguir a mesma ligacao do pooler do Neon."""
+    import psycopg
+    from web.bd_simples import ligar
+
+    with ligar(URL_PG) as lig:
+        p = lig.info.get_parameters()
+        assert p["keepalives"] == "1" and p["tcp_user_timeout"] == "30000" and p["connect_timeout"] == "10" and "options" not in p
+        assert lig.execute("SHOW statement_timeout").fetchone() == ("1min",)
+        lig.commit()
+        assert lig.execute("SHOW statement_timeout").fetchone() == ("0",)
+    for _ in range(2):                                                  # a ligacao das metricas dura varias transacoes: o prazo vai em cada uma
+        assert pg._armazem.executar("SHOW statement_timeout") == [("1min",)]
+        pg._armazem.confirmar()
+    with pytest.raises(psycopg.errors.QueryCanceled), ligar(URL_PG, 0.2) as lig:
+        lig.execute("SELECT pg_sleep(20)")
+
+
+@precisa_de_pg
+def test_um_comando_que_passa_do_prazo_nao_se_repete_logo(pg, monkeypatch):
+    chamadas = []
+    monkeypatch.setattr(metricas, "limitar", lambda lig: chamadas.append(1) or lig.execute("SET LOCAL statement_timeout = 200"))
+    pg.descarregar(tudo=True)
+    chamadas.clear()
+    assert pg._consultar("SELECT pg_sleep(20)", atualizar=False) == [] and len(chamadas) == 1 and pg.erro_bd is True
+    assert pg.sem_resposta == 1

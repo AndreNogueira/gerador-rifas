@@ -10,6 +10,32 @@ from collections.abc import Callable, Iterator
 from contextlib import contextmanager
 from pathlib import Path
 
+PRAZO_SQL_S = 60.0                                           # quanto pode demorar um comando antes de o Postgres o cancelar (a cópia semanal e o restauro têm mais: `copia.PRAZO_SQL_S`)
+# uma ligação muda (a rede caiu sem avisar) dá erro ao fim de cerca de um minuto, em vez de prender quem espera. É tudo do lado de cá (libpq): serve com e sem o pooler do Neon
+_LIGACAO = {"connect_timeout": 10, "keepalives": 1, "keepalives_idle": 30, "keepalives_interval": 10, "keepalives_count": 3, "tcp_user_timeout": 30_000}
+
+
+def ligar(url: str, prazo_s: float = PRAZO_SQL_S):
+    """A única maneira de abrir uma ligação ao Postgres: com prazos e já dentro de uma transação (`with ligar(url) as lig:` grava ao sair e desfaz tudo numa exceção)."""
+    import psycopg                                           # so com DATABASE_URL: sem ela a app nem precisa do driver
+
+    lig = psycopg.connect(url, **_LIGACAO)
+    try:
+        limitar(lig, prazo_s)
+    except BaseException:
+        lig.close()
+        raise
+    return lig
+
+
+def limitar(lig, prazo_s: float = PRAZO_SQL_S) -> None:
+    """Põe o `statement_timeout` na transação que vai começar (não faz nada a meio de uma). `SET LOCAL` e não `options=-c …` no arranque nem `SET`: o pooler do Neon
+    (PgBouncer em modo de transação) recusa a ligação com o primeiro e passa o segundo a quem usar a seguir a mesma ligação ao servidor."""
+    from psycopg.pq import TransactionStatus
+
+    if lig.info.transaction_status == TransactionStatus.IDLE:
+        lig.execute(f"SET LOCAL statement_timeout = {int(prazo_s * 1000)}", prepare=False)
+
 
 class BaseSql:
     ESQUEMA: tuple = ()
@@ -32,9 +58,7 @@ class BaseSql:
     def _transacao(self) -> Iterator[Callable[..., list[tuple]]]:
         """Vários comandos numa só transação (`with self._transacao() as executar:`): ou ficam todos gravados ou, se algo falhar a meio, nenhum."""
         if self._url:
-            import psycopg                                   # so com DATABASE_URL: sem ela a app nem precisa do driver
-
-            with psycopg.connect(self._url, connect_timeout=10) as lig:              # grava ao sair; uma excecao desfaz tudo
+            with ligar(self._url) as lig:                    # grava ao sair; uma excecao desfaz tudo
                 self._criar_esquema(lig)
                 yield lambda sql, args=(): self._linhas(lig.execute(sql, args))
             self._pronto = True

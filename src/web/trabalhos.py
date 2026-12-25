@@ -343,7 +343,8 @@ class Motor:
         self.tempo_maximo_s = tempo_maximo_s
         self._pendentes = 0
         self.ao_falhar = None                     # (id, classe, sitio) de cada excecao inesperada no processo (`Servico` liga-o a observabilidade)
-        self.reinicios = 0                        # quantas vezes o processo foi morto e recriado (painel de administracao)
+        self.reinicios = 0                        # quantas vezes o processo foi morto e recriado, contando com as reciclagens
+        self.reciclagens = 0                      # dessas, quantas foram de proposito, depois de um lote grande (`gerar`)
 
     # -- processo
     def _novo(self) -> ProcessPoolExecutor:
@@ -354,6 +355,11 @@ class Motor:
         if self._pool is None:
             self._pool = self._novo()
         return self._pool
+
+    @property
+    def avarias(self) -> int:
+        """Os reinicios que ninguem planeou (memoria, tempo excedido, cancelamento): os que o painel e os alertas contam."""
+        return self.reinicios - self.reciclagens
 
     def reiniciar(self) -> None:
         """Mata o processo (OOM, tempo excedido, bloqueado) e deixa que o proximo pedido crie outro."""
@@ -416,4 +422,6 @@ class Motor:
         finally:
             self.geracao = None
             if len(args) > 5 and tamanho_do_pedido(*args)[0] >= self.LIMITE_RECICLAGEM:
+                antes = self.reinicios
                 self.reiniciar()
+                self.reciclagens += self.reinicios - antes

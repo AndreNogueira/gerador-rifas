@@ -47,9 +47,9 @@ class Campo:
 
 def catalogo() -> list[Campo]:
     """Tudo o que se pode editar, pela ordem em que o painel mostra."""
-    campos = [Campo("t_inicio", "titulo", "Título da página inicial")]
+    campos = [Campo("t_inicio", "titulo", "Título de /criar por omissão (com {app}; «Título de /criar», se editado, passa à frente)")]
     for p in seo.ROTAS.values():
-        if p.indexavel and p.caminho != "/" and not p.titulo_fixo:
+        if p.indexavel and not p.titulo_fixo:
             campos.append(Campo(f"titulo:{p.caminho}", "titulo", f"Título de {p.caminho} (inteiro, com «| nome»)"))
         if p.indexavel and p.descricao_chave:
             campos.append(Campo(p.descricao_chave, "descricao", f"Descrição de {p.caminho}"))

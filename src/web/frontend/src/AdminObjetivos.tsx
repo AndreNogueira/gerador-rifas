@@ -1,6 +1,7 @@
 import { type FormEvent, useCallback, useEffect, useState } from "react";
 import { adminApi, ErroEntrada, NaoAutenticado, type ObjetivosEstado } from "./admin-api";
 import { formatarNumero } from "./graficos";
+import { lerInteiro } from "./rentabilidade";
 
 /*
  * «Objetivos diários»: o dono põe uma meta por dia para os números que acompanha e vê se ontem a cumpriu, a média dos últimos 7 dias e em quantos deles
@@ -14,15 +15,14 @@ export function AdminObjetivos({
   aoSairDaSessao: () => void;
 }) {
   const [dados, setDados] = useState<ObjetivosEstado | null>(null);
-  const [metas, setMetas] = useState<Record<string, string>>({});
+  // só as linhas escritas e por guardar: um novo pedido ao servidor não lhes mexe
+  const [porGuardar, setPorGuardar] = useState<Record<string, string>>({});
   const [falha, setFalha] = useState("");
   const [guardado, setGuardado] = useState("");
 
   const carregar = useCallback(async () => {
     try {
-      const d = await adminApi.objetivos();
-      setDados(d);
-      setMetas(Object.fromEntries(d.kpis.map((k) => [k.chave, k.meta === null ? "" : String(k.meta)])));
+      setDados(await adminApi.objetivos());
       setFalha("");
     } catch (e) {
       if (e instanceof NaoAutenticado) aoSairDaSessao();
@@ -37,16 +37,22 @@ export function AdminObjetivos({
   async function guardar(e: FormEvent, chave: string, rotulo: string) {
     e.preventDefault();
     setGuardado("");
-    const texto = (metas[chave] ?? "").trim().replace(",", ".");
-    const meta = texto === "" ? null : Number(texto);
-    if (meta !== null && !(meta > 0)) {
-      setFalha("A meta tem de ser um número maior que zero (ou deixe vazio para apagar).");
+    const texto = porGuardar[chave];
+    if (texto === undefined) return; // nada mudou nesta linha
+    const meta = texto.trim() === "" ? null : lerInteiro(texto);
+    if (meta === 0 || (meta === null && texto.trim() !== "")) {
+      setFalha("A meta tem de ser um número inteiro maior que zero (ou deixe vazio para apagar).");
       return;
     }
     try {
       await adminApi.definirObjetivo(chave, meta);
       setGuardado(meta === null ? `Objetivo de «${rotulo}» apagado.` : `Objetivo de «${rotulo}» guardado.`);
       await carregar();
+      // se entretanto se escreveu outra coisa nesta linha, fica por guardar
+      setPorGuardar((p) => {
+        const { [chave]: atual, ...resto } = p;
+        return atual === texto ? resto : p;
+      });
     } catch (err) {
       if (err instanceof NaoAutenticado) aoSairDaSessao();
       else setFalha(err instanceof ErroEntrada ? err.message : "Não foi possível guardar o objetivo.");
@@ -94,11 +100,11 @@ export function AdminObjetivos({
                     <form onSubmit={(e) => void guardar(e, k.chave, k.rotulo)} className="meta-objetivo">
                       <input
                         type="text"
-                        inputMode="decimal"
+                        inputMode="numeric"
                         aria-label={`Meta por dia de ${k.rotulo}`}
-                        value={metas[k.chave] ?? ""}
+                        value={porGuardar[k.chave] ?? (k.meta === null ? "" : String(k.meta))}
                         disabled={leitura}
-                        onChange={(e) => setMetas({ ...metas, [k.chave]: e.target.value })}
+                        onChange={(e) => setPorGuardar({ ...porGuardar, [k.chave]: e.target.value })}
                         data-testid={`objetivo-meta-${k.chave}`}
                       />
                       {!leitura && (

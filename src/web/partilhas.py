@@ -11,6 +11,8 @@ import re
 import secrets
 import time
 
+from .bd_simples import ligar
+
 DIAS = 90
 MAX_BYTES = 64 * 1024
 ID = re.compile(r"[A-Za-z0-9_-]{8,16}")
@@ -24,9 +26,7 @@ class Partilhas:
         self._pronto = False
 
     def _executar(self, sql: str, args: tuple = ()) -> list[tuple]:
-        import psycopg                                       # so com DATABASE_URL: sem ela a app nem precisa do driver
-
-        with psycopg.connect(self._url, connect_timeout=10) as lig:
+        with ligar(self._url) as lig:
             if not self._pronto:
                 lig.execute(_ESQUEMA)
                 self._pronto = True
