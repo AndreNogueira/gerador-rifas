@@ -1881,7 +1881,8 @@ class Calendario(Janela):
         self.etiqueta(esq, t("web_calendario_dias"), suave=False).pack(fill="x", pady=(6, 0))
         self.f_dias = ctk.CTkFrame(esq, fg_color="transparent")
         self.f_dias.pack(fill="x")
-        app._botao(esq, t("web_calendario_mais_dia"), self._mais_dia, height=32).pack(anchor="w", pady=(2, 8))
+        self.b_mais_dia = app._botao(esq, t("web_calendario_mais_dia"), self._mais_dia, height=32)
+        self.b_mais_dia.pack(anchor="w", pady=(2, 8))
         self.etiqueta(esq, t("web_calendario_atividades"), suave=False).pack(fill="x", pady=(6, 0))
         self.f_atividades = ctk.CTkFrame(esq, fg_color="transparent")
         self.f_atividades.pack(fill="x")
@@ -1971,11 +1972,21 @@ class Calendario(Janela):
                 "dias": [self._var(tk.BooleanVar, i in dias) for i in range(len(self.dias))]}
 
     # -- linhas
-    def _mais_dia(self) -> None:
+    def _dia_novo(self) -> int | None:
+        """O dia da semana de «Acrescentar dia»: o primeiro por usar a seguir ao último da lista; None se já não cabe nenhum (a semana tipo está cheia,
+        como em `atividades.ts::semanaCheia`, ou há `MAX_DIAS`). Com datas o que conta é a data, que se escreve à mão."""
         if len(self.dias) >= calendario_atividades.MAX_DIAS:
+            return None
+        semanas = [self._semanas.index(d["semana"].get()) for d in self.dias]
+        com_datas = any(d["data"].get().strip() for d in self.dias)
+        seguintes = [(semanas[-1] + k) % 7 for k in range(1, 8)]
+        return seguintes[0] if com_datas else next((s for s in seguintes if s not in semanas), None)
+
+    def _mais_dia(self) -> None:
+        semana = self._dia_novo()
+        if semana is None:
             return
-        anterior = self._semanas.index(self.dias[-1]["semana"].get()) if self.dias else 4
-        self.dias.append(self._novo_dia(anterior + 1))
+        self.dias.append(self._novo_dia(semana))
         for a in self.atividades:
             a["dias"].append(self._var(tk.BooleanVar, False))
         self._montar()
@@ -2060,6 +2071,7 @@ class Calendario(Janela):
     def _agendar(self, atraso: int = 350) -> None:
         if self._a_montar:
             return
+        self.b_mais_dia.configure(state="disabled" if self._dia_novo() is None else "normal")
         if self._espera:
             self.after_cancel(self._espera)
         self._espera = self.after(atraso, self._desenhar)

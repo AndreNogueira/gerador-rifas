@@ -523,6 +523,19 @@ ok(not ed.winfo_exists(), "a janela do editor fecha")
 a._limpar_tudo()
 pump(0.3)
 
+# --- calendário de atividades: «Acrescentar dia» não repete dias e desliga-se com a semana cheia (#438)
+a._abrir_extra("calendario", extras.Calendario)
+ca = a.w_extras["calendario"]
+for _ in range(9):
+    ca._mais_dia()
+ok(len(ca.dias) == 7 and len({d["semana"].get() for d in ca.dias}) == 7 and str(ca.b_mais_dia.cget("state")) == "disabled", "a semana tipo enche-se sem repetir dias e o botão desliga-se")
+pump(8, lambda: not ca._espera and ca._foto is not None)
+ok(ca.l_erro.cget("text") == "", "os 7 dias desenham-se")
+foto(ca, "calendario.png")
+ca.dias[0]["data"].set("2027-07-10")
+ok(str(ca.b_mais_dia.cget("state")) == "normal", "com datas pode ter mais dias")
+ca.destroy()
+
 # --- mudar o tema, a língua ou o modo não fecha as janelas de edição nem perde o que lá está; o Esc não as fecha e o X pergunta (#446)
 perguntas: list = []
 messagebox.askyesno = lambda *a, **k: perguntas.append(str(a[1])) or False

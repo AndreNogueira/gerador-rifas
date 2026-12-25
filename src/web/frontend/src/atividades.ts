@@ -115,16 +115,35 @@ export function removerDia(p: PedidoCalendario, i: number): PedidoCalendario {
   };
 }
 
-/** Passa de semana tipo a dias com data (ou ao contrário): os dias mantêm-se, só ganham (ou perdem) a data. */
+/** O primeiro dia da semana (0 = segunda) que não está em `usados`. */
+const primeiroLivre = (usados: Set<number>) => [0, 1, 2, 3, 4, 5, 6].find((s) => !usados.has(s));
+
+/** Passa de semana tipo a dias com data (ou ao contrário): os dias mantêm-se, só ganham (ou perdem) a data. Duas datas podem calhar no mesmo dia da
+ * semana, que na semana tipo seria um repetido (o servidor recusa-o, a não ser que os títulos sejam diferentes): o segundo passa para o primeiro dia
+ * livre. Com mais de 7 sobram repetidos, e a página avisa (`semanaCheia`). */
 export function mudarTipoDeDias(p: PedidoCalendario, comDatas: boolean, hoje: string): PedidoCalendario {
-  const base = msDeIso(hoje);
+  if (comDatas) {
+    const base = msDeIso(hoje);
+    return {
+      ...p,
+      dias: p.dias.map((d, k) => ({
+        ...d,
+        data: d.data || new Date(base + k * 86_400_000).toISOString().slice(0, 10),
+      })),
+    };
+  }
+  const usados = new Set(p.dias.map(diaDaSemana));
+  const vistos = new Set<string>();
   return {
     ...p,
-    dias: p.dias.map((d, k) =>
-      comDatas
-        ? { ...d, data: d.data || new Date(base + k * 86_400_000).toISOString().slice(0, 10) }
-        : { ...d, semana: diaDaSemana(d), data: "" },
-    ),
+    dias: p.dias.map((d) => {
+      const chave = (s: number) => `${s} ${normalizar(d.titulo)}`;
+      let semana = diaDaSemana(d);
+      if (vistos.has(chave(semana))) semana = primeiroLivre(usados) ?? semana;
+      usados.add(semana);
+      vistos.add(chave(semana));
+      return { ...d, semana, data: "" };
+    }),
   };
 }
 
@@ -142,7 +161,7 @@ export function diaNovo(p: PedidoCalendario, hoje: string): DiaCalendario {
     return { semana: 0, titulo: "", conta: true, data: maisTardia ? somarDias(maisTardia, 1) : hoje };
   }
   const usados = new Set(p.dias.map((d) => d.semana));
-  const livre = [0, 1, 2, 3, 4, 5, 6].find((s) => !usados.has(s)) ?? 0;
+  const livre = primeiroLivre(usados) ?? 0;
   return { semana: livre, data: "", titulo: "", conta: true };
 }
 

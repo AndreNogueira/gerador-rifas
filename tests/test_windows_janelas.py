@@ -232,3 +232,24 @@ def test_um_config_que_nao_e_um_objeto_nao_impede_a_app_de_abrir(mundo, conteudo
     app = mundo.A.App()
     assert app.cfg == {} and app.v_fim.get() == "1000"
     app.destroy()
+
+
+# ------------------------------------------------------------------ calendário: a semana tipo não repete dias (#438)
+def test_acrescentar_dia_da_o_proximo_dia_livre_e_desliga_se_com_a_semana_cheia(mundo):
+    j = mundo.abrir("calendario")
+    while len(j.dias) > 1:
+        j._tirar_dia(1)
+    j.dias[0]["semana"].set(j._semanas[5])                                         # sábado
+    for _ in range(9):
+        j._mais_dia()
+    assert [j._semanas.index(d["semana"].get()) for d in j.dias] == [5, 6, 0, 1, 2, 3, 4]
+    assert j.b_mais_dia.cget("state") == "disabled" and j.calendario().dias
+    j._tirar_dia(2)                                                                # sai a segunda: volta a haver lugar, e é o dela
+    assert j.b_mais_dia.cget("state") == "normal"
+    j._mais_dia()
+    assert j._semanas.index(j.dias[-1]["semana"].get()) == 0 and j.b_mais_dia.cget("state") == "disabled"
+    j.dias[0]["data"].set("2027-07-10")                                            # com datas cabem até 14
+    assert j.b_mais_dia.cget("state") == "normal"
+    for _ in range(9):
+        j._mais_dia()
+    assert len(j.dias) == 14 and j.b_mais_dia.cget("state") == "disabled"
