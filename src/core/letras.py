@@ -99,6 +99,13 @@ def em_falta(texto: str) -> str:
     return ""
 
 
+def rotulo(chave: str, lingua: str, **par) -> str:
+    """Um texto fixo do programa para escrever num PDF: na língua pedida ou, se não há letra para ela (hindi), em inglês."""
+    from .i18n import traduzir
+    texto = traduzir(chave, lingua, **par)
+    return traduzir(chave, "en", **par) if em_falta(texto) else texto
+
+
 def largura(texto: str, negrito: bool, tamanho: float) -> float:
     """A largura (pt) do texto na letra que o desenha."""
     registar()

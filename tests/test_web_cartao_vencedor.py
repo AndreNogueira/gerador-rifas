@@ -35,6 +35,12 @@ def test_o_pdf_sai_com_o_premio_e_o_numero_sem_nada_guardado(c):
     assert "Cabaz de Natal" in texto and "42" in texto
 
 
+@pytest.mark.parametrize(("lingua", "legenda"), [("ru", "ВЫПАВШИЙ НОМЕР"), ("ja", "当選番号"), ("hi", "DRAWN NUMBER")])
+def test_as_legendas_saem_na_lingua_pedida_ou_em_ingles_sem_letra_para_ela(c, lingua, legenda):
+    r = c.post("/api/cartao-vencedor.pdf", json=PEDIDO, headers={"X-Lingua": lingua})
+    assert r.status_code == 200 and legenda in PdfReader(io.BytesIO(r.content)).pages[0].extract_text()
+
+
 def test_sem_evento_nao_ha_qr_nem_texto_do_evento(c):
     r = c.post("/api/cartao-vencedor.pdf", json=PEDIDO)
     assert r.status_code == 200

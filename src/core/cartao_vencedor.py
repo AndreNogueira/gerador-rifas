@@ -126,8 +126,16 @@ def _desenhar_qr(c, matriz: list, x: float, y: float, lado: float, silencio: int
                 col += 1
 
 
+def _legenda(c, texto: str, y: float) -> None:
+    """A legenda por cima do premio ou do numero, em maiusculas, na letra que a sabe escrever."""
+    texto = texto.upper()
+    fonte = letras.fonte(texto)
+    c.setFont(fonte, _tamanho_que_cabe(texto, fonte, 12, LARGURA_TEXTO))
+    c.drawCentredString(LARGURA / 2, y, texto)
+
+
 def gerar(p: Pedido, rotulo_premio: str = "", rotulo_numero: str = "") -> bytes:
-    """O PDF de 1 pagina do cartao. `rotulo_premio`/`rotulo_numero`: as legendas ja traduzidas por cima de cada campo."""
+    """O PDF de 1 pagina do cartao. `rotulo_premio`/`rotulo_numero`: as legendas ja traduzidas por cima de cada campo (`letras.rotulo`)."""
     from reportlab.pdfgen import canvas
     validar(p)
     letras.registar()
@@ -145,8 +153,7 @@ def gerar(p: Pedido, rotulo_premio: str = "", rotulo_numero: str = "") -> bytes:
     y = ALTURA - MARGEM - 64
     if rotulo_premio:
         c.setFillColorRGB(*d.destaque)
-        c.setFont("Vera", 12)
-        c.drawCentredString(LARGURA / 2, y, rotulo_premio.upper())
+        _legenda(c, rotulo_premio, y)
         y -= 34
     c.setFillColorRGB(*d.principal)
     fonte_premio = letras.fonte(premio, negrito=True)
@@ -160,8 +167,7 @@ def gerar(p: Pedido, rotulo_premio: str = "", rotulo_numero: str = "") -> bytes:
     y -= tamanho_premio + 56
     if rotulo_numero:
         c.setFillColorRGB(*d.destaque)
-        c.setFont("Vera", 12)
-        c.drawCentredString(LARGURA / 2, y, rotulo_numero.upper())
+        _legenda(c, rotulo_numero, y)
         y -= 58
     c.setFillColorRGB(*d.principal)
     c.setFont("VeraBd", _tamanho_que_cabe(numero, "VeraBd", 64, LARGURA_TEXTO))

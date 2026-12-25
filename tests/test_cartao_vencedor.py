@@ -3,9 +3,10 @@ import io
 
 import pypdfium2 as pdfium
 import pytest
+from pypdf import PdfReader
 
 import core
-from core import cartao_vencedor, galeria, qr
+from core import cartao_vencedor, galeria, letras, qr
 from core.cartao_vencedor import Pedido
 
 pytest.importorskip("segno")
@@ -134,3 +135,33 @@ def test_com_evento_e_qr_o_pdf_cresce_e_o_codigo_verifica_com_a_mesma_chave():
     assert len(com_qr) > len(base)                 # os quadrados do QR entram a mais no PDF
     codigo = qr.url(cfg, "", "42").removeprefix("HTTPS://EXEMPLO.PT/V/")
     assert qr.verificar(CHAVE, codigo) == (qr.evento_limpo("Festa da Escola"), "", "42")
+
+
+@pytest.mark.parametrize("lingua", list(core.i18n.LINGUAS))
+def test_as_legendas_leem_se_no_pdf_em_todas_as_linguas(lingua):
+    """#398: saíam sempre na Vera, em quadradinhos em russo, grego, chinês… Uma língua sem letra no motor (hindi) usa o inglês."""
+    chaves = ("web_cartao_premio", "web_cartao_rotulo_numero")
+    legendas = [letras.rotulo(k, lingua) for k in chaves]
+    for chave, legenda in zip(chaves, legendas, strict=True):
+        assert not letras.em_falta(legenda.upper())
+        assert legenda == core.i18n.traduzir(chave, "en" if lingua == "hi" else lingua)
+    letra_de = _letras_do_pdf(cartao_vencedor.gerar(Pedido(premio="Bicicleta", numero="42"), *legendas))
+    for legenda in legendas:                                                   # o texto está lá e na letra que o sabe desenhar, não só no «ToUnicode»
+        assert _face(letras.fonte(legenda.upper())) in letra_de[legenda.upper()]
+
+
+def _face(fonte: str) -> str:
+    from reportlab.pdfbase import pdfmetrics
+    nome = pdfmetrics.getFont(fonte).face.name
+    return nome.decode() if isinstance(nome, bytes) else nome
+
+
+def _letras_do_pdf(pdf: bytes) -> dict:
+    """{texto: nome da letra com que está escrito} da 1.ª página."""
+    achados = {}
+
+    def ver(texto, _cm, _tm, fonte, _tam):
+        if texto.strip():
+            achados[texto.strip()] = str((fonte or {}).get("/BaseFont", ""))
+    PdfReader(io.BytesIO(pdf)).pages[0].extract_text(visitor_text=ver)
+    return achados
