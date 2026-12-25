@@ -664,6 +664,14 @@ describe("páginas", () => {
     expect(t("outros-guias-todos")).toHaveAttribute("href", "/como-fazer");
   });
 
+  it("a landing tem uma secção para gráficas com ligação ao guia delas (issue #356)", async () => {
+    window.history.pushState(null, "", "/");
+    abrir();
+    const seccao = within(await screen.findByTestId("landing-graficas"));
+    expect(seccao.getByRole("heading", { name: "Para gráficas" })).toBeInTheDocument();
+    expect(seccao.getByRole("link", { name: "Ver guia" })).toHaveAttribute("href", "/rifas-para-graficas");
+  });
+
   it("a landing deixa partilhar nas redes e comentar, sem ter de abrir nenhum menu", async () => {
     window.history.pushState(null, "", "/");
     abrir();
@@ -711,6 +719,10 @@ describe("páginas", () => {
     expect(screen.getByText(/API pública v1/)).toBeInTheDocument();
     const docs = screen.getByRole("link", { name: "/api/v1/docs" });
     expect(docs).toHaveAttribute("href", "/api/v1/docs");
+    expect(screen.getByRole("link", { name: "Para gráficas" })).toHaveAttribute(
+      "href",
+      "/rifas-para-graficas",
+    );
   });
 
   it("uma rota desconhecida mostra um 404 a sério, nunca o gerador escondido", async () => {

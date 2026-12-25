@@ -16,6 +16,7 @@ from core import i18n, ptbr
     ("confirme na câmara municipal", "confirme na prefeitura"), ("o talão e o prémio", "o canhoto e o prêmio"), ("Acerca de…", "Sobre…"),
     ("Pode contactar-nos em {email}.", "Pode nos contatar em {email}."), ("Diga-nos", "Nos diga"), ("a roda do rato", "a roda do mouse"),
     ("no telemóvel", "no celular"), ("a palavra-passe", "a senha"), ("a equipa", "a equipe"), ("a lotaria", "a loteria"),
+    ("antes de agrafar os blocos", "antes de grampear os blocos"), ("Picotado entre talão e bilhete", "Picote entre canhoto e bilhete"),
     ("planear um calendário, pronto a imprimir", "planejar um calendário, pronto para imprimir"), ("Etiquetas prontas a imprimir", "Etiquetas prontas para imprimir"),
     ("pagar a visita de estudo", "pagar o passeio escolar"), ("as visitas de estudo da turma", "os passeios escolares da turma"),
 ])
@@ -53,7 +54,7 @@ def _todos_os_textos_derivados():
         yield f"seo {k}", v["pt-br"]
     for nome in guias.NOMES:
         for t in folhas(guias.DADOS[nome]["pt-br"]):
-            yield f"guia {nome}", t
+            yield f"guia {nome}", re.sub(r"\{[^{}]*\}", " ", t)            # idem: `{contacto}` é um marcador (guias/ligacoes.py)
     for t in folhas(glossario.DADOS["pt-br"]):
         yield "glossario", t
     for nome in textos_legais.NOMES:

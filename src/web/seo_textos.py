@@ -507,6 +507,26 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "추첨, 빵 판매, 크라우드펀딩, 추가 회비 중 어떤 것을 고를까: 각 방법의 수고, 수익, 결산 방식을 비교합니다.",
         "hi": "रैफ़ल, केक बिक्री, क्राउडफंडिंग और अतिरिक्त शुल्क में से कैसे चुनें: हर तरीके की मेहनत, रिटर्न और हिसाब देने का तरीका।",
     },
+    "d_guia_graficas": {
+        "pt": "Rifas para gráficas: o que o cliente traz, o que confirmar antes de imprimir, marcas de corte, blocos e como preparar os bilhetes por ele.",
+        "en": "Raffle tickets for print shops: what the customer brings, what to check before printing, crop marks, booklets and preparing the tickets for them.",
+        "es": "Rifas para imprentas: qué trae el cliente, qué confirmar antes de imprimir, marcas de corte, talonarios y cómo preparar los boletos por él.",
+        "fr": "Tombolas pour imprimeurs : ce que le client apporte, quoi vérifier avant d'imprimer, traits de coupe, carnets et préparation des billets.",
+        "de": "Lose für Druckereien: was der Kunde mitbringt, was vor dem Druck zu klären ist, Schnittmarken, Blöcke und wie Sie die Lose vorbereiten.",
+        "it": "Biglietti di lotteria per tipografie: che cosa porta il cliente, che cosa verificare prima di stampare, segni di taglio, blocchetti e preparazione.",
+        "nl": "Loten voor drukkerijen: wat de klant meebrengt, wat u nagaat vóór het drukken, snijmarkeringen, boekjes en hoe u de loten voorbereidt.",
+        "pl": "Losy dla drukarni: co przynosi klient, co ustalić przed drukiem, znaczniki cięcia, bloczki i jak przygotować losy za klienta.",
+        "sv": "Lotter för tryckerier: vad kunden har med sig, vad ni stämmer av före tryck, skärmärken, block och hur ni gör i ordning lotterna.",
+        "cs": "Losy pro tiskárny: co zákazník přinese, co si ověřit před tiskem, ořezové značky, bločky a jak losy připravit za zákazníka.",
+        "ro": "Bilete de tombolă pentru tipografii: ce aduce clientul, ce verificați înainte de tipărire, marcaje de tăiere, carnete și pregătirea biletelor.",
+        "el": "Λαχνοί για τυπογραφεία: τι φέρνει ο πελάτης, τι επιβεβαιώνετε πριν τυπώσετε, σημάδια κοπής, μπλοκ και πώς ετοιμάζετε τους λαχνούς.",
+        "ru": "Билеты лотереи для типографий: что приносит клиент, что уточнить перед печатью, метки обрезки, блоки и подготовка билетов за клиента.",
+        "tr": "Matbaalar için çekiliş biletleri: müşteri ne getirir, baskıdan önce neyi doğrulamalı, kesim işaretleri, koçanlar ve biletlerin hazırlanması.",
+        "zh": "面向印刷厂的抽奖券指南：客户带来什么、印刷前要确认什么、裁切标记、装订成册，以及如何用一个模板替客户准备好带编号的票券文件。",
+        "ja": "印刷会社向けの抽選券ガイド：お客様が持ってくるもの、印刷前に確認すること、トンボ、冊子のとじ方、お客様に代わって番号入り抽選券を用意する方法。",
+        "ko": "인쇄소를 위한 추첨권 안내: 고객이 가져오는 것, 인쇄 전에 확인할 것, 재단선, 묶음 만들기, 고객 대신 번호가 있는 추첨권을 준비하는 방법.",
+        "hi": "प्रिंटिंग प्रेस के लिए रैफ़ल टिकट: ग्राहक क्या लाता है, छापने से पहले क्या पक्का करें, कटाई के निशान, गड्डियाँ और टिकट तैयार करना।",
+    },
     "d_precario": {
         "pt": "Monte o preçário da sua festa: escolha artigos de um catálogo com imagens, escreva os preços na moeda do seu país e imprima. Grátis, sem registo.",
         "en": "Price list generator for events: pick items from a catalogue with pictures, type the prices in your country's currency and print. Free, no sign-up.",
@@ -890,6 +910,9 @@ CHAVES["d_modelos"]["pt-br"] = (
 )
 CHAVES["d_editor"]["pt-br"] = (
     "Crie o modelo da sua rifa sem precisar do Canva: textos, retângulos, linhas e o número 0001, e use o resultado para gerar os bilhetes numerados."
+)
+CHAVES["d_guia_graficas"]["pt-br"] = (
+    "Rifas numeradas para gráficas: o que o cliente leva, o que confirmar antes de imprimir, marcas de corte, blocos e como preparar os bilhetes para ele."
 )
 CHAVES["d_guia_sorteio"]["pt-br"] = (
     "Guia do sorteio verificável de uma rifa: regras antes de vender, código público do sorteio, faixa de números e um resultado que "

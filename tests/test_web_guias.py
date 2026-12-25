@@ -230,3 +230,31 @@ def test_o_guia_do_sorteio_manda_combinar_o_metodo_antes_de_vender():
     assert "Combine o método com a câmara municipal antes de vender" in passo["pt"] and "Loteria" not in passo["pt"]
     for x in (passo["pt-br"], guias.guia("sorteio", "pt-br")["metodo"]["intro"], i18n.traduzir("web_sorteio_legal", "pt-br")):
         assert "lei federal prevê" in x and "Loteria Federal" in x, x
+
+
+# ------------------------------------------------------------------ #356: a página para gráficas
+@pytest.mark.parametrize("lg", LINGUAS)
+def test_o_guia_das_graficas_liga_a_api_e_ao_contacto_e_nao_promete_o_que_nao_ha(lg):
+    g = guias.guia("graficas", lg)
+    assert {"api", "contacto", "editor"} == set(g["ligacoes"])
+    tudo = " ".join([g["intro"], *g["dicas"], *[p["texto"] for p in g["passos"]]])
+    assert "PDF/X" in g["dicas"][2] and tudo.count("PDF/X") == 1        # só aparece na dica que diz que não existe
+    assert not re.search(r"[€$£¥]|@", tudo) and re.search(r"30[ .,\u00a0]000", tudo) and "A-0001" in tudo
+    corpo = seo.ROTAS[guias.CAMINHOS["graficas"]].corpo(lg)
+    for destino in ("/api-publica", "/contacto", "/editor"):
+        assert f'href="{seo.caminho_na_lingua(destino, lg)}"' in corpo
+
+
+@pytest.mark.parametrize("lg", LINGUAS)
+def test_a_pagina_inicial_e_a_da_api_ligam_ao_guia_das_graficas(lg):
+    destino = f'href="{seo.caminho_na_lingua("/rifas-para-graficas", lg)}">{html.escape(i18n.traduzir("web_graficas_t", lg))}</a>'
+    assert destino in seo.ROTAS["/"].corpo(lg) and destino in seo.ROTAS["/api-publica"].corpo(lg)
+
+
+def test_o_que_o_guia_das_graficas_afirma_e_o_que_o_gerador_faz():
+    """Os números do texto vêm do código: se um limite ou um papel mudar, o guia (nas 22 línguas) tem de mudar com ele."""
+    from web import config
+
+    passos = [p["texto"] for p in guias.guia("graficas", "pt")["passos"]]
+    assert config.max_numeros() == 30_000 and "30 000" in passos[0]
+    assert ", ".join(["A4", "A3", "A5", "Letter"]) + " ou Legal" in passos[3] and set(core.motor.PAPEIS) == {"A4", "A3", "A5", "Letter", "Legal"}

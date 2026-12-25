@@ -477,18 +477,20 @@ def _rotulos_ficha(lg: str) -> dict:
 
 
 @router.post("/{id_}/ficha-encomenda.pdf", dependencies=[Depends(light)])
-async def order_sheet_pdf(id_: str, campos: Campos, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
+async def order_sheet_pdf(id_: str, campos: Campos, request: Request, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
     """B11.6: o PDF de 1 pagina com as especificacoes do lote (quantidade, paginas, tamanho, cor, acabamento) para
     entregar a uma grafica local; nao chama o motor, so a aritmetica do resumo (`_validate` + `quantidade_e_paginas`)
     e o reportlab."""
     s, pasta = _session(serv, id_)
-    dados = await serv.desenhar(lg, _order_sheet, s, pasta, campos, lg)
+    # quem recebe a ficha e a grafica: o endereco do guia dela (issue #356); so o endereco, que se le em qualquer lingua
+    guia = seo.url_publica(request) + seo.caminho_na_lingua("/rifas-para-graficas", lg)
+    dados = await serv.desenhar(lg, _order_sheet, s, pasta, campos, lg, guia)
     return Response(dados, media_type="application/pdf", headers={
         "Content-Disposition": "attachment; filename=ficha-encomenda.pdf",
         "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
 
-def _order_sheet(s: SessaoEstado, pasta: Path, campos: Campos, lg: str) -> bytes:
+def _order_sheet(s: SessaoEstado, pasta: Path, campos: Campos, lg: str, rodape: str) -> bytes:
     tr = _validate(s, campos, lg, pasta, geracao=False)
     try:
         with i18n.com_lingua(lg):
@@ -501,7 +503,7 @@ def _order_sheet(s: SessaoEstado, pasta: Path, campos: Campos, lg: str) -> bytes
     p = ficha_encomenda.Pedido(quantidade=qtd, paginas=paginas, tamanho=disp.papel if disp is not None else "",
                                 cor=ficha_encomenda.a_cores(info, tr, marca),
                                 marcas=bool(disp is not None and disp.marcas))
-    return ficha_encomenda.gerar(p, _rotulos_ficha(lg))
+    return ficha_encomenda.gerar(p, {**_rotulos_ficha(lg), "rodape": rodape})
 
 
 def _qr_from_fields(c: Campos, request: Request, lg: str) -> tuple | None:

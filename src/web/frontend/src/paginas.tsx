@@ -274,6 +274,9 @@ export function Api() {
           <a href="/api/v1/docs">/api/v1/docs</a>
         </p>
         <p>
+          <Ligacao para="/rifas-para-graficas">{t("web_graficas_t")}</Ligacao>
+        </p>
+        <p>
           <Ligacao para="/sobre">{t("mi_sobre").replace(/…$/, "")}</Ligacao>
         </p>
         <Back />
