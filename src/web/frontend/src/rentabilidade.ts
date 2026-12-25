@@ -25,12 +25,18 @@ export const DECIMAL_COM_PONTO: ReadonlySet<string> = new Set(["en", "zh", "ja",
 
 // o que se pode escrever junto ao número: a mesma lista de `core/moeda.py::ESCRITAS` (um teste compara-as). Outras letras não se percebem.
 const MOEDAS_ESCRITAS =
-  "aed aoa ars aud bob brl bs cad chf clp cny cop cve czk db dkk eur euro euros ft gbp hkd huf idr ils inr isk jpy kr krw kz kč lei mop mt mxn myr mzn nok nzd pen php pln r rm ron rp rs rub s/ sek sgd stn try twd uah usd uyu vnd zar zl zł 元 円 원";
-// o símbolo ou o código da moeda, antes ou depois do número («2 €», «R$ 1,50», «EUR 5», «1,50 zł»); as mais compridas primeiro («R$» e «ron» antes de «r»)
-const MOEDA_ESCRITA = `(?:[A-Z]{0,3}\\p{Sc}[A-Z]{0,3}|${MOEDAS_ESCRITAS.split(" ")
+  "aed aoa ars aud bob brl bs cad chf clp cny cop cve czk db dkk eur euro euros fr ft gbp hkd huf idr ils inr isk jpy kc kr krw kz kč lei mop mt mxn myr mzn nok nzd pen php pln r rm rmb ron rp rs rub s/ sek sfr sgd stn tl try twd uah usd uyu vnd vnđ zar zl zł đ đồng ευρω ευρώ гривень гривні грн евро р руб рублей рубля євро रु रुपये रू 元 円 원";
+// as mais compridas primeiro («ron» antes de «r»)
+const PALAVRA = MOEDAS_ESCRITAS.split(" ")
   .sort((a, b) => b.length - a.length)
-  .join("|")})`;
-const MOEDA_NAS_PONTAS = new RegExp(String.raw`^${MOEDA_ESCRITA}\s*|\s*${MOEDA_ESCRITA}$`, "giu");
+  .join("|");
+const COM_SINAL = String.raw`[A-Z]{0,3}\p{Sc}[A-Z]{0,3}`;
+// a moeda antes ou depois do número («2 €», «R$ 1,50», «EUR 5», «5грн»). O ponto de uma abreviatura não é o decimal («Rs.500»); depois de um código
+// de três letras é («EUR.50»)
+const MOEDA_NAS_PONTAS = new RegExp(
+  String.raw`^(?:${COM_SINAL}|(?![a-z]{3}\.)(?:${PALAVRA})\.|${PALAVRA})\s*|\s*(?:${COM_SINAL}|(?:${PALAVRA})\.?)$`,
+  "giu",
+);
 // o que separa milhares sem ambiguidade: espaços (os vários que o browser escreve) e o apóstrofo suíço
 const ESPACOS = /[\s'’]+/g;
 const AGRUPADO = {

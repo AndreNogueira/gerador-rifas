@@ -30,6 +30,9 @@ def test_o_que_nao_e_preco_da_none(texto):
     ("1.500", "de", 150_000), ("1'500.00", "de", 150_000), ("1’500.00", "de", 150_000), ("1,00,000", "hi", 10_000_000), ("1,00,000.50", "hi", 10_000_050), ("1.234.567", "pt", 123_456_700),
     ("1,5", "pt", 150), ("1.50", "pt", 150), ("1,5", "en", 150), ("0.500", "pt", 50), ("0,500", "en", 50), (".500", "pt", 50), (",5", "pt", 50), ("12.", "en", 1200),
     ("2 euros", "pt", 200), ("2euros", "pt", 200), ("US$ 5", "en", 500), ("5 Ft", "hu", 500), ("1500Kč", "cs", 150_000), ("2 zl", "pl", 200), ("5 eur", "pt", 500), ("1500円", "ja", 150_000),
+    # as abreviaturas correntes, com ou sem ponto; depois de um código o ponto é o decimal
+    ("50.000đ", "vi", 5_000_000), ("50.000 VNĐ", "vi", 5_000_000), ("50.000₫", "vi", 5_000_000), ("5грн", "uk", 500), ("5 грн.", "uk", 500), ("150руб.", "ru", 15_000), ("150 р.", "ru", 15_000), ("1 500,50руб", "ru", 150_050), ("15kc", "cs", 1_500), ("15 Kč.", "cs", 1_500), ("50TL", "tr", 5_000),
+    ("5zł", "pl", 500), ("2,50ευρώ", "el", 250), ("5kr.", "sv", 500), ("kr. 5", "sv", 500), ("Rs.500", "hi", 50_000), ("500रु", "hi", 50_000), ("Rp.50.000", "id", 5_000_000), ("S/.5", "es", 500), ("Fr. 5", "de", 500), ("EUR .50", "en", 50), ("EUR.50", "en", 50),
 ])
 def test_o_mesmo_texto_vale_o_mesmo_que_na_calculadora(texto, lingua, centimos):
     assert valor_de_texto(texto, lingua) == centimos * 10
@@ -139,3 +142,10 @@ def test_a_calculadora_do_site_conhece_as_mesmas_moedas():
     codigo = (Path(__file__).parents[1] / "src/web/frontend/src/rentabilidade.ts").read_text(encoding="utf-8")
     lista = set(re.search(r'MOEDAS_ESCRITAS =\s*"([^"]*)"', codigo).group(1).split())
     assert lista == set(moeda.ESCRITAS)
+
+
+@pytest.mark.parametrize("texto, codigo", [("50.000đ", "VND"), ("5 грн.", "UAH"), ("150руб", "RUB"), ("15 kc", "CZK"), ("50TL", "TRY"), ("2 ευρώ", "EUR"), ("Rs. 500", "INR"), ("S/. 5", "PEN"),
+                                           ("5 zl", "PLN"), ("Fr. 5", "CHF"), ("1500円", "JPY"), ("5 fichas", None)])
+def test_a_abreviatura_diz_a_moeda(texto, codigo):
+    m = moeda.moeda_escrita(texto, "pt")
+    assert (m and m.codigo) == codigo

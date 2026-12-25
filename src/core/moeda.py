@@ -121,12 +121,19 @@ def validar_inventada(m: MoedaInventada) -> MoedaInventada:
 
 
 # ------------------------------------------------------------------ valores
-# As moedas que se podem escrever junto ao número, em minúsculas: os códigos, os símbolos com letras e outras formas correntes. `rentabilidade.ts` tem a mesma lista.
-ESCRITAS = frozenset({m.codigo.casefold() for m in MOEDAS.values()} | {m.simbolo.casefold() for m in MOEDAS.values() if not re.search(r"[$£¥₠-⃏]", m.simbolo)}
-                     | {"euro", "euros", "zl", "rs", "元", "円", "원"})
+# Outras formas correntes de escrever uma moeda à mão, em minúsculas e sem o ponto final («руб.», «kr.»), que é sempre opcional.
+_OUTRAS_FORMAS = {
+    **dict.fromkeys(("euro", "euros", "ευρώ", "ευρω", "евро", "євро"), "EUR"), **dict.fromkeys(("đ", "vnđ", "đồng"), "VND"), **dict.fromkeys(("грн", "гривень", "гривні"), "UAH"),
+    **dict.fromkeys(("руб", "р", "рублей", "рубля"), "RUB"), **dict.fromkeys(("rs", "रु", "रू", "रुपये"), "INR"), **dict.fromkeys(("元", "rmb"), "CNY"), **dict.fromkeys(("fr", "sfr"), "CHF"),
+    "zl": "PLN", "kc": "CZK", "tl": "TRY", "円": "JPY", "원": "KRW",
+}
+# O que se pode escrever junto ao número: os códigos, os símbolos com letras e as outras formas. `rentabilidade.ts` tem a mesma lista.
+ESCRITAS = frozenset({m.codigo.casefold() for m in MOEDAS.values()} | {m.simbolo.casefold() for m in MOEDAS.values() if not re.search(r"[$£¥₠-⃏]", m.simbolo)} | set(_OUTRAS_FORMAS))
 _SINAL = "[$¢-¥₠-⃏＄￠￡￥￦]"                        # os sinais de moeda, com ou sem letras à volta («US$», «R$»)
-_MOEDA = f"(?:[A-Z]{{0,3}}{_SINAL}[A-Z]{{0,3}}|{'|'.join(sorted(map(re.escape, ESCRITAS), key=len, reverse=True))})"
-_MOEDA_NAS_PONTAS = re.compile(rf"^{_MOEDA}\s*|\s*{_MOEDA}$", re.IGNORECASE)
+_PALAVRA = "|".join(sorted(map(re.escape, ESCRITAS), key=len, reverse=True))
+_COM_SINAL = f"[A-Z]{{0,3}}{_SINAL}[A-Z]{{0,3}}"
+# O ponto de uma abreviatura não é o decimal («Rs.500»); depois de um código de três letras é («EUR.50»)
+_MOEDA_NAS_PONTAS = re.compile(rf"^(?:{_COM_SINAL}|(?![a-z]{{3}}\.)(?:{_PALAVRA})\.|{_PALAVRA})\s*|\s*(?:{_COM_SINAL}|(?:{_PALAVRA})\.?)$", re.IGNORECASE)
 _NOME = rf"[^\W\d_][^\d,-]{{0,{MAX_NOME_INVENTADA - 1}}}"              # o nome de uma moeda inventada: só vale separado do número por um espaço
 _NOME_NAS_PONTAS = re.compile(rf"^{_NOME}\s+(?=[\d.,])|\s+{_NOME}$")
 _AGRUPADO = {
@@ -187,8 +194,8 @@ def moeda_escrita(texto: str, lingua: str) -> Moeda | None:
     if len(marcas) > 1:
         return None
     m = marcas[0].casefold()
-    if m in ("euro", "euros"):
-        return MOEDAS["EUR"]
+    if m in _OUTRAS_FORMAS:
+        return MOEDAS[_OUTRAS_FORMAS[m]]
     iguais = [x for x in MOEDAS.values() if m in (x.codigo.casefold(), x.simbolo.casefold())]
     return padrao if padrao in iguais else (iguais[0] if iguais else None)
 
