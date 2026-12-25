@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Zatím není k dispozici veřejný kontakt.",
     "contacto_pagina_com": "S dotazy, chybami nebo návrhy pište na {email}. Zastupujete spolek, obecní úřad nebo tiskárnu? Napište nám také.",
     "contacto_pagina_sem": "Zatím není k dispozici veřejný kontakt. Na webu můžete zanechat komentář; komentáře jsou veřejné, takže do nich nepište kontaktní údaje.",
-    "atualizado": "23. prosince 2026",
+    "atualizado": "25. prosince 2026",
 }
 
 AVISO = ("Předběžná verze, kterou je třeba zkontrolovat s právní pomocí. Pokud se zde něco liší od toho, co služba dělá, požádejte nás o opravu. "
@@ -54,7 +54,8 @@ TEXTOS = {
             {"titulo": "Ve vašem prohlížeči",
              "paragrafos": ["Ve vašem prohlížeči (místní úložiště) ukládáme vaše předvolby: jazyk, motiv, světlý nebo tmavý režim a poslední hodnoty formuláře. "
                             "Abyste nemuseli práci opakovat z roku na rok, může ve vašem prohlížeči zůstat i soubor s číslicemi (nikdy na našem serveru); „Vymazat vše“ ho smaže. "
-                            "Nepoužíváme reklamní ani sledovací cookies."]},
+                            "Nepoužíváme reklamní ani sledovací cookies.",
+                            "Videa na blogu jsou na YouTube, který patří Googlu. Přehrávač se otevře až po kliknutí na video; od té chvíle YouTube dostane vaši IP adresu a uplatní vlastní pravidla ochrany osobních údajů."]},
             {"titulo": '„Moje uložené“',
              "paragrafos": ['Tlačítko „Uložit pro příště“ uloží šablonu, číslice a nastavení, pod zvoleným názvem, jen ve vašem vlastním prohlížeči; nikdy se nedostanou na náš server a kdykoli je můžete v témže okně smazat.',
                             'Pokud požádáte o kód pro použití stejného uloženého nastavení na jiném zařízení, na serveru zůstanou jen tato nastavení a název, který jste jim dali (nikdy soubory), a to po 90 dní; po uplynutí této doby kód sám přestane fungovat.']},

@@ -20,7 +20,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Pemberitahuan cookie**: bahasa, tema, dan kontras kini disimpan dalam cookie, dengan pemberitahuan ringkas pertama kali.
 - **Kalender kegiatan**: alat baru untuk merencanakan beberapa hari dalam seminggu, masing-masing dengan pengaturannya sendiri.
 - **Label bernomor dengan templat sendiri**: ukuran dan format dapat dipilih, penomoran otomatis.
-- **Blog**: halaman di `/blog`, dalam 23 bahasa; artikel segera hadir.
+- **Blog**: halaman di `/blog`, dalam 23 bahasa, dengan satu artikel panjang untuk masing-masing dari sembilan video kanal. Video baru terhubung ke YouTube setelah Anda mengkliknya.
 - **Poster acara**: generator baru dalam A4/A3/A2, dengan susunan acara, gambar latar sendiri dan kode QR (misalnya, untuk daftar harga).
 - **Membacakan nomor yang terundi**: tombol di halaman Pengundian.
 - **Kartu pemenang**: PDF berisi hadiah, nomor yang terundi, dan kode QR verifikasi.
@@ -49,6 +49,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Mengutip komentar:** saat berkomentar, Anda dapat mengizinkan kami mengutipnya. Ini opsional dan nonaktif sejak awal.
 - **Template tiket undian siap cetak:** halaman baru berisi 25 desain menurut acara; masing-masing membuka generator dengan desain itu sudah terpilih.
 - **Lembar undian 100 nomor:** satu halaman A4 berisi 100 kotak, dari 00 sampai 99 atau dari 1 sampai 100, untuk menulis tangan nama orang yang mengambil setiap nomor. Di akhir, ada tautan ke pengundian.
+- **Panduan untuk percetakan:** halaman baru bagi yang mencetak tiket undian untuk klien, dari pesanan hingga pengiriman, tertaut dari beranda, API, dan formulir pesanan.
 
 ### Ditingkatkan
 - **Tutorial dan Bantuan disatukan** menjadi satu bagian.
@@ -91,6 +92,12 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Lembar kontrol penjualan:** nama undian dan judul kolom terbaca dalam bahasa Rusia, Yunani, Polandia, Ceko, Tionghoa, Jepang dan Korea.
 - **Kalkulator:** di atas batas nomor per permintaan, kalkulator menyebut perlu dibagi menjadi berapa permintaan dan menyiapkan yang pertama.
 - **Hasil pencarian:** deskripsi halaman lebih lengkap dalam beberapa bahasa.
+- **Logo dan QR di tempat yang tepat:** dengan posisi «Otomatis», keduanya ditempatkan di ruang kosong tiket. Jika menutupi nomor, pratinjau akan memberi peringatan.
+- **Cara menulis harga:** harga tiket dan kalkulator mengenali lebih banyak mata uang, seperti «kr. 5» atau «50.000đ». Harga yang salah tulis ditolak, bukan ditebak.
+- **Voucher makan per ukuran:** pada daftar harga dengan dua ukuran, setiap ukuran menghasilkan satu voucher dengan harganya sendiri.
+- **Undian dan izin:** panduan dan FAQ menjelaskan drand dan mengingatkan bahwa di Portugal, metode harus disepakati dengan pemerintah kota sebelum menjual.
+- **Kartu pemenang:** menerima pengenal undian, dan keterangan gambar mudah dibaca di semua bahasa.
+- **Panel pemilik:** target yang sedang ditulis tidak lagi hilang, dan gangguan singkat pada basis data tidak lagi meninggalkan celah di statistik.
 
 ### Diperbaiki
 - **Tiket galeri dalam bahasa yang dipilih**: "No.", "Nama:", "Telp.:" dan teks contoh selalu muncul dalam bahasa Portugis. Huruf "Đ", "Ď" dan "ď" tidak lagi tercetak sebagai kotak. Gambar kecil di pemilih desain juga mengikuti bahasa.
@@ -131,6 +138,21 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Tautan dan kode:** bila tidak dapat menyimpan atau membuka, pesannya mengatakan hal itu, dan tautan yang bukan untuk sebuah desain tidak lagi memunculkan kesalahan tak terduga di editor.
 - **Tanpa JavaScript:** pemberitahuan tampil dalam bahasa halaman, dan tautan ke Ketentuan, Privasi dan catatan perubahan juga ada.
 - **Kebijakan privasi:** menyatakan bahwa nama yang diberikan pada simpanan juga tersimpan di server saat Anda meminta kode.
+- **Izin di Brasil:** dalam bahasa Portugis Brasil, panduan, FAQ, dan peringatan generator mengarah ke Ministério da Fazenda, bukan ke pemerintah kota.
+- **Sesi kedaluwarsa:** halaman memberi tahu dan menghapus unduhan yang sudah tidak berfungsi.
+- **Pratinjau:** judul menampilkan nomor yang ada di lembar, termasuk saat ada lompatan dan seri, dan saat server sibuk akan mencoba lagi sendiri.
+- **Banyak tiket per lembar:** dengan lebih dari 24, «Buat PDF» selalu meminta konfirmasi.
+- **Templat yang diputar 90 derajat atau dipotong:** nomornya keluar dengan benar, atau halaman menjelaskan mengapa PDF tidak bisa dipakai.
+- **Seri yang mirip:** «a-» dan «A-» tidak lagi menghapus berkas satu sama lain, dan awalan dengan garis miring kini berfungsi.
+- **Nama undian di QR:** huruf beraksen tetap ada tanpa aksen, alih-alih hilang.
+- **Nilai tidak valid:** beberapa menimbulkan galat tak terduga; kini pesan memberi tahu apa yang perlu diperbaiki.
+- **Editor undian:** garis tepi mengikuti teks yang diputar, dan «Gandakan» menghormati batas gambar.
+- **Poster contoh:** mengikuti format, warna, logo, dan latar yang Anda pilih.
+- **Daftar harga tanpa kehilangan:** yang Anda tulis saat foto sedang disiapkan tetap ada, dan judul serta kombo mengikuti bahasa.
+- **Undian dengan banyak hadiah:** kode drand masuk ke hadiah yang tepat, dan kolom kosong tidak lagi dihitung sebagai nol.
+- **Satu tiket:** tertulis «1 tiket» pada nilai yang akan dikumpulkan, dan peringatan tidak lagi memuat kata dengan «(s)».
+- **Aplikasi Windows (versi berikutnya):** mengganti tema atau bahasa tidak lagi menutup daftar harga, poster, kalender, atau editor, dan keluar dengan perubahan yang belum disimpan akan bertanya dulu. Berkas yang disimpan terbuka kembali seperti semula.
+- **Kebijakan privasi:** menjelaskan apa yang terjadi saat Anda menonton video YouTube di blog.
 
 ## 3.104.0 — 2026-12-04
 

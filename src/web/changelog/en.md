@@ -20,7 +20,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Cookie notice**: language, theme and contrast are now stored in cookies, with a discreet notice the first time.
 - **Activity calendar**: new tool to plan several days of the week, each with its own settings.
 - **Numbered labels with a custom template**: size and format of your choice, automatic numbering.
-- **Blog**: page at `/blog`, in 23 languages; articles are coming soon.
+- **Blog**: page at `/blog`, in 23 languages, with a long article for each of the channel's nine videos. The video only connects to YouTube after you click on it.
 - **Party poster**: new generator in A4/A3/A2, with the party's programme, your own background image and a QR code (for example, to the price list).
 - **Read the drawn number aloud**: button on the Draw page.
 - **Winner's card**: a PDF with the prize, the drawn number and the verification QR code.
@@ -49,6 +49,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Quoting a comment:** when you comment, you can let us quote it. It is optional and off by default.
 - **Printable raffle ticket templates:** a new page with the 25 designs by occasion; each one opens the generator with it already chosen.
 - **100-number raffle sheet:** an A4 page with 100 squares, from 00 to 99 or from 1 to 100, to write by hand the name of whoever takes each number. At the end, it links to the draw.
+- **Guide for print shops:** a page for those who print raffles for clients, from the order to delivery, linked from the home page, the API and the order form.
 
 ### Improved
 - **Tutorial and Help unified** into one section.
@@ -91,6 +92,12 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Sales control sheet:** the raffle name and the column headings are readable in Russian, Greek, Polish, Czech, Chinese, Japanese and Korean.
 - **Calculator:** above the limit of numbers per request, it says how many requests to split into and prepares the first one.
 - **Search results:** page descriptions are more complete in several languages.
+- **Logo and QR in the right place:** with the “Automatic” position, they sit in a free space on the raffle. If they cover a number, the preview warns you.
+- **Prices as they are written:** the ticket price and the calculator recognise more currencies, such as “kr. 5” or “50.000đ”. A badly written price is rejected instead of guessed.
+- **Vouchers by size:** on a price list with two sizes, one voucher is issued for each, with its price.
+- **Draw and licence:** the guide and the FAQ explain drand and remind you that, in Portugal, the method must be agreed with the city council before selling.
+- **Winner's card:** accepts the raffle identifier, and the captions read well in all languages.
+- **Owner's panel:** goals being typed no longer get lost, and a short database failure no longer leaves gaps in the statistics.
 
 ### Fixed
 - **Gallery tickets in the chosen language**: "No.", "Name:", "Tel.:" and the sample text always came out in Portuguese. The letters "Đ", "Ď" and "ď" no longer print as a square. The thumbnails in the design picker follow the language too.
@@ -131,6 +138,21 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Links and codes:** when something can't be saved or opened, the message says exactly that, and a link that isn't for a design no longer causes an unexpected error in the editor.
 - **Without JavaScript:** the notice appears in the page's language, and the links to the Terms, Privacy and Changelog are there too.
 - **Privacy policy:** it says that the name given to a saved item is also kept on the server when you ask for a code.
+- **Licence in Brazil:** in Brazilian Portuguese, the guides, the FAQ and the generator's notice refer to the Ministério da Fazenda, not to the city council.
+- **Expired session:** the page warns you and removes the download that no longer worked.
+- **Preview:** the title shows the numbers on the sheet, even with skips and series, and when the server is busy it tries again by itself.
+- **Many raffles per sheet:** with more than 24, “Generate PDFs” always asks for confirmation.
+- **Rotated or cropped templates:** the numbers come out the right way up, or the page says why the PDF does not work.
+- **Similar series:** “a-” and “A-” no longer delete each other's files, and a prefix with a slash now works.
+- **Raffle name in the QR:** accented letters are kept, without the accent, instead of disappearing.
+- **Invalid values:** some gave an unexpected error; now the message says what to correct.
+- **Raffle editor:** the outline follows rotated text, and “Duplicate” respects the image limit.
+- **Example poster:** respects the format, colours, logo and background you chose.
+- **Price list without losses:** what you write while a photo is being prepared is kept, and the title and combos follow the language.
+- **Draw with several prizes:** the drand code goes to the right prize, and an empty field no longer counts as zero.
+- **One ticket:** the amount to raise now reads “1 ticket”, and the warnings no longer have words with “(s)”.
+- **Windows app (next version):** changing the theme or language no longer closes the price list, poster, calendar or editor, and quitting with unsaved changes asks first. Saved files open the same as before.
+- **Privacy policy:** says what happens when you watch a YouTube video on the blog.
 
 ## 3.104.0 — 2026-12-04
 

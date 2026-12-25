@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "De momento no hay un contacto público.",
     "contacto_pagina_com": "Para dudas, errores o sugerencias, escriba a {email}. ¿Representa a una asociación, un ayuntamiento o una imprenta? Escríbanos también.",
     "contacto_pagina_sem": "De momento no hay un contacto público. Puede dejar un comentario en el sitio; los comentarios son públicos, así que no escriba allí datos de contacto.",
-    "atualizado": "23 de diciembre de 2026",
+    "atualizado": "25 de diciembre de 2026",
 }
 
 AVISO = ("Versión provisional, pendiente de revisión con apoyo jurídico. Si algo de aquí difiere de lo que hace el servicio, pídanos que lo corrijamos. "
@@ -54,7 +54,8 @@ TEXTOS = {
             {"titulo": "En su navegador",
              "paragrafos": ["Guardamos en su navegador (almacenamiento local) sus preferencias: el idioma, el tema visual, el modo claro u oscuro y los últimos valores del formulario. "
                             "Para no repetir el trabajo de un año a otro, el archivo de dígitos también puede quedar guardado en su navegador (nunca en nuestro servidor); «Borrar todo» lo elimina. "
-                            "No usamos cookies de publicidad ni de seguimiento."]},
+                            "No usamos cookies de publicidad ni de seguimiento.",
+                            "Los vídeos del blog están en YouTube, de Google. El reproductor solo se abre cuando hace clic en el vídeo; a partir de ese momento, YouTube recibe su dirección IP y aplica sus propias normas de privacidad."]},
             {"titulo": '«Mis guardados»',
              "paragrafos": ['El botón «Guardar para la próxima vez» guarda la plantilla, los dígitos y las opciones, con el nombre que elija, solo en su propio navegador; nunca llegan a nuestro servidor, y puede eliminarlos en cualquier momento en la misma ventana.',
                             'Si pide un código para usar el mismo guardado en otro dispositivo, solo las opciones y el nombre que le dio (nunca archivos) quedan en el servidor, durante 90 días; pasado ese plazo el código deja de funcionar solo.']},

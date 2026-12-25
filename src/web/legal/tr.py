@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Şu anda herkese açık bir iletişim yok.",
     "contacto_pagina_com": "Sorular, hatalar ya da öneriler için {email} adresine yazın. Bir derneği, bir belediyeyi ya da bir matbaayı mı temsil ediyorsunuz? Siz de bize yazın.",
     "contacto_pagina_sem": "Şu anda herkese açık bir iletişim yok. Sitede yorum bırakabilirsiniz; yorumlar herkese açıktır, bu yüzden oraya iletişim bilgisi yazmayın.",
-    "atualizado": "23 Aralık 2026",
+    "atualizado": "25 Aralık 2026",
 }
 
 AVISO = ("Geçici sürüm; hukuki destekle gözden geçirilmelidir. Burada bir şey hizmetin yaptığından farklıysa düzeltmemizi isteyin. "
@@ -54,7 +54,8 @@ TEXTOS = {
             {"titulo": "Tarayıcınızda",
              "paragrafos": ["Tarayıcınızda (yerel depolama) tercihlerinizi saklarız: dil, görsel tema, açık veya koyu mod ve formun son değerleri. "
                             "Yıldan yıla işi tekrarlamamanız için rakam dosyası da tarayıcınızda kalabilir (asla sunucumuzda değil); «Hepsini temizle» onu siler. "
-                            "Reklam ya da izleme çerezleri kullanmayız."]},
+                            "Reklam ya da izleme çerezleri kullanmayız.",
+                            "Blogdaki videolar Google'a ait YouTube'dadır. Oynatıcı yalnızca videoya tıkladığınızda açılır; o andan itibaren YouTube IP adresinizi alır ve kendi gizlilik kurallarını uygular."]},
             {"titulo": '“Kayıtlarım”',
              "paragrafos": ['“Bir sonraki sefer için kaydet” düğmesi, şablonu, rakamları ve seçenekleri, seçtiğiniz adla, yalnızca kendi tarayıcınızda kaydeder; bunlar hiçbir zaman sunucumuza ulaşmaz ve aynı pencerede istediğiniz an silebilirsiniz.',
                             'Aynı kaydı başka bir cihazda kullanmak için bir kod isterseniz, yalnızca seçenekler ve verdiğiniz ad (dosyalar değil) 90 gün boyunca sunucuda kalır; bu sürenin ardından kod kendiliğinden çalışmayı bırakır.']},

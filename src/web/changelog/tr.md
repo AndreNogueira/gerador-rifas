@@ -20,7 +20,7 @@
 - **Çerez bildirimi**: dil, tema ve kontrast artık çerezlerde saklanıyor, ilk seferde göze batmayan bir bildirimle.
 - **Etkinlik takvimi**: haftanın birkaç gününü, her biri kendi ayarıyla planlamak için yeni araç.
 - **Kendi şablonuyla numaralı etiketler**: boyut ve biçim seçilebilir, otomatik numaralandırma.
-- **Blog**: `/blog` adresinde 23 dilde sayfa; yazılar yakında.
+- **Blog**: `/blog` sayfası, 23 dilde; kanalın dokuz videosunun her biri için uzun bir yazı içerir. Video, siz ona tıklayana kadar YouTube'a bağlanmaz.
 - **Parti afişi**: A4/A3/A2 boyutunda yeni oluşturucu; parti programı, kendi arka plan görseliniz ve bir QR koduyla (örneğin fiyat listesi için).
 - **Çekilen numarayı sesli okutma**: Çekiliş sayfasında bir düğme.
 - **Kazanan kartı**: ödülü, çekilen numarayı ve doğrulama QR kodunu içeren PDF.
@@ -49,6 +49,7 @@
 - **Yorumdan alıntı:** yorum yaparken onu alıntılamamıza izin verebilirsiniz. İsteğe bağlıdır ve varsayılan olarak kapalıdır.
 - **Yazdırılabilir çekiliş bileti şablonları:** 25 tasarımı etkinliklere göre gösteren yeni bir sayfa; her biri oluşturucuyu o tasarım seçili olarak açar.
 - **100 numaralı çekiliş tablosu:** her numarayı alan kişinin adını elle yazmak için 00'dan 99'a veya 1'den 100'e kadar 100 kutulu bir A4 sayfası. Sonunda çekilişe bağlantı verir.
+- **Matbaalar için kılavuz:** müşteriler için çekiliş bileti basanlara yönelik yeni bir sayfa; siparişten teslimata kadar. Ana sayfadan, API'den ve sipariş fişinden bağlanır.
 
 ### İyileştirildi
 - **Eğitim ve Yardım birleştirildi** tek bir bölümde.
@@ -91,6 +92,12 @@
 - **Satış kontrol çizelgesi:** çekilişin adı ve sütun başlıkları Rusça, Yunanca, Lehçe, Çekçe, Çince, Japonca ve Korece okunuyor.
 - **Hesaplayıcı:** istek başına numara sınırı aşıldığında kaç isteğe bölmeniz gerektiğini söyleyip ilkini hazırlıyor.
 - **Arama sonuçları:** sayfa açıklamaları birçok dilde daha eksiksiz.
+- **Logo ve QR doğru yerde:** «Otomatik» konumuyla çekilişin boş bir alanına yerleşirler. Bir numarayı kapatırlarsa önizleme uyarır.
+- **Fiyatlar yazıldığı gibi:** bilet fiyatı ve hesap makinesi daha fazla para birimini tanır, örneğin «kr. 5» veya «50.000đ». Yanlış yazılmış bir fiyat tahmin edilmek yerine reddedilir.
+- **Boyuta göre yemek kuponları:** iki boyutlu bir fiyat listesinde, her boyut için kendi fiyatıyla bir kupon çıkar.
+- **Çekiliş ve izin:** kılavuz ve sık sorulan sorular drand'ı açıklar; Portekiz'de satıştan önce yöntemin belediye ile kararlaştırılması gerektiğini hatırlatır.
+- **Kazanan kartı:** çekiliş kimliğini kabul eder ve yazılar tüm dillerde iyi okunur.
+- **Sahip paneli:** yazılmakta olan hedefler artık kaybolmaz; veritabanındaki kısa bir kesinti istatistiklerde boşluk bırakmaz.
 
 ### Düzeltildi
 - **Galeri biletleri seçilen dilde**: "No", "Ad:", "Tel.:" ve örnek metin hep Portekizce çıkıyordu. "Đ", "Ď" ve "ď" harfleri artık kare olarak basılmıyor. Tasarım seçicideki küçük resimler de dile göre değişir.
@@ -131,6 +138,21 @@
 - **Bağlantılar ve kodlar:** kaydetmek veya açmak mümkün olmadığında ileti bunu açıkça söylüyor; bir tasarıma ait olmayan bağlantı da artık düzenleyicide beklenmedik hata vermiyor.
 - **JavaScript olmadan:** uyarı sayfanın dilinde çıkıyor; Koşullar, Gizlilik ve değişiklik günlüğü bağlantıları da orada.
 - **Gizlilik politikası:** kod istediğinizde bir kayda verdiğiniz adın da sunucuda kaldığını belirtiyor.
+- **Brezilya'da izin:** Brezilya Portekizcesinde kılavuzlar, sık sorulan sorular ve oluşturucunun uyarısı belediye yerine Ministério da Fazenda'ya yönlendirir.
+- **Oturum süresi doldu:** sayfa uyarır ve artık çalışmayan indirme düğmesini kaldırır.
+- **Önizleme:** başlık, sayfadaki numaraları gösterir (atlamalar ve seriler olsa bile) ve sunucu meşgulken kendi kendine yeniden dener.
+- **Sayfa başına çok bilet:** 24'ten fazlasında «PDF oluştur» her zaman onay ister.
+- **90 derece döndürülmüş veya kırpılmış şablonlar:** numaralar doğru çıkar ya da sayfa PDF'nin neden uygun olmadığını söyler.
+- **Benzer seriler:** «a-» ve «A-» artık birbirlerinin dosyalarını silmez; eğik çizgili bir önek de çalışır.
+- **Çekiliş adı QR'da:** aksanlı harfler kaybolmak yerine aksansız olarak korunur.
+- **Geçersiz değerler:** bazıları beklenmedik bir hata veriyordu; artık mesaj neyi düzeltmeniz gerektiğini söyler.
+- **Çekiliş düzenleyicisi:** kenar çizgisi döndürülmüş metinleri takip eder ve «Çoğalt» resim sınırına uyar.
+- **Örnek afiş:** seçtiğiniz biçimi, renkleri, logoyu ve arka planı korur.
+- **Kayıpsız fiyat listesi:** bir fotoğraf hazırlanırken yazdıklarınız korunur; başlık ve menü kombinasyonları dile uyar.
+- **Birden çok ödüllü çekiliş:** drand kodu doğru ödüle gider ve boş bir alan artık sıfır sayılmaz.
+- **Tek bilet:** toplanacak tutarda «1 bilet» yazar ve uyarılarda artık «(s)» içeren kelimeler yok.
+- **Windows uygulaması (sonraki sürüm):** temayı veya dili değiştirmek artık fiyat listesini, afişi, takvimi ya da düzenleyiciyi kapatmaz; değişikliklerle çıkmadan önce sorulur. Kaydedilen dosyalar aynen yeniden açılır.
+- **Gizlilik politikası:** blogdaki bir YouTube videosunu izlediğinizde ne olduğunu açıklar.
 
 ## 3.104.0 — 2026-12-04
 

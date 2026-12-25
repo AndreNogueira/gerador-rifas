@@ -20,7 +20,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Informacja o plikach cookie**: język, motyw i kontrast są teraz zapisywane w plikach cookie, z dyskretnym komunikatem za pierwszym razem.
 - **Kalendarz aktywności**: nowe narzędzie do planowania kilku dni tygodnia, każdy z własną konfiguracją.
 - **Numerowane etykiety z własnym szablonem**: rozmiar i format do wyboru, automatyczna numeracja.
-- **Blog**: strona pod `/blog`, w 23 językach; artykuły pojawią się wkrótce.
+- **Blog**: strona pod `/blog`, w 23 językach, z długim artykułem do każdego z dziewięciu filmów z kanału. Film łączy się z YouTube dopiero po kliknięciu w niego.
 - **Plakat imprezy**: nowy generator w A4/A3/A2, z programem imprezy, własnym obrazem w tle i kodem QR (na przykład do cennika).
 - **Odczytanie wylosowanego numeru na głos**: przycisk na stronie Losowania.
 - **Karta zwycięzcy**: PDF z nagrodą, wylosowanym numerem i kodem QR do weryfikacji.
@@ -49,6 +49,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Cytowanie komentarza:** komentując, możesz pozwolić nam go zacytować. To opcjonalne i domyślnie wyłączone.
 - **Wzory losów do druku:** nowa strona z 25 wzorami według okazji; każdy otwiera generator z już wybranym wzorem.
 - **Arkusz loterii na 100 numerów:** kartka A4 ze 100 polami, od 00 do 99 lub od 1 do 100, do ręcznego wpisywania imienia osoby, która bierze dany numer. Na końcu prowadzi do losowania.
+- **Przewodnik dla drukarni:** strona dla tych, którzy drukują loterie dla klientów, od zamówienia po dostawę, połączona ze strony głównej, z API i z karty zamówienia.
 
 ### Ulepszono
 - **Samouczek i Pomoc połączone** w jedną sekcję.
@@ -91,6 +92,12 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Arkusz kontrolny sprzedaży:** nazwę loterii i nagłówki da się odczytać po rosyjsku, grecku, polsku, czesku, chińsku, japońsku i koreańsku.
 - **Kalkulator:** powyżej limitu numerów na jedno zlecenie podaje, na ile zleceń je podzielić, i przygotowuje pierwsze.
 - **Wyniki wyszukiwania:** opisy stron są pełniejsze w kilku językach.
+- **Logo i QR na właściwym miejscu:** przy położeniu „Automatycznie” trafiają na wolne miejsce losu. Jeśli zakryją numer, podgląd to zgłosi.
+- **Ceny zapisane tak, jak się je pisze:** cena losu i kalkulator rozpoznają więcej walut, na przykład „kr. 5” czy „50.000đ”. Źle zapisana cena jest odrzucana, a nie zgadywana.
+- **Bony według rozmiaru:** w cenniku z dwoma rozmiarami powstaje bon dla każdego z nich, z własną ceną.
+- **Losowanie i zezwolenie:** przewodnik i najczęstsze pytania wyjaśniają drand i przypominają, że w Portugalii metodę trzeba uzgodnić z urzędem gminy przed sprzedażą.
+- **Karta zwycięzcy:** przyjmuje identyfikator loterii, a podpisy dobrze się czytają we wszystkich językach.
+- **Panel właściciela:** cele, które się wpisuje, już się nie gubią, a krótka awaria bazy danych nie zostawia dziur w statystykach.
 
 ### Naprawione
 - **Losy z galerii w wybranym języku**: „Nr”, „Imię:”, „Tel.:” i tekst przykładowy były zawsze po portugalsku. Litery „Đ”, „Ď” i „ď” nie drukują się już jako kwadrat. Miniatury w wyborze wzorów też zmieniają się wraz z językiem.
@@ -131,6 +138,21 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Linki i kody:** gdy nie można zapisać lub otworzyć, komunikat mówi właśnie to, a link, który nie prowadzi do projektu, nie powoduje już nieoczekiwanego błędu w edytorze.
 - **Bez JavaScriptu:** informacja pojawia się w języku strony i są też linki do Regulaminu, Prywatności i dziennika zmian.
 - **Polityka prywatności:** informuje, że nazwa nadana zapisowi także zostaje na serwerze, gdy poprosisz o kod.
+- **Zezwolenie w Brazylii:** w wersji brazylijskiej przewodniki, najczęstsze pytania i ostrzeżenie generatora odsyłają do Ministério da Fazenda, a nie do ratusza.
+- **Wygasła sesja:** strona to zgłasza i usuwa pobieranie, które już nie działało.
+- **Podgląd:** tytuł pokazuje numery, które są na arkuszu, nawet przy przeskokach i seriach, a gdy serwer jest zajęty, sam ponawia próbę.
+- **Wiele losów na arkuszu:** przy ponad 24 „Generuj PDF” zawsze prosi o potwierdzenie.
+- **Szablony ze stroną obróconą o 90 stopni lub przycięte:** numery wychodzą proste, albo strona mówi, dlaczego PDF się nie nadaje.
+- **Podobne serie:** „a-” i „A-” już nie kasują nawzajem swoich plików, a prefiks z ukośnikiem już działa.
+- **Nazwa loterii w QR:** litery z akcentami zostają, bez akcentu, zamiast znikać.
+- **Nieprawidłowe wartości:** niektóre wywoływały nieoczekiwany błąd; teraz komunikat mówi, co poprawić.
+- **Edytor loterii:** kontur podąża za obróconymi tekstami, a „Duplikuj” przestrzega limitu obrazów.
+- **Przykładowy plakat:** respektuje format, kolory, logo i tło, które wybrałeś.
+- **Cennik bez strat:** to, co wpisujesz, gdy przygotowywane jest zdjęcie, zostaje, a tytuł i zestawy podążają za językiem.
+- **Losowanie z wieloma nagrodami:** kod drand trafia do właściwej nagrody, a puste pole już nie liczy się jako zero.
+- **Jeden los:** w kwocie do zebrania widnieje „1 los”, a komunikaty nie zawierają już słów z „(s)”.
+- **Aplikacja Windows (następna wersja):** zmiana motywu lub języka już nie zamyka cennika, plakatu, kalendarza ani edytora, a wyjście z niezapisanymi zmianami najpierw pyta. Zapisane pliki znów otwierają się tak samo.
+- **Polityka prywatności:** mówi, co się dzieje, gdy oglądasz film z YouTube na blogu.
 
 ## 3.104.0 — 2026-12-04
 

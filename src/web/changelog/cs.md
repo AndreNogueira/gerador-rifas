@@ -20,7 +20,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Upozornění na cookies**: jazyk, motiv a kontrast se nyní ukládají do cookies, s nenápadným upozorněním poprvé.
 - **Kalendář akcí**: nový nástroj pro plánování několika dnů v týdnu, každý s vlastním nastavením.
 - **Číslované štítky s vlastní šablonou**: velikost a formát na výběr, automatické číslování.
-- **Blog**: stránka na `/blog`, ve 23 jazycích; články budou brzy.
+- **Blog**: stránka na `/blog` ve 23 jazycích, s dlouhým článkem ke každému z devíti videí kanálu. Video se napojí na YouTube až po kliknutí na něj.
 - **Plakát na oslavu**: nový generátor ve formátu A4/A3/A2 s programem akce, vlastním obrázkem na pozadí a QR kódem (například na ceník).
 - **Přečtení vylosovaného čísla nahlas**: tlačítko na stránce Losování.
 - **Karta vítěze**: PDF s cenou, vylosovaným číslem a ověřovacím QR kódem.
@@ -49,6 +49,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Citování komentáře:** při psaní komentáře nám můžete dovolit ho citovat. Je to nepovinné a ve výchozím stavu vypnuté.
 - **Vzory losů k vytištění:** nová stránka s 25 návrhy podle příležitosti; každý otevře generátor s už vybraným návrhem.
 - **Tombolový arch na 100 čísel:** list A4 se 100 políčky, od 00 do 99 nebo od 1 do 100, na ruční zápis jména toho, kdo si číslo vezme. Na konci odkazuje na losování.
+- **Průvodce pro tiskárny:** stránka pro ty, kdo tisknou losy pro zákazníky, od objednávky po doručení, propojená z úvodní stránky, z API a z objednávkového listu.
 
 ### Vylepšeno
 - **Tutoriál a Nápověda sloučeny** do jedné sekce.
@@ -91,6 +92,12 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Kontrolní list prodeje:** název tomboly a záhlaví jsou čitelné v ruštině, řečtině, polštině, češtině, čínštině, japonštině a korejštině.
 - **Kalkulátor:** nad limit čísel na jeden požadavek řekne, na kolik požadavků je rozdělit, a připraví první.
 - **Výsledky vyhledávání:** popisy stránek jsou v několika jazycích úplnější.
+- **Logo a QR na správném místě:** s polohou „Automaticky“ zůstanou na volném místě losu. Pokud zakryjí číslo, náhled na to upozorní.
+- **Ceny tak, jak se píšou:** cena losu a kalkulačka rozpoznají více měn, například „kr. 5“ nebo „50.000đ“. Špatně napsaná cena se odmítne, místo aby se hádala.
+- **Poukázky podle velikosti:** v ceníku se dvěma velikostmi vznikne poukázka pro každou z nich, s vlastní cenou.
+- **Losování a povolení:** průvodce a časté dotazy vysvětlují drand a připomínají, že v Portugalsku je třeba metodu před prodejem odsouhlasit s obecním úřadem.
+- **Karta vítěze:** přijímá identifikátor tomboly a popisky se dobře čtou ve všech jazycích.
+- **Panel vlastníka:** cíle, které se právě zapisují, se už neztrácejí, a krátký výpadek databáze ve statistikách nezanechá díry.
 
 ### Opraveno
 - **Losy z galerie ve zvoleném jazyce**: „Č.“, „Jméno:“, „Tel.:“ a ukázkový text byly vždy v portugalštině. Písmena „Đ“, „Ď“ a „ď“ se už netisknou jako čtvereček. Jazyku se přizpůsobují i náhledy ve výběru návrhů.
@@ -131,6 +138,21 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Odkazy a kódy:** když nelze uložit nebo otevřít, hlášení to přesně řekne, a odkaz, který nepatří k návrhu, už v editoru nezpůsobí neočekávanou chybu.
 - **Bez JavaScriptu:** upozornění se zobrazí v jazyce stránky a jsou tam i odkazy na Podmínky, Soukromí a seznam změn.
 - **Zásady ochrany soukromí:** uvádějí, že na serveru zůstává i název uloženého nastavení, když si vyžádáte kód.
+- **Povolení v Brazílii:** v brazilské portugalštině průvodci, časté dotazy i upozornění generátoru odkazují na Ministério da Fazenda, a ne na městský úřad.
+- **Vypršela relace:** stránka to oznámí a odstraní stahování, které už nefungovalo.
+- **Náhled:** nadpis ukazuje čísla, která jsou na listu, i při přeskocích a sériích, a když je server vytížen, zkusí to znovu sám.
+- **Hodně losů na list:** při více než 24 se u „Vytvořit PDF“ vždy vyžaduje potvrzení.
+- **Šablony s otočenou stránkou o 90° nebo oříznuté:** čísla vycházejí rovně, nebo stránka vysvětlí, proč se PDF nehodí.
+- **Podobné série:** „a-“ a „A-“ už nemažou soubory jeden druhému a předpona s lomítkem už funguje.
+- **Název tomboly v QR:** písmena s diakritikou zůstanou bez diakritiky, místo aby zmizela.
+- **Neplatné hodnoty:** některé vyvolávaly neočekávanou chybu; teď zpráva říká, co opravit.
+- **Editor losů:** obrys sleduje otočené texty a „Duplikovat“ respektuje limit obrázků.
+- **Ukázkový plakát:** respektuje formát, barvy, logo a pozadí, které jste zvolili.
+- **Ceník bez ztrát:** co píšete, zatímco se připravuje fotografie, zůstane, a nadpis i kombinace se řídí jazykem.
+- **Losování s více cenami:** kód drand jde ke správné ceně a prázdné pole se už nepočítá jako nula.
+- **Jeden los:** v částce k výběru se čte „1 los“ a upozornění už neobsahují slova s „(s)“.
+- **Aplikace pro Windows (příští verze):** změna motivu nebo jazyka už nezavírá ceník, plakát, kalendář ani editor, a odchod s neuloženými změnami se nejdřív zeptá. Uložené soubory se otevírají stejně jako dřív.
+- **Zásady ochrany osobních údajů:** popisují, co se stane, když si na blogu prohlédnete video z YouTube.
 
 ## 3.104.0 — 2026-12-04
 

@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Er is op dit moment geen openbaar contact.",
     "contacto_pagina_com": "Voor vragen, fouten of suggesties kunt u mailen naar {email}. Vertegenwoordigt u een vereniging, een gemeente of een drukkerij? Schrijf ons ook.",
     "contacto_pagina_sem": "Er is op dit moment geen openbaar contact. U kunt op de site een reactie achterlaten; reacties zijn openbaar, schrijf er dus geen contactgegevens in.",
-    "atualizado": "23 december 2026",
+    "atualizado": "25 december 2026",
 }
 
 AVISO = ("Voorlopige versie, nog na te kijken met juridische hulp. Wijkt iets hier af van wat de dienst doet, vraag ons dan het te corrigeren. "
@@ -54,7 +54,8 @@ TEXTOS = {
             {"titulo": "In uw browser",
              "paragrafos": ["We bewaren in uw browser (lokale opslag) uw voorkeuren: de taal, het thema, de lichte of donkere modus en de laatste formulierwaarden. "
                             "Om het werk van jaar tot jaar niet te herhalen kan ook het cijferbestand in uw browser blijven (nooit op onze server); ‘Alles wissen’ verwijdert het. "
-                            "We gebruiken geen advertentie- of volgcookies."]},
+                            "We gebruiken geen advertentie- of volgcookies.",
+                            "De video’s op de blog staan op YouTube, van Google. De speler opent pas wanneer u op de video klikt; vanaf dat moment ontvangt YouTube uw IP-adres en gelden de eigen privacyregels van YouTube."]},
             {"titulo": '‘Mijn opgeslagen instellingen’',
              "paragrafos": ['De knop ‘Opslaan voor de volgende keer’ slaat de sjabloon, de cijfers en de opties op, onder de naam die u kiest, uitsluitend in uw eigen browser; ze bereiken onze server nooit, en u kunt ze op elk moment in hetzelfde venster verwijderen.',
                             'Vraagt u een code aan om dezelfde opgeslagen instellingen op een ander apparaat te gebruiken, dan blijven alleen de opties en de naam die u eraan gaf (nooit bestanden) 90 dagen op de server staan; daarna werkt de code vanzelf niet meer.']},

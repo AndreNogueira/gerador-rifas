@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Hiện chưa có thông tin liên hệ công khai.",
     "contacto_pagina_com": "Nếu có câu hỏi, lỗi hoặc góp ý, hãy viết đến {email}. Bạn đại diện cho một hội, chính quyền địa phương hay nhà in? Hãy viết cho chúng tôi.",
     "contacto_pagina_sem": "Hiện chưa có thông tin liên hệ công khai. Bạn có thể để lại bình luận trên trang; bình luận là công khai, nên đừng ghi thông tin liên hệ vào đó.",
-    "atualizado": "23 tháng 12 năm 2026",
+    "atualizado": "25 tháng 12 năm 2026",
 }
 
 AVISO = ("Phiên bản tạm thời, cần được xem xét lại với sự hỗ trợ pháp lý. Nếu có điều gì ở đây khác với những gì dịch vụ làm, xin hãy báo để chúng tôi sửa. "
@@ -56,7 +56,8 @@ TEXTOS = {
             {"titulo": "Trong trình duyệt của bạn",
              "paragrafos": ["Chúng tôi lưu tùy chọn của bạn trong trình duyệt (bộ nhớ cục bộ): ngôn ngữ, giao diện, chế độ sáng hoặc tối và các giá trị biểu mẫu gần nhất. Để bạn không phải "
                             "làm lại từ năm này sang năm khác, tệp chữ số cũng có thể được giữ trong trình duyệt của bạn (không bao giờ trên máy chủ của chúng tôi); “Xóa tất cả” sẽ xóa nó. "
-                            "Chúng tôi không dùng cookie quảng cáo hay theo dõi."]},
+                            "Chúng tôi không dùng cookie quảng cáo hay theo dõi.",
+                            "Các video trên blog nằm trên YouTube của Google. Trình phát chỉ mở khi bạn nhấp vào video; từ lúc đó, YouTube nhận địa chỉ IP của bạn và áp dụng quy định riêng về quyền riêng tư của họ."]},
             {"titulo": '“Mục đã lưu của tôi”',
              "paragrafos": ['Nút “Lưu cho lần sau” lưu mẫu, chữ số và các tùy chọn, dưới tên bạn chọn, chỉ trong trình duyệt riêng của bạn; chúng không bao giờ đến máy chủ của chúng tôi, và bạn có thể xóa chúng bất cứ lúc nào trong cùng cửa sổ đó.',
                             'Nếu bạn yêu cầu một mã để dùng cùng mục đã lưu trên thiết bị khác, chỉ các tùy chọn và tên bạn đặt (không bao giờ là tệp) được giữ trên máy chủ, trong 90 ngày; sau thời hạn đó mã sẽ tự ngừng hoạt động.']},

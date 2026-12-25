@@ -20,7 +20,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Cookiemelding**: taal, thema en contrast worden nu in cookies bewaard, met een discrete melding de eerste keer.
 - **Activiteitenkalender**: nieuw hulpmiddel om meerdere dagen van de week te plannen, elk met zijn eigen instellingen.
 - **Genummerde etiketten met eigen sjabloon**: grootte en formaat naar keuze, automatische nummering.
-- **Blog**: pagina op `/blog`, in 23 talen; artikelen volgen binnenkort.
+- **Blog**: pagina op `/blog`, in 23 talen, met een lang artikel bij elk van de negen video’s van het kanaal. De video maakt pas verbinding met YouTube nadat u erop hebt geklikt.
 - **Feestposter**: nieuwe generator in A4/A3/A2, met het programma van het feest, een eigen achtergrondafbeelding en een QR-code (bijvoorbeeld naar de prijslijst).
 - **Het getrokken nummer laten voorlezen**: knop op de pagina van de Trekking.
 - **Winnaarskaart**: pdf met de prijs, het getrokken nummer en de verificatie-QR-code.
@@ -49,6 +49,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Een reactie citeren:** bij het reageren kunt u ons toestaan die te citeren. Dat is optioneel en staat standaard uit.
 - **Loten om af te drukken:** een nieuwe pagina met de 25 ontwerpen per gelegenheid; elk opent de generator met het ontwerp al gekozen.
 - **Loterijvel met 100 vakjes:** een A4-blad met 100 vakjes, van 00 tot 99 of van 1 tot 100, om met de hand de naam te schrijven van wie elk nummer neemt. Onderaan verwijst het naar de trekking.
+- **Gids voor drukkerijen:** een pagina voor wie loten drukt voor klanten, van bestelling tot levering, vanaf de startpagina, de API en de bestelbon te vinden.
 
 ### Verbeterd
 - **Tutorial en Hulp samengevoegd** tot één sectie.
@@ -91,6 +92,12 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Controleblad voor de verkoop:** de naam van de loterij en de kolomkoppen zijn leesbaar in het Russisch, Grieks, Pools, Tsjechisch, Chinees, Japans en Koreaans.
 - **Rekenaar:** boven de limiet van nummers per aanvraag zegt hij in hoeveel aanvragen u moet splitsen en bereidt de eerste voor.
 - **Zoekresultaten:** de paginabeschrijvingen zijn in meerdere talen vollediger.
+- **Logo en QR op de juiste plek:** met de positie ‘Automatisch’ komen ze in een vrije ruimte op het lot. Bedekken ze een nummer, dan waarschuwt het voorbeeld.
+- **Prijzen zoals ze geschreven worden:** de prijs van het lot en de rekenmachine herkennen meer valuta, zoals ‘kr. 5’ of ‘50.000đ’. Een slecht geschreven prijs wordt geweigerd in plaats van geraden.
+- **Waardebonnen per formaat:** bij een prijslijst met twee formaten komt voor elk formaat een waardebon, met de bijbehorende prijs.
+- **Trekking en vergunning:** de gids en de veelgestelde vragen leggen drand uit en herinneren eraan dat u in Portugal de methode met de gemeente (câmara municipal) moet afstemmen voordat u verkoopt.
+- **Winnaarskaart:** accepteert het identificatienummer van de loterij, en de bijschriften zijn in alle talen goed leesbaar.
+- **Paneel van de eigenaar:** de doelen die worden ingevoerd gaan niet meer verloren, en een korte storing van de database laat geen gaten meer in de statistieken achter.
 
 ### Opgelost
 - **Loten uit de galerij in de gekozen taal**: "Nr.", "Naam:", "Tel.:" en de voorbeeldtekst stonden altijd in het Portugees. De letters "Đ", "Ď" en "ď" worden niet meer als vierkantje afgedrukt. Ook de miniaturen in de ontwerpkiezer volgen de taal.
@@ -131,6 +138,21 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Links en codes:** als opslaan of openen niet lukt, zegt de melding precies dat, en een link die niet van een ontwerp is geeft geen onverwachte fout meer in de editor.
 - **Zonder JavaScript:** de melding verschijnt in de taal van de pagina, en de links naar Voorwaarden, Privacy en het wijzigingenlog staan er ook.
 - **Privacybeleid:** het zegt dat ook de naam van een bewaard item op de server blijft als u een code aanvraagt.
+- **Vergunning in Brazilië:** in Braziliaans Portugees verwijzen de gidsen, de veelgestelde vragen en de melding van de generator naar het Ministério da Fazenda, en niet naar de gemeente.
+- **Verlopen sessie:** de pagina waarschuwt en verwijdert de download die niet meer werkte.
+- **Voorbeeld:** de titel toont de nummers op het vel, ook bij sprongen en reeksen, en als de server bezet is, probeert het het zelf opnieuw.
+- **Veel loten per vel:** bij meer dan 24 vraagt ‘Pdf’s maken’ altijd om bevestiging.
+- **Gedraaide of bijgesneden sjablonen:** de nummers komen recht, of de pagina zegt waarom de pdf niet werkt.
+- **Vergelijkbare reeksen:** ‘a-’ en ‘A-’ wissen elkaars bestanden niet meer, en een voorvoegsel met schuine streep werkt nu.
+- **Naam van de loterij in de QR:** letters met accent blijven behouden, zonder accent, in plaats van te verdwijnen.
+- **Ongeldige waarden:** sommige gaven een onverwachte fout; nu zegt het bericht wat u moet corrigeren.
+- **Loteditor:** de omtrek volgt gedraaide teksten, en ‘Dupliceren’ houdt rekening met de limiet voor afbeeldingen.
+- **Voorbeeldaffiche:** volgt het formaat, de kleuren, het logo en de achtergrond die u koos.
+- **Prijslijst zonder verlies:** wat u schrijft terwijl een foto wordt voorbereid, blijft bewaard, en de titel en combi’s volgen de taal.
+- **Trekking met meerdere prijzen:** de drand-code gaat naar de juiste prijs, en een leeg veld telt niet langer als nul.
+- **Eén lot:** er staat ‘1 lot’ in het bedrag dat moet worden opgehaald, en de meldingen bevatten geen woorden meer met ‘(s)’.
+- **Windows-app (volgende versie):** het wisselen van thema of taal sluit de prijslijst, het affiche, de kalender of de editor niet meer, en bij afsluiten met onopgeslagen wijzigingen wordt eerst gevraagd. Opgeslagen bestanden openen weer hetzelfde.
+- **Privacybeleid:** legt uit wat er gebeurt als u op de blog een YouTube-video bekijkt.
 
 ## 3.104.0 — 2026-12-04
 
