@@ -116,6 +116,18 @@ def quantos(inicio: int, fim: int, saltar: tuple[tuple[int, int], ...] = ()) -> 
     return total
 
 
+def numero_na_ordem(inicio: int, saltar: tuple[tuple[int, int], ...], indice: int) -> int:
+    """`numeros(inicio, ..., saltar)[indice]` so com contas, como `quantos`."""
+    proximo = inicio
+    for a, b in sorted(saltar):
+        livres = max(0, a - proximo)
+        if indice < livres:
+            break
+        indice -= livres
+        proximo = max(proximo, b + 1)
+    return proximo + indice
+
+
 def contar(tr: Trabalho) -> int:
     """Quantos numeros (bilhetes) o pedido gera no total: os do intervalo sem os saltados, vezes o numero de series."""
     return quantos(tr.inicio, tr.fim, tr.saltar) * max(1, len(tr.prefixos))
