@@ -102,6 +102,10 @@ FUNCIONALIDADES = (
     # `tut_f_cartela_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados (docs/ASSETS.md: precisa da chave do bucket).
     # Ao gravar: Funcionalidade("cartela", PLATAFORMAS, "web_cartela_titulo", ("win_m_extras", "web_cartela_titulo")) - ou so ("web",) enquanto
     # faltar o de Windows -, a cena de docs/PENDENTE.md em e2e/videos.spec.ts e `cena_cartela` em CENAS (app/testes/fazer_videos_windows.py).
+    # #498: numerar por pilha existe no site (passo «Numeros», «Ordem dos numeros») e na app Windows (menu «Extras», `app/extras.py::Opcoes`), com o topico
+    # `tut_f_pilha_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados (docs/ASSETS.md: precisa da chave do bucket).
+    # Ao gravar: Funcionalidade("pilha", PLATAFORMAS, "web_ordem", ("win_m_extras", "win_opcoes")) - ou so ("web",) enquanto faltar o de
+    # Windows -, a cena de docs/PENDENTE.md em e2e/videos.spec.ts e `cena_pilha` em CENAS (app/testes/fazer_videos_windows.py).
     # docs/PLANO_GUARDADOS.md: guardar e repor o template, os algarismos e as opcoes com nome, sem contas (core/guardados.py).
     # #266: a janela ja existe na app Windows (`app/extras.py::Guardados`), mas a plataforma "windows" so entra aqui com os videos
     # windows_guardados_pt.mp4 e windows_guardados_en.mp4. Ao grava-los: Funcionalidade("guardados", PLATAFORMAS, "web_guardados_titulo",
