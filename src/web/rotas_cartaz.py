@@ -4,9 +4,7 @@ guardam. A pré-visualização desenha-se no processo do motor; o PDF faz-se no 
 formato e se há QR/logótipo (nunca o título, a data, o local nem a ligação)."""
 from __future__ import annotations
 
-import asyncio
 import urllib.parse
-from concurrent.futures.process import BrokenProcessPool
 from typing import Annotated
 
 from core import ErroRifas, cartaz, i18n, precario
@@ -15,7 +13,7 @@ from pydantic import BaseModel, Field, StringConstraints
 
 from . import trabalhos
 from .modelos import ErroApi
-from .rotas import Ocupado, _raise_error, _reason, _busy, light, language, heavy, service, Servico
+from .rotas import light, pedir_imagem, language, heavy, service, Servico
 
 router = APIRouter(prefix="/api/cartaz", tags=["cartaz"])
 
@@ -71,14 +69,7 @@ def _attachment(dados: bytes, tipo: str, nome: str) -> Response:
 
 
 async def _png(pedido: PedidoCartaz, serv: Servico, lg: str, dpi: int) -> bytes:
-    try:
-        r = await serv.motor.curto(trabalhos.cartaz_png, pedido.model_dump(), lg, dpi)
-    except Ocupado:
-        raise _busy(lg) from None
-    except (asyncio.TimeoutError, BrokenProcessPool) as e:
-        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e, lg)), "erro") from None
-    if r[0] != "ok":
-        _raise_error(r, lg)
+    r = await pedir_imagem(serv, lg, trabalhos.cartaz_png, pedido.model_dump(), lg, dpi)
     return r[1]
 
 

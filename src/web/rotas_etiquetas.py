@@ -6,7 +6,6 @@ cor) ou um desenho próprio do editor (`desenho`). Os textos só entram no PDF; 
 from __future__ import annotations
 
 import asyncio
-from concurrent.futures.process import BrokenProcessPool
 
 from core import ErroRifas, etiquetas, i18n
 from fastapi import APIRouter, Depends, Response
@@ -14,7 +13,7 @@ from pydantic import BaseModel, Field
 
 from . import trabalhos
 from .modelos import ErroApi, Sessao
-from .rotas import (Novo, Ocupado, Servico, _raise_error, _reason, _busy, _session, light, language,
+from .rotas import (Novo, Servico, _busy, _session, light, pedir_imagem, language,
                     contar_ficheiros, heavy, service, trocar_ficheiros)
 from .rotas_editor import PedidoEditor
 from .sessoes import vista
@@ -42,14 +41,7 @@ class PedidoNumeradas(BaseModel):
 @router.post("/etiquetas/previa.png", dependencies=[Depends(light)])
 async def preview(pedido: PedidoNumeradas, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
     """O PNG da etiqueta (só se desenha, nada se guarda) e, no cabeçalho `X-Por-Folha`, quantas cabem numa A4 com a margem por omissão."""
-    try:
-        r = await serv.motor.curto(trabalhos.etiqueta_numerada_png, pedido.pedido(), lg)
-    except Ocupado:
-        raise _busy(lg) from None
-    except (asyncio.TimeoutError, BrokenProcessPool) as e:
-        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e, lg)), "erro") from None
-    if r[0] != "ok":
-        _raise_error(r, lg)
+    r = await pedir_imagem(serv, lg, trabalhos.etiqueta_numerada_png, pedido.pedido(), lg)
     return Response(r[1], media_type="image/png",
                     headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "X-Por-Folha": str(int(r[2]))})
 
