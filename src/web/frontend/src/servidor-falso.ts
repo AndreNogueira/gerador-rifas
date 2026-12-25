@@ -602,6 +602,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_changelog_resumo: "This is a translated summary.",
     web_versao: "Version {versao}",
     app_nome: "Raffle Generator",
+    web_calendario_titulo: "Activity calendar",
+    web_calendario_atividade: "Activity",
     m_idioma: "Language",
     web_topo: "Back to top",
     web_lp_nome: "Numbered raffle tickets",

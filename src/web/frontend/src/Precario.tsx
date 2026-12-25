@@ -109,7 +109,7 @@ function comboValido(c: unknown, ids: Set<string>): boolean {
 export function estadoInicial(cat: PrecarioCatalogo, mes: number, guardado: unknown): Estado {
   const ids = new Set(cat.categorias.flatMap((c) => c.artigos.map((a) => a.id)));
   const icones = iconesDosArtigos(cat);
-  const g = (guardado ?? {}) as Partial<Estado>;
+  const g = (guardado ?? {}) as Partial<Estado> & { tituloDaOcasiao?: boolean };
   if (g && Array.isArray(g.linhas) && g.linhas.length > 0 && typeof g.titulo === "string") {
     const linhas = g.linhas.filter(
       (l): l is Linha =>
@@ -124,6 +124,9 @@ export function estadoInicial(cat: PrecarioCatalogo, mes: number, guardado: unkn
       return {
         ...base(cat, mes),
         ...g,
+        // o título que ninguém mudou segue a língua
+        titulo: (g.tituloDaOcasiao ? nomeDaOcasiao(cat, g.ocasiao) : undefined) ?? g.titulo,
+        tituloDaOcasiao: undefined,
         cores: coresValidas(g.cores),
         logo: undefined, // o logótipo nunca fica no rascunho
         linhas: linhas.map((l) => ({ ...l, emoji: iconeValido(icones, l.artigo, l.emoji) })),
@@ -275,9 +278,24 @@ const assinatura = (e: Estado) =>
     ]),
   });
 
-/** O que fica neste browser: tudo menos as fotos e o logótipo. */
-const paraGuardar = (e: Estado): Estado => ({
+/** O título que uma ocasião traz neste catálogo; `undefined` se ele não a tem. */
+function nomeDaOcasiao(cat: PrecarioCatalogo, id?: string): string | undefined {
+  return cat.ocasioes.find((o) => o.id === id)?.nome.slice(0, cat.limites.titulo);
+}
+
+/** O preçário quando o catálogo muda de língua: o que ninguém mexeu passa todo para a nova; no resto, só o título que ainda era o da ocasião. */
+function naNovaLingua(antigo: PrecarioCatalogo, cat: PrecarioCatalogo, mes: number, e: Estado): Estado {
+  if (!temTrabalho(antigo, mes, e)) return base(cat, mes, e.ocasiao);
+  const ids = new Set(cat.categorias.flatMap((x) => x.artigos.map((a) => a.id)));
+  const novo = e.titulo === nomeDaOcasiao(antigo, e.ocasiao) ? nomeDaOcasiao(cat, e.ocasiao) : undefined;
+  // um artigo de uma região que a língua nova não vê sai
+  return { ...e, titulo: novo ?? e.titulo, linhas: e.linhas.filter((l) => !l.artigo || ids.has(l.artigo)) };
+}
+
+/** O que fica neste browser: tudo menos as fotos e o logótipo (e a nota de que o título é o da ocasião, para seguir a língua). */
+const paraGuardar = (cat: PrecarioCatalogo, e: Estado): Estado & { tituloDaOcasiao?: boolean } => ({
   ...e,
+  tituloDaOcasiao: e.titulo === nomeDaOcasiao(cat, e.ocasiao) || undefined,
   logo: undefined,
   linhas: e.linhas.map(({ foto: _foto, ...resto }) => resto),
 });
@@ -376,6 +394,8 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
   const [iconesAbertos, setIconesAbertos] = useState(""); // a chave da linha cujas imagens estão à vista
   const contador = useRef(0);
 
+  const catalogo = useRef<PrecarioCatalogo | null>(null);
+
   // o catálogo na língua do site (muda quando a língua muda)
   // biome-ignore lint/correctness/useExhaustiveDependencies: o catálogo pede-se de novo quando a língua muda
   useEffect(() => {
@@ -392,14 +412,11 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
         } catch {
           /* sem armazenamento ou rascunho estragado */
         }
-        setE((antes) => {
-          if (!antes) {
-            const inicial = estadoInicial(c, mes, guardado);
-            return inicial;
-          }
-          const ids = new Set(c.categorias.flatMap((x) => x.artigos.map((a) => a.id)));
-          return { ...antes, linhas: antes.linhas.filter((l) => !l.artigo || ids.has(l.artigo)) }; // um artigo de uma região que a língua nova não vê sai
-        });
+        const antigo = catalogo.current;
+        catalogo.current = c;
+        setE((antes) =>
+          antes && antigo ? naNovaLingua(antigo, c, mes, antes) : estadoInicial(c, mes, guardado),
+        );
       })
       .catch((x: unknown) => ativo && setErroDoCatalogo(textoDoErro(x, t)));
     return () => {
@@ -423,7 +440,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
         const aberto = estadoDePartilha(cat, meu, r.precario, lingua);
         if (aberto) {
           anterior.guardar(
-            temTrabalho(cat, mes, meu) ? paraGuardar(meu) : null,
+            temTrabalho(cat, mes, meu) ? paraGuardar(cat, meu) : null,
             assinatura(meu),
             assinatura(aberto),
           );
@@ -455,9 +472,9 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
 
   // o rascunho: só neste browser
   useEffect(() => {
-    if (!e) return;
+    if (!e || !catalogo.current) return;
     try {
-      localStorage.setItem(CHAVE, JSON.stringify(paraGuardar(e)));
+      localStorage.setItem(CHAVE, JSON.stringify(paraGuardar(catalogo.current, e)));
     } catch {
       /* sem armazenamento */
     }
@@ -686,9 +703,11 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
               <span className="so-leitores">{t("web_precario_ocasiao")}</span>
               <select
                 data-testid="precario-ocasiao"
-                value={e.ocasiao}
+                value={nomeDaOcasiao(cat, e.ocasiao) === undefined ? "" : e.ocasiao}
                 onChange={(ev) => ocasiaoAtual(ev.target.value)}
               >
+                {/* uma ligação partilhada não diz a ocasião: não se mostra uma errada */}
+                {nomeDaOcasiao(cat, e.ocasiao) === undefined && <option value="">—</option>}
                 {cat.ocasioes.map((o) => (
                   <option key={o.id} value={o.id}>
                     {o.id === cat.sugerida ? `★ ${o.nome}` : o.nome}

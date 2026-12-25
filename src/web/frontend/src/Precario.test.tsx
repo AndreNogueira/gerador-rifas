@@ -2,7 +2,7 @@ import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/re
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
-import type { PedidoEtiquetas, PedidoPrecario } from "./api";
+import type { PedidoEtiquetas, PedidoPrecario, PrecarioCatalogo } from "./api";
 import { ProvedorI18n } from "./i18n";
 import { estadoInicial, paisDoBrowser, pedidoDoEstado, precoInvalido, trocarOcasiao } from "./Precario";
 import { ServidorFalso } from "./servidor-falso";
@@ -480,6 +480,66 @@ describe("as cores e o logótipo", () => {
       "",
       "#ffffff",
     ]);
+  });
+});
+
+/** Em inglês o catálogo falso traz outros nomes. */
+function catalogoTraduzido(mudar: (c: PrecarioCatalogo) => void) {
+  const original = globalThis.fetch;
+  vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+    const r = await original(url, init);
+    if (!url.startsWith("/api/precario/catalogo") || document.documentElement.lang !== "en") return r;
+    const c = (await r.json()) as PrecarioCatalogo;
+    mudar(c);
+    return new Response(JSON.stringify(c), { headers: { "Content-Type": "application/json" } });
+  });
+}
+
+describe("a ocasião e o título", () => {
+  const emIngles = () =>
+    catalogoTraduzido((c) => {
+      (c.ocasioes[0] as PrecarioCatalogo["ocasioes"][number]).nome = "Village fete";
+    });
+  const titulo = () => screen.getByTestId("precario-titulo");
+
+  it("uma ligação aberta não diz a ocasião: o seletor não mostra uma errada", async () => {
+    servidor.partilhaEditor = true;
+    servidor.partilhados.set("outro1", {
+      linhas: [{ artigo: "bolo", nome: "", preco: "3", categoria: "", emoji: "", combo: [] }],
+      titulo: "De outra pessoa",
+      desenho: "natal",
+      moeda: { codigo: "EUR" },
+    });
+    abrir("/precario?p=outro1");
+    await waitFor(() => expect(titulo()).toHaveValue("De outra pessoa"));
+    expect(screen.getByTestId("precario-ocasiao")).toHaveValue("");
+    await userEvent.selectOptions(screen.getByTestId("precario-ocasiao"), "natal");
+    expect(screen.getByTestId("precario-ocasiao")).toHaveValue("natal");
+  });
+
+  it("sem mexer, o título segue a língua e «Recomeçar» não pergunta", async () => {
+    abrir();
+    await screen.findByTestId("precario-preco-agua");
+    emIngles();
+    await userEvent.selectOptions(screen.getByTestId("lingua"), "en");
+    await waitFor(() => expect(titulo()).toHaveValue("Village fete"));
+    await userEvent.click(screen.getByTestId("precario-recomecar"));
+    expect(screen.queryByTestId("dialogo-texto")).toBeNull();
+  });
+
+  it("com um preço posto o título ainda segue a língua, mesmo noutra visita; um título escrito fica", async () => {
+    abrir();
+    await userEvent.type(await screen.findByTestId("precario-preco-agua"), "2");
+    cleanup();
+    emIngles();
+    abrir("/en/precario");
+    await waitFor(() => expect(titulo()).toHaveValue("Village fete"));
+    await userEvent.clear(titulo());
+    await userEvent.type(titulo(), "Mine");
+    await userEvent.selectOptions(screen.getByTestId("lingua"), "pt");
+    await screen.findByText("Gerador de preçários para festas");
+    expect(titulo()).toHaveValue("Mine");
+    expect(screen.getByTestId("precario-preco-agua")).toHaveValue("2");
   });
 });
 
