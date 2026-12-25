@@ -62,12 +62,12 @@ describe("página do sorteio (M7)", () => {
     await userEvent.type(await screen.findByTestId("sorteio-semente"), "abc");
     await userEvent.clear(t("sorteio-de"));
     await userEvent.click(t("sorteio-sortear"));
-    expect(t("sorteio-erro")).toHaveTextContent("intervalo de números válido");
+    expect(t("sorteio-erro")).toHaveTextContent("Escolha um intervalo");
     expect(screen.queryByTestId("sorteio-resultado")).toBeNull();
     await userEvent.click(t("sorteio-modo-premios"));
     await userEvent.type(t("sorteio-premio-0-semente"), "abc");
     await userEvent.click(t("sorteio-sortear"));
-    expect(t("sorteio-erro")).toHaveTextContent("intervalo de números válido");
+    expect(t("sorteio-erro")).toHaveTextContent("Escolha um intervalo");
     expect(screen.queryByTestId("sorteio-resultado")).toBeNull();
   });
 
