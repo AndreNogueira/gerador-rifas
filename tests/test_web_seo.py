@@ -168,9 +168,9 @@ def test_sitemap_so_tem_as_paginas_publicas(publico):
     assert r.status_code == 200 and r.headers["content-type"].startswith("application/xml")
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls = [e.text for e in ElementTree.fromstring(r.text).findall("s:url/s:loc", ns)]
-    paginas = ["/", "/criar", "/tutorial", "/video", "/sobre", "/api-publica", "/sorteio", "/editor", "/modelos-de-rifa", "/calculadora-de-rifa", "/calendario-de-atividades", "/cartaz", "/cartela-de-rifa", "/como-fazer", "/rifas-para-escolas", "/rifas-para-associacoes", "/rifas-para-clubes", "/rifas-para-bombeiros", "/rifas-para-festas", "/rifas-para-igrejas", "/precario", "/como-fazer-o-precario-de-uma-festa", "/como-numerar-bilhetes-de-rifa", "/sorteio-de-rifa-verificavel", "/quantos-bilhetes-de-rifa-fazer", "/exemplo-de-rifa-resolvido", "/rifa-ou-outra-forma-de-angariar-fundos", "/glossario-de-rifas", "/perguntas-frequentes", "/termos", "/privacidade", "/contacto", "/changelog"]
+    paginas = ["/", "/criar", "/tutorial", "/video", "/sobre", "/api-publica", "/sorteio", "/editor", "/modelos-de-rifa", "/calculadora-de-rifa", "/calendario-de-atividades", "/cartaz", "/cartela-de-rifa", "/como-fazer", "/rifas-para-escolas", "/rifas-para-associacoes", "/rifas-para-clubes", "/rifas-para-bombeiros", "/rifas-para-festas", "/rifas-para-igrejas", "/precario", "/como-fazer-o-precario-de-uma-festa", "/como-numerar-bilhetes-de-rifa", "/sorteio-de-rifa-verificavel", "/quantos-bilhetes-de-rifa-fazer", "/exemplo-de-rifa-resolvido", "/rifa-ou-outra-forma-de-angariar-fundos", "/rifas-para-graficas", "/glossario-de-rifas", "/perguntas-frequentes", "/termos", "/privacidade", "/contacto", "/changelog"]
     assert urls[::len(i18n.LINGUAS)] == [f"{URL}{c}" for c in paginas]                    # por pagina: primeiro o portugues (sem prefixo), depois as outras com prefixo (ver test_web_seo_linguas.py)
-    assert len(urls) == 33 * len(i18n.LINGUAS) and len(set(urls)) == len(urls)  # issue #371: +1, /cartela-de-rifa; issue #242: +1, /api-publica; #313: +1, /modelos-de-rifa
+    assert len(urls) == 34 * len(i18n.LINGUAS) and len(set(urls)) == len(urls)  # issue #356: +1, /rifas-para-graficas; issue #371: +1, /cartela-de-rifa; issue #242: +1, /api-publica; #313: +1, /modelos-de-rifa
 
 
 def test_sitemap_tem_lastmod_da_versao_atual(publico):
@@ -210,7 +210,7 @@ def test_llms_txt(publico):
         assert f"{URL}{caminho}" in r.text
     for caminho in ("/criar)", "/cartaz", "/modelos-de-rifa", "/perguntas-frequentes", "/glossario-de-rifas"):          # issue #283
         assert f"{URL}{caminho}" in r.text
-    for nome in ("numerar", "sorteio", "quantos", "precario", "comparacao"):
+    for nome in ("numerar", "sorteio", "quantos", "precario", "comparacao", "graficas"):
         assert f"{URL}{guias.CAMINHOS[nome]}" in r.text
     assert f"{len(i18n.LINGUAS)} languages" in r.text and f"{len(galeria.DESENHOS)} printable" in r.text
 
@@ -237,7 +237,7 @@ def test_os_textos_que_dizem_quantos_desenhos_ha_dizem_os_que_ha():
 def test_a_frase_dos_alunos_so_esta_no_guia_das_escolas():
     escolas = guias.guia("escolas", "pt")["fim"]
     assert "alunos" in escolas
-    for nome in ("numerar", "quantos", "sorteio", "precario", "comparacao"):
+    for nome in ("numerar", "quantos", "sorteio", "precario", "comparacao", "graficas"):
         for lg in i18n.LINGUAS:
             assert guias.guia(nome, lg)["fim"] != guias.guia("escolas", lg)["fim"], (nome, lg)
         assert guias.guia(nome, "pt")["fim"] == "O serviço é gratuito, sem registo, e não guarda os seus ficheiros. Pode começar agora mesmo."
@@ -473,7 +473,7 @@ def test_a_organizacao_tem_sameas_e_so_tem_founder_e_contactpoint_configurados(p
 
 def test_a_api_dos_guias_devolve_titulo_e_resumo_na_lingua(cliente):
     pt = cliente.get("/api/guias", headers={"X-Lingua": "pt"}).json()["guias"]
-    assert [g["nome"] for g in pt] == ["escolas", "associacoes", "clubes", "bombeiros", "festas", "igrejas", "numerar", "sorteio", "quantos", "precario", "exemplo", "comparacao"] and pt[0]["caminho"] == "/rifas-para-escolas"
+    assert [g["nome"] for g in pt] == ["escolas", "associacoes", "clubes", "bombeiros", "festas", "igrejas", "numerar", "sorteio", "quantos", "precario", "exemplo", "comparacao", "graficas"] and pt[0]["caminho"] == "/rifas-para-escolas"
     assert pt[0]["titulo"] == "Como fazer uma rifa para a escola" and pt[0]["resumo"].endswith(".") and len(pt[0]["resumo"]) <= 175
     assert cliente.get("/api/guias", headers={"X-Lingua": "en"}).json()["guias"][0]["titulo"] == "How to run a raffle for your school"
 
@@ -672,8 +672,8 @@ def test_cada_ferramenta_recebe_pelo_menos_tres_ligacoes_no_html_servido():
     for lg in ("pt", "en"):
         corpos = {c: p.corpo(lg) for c, p in seo.ROTAS.items()}
         for caminho, _ in guias.ligacoes.FERRAMENTAS.values():
-            if "#" in caminho:
-                continue                                                  # as duas perguntas da FAQ (#305) nao sao ferramentas
+            if "#" in caminho or caminho == "/contacto":
+                continue                                                  # as duas perguntas da FAQ (#305) e o contacto (#356) nao sao ferramentas
             destino = f'<a href="{seo.caminho_na_lingua(caminho, lg)}">'
             ligam = [c for c, h in corpos.items() if c != caminho and destino in h]
             assert len(ligam) >= 3, (lg, caminho, ligam)

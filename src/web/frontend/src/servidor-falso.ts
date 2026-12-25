@@ -565,6 +565,9 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_lp_galeria_cta: "Escolher um desenho",
     web_lp_caso_escolas: "Para a visita de estudo, o material da sala ou a festa de Natal.",
     web_lp_caso_associacoes: "Para pagar as atividades do ano sem depender só das quotas.",
+    web_graficas_t: "Para gráficas",
+    web_graficas_b:
+      "O cliente traz os bilhetes já numerados num PDF. Veja o que confirmar antes de imprimir, como fazer os blocos e como preparar as rifas por ele.",
     web_lp_casos_titulo: "Para cada tipo de angariação",
     web_lp_casos_subtitulo: "Guias próprios, com os passos e os cuidados de cada caso.",
     web_lp_ver_guia: "Ver guia",

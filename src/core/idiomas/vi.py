@@ -798,6 +798,8 @@ T = {
     "web_lp_caso_bombeiros": "Cho xe, vòi chữa cháy hoặc đồ bảo hộ.",
     "web_lp_caso_festas": "Cho lễ hội do hàng xóm cùng nhau tổ chức.",
     "web_lp_caso_igrejas": "Để gây quỹ với sổ sách rõ ràng và buổi quay số ai cũng kiểm tra được.",
+    "web_graficas_t": "Dành cho nhà in",
+    "web_graficas_b": "Khách mang đến vé đã đánh số sẵn trong PDF. Xem cần xác nhận gì trước khi in, cách đóng cuốn và cách chuẩn bị vé giúp khách.",
     "err_guardado_nome": "Tên mục đã lưu không được để trống hoặc vượt quá {max} ký tự.",
     "err_guardado_limite": "Bạn đã có {max} mục đã lưu. Hãy xóa một mục trước khi tạo mục mới.",
     "err_guardado_codigo_invalido": "Mã này không tồn tại hoặc đã hết hạn. Hãy lấy mã mới trên thiết bị nơi bạn đã lưu.",

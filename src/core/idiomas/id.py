@@ -798,6 +798,8 @@ T = {
     "web_lp_caso_bombeiros": "Untuk kendaraan, selang, atau alat pelindung.",
     "web_lp_caso_festas": "Untuk pesta yang diadakan warga bersama-sama.",
     "web_lp_caso_igrejas": "Untuk menggalang dana dengan pembukuan jelas dan undian yang bisa diperiksa siapa saja.",
+    "web_graficas_t": "Untuk percetakan",
+    "web_graficas_b": "Pelanggan membawa tiket yang sudah bernomor dalam PDF. Lihat apa yang perlu dipastikan sebelum mencetak, cara membuat buku kupon, dan cara menyiapkan tiketnya untuk pelanggan.",
     "err_guardado_nome": "Nama simpanan tidak boleh kosong atau lebih dari {max} karakter.",
     "err_guardado_limite": "Anda sudah memiliki {max} simpanan. Hapus salah satu sebelum membuat yang baru.",
     "err_guardado_codigo_invalido": "Kode ini tidak ada atau sudah kedaluwarsa. Minta kode baru di perangkat tempat Anda menyimpan.",

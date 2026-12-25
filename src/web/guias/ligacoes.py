@@ -23,6 +23,7 @@ FERRAMENTAS = {
     "calendario": ("/calendario-de-atividades", "web_calendario_titulo"),
     "precario": ("/precario", "web_precario_titulo"),
     "api": ("/api-publica", ""),
+    "contacto": ("/contacto", "web_contacto"),
     # as duas perguntas sobre o Canva e o Word (#305): o nome e a propria pergunta, o destino a sua ancora
     "canva": ("/perguntas-frequentes#numerar-canva", ""),
     "word": ("/perguntas-frequentes#numerar-word", ""),
@@ -44,6 +45,7 @@ PASSOS: dict[str, dict[int, list[str]]] = {
     "precario": {2: ["precario"], 5: ["cartaz"]},
     "exemplo": {1: ["calculadora"], 5: ["sorteio"]},
     "comparacao": {2: ["calculadora"], 4: ["sorteio"]},
+    "graficas": {4: ["editor"], 5: ["api", "contacto"]},     # os marcadores ja estao no texto
 }
 
 # como cada lingua se refere a ferramenta no meio de uma frase, quando nao e o nome tal e qual (declinacoes)

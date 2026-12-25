@@ -31,7 +31,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("O que é o código QR que aparece no bilhete? Prova que foi pago?",
          "O QR, quando ativado, só confirma que aquele número saiu mesmo deste gerador — a origem do bilhete —, não que foi pago; isso continua a ser o talão e o controlo de vendas. Cada pedido com QR tem um limite próprio de números (hoje {max_qr})."),
         ("O sorteio é mesmo verificável? Como funciona?",
-         "É: o resultado depende só do intervalo de números, de quantos se sorteiam e de um código público do sorteio que a organização não controla (por exemplo, a aleatoriedade pública do drand). Com esses três dados, qualquer pessoa repete o cálculo no browser e confirma o mesmo resultado."),
+         "É: o resultado depende só do intervalo de números, de quantos se sorteiam e de um código público do sorteio que a organização não controla (por exemplo, o do drand, uma fonte pública de números ao acaso). Com esses três dados, qualquer pessoa repete o cálculo no browser e confirma o mesmo resultado."),
         ("Funciona bem no telemóvel? Posso instalar como aplicação?",
          "Sim: o site adapta-se a telemóvel e tablet, e pode instalar-se como aplicação (PWA) direto do browser, com ícone próprio e sem passar pela loja de aplicações."),
         ("Em quantas línguas está disponível?",
@@ -61,7 +61,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("What's the QR code on the ticket? Does it prove it was paid for?",
          "The QR, when enabled, only confirms the number really came from this generator — the ticket's origin —, not that it was paid for; that's still the stub's and the sales sheet's job. Each request with a QR code has its own number limit (today {max_qr})."),
         ("Is the draw really verifiable? How does it work?",
-         "Yes: the result depends only on the number range, how many are drawn and a public draw code the organiser doesn't control (for example, drand's public randomness). With those three inputs, anyone can repeat the calculation in their browser and get the same result."),
+         "Yes: the result depends only on the number range, how many are drawn and a public draw code the organiser doesn't control (for example, the one from drand, a public source of random numbers). With those three inputs, anyone can repeat the calculation in their browser and get the same result."),
         ("Does it work well on mobile? Can I install it as an app?",
          "Yes: the site adapts to phones and tablets, and can be installed as an app (PWA) straight from the browser, with its own icon and no app store needed."),
         ("How many languages is it available in?",
@@ -91,7 +91,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("¿Qué es el código QR del boleto? ¿Prueba que se pagó?",
          "El QR, cuando está activado, solo confirma que ese número salió realmente de este generador — el origen del boleto —, no que se pagó; eso sigue siendo cosa del talón y del control de ventas. Cada pedido con QR tiene su propio límite de números (hoy {max_qr})."),
         ("¿El sorteo es realmente verificable? ¿Cómo funciona?",
-         "Sí: el resultado depende solo del intervalo de números, de cuántos se sortean y de un código público del sorteo que la organización no controla (por ejemplo, la aleatoriedad pública de drand). Con esos tres datos, cualquiera puede repetir el cálculo en su navegador y obtener el mismo resultado."),
+         "Sí: el resultado depende solo del intervalo de números, de cuántos se sortean y de un código público del sorteo que la organización no controla (por ejemplo, el de drand, una fuente pública de números al azar). Con esos tres datos, cualquiera puede repetir el cálculo en su navegador y obtener el mismo resultado."),
         ("¿Funciona bien en el móvil? ¿Puedo instalarlo como app?",
          "Sí: el sitio se adapta a móviles y tablets, y puede instalarse como app (PWA) directamente desde el navegador, con su propio icono y sin pasar por ninguna tienda de aplicaciones."),
         ("¿En cuántos idiomas está disponible?",
@@ -121,7 +121,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Qu'est-ce que le QR code sur le billet ? Prouve-t-il qu'il a été payé ?",
          "Le QR, quand il est activé, confirme seulement que ce numéro vient bien de ce générateur — l'origine du billet —, pas qu'il a été payé ; cela reste le rôle du talon et du suivi des ventes. Chaque demande avec QR a sa propre limite de numéros (aujourd'hui {max_qr})."),
         ("Le tirage est-il vraiment vérifiable ? Comment ça marche ?",
-         "Oui : le résultat ne dépend que de la plage de numéros, du nombre de tirés et d'un code public du tirage que l'organisateur ne contrôle pas (par exemple l'aléa public de drand). Avec ces trois données, n'importe qui peut refaire le calcul dans son navigateur et retrouver le même résultat."),
+         "Oui : le résultat ne dépend que de la plage de numéros, du nombre de tirés et d'un code public du tirage que l'organisateur ne contrôle pas (par exemple celui de drand, une source publique de nombres aléatoires). Avec ces trois données, n'importe qui peut refaire le calcul dans son navigateur et retrouver le même résultat."),
         ("Est-ce que ça marche bien sur mobile ? Puis-je l'installer comme application ?",
          "Oui : le site s'adapte aux téléphones et tablettes, et peut s'installer comme application (PWA) directement depuis le navigateur, avec sa propre icône et sans passer par un magasin d'applications."),
         ("En combien de langues est-il disponible ?",
@@ -151,7 +151,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Was ist der QR-Code auf dem Los? Beweist er, dass bezahlt wurde?",
          "Der QR-Code bestätigt, wenn aktiviert, nur, dass diese Nummer wirklich von diesem Generator stammt — die Herkunft des Loses —, nicht, dass bezahlt wurde; das bleibt Aufgabe des Abschnitts und der Verkaufskontrolle. Jeder Auftrag mit QR hat ein eigenes Nummernlimit (heute {max_qr})."),
         ("Ist die Ziehung wirklich nachprüfbar? Wie funktioniert das?",
-         "Ja: Das Ergebnis hängt nur vom Nummernbereich, der Anzahl der Gezogenen und einem öffentlichen Ziehungscode ab, den der Veranstalter nicht kontrolliert (zum Beispiel die öffentliche Zufälligkeit von drand). Mit diesen drei Angaben kann jeder die Berechnung im Browser wiederholen und dasselbe Ergebnis erhalten."),
+         "Ja: Das Ergebnis hängt nur vom Nummernbereich, der Anzahl der Gezogenen und einem öffentlichen Ziehungscode ab, den der Veranstalter nicht kontrolliert (zum Beispiel dem von drand, einer öffentlichen Quelle für Zufallszahlen). Mit diesen drei Angaben kann jeder die Berechnung im Browser wiederholen und dasselbe Ergebnis erhalten."),
         ("Funktioniert es gut auf dem Smartphone? Kann ich es als App installieren?",
          "Ja: Die Seite passt sich an Smartphone und Tablet an und kann direkt aus dem Browser als App (PWA) installiert werden, mit eigenem Symbol und ohne App Store."),
         ("In wie vielen Sprachen ist es verfügbar?",
@@ -181,7 +181,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Cos'è il codice QR sul biglietto? Dimostra che è stato pagato?",
          "Il QR, quando attivo, confirma solo che quel numero viene davvero da questo generatore — l'origine del biglietto —, non che è stato pagato; questo resta compito della matrice e del controllo vendite. Ogni richiesta con QR ha un proprio limite di numeri (oggi {max_qr})."),
         ("L'estrazione è davvero verificabile? Come funziona?",
-         "Sì: il risultato dipende solo dall'intervallo di numeri, da quanti se ne estraggono e da un codice pubblico dell'estrazione che l'organizzatore non controlla (per esempio la casualità pubblica di drand). Con questi tre dati, chiunque può ripetere il calcolo nel browser e ottenere lo stesso risultato."),
+         "Sì: il risultato dipende solo dall'intervallo di numeri, da quanti se ne estraggono e da un codice pubblico dell'estrazione che l'organizzatore non controlla (per esempio quello di drand, una fonte pubblica di numeri casuali). Con questi tre dati, chiunque può ripetere il calcolo nel browser e ottenere lo stesso risultato."),
         ("Funziona bene su cellulare? Posso installarlo come app?",
          "Sì: il sito si adatta a cellulare e tablet, e si può installare come app (PWA) direttamente dal browser, con icona propria e senza passare da nessun negozio di app."),
         ("In quante lingue è disponibile?",
@@ -211,7 +211,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Wat is de QR-code op het lot? Bewijst die dat het betaald is?",
          "De QR-code bevestigt, indien ingeschakeld, alleen dat dat nummer echt van deze generator komt — de herkomst van het lot —, niet dat het betaald is; dat blijft de taak van de controlestrook en de verkooplijst. Elke aanvraag met QR heeft een eigen nummerlimiet (vandaag {max_qr})."),
         ("Is de trekking echt controleerbaar? Hoe werkt dat?",
-         "Ja: het resultaat hangt alleen af van het nummerbereik, hoeveel er getrokken worden en een openbare trekkingscode die de organisator niet beheerst (bijvoorbeeld de openbare willekeur van drand). Met die drie gegevens kan iedereen de berekening in de browser herhalen en hetzelfde resultaat krijgen."),
+         "Ja: het resultaat hangt alleen af van het nummerbereik, hoeveel er getrokken worden en een openbare trekkingscode die de organisator niet beheerst (bijvoorbeeld die van drand, een openbare bron van willekeurige getallen). Met die drie gegevens kan iedereen de berekening in de browser herhalen en hetzelfde resultaat krijgen."),
         ("Werkt het goed op mobiel? Kan ik het als app installeren?",
          "Ja: de site past zich aan telefoon en tablet aan, en kan rechtstreeks vanuit de browser als app (PWA) geïnstalleerd worden, met eigen icoon en zonder appwinkel."),
         ("In hoeveel talen is het beschikbaar?",
@@ -241,7 +241,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Czym jest kod QR na losie? Potwierdza, że zapłacono?",
          "Kod QR, gdy jest włączony, potwierdza tylko, że ten numer naprawdę pochodzi z tego generatora — pochodzenie losu —, a nie że zapłacono; to wciąż rola odcinka i kontroli sprzedaży. Każde żądanie z QR ma własny limit numerów (dziś {max_qr})."),
         ("Czy losowanie jest naprawdę weryfikowalne? Jak to działa?",
-         "Tak: wynik zależy tylko od zakresu numerów, ilu się losuje i publicznego kodu losowania, którego organizator nie kontroluje (na przykład publicznej losowości drand). Mając te trzy dane, każdy może powtórzyć obliczenie w przeglądarce i uzyskać ten sam wynik."),
+         "Tak: wynik zależy tylko od zakresu numerów, ilu się losuje i publicznego kodu losowania, którego organizator nie kontroluje (na przykład kodu z drand, publicznego źródła liczb losowych). Mając te trzy dane, każdy może powtórzyć obliczenie w przeglądarce i uzyskać ten sam wynik."),
         ("Czy działa dobrze na telefonie? Mogę zainstalować jako aplikację?",
          "Tak: strona dopasowuje się do telefonu i tabletu, a można ją zainstalować jako aplikację (PWA) prosto z przeglądarki, z własną ikoną i bez sklepu z aplikacjami."),
         ("W ilu językach jest dostępna?",
@@ -271,7 +271,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Vad är QR-koden på lotten? Bevisar den att den är betald?",
          "QR-koden bekräftar, när den är aktiverad, bara att numret verkligen kommer från denna generator — lottens ursprung —, inte att den är betald; det är fortfarande talongens och försäljningslistans uppgift. Varje begäran med QR har en egen nummergräns (idag {max_qr})."),
         ("Är dragningen verkligen kontrollerbar? Hur funkar det?",
-         "Ja: resultatet beror bara på nummerintervallet, hur många som dras och en offentlig dragningskod som arrangören inte kontrollerar (till exempel drands offentliga slump). Med dessa tre uppgifter kan vem som helst upprepa beräkningen i webbläsaren och få samma resultat."),
+         "Ja: resultatet beror bara på nummerintervallet, hur många som dras och en offentlig dragningskod som arrangören inte kontrollerar (till exempel den från drand, en offentlig källa för slumptal). Med dessa tre uppgifter kan vem som helst upprepa beräkningen i webbläsaren och få samma resultat."),
         ("Funkar det bra på mobilen? Kan jag installera den som app?",
          "Ja: sidan anpassar sig till mobil och surfplatta, och kan installeras som app (PWA) direkt från webbläsaren, med egen ikon och utan app-butik."),
         ("På hur många språk finns den?",
@@ -301,7 +301,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Co je QR kód na losu? Dokazuje, že byl zaplacen?",
          "QR kód, pokud je zapnutý, jen potvrzuje, že číslo skutečně pochází z tohoto generátoru — původ losu —, ne že byl zaplacen; to zůstává úlohou útržku a kontrolního listu prodeje. Každý požadavek s QR má vlastní limit čísel (dnes {max_qr})."),
         ("Je losování opravdu ověřitelné? Jak to funguje?",
-         "Ano: výsledek závisí jen na rozsahu čísel, na tom, kolik se jich losuje, a na veřejném kódu losování, který organizátor nekontroluje (například veřejná náhoda drand). S těmito třemi údaji může kdokoli zopakovat výpočet v prohlížeči a dostat stejný výsledek."),
+         "Ano: výsledek závisí jen na rozsahu čísel, na tom, kolik se jich losuje, a na veřejném kódu losování, který organizátor nekontroluje (například kódu z drand, veřejného zdroje náhodných čísel). S těmito třemi údaji může kdokoli zopakovat výpočet v prohlížeči a dostat stejný výsledek."),
         ("Funguje dobře na mobilu? Můžu ji nainstalovat jako aplikaci?",
          "Ano: stránka se přizpůsobuje mobilu a tabletu a lze ji nainstalovat jako aplikaci (PWA) přímo z prohlížeče, s vlastní ikonou a bez obchodu s aplikacemi."),
         ("V kolika jazycích je dostupná?",
@@ -331,7 +331,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Ce este codul QR de pe bilet? Dovedește că a fost plătit?",
          "Codul QR, când e activat, confirmă doar că acel număr vine cu adevărat din acest generator — originea biletului —, nu că a fost plătit; asta rămâne rolul cotorului și al controlului vânzărilor. Fiecare cerere cu QR are propria limită de numere (astăzi {max_qr})."),
         ("Tragerea este chiar verificabilă? Cum funcționează?",
-         "Da: rezultatul depinde doar de intervalul de numere, de câte se trag și de un cod public al tragerii pe care organizatorul nu îl controlează (de exemplu aleatoriul public drand). Cu aceste trei date, oricine poate repeta calculul în browser și obține același rezultat."),
+         "Da: rezultatul depinde doar de intervalul de numere, de câte se trag și de un cod public al tragerii pe care organizatorul nu îl controlează (de exemplu cel de la drand, o sursă publică de numere aleatorii). Cu aceste trei date, oricine poate repeta calculul în browser și obține același rezultat."),
         ("Funcționează bine pe mobil? Îl pot instala ca aplicație?",
          "Da: site-ul se adaptează la telefon și tabletă și se poate instala ca aplicație (PWA) direct din browser, cu propria iconiță și fără magazin de aplicații."),
         ("În câte limbi este disponibil?",
@@ -361,7 +361,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Τι είναι ο κωδικός QR στο λαχνό; Αποδεικνύει ότι πληρώθηκε;",
          "Ο QR, όταν είναι ενεργός, επιβεβαιώνει μόνο ότι αυτός ο αριθμός προέρχεται πράγματι από αυτή τη γεννήτρια — την προέλευση του λαχνού —, όχι ότι πληρώθηκε· αυτό παραμένει δουλειά του στελέχους και του ελέγχου πωλήσεων. Κάθε αίτημα με QR έχει δικό του όριο αριθμών (σήμερα {max_qr})."),
         ("Η κλήρωση είναι πραγματικά επαληθεύσιμη; Πώς λειτουργεί;",
-         "Ναι: το αποτέλεσμα εξαρτάται μόνο από το εύρος αριθμών, από πόσοι κληρώνονται και από έναν δημόσιο κωδικό κλήρωσης που ο διοργανωτής δεν ελέγχει (π.χ. η δημόσια τυχαιότητα του drand). Με αυτά τα τρία δεδομένα, οποιοσδήποτε μπορεί να επαναλάβει τον υπολογισμό στο πρόγραμμα περιήγησης και να πάρει το ίδιο αποτέλεσμα."),
+         "Ναι: το αποτέλεσμα εξαρτάται μόνο από το εύρος αριθμών, από πόσοι κληρώνονται και από έναν δημόσιο κωδικό κλήρωσης που ο διοργανωτής δεν ελέγχει (π.χ. αυτόν του drand, μιας δημόσιας πηγής τυχαίων αριθμών). Με αυτά τα τρία δεδομένα, οποιοσδήποτε μπορεί να επαναλάβει τον υπολογισμό στο πρόγραμμα περιήγησης και να πάρει το ίδιο αποτέλεσμα."),
         ("Δουλεύει καλά στο κινητό; Μπορώ να την εγκαταστήσω ως εφαρμογή;",
          "Ναι: ο ιστότοπος προσαρμόζεται σε κινητό και tablet, και μπορεί να εγκατασταθεί ως εφαρμογή (PWA) απευθείας από το πρόγραμμα περιήγησης, με δικό της εικονίδιο και χωρίς κατάστημα εφαρμογών."),
         ("Σε πόσες γλώσσες είναι διαθέσιμη;",
@@ -391,7 +391,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Что такое QR-код на билете? Доказывает ли он оплату?",
          "QR-код, если включён, только подтверждает, что номер действительно создан этим генератором — происхождение билета —, а не что он оплачен; это остаётся задачей корешка и листа контроля продаж. Каждый запрос с QR имеет свой лимит номеров (сегодня {max_qr})."),
         ("Розыгрыш действительно проверяемый? Как это работает?",
-         "Да: результат зависит только от диапазона номеров, количества розыгрышей и публичного кода розыгрыша, который организатор не контролирует (например, публичная случайность drand). С этими тремя данными любой может повторить расчёт в браузере и получить тот же результат."),
+         "Да: результат зависит только от диапазона номеров, количества розыгрышей и публичного кода розыгрыша, который организатор не контролирует (например, кода от drand, публичного источника случайных чисел). С этими тремя данными любой может повторить расчёт в браузере и получить тот же результат."),
         ("Хорошо ли работает на мобильном? Можно установить как приложение?",
          "Да: сайт подстраивается под телефон и планшет, и его можно установить как приложение (PWA) прямо из браузера, со своей иконкой и без магазина приложений."),
         ("На скольких языках он доступен?",
@@ -421,7 +421,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("Biletteki QR kodu nedir? Ödendiğini mi kanıtlıyor?",
          "QR kodu, etkinse, sadece o numaranın gerçekten bu oluşturucudan geldiğini — biletin kaynağını — doğrular, ödendiğini değil; bu hâlâ koçanın ve satış kontrol listesinin işidir. QR'lı her isteğin kendi numara sınırı vardır (bugün {max_qr})."),
         ("Çekiliş gerçekten doğrulanabilir mi? Nasıl çalışır?",
-         "Evet: sonuç yalnızca numara aralığına, kaç tanenin çekildiğine ve düzenleyicinin kontrol etmediği herkese açık bir çekiliş koduna bağlıdır (örneğin drand'ın herkese açık rastgeleliği). Bu üç bilgiyle herkes hesaplamayı tarayıcısında tekrarlayıp aynı sonucu alabilir."),
+         "Evet: sonuç yalnızca numara aralığına, kaç tanenin çekildiğine ve düzenleyicinin kontrol etmediği herkese açık bir çekiliş koduna bağlıdır (örneğin herkese açık bir rastgele sayı kaynağı olan drand'ın kodu). Bu üç bilgiyle herkes hesaplamayı tarayıcısında tekrarlayıp aynı sonucu alabilir."),
         ("Mobilde iyi çalışıyor mu? Uygulama olarak kurabilir miyim?",
          "Evet: site telefon ve tablete uyum sağlar ve tarayıcıdan doğrudan uygulama (PWA) olarak kurulabilir, kendi simgesiyle ve uygulama mağazasına gerek kalmadan."),
         ("Kaç dilde mevcut?",
@@ -451,7 +451,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("券上的二维码是什么？能证明已付款吗？",
          "该二维码（启用时）只能确认该号码确实来自本生成器——即券的来源——并不能证明已付款；付款仍由存根和销售控制表负责。每个带二维码的请求都有自己的号码上限（目前为 {max_qr}）。"),
         ("开奖真的可以验证吗？原理是什么？",
-         "是的：结果只取决于号码区间、抽取数量，以及主办方无法控制的公开抽奖码（例如 drand 的公开随机数）。有了这三项数据，任何人都能在浏览器中重复计算并得到相同结果。"),
+         "是的：结果只取决于号码区间、抽取数量，以及主办方无法控制的公开抽奖码（例如公共随机数来源 drand 的代码）。有了这三项数据，任何人都能在浏览器中重复计算并得到相同结果。"),
         ("手机上好用吗？可以安装成应用吗？",
          "可以：网站能自适应手机和平板，还能直接从浏览器安装成应用（PWA），有自己的图标，无需应用商店。"),
         ("支持多少种语言？",
@@ -481,7 +481,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("くじ券のQRコードは何ですか？支払い済みの証明になりますか？",
          "QRコード（有効な場合）が確認するのは、その番号が本当にこのジェネレーターから発行されたものであること——くじ券の出所——だけで、支払い済みかどうかは証明しません。それは半券と売上管理表の役割です。QR付きの依頼には、それぞれ番号数の上限があります（現在は {max_qr}）。"),
         ("抽選は本当に検証できますか？どう機能しますか？",
-         "できます。結果は番号の範囲、何本抽選するか、そして主催者が操作できない抽選の公開コード（たとえばdrandの公開乱数）だけで決まります。この3つの情報があれば、誰でもブラウザで同じ計算をやり直し、同じ結果を確認できます。"),
+         "できます。結果は番号の範囲、何本抽選するか、そして主催者が操作できない抽選の公開コード（たとえば公開の乱数源であるdrandのコード）だけで決まります。この3つの情報があれば、誰でもブラウザで同じ計算をやり直し、同じ結果を確認できます。"),
         ("モバイルでも問題なく使えますか？アプリとしてインストールできますか？",
          "はい。サイトはスマートフォンやタブレットにも対応し、ブラウザから直接アプリ（PWA）としてインストールできます。独自のアイコンが付き、アプリストアも不要です。"),
         ("対応言語はいくつですか？",
@@ -511,7 +511,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("응모권의 QR코드는 무엇인가요? 결제했다는 증거인가요?",
          "QR코드는 활성화된 경우 그 번호가 실제로 이 생성기에서 나왔다는 것—응모권의 출처—만 확인해 줄 뿐, 결제 여부를 증명하지는 않습니다. 결제 확인은 여전히 부본과 판매 관리표의 역할입니다. QR이 있는 요청마다 자체 번호 한도가 있습니다(현재 {max_qr})."),
         ("추첨은 정말 검증 가능한가요? 어떻게 작동하나요?",
-         "네. 결과는 번호 범위, 추첨할 개수, 그리고 주최자가 조작할 수 없는 추첨 공개 코드(예: drand의 공개 난수)에만 좌우됩니다. 이 세 가지 정보만 있으면 누구나 브라우저에서 같은 계산을 다시 해 보고 같은 결과를 확인할 수 있습니다."),
+         "네. 결과는 번호 범위, 추첨할 개수, 그리고 주최자가 조작할 수 없는 추첨 공개 코드(예: 공개 난수 제공처인 drand의 코드)에만 좌우됩니다. 이 세 가지 정보만 있으면 누구나 브라우저에서 같은 계산을 다시 해 보고 같은 결과를 확인할 수 있습니다."),
         ("모바일에서도 잘 작동하나요? 앱으로 설치할 수 있나요?",
          "네. 사이트는 휴대폰과 태블릿에 맞춰지고, 브라우저에서 바로 앱(PWA)으로 설치할 수 있습니다. 자체 아이콘이 생기고 앱스토어도 필요 없습니다."),
         ("몇 개 언어로 제공되나요?",
@@ -541,7 +541,7 @@ DADOS: dict[str, list[tuple[str, str]]] = {
         ("टिकट पर QR कोड क्या है? क्या यह साबित करता है कि भुगतान हो गया?",
          "QR कोड, जब सक्रिय हो, सिर्फ़ यह पुष्टि करता है कि वह नंबर सच में इस जनरेटर से निकला है — टिकट का स्रोत —, न कि भुगतान हो गया; यह अभी भी पर्ची और बिक्री नियंत्रण सूची का काम है। QR वाले हर अनुरोध की अपनी नंबर सीमा होती है (आज {max_qr})।"),
         ("क्या ड्रॉ सच में जाँचा जा सकता है? यह कैसे काम करता है?",
-         "हाँ: नतीजा केवल नंबरों के दायरे, कितने निकाले जाते हैं, और आयोजक द्वारा नियंत्रित न किए जा सकने वाले ड्रॉ के एक सार्वजनिक कोड (जैसे drand की सार्वजनिक यादृच्छिकता) पर निर्भर करता है। इन तीन जानकारियों से कोई भी ब्राउज़र में वही हिसाब दोहराकर वही नतीजा पा सकता है।"),
+         "हाँ: नतीजा केवल नंबरों के दायरे, कितने निकाले जाते हैं, और आयोजक द्वारा नियंत्रित न किए जा सकने वाले ड्रॉ के एक सार्वजनिक कोड (जैसे drand का कोड, जो बेतरतीब संख्याओं का एक सार्वजनिक स्रोत है) पर निर्भर करता है। इन तीन जानकारियों से कोई भी ब्राउज़र में वही हिसाब दोहराकर वही नतीजा पा सकता है।"),
         ("क्या यह मोबाइल पर अच्छे से चलता है? क्या इसे ऐप की तरह इंस्टॉल कर सकते हैं?",
          "हाँ: साइट मोबाइल और टैबलेट के अनुसार ढल जाती है, और इसे ब्राउज़र से सीधे ऐप (PWA) की तरह इंस्टॉल किया जा सकता है, अपने आइकॉन के साथ और ऐप स्टोर की ज़रूरत के बिना।"),
         ("यह कितनी भाषाओं में उपलब्ध है?",
@@ -560,6 +560,14 @@ DADOS: dict[str, list[tuple[str, str]]] = {
 for _lg, _pares in _novas.DADOS.items():
     DADOS[_lg] = _pares
 DADOS["pt-br"] = _ptbr.derivar_tudo(DADOS["pt"])      # o portugues do Brasil deriva-se do de Portugal (core/ptbr.py)
+# ... menos a licença: no Brasil não se pede à prefeitura (issue #303; as fontes estão em `guias/pt_br.py`). Sem revisão jurídica.
+LICENCA_BR = ("No Brasil, as rifas são reguladas por lei federal (Lei 5.768/1971) e, em regra, dependem de autorização prévia. Segundo o Ministério da "
+              "Fazenda, o sorteio com venda de bilhetes só é permitido a entidades beneficentes. Este serviço não sabe qual é o seu caso: confira as "
+              "regras no site do ministério antes de vender. ")
+FONTE_LICENCA_BR = {"texto": "As rifas são permitidas no Brasil? (Ministério da Fazenda)",
+                    "para": "https://www.gov.br/fazenda/pt-br/composicao/orgaos/secretaria-de-premios-e-apostas/apostas-de-quota-fixa/tire-suas-duvidas/rifas/as-rifas-sao-permitidas-no"}
+_LICENCA = next(i for i, (_, r) in enumerate(DADOS["pt"]) if "{como_fazer}" in r)      # a pergunta da licença
+DADOS["pt-br"][_LICENCA] = (DADOS["pt-br"][_LICENCA][0], LICENCA_BR + DADOS["pt-br"][_LICENCA][1][DADOS["pt-br"][_LICENCA][1].index("Os guias passo a passo"):])
 
 N_PERGUNTAS = len(DADOS["pt"])
 # as perguntas a que se liga de fora (`/perguntas-frequentes#<id>`): {posicao: id}; o guia de numeracao liga a estas duas (#305)
@@ -603,7 +611,8 @@ def perguntas(lingua: str = "pt") -> list[dict]:
     valores = _valores(lingua)
     saida = [{"pergunta": p.format_map(valores), "resposta": r.format_map(valores), "id": ANCORAS.get(i, "")} for i, (p, r) in enumerate(pares)]
     if lingua == "pt":
-        licenca = next(i for i, (_, r) in enumerate(pares) if "{como_fazer}" in r)     # a pergunta da licença
-        saida[licenca]["resposta"] = saida[licenca]["resposta"].replace(_ANTES_DE, f" {LICENCA_PT}{_ANTES_DE}")
-        saida[licenca]["fonte"] = FONTE_LICENCA_PT
+        saida[_LICENCA]["resposta"] = saida[_LICENCA]["resposta"].replace(_ANTES_DE, f" {LICENCA_PT}{_ANTES_DE}")
+        saida[_LICENCA]["fonte"] = FONTE_LICENCA_PT
+    if lingua == "pt-br":
+        saida[_LICENCA]["fonte"] = FONTE_LICENCA_BR
     return saida

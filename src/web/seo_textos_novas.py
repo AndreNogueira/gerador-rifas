@@ -158,6 +158,12 @@ CHAVES: dict[str, dict[str, str]] = {
         "id": "Cara memilih antara undian, penjualan kue, crowdfunding, dan iuran tambahan: usaha, hasil, dan cara mempertanggungjawabkan tiap metode.",
         "vi": "Cách chọn giữa bốc thăm, bán bánh, gây quỹ cộng đồng và phí thêm: công sức, lợi nhuận và cách báo cáo của mỗi phương pháp.",
     },
+    "d_guia_graficas": {
+        "ca": "Rifes per a impremtes: què porta el client, què cal confirmar abans d'imprimir, marques de tall, talonaris i com preparar les butlletes.",
+        "uk": "Квитки лотереї для друкарень: що приносить клієнт, що уточнити перед друком, мітки для обрізання, блоки і підготовка квитків за клієнта.",
+        "id": "Tiket undian untuk percetakan: apa yang dibawa pelanggan, apa yang dipastikan sebelum mencetak, tanda potong, buku kupon, dan cara menyiapkannya.",
+        "vi": "Vé bốc thăm cho nhà in: khách mang gì đến, cần xác nhận gì trước khi in, dấu cắt, đóng cuốn và cách chuẩn bị vé có đánh số giúp khách.",
+    },
     "d_precario": {
         "ca": "Generador de llistes de preus per a festes: trieu articles d'un catàleg amb imatges, escriviu els preus en la vostra moneda i imprimiu. Gratuït.",
         "uk": "Генератор прайс-листів для свят: оберіть позиції з каталогу з картинками, впишіть ціни у своїй валюті й надрукуйте. Безкоштовно, без реєстрації.",

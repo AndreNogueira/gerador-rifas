@@ -798,6 +798,8 @@ T = {
     "web_lp_caso_bombeiros": "Per a un vehicle, mànegues o equips de protecció.",
     "web_lp_caso_festas": "Per a la festa que els veïns organitzen entre tots.",
     "web_lp_caso_igrejas": "Per recaptar amb comptes clars i un sorteig que tothom pot comprovar.",
+    "web_graficas_t": "Per a impremtes",
+    "web_graficas_b": "El client porta les butlletes ja numerades en un PDF. Mireu què cal confirmar abans d'imprimir, com fer els talonaris i com preparar les butlletes per ell.",
     "err_guardado_nome": "El nom del guardat no pot estar buit ni tenir més de {max} caràcters.",
     "err_guardado_limite": "Ja teniu {max} guardats. Suprimiu-ne un abans de crear-ne un altre.",
     "err_guardado_codigo_invalido": "Aquest codi no existeix o ha caducat. Demaneu un codi nou al dispositiu on vau desar.",

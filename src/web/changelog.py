@@ -64,7 +64,8 @@ def ficheiro(lingua: str) -> Path:
 @lru_cache(maxsize=32)
 def entradas(lingua: str = "pt") -> tuple[Entrada, ...]:
     if lingua == "pt-br":                                  # o portugues do Brasil deriva-se do original (core/ptbr.py): sem ficheiro proprio, sem resumo a escrever a cada versao
-        lidas = ler(ptbr.derivar(FICHEIRO.read_text(encoding="utf-8")))
+        # no Brasil a licença de uma rifa não se pede à prefeitura, que é como o glossário traduz «câmara municipal» (issue #303)
+        lidas = ler(ptbr.derivar(FICHEIRO.read_text(encoding="utf-8").replace("câmara municipal", "entidade que autoriza")))
         for e in lidas:                                    # o glossario nao mexe dentro de `[..](..)`: o rotulo das ligacoes deriva-se aqui
             e.resumo = [LIGACAO.sub(lambda m: f"[{ptbr.derivar(m[1])}]({m[2]})", i) for i in e.resumo]
         return tuple(lidas)

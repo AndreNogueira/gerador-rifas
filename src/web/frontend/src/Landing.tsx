@@ -200,6 +200,19 @@ export function Landing() {
           </ul>
         </section>
 
+        {/* as gráficas são um público principal, a par das associações e das escolas (issue #356) */}
+        <section className="landing-seccao" data-testid="landing-graficas">
+          <div className="landing-titulo-seccao">
+            <h2>{t("web_graficas_t")}</h2>
+            <p>{t("web_graficas_b")}</p>
+          </div>
+          <p className="guia-ligacoes">
+            <Ligacao para="/rifas-para-graficas" className="botao secundario">
+              {t("web_lp_ver_guia")}
+            </Ligacao>
+          </p>
+        </section>
+
         <section className="landing-seccao" data-testid="landing-ferramentas">
           <div className="landing-titulo-seccao">
             <h2>{t("web_lp_ferramentas_titulo")}</h2>
