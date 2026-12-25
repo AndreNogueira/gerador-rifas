@@ -34,7 +34,7 @@ describe("o calendário de atividades", () => {
     const p = ultimo();
     expect(p.dias.map((d) => d.semana)).toEqual([4, 5, 6]);
     expect(p.atividades).toHaveLength(1);
-    expect(document.title).toContain("Calendário de atividades");
+    await waitFor(() => expect(document.title).toContain("Calendário de atividades")); // vem de outro pedido (/api/titulos)
   });
 
   it("acrescentar uma atividade, escolher os dias e o local vai no pedido; duas no mesmo local avisam", async () => {

@@ -35,7 +35,7 @@ describe("o cartaz da festa", () => {
     const p = ultimo();
     expect(p.programa).toHaveLength(0);
     expect(p.linhas).toHaveLength(0);
-    expect(document.title).toContain("Cartaz da festa");
+    await waitFor(() => expect(document.title).toContain("Cartaz da festa")); // vem de outro pedido (/api/titulos)
   });
 
   it("escrever o título, acrescentar uma linha do programa e uma linha livre vai no pedido", async () => {
