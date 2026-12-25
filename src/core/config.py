@@ -33,12 +33,12 @@ def pasta_de_dados(por_defeito: Path | None = None) -> Path:
 
 
 def ler_config(ficheiro: Path) -> dict:
-    """Le o JSON; qualquer problema (nao existe, corrompido, nao e um objeto...) da {} - comportamento original:
-    so falha o que nao e um dict mais tarde."""
+    """Le o JSON; qualquer problema (nao existe, corrompido, nao e um objeto...) da {}."""
     try:
-        return json.loads(Path(ficheiro).read_text(encoding="utf-8"))
+        d = json.loads(Path(ficheiro).read_text(encoding="utf-8"))
     except Exception:
         return {}
+    return d if isinstance(d, dict) else {}
 
 
 def gravar_config(ficheiro: Path, d: dict) -> None:

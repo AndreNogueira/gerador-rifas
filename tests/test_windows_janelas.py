@@ -1,5 +1,7 @@
 """As janelas da app Windows com um Tkinter a fingir (`janelas_falsas.py`): o que fecham, o que perguntam e o que não se perde.
 Com o Tk a sério corre app/testes/teste_extras.py, que precisa de ecrã."""
+import threading
+
 import pytest
 
 import janelas_falsas
@@ -178,3 +180,55 @@ def test_o_pedido_guardado_volta_igual_ou_diz_o_campo_que_nao_serve(mundo, tmp_p
     f.unlink()
     app.v_fim.set("muitos")
     assert app._guardar_pedido() is None and not f.exists() and mundo.avisos == ["«Até» tem de ser um número inteiro."]
+
+
+# ------------------------------------------------------------------ a fila e o PDFium num só fio (#448)
+def _esvaziar(mundo):
+    mundo.app.pool.submit(lambda: None).result(timeout=30)                         # o worker é um só: tudo o que se pediu antes acabou
+    while not mundo.app.fila.empty():
+        mundo.app._ler_fila()
+
+
+@pytest.mark.parametrize("nome", ["precario", "cartaz"])
+def test_guardar_imagem_desenha_no_worker_e_grava_quando_chega_pela_fila(mundo, tmp_path, monkeypatch, nome):
+    j, f, fios = mundo.abrir(nome), tmp_path / "x.png", []
+    a_serio = mundo.A.core.png_de_pagina
+    monkeypatch.setattr(mundo.A.core, "png_de_pagina", lambda *a: fios.append(threading.current_thread()) or a_serio(*a))
+    livre = threading.Event()
+    mundo.app.pool.submit(livre.wait)                                              # uma geração a correr
+    try:
+        assert j._guardar_imagem(str(f)) == f
+        assert not f.exists() and j.b_imagem.cget("state") == "disabled" and fios == []
+    finally:
+        livre.set()
+    j.destroy()                                                                    # a janela pode fechar-se entretanto
+    _esvaziar(mundo)
+    assert f.read_bytes().startswith(b"\x89PNG") and fios and threading.main_thread() not in fios and mundo.avisos == []
+
+
+def test_guardar_imagem_numa_pasta_que_nao_existe_avisa(mundo, tmp_path):
+    j = mundo.abrir("cartaz")
+    j._guardar_imagem(str(tmp_path / "nao" / "x.png"))
+    _esvaziar(mundo)
+    assert len(mundo.avisos) == 1 and j.b_imagem.cget("state") == "normal"
+
+
+def test_um_erro_num_evento_nao_para_a_fila(mundo):
+    app = mundo.app
+    app._ler_fila()
+    antes = app.adiados.count(app._ler_fila)
+    app._ev_log = lambda m: open(m)
+    app.fila.put(("log", "/segredo/rifa da Ana.pdf"))
+    app.fila.put(("prog", 3, 10))
+    app._ler_fila()
+    assert app.prog == 0.3 and app.fila.empty() and app.adiados.count(app._ler_fila) == antes + 1
+    assert len(app.log_linhas) == 1 and "FileNotFoundError" in app.log_linhas[0] and "Ana" not in app.log_linhas[0]
+
+
+@pytest.mark.parametrize("conteudo", ["[]", "null", "3", '"texto"'])
+def test_um_config_que_nao_e_um_objeto_nao_impede_a_app_de_abrir(mundo, conteudo):
+    mundo.A.CONFIG.parent.mkdir(parents=True)
+    mundo.A.CONFIG.write_text(conteudo, encoding="utf-8")
+    app = mundo.A.App()
+    assert app.cfg == {} and app.v_fim.get() == "1000"
+    app.destroy()

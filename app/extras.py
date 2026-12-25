@@ -71,6 +71,20 @@ class Janela(ctk.CTkToplevel):
         if self.pode_fechar():
             self.destroy()
 
+    def _desenhar_png(self, nome: str, destino: str, pdf: bytes) -> None:
+        """Desenha a 1.ª página do `pdf` no worker da app (o PDFium só corre lá, #448) e grava-a em `destino` quando chegar, por `App._ev_imagem`:
+        durante uma geração só no fim dela. Até lá o botão fica desligado."""
+        self.b_imagem.configure(state="disabled")
+        fila = self.app.fila
+        gc.collect()                                     # ver App._analisar: o lixo do Tk apanha-se no fio principal
+
+        def trabalho() -> None:
+            try:
+                fila.put(("imagem", nome, destino, core.png_de_pagina(pdf, 150), None))
+            except Exception as e:                       # noqa: BLE001 - mostra-se na janela
+                fila.put(("imagem", nome, destino, None, e))
+        self.app.pool.submit(trabalho)
+
     def mudou_o_tema(self) -> None:
         """A janela principal refez-se com outro modo ou visual; esta fica como está (os widgets do CustomTkinter seguem o claro/escuro sozinhos)."""
 
@@ -960,7 +974,8 @@ class Precario(Janela):
         self._atualizar_cores()
         self.b_pdf = app._botao(esq, t("win_precario_pdf"), self._guardar_pdf, True, icone="gerar", height=40)
         self.b_pdf.pack(fill="x", pady=(8, 4))
-        app._botao(esq, t("win_precario_imagem"), self._guardar_imagem, height=34).pack(fill="x", pady=2)
+        self.b_imagem = app._botao(esq, t("win_precario_imagem"), self._guardar_imagem, height=34)
+        self.b_imagem.pack(fill="x", pady=2)
         app._botao(esq, t("web_vales_titulo") + "…", self._vales, height=34).pack(fill="x", pady=2)
         app._botao(esq, t("web_etiquetas_titulo") + "…", self._etiquetas, height=34).pack(fill="x", pady=2)
         app._botao(esq, t("win_precario_guardar"), self._guardar_ficheiro, height=34).pack(fill="x", pady=2)
@@ -1317,7 +1332,8 @@ class Precario(Janela):
         self.previa.configure(image=self._foto, text="")
 
     # -- guardar e abrir
-    def _guardar(self, titulo: str, extensao: str, tipo: str, dados, destino: str | None = None) -> Path | None:
+    def _guardar(self, titulo: str, extensao: str, tipo: str, dados, destino: str | None = None, gravar=None) -> Path | None:
+        """Pergunta onde guardar e grava o que `dados` devolve (ou entrega-o a `gravar(destino, conteudo)`). O caminho, ou None se desistiu/falhou."""
         try:
             conteudo = dados(self.precario())
         except core.ErroRifas as e:
@@ -1328,7 +1344,7 @@ class Precario(Janela):
         if not destino:
             return None
         try:
-            Path(destino).write_bytes(conteudo)
+            (gravar or (lambda onde, x: Path(onde).write_bytes(x)))(destino, conteudo)
         except OSError as e:
             messagebox.showerror(t("app_nome"), t("erro_inesperado", erro=e))
             return None
@@ -1367,7 +1383,9 @@ class Precario(Janela):
         return self._guardar(t("win_precario_pdf"), ".pdf", "PDF", lambda p: _com_lingua(p.lingua, precario.criar_pdf, p), destino)
 
     def _guardar_imagem(self, destino: str | None = None) -> Path | None:
-        return self._guardar(t("win_precario_imagem"), ".png", "PNG", lambda p: core.png_de_pagina(_com_lingua(p.lingua, precario.criar_pdf, p), 150), destino)
+        """O caminho onde a imagem vai ficar: grava-se quando o worker a tiver desenhado."""
+        return self._guardar(t("win_precario_imagem"), ".png", "PNG", lambda p: _com_lingua(p.lingua, precario.criar_pdf, p), destino,
+                             lambda onde, pdf: self._desenhar_png("precario", onde, pdf))
 
     def _guardar_ficheiro(self, destino: str | None = None) -> Path | None:
         f = self._guardar(t("win_precario_guardar"), precario.EXTENSAO, "Preçário", precario.para_bytes, destino)
@@ -2305,7 +2323,8 @@ class Cartaz(Janela):
         app._entrada(esq, self.v_link_legenda, placeholder_text=t("web_cartaz_link_legenda")).pack(fill="x")
         self.b_pdf = app._botao(esq, t("win_precario_pdf"), self._guardar_pdf, True, icone="gerar", height=40)
         self.b_pdf.pack(fill="x", pady=(10, 4))
-        app._botao(esq, t("win_precario_imagem"), self._guardar_imagem, height=34).pack(fill="x", pady=2)
+        self.b_imagem = app._botao(esq, t("win_precario_imagem"), self._guardar_imagem, height=34)
+        self.b_imagem.pack(fill="x", pady=2)
         app._botao(esq, t("win_cartaz_guardar"), self._guardar_ficheiro, height=34).pack(fill="x", pady=2)
         app._botao(esq, t("win_cartaz_abrir"), self._abrir_ficheiro, height=34).pack(fill="x", pady=2)
         self.l_erro = self.etiqueta(esq, "", wraplength=440)
@@ -2558,7 +2577,8 @@ class Cartaz(Janela):
         self.previa.configure(image=self._foto, text="")
 
     # -- guardar e abrir
-    def _guardar(self, titulo: str, extensao: str, tipo: str, dados, destino: str | None = None) -> Path | None:
+    def _guardar(self, titulo: str, extensao: str, tipo: str, dados, destino: str | None = None, gravar=None) -> Path | None:
+        """Pergunta onde guardar e grava o que `dados` devolve (ou entrega-o a `gravar(destino, conteudo)`). O caminho, ou None se desistiu/falhou."""
         try:
             conteudo = dados(self.cartaz())
         except core.ErroRifas as e:
@@ -2570,7 +2590,7 @@ class Cartaz(Janela):
         if not destino:
             return None
         try:
-            Path(destino).write_bytes(conteudo)
+            (gravar or (lambda onde, x: Path(onde).write_bytes(x)))(destino, conteudo)
         except OSError as e:
             messagebox.showerror(t("app_nome"), t("erro_inesperado", erro=e))
             return None
@@ -2581,7 +2601,9 @@ class Cartaz(Janela):
         return self._guardar(t("win_precario_pdf"), ".pdf", "PDF", lambda c: _com_lingua(self.lingua, cartaz.criar_pdf, c), destino)
 
     def _guardar_imagem(self, destino: str | None = None) -> Path | None:
-        return self._guardar(t("win_precario_imagem"), ".png", "PNG", lambda c: core.png_de_pagina(_com_lingua(self.lingua, cartaz.criar_pdf, c), 150), destino)
+        """O caminho onde a imagem vai ficar: grava-se quando o worker a tiver desenhado."""
+        return self._guardar(t("win_precario_imagem"), ".png", "PNG", lambda c: _com_lingua(self.lingua, cartaz.criar_pdf, c), destino,
+                             lambda onde, pdf: self._desenhar_png("cartaz", onde, pdf))
 
     def _guardar_ficheiro(self, destino: str | None = None) -> Path | None:
         f = self._guardar(t("win_cartaz_guardar"), cartaz.EXTENSAO, "Cartaz", cartaz.para_bytes, destino)

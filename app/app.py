@@ -1231,6 +1231,20 @@ class App(ctk.CTk):
         if j is not None and j.winfo_exists():
             j.resultado(token, png, erro)
 
+    def _ev_imagem(self, janela: str, destino: str, png: bytes | None, erro: Exception | None) -> None:
+        """«Guardar imagem» do preçario ou do cartaz: o PNG chegou do worker e grava-se agora, mesmo que a janela ja se tenha fechado."""
+        try:
+            if erro is not None:
+                raise erro
+            Path(destino).write_bytes(png)
+            self._escrever_log(t("win_guardado", nome=Path(destino).name))
+        except Exception as e:
+            messagebox.showerror(t("app_nome"), str(e) if isinstance(e, core.ErroRifas) else t("erro_inesperado", erro=e))
+        finally:
+            j = self.w_extras.get(janela)
+            if j is not None and j.winfo_exists():
+                j.b_imagem.configure(state="normal")
+
     # -- fila (worker -> interface)
     def _escrever_log(self, m: str) -> None:
         self.log_linhas.append(m)
@@ -1244,11 +1258,24 @@ class App(ctk.CTk):
         try:
             while time.monotonic() < limite:
                 ev = self.fila.get_nowait()
-                getattr(self, "_ev_" + ev[0])(*ev[1:])
+                try:
+                    getattr(self, "_ev_" + ev[0])(*ev[1:])
+                except Exception as e:         # um evento que corre mal nao deixa os seguintes por tratar (#448)
+                    self._evento_falhou(e)
         except queue.Empty:
             pass
-        if not self._a_fechar:
-            self.after(50, self._ler_fila)
+        finally:
+            if not self._a_fechar:
+                self.after(50, self._ler_fila)
+
+    def _evento_falhou(self, e: Exception) -> None:
+        """Escreve no registo a classe do erro e onde foi (a mensagem pode levar nomes de ficheiros) e volta a ligar os botoes."""
+        onde = traceback.extract_tb(e.__traceback__)[-1]
+        try:
+            self._escrever_log(t("erro_inesperado", erro=f"{type(e).__name__} ({Path(onde.filename).name}:{onde.lineno})"))
+            self._estado_botoes()
+        except Exception:
+            pass
 
     def _ev_log(self, m: str) -> None:
         self._escrever_log(m)
