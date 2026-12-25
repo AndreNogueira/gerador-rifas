@@ -232,6 +232,7 @@ T = {
     "web_logotipo": "Logotip (PNG o JPG)",
     "web_logo_posicao": "Posició del logotip",
     "web_logo_tamanho": "Mida del logotip",
+    "aviso_tapa_numero": "El logotip o el QR és a sobre d'un número de la butlleta. Podeu generar igualment, però quedaria millor en una altra posició o més petit.",
     "web_cor_numeros": "Color dels números",
     "web_logo_remover": "Treu el logotip",
     "web_assinatura": "Mostra l'adreça del lloc al peu de la butlleta",

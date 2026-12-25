@@ -34,7 +34,7 @@ from pypdf import PdfReader, PdfWriter
 from pypdf.generic import (ArrayObject, DecodedStreamObject, DictionaryObject, FloatObject,
                            IndirectObject, NameObject, NumberObject, RectangleObject)
 
-from . import pdftexto
+from . import lugares, pdftexto
 from .i18n import msg, t, traduzir
 
 logging.getLogger("pypdf").setLevel(logging.CRITICAL)
@@ -157,6 +157,7 @@ class InfoTemplate:
     celula: "Ret | None" = None            # so com 1 rifa: a zona da pagina que e a rifa (y para baixo)
     celula_origem: str = "pagina"          # "pagina" | "trim" | "conteudo"
     n_numeros: dict = field(default_factory=dict)   # campo -> quantas vezes o numero aparece (talao + principal = 2)
+    zonas: tuple = ()     # so nos desenhos da galeria: os espacos livres para o logotipo e o QR (ver `lugares.ler_zonas`)
     direita: bool = True  # False = a pagina vinha rodada ou recortada e o motor endireita-a (`_pagina_direita`)
     tem_cor: bool = True  # o modelo sem numeros tem cor (so a analise da webapp o mede; em duvida, sim): a ficha de encomenda
 
@@ -302,7 +303,16 @@ def analisar_template(caminho: Path) -> InfoTemplate:
         info.celula, info.celula_origem = _celula_da_rifa(pagina, caixa, origem)
         if recortada and info.celula_origem != "trim":                 # quem recortou a pagina ja disse qual e a rifa
             info.celula, info.celula_origem = Ret(0.0, 0.0, info.largura, info.altura), "trim"
+        if direita is None:
+            info.zonas = _zonas_livres(rd, caixa)
     return info
+
+
+def _zonas_livres(rd: PdfReader, caixa: tuple) -> tuple:
+    try:
+        return lugares.ler_zonas(str((rd.metadata or {}).get("/Keywords") or ""), caixa)
+    except Exception:              # metadados estragados: e como se nao os houvesse
+        return ()
 
 
 def _celula_da_rifa(pagina, caixa: tuple, origem) -> tuple:
@@ -856,6 +866,15 @@ class Preparado:
         """Rifas (numeros) por pagina de saida."""
         return self.disp.n if self.disp is not None else self.info.n_campos
 
+    @property
+    def caixa_da_rifa(self) -> tuple:
+        """A rifa no modelo (x0, y0, x1, y1), em coordenadas do PDF: so uma zona da pagina quando a folha se enche com copias dela."""
+        cx = self.info.caixa
+        if self.disp is None:
+            return cx
+        c = self.disp.celula
+        return cx[0] + c.x0, cx[3] - c.y1, cx[0] + c.x1, cx[3] - c.y0
+
     def com_folha(self, papel: str, margem_mm: float, n: int | None = None) -> "Preparado":
         """Copia deste Preparado (partilha o que e pesado) com a rifa repetida na folha; so para templates de 1 rifa."""
         return replace(self, disp=disposicao_da_folha(self.info, papel, margem_mm, n))
@@ -1050,7 +1069,7 @@ class Documento:
     """Um PDF de saida: o fundo (template sem numeros) e guardado uma so vez como Form XObject e cada
     pagina so tem a referencia a ele + os numeros."""
 
-    def __init__(self, prep: Preparado, marca=None, qr=None, assinatura: str = ""):
+    def __init__(self, prep: Preparado, marca=None, qr=None, assinatura: str = "", prefixos: tuple = ()):
         self.info = prep.info
         self.caixa = prep.info.caixa
         self.disp = prep.disp
@@ -1059,11 +1078,7 @@ class Documento:
         pg = rd.pages[0]
         form = DecodedStreamObject()
         form.set_data(pg.get_contents().get_data())
-        bbox = self.caixa
-        if self.disp is not None:      # a rifa e so uma zona da pagina do template
-            c = self.disp.celula
-            bbox = (self.caixa[0] + c.x0, self.caixa[3] - c.y1, self.caixa[0] + c.x1, self.caixa[3] - c.y0)
-        self.bbox = bbox
+        self.bbox = bbox = prep.caixa_da_rifa
         form.update({NameObject("/Type"): NameObject("/XObject"), NameObject("/Subtype"): NameObject("/Form"),
                      NameObject("/BBox"): ArrayObject([FloatObject(v) for v in bbox]),
                      NameObject("/Resources"): pg["/Resources"]})
@@ -1083,8 +1098,10 @@ class Documento:
         if self.disp is not None:
             self.largura, self.altura = self.disp.largura, self.disp.altura
         self.marcas = self._ops_marcas()
-        self.logo = self._logotipo(marca) if self.disp is not None and marca is not None else ""
         self.qr = qr if self.disp is not None else None
+        marca = marca if self.disp is not None else None
+        lugar_logo, self.lugar_qr = lugares.lugares(self.info, bbox, marca, self.qr, prefixos)
+        self.logo = self._logotipo(marca, lugar_logo) if marca is not None else ""
         self.assinatura_ops = self._assinatura(assinatura) if self.disp is not None and assinatura else ""
 
     def _matriz_rifa(self, x: float, y: float, rot: int) -> str:
@@ -1096,8 +1113,8 @@ class Documento:
             return f"1 0 0 1 {_f(x - cx0)} {_f(alt - y - ch - cy0)}"
         return f"0 1 -1 0 {_f(x + ch + cy0)} {_f(alt - y - cw - cx0)}"
 
-    def _logotipo(self, marca) -> str:
-        """Embebe o logotipo (uma so vez neste PDF) e devolve os operadores que o desenham num canto da rifa, em coordenadas do
+    def _logotipo(self, marca, lugar: tuple) -> str:
+        """Embebe o logotipo (uma so vez neste PDF) e devolve os operadores que o desenham no seu lugar (`lugares`), em coordenadas do
         template (dentro do q...Q de cada rifa na folha)."""
         w = self.w
         img = DecodedStreamObject()
@@ -1113,16 +1130,8 @@ class Documento:
                        NameObject("/ColorSpace"): NameObject("/DeviceGray"), NameObject("/BitsPerComponent"): NumberObject(8)})
             img[NameObject("/SMask")] = w._add_object(sm.flate_encode())
         self.xobjetos[NameObject("/Logo")] = w._add_object(img.flate_encode())
-        x0, y0, x1, y1 = self.bbox
-        alt = (y1 - y0) * marca.tamanho / 100
-        lar = alt * marca.largura / marca.altura
-        if lar > (x1 - x0) * 0.45:                                         # um logotipo muito largo nunca passa de 45 % da rifa
-            lar = (x1 - x0) * 0.45
-            alt = lar * marca.altura / marca.largura
-        folga = 8.0
-        x = x0 + folga if marca.posicao in ("se", "ie") else x1 - folga - lar
-        y = y1 - folga - alt if marca.posicao in ("se", "sd") else y0 + folga
-        return f"q {_f(lar)} 0 0 {_f(alt)} {_f(x)} {_f(y)} cm /Logo Do Q\n"
+        x0, y0, x1, y1 = lugar
+        return f"q {_f(x1 - x0)} 0 0 {_f(y1 - y0)} {_f(x0)} {_f(y0)} cm /Logo Do Q\n"
 
     def _assinatura(self, texto: str) -> str:
         """Uma linha pequena e cinzenta com o endereco do gerador, no canto inferior direito de cada rifa (coordenadas do
@@ -1138,15 +1147,10 @@ class Documento:
         return f"BT /FH {_f(tam)} Tf 0.55 0.55 0.55 rg {_matriz_texto(0, x, y)} ({seguro}) Tj ET\n"
 
     def _ops_qr(self, prefixo: str, num: str) -> str:
-        """O QR de verificacao deste bilhete, num canto da rifa (coordenadas do template, dentro do q...Q da rifa)."""
+        """O QR de verificacao deste bilhete, no seu lugar da rifa (coordenadas do template, dentro do q...Q da rifa)."""
         from . import qr as modulo_qr
-        q = self.qr
-        x0, y0, x1, y1 = self.bbox
-        lado = min((y1 - y0) * q.tamanho / 100, (x1 - x0) * 0.45)
-        folga = 5.0
-        x = x0 + folga if q.posicao in ("se", "ie") else x1 - folga - lado
-        y = y1 - folga - lado if q.posicao in ("se", "sd") else y0 + folga
-        return modulo_qr.ops_pdf(modulo_qr.modulos(modulo_qr.url(q, prefixo.strip(), num)), x, y, lado)
+        x, y, x1, _y1 = self.lugar_qr
+        return modulo_qr.ops_pdf(modulo_qr.modulos(modulo_qr.url(self.qr, prefixo.strip(), num)), x, y, x1 - x)
 
     def _ops_marcas(self) -> str:
         """Marcas de corte (tracos curtos pretos) a prolongar cada linha de corte: nas margens da folha (como sempre)
@@ -1316,8 +1320,8 @@ def linhas_de_numeros(a: int, b: int, n_campos: int, largura: int) -> list:
 
 def _montar(linhas: list, prep: Preparado, progresso: Callable[[], None] | None = None,
             cancelar: threading.Event | None = None, prefixo: str = "", cor: tuple | None = None, marca=None, qr=None,
-            assinatura: str = "") -> Documento:
-    doc = Documento(prep, marca, qr, assinatura)
+            assinatura: str = "", prefixos: tuple = ()) -> Documento:
+    doc = Documento(prep, marca, qr, assinatura, prefixos or (prefixo,))
     for row in linhas:
         if cancelar is not None and cancelar.is_set():
             raise Cancelado()
@@ -1395,6 +1399,8 @@ def gerar(tr: Trabalho, prep: Preparado, log: Log = _sem_log,
     except OSError as e:
         raise ErroRifas("err_pasta", erro=str(e)) from e
 
+    if lugares.tapa_numero(prep, tr.marca, tr.qr, tr.prefixos):
+        log(msg("aviso_tapa_numero"))
     total = sum(-(-len(p.numeros) // por_pagina) for p in partes)
     feitas = 0
 
@@ -1410,7 +1416,7 @@ def gerar(tr: Trabalho, prep: Preparado, log: Log = _sem_log,
         nums = [f"{i:0{largura}d}" for i in parte.numeros]
         linhas = [nums[i:i + por_pagina] for i in range(0, len(nums), por_pagina)]
         log(msg("log_a_gerar", nome=destino.name, paginas=len(linhas)))
-        doc = _montar(linhas, prep, passo, cancelar, parte.prefixo, parte.cor, tr.marca, tr.qr, tr.assinatura)
+        doc = _montar(linhas, prep, passo, cancelar, parte.prefixo, parte.cor, tr.marca, tr.qr, tr.assinatura, tr.prefixos)
         try:
             doc.gravar(destino)
         except Exception as e:
@@ -1429,17 +1435,18 @@ def gerar(tr: Trabalho, prep: Preparado, log: Log = _sem_log,
 
 
 def pagina_previa(prep: Preparado, inicio: int, digitos: int, fim: int | None = None, dpi: int = 160, prefixo: str = "",
-                  cor: tuple | None = None, saltar: tuple = (), marca=None, assinatura: str = "") -> bytes:
+                  cor: tuple | None = None, saltar: tuple = (), marca=None, assinatura: str = "", prefixos: tuple = ()) -> bytes:
     """PNG da 1.a pagina, com os primeiros numeros do intervalo (e, como `pdf_da_previa`, prefixo, cor, saltos e logotipo)."""
-    return png_de_pagina(pdf_da_previa(prep, inicio, digitos, fim, prefixo, cor, saltar, marca, assinatura=assinatura), dpi)
+    return png_de_pagina(pdf_da_previa(prep, inicio, digitos, fim, prefixo, cor, saltar, marca, assinatura=assinatura, prefixos=prefixos), dpi)
 
 
 def pdf_da_previa(prep: Preparado, inicio: int, digitos: int, fim: int | None = None, prefixo: str = "",
-                  cor: tuple | None = None, saltar: tuple = (), marca=None, qr=None, assinatura: str = "") -> bytes:
+                  cor: tuple | None = None, saltar: tuple = (), marca=None, qr=None, assinatura: str = "", prefixos: tuple = ()) -> bytes:
     """PDF de 1 pagina (bytes) com os primeiros numeros do intervalo: o que `pagina_previa` desenha, mas ainda vetorial
-    (a webapp mostra-o no browser com PDF.js). `prefixo`, `cor` e `saltar`: como num pedido com series (ver series.py)."""
+    (a webapp mostra-o no browser com PDF.js). `prefixo`, `cor` e `saltar`: como num pedido com series (ver series.py);
+    `prefixos`: os de todas as series, para o logotipo e o QR ficarem onde ficam nos PDFs gerados."""
     linhas = [numeros_da_previa(prep.por_pagina, inicio, digitos, fim, saltar)]
-    doc = _montar(linhas, prep, prefixo=prefixo, cor=cor, marca=marca, qr=qr, assinatura=assinatura)
+    doc = _montar(linhas, prep, prefixo=prefixo, cor=cor, marca=marca, qr=qr, assinatura=assinatura, prefixos=prefixos)
     buf = io.BytesIO()
     doc.gravar(buf)
     return buf.getvalue()

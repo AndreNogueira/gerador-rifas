@@ -232,6 +232,7 @@ T = {
     "web_logotipo": "Logo (PNG atau JPG)",
     "web_logo_posicao": "Posisi logo",
     "web_logo_tamanho": "Ukuran logo",
+    "aviso_tapa_numero": "Logo atau QR menutupi nomor tiket. Anda tetap dapat membuat berkas, tetapi akan lebih baik di posisi lain atau lebih kecil.",
     "web_cor_numeros": "Warna nomor",
     "web_logo_remover": "Hapus logo",
     "web_assinatura": "Tampilkan alamat situs di footer tiket",

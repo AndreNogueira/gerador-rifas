@@ -232,6 +232,7 @@ T = {
     "web_logotipo": "Logo (PNG hoặc JPG)",
     "web_logo_posicao": "Vị trí logo",
     "web_logo_tamanho": "Kích thước logo",
+    "aviso_tapa_numero": "Logo hoặc mã QR đang che số trên vé. Bạn vẫn có thể tạo, nhưng nên chọn vị trí khác hoặc thu nhỏ lại thì đẹp hơn.",
     "web_cor_numeros": "Màu của các số",
     "web_logo_remover": "Gỡ logo",
     "web_assinatura": "Hiện địa chỉ trang web ở chân vé",

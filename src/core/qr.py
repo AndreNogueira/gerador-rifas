@@ -49,7 +49,7 @@ class Qr:
     base: str                  # o endereco publico do site, sem barra final (https://...)
     chave: bytes
     evento: str = ""           # o nome curto da rifa (so letras, numeros, espacos e hifen; ate `MAX_EVENTO`)
-    posicao: str = "ie"
+    posicao: str = "ie"        # um canto (`POSICOES`) ou `lugares.AUTO` (um sitio livre)
     tamanho: int = TAMANHO_PADRAO
     identificador: str = ""    # ja limpo (`identificador_limpo`); "" = codigos iguais aos de antes de haver identificador
 
