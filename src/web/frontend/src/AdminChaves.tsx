@@ -6,6 +6,8 @@ import {
   type PedidoAprovado,
   type PedidoChaveApi,
 } from "./admin-api";
+import { useUmPedidoPorBotao } from "./descarga";
+import { useDialogos } from "./dialogos";
 
 /*
  * Chaves da API pública v1 (`/api/v1`, `docs/API.md`): criar e revogar chaves à mão, e decidir os pedidos públicos de
@@ -21,6 +23,8 @@ export function AdminChaves({ leitura, aoSairDaSessao }: { leitura: boolean; aoS
   const [nome, setNome] = useState("");
   const [quota, setQuota] = useState("100000");
   const [erro, setErro] = useState("");
+  const { confirmar } = useDialogos();
+  const { correr, estado } = useUmPedidoPorBotao();
 
   const carregar = useCallback(async () => {
     try {
@@ -41,16 +45,20 @@ export function AdminChaves({ leitura, aoSairDaSessao }: { leitura: boolean; aoS
   async function criar(ev: FormEvent) {
     ev.preventDefault();
     setErro("");
-    try {
-      setNova({ ...(await adminApi.chaveCriar(nome.trim(), Number(quota) || 1)), por_levantar: false });
-      setNome("");
-      void carregar();
-    } catch (e) {
-      setErro(e instanceof Error ? e.message : "Não foi possível criar a chave.");
-    }
+    await correr("criar", async () => {
+      try {
+        setNova({ ...(await adminApi.chaveCriar(nome.trim(), Number(quota) || 1)), por_levantar: false });
+        setNome("");
+        void carregar();
+      } catch (e) {
+        setErro(e instanceof Error ? e.message : "Não foi possível criar a chave.");
+      }
+    });
   }
 
-  async function revogar(id: string) {
+  async function revogar(id: string, nomeDaChave: string) {
+    const pergunta = `Revogar a chave de «${nomeDaChave}»? Quem a usa deixa de poder usar a API.`;
+    if (!(await confirmar(pergunta, "Revogar"))) return;
     try {
       await adminApi.chaveRevogar(id);
       void carregar();
@@ -146,7 +154,7 @@ export function AdminChaves({ leitura, aoSairDaSessao }: { leitura: boolean; aoS
                   {" "}
                   <button
                     type="button"
-                    onClick={() => void revogar(c.id)}
+                    onClick={() => void revogar(c.id, c.nome)}
                     data-testid={`admin-chaves-revogar-${c.id}`}
                   >
                     Revogar
@@ -177,7 +185,9 @@ export function AdminChaves({ leitura, aoSairDaSessao }: { leitura: boolean; aoS
             value={quota}
             onChange={(e) => setQuota(e.target.value)}
           />
-          <button type="submit">Criar</button>
+          <button type="submit" {...estado("criar")}>
+            Criar
+          </button>
         </form>
       )}
     </section>

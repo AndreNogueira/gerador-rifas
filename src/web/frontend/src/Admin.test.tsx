@@ -190,6 +190,7 @@ interface Pedido {
 let pedidos: Pedido[];
 let autenticado: boolean;
 const palavraCerta = "palavra-certa-123";
+vi.mock("./dialogos", () => ({ useDialogos: () => ({ confirmar: async () => true }) }));
 
 function json(corpo: unknown, estado = 200) {
   return Promise.resolve(
@@ -258,6 +259,8 @@ beforeEach(() => {
         });
       if (url.startsWith("/api/admin/dados"))
         return json({ ...DADOS, intervalo: new URL(url, "http://x").searchParams.get("intervalo") });
+      if (url.startsWith("/api/admin/evolucao")) return json({}, 500); // um 404 seria «sem sessão»
+      if (url === "/api/admin/objetivos") return json({ dia: "2026-11-18", kpis: [] });
       if (url === "/api/admin/chaves") return json([]);
       if (url === "/api/admin/pedidos-chave") return json([]);
       return json({}, 404);
@@ -392,6 +395,38 @@ describe("painel de administração", () => {
     await userEvent.click(screen.getByTestId("admin-entrar"));
     await userEvent.selectOptions(await screen.findByTestId("admin-intervalo"), "7d");
     await waitFor(() => expect(pedidos.some((p) => p.url === "/api/admin/dados?intervalo=7d")).toBe(true));
+  });
+
+  it("atualizar o painel não volta a pedir os objetivos (a meta que se escreve não se perde)", async () => {
+    render(<Admin />);
+    await userEvent.type(await screen.findByTestId("admin-token"), palavraCerta);
+    await userEvent.click(screen.getByTestId("admin-entrar"));
+    await userEvent.click(await screen.findByTestId("admin-vista-evolucao"));
+    await screen.findByTestId("admin-objetivos");
+    const vezes = (url: string) => pedidos.filter((p) => p.url === url).length;
+    await userEvent.click(
+      within(screen.getByRole("region", { name: "Estado do painel" })).getByRole("button", {
+        name: "Atualizar",
+      }),
+    );
+    await waitFor(() => expect(vezes("/api/admin/estado")).toBeGreaterThan(1));
+    expect(vezes("/api/admin/objetivos")).toBe(1);
+  });
+
+  it("se o 1.º pedido falhar mostra a falha, e «Tentar de novo» abre o painel", async () => {
+    const servidor = globalThis.fetch;
+    let falhar = true;
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((entrada: RequestInfo | URL, init?: RequestInit) =>
+        falhar ? json({}, 500) : servidor(entrada, init),
+      ),
+    );
+    render(<Admin />);
+    expect(await screen.findByRole("alert")).toHaveTextContent("Não foi possível atualizar");
+    falhar = false;
+    await userEvent.click(screen.getByRole("button", { name: "Tentar de novo" }));
+    expect(await screen.findByTestId("admin-token")).toBeInTheDocument();
   });
 
   it("sair volta ao ecrã de entrada", async () => {

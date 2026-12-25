@@ -1,4 +1,4 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AdminSeo } from "./AdminSeo";
@@ -135,5 +135,44 @@ describe("SEO por língua no painel", () => {
     render(<AdminSeo />);
     await userEvent.click(screen.getByText("SEO por língua"));
     expect(await screen.findByText("Largura 6 / 66")).toBeInTheDocument();
+  });
+
+  it("uma resposta atrasada de outra língua não fica à vista nem se grava na língua escolhida", async () => {
+    const responder: Record<string, () => void> = {};
+    vi.stubGlobal(
+      "fetch",
+      vi.fn((entrada: RequestInfo | URL) => {
+        const lg = new URL(String(entrada), "http://x").searchParams.get("lingua") ?? "pt";
+        const corpo = {
+          ...vista(lg),
+          itens: [{ chave: "intro", tipo: "texto", rotulo: "Intro", padrao: `texto em ${lg}`, valor: null }],
+        };
+        if (lg === "pt") return json(corpo);
+        return new Promise<Response>((r) => {
+          responder[lg] = () => void json(corpo).then(r);
+        });
+      }),
+    );
+    render(<AdminSeo />);
+    await userEvent.click(screen.getByText("SEO por língua"));
+    await screen.findByDisplayValue("texto em pt");
+    await userEvent.selectOptions(screen.getByTestId("seo-lingua"), "en");
+    expect(screen.queryByDisplayValue("texto em pt")).toBeNull();
+    await userEvent.selectOptions(screen.getByTestId("seo-lingua"), "ja");
+    await act(async () => responder.ja?.());
+    await act(async () => responder.en?.());
+    expect(screen.getByDisplayValue("texto em ja")).toBeInTheDocument();
+    expect(screen.queryByDisplayValue("texto em en")).toBeNull();
+  });
+
+  it("se a língua nova não carregar, não fica o texto da anterior para guardar", async () => {
+    await abrir();
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(() => json({}, 500)),
+    );
+    await userEvent.selectOptions(screen.getByTestId("seo-lingua"), "en");
+    expect(await screen.findByRole("alert")).toHaveTextContent("Não foi possível carregar");
+    expect(screen.queryByTestId("seo-d_inicio")).toBeNull();
   });
 });
