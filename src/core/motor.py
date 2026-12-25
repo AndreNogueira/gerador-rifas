@@ -240,7 +240,7 @@ def _rot_de(direcao: tuple) -> int:
     return round(math.degrees(math.atan2(direcao[1], direcao[0])) / 90) % 4 * 90
 
 
-def _slots_de_tokens(tokens: list, caixa: tuple, so_validos: bool = True) -> tuple:
+def _slots_de_tokens(tokens: list, caixa: tuple) -> tuple:
     """Converte tokens em Slots; so os numeros 1..N que aparecem exatamente 2x (talao + principal)."""
     x0, y0, x1, y1 = caixa
     contagem = Counter(int(tk.texto) for tk in tokens)

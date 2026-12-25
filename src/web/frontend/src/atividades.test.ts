@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { PedidoCalendario } from "./api";
+import type { DiaCalendario, PedidoCalendario } from "./api";
 import {
   diaDaSemana,
   inicial,
@@ -11,6 +11,7 @@ import {
   nomesDaSemana,
   rascunhoValido,
   removerDia,
+  semanaCheia,
   sobreposicoes,
 } from "./atividades";
 
@@ -87,6 +88,25 @@ describe("os dias", () => {
       [5, ""],
       [6, ""],
     ]);
+  });
+
+  it("voltar à semana tipo com datas a uma semana ou mais não repete dias: o repetido passa para o primeiro livre", () => {
+    const semanaTipo = (dias: DiaCalendario[]) =>
+      mudarTipoDeDias({ ...inicial("T", "A"), dias }, false, "2027-07-09");
+    // sábado, sábado seguinte e segunda: o 2.º sábado não pode ficar com a segunda, que é de outro
+    const p = semanaTipo([dia(0, "2027-07-10"), dia(0, "2027-07-17"), dia(0, "2027-07-12")]);
+    expect(p.dias.map((d) => [d.semana, d.data])).toEqual([
+      [5, ""],
+      [1, ""],
+      [0, ""],
+    ]);
+    // o mesmo dia da semana com títulos diferentes serve (a mesma regra de `validar` no servidor)
+    const comTitulos = semanaTipo([dia(0, "2027-07-10", "Abertura"), dia(0, "2027-07-17", "Fecho")]);
+    expect(comTitulos.dias.map((d) => d.semana)).toEqual([5, 5]);
+    // com mais de 7 não há dias que cheguem: ficam os 7 e a página avisa que a semana está cheia
+    const oito = semanaTipo(Array.from({ length: 8 }, (_, k) => dia(0, `2027-07-${10 + k}`)));
+    expect(new Set(oito.dias.map((d) => d.semana)).size).toBe(7);
+    expect(semanaCheia(oito)).toBe(true);
   });
 });
 

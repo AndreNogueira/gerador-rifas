@@ -199,13 +199,15 @@ pump(6, lambda: not pr._espera and pr.l_erro.cget("text") == "")
 tmp = Path(tempfile.mkdtemp(prefix="precario-"))
 pdf = pr._guardar_pdf(str(tmp / "p.pdf"))
 png = pr._guardar_imagem(str(tmp / "p.png"))
+ok(str(pr.b_imagem.cget("state")) == "disabled" and not png.exists(), "«Guardar imagem» desenha no worker: o botão espera (#448)")
+pump(20, lambda: str(pr.b_imagem.cget("state")) == "normal")
 fich = pr._guardar_ficheiro(str(tmp / "p.precario"))
 ok(pdf and pdf.read_bytes().startswith(b"%PDF") and png and png.read_bytes()[:4] == b"\x89PNG" and fich and fich.stat().st_size > 200, "guarda o PDF, a imagem e o ficheiro .precario")
 guardado = extras.precario.de_bytes(fich.read_bytes())
 pr.v_preco["agua"].set("9")
 pr.linhas = [ln for ln in pr.linhas if ln["artigo"] != "pizza"]
 ok(pr._abrir_ficheiro(str(fich)), "abre o ficheiro guardado")
-ok(pr.precario() == guardado and pr.v_titulo.get() == "Festa da escola", "abrir o ficheiro repõe exatamente o preçário (titulo, linhas, precos e moeda)")
+ok(pr.precario() == guardado and pr.pode_fechar() and pr.v_titulo.get() == "Festa da escola", "abrir o ficheiro repõe exatamente o preçário (titulo, linhas, precos e moeda)")
 (tmp / "mau.precario").write_text("lixo", encoding="utf-8")
 mensagens.clear()
 ok(not pr._abrir_ficheiro(str(tmp / "mau.precario")) and mensagens, "um ficheiro que não é nosso é recusado com um aviso")
@@ -227,6 +229,12 @@ pr.v_tamanhos.set(False)
 pr._precos()
 ok(not pr.precario().tamanhos, "desligados, o preçário volta a um só preço")
 ok(pr._abrir_ficheiro(str(fich2)) and pr.v_tamanhos.get() and pr.precario() == p2, "abrir o ficheiro repõe os dois tamanhos, os rótulos e o segundo preço")
+pr.v_rotulo1.set("Extra-grande")
+ok(pr.v_rotulo1.get() == "Extra-gran", "a caixa dos rótulos não aceita mais letras do que as que cabem (#447)")
+pr.v_meu.set("Bolo 🎂"); pr._juntar()
+ok(pr._guardar_ficheiro(str(tmp / "nao.precario")) is None and "🎂" in pr.l_erro.cget("text") and not (tmp / "nao.precario").exists(),
+   "um preçário que não se voltava a abrir não se guarda e a janela diz porquê (#447)")
+pr._tirar(pr.linhas[-1]["chave"])
 pr.v_preco2["agua"].set("abc")
 pump(3, lambda: pr.l_erro.cget("text") != "")
 ok(pr.l_erro.cget("text") != "", "um segundo preço que não se lê mostra um aviso")
@@ -515,11 +523,91 @@ ok(not ed.winfo_exists(), "a janela do editor fecha")
 a._limpar_tudo()
 pump(0.3)
 
+# --- os meus guardados (#266): guardar com nome, usar, mudar o nome e apagar; numa pasta à parte, nunca os de quem corre o teste
+a.pasta_dados = Path(tempfile.mkdtemp(prefix="guardados-"))
+a.usar_galeria("natal", galeria.criar_template("natal", galeria.Textos("Rifa de Natal", "", (), "")), galeria.criar_algarismos())
+pump(40, lambda: a.prep is not None)
+a.v_fim.set("500"); a.v_digitos.set("5"); a.v_prefixos.set("A-, B-"); a.v_porfolha.set("3")
+a._abrir_extra("guardados", extras.Guardados)
+gu = a.w_extras["guardados"]
+pump(0.5)
+foto(gu, "guardados_vazio.png")
+for nome in ("Rifa de Natal", "Rifa da escola com um nome comprido, quase no limite de 60"):
+    gu.v_nome.set(nome)
+    ok(gu.guardar(), f"guarda «{nome}»")
+gu._mudar_nome("Rifa de Natal"); pump(0.3)
+foto(gu, "guardados_nome.png")
+gu.v_novo.set("Natal 2026")
+ok(gu.renomear() and {g.nome for g in gu.lista} >= {"Natal 2026"}, "muda o nome")
+pump(0.3)
+foto(gu, "guardados.png")
+a._limpar_tudo()
+gu.usar(gu._com_nome("Natal 2026"))
+pump(40, lambda: a.prep is not None)
+ok(a.prep is not None and (a.v_fim.get(), a.v_digitos.get(), a.v_prefixos.get(), a.v_porfolha.get()) == ("500", "5", "A-, B-", "3"),
+   "«Usar» repõe o modelo da galeria, os algarismos e as opções depois de «Limpar tudo»")
+a._limpar_tudo()
+a._abrir_extra("guardados", extras.Guardados)
+gu = a.w_extras["guardados"]
+for g_ in list(gu.lista):
+    gu.apagar(g_)
+ok(gu.lista == [] and not list((a.pasta_dados / "guardados").iterdir()), "apagar tira os guardados e as cópias dos ficheiros")
+gu.destroy()
+
+# --- calendário de atividades: «Acrescentar dia» não repete dias e desliga-se com a semana cheia (#438)
+a._abrir_extra("calendario", extras.Calendario)
+ca = a.w_extras["calendario"]
+for _ in range(9):
+    ca._mais_dia()
+ok(len(ca.dias) == 7 and len({d["semana"].get() for d in ca.dias}) == 7 and str(ca.b_mais_dia.cget("state")) == "disabled", "a semana tipo enche-se sem repetir dias e o botão desliga-se")
+pump(8, lambda: not ca._espera and ca._foto is not None)
+ok(ca.l_erro.cget("text") == "", "os 7 dias desenham-se")
+foto(ca, "calendario.png")
+ca.dias[0]["data"].set("2027-07-10")
+ok(str(ca.b_mais_dia.cget("state")) == "normal", "com datas pode ter mais dias")
+ca.destroy()
+
+# --- mudar o tema, a língua ou o modo não fecha as janelas de edição nem perde o que lá está; o Esc não as fecha e o X pergunta (#446)
+perguntas: list = []
+messagebox.askyesno = lambda *a, **k: perguntas.append(str(a[1])) or False
+edicao = {"precario": extras.Precario, "cartaz": extras.Cartaz, "calendario": extras.Calendario, "editor": extras.EditorTemplates}
+for nome, cls in edicao.items():
+    a._abrir_extra(nome, cls)
+pump(1.0)
+a.w_extras["precario"].v_meu.set("Bolo da avó"); a.w_extras["precario"]._juntar()
+a.w_extras["cartaz"].v_titulo.set("Arraial")
+a.w_extras["calendario"]._mais_atividade()
+a.w_extras["editor"].acrescentar("texto")
+pump(1.5)
+antes = {n: a.w_extras[n].estado() for n in edicao}
+a._mudar_lingua("English"); pump(0.4)
+a._definir_tema("dark"); pump(0.4)
+a._definir_visual("natal"); pump(1.0)
+ok(all(a.w_extras[n].winfo_exists() and a.w_extras[n].estado() == antes[n] for n in edicao), "mudar a língua, o modo e o visual não fecha as janelas de edição nem perde nada")
+for n in edicao:
+    a.w_extras[n].lift()
+    foto(a.w_extras[n], f"escuro_{n}.png")
+    a.w_extras[n].focus_force()
+    a.w_extras[n].event_generate("<Escape>")
+pump(0.3)
+ok(all(a.w_extras[n].winfo_exists() for n in edicao) and not perguntas, "o Esc não fecha as janelas de edição")
+a._fechar()
+ok(a.winfo_exists() and len(perguntas) == 1, "sair da app com janelas alteradas pergunta, e «Não» fica")
+for n in edicao:
+    a.w_extras[n].fechar()
+ok(all(a.w_extras[n].winfo_exists() for n in edicao) and len(perguntas) == 5, "o X de cada janela alterada pergunta, e «Não» fica")
+messagebox.askyesno = lambda *a, **k: True
+for n in edicao:
+    a.w_extras[n].fechar()
+ok(not any(a.w_extras[n].winfo_exists() for n in edicao), "com «Sim» fecham")
+a._definir_visual("auto"); a._definir_tema("light"); a._mudar_lingua(i18n.LINGUAS["pt"])
+pump(0.3)
+
 # --- as 22 linguas: os menus e as janelas abrem sem faltar texto
 for lg in i18n.LINGUAS:
     a._mudar_lingua(i18n.LINGUAS[lg])
     pump(0.15)
-    for nome, cls in (("opcoes", extras.Opcoes), ("editor", extras.EditorTemplates), ("sorteio", extras.Sorteio)):
+    for nome, cls in (("opcoes", extras.Opcoes), ("editor", extras.EditorTemplates), ("sorteio", extras.Sorteio), ("guardados", extras.Guardados)):
         a._abrir_extra(nome, cls)
         a.w_extras[nome].update()
         a.w_extras[nome].destroy()

@@ -5,8 +5,6 @@ Os textos que a pessoa escreve (titulo, organizacao, premios, data, preco, n.o d
 """
 from __future__ import annotations
 
-import asyncio
-from concurrent.futures.process import BrokenProcessPool
 from typing import Annotated
 
 from core import ErroRifas, galeria, i18n
@@ -15,7 +13,7 @@ from pydantic import BaseModel, Field, StringConstraints
 
 from . import trabalhos
 from .modelos import ErroApi, Sessao
-from .rotas import (Novo, Ocupado, _raise_error, _reason, _busy, _session, light, language,
+from .rotas import (Novo, _busy, _session, light, pedir_imagem, language,
                     contar_ficheiros, heavy, service, trocar_ficheiros, Servico)
 from .sessoes import vista
 
@@ -44,15 +42,8 @@ async def preview(desenho: str = Query(max_length=20), t: str = Query("", max_le
                  a: str = Query("", max_length=galeria.MAX_AUTORIZACAO), tamanho: str = Query("grande", max_length=20),
                  serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
     """O PNG do desenho com estes textos (so se desenha, nada se guarda)."""
-    try:
-        r = await serv.motor.curto(trabalhos.galeria_png, desenho, galeria.Textos(t, o, tuple(p), d, v, a), lg, tamanho,
-                                     110 if tamanho == "grande" else 160)
-    except Ocupado:
-        raise _busy(lg) from None
-    except (asyncio.TimeoutError, BrokenProcessPool) as e:
-        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e, lg)), "erro") from None
-    if r[0] != "ok":
-        _raise_error(r, lg)
+    r = await pedir_imagem(serv, lg, trabalhos.galeria_png, desenho, galeria.Textos(t, o, tuple(p), d, v, a), lg, tamanho,
+                           110 if tamanho == "grande" else 160)
     return Response(r[1], media_type="image/png", headers={
         "Cache-Control": "private, max-age=120", "Vary": "X-Lingua, Accept-Language", "X-Content-Type-Options": "nosniff"})      # os rotulos mudam com a lingua
 

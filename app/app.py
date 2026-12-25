@@ -93,7 +93,7 @@ def selftest(destino: Path) -> int:
                 tut.update()
             tut.destroy()
         app._mudar_lingua(i18n.LINGUAS["pt"])
-        for classe in (extras.Opcoes, extras.Galeria, extras.Precario, extras.EditorTemplates, extras.EtiquetasNumeradas, extras.Sorteio, extras.Calendario):       # as janelas «Extras» abrem
+        for classe in (extras.Opcoes, extras.Galeria, extras.Precario, extras.EditorTemplates, extras.EtiquetasNumeradas, extras.Sorteio, extras.Calendario, extras.Guardados):       # as janelas «Extras» abrem
             j = classe(app)
             j.update()
             j.destroy()
@@ -115,6 +115,7 @@ class App(ctk.CTk):
     def __init__(self, usar_config: bool = True) -> None:
         super().__init__()
         self.usar_config = usar_config
+        self.pasta_dados = DADOS                           # onde ficam «Os meus guardados»
         self.cfg = ler_config() if usar_config else {}
         modo = self.cfg.get("tema") if usar_config else "light"
         self.modo_tema = modo if modo in MODOS_TEMA else "system"
@@ -421,6 +422,8 @@ class App(ctk.CTk):
             self.e_nome.insert(0, self.v_nome.get())
 
         def ao_escrever(_=None):
+            if len(self.e_nome.get()) > core.pedido_ficheiro.MAX_NOME:        # o que cabe em «Guardar pedido»
+                self.e_nome.delete(core.pedido_ficheiro.MAX_NOME, "end")
             self.v_nome.set(self.e_nome.get())
             self.e_nome.configure(border_color=C["borda"])
         self.e_nome.bind("<KeyRelease>", ao_escrever)
@@ -653,6 +656,7 @@ class App(ctk.CTk):
         m.add_separator()
         m.add_command(label=t("win_guardar_pedido"), command=self._guardar_pedido)
         m.add_command(label=t("win_abrir_pedido"), command=self._abrir_pedido, state=livre)
+        m.add_command(label=t("web_guardados_titulo") + "…", command=lambda: self._abrir_extra("guardados", extras.Guardados), state=livre)
 
     def _preencher_idioma(self, m: tk.Menu) -> None:
         self.v_lingua.set(i18n.atual())
@@ -757,7 +761,10 @@ class App(ctk.CTk):
         topico = self.tut.indice if (self.tut is not None and self.tut.winfo_exists()) else None
         self._estado_visor = self.visor.estado()
         for w in self.winfo_children():
-            w.destroy()
+            if isinstance(w, extras.Janela):           # as janelas «Extras» ficam: o que la se escreveu nao esta em mais lado nenhum (#446)
+                w.mudou_o_tema()
+            else:
+                w.destroy()
         self.tut = None
         self._sub_tema = None
         self._sub_visual = None
@@ -842,6 +849,8 @@ class App(ctk.CTk):
 
     def _fechar(self) -> None:
         if self.a_gerar and not messagebox.askyesno(t("app_nome"), t("sair_a_gerar")):
+            return
+        if not all(w.pode_fechar() for w in self.winfo_children() if isinstance(w, extras.Janela)):
             return
         self.cancelar.set()
         self._guardar_config()
@@ -1103,7 +1112,12 @@ class App(ctk.CTk):
                 "cor_numeros": self.v_cor_numeros.get(), "logo_pos": self.v_logo_pos.get(), "logo_tam": self.v_logo_tam.get()}
 
     def _guardar_pedido(self) -> Path | None:
-        """Pergunta onde guardar e escreve o pedido. O caminho, ou None se desistiu/falhou."""
+        """Pergunta onde guardar e escreve o pedido. O caminho, ou None se desistiu/falhou ou se um campo nao se consegue guardar (e diz qual)."""
+        try:
+            campos = core.pedido_ficheiro.normalizar(self._campos_do_pedido())
+        except core.ErroRifas as e:
+            messagebox.showwarning(t("app_nome"), str(e))
+            return None
         base = core.nome_seguro(self.v_nome.get()) or "pedido"
         p = filedialog.asksaveasfilename(title=t("win_guardar_pedido").rstrip("…"), initialdir=self._dir_de(self.v_saida), initialfile=base + core.pedido_ficheiro.EXTENSAO,
                                          defaultextension=core.pedido_ficheiro.EXTENSAO,
@@ -1111,7 +1125,7 @@ class App(ctk.CTk):
         if not p:
             return None
         try:
-            Path(p).write_bytes(core.pedido_ficheiro.para_bytes(self._campos_do_pedido()))
+            Path(p).write_bytes(core.pedido_ficheiro.para_bytes(campos))
         except OSError as e:
             messagebox.showerror(t("app_nome"), t("erro_inesperado", erro=e))
             return None
@@ -1159,6 +1173,29 @@ class App(ctk.CTk):
             self._recalcular_folha()
         self._resumo()
         self._guardar_config()
+
+    def _guardado_atual(self, nome: str) -> core.guardados_armazem.GuardadoComCaminhos:
+        """O que esta na janela, pronto para «Os meus guardados». O modelo e os algarismos da galeria vivem numa pasta temporaria: guarda-se uma copia."""
+        ficheiros = [self.v_template.get(), self.v_alg.get()]
+        novo = core.guardados_armazem.de_pedido(nome, self._campos_do_pedido(), *ficheiros, int(time.time()))
+        if self._pasta_galeria is not None:
+            novo.template_caminho, novo.algarismos_caminho = (
+                core.guardados_armazem.copiar_ficheiro(self.pasta_dados, f) if f and Path(f).parent == self._pasta_galeria else f for f in ficheiros)
+        return novo
+
+    def _usar_guardado(self, g: core.guardados_armazem.GuardadoComCaminhos) -> None:
+        """Repoe um guardado: os campos, o modelo e os algarismos dele. A pasta de destino fica; o logotipo sai (nao faz parte do guardado)."""
+        campos, saida = {**self._campos_do_pedido(), **core.guardados_armazem.para_pedido(g)}, self.v_saida.get()
+        self._limpar_tudo()
+        self.v_saida.set(saida)
+        self.v_alg.set(g.algarismos_caminho)
+        if g.template_caminho:
+            self.v_template.set(g.template_caminho)
+            self._info_template_anterior = str(Path(g.template_caminho))        # nao e um modelo novo: valem os algarismos e a folha do guardado
+        self._aplicar_pedido(campos)
+        self._analisar()
+        if not g.template_caminho and not g.algarismos_caminho:
+            messagebox.showwarning(t("app_nome"), t("web_guardados_sem_ficheiros"))
 
     def usar_galeria(self, desenho: str, modelo: bytes, algarismos: bytes) -> None:
         """«Usar este template» da galeria: guarda o template e os algarismos numa pasta temporaria e continua como se os tivesse escolhido."""
@@ -1221,6 +1258,20 @@ class App(ctk.CTk):
         if j is not None and j.winfo_exists():
             j.resultado(token, png, erro)
 
+    def _ev_imagem(self, janela: str, destino: str, png: bytes | None, erro: Exception | None) -> None:
+        """«Guardar imagem» do preçario ou do cartaz: o PNG chegou do worker e grava-se agora, mesmo que a janela ja se tenha fechado."""
+        try:
+            if erro is not None:
+                raise erro
+            Path(destino).write_bytes(png)
+            self._escrever_log(t("win_guardado", nome=Path(destino).name))
+        except Exception as e:
+            messagebox.showerror(t("app_nome"), str(e) if isinstance(e, core.ErroRifas) else t("erro_inesperado", erro=e))
+        finally:
+            j = self.w_extras.get(janela)
+            if j is not None and j.winfo_exists():
+                j.b_imagem.configure(state="normal")
+
     # -- fila (worker -> interface)
     def _escrever_log(self, m: str) -> None:
         self.log_linhas.append(m)
@@ -1234,11 +1285,24 @@ class App(ctk.CTk):
         try:
             while time.monotonic() < limite:
                 ev = self.fila.get_nowait()
-                getattr(self, "_ev_" + ev[0])(*ev[1:])
+                try:
+                    getattr(self, "_ev_" + ev[0])(*ev[1:])
+                except Exception as e:         # um evento que corre mal nao deixa os seguintes por tratar (#448)
+                    self._evento_falhou(e)
         except queue.Empty:
             pass
-        if not self._a_fechar:
-            self.after(50, self._ler_fila)
+        finally:
+            if not self._a_fechar:
+                self.after(50, self._ler_fila)
+
+    def _evento_falhou(self, e: Exception) -> None:
+        """Escreve no registo a classe do erro e onde foi (a mensagem pode levar nomes de ficheiros) e volta a ligar os botoes."""
+        onde = traceback.extract_tb(e.__traceback__)[-1]
+        try:
+            self._escrever_log(t("erro_inesperado", erro=f"{type(e).__name__} ({Path(onde.filename).name}:{onde.lineno})"))
+            self._estado_botoes()
+        except Exception:
+            pass
 
     def _ev_log(self, m: str) -> None:
         self._escrever_log(m)

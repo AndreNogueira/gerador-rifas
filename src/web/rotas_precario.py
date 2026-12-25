@@ -7,7 +7,6 @@ from __future__ import annotations
 import asyncio
 import json
 import urllib.parse
-from concurrent.futures.process import BrokenProcessPool
 from typing import Annotated
 
 from core import ErroRifas, etiquetas, i18n, moeda, precario, precario_catalogo
@@ -16,7 +15,7 @@ from pydantic import BaseModel, Field, StringConstraints
 
 from . import partilhas, trabalhos
 from .modelos import ErroApi
-from .rotas import Ocupado, _raise_error, _reason, _busy, base_indisponivel, light, limitar_gravacoes, language, heavy, service, Servico
+from .rotas import base_indisponivel, light, pedir_imagem, limitar_gravacoes, language, heavy, service, Servico
 
 router = APIRouter(prefix="/api/precario", tags=["precario"])
 
@@ -98,14 +97,7 @@ def catalog(resposta: Response, mes: int | None = Query(None, ge=1, le=12), lg: 
 
 
 async def _png(pedido: PedidoPrecario, serv: Servico, lg: str, dpi: int) -> bytes:
-    try:
-        r = await serv.motor.curto(trabalhos.precario_png, pedido.model_dump(), lg, dpi)
-    except Ocupado:
-        raise _busy(lg) from None
-    except (asyncio.TimeoutError, BrokenProcessPool) as e:
-        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e, lg)), "erro") from None
-    if r[0] != "ok":
-        _raise_error(r, lg)
+    r = await pedir_imagem(serv, lg, trabalhos.precario_png, pedido.model_dump(), lg, dpi)
     return r[1]
 
 
@@ -164,14 +156,7 @@ async def labels_pdf(pedido: PedidoEtiquetas, serv: Servico = Depends(service), 
 @router.post("/etiquetas-previa.png", dependencies=[Depends(light)])
 async def labels_preview(pedido: PedidoEtiquetas, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
     """O PNG da 1.ª folha das etiquetas, para ver antes de imprimir: desenha-se, não se guarda nada."""
-    try:
-        r = await serv.motor.curto(trabalhos.etiquetas_png, pedido.model_dump(), lg, 110)
-    except Ocupado:
-        raise _busy(lg) from None
-    except (asyncio.TimeoutError, BrokenProcessPool) as e:
-        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e, lg)), "erro") from None
-    if r[0] != "ok":
-        _raise_error(r, lg)
+    r = await pedir_imagem(serv, lg, trabalhos.etiquetas_png, pedido.model_dump(), lg, 110)
     return Response(r[1], media_type="image/png", headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
 

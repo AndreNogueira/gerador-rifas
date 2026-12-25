@@ -4,16 +4,13 @@ QR de verificação, folhas). Os textos só entram no PDF que se desenha; as mé
 """
 from __future__ import annotations
 
-import asyncio
-from concurrent.futures.process import BrokenProcessPool
-
 from core import ErroRifas, i18n, vales
 from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel, Field
 
 from . import trabalhos
 from .modelos import ErroApi, Sessao
-from .rotas import (Novo, Ocupado, Servico, _raise_error, _reason, _busy, _session, light, language,
+from .rotas import (Novo, Servico, _busy, _session, light, pedir_imagem, language,
                     contar_ficheiros, heavy, service, trocar_ficheiros)
 from .sessoes import vista
 
@@ -36,14 +33,7 @@ class PedidoVale(BaseModel):
 @router.post("/vales/previa.png", dependencies=[Depends(light)])
 async def preview(pedido: PedidoVale, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
     """O PNG do vale com estes textos (só se desenha, nada se guarda). Um vale que não presta dá um aviso traduzido em vez de uma imagem."""
-    try:
-        r = await serv.motor.curto(trabalhos.vale_png, pedido.vale(), lg, 110)
-    except Ocupado:
-        raise _busy(lg) from None
-    except (asyncio.TimeoutError, BrokenProcessPool) as e:
-        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e, lg)), "erro") from None
-    if r[0] != "ok":
-        _raise_error(r, lg)
+    r = await pedir_imagem(serv, lg, trabalhos.vale_png, pedido.vale(), lg, 110)
     return Response(r[1], media_type="image/png", headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
 

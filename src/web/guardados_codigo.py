@@ -59,7 +59,3 @@ class GuardadosCodigo(BaseSql):
             return None
         nome, dados = linhas[0]
         return nome, json.loads(dados)
-
-    def limpar_expirados(self) -> int:
-        """Apaga os códigos com mais de 90 dias (usado pelos testes; `criar` já o faz sozinho). Devolve quantos apagou."""
-        return len(self._executar("DELETE FROM guardados_codigo WHERE criado_em < %s RETURNING codigo", (self._expirado_antes(),)))

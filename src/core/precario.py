@@ -148,7 +148,7 @@ def validar(p: Precario) -> None:
             raise ErroRifas("err_precario_texto", car="?")
         if ln.artigo and ln.emoji and ln.emoji not in cat.ARTIGOS[ln.artigo].icones:       # um artigo só aceita as imagens que o catálogo lhe oferece
             raise ErroRifas("err_precario_texto", car="?")
-        if ln.preco is not None and not 0 <= ln.preco <= mod_moeda.MAX_VALOR:
+        if any(x is not None and not 0 <= x <= mod_moeda.MAX_VALOR for x in (ln.preco, ln.preco2)):
             raise ErroRifas("err_precario_texto", car="?")
     if isinstance(p.moeda, mod_moeda.MoedaInventada):
         try:
@@ -162,11 +162,6 @@ def validar(p: Precario) -> None:
 QUADRO = galeria.Desenho("quadro", "Quadro negro", (0.42, 0.28, 0.15), (0.99, 0.86, 0.38), (0.10, 0.19, 0.16), (0.10, 0.19, 0.16), "escola")
 DESENHOS = (*galeria.DESENHOS, QUADRO)
 POR_ID = {d.id: d for d in DESENHOS}
-
-
-def desenho_de(id_: str):
-    """O desenho (da galeria ou o quadro negro) ou `KeyError`."""
-    return POR_ID[id_]
 
 
 def hex_de(rgb) -> str:
@@ -870,9 +865,12 @@ MAX_BYTES = 60_000
 
 
 def para_bytes(p: Precario) -> bytes:
-    """O ficheiro (UTF-8) com o preçário: o mesmo dicionário de `para_dict`, com o formato e a versão."""
+    """O ficheiro (UTF-8) com o preçário: o mesmo dicionário de `para_dict`, com o formato e a versão. Um preçário que `de_bytes` não voltasse a abrir
+    levanta já o erro (#447): nunca se escreve um ficheiro que não serve."""
     import json
-    return (json.dumps({"formato": FORMATO_FICHEIRO, "versao": VERSAO_FICHEIRO, "precario": para_dict(p)}, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    dados = (json.dumps({"formato": FORMATO_FICHEIRO, "versao": VERSAO_FICHEIRO, "precario": para_dict(p)}, ensure_ascii=False, indent=2) + "\n").encode("utf-8")
+    de_bytes(dados, p.lingua)
+    return dados
 
 
 def de_bytes(dados: bytes, lingua: str | None = None) -> Precario:
