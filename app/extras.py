@@ -152,11 +152,12 @@ class Opcoes(Janela):
         linha = ctk.CTkFrame(c, fg_color="transparent")
         linha.pack(fill="x", padx=16, pady=(8, 12))
         self.etiqueta(linha, t("web_logo_posicao")).pack(side="left")
-        self.seg = ctk.CTkSegmentedButton(linha, values=[s for _, s in CANTOS], corner_radius=8, height=34, width=150,
+        self.cantos = {core.lugares.AUTO: t("web_precario_auto"), **dict(CANTOS)}
+        self.seg = ctk.CTkSegmentedButton(linha, values=list(self.cantos.values()), corner_radius=8, height=34, width=150,
                                           selected_color=C["acento_suave"], selected_hover_color=C["acento_suave"],
                                           unselected_color=C["campo"], unselected_hover_color=C["borda"], text_color=C["texto"],
                                           fg_color=C["campo"], command=self._canto)
-        self.seg.set(dict(CANTOS)[a.v_logo_pos.get()])
+        self.seg.set(self.cantos[a.v_logo_pos.get()])
         self.seg.pack(side="left", padx=8)
         self.etiqueta(linha, t("web_logo_tamanho") + " (%)").pack(side="left", padx=(8, 0))
         a._entrada(linha, a.v_logo_tam, width=56).pack(side="left", padx=6)
@@ -194,7 +195,7 @@ class Opcoes(Janela):
         self.app.v_logo.set("")
 
     def _canto(self, simbolo: str) -> None:
-        self.app.v_logo_pos.set(next(c for c, s in CANTOS if s == simbolo))
+        self.app.v_logo_pos.set(next(c for c, s in self.cantos.items() if s == simbolo))
 
     def destroy(self) -> None:
         for var, tr in ((self.app.v_cor_numeros, getattr(self, "_tr_cor", None)), (self.app.v_logo, getattr(self, "_tr_logo", None))):
@@ -1258,7 +1259,7 @@ class Precario(Janela):
         try:
             self.fotos[chave] = precario.foto_de_bytes(Path(ficheiro).read_bytes())
         except (core.ErroRifas, OSError) as e:
-            self.l_erro.configure(text=str(e) if isinstance(e, core.ErroRifas) else t("err_editor_imagem"))
+            self.l_erro.configure(text=str(e) if isinstance(e, core.ErroRifas) else t("err_foto", mb=precario.MAX_FOTO_BYTES // 1_000_000))
             return False
         self.l_erro.configure(text="")
         self._precos()

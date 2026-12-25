@@ -315,11 +315,13 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_precario_foto_tirar: "Tirar a foto",
     web_precario_fotos_dica: "Pode pôr a sua foto em cada artigo.",
     err_editor_imagem: "Não foi possível usar esta imagem. Escolha um PNG ou JPG até 1 MB e 2000 px de lado.",
+    err_foto: "Não foi possível usar esta fotografia. Escolha um PNG ou JPG até {mb} MB.",
     web_precario_tamanhos: "Dois tamanhos (dois preços por artigo)",
     web_precario_rotulos: "Nomes dos dois tamanhos",
     web_precario_tamanho_1: "Pequeno",
     web_precario_tamanho_2: "Grande",
     web_precario_previa: "Pré-visualização do preçário",
+    web_etiquetas_total: "{n} etiquetas em {folhas} folha(s) A4, para cortar pelas guias.",
     web_precario_pdf: "Descarregar PDF",
     web_precario_imagem: "Descarregar imagem",
     web_precario_vazio: "Escolha pelo menos um artigo.",
@@ -606,6 +608,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_changelog_resumo: "This is a translated summary.",
     web_versao: "Version {versao}",
     app_nome: "Raffle Generator",
+    web_calendario_titulo: "Activity calendar",
+    web_calendario_atividade: "Activity",
     m_idioma: "Language",
     web_topo: "Back to top",
     web_lp_nome: "Numbered raffle tickets",
@@ -639,11 +643,11 @@ export const CAMPOS_PADRAO: Campos = {
   saltar: "",
   cor_serie: "",
   marcas: "",
-  logo_posicao: "sd",
+  logo_posicao: "",
   logo_tamanho: "25",
   cor_numeros: "",
   qr: "",
-  qr_posicao: "ie",
+  qr_posicao: "",
   qr_tamanho: "28",
   qr_id: "",
   assinatura: "",
@@ -686,6 +690,8 @@ export class ServidorFalso {
   porDefeito = "pt";
   donativoUrl = "";
   exportarErro = "";
+  /** O aviso da pré-visualização (o logótipo ou o QR por cima de um número). */
+  avisoPrevia = "";
   galeriaErro = "";
   /** Se preenchido, o preçário responde 422 com este texto (pré-visualização e descarregar). */
   precarioErro = "";
@@ -1346,6 +1352,7 @@ export class ServidorFalso {
           n: (s.previa?.n ?? 0) + 1,
           titulo: "Pré-visualização · números 0001 a 0005",
           url: `/api/sessoes/${id}/previa.pdf?n=${(s.previa?.n ?? 0) + 1}`,
+          aviso: this.avisoPrevia,
         },
       };
       this.sessoes.set(id, novo);

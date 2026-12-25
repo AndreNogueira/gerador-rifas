@@ -15,6 +15,15 @@ html {
     radial-gradient(circle at 12% 0%, color-mix(in srgb, var(--destaque) 10%, transparent), transparent 40rem),
     var(--fundo);
 }
+// sem JavaScript: o aviso num cartão, legível por cima da faixa de cor do topo
+noscript p {
+  position: relative;
+  margin: 1rem;
+  padding: 1rem;
+  border-radius: var(--raio-c);
+  background: var(--cartao);
+  color: var(--texto);
+}
 body {
   position: relative;
   margin: 0;

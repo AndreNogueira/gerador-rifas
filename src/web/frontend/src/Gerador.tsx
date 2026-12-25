@@ -486,6 +486,11 @@ function Visor({
           {erro}
         </p>
       )}
+      {!erro && sessao?.previa?.aviso && (
+        <p role="status" className="suave" data-testid="previa-aviso">
+          {sessao.previa.aviso}
+        </p>
+      )}
       {url ? (
         sem_visor_de_pdf() ? (
           // browsers sem visor de PDF (Chrome do Android): uma imagem da 1.ª página; «Abrir noutra janela» continua a abrir o PDF

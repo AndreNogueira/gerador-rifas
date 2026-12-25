@@ -156,6 +156,19 @@ describe("«Acrescentar dia» (#423)", () => {
   });
 });
 
+describe("mudar de língua sem mexer", () => {
+  it("o título e a atividade de partida seguem a língua e «Recomeçar» não pergunta", async () => {
+    const u = userEvent.setup();
+    await screen.findByTestId("calendario-previa");
+    await u.selectOptions(screen.getByTestId("lingua"), "en");
+    await waitFor(() => expect(screen.getByTestId("calendario-titulo")).toHaveValue("Activity calendar"));
+    expect(screen.getByTestId("calendario-atividade-0-nome")).toHaveValue("Activity");
+    await u.click(screen.getByTestId("calendario-recomecar"));
+    expect(screen.queryByTestId("dialogo-texto")).toBeNull();
+    expect(localStorage.getItem("rifas.calendario")).toBeNull();
+  });
+});
+
 describe("«Recomeçar»", () => {
   it("sem alterações não pergunta; com alterações pede confirmação e cancelar não apaga nada", async () => {
     const u = userEvent.setup();

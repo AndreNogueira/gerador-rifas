@@ -7,6 +7,7 @@ import {
   inteiroPositivo,
   lerDinheiro,
   lerInteiro,
+  lerPreco,
   MOEDAS,
   moedaPadrao,
 } from "./rentabilidade";
@@ -154,6 +155,17 @@ describe("leitura do que se escreve (#329)", () => {
   ])("«%s» não se percebe (nem se adivinha)", (texto) => {
     expect(lerDinheiro(texto, "pt")).toBeNull();
     expect(centavos(texto, "pt")).toBe(0);
+  });
+
+  test("o teto do preço é o de `core/moeda.py`: 9 999 999,99 passa, dez milhões não (#461)", () => {
+    expect(lerPreco("9999999,99", "pt")).toBe(999_999_999);
+    expect(lerPreco("10000000", "pt")).toBeNull();
+    const c = { outrosCustos: "", nBilhetes: "100", percentagem: "" };
+    // os custos não têm esse teto: 25 milhões de dongs são menos de mil euros
+    expect(camposIlegiveis({ ...c, custoPremios: "25.000.000đ", precoBilhete: "50.000đ" }, "vi")).toEqual([]);
+    expect(camposIlegiveis({ ...c, custoPremios: "", precoBilhete: "10000000" }, "pt")).toEqual([
+      "precoBilhete",
+    ]);
   });
 
   test("quantidades: qualquer separador de milhares sai; decimais não são quantidades", () => {

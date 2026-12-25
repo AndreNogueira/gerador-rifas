@@ -81,6 +81,12 @@ def test_logotipo_a_partir_de_ficheiro(tmp_path):
     assert (m.largura, m.altura, m.posicao, m.tamanho) == (120, 60, "ie", 30)
 
 
+def test_o_canto_automatico_grava_se_no_pedido_e_o_logotipo_aceita_o(tmp_path):
+    from core import lugares, pedido_ficheiro
+    assert marca.ler_ficheiro(_png(tmp_path), lugares.AUTO, 30).posicao == lugares.AUTO
+    assert pedido_ficheiro.de_bytes(pedido_ficheiro.para_bytes({"logo_pos": lugares.AUTO, "fim": "10"}))["logo_pos"] == lugares.AUTO
+
+
 def test_logotipo_inexistente_ou_que_nao_e_imagem_e_err_logotipo(tmp_path):
     assert erro_de(marca.ler_ficheiro, tmp_path / "nao-existe.png")[1] == "err_logotipo"
     falso = tmp_path / "x.png"

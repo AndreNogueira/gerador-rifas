@@ -1,5 +1,6 @@
 """O changelog do site: o formato do ficheiro, a API e a regra de que a 1.a versao e a que esta em producao."""
 import re
+from pathlib import Path
 
 import pytest
 
@@ -49,6 +50,33 @@ def test_o_html_inicial_traz_o_resumo_com_o_prefixo_da_lingua(tmp_path, lg):
     prefixo = "" if lg == "pt" else f"/{lg}"
     assert re.findall(r'<a href="([^"]+)">', resumo) == [prefixo + c for c in ("/sorteio", "/cartaz", "/calendario-de-atividades", "/criar", "/criar")]
     assert "](/" not in pagina
+
+
+@pytest.mark.parametrize("lg", list(i18n.LINGUAS))
+def test_o_html_do_changelog_fica_abaixo_de_15_kb(lg, monkeypatch):
+    """#417: medido com a casca do frontend (`index.html`), em bytes e sem compressao."""
+    casca = (Path(__file__).resolve().parents[1] / "src/web/frontend/index.html").read_text(encoding="utf-8")
+    render = lambda: seo.renderizar(casca, seo.ROTAS["/changelog"], "https://gerador-rifas-cv35.onrender.com", lg)
+    pagina = render()
+    assert len(pagina.encode()) < 15_000, len(pagina.encode())
+    reais = changelog.entradas(lg)
+    assert all(f'<section id="{e.versao}">' in pagina for e in reais[:6])
+    # o pior caso: a versao mais recente vai por inteiro mesmo no limite do orcamento (a folga de 200 bytes e a das etiquetas)
+    cheia = changelog.Entrada("9.0.0", "2026-01-01", [changelog.Seccao("x", ["y" * (seo.MAX_CHANGELOG_POR_INTEIRO - 200)])], [])
+    monkeypatch.setattr(changelog, "entradas", lambda _: (cheia, *reais))
+    pagina = render()
+    assert "y" * 100 in pagina and len(pagina.encode()) < 15_000, len(pagina.encode())
+
+
+def test_a_versao_mais_recente_so_vai_por_inteiro_se_couber(monkeypatch):
+    """#417: por grande que a secção cresça, fica o resumo; das versões antigas nunca vão as secções."""
+    def entrada(versao, itens):
+        return changelog.Entrada(versao, "2026-01-01", [changelog.Seccao("Novo", [f"item {versao} {n}" for n in range(itens)])], [f"resumo {versao}"])
+
+    for itens, inteira in ((3, True), (5000, False)):
+        monkeypatch.setattr(changelog, "entradas", lambda lg, itens=itens: (entrada("2.0.0", itens), entrada("1.0.0", 1)))
+        corpo = seo._body_changelog("pt")
+        assert ("item 2.0.0 2" in corpo) is inteira and "resumo 2.0.0" in corpo and "resumo 1.0.0" in corpo and "item 1.0.0" not in corpo
 
 
 def test_o_html_do_changelog_escapa_o_texto_e_so_liga_caminhos_do_site():

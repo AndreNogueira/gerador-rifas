@@ -175,7 +175,7 @@ class App(ctk.CTk):
         self.v_prefixos, self.v_saltar = ctk.StringVar(), ctk.StringVar()
         self.v_cor_serie, self.v_marcas = tk.BooleanVar(value=False), tk.BooleanVar(value=False)
         self.v_cor_numeros, self.v_logo = ctk.StringVar(), ctk.StringVar()
-        self.v_logo_pos, self.v_logo_tam = ctk.StringVar(value="sd"), ctk.StringVar(value=str(core.marca.TAMANHO_PADRAO))
+        self.v_logo_pos, self.v_logo_tam = ctk.StringVar(value=core.lugares.AUTO), ctk.StringVar(value=str(core.marca.TAMANHO_PADRAO))
         self._pasta_galeria: Path | None = None            # onde estao o template e os algarismos da galeria (temporaria)
         self.w_extras: dict = {}
         self.v_tema = tk.StringVar(value=self.modo_tema)
@@ -985,6 +985,8 @@ class App(ctk.CTk):
             try:
                 png = core.pedido.previa_png(prep, tr, dpi=200)
                 self.fila.put(("previa", png, tr, prep.por_pagina))
+                if core.lugares.tapa_numero(prep, tr.marca, tr.qr, tr.prefixos):
+                    self.fila.put(("log", core.msg("aviso_tapa_numero")))
             except Exception as e:
                 self.fila.put(("previa_erro", e))
         self.pool.submit(trabalho)
@@ -1392,7 +1394,7 @@ class App(ctk.CTk):
                          (self.v_porfolha, "")):
             v.set(valor)
         for v, valor in ((self.v_prefixos, ""), (self.v_saltar, ""), (self.v_cor_serie, False), (self.v_marcas, False),
-                         (self.v_cor_numeros, ""), (self.v_logo, ""), (self.v_logo_pos, "sd"),
+                         (self.v_cor_numeros, ""), (self.v_logo, ""), (self.v_logo_pos, core.lugares.AUTO),
                          (self.v_logo_tam, str(core.marca.TAMANHO_PADRAO))):
             v.set(valor)
         self._apagar_pasta_galeria()
