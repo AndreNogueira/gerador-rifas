@@ -443,7 +443,7 @@ T = {
     "web_changelog_resumo": "Això és un resum traduït: l'historial complet, amb tots els detalls, és en portuguès.",
     "web_versao": "Versió {versao}",
     "win_fechar": "Tanca",
-    "win_fechar_alterada": "«{nome}» té canvis. Si tanqueu la finestra, es perdran. Voleu tancar-la igualment?",
+    "win_fechar_alterada": "«{nome}» té canvis. Si continueu, es perdran. Voleu continuar igualment?",
     "win_guardados_renomear": "Canvia el nom",
     "tut_onde_menu": "On: menú «{menu}» → «{item}».",
     "tut_onde_web": "On: «{item}».",

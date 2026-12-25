@@ -31,7 +31,8 @@ CANTOS = (("se", "↖"), ("sd", "↗"), ("ie", "↙"), ("id", "↘"))
 
 class Janela(ctk.CTkToplevel):
     """Base: janela filha da principal, no mesmo estilo, que fecha com Esc. As de edição (`EDICAO`) não: o que lá se faz não está em mais lado
-    nenhum, por isso dizem em `estado()` o que têm e, se mudou desde `marcar_guardada()`, perguntam antes de fechar (#446)."""
+    nenhum, por isso dizem em `estado()` o que têm e, se mudou desde `marcar_guardada()`, perguntam antes de fechar (#446) ou de trocar tudo por
+    um ficheiro ou por outra ocasião (#490)."""
 
     EDICAO = False
 
@@ -996,7 +997,7 @@ class Precario(Janela):
         esq.grid(row=0, column=0, sticky="ns", padx=(14, 0), pady=12)
         self.etiqueta(esq, t("web_precario_intro"), wraplength=400).pack(fill="x", pady=(0, 6))
         self.etiqueta(esq, t("web_precario_ocasiao")).pack(fill="x")
-        self.m_ocasiao = self._menu(esq, [self._nome_ocasiao(o) for o in self.ocasioes], self._escolher_ocasiao)
+        self.m_ocasiao = self._menu(esq, [self._nome_ocasiao(o) for o in self.ocasioes], self._mudar_ocasiao)
         self.m_ocasiao.pack(fill="x", pady=(0, 6))
         self.etiqueta(esq, t("web_precario_aspeto")).pack(fill="x")
         self.m_desenho = self._menu(esq, [d.nome for d in precario.DESENHOS], self._mudar_desenho)
@@ -1129,6 +1130,17 @@ class Precario(Janela):
         return ("★ " if self.sugerida is not None and self.sugerida.id == o.id else "") + precario_catalogo.nome(o, self.lingua)
 
     # -- escolhas
+    def _mudar_ocasiao(self, nome: str) -> None:
+        """A pessoa escolheu outra ocasião no menu: troca os artigos, o desenho e as cores, por isso pergunta primeiro se há alterações. Andar de
+        ocasião em ocasião sem mexer em mais nada não é uma alteração."""
+        limpa = self.estado() == self._guardado
+        if not limpa and not self.pode_fechar():
+            self.m_ocasiao.set(self._nome_ocasiao(precario_catalogo.OCASIOES[self._ocasiao_anterior]))      # o menu já mostrava a nova
+            return
+        self._escolher_ocasiao(nome)
+        if limpa:
+            self.marcar_guardada()
+
     def _escolher_ocasiao(self, nome: str) -> None:
         o = next((x for x in self.ocasioes if self._nome_ocasiao(x) == nome), None)
         if o is None:
@@ -1519,6 +1531,8 @@ class Precario(Janela):
                 p = precario.de_bytes(f.read(precario.MAX_BYTES + 1), self.lingua)
         except (OSError, core.ErroRifas) as e:
             messagebox.showwarning(t("app_nome"), str(e) if isinstance(e, core.ErroRifas) else t("erro_inesperado", erro=e))
+            return False
+        if not self.pode_fechar():
             return False
         self.aplicar(p)
         return True
@@ -2749,6 +2763,8 @@ class Cartaz(Janela):
                 c = cartaz.de_bytes(f.read(cartaz.MAX_BYTES + 1))
         except (OSError, core.ErroRifas) as e:
             messagebox.showwarning(t("app_nome"), str(e) if isinstance(e, core.ErroRifas) else t("erro_inesperado", erro=e))
+            return False
+        if not self.pode_fechar():
             return False
         self.aplicar(c)
         return True

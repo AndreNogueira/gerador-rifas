@@ -603,6 +603,25 @@ ok(not any(a.w_extras[n].winfo_exists() for n in edicao), "com «Sim» fecham")
 a._definir_visual("auto"); a._definir_tema("light"); a._mudar_lingua(i18n.LINGUAS["pt"])
 pump(0.3)
 
+# --- escolher outra ocasião ou abrir um ficheiro por cima de alterações pergunta; com «Não» fica tudo, e o menu volta à ocasião que lá estava (#490)
+perguntas.clear()
+messagebox.askyesno = lambda *a, **k: perguntas.append(str(a[1])) or False
+a._abrir_extra("precario", extras.Precario)
+pr = a.w_extras["precario"]
+pump(0.5)
+a0, a1, a2 = (pr._nome_ocasiao(o) for o in pr.ocasioes[:3])
+pr.m_ocasiao._dropdown_callback(a0); pr.m_ocasiao._dropdown_callback(a1)            # o que o clique no menu faz
+ok(not perguntas and pr.m_ocasiao.get() == a1, "andar de ocasião em ocasião sem mexer em nada não pergunta")
+f490 = pr._guardar_ficheiro(str(tmp / "ocasiao.precario"))
+pr.v_meu.set("Bolo da avó"); pr._juntar()
+antes = pr.estado()
+pr.m_ocasiao._dropdown_callback(a2)
+ok(len(perguntas) == 1 and pr.estado() == antes and pr.m_ocasiao.get() == a1, "com alterações pergunta, e «Não» deixa tudo e o menu na ocasião anterior")
+ok(not pr._abrir_ficheiro(str(f490)) and len(perguntas) == 2 and pr.estado() == antes, "abrir um ficheiro por cima de alterações pergunta, e «Não» deixa tudo")
+messagebox.askyesno = lambda *a, **k: True
+ok(pr._abrir_ficheiro(str(f490)) and pr.estado() != antes, "com «Sim» abre")
+pr.destroy()
+
 # --- as 22 linguas: os menus e as janelas abrem sem faltar texto
 for lg in i18n.LINGUAS:
     a._mudar_lingua(i18n.LINGUAS[lg])

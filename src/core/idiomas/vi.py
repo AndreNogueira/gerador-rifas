@@ -443,7 +443,7 @@ T = {
     "web_changelog_resumo": "Đây là bản tóm tắt đã dịch: lịch sử đầy đủ, với mọi chi tiết, bằng tiếng Bồ Đào Nha.",
     "web_versao": "Phiên bản {versao}",
     "win_fechar": "Đóng",
-    "win_fechar_alterada": "“{nome}” có thay đổi. Nếu đóng cửa sổ, các thay đổi sẽ bị mất. Vẫn đóng?",
+    "win_fechar_alterada": "“{nome}” có thay đổi. Nếu tiếp tục, các thay đổi sẽ bị mất. Vẫn tiếp tục?",
     "win_guardados_renomear": "Đổi tên",
     "tut_onde_menu": "Ở đâu: menu «{menu}» → «{item}».",
     "tut_onde_web": "Ở đâu: «{item}».",

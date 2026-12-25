@@ -130,6 +130,22 @@ class Entrada(Widget):
             self._texto = texto
 
 
+class Menu(Widget):
+    """Uma lista de escolha (`CTkOptionMenu`): mostra o que se lhe põe; sem `variable`, lembra-se ela."""
+
+    _valor = ""
+
+    def get(self):
+        v = self.opcoes.get("variable")
+        return v.get() if v is not None else self._valor
+
+    def set(self, valor):
+        self._valor = valor
+        v = self.opcoes.get("variable")
+        if v is not None:
+            v.set(valor)
+
+
 class ErroTcl(Exception):
     pass
 
@@ -156,7 +172,7 @@ def _customtkinter():
     ctk.modo = "Light"
     ctk.get_appearance_mode = lambda: ctk.modo
     ctk.set_appearance_mode = lambda m: setattr(ctk, "modo", m.capitalize())
-    ctk.StringVar, ctk.BooleanVar, ctk.CTkEntry = Var, VarBool, Entrada
+    ctk.StringVar, ctk.BooleanVar, ctk.CTkEntry, ctk.CTkOptionMenu = Var, VarBool, Entrada, Menu
     ctk.__getattr__ = lambda nome: ctk.__dict__.setdefault(nome, type(nome, (Widget,), {}))       # CTk, CTkToplevel, CTkFrame, CTkImage…
     return ctk
 
