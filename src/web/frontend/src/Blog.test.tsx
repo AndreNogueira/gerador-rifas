@@ -18,27 +18,34 @@ function abrir(caminho: string) {
   );
 }
 
-describe("blog (B9: só a infraestrutura, com o artigo de exemplo «em-breve»)", () => {
-  it("o índice mostra o título e liga ao artigo de exemplo", async () => {
+describe("blog (B9, #198)", () => {
+  it("o índice mostra o título e liga a cada artigo", async () => {
     abrir("/blog");
     const indice = await screen.findByTestId("indice-blog");
     expect(within(indice).getByRole("heading", { level: 1, name: "Blog" })).toBeInTheDocument();
-    const ligacao = await within(indice).findByTestId("blog-indice-em-breve");
-    expect(ligacao).toHaveAttribute("href", "/blog-em-breve");
+    const ligacao = await within(indice).findByTestId("blog-indice-passos");
+    expect(ligacao).toHaveAttribute("href", "/como-usar-o-gerador-de-rifas");
     await waitFor(() => expect(document.title).toContain("Blog"));
   });
 
-  it("o artigo mostra o título, o resumo e, sem video_id, a ligação ao canal verdadeiro (nunca um vídeo inventado)", async () => {
-    abrir("/blog-em-breve");
-    const artigo = await screen.findByTestId("blog-em-breve");
+  it("o artigo mostra as secções com ligações, o vídeo por carregar e os guias relacionados", async () => {
+    abrir("/como-usar-o-gerador-de-rifas");
+    const artigo = await screen.findByTestId("blog-passos");
     expect(
-      await within(artigo).findByRole("heading", { level: 1, name: "O blog está a chegar" }),
+      await within(artigo).findByRole("heading", { level: 2, name: "Antes de começar" }),
     ).toBeInTheDocument();
-    expect(within(artigo).getByText(/vêm a seguir/)).toBeInTheDocument();
-    const canal = within(artigo).getByTestId("blog-video-canal");
-    expect(canal).toHaveAttribute("href", "https://www.youtube.com/@RaffleTicketMaker");
-    expect(within(artigo).queryByTestId("blog-video-facade")).not.toBeInTheDocument();
+    expect(within(artigo).getByRole("link", { name: "página do sorteio" })).toHaveAttribute(
+      "href",
+      "/sorteio",
+    );
+    expect(artigo.textContent).not.toContain("{");
+    expect(within(artigo).getByText("Licença confirmada.")).toBeInTheDocument();
+    expect(within(artigo).getByTestId("blog-video-facade")).toBeInTheDocument();
+    expect(artigo.querySelector("iframe")).toBeNull();
+    expect(within(artigo).getByRole("link", { name: "Como fazer uma rifa para a escola" })).toHaveAttribute(
+      "href",
+      "/rifas-para-escolas",
+    );
     expect(within(artigo).getByTestId("blog-indice")).toHaveAttribute("href", "/blog");
-    await waitFor(() => expect(document.title).toContain("O blog está a chegar"));
   });
 });

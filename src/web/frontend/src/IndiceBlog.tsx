@@ -26,10 +26,7 @@ function useArtigosDoBlog(): { artigos: ArtigoNaListaBlog[] | null; erro: string
   return { artigos, erro };
 }
 
-/**
- * `/blog`: o índice do blog (B9). Infraestrutura por agora — o único artigo (`em-breve`) explica que os artigos a
- * sério vêm depois, a partir dos vídeos do canal do YouTube, por isso fica fora do mapa do site (`SEM_INDICE`).
- */
+/** `/blog`: o índice do blog (B9), um artigo por vídeo do canal. */
 export function IndiceBlog() {
   const { t } = useI18n();
   const { artigos, erro } = useArtigosDoBlog();

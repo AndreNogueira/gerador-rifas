@@ -20,7 +20,7 @@ export const TITULOS: Record<string, Record<string, string>> = {
           ["/glossario-de-rifas", "Glossário de termos da rifa"],
           ["/termos", "Página termos"],
           ["/blog", "Blog"],
-          ["/blog-em-breve", "O blog está a chegar"],
+          ["/como-usar-o-gerador-de-rifas", "Como fazer bilhetes de rifa numerados em 4 passos"],
           ["/como-fazer", "Como fazer uma rifa: guias passo a passo"],
           ["/rifas-para-escolas", "Como fazer uma rifa para a escola"],
         ] as const
@@ -1127,19 +1127,27 @@ export class ServidorFalso {
       return this.responder({
         artigos: [
           {
-            nome: "em-breve",
-            caminho: "/blog-em-breve",
-            titulo: "O blog está a chegar",
-            resumo: "Os primeiros artigos vêm a seguir, a partir dos vídeos do nosso canal.",
+            nome: "passos",
+            caminho: "/como-usar-o-gerador-de-rifas",
+            titulo: "Como fazer bilhetes de rifa numerados em 4 passos",
+            resumo: "Guia completo do gerador, do modelo ao sorteio.",
           },
         ],
       });
     if (url.startsWith("/api/blog/"))
       return this.responder({
-        titulo: "O blog está a chegar",
-        resumo: "Os primeiros artigos vêm a seguir, a partir dos vídeos do nosso canal.",
-        corpo: ["Este é só um exemplo: os artigos a sério chegam depois, com vídeos verdadeiros do canal."],
-        video_id: "",
+        titulo: "Como fazer bilhetes de rifa numerados em 4 passos",
+        resumo: "Guia completo do gerador, do modelo ao sorteio.",
+        seccoes: [
+          {
+            titulo: "Antes de começar",
+            paragrafos: ["Abra a {sorteio:página do sorteio} no fim."],
+            lista: ["Licença confirmada."],
+          },
+        ],
+        video_id: "-XBMkrewmy4",
+        ligacoes: { sorteio: { nome: "Sorteio", caminho: "/sorteio" } },
+        guias: [{ caminho: "/rifas-para-escolas", titulo: "Como fazer uma rifa para a escola" }],
       });
     if (url === "/api/changelog")
       return this.responder({

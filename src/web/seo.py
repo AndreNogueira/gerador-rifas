@@ -15,6 +15,7 @@ from __future__ import annotations
 import html
 import json
 import re
+import unicodedata
 from collections.abc import Callable
 from dataclasses import dataclass
 from pathlib import Path
@@ -589,24 +590,47 @@ def _blog_list(lg: str) -> str:
 
 
 def _body_blog_index(lg: str) -> str:
-    """O indice do blog (`/blog`, B9): infraestrutura por agora, sem nenhum artigo a serio ainda (fica em `SEM_INDICE`,
-    como `/comentarios`, ate um artigo a serio substituir o exemplo `em-breve`)."""
+    """O indice do blog (`/blog`, B9): a lista dos artigos, um por video do canal (#198)."""
     return f"<h1>{html.escape(_page_name('web_menu_blog')(lg))}</h1><p>{html.escape(texto('d_blog', lg))}</p>{_blog_list(lg)}{_back_link(lg)}"
 
 
 def _body_blog_article(nome: str) -> Callable[[str], str]:
-    """Um artigo do blog: titulo, resumo, paragrafos e o video (ou, sem `video_id` ainda, uma ligacao ao canal do YouTube —
-    nunca se incorpora um video que nao existe: CLAUDE.md §4, os URLs vem do dono)."""
+    """Um artigo do blog por inteiro (o mesmo que o `Blog.tsx` desenha), com a ligacao ao video e aos guias relacionados."""
     def corpo(lg: str) -> str:
         a = blog.artigo(nome, lg)
-        paragrafos = "".join(f"<p>{html.escape(p)}</p>" for p in a["corpo"])
-        if a["video_id"]:
-            video_html = f'<p><a href="https://www.youtube.com/watch?v={html.escape(a["video_id"])}">YouTube</a></p>'
-        else:
-            video_html = f'<p><a href="{YOUTUBE_CANAL}">{html.escape(i18n.traduzir("web_menu_blog", lg))}</a></p>'
+        linha = lambda t: _com_ligacoes(t, a["ligacoes"], lg)  # noqa: E731
+        seccoes = "".join(
+            f"<h2>{html.escape(s['titulo'])}</h2>" + "".join(f"<p>{linha(p)}</p>" for p in s["paragrafos"])
+            + (f"<ul>{''.join(f'<li>{linha(i)}</li>' for i in s['lista'])}</ul>" if s["lista"] else "")
+            for s in a["seccoes"])
+        video = f'<p><a href="https://www.youtube.com/watch?v={html.escape(a["video_id"])}">YouTube: {html.escape(blog.ARTIGOS[nome].video_titulo)}</a></p>'
+        relacionados = "".join(f'<li><a href="{_escaped_path(lg, guias.CAMINHOS[g])}">{html.escape(guias.guia(g, lg)["titulo"])}</a></li>'
+                               for g in blog.ARTIGOS[nome].guias)
+        relacionados = f"<h2>{html.escape(i18n.traduzir('web_comofazer_titulo', lg))}</h2><ul>{relacionados}</ul>"
         indice_html = f'<p><a href="{_escaped_path(lg, blog.CAMINHO_INDICE)}">{html.escape(_page_name("web_menu_blog")(lg))}</a></p>'
-        return f"<h1>{html.escape(a['titulo'])}</h1><p>{html.escape(a['resumo'])}</p>{paragrafos}{video_html}{indice_html}{_back_link(lg)}"
+        return f"<h1>{html.escape(a['titulo'])}</h1><p>{html.escape(a['resumo'])}</p>{seccoes}{video}{relacionados}{indice_html}{_back_link(lg)}"
     return corpo
+
+
+_BLOG_POR_CAMINHO = {caminho: nome for nome, caminho in blog.CAMINHOS.items()}
+
+
+def _blog_posting(pagina: Pagina, base: str, lg: str) -> dict:
+    """`BlogPosting` e `VideoObject` de um artigo: os dados do video (titulo, data, duracao, miniatura) sao os do YouTube."""
+    nome = _BLOG_POR_CAMINHO[pagina.caminho]
+    a = blog.ARTIGOS[nome]
+    url = _url(base, pagina.caminho, lg)
+    miniatura = f"{base}/blog/{nome}.webp"
+    titulo = blog.artigo(nome, lg)["titulo"]
+    video = {"@type": "VideoObject", "@id": f"{url}#video", "name": a.video_titulo, "description": pagina.descricao(lg),
+             "thumbnailUrl": miniatura, "uploadDate": a.data, "duration": a.duracao, "inLanguage": "en",
+             "embedUrl": f"https://www.youtube-nocookie.com/embed/{a.video_id}", "url": f"https://www.youtube.com/watch?v={a.video_id}"}
+    artigo = {"@type": "BlogPosting", "headline": titulo, "description": pagina.descricao(lg), "url": url, "mainEntityOfPage": url,
+              "inLanguage": i18n.bcp47(lg), "image": miniatura, "datePublished": blog.PUBLICADO, "video": {"@id": video["@id"]},
+              "publisher": {"@id": f"{base}/#organizacao"}}
+    if config.responsavel():
+        artigo["author"] = _fundador(base)
+    return {"@context": "https://schema.org", "@graph": [artigo, video, _organization(base)]}
 
 
 def _body_text(nome: str) -> Callable[[str], str]:
@@ -643,7 +667,7 @@ def _faq_page(base: str, lg: str) -> dict:
     }
 
 
-_TITULO_SEM_APP = ("/", "/sorteio", "/cartaz", "/cartela-de-rifa", "/modelos-de-rifa")   # títulos já descritivos: perdem o nome da app em vez de serem cortados
+_TITULO_SEM_APP = ("/", "/sorteio", "/cartaz", "/cartela-de-rifa", "/modelos-de-rifa", *blog.CAMINHOS.values())   # títulos já descritivos: perdem o nome da app em vez de serem cortados
 
 
 @dataclass(frozen=True)
@@ -657,6 +681,7 @@ class Pagina:
     titulo_fixo: str = ""                      # paginas sem texto proprio (painel, 404): titulo e descricao fixos
     descricao_fixa: str = ""
     so_se: Callable[[], object] | None = None  # so vai para os motores de pesquisa quando isto for verdadeiro (configuracao do servidor)
+    resumo: Callable[[str], str] | None = None  # a descricao vem daqui e nao de `descricao_chave` (os artigos do blog)
 
     @property
     def visivel(self) -> bool:
@@ -674,9 +699,13 @@ class Pagina:
             return texto("t_inicio", lg, app=_app_name(lg))
         titulo = f"{self.nome(lg)} | {_app_name(lg)}"
         # a inicial aparecia cortada no Google em varias linguas: sem o nome da app quando passa das 60 letras (igual em App.tsx)
-        return self.nome(lg) if self.caminho in _TITULO_SEM_APP and len(titulo) > 60 else titulo
+        # os artigos do blog contam a largura (CJK a dobrar): o nome da app em japonês já ocupa meio título
+        largura = sum(2 if unicodedata.east_asian_width(c) in "WF" else 1 for c in titulo) if self.caminho in blog.CAMINHOS.values() else len(titulo)
+        return self.nome(lg) if self.caminho in _TITULO_SEM_APP and largura > 60 else titulo
 
     def descricao(self, lg: str = "pt") -> str:              # ate ~160 caracteres
+        if self.resumo:
+            return self.resumo(lg)
         return self.descricao_fixa or texto(self.descricao_chave, lg)
 
 
@@ -726,6 +755,9 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina("/contacto", "d_contacto", _body_text("contacto"), lambda lg: textos_legais.pagina("contacto", lg)["titulo"],
            so_se=config.contacto_email),     # sem e-mail a pagina nao tem contacto: fora do Google e do sitemap (#354)
     Pagina("/changelog", "d_changelog", _body_changelog, lambda lg: "Changelog"),
+    Pagina(blog.CAMINHO_INDICE, "d_blog", _body_blog_index, _page_name("web_menu_blog")),
+    *(Pagina(blog.CAMINHOS[n], "", _body_blog_article(n), lambda lg, n=n: blog.artigo(n, lg)["titulo"],
+             resumo=lambda lg, n=n: blog.artigo(n, lg)["resumo"]) for n in blog.NOMES),
 )}
 
 
@@ -749,7 +781,6 @@ def _json_ld(dados: dict) -> str:
 # descarga) e o canal do YouTube (os videos do tutorial): as unicas presencas publicas do projeto fora deste site, por isso os
 # unicos candidatos honestos a `sameAs` da Organization (nunca um perfil pessoal ou de rede social que ninguem pediu para aqui ligar)
 SAME_AS = ("https://github.com/AndreNogueira/gerador-rifas-windows", "https://www.youtube.com/@RaffleTicketMaker")
-YOUTUBE_CANAL = SAME_AS[1]    # o blog (B9) liga para aqui enquanto um artigo nao tem `video_id` (nunca se inventa um URL de video)
 
 # perfis pessoais do fundador (André Nogueira), para o `sameAs` do `Person` em `_organization`
 SAME_AS_FUNDADOR = ("https://github.com/AndreNogueira/", "https://www.linkedin.com/in/andr%C3%A9-nogueira-b4b91a9a/")
@@ -823,12 +854,18 @@ def _structured_data(base: str, lg: str) -> dict:
 _BREADCRUMBS_SIMPLES: dict[str, Callable[[str], str]] = {
     "/sobre": _page_name("mi_sobre"), "/tutorial": _page_name("tut_titulo"), "/video": _page_name("mi_video"),
     "/glossario-de-rifas": lambda lg: glossario.dados(lg)["titulo"], "/changelog": lambda lg: "Changelog",
+    blog.CAMINHO_INDICE: lambda lg: i18n.traduzir("web_menu_blog", lg),
 }  # paginas de 1 so nivel (Inicio > <pagina>) sem Article/guia proprio (issue #219, retoma o PR #184 perdido em release/4.0.0)
 
 
 def _breadcrumbs(pagina: Pagina, base: str, lg: str) -> dict | None:
     """Os `BreadcrumbList` das paginas de guias (Inicio > Como fazer > guia), do indice (Inicio > Como fazer) e das paginas simples de
     1 nivel em `_BREADCRUMBS_SIMPLES` (Inicio > pagina): o Google mostra o caminho nos resultados."""
+    if pagina.caminho in _BLOG_POR_CAMINHO:
+        passos = [(_app_name(lg), "/"), (_page_name("web_menu_blog")(lg), blog.CAMINHO_INDICE),
+                  (pagina.titulo(lg).rsplit(" | ", 1)[0], pagina.caminho)]
+        return {"@context": "https://schema.org", "@type": "BreadcrumbList",
+                "itemListElement": [{"@type": "ListItem", "position": i, "name": nome, "item": _url(base, c, lg)} for i, (nome, c) in enumerate(passos, 1)]}
     if pagina.caminho in _BREADCRUMBS_SIMPLES:
         passos = [(_app_name(lg), "/"), (_BREADCRUMBS_SIMPLES[pagina.caminho](lg), pagina.caminho)]
         return {"@context": "https://schema.org", "@type": "BreadcrumbList",
@@ -956,6 +993,8 @@ def header(pagina: Pagina, base: str, lg: str = "pt") -> str:
     artigo = _article(pagina, base, lg) if pagina.visivel else None
     if artigo:                                                # Article + Organization (pela mesma @graph, @id) só nos guias «como fazer»
         linhas.append(f'<script type="application/ld+json">{_json_ld({"@context": "https://schema.org", "@graph": [artigo, _organization(base)]})}</script>')
+    if pagina.caminho in _BLOG_POR_CAMINHO and pagina.visivel:
+        linhas.append(f'<script type="application/ld+json">{_json_ld(_blog_posting(pagina, base, lg))}</script>')
     if pagina.caminho == "/video" and pagina.visivel:
         linhas.append(f'<script type="application/ld+json">{_json_ld(_video_object(pagina, base, lg))}</script>')
     if pagina.caminho == "/glossario-de-rifas" and pagina.visivel:
@@ -1011,12 +1050,6 @@ SEM_INDICE: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina("/comentarios", "d_inicio", _body_feedback("web_comentarios"), _page_name("web_comentarios"), indexavel=False, no_mapa=False),
     Pagina("/opiniao", "d_inicio", _body_feedback("web_op_titulo"), _page_name("web_op_titulo"), indexavel=False, no_mapa=False),
     Pagina("/reportar-problema", "d_inicio", _body_feedback("web_bug_titulo"), _page_name("web_bug_titulo"), indexavel=False, no_mapa=False),
-    # o blog (B9): infraestrutura por agora, sem nenhum artigo a serio ainda (os URLs dos videos vem do dono, nunca se
-    # inventam: CLAUDE.md §4) — por isso fica fora do sitemap e com `noindex`, como as paginas acima, ate um artigo a
-    # serio substituir o exemplo `em-breve` e passar para `ROTAS`.
-    Pagina(blog.CAMINHO_INDICE, "d_blog", _body_blog_index, _page_name("web_menu_blog"), indexavel=False, no_mapa=False),
-    Pagina(blog.CAMINHOS["em-breve"], "d_blog", _body_blog_article("em-breve"), lambda lg: blog.artigo("em-breve", lg)["titulo"],
-           indexavel=False, no_mapa=False),
 )}
 
 def titulos(lg: str) -> dict[str, str]:
@@ -1043,7 +1076,7 @@ def pagina_nao_encontrada() -> Pagina:
 # o que o React pede (GET) para desenhar as paginas que se indexam: sem isto ficam vazias para quem respeita o robots.txt
 _API_DE_LEITURA = ("/api/linguas", "/api/textos/", "/api/guia/", "/api/guias", "/api/glossario", "/api/faq", "/api/tutorial",
                    "/api/pagina/", "/api/changelog", "/api/precario/catalogo", "/api/cartaz/catalogo", "/api/titulos",
-                   "/api/publico")
+                   "/api/publico", "/api/blog")
 
 
 def robots(base: str) -> str:
@@ -1123,6 +1156,9 @@ def llms(base: str) -> str:
         "already numbered in a PDF, crop marks, booklets and preparing the tickets for a customer.\n"
         f"- [Frequently asked questions]({base}/perguntas-frequentes): price, limits, privacy, QR codes, languages and permits.\n"
         f"- [Raffle glossary]({base}/glossario-de-rifas): the words used in raffles and ticket printing, explained.\n\n"
+        "## Blog\n\n"
+        f"- [Blog]({base}{blog.CAMINHO_INDICE}): long articles, one per video of the YouTube channel: the four steps, the editor, "
+        "the templates, large raffles, logos and colours, pricing, QR codes, the draw and privacy.\n\n"
         "## Tools\n\n"
         f"- [Raffle ticket generator]({base}/criar): the main tool. Upload a template or pick a design, choose the numbers and "
         "download the print-ready PDF.\n"

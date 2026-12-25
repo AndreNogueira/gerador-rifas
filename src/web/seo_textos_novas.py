@@ -265,9 +265,9 @@ CHAVES: dict[str, dict[str, str]] = {
         "vi": "Sê-ri, cuống vé, in tràn lề, mã bốc thăm công khai, mã QR xác minh và các thuật ngữ khác của trình tạo vé số nghĩa là gì.",
     },
     "d_blog": {
-        "ca": "El blog del generador de rifes: articles a partir dels vídeos del nostre canal de YouTube, per llegir amb calma.",
-        "uk": "Блог генератора лотерейних квитків: статті за відео нашого каналу YouTube для спокійного читання.",
-        "id": "Blog pembuat tiket undian: artikel dari video kanal YouTube kami, untuk dibaca dengan santai.",
-        "vi": "Blog của công cụ tạo vé số: bài viết từ video trên kênh YouTube của chúng tôi, để đọc thong thả.",
+        "ca": "El blog del generador de rifes: articles llargs i pràctics sobre butlletes numerades, preus, sortejos i privacitat, un per cada vídeo.",
+        "uk": "Блог генератора лотерейних квитків: докладні практичні статті про нумеровані квитки, ціни, розіграші та приватність, по одній на відео.",
+        "id": "Blog pembuat tiket undian: artikel panjang dan praktis tentang tiket bernomor, harga, pengundian, dan privasi, satu untuk setiap video.",
+        "vi": "Blog của công cụ tạo vé số: bài viết dài và thiết thực về vé đánh số, giá vé, bốc thăm và quyền riêng tư, mỗi video của kênh một bài.",
     },
 }
