@@ -145,3 +145,57 @@ def test_zonas_estragadas_ignoram_se(texto):
 def test_as_zonas_leem_se_como_se_escreveram():
     zonas = [("logo", (1.0, 2.0, 50.5, 60.0)), ("qr", (60.0, 5.0, 100.0, 45.0))]
     assert lugares.ler_zonas(lugares.texto_das_zonas(zonas), (0, 0, 200, 100)) == tuple(zonas)
+
+
+# ------------------------------------------------------------------ o prefixo de uma série dentro da caixa do número (#483)
+def _caixa_e_rotulos(pdf: bytes, largura: float) -> tuple:
+    """(a caixa do número, por dentro do contorno; as letras de cada «Nº») do modelo, lidas do próprio PDF."""
+    doc = pdfium.PdfDocument(pdf)
+    try:
+        formas = [o.get_bounds() for o in doc[0].get_objects(filter=[pdfium.raw.FPDF_PAGEOBJ_PATH])]
+    finally:
+        doc.close()
+    caixas = [f for f in formas if 0 <= f[2] - f[0] - largura <= 5 and 20 < f[3] - f[1] < 36]
+    assert len(caixas) == 1, caixas
+    x0, y0, x1, y1 = caixas[0]
+    traco = x1 - x0 - largura                                          # metade do contorno sai para cada lado e a outra metade entra
+    letras = _letras(pdf)
+    rotulos = [c for i, (letra, _) in enumerate(letras) if letra == "N" and letras[i + 1][0] == "º" for c in (letras[i][1], letras[i + 1][1])]
+    assert len(rotulos) == 4
+    return (x0 + traco, y0 + traco, x1 - traco, y1 - traco), rotulos
+
+
+@pytest.mark.parametrize("digitos", [4, 6])
+@pytest.mark.parametrize("tamanho", [t.id for t in galeria.TAMANHOS])
+@pytest.mark.parametrize("desenho", [d.id for d in galeria.DESENHOS])
+def test_o_prefixo_fica_dentro_da_caixa_e_nao_toca_no_rotulo(desenho, tamanho, digitos):
+    prep, _ = _modelo(desenho, tamanho)
+    pdf = galeria.criar_template(desenho, TEXTOS["simples"], "pt", tamanho)
+    caixa, rotulos = _caixa_e_rotulos(pdf, lugares.caixa_do_numero(prep.info.largura, prep.info.altura)[0])
+    x, y, rot = prep.disp.posicoes[0]
+    assert rot == 0
+    rx0, ry0, rx1, ry1 = prep.caixa_da_rifa
+    dx, dy = x - rx0, prep.disp.altura - y - (ry1 - ry0) - ry0                                  # da rifa para o sítio da 1.ª na folha
+    proprias = [c for _, c in _letras(pdf) if not any(lugares.tocam(c, n) for n in lugares.caixas_dos_numeros(prep.info))]
+    for prefixo in ("A-", "I", "Q/", "Serie", "WWWWWW", "jgy.-/"):
+        na_folha = [(a - dx, b - dy, c - dx, d - dy) for _, (a, b, c, d) in _letras(core.pdf_da_previa(prep, 1, digitos, prefixo=prefixo, prefixos=(prefixo,)))]
+        novas = [c for c in na_folha if c[2] < rx1 + 5 and c[1] > ry0 - 5                                 # as da 1.ª rifa que não são do desenho: o prefixo e o número
+                 and not any(max(abs(a - b) for a, b in zip(c, p, strict=True)) < 0.1 for p in proprias)]
+        talao = [c for c in novas if c[2] < prep.info.zonas[0][1][2]]
+        principal = [c for c in novas if c not in talao]
+        assert len(talao) == len(principal) == len(prefixo) + digitos, prefixo
+        for c in principal:
+            assert caixa[0] + 1 < c[0] and c[2] < caixa[2] - 1 and caixa[1] < c[1] and c[3] < caixa[3], (prefixo, c, caixa)
+        for c in talao:
+            assert rx0 + 4 < c[0] and ry0 + 6 < c[1] and c[2] < prep.info.zonas[0][1][2] and c[3] < prep.info.zonas[0][1][1], (prefixo, c)
+        assert not [1 for c in (*principal, *talao) for r in rotulos if lugares.tocam(c, r)], prefixo
+        ocupado = lugares.caixas_dos_numeros(prep.info, (prefixo,))                              # o que o logótipo e o QR evitam é o que está desenhado
+        assert all(any(o[0] <= c[0] and o[1] <= c[1] and c[2] <= o[2] and c[3] <= o[3] for o in ocupado) for c in (*principal, *talao)), prefixo
+
+
+def test_so_se_encaixa_com_prefixo_e_nos_desenhos_da_galeria(fx):
+    galeria_, _ = _modelo("natal", "grande")
+    canva = core.preparar(fx("template_exemplo_1_rifa.pdf"), fx("digitos_exemplo.pdf"))
+    for s in galeria_.info.slots:
+        assert lugares.encaixe(galeria_.info, s, "0001", "") is None and lugares.encaixe(galeria_.info, s, "0001", "WWWWWW")[0] < 1
+    assert all(lugares.encaixe(canva.info, s, "0001", "WWWWWW") is None for s in canva.info.slots)

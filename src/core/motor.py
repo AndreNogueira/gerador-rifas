@@ -1197,7 +1197,17 @@ class Documento:
         ops = self.ctxs[id(self.prep.escritores[slot.fonte])].ops(slot, num, cor)
         if prefixo:
             ops += self._ops_prefixo(slot, num, prefixo, cor)
+            if (cabe := lugares.encaixe(self.info, slot, num, prefixo)) is not None:
+                ops = self._encaixar(slot, ops, *cabe)
         return ops
+
+    def _encaixar(self, slot: Slot, ops: str, escala: float, desvio: float) -> str:
+        """`ops` reduzido `escala` vezes e deslocado `desvio` pt no sentido da escrita, sem mudar a altura do meio dos algarismos (`lugares.encaixe`)."""
+        eu, ev = EIXOS[slot.rot]
+        dv = -0.35 * slot.tamanho * (1 - escala)
+        x, y = slot.origem[0] + self.caixa[0], self.caixa[3] - slot.origem[1]                          # a origem do numero, que passa a (x + dx, y + dy)
+        dx, dy = eu[0] * desvio + ev[0] * dv, -(eu[1] * desvio + ev[1] * dv)
+        return f"q {_f(escala)} 0 0 {_f(escala)} {_f(x + dx - escala * x)} {_f(y + dy - escala * y)} cm\n{ops}Q\n"
 
     def _ops_prefixo(self, slot: Slot, num: str, prefixo: str, cor: tuple | None) -> str:
         """O prefixo em Helvetica-Bold, com o mesmo tamanho e cor dos algarismos, a terminar um pouco antes do 1.o algarismo
