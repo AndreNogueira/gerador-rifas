@@ -37,7 +37,7 @@ const FERRAMENTA_DO_GUIA: Record<string, { caminho: string; chave: string }> = {
 };
 
 /** O texto de um passo com os marcadores `{id}`/`{id:rótulo}` trocados por ligações às ferramentas (o mesmo que o servidor faz). */
-function comLigacoes(texto: string, destinos: GuiaDeTexto["ligacoes"] = {}) {
+export function comLigacoes(texto: string, destinos: GuiaDeTexto["ligacoes"] = {}) {
   // `split` com três grupos: [texto, marcador, id, rótulo, texto, …]
   const partes = texto.split(/(\{(\w+)(?::([^{}]*))?\})/);
   return partes.map((parte, i) => {

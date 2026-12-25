@@ -1,18 +1,24 @@
-"""O blog (B9): infraestrutura por agora (índice, artigo de exemplo, API), as 23 línguas, e fora do sitemap/Google (`noindex`)."""
+"""O blog (#198): um artigo por vídeo do canal, texto por língua em `web/blog/textos/`, no sitemap e com o HTML inicial completo.
+
+Para correr só uma língua: `pytest tests/test_web_blog.py -k "[es]"`."""
 import html
+import json
 import re
+import unicodedata
+from collections import Counter
+from pathlib import Path
 
 import pytest
 
 pytest.importorskip("fastapi", reason="a webapp precisa do grupo `web` (uv sync)")
 from core import i18n
 from fastapi.testclient import TestClient
-from web import blog, seo
+from web import blog, config, guias, seo
 from web.app import criar_app
 from web.trabalhos import Motor
 
 URL = "https://rifas.exemplo.pt"
-LINGUAS = [*list(i18n.LINGUAS), "pt-br"]
+LINGUAS = list(i18n.LINGUAS)
 
 
 @pytest.fixture(scope="module")
@@ -32,73 +38,140 @@ def c(tmp_path, motor, monkeypatch):
         yield cliente
 
 
-@pytest.mark.parametrize("nome", blog.NOMES)
-def test_cada_artigo_tem_as_23_linguas(nome):
-    assert set(blog.ARTIGOS[nome]) == {"video_id", *LINGUAS}
+def _textos(a):
+    return [a["titulo"], a["resumo"], *(t for s in a["seccoes"] for t in (s["titulo"], *s["paragrafos"], *s.get("lista", ())))]
 
 
-@pytest.mark.parametrize("nome", blog.NOMES)
+def _marcadores(a):
+    """Os marcadores sem o rótulo de `{id:rotulo}` (que se traduz); a chave de `{t:chave}` fica."""
+    return Counter(m if m.startswith("{t:") else m.split(":")[0].rstrip("}") + "}" for t in _textos(a) for m in re.findall(r"\{[^{}]*\}", t))
+
+
 @pytest.mark.parametrize("lg", LINGUAS)
-def test_estrutura_igual_em_todas_as_linguas(nome, lg):
-    a = blog.artigo(nome, lg)
-    assert 8 <= len(a["titulo"]) <= 80 and len(a["resumo"]) > 20 and len(a["corpo"]) >= 1
-    for p in a["corpo"]:
-        assert len(p) > 40
-    for texto in [a["titulo"], a["resumo"], *a["corpo"]]:
-        assert "{" not in texto and "}" not in texto and "<" not in texto, (lg, texto[:40])
+def test_cada_lingua_tem_o_seu_texto(lg):
+    assert lg in blog.TEXTOS, f"falta src/web/blog/textos/{lg}.py"
+    assert set(blog.TEXTOS[lg]) == set(blog.NOMES)
 
 
-def test_o_artigo_de_exemplo_nao_tem_video_id_nenhum_url_inventado():
-    # CLAUDE.md §4: os URLs dos videos vem do dono, nunca se inventam. O exemplo fica sem video ate um artigo a serio o substituir.
-    assert blog.ARTIGOS["em-breve"]["video_id"] == ""
+@pytest.mark.parametrize("lg", LINGUAS)
+def test_a_lingua_tem_a_estrutura_e_os_marcadores_do_portugues(lg):
+    """Mesmas secções, parágrafos, itens e marcadores (o rótulo de `{id:rotulo}` traduz-se; o id e a `{t:chave}` não)."""
+    for nome, a in blog.TEXTOS.get(lg, {}).items():
+        pt = blog.TEXTOS["pt"][nome]
+        forma = lambda d: [(len(s["paragrafos"]), len(s.get("lista", ()))) for s in d["seccoes"]]  # noqa: E731
+        assert forma(a) == forma(pt), nome
+        if lg != "pt-br":        # o pt-br deriva-se; só as secções da licença são próprias
+            assert _marcadores(a) == _marcadores(pt), (nome, _marcadores(pt) - _marcadores(a), _marcadores(a) - _marcadores(pt))
 
 
-def test_as_linguas_nao_traduzidas_caem_no_portugues():
-    assert blog.artigo("em-breve", "xx") == blog.artigo("em-breve", "pt")
+@pytest.mark.parametrize("lg", LINGUAS)
+def test_nada_fica_por_preencher_e_cabe_nos_resultados_de_pesquisa(lg):
+    largura = lambda t: sum(2 if unicodedata.east_asian_width(ch) in "WF" else 1 for ch in t)  # noqa: E731
+    for nome in blog.NOMES:
+        a = blog.artigo(nome, lg)
+        assert largura(a["titulo"]) <= 60, (nome, largura(a["titulo"]), a["titulo"])
+        assert (50 if lg in ("zh", "ja", "ko") else 100) <= largura(a["resumo"]) <= 158, (nome, largura(a["resumo"]))
+        for t in _textos(a):
+            resto = blog.ligacoes.MARCADOR.sub(lambda m: "" if m[1] in a["ligacoes"] else m[0], t)
+            assert not re.search(r"[{}<>]", resto), (nome, t[:80])
+        ligados = {m[1] for t in _textos(a) for m in blog.ligacoes.MARCADOR.finditer(t)}
+        assert len(ligados) >= 2, (nome, ligados)
 
 
-def test_a_api_entrega_a_lista_e_o_artigo_na_lingua_do_pedido(c):
+def test_os_botoes_e_os_limites_vem_da_interface_e_da_configuracao(monkeypatch):
+    monkeypatch.setenv("MAX_NUMEROS", "12345")
+    texto = " ".join(_textos(blog.artigo("milhares", "en")))
+    assert "12 345" in texto and i18n.traduzir("web_exportar_csv", "en") in texto and "{" not in blog.ligacoes.MARCADOR.sub("", texto)
+
+
+@pytest.mark.parametrize("lg", ["pt", "en"])
+def test_os_artigos_sao_longos(lg):
+    for nome in blog.NOMES:
+        palavras = len(" ".join(_textos(blog.artigo(nome, lg))).split())
+        assert 700 <= palavras <= 1100, (nome, palavras)
+
+
+def test_o_que_os_artigos_afirmam_e_o_que_o_codigo_faz():
+    from core import galeria
+
+    assert config.max_numeros() == 30_000 and config.max_numeros_qr() == 10_000 and config.validade_min() == 30
+    assert [t.por_folha for t in galeria.TAMANHOS] == [5, 8, 10] and (galeria.MIN_PREMIOS, galeria.MAX_PREMIOS) == (3, 10)
+    for lg in ("pt", "pt-br", "en"):
+        tudo = " ".join(t for n in blog.NOMES for t in _textos(blog.artigo(n, lg))).lower()
+        for proibido in ("prefeitura", "lotaria", "lottery", "semente", "template" if lg != "en" else "rigged", "grátis para sempre", "free forever"):
+            assert proibido not in tudo, (lg, proibido)
+    br = " ".join(t for n in ("passos", "sorteio") for t in _textos(blog.artigo(n, "pt-br")))
+    assert "Ministério da Fazenda" in br and "câmara" not in br and "Portugal" not in br
+
+
+def test_a_lingua_sem_texto_mostra_o_portugues_sem_rebentar():
+    assert blog.artigo("passos", "xx") == blog.artigo("passos", "pt")
+    assert blog.lista("xx") == blog.lista("pt")
+
+
+def test_a_api_entrega_a_lista_e_um_artigo_de_cada_vez(c):
     r = c.get("/api/blog", headers={"X-Lingua": "en"})
     assert r.status_code == 200 and r.headers["vary"].startswith("X-Lingua")
     itens = r.json()["artigos"]
-    assert len(itens) == len(blog.NOMES)
-    item = next(i for i in itens if i["nome"] == "em-breve")
-    assert item["caminho"] == blog.CAMINHOS["em-breve"] == "/blog-em-breve"
-    assert item["titulo"] == blog.artigo("em-breve", "en")["titulo"]
-
-    r2 = c.get("/api/blog/em-breve", headers={"X-Lingua": "ja"})
-    assert r2.status_code == 200
-    d = r2.json()
-    assert d["titulo"] == blog.artigo("em-breve", "ja")["titulo"] and d["video_id"] == ""
-    assert set(d) == {"titulo", "resumo", "corpo", "video_id"}
-
-    assert c.get("/api/blog/nao-existe").status_code == 404
-    assert c.get("/api/blog/..%2Fadmin").status_code == 404
+    assert [i["nome"] for i in itens] == list(blog.NOMES)
+    assert set(itens[0]) == {"nome", "caminho", "titulo", "resumo"}            # o índice não leva o corpo de nenhum
+    d = c.get("/api/blog/passos", headers={"X-Lingua": "en"}).json()
+    assert set(d) == {"titulo", "resumo", "seccoes", "video_id", "ligacoes", "guias"} and d["video_id"] == "-XBMkrewmy4"
+    assert d["ligacoes"]["criar"]["caminho"] == "/criar"
+    assert d["guias"][0] == {"caminho": guias.CAMINHOS["numerar"], "titulo": guias.guia("numerar", "en")["titulo"]}
+    assert c.get("/api/blog/em-breve").status_code == 404 and c.get("/api/blog/..%2Fadmin").status_code == 404
 
 
-def test_o_html_estatico_leva_o_indice_e_o_artigo_em_cada_lingua(c):
-    for lg in LINGUAS:
-        url_indice = blog.CAMINHO_INDICE if lg == "pt" else f"/{lg}{blog.CAMINHO_INDICE}"
-        h = c.get(url_indice).text
-        assert len(re.findall(r"<h1>", h.split('<div class="seo-estatico">')[1])) == 1
-        titulo = i18n.traduzir("web_menu_blog", lg).rstrip("…")
-        assert html.escape(titulo) in h and f"<title>{html.escape(titulo)}" in h
+@pytest.mark.parametrize("lg", ["pt", "pt-br", "en"])
+def test_o_html_inicial_leva_o_texto_todo_as_ligacoes_e_os_dados_estruturados(c, lg):
+    prefixo = "" if lg == "pt" else f"/{lg}"
+    indice = c.get(f"{prefixo}/blog").text
+    for nome, a in blog.ARTIGOS.items():
+        assert f'href="{prefixo}{a.caminho}"' in indice
+        h = c.get(f"{prefixo}{a.caminho}").text
+        corpo = h.split('<div class="seo-estatico">')[1]
+        dados = blog.artigo(nome, lg)
+        assert len(re.findall(r"<h1>", corpo)) == 1 and "{" not in corpo
+        for s in dados["seccoes"]:
+            assert html.escape(s["titulo"]) in corpo
+        for destino in dados["ligacoes"].values():
+            assert f'href="{seo.caminho_na_lingua(destino["caminho"], lg)}"' in corpo, (nome, destino)
+        for guia in a.guias:
+            assert f'href="{prefixo}{guias.CAMINHOS[guia]}"' in corpo
+        assert "youtube-nocookie" not in corpo and "index,follow" in h
+        blocos = [json.loads(x) for x in re.findall(r'<script type="application/ld\+json">(.*?)</script>', h)]
+        nos = {n["@type"]: n for b in blocos for n in b.get("@graph", [b])}
+        video, artigo = nos["VideoObject"], nos["BlogPosting"]
+        assert (video["uploadDate"], video["duration"], video["name"]) == (a.data, a.duracao, a.video_titulo)
+        assert video["thumbnailUrl"].endswith(f"/blog/{nome}.webp") and artigo["video"] == {"@id": video["@id"]} and artigo["headline"] == dados["titulo"]
+        assert nos["BreadcrumbList"]["itemListElement"][1]["item"] == f"{URL}{prefixo}/blog"
 
-        url_artigo = blog.CAMINHOS["em-breve"] if lg == "pt" else f"/{lg}{blog.CAMINHOS['em-breve']}"
-        a = blog.artigo("em-breve", lg)
-        h2 = c.get(url_artigo).text
-        corpo = h2.split('<div class="seo-estatico">')[1]
-        assert len(re.findall(r"<h1>", corpo)) == 1
-        assert html.escape(a["titulo"]) in corpo and f"<title>{html.escape(a['titulo'])}" in h2
-        # sem video_id, a pagina liga ao canal verdadeiro, nunca a um embed inventado
-        assert "youtube.com/@RaffleTicketMaker" in corpo and "youtube-nocookie" not in corpo
+
+def test_o_blog_esta_no_sitemap_e_no_llms_e_o_exemplo_antigo_redireciona(c):
+    mapa = c.get("/sitemap.xml").text
+    for caminho in (blog.CAMINHO_INDICE, *blog.CAMINHOS.values()):
+        assert f"<loc>{URL}{caminho}</loc>" in mapa and caminho in seo.ROTAS and caminho not in seo.SEM_INDICE
+    assert f"{URL}/blog" in c.get("/llms.txt").text and "Allow: /api/blog\n" in c.get("/robots.txt").text
+    assert "blog-em-breve" not in mapa
+    for pedido, destino in (("/blog-em-breve", "/blog"), ("/en/blog-em-breve", "/en/blog")):
+        r = c.get(pedido, follow_redirects=False)
+        assert r.status_code == 301 and r.headers["location"] == destino
 
 
-def test_as_paginas_do_blog_ficam_fora_do_sitemap_e_do_google(c):
-    for caminho in (blog.CAMINHO_INDICE, blog.CAMINHOS["em-breve"]):
-        r = c.get(caminho)
-        assert r.status_code == 200 and "noindex" in r.text
-        assert caminho not in c.get("/sitemap.xml").text
-        assert c.get(f"/en{caminho}").status_code == 200
-    assert blog.CAMINHO_INDICE in seo.SEM_INDICE and blog.CAMINHOS["em-breve"] in seo.SEM_INDICE
-    assert blog.CAMINHO_INDICE not in seo.ROTAS and blog.CAMINHOS["em-breve"] not in seo.ROTAS
+@pytest.mark.parametrize("lg", [x for x in LINGUAS if x not in ("pt", "pt-br") and x in blog.TEXTOS])
+def test_o_texto_traduzido_nao_e_o_portugues(lg):
+    for nome in blog.NOMES:
+        assert blog.artigo(nome, lg)["titulo"] != blog.artigo(nome, "pt")["titulo"]
+
+
+def test_a_miniatura_de_cada_video_e_do_proprio_site():
+    pasta = Path(__file__).resolve().parents[1] / "src/web/frontend/public/blog"
+    assert {p.stem for p in pasta.glob("*.webp")} == set(blog.NOMES)
+
+
+@pytest.mark.parametrize("lg", [x for x in LINGUAS if x in blog.TEXTOS])
+def test_os_nomes_dos_botoes_levam_as_aspas_uma_so_vez(lg):
+    """As aspas vêm de `blog._botao`: escritas também no texto, saíam a dobrar."""
+    for nome in blog.NOMES:
+        for t in _textos(blog.TEXTOS[lg][nome]):
+            assert not re.search(r"[«„“”‚‘「]\s?\{t:|\{t:\w+\}\s?[»”“’」]", t), (nome, t[:80])

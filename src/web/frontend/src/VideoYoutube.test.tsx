@@ -13,7 +13,7 @@ beforeEach(() => {
 function mostrar(videoId: string, titulo = "Título de teste") {
   render(
     <ProvedorI18n>
-      <VideoYoutube videoId={videoId} titulo={titulo} />
+      <VideoYoutube videoId={videoId} titulo={titulo} imagem="/blog/passos.webp" />
     </ProvedorI18n>,
   );
 }
@@ -34,6 +34,7 @@ describe("VideoYoutube (B9): facade de clique-para-carregar, nunca um vídeo inv
     const facade = await screen.findByTestId("blog-video-facade");
     expect(facade).toHaveAccessibleName("Reproduzir vídeo: Título de teste");
     expect(screen.queryByTestId("blog-video-embutido")).not.toBeInTheDocument();
+    expect(facade.style.backgroundImage).toContain("/blog/passos.webp"); // nada vai ao YouTube antes do clique
     await userEvent.click(facade);
     const embutido = await screen.findByTestId("blog-video-embutido");
     const iframe = embutido.querySelector("iframe") as HTMLIFrameElement;

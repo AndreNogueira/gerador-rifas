@@ -35,15 +35,7 @@ describe("endereços e ligações de partilha", () => {
     expect(paginaParaPartilhar("/rifas-para-escolas")).toBe("/rifas-para-escolas");
     expect(paginaParaPartilhar("/calculadora-de-rifa?x=1#y")).toBe("/calculadora-de-rifa");
     expect(paginaParaPartilhar("/sorteio?de=1&ate=500&s=segredo")).toBe("/sorteio");
-    for (const fora of [
-      "/criar?nome=x",
-      "/comentarios",
-      "/opiniao",
-      "/reportar-problema",
-      "/blog",
-      "/admin",
-      "/nada",
-    ])
+    for (const fora of ["/criar?nome=x", "/comentarios", "/opiniao", "/reportar-problema", "/admin", "/nada"])
       expect(paginaParaPartilhar(fora)).toBe("/");
     expect(enderecoParaPartilhar("https://rifas.pt", "en", "/rifas-para-escolas?a=b")).toBe(
       "https://rifas.pt/en/rifas-para-escolas",

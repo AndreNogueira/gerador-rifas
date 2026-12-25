@@ -87,7 +87,7 @@ CSP_RELATORIO = (
     "img-src 'self' data: blob: https://*.googlesyndication.com https://*.google.com https://*.gstatic.com https://*.doubleclick.net; "
     "font-src 'self' data:; "
     "connect-src 'self' https://api.drand.sh https://*.google.com https://*.googlesyndication.com https://*.doubleclick.net https://*.adtrafficquality.google; "
-    "frame-src 'self' https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://*.adtrafficquality.google; "
+    "frame-src 'self' https://*.googlesyndication.com https://*.google.com https://*.doubleclick.net https://*.adtrafficquality.google https://www.youtube-nocookie.com; "
     "object-src 'none'; base-uri 'self'; form-action 'self'; report-uri /api/csp-relatorio"
 )
 CABECALHOS_SEGURANCA = {
@@ -238,11 +238,24 @@ class ListaBlog(BaseModel):
     artigos: list[ArtigoNaListaBlog]
 
 
+class SeccaoDoArtigo(BaseModel):
+    titulo: str
+    paragrafos: list[str]        # com os marcadores {id} ou {id:rotulo} das `ligacoes`, como os passos dos guias
+    lista: list[str] = []
+
+
+class GuiaRelacionado(BaseModel):
+    caminho: str
+    titulo: str
+
+
 class ArtigoBlog(BaseModel):
     titulo: str
     resumo: str
-    corpo: list[str]
-    video_id: str          # vazio: ainda nao ha video ligado a este artigo (os URLs vem do dono, nunca se inventam)
+    seccoes: list[SeccaoDoArtigo]
+    video_id: str
+    ligacoes: dict[str, LigacaoDoGuia]
+    guias: list[GuiaRelacionado]
 
 
 class TermoGlossario(BaseModel):
@@ -486,7 +499,8 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
             raise HTTPException(404, "Artigo desconhecido")
         resposta.headers["Cache-Control"] = "public, max-age=300"
         resposta.headers["Vary"] = "X-Lingua, Accept-Language"
-        return ArtigoBlog(**blog.artigo(nome, lg))
+        relacionados = [GuiaRelacionado(caminho=guias.CAMINHOS[g], titulo=guias.guia(g, lg)["titulo"]) for g in blog.ARTIGOS[nome].guias]
+        return ArtigoBlog(**blog.artigo(nome, lg), guias=relacionados)
 
     @app.get("/api/glossario", response_model=GlossarioTexto, tags=["sistema"])
     def glossario_api(resposta: Response, lg: str = Depends(rotas.language)) -> GlossarioTexto:
@@ -663,6 +677,8 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
         if lg == "pt-prefixado":                                                    # /pt/tutorial -> /tutorial (um so URL por pagina)
             return RedirectResponse("/" + sem_prefixo.rstrip("/"), status_code=301)
         rota = "/" if sem_prefixo in ("", "index.html") else "/" + sem_prefixo.rstrip("/")
+        if rota == "/blog-em-breve":                                                # o antigo artigo de exemplo saiu (#198)
+            return RedirectResponse(seo.caminho_na_lingua(blog.CAMINHO_INDICE, lg), status_code=301)
         if caminho.endswith("/") and caminho != "" and (rota in seo.ROTAS or rota in seo.SEM_INDICE):          # /tutorial/ -> /tutorial, /en/ -> /en
             return RedirectResponse(seo.caminho_na_lingua(rota, lg), status_code=301)
         if rota == "/" and _LIGACAO_GERADOR.intersection(request.query_params):      # ligacoes antigas partilhadas (/?de=1&ate=100&…, a

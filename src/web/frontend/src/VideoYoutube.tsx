@@ -7,10 +7,18 @@ const YOUTUBE_CANAL = "https://www.youtube.com/@RaffleTicketMaker";
 /**
  * Um vídeo do blog (B9): *facade* de clique-para-carregar, nunca um `<iframe>` automático (menos pedidos a terceiros
  * até a pessoa escolher ver o vídeo). Só depois do clique entra o `youtube-nocookie.com` (menos cookies do que
- * `youtube.com`). Sem `videoId` ainda (o artigo de exemplo `em-breve`), mostra uma ligação ao canal verdadeiro — nunca
+ * `youtube.com`). A `imagem` é servida por este site: antes do clique o browser não faz nenhum pedido ao YouTube. Sem `videoId`, mostra uma ligação ao canal verdadeiro — nunca
  * um vídeo inventado (CLAUDE.md §4: os URLs vêm do dono).
  */
-export function VideoYoutube({ videoId, titulo }: { videoId: string; titulo: string }) {
+export function VideoYoutube({
+  videoId,
+  titulo,
+  imagem,
+}: {
+  videoId: string;
+  titulo: string;
+  imagem: string;
+}) {
   const { t } = useI18n();
   const [carregado, setCarregado] = useState(false);
   if (!videoId) {
@@ -42,7 +50,7 @@ export function VideoYoutube({ videoId, titulo }: { videoId: string; titulo: str
       onClick={() => setCarregado(true)}
       aria-label={t("web_blog_video_abrir", { titulo })}
       data-testid="blog-video-facade"
-      style={{ backgroundImage: `url(https://i.ytimg.com/vi/${encodeURIComponent(videoId)}/hqdefault.jpg)` }}
+      style={{ backgroundImage: `url(${imagem})` }}
     >
       <span className="video-youtube-play" aria-hidden="true">
         <Icone nome="video" tamanho={48} />
