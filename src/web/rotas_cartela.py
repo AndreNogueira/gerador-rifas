@@ -4,16 +4,15 @@ reportlab). A métrica é só o intervalo escolhido («0-99» ou «1-100»), nun
 from __future__ import annotations
 
 import asyncio
-from concurrent.futures.process import BrokenProcessPool
 from typing import Literal
 
-from core import ErroRifas, cartela, i18n
+from core import ErroRifas, cartela
 from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel, Field
 
 from . import trabalhos
 from .modelos import ErroApi
-from .rotas import Ocupado, Servico, _busy, _raise_error, _reason, heavy, language, light, service
+from .rotas import Servico, heavy, language, light, pedir_imagem, service
 
 router = APIRouter(prefix="/api/cartela", tags=["cartela"])
 _SEM_CACHE = {"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"}
@@ -30,14 +29,7 @@ class PedidoCartela(BaseModel):
 @router.post("/previa.png", dependencies=[Depends(light)])
 async def preview(pedido: PedidoCartela, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
     """O PNG da folha para a pré-visualização: desenha-se, não se guarda nada."""
-    try:
-        r = await serv.motor.curto(trabalhos.cartela_png, pedido.model_dump(), lg)
-    except Ocupado:
-        raise _busy(lg) from None
-    except (asyncio.TimeoutError, BrokenProcessPool) as e:
-        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e, lg)), "erro") from None
-    if r[0] != "ok":
-        _raise_error(r, lg)
+    r = await pedir_imagem(serv, lg, trabalhos.cartela_png, pedido.model_dump(), lg)
     return Response(r[1], media_type="image/png", headers=_SEM_CACHE)
 
 

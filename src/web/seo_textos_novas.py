@@ -3,8 +3,6 @@
 As mesmas chaves e os mesmos {parâmetros} que as outras línguas; `tests/test_web_seo_linguas.py` verifica-o e as larguras (título até 66, descrição entre 50 e 158).
 Sem revisão por falantes nativos. O nome da app vem de `app_nome` de cada língua.
 """
-NOVAS = ("ca", "uk", "id", "vi")
-
 LOCALE_OG = {"ca": "ca_ES", "uk": "uk_UA", "id": "id_ID", "vi": "vi_VN"}
 
 CHAVES: dict[str, dict[str, str]] = {

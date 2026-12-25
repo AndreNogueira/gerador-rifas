@@ -6,7 +6,6 @@ disposição, o formato e a classe do número de atividades (nunca nomes, locais
 from __future__ import annotations
 
 import asyncio
-from concurrent.futures.process import BrokenProcessPool
 from typing import Annotated
 
 from core import ErroRifas, calendario_atividades as ca, i18n
@@ -15,7 +14,7 @@ from pydantic import BaseModel, Field, StringConstraints
 
 from . import trabalhos
 from .modelos import ErroApi
-from .rotas import Ocupado, Servico, _busy, _raise_error, _reason, heavy, language, light, service
+from .rotas import Servico, heavy, language, light, pedir_imagem, service
 
 router = APIRouter(prefix="/api/calendario", tags=["calendario"])
 
@@ -68,14 +67,7 @@ def _png_headers() -> dict:
 @router.post("/previa.png", dependencies=[Depends(light)])
 async def preview(pedido: PedidoCalendario, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
     """O PNG da 1.ª página do calendário, para ver enquanto se escreve: desenha-se, não se guarda nada. Um calendário que não serve dá um aviso traduzido."""
-    try:
-        r = await serv.motor.curto(trabalhos.calendario_png, pedido.model_dump(), lg, 110)
-    except Ocupado:
-        raise _busy(lg) from None
-    except (asyncio.TimeoutError, BrokenProcessPool) as e:
-        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e, lg)), "erro") from None
-    if r[0] != "ok":
-        _raise_error(r, lg)
+    r = await pedir_imagem(serv, lg, trabalhos.calendario_png, pedido.model_dump(), lg, 110)
     return Response(r[1], media_type="image/png", headers=_png_headers())
 
 

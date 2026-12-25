@@ -238,12 +238,25 @@ def contar_ficheiros(serv: Servico, s: SessaoEstado, template: bytes | None = No
 
 async def _analyze(serv: Servico, pasta: Path, tpl_nome: str, alg_nome: str, lg: str) -> tuple:
     """Le o template (e os algarismos) de `pasta` no processo do motor."""
+    return await _pedir_ao_motor(serv, lg, trabalhos.analisar, str(pasta), tpl_nome, alg_nome)
+
+
+async def _pedir_ao_motor(serv: Servico, lg: str, fn, *args) -> tuple:
+    """Um pedido curto ao motor: o que `fn` devolveu, mesmo que seja um erro dela. Ocupado: 503; passou do tempo ou morreu: 500."""
     try:
-        return await serv.motor.curto(trabalhos.analisar, str(pasta), tpl_nome, alg_nome)
+        return await serv.motor.curto(fn, *args)
     except Ocupado:
         raise _busy(lg) from None
     except (asyncio.TimeoutError, BrokenProcessPool) as e:
         raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e, lg)), "erro") from None
+
+
+async def pedir_imagem(serv: Servico, lg: str, fn, *args) -> tuple:
+    """Uma imagem desenhada no processo do motor: ("ok", bytes, ...). Um erro de `fn` sai como `ErroApi`, como em `_raise_error`."""
+    r = await _pedir_ao_motor(serv, lg, fn, *args)
+    if r[0] != "ok":
+        _raise_error(r, lg)
+    return r
 
 
 def _falha_do_motor(e: BaseException, minutos: int) -> tuple:
@@ -432,14 +445,7 @@ async def _png(serv: Servico, pdf: Path, lg: str) -> FileResponse:
     cache = pdf.with_suffix(".png")
     data = pdf.stat().st_mtime_ns
     if not (cache.is_file() and cache.stat().st_mtime_ns >= data):
-        try:
-            r = await serv.motor.curto(trabalhos.png, str(pdf), 150)
-        except Ocupado:
-            raise _busy(lg) from None
-        except (asyncio.TimeoutError, BrokenProcessPool) as e:
-            raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e, lg)), "erro") from None
-        if r[0] != "ok":
-            _raise_error(r, lg)
+        r = await pedir_imagem(serv, lg, trabalhos.png, str(pdf), 150)
         if not pdf.is_file() or pdf.stat().st_mtime_ns != data:      # o PDF mudou enquanto se desenhava: este PNG e do anterior
             raise _busy(lg)
         cache.write_bytes(r[1])
@@ -573,14 +579,9 @@ async def preview(id_: str, campos: Campos, request: Request, serv: Servico = De
     qr = _qr_from_fields(campos, request, lg)
     analise = s.analise
     t0 = time.perf_counter()
-    try:
-        r = await serv.motor.curto(trabalhos.previa, str(pasta), s.tpl_nome, s.alg_nome, campos.papel, campos.margem, campos.porfolha,
-                                   tr.inicio, tr.fim, tr.digitos, tr.prefixos[0] if tr.prefixos else "", core.series.cor_da_serie(tr, 0) or tr.cor_numeros, tr.saltar, campos.marcas == "1",
-                                   campos.logo_posicao, campos.logo_tamanho, qr, _assinatura_from_fields(campos, request), tr.prefixos)
-    except Ocupado:
-        raise _busy(lg) from None
-    except (asyncio.TimeoutError, BrokenProcessPool) as e:
-        raise ErroApi(500, i18n.traduzir("erro_inesperado", lg, erro=_reason(e, lg)), "erro") from None
+    r = await _pedir_ao_motor(serv, lg, trabalhos.previa, str(pasta), s.tpl_nome, s.alg_nome, campos.papel, campos.margem, campos.porfolha,
+                               tr.inicio, tr.fim, tr.digitos, tr.prefixos[0] if tr.prefixos else "", core.series.cor_da_serie(tr, 0) or tr.cor_numeros, tr.saltar, campos.marcas == "1",
+                               campos.logo_posicao, campos.logo_tamanho, qr, _assinatura_from_fields(campos, request), tr.prefixos)
     if r[0] != "ok":
         serv.metricas.evento("previa", r[0], v1=(time.perf_counter() - t0) * 1000)
         _raise_error(r, lg)

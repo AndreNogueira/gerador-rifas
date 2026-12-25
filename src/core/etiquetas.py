@@ -68,10 +68,6 @@ def validar(e: Etiquetas) -> None:
         raise ErroRifas("err_etiquetas_limite", max=MAX_SENHAS)
 
 
-def _categoria_de(ln: precario.Linha) -> str:
-    return cat.ARTIGOS[ln.artigo].categoria if ln.artigo else (ln.categoria or "extras")
-
-
 def _tamanhos_de(ln: precario.Linha, p: precario.Precario) -> list[tuple[str, int | None]]:
     """[(rótulo, preço)] de cada tamanho em que a linha se vende: os que têm preço ou, sem nenhum (escrevem-se à mão no preçário), os dois.
     Sem `tamanhos`, um só e sem rótulo. O site faz a mesma conta (`tamanhosDaLinha`, em `Precario.tsx`)."""

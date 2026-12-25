@@ -164,11 +164,6 @@ DESENHOS = (*galeria.DESENHOS, QUADRO)
 POR_ID = {d.id: d for d in DESENHOS}
 
 
-def desenho_de(id_: str):
-    """O desenho (da galeria ou o quadro negro) ou `KeyError`."""
-    return POR_ID[id_]
-
-
 def hex_de(rgb) -> str:
     """Uma cor (r, g, b em 0..1) como `#rrggbb`: o que a interface mostra nos seletores de cor."""
     return "#" + "".join(f"{round(v * 255):02x}" for v in rgb)
