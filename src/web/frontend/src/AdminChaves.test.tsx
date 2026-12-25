@@ -4,6 +4,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AdminChaves } from "./AdminChaves";
 import type { ChaveApi, PedidoChaveApi } from "./admin-api";
 
+// o diálogo verdadeiro precisa dos provedores da aplicação: aqui só interessa o que se responde
+const confirmar = vi.fn(async () => true);
+vi.mock("./dialogos", () => ({ useDialogos: () => ({ confirmar }) }));
+
 let chaves: ChaveApi[];
 let pedidos: PedidoChaveApi[];
 /** Se definido, as respostas de «aprovar» esperam por esta promessa (um servidor lento). */
@@ -39,7 +43,7 @@ beforeEach(() => {
       const url = String(entrada);
       const metodo = init?.method ?? "GET";
       chamadas.push({ metodo, url, corpo: init?.body as string | undefined });
-      if (espera && url.endsWith("/aprovar")) await espera;
+      if (espera && metodo === "POST") await espera;
       if (url === "/api/admin/chaves" && metodo === "GET") return json(chaves);
       if (url === "/api/admin/chaves" && metodo === "POST") {
         const { nome, quota_dia } = JSON.parse(init?.body as string) as { nome: string; quota_dia: number };
@@ -126,6 +130,30 @@ describe("as chaves da API pública no painel", () => {
     await waitFor(() => expect(screen.queryByText("Associação Flores")).toBeNull());
     expect(screen.queryByTestId("admin-chaves-lista")).toBeNull();
     expect(chamadas.some((c) => c.metodo === "DELETE" && c.url === "/api/admin/chaves/k1")).toBe(true);
+  });
+
+  it("um duplo clique em «Criar» só cria uma chave", async () => {
+    let responder = () => {};
+    espera = new Promise((r) => {
+      responder = r;
+    });
+    render(<AdminChaves leitura={false} aoSairDaSessao={() => {}} />);
+    const form = screen.getByTestId("admin-chaves-criar");
+    await userEvent.type(within(form).getByLabelText(/Nome/), "Clube Desportivo");
+    const criar = within(form).getByRole("button", { name: "Criar" });
+    await userEvent.dblClick(criar);
+    expect(criar).toHaveAttribute("aria-disabled", "true");
+    responder();
+    await screen.findByTestId("admin-chaves-nova");
+    expect(chamadas.filter((c) => c.metodo === "POST")).toHaveLength(1);
+  });
+
+  it("revogar pede confirmação e sem ela não apaga nada", async () => {
+    confirmar.mockResolvedValueOnce(false);
+    render(<AdminChaves leitura={false} aoSairDaSessao={() => {}} />);
+    await userEvent.click(await screen.findByTestId("admin-chaves-revogar-k1"));
+    expect(confirmar).toHaveBeenCalledWith(expect.stringContaining("Associação Flores"), "Revogar");
+    expect(chamadas.some((c) => c.metodo === "DELETE")).toBe(false);
   });
 
   it("aprovar um pedido não mostra nenhuma chave: diz que quem pediu a levanta", async () => {

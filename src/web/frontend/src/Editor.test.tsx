@@ -236,6 +236,25 @@ describe("editor v2: histórico, duplicar, ordem, imagem e partilha", () => {
     expect(corpo.elementos.filter((e) => e.tipo !== "imagem").every((e) => !("dados" in e))).toBe(true);
   });
 
+  it("«Duplicar» e Ctrl+D também respeitam o limite de 5 imagens (#445)", async () => {
+    abrir();
+    await userEvent.upload(
+      await screen.findByTestId("editor-ficheiro"),
+      new File(["x"], "logo.png", { type: "image/png" }),
+    );
+    await waitFor(() => expect(contar("imagem")).toBe(1));
+    for (let n = 2; n <= 5; n++) {
+      await userEvent.click(screen.getByTestId("editor-duplicar"));
+      expect(contar("imagem")).toBe(n);
+    }
+    fireEvent.keyDown(document.body, { key: "d", ctrlKey: true });
+    expect(contar("imagem")).toBe(5);
+    expect(screen.getByTestId("editor-duplicar")).toBeDisabled();
+    expect(screen.getByTestId("editor-usar")).toBeEnabled();
+    fireEvent.focus(screen.getAllByTestId("el-texto")[0] as HTMLElement); // o resto continua a poder duplicar-se
+    expect(screen.getByTestId("editor-duplicar")).toBeEnabled();
+  });
+
   it("uma imagem inválida mostra o aviso e não entra no desenho", async () => {
     abrir();
     await screen.findByTestId("editor-tela");

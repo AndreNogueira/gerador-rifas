@@ -30,6 +30,7 @@ from datetime import date, timedelta
 from pathlib import Path
 
 from . import VERSAO
+from .bd_simples import ligar, limitar
 
 log = logging.getLogger(__name__)
 
@@ -77,6 +78,7 @@ _UPSERT_PEDIDOS = ("INSERT INTO pedidos VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(ts,
 INTERVALO_BD_PADRAO_MIN = 60                  # Postgres: de quanto em quanto tempo o buffer vai para a base (a computacao do Neon suspende aos 5 min)
 BUFFER_MAXIMO = 5000                          # ... ou logo que haja tantos registos por gravar
 PAUSA_APOS_FALHA_S = 30                       # sem tentar a base depois de uma falha
+ESPERA_REPETIR_S = 120                        # depois de uma falha, a gravacao periodica volta a tentar daqui a 2 min, depois 4, 8, 16... ate ao intervalo normal (nao acorda o Neon mais do que isso)
 LIMPEZA_CADA_S = 3600                         # de quanto em quanto tempo se apaga o que passou da retencao (nao a cada gravacao)
 BUFFER_LIMITE_FALHAS = 50_000                 # se a base estiver em baixo, o buffer nao cresce sem fim: deita fora o mais antigo
 
@@ -137,12 +139,11 @@ class _Postgres:
 
     def _ligacao(self):
         if self._lig is None or self._lig.closed:
-            import psycopg                                   # so quando ha DATABASE_URL: sem ele a app nem precisa do driver
-
-            self._lig = psycopg.connect(self._url, connect_timeout=10)
+            self._lig = ligar(self._url)
             for instrucao in _ESQUEMA:
                 self._lig.execute(instrucao)
             self._lig.commit()
+        limitar(self._lig)                                   # a ligacao dura varias transacoes: cada uma leva o seu prazo
         return self._lig
 
     @property
@@ -159,7 +160,7 @@ class _Postgres:
                 cur.executemany(sql.replace("?", "%s"), linhas)
 
     def confirmar(self) -> None:
-        self._ligacao().commit()
+        self._lig.commit()                                   # nesta ligacao e nao noutra: se caiu entretanto e um erro, e o buffer fica para a vez seguinte
 
     def anular(self) -> None:
         if self._lig is not None and not self._lig.closed:
@@ -174,12 +175,12 @@ class _Postgres:
 
 
 def _erro_de_ligacao(e: Exception) -> bool:
-    """Ligacao cortada ou impossivel (a base suspendeu, rede): vale a pena voltar a ligar e repetir uma vez."""
+    """Ligacao cortada ou impossivel (a base suspendeu, rede): vale a pena voltar a ligar e repetir uma vez. Um comando que passou do prazo nao: demorava outro tanto."""
     try:
         import psycopg
     except ImportError:
         return False
-    return isinstance(e, psycopg.OperationalError | psycopg.InterfaceError)
+    return isinstance(e, psycopg.OperationalError | psycopg.InterfaceError) and not isinstance(e, psycopg.errors.QueryCanceled)
 
 
 def dispositivo(user_agent: str) -> str:
@@ -371,6 +372,9 @@ class Metricas:
         self._ultimo_descarrego = float(relogio())
         self._proxima_limpeza = 0.0                        # a 1.a gravacao de cada arranque limpa; depois, de `LIMPEZA_CADA_S` em `LIMPEZA_CADA_S`
         self.erro_bd = False                               # a ultima operacao na base falhou (o painel avisa)
+        self.falhas_bd = 0                                 # quantas falhas seguidas da base (0 = respondeu da ultima vez)
+        self.sem_resposta = 0                              # quantas consultas ficaram por responder desde o arranque: quem precisa dos dados todos compara antes e depois (`historico.py`)
+        self._proxima_gravacao = 0.0                       # com falhas: quando a gravacao periodica volta a tentar
         self._bloqueado_ate = 0.0                          # depois de uma falha, nao se volta a tentar durante um bocado (nem cada consulta do painel espera)
         self._eventos: list[tuple] = []
         self._amostras: list[tuple] = []
@@ -481,13 +485,28 @@ class Metricas:
             self._armazem.fechar()
             return operacao()
 
+    def _falhou(self) -> None:
+        """A base falhou: pausa curta para tudo e espera crescente para a gravacao periodica."""
+        with contextlib.suppress(Exception):               # com a ligacao morta o proprio `rollback` pode falhar
+            self._armazem.anular()
+        self.erro_bd = True
+        self.falhas_bd += 1
+        agora = self._agora()
+        self._bloqueado_ate = agora + PAUSA_APOS_FALHA_S
+        self._proxima_gravacao = agora + min(self._intervalo_bd_s, ESPERA_REPETIR_S * 2 ** min(self.falhas_bd - 1, 10))
+
+    def _respondeu(self) -> None:
+        self.erro_bd, self.falhas_bd = False, 0
+
     def descarregar_periodico(self) -> None:
         """Chamado de 30 em 30 s. No SQLite grava sempre; no Postgres so de `METRICAS_BD_MIN` em `METRICAS_BD_MIN` minutos (ou com muitos
-        registos por gravar), para a base poder suspender entre gravacoes. Uma falha nao perde nada: o buffer fica para a vez seguinte."""
+        registos por gravar), para a base poder suspender entre gravacoes. Uma falha nao perde nada: o buffer fica para a vez seguinte, que vem mais cedo
+        (`ESPERA_REPETIR_S`, a dobrar de cada vez)."""
         if self.persistente:
             with self._trava:
                 pendentes = len(self._eventos) + len(self._amostras) + len(self._pedidos)
-                devido = self._agora() - self._ultimo_descarrego >= self._intervalo_bd_s or pendentes >= BUFFER_MAXIMO
+                devido = self._agora() >= self._proxima_gravacao if self.falhas_bd else (
+                    self._agora() - self._ultimo_descarrego >= self._intervalo_bd_s or pendentes >= BUFFER_MAXIMO)
             if not devido:
                 return
         self.descarregar()
@@ -529,13 +548,11 @@ class Metricas:
         with self._trava_bd:
             try:
                 self._com_nova_tentativa(lambda: self._gravar(agora, eventos, amostras, fechados, limpar))
-                self.erro_bd = False
+                self._respondeu()
                 if limpar:
                     self._proxima_limpeza = agora + LIMPEZA_CADA_S
             except Exception as e:
-                self._armazem.anular()
-                self.erro_bd = True
-                self._bloqueado_ate = self._agora() + PAUSA_APOS_FALHA_S
+                self._falhou()
                 self._repor(eventos, amostras, fechados)
                 log.warning("metricas: nao foi possivel gravar (%s); fica no buffer", type(e).__name__)     # nunca a mensagem: pode ter o endereco da base
                 raise
@@ -577,6 +594,7 @@ class Metricas:
 
     def _consultar(self, sql: str, args: tuple = (), atualizar: bool = True) -> list[tuple]:
         if self._agora() < self._bloqueado_ate:
+            self.sem_resposta += 1
             return []                                       # a base esta em baixo: o painel mostra o aviso sem esperar por cada consulta
         if atualizar and not _DESCARGA_FEITA.get():
             with contextlib.suppress(Exception):
@@ -585,12 +603,11 @@ class Metricas:
             try:
                 resultado = self._com_nova_tentativa(lambda: self._armazem.executar(sql, args))
                 self._armazem.confirmar()                   # fecha a transacao de leitura (o Postgres abre uma a cada consulta)
-                self.erro_bd = False
+                self._respondeu()
                 return resultado
             except Exception as e:
-                self._armazem.anular()
-                self.erro_bd = True
-                self._bloqueado_ate = self._agora() + PAUSA_APOS_FALHA_S
+                self._falhou()
+                self.sem_resposta += 1
                 log.warning("metricas: consulta falhou (%s)", type(e).__name__)
                 return []                                   # o painel mostra o aviso em vez de partir
 
@@ -763,7 +780,7 @@ class Metricas:
             paineis.append(novo_painel(*args, **kwargs))
 
         eventos = agrupado(("previa", "template", "algarismos", "geracao", "descarga", "logotipo", "galeria", "editor", "verificacao", "precario", "precario_moeda", "vales", "precario_partilha", "precario_etiquetas", "etiquetas_numeradas", "calendario", "cartaz", "cartela",
-                            "limite", "api_geracao", "erro_http", "motor_reiniciado", "arranque", "admin", "robo_nome", "ecra", "comentario", "problema", "origem", "desempenho", "csp_violacao", "funil"), "a")
+                            "limite", "api_geracao", "erro_http", "motor_reiniciado", "motor_reciclado", "arranque", "admin", "robo_nome", "ecra", "comentario", "problema", "origem", "desempenho", "csp_violacao", "funil"), "a")
         humanos = agrupado(("pagina",), "CASE WHEN c = 'robo' THEN 'Robôs' ELSE 'Pessoas' END")
         rotas = agrupado(("pagina",), "a", "AND c <> 'robo'")
         publico = agrupado(("sessao", "pais"), "a", "AND c <> 'robo'")
@@ -787,8 +804,8 @@ class Metricas:
         painel(u, "paginas_vistas", "Páginas vistas", {k: conta(humanos, "pagina", lambda c, k=k: c == k) for k in ("Pessoas", "Robôs")},
                "Visitas às páginas públicas, separando os robôs (motores de busca, pré-visualizações de ligações…) das pessoas.")
         painel(u, "previas", "Pré-visualizações", ok_erro("previa"), "Quantas vezes se pediu a pré-visualização com números reais, e quantas falharam.")
-        painel(u, "templates", "Modelos carregados", ok_erro("template"), "PDFs de modelo enviados (ou escolhidos da galeria) e quantos foram recusados.")
-        painel(u, "algarismos", "Algarismos carregados", ok_erro("algarismos"), "Ficheiros com os algarismos 0–9 enviados e quantos foram recusados.")
+        painel(u, "templates", "Modelos carregados", ok_erro("template"), "Modelos que passaram a ser os de uma sessão (PDF enviado, galeria, editor, vales ou etiquetas) e quantos foram recusados.")
+        painel(u, "algarismos", "Algarismos carregados", ok_erro("algarismos"), "Algarismos 0–9 que passaram a ser os de uma sessão (ficheiro enviado, ou os que vêm com a galeria, o editor, os vales e as etiquetas) e quantos foram recusados.")
         nomes_estado = {"ok": "Concluída", "erros": "Com avisos", "falhou": "Falhou", "cancelado": "Cancelada"}
         painel(u, "geracoes", "Gerações", por_chave(eventos, "geracao", topo=6, nome=lambda k: nomes_estado.get(k, k or "?")),
                "Cada pedido de «Gerar»: concluídas, com avisos, falhadas e canceladas pelo utilizador.")
@@ -902,8 +919,8 @@ class Metricas:
         painel(sa, "erros_browser", "Erros no browser dos visitantes", por_chave(no_browser, "erro_cliente", nome=nome_do_erro_no_browser),
                "Quantas vezes o site falhou no browser de alguém: um erro no nosso código, uma promessa rejeitada ou um ficheiro do site que não carregou, com a classe do erro. No máximo um de cada tipo por separador; os erros das extensões não contam. Nunca a mensagem do erro.")
         painel(sa, "erros_browser_paginas", "Erros no browser, por página", por_chave(no_browser_paginas, "erro_cliente"), "Em que páginas do site aconteceram esses erros.")
-        painel(sa, "motor", "Arranques e reinícios", {"Arranques do serviço": conta(eventos, "arranque"), "Reinícios do motor": conta(eventos, "motor_reiniciado")},
-               "Quantas vezes o serviço arrancou (atualizações, adormecer/acordar) e o processo do motor foi reiniciado (memória, tempo ou cancelamento).")
+        painel(sa, "motor", "Arranques e reinícios", {"Arranques do serviço": conta(eventos, "arranque"), "Reinícios do motor": conta(eventos, "motor_reiniciado"), "Reciclagens planeadas": conta(eventos, "motor_reciclado")},
+               "Quantas vezes o serviço arrancou (atualizações, adormecer/acordar) e o processo do motor foi reiniciado (memória, tempo ou cancelamento). As reciclagens são de propósito, para libertar a memória depois de uma geração grande: não são avarias.")
         painel(sa, "admin", "Acessos ao painel", por_chave(eventos, "admin", topo=6), "Entradas, tentativas falhadas e bloqueios no painel, e alterações feitas nele.")
         painel(sa, "csp", "Violações da CSP (relatório)", {"Violações": conta(eventos, "csp_violacao")},
                "Quantas vezes o browser avisou de algo que a política de segurança de conteúdo bloquearia (hoje só em modo de relatório: nada é bloqueado a sério).")

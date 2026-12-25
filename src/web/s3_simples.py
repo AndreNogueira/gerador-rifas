@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import hashlib
 import hmac
+import http.client
 import urllib.error
 import urllib.parse
 import urllib.request
@@ -54,5 +55,5 @@ def gravar(endpoint: str, regiao: str, bucket: str, chave: str, corpo: bytes, id
             return int(getattr(r, "status", 200))
     except urllib.error.HTTPError as e:
         raise ErroS3(f"HTTP {e.code}") from None
-    except (urllib.error.URLError, OSError, ValueError) as e:
+    except (urllib.error.URLError, http.client.HTTPException, OSError, ValueError) as e:
         raise ErroS3(type(e).__name__) from None

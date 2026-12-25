@@ -69,7 +69,7 @@ def test_o_titulo_da_inicial_aceita_o_parametro_app():
 def test_o_catalogo_cobre_titulos_descricoes_textos_e_guias_e_tem_padrao_em_todas_as_linguas():
     chaves = {c.chave for c in seo_bd.catalogo()}
     assert {"t_inicio", "d_inicio", "d_tutorial", "titulo:/tutorial", "intro", "guia.escolas.titulo", "guia.associacoes.passo5.texto", "guia.escolas.dica3"} <= chaves
-    assert "titulo:/" not in chaves and not any(c.startswith("titulo:/admin") for c in chaves)
+    assert "titulo:/" in chaves and not any(c.startswith("titulo:/admin") for c in chaves)
     for c in seo_bd.catalogo():
         for lg in i18n.LINGUAS:
             assert seo_bd.padrao(c.chave, lg), (c.chave, lg)
@@ -91,8 +91,18 @@ def test_um_texto_editado_aparece_na_pagina_so_nessa_lingua_e_repor_volta_ao_cod
 
 def test_o_titulo_da_inicial_usa_o_parametro_app(cliente):
     cliente.serv.seo.definir("t_inicio", "en", "{app} - fast raffle tickets from Canva")
-    assert "<title>Raffle Generator - fast raffle tickets from Canva</title>" in cliente.get("/en").text or "<title>" in cliente.get("/en").text
+    app = i18n.traduzir("app_nome", "en")
+    assert f"<title>{app} - fast raffle tickets from Canva</title>" in cliente.get("/en/criar").text
     assert seo_textos.texto("t_inicio", "en", app="X") == "X - fast raffle tickets from Canva"
+
+
+def test_o_titulo_da_pagina_inicial_edita_se_no_painel(cliente):
+    _entrar(cliente)
+    for lg, caminho in (("pt", "/"), ("en", "/en")):
+        r = cliente.put("/api/admin/seo", json={"chave": "titulo:/", "lingua": lg, "valor": f"Titulo novo da inicial {lg}"})
+        assert r.status_code == 200, r.text
+        assert f"<title>Titulo novo da inicial {lg}</title>" in cliente.get(caminho).text
+    assert "Titulo novo da inicial" not in cliente.get("/criar").text.split("</title>")[0]
 
 
 def test_o_guia_editado_chega_a_api_e_ao_html(cliente):

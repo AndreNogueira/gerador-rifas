@@ -98,7 +98,8 @@ def condicoes(metricas, estado: EstadoAlertas, agora: float) -> dict[str, str]:
     n = metricas.recentes("sessao", JANELA_SESSOES_S, agora)
     if n >= LIMITE_SESSOES_SEM_GERACAO and metricas.recentes("geracao", JANELA_SESSOES_S, agora) == 0:
         saida["sessoes_sem_geracao"] = f"{n} sessões novas na última hora e nenhuma geração tentada — provavelmente um robô/scan, não tráfego real."
-    estado.bd_falhas_seguidas = estado.bd_falhas_seguidas + 1 if getattr(metricas, "erro_bd", False) else 0
+    em_baixo = getattr(metricas, "erro_bd", False) and getattr(metricas, "falhas_bd", 0) != 1      # uma falha só, ainda por repetir, pode ser um instante
+    estado.bd_falhas_seguidas = estado.bd_falhas_seguidas + 1 if em_baixo else 0
     if estado.bd_falhas_seguidas >= VERIFICACOES_BD:
         saida["base_de_dados"] = "A base de dados das métricas não responde (o painel pode mostrar dados antigos; as gravações ficam à espera no buffer)."
     return saida

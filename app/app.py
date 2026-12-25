@@ -1307,8 +1307,7 @@ class App(ctk.CTk):
             self._estado_botoes()
             return
         self._mostrar_pil(Image.open(io.BytesIO(png)),
-                          ("previa_titulo_n", {"de": tr.inicio, "ate": min(tr.fim, tr.inicio + n - 1)}),
-                          manter_zoom=True)
+                          core.pedido.titulo_da_previa(tr, n), manter_zoom=True)
         self._estado_botoes()
 
     def _ev_previa_erro(self, e: Exception) -> None:

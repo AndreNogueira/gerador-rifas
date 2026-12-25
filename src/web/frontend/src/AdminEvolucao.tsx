@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { adminApi, type Evolucao, NaoAutenticado, type PainelDiario } from "./admin-api";
 import { corDaSerie, formatarNumero, GraficoDiario, rotuloDia } from "./graficos";
 import { Icone } from "./icones";
@@ -178,11 +178,17 @@ export function AdminEvolucao({ aoSairDaSessao }: { aoSairDaSessao: () => void }
   const [falha, setFalha] = useState(false);
   const [pagina, setPagina] = useState(1);
 
+  const ultimo = useRef(0);
+
   const carregar = useCallback(async () => {
+    const pedido = ++ultimo.current;
     try {
-      setDados(await adminApi.evolucao(dias));
+      const d = await adminApi.evolucao(dias);
+      if (pedido !== ultimo.current) return; // resposta de um período que já não é o escolhido
+      setDados(d);
       setFalha(false);
     } catch (e) {
+      if (pedido !== ultimo.current) return;
       if (e instanceof NaoAutenticado) aoSairDaSessao();
       else setFalha(true);
     }

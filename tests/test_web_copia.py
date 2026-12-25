@@ -168,6 +168,49 @@ def test_um_arranque_novo_pergunta_uma_vez_e_nao_repete(tmp_path, ligada, export
     assert copia.fazer_se_devido(outro, EstadoCopia(), ts(2026, 11, 17, 9), rede) == "ja_feita" and len(rede.pedidos) == 1
 
 
+class Interrompido(BaseException):
+    """O serviço parou a meio (um *deploy*, falta de memória): nada do que vinha a seguir chega a correr."""
+
+
+@pytest.mark.parametrize("onde", ["exportar", "enviar"])
+def test_uma_copia_interrompida_e_retomada_e_o_painel_nunca_a_mostra(tmp_path, ligada, exporta, monkeypatch, onde):
+    """A semana ficava marcada como feita antes do envio: sem cópia até à segunda-feira seguinte e com o painel a dizer que sim (#456)."""
+    ficheiro, rede = tmp_path / "r.sqlite3", Rede()
+
+    def parar(*a, **k):
+        raise Interrompido
+    with monkeypatch.context() as m, pytest.raises(Interrompido):
+        if onde == "exportar":
+            m.setattr(copia, "exportar", parar)
+        copia.fazer_se_devido(RelatoriosEnviados(caminho=ficheiro), EstadoCopia(), ts(2026, 11, 16, 1), parar if onde == "enviar" else rede)
+    r, est = RelatoriosEnviados(caminho=ficheiro), EstadoCopia()                                               # o arranque seguinte
+    assert r.ultimo("backup") is None and r.ultimo("dia") is None                                              # nem a reserva aparece no painel
+    c = Contador(r)
+    assert copia.fazer_se_devido(r, est, ts(2026, 11, 16, 1, 5), rede) == "espera" and rede.pedidos == []        # a reserva ainda vale: podia haver outro serviço a fazê-la
+    n = c.n
+    assert copia.fazer_se_devido(r, est, ts(2026, 11, 16, 1, 10), rede) == "espera" and c.n == n                 # e enquanto vale não se volta a perguntar à base
+    assert copia.fazer_se_devido(r, est, ts(2026, 11, 16, 1, 21), rede) == "feita" and len(rede.pedidos) == 1
+    assert r.ultimo("backup")["dia"] == "backup:2026-11-16"
+
+
+def test_dois_servicos_ao_mesmo_tempo_fazem_uma_so_copia(tmp_path, ligada, exporta):
+    ficheiro, dentro = tmp_path / "r.sqlite3", []
+
+    def rede(pedido, timeout=0):
+        dentro.append(copia.fazer_se_devido(RelatoriosEnviados(caminho=ficheiro), EstadoCopia(), ts(2026, 11, 16, 1, 1), Rede()))         # outro arranque, a meio do envio
+        return Resposta()
+    assert copia.fazer_se_devido(RelatoriosEnviados(caminho=ficheiro), EstadoCopia(), ts(2026, 11, 16, 1), rede) == "feita" and dentro == ["espera"]
+
+
+def test_uma_semana_ja_marcada_antes_da_mudanca_continua_feita_com_uma_so_consulta(tmp_path, ligada, exporta):
+    r, rede = RelatoriosEnviados(caminho=tmp_path / "r.sqlite3"), Rede()
+    r.reservar("backup:2026-11-16", ts(2026, 11, 16, 0, 6))                                                    # como a produção já as tem gravadas
+    c = Contador(r)
+    est = EstadoCopia()
+    assert copia.fazer_se_devido(r, est, ts(2026, 11, 17, 9), rede) == "ja_feita" and copia.fazer_se_devido(r, est, ts(2026, 11, 17, 10), rede) == "tratada"
+    assert c.n == 1 and rede.pedidos == []
+
+
 def test_o_servico_que_dormiu_na_segunda_faz_a_cópia_quando_acorda(tmp_path, ligada, exporta):
     r, rede = RelatoriosEnviados(caminho=tmp_path / "r.sqlite3"), Rede()
     assert copia.fazer_se_devido(r, EstadoCopia(), ts(2026, 11, 19, 9), rede) == "feita"                       # quinta-feira: a semana de 16 de novembro
@@ -348,3 +391,42 @@ def test_postgres_os_codigos_e_as_partilhas_voltam_numa_base_vazia_e_os_expirado
     info, chave = chaves.levantar(pedido.segredo)
     assert info.quota == 500 and chaves.autenticar(chave) is not None
     limpar()
+
+
+@pytest.mark.skipif(not URL_PG, reason="sem TEST_DATABASE_URL")
+def test_postgres_juntar_duas_vezes_nao_repete_a_auditoria():
+    """A `auditoria` não tem chave: cada `--juntar` voltava a pôr todas as linhas (#435)."""
+    import psycopg
+    from web.auditoria import Auditoria
+    from web.opiniao import Comentarios
+
+    with psycopg.connect(URL_PG, autocommit=True) as lig:
+        for t in copia.TABELAS:
+            lig.execute(f"DROP TABLE IF EXISTS {t}")
+    a = Auditoria(url_bd=URL_PG)
+    for ts_, acao in ((1_800_000_000, "entrou"), (1_800_000_060, "comentarios_lidos"), (1_800_000_060, "comentarios_lidos")):        # a mesma ação duas vezes no mesmo segundo
+        a.registar(acao, "admin", "", ts_)
+    Comentarios(url_bd=URL_PG).criar("Um comentário", False, "Rui", "PT")
+    dados = copia.descomprimir(copia.comprimir(copia.exportar(URL_PG)))
+    for _ in range(2):
+        r = copia.restaurar(URL_PG, dados, forcar=True)
+        assert (r["auditoria"], r["comentarios"], a.total()) == (0, 0, 3)
+    with psycopg.connect(URL_PG, autocommit=True) as lig:
+        lig.execute("DELETE FROM auditoria WHERE acao = 'comentarios_lidos'")
+    a.registar("objetivo", "admin", "sessoes: 30", 1_800_000_120)                                              # uma linha que a cópia não tem fica
+    assert copia.restaurar(URL_PG, dados, forcar=True)["auditoria"] == 2 and a.total() == 4                       # só voltam as que faltam, com as repetidas
+    with psycopg.connect(URL_PG) as lig:                                                                          # as outras tabelas da cópia têm chave: o `ON CONFLICT` chega
+        com_chave = {n for (n,) in lig.execute("SELECT c.relname FROM pg_index i JOIN pg_class c ON c.oid = i.indrelid WHERE i.indisunique")}
+    assert set(copia.TABELAS) - com_chave == set(copia.SEM_CHAVE)
+
+
+@pytest.mark.skipif(not URL_PG, reason="sem TEST_DATABASE_URL")
+def test_postgres_a_reserva_com_validade():
+    import psycopg
+
+    with psycopg.connect(URL_PG, autocommit=True) as lig:
+        lig.execute("DROP TABLE IF EXISTS relatorios")
+    r = RelatoriosEnviados(url_bd=URL_PG)
+    assert not r.existe(copia.RESERVA) and r.reservar(copia.RESERVA, 1000, 900) and r.existe(copia.RESERVA)
+    assert not r.reservar(copia.RESERVA, 1899, 900) and r.reservar(copia.RESERVA, 1900, 900) and not r.reservar(copia.RESERVA, 1901, 900)
+    assert not r.reservar(copia.RESERVA, 9000) and r.ultimo("backup") is None and r.ultimo("dia") is None        # sem validade é para sempre

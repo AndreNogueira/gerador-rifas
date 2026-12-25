@@ -9,8 +9,9 @@ porquê, está em `EXCLUIDAS`: uma tabela nova tem de entrar numa das duas lista
 PRAZOS: o que as pessoas criam tem 90 dias (`PRAZOS`). Uma linha que já passou do prazo não entra na cópia nem volta num restauro. Uma linha dentro do prazo pode ficar numa cópia rotativa
 até 8 semanas depois de sair da base (o tempo de essa posição ser substituída).
 
-QUANDO: na segunda-feira depois das 00:05 (hora do `RELATORIO_FUSO`), ou quando o serviço acordar se dormia; a reserva da semana (`backup:<segunda-feira>`) está na tabela `relatorios`, por
-isso um arranque novo não a repete. Cada cópia vai para uma de **8 posições rotativas** (`backups/rifas-semana-N.json.gz`, N = a semana do ano módulo 8): guardam-se as últimas 8 semanas e
+QUANDO: na segunda-feira depois das 00:05 (hora do `RELATORIO_FUSO`), ou quando o serviço acordar se dormia. Na tabela `relatorios`, `backup:<segunda-feira>` só se grava DEPOIS do envio: diz
+que a cópia dessa semana existe, e um arranque novo não a repete. Enquanto se faz, a reserva `RESERVA` impede duas ao mesmo tempo; passa do prazo ao fim de `VALIDADE_RESERVA_S`, por isso uma
+cópia interrompida a meio (o serviço reiniciou) retoma-se. Repeti-la não faz mal: vai para a mesma posição. Cada cópia vai para uma de **8 posições rotativas** (`backups/rifas-semana-N.json.gz`, N = a semana do ano módulo 8): guardam-se as últimas 8 semanas e
 o serviço só usa o `PUT` (nunca lista nem apaga). ATENÇÃO: a credencial do Neon `storage:write` **também lê e apaga** e vale para TODOS os buckets do ramo (o Neon não a limita a um bucket nem a só escrever),
 por isso uma fuga dela deixa ler e apagar as cópias: guarda-se só no Render, como a `DATABASE_URL` (que já dá acesso a tudo o que está nas cópias).
 
@@ -25,11 +26,13 @@ import logging
 import re
 import time
 import urllib.request
+from collections import Counter
 from dataclasses import dataclass, field
 from datetime import date, datetime, timedelta, timezone
 from zoneinfo import ZoneInfo
 
 from . import chaves_api, config, guardados_codigo, partilhas, s3_simples
+from .bd_simples import ligar
 from .relatorio import DEPOIS_DAS
 
 log = logging.getLogger("rifas.copia")
@@ -48,8 +51,12 @@ PRAZOS = {                                                   # tabela -> (a colu
     "partilhas": ("usado", partilhas.DIAS),
     "api_pedidos": ("criado", chaves_api.DIAS_PEDIDO),
 }
+SEM_CHAVE = ("auditoria",)                                    # sem chave primária nem única: o `ON CONFLICT` nunca encontra conflito e as repetidas contam-se à mão (`_que_faltam`)
 POSICOES = 8
 ESPERA_APOS_FALHA_S = 3600.0
+PRAZO_SQL_S = 600.0                                          # por comando: ler ou repor uma tabela inteira demora mais do que as consultas do serviço
+RESERVA = "reserva:backup"                                   # uma só linha, que cada semana reaproveita. Não começa por `backup:`: o painel (`ultimo("backup")`) não a vê
+VALIDADE_RESERVA_S = 900                                     # muito mais do que uma cópia demora
 
 
 class ErroCopia(Exception):
@@ -88,10 +95,8 @@ def _dentro_do_prazo(nome: str, colunas: list[str], linhas: list[list], agora: f
 
 def exportar(url_bd: str, tabelas: tuple[str, ...] = TABELAS, agora: float | None = None) -> dict:
     """Todas as linhas (dentro do prazo) das `tabelas` que existem: `{versao, criado, tabelas: {nome: {colunas, linhas}}}`. Valores que o JSON não tem viram texto."""
-    import psycopg
-
     saida: dict[str, dict] = {}
-    with psycopg.connect(url_bd, connect_timeout=15) as lig:
+    with ligar(url_bd, PRAZO_SQL_S) as lig:
         for nome in tabelas:
             if lig.execute("SELECT to_regclass(%s)", (f"public.{nome}",)).fetchone()[0] is None:
                 continue                                              # a tabela só existe depois de usada a 1.ª vez
@@ -136,15 +141,25 @@ def _garantir_tabelas(url_bd: str) -> None:
     partilhas.Partilhas(url_bd).criadas_por_dia(int(time.time()))
 
 
+def _que_faltam(lig, nome: str, colunas: str, linhas: list[list]) -> list[list]:
+    """As `linhas` que a tabela ainda não tem. Conta as repetidas: duas ações iguais no mesmo segundo são duas linhas verdadeiras e ficam duas."""
+    ja_la = Counter(lig.execute(f"SELECT {colunas} FROM {nome}").fetchall())  # noqa: S608 - `nome` esta em TABELAS e as colunas passaram por `_NOME`
+    faltam = []
+    for linha in linhas:
+        if ja_la[tuple(linha)] > 0:
+            ja_la[tuple(linha)] -= 1
+        else:
+            faltam.append(linha)
+    return faltam
+
+
 _NOME = re.compile(r"[a-z_][a-z0-9_]{0,62}")
 
 
 def restaurar(url_bd: str, dados: dict, forcar: bool = False, agora: float | None = None) -> dict[str, int | None]:
     """Põe as linhas da cópia na base `url_bd`. Por omissão só preenche tabelas VAZIAS (não duplica nem mistura com dados que já lá estão): uma tabela com linhas fica
-    como está (`None` no resultado); `forcar` junta as linhas que faltam (`ON CONFLICT DO NOTHING`). O que entretanto passou do
+    como está (`None` no resultado); `forcar` junta as linhas que faltam (`ON CONFLICT DO NOTHING`; na `auditoria`, que não tem chave, `_que_faltam`). O que entretanto passou do
     prazo (`PRAZOS`) não volta. Devolve quantas linhas entraram por tabela."""
-    import psycopg
-
     for nome, t in dados["tabelas"].items():
         if nome in TABELAS and (not all(_NOME.fullmatch(c) for c in t["colunas"]) or any(len(l) != len(t["colunas"]) for l in t["linhas"])):
             raise ErroCopia("tabela_invalida")                        # um ficheiro estragado ou adulterado não escreve onde quiser
@@ -152,7 +167,7 @@ def restaurar(url_bd: str, dados: dict, forcar: bool = False, agora: float | Non
     validas = {nome: _dentro_do_prazo(nome, t["colunas"], t["linhas"], agora) for nome, t in dados["tabelas"].items() if nome in TABELAS}
     _garantir_tabelas(url_bd)
     entraram: dict[str, int | None] = {}
-    with psycopg.connect(url_bd, connect_timeout=15) as lig:
+    with ligar(url_bd, PRAZO_SQL_S) as lig:
         for nome, t in dados["tabelas"].items():
             if nome not in TABELAS:
                 continue                                              # só as tabelas conhecidas
@@ -161,7 +176,8 @@ def restaurar(url_bd: str, dados: dict, forcar: bool = False, agora: float | Non
                 continue
             cols = ", ".join(t["colunas"])
             marcas = ", ".join(["%s"] * len(t["colunas"]))
-            entraram[nome] = sum(lig.execute(f"INSERT INTO {nome} ({cols}) VALUES ({marcas}) ON CONFLICT DO NOTHING", linha).rowcount for linha in validas[nome])  # noqa: S608
+            linhas = _que_faltam(lig, nome, cols, validas[nome]) if nome in SEM_CHAVE else validas[nome]
+            entraram[nome] = sum(lig.execute(f"INSERT INTO {nome} ({cols}) VALUES ({marcas}) ON CONFLICT DO NOTHING", linha).rowcount for linha in linhas)  # noqa: S608
         lig.commit()
     return entraram
 
@@ -210,14 +226,19 @@ def fazer_se_devido(relatorios, estado: EstadoCopia, agora: float | None = None,
     if agora < estado.proxima_tentativa:
         return "espera"
     try:
-        if not relatorios.reservar(chave, agora):
+        if relatorios.existe(chave):
             estado.tratadas.add(chave)
             return "ja_feita"
-    except Exception:  # noqa: BLE001 - a base em baixo: tenta-se daqui a pouco
+        if not relatorios.reservar(RESERVA, agora, VALIDADE_RESERVA_S):
+            estado.proxima_tentativa = agora + VALIDADE_RESERVA_S     # outro arranque está a fazê-la, ou parou a meio: volta-se a ver quando a reserva passar do prazo
+            return "espera"
+    except Exception as e:  # noqa: BLE001 - a base em baixo: tenta-se daqui a pouco
+        estado.ultimo_erro, estado.ultimo_erro_em = f"base: {type(e).__name__}", agora
         estado.proxima_tentativa = agora + 300
         return "falhou"
     try:
         r = fazer(segunda, False, abrir)
+        relatorios.reservar(chave, agora)                             # só agora: a cópia já está no armazenamento
     except ErroCopia as e:
         motivo = str(e)
     except Exception as e:  # noqa: BLE001 - nada derruba o ciclo do serviço
@@ -228,7 +249,7 @@ def fazer_se_devido(relatorios, estado: EstadoCopia, agora: float | None = None,
         log.info("copia de seguranca feita: %s (%d bytes)", r["chave"], r["bytes"])
         return "feita"
     try:
-        relatorios.libertar(chave)                                    # desfaz a reserva: a próxima tentativa volta a fazer a cópia
+        relatorios.libertar(RESERVA)                                  # desfaz a reserva: a próxima tentativa volta a fazer a cópia
     except Exception:  # noqa: BLE001
         log.warning("copia: nao consegui desfazer a reserva de %s", chave)
     estado.ultimo_erro, estado.ultimo_erro_em = motivo, agora

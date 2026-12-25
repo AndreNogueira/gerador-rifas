@@ -702,6 +702,10 @@ export class ServidorFalso {
   cartelaErro = "";
   /** Se preenchido, a pré-visualização responde 422 com este texto. */
   previaErro = "";
+  /** A pré-visualização é recusada por o servidor estar ocupado (503): passa sozinho. */
+  previaOcupada = false;
+  /** O texto a confirmar antes de gerar (mais de 24 rifas por folha), conforme os campos de cada cálculo. */
+  confirmar: (c: Campos) => string = () => "";
   /** Se preenchidos, o resumo do passo 3 é este aviso, por causa deste campo. */
   calculoErro = "";
   calculoCampo: keyof Campos | "" = "";
@@ -1326,16 +1330,18 @@ export class ServidorFalso {
           erro: this.receitaErro,
           exemplo: "1,50 €",
         },
-        confirmar: "",
+        confirmar: this.confirmar(c),
       });
     }
     if (acao === "previa") {
+      if (this.previaOcupada)
+        return this.responder({ detail: "O servidor está ocupado.", tipo: "aviso" }, 503);
       if (this.previaErro) return this.responder({ detail: this.previaErro, tipo: "aviso" }, 422);
       const novo: Sessao = {
         ...s,
         previa: {
           n: (s.previa?.n ?? 0) + 1,
-          titulo: "Pré-visualização · números 1 a 5",
+          titulo: "Pré-visualização · números 0001 a 0005",
           url: `/api/sessoes/${id}/previa.pdf?n=${(s.previa?.n ?? 0) + 1}`,
         },
       };

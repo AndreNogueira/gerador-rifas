@@ -138,6 +138,27 @@ TROCAS = {
 }
 
 
+def _eventos(c):
+    c.servico.metricas.descarregar(tudo=True)
+    return c.servico.metricas._consultar("SELECT tipo, a, b, c, v1, v2, v3 FROM eventos WHERE tipo IN ('template', 'algarismos', 'funil') ORDER BY rowid")
+
+
+@pytest.mark.parametrize("origem", ["galeria", "editor", "vales", "etiquetas"])
+def test_quem_nao_carrega_ficheiros_tambem_entra_no_funil(cliente, origem):
+    """O funil e «Modelos carregados» só conheciam os uploads (#453). Só contagens: nem títulos, nem nomes de ficheiros, nem qual a origem."""
+    s = cliente.post("/api/sessoes").json()["sessao"]
+    assert TROCAS[origem](cliente, s).json()["pronto"]
+    linhas = _eventos(cliente)
+    assert [x[:2] for x in linhas] == [("template", "ok"), ("algarismos", "ok"), ("funil", "upload_concluido"), ("funil", "algarismos_concluido")]
+    assert all(x[2:4] == ("", "") and x[4] == x[6] == 0 for x in linhas) and linhas[0][5] > 0
+    tudo = json.dumps(cliente.servico.metricas._consultar("SELECT * FROM eventos"), ensure_ascii=False).lower()
+    assert not any(x in tudo for x in (".pdf", "festa", "ficha", s.lower()))
+    resumo = {f["chave"]: f["n"] for f in cliente.servico.metricas.resumo(0)["funil"]}
+    assert resumo["Modelo carregado"] == resumo["Algarismos prontos"] == 1
+    assert TROCAS[origem](cliente, s).status_code == 200                                    # outra vez na mesma sessão: conta mais um modelo, mas o passo do funil só uma vez
+    assert [x[0] for x in _eventos(cliente)].count("funil") == 2
+
+
 @pytest.mark.parametrize("troca", TROCAS)
 def test_com_o_motor_ocupado_a_sessao_fica_como_estava(cliente, motor, troca):
     s = _pronta(cliente)
@@ -287,3 +308,17 @@ def test_um_ficheiro_que_nao_se_leu_nao_se_devolve(cliente):
     s = _pronta(cliente)
     cliente.put(f"/api/sessoes/{s}/algarismos", content=b"nada")                # recusados: valem os que la estavam
     assert _ficheiro(cliente, s, "algarismos").content == (FX / "digitos_exemplo.png").read_bytes()
+
+
+# ------------------------------------------------------------------ o titulo da previa (#444)
+@pytest.mark.parametrize("campos, titulo", [
+    (dict(fim="500", saltar="1-100"), "números 0101 a 0105"), (dict(fim="500", prefixos="A-, B-"), "números A-0001 a A-0005"),
+])
+def test_o_titulo_da_previa_diz_os_numeros_que_a_folha_mostra(cliente, campos, titulo):
+    r = cliente.post(f"/api/sessoes/{_pronta(cliente)}/previa", json=_campos(**campos), headers=PT)
+    assert r.status_code == 200 and r.json()["previa"]["titulo"].endswith(titulo), r.text
+
+
+def test_saltar_todos_os_numeros_e_um_aviso_e_nao_uma_folha_vazia(cliente):
+    r = cliente.post(f"/api/sessoes/{_pronta(cliente)}/previa", json=_campos(saltar="1-20"), headers=PT)
+    assert (r.status_code, r.json()["tipo"]) == (422, "aviso"), r.text

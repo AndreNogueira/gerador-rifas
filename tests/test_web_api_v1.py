@@ -433,6 +433,7 @@ def test_lote_de_vales_numerados_sem_upload(cliente):
     assert cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h).status_code == 202
     d = _esperar(cliente, id_)
     assert d["state"] == "done", d
+    assert cliente.app.state.servico.metricas._consultar("SELECT tipo FROM eventos WHERE tipo IN ('funil', 'template', 'algarismos')") == []      # o funil é o do site (#453)
 
 
 def test_lote_de_etiquetas_numeradas_sem_upload(cliente):

@@ -9,7 +9,7 @@ import pytest
 pytest.importorskip("fastapi", reason="a webapp precisa do grupo `web` (uv sync)")
 from fastapi.testclient import TestClient
 from test_web_relatorio import CHAVE, DESTINO, INDEX, LEITURA, LISBOA, TOKEN, Rede, metricas_com_dados, ts
-from web import alertas, email_envio
+from web import alertas, email_envio, relatorio
 from web import relatorio_periodo as rp
 from web.app import criar_app
 from web.historico import HistoricoDiario
@@ -168,6 +168,38 @@ def test_falha_desfaz_a_reserva_espera_e_repete(tmp_path, ligado):
     assert est.ultimo_erro == "URLError" and DESTINO not in est.ultimo_erro and CHAVE not in est.ultimo_erro
     assert rp.enviar_periodicos_se_devido(r, h, m, None, est, ts(2026, 11, 16, 1, 30), rede) == []                    # à espera
     assert rp.enviar_periodicos_se_devido(r, h, m, None, est, ts(2026, 11, 16, 2, 10), rede) == ["semana:2026-11-09"]
+
+
+def test_um_resumo_que_falha_sempre_nao_trava_o_diario_nem_o_mensal(tmp_path, ligado):
+    """Partilhavam o prazo da nova tentativa: em 30 horas não saía nenhum diário (#455)."""
+    h, m, r, est = preparar(tmp_path)
+    enviados = []
+
+    def rede(pedido, timeout=0):
+        assunto = json.loads(pedido.data)["subject"]
+        if "semana" in assunto:
+            raise urllib.error.HTTPError("https://api.resend.com/emails", 422, "x", {}, None)
+        enviados.append(assunto)
+        return Rede()(pedido)
+    erros_vistos = set()
+    for ronda in range(30 * 12):                                                                   # 30 horas, de 5 em 5 minutos, a partir da 1 h de 1 de dezembro (uma terça-feira)
+        agora = ts(2026, 12, 1, 1) + ronda * 300
+        rp.enviar_periodicos_se_devido(r, h, m, None, est, agora, rede)
+        relatorio.enviar_se_devido(r, m, None, est, agora, rede)
+        erros_vistos.add(est.ultimo_erro)
+    assert r.ultimo()["dia"] == "2026-12-01" and r.ultimo("mes")["dia"] == "mes:2026-11" and r.ultimo("semana") is None
+    assert len(enviados) == 3 and erros_vistos == {"HTTP 422"}                                      # 2 diários e o mensal; o diário que sai não esconde o erro do semanal
+
+
+def test_a_base_em_baixo_ao_reservar_tambem_deixa_o_erro_no_painel(tmp_path, ligado):
+    h, m, r, est = preparar(tmp_path, ate=date(2026, 11, 15))
+
+    def avaria(*a, **k):
+        raise RuntimeError(f"nao liga {DESTINO}")
+    r.reservar = avaria
+    assert rp.enviar_periodicos_se_devido(r, h, m, None, est, ts(2026, 11, 16, 1), Rede()) == [] and est.ultimo_erro == "base: RuntimeError"
+    est = EstadoRelatorio()
+    assert relatorio.enviar_se_devido(r, m, None, est, ts(2026, 11, 16, 1), Rede()) == "falhou" and est.ultimo_erro == "base: RuntimeError"
 
 
 def test_desligados_sem_email_ou_com_relatorios_periodicos_zero(tmp_path, monkeypatch, ligado):

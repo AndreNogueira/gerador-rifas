@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field
 from . import trabalhos
 from .modelos import ErroApi, Sessao
 from .rotas import (Novo, Ocupado, Servico, _raise_error, _reason, _busy, _session, light, language,
-                    heavy, service, trocar_ficheiros)
+                    contar_ficheiros, heavy, service, trocar_ficheiros)
 from .rotas_editor import PedidoEditor
 from .sessoes import vista
 
@@ -72,5 +72,6 @@ async def use(id_: str, pedido: PedidoNumeradas, serv: Servico = Depends(service
     except ErroRifas as e:
         raise ErroApi(422, e.em(lg), "aviso") from None
     await trocar_ficheiros(serv, s, lg, Novo(template, f"etiquetas-{codigo}.pdf"), Novo(algarismos, f"etiquetas-{codigo}-algarismos.pdf"))
+    contar_ficheiros(serv, s, template, algarismos)
     serv.metricas.evento("etiquetas_numeradas", codigo, v1=float(por_folha))
     return vista(s, lg, pasta)

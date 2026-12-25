@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .i18n import t, traduzir
 from . import marca, moeda, series
-from .motor import ErroRifas, InfoTemplate, Trabalho
+from .motor import ErroRifas, InfoTemplate, Trabalho, numeros_da_previa
 
 
 @contextmanager
@@ -130,6 +130,14 @@ def texto_da_receita(tr: Trabalho, preco: tuple[int, moeda.Moeda], lingua: str) 
     total = valor * n
     return traduzir("web_se_vender_todos", lingua, n=moeda.numero(n * 1000, 0, lingua, n * 1000), preco=moeda.formatar(valor, m, lingua),
                     total=moeda.formatar(total, m, lingua, total))
+
+
+def titulo_da_previa(tr: Trabalho, n: int) -> tuple[str, dict]:
+    """(chave, parametros) do titulo da pre-visualizacao do pedido `tr` com `n` rifas por pagina: o primeiro e o ultimo numero que la estao
+    desenhados, com o prefixo da 1.a serie. Igual na app Windows e na webapp."""
+    nums = numeros_da_previa(n, tr.inicio, tr.digitos, tr.fim, tr.saltar)
+    prefixo = tr.prefixos[0] if tr.prefixos else ""
+    return "previa_titulo_n", {"de": prefixo + nums[0], "ate": prefixo + nums[-1]}
 
 
 def previa_png(prep, tr: Trabalho, dpi: int = 200) -> bytes:

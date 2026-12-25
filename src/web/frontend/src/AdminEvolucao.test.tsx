@@ -1,10 +1,13 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { Admin } from "./Admin";
 import { AdminEvolucao, paraCsv, tendencia } from "./AdminEvolucao";
 import type { Evolucao, PainelDiario } from "./admin-api";
 import { corDaSerie, GraficoDiario } from "./graficos";
+
+// o `Admin` inteiro leva as chaves da API, que pedem confirmação pelos diálogos da aplicação
+vi.mock("./dialogos", () => ({ useDialogos: () => ({ confirmar: async () => true }) }));
 
 const DIAS = ["2027-01-12", "2027-01-13", "2027-01-14", "2027-01-15"];
 
@@ -461,5 +464,29 @@ describe("as abas do painel", () => {
     await userEvent.click(screen.getByTestId("admin-vista-geral"));
     expect(screen.queryByTestId("admin-evolucao")).toBeNull();
     expect(await screen.findByTestId("admin-intervalo")).toBeInTheDocument();
+  });
+});
+
+describe("o período da evolução", () => {
+  it("uma resposta atrasada de outro período não substitui a do escolhido", async () => {
+    let soltar = () => {};
+    vi.stubGlobal(
+      "fetch",
+      vi.fn(async (entrada: RequestInfo | URL) => {
+        const dias = Number(new URL(String(entrada), "http://x").searchParams.get("dias"));
+        if (dias === 7)
+          await new Promise<void>((r) => {
+            soltar = r;
+          });
+        return new Response(JSON.stringify({ ...EVOLUCAO, dias }));
+      }),
+    );
+    render(<AdminEvolucao aoSairDaSessao={() => {}} />);
+    const periodo = await screen.findByTestId("evolucao-periodo");
+    await userEvent.selectOptions(periodo, "7");
+    await userEvent.selectOptions(periodo, "90");
+    await waitFor(() => expect(screen.getByTestId("evolucao-intervalo")).toHaveTextContent("(90 dias)"));
+    await act(async () => soltar());
+    expect(screen.getByTestId("evolucao-intervalo")).toHaveTextContent("(90 dias)");
   });
 });
