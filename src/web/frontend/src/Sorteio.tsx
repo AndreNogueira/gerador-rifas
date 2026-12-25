@@ -76,6 +76,9 @@ export function pesquisaDoSorteio(
   return `?${p.toString()}`;
 }
 
+/** O número de um campo; vazio não é 0 (`Number("")` é 0): é inválido, para o aviso aparecer. */
+const numeroDe = (v: string) => (v.trim() ? Number(v) : Number.NaN);
+
 /**
  * Sorteio verificável (M7): o resultado só depende dos números, de quantos se sorteiam, dos números saltados e do código público (a «semente» do algoritmo);
  * qualquer pessoa repete o sorteio com a ligação. O sorteio em si faz-se todo no browser, sem nada ir ao servidor; só o cartão do
@@ -130,7 +133,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
     if (excluir === null) return setErro(t("err_saltar"));
     if (!campos.s.trim() || campos.s.trim().length > MAX_SEMENTE)
       return setErro(t("web_sorteio_erro_semente", { max: MAX_SEMENTE }));
-    const [de, ate, n] = [Number(campos.de), Number(campos.ate), Number(campos.n)];
+    const [de, ate, n] = [numeroDe(campos.de), numeroDe(campos.ate), numeroDe(campos.n)];
     const r = sortear(de, ate, n, campos.s, excluir);
     if (r === null)
       return setErro(
@@ -149,7 +152,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
     const lista = sementes.map((s) => s.trim());
     if (lista.length < 1 || lista.length > MAX_PREMIOS || lista.some((s) => !s || s.length > MAX_SEMENTE))
       return setErro(t("web_sorteio_premio_vazio", { max: MAX_PREMIOS }));
-    const r = sortearPremios(Number(de), Number(ate), lista, excluir);
+    const r = sortearPremios(numeroDe(de), numeroDe(ate), lista, excluir);
     if (r === null)
       return setErro(
         t("web_sorteio_erro_numeros", {
@@ -157,7 +160,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
           quantos: MAX_QUANTOS,
         }),
       );
-    mostrar(r, pesquisaDoSorteio(Number(de), Number(ate), excluir, lista));
+    mostrar(r, pesquisaDoSorteio(numeroDe(de), numeroDe(ate), excluir, lista));
   };
 
   // uma ligação partilhada com tudo preenchido repete logo o sorteio

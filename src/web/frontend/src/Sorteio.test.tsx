@@ -57,6 +57,20 @@ describe("página do sorteio (M7)", () => {
     expect(t("sorteio-resultado")).not.toBe(antes); // sortear o mesmo outra vez volta a anunciar
   });
 
+  it("com «De» vazio não há sorteio, nem com um prémio de cada vez (#399)", async () => {
+    abrir();
+    await userEvent.type(await screen.findByTestId("sorteio-semente"), "abc");
+    await userEvent.clear(t("sorteio-de"));
+    await userEvent.click(t("sorteio-sortear"));
+    expect(t("sorteio-erro")).toHaveTextContent("intervalo de números válido");
+    expect(screen.queryByTestId("sorteio-resultado")).toBeNull();
+    await userEvent.click(t("sorteio-modo-premios"));
+    await userEvent.type(t("sorteio-premio-0-semente"), "abc");
+    await userEvent.click(t("sorteio-sortear"));
+    expect(t("sorteio-erro")).toHaveTextContent("intervalo de números válido");
+    expect(screen.queryByTestId("sorteio-resultado")).toBeNull();
+  });
+
   it("os números a saltar não saem", async () => {
     abrir();
     await userEvent.clear(await screen.findByTestId("sorteio-ate"));
