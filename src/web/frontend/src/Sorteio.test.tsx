@@ -154,6 +154,30 @@ describe("página do sorteio (M7)", () => {
     expect(t("sorteio-premio-0-drand")).toHaveAccessibleDescription(/api\.drand\.sh/);
   });
 
+  it("remover um prémio enquanto o código de outro está a chegar não o põe no prémio errado (#461)", async () => {
+    let chegar = () => {};
+    const espera = new Promise<void>((ok) => {
+      chegar = ok;
+    });
+    const original = globalThis.fetch;
+    vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+      if (url !== "https://api.drand.sh/public/latest") return original(url, init);
+      await espera;
+      return new Response(JSON.stringify({ round: 7, randomness: "ff" }));
+    });
+    abrir();
+    await userEvent.click(await screen.findByTestId("sorteio-modo-premios"));
+    await userEvent.click(t("sorteio-premio-mais"));
+    await userEvent.click(t("sorteio-premio-mais"));
+    for (const [i, v] of ["um", "dois", "três"].entries())
+      await userEvent.type(t(`sorteio-premio-${i}-semente`), v);
+    await userEvent.click(t("sorteio-premio-1-drand"));
+    await userEvent.click(t("sorteio-premio-0-remover"));
+    chegar();
+    await waitFor(() => expect(t("sorteio-premio-0-semente")).toHaveValue("drand:7:ff"));
+    expect(t("sorteio-premio-1-semente")).toHaveValue("três");
+  });
+
   it("com vários prémios, cada um vai buscar o seu código ao drand (#375)", async () => {
     abrir("/sorteio?de=1&ate=100");
     await userEvent.click(await screen.findByTestId("sorteio-modo-premios"));

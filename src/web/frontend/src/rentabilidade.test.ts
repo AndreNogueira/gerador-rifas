@@ -122,6 +122,11 @@ describe("leitura do que se escreve (#329)", () => {
     },
   );
 
+  test("o teto é o de `core/moeda.py`: 9 999 999,99 passa, dez milhões não (#461)", () => {
+    expect(lerDinheiro("9999999,99", "pt")).toBe(999_999_999);
+    expect(lerDinheiro("10000000", "pt")).toBeNull();
+  });
+
   test("quantidades: qualquer separador de milhares sai; decimais não são quantidades", () => {
     for (const v of ["2000", "2.000", "2,000", "2 000", "2\u202f000", "2'000"])
       expect(lerInteiro(v)).toBe(2000);

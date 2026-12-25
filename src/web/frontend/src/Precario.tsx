@@ -94,7 +94,11 @@ function iconeValido(icones: Map<string, string[]>, artigo: string, emoji: strin
   return artigo && emoji && icones.get(artigo)?.includes(emoji) ? emoji : artigo ? "" : emoji;
 }
 
-/** Um combo guardado que ainda serve: 2 a 4 artigos diferentes que o catálogo (desta língua) conhece. */
+/** Os artigos que um combo pode ter: também os que a língua não oferece (o combo mantém-se ao mudar de língua ou ao abrir). */
+const idsDosCombos = (cat: PrecarioCatalogo) =>
+  new Set([...cat.categorias.flatMap((c) => c.artigos), ...(cat.fora ?? [])].map((a) => a.id));
+
+/** Um combo guardado que ainda serve: 2 a 4 artigos diferentes que o catálogo conhece. */
 function comboValido(c: unknown, ids: Set<string>): boolean {
   return (
     Array.isArray(c) &&
@@ -118,7 +122,7 @@ export function estadoInicial(cat: PrecarioCatalogo, mes: number, guardado: unkn
         typeof l.preco === "string" &&
         typeof l.nome === "string" &&
         (!l.artigo || ids.has(l.artigo)) &&
-        (!l.combo || comboValido(l.combo, ids)),
+        (!l.combo || comboValido(l.combo, idsDosCombos(cat))),
     );
     if (linhas.length > 0)
       return {
@@ -177,7 +181,7 @@ export function estadoDePartilha(
     const artigo = texto(l.artigo);
     if (artigo && !ids.has(artigo)) return;
     const combo = Array.isArray(l.combo) && l.combo.length > 0 ? (l.combo as string[]) : undefined;
-    if (combo && !comboValido(combo, ids)) return;
+    if (combo && !comboValido(combo, idsDosCombos(cat))) return;
     linhas.push({
       ...(combo ? { combo } : {}),
       chave: artigo || (combo ? `m${i}` : `c${i}`),
@@ -456,6 +460,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
     for (const c of cat?.categorias ?? [])
       for (const a of c.artigos)
         m.set(a.id, { nome: a.nome, emoji: a.emoji, categoria: c.id, icones: a.icones });
+    for (const a of cat?.fora ?? []) m.set(a.id, { ...a, icones: [] }); // só para os combos que já os têm
     return m;
   }, [cat]);
 

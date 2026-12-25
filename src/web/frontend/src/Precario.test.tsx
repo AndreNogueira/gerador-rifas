@@ -612,6 +612,40 @@ describe("os combos", () => {
   });
 });
 
+describe("um combo com um artigo que a língua não oferece (#461)", () => {
+  /** Em inglês o bolo deixa de se poder escolher. */
+  const semBoloEmIngles = () =>
+    catalogoTraduzido((c) => {
+      for (const x of c.categorias) x.artigos = x.artigos.filter((a) => a.id !== "bolo");
+      c.fora = [{ id: "bolo", nome: "Bolo do país", emoji: "1f370", categoria: "doces" }];
+    });
+  const linha = () => screen.getByText("Água + Bolo do país");
+
+  it("ao mudar de língua mantém-se, com o nome do artigo", async () => {
+    abrir();
+    await userEvent.selectOptions(await screen.findByTestId("precario-combo-artigo-1"), "agua");
+    await userEvent.selectOptions(screen.getByTestId("precario-combo-artigo-2"), "bolo");
+    await userEvent.click(screen.getByTestId("precario-combo-juntar"));
+    semBoloEmIngles();
+    await userEvent.selectOptions(screen.getByTestId("lingua"), "en");
+    await waitFor(() => expect(linha()).toBeInTheDocument());
+    expect(screen.queryByText("Água + bolo")).toBeNull();
+  });
+
+  it("ao abrir uma ligação também se mantém", async () => {
+    servidor.partilhaEditor = true;
+    servidor.partilhados.set("outro1", {
+      linhas: [{ artigo: "", nome: "", preco: "3", categoria: "menus", emoji: "", combo: ["agua", "bolo"] }],
+      titulo: "Menus",
+      desenho: "natal",
+      moeda: { codigo: "EUR" },
+    });
+    semBoloEmIngles();
+    abrir("/en/precario?p=outro1");
+    await waitFor(() => expect(linha()).toBeInTheDocument());
+  });
+});
+
 describe("as etiquetas de levantamento", () => {
   it("as secções dos artigos (e as dos artigos dos combos) pedem uma zona; o pedido leva as zonas preenchidas, as cópias e o preço", async () => {
     abrir();

@@ -103,7 +103,11 @@ export function Sorteio({ qr }: { qr: boolean }) {
   // todos saidos de uma so semente; sobre o mesmo lote (de/ate/x). Partilha o resto da pagina com o modo normal
   // (resultado, ler em voz alta, cartao do vencedor): so muda como `resultado` e calculado.
   const [modoPremios, setModoPremios] = useState(Boolean(inicial.current.premios));
-  const [sementesPremios, setSementesPremios] = useState<string[]>(inicial.current.premios ?? [""]);
+  // cada prémio tem o seu número: o código do drand pode chegar depois de se remover outro prémio
+  const [premios, setPremios] = useState(() =>
+    (inicial.current.premios ?? [""]).map((semente, id) => ({ id, semente })),
+  );
+  const proximoPremio = useRef(premios.length);
 
   // B11.4: o cartao do vencedor (premio + numero sorteado + QR opcional), pedido ao servidor so quando se carrega em descarregar
   const [premio, setPremio] = useState("");
@@ -171,14 +175,18 @@ export function Sorteio({ qr }: { qr: boolean }) {
     else if (i.de && i.ate && i.n && i.s) executar({ de: i.de, ate: i.ate, n: i.n, s: i.s, x: i.x ?? "" });
   }, []);
 
-  const mudarPremios = (nova: (lista: string[]) => string[]) => {
+  const mudarPremios = (nova: (lista: typeof premios) => typeof premios) => {
     limpar();
-    setSementesPremios(nova);
+    setPremios(nova);
   };
-  const mudarSementePremio = (i: number, v: string) =>
-    mudarPremios((lista) => lista.map((s, j) => (j === i ? v : s)));
-  const removerPremio = (i: number) => mudarPremios((lista) => lista.filter((_, j) => j !== i));
-  const acrescentarPremio = () => mudarPremios((lista) => [...lista, ""]);
+  /** Sem o prémio `id` na lista (removeu-se entretanto), não muda nada. */
+  const mudarSementePremio = (id: number, semente: string) =>
+    mudarPremios((lista) => lista.map((p) => (p.id === id ? { id, semente } : p)));
+  const removerPremio = (id: number) => mudarPremios((lista) => lista.filter((p) => p.id !== id));
+  const acrescentarPremio = () => {
+    const id = proximoPremio.current++;
+    mudarPremios((lista) => [...lista, { id, semente: "" }]);
+  };
   const mudarModo = (premios: boolean) => {
     limpar();
     setModoPremios(premios);
@@ -189,16 +197,16 @@ export function Sorteio({ qr }: { qr: boolean }) {
     setC((x) => ({ ...x, [k]: v }));
   };
 
-  /** Vai buscar o código ao drand para o campo único ou, com vários prémios, para o do prémio `i`. */
-  const usarDrand = async (i?: number) => {
+  /** Vai buscar o código ao drand para o campo único ou, com vários prémios, para o do prémio `id`. */
+  const usarDrand = async (id?: number) => {
     try {
       const r = await fetch("https://api.drand.sh/public/latest");
       const d = (await r.json()) as { round?: number; randomness?: string };
       if (!r.ok || typeof d.round !== "number" || typeof d.randomness !== "string")
         throw new Error("resposta inesperada");
       const codigo = `drand:${d.round}:${d.randomness}`;
-      if (i === undefined) mudar("s", codigo);
-      else mudarSementePremio(i, codigo);
+      if (id === undefined) mudar("s", codigo);
+      else mudarSementePremio(id, codigo);
     } catch {
       aviso(t("web_sorteio_drand_erro"), "aviso");
     }
@@ -246,11 +254,11 @@ export function Sorteio({ qr }: { qr: boolean }) {
   };
 
   // o caminho principal para o código do sorteio: em destaque enquanto o campo está vazio; escrevê-lo à mão fica como alternativa (#375)
-  const botaoDrand = (codigo: string, i?: number) => (
+  const botaoDrand = (codigo: string, i?: number, id?: number) => (
     <button
       type="button"
       className={codigo.trim() ? "secundario" : undefined}
-      onClick={() => void usarDrand(i)}
+      onClick={() => void usarDrand(id)}
       aria-label={
         i === undefined
           ? undefined
@@ -326,26 +334,25 @@ export function Sorteio({ qr }: { qr: boolean }) {
         </p>
         {modoPremios ? (
           <div className="premios-independentes">
-            {sementesPremios.map((semente, i) => (
-              // biome-ignore lint/suspicious/noArrayIndexKey: a posição é o que identifica cada prémio
-              <div className="linha" key={i}>
+            {premios.map(({ id, semente }, i) => (
+              <div className="linha" key={id}>
                 <label>
                   {t("web_sorteio_premio_semente", { n: i + 1 })}
                   <input
                     value={semente}
-                    onChange={(e) => mudarSementePremio(i, e.target.value)}
+                    onChange={(e) => mudarSementePremio(id, e.target.value)}
                     maxLength={MAX_SEMENTE}
                     autoComplete="off"
                     aria-describedby="dica-semente"
                     data-testid={`sorteio-premio-${i}-semente`}
                   />
                 </label>
-                {botaoDrand(semente, i)}
-                {sementesPremios.length > 1 && (
+                {botaoDrand(semente, i, id)}
+                {premios.length > 1 && (
                   <button
                     type="button"
                     className="secundario"
-                    onClick={() => removerPremio(i)}
+                    onClick={() => removerPremio(id)}
                     data-testid={`sorteio-premio-${i}-remover`}
                   >
                     {t("web_calendario_remover")}
@@ -354,7 +361,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
               </div>
             ))}
             <div className="botoes">
-              {sementesPremios.length < MAX_PREMIOS && (
+              {premios.length < MAX_PREMIOS && (
                 <button
                   type="button"
                   className="secundario"
@@ -366,7 +373,14 @@ export function Sorteio({ qr }: { qr: boolean }) {
               )}
               <button
                 type="button"
-                onClick={() => executarPremios(c.de, c.ate, c.x, sementesPremios)}
+                onClick={() =>
+                  executarPremios(
+                    c.de,
+                    c.ate,
+                    c.x,
+                    premios.map((p) => p.semente),
+                  )
+                }
                 data-testid="sorteio-sortear"
               >
                 {t("web_sorteio_sortear")}

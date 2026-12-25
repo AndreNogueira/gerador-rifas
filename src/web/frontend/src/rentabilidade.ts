@@ -72,7 +72,7 @@ export function lerDinheiro(v: string, lingua = "pt"): number | null {
   return n <= MAX_CENTIMOS ? n : null;
 }
 
-const MAX_CENTIMOS = 999_999_999_900; // o mesmo teto de `core/moeda.py::MAX_VALOR`, em cêntimos
+const MAX_CENTIMOS = 999_999_999; // o teto de `core/moeda.py::MAX_VALOR` (milésimos), em cêntimos
 
 /** Uma quantidade (bilhetes, percentagem): não tem decimais, por isso qualquer separador de milhares sai. Vazio -> 0. */
 export function lerInteiro(v: string): number | null {

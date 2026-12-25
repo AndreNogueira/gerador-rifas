@@ -208,4 +208,6 @@ def catalogo(lingua: str, mes: int | None = None) -> dict:
                         "artigos": [{"id": a.id, "nome": nome(a, lingua), "emoji": a.emoji, "icones": list(a.icones)} for a in artigos_da_lingua(lingua) if a.categoria == c.id]} for c in CATEGORIAS.values()],
         "ocasioes": [{"id": o.id, "nome": nome(o, lingua), "desenho": o.desenho, "artigos": [a for a in o.artigos if a in ids], "meses": list(o.meses)} for o in ocasioes_da_lingua(lingua)],
         "sugerida": sugerida.id if sugerida else "",
+        # os artigos que a língua não oferece: não se escolhem, mas um combo que já os tem continua, com o nome certo
+        "fora": [{"id": a.id, "nome": nome(a, lingua), "emoji": a.emoji, "categoria": a.categoria} for a in ARTIGOS.values() if a.id not in ids],
     }
