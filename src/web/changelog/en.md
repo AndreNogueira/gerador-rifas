@@ -11,9 +11,9 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - You can now [pick your raffle design from a gallery](/criar), without opening Canva.
 
 ### New
-- **Worked-example guide**: new page (`/exemplo-de-rifa-resolvido`) with a complete, made-up case from start to finish — a school's Christmas raffle, with the goal, the price, the print run, series per class, three weeks of selling and the draw, all with concrete numbers.
-- **"Raffle or another way" guide**: new page (`/rifa-ou-outra-forma-de-angariar-fundos`) comparing a raffle with a bake sale, crowdfunding and extra dues — the effort, return and accountability of each method.
-- **Promotional link on the QR verification page**: the page that confirms a ticket's code (`/v/<code>`) now also shows a link to the site, inviting whoever sees it to create their own raffle for free.
+- **[Worked-example guide](/exemplo-de-rifa-resolvido)**: new page with a complete, made-up case from start to finish — a school's Christmas raffle, with the goal, the price, the print run, series per class, three weeks of selling and the draw, all with concrete numbers.
+- **["Raffle or another way" guide](/rifa-ou-outra-forma-de-angariar-fundos)**: new page comparing a raffle with a bake sale, crowdfunding and extra dues — the effort, return and accountability of each method.
+- **Promotional link on the QR verification page**: the page that confirms a ticket's code now also shows a link to the site, inviting whoever sees it to create their own raffle for free.
 - **Optional signature on the ticket**: new checkbox (off by default) that shows the site's address in a small line at the bottom of each ticket, so whoever photographs or keeps the ticket can also find the generator.
 - **New home page**: `/` now explains the service; the generator moves to `/criar`, with redirects from old links.
 - **Reorganised top menu** by category (Create, Learn, Tools), now spanning the full width of the header.
@@ -59,8 +59,8 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Licence notice** in the generator's first step.
 - **API: request-limit headers** on every response.
 - **Session-expiry warning**: in the "Create" step, a discreet notice warns when only a few minutes are left before expiring from inactivity, with a button to continue without losing your work.
-- **Richer home page**: the landing ("/") gains a 3-step "how it works" section, highlights (verifiable draw, series and colours, 23 languages, no account or watermark), use cases linked to the real guides (schools, associations, clubs, firefighters, parties, churches) and an FAQ summary, before the final call to create your raffle.
-- **Home page with images**: the numbered sheet, a view of the tool in each step and designs from the gallery; shorter text, the 30,000-number limit stated correctly and a final button that stands out. The images follow the chosen language (sample tickets and the picture shown when the link is shared too), and there is a place to share on social media and leave a comment.
+- **Richer home page**: how it works in three steps, use cases linked to the guides and a summary of the FAQ.
+- **Home page with images**: the numbered sheet, a view of each step and gallery designs, in the language you choose. The texts are shorter.
 - **No more Microsoft Clarity**: the site no longer uses this visit-analysis tool, which set third-party cookies.
 - **Public draw code**: guides, help and FAQ now recommend drand's public randomness instead of the lottery.
 - **Pages appear faster:** the header shows in under a second, even on a slow network, and pages no longer jump while loading.

@@ -11,9 +11,9 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - Ahora puede [elegir el diseño de la rifa en una galería](/criar), sin abrir Canva.
 
 ### Novedades
-- **Guía de ejemplo resuelto**: nueva página (`/exemplo-de-rifa-resolvido`) con un caso completo e inventado, de principio a fin: la rifa de Navidad de un colegio, con la meta, el precio, la tirada, las series por clase, las tres semanas de venta y el sorteo, todo con cifras concretas.
-- **Guía «rifa u otra forma»**: nueva página (`/rifa-ou-outra-forma-de-angariar-fundos`) que compara una rifa con la venta de pasteles, el crowdfunding y la cuota extra — el esfuerzo, el rendimiento y la rendición de cuentas de cada método.
-- **Enlace de promoción en la página de verificación del QR**: la página que confirma el código de un boleto (`/v/<código>`) ahora también muestra un enlace al sitio, invitando a quien la ve a crear su propia rifa gratis.
+- **[Guía de ejemplo resuelto](/exemplo-de-rifa-resolvido)**: nueva página con un caso completo e inventado, de principio a fin: la rifa de Navidad de un colegio, con la meta, el precio, la tirada, las series por clase, las tres semanas de venta y el sorteo, todo con cifras concretas.
+- **[Guía «rifa u otra forma»](/rifa-ou-outra-forma-de-angariar-fundos)**: nueva página que compara una rifa con la venta de pasteles, el crowdfunding y la cuota extra — el esfuerzo, el rendimiento y la rendición de cuentas de cada método.
+- **Enlace de promoción en la página de verificación del QR**: la página que confirma el código de un boleto ahora también muestra un enlace al sitio, invitando a quien la ve a crear su propia rifa gratis.
 - **Firma opcional en el boleto**: nueva casilla (desactivada por omisión) que muestra la dirección del sitio en una línea pequeña al pie de cada boleto, para que quien lo fotografíe o lo guarde también encuentre el generador.
 - **Nueva página de inicio**: `/` ahora explica el servicio; el generador pasa a `/criar`, con redirecciones desde los enlaces antiguos.
 - **Menú superior reorganizado** por categorías (Crear, Aprender, Herramientas), ahora a todo lo ancho de la cabecera.
@@ -59,8 +59,8 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Aviso de la licencia** en el primer paso del generador.
 - **API: cabeceras de límite de peticiones** en todas las respuestas.
 - **Aviso de sesión a punto de caducar**: en el paso «Crear», un aviso discreto avisa cuando quedan pocos minutos por inactividad, con un botón para continuar sin perder el trabajo.
-- **Página de inicio más completa**: la landing («/») incorpora una sección de «cómo funciona» en 3 pasos, destacados (sorteo verificable, series y colores, 23 idiomas, sin cuenta ni marca de agua), casos de uso enlazados a las guías reales (escuelas, asociaciones, clubes, bomberos, fiestas, iglesias) y un resumen de preguntas frecuentes, antes de la llamada final a crear la rifa.
-- **Página de inicio con imágenes**: la hoja numerada, una vista de la herramienta en cada paso y diseños de la galería; textos más cortos, el límite de 30 000 números bien explicado y un botón final que se ve bien. Las imágenes aparecen en el idioma elegido (también los boletos de ejemplo y la imagen que se ve al compartir el enlace), y hay una zona para compartir en redes sociales y dejar un comentario.
+- **Página de inicio más completa**: cómo funciona en tres pasos, casos de uso con enlace a las guías y un resumen de las preguntas frecuentes.
+- **Página de inicio con imágenes**: la hoja numerada, un recorte de cada paso y diseños de la galería, en el idioma elegido. Los textos son más cortos.
 - **Sin Microsoft Clarity**: el sitio deja de usar esta herramienta de análisis de visitas, que guardaba cookies de terceros.
 - **Código público del sorteo**: las guías, la ayuda y las preguntas frecuentes recomiendan ahora la aleatoriedad pública de drand en lugar de la lotería.
 - **Páginas más rápidas:** la cabecera aparece en menos de un segundo, incluso con una red lenta, y las páginas ya no dan saltos al cargar.

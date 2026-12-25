@@ -11,9 +11,9 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - Nu kunt u [het lotontwerp uit een galerij kiezen](/criar), zonder Canva te openen.
 
 ### Nieuw
-- **Uitgewerkt-voorbeeldgids**: nieuwe pagina (`/exemplo-de-rifa-resolvido`) met een volledig, verzonnen geval van begin tot eind — de kersttombola van een school, met het doel, de prijs, de oplage, een serie per klas, drie weken verkoop en de trekking, alles met concrete cijfers.
-- **Gids «loterij of andere manier»**: nieuwe pagina (`/rifa-ou-outra-forma-de-angariar-fundos`) die een loterij vergelijkt met een cake sale, crowdfunding en extra contributie — de moeite, opbrengst en verantwoording van elke methode.
-- **Promotielink op de QR-controlepagina**: de pagina die de code van een lot bevestigt (`/v/<code>`) toont nu ook een link naar de site, met een uitnodiging om gratis je eigen loterij te maken.
+- **[Uitgewerkt-voorbeeldgids](/exemplo-de-rifa-resolvido)**: nieuwe pagina met een volledig, verzonnen geval van begin tot eind — de kersttombola van een school, met het doel, de prijs, de oplage, een serie per klas, drie weken verkoop en de trekking, alles met concrete cijfers.
+- **[Gids «loterij of andere manier»](/rifa-ou-outra-forma-de-angariar-fundos)**: nieuwe pagina die een loterij vergelijkt met een cake sale, crowdfunding en extra contributie — de moeite, opbrengst en verantwoording van elke methode.
+- **Promotielink op de QR-controlepagina**: de pagina die de code van een lot bevestigt toont nu ook een link naar de site, met een uitnodiging om gratis je eigen loterij te maken.
 - **Optionele handtekening op het lot**: nieuw selectievakje (standaard uit) dat het adres van de site in een kleine regel onderaan elk lot toont, zodat wie het lot fotografeert of bewaart de generator ook vindt.
 - **Nieuwe startpagina**: `/` legt nu de dienst uit; de generator verhuist naar `/criar`, met omleidingen vanaf oude links.
 - **Herschikt bovenmenu** per categorie (Maken, Leren, Hulpmiddelen), nu over de volle breedte van de header.
@@ -59,8 +59,8 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Vergunningsmelding** in de eerste stap van de generator.
 - **API: verzoeklimiet-headers** in alle antwoorden.
 - **Melding over bijna verlopen sessie**: in de stap "Maken" waarschuwt een discrete melding wanneer er nog maar enkele minuten resten voor verval door inactiviteit, met een knop om door te gaan zonder werk te verliezen.
-- **Uitgebreidere startpagina**: de landing ("/") krijgt een sectie "zo werkt het" in 3 stappen, hoogtepunten (verifieerbare trekking, series en kleuren, 23 talen, geen account of watermerk), gebruikscasussen gekoppeld aan de echte gidsen (scholen, verenigingen, clubs, brandweer, feesten, kerken) en een FAQ-samenvatting, vóór de laatste oproep om de loterij te maken.
-- **Startpagina met afbeeldingen**: het genummerde vel, een beeld van het hulpmiddel bij elke stap en ontwerpen uit de galerij; kortere teksten, de limiet van 30.000 nummers juist vermeld en een goed zichtbare knop onderaan. De afbeeldingen verschijnen in de gekozen taal (ook de voorbeeldloten en de afbeelding bij het delen van de link), en er is een plek om te delen op sociale media en een reactie achter te laten.
+- **Uitgebreidere startpagina**: hoe het werkt in drie stappen, voorbeelden met links naar de gidsen en een samenvatting van de veelgestelde vragen.
+- **Startpagina met afbeeldingen**: het genummerde vel, een uitsnede van elke stap en ontwerpen uit de galerij, in de gekozen taal. De teksten zijn korter.
 - **Geen Microsoft Clarity meer**: de site gebruikt deze bezoekanalyse, die cookies van derden plaatste, niet langer.
 - **Openbare trekkingscode**: gidsen, hulp en FAQ raden nu de openbare willekeur van drand aan in plaats van de loterij.
 - **Pagina's verschijnen sneller:** de kop is binnen een seconde zichtbaar, ook bij traag internet, en pagina's verspringen niet meer tijdens het laden.

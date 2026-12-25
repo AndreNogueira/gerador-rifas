@@ -11,9 +11,9 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - Ora puoi [scegliere la grafica della lotteria da una galleria](/criar), senza aprire Canva.
 
 ### Novità
-- **Guida «esempio risolto»**: nuova pagina (`/exemplo-de-rifa-resolvido`) con un caso completo e inventato, dall'inizio alla fine — la lotteria di Natale di una scuola, con l'obiettivo, il prezzo, la tiratura, una serie per classe, tre settimane di vendita e l'estrazione, tutto con numeri concreti.
-- **Guida «lotteria o altro metodo»**: nuova pagina (`/rifa-ou-outra-forma-de-angariar-fundos`) che confronta una lotteria con la vendita di dolci, il crowdfunding e la quota extra — impegno, resa e rendicontazione di ciascun metodo.
-- **Link promozionale nella pagina di verifica del QR**: la pagina che conferma il codice di un biglietto (`/v/<codice>`) ora mostra anche un link al sito, invitando chi la vede a creare la propria lotteria gratis.
+- **[Guida «esempio risolto»](/exemplo-de-rifa-resolvido)**: nuova pagina con un caso completo e inventato, dall'inizio alla fine — la lotteria di Natale di una scuola, con l'obiettivo, il prezzo, la tiratura, una serie per classe, tre settimane di vendita e l'estrazione, tutto con numeri concreti.
+- **[Guida «lotteria o altro metodo»](/rifa-ou-outra-forma-de-angariar-fundos)**: nuova pagina che confronta una lotteria con la vendita di dolci, il crowdfunding e la quota extra — impegno, resa e rendicontazione di ciascun metodo.
+- **Link promozionale nella pagina di verifica del QR**: la pagina che conferma il codice di un biglietto ora mostra anche un link al sito, invitando chi la vede a creare la propria lotteria gratis.
 - **Firma opzionale sul biglietto**: nuova casella (disattivata per impostazione predefinita) che mostra l'indirizzo del sito in una riga piccola a piè di ogni biglietto, così chi lo fotografa o lo conserva trova anche il generatore.
 - **Nuova homepage**: `/` ora spiega il servizio; il generatore passa a `/criar`, con reindirizzamenti dai vecchi link.
 - **Menu superiore riorganizzato** per categorie (Crea, Impara, Strumenti), ora su tutta la larghezza dell’intestazione.
@@ -59,8 +59,8 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Avviso sulla licenza** nel primo passo del generatore.
 - **API: intestazioni di limite di richieste** in tutte le risposte.
 - **Avviso di sessione in scadenza**: nel passaggio «Crea», un avviso discreto avvisa quando mancano pochi minuti alla scadenza per inattività, con un pulsante per continuare senza perdere il lavoro.
-- **Pagina iniziale più completa**: la landing («/») riceve una sezione «come funziona» in 3 passaggi, punti di forza (estrazione verificabile, serie e colori, 23 lingue, senza account né filigrana), casi d'uso collegati alle guide reali (scuole, associazioni, club, vigili del fuoco, feste, chiese) e un riepilogo delle domande frequenti, prima dell'invito finale a creare la lotteria.
-- **Pagina iniziale con immagini**: il foglio numerato, una vista dello strumento in ogni passo e disegni della galleria; testi più brevi, il limite di 30.000 numeri indicato correttamente e un pulsante finale ben visibile. Le immagini appaiono nella lingua scelta (anche i biglietti di esempio e l'immagine che si vede condividendo il link) e c'è uno spazio per condividere sui social e lasciare un commento.
+- **Pagina iniziale più completa**: come funziona in tre passaggi, casi d’uso collegati alle guide e un riepilogo delle domande frequenti.
+- **Pagina iniziale con immagini**: il foglio numerato, un ritaglio di ogni passaggio e disegni della galleria, nella lingua scelta. I testi sono più brevi.
 - **Senza Microsoft Clarity**: il sito non usa più questo strumento di analisi delle visite, che impostava cookie di terze parti.
 - **Codice pubblico dell'estrazione**: guide, aiuto e FAQ ora consigliano la casualità pubblica di drand invece della lotteria.
 - **Pagine più veloci:** l'intestazione compare in meno di un secondo, anche con rete lenta, e le pagine non saltano più mentre si caricano.

@@ -11,9 +11,9 @@
 - Artık Canva'yı açmadan [bilet tasarımını galeriden seçebilirsiniz](/criar).
 
 ### Yeni
-- **Çözümlü örnek kılavuzu**: baştan sona kurgu ama eksiksiz bir örneği anlatan yeni sayfa (`/exemplo-de-rifa-resolvido`) — bir okulun Noel çekilişi, hedef, fiyat, baskı sayısı, sınıf başına seri, üç haftalık satış ve çekilişle, hepsi somut sayılarla.
-- **«Çekiliş mi, başka yol mu» kılavuzu**: çekilişi kek satışı, kitle fonlaması ve ek aidatla karşılaştıran yeni sayfa (`/rifa-ou-outra-forma-de-angariar-fundos`) — her yöntemin emeği, getirisi ve hesap verme şekli.
-- **QR doğrulama sayfasında tanıtım bağlantısı**: bir biletin kodunu doğrulayan sayfa (`/v/<kod>`) artık siteye bir bağlantı da gösteriyor ve kendi çekilişinizi ücretsiz oluşturmaya davet ediyor.
+- **[Çözümlü örnek kılavuzu](/exemplo-de-rifa-resolvido)**: baştan sona kurgu ama eksiksiz bir örneği anlatan yeni sayfa — bir okulun Noel çekilişi, hedef, fiyat, baskı sayısı, sınıf başına seri, üç haftalık satış ve çekilişle, hepsi somut sayılarla.
+- **[«Çekiliş mi, başka yol mu» kılavuzu](/rifa-ou-outra-forma-de-angariar-fundos)**: çekilişi kek satışı, kitle fonlaması ve ek aidatla karşılaştıran yeni sayfa — her yöntemin emeği, getirisi ve hesap verme şekli.
+- **QR doğrulama sayfasında tanıtım bağlantısı**: bir biletin kodunu doğrulayan sayfa artık siteye bir bağlantı da gösteriyor ve kendi çekilişinizi ücretsiz oluşturmaya davet ediyor.
 - **Biletteki isteğe bağlı imza**: her biletin altbilgisinde küçük bir satırda sitenin adresini gösteren yeni kutu (varsayılan olarak kapalı), böylece bileti fotoğraflayan veya saklayan kişi de üreticiyi bulabilir.
 - **Yeni ana sayfa**: `/` artık hizmeti açıklıyor; oluşturucu `/criar` adresine taşındı, eski bağlantılardan yönlendirmelerle.
 - **Yeniden düzenlenmiş üst menü**, kategorilere göre (Oluştur, Öğren, Araçlar), artık başlığın tüm genişliğinde.
@@ -59,8 +59,8 @@
 - **Lisans uyarısı**, oluşturucunun ilk adımında.
 - **API: istek sınırı başlıkları** tüm yanıtlarda.
 - **Oturum süresi dolmak üzere uyarısı**: "Oluştur" adımında, hareketsizlik nedeniyle süre dolmasına birkaç dakika kala göze çarpmayan bir uyarı görünür; çalışmayı kaybetmeden devam etmek için bir düğme sunar.
-- **Daha zengin ana sayfa**: açılış sayfası ("/") 3 adımlı bir "nasıl çalışır" bölümü, öne çıkanlar (doğrulanabilir çekiliş, seriler ve renkler, 23 dil, hesap veya filigran gerektirmez), gerçek kılavuzlara bağlı kullanım senaryoları (okullar, dernekler, kulüpler, itfaiye, partiler, kiliseler) ve sık sorulan sorular özeti kazanıyor; bunlar çekiliş oluşturma çağrısından önce yer alıyor.
-- **Görselli ana sayfa**: numaralı sayfa, her adımda aracın bir görüntüsü ve galeriden tasarımlar; daha kısa metinler, doğru belirtilen 30.000 numara sınırı ve iyi görünen bir son düğme. Görseller seçilen dilde görünür (örnek biletler ve bağlantı paylaşılırken çıkan görsel dahil); sosyal medyada paylaşmak ve yorum bırakmak için de bir alan var.
+- **Daha zengin ana sayfa**: üç adımda nasıl çalıştığı, kılavuzlara bağlanan kullanım örnekleri ve sık sorulan soruların özeti.
+- **Görselli ana sayfa**: numaralı sayfa, her adımdan bir kesit ve galeriden tasarımlar, seçtiğiniz dilde. Metinler daha kısa.
 - **Microsoft Clarity kaldırıldı**: site, üçüncü taraf çerezleri kaydeden bu ziyaret analizi aracını artık kullanmıyor.
 - **Herkese açık çekiliş kodu**: kılavuzlar, yardım ve SSS artık piyango yerine drand'ın herkese açık rastgeleliğini öneriyor.
 - **Sayfalar daha hızlı görünüyor:** yavaş ağda bile üst bölüm bir saniyeden kısa sürede görünür ve sayfalar yüklenirken artık zıplamaz.

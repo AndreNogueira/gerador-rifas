@@ -11,9 +11,9 @@
 - Jetzt können Sie [das Losdesign in einer Galerie auswählen](/criar), ohne Canva zu öffnen.
 
 ### Neu
-- **Praxisbeispiel-Leitfaden**: neue Seite (`/exemplo-de-rifa-resolvido`) mit einem vollständigen, erfundenen Fall von Anfang bis Ende — die Weihnachtstombola einer Schule, mit Ziel, Preis, Auflage, Serie pro Klasse, drei Wochen Verkauf und der Ziehung, alles mit konkreten Zahlen.
-- **Leitfaden «Tombola oder andere Methode»**: neue Seite (`/rifa-ou-outra-forma-de-angariar-fundos`), die eine Tombola mit Kuchenverkauf, Crowdfunding und Zusatzbeitrag vergleicht — Aufwand, Ertrag und Rechenschaft jeder Methode.
-- **Werbelink auf der QR-Prüfseite**: Die Seite, die den Code eines Loses bestätigt (`/v/<code>`), zeigt jetzt auch einen Link zur Website, der zum kostenlosen Erstellen einer eigenen Tombola einlädt.
+- **[Praxisbeispiel-Leitfaden](/exemplo-de-rifa-resolvido)**: neue Seite mit einem vollständigen, erfundenen Fall von Anfang bis Ende — die Weihnachtstombola einer Schule, mit Ziel, Preis, Auflage, Serie pro Klasse, drei Wochen Verkauf und der Ziehung, alles mit konkreten Zahlen.
+- **[Leitfaden «Tombola oder andere Methode»](/rifa-ou-outra-forma-de-angariar-fundos)**: neue Seite, die eine Tombola mit Kuchenverkauf, Crowdfunding und Zusatzbeitrag vergleicht — Aufwand, Ertrag und Rechenschaft jeder Methode.
+- **Werbelink auf der QR-Prüfseite**: Die Seite, die den Code eines Loses bestätigt, zeigt jetzt auch einen Link zur Website, der zum kostenlosen Erstellen einer eigenen Tombola einlädt.
 - **Optionale Signatur auf dem Los**: neues Kästchen (standardmäßig deaktiviert), das die Adresse der Website in einer kleinen Zeile am unteren Rand jedes Loses anzeigt, damit auch wer das Los fotografiert oder aufbewahrt den Generator findet.
 - **Neue Startseite**: `/` erklärt jetzt den Dienst; der Generator zieht nach `/criar` um, mit Weiterleitungen von alten Links.
 - **Neu geordnetes oberes Menü** nach Kategorien (Erstellen, Lernen, Werkzeuge), jetzt über die gesamte Kopfzeilenbreite.
@@ -59,8 +59,8 @@
 - **Lizenzhinweis** im ersten Schritt des Generators.
 - **API: Anfragelimit-Header** in allen Antworten.
 - **Hinweis vor Sitzungsablauf**: im Schritt „Erstellen“ warnt ein dezenter Hinweis, wenn nur noch wenige Minuten bis zum Ablauf wegen Inaktivität bleiben, mit einer Schaltfläche, um fortzufahren, ohne die Arbeit zu verlieren.
-- **Umfangreichere Startseite**: die Landingpage („/“) erhält einen 3-Schritte-Abschnitt „So funktioniert's“, Highlights (überprüfbare Ziehung, Serien und Farben, 23 Sprachen, ohne Konto oder Wasserzeichen), Anwendungsfälle mit Links zu den echten Leitfäden (Schulen, Vereine, Clubs, Feuerwehren, Feste, Kirchen) und eine FAQ-Zusammenfassung vor dem abschließenden Aufruf zur Erstellung der Tombola.
-- **Startseite mit Bildern**: der nummerierte Bogen, eine Ansicht des Werkzeugs in jedem Schritt und Designs aus der Galerie; kürzere Texte, die Grenze von 30.000 Nummern richtig angegeben und ein gut sichtbarer Knopf am Ende. Die Bilder erscheinen in der gewählten Sprache (auch die Musterlose und das Bild beim Teilen des Links), und es gibt einen Bereich zum Teilen in sozialen Netzwerken und für Kommentare.
+- **Umfangreichere Startseite**: Ablauf in drei Schritten, Anwendungsfälle mit Links zu den Leitfäden und eine Kurzfassung der FAQ.
+- **Startseite mit Bildern**: der nummerierte Bogen, ein Ausschnitt jedes Schritts und Entwürfe aus der Galerie, in der gewählten Sprache. Die Texte sind kürzer.
 - **Kein Microsoft Clarity mehr**: Die Website nutzt dieses Besuchsanalyse-Tool, das Drittanbieter-Cookies setzte, nicht mehr.
 - **Öffentlicher Ziehungscode**: Anleitungen, Hilfe und FAQ empfehlen jetzt die öffentliche Zufälligkeit von drand statt der Lotterie.
 - **Seiten erscheinen schneller:** Die Kopfzeile ist in unter einer Sekunde sichtbar, auch bei langsamem Netz, und die Seiten springen beim Laden nicht mehr.

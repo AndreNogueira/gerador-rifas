@@ -11,9 +11,9 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - Teraz możesz [wybrać projekt losu z galerii](/criar), bez otwierania Canvy.
 
 ### Nowości
-- **Przewodnik «rozwiązany przykład»**: nowa strona (`/exemplo-de-rifa-resolvido`) z pełnym, wymyślonym przypadkiem od początku do końca — szkolna loteria bożonarodzeniowa, z celem, ceną, nakładem, serią na klasę, trzema tygodniami sprzedaży i losowaniem, wszystko z konkretnymi liczbami.
-- **Przewodnik «loteria czy inny sposób»**: nowa strona (`/rifa-ou-outra-forma-de-angariar-fundos`) porównująca loterię z kiermaszem ciast, crowdfundingiem i dodatkową składką — pracę, zwrot i rozliczenie każdej metody.
-- **Link promocyjny na stronie weryfikacji kodu QR**: strona potwierdzająca kod losu (`/v/<kod>`) pokazuje teraz również link do strony, zapraszając do stworzenia własnej loterii za darmo.
+- **[Przewodnik «rozwiązany przykład»](/exemplo-de-rifa-resolvido)**: nowa strona z pełnym, wymyślonym przypadkiem od początku do końca — szkolna loteria bożonarodzeniowa, z celem, ceną, nakładem, serią na klasę, trzema tygodniami sprzedaży i losowaniem, wszystko z konkretnymi liczbami.
+- **[Przewodnik «loteria czy inny sposób»](/rifa-ou-outra-forma-de-angariar-fundos)**: nowa strona porównująca loterię z kiermaszem ciast, crowdfundingiem i dodatkową składką — pracę, zwrot i rozliczenie każdej metody.
+- **Link promocyjny na stronie weryfikacji kodu QR**: strona potwierdzająca kod losu pokazuje teraz również link do strony, zapraszając do stworzenia własnej loterii za darmo.
 - **Opcjonalny podpis na losie**: nowe pole wyboru (domyślnie wyłączone), które pokazuje adres strony w małej linijce u dołu każdego losu, aby ten, kto go sfotografuje lub zachowa, też znalazł generator.
 - **Nowa strona główna**: `/` wyjaśnia teraz usługę; generator przenosi się na `/criar`, ze przekierowaniami ze starych linków.
 - **Przeorganizowane górne menu** według kategorii (Twórz, Ucz się, Narzędzia), teraz na całą szerokość nagłówka.
@@ -59,8 +59,8 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Informacja o licencji** w pierwszym kroku generatora.
 - **API: nagłówki limitu żądań** we wszystkich odpowiedziach.
 - **Ostrzeżenie o wygasającej sesji**: w kroku „Utwórz” dyskretne powiadomienie ostrzega, gdy do wygaśnięcia z powodu braku aktywności zostało kilka minut, z przyciskiem umożliwiającym kontynuację bez utraty pracy.
-- **Pełniejsza strona główna**: landing ("/") zyskuje sekcję „jak to działa” w 3 krokach, wyróżnione cechy (losowanie z możliwością weryfikacji, serie i kolory, 23 języki, bez konta i znaku wodnego), przypadki użycia połączone z prawdziwymi przewodnikami (szkoły, stowarzyszenia, kluby, straż pożarna, imprezy, kościoły) oraz skrót najczęstszych pytań, przed ostatecznym wezwaniem do utworzenia loterii.
-- **Strona główna z obrazami**: numerowany arkusz, widok narzędzia przy każdym kroku i wzory z galerii; krótsze teksty, poprawnie podany limit 30 000 numerów i dobrze widoczny przycisk na końcu. Obrazy pojawiają się w wybranym języku (także przykładowe losy i obraz widoczny przy udostępnianiu linku), a na stronie można udostępnić ją w mediach społecznościowych i zostawić komentarz.
+- **Pełniejsza strona główna**: jak to działa w trzech krokach, przykłady zastosowań z linkami do poradników i skrót najczęstszych pytań.
+- **Strona główna z obrazami**: ponumerowany arkusz, fragment każdego kroku i wzory z galerii, w wybranym języku. Teksty są krótsze.
 - **Bez Microsoft Clarity**: strona nie używa już tego narzędzia do analizy wizyt, które zapisywało pliki cookie innych firm.
 - **Publiczny kod losowania**: poradniki, pomoc i FAQ polecają teraz publiczną losowość drand zamiast loterii.
 - **Strony pojawiają się szybciej:** nagłówek widać w mniej niż sekundę, nawet przy wolnej sieci, a strony nie przeskakują podczas ładowania.

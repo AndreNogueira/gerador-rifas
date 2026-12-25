@@ -11,9 +11,9 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - Nyní můžete [vybrat vzhled losu z galerie](/criar), bez otevírání Canvy.
 
 ### Novinky
-- **Vyřešený příklad (průvodce)**: nová stránka (`/exemplo-de-rifa-resolvido`) s úplným smyšleným případem od začátku do konce — vánoční tombola jedné školy, s cílem, cenou, nákladem, sériemi na třídu, třemi týdny prodeje a losováním, vše s konkrétními čísly.
-- **Průvodce «tombola, nebo jiný způsob»**: nová stránka (`/rifa-ou-outra-forma-de-angariar-fundos`) srovnávající tombolu s prodejem koláčů, crowdfundingem a mimořádným příspěvkem — práci, výnos a vyúčtování každé metody.
-- **Propagační odkaz na stránce ověření QR kódu**: stránka potvrzující kód lístku (`/v/<kód>`) nyní zobrazuje i odkaz na web, který zve k vytvoření vlastní tomboly zdarma.
+- **[Vyřešený příklad (průvodce)](/exemplo-de-rifa-resolvido)**: nová stránka s úplným smyšleným případem od začátku do konce — vánoční tombola jedné školy, s cílem, cenou, nákladem, sériemi na třídu, třemi týdny prodeje a losováním, vše s konkrétními čísly.
+- **[Průvodce «tombola, nebo jiný způsob»](/rifa-ou-outra-forma-de-angariar-fundos)**: nová stránka srovnávající tombolu s prodejem koláčů, crowdfundingem a mimořádným příspěvkem — práci, výnos a vyúčtování každé metody.
+- **Propagační odkaz na stránce ověření QR kódu**: stránka potvrzující kód lístku nyní zobrazuje i odkaz na web, který zve k vytvoření vlastní tomboly zdarma.
 - **Volitelný podpis na lístku**: nové zaškrtávací pole (ve výchozím stavu vypnuté), které zobrazí adresu webu na malém řádku v patičce každého lístku, aby ten, kdo si lístek vyfotí nebo schová, také našel generátor.
 - **Nová úvodní stránka**: `/` nyní vysvětluje službu; generátor se přesouvá na `/criar`, se přesměrováním ze starých odkazů.
 - **Přeuspořádané horní menu** podle kategorií (Vytvořit, Naučit se, Nástroje), nyní přes celou šířku záhlaví.
@@ -59,8 +59,8 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Upozornění na licenci** v prvním kroku generátoru.
 - **API: hlavičky limitu požadavků** ve všech odpovědích.
 - **Upozornění na brzké vypršení relace**: v kroku „Vytvořit“ diskrétní upozornění varuje, když zbývá jen pár minut do vypršení kvůli nečinnosti, s tlačítkem pro pokračování bez ztráty práce.
-- **Podrobnější úvodní stránka**: landing ("/") získává sekci „jak to funguje“ ve 3 krocích, přednosti (ověřitelné losování, série a barvy, 23 jazyků, bez účtu a vodoznaku), případy použití propojené se skutečnými průvodci (školy, spolky, kluby, hasiči, oslavy, kostely) a shrnutí častých dotazů, před závěrečnou výzvou k vytvoření tomboly.
-- **Úvodní stránka s obrázky**: očíslovaný list, pohled na nástroj v každém kroku a návrhy z galerie; kratší texty, správně uvedený limit 30 000 čísel a dobře viditelné tlačítko na konci. Obrázky se zobrazují ve zvoleném jazyce (i ukázkové losy a obrázek viditelný při sdílení odkazu) a přibylo místo pro sdílení na sociálních sítích a zanechání komentáře.
+- **Podrobnější úvodní stránka**: jak to funguje ve třech krocích, příklady použití s odkazy na průvodce a souhrn častých dotazů.
+- **Úvodní stránka s obrázky**: očíslovaný list, výřez každého kroku a návrhy z galerie, ve zvoleném jazyce. Texty jsou kratší.
 - **Bez Microsoft Clarity**: web už nepoužívá tento nástroj pro analýzu návštěv, který ukládal cookies třetích stran.
 - **Veřejný kód losování**: průvodci, nápověda a časté dotazy nyní doporučují veřejnou náhodu drand místo loterie.
 - **Stránky se zobrazí rychleji:** záhlaví je vidět do vteřiny i na pomalé síti a stránky při načítání už neposkakují.

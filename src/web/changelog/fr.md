@@ -11,9 +11,9 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - Vous pouvez désormais [choisir le visuel de la tombola dans une galerie](/criar), sans ouvrir Canva.
 
 ### Nouveautés
-- **Guide « exemple résolu »** : nouvelle page (`/exemplo-de-rifa-resolvido`) avec un cas complet et inventé, du début à la fin — la tombola de Noël d'une école, avec l'objectif, le prix, le tirage, une série par classe, trois semaines de vente et le tirage, le tout avec des chiffres concrets.
-- **Guide « tombola ou autre méthode »** : nouvelle page (`/rifa-ou-outra-forma-de-angariar-fundos`) comparant une tombola à la vente de gâteaux, au financement participatif et à la cotisation extra — effort, rendement et reddition de comptes.
-- **Lien de promotion sur la page de vérification du QR** : la page qui confirme le code d'un billet (`/v/<code>`) affiche désormais aussi un lien vers le site, invitant qui la consulte à créer sa propre tombola gratuitement.
+- **[Guide « exemple résolu »](/exemplo-de-rifa-resolvido)** : nouvelle page avec un cas complet et inventé, du début à la fin — la tombola de Noël d'une école, avec l'objectif, le prix, le tirage, une série par classe, trois semaines de vente et le tirage, le tout avec des chiffres concrets.
+- **[Guide « tombola ou autre méthode »](/rifa-ou-outra-forma-de-angariar-fundos)** : nouvelle page comparant une tombola à la vente de gâteaux, au financement participatif et à la cotisation extra — effort, rendement et reddition de comptes.
+- **Lien de promotion sur la page de vérification du QR** : la page qui confirme le code d'un billet affiche désormais aussi un lien vers le site, invitant qui la consulte à créer sa propre tombola gratuitement.
 - **Signature facultative sur le billet** : nouvelle case (désactivée par défaut) qui affiche l'adresse du site sur une petite ligne en bas de chaque billet, pour que quiconque le photographie ou le garde retrouve aussi le générateur.
 - **Nouvelle page d’accueil** : `/` explique désormais le service ; le générateur passe à `/criar`, avec des redirections depuis les anciens liens.
 - **Menu supérieur réorganisé** par catégories (Créer, Apprendre, Outils), sur toute la largeur de l’en-tête.
@@ -59,8 +59,8 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Avis sur la licence** à la première étape du générateur.
 - **API : en-têtes de limite de requêtes** sur toutes les réponses.
 - **Avertissement de session sur le point d'expirer** : à l'étape « Créer », un avis discret prévient quand il ne reste que quelques minutes avant expiration par inactivité, avec un bouton pour continuer sans perdre le travail.
-- **Page d'accueil plus complète** : la landing (« / ») gagne une section « comment ça marche » en 3 étapes, des points forts (tirage vérifiable, séries et couleurs, 23 langues, sans compte ni filigrane), des cas d'usage reliés aux guides réels (écoles, associations, clubs, pompiers, fêtes, églises) et un résumé de la FAQ, avant l'appel final à créer la tombola.
-- **Page d'accueil avec des images** : la feuille numérotée, une vue de l'outil à chaque étape et des dessins de la galerie ; textes plus courts, limite de 30 000 numéros correctement indiquée et bouton final bien visible. Les images s'affichent dans la langue choisie (y compris les tickets d'exemple et l'image visible lors du partage du lien), et un espace permet de partager sur les réseaux sociaux et de laisser un commentaire.
+- **Page d'accueil plus complète** : le fonctionnement en trois étapes, des cas d’usage reliés aux guides et un résumé de la FAQ.
+- **Page d'accueil avec des images** : la feuille numérotée, un aperçu de chaque étape et des dessins de la galerie, dans la langue choisie. Les textes sont plus courts.
 - **Sans Microsoft Clarity** : le site n'utilise plus cet outil d'analyse des visites, qui déposait des cookies tiers.
 - **Code public du tirage** : les guides, l'aide et la FAQ recommandent désormais l'aléa public de drand au lieu de la loterie.
 - **Pages plus rapides :** l'en-tête s'affiche en moins d'une seconde, même sur un réseau lent, et les pages ne sautent plus au chargement.
