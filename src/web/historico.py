@@ -103,7 +103,7 @@ def _inicio_do_dia(dia: date, fuso: ZoneInfo) -> int:
 
 def gravar_pendentes(historico, metricas, extras, fuso: ZoneInfo, agora: float | None = None) -> int:
     """Depois das 00:05 grava o dia de ontem (e, na 1.ª vez, os dias que ainda estão na base). Devolve quantos dias gravou. Se a base falhar, nenhum dia fica gravado com
-    números a menos: volta-se a tentar daí a 5 minutos, depois 10, 20… até 1 hora (os eventos ficam 90 dias na base: não se perde nada)."""
+    números a menos: volta-se a tentar daí a 5 minutos, depois 10, 20… até 1 hora (nada se perde: os eventos ficam 90 dias na base e as amostras do sistema 35)."""
     agora = time.time() if agora is None else agora
     local = datetime.fromtimestamp(agora, fuso)
     if historico is None or local.time() < DEPOIS_DAS:
