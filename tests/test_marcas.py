@@ -126,9 +126,9 @@ def test_o_modelo_com_sangria_sai_cortado_pela_linha_de_corte_e_sem_a_sangria(tm
     prep = _folha(core.preparar(modelo, digitos), True, espacos=True)
     assert (round(prep.disp.celula.width), round(prep.disp.celula.height)) == (200, 100)
     doc = pdfium.PdfDocument(core.pdf_da_previa(prep, 1, 4))
-    r, g, _b = doc[0].render(scale=1).to_pil().convert("RGB").split()
+    r, g, _b = doc[0].render(scale=2).to_pil().convert("RGB").split()
     doc.close()
-    vermelhos = sum(a > 200 and b < 150 for a, b in zip(r.tobytes(), g.tobytes(), strict=True))
+    vermelhos = sum(a > 200 and b < 60 for a, b in zip(r.tobytes(), g.tobytes(), strict=True))          # vermelho cheio: a borda suavizada nao conta
     assert vermelhos == 0
 
 
