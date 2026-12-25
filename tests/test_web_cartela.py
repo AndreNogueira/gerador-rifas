@@ -51,7 +51,7 @@ def test_o_pdf_descarrega_se_numa_folha_com_o_que_se_escreveu(c):
     assert len(leitor.pages) == 1 and all(x in texto for x in ("Rifa da Turma", "Cabaz de Natal", "1,50 €", "19 de dezembro", "100"))
 
 
-@pytest.mark.parametrize("mudanca, trecho", [({"titulo": "नमस्ते"}, "raffle sheet"), ({"preco": "barato"}, "€")])
+@pytest.mark.parametrize("mudanca, trecho", [({"titulo": "नमस्ते"}, "raffle sheet"), ({"preco": "barato"}, "€"), ({"preco": "9999999,999"}, "€")])
 def test_o_que_nao_serve_e_um_aviso_na_lingua_de_quem_pede(c, mudanca, trecho):
     for url in ("/api/cartela/previa.png", "/api/cartela/pdf"):
         r = c.post(url, json={**CHEIA, **mudanca}, headers={"X-Lingua": "en" if "titulo" in mudanca else "pt"})

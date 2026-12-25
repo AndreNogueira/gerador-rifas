@@ -97,6 +97,40 @@ describe("leitura do que se escreve (#329)", () => {
     ["0.500", "pt", 50],
     [",5", "pt", 50],
     ["12.", "en", 1200],
+    // os mesmos casos de `tests/test_moeda.py`
+    ["1,00,000.50", "hi", 10_000_050],
+    ["0,500", "en", 50],
+    [".500", "pt", 50],
+    ["2 euros", "pt", 200],
+    ["2euros", "pt", 200],
+    ["US$ 5", "en", 500],
+    ["5 Ft", "hu", 500],
+    ["1500Kč", "cs", 150_000],
+    ["2 zl", "pl", 200],
+    ["5 eur", "pt", 500],
+    ["1500円", "ja", 150_000],
+    ["50.000đ", "vi", 5_000_000],
+    ["50.000 VNĐ", "vi", 5_000_000],
+    ["50.000₫", "vi", 5_000_000],
+    ["5грн", "uk", 500],
+    ["5 грн.", "uk", 500],
+    ["150руб.", "ru", 15_000],
+    ["150 р.", "ru", 15_000],
+    ["1 500,50руб", "ru", 150_050],
+    ["15kc", "cs", 1_500],
+    ["15 Kč.", "cs", 1_500],
+    ["50TL", "tr", 5_000],
+    ["5zł", "pl", 500],
+    ["2,50ευρώ", "el", 250],
+    ["5kr.", "sv", 500],
+    ["kr. 5", "sv", 500],
+    ["Rs.500", "hi", 50_000],
+    ["500रु", "hi", 50_000],
+    ["Rp.50.000", "id", 5_000_000],
+    ["S/.5", "es", 500],
+    ["Fr. 5", "de", 500],
+    ["EUR .50", "en", 50],
+    ["EUR.50", "en", 50],
     ["", "pt", 0],
   ])("%s em %s são %d cêntimos", (texto, lingua, centimos) => {
     expect(lerDinheiro(texto, lingua)).toBe(centimos);
@@ -114,13 +148,13 @@ describe("leitura do que se escreve (#329)", () => {
       }
   });
 
-  test.each(["abc", "-5", "2 ou 3", "1.5.0", "1,2,3", "2 5", "1500.000", "1.000,5,0", "€", "1e3", "."])(
-    "«%s» não se percebe (nem se adivinha)",
-    (texto) => {
-      expect(lerDinheiro(texto, "pt")).toBeNull();
-      expect(centavos(texto, "pt")).toBe(0);
-    },
-  );
+  test.each([
+    ...["abc", "-5", "2 ou 3", "1.5.0", "1,2,3", "2 5", "1500.000", "1.000,5,0", "€", "1e3", "."],
+    ...["2abc", "abc2", "2x1", "2x", "0.500.000", "1.50.000,5", "5 %", "2²"],
+  ])("«%s» não se percebe (nem se adivinha)", (texto) => {
+    expect(lerDinheiro(texto, "pt")).toBeNull();
+    expect(centavos(texto, "pt")).toBe(0);
+  });
 
   test("quantidades: qualquer separador de milhares sai; decimais não são quantidades", () => {
     for (const v of ["2000", "2.000", "2,000", "2 000", "2\u202f000", "2'000"])

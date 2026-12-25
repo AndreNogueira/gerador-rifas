@@ -11,7 +11,7 @@ from __future__ import annotations
 import io
 from dataclasses import dataclass
 
-from . import galeria, letras
+from . import galeria, letras, pedido
 from . import qr as qr_mod
 from .motor import ErroRifas
 
@@ -38,7 +38,7 @@ def validar(p: Pedido) -> None:
     premio, numero, evento = p.premio.strip(), p.numero.strip(), p.evento.strip()
     if not premio or len(premio) > MAX_PREMIO:
         raise ErroRifas("err_cartao_premio", max=MAX_PREMIO)
-    if not numero.isdigit() or len(numero) > 12:
+    if pedido.inteiro_ou_nada(numero) is None:
         raise ErroRifas("err_cartao_numero")
     if len(evento) > MAX_EVENTO:
         raise ErroRifas("err_cartao_evento", max=MAX_EVENTO)

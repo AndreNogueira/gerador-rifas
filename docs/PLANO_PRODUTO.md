@@ -31,7 +31,7 @@ A necessidade é **sazonal e pontual**: Natal, Santos Populares, festas de aldei
 |---|---|---|
 | Associações, IPSS, comissões de festas, pais de escolas | numerar à mão centenas de bilhetes; erros e repetidos | baixa por evento, mas repetem todos os anos |
 | Pequenos comércios e clubes (sorteios de campanha) | imagem profissional, números únicos | média |
-| Gráficas e serviços de impressão | produzir rifas para clientes | **a mais alta**: usam em volume |
+| Gráficas e serviços de impressão | produzir rifas para clientes | **a mais alta**: usam em volume. Público principal (decisão de 2026-12-22): guia próprio em `/rifas-para-graficas` |
 | Particulares (rifa de Natal, aniversário) | simplicidade | muito baixa: ficam no gratuito |
 
 ## 3. Funcionalidades

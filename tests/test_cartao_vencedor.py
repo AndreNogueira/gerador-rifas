@@ -33,7 +33,7 @@ def test_validar_recusa_premio_vazio_ou_longo_demais():
 
 
 def test_validar_recusa_numero_que_nao_e_so_algarismos():
-    for numero in ("", "12a", "1" * 13):
+    for numero in ("", "12a", "1" * 13, "²", "٣"):
         with pytest.raises(core.ErroRifas) as e:
             cartao_vencedor.validar(Pedido(premio="Bicicleta", numero=numero))
         assert e.value.chave == "err_cartao_numero"

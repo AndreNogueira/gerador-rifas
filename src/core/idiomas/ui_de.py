@@ -86,6 +86,7 @@ T.update({
     'web_descarregar': 'Herunterladen',
     'web_demasiado_grande': 'Die Datei ist größer als das Limit ({mb} MB).',
     'web_ocupado': 'Es läuft bereits eine Erzeugung. Bitte gleich noch einmal versuchen.',
+    'web_muitos_pedidos': 'Sie haben zu viele Anfragen hintereinander gesendet. Bitte warten Sie eine Minute und versuchen Sie es erneut.',
     'web_voltar': 'Zurück',
     'web_ficheiros_gerados': 'Erzeugte PDFs',
     'web_nova_janela': 'In neuem Fenster öffnen',

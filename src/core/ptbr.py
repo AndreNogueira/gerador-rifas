@@ -149,6 +149,7 @@ PALAVRAS = {
     "polaco": "polonês", "checo": "tcheco", "perspetiva": "perspectiva", "gerir": "administrar", "gerido": "administrado", "largar": "soltar",
     "planear": "planejar", "planeia": "planeja", "planeie": "planeje",
     "acerca": "sobre", "angariar": "arrecadar", "angariação": "arrecadação", "angariado": "arrecadado", "angaria": "arrecada", "aldeia": "comunidade", "rgpd": "LGPD", "cnpd": "ANPD", "depressa": "rápido", "browser": "navegador", "browsers": "navegadores", "logótipo": "logotipo", "logótipos": "logotipos", "partilhar": "compartilhar", "partilhe": "compartilhe", "partilhado": "compartilhado", "partilhados": "compartilhados", "partilha": "compartilha", "partilham": "compartilham", "partilhamos": "compartilhamos", "partilhas": "compartilhamentos", "agradeça": "agradeça", "em baixo": "embaixo", "autocarro": "ônibus", "bué": "muito",
+    "agrafar": "grampear", "agrafados": "grampeados", "picotado": "picote",
     "rapariga": "garota", "miúdos": "crianças", "casa de banho": "banheiro", "cartão de crédito": "cartão de crédito",
     "pré-visualizar": "pré-visualizar", "ecrã": "tela", "ecrãs": "telas",
 }

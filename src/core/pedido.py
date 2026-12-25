@@ -24,6 +24,12 @@ def _no_campo(onde: str):
         raise
 
 
+def inteiro_ou_nada(txt: str, maximo: int = 12) -> int | None:
+    """Um numero escrito so com algarismos ASCII, ate `maximo` deles; senao None. Para o que vem de fora sem um campo a assinalar (tamanhos, cursores,
+    cabecalhos): `isdigit()` sozinho aceita «²», que o `int()` recusa, e textos de qualquer tamanho (#436)."""
+    return int(txt) if txt.isascii() and txt.isdigit() and len(txt) <= maximo else None
+
+
 def ler_inteiro(txt: str, campo: str) -> int:
     """int(txt.strip()), com o erro `int_invalido` (e o nome traduzido do campo) se nao for um inteiro.
     Aceita o que o int() do Python aceita: «+5», « 12 », «1_000»; recusa «1.0» e «»."""
@@ -102,11 +108,12 @@ def ler_preco(txt: str, lingua: str) -> tuple[int, moeda.Moeda] | None:
     if not txt.strip():
         return None
     m, valor = moeda.moeda_escrita(txt, lingua), moeda.valor_de_texto(txt, lingua)
-    if m is None or valor is None:
+    if m is not None and valor is not None:
+        casa = 10 ** (3 - m.decimais)
+        valor = (valor + casa // 2) // casa * casa
+    if m is None or valor is None or valor > moeda.MAX_VALOR:         # arredondado, pode passar do teto («9999999,999»)
         with _no_campo("preco"):
             raise ErroRifas("web_calc_valor_invalido", exemplo=exemplo_de_preco(lingua))
-    casa = 10 ** (3 - m.decimais)
-    valor = (valor + casa // 2) // casa * casa
     return (valor, m) if valor else None
 
 

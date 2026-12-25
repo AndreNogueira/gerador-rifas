@@ -86,6 +86,7 @@ T.update({
     'web_descarregar': 'Scarica',
     'web_demasiado_grande': 'Il file supera il limite ({mb} MB).',
     'web_ocupado': 'È già in corso una generazione. Riprova tra poco.',
+    'web_muitos_pedidos': 'Ha inviato troppe richieste di seguito. Attenda un minuto e riprovi.',
     'web_voltar': 'Indietro',
     'web_ficheiros_gerados': 'PDF generati',
     'web_nova_janela': 'Apri in una nuova finestra',
