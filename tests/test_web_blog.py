@@ -167,3 +167,11 @@ def test_o_texto_traduzido_nao_e_o_portugues(lg):
 def test_a_miniatura_de_cada_video_e_do_proprio_site():
     pasta = Path(__file__).resolve().parents[1] / "src/web/frontend/public/blog"
     assert {p.stem for p in pasta.glob("*.webp")} == set(blog.NOMES)
+
+
+@pytest.mark.parametrize("lg", [x for x in LINGUAS if x in blog.TEXTOS])
+def test_os_nomes_dos_botoes_levam_as_aspas_uma_so_vez(lg):
+    """As aspas vêm de `blog._botao`: escritas também no texto, saíam a dobrar."""
+    for nome in blog.NOMES:
+        for t in _textos(blog.TEXTOS[lg][nome]):
+            assert not re.search(r"[«„“”‚‘「]\s?\{t:|\{t:\w+\}\s?[»”“’」]", t), (nome, t[:80])
