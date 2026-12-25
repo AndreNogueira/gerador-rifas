@@ -4,7 +4,7 @@ O texto de `pt-br` NÃO se escreve à mão: parte-se do `pt` (a fonte) e aplicam
 vira «Baixar» num botão, vira também no tutorial) e cada texto novo em `pt` ganhe a versão brasileira sem trabalho. O que o glossário não apanha corrige-se em `OVERRIDES` (por
 chave, em `core/idiomas/pt_br.py`) ou nas tabelas de cada módulo; `tests/test_ptbr.py` tem uma lista negra de palavras de Portugal que não podem sobrar em nenhum texto derivado.
 
-Regras: (1) frases fixas; (2) palavras que mudam de género levam o artigo atrás («a ligação» → «o link»); (3) famílias de verbos («descarregar» → «baixar», «carregar em» → «clicar em»,
+Regras: (1) frases fixas; (2) palavras que mudam de género levam atrás os artigos e os adjetivos («a ligação copiada» → «o link copiado»); (3) famílias de verbos («descarregar» → «baixar», «carregar em» → «clicar em»,
 «carregar» → «enviar», «registar» → «registrar»); (4) gerúndio («a gerar» → «gerando»); (5) palavras soltas e ortografia. Nunca se mexe em `{parâmetros}`, `<etiquetas>`,
 endereços, nem em código entre crases.
 """
@@ -32,7 +32,8 @@ FRASES = [
     (r"quanto tempo se guarda", "por quanto tempo se mantém"),        # prazo de conservação, não «salvar»
     (r"ligação à internet", "conexão com a internet"),
     (r"verifique a ligação", "verifique a conexão"),
-    (r"ligação copiada", "link copiado"),
+    (r"ligações lentas", "conexões lentas"),
+    (r"quem a abrir", "quem o abrir"),                                # sempre «a ligação» («o link»)
     (r"câmaras? municip(?:al|ais)", "prefeitura"),
     (r"juntas? de freguesia", "associação de bairro"),
     (r"acerca de", "sobre"),
@@ -70,14 +71,24 @@ FRASES = [
 _FEM_PARA_MASC = {"a": "o", "as": "os", "uma": "um", "umas": "uns", "esta": "este", "estas": "estes", "essa": "esse", "essas": "esses", "aquela": "aquele",
                   "na": "no", "nas": "nos", "da": "do", "das": "dos", "pela": "pelo", "pelas": "pelos", "à": "ao", "às": "aos", "numa": "num", "numas": "nuns",
                   "desta": "deste", "destas": "destes", "dessa": "desse", "nesta": "neste", "nessa": "nesse", "toda": "todo", "todas": "todos", "outra": "outro", "outras": "outros",
-                  "sua": "seu", "suas": "seus", "nossa": "nosso", "mesma": "mesmo"}
+                  "sua": "seu", "suas": "seus", "nossa": "nosso", "nossas": "nossos", "mesma": "mesmo", "mesmas": "mesmos", "duas": "dois"}
 _MASC_PARA_FEM = {"o": "a", "os": "as", "um": "uma", "uns": "umas", "este": "esta", "estes": "estas", "esse": "essa", "esses": "essas", "aquele": "aquela",
                   "no": "na", "nos": "nas", "do": "da", "dos": "das", "pelo": "pela", "pelos": "pelas", "ao": "à", "aos": "às", "num": "numa", "nuns": "numas",
                   "deste": "desta", "destes": "destas", "desse": "dessa", "neste": "nesta", "nesse": "nessa", "todo": "toda", "todos": "todas", "outro": "outra", "outros": "outras",
-                  "seu": "sua", "seus": "suas", "nosso": "nossa", "mesmo": "mesma"}
+                  "seu": "sua", "seus": "suas", "nosso": "nossa", "nossos": "nossas", "mesmo": "mesma", "mesmos": "mesmas", "dois": "duas"}
+# os adjetivos que andam junto dessas palavras (feminino, masculino): lista fechada, porque sem ela apanhava-se um que é de outra palavra
+_ADJETIVOS = [("partilhada", "partilhado"), ("copiada", "copiado"), ("guardada", "guardado"), ("aberta", "aberto"), ("errada", "errado"), ("agrupada", "agrupado"),
+              ("impressa", "impresso"), ("interna", "interno"), ("externa", "externo"), ("nova", "novo"), ("curta", "curto"), ("longa", "longo"), ("larga", "largo"),
+              ("estreita", "estreito"), ("pequena", "pequeno"), ("lenta", "lento"), ("boa", "bom"), ("primeira", "primeiro"), ("única", "único")]
+_ADJETIVOS += [("boas", "bons") if f == "boa" else (f + "s", m + "s") for f, m in _ADJETIVOS]
+_FEM_PARA_MASC |= dict(_ADJETIVOS)
+_MASC_PARA_FEM |= {m: f for f, m in _ADJETIVOS}
+_SO_ADJETIVOS = {a for par in _ADJETIVOS for a in par}
+_DEMONSTRATIVOS = {"esta", "estas", "essa", "essas", "aquela", "uma", "umas"}                # atrás deles, «a» é a preposição e não muda («a esta ligação»)
 # (palavra de Portugal, singular, plural, género do que sai: "m" ou "f"): o artigo antes dela passa para o género certo
 _GENERO = [
     ("ligação", "link", "links", "m"), ("ligações", "link", "links", "m"),
+    ("descarga", "download", "downloads", "m"), ("descargas", "download", "downloads", "m"),
     ("ecrã", "tela", "telas", "f"), ("ecrãs", "tela", "telas", "f"),
     ("separador", "aba", "abas", "f"), ("separadores", "aba", "abas", "f"),
     ("preçário", "lista de preços", "listas de preços", "f"), ("preçários", "lista de preços", "listas de preços", "f"),
@@ -89,14 +100,24 @@ _GENERO = [
 ]
 
 
+def _concordar(palavras: str, mapa: dict[str, str]) -> str:
+    """Passa para o outro género cada determinante e adjetivo de `palavras` (os espaços ficam)."""
+    partes = re.split(r"(\s+)", palavras)
+    for i in range(0, len(partes), 2):
+        if partes[i].lower() in mapa and not (partes[i].lower() == "a" and i + 2 < len(partes) and partes[i + 2].lower() in _DEMONSTRATIVOS):
+            partes[i] = _caso(partes[i], mapa[partes[i].lower()])
+    return "".join(partes)
+
+
 def _genero(texto: str) -> str:
     for pt, singular, plural, genero in _GENERO:
         novo = plural if pt.split(" ", 1)[0].endswith("s") else singular
         mapa = _FEM_PARA_MASC if genero == "m" else _MASC_PARA_FEM
-        origem = "f" if genero == "m" else "m"
-        dets = "|".join(sorted((re.escape(d) for d in (_MASC_PARA_FEM if origem == "m" else _FEM_PARA_MASC)), key=len, reverse=True))
-        texto = re.sub(rf"\b({dets})(\s+)({pt})\b", lambda m: _caso(m.group(1), mapa[m.group(1).lower()]) + m.group(2) + _caso(m.group(3), novo), texto, flags=re.I)
-        texto = re.sub(rf"\b{pt}\b", lambda m: _caso(m.group(0), novo), texto, flags=re.I)
+        alternativas = lambda palavras: "|".join(sorted(palavras, key=len, reverse=True))  # noqa: E731
+        # «a sua ligação», «uma só ligação partilhada», «a ligação está errada»: tudo o que concorda com a palavra
+        padrao = (rf"\b((?:(?:{alternativas(mapa)}|só)\s+)*)({pt})\b"
+                  rf"((?:\s+(?:está|estão|é|são))?(?:\s+(?:{alternativas(_SO_ADJETIVOS & mapa.keys())})\b)*)")
+        texto = re.sub(padrao, lambda m: _concordar(m[1], mapa) + _caso(m[2], novo) + _concordar(m[3], mapa), texto, flags=re.I)
     return texto
 
 
@@ -148,7 +169,7 @@ PALAVRAS = {
     "prémio": "prêmio", "prémios": "prêmios", "económico": "econômico", "anónimo": "anônimo", "anónima": "anônima", "anónimos": "anônimos", "anónimas": "anônimas", "económica": "econômica", "secção": "seção", "secções": "seções",
     "polaco": "polonês", "checo": "tcheco", "perspetiva": "perspectiva", "gerir": "administrar", "gerido": "administrado", "largar": "soltar",
     "planear": "planejar", "planeia": "planeja", "planeie": "planeje",
-    "acerca": "sobre", "angariar": "arrecadar", "angariação": "arrecadação", "angariado": "arrecadado", "angaria": "arrecada", "aldeia": "comunidade", "rgpd": "LGPD", "cnpd": "ANPD", "depressa": "rápido", "browser": "navegador", "browsers": "navegadores", "logótipo": "logotipo", "logótipos": "logotipos", "partilhar": "compartilhar", "partilhe": "compartilhe", "partilhado": "compartilhado", "partilhados": "compartilhados", "partilha": "compartilha", "partilham": "compartilham", "partilhamos": "compartilhamos", "partilhas": "compartilhamentos", "agradeça": "agradeça", "em baixo": "embaixo", "autocarro": "ônibus", "bué": "muito",
+    "acerca": "sobre", "angariar": "arrecadar", "angariação": "arrecadação", "angariado": "arrecadado", "angaria": "arrecada", "aldeia": "comunidade", "rgpd": "LGPD", "cnpd": "ANPD", "depressa": "rápido", "browser": "navegador", "browsers": "navegadores", "logótipo": "logotipo", "logótipos": "logotipos", "partilhar": "compartilhar", "partilhe": "compartilhe", "partilhado": "compartilhado", "partilhados": "compartilhados", "partilhada": "compartilhada", "partilhadas": "compartilhadas", "partilha": "compartilha", "partilham": "compartilham", "partilhamos": "compartilhamos", "partilhas": "compartilhamentos", "agradeça": "agradeça", "em baixo": "embaixo", "autocarro": "ônibus", "bué": "muito",
     "agrafar": "grampear", "agrafados": "grampeados", "picotado": "picote",
     "rapariga": "garota", "miúdos": "crianças", "casa de banho": "banheiro", "cartão de crédito": "cartão de crédito",
     "pré-visualizar": "pré-visualizar", "ecrã": "tela", "ecrãs": "telas",
