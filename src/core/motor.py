@@ -157,6 +157,7 @@ class InfoTemplate:
     celula: "Ret | None" = None            # so com 1 rifa: a zona da pagina que e a rifa (y para baixo)
     celula_origem: str = "pagina"          # "pagina" | "trim" | "conteudo"
     n_numeros: dict = field(default_factory=dict)   # campo -> quantas vezes o numero aparece (talao + principal = 2)
+    direita: bool = True  # False = a pagina vinha rodada ou recortada e o motor endireita-a (`_pagina_direita`)
     tem_cor: bool = True  # o modelo sem numeros tem cor (so a analise da webapp o mede; em duvida, sim): a ficha de encomenda
 
 
@@ -174,6 +175,8 @@ def _mesma_letra(x: str, y: str) -> bool:      # "Comic Sans MS Regular" ~ "Comi
 
 
 def _abrir_leitor(origem) -> PdfReader:
+    if isinstance(origem, bytes):
+        origem = io.BytesIO(origem)
     rd = PdfReader(origem if isinstance(origem, (io.BytesIO,)) else str(origem))
     if rd.is_encrypted:
         rd.decrypt("")
@@ -183,6 +186,53 @@ def _abrir_leitor(origem) -> PdfReader:
 def _caixa(pagina) -> tuple:
     mb = pagina.mediabox
     return float(mb.left), float(mb.bottom), float(mb.right), float(mb.top)
+
+
+def _pagina_direita(rd: PdfReader) -> bytes | None:
+    """A 1.a pagina tal como se ve, quando o PDF a manda rodar (/Rotate) ou mostrar so uma parte (CropBox): um PDF de 1 pagina com a rotacao
+    passada para o conteudo e a MediaBox igual a parte visivel, para o resto do motor so ver paginas direitas. None = ja esta direita (o costume):
+    usa-se o ficheiro tal e qual. Levanta err_template_pagina se nao se sabe endireitar."""
+    pagina = rd.pages[0]
+    rot, media = pagina.rotation, _caixa(pagina)
+    cb = pagina.cropbox
+    corte = (max(float(cb.left), media[0]), max(float(cb.bottom), media[1]), min(float(cb.right), media[2]), min(float(cb.top), media[3]))
+    if max(abs(a - b) for a, b in zip(corte, media)) <= 1.0:              # um arredondamento nao e um recorte
+        corte = media
+    if not rot % 360 and corte == media:
+        return None
+    x0, y0, x1, y1 = corte
+    if rot % 90 or x1 - x0 < 1 or y1 - y0 < 1:
+        raise ErroRifas("err_template_pagina")
+    w = PdfWriter()
+    pg = w.add_page(pagina)
+    trim = pagina.trimbox
+    if rot % 360:                                                          # /Rotate roda no sentido dos ponteiros do relogio
+        a, b, c, d, e, f = {90: (0, -1, 1, 0, -y0, x1), 180: (-1, 0, 0, -1, x1, y1), 270: (0, 1, -1, 0, y1, -x0)}[rot % 360]
+        cont = pg.get_contents()
+        st = DecodedStreamObject()
+        st.set_data(f"q {a} {b} {c} {d} {_f(e)} {_f(f)} cm\n".encode() + (cont.get_data() if cont is not None else b"") + b"\nQ")
+        pg[NameObject("/Contents")] = w._add_object(st.flate_encode())
+        pg[NameObject("/Rotate")] = NumberObject(0)
+        l, t0, r, t1 = (float(v) for v in trim)
+        xs, ys = zip(*((a * x + c * y + e, b * x + d * y + f) for x, y in ((l, t0), (r, t1))), strict=True)
+        trim = RectangleObject((min(xs), min(ys), max(xs), max(ys)))
+        larg, alt = (y1 - y0, x1 - x0) if rot % 180 else (x1 - x0, y1 - y0)
+        corte = (0.0, 0.0, larg, alt)
+    for k in ("/BleedBox", "/ArtBox", "/Annots"):                          # nada disto se usa, e ficava no sitio antigo
+        if k in pg:
+            del pg[k]
+    pg.mediabox = pg.cropbox = RectangleObject(corte)
+    pg.trimbox = trim
+    saida = io.BytesIO()
+    w.write(saida)
+    return saida.getvalue()
+
+
+def _so_o_que_se_ve(tokens: list, caixa: tuple) -> None:
+    """Numa pagina recortada, um numero de exemplo escondido fora do recorte contava como bilhete e nunca se via: err_template_pagina."""
+    x0, y0, x1, y1 = caixa
+    if any(not (x0 - 1 <= tk.origem[0] <= x1 + 1 and y0 - 1 <= tk.origem[1] <= y1 + 1) for tk in tokens):
+        raise ErroRifas("err_template_pagina")
 
 
 def _rot_de(direcao: tuple) -> int:
@@ -222,11 +272,17 @@ def analisar_template(caminho: Path) -> InfoTemplate:
         raise ErroRifas("err_abrir_template", erro=str(e)) from e
     if n_pag == 0:
         raise ErroRifas("err_sem_paginas")
-    pagina = rd.pages[0]
-    caixa = _caixa(pagina)
+    origem, inteira = caminho, _caixa(rd.pages[0])
     try:
-        ex = pdftexto.Extrator(rd, pagina)
-        slots, _, achados = _slots_de_tokens(ex.tokens(PADRAO_EXEMPLO), caixa)
+        direita = _pagina_direita(rd)
+        if direita is not None:
+            rd, origem = _abrir_leitor(direita), direita
+        pagina = rd.pages[0]
+        caixa = _caixa(pagina)
+        tokens = pdftexto.Extrator(rd, pagina).tokens(PADRAO_EXEMPLO)
+        if direita is not None:
+            _so_o_que_se_ve(tokens, caixa)
+        slots, _, achados = _slots_de_tokens(tokens, caixa)
     except ErroRifas:
         raise
     except Exception as e:
@@ -240,13 +296,16 @@ def analisar_template(caminho: Path) -> InfoTemplate:
         caminho=Path(caminho), slots=slots, n_campos=n, fontes=sorted({s.fonte for s in slots}),
         largura=caixa[2] - caixa[0], altura=caixa[3] - caixa[1], n_paginas=n_pag,
         primeiro=por_campo[1], ultimo=por_campo[n], caixa=caixa,
-        n_numeros=dict(Counter(s.campo for s in slots)))
+        n_numeros=dict(Counter(s.campo for s in slots)), direita=direita is None)
+    recortada = direita is not None and inteira[2] - inteira[0] + inteira[3] - inteira[1] - info.largura - info.altura > 1.0
     if n == 1:      # uma so rifa: o programa enche a folha com copias, por isso precisa de saber o tamanho dela
-        info.celula, info.celula_origem = _celula_da_rifa(pagina, caixa, Path(caminho))
+        info.celula, info.celula_origem = _celula_da_rifa(pagina, caixa, origem)
+        if recortada and info.celula_origem != "trim":                 # quem recortou a pagina ja disse qual e a rifa
+            info.celula, info.celula_origem = Ret(0.0, 0.0, info.largura, info.altura), "trim"
     return info
 
 
-def _celula_da_rifa(pagina, caixa: tuple, caminho: Path) -> tuple:
+def _celula_da_rifa(pagina, caixa: tuple, origem) -> tuple:
     """Zona da pagina que e a rifa (retangulo, y para baixo) e de onde veio:
     TrimBox do PDF (se for menor que a pagina) > tinta desenhada (se ocupar bem menos que a pagina) > pagina."""
     x0, y0, x1, y1 = caixa
@@ -260,7 +319,7 @@ def _celula_da_rifa(pagina, caixa: tuple, caminho: Path) -> tuple:
     except Exception:
         pass
     try:
-        doc = _abrir_pdfium(caminho)
+        doc = _abrir_pdfium(origem)
         try:
             pg = doc[0]
             pw, ph = pg.get_size()
@@ -286,6 +345,8 @@ def _celula_da_rifa(pagina, caixa: tuple, caminho: Path) -> tuple:
 def criar_fundo(caminho: Path, info: InfoTemplate) -> bytes:
     """PDF de 1 pagina com o template SEM os numeros de exemplo (so os numeros; o resto fica igual)."""
     rd = _abrir_leitor(caminho)
+    if not info.direita:
+        rd = _abrir_leitor(_pagina_direita(rd))
     w = PdfWriter()
     w.add_page(rd.pages[0])
     cp = w.pages[0]
@@ -581,7 +642,7 @@ class GlifosImagem:
         return t(self._desc[0], **self._desc[1])
 
     # -- calibracao: faz o "0001" desenhado coincidir com o "0001" do template
-    def calibrar(self, info: InfoTemplate, template: Path, fundo: bytes, log: Log) -> None:
+    def calibrar(self, info: InfoTemplate, template: Path | bytes, fundo: bytes, log: Log) -> None:
         d1, d2 = _abrir_pdfium(template), _abrir_pdfium(fundo)
         try:
             medidas, v1_ = [], {}
@@ -980,7 +1041,7 @@ def preparar(template: Path, algarismos: Path | None, log: Log = _sem_log) -> Pr
 
     fundo = criar_fundo(template, info)
     if not esc.vetorial:    # imagem: calibrar contra o template (precisa do original e do "sem numeros")
-        esc.calibrar(info, Path(template), fundo, log)
+        esc.calibrar(info, Path(template) if info.direita else _pagina_direita(_abrir_leitor(template)), fundo, log)
     return Preparado(info, {n: esc for n in info.fontes}, fundo, Path(template))
 
 
