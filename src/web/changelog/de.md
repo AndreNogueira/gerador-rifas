@@ -54,6 +54,7 @@
 - **Ausgabeliste für die Losblöcke:** Geben Sie an, wie viele Lose ein Block hat, und laden Sie ein PDF mit einer Zeile pro Block und Platz für Verkäufer, Datum, verkauft, zurück und Kürzel herunter.
 - **Nur unter den verkauften Losen ziehen:** Öffnen Sie in der [Ziehung](/sorteio) die Losliste oder fügen Sie die Nummern ein, und nur diese nehmen teil. Die Namen verlassen Ihr Gerät nicht, und wer den Link bekommt, kann prüfen, welche Liste verwendet wurde.
 - **Ziehung im Vollbild:** zum Projizieren auf dem Fest. Bei der [Ziehung](/sorteio) erscheinen Titel, kurzer Countdown und die Gewinnernummer riesig, ein Preis nach dem anderen.
+- **Bild der Ziehung:** Erstellen Sie bei der [Ziehung](/sorteio) ein quadratisches oder hochformatiges Bild des Ergebnisses für soziale Netzwerke. Ihre Ziehungen stehen in einer Liste nur auf diesem Gerät.
 
 ### Verbessert
 - **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.

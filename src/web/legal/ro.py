@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Momentan nu există un contact public.",
     "contacto_pagina_com": "Pentru întrebări, erori sau sugestii, scrieți la {email}. Reprezentați o asociație, o primărie sau o tipografie? Scrieți-ne și dumneavoastră.",
     "contacto_pagina_sem": "Momentan nu există un contact public. Puteți lăsa un comentariu pe site; comentariile sunt publice, așa că nu scrieți acolo date de contact.",
-    "atualizado": "25 decembrie 2026",
+    "atualizado": "26 decembrie 2026",
 }
 
 AVISO = ("Versiune provizorie, de revizuit cu sprijin juridic. Dacă ceva de aici diferă de ceea ce face serviciul, cereți-ne să corectăm. "
@@ -55,6 +55,7 @@ TEXTOS = {
              "paragrafos": ["Păstrăm în browserul dvs. (stocare locală) preferințele: limba, tema vizuală, modul luminos sau întunecat și ultimele valori ale formularului. "
                             "Ca să nu repetați munca de la un an la altul, și fișierul cu cifre poate rămâne în browserul dvs. (niciodată pe serverul nostru); „Șterge tot” îl elimină. "
                             "Nu folosim cookie-uri publicitare sau de urmărire.",
+                            "Tragerile pe care le faceți pe pagina de tragere (data, titlul, numerele trase și linkul) rămân într-o listă în browser, doar pe acest dispozitiv și fără numele cumpărătorilor; le puteți șterge una câte una sau pe toate chiar în pagină.",
                             "Clipurile de pe blog sunt pe YouTube, al Google. Playerul se deschide abia după ce faceți clic pe clip; din acel moment, YouTube primește adresa dumneavoastră IP și aplică propriile reguli de confidențialitate."]},
             {"titulo": '„Salvările mele”',
              "paragrafos": ['Butonul „Salvează pentru data viitoare” salvează șablonul, cifrele și opțiunile, sub numele ales, doar în browserul dvs.; nu ajung niciodată pe serverul nostru și le puteți șterge oricând în aceeași fereastră.',

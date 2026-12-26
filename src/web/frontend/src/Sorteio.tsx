@@ -23,7 +23,9 @@ import { Back } from "./paginas";
 import { textoDoErro } from "./rede";
 import { Ligacao } from "./rota";
 import { SeletorDesenho } from "./SeletorDesenho";
+import { SorteioImagem } from "./SorteioImagem";
 import { SorteioPalco } from "./SorteioPalco";
+import { SorteiosFeitos } from "./SorteiosFeitos";
 import { SorteioTexto } from "./SorteioTexto";
 import {
   type Intervalo,
@@ -104,6 +106,7 @@ interface Sorteado {
   pesquisa: string;
   fragmento: string;
   vez: number; // muda a cada sorteio, para o mesmo resultado voltar a ser anunciado
+  aqui: boolean; // sorteado a pedido neste aparelho, e não ao abrir uma ligação (#511)
 }
 
 /**
@@ -213,7 +216,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
   const aVista = doPalco === "oculto" ? null : resultado;
 
   /** Mostra os números e guarda com eles a ligação que os repete: mexer depois nos campos já não a muda. */
-  const mostrar = (numeros: number[], pesquisa: string) => {
+  const mostrar = (numeros: number[], pesquisa: string, aqui: boolean) => {
     vez.current += 1;
     const { origin, pathname } = window.location;
     const daLista = apurada && prova && { ...prova, numeros: apurada.numeros };
@@ -226,6 +229,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
       pesquisa,
       fragmento,
       vez: vez.current,
+      aqui,
     });
     setNumeroEscolhido(numeros[0] ?? null);
     window.history.replaceState(null, "", pathname + pesquisa + fragmento);
@@ -255,7 +259,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
     setErroCartao("");
   };
 
-  const executar = (campos: Campos) => {
+  const executar = (campos: Campos, aqui = true) => {
     limpar();
     const excluir = lerExcluir(campos.x);
     if (excluir === null) return setErro(t("err_saltar"));
@@ -272,10 +276,10 @@ export function Sorteio({ qr }: { qr: boolean }) {
           quantos: MAX_QUANTOS,
         }),
       );
-    return mostrar(r, pesquisaDoSorteio(de, ate, excluir, [campos.s], n, prova));
+    return mostrar(r, pesquisaDoSorteio(de, ate, excluir, [campos.s], n, prova), aqui);
   };
 
-  const executarPremios = (de: string, ate: string, x: string, sementes: string[]) => {
+  const executarPremios = (de: string, ate: string, x: string, sementes: string[], aqui = true) => {
     limpar();
     const excluir = lerExcluir(x);
     if (excluir === null) return setErro(t("err_saltar"));
@@ -296,7 +300,8 @@ export function Sorteio({ qr }: { qr: boolean }) {
           quantos: MAX_QUANTOS,
         }),
       );
-    return mostrar(r, pesquisaDoSorteio(numeroDe(de), numeroDe(ate), excluir, codigos, undefined, prova));
+    const pesquisa = pesquisaDoSorteio(numeroDe(de), numeroDe(ate), excluir, codigos, undefined, prova);
+    return mostrar(r, pesquisa, aqui);
   };
 
   const codigos = modoPremios ? premios.map((p) => p.semente) : [c.s];
@@ -321,8 +326,9 @@ export function Sorteio({ qr }: { qr: boolean }) {
   useEffect(() => {
     const i = inicial.current;
     if (i.pedida) return; // falta o ficheiro
-    if (i.premios) executarPremios(i.de ?? c.de, i.ate ?? c.ate, i.x ?? "", i.premios);
-    else if (i.de && i.ate && i.n && i.s) executar({ de: i.de, ate: i.ate, n: i.n, s: i.s, x: i.x ?? "" });
+    if (i.premios) executarPremios(i.de ?? c.de, i.ate ?? c.ate, i.x ?? "", i.premios, false);
+    else if (i.de && i.ate && i.n && i.s)
+      executar({ de: i.de, ate: i.ate, n: i.n, s: i.s, x: i.x ?? "" }, false);
   }, []);
 
   // o ficheiro que faltava: só com a impressão digital da ligação é que se mostra o resultado
@@ -337,8 +343,9 @@ export function Sorteio({ qr }: { qr: boolean }) {
         c.ate,
         c.x,
         premios.map((p) => p.semente),
+        false,
       );
-    else executar(c);
+    else executar(c, false);
   }, [certa]);
 
   // colar outra ligação que só muda depois do «#» não recarrega a página: ficava o sorteio anterior no ecrã
@@ -826,9 +833,33 @@ export function Sorteio({ qr }: { qr: boolean }) {
                   {t("web_cartao_descarregar")}
                 </button>
               </div>
+              {ligacao && (
+                <SorteioImagem
+                  key={aVista.vez}
+                  numeros={aVista.numeros}
+                  titulo={(titulo ?? evento).trim()}
+                  premio={premio}
+                  numeroPremiado={numeroEscolhido}
+                  lista={aVista.lista}
+                  ligacao={ligacao}
+                  relativa={aVista.pesquisa + aVista.fragmento}
+                />
+              )}
             </>
           )}
         </div>
+        <SorteiosFeitos
+          atual={
+            aVista?.aqui
+              ? {
+                  vez: aVista.vez,
+                  ligacao: aVista.pesquisa + aVista.fragmento,
+                  numeros: aVista.numeros,
+                  titulo: (titulo ?? evento).trim(),
+                }
+              : null
+          }
+        />
         <p className="suave">
           {t("web_sorteio_como")}{" "}
           <Ligacao para="/sorteio-de-rifa-verificavel" data-testid="sorteio-guia">

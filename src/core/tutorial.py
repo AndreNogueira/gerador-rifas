@@ -117,6 +117,10 @@ FUNCIONALIDADES = (
     # #501: o sorteio em ecra inteiro, para projetar na festa, so no site por agora (docs/PENDENTE.md: a paridade na app Windows esta por decidir e
     # aqui nao ha ecra para a provar). O topico `tut_f_palco_*` ja esta nas 22 linguas, mas so entra aqui com os videos gravados E publicados, como a
     # cartela. Ao gravar: Funcionalidade("palco", ("web",), "web_sorteio") e a cena de docs/PENDENTE.md em e2e/videos.spec.ts.
+    # #511: a imagem do resultado e a lista dos sorteios feitos neste aparelho, so no site. Na app Windows nao existem: o sorteio de la nao produz
+    # ligacao (a lista serve para a reabrir e a imagem leva o endereco onde se confirma), e a imagem e desenhada pelo browser para partilhar dali.
+    # O site da os mesmos numeros com os mesmos dados. O topico `tut_f_sorteio_imagem_*` ja esta nas 22 linguas, mas so entra aqui com os videos
+    # gravados E publicados, como a cartela. Ao gravar: Funcionalidade("sorteio_imagem", ("web",), "web_sorteio") e a cena de docs/PENDENTE.md.
     # docs/PLANO_GUARDADOS.md: guardar e repor o template, os algarismos e as opcoes com nome, sem contas (core/guardados.py).
     # #266: a janela ja existe na app Windows (`app/extras.py::Guardados`), mas a plataforma "windows" so entra aqui com os videos
     # windows_guardados_pt.mp4 e windows_guardados_en.mp4. Ao grava-los: Funcionalidade("guardados", PLATAFORMAS, "web_guardados_titulo",

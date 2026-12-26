@@ -436,6 +436,61 @@ dialog.palco {
   .sorteados > button {
     justify-self: start;
   }
+  // a imagem do resultado e os sorteios feitos neste aparelho (#511)
+  .imagem-sorteio,
+  .sorteios-feitos {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+
+    h3 {
+      margin: 0;
+    }
+  }
+  .imagem-sorteio {
+    fieldset {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 20px;
+      min-width: 0;
+      margin: 0;
+      padding: 0;
+      border: 0;
+    }
+    img {
+      width: min(100%, 20rem);
+      height: auto;
+      border: var(--borda) solid var(--linha);
+      border-radius: var(--raio-c);
+    }
+  }
+  .sorteios-feitos {
+    ul {
+      display: grid;
+      gap: 8px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      display: grid;
+      gap: 4px;
+      padding: 12px 16px;
+      border: var(--borda) solid var(--linha);
+      border-radius: var(--raio-c);
+      overflow-wrap: anywhere;
+    }
+    .numeros {
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+    }
+    a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 2.75rem;
+      font-weight: 600;
+    }
+  }
   // a lista de vendidos (#500): abrir ou colar, escolher a coluna e as linhas, e ver o que entra antes de sortear
   .lista-sorteio {
     display: grid;

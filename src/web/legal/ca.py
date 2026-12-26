@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "De moment no hi ha cap contacte públic.",
     "contacto_pagina_com": "Per a dubtes, errors o suggeriments, escriviu a {email}. Representeu una associació, un ajuntament o una impremta? Escriviu-nos també.",
     "contacto_pagina_sem": "De moment no hi ha cap contacte públic. Podeu deixar un comentari al lloc; els comentaris són públics, o sigui que no hi escriviu dades de contacte.",
-    "atualizado": "25 de desembre de 2026",
+    "atualizado": "26 de desembre de 2026",
 }
 
 AVISO = ("Versió provisional, pendent de revisar amb suport jurídic. Si alguna cosa d'aquí difereix del que fa el servei, demaneu-nos que ho corregim. "
@@ -57,6 +57,7 @@ TEXTOS = {
              "paragrafos": ["Desem les vostres preferències al navegador (emmagatzematge local): la llengua, el tema visual, el mode clar o fosc i els últims valors del formulari. Perquè no "
                             "hàgiu de repetir la feina d'un any a l'altre, el fitxer de xifres també es pot conservar al navegador (mai al nostre servidor); «Neteja-ho tot» l'esborra. "
                             "No fem servir galetes de publicitat ni de seguiment.",
+                            "Els sortejos que feu a la pàgina del sorteig (data, títol, números sortejats i enllaç) queden en una llista al vostre navegador, només en aquest dispositiu i sense noms de compradors; podeu esborrar-los un per un o tots a la mateixa pàgina.",
                             "Els vídeos del blog són a YouTube, de Google. El reproductor només s’obre quan fa clic al vídeo; a partir d’aleshores, YouTube rep la seva adreça IP i aplica les seves pròpies normes de privadesa."]},
             {"titulo": '«Els meus desats»',
              "paragrafos": ['«Desa per a la pròxima vegada» desa la plantilla, els dígits i les opcions, amb el nom que trieu, només al vostre propi navegador; mai arriben al nostre servidor, i podeu esborrar-los en qualsevol moment a la mateixa finestra.',

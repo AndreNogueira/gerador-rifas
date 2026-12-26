@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Na razie nie ma publicznego kontaktu.",
     "contacto_pagina_com": "W razie pytań, błędów lub sugestii napisz na {email}. Reprezentujesz stowarzyszenie, urząd gminy lub drukarnię? Napisz do nas również.",
     "contacto_pagina_sem": "Na razie nie ma publicznego kontaktu. Możesz zostawić komentarz na stronie; komentarze są publiczne, więc nie wpisuj tam danych kontaktowych.",
-    "atualizado": "25 grudnia 2026",
+    "atualizado": "26 grudnia 2026",
 }
 
 AVISO = ("Wersja tymczasowa, do sprawdzenia z pomocą prawną. Jeśli coś tutaj różni się od tego, co robi serwis, poproś nas o poprawkę. "
@@ -55,6 +55,7 @@ TEXTOS = {
              "paragrafos": ["W Twojej przeglądarce (pamięć lokalna) zapisujemy Twoje preferencje: język, motyw, tryb jasny lub ciemny i ostatnie wartości formularza. "
                             "Aby nie powtarzać pracy z roku na rok, plik z cyframi może też zostać w Twojej przeglądarce (nigdy na naszym serwerze); „Wyczyść wszystko” go usuwa. "
                             "Nie używamy plików cookie reklamowych ani śledzących.",
+                            "Losowania wykonane na stronie losowania (data, tytuł, wylosowane numery i link) są zapisywane na liście w przeglądarce, tylko na tym urządzeniu i bez imion kupujących; na tej stronie można usunąć każde z nich lub wszystkie.",
                             "Filmy na blogu są na YouTube, należącym do Google. Odtwarzacz otwiera się dopiero po kliknięciu w film; od tego momentu YouTube otrzymuje Twój adres IP i stosuje własne zasady prywatności."]},
             {"titulo": '„Moje zapisane”',
              "paragrafos": ['Przycisk „Zapisz na następny raz” zapisuje szablon, cyfry i opcje, pod wybraną nazwą, wyłącznie w pana/pani własnej przeglądarce; nigdy nie trafiają na nasz serwer i można je usunąć w dowolnej chwili w tym samym oknie.',

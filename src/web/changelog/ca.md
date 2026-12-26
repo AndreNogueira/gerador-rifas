@@ -54,6 +54,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Full de lliurament de talonaris:** indiqueu quantes butlletes porta cada talonari i baixeu un PDF amb una fila per talonari i lloc per al venedor, la data, les venudes, les tornades i la rúbrica.
 - **Sortejar només les butlletes venudes:** al [sorteig](/sorteio), obriu la llista de butlletes o enganxeu els números i només hi entren aquests. Els noms no surten del vostre dispositiu, i qui rep l'enllaç confirma quina llista hi va entrar.
 - **Sorteig a pantalla completa:** per projectar a la festa. Al [sorteig](/sorteio), el títol, un compte enrere curt i el número guanyador amb lletres enormes, un premi cada vegada.
+- **Imatge del sorteig:** al [sorteig](/sorteio), feu una imatge quadrada o vertical del resultat per a les xarxes socials. Els sortejos que feu queden en una llista només en aquest dispositiu.
 
 ### Millorat
 - **Tutorial i Ajuda unificats** en una sola secció.

@@ -54,6 +54,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Hoja de entrega de talonarios:** indique cuántos boletos lleva cada talonario y descargue un PDF con una fila por talonario y espacio para vendedor, fecha, vendidos, devueltos y firma.
 - **Sortear solo los boletos vendidos:** en el [sorteo](/sorteio), abra la lista de boletos o pegue los números y solo entran esos. Los nombres no salen de su dispositivo, y quien recibe el enlace confirma qué lista entró.
 - **Sorteo a pantalla completa:** para proyectar en la fiesta. En el [sorteo](/sorteio), el título, una cuenta atrás corta y el número ganador en letras enormes, un premio cada vez.
+- **Imagen del sorteo:** en el [sorteo](/sorteio), haga una imagen cuadrada o vertical del resultado para las redes sociales. Los sorteos que haga quedan en una lista solo en este dispositivo.
 
 ### Mejorado
 - **Tutorial y Ayuda unificados** en una sola sección.

@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Saat ini belum ada kontak publik.",
     "contacto_pagina_com": "Untuk pertanyaan, kesalahan atau saran, tulis ke {email}. Anda mewakili perkumpulan, pemerintah daerah, atau percetakan? Silakan tulis kepada kami juga.",
     "contacto_pagina_sem": "Saat ini belum ada kontak publik. Anda bisa meninggalkan komentar di situs; komentar bersifat publik, jadi jangan menulis data kontak di sana.",
-    "atualizado": "25 Desember 2026",
+    "atualizado": "26 Desember 2026",
 }
 
 AVISO = ("Versi sementara, yang masih perlu ditinjau dengan dukungan hukum. Jika ada yang di sini berbeda dari yang dilakukan layanan, mohon beri tahu kami agar kami perbaiki. "
@@ -57,6 +57,7 @@ TEXTOS = {
              "paragrafos": ["Kami menyimpan preferensi Anda di browser (penyimpanan lokal): bahasa, tema visual, mode terang atau gelap, dan nilai formulir terakhir. Agar Anda tidak "
                             "mengulang pekerjaan dari tahun ke tahun, berkas angka juga dapat disimpan di browser Anda (tidak pernah di server kami); “Bersihkan semua” menghapusnya. "
                             "Kami tidak memakai cookie iklan atau pelacakan.",
+                            "Undian yang Anda buat di halaman undian (tanggal, judul, nomor yang diundi, dan tautan) disimpan dalam daftar di browser Anda, hanya di perangkat ini dan tanpa nama pembeli; Anda dapat menghapus satu per satu atau semuanya di halaman tersebut.",
                             "Video blog ada di YouTube, milik Google. Pemutar video hanya terbuka saat Anda mengkliknya; sejak itu, YouTube menerima alamat IP Anda dan berlaku aturan privasinya sendiri."]},
             {"titulo": '“Simpanan saya”',
              "paragrafos": ['Tombol “Simpan untuk lain kali” menyimpan template, angka, dan opsi, dengan nama pilihan Anda, hanya di browser Anda sendiri; tidak pernah sampai ke server kami, dan Anda dapat menghapusnya kapan saja di jendela yang sama.',

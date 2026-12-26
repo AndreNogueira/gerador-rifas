@@ -54,6 +54,7 @@
 - **Utlämningsblad för häften:** ange hur många lotter varje häfte har och ladda ner en PDF med en rad per häfte och plats för säljare, datum, sålda, återlämnade och signatur.
 - **Dra bara bland sålda lotter:** öppna lottlistan eller klistra in numren i [dragningen](/sorteio), så är bara de med. Namnen lämnar inte din enhet, och den som får länken kan kontrollera vilken lista som användes.
 - **Dragning i helskärm:** att visa på festen. I [dragningen](/sorteio) visas titeln, en kort nedräkning och vinstnumret jättestort, ett pris i taget.
+- **Bild av dragningen:** gör i [dragningen](/sorteio) en kvadratisk eller stående bild av resultatet för sociala medier. Dina dragningar sparas i en lista bara på den här enheten.
 
 ### Förbättrat
 - **Handledning och Hjälp slogs samman** till ett enda avsnitt.

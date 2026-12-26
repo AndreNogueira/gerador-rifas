@@ -54,6 +54,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Výdejní list bloků:** zadejte, kolik losů má každý blok, a stáhněte PDF s řádkem na každý blok a místem pro prodejce, datum, prodané, vrácené a parafu.
 - **Losovat jen z prodaných losů:** v [losování](/sorteio) otevřete seznam losů nebo vložte čísla a losují se jen ta. Jména neopustí vaše zařízení a kdo dostane odkaz, ověří si, který seznam se použil.
 - **Losování na celé obrazovce:** k promítání na slavnosti. V [losování](/sorteio) se ukáže název, krátký odpočet a výherní číslo obřím písmem, jedna cena po druhé.
+- **Obrázek losování:** v [losování](/sorteio) vytvořte čtvercový obrázek nebo obrázek výsledku na výšku pro sociální sítě. Provedená losování zůstávají v seznamu jen v tomto zařízení.
 
 ### Vylepšeno
 - **Tutoriál a Nápověda sloučeny** do jedné sekce.

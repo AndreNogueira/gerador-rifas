@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Al momento non c'è un contatto pubblico.",
     "contacto_pagina_com": "Per dubbi, errori o suggerimenti scriva a {email}. Rappresenta un'associazione, un comune o una tipografia? Scriva anche a noi.",
     "contacto_pagina_sem": "Al momento non c'è un contatto pubblico. Può lasciare un commento sul sito; i commenti sono pubblici, quindi non vi scriva i suoi recapiti.",
-    "atualizado": "25 dicembre 2026",
+    "atualizado": "26 dicembre 2026",
 }
 
 AVISO = ("Versione provvisoria, da rivedere con supporto legale. Se qualcosa qui differisce da ciò che fa il servizio, ci chieda di correggerlo. "
@@ -55,6 +55,7 @@ TEXTOS = {
              "paragrafos": ["Conserviamo nel suo browser (archiviazione locale) le sue preferenze: la lingua, il tema visivo, la modalità chiara o scura e gli ultimi valori del modulo. "
                             "Per non ripetere il lavoro da un anno all'altro, anche il file delle cifre può restare nel suo browser (mai sul nostro server); «Cancella tutto» lo elimina. "
                             "Non usiamo cookie pubblicitari né di tracciamento.",
+                            "Le estrazioni che fa nella pagina dell’estrazione (data, titolo, numeri estratti e link) restano in un elenco nel suo browser, solo su questo dispositivo e senza nomi degli acquirenti; può eliminarle una per una o tutte nella pagina stessa.",
                             "I video del blog sono su YouTube, di Google. Il lettore video si apre solo quando fa clic sul video; da quel momento YouTube riceve il suo indirizzo IP e applica le proprie regole sulla privacy."]},
             {"titulo": '«I miei salvataggi»',
              "paragrafos": ['Il pulsante «Salva per la prossima volta» salva il modello, le cifre e le opzioni, con il nome scelto, solo nel suo proprio browser; non arrivano mai al nostro server e può eliminarli in qualsiasi momento nella stessa finestra.',
