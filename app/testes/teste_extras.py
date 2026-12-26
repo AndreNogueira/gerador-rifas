@@ -70,6 +70,15 @@ ok(linhas[0] == "Série;Número;Nome;Contacto;Pago" and linhas[1:4] == ["A;A-001
 destino2 = SAIDA / "controlo.pdf"
 filedialog.asksaveasfilename = lambda **k: str(destino2)
 ok(a._exportar_folha() == destino2 and destino2.read_bytes().startswith(b"%PDF"), "folha de controlo em PDF")
+destino3 = SAIDA / "entrega.pdf"
+filedialog.asksaveasfilename = lambda **k: str(destino3)
+a._abrir_extra("entrega", extras.FolhaDeEntrega)
+pump(0.5)
+ok(a.w_extras["entrega"].v_por_bloco.get() == "10", "a janela da folha de entrega começa em 10 bilhetes por bloco")
+ok(a._exportar_entrega("2") == destino3 and destino3.read_bytes().startswith(b"%PDF"), "folha de entrega em PDF")
+mensagens.clear()
+ok(a._exportar_entrega("0") is None and mensagens, "bilhetes por bloco inválidos avisam e não escrevem")
+a.w_extras["entrega"].destroy()
 a.v_fim.set("1")
 a.v_inicio.set("5")
 mensagens.clear()

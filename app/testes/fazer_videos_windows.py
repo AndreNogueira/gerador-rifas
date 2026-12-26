@@ -422,6 +422,23 @@ def cena_cartela(a, g, T):
     j.destroy()
 
 
+def cena_entrega(a, g, T):
+    """#499. Falta gravar em Windows com ecrã: só entra em CENAS com o vídeo e com "windows" em `core/tutorial.py`, como a da cartela."""
+    g.segundos(1.8, T("Folha de entrega aos vendedores", "Handout sheet for sellers"))
+    a.v_fim.set("120")
+    a.e_nome.delete(0, "end")
+    a.e_nome.insert(0, T("Rifa de Natal", "Christmas raffle"))
+    a.v_nome.set(a.e_nome.get())
+    g.segundos(1.2, T("Menu «Extras» → «Folha de entrega (PDF)…»", "Menu “Extras” → “Handout sheet (PDF)…”"))
+    j = abrir(a, "entrega", extras.FolhaDeEntrega, "+300+90")
+    g.segundos(2.4, T("Diga quantos bilhetes leva cada bloco", "Enter how many tickets each book holds"))
+    pasta = Path(tempfile.mkdtemp(prefix="rifas-video-"))
+    filedialog.asksaveasfilename = lambda **k: str(pasta / k["initialfile"])
+    a._exportar_entrega(j.v_por_bloco.get())
+    g.segundos(3.4, T("Uma linha por bloco, para o vendedor assinar", "One row per book, for the seller to sign"))
+    j.destroy()
+
+
 def cena_guardados(a, g, T):
     """#266. Falta gravar em Windows com ecrã: só entra em CENAS (com UMA_RIFA) com o vídeo e com "windows" em `core/tutorial.py`, como a da cartela."""
     a.pasta_dados = Path(tempfile.mkdtemp(prefix="rifas-video-"))          # nunca os guardados de quem grava

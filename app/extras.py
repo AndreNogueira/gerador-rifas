@@ -2385,6 +2385,19 @@ class Cartela(Janela):
         super().destroy()
 
 
+# ------------------------------------------------------------------ folha de entrega dos blocos (#499)
+class FolhaDeEntrega(Janela):
+    """Pergunta quantos bilhetes leva cada bloco e guarda o PDF (`core.controlo.exportar_entrega`) do pedido que está na janela principal."""
+
+    def __init__(self, app):
+        super().__init__(app, t("web_entrega_titulo"), 420, 220)
+        self.v_por_bloco = tk.StringVar(value=str(core.controlo.POR_BLOCO))
+        c = self.cartao(t("web_entrega_por_bloco"))
+        app._entrada(c, self.v_por_bloco).pack(fill="x", padx=16, pady=(0, 10))
+        app._botao(c, t("web_folha_entrega") + "…", lambda: app._exportar_entrega(self.v_por_bloco.get()), True, icone="gerar",
+                   height=40).pack(fill="x", padx=16, pady=(0, 14))
+
+
 # ------------------------------------------------------------------ cartaz da festa (bloco B10)
 class Cartaz(Janela):
     """O cartaz da festa na app Windows: a mesma lógica do site (`core.cartaz`) numa janela — título, subtítulo, data/hora, local, um programa
