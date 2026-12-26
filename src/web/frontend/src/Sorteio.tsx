@@ -1,9 +1,23 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { api } from "./api";
 import { guardarBlob } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { DESENHOS } from "./Galeria";
 import { localeDe, useI18n } from "./i18n";
+import {
+  apurar,
+  canonica,
+  fragmentoDaLista,
+  impressao,
+  type Leitura,
+  lerFragmento,
+  lerLista,
+  lerProva,
+  ligacaoTemLista,
+  type ProvaDaLista,
+  provaEmTexto,
+} from "./listaSorteio";
+import { DescarregarNumeros, type ListaAberta, ListaSorteio, Prova, SEM_LISTA } from "./PainelLista";
 import { Partilhar } from "./Partilhar";
 import { Back } from "./paginas";
 import { textoDoErro } from "./rede";
@@ -49,16 +63,52 @@ function lerPesquisa(pesquisa: string): Partial<Campos> & { premios?: string[] }
   return saida;
 }
 
-/** O sorteio que está no ecrã: os números e a pesquisa do endereço (`?de=…`) que os repete, feita com os valores que os deram. */
+interface Inicial extends Partial<Campos> {
+  premios?: string[];
+  /** #500: só entraram estes números, que vieram na ligação */
+  lista?: number[];
+  /** a lista não coube na ligação: falta o ficheiro com esta impressão digital */
+  pedida?: ProvaDaLista;
+  /** a ligação está cortada ou foi mexida: não se usa nada dela */
+  estragada?: boolean;
+}
+
+/** O que a ligação traz. Se diz que houve uma lista, ou se confirma tudo ou não se usa nada: nunca se sorteia entre outros números em silêncio. */
+function lerEndereco(pesquisa: string, fragmento: string): Inicial {
+  const i = lerPesquisa(pesquisa);
+  if (!ligacaoTemLista(pesquisa, fragmento)) return i;
+  const prova = lerProva(new URLSearchParams(pesquisa).get("l"));
+  const excluir = lerExcluir(i.x ?? "");
+  if (!prova || !excluir || !i.de || !i.ate || !(i.premios || (i.n && i.s))) return { estragada: true };
+  const refeita = pesquisaDoSorteio(
+    Number(i.de),
+    Number(i.ate),
+    excluir,
+    i.premios ?? [i.s ?? ""],
+    i.premios ? undefined : Number(i.n),
+    prova,
+  );
+  const lista = lerFragmento(fragmento, refeita, prova);
+  if (lista === null) return { estragada: true };
+  return lista === "ficheiro" ? { ...i, pedida: prova } : { ...i, lista };
+}
+
+/**
+ * O sorteio que está no ecrã, tudo num sítio só: os números que saíram, a lista que entrou (#500; null = entraram todos os do intervalo) e a
+ * pesquisa e o fragmento do endereço (`?de=…#lista=…`) que o repetem, feitos com os valores que o deram.
+ */
 interface Sorteado {
   numeros: number[];
+  lista: (ProvaDaLista & { numeros: number[]; cabe: boolean }) | null;
   pesquisa: string;
+  fragmento: string;
   vez: number; // muda a cada sorteio, para o mesmo resultado voltar a ser anunciado
 }
 
 /**
  * A pesquisa do endereço que repete um sorteio, a partir dos valores já lidos e não do que está escrito nos campos («1e3» sai «1000»), para
  * `lerPesquisa` a aceitar sempre. Com `n` é uma só semente para todos os números; sem ele (B11.5) é um «p» por prémio, pela ordem.
+ * A prova da lista (#500) vai à frente: uma ligação cortada continua a dizer que houve uma lista.
  */
 export function pesquisaDoSorteio(
   de: number,
@@ -66,8 +116,11 @@ export function pesquisaDoSorteio(
   excluir: Intervalo[],
   sementes: string[],
   n?: number,
+  prova?: ProvaDaLista | null,
 ): string {
-  const p = new URLSearchParams({ de: String(de), ate: String(ate) });
+  const p = new URLSearchParams(prova ? { l: provaEmTexto(prova) } : {});
+  p.set("de", String(de));
+  p.set("ate", String(ate));
   if (n !== undefined) {
     p.set("n", String(n));
     p.set("s", (sementes[0] ?? "").trim());
@@ -79,6 +132,15 @@ export function pesquisaDoSorteio(
 /** O número de um campo; vazio não é 0 (`Number("")` é 0): é inválido, para o aviso aparecer. */
 const numeroDe = (v: string) => (v.trim() ? Number(v) : Number.NaN);
 
+/** `lerLista`, com null em vez do erro. */
+function lerOuNada(l: ListaAberta, cabecalho: string): Leitura | null {
+  try {
+    return lerLista(l.texto, cabecalho, l.coluna, l.linhas);
+  } catch {
+    return null;
+  }
+}
+
 /**
  * Sorteio verificável (M7): o resultado só depende dos números, de quantos se sorteiam, dos números saltados e do código público (a «semente» do algoritmo);
  * qualquer pessoa repete o sorteio com a ligação. O sorteio em si faz-se todo no browser, sem nada ir ao servidor; só o cartão do
@@ -87,7 +149,8 @@ const numeroDe = (v: string) => (v.trim() ? Number(v) : Number.NaN);
 export function Sorteio({ qr }: { qr: boolean }) {
   const { t, lingua } = useI18n();
   const { aviso } = useDialogos();
-  const inicial = useRef(lerPesquisa(window.location.search));
+  const inicial = useRef<Inicial>(null as unknown as Inicial);
+  inicial.current ??= lerEndereco(window.location.search, window.location.hash);
   const [c, setC] = useState<Campos>({
     de: inicial.current.de ?? "1",
     ate: inicial.current.ate ?? "100",
@@ -97,7 +160,29 @@ export function Sorteio({ qr }: { qr: boolean }) {
   });
   const [resultado, setResultado] = useState<Sorteado | null>(null);
   const vez = useRef(0);
-  const [erro, setErro] = useState("");
+  const [erro, setErro] = useState(() => (inicial.current.estragada ? t("web_sorteio_lista_ligacao") : ""));
+
+  // #500: só entram os números de uma lista, lida aqui no browser. Do texto (que pode ter nomes) só saem daqui os números.
+  const [usaLista, setUsaLista] = useState(Boolean(inicial.current.lista || inicial.current.pedida));
+  const [lista, setLista] = useState<ListaAberta>(() => ({
+    ...SEM_LISTA,
+    texto: canonica(inicial.current.lista ?? []),
+  }));
+  const [pedida, setPedida] = useState<ProvaDaLista | null>(inicial.current.pedida ?? null);
+  const cabecalho = t("web_csv_cabecalho");
+  const leitura = useMemo(() => lerOuNada(lista, cabecalho), [lista, cabecalho]);
+  const apurada = useMemo(() => {
+    const [de, ate] = [numeroDe(c.de), numeroDe(c.ate)];
+    if (!usaLista || !leitura || !Number.isInteger(de) || !Number.isInteger(ate)) return null;
+    return apurar(leitura, de, ate, lerExcluir(c.x) ?? []);
+  }, [usaLista, leitura, c.de, c.ate, c.x]);
+  const prova = useMemo<ProvaDaLista | null>(
+    () =>
+      apurada?.numeros.length
+        ? { quantos: apurada.numeros.length, impressao: impressao(apurada.numeros) }
+        : null,
+    [apurada],
+  );
 
   // B11.5: varios premios independentes (1.o, 2.o, 3.o premio...), cada um com a sua propria semente, em vez de
   // todos saidos de uma so semente; sobre o mesmo lote (de/ate/x). Partilha o resto da pagina com o modo normal
@@ -120,9 +205,35 @@ export function Sorteio({ qr }: { qr: boolean }) {
   /** Mostra os números e guarda com eles a ligação que os repete: mexer depois nos campos já não a muda. */
   const mostrar = (numeros: number[], pesquisa: string) => {
     vez.current += 1;
-    setResultado({ numeros, pesquisa, vez: vez.current });
+    const { origin, pathname } = window.location;
+    const daLista = apurada && prova && { ...prova, numeros: apurada.numeros };
+    const { fragmento, cabe } = daLista
+      ? fragmentoDaLista(origin + pathname, pesquisa, daLista.numeros)
+      : { fragmento: "", cabe: true };
+    setResultado({
+      numeros,
+      lista: daLista && { ...daLista, cabe },
+      pesquisa,
+      fragmento,
+      vez: vez.current,
+    });
     setNumeroEscolhido(numeros[0] ?? null);
-    window.history.replaceState(null, "", window.location.pathname + pesquisa);
+    window.history.replaceState(null, "", pathname + pesquisa + fragmento);
+  };
+
+  /** Os números da lista para sortear `quantos`; undefined sem lista (entram todos), null se a lista não serve (e diz porquê). */
+  const numerosDaLista = (quantos: number): number[] | undefined | null => {
+    if (!usaLista) return undefined;
+    if (leitura && !apurada) return []; // o intervalo é que não serve: `sortear` recusa e o aviso é o dele
+    if (!prova) {
+      setErro(t("web_sorteio_lista_vazia"));
+      return null;
+    }
+    if (quantos > prova.quantos) {
+      setErro(t("web_sorteio_lista_poucos", { n: prova.quantos, quantos }));
+      return null;
+    }
+    return apurada?.numeros;
   };
 
   /** Os dados mudaram: o resultado (e o cartão do vencedor) já não lhes corresponde. O endereço fica: recarregar repõe o último sorteio. */
@@ -139,7 +250,9 @@ export function Sorteio({ qr }: { qr: boolean }) {
     if (!campos.s.trim() || campos.s.trim().length > MAX_SEMENTE)
       return setErro(t("web_sorteio_erro_semente", { max: MAX_SEMENTE }));
     const [de, ate, n] = [numeroDe(campos.de), numeroDe(campos.ate), numeroDe(campos.n)];
-    const r = sortear(de, ate, n, campos.s, excluir);
+    const daLista = numerosDaLista(n);
+    if (daLista === null) return;
+    const r = sortear(de, ate, n, campos.s, excluir, daLista);
     if (r === null)
       return setErro(
         t("web_sorteio_erro_numeros", {
@@ -147,17 +260,23 @@ export function Sorteio({ qr }: { qr: boolean }) {
           quantos: MAX_QUANTOS,
         }),
       );
-    mostrar(r, pesquisaDoSorteio(de, ate, excluir, [campos.s], n));
+    mostrar(r, pesquisaDoSorteio(de, ate, excluir, [campos.s], n, prova));
   };
 
   const executarPremios = (de: string, ate: string, x: string, sementes: string[]) => {
     limpar();
     const excluir = lerExcluir(x);
     if (excluir === null) return setErro(t("err_saltar"));
-    const lista = sementes.map((s) => s.trim());
-    if (lista.length < 1 || lista.length > MAX_PREMIOS || lista.some((s) => !s || s.length > MAX_SEMENTE))
+    const codigos = sementes.map((s) => s.trim());
+    if (
+      codigos.length < 1 ||
+      codigos.length > MAX_PREMIOS ||
+      codigos.some((s) => !s || s.length > MAX_SEMENTE)
+    )
       return setErro(t("web_sorteio_premio_vazio", { max: MAX_PREMIOS }));
-    const r = sortearPremios(numeroDe(de), numeroDe(ate), lista, excluir);
+    const daLista = numerosDaLista(codigos.length);
+    if (daLista === null) return;
+    const r = sortearPremios(numeroDe(de), numeroDe(ate), codigos, excluir, daLista);
     if (r === null)
       return setErro(
         t("web_sorteio_erro_numeros", {
@@ -165,15 +284,39 @@ export function Sorteio({ qr }: { qr: boolean }) {
           quantos: MAX_QUANTOS,
         }),
       );
-    mostrar(r, pesquisaDoSorteio(numeroDe(de), numeroDe(ate), excluir, lista));
+    mostrar(r, pesquisaDoSorteio(numeroDe(de), numeroDe(ate), excluir, codigos, undefined, prova));
   };
 
   // uma ligação partilhada com tudo preenchido repete logo o sorteio
   // biome-ignore lint/correctness/useExhaustiveDependencies: só ao abrir a página
   useEffect(() => {
     const i = inicial.current;
+    if (i.pedida) return; // falta o ficheiro
     if (i.premios) executarPremios(i.de ?? c.de, i.ate ?? c.ate, i.x ?? "", i.premios);
     else if (i.de && i.ate && i.n && i.s) executar({ de: i.de, ate: i.ate, n: i.n, s: i.s, x: i.x ?? "" });
+  }, []);
+
+  // o ficheiro que faltava: só com a impressão digital da ligação é que se mostra o resultado
+  const certa = pedida !== null && prova?.impressao === pedida.impressao;
+  // biome-ignore lint/correctness/useExhaustiveDependencies: uma só vez, quando a lista certa chega (os campos estão escondidos até lá)
+  useEffect(() => {
+    if (!certa) return;
+    setPedida(null);
+    if (modoPremios)
+      executarPremios(
+        c.de,
+        c.ate,
+        c.x,
+        premios.map((p) => p.semente),
+      );
+    else executar(c);
+  }, [certa]);
+
+  // colar outra ligação que só muda depois do «#» não recarrega a página: ficava o sorteio anterior no ecrã
+  useEffect(() => {
+    const mudou = () => ligacaoTemLista("", window.location.hash) && window.location.reload();
+    window.addEventListener("hashchange", mudou);
+    return () => window.removeEventListener("hashchange", mudou);
   }, []);
 
   const mudarPremios = (nova: (lista: typeof premios) => typeof premios) => {
@@ -191,6 +334,25 @@ export function Sorteio({ qr }: { qr: boolean }) {
   const mudarModo = (premios: boolean) => {
     limpar();
     setModoPremios(premios);
+  };
+
+  const mudarLista = (nova: ListaAberta) => {
+    limpar();
+    setLista(nova);
+  };
+  /** Desligada, a lista esquece-se: entram todos. */
+  const ligarLista = (ligada: boolean) => {
+    mudarLista(SEM_LISTA);
+    setUsaLista(ligada);
+  };
+  /** Deixar a ligação que pede um ficheiro: volta tudo ao princípio. */
+  const recomecar = () => {
+    ligarLista(false);
+    setPedida(null);
+    setModoPremios(false);
+    setPremios([{ id: proximoPremio.current++, semente: "" }]);
+    setC({ de: "1", ate: "100", n: "1", s: "", x: "" });
+    window.history.replaceState(null, "", window.location.pathname);
   };
 
   const mudar = (k: keyof Campos, v: string) => {
@@ -214,7 +376,8 @@ export function Sorteio({ qr }: { qr: boolean }) {
   };
 
   // só existe com um resultado no ecrã: antes disso não há o que copiar nem partilhar (o código do sorteio não se divulga cedo demais)
-  const ligacao = resultado && window.location.origin + window.location.pathname + resultado.pesquisa;
+  const ligacao =
+    resultado && window.location.origin + window.location.pathname + resultado.pesquisa + resultado.fragmento;
   const copiar = async () => {
     if (!ligacao) return;
     try {
@@ -273,141 +436,182 @@ export function Sorteio({ qr }: { qr: boolean }) {
     </button>
   );
 
+  const painelDaLista = (
+    <ListaSorteio lista={lista} aoMudar={mudarLista} leitura={leitura} apurada={apurada} prova={prova} />
+  );
+
   return (
     <div className="pagina">
       <section className="cartao sorteio">
         <h1>{t("web_sorteio_h1")}</h1>
         <p className="texto-longo">{t("web_sorteio_intro")}</p>
-        <div className="linha">
-          <label>
-            {t("de")}
-            <input
-              value={c.de}
-              onChange={(e) => mudar("de", e.target.value)}
-              inputMode="numeric"
-              data-testid="sorteio-de"
-            />
-          </label>
-          <label>
-            {t("ate")}
-            <input
-              value={c.ate}
-              onChange={(e) => mudar("ate", e.target.value)}
-              inputMode="numeric"
-              data-testid="sorteio-ate"
-            />
-          </label>
-          {!modoPremios && (
+        {pedida ? (
+          <>
+            <p data-testid="sorteio-lista-pedida">
+              {t("web_sorteio_lista_pedida", { n: pedida.quantos.toLocaleString(localeDe(lingua)) })}
+            </p>
+            <Prova prova={pedida} testid="sorteio-prova-pedida" />
+            {painelDaLista}
+            {prova && !certa && (
+              <p role="alert" className="cor-aviso" data-testid="sorteio-lista-outra">
+                {t("web_sorteio_lista_outra")}
+              </p>
+            )}
+            <div className="botoes">
+              <button
+                type="button"
+                className="secundario"
+                onClick={recomecar}
+                data-testid="sorteio-recomecar"
+              >
+                {t("limpar")}
+              </button>
+            </div>
+          </>
+        ) : (
+          <>
+            <div className="linha">
+              <label>
+                {t("de")}
+                <input
+                  value={c.de}
+                  onChange={(e) => mudar("de", e.target.value)}
+                  inputMode="numeric"
+                  data-testid="sorteio-de"
+                />
+              </label>
+              <label>
+                {t("ate")}
+                <input
+                  value={c.ate}
+                  onChange={(e) => mudar("ate", e.target.value)}
+                  inputMode="numeric"
+                  data-testid="sorteio-ate"
+                />
+              </label>
+              {!modoPremios && (
+                <label>
+                  {t("web_sorteio_quantos")}
+                  <input
+                    value={c.n}
+                    onChange={(e) => mudar("n", e.target.value)}
+                    inputMode="numeric"
+                    data-testid="sorteio-n"
+                  />
+                </label>
+              )}
+            </div>
             <label>
-              {t("web_sorteio_quantos")}
+              {t("web_saltar")}
               <input
-                value={c.n}
-                onChange={(e) => mudar("n", e.target.value)}
-                inputMode="numeric"
-                data-testid="sorteio-n"
+                value={c.x}
+                onChange={(e) => mudar("x", e.target.value)}
+                placeholder="13, 100-110"
+                data-testid="sorteio-x"
               />
             </label>
-          )}
-        </div>
-        <label>
-          {t("web_saltar")}
-          <input
-            value={c.x}
-            onChange={(e) => mudar("x", e.target.value)}
-            placeholder="13, 100-110"
-            data-testid="sorteio-x"
-          />
-        </label>
-        <label className="opcao">
-          <input
-            type="checkbox"
-            checked={modoPremios}
-            onChange={(e) => mudarModo(e.target.checked)}
-            data-testid="sorteio-modo-premios"
-          />
-          {t("web_sorteio_premios")}
-        </label>
-        <p className="suave dica" id="dica-semente">
-          {t("web_sorteio_semente_dica")}
-        </p>
-        {/* mesmo antes do botão: é o único que liga o browser a um serviço de fora (#382) */}
-        <p className="suave dica" id="dica-drand" data-testid="sorteio-drand-aviso">
-          {t("web_sorteio_drand_aviso")}
-        </p>
-        {modoPremios ? (
-          <div className="premios-independentes">
-            {premios.map(({ id, semente }, i) => (
-              <div className="linha" key={id}>
+            <label className="opcao">
+              <input
+                type="checkbox"
+                checked={usaLista}
+                onChange={(e) => ligarLista(e.target.checked)}
+                data-testid="sorteio-usa-lista"
+              />
+              {t("web_sorteio_lista")}
+            </label>
+            {usaLista && painelDaLista}
+            <label className="opcao">
+              <input
+                type="checkbox"
+                checked={modoPremios}
+                onChange={(e) => mudarModo(e.target.checked)}
+                data-testid="sorteio-modo-premios"
+              />
+              {t("web_sorteio_premios")}
+            </label>
+            <p className="suave dica" id="dica-semente">
+              {t("web_sorteio_semente_dica")}
+            </p>
+            {/* mesmo antes do botão: é o único que liga o browser a um serviço de fora (#382) */}
+            <p className="suave dica" id="dica-drand" data-testid="sorteio-drand-aviso">
+              {t("web_sorteio_drand_aviso")}
+            </p>
+            {modoPremios ? (
+              <div className="premios-independentes">
+                {premios.map(({ id, semente }, i) => (
+                  <div className="linha" key={id}>
+                    <label>
+                      {t("web_sorteio_premio_semente", { n: i + 1 })}
+                      <input
+                        value={semente}
+                        onChange={(e) => mudarSementePremio(id, e.target.value)}
+                        maxLength={MAX_SEMENTE}
+                        autoComplete="off"
+                        aria-describedby="dica-semente"
+                        data-testid={`sorteio-premio-${i}-semente`}
+                      />
+                    </label>
+                    {botaoDrand(semente, i, id)}
+                    {premios.length > 1 && (
+                      <button
+                        type="button"
+                        className="secundario"
+                        onClick={() => removerPremio(id)}
+                        data-testid={`sorteio-premio-${i}-remover`}
+                      >
+                        {t("web_calendario_remover")}
+                      </button>
+                    )}
+                  </div>
+                ))}
+                <div className="botoes">
+                  {premios.length < MAX_PREMIOS && (
+                    <button
+                      type="button"
+                      className="secundario"
+                      onClick={acrescentarPremio}
+                      data-testid="sorteio-premio-mais"
+                    >
+                      {t("web_sorteio_premio_mais")}
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() =>
+                      executarPremios(
+                        c.de,
+                        c.ate,
+                        c.x,
+                        premios.map((p) => p.semente),
+                      )
+                    }
+                    data-testid="sorteio-sortear"
+                  >
+                    {t("web_sorteio_sortear")}
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <>
+                <div className="botoes">{botaoDrand(c.s)}</div>
                 <label>
-                  {t("web_sorteio_premio_semente", { n: i + 1 })}
+                  {t("web_sorteio_semente")}
                   <input
-                    value={semente}
-                    onChange={(e) => mudarSementePremio(id, e.target.value)}
+                    value={c.s}
+                    onChange={(e) => mudar("s", e.target.value)}
                     maxLength={MAX_SEMENTE}
                     autoComplete="off"
                     aria-describedby="dica-semente"
-                    data-testid={`sorteio-premio-${i}-semente`}
+                    data-testid="sorteio-semente"
                   />
                 </label>
-                {botaoDrand(semente, i, id)}
-                {premios.length > 1 && (
-                  <button
-                    type="button"
-                    className="secundario"
-                    onClick={() => removerPremio(id)}
-                    data-testid={`sorteio-premio-${i}-remover`}
-                  >
-                    {t("web_calendario_remover")}
+                <div className="botoes">
+                  <button type="button" onClick={() => executar(c)} data-testid="sorteio-sortear">
+                    {t("web_sorteio_sortear")}
                   </button>
-                )}
-              </div>
-            ))}
-            <div className="botoes">
-              {premios.length < MAX_PREMIOS && (
-                <button
-                  type="button"
-                  className="secundario"
-                  onClick={acrescentarPremio}
-                  data-testid="sorteio-premio-mais"
-                >
-                  {t("web_sorteio_premio_mais")}
-                </button>
-              )}
-              <button
-                type="button"
-                onClick={() =>
-                  executarPremios(
-                    c.de,
-                    c.ate,
-                    c.x,
-                    premios.map((p) => p.semente),
-                  )
-                }
-                data-testid="sorteio-sortear"
-              >
-                {t("web_sorteio_sortear")}
-              </button>
-            </div>
-          </div>
-        ) : (
-          <>
-            <div className="botoes">{botaoDrand(c.s)}</div>
-            <label>
-              {t("web_sorteio_semente")}
-              <input
-                value={c.s}
-                onChange={(e) => mudar("s", e.target.value)}
-                maxLength={MAX_SEMENTE}
-                autoComplete="off"
-                aria-describedby="dica-semente"
-                data-testid="sorteio-semente"
-              />
-            </label>
-            <div className="botoes">
-              <button type="button" onClick={() => executar(c)} data-testid="sorteio-sortear">
-                {t("web_sorteio_sortear")}
-              </button>
-            </div>
+                </div>
+              </>
+            )}
           </>
         )}
         {erro && (
@@ -432,6 +636,22 @@ export function Sorteio({ qr }: { qr: boolean }) {
           </div>
           {resultado && (
             <>
+              {resultado.lista && (
+                <>
+                  <Prova prova={resultado.lista} testid="sorteio-prova" />
+                  {!resultado.lista.cabe && (
+                    <>
+                      <p className="cor-aviso" data-testid="sorteio-nao-cabe">
+                        {t("web_sorteio_lista_nao_cabe")}
+                      </p>
+                      <DescarregarNumeros
+                        numeros={resultado.lista.numeros}
+                        testid="sorteio-descarregar-lista"
+                      />
+                    </>
+                  )}
+                </>
+              )}
               {ligacao && (
                 <Partilhar
                   variante="resultado"

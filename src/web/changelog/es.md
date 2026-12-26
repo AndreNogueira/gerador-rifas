@@ -52,6 +52,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Guía para imprentas:** una página para quienes imprimen rifas para sus clientes, desde el pedido hasta la entrega, enlazada desde la página de inicio, la API y la hoja de pedido.
 - **Numerar por pila:** corte juntas las hojas de cada PDF y cada montón de boletos sale ya en orden. Se elige en «Orden de los números».
 - **Hoja de entrega de talonarios:** indique cuántos boletos lleva cada talonario y descargue un PDF con una fila por talonario y espacio para vendedor, fecha, vendidos, devueltos y firma.
+- **Sortear solo los boletos vendidos:** en el [sorteo](/sorteio), abra la lista de boletos o pegue los números y solo entran esos. Los nombres no salen de su dispositivo, y quien recibe el enlace confirma qué lista entró.
 
 ### Mejorado
 - **Tutorial y Ayuda unificados** en una sola sección.

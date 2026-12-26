@@ -52,6 +52,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Gids voor drukkerijen:** een pagina voor wie loten drukt voor klanten, van bestelling tot levering, vanaf de startpagina, de API en de bestelbon te vinden.
 - **Nummeren per stapel:** snijd de vellen van elke pdf samen en elke stapel loten ligt meteen op volgorde. U kiest dit bij ‘Volgorde van de nummers’.
 - **Uitgifteblad voor lotenboekjes:** geef op hoeveel loten een boekje telt en download een pdf met één regel per boekje en ruimte voor verkoper, datum, verkocht, retour en paraaf.
+- **Alleen onder de verkochte loten trekken:** open in de [trekking](/sorteio) de lotenlijst of plak de nummers, en alleen die doen mee. De namen verlaten uw apparaat niet, en wie de link krijgt, kan controleren welke lijst is gebruikt.
 
 ### Verbeterd
 - **Tutorial en Hulp samengevoegd** tot één sectie.

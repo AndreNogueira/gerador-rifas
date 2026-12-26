@@ -1,5 +1,6 @@
 // O sorteio verificável (M7): o mesmo algoritmo de `src/core/sorteio.py` (a referência), feito no browser, sem enviar nada ao servidor.
-// 1. números possíveis = os inteiros de `de` a `ate` menos os excluídos, por ordem; 2. um inteiro em [0, m) com o contador c vem de
+// 1. números possíveis = os inteiros de `de` a `ate` menos os excluídos, por ordem (com uma lista, #500, são os da lista, sem repetidos, com as
+// mesmas duas condições: `listaSorteio.ts`); 2. um inteiro em [0, m) com o contador c vem de
 // SHA-256(semente ":" c ":" j) (8 bytes, com rejeição para não enviesar); 3. baralha-se parcialmente: para i = 0..quantos-1, troca-se
 // a posição i com i + r, r em [0, N-i); 4. saem as primeiras posições. Os vetores de `sorteador.test.ts` são os de `tests/test_sorteio.py`.
 
@@ -21,6 +22,11 @@ const K = [
 ];
 
 const rotd = (x: number, n: number) => (x >>> n) | (x << (32 - n));
+
+const hex = (bytes: Uint8Array) => Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+
+/** O SHA-256 de um texto (UTF-8), em hexadecimal. */
+export const sha256Hex = (texto: string): string => hex(sha256(codificador.encode(texto)));
 
 /** SHA-256 em TypeScript puro (síncrono, sem depender de `crypto.subtle`); o teste confere-o com o do Node. */
 export function sha256(dados: Uint8Array): Uint8Array {
@@ -107,19 +113,39 @@ export function lerExcluir(txt: string): Intervalo[] | null {
   return saida.length > MAX_EXCLUIR ? null : saida;
 }
 
-/** Os números sorteados pela ordem em que saem, ou null se os dados não servem (intervalo, quantidade ou semente inválidos). */
+/** Os `numeros` (por ordem crescente) que não estão em nenhum intervalo de `excluir`: uma só passagem, mesmo com milhares de números. */
+export function foraDosSaltos(numeros: Iterable<number>, excluir: readonly Intervalo[]): number[] {
+  const saltos = [...excluir].sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+  const livres: number[] = [];
+  let k = 0;
+  for (const n of numeros) {
+    while (k < saltos.length && (saltos[k] as Intervalo)[1] < n) k++;
+    if (k === saltos.length || n < (saltos[k] as Intervalo)[0]) livres.push(n);
+  }
+  return livres;
+}
+
+/** Os inteiros de `de` a `ate`, por ordem. */
+function* intervalo(de: number, ate: number): Generator<number> {
+  for (let n = de; n <= ate; n++) yield n;
+}
+
+/** Os números sorteados pela ordem em que saem, ou null se os dados não servem (intervalo, quantidade ou semente inválidos). Com `lista`, só esses entram. */
 export function sortear(
   de: number,
   ate: number,
   quantos: number,
   semente: string,
   excluir: Intervalo[] = [],
+  lista?: readonly number[],
 ): number[] | null {
   const s = semente.trim();
   if (!s || s.length > MAX_SEMENTE) return null;
   if (!Number.isInteger(de) || !Number.isInteger(ate) || ate < de || ate - de + 1 > MAX_NUMEROS) return null;
-  const numeros: number[] = [];
-  for (let n = de; n <= ate; n++) if (!excluir.some(([a, b]) => a <= n && n <= b)) numeros.push(n);
+  const possiveis = lista
+    ? [...new Set(lista)].filter((n) => de <= n && n <= ate).sort((a, b) => a - b)
+    : intervalo(de, ate);
+  const numeros = foraDosSaltos(possiveis, excluir);
   if (!Number.isInteger(quantos) || quantos < 1 || quantos > Math.min(MAX_QUANTOS, numeros.length))
     return null;
   const base = codificador.encode(s);
@@ -143,12 +169,13 @@ export function sortearPremios(
   ate: number,
   sementes: string[],
   excluir: Intervalo[] = [],
+  lista?: readonly number[],
 ): number[] | null {
   if (sementes.length < 1 || sementes.length > MAX_PREMIOS) return null;
   const excluidos: Intervalo[] = [...excluir];
   const resultado: number[] = [];
   for (const semente of sementes) {
-    const r = sortear(de, ate, 1, semente, excluidos);
+    const r = sortear(de, ate, 1, semente, excluidos, lista);
     if (r === null) return null;
     const numero = r[0] as number;
     resultado.push(numero);

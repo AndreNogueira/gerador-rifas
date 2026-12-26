@@ -418,6 +418,193 @@ describe("página do sorteio (M7)", () => {
     expect(screen.queryByTestId("sorteio-resultado")).toBeNull();
   });
 
+  // ---------------------------------------------------------------- #500: só entre os números de uma lista
+  const CABECALHO = "Série;Número;Nome;Contacto;Pago";
+  const VENDIDOS = `\ufeff${CABECALHO}\r\n;0003;Ana Exemplo;900000001;sim\r\n;0004;;;\r\n;0014;Rui Exemplo;rui@example.com;não\r\n;0014;Rui Exemplo;;\r\n;0015;Eva Exemplo;;\r\n;0500;Zé Exemplo;;\r\nx;abc;Mia Exemplo;;\r\n`;
+  const colar = async (texto: string) => {
+    await userEvent.click(t("sorteio-lista-texto"));
+    await userEvent.paste(texto);
+  };
+  const abrirFicheiro = (conteudo: string | Uint8Array<ArrayBuffer>, nome = "vendidos.csv") =>
+    userEvent.upload(t("sorteio-lista-ficheiro"), new File([conteudo], nome, { type: "text/csv" }));
+  const deFora = () => window.location.pathname + window.location.search + window.location.hash;
+
+  it("#500: abre a nossa lista, diz quantos entram e o que ficou de fora, e sorteia só entre os vendidos", async () => {
+    abrir();
+    await userEvent.click(await screen.findByTestId("sorteio-usa-lista"));
+    await userEvent.type(t("sorteio-semente"), "s");
+    await userEvent.click(t("sorteio-sortear"));
+    expect(t("sorteio-erro")).toHaveTextContent("Ainda não há números da lista"); // sem lista nunca entram todos
+    await abrirFicheiro(VENDIDOS);
+    await waitFor(() =>
+      expect(t("sorteio-lista-prova")).toHaveTextContent("Números que entram no sorteio: 3"),
+    );
+    expect(t("sorteio-lista-linhas")).toHaveDisplayValue("Com a coluna «Nome» preenchida (6)");
+    expect(t("sorteio-lista-repetidos")).toHaveTextContent("(1): 14");
+    expect(t("sorteio-lista-fora")).toHaveTextContent("«Saltar números», não entram (1): 500");
+    expect(t("sorteio-lista-ilegiveis")).toHaveTextContent("(1): abc");
+    expect(t("sorteio-lista-numeros")).toHaveTextContent(/^3, 14-15$/);
+    await userEvent.clear(t("sorteio-n"));
+    await userEvent.type(t("sorteio-n"), "4");
+    await userEvent.click(t("sorteio-sortear"));
+    expect(t("sorteio-erro")).toHaveTextContent("menos números (3) do que os que quer sortear (4)");
+    await userEvent.clear(t("sorteio-n"));
+    await userEvent.type(t("sorteio-n"), "3");
+    await userEvent.click(t("sorteio-sortear"));
+    expect(sorteados().toSorted()).toEqual(["14", "15", "3"]);
+    // escolher outras linhas muda a lista: o resultado sai do ecrã
+    await userEvent.selectOptions(t("sorteio-lista-linhas"), "");
+    expect(screen.queryByTestId("sorteio-resultado")).toBeNull();
+    expect(t("sorteio-lista-prova")).toHaveTextContent("sorteio: 4");
+  });
+
+  it("#500: uma tabela que não se conhece obriga a escolher a coluna; várias séries não se juntam", async () => {
+    abrir();
+    await userEvent.click(await screen.findByTestId("sorteio-usa-lista"));
+    await colar("0001;900000001\n0002;900000002\n");
+    expect(screen.queryByTestId("sorteio-lista-prova")).toBeNull();
+    expect(t("sorteio-lista-coluna")).toHaveDisplayValue("Escolher…");
+    await userEvent.selectOptions(t("sorteio-lista-coluna"), "Coluna 1: 0001");
+    expect(t("sorteio-lista-prova")).toHaveTextContent("sorteio: 2");
+    await userEvent.clear(t("sorteio-lista-texto"));
+    await colar("A-0001\nB-0001\n");
+    expect(t("sorteio-lista-resumo")).toHaveTextContent("mais de uma série (A-, B-)");
+    expect(screen.queryByTestId("sorteio-lista-prova")).toBeNull();
+    await abrirFicheiro(Uint8Array.of(0x50, 0x4b, 3, 4, 0, 0));
+    await waitFor(() =>
+      expect(t("sorteio-lista-resumo")).toHaveTextContent("Não foi possível ler esta lista"),
+    );
+  });
+
+  it("#500: a ligação leva só números, e quem a abre vê o mesmo resultado e a mesma impressão digital", async () => {
+    const enviados: string[] = [];
+    const original = globalThis.fetch;
+    vi.stubGlobal("fetch", (url: string, init?: RequestInit) => {
+      enviados.push(String(url), typeof init?.body === "string" ? init.body : "");
+      return original(url, init);
+    });
+    const vista = abrir();
+    await userEvent.click(await screen.findByTestId("sorteio-usa-lista"));
+    await userEvent.type(t("sorteio-semente"), "codigo");
+    await colar(VENDIDOS);
+    await userEvent.click(t("sorteio-sortear"));
+    const numeros = sorteados();
+    const prova = t("sorteio-prova").textContent;
+    await userEvent.type(t("cartao-premio"), "Cabaz");
+    await userEvent.click(t("sorteio-cartao-descarregar"));
+    await waitFor(() => expect(enviados).toContain("/api/cartao-vencedor.pdf"));
+    await userEvent.click(screen.getByRole("button", { name: "Partilhar resultado" }));
+    const partilha = decodeURIComponent(t("partilhar-whatsapp").getAttribute("href") ?? "");
+    const endereco = deFora();
+    expect(partilha).toContain(endereco);
+    expect(endereco).toMatch(
+      /^\/sorteio\?l=3-[0-9a-f]{64}&de=1&ate=100&n=1&s=codigo#lista=i4\.b-1\.[0-9a-f]{8}$/,
+    );
+    // privacidade: nada do que a lista tem além dos números sai da página nem fica guardado
+    const fora = JSON.stringify([enviados, partilha, endereco, window.history.state, servidor.pedidos]);
+    const guardado = JSON.stringify([{ ...localStorage }, { ...sessionStorage }, document.cookie]);
+    for (const segredo of ["Exemplo", "900000001", "example.com", "abc"]) {
+      expect(fora).not.toContain(segredo);
+      expect(guardado).not.toContain(segredo);
+    }
+    vista.unmount();
+    abrir(endereco);
+    await screen.findByTestId("sorteio-resultado");
+    expect(sorteados()).toEqual(numeros);
+    expect(t("sorteio-prova").textContent).toBe(prova);
+    expect(t("sorteio-lista-numeros")).toHaveTextContent(/^3, 14-15$/);
+  });
+
+  it("#500: uma ligação cortada, sem o fragmento ou mexida avisa e nunca mostra outro vencedor", async () => {
+    const vista = abrir();
+    await userEvent.click(await screen.findByTestId("sorteio-usa-lista"));
+    await userEvent.type(t("sorteio-semente"), "codigo");
+    await colar("3\n14\n15\n");
+    await userEvent.click(t("sorteio-sortear"));
+    const boa = deFora();
+    vista.unmount();
+    for (const ma of [
+      boa.slice(0, -1),
+      boa.split("#")[0] ?? "",
+      boa.slice(0, 40),
+      boa.replace("s=codigo", "s=codig"),
+      boa.replace("ate=100", "ate=90"),
+      boa.replace(/l=[^&]*&/, ""),
+      boa.replace("i4.b-1", "i4.b-2"),
+    ]) {
+      expect(ma).not.toBe(boa);
+      const { unmount } = abrir(ma);
+      expect(await screen.findByTestId("sorteio-erro")).toHaveTextContent("incompleta ou foi alterada");
+      expect(screen.queryByTestId("sorteio-resultado")).toBeNull();
+      expect(t("sorteio-semente")).toHaveValue(""); // nada dela fica nos campos: carregar em «Sortear» não sorteia entre todos
+      unmount();
+    }
+    // o que as apps acrescentam ou reescrevem não a estraga
+    abrir(boa.replace("#", "&fbclid=abc#"));
+    await screen.findByTestId("sorteio-resultado");
+  });
+
+  it("#500: uma lista que não cabe vai à parte: a ligação pede o ficheiro e só aceita o certo", async () => {
+    const blobs: Blob[] = [];
+    URL.createObjectURL = vi.fn((b: Blob) => {
+      blobs.push(b);
+      return "blob:x";
+    }) as typeof URL.createObjectURL;
+    // 20 000 números soltos entre 1 e 40 000
+    const muitos = Array.from({ length: 40_000 }, (_, i) => i + 1).filter(
+      (n) => Math.imul(n, 2654435761) >>> 0 < 2 ** 31,
+    );
+    const vista = abrir();
+    await userEvent.click(await screen.findByTestId("sorteio-usa-lista"));
+    await userEvent.clear(t("sorteio-ate"));
+    await userEvent.type(t("sorteio-ate"), "40000");
+    await userEvent.type(t("sorteio-semente"), "codigo");
+    await abrirFicheiro(muitos.join("\n"));
+    await waitFor(() => expect(t("sorteio-lista-prova")).toBeInTheDocument());
+    await userEvent.click(t("sorteio-sortear"));
+    const numeros = sorteados();
+    expect(t("sorteio-nao-cabe")).toBeInTheDocument();
+    await userEvent.click(t("sorteio-descarregar-lista"));
+    const ficheiro = await (blobs.at(-1) as Blob).text();
+    expect(ficheiro).toBe(muitos.map((n) => `${n}\n`).join(""));
+    const endereco = deFora();
+    expect(endereco).toMatch(/#lista=f\.[0-9a-f]{8}$/);
+    vista.unmount();
+
+    abrir(endereco);
+    expect(await screen.findByTestId("sorteio-lista-pedida")).toHaveTextContent("uma lista de");
+    expect(screen.queryByTestId("sorteio-sortear")).toBeNull();
+    expect(screen.queryByTestId("sorteio-resultado")).toBeNull();
+    // falta-lhe um número
+    await abrirFicheiro(ficheiro.slice(ficheiro.indexOf("\n") + 1));
+    expect(await screen.findByTestId("sorteio-lista-outra")).toHaveTextContent(
+      "Esta não é a lista deste sorteio",
+    );
+    expect(screen.queryByTestId("sorteio-resultado")).toBeNull();
+    await abrirFicheiro(ficheiro);
+    await screen.findByTestId("sorteio-resultado");
+    expect(sorteados()).toEqual(numeros);
+    expect(deFora()).toBe(endereco);
+  });
+
+  it("#500: vários prémios só entre a lista, com a ligação que os repete; deixar o ficheiro pedido volta ao princípio", async () => {
+    const vista = abrir("/sorteio?de=1&ate=100&p=a&p=b&p=c");
+    await screen.findByTestId("sorteio-resultado");
+    await userEvent.click(t("sorteio-usa-lista"));
+    await colar("3, 14, 15, 92, 65, 35, 89, 79");
+    await userEvent.click(t("sorteio-sortear"));
+    expect(sorteados()).toEqual(["3", "14", "35"]); // o vetor de tests/test_sorteio_lista.py
+    const endereco = deFora();
+    vista.unmount();
+    abrir(endereco);
+    await screen.findByTestId("sorteio-resultado");
+    expect(sorteados()).toEqual(["3", "14", "35"]);
+    await userEvent.click(t("sorteio-usa-lista")); // desligada, entram todos e a ligação deixa de falar da lista
+    await userEvent.click(t("sorteio-sortear"));
+    expect(sorteados()).toEqual(["13", "81", "67"]);
+    expect(deFora()).toBe("/sorteio?de=1&ate=100&p=a&p=b&p=c");
+  });
+
   it("o menu leva à página do sorteio", async () => {
     window.history.pushState({}, "", "/");
     render(

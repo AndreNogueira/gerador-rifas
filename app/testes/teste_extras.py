@@ -426,6 +426,24 @@ ok(s.sortear() == esperado and 13 not in esperado, f"sorteio igual a referencia 
 foto(s, "sorteio.png")
 s.v_semente.set("")
 ok(s.sortear() is None and "200" in s.l_estado.cget("text"), "sem semente mostra o erro")
+# #500: só entre os números de uma lista
+from core import sorteio_lista
+s.v_semente.set("lotaria-2026-12-22"); s.v_quantos.set("2")
+s.v_usa_lista.set(True); s._ligar_lista()
+ok(s.sortear() is None and s.l_estado.cget("text") == i18n.t("web_sorteio_lista_vazia"), "lista ligada e vazia: nunca entram todos")
+lista_csv = SAIDA / "vendidos.csv"
+lista_csv.write_bytes(("\ufeff" + i18n.t("web_csv_cabecalho") + "\r\n;0003;Ana;;\r\n;0004;;;\r\n;0013;Rui;;\r\n;0077;Eva;;\r\n;0500;Zé;;\r\n").encode("utf-8"))
+s._abrir_lista(str(lista_csv)); pump(0.3)
+ok(s._apurada().numeros == (3, 77) and s.menus["linhas"].get().endswith("(4)"), f"a lista: só quem comprou, sem o 13 nem o 500 ({s.l_lista.cget('text')})")
+ok(sorted(s.sortear() or []) == [3, 77], "sorteia só entre os vendidos")
+foto(s, "sorteio_lista.png")
+numeros_txt = s._guardar_numeros(str(SAIDA / "numeros.txt"))
+ok(numeros_txt.read_bytes() == b"3\n77\n" and sorteio_lista.legivel(sorteio_lista.impressao((3, 77))) in s.l_lista.cget("text"), "ficheiro só números e impressão digital")
+s._escolher("linhas", next(k for k, v in sorteio_lista.nomes_das_linhas(s.leitura).items() if v == ""))
+ok(s._apurada().numeros == (3, 4, 77) and not s.numeros, "todas as linhas, a pedido, e o resultado anterior sai do ecrã")
+s.v_usa_lista.set(False); s._ligar_lista()
+s.v_quantos.set("3")
+ok(s.sortear() == esperado, "sem lista, o sorteio de sempre")
 s.destroy()
 
 # --- visual: Natal e Premiado trocam as cores; o automatico segue a epoca

@@ -52,6 +52,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Guide for print shops:** a page for those who print raffles for clients, from the order to delivery, linked from the home page, the API and the order form.
 - **Number by stack:** cut the sheets of each PDF together and every pile of tickets comes out in order. Choose it under “Order of the numbers”.
 - **Book handout sheet:** enter how many tickets each book holds and download a PDF with one row per book, with room for the seller, date, sold, returned and initials.
+- **Draw only the tickets sold:** in the [draw](/sorteio), open the ticket list or paste the numbers and only those are included. Names never leave your device, and whoever gets the link can confirm which list was used.
 
 ### Improved
 - **Tutorial and Help unified** into one section.

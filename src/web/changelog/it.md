@@ -52,6 +52,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Guida per le tipografie:** una pagina per chi stampa lotterie per i propri clienti, dall’ordine alla consegna, collegata dalla home page, dall’API e dalla scheda d’ordine.
 - **Numerare per pila:** tagli insieme i fogli di ogni PDF e ogni mazzetto di biglietti esce già in ordine. Si sceglie in «Ordine dei numeri».
 - **Foglio di consegna dei blocchetti:** indichi quanti biglietti ha ogni blocchetto e scarichi un PDF con una riga per blocchetto e spazio per venditore, data, venduti, resi e sigla.
+- **Estrarre solo tra i biglietti venduti:** nell'[estrazione](/sorteio) apra l'elenco dei biglietti o incolli i numeri e partecipano solo quelli. I nomi non escono dal suo dispositivo, e chi riceve il link può confermare quale elenco è stato usato.
 
 ### Migliorato
 - **Tutorial e Aiuto unificati** in un’unica sezione.

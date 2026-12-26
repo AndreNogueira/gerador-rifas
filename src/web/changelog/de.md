@@ -52,6 +52,7 @@
 - **Leitfaden für Druckereien:** eine Seite für alle, die Verlosungen für ihre Kunden drucken, von der Bestellung bis zur Lieferung, verlinkt von der Startseite, der API und dem Bestellblatt.
 - **Nach Stapel nummerieren:** Schneiden Sie die Bögen einer PDF zusammen, und jeder Stapel Lose liegt gleich in der richtigen Reihenfolge. Zu wählen unter „Reihenfolge der Nummern“.
 - **Ausgabeliste für die Losblöcke:** Geben Sie an, wie viele Lose ein Block hat, und laden Sie ein PDF mit einer Zeile pro Block und Platz für Verkäufer, Datum, verkauft, zurück und Kürzel herunter.
+- **Nur unter den verkauften Losen ziehen:** Öffnen Sie in der [Ziehung](/sorteio) die Losliste oder fügen Sie die Nummern ein, und nur diese nehmen teil. Die Namen verlassen Ihr Gerät nicht, und wer den Link bekommt, kann prüfen, welche Liste verwendet wurde.
 
 ### Verbessert
 - **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.

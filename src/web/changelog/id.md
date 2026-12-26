@@ -52,6 +52,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Panduan untuk percetakan:** halaman baru bagi yang mencetak tiket undian untuk klien, dari pesanan hingga pengiriman, tertaut dari beranda, API, dan formulir pesanan.
 - **Penomoran per tumpukan:** potong lembar-lembar dari setiap PDF sekaligus dan setiap tumpukan tiket langsung berurutan. Pilih di “Urutan nomor”.
 - **Lembar serah terima bundel:** isikan jumlah tiket per bundel lalu unduh PDF dengan satu baris per bundel dan tempat untuk penjual, tanggal, terjual, kembali, dan paraf.
+- **Mengundi hanya tiket yang terjual:** di [pengundian](/sorteio), buka daftar tiket atau tempelkan nomornya, dan hanya itu yang ikut. Nama tidak keluar dari perangkat Anda, dan penerima tautan dapat memastikan daftar mana yang dipakai.
 
 ### Ditingkatkan
 - **Tutorial dan Bantuan disatukan** menjadi satu bagian.

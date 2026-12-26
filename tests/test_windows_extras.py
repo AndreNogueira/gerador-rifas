@@ -12,7 +12,7 @@ import pytest
 from PIL import Image
 
 import core
-from core import config, controlo, galeria, marca, pedido, series, sorteio, tema
+from core import config, controlo, galeria, i18n, marca, pedido, series, sorteio, sorteio_lista, tema
 from conftest import erro_de
 
 
@@ -67,6 +67,29 @@ def test_sorteio_de_campos_erros_traduzidos(de, ate, q, semente, saltar, chave):
 
 def test_sorteio_saltar_invalido_e_err_saltar():
     assert erro_de(sorteio.pedido, "1", "10", "1", "s", "a-b")[1] == "err_saltar"
+
+
+def test_sorteio_com_lista_textos_da_janela_e_erros():
+    """#500: o que a janela do sorteio (app/extras.Sorteio) mostra e pede, sem janela."""
+    texto = i18n.traduzir("web_csv_cabecalho", "pt") + "\n;0003;Ana;;sim\n;0004;;;\n;0013;Rui;;não\n;0077;Eva;;sim\n;0500;Zé;;\nx;abc;Mia;;\n"
+    cab = i18n.traduzir("web_csv_cabecalho", "pt")
+    x = sorteio_lista.ler(texto, cab)
+    with i18n.com_lingua("pt"):
+        assert list(sorteio_lista.nomes_das_colunas(x).items())[1] == ("Número", 1)
+        assert sorteio_lista.nomes_das_linhas(x) == {"Todas as linhas (6)": "", "Com a coluna «Série» preenchida (1)": "0", "Com a coluna «Nome» preenchida (5)": "2",
+                                                    "Com a coluna «Pago» preenchida (3)": "4", "Pago: sim (2)": "4=sim", "Pago: não (1)": "4=não"}
+        frases = sorteio_lista.resumo(x, sorteio_lista.apurar_campos(x, "1", "100", "13"))
+        soltos = sorteio_lista.ler("1;2\n3;4", cab)
+        assert list(sorteio_lista.nomes_das_colunas(soltos).items()) == [("Coluna 1: 1", 0), ("Coluna 2: 2", 1), ("Todas as colunas", sorteio_lista.TODAS)]
+        assert list(sorteio_lista.nomes_das_colunas(sorteio_lista.ler("A;A\n1;x\n", cab))) == ["A", "A [2]"]
+    assert frases[0] == "Números que entram no sorteio: 2" and sorteio_lista.legivel(sorteio_lista.impressao((3, 77))) in frases[1]
+    assert frases[2:] == ["Fora do intervalo ou em «Saltar números», não entram (2): 13, 500", "Não são números de rifa, não entram (1): abc"]
+    assert sorted(sorteio_lista.pedido(x, "1", "100", "2", "s", "13")) == [3, 77]
+    assert sorteio_lista.pedido(x, "1", "100", "2", "s", "13") == sorteio.pedido("1", "100", "2", "s", "13", (3, 77))
+    for args, chave in (((None, "1", "100", "1", "s"), "web_sorteio_lista_vazia"), ((x, "1", "100", "4", "s"), "web_sorteio_lista_poucos"),
+                        ((x, "a", "100", "1", "s"), "web_sorteio_erro_numeros"), ((x, "1", "100", "1", ""), "web_sorteio_erro_semente"),
+                        ((x, "1", "100", "1", "s", "a-b"), "err_saltar")):
+        assert erro_de(sorteio_lista.pedido, *args)[1] == chave
 
 
 # ------------------------------------------------------------------ logótipo (M5)

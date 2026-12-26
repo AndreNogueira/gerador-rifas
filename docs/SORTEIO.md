@@ -4,11 +4,11 @@ A página **Sorteio** (`/sorteio`) sorteia números de forma que **qualquer pess
 
 ## O que decide o resultado
 
-Só quatro coisas: o intervalo de números (e os que se saltam), **quantos** se sorteiam e o **código público do sorteio**. No algoritmo, no código e nas ligações (`s=`, `p=`) este código chama-se **semente**, o termo técnico; nos textos do site chama-se sempre «código público do sorteio» (issue #375), porque «semente» não diz nada a quem não é da área. Não há acaso escondido: com os mesmos quatro dados sai sempre o mesmo resultado.
+Só quatro coisas: os números que entram (o intervalo sem os que se saltam ou, se a houver, a lista de vendidos), **quantos** se sorteiam e o **código público do sorteio**. No algoritmo, no código e nas ligações (`s=`, `p=`) este código chama-se **semente**, o termo técnico; nos textos do site chama-se sempre «código público do sorteio» (issue #375), porque «semente» não diz nada a quem não é da área. Não há acaso escondido: com os mesmos quatro dados sai sempre o mesmo resultado.
 
 ## O algoritmo (a referência é `src/core/sorteio.py`; o browser faz o mesmo em `sorteador.ts`)
 
-1. Os números possíveis são os inteiros de `de` a `ate` (inclusive) menos os que se saltam, por ordem crescente (`N` números).
+1. Os números possíveis são os inteiros de `de` a `ate` (inclusive) menos os que se saltam, por ordem crescente (`N` números). Com uma lista, são só os da lista, sem repetidos, com as mesmas duas condições (ver «Só entre os números de uma lista»): os passos 2 a 4 não mudam.
 2. Um inteiro em `[0, m)` com o contador `c` sai de `SHA-256(semente + ":" + c + ":" + j)`, para `j = 0, 1, 2…`: tomam-se os 8 primeiros bytes (big-endian) como `x`; se `x < 2⁶⁴ − (2⁶⁴ mod m)` devolve-se `x mod m`; senão tenta-se o `j` seguinte (a rejeição evita enviesar o resultado).
 3. Baralha-se parcialmente: para `i = 0 … quantos−1`, `r` é um inteiro em `[0, N−i)` com o contador `i`, e trocam-se as posições `i` e `i+r`.
 4. Os sorteados são as primeiras `quantos` posições, pela ordem em que saem (1.º, 2.º…).
@@ -26,6 +26,39 @@ sorteio.sortear(1, 500, 4, "Lotaria 2026-12-24 12 34 45", ((13, 13), (100, 110))
 Os mesmos vetores estão em `tests/test_sorteio.py` (Python) e `src/web/frontend/src/sorteador.test.ts` (TypeScript): se um mudar, o outro tem de mudar; é assim que se garante que o site e a referência dão o mesmo.
 
 A mesma descrição, em 22 línguas e com o código Python que corre sozinho, está na secção «O que entregar à câmara» do guia `/sorteio-de-rifa-verificavel` (`src/web/guias/sorteio_metodo.py`, issue #310), para juntar ao pedido de autorização. A exigência só foi confirmada em [Lisboa](https://servicos.lisboa.pt/pedidos/detalhe/jogos-de-fortuna-ou-azar-autorizacao-de-exploracao) (visto em 2026-12-23): linguagem de programação, algoritmo e, se subsistirem dúvidas, uma simulação. O texto nunca diz que a câmara aceita.
+
+## Só entre os números de uma lista (#500)
+
+«Só entram os números de uma lista» substitui o passo 1 pela lista. É exatamente o mesmo que saltar todos os números que lá não estão: uma lista com todos os números do intervalo dá o sorteio de sempre, e a folha para a câmara municipal continua certa. A lista lê-se no browser (`listaSorteio.ts`) ou na app Windows (`core/sorteio_lista.py`, a referência); os casos de teste são os mesmos, em `src/web/frontend/src/listaSorteio.casos.json`.
+
+```python
+sorteio.sortear(1, 100, 3, "semente-um", (), [3, 14, 15, 35, 65, 79, 89, 92])   # [65, 14, 79]
+```
+
+### Como se lê
+
+- **Lista:** uma coluna de números, ou uma só linha com números separados por espaços, `,` ou `;`. Aceita intervalos (`13, 100-110`).
+- **Tabela** (mais do que uma coluna): os números vêm de **uma** coluna. Na nossa lista em CSV é «Número» (na língua em uso); nas outras escolhe-a a pessoa. Sem escolha não entra nenhum número: um telefone ou uma data nunca passam por rifas.
+- **Linhas que entram:** a nossa lista tem todos os bilhetes, vendidos ou não, por isso entram só as linhas com «Nome» preenchido (senão «Contacto», senão «Pago»). Na dúvida escolhe a pessoa, com a contagem de cada hipótese à vista: ninguém preenchido, uma venda só com o contacto, um «Pago» com «sim» e «não», ou outra tabela com colunas por preencher.
+- **Um número** é a célula inteira, com 1 a 9 algarismos, e pode ter antes o prefixo da série (`A-0001` conta como 1). O resto (`12a`, `1.5`, `-5`, `12/03`, `Rua 5`) avisa-se e fica de fora, tal como os repetidos (contam uma vez) e os que estão fora do intervalo ou em «Saltar números».
+- **Várias séries não se sorteiam juntas:** o sorteio só conhece inteiros e A-0001 e B-0001 seriam ambos o 1. A página recusa e diz porquê; sorteia-se uma série de cada vez.
+- Limites: 8 MB por ficheiro (UTF-8, UTF-16 ou Windows-1252) e 1 000 000 de números.
+
+### A impressão digital
+
+O ficheiro «só números» (botão «Descarregar só os números») tem os números que entram, por ordem crescente, sem repetidos nem zeros à esquerda, um por linha, cada linha acabada em LF (`\n`), sem BOM. A **impressão digital** da lista é o SHA-256 desse ficheiro, em hexadecimal, mostrado em 8 grupos de 8. Confere-se sem o site com `sha256sum numeros.txt` (Linux), `shasum -a 256 numeros.txt` (macOS) ou `Get-FileHash numeros.txt` (Windows). Convém publicá-la **antes** de obter o código: depois já ninguém pode mudar a lista.
+
+### A lista dentro da ligação
+
+`/sorteio?l=<quantos>-<impressão digital>&de=…&ate=…&n=…&s=…#lista=<dados>.<conferência>`
+
+- `l` vem primeiro: uma ligação cortada continua a dizer que houve uma lista, e então a página nunca sorteia entre todos os números.
+- `<dados>` é o mais curto de dois: `i` + intervalos (distância ao fim do anterior e, se tiver mais do que um número, `-` e quantos mais; em base 36, separados por `.`), ou `b` + primeiro número em base 36 + `.` + mapa de bits em base64url (6 números por carater).
+- `<conferência>` são os 8 primeiros algarismos do SHA-256 da pesquisa (`?l=…`) seguida de `<dados>`. Apanha uma ligação cortada ou mexida em qualquer ponto, código incluído. Não é uma assinatura: quem a queira forjar refaz a conta, e por isso a impressão digital mostra-se sempre, para comparar com a que foi anunciada.
+- O que vai depois do `#` nunca chega ao servidor. Nomes e contactos não vão em lado nenhum, nem ficam guardados no browser.
+- A ligação inteira não passa de 2000 carateres (`MAX_LIGACAO`), para as apps de mensagens não a cortarem: chega para qualquer rifa até cerca de 10 000 números, com os vendidos que forem. Se não couber, `<dados>` é só `f`: quem abre a ligação tem de abrir também o ficheiro «só números», e o resultado só aparece se a impressão digital for a mesma.
+
+A app Windows não faz ligações: mostra a impressão digital e grava o ficheiro «só números», que se abre no site com o mesmo intervalo e o mesmo código.
 
 ## A semente é o que torna o sorteio honesto
 

@@ -52,6 +52,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Guide pour les imprimeurs :** une page pour celles et ceux qui impriment des tombolas pour leurs clients, de la commande à la livraison, reliée depuis la page d’accueil, l’API et la fiche de commande.
 - **Numéroter par pile :** coupez ensemble les feuilles de chaque PDF et chaque tas de billets sort déjà dans l'ordre. Le choix se fait dans « Ordre des numéros ».
 - **Feuille de remise des carnets :** indiquez le nombre de billets par carnet et téléchargez un PDF avec une ligne par carnet et de la place pour le vendeur, la date, les vendus, les rendus et le paraphe.
+- **Tirer seulement parmi les billets vendus :** dans le [tirage](/sorteio), ouvrez la liste des billets ou collez les numéros et eux seuls participent. Les noms ne quittent pas votre appareil, et la personne qui reçoit le lien peut confirmer quelle liste a servi.
 
 ### Amélioré
 - **Tutoriel et Aide unifiés** en une seule section.

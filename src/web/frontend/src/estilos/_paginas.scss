@@ -312,6 +312,62 @@
   .sorteados > button {
     justify-self: start;
   }
+  // a lista de vendidos (#500): abrir ou colar, escolher a coluna e as linhas, e ver o que entra antes de sortear
+  .lista-sorteio {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    padding: 12px 16px;
+    border: var(--borda) solid var(--linha);
+    border-radius: var(--raio-c);
+
+    // o título de uma coluna pode ser comprido: a caixa encolhe em vez de alargar a página
+    label,
+    select {
+      min-width: 0;
+      max-width: 100%;
+    }
+    textarea {
+      width: 100%;
+      padding: 8px 12px;
+      border: var(--borda) solid var(--linha);
+      border-radius: var(--raio-c);
+      background: var(--campo);
+      color: var(--texto);
+      resize: vertical;
+    }
+    // no telemóvel, uma escolha por linha: lado a lado não se lia quantas linhas entram
+    .tabela {
+      align-items: end;
+
+      @media (max-width: 30rem) {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+    summary {
+      padding: 12px 0;
+    }
+  }
+  .lista-resumo {
+    display: grid;
+    gap: 8px;
+    overflow-wrap: anywhere;
+  }
+  .impressao {
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .numeros-da-lista {
+    max-height: 14rem;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+
+    span {
+      white-space: nowrap;
+    }
+  }
   // um prémio por linha: campo, «Obter o código do drand» e «Remover», alinhados pela base do campo
   .premios-independentes {
     display: grid;
