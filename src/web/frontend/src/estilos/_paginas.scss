@@ -246,6 +246,125 @@
   color: inherit;
   text-underline-offset: 3px;
 }
+// o sorteio em ecrã inteiro, para projetar (SorteioPalco.tsx): ocupa a janela toda, com ou sem ecrã inteiro do browser
+dialog.palco {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--cartao);
+  color: var(--texto);
+}
+.palco-corpo {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2vmin;
+  width: 100%;
+  height: 100%;
+  padding: max(3vmin, 12px);
+  background: var(--cartao); // em ecrã inteiro é este o elemento de cima
+  color: var(--texto);
+  text-align: center;
+
+  h2,
+  h3,
+  p {
+    margin: 0;
+  }
+  .palco-titulo {
+    font-size: clamp(1.25rem, 6vmin, 4rem);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
+    // um título muito comprido não empurra o número para fora
+    max-height: 30vh;
+    overflow-y: auto;
+  }
+  // o tamanho das letras sai do espaço que sobra, não da janela
+  .palco-area {
+    container-type: size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: safe center;
+    overflow-y: auto;
+  }
+  .palco-posicao {
+    font-size: clamp(1.1rem, 9cqmin, 3.5rem);
+    color: var(--suave);
+  }
+  .palco-numero {
+    font-family: var(--fonte-numero);
+    font-weight: var(--peso-numero);
+    font-variant-numeric: tabular-nums;
+    font-variant-ligatures: var(--ligaduras);
+    // cabe com `--algarismos` algarismos mesmo nas letras mais largas dos temas
+    font-size: min(60cqb, calc(96cqi / (var(--algarismos) * 0.76)));
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .palco-contagem {
+    color: var(--suave);
+  }
+  // os números entram de cima, como num tambor (com «reduzir movimento» nem chegam a rodar)
+  .palco-rodar,
+  .palco-contagem {
+    animation: palco-entra 0.2s ease-out;
+  }
+  .palco-todos {
+    display: grid;
+    gap: 3vmin;
+
+    h3 {
+      font-size: clamp(1.1rem, 4.5vmin, 2.5rem);
+    }
+    ol {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 2vmin;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      display: grid;
+      min-width: 0;
+      padding: 1vmin 3vmin;
+      border: var(--borda) solid var(--linha);
+      border-radius: var(--raio-c);
+    }
+    span {
+      font-size: clamp(0.9rem, 3vmin, 1.75rem);
+      color: var(--suave);
+    }
+    strong {
+      font-family: var(--fonte-numero);
+      font-weight: var(--peso-numero);
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(2rem, 11vmin, 7rem);
+    }
+  }
+  .palco-botoes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+
+    button {
+      min-height: 44px;
+    }
+  }
+}
+@keyframes palco-entra {
+  from {
+    transform: translateY(-0.2em);
+  }
+}
 // a caixa dos resultados: a do sorteio e as duas da calculadora
 .sorteio .sorteados,
 .calculadora .sorteados {
@@ -299,6 +418,11 @@
 .sorteio {
   display: grid;
   gap: 12px;
+
+  .palco-abrir {
+    display: grid;
+    gap: 12px;
+  }
 
   h1,
   h2,

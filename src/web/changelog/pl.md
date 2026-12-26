@@ -53,6 +53,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Numerowanie według stosu:** potnij razem arkusze z każdego pliku PDF, a każdy stosik losów będzie od razu po kolei. Wybierasz to w „Kolejność numerów”.
 - **Arkusz wydania bloczków:** podaj, ile losów ma bloczek, i pobierz PDF z wierszem na każdy bloczek oraz miejscem na sprzedawcę, datę, sprzedane, zwrócone i parafkę.
 - **Losowanie tylko wśród sprzedanych losów:** w [losowaniu](/sorteio) otwórz listę losów albo wklej numery, a udział wezmą tylko one. Imiona nie opuszczają urządzenia, a kto dostanie link, może sprawdzić, której listy użyto.
+- **Losowanie na pełnym ekranie:** do wyświetlenia na imprezie. W [losowaniu](/sorteio) tytuł, krótkie odliczanie i zwycięski numer wielkimi cyframi, jedna nagroda naraz.
 
 ### Ulepszono
 - **Samouczek i Pomoc połączone** w jedną sekcję.

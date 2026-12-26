@@ -53,6 +53,7 @@
 - **Numrera per bunt:** skär arken i varje PDF tillsammans så ligger varje bunt lotter redan i ordning. Väljs under ”Nummerordning”.
 - **Utlämningsblad för häften:** ange hur många lotter varje häfte har och ladda ner en PDF med en rad per häfte och plats för säljare, datum, sålda, återlämnade och signatur.
 - **Dra bara bland sålda lotter:** öppna lottlistan eller klistra in numren i [dragningen](/sorteio), så är bara de med. Namnen lämnar inte din enhet, och den som får länken kan kontrollera vilken lista som användes.
+- **Dragning i helskärm:** att visa på festen. I [dragningen](/sorteio) visas titeln, en kort nedräkning och vinstnumret jättestort, ett pris i taget.
 
 ### Förbättrat
 - **Handledning och Hjälp slogs samman** till ett enda avsnitt.

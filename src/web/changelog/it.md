@@ -53,6 +53,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Numerare per pila:** tagli insieme i fogli di ogni PDF e ogni mazzetto di biglietti esce già in ordine. Si sceglie in «Ordine dei numeri».
 - **Foglio di consegna dei blocchetti:** indichi quanti biglietti ha ogni blocchetto e scarichi un PDF con una riga per blocchetto e spazio per venditore, data, venduti, resi e sigla.
 - **Estrarre solo tra i biglietti venduti:** nell'[estrazione](/sorteio) apra l'elenco dei biglietti o incolli i numeri e partecipano solo quelli. I nomi non escono dal suo dispositivo, e chi riceve il link può confermare quale elenco è stato usato.
+- **Estrazione a schermo intero:** da proiettare alla festa. Nell'[estrazione](/sorteio), il titolo, un breve conto alla rovescia e il numero vincente a caratteri enormi, un premio alla volta.
 
 ### Migliorato
 - **Tutorial e Aiuto unificati** in un’unica sezione.

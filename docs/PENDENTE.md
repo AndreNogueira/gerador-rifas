@@ -24,6 +24,8 @@ a fase:
 | Vídeos da **folha de entrega dos blocos** (#499), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (o tópico `tut_f_entrega_*` já está traduzido); a janela `app/extras.py::FolhaDeEntrega` falta provar num Windows com ecrã (`teste_extras.py`) | **bloqueado**: chave do bucket (`docs/ASSETS.md`) e, no Windows, ecrã. Cenas: `cena_entrega` em `fazer_videos_windows.py` e a do site mais abaixo | #499 |
 | Vídeos de **sortear só os bilhetes vendidos** (#500), site e Windows, e o registo `lista_sorteio` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket e, para o de Windows, um ecrã. A cena do site está mais abaixo; a de Windows está por escrever | #500 |
 | Vídeos de **«Os meus guardados»** na app Windows (#266) e `"windows"` no registo `guardados` de `core/tutorial.py` | **bloqueado**: precisa de um Windows com ecrã. A janela (`app/extras.py::Guardados`) e a cena (`cena_guardados` em `fazer_videos_windows.py`) estão feitas |
+| Vídeo do **sorteio em ecrã inteiro** (#501), só do site, e o registo `palco` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #501 |
+| Paridade na app Windows do **sorteio em ecrã inteiro** (#501) | **por decidir pelo dono**: só no site por agora (não há ecrã para o provar) | #501 |
 | Paridade na app Windows (`app/extras.py` + `app.tutorial.py`) para: ficha de encomenda (B11.6), mensagem WhatsApp (B11.7), reconciliação de vendas em numerário (B11.1), vários prémios no sorteio (B11.5) | **por decidir pelo dono** (decisão de 2026-12-19 registada na tabela de progresso: "ambiente sem ecrã, não verificável aqui") — ou justificação formal de que não faz sentido (ex.: B11.7/B11.1 são só-browser por natureza) | B11.1/.5/.6/.7 |
 | Nomes de rotas internas em inglês (B1): confirmar que nenhuma página nova desde B1 nasceu com nome em português | **contínuo**: cada bloco novo tem de seguir a convenção | B1 |
 
@@ -208,6 +210,33 @@ Entra na lista `CENAS`, depois da da cartela, no mesmo commit que os vídeos `we
       await clicar(page, page.getByTestId("sorteio-sortear"));
       await ir(page, page.getByTestId("sorteio-prova"));
       await legenda(page, T("A ligação leva só números, nunca nomes", "The link carries only numbers, never names"), 2400);
+    },
+  },
+```
+
+## Cena do vídeo do sorteio em ecrã inteiro (#501), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, depois da do sorteio, no mesmo commit que os vídeos `web_palco_pt.mp4`/`web_palco_en.mp4` e que a
+`Funcionalidade("palco", …)` do comentário em `core/tutorial.py`.
+
+```ts
+  {
+    id: "palco",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/sorteio" : `/${lg}/sorteio`);
+      await expect(page.getByTestId("sorteio-sortear")).toBeVisible();
+      await legenda(page, T("Sorteio em ecrã inteiro, para projetar", "Full-screen draw, to project"), 2000);
+      await escrever(page, page.getByTestId("sorteio-n"), "2");
+      await escrever(page, page.getByTestId("sorteio-semente"), "drand:5000000:abcdef");
+      await escrever(page, page.getByTestId("sorteio-palco-titulo"), T("Rifa da Turma", "Class raffle"));
+      await clicar(page, page.getByTestId("sorteio-palco"));
+      await expect(page.getByTestId("palco-vencedor")).toBeVisible({ timeout: 8000 });
+      await legenda(page, T("Um prémio de cada vez", "One prize at a time"), 2400);
+      await clicar(page, page.getByTestId("palco-avancar"));
+      await expect(page.getByTestId("palco-vencedor")).toBeVisible({ timeout: 8000 });
+      await legenda(page, T("Enter ou Espaço avança, Esc sai", "Enter or Space moves on, Esc leaves"), 2400);
+      await clicar(page, page.getByTestId("palco-avancar"));
+      await legenda(page, T("No fim, todos os números", "At the end, all the numbers"), 2400);
     },
   },
 ```

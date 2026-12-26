@@ -55,6 +55,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Numerar por pilha:** corte juntas as folhas de cada PDF e cada monte de bilhetes sai já por ordem. Escolhe-se em «Ordem dos números».
 - **Folha de entrega dos blocos:** diga quantos bilhetes leva cada bloco e descarregue um PDF com uma linha por bloco, com espaço para o vendedor, a data, os vendidos, os devolvidos e a rubrica.
 - **Sortear só os bilhetes vendidos:** no [sorteio](/sorteio), abra a lista de bilhetes ou cole os números e só esses entram. Os nomes não saem do seu aparelho, e quem recebe a ligação confirma que lista entrou.
+- **Sorteio em ecrã inteiro:** para projetar na festa. No [sorteio](/sorteio), o título, uma contagem curta e o número vencedor em letras enormes, um prémio de cada vez.
 
 ### Melhorado
 - **Tutorial e Ajuda unificados** numa só secção coerente, mais fácil de navegar.
