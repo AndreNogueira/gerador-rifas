@@ -123,6 +123,7 @@ def gerar(p: Pedido, rotulos: dict) -> bytes:
     (chaves: titulo, quantidade, paginas, tamanho, tamanho_modelo, cor, cor_sim, cor_nao, numeracao,
     numeracao_valor, picote, sim, nao, blocos, blocos_valor, acabamento, acabamento_marcas, acabamento_reto).
     O picotado e o numero de bilhetes por bloco ficam por preencher a mao. Nao se promete sangria nem PDF/X.
+    `rotulos["ordem"]` e `["ordem_pilha"]` (opcionais): a linha de um lote numerado por pilha, que se corta com cada PDF todo junto.
     `rotulos["rodape"]` (opcional): uma linha pequena no fundo, com o endereco do guia para graficas."""
     from reportlab.pdfgen import canvas
     letras.registar()
@@ -140,6 +141,7 @@ def gerar(p: Pedido, rotulos: dict) -> bytes:
         (rotulos["tamanho"], p.tamanho or rotulos["tamanho_modelo"]),
         (rotulos["cor"], rotulos["cor_sim"] if p.cor else rotulos["cor_nao"]),
         (rotulos["numeracao"], rotulos["numeracao_valor"]),
+        *(((rotulos["ordem"], rotulos["ordem_pilha"]),) if rotulos.get("ordem") else ()),
         (rotulos["picote"], (rotulos["sim"], rotulos["nao"])),
         (rotulos["blocos"], rotulos["blocos_valor"]),
         (rotulos["acabamento"], rotulos["acabamento_marcas"] if p.marcas else rotulos["acabamento_reto"]),

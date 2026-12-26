@@ -40,7 +40,8 @@ def ler_inteiro(txt: str, campo: str) -> int:
 
 
 def trabalho_de_campos(saida: str, nome: str, inicio: str, fim: str, max_ficheiro: str, digitos: str, modo: str,
-                       prefixos: str = "", saltar: str = "", cor_serie: bool = False, cor_numeros: str = "") -> Trabalho:
+                       prefixos: str = "", saltar: str = "", cor_serie: bool = False, cor_numeros: str = "",
+                       por_pilha: bool = False) -> Trabalho:
     """Os 6 campos de texto + o modo («varios» | «unico») -> Trabalho. A ordem em que os campos se leem (e portanto qual
     o erro que aparece primeiro) e: De, Ate, Maximo por ficheiro (so no modo «varios»), Algarismos e, por fim, os prefixos
     (series) e os numeros a saltar (opcionais: vazios nao mudam nada)."""
@@ -63,6 +64,7 @@ def trabalho_de_campos(saida: str, nome: str, inicio: str, fim: str, max_ficheir
         tr.saltar = series.ler_saltar(saltar)
     tr.cor_por_serie = bool(cor_serie)
     tr.cor_numeros = marca.cor_de_hex(cor_numeros)
+    tr.por_pilha = bool(por_pilha)
     return tr
 
 
@@ -134,9 +136,11 @@ def texto_da_receita(tr: Trabalho, preco: tuple[int, moeda.Moeda], lingua: str) 
 
 def titulo_da_previa(tr: Trabalho, n: int) -> tuple[str, dict]:
     """(chave, parametros) do titulo da pre-visualizacao do pedido `tr` com `n` rifas por pagina: o primeiro e o ultimo numero que la estao
-    desenhados, com o prefixo da 1.a serie. Igual na app Windows e na webapp."""
-    nums = numeros_da_previa(n, tr.inicio, tr.digitos, tr.fim, tr.saltar)
+    desenhados, com o prefixo da 1.a serie. Por pilha a folha salta de monte em monte: dizem-se os primeiros. Igual na app Windows e na webapp."""
+    nums = numeros_da_previa(n, tr.inicio, tr.digitos, tr.fim, tr.saltar, tr.por_pilha, tr.por_ficheiro)
     prefixo = tr.prefixos[0] if tr.prefixos else ""
+    if tr.por_pilha:
+        return "previa_titulo_pilha", {"numeros": ", ".join(prefixo + x for x in nums[:3]) + ("…" if len(nums) > 3 else "")}
     return "previa_titulo_n", {"de": prefixo + nums[0], "ate": prefixo + nums[-1]}
 
 
@@ -145,4 +149,5 @@ def previa_png(prep, tr: Trabalho, dpi: int = 200) -> bytes:
     E o que a app Windows mostra no visor; a webapp faz o mesmo em PDF (trabalhos.previa)."""
     from .motor import pagina_previa
     return pagina_previa(prep, tr.inicio, tr.digitos, tr.fim, dpi, tr.prefixos[0] if tr.prefixos else "",
-                         series.cor_da_serie(tr, 0) or tr.cor_numeros, tr.saltar, tr.marca, tr.assinatura, tr.prefixos)
+                         series.cor_da_serie(tr, 0) or tr.cor_numeros, tr.saltar, tr.marca, tr.assinatura, tr.prefixos,
+                         tr.por_pilha, tr.por_ficheiro)

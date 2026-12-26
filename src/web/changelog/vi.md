@@ -50,6 +50,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Mẫu vé số bốc thăm để in:** trang mới với 25 thiết kế xếp theo dịp; mỗi thiết kế mở trình tạo với thiết kế đó đã được chọn.
 - **Bảng bốc thăm 100 số:** một trang A4 với 100 ô, từ 00 đến 99 hoặc từ 1 đến 100, để viết tay tên người nhận từng số. Cuối trang có liên kết đến phần bốc thăm.
 - **Hướng dẫn cho xưởng in:** trang mới dành cho người in vé bốc thăm cho khách hàng, từ đơn hàng đến giao hàng, được liên kết từ trang chủ, API và phiếu đặt hàng.
+- **Đánh số theo chồng:** cắt chung các tờ của mỗi PDF, mỗi chồng vé sẽ có sẵn thứ tự. Chọn ở “Thứ tự các số”.
 
 ### Đã cải thiện
 - **Hướng dẫn và Trợ giúp hợp nhất** thành một mục.

@@ -453,6 +453,25 @@ export function CartaoNumeros({
         />
         {t("web_cor_serie")}
       </label>
+      <fieldset className="modo" aria-describedby="dica-ordem" data-testid="ordem">
+        <legend>{t("web_ordem")}</legend>
+        {(["", "1"] as const).map((v) => (
+          <label key={v} className="opcao">
+            <input
+              type="radio"
+              name="ordem"
+              value={v}
+              checked={(campos.por_pilha === "1" ? "1" : "") === v}
+              onChange={() => mudar("por_pilha", v)}
+              data-testid={v ? "ordem-pilha" : "ordem-folha"}
+            />
+            {t(v ? "web_ordem_pilha" : "web_ordem_folha")}
+          </label>
+        ))}
+      </fieldset>
+      <p className="suave dica" id="dica-ordem">
+        {t("web_ordem_dica")}
+      </p>
       <MarcaPropria campos={campos} mudar={mudar} />
       <Estado cor={resumo?.aviso ? "aviso" : "suave"} testid="resumo" id="resumo-numeros" anunciar>
         {resumo?.texto ?? ""}

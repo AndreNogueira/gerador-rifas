@@ -34,9 +34,12 @@ const AVISO_EXPIRA_S = 5 * 60; // avisar quando faltarem 5 minutos para a sessã
 const VERIFICAR_EXPIRA_MS = 20_000;
 const FOLGA_EXPIRA_S = 90; // o servidor apaga as sessões fora de prazo de minuto a minuto: perguntar antes disso ressuscitava-a
 
-/** Os campos que mudam a página final: o nome do ficheiro, o tamanho máximo de cada um e o preço (que só serve para a conta) não contam. */
+/**
+ * Os campos que mudam a página final: o nome do ficheiro e o preço (que só serve para a conta) não contam. O tamanho máximo de cada ficheiro só conta
+ * por pilha: os números da 1.ª folha dependem de quantas folhas tem o ficheiro.
+ */
 export const chaveDaPrevia = (c: Campos): string =>
-  JSON.stringify({ ...c, nome: "", max_ficheiro: "", preco: "" });
+  JSON.stringify({ ...c, nome: "", max_ficheiro: c.por_pilha === "1" ? c.max_ficheiro : "", preco: "" });
 
 export const aCorrer = (s: Sessao | null): boolean => !!s && A_CORRER.includes(s.trabalho.estado);
 

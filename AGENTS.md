@@ -246,6 +246,7 @@ docs/        análise, planos e guias técnicos
 ### Motor (`src/core`)
 - `core.preparar(template, algarismos)` → `Preparado` (não serializável entre processos: recriar no worker, ≈1 s) → `core.gerar(Trabalho, Preparado)` → `core.verificar`.
 - Nomes privados (`core._arrumar`, `_f`, …) estão reexportados em `core/__init__.py` só porque os testes os usam; funções de imagem (`_segmentar`, …) acedem-se por `core.motor`.
+- **Ordem dos números (`motor.em_linhas`):** folha a folha (por omissão) ou por pilha (`Trabalho.por_pilha`), sempre **por ficheiro**: cada posição da folha leva números seguidos e só a última folha fica incompleta. Listas, CSV e folha de controlo não mudam (crescentes).
 - API baseada em `Path`; `entradas.preparar_de_bytes(...)` adapta para bytes/temporários e `core.pdf_da_previa(prep, inicio, digitos)` gera a pré-visualização. Cancelamento usa `.is_set()` (compatível com `multiprocessing.Event`).
 
 ### Webapp (`src/web`)
