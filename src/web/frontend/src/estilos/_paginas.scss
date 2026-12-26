@@ -1309,10 +1309,10 @@ dialog.palco {
       min-height: 44px;
     }
   }
-  // o número escolhido, o nome dele e o que se pode fazer: as mesmas duas linhas esteja ou não algum escolhido, para nada saltar
+  // o número escolhido, o nome dele e o que se pode fazer: a mesma altura esteja ou não algum escolhido, para nada saltar
   .quadro-painel {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-columns: minmax(0, 14rem) minmax(0, 1fr) auto auto;
     align-items: center;
     gap: 8px 12px;
     padding: 12px 16px;
@@ -1330,6 +1330,19 @@ dialog.palco {
     [aria-disabled="true"] {
       opacity: 0.45;
       cursor: default;
+    }
+
+    // no telemóvel o nome leva a linha toda: ao lado de um botão ficava com três letras à vista
+    @media (max-width: 40rem) {
+      grid-template-columns: minmax(0, 1fr) auto;
+
+      p,
+      input {
+        grid-column: 1 / -1;
+      }
+      button {
+        padding-inline: 6px;
+      }
     }
   }
   // um quadro grande rola aqui dentro: a imagem, o sorteio e o ficheiro ficam logo por baixo, e não 200 linhas depois
@@ -1370,7 +1383,12 @@ dialog.palco {
     &.ocupado {
       border-color: transparent;
       background:
-        linear-gradient(to top right, transparent calc(50% - 1px), currentcolor 0 calc(50% + 1px), transparent 0),
+        linear-gradient(
+          to bottom right,
+          transparent calc(50% - 1px),
+          color-mix(in srgb, var(--texto) 50%, var(--cartao)) 0 calc(50% + 1px),
+          transparent 0
+        ),
         color-mix(in srgb, var(--texto) 16%, var(--cartao));
       font-weight: 500;
     }

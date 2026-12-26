@@ -137,17 +137,19 @@ export function desenhar(c: Tela, q: Quadro, pagina: number, comNomes: boolean, 
   }
 
   const l = (util - (colunas - 1) * FOLGA) / colunas;
+  const caixa = comNomes ? 84 : l; // com nomes, o número fica à esquerda e o risco é só dele
+  letraQueCabe(c, String(q.ate), caixa - 16, comNomes ? 32 : 44, 14); // a mesma letra para todos: a do número mais comprido
+  const letraDosNumeros = c.font;
   numeros.forEach((n, i) => {
     const cx = MARGEM + (i % colunas) * (l + FOLGA);
     const cy = TOPO + Math.floor(i / colunas) * (altura + FOLGA);
     const nome = q.ocupados.get(n);
     const ocupado = nome !== undefined;
-    const caixa = comNomes ? 84 : l; // com nomes, o número fica à esquerda e o risco é só dele
     quadrado(c, cx, cy, l, altura, ocupado);
     if (ocupado) risco(c, cx, cy, caixa, altura);
     c.fillStyle = ocupado ? APAGADO : TINTA;
     c.textAlign = "center";
-    letraQueCabe(c, String(n), caixa - 16, comNomes ? 32 : 44, 14);
+    c.font = letraDosNumeros;
     c.fillText(String(n), cx + caixa / 2, cy + altura / 2 + 2);
     c.textAlign = "left";
     if (!comNomes || !nome?.trim()) return;

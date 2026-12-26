@@ -49,8 +49,11 @@ function filtrar(q: Dados, filtro: Filtro, procura: string): number[] {
   });
 }
 
-/** Quantas colunas cabem com quadrados de pelo menos 44 px: 5, 10 ou 20, para os números acabarem sempre no mesmo algarismo em cada coluna. */
-const colunasPara = (largura: number) => (largura >= 1000 ? 20 : largura >= 500 ? 10 : 5);
+/**
+ * Quantas colunas cabem com quadrados de pelo menos 44 px (e 6 de folga): 20, 10 ou 5, para os números de cada coluna acabarem sempre no mesmo
+ * algarismo; 4 só nos telemóveis mais estreitos.
+ */
+const colunasPara = (largura: number) => [20, 10, 5].find((c) => c * 50 + 2 <= largura) ?? 4;
 
 const Celula = memo(function Celula({
   n,
@@ -563,15 +566,6 @@ export function Quadro() {
                   ? t("web_quadro_toque")
                   : t(nome === undefined ? "web_quadro_n_livre" : "web_quadro_n_ocupado", { n: escolhido })}
               </p>
-              <button
-                type="button"
-                className="texto"
-                onClick={desfazer}
-                aria-disabled={!anteriores.length}
-                data-testid="quadro-desfazer"
-              >
-                {t("web_editor_desfazer")}
-              </button>
               {/* sem corretor nem preenchimento automático: há browsers que enviam ou guardam o que se escreve */}
               <input
                 ref={campoNome}
@@ -602,6 +596,15 @@ export function Quadro() {
                 data-testid="quadro-libertar"
               >
                 {t("web_quadro_libertar")}
+              </button>
+              <button
+                type="button"
+                className="texto"
+                onClick={desfazer}
+                aria-disabled={!anteriores.length}
+                data-testid="quadro-desfazer"
+              >
+                {t("web_editor_desfazer")}
               </button>
             </form>
             {vistos.length ? (

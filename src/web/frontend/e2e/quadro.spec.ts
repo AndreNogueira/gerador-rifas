@@ -154,7 +154,8 @@ test.describe("telemóvel", () => {
 
   test("escolher um número não empurra os quadrados", async ({ page }) => {
     await abrir(page, 100);
-    const topo = async () => (await page.getByTestId("quadro-grelha").boundingBox())?.y;
+    const topo = () =>
+      page.getByTestId("quadro-grelha").evaluate((e) => Math.round(e.getBoundingClientRect().top + scrollY));
     const antes = await topo();
     await numero(page, 1).tap();
     expect(await topo()).toBe(antes);
@@ -163,7 +164,7 @@ test.describe("telemóvel", () => {
   });
 });
 
-for (const lingua of ["/de", "/ru", "/el", ""])
+for (const lingua of ["/de", "/ru", "/el", "/vi", "/uk", ""])
   test(`a 320 px nada transborda e os alvos têm 44 px (${lingua || "/pt"})`, async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 700 });
     await abrir(page, 1000, umEmCada(2, 1000), lingua);
@@ -177,6 +178,10 @@ for (const lingua of ["/de", "/ru", "/el", ""])
         .map(({ e, r }) => `${e.dataset.testid ?? e.dataset.n ?? e.textContent} ${r.width}x${r.height}`),
     );
     expect(pequenos).toEqual([]);
+    const cortados = await page
+      .locator(".quadro button")
+      .evaluateAll((todos) => todos.filter((b) => b.scrollWidth > b.clientWidth).map((b) => b.textContent));
+    expect(cortados).toEqual([]);
   });
 
 test("sem falhas de acessibilidade na grelha e no painel", async ({ page }) => {
