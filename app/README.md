@@ -15,7 +15,7 @@ marca, passos numerados com cores próprias, botão «Gerar» em magenta), as me
 
 O menu **Extras** abre janelas à parte (a janela principal e as capturas do tutorial ficam como estavam); tudo vale só para a sessão e «Limpar tudo» repõe-no:
 
-- **Séries, cor e logótipo…**: prefixos (`A-, B-, C-`: cada série tem os seus PDFs), números a saltar (`13, 100-110`), uma cor para cada série, a **cor dos números**, o **logótipo** da associação
+- **Séries, cor e logótipo…**: prefixos (`A-, B-, C-`: cada série tem os seus PDFs), números a saltar (`13, 100-110`), um **sufixo** (`-A`: 0001-A), **de quanto em quanto** se conta (2: 0001, 0003, 0005…), uma cor para cada série, a **cor dos números**, o **logótipo** da associação
   (PNG ou JPG até 2 MB, num canto de cada rifa, só em templates de uma rifa) e as **marcas de corte** nas margens da folha (margem de pelo menos 3 mm).
 - **Galeria de desenhos…**: 25 desenhos prontos (Bosque, Quermesse, Natal, Páscoa, Futebol, Cinema…) com título, organização, prémios e data; «Usar este desenho» cria o modelo e os algarismos. Os textos podem ter latim estendido, vietnamita, grego, cirílico, chinês, japonês e coreano (não hindi, árabe nem hebraico).
 - **Sorteio…**: sorteio verificável (a mesma resposta que a página do site) com um código público do sorteio; há um botão para a aleatoriedade do drand (precisa de internet).

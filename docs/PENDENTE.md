@@ -23,6 +23,7 @@ a fase:
 | Vídeos de **numerar por pilha** (#498), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (sem ele o tópico, já traduzido, não aparece no tutorial) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_pilha` em `fazer_videos_windows.py` e a do site mais abaixo | #498 |
 | Vídeos da **folha de entrega dos blocos** (#499), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (o tópico `tut_f_entrega_*` já está traduzido); a janela `app/extras.py::FolhaDeEntrega` falta provar num Windows com ecrã (`teste_extras.py`) | **bloqueado**: chave do bucket (`docs/ASSETS.md`) e, no Windows, ecrã. Cenas: `cena_entrega` em `fazer_videos_windows.py` e a do site mais abaixo | #499 |
 | Vídeos de **sortear só os bilhetes vendidos** (#500), site e Windows, e o registo `lista_sorteio` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket e, para o de Windows, um ecrã. A cena do site está mais abaixo; a de Windows está por escrever | #500 |
+| Vídeos de **numerar de 2 em 2 e sufixo** (#503), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (sem ele o tópico, já traduzido, não aparece no tutorial) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_passo` em `fazer_videos_windows.py` e a do site mais abaixo | #503 |
 | Vídeos de **«Os meus guardados»** na app Windows (#266) e `"windows"` no registo `guardados` de `core/tutorial.py` | **bloqueado**: precisa de um Windows com ecrã. A janela (`app/extras.py::Guardados`) e a cena (`cena_guardados` em `fazer_videos_windows.py`) estão feitas |
 | Paridade na app Windows (`app/extras.py` + `app.tutorial.py`) para: ficha de encomenda (B11.6), mensagem WhatsApp (B11.7), reconciliação de vendas em numerário (B11.1), vários prémios no sorteio (B11.5) | **por decidir pelo dono** (decisão de 2026-12-19 registada na tabela de progresso: "ambiente sem ecrã, não verificável aqui") — ou justificação formal de que não faz sentido (ex.: B11.7/B11.1 são só-browser por natureza) | B11.1/.5/.6/.7 |
 | Nomes de rotas internas em inglês (B1): confirmar que nenhuma página nova desde B1 nasceu com nome em português | **contínuo**: cada bloco novo tem de seguir a convenção | B1 |
@@ -208,6 +209,31 @@ Entra na lista `CENAS`, depois da da cartela, no mesmo commit que os vídeos `we
       await clicar(page, page.getByTestId("sorteio-sortear"));
       await ir(page, page.getByTestId("sorteio-prova"));
       await legenda(page, T("A ligação leva só números, nunca nomes", "The link carries only numbers, never names"), 2400);
+    },
+  },
+```
+
+## Cena do vídeo de numerar de 2 em 2 e sufixo (#503), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, depois da das séries, no mesmo commit que os vídeos `web_passo_pt.mp4`/`web_passo_en.mp4` e que a
+`Funcionalidade("passo", …)`, pela mesma razão que a da cartela.
+
+```ts
+  {
+    id: "passo",
+    template: UMA_RIFA,
+    rodar: async (page, T) => {
+      await legenda(page, T("Numerar de 2 em 2 e sufixo", "Count by 2 and suffix"));
+      await escrever(page, page.getByTestId("ate"), "100");
+      await escrever(page, page.getByTestId("passo"), "2");
+      await legenda(page, T("«De quanto em quanto»: 2", "“Count by”: 2"), 1600);
+      await escrever(page, page.getByTestId("sufixo"), "-A");
+      await legenda(page, T("«Sufixo»: um texto depois dos algarismos", "“Suffix”: a text after the digits"), 1600);
+      await expect(page.getByTestId("resumo")).toContainText("0099-A");
+      await legenda(page, T("O resumo diz o último que existe: 0099-A", "The summary shows the last one that exists: 0099-A"), 2400);
+      await clicar(page, page.getByTestId("previa"));
+      await expect(page.getByTestId("titulo-visor")).toContainText("0003-A");
+      await legenda(page, T("Só saem os ímpares, no bilhete e no talão", "Only odd numbers are printed, on the ticket and on the stub"), 3600);
     },
   },
 ```

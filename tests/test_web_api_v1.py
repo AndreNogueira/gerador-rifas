@@ -392,6 +392,21 @@ def test_a_ordem_por_pilha_e_por_item_e_por_ficheiro(cliente, tmp_path):
     assert cliente.post("/api/v1/batches", json=corpo, headers=cliente.h).status_code == 422
 
 
+def test_step_e_suffix_contam_so_os_numeros_que_existem(cliente, tmp_path):
+    corpo = _itens((1, 20))
+    corpo["items"][0] |= {"step": 3, "suffix": "-A", "per_file": None}
+    ensaio = cliente.post("/api/v1/batches?dry_run=true", json=corpo, headers=cliente.h).json()
+    assert ensaio["numbers_total"] == 7
+    id_ = _preparar(cliente, corpo)
+    assert cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h).status_code == 202 and _esperar(cliente, id_)["state"] == "done"
+    pdf = cliente.get(f"/api/v1/batches/{id_}/items/0/download", headers=cliente.h).content
+    (tmp_path / "x.pdf").write_bytes(pdf)
+    assert sorted({n for folha in numeros_pdf(tmp_path / "x.pdf", 4) for n in folha}) == ["0001", "0004", "0007", "0010", "0013", "0016", "0019"]
+    assert "0019-A" in "".join(PdfReader(io.BytesIO(pdf)).pages[-1].extract_text().split())
+    for mau in ({"step": 0}, {"step": 1001}, {"suffix": "A1"}, {"suffix": "ABCDEFG"}):
+        assert cliente.post("/api/v1/batches", json={"items": [corpo["items"][0] | mau]}, headers=cliente.h).status_code == 422, mau
+
+
 def test_lote_de_ponta_a_ponta(cliente):
     id_ = _preparar(cliente, _itens((1, 20), (101, 125)))
     r = cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h)

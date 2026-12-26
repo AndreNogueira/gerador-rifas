@@ -144,3 +144,47 @@ def test_por_pilha_na_previa_no_zip_na_lista_e_na_ficha(c, tmp_path):
     fichas = [PdfReader(io.BytesIO(c.post(f"/api/sessoes/{s}/ficha-encomenda.pdf", json={**campos, "por_pilha": v}, headers=h).content)).pages[0].extract_text()
               for v in ("", "1")]
     assert "ORDEM DOS NÚMEROS" not in fichas[0] and "ORDEM DOS NÚMEROS" in fichas[1] and "Por pilha: cortar juntas" in fichas[1]
+
+
+# ------------------------------------------------------------------ #503: de quanto em quanto e sufixo
+def test_passo_e_sufixo_no_resumo_na_previa_no_zip_nas_listas_e_na_ficha(c, tmp_path):
+    from conftest import numeros_pdf
+    from pypdf import PdfReader
+    s, h = _sessao_pronta(c), {"X-Lingua": "pt"}
+    campos = {**CAMPOS, "fim": "24", "max_ficheiro": "10", "passo": "2", "sufixo": "-X", "preco": "2"}
+    r = c.post(f"/api/sessoes/{s}/calcular", json=campos, headers=h).json()
+    assert r["resumo"]["texto"] == "12 números · 2 PDFs · 3 páginas no total · 0001-X, 0003-X… 0023-X"
+    assert r["receita"]["texto"] == "12 bilhetes a 2,00 € = 24,00 € se vender todos."
+    r = c.post(f"/api/sessoes/{s}/previa", json=campos, headers=h)
+    assert r.json()["previa"]["titulo"] == "Pré-visualização · números 0001-X a 0009-X"
+    assert c.post(f"/api/sessoes/{s}/gerar", json=campos, headers=h).status_code == 202 and _ate_ao_fim(c, s)["estado"] == "ok"
+    z = zipfile.ZipFile(io.BytesIO(c.get(f"/api/sessoes/{s}/descarregar").content))
+    assert sorted(z.namelist()) == ["Rifa - 0001 - 0019.pdf", "Rifa - 0021 - 0023.pdf"]
+    (tmp_path / "x.pdf").write_bytes(z.read("Rifa - 0021 - 0023.pdf"))
+    assert [sorted(set(x)) for x in numeros_pdf(tmp_path / "x.pdf", 4)] == [["0021", "0023"]]
+    linhas = c.post("/api/exportar/lista.csv", json=campos, headers=h).text.splitlines()[1:]
+    assert [x.split(";")[1] for x in linhas] == [f"{n:04d}-X" for n in range(1, 24, 2)]
+    ficha = PdfReader(io.BytesIO(c.post(f"/api/sessoes/{s}/ficha-encomenda.pdf", json=campos, headers=h).content)).pages[0].extract_text()
+    assert "12" in ficha and "24" not in ficha
+
+
+def test_o_teto_conta_os_numeros_que_existem_e_o_erro_diz_o_campo(c):
+    s = _sessao_pronta(c)
+    calc = lambda **kw: c.post(f"/api/sessoes/{s}/calcular", json={**CAMPOS, **kw}, headers={"X-Lingua": "pt"}).json()["resumo"]  # noqa: E731
+    assert calc(fim="200")["campo"] == "fim" and calc(fim="200", passo="2")["campo"] == "" and calc(fim="201", passo="2")["campo"] == "fim"      # MAX_NUMEROS = 100
+    assert calc(passo="0")["campo"] == "passo" and calc(sufixo="A1")["campo"] == "sufixo"
+    assert c.post(f"/api/sessoes/{s}/gerar", json={**CAMPOS, "passo": "0"}, headers={"X-Lingua": "pt"}).status_code == 422
+    antigo = {k: v for k, v in CAMPOS.items() if k not in ("passo", "sufixo")}                                       # quem ainda tem a pagina anterior aberta
+    assert c.post(f"/api/sessoes/{s}/calcular", json=antigo, headers={"X-Lingua": "pt"}).json()["resumo"]["texto"].startswith("12 números")
+
+
+def test_as_metricas_contam_os_numeros_com_o_passo():
+    from core import pedido
+    from web import rotas, trabalhos
+    from web.modelos import Campos
+    from web.sessoes import trabalho_dos_campos
+    campos = Campos(**{**CAMPOS, "fim": "1000", "passo": "5", "sufixo": "-A", "prefixos": "A-, B-", "por_pilha": "1"})
+    estado = type("S", (), {"tpl_nome": "t", "alg_nome": "a"})()
+    tr = trabalho_dos_campos(campos)
+    assert trabalhos.tamanho_do_pedido(*rotas.generation_arguments(Path("x"), estado, campos, tr, None, "exemplo.pt")) == (400, True)
+    assert pedido.series.contar(tr) == 400

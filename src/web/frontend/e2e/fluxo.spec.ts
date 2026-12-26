@@ -60,6 +60,19 @@ test.describe("o gerador, de ponta a ponta", () => {
     expect(f.nome).toBe("Pilha - 0001 - 0023.pdf");
   });
 
+  test("de 2 em 2 e com sufixo, o resumo, a pré-visualização e o ficheiro param no último que existe", async ({
+    page,
+  }) => {
+    await prepararFicheiros(page);
+    await page.getByTestId("ate").fill("100");
+    await page.getByTestId("passo").fill("2");
+    await page.getByTestId("sufixo").fill("-A");
+    await expect(page.getByTestId("resumo")).toContainText("0001-A, 0003-A… 0099-A");
+    await expect(page.getByTestId("titulo-visor")).toContainText("0001-A a 00", { timeout: 10_000 });
+    const f = await gerarEDescarregar(page, "Impares", "24");
+    expect(f.nome).toBe("Impares - 0001 - 0023.pdf");
+  });
+
   test("várias séries com saltos dão um ZIP com um PDF por série", async ({ page }) => {
     await prepararFicheiros(page);
     await page.getByTestId("ate").fill("10");
