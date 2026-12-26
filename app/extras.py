@@ -20,7 +20,7 @@ from PIL import Image
 
 import ambiente          # noqa: F401  (poe ..\src no sys.path)
 import core
-from core import calendario_atividades, cartaz, cartela, editor, editor_modelo, etiquetas, galeria, guardados, guardados_armazem as armazem, i18n, marca, moeda, precario, precario_catalogo, sorteio, vales
+from core import calendario_atividades, cartaz, cartela, editor, editor_modelo, etiquetas, galeria, guardados, guardados_armazem as armazem, i18n, marca, moeda, precario, precario_catalogo, sorteio, sorteio_lista, vales
 from core.i18n import t
 from core.tema import hex_para_rgb
 from tema import C, FONTE
@@ -103,8 +103,8 @@ class Janela(ctk.CTkToplevel):
         return ctk.CTkCheckBox(pai, text=texto, variable=var, text_color=C["texto"], fg_color=C["acento"], hover_color=C["acento_h"],
                                border_color=C["borda"], checkmark_color=C["sobre_acento"], font=ctk.CTkFont(FONTE, 13), **kw)
 
-    def cartao(self, titulo: str = "") -> ctk.CTkFrame:
-        c = ctk.CTkFrame(self, corner_radius=14, fg_color=C["cartao"], border_width=1, border_color=C["borda"])
+    def cartao(self, titulo: str = "", pai=None) -> ctk.CTkFrame:
+        c = ctk.CTkFrame(pai or self, corner_radius=14, fg_color=C["cartao"], border_width=1, border_color=C["borda"])
         c.pack(fill="x", padx=14, pady=(12, 0))
         if titulo:
             ctk.CTkLabel(c, text=titulo, anchor="w", text_color=C["texto"], font=ctk.CTkFont(FONTE, 14, "bold")).pack(
@@ -463,13 +463,22 @@ class Galeria(Janela):
 
 # ------------------------------------------------------------------ sorteio verificável
 class Sorteio(Janela):
+    """O sorteio do site: os mesmos dados dão os mesmos números. Com «Só entram os números de uma lista» (#500) lê-se a lista com
+    `core.sorteio_lista`; do ficheiro só ficam os números, e a impressão digital deles é a que a página mostra."""
+
     def __init__(self, app):
-        super().__init__(app, t("web_sorteio"), 640, 700)
+        super().__init__(app, t("web_sorteio"), 660, 700)
         self.v_de, self.v_ate = tk.StringVar(value=app.v_inicio.get()), tk.StringVar(value=app.v_fim.get())
         self.v_quantos, self.v_saltar = tk.StringVar(value="1"), tk.StringVar(value=app.v_saltar.get())
         self.v_semente = tk.StringVar()
-        self.etiqueta(self, t("web_sorteio_intro"), wraplength=590).pack(fill="x", padx=18, pady=(14, 0))
-        c = self.cartao()
+        self.v_usa_lista = tk.BooleanVar(value=False)
+        self.texto_lista, self.coluna, self.linhas = "", None, None
+        self.leitura: sorteio_lista.Leitura | None = None
+        self._espera = None
+        corpo = ctk.CTkScrollableFrame(self, fg_color="transparent")                       # com a lista aberta não cabe num ecrã pequeno: rola
+        corpo.pack(fill="both", expand=True)
+        self.etiqueta(corpo, t("web_sorteio_intro"), wraplength=590).pack(fill="x", padx=18, pady=(14, 0))
+        c = self.cartao(pai=corpo)
         g = ctk.CTkFrame(c, fg_color="transparent")
         g.pack(fill="x", padx=16, pady=12)
         for i, (rotulo, var, larg) in enumerate(((t("de"), self.v_de, 110), (t("ate"), self.v_ate, 110),
@@ -478,27 +487,157 @@ class Sorteio(Janela):
             app._entrada(g, var, width=larg).grid(row=1, column=i, sticky="w", padx=(0 if i == 0 else 12, 0))
         self.etiqueta(c, t("web_saltar")).pack(fill="x", padx=16)
         app._entrada(c, self.v_saltar, placeholder_text="13, 100-110").pack(fill="x", padx=16, pady=(0, 8))
-        self.etiqueta(c, t("web_sorteio_semente")).pack(fill="x", padx=16)
+        cx = self.caixa(c, t("web_sorteio_lista"), self.v_usa_lista, command=self._ligar_lista)
+        cx.pack(anchor="w", padx=16, pady=(0, 10))
+        self.f_lista = ctk.CTkFrame(c, fg_color="transparent")
+        self._painel_da_lista(self.f_lista)
+        self._depois_da_lista = self.etiqueta(c, t("web_sorteio_semente"))
+        self._depois_da_lista.pack(fill="x", padx=16)
         app._entrada(c, self.v_semente).pack(fill="x", padx=16)
         self.etiqueta(c, t("web_sorteio_semente_dica"), wraplength=560).pack(fill="x", padx=16, pady=(4, 0))
         app._botao(c, t("web_sorteio_drand"), self._drand, width=220, height=34).pack(anchor="w", padx=16, pady=(8, 12))
-        linha = ctk.CTkFrame(self, fg_color="transparent")
+        linha = ctk.CTkFrame(corpo, fg_color="transparent")
         linha.pack(fill="x", padx=14, pady=(10, 0))
         self.b_sortear = app._botao(linha, t("web_sorteio_sortear"), self.sortear, True, height=42)
         self.b_sortear.pack(side="left", fill="x", expand=True)
-        self.l_estado = self.etiqueta(self, "", wraplength=590)
+        self.l_estado = self.etiqueta(corpo, "", wraplength=590)
         self.l_estado.pack(fill="x", padx=18, pady=(8, 0))
-        self.etiqueta(self, t("web_sorteio_resultado"), suave=False).pack(fill="x", padx=18, pady=(8, 2))
-        self.saida = ctk.CTkTextbox(self, height=130, corner_radius=8, fg_color=C["cartao"], text_color=C["texto"], border_width=1,
+        self.etiqueta(corpo, t("web_sorteio_resultado"), suave=False).pack(fill="x", padx=18, pady=(8, 2))
+        self.saida = ctk.CTkTextbox(corpo, height=130, corner_radius=8, fg_color=C["cartao"], text_color=C["texto"], border_width=1,
                                     border_color=C["borda"], font=ctk.CTkFont("Consolas", 14), state="disabled")
         self.saida.pack(fill="x", padx=14)
-        self.etiqueta(self, t("web_sorteio_como"), wraplength=590).pack(fill="x", padx=18, pady=(8, 0))
+        self.etiqueta(corpo, t("web_sorteio_como"), wraplength=590).pack(fill="x", padx=18, pady=(8, 0))
         self.numeros: list[int] = []
+        for v in (self.v_de, self.v_ate, self.v_saltar):
+            v.trace_add("write", lambda *_: self._agendar_resumo())
+
+    # -- a lista de vendidos (#500)
+    def _painel_da_lista(self, pai) -> None:
+        app = self.app
+        self.etiqueta(pai, t("web_sorteio_lista_dica"), wraplength=560).pack(fill="x")
+        app._botao(pai, t("web_sorteio_lista_abrir"), self._abrir_lista, height=34).pack(anchor="w", pady=(6, 6))
+        self.etiqueta(pai, t("web_sorteio_lista_colar")).pack(fill="x")
+        self.colar = ctk.CTkTextbox(pai, height=64, corner_radius=8, fg_color=C["campo"], text_color=C["texto"], border_width=1, border_color=C["borda"])
+        self.colar.pack(fill="x")
+        for evento in ("<KeyRelease>", "<<Paste>>", "<<Cut>>"):
+            self.colar.bind(evento, lambda _: self.after(50, self._colada))
+        self.f_tabela = ctk.CTkFrame(pai, fg_color="transparent")
+        self.menus = {}
+        for i, (nome, rotulo) in enumerate((("coluna", "web_sorteio_lista_coluna"), ("linhas", "web_sorteio_lista_linhas"))):
+            self.etiqueta(self.f_tabela, t(rotulo)).grid(row=0, column=i, sticky="w", padx=(0 if i == 0 else 12, 0))
+            self.menus[nome] = ctk.CTkOptionMenu(
+                self.f_tabela, values=[""], width=270, height=32, corner_radius=8, fg_color=C["campo"], button_color=C["borda"],
+                button_hover_color=C["acento_suave"], text_color=C["texto"], dropdown_fg_color=C["cartao"], dropdown_text_color=C["texto"],
+                dropdown_hover_color=C["acento_suave"], font=ctk.CTkFont(FONTE, 13), command=lambda v, n=nome: self._escolher(n, v))
+            self.menus[nome].grid(row=1, column=i, sticky="w", padx=(0 if i == 0 else 12, 0))
+        self.l_lista = self.etiqueta(pai, "", suave=False, wraplength=560)
+        self.l_lista.pack(fill="x", pady=(8, 0))
+        self.b_numeros = app._botao(pai, t("web_sorteio_lista_descarregar"), self._guardar_numeros, height=34)
+        self.b_numeros.pack(anchor="w", pady=(6, 10))
+
+    def _ligar_lista(self) -> None:
+        """Desligada, a lista esquece-se: entram todos."""
+        self.colar.delete("1.0", "end")
+        self.usar_lista("")
+        if self.v_usa_lista.get():
+            self.f_lista.pack(fill="x", padx=16, before=self._depois_da_lista)
+        else:
+            self.f_lista.pack_forget()
+
+    def _abrir_lista(self, ficheiro: str | None = None) -> None:
+        ficheiro = ficheiro or filedialog.askopenfilename(parent=self, title=t("web_sorteio_lista_abrir"),
+                                                          filetypes=[("CSV / TXT", "*.csv *.txt *.tsv"), (t("dlg_tipo_todos"), "*.*")])
+        if not ficheiro:
+            return
+        self.colar.delete("1.0", "end")
+        try:
+            with open(ficheiro, "rb") as f:
+                self.usar_lista(sorteio_lista.texto_de_bytes(f.read(sorteio_lista.MAX_MB * 1_000_000 + 1)))
+        except (OSError, sorteio_lista.ErroLista):
+            self.usar_lista(None)
+
+    def _colada(self) -> None:
+        if self.winfo_exists() and (texto := self.colar.get("1.0", "end-1c")) != self.texto_lista:
+            self.usar_lista(texto)
+
+    def usar_lista(self, texto: str | None) -> None:
+        """Uma lista nova, em texto (None = não se conseguiu ler)."""
+        self.texto_lista, self.coluna, self.linhas = texto, None, None
+        self._ler_lista()
+
+    def _escolher(self, qual: str, valor: str) -> None:
+        nomes = sorteio_lista.nomes_das_colunas if qual == "coluna" else sorteio_lista.nomes_das_linhas
+        self.coluna, self.linhas = (nomes(self.leitura).get(valor), None) if qual == "coluna" else (self.leitura.coluna, nomes(self.leitura).get(valor))
+        self._ler_lista()
+
+    def _ler_lista(self) -> None:
+        self._limpar_resultado()
+        try:
+            self.leitura = None if self.texto_lista is None else sorteio_lista.ler(self.texto_lista, t("web_csv_cabecalho"), self.coluna, self.linhas)
+        except sorteio_lista.ErroLista:
+            self.leitura = None
+        if self.leitura and self.leitura.colunas:
+            for nome, nomes, atual in (("coluna", sorteio_lista.nomes_das_colunas(self.leitura), self.leitura.coluna),
+                                       ("linhas", sorteio_lista.nomes_das_linhas(self.leitura), self.leitura.linhas)):
+                self.menus[nome].configure(values=list(nomes), state="normal" if nomes else "disabled")
+                self.menus[nome].set(next((k for k, v in nomes.items() if v == atual), t("escolher") if nomes else ""))
+            self.f_tabela.pack(fill="x", pady=(8, 0), before=self.l_lista)
+        else:
+            self.f_tabela.pack_forget()
+        self._resumir_lista()
+
+    def _agendar_resumo(self) -> None:
+        """Mudou o intervalo ou os saltos: com milhares de números não se refaz a conta a cada tecla."""
+        self._limpar_resultado()
+        if self._espera:
+            self.after_cancel(self._espera)
+        self._espera = self.after(250, self._resumir_lista)
+
+    def _apurada(self) -> sorteio_lista.Apurada | None:
+        return self.leitura and sorteio_lista.apurar_campos(self.leitura, self.v_de.get(), self.v_ate.get(), self.v_saltar.get())
+
+    def _resumir_lista(self) -> None:
+        self._espera = None
+        apurada = self._apurada()
+        frases = sorteio_lista.resumo(self.leitura, apurada) if apurada else []
+        if self.leitura is None:
+            frases = [t("web_sorteio_lista_formato", max=sorteio_lista.MAX_MB)]
+        self.l_lista.configure(text="\n".join(frases))
+        self.b_numeros.configure(state="normal" if apurada and apurada.numeros else "disabled")
+
+    def _guardar_numeros(self, destino: str | None = None) -> Path | None:
+        """O ficheiro «só números», com que qualquer pessoa confere a lista no site ou com `Get-FileHash`."""
+        apurada = self._apurada()
+        if not apurada or not apurada.numeros:
+            return None
+        destino = destino or filedialog.asksaveasfilename(parent=self, title=t("web_sorteio_lista_descarregar"), initialdir=self.app._dir_de(self.app.v_saida),
+                                                          initialfile="numeros.txt", defaultextension=".txt", filetypes=[("TXT", "*.txt")])
+        if not destino:
+            return None
+        try:
+            Path(destino).write_bytes(sorteio_lista.canonica(apurada.numeros).encode("ascii"))
+        except OSError as e:
+            messagebox.showerror(t("app_nome"), t("erro_inesperado", erro=e))
+            return None
+        return Path(destino)
+
+    def destroy(self) -> None:
+        if self._espera:
+            self.after_cancel(self._espera)
+            self._espera = None
+        super().destroy()
+
+    def _limpar_resultado(self) -> None:
+        """Os dados mudaram: o resultado já não lhes corresponde."""
+        if self.numeros:
+            self.numeros = []
+            self._mostrar("")
 
     def sortear(self) -> list[int] | None:
         """Sorteia com o que está escrito; mostra o resultado ou o erro. Devolve os números (None se houve erro)."""
+        campos = (self.v_de.get(), self.v_ate.get(), self.v_quantos.get(), self.v_semente.get(), self.v_saltar.get())
         try:
-            self.numeros = core.sorteio.pedido(self.v_de.get(), self.v_ate.get(), self.v_quantos.get(), self.v_semente.get(), self.v_saltar.get())
+            self.numeros = sorteio_lista.pedido(self.leitura, *campos) if self.v_usa_lista.get() else core.sorteio.pedido(*campos)
         except core.ErroRifas as e:
             self.numeros = []
             self.l_estado.configure(text=str(e), text_color=C["erro"])
