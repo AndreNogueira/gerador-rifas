@@ -50,6 +50,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Loten om af te drukken:** een nieuwe pagina met de 25 ontwerpen per gelegenheid; elk opent de generator met het ontwerp al gekozen.
 - **Loterijvel met 100 vakjes:** een A4-blad met 100 vakjes, van 00 tot 99 of van 1 tot 100, om met de hand de naam te schrijven van wie elk nummer neemt. Onderaan verwijst het naar de trekking.
 - **Gids voor drukkerijen:** een pagina voor wie loten drukt voor klanten, van bestelling tot levering, vanaf de startpagina, de API en de bestelbon te vinden.
+- **Nummeren per stapel:** snijd de vellen van elke pdf samen en elke stapel loten ligt meteen op volgorde. U kiest dit bij ‘Volgorde van de nummers’.
 - **Uitgifteblad voor lotenboekjes:** geef op hoeveel loten een boekje telt en download een pdf met één regel per boekje en ruimte voor verkoper, datum, verkocht, retour en paraaf.
 
 ### Verbeterd

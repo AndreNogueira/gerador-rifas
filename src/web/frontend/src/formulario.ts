@@ -20,6 +20,7 @@ export const PADRAO: Campos = {
   prefixos: "",
   saltar: "",
   cor_serie: "",
+  por_pilha: "",
   marcas: "",
   logo_posicao: "",
   logo_tamanho: "25",
@@ -92,6 +93,7 @@ const NA_LIGACAO = {
   pre: "prefixos",
   saltar: "saltar",
   cor: "cor_serie",
+  pi: "por_pilha",
   mc: "marcas",
   cn: "cor_numeros",
   qr: "qr",
@@ -131,6 +133,7 @@ export function camposDaLigacao(pesquisa: string): Partial<Campos> {
   const saltar = p.get("saltar");
   if (saltar && /^[0-9 ,-]{1,300}$/.test(saltar)) saida.saltar = saltar;
   if (p.get("cor") === "1") saida.cor_serie = "1";
+  if (p.get("pi") === "1") saida.por_pilha = "1";
   if (p.get("mc") === "1") saida.marcas = "1";
   if (p.get("qr") === "1") {
     saida.qr = "1";

@@ -4,8 +4,10 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import type { Campos } from "./api";
 import { camposDaLigacao, ligacaoDosCampos, PADRAO } from "./formulario";
+import { camposDasOpcoes, opcoesDosCampos } from "./guardados";
 import { ProvedorI18n } from "./i18n";
 import { ServidorFalso } from "./servidor-falso";
+import { chaveDaPrevia } from "./sessao";
 
 let servidor: ServidorFalso;
 const t = (id: string) => screen.getByTestId(id);
@@ -44,6 +46,44 @@ describe("séries, prefixos e saltos (formulário)", () => {
     expect(t("cor-serie")).toBeChecked();
     await userEvent.click(t("cor-serie"));
     expect(t("cor-serie")).not.toBeChecked();
+  });
+});
+
+describe("numerar por pilha (#498)", () => {
+  it("a ordem escolhe-se nos números e vai no pedido", async () => {
+    abrir();
+    await userEvent.upload(await screen.findByTestId("upload-template"), ficheiro("Rifa.pdf"));
+    await userEvent.upload(t("upload-algarismos"), ficheiro("d.png", "image/png"));
+    await waitFor(() => expect(t("estado-algarismos")).toHaveTextContent("d.png"));
+    const grupo = screen.getByRole("group", { name: "Ordem dos números" });
+    expect(grupo).toHaveAccessibleDescription(/corte juntas todas as folhas de cada PDF/);
+    expect(t("ordem-folha")).toBeChecked();
+    await userEvent.click(screen.getByRole("radio", { name: "Por pilha" }));
+    expect(t("ordem-folha")).not.toBeChecked();
+    await userEvent.click(t("previa"));
+    await waitFor(() => expect(servidor.chamadas("POST", /\/previa$/)).toHaveLength(1));
+    expect(servidor.chamadas("POST", /\/previa$/)[0]?.corpo).toMatchObject({ por_pilha: "1" });
+  });
+
+  it("por pilha, mudar o máximo por ficheiro muda a 1.ª folha: a pré-visualização refaz-se", () => {
+    const pilha = { ...PADRAO, por_pilha: "1" };
+    expect(chaveDaPrevia({ ...pilha, max_ficheiro: "50" })).not.toBe(chaveDaPrevia(pilha));
+    expect(chaveDaPrevia({ ...PADRAO, max_ficheiro: "50" })).toBe(chaveDaPrevia(PADRAO));
+    expect(chaveDaPrevia(pilha)).not.toBe(chaveDaPrevia(PADRAO));
+  });
+
+  it("vai na ligação partilhada; uma ligação antiga fica folha a folha", () => {
+    const ligacao = ligacaoDosCampos({ ...PADRAO, por_pilha: "1" }, "https://rifas.exemplo/");
+    expect(camposDaLigacao(new URL(ligacao).search).por_pilha).toBe("1");
+    expect(ligacaoDosCampos(PADRAO, "https://x/")).not.toMatch(/pi=/);
+    expect(camposDaLigacao("?pi=2")).toEqual({});
+  });
+
+  it("vai num guardado; um guardado antigo repõe folha a folha", () => {
+    const o = opcoesDosCampos({ ...PADRAO, por_pilha: "1" });
+    expect(camposDasOpcoes(o).por_pilha).toBe("1");
+    delete o.por_pilha;
+    expect(camposDasOpcoes(o).por_pilha).toBe("");
   });
 });
 

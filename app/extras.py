@@ -123,7 +123,7 @@ def _limitar(var, maximo: int) -> None:
 # ------------------------------------------------------------------ séries, cor, logótipo e marcas de corte
 class Opcoes(Janela):
     def __init__(self, app):
-        super().__init__(app, t("win_opcoes").rstrip("…"), 560, 640)
+        super().__init__(app, t("win_opcoes").rstrip("…"), 560, 750)
         a = app
         c = self.cartao(t("web_prefixos"))
         a._entrada(c, a.v_prefixos, placeholder_text="A-, B-, C-").pack(fill="x", padx=16)
@@ -131,6 +131,12 @@ class Opcoes(Janela):
         self.caixa(c, t("web_cor_serie"), a.v_cor_serie).pack(anchor="w", padx=16, pady=(8, 0))
         self.etiqueta(c, t("web_saltar"), suave=False).pack(fill="x", padx=16, pady=(10, 2))
         a._entrada(c, a.v_saltar, placeholder_text="13, 100-110").pack(fill="x", padx=16, pady=(0, 12))
+
+        c = self.cartao(t("web_ordem"))
+        for valor, chave in ((False, "web_ordem_folha"), (True, "web_ordem_pilha")):
+            ctk.CTkRadioButton(c, text=t(chave), variable=a.v_por_pilha, value=valor, text_color=C["texto"], fg_color=C["acento"], hover_color=C["acento_h"],
+                               border_color=C["borda"], font=ctk.CTkFont(FONTE, 13)).pack(anchor="w", padx=16, pady=(0, 6))
+        self.etiqueta(c, t("web_ordem_dica"), wraplength=500).pack(fill="x", padx=16, pady=(0, 12))
 
         c = self.cartao(t("web_cor_numeros"))
         linha = ctk.CTkFrame(c, fg_color="transparent")

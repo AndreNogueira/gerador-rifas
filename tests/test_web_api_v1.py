@@ -13,7 +13,7 @@ from types import SimpleNamespace
 import pytest
 
 pytest.importorskip("fastapi", reason="a webapp precisa do grupo `web` (uv sync)")
-from conftest import eventos_gravados
+from conftest import eventos_gravados, numeros_pdf
 from fastapi.testclient import TestClient
 from pypdf import PdfReader
 from web import chaves_api
@@ -371,6 +371,27 @@ def test_signup_tem_limite_de_pedidos_por_ip_e_claude_token_e_so_leitura(tmp_pat
 
 
 # ------------------------------------------------------------------ o lote de ponta a ponta
+def test_a_ordem_por_pilha_e_por_item_e_por_ficheiro(cliente, tmp_path):
+    from core.motor import linhas_de_numeros
+
+    def folhas_do(pdf: bytes) -> list:
+        (tmp_path / "x.pdf").write_bytes(pdf)
+        return [sorted(set(x)) for x in numeros_pdf(tmp_path / "x.pdf", 4)]
+    corpo = _itens((1, 10), (1, 13))
+    corpo["items"][1] |= {"order": "stack"}
+    id_ = _preparar(cliente, corpo)
+    assert cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h).status_code == 202 and _esperar(cliente, id_)["state"] == "done"
+    folhas = []
+    for i in range(2):
+        r = cliente.get(f"/api/v1/batches/{id_}/items/{i}/download", headers=cliente.h)
+        pdfs = [r.content] if r.content.startswith(b"%PDF") else [z.read(n) for z in [zipfile.ZipFile(io.BytesIO(r.content))] for n in sorted(z.namelist())]
+        folhas.append([folhas_do(p) for p in pdfs])
+    n = len(folhas[0][0][0])
+    assert folhas == [[linhas_de_numeros(1, 10, n, 4)], [linhas_de_numeros(1, 10, n, 4, True), linhas_de_numeros(11, 13, n, 4, True)]]
+    corpo["items"][1]["order"] = "random"
+    assert cliente.post("/api/v1/batches", json=corpo, headers=cliente.h).status_code == 422
+
+
 def test_lote_de_ponta_a_ponta(cliente):
     id_ = _preparar(cliente, _itens((1, 20), (101, 125)))
     r = cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h)

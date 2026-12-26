@@ -50,6 +50,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Wzory losów do druku:** nowa strona z 25 wzorami według okazji; każdy otwiera generator z już wybranym wzorem.
 - **Arkusz loterii na 100 numerów:** kartka A4 ze 100 polami, od 00 do 99 lub od 1 do 100, do ręcznego wpisywania imienia osoby, która bierze dany numer. Na końcu prowadzi do losowania.
 - **Przewodnik dla drukarni:** strona dla tych, którzy drukują loterie dla klientów, od zamówienia po dostawę, połączona ze strony głównej, z API i z karty zamówienia.
+- **Numerowanie według stosu:** potnij razem arkusze z każdego pliku PDF, a każdy stosik losów będzie od razu po kolei. Wybierasz to w „Kolejność numerów”.
 - **Arkusz wydania bloczków:** podaj, ile losów ma bloczek, i pobierz PDF z wierszem na każdy bloczek oraz miejscem na sprzedawcę, datę, sprzedane, zwrócone i parafkę.
 
 ### Ulepszono

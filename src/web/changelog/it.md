@@ -50,6 +50,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Modelli di biglietti della lotteria da stampare:** una nuova pagina con i 25 disegni per occasione; ognuno apre il generatore con il disegno già scelto.
 - **Griglia da 100 numeri:** un foglio A4 con 100 caselle, da 00 a 99 o da 1 a 100, per scrivere a mano il nome di chi prende ogni numero. Alla fine rimanda all'estrazione.
 - **Guida per le tipografie:** una pagina per chi stampa lotterie per i propri clienti, dall’ordine alla consegna, collegata dalla home page, dall’API e dalla scheda d’ordine.
+- **Numerare per pila:** tagli insieme i fogli di ogni PDF e ogni mazzetto di biglietti esce già in ordine. Si sceglie in «Ordine dei numeri».
 - **Foglio di consegna dei blocchetti:** indichi quanti biglietti ha ogni blocchetto e scarichi un PDF con una riga per blocchetto e spazio per venditore, data, venduti, resi e sigla.
 
 ### Migliorato

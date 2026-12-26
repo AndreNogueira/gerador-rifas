@@ -102,6 +102,10 @@ FUNCIONALIDADES = (
     # `tut_f_cartela_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados (docs/ASSETS.md: precisa da chave do bucket).
     # Ao gravar: Funcionalidade("cartela", PLATAFORMAS, "web_cartela_titulo", ("win_m_extras", "web_cartela_titulo")) - ou so ("web",) enquanto
     # faltar o de Windows -, a cena de docs/PENDENTE.md em e2e/videos.spec.ts e `cena_cartela` em CENAS (app/testes/fazer_videos_windows.py).
+    # #498: numerar por pilha existe no site (passo «Numeros», «Ordem dos numeros») e na app Windows (menu «Extras», `app/extras.py::Opcoes`), com o topico
+    # `tut_f_pilha_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados (docs/ASSETS.md: precisa da chave do bucket).
+    # Ao gravar: Funcionalidade("pilha", PLATAFORMAS, "web_ordem", ("win_m_extras", "win_opcoes")) - ou so ("web",) enquanto faltar o de
+    # Windows -, a cena de docs/PENDENTE.md em e2e/videos.spec.ts e `cena_pilha` em CENAS (app/testes/fazer_videos_windows.py).
     # #499: a folha de entrega dos blocos existe no site (passo «Gerar») e na app Windows (menu «Extras», `app/extras.py::FolhaDeEntrega`), com o
     # topico `tut_f_entrega_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados (como a cartela, acima).
     # Ao gravar: Funcionalidade("entrega", PLATAFORMAS, "web_folha_entrega", ("win_m_extras", "web_folha_entrega")) - ou so ("web",) enquanto

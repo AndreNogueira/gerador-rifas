@@ -1276,6 +1276,7 @@ class Trabalho:
     cor_numeros: tuple | None = None    # (r, g, b) 0..1: a cor dos numeros (a da serie, se ha, ganha)
     qr: object | None = None            # core.qr.Qr: um QR de verificacao em cada rifa (so em modo folha)
     assinatura: str = ""                # endereco do site no rodape de cada rifa, se nao vazio (so em modo folha; M.crescimento)
+    por_pilha: bool = False             # ordem dos numeros: False = folha a folha; True = cada posicao da folha desce por todas as folhas do ficheiro
 
 
 @dataclass
@@ -1323,9 +1324,27 @@ def planear(tr: Trabalho, por_pagina: int) -> list:
     return [(tr.saida / f"{base} - {a:0{largura}d} - {b:0{largura}d}.pdf", a, b) for a, b in partes]
 
 
-def linhas_de_numeros(a: int, b: int, n_campos: int, largura: int) -> list:
-    nums = [f"{i:0{largura}d}" for i in range(a, b + 1)]
-    return [nums[i:i + n_campos] for i in range(0, len(nums), n_campos)]
+def inicios_das_pilhas(qtd: int, por_pagina: int) -> list[int]:
+    """Por pilha: o indice (na lista de `qtd` numeros de um ficheiro) do 1.o numero de cada posicao da folha, ou seja, o que sai na 1.a folha.
+    So a ultima folha pode ficar incompleta: as posicoes que ela preenche levam um numero por folha e as outras menos um."""
+    folhas = -(-qtd // por_pagina)
+    na_ultima = qtd - (folhas - 1) * por_pagina
+    return [k * (folhas - 1) + min(k, na_ultima) for k in range(min(por_pagina, qtd))]
+
+
+def em_linhas(nums: list, por_pagina: int, por_pilha: bool = False) -> list:
+    """Os numeros de UM ficheiro repartidos pelas folhas dele: uma linha por folha, cada numero na sua posicao. Folha a folha, a linha enche-se com os
+    seguintes; por pilha, cada posicao leva numeros seguidos de folha em folha, para cada monte ficar por ordem depois de cortar."""
+    if not por_pilha:
+        return [nums[i:i + por_pagina] for i in range(0, len(nums), por_pagina)]
+    inicios = inicios_das_pilhas(len(nums), por_pagina)
+    folhas = -(-len(nums) // por_pagina)
+    na_ultima = len(nums) - (folhas - 1) * por_pagina
+    return [[nums[i + f] for i in (inicios if f < folhas - 1 else inicios[:na_ultima])] for f in range(folhas)]
+
+
+def linhas_de_numeros(a: int, b: int, n_campos: int, largura: int, por_pilha: bool = False) -> list:
+    return em_linhas([f"{i:0{largura}d}" for i in range(a, b + 1)], n_campos, por_pilha)
 
 
 def _montar(linhas: list, prep: Preparado, progresso: Callable[[], None] | None = None,
@@ -1350,7 +1369,7 @@ def _texto_pagina(pagina) -> str:
 
 
 def verificar(destino: Path, linhas: list, prep: Preparado, largura: int) -> list:
-    """Cada pagina tem de ter os numeros da linha, 2x cada (talao + principal),
+    """Cada pagina tem de ter os numeros da sua linha (`em_linhas`, na ordem escolhida), 2x cada (talao + principal),
     alem dos numeros fixos do template (ex.: o ano na data do sorteio; numa folha com varias copias da mesma
     rifa, uma vez por copia)."""
     erros = []
@@ -1424,7 +1443,7 @@ def gerar(tr: Trabalho, prep: Preparado, log: Log = _sem_log,
     for parte in partes:
         destino = parte.destino
         nums = [f"{i:0{largura}d}" for i in parte.numeros]
-        linhas = [nums[i:i + por_pagina] for i in range(0, len(nums), por_pagina)]
+        linhas = em_linhas(nums, por_pagina, tr.por_pilha)
         log(msg("log_a_gerar", nome=destino.name, paginas=len(linhas)))
         doc = _montar(linhas, prep, passo, cancelar, parte.prefixo, parte.cor, tr.marca, tr.qr, tr.assinatura, tr.prefixos)
         try:
@@ -1445,26 +1464,37 @@ def gerar(tr: Trabalho, prep: Preparado, log: Log = _sem_log,
 
 
 def pagina_previa(prep: Preparado, inicio: int, digitos: int, fim: int | None = None, dpi: int = 160, prefixo: str = "",
-                  cor: tuple | None = None, saltar: tuple = (), marca=None, assinatura: str = "", prefixos: tuple = ()) -> bytes:
-    """PNG da 1.a pagina, com os primeiros numeros do intervalo (e, como `pdf_da_previa`, prefixo, cor, saltos e logotipo)."""
-    return png_de_pagina(pdf_da_previa(prep, inicio, digitos, fim, prefixo, cor, saltar, marca, assinatura=assinatura, prefixos=prefixos), dpi)
+                  cor: tuple | None = None, saltar: tuple = (), marca=None, assinatura: str = "", prefixos: tuple = (),
+                  por_pilha: bool = False, por_ficheiro: int | None = None) -> bytes:
+    """PNG da 1.a pagina, com os numeros dela (e, como `pdf_da_previa`, prefixo, cor, saltos, logotipo e ordem)."""
+    return png_de_pagina(pdf_da_previa(prep, inicio, digitos, fim, prefixo, cor, saltar, marca, assinatura=assinatura, prefixos=prefixos,
+                                       por_pilha=por_pilha, por_ficheiro=por_ficheiro), dpi)
 
 
 def pdf_da_previa(prep: Preparado, inicio: int, digitos: int, fim: int | None = None, prefixo: str = "",
-                  cor: tuple | None = None, saltar: tuple = (), marca=None, qr=None, assinatura: str = "", prefixos: tuple = ()) -> bytes:
-    """PDF de 1 pagina (bytes) com os primeiros numeros do intervalo: o que `pagina_previa` desenha, mas ainda vetorial
+                  cor: tuple | None = None, saltar: tuple = (), marca=None, qr=None, assinatura: str = "", prefixos: tuple = (),
+                  por_pilha: bool = False, por_ficheiro: int | None = None) -> bytes:
+    """PDF de 1 pagina (bytes) com os numeros da 1.a folha (`numeros_da_previa`): o que `pagina_previa` desenha, mas ainda vetorial
     (a webapp mostra-o no browser com PDF.js). `prefixo`, `cor` e `saltar`: como num pedido com series (ver series.py);
     `prefixos`: os de todas as series, para o logotipo e o QR ficarem onde ficam nos PDFs gerados."""
-    linhas = [numeros_da_previa(prep.por_pagina, inicio, digitos, fim, saltar)]
+    linhas = [numeros_da_previa(prep.por_pagina, inicio, digitos, fim, saltar, por_pilha, por_ficheiro)]
     doc = _montar(linhas, prep, prefixo=prefixo, cor=cor, marca=marca, qr=qr, assinatura=assinatura, prefixos=prefixos)
     buf = io.BytesIO()
     doc.gravar(buf)
     return buf.getvalue()
 
 
-def numeros_da_previa(n: int, inicio: int, digitos: int, fim: int | None = None, saltar: tuple = ()) -> list[str]:
-    """Os numeros (sem prefixo) que `pdf_da_previa` desenha numa folha de `n` rifas: os primeiros `n` do intervalo que nao se saltam."""
+def numeros_da_previa(n: int, inicio: int, digitos: int, fim: int | None = None, saltar: tuple = (), por_pilha: bool = False,
+                      por_ficheiro: int | None = None) -> list[str]:
+    """Os numeros (sem prefixo) que `pdf_da_previa` desenha numa folha de `n` rifas: os primeiros `n` do intervalo que nao se saltam ou, por pilha
+    (que precisa do `fim`), o 1.o de cada posicao na 1.a folha do 1.o ficheiro. So contas: o intervalo pode ser enorme."""
     largura = max(digitos, len(str(fim if fim is not None else inicio + n)))
+    if por_pilha and fim is not None:
+        from .series import numero_na_ordem, quantos
+        qtd = quantos(inicio, fim, saltar)
+        if por_ficheiro is not None and por_ficheiro > 0:
+            qtd = min(qtd, por_ficheiro)
+        return [f"{numero_na_ordem(inicio, saltar, i):0{largura}d}" for i in inicios_das_pilhas(qtd, n)]
     if saltar:
         primeiros: list = []
         i, ultimo = inicio, inicio + n + sum(b - a + 1 for a, b in saltar) if fim is None else fim

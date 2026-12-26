@@ -675,7 +675,7 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
             return _enviar(alvo, request, cabecalhos)
         lg, sem_prefixo = seo.separar_lingua(caminho)
         if lg == "pt-prefixado":                                                    # /pt/tutorial -> /tutorial (um so URL por pagina)
-            return RedirectResponse("/" + sem_prefixo.rstrip("/"), status_code=301)
+            return RedirectResponse("/" + sem_prefixo.strip("/"), status_code=301)
         rota = "/" if sem_prefixo in ("", "index.html") else "/" + sem_prefixo.rstrip("/")
         if rota == "/blog-em-breve":                                                # o antigo artigo de exemplo saiu (#198)
             return RedirectResponse(seo.caminho_na_lingua(blog.CAMINHO_INDICE, lg), status_code=301)

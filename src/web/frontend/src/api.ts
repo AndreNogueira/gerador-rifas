@@ -92,6 +92,8 @@ export interface Campos {
   saltar: string;
   /** «1» = uma cor para cada série. */
   cor_serie: string;
+  /** «1» = por pilha: cada posição da folha com números seguidos de folha em folha; vazio = folha a folha. */
+  por_pilha: string;
   /** «1» = marcas de corte nas margens da folha (só templates de uma rifa). */
   marcas: string;
   /** Onde fica o logótipo em cada rifa: se | sd | ie | id. */
@@ -125,6 +127,7 @@ export interface GuardadoCampos {
   saltar: string;
   cor_serie: string;
   cor_numeros: string;
+  por_pilha?: string;
   nome_saida: string;
   porfolha?: string;
   marcas?: string;

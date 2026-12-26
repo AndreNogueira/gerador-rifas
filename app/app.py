@@ -175,6 +175,7 @@ class App(ctk.CTk):
         # opcoes das janelas «Extras» (so da sessao; ver extras.py): series, cor, logotipo e marcas de corte
         self.v_prefixos, self.v_saltar = ctk.StringVar(), ctk.StringVar()
         self.v_cor_serie, self.v_marcas = tk.BooleanVar(value=False), tk.BooleanVar(value=False)
+        self.v_por_pilha = tk.BooleanVar(value=False)      # a ordem dos numeros: folha a folha ou por pilha
         self.v_cor_numeros, self.v_logo = ctk.StringVar(), ctk.StringVar()
         self.v_logo_pos, self.v_logo_tam = ctk.StringVar(value=core.lugares.AUTO), ctk.StringVar(value=str(core.marca.TAMANHO_PADRAO))
         self._pasta_galeria: Path | None = None            # onde estao o template e os algarismos da galeria (temporaria)
@@ -902,7 +903,8 @@ class App(ctk.CTk):
         """O pedido dos campos. O logotipo (um ficheiro a ler e validar) so entra quando se pede: o resumo, que corre a cada tecla, nao o le."""
         tr = core.pedido.trabalho_de_campos(
             self.v_saida.get(), self.v_nome.get(), self.v_inicio.get(), self.v_fim.get(), self.v_max.get(),
-            self.v_digitos.get(), self.modo, self.v_prefixos.get(), self.v_saltar.get(), self.v_cor_serie.get(), self.v_cor_numeros.get())
+            self.v_digitos.get(), self.modo, self.v_prefixos.get(), self.v_saltar.get(), self.v_cor_serie.get(), self.v_cor_numeros.get(),
+            self.v_por_pilha.get())
         if com_logotipo and self.v_logo.get():
             tam = core.pedido.inteiro_ou_nada(self.v_logo_tam.get().strip())
             tr.marca = core.marca.ler_ficheiro(self.v_logo.get(), self.v_logo_pos.get(),
@@ -1120,7 +1122,7 @@ class App(ctk.CTk):
         return {"inicio": self.v_inicio.get(), "fim": self.v_fim.get(), "digitos": self.v_digitos.get(), "max_ficheiro": self.v_max.get(), "modo": self.modo,
                 "papel": self.v_papel.get(), "margem": self.v_margem.get(), "porfolha": self.v_porfolha.get(), "nome": self.v_nome.get(),
                 "prefixos": self.v_prefixos.get(), "saltar": self.v_saltar.get(), "cor_serie": bool(self.v_cor_serie.get()), "marcas": bool(self.v_marcas.get()),
-                "cor_numeros": self.v_cor_numeros.get(), "logo_pos": self.v_logo_pos.get(), "logo_tam": self.v_logo_tam.get()}
+                "por_pilha": bool(self.v_por_pilha.get()), "cor_numeros": self.v_cor_numeros.get(), "logo_pos": self.v_logo_pos.get(), "logo_tam": self.v_logo_tam.get()}
 
     def _guardar_pedido(self) -> Path | None:
         """Pergunta onde guardar e escreve o pedido. O caminho, ou None se desistiu/falhou ou se um campo nao se consegue guardar (e diz qual)."""
@@ -1168,6 +1170,7 @@ class App(ctk.CTk):
                            ("logo_pos", self.v_logo_pos), ("logo_tam", self.v_logo_tam), ("cor_serie", self.v_cor_serie), ("marcas", self.v_marcas)):
             if chave in c:
                 var.set(c[chave])
+        self.v_por_pilha.set(c.get("por_pilha", False))    # um pedido anterior a esta opcao e folha a folha, esteja a janela como estiver
         if "papel" in c:
             self.v_papel.set(c["papel"])
             if hasattr(self, "m_papel") and self.m_papel.winfo_exists():
@@ -1196,7 +1199,8 @@ class App(ctk.CTk):
 
     def _usar_guardado(self, g: core.guardados_armazem.GuardadoComCaminhos) -> None:
         """Repoe um guardado: os campos, o modelo e os algarismos dele. A pasta de destino fica; o logotipo sai (nao faz parte do guardado)."""
-        campos, saida = {**self._campos_do_pedido(), **core.guardados_armazem.para_pedido(g)}, self.v_saida.get()
+        # um guardado anterior a ordem dos numeros e folha a folha, esteja a janela como estiver
+        campos, saida = {**self._campos_do_pedido(), "por_pilha": False, **core.guardados_armazem.para_pedido(g)}, self.v_saida.get()
         self._limpar_tudo()
         self.v_saida.set(saida)
         self.v_alg.set(g.algarismos_caminho)
@@ -1405,7 +1409,7 @@ class App(ctk.CTk):
                          (self.v_porfolha, "")):
             v.set(valor)
         for v, valor in ((self.v_prefixos, ""), (self.v_saltar, ""), (self.v_cor_serie, False), (self.v_marcas, False),
-                         (self.v_cor_numeros, ""), (self.v_logo, ""), (self.v_logo_pos, core.lugares.AUTO),
+                         (self.v_por_pilha, False), (self.v_cor_numeros, ""), (self.v_logo, ""), (self.v_logo_pos, core.lugares.AUTO),
                          (self.v_logo_tam, str(core.marca.TAMANHO_PADRAO))):
             v.set(valor)
         self._apagar_pasta_galeria()

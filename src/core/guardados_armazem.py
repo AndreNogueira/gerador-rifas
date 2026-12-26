@@ -28,7 +28,7 @@ NOME_FICHEIRO = "guardados.json"
 SUFIXO_COPIA = ".estragado"
 PASTA_FICHEIROS = "guardados"          # copias dos ficheiros que so existiam numa pasta temporaria (galeria, editor, etiquetas e vales)
 _NO_PEDIDO = {"nome_saida": "nome", "por_ficheiro": "max_ficheiro", "logo_posicao": "logo_pos", "logo_tamanho": "logo_tam"}     # as outras opcoes chamam-se igual
-_SIM_NAO = ("cor_serie", "marcas")
+_SIM_NAO = ("cor_serie", "marcas", "por_pilha")
 _CAMPOS_GUARDADO = ("nome", *OPCOES)
 
 

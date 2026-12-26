@@ -20,6 +20,7 @@ a fase:
 | Vídeo Windows (`fazer_videos_windows.py`) + `teste_extras.py` + entrada "windows" em `core/tutorial.py::FUNCIONALIDADES` para o **calendário de atividades** (B7) e as **etiquetas numeradas** (B8) | **local**: precisa de Windows com ecrã; não verificável numa sessão na nuvem | B7-local, B8-local |
 | Idem para o **cartaz da festa** (B10): janela "Cartaz da festa" já existe na app Windows, falta só o vídeo/`teste_extras.py` | **local** | B10-local |
 | Vídeos da **cartela de 100 números** (#371), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (sem ele o tópico, já traduzido, não aparece no tutorial) | **bloqueado**: gravar e publicar o `.zip` precisa da chave do bucket (`docs/ASSETS.md`); o de Windows precisa também de ecrã. As cenas estão escritas: `cena_cartela` em `fazer_videos_windows.py` e a do site mais abaixo | #371 |
+| Vídeos de **numerar por pilha** (#498), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (sem ele o tópico, já traduzido, não aparece no tutorial) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_pilha` em `fazer_videos_windows.py` e a do site mais abaixo | #498 |
 | Vídeos da **folha de entrega dos blocos** (#499), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (o tópico `tut_f_entrega_*` já está traduzido); a janela `app/extras.py::FolhaDeEntrega` falta provar num Windows com ecrã (`teste_extras.py`) | **bloqueado**: chave do bucket (`docs/ASSETS.md`) e, no Windows, ecrã. Cenas: `cena_entrega` em `fazer_videos_windows.py` e a do site mais abaixo | #499 |
 | Vídeos de **«Os meus guardados»** na app Windows (#266) e `"windows"` no registo `guardados` de `core/tutorial.py` | **bloqueado**: precisa de um Windows com ecrã. A janela (`app/extras.py::Guardados`) e a cena (`cena_guardados` em `fazer_videos_windows.py`) estão feitas |
 | Paridade na app Windows (`app/extras.py` + `app.tutorial.py`) para: ficha de encomenda (B11.6), mensagem WhatsApp (B11.7), reconciliação de vendas em numerário (B11.1), vários prémios no sorteio (B11.5) | **por decidir pelo dono** (decisão de 2026-12-19 registada na tabela de progresso: "ambiente sem ecrã, não verificável aqui") — ou justificação formal de que não faz sentido (ex.: B11.7/B11.1 são só-browser por natureza) | B11.1/.5/.6/.7 |
@@ -132,6 +133,30 @@ Entra na lista `CENAS`, depois da do cartaz, no mesmo commit que os vídeos `web
       await clicar(page, page.getByTestId("cartela-sorteio"));
       await expect(page.getByTestId("sorteio-ate")).toHaveValue("100");
       await legenda(page, T("No fim, o sorteio com os números certos", "At the end, the draw with the right numbers"), 2400);
+    },
+  },
+```
+
+## Cena do vídeo de numerar por pilha (#498), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, depois da das séries, no mesmo commit que os vídeos `web_pilha_pt.mp4`/`web_pilha_en.mp4` e que a
+`Funcionalidade("pilha", …)`, pela mesma razão que a da cartela.
+
+```ts
+  {
+    id: "pilha",
+    template: UMA_RIFA,
+    rodar: async (page, T) => {
+      await legenda(page, T("Numerar por pilha", "Number by stack"));
+      await escrever(page, page.getByTestId("ate"), "100");
+      await clicar(page, page.getByTestId("previa"));
+      await expect(page.getByTestId("titulo-visor")).toContainText("0005");
+      await legenda(page, T("Folha a folha: os números seguem ao longo da folha", "Sheet by sheet: the numbers run across the sheet"), 2400);
+      await clicar(page, page.getByTestId("ordem-pilha"));
+      await legenda(page, T("Por pilha: cada posição segue de folha em folha", "By stack: each position continues from sheet to sheet"), 1600);
+      await clicar(page, page.getByTestId("previa"));
+      await expect(page.getByTestId("titulo-visor")).toContainText("0021");
+      await legenda(page, T("Corte juntas as folhas do PDF: cada monte sai por ordem", "Cut the PDF's sheets together: every pile comes out in order"), 3600);
     },
   },
 ```
