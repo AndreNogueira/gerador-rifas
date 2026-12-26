@@ -53,6 +53,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Číslování po stozích:** nařežte listy z každého PDF najednou a každý stoh losů bude rovnou seřazený. Volí se v „Pořadí čísel“.
 - **Výdejní list bloků:** zadejte, kolik losů má každý blok, a stáhněte PDF s řádkem na každý blok a místem pro prodejce, datum, prodané, vrácené a parafu.
 - **Losovat jen z prodaných losů:** v [losování](/sorteio) otevřete seznam losů nebo vložte čísla a losují se jen ta. Jména neopustí vaše zařízení a kdo dostane odkaz, ověří si, který seznam se použil.
+- **Číslování po 2 a přípona:** číslujte po 2, po 5 nebo s jiným krokem a přidejte za číslice text (0001-A). Najdete to v polích „Krok číslování“ a „Přípona“.
 
 ### Vylepšeno
 - **Tutoriál a Nápověda sloučeny** do jedné sekce.

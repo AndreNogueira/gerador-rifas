@@ -65,6 +65,10 @@ class Item(BaseModel):
     per_file: int | None = Field(None, ge=1, le=1_000_000, description="Numbers per PDF file. Omit for a single PDF.")
     prefixes: list[str] = Field(default_factory=list, max_length=10, description='Series prefixes, e.g. `["A-", "B-"]` (letters, `.`, `-`, `/` only).')
     skip: str = Field("", max_length=300, description='Numbers that are never printed, e.g. `"13, 100-110"`.')
+    step: int = Field(1, ge=1, le=core.series.MAX_PASSO, description="Count in steps from `first`: 2 -> 1, 3, 5... Numbers stop at the last one that is not above "
+                      "`last`; `skip` never shifts the others.")
+    suffix: str = Field("", max_length=core.series.MAX_PREFIXO, description='Text after the digits, e.g. `"-A"` -> 0001-A (same characters as the prefixes, no digits). '
+                        "The same for every series; it is not part of the file names.")
     color_per_series: bool = Field(False, description="One colour for each series.")
     number_color: str = Field("", pattern=r"^(#[0-9a-fA-F]{6})?$", description="Colour of the numbers as `#RRGGBB` (empty = the template's own).")
     paper: str = Field("A4", max_length=20, description="Paper for templates with a single ticket (e.g. A4, A3, Letter).")
@@ -355,7 +359,8 @@ def _campos(it: Item, lg: str, indice: int) -> Campos:
     return Campos(nome=it.name, inicio=str(it.first), fim=str(it.last), digitos=str(it.digits), modo="varios" if it.per_file else "unico",
                   max_ficheiro=str(it.per_file or 300), papel=it.paper, margem=f"{it.margin_mm:g}", porfolha=str(it.per_sheet or ""),
                   prefixos=", ".join(prefixos), saltar=it.skip, cor_serie="1" if it.color_per_series else "", marcas="1" if it.cut_marks else "",
-                  cor_numeros=it.number_color, por_pilha="1" if it.order == "stack" else "")
+                  cor_numeros=it.number_color, por_pilha="1" if it.order == "stack" else "",
+                  passo=str(it.step), sufixo=it.suffix)
 
 
 def _contar(it: ItemEstado, lg: str, indice: int) -> int:

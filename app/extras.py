@@ -123,14 +123,22 @@ def _limitar(var, maximo: int) -> None:
 # ------------------------------------------------------------------ séries, cor, logótipo e marcas de corte
 class Opcoes(Janela):
     def __init__(self, app):
-        super().__init__(app, t("win_opcoes").rstrip("…"), 560, 750)
+        super().__init__(app, t("win_opcoes").rstrip("…"), 560, 830)
         a = app
         c = self.cartao(t("web_prefixos"))
         a._entrada(c, a.v_prefixos, placeholder_text="A-, B-, C-").pack(fill="x", padx=16)
         self.etiqueta(c, t("web_prefixos_dica"), wraplength=500).pack(fill="x", padx=16, pady=(4, 0))
         self.caixa(c, t("web_cor_serie"), a.v_cor_serie).pack(anchor="w", padx=16, pady=(8, 0))
         self.etiqueta(c, t("web_saltar"), suave=False).pack(fill="x", padx=16, pady=(10, 2))
-        a._entrada(c, a.v_saltar, placeholder_text="13, 100-110").pack(fill="x", padx=16, pady=(0, 12))
+        a._entrada(c, a.v_saltar, placeholder_text="13, 100-110").pack(fill="x", padx=16)
+        g = ctk.CTkFrame(c, fg_color="transparent")
+        g.pack(fill="x", padx=16, pady=(10, 12))
+        g.grid_columnconfigure((0, 1), weight=1, uniform="metade")
+        for i, (nome, var, exemplo) in enumerate((("web_sufixo", a.v_sufixo, "-A"), ("web_passo", a.v_passo, "1"))):
+            folga = {"sticky": "new", "padx": (0, 6) if i == 0 else (6, 0)}
+            self.etiqueta(g, t(nome), suave=False, wraplength=240).grid(row=0, column=i, **folga)
+            a._entrada(g, var, placeholder_text=exemplo).grid(row=1, column=i, **folga)
+            self.etiqueta(g, t(nome + "_dica"), wraplength=240).grid(row=2, column=i, **folga)
 
         c = self.cartao(t("web_ordem"))
         for valor, chave in ((False, "web_ordem_folha"), (True, "web_ordem_pilha")):

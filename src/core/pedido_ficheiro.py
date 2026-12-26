@@ -1,7 +1,7 @@
 """Guardar e abrir o pedido num ficheiro (app Windows 2.6; no site é «Copiar ligação»): os valores do formulário e das opções «Extras», em JSON.
 
 Nunca leva o template, o ficheiro dos algarismos, a pasta de destino nem o logótipo (são caminhos do computador de quem guarda e o template nunca se
-guarda); leva o resto: números, modo, papel, margem, nome dos ficheiros, séries, números a saltar, cores, marcas de corte, ordem dos números e canto/tamanho do logótipo.
+guarda); leva o resto: números, modo, papel, margem, nome dos ficheiros, séries, sufixo, números a saltar, passo, cores, marcas de corte, ordem dos números e canto/tamanho do logótipo.
 Ao abrir, o que não se conhece ignora-se e cada valor é validado (tipo, tamanho, forma), de modo que um ficheiro alterado à mão não estraga a app.
 """
 from __future__ import annotations
@@ -49,6 +49,8 @@ CAMPOS = {                       # campo -> validação (True se o valor serve)
     "nome": _texto(MAX_NOME),
     "prefixos": _texto(MAX_PREFIXOS),
     "saltar": _texto(MAX_SALTAR),
+    "passo": lambda v: isinstance(v, str) and bool(re.fullmatch(r"[1-9][0-9]{0,3}", v)) and int(v) <= series.MAX_PASSO,
+    "sufixo": _texto(series.MAX_PREFIXO),
     "cor_serie": lambda v: isinstance(v, bool),
     "marcas": lambda v: isinstance(v, bool),
     "por_pilha": lambda v: isinstance(v, bool),
@@ -64,6 +66,10 @@ def _como_a_app_le(campo: str, v: str, modo: str) -> str:
         return ", ".join(str(a) if a == b else f"{a}-{b}" for a, b in series.ler_saltar(v))
     if campo == "prefixos":
         return ", ".join(series.ler_prefixos(v))
+    if campo == "passo":
+        return str(series.ler_passo(v))
+    if campo == "sufixo":
+        return series.ler_sufixo(v)
     if campo == "logo_tam":                                          # vazio ou o que não é um número: a app usa o tamanho por omissão
         n = inteiro_ou_nada(v.strip())
         return str(marca.TAMANHO_PADRAO if n is None else n)

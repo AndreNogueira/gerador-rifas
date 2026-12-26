@@ -584,7 +584,7 @@ async def preview(id_: str, campos: Campos, request: Request, serv: Servico = De
     r = await _pedir_ao_motor(serv, lg, trabalhos.previa, str(pasta), s.tpl_nome, s.alg_nome, campos.papel, campos.margem, campos.porfolha,
                                tr.inicio, tr.fim, tr.digitos, tr.prefixos[0] if tr.prefixos else "", core.series.cor_da_serie(tr, 0) or tr.cor_numeros, tr.saltar, campos.marcas == "1",
                                campos.logo_posicao, campos.logo_tamanho, qr, _assinatura_from_fields(campos, request),
-                               tr.por_pilha, tr.por_ficheiro, tr.prefixos)
+                               tr.por_pilha, tr.por_ficheiro, tr.prefixos, tr.passo, tr.sufixo)
     if r[0] != "ok":
         serv.metricas.evento("previa", r[0], v1=(time.perf_counter() - t0) * 1000)
         _raise_error(r, lg)
@@ -662,7 +662,7 @@ def generation_arguments(pasta: Path, s: SessaoEstado, campos: Campos, tr: core.
     """Os argumentos de `trabalhos.gerar` (partilhado com a API publica em lote, que nao passa `assinatura`)."""
     return (str(pasta), s.tpl_nome, s.alg_nome, tr.nome, tr.inicio, tr.fim, tr.por_ficheiro, tr.digitos, campos.papel, campos.margem,
             campos.porfolha, tr.prefixos, tr.saltar, tr.cor_por_serie, campos.marcas == "1", campos.logo_posicao, campos.logo_tamanho,
-            tr.cor_numeros, qr, assinatura, tr.por_pilha)
+            tr.cor_numeros, qr, assinatura, tr.por_pilha, tr.passo, tr.sufixo)
 
 
 @router.post("/{id_}/gerar", response_model=Sessao, status_code=202, dependencies=[Depends(heavy)])

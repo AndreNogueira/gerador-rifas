@@ -53,6 +53,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Nummeren per stapel:** snijd de vellen van elke pdf samen en elke stapel loten ligt meteen op volgorde. U kiest dit bij ‘Volgorde van de nummers’.
 - **Uitgifteblad voor lotenboekjes:** geef op hoeveel loten een boekje telt en download een pdf met één regel per boekje en ruimte voor verkoper, datum, verkocht, retour en paraaf.
 - **Alleen onder de verkochte loten trekken:** open in de [trekking](/sorteio) de lotenlijst of plak de nummers, en alleen die doen mee. De namen verlaten uw apparaat niet, en wie de link krijgt, kan controleren welke lijst is gebruikt.
+- **Nummeren in stappen van 2 en achtervoegsel:** tel in stappen van 2, 5 of een ander getal en zet een tekst na de cijfers (0001-A). U vindt dit bij ‘Stapgrootte’ en ‘Achtervoegsel’.
 
 ### Verbeterd
 - **Tutorial en Hulp samengevoegd** tot één sectie.

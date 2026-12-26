@@ -53,6 +53,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Numerar per pila:** talleu junts els fulls de cada PDF i cada munt de butlletes surt ja en ordre. Es tria a «Ordre dels números».
 - **Full de lliurament de talonaris:** indiqueu quantes butlletes porta cada talonari i baixeu un PDF amb una fila per talonari i lloc per al venedor, la data, les venudes, les tornades i la rúbrica.
 - **Sortejar només les butlletes venudes:** al [sorteig](/sorteio), obriu la llista de butlletes o enganxeu els números i només hi entren aquests. Els noms no surten del vostre dispositiu, i qui rep l'enllaç confirma quina llista hi va entrar.
+- **Numerar de 2 en 2 i sufix:** compteu de 2 en 2, de 5 en 5 o amb un altre interval, i afegiu un text després de les xifres (0001-A). És a «De quant en quant» i «Sufix».
 
 ### Millorat
 - **Tutorial i Ajuda unificats** en una sola secció.

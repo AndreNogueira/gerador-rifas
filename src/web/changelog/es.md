@@ -53,6 +53,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Numerar por pila:** corte juntas las hojas de cada PDF y cada montón de boletos sale ya en orden. Se elige en «Orden de los números».
 - **Hoja de entrega de talonarios:** indique cuántos boletos lleva cada talonario y descargue un PDF con una fila por talonario y espacio para vendedor, fecha, vendidos, devueltos y firma.
 - **Sortear solo los boletos vendidos:** en el [sorteo](/sorteio), abra la lista de boletos o pegue los números y solo entran esos. Los nombres no salen de su dispositivo, y quien recibe el enlace confirma qué lista entró.
+- **Numerar de 2 en 2 y sufijo:** cuente de 2 en 2, de 5 en 5 o con otro intervalo, y añada un texto después de las cifras (0001-A). Está en «De cuánto en cuánto» y «Sufijo».
 
 ### Mejorado
 - **Tutorial y Ayuda unificados** en una sola sección.

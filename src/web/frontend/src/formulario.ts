@@ -6,6 +6,9 @@ import { galeriaNoEndereco, semPrefixo } from "./rota";
 
 export const PAPEIS = ["A4", "A3", "A5", "Letter", "Legal"] as const;
 
+/** O maior «De quanto em quanto» (`core.series.MAX_PASSO`). */
+export const MAX_PASSO = 1000;
+
 /** Os valores iniciais são os da app Windows. */
 export const PADRAO: Campos = {
   nome: "",
@@ -19,6 +22,8 @@ export const PADRAO: Campos = {
   porfolha: "",
   prefixos: "",
   saltar: "",
+  passo: "1",
+  sufixo: "",
   cor_serie: "",
   por_pilha: "",
   marcas: "",
@@ -94,6 +99,8 @@ const NA_LIGACAO = {
   saltar: "saltar",
   cor: "cor_serie",
   pi: "por_pilha",
+  ps: "passo",
+  suf: "sufixo",
   mc: "marcas",
   cn: "cor_numeros",
   qr: "qr",
@@ -105,7 +112,8 @@ export function ligacaoDosCampos(campos: Campos, base: string): string {
   const p = new URLSearchParams();
   for (const [curto, campo] of Object.entries(NA_LIGACAO)) {
     const v = campos[campo as keyof Campos];
-    if (v !== "" && (campo !== "qr_id" || campos.qr === "1")) p.set(curto, v);
+    const deSempre = campo === "passo" && v.trim() === "1";
+    if (v !== "" && !deSempre && (campo !== "qr_id" || campos.qr === "1")) p.set(curto, v);
   }
   return `${base}?${p.toString()}`;
 }
@@ -132,6 +140,10 @@ export function camposDaLigacao(pesquisa: string): Partial<Campos> {
   if (prefixos && /^[A-Za-z .\-/,]{1,120}$/.test(prefixos)) saida.prefixos = prefixos;
   const saltar = p.get("saltar");
   if (saltar && /^[0-9 ,-]{1,300}$/.test(saltar)) saida.saltar = saltar;
+  const passo = p.get("ps");
+  if (passo && /^[1-9]\d{0,3}$/.test(passo) && Number(passo) <= MAX_PASSO) saida.passo = passo;
+  const sufixo = p.get("suf");
+  if (sufixo && /^[A-Za-z .\-/]{1,6}$/.test(sufixo)) saida.sufixo = sufixo;
   if (p.get("cor") === "1") saida.cor_serie = "1";
   if (p.get("pi") === "1") saida.por_pilha = "1";
   if (p.get("mc") === "1") saida.marcas = "1";

@@ -53,6 +53,7 @@
 - **Deste deste numaralandırma:** her PDF'nin sayfalarını birlikte kesin; her bilet destesi sıralı çıkar. “Numaraların sırası” bölümünden seçilir.
 - **Koçan teslim çizelgesi:** koçan başına bilet sayısını girin ve satıcı, tarih, satılan, iade ve paraf için yer bulunan, koçan başına bir satırlık PDF indirin.
 - **Yalnızca satılan biletler arasında çekiliş:** [çekilişte](/sorteio) bilet listesini açın veya numaraları yapıştırın; yalnızca onlar katılır. Adlar cihazınızdan çıkmaz ve bağlantıyı alan kişi hangi listenin kullanıldığını doğrulayabilir.
+- **İkişer ikişer numaralandırma ve sonek:** ikişer, beşer veya başka bir artışla sayın ve rakamlardan sonra metin ekleyin (0001-A). “Numara artışı” ve “Sonek” alanlarındadır.
 
 ### İyileştirildi
 - **Eğitim ve Yardım birleştirildi** tek bir bölümde.

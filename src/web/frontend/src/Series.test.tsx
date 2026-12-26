@@ -87,6 +87,47 @@ describe("numerar por pilha (#498)", () => {
   });
 });
 
+describe("contar de N em N e sufixo (#503)", () => {
+  it("vão no pedido e na ligação partilhada; por omissão não vão na ligação", async () => {
+    abrir();
+    await userEvent.upload(await screen.findByTestId("upload-template"), ficheiro("Rifa.pdf"));
+    await userEvent.upload(t("upload-algarismos"), ficheiro("d.png", "image/png"));
+    await waitFor(() => expect(t("estado-algarismos")).toHaveTextContent("d.png"));
+    expect(screen.getByLabelText("Sufixo")).toHaveAccessibleDescription(/depois dos algarismos/);
+    expect(screen.getByLabelText("De quanto em quanto")).toHaveValue("1");
+    await userEvent.clear(t("passo"));
+    await userEvent.type(t("passo"), "2");
+    await userEvent.type(t("sufixo"), "-A");
+    await userEvent.click(t("previa"));
+    await waitFor(() => expect(servidor.chamadas("POST", /\/previa$/)).toHaveLength(1));
+    expect(servidor.chamadas("POST", /\/previa$/)[0]?.corpo).toMatchObject({ passo: "2", sufixo: "-A" });
+    const ligacao = ligacaoDosCampos({ ...PADRAO, passo: "2", sufixo: "-A" }, "https://rifas.exemplo/");
+    expect(camposDaLigacao(new URL(ligacao).search)).toMatchObject({ passo: "2", sufixo: "-A" });
+    expect(ligacaoDosCampos(PADRAO, "https://x/")).not.toMatch(/ps=|suf=/);
+    for (const mau of ["?ps=0", "?ps=1001", "?ps=-2", "?suf=A1", "?suf=ABCDEFG", "?suf=%3Cb%3E"])
+      expect(camposDaLigacao(mau)).toEqual({});
+  });
+
+  it("o erro do servidor fica junto do campo", async () => {
+    abrir();
+    await userEvent.upload(await screen.findByTestId("upload-template"), ficheiro("Rifa.pdf"));
+    servidor.calculoErro = "escreva um número inteiro";
+    servidor.calculoCampo = "passo";
+    await userEvent.type(t("passo"), "x");
+    await waitFor(() => expect(t("passo")).toHaveAttribute("aria-invalid", "true"));
+    expect(t("passo")).toHaveAccessibleDescription(/escreva um número inteiro/);
+    expect(t("sufixo")).toHaveAttribute("aria-invalid", "false");
+  });
+
+  it("vão num guardado; um guardado antigo repõe de 1 em 1 e sem sufixo", () => {
+    const o = opcoesDosCampos({ ...PADRAO, passo: "5", sufixo: "/B" });
+    expect(camposDasOpcoes(o)).toMatchObject({ passo: "5", sufixo: "/B" });
+    delete o.passo;
+    delete o.sufixo;
+    expect(camposDasOpcoes(o)).toMatchObject({ passo: "1", sufixo: "" });
+  });
+});
+
 describe("séries, prefixos e saltos (ligação)", () => {
   const campos: Campos = {
     ...PADRAO,
