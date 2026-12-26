@@ -443,3 +443,15 @@ export function lerFragmento(
   const numeros = descodificar(dados);
   return numeros?.length === prova.quantos && impressao(numeros) === prova.impressao ? numeros : null;
 }
+
+/**
+ * A pesquisa e o fragmento que abrem o sorteio com estes números já postos e **ainda por sortear** (#502, o quadro de números): o mesmo formato de
+ * cima, sem quantos se sorteiam nem código. Leva só números e, por ir no endereço, recarregar a página não os perde nem os troca. Fica undefined
+ * se não coubesse numa ligação.
+ */
+export function ligacaoPorSortear(de: number, ate: number, numeros: readonly number[]): string | undefined {
+  const l = provaEmTexto({ quantos: numeros.length, impressao: impressao(numeros) });
+  const pesquisa = `?${new URLSearchParams({ l, de: String(de), ate: String(ate) })}`;
+  const { fragmento, cabe } = fragmentoDaLista(`${window.location.origin}/pt-br/sorteio`, pesquisa, numeros);
+  return cabe ? pesquisa + fragmento : undefined;
+}

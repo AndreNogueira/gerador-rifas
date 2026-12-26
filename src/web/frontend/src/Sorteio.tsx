@@ -80,17 +80,19 @@ function lerEndereco(pesquisa: string, fragmento: string): Inicial {
   if (!ligacaoTemLista(pesquisa, fragmento)) return i;
   const prova = lerProva(new URLSearchParams(pesquisa).get("l"));
   const excluir = lerExcluir(i.x ?? "");
-  if (!prova || !excluir || !i.de || !i.ate || !(i.premios || (i.n && i.s))) return { estragada: true };
+  const porSortear = !i.premios && !i.n && !i.s; // a lista vem do quadro de números (#502): falta sortear
+  if (!prova || !excluir || !i.de || !i.ate || !(porSortear || i.premios || (i.n && i.s)))
+    return { estragada: true };
   const refeita = pesquisaDoSorteio(
     Number(i.de),
     Number(i.ate),
     excluir,
-    i.premios ?? [i.s ?? ""],
-    i.premios ? undefined : Number(i.n),
+    i.premios ?? (porSortear ? [] : [i.s ?? ""]),
+    i.premios || porSortear ? undefined : Number(i.n),
     prova,
   );
   const lista = lerFragmento(fragmento, refeita, prova);
-  if (lista === null) return { estragada: true };
+  if (lista === null || (porSortear && lista === "ficheiro")) return { estragada: true };
   return lista === "ficheiro" ? { ...i, pedida: prova } : { ...i, lista };
 }
 
