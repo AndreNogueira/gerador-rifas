@@ -137,7 +137,7 @@ def analisar(pasta: str, tpl_nome: str, alg_nome: str) -> tuple:
 def previa(pasta: str, tpl_nome: str, alg_nome: str, papel: str, margem: str, porfolha: str,
            inicio: int, fim: int, digitos: int, prefixo: str = "", cor: tuple | None = None, saltar: tuple = (),
            marcas: bool = False, logo_posicao: str = "", logo_tamanho: str = "25", qr: tuple | None = None,
-           assinatura: str = "", prefixos: tuple = (), por_pilha: bool = False, por_ficheiro: int | None = None) -> tuple:
+           assinatura: str = "", por_pilha: bool = False, por_ficheiro: int | None = None, prefixos: tuple = ()) -> tuple:
     """PDF de 1 pagina com os numeros da 1.a folha: ("ok", bytes, por_pagina, o logotipo ou o QR tapa um numero?) | erro. `prefixo`, `cor` e `saltar`: ver core.series."""
     try:
         prep = _com_folha(_preparado(pasta, tpl_nome, alg_nome), papel, margem, porfolha, marcas)
