@@ -389,6 +389,14 @@
   gap: 8px;
   flex-wrap: wrap;
 
+  legend {
+    padding: 0;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--suave);
+    margin-bottom: 4px;
+  }
+
   label.opcao {
     flex: 1 1 9rem;
     padding: 9px 12px;
@@ -517,6 +525,27 @@
     justify-content: flex-start;
     gap: 8px;
     padding-inline: 6px; // a 360 px cada palavra cabe inteira na sua coluna
+    font-size: 0.95rem;
+    text-align: left;
+    overflow-wrap: anywhere;
+  }
+}
+// a folha de entrega dos blocos: o número de bilhetes por bloco ao lado do botão (um por baixo do outro quando não cabem)
+.entrega-blocos {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px;
+
+  > label {
+    flex: 1 1 8rem;
+  }
+  > button {
+    flex: 1 1 10rem;
+    justify-content: flex-start;
+    gap: 8px;
+    min-height: 2.75rem;
+    padding-inline: 6px;
     font-size: 0.95rem;
     text-align: left;
     overflow-wrap: anywhere;

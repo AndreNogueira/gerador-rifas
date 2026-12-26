@@ -217,6 +217,7 @@ function Acoes({
   const sessao = s.sessao;
   const a_gerar = aCorrer(sessao);
   const [mostrarMsg, setMostrarMsg] = useState(false);
+  const [porBloco, setPorBloco] = useState("10"); // só da folha de entrega: não é um campo do pedido
   /** Pede ao servidor a lista ou a folha de controlo e entrega-a como descarga (nada fica guardado no servidor). */
   const exportar = async (pedir: () => Promise<Blob>, extensao: string, prefixo = "") => {
     try {
@@ -368,6 +369,32 @@ function Acoes({
           >
             <Icone nome="descarregar" />
             {t("web_ficha_descarregar")}
+          </button>
+        </div>
+        <div className="entrega-blocos">
+          <label>
+            {t("web_entrega_por_bloco")}
+            <input
+              value={porBloco}
+              onChange={(e) => setPorBloco(e.target.value)}
+              inputMode="numeric"
+              maxLength={6}
+              data-testid="por-bloco"
+            />
+          </label>
+          <button
+            type="button"
+            className="texto"
+            {...estado("entrega")}
+            onClick={() =>
+              void correr("entrega", () =>
+                exportar(() => api.folhaDeEntrega(campos, porBloco), "pdf", "Entrega - "),
+              )
+            }
+            data-testid="exportar-entrega"
+          >
+            <Icone nome="descarregar" />
+            {t("web_folha_entrega")}
           </button>
         </div>
         <div className="acoes-grupo" data-testid="acoes-partilhar">

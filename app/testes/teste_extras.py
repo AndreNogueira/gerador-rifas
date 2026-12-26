@@ -70,6 +70,15 @@ ok(linhas[0] == "Série;Número;Nome;Contacto;Pago" and linhas[1:4] == ["A;A-001
 destino2 = SAIDA / "controlo.pdf"
 filedialog.asksaveasfilename = lambda **k: str(destino2)
 ok(a._exportar_folha() == destino2 and destino2.read_bytes().startswith(b"%PDF"), "folha de controlo em PDF")
+destino3 = SAIDA / "entrega.pdf"
+filedialog.asksaveasfilename = lambda **k: str(destino3)
+a._abrir_extra("entrega", extras.FolhaDeEntrega)
+pump(0.5)
+ok(a.w_extras["entrega"].v_por_bloco.get() == "10", "a janela da folha de entrega começa em 10 bilhetes por bloco")
+ok(a._exportar_entrega("2") == destino3 and destino3.read_bytes().startswith(b"%PDF"), "folha de entrega em PDF")
+mensagens.clear()
+ok(a._exportar_entrega("0") is None and mensagens, "bilhetes por bloco inválidos avisam e não escrevem")
+a.w_extras["entrega"].destroy()
 a.v_fim.set("1")
 a.v_inicio.set("5")
 mensagens.clear()
@@ -78,23 +87,23 @@ a.v_inicio.set("1"); a.v_fim.set("20")
 
 # --- guardar e abrir o pedido (2.6): um ficheiro .rifas com os campos; abrir repoe-os, e um ficheiro alheio avisa
 a.v_inicio.set("10"); a.v_fim.set("99"); a.v_digitos.set("3"); a.v_max.set("150"); a.v_nome.set("Rifa de Natal")
-a.v_prefixos.set("A-, B-"); a.v_saltar.set("13"); a.v_cor_serie.set(True); a.v_marcas.set(True); a.v_cor_numeros.set("#c2410c"); a._set_modo("unico")
+a.v_prefixos.set("A-, B-"); a.v_saltar.set("13"); a.v_cor_serie.set(True); a.v_marcas.set(True); a.v_por_pilha.set(True); a.v_cor_numeros.set("#c2410c"); a._set_modo("unico")
 pedido = SAIDA / "pedido.rifas"
 filedialog.asksaveasfilename = lambda **k: str(pedido)
 ok(a._guardar_pedido() == pedido and pedido.read_bytes().startswith(b"{"), "«Guardar pedido» escreve o ficheiro .rifas")
 ok(b"Users" not in pedido.read_bytes() and b"template" not in pedido.read_bytes(), "o ficheiro não leva caminhos nem template")
 a.v_inicio.set("1"); a.v_fim.set("5"); a.v_nome.set(""); a.e_nome.delete(0, "end"); a.v_prefixos.set(""); a.v_saltar.set(""); a.v_cor_serie.set(False)
-a.v_marcas.set(False); a.v_cor_numeros.set(""); a._set_modo("varios")
+a.v_marcas.set(False); a.v_por_pilha.set(False); a.v_cor_numeros.set(""); a._set_modo("varios")
 ok(a._abrir_pedido(str(pedido)), "«Abrir pedido» lê o ficheiro")
 ok((a.v_inicio.get(), a.v_fim.get(), a.v_digitos.get(), a.v_max.get(), a.v_nome.get(), a.e_nome.get()) == ("10", "99", "3", "150", "Rifa de Natal", "Rifa de Natal")
-   and a.v_prefixos.get() == "A-, B-" and a.v_saltar.get() == "13" and a.v_cor_serie.get() and a.v_marcas.get() and a.v_cor_numeros.get() == "#c2410c" and a.modo == "unico",
-   "abrir repõe os números, o nome, as séries, as cores, as marcas e o modo")
+   and a.v_prefixos.get() == "A-, B-" and a.v_saltar.get() == "13" and a.v_cor_serie.get() and a.v_marcas.get() and a.v_por_pilha.get() and a.v_cor_numeros.get() == "#c2410c" and a.modo == "unico",
+   "abrir repõe os números, o nome, as séries, as cores, as marcas, a ordem e o modo")
 lixo = SAIDA / "lixo.rifas"
 lixo.write_bytes(b"isto nao e um pedido")
 mensagens.clear()
 ok(not a._abrir_pedido(str(lixo)) and mensagens and a.v_fim.get() == "99", "um ficheiro alheio avisa e não mexe nos campos")
 a.v_inicio.set("1"); a.v_fim.set("20"); a.v_digitos.set("4"); a.v_max.set("300"); a.v_nome.set(""); a.e_nome.delete(0, "end")
-a.v_prefixos.set(""); a.v_saltar.set(""); a.v_cor_serie.set(False); a.v_marcas.set(False); a.v_cor_numeros.set(""); a._set_modo("varios")
+a.v_prefixos.set(""); a.v_saltar.set(""); a.v_cor_serie.set(False); a.v_marcas.set(False); a.v_por_pilha.set(False); a.v_cor_numeros.set(""); a._set_modo("varios")
 
 # --- janela das opcoes
 a._abrir_extra("opcoes", extras.Opcoes)
@@ -458,7 +467,7 @@ a._definir_visual("auto")
 # --- limpar tudo repoe as opcoes e apaga a pasta da galeria
 a._limpar_tudo()
 pump(0.3)
-ok(a.v_prefixos.get() == "" and a.v_logo.get() == "" and not a.v_marcas.get() and a._pasta_galeria is None, "«Limpar tudo» repoe as opcoes")
+ok(a.v_prefixos.get() == "" and a.v_logo.get() == "" and not a.v_marcas.get() and not a.v_por_pilha.get() and a._pasta_galeria is None, "«Limpar tudo» repoe as opcoes")
 ok(pasta_galeria is not None and not pasta_galeria.exists(), "a pasta temporaria da galeria foi apagada")
 
 # --- editor de templates: desenha-se a rifa, edita-se com o rato e o teclado, e «Usar este template» cria o template e os algarismos

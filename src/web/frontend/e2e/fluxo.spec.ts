@@ -47,6 +47,19 @@ test.describe("o gerador, de ponta a ponta", () => {
     expect(f.bytes.length).toBeGreaterThan(5_000);
   });
 
+  test("por pilha, a pré-visualização mostra a 1.ª folha real e segue o máximo por ficheiro", async ({
+    page,
+  }) => {
+    await prepararFicheiros(page);
+    await page.getByTestId("ate").fill("100");
+    await page.getByTestId("ordem-pilha").check();
+    await expect(page.getByTestId("titulo-visor")).toContainText("0001, 0021, 0041…", { timeout: 10_000 });
+    await page.getByTestId("max-ficheiro").fill("50");
+    await expect(page.getByTestId("titulo-visor")).toContainText("0001, 0011, 0021…", { timeout: 10_000 });
+    const f = await gerarEDescarregar(page, "Pilha", "23");
+    expect(f.nome).toBe("Pilha - 0001 - 0023.pdf");
+  });
+
   test("várias séries com saltos dão um ZIP com um PDF por série", async ({ page }) => {
     await prepararFicheiros(page);
     await page.getByTestId("ate").fill("10");

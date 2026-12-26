@@ -59,6 +59,8 @@ curl -X DELETE -H "X-API-Key: rk_..." https://<site>/api/v1/batches/<id>
 
 Estados do lote: `waiting_files` → `ready` → `running` (`cancelling`) → `done` | `done_with_errors` | `failed` | `cancelled`.
 Estados de cada item: `pending`, `queued` (à espera da vez do motor), `running`, `done`, `errors`, `failed`, `cancelled`.
+Ordem dos números de cada item (`order`): `"sheet"` (por omissão, seguidos ao longo de cada folha) ou `"stack"` (por pilha: ao cortar juntas todas as folhas de
+um PDF, cada monte sai por ordem; é por ficheiro, ver `per_file`). As listas e a contagem não mudam.
 Fica de fora, por agora: logótipo e QR de verificação por item (só no site e na app Windows).
 
 ## Erros

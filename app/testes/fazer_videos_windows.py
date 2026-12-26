@@ -403,6 +403,23 @@ def cena_marca(a, g, T):
     g.segundos(4.0, T("O logótipo e a cor aparecem em cada rifa", "The logo and the color appear on every ticket"))
 
 
+def cena_pilha(a, g, T):
+    """#498. Falta gravar em Windows com ecrã: só entra em CENAS (com UMA_RIFA) com o vídeo e com "windows" em `core/tutorial.py`, como a da cartela."""
+    g.segundos(1.8, T("Numerar por pilha", "Number by stack"))
+    a.v_fim.set("100")
+    a._previa()
+    esperar(a, lambda: a.st_titulo[0] == "previa_titulo_n")
+    g.segundos(2.4, T("Folha a folha: os números seguem ao longo da folha", "Sheet by sheet: the numbers run across the sheet"))
+    j = abrir(a, "opcoes", extras.Opcoes, "+660+60")
+    g.segundos(1.4, T("Menu «Extras» → «Séries, cor e logótipo…» → «Ordem dos números»", "Menu “Extras” → “Series, color and logo…” → “Order of the numbers”"))
+    a.v_por_pilha.set(True)
+    g.segundos(1.6, T("Escolha «Por pilha»", "Choose “By stack”"))
+    j.destroy()
+    a._previa()
+    esperar(a, lambda: a.st_titulo[0] == "previa_titulo_pilha")
+    g.segundos(4.2, T("Corte juntas as folhas do PDF: cada monte sai por ordem", "Cut the PDF's sheets together: every pile comes out in order"))
+
+
 def cena_cartela(a, g, T):
     """#371. Falta gravar em Windows com ecrã: só entra em CENAS com o vídeo e com "windows" em `core/tutorial.py` (tests/test_funcionalidades.py)."""
     g.segundos(1.8, T("Cartela de 100 números", "100-number raffle sheet"))
@@ -419,6 +436,23 @@ def cena_cartela(a, g, T):
     j._sorteio()
     g.segundos(3.0, T("No fim, o sorteio abre com os números certos", "At the end, the draw opens with the right numbers"))
     a.w_extras["sorteio"].destroy()
+    j.destroy()
+
+
+def cena_entrega(a, g, T):
+    """#499. Falta gravar em Windows com ecrã: só entra em CENAS com o vídeo e com "windows" em `core/tutorial.py`, como a da cartela."""
+    g.segundos(1.8, T("Folha de entrega aos vendedores", "Handout sheet for sellers"))
+    a.v_fim.set("120")
+    a.e_nome.delete(0, "end")
+    a.e_nome.insert(0, T("Rifa de Natal", "Christmas raffle"))
+    a.v_nome.set(a.e_nome.get())
+    g.segundos(1.2, T("Menu «Extras» → «Folha de entrega (PDF)…»", "Menu “Extras” → “Handout sheet (PDF)…”"))
+    j = abrir(a, "entrega", extras.FolhaDeEntrega, "+300+90")
+    g.segundos(2.4, T("Diga quantos bilhetes leva cada bloco", "Enter how many tickets each book holds"))
+    pasta = Path(tempfile.mkdtemp(prefix="rifas-video-"))
+    filedialog.asksaveasfilename = lambda **k: str(pasta / k["initialfile"])
+    a._exportar_entrega(j.v_por_bloco.get())
+    g.segundos(3.4, T("Uma linha por bloco, para o vendedor assinar", "One row per book, for the seller to sign"))
     j.destroy()
 
 

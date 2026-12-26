@@ -270,7 +270,8 @@ def vista(s: SessaoEstado, lg: str, pasta: Path, desde: int = 0) -> Sessao:
 # ====================================================================== o formulario: folha, resumo, confirmacao
 def trabalho_dos_campos(c: Campos) -> core.Trabalho:
     """Os campos de texto -> `core.Trabalho` (levanta ErroRifas; chamar dentro de `i18n.com_lingua`)."""
-    return pedido.trabalho_de_campos("", c.nome, c.inicio, c.fim, c.max_ficheiro, c.digitos, c.modo, c.prefixos, c.saltar, c.cor_serie == "1", c.cor_numeros)
+    return pedido.trabalho_de_campos("", c.nome, c.inicio, c.fim, c.max_ficheiro, c.digitos, c.modo, c.prefixos, c.saltar, c.cor_serie == "1", c.cor_numeros,
+                                     c.por_pilha == "1")
 
 
 def folha_dos_campos(info, c: Campos):

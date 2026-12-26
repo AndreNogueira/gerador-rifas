@@ -92,6 +92,8 @@ export interface Campos {
   saltar: string;
   /** «1» = uma cor para cada série. */
   cor_serie: string;
+  /** «1» = por pilha: cada posição da folha com números seguidos de folha em folha; vazio = folha a folha. */
+  por_pilha: string;
   /** «1» = marcas de corte nas margens da folha (só templates de uma rifa). */
   marcas: string;
   /** Onde fica o logótipo em cada rifa: se | sd | ie | id. */
@@ -125,6 +127,7 @@ export interface GuardadoCampos {
   saltar: string;
   cor_serie: string;
   cor_numeros: string;
+  por_pilha?: string;
   nome_saida: string;
   porfolha?: string;
   marcas?: string;
@@ -693,6 +696,12 @@ export const api = {
   listaCsv: (campos: Campos) => pedir<Blob>("POST", "/api/exportar/lista.csv", { json: campos, bruto: true }),
   folhaDeControlo: (campos: Campos) =>
     pedir<Blob>("POST", "/api/exportar/controlo.pdf", { json: campos, bruto: true }),
+  /** A folha de entrega dos blocos aos vendedores (PDF); o servidor valida os bilhetes por bloco. */
+  folhaDeEntrega: (campos: Campos, porBloco: string) =>
+    pedir<Blob>("POST", "/api/exportar/entrega.pdf", {
+      json: { ...campos, por_bloco: porBloco },
+      bruto: true,
+    }),
   precarioCatalogo: (mes: number) => {
     const feito = adiantado?.chave === `${linguaAtual}|${mes}` ? adiantado.pedido : null;
     adiantado = null; // só uma vez: a seguir (outra língua, nova tentativa) pede-se mesmo

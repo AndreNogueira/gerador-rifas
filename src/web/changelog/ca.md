@@ -50,6 +50,8 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Models de rifa per imprimir:** una pàgina nova amb els 25 dissenys per ocasió; cadascun obre el generador amb el disseny ja triat.
 - **Graella de rifa de 100 números:** un full A4 amb 100 caselles, del 00 al 99 o de l'1 al 100, per escriure a mà el nom de qui es queda cada número. Al final, enllaça amb el sorteig.
 - **Guia per a impremtes:** una pàgina per a qui imprimeix rifes per als seus clients, des de la comanda fins al lliurament, enllaçada des de la pàgina d’inici, de l’API i de la fitxa de comanda.
+- **Numerar per pila:** talleu junts els fulls de cada PDF i cada munt de butlletes surt ja en ordre. Es tria a «Ordre dels números».
+- **Full de lliurament de talonaris:** indiqueu quantes butlletes porta cada talonari i baixeu un PDF amb una fila per talonari i lloc per al venedor, la data, les venudes, les tornades i la rúbrica.
 - **Sortejar només les butlletes venudes:** al [sorteig](/sorteio), obriu la llista de butlletes o enganxeu els números i només hi entren aquests. Els noms no surten del vostre dispositiu, i qui rep l'enllaç confirma quina llista hi va entrar.
 
 ### Millorat

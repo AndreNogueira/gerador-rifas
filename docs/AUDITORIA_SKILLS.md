@@ -261,3 +261,39 @@ os relatórios, os ecrãs do painel nem a interface da app Windows.
 
 Falharam no Snyk: `obra/superpowers` → `requesting-code-review`, `google-gemini/gemini-cli` → `code-reviewer`, `millionco/react-doctor` → `react-doctor` e
 `coderabbitai/skills` → `code-review`.
+
+## Mais 6 skills: uso real, línguas e vídeo (2026-12-25)
+
+Fonte: [skills.sh](https://www.skills.sh/), com o resultado do Snyk visto a 2026-12-25.
+
+| # | Repositório | Skill | Para que serve aqui | Snyk (2026-12-25) |
+|---|---|---|---|---|
+| | **Uso real e línguas** | | | |
+| 101 | `petrkindlmann/qa-skills` | `exploratory-testing` | usar o site como uma pessoa, à procura de falhas | ✅ |
+| 102 | `formatjs/formatjs` | `localization-review` | rever traduções, só leitura | ✅ |
+| | **Vídeo** | | | |
+| 103 | `yaxeen/storytelling-skills` | `long-form-youtube` | guião de vídeos longos | ✅ |
+| 104 | `yaxeen/storytelling-skills` | `retention-audit` | onde as pessoas desistem do vídeo (só depois de publicar) | ✅ |
+| 105 | `affaan-m/ecc` | `video-editing` | montagem de gravações | ✅ |
+| 106 | `kostja94/marketing-skills` | `youtube-seo` | título, descrição e capítulos (no repositório está em `skills/platforms/youtube`) | ✅ |
+
+Três das listas de cima, vistas outra vez na mesma data, não mudaram: 14 `break-ui` ✅, 31 `security-and-hardening` ⚠️ e 60 `accessibility` ⚠️.
+
+### O que se leu antes de instalar
+
+| Skill | Conclusão |
+|---|---|
+| 14, 31, 60, 101 a 104 e 106 | só texto e exemplos, sem scripts: podem instalar-se |
+| 105 `video-editing` | **não instalar**: pede a chave `ELEVENLABS_API_KEY`, envia texto para a ElevenLabs e a fal.ai, e traz instaladores Lua que escrevem fora do projeto. Os comandos de FFmpeg servem para consulta |
+
+As skills ficam em `.claude/skills`. O `.gitignore` já ignora a pasta `.claude/` toda (a primeira regra é `/*`), tal como o `skills-lock.json` que o instalador cria.
+
+### O que encontraram
+
+Correram-se cinco (14, 31, 60, 101 e 102) na `release/4.0.0`. As issues #524 a #532, #534 e #535 têm o que se reproduziu; o índice, com o que ficou por cobrir, é a #533.
+
+### Excluídas desta ronda
+
+- `remotion-dev/skills` → `remotion-best-practices`: falhou no Snyk.
+- `openai/skills` → `speech` e `elevenlabs/skills` → `text-to-speech`: falharam no Snyk e dependem de serviços externos.
+- `heygen-com/hyperframes` → `hyperframes`: tem aviso no Snyk e envia dados de utilização ao fabricante se não se recusar.

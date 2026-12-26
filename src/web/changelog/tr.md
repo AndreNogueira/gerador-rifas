@@ -50,6 +50,8 @@
 - **Yazdırılabilir çekiliş bileti şablonları:** 25 tasarımı etkinliklere göre gösteren yeni bir sayfa; her biri oluşturucuyu o tasarım seçili olarak açar.
 - **100 numaralı çekiliş tablosu:** her numarayı alan kişinin adını elle yazmak için 00'dan 99'a veya 1'den 100'e kadar 100 kutulu bir A4 sayfası. Sonunda çekilişe bağlantı verir.
 - **Matbaalar için kılavuz:** müşteriler için çekiliş bileti basanlara yönelik yeni bir sayfa; siparişten teslimata kadar. Ana sayfadan, API'den ve sipariş fişinden bağlanır.
+- **Deste deste numaralandırma:** her PDF'nin sayfalarını birlikte kesin; her bilet destesi sıralı çıkar. “Numaraların sırası” bölümünden seçilir.
+- **Koçan teslim çizelgesi:** koçan başına bilet sayısını girin ve satıcı, tarih, satılan, iade ve paraf için yer bulunan, koçan başına bir satırlık PDF indirin.
 - **Yalnızca satılan biletler arasında çekiliş:** [çekilişte](/sorteio) bilet listesini açın veya numaraları yapıştırın; yalnızca onlar katılır. Adlar cihazınızdan çıkmaz ve bağlantıyı alan kişi hangi listenin kullanıldığını doğrulayabilir.
 
 ### İyileştirildi

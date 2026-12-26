@@ -50,6 +50,8 @@
 - **Lottmallar att skriva ut:** en ny sida med de 25 designerna efter tillfälle; var och en öffnar generatorn med designen redan vald.
 - **Lottlista med 100 rutor:** ett A4-ark med 100 rutor, från 00 till 99 eller från 1 till 100, för att för hand skriva namnet på den som tar varje nummer. Längst ner länkar det till dragningen.
 - **Guide för tryckerier:** en sida för dem som trycker lotterier åt kunder, från beställning till leverans, länkad från startsidan, från API:t och från beställningsblanketten.
+- **Numrera per bunt:** skär arken i varje PDF tillsammans så ligger varje bunt lotter redan i ordning. Väljs under ”Nummerordning”.
+- **Utlämningsblad för häften:** ange hur många lotter varje häfte har och ladda ner en PDF med en rad per häfte och plats för säljare, datum, sålda, återlämnade och signatur.
 - **Dra bara bland sålda lotter:** öppna lottlistan eller klistra in numren i [dragningen](/sorteio), så är bara de med. Namnen lämnar inte din enhet, och den som får länken kan kontrollera vilken lista som användes.
 
 ### Förbättrat

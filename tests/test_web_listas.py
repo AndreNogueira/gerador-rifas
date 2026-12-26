@@ -85,3 +85,27 @@ def test_pedidos_invalidos_dao_aviso_422_traduzido(c, campos, fragmento):
 
 def test_o_teto_conta_as_series(c):
     assert c.post("/api/exportar/lista.csv", json={**CAMPOS, "fim": "60", "prefixos": "A,B"}).status_code == 422       # 120 > 100
+
+
+def test_folha_de_entrega_em_pdf_com_series_e_bilhetes_por_bloco(c):
+    r = c.post("/api/exportar/entrega.pdf", json={**CAMPOS, "prefixos": "A-", "por_bloco": "25"}, headers={"X-Lingua": "pt"})
+    assert r.status_code == 200 and r.headers["content-type"] == "application/pdf" and r.headers["cache-control"] == "no-store"
+    doc = pdfium.PdfDocument(io.BytesIO(r.content))
+    try:
+        tp = doc[0].get_textpage()
+        texto = tp.get_text_range()
+        tp.close()
+    finally:
+        doc.close()
+    assert "Rifa de Natal: Entrega dos blocos" in texto and "A-0025" in texto and "A-0026" in texto and "A-0040" in texto
+    assert "Entrega - Rifa de Natal.pdf" in urllib.parse.unquote(r.headers["content-disposition"])
+    assert c.post("/api/exportar/entrega.pdf", json=CAMPOS).status_code == 200          # sem o campo: 10 por bloco
+
+
+@pytest.mark.parametrize("campos,fragmento", [
+    ({"por_bloco": "0"}, "1000"), ({"por_bloco": "x"}, "Tickets per book"), ({"por_bloco": "1001"}, "1000"),
+    ({"fim": "500", "por_bloco": "10"}, "100"), ({"fim": "3", "saltar": "1-3"}, ""),
+])
+def test_folha_de_entrega_com_pedido_invalido_da_aviso_422_traduzido(c, campos, fragmento):
+    r = c.post("/api/exportar/entrega.pdf", json={**CAMPOS, **campos}, headers={"X-Lingua": "en"})
+    assert r.status_code == 422 and r.json()["tipo"] == "aviso" and fragmento.lower() in r.json()["detail"].lower()
