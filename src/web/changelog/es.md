@@ -50,6 +50,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Plantillas de rifa para imprimir:** una página nueva con los 25 diseños por ocasión; cada uno abre el generador ya elegido.
 - **Hoja de rifa de 100 números:** una hoja A4 con 100 casillas, de 00 a 99 o de 1 a 100, para escribir a mano el nombre de quien se queda con cada número. Al final, enlaza con el sorteo.
 - **Guía para imprentas:** una página para quienes imprimen rifas para sus clientes, desde el pedido hasta la entrega, enlazada desde la página de inicio, la API y la hoja de pedido.
+- **Sortear solo los boletos vendidos:** en el [sorteo](/sorteio), abra la lista de boletos o pegue los números y solo entran esos. Los nombres no salen de su dispositivo, y quien recibe el enlace confirma qué lista entró.
 
 ### Mejorado
 - **Tutorial y Ayuda unificados** en una sola sección.

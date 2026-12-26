@@ -50,6 +50,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Wzory losów do druku:** nowa strona z 25 wzorami według okazji; każdy otwiera generator z już wybranym wzorem.
 - **Arkusz loterii na 100 numerów:** kartka A4 ze 100 polami, od 00 do 99 lub od 1 do 100, do ręcznego wpisywania imienia osoby, która bierze dany numer. Na końcu prowadzi do losowania.
 - **Przewodnik dla drukarni:** strona dla tych, którzy drukują loterie dla klientów, od zamówienia po dostawę, połączona ze strony głównej, z API i z karty zamówienia.
+- **Losowanie tylko wśród sprzedanych losów:** w [losowaniu](/sorteio) otwórz listę losów albo wklej numery, a udział wezmą tylko one. Imiona nie opuszczają urządzenia, a kto dostanie link, może sprawdzić, której listy użyto.
 
 ### Ulepszono
 - **Samouczek i Pomoc połączone** w jedną sekcję.

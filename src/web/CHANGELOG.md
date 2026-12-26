@@ -52,6 +52,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Modelos de rifa para imprimir:** uma página nova com os 25 desenhos por ocasião; cada um abre o gerador já escolhido.
 - **Cartela de 100 números:** uma folha A4 com 100 quadrados, de 00 a 99 ou de 1 a 100, para escrever à mão o nome de quem fica com cada número. No fim, liga ao sorteio.
 - **Guia para gráficas:** uma página para quem imprime rifas para clientes, do pedido à entrega, ligada da página inicial, da API e da ficha de encomenda.
+- **Sortear só os bilhetes vendidos:** no [sorteio](/sorteio), abra a lista de bilhetes ou cole os números e só esses entram. Os nomes não saem do seu aparelho, e quem recebe a ligação confirma que lista entrou.
 
 ### Melhorado
 - **Tutorial e Ajuda unificados** numa só secção coerente, mais fácil de navegar.

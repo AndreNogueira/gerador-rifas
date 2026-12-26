@@ -11,5 +11,6 @@ OVERRIDES: dict[str, str] = {
     # a licença de uma rifa não se pede à prefeitura (issue #303; as fontes estão em `web/guias/pt_br.py`)
     "web_aviso_licenca": "No Brasil, as rifas são reguladas por lei federal e, em regra, dependem de autorização prévia. Confira as regras no site do Ministério da Fazenda antes de vender.",
     # a lei federal prevê a Loteria Federal nas rifas autorizadas (issue #304)
+    "web_sorteio_lista_ligacao": "Este link está incompleto ou foi alterado, por isso nenhum resultado é mostrado. Peça-o outra vez, inteiro.",
     "web_sorteio_legal": "Esta página não dá valor legal a uma rifa nem substitui uma autorização. No Brasil, as rifas dependem, em regra, de autorização prévia e, nas autorizadas, a lei federal prevê o sorteio pela Loteria Federal. Confira as regras no site do Ministério da Fazenda antes de vender bilhetes.",
 }

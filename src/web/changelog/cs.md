@@ -50,6 +50,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Vzory losů k vytištění:** nová stránka s 25 návrhy podle příležitosti; každý otevře generátor s už vybraným návrhem.
 - **Tombolový arch na 100 čísel:** list A4 se 100 políčky, od 00 do 99 nebo od 1 do 100, na ruční zápis jména toho, kdo si číslo vezme. Na konci odkazuje na losování.
 - **Průvodce pro tiskárny:** stránka pro ty, kdo tisknou losy pro zákazníky, od objednávky po doručení, propojená z úvodní stránky, z API a z objednávkového listu.
+- **Losovat jen z prodaných losů:** v [losování](/sorteio) otevřete seznam losů nebo vložte čísla a losují se jen ta. Jména neopustí vaše zařízení a kdo dostane odkaz, ověří si, který seznam se použil.
 
 ### Vylepšeno
 - **Tutoriál a Nápověda sloučeny** do jedné sekce.

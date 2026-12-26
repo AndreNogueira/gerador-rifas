@@ -101,7 +101,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
       "É o texto que decide o resultado: com o mesmo intervalo, a mesma quantidade e o mesmo código saem sempre os mesmos números. Como o método é público, quem escolhesse o código poderia influenciar o resultado. Por isso o código só se deve conhecer depois de fechadas as vendas, e ninguém o pode controlar. O drand é uma fonte pública de números ao acaso que publica um valor novo a intervalos regulares. O botão escreve algo como drand:123456:8f3a…, com o número da ronda e o valor dessa ronda. Anuncie antes a hora ou a ronda que vai usar.",
     web_sorteio_vendidos_t: "Só entram os bilhetes vendidos?",
     web_sorteio_vendidos:
-      "Entram todos os números entre o primeiro e o último, menos os que escrever em «{saltar}». Se ficaram bilhetes por vender, escreva-os aí, um a um ou por intervalos (por exemplo 13, 100-110). Faça essa lista antes de obter o código e mostre-a aos participantes, porque mudar a lista muda o resultado.",
+      "Entram todos os números entre o primeiro e o último, menos os que escrever em «{saltar}». Se ficaram bilhetes por vender, escreva-os aí, um a um ou por intervalos (por exemplo 13, 100-110). Se forem muitos, abra antes a lista dos vendidos: só entram esses. Faça essa lista antes de obter o código e mostre-a aos participantes, porque mudar a lista muda o resultado.",
     web_sorteio_legal_t: "O sorteio tem valor legal?",
     web_sorteio_legal:
       "Esta página não dá valor legal a uma rifa nem substitui uma autorização. Em muitos sítios é preciso licença, e a entidade que a dá pode exigir outra forma de sortear ou um júri. Confirme as regras locais antes de vender bilhetes.",
@@ -131,6 +131,40 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_sorteio_premio_semente: "Código público do prémio {n}",
     web_sorteio_premio_mais: "Acrescentar prémio",
     web_sorteio_premio_vazio: "Falta o código público de algum prémio (até {max} prémios).",
+    web_sorteio_lista: "Só entram os números de uma lista",
+    web_sorteio_lista_dica:
+      "Abra a lista de bilhetes em CSV ou cole uma coluna de números. A lista lê-se neste aparelho: os nomes e os contactos nunca são enviados nem vão na ligação.",
+    web_sorteio_lista_abrir: "Abrir a lista (CSV ou texto)",
+    web_sorteio_lista_colar: "Ou cole aqui os números",
+    web_sorteio_lista_coluna: "Coluna com os números",
+    web_sorteio_lista_coluna_n: "Coluna {n}: {exemplo}",
+    web_sorteio_lista_todas_colunas: "Todas as colunas",
+    web_sorteio_lista_linhas: "Linhas que entram",
+    web_sorteio_lista_linhas_todas: "Todas as linhas ({n})",
+    web_sorteio_lista_linhas_com: "Com a coluna «{coluna}» preenchida ({n})",
+    web_sorteio_lista_entram: "Números que entram no sorteio: {n}",
+    web_sorteio_lista_impressao: "Impressão digital da lista (SHA-256):",
+    web_sorteio_lista_repetidos: "Repetidos, contam só uma vez ({n}): {exemplos}",
+    web_sorteio_lista_fora: "Fora do intervalo ou em «{saltar}», não entram ({n}): {exemplos}",
+    web_sorteio_lista_ilegiveis: "Não são números de rifa, não entram ({n}): {exemplos}",
+    web_sorteio_lista_series:
+      "A lista tem mais de uma série ({series}) e o sorteio só usa números, que se repetem em cada série. Abra uma lista só com uma série.",
+    web_sorteio_lista_formato:
+      "Não foi possível ler esta lista. Guarde-a em CSV ou em texto, até {max} MB, e tente outra vez.",
+    web_sorteio_lista_vazia:
+      "Ainda não há números da lista para sortear. Abra ou cole a lista e escolha a coluna e as linhas que entram.",
+    web_sorteio_lista_poucos: "A lista tem menos números ({n}) do que os que quer sortear ({quantos}).",
+    web_sorteio_lista_descarregar: "Descarregar só os números",
+    web_sorteio_lista_nao_cabe:
+      "A lista é grande demais para ir na ligação. Envie também o ficheiro só com os números: quem abrir a ligação precisa dele para ver o resultado.",
+    web_sorteio_lista_pedida:
+      "Este sorteio usou uma lista de {n} números, que não coube na ligação. Peça a quem organizou o sorteio o ficheiro só com os números e abra-o aqui para ver o resultado.",
+    web_sorteio_lista_outra:
+      "Esta não é a lista deste sorteio: a impressão digital é diferente. Peça o ficheiro certo.",
+    web_sorteio_lista_ligacao:
+      "Esta ligação está incompleta ou foi alterada, por isso não se mostra nenhum resultado. Peça-a outra vez, inteira.",
+    web_sorteio_lista_ver: "Ver os números que entram",
+    web_csv_cabecalho: "Série;Número;Nome;Contacto;Pago",
     err_saltar: "«Saltar»: escreva números ou intervalos separados por vírgulas.",
     web_cor_numeros: "Cor dos números",
     web_qr: "Código QR de verificação em cada bilhete",

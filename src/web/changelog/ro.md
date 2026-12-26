@@ -50,6 +50,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Modele de bilete de tombolă de tipărit:** o pagină nouă cu cele 25 de modele pe ocazii; fiecare deschide generatorul cu modelul deja ales.
 - **Foaie de tombolă cu 100 de numere:** o coală A4 cu 100 de căsuțe, de la 00 la 99 sau de la 1 la 100, pentru a scrie de mână numele celui care ia fiecare număr. La final, trimite la tragere.
 - **Ghid pentru tipografii:** o pagină pentru cei care tipăresc loterii pentru clienți, de la comandă până la livrare, legată de pagina principală, de API și de fișa de comandă.
+- **Tragere doar dintre biletele vândute:** la [tragere](/sorteio), deschideți lista de bilete sau lipiți numerele și participă doar acelea. Numele nu părăsesc dispozitivul, iar cine primește linkul poate confirma ce listă s-a folosit.
 
 ### Îmbunătățit
 - **Tutorial și Ajutor unificate** într-o singură secțiune.

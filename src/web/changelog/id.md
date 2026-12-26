@@ -50,6 +50,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Template tiket undian siap cetak:** halaman baru berisi 25 desain menurut acara; masing-masing membuka generator dengan desain itu sudah terpilih.
 - **Lembar undian 100 nomor:** satu halaman A4 berisi 100 kotak, dari 00 sampai 99 atau dari 1 sampai 100, untuk menulis tangan nama orang yang mengambil setiap nomor. Di akhir, ada tautan ke pengundian.
 - **Panduan untuk percetakan:** halaman baru bagi yang mencetak tiket undian untuk klien, dari pesanan hingga pengiriman, tertaut dari beranda, API, dan formulir pesanan.
+- **Mengundi hanya tiket yang terjual:** di [pengundian](/sorteio), buka daftar tiket atau tempelkan nomornya, dan hanya itu yang ikut. Nama tidak keluar dari perangkat Anda, dan penerima tautan dapat memastikan daftar mana yang dipakai.
 
 ### Ditingkatkan
 - **Tutorial dan Bantuan disatukan** menjadi satu bagian.

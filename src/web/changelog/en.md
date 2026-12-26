@@ -50,6 +50,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Printable raffle ticket templates:** a new page with the 25 designs by occasion; each one opens the generator with it already chosen.
 - **100-number raffle sheet:** an A4 page with 100 squares, from 00 to 99 or from 1 to 100, to write by hand the name of whoever takes each number. At the end, it links to the draw.
 - **Guide for print shops:** a page for those who print raffles for clients, from the order to delivery, linked from the home page, the API and the order form.
+- **Draw only the tickets sold:** in the [draw](/sorteio), open the ticket list or paste the numbers and only those are included. Names never leave your device, and whoever gets the link can confirm which list was used.
 
 ### Improved
 - **Tutorial and Help unified** into one section.
