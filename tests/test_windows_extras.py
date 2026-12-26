@@ -277,3 +277,12 @@ def test_cartaz_da_janela_windows_o_mesmo_dicionario_do_site():
     with pytest.raises(core.ErroRifas) as e:
         cz.validar(cz.de_dict(d))
     assert e.value.chave == "err_cartaz_programa"
+
+
+def test_exportar_folha_de_entrega_nome_e_blocos():
+    import pypdf
+    tr = _tr(prefixos=("A-", "B-"), saltar=((2, 3),))
+    nome, pdf = controlo.exportar_entrega(tr, series.bilhetes(tr), "pt", 10)
+    assert nome == "Entrega - Rifa de Natal.pdf" and pdf.startswith(b"%PDF")
+    texto = pypdf.PdfReader(io.BytesIO(pdf)).pages[0].extract_text()
+    assert "Entrega dos blocos" in texto and "A-001" in texto and "B-004" in texto

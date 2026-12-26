@@ -172,3 +172,97 @@ def test_um_nome_maior_do_que_o_maximo_acaba_em_reticencias():
     pdf = controlo.folha_de_controlo("Controlo de vendas", ["0001"], ("Número", "Nome", "Contacto", "Pago"), "Rifa " + "ab " * 40)
     texto = PdfReader(io.BytesIO(pdf)).pages[0].extract_text()
     assert "ab…: Controlo de vendas" in texto
+
+
+# ------------------------------------------------------------------ folha de entrega dos blocos (#499)
+def _cobertura(tr, por_bloco):
+    """Cada bloco como a lista dos bilhetes que leva, a partir do primeiro, do último e da quantidade."""
+    bilhetes = [n for _, n in series.bilhetes(tr)]
+    saida = []
+    for primeiro, ultimo, quantos in controlo.blocos_de_entrega(series.bilhetes(tr), por_bloco):
+        a, b = bilhetes.index(primeiro), bilhetes.index(ultimo)
+        assert b - a + 1 == quantos <= por_bloco
+        saida += bilhetes[a:b + 1]
+    return bilhetes, saida
+
+
+@pytest.mark.parametrize("por_bloco", [1, 3, 10, 50, 1000])
+@pytest.mark.parametrize("extras", [{}, {"prefixos": ("A-", "B-", "C-")}, {"saltar": ((3, 5), (11, 11), (20, 23))},
+                                    {"prefixos": ("A-", "B-"), "saltar": ((1, 2), (13, 13), (47, 47))}])
+def test_os_blocos_cobrem_todos_os_bilhetes_sem_faltas_nem_repetidos(extras, por_bloco):
+    bilhetes, saida = _cobertura(_t(inicio=1, fim=47, digitos=3, **extras), por_bloco)
+    assert saida == bilhetes
+
+
+def test_cada_serie_recomeca_e_o_ultimo_bloco_e_mais_pequeno():
+    tr = _t(inicio=1, fim=25, digitos=2, prefixos=("A-", "B-"), saltar=((5, 7),))
+    assert controlo.blocos_de_entrega(series.bilhetes(tr), 10) == [
+        ("A-01", "A-13", 10), ("A-14", "A-23", 10), ("A-24", "A-25", 2),
+        ("B-01", "B-13", 10), ("B-14", "B-23", 10), ("B-24", "B-25", 2)]
+
+
+@pytest.mark.parametrize("texto, valor", [("1", 1), (" 25 ", 25), ("1000", 1000)])
+def test_bilhetes_por_bloco_validos(texto, valor):
+    assert controlo.ler_por_bloco(texto) == valor
+
+
+@pytest.mark.parametrize("texto", ["", "0", "1001", "-5", "2,5", "abc", "9" * 30, "١٠"])
+def test_bilhetes_por_bloco_invalidos(texto):
+    with pytest.raises(core.ErroRifas) as e:
+        controlo.ler_por_bloco(texto)
+    assert e.value.chave == "err_bloco_entrega" and "1000" in e.value.em("pt")
+
+
+@pytest.mark.parametrize("lingua", core.i18n.LINGUAS)
+def test_a_folha_de_entrega_sai_na_lingua_da_pessoa_com_o_cabecalho_em_todas_as_paginas(lingua):
+    tr = _t(nome="Łódź", inicio=1, fim=250, digitos=4)
+    nome, pdf = controlo.exportar_entrega(tr, series.bilhetes(tr), lingua, 10)        # 25 blocos -> 2 páginas de 20
+    assert nome == "Entrega - Łódź.pdf"
+    usada = "en" if lingua == "hi" else lingua
+    paginas = _textos(pdf)
+    assert len(paginas) == 2
+    cabecalhos = core.i18n.traduzir("web_entrega_cabecalho", usada).split(";")
+    assert len(cabecalhos) == 8
+    for texto in paginas:
+        assert f"Łódź: {core.i18n.traduzir('web_entrega_titulo', usada)}" in texto and "?" not in texto
+        assert all(c in texto for c in cabecalhos)
+    assert "0001" in paginas[0] and "0010" in paginas[0] and "0201" in paginas[1] and "0250" in paginas[1] and "1 / 2" in paginas[0]
+
+
+@pytest.mark.parametrize("lingua", core.i18n.LINGUAS)
+def test_os_cabecalhos_da_folha_de_entrega_cabem_nas_colunas_sem_letra_miuda(lingua):
+    from reportlab.pdfbase.pdfmetrics import stringWidth
+    titulo, cab = controlo._textos_da_folha("web_entrega_cabecalho", "web_entrega_titulo", lingua)
+    letra = controlo._letra_para([titulo, *cab])
+    for texto, coluna in zip(cab, controlo._ENTREGA.larguras):
+        assert (coluna - 8) / stringWidth(texto, letra(texto), 1) >= 7, texto
+
+
+def test_folha_de_entrega_de_30000_blocos_de_um_bilhete_e_rapida():
+    tr = _t(inicio=1, fim=30000, digitos=5)
+    t0 = time.perf_counter()
+    pdf = controlo.exportar_entrega(tr, series.bilhetes(tr), "pt", 1)[1]
+    doc = pdfium.PdfDocument(pdf)
+    try:
+        assert len(doc) == 1500 and time.perf_counter() - t0 < 30
+        tp = doc[1499].get_textpage()
+        assert "30000" in tp.get_text_range() and "1500 / 1500" in tp.get_text_range()
+        largura = doc[1499].get_size()[0]
+        lido = tp.get_text_range()
+        assert tp.get_charbox(lido.index("1500 / 1500") + 10)[2] <= largura - controlo.MARGEM + 0.5
+    finally:
+        doc.close()
+    assert len(pdf) < 3_000_000
+
+
+def test_um_numero_muito_largo_encolhe_para_caber_na_coluna():
+    tr = _t(inicio=1, fim=2, digitos=12, prefixos=("WWWWWW",))
+    pdf = controlo.exportar_entrega(tr, series.bilhetes(tr), "pt", 10)[1]
+    doc = pdfium.PdfDocument(pdf)
+    try:
+        tp = doc[0].get_textpage()
+        lido = tp.get_text_range()
+        fim = lido.index("WWWWWW000000000001") + len("WWWWWW000000000001") - 1
+        assert tp.get_charbox(fim)[2] <= controlo._ENTREGA.colunas[1]
+    finally:
+        doc.close()
