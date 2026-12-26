@@ -56,7 +56,7 @@ O ficheiro «só números» (botão «Descarregar só os números») tem os núm
 - `<dados>` é o mais curto de dois: `i` + intervalos (distância ao fim do anterior e, se tiver mais do que um número, `-` e quantos mais; em base 36, separados por `.`), ou `b` + primeiro número em base 36 + `.` + mapa de bits em base64url (6 números por carater).
 - `<conferência>` são os 8 primeiros algarismos do SHA-256 da pesquisa (`?l=…`) seguida de `<dados>`. Apanha uma ligação cortada ou mexida em qualquer ponto, código incluído. Não é uma assinatura: quem a queira forjar refaz a conta, e por isso a impressão digital mostra-se sempre, para comparar com a que foi anunciada.
 - O que vai depois do `#` nunca chega ao servidor. Nomes e contactos não vão em lado nenhum, nem ficam guardados no browser.
-- A ligação inteira não passa de 2000 carateres (`MAX_LIGACAO`), para as apps de mensagens não a cortarem: chega para qualquer lista até cerca de 10 000 números. Se não couber, `<dados>` é só `f`: quem abre a ligação tem de abrir também o ficheiro «só números», e o resultado só aparece se a impressão digital for a mesma.
+- A ligação inteira não passa de 2000 carateres (`MAX_LIGACAO`), para as apps de mensagens não a cortarem: chega para qualquer rifa até cerca de 10 000 números, com os vendidos que forem. Se não couber, `<dados>` é só `f`: quem abre a ligação tem de abrir também o ficheiro «só números», e o resultado só aparece se a impressão digital for a mesma.
 
 A app Windows não faz ligações: mostra a impressão digital e grava o ficheiro «só números», que se abre no site com o mesmo intervalo e o mesmo código.
 
