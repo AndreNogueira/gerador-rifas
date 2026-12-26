@@ -167,6 +167,42 @@ describe("sortearPremios", () => {
   });
 });
 
+describe("só entre os números de uma lista (#500)", () => {
+  const LISTA = [3, 14, 15, 92, 65, 35, 89, 79];
+  const IMPARES = Array.from({ length: 2500 }, (_, i) => i * 2 + 1);
+  const todos = (de: number, ate: number) => Array.from({ length: ate - de + 1 }, (_, i) => de + i);
+
+  it("os vetores são os de tests/test_sorteio_lista.py", () => {
+    expect(sortear(1, 100, 3, "semente-um", [], LISTA)).toEqual([65, 14, 79]);
+    const saltos: Intervalo[] = [
+      [13, 13],
+      [100, 2000],
+    ];
+    expect(sortear(1, 5000, 5, "drand:5000000:abcdef", saltos, IMPARES)).toEqual([
+      3723, 3879, 2497, 3901, 3477,
+    ]);
+    expect(sortearPremios(1, 100, ["a", "b", "c"], [], LISTA)).toEqual([3, 14, 35]);
+  });
+
+  it("com todos os números na lista, o sorteio é o de sempre", () => {
+    for (const [args, esperado] of VETORES) {
+      const lista = [...todos(args[0] - 5, args[1] + 5).reverse(), args[0]];
+      expect(sortear(args[0], args[1], args[2], args[3], args[4] ?? [], lista)).toEqual(esperado);
+    }
+    for (const [args, esperado] of VETORES_PREMIOS)
+      expect(sortearPremios(args[0], args[1], args[2], args[3] ?? [], todos(args[0], args[1]))).toEqual(
+        esperado,
+      );
+  });
+
+  it("uma lista vazia ou curta demais não serve: nunca passam a entrar todos", () => {
+    expect(sortear(1, 100, 1, "s", [], [])).toBeNull();
+    expect(sortear(1, 100, 1, "s", [], [500])).toBeNull();
+    expect(sortear(1, 100, 4, "s", [], [1, 2, 3])).toBeNull();
+    expect(sortearPremios(1, 100, ["a", "b"], [], [7])).toBeNull();
+  });
+});
+
 describe("lerExcluir", () => {
   it("lê números e intervalos e recusa o resto", () => {
     expect(lerExcluir("")).toEqual([]);

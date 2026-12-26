@@ -1,7 +1,8 @@
 """M7: sorteio verificavel. Qualquer pessoa repete o sorteio com os mesmos dados e obtem os mesmos numeros: nada fica escondido.
 
 O algoritmo (a pagina /sorteio do site faz exatamente isto no browser; este ficheiro e a referencia e os testes garantem que dao o mesmo):
- 1. Os numeros possiveis sao os inteiros de `de` a `ate` (inclusive) menos os excluidos, por ordem crescente.
+ 1. Os numeros possiveis sao os inteiros de `de` a `ate` (inclusive) menos os excluidos, por ordem crescente. Com uma lista (#500: so entram os
+    bilhetes vendidos, `sorteio_lista.py`), sao os da lista, sem repetidos, com as mesmas duas condicoes: nada mais muda.
  2. `semente` (texto, sem espacos nas pontas, em UTF-8) e a unica fonte de acaso. Para sortear um inteiro em [0, m) com o contador `c`:
     para j = 0, 1, 2...: x = os 8 primeiros bytes (big-endian) de SHA-256(semente + ":" + c + ":" + j); se x < 2^64 - (2^64 mod m)
     devolve-se x mod m (o resto evita enviesar o resultado); senao tenta-se o j seguinte.
@@ -32,9 +33,10 @@ def _abaixo_de(m: int, semente: bytes, contador: int) -> int:
         j += 1
 
 
-def pedido(de: str, ate: str, quantos: str, semente: str, saltar: str = "") -> list[int]:
+def pedido(de: str, ate: str, quantos: str, semente: str, saltar: str = "", lista=None) -> list[int]:
     """O sorteio a partir dos campos de texto (a app Windows; a pagina do site valida o mesmo em TypeScript). Os erros sao `ErroRifas`
-    com as mesmas mensagens da pagina: `web_sorteio_erro_numeros` e `web_sorteio_erro_semente`. `saltar`: «13, 100-110»."""
+    com as mesmas mensagens da pagina: `web_sorteio_erro_numeros` e `web_sorteio_erro_semente`. `saltar`: «13, 100-110».
+    `lista`: os numeros que entram (None = todos os do intervalo)."""
     from . import series
     from .motor import ErroRifas
     semente = semente.strip()
@@ -42,25 +44,36 @@ def pedido(de: str, ate: str, quantos: str, semente: str, saltar: str = "") -> l
         raise ErroRifas("web_sorteio_erro_semente", max=MAX_SEMENTE)
     try:
         a, b, q = int(de.strip()), int(ate.strip()), int(quantos.strip())
-        return sortear(a, b, q, semente, series.ler_saltar(saltar))
+        return sortear(a, b, q, semente, series.ler_saltar(saltar), lista)
     except ValueError:
         raise ErroRifas("web_sorteio_erro_numeros", max=f"{MAX_NUMEROS:,}".replace(",", " "), quantos=MAX_QUANTOS) from None
 
 
-def numeros_possiveis(de: int, ate: int, excluir: tuple = ()) -> list[int]:
+def fora_dos_saltos(numeros, excluir: tuple = ()) -> list[int]:
+    """Os `numeros` (por ordem crescente) que nao estao em nenhum intervalo de `excluir`: uma so passagem, mesmo com milhares de numeros e de saltos."""
+    saltos, k, livres = sorted(excluir), 0, []
+    for n in numeros:
+        while k < len(saltos) and saltos[k][1] < n:
+            k += 1
+        if k == len(saltos) or n < saltos[k][0]:
+            livres.append(n)
+    return livres
+
+
+def numeros_possiveis(de: int, ate: int, excluir: tuple = (), lista=None) -> list[int]:
     if ate < de:
         raise ValueError("intervalo vazio")
     if ate - de + 1 > MAX_NUMEROS:
         raise ValueError("intervalo demasiado grande")
-    return [n for n in range(de, ate + 1) if not any(a <= n <= b for a, b in excluir)]
+    return fora_dos_saltos(range(de, ate + 1) if lista is None else sorted({n for n in lista if de <= n <= ate}), excluir)
 
 
-def sortear(de: int, ate: int, quantos: int, semente: str, excluir: tuple = ()) -> list[int]:
-    """Os `quantos` numeros sorteados, pela ordem em que saem. `excluir` = ((a, b), ...). ValueError se os dados nao servem."""
+def sortear(de: int, ate: int, quantos: int, semente: str, excluir: tuple = (), lista=None) -> list[int]:
+    """Os `quantos` numeros sorteados, pela ordem em que saem. `excluir` = ((a, b), ...); `lista` = so estes entram. ValueError se os dados nao servem."""
     semente = semente.strip()
     if not semente or len(semente) > MAX_SEMENTE:
         raise ValueError("semente invalida")
-    numeros = numeros_possiveis(de, ate, excluir)
+    numeros = numeros_possiveis(de, ate, excluir, lista)
     if not 1 <= quantos <= min(MAX_QUANTOS, len(numeros)):
         raise ValueError("quantidade invalida")
     base = semente.encode("utf-8")
@@ -70,7 +83,7 @@ def sortear(de: int, ate: int, quantos: int, semente: str, excluir: tuple = ()) 
     return numeros[:quantos]
 
 
-def sortear_premios(de: int, ate: int, sementes: list[str], excluir: tuple = ()) -> list[int]:
+def sortear_premios(de: int, ate: int, sementes: list[str], excluir: tuple = (), lista=None) -> list[int]:
     """B11.5: varios premios independentes sobre o mesmo lote de bilhetes (1.o premio, 2.o premio, ...), cada um com
     a sua propria semente/verificacao em vez de todos saidos de uma so semente. Reutiliza `sortear` (quantos=1) sem
     alterar o algoritmo nem os vetores de M7: o premio i sorteia-se excluindo, alem de `excluir`, os numeros ja saidos
@@ -81,7 +94,7 @@ def sortear_premios(de: int, ate: int, sementes: list[str], excluir: tuple = ())
     excluidos = list(excluir)
     resultado = []
     for semente in sementes:
-        numero = sortear(de, ate, 1, semente, tuple(excluidos))[0]
+        numero = sortear(de, ate, 1, semente, tuple(excluidos), lista)[0]
         resultado.append(numero)
         excluidos.append((numero, numero))
     return resultado
