@@ -50,6 +50,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Modèles de billets de tombola à imprimer :** une nouvelle page avec les 25 dessins classés par occasion ; chacun ouvre le générateur avec le dessin déjà choisi.
 - **Grille de tombola 100 cases :** une feuille A4 avec 100 cases, de 00 à 99 ou de 1 à 100, pour écrire à la main le nom de la personne qui prend chaque numéro. À la fin, elle mène au tirage.
 - **Guide pour les imprimeurs :** une page pour celles et ceux qui impriment des tombolas pour leurs clients, de la commande à la livraison, reliée depuis la page d’accueil, l’API et la fiche de commande.
+- **Feuille de remise des carnets :** indiquez le nombre de billets par carnet et téléchargez un PDF avec une ligne par carnet et de la place pour le vendeur, la date, les vendus, les rendus et le paraphe.
 
 ### Amélioré
 - **Tutoriel et Aide unifiés** en une seule section.

@@ -52,6 +52,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Modelos de rifa para imprimir:** uma página nova com os 25 desenhos por ocasião; cada um abre o gerador já escolhido.
 - **Cartela de 100 números:** uma folha A4 com 100 quadrados, de 00 a 99 ou de 1 a 100, para escrever à mão o nome de quem fica com cada número. No fim, liga ao sorteio.
 - **Guia para gráficas:** uma página para quem imprime rifas para clientes, do pedido à entrega, ligada da página inicial, da API e da ficha de encomenda.
+- **Folha de entrega dos blocos:** diga quantos bilhetes leva cada bloco e descarregue um PDF com uma linha por bloco, com espaço para o vendedor, a data, os vendidos, os devolvidos e a rubrica.
 
 ### Melhorado
 - **Tutorial e Ajuda unificados** numa só secção coerente, mais fácil de navegar.

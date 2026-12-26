@@ -50,6 +50,7 @@
 - **Losvorlagen zum Ausdrucken:** eine neue Seite mit den 25 Designs nach Anlass; jedes öffnet den Generator mit dem Design bereits ausgewählt.
 - **Losblatt mit 100 Feldern:** ein A4-Blatt mit 100 Kästchen, von 00 bis 99 oder von 1 bis 100, um von Hand den Namen der Person einzutragen, die jede Nummer nimmt. Am Ende führt es zur Ziehung.
 - **Leitfaden für Druckereien:** eine Seite für alle, die Verlosungen für ihre Kunden drucken, von der Bestellung bis zur Lieferung, verlinkt von der Startseite, der API und dem Bestellblatt.
+- **Ausgabeliste für die Losblöcke:** Geben Sie an, wie viele Lose ein Block hat, und laden Sie ein PDF mit einer Zeile pro Block und Platz für Verkäufer, Datum, verkauft, zurück und Kürzel herunter.
 
 ### Verbessert
 - **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.

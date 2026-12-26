@@ -20,6 +20,7 @@ a fase:
 | Vídeo Windows (`fazer_videos_windows.py`) + `teste_extras.py` + entrada "windows" em `core/tutorial.py::FUNCIONALIDADES` para o **calendário de atividades** (B7) e as **etiquetas numeradas** (B8) | **local**: precisa de Windows com ecrã; não verificável numa sessão na nuvem | B7-local, B8-local |
 | Idem para o **cartaz da festa** (B10): janela "Cartaz da festa" já existe na app Windows, falta só o vídeo/`teste_extras.py` | **local** | B10-local |
 | Vídeos da **cartela de 100 números** (#371), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (sem ele o tópico, já traduzido, não aparece no tutorial) | **bloqueado**: gravar e publicar o `.zip` precisa da chave do bucket (`docs/ASSETS.md`); o de Windows precisa também de ecrã. As cenas estão escritas: `cena_cartela` em `fazer_videos_windows.py` e a do site mais abaixo | #371 |
+| Vídeos da **folha de entrega dos blocos** (#499), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (o tópico `tut_f_entrega_*` já está traduzido); a janela `app/extras.py::FolhaDeEntrega` falta provar num Windows com ecrã (`teste_extras.py`) | **bloqueado**: chave do bucket (`docs/ASSETS.md`) e, no Windows, ecrã. Cenas: `cena_entrega` em `fazer_videos_windows.py` e a do site mais abaixo | #499 |
 | Vídeos de **«Os meus guardados»** na app Windows (#266) e `"windows"` no registo `guardados` de `core/tutorial.py` | **bloqueado**: precisa de um Windows com ecrã. A janela (`app/extras.py::Guardados`) e a cena (`cena_guardados` em `fazer_videos_windows.py`) estão feitas |
 | Paridade na app Windows (`app/extras.py` + `app.tutorial.py`) para: ficha de encomenda (B11.6), mensagem WhatsApp (B11.7), reconciliação de vendas em numerário (B11.1), vários prémios no sorteio (B11.5) | **por decidir pelo dono** (decisão de 2026-12-19 registada na tabela de progresso: "ambiente sem ecrã, não verificável aqui") — ou justificação formal de que não faz sentido (ex.: B11.7/B11.1 são só-browser por natureza) | B11.1/.5/.6/.7 |
 | Nomes de rotas internas em inglês (B1): confirmar que nenhuma página nova desde B1 nasceu com nome em português | **contínuo**: cada bloco novo tem de seguir a convenção | B1 |
@@ -131,6 +132,32 @@ Entra na lista `CENAS`, depois da do cartaz, no mesmo commit que os vídeos `web
       await clicar(page, page.getByTestId("cartela-sorteio"));
       await expect(page.getByTestId("sorteio-ate")).toHaveValue("100");
       await legenda(page, T("No fim, o sorteio com os números certos", "At the end, the draw with the right numbers"), 2400);
+    },
+  },
+```
+
+## Cena do vídeo da folha de entrega (#499), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, depois da `lista`, no mesmo commit que os vídeos `web_entrega_pt.mp4`/`web_entrega_en.mp4` e que a
+`Funcionalidade("entrega", …)`.
+
+```ts
+  {
+    id: "entrega",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/criar" : `/${lg}/criar`);
+      await legenda(page, T("Folha de entrega aos vendedores", "Handout sheet for sellers"), 2000);
+      await escrever(page, page.getByTestId("ate"), "120");
+      await escrever(page, page.getByTestId("nome"), T("Rifa de Natal", "Christmas raffle"));
+      await ir(page, page.getByTestId("por-bloco"));
+      await escrever(page, page.getByTestId("por-bloco"), "20");
+      await legenda(page, T("Diga quantos bilhetes leva cada bloco", "Enter how many tickets each book holds"), 2200);
+      const [pdf] = await Promise.all([
+        page.waitForEvent("download"),
+        clicar(page, page.getByTestId("exportar-entrega")),
+      ]);
+      await pdf.path();
+      await legenda(page, T("Uma linha por bloco, para o vendedor assinar", "One row per book, for the seller to sign"), 3200);
     },
   },
 ```

@@ -201,7 +201,7 @@ src/core/    lógica pura, SEM UI nem Windows (usado pela app Windows e pela web
   pdftexto.py       interpretador próprio de content streams PDF
   i18n.py + idiomas/ textos das 22 línguas escritas (18 primeiras repartidas por <lg>.py, ui_<lg>.py e ficheiros lado a lado; ca, uk, id, vi num ficheiro só cada; docs/LINGUAS.md); pt-br derivado por ptbr.py
   series.py         M1: prefixos/séries (Helvetica-Bold /FB, só letras e . - /, sem algarismos), saltar números, cor por série, planear_partes
-  controlo.py       M2: CSV (UTF-8 com BOM, «;», sem fórmulas) e controlo de vendas PDF (Helvetica WinAnsi; letras de core/letras.py para as de fora, p. ex. russo, grego ou chinês; hindi/árabe/hebraico saem em inglês); rotas web/rotas_listas.py
+  controlo.py       M2: CSV (UTF-8 com BOM, «;», sem fórmulas) e controlo de vendas e folha de entrega dos blocos aos vendedores (#499, deitada) PDF (Helvetica WinAnsi; letras de core/letras.py para as de fora, p. ex. russo, grego ou chinês; hindi/árabe/hebraico saem em inglês); rotas web/rotas_listas.py
   escolha_folha.py  papel/margem/rifas por folha; (M3) Disposicao.marcas (margem ≥ 3 mm → err_marcas), espacos=True até ESPACO_MAX_MM, Documento._ops_marcas
   galeria.py        M4: desenhos de rifa com talão (Bosque, Quermesse, Natal, Gala…; lista em `DESENHOS`, contagem conferida no próprio módulo e em tests/test_galeria.py) via reportlab + core/letras.py (Vera/DejaVu/Noto Sans; sem hindi/árabe/hebraico: docs/LETRAS.md)
   editor.py         X1: Desenho (retângulo/linha/texto/número em pt, y para baixo) -> PDF; valida letras, 0001 1x/2x, recusa 0 + ≥2 algarismos (err_editor_digitos); web/rotas_editor.py + Editor.tsx
