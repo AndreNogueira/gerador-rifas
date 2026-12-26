@@ -53,6 +53,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Numerotare pe teancuri:** tăiați împreună foile din fiecare PDF și fiecare teanc de bilete iese deja în ordine. Se alege la „Ordinea numerelor”.
 - **Fișa de predare a carnetelor:** spuneți câte bilete are un carnet și descărcați un PDF cu un rând pe carnet și loc pentru vânzător, dată, vândute, returnate și semnătură.
 - **Tragere doar dintre biletele vândute:** la [tragere](/sorteio), deschideți lista de bilete sau lipiți numerele și participă doar acelea. Numele nu părăsesc dispozitivul, iar cine primește linkul poate confirma ce listă s-a folosit.
+- **Tragere pe tot ecranul:** de proiectat la petrecere. La [tragere](/sorteio), titlul, o numărătoare scurtă și numărul câștigător cu cifre uriașe, câte un premiu.
 
 ### Îmbunătățit
 - **Tutorial și Ajutor unificate** într-o singură secțiune.

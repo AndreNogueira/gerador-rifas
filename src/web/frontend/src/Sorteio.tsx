@@ -23,6 +23,7 @@ import { Back } from "./paginas";
 import { textoDoErro } from "./rede";
 import { Ligacao } from "./rota";
 import { SeletorDesenho } from "./SeletorDesenho";
+import { SorteioPalco } from "./SorteioPalco";
 import { SorteioTexto } from "./SorteioTexto";
 import {
   type Intervalo,
@@ -202,6 +203,15 @@ export function Sorteio({ qr }: { qr: boolean }) {
   const [numeroEscolhido, setNumeroEscolhido] = useState<number | null>(null);
   const [erroCartao, setErroCartao] = useState("");
 
+  // #501: o ecrã para projetar. `doPalco`: o que ele sorteou não aparece na página antes da hora («oculto»); depois de revelado lá, a
+  // região viva da página fica calada, para o número não ser anunciado duas vezes
+  const [palco, setPalco] = useState(false);
+  const [doPalco, setDoPalco] = useState<"oculto" | "revelado" | null>(null);
+  const [titulo, setTitulo] = useState<string | null>(null); // null: ainda ninguém escreveu, usa-se o do evento
+  const botaoPalco = useRef<HTMLButtonElement>(null);
+  const abriuPalco = useRef(false);
+  const aVista = doPalco === "oculto" ? null : resultado;
+
   /** Mostra os números e guarda com eles a ligação que os repete: mexer depois nos campos já não a muda. */
   const mostrar = (numeros: number[], pesquisa: string) => {
     vez.current += 1;
@@ -219,6 +229,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
     });
     setNumeroEscolhido(numeros[0] ?? null);
     window.history.replaceState(null, "", pathname + pesquisa + fragmento);
+    return true;
   };
 
   /** Os números da lista para sortear `quantos`; undefined sem lista (entram todos), null se a lista não serve (e diz porquê). */
@@ -240,6 +251,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
   const limpar = () => {
     setErro("");
     setResultado(null);
+    setDoPalco(null);
     setErroCartao("");
   };
 
@@ -260,7 +272,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
           quantos: MAX_QUANTOS,
         }),
       );
-    mostrar(r, pesquisaDoSorteio(de, ate, excluir, [campos.s], n, prova));
+    return mostrar(r, pesquisaDoSorteio(de, ate, excluir, [campos.s], n, prova));
   };
 
   const executarPremios = (de: string, ate: string, x: string, sementes: string[]) => {
@@ -284,8 +296,25 @@ export function Sorteio({ qr }: { qr: boolean }) {
           quantos: MAX_QUANTOS,
         }),
       );
-    mostrar(r, pesquisaDoSorteio(numeroDe(de), numeroDe(ate), excluir, codigos, undefined, prova));
+    return mostrar(r, pesquisaDoSorteio(numeroDe(de), numeroDe(ate), excluir, codigos, undefined, prova));
   };
+
+  const codigos = modoPremios ? premios.map((p) => p.semente) : [c.s];
+  const preenchido = codigos.every((s) => s.trim()) && [c.de, c.ate].every((v) => v.trim());
+  /** Sorteia se ainda não houver resultado (com as validações e os avisos da página) e abre o ecrã. */
+  const abrirPalco = () => {
+    if (!resultado) {
+      const feito = modoPremios ? executarPremios(c.de, c.ate, c.x, codigos) : executar(c);
+      if (!feito) return;
+      setDoPalco("oculto");
+    }
+    abriuPalco.current = true;
+    setPalco(true);
+  };
+  // fechado o ecrã, o foco volta ao botão que o abriu
+  useEffect(() => {
+    if (!palco && abriuPalco.current) botaoPalco.current?.focus();
+  }, [palco]);
 
   // uma ligação partilhada com tudo preenchido repete logo o sorteio
   // biome-ignore lint/correctness/useExhaustiveDependencies: só ao abrir a página
@@ -377,7 +406,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
 
   // só existe com um resultado no ecrã: antes disso não há o que copiar nem partilhar (o código do sorteio não se divulga cedo demais)
   const ligacao =
-    resultado && window.location.origin + window.location.pathname + resultado.pesquisa + resultado.fragmento;
+    aVista && window.location.origin + window.location.pathname + aVista.pesquisa + aVista.fragmento;
   const copiar = async () => {
     if (!ligacao) return;
     try {
@@ -390,11 +419,8 @@ export function Sorteio({ qr }: { qr: boolean }) {
 
   // B11.8: ler o resultado em voz alta (Web Speech API, so no browser); sem suporte, o botao nem aparece
   const temVoz = typeof window !== "undefined" && "speechSynthesis" in window;
-  const lerVoz = () => {
-    if (!resultado) return;
-    const falar = new SpeechSynthesisUtterance(
-      `${t("web_sorteio_resultado")}: ${resultado.numeros.join(", ")}`,
-    );
+  const lerVoz = (texto: string) => {
+    const falar = new SpeechSynthesisUtterance(texto);
     falar.lang = document.documentElement.lang;
     window.speechSynthesis.cancel();
     window.speechSynthesis.speak(falar);
@@ -619,14 +645,63 @@ export function Sorteio({ qr }: { qr: boolean }) {
             {erro}
           </p>
         )}
-        <div className={resultado ? "sorteados" : undefined}>
+        {!pedida && (resultado || preenchido) && (
+          <div className="palco-abrir">
+            <label>
+              {t("web_palco_titulo")}
+              <input
+                value={titulo ?? evento}
+                onChange={(e) => setTitulo(e.target.value)}
+                maxLength={60}
+                autoComplete="off"
+                data-testid="sorteio-palco-titulo"
+              />
+            </label>
+            <div className="botoes">
+              <button
+                type="button"
+                ref={botaoPalco}
+                className="secundario"
+                onClick={abrirPalco}
+                data-testid="sorteio-palco"
+              >
+                {t("web_palco_abrir")}
+              </button>
+            </div>
+          </div>
+        )}
+        {doPalco === "oculto" && !palco && (
+          <div className="palco-abrir" data-testid="sorteio-por-revelar">
+            <p>{t("web_palco_por_revelar")}</p>
+            <div className="botoes">
+              <button
+                type="button"
+                className="secundario"
+                onClick={() => setDoPalco(null)}
+                data-testid="sorteio-mostrar-aqui"
+              >
+                {t("web_palco_mostrar")}
+              </button>
+            </div>
+          </div>
+        )}
+        {palco && resultado && (
+          <SorteioPalco
+            resultado={resultado}
+            titulo={(titulo ?? evento).trim()}
+            aoRevelarTudo={() => setDoPalco((d) => d && "revelado")}
+            aoLer={temVoz ? lerVoz : undefined}
+            aoFechar={() => setPalco(false)}
+          />
+        )}
+        <div className={aVista ? "sorteados" : undefined}>
           {/* a região viva está sempre na página: só assim os leitores de ecrã anunciam os números quando entram nela (#335) */}
-          <div role="status" data-testid="sorteio-anuncio">
-            {resultado && (
-              <div className="sorteio-numeros" key={resultado.vez} data-testid="sorteio-resultado">
+          <div role="status" aria-live={doPalco ? "off" : undefined} data-testid="sorteio-anuncio">
+            {aVista && (
+              <div className="sorteio-numeros" key={aVista.vez} data-testid="sorteio-resultado">
                 <h2>{t("web_sorteio_resultado")}</h2>
                 <ol>
-                  {resultado.numeros.map((n, i) => (
+                  {aVista.numeros.map((n, i) => (
                     // biome-ignore lint/suspicious/noArrayIndexKey: a posição é o que identifica cada prémio
                     <li key={i}>{n}</li>
                   ))}
@@ -634,20 +709,17 @@ export function Sorteio({ qr }: { qr: boolean }) {
               </div>
             )}
           </div>
-          {resultado && (
+          {aVista && (
             <>
-              {resultado.lista && (
+              {aVista.lista && (
                 <>
-                  <Prova prova={resultado.lista} testid="sorteio-prova" />
-                  {!resultado.lista.cabe && (
+                  <Prova prova={aVista.lista} testid="sorteio-prova" />
+                  {!aVista.lista.cabe && (
                     <>
                       <p className="cor-aviso" data-testid="sorteio-nao-cabe">
                         {t("web_sorteio_lista_nao_cabe")}
                       </p>
-                      <DescarregarNumeros
-                        numeros={resultado.lista.numeros}
-                        testid="sorteio-descarregar-lista"
-                      />
+                      <DescarregarNumeros numeros={aVista.lista.numeros} testid="sorteio-descarregar-lista" />
                     </>
                   )}
                 </>
@@ -658,7 +730,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
                   conteudo={{
                     rotulo: t("web_sorteio_partilhar"),
                     assunto: t("web_sorteio"),
-                    texto: t("web_sorteio_partilhar_texto", { numeros: resultado.numeros.join(", ") }),
+                    texto: t("web_sorteio_partilhar_texto", { numeros: aVista.numeros.join(", ") }),
                     url: ligacao,
                   }}
                 />
@@ -672,7 +744,12 @@ export function Sorteio({ qr }: { qr: boolean }) {
                 {t("web_copiar_ligacao")}
               </button>
               {temVoz && (
-                <button type="button" className="texto" onClick={lerVoz} data-testid="sorteio-ler-voz">
+                <button
+                  type="button"
+                  className="texto"
+                  onClick={() => lerVoz(`${t("web_sorteio_resultado")}: ${aVista.numeros.join(", ")}`)}
+                  data-testid="sorteio-ler-voz"
+                >
                   {t("web_sorteio_ler_voz")}
                 </button>
               )}
@@ -687,7 +764,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
                     data-testid="cartao-premio"
                   />
                 </label>
-                {resultado.numeros.length > 1 && (
+                {aVista.numeros.length > 1 && (
                   <label>
                     {t("web_cartao_numero_escolher")}
                     <select
@@ -695,7 +772,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
                       onChange={(e) => setNumeroEscolhido(Number(e.target.value))}
                       data-testid="cartao-numero"
                     >
-                      {resultado.numeros.map((n, i) => (
+                      {aVista.numeros.map((n, i) => (
                         // biome-ignore lint/suspicious/noArrayIndexKey: a posição é o que identifica cada prémio
                         <option key={i} value={n}>
                           {n}
