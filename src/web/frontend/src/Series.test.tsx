@@ -7,6 +7,7 @@ import { camposDaLigacao, ligacaoDosCampos, PADRAO } from "./formulario";
 import { camposDasOpcoes, opcoesDosCampos } from "./guardados";
 import { ProvedorI18n } from "./i18n";
 import { ServidorFalso } from "./servidor-falso";
+import { chaveDaPrevia } from "./sessao";
 
 let servidor: ServidorFalso;
 const t = (id: string) => screen.getByTestId(id);
@@ -62,6 +63,13 @@ describe("numerar por pilha (#498)", () => {
     await userEvent.click(t("previa"));
     await waitFor(() => expect(servidor.chamadas("POST", /\/previa$/)).toHaveLength(1));
     expect(servidor.chamadas("POST", /\/previa$/)[0]?.corpo).toMatchObject({ por_pilha: "1" });
+  });
+
+  it("por pilha, mudar o máximo por ficheiro muda a 1.ª folha: a pré-visualização refaz-se", () => {
+    const pilha = { ...PADRAO, por_pilha: "1" };
+    expect(chaveDaPrevia({ ...pilha, max_ficheiro: "50" })).not.toBe(chaveDaPrevia(pilha));
+    expect(chaveDaPrevia({ ...PADRAO, max_ficheiro: "50" })).toBe(chaveDaPrevia(PADRAO));
+    expect(chaveDaPrevia(pilha)).not.toBe(chaveDaPrevia(PADRAO));
   });
 
   it("vai na ligação partilhada; uma ligação antiga fica folha a folha", () => {
