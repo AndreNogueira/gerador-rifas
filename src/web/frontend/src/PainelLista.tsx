@@ -1,4 +1,4 @@
-import { useMemo, useRef } from "react";
+import { Fragment, useMemo, useRef } from "react";
 import { guardarBlob } from "./descarga";
 import { localeDe, useI18n } from "./i18n";
 import {
@@ -112,11 +112,7 @@ export function ListaSorteio({
         })}
       </p>
     );
-  const aVista = useMemo(() => {
-    const todos = emIntervalos(apurada?.numeros ?? []);
-    const texto = todos.slice(0, MAX_A_VISTA).map(([a, b]) => (a === b ? `${a}` : `${a}-${b}`));
-    return texto.join(", ") + (todos.length > MAX_A_VISTA ? "…" : "");
-  }, [apurada]);
+  const intervalos = useMemo(() => emIntervalos(apurada?.numeros ?? []), [apurada]);
 
   return (
     <div className="lista-sorteio" data-testid="sorteio-lista">
@@ -158,7 +154,7 @@ export function ListaSorteio({
         />
       </label>
       {leitura && leitura.colunas.length > 0 && (
-        <div className="linha">
+        <div className="linha tabela">
           <label>
             {t("web_sorteio_lista_coluna")}
             <select
@@ -225,7 +221,13 @@ export function ListaSorteio({
           <details>
             <summary>{t("web_sorteio_lista_ver")}</summary>
             <p className="numeros-da-lista" data-testid="sorteio-lista-numeros">
-              {aVista}
+              {intervalos.slice(0, MAX_A_VISTA).map(([a, b], i) => (
+                <Fragment key={a}>
+                  {i > 0 && ", "}
+                  <span>{a === b ? a : `${a}-${b}`}</span>
+                </Fragment>
+              ))}
+              {intervalos.length > MAX_A_VISTA && "…"}
             </p>
           </details>
           <div className="botoes">
