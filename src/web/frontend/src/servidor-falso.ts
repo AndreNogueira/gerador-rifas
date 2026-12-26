@@ -15,6 +15,7 @@ export const TITULOS: Record<string, Record<string, string>> = {
           ["/comentarios", "Comentários"],
           ["/cartaz", "Cartaz da festa"],
           ["/cartela-de-rifa", "Cartela de rifa de 100 números para imprimir"],
+          ["/quadro-de-numeros", "Quadro de números da rifa: livres e ocupados"],
           ["/calendario-de-atividades", "Calendário de atividades"],
           ["/perguntas-frequentes", "Perguntas frequentes"],
           ["/glossario-de-rifas", "Glossário de termos da rifa"],
@@ -269,6 +270,55 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_calendario_nao_conta: "Não conta (feriado/interrupção)",
     err_cartela_texto:
       "«{car}» não é um texto válido para a cartela (comprido demais ou com uma letra que não sabemos escrever).",
+    web_quadro_titulo: "Quadro de números",
+    web_quadro_h1: "Quadro de números da rifa: livres e ocupados",
+    web_quadro_intro:
+      "Toque num número para o marcar como ocupado e, se quiser, escreva o nome de quem ficou com ele. Depois partilhe uma imagem com os números que ainda há.",
+    web_quadro_privado:
+      "Os nomes ficam só neste aparelho e neste browser: não os enviamos para o nosso servidor. Perdem-se se limpar os dados do browser ou fechar uma janela privada, e alguns browsers apagam-nos sozinhos ao fim de algum tempo sem abrir o site. Guarde o ficheiro de vez em quando.",
+    web_quadro_rifa: "Nome da rifa (aparece na imagem)",
+    web_quadro_aplicar: "Mudar os números",
+    web_quadro_serie:
+      "Até {max} números. Se a rifa tem várias séries, faça uma de cada vez e guarde o ficheiro de cada uma.",
+    web_quadro_intervalo_erro:
+      "Escreva dois números inteiros, o menor primeiro. O quadro leva até {max} números.",
+    web_quadro_intervalo_perde:
+      "Há números ocupados que ficam de fora ({n}): {exemplos}. Se continuar, saem do quadro com os nomes.",
+    web_quadro_mostrar: "Números a mostrar",
+    web_quadro_todos: "Todos: {n}",
+    web_quadro_livres: "Livres: {n}",
+    web_quadro_ocupados: "Ocupados: {n}",
+    web_quadro_procurar: "Procurar número ou nome",
+    web_quadro_nada: "Nenhum número para mostrar.",
+    web_quadro_toque: "Toque num número",
+    web_quadro_n_livre: "{n}, livre",
+    web_quadro_n_ocupado: "{n}, ocupado",
+    web_quadro_ocupado: "Ocupado",
+    web_quadro_nome: "Nome (opcional)",
+    web_quadro_libertar: "Passar a livre",
+    web_quadro_imagem: "Imagem para partilhar",
+    web_quadro_com_nomes: "Mostrar também os nomes",
+    web_quadro_nomes_aviso:
+      "Quem receber a imagem vai ver os nomes. Confirme primeiro que essas pessoas não se importam.",
+    web_quadro_fazer_imagem: "Fazer a imagem",
+    web_quadro_imagem_erro: "Este browser não conseguiu fazer a imagem. Tente noutro browser.",
+    web_quadro_sortear: "Sortear só entre os ocupados ({n})",
+    web_quadro_sortear_dica: "Para o sorteio passam só os números ocupados, nunca os nomes.",
+    web_quadro_ficheiro: "Guardar e mudar de aparelho",
+    web_quadro_ficheiro_dica:
+      "Para continuar noutro aparelho, guarde o ficheiro, envie-o para lá e abra-o nesta página. O ficheiro e a lista levam os nomes: envie-os só a quem os pode ver.",
+    web_quadro_guardar: "Guardar ficheiro",
+    web_quadro_abrir: "Abrir ficheiro",
+    web_quadro_csv: "Lista para folha de cálculo (CSV)",
+    web_quadro_ficheiro_erro: "Este ficheiro não é de um quadro de números ou está estragado.",
+    web_quadro_substituir: "O quadro do ficheiro fica no lugar do que está aqui. Quer continuar?",
+    web_quadro_apagar: "Apagar tudo",
+    web_quadro_apagar_confirmar:
+      "Isto apaga deste browser os números ocupados e os nomes, e não se pode desfazer. Quer continuar?",
+    web_quadro_por_guardar:
+      "Este browser não deixou guardar o quadro. Guarde o ficheiro antes de fechar a página.",
+    web_quadro_ilegivel:
+      "O quadro guardado neste browser não se consegue ler. Abra um ficheiro que tenha guardado ou apague tudo para começar de novo.",
     web_cartela_titulo: "Cartela de 100 números",
     web_cartela_h1: "Cartela de rifa de 100 números para imprimir",
     web_cartela_intro:

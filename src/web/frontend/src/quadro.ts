@@ -61,7 +61,14 @@ export function comIntervalo(q: Quadro, de: number, ate: number): Quadro {
 
 export function paraTexto(q: Quadro): string {
   const ocupados = numerosOcupados(q).map((n) => [n, q.ocupados.get(n) ?? ""]);
-  return JSON.stringify({ formato: FORMATO, versao: VERSAO, titulo: q.titulo, de: q.de, ate: q.ate, ocupados });
+  return JSON.stringify({
+    formato: FORMATO,
+    versao: VERSAO,
+    titulo: q.titulo,
+    de: q.de,
+    ate: q.ate,
+    ocupados,
+  });
 }
 
 const textoAte = (v: unknown, max: number): v is string =>
@@ -122,7 +129,8 @@ export function guardar(texto: string | null): boolean {
 
 /** Uma folha de cálculo executa o que começa por = + - @ (como `controlo._sem_formulas`): um nome nunca pode ser uma fórmula. */
 const semFormulas = (texto: string): string => (/^\s*[=+\-@]/.test(texto) ? `'${texto}` : texto);
-const celula = (texto: string): string => (/[";\r\n]/.test(texto) ? `"${texto.replaceAll('"', '""')}"` : texto);
+const celula = (texto: string): string =>
+  /[";\r\n]/.test(texto) ? `"${texto.replaceAll('"', '""')}"` : texto;
 
 /**
  * A lista de bilhetes no formato da do gerador (`controlo.csv_da_lista`): todos os números, com o nome nos ocupados. Um ocupado sem nome leva

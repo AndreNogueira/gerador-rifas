@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Er is op dit moment geen openbaar contact.",
     "contacto_pagina_com": "Voor vragen, fouten of suggesties kunt u mailen naar {email}. Vertegenwoordigt u een vereniging, een gemeente of een drukkerij? Schrijf ons ook.",
     "contacto_pagina_sem": "Er is op dit moment geen openbaar contact. U kunt op de site een reactie achterlaten; reacties zijn openbaar, schrijf er dus geen contactgegevens in.",
-    "atualizado": "25 december 2026",
+    "atualizado": "26 december 2026",
 }
 
 AVISO = ("Voorlopige versie, nog na te kijken met juridische hulp. Wijkt iets hier af van wat de dienst doet, vraag ons dan het te corrigeren. "
@@ -62,6 +62,9 @@ TEXTOS = {
             {"titulo": "Rechtsgrond en bewaartermijn",
              "paragrafos": ["We verwerken deze gegevens op grond van ons gerechtvaardigd belang om de dienst te leveren en veilig te houden (AVG, artikel 6, lid 1, onder f). Bestanden duren minuten; "
                             "de samengevoegde tellingen identificeren niemand."]},
+            {"titulo": "Nummerbord",
+             "paragrafos": ["Op de pagina ‘Nummerbord’ worden de bezette nummers, de namen die u schrijft en de naam van de loterij alleen in uw browser bewaard (lokale opslag), tot u op ‘Alles wissen’ drukt of de gegevens van deze site wist; sommige browsers wissen ze vanzelf na een tijd zonder bezoek. We sturen ze niet naar onze server en ze tellen niet mee in de statistieken.",
+                            "De namen verlaten de pagina alleen als u ze meeneemt: in het bestand of de lijst die u opslaat, of in de afbeelding als u ervoor kiest ze te tonen. Naar de trekking gaan alleen nummers. Het zijn gegevens van andere mensen: wie de loterij organiseert, moet ze niet langer bewaren dan nodig en alleen tonen aan wie ze mag zien."]},
             {"titulo": "Uw rechten",
              "paragrafos": ["U hebt recht op inzage, rectificatie, wissing en bezwaar, en het recht een klacht in te dienen bij uw gegevensbeschermingsautoriteit (in Portugal de CNPD, cnpd.pt). "
                             "Omdat we geen gegevens bewaren die u identificeren, valt er in de praktijk weinig in te zien of te wissen; bij vragen kunt u contact met ons opnemen."]},

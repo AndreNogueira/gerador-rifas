@@ -54,6 +54,7 @@
 - **Koçan teslim çizelgesi:** koçan başına bilet sayısını girin ve satıcı, tarih, satılan, iade ve paraf için yer bulunan, koçan başına bir satırlık PDF indirin.
 - **Yalnızca satılan biletler arasında çekiliş:** [çekilişte](/sorteio) bilet listesini açın veya numaraları yapıştırın; yalnızca onlar katılır. Adlar cihazınızdan çıkmaz ve bağlantıyı alan kişi hangi listenin kullanıldığını doğrulayabilir.
 - **Tam ekran çekiliş:** şenlikte yansıtmak için. [Çekilişte](/sorteio) başlık, kısa bir geri sayım ve dev rakamlarla kazanan numara, her seferinde bir ödül.
+- **Boş ve dolu numaralar tablosu:** [tabloda](/quadro-de-numeros) alınmış numaraları işaretleyin, yalnızca numaralı bir görsel paylaşın ve sonunda dolular arasında çekiliş yapın. Adlar cihazınızda kalır.
 
 ### İyileştirildi
 - **Eğitim ve Yardım birleştirildi** tek bir bölümde.

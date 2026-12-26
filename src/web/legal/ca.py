@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "De moment no hi ha cap contacte públic.",
     "contacto_pagina_com": "Per a dubtes, errors o suggeriments, escriviu a {email}. Representeu una associació, un ajuntament o una impremta? Escriviu-nos també.",
     "contacto_pagina_sem": "De moment no hi ha cap contacte públic. Podeu deixar un comentari al lloc; els comentaris són públics, o sigui que no hi escriviu dades de contacte.",
-    "atualizado": "25 de desembre de 2026",
+    "atualizado": "26 de desembre de 2026",
 }
 
 AVISO = ("Versió provisional, pendent de revisar amb suport jurídic. Si alguna cosa d'aquí difereix del que fa el servei, demaneu-nos que ho corregim. "
@@ -64,6 +64,9 @@ TEXTOS = {
             {"titulo": "Base jurídica i conservació",
              "paragrafos": ["Tractem aquestes dades sobre la base del nostre interès legítim a oferir el servei i mantenir-lo segur (RGPD, article 6.1.f). "
                             "Els fitxers duren minuts; els recomptes agregats no identifiquen ningú."]},
+            {"titulo": "Tauler de números",
+             "paragrafos": ["A la pàgina «Tauler de números», els números ocupats, els noms que escriviu i el nom de la rifa es desen només al vostre navegador (emmagatzematge local), fins que premeu «Esborra-ho tot» o esborreu les dades d'aquest lloc; alguns navegadors els esborren sols al cap d'un temps sense visites. No els enviem al nostre servidor ni entren a les estadístiques.",
+                            "Els noms només surten de la pàgina quan us els emporteu: al fitxer o a la llista que deseu, o a la imatge, si trieu mostrar-los. Al sorteig hi passen només números. Són dades d'altres persones: correspon a qui organitza la rifa desar-les només mentre calgui i mostrar-les només a qui les hagi de veure."]},
             {"titulo": "Els vostres drets",
              "paragrafos": ["Teniu dret d'accés, rectificació, supressió i oposició, i a presentar una reclamació davant de la vostra autoritat de protecció de dades (a Portugal, la "
                             "CNPD, cnpd.pt). Com que no conservem dades que us identifiquin, a la pràctica hi ha poc per consultar o esborrar; en cas de dubte, parleu amb nosaltres."]},

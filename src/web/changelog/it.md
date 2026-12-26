@@ -54,6 +54,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Foglio di consegna dei blocchetti:** indichi quanti biglietti ha ogni blocchetto e scarichi un PDF con una riga per blocchetto e spazio per venditore, data, venduti, resi e sigla.
 - **Estrarre solo tra i biglietti venduti:** nell'[estrazione](/sorteio) apra l'elenco dei biglietti o incolli i numeri e partecipano solo quelli. I nomi non escono dal suo dispositivo, e chi riceve il link può confermare quale elenco è stato usato.
 - **Estrazione a schermo intero:** da proiettare alla festa. Nell'[estrazione](/sorteio), il titolo, un breve conto alla rovescia e il numero vincente a caratteri enormi, un premio alla volta.
+- **Tabellone dei numeri liberi e occupati:** nel [tabellone](/quadro-de-numeros) segni i numeri già presi, condivida un'immagine con i soli numeri e, alla fine, estragga tra gli occupati. I nomi restano sul suo dispositivo.
 
 ### Migliorato
 - **Tutorial e Aiuto unificati** in un’unica sezione.

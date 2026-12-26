@@ -104,6 +104,7 @@ def test_o_dist_real_tem_um_js_principal_um_css_sem_mapas_e_so_as_partes_conheci
         "CalendarioAtividades",
         "Cartaz",
         "Cartela",
+        "Quadro",
         "Modelos",
         "Gerador",
         "jsx",
@@ -125,6 +126,7 @@ def test_o_dist_real_tem_um_js_principal_um_css_sem_mapas_e_so_as_partes_conheci
         "CalendarioAtividades",
         "Cartaz",
         "Cartela",
+        "Quadro",
         "Modelos",
         "Gerador",
     } <= {n.split("-")[0] for n in todos}

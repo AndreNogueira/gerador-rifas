@@ -84,6 +84,12 @@ CHAVES: dict[str, dict[str, str]] = {
         "id": "Lembar A4 dengan 100 nomor (00–99 atau 1–100) untuk undian kecil: judul, hadiah, harga, tanggal, dan ruang untuk nama. PDF gratis, tanpa daftar.",
         "vi": "Tờ A4 có 100 số (00–99 hoặc 1–100) cho buổi bốc thăm nhỏ: tiêu đề, giải thưởng, giá, ngày và chỗ viết tên. PDF miễn phí, không cần đăng ký.",
     },
+    "d_quadro": {
+        "ca": "Marqueu els números ocupats de la rifa, compartiu per WhatsApp una imatge amb els lliures i sortegeu al final. Els noms es queden amb vós. Gratuït.",
+        "uk": "Позначайте зайняті номери лотереї, діліться у WhatsApp зображенням із вільними й проведіть розіграш. Імена лишаються на вашому пристрої. Безкоштовно.",
+        "id": "Tandai nomor undian yang terisi, bagikan gambar nomor yang tersedia di WhatsApp, lalu undi di akhir. Nama tetap di perangkat Anda. Gratis.",
+        "vi": "Đánh dấu các số đã có người, chia sẻ hình ảnh các số còn trống qua WhatsApp và bốc thăm khi kết thúc. Tên nằm trên thiết bị của bạn. Miễn phí.",
+    },
     "d_cartaz": {
         "ca": "Feu el cartell d'una festa: títol, data, hora, lloc, programa i un codi QR opcional per a qualsevol enllaç que vulgueu. PDF gratuït, en A4, A3 o A2.",
         "uk": "Складіть афішу свята: назва, дата, час, місце, програма і необов'язковий QR-код на будь-яке посилання. Безкоштовний PDF, у A4, A3 або A2.",

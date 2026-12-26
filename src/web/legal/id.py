@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Saat ini belum ada kontak publik.",
     "contacto_pagina_com": "Untuk pertanyaan, kesalahan atau saran, tulis ke {email}. Anda mewakili perkumpulan, pemerintah daerah, atau percetakan? Silakan tulis kepada kami juga.",
     "contacto_pagina_sem": "Saat ini belum ada kontak publik. Anda bisa meninggalkan komentar di situs; komentar bersifat publik, jadi jangan menulis data kontak di sana.",
-    "atualizado": "25 Desember 2026",
+    "atualizado": "26 Desember 2026",
 }
 
 AVISO = ("Versi sementara, yang masih perlu ditinjau dengan dukungan hukum. Jika ada yang di sini berbeda dari yang dilakukan layanan, mohon beri tahu kami agar kami perbaiki. "
@@ -64,6 +64,9 @@ TEXTOS = {
             {"titulo": "Dasar hukum dan retensi",
              "paragrafos": ["Kami memproses data ini berdasarkan kepentingan sah kami untuk menyediakan layanan dan menjaganya tetap aman (GDPR, Pasal 6(1)(f)). "
                             "Berkas hanya bertahan beberapa menit; hitungan agregat tidak mengidentifikasi siapa pun."]},
+            {"titulo": "Papan nomor",
+             "paragrafos": ["Di halaman “Papan nomor”, nomor terisi, nama yang Anda tulis, dan nama undian hanya disimpan di browser Anda (penyimpanan lokal), sampai Anda menekan “Hapus semua” atau menghapus data situs ini; sebagian browser menghapusnya sendiri setelah lama tidak ada kunjungan. Kami tidak mengirimnya ke server kami dan tidak memasukkannya ke statistik.",
+                            "Nama hanya keluar dari halaman saat Anda membawanya: dalam berkas atau daftar yang Anda simpan, atau dalam gambar, jika Anda memilih menampilkannya. Hanya nomor yang masuk ke undian. Ini data orang lain: penyelenggara undian bertanggung jawab menyimpannya hanya selama diperlukan dan memperlihatkannya hanya kepada yang berhak."]},
             {"titulo": "Hak Anda",
              "paragrafos": ["Anda berhak atas akses, perbaikan, penghapusan dan keberatan, serta mengajukan pengaduan ke otoritas perlindungan data Anda (di Portugal, "
                             "CNPD, cnpd.pt). Karena kami tidak menyimpan data yang mengidentifikasi Anda, dalam praktiknya hanya sedikit yang dapat diakses atau dihapus; jika ragu, hubungi kami."]},

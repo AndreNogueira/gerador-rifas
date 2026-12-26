@@ -1,7 +1,7 @@
 import {
   type KeyboardEvent,
-  memo,
   type MouseEvent,
+  memo,
   useCallback,
   useEffect,
   useMemo,
@@ -17,6 +17,7 @@ import { Back } from "./paginas";
 import {
   comIntervalo,
   comNumero,
+  type Quadro as Dados,
   deTexto,
   limparTexto,
   MAX_FICHEIRO_MB,
@@ -26,7 +27,6 @@ import {
   numerosOcupados,
   paraCsv,
   paraTexto,
-  type Quadro as Dados,
   todosOsNumeros,
   vazio,
 } from "./quadro";
@@ -37,11 +37,7 @@ import { lerIntervaloEscrito, useQuadro } from "./useQuadro";
 type Filtro = "todos" | "livres" | "ocupados";
 const MAX_EXEMPLOS = 5;
 
-const semAcentos = (s: string) =>
-  s
-    .normalize("NFD")
-    .replace(/\p{M}/gu, "")
-    .toLowerCase();
+const semAcentos = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 /** Os números que o filtro e a procura (o princípio de um número ou parte de um nome) deixam ver. */
 function filtrar(q: Dados, filtro: Filtro, procura: string): number[] {
@@ -70,6 +66,7 @@ const Celula = memo(function Celula({
   paragem: boolean;
 }) {
   return (
+    // biome-ignore lint/a11y/useSemanticElements: um botão, para o toque e o Enter; a célula é ele próprio
     <button
       type="button"
       role="gridcell"
@@ -193,13 +190,7 @@ function Grelha({
 }
 
 /** De que número a que número vai o quadro: só muda ao carregar no botão, para «1», «10», «100» não apagarem nada enquanto se escreve. */
-function Intervalo({
-  q,
-  aoMudar,
-}: {
-  q: Dados;
-  aoMudar: (de: number, ate: number) => void;
-}) {
+function Intervalo({ q, aoMudar }: { q: Dados; aoMudar: (de: number, ate: number) => void }) {
   const { t, lingua } = useI18n();
   const [de, setDe] = useState(String(q.de));
   const [ate, setAte] = useState(String(q.ate));
@@ -410,8 +401,7 @@ export function Quadro() {
   const mudarIntervalo = async (de: number, ate: number) => {
     const fora = numerosOcupados(q).filter((n) => n < de || n > ate);
     if (fora.length) {
-      const exemplos =
-        fora.slice(0, MAX_EXEMPLOS).join(", ") + (fora.length > MAX_EXEMPLOS ? "…" : "");
+      const exemplos = fora.slice(0, MAX_EXEMPLOS).join(", ") + (fora.length > MAX_EXEMPLOS ? "…" : "");
       const pergunta = t("web_quadro_intervalo_perde", { n: numero(fora.length), exemplos });
       if (!(await confirmar(pergunta, t("web_quadro_aplicar")))) return;
     }
@@ -460,12 +450,7 @@ export function Quadro() {
     </button>
   );
   const apagarBotao = (
-    <button
-      type="button"
-      className="secundario"
-      onClick={() => void apagar()}
-      data-testid="quadro-apagar"
-    >
+    <button type="button" className="secundario" onClick={() => void apagar()} data-testid="quadro-apagar">
       <Icone nome="lixo" />
       {t("web_quadro_apagar")}
     </button>
@@ -655,12 +640,7 @@ export function Quadro() {
                 {t("web_quadro_guardar")}
               </button>
               {abrirFicheiro}
-              <button
-                type="button"
-                className="secundario"
-                onClick={guardarCsv}
-                data-testid="quadro-csv"
-              >
+              <button type="button" className="secundario" onClick={guardarCsv} data-testid="quadro-csv">
                 {t("web_quadro_csv")}
               </button>
               {apagarBotao}

@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Momentan nu există un contact public.",
     "contacto_pagina_com": "Pentru întrebări, erori sau sugestii, scrieți la {email}. Reprezentați o asociație, o primărie sau o tipografie? Scrieți-ne și dumneavoastră.",
     "contacto_pagina_sem": "Momentan nu există un contact public. Puteți lăsa un comentariu pe site; comentariile sunt publice, așa că nu scrieți acolo date de contact.",
-    "atualizado": "25 decembrie 2026",
+    "atualizado": "26 decembrie 2026",
 }
 
 AVISO = ("Versiune provizorie, de revizuit cu sprijin juridic. Dacă ceva de aici diferă de ceea ce face serviciul, cereți-ne să corectăm. "
@@ -62,6 +62,9 @@ TEXTOS = {
             {"titulo": "Temei legal și păstrare",
              "paragrafos": ["Prelucrăm aceste date în baza interesului legitim de a furniza serviciul și de a-l menține sigur (RGPD, articolul 6 alineatul 1 litera f). Fișierele durează minute; "
                             "contorizările agregate nu identifică pe nimeni."]},
+            {"titulo": "Tabla numerelor",
+             "paragrafos": ["Pe pagina „Tabla numerelor”, numerele ocupate, numele pe care le scrieți și numele tombolei se păstrează doar în browserul dumneavoastră (stocare locală), până când apăsați „Șterge tot” sau ștergeți datele acestui site; unele browsere le șterg singure după un timp fără vizite. Nu le trimitem la serverul nostru și nu intră în statistici.",
+                            "Numele ies din pagină doar când le luați cu dumneavoastră: în fișierul sau lista pe care le salvați ori în imagine, dacă alegeți să le afișați. La tragere trec doar numere. Sunt datele altor persoane: cine organizează tombola trebuie să le păstreze doar cât are nevoie și să le arate doar cui trebuie."]},
             {"titulo": "Drepturile dvs.",
              "paragrafos": ["Aveți dreptul de acces, rectificare, ștergere și opoziție și de a depune o plângere la autoritatea dvs. pentru protecția datelor (în Portugalia, CNPD, cnpd.pt). "
                             "Deoarece nu păstrăm date care să vă identifice, în practică este puțin de consultat sau de șters; dacă aveți întrebări, contactați-ne."]},

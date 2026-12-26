@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "De momento no hay un contacto público.",
     "contacto_pagina_com": "Para dudas, errores o sugerencias, escriba a {email}. ¿Representa a una asociación, un ayuntamiento o una imprenta? Escríbanos también.",
     "contacto_pagina_sem": "De momento no hay un contacto público. Puede dejar un comentario en el sitio; los comentarios son públicos, así que no escriba allí datos de contacto.",
-    "atualizado": "25 de diciembre de 2026",
+    "atualizado": "26 de diciembre de 2026",
 }
 
 AVISO = ("Versión provisional, pendiente de revisión con apoyo jurídico. Si algo de aquí difiere de lo que hace el servicio, pídanos que lo corrijamos. "
@@ -62,6 +62,9 @@ TEXTOS = {
             {"titulo": "Base legal y conservación",
              "paragrafos": ["Tratamos estos datos por interés legítimo en prestar el servicio y mantenerlo seguro (RGPD, artículo 6.1.f). Los archivos duran minutos; "
                             "los recuentos agregados no identifican a nadie."]},
+            {"titulo": "Tablero de números",
+             "paragrafos": ["En la página «Tablero de números», los números ocupados, los nombres que escriba y el nombre de la rifa se guardan solo en su navegador (almacenamiento local), hasta que pulse «Borrar todo» o borre los datos de este sitio; algunos navegadores los borran solos tras un tiempo sin visitas. No los enviamos a nuestro servidor ni entran en las estadísticas.",
+                            "Los nombres solo salen de la página cuando usted los lleva: en el archivo o en la lista que guarde, o en la imagen, si elige mostrarlos. Al sorteo pasan solo números. Son datos de otras personas: corresponde a quien organiza la rifa guardarlos solo mientras los necesite y mostrarlos solo a quien deba verlos."]},
             {"titulo": "Sus derechos",
              "paragrafos": ["Tiene derecho de acceso, rectificación, supresión y oposición, y a presentar una reclamación ante su autoridad de protección de datos (en Portugal, la CNPD, cnpd.pt). "
                             "Como no guardamos datos que lo identifiquen, en la práctica hay poco que consultar o borrar; si tiene dudas, hable con nosotros."]},

@@ -23,6 +23,7 @@ a fase:
 | Vídeos de **numerar por pilha** (#498), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (sem ele o tópico, já traduzido, não aparece no tutorial) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_pilha` em `fazer_videos_windows.py` e a do site mais abaixo | #498 |
 | Vídeos da **folha de entrega dos blocos** (#499), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (o tópico `tut_f_entrega_*` já está traduzido); a janela `app/extras.py::FolhaDeEntrega` falta provar num Windows com ecrã (`teste_extras.py`) | **bloqueado**: chave do bucket (`docs/ASSETS.md`) e, no Windows, ecrã. Cenas: `cena_entrega` em `fazer_videos_windows.py` e a do site mais abaixo | #499 |
 | Vídeos de **sortear só os bilhetes vendidos** (#500), site e Windows, e o registo `lista_sorteio` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket e, para o de Windows, um ecrã. A cena do site está mais abaixo; a de Windows está por escrever | #500 |
+| Vídeo do **quadro de números** (#502), só do site, e o registo `quadro` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #502 |
 | Vídeos de **«Os meus guardados»** na app Windows (#266) e `"windows"` no registo `guardados` de `core/tutorial.py` | **bloqueado**: precisa de um Windows com ecrã. A janela (`app/extras.py::Guardados`) e a cena (`cena_guardados` em `fazer_videos_windows.py`) estão feitas |
 | Vídeo do **sorteio em ecrã inteiro** (#501), só do site, e o registo `palco` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #501 |
 | Paridade na app Windows do **sorteio em ecrã inteiro** (#501) | **por decidir pelo dono**: só no site por agora (não há ecrã para o provar) | #501 |
@@ -237,6 +238,32 @@ Entra na lista `CENAS`, depois da do sorteio, no mesmo commit que os vídeos `we
       await legenda(page, T("Enter ou Espaço avança, Esc sai", "Enter or Space moves on, Esc leaves"), 2400);
       await clicar(page, page.getByTestId("palco-avancar"));
       await legenda(page, T("No fim, todos os números", "At the end, all the numbers"), 2400);
+    },
+  },
+```
+
+## Cena do vídeo do quadro de números (#502), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, depois da de sortear só os vendidos, no mesmo commit que os vídeos `web_quadro_pt.mp4`/`web_quadro_en.mp4` e que a
+`Funcionalidade("quadro", …)` do comentário em `core/tutorial.py`.
+
+```ts
+  {
+    id: "quadro",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/quadro-de-numeros" : `/${lg}/quadro-de-numeros`);
+      const numero = (n: number) => page.locator(`.quadro-grelha [data-n="${n}"]`);
+      await expect(numero(1)).toBeVisible();
+      await legenda(page, T("Quadro de números livres e ocupados", "Board of free and taken numbers"), 2000);
+      for (const n of [3, 7, 12]) await clicar(page, numero(n));
+      await escrever(page, page.getByTestId("quadro-nome"), "Ana");
+      await legenda(page, T("Os nomes ficam só no seu aparelho", "Names stay only on your device"), 2200);
+      await clicar(page, page.getByTestId("quadro-fazer-imagem"));
+      await ir(page, page.getByTestId("quadro-imagens"));
+      await legenda(page, T("A imagem mostra só números", "The image shows only numbers"), 2400);
+      await clicar(page, page.getByTestId("quadro-sortear"));
+      await ir(page, page.getByTestId("sorteio-lista-prova"));
+      await legenda(page, T("No fim, sorteie só entre os ocupados", "At the end, draw only among the taken ones"), 2400);
     },
   },
 ```
