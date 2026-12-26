@@ -71,6 +71,37 @@ describe("página do sorteio (M7)", () => {
     expect(screen.queryByTestId("sorteio-resultado")).toBeNull();
   });
 
+  it("numa rifa numerada de 2 em 2 só saem números que existem, e a ligação repete-o (#503)", async () => {
+    abrir("/sorteio?de=1&ate=1000&n=5&x=13");
+    await userEvent.clear(await screen.findByTestId("sorteio-passo"));
+    await userEvent.type(t("sorteio-passo"), "2");
+    await userEvent.type(t("sorteio-semente"), "semente-um");
+    await userEvent.click(t("sorteio-sortear"));
+    const certos = ["663", "443", "191", "207", "309"]; // o vetor de tests/test_passo_e_sufixo.py
+    expect(sorteados()).toEqual(certos);
+    const pesquisa = window.location.search;
+    expect(pesquisa).toMatch(/^\?ps=2&/); // à frente: uma ligação cortada continua a dizê-lo
+    cleanup();
+    abrir(`/sorteio${pesquisa}`);
+    await waitFor(() => expect(sorteados()).toEqual(certos));
+    expect(t("sorteio-passo")).toHaveValue("2");
+    await userEvent.clear(t("sorteio-passo"));
+    expect(screen.queryByTestId("sorteio-resultado")).toBeNull(); // mudou o que entra: o resultado já não vale
+    await userEvent.click(t("sorteio-sortear"));
+    expect(window.location.search).not.toContain("ps=");
+  });
+
+  it("os vários prémios também contam de 2 em 2, e um passo que não serve avisa em vez de sortear entre todos (#503)", async () => {
+    abrir("/sorteio?ps=2&de=1&ate=5&p=a&p=b&p=c");
+    await waitFor(() => expect([...sorteados()].sort()).toEqual(["1", "3", "5"]));
+    cleanup();
+    abrir("/sorteio?ps=0&de=1&ate=100&n=1&s=abc");
+    expect(await screen.findByTestId("sorteio-erro")).toHaveTextContent(
+      "escreva um número inteiro de 1 a 1000",
+    );
+    expect(screen.queryByTestId("sorteio-resultado")).toBeNull();
+  });
+
   it("os números a saltar não saem", async () => {
     abrir();
     await userEvent.clear(await screen.findByTestId("sorteio-ate"));

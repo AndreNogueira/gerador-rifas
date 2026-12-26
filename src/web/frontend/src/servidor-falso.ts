@@ -55,6 +55,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_sufixo_dica: "Texto depois dos algarismos (0001-A), igual em todas as séries.",
     web_passo: "De quanto em quanto",
     web_passo_dica: "De 2 em 2: 0001, 0003, 0005…",
+    err_passo: "«De quanto em quanto»: escreva um número inteiro de 1 a {max}.",
     web_preco_cada: "Preço de cada bilhete (opcional)",
     web_cor_serie: "Uma cor para cada série",
     web_ordem: "Ordem dos números",

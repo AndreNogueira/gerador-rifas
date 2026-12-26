@@ -20,11 +20,13 @@ import {
 import { DescarregarNumeros, type ListaAberta, ListaSorteio, Prova, SEM_LISTA } from "./PainelLista";
 import { Partilhar } from "./Partilhar";
 import { Back } from "./paginas";
+import { lerPasso, MAX_PASSO } from "./passo";
 import { textoDoErro } from "./rede";
 import { Ligacao } from "./rota";
 import { SeletorDesenho } from "./SeletorDesenho";
 import { SorteioTexto } from "./SorteioTexto";
 import {
+  contados,
   type Intervalo,
   lerExcluir,
   MAX_NUMEROS,
@@ -43,9 +45,9 @@ interface Campos {
   x: string;
 }
 
-function lerPesquisa(pesquisa: string): Partial<Campos> & { premios?: string[] } {
+function lerPesquisa(pesquisa: string): Inicial {
   const p = new URLSearchParams(pesquisa);
-  const saida: Partial<Campos> & { premios?: string[] } = {};
+  const saida: Inicial = {};
   for (const k of ["de", "ate", "n"] as const) {
     const v = p.get(k);
     if (v && /^-?\d{1,15}$/.test(v)) saida[k] = v;
@@ -54,6 +56,7 @@ function lerPesquisa(pesquisa: string): Partial<Campos> & { premios?: string[] }
   if (s && s.length <= MAX_SEMENTE) saida.s = s;
   const x = p.get("x");
   if (x && /^[0-9 ,-]{1,1100}$/.test(x)) saida.x = x;
+  saida.passo = p.get("ps")?.slice(0, 20); // o que não serve fica à vista e dá o aviso: nunca se sorteia de 1 em 1 em silêncio
   // B11.5: varios premios independentes, cada um com a sua semente (um "p" por premio, pela ordem)
   const premios = p
     .getAll("p")
@@ -64,6 +67,8 @@ function lerPesquisa(pesquisa: string): Partial<Campos> & { premios?: string[] }
 }
 
 interface Inicial extends Partial<Campos> {
+  /** #503: de quanto em quanto se numerou a rifa */
+  passo?: string;
   premios?: string[];
   /** #500: só entraram estes números, que vieram na ligação */
   lista?: number[];
@@ -108,7 +113,7 @@ interface Sorteado {
 /**
  * A pesquisa do endereço que repete um sorteio, a partir dos valores já lidos e não do que está escrito nos campos («1e3» sai «1000»), para
  * `lerPesquisa` a aceitar sempre. Com `n` é uma só semente para todos os números; sem ele (B11.5) é um «p» por prémio, pela ordem.
- * A prova da lista (#500) vai à frente: uma ligação cortada continua a dizer que houve uma lista.
+ * A prova da lista (#500) e o «de quanto em quanto» (#503, só sem lista) vão à frente: uma ligação cortada continua a dizer que houve uma lista ou que faltam números.
  */
 export function pesquisaDoSorteio(
   de: number,
@@ -117,8 +122,10 @@ export function pesquisaDoSorteio(
   sementes: string[],
   n?: number,
   prova?: ProvaDaLista | null,
+  passo: number | null = 1,
 ): string {
   const p = new URLSearchParams(prova ? { l: provaEmTexto(prova) } : {});
+  if (!prova && passo && passo !== 1) p.set("ps", String(passo));
   p.set("de", String(de));
   p.set("ate", String(ate));
   if (n !== undefined) {
@@ -158,6 +165,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
     s: inicial.current.s ?? "",
     x: inicial.current.x ?? "",
   });
+  const [passo, setPasso] = useState(inicial.current.passo ?? "1"); // #503: numa rifa de 2 em 2 só entram os que existem; com lista, manda a lista
   const [resultado, setResultado] = useState<Sorteado | null>(null);
   const vez = useRef(0);
   const [erro, setErro] = useState(() => (inicial.current.estragada ? t("web_sorteio_lista_ligacao") : ""));
@@ -221,9 +229,14 @@ export function Sorteio({ qr }: { qr: boolean }) {
     window.history.replaceState(null, "", pathname + pesquisa + fragmento);
   };
 
-  /** Os números da lista para sortear `quantos`; undefined sem lista (entram todos), null se a lista não serve (e diz porquê). */
+  /** Os números que entram para sortear `quantos`: os da lista ou os contados de `passo` em `passo`; undefined = todos, null se não servem (e diz porquê). */
   const numerosDaLista = (quantos: number): number[] | undefined | null => {
-    if (!usaLista) return undefined;
+    if (!usaLista) {
+      const cada = lerPasso(passo);
+      if (cada !== null) return contados(numeroDe(c.de), numeroDe(c.ate), cada);
+      setErro(t("err_passo", { max: MAX_PASSO }));
+      return null;
+    }
     if (leitura && !apurada) return []; // o intervalo é que não serve: `sortear` recusa e o aviso é o dele
     if (!prova) {
       setErro(t("web_sorteio_lista_vazia"));
@@ -260,7 +273,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
           quantos: MAX_QUANTOS,
         }),
       );
-    mostrar(r, pesquisaDoSorteio(de, ate, excluir, [campos.s], n, prova));
+    mostrar(r, pesquisaDoSorteio(de, ate, excluir, [campos.s], n, prova, lerPasso(passo)));
   };
 
   const executarPremios = (de: string, ate: string, x: string, sementes: string[]) => {
@@ -284,7 +297,10 @@ export function Sorteio({ qr }: { qr: boolean }) {
           quantos: MAX_QUANTOS,
         }),
       );
-    mostrar(r, pesquisaDoSorteio(numeroDe(de), numeroDe(ate), excluir, codigos, undefined, prova));
+    mostrar(
+      r,
+      pesquisaDoSorteio(numeroDe(de), numeroDe(ate), excluir, codigos, undefined, prova, lerPasso(passo)),
+    );
   };
 
   // uma ligação partilhada com tudo preenchido repete logo o sorteio
@@ -352,6 +368,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
     setModoPremios(false);
     setPremios([{ id: proximoPremio.current++, semente: "" }]);
     setC({ de: "1", ate: "100", n: "1", s: "", x: "" });
+    setPasso("1");
     window.history.replaceState(null, "", window.location.pathname);
   };
 
@@ -510,6 +527,26 @@ export function Sorteio({ qr }: { qr: boolean }) {
                 data-testid="sorteio-x"
               />
             </label>
+            {!usaLista && (
+              <label>
+                {t("web_passo")}
+                <input
+                  value={passo}
+                  onChange={(e) => {
+                    limpar();
+                    setPasso(e.target.value);
+                  }}
+                  inputMode="numeric"
+                  maxLength={20}
+                  autoComplete="off"
+                  aria-describedby="dica-sorteio-passo"
+                  data-testid="sorteio-passo"
+                />
+                <span className="suave dica" id="dica-sorteio-passo">
+                  {t("web_passo_dica")}
+                </span>
+              </label>
+            )}
             <label className="opcao">
               <input
                 type="checkbox"

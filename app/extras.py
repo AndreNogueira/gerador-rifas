@@ -484,6 +484,7 @@ class Sorteio(Janela):
         super().__init__(app, t("web_sorteio"), 660, 700)
         self.v_de, self.v_ate = tk.StringVar(value=app.v_inicio.get()), tk.StringVar(value=app.v_fim.get())
         self.v_quantos, self.v_saltar = tk.StringVar(value="1"), tk.StringVar(value=app.v_saltar.get())
+        self.v_passo = tk.StringVar(value=app.v_passo.get())         # numa rifa numerada de 2 em 2 só entram os que existem (#503); com lista, manda a lista
         self.v_semente = tk.StringVar()
         self.v_usa_lista = tk.BooleanVar(value=False)
         self.texto_lista, self.coluna, self.linhas = "", None, None
@@ -501,6 +502,8 @@ class Sorteio(Janela):
             app._entrada(g, var, width=larg).grid(row=1, column=i, sticky="w", padx=(0 if i == 0 else 12, 0))
         self.etiqueta(c, t("web_saltar")).pack(fill="x", padx=16)
         app._entrada(c, self.v_saltar, placeholder_text="13, 100-110").pack(fill="x", padx=16, pady=(0, 8))
+        self.etiqueta(c, t("web_passo")).pack(fill="x", padx=16)
+        app._entrada(c, self.v_passo, placeholder_text="1", width=110).pack(anchor="w", padx=16, pady=(0, 8))
         cx = self.caixa(c, t("web_sorteio_lista"), self.v_usa_lista, command=self._ligar_lista)
         cx.pack(anchor="w", padx=16, pady=(0, 10))
         self.f_lista = ctk.CTkFrame(c, fg_color="transparent")
@@ -522,7 +525,7 @@ class Sorteio(Janela):
         self.saida.pack(fill="x", padx=14)
         self.etiqueta(corpo, t("web_sorteio_como"), wraplength=590).pack(fill="x", padx=18, pady=(8, 0))
         self.numeros: list[int] = []
-        for v in (self.v_de, self.v_ate, self.v_saltar):
+        for v in (self.v_de, self.v_ate, self.v_saltar, self.v_passo):
             v.trace_add("write", lambda *_: self._agendar_resumo())
 
     # -- a lista de vendidos (#500)
@@ -651,7 +654,7 @@ class Sorteio(Janela):
         """Sorteia com o que está escrito; mostra o resultado ou o erro. Devolve os números (None se houve erro)."""
         campos = (self.v_de.get(), self.v_ate.get(), self.v_quantos.get(), self.v_semente.get(), self.v_saltar.get())
         try:
-            self.numeros = sorteio_lista.pedido(self.leitura, *campos) if self.v_usa_lista.get() else core.sorteio.pedido(*campos)
+            self.numeros = sorteio_lista.pedido(self.leitura, *campos) if self.v_usa_lista.get() else core.sorteio.pedido(*campos, passo=self.v_passo.get())
         except core.ErroRifas as e:
             self.numeros = []
             self.l_estado.configure(text=str(e), text_color=C["erro"])
@@ -2528,6 +2531,7 @@ class Cartela(Janela):
         j = self.app.w_extras["sorteio"]
         j.v_de.set(str(de))
         j.v_ate.set(str(ate))
+        j.v_passo.set("1")
         j.v_saltar.set("")                               # os números a saltar são os da rifa que está na janela principal
 
     def destroy(self) -> None:

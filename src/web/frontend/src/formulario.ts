@@ -2,12 +2,10 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { api, type Calculo, type Campos, type Sessao } from "./api";
 import { useI18n } from "./i18n";
 import { identificadorValido } from "./identificador";
+import { lerPasso } from "./passo";
 import { galeriaNoEndereco, semPrefixo } from "./rota";
 
 export const PAPEIS = ["A4", "A3", "A5", "Letter", "Legal"] as const;
-
-/** O maior «De quanto em quanto» (`core.series.MAX_PASSO`). */
-export const MAX_PASSO = 1000;
 
 /** Os valores iniciais são os da app Windows. */
 export const PADRAO: Campos = {
@@ -141,7 +139,7 @@ export function camposDaLigacao(pesquisa: string): Partial<Campos> {
   const saltar = p.get("saltar");
   if (saltar && /^[0-9 ,-]{1,300}$/.test(saltar)) saida.saltar = saltar;
   const passo = p.get("ps");
-  if (passo && /^[1-9]\d{0,3}$/.test(passo) && Number(passo) <= MAX_PASSO) saida.passo = passo;
+  if (passo && lerPasso(passo)) saida.passo = passo;
   const sufixo = p.get("suf");
   if (sufixo && /^[A-Za-z .\-/]{1,6}$/.test(sufixo)) saida.sufixo = sufixo;
   if (p.get("cor") === "1") saida.cor_serie = "1";

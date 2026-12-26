@@ -9,7 +9,7 @@ import pytest
 
 import core
 from conftest import erro_de, numeros_pdf
-from core import controlo, ficha_encomenda, galeria, guardados_armazem, i18n, lugares, marca, moeda, pedido, pedido_ficheiro, qr, series
+from core import controlo, ficha_encomenda, galeria, guardados_armazem, i18n, lugares, marca, moeda, pedido, pedido_ficheiro, qr, series, sorteio, sorteio_lista
 from core.motor import em_linhas
 
 SALTOS = [(), ((3, 3),), ((1, 4), (2, 9), (12, 12)), ((5, 9), (7, 12), (1, 2), (20, 30), (22, 25)), ((0, 0), (40, 50)), ((4, 4), (6, 6), (60, 90))]
@@ -204,8 +204,54 @@ def test_o_espaco_ate_ao_bordo_em_qualquer_sentido(preps, rot):
 
 def test_na_folha_de_controlo_um_numero_comprido_cabe_na_coluna():
     pdf = controlo.exportar_folha(_t(), [("", "WWWWWW123456789012WWWWWW"), ("", "0001")], "pt")[1]
-    letras = [c for ch, c in _letras(pdf) if ch in "W1234567890" and c[3] < controlo._TOPO_TABELA - controlo.ALTURA_LINHA]
+    letras = [c for ch, c in _letras(pdf) if ch in "W1234567890" and c[3] < controlo._CONTROLO.topo - controlo._CONTROLO.altura_linha]
     assert max(c[2] for c in letras) < controlo.MARGEM + controlo._LARGURAS[0]
+
+
+def test_a_folha_de_entrega_conta_os_bilhetes_que_existem_e_diz_os_como_estao_impressos():
+    tr = _t(fim=100, passo=2, saltar=((3, 3), (99, 99)), prefixos=("A-", "B-"), sufixo="/X")                     # 48 por serie: 1, 5, 7... 97
+    blocos = controlo.blocos_de_entrega(series.bilhetes(tr), 20)
+    assert blocos == [("A-0001/X", "A-0041/X", 20), ("A-0043/X", "A-0081/X", 20), ("A-0083/X", "A-0097/X", 8),
+                      ("B-0001/X", "B-0041/X", 20), ("B-0043/X", "B-0081/X", 20), ("B-0083/X", "B-0097/X", 8)]
+    assert sum(n for *_, n in blocos) == series.contar(tr)
+    letras = _letras(controlo.exportar_entrega(tr, series.bilhetes(tr), "pt", 20)[1])
+    texto = "".join(ch for ch, _ in letras)
+    assert all(f"{a}{b}{n}" in texto for a, b, n in blocos)
+
+
+def test_na_folha_de_entrega_o_maior_numero_cabe_na_coluna():
+    tr = _t(fim=3, passo=2, digitos=12, prefixos=("WWWWWW",), sufixo="WWWWWW")
+    letras = _letras(controlo.exportar_entrega(tr, series.bilhetes(tr), "pt", 2)[1])
+    texto, maior = "".join(ch for ch, _ in letras), "WWWWWW000000000001WWWWWW"
+    fim = letras[texto.index(maior) + len(maior) - 1][1][2]
+    assert fim < controlo.MARGEM + controlo._ENTREGA.larguras[0]
+
+
+# ------------------------------------------------------------------ o sorteio nunca escolhe um numero que nao existe
+def test_o_sorteio_so_tem_os_numeros_que_se_imprimem():
+    # o mesmo vetor esta em src/web/frontend/src/sorteador.test.ts e Sorteio.test.tsx
+    assert sorteio.pedido("1", "1000", "5", "semente-um", "13", passo="2") == [663, 443, 191, 207, 309]
+    for inicio, fim, passo, saltar in ((1, 1000, 2, "13, 100-110"), (2, 500, 5, ""), (0, 99, 7, "7")):
+        existem = series.numeros(inicio, fim, series.ler_saltar(saltar), passo)
+        q = min(100, len(existem))
+        saidos = sorteio.pedido(str(inicio), str(fim), str(q), "abc", saltar, passo=str(passo))
+        assert len(set(saidos)) == q and set(saidos) <= set(existem)
+        fora = tuple((n, n) for n in range(inicio, fim + 1) if n not in set(existem))
+        assert saidos == sorteio.sortear(inicio, fim, q, "abc", fora)                         # e o mesmo que saltar todos os outros
+    assert sorteio.pedido("1", "100", "3", "semente-um", passo="1") == sorteio.pedido("1", "100", "3", "semente-um") == [29, 38, 74]
+    assert erro_de(sorteio.pedido, "1", "10", "6", "a", "", passo="2")[1] == "web_sorteio_erro_numeros"      # so ha 5
+    assert erro_de(sorteio.pedido, "1", "9" * 12, "1", "a", "", passo="2")[1] == "web_sorteio_erro_numeros"
+    assert erro_de(sorteio.pedido, "1", "10", "1", "a", "", passo="0")[1] == "err_passo"
+
+
+@pytest.mark.parametrize("lingua", i18n.LINGUAS)
+@pytest.mark.parametrize("prefixo, sufixo", [("", "-A"), ("A-", "/B c"), ("-", "X"), ("", ".")])
+def test_o_csv_de_uma_rifa_com_sufixo_abre_se_no_sorteio(lingua, prefixo, sufixo):
+    tr = _t(fim=9, passo=2, prefixos=(prefixo,) if prefixo else (), sufixo=sufixo)
+    linhas = controlo.exportar_csv(tr, series.bilhetes(tr), lingua)[1].decode("utf-8").splitlines()
+    vendidos = [linha.replace(";;;", ";Ana;900000001;", 1) if i in (1, 3, 5) else linha for i, linha in enumerate(linhas)]
+    x = sorteio_lista.ler("\r\n".join(vendidos), i18n.traduzir("web_csv_cabecalho", lingua))
+    assert (x.lidos, x.series, x.ilegiveis, x.falta) == ((1, 5, 9), (), (), "")
 
 
 # ------------------------------------------------------------------ guardar e repor

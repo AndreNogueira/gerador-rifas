@@ -830,5 +830,155 @@
       "ilegiveis": [0, []],
       "impressao": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
     }
+  },
+  {
+    "nome": "a nossa lista com sufixo",
+    "texto": "﻿Série;Número;Nome;Contacto;Pago\r\n;0001-A;Ana;900000001;\r\n;0003-A;;;\r\n;0005-A;Rui;;\r\n",
+    "cabecalho": "Série;Número;Nome;Contacto;Pago",
+    "coluna": null,
+    "linhas": null,
+    "de": 1,
+    "ate": 1000,
+    "excluir": [],
+    "esperado": {
+      "colunas": [
+        ["Série", ""],
+        ["Número", "0001-A"],
+        ["Nome", "Ana"],
+        ["Contacto", "900000001"],
+        ["Pago", ""]
+      ],
+      "coluna": 1,
+      "todas": false,
+      "opcoes": [["", "", 3], ["2", "", 2], ["3", "", 1]],
+      "linhas": "2",
+      "falta": "",
+      "series": [],
+      "numeros": [1, 5],
+      "repetidos": [0, []],
+      "fora": [0, []],
+      "ilegiveis": [0, []],
+      "impressao": "ffdb2b471864a2f3bbb7753ece957f6e8f0915538d88a495ac6f28d2583c44f1"
+    }
+  },
+  {
+    "nome": "a nossa lista com prefixo e sufixo sem separador",
+    "texto": "﻿Série;Número;Nome;Contacto;Pago\r\nA;A-0001X;Ana;;\r\nA;A-0003X;Rui;;\r\n",
+    "cabecalho": "Série;Número;Nome;Contacto;Pago",
+    "coluna": null,
+    "linhas": null,
+    "de": 1,
+    "ate": 1000,
+    "excluir": [],
+    "esperado": {
+      "colunas": [["Série", "A"], ["Número", "A-0001X"], ["Nome", "Ana"], ["Contacto", ""], ["Pago", ""]],
+      "coluna": 1,
+      "todas": false,
+      "opcoes": [["", "", 2]],
+      "linhas": "",
+      "falta": "",
+      "series": [],
+      "numeros": [1, 3],
+      "repetidos": [0, []],
+      "fora": [0, []],
+      "ilegiveis": [0, []],
+      "impressao": "8391e9ff91c3c6402f9596a8c9e82d4ceaa7815687f5854f7e1a23b194be4968"
+    }
+  },
+  {
+    "nome": "a nossa lista com sufixos diferentes: não se juntam",
+    "texto": "﻿Série;Número;Nome;Contacto;Pago\r\n;0001-A;Ana;;\r\n;0001-B;Rui;;\r\n",
+    "cabecalho": "Série;Número;Nome;Contacto;Pago",
+    "coluna": null,
+    "linhas": null,
+    "de": 1,
+    "ate": 1000,
+    "excluir": [],
+    "esperado": {
+      "colunas": [["Série", ""], ["Número", "0001-A"], ["Nome", "Ana"], ["Contacto", ""], ["Pago", ""]],
+      "coluna": 1,
+      "todas": false,
+      "opcoes": [["", "", 2]],
+      "linhas": "",
+      "falta": "",
+      "series": ["…-A", "…-B"],
+      "numeros": [],
+      "repetidos": [0, []],
+      "fora": [0, []],
+      "ilegiveis": [0, []],
+      "impressao": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "nome": "na nossa lista, uma data ou um telefone no número continua a não servir",
+    "texto": "﻿Série;Número;Nome;Contacto;Pago\r\n;0001-A;Ana;;\r\n;24-12-2026;Rui;;\r\n;900 000 001;Eva;;\r\n;24-dezembro;Zé;;\r\n",
+    "cabecalho": "Série;Número;Nome;Contacto;Pago",
+    "coluna": null,
+    "linhas": null,
+    "de": 1,
+    "ate": 1000,
+    "excluir": [],
+    "esperado": {
+      "colunas": [["Série", ""], ["Número", "0001-A"], ["Nome", "Ana"], ["Contacto", ""], ["Pago", ""]],
+      "coluna": 1,
+      "todas": false,
+      "opcoes": [["", "", 4]],
+      "linhas": "",
+      "falta": "",
+      "series": [],
+      "numeros": [1],
+      "repetidos": [0, []],
+      "fora": [0, []],
+      "ilegiveis": [3, ["24-12-2026", "900 000 001", "24-dezembro"]],
+      "impressao": "4355a46b19d348dc2f57c046f8ef63d4538ebb936000f3c9ee954a27460dd865"
+    }
+  },
+  {
+    "nome": "fora da nossa lista um sufixo não se aceita",
+    "texto": "Bilhete;Data\n12-A;24-Dez\n13-A;25-Dez\n",
+    "cabecalho": "Série;Número;Nome;Contacto;Pago",
+    "coluna": 1,
+    "linhas": "",
+    "de": 1,
+    "ate": 1000,
+    "excluir": [],
+    "esperado": {
+      "colunas": [["Bilhete", "12-A"], ["Data", "24-Dez"]],
+      "coluna": 1,
+      "todas": false,
+      "opcoes": [["", "", 2]],
+      "linhas": "",
+      "falta": "",
+      "series": [],
+      "numeros": [],
+      "repetidos": [0, []],
+      "fora": [0, []],
+      "ilegiveis": [2, ["24-Dez", "25-Dez"]],
+      "impressao": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "nome": "numa só coluna um sufixo não se aceita",
+    "texto": "0001-A\n24-Dez\n7\n",
+    "cabecalho": "Série;Número;Nome;Contacto;Pago",
+    "coluna": null,
+    "linhas": null,
+    "de": 1,
+    "ate": 1000,
+    "excluir": [],
+    "esperado": {
+      "colunas": [],
+      "coluna": null,
+      "todas": false,
+      "opcoes": [],
+      "linhas": null,
+      "falta": "",
+      "series": [],
+      "numeros": [7],
+      "repetidos": [0, []],
+      "fora": [0, []],
+      "ilegiveis": [2, ["0001-A", "24-Dez"]],
+      "impressao": "10159baf262b43a92d95db59dae1f72c645127301661e0a3ce4e38b295a97c58"
+    }
   }
 ]

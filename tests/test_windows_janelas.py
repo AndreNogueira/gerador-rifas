@@ -346,6 +346,17 @@ def test_o_passo_e_o_sufixo_vao_no_pedido_no_resumo_e_nos_ficheiros_antigos_nao_
     assert (app.v_passo.get(), app.v_sufixo.get()) == ("2", "-A")
 
 
+def test_o_sorteio_da_app_ja_vem_com_o_passo_da_rifa(mundo):
+    app = mundo.app
+    app.v_fim.set("9"); app.v_passo.set("4")                                           # noqa: E702
+    app._abrir_extra("sorteio", mundo.X.Sorteio)
+    j = app.w_extras["sorteio"]
+    j.v_semente.set("lotaria"); j.v_quantos.set("3")                                   # noqa: E702
+    assert j.v_passo.get() == "4" and sorted(j.sortear()) == [1, 5, 9]
+    j.v_passo.set("0")
+    assert j.numeros == [] and j.sortear() is None and "1000" in j.l_estado.cget("text")
+
+
 # ------------------------------------------------------------------ os meus guardados (#266)
 def _guardados(mundo):
     mundo.app._abrir_extra("guardados", mundo.X.Guardados)
