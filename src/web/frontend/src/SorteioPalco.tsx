@@ -154,8 +154,16 @@ export function SorteioPalco({
       onKeyDown={(e) => {
         if (e.key === "Escape") {
           e.preventDefault();
-          aoFechar();
-        } else if (e.repeat && (e.key === "Enter" || e.key === " ")) e.preventDefault(); // tecla presa não passa prémios
+          return aoFechar();
+        }
+        if (e.key !== "Enter" && e.key !== " ") return;
+        if (e.repeat)
+          e.preventDefault(); // tecla presa não passa prémios
+        else if (!(e.target instanceof HTMLButtonElement)) {
+          // depois de um clique fora dos botões o foco já não está no principal: a tecla avança na mesma
+          e.preventDefault();
+          avancar();
+        }
       }}
     >
       <div ref={corpo} className="palco-corpo" style={{ "--algarismos": algarismos } as CSSProperties}>

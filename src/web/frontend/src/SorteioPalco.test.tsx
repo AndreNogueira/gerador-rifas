@@ -159,6 +159,14 @@ describe("sorteio em ecrã inteiro (#501)", () => {
     expect(t("sorteio-resultado")).toHaveTextContent("29");
   });
 
+  it("Enter avança mesmo com o foco fora dos botões, e uma tecla presa não passa prémios", async () => {
+    await preencher();
+    await carregar("sorteio-palco");
+    fireEvent.keyDown(t("palco"), { key: "Enter" });
+    expect(t("palco-vencedor")).toHaveTextContent(/^29$/);
+    expect(fireEvent.keyDown(t("palco-avancar"), { key: "Enter", repeat: true })).toBe(false);
+  });
+
   it("com «reduzir movimento» não há contagem nem números a rodar", async () => {
     menosMovimento();
     await preencher("2");

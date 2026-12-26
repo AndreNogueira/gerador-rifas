@@ -124,6 +124,35 @@ test.describe("páginas, sorteio e PWA", () => {
     await expect(page.getByTestId("sorteio-resultado").locator("li")).toHaveText(["29", "38", "74"]);
   });
 
+  test("o sorteio em ecrã inteiro faz-se só com o teclado, cabe em 1280×720 e sai com Esc", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto("/sorteio");
+    await page.getByTestId("sorteio-n").fill("2");
+    await page.getByTestId("sorteio-semente").fill("semente-um");
+    await page.getByTestId("sorteio-palco").press("Enter");
+    await expect(page.getByTestId("palco-vencedor")).toHaveText("29", { timeout: 10_000 }); // contagem e números a rodar
+    await expect(page.getByTestId("palco-avancar")).toBeFocused();
+    await expect(page.getByTestId("sorteio-resultado")).toHaveCount(0);
+    const cheio = () => page.evaluate(() => !!document.fullscreenElement);
+    expect(await cheio()).toBe(true);
+    await expect(page.getByTestId("palco-vencedor")).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press("Escape");
+    await expect(page.getByTestId("palco")).toHaveCount(0);
+    await expect(page.getByTestId("sorteio-palco")).toBeFocused();
+    expect(await cheio()).toBe(false);
+    await expect(page.getByTestId("sorteio-resultado")).toHaveCount(0); // ficou a meio: a página não o mostra
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("palco")).toBeVisible();
+    for (const _ of [1, 2, 3, 4]) await page.keyboard.press("Space"); // salta, próximo, salta, ver todos
+    await expect(page.getByTestId("palco-todos").locator("strong")).toHaveText(["29", "38"]);
+    await page.keyboard.press("Enter");
+    await expect(page.getByTestId("palco")).toHaveCount(0);
+    expect(await cheio()).toBe(false);
+    await expect(page.getByTestId("sorteio-resultado").locator("li")).toHaveText(["29", "38"]);
+  });
+
   test("a calculadora de rentabilidade: lucro, ponto de equilíbrio e aviso de prejuízo, tudo ao vivo", async ({
     page,
   }) => {

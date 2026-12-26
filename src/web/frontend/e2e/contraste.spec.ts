@@ -89,6 +89,26 @@ for (const tema of TEMAS) {
         medidos += m.medidos;
         for (const f of m.falhas)
           falhas.push(`${caminho}  ${f.alvo}  ${f.rácio} < ${f.esperado}  (${f.texto}, ${f.tamanho})`);
+        if (caminho === "/sorteio") {
+          // o ecrã para projetar (#501): o número revelado e a lista do fim
+          await page.getByTestId("sorteio-n").fill("2");
+          await page.getByTestId("sorteio-semente").fill("semente-um");
+          await page.getByTestId("sorteio-palco").click();
+          for (const passo of ["palco-vencedor", "palco-todos"]) {
+            if (passo === "palco-todos") {
+              await page.keyboard.press("Enter"); // próximo prémio
+              await page.keyboard.press("Enter"); // ver todos
+            }
+            await expect(page.getByTestId(passo)).toBeVisible();
+            const palco = await medirContraste(page, ".palco");
+            medidos += palco.medidos;
+            for (const f of palco.falhas)
+              falhas.push(
+                `${caminho} (${passo})  ${f.alvo}  ${f.rácio} < ${f.esperado}  (${f.texto}, ${f.tamanho})`,
+              );
+          }
+          await page.keyboard.press("Escape");
+        }
         if (caminho === "/criar") {
           // o seletor de desenhos aberto: o painel é uma superfície nova do tema (com uma opção ativa e outra escolhida)
           await page.getByTestId("galeria-desenho").click();
