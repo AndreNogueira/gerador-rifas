@@ -456,6 +456,8 @@ export const TEXTOS: Record<string, Record<string, string>> = {
       "O texto «{texto}» tem algarismos que o programa confundiria com o número do bilhete.",
     web_exportar_csv: "Exportar lista (CSV)",
     web_folha_controlo: "Folha de controlo (PDF)",
+    web_folha_entrega: "Folha de entrega (PDF)",
+    web_entrega_por_bloco: "Bilhetes por bloco",
     web_ficha_descarregar: "Ficha de encomenda (PDF)",
     web_msg_comprador_botao: "Mensagem para o comprador (WhatsApp)",
     web_msg_comprador_numero: "Número do bilhete",
@@ -790,7 +792,7 @@ export class ServidorFalso {
     });
 
     if (url === "/health") return this.responder({ estado: "ok", versao: "3.0.0" });
-    if (url === "/api/exportar/lista.csv" || url === "/api/exportar/controlo.pdf") {
+    if (/^\/api\/exportar\/(lista\.csv|controlo\.pdf|entrega\.pdf)$/.test(url)) {
       if (this.exportarErro) return this.responder({ detail: this.exportarErro, tipo: "aviso" }, 422);
       return Promise.resolve(new Response(new Blob([url.endsWith("csv") ? "csv" : "%PDF"]), { status: 200 }));
     }
