@@ -696,6 +696,12 @@ export const api = {
   listaCsv: (campos: Campos) => pedir<Blob>("POST", "/api/exportar/lista.csv", { json: campos, bruto: true }),
   folhaDeControlo: (campos: Campos) =>
     pedir<Blob>("POST", "/api/exportar/controlo.pdf", { json: campos, bruto: true }),
+  /** A folha de entrega dos blocos aos vendedores (PDF); o servidor valida os bilhetes por bloco. */
+  folhaDeEntrega: (campos: Campos, porBloco: string) =>
+    pedir<Blob>("POST", "/api/exportar/entrega.pdf", {
+      json: { ...campos, por_bloco: porBloco },
+      bruto: true,
+    }),
   precarioCatalogo: (mes: number) => {
     const feito = adiantado?.chave === `${linguaAtual}|${mes}` ? adiantado.pedido : null;
     adiantado = null; // só uma vez: a seguir (outra língua, nova tentativa) pede-se mesmo

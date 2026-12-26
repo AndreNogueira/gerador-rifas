@@ -51,6 +51,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Foaie de tombolă cu 100 de numere:** o coală A4 cu 100 de căsuțe, de la 00 la 99 sau de la 1 la 100, pentru a scrie de mână numele celui care ia fiecare număr. La final, trimite la tragere.
 - **Ghid pentru tipografii:** o pagină pentru cei care tipăresc loterii pentru clienți, de la comandă până la livrare, legată de pagina principală, de API și de fișa de comandă.
 - **Numerotare pe teancuri:** tăiați împreună foile din fiecare PDF și fiecare teanc de bilete iese deja în ordine. Se alege la „Ordinea numerelor”.
+- **Fișa de predare a carnetelor:** spuneți câte bilete are un carnet și descărcați un PDF cu un rând pe carnet și loc pentru vânzător, dată, vândute, returnate și semnătură.
 
 ### Îmbunătățit
 - **Tutorial și Ajutor unificate** într-o singură secțiune.

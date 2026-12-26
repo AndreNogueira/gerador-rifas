@@ -8,6 +8,7 @@ Teste automatico sem janela: GeradorRifas.exe --selftest <pasta>
 """
 from __future__ import annotations
 
+import functools
 import gc
 import io
 import os
@@ -654,6 +655,7 @@ class App(ctk.CTk):
         m.add_separator()
         m.add_command(label=t("web_exportar_csv") + "…", command=self._exportar_csv)
         m.add_command(label=t("web_folha_controlo"), command=self._exportar_folha)
+        m.add_command(label=t("web_folha_entrega") + "…", command=lambda: self._abrir_extra("entrega", extras.FolhaDeEntrega))
         m.add_separator()
         m.add_command(label=t("win_guardar_pedido"), command=self._guardar_pedido)
         m.add_command(label=t("win_abrir_pedido"), command=self._abrir_pedido, state=livre)
@@ -1105,6 +1107,15 @@ class App(ctk.CTk):
 
     def _exportar_folha(self) -> Path | None:
         return self._exportar(core.controlo.exportar_folha, (t("dlg_tipo_pdf"), "*.pdf"))
+
+    def _exportar_entrega(self, por_bloco: str) -> Path | None:
+        """A folha de entrega dos blocos (#499), com os bilhetes por bloco escritos na janela."""
+        try:
+            n = core.controlo.ler_por_bloco(por_bloco)
+        except core.ErroRifas as e:
+            messagebox.showwarning(t("app_nome"), str(e))
+            return None
+        return self._exportar(functools.partial(core.controlo.exportar_entrega, por_bloco=n), (t("dlg_tipo_pdf"), "*.pdf"))
 
     # -- guardar e abrir o pedido (ficheiro .rifas; o site tem «Copiar ligação»): so os campos, nunca o template, os algarismos, a pasta nem o logotipo
     def _campos_do_pedido(self) -> dict:

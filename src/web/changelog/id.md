@@ -51,6 +51,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Lembar undian 100 nomor:** satu halaman A4 berisi 100 kotak, dari 00 sampai 99 atau dari 1 sampai 100, untuk menulis tangan nama orang yang mengambil setiap nomor. Di akhir, ada tautan ke pengundian.
 - **Panduan untuk percetakan:** halaman baru bagi yang mencetak tiket undian untuk klien, dari pesanan hingga pengiriman, tertaut dari beranda, API, dan formulir pesanan.
 - **Penomoran per tumpukan:** potong lembar-lembar dari setiap PDF sekaligus dan setiap tumpukan tiket langsung berurutan. Pilih di “Urutan nomor”.
+- **Lembar serah terima bundel:** isikan jumlah tiket per bundel lalu unduh PDF dengan satu baris per bundel dan tempat untuk penjual, tanggal, terjual, kembali, dan paraf.
 
 ### Ditingkatkan
 - **Tutorial dan Bantuan disatukan** menjadi satu bagian.

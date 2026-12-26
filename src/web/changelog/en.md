@@ -51,6 +51,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **100-number raffle sheet:** an A4 page with 100 squares, from 00 to 99 or from 1 to 100, to write by hand the name of whoever takes each number. At the end, it links to the draw.
 - **Guide for print shops:** a page for those who print raffles for clients, from the order to delivery, linked from the home page, the API and the order form.
 - **Number by stack:** cut the sheets of each PDF together and every pile of tickets comes out in order. Choose it under “Order of the numbers”.
+- **Book handout sheet:** enter how many tickets each book holds and download a PDF with one row per book, with room for the seller, date, sold, returned and initials.
 
 ### Improved
 - **Tutorial and Help unified** into one section.

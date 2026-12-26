@@ -47,6 +47,19 @@ describe("exportar a lista e a folha de controlo (M2)", () => {
     expect(servidor.chamadas("POST", /\/api\/exportar\/controlo\.pdf$/)).toHaveLength(1);
   });
 
+  it("a folha de entrega leva os bilhetes por bloco (10 por omissão) e descarrega com o nome da rifa", async () => {
+    abrir();
+    await userEvent.type(await screen.findByTestId("nome"), "Rifa de Natal");
+    const porBloco = screen.getByLabelText("Bilhetes por bloco");
+    expect(porBloco).toHaveValue("10");
+    await userEvent.clear(porBloco);
+    await userEvent.type(porBloco, "25");
+    await userEvent.click(screen.getByTestId("exportar-entrega"));
+    await waitFor(() => expect(descargas).toEqual(["Entrega - Rifa de Natal.pdf"]));
+    const pedido = servidor.chamadas("POST", /\/api\/exportar\/entrega\.pdf$/)[0];
+    expect(pedido?.corpo).toMatchObject({ nome: "Rifa de Natal", por_bloco: "25" });
+  });
+
   it("sem nome o ficheiro chama-se «rifas»", async () => {
     abrir();
     await userEvent.click(await screen.findByTestId("exportar-csv"));
