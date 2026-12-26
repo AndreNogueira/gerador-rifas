@@ -120,7 +120,8 @@ def test_o_json_ld_da_pagina_inicial_e_na_lingua(c):
 
 # ------------------------------------------------------------------ redirecionamentos e 404
 @pytest.mark.parametrize("pedido, destino", [("/pt/tutorial", "/tutorial"), ("/pt", "/"), ("/pt/", "/"), ("/en/", "/en"),
-                                              ("/en/tutorial/", "/en/tutorial"), ("/pt/tutorial/", "/tutorial")])
+                                              ("/en/tutorial/", "/en/tutorial"), ("/pt/tutorial/", "/tutorial"),
+                                              ("/pt//tutorial", "/tutorial"), ("/pt///tutorial/", "/tutorial"), ("/pt/%2Ftutorial", "/tutorial")])
 def test_um_so_url_por_pagina_e_lingua(c, pedido, destino):
     r = c.get(pedido, follow_redirects=False)
     assert r.status_code == 301 and r.headers["location"] == destino
