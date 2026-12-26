@@ -26,7 +26,7 @@ TAMANHO_MIN, TAMANHO_MAX, TAMANHO_PADRAO = 20, 40, 28           # lado do QR em 
 MAX_EVENTO = 20            # letras do nome dentro do codigo (ate #462 eram 16, e «Festa de Sao Joao» tem 17): os codigos antigos cabem na mesma
 _EVENTO_OK = re.compile(r"[A-Za-z0-9 \-]{0,%d}" % MAX_EVENTO)
 _SERIE_OK = re.compile(r"[A-Za-z .\-/]{0,6}")
-_NUMERO_OK = re.compile(r"[0-9]{1,12}")
+_NUMERO_OK = re.compile(r"[0-9]{1,12}[A-Za-z .\-/]{0,6}")        # com o sufixo, se o houver («0001-A»)
 _SEP = "|"
 # letras latinas que a NFKD nao decompoe (o traco ou a ligadura fazem parte da letra): como se escrevem so com ASCII
 _SEM_DECOMPOSICAO = str.maketrans({"ß": "ss", "ẞ": "SS", "æ": "ae", "Æ": "AE", "œ": "oe", "Œ": "OE", "ø": "o", "Ø": "O", "ł": "l", "Ł": "L",
