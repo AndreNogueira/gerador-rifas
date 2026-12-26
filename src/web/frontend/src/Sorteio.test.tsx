@@ -73,7 +73,7 @@ describe("página do sorteio (M7)", () => {
 
   it("numa rifa numerada de 2 em 2 só saem números que existem, e a ligação repete-o (#503)", async () => {
     abrir("/sorteio?de=1&ate=1000&n=5&x=13");
-    await userEvent.clear(await screen.findByTestId("sorteio-passo"));
+    await userEvent.clear(await screen.findByRole("textbox", { name: "De quanto em quanto" }));
     await userEvent.type(t("sorteio-passo"), "2");
     await userEvent.type(t("sorteio-semente"), "semente-um");
     await userEvent.click(t("sorteio-sortear"));

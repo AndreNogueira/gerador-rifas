@@ -528,24 +528,26 @@ export function Sorteio({ qr }: { qr: boolean }) {
               />
             </label>
             {!usaLista && (
-              <label>
-                {t("web_passo")}
-                <input
-                  value={passo}
-                  onChange={(e) => {
-                    limpar();
-                    setPasso(e.target.value);
-                  }}
-                  inputMode="numeric"
-                  maxLength={20}
-                  autoComplete="off"
-                  aria-describedby="dica-sorteio-passo"
-                  data-testid="sorteio-passo"
-                />
-                <span className="suave dica" id="dica-sorteio-passo">
+              <>
+                <label>
+                  {t("web_passo")}
+                  <input
+                    value={passo}
+                    onChange={(e) => {
+                      limpar();
+                      setPasso(e.target.value);
+                    }}
+                    inputMode="numeric"
+                    maxLength={20}
+                    autoComplete="off"
+                    aria-describedby="dica-sorteio-passo"
+                    data-testid="sorteio-passo"
+                  />
+                </label>
+                <p className="suave dica" id="dica-sorteio-passo">
                   {t("web_passo_dica")}
-                </span>
-              </label>
+                </p>
+              </>
             )}
             <label className="opcao">
               <input
