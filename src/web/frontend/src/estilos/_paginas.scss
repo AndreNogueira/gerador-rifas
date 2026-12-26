@@ -312,6 +312,40 @@
   .sorteados > button {
     justify-self: start;
   }
+  // a lista de vendidos (#500): abrir ou colar, escolher a coluna e as linhas, e ver o que entra antes de sortear
+  .lista-sorteio {
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+    padding: 12px 16px;
+    border: var(--borda) solid var(--linha);
+    border-radius: var(--raio-c);
+
+    // o título de uma coluna pode ser comprido: a caixa encolhe em vez de alargar a página
+    label,
+    select {
+      min-width: 0;
+      max-width: 100%;
+    }
+    summary {
+      padding: 12px 0;
+    }
+  }
+  .lista-resumo {
+    display: grid;
+    gap: 8px;
+    overflow-wrap: anywhere;
+  }
+  .impressao {
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+  .numeros-da-lista {
+    max-height: 14rem;
+    overflow: auto;
+    overflow-wrap: anywhere;
+    font-variant-numeric: tabular-nums;
+  }
   // um prémio por linha: campo, «Obter o código do drand» e «Remover», alinhados pela base do campo
   .premios-independentes {
     display: grid;
