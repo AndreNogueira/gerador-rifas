@@ -2,7 +2,7 @@
 
 Este ficheiro é gerado a partir de `fonte/pt.txt`: mude lá e corra `scripts/legendas_youtube.py gerar`.
 
-Duração: **9:43** (estimada), 1378 palavras.
+Duração: **10:46** (estimada), 1532 palavras.
 
 ## 0:00 Quatro equipas, quatro blocos
 
@@ -48,35 +48,45 @@ Duração: **9:43** (estimada), 1378 palavras.
 | 4:45 | O resumo desceu para 376 números. São seis a menos em cada equipa. | Apontar para o resumo: 376 números, 76 folhas. |
 | 4:50 | Na folha, depois do 12 vem logo o 14. Não fica nenhum espaço vazio. Os números saltados valem para todas as séries, e não só para uma. E também desaparecem da lista de bilhetes e da folha de controlo. Escreva num papel quais tirou. Vai precisar disso no dia do sorteio. Quando os patrocinadores quiserem os seus, imprime-os à parte, mais tarde. *(pausa de 2 s)* | Passar da folha 2 na impressão de ensaio: 11, 12, 14, 15, 16. |
 
-## 5:17 Gerar e distribuir
+## 5:17 De N em N e um sufixo
 
 | Tempo | Voz (ler palavra por palavra) | Ecrã (o que se vê e onde se clica) |
 |---|---|---|
-| 5:17 | Damos um nome aos ficheiros e carregamos em «Gerar PDFs». *(pausa de 4 s)* | Escrever «Basquete» em «Nome dos ficheiros» e carregar em «Gerar PDFs». |
-| 5:25 | Saíram quatro PDFs, um para cada equipa, com a letra no nome. Se uma série passar dos 300 números, divide-se em mais do que um ficheiro. | Apontar para a lista dos quatro PDFs. |
-| 5:35 | Este aviso diz que a última folha de cada equipa não fica cheia. Não é um erro: 94 bilhetes não enchem folhas de cinco. Sobra um espaço. | Apontar para o aviso com o triângulo. |
-| 5:46 | Descarregamos tudo num ZIP e enviamos a cada equipa só o seu ficheiro. Ou imprimimos tudo no clube, e entregamos os maços já cortados. Nos dois casos, escreva quem recebeu cada maço, e em que dia. | Carregar em «Descarregar». Abrir o ZIP. |
-| 6:01 | A «Folha de controlo» segue a mesma ordem: primeiro a A, depois a B. | Carregar em «Folha de controlo (PDF)» e mostrar as páginas da série A e da série B. |
-| 6:06 | E na «Exportar lista» há uma coluna com a série, boa para filtrar. Assim, no fim, cada equipa entrega três coisas: dinheiro, talões e a sua folha. *(pausa de 2 s)* | Carregar em «Exportar lista (CSV)» e abrir a lista. Filtrar pela coluna da série. |
+| 5:17 | Há ainda duas opções que mexem na maneira como o número sai no bilhete. A primeira chama-se «De quanto em quanto». | Passo 3. Apagar «Saltar números». Mostrar os campos «De quanto em quanto» e «Sufixo». |
+| 5:26 | Se escrever 2, os números andam de dois em dois: 0001, 0003, 0005. Atenção: de 1 a 100 passam a sair só 50 bilhetes por equipa, até ao 99. A segunda é o «Sufixo», um texto que vem depois dos algarismos. | Escrever 2 em «De quanto em quanto». O resumo mostra 0001, 0003 e termina em 0099. |
+| 5:41 | Com um hífen e um N, de Natal, o primeiro fica A-0001-N. Serve para não confundir estes bilhetes com os da rifa da Páscoa. Segue as regras do prefixo, sem algarismos, e é igual em todas as séries. Um sufixo comprido pede mais espaço, por isso confirme na pré-visualização. | Escrever -N em «Sufixo». A pré-visualização mostra A-0001-N. |
+| 6:03 | O nosso clube não precisa de nenhuma das duas, e voltamos ao que estava. *(pausa de 2 s)* | Voltar a escrever 1 em «De quanto em quanto», apagar o sufixo e repor 13, 96-100. |
 
-## 6:19 Faltam bilhetes a meio da venda
+## 6:10 Gerar e distribuir
 
 | Tempo | Voz (ler palavra por palavra) | Ecrã (o que se vê e onde se clica) |
 |---|---|---|
-| 6:19 | A equipa B vendeu tudo em duas semanas. E agora? Volte ao gerador com o mesmo desenho e peça só o que falta. De 101 até 150, com um só prefixo, o B. Apague o que estava em «Saltar números». Nunca volte a imprimir de 1 a 100: ficava com bilhetes repetidos na rua. Dois donos para o mesmo número é o pior que pode acontecer numa rifa. E se um bilhete se estragar, não lhe dê o número a outro. Risque-o na folha. Esta tiragem muda o total, por isso avise já quem trata do sorteio. *(pausa de 2 s)* | Maço vazio da equipa B. No gerador, escrever 101 em «De», 150 em «Até» e só B- em «Prefixo ou séries». |
+| 6:10 | Damos um nome aos ficheiros e carregamos em «Gerar PDFs». *(pausa de 4 s)* | Escrever «Basquete» em «Nome dos ficheiros» e carregar em «Gerar PDFs». |
+| 6:19 | Saíram quatro PDFs, um para cada equipa, com a letra no nome. Se uma série passar dos 300 números, divide-se em mais do que um ficheiro. | Apontar para a lista dos quatro PDFs. |
+| 6:29 | Este aviso diz que a última folha de cada equipa não fica cheia. Não é um erro: 94 bilhetes não enchem folhas de cinco. Sobra um espaço. | Apontar para o aviso com o triângulo. |
+| 6:39 | Descarregamos tudo num ZIP e enviamos a cada equipa só o seu ficheiro. Ou imprimimos tudo no clube, e entregamos os maços já cortados. Nos dois casos, escreva quem recebeu cada maço, e em que dia. | Carregar em «Descarregar». Abrir o ZIP. |
+| 6:54 | A «Folha de controlo» segue a mesma ordem: primeiro a A, depois a B. | Carregar em «Folha de controlo (PDF)» e mostrar as páginas da série A e da série B. |
+| 7:00 | E na «Exportar lista» há uma coluna com a série, boa para filtrar. Assim, no fim, cada equipa entrega três coisas: dinheiro, talões e a sua folha. *(pausa de 2 s)* | Carregar em «Exportar lista (CSV)» e abrir a lista. Filtrar pela coluna da série. |
 
-## 7:01 Sortear quando há séries
-
-| Tempo | Voz (ler palavra por palavra) | Ecrã (o que se vê e onde se clica) |
-|---|---|---|
-| 7:01 | Chegamos à pergunta do início: há quatro bilhetes com o número 27. A página «Sorteio» sorteia números, e não sabe nada de letras. Se sair o 27, falta saber se é o A, o B, o C ou o D. Há duas maneiras certas de resolver isto, e ambas se anunciam antes de vender. | Página «Sorteio». Apontar para os campos «De» e «Até». |
-| 7:24 | A primeira: um prémio por equipa, e um sorteio separado para cada série. Cada sorteio leva o seu código público, obtido a uma hora diferente. Com o mesmo código e os mesmos números, saía o mesmo resultado nas quatro. Em cada um, tire só os bilhetes que essa equipa não vendeu. | Folha escrita à mão: «Prémio da equipa A», «Prémio da equipa B», … |
-| 7:48 | A segunda serve quando há um só prémio para toda a gente: uma tabela. A fica com os números de 1 a 100, B de 101 a 200, C até 300, D até 400. Os cinquenta que a B pediu depois vão para o fim, do 401 ao 450. | Folha com a tabela: A = 1–100, B = 101–200, C = 201–300, D = 301–400, B (reforço) = 401–450. |
-| 8:06 | Sorteia-se de 1 a 450 e lê-se a tabela. Se sair o 227, ganha o C-0027. E se sair o 401, ganha o B-0101. Experimente dois ou três antes do dia. Em «Saltar números», escreva os números da tabela que não se venderam. E também os que tirou no início: o 13 é o 13, o 113, o 213 e o 313. Afixe a tabela ao lado da mesa, antes de pedir o código do sorteio. Assim, qualquer pessoa consegue refazer o caminho até ao vencedor. *(pausa de 2 s)* | Escrever 1 e 450 na página do sorteio. Apontar para a linha da tabela. |
-
-## 8:44 O que levar daqui
+## 7:13 Faltam bilhetes a meio da venda
 
 | Tempo | Voz (ler palavra por palavra) | Ecrã (o que se vê e onde se clica) |
 |---|---|---|
-| 8:44 | Vamos arrumar as ideias. Uma só rifa e um só prémio? Uma numeração seguida é o mais simples. Dá menos trabalho a explicar, e menos ainda a sortear. Vários grupos com contas separadas? Uma letra e uma cor para cada um. Leia o resumo antes de gerar, porque o total multiplica pelas séries. Se tirar números, guarde a lista ao pé da folha de controlo. E escolha a forma de sortear antes de vender o primeiro bilhete. | Os quatro maços outra vez. |
-| 9:16 | O guia sobre numeração está na descrição, com a ligação para o gerador. Se quer ver o sorteio com calma, há um vídeo só sobre isso no canal. E se ainda não tem o desenho do bilhete, também já tratámos disso. Boas vendas, e que ganhe a melhor equipa. *(pausa de 8 s)* | Ecrã final: a página do gerador e espaço para os dois vídeos sugeridos. |
+| 7:13 | A equipa B vendeu tudo em duas semanas. E agora? Volte ao gerador com o mesmo desenho e peça só o que falta. De 101 até 150, com um só prefixo, o B. Apague o que estava em «Saltar números». Nunca volte a imprimir de 1 a 100: ficava com bilhetes repetidos na rua. Dois donos para o mesmo número é o pior que pode acontecer numa rifa. E se um bilhete se estragar, não lhe dê o número a outro. Risque-o na folha. Esta tiragem muda o total, por isso avise já quem trata do sorteio. *(pausa de 2 s)* | Maço vazio da equipa B. No gerador, escrever 101 em «De», 150 em «Até» e só B- em «Prefixo ou séries». |
+
+## 7:55 Sortear quando há séries
+
+| Tempo | Voz (ler palavra por palavra) | Ecrã (o que se vê e onde se clica) |
+|---|---|---|
+| 7:55 | Chegamos à pergunta do início: há quatro bilhetes com o número 27. A página «Sorteio» sorteia números, e não sabe nada de letras. Se sair o 27, falta saber se é o A, o B, o C ou o D. Há duas maneiras certas de resolver isto, e ambas se anunciam antes de vender. | Página «Sorteio». Apontar para os campos «De» e «Até». |
+| 8:17 | A primeira: um prémio por equipa, e um sorteio separado para cada série. Cada sorteio leva o seu código público, obtido a uma hora diferente. Com o mesmo código e os mesmos números, saía o mesmo resultado nas quatro. Em cada um, tire só os bilhetes que essa equipa não vendeu. | Folha escrita à mão: «Prémio da equipa A», «Prémio da equipa B», … |
+| 8:41 | A segunda serve quando há um só prémio para toda a gente: uma tabela. A fica com os números de 1 a 100, B de 101 a 200, C até 300, D até 400. Os cinquenta que a B pediu depois vão para o fim, do 401 ao 450. | Folha com a tabela: A = 1–100, B = 101–200, C = 201–300, D = 301–400, B (reforço) = 401–450. |
+| 8:59 | Sorteia-se de 1 a 450 e lê-se a tabela. Se sair o 227, ganha o C-0027. E se sair o 401, ganha o B-0101. Experimente dois ou três antes do dia. Em «Saltar números», escreva os números da tabela que não se venderam. E também os que tirou no início: o 13 é o 13, o 113, o 213 e o 313. Afixe a tabela ao lado da mesa, antes de pedir o código do sorteio. Assim, qualquer pessoa consegue refazer o caminho até ao vencedor. | Escrever 1 e 450 na página do sorteio. Apontar para a linha da tabela. |
+| 9:35 | Se imprimiu de dois em dois, escreva o mesmo em «De quanto em quanto». Assim nunca sai um número que não existe em nenhum bilhete. *(pausa de 2 s)* | Apontar para o campo «De quanto em quanto», na página do sorteio. |
+
+## 9:48 O que levar daqui
+
+| Tempo | Voz (ler palavra por palavra) | Ecrã (o que se vê e onde se clica) |
+|---|---|---|
+| 9:48 | Vamos arrumar as ideias. Uma só rifa e um só prémio? Uma numeração seguida é o mais simples. Dá menos trabalho a explicar, e menos ainda a sortear. Vários grupos com contas separadas? Uma letra e uma cor para cada um. Leia o resumo antes de gerar, porque o total multiplica pelas séries. Se tirar números, guarde a lista ao pé da folha de controlo. E escolha a forma de sortear antes de vender o primeiro bilhete. | Os quatro maços outra vez. |
+| 10:19 | O guia sobre numeração está na descrição, com a ligação para o gerador. Se quer ver o sorteio com calma, há um vídeo só sobre isso no canal. E se ainda não tem o desenho do bilhete, também já tratámos disso. Boas vendas, e que ganhe a melhor equipa. *(pausa de 8 s)* | Ecrã final: a página do gerador e espaço para os dois vídeos sugeridos. |

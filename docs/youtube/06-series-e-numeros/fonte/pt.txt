@@ -88,6 +88,22 @@ E também desaparecem da lista de bilhetes e da folha de controlo.
 Escreva num papel quais tirou. Vai precisar disso no dia do sorteio.
 Quando os patrocinadores quiserem os seus, imprime-os à parte, mais tarde.
 ~ 2
+# De N em N e um sufixo
+> Passo 3. Apagar {t:web_saltar}. Mostrar os campos {t:web_passo} e {t:web_sufixo}.
+Há ainda duas opções que mexem na maneira como o número sai no bilhete.
+A primeira chama-se {t:web_passo}.
+> Escrever 2 em {t:web_passo}. O resumo mostra 0001, 0003 e termina em 0099.
+Se escrever 2, os números andam de dois em dois: 0001, 0003, 0005.
+Atenção: de 1 a 100 passam a sair só 50 bilhetes por equipa, até ao 99.
+A segunda é o {t:web_sufixo}, um texto que vem depois dos algarismos.
+> Escrever -N em {t:web_sufixo}. A pré-visualização mostra A-0001-N.
+Com um hífen e um N, de Natal, o primeiro fica A-0001-N.
+Serve para não confundir estes bilhetes com os da rifa da Páscoa.
+Segue as regras do prefixo, sem algarismos, e é igual em todas as séries.
+Um sufixo comprido pede mais espaço, por isso confirme na pré-visualização.
+> Voltar a escrever 1 em {t:web_passo}, apagar o sufixo e repor 13, 96-100.
+O nosso clube não precisa de nenhuma das duas, e voltamos ao que estava.
+~ 2
 # Gerar e distribuir
 > Escrever «Basquete» em {t:nome_ficheiros} e carregar em {t:gerar}.
 Damos um nome aos ficheiros e carregamos em {t:gerar}.
@@ -140,6 +156,9 @@ Em {t:web_saltar}, escreva os números da tabela que não se venderam.
 E também os que tirou no início: o 13 é o 13, o 113, o 213 e o 313.
 Afixe a tabela ao lado da mesa, antes de pedir o código do sorteio.
 Assim, qualquer pessoa consegue refazer o caminho até ao vencedor.
+> Apontar para o campo {t:web_passo}, na página do sorteio.
+Se imprimiu de dois em dois, escreva o mesmo em {t:web_passo}.
+Assim nunca sai um número que não existe em nenhum bilhete.
 ~ 2
 # O que levar daqui
 > Os quatro maços outra vez.

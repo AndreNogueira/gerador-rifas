@@ -17,7 +17,7 @@ A ordem é a das sugestões de pesquisa do YouTube em português e em inglês (d
 | 03 | [Fazer rifas sem Canva: desenho pronto ou bilhete à medida?](03-sem-canva/README.md) | 9:20 / 9:50 | Pronto a gravar |
 | 04 | [Imprimir e cortar rifas numeradas sem trocar a ordem](04-imprimir-cortar-blocos/README.md) | 10:18 / 10:48 | Pronto a gravar |
 | 05 | [Sorteio de rifa que qualquer pessoa pode confirmar](05-sorteio-verificavel/README.md) | 10:20 / 10:42 | Pronto a gravar |
-| 06 | [Rifas por equipas: séries, cores e números a saltar](06-series-e-numeros/README.md) | 9:43 / 10:09 | Pronto a gravar |
+| 06 | [Rifas por equipas: séries, cores e números a saltar](06-series-e-numeros/README.md) | 10:46 / 11:14 | Pronto a gravar |
 | 07 | [Rifa da escola: 5 semanas, da reunião ao sorteio](07-rifa-da-escola/README.md) | 9:19 / 9:45 | Pronto a gravar |
 | 08 | [Rifas: controlar as vendas e fechar as contas ao cêntimo](08-vendas-e-contas/README.md) | 9:43 / 10:26 | Pronto a gravar |
 | 09 | [Preçário, vales e etiquetas para a festa, sem filas](09-precario-vales-etiquetas/README.md) | 9:16 / 9:57 | Pronto a gravar |

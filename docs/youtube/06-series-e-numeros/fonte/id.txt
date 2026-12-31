@@ -57,49 +57,61 @@
 057| Nomor itu juga hilang dari daftar tiket dan lembar kontrol.
 058| Catat nomor yang dikeluarkan. Perlu saat pengundian.
 059| Kalau sponsor minta, cetak terpisah belakangan.
-060| Beri nama berkas, lalu klik {t:gerar}.
-061| Jadi empat PDF, satu per tim, namanya memuat hurufnya.
-062| Seri lebih dari 300 nomor dibagi ke beberapa berkas.
-063| Peringatan ini: lembar terakhir tiap tim tidak penuh.
-064| Bukan salah: 94 tiket tak pas lima per lembar. Sisa satu tempat.
-065| Unduh semua dalam ZIP, kirim tiap tim berkasnya saja.
-066| Atau cetak semua di klub, lalu bagikan bundel yang sudah dipotong.
-067| Apa pun caranya, catat siapa menerima bundel dan kapan.
-068| {c:web_folha_controlo} urutannya sama: A dulu, lalu B.
-069| Di {c:web_exportar_csv} ada kolom seri, enak untuk disaring.
-070| Akhirnya tiap tim setor tiga hal: uang, sobekan, dan lembarnya.
-071| Tim B habis terjual dalam dua minggu. Lalu?
-072| Kembali ke generator dengan desain sama, minta kekurangannya saja.
-073| Dari 101 sampai 150, awalan B saja. Kosongkan {t:web_saltar}.
-074| Jangan cetak ulang 1 sampai 100: tiket jadi ganda.
-075| Satu nomor dua pemilik adalah hal terburuk dalam undian.
-076| Tiket rusak? Jangan beri nomornya ke orang lain. Coret di lembar.
-077| Cetakan tambahan mengubah total, jadi beri tahu pengundi segera.
-078| Kembali ke pertanyaan awal: ada empat tiket nomor 27.
-079| Halaman {t:web_sorteio} mengundi nomor, tak kenal huruf.
-080| Kalau keluar 27, belum jelas itu A, B, C, atau D.
-081| Ada dua cara yang benar, keduanya diumumkan sebelum menjual.
-082| Pertama: satu hadiah per tim, dan pengundian terpisah tiap seri.
-083| Tiap pengundian pakai kode publik sendiri, diambil di jam berbeda.
-084| Kode dan nomor sama akan memberi hasil sama di keempatnya.
-085| Di tiap pengundian, keluarkan hanya tiket yang tak terjual tim itu.
-086| Kedua, untuk satu hadiah bagi semua: pakai tabel.
-087| A nomor 1 sampai 100, B 101 sampai 200, C sampai 300, D sampai 400.
-088| Lima puluh tambahan tim B ditaruh di akhir, 401 sampai 450.
-089| Undi 1 sampai 450, lalu baca tabel. Keluar 227, C-0027 menang.
-090| Kalau keluar 401, B-0101 menang. Coba dua tiga sebelum hari H.
-091| Di {t:web_saltar}, ketik nomor tabel yang tidak terjual.
-092| Juga yang dikeluarkan di awal: 13 jadi 13, 113, 213, dan 313.
-093| Tempel tabel di samping meja sebelum mengambil kode undian.
-094| Jadi siapa pun bisa menelusuri sampai ke pemenang.
-095| Kita rapikan.
-096| Satu undian, satu hadiah? Nomor berurutan paling mudah.
-097| Lebih mudah dijelaskan, apalagi diundi.
-098| Beberapa kelompok terpisah? Satu huruf dan warna untuk tiap kelompok.
-099| Baca ringkasan sebelum membuat: total dikali jumlah seri.
-100| Kalau mengeluarkan nomor, simpan daftarnya bersama lembar kontrol.
-101| Tentukan cara mengundi sebelum menjual tiket pertama.
-102| Panduan penomoran dan tautan generator ada di deskripsi.
-103| Mau pelajari pengundian? Ada video khusus di kanal ini.
-104| Belum punya desain tiket? Itu juga sudah kami bahas.
-105| Selamat berjualan, semoga tim terbaik menang.
+060| Ada dua pilihan lagi yang mengubah tampilan nomor di tiket.
+061| Yang pertama bernama {t:web_passo}.
+062| Kalau ketik 2, nomornya loncat dua-dua: 0001, 0003, 0005.
+063| Awas: dari 1 sampai 100 kini hanya 50 tiket per tim, sampai 99.
+064| Yang kedua {t:web_sufixo}, teks yang muncul setelah angka.
+065| Dengan tanda hubung dan N, misalnya Natal, yang pertama A-0001-N.
+066| Jadi tiket ini tidak tertukar dengan tiket undian Paskah.
+067| Aturannya seperti awalan: tanpa angka, dan sama di semua seri.
+068| Akhiran panjang butuh ruang lebih, jadi cek di pratinjau.
+069| Klub kita tak perlu keduanya, jadi kita kembalikan seperti semula.
+070| Beri nama berkas, lalu klik {t:gerar}.
+071| Jadi empat PDF, satu per tim, namanya memuat hurufnya.
+072| Seri lebih dari 300 nomor dibagi ke beberapa berkas.
+073| Peringatan ini: lembar terakhir tiap tim tidak penuh.
+074| Bukan salah: 94 tiket tak pas lima per lembar. Sisa satu tempat.
+075| Unduh semua dalam ZIP, kirim tiap tim berkasnya saja.
+076| Atau cetak semua di klub, lalu bagikan bundel yang sudah dipotong.
+077| Apa pun caranya, catat siapa menerima bundel dan kapan.
+078| {c:web_folha_controlo} urutannya sama: A dulu, lalu B.
+079| Di {c:web_exportar_csv} ada kolom seri, enak untuk disaring.
+080| Akhirnya tiap tim setor tiga hal: uang, sobekan, dan lembarnya.
+081| Tim B habis terjual dalam dua minggu. Lalu?
+082| Kembali ke generator dengan desain sama, minta kekurangannya saja.
+083| Dari 101 sampai 150, awalan B saja. Kosongkan {t:web_saltar}.
+084| Jangan cetak ulang 1 sampai 100: tiket jadi ganda.
+085| Satu nomor dua pemilik adalah hal terburuk dalam undian.
+086| Tiket rusak? Jangan beri nomornya ke orang lain. Coret di lembar.
+087| Cetakan tambahan mengubah total, jadi beri tahu pengundi segera.
+088| Kembali ke pertanyaan awal: ada empat tiket nomor 27.
+089| Halaman {t:web_sorteio} mengundi nomor, tak kenal huruf.
+090| Kalau keluar 27, belum jelas itu A, B, C, atau D.
+091| Ada dua cara yang benar, keduanya diumumkan sebelum menjual.
+092| Pertama: satu hadiah per tim, dan pengundian terpisah tiap seri.
+093| Tiap pengundian pakai kode publik sendiri, diambil di jam berbeda.
+094| Kode dan nomor sama akan memberi hasil sama di keempatnya.
+095| Di tiap pengundian, keluarkan hanya tiket yang tak terjual tim itu.
+096| Kedua, untuk satu hadiah bagi semua: pakai tabel.
+097| A nomor 1 sampai 100, B 101 sampai 200, C sampai 300, D sampai 400.
+098| Lima puluh tambahan tim B ditaruh di akhir, 401 sampai 450.
+099| Undi 1 sampai 450, lalu baca tabel. Keluar 227, C-0027 menang.
+100| Kalau keluar 401, B-0101 menang. Coba dua tiga sebelum hari H.
+101| Di {t:web_saltar}, ketik nomor tabel yang tidak terjual.
+102| Juga yang dikeluarkan di awal: 13 jadi 13, 113, 213, dan 313.
+103| Tempel tabel di samping meja sebelum mengambil kode undian.
+104| Jadi siapa pun bisa menelusuri sampai ke pemenang.
+105| Kalau cetaknya loncat dua, isi {t:web_passo} dengan angka sama.
+106| Jadi tak akan keluar nomor yang tak ada di tiket mana pun.
+107| Kita rapikan.
+108| Satu undian, satu hadiah? Nomor berurutan paling mudah.
+109| Lebih mudah dijelaskan, apalagi diundi.
+110| Beberapa kelompok terpisah? Satu huruf dan warna untuk tiap kelompok.
+111| Baca ringkasan sebelum membuat: total dikali jumlah seri.
+112| Kalau mengeluarkan nomor, simpan daftarnya bersama lembar kontrol.
+113| Tentukan cara mengundi sebelum menjual tiket pertama.
+114| Panduan penomoran dan tautan generator ada di deskripsi.
+115| Mau pelajari pengundian? Ada video khusus di kanal ini.
+116| Belum punya desain tiket? Itu juga sudah kami bahas.
+117| Selamat berjualan, semoga tim terbaik menang.

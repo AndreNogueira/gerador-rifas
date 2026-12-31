@@ -12,10 +12,11 @@ Chapters
 2:06 Type the series
 3:44 One colour for each series
 4:34 Numbers to skip
-5:35 Create and hand out
-6:41 Running out of tickets halfway
-7:24 Drawing when there are series
-9:07 What to take away
+5:35 Count by N, and a suffix
+6:30 Create and hand out
+7:36 Running out of tickets halfway
+8:19 Drawing when there are series
+10:12 What to take away
 
 The table used for the draw in the example
 A-0001 to A-0100: 1 to 100

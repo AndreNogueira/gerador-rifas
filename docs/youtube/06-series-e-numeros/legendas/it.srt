@@ -292,230 +292,289 @@ Quando gli sponsor vorranno i loro,
 li stampa a parte, più tardi.
 
 60
-00:05:17,200 --> 00:05:23,080
+00:05:17,200 --> 00:05:22,722
+Ci sono altre due opzioni che cambiano
+il numero stampato sul biglietto.
+
+61
+00:05:22,802 --> 00:05:26,036
+La prima è «Passo della numerazione».
+
+62
+00:05:26,116 --> 00:05:31,243
+Se scrive 2, i numeri vanno di
+due in due: 0001, 0003, 0005.
+
+63
+00:05:31,323 --> 00:05:36,845
+Attenzione: da 1 a 100 escono solo
+50 biglietti per squadra, fino al 99.
+
+64
+00:05:36,925 --> 00:05:41,815
+La seconda è il «Suffisso»,
+un testo che viene dopo le cifre.
+
+65
+00:05:41,895 --> 00:05:46,234
+Con un trattino e una N, di Natale,
+il primo diventa A-0001-N.
+
+66
+00:05:46,314 --> 00:05:51,362
+Così non si confondono con i
+biglietti della lotteria di Pasqua.
+
+67
+00:05:51,442 --> 00:05:57,122
+Segue le regole del prefisso, senza
+cifre, ed è uguale in tutte le serie.
+
+68
+00:05:57,202 --> 00:06:03,039
+Un suffisso lungo occupa più spazio:
+controlli nell'anteprima.
+
+69
+00:06:03,119 --> 00:06:10,300
+Al nostro club non serve nessuna
+delle due: torniamo come prima.
+
+70
+00:06:10,800 --> 00:06:16,680
 Diamo un nome ai file e
 clicchiamo su «Genera PDF».
 
-61
-00:05:25,580 --> 00:05:30,187
+71
+00:06:19,180 --> 00:06:23,787
 Escono quattro PDF, uno per squadra,
 con la lettera nel nome.
 
-62
-00:05:30,267 --> 00:05:35,873
+72
+00:06:23,867 --> 00:06:29,473
 Se una serie supera i 300 numeri,
 si divide in più file.
 
-63
-00:05:35,953 --> 00:05:40,791
+73
+00:06:29,553 --> 00:06:34,391
 Questo avviso dice che l'ultimo
 foglio di ogni squadra non è pieno.
 
-64
-00:05:40,871 --> 00:05:46,246
+74
+00:06:34,471 --> 00:06:39,846
 Non è un errore: 94 biglietti
 non riempiono fogli da cinque.
 
-65
-00:05:46,326 --> 00:05:51,625
+75
+00:06:39,926 --> 00:06:45,225
 Scarichiamo uno ZIP e mandiamo
 a ogni squadra solo il suo file.
 
-66
-00:05:51,705 --> 00:05:56,466
+76
+00:06:45,305 --> 00:06:50,066
 Oppure stampiamo al club e
 consegniamo i blocchi già tagliati.
 
-67
-00:05:56,546 --> 00:06:01,153
+77
+00:06:50,146 --> 00:06:54,753
 In entrambi i casi, annoti chi ha
 ricevuto ogni blocco, e quando.
 
-68
-00:06:01,233 --> 00:06:06,378
+78
+00:06:54,833 --> 00:06:59,978
 Il «Foglio di controllo» segue
 lo stesso ordine: prima A, poi B.
 
-69
-00:06:06,458 --> 00:06:11,450
+79
+00:07:00,058 --> 00:07:05,050
 E «Esporta elenco» ha una colonna
 con la serie, utile per filtrare.
 
-70
-00:06:11,530 --> 00:06:19,100
+80
+00:07:05,130 --> 00:07:12,700
 Così ogni squadra consegna soldi,
 matrici e il suo foglio.
 
-71
-00:06:19,600 --> 00:06:23,596
+81
+00:07:13,200 --> 00:07:17,196
 La squadra B ha venduto tutto
 in due settimane. E ora?
 
-72
-00:06:23,676 --> 00:06:28,607
+82
+00:07:17,276 --> 00:07:22,207
 Torni al generatore con lo stesso
 disegno e chieda ciò che manca.
 
-73
-00:06:28,687 --> 00:06:35,401
+83
+00:07:22,287 --> 00:07:29,001
 Da 101 a 150, con il solo prefisso B.
 Svuoti il campo «Salta numeri».
 
-74
-00:06:35,481 --> 00:06:41,516
+84
+00:07:29,081 --> 00:07:35,116
 Non ristampi mai da 1 a 100:
 circolerebbero biglietti doppi.
 
-75
-00:06:41,596 --> 00:06:47,376
+85
+00:07:35,196 --> 00:07:40,976
 Due proprietari per un numero
 è il peggio che possa capitare.
 
-76
-00:06:47,456 --> 00:06:53,830
+86
+00:07:41,056 --> 00:07:47,430
 Biglietto rovinato? Non dia il
 numero a un altro. Lo cancelli.
 
-77
-00:06:53,910 --> 00:07:01,100
+87
+00:07:47,510 --> 00:07:54,700
 Questa tiratura cambia il totale:
 avvisi chi cura l'estrazione.
 
-78
-00:07:01,600 --> 00:07:07,348
+88
+00:07:55,200 --> 00:08:00,876
 Torniamo alla domanda iniziale:
 quattro biglietti hanno il 27.
 
-79
-00:07:07,428 --> 00:07:12,823
+89
+00:08:00,956 --> 00:08:06,284
 La pagina «Estrazione» estrae numeri,
 e non sa nulla di lettere.
 
-80
-00:07:12,903 --> 00:07:17,415
+90
+00:08:06,364 --> 00:08:10,819
 Se esce il 27, resta da
 sapere se è A, B, C o D.
 
-81
-00:07:17,495 --> 00:07:24,303
+91
+00:08:10,899 --> 00:08:17,622
 Ci sono due modi corretti, e si
 annunciano entrambi prima di vendere.
 
-82
-00:07:24,383 --> 00:07:30,661
+92
+00:08:17,702 --> 00:08:23,901
 Il primo: un premio per squadra
 e un'estrazione per ogni serie.
 
-83
-00:07:30,741 --> 00:07:36,666
+93
+00:08:23,981 --> 00:08:29,832
 Ogni estrazione ha il suo codice
 pubblico, preso a un'ora diversa.
 
-84
-00:07:36,746 --> 00:07:43,201
+94
+00:08:29,912 --> 00:08:36,286
 Stesso codice e numeri darebbero
 lo stesso risultato nelle quattro.
 
-85
-00:07:43,281 --> 00:07:48,411
+95
+00:08:36,366 --> 00:08:41,432
 In ognuna, tolga solo i biglietti
 invenduti di quella squadra.
 
-86
-00:07:48,491 --> 00:07:54,504
+96
+00:08:41,512 --> 00:08:47,449
 Il secondo serve con un premio
 unico per tutti: una tabella.
 
-87
-00:07:54,584 --> 00:08:00,774
+97
+00:08:47,529 --> 00:08:53,642
 A ha da 1 a 100, B da 101 a 200,
 C fino a 300, D fino a 400.
 
-88
-00:08:00,854 --> 00:08:06,426
+98
+00:08:53,722 --> 00:08:59,224
 I cinquanta chiesti dopo da B
 vanno in fondo, da 401 a 450.
 
-89
-00:08:06,506 --> 00:08:12,607
+99
+00:08:59,304 --> 00:09:05,329
 Si estrae da 1 a 450 e si legge la
 tabella. Se esce 227, vince C-0027.
 
-90
-00:08:12,687 --> 00:08:18,877
+100
+00:09:05,409 --> 00:09:11,521
 E se esce 401, vince B-0101.
 Ne provi due o tre prima.
 
-91
-00:08:18,957 --> 00:08:25,059
+101
+00:09:11,601 --> 00:09:17,626
 In «Salta numeri», scriva i
 numeri della tabella non venduti.
 
-92
-00:08:25,139 --> 00:08:30,975
+102
+00:09:17,706 --> 00:09:23,469
 E quelli tolti all'inizio:
 il 13 diventa 13, 113, 213 e 313.
 
-93
-00:08:31,055 --> 00:08:36,892
+103
+00:09:23,549 --> 00:09:29,313
 Appenda la tabella al tavolo
 prima di chiedere il codice.
 
-94
-00:08:36,972 --> 00:08:44,300
+104
+00:09:29,393 --> 00:09:35,069
 Così chiunque può rifare il
 percorso fino al vincitore.
 
-95
-00:08:44,800 --> 00:08:46,572
+105
+00:09:35,149 --> 00:09:41,174
+Ha stampato di due in due? Scriva lo
+stesso in «Passo della numerazione».
+
+106
+00:09:41,254 --> 00:09:47,900
+Così non esce mai un numero
+che non è su nessun biglietto.
+
+107
+00:09:48,400 --> 00:09:50,172
 Mettiamo ordine.
 
-96
-00:08:46,652 --> 00:08:51,744
+108
+00:09:50,252 --> 00:09:55,344
 Una lotteria e un premio?
 La numerazione continua è la più semplice.
 
-97
-00:08:51,824 --> 00:08:55,911
+109
+00:09:55,424 --> 00:09:59,511
 È più facile da spiegare,
 e ancora di più da estrarre.
 
-98
-00:08:55,991 --> 00:09:01,237
+110
+00:09:59,591 --> 00:10:04,837
 Più gruppi con conti separati?
 Una lettera e un colore ciascuno.
 
-99
-00:09:01,317 --> 00:09:06,563
+111
+00:10:04,917 --> 00:10:10,163
 Legga il riepilogo prima di generare:
 il totale si moltiplica per serie.
 
-100
-00:09:06,643 --> 00:09:11,194
+112
+00:10:10,243 --> 00:10:14,794
 Se toglie numeri, tenga l'elenco
 con il foglio di controllo.
 
-101
-00:09:11,274 --> 00:09:16,133
+113
+00:10:14,874 --> 00:10:19,733
 E scelga come estrarre prima
 di vendere il primo biglietto.
 
-102
-00:09:16,213 --> 00:09:21,613
+114
+00:10:19,813 --> 00:10:25,213
 La guida alla numerazione è in
 descrizione, col link al generatore.
 
-103
-00:09:21,693 --> 00:09:26,862
+115
+00:10:25,293 --> 00:10:30,462
 Per l'estrazione con calma,
 c'è un intero video sul canale.
 
-104
-00:09:26,942 --> 00:09:31,956
+116
+00:10:30,542 --> 00:10:35,556
 E per il disegno del biglietto,
 abbiamo già visto anche quello.
 
-105
-00:09:32,036 --> 00:09:36,700
+117
+00:10:35,636 --> 00:10:40,300
 Buone vendite, e che
 vinca la squadra migliore.

@@ -291,230 +291,289 @@ Quan els patrocinadors vulguin
 els seus, imprimiu-los a part.
 
 60
-00:05:17,200 --> 00:05:23,080
+00:05:17,200 --> 00:05:22,722
+Hi ha dues opcions més que canvien
+com surt el número a la butlleta.
+
+61
+00:05:22,802 --> 00:05:26,036
+La primera és «De quant en quant».
+
+62
+00:05:26,116 --> 00:05:31,243
+Si escriviu 2, els números van
+de dos en dos: 0001, 0003, 0005.
+
+63
+00:05:31,323 --> 00:05:36,845
+Compte: de l'1 al 100 ara surten només
+50 butlletes per equip, fins al 99.
+
+64
+00:05:36,925 --> 00:05:41,815
+La segona és el «Sufix», un text
+que va després de les xifres.
+
+65
+00:05:41,895 --> 00:05:46,234
+Amb un guionet i una N, de Nadal,
+la primera queda A-0001-N.
+
+66
+00:05:46,314 --> 00:05:51,362
+Serveix per no confondre-les amb
+les butlletes de la rifa de Pasqua.
+
+67
+00:05:51,442 --> 00:05:57,122
+Segueix les regles del prefix, sense
+xifres, i és igual a totes les sèries.
+
+68
+00:05:57,202 --> 00:06:03,039
+Un sufix llarg ocupa més:
+comproveu-ho a la previsualització.
+
+69
+00:06:03,119 --> 00:06:10,300
+Al nostre club no li cal cap
+de les dues: tornem a com era.
+
+70
+00:06:10,800 --> 00:06:16,680
 Posem nom als fitxers i
 cliquem «Genera els PDF».
 
-61
-00:05:25,580 --> 00:05:30,187
+71
+00:06:19,180 --> 00:06:23,787
 Surten quatre PDF, un per
 equip, amb la lletra al nom.
 
-62
-00:05:30,267 --> 00:05:35,873
+72
+00:06:23,867 --> 00:06:29,473
 Si una sèrie passa de 300 números,
 es divideix en més d'un fitxer.
 
-63
-00:05:35,953 --> 00:05:40,791
+73
+00:06:29,553 --> 00:06:34,391
 Aquest avís diu que l'últim
 full de cada equip no queda ple.
 
-64
-00:05:40,871 --> 00:05:46,246
+74
+00:06:34,471 --> 00:06:39,846
 No és un error: 94 butlletes no
 omplen fulls de cinc. Sobra un espai.
 
-65
-00:05:46,326 --> 00:05:51,625
+75
+00:06:39,926 --> 00:06:45,225
 Baixem-ho en un ZIP i enviem a
 cada equip només el seu fitxer.
 
-66
-00:05:51,705 --> 00:05:56,466
+76
+00:06:45,305 --> 00:06:50,066
 O ho imprimim al club i
 donem els feixos ja tallats.
 
-67
-00:05:56,546 --> 00:06:01,153
+77
+00:06:50,146 --> 00:06:54,753
 En tots dos casos, apunteu qui
 ha rebut cada feix, i quin dia.
 
-68
-00:06:01,233 --> 00:06:06,378
+78
+00:06:54,833 --> 00:06:59,978
 El «Full de control» segueix el
 mateix ordre: primer A, després B.
 
-69
-00:06:06,458 --> 00:06:11,450
+79
+00:07:00,058 --> 00:07:05,050
 I «Exporta la llista» té una
 columna de sèrie, útil per filtrar.
 
-70
-00:06:11,530 --> 00:06:19,100
+80
+00:07:05,130 --> 00:07:12,700
 Així cada equip entrega diners,
 talons i el seu full.
 
-71
-00:06:19,600 --> 00:06:23,596
+81
+00:07:13,200 --> 00:07:17,196
 L'equip B ho ha venut tot
 en dues setmanes. I ara?
 
-72
-00:06:23,676 --> 00:06:28,607
+82
+00:07:17,276 --> 00:07:22,207
 Torneu al generador amb el mateix
 disseny i demaneu el que falta.
 
-73
-00:06:28,687 --> 00:06:35,401
+83
+00:07:22,287 --> 00:07:29,001
 Del 101 al 150, amb un sol prefix,
 B. Buideu el camp «Omet números».
 
-74
-00:06:35,481 --> 00:06:41,516
+84
+00:07:29,081 --> 00:07:35,116
 No torneu a imprimir de l'1 al 100:
 hi hauria butlletes repetides.
 
-75
-00:06:41,596 --> 00:06:47,376
+85
+00:07:35,196 --> 00:07:40,976
 Dos amos per a un número és el
 pitjor que pot passar en una rifa.
 
-76
-00:06:47,456 --> 00:06:53,830
+86
+00:07:41,056 --> 00:07:47,430
 Si una butlleta es malmet,
 no doneu el número a ningú. Ratlleu-lo.
 
-77
-00:06:53,910 --> 00:07:01,100
+87
+00:07:47,510 --> 00:07:54,700
 Aquesta tirada canvia el total:
 aviseu qui porta el sorteig.
 
-78
-00:07:01,600 --> 00:07:07,348
+88
+00:07:55,200 --> 00:08:00,876
 Tornem a la pregunta inicial:
 quatre butlletes tenen el 27.
 
-79
-00:07:07,428 --> 00:07:12,823
+89
+00:08:00,956 --> 00:08:06,284
 La pàgina «Sorteig» sorteja
 números i no sap res de lletres.
 
-80
-00:07:12,903 --> 00:07:17,415
+90
+00:08:06,364 --> 00:08:10,819
 Si surt el 27, cal saber si
 és l'A, el B, el C o el D.
 
-81
-00:07:17,495 --> 00:07:24,303
+91
+00:08:10,899 --> 00:08:17,622
 Hi ha dues maneres correctes,
 i s'anuncien abans de vendre.
 
-82
-00:07:24,383 --> 00:07:30,661
+92
+00:08:17,702 --> 00:08:23,901
 La primera: un premi per equip
 i un sorteig per a cada sèrie.
 
-83
-00:07:30,741 --> 00:07:36,666
+93
+00:08:23,981 --> 00:08:29,832
 Cada sorteig té el seu codi
 públic, a una hora diferent.
 
-84
-00:07:36,746 --> 00:07:43,201
+94
+00:08:29,912 --> 00:08:36,286
 Amb el mateix codi i números,
 sortiria el mateix a les quatre.
 
-85
-00:07:43,281 --> 00:07:48,411
+95
+00:08:36,366 --> 00:08:41,432
 A cadascun, traieu només les
 butlletes que l'equip no ha venut.
 
-86
-00:07:48,491 --> 00:07:54,504
+96
+00:08:41,512 --> 00:08:47,449
 La segona serveix si hi ha un sol
 premi per a tothom: un quadre.
 
-87
-00:07:54,584 --> 00:08:00,774
+97
+00:08:47,529 --> 00:08:53,642
 A té de l'1 al 100, B del 101 al 200,
 C fins al 300, D fins al 400.
 
-88
-00:08:00,854 --> 00:08:06,426
+98
+00:08:53,722 --> 00:08:59,224
 Les cinquanta que B va demanar
 van al final, del 401 al 450.
 
-89
-00:08:06,506 --> 00:08:12,607
+99
+00:08:59,304 --> 00:09:05,329
 Se sorteja de l'1 al 450 i es llegeix
 el quadre. Si surt 227, és C-0027.
 
-90
-00:08:12,687 --> 00:08:18,877
+100
+00:09:05,409 --> 00:09:11,521
 I si surt 401, guanya B-0101.
 Proveu-ne dos o tres abans.
 
-91
-00:08:18,957 --> 00:08:25,059
+101
+00:09:11,601 --> 00:09:17,626
 A «Omet números», escriviu els
 números del quadre no venuts.
 
-92
-00:08:25,139 --> 00:08:30,975
+102
+00:09:17,706 --> 00:09:23,469
 I els trets al principi:
 el 13 és el 13, 113, 213 i 313.
 
-93
-00:08:31,055 --> 00:08:36,892
+103
+00:09:23,549 --> 00:09:29,313
 Pengeu el quadre al costat de la
 taula abans de demanar el codi.
 
-94
-00:08:36,972 --> 00:08:44,300
+104
+00:09:29,393 --> 00:09:35,069
 Així qualsevol pot refer
 el camí fins al guanyador.
 
-95
-00:08:44,800 --> 00:08:46,572
+105
+00:09:35,149 --> 00:09:41,174
+Si heu imprès de dos en dos,
+escriviu el mateix a «De quant en quant».
+
+106
+00:09:41,254 --> 00:09:47,900
+Així no surt mai un número
+que no sigui a cap butlleta.
+
+107
+00:09:48,400 --> 00:09:50,172
 Posem-ho en ordre.
 
-96
-00:08:46,652 --> 00:08:51,744
+108
+00:09:50,252 --> 00:09:55,344
 Una sola rifa i un premi?
 La numeració seguida és la més senzilla.
 
-97
-00:08:51,824 --> 00:08:55,911
+109
+00:09:55,424 --> 00:09:59,511
 Costa menys d'explicar,
 i menys encara de sortejar.
 
-98
-00:08:55,991 --> 00:09:01,237
+110
+00:09:59,591 --> 00:10:04,837
 Diversos grups amb comptes a part?
 Una lletra i un color per a cadascun.
 
-99
-00:09:01,317 --> 00:09:06,563
+111
+00:10:04,917 --> 00:10:10,163
 Llegiu el resum abans de generar:
 el total es multiplica per les sèries.
 
-100
-00:09:06,643 --> 00:09:11,194
+112
+00:10:10,243 --> 00:10:14,794
 Si traieu números, guardeu la
 llista amb el full de control.
 
-101
-00:09:11,274 --> 00:09:16,133
+113
+00:10:14,874 --> 00:10:19,733
 I trieu com sortejar abans de
 vendre la primera butlleta.
 
-102
-00:09:16,213 --> 00:09:21,613
+114
+00:10:19,813 --> 00:10:25,213
 La guia de numeració és a la descripció,
 amb l'enllaç al generador.
 
-103
-00:09:21,693 --> 00:09:26,862
+115
+00:10:25,293 --> 00:10:30,462
 Per veure el sorteig amb calma,
 hi ha un vídeo sencer al canal.
 
-104
-00:09:26,942 --> 00:09:31,956
+116
+00:10:30,542 --> 00:10:35,556
 I si encara no teniu el disseny,
 això també ho hem tractat.
 
-105
-00:09:32,036 --> 00:09:36,700
+117
+00:10:35,636 --> 00:10:40,300
 Bones vendes, i que
 guanyi el millor equip.

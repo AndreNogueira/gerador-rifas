@@ -2,7 +2,7 @@
 
 This file is generated from `fonte/en.txt`: edit it there and run `scripts/legendas_youtube.py gerar`.
 
-Length: **10:09** (estimated), 1443 words.
+Length: **11:14** (estimated), 1600 words.
 
 ## 0:00 Four teams, four bundles
 
@@ -48,35 +48,45 @@ Length: **10:09** (estimated), 1443 words.
 | 5:00 | The summary has gone down to 376 numbers. That is six fewer for each team. | Point to the summary: 376 numbers, 76 sheets. |
 | 5:06 | On the sheet, 14 comes right after 12. There is no empty space. Skipped numbers apply to every series, not just to one. And they also disappear from the ticket list and the control sheet. Write down which ones you left out. You will need that on the day of the draw. When the sponsors want theirs, you print them separately, later on. *(pause 2 s)* | Show sheet 3 of the rehearsal print: 11, 12, 14, 15, 16. |
 
-## 5:35 Create and hand out
+## 5:35 Count by N, and a suffix
 
 | Time | Voice (read word for word) | Screen (what is seen and clicked) |
 |---|---|---|
-| 5:35 | We name the files and click “Generate PDFs”. *(pause 4 s)* | Type "Basketball" in “File name” and click “Generate PDFs”. |
-| 5:42 | We get four PDFs, one for each team, with the letter in the name. If a series goes over 300 numbers, it is split into more than one file. | Point to the list of the four PDFs. |
-| 5:53 | This warning says that the last sheet of each team is not full. It is not an error: 94 tickets do not fill sheets of five. One space is left over. | Point to the warning with the triangle. |
-| 6:05 | We download everything in one ZIP and send each team only its own file. Or we print it all at the club, and hand out the bundles already cut. Either way, write down who received each bundle, and on what day. | Click “Download”. Open the ZIP. |
-| 6:22 | The “Control sheet” follows the same order: first A, then B. | Click “Control sheet (PDF)” and show the pages for series A and series B. |
-| 6:27 | And in “Export list” there is a column with the series, good for filtering. So at the end, each team hands in three things: money, stubs and its sheet. *(pause 2 s)* | Click “Export list (CSV)” and open the list. Filter by the series column. |
+| 5:35 | There are two more options that change how the number appears on the ticket. The first one is called “Count by”. | Step 3. Clear “Skip numbers”. Show the fields “Count by” and “Suffix”. |
+| 5:44 | If you type 2, the numbers go up in twos: 0001, 0003, 0005. Careful: from 1 to 100 you now get only 50 tickets per team, up to 99. The second is the “Suffix”, a text that comes after the digits. | Type 2 in “Count by”. The summary shows 0001, 0003 and ends at 0099. |
+| 6:00 | With a hyphen and an N, for Noël, the first one becomes A-0001-N. It keeps these tickets apart from the ones for the Easter raffle. It follows the prefix rules, with no digits, and is the same in every series. A long suffix needs more room, so check it in the preview. | Type -N in “Suffix”. The preview shows A-0001-N. |
+| 6:23 | Our club needs neither of the two, so we go back to what we had. *(pause 2 s)* | Type 1 in “Count by” again, clear the suffix and restore 13, 96-100. |
 
-## 6:41 Running out of tickets halfway
+## 6:30 Create and hand out
 
 | Time | Voice (read word for word) | Screen (what is seen and clicked) |
 |---|---|---|
-| 6:41 | Team B sold everything in two weeks. Now what? Go back to the generator with the same design and ask only for what is missing. From 101 to 150, with a single prefix, B. Clear what was in “Skip numbers”. Never print 1 to 100 again: you would have duplicate tickets out there. Two owners for the same number is the worst thing that can happen in a raffle. And if a ticket is damaged, do not reuse its number. Cross it out on the sheet. This extra print changes the total, so tell whoever runs the draw now. *(pause 2 s)* | Empty bundle from team B. In the generator, type 101 in “From”, 150 in “To” and only B- in “Prefix or series”. |
+| 6:30 | We name the files and click “Generate PDFs”. *(pause 4 s)* | Type "Basketball" in “File name” and click “Generate PDFs”. |
+| 6:37 | We get four PDFs, one for each team, with the letter in the name. If a series goes over 300 numbers, it is split into more than one file. | Point to the list of the four PDFs. |
+| 6:48 | This warning says that the last sheet of each team is not full. It is not an error: 94 tickets do not fill sheets of five. One space is left over. | Point to the warning with the triangle. |
+| 7:00 | We download everything in one ZIP and send each team only its own file. Or we print it all at the club, and hand out the bundles already cut. Either way, write down who received each bundle, and on what day. | Click “Download”. Open the ZIP. |
+| 7:17 | The “Control sheet” follows the same order: first A, then B. | Click “Control sheet (PDF)” and show the pages for series A and series B. |
+| 7:22 | And in “Export list” there is a column with the series, good for filtering. So at the end, each team hands in three things: money, stubs and its sheet. *(pause 2 s)* | Click “Export list (CSV)” and open the list. Filter by the series column. |
 
-## 7:24 Drawing when there are series
-
-| Time | Voice (read word for word) | Screen (what is seen and clicked) |
-|---|---|---|
-| 7:24 | Back to the question from the start: there are four tickets with the number 27. The page “Draw” draws numbers, and it knows nothing about letters. If 27 comes out, we still do not know if it is A, B, C or D. There are two sound ways to solve this, and you announce either before selling. | The page “Draw”. Point to the fields “From” and “To”. |
-| 7:48 | The first: one prize per team, and a separate draw for each series. Each draw gets its own public code, taken at a different time. With the same code and the same numbers, all four would give the same result. In each one, leave out only the tickets that team did not sell. | Handwritten sheet: "Team A prize", "Team B prize", … |
-| 8:12 | The second is for a single prize that everyone competes for: a table. A gets numbers 1 to 100, B gets 101 to 200, C up to 300, D up to 400. The fifty that B asked for later go at the end, from 401 to 450. | Sheet with the table: A = 1–100, B = 101–200, C = 201–300, D = 301–400, B (extra) = 401–450. |
-| 8:30 | You draw from 1 to 450 and read the table. If 227 comes out, C-0027 wins. And if 401 comes out, B-0101 wins. Try two or three before the day. In “Skip numbers”, type the table numbers that were not sold. And the ones you left out at the start: 13 becomes 13, 113, 213 and 313. Put the table up next to the desk, before you get the code for the draw. That way, anyone can retrace the steps to the winner. *(pause 2 s)* | Type 1 and 450 on the draw page. Point to the line in the table. |
-
-## 9:07 What to take away
+## 7:36 Running out of tickets halfway
 
 | Time | Voice (read word for word) | Screen (what is seen and clicked) |
 |---|---|---|
-| 9:07 | Let us put it all in order. One raffle and one prize? A single run of numbers is the simplest. It is easier to explain, and easier still to draw. Several groups with separate accounts? One letter and one colour for each. Read the summary before you create the files: the total multiplies by the series. If you leave numbers out, keep the list with the control sheet. And decide how you will draw before you sell the first ticket. | The four bundles again. |
-| 9:40 | The numbering guide is in the description, with the link to the generator. If you want to take the draw slowly, there is a whole video on it on the channel. And if you still have no ticket design, we have covered that too. Good luck with the sales, and may the best team win. *(pause 8 s)* | End screen: the generator page, with room for the two suggested videos. |
+| 7:36 | Team B sold everything in two weeks. Now what? Go back to the generator with the same design and ask only for what is missing. From 101 to 150, with a single prefix, B. Clear what was in “Skip numbers”. Never print 1 to 100 again: you would have duplicate tickets out there. Two owners for the same number is the worst thing that can happen in a raffle. And if a ticket is damaged, do not reuse its number. Cross it out on the sheet. This extra print changes the total, so tell whoever runs the draw now. *(pause 2 s)* | Empty bundle from team B. In the generator, type 101 in “From”, 150 in “To” and only B- in “Prefix or series”. |
+
+## 8:19 Drawing when there are series
+
+| Time | Voice (read word for word) | Screen (what is seen and clicked) |
+|---|---|---|
+| 8:19 | Back to the question from the start: there are four tickets with the number 27. The page “Draw” draws numbers, and it knows nothing about letters. If 27 comes out, we still do not know if it is A, B, C or D. There are two sound ways to solve this, and you announce either before selling. | The page “Draw”. Point to the fields “From” and “To”. |
+| 8:44 | The first: one prize per team, and a separate draw for each series. Each draw gets its own public code, taken at a different time. With the same code and the same numbers, all four would give the same result. In each one, leave out only the tickets that team did not sell. | Handwritten sheet: "Team A prize", "Team B prize", … |
+| 9:07 | The second is for a single prize that everyone competes for: a table. A gets numbers 1 to 100, B gets 101 to 200, C up to 300, D up to 400. The fifty that B asked for later go at the end, from 401 to 450. | Sheet with the table: A = 1–100, B = 101–200, C = 201–300, D = 301–400, B (extra) = 401–450. |
+| 9:25 | You draw from 1 to 450 and read the table. If 227 comes out, C-0027 wins. And if 401 comes out, B-0101 wins. Try two or three before the day. In “Skip numbers”, type the table numbers that were not sold. And the ones you left out at the start: 13 becomes 13, 113, 213 and 313. Put the table up next to the desk, before you get the code for the draw. That way, anyone can retrace the steps to the winner. | Type 1 and 450 on the draw page. Point to the line in the table. |
+| 10:00 | If you printed in twos, type the same in “Count by”. That way, a number that is on no ticket can never come out. *(pause 2 s)* | Point to the field “Count by” on the draw page. |
+
+## 10:12 What to take away
+
+| Time | Voice (read word for word) | Screen (what is seen and clicked) |
+|---|---|---|
+| 10:12 | Let us put it all in order. One raffle and one prize? A single run of numbers is the simplest. It is easier to explain, and easier still to draw. Several groups with separate accounts? One letter and one colour for each. Read the summary before you create the files: the total multiplies by the series. If you leave numbers out, keep the list with the control sheet. And decide how you will draw before you sell the first ticket. | The four bundles again. |
+| 10:44 | The numbering guide is in the description, with the link to the generator. If you want to take the draw slowly, there is a whole video on it on the channel. And if you still have no ticket design, we have covered that too. Good luck with the sales, and may the best team win. *(pause 8 s)* | End screen: the generator page, with room for the two suggested videos. |

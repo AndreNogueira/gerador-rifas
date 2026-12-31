@@ -57,49 +57,61 @@
 057| Y también desaparecen de la lista de boletos y de la hoja de control.
 058| Apunte cuáles quitó. Lo va a necesitar el día del sorteo.
 059| Cuando los patrocinadores quieran los suyos, los imprime aparte.
-060| Damos nombre a los archivos y pulsamos {t:gerar}.
-061| Salen cuatro PDF, uno por equipo, con la letra en el nombre.
-062| Si una serie pasa de 300 números, se divide en más de un archivo.
-063| Este aviso dice que la última hoja de cada equipo no queda llena.
-064| No es un error: 94 boletos no llenan hojas de cinco. Sobra un hueco.
-065| Descargamos todo en un ZIP y enviamos a cada equipo solo su archivo.
-066| O imprimimos todo en el club y entregamos los tacos ya cortados.
-067| En los dos casos, apunte quién recibió cada taco, y qué día.
-068| La {c:web_folha_controlo} sigue el mismo orden: primero la A, luego la B.
-069| Y {c:web_exportar_csv} trae una columna con la serie, útil para filtrar.
-070| Así, al final, cada equipo entrega dinero, talones y su hoja.
-071| El equipo B lo vendió todo en dos semanas. ¿Y ahora?
-072| Vuelva al generador con el mismo diseño y pida solo lo que falta.
-073| Del 101 al 150, con un solo prefijo, B. Borre lo que había en {t:web_saltar}.
-074| Nunca vuelva a imprimir del 1 al 100: habría boletos repetidos en la calle.
-075| Dos dueños para un mismo número es lo peor que le puede pasar a una rifa.
-076| Si un boleto se estropea, no dé su número a otro. Táchelo en la hoja.
-077| Esta tirada cambia el total: avise ya a quien lleva el sorteo.
-078| Volvemos a la pregunta inicial: hay cuatro boletos con el número 27.
-079| La página {t:web_sorteio} sortea números, y no sabe nada de letras.
-080| Si sale el 27, falta saber si es el A, el B, el C o el D.
-081| Hay dos maneras correctas de resolverlo, y ambas se anuncian antes.
-082| La primera: un premio por equipo, y un sorteo aparte para cada serie.
-083| Cada sorteo lleva su código público, obtenido a una hora distinta.
-084| Con el mismo código y números, saldría igual en las cuatro.
-085| En cada uno, quite solo los boletos que ese equipo no vendió.
-086| La segunda sirve cuando hay un solo premio para todos: una tabla.
-087| A tiene del 1 al 100, B del 101 al 200, C hasta 300, D hasta 400.
-088| Los cincuenta que B pidió después van al final, del 401 al 450.
-089| Se sortea del 1 al 450 y se lee la tabla. Si sale 227, gana C-0027.
-090| Y si sale 401, gana B-0101. Pruebe dos o tres antes del día.
-091| En {t:web_saltar}, escriba los números de la tabla que no se vendieron.
-092| Y los que quitó al principio: el 13 es el 13, 113, 213 y 313.
-093| Coloque la tabla junto a la mesa antes de pedir el código del sorteo.
-094| Así, cualquiera puede rehacer el camino hasta el ganador.
-095| Pongamos orden.
-096| ¿Una sola rifa y un solo premio? La numeración seguida es lo más simple.
-097| Cuesta menos explicarla, y menos aún sortear.
-098| ¿Varios grupos con cuentas separadas? Una letra y un color para cada uno.
-099| Lea el resumen antes de generar: el total se multiplica por las series.
-100| Si quita números, guarde la lista junto a la hoja de control.
-101| Y elija cómo sortear antes de vender el primer boleto.
-102| La guía de numeración está en la descripción, con el enlace al generador.
-103| Si quiere ver el sorteo con calma, hay un vídeo entero en el canal.
-104| Y si aún no tiene el diseño del boleto, también lo hemos visto.
-105| Buenas ventas, y que gane el mejor equipo.
+060| Quedan dos opciones que cambian cómo sale el número en el boleto.
+061| La primera se llama {t:web_passo}.
+062| Si escribe 2, los números van de dos en dos: 0001, 0003, 0005.
+063| Ojo: del 1 al 100 ahora salen solo 50 boletos por equipo, hasta el 99.
+064| La segunda es el {t:web_sufixo}, un texto que va después de las cifras.
+065| Con un guion y una N, de Navidad, el primero queda A-0001-N.
+066| Sirve para no confundir estos boletos con los de la rifa de Pascua.
+067| Sigue las reglas del prefijo, sin cifras, y es igual en todas las series.
+068| Un sufijo largo ocupa más, así que revíselo en la vista previa.
+069| Nuestro club no necesita ninguna, así que volvemos a como estaba.
+070| Damos nombre a los archivos y pulsamos {t:gerar}.
+071| Salen cuatro PDF, uno por equipo, con la letra en el nombre.
+072| Si una serie pasa de 300 números, se divide en más de un archivo.
+073| Este aviso dice que la última hoja de cada equipo no queda llena.
+074| No es un error: 94 boletos no llenan hojas de cinco. Sobra un hueco.
+075| Descargamos todo en un ZIP y enviamos a cada equipo solo su archivo.
+076| O imprimimos todo en el club y entregamos los tacos ya cortados.
+077| En los dos casos, apunte quién recibió cada taco, y qué día.
+078| La {c:web_folha_controlo} sigue el mismo orden: primero la A, luego la B.
+079| Y {c:web_exportar_csv} trae una columna con la serie, útil para filtrar.
+080| Así, al final, cada equipo entrega dinero, talones y su hoja.
+081| El equipo B lo vendió todo en dos semanas. ¿Y ahora?
+082| Vuelva al generador con el mismo diseño y pida solo lo que falta.
+083| Del 101 al 150, con un solo prefijo, B. Borre lo que había en {t:web_saltar}.
+084| Nunca vuelva a imprimir del 1 al 100: habría boletos repetidos en la calle.
+085| Dos dueños para un mismo número es lo peor que le puede pasar a una rifa.
+086| Si un boleto se estropea, no dé su número a otro. Táchelo en la hoja.
+087| Esta tirada cambia el total: avise ya a quien lleva el sorteo.
+088| Volvemos a la pregunta inicial: hay cuatro boletos con el número 27.
+089| La página {t:web_sorteio} sortea números, y no sabe nada de letras.
+090| Si sale el 27, falta saber si es el A, el B, el C o el D.
+091| Hay dos maneras correctas de resolverlo, y ambas se anuncian antes.
+092| La primera: un premio por equipo, y un sorteo aparte para cada serie.
+093| Cada sorteo lleva su código público, obtenido a una hora distinta.
+094| Con el mismo código y números, saldría igual en las cuatro.
+095| En cada uno, quite solo los boletos que ese equipo no vendió.
+096| La segunda sirve cuando hay un solo premio para todos: una tabla.
+097| A tiene del 1 al 100, B del 101 al 200, C hasta 300, D hasta 400.
+098| Los cincuenta que B pidió después van al final, del 401 al 450.
+099| Se sortea del 1 al 450 y se lee la tabla. Si sale 227, gana C-0027.
+100| Y si sale 401, gana B-0101. Pruebe dos o tres antes del día.
+101| En {t:web_saltar}, escriba los números de la tabla que no se vendieron.
+102| Y los que quitó al principio: el 13 es el 13, 113, 213 y 313.
+103| Coloque la tabla junto a la mesa antes de pedir el código del sorteo.
+104| Así, cualquiera puede rehacer el camino hasta el ganador.
+105| Si imprimió de dos en dos, escriba lo mismo en {t:web_passo}.
+106| Así nunca sale un número que no esté en ningún boleto.
+107| Pongamos orden.
+108| ¿Una sola rifa y un solo premio? La numeración seguida es lo más simple.
+109| Cuesta menos explicarla, y menos aún sortear.
+110| ¿Varios grupos con cuentas separadas? Una letra y un color para cada uno.
+111| Lea el resumen antes de generar: el total se multiplica por las series.
+112| Si quita números, guarde la lista junto a la hoja de control.
+113| Y elija cómo sortear antes de vender el primer boleto.
+114| La guía de numeración está en la descripción, con el enlace al generador.
+115| Si quiere ver el sorteo con calma, hay un vídeo entero en el canal.
+116| Y si aún no tiene el diseño del boleto, también lo hemos visto.
+117| Buenas ventas, y que gane el mejor equipo.

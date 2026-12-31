@@ -88,6 +88,22 @@ And they also disappear from the ticket list and the control sheet.
 Write down which ones you left out. You will need that on the day of the draw.
 When the sponsors want theirs, you print them separately, later on.
 ~ 2
+# Count by N, and a suffix
+> Step 3. Clear {t:web_saltar}. Show the fields {t:web_passo} and {t:web_sufixo}.
+There are two more options that change how the number appears on the ticket.
+The first one is called {t:web_passo}.
+> Type 2 in {t:web_passo}. The summary shows 0001, 0003 and ends at 0099.
+If you type 2, the numbers go up in twos: 0001, 0003, 0005.
+Careful: from 1 to 100 you now get only 50 tickets per team, up to 99.
+The second is the {t:web_sufixo}, a text that comes after the digits.
+> Type -N in {t:web_sufixo}. The preview shows A-0001-N.
+With a hyphen and an N, for Noël, the first one becomes A-0001-N.
+It keeps these tickets apart from the ones for the Easter raffle.
+It follows the prefix rules, with no digits, and is the same in every series.
+A long suffix needs more room, so check it in the preview.
+> Type 1 in {t:web_passo} again, clear the suffix and restore 13, 96-100.
+Our club needs neither of the two, so we go back to what we had.
+~ 2
 # Create and hand out
 > Type "Basketball" in {t:nome_ficheiros} and click {t:gerar}.
 We name the files and click {t:gerar}.
@@ -140,6 +156,9 @@ In {t:web_saltar}, type the table numbers that were not sold.
 And the ones you left out at the start: 13 becomes 13, 113, 213 and 313.
 Put the table up next to the desk, before you get the code for the draw.
 That way, anyone can retrace the steps to the winner.
+> Point to the field {t:web_passo} on the draw page.
+If you printed in twos, type the same in {t:web_passo}.
+That way, a number that is on no ticket can never come out.
 ~ 2
 # What to take away
 > The four bundles again.
