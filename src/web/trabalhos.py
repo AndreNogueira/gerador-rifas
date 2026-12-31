@@ -208,6 +208,16 @@ def cartela_png(pedido: dict, lingua: str, dpi: int = 110) -> tuple:
         return _erro(e)
 
 
+def crachas_png(pedido: dict, lingua: str, dpi: int = 80) -> tuple:
+    """O PNG da 1.a folha de crachas, certificados ou marcadores (o dicionario de `core.crachas.de_dict`): ("ok", bytes) | erro (lista vazia ou grande
+    demais, nomes compridos ou com letras que o PDF nao tem: so os numeros das linhas)."""
+    try:
+        pdf = core.crachas.criar_pdf(core.crachas.de_dict(pedido), lingua, so_primeira=True)
+        return ("ok", core.png_de_pagina(pdf, dpi))
+    except Exception as e:  # noqa: BLE001
+        return _erro(e)
+
+
 def vale_png(vale: dict, lingua: str, dpi: int = 110) -> tuple:
     """O PNG de um vale de fichas (o dicionario de `core.vales.de_dict`): ("ok", bytes) | erro (letras que a Vera nao tem, quantidade fora dos limites, algarismos que o motor confundiria)."""
     try:

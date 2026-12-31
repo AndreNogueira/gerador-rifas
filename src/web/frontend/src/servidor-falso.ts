@@ -267,6 +267,27 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_calendario_manha: "Manhã",
     web_calendario_tarde: "Tarde",
     web_calendario_nao_conta: "Não conta (feriado/interrupção)",
+    web_crachas_titulo: "Crachás e certificados",
+    web_crachas_h1: "Crachás, certificados e marcadores de mesa",
+    web_crachas_intro:
+      "Cole a lista de nomes, escolha o desenho e descarregue um só PDF em A4, pronto a imprimir.",
+    web_crachas_privacidade: "Os nomes são enviados ao servidor só para fazer o PDF e não são guardados.",
+    web_crachas_nomes: "Nomes, um por linha",
+    web_crachas_total: "Nomes: {n} · Páginas: {paginas}",
+    web_crachas_desenho: "Desenho",
+    web_crachas_cracha: "Crachás",
+    web_crachas_certificado: "Certificados",
+    web_crachas_mesa: "Marcadores de mesa",
+    web_crachas_evento: "Nome da festa (opcional)",
+    web_crachas_linha: "Linha por baixo do nome (opcional)",
+    web_crachas_frase: "Frase do certificado",
+    web_crachas_doc_certificado: "Certificado",
+    web_crachas_frase_padrao: "Pela participação e pelo empenho.",
+    web_crachas_assinatura: "Assinatura",
+    web_crachas_dica_cracha: "10 crachás de 90 × 55 mm por folha. Imprima a 100 % e corte pelas marcas.",
+    web_crachas_dica_mesa: "6 marcadores por folha. Corte pelas marcas e dobre ao meio.",
+    web_crachas_dica_certificado: "Um certificado por folha A4 deitada, com espaço em branco para assinar.",
+    web_crachas_previa: "Pré-visualização da 1.ª folha",
     err_cartela_texto:
       "«{car}» não é um texto válido para a cartela (comprido demais ou com uma letra que não sabemos escrever).",
     web_cartela_titulo: "Cartela de 100 números",
@@ -762,6 +783,8 @@ export class ServidorFalso {
   cartazErro = "";
   /** Se preenchido, a cartela responde 422 com este texto. */
   cartelaErro = "";
+  /** Se preenchido, os crachás respondem 422 com este texto. */
+  crachasErro = "";
   /** Se preenchido, a pré-visualização responde 422 com este texto. */
   previaErro = "";
   /** A pré-visualização é recusada por o servidor estar ocupado (503): passa sozinho. */
@@ -929,6 +952,10 @@ export class ServidorFalso {
     if (url === "/api/calendario/previa.png" || url === "/api/calendario/pdf") {
       if (this.calendarioErro) return this.responder({ detail: this.calendarioErro, tipo: "aviso" }, 422);
       return Promise.resolve(new Response(new Blob([url.endsWith("pdf") ? "%PDF" : "png"]), { status: 200 }));
+    }
+    if (url === "/api/crachas/previa.png" || url === "/api/crachas/pdf") {
+      if (this.crachasErro) return this.responder({ detail: this.crachasErro, tipo: "aviso" }, 422);
+      return Promise.resolve(new Response(new Blob(["%PDF-"]), { status: 200 }));
     }
     if (url === "/api/cartela/previa.png" || url === "/api/cartela/pdf") {
       if (this.cartelaErro) return this.responder({ detail: this.cartelaErro, tipo: "aviso" }, 422);

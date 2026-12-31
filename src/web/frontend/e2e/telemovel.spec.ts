@@ -15,6 +15,7 @@ const ROTAS = [
   "/calendario-de-atividades",
   "/cartaz",
   "/cartela-de-rifa",
+  "/crachas-e-certificados",
   "/como-fazer",
   "/glossario-de-rifas",
   "/perguntas-frequentes",
