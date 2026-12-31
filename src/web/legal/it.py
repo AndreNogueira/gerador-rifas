@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Al momento non c'è un contatto pubblico.",
     "contacto_pagina_com": "Per dubbi, errori o suggerimenti scriva a {email}. Rappresenta un'associazione, un comune o una tipografia? Scriva anche a noi.",
     "contacto_pagina_sem": "Al momento non c'è un contatto pubblico. Può lasciare un commento sul sito; i commenti sono pubblici, quindi non vi scriva i suoi recapiti.",
-    "atualizado": "25 dicembre 2026",
+    "atualizado": "31 dicembre 2026",
 }
 
 AVISO = ("Versione provvisoria, da rivedere con supporto legale. Se qualcosa qui differisce da ciò che fa il servizio, ci chieda di correggerlo. "
@@ -50,7 +50,8 @@ TEXTOS = {
                             "Per sapere come viene usato il servizio registriamo conteggi: quante visite, generazioni e download, la lingua e il tema scelti e il tipo di schermo. "
                             "Registriamo anche il paese della visita (solo il codice, per esempio «PT»), che la rete dell'hosting ricava dall'indirizzo IP; l'IP in sé non lo conserviamo. Non registriamo mai indirizzi IP, nomi di file, contenuto dei file né l'identificazione completa del browser.",
                             "L'indirizzo IP è usato solo in memoria, per istanti, per limitare il numero di richieste al minuto, e non viene conservato da noi. Il fornitore di hosting "
-                            "(Render, a Francoforte, nell'Unione europea) può registrare indirizzi IP nei suoi registri tecnici."]},
+                            "(Render, a Francoforte, nell'Unione europea) può registrare indirizzi IP nei suoi registri tecnici.",
+                            "Per badge, attestati e segnaposto, l'elenco dei nomi e i testi vengono inviati al server solo per creare il PDF e non vengono conservati. Nei conteggi entrano solo il modello scelto e quanti nomi erano, per fasce."]},
             {"titulo": "Nel suo browser",
              "paragrafos": ["Conserviamo nel suo browser (archiviazione locale) le sue preferenze: la lingua, il tema visivo, la modalità chiara o scura e gli ultimi valori del modulo. "
                             "Per non ripetere il lavoro da un anno all'altro, anche il file delle cifre può restare nel suo browser (mai sul nostro server); «Cancella tutto» lo elimina. "

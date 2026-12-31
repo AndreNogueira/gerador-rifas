@@ -54,6 +54,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Phiếu giao tập vé:** nhập số vé mỗi tập rồi tải PDF, mỗi tập một dòng, có chỗ ghi người bán, ngày, đã bán, trả lại và chữ ký.
 - **Chỉ bốc thăm trong các vé đã bán:** trong trang [bốc thăm](/sorteio), mở danh sách vé hoặc dán các số và chỉ những số đó tham gia. Tên không rời khỏi thiết bị của bạn, và người nhận liên kết xác nhận được danh sách nào đã dùng.
 - **Bốc thăm toàn màn hình:** để chiếu trong buổi lễ. Ở trang [bốc thăm](/sorteio) có tên, đếm ngược ngắn và số trúng bằng chữ thật lớn, mỗi lần một giải.
+- **[Thẻ tên, giấy khen và bảng tên để bàn](/crachas-e-certificados):** dán danh sách tên và tải một tệp PDF A4; tên dài tự thu nhỏ và danh sách không được lưu.
 
 ### Đã cải thiện
 - **Hướng dẫn và Trợ giúp hợp nhất** thành một mục.

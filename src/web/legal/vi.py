@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Hiện chưa có thông tin liên hệ công khai.",
     "contacto_pagina_com": "Nếu có câu hỏi, lỗi hoặc góp ý, hãy viết đến {email}. Bạn đại diện cho một hội, chính quyền địa phương hay nhà in? Hãy viết cho chúng tôi.",
     "contacto_pagina_sem": "Hiện chưa có thông tin liên hệ công khai. Bạn có thể để lại bình luận trên trang; bình luận là công khai, nên đừng ghi thông tin liên hệ vào đó.",
-    "atualizado": "25 tháng 12 năm 2026",
+    "atualizado": "31 tháng 12 năm 2026",
 }
 
 AVISO = ("Phiên bản tạm thời, cần được xem xét lại với sự hỗ trợ pháp lý. Nếu có điều gì ở đây khác với những gì dịch vụ làm, xin hãy báo để chúng tôi sửa. "
@@ -52,7 +52,8 @@ TEXTOS = {
                             "Để biết dịch vụ được sử dụng như thế nào, chúng tôi ghi lại các số đếm: bao nhiêu lượt truy cập, lượt tạo và lượt tải về, ngôn ngữ và giao diện được chọn, và loại màn hình. "
                             "Chúng tôi cũng ghi lại quốc gia của lượt truy cập (chỉ mã, ví dụ «PT»), do mạng của nhà cung cấp lưu trữ suy ra từ địa chỉ IP; chúng tôi không lưu chính địa chỉ IP. Chúng tôi không bao giờ ghi lại địa chỉ IP, tên tệp, nội dung tệp hay nhận dạng đầy đủ của trình duyệt.",
                             "Địa chỉ IP chỉ được dùng trong bộ nhớ, trong chốc lát, để giới hạn số yêu cầu mỗi phút, và chúng tôi không lưu nó. Nhà cung cấp dịch vụ lưu trữ "
-                            "(Render, tại Frankfurt, Liên minh châu Âu) có thể ghi lại địa chỉ IP trong nhật ký kỹ thuật của họ."]},
+                            "(Render, tại Frankfurt, Liên minh châu Âu) có thể ghi lại địa chỉ IP trong nhật ký kỹ thuật của họ.",
+                            "Với thẻ tên, giấy khen và bảng tên để bàn, danh sách tên và các dòng chữ chỉ được gửi đến máy chủ để tạo PDF và không được lưu lại. Số liệu chỉ ghi mẫu đã chọn và số tên theo khoảng."]},
             {"titulo": "Trong trình duyệt của bạn",
              "paragrafos": ["Chúng tôi lưu tùy chọn của bạn trong trình duyệt (bộ nhớ cục bộ): ngôn ngữ, giao diện, chế độ sáng hoặc tối và các giá trị biểu mẫu gần nhất. Để bạn không phải "
                             "làm lại từ năm này sang năm khác, tệp chữ số cũng có thể được giữ trong trình duyệt của bạn (không bao giờ trên máy chủ của chúng tôi); “Xóa tất cả” sẽ xóa nó. "

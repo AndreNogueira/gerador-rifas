@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Derzeit gibt es keinen öffentlichen Kontakt.",
     "contacto_pagina_com": "Bei Fragen, Fehlern oder Vorschlägen schreiben Sie an {email}. Vertreten Sie einen Verein, eine Gemeinde oder eine Druckerei? Schreiben Sie uns ebenfalls.",
     "contacto_pagina_sem": "Derzeit gibt es keinen öffentlichen Kontakt. Sie können auf der Website einen Kommentar hinterlassen; Kommentare sind öffentlich, schreiben Sie dort also keine Kontaktdaten hinein.",
-    "atualizado": "25. Dezember 2026",
+    "atualizado": "31. Dezember 2026",
 }
 
 AVISO = ("Vorläufige Fassung, noch mit juristischer Unterstützung zu prüfen. Weicht etwas hier von dem ab, was der Dienst tut, bitten Sie uns, es zu berichtigen. "
@@ -50,7 +50,8 @@ TEXTOS = {
                             "Um zu wissen, wie der Dienst genutzt wird, zählen wir: wie viele Besuche, Erzeugungen und Downloads, die gewählte Sprache und das Design sowie den Bildschirmtyp. "
                             "Wir erfassen außerdem das Land des Besuchs (nur den Code, z. B. „PT“), das das Hosting-Netzwerk aus der IP-Adresse ableitet; die IP selbst speichern wir nicht. Wir erfassen nie IP-Adressen, Dateinamen, Dateiinhalte oder die vollständige Browserkennung.",
                             "Die IP-Adresse wird nur kurz im Arbeitsspeicher verwendet, um die Zahl der Aufträge pro Minute zu begrenzen, und von uns nicht gespeichert. Der Hosting-Anbieter "
-                            "(Render, in Frankfurt, Europäische Union) kann IP-Adressen in seinen technischen Protokollen erfassen."]},
+                            "(Render, in Frankfurt, Europäische Union) kann IP-Adressen in seinen technischen Protokollen erfassen.",
+                            "Bei Namensschildern, Urkunden und Tischkärtchen werden die Namensliste und die Texte nur zum Erstellen der PDF an den Server gesendet und nicht gespeichert. Gezählt werden nur die gewählte Vorlage und ungefähr die Anzahl der Namen (in Stufen)."]},
             {"titulo": "In Ihrem Browser",
              "paragrafos": ["Wir speichern in Ihrem Browser (lokaler Speicher) Ihre Einstellungen: Sprache, Design, hellen oder dunklen Modus und die letzten Formularwerte. "
                             "Damit Sie die Arbeit von Jahr zu Jahr nicht wiederholen, kann auch die Ziffern-Datei in Ihrem Browser bleiben (nie auf unserem Server); „Alles löschen“ entfernt sie. "

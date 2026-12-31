@@ -54,6 +54,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Book handout sheet:** enter how many tickets each book holds and download a PDF with one row per book, with room for the seller, date, sold, returned and initials.
 - **Draw only the tickets sold:** in the [draw](/sorteio), open the ticket list or paste the numbers and only those are included. Names never leave your device, and whoever gets the link can confirm which list was used.
 - **Full-screen draw:** to project at the party. In the [draw](/sorteio), the title, a short countdown and the winning number in huge type, one prize at a time.
+- **[Name badges, certificates and place cards](/crachas-e-certificados):** paste a list of names and download a single A4 PDF; long names shrink and the list is not stored.
 
 ### Improved
 - **Tutorial and Help unified** into one section.

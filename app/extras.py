@@ -20,7 +20,7 @@ from PIL import Image
 
 import ambiente          # noqa: F401  (poe ..\src no sys.path)
 import core
-from core import calendario_atividades, cartaz, cartela, editor, editor_modelo, etiquetas, galeria, guardados, guardados_armazem as armazem, i18n, marca, moeda, precario, precario_catalogo, sorteio, sorteio_lista, vales
+from core import calendario_atividades, cartaz, cartela, crachas, editor, editor_modelo, etiquetas, galeria, guardados, guardados_armazem as armazem, i18n, marca, moeda, precario, precario_catalogo, sorteio, sorteio_lista, vales
 from core.i18n import t
 from core.tema import hex_para_rgb
 from tema import C, FONTE
@@ -2521,6 +2521,130 @@ class Cartela(Janela):
         j.v_de.set(str(de))
         j.v_ate.set(str(ate))
         j.v_saltar.set("")                               # os números a saltar são os da rifa que está na janela principal
+
+    def destroy(self) -> None:
+        if self._espera:
+            self.after_cancel(self._espera)
+            self._espera = None
+        self.token += 1
+        super().destroy()
+
+
+# ------------------------------------------------------------------ crachás, certificados e marcadores (issue #514)
+class Crachas(Janela):
+    """A mesma página do site (`core.crachas`): cola-se a lista, escolhe-se o desenho e guarda-se um só PDF. A lista não se guarda em lado nenhum
+    (só o PDF que a pessoa escolher), por isso a janela pergunta antes de se fechar com o que ainda não foi guardado."""
+
+    EDICAO = True
+    CAMPOS = (("evento", "web_crachas_evento"), ("texto", "web_crachas_linha"), ("frase", "web_crachas_frase"), ("data", "web_calendario_data"))
+
+    def __init__(self, app):
+        super().__init__(app, t("web_crachas_titulo"), 980, 760)
+        self.lingua = i18n.atual()
+        self.token = 0
+        self._espera = None
+        self._foto = None
+        self.v_tipo = tk.StringVar(value="cracha")
+        self.campos = {k: tk.StringVar() for k, _ in self.CAMPOS}
+        self.grid_columnconfigure(1, weight=1)
+        self.grid_rowconfigure(0, weight=1)
+        esq = ctk.CTkScrollableFrame(self, fg_color="transparent", width=360)
+        esq.grid(row=0, column=0, sticky="ns", padx=(14, 0), pady=12)
+        self.etiqueta(esq, t("web_crachas_intro"), wraplength=340).pack(fill="x", pady=(0, 6))
+        for tipo in crachas.TIPOS:
+            ctk.CTkRadioButton(esq, text=t(f"web_crachas_{tipo}"), variable=self.v_tipo, value=tipo, text_color=C["texto"], fg_color=C["acento"],
+                               hover_color=C["acento_h"], border_color=C["borda"], font=ctk.CTkFont(FONTE, 13)).pack(anchor="w", pady=2)
+        self.etiqueta(esq, t("web_crachas_nomes")).pack(fill="x", pady=(6, 0))
+        self.nomes = ctk.CTkTextbox(esq, height=180, corner_radius=8, fg_color=C["campo"], text_color=C["texto"], border_width=1,
+                                    border_color=C["borda"])
+        self.nomes.pack(fill="x")
+        for k, rotulo in self.CAMPOS:
+            self.etiqueta(esq, t(rotulo)).pack(fill="x", pady=(6, 0))
+            app._entrada(esq, self.campos[k]).pack(fill="x")
+        self.b_pdf = app._botao(esq, t("win_precario_pdf"), self._guardar_pdf, True, icone="gerar", height=40)
+        self.b_pdf.pack(fill="x", pady=(10, 4))
+        self.l_erro = self.etiqueta(esq, "", wraplength=340)
+        self.l_erro.configure(text_color=C["erro"])
+        self.l_erro.pack(fill="x", pady=(6, 0))
+        self.previa = ctk.CTkLabel(self, text="…", fg_color=C["visor"], corner_radius=12, text_color=C["suave"])
+        self.previa.grid(row=0, column=1, sticky="nsew", padx=14, pady=12)
+        for v in (*self.campos.values(), self.v_tipo):
+            v.trace_add("write", lambda *_: self._mudou())
+        self.nomes.bind("<<Modified>>", self._lista_mudou)
+        self.marcar_guardada()
+        self._mudou(0)
+
+    def estado(self):
+        return self.lista()
+
+    def lista(self) -> "crachas.Lista":
+        """O `core.crachas.Lista` do que está na janela (o mesmo dicionário do site)."""
+        return crachas.de_dict({**{k: v.get() for k, v in self.campos.items()}, "tipo": self.v_tipo.get(), "nomes": self.nomes.get("1.0", "end-1c")})
+
+    def _lista_mudou(self, _evento=None) -> None:
+        if self.nomes.edit_modified():
+            self.nomes.edit_modified(False)
+            self._mudou()
+
+    def _mudou(self, atraso: int = 500) -> None:
+        if self._espera:
+            self.after_cancel(self._espera)
+        self._espera = self.after(atraso, self._desenhar)
+
+    def _desenhar(self) -> None:
+        self._espera = None
+        self.token += 1
+        token, lingua, x = self.token, self.lingua, self.lista()
+        if not crachas.ler_nomes(x.nomes):               # sem nomes ainda não há o que mostrar nem que avisar
+            self.l_erro.configure(text="")
+            self._foto = None
+            self.previa.configure(image=None, text="…")
+            return
+        gc.collect()                                     # ver App._analisar: o lixo do Tk apanha-se no fio principal
+
+        def trabalho() -> None:
+            if token != self.token:
+                return
+            try:
+                self.app.fila.put(("crachas", token, core.png_de_pagina(crachas.criar_pdf(x, lingua, so_primeira=True), 80), None))
+            except Exception as e:                       # noqa: BLE001 - nomes compridos ou com letras que faltam (só os números das linhas)
+                self.app.fila.put(("crachas", token, None, e))
+        self.app.pool.submit(trabalho)
+
+    def resultado(self, token: int, png: bytes | None, erro: Exception | None) -> None:
+        if token != self.token or not self.winfo_exists():
+            return
+        self.l_erro.configure(text="" if erro is None else (str(erro) if isinstance(erro, core.ErroRifas) else t("erro_inesperado", erro=erro)))
+        if png is None:
+            return
+        import io
+        im = Image.open(io.BytesIO(png))
+        self.update_idletasks()
+        im.thumbnail((max(self.previa.winfo_width() - 20, 200), max(self.previa.winfo_height() - 20, 200)), Image.LANCZOS)
+        self._foto = ctk.CTkImage(light_image=im, dark_image=im, size=im.size)
+        self.previa.configure(image=self._foto, text="")
+
+    def _guardar_pdf(self, destino: str | None = None) -> Path | None:
+        try:
+            x = self.lista()
+            pdf = crachas.criar_pdf(x, self.lingua)
+        except core.ErroRifas as e:
+            self.l_erro.configure(text=str(e))
+            return None
+        nome = {"cracha": "crachas.pdf", "certificado": "certificados.pdf", "mesa": "marcadores.pdf"}[x.tipo]
+        destino = destino or filedialog.asksaveasfilename(parent=self, title=t("web_crachas_titulo"), initialdir=self.app._dir_de(self.app.v_saida),
+                                                          initialfile=nome, defaultextension=".pdf",
+                                                          filetypes=[("PDF", "*.pdf"), (t("dlg_tipo_todos"), "*.*")])
+        if not destino:
+            return None
+        try:
+            Path(destino).write_bytes(pdf)
+        except OSError as e:
+            messagebox.showerror(t("app_nome"), t("erro_inesperado", erro=e))
+            return None
+        self.l_erro.configure(text="")
+        self.marcar_guardada()
+        return Path(destino)
 
     def destroy(self) -> None:
         if self._espera:

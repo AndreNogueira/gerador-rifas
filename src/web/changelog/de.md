@@ -54,6 +54,7 @@
 - **Ausgabeliste für die Losblöcke:** Geben Sie an, wie viele Lose ein Block hat, und laden Sie ein PDF mit einer Zeile pro Block und Platz für Verkäufer, Datum, verkauft, zurück und Kürzel herunter.
 - **Nur unter den verkauften Losen ziehen:** Öffnen Sie in der [Ziehung](/sorteio) die Losliste oder fügen Sie die Nummern ein, und nur diese nehmen teil. Die Namen verlassen Ihr Gerät nicht, und wer den Link bekommt, kann prüfen, welche Liste verwendet wurde.
 - **Ziehung im Vollbild:** zum Projizieren auf dem Fest. Bei der [Ziehung](/sorteio) erscheinen Titel, kurzer Countdown und die Gewinnernummer riesig, ein Preis nach dem anderen.
+- **[Namensschilder, Urkunden und Tischkärtchen](/crachas-e-certificados):** Namensliste einfügen und eine einzige A4-PDF laden; lange Namen werden kleiner und die Liste wird nicht gespeichert.
 
 ### Verbessert
 - **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.

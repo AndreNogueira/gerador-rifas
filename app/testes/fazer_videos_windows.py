@@ -439,6 +439,22 @@ def cena_cartela(a, g, T):
     j.destroy()
 
 
+def cena_crachas(a, g, T):
+    """#514. Falta gravar em Windows com ecrã: só entra em CENAS com o vídeo e com "windows" em `core/tutorial.py`, como a da cartela."""
+    g.segundos(1.8, T("Crachás, certificados e marcadores", "Badges, certificates and place cards"))
+    g.segundos(1.2, T("Menu «Extras» → «Crachás e certificados…»", "Menu “Extras” → “Name badges and certificates…”"))
+    j = abrir(a, "crachas", extras.Crachas, "+120+40")
+    j.nomes.insert("1.0", "Ana Sá\nRui Gomes\nBeatriz Lima")
+    j.campos["evento"].set(T("Festa da Escola", "School party"))
+    esperar(a, lambda: j._foto is not None)
+    g.segundos(3.0, T("Dez crachás por folha, com marcas de corte", "Ten badges per sheet, with cut marks"))
+    j.v_tipo.set("mesa")
+    g.segundos(2.4, T("Marcadores de mesa, para dobrar", "Folding table place cards"))
+    j.v_tipo.set("certificado")
+    g.segundos(2.8, T("Certificados com data e assinatura", "Certificates with date and signature"))
+    j.destroy()
+
+
 def cena_entrega(a, g, T):
     """#499. Falta gravar em Windows com ecrã: só entra em CENAS com o vídeo e com "windows" em `core/tutorial.py`, como a da cartela."""
     g.segundos(1.8, T("Folha de entrega aos vendedores", "Handout sheet for sellers"))

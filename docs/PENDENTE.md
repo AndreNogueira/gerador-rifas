@@ -240,3 +240,28 @@ Entra na lista `CENAS`, depois da do sorteio, no mesmo commit que os vídeos `we
     },
   },
 ```
+
+## Cena do vídeo dos crachás e certificados (#514), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, depois da da cartela, no mesmo commit que os vídeos `web_crachas_pt.mp4`/`web_crachas_en.mp4` e que a
+`Funcionalidade("crachas", …)`, pela mesma razão que a da cartela. Os nomes do vídeo são inventados.
+
+```ts
+  {
+    id: "crachas",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/crachas-e-certificados" : `/${lg}/crachas-e-certificados`);
+      await legenda(page, T("Crachás, certificados e marcadores", "Badges, certificates and place cards"), 2000);
+      await page.getByTestId("crachas-nomes").fill("Ana Sá\nRui Gomes\nBeatriz Lima");
+      await escrever(page, page.getByTestId("crachas-evento"), T("Festa da Escola", "School party"));
+      await ir(page, page.getByTestId("crachas-previa"));
+      await legenda(page, T("Dez crachás por folha, com marcas de corte", "Ten badges per sheet, with cut marks"), 2400);
+      await clicar(page, page.getByTestId("crachas-tipo-mesa"));
+      await legenda(page, T("Marcadores de mesa, para dobrar", "Folding table place cards"), 2400);
+      await clicar(page, page.getByTestId("crachas-tipo-certificado"));
+      await legenda(page, T("Certificados com data e assinatura", "Certificates with date and signature"), 2400);
+      await ir(page, page.getByTestId("crachas-pdf"));
+      await legenda(page, T("Um só PDF; a lista não é guardada", "A single PDF; the list is not stored"), 2400);
+    },
+  },
+```

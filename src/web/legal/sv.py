@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "För tillfället finns ingen offentlig kontakt.",
     "contacto_pagina_com": "För frågor, fel eller förslag, skriv till {email}. Företräder du en förening, en kommun eller ett tryckeri? Skriv till oss du också.",
     "contacto_pagina_sem": "För tillfället finns ingen offentlig kontakt. Du kan lämna en kommentar på webbplatsen; kommentarer är offentliga, så skriv inga kontaktuppgifter där.",
-    "atualizado": "25 december 2026",
+    "atualizado": "31 december 2026",
 }
 
 AVISO = ("Preliminär version, ska granskas med juridiskt stöd. Om något här skiljer sig från vad tjänsten gör, be oss rätta det. "
@@ -50,7 +50,8 @@ TEXTOS = {
                             "För att veta hur tjänsten används registrerar vi räkningar: hur många besök, skapanden och nedladdningar, valt språk och tema samt skärmtyp. "
                             "Vi registrerar också besökets land (bara koden, till exempel «PT»), som värdnätverket härleder från IP-adressen; själva IP-adressen sparar vi inte. Vi registrerar aldrig IP-adresser, filnamn, filernas innehåll eller webbläsarens fullständiga identifiering.",
                             "IP-adressen används bara i minnet, ett ögonblick, för att begränsa antalet beställningar per minut, och sparas inte av oss. Värdleverantören "
-                            "(Render, i Frankfurt, Europeiska unionen) kan registrera IP-adresser i sina tekniska loggar."]},
+                            "(Render, i Frankfurt, Europeiska unionen) kan registrera IP-adresser i sina tekniska loggar.",
+                            "För namnbrickor, diplom och bordskort skickas namnlistan och texterna till servern bara för att göra pdf-filen och sparas inte. I statistiken ingår bara vald mall och ungefär hur många namn det var (i intervall)."]},
             {"titulo": "I din webbläsare",
              "paragrafos": ["Vi sparar dina inställningar i din webbläsare (lokal lagring): språk, tema, ljust eller mörkt läge och formulärets senaste värden. "
                             "För att du inte ska upprepa arbetet från år till år kan även siffrofilen finnas kvar i din webbläsare (aldrig på vår server); ”Rensa allt” tar bort den. "

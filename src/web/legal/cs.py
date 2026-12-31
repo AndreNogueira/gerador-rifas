@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Zatím není k dispozici veřejný kontakt.",
     "contacto_pagina_com": "S dotazy, chybami nebo návrhy pište na {email}. Zastupujete spolek, obecní úřad nebo tiskárnu? Napište nám také.",
     "contacto_pagina_sem": "Zatím není k dispozici veřejný kontakt. Na webu můžete zanechat komentář; komentáře jsou veřejné, takže do nich nepište kontaktní údaje.",
-    "atualizado": "25. prosince 2026",
+    "atualizado": "31. prosince 2026",
 }
 
 AVISO = ("Předběžná verze, kterou je třeba zkontrolovat s právní pomocí. Pokud se zde něco liší od toho, co služba dělá, požádejte nás o opravu. "
@@ -50,7 +50,8 @@ TEXTOS = {
                             "Abychom věděli, jak se služba používá, zaznamenáváme počty: kolik návštěv, generování a stažení, zvolený jazyk a motiv a typ obrazovky. "
                             "Zaznamenáváme také zemi návštěvy (jen kód, například «PT»), kterou síť hostingu odvodí z IP adresy; samotnou IP adresu neukládáme. Nikdy nezaznamenáváme IP adresy, názvy souborů, obsah souborů ani úplnou identifikaci prohlížeče.",
                             "IP adresa se používá jen v paměti, na okamžik, k omezení počtu zakázek za minutu a my ji neukládáme. Poskytovatel hostingu "
-                            "(Render, ve Frankfurtu, v Evropské unii) může IP adresy zaznamenávat ve svých technických protokolech."]},
+                            "(Render, ve Frankfurtu, v Evropské unii) může IP adresy zaznamenávat ve svých technických protokolech.",
+                            "U jmenovek, diplomů a cedulek se seznam jmen a texty posílají na server jen kvůli vytvoření PDF a neukládají se. Do statistik se zapisuje jen zvolený vzor a přibližný počet jmen (v rozmezích)."]},
             {"titulo": "Ve vašem prohlížeči",
              "paragrafos": ["Ve vašem prohlížeči (místní úložiště) ukládáme vaše předvolby: jazyk, motiv, světlý nebo tmavý režim a poslední hodnoty formuláře. "
                             "Abyste nemuseli práci opakovat z roku na rok, může ve vašem prohlížeči zůstat i soubor s číslicemi (nikdy na našem serveru); „Vymazat vše“ ho smaže. "
