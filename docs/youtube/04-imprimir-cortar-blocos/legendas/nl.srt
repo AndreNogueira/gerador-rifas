@@ -1,0 +1,571 @@
+1
+00:00:00,000 --> 00:00:04,531
+Deze stapel loten knipte ik in
+één keer, om tijd te winnen.
+
+2
+00:00:04,611 --> 00:00:10,113
+En nu komt na nummer 1
+nummer 9, en na 9 komt 17.
+
+3
+00:00:10,193 --> 00:00:14,644
+Niemand nummerde verkeerd.
+Het lag aan de manier van knippen.
+
+4
+00:00:14,724 --> 00:00:19,902
+In deze video ga je van PDF naar
+boekjes klaar voor de verkoop.
+
+5
+00:00:19,982 --> 00:00:25,727
+Zonder verwisselde nummers,
+gekrompen loten of verspild papier.
+
+6
+00:00:25,807 --> 00:00:31,713
+En als je wilt: hoe je alles met een
+heldere bestelling naar de drukker brengt.
+
+7
+00:00:31,793 --> 00:00:37,457
+Ons voorbeeld is verzonnen:
+een fanfare heeft een tuba nodig.
+
+8
+00:00:37,537 --> 00:00:44,620
+Ze verkopen 800 loten, en elk van de
+20 muzikanten neemt een boekje van 40.
+
+9
+00:00:44,700 --> 00:00:50,348
+De eerste beslissing valt vóór het
+printen: hoeveel loten per vel.
+
+10
+00:00:50,428 --> 00:00:54,977
+Bij de kant-en-klare ontwerpen van de
+Loterijgenerator zijn er drie formaten.
+
+11
+00:00:55,057 --> 00:00:58,978
+Met 5 per vel kosten 800 loten 160 vellen.
+
+12
+00:00:59,058 --> 00:01:01,960
+Met 8 zijn het 100 vellen.
+Met 10 zijn het er 80.
+
+13
+00:01:02,040 --> 00:01:06,118
+Kleiner spaart papier,
+maar ook de letters krimpen.
+
+14
+00:01:06,198 --> 00:01:11,767
+De fanfare heeft prijzen met
+lange namen, dus de middenweg: 8.
+
+15
+00:01:11,847 --> 00:01:16,768
+We gebruiken het ontwerp en
+vragen de nummers 1 tot 800.
+
+16
+00:01:16,848 --> 00:01:20,691
+Meteen komt er een waarschuwing
+die je moet begrijpen.
+
+17
+00:01:20,771 --> 00:01:26,184
+De generator verdeelt het werk
+in bestanden van 300 nummers.
+
+18
+00:01:26,264 --> 00:01:30,577
+Maar 300 komt niet mooi
+uit met vellen van 8 loten.
+
+19
+00:01:30,657 --> 00:01:34,422
+We typen hier 200, en de
+waarschuwing verdwijnt.
+
+20
+00:01:34,502 --> 00:01:40,149
+Dat geeft 4 bestanden van 25
+volle vellen. Zo zie je waarom.
+
+21
+00:01:40,229 --> 00:01:45,720
+En kijk: 25 vellen van 8 zijn 200
+loten, dus vijf boekjes van 40.
+
+22
+00:01:45,800 --> 00:01:52,320
+Elk bestand geeft precies vijf
+boekjes, zonder losse loten.
+
+23
+00:01:52,400 --> 00:01:57,783
+Nu het vel. Hier kies je papier,
+marge en loten per vel.
+
+24
+00:01:57,863 --> 00:02:03,406
+De marge is de witte rand
+die veel printers niet halen.
+
+25
+00:02:03,486 --> 00:02:07,182
+Ze staat op 5 millimeter. En eentje meer?
+
+26
+00:02:07,262 --> 00:02:12,323
+Kijk bij 6: in plaats
+van 8 passen er maar 5.
+
+27
+00:02:12,403 --> 00:02:16,661
+De 100 vellen worden er 160,
+door één millimeter.
+
+28
+00:02:16,741 --> 00:02:22,526
+Wijzig de marge dus alleen als
+je printer het ontwerp afsnijdt.
+
+29
+00:02:22,606 --> 00:02:26,900
+Terug naar 5, en het vel neemt weer 8.
+
+30
+00:02:26,980 --> 00:02:30,676
+Daarna zetten we deze optie aan:
+“Snijmarkeringen”.
+
+31
+00:02:30,756 --> 00:02:36,379
+Dat zijn korte streepjes in de
+marge die tonen waar het mes moet.
+
+32
+00:02:36,459 --> 00:02:40,476
+Ze vragen minstens 3 millimeter marge.
+
+33
+00:02:40,556 --> 00:02:45,457
+Ze verschijnen alleen bij één
+herhaald lot, zoals het onze.
+
+34
+00:02:45,537 --> 00:02:52,420
+Staat in je PDF al een vol vel,
+knip dan langs de lijnen.
+
+35
+00:02:52,500 --> 00:02:57,921
+Voor het maken nog een keuze
+die afhangt van hoe je knipt.
+
+36
+00:02:58,001 --> 00:03:01,748
+Ze heet “Volgorde van de
+nummers” en heeft twee opties.
+
+37
+00:03:01,828 --> 00:03:07,089
+“Vel voor vel” is de gewone:
+nummers lopen binnen elk vel.
+
+38
+00:03:07,169 --> 00:03:12,431
+Met “Per stapel” lopen ze van
+vel tot vel, op dezelfde plek.
+
+39
+00:03:12,511 --> 00:03:17,215
+Dan knip je alle vellen van
+een bestand in één keer.
+
+40
+00:03:17,295 --> 00:03:23,114
+Elk stapeltje ligt op volgorde:
+eerst 1 tot 25, dan 26 tot 50.
+
+41
+00:03:23,194 --> 00:03:27,738
+Stapeltjes op elkaar, en klaar.
+
+42
+00:03:27,818 --> 00:03:32,761
+Fijn met een goede snijmachine.
+Zonder blijf je bij het gewone.
+
+43
+00:03:32,841 --> 00:03:40,400
+De fanfare heeft geen snijmachine
+voor dikke stapels, dus vel voor vel.
+
+44
+00:03:40,900 --> 00:03:46,752
+We geven de bestanden een naam
+en klikken op “Pdf's maken”.
+
+45
+00:03:48,252 --> 00:03:52,754
+Vier bestanden komen samen
+in een gecomprimeerde map.
+
+46
+00:03:52,834 --> 00:03:57,869
+Elke naam zegt de nummers:
+1 tot 200, 201 tot 400.
+
+47
+00:03:57,949 --> 00:04:03,062
+Print niet meteen alles. Alleen
+pagina 1 van het eerste bestand.
+
+48
+00:04:03,142 --> 00:04:08,177
+Zoek de grootte-optie,
+die in elk programma anders heet.
+
+49
+00:04:08,257 --> 00:04:13,293
+Kies ‘Werkelijke grootte’ of 100 procent.
+Nooit ‘Aanpassen aan pagina’.
+
+50
+00:04:13,373 --> 00:04:19,913
+Check ook dat in de printer
+hetzelfde papier gekozen is: A4.
+
+51
+00:04:20,413 --> 00:04:26,518
+Neem nu een lat. Ons lot moet
+ongeveer 98 bij 70 millimeter zijn.
+
+52
+00:04:26,598 --> 00:04:30,717
+Is het flink kleiner, dan heeft
+de printer de pagina verkleind.
+
+53
+00:04:30,797 --> 00:04:35,299
+Kijk ook naar de vier randen:
+ontbreekt er iets?
+
+54
+00:04:35,379 --> 00:04:40,491
+En lees de kleinste tekst op de
+afstand waarop je een lot vasthoudt.
+
+55
+00:04:40,571 --> 00:04:46,370
+Print je zwart-wit, check dan of
+lichte kleuren leesbaar blijven.
+
+56
+00:04:46,450 --> 00:04:50,799
+Schrijf tot slot met de pen die
+jullie gebruiken en veeg erover.
+
+57
+00:04:50,879 --> 00:04:57,720
+Op glanzend papier kan inkt uitlopen.
+Op mat droogt ze snel.
+
+58
+00:04:57,800 --> 00:05:03,318
+Welk papier? Gewoon volstaat als
+alles op één middag verkocht wordt.
+
+59
+00:05:03,398 --> 00:05:08,840
+Een maand in portemonnees?
+Papier van 160 gram houdt beter.
+
+60
+00:05:08,920 --> 00:05:14,132
+Voor je een pak koopt, check in de
+handleiding wat je printer aankan.
+
+61
+00:05:14,212 --> 00:05:18,657
+Print dan bestand per bestand
+en houd de stapels apart.
+
+62
+00:05:18,737 --> 00:05:23,718
+Leg op elke stapel een
+briefje met de nummers.
+
+63
+00:05:23,798 --> 00:05:27,783
+Loopt de printer vast, dan weet
+je precies waar hij stopte.
+
+64
+00:05:27,863 --> 00:05:32,768
+Laat de inkt enkele minuten
+drogen voor je stapelt of knipt.
+
+65
+00:05:32,848 --> 00:05:39,520
+Raakt de inkt op, dan worden
+de laatste bleek: kijk eerst.
+
+66
+00:05:39,600 --> 00:05:44,421
+Nu het knippen. Kijk naar de
+volgorde van de nummers op een vel.
+
+67
+00:05:44,501 --> 00:05:50,303
+Zoals tekst: van links naar
+rechts en van boven naar onder.
+
+68
+00:05:50,383 --> 00:05:54,714
+Vel één heeft 1 tot 8. Vel twee 9 tot 16.
+
+69
+00:05:54,794 --> 00:05:59,126
+Het eenvoudigst is één
+vel tegelijk knippen.
+
+70
+00:05:59,206 --> 00:06:03,864
+Knip, stapel de acht op volgorde
+en neem het volgende vel.
+
+71
+00:06:03,944 --> 00:06:10,100
+Bij 100 vellen duurt het,
+maar fout gaan kan bijna niet.
+
+72
+00:06:10,600 --> 00:06:15,748
+Met een snijmachine kun je
+vijf vellen tegelijk snijden.
+
+73
+00:06:15,828 --> 00:06:21,385
+Waarom vijf? Omdat 5 vellen van
+8 40 loten zijn: een heel boekje.
+
+74
+00:06:21,465 --> 00:06:26,613
+Houd goed vast: schuift er één,
+dan worden zijn loten scheef.
+
+75
+00:06:26,693 --> 00:06:32,005
+Eerst de snede in het midden,
+van boven naar onder, dan de rest.
+
+76
+00:06:32,085 --> 00:06:37,396
+Na het snijden heb je acht
+stapeltjes van vijf loten.
+
+77
+00:06:37,476 --> 00:06:43,114
+Bovenop liggen 1 tot 8.
+Leg de stapeltjes in die volgorde.
+
+78
+00:06:43,194 --> 00:06:48,261
+Neem nu van elk het bovenste lot,
+van het eerste tot het achtste.
+
+79
+00:06:48,341 --> 00:06:51,774
+Je hebt 1 tot 8. Nog eens,
+en je krijgt 9 tot 16.
+
+80
+00:06:51,854 --> 00:06:57,928
+Na vijf rondes is het
+boekje klaar en op volgorde.
+
+81
+00:06:59,428 --> 00:07:07,220
+Ik knipte alles samen zonder
+die optie, dus kwam 9 na 1.
+
+82
+00:07:07,300 --> 00:07:12,307
+Tik het boekje op tafel,
+zodat de strookkant gelijk ligt.
+
+83
+00:07:12,387 --> 00:07:17,240
+De strook is die band
+links met hetzelfde nummer.
+
+84
+00:07:17,320 --> 00:07:20,555
+Zet daar, vlak bij de rand, twee nietjes.
+
+85
+00:07:20,635 --> 00:07:25,488
+Zo scheur je het lot af en
+blijft de strook in het boekje.
+
+86
+00:07:25,568 --> 00:07:31,192
+Zonder perforatie vouw je eerst
+op de stippellijn, met een lat.
+
+87
+00:07:31,272 --> 00:07:35,277
+Papier scheurt veel beter
+op een scherpe vouw.
+
+88
+00:07:35,357 --> 00:07:40,133
+Geef elk boekje een kaft met
+het eerste en laatste nummer.
+
+89
+00:07:40,213 --> 00:07:46,720
+En controleer beide voor je het
+afgeeft. Tien seconden per boekje.
+
+90
+00:07:46,800 --> 00:07:51,593
+Er gebeurt altijd iets.
+Stel dat lot 250 scheurde.
+
+91
+00:07:51,673 --> 00:07:57,374
+Niets opnieuw maken.
+Het bestand staat al op de computer.
+
+92
+00:07:57,454 --> 00:08:01,504
+Nummer 250 zit in het tweede
+bestand, dat bij 201 begint.
+
+93
+00:08:01,584 --> 00:08:06,872
+Zoek de pagina: hier is het
+pagina 7, van 249 tot 256.
+
+94
+00:08:06,952 --> 00:08:11,910
+Print alleen die pagina, knip 250
+uit en vernietig de andere zeven.
+
+95
+00:08:11,990 --> 00:08:17,774
+Belangrijk: die zeven bestaan
+al, en dubbele mag niet.
+
+96
+00:08:17,854 --> 00:08:22,152
+Vernietig ook het gescheurde
+lot, om dezelfde reden.
+
+97
+00:08:22,232 --> 00:08:29,020
+Was het al verkocht, ruil
+het meteen en noteer het.
+
+98
+00:08:29,100 --> 00:08:35,704
+Geen snijmachine of duizenden loten?
+Vraag een prijs bij een drukker.
+
+99
+00:08:35,784 --> 00:08:39,892
+Daarvoor is deze knop:
+“Bestelformulier (PDF)”.
+
+100
+00:08:39,972 --> 00:08:45,529
+Eén pagina met de bestelling:
+aantal, pagina's, papier en kleur.
+
+101
+00:08:45,609 --> 00:08:51,328
+Er staat ook dat de nummers al in
+de PDF zitten, dus niet dubbel.
+
+102
+00:08:51,408 --> 00:08:57,287
+Twee dingen vul je zelf in:
+perforatie en loten per boekje.
+
+103
+00:08:57,367 --> 00:09:02,119
+Stuur het formulier met de
+PDF's en vraag een proefdruk.
+
+104
+00:09:02,199 --> 00:09:07,193
+Vraag ware grootte, 100 procent,
+en meet de proef na.
+
+105
+00:09:07,273 --> 00:09:12,589
+Vraag ook hoe lang het duurt,
+en reken op wat marge.
+
+106
+00:09:12,669 --> 00:09:18,306
+Meld dat de PDF geen afloop heeft,
+zodat zij kijken of het nodig is.
+
+107
+00:09:18,386 --> 00:09:23,944
+En spreek af wie de loten
+sorteert, zij of de fanfare.
+
+108
+00:09:24,024 --> 00:09:30,920
+Een drukker snijdt veel vellen
+tegelijk, en je zag wat dat doet.
+
+109
+00:09:31,000 --> 00:09:36,009
+Samengevat: kies het formaat
+voor wie het lot moet lezen.
+
+110
+00:09:36,089 --> 00:09:40,463
+Stel het maximum per bestand in
+en zet de snijmarkeringen aan.
+
+111
+00:09:40,543 --> 00:09:43,882
+Print één vel op 100 procent en meet het.
+
+112
+00:09:43,962 --> 00:09:49,369
+Knip vel voor vel, of per
+boekje, en leg op volgorde.
+
+113
+00:09:49,449 --> 00:09:54,459
+Schrijf de nummers op de kaft en
+bewaar de bestanden tot de trekking.
+
+114
+00:09:54,539 --> 00:10:00,503
+In de beschrijving staat de gids
+voor drukkers, stuur die mee.
+
+115
+00:10:00,583 --> 00:10:06,228
+Met de boekjes in de hand moet je
+ze verkopen en het geld bijhouden.
+
+116
+00:10:06,308 --> 00:10:12,500
+Daarover gaat de video over verkoop
+en rekeningen. Veel knipplezier!

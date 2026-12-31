@@ -1,0 +1,522 @@
+1
+00:00:00,000 --> 00:00:04,106
+Cuatro tacos de boletos,
+uno para cada equipo del club.
+
+2
+00:00:04,186 --> 00:00:07,988
+Cada taco tiene su letra
+y su color: A, B, C y D.
+
+3
+00:00:08,068 --> 00:00:12,479
+Cuando el dinero llega a la mesa,
+nadie pregunta de quién es.
+
+4
+00:00:12,559 --> 00:00:17,883
+Si aparece un talón tirado en el suelo,
+también se sabe a quién devolverlo.
+
+5
+00:00:17,963 --> 00:00:23,211
+Esto se llama vender por series,
+y en este vídeo va a aprender a hacerlo.
+
+6
+00:00:23,291 --> 00:00:28,919
+También sabrá quitar números de la
+lista y añadir boletos más tarde.
+
+7
+00:00:28,999 --> 00:00:34,247
+Y al final resolvemos la parte
+que casi todos olvidan: el sorteo.
+
+8
+00:00:34,327 --> 00:00:39,194
+Con series, hay cuatro boletos
+con el número 27. ¿Cuál gana?
+
+9
+00:00:39,274 --> 00:00:44,751
+Nuestro ejemplo es inventado:
+un club de baloncesto con cuatro equipos.
+
+10
+00:00:44,831 --> 00:00:50,155
+Cada uno venderá sus boletos, para
+pagar los desplazamientos del año.
+
+11
+00:00:50,235 --> 00:00:57,900
+La licencia ya está en orden. Si la
+suya no, pregunte en el ayuntamiento.
+
+12
+00:00:58,400 --> 00:01:02,752
+Antes de tocar el generador,
+hay una elección que hacer.
+
+13
+00:01:02,832 --> 00:01:07,716
+La primera opción es una
+numeración seguida, del 1 al 400.
+
+14
+00:01:07,796 --> 00:01:13,656
+El equipo A lleva del 1 al 100,
+el B del 101 al 200, y así.
+
+15
+00:01:13,736 --> 00:01:18,886
+No hay números repetidos, y el
+sorteo se hace de una sola vez.
+
+16
+00:01:18,966 --> 00:01:24,559
+La pega es que el boleto 154 no
+dice a nadie que es del equipo B.
+
+17
+00:01:24,639 --> 00:01:32,005
+La segunda son las series: cada equipo
+tiene del 1 al 100, con su letra.
+
+18
+00:01:32,085 --> 00:01:38,831
+Se ve enseguida de quién es el boleto,
+y cada equipo cuenta los suyos.
+
+19
+00:01:38,911 --> 00:01:44,770
+La pega es que los números se repiten,
+y el sorteo pide más cuidado.
+
+20
+00:01:44,850 --> 00:01:50,887
+Si hay un solo sorteo y pocos vendedores,
+use la numeración seguida.
+
+21
+00:01:50,967 --> 00:01:57,092
+Si cada grupo rinde cuentas aparte,
+o tiene su premio, use series.
+
+22
+00:01:57,172 --> 00:02:04,700
+Nuestro club quiere comparar los equipos,
+así que vamos con las series.
+
+23
+00:02:05,200 --> 00:02:10,740
+El diseño del boleto ya está elegido.
+Eso se vio en otro vídeo.
+
+24
+00:02:10,820 --> 00:02:14,129
+Vamos directos al paso 3,
+el de los números.
+
+25
+00:02:14,209 --> 00:02:19,750
+Escribimos del 1 al 100. Es lo que
+tendrá cada equipo, no el total.
+
+26
+00:02:19,830 --> 00:02:26,114
+Ahora el campo «Prefijo o series».
+Empezamos con uno: la letra A y un guion.
+
+27
+00:02:26,194 --> 00:02:31,073
+Mire la hoja: el primer
+boleto pasó a ser el A-0001.
+
+28
+00:02:31,153 --> 00:02:35,702
+Y la letra salió también en el
+talón, junto al mismo número.
+
+29
+00:02:35,782 --> 00:02:41,075
+El guion no es obligatorio, pero
+separa bien la letra de las cifras.
+
+30
+00:02:41,155 --> 00:02:45,868
+Añadimos las otras,
+separadas por comas: B, C y D.
+
+31
+00:02:45,948 --> 00:02:50,745
+Mire el resumen: 400 números,
+en 4 PDF y 80 hojas de papel.
+
+32
+00:02:50,825 --> 00:02:56,696
+Aquí muchos se equivocan:
+cuatro series de 100 son 400 boletos.
+
+33
+00:02:56,776 --> 00:03:02,161
+Si hubiéramos escrito 400
+en el campo, saldrían 1600.
+
+34
+00:03:02,661 --> 00:03:07,292
+Un prefijo tiene reglas.
+Si escribo 5 A, el sitio lo rechaza.
+
+35
+00:03:07,372 --> 00:03:13,078
+No puede llevar cifras, porque se
+confundirían con el número del boleto.
+
+36
+00:03:13,158 --> 00:03:19,360
+Si sus clases son 5.º A y 5.º B,
+use solo las letras o un nombre corto.
+
+37
+00:03:19,440 --> 00:03:24,980
+Puede llevar letras, espacio, punto,
+guion o barra, hasta seis caracteres.
+
+38
+00:03:25,060 --> 00:03:30,022
+Y puede haber hasta doce series,
+todas diferentes entre sí.
+
+39
+00:03:30,102 --> 00:03:35,900
+Una A mayúscula y una a
+minúscula cuentan como la misma.
+
+40
+00:03:36,400 --> 00:03:40,840
+Ahora activamos «Un
+color para cada serie».
+
+41
+00:03:41,340 --> 00:03:45,964
+Los números de la serie A salen en
+rojo. Los de la B saldrán en azul.
+
+42
+00:03:46,044 --> 00:03:51,035
+El sitio elige los colores para
+que se distingan bien en papel.
+
+43
+00:03:51,115 --> 00:03:56,474
+La vista previa muestra la primera
+serie. Las otras, en los archivos.
+
+44
+00:03:56,554 --> 00:04:01,839
+Si había elegido «Color de los números»,
+con series deja de contar.
+
+45
+00:04:01,919 --> 00:04:06,102
+¿Va a imprimir en blanco y negro?
+Entonces no se fíe de los colores.
+
+46
+00:04:06,182 --> 00:04:10,880
+Rojo y azul pueden dar el mismo
+gris. La letra se ve siempre.
+
+47
+00:04:10,960 --> 00:04:16,172
+Otra idea es usar papel de un
+color distinto para cada equipo.
+
+48
+00:04:16,252 --> 00:04:21,500
+Queda bonito en la mesa
+y no gasta más tinta.
+
+49
+00:04:22,000 --> 00:04:27,182
+Hay números que no queremos imprimir,
+y para eso está «Saltar números».
+
+50
+00:04:27,262 --> 00:04:31,291
+Puede ser el 13, porque hay
+quien no lo quiere ni regalado.
+
+51
+00:04:31,371 --> 00:04:36,121
+O pueden ser los últimos cinco,
+para guardarlos a los patrocinadores.
+
+52
+00:04:36,201 --> 00:04:41,095
+Escribimos 13, coma, 96 guion 100.
+Un número suelto y un intervalo.
+
+53
+00:04:41,175 --> 00:04:45,853
+Puede escribir hasta cincuenta,
+siempre separados por comas.
+
+54
+00:04:45,933 --> 00:04:50,611
+El resumen bajó a 376 números.
+Son seis menos en cada equipo.
+
+55
+00:04:50,691 --> 00:04:55,440
+En la hoja, tras el 12 viene el 14.
+No queda ningún hueco vacío.
+
+56
+00:04:55,520 --> 00:05:00,198
+Los números saltados valen para
+todas las series, no solo para una.
+
+57
+00:05:00,278 --> 00:05:04,884
+Y también desaparecen de la lista
+de boletos y de la hoja de control.
+
+58
+00:05:04,964 --> 00:05:09,786
+Apunte cuáles quitó. Lo va a
+necesitar el día del sorteo.
+
+59
+00:05:09,866 --> 00:05:16,700
+Cuando los patrocinadores quieran
+los suyos, los imprime aparte.
+
+60
+00:05:17,200 --> 00:05:23,080
+Damos nombre a los archivos
+y pulsamos «Generar PDF».
+
+61
+00:05:25,580 --> 00:05:30,187
+Salen cuatro PDF, uno por equipo,
+con la letra en el nombre.
+
+62
+00:05:30,267 --> 00:05:35,873
+Si una serie pasa de 300 números,
+se divide en más de un archivo.
+
+63
+00:05:35,953 --> 00:05:40,791
+Este aviso dice que la última hoja
+de cada equipo no queda llena.
+
+64
+00:05:40,871 --> 00:05:46,246
+No es un error: 94 boletos no llenan
+hojas de cinco. Sobra un hueco.
+
+65
+00:05:46,326 --> 00:05:51,625
+Descargamos todo en un ZIP y enviamos
+a cada equipo solo su archivo.
+
+66
+00:05:51,705 --> 00:05:56,466
+O imprimimos todo en el club y
+entregamos los tacos ya cortados.
+
+67
+00:05:56,546 --> 00:06:01,153
+En los dos casos, apunte quién
+recibió cada taco, y qué día.
+
+68
+00:06:01,233 --> 00:06:06,378
+La «Hoja de control» sigue el mismo
+orden: primero la A, luego la B.
+
+69
+00:06:06,458 --> 00:06:11,450
+Y «Exportar lista» trae una columna
+con la serie, útil para filtrar.
+
+70
+00:06:11,530 --> 00:06:19,100
+Así, al final, cada equipo
+entrega dinero, talones y su hoja.
+
+71
+00:06:19,600 --> 00:06:23,596
+El equipo B lo vendió todo
+en dos semanas. ¿Y ahora?
+
+72
+00:06:23,676 --> 00:06:28,607
+Vuelva al generador con el mismo
+diseño y pida solo lo que falta.
+
+73
+00:06:28,687 --> 00:06:35,401
+Del 101 al 150, con un solo prefijo, B.
+Borre lo que había en «Saltar números».
+
+74
+00:06:35,481 --> 00:06:41,516
+Nunca vuelva a imprimir del 1 al 100:
+habría boletos repetidos en la calle.
+
+75
+00:06:41,596 --> 00:06:47,376
+Dos dueños para un mismo número es lo
+peor que le puede pasar a una rifa.
+
+76
+00:06:47,456 --> 00:06:53,830
+Si un boleto se estropea, no dé su
+número a otro. Táchelo en la hoja.
+
+77
+00:06:53,910 --> 00:07:01,100
+Esta tirada cambia el total:
+avise ya a quien lleva el sorteo.
+
+78
+00:07:01,600 --> 00:07:07,348
+Volvemos a la pregunta inicial:
+hay cuatro boletos con el número 27.
+
+79
+00:07:07,428 --> 00:07:12,823
+La página «Sorteo» sortea números,
+y no sabe nada de letras.
+
+80
+00:07:12,903 --> 00:07:17,415
+Si sale el 27, falta saber si
+es el A, el B, el C o el D.
+
+81
+00:07:17,495 --> 00:07:24,303
+Hay dos maneras correctas de resolverlo,
+y ambas se anuncian antes.
+
+82
+00:07:24,383 --> 00:07:30,661
+La primera: un premio por equipo,
+y un sorteo aparte para cada serie.
+
+83
+00:07:30,741 --> 00:07:36,666
+Cada sorteo lleva su código público,
+obtenido a una hora distinta.
+
+84
+00:07:36,746 --> 00:07:43,201
+Con el mismo código y números,
+saldría igual en las cuatro.
+
+85
+00:07:43,281 --> 00:07:48,411
+En cada uno, quite solo los
+boletos que ese equipo no vendió.
+
+86
+00:07:48,491 --> 00:07:54,504
+La segunda sirve cuando hay un
+solo premio para todos: una tabla.
+
+87
+00:07:54,584 --> 00:08:00,774
+A tiene del 1 al 100, B del 101
+al 200, C hasta 300, D hasta 400.
+
+88
+00:08:00,854 --> 00:08:06,426
+Los cincuenta que B pidió después
+van al final, del 401 al 450.
+
+89
+00:08:06,506 --> 00:08:12,607
+Se sortea del 1 al 450 y se lee la
+tabla. Si sale 227, gana C-0027.
+
+90
+00:08:12,687 --> 00:08:18,877
+Y si sale 401, gana B-0101.
+Pruebe dos o tres antes del día.
+
+91
+00:08:18,957 --> 00:08:25,059
+En «Saltar números», escriba los
+números de la tabla que no se vendieron.
+
+92
+00:08:25,139 --> 00:08:30,975
+Y los que quitó al principio:
+el 13 es el 13, 113, 213 y 313.
+
+93
+00:08:31,055 --> 00:08:36,892
+Coloque la tabla junto a la mesa
+antes de pedir el código del sorteo.
+
+94
+00:08:36,972 --> 00:08:44,300
+Así, cualquiera puede rehacer
+el camino hasta el ganador.
+
+95
+00:08:44,800 --> 00:08:46,572
+Pongamos orden.
+
+96
+00:08:46,652 --> 00:08:51,744
+¿Una sola rifa y un solo premio?
+La numeración seguida es lo más simple.
+
+97
+00:08:51,824 --> 00:08:55,911
+Cuesta menos explicarla,
+y menos aún sortear.
+
+98
+00:08:55,991 --> 00:09:01,237
+¿Varios grupos con cuentas separadas?
+Una letra y un color para cada uno.
+
+99
+00:09:01,317 --> 00:09:06,563
+Lea el resumen antes de generar:
+el total se multiplica por las series.
+
+100
+00:09:06,643 --> 00:09:11,194
+Si quita números, guarde la
+lista junto a la hoja de control.
+
+101
+00:09:11,274 --> 00:09:16,133
+Y elija cómo sortear antes
+de vender el primer boleto.
+
+102
+00:09:16,213 --> 00:09:21,613
+La guía de numeración está en la
+descripción, con el enlace al generador.
+
+103
+00:09:21,693 --> 00:09:26,862
+Si quiere ver el sorteo con calma,
+hay un vídeo entero en el canal.
+
+104
+00:09:26,942 --> 00:09:31,956
+Y si aún no tiene el diseño del
+boleto, también lo hemos visto.
+
+105
+00:09:32,036 --> 00:09:36,700
+Buenas ventas, y que gane el mejor equipo.

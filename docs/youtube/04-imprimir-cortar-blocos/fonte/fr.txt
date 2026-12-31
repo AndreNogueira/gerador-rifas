@@ -1,0 +1,116 @@
+001| J'ai coupé cette pile de billets d'un seul coup, pour aller vite.
+002| Et maintenant, après le billet 1 vient le 9, et après le 9, le 17.
+003| Personne n'a mal numéroté. Le problème, c'est la façon de couper.
+004| Dans cette vidéo, on passe du PDF à des carnets prêts à vendre.
+005| Sans numéros mélangés, sans billets rétrécis et sans papier gaspillé.
+006| Et, si vous préférez, comment tout confier à un imprimeur, bien expliqué.
+007| L'exemple est inventé : une fanfare a besoin d'un tuba.
+008| Elle vendra 800 billets, et chacun des 20 musiciens prend un carnet de 40.
+009| D'abord, avant d'imprimer : combien de billets par feuille ?
+010| Dans les dessins prêts du {n:app_nome}, il y a trois tailles.
+011| Avec 5 par feuille, les 800 billets prennent 160 feuilles.
+012| Avec 8, cela fait 100 feuilles. Avec 10, 80.
+013| Plus petit, on économise le papier, mais le texte rétrécit aussi.
+014| La fanfare a des lots aux noms longs, elle prend donc l'entre-deux : 8.
+015| On utilise le dessin et on demande les numéros de 1 à 800.
+016| Une alerte apparaît aussitôt, et elle mérite d'être comprise.
+017| Le générateur répartit le travail en fichiers de 300 numéros chacun.
+018| Mais 300 ne tombe pas juste avec des feuilles de 8 billets.
+019| On écrit 200 dans ce champ, et l'alerte disparaît.
+020| Cela donne 4 fichiers de 25 feuilles pleines. Vous verrez pourquoi.
+021| Notez : 25 feuilles de 8 font 200 billets, soit cinq carnets de 40.
+022| Chaque fichier donne cinq carnets pile, sans billet isolé à la fin.
+023| La feuille. Ici, on choisit le papier, la marge et le nombre de billets.
+024| La marge est la bande blanche autour, où beaucoup d'imprimantes ne vont pas.
+025| Elle est à 5 millimètres. Et si on en ajoute juste un ?
+026| Voyez avec 6 : il n'en tient plus 8, mais 5.
+027| Les 100 feuilles deviennent 160, pour un millimètre.
+028| Changez la marge seulement si votre imprimante rogne le bord du dessin.
+029| On revient à 5, et la feuille en reprend 8.
+030| Ensuite, on active cette option : {t:web_marcas}.
+031| Ce sont ces petits traits dans les marges, qui montrent où passer la lame.
+032| Il leur faut une marge d'au moins 3 millimètres.
+033| Ils n'apparaissent que si le modèle est un billet répété, comme le nôtre.
+034| Si votre PDF a déjà la feuille montée, coupez sur les lignes du dessin.
+035| Avant de générer, un choix lié à la façon de couper.
+036| Il s'appelle {t:web_ordem}, avec deux options.
+037| {t:web_ordem_folha} est la normale : les numéros se suivent dans la feuille.
+038| Avec {t:web_ordem_pilha}, ils se suivent d'une feuille à l'autre.
+039| On peut alors couper d'un coup toutes les feuilles d'un fichier.
+040| Chaque tas sort dans l'ordre : le premier de 1 à 25, le deuxième de 26 à 50.
+041| Puis on empile les tas les uns sur les autres, et c'est fait.
+042| Idéal avec un bon massicot. Sans lui, gardez l'option normale.
+043| La fanfare n'a pas de massicot pour les grosses piles : feuille par feuille.
+044| On nomme les fichiers et on clique sur {t:gerar}.
+045| Quatre fichiers, donc ils arrivent dans un dossier compressé.
+046| Chaque nom dit ses numéros : de 1 à 200, de 201 à 400.
+047| N'imprimez pas tout. Demandez seulement la première page du premier fichier.
+048| Et cherchez l'option de taille, dont le nom change selon le logiciel.
+049| Choisissez « Taille réelle », ou 100 %. Jamais « Ajuster à la page ».
+050| Vérifiez aussi que le papier choisi dans l'imprimante est bien du A4.
+051| Prenez une règle. Notre billet doit mesurer près de 98 sur 70 millimètres.
+052| S'il mesure nettement moins, l'imprimante a rétréci la feuille.
+053| Regardez aussi les quatre bords : manque-t-il un morceau du dessin ?
+054| Et lisez le plus petit texte, à la distance où l'on tient un billet.
+055| En noir et blanc, vérifiez que les couleurs claires se lisent encore.
+056| Enfin, écrivez avec le stylo prévu et passez le doigt.
+057| Sur papier brillant, l'encre peut baver. Sur papier mat, elle sèche vite.
+058| Quel papier ? L'ordinaire suffit, si tout se vend en un après-midi.
+059| S'ils passent un mois dans des portefeuilles, un 160 grammes tient mieux.
+060| Avant d'acheter une ramette, voyez au manuel ce que l'imprimante accepte.
+061| Puis imprimez un fichier à la fois et séparez les tas.
+062| Posez un papier sur chaque tas, avec ses numéros.
+063| En cas de bourrage, vous savez exactement où ça s'est arrêté.
+064| Et laissez sécher l'encre quelques minutes avant d'empiler ou de couper.
+065| Si l'encre faiblit, les derniers sortent pâles : regardez-les avant.
+066| Place à la découpe. Regardez l'ordre des numéros sur une feuille.
+067| Ils se lisent comme un texte : de gauche à droite et de haut en bas.
+068| La première feuille a de 1 à 8. La deuxième, de 9 à 16.
+069| Le plus simple est de couper une feuille à la fois.
+070| On coupe, on empile les huit dans l'ordre et on prend la suivante.
+071| Pour 100 feuilles c'est long, mais presque impossible de se tromper.
+072| Avec un massicot, on peut couper cinq feuilles à la fois.
+073| Pourquoi cinq ? Parce que 5 feuilles de 8 font 40 billets : un carnet entier.
+074| Tenez bien les feuilles : si une glisse, cinq billets sortent de travers.
+075| Commencez par la coupe du milieu, de haut en bas, puis les autres.
+076| Après la coupe, il y a huit petits tas de cinq billets.
+077| Au-dessus, les numéros 1 à 8. Rangez les tas dans cet ordre.
+078| Prenez le billet du dessus de chacun, du premier au huitième.
+079| Vous avez de 1 à 8. Recommencez, et voici de 9 à 16.
+080| Au bout de cinq tours, le carnet est prêt et dans l'ordre.
+081| J'ai tout coupé sans cette option, voilà pourquoi le 9 suivait le 1.
+082| Tapez le carnet sur la table pour aligner les billets côté talon.
+083| Le talon est cette bande à gauche, qui répète le numéro du billet.
+084| Agrafez là, près du bord, avec deux agrafes.
+085| Le vendeur détache le billet et le talon reste au carnet.
+086| Sans perforation, pliez d'abord sur les pointillés, avec une règle.
+087| Le papier se déchire bien mieux sur un pli bien marqué.
+088| Mettez une couverture à chaque carnet, avec le premier et le dernier numéro.
+089| Et vérifiez les deux avant de le remettre. Dix secondes par carnet.
+090| Il y a toujours un accident. Imaginez que le billet 250 se déchire.
+091| Inutile de regénérer. Le fichier est déjà sur l'ordinateur.
+092| Le 250 est dans le deuxième fichier, qui commence à 201.
+093| Trouvez sa page : ici la page 7, qui va de 249 à 256.
+094| Imprimez cette page seule, coupez le 250 et détruisez les sept autres.
+095| Important : ces sept existent déjà, il ne peut pas y en avoir deux.
+096| Détruisez aussi le billet déchiré, pour la même raison.
+097| S'il était déjà vendu, échangez-le tout de suite et notez-le.
+098| Sans massicot, ou par milliers, demandez un prix à un imprimeur.
+099| Il y a ce bouton pour ça : {t:web_ficha_descarregar}.
+100| Une page qui résume la commande : quantité, pages, papier et couleur.
+101| Elle dit que la numérotation est dans le PDF, pour ne pas la refaire.
+102| Deux choses à remplir à la main : perforation et billets par carnet.
+103| Envoyez la fiche avec les PDF et demandez une épreuve avant le tirage.
+104| Demandez la taille réelle, à 100 %, et mesurez l'épreuve à la règle.
+105| Demandez aussi le délai, et gardez quelques jours de marge.
+106| Signalez que le PDF n'a pas de fond perdu, au cas où le dessin en veut.
+107| Et convenez qui met les billets en ordre, l'imprimeur ou la fanfare.
+108| Un imprimeur coupe beaucoup de feuilles d'un coup, vous avez vu l'effet.
+109| En bref : choisissez la taille en pensant à qui lira le billet.
+110| Réglez le maximum par fichier et activez les traits de coupe.
+111| Imprimez une feuille à 100 % et mesurez-la.
+112| Coupez feuille par feuille, ou un carnet entier, et rangez dans l'ordre.
+113| Numéros sur la couverture, et fichiers gardés jusqu'au tirage.
+114| Le guide pour imprimeurs est en description, à envoyer à qui imprimera.
+115| Carnets en main, il reste à les vendre sans perdre le compte de l'argent.
+116| C'est le sujet de la vidéo sur les ventes et les comptes. Bonne découpe !

@@ -1,0 +1,119 @@
+001| Alguien saca un papel del bol, lee el número, y gana el primo del presidente.
+002| Fue suerte. Pero ¿quién en la sala se lo cree?
+003| Con un bol de papelitos, solo queda la palabra de quien organiza.
+004| En este vídeo hacemos un sorteo que cualquiera puede repetir en casa.
+005| Primero vemos por qué funciona. Luego sorteamos un premio, y después tres.
+006| Usamos la página {t:web_sorteio} del {n:app_nome}, en el navegador y sin cuenta.
+007| Olvide los ordenadores un momento y piense en una receta.
+008| Con los mismos ingredientes y pasos, siempre sale el mismo bizcocho.
+009| Aquí hay tres ingredientes: qué números entran, cuántos salen y un código.
+010| Los pasos son públicos. Están escritos en el sitio, para quien quiera leerlos.
+011| Así, quien tenga los tres ingredientes llega al mismo ganador.
+012| Pero hay una trampa, y conviene entenderla bien.
+013| Si la receta es pública, quien elige el código puede elegir el resultado.
+014| Bastaba probar códigos hasta que saliera el número del primo.
+015| Y nadie lo notaría, porque la cuenta estaría bien.
+016| Así que el código debe cumplir dos condiciones.
+017| Nadie puede elegirlo, ni siquiera quien organiza la rifa.
+018| Y nadie puede conocerlo antes de que acabe la venta de boletos.
+019| Hay un servicio público que hace justo eso, y se llama drand.
+020| Varias organizaciones publican juntas un valor al azar, a intervalos fijos.
+021| Cada valor tiene un número de ronda y queda publicado para quien quiera verlo.
+022| Ningún club, colegio ni sitio web elige lo que sale.
+023| Un detalle: al pulsar el botón, su navegador se conecta a ese servicio.
+024| El sitio se lo avisa aquí, antes de hacerlo.
+025| El ejemplo es inventado: un club ciclista con 800 boletos por vender.
+026| Los premios son una bicicleta, un casco y un termo.
+027| Antes del primer boleto, el club escribe cuatro cosas y las enseña a todos.
+028| Quien lea esa hoja debe poder rehacer el sorteo sin llamarle.
+029| Cuándo es el sorteo: domingo, a las cinco de la tarde, en la sede.
+030| De dónde sale el código: de drand, pedido una sola vez, a esa hora.
+031| Qué números entran: solo los boletos vendidos.
+032| Y qué pasa con un premio que nadie viene a recoger.
+033| «Una sola vez» es lo más importante de esta lista.
+034| El botón trae siempre el código más reciente. Pulsar otra vez trae otro.
+035| Pulsar hasta que le guste el resultado es elegir. Vuelta al inicio.
+036| Enseñe también el método a quien le da la licencia, antes de vender.
+037| Pregunte en su ayuntamiento. Puede haber reglas para el sorteo.
+038| Llegó el domingo. Antes de tocar el ordenador, se acaba la venta.
+039| Se cuentan los talones y se ve qué números quedaron fuera.
+040| El club vendió los boletos del 1 al 611, menos el 13, que se rompió.
+041| En la página escribimos el primer y el último número de la rifa: 1 y 800.
+042| En {t:web_saltar} van los que no entran: 13, coma, 612 guion 800.
+043| Un intervalo se escribe con un guion. No hace falta ponerlos uno a uno.
+044| Si vendió boletos salteados, tómese todo el tiempo con esta lista.
+045| Que dos personas la comprueben con los talones: una lee y la otra marca.
+046| Lea la lista en voz alta y pregunte si alguien quiere corregir algo.
+047| Es ahora o nunca: cambiar la lista después cambia el resultado.
+048| Hay otra forma, útil cuando hay muchos huecos:
+049| {t:web_sorteio_lista}.
+050| Abre la lista de boletos, elige la columna de números y las filas que entran.
+051| Por ejemplo, solo las que tienen rellena la columna de pago.
+052| La lista se lee en su aparato: nombres y contactos no se envían.
+053| La página dice cuántos números entran y muestra una especie de sello.
+054| Anuncie también ese sello: si alguien toca la lista, cambia.
+055| Empecemos por el caso más sencillo: un solo premio.
+056| En {t:web_sorteio_quantos} dejamos 1. Son las cinco de la tarde.
+057| Pulsamos una vez en {t:web_sorteio_drand}.
+058| El campo tiene ahora la palabra drand, la ronda y un valor largo.
+059| Si es en vivo, enseñe este código a todos y hágale una foto.
+060| Solo entonces pulsamos {t:web_sorteio_sortear}.
+061| Aquí está el ganador. Este número ya no depende de nadie en la sala.
+062| Si repetimos con los mismos datos, sale otra vez igual. Comprobémoslo.
+063| ¿Y si hay más de un premio? Hay dos caminos.
+064| El más rápido es pedir tres números a la vez, con un solo código.
+065| Salen en orden: el primero para el primer premio, y así sucesivamente.
+066| El otro da más espectáculo: un código para cada premio.
+067| Activamos la opción {t:web_sorteio_premios}.
+068| Y usamos {t:web_sorteio_premio_mais} hasta tener tres.
+069| Pedimos el primer código, esperamos un minuto y pedimos el segundo.
+070| Da tiempo a que drand publique un valor nuevo, y a que la sala aplauda.
+071| No olvide anunciar también estas horas, con antelación.
+072| Con los tres códigos puestos, sorteamos.
+073| Un número que ya ganó un premio no vuelve a salir para otro.
+074| Si hay proyector, escriba el título de la rifa y pulse este botón:
+075| {t:web_palco_abrir}.
+076| La pantalla hace una cuenta atrás y muestra el número ganador, uno a uno.
+077| El botón {t:web_sorteio_ler_voz} ayuda en una sala ruidosa.
+078| Y {t:web_palco_seguinte} pasa al premio que viene después.
+079| Ya hay ganadores. Falta convencer a quien no estuvo en la sala.
+080| Ahora viene lo que ningún bol de papelitos puede hacer.
+081| Pulsamos {t:web_copiar_ligacao} y lo mandamos a otro móvil.
+082| El enlace lleva los números, los saltados y los códigos.
+083| Este móvil rehízo las cuentas él solo y llegó a los mismos ganadores.
+084| Pruebe a cambiar una sola letra del código. El resultado cambia por completo.
+085| Quien no se fíe del enlace puede escribirlo todo a mano y pulsar el botón.
+086| Y quien no se fíe del sitio puede seguir el método de la guía en otro programa.
+087| La guía tiene esa explicación lista para imprimir, para quien la pida.
+088| Falta entregar la bicicleta. Para eso está la {t:web_cartao_titulo}.
+089| Escribimos el premio, elegimos el número y un diseño.
+090| Puede elegir el mismo diseño de los boletos, para que todo combine.
+091| Sale una página para proyectar, o para imprimir y hacer la foto.
+092| Antes de aplaudir, pida el boleto y compárelo con el talón.
+093| Luego, {t:web_sorteio_partilhar} manda números y enlace al grupo.
+094| Hay preguntas que siempre salen. Conviene tener la respuesta lista.
+095| La primera: ¿y si falla internet a las cinco de la tarde?
+096| Si drand no responde, la página avisa y deja intentarlo otra vez.
+097| Acuerde antes qué hará entonces: por ejemplo, esperar media hora.
+098| Lo que no puede es inventar un código con prisas, delante de todos.
+099| La segunda: ¿y si la rifa tiene series, A y B, con los mismos números?
+100| Esta página sortea números, no letras. El 42 puede ser de dos personas.
+101| Lo más sencillo es un premio por serie, y sortear una cada vez.
+102| Si aún no imprimió, use una numeración seguida, sin series.
+103| La tercera: ¿y si quien ganó no está en la sala?
+104| Para eso sirve la lista de ventas, con nombre y contacto.
+105| Si nadie aparece, cumpla la regla que escribió en el cartel.
+106| No sortee otra vez solo porque conviene cerrar la noche.
+107| Para acabar, conviene saber lo que esta página no es.
+108| No sustituye una licencia ni da valor legal al sorteo.
+109| En algunos sitios pueden exigir otro método, o un jurado presente.
+110| Tampoco sabe qué boletos vendió. Esa lista es suya y debe estar bien.
+111| Lo que hace es quitar la elección de las manos de quien organiza.
+112| En resumen: anuncie la hora, cierre la lista, pida el código una sola vez.
+113| Y comparta el enlace, para que cualquiera pueda rehacer las cuentas.
+114| Antes del día, ensaye. Escriba cualquier palabra como código y sortee.
+115| Hágalo con quienes van a ayudar, en el ordenador y en la sala del sorteo.
+116| Vea si llega internet y si la última fila puede leer los números.
+117| Luego borre todo, para que nadie confunda el ensayo con el sorteo.
+118| La guía completa está en la descripción. Haga hoy un sorteo de prueba.
+119| Así, el día de verdad, solo se preocupará de los aplausos.

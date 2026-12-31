@@ -1,0 +1,116 @@
+001| Corté este montón de boletos de una sola vez, para acabar antes.
+002| Y ahora el boleto que sigue al número 1 es el 9, y al 9 le sigue el 17.
+003| Nadie numeró mal. El problema fue la forma de cortar.
+004| En este vídeo verá cómo pasar del PDF a talonarios listos para vender.
+005| Sin números cambiados, sin boletos encogidos y sin gastar papel de más.
+006| Y, si lo prefiere, cómo entregar todo a una imprenta con el pedido claro.
+007| El ejemplo es inventado: una banda de música necesita una tuba.
+008| Venderá 800 boletos, y cada uno de los 20 músicos lleva un talonario de 40.
+009| La primera decisión va antes de imprimir: cuántos boletos por hoja.
+010| En los diseños listos del {n:app_nome}, hay tres tamaños.
+011| Con 5 por hoja, los 800 boletos gastan 160 hojas.
+012| Con 8, son 100 hojas. Con 10, son 80.
+013| Más pequeño ahorra papel, pero la letra también encoge.
+014| La banda tiene premios con nombres largos, así que va en el término medio: 8.
+015| Usamos el diseño y pedimos los números del 1 al 800.
+016| Y enseguida sale un aviso, que conviene entender.
+017| El generador reparte el trabajo en varios archivos, de 300 números cada uno.
+018| Pero 300 no da una cuenta exacta con hojas de 8 boletos.
+019| Escribimos 200 en este campo, y el aviso desaparece.
+020| Quedan 4 archivos de 25 hojas, todas llenas. Ya verá para qué sirve.
+021| Y fíjese: 25 hojas de 8 son 200 boletos, o sea, cinco talonarios de 40.
+022| Cada archivo da cinco talonarios justos, sin boletos sueltos al final.
+023| Ahora, la hoja. Aquí elige el papel, el margen y cuántas rifas quiere.
+024| El margen es la franja blanca alrededor, donde muchas impresoras no llegan.
+025| Está en 5 milímetros. ¿Y si ponemos solo uno más?
+026| Mire lo que pasa con 6: ya no caben 8 y pasan a caber 5.
+027| Las 100 hojas pasan a 160, por un milímetro.
+028| Así que cambie el margen solo si su impresora corta el borde del diseño.
+029| Volvemos a 5, y la hoja vuelve a llevar 8.
+030| Luego activamos esta opción: {t:web_marcas}.
+031| Son estas rayitas en los márgenes, que muestran por dónde pasar la cuchilla.
+032| Necesitan un margen de 3 milímetros, como mínimo.
+033| Solo aparecen cuando la plantilla es un boleto repetido, como el nuestro.
+034| Si su PDF ya trae la hoja montada, corte por las líneas del diseño.
+035| Antes de generar, hay una elección que tiene que ver con cómo cortar.
+036| Se llama {t:web_ordem}, y tiene dos opciones.
+037| {t:web_ordem_folha} es la normal: los números siguen dentro de cada hoja.
+038| Con {t:web_ordem_pilha}, siguen de hoja a hoja, siempre en el mismo sitio.
+039| Así puede cortar de una vez todas las hojas de un archivo.
+040| Cada montón sale en orden: el primero del 1 al 25, el segundo del 26 al 50.
+041| Luego pone los montones uno encima de otro, y listo.
+042| Va genial con una buena guillotina. Sin ella, deje la opción normal.
+043| La banda no tiene guillotina para pilas gruesas, así que va hoja a hoja.
+044| Damos nombre a los archivos y pulsamos {t:gerar}.
+045| Como son cuatro archivos, vienen juntos en una carpeta comprimida.
+046| El nombre de cada uno dice qué números lleva: del 1 al 200, del 201 al 400.
+047| No imprima todo todavía. Pida solo la primera página del primer archivo.
+048| Y busque la opción de tamaño, que cambia de nombre según el programa.
+049| Elija «Tamaño real», o 100 por ciento. Nunca «Ajustar a la página».
+050| Confirme también que el papel elegido en la impresora es el mismo, A4.
+051| Ahora coja una regla. Nuestro boleto debe medir casi 98 por 70 milímetros.
+052| Si mide bastante menos, la impresora ha encogido la hoja.
+053| Mire también los cuatro bordes: ¿falta algún trozo del diseño?
+054| Y lea el texto más pequeño, a la distancia a la que se coge un boleto.
+055| Si va a imprimir en blanco y negro, confirme que los colores claros se leen.
+056| Por último, escriba con el bolígrafo que usarán y pase el dedo.
+057| En papel brillante, la tinta puede emborronar. En mate, seca deprisa.
+058| ¿Qué papel usar? El normal sirve, si los boletos se venden en una tarde.
+059| Si van a pasar un mes en carteras, uno de 160 gramos aguanta mejor.
+060| Antes de comprar un paquete, mire en el manual qué admite la impresora.
+061| Luego imprima un archivo cada vez y separe los montones.
+062| Ponga un papel encima de cada montón, con los números que hay.
+063| Si la impresora se atasca, sabe exactamente dónde se paró.
+064| Y deje secar la tinta unos minutos antes de apilar o cortar.
+065| Si falla la tinta a mitad, los últimos salen pálidos: revíselos antes.
+066| Llegamos al corte. Mire el orden de los números en una hoja.
+067| Se leen como un texto: de izquierda a derecha y de arriba abajo.
+068| La primera hoja tiene del 1 al 8. La segunda, del 9 al 16.
+069| Lo más sencillo es cortar una hoja cada vez.
+070| Corta, apila los ocho en orden y coge la hoja siguiente.
+071| Con 100 hojas es lento, pero casi no hay forma de fallar.
+072| Quien tiene guillotina puede cortar cinco hojas a la vez.
+073| ¿Por qué cinco? Porque 5 hojas de 8 son 40 boletos: un talonario entero.
+074| Sujete bien las hojas: si una se mueve, cinco boletos salen torcidos.
+075| Empiece por el corte del medio, de arriba abajo, y luego los demás.
+076| Tras el corte quedan ocho montoncitos, de cinco boletos cada uno.
+077| Encima están los números del 1 al 8. Ponga los montoncitos en ese orden.
+078| Ahora coja el boleto de arriba de cada uno, del primero al octavo.
+079| Ya tiene del 1 al 8. Repita, y salen del 9 al 16.
+080| Tras cinco vueltas, el talonario está listo y en orden.
+081| Corté todo junto sin esa opción, y por eso el 9 venía detrás del 1.
+082| Golpee el talonario en la mesa para alinear los boletos por el talón.
+083| El talón es esta franja de la izquierda, que repite el número del boleto.
+084| Grape ahí, cerca del borde, con dos grapas.
+085| Así, quien vende arranca el boleto y el talón queda en el talonario.
+086| Si no hay troquelado, doble antes por la línea de puntos, con una regla.
+087| El papel se rasga mucho mejor por un doblez bien marcado.
+088| Ponga una tapa en cada talonario, con el primer y el último número.
+089| Y revise ambos antes de entregarlo. Son diez segundos por talonario.
+090| Siempre hay un accidente. Imagine que el boleto 250 se rompió.
+091| No hace falta generar nada otra vez. El archivo ya está en el ordenador.
+092| El 250 está en el segundo archivo, que empieza en el 201.
+093| Busque su página: aquí es la página 7, que va del 249 al 256.
+094| Imprima solo esa página, corte el 250 y destruya los otros siete.
+095| Esto importa: esos siete ya existen, y no puede haber dos iguales.
+096| Y destruya también el boleto roto, por la misma razón.
+097| Si ya estaba vendido, cámbielo en el acto y anótelo.
+098| Sin guillotina, o si son miles, merece la pena pedir precio en una imprenta.
+099| Para eso está este botón: {t:web_ficha_descarregar}.
+100| Es una página con el resumen del pedido: cantidad, páginas, papel y color.
+101| También dice que la numeración ya va en el PDF, para no hacerla dos veces.
+102| Dos cosas las rellena a mano: troquelado y boletos por talonario.
+103| Envíe la hoja con los PDF y pida una prueba antes de la tirada.
+104| Pida tamaño real, al 100 por ciento, y mida la prueba con la regla.
+105| Pregunte también cuánto tarda, y cuente con unos días de margen.
+106| Avise de que el PDF no lleva sangrado, por si el diseño lo necesita.
+107| Y acuerde quién ordena los boletos, si la imprenta o la banda.
+108| Una imprenta corta muchas hojas a la vez, y ya vio lo que pasa.
+109| En resumen: elija el tamaño pensando en quién va a leer el boleto.
+110| Ajuste el máximo por archivo y active las marcas de corte.
+111| Imprima una hoja al 100 por ciento y mídala.
+112| Corte hoja a hoja, o un talonario entero, y junte en orden.
+113| Escriba los números en la tapa y guarde los archivos hasta el sorteo.
+114| En la descripción está la guía para imprentas, para quien vaya a imprimir.
+115| Con los talonarios en la mano, falta venderlos sin perder la cuenta.
+116| De eso trata el vídeo sobre ventas y cuentas. ¡Buen corte!

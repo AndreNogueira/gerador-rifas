@@ -1,0 +1,585 @@
+1
+00:00:00,000 --> 00:00:06,259
+Cineva scoate un bilet din bol, citește
+numărul, și câștigă vărul președintelui.
+
+2
+00:00:06,339 --> 00:00:09,913
+A fost noroc. Dar cine
+din sală crede asta?
+
+3
+00:00:09,993 --> 00:00:14,164
+Cu un bol de bilețele,
+ai doar cuvântul organizatorului.
+
+4
+00:00:14,244 --> 00:00:19,534
+În videoclip facem o tragere pe
+care oricine o poate repeta acasă.
+
+5
+00:00:19,614 --> 00:00:25,052
+Întâi vedem de ce merge.
+Apoi tragem un premiu, și pe urmă trei.
+
+6
+00:00:25,132 --> 00:00:32,300
+Folosim pagina „Tragere” din
+Generator de tombolă, fără cont.
+
+7
+00:00:32,800 --> 00:00:36,944
+Lasă calculatoarele puțin
+și gândește-te la o rețetă.
+
+8
+00:00:37,024 --> 00:00:41,942
+Cu aceleași ingrediente și pași,
+iese mereu aceeași prăjitură.
+
+9
+00:00:42,022 --> 00:00:47,786
+Aici sunt trei: ce numere intră,
+câte se trag și un cod.
+
+10
+00:00:47,866 --> 00:00:52,854
+Pașii sunt publici. Sunt scriși pe site,
+pentru cine vrea să-i citească.
+
+11
+00:00:52,934 --> 00:00:59,001
+Cine are cele trei ingrediente
+ajunge la același câștigător.
+
+12
+00:00:59,081 --> 00:01:02,591
+Dar e aici o capcană,
+pe care merită s-o înțelegi bine.
+
+13
+00:01:02,671 --> 00:01:07,660
+Dacă rețeta e publică, cine alege
+codul poate alege rezultatul.
+
+14
+00:01:07,740 --> 00:01:11,602
+Ar ajunge să încerce coduri
+până iese numărul vărului.
+
+15
+00:01:11,682 --> 00:01:15,474
+Și nimeni n-ar observa,
+pentru că socoteala ar fi corectă.
+
+16
+00:01:15,554 --> 00:01:18,642
+Deci codul trebuie să
+îndeplinească două condiții.
+
+17
+00:01:18,722 --> 00:01:22,585
+Nimeni nu-l poate alege, nici
+măcar organizatorul tombolei.
+
+18
+00:01:22,665 --> 00:01:28,520
+Și nimeni nu-l poate ști
+înainte să se încheie vânzarea.
+
+19
+00:01:28,600 --> 00:01:33,265
+Există un serviciu public care face
+exact asta, și se numește drand.
+
+20
+00:01:33,345 --> 00:01:39,196
+Mai multe organizații publică împreună
+o valoare aleatorie, la intervale fixe.
+
+21
+00:01:39,276 --> 00:01:44,778
+Fiecare valoare are un număr de rundă
+și rămâne publică pentru oricine.
+
+22
+00:01:44,858 --> 00:01:49,244
+Niciun club, școală sau
+site nu alege ce iese.
+
+23
+00:01:49,324 --> 00:01:54,268
+Un amănunt: când apeși, browserul
+tău se conectează la acel serviciu.
+
+24
+00:01:54,348 --> 00:01:58,420
+Site-ul te anunță aici, înainte s-o facă.
+
+25
+00:01:58,500 --> 00:02:04,228
+Exemplul e inventat: un club de
+ciclism cu 800 de bilete de vândut.
+
+26
+00:02:04,308 --> 00:02:08,933
+Premiile sunt o bicicletă,
+o cască și un termos.
+
+27
+00:02:09,013 --> 00:02:15,108
+Înainte de primul bilet, clubul scrie
+patru lucruri și le arată tuturor.
+
+28
+00:02:15,188 --> 00:02:20,475
+Cine citește foaia trebuie să poată
+reface tragerea fără să te sune.
+
+29
+00:02:20,555 --> 00:02:24,592
+Când e tragerea: duminică,
+la cinci după-amiaza, la sediu.
+
+30
+00:02:24,672 --> 00:02:29,223
+De unde vine codul: de la drand,
+cerut o singură dată, la ora aceea.
+
+31
+00:02:29,303 --> 00:02:32,458
+Ce numere intră: doar biletele vândute.
+
+32
+00:02:32,538 --> 00:02:37,575
+Și ce se întâmplă cu un premiu
+pe care nu-l ridică nimeni.
+
+33
+00:02:37,655 --> 00:02:41,324
+„O singură dată” e cel mai
+important din lista asta.
+
+34
+00:02:41,404 --> 00:02:46,691
+Butonul aduce mereu cel mai nou cod.
+Dacă apeși iar, aduce altul.
+
+35
+00:02:46,771 --> 00:02:52,572
+Cine apasă până îi place rezultatul,
+alege. Și o luăm de la capăt.
+
+36
+00:02:52,652 --> 00:02:58,233
+Arată metoda și celui care dă
+autorizația, înainte să vinzi.
+
+37
+00:02:58,313 --> 00:03:05,320
+Întreabă la primărie.
+Pot exista reguli pentru tragere.
+
+38
+00:03:05,400 --> 00:03:10,176
+E duminică. Înainte să atingi
+calculatorul, vânzarea se oprește.
+
+39
+00:03:10,256 --> 00:03:14,561
+Se numără taloanele și se vede
+ce numere rămân pe dinafară.
+
+40
+00:03:14,641 --> 00:03:19,652
+Clubul a vândut de la 1 la 611,
+fără 13, care s-a rupt.
+
+41
+00:03:19,732 --> 00:03:24,977
+Pe pagină scriem primul și ultimul
+număr al tombolei: 1 și 800.
+
+42
+00:03:25,057 --> 00:03:30,460
+La „Sari peste numere” intră cele excluse:
+13, virgulă, 612 liniuță 800.
+
+43
+00:03:30,540 --> 00:03:35,707
+Un interval se scrie cu liniuță.
+Nu trebuie pus număr cu număr.
+
+44
+00:03:35,787 --> 00:03:41,659
+Dacă ai vândut pe sărite,
+ia-ți tot timpul cu lista asta.
+
+45
+00:03:41,739 --> 00:03:47,298
+Roagă doi oameni s-o verifice pe taloane:
+unul citește, altul bifează.
+
+46
+00:03:47,378 --> 00:03:53,093
+Citește lista cu voce tare și
+întreabă dacă e ceva de corectat.
+
+47
+00:03:53,173 --> 00:03:59,059
+Acum ori niciodată: dacă schimbi
+lista după, se schimbă rezultatul.
+
+48
+00:03:59,559 --> 00:04:03,081
+Mai e o cale, bună când sunt multe goluri:
+
+49
+00:04:03,161 --> 00:04:05,901
+„Participă doar numerele dintr-o listă”.
+
+50
+00:04:05,981 --> 00:04:12,009
+Deschizi lista biletelor, alegi coloana
+numerelor și rândurile care intră.
+
+51
+00:04:12,089 --> 00:04:16,708
+De exemplu, doar cele cu
+coloana de plată completată.
+
+52
+00:04:16,788 --> 00:04:22,347
+Lista se citește pe aparatul tău:
+numele și contactele nu se trimit.
+
+53
+00:04:22,427 --> 00:04:28,143
+Pagina spune câte numere intră și
+arată un fel de sigiliu al listei.
+
+54
+00:04:28,223 --> 00:04:34,500
+Anunță și sigiliul: dacă umblă
+cineva la listă, se schimbă.
+
+55
+00:04:35,000 --> 00:04:38,338
+Începem cu cazul cel mai
+simplu: un singur premiu.
+
+56
+00:04:38,418 --> 00:04:42,411
+La „Câte numere să se
+tragă” lăsăm 1. E ora cinci.
+
+57
+00:04:42,491 --> 00:04:47,482
+Apăsăm o dată pe „Ia codul de la drand”.
+
+58
+00:04:47,982 --> 00:04:53,502
+Câmpul are acum cuvântul drand,
+runda și o valoare lungă.
+
+59
+00:04:53,582 --> 00:04:59,320
+Dacă e în direct, arată
+codul tuturor și fă-i o poză.
+
+60
+00:04:59,400 --> 00:05:03,373
+Abia apoi apăsăm „Trage”.
+
+61
+00:05:04,873 --> 00:05:10,538
+Iată câștigătorul. Numărul nu
+mai depinde de nimeni din sală.
+
+62
+00:05:10,618 --> 00:05:17,500
+Cu aceleași date iese din
+nou la fel. Să verificăm.
+
+63
+00:05:18,000 --> 00:05:21,838
+Și dacă sunt mai multe
+premii? Sunt două căi.
+
+64
+00:05:21,918 --> 00:05:26,660
+Cea mai rapidă: trei numere
+deodată, cu un singur cod.
+
+65
+00:05:26,740 --> 00:05:31,934
+Ies în ordine: primul pentru
+premiul întâi, și tot așa.
+
+66
+00:05:32,014 --> 00:05:36,681
+Cealaltă face mai mult spectacol:
+un cod pentru fiecare premiu.
+
+67
+00:05:36,761 --> 00:05:41,126
+Activăm opțiunea „Mai multe premii,
+fiecare cu propriul cod”.
+
+68
+00:05:41,206 --> 00:05:44,592
+Și folosim „Adăugați un
+premiu” până avem trei.
+
+69
+00:05:44,672 --> 00:05:49,640
+Cerem primul cod, așteptăm un
+minut și îl cerem pe al doilea.
+
+70
+00:05:49,720 --> 00:05:54,613
+E timp ca drand să publice o
+valoare nouă, și sala să aplaude.
+
+71
+00:05:54,693 --> 00:06:01,015
+Nu uita să anunți din timp și orele astea.
+
+72
+00:06:01,515 --> 00:06:06,029
+Cu cele trei coduri puse, tragem.
+
+73
+00:06:07,529 --> 00:06:13,620
+Un număr care a câștigat nu
+mai iese pentru alt premiu.
+
+74
+00:06:13,700 --> 00:06:18,729
+Dacă ai proiector, scrie titlul
+tombolei și apasă butonul ăsta:
+
+75
+00:06:18,809 --> 00:06:22,292
+„Afișează pe tot ecranul”.
+
+76
+00:06:22,792 --> 00:06:28,813
+Ecranul numără invers și arată
+numărul câștigător, premiu cu premiu.
+
+77
+00:06:28,893 --> 00:06:32,855
+Butonul „Citește cu voce tare”
+ajută într-o sală gălăgioasă.
+
+78
+00:06:32,935 --> 00:06:38,400
+Iar „Premiul următor”
+trece la premiul următor.
+
+79
+00:06:40,900 --> 00:06:45,124
+Avem câștigători. Rămâne să-i
+convingem pe cei absenți.
+
+80
+00:06:45,204 --> 00:06:49,357
+Urmează ce niciun bol de
+bilețele nu poate face.
+
+81
+00:06:49,437 --> 00:06:53,942
+Apăsăm „Copiază linkul” și
+îl trimitem pe alt telefon.
+
+82
+00:06:54,022 --> 00:06:58,246
+Linkul duce numerele,
+lista celor sărite și codurile.
+
+83
+00:06:58,326 --> 00:07:05,470
+Telefonul ăsta a refăcut singur socoteala
+și a ajuns la aceiași câștigători.
+
+84
+00:07:05,970 --> 00:07:11,181
+Schimbă o singură literă din cod:
+rezultatul se schimbă complet.
+
+85
+00:07:11,261 --> 00:07:16,261
+Cine nu se încrede în link scrie
+totul de mână și apasă butonul.
+
+86
+00:07:16,341 --> 00:07:21,764
+Iar cine nu se încrede în site urmează
+metoda din ghid în alt program.
+
+87
+00:07:21,844 --> 00:07:27,920
+Ghidul are explicația gata de
+tipărit, pentru cine o cere.
+
+88
+00:07:28,000 --> 00:07:32,372
+Mai rămâne de dat bicicleta.
+Pentru asta e „Cardul câștigătorului”.
+
+89
+00:07:32,452 --> 00:07:36,129
+Scriem premiul, alegem
+numărul și un model.
+
+90
+00:07:36,209 --> 00:07:41,346
+Alege același model ca la bilete,
+să se potrivească totul.
+
+91
+00:07:41,426 --> 00:07:46,077
+Iese o pagină de proiectat,
+sau de tipărit pentru poză.
+
+92
+00:07:46,157 --> 00:07:50,111
+Înainte de aplauze, cere biletul
+și compară-l cu taloanul.
+
+93
+00:07:50,191 --> 00:07:56,700
+Apoi, „Distribuie rezultatul”
+trimite numerele și linkul în grup.
+
+94
+00:07:57,200 --> 00:08:02,527
+Sunt întrebări care apar mereu.
+E bine să ai răspunsul pregătit.
+
+95
+00:08:02,607 --> 00:08:06,742
+Prima: și dacă pică
+internetul la ora cinci?
+
+96
+00:08:06,822 --> 00:08:11,990
+Dacă drand nu răspunde, pagina
+te anunță și poți încerca iar.
+
+97
+00:08:12,070 --> 00:08:17,318
+Stabilește dinainte ce faci:
+de exemplu, aștepți o jumătate de oră.
+
+98
+00:08:17,398 --> 00:08:22,964
+Ce nu poți face e să inventezi
+un cod pe fugă, în fața tuturor.
+
+99
+00:08:23,044 --> 00:08:28,610
+A doua: și dacă tombola are serii,
+A și B, cu aceleași numere?
+
+100
+00:08:28,690 --> 00:08:34,256
+Pagina trage numere, nu litere.
+42 poate fi al două persoane.
+
+101
+00:08:34,336 --> 00:08:40,379
+Cel mai simplu: un premiu
+pe serie, și tragi câte una.
+
+102
+00:08:40,459 --> 00:08:45,230
+Dacă n-ai tipărit încă, folosește
+o numerotare continuă, fără serii.
+
+103
+00:08:45,310 --> 00:08:49,127
+A treia: și dacă cel care
+a câștigat nu e în sală?
+
+104
+00:08:49,207 --> 00:08:54,375
+Pentru asta e lista vânzărilor,
+cu nume și contact.
+
+105
+00:08:54,455 --> 00:08:59,067
+Dacă nu apare nimeni,
+respectă regula scrisă pe afiș.
+
+106
+00:08:59,147 --> 00:09:05,020
+Nu trage din nou doar fiindcă
+ar fi comod să închei seara.
+
+107
+00:09:05,100 --> 00:09:08,774
+La final, e bine să știi
+ce nu este pagina asta.
+
+108
+00:09:08,854 --> 00:09:13,054
+Nu ține loc de autorizație și
+nu dă tragerii valoare legală.
+
+109
+00:09:13,134 --> 00:09:17,860
+În unele locuri se poate cere
+altă metodă sau un juriu prezent.
+
+110
+00:09:17,940 --> 00:09:23,566
+Nici nu știe ce bilete ai vândut.
+Lista e a ta și trebuie să fie corectă.
+
+111
+00:09:23,646 --> 00:09:28,921
+Ce face e să ia alegerea
+din mâinile organizatorului.
+
+112
+00:09:29,001 --> 00:09:33,952
+Pe scurt: anunță ora, închide lista,
+cere codul o singură dată.
+
+113
+00:09:34,032 --> 00:09:39,283
+Și trimite linkul, ca oricine
+să poată reface socoteala.
+
+114
+00:09:39,363 --> 00:09:44,764
+Înainte de ziua cea mare, repetă.
+Scrie orice cuvânt drept cod și trage.
+
+115
+00:09:44,844 --> 00:09:50,245
+Fă-o cu cei care ajută,
+pe calculator și în sala tragerii.
+
+116
+00:09:50,325 --> 00:09:55,576
+Vezi dacă ajunge internetul și dacă
+ultimul rând poate citi numerele.
+
+117
+00:09:55,656 --> 00:10:01,658
+Apoi șterge tot, să nu se
+confunde repetiția cu tragerea.
+
+118
+00:10:01,738 --> 00:10:07,064
+Ghidul complet e în descriere.
+Fă azi o tragere de probă.
+
+119
+00:10:07,144 --> 00:10:13,600
+Așa, în ziua adevărată,
+te mai gândești doar la aplauze.

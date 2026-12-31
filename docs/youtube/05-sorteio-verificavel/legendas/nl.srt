@@ -1,0 +1,580 @@
+1
+00:00:00,000 --> 00:00:06,259
+Iemand trekt een briefje uit de kom,
+en de prijs gaat naar de neef van de baas.
+
+2
+00:00:06,339 --> 00:00:09,913
+Het was geluk. Maar wie
+in de zaal gelooft dat?
+
+3
+00:00:09,993 --> 00:00:14,164
+Met een kom briefjes heb je alleen
+het woord van de organisator.
+
+4
+00:00:14,244 --> 00:00:19,534
+In deze video doen we een trekking
+die iedereen thuis kan herhalen.
+
+5
+00:00:19,614 --> 00:00:25,052
+Eerst waarom het werkt.
+Dan trekken we één prijs, en daarna drie.
+
+6
+00:00:25,132 --> 00:00:32,300
+We gebruiken de pagina “Trekking” van
+de Loterijgenerator, zonder account.
+
+7
+00:00:32,800 --> 00:00:36,944
+Vergeet de computers even
+en denk aan een recept.
+
+8
+00:00:37,024 --> 00:00:41,942
+Met dezelfde ingrediënten en
+stappen komt altijd dezelfde taart.
+
+9
+00:00:42,022 --> 00:00:47,786
+Hier zijn het er drie: welke nummers,
+hoeveel er getrokken worden en een code.
+
+10
+00:00:47,866 --> 00:00:52,854
+De stappen zijn openbaar en staan
+op de site voor wie wil lezen.
+
+11
+00:00:52,934 --> 00:00:59,001
+Wie de drie ingrediënten heeft,
+komt bij dezelfde winnaar.
+
+12
+00:00:59,081 --> 00:01:02,591
+Maar hier zit een valkuil
+die je moet snappen.
+
+13
+00:01:02,671 --> 00:01:07,660
+Is het recept openbaar, dan kiest
+wie de code kiest ook de uitslag.
+
+14
+00:01:07,740 --> 00:01:11,602
+Je hoeft maar codes te proberen
+tot het nummer van de neef komt.
+
+15
+00:01:11,682 --> 00:01:15,474
+En niemand merkt het, want de som klopt.
+
+16
+00:01:15,554 --> 00:01:18,642
+De code moet dus aan
+twee voorwaarden voldoen.
+
+17
+00:01:18,722 --> 00:01:22,585
+Niemand mag hem kiezen,
+ook niet de organisatie.
+
+18
+00:01:22,665 --> 00:01:28,520
+En niemand mag hem kennen
+voor de verkoop voorbij is.
+
+19
+00:01:28,600 --> 00:01:33,265
+Er is een openbare dienst
+die precies dat doet: drand.
+
+20
+00:01:33,345 --> 00:01:39,196
+Meerdere organisaties publiceren samen
+op vaste tijden een willekeurige waarde.
+
+21
+00:01:39,276 --> 00:01:44,778
+Elke waarde heeft een rondenummer
+en blijft voor iedereen zichtbaar.
+
+22
+00:01:44,858 --> 00:01:49,244
+Geen club, school of site
+kiest wat eruit komt.
+
+23
+00:01:49,324 --> 00:01:54,268
+Een detail: bij het klikken maakt je
+browser verbinding met die dienst.
+
+24
+00:01:54,348 --> 00:01:58,420
+De site zegt dat hier, voor je het doet.
+
+25
+00:01:58,500 --> 00:02:04,228
+Ons voorbeeld is verzonnen:
+een wielerclub met 800 loten.
+
+26
+00:02:04,308 --> 00:02:08,933
+De prijzen: een fiets,
+een helm en een thermosfles.
+
+27
+00:02:09,013 --> 00:02:15,108
+Voor het eerste lot schrijft de club
+vier dingen op en toont ze aan iedereen.
+
+28
+00:02:15,188 --> 00:02:20,475
+Wie het blad leest, kan de
+trekking herhalen zonder te bellen.
+
+29
+00:02:20,555 --> 00:02:24,592
+Wanneer: zondag om vijf
+uur, in het clublokaal.
+
+30
+00:02:24,672 --> 00:02:29,223
+Vanwaar de code komt: van drand,
+één keer opgevraagd, op dat uur.
+
+31
+00:02:29,303 --> 00:02:32,458
+Welke nummers: alleen de verkochte loten.
+
+32
+00:02:32,538 --> 00:02:37,575
+En wat er gebeurt met een
+prijs die niemand ophaalt.
+
+33
+00:02:37,655 --> 00:02:41,324
+‘Eén keer’ is het
+belangrijkste op die lijst.
+
+34
+00:02:41,404 --> 00:02:46,691
+De knop haalt altijd de nieuwste code.
+Later klikken geeft een andere.
+
+35
+00:02:46,771 --> 00:02:52,572
+Klikken tot het bevalt is kiezen.
+Dan staan we weer bij het begin.
+
+36
+00:02:52,652 --> 00:02:58,233
+Toon de methode ook aan wie de
+vergunning geeft, voor de verkoop.
+
+37
+00:02:58,313 --> 00:03:05,320
+Vraag bij de gemeente: er kunnen
+regels zijn voor de trekking.
+
+38
+00:03:05,400 --> 00:03:10,176
+Zondag. Voor iemand de computer
+aanraakt, stopt de verkoop.
+
+39
+00:03:10,256 --> 00:03:14,561
+De stroken worden geteld:
+welke nummers vallen weg?
+
+40
+00:03:14,641 --> 00:03:19,652
+De club verkocht 1 tot 611,
+behalve 13, dat gescheurd is.
+
+41
+00:03:19,732 --> 00:03:24,977
+Op de pagina typen we het eerste
+en laatste nummer: 1 en 800.
+
+42
+00:03:25,057 --> 00:03:30,460
+Bij “Nummers overslaan” komen:
+13, komma, 612 streepje 800.
+
+43
+00:03:30,540 --> 00:03:35,707
+Een reeks schrijf je met een
+streepje, niet één voor één.
+
+44
+00:03:35,787 --> 00:03:41,659
+Verkocht je met gaten, neem
+dan alle tijd voor deze lijst.
+
+45
+00:03:41,739 --> 00:03:47,298
+Laat twee mensen nakijken met de
+stroken: één leest, één vinkt.
+
+46
+00:03:47,378 --> 00:03:53,093
+Lees de lijst voor en vraag of
+iemand iets moet verbeteren.
+
+47
+00:03:53,173 --> 00:03:59,059
+Nu of nooit: later wijzigen
+verandert de uitslag.
+
+48
+00:03:59,559 --> 00:04:03,081
+Er is een andere manier,
+handig bij veel gaten:
+
+49
+00:04:03,161 --> 00:04:05,901
+“Alleen de nummers op een lijst doen mee”.
+
+50
+00:04:05,981 --> 00:04:12,009
+Je opent de lotenlijst, kiest de
+nummerkolom en de rijen die meedoen.
+
+51
+00:04:12,089 --> 00:04:16,708
+Bijvoorbeeld alleen die met
+de betaalkolom ingevuld.
+
+52
+00:04:16,788 --> 00:04:22,347
+De lijst wordt op je toestel gelezen:
+namen worden niet verzonden.
+
+53
+00:04:22,427 --> 00:04:28,143
+De pagina zegt hoeveel nummers
+meedoen en toont een soort zegel.
+
+54
+00:04:28,223 --> 00:04:34,500
+Meld ook dat zegel: wie de
+lijst wijzigt, verandert het.
+
+55
+00:04:35,000 --> 00:04:38,338
+Het eenvoudigste geval eerst: één prijs.
+
+56
+00:04:38,418 --> 00:04:42,411
+Bij “Hoeveel nummers trekken”
+staat 1. Het is vijf uur.
+
+57
+00:04:42,491 --> 00:04:47,482
+We klikken één keer op
+“Code ophalen bij drand”.
+
+58
+00:04:47,982 --> 00:04:53,502
+Het veld bevat nu drand,
+het rondenummer en een lange waarde.
+
+59
+00:04:53,582 --> 00:04:59,320
+Ben je live? Toon de code aan
+iedereen en neem er een foto van.
+
+60
+00:04:59,400 --> 00:05:03,373
+Pas dan klikken we op “Trekken”.
+
+61
+00:05:04,873 --> 00:05:10,538
+Daar is de winnaar. Dit nummer
+hangt van niemand in de zaal af.
+
+62
+00:05:10,618 --> 00:05:17,500
+Met dezelfde gegevens komt
+weer hetzelfde uit. Kijk maar.
+
+63
+00:05:18,000 --> 00:05:21,838
+En bij meer prijzen?
+Er zijn twee manieren.
+
+64
+00:05:21,918 --> 00:05:26,660
+Het snelst: drie nummers
+tegelijk, met één code.
+
+65
+00:05:26,740 --> 00:05:31,934
+Ze komen op volgorde: het eerste
+voor de eerste prijs, enzovoort.
+
+66
+00:05:32,014 --> 00:05:36,681
+Meer spektakel: een code per prijs.
+
+67
+00:05:36,761 --> 00:05:41,126
+We zetten de optie “Meerdere prijzen,
+elk met een eigen code” aan.
+
+68
+00:05:41,206 --> 00:05:44,592
+Met “Prijs toevoegen”
+tot we er drie hebben.
+
+69
+00:05:44,672 --> 00:05:49,640
+Eerste code, een minuut
+wachten, tweede code.
+
+70
+00:05:49,720 --> 00:05:54,613
+Zo publiceert drand een nieuwe
+waarde en kan de zaal klappen.
+
+71
+00:05:54,693 --> 00:06:01,015
+Kondig ook die uren op voorhand aan.
+
+72
+00:06:01,515 --> 00:06:06,029
+Met de drie codes op
+hun plaats trekken we.
+
+73
+00:06:07,529 --> 00:06:13,620
+Een nummer dat al won, komt niet nog eens.
+
+74
+00:06:13,700 --> 00:06:18,729
+Is er een beamer, typ de
+titel en klik op deze knop:
+
+75
+00:06:18,809 --> 00:06:22,292
+“Op volledig scherm tonen”.
+
+76
+00:06:22,792 --> 00:06:28,813
+Het scherm telt af en toont elk
+winnend nummer, prijs per prijs.
+
+77
+00:06:28,893 --> 00:06:32,855
+De knop “Hardop voorlezen”
+helpt in een lawaaierige zaal.
+
+78
+00:06:32,935 --> 00:06:38,400
+En “Volgende prijs” gaat naar de volgende.
+
+79
+00:06:40,900 --> 00:06:45,124
+We hebben winnaars. Nu wie
+er niet bij was overtuigen.
+
+80
+00:06:45,204 --> 00:06:49,357
+Nu komt wat geen kom met briefjes kan.
+
+81
+00:06:49,437 --> 00:06:53,942
+We klikken op “Link kopiëren” en
+sturen die naar een andere gsm.
+
+82
+00:06:54,022 --> 00:06:58,246
+De link bevat de nummers,
+de overgeslagen lijst en de codes.
+
+83
+00:06:58,326 --> 00:07:05,470
+Deze gsm rekende alles opnieuw
+uit en kreeg dezelfde winnaars.
+
+84
+00:07:05,970 --> 00:07:11,181
+Verander één teken van de code:
+de uitslag wordt helemaal anders.
+
+85
+00:07:11,261 --> 00:07:16,261
+Vertrouw je de link niet,
+typ dan alles in en klik zelf.
+
+86
+00:07:16,341 --> 00:07:21,764
+Vertrouw je de site niet, volg de
+methode in een ander programma.
+
+87
+00:07:21,844 --> 00:07:27,920
+De gids heeft die uitleg
+klaar om te printen.
+
+88
+00:07:28,000 --> 00:07:32,372
+Nu de fiets. Daarvoor is
+er de “Winnaarskaart”.
+
+89
+00:07:32,452 --> 00:07:36,129
+We typen de prijs en
+kiezen nummer en ontwerp.
+
+90
+00:07:36,209 --> 00:07:41,346
+Kies het ontwerp van de loten,
+dan past alles bij elkaar.
+
+91
+00:07:41,426 --> 00:07:46,077
+Eén pagina om te projecteren
+of te printen voor de foto.
+
+92
+00:07:46,157 --> 00:07:50,111
+Vraag voor het applaus het lot
+en vergelijk met de strook.
+
+93
+00:07:50,191 --> 00:07:56,700
+Dan stuurt “Uitslag delen”
+nummers en link naar de groep.
+
+94
+00:07:57,200 --> 00:08:02,527
+Sommige vragen komen altijd.
+Hou de antwoorden klaar.
+
+95
+00:08:02,607 --> 00:08:06,742
+Eerst: wat als om vijf
+uur het internet uitvalt?
+
+96
+00:08:06,822 --> 00:08:11,990
+Antwoordt drand niet, dan meldt de
+pagina het en probeer je opnieuw.
+
+97
+00:08:12,070 --> 00:08:17,318
+Spreek vooraf af wat je dan doet,
+bijvoorbeeld een half uur wachten.
+
+98
+00:08:17,398 --> 00:08:22,964
+Verzin nooit zomaar een
+code voor ieders neus.
+
+99
+00:08:23,044 --> 00:08:28,610
+Ten tweede: wat met series
+A en B met dezelfde nummers?
+
+100
+00:08:28,690 --> 00:08:34,256
+Deze pagina trekt nummers, geen letters.
+42 kan van twee mensen zijn.
+
+101
+00:08:34,336 --> 00:08:40,379
+Het eenvoudigst: een prijs per
+serie, één voor één getrokken.
+
+102
+00:08:40,459 --> 00:08:45,230
+Nog niet geprint? Gebruik dan
+één doorlopende nummering.
+
+103
+00:08:45,310 --> 00:08:49,127
+Ten derde: wat als de winnaar er niet is?
+
+104
+00:08:49,207 --> 00:08:54,375
+Daarvoor is de verkooplijst,
+met naam en contact.
+
+105
+00:08:54,455 --> 00:08:59,067
+Komt niemand, volg dan
+de regel op de affiche.
+
+106
+00:08:59,147 --> 00:09:05,020
+Trek niet opnieuw alleen
+om de avond af te sluiten.
+
+107
+00:09:05,100 --> 00:09:08,774
+Tot slot: wat deze pagina niet is.
+
+108
+00:09:08,854 --> 00:09:13,054
+Ze vervangt geen vergunning en
+geeft geen juridische waarde.
+
+109
+00:09:13,134 --> 00:09:17,860
+Soms eist men een andere
+methode of een jury ter plaatse.
+
+110
+00:09:17,940 --> 00:09:23,566
+Ze weet ook niet wat je verkocht.
+Die lijst moet kloppen.
+
+111
+00:09:23,646 --> 00:09:28,921
+Ze haalt de keuze uit
+handen van de organisator.
+
+112
+00:09:29,001 --> 00:09:33,952
+Kort: kondig het uur aan, sluit
+de lijst, haal één keer de code.
+
+113
+00:09:34,032 --> 00:09:39,283
+En deel de link, zodat
+iedereen kan narekenen.
+
+114
+00:09:39,363 --> 00:09:44,764
+Oefen eerst: typ een
+woord als code en trek.
+
+115
+00:09:44,844 --> 00:09:50,245
+Met je helpers, op de
+computer en in de zaal.
+
+116
+00:09:50,325 --> 00:09:55,576
+Is er internet en leest de
+achterste rij de cijfers?
+
+117
+00:09:55,656 --> 00:10:01,658
+Wis dan alles, zodat niemand
+de oefening voor echt houdt.
+
+118
+00:10:01,738 --> 00:10:07,064
+De volledige gids staat in de
+beschrijving. Oefen vandaag nog.
+
+119
+00:10:07,144 --> 00:10:13,600
+Zo hoef je op de grote dag
+alleen aan het applaus te denken.

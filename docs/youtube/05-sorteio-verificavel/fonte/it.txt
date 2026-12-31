@@ -1,0 +1,119 @@
+001| Qualcuno pesca un foglietto, legge il numero, e vince il cugino del presidente.
+002| È stata fortuna. Ma chi in sala ci crede?
+003| Con una ciotola di foglietti, c'è solo la parola di chi organizza.
+004| In questo video facciamo un'estrazione che chiunque può rifare a casa.
+005| Prima vediamo perché funziona. Poi estraiamo un premio, e poi tre.
+006| Usiamo la pagina {t:web_sorteio} del {n:app_nome}, senza account.
+007| Lasci stare i computer un attimo e pensi a una ricetta.
+008| Con gli stessi ingredienti e passaggi, esce sempre la stessa torta.
+009| Qui gli ingredienti sono tre: i numeri in gara, quanti estrarne e un codice.
+010| I passaggi sono pubblici. Sono scritti nel sito, per chi vuole leggerli.
+011| Chi ha i tre ingredienti arriva allo stesso vincitore.
+012| Ma c'è una trappola, che conviene capire bene.
+013| Se la ricetta è pubblica, chi sceglie il codice può scegliere il risultato.
+014| Basterebbe provare codici finché esce il numero del cugino.
+015| E nessuno se ne accorgerebbe, perché il conto sarebbe giusto.
+016| Quindi il codice deve rispettare due condizioni.
+017| Nessuno può sceglierlo, nemmeno chi organizza la lotteria.
+018| E nessuno può conoscerlo prima che finisca la vendita.
+019| C'è un servizio pubblico che fa proprio questo, e si chiama drand.
+020| Più organizzazioni insieme pubblicano un valore casuale, a intervalli fissi.
+021| Ogni valore ha un numero di round e resta pubblico per chi vuole vederlo.
+022| Nessun club, nessuna scuola e nessun sito sceglie cosa esce.
+023| Un dettaglio: cliccando, il suo browser si collega a quel servizio.
+024| Il sito la avvisa qui, prima di farlo.
+025| L'esempio è inventato: un club ciclistico con 800 biglietti da vendere.
+026| I premi sono una bici, un casco e una borraccia termica.
+027| Prima del primo biglietto, il club scrive quattro cose e le mostra a tutti.
+028| Chi legge quel foglio deve poter rifare l'estrazione senza chiamarla.
+029| Quando si estrae: domenica, alle cinque del pomeriggio, in sede.
+030| Da dove viene il codice: da drand, chiesto una volta sola, a quell'ora.
+031| Quali numeri entrano: solo i biglietti venduti.
+032| E cosa succede a un premio che nessuno ritira.
+033| «Una volta sola» è la cosa più importante di questa lista.
+034| Il pulsante dà sempre il codice più recente. Ricliccare ne dà un altro.
+035| Cliccare finché piace il risultato è scegliere. Si torna da capo.
+036| Mostri il metodo anche a chi dà l'autorizzazione, prima di vendere.
+037| Chieda in comune. Possono esserci regole per l'estrazione.
+038| È domenica. Prima di toccare il computer, la vendita si chiude.
+039| Si contano le matrici e si vede quali numeri restano fuori.
+040| Il club ha venduto da 1 a 611, tranne il 13, che si è strappato.
+041| Nella pagina scriviamo il primo e l'ultimo numero: 1 e 800.
+042| In {t:web_saltar} vanno gli esclusi: 13, virgola, 612 trattino 800.
+043| Un intervallo si scrive con un trattino. Non serve elencarli uno a uno.
+044| Se ha venduto a salti, si prenda tutto il tempo per questa lista.
+045| La faccia controllare da due persone sulle matrici: una legge, una spunta.
+046| Legga la lista ad alta voce e chieda se c'è da correggere.
+047| Ora o mai più: cambiare la lista dopo cambia il risultato.
+048| C'è un altro modo, utile quando ci sono molti buchi:
+049| {t:web_sorteio_lista}.
+050| Apra l'elenco dei biglietti, scelga la colonna e le righe che entrano.
+051| Per esempio, solo quelle con la colonna del pagamento compilata.
+052| La lista si legge sul suo dispositivo: nomi e contatti non vengono inviati.
+053| La pagina dice quanti numeri entrano e mostra una specie di sigillo.
+054| Annunci anche il sigillo: se qualcuno tocca la lista, cambia.
+055| Cominciamo dal caso più semplice: un solo premio.
+056| In {t:web_sorteio_quantos} resta 1. Sono le cinque.
+057| Clicchiamo una volta su {t:web_sorteio_drand}.
+058| Il campo ora ha la parola drand, il round e un valore lungo.
+059| Se è dal vivo, mostri il codice a tutti e lo fotografi.
+060| Solo dopo clicchiamo su {t:web_sorteio_sortear}.
+061| Ecco il vincitore. Questo numero non dipende più da nessuno in sala.
+062| Con gli stessi dati, esce di nuovo lo stesso. Verifichiamo.
+063| E con più di un premio? Ci sono due strade.
+064| La più rapida: tre numeri in una volta, con un solo codice.
+065| Escono in ordine: il primo per il primo premio, e così via.
+066| L'altra fa più spettacolo: un codice per ogni premio.
+067| Attiviamo l'opzione {t:web_sorteio_premios}.
+068| E usiamo {t:web_sorteio_premio_mais} fino ad averne tre.
+069| Chiediamo il primo codice, aspettiamo un minuto e chiediamo il secondo.
+070| Così drand pubblica un valore nuovo, e la sala applaude.
+071| Si ricordi di annunciare in anticipo anche questi orari.
+072| Con i tre codici a posto, estraiamo.
+073| Un numero che ha già vinto non esce per un altro premio.
+074| Se c'è un proiettore, scriva il titolo e clicchi su questo pulsante:
+075| {t:web_palco_abrir}.
+076| Lo schermo fa un conto alla rovescia e mostra il vincitore, uno per volta.
+077| Il pulsante {t:web_sorteio_ler_voz} aiuta in una sala rumorosa.
+078| E {t:web_palco_seguinte} passa al premio dopo.
+079| Ci sono i vincitori. Resta da convincere chi non c'era.
+080| Ora ciò che nessuna ciotola di foglietti sa fare.
+081| Clicchiamo su {t:web_copiar_ligacao} e lo mandiamo a un altro telefono.
+082| Il link porta i numeri, gli esclusi e i codici.
+083| Questo telefono ha rifatto i conti da solo e trovato gli stessi vincitori.
+084| Cambi una sola lettera del codice: il risultato cambia del tutto.
+085| Chi non si fida del link può scrivere tutto a mano e cliccare.
+086| E chi non si fida del sito segue il metodo della guida in un altro programma.
+087| La guida ha quella spiegazione pronta da stampare, per chi la chiede.
+088| Resta da consegnare la bici. Per questo c'è la {t:web_cartao_titulo}.
+089| Scriviamo il premio, scegliamo il numero e un disegno.
+090| Scelga lo stesso disegno dei biglietti, così è tutto coordinato.
+091| Esce una pagina da proiettare, o da stampare per la foto.
+092| Prima di applaudire, chieda il biglietto e lo confronti con la matrice.
+093| Poi {t:web_sorteio_partilhar} manda numeri e link al gruppo.
+094| Certe domande arrivano sempre. Meglio avere la risposta pronta.
+095| La prima: e se internet cade alle cinque?
+096| Se drand non risponde, la pagina avvisa e lascia riprovare.
+097| Decida prima cosa fare: per esempio, aspettare mezz'ora.
+098| Non può inventare un codice in fretta, davanti a tutti.
+099| La seconda: e se ci sono serie, A e B, con gli stessi numeri?
+100| Questa pagina estrae numeri, non lettere. Il 42 può essere di due persone.
+101| La cosa più semplice: un premio per serie, una estrazione alla volta.
+102| Se non ha ancora stampato, usi una numerazione continua, senza serie.
+103| La terza: e se chi ha vinto non è in sala?
+104| Serve l'elenco delle vendite, con nome e contatto.
+105| Se nessuno si presenta, segua la regola scritta sulla locandina.
+106| Non estragga di nuovo solo perché fa comodo chiudere la serata.
+107| Per finire, è bene sapere cosa questa pagina non è.
+108| Non sostituisce un'autorizzazione né dà valore legale all'estrazione.
+109| In alcuni posti possono chiedere un altro metodo, o una giuria presente.
+110| Non sa quali biglietti ha venduto. Quella lista è sua, e dev'essere giusta.
+111| Quello che fa è togliere la scelta di mano a chi organizza.
+112| In breve: annunci l'ora, chiuda la lista, chieda il codice una volta sola.
+113| E condivida il link, così chiunque può rifare i conti.
+114| Prima del giorno, faccia una prova. Scriva una parola come codice ed estragga.
+115| La faccia con chi aiuterà, al computer e nella sala dell'estrazione.
+116| Controlli che internet arrivi e che l'ultima fila legga i numeri.
+117| Poi cancelli tutto, per non confondere prova ed estrazione.
+118| La guida completa è nella descrizione. Faccia oggi un'estrazione di prova.
+119| Così il giorno vero dovrà pensare solo agli applausi.

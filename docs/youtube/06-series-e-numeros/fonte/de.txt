@@ -1,0 +1,105 @@
+001| Vier Losbündel, eines für jede Mannschaft im Verein.
+002| Jedes hat seinen Buchstaben und seine Farbe: A, B, C und D.
+003| Kommt das Geld auf den Tisch, fragt niemand, von wem es ist.
+004| Und liegt ein Abschnitt am Boden, weiß man, wem er gehört.
+005| Das heißt Verkauf nach Serien, und in diesem Video lernen Sie es.
+006| Sie lernen auch, Nummern wegzulassen und später Lose nachzudrucken.
+007| Und am Ende das, was fast alle vergessen: die Ziehung.
+008| Mit Serien gibt es vier Lose mit der Nummer 27. Welches gewinnt?
+009| Unser Beispiel ist erfunden: ein Basketballverein mit vier Mannschaften.
+010| Jede verkauft eigene Lose, um die Fahrten der Saison zu bezahlen.
+011| Die Genehmigung liegt vor. Sonst fragen Sie vorher bei der Gemeinde.
+012| Bevor wir den Generator anfassen, müssen wir wählen.
+013| Erste Möglichkeit: eine durchgehende Nummerierung von 1 bis 400.
+014| Team A nimmt 1 bis 100, Team B 101 bis 200, und so weiter.
+015| Keine Nummer doppelt, und gezogen wird in einem Rutsch.
+016| Der Haken: Los 154 verrät niemandem, dass es zu Team B gehört.
+017| Die zweite sind Serien: Jedes Team hat 1 bis 100, mit eigenem Buchstaben.
+018| Man sieht sofort, wem das Los gehört, und jedes Team zählt einfach ab.
+019| Der Haken: Nummern wiederholen sich, und die Ziehung braucht mehr Sorgfalt.
+020| Eine Ziehung und wenige Verkäufer? Dann durchgehend nummerieren.
+021| Rechnet jede Gruppe für sich ab oder hat eigene Preise: Serien.
+022| Unser Verein will die Teams vergleichen, also nehmen wir Serien.
+023| Das Losdesign steht schon fest. Das war in einem anderen Video.
+024| Direkt zu Schritt 3, den Nummern.
+025| Wir tippen 1 bis 100 ein. So viel hat jedes Team, nicht alle zusammen.
+026| Jetzt das Feld {t:web_prefixos}. Zuerst nur eines: A mit Bindestrich.
+027| Schauen Sie aufs Blatt: Das erste Los heißt jetzt A-0001.
+028| Der Buchstabe steht auch auf dem Abschnitt, neben derselben Nummer.
+029| Der Bindestrich ist kein Muss, trennt aber Buchstabe und Ziffern.
+030| Wir ergänzen die anderen, mit Kommas getrennt: B, C und D.
+031| Die Übersicht: 400 Nummern, in 4 PDFs und auf 80 Blatt Papier.
+032| Hier irren viele: vier Serien zu 100 sind 400 Lose.
+033| Hätten wir 400 eingetippt, kämen 1600 raus.
+034| Ein Präfix hat Regeln. Tippe ich 5 A, lehnt die Seite ab.
+035| Keine Ziffern, sonst verwechselt man sie mit der Losnummer.
+036| Heißen Ihre Klassen 5 A und 5 B, nehmen Sie Buchstaben oder ein Kurzwort.
+037| Erlaubt: Buchstaben, Leerzeichen, Punkt, Bindestrich, Schrägstrich, max. 6.
+038| Bis zu zwölf Serien, alle verschieden.
+039| Großes A und kleines a zählen als dasselbe.
+040| Jetzt schalten wir {t:web_cor_serie} ein.
+041| Die Nummern der Serie A sind rot. Die von B werden blau.
+042| Die Farben wählt die Seite so, dass man sie auf Papier gut unterscheidet.
+043| Die Vorschau zeigt die erste Serie. Die anderen sehen Sie in den Dateien.
+044| Eine gewählte {t:web_cor_numeros} zählt bei Serien nicht mehr.
+045| Drucken Sie schwarz-weiß? Dann verlassen Sie sich nicht auf Farben.
+046| Rot und Blau können zum selben Grau werden. Den Buchstaben sieht man immer.
+047| Oder für jedes Team eine andere Papierfarbe nehmen.
+048| Sieht hübsch aus auf dem Tisch und kostet keine Tinte.
+049| Manche Nummern wollen wir nicht drucken. Dafür gibt es {t:web_saltar}.
+050| Zum Beispiel die 13, die manche nicht mal geschenkt nehmen.
+051| Oder die letzten fünf, als Reserve für die Sponsoren.
+052| Wir tippen 13, Komma, 96 Bindestrich 100. Eine Zahl und ein Bereich.
+053| Bis zu fünfzig davon, immer mit Kommas getrennt.
+054| Jetzt sind es 376 Nummern. Das sind sechs weniger pro Team.
+055| Auf dem Blatt kommt nach der 12 gleich die 14. Keine Lücke.
+056| Übersprungene Nummern gelten für alle Serien, nicht nur für eine.
+057| Sie fehlen auch in der Losliste und im Kontrollblatt.
+058| Notieren Sie, welche fehlen. Das brauchen Sie bei der Ziehung.
+059| Wollen die Sponsoren ihre, drucken Sie sie später extra.
+060| Wir benennen die Dateien und klicken auf {t:gerar}.
+061| Vier PDFs, eins pro Team, mit dem Buchstaben im Namen.
+062| Hat eine Serie mehr als 300 Nummern, wird sie auf mehrere Dateien verteilt.
+063| Dieser Hinweis sagt: Das letzte Blatt jedes Teams ist nicht voll.
+064| Kein Fehler: 94 Lose füllen keine Fünferblätter. Ein Platz bleibt frei.
+065| Wir laden alles als ZIP und schicken jedem Team nur seine Datei.
+066| Oder wir drucken alles im Verein und geben die Bündel geschnitten aus.
+067| So oder so: Notieren Sie, wer wann welches Bündel bekam.
+068| Das {c:web_folha_controlo} hat dieselbe Reihenfolge: erst A, dann B.
+069| Und bei {c:web_exportar_csv} gibt es eine Spalte mit der Serie.
+070| Am Ende liefert jedes Team drei Dinge: Geld, Abschnitte und sein Blatt.
+071| Team B hat in zwei Wochen alles verkauft. Und jetzt?
+072| Zurück zum Generator, gleiches Design, nur das Fehlende bestellen.
+073| Von 101 bis 150, nur mit Präfix B. {t:web_saltar} vorher leeren.
+074| Nie 1 bis 100 neu drucken, sonst sind Lose doppelt im Umlauf.
+075| Zwei Besitzer für eine Nummer: Schlimmeres gibt es bei einer Tombola nicht.
+076| Ein kaputtes Los? Nummer nicht neu vergeben, sondern auf dem Blatt streichen.
+077| Das ändert die Gesamtzahl, also gleich die Ziehungsleitung informieren.
+078| Zurück zur Frage vom Anfang: vier Lose mit der Nummer 27.
+079| Die Seite {t:web_sorteio} zieht Nummern und weiß nichts von Buchstaben.
+080| Kommt die 27, fehlt noch: A, B, C oder D?
+081| Zwei saubere Wege, und beide kündigt man vor dem Verkauf an.
+082| Erstens: ein Preis pro Team und eine eigene Ziehung je Serie.
+083| Jede Ziehung bekommt ihren öffentlichen Code, zu anderer Uhrzeit.
+084| Mit gleichem Code und gleichen Nummern käme viermal dasselbe heraus.
+085| Nehmen Sie jeweils nur die unverkauften Lose dieses Teams raus.
+086| Zweitens, bei nur einem Preis für alle: eine Tabelle.
+087| A hat 1 bis 100, B 101 bis 200, C bis 300, D bis 400.
+088| Die fünfzig, die B nachbestellt hat, kommen ans Ende: 401 bis 450.
+089| Man zieht von 1 bis 450 und liest ab. Kommt 227, gewinnt C-0027.
+090| Und bei 401 gewinnt B-0101. Testen Sie vorher zwei, drei.
+091| Bei {t:web_saltar} die unverkauften Tabellennummern eintragen.
+092| Auch die vom Anfang: Aus 13 werden 13, 113, 213 und 313.
+093| Hängen Sie die Tabelle am Tisch auf, bevor Sie den Ziehungscode holen.
+094| So kann jeder den Weg zum Gewinner nachvollziehen.
+095| Fassen wir zusammen.
+096| Eine Tombola, ein Preis? Durchgehend nummerieren ist am einfachsten.
+097| Leichter zu erklären und noch leichter zu ziehen.
+098| Mehrere Gruppen mit eigener Kasse? Je ein Buchstabe und eine Farbe.
+099| Lesen Sie die Übersicht vorher: Die Summe vervielfacht sich je Serie.
+100| Lassen Sie Nummern weg, legen Sie die Liste zum Kontrollblatt.
+101| Und legen Sie die Ziehungsart vor dem ersten Los fest.
+102| Die Anleitung zum Nummerieren und der Generator-Link stehen unten.
+103| Zur Ziehung gibt es ein eigenes Video auf dem Kanal.
+104| Und falls Ihnen noch das Losdesign fehlt: Auch das haben wir gezeigt.
+105| Guten Verkauf, und möge das beste Team gewinnen.

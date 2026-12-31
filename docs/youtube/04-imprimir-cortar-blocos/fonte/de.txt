@@ -1,0 +1,116 @@
+001| Diesen Stapel Lose habe ich auf einmal geschnitten, damit es schneller geht.
+002| Und jetzt kommt nach der Nummer 1 die 9, und nach der 9 die 17.
+003| Falsch nummeriert hat niemand. Das Problem war, wie geschnitten wurde.
+004| In diesem Video wird aus dem PDF ein Stapel verkaufsfertiger Blöcke.
+005| Ohne vertauschte Nummern, geschrumpfte Lose oder verschwendetes Papier.
+006| Und wenn Sie wollen: wie man alles sauber an eine Druckerei übergibt.
+007| Unser Beispiel ist erfunden: Eine Blaskapelle braucht eine Tuba.
+008| Sie verkauft 800 Lose, und jeder der 20 Musiker nimmt einen Block mit 40.
+009| Vor dem Drucken die erste Entscheidung: wie viele Lose pro Blatt.
+010| Bei den fertigen Designs im {n:app_nome} gibt es drei Größen.
+011| Mit 5 pro Blatt brauchen 800 Lose 160 Blätter.
+012| Mit 8 sind es 100. Mit 10 sind es 80.
+013| Kleiner spart Papier, aber auch die Schrift schrumpft.
+014| Die Kapelle hat Preise mit langen Namen, also die Mitte: 8.
+015| Wir verwenden das Design und fordern 1 bis 800 an.
+016| Gleich kommt eine Warnung, die man verstehen sollte.
+017| Der Generator teilt die Arbeit in Dateien mit je 300 Nummern.
+018| 300 geht aber bei 8 Losen pro Blatt nicht glatt auf.
+019| Wir tippen hier 200 ein, und die Warnung verschwindet.
+020| Das gibt 4 Dateien mit je 25 vollen Blättern. Gleich sehen Sie, wozu.
+021| Und sehen Sie: 25 Blätter zu 8 sind 200 Lose, also fünf Blöcke zu 40.
+022| Jede Datei ergibt genau fünf Blöcke, ohne lose Reste.
+023| Nun das Blatt: Hier wählen Sie Papier, Rand und Lose pro Blatt.
+024| Der Rand ist der weiße Streifen, den viele Drucker nicht erreichen.
+025| Er steht auf 5 Millimetern. Und nur einer mehr?
+026| Sehen Sie bei 6: Statt 8 passen nur noch 5.
+027| Aus 100 Blättern werden 160, wegen eines Millimeters.
+028| Ändern Sie den Rand nur, wenn Ihr Drucker das Design abschneidet.
+029| Zurück auf 5, und wieder passen 8 aufs Blatt.
+030| Dann schalten wir diese Option ein: {t:web_marcas}.
+031| Das sind die kurzen Striche am Rand, die zeigen, wo die Klinge ansetzt.
+032| Sie brauchen mindestens 3 Millimeter Rand.
+033| Sie erscheinen nur bei einem wiederholten Los, wie bei uns.
+034| Enthält Ihr PDF schon das ganze Blatt, schneiden Sie an dessen Linien.
+035| Vor dem Erzeugen noch eine Wahl, die vom Schneiden abhängt.
+036| Sie heißt {t:web_ordem} und hat zwei Optionen.
+037| {t:web_ordem_folha} ist üblich: Die Nummern laufen auf jedem Blatt.
+038| Bei {t:web_ordem_pilha} laufen sie von Blatt zu Blatt, an derselben Stelle.
+039| Dann schneiden Sie alle Blätter einer Datei in einem Zug.
+040| Jeder Stapel ist sortiert: der erste 1 bis 25, der zweite 26 bis 50.
+041| Stapel aufeinanderlegen, fertig.
+042| Toll mit guter Schneidemaschine. Ohne bleiben Sie beim Normalen.
+043| Die Kapelle hat keine für dicke Stapel, also Blatt für Blatt.
+044| Dateien benennen und auf {t:gerar} klicken.
+045| Bei vier Dateien kommen sie in einem komprimierten Ordner.
+046| Jeder Name nennt seine Nummern: 1 bis 200, 201 bis 400.
+047| Nicht gleich alles drucken. Nur Seite eins der ersten Datei.
+048| Suchen Sie die Größenoption, die je nach Programm anders heißt.
+049| Wählen Sie „Tatsächliche Größe“ oder 100 Prozent. Nie „An Seite anpassen“.
+050| Prüfen Sie auch, ob im Drucker dasselbe Papier eingestellt ist: A4.
+051| Jetzt ein Lineal. Unser Los sollte etwa 98 mal 70 Millimeter messen.
+052| Ist es deutlich kleiner, hat der Drucker die Seite verkleinert.
+053| Prüfen Sie auch die vier Ränder: Fehlt etwas vom Design?
+054| Und lesen Sie den kleinsten Text in dem Abstand, wie man ein Los hält.
+055| Bei Schwarz-Weiß prüfen, ob helle Farben noch lesbar sind.
+056| Zuletzt mit dem späteren Stift schreiben und darüberreiben.
+057| Glanzpapier kann verschmieren. Mattes trocknet schnell.
+058| Welches Papier? Normales reicht, wenn alles an einem Nachmittag verkauft wird.
+059| Einen Monat im Portemonnaie? 160-Gramm-Papier hält besser.
+060| Vor dem Paket kaufen ins Handbuch schauen, was der Drucker schafft.
+061| Dann Datei für Datei drucken und die Stapel trennen.
+062| Legen Sie auf jeden Stapel einen Zettel mit seinen Nummern.
+063| Klemmt der Drucker, wissen Sie genau, wo er stehen blieb.
+064| Die Tinte ein paar Minuten trocknen lassen, vor Stapeln oder Schneiden.
+065| Wird die Tinte knapp, werden die letzten blass: vorher prüfen.
+066| Jetzt ans Schneiden. Schauen Sie auf die Nummernfolge auf einem Blatt.
+067| Wie Text: von links nach rechts und von oben nach unten.
+068| Blatt eins hat 1 bis 8. Blatt zwei 9 bis 16.
+069| Am einfachsten: ein Blatt nach dem anderen.
+070| Schneiden, die acht der Reihe nach stapeln, nächstes Blatt.
+071| Bei 100 Blättern dauert das, aber schiefgehen kann kaum etwas.
+072| Mit Schneidemaschine schaffen Sie fünf Blätter auf einmal.
+073| Warum fünf? Weil 5 Blätter zu 8 genau 40 Lose sind: ein Block.
+074| Halten Sie gut fest: Rutscht eines, werden seine Lose schief.
+075| Erst der Mittelschnitt von oben nach unten, dann die anderen.
+076| Danach liegen acht Häufchen da, jedes mit fünf Losen.
+077| Oben liegen die Nummern 1 bis 8. Legen Sie die Häufchen so hin.
+078| Nun von jedem das oberste Los, vom ersten bis zum achten.
+079| Das sind 1 bis 8. Wiederholen, und es kommen 9 bis 16.
+080| Nach fünf Runden ist der Block fertig und geordnet.
+081| Ich hatte alles zusammen geschnitten, ohne diese Option: darum die 9 nach der 1.
+082| Klopfen Sie den Block auf den Tisch, bündig auf der Abschnittseite.
+083| Der Abschnitt ist der linke Streifen mit derselben Nummer.
+084| Dort am Rand mit zwei Klammern heften.
+085| So reißt man das Los ab, und der Abschnitt bleibt im Block.
+086| Ohne Perforation erst an der gestrichelten Linie falzen, mit Lineal.
+087| An einem scharfen Falz reißt Papier viel besser.
+088| Jeder Block bekommt ein Deckblatt mit erster und letzter Nummer.
+089| Und prüfen Sie beide vor der Ausgabe. Zehn Sekunden pro Block.
+090| Ein Unfall passiert immer. Angenommen, Los 250 ist zerrissen.
+091| Nichts neu erzeugen. Die Datei liegt schon auf dem Computer.
+092| Die 250 ist in der zweiten Datei, die bei 201 beginnt.
+093| Suchen Sie die Seite: hier Seite 7, von 249 bis 256.
+094| Nur diese Seite drucken, die 250 ausschneiden, den Rest vernichten.
+095| Wichtig: Diese sieben gibt es schon, und doppelt darf nichts sein.
+096| Auch das zerrissene Los vernichten, aus demselben Grund.
+097| War es schon verkauft, gleich tauschen und notieren.
+098| Keine Schneidemaschine oder Tausende Lose? Fragen Sie eine Druckerei.
+099| Dafür gibt es diesen Knopf: {t:web_ficha_descarregar}.
+100| Eine Seite mit der Bestellung: Menge, Seiten, Papier und Farbe.
+101| Sie sagt auch: Die Nummern sind schon im PDF, also nicht doppelt.
+102| Zwei Dinge tragen Sie ein: Perforation und Lose pro Block.
+103| Schicken Sie den Zettel mit den PDFs und bitten Sie um einen Probedruck.
+104| Originalgröße, 100 Prozent, und den Probedruck nachmessen.
+105| Fragen Sie auch nach der Dauer und planen Sie Puffer ein.
+106| Das PDF hat keinen Beschnitt, damit die Druckerei prüft, ob er nötig ist.
+107| Und klären Sie, wer die Lose sortiert: Druckerei oder Kapelle.
+108| Eine Druckerei schneidet viele Blätter auf einmal. Sie wissen, was passiert.
+109| Kurz: Die Größe nach dem wählen, der das Los lesen wird.
+110| Maximum pro Datei richtig setzen und Schnittmarken einschalten.
+111| Ein Blatt mit 100 Prozent drucken und messen.
+112| Blatt für Blatt schneiden oder blockweise, und in Reihenfolge legen.
+113| Nummern aufs Deckblatt, Dateien bis zur Ziehung aufheben.
+114| Der Leitfaden für Druckereien steht unten, schicken Sie ihn mit.
+115| Haben Sie die Blöcke, gilt es zu verkaufen und das Geld im Blick zu halten.
+116| Darum geht's im Video zu Verkauf und Abrechnung. Gutes Schneiden!

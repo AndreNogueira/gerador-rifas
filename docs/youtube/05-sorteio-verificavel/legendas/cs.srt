@@ -1,0 +1,550 @@
+1
+00:00:00,000 --> 00:00:06,259
+Někdo vytáhne lístek a cena
+připadne bratranci předsedy.
+
+2
+00:00:06,339 --> 00:00:09,913
+Bylo to štěstí. Ale kdo v sále tomu uvěří?
+
+3
+00:00:09,993 --> 00:00:14,164
+S miskou lístků máte jen slovo pořadatele.
+
+4
+00:00:14,244 --> 00:00:19,534
+V tomto videu uděláme losování,
+které si každý zopakuje doma.
+
+5
+00:00:19,614 --> 00:00:25,052
+Nejdřív proč to funguje.
+Pak jedna cena a potom tři.
+
+6
+00:00:25,132 --> 00:00:32,300
+Použijeme stránku „Losování“,
+kterou má Generátor tomboly, bez účtu.
+
+7
+00:00:32,800 --> 00:00:36,944
+Na chvíli zapomeňte na
+počítače a myslete na recept.
+
+8
+00:00:37,024 --> 00:00:41,942
+Stejné suroviny a kroky
+dají vždy stejný koláč.
+
+9
+00:00:42,022 --> 00:00:47,786
+Tady jsou tři: která čísla,
+kolik se losuje a kód.
+
+10
+00:00:47,866 --> 00:00:52,854
+Postup je veřejný a popsaný na webu.
+
+11
+00:00:52,934 --> 00:00:59,001
+Kdo má ty tři suroviny,
+dojde ke stejnému výherci.
+
+12
+00:00:59,081 --> 00:01:02,591
+Je tu ale past, které stojí za to rozumět.
+
+13
+00:01:02,671 --> 00:01:07,660
+Je-li recept veřejný, kdo vybírá
+kód, může vybrat výsledek.
+
+14
+00:01:07,740 --> 00:01:11,602
+Stačilo by zkoušet kódy,
+dokud nevyjde bratrancovo číslo.
+
+15
+00:01:11,682 --> 00:01:15,474
+A nikdo by si nevšiml,
+protože výpočet sedí.
+
+16
+00:01:15,554 --> 00:01:18,642
+Kód tedy musí splnit dvě podmínky.
+
+17
+00:01:18,722 --> 00:01:22,585
+Nikdo ho nesmí vybrat, ani pořadatel.
+
+18
+00:01:22,665 --> 00:01:28,520
+A nikdo ho nesmí znát před koncem prodeje.
+
+19
+00:01:28,600 --> 00:01:33,265
+Existuje veřejná služba,
+která dělá přesně to: drand.
+
+20
+00:01:33,345 --> 00:01:39,196
+Několik organizací spolu pravidelně
+zveřejňuje náhodnou hodnotu.
+
+21
+00:01:39,276 --> 00:01:44,778
+Každá hodnota má číslo kola
+a zůstává dohledatelná.
+
+22
+00:01:44,858 --> 00:01:49,244
+Žádný klub, škola ani
+web nevybírá, co vyjde.
+
+23
+00:01:49,324 --> 00:01:54,268
+Detail: po kliknutí se
+prohlížeč k té službě připojí.
+
+24
+00:01:54,348 --> 00:01:58,420
+Web to tady oznámí, než to uděláte.
+
+25
+00:01:58,500 --> 00:02:04,228
+Příklad je vymyšlený:
+cyklistický klub s 800 losy.
+
+26
+00:02:04,308 --> 00:02:08,933
+Ceny: kolo, helma a termoska.
+
+27
+00:02:09,013 --> 00:02:15,108
+Před prvním losem klub sepíše
+čtyři věci a ukáže všem.
+
+28
+00:02:15,188 --> 00:02:20,475
+Kdo list přečte, zopakuje
+losování bez telefonování.
+
+29
+00:02:20,555 --> 00:02:24,592
+Kdy: v neděli v pět odpoledne, v klubovně.
+
+30
+00:02:24,672 --> 00:02:29,223
+Odkud kód: z drand,
+vyžádaný jednou, v tu hodinu.
+
+31
+00:02:29,303 --> 00:02:32,458
+Která čísla: jen prodané losy.
+
+32
+00:02:32,538 --> 00:02:37,575
+A co s cenou, pro kterou nikdo nepřijde.
+
+33
+00:02:37,655 --> 00:02:41,324
+„Jen jednou“ je na
+seznamu to nejdůležitější.
+
+34
+00:02:41,404 --> 00:02:46,691
+Tlačítko dá vždy nejnovější kód.
+Pozdější klik dá jiný.
+
+35
+00:02:46,771 --> 00:02:52,572
+Klikat, dokud se to nelíbí,
+je vybírat. A jsme na začátku.
+
+36
+00:02:52,652 --> 00:02:58,233
+Metodu ukažte i tomu,
+kdo vydává povolení, před prodejem.
+
+37
+00:02:58,313 --> 00:03:05,320
+Zeptejte se na obci:
+pro losování mohou být pravidla.
+
+38
+00:03:05,400 --> 00:03:10,176
+Neděle. Než se někdo dotkne
+počítače, prodej končí.
+
+39
+00:03:10,256 --> 00:03:14,561
+Spočítají se útržky: která čísla vypadnou?
+
+40
+00:03:14,641 --> 00:03:19,652
+Klub prodal 1 až 611,
+kromě 13, který se roztrhl.
+
+41
+00:03:19,732 --> 00:03:24,977
+Na stránce zadáme první a
+poslední číslo: 1 a 800.
+
+42
+00:03:25,057 --> 00:03:30,460
+Do pole „Přeskočit čísla“:
+13, čárka, 612 pomlčka 800.
+
+43
+00:03:30,540 --> 00:03:35,707
+Rozsah se píše s pomlčkou, ne po jednom.
+
+44
+00:03:35,787 --> 00:03:41,659
+Prodávali jste s mezerami?
+Na seznam si udělejte čas.
+
+45
+00:03:41,739 --> 00:03:47,298
+Ať ho dva zkontrolují podle útržků:
+jeden čte, druhý odškrtává.
+
+46
+00:03:47,378 --> 00:03:53,093
+Seznam přečtěte nahlas
+a zeptejte se na opravy.
+
+47
+00:03:53,173 --> 00:03:59,059
+Teď, nebo nikdy:
+pozdější změna změní výsledek.
+
+48
+00:03:59,559 --> 00:04:03,081
+Je i jiný způsob,
+dobrý při mnoha mezerách:
+
+49
+00:04:03,161 --> 00:04:05,901
+„Losovat jen čísla ze seznamu“.
+
+50
+00:04:05,981 --> 00:04:12,009
+Otevřete seznam losů,
+zvolíte sloupec čísel a řádky.
+
+51
+00:04:12,089 --> 00:04:16,708
+Třeba jen ty s vyplněnou platbou.
+
+52
+00:04:16,788 --> 00:04:22,347
+Seznam se čte ve vašem zařízení:
+jména se neodesílají.
+
+53
+00:04:22,427 --> 00:04:28,143
+Stránka řekne, kolik čísel
+hraje, a ukáže jakousi pečeť.
+
+54
+00:04:28,223 --> 00:04:34,500
+Oznamte i tu pečeť:
+změna seznamu ji změní.
+
+55
+00:04:35,000 --> 00:04:38,338
+Začneme nejjednodušším: jedna cena.
+
+56
+00:04:38,418 --> 00:04:42,411
+V poli „Kolik čísel
+vylosovat“ je 1. Je pět hodin.
+
+57
+00:04:42,491 --> 00:04:47,482
+Jednou klikneme na „Získat kód z drand“.
+
+58
+00:04:47,982 --> 00:04:53,502
+V poli je slovo drand,
+číslo kola a dlouhá hodnota.
+
+59
+00:04:53,582 --> 00:04:59,320
+Živě? Ukažte kód všem a vyfoťte ho.
+
+60
+00:04:59,400 --> 00:05:03,373
+Teprve pak klikneme na „Losovat“.
+
+61
+00:05:04,873 --> 00:05:10,538
+Tady je výherce. Číslo už
+nezávisí na nikom v sále.
+
+62
+00:05:10,618 --> 00:05:17,500
+Se stejnými údaji vyjde totéž. Ověřme to.
+
+63
+00:05:18,000 --> 00:05:21,838
+A když je cen víc? Jsou dvě cesty.
+
+64
+00:05:21,918 --> 00:05:26,660
+Nejrychlejší: tři čísla
+najednou jedním kódem.
+
+65
+00:05:26,740 --> 00:05:31,934
+Vyjdou popořadě:
+první pro první cenu, a tak dál.
+
+66
+00:05:32,014 --> 00:05:36,681
+Víc napětí: kód pro každou cenu.
+
+67
+00:05:36,761 --> 00:05:41,126
+Zapneme volbu „Více cen,
+každá s vlastním kódem“.
+
+68
+00:05:41,206 --> 00:05:44,592
+Tlačítkem „Přidat cenu“ až na tři.
+
+69
+00:05:44,672 --> 00:05:49,640
+První kód, minutu počkat, druhý kód.
+
+70
+00:05:49,720 --> 00:05:54,613
+Tolik drand potřebuje na novou
+hodnotu a sál na potlesk.
+
+71
+00:05:54,693 --> 00:06:01,015
+I tyto časy ohlaste předem.
+
+72
+00:06:01,515 --> 00:06:06,029
+Máme tři kódy, losujeme.
+
+73
+00:06:07,529 --> 00:06:13,620
+Číslo, které už vyhrálo, podruhé nepadne.
+
+74
+00:06:13,700 --> 00:06:18,729
+Máte projektor? Napište název
+a klikněte na toto tlačítko:
+
+75
+00:06:18,809 --> 00:06:22,292
+„Zobrazit na celou obrazovku“.
+
+76
+00:06:22,792 --> 00:06:28,813
+Obrazovka odpočítá a ukáže každé
+výherní číslo, cenu po ceně.
+
+77
+00:06:28,893 --> 00:06:32,855
+Tlačítko „Přečíst nahlas“
+pomůže v hlučném sále.
+
+78
+00:06:32,935 --> 00:06:38,400
+A „Další cena“ přejde dál.
+
+79
+00:06:40,900 --> 00:06:45,124
+Máme výherce.
+Teď přesvědčit ty, kdo nebyli.
+
+80
+00:06:45,204 --> 00:06:49,357
+Teď to, co žádná miska s lístky neumí.
+
+81
+00:06:49,437 --> 00:06:53,942
+Klikneme na „Kopírovat odkaz“
+a pošleme na jiný mobil.
+
+82
+00:06:54,022 --> 00:06:58,246
+Odkaz nese čísla,
+seznam vynechaných a kódy.
+
+83
+00:06:58,326 --> 00:07:05,470
+Ten mobil si vše spočítal
+sám a má stejné výherce.
+
+84
+00:07:05,970 --> 00:07:11,181
+Změňte jediný znak kódu a
+výsledek bude úplně jiný.
+
+85
+00:07:11,261 --> 00:07:16,261
+Kdo odkazu nevěří, může
+vše napsat a kliknout sám.
+
+86
+00:07:16,341 --> 00:07:21,764
+A kdo nevěří webu, projde
+metodu v jiném programu.
+
+87
+00:07:21,844 --> 00:07:27,920
+Návod má to vysvětlení připravené k tisku.
+
+88
+00:07:28,000 --> 00:07:32,372
+Teď kolo. K tomu je „Karta vítěze“.
+
+89
+00:07:32,452 --> 00:07:36,129
+Napíšeme cenu, vybereme číslo a vzhled.
+
+90
+00:07:36,209 --> 00:07:41,346
+Zvolte vzhled jako na losech, ať vše ladí.
+
+91
+00:07:41,426 --> 00:07:46,077
+Vyjde stránka k promítnutí
+nebo tisku na fotku.
+
+92
+00:07:46,157 --> 00:07:50,111
+Před potleskem porovnejte los s útržkem.
+
+93
+00:07:50,191 --> 00:07:56,700
+Pak „Sdílet výsledek“ pošle
+čísla a odkaz do skupiny.
+
+94
+00:07:57,200 --> 00:08:02,527
+Některé otázky přijdou
+vždy. Mějte odpovědi.
+
+95
+00:08:02,607 --> 00:08:06,742
+Zaprvé: co když v pět vypadne internet?
+
+96
+00:08:06,822 --> 00:08:11,990
+Neodpoví-li drand, stránka to
+řekne a můžete to zkusit znovu.
+
+97
+00:08:12,070 --> 00:08:17,318
+Domluvte se předem, co pak,
+třeba půl hodiny počkat.
+
+98
+00:08:17,398 --> 00:08:22,964
+Kód nikdy nevymýšlejte
+narychlo před všemi.
+
+99
+00:08:23,044 --> 00:08:28,610
+Zadruhé: co série A a B se stejnými čísly?
+
+100
+00:08:28,690 --> 00:08:34,256
+Stránka losuje čísla, ne písmena.
+42 může mít dva lidé.
+
+101
+00:08:34,336 --> 00:08:40,379
+Nejjednodušší: cena pro
+každou sérii, losovaná zvlášť.
+
+102
+00:08:40,459 --> 00:08:45,230
+Ještě netisknete?
+Číslujte průběžně, bez sérií.
+
+103
+00:08:45,310 --> 00:08:49,127
+Zatřetí: co když výherce v sále není?
+
+104
+00:08:49,207 --> 00:08:54,375
+Od toho je seznam prodejů
+se jménem a kontaktem.
+
+105
+00:08:54,455 --> 00:08:59,067
+Nikdo se nehlásí?
+Řiďte se pravidlem z plakátu.
+
+106
+00:08:59,147 --> 00:09:05,020
+Nelosujte znovu jen proto,
+že chcete mít hotovo.
+
+107
+00:09:05,100 --> 00:09:08,774
+Nakonec: co tato stránka není.
+
+108
+00:09:08,854 --> 00:09:13,054
+Nenahrazuje povolení a
+nedává právní platnost.
+
+109
+00:09:13,134 --> 00:09:17,860
+Někde se vyžaduje jiná
+metoda nebo komise na místě.
+
+110
+00:09:17,940 --> 00:09:23,566
+Neví ani, co jste prodali.
+Ten seznam musí sedět.
+
+111
+00:09:23,646 --> 00:09:28,921
+Bere pořadateli možnost volby.
+
+112
+00:09:29,001 --> 00:09:33,952
+Krátce: ohlaste čas, uzavřete
+seznam, kód vezměte jednou.
+
+113
+00:09:34,032 --> 00:09:39,283
+A sdílejte odkaz,
+ať si to každý přepočítá.
+
+114
+00:09:39,363 --> 00:09:44,764
+Nacvičte: napište libovolné
+slovo jako kód a losujte.
+
+115
+00:09:44,844 --> 00:09:50,245
+S pomocníky, na počítači a v sále.
+
+116
+00:09:50,325 --> 00:09:55,576
+Je tam internet a vidí zadní řada čísla?
+
+117
+00:09:55,656 --> 00:10:01,658
+Pak vše smažte, ať se
+zkouška neplete s losováním.
+
+118
+00:10:01,738 --> 00:10:07,064
+Celý návod je v popisku.
+Vyzkoušejte si losování už dnes.
+
+119
+00:10:07,144 --> 00:10:13,600
+V den D pak řešíte jen potlesk.

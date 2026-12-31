@@ -1,0 +1,105 @@
+001| Patru teancuri de bilete, câte unul pentru fiecare echipă a clubului.
+002| Fiecare teanc are litera și culoarea lui: A, B, C și D.
+003| Când banii ajung pe masă, nimeni nu întreabă ai cui sunt.
+004| Iar dacă apare un taloan pe jos, se știe și cui să-l dai înapoi.
+005| Asta se numește vânzare pe serii, și în videoclip înveți cum se face.
+006| Vei ști și să scoți numere și să adaugi bilete mai târziu.
+007| La final rezolvăm ce uită aproape toată lumea: tragerea.
+008| Cu serii, sunt patru bilete cu numărul 27. Care câștigă?
+009| Exemplul e inventat: un club de baschet cu patru echipe.
+010| Fiecare își vinde biletele, ca să plătească deplasările din an.
+011| Autorizația e rezolvată. Dacă a ta nu e, întreabă întâi la primărie.
+012| Înainte să atingem generatorul, avem de făcut o alegere.
+013| Prima variantă e o numerotare continuă, de la 1 la 400.
+014| Echipa A ia de la 1 la 100, B de la 101 la 200, și tot așa.
+015| Nu se repetă numere, iar tragerea se face dintr-o dată.
+016| Problema: biletul 154 nu spune nimănui că e al echipei B.
+017| A doua sunt seriile: fiecare echipă are de la 1 la 100, cu litera ei.
+018| Se vede pe loc al cui e biletul, și fiecare echipă le numără pe ale ei.
+019| Problema: numerele se repetă, iar tragerea cere mai multă grijă.
+020| O singură tragere și puțini vânzători? Numerotare continuă.
+021| Dacă fiecare grup dă socoteală separat sau are premiul lui, ia serii.
+022| Clubul vrea să compare echipele, așa că alegem seriile.
+023| Modelul biletului e deja ales. A fost în alt videoclip.
+024| Mergem direct la pasul 3, cel cu numere.
+025| Scriem de la 1 la 100. Atât primește fiecare echipă, nu totalul.
+026| Acum câmpul {t:web_prefixos}. Începem cu unul: litera A și o cratimă.
+027| Uite foaia: primul bilet a devenit A-0001.
+028| Litera a apărut și pe taloan, lângă același număr.
+029| Cratima nu e obligatorie, dar desparte bine litera de cifre.
+030| Adăugăm restul, separate prin virgule: B, C și D.
+031| Uite rezumatul: 400 de numere, în 4 PDF-uri și 80 de coli.
+032| Aici mulți greșesc: patru serii de 100 înseamnă 400 de bilete.
+033| Dacă scriam 400 în câmp, ieșeau 1600.
+034| Prefixul are reguli. Dacă scriu 5 A, site-ul refuză.
+035| Nu poate avea cifre, că s-ar confunda cu numărul biletului.
+036| Pentru clasele 5 A și 5 B, pune doar literele sau un nume scurt.
+037| Poate avea litere, spațiu, punct, cratimă sau bară, până la șase semne.
+038| Și poți avea până la douăsprezece serii, toate diferite.
+039| Un A mare și un a mic contează la fel.
+040| Acum activăm {t:web_cor_serie}.
+041| Numerele din seria A sunt roșii. Cele din B vor ieși albastre.
+042| Culorile le alege site-ul, ca să se deosebească bine pe hârtie.
+043| Previzualizarea arată prima serie. Pe celelalte le vezi în fișiere.
+044| Dacă ai ales {t:web_cor_numeros}, la serii nu mai contează.
+045| Tipărești alb-negru? Atunci nu te baza pe culori.
+046| Roșu și albastru pot da același gri. Litera se vede mereu.
+047| Altă idee: hârtie de altă culoare pentru fiecare echipă.
+048| Arată bine pe masă și nu consumă mai multă cerneală.
+049| Sunt numere pe care nu vrem să le tipărim: pentru ele e {t:web_saltar}.
+050| Poate fi 13, că unii nu-l cumpără nici cadou.
+051| Sau ultimele cinci, păstrate pentru sponsori.
+052| Scriem 13, virgulă, 96 cratimă 100. Un număr singur și un interval.
+053| Poți scrie până la cincizeci, mereu separate prin virgule.
+054| Rezumatul a coborât la 376 de numere. Șase mai puține de echipă.
+055| Pe foaie, după 12 vine 14. Nu rămâne niciun loc gol.
+056| Numerele sărite se aplică tuturor seriilor, nu doar uneia.
+057| Dispar și din lista biletelor, și din fișa de control.
+058| Notează pe care le-ai scos. Îți trebuie în ziua tragerii.
+059| Când sponsorii le vor pe ale lor, le tipărești separat.
+060| Dăm nume fișierelor și apăsăm {t:gerar}.
+061| Ies patru PDF-uri, unul pe echipă, cu litera în nume.
+062| Dacă o serie trece de 300 de numere, se împarte în mai multe fișiere.
+063| Avertismentul spune că ultima foaie a fiecărei echipe nu e plină.
+064| Nu e eroare: 94 de bilete nu umplu foi de câte cinci. Rămâne un loc.
+065| Descărcăm un ZIP și trimitem fiecărei echipe doar fișierul ei.
+066| Sau tipărim la club și dăm teancurile gata tăiate.
+067| Oricum, notează cine a primit fiecare teanc și în ce zi.
+068| {c:web_folha_controlo} urmează aceeași ordine: întâi A, apoi B.
+069| Iar {c:web_exportar_csv} are o coloană cu seria, bună de filtrat.
+070| La final, fiecare echipă aduce banii, taloanele și fișa ei.
+071| Echipa B a vândut tot în două săptămâni. Și acum?
+072| Te întorci în generator, același model, și ceri doar ce lipsește.
+073| De la 101 la 150, doar prefixul B. Golește câmpul {t:web_saltar}.
+074| Nu retipări de la 1 la 100: ar circula bilete duble.
+075| Doi stăpâni pentru un număr e cel mai rău lucru la o tombolă.
+076| Dacă un bilet se strică, nu da numărul altcuiva. Taie-l de pe fișă.
+077| Tirajul nou schimbă totalul: anunță-l pe cel care face tragerea.
+078| Revenim la întrebarea de la început: patru bilete au numărul 27.
+079| Pagina {t:web_sorteio} trage numere și nu știe nimic de litere.
+080| Dacă iese 27, mai trebuie să știm dacă e A, B, C sau D.
+081| Sunt două moduri corecte, și se anunță înainte de vânzare.
+082| Primul: un premiu pe echipă și câte o tragere pentru fiecare serie.
+083| Fiecare tragere are codul ei public, luat la altă oră.
+084| Cu același cod și aceleași numere, ieșea la fel în toate patru.
+085| La fiecare, scoate doar biletele nevândute de acea echipă.
+086| Al doilea merge la un singur premiu pentru toți: un tabel.
+087| A are de la 1 la 100, B de la 101 la 200, C până la 300, D până la 400.
+088| Cele cincizeci cerute de B se pun la coadă, de la 401 la 450.
+089| Se trage de la 1 la 450 și se citește tabelul. La 227, câștigă C-0027.
+090| Iar la 401, câștigă B-0101. Încearcă două-trei înainte.
+091| La {t:web_saltar}, scrie numerele din tabel rămase nevândute.
+092| Și cele scoase la început: 13 înseamnă 13, 113, 213 și 313.
+093| Pune tabelul lângă masă înainte să ceri codul tragerii.
+094| Așa oricine poate reface drumul până la câștigător.
+095| Să facem ordine.
+096| O tombolă și un premiu? Numerotarea continuă e cea mai simplă.
+097| E mai ușor de explicat, și încă și mai ușor de tras.
+098| Mai multe grupuri cu conturi separate? O literă și o culoare fiecăruia.
+099| Citește rezumatul înainte de generare: totalul se înmulțește cu seriile.
+100| Dacă scoți numere, ține lista lângă fișa de control.
+101| Și alege cum faci tragerea înainte să vinzi primul bilet.
+102| Ghidul de numerotare e în descriere, cu linkul spre generator.
+103| Pentru tragere pe îndelete, e un videoclip întreg pe canal.
+104| Iar dacă nu ai model de bilet, am vorbit și despre asta.
+105| Spor la vândut, și să câștige cea mai bună echipă.

@@ -1,0 +1,116 @@
+001| Saya potong setumpuk tiket ini sekaligus, biar cepat.
+002| Akibatnya setelah tiket 1 datang 9, dan setelah 9 datang 17.
+003| Nomornya benar. Masalahnya cara memotongnya.
+004| Di video ini: dari PDF sampai buku tiket siap jual.
+005| Tanpa nomor acak, tiket menyusut, atau kertas terbuang.
+006| Kalau mau, juga cara memesan ke percetakan dengan jelas.
+007| Contohnya rekaan: korps musik butuh sebuah tuba.
+008| Mereka menjual 800 tiket, 20 pemain masing-masing satu buku isi 40.
+009| Keputusan pertama sebelum mencetak: berapa tiket per lembar.
+010| Di desain siap pakai {n:app_nome}, ada tiga ukuran.
+011| Dengan 5 per lembar, 800 tiket butuh 160 lembar.
+012| Dengan 8, 100 lembar. Dengan 10, 80.
+013| Lebih kecil hemat kertas, tapi hurufnya ikut kecil.
+014| Nama hadiahnya panjang, jadi pilih tengah: 8.
+015| Pakai desain itu dan minta nomor 1 sampai 800.
+016| Langsung muncul peringatan yang perlu dipahami.
+017| Generator membagi pekerjaan jadi berkas isi 300 nomor.
+018| Tapi 300 tak pas untuk lembar isi 8 tiket.
+019| Ketik 200 di kolom ini, peringatannya hilang.
+020| Jadi 4 berkas, 25 lembar penuh. Nanti kelihatan gunanya.
+021| 25 lembar isi 8 adalah 200 tiket, yaitu lima buku isi 40.
+022| Tiap berkas jadi lima buku pas, tanpa tiket lepas.
+023| Sekarang lembarnya. Pilih kertas, margin, dan jumlah tiket.
+024| Margin adalah jalur putih tepi yang sering tak tercetak.
+025| Sekarang 5 milimeter. Kalau ditambah satu saja?
+026| Dengan 6, muat 8 jadi cuma 5.
+027| 100 lembar jadi 160, gara-gara satu milimeter.
+028| Ubah margin hanya kalau printer memotong tepi desain.
+029| Kembali ke 5, lembar muat 8 lagi.
+030| Lalu aktifkan opsi ini: {t:web_marcas}.
+031| Garis pendek di margin ini menunjukkan jalur pisau.
+032| Perlu margin minimal 3 milimeter.
+033| Hanya muncul bila templatnya satu tiket diulang.
+034| Kalau PDF sudah berisi satu lembar, potong di garis desain.
+035| Sebelum dibuat, ada pilihan soal cara memotong.
+036| Namanya {t:web_ordem}, ada dua pilihan.
+037| {t:web_ordem_folha} itu biasa: nomor berurut di tiap lembar.
+038| Dengan {t:web_ordem_pilha}, berurut antar lembar, di posisi sama.
+039| Semua lembar satu berkas bisa dipotong sekaligus.
+040| Tiap tumpukan urut: pertama 1 sampai 25, kedua 26 sampai 50.
+041| Lalu tumpuk semuanya, beres.
+042| Bagus kalau punya alat potong. Kalau tidak, pakai yang biasa.
+043| Korps tak punya alat potong tebal, jadi lembar demi lembar.
+044| Beri nama berkas, lalu klik {t:gerar}.
+045| Empat berkas itu datang dalam satu folder terkompresi.
+046| Namanya menyebut nomor: 1 sampai 200, 201 sampai 400.
+047| Jangan cetak semua dulu. Cetak halaman pertama saja.
+048| Cari opsi ukuran, namanya beda di tiap program.
+049| Pilih “Ukuran sebenarnya”, atau 100 persen. Jangan disesuaikan.
+050| Pastikan kertas di printer juga A4.
+051| Ambil penggaris. Tiket harus sekitar 98 kali 70 milimeter.
+052| Kalau jauh lebih kecil, printer mengecilkan halaman.
+053| Cek keempat tepi: ada desain yang hilang?
+054| Baca teks terkecil pada jarak memegang tiket.
+055| Kalau cetak hitam putih, cek warna pucat masih terbaca.
+056| Terakhir, tulis dengan pena yang akan dipakai, lalu usap.
+057| Di kertas mengilap tinta bisa luntur. Di kertas doff cepat kering.
+058| Kertas apa? Biasa cukup kalau tiket habis dalam sesore.
+059| Kalau sebulan di dompet, kertas 160 gram lebih awet.
+060| Sebelum beli satu rim, cek manual printer.
+061| Lalu cetak satu berkas tiap kali, pisahkan tumpukannya.
+062| Taruh catatan di tiap tumpukan berisi nomornya.
+063| Kalau printer macet, Anda tahu berhenti di mana.
+064| Biarkan tinta kering sebentar sebelum ditumpuk atau dipotong.
+065| Kalau tinta menipis, tiket akhir pucat. Cek sebelum potong.
+066| Saatnya memotong. Lihat urutan nomor di satu lembar.
+067| Terbaca seperti tulisan: kiri ke kanan, atas ke bawah.
+068| Lembar pertama 1 sampai 8. Kedua, 9 sampai 16.
+069| Cara termudah: potong selembar demi selembar.
+070| Potong, tumpuk delapan berurutan, ambil lembar berikutnya.
+071| Untuk 100 lembar lama, tapi nyaris tak bisa salah.
+072| Punya alat potong? Bisa lima lembar sekaligus.
+073| Kenapa lima? 5 lembar isi 8 jadi 40 tiket: satu buku.
+074| Pegang kuat: kalau bergeser, tiketnya miring.
+075| Mulai potong tengah dari atas ke bawah, baru yang lain.
+076| Setelah dipotong ada delapan tumpukan isi lima.
+077| Paling atas nomor 1 sampai 8. Susun sesuai urutan itu.
+078| Ambil tiket teratas tiap tumpukan, pertama sampai kedelapan.
+079| Sudah 1 sampai 8. Ulangi, jadi 9 sampai 16.
+080| Setelah lima putaran, buku siap dan urut.
+081| Saya potong semua tanpa opsi itu, makanya 9 setelah 1.
+082| Ketuk buku di meja agar sisi sobekan rata.
+083| Sobekan adalah jalur kiri yang mengulang nomor tiket.
+084| Staples di situ, dekat tepi, dua kali.
+085| Penjual merobek tiket, sobekan tetap di buku.
+086| Tanpa perforasi? Lipat dulu di garis putus, pakai penggaris.
+087| Kertas lebih mudah sobek di lipatan tegas.
+088| Beri sampul tiap buku, dengan nomor pertama dan terakhir.
+089| Cek keduanya sebelum diserahkan. Sepuluh detik per buku.
+090| Selalu ada insiden. Misalnya tiket 250 robek.
+091| Tak perlu membuat ulang. Berkasnya ada di komputer.
+092| Nomor 250 ada di berkas kedua, mulai 201.
+093| Cari halamannya: halaman 7, dari 249 sampai 256.
+094| Cetak halaman itu, potong 250, musnahkan tujuh lainnya.
+095| Penting: tujuh itu sudah ada, tak boleh ada dobel.
+096| Musnahkan juga yang robek, dengan alasan sama.
+097| Kalau sudah terjual, ganti saat itu dan catat.
+098| Tanpa alat potong, atau ribuan tiket? Tanya harga percetakan.
+099| Ada tombolnya: {t:web_ficha_descarregar}.
+100| Satu halaman ringkasan: jumlah, halaman, kertas, dan warna.
+101| Tertulis nomor sudah ada di PDF, agar tak diberi dua kali.
+102| Isi tangan: perlu perforasi atau tidak, dan isi per buku.
+103| Kirim lembar pesanan dan PDF, minta contoh cetak dulu.
+104| Minta ukuran sebenarnya, 100 persen, lalu ukur contohnya.
+105| Tanya lama pengerjaan, dan sisakan beberapa hari.
+106| Beri tahu PDF tanpa bleed, agar dicek apakah perlu.
+107| Sepakati siapa mengurutkan tiket: mereka atau korps.
+108| Percetakan memotong banyak lembar sekaligus. Anda tahu akibatnya.
+109| Ringkasnya: pilih ukuran demi orang yang membacanya.
+110| Atur maksimal per berkas dan aktifkan tanda potong.
+111| Cetak selembar 100 persen dan ukur.
+112| Potong per lembar, atau per buku, lalu tumpuk urut.
+113| Tulis nomor di sampul, simpan berkas sampai pengundian.
+114| Panduan percetakan ada di deskripsi, bisa dikirim.
+115| Buku sudah jadi, tinggal menjual sambil jaga uangnya.
+116| Itu dibahas di video penjualan dan kas. Selamat memotong!

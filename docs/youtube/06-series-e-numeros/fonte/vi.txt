@@ -1,0 +1,105 @@
+001| Bốn tập vé, mỗi đội trong câu lạc bộ một tập.
+002| Mỗi tập có chữ cái và màu riêng: A, B, C và D.
+003| Khi tiền về, không ai phải hỏi của ai.
+004| Nếu nhặt được một cuống vé, cũng biết trả lại cho ai.
+005| Đó là bán theo sê-ri, video này sẽ chỉ bạn cách làm.
+006| Bạn cũng sẽ biết bỏ bớt số, và thêm vé sau này.
+007| Cuối video là phần hầu như ai cũng quên: bốc thăm.
+008| Có sê-ri thì có bốn vé số 27. Vé nào trúng?
+009| Ví dụ giả định: một câu lạc bộ bóng rổ có bốn đội.
+010| Mỗi đội bán vé của mình, để lo tiền đi thi đấu cả năm.
+011| Giấy phép đã xong. Nếu chưa, hỏi chính quyền trước khi bán.
+012| Trước khi vào trình tạo, có một lựa chọn cần làm.
+013| Cách một là đánh số liền, từ 1 đến 400.
+014| Đội A lấy 1 đến 100, đội B 101 đến 200, cứ thế.
+015| Không số nào trùng, và chỉ bốc thăm một lần.
+016| Nhược điểm: vé 154 không cho biết nó thuộc đội B.
+017| Cách hai là sê-ri: đội nào cũng 1 đến 100, mỗi đội một chữ.
+018| Nhìn là biết vé của ai, mỗi đội tự đếm, khỏi tính.
+019| Nhược điểm: số bị lặp, bốc thăm phải cẩn thận hơn.
+020| Một lần bốc và ít người bán thì đánh số liền.
+021| Nếu mỗi nhóm quyết toán riêng hay có giải riêng, dùng sê-ri.
+022| Câu lạc bộ muốn so các đội, nên ta dùng sê-ri.
+023| Thiết kế vé đã chọn rồi. Đó là chuyện của video khác.
+024| Ta đến thẳng bước 3, phần số.
+025| Nhập từ 1 đến 100. Đó là số của mỗi đội, không phải tổng.
+026| Giờ đến ô {t:web_prefixos}. Trước hết chỉ A và dấu gạch nối.
+027| Nhìn tờ in: vé đầu đã thành A-0001.
+028| Chữ cái cũng có trên cuống, cạnh cùng số đó.
+029| Gạch nối không bắt buộc, nhưng tách rõ chữ và số.
+030| Thêm các chữ còn lại, cách nhau dấu phẩy: B, C và D.
+031| Tóm tắt: 400 số, 4 tệp PDF và 80 tờ giấy.
+032| Nhiều người nhầm ở đây: bốn sê-ri 100 là 400 vé.
+033| Nếu nhập 400 vào ô đó, sẽ ra 1600 vé.
+034| Tiền tố có quy tắc. Gõ 5 A thì trang từ chối.
+035| Không được có chữ số, vì dễ lẫn với số vé.
+036| Nếu lớp là 5 A và 5 B, chỉ dùng chữ cái hoặc tên ngắn.
+037| Được dùng chữ, dấu cách, chấm, gạch nối, gạch chéo, tối đa sáu.
+038| Có thể có đến mười hai sê-ri, tất cả khác nhau.
+039| A hoa và a thường được tính là một.
+040| Giờ ta bật {t:web_cor_serie}.
+041| Số sê-ri A đã thành đỏ. Sê-ri B sẽ màu xanh.
+042| Trang tự chọn màu, để dễ phân biệt trên giấy.
+043| Bản xem trước chỉ hiện sê-ri đầu. Còn lại xem trong tệp.
+044| Nếu đã chọn {t:web_cor_numeros}, ở đây nó không còn tác dụng.
+045| In đen trắng? Đừng trông cậy vào màu.
+046| Đỏ và xanh có thể ra cùng màu xám. Chữ thì luôn thấy.
+047| Cũng có thể dùng giấy màu khác cho mỗi đội.
+048| Đặt trên bàn rất đẹp mà không tốn thêm mực.
+049| Có số ta không muốn in, đã có {t:web_saltar}.
+050| Có thể là 13, vì có người cho cũng không lấy.
+051| Hoặc năm số cuối, để dành cho nhà tài trợ.
+052| Gõ 13, phẩy, 96 gạch nối 100. Một số lẻ và một khoảng.
+053| Có thể ghi tới năm mươi mục, luôn cách nhau dấu phẩy.
+054| Tóm tắt còn 376 số. Mỗi đội ít đi sáu vé.
+055| Trên tờ in, sau 12 là 14 ngay. Không có chỗ trống.
+056| Số bỏ qua áp dụng cho mọi sê-ri, không chỉ một.
+057| Chúng cũng biến khỏi danh sách vé và phiếu kiểm soát.
+058| Ghi lại số đã bỏ. Ngày bốc thăm sẽ cần.
+059| Khi nhà tài trợ cần, in riêng cho họ sau.
+060| Đặt tên tệp rồi bấm {t:gerar}.
+061| Ra bốn PDF, mỗi đội một tệp, tên có chữ cái.
+062| Sê-ri quá 300 số sẽ được chia thành nhiều tệp.
+063| Cảnh báo này nói tờ cuối của mỗi đội không đầy.
+064| Không phải lỗi: 94 vé không chia đủ tờ năm vé. Dư một chỗ.
+065| Tải tất cả trong một ZIP, gửi mỗi đội đúng tệp của mình.
+066| Hoặc in hết tại câu lạc bộ rồi giao các tập đã cắt.
+067| Cách nào cũng ghi ai nhận tập nào, vào ngày nào.
+068| {c:web_folha_controlo} theo cùng thứ tự: A trước, rồi B.
+069| Trong {c:web_exportar_csv} có cột sê-ri, tiện để lọc.
+070| Cuối cùng mỗi đội nộp ba thứ: tiền, cuống và phiếu của mình.
+071| Đội B bán hết trong hai tuần. Giờ sao?
+072| Quay lại trình tạo với thiết kế cũ, chỉ lấy phần còn thiếu.
+073| Từ 101 đến 150, một tiền tố B. Xóa ô {t:web_saltar}.
+074| Đừng in lại 1 đến 100: sẽ có vé trùng ngoài kia.
+075| Một số hai chủ là điều tệ nhất trong bốc thăm.
+076| Vé hỏng thì đừng giao số đó cho ai. Gạch nó trên phiếu.
+077| In thêm làm đổi tổng số, nên báo ngay người bốc thăm.
+078| Trở lại câu hỏi đầu: có bốn vé số 27.
+079| Trang {t:web_sorteio} bốc số, không biết gì về chữ.
+080| Ra 27 thì chưa biết là A, B, C hay D.
+081| Có hai cách đúng, đều phải công bố trước khi bán.
+082| Cách một: mỗi đội một giải, bốc riêng từng sê-ri.
+083| Mỗi lần bốc dùng mã công khai riêng, lấy vào giờ khác.
+084| Cùng mã và cùng số thì cả bốn lần ra một kết quả.
+085| Ở mỗi lần, chỉ bỏ vé mà đội đó chưa bán.
+086| Cách hai dành cho một giải chung: dùng một bảng.
+087| A từ 1 đến 100, B 101 đến 200, C đến 300, D đến 400.
+088| Năm mươi vé B xin thêm xếp cuối, từ 401 đến 450.
+089| Bốc từ 1 đến 450 rồi tra bảng. Ra 227 thì C-0027 trúng.
+090| Ra 401 thì B-0101 trúng. Thử hai ba số trước ngày bốc.
+091| Ở {t:web_saltar}, gõ các số trong bảng chưa bán được.
+092| Cả số đã bỏ lúc đầu: 13 thành 13, 113, 213 và 313.
+093| Dán bảng cạnh bàn trước khi lấy mã bốc thăm.
+094| Vậy ai cũng có thể lần lại đến người trúng.
+095| Tóm lại nào.
+096| Một đợt, một giải? Đánh số liền là đơn giản nhất.
+097| Dễ giải thích, càng dễ bốc.
+098| Nhiều nhóm tính riêng? Mỗi nhóm một chữ và một màu.
+099| Đọc tóm tắt trước khi tạo: tổng nhân theo số sê-ri.
+100| Nếu bỏ số, giữ danh sách cùng phiếu kiểm soát.
+101| Và chọn cách bốc thăm trước khi bán vé đầu tiên.
+102| Hướng dẫn đánh số và liên kết trình tạo có trong mô tả.
+103| Muốn xem kỹ phần bốc thăm, kênh có video riêng.
+104| Chưa có thiết kế vé? Chúng tôi cũng đã hướng dẫn.
+105| Chúc bán đắt vé, và đội giỏi nhất thắng.

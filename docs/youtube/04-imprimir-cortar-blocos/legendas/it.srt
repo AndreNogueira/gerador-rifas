@@ -1,0 +1,573 @@
+1
+00:00:00,000 --> 00:00:04,531
+Ho tagliato questa pila di biglietti
+tutta in una volta, per fare prima.
+
+2
+00:00:04,611 --> 00:00:10,113
+E ora dopo il biglietto 1
+viene il 9, e dopo il 9 il 17.
+
+3
+00:00:10,193 --> 00:00:14,644
+Nessuno ha numerato male.
+Il problema è stato come ho tagliato.
+
+4
+00:00:14,724 --> 00:00:19,902
+In questo video vedrà come passare dal
+PDF a blocchetti pronti da vendere.
+
+5
+00:00:19,982 --> 00:00:25,727
+Senza numeri mischiati, biglietti
+rimpiccioliti o carta sprecata.
+
+6
+00:00:25,807 --> 00:00:31,713
+E, se preferisce, come affidare tutto
+a una tipografia con un ordine chiaro.
+
+7
+00:00:31,793 --> 00:00:37,457
+L'esempio è inventato:
+a una banda musicale serve una tuba.
+
+8
+00:00:37,537 --> 00:00:44,620
+Venderà 800 biglietti, e ognuno dei
+20 musicisti ha un blocchetto da 40.
+
+9
+00:00:44,700 --> 00:00:50,348
+La prima decisione viene prima di
+stampare: quanti biglietti per foglio.
+
+10
+00:00:50,428 --> 00:00:54,977
+Nei disegni pronti del Generatore
+di lotteria ci sono tre misure.
+
+11
+00:00:55,057 --> 00:00:58,978
+Con 5 per foglio, gli 800
+biglietti usano 160 fogli.
+
+12
+00:00:59,058 --> 00:01:01,960
+Con 8 sono 100 fogli. Con 10 sono 80.
+
+13
+00:01:02,040 --> 00:01:06,118
+Più piccolo risparmia carta,
+ma anche il testo si rimpicciolisce.
+
+14
+00:01:06,198 --> 00:01:11,767
+La banda ha premi dai nomi lunghi,
+quindi sceglie la via di mezzo: 8.
+
+15
+00:01:11,847 --> 00:01:16,768
+Usiamo il disegno e chiediamo
+i numeri da 1 a 800.
+
+16
+00:01:16,848 --> 00:01:20,691
+Compare subito un avviso,
+che vale la pena capire.
+
+17
+00:01:20,771 --> 00:01:26,184
+Il generatore divide il lavoro in
+più file, con 300 numeri ciascuno.
+
+18
+00:01:26,264 --> 00:01:30,577
+Ma 300 non fa un conto giusto
+con fogli da 8 biglietti.
+
+19
+00:01:30,657 --> 00:01:34,422
+Scriviamo 200 in questo campo,
+e l'avviso sparisce.
+
+20
+00:01:34,502 --> 00:01:40,149
+Vengono 4 file da 25 fogli,
+tutti pieni. Vedrà a cosa serve.
+
+21
+00:01:40,229 --> 00:01:45,720
+E guardi: 25 fogli da 8 fanno 200
+biglietti, cioè cinque blocchetti da 40.
+
+22
+00:01:45,800 --> 00:01:52,320
+Ogni file dà cinque blocchetti giusti,
+senza biglietti sciolti alla fine.
+
+23
+00:01:52,400 --> 00:01:57,783
+Ora il foglio. Qui sceglie la carta,
+il margine e quanti biglietti vuole.
+
+24
+00:01:57,863 --> 00:02:03,406
+Il margine è la fascia bianca attorno,
+dove molte stampanti non arrivano.
+
+25
+00:02:03,486 --> 00:02:07,182
+È a 5 millimetri.
+E se ne aggiungiamo uno solo?
+
+26
+00:02:07,262 --> 00:02:12,323
+Guardi con 6: non ne stanno più 8, ma 5.
+
+27
+00:02:12,403 --> 00:02:16,661
+I 100 fogli diventano 160,
+per un millimetro.
+
+28
+00:02:16,741 --> 00:02:22,526
+Cambi il margine solo se la stampante
+taglia il bordo del disegno.
+
+29
+00:02:22,606 --> 00:02:26,900
+Torniamo a 5, e il foglio
+ne porta di nuovo 8.
+
+30
+00:02:26,980 --> 00:02:30,676
+Poi attiviamo questa opzione:
+«Segni di taglio».
+
+31
+00:02:30,756 --> 00:02:36,379
+Sono questi trattini nei margini,
+che mostrano dove passare la lama.
+
+32
+00:02:36,459 --> 00:02:40,476
+Serve un margine di almeno 3 millimetri.
+
+33
+00:02:40,556 --> 00:02:45,457
+Compaiono solo se il modello è un
+biglietto ripetuto, come il nostro.
+
+34
+00:02:45,537 --> 00:02:52,420
+Se il suo PDF ha già il foglio montato,
+tagli sulle linee del disegno.
+
+35
+00:02:52,500 --> 00:02:57,921
+Prima di generare, c'è una scelta
+che dipende da come si taglia.
+
+36
+00:02:58,001 --> 00:03:01,748
+Si chiama «Ordine dei numeri»,
+e ha due opzioni.
+
+37
+00:03:01,828 --> 00:03:07,089
+«Foglio per foglio» è quella normale:
+i numeri seguono in ogni foglio.
+
+38
+00:03:07,169 --> 00:03:12,431
+Con «Per pila», seguono da foglio
+a foglio, nella stessa posizione.
+
+39
+00:03:12,511 --> 00:03:17,215
+Così può tagliare in un colpo
+tutti i fogli di un file.
+
+40
+00:03:17,295 --> 00:03:23,114
+Ogni mucchio esce in ordine:
+il primo da 1 a 25, il secondo da 26 a 50.
+
+41
+00:03:23,194 --> 00:03:27,738
+Poi mette i mucchi uno
+sopra l'altro, ed è fatto.
+
+42
+00:03:27,818 --> 00:03:32,761
+Ottimo con una buona taglierina.
+Senza, resti sull'opzione normale.
+
+43
+00:03:32,841 --> 00:03:40,400
+La banda non ha una taglierina per
+pile alte, quindi va foglio per foglio.
+
+44
+00:03:40,900 --> 00:03:46,752
+Diamo un nome ai file e
+clicchiamo su «Genera PDF».
+
+45
+00:03:48,252 --> 00:03:52,754
+Sono quattro file, quindi arrivano
+insieme in una cartella compressa.
+
+46
+00:03:52,834 --> 00:03:57,869
+Ogni nome dice i suoi numeri:
+da 1 a 200, da 201 a 400.
+
+47
+00:03:57,949 --> 00:04:03,062
+Non stampi tutto. Chieda solo
+la prima pagina del primo file.
+
+48
+00:04:03,142 --> 00:04:08,177
+E cerchi l'opzione della dimensione,
+che cambia nome secondo il programma.
+
+49
+00:04:08,257 --> 00:04:13,293
+Scelga «Dimensioni effettive»,
+o 100 %. Mai «Adatta alla pagina».
+
+50
+00:04:13,373 --> 00:04:19,913
+Controlli anche che la carta scelta
+nella stampante sia la stessa, A4.
+
+51
+00:04:20,413 --> 00:04:26,518
+Ora prenda un righello. Il biglietto
+deve misurare circa 98 per 70 mm.
+
+52
+00:04:26,598 --> 00:04:30,717
+Se misura parecchio meno,
+la stampante ha ristretto il foglio.
+
+53
+00:04:30,797 --> 00:04:35,299
+Guardi anche i quattro bordi:
+manca qualche pezzo del disegno?
+
+54
+00:04:35,379 --> 00:04:40,491
+E legga il testo più piccolo, alla
+distanza in cui si tiene un biglietto.
+
+55
+00:04:40,571 --> 00:04:46,370
+Se stampa in bianco e nero,
+controlli che i colori chiari si leggano.
+
+56
+00:04:46,450 --> 00:04:50,799
+Infine, scriva con la penna
+che userete e ci passi il dito.
+
+57
+00:04:50,879 --> 00:04:57,720
+Su carta lucida l'inchiostro può sbavare.
+Su carta opaca asciuga presto.
+
+58
+00:04:57,800 --> 00:05:03,318
+Che carta? Va bene la normale, se i
+biglietti si vendono in un pomeriggio.
+
+59
+00:05:03,398 --> 00:05:08,840
+Se restano un mese nei portafogli,
+una da 160 grammi regge meglio.
+
+60
+00:05:08,920 --> 00:05:14,132
+Prima di comprare una risma, veda sul
+manuale cosa accetta la stampante.
+
+61
+00:05:14,212 --> 00:05:18,657
+Poi stampi un file alla volta
+e tenga separati i mucchi.
+
+62
+00:05:18,737 --> 00:05:23,718
+Metta un foglietto su ogni mucchio,
+con i numeri che contiene.
+
+63
+00:05:23,798 --> 00:05:27,783
+Se la stampante si inceppa,
+sa esattamente dove si è fermata.
+
+64
+00:05:27,863 --> 00:05:32,768
+E lasci asciugare l'inchiostro qualche
+minuto prima di impilare o tagliare.
+
+65
+00:05:32,848 --> 00:05:39,520
+Se l'inchiostro cala, gli ultimi
+escono pallidi: li guardi prima.
+
+66
+00:05:39,600 --> 00:05:44,421
+Ed eccoci al taglio. Guardi
+l'ordine dei numeri su un foglio.
+
+67
+00:05:44,501 --> 00:05:50,303
+Si leggono come un testo:
+da sinistra a destra e dall'alto in basso.
+
+68
+00:05:50,383 --> 00:05:54,714
+Il primo foglio ha da 1 a 8.
+Il secondo, da 9 a 16.
+
+69
+00:05:54,794 --> 00:05:59,126
+Il modo più semplice è
+tagliare un foglio alla volta.
+
+70
+00:05:59,206 --> 00:06:03,864
+Taglia, impila gli otto in
+ordine e prende il foglio dopo.
+
+71
+00:06:03,944 --> 00:06:10,100
+Con 100 fogli è lento, ma è
+quasi impossibile sbagliare.
+
+72
+00:06:10,600 --> 00:06:15,748
+Con una taglierina si possono
+tagliare cinque fogli insieme.
+
+73
+00:06:15,828 --> 00:06:21,385
+Perché cinque? Perché 5 fogli da 8 fanno
+40 biglietti: un blocchetto intero.
+
+74
+00:06:21,465 --> 00:06:26,613
+Tenga fermi i fogli: se uno scappa,
+cinque biglietti vengono storti.
+
+75
+00:06:26,693 --> 00:06:32,005
+Cominci dal taglio in mezzo,
+dall'alto in basso, poi gli altri.
+
+76
+00:06:32,085 --> 00:06:37,396
+Dopo il taglio ci sono otto mucchietti,
+da cinque biglietti ciascuno.
+
+77
+00:06:37,476 --> 00:06:43,114
+Sopra ci sono i numeri da 1 a 8.
+Metta i mucchietti in quell'ordine.
+
+78
+00:06:43,194 --> 00:06:48,261
+Ora prenda il biglietto in cima
+a ognuno, dal primo all'ottavo.
+
+79
+00:06:48,341 --> 00:06:51,774
+Ha da 1 a 8. Ripeta, e vengono da 9 a 16.
+
+80
+00:06:51,854 --> 00:06:57,928
+Dopo cinque giri,
+il blocchetto è pronto e in ordine.
+
+81
+00:06:59,428 --> 00:07:07,220
+Ho tagliato tutto senza quell'opzione,
+perciò dopo l'1 veniva il 9.
+
+82
+00:07:07,300 --> 00:07:12,307
+Batta il blocchetto sul tavolo per
+allineare i biglietti dalla matrice.
+
+83
+00:07:12,387 --> 00:07:17,240
+La matrice è questa fascia a sinistra,
+che ripete il numero del biglietto.
+
+84
+00:07:17,320 --> 00:07:20,555
+Pinzi lì, vicino al bordo, con due punti.
+
+85
+00:07:20,635 --> 00:07:25,488
+Così chi vende stacca il biglietto
+e la matrice resta nel blocchetto.
+
+86
+00:07:25,568 --> 00:07:31,192
+Senza perforazione, pieghi prima sulla
+linea tratteggiata, con un righello.
+
+87
+00:07:31,272 --> 00:07:35,277
+La carta si strappa molto
+meglio su una piega ben segnata.
+
+88
+00:07:35,357 --> 00:07:40,133
+Metta una copertina a ogni blocchetto,
+con il primo e l'ultimo numero.
+
+89
+00:07:40,213 --> 00:07:46,720
+E controlli entrambi prima di consegnarlo.
+Dieci secondi a blocchetto.
+
+90
+00:07:46,800 --> 00:07:51,593
+C'è sempre un incidente. Immagini che
+il biglietto 250 si sia strappato.
+
+91
+00:07:51,673 --> 00:07:57,374
+Non serve generare di nuovo.
+Il file è già nel computer.
+
+92
+00:07:57,454 --> 00:08:01,504
+Il 250 è nel secondo file,
+che inizia da 201.
+
+93
+00:08:01,584 --> 00:08:06,872
+Trovi la sua pagina:
+qui è la pagina 7, da 249 a 256.
+
+94
+00:08:06,952 --> 00:08:11,910
+Stampi solo quella pagina, tagli
+il 250 e distrugga gli altri sette.
+
+95
+00:08:11,990 --> 00:08:17,774
+È importante: quei sette esistono già,
+e non ce ne possono essere due.
+
+96
+00:08:17,854 --> 00:08:22,152
+E distrugga anche il biglietto
+strappato, per lo stesso motivo.
+
+97
+00:08:22,232 --> 00:08:29,020
+Se era già venduto, lo cambi
+subito e ne prenda nota.
+
+98
+00:08:29,100 --> 00:08:35,704
+Senza taglierina, o per migliaia,
+conviene un preventivo in tipografia.
+
+99
+00:08:35,784 --> 00:08:39,892
+Per questo c'è il pulsante:
+«Scheda d'ordine (PDF)».
+
+100
+00:08:39,972 --> 00:08:45,529
+È una pagina con il riepilogo dell'ordine:
+quantità, pagine, carta e colore.
+
+101
+00:08:45,609 --> 00:08:51,328
+Dice anche che i numeri sono già
+nel PDF, per non farli due volte.
+
+102
+00:08:51,408 --> 00:08:57,287
+Due cose le compila a mano:
+perforazione e biglietti per blocchetto.
+
+103
+00:08:57,367 --> 00:09:02,119
+Mandi la scheda con i PDF e chieda
+una prova prima della tiratura.
+
+104
+00:09:02,199 --> 00:09:07,193
+Chieda dimensioni reali, al 100 %,
+e misuri la prova col righello.
+
+105
+00:09:07,273 --> 00:09:12,589
+Chieda anche i tempi, e tenga
+qualche giorno di margine.
+
+106
+00:09:12,669 --> 00:09:18,306
+Avvisi che il PDF non ha abbondanza,
+per vedere se al disegno serve.
+
+107
+00:09:18,386 --> 00:09:23,944
+E concordi chi mette in ordine i
+biglietti, la tipografia o la banda.
+
+108
+00:09:24,024 --> 00:09:30,920
+Una tipografia taglia molti fogli
+insieme, e ha visto cosa succede.
+
+109
+00:09:31,000 --> 00:09:36,009
+In breve: scelga la misura pensando
+a chi leggerà il biglietto.
+
+110
+00:09:36,089 --> 00:09:40,463
+Imposti il massimo per file
+e attivi i segni di taglio.
+
+111
+00:09:40,543 --> 00:09:43,882
+Stampi un foglio al 100 % e lo misuri.
+
+112
+00:09:43,962 --> 00:09:49,369
+Tagli un foglio alla volta, o un
+blocchetto intero, e unisca in ordine.
+
+113
+00:09:49,449 --> 00:09:54,459
+Scriva i numeri sulla copertina e
+tenga i file fino all'estrazione.
+
+114
+00:09:54,539 --> 00:10:00,503
+In descrizione c'è la guida per
+tipografie, da mandare a chi stampa.
+
+115
+00:10:00,583 --> 00:10:06,228
+Con i blocchetti in mano, resta
+venderli senza perdere i conti.
+
+116
+00:10:06,308 --> 00:10:12,500
+Ne parla il video su vendite
+e conti. Buon taglio!

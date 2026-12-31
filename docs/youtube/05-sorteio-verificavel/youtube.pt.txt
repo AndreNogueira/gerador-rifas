@@ -1,0 +1,33 @@
+Sorteio de rifa que qualquer pessoa pode confirmar
+Como sortear uma rifa sem que ninguém desconfie: um código público que ninguém escolhe, um resultado que qualquer pessoa repete no telemóvel. Primeiro a explicação, depois o sorteio, com um prémio e com três.
+
+Página do sorteio: https://gerador-rifas.onrender.com/sorteio
+Guia do sorteio verificável, com o método passo a passo: https://gerador-rifas.onrender.com/sorteio-de-rifa-verificavel
+Criar bilhetes numerados: https://gerador-rifas.onrender.com/criar
+
+Capítulos
+0:00 A pergunta que estraga um sorteio
+0:32 Porque se pode confirmar
+1:28 De onde vem o código
+1:58 Combinar as regras antes de vender
+3:05 Fechar a lista dos números
+4:35 Sortear um prémio
+5:18 Três prémios, três códigos
+6:13 Para projetar na festa
+6:40 Conferir noutro aparelho
+7:28 Mostrar o vencedor
+7:57 Perguntas que lhe vão fazer
+9:05 O que esta página não faz
+
+Antes do sorteio
+- anuncie a data, a hora e a fonte do código antes de vender o primeiro bilhete;
+- feche as vendas e a lista dos números antes de pedir o código;
+- peça o código uma só vez;
+- mostre este método a quem lhe dá a licença. Em Portugal, pergunte na câmara municipal. As regras variam, e este vídeo não é aconselhamento jurídico.
+
+O drand é um serviço público e independente: https://drand.love
+
+O clube, os prémios e os números deste vídeo são inventados.
+Legendas em 23 línguas. São traduções ainda por rever por falantes nativos: se vir um erro, diga-nos nos comentários.
+
+#rifa #sorteio #drand

@@ -1,0 +1,579 @@
+1
+00:00:00,000 --> 00:00:04,531
+I cut this pile of raffle tickets
+all at once, to save time.
+
+2
+00:00:04,611 --> 00:00:10,113
+And now the ticket after number 1
+is number 9, and after 9 comes 17.
+
+3
+00:00:10,193 --> 00:00:14,644
+Nobody numbered them wrong.
+The problem was how I cut them.
+
+4
+00:00:14,724 --> 00:00:19,902
+In this video you will see how to go
+from a PDF to books ready to sell.
+
+5
+00:00:19,982 --> 00:00:25,727
+No numbers out of order,
+no shrunken tickets and no wasted paper.
+
+6
+00:00:25,807 --> 00:00:31,713
+And, if you prefer, how to hand it all
+to a print shop with a clear order.
+
+7
+00:00:31,793 --> 00:00:37,457
+Our example is made up:
+a town brass band needs a tuba.
+
+8
+00:00:37,537 --> 00:00:44,620
+It will sell 800 tickets, and each
+of the 20 players takes a book of 40.
+
+9
+00:00:44,700 --> 00:00:50,348
+The first decision comes before printing:
+how many tickets per sheet.
+
+10
+00:00:50,428 --> 00:00:54,977
+In the ready-made designs of the Raffle
+Generator, there are three sizes.
+
+11
+00:00:55,057 --> 00:00:58,978
+With 5 per sheet,
+800 tickets use 160 sheets.
+
+12
+00:00:59,058 --> 00:01:01,960
+With 8, that is 100 sheets.
+With 10, it is 80.
+
+13
+00:01:02,040 --> 00:01:06,118
+Smaller tickets save paper,
+but the text shrinks too.
+
+14
+00:01:06,198 --> 00:01:11,767
+The band has prizes with long names,
+so it takes the middle option: 8.
+
+15
+00:01:11,847 --> 00:01:16,768
+We use the design and ask for
+the numbers from 1 to 800.
+
+16
+00:01:16,848 --> 00:01:20,691
+A warning appears straight away,
+and it is worth understanding.
+
+17
+00:01:20,771 --> 00:01:26,184
+The generator splits the work into
+several files, with 300 numbers each.
+
+18
+00:01:26,264 --> 00:01:30,577
+But 300 does not divide evenly
+into sheets of 8 tickets.
+
+19
+00:01:30,657 --> 00:01:34,422
+We type 200 in this field,
+and the warning goes away.
+
+20
+00:01:34,502 --> 00:01:40,149
+That gives 4 files of 25 full sheets.
+You will soon see why that helps.
+
+21
+00:01:40,229 --> 00:01:45,720
+And notice: 25 sheets of 8 make 200
+tickets, which is five books of 40.
+
+22
+00:01:45,800 --> 00:01:52,320
+Each file gives exactly five books,
+with no loose tickets at the end.
+
+23
+00:01:52,400 --> 00:01:57,783
+Now, the sheet. Here you choose the paper,
+the margin and how many tickets.
+
+24
+00:01:57,863 --> 00:02:03,406
+The margin is the white strip around the
+edge that many printers cannot reach.
+
+25
+00:02:03,486 --> 00:02:07,182
+It is set to 5 millimetres.
+What if we add just one more?
+
+26
+00:02:07,262 --> 00:02:12,323
+Look what happens with 6:
+instead of 8 tickets, only 5 fit.
+
+27
+00:02:12,403 --> 00:02:16,661
+The 100 sheets become 160,
+all because of one millimetre.
+
+28
+00:02:16,741 --> 00:02:22,526
+So change the margin only if your
+printer cuts off the edge of the design.
+
+29
+00:02:22,606 --> 00:02:26,900
+We go back to 5,
+and the sheet holds 8 again.
+
+30
+00:02:26,980 --> 00:02:30,676
+Next, we turn on this
+option: “Crop marks”.
+
+31
+00:02:30,756 --> 00:02:36,379
+They are these short lines in the
+margins that show where the blade goes.
+
+32
+00:02:36,459 --> 00:02:40,476
+They need a margin of
+at least 3 millimetres.
+
+33
+00:02:40,556 --> 00:02:45,457
+They only appear when the template
+is one ticket repeated, like ours.
+
+34
+00:02:45,537 --> 00:02:52,420
+If your PDF already has a full sheet,
+cut along the lines of the design.
+
+35
+00:02:52,500 --> 00:02:57,921
+Before generating, there is one
+choice that depends on how you cut.
+
+36
+00:02:58,001 --> 00:03:01,748
+It is called “Order of the numbers”,
+and it has two options.
+
+37
+00:03:01,828 --> 00:03:07,089
+“Sheet by sheet” is the usual one:
+numbers run within each sheet.
+
+38
+00:03:07,169 --> 00:03:12,431
+With “By stack”, they run from
+sheet to sheet, in the same spot.
+
+39
+00:03:12,511 --> 00:03:17,215
+Then you can cut all the sheets
+of one file in a single go.
+
+40
+00:03:17,295 --> 00:03:23,114
+Each pile comes out in order:
+the first has 1 to 25, the next 26 to 50.
+
+41
+00:03:23,194 --> 00:03:27,738
+Then you stack the piles on top
+of each other, and it is done.
+
+42
+00:03:27,818 --> 00:03:32,761
+It is great with a good guillotine.
+Without one, stay with the usual option.
+
+43
+00:03:32,841 --> 00:03:40,400
+The band has no guillotine for thick
+stacks, so it stays sheet by sheet.
+
+44
+00:03:40,900 --> 00:03:46,752
+We name the files and
+click “Generate PDFs”.
+
+45
+00:03:48,252 --> 00:03:52,754
+As there are four files, they come
+together in a compressed folder.
+
+46
+00:03:52,834 --> 00:03:57,869
+Each name tells you the numbers
+inside: 1 to 200, 201 to 400.
+
+47
+00:03:57,949 --> 00:04:03,062
+Do not print everything yet. Ask for
+the first page of the first file only.
+
+48
+00:04:03,142 --> 00:04:08,177
+And look for the size option, which
+has a different name in each program.
+
+49
+00:04:08,257 --> 00:04:13,293
+Choose "Actual size", or 100
+per cent. Never "Fit to page".
+
+50
+00:04:13,373 --> 00:04:19,913
+Check as well that the paper set
+in the printer is the same one, A4.
+
+51
+00:04:20,413 --> 00:04:26,518
+Now take a ruler. Our ticket should
+measure close to 98 by 70 millimetres.
+
+52
+00:04:26,598 --> 00:04:30,717
+If it is quite a bit smaller,
+the printer has shrunk the page.
+
+53
+00:04:30,797 --> 00:04:35,299
+Look at the four edges too:
+is any part of the design missing?
+
+54
+00:04:35,379 --> 00:04:40,491
+And read the smallest text at the
+distance people hold a ticket.
+
+55
+00:04:40,571 --> 00:04:46,370
+If you will print in black and white,
+check that pale colours can still be read.
+
+56
+00:04:46,450 --> 00:04:50,799
+Finally, write with the pen you
+are going to use and rub it.
+
+57
+00:04:50,879 --> 00:04:57,720
+On glossy paper, the ink can smudge.
+On matt paper, it dries quickly.
+
+58
+00:04:57,800 --> 00:05:03,318
+Which paper? Plain paper is fine if
+the tickets will sell in one afternoon.
+
+59
+00:05:03,398 --> 00:05:08,840
+If they will spend a month in wallets,
+160 gram paper lasts better.
+
+60
+00:05:08,920 --> 00:05:14,132
+Before you buy a whole pack, check in
+the manual what your printer accepts.
+
+61
+00:05:14,212 --> 00:05:18,657
+Then print one file at a time
+and keep the piles apart.
+
+62
+00:05:18,737 --> 00:05:23,718
+Put a note on top of each pile
+with the numbers it holds.
+
+63
+00:05:23,798 --> 00:05:27,783
+If the printer jams, you know
+exactly where it stopped.
+
+64
+00:05:27,863 --> 00:05:32,768
+And let the ink dry for a few
+minutes before you stack or cut.
+
+65
+00:05:32,848 --> 00:05:39,520
+If the ink runs low, the last tickets
+come out pale: check them before you cut.
+
+66
+00:05:39,600 --> 00:05:44,421
+Now for the cutting. Look at the
+order of the numbers on one sheet.
+
+67
+00:05:44,501 --> 00:05:50,303
+They read like text: from left
+to right, and from top to bottom.
+
+68
+00:05:50,383 --> 00:05:54,714
+The first sheet has 1 to 8.
+The second has 9 to 16.
+
+69
+00:05:54,794 --> 00:05:59,126
+The simplest way is to
+cut one sheet at a time.
+
+70
+00:05:59,206 --> 00:06:03,864
+Cut it, stack the eight tickets
+in order and take the next sheet.
+
+71
+00:06:03,944 --> 00:06:10,100
+For 100 sheets it is slow, but it
+is almost impossible to get wrong.
+
+72
+00:06:10,600 --> 00:06:15,748
+If you have a paper guillotine,
+you can cut five sheets at the same time.
+
+73
+00:06:15,828 --> 00:06:21,385
+Why five? Because 5 sheets of 8
+make 40 tickets: one whole book.
+
+74
+00:06:21,465 --> 00:06:26,613
+Hold the sheets firmly: if one slips,
+its tickets come out crooked.
+
+75
+00:06:26,693 --> 00:06:32,005
+Start with the cut down the middle,
+and only then make the others.
+
+76
+00:06:32,085 --> 00:06:37,396
+After the cut there are eight small
+piles, with five tickets in each.
+
+77
+00:06:37,476 --> 00:06:43,114
+On top are the numbers 1 to 8.
+Lay out the piles in that order.
+
+78
+00:06:43,194 --> 00:06:48,261
+Now take the top ticket from each
+one, from the first to the eighth.
+
+79
+00:06:48,341 --> 00:06:51,774
+You have 1 to 8. Do it again,
+and you get 9 to 16.
+
+80
+00:06:51,854 --> 00:06:57,928
+After five rounds,
+the book is ready and in order.
+
+81
+00:06:59,428 --> 00:07:07,220
+I cut everything at once without
+that option, so 9 came right after 1.
+
+82
+00:07:07,300 --> 00:07:12,307
+Tap the book on the table to line
+up the tickets on the stub side.
+
+83
+00:07:12,387 --> 00:07:17,240
+The stub is this strip on the left
+that repeats the ticket number.
+
+84
+00:07:17,320 --> 00:07:20,555
+Staple it there, close to
+the edge, with two staples.
+
+85
+00:07:20,635 --> 00:07:25,488
+That way the seller tears off the
+ticket and the stub stays in the book.
+
+86
+00:07:25,568 --> 00:07:31,192
+If there is no perforation, fold along
+the dashed line first, using a ruler.
+
+87
+00:07:31,272 --> 00:07:35,277
+Paper tears much better
+along a sharp fold.
+
+88
+00:07:35,357 --> 00:07:40,133
+Put a cover on each book, with
+the first and the last number.
+
+89
+00:07:40,213 --> 00:07:46,720
+And check both before you hand it over.
+It takes ten seconds per book.
+
+90
+00:07:46,800 --> 00:07:51,593
+There is always an accident.
+Imagine that ticket 250 got torn.
+
+91
+00:07:51,673 --> 00:07:57,374
+You do not need to generate anything
+again. The file is on your computer.
+
+92
+00:07:57,454 --> 00:08:01,504
+Number 250 is in the second
+file, which starts at 201.
+
+93
+00:08:01,584 --> 00:08:06,872
+Find its page: here it is page 7,
+which runs from 249 to 256.
+
+94
+00:08:06,952 --> 00:08:11,910
+Print that page only, cut out
+250 and destroy the other seven.
+
+95
+00:08:11,990 --> 00:08:17,774
+This matters: those seven already exist,
+and there cannot be two alike.
+
+96
+00:08:17,854 --> 00:08:22,152
+Destroy the torn ticket as
+well, for the same reason.
+
+97
+00:08:22,232 --> 00:08:29,020
+If that ticket was already sold,
+swap it on the spot and make a note.
+
+98
+00:08:29,100 --> 00:08:35,704
+With no guillotine, or with thousands of
+tickets, ask a print shop for a price.
+
+99
+00:08:35,784 --> 00:08:39,892
+There is a button for that:
+“Order sheet (PDF)”.
+
+100
+00:08:39,972 --> 00:08:45,529
+It is one page that sums up the order:
+quantity, pages, paper and colour.
+
+101
+00:08:45,609 --> 00:08:51,328
+It also says that the numbers are already
+in the PDF, so nobody adds them twice.
+
+102
+00:08:51,408 --> 00:08:57,287
+Two things you fill in by hand:
+the perforation and the tickets per book.
+
+103
+00:08:57,367 --> 00:09:02,119
+Send the form with the PDFs and ask
+for a proof before the full run.
+
+104
+00:09:02,199 --> 00:09:07,193
+Ask for actual size, 100 per cent,
+and measure the proof with your ruler.
+
+105
+00:09:07,273 --> 00:09:12,589
+Ask how long it takes as well,
+and allow a few days to spare.
+
+106
+00:09:12,669 --> 00:09:18,306
+Tell them the PDF has no bleed,
+so they can see if the design needs it.
+
+107
+00:09:18,386 --> 00:09:23,944
+And agree on who puts the tickets
+in order, the printer or the band.
+
+108
+00:09:24,024 --> 00:09:30,920
+A print shop cuts many sheets at once,
+and you have seen what that does.
+
+109
+00:09:31,000 --> 00:09:36,009
+To sum up: choose the size with the
+people who will read it in mind.
+
+110
+00:09:36,089 --> 00:09:40,463
+Set the right maximum per file
+and turn on the crop marks.
+
+111
+00:09:40,543 --> 00:09:43,882
+Print one sheet at 100
+per cent and measure it.
+
+112
+00:09:43,962 --> 00:09:49,369
+Cut one sheet at a time, or one
+whole book, and stack in order.
+
+113
+00:09:49,449 --> 00:09:54,459
+Write the numbers on the cover
+and keep the files until the draw.
+
+114
+00:09:54,539 --> 00:10:00,503
+The guide for print shops is in the
+description. Send it to your printer.
+
+115
+00:10:00,583 --> 00:10:06,228
+With the books in hand, you still
+have to sell them and track the money.
+
+116
+00:10:06,308 --> 00:10:12,500
+That is what the video on sales and
+accounts is about. Happy cutting!
