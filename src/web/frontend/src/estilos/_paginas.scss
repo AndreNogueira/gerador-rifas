@@ -1334,14 +1334,15 @@ dialog.palco {
 
     // no telemóvel o nome leva a linha toda: ao lado de um botão ficava com três letras à vista
     @media (max-width: 40rem) {
-      grid-template-columns: minmax(0, 1fr) auto;
+      display: flex;
+      flex-wrap: wrap;
 
       p,
       input {
-        grid-column: 1 / -1;
+        flex: 1 0 100%;
       }
       button {
-        padding-inline: 6px;
+        flex: 1 0 auto; // nas línguas compridas, um por linha
       }
     }
   }
@@ -1380,16 +1381,15 @@ dialog.palco {
       box-shadow: none;
       border-color: var(--destaque);
     }
+    // o risco passa por trás de uma faixa à altura do número, para nunca o cortar (contraste AA)
     &.ocupado {
+      --cheio: color-mix(in srgb, var(--texto) 16%, var(--cartao));
+
       border-color: transparent;
       background:
-        linear-gradient(
-          to bottom right,
-          transparent calc(50% - 1px),
-          color-mix(in srgb, var(--texto) 50%, var(--cartao)) 0 calc(50% + 1px),
-          transparent 0
-        ),
-        color-mix(in srgb, var(--texto) 16%, var(--cartao));
+        linear-gradient(transparent 20%, var(--cheio) 0 80%, transparent 0),
+        linear-gradient(to bottom right, transparent calc(50% - 1px), currentcolor 0 calc(50% + 1px), transparent 0),
+        var(--cheio);
       font-weight: 500;
     }
     &[aria-current] {
