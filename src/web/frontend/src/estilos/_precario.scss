@@ -512,3 +512,15 @@
     margin: 8px 0;
   }
 }
+
+// a lista de nomes dos crachás (#514): o aspeto dos outros campos (o `textarea` não o herda)
+.crachas-lista textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border: var(--borda) solid var(--linha);
+  border-radius: var(--raio-c);
+  background: var(--campo);
+  color: var(--texto);
+  resize: vertical;
+}

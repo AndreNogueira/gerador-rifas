@@ -133,7 +133,7 @@ export function Crachas() {
               ))}
             </fieldset>
             <p className="suave dica">{t(`web_crachas_dica_${p.tipo}`)}</p>
-            <label>
+            <label className="crachas-lista">
               {t("web_crachas_nomes")}
               <textarea
                 data-testid="crachas-nomes"
