@@ -12,7 +12,7 @@ FRASES = {
     "contacto_sem": "De momento não há um contacto público.",
     "contacto_pagina_com": "Para dúvidas, erros ou sugestões, escreva para {email}. Representa uma associação, uma câmara ou uma gráfica? Escreva-nos também.",
     "contacto_pagina_sem": "De momento não há um contacto público. Pode deixar um comentário no site; os comentários são públicos, por isso não escreva lá dados de contacto.",
-    "atualizado": "25 de dezembro de 2026",
+    "atualizado": "31 de dezembro de 2026",
 }
 
 AVISO = "Versão provisória, por rever com apoio jurídico. Se algo aqui for diferente do que o serviço faz, o que vale é pedir-nos que o corrijamos."
@@ -56,7 +56,8 @@ TEXTOS = {
                             "{validade} minutos. As estatísticas de utilização são só números agregados."]},
             {"titulo": "Que dados tratamos",
              "paragrafos": ["Os ficheiros que carrega (modelo e algarismos) são tratados só para gerar as rifas, ficam numa pasta temporária do servidor e "
-                            "são apagados passados {validade} minutos sem atividade ou quando carrega em «Limpar tudo».",
+                            "são apagados passados {validade} minutos sem atividade ou quando carrega em «Limpar tudo»."
+                            " Os textos que escreve para os bilhetes, como o do verso, servem só para fazer os PDFs e são apagados com eles; não entram nas estatísticas nem nos registos, e o do verso também não segue no código para outro aparelho.",
                             "Para saber como o serviço é usado, registamos contagens: quantas visitas, gerações e descargas, a língua e o tema escolhidos e o "
                             "tipo de ecrã. Registamos também o país da visita (só o código, por exemplo «PT»), que a rede do alojamento deduz do endereço IP; o IP em si não o guardamos. Nunca registamos endereços IP, nomes de ficheiros, o conteúdo dos ficheiros nem o programa de navegação completo.",
                             "O endereço IP é usado apenas em memória, durante instantes, para limitar o número de pedidos por minuto, e não é guardado por nós. "

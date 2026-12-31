@@ -55,6 +55,7 @@
 - **Dra bara bland sålda lotter:** öppna lottlistan eller klistra in numren i [dragningen](/sorteio), så är bara de med. Namnen lämnar inte din enhet, och den som får länken kan kontrollera vilken lista som användes.
 - **Dragning i helskärm:** att visa på festen. I [dragningen](/sorteio) visas titeln, en kort nedräkning och vinstnumret jättestort, ett pris i taget.
 - **Numrera i steg om 2 och suffix:** räkna i steg om 2, 5 eller något annat tal och lägg till en text efter siffrorna (0001-A). Finns under ”Steg mellan numren” och ”Suffix”.
+- **Text på lottens baksida:** skriv reglerna, hämtningen av vinster eller kontaktuppgifterna i ”Text på baksidan”, så har PDF-filen efter varje ark dess baksida, klar för dubbelsidig utskrift.
 
 ### Förbättrat
 - **Handledning och Hjälp slogs samman** till ett enda avsnitt.

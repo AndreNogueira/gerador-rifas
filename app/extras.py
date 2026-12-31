@@ -125,7 +125,9 @@ class Opcoes(Janela):
     def __init__(self, app):
         super().__init__(app, t("win_opcoes").rstrip("…"), 560, 830)
         a = app
-        c = self.cartao(t("web_prefixos"))
+        corpo = ctk.CTkScrollableFrame(self, fg_color="transparent")                       # não cabe num ecrã pequeno: rola
+        corpo.pack(fill="both", expand=True)
+        c = self.cartao(t("web_prefixos"), corpo)
         a._entrada(c, a.v_prefixos, placeholder_text="A-, B-, C-").pack(fill="x", padx=16)
         self.etiqueta(c, t("web_prefixos_dica"), wraplength=500).pack(fill="x", padx=16, pady=(4, 0))
         self.caixa(c, t("web_cor_serie"), a.v_cor_serie).pack(anchor="w", padx=16, pady=(8, 0))
@@ -140,13 +142,23 @@ class Opcoes(Janela):
             a._entrada(g, var, placeholder_text=exemplo).grid(row=1, column=i, **folga)
             self.etiqueta(g, t(nome + "_dica"), wraplength=240).grid(row=2, column=i, **folga)
 
-        c = self.cartao(t("web_ordem"))
+        c = self.cartao(t("web_ordem"), corpo)
         for valor, chave in ((False, "web_ordem_folha"), (True, "web_ordem_pilha")):
             ctk.CTkRadioButton(c, text=t(chave), variable=a.v_por_pilha, value=valor, text_color=C["texto"], fg_color=C["acento"], hover_color=C["acento_h"],
                                border_color=C["borda"], font=ctk.CTkFont(FONTE, 13)).pack(anchor="w", padx=16, pady=(0, 6))
         self.etiqueta(c, t("web_ordem_dica"), wraplength=500).pack(fill="x", padx=16, pady=(0, 12))
 
-        c = self.cartao(t("web_cor_numeros"))
+        c = self.cartao(t("web_verso"), corpo)
+        self.verso = ctk.CTkTextbox(c, height=84, wrap="word", corner_radius=8, fg_color=C["campo"], text_color=C["texto"], border_width=1, border_color=C["borda"])
+        self.verso.pack(fill="x", padx=16)
+        self.verso.insert("1.0", a.v_verso.get())
+        for evento in ("<KeyRelease>", "<<Paste>>", "<<Cut>>"):
+            self.verso.bind(evento, lambda _: self.after(50, self._verso_escrito))
+        self._tr_verso = a.v_verso.trace_add("write", lambda *_: self._mostrar_verso())
+        self.etiqueta(c, t("web_verso_dica"), wraplength=500).pack(fill="x", padx=16, pady=(4, 0))
+        self.etiqueta(c, t("web_verso_imprimir"), wraplength=500).pack(fill="x", padx=16, pady=(4, 12))
+
+        c = self.cartao(t("web_cor_numeros"), corpo)
         linha = ctk.CTkFrame(c, fg_color="transparent")
         linha.pack(fill="x", padx=16, pady=(0, 12))
         a._entrada(linha, a.v_cor_numeros, width=120, placeholder_text="#RRGGBB").pack(side="left")
@@ -157,7 +169,7 @@ class Opcoes(Janela):
         self._tr_cor = a.v_cor_numeros.trace_add("write", lambda *_: self._pintar_amostra())
         self._pintar_amostra()
 
-        c = self.cartao(t("web_logotipo"))
+        c = self.cartao(t("web_logotipo"), corpo)
         linha = ctk.CTkFrame(c, fg_color="transparent")
         linha.pack(fill="x", padx=16)
         self.l_logo = self.etiqueta(linha, "", suave=False)
@@ -179,9 +191,19 @@ class Opcoes(Janela):
         self._tr_logo = a.v_logo.trace_add("write", lambda *_: self._pintar_logo())
         self._pintar_logo()
 
-        c = self.cartao()
+        c = self.cartao(pai=corpo)
         self.caixa(c, t("web_marcas"), a.v_marcas).pack(anchor="w", padx=16, pady=(12, 12))
         a._botao(self, t("win_fechar"), self.destroy, True, width=140, height=38).pack(pady=14)
+
+    def _verso_escrito(self) -> None:
+        if self.verso.winfo_exists() and (texto := self.verso.get("1.0", "end-1c")) != self.app.v_verso.get():
+            self.app.v_verso.set(texto)
+
+    def _mostrar_verso(self) -> None:
+        """Abriu-se um pedido ou limpou-se tudo com a janela aberta."""
+        if self.verso.winfo_exists() and self.verso.get("1.0", "end-1c") != self.app.v_verso.get():
+            self.verso.delete("1.0", "end")
+            self.verso.insert("1.0", self.app.v_verso.get())
 
     def _pintar_amostra(self) -> None:
         try:
@@ -213,7 +235,8 @@ class Opcoes(Janela):
         self.app.v_logo_pos.set(next(c for c, s in self.cantos.items() if s == simbolo))
 
     def destroy(self) -> None:
-        for var, tr in ((self.app.v_cor_numeros, getattr(self, "_tr_cor", None)), (self.app.v_logo, getattr(self, "_tr_logo", None))):
+        for var, tr in ((self.app.v_cor_numeros, getattr(self, "_tr_cor", None)), (self.app.v_logo, getattr(self, "_tr_logo", None)),
+                        (self.app.v_verso, getattr(self, "_tr_verso", None))):
             if tr:
                 try:
                     var.trace_remove("write", tr)

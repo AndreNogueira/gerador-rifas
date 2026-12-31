@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Şu anda herkese açık bir iletişim yok.",
     "contacto_pagina_com": "Sorular, hatalar ya da öneriler için {email} adresine yazın. Bir derneği, bir belediyeyi ya da bir matbaayı mı temsil ediyorsunuz? Siz de bize yazın.",
     "contacto_pagina_sem": "Şu anda herkese açık bir iletişim yok. Sitede yorum bırakabilirsiniz; yorumlar herkese açıktır, bu yüzden oraya iletişim bilgisi yazmayın.",
-    "atualizado": "25 Aralık 2026",
+    "atualizado": "31 Aralık 2026",
 }
 
 AVISO = ("Geçici sürüm; hukuki destekle gözden geçirilmelidir. Burada bir şey hizmetin yaptığından farklıysa düzeltmemizi isteyin. "
@@ -46,7 +46,8 @@ TEXTOS = {
                             "Kullanım istatistikleri yalnızca toplu sayılardır."]},
             {"titulo": "Hangi verileri işleriz",
              "paragrafos": ["Yüklediğiniz dosyalar (şablon ve rakamlar) yalnızca biletleri üretmek için işlenir, sunucuda geçici bir klasörde durur ve {validade} dakika etkinlik olmazsa "
-                            "ya da «Hepsini temizle»ye bastığınızda silinir.",
+                            "ya da «Hepsini temizle»ye bastığınızda silinir."
+                            " Biletler için yazdığınız metinler, örneğin arka yüzdeki, yalnızca PDF'leri oluşturmak için kullanılır ve onlarla birlikte silinir; istatistiklere veya kayıtlara girmez, arka yüz metni başka bir cihaz için verilen koda da eklenmez.",
                             "Hizmetin nasıl kullanıldığını bilmek için sayımlar kaydederiz: kaç ziyaret, üretim ve indirme, seçilen dil ve tema ile ekran türü. "
                             "Ziyaretin ülkesini de kaydederiz (yalnızca kodu, örneğin «PT»); bunu barındırma ağı IP adresinden çıkarır, IP'nin kendisini saklamayız. IP adreslerini, dosya adlarını, dosya içeriğini ve tarayıcının tam kimliğini asla kaydetmeyiz.",
                             "IP adresi yalnızca bellekte, bir an için, dakikadaki istek sayısını sınırlamak amacıyla kullanılır ve bizce saklanmaz. Barındırma sağlayıcısı "

@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "För tillfället finns ingen offentlig kontakt.",
     "contacto_pagina_com": "För frågor, fel eller förslag, skriv till {email}. Företräder du en förening, en kommun eller ett tryckeri? Skriv till oss du också.",
     "contacto_pagina_sem": "För tillfället finns ingen offentlig kontakt. Du kan lämna en kommentar på webbplatsen; kommentarer är offentliga, så skriv inga kontaktuppgifter där.",
-    "atualizado": "25 december 2026",
+    "atualizado": "31 december 2026",
 }
 
 AVISO = ("Preliminär version, ska granskas med juridiskt stöd. Om något här skiljer sig från vad tjänsten gör, be oss rätta det. "
@@ -46,7 +46,8 @@ TEXTOS = {
                             "Användningsstatistiken är bara sammanlagda tal."]},
             {"titulo": "Vilka uppgifter vi behandlar",
              "paragrafos": ["Filerna du laddar upp (mall och siffror) behandlas bara för att skapa lotterna, ligger i en tillfällig mapp på servern och raderas efter {validade} minuter "
-                            "utan aktivitet eller när du trycker på ”Rensa allt”.",
+                            "utan aktivitet eller när du trycker på ”Rensa allt”."
+                            " Texterna du skriver för lotterna, till exempel den på baksidan, används bara för att skapa PDF-filerna och raderas tillsammans med dem; de tas inte med i statistik eller loggar, och texten på baksidan följer inte heller med i koden till en annan enhet.",
                             "För att veta hur tjänsten används registrerar vi räkningar: hur många besök, skapanden och nedladdningar, valt språk och tema samt skärmtyp. "
                             "Vi registrerar också besökets land (bara koden, till exempel «PT»), som värdnätverket härleder från IP-adressen; själva IP-adressen sparar vi inte. Vi registrerar aldrig IP-adresser, filnamn, filernas innehåll eller webbläsarens fullständiga identifiering.",
                             "IP-adressen används bara i minnet, ett ögonblick, för att begränsa antalet beställningar per minut, och sparas inte av oss. Värdleverantören "

@@ -319,7 +319,7 @@ def _partes_do_verso(info: InfoTemplate, origem) -> tuple:
             pw, ph = pg.get_size()
             if abs(pw - info.largura) > 1.0 or abs(ph - info.altura) > 1.0:        # o PDFium desenha outra caixa: nao medir
                 return ()
-            z = min(2.0, 3000 / max(info.largura, info.altura))
+            z = min(2.0, 1700 / max(info.largura, info.altura))
             im = pg.render(scale=z).to_pil().convert("RGB")
         finally:
             doc.close()

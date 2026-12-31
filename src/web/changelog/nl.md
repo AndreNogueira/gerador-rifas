@@ -55,6 +55,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Alleen onder de verkochte loten trekken:** open in de [trekking](/sorteio) de lotenlijst of plak de nummers, en alleen die doen mee. De namen verlaten uw apparaat niet, en wie de link krijgt, kan controleren welke lijst is gebruikt.
 - **Trekking op volledig scherm:** om te projecteren op het feest. Bij de [trekking](/sorteio) de titel, een korte aftelling en het winnende nummer heel groot, één prijs tegelijk.
 - **Nummeren in stappen van 2 en achtervoegsel:** tel in stappen van 2, 5 of een ander getal en zet een tekst na de cijfers (0001-A). U vindt dit bij ‘Stapgrootte’ en ‘Achtervoegsel’.
+- **Tekst op de achterkant van het lot:** schrijf de regels, het ophalen van prijzen of de contactgegevens bij ‘Tekst op de achterkant’ en na elk vel bevat de pdf de achterkant, klaar om dubbelzijdig af te drukken.
 
 ### Verbeterd
 - **Tutorial en Hulp samengevoegd** tot één sectie.

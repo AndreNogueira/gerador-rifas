@@ -70,7 +70,7 @@ def a_cores(info, tr: Trabalho, marca=None) -> bool:
 @dataclass(frozen=True)
 class Pedido:
     quantidade: int
-    paginas: int
+    paginas: int    # do PDF: com texto no verso, duas por folha de papel
     tamanho: str    # formato de papel (p.ex. "A4"), so no modo folha; vazio = conforme o modelo carregado
     cor: bool       # True = o lote e a cores (`a_cores`); False = so a preto
     marcas: bool    # True = a folha tem marcas de corte impressas; False = corte reto pela grelha
@@ -86,7 +86,7 @@ def quantidade_e_paginas(tr: Trabalho, n: int) -> tuple:
     if por_serie < 1:
         raise ErroRifas("err_intervalo")
     n_series = max(1, len(tr.prefixos))
-    return por_serie * n_series, math.ceil(por_serie / n) * n_series
+    return por_serie * n_series, math.ceil(por_serie / n) * n_series * tr.faces
 
 
 def _linhas(texto: str, fonte: str, tamanho: float) -> list:
@@ -124,6 +124,7 @@ def gerar(p: Pedido, rotulos: dict) -> bytes:
     numeracao_valor, picote, sim, nao, blocos, blocos_valor, acabamento, acabamento_marcas, acabamento_reto).
     O picotado e o numero de bilhetes por bloco ficam por preencher a mao. Nao se promete sangria nem PDF/X.
     `rotulos["ordem"]` e `["ordem_pilha"]` (opcionais): a linha de um lote numerado por pilha, que se corta com cada PDF todo junto.
+    `rotulos["verso"]` (opcional): a linha de um lote com texto no verso, que se vira pela margem comprida.
     `rotulos["rodape"]` (opcional): uma linha pequena no fundo, com o endereco do guia para graficas."""
     from reportlab.pdfgen import canvas
     letras.registar()
@@ -142,6 +143,7 @@ def gerar(p: Pedido, rotulos: dict) -> bytes:
         (rotulos["cor"], rotulos["cor_sim"] if p.cor else rotulos["cor_nao"]),
         (rotulos["numeracao"], rotulos["numeracao_valor"]),
         *(((rotulos["ordem"], rotulos["ordem_pilha"]),) if rotulos.get("ordem") else ()),
+        *(((rotulos["frente_verso"], rotulos["verso"]),) if rotulos.get("verso") else ()),
         (rotulos["picote"], (rotulos["sim"], rotulos["nao"])),
         (rotulos["blocos"], rotulos["blocos_valor"]),
         (rotulos["acabamento"], rotulos["acabamento_marcas"] if p.marcas else rotulos["acabamento_reto"]),

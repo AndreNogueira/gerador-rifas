@@ -55,6 +55,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Losovat jen z prodaných losů:** v [losování](/sorteio) otevřete seznam losů nebo vložte čísla a losují se jen ta. Jména neopustí vaše zařízení a kdo dostane odkaz, ověří si, který seznam se použil.
 - **Losování na celé obrazovce:** k promítání na slavnosti. V [losování](/sorteio) se ukáže název, krátký odpočet a výherní číslo obřím písmem, jedna cena po druhé.
 - **Číslování po 2 a přípona:** číslujte po 2, po 5 nebo s jiným krokem a přidejte za číslice text (0001-A). Najdete to v polích „Krok číslování“ a „Přípona“.
+- **Text na zadní straně losu:** napište pravidla, výdej výher nebo kontakty do pole „Text na zadní straně“ a PDF bude mít po každém listu jeho zadní stranu, připravenou k oboustrannému tisku.
 
 ### Vylepšeno
 - **Tutoriál a Nápověda sloučeny** do jedné sekce.

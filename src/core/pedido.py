@@ -10,7 +10,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 from .i18n import t, traduzir
-from . import marca, moeda, series
+from . import marca, moeda, series, verso as modulo_verso
 from .motor import ErroRifas, InfoTemplate, Trabalho, numeros_da_previa
 
 
@@ -41,10 +41,11 @@ def ler_inteiro(txt: str, campo: str) -> int:
 
 def trabalho_de_campos(saida: str, nome: str, inicio: str, fim: str, max_ficheiro: str, digitos: str, modo: str,
                        prefixos: str = "", saltar: str = "", cor_serie: bool = False, cor_numeros: str = "",
-                       por_pilha: bool = False, passo: str = "", sufixo: str = "") -> Trabalho:
+                       por_pilha: bool = False, passo: str = "", sufixo: str = "", verso: str = "") -> Trabalho:
     """Os 6 campos de texto + o modo («varios» | «unico») -> Trabalho. A ordem em que os campos se leem (e portanto qual
     o erro que aparece primeiro) e: De, Ate, Maximo por ficheiro (so no modo «varios»), Algarismos e, por fim, os prefixos
-    (series), os numeros a saltar, de quanto em quanto se conta e o sufixo (opcionais: vazios nao mudam nada)."""
+    (series), os numeros a saltar, de quanto em quanto se conta e o sufixo (opcionais: vazios nao mudam nada).
+    O texto do verso so se confirma com o modelo a frente: `verso.verificar`."""
     saida = saida.strip()
     with _no_campo("inicio"):
         de = ler_inteiro(inicio, t("de"))
@@ -69,6 +70,7 @@ def trabalho_de_campos(saida: str, nome: str, inicio: str, fim: str, max_ficheir
     tr.cor_por_serie = bool(cor_serie)
     tr.cor_numeros = marca.cor_de_hex(cor_numeros)
     tr.por_pilha = bool(por_pilha)
+    tr.verso = modulo_verso.limpo(verso)
     return tr
 
 
@@ -83,7 +85,8 @@ def resumo_do_pedido(tr: Trabalho, n: int, tem_template: bool, papel: str = "") 
     Nao chama core.validar (por isso, p.ex., inicio < 0 nao e recusado aqui).
     Sem contar de 1 em 1, diz tambem que numeros sao (`series.amostra`): o ultimo pode nao ser o que se escreveu em «Ate».
     `papel` (p.ex. "A4"): quando se conhece o formato de papel da folha (modo sem template), o resumo diz logo
-    quantas folhas desse papel o lote vai gastar, em vez de so "paginas" (B11.2)."""
+    quantas folhas desse papel o lote vai gastar, em vez de so "paginas" (B11.2). Com texto no verso as paginas sao o dobro das folhas:
+    diz-se quantas sao umas e outras."""
     if tr.fim < tr.inicio:
         with _no_campo("fim"):
             raise ErroRifas("err_intervalo")
@@ -93,8 +96,11 @@ def resumo_do_pedido(tr: Trabalho, n: int, tem_template: bool, papel: str = "") 
             raise ErroRifas("err_intervalo")                           # os numeros a saltar comem o intervalo todo
     n_series = max(1, len(tr.prefixos))
     qtd = por_serie * n_series
-    paginas = math.ceil(por_serie / n) * n_series
+    folhas = math.ceil(por_serie / n) * n_series
+    paginas = folhas if papel else folhas * tr.faces                   # com `papel` o resumo ja conta folhas, que se imprimem dos dois lados
     quais = f" · {series.amostra(tr)}" if tr.passo != 1 else ""
+    if tr.verso:
+        quais += " · " + (t("web_frente_verso") if papel else t("resumo_verso", folhas=folhas))
     chave_varios = "resumo_varios_papel" if papel else "resumo_varios"
     chave_unico = "resumo_unico_papel" if papel else "resumo_unico"
     if tr.por_ficheiro is None:
@@ -156,4 +162,4 @@ def previa_png(prep, tr: Trabalho, dpi: int = 200) -> bytes:
     from .motor import pagina_previa
     return pagina_previa(prep, tr.inicio, tr.digitos, tr.fim, dpi, tr.prefixos[0] if tr.prefixos else "",
                          series.cor_da_serie(tr, 0) or tr.cor_numeros, tr.saltar, tr.marca, tr.assinatura, tr.prefixos,
-                         tr.por_pilha, tr.por_ficheiro, tr.passo, tr.sufixo)
+                         tr.por_pilha, tr.por_ficheiro, tr.passo, tr.sufixo, tr.verso)

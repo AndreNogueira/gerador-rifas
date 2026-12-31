@@ -440,12 +440,12 @@ def preview_pdf(id_: str, serv: Servico = Depends(service)) -> FileResponse:
     return _inline_pdf(pasta / "previa.pdf")
 
 
-async def _png(serv: Servico, pdf: Path, lg: str) -> FileResponse:
-    """O PNG da 1.a pagina de `pdf` (cache ao lado do PDF: so se refaz se o PDF mudou)."""
+async def _png(serv: Servico, pdf: Path, lg: str, todas: bool = False) -> FileResponse:
+    """O PNG da 1.a pagina de `pdf`, ou de `todas` (cache ao lado do PDF: so se refaz se o PDF mudou)."""
     cache = pdf.with_suffix(".png")
     data = pdf.stat().st_mtime_ns
     if not (cache.is_file() and cache.stat().st_mtime_ns >= data):
-        r = await pedir_imagem(serv, lg, trabalhos.png, str(pdf), 150)
+        r = await pedir_imagem(serv, lg, trabalhos.png, str(pdf), 150, todas)
         if not pdf.is_file() or pdf.stat().st_mtime_ns != data:      # o PDF mudou enquanto se desenhava: este PNG e do anterior
             raise _busy(lg)
         cache.write_bytes(r[1])
@@ -465,7 +465,7 @@ async def preview_png(id_: str, serv: Servico = Depends(service), lg: str = Depe
     s, pasta = _session(serv, id_)
     if not (pasta / "previa.pdf").is_file():
         raise ErroApi(404, "Sem pré-visualização", "erro")
-    return await _png(serv, pasta / "previa.pdf", lg)
+    return await _png(serv, pasta / "previa.pdf", lg, True)
 
 
 # ------------------------------------------------------------------ formulario
@@ -481,12 +481,14 @@ _ROTULOS_FICHA = ("titulo", "quantidade", "paginas", "tamanho", "tamanho_modelo"
                    "acabamento", "acabamento_marcas", "acabamento_reto")
 
 
-def _rotulos_ficha(lg: str, por_pilha: bool = False) -> dict:
+def _rotulos_ficha(lg: str, por_pilha: bool = False, folhas_com_verso: int = 0) -> dict:
     rotulos = {nome: i18n.traduzir(f"web_ficha_{nome}", lg) for nome in _ROTULOS_FICHA}
     if por_pilha:
         rotulos |= {"ordem": i18n.traduzir("web_ordem", lg), "ordem_pilha": i18n.traduzir("web_ficha_ordem_pilha", lg)}
+    if folhas_com_verso:
+        rotulos |= {"frente_verso": i18n.traduzir("web_frente_verso", lg), "verso": i18n.traduzir("web_ficha_verso", lg, folhas=folhas_com_verso)}
     if lg != "en" and any(core.letras.em_falta(t) for t in rotulos.values()):   # hindi: sem letra para o PDF (docs/LETRAS.md)
-        return _rotulos_ficha("en", por_pilha)
+        return _rotulos_ficha("en", por_pilha, folhas_com_verso)
     return rotulos
 
 
@@ -517,7 +519,7 @@ def _order_sheet(s: SessaoEstado, pasta: Path, campos: Campos, lg: str, rodape: 
     p = ficha_encomenda.Pedido(quantidade=qtd, paginas=paginas, tamanho=disp.papel if disp is not None else "",
                                 cor=ficha_encomenda.a_cores(info, tr, marca),
                                 marcas=bool(disp is not None and disp.marcas))
-    return ficha_encomenda.gerar(p, {**_rotulos_ficha(lg, tr.por_pilha), "rodape": rodape})
+    return ficha_encomenda.gerar(p, {**_rotulos_ficha(lg, tr.por_pilha, paginas // 2 if tr.verso else 0), "rodape": rodape})
 
 
 def _qr_from_fields(c: Campos, request: Request, lg: str) -> tuple | None:
@@ -557,6 +559,7 @@ def _validate(s: SessaoEstado, c: Campos, lg: str, pasta: Path, geracao: bool) -
                     raise core.ErroRifas("conf_numeros")
                 core.series.validar_extras(tr)                   # p. ex. os saltos comem o intervalo todo: nao ha nada a desenhar
             disp, _ = folha_dos_campos(s.info, c)
+            core.verso.verificar(tr.verso, s.info)
             if geracao:
                 if not tr.nome:
                     raise core.ErroRifas("err_nome")
@@ -584,7 +587,7 @@ async def preview(id_: str, campos: Campos, request: Request, serv: Servico = De
     r = await _pedir_ao_motor(serv, lg, trabalhos.previa, str(pasta), s.tpl_nome, s.alg_nome, campos.papel, campos.margem, campos.porfolha,
                                tr.inicio, tr.fim, tr.digitos, tr.prefixos[0] if tr.prefixos else "", core.series.cor_da_serie(tr, 0) or tr.cor_numeros, tr.saltar, campos.marcas == "1",
                                campos.logo_posicao, campos.logo_tamanho, qr, _assinatura_from_fields(campos, request),
-                               tr.por_pilha, tr.por_ficheiro, tr.passo, tr.sufixo, tr.prefixos)
+                               tr.por_pilha, tr.por_ficheiro, tr.passo, tr.sufixo, tr.prefixos, tr.verso)
     if r[0] != "ok":
         serv.metricas.evento("previa", r[0], v1=(time.perf_counter() - t0) * 1000)
         _raise_error(r, lg)
@@ -662,7 +665,7 @@ def generation_arguments(pasta: Path, s: SessaoEstado, campos: Campos, tr: core.
     """Os argumentos de `trabalhos.gerar` (partilhado com a API publica em lote, que nao passa `assinatura`)."""
     return (str(pasta), s.tpl_nome, s.alg_nome, tr.nome, tr.inicio, tr.fim, tr.por_ficheiro, tr.digitos, campos.papel, campos.margem,
             campos.porfolha, tr.prefixos, tr.saltar, tr.cor_por_serie, campos.marcas == "1", campos.logo_posicao, campos.logo_tamanho,
-            tr.cor_numeros, qr, assinatura, tr.por_pilha, tr.passo, tr.sufixo)
+            tr.cor_numeros, qr, assinatura, tr.por_pilha, tr.passo, tr.sufixo, tr.verso)
 
 
 @router.post("/{id_}/gerar", response_model=Sessao, status_code=202, dependencies=[Depends(heavy)])

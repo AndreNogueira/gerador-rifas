@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "There is no public contact at the moment.",
     "contacto_pagina_com": "For questions, errors or suggestions, write to {email}. Do you represent an association, a town council or a print shop? Write to us too.",
     "contacto_pagina_sem": "There is no public contact at the moment. You can leave a comment on the site; comments are public, so do not write contact details there.",
-    "atualizado": "December 25, 2026",
+    "atualizado": "December 31, 2026",
 }
 
 AVISO = ("Provisional version, to be reviewed with legal support. If anything here differs from what the service does, please ask us to correct it. "
@@ -48,7 +48,8 @@ TEXTOS = {
                             "Usage statistics are aggregate numbers only."]},
             {"titulo": "What data we process",
              "paragrafos": ["The files you upload (template and digits) are processed only to generate the tickets, stay in a temporary folder on the server and are deleted "
-                            "after {validade} minutes without activity or when you press “Clear everything”.",
+                            "after {validade} minutes without activity or when you press “Clear everything”."
+                            " The texts you type for the tickets, such as the one on the back, are used only to make the PDFs and are deleted with them; they are not included in statistics or logs, and the text on the back is not included in the code for another device either.",
                             "To know how the service is used, we record counts: how many visits, generations and downloads, the language and theme chosen and the screen type. "
                             "We also record the visit's country (only the code, for example “PT”), which the hosting network deduces from the IP address; we do not keep the IP itself. We never record IP addresses, file names, file contents or the full browser identification.",
                             "The IP address is used only in memory, for moments, to limit the number of requests per minute, and is not stored by us. The hosting provider "

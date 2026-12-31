@@ -55,6 +55,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Mengundi hanya tiket yang terjual:** di [pengundian](/sorteio), buka daftar tiket atau tempelkan nomornya, dan hanya itu yang ikut. Nama tidak keluar dari perangkat Anda, dan penerima tautan dapat memastikan daftar mana yang dipakai.
 - **Pengundian layar penuh:** untuk diproyeksikan di acara. Di [pengundian](/sorteio), judul, hitung mundur singkat, dan nomor pemenang dengan huruf sangat besar, satu hadiah setiap kali.
 - **Penomoran selisih 2 dan akhiran:** hitung dengan selisih 2, 5 atau angka lain dan tambahkan teks setelah angka (0001-A). Ada di “Selisih nomor” dan “Akhiran”.
+- **Teks di balik tiket:** tulis aturan, pengambilan hadiah, atau kontak di “Teks di balik tiket”, dan setelah setiap lembar PDF memuat sisi belakangnya, siap dicetak bolak-balik.
 
 ### Ditingkatkan
 - **Tutorial dan Bantuan disatukan** menjadi satu bagian.

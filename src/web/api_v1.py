@@ -77,6 +77,9 @@ class Item(BaseModel):
     order: Literal["sheet", "stack"] = Field("sheet", description="Order of the numbers in each PDF. `sheet`: they run from ticket to ticket across each sheet. "
                                              "`stack`: each position on the sheet has consecutive numbers from the first sheet of the file to the last, so that, when all "
                                              "the sheets of one PDF are cut together, every pile comes out in order.")
+    back_text: str = Field("", max_length=core.verso.MAX_TEXTO, description="Text for the back of every ticket (rules, contacts...; line breaks allowed). Each sheet is then "
+                           "followed by its back, mirrored for double-sided printing flipped on the long edge, so every PDF has twice the pages. `start` answers 422 if the "
+                           "text does not fit or has letters that cannot be printed.")
     cut_marks: bool = Field(False, description="Cut marks in the sheet margins (single-ticket templates).")
 
 
@@ -360,7 +363,7 @@ def _campos(it: Item, lg: str, indice: int) -> Campos:
                   max_ficheiro=str(it.per_file or 300), papel=it.paper, margem=f"{it.margin_mm:g}", porfolha=str(it.per_sheet or ""),
                   prefixos=", ".join(prefixos), saltar=it.skip, cor_serie="1" if it.color_per_series else "", marcas="1" if it.cut_marks else "",
                   cor_numeros=it.number_color, por_pilha="1" if it.order == "stack" else "",
-                  passo=str(it.step), sufixo=it.suffix)
+                  passo=str(it.step), sufixo=it.suffix, verso=it.back_text)
 
 
 def _contar(it: ItemEstado, lg: str, indice: int) -> int:

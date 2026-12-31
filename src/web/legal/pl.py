@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Na razie nie ma publicznego kontaktu.",
     "contacto_pagina_com": "W razie pytań, błędów lub sugestii napisz na {email}. Reprezentujesz stowarzyszenie, urząd gminy lub drukarnię? Napisz do nas również.",
     "contacto_pagina_sem": "Na razie nie ma publicznego kontaktu. Możesz zostawić komentarz na stronie; komentarze są publiczne, więc nie wpisuj tam danych kontaktowych.",
-    "atualizado": "25 grudnia 2026",
+    "atualizado": "31 grudnia 2026",
 }
 
 AVISO = ("Wersja tymczasowa, do sprawdzenia z pomocą prawną. Jeśli coś tutaj różni się od tego, co robi serwis, poproś nas o poprawkę. "
@@ -46,7 +46,8 @@ TEXTOS = {
                             "Statystyki użycia to tylko zbiorcze liczby."]},
             {"titulo": "Jakie dane przetwarzamy",
              "paragrafos": ["Pliki, które wgrywasz (szablon i cyfry), są przetwarzane tylko do wygenerowania losów, leżą w tymczasowym folderze na serwerze i są usuwane po {validade} minutach "
-                            "bez aktywności lub po kliknięciu „Wyczyść wszystko”.",
+                            "bez aktywności lub po kliknięciu „Wyczyść wszystko”."
+                            " Teksty wpisywane na losach, np. ten na odwrocie, służą tylko do utworzenia plików PDF i są usuwane razem z nimi; nie trafiają do statystyk ani do dzienników, a tekst z odwrotu nie jest też zawarty w kodzie dla innego urządzenia.",
                             "Aby wiedzieć, jak serwis jest używany, zapisujemy liczniki: ile wizyt, generowań i pobrań, wybrany język i motyw oraz typ ekranu. "
                             "Zapisujemy też kraj wizyty (tylko kod, np. «PT»), który sieć hostingu ustala na podstawie adresu IP; samego IP nie przechowujemy. Nigdy nie zapisujemy adresów IP, nazw plików, zawartości plików ani pełnego identyfikatora przeglądarki.",
                             "Adres IP jest używany tylko w pamięci, przez chwilę, do ograniczenia liczby zamówień na minutę i nie jest przez nas przechowywany. Dostawca hostingu "

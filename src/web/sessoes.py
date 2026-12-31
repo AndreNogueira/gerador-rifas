@@ -271,7 +271,7 @@ def vista(s: SessaoEstado, lg: str, pasta: Path, desde: int = 0) -> Sessao:
 def trabalho_dos_campos(c: Campos) -> core.Trabalho:
     """Os campos de texto -> `core.Trabalho` (levanta ErroRifas; chamar dentro de `i18n.com_lingua`)."""
     return pedido.trabalho_de_campos("", c.nome, c.inicio, c.fim, c.max_ficheiro, c.digitos, c.modo, c.prefixos, c.saltar, c.cor_serie == "1", c.cor_numeros,
-                                     c.por_pilha == "1", c.passo, c.sufixo)
+                                     c.por_pilha == "1", c.passo, c.sufixo, c.verso)
 
 
 def folha_dos_campos(info, c: Campos):
@@ -304,7 +304,9 @@ def calcular(info, c: Campos, lg: str) -> Calculo:
             texto, aviso = pedido.resumo_do_pedido(tr_, n, tem_template=info is not None, papel=disp.papel if disp is not None else "")
             if core.series.contar(tr_) > config.max_numeros():          # avisa-se logo, nao so ao carregar em «Gerar»
                 texto, aviso, campo = i18n.traduzir("web_demasiados", lg, max=config.max_numeros()), True, "fim"
-            elif com_qr and core.series.contar(tr_) > config.max_numeros_qr():
+            else:
+                core.verso.verificar(tr_.verso, info)                   # um texto que nao cabe ou sem letra avisa-se logo
+            if not campo and com_qr and core.series.contar(tr_) > config.max_numeros_qr():
                 texto, aviso, campo = i18n.traduzir("web_demasiados", lg, max=config.max_numeros_qr()), True, "fim"
             resumo = Resumo(texto=texto, aviso=aviso, max_ativo=c.modo == "varios", campo=campo)
         except core.ErroRifas as e:
