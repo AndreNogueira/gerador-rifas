@@ -1309,6 +1309,13 @@ dialog.palco {
       min-height: 44px;
     }
   }
+  // sobre a cor dos campos: no cinzento do cartão do tema Janela 98 o aviso não chegava a 4,5:1
+  .cor-aviso {
+    padding: 8px 12px;
+    border: var(--borda) solid var(--linha);
+    border-radius: var(--raio-c);
+    background: var(--campo);
+  }
   // o número escolhido, o nome dele e o que se pode fazer: a mesma altura esteja ou não algum escolhido, para nada saltar
   .quadro-painel {
     display: grid;
@@ -1387,8 +1394,9 @@ dialog.palco {
 
       border-color: transparent;
       background:
-        linear-gradient(transparent 20%, var(--cheio) 0 80%, transparent 0),
-        linear-gradient(to bottom right, transparent calc(50% - 1px), currentcolor 0 calc(50% + 1px), transparent 0),
+        linear-gradient(transparent 20%, var(--cheio) 0 80%, transparent 0) border-box,
+        linear-gradient(to bottom right, transparent calc(50% - 1px), currentcolor 0 calc(50% + 1px), transparent 0)
+          border-box,
         var(--cheio);
       font-weight: 500;
     }
