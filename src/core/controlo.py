@@ -149,9 +149,8 @@ def _textos_fixos(tab: _Tabela, pecas: list, tamanho: float, cabecalhos: tuple, 
         for x, w, cab in zip(tab.colunas, tab.larguras, cabecalhos)]
 
 
-def _textos_embebidos(w: PdfWriter, textos: list, tamanho_pagina: tuple):
-    """`_textos_fixos` num «form XObject» com as letras la dentro (so os carateres usados): entra uma vez no ficheiro e cada pagina so o chama,
-    por isso o tamanho nao depende do numero de paginas."""
+def pdf_dos_textos(textos: list, tamanho_pagina: tuple) -> bytes:
+    """Um PDF de 1 pagina com os textos (como os de `_textos_fixos`) e as letras la dentro, so com os carateres usados."""
     from reportlab.pdfgen import canvas
     dados = io.BytesIO()
     c = canvas.Canvas(dados, pagesize=tamanho_pagina, invariant=1)
@@ -163,7 +162,13 @@ def _textos_embebidos(w: PdfWriter, textos: list, tamanho_pagina: tuple):
         c.drawText(t)
     c.showPage()
     c.save()
-    pagina = PdfReader(io.BytesIO(dados.getvalue())).pages[0]
+    return dados.getvalue()
+
+
+def textos_embebidos(w: PdfWriter, pdf: bytes, tamanho_pagina: tuple):
+    """O PDF de `pdf_dos_textos` num «form XObject»: entra uma vez no ficheiro e cada pagina so o chama, por isso o tamanho nao depende do numero
+    de paginas."""
+    pagina = PdfReader(io.BytesIO(pdf)).pages[0]
     form = DecodedStreamObject()
     form.set_data(pagina.get_contents().get_data())
     form = form.flate_encode()
@@ -213,7 +218,7 @@ def _tabela_pdf(tab: _Tabela, itens: list, desenhar_linha, titulo: str, cabecalh
     recursos = DictionaryObject({NameObject("/Font"): DictionaryObject({
         NameObject("/F"): w._add_object(fonte("/Helvetica")), NameObject("/FB"): w._add_object(fonte("/Helvetica-Bold"))})})
     if embebidos:
-        recursos[NameObject("/XObject")] = DictionaryObject({NameObject("/Textos"): _textos_embebidos(w, textos, tab.pagina)})
+        recursos[NameObject("/XObject")] = DictionaryObject({NameObject("/Textos"): textos_embebidos(w, pdf_dos_textos(textos, tab.pagina), tab.pagina)})
     recursos = w._add_object(recursos)
     grupos = [itens[i:i + tab.linhas] for i in range(0, len(itens), tab.linhas)] or [[]]
     for n, grupo in enumerate(grupos, 1):
