@@ -56,6 +56,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Sorteo a pantalla completa:** para proyectar en la fiesta. En el [sorteo](/sorteio), el título, una cuenta atrás corta y el número ganador en letras enormes, un premio cada vez.
 - **Numerar de 2 en 2 y sufijo:** cuente de 2 en 2, de 5 en 5 o con otro intervalo, y añada un texto después de las cifras (0001-A). Está en «De cuánto en cuánto» y «Sufijo».
 - **[Credenciales, diplomas y tarjetas de mesa](/crachas-e-certificados):** pegue una lista de nombres y descargue un único PDF en A4; los nombres largos se reducen y la lista no se guarda.
+- **Tablero de números libres y ocupados:** en el [tablero](/quadro-de-numeros), marque los que ya tienen dueño, comparta una imagen solo con números y, al final, sortee entre los ocupados. Los nombres se quedan en su dispositivo.
 
 ### Mejorado
 - **Tutorial y Ayuda unificados** en una sola sección.

@@ -63,6 +63,9 @@ TEXTOS = {
             {"titulo": "Base giuridica e conservazione",
              "paragrafos": ["Trattiamo questi dati per legittimo interesse a fornire il servizio e a mantenerlo sicuro (GDPR, articolo 6, paragrafo 1, lettera f). I file durano minuti; "
                             "i conteggi aggregati non identificano nessuno."]},
+            {"titulo": "Tabellone dei numeri",
+             "paragrafos": ["Nella pagina «Tabellone dei numeri», i numeri occupati, i nomi che scrive e il nome della lotteria restano salvati solo nel suo browser (archiviazione locale), finché non preme «Cancella tutto» o cancella i dati di questo sito; alcuni browser li cancellano da soli dopo un po' di tempo senza visite. Non li inviamo al nostro server e non entrano nelle statistiche.",
+                            "I nomi escono dalla pagina solo quando li porta con sé: nel file o nell'elenco che salva, o nell'immagine, se sceglie di mostrarli. All'estrazione passano solo numeri. Sono dati di altre persone: spetta a chi organizza la lotteria conservarli solo finché servono e mostrarli solo a chi deve vederli."]},
             {"titulo": "I suoi diritti",
              "paragrafos": ["Ha diritto di accesso, rettifica, cancellazione e opposizione, e di presentare reclamo alla sua autorità per la protezione dei dati (in Portogallo la CNPD, cnpd.pt). "
                             "Poiché non conserviamo dati che la identifichino, in pratica c'è poco da consultare o cancellare; in caso di dubbi, ci contatti."]},

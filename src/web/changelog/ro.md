@@ -56,6 +56,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Tragere pe tot ecranul:** de proiectat la petrecere. La [tragere](/sorteio), titlul, o numărătoare scurtă și numărul câștigător cu cifre uriașe, câte un premiu.
 - **Numerotare din 2 în 2 și sufix:** numărați din 2 în 2, din 5 în 5 sau cu alt pas și adăugați un text după cifre (0001-A). Se află la „Pasul numerotării” și „Sufix”.
 - **[Ecusoane, diplome și plăcuțe de masă](/crachas-e-certificados):** lipiți o listă de nume și descărcați un singur PDF A4; numele lungi se micșorează, iar lista nu este păstrată.
+- **Tabla numerelor libere și ocupate:** pe [tablă](/quadro-de-numeros), marcați numerele deja luate, distribuiți o imagine doar cu numere și, la final, extrageți dintre cele ocupate. Numele rămân pe dispozitivul dumneavoastră.
 
 ### Îmbunătățit
 - **Tutorial și Ajutor unificate** într-o singură secțiune.

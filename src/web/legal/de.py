@@ -63,6 +63,9 @@ TEXTOS = {
             {"titulo": "Rechtsgrundlage und Speicherdauer",
              "paragrafos": ["Wir verarbeiten diese Daten aufgrund unseres berechtigten Interesses, den Dienst zu erbringen und sicher zu halten (DSGVO, Art. 6 Abs. 1 Buchst. f). Dateien bestehen Minuten; "
                             "die zusammengefassten Zahlen identifizieren niemanden."]},
+            {"titulo": "Nummerntafel",
+             "paragrafos": ["Auf der Seite „Nummerntafel“ werden die vergebenen Nummern, die Namen, die Sie eintragen, und der Name der Tombola nur in Ihrem Browser gespeichert (lokaler Speicher), bis Sie auf „Alles löschen“ klicken oder die Daten dieser Website löschen; manche Browser löschen sie nach einiger Zeit ohne Besuch von selbst. Wir senden sie nicht an unseren Server, und sie fließen nicht in die Statistik ein.",
+                            "Die Namen verlassen die Seite nur, wenn Sie sie mitnehmen: in der Datei oder Liste, die Sie speichern, oder im Bild, wenn Sie sie anzeigen lassen. In die Ziehung gehen nur Nummern. Es sind Daten anderer Personen: Wer die Tombola veranstaltet, muss dafür sorgen, dass sie nur so lange wie nötig aufbewahrt und nur den richtigen Personen gezeigt werden."]},
             {"titulo": "Ihre Rechte",
              "paragrafos": ["Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Widerspruch sowie auf Beschwerde bei Ihrer Datenschutzbehörde (in Portugal die CNPD, cnpd.pt). "
                             "Da wir keine Daten speichern, die Sie identifizieren, gibt es praktisch wenig einzusehen oder zu löschen; bei Fragen sprechen Sie uns an."]},

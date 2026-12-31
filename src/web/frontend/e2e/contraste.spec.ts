@@ -37,6 +37,7 @@ const PAGINAS = [
   "/opiniao",
   "/reportar-problema",
   "/calculadora-de-rifa",
+  "/quadro-de-numeros",
 ] as const;
 
 async function abrir(page: Page, caminho: string, tema: string, modo: string) {
@@ -84,6 +85,12 @@ for (const tema of TEMAS) {
           await page.getByTestId("reconciliar-entregue").fill("abc");
           await expect(page.getByTestId("calc-aviso")).toBeVisible();
           await expect(page.getByTestId("reconciliar-entregue-erro")).toBeVisible();
+        }
+        if (caminho === "/quadro-de-numeros") {
+          // livres, ocupados, o escolhido e o aviso dos nomes na imagem
+          for (const n of [1, 2, 13]) await page.locator(`.quadro-grelha [data-n="${n}"]`).click();
+          await page.getByTestId("quadro-com-nomes").check();
+          await expect(page.getByTestId("quadro-nomes-aviso")).toBeVisible();
         }
         const m = await medirContraste(page);
         medidos += m.medidos;

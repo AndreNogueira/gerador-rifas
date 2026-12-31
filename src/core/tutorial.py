@@ -125,6 +125,10 @@ FUNCIONALIDADES = (
     # `tut_f_passo_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados (docs/ASSETS.md: precisa da chave do bucket).
     # Ao gravar: Funcionalidade("passo", PLATAFORMAS, "web_passo", ("win_m_extras", "win_opcoes")) - ou so ("web",) enquanto faltar o de
     # Windows -, a cena de docs/PENDENTE.md em e2e/videos.spec.ts e `cena_passo` em CENAS (app/testes/fazer_videos_windows.py).
+    # #502: o quadro de numeros livres e ocupados (`/quadro-de-numeros`) e so do site: serve para marcar com o dedo e partilhar no WhatsApp a partir
+    # do telemovel, os dados ficam no proprio browser e a app Windows nao tem janela de partilha. Quem usa o computador ja la tem a lista de
+    # bilhetes em CSV e o sorteio so com os vendidos (#500). O topico `tut_f_quadro_*` esta nas 22 linguas, mas so entra aqui com o video gravado
+    # E publicado, como a cartela. Ao gravar: Funcionalidade("quadro", ("web",), "web_quadro_titulo") e a cena de docs/PENDENTE.md.
     # docs/PLANO_GUARDADOS.md: guardar e repor o template, os algarismos e as opcoes com nome, sem contas (core/guardados.py).
     # #266: a janela ja existe na app Windows (`app/extras.py::Guardados`), mas a plataforma "windows" so entra aqui com os videos
     # windows_guardados_pt.mp4 e windows_guardados_en.mp4. Ao grava-los: Funcionalidade("guardados", PLATAFORMAS, "web_guardados_titulo",

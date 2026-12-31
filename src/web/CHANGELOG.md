@@ -58,6 +58,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Sorteio em ecrã inteiro:** para projetar na festa. No [sorteio](/sorteio), o título, uma contagem curta e o número vencedor em letras enormes, um prémio de cada vez.
 - **Numerar de 2 em 2 e sufixo:** conte de 2 em 2, de 5 em 5 ou com outro intervalo, e acrescente um texto depois dos algarismos (0001-A). Está em «De quanto em quanto» e «Sufixo».
 - **[Crachás, certificados e marcadores de mesa](/crachas-e-certificados):** cole uma lista de nomes e descarregue um só PDF em A4; os nomes compridos encolhem e a lista não é guardada.
+- **Quadro de números livres e ocupados:** no [quadro](/quadro-de-numeros), marque o que já tem dono, partilhe uma imagem só com números e sorteie no fim entre os ocupados. Os nomes ficam no seu aparelho.
 
 ### Melhorado
 - **Tutorial e Ajuda unificados** numa só secção coerente, mais fácil de navegar.

@@ -66,6 +66,8 @@ O ficheiro «só números» (botão «Descarregar só os números») tem os núm
 - O que vai depois do `#` nunca chega ao servidor. Nomes e contactos não vão em lado nenhum, nem ficam guardados no browser.
 - A ligação inteira não passa de 2000 carateres (`MAX_LIGACAO`), para as apps de mensagens não a cortarem: chega para qualquer rifa até cerca de 10 000 números, com os vendidos que forem. Se não couber, `<dados>` é só `f`: quem abre a ligação tem de abrir também o ficheiro «só números», e o resultado só aparece se a impressão digital for a mesma.
 
+Sem `n`, `s` nem `p`, a ligação abre com a lista posta e **por sortear**: é a que o quadro de números faz (#502, `docs/QUADRO.md`).
+
 A app Windows não faz ligações: mostra a impressão digital e grava o ficheiro «só números», que se abre no site com o mesmo intervalo e o mesmo código.
 
 ## A semente é o que torna o sorteio honesto

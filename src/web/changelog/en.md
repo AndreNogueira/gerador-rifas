@@ -56,6 +56,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Full-screen draw:** to project at the party. In the [draw](/sorteio), the title, a short countdown and the winning number in huge type, one prize at a time.
 - **Count by 2 and suffix:** count by 2, by 5 or by any other step, and add a text after the digits (0001-A). Look for “Count by” and “Suffix”.
 - **[Name badges, certificates and place cards](/crachas-e-certificados):** paste a list of names and download a single A4 PDF; long names shrink and the list is not stored.
+- **Board of free and taken numbers:** on the [board](/quadro-de-numeros), mark the numbers already taken, share an image with numbers only and, at the end, draw among the taken ones. Names stay on your device.
 
 ### Improved
 - **Tutorial and Help unified** into one section.

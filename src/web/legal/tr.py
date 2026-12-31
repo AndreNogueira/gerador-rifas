@@ -63,6 +63,9 @@ TEXTOS = {
             {"titulo": "Hukuki dayanak ve saklama",
              "paragrafos": ["Bu verileri, hizmeti sunma ve güvenli tutma konusundaki meşru menfaat temelinde işleriz (GDPR, madde 6/1-f). Dosyalar dakikalarca durur; "
                             "toplu sayımlar kimseyi tanımlamaz."]},
+            {"titulo": "Numara tablosu",
+             "paragrafos": ["«Numara tablosu» sayfasında dolu numaralar, yazdığınız adlar ve çekilişin adı, siz «Hepsini sil»e basana ya da bu sitenin verilerini temizleyene kadar yalnızca tarayıcınızda (yerel depolama) saklanır; bazı tarayıcılar uzun süre ziyaret olmazsa onları kendiliğinden siler. Onları sunucumuza göndermeyiz ve istatistiklere girmezler.",
+                            "Adlar sayfadan yalnızca siz aldığınızda çıkar: kaydettiğiniz dosyada ya da listede veya göstermeyi seçerseniz görselde. Çekilişe yalnızca numaralar geçer. Bunlar başka kişilerin verileridir: onları yalnızca gerektiği sürece saklamak ve yalnızca görmesi gerekenlere göstermek çekilişi düzenleyenin sorumluluğundadır."]},
             {"titulo": "Haklarınız",
              "paragrafos": ["Erişim, düzeltme, silme ve itiraz hakkınız ile veri koruma otoritenize şikâyet hakkınız vardır (Portekiz'de CNPD, cnpd.pt). "
                             "Sizi tanımlayan veri saklamadığımız için pratikte erişilecek ya da silinecek az şey vardır; sorunuz varsa bize ulaşın."]},

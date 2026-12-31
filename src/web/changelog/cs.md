@@ -56,6 +56,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Losování na celé obrazovce:** k promítání na slavnosti. V [losování](/sorteio) se ukáže název, krátký odpočet a výherní číslo obřím písmem, jedna cena po druhé.
 - **Číslování po 2 a přípona:** číslujte po 2, po 5 nebo s jiným krokem a přidejte za číslice text (0001-A). Najdete to v polích „Krok číslování“ a „Přípona“.
 - **[Jmenovky, diplomy a cedulky na stůl](/crachas-e-certificados):** vložte seznam jmen a stáhněte jediné PDF A4; dlouhá jména se zmenší a seznam se neukládá.
+- **Tabule volných a obsazených čísel:** na [tabuli](/quadro-de-numeros) označte čísla, která už někdo má, sdílejte obrázek jen s čísly a nakonec losujte z obsazených. Jména zůstávají ve vašem zařízení.
 
 ### Vylepšeno
 - **Tutoriál a Nápověda sloučeny** do jedné sekce.

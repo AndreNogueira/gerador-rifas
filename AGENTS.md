@@ -234,7 +234,7 @@ src/web/     API FastAPI e frontend (só chama `core`; proibido importar pypdf/P
   api_v1.py         API pública v1 (/api/v1, Swagger /api/v1/docs, chaves_api.py, docs/API.md)
   seo.py / seo_textos*.py / seo_bd.py / guias/ / indexnow.py  SEO nas 22 línguas + editável na BD (docs/SEO.md)
   observabilidade.py / metricas.py / sistema.py / admin.py / relatorio*.py / alertas.py / historico.py / copia.py / auditoria.py / objetivos.py / quotas.py / opiniao.py / github_issues.py
-  frontend/         React + Vite + TS (pnpm): api.ts, i18n.tsx, sessao.tsx, Gerador.tsx, Editor.tsx, Precario.tsx, Vales.tsx, Etiquetas.tsx, Sorteio.tsx, Admin*.tsx, Cabecalho.tsx, icones.tsx (SVG manual), estilos/ (Sass: _tokens.scss = Premiado; _geometria.scss fixo; um tema por ficheiro em estilos/temas/_<id>.scss, além do Premiado; temas.test.tsx proíbe mexer em geometria), public/sw.js, servidor-falso.ts, dist/ (ignorado)
+  frontend/         React + Vite + TS (pnpm): api.ts, i18n.tsx, sessao.tsx, Gerador.tsx, Editor.tsx, Precario.tsx, Vales.tsx, Etiquetas.tsx, Sorteio.tsx, Quadro.tsx (#502: números livres e ocupados, só no browser; docs/QUADRO.md), Admin*.tsx, Cabecalho.tsx, icones.tsx (SVG manual), estilos/ (Sass: _tokens.scss = Premiado; _geometria.scss fixo; um tema por ficheiro em estilos/temas/_<id>.scss, além do Premiado; temas.test.tsx proíbe mexer em geometria), public/sw.js, servidor-falso.ts, dist/ (ignorado)
 
 tests/       pytest (raiz): core, API (test_web_api.py), privacidade, SEO, cabeçalhos, traduções, funcionalidades, fixtures; testes frontend em *.test.tsx
 app/         app Windows (versão em `app/app.py::VERSAO`): extras.py, ambiente.py (SistemaWindows), widgets.py, testes/, assets/, construir.bat

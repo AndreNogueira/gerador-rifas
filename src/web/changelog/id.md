@@ -56,6 +56,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Pengundian layar penuh:** untuk diproyeksikan di acara. Di [pengundian](/sorteio), judul, hitung mundur singkat, dan nomor pemenang dengan huruf sangat besar, satu hadiah setiap kali.
 - **Penomoran selisih 2 dan akhiran:** hitung dengan selisih 2, 5 atau angka lain dan tambahkan teks setelah angka (0001-A). Ada di “Selisih nomor” dan “Akhiran”.
 - **[Tanda nama, sertifikat, dan kartu meja](/crachas-e-certificados):** tempel daftar nama dan unduh satu PDF A4; nama panjang mengecil dan daftarnya tidak disimpan.
+- **Papan nomor tersedia dan terisi:** di [papan](/quadro-de-numeros), tandai nomor yang sudah diambil, bagikan gambar yang hanya berisi nomor dan, di akhir, undi di antara yang terisi. Nama tetap di perangkat Anda.
 
 ### Ditingkatkan
 - **Tutorial dan Bantuan disatukan** menjadi satu bagian.

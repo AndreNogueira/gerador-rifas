@@ -56,6 +56,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Trekking op volledig scherm:** om te projecteren op het feest. Bij de [trekking](/sorteio) de titel, een korte aftelling en het winnende nummer heel groot, één prijs tegelijk.
 - **Nummeren in stappen van 2 en achtervoegsel:** tel in stappen van 2, 5 of een ander getal en zet een tekst na de cijfers (0001-A). U vindt dit bij ‘Stapgrootte’ en ‘Achtervoegsel’.
 - **[Naambadges, oorkondes en tafelkaartjes](/crachas-e-certificados):** plak een namenlijst en download één A4-pdf; lange namen krimpen en de lijst wordt niet bewaard.
+- **Bord met vrije en bezette nummers:** markeer op het [bord](/quadro-de-numeros) de nummers die al bezet zijn, deel een afbeelding met alleen nummers en trek aan het einde onder de bezette. De namen blijven op uw apparaat.
 
 ### Verbeterd
 - **Tutorial en Hulp samengevoegd** tot één sectie.

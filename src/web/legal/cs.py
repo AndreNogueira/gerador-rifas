@@ -63,6 +63,9 @@ TEXTOS = {
             {"titulo": "Právní základ a uchovávání",
              "paragrafos": ["Tyto údaje zpracováváme na základě oprávněného zájmu poskytovat službu a udržovat ji bezpečnou (GDPR, čl. 6 odst. 1 písm. f). Soubory vydrží minuty; "
                             "souhrnné počty nikoho neidentifikují."]},
+            {"titulo": "Tabule čísel",
+             "paragrafos": ["Na stránce „Tabule čísel“ se obsazená čísla, jména, která napíšete, a název tomboly ukládají jen do vašeho prohlížeče (místní úložiště), dokud nestisknete „Smazat vše“ nebo nevymažete data tohoto webu; některé prohlížeče je po čase bez návštěvy smažou samy. Na náš server je neposíláme a do statistik nevstupují.",
+                            "Jména opustí stránku jen tehdy, když si je odnesete: v souboru nebo seznamu, který si uložíte, nebo na obrázku, pokud je zvolíte zobrazit. Do losování jdou jen čísla. Jsou to údaje jiných lidí: je na pořadateli tomboly, aby je uchovával jen po nezbytnou dobu a ukazoval jen těm, kdo je mají vidět."]},
             {"titulo": "Vaše práva",
              "paragrafos": ["Máte právo na přístup, opravu, výmaz a vznesení námitky a právo podat stížnost u svého úřadu pro ochranu údajů (v Portugalsku CNPD, cnpd.pt). "
                             "Protože neukládáme údaje, které by vás identifikovaly, je prakticky málo, k čemu přistupovat nebo co mazat; máte-li otázky, napište nám."]},

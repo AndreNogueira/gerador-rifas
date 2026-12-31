@@ -56,6 +56,7 @@
 - **Ziehung im Vollbild:** zum Projizieren auf dem Fest. Bei der [Ziehung](/sorteio) erscheinen Titel, kurzer Countdown und die Gewinnernummer riesig, ein Preis nach dem anderen.
 - **In Zweierschritten nummerieren und Suffix:** Zählen Sie in Schritten von 2, 5 oder einer anderen Zahl und fügen Sie nach den Ziffern einen Text hinzu (0001-A). Zu finden unter „Schrittweite“ und „Suffix“.
 - **[Namensschilder, Urkunden und Tischkärtchen](/crachas-e-certificados):** Namensliste einfügen und eine einzige A4-PDF laden; lange Namen werden kleiner und die Liste wird nicht gespeichert.
+- **Tafel der freien und vergebenen Nummern:** Auf der [Tafel](/quadro-de-numeros) markieren Sie vergebene Nummern, teilen ein Bild nur mit Nummern und ziehen am Ende unter den vergebenen. Die Namen bleiben auf Ihrem Gerät.
 
 ### Verbessert
 - **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.

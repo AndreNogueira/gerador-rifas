@@ -14,13 +14,13 @@ const ficheiros = readdirSync(assets);
 const erros = [];
 
 // as únicas partes que se carregam à parte (o nome do ficheiro leva o da página: `Admin-<hash>.js`); uma parte nova tem de se acrescentar aqui de propósito
-const PARTES = ["Admin", "Editor", "Precario", "Sorteio", "Calculadora", "CalendarioAtividades", "Cartaz", "Cartela", "Crachas", "Modelos", "Gerador"];
+const PARTES = ["Admin", "Editor", "Precario", "Sorteio", "Calculadora", "CalendarioAtividades", "Cartaz", "Cartela", "Quadro", "Crachas", "Modelos", "Gerador"];
 // os pedaços que o principal e as partes partilham (o runtime do JSX, e por vezes outro módulo pequeno que o empacotador decida
 // separar, como o i18n, quando há páginas preguiçosas a mais) ou que duas ou mais partes partilham entre si (p. ex. `Galeria`
 // e `SeletorData`, entre o Sorteio e o Calendário de Atividades; `descarga`, entre o Gerador e as outras ferramentas que também
-// descarregam ficheiros; `RascunhoAnterior`, entre o Editor e o Preçário; `rentabilidade`, entre a Calculadora e o painel — nenhum deles entra no principal desde que o Gerador passou a carregar-se à parte, issue #225): ficam
+// descarregam ficheiros; `RascunhoAnterior`, entre o Editor e o Preçário; `rentabilidade`, entre a Calculadora e o painel; `listaSorteio`, entre o Sorteio e o Quadro — nenhum deles entra no principal desde que o Gerador passou a carregar-se à parte, issue #225): ficam
 // à parte e, se o principal precisar deles, só pode ligá-los no index.html com `modulepreload` (única ligação permitida)
-const COMUNS = ["jsx-runtime", "i18n", "rolldown-runtime", "Galeria", "SeletorData", "descarga", "RascunhoAnterior", "rentabilidade"];
+const COMUNS = ["jsx-runtime", "i18n", "rolldown-runtime", "Galeria", "SeletorData", "descarga", "RascunhoAnterior", "rentabilidade", "listaSorteio"];
 const css = ficheiros.filter((f) => f.endsWith(".css"));
 const todosJs = ficheiros.filter((f) => f.endsWith(".js"));
 const comuns = todosJs.filter((f) => COMUNS.some((p) => f.startsWith(`${p}-`)));

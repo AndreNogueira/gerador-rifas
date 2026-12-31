@@ -65,6 +65,9 @@ TEXTOS = {
             {"titulo": "Cơ sở pháp lý và thời hạn lưu giữ",
              "paragrafos": ["Chúng tôi xử lý dữ liệu này dựa trên lợi ích hợp pháp của chúng tôi trong việc cung cấp dịch vụ và giữ cho dịch vụ an toàn (GDPR, Điều 6(1)(f)). "
                             "Các tệp chỉ tồn tại vài phút; các số đếm tổng hợp không nhận dạng ai."]},
+            {"titulo": "Bảng số",
+             "paragrafos": ["Trên trang “Bảng số”, các số đã có người, tên bạn viết và tên buổi bốc thăm chỉ được lưu trong trình duyệt của bạn (bộ nhớ cục bộ), cho đến khi bạn bấm “Xóa hết” hoặc xóa dữ liệu của trang này; một số trình duyệt tự xóa sau một thời gian không truy cập. Chúng tôi không gửi chúng lên máy chủ của mình và không đưa vào thống kê.",
+                            "Tên chỉ rời khỏi trang khi chính bạn mang đi: trong tệp hoặc danh sách bạn lưu, hoặc trong hình ảnh nếu bạn chọn hiện tên. Chỉ có số được chuyển sang phần bốc thăm. Đây là dữ liệu của người khác: người tổ chức có trách nhiệm chỉ giữ trong thời gian cần thiết và chỉ cho đúng người xem."]},
             {"titulo": "Quyền của bạn",
              "paragrafos": ["Bạn có quyền truy cập, chỉnh sửa, xóa và phản đối, cũng như khiếu nại với cơ quan bảo vệ dữ liệu của bạn (ở Bồ Đào Nha là "
                             "CNPD, cnpd.pt). Vì chúng tôi không giữ dữ liệu nhận dạng bạn, trên thực tế có rất ít thứ để truy cập hay xóa; nếu còn băn khoăn, hãy trao đổi với chúng tôi."]},
