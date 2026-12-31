@@ -1,0 +1,109 @@
+001| V kolik to je? Kde to je? A je to i v sobotu?
+002| Kdo pořádá akci, odpovídá na to desítkykrát denně.
+003| Dva listy odpoví za vás: plakát a program.
+004| Plakát přiláká lidi. Program řekne, co a kdy se děje.
+005| Oba nám udělá {n:app_nome}, v prohlížeči, bez účtu.
+006| Příklad je vymyšlený: třídenní knižní veletrh v knihovně.
+007| Než sednete k počítači, sepište vše, co se bude dít.
+008| Ke každé věci čtyři odpovědi: co, který den, v kolik a kde.
+009| Zeptejte se skupin, kolik času potřebují na přípravu a úklid.
+010| Na ten čas se skoro vždy zapomene a zdrží celé odpoledne.
+011| Chybí-li odpověď, hned zavolejte tomu, kdo ji ví.
+012| Snáz se mění řádek tužkou než třicet plakátů na ulici.
+013| Náš veletrh má dvě místa: sál a zahradu.
+014| Bude čtení pohádek, dílna, koncert a losování tomboly.
+015| Začneme programem, protože ukáže, jestli to funguje.
+016| Teprve pak z něj vybereme to nejlepší na plakát.
+017| Stránka se jmenuje {t:web_calendario_titulo}.
+018| První volba: typický týden, nebo dny s datem.
+019| Typický týden je pro to, co se opakuje, třeba tréninky.
+020| Veletrh je jen jednou, volíme tedy dny s datem.
+021| Program se ještě může měnit? Začněte, vše se dá opravit.
+022| Nastavíme tři data: pátek, sobotu a neděli.
+023| Potřebujete víc? Je tu {t:web_calendario_mais_dia}.
+024| Jsou i s dnem v týdnu, aby se nikdo nespletl.
+025| Každý den může mít název. Pátek je den škol.
+026| Je-li den svátek, toto pole označí, že se nic nekoná.
+027| Teď aktivity. Nejdřív pohádky, od deseti do jedenácti, v zahradě.
+028| Jsou všechny tři dny, zaškrtneme je dole.
+029| Konec je nepovinný, ale rodiče vědí, kdy si děti vyzvednout.
+030| Napíšete jednou a objeví se třikrát. To je velká výhoda.
+031| Vpravo se list skládá, jak píšete.
+032| Přes {t:web_calendario_mais_atividade} přidáme sobotní dílnu.
+033| Neznáte přesný čas? Stačí dopoledne nebo odpoledne.
+034| My ho známe: od 15 do 17, v sále.
+035| Teď koncert, také v sobotu, v půl páté, v sále.
+036| A tady varování: dílna a koncert se v místě překrývají.
+037| V sále by byla dílna s nůžkami a kapela ladila zvuk.
+038| Na papíře si toho nikdo nevšiml.
+039| Koncert posuneme na půl šestou a varování zmizí.
+040| Půl hodiny mezi nimi na stoly a ladění.
+041| Varování se ukáže, jen když místo napíšete stejně.
+042| Rozhodněte teď, jak se místa jmenují, a neměňte to.
+043| Nakonec losování tomboly, v neděli v šest večer.
+044| Zapneme volbu {t:web_calendario_destaque}, tu chvíli nikdo nechce zmeškat.
+045| Zvolíme vzhled a název: Knižní veletrh.
+046| V poli {t:web_calendario_disposicao} jsou dva způsoby řazení.
+047| Seznam ukazuje den za dnem. Čte se jako jídelní lístek.
+048| Mřížka dá dny vedle sebe a hodiny shora dolů.
+049| Při málu aktivit je jasnější seznam, při mnoha pomůže mřížka.
+050| My jich máme málo, zůstáváme u seznamu.
+051| Teď papír, to záleží na tom, kde bude viset.
+052| A3 na vchod. A5 se vejde návštěvníkovi do ruky.
+053| Lze skrýt konec nebo místo, je-li list moc plný.
+054| Před uložením přečtěte program někomu nahlas.
+055| Co už oči nevidí, zachytí uši.
+056| Hotovo. Klikneme na {t:web_precario_pdf} a uložíme soubor.
+057| Odbočka pro ty, kdo nemají akci, ale pevný rozvrh.
+058| Klub, mládežnická skupina, denní centrum nebo hudební škola.
+059| Zvolte {c:web_calendario_semana_tipo}: místo dat máte dny v týdnu.
+060| Nejmladší trénují v pondělí, středu a pátek v půl sedmé.
+061| Starší v úterý a čtvrtek, o hodinu později.
+062| Dvě aktivity a týden je hotový.
+063| Tady mřížka poráží seznam: hned vidíte volné hodiny.
+064| Vytisknete v září a visí do léta.
+065| Zpět k veletrhu.
+066| Teď plakát, a tady platí: říct málo.
+067| Láká opsat celý program. Nedělejte to.
+068| Kolemjdoucí se dívá tři vteřiny: co, kdy a kde.
+069| To jsou první čtyři pole: název, podtitul, datum a čas, místo.
+070| Když nic nenapíšete, je tam ukázka. Netiskněte ji omylem.
+071| Knižní veletrh. Knihovna v Údolí. Pátek až neděle, 10 až 19 hodin.
+072| Do pole {c:web_cartaz_programa} dáme jen tři věci, které přilákají nejvíc.
+073| Pohádky, koncert a losování, každé s časem.
+074| Zbytek je v programu u vchodu. Plakát nemusí říct vše.
+075| A na volný řádek to, na co se ptají: vstup volný.
+076| Zvolte stejný vzhled jako u programu, ať je vidět, že je to totéž.
+077| Oba listy budou viset na stejných dveřích.
+078| Můžete změnit tři barvy a přidat logo pořadatele.
+079| Můžete také dát vlastní fotku přes celé pozadí.
+080| Fotka jde jen do souboru. Web si ji nenechává.
+081| Vyberte fotku bez detailů a jen s právem ji použít.
+082| U nás stačí vzhled. Fotku odstraníme.
+083| Zbývá drobnost, velmi užitečná: {t:web_cartaz_link}.
+084| Vložíme adresu stránky knihovny a plakát dostane QR kód.
+085| V poli {t:web_cartaz_link_legenda} napíšeme, co tam je: celý program.
+086| Nikdo si pak nemusí pamatovat adresu.
+087| Kód bez popisu skoro nikdo neotevře.
+088| Plakát je v A4, A3 nebo A2 a písmo roste s papírem.
+089| PDF si nechte na tisk a obrázek na mobil.
+090| A4 vytisknete doma. A3 a A2 v copycentru.
+091| Ven chtějte silný papír nebo list do fólie.
+092| Jeden A4 přilepte na dveře. Přečtete ho přes ulici?
+093| Namiřte mobil na kód a ověřte, že otevře správnou stránku.
+094| Zkoušku udělejte na papíře. Na obrazovce vypadá vše čitelně.
+095| Zeptejte se někoho, kdo nepomáhal, kdy veletrh je.
+096| Na sítě a do skupin použijte {t:web_precario_imagem}.
+097| Pošlete obrázek týden předem a znovu den před.
+098| Patnáct dobře umístěných plakátů překoná padesát náhodných.
+099| Vyberte místa, kde lidé stojí: pekárna, škola, zastávka.
+100| Než vylepíte, zeptejte se, zda to místo vyžaduje povolení.
+101| Až teď zazvoní telefon, odpověď už visí na dveřích.
+102| A je to: plakát, který zve, a program, který vede.
+103| Nejdřív udělejte program, i když ukážete jen plakát.
+104| Ten nám ukázal, že se koncert kryje s dílnou.
+105| Změní-li se čas, opravte oba listy a vyměňte ty vylepené.
+106| Po akci plakáty sundejte. Okolí poděkuje.
+107| Odkazy na obě stránky jsou v popisku.
+108| Je na akci jídlo? Podívejte se na video o ceníku a poukázkách.
+109| Hezkou zábavu.

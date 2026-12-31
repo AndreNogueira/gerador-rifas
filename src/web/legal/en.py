@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "There is no public contact at the moment.",
     "contacto_pagina_com": "For questions, errors or suggestions, write to {email}. Do you represent an association, a town council or a print shop? Write to us too.",
     "contacto_pagina_sem": "There is no public contact at the moment. You can leave a comment on the site; comments are public, so do not write contact details there.",
-    "atualizado": "December 26, 2026",
+    "atualizado": "December 31, 2026",
 }
 
 AVISO = ("Provisional version, to be reviewed with legal support. If anything here differs from what the service does, please ask us to correct it. "
@@ -52,7 +52,8 @@ TEXTOS = {
                             "To know how the service is used, we record counts: how many visits, generations and downloads, the language and theme chosen and the screen type. "
                             "We also record the visit's country (only the code, for example “PT”), which the hosting network deduces from the IP address; we do not keep the IP itself. We never record IP addresses, file names, file contents or the full browser identification.",
                             "The IP address is used only in memory, for moments, to limit the number of requests per minute, and is not stored by us. The hosting provider "
-                            "(Render, in Frankfurt, European Union) may record IP addresses in its technical logs."]},
+                            "(Render, in Frankfurt, European Union) may record IP addresses in its technical logs.",
+                            "For name badges, certificates and place cards, the list of names and the other texts are sent to the server only to make the PDF and are not stored. The counts include only the chosen design and roughly how many names there were (a range)."]},
             {"titulo": "In your browser",
              "paragrafos": ["We store your preferences in your browser (local storage): the language, the visual theme, light or dark mode and the last form values. So you do not "
                             "repeat the work from one year to the next, the digits file may also be kept in your browser (never on our server); “Clear everything” erases it. "
@@ -65,6 +66,9 @@ TEXTOS = {
             {"titulo": "Legal basis and retention",
              "paragrafos": ["We process this data on the basis of our legitimate interest in providing the service and keeping it secure (GDPR, Article 6(1)(f)). "
                             "Files last minutes; the aggregate counts identify no one."]},
+            {"titulo": "Number board",
+             "paragrafos": ["On the “Number board” page, the taken numbers, the names you write and the raffle name are saved only in your browser (local storage), until you press “Delete everything” or clear this site's data; some browsers delete them on their own after a while without visits. We do not send them to our server and they are not part of the statistics.",
+                            "The names leave the page only when you take them: in the file or the list you save, or in the image, if you choose to show them. Only numbers go to the draw. They are other people's data: it is up to whoever runs the raffle to keep them only as long as needed and to show them only to those who should see them."]},
             {"titulo": "Your rights",
              "paragrafos": ["You have the right of access, rectification, erasure and objection, and to lodge a complaint with your data protection authority (in Portugal, the "
                             "CNPD, cnpd.pt). As we keep no data that identifies you, in practice there is little to access or erase; if in doubt, talk to us."]},

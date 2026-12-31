@@ -1,0 +1,105 @@
+001| Ihr Los ist in Canva gestaltet und sieht schön aus. Jetzt fehlen die Nummern.
+002| Sie könnten die Seite kopieren, 0001 auf 0002 ändern, und das vierhundertmal.
+003| Oder Sie gestalten nur ein Los und überlassen den Rest dem Generator.
+004| In diesem Video machen wir Letzteres, von Canva bis zum gedruckten Blatt.
+005| Das Beispiel ist erfunden: Eine Pfadfindergruppe will ein Zelt kaufen.
+006| Sie verkauft 400 Lose, mit einem Design, das schon in Canva fertig ist.
+007| Sie brauchen zwei Dateien: das Los und eine Zeile mit zehn Ziffern.
+008| Sie müssen weder gut gestalten noch eine Druckerei fürs Nummerieren bezahlen.
+009| Am Ende sehen wir die häufigsten Fehler und die Meldung zu jedem.
+010| Erstellen Sie in Canva eine Seite in Losgröße, nicht in Blattgröße.
+011| Ein gutes Maß ist 19 mal 5 ein halb Zentimeter. Fünf passen auf ein A4-Blatt.
+012| Das Los hat zwei Teile. Links der Abschnitt, den der Verkäufer behält.
+013| Rechts der Hauptteil, den der Käufer bekommt.
+014| Lassen Sie auf dem Abschnitt zwei Zeilen für Name und Kontakt frei.
+015| Und nichts an den Rand: Ein schiefer Schnitt darf keine Buchstaben treffen.
+016| Jetzt der Schritt, auf den es ankommt: Schreiben Sie 0001 in ein Textfeld.
+017| Setzen Sie es genau dorthin, wo die Nummer hin soll, in Schrift und Größe.
+018| Dann 0001 noch einmal auf den Abschnitt. Gedreht ist auch in Ordnung.
+019| Beide werden gleichzeitig ersetzt, immer durch dieselbe Nummer.
+020| Dieses Paar sagt am Ziehungstag, wem das Gewinnerlos gehört.
+021| Eine Regel ohne Ausnahme: 0001 muss Text sein, niemals ein Bild.
+022| Steckt die Nummer in einem Foto, kann der Generator sie nicht lesen.
+023| Und jede Nummer bekommt ihr eigenes Feld, getrennt von anderen Wörtern.
+024| Lassen Sie etwas Platz drumherum. Vier Ziffern reichen bis 9999.
+025| Andere Zahlen im Design, wie Datum oder Preis, bleiben, wie sie sind.
+026| Prüfen Sie auch, ob das Los sagt, wer veranstaltet und wann gezogen wird.
+027| Und fragen Sie vor dem Verkauf bei der Gemeinde nach einer Genehmigung.
+028| Der Generator schreibt die Nummern in der Schrift Ihres Designs.
+029| Dafür muss er sehen, wie alle zehn Ziffern in dieser Schrift aussehen.
+030| Auf dem Los stehen nur Null und Eins. Die anderen acht fehlen.
+031| Also machen Sie eine zweite, eigene Seite und schreiben nur: 0123456789.
+032| Genau dieselbe Schrift wie bei der Nummer auf dem Los.
+033| Und ist sie auf dem Los fett, muss sie auch hier fett sein.
+034| Farbe und Größe sind egal. Es zählt nur die Form der Ziffern.
+035| Klappt es nicht mit PDF, geht auch ein PNG- oder JPG-Bild mit allen zehn.
+036| Dann alle in eine Zeile, der Reihe nach und ohne dass sie sich berühren.
+037| Machen Sie es groß, denn ein kleines Bild wird beim Drucken unscharf.
+038| Aber das PDF gewinnt immer: Es bleibt in jeder Größe scharf.
+039| Falls Sie das mal vergessen: Schritt 2 des Generators hat eine Hilfe dazu.
+040| Nun holen wir beide Dateien aus Canva, der Weg ist bei beiden gleich.
+041| Klicken Sie auf „Teilen“, „Herunterladen“, dann auf „PDF zum Drucken“.
+042| Schnittmarken in Canva ausgeschaltet lassen. Der Generator macht eigene.
+043| Geben Sie den Dateien klare Namen, etwa Los und Ziffern.
+044| Wer sie beim Hochladen vertauscht, sieht einen Fehler. Dazu kommen wir noch.
+045| So liegen Los und Ziffern nebeneinander, bereit für den nächsten Schritt.
+046| Ein anderes Programm? Geht auch, wenn es ein PDF mit Text exportiert.
+047| Wir öffnen den {n:app_nome} und wählen in Schritt 1 die Losdatei.
+048| Ein Häkchen erscheint, daneben das Ergebnis: ein Los mit der Nummer 0001.
+049| In Schritt 2 wählen wir die Datei mit den Ziffern.
+050| Noch ein Häkchen, mit dem Namen der Schrift aus Ihrem PDF.
+051| Und rechts erscheint das Blatt: fünf Lose mit fünf verschiedenen Nummern.
+052| Gestaltet haben Sie nur eins. Der Generator füllt das Blatt mit Kopien.
+053| Und auf jeder hat er die Nummer auf Abschnitt und Los geändert.
+054| Hier ändern Sie Papier, Rand und wie viele Lose auf ein Blatt sollen.
+055| Bei mehr als 24 warnt die Seite: Sie werden klein und schwer zu schneiden.
+056| Wir schalten {t:web_marcas} ein, um zu wissen, wo man schneidet.
+057| In Schritt 3 fordern wir die Nummern 1 bis 400 an.
+058| Wir lassen {t:modo_varios}, mit höchstens 300 Nummern pro Datei.
+059| Das werden zwei: eine bis 300 und eine mit den restlichen hundert.
+060| Wollen Sie alles zusammen, wählen Sie {t:modo_unico}.
+061| Zwei haben einen Vorteil: Klemmt der Drucker, wiederholen Sie nur eine.
+062| Die Übersicht bestätigt: 400 Nummern auf 80 Blatt Papier.
+063| Mit dem Preis, ein Euro, sehen Sie auch, was bei Ausverkauf reinkommt.
+064| Preise und Papier sind da nicht abgezogen, also noch nicht feiern.
+065| Halten Sie kurz an und zoomen Sie in die Vorschau.
+066| Vergleichen Sie die Ziffern mit Ihrem Design. Ist es dieselbe Schrift?
+067| Sitzt die Nummer richtig, ohne etwas zu verdecken? Auch am Abschnitt?
+068| Ist etwas schief, zurück zu Canva, korrigieren und neu hochladen.
+069| Wenn alles passt, benennen Sie die Dateien und klicken auf {t:gerar}.
+070| Die zwei Dateien kommen in einem ZIP. Jeder Name nennt seine Nummern.
+071| Provozieren wir die Fehler, damit Sie wissen, was dann zu tun ist.
+072| Erster Fehler: Beispielnummern nicht gefunden.
+073| Hier habe ich die Dateien vertauscht: die Ziffern an der Stelle des Loses.
+074| Nicht vertauscht? Dann ist 0001 ein Bild. In Canva als Text schreiben.
+075| Prüfen Sie auch, ob Sie 0001 mit Nullen geschrieben haben, nicht nur 1.
+076| Zweiter Fehler: Die Datei konnte nicht als PDF geöffnet werden.
+077| Das passiert, wenn das Los in Canva als Bild heruntergeladen wurde.
+078| Laden Sie es neu herunter und wählen Sie „PDF zum Drucken“.
+079| Das Dritte ist kein Fehler, sondern eine Warnung: Die Schrift ist anders.
+080| Sie können weitermachen, aber die Nummern passen dann nicht zum Design.
+081| Zurück zur zweiten Datei: Schrift oder Fettdruck anpassen.
+082| Die Regel ist immer gleich: in Canva korrigieren und neu hochladen.
+083| Und wenn Sie schon ein ganzes Blatt mit mehreren Losen haben? Geht auch.
+084| Schreiben Sie auf jedes eine andere Nummer: 0001, 0002, 0003 und so weiter.
+085| Jede Nummer steht zweimal da: auf dem Abschnitt und auf dem Los.
+086| Der Generator zählt die Lose auf der Seite und behält Ihre Anordnung.
+087| Nur gehen Optionen verloren, etwa Logo oder Schnittmarken.
+088| Fangen Sie gerade an, gestalten Sie nur ein Los. Das ist weniger Arbeit.
+089| Und wechseln Sie mal das Papier, ordnet sich das Blatt von selbst neu.
+090| Zum Drucken wählen Sie „Tatsächliche Größe“ oder 100 Prozent.
+091| Erst ein Blatt drucken und ein Los messen: etwa 19 Zentimeter.
+092| Dann die anderen 79.
+093| Schneiden Sie Blatt für Blatt, damit die Nummern in Reihenfolge bleiben.
+094| Und machen Sie 20er- oder 50er-Bündel, mit dem Bereich obendrauf.
+095| Vor dem Gehen noch {t:web_guardados_guardar} klicken und Namen eingeben.
+096| Los, Ziffern und Optionen bleiben in Ihrem Browser gespeichert.
+097| Nächstes Jahr Datum in Canva ändern, neues Los hochladen, fertig.
+098| Kurz zusammengefasst.
+099| Ein Los mit 0001 als Text, auf Abschnitt und Hauptteil.
+100| Eine zweite Seite mit 0123456789 in derselben Schrift.
+101| Farbe und Größe dieser zweiten Seite zählen nicht.
+102| Beides als PDF zum Drucken. Der Rest sind so viele Nummern, wie Sie wollen.
+103| Der Link zum Generator und eine Anleitung zum Nummerieren stehen unten.
+104| Kein Canva? Das nächste Video zeigt das Los ohne Canva.
+105| Bis dahin, guten Verkauf.

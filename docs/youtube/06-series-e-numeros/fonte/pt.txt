@@ -1,0 +1,177 @@
+# Quatro equipas, quatro blocos
+> Mesa com quatro maços de bilhetes, com os números a vermelho, azul, verde e laranja.
+Quatro maços de bilhetes, um para cada equipa do clube.
+Cada maço tem a sua letra e a sua cor: A, B, C e D.
+Quando o dinheiro chega à mesa, ninguém pergunta de quem é.
+Se um talão aparecer perdido no chão, também se sabe a quem o devolver.
+Isto chama-se vender por séries, e neste vídeo vai aprender a fazê-lo.
+Vai também saber tirar números da lista, e acrescentar bilhetes mais tarde.
+E no fim resolvemos a parte que quase toda a gente esquece: o sorteio.
+Com séries, há quatro bilhetes com o número 27. Qual deles ganha?
+> Emblema inventado do clube ou bola em cima da mesa.
+O nosso exemplo é inventado: um clube de basquetebol, com quatro equipas.
+Cada uma vai vender os seus bilhetes, para pagar as deslocações do ano.
+A licença já está tratada. Se a sua não está, pergunte na câmara antes de vender.
+~ 2
+# Séries ou uma numeração seguida?
+> Folha de papel com duas colunas: «A-0001…» e «1 a 100, 101 a 200…».
+Antes de mexer no gerador, há uma escolha a fazer.
+A primeira hipótese é uma numeração seguida, de 1 a 400.
+A equipa A leva do 1 ao 100, a B do 101 ao 200, e assim por diante.
+Não há números repetidos, e o sorteio faz-se de uma só vez.
+O senão é que o bilhete 154 não diz a ninguém que é da equipa B.
+A segunda são as séries: todas as equipas têm do 1 ao 100, cada uma com a sua letra.
+Vê-se logo de quem é o bilhete, e cada equipa conta os seus sem fazer contas.
+O senão é que os números se repetem, e o sorteio pede mais cuidado.
+> Apontar para uma coluna e depois para a outra.
+Se tem um só sorteio e pouca gente a vender, use a numeração seguida.
+Se cada grupo presta contas à parte, ou tem um prémio seu, use séries.
+O nosso clube quer comparar as equipas, por isso vamos pelas séries.
+~ 2
+# Escrever as séries
+> Página do gerador, com um desenho já escolhido no passo 1. Descer ao passo 3.
+O desenho do bilhete já está escolhido. Isso ficou para outro vídeo.
+Vamos direitos ao passo 3, o dos números.
+> Escrever 1 em {t:de} e 100 em {t:ate}.
+Escrevemos de 1 até 100. É o que cada equipa vai ter, e não o total.
+> Escrever A- em {t:web_prefixos}.
+Agora o campo {t:web_prefixos}. Começamos só com um: a letra A e um hífen.
+> Apontar para a pré-visualização, com A-0001.
+Olhe para a folha: o primeiro bilhete passou a ser o A-0001.
+E a letra saiu também no talão, ao lado do mesmo número.
+O hífen não é obrigatório, mas separa bem a letra dos algarismos.
+> Acrescentar: A-, B-, C-, D-.
+Acrescentamos as outras, separadas por vírgulas: B, C e D.
+> Apontar para o resumo: 400 números, 4 PDFs, 80 folhas.
+Veja o resumo: 400 números, em 4 PDFs e 80 folhas de papel.
+É aqui que muita gente se engana: quatro séries de 100 são 400 bilhetes.
+Se tivéssemos escrito 400 no campo, saíam 1600.
+~ 2
+> Apagar tudo e escrever 5A-. Aparece a mensagem.
+Um prefixo tem regras. Se eu escrever 5 A, o site recusa.
+Não pode ter algarismos, porque se confundiam com o número do bilhete.
+Se as suas turmas são o 5.º A e o 5.º B, use só as letras, ou um nome curto.
+> Voltar a escrever A-, B-, C-, D-.
+Pode ter letras, espaço, ponto, hífen ou barra, até seis caracteres.
+E pode ter até doze séries, todas diferentes umas das outras.
+Um A maiúsculo e um a minúsculo contam como a mesma.
+~ 2
+# Uma cor para cada série
+> Ligar {t:web_cor_serie}. A pré-visualização muda.
+Agora ligamos {t:web_cor_serie}.
+~ 2
+Os números da série A ficaram vermelhos. Os da B vão sair azuis.
+As cores são escolhidas pelo site, para se distinguirem bem no papel.
+A pré-visualização mostra a primeira série. As outras vê-as nos ficheiros.
+> Apontar para {t:web_cor_numeros}.
+Se tinha escolhido uma {t:web_cor_numeros}, com séries ela deixa de contar.
+> Uma folha impressa a preto e branco ao lado de uma a cores.
+Vai imprimir a preto e branco? Então não confie nas cores.
+Vermelho e azul podem dar o mesmo cinzento. A letra vê-se sempre.
+Outra ideia é usar uma folha de papel de cor diferente para cada equipa.
+Fica bonito em cima da mesa e não gasta mais tinta.
+~ 2
+# Números a saltar
+> Apontar para o campo {t:web_saltar}, vazio.
+Há números que não queremos imprimir, e para isso serve {t:web_saltar}.
+Pode ser o 13, porque há quem não o compre nem oferecido.
+Ou podem ser os últimos cinco, para guardar para os patrocinadores.
+> Escrever 13, 96-100.
+Escrevemos 13, vírgula, 96 hífen 100. Um número solto e um intervalo.
+Pode escrever até cinquenta destes, sempre separados por vírgulas.
+> Apontar para o resumo: 376 números, 76 folhas.
+O resumo desceu para 376 números. São seis a menos em cada equipa.
+> Passar da folha 2 na impressão de ensaio: 11, 12, 14, 15, 16.
+Na folha, depois do 12 vem logo o 14. Não fica nenhum espaço vazio.
+Os números saltados valem para todas as séries, e não só para uma.
+E também desaparecem da lista de bilhetes e da folha de controlo.
+Escreva num papel quais tirou. Vai precisar disso no dia do sorteio.
+Quando os patrocinadores quiserem os seus, imprime-os à parte, mais tarde.
+~ 2
+# De N em N e um sufixo
+> Passo 3. Apagar {t:web_saltar}. Mostrar os campos {t:web_passo} e {t:web_sufixo}.
+Há ainda duas opções que mexem na maneira como o número sai no bilhete.
+A primeira chama-se {t:web_passo}.
+> Escrever 2 em {t:web_passo}. O resumo mostra 0001, 0003 e termina em 0099.
+Se escrever 2, os números andam de dois em dois: 0001, 0003, 0005.
+Atenção: de 1 a 100 passam a sair só 50 bilhetes por equipa, até ao 99.
+A segunda é o {t:web_sufixo}, um texto que vem depois dos algarismos.
+> Escrever -N em {t:web_sufixo}. A pré-visualização mostra A-0001-N.
+Com um hífen e um N, de Natal, o primeiro fica A-0001-N.
+Serve para não confundir estes bilhetes com os da rifa da Páscoa.
+Segue as regras do prefixo, sem algarismos, e é igual em todas as séries.
+Um sufixo comprido pede mais espaço, por isso confirme na pré-visualização.
+> Voltar a escrever 1 em {t:web_passo}, apagar o sufixo e repor 13, 96-100.
+O nosso clube não precisa de nenhuma das duas, e voltamos ao que estava.
+~ 2
+# Gerar e distribuir
+> Escrever «Basquete» em {t:nome_ficheiros} e carregar em {t:gerar}.
+Damos um nome aos ficheiros e carregamos em {t:gerar}.
+~ 4
+> Apontar para a lista dos quatro PDFs.
+Saíram quatro PDFs, um para cada equipa, com a letra no nome.
+Se uma série passar dos 300 números, divide-se em mais do que um ficheiro.
+> Apontar para o aviso com o triângulo.
+Este aviso diz que a última folha de cada equipa não fica cheia.
+Não é um erro: 94 bilhetes não enchem folhas de cinco. Sobra um espaço.
+> Carregar em {t:web_descarregar}. Abrir o ZIP.
+Descarregamos tudo num ZIP e enviamos a cada equipa só o seu ficheiro.
+Ou imprimimos tudo no clube, e entregamos os maços já cortados.
+Nos dois casos, escreva quem recebeu cada maço, e em que dia.
+> Carregar em {t:web_folha_controlo} e mostrar as páginas da série A e da série B.
+A {c:web_folha_controlo} segue a mesma ordem: primeiro a A, depois a B.
+> Carregar em {t:web_exportar_csv} e abrir a lista. Filtrar pela coluna da série.
+E na {c:web_exportar_csv} há uma coluna com a série, boa para filtrar.
+Assim, no fim, cada equipa entrega três coisas: dinheiro, talões e a sua folha.
+~ 2
+# Faltam bilhetes a meio da venda
+> Maço vazio da equipa B. No gerador, escrever 101 em {t:de}, 150 em {t:ate} e só B- em {t:web_prefixos}.
+A equipa B vendeu tudo em duas semanas. E agora?
+Volte ao gerador com o mesmo desenho e peça só o que falta.
+De 101 até 150, com um só prefixo, o B. Apague o que estava em {t:web_saltar}.
+Nunca volte a imprimir de 1 a 100: ficava com bilhetes repetidos na rua.
+Dois donos para o mesmo número é o pior que pode acontecer numa rifa.
+E se um bilhete se estragar, não lhe dê o número a outro. Risque-o na folha.
+Esta tiragem muda o total, por isso avise já quem trata do sorteio.
+~ 2
+# Sortear quando há séries
+> Página {t:web_sorteio}. Apontar para os campos {t:de} e {t:ate}.
+Chegamos à pergunta do início: há quatro bilhetes com o número 27.
+A página {t:web_sorteio} sorteia números, e não sabe nada de letras.
+Se sair o 27, falta saber se é o A, o B, o C ou o D.
+Há duas maneiras certas de resolver isto, e ambas se anunciam antes de vender.
+> Folha escrita à mão: «Prémio da equipa A», «Prémio da equipa B», …
+A primeira: um prémio por equipa, e um sorteio separado para cada série.
+Cada sorteio leva o seu código público, obtido a uma hora diferente.
+Com o mesmo código e os mesmos números, saía o mesmo resultado nas quatro.
+Em cada um, tire só os bilhetes que essa equipa não vendeu.
+> Folha com a tabela: A = 1–100, B = 101–200, C = 201–300, D = 301–400, B (reforço) = 401–450.
+A segunda serve quando há um só prémio para toda a gente: uma tabela.
+A fica com os números de 1 a 100, B de 101 a 200, C até 300, D até 400.
+Os cinquenta que a B pediu depois vão para o fim, do 401 ao 450.
+> Escrever 1 e 450 na página do sorteio. Apontar para a linha da tabela.
+Sorteia-se de 1 a 450 e lê-se a tabela. Se sair o 227, ganha o C-0027.
+E se sair o 401, ganha o B-0101. Experimente dois ou três antes do dia.
+Em {t:web_saltar}, escreva os números da tabela que não se venderam.
+E também os que tirou no início: o 13 é o 13, o 113, o 213 e o 313.
+Afixe a tabela ao lado da mesa, antes de pedir o código do sorteio.
+Assim, qualquer pessoa consegue refazer o caminho até ao vencedor.
+> Apontar para o campo {t:web_passo}, na página do sorteio.
+Se imprimiu de dois em dois, escreva o mesmo em {t:web_passo}.
+Assim nunca sai um número que não existe em nenhum bilhete.
+~ 2
+# O que levar daqui
+> Os quatro maços outra vez.
+Vamos arrumar as ideias.
+Uma só rifa e um só prémio? Uma numeração seguida é o mais simples.
+Dá menos trabalho a explicar, e menos ainda a sortear.
+Vários grupos com contas separadas? Uma letra e uma cor para cada um.
+Leia o resumo antes de gerar, porque o total multiplica pelas séries.
+Se tirar números, guarde a lista ao pé da folha de controlo.
+E escolha a forma de sortear antes de vender o primeiro bilhete.
+> Ecrã final: a página do gerador e espaço para os dois vídeos sugeridos.
+O guia sobre numeração está na descrição, com a ligação para o gerador.
+Se quer ver o sorteio com calma, há um vídeo só sobre isso no canal.
+E se ainda não tem o desenho do bilhete, também já tratámos disso.
+Boas vendas, e que ganhe a melhor equipa.
+~ 8

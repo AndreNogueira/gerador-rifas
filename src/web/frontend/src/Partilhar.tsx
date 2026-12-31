@@ -23,6 +23,8 @@ const PAGINAS_PARTILHAVEIS = [
   "/calendario-de-atividades",
   "/cartaz",
   "/cartela-de-rifa",
+  "/quadro-de-numeros",
+  "/crachas-e-certificados",
   "/blog",
   "/como-usar-o-gerador-de-rifas",
   "/desenhar-rifa-sem-programas",

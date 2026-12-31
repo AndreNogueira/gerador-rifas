@@ -12,7 +12,7 @@ FRASES = {
     "contacto_sem": "De momento não há um contacto público.",
     "contacto_pagina_com": "Para dúvidas, erros ou sugestões, escreva para {email}. Representa uma associação, uma câmara ou uma gráfica? Escreva-nos também.",
     "contacto_pagina_sem": "De momento não há um contacto público. Pode deixar um comentário no site; os comentários são públicos, por isso não escreva lá dados de contacto.",
-    "atualizado": "26 de dezembro de 2026",
+    "atualizado": "31 de dezembro de 2026",
 }
 
 AVISO = "Versão provisória, por rever com apoio jurídico. Se algo aqui for diferente do que o serviço faz, o que vale é pedir-nos que o corrijamos."
@@ -60,7 +60,8 @@ TEXTOS = {
                             "Para saber como o serviço é usado, registamos contagens: quantas visitas, gerações e descargas, a língua e o tema escolhidos e o "
                             "tipo de ecrã. Registamos também o país da visita (só o código, por exemplo «PT»), que a rede do alojamento deduz do endereço IP; o IP em si não o guardamos. Nunca registamos endereços IP, nomes de ficheiros, o conteúdo dos ficheiros nem o programa de navegação completo.",
                             "O endereço IP é usado apenas em memória, durante instantes, para limitar o número de pedidos por minuto, e não é guardado por nós. "
-                            "O fornecedor de alojamento (Render, em Frankfurt, na União Europeia) pode registar endereços IP nos seus registos técnicos."]},
+                            "O fornecedor de alojamento (Render, em Frankfurt, na União Europeia) pode registar endereços IP nos seus registos técnicos.",
+                            "Nos crachás, certificados e marcadores de mesa, a lista de nomes e os textos são enviados ao servidor só para fazer o PDF e não são guardados. Nas contagens entra apenas o desenho escolhido e quantos nomes foram, por intervalos."]},
             {"titulo": "No seu browser",
              "paragrafos": ["Guardamos no seu browser (armazenamento local) as suas preferências: a língua, o tema visual, o modo claro ou escuro e os "
                             "últimos valores do formulário. Para não repetir o trabalho de um ano para o outro, o ficheiro dos algarismos também pode ficar "
@@ -76,6 +77,9 @@ TEXTOS = {
             {"titulo": "Base legal e conservação",
              "paragrafos": ["Tratamos estes dados por interesse legítimo em prestar o serviço e o manter seguro (RGPD, artigo 6.º, n.º 1, alínea f). "
                             "Os ficheiros duram minutos; as contagens agregadas não identificam ninguém."]},
+            {"titulo": "Quadro de números",
+             "paragrafos": ["Na página «Quadro de números», os números ocupados, os nomes que escrever e o nome da rifa ficam guardados só no seu browser (armazenamento local), até carregar em «Apagar tudo» ou limpar os dados deste site; alguns browsers apagam-nos sozinhos ao fim de algum tempo sem visitas. Não os enviamos para o nosso servidor nem entram nas estatísticas.",
+                            "Os nomes só saem da página quando os levar: no ficheiro ou na lista que guardar, ou na imagem, se escolher mostrá-los. Para o sorteio passam só números. São dados de outras pessoas: cabe a quem organiza a rifa guardá-los só enquanto precisar e mostrá-los só a quem deve."]},
             {"titulo": "Os seus direitos",
              "paragrafos": ["Tem direito de acesso, retificação, apagamento, oposição e de apresentar queixa à Comissão Nacional de Proteção de Dados (cnpd.pt). "
                             "Como não guardamos dados que o identifiquem, na prática há pouco a aceder ou apagar; se tiver dúvidas, fale connosco."]},

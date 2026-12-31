@@ -1,0 +1,574 @@
+1
+00:00:00,000 --> 00:00:05,167
+E unsprezece noaptea, iar casierul
+numără banii a treia oară.
+
+2
+00:00:05,247 --> 00:00:08,437
+În casă ar trebui să fie
+801 de euro. Sunt 789.
+
+3
+00:00:08,517 --> 00:00:13,532
+Lipsesc doisprezece euro, și în sală
+sunt doisprezece care au vândut bilete.
+
+4
+00:00:13,612 --> 00:00:18,703
+Cine a greșit? În videoclip aflăm,
+în mai puțin de un minut.
+
+5
+00:00:18,783 --> 00:00:24,026
+Dar se poate doar pentru că treaba
+s-a făcut înainte de prima vânzare.
+
+6
+00:00:24,106 --> 00:00:29,578
+Vezi cum pregătești listele,
+împarți biletele și închizi conturile.
+
+7
+00:00:29,658 --> 00:00:35,433
+Cazul e inventat: un club de
+patinaj vrea patine de împrumutat.
+
+8
+00:00:35,513 --> 00:00:41,420
+Are 600 de bilete la 1 euro și
+50, și doisprezece vânzători.
+
+9
+00:00:41,500 --> 00:00:47,065
+Începe cu împărțirea. 600 de
+bilete la doisprezece: câte 50.
+
+10
+00:00:47,145 --> 00:00:52,091
+Nu da bilete la întâmplare.
+Dă mereu numere la rând.
+
+11
+00:00:52,171 --> 00:00:57,426
+Cu numere la rând, un rând ajunge
+ca să spui ce a luat fiecare.
+
+12
+00:00:57,506 --> 00:01:02,065
+Generator de tombolă face împărțirea
+pentru tine, cu un singur câmp.
+
+13
+00:01:02,145 --> 00:01:05,932
+La „Maxim de numere pe fișier” scriem 50.
+
+14
+00:01:06,012 --> 00:01:10,803
+Rezumatul arată acum 12
+PDF-uri. Un fișier de om.
+
+15
+00:01:10,883 --> 00:01:16,216
+Primul merge de la 1 la 50, al doilea
+de la 51 la 100, și tot așa până la 600.
+
+16
+00:01:16,296 --> 00:01:21,043
+Generăm, tipărim și facem
+douăsprezece carnete.
+
+17
+00:01:22,543 --> 00:01:27,103
+Acum cea mai importantă foaie a
+tombolei, și generatorul ți-o face.
+
+18
+00:01:27,183 --> 00:01:31,587
+La „Bilete pe carnet” scrie
+50 și apasă butonul ăsta:
+
+19
+00:01:31,667 --> 00:01:33,520
+„Fișa de predare (PDF)”.
+
+20
+00:01:33,600 --> 00:01:38,005
+Iese un rând pe carnet,
+cu primul și ultimul număr.
+
+21
+00:01:38,085 --> 00:01:43,650
+Și loc pentru vânzător, dată,
+vândute, returnate și semnătură.
+
+22
+00:01:43,730 --> 00:01:48,521
+Omul semnează când ia carnetul,
+și se notează ce aduce înapoi.
+
+23
+00:01:48,601 --> 00:01:53,083
+Pare mult pentru o tombolă. La
+unsprezece noaptea o să fii recunoscător.
+
+24
+00:01:53,163 --> 00:01:58,264
+Și dacă cineva vinde tot și mai vrea?
+Nu lua din carnetul vecinului.
+
+25
+00:01:58,344 --> 00:02:03,135
+Cere un carnet de la cine a încetat
+să vândă și semnați schimbul.
+
+26
+00:02:03,215 --> 00:02:09,120
+Așa, fiecare număr are
+mereu un singur responsabil.
+
+27
+00:02:09,200 --> 00:02:15,459
+Cine vinde are nevoie de lista lui.
+O face butonul ăsta:
+
+28
+00:02:15,539 --> 00:02:17,656
+„Fișă de control (PDF)”.
+
+29
+00:02:17,736 --> 00:02:24,079
+Iese un rând pe bilet,
+cu loc de nume, contact și plată.
+
+30
+00:02:24,159 --> 00:02:28,643
+Dacă ceri toată lista,
+ies cele 600 de numere la rând.
+
+31
+00:02:28,723 --> 00:02:34,897
+Pentru un singur carnet,
+schimbă numerele înainte să apeși.
+
+32
+00:02:34,977 --> 00:02:39,546
+De la 1 la 50 ies două pagini:
+câte 36 de rânduri.
+
+33
+00:02:39,626 --> 00:02:44,955
+Apoi 51–100, și tot așa până la
+ultimul carnet. De douăsprezece ori.
+
+34
+00:02:45,035 --> 00:02:51,279
+La final, pune iar de la 1 la 600,
+ca să nu greșești mai târziu.
+
+35
+00:02:51,359 --> 00:02:56,350
+Prinde fiecare listă de carnetul ei.
+Merg mereu împreună.
+
+36
+00:02:56,430 --> 00:03:04,020
+Și să scrie doar ce trebuie:
+un nume și un contact, atât.
+
+37
+00:03:04,100 --> 00:03:08,741
+Dacă se vinde la o tarabă
+cu calculator, mai e o cale.
+
+38
+00:03:08,821 --> 00:03:14,072
+Butonul „Exportă lista” dă aceeași
+listă pentru Excel sau Calc.
+
+39
+00:03:14,152 --> 00:03:19,631
+Are un rând pe bilet, cu Nume,
+Contact și Plătit goale.
+
+40
+00:03:19,711 --> 00:03:24,580
+Completezi un rând pe
+vânzare și pui un x la plată.
+
+41
+00:03:24,660 --> 00:03:29,682
+Avantajul e filtrul: din două
+clicuri vezi cine n-a plătit.
+
+42
+00:03:29,762 --> 00:03:35,317
+Alege o singură metodă.
+Două liste ajung mereu diferite.
+
+43
+00:03:35,397 --> 00:03:40,320
+Un om scrie, iar ceilalți îl întreabă.
+
+44
+00:03:40,400 --> 00:03:45,692
+Înainte de vânzare, numără mărunțișul
+pentru rest și notează suma.
+
+45
+00:03:45,772 --> 00:03:51,447
+Banii ăia nu sunt ai tombolei.
+Amestecați, conturile nu ies niciodată.
+
+46
+00:03:51,527 --> 00:03:54,824
+La vânzare, ordinea gesturilor contează.
+
+47
+00:03:54,904 --> 00:04:00,042
+Întâi banii, apoi rândul în listă,
+și abia la urmă biletul.
+
+48
+00:04:00,122 --> 00:04:04,724
+Cine rupe întâi biletul
+uită să scrie rândul.
+
+49
+00:04:04,804 --> 00:04:09,482
+În carnet rămâne taloanul,
+cu același număr ca biletul plecat.
+
+50
+00:04:09,562 --> 00:04:14,777
+E a doua dovadă: dacă se udă
+lista, taloanele spun povestea.
+
+51
+00:04:14,857 --> 00:04:18,921
+Și când cineva zice „plătesc
+mâine”? Se întâmplă mereu.
+
+52
+00:04:19,001 --> 00:04:24,369
+Scrie numele, lasă plata goală
+și păstrează biletul la tine.
+
+53
+00:04:24,449 --> 00:04:29,895
+Spune că numărul e ținut până
+sâmbătă, apoi revine la vânzare.
+
+54
+00:04:29,975 --> 00:04:34,116
+Biletul trece din mână
+doar când trec și banii.
+
+55
+00:04:34,196 --> 00:04:40,220
+Ține minte fraza asta. O să ne
+trebuiască la unsprezece noaptea.
+
+56
+00:04:40,300 --> 00:04:45,145
+Unii cumpărători pierd
+biletul sau uită numărul.
+
+57
+00:04:45,225 --> 00:04:49,548
+Pentru ei, generatorul scrie
+un mesaj. Butonul e ăsta:
+
+58
+00:04:49,628 --> 00:04:52,459
+„Mesaj pentru cumpărător (WhatsApp)”.
+
+59
+00:04:52,539 --> 00:04:56,713
+Scrie numărul biletului,
+numele și când e tragerea.
+
+60
+00:04:56,793 --> 00:05:00,145
+Dedesubt apare textul, gata de trimis.
+
+61
+00:05:00,225 --> 00:05:05,444
+Butonul ăsta deschide WhatsApp cu
+mesajul: „Deschide în WhatsApp”.
+
+62
+00:05:05,524 --> 00:05:09,324
+Tu alegi persoana și apeși trimite.
+
+63
+00:05:09,404 --> 00:05:14,324
+Generatorul nu păstrează numele sau
+numărul și nu trimite nimic singur.
+
+64
+00:05:14,404 --> 00:05:21,720
+Trimite-l doar după plată:
+textul spune că biletul e confirmat.
+
+65
+00:05:21,800 --> 00:05:26,089
+Nu lăsa socotelile la final.
+Fixează o zi pe săptămână.
+
+66
+00:05:26,169 --> 00:05:31,608
+În ziua aceea, fiecare predă banii
+și spune câte bilete a vândut.
+
+67
+00:05:31,688 --> 00:05:37,357
+Pune doi să numere, pe rând,
+fără să spună suma cu voce tare.
+
+68
+00:05:37,437 --> 00:05:41,036
+Dacă ajung amândoi la
+aceeași sumă, e numărat.
+
+69
+00:05:41,116 --> 00:05:45,865
+Socoteala se face în „Calculator
+de tombolă”, mai jos pe pagină.
+
+70
+00:05:45,945 --> 00:05:48,854
+E „Reconcilierea vânzărilor în numerar”.
+
+71
+00:05:48,934 --> 00:05:54,373
+Cineva a vândut 20 de bilete la
+1 euro și 50 și predă 30 de euro.
+
+72
+00:05:54,453 --> 00:05:58,972
+Scriem cele trei valori,
+și pagina răspunde: se potrivește.
+
+73
+00:05:59,052 --> 00:06:03,341
+Iar dacă lipsesc sau prisosesc
+bani, pagina spune pe loc cât.
+
+74
+00:06:03,421 --> 00:06:08,936
+Și prisosul e greșeală:
+de obicei o vânzare nescrisă.
+
+75
+00:06:09,016 --> 00:06:13,765
+Banii merg într-un plic,
+cu data și suma pe afară.
+
+76
+00:06:13,845 --> 00:06:17,214
+Așa, nicio greșeală nu e
+mai veche de șapte zile.
+
+77
+00:06:17,294 --> 00:06:23,620
+O greșeală de o săptămână se
+ține minte. Una de două luni, nu.
+
+78
+00:06:23,700 --> 00:06:28,393
+Cu o zi înainte de tragere
+se întorc toate carnetele.
+
+79
+00:06:28,473 --> 00:06:32,358
+Numără întâi biletele
+nevândute: clubul are 66.
+
+80
+00:06:32,438 --> 00:06:35,589
+Din 600 au rămas 66: s-au vândut 534.
+
+81
+00:06:35,669 --> 00:06:40,802
+Scrie numerele rămase.
+Cele la rând se trec ca interval.
+
+82
+00:06:40,882 --> 00:06:44,914
+Adaugă și biletele stricate,
+care se anulează.
+
+83
+00:06:44,994 --> 00:06:49,613
+Și cele promise? Ori se
+plătesc azi, ori nu intră.
+
+84
+00:06:49,693 --> 00:06:54,533
+Hotărăște dinainte și spune
+vânzătorilor. După ar fi nedrept.
+
+85
+00:06:54,613 --> 00:06:59,893
+Lista asta merge în câmpul „Sari
+peste numere”, pe pagina tragerii.
+
+86
+00:06:59,973 --> 00:07:06,093
+Arat-o tuturor înainte de
+tragere și n-o mai atinge.
+
+87
+00:07:06,173 --> 00:07:09,690
+Dacă ai completat lista pe
+calculator, e o scurtătură:
+
+88
+00:07:09,770 --> 00:07:12,334
+„Participă doar numerele dintr-o listă”.
+
+89
+00:07:12,414 --> 00:07:16,960
+Deschide fișierul și alege
+rândurile cu plata completată.
+
+90
+00:07:17,040 --> 00:07:23,820
+Intră doar biletele plătite,
+iar numele rămân pe aparatul tău.
+
+91
+00:07:23,900 --> 00:07:28,431
+Revenim la casă. Au fost 534
+de bilete, la 1 euro și 50.
+
+92
+00:07:28,511 --> 00:07:34,468
+În calculator scriem 534
+vândute și 789 de euro în mână.
+
+93
+00:07:34,968 --> 00:07:38,654
+Trebuiau 801 euro.
+Pagina spune că lipsesc 12.
+
+94
+00:07:38,734 --> 00:07:40,882
+Doisprezece euro înseamnă opt bilete.
+
+95
+00:07:40,962 --> 00:07:46,339
+Deci nu mai căutăm bani.
+Căutăm opt rânduri într-o listă.
+
+96
+00:07:46,419 --> 00:07:51,564
+În ultima săptămână, în grabă,
+nimeni n-a socotit carnet cu carnet.
+
+97
+00:07:51,644 --> 00:07:55,561
+Facem asta acum, cu fișa
+de predare a carnetelor.
+
+98
+00:07:55,641 --> 00:08:00,479
+Pe carnet: 50, minus cele
+returnate, la 1 euro și 50.
+
+99
+00:08:00,559 --> 00:08:06,243
+Dacă iese cât e în plicul
+omului, trecem la următorul.
+
+100
+00:08:06,323 --> 00:08:10,393
+Unsprezece carnete se potrivesc.
+Al șaptelea, 301–350, nu.
+
+101
+00:08:10,473 --> 00:08:15,541
+A vândut toate cele 50 de bilete:
+avea de dat 75 de euro. A dat 63.
+
+102
+00:08:15,621 --> 00:08:20,690
+Deschidem lista lui:
+opt rânduri cu nume și fără bifă.
+
+103
+00:08:20,770 --> 00:08:24,456
+Sunt opt bilete ale celor
+care au zis „plătesc mâine”.
+
+104
+00:08:24,536 --> 00:08:27,837
+Nimeni n-a luat bani. Cineva a fost drăguț
+
+105
+00:08:27,917 --> 00:08:31,757
+și a dat biletele înainte să ia banii.
+
+106
+00:08:31,837 --> 00:08:36,368
+Sunt opt telefoane, și casa
+iese înainte de tragere.
+
+107
+00:08:36,448 --> 00:08:40,287
+Fără liste, era o bănuială
+asupra a doisprezece oameni.
+
+108
+00:08:40,367 --> 00:08:47,400
+Cu ele, e o discuție între prieteni
+și o lecție pentru data viitoare.
+
+109
+00:08:47,900 --> 00:08:52,960
+După premii, fă o foaie
+finală cu patru numere.
+
+110
+00:08:53,040 --> 00:08:57,377
+Bilete vândute, bani primiți,
+costuri și cât a rămas.
+
+111
+00:08:57,457 --> 00:09:02,589
+Foaia se arată tuturor
+și ajută mult la anul.
+
+112
+00:09:02,669 --> 00:09:07,874
+Listele au nume și contacte.
+Când nu mai trebuie, distruge-le.
+
+113
+00:09:07,954 --> 00:09:13,159
+Dacă asociația trebuie să
+păstreze acte, întreabă cât timp.
+
+114
+00:09:13,239 --> 00:09:18,372
+Pe scurt: un carnet și o listă
+de om, cu numere la rând.
+
+115
+00:09:18,452 --> 00:09:22,644
+Întâi banii, apoi rândul,
+și abia la urmă biletul.
+
+116
+00:09:22,724 --> 00:09:27,422
+Socoteli săptămânale și lista
+celor rămase înainte de tragere.
+
+117
+00:09:27,502 --> 00:09:32,272
+Linkurile spre generator și
+calculator sunt în descriere.
+
+118
+00:09:32,352 --> 00:09:37,400
+Vânzări bune, și să iasă casa din prima.

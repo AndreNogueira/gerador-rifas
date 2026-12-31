@@ -1,0 +1,108 @@
+001| Samedi soir, stand plein, et la question : l'eau, c'est combien ?
+002| Le vendeur n'entend pas, calcule de tête et cherche la monnaie.
+003| Et pendant ce temps, la file n'avance pas.
+004| Cette vidéo règle ça avec trois objets en papier.
+005| Une carte des prix lisible de loin, des bons numérotés et des étiquettes.
+006| Tout dans le {n:app_nome}, au navigateur, sans compte.
+007| L'exemple est inventé : la Fête de la Place, organisée par les habitants.
+008| Avant d'écrire les prix, il faut décider une chose.
+009| Chaque stand encaisse, ou une seule caisse vend des jetons ?
+010| Avec de l'argent partout, il faut de la monnaie et de la confiance partout.
+011| Avec des jetons, l'argent reste au même endroit, chez une ou deux personnes.
+012| Au service, on ne reçoit que des bons. Pas de monnaie, et les mains propres.
+013| Pour une petite fête à un seul stand, l'argent suffit.
+014| À la Fête de la Place, il y a un bar et une cuisine : on prend les jetons.
+015| Mais il faut une règle : que deviennent les jetons restants le soir ?
+016| Remboursés à la caisse jusqu'à une heure, par exemple. Décidez et notez-le.
+017| L'acheteur doit le savoir avant d'échanger son argent, pas après.
+018| Un jeton vaut 50 centimes. Presque tous les prix tombent juste.
+019| On commence en haut, à {t:web_precario_ocasiao}.
+020| Choisissez une fête, et le site propose un dessin et une première liste.
+021| En dessous, le catalogue : boissons, plats, douceurs et jeux.
+022| On clique sur ce qu'on vend et on retire ce qu'on n'a pas.
+023| Au lieu de chercher des yeux, tapez le nom dans la recherche.
+024| S'il manque quelque chose, on tape son nom ici et on l'ajoute.
+025| Chaque article a un dessin, remplaçable par un autre ou votre photo.
+026| Une image aide qui lit mal de loin ou ne parle pas notre langue.
+027| Ne mettez pas tout. Une liste courte se lit du bout de la file.
+028| Dans {t:web_precario_combos}, on groupe ce qui se vend ensemble.
+029| La nôtre : hamburger, frites et soda.
+030| On la nomme et on clique sur {t:web_precario_combo_juntar}.
+031| Choisissez du rapide en cuisine : ce sera le plus demandé.
+032| Un menu évite de parler : un mot au lieu de trois.
+033| Les prix peuvent être dans la monnaie de votre pays. Nous voulons des jetons.
+034| On active {c:web_precario_moeda_inventada} et on la nomme.
+035| Dans la liste, on écrit combien de jetons coûte chaque article.
+036| L'eau coûte 2, le soda 3, les frites 5 et le hamburger 8.
+037| Au total, le menu vaudrait 16 jetons. On le vend 14.
+038| Si plusieurs coûtent pareil, un raccourci : {t:web_precario_preco_categoria}.
+039| On l'écrit une fois, et toute la catégorie prend ce prix.
+040| Petits et grands verres ? Cette option donne deux prix par article.
+041| Pas besoin ici, on la laisse désactivée.
+042| Un prix inconnu ? Laissez vide : un trait à remplir à la main apparaît.
+043| Et une ligne indispensable : ce que vaut un jeton en argent.
+044| On l'écrit dans {c:web_precario_campo_rodape}, pour éviter les questions.
+045| En titre, Fête de la Place, et dessous la date.
+046| Dans {t:web_precario_formato}, A4 pour le comptoir, A3 à accrocher.
+047| Il y a aussi des cartes de table, quatre par feuille, pour listes courtes.
+048| Changez les couleurs et ajoutez le logo de l'association.
+049| À droite, la feuille telle qu'elle sortira. Pas de surprise.
+050| Peu d'articles : lettre plus grande. Beaucoup : des colonnes.
+051| Quand ça vous plaît, cliquez sur {t:web_precario_pdf}.
+052| Il y a aussi {t:web_precario_imagem}, pratique pour le groupe.
+053| Beaucoup arrivent ainsi à la fête en sachant quoi commander.
+054| Imprimez une feuille, collez-la au mur et reculez de trois pas.
+055| S'il faut plisser les yeux, retirez des articles ou passez en A3.
+056| En plein air, plastifiez les feuilles. Une averse gâche l'encre.
+057| Une copie par comptoir et une autre au début de la file.
+058| Avant de vendre à manger, voyez aussi les règles du lieu de la fête.
+059| La monnaie inventée activée, une nouvelle partie apparaît ici.
+060| Elle s'appelle {t:web_vales_titulo} : nos jetons en papier.
+061| On écrit le nom au singulier et la valeur de chaque bon en jetons.
+062| Des bons de 5 jetons, qui coûtent 2 euros et demi à la caisse.
+063| Il faut aussi des bons de 1 jeton, sinon on ne peut pas payer 8.
+064| D'abord ceux-ci. Ceux de 1 jeton se font après, pareil.
+065| Changez le titre ou la couleur des uns, pour ne pas confondre le soir.
+066| Et le nom de la fête, pour écarter les bons d'ailleurs.
+067| On clique sur {t:web_vales_criar}.
+068| Nous voilà dans le générateur, avec le bon choisi comme modèle.
+069| Cette ligne dit : 9 bons par feuille A4.
+070| On demande les numéros de 1 à 450, soit 50 feuilles pile.
+071| Avec deux caisses, donnez à chacune sa série : A et B.
+072| On l'écrit dans {t:web_prefixos}, et chaque caisse a ses numéros.
+073| Nous n'en avons qu'une, on laisse donc le champ vide.
+074| Et on choisit {t:modo_unico}, pour tout avoir en un fichier.
+075| On nomme le fichier et on clique sur {t:gerar}.
+076| Imprimez sur papier de couleur, si possible. Moins de confusion.
+077| Coupez-les et liez-les par 50, dans l'ordre des numéros.
+078| À quoi sert le numéro de chaque bon ? À faire les comptes.
+079| Gardez les liasses non vendues avec l'argent, jamais au comptoir.
+080| Si la caisse a commencé à 1 et fini à 312, on a vendu 312 bons.
+081| À 2 euros et demi chacun, il faut 780 euros dans la caisse.
+082| La troisième pièce : pour qui paie à un endroit et retire ailleurs.
+083| On revient à la carte et on descend jusqu'à {t:web_etiquetas_titulo}.
+084| Une étiquette par article : image, nom et lieu de retrait.
+085| Dans {c:web_etiquetas_zona} : boissons au bar, plats en cuisine.
+086| On choisit combien de chaque, et le site dit le nombre de feuilles.
+087| Pas besoin de tomber juste : on peut en réimprimer dans la soirée.
+088| Si l'article a un prix, affichez-le sur l'étiquette ou masquez-le.
+089| Un menu donne une étiquette par article, chacune avec son lieu.
+090| La personne prend le hamburger en cuisine et le soda au bar.
+091| Les étiquettes sortent groupées par zone, prêtes pour chaque équipe.
+092| On les télécharge, on imprime en taille réelle et on coupe aux repères.
+093| Avant d'ouvrir, répétez en équipe : l'un achète, l'autre sert.
+094| Voyons comment tout marche, avec quelqu'un qui arrive affamé.
+095| Il lit les prix dans la file et choisit avant la caisse.
+096| Il veut un menu, 14 jetons : deux bons de 5 et quatre de 1.
+097| Il change son argent en bons et remet ceux de ce qu'il veut manger.
+098| Il reçoit les étiquettes, va au bar et en cuisine, et la file avance.
+099| Barrez ou déchirez chaque bon utilisé, pour qu'il ne revienne pas.
+100| Au bar et en cuisine, les étiquettes reçues vont dans une boîte.
+101| À la fin, les compter dit ce qu'on a vendu de chaque chose.
+102| Ce compte vaut de l'or pour les courses de l'an prochain.
+103| Notez aussi le premier et le dernier numéro vendu à chaque tour.
+104| En bref : carte courte, bons numérotés, étiquettes avec le lieu.
+105| Dans cet ordre, car bons et étiquettes viennent de la carte.
+106| Le guide de la carte des prix est en description, avec le lien.
+107| S'il y a aussi une tombola, une vidéo de la chaîne la fait en entier.
+108| Bonne fête.

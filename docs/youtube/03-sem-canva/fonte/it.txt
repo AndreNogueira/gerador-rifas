@@ -1,0 +1,106 @@
+001| Questi due biglietti sono fatti senza Canva e senza programmi di disegno.
+002| Quello a sinistra ha richiesto due minuti. Quello a destra, dieci.
+003| Il primo è un disegno pronto, dove si scrive solo il testo.
+004| Il secondo è montato pezzo per pezzo, in un editor nel sito stesso.
+005| Li facciamo entrambi fino in fondo, per sapere quale fa per lei.
+006| L'esempio è inventato: un rifugio per animali deve riparare il tetto.
+007| Avrà una lotteria grande, porta a porta, e una piccola, a una cena.
+008| La grande ha fretta. La piccola vuole un biglietto con un disegno proprio.
+009| Se vuole solo sapere quale scegliere, la risposta è nell'ultimo capitolo.
+010| Prima di vendere, il rifugio ha chiesto in comune se serve l'autorizzazione.
+011| Le regole cambiano da un posto all'altro, quindi faccia lo stesso.
+012| Partiamo dalla lotteria grande. Al passo 1 apriamo questa opzione:
+013| {t:web_galeria}.
+014| Sono 25 disegni: Natale, Pasqua, feste estive, scuola e calcio.
+015| Ce ne sono anche alcuni adatti a tutto, con poca decorazione.
+016| Scelga in base all'occasione, senza badare ai colori: ora li cambiamo.
+017| Per il rifugio scegliamo questo, che si chiama Solidária.
+018| Pensi alla stampante: uno sfondo chiaro consuma meno inchiostro.
+019| In {t:web_galeria_tamanho} ci sono tre misure: 5, 8 o 10.
+020| Con 5, il biglietto è lungo e le righe per il nome sono larghe.
+021| Con 10 è più piccolo, ma usa metà della carta.
+022| Quello da 8 sta nel mezzo, ed è un po' più alto.
+023| Sono 250 biglietti da vendere alle porte. Scegliamo 10: bastano 25 fogli.
+024| Ora i testi. Il titolo è Lotteria Zampette, e sotto il nome del rifugio.
+025| L'anteprima cambia mentre scrive. Quello che vede è quello che esce.
+026| Può avere da 3 a 10 premi. Più ne mette, più piccolo il carattere.
+027| Ne mettiamo tre: un weekend in campagna, una cena e un cesto di frutta.
+028| Scegliamo la data dell'estrazione e scriviamo il prezzo del biglietto.
+029| Se lascia tutto vuoto, il sito chiede se usare i testi di esempio.
+030| Legga la domanda. Nessuno vuole vendere premi inventati.
+031| Guardi: il numero c'è già due volte, sulla matrice e sulla parte grande.
+032| Ci sono già anche le righe per il nome e il telefono.
+033| La matrice, la parte a sinistra, resta a chi vende.
+034| Va bene. Clicchiamo su {t:web_galeria_usar}.
+035| Il disegno è diventato il suo modello, e il passo 2 è fatto.
+036| Ora diamogli il volto del rifugio.
+037| In {t:web_cor_numeros} scegliamo un blu scuro, il colore del logo.
+038| Eviti il giallo e l'arancione chiaro, che si leggono male di sera.
+039| E se stampa in bianco e nero, lasci questo colore com'è.
+040| Poi aggiungiamo il {c:web_logotipo}: PNG o JPG, fino a 2 MB.
+041| L'ideale è un PNG senza sfondo, che non lascia un quadrato bianco.
+042| La posizione è automatica: il sito cerca un punto libero sul biglietto.
+043| Può scegliere uno dei quattro angoli e ingrandire o ridurre l'immagine.
+044| L'immagine esce su tutti i biglietti, non solo sul primo del foglio.
+045| Se copre un numero, compare un avviso. La riduca o cambi angolo.
+046| Non lo trascuri mai: un numero coperto è un biglietto inutile.
+047| Mancano i numeri: da 1 a 250. Il riepilogo dice 25 fogli di carta.
+048| Attiviamo anche {t:web_marcas}, che mostrano dove tagliare.
+049| Apriamo l'anteprima e leggiamo un biglietto da cima a fondo.
+050| Il nome del rifugio è scritto bene? La data è giusta? E il prezzo?
+051| Diamo un nome al file, clicchiamo su {t:gerar} e scarichiamo.
+052| Ed è fatto. Dall'inizio a qui, sono passati pochi minuti.
+053| Se le serve solo questo, fermi il video e vada a stampare.
+054| Ma c'è una cosa che questi disegni non permettono: spostare i pezzi.
+055| Per la cena, il rifugio vuole un biglietto con la foto del cane di casa.
+056| Sotto la galleria c'è un link a {t:web_editor}.
+057| L'editor si apre con un biglietto già montato, e risparmia lavoro.
+058| Ha titolo, due premi, la data, il numero e una matrice.
+059| Ogni cosa che vede è un pezzo, e ogni pezzo si cambia a parte.
+060| Solo testi, rettangoli, linee, immagini e il numero. Nient'altro.
+061| Clicchiamo sul titolo e, di lato, cambiamo testo, misura e colore.
+062| Scriviamo Cena del Tetto, e ingrandiamo un po' il carattere.
+063| Lo stesso per il nome del rifugio, i premi e la data.
+064| Per spostare un pezzo, basta trascinarlo.
+065| Sul telefono, scelga il pezzo da questa lista invece di toccarlo.
+066| Manca un terzo premio. Scegliamo il secondo e un pulsante:
+067| {t:web_editor_duplicar}. La copia compare di fianco, e si cambia il testo.
+068| Ora la foto del cane, con il pulsante dell'immagine.
+069| Qui il limite è di 1 MB, quindi usi una foto piccola.
+070| Se copre il testo, clicchi su {t:web_editor_tras} finché sta a posto.
+071| I pezzi sono come fogli su un tavolo: alcuni stanno sopra gli altri.
+072| Infine scegliamo il rettangolo della matrice e gli diamo un altro colore.
+073| Due o tre colori bastano. Un biglietto si legge in mano, spesso in fretta.
+074| Ha sbagliato? {t:web_editor_desfazer} torna indietro, un passo alla volta.
+075| Nell'editor c'è una regola, e una sola, che non può saltare.
+076| Lo 0001 deve comparire una volta o, con la matrice, due.
+077| È quello che il generatore sostituirà con i numeri veri.
+078| Guardi cosa succede se aggiungo un terzo numero.
+079| Compare un messaggio, e il pulsante per usare il disegno si blocca.
+080| Togliamo il numero in più, e tutto torna normale.
+081| Negli altri testi, attenzione alle cifre che iniziano con zero.
+082| Un telefono con 000 in mezzo si confonde con il numero del biglietto.
+083| Lo scriva tutto attaccato, senza spazi, e il problema sparisce.
+084| Il biglietto è pronto. Clicchiamo su {t:web_galeria_usar}.
+085| Torniamo al generatore, e da qui conosce la strada.
+086| Il passo 1 ha il nostro disegno, e il passo 2 è già fatto.
+087| Sono 120 biglietti, cinque per foglio. Fanno 24 fogli.
+088| Attiviamo {t:web_marcas}, diamo un nome al file e generiamo.
+089| E visto il lavoro fatto, clicchiamo su {t:web_guardados_guardar}.
+090| Resta tutto nel suo browser, per un'altra cena.
+091| Stampi un foglio al 100 %, senza adattare alla pagina, e tagli un biglietto.
+092| È ora che si vede se la foto è venuta scura o sfocata.
+093| Lo legga a braccio teso. Se non si legge, il carattere è troppo piccolo.
+094| Allora, quale fa per lei?
+095| Scelga la galleria se ha fretta o vuole solo scrivere e stampare.
+096| Cambia testo, colore dei numeri e logo, e oggi ha i biglietti.
+097| Basta a quasi tutte le lotterie, e non c'è niente di male.
+098| Scelga l'editor se vuole spostare i pezzi o mettere una foto.
+099| Parta sempre dall'esempio, non da un foglio bianco.
+100| Conti dieci minuti, e qualcuno in più per mostrarlo a qualcuno.
+101| Un'altra persona vede subito l'errore che noi non vediamo più.
+102| Se è indeciso, parta dalla galleria. In due minuti sa se le basta.
+103| In entrambi i casi il numero è su matrice e biglietto, identico.
+104| Nella descrizione c'è la pagina con tutti i disegni, per occasione.
+105| Quando i biglietti sono pronti, veda come stamparli e tagliarli bene.
+106| È il prossimo video. A presto.

@@ -1,0 +1,33 @@
+A Raffle Draw Anyone Can Check: One Public Code, Any Phone
+How to draw a raffle without anyone doubting the result: a public code that nobody chooses, and a result anyone can repeat on their phone. First the explanation, then the draw, with one prize and with three.
+
+The draw page: https://gerador-rifas.onrender.com/en/sorteio
+Guide to the verifiable draw, with the method step by step: https://gerador-rifas.onrender.com/en/sorteio-de-rifa-verificavel
+Create numbered tickets: https://gerador-rifas.onrender.com/en/criar
+
+Chapters
+0:00 The question that ruins a draw
+0:33 Why it can be checked
+1:30 Where the code comes from
+2:00 Agree the rules before you sell
+3:07 Close the list of numbers
+4:40 Draw one prize
+5:25 Three prizes, three codes
+6:24 Project it at the party
+6:50 Check it on another device
+7:40 Show the winner
+8:12 Questions people will ask you
+9:23 What this page does not do
+
+Before the draw
+- announce the date, the time and the source of the code before you sell the first ticket;
+- close sales and the list of numbers before you get the code;
+- get the code only once;
+- show this method to whoever gives you the permit. Rules vary, and this video is not legal advice.
+
+drand is an independent public service: https://drand.love
+
+The club, the prizes and the numbers in this video are made up.
+Subtitles in 23 languages. They are translations still waiting for a native speaker's review: if you spot a mistake, tell us in the comments.
+
+#raffle #raffledraw #drand

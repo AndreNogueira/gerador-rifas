@@ -1,0 +1,118 @@
+001| Pukul sebelas malam, bendahara menghitung uang untuk ketiga kalinya.
+002| Harusnya 801 euro di kotak. Ada 789.
+003| Kurang 12 euro, dan 12 orang di ruangan itu menjual tiket.
+004| Siapa keliru? Di video ini kita cari, kurang dari semenit.
+005| Itu bisa karena persiapan dilakukan sebelum penjualan pertama.
+006| Anda akan lihat cara menyiapkan daftar, membagi tiket, dan tutup buku.
+007| Kasusnya rekaan: klub sepatu roda ingin membeli sepatu pinjaman.
+008| Ada 600 tiket 1,50 euro, dan 12 orang penjual.
+009| Mulai dengan membagi. 600 tiket untuk 12 orang: 50 tiap orang.
+010| Jangan bagi acak. Selalu beri nomor berurutan.
+011| Nomor urut: satu baris cukup untuk mencatat siapa bawa apa.
+012| {n:app_nome} membaginya untuk Anda, dengan satu kolom.
+013| Di {t:max_ficheiro} ketik 50.
+014| Ringkasannya jadi 12 PDF, satu berkas tiap orang.
+015| Pertama 1 sampai 50, kedua 51 sampai 100, hingga 600.
+016| Buat, cetak, jadikan 12 buku.
+017| Sekarang lembar terpenting, dibuatkan generator.
+018| Di {t:web_entrega_por_bloco} isi 50, lalu klik:
+019| {t:web_folha_entrega}.
+020| Satu baris per buku, dengan nomor awal dan akhir.
+021| Ada ruang penjual, tanggal, terjual, kembali, dan paraf.
+022| Orangnya paraf saat mengambil, yang kembali dicatat.
+023| Terasa repot. Anda akan bersyukur pukul sebelas malam.
+024| Ada yang habis dan minta lagi? Jangan ambil jatah orang lain.
+025| Minta kembali dari yang berhenti, tanda tangani pertukarannya.
+026| Jadi setiap saat tiap nomor punya satu penanggung jawab.
+027| Penjual perlu daftar sendiri. Buat dengan tombol ini:
+028| {t:web_folha_controlo}.
+029| Satu baris per tiket: nama, kontak, pembayaran.
+030| Kalau minta semua, keluar 600 nomor berurutan.
+031| Untuk satu buku saja, ubah nomor sebelum klik.
+032| 1 sampai 50 jadi dua halaman, 36 baris tiap halaman.
+033| Lalu 51 sampai 100, dan seterusnya. Dua belas kali.
+034| Di akhir, kembalikan ke 1 sampai 600.
+035| Jepit daftar ke bukunya. Selalu bersama.
+036| Minta tulis yang perlu saja: nama dan kontak.
+037| Kalau jualan di stan berkomputer, ada cara lain.
+038| Tombol {c:web_exportar_csv} memberi daftar untuk Excel atau Calc.
+039| Satu baris per tiket, kolom nama, kontak, dan bayar kosong.
+040| Isi satu baris per penjualan, beri x di kolom bayar.
+041| Untungnya filter: dua klik, terlihat yang belum bayar.
+042| Pilih satu cara. Dua daftar pasti berbeda.
+043| Satu orang menulis, yang lain bertanya padanya.
+044| Sebelum berjualan, hitung uang kembalian dan catat.
+045| Itu bukan uang undian. Kalau campur, tak akan cocok.
+046| Saat menjual, urutan langkah penting.
+047| Uang dulu, tulis di daftar, baru tiketnya.
+048| Merobek tiket dulu bikin lupa menulis.
+049| Di buku tinggal sobekan, nomornya sama.
+050| Bukti kedua: kalau daftar basah, sobekan bercerita.
+051| Kalau ada yang bilang “besok saya bayar”? Selalu ada.
+052| Tulis namanya, bayar kosong, tiket Anda simpan.
+053| Katakan nomornya ditahan sampai Sabtu, lalu dijual lagi.
+054| Tiket pindah tangan hanya bila uangnya pindah.
+055| Ingat kalimat ini. Perlu pukul sebelas malam.
+056| Ada pembeli kehilangan tiket atau lupa nomornya.
+057| Untuk mereka, generator menulis pesan. Tombolnya:
+058| {t:web_msg_comprador_botao}.
+059| Ketik nomor tiket, nama, dan waktu pengundian.
+060| Teksnya muncul di bawah, siap dikirim.
+061| Tombol ini membuka WhatsApp dengan pesan: {t:web_msg_comprador_whatsapp}.
+062| Anda yang memilih orangnya dan menekan kirim.
+063| Nama dan nomor tak disimpan, tak ada kiriman otomatis.
+064| Kirim setelah dibayar, karena teksnya bilang tiket terkonfirmasi.
+065| Jangan tunda hitungan. Tetapkan satu hari tiap minggu.
+066| Hari itu tiap orang setor uang dan jumlah terjual.
+067| Dua orang menghitung bergantian, tanpa menyebut angka.
+068| Kalau angkanya sama, selesai.
+069| Hitungannya di {t:web_calculadora}, di bawah halaman.
+070| Bagiannya bernama {t:web_reconciliar_titulo}.
+071| Misal terjual 20 tiket 1,50 euro, disetor 30.
+072| Isi tiga nilai, halaman menjawab: cocok.
+073| Kurang atau lebih, halaman langsung menyebut berapa.
+074| Lebih juga salah: biasanya penjualan tak tercatat.
+075| Uang masuk amplop, tulis tanggal dan jumlah di luar.
+076| Jadi kesalahan tak pernah lebih dari tujuh hari.
+077| Salah seminggu masih teringat. Dua bulan, tidak.
+078| Sehari sebelum pengundian, semua buku kembali.
+079| Hitung dulu yang tak terjual: 66.
+080| Dari 600 sisa 66, berarti terjual 534.
+081| Tulis nomor sisa. Yang berurutan jadi rentang.
+082| Tambahkan juga tiket rusak, dibatalkan.
+083| Yang baru berjanji bayar? Bayar hari ini, atau tidak ikut.
+084| Putuskan sebelumnya dan beri tahu penjual. Nanti tak adil.
+085| Daftar ini masuk ke {t:web_saltar} di halaman pengundian.
+086| Tunjukkan ke semua sebelum diundi, jangan diubah lagi.
+087| Kalau daftar di komputer, ada jalan pintas:
+088| {t:web_sorteio_lista}.
+089| Buka berkas, pilih baris yang sudah dibayar.
+090| Hanya tiket dibayar yang ikut, nama tetap di perangkat.
+091| Kembali ke kotak. 534 tiket, 1,50 euro.
+092| Di kalkulator isi 534 terjual dan 789 di tangan.
+093| Harusnya 801. Halaman bilang kurang 12.
+094| 12 euro itu delapan tiket.
+095| Jadi bukan cari uang. Cari delapan baris di daftar.
+096| Di minggu terakhir, tak ada yang menghitung per buku.
+097| Kita hitung sekarang, dengan lembar serah terima.
+098| Tiap buku: 50 dikurangi kembali, kali 1,50 euro.
+099| Kalau cocok dengan amplop orangnya, lanjut.
+100| Sebelas buku cocok. Ketujuh, 301 sampai 350, tidak.
+101| Laku 50 tiket, harusnya 75 euro. Disetor 63.
+102| Di daftarnya: delapan baris bernama tanpa centang.
+103| Delapan tiket milik yang bilang “besok saya bayar”.
+104| Tak ada yang mengambil uang. Seseorang terlalu baik
+105| dan menyerahkan tiket sebelum dibayar.
+106| Delapan telepon, kotak beres sebelum pengundian.
+107| Tanpa daftar, dua belas orang dicurigai.
+108| Dengan daftar, cukup obrolan dan peringatan lain kali.
+109| Setelah hadiah diserahkan, buat lembar akhir berisi empat angka.
+110| Tiket terjual, uang diterima, biaya, dan sisa.
+111| Untuk ditunjukkan ke semua, berguna tahun depan.
+112| Daftar berisi nama dan kontak. Tak perlu lagi, musnahkan.
+113| Kalau perkumpulan wajib menyimpan, tanya berapa lama.
+114| Ringkas: satu buku dan daftar per orang, nomor urut.
+115| Uang dulu, lalu catat, baru tiketnya.
+116| Hitung tiap minggu, daftar sisa sebelum pengundian.
+117| Tautan generator dan kalkulator ada di deskripsi.
+118| Laris, dan semoga kas cocok sekali hitung.

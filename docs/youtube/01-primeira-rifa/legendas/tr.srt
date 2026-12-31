@@ -1,0 +1,544 @@
+1
+00:00:00,000 --> 00:00:04,857
+Bu, numaralı ve koçanlı beş çekiliş
+biletinden oluşan bir sayfa.
+
+2
+00:00:04,937 --> 00:00:09,421
+On dakika sonra bunlardan üç
+yüz tane yapmayı bileceksiniz.
+
+3
+00:00:09,501 --> 00:00:14,957
+İş basmakla bitmiyor: kaça satacağınızı,
+hangi numaranın kimde olduğunu
+
+4
+00:00:15,037 --> 00:00:18,996
+ve kimseyi kuşkulandırmadan
+çekiliş yapmayı öğreneceksiniz.
+
+5
+00:00:19,076 --> 00:00:24,308
+Çekiliş Oluşturucu ile baştan
+sona bir çekiliş hazırlayacağız.
+
+6
+00:00:24,388 --> 00:00:28,572
+Tarayıcıda çalışır:
+hesap açmadan, hiçbir şey kurmadan.
+
+7
+00:00:28,652 --> 00:00:34,557
+Örneğimiz hayali: bir oyun için yeni
+kostüm isteyen bir tiyatro grubu.
+
+8
+00:00:34,637 --> 00:00:40,620
+300 euro toplamaları gerekiyor
+ve prömiyere bir ay var.
+
+9
+00:00:40,700 --> 00:00:45,034
+Bilgisayarı açmadan önce
+karar verilecek dört şey var.
+
+10
+00:00:45,114 --> 00:00:51,024
+Birincisi ödüller. Grubun üç ödülü var:
+bir sepet, bir akşam yemeği, bir kitap.
+
+11
+00:00:51,104 --> 00:00:57,250
+İkincisi çekiliş tarihi:
+prömiyer akşamı, seyircinin önünde.
+
+12
+00:00:57,330 --> 00:01:01,743
+Üçüncüsü izin ve bu sona bırakılamaz.
+
+13
+00:01:01,823 --> 00:01:07,969
+Çekilişinizin izne bağlı olup
+olmadığını belediyeden sorun.
+
+14
+00:01:08,049 --> 00:01:11,831
+Kurallar ülkeye ve çekiliş
+türüne göre değişir.
+
+15
+00:01:11,911 --> 00:01:14,511
+Yanıt da haftalar sürebilir.
+
+16
+00:01:14,591 --> 00:01:17,900
+Bu yüzden önce sorun, sonra satın.
+
+17
+00:01:17,980 --> 00:01:22,708
+Dördüncü karar fiyat ve
+tahmin etmenize gerek yok.
+
+18
+00:01:22,788 --> 00:01:28,304
+Sitede hesapları yapan bir sayfa var:
+“Çekiliş hesaplayıcı”.
+
+19
+00:01:28,384 --> 00:01:34,057
+“Ödül maliyeti” alanına 90 euro
+yazıyoruz, çünkü kitap hediye.
+
+20
+00:01:34,137 --> 00:01:38,313
+“Diğer giderler” alanına kâğıt ve
+mürekkep için 30 euro yazıyoruz.
+
+21
+00:01:38,393 --> 00:01:41,703
+Bilet 2 euro ve 300 tane yapacağız.
+
+22
+00:01:41,783 --> 00:01:46,274
+Geriye dürüst bir soru kalıyor:
+gerçekte kaç tane satacağız?
+
+23
+00:01:46,354 --> 00:01:52,583
+Hepsi neredeyse hiç satılmaz,
+bu yüzden yüzde 70 yazıyoruz.
+
+24
+00:01:53,083 --> 00:01:58,126
+Hepsi satılırsa grup 600 euro
+toplar, 480 euro kâr kalır.
+
+25
+00:01:58,206 --> 00:02:03,643
+Yüzde 70 satılırsa kâr 300 euro.
+Tam da ihtiyaçları kadar.
+
+26
+00:02:03,723 --> 00:02:08,608
+Şu sayıya bakın: 60 bilet
+masrafları karşılamaya yetiyor.
+
+27
+00:02:08,688 --> 00:02:13,101
+61. biletten sonra gelen
+her şey kostümlere.
+
+28
+00:02:13,181 --> 00:02:18,697
+Kâr yetmeseydi, fiyatı ya da
+ödülleri şimdi değiştirirdik.
+
+29
+00:02:18,777 --> 00:02:25,400
+Devam etmeden iki üç fiyat
+deneyin. Hiçbir maliyeti yok.
+
+30
+00:02:25,900 --> 00:02:30,538
+Bu düğme, 300 numara hazır girilmiş
+olarak oluşturucuya götürür.
+
+31
+00:02:30,618 --> 00:02:34,806
+Sayfada yukarıdan aşağıya
+numaralanmış dört adım var.
+
+32
+00:02:34,886 --> 00:02:39,674
+İlki tasarım. Kendi PDF
+şablonunuz varsa buraya yükleyin.
+
+33
+00:02:39,754 --> 00:02:43,568
+Bizim yok, o yüzden şu seçeneği açıyoruz:
+
+34
+00:02:43,648 --> 00:02:47,863
+“Şablonunuz yok mu?
+Hazır bir tasarım seçin”.
+
+35
+00:02:47,943 --> 00:02:53,629
+25 tasarım var: Noel, okul,
+itfaiyeciler ve yaz için.
+
+36
+00:02:53,709 --> 00:02:57,448
+Bir tiyatro grubuna
+Cinema tasarımı yakışır.
+
+37
+00:02:57,528 --> 00:03:03,215
+“A4 sayfası başına bilet” alanında 5
+kalsın: bilet büyük ve okunaklı olur.
+
+38
+00:03:03,295 --> 00:03:07,857
+Şimdi başlığı, Prömiyer Çekilişi,
+ve grubun adını yazıyoruz.
+
+39
+00:03:07,937 --> 00:03:11,602
+Siz yazdıkça bilet
+gözünüzün önünde değişir.
+
+40
+00:03:11,682 --> 00:03:15,646
+Sonra üç ödül, büyükten küçüğe.
+
+41
+00:03:15,726 --> 00:03:19,989
+Kısa yazın: tek satıra sığan
+ödül daha kolay okunur.
+
+42
+00:03:20,069 --> 00:03:25,231
+Elinizde olmayan ya da söz
+almadığınız bir şeyi vaat etmeyin.
+
+43
+00:03:25,311 --> 00:03:30,323
+Takvimden çekiliş tarihini
+seçip fiyatı, 2 euro, giriyoruz.
+
+44
+00:03:30,403 --> 00:03:35,041
+İzninizin numarası varsa
+burada onun için bir alan var.
+
+45
+00:03:35,121 --> 00:03:41,189
+Her şey doğru olunca tıklıyoruz:
+“Bu şablonu kullan”.
+
+46
+00:03:42,689 --> 00:03:46,952
+2. adım, yani numaraların yazı
+tipi, kendiliğinden halloldu.
+
+47
+00:03:47,032 --> 00:03:53,400
+Sağda da gerçek numaralarla
+ilk sayfa görünüyor.
+
+48
+00:03:53,900 --> 00:03:58,172
+3. adımda numaraları
+belirtiyoruz: 1'den 300'e.
+
+49
+00:03:58,252 --> 00:04:03,249
+“Rakam” alanı 4, bu yüzden
+ilk numara 0001 çıkıyor.
+
+50
+00:04:03,329 --> 00:04:08,568
+Baştaki sıfırlar süs değil:
+her şeyi doğru sırada tutar.
+
+51
+00:04:08,648 --> 00:04:13,001
+Numaranın her bilette iki
+kez yer aldığına dikkat edin.
+
+52
+00:04:13,081 --> 00:04:17,998
+Biri koçanda, satıcıda kalır.
+Diğeri alıcıya gider.
+
+53
+00:04:18,078 --> 00:04:23,236
+Çekiliş günü bir soru
+çıkarsa bu ikili çözer.
+
+54
+00:04:23,316 --> 00:04:27,588
+Koçanları sona kadar kimin
+saklayacağını şimdiden kararlaştırın.
+
+55
+00:04:27,668 --> 00:04:32,101
+Düz kesmek için “Kesim işaretleri”
+seçeneğini de açıyoruz.
+
+56
+00:04:32,181 --> 00:04:38,388
+Bunlar kenarlardaki kısa çizgiler,
+makasın yolunu gösterir.
+
+57
+00:04:38,468 --> 00:04:44,110
+Bu özet ne çıkacağını söyler:
+300 numara, 1 PDF, 60 yaprak kâğıt.
+
+58
+00:04:44,190 --> 00:04:49,720
+Hep okuyun. Fazladan bir
+sıfır burada yakalanır.
+
+59
+00:04:49,800 --> 00:04:54,092
+4. adımda yalnızca dosyalara
+ad vermek kalıyor. Bu zorunlu.
+
+60
+00:04:54,172 --> 00:04:59,825
+Oluşturmadan önce önizlemeyi büyütüp
+bir bileti baştan sona okuyoruz.
+
+61
+00:04:59,905 --> 00:05:03,265
+Onu satın alacak kişiymiş gibi okuyun.
+
+62
+00:05:03,345 --> 00:05:08,569
+Başlık doğru mu? Tarih doğru mu?
+Ödüller sırasıyla mı?
+
+63
+00:05:08,649 --> 00:05:13,443
+Şimdi düzeltmek bir dakika.
+Bastıktan sonra 60 yaprak gider.
+
+64
+00:05:13,523 --> 00:05:18,678
+Her şey yolunda, o hâlde “PDF
+oluştur” düğmesine basıyoruz.
+
+65
+00:05:21,178 --> 00:05:26,903
+Oluşturucu tüm numaraları yazar,
+sonra dosyayı sayfa sayfa denetler.
+
+66
+00:05:26,983 --> 00:05:31,490
+Bu yeşil satır çıkınca PDF
+hazır ve doğrulanmış demektir.
+
+67
+00:05:31,570 --> 00:05:35,862
+“İndir” düğmesine basıyoruz,
+dosya bilgisayara iner.
+
+68
+00:05:35,942 --> 00:05:42,100
+Adı, içinde hangi numaraların
+olduğunu hemen söyler: ilkten sona.
+
+69
+00:05:42,600 --> 00:05:48,252
+Basarken bir ayar birçok çekilişi
+mahveder: “Sayfaya sığdır”.
+
+70
+00:05:48,332 --> 00:05:55,266
+Biletleri küçültür.
+“Gerçek boyut” ya da yüzde 100 seçin.
+
+71
+00:05:55,766 --> 00:06:00,450
+Önce tek bir sayfa basın,
+bir bilet kesip elinize alın.
+
+72
+00:06:00,530 --> 00:06:05,288
+Okunuyor mu? Ad yazacak yer var mı?
+O zaman gerisini basın.
+
+73
+00:06:05,368 --> 00:06:12,302
+Normal kâğıt olur. Biletler cepte
+gezecekse daha kalın kâğıt kullanın.
+
+74
+00:06:13,802 --> 00:06:18,486
+Her seferinde bir yaprak kesin
+ve biletleri hemen sıraya koyun.
+
+75
+00:06:18,566 --> 00:06:25,420
+Bir deste yaprağı birden keserseniz
+numaralar beşer beşer atlar.
+
+76
+00:06:25,500 --> 00:06:29,962
+Şimdi birçok çekilişin
+karıştığı yere geldik: satış.
+
+77
+00:06:30,042 --> 00:06:35,814
+“Kontrol çizelgesi” düğmesi tüm
+numaraların basılacak listesini verir.
+
+78
+00:06:35,894 --> 00:06:41,896
+Her satırda ad, iletişim ve
+ödeme işareti için yer var.
+
+79
+00:06:41,976 --> 00:06:47,362
+Grupta on satıcı var,
+her biri art arda 30 bilet alıyor.
+
+80
+00:06:47,442 --> 00:06:52,751
+Birincisi 1'den 30'a,
+ikincisi 31'den 60'a, böyle gider.
+
+81
+00:06:52,831 --> 00:06:58,141
+Kimin hangi desteyi aldığını not edin.
+Para eksikse kime soracağınız bellidir.
+
+82
+00:06:58,221 --> 00:07:03,376
+Koçanları parayla birlikte çekilişten
+birkaç gün önce geri isteyin.
+
+83
+00:07:03,456 --> 00:07:08,457
+Bilgisayarı seçenler için:
+“Listeyi dışa aktar”. Excel'de açılır.
+
+84
+00:07:08,537 --> 00:07:13,770
+Sayfayı kapatmadan önce “Bir sonraki
+sefer için kaydet” düğmesine basın.
+
+85
+00:07:13,850 --> 00:07:20,200
+Daha fazla bilet gerekirse her
+şeyi bıraktığınız gibi bulursunuz.
+
+86
+00:07:20,700 --> 00:07:25,653
+Prömiyer günü geldi. Grup 1'den
+240'a kadar 240 bilet sattı.
+
+87
+00:07:25,733 --> 00:07:29,694
+“Çekiliş” sayfasını açıp
+1'den 300'e yazıyoruz.
+
+88
+00:07:29,774 --> 00:07:34,726
+“Numaraları atla” alanında satılmayanları,
+241'den 300'e, çıkarıyoruz.
+
+89
+00:07:34,806 --> 00:07:40,598
+Kodu istemeden listeyi kapatıyoruz:
+liste değişirse sonuç değişir.
+
+90
+00:07:40,678 --> 00:07:43,877
+Üç ödül var, o yüzden üç numara istiyoruz.
+
+91
+00:07:43,957 --> 00:07:48,070
+En önemlisi eksik:
+“Herkese açık çekiliş kodu”.
+
+92
+00:07:48,150 --> 00:07:54,171
+Sonucu bu kod belirler,
+bu yüzden gruptan kimse onu seçemez.
+
+93
+00:07:54,251 --> 00:07:59,661
+Bu düğme kodu drand'dan, herkese açık
+bir rastgele sayı kaynağından alır.
+
+94
+00:07:59,741 --> 00:08:04,770
+Grup saati satıştan önce
+duyurdu, satış da kapandı.
+
+95
+00:08:04,850 --> 00:08:07,951
+Şimdi sıra geldi: “Çek”.
+
+96
+00:08:09,451 --> 00:08:14,861
+İlk numara sepeti, ikinci yemeği,
+üçüncü kitabı kazanır.
+
+97
+00:08:14,941 --> 00:08:20,198
+Bağlantıyı kopyalayıp mesaj grubuna
+ve salonun kapısına koyuyoruz.
+
+98
+00:08:20,278 --> 00:08:24,011
+Onunla herkes çekilişi
+evde tekrarlayabilir.
+
+99
+00:08:24,091 --> 00:08:30,187
+Aynı veriler hep aynı sonucu verir.
+Sözümüze güvenmeniz gerekmez.
+
+100
+00:08:30,267 --> 00:08:36,720
+Sahnede bir an isterseniz
+“Kazanan kartı” da hazırlayın.
+
+101
+00:08:36,800 --> 00:08:41,935
+Gecenin sonunda hesap:
+2 eurodan 240 bilet, 480 euro eder.
+
+102
+00:08:42,015 --> 00:08:47,793
+“Nakit satış mutabakatı” bölümüne
+satılanı ve kasadakini yazıyoruz.
+
+103
+00:08:47,873 --> 00:08:54,249
+Tutuyor. 120 euro masraf çıkınca
+kostümlere 360 euro kalıyor.
+
+104
+00:08:54,329 --> 00:08:58,100
+Yarın siz de yapabilin
+diye bir kez daha geçelim.
+
+105
+00:08:58,180 --> 00:09:03,557
+İzni sorun, hesabı yapın,
+tasarımı ancak ondan sonra seçin.
+
+106
+00:09:03,637 --> 00:09:08,612
+Önizlemeyi sakince okuyun
+ve bir deneme sayfası basın.
+
+107
+00:09:08,692 --> 00:09:13,105
+Kimin hangi desteyi aldığını yazın,
+koçanları sona kadar saklayın.
+
+108
+00:09:13,185 --> 00:09:18,160
+Çekilişin saatini de ilk
+bileti satmadan önce duyurun.
+
+109
+00:09:18,240 --> 00:09:24,659
+Oluşturucunun ve tüm hesaplı bir
+örneğin bağlantısı açıklamada.
+
+110
+00:09:24,739 --> 00:09:29,714
+Canva'da hazır tasarımınız
+varsa sıradaki video sizin için.
+
+111
+00:09:29,794 --> 00:09:33,300
+Çekilişinizde bol şans!

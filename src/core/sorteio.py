@@ -33,10 +33,15 @@ def _abaixo_de(m: int, semente: bytes, contador: int) -> int:
         j += 1
 
 
-def pedido(de: str, ate: str, quantos: str, semente: str, saltar: str = "", lista=None) -> list[int]:
+def contados(de: int, ate: int, passo: int):
+    """#503: os numeros de uma rifa numerada de `passo` em `passo`, para o sorteio so ter os que se imprimem; None = de 1 em 1, entram todos."""
+    return None if passo == 1 or ate - de >= MAX_NUMEROS else range(de, ate + 1, passo)           # um intervalo grande demais recusa-o o `sortear`
+
+
+def pedido(de: str, ate: str, quantos: str, semente: str, saltar: str = "", lista=None, passo: str = "") -> list[int]:
     """O sorteio a partir dos campos de texto (a app Windows; a pagina do site valida o mesmo em TypeScript). Os erros sao `ErroRifas`
     com as mesmas mensagens da pagina: `web_sorteio_erro_numeros` e `web_sorteio_erro_semente`. `saltar`: «13, 100-110».
-    `lista`: os numeros que entram (None = todos os do intervalo)."""
+    `lista`: os numeros que entram (None = todos os do intervalo, de `passo` em `passo`)."""
     from . import series
     from .motor import ErroRifas
     semente = semente.strip()
@@ -44,7 +49,7 @@ def pedido(de: str, ate: str, quantos: str, semente: str, saltar: str = "", list
         raise ErroRifas("web_sorteio_erro_semente", max=MAX_SEMENTE)
     try:
         a, b, q = int(de.strip()), int(ate.strip()), int(quantos.strip())
-        return sortear(a, b, q, semente, series.ler_saltar(saltar), lista)
+        return sortear(a, b, q, semente, series.ler_saltar(saltar), contados(a, b, series.ler_passo(passo)) if lista is None else lista)
     except ValueError:
         raise ErroRifas("web_sorteio_erro_numeros", max=f"{MAX_NUMEROS:,}".replace(",", " "), quantos=MAX_QUANTOS) from None
 

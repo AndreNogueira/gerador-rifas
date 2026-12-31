@@ -1,0 +1,106 @@
+001| Estos dos boletos se hicieron sin Canva y sin ningún programa de diseño.
+002| El de la izquierda llevó dos minutos. El de la derecha, diez.
+003| El primero es un diseño ya hecho, donde solo se escribe el texto.
+004| El segundo se montó pieza a pieza, en un editor que está en el propio sitio.
+005| Vamos a hacer los dos hasta el final, para saber cuál le sirve.
+006| El ejemplo es inventado: un refugio de animales que debe arreglar el tejado.
+007| Tendrá una rifa grande, de puerta en puerta, y otra pequeña, en una cena.
+008| La grande corre prisa. La pequeña pide un boleto con un diseño propio.
+009| Si solo quiere saber cuál elegir, la respuesta está en el último capítulo.
+010| Antes de vender ninguna, el refugio preguntó por la licencia al ayuntamiento.
+011| Las reglas cambian de un sitio a otro, así que haga lo mismo.
+012| Empecemos por la rifa grande. En el generador, abrimos esta opción del paso 1:
+013| {t:web_galeria}.
+014| Son 25 diseños. Hay Navidad, Pascua, fiestas de verano, escuela y fútbol.
+015| También hay algunos que sirven para todo, con poca decoración.
+016| Elija por la ocasión y no se ate a los colores: ahora los cambiaremos.
+017| Para el refugio elegimos este, que se llama Solidária.
+018| Piense en la impresora: un fondo claro gasta menos tinta que uno oscuro.
+019| En {t:web_galeria_tamanho} hay tres tamaños: 5, 8 o 10.
+020| Con 5, el boleto es largo y las líneas para el nombre son anchas.
+021| Con 10 es más pequeño, pero gasta la mitad de papel.
+022| El de 8 queda en medio, y es un poco más alto.
+023| Son 250 boletos para vender de puerta en puerta. Elegimos 10: 25 hojas.
+024| Ahora los textos. El título es Rifa Peluda, y debajo, el nombre del refugio.
+025| La muestra cambia mientras escribe. Lo que ve es lo que va a salir.
+026| Puede tener de 3 a 10 premios. Cuantos más ponga, más pequeña la letra.
+027| Ponemos tres: un fin de semana en el campo, una cena y una cesta de fruta.
+028| Elegimos la fecha del sorteo y escribimos el precio de cada boleto.
+029| Si lo deja en blanco, el sitio pregunta si quiere los textos de ejemplo.
+030| Lea esa pregunta. Nadie quiere vender una rifa con premios inventados.
+031| Mire el boleto: el número ya está dos veces, en el talón y en la parte mayor.
+032| Las líneas para el nombre y el teléfono también vienen hechas.
+033| El talón, que es la parte de la izquierda, se queda con quien vende.
+034| Está bien. Pulsamos {t:web_galeria_usar}.
+035| El diseño pasó a ser su plantilla, y el paso 2 ya está hecho.
+036| Ahora vamos a darle el aire del refugio.
+037| En {t:web_cor_numeros} elegimos un azul oscuro, el color del logotipo.
+038| Huya del amarillo y del naranja claro, que se leen mal de noche.
+039| Y si va a imprimir en blanco y negro, deje este color como está.
+040| Luego añadimos el {c:web_logotipo}. Puede ser PNG o JPG, hasta 2 megas.
+041| Un PNG sin fondo es lo ideal, porque no deja un cuadrado blanco alrededor.
+042| La posición está en automático: el sitio busca un hueco libre en el boleto.
+043| Puede elegir una de las cuatro esquinas, y agrandar o reducir la imagen.
+044| La imagen sale en todos los boletos, no solo en el primero de la hoja.
+045| Si la imagen tapa un número, sale un aviso. Redúzcala o cambie de esquina.
+046| No lo pase por alto: un número tapado es un boleto que no sirve.
+047| Faltan los números: del 1 al 250. El resumen dice 25 hojas de papel.
+048| Activamos también {t:web_marcas}, que indican por dónde cortar.
+049| Abrimos la vista previa y leemos un boleto de punta a punta.
+050| ¿El nombre del refugio está bien? ¿La fecha es correcta? ¿Y el precio?
+051| Damos un nombre al archivo, pulsamos {t:gerar} y descargamos.
+052| Y ya está. Del principio hasta aquí, han pasado unos minutos.
+053| Si solo necesita esto, puede parar el vídeo e ir a imprimir.
+054| Pero hay algo que estos diseños no permiten: mover las piezas de sitio.
+055| Para la cena, el refugio quiere un boleto con la foto del perro de la casa.
+056| Debajo de la galería hay un enlace al {t:web_editor}.
+057| El editor abre con un boleto ya montado, y eso ahorra mucho trabajo.
+058| Tiene título, dos premios, la fecha, el número y un talón.
+059| Cada cosa que ve es una pieza, y cada pieza se cambia por separado.
+060| Son solo textos, rectángulos, líneas, imágenes y el número. Nada más.
+061| Pulsamos el título y, al lado, cambiamos el texto, el tamaño y el color.
+062| Escribimos Cena del Tejado, y ponemos la letra un poco más grande.
+063| Hacemos lo mismo con el nombre del refugio, los premios y la fecha.
+064| Para mover una pieza, basta con arrastrarla.
+065| Si está en el móvil, elija la pieza en esta lista en vez de acertarle.
+066| Nos falta un tercer premio. Elegimos el segundo y pulsamos un botón:
+067| {t:web_editor_duplicar}. La copia aparece al lado, y solo cambiamos el texto.
+068| Ahora la foto del perro, con el botón de la imagen.
+069| Aquí el límite es de 1 mega, así que use una foto pequeña.
+070| Si tapa el texto, pulse {t:web_editor_tras} hasta que quede en su sitio.
+071| Las piezas son como hojas en una mesa: unas quedan encima de otras.
+072| Por último, elegimos el rectángulo del talón y le damos otro color.
+073| Dos o tres colores bastan. Un boleto se lee en la mano, y a menudo con prisa.
+074| ¿Se equivocó? {t:web_editor_desfazer} vuelve atrás, paso a paso.
+075| En el editor hay una regla, y solo una, que no puede fallar.
+076| El 0001 tiene que aparecer una vez o, si el boleto tiene talón, dos.
+077| Es el que el generador va a cambiar por los números de verdad.
+078| Mire lo que pasa si pongo un tercer número.
+079| Sale un mensaje, y el botón para usar el diseño deja de funcionar.
+080| Quitamos el número sobrante, y todo vuelve a la normalidad.
+081| En los otros textos, cuidado con las cifras que empiezan por cero.
+082| Un teléfono con 000 en medio se confunde con el número del boleto.
+083| Escríbalo todo junto, sin espacios, y el problema desaparece.
+084| El boleto está listo. Pulsamos {t:web_galeria_usar}.
+085| Volvemos al generador, y a partir de aquí ya conoce el camino.
+086| El paso 1 tiene nuestro diseño, y el paso 2 ya está hecho.
+087| Son 120 boletos, con cinco por hoja. Son 24 hojas.
+088| Activamos {t:web_marcas}, damos un nombre al archivo y generamos.
+089| Y como esto dio trabajo, pulsamos {t:web_guardados_guardar}.
+090| Todo queda en su navegador, para usarlo en otra cena.
+091| Imprima una hoja al 100 por cien, sin ajustar a la página, y corte un boleto.
+092| Es ahora cuando se ve si la foto quedó oscura o borrosa.
+093| Léalo con el brazo estirado. Si así no se lee, la letra es muy pequeña.
+094| Entonces, ¿cuál es para usted?
+095| Elija la galería si tiene prisa o solo quiere escribir e imprimir.
+096| Cambia el texto, el color de los números y el logotipo, y hoy tiene boletos.
+097| Es lo que sirve a casi todas las rifas, y no hay ninguna vergüenza en ello.
+098| Elija el editor si quiere mover las piezas o poner una foto.
+099| Empiece siempre por el ejemplo, no por una hoja en blanco.
+100| Cuente con diez minutos, y algunos más para enseñárselo a alguien.
+101| Otra persona ve enseguida el error que nosotros ya no vemos.
+102| Y si duda, empiece por la galería. En dos minutos sabrá si le basta.
+103| En los dos casos, el número sale en el talón y en el boleto, siempre igual.
+104| En la descripción tiene la página con todos los diseños, por ocasión.
+105| Cuando los boletos estén listos, vea cómo imprimirlos y cortarlos bien.
+106| Es el próximo vídeo. Hasta ahora.

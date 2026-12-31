@@ -1,0 +1,111 @@
+001| Tohle je list s pěti očíslovanými losy do tomboly, každý s útržkem.
+002| Za deset minut budete umět udělat tři sta takových.
+003| A nejen je vytisknout: budete vědět, jakou dát cenu, kdo má které číslo
+004| a jak losovat, aby o výsledku nikdo nepochyboval.
+005| Uděláme celou tombolu od začátku do konce, pomůže nám {n:app_nome}.
+006| Funguje v prohlížeči, bez účtu a bez instalace.
+007| Náš příklad je vymyšlený: divadelní soubor chce nové kostýmy na hru.
+008| Potřebuje vybrat 300 eur a do premiéry zbývá měsíc.
+009| Než otevřete počítač, je třeba rozhodnout čtyři věci.
+010| Zaprvé ceny. Soubor má tři: dárkový koš, večeři a knihu.
+011| Zadruhé datum losování: v den premiéry, před diváky.
+012| Zatřetí povolení, a to nesmí počkat na konec.
+013| Zeptejte se na obci, jestli vaše tombola potřebuje povolení.
+014| Pravidla se liší podle země a typu tomboly.
+015| A odpověď může trvat týdny.
+016| Proto se nejdřív zeptejte a až potom prodávejte.
+017| Čtvrté rozhodnutí je cena, a tady nemusíte hádat.
+018| Web má stránku {t:web_calculadora}, která to spočítá.
+019| Do pole {t:web_calc_custo_premios} píšeme 90 eur, knihu jsme dostali darem.
+020| Do pole {c:web_calc_outros_custos} dáme 30 eur na papír a inkoust.
+021| Los stojí 2 eura a uděláme jich 300.
+022| Zbývá poctivá otázka: kolik jich opravdu prodáme?
+023| Skoro nikdy se neprodá všechno, proto píšeme 70 procent.
+024| Prodá-li se vše, soubor vybere 600 eur a 480 z toho je zisk.
+025| Při 70 procentech je zisk 300 eur. Přesně tolik, kolik potřebuje.
+026| A všimněte si tohoto čísla: na náklady stačí prodat 60 losů.
+027| Od 61. losu jde všechno, co přijde, na kostýmy.
+028| Kdyby byl zisk malý, teď bychom změnili cenu losu nebo výhry.
+029| Vyzkoušejte dvě tři ceny, než budete pokračovat. Nic to nestojí.
+030| Toto tlačítko nás vezme do generátoru s už vyplněnými 300 čísly.
+031| Stránka má čtyři kroky, očíslované shora dolů.
+032| První je vzhled. Máte šablonu v PDF? Nahrajte ji sem.
+033| My žádnou nemáme, proto otevřeme tuto možnost:
+034| {t:web_galeria}.
+035| Je tu 25 návrhů: na Vánoce, pro školu, pro hasiče, na léto.
+036| K divadelnímu souboru se hodí návrh Cinema.
+037| V poli {t:web_galeria_tamanho} necháme 5, los bude velký a čitelný.
+038| Teď napíšeme název, Premiérová tombola, a jméno souboru.
+039| Jak píšete, los se vám před očima mění.
+040| Potom tři ceny, od největší po nejmenší.
+041| Pište krátce: cena na jednom řádku se lépe čte.
+042| A neslibujte nic, co ještě nemáte nebo nemáte domluvené.
+043| V kalendáři vybereme datum losování a zadáme cenu, 2 eura.
+044| Má-li povolení číslo, tady je pro něj pole.
+045| Když je vše v pořádku, klikneme na {t:web_galeria_usar}.
+046| Krok 2, tedy písmo čísel, se udělal sám.
+047| A vpravo už vidíte první list se skutečnými čísly.
+048| V kroku 3 řekneme, jaká čísla chceme: od 1 do 300.
+049| Pole {t:algarismos} je nastaveno na 4, takže první bude 0001.
+050| Nuly na začátku nejsou ozdoba: drží všechno ve správném pořadí.
+051| Všimněte si, že číslo je na každém losu dvakrát.
+052| Jedno zůstane na útržku u prodejce. Druhé si odnese kupující.
+053| Když bude v den losování nejasnost, rozhodne právě tato dvojice.
+054| Domluvte se proto už teď, kdo bude útržky schovávat do konce.
+055| Zapneme také {t:web_marcas}, ať stříháme rovně.
+056| Jsou to krátké čárky na okrajích, které ukazují, kudy stříhat.
+057| Souhrn říká, co vznikne: 300 čísel, 1 PDF, 60 listů papíru.
+058| Vždy si ho přečtěte. Tady chytíte jednu nulu navíc.
+059| V kroku 4 už jen pojmenujete soubory. Je to povinné.
+060| Před vytvořením si zvětšíme náhled a přečteme celý los.
+061| Přečtěte ho, jako byste ho kupovali vy.
+062| Je správný název? Datum? Jsou ceny ve správném pořadí?
+063| Opravit teď trvá minutu. Po vytištění vás to stojí 60 listů.
+064| Všechno sedí, takže klikneme na {t:gerar}.
+065| Generátor zapíše všechna čísla a pak soubor zkontroluje po stránkách.
+066| Když se objeví tento zelený řádek, PDF je hotové a zkontrolované.
+067| Klikneme na {t:web_descarregar} a soubor je v počítači.
+068| Název hned říká, jaká čísla jsou uvnitř, od prvního po poslední.
+069| Při tisku zkazí mnoho tombol jedno nastavení: „Přizpůsobit stránce“.
+070| To losy zmenší. Zvolte „Skutečná velikost“ nebo 100 procent.
+071| Nejdřív vytiskněte jeden list, vystřihněte los a vezměte ho do ruky.
+072| Je čitelný? Je kam napsat jméno? Pak vytiskněte zbytek.
+073| Stačí běžný papír. Budou-li losy v kapsách, vezměte silnější.
+074| Stříhejte po jednom listu a losy hned řaďte.
+075| Stříháte-li celý štos najednou, čísla skáčou po pěti.
+076| Teď přijde část, kde se mnoho tombol zamotá: prodej.
+077| Tlačítko {c:web_folha_controlo} dá seznam všech čísel k vytištění.
+078| Každý řádek má místo na jméno, kontakt a kdo už zaplatil.
+079| Soubor má deset prodejců a každý si bere 30 losů po sobě.
+080| První bere čísla 1 až 30, druhý 31 až 60 a tak dále.
+081| Zapište, kdo si vzal který svazek. Chybí-li peníze, víte, koho se zeptat.
+082| A pár dní před losováním si vyberte útržky i s penězi.
+083| Raději na počítači? {c:web_exportar_csv} se otevře v Excelu.
+084| A než stránku zavřete, klikněte na {t:web_guardados_guardar}.
+085| Pak při dalších losech najdete všechno tak, jak jste to nechali.
+086| Je tu den premiéry. Soubor prodal 240 losů, od 1 do 240.
+087| Otevřeme stránku {t:web_sorteio} a zadáme od 1 do 300.
+088| V poli {t:web_saltar} vyřadíme ty, které nikdo nekoupil, 241 až 300.
+089| Seznam uzavřeme před získáním kódu, protože jeho změna mění výsledek.
+090| Ceny jsou tři, tak chceme tři čísla.
+091| Chybí to nejdůležitější: {t:web_sorteio_semente}.
+092| Tento kód rozhoduje o výsledku, nikdo ze souboru ho nesmí vybrat.
+093| Tlačítko ho stáhne z drand, veřejného zdroje náhodných čísel.
+094| Čas jsme oznámili před prodejem a prodej už skončil.
+095| A teď: {t:web_sorteio_sortear}.
+096| První číslo vyhrává koš, druhé večeři, třetí knihu.
+097| Odkaz zkopírujeme do skupinového chatu a na dveře sálu.
+098| Díky němu si losování kdokoli zopakuje doma.
+099| Stejné údaje dají vždy stejný výsledek. Nemusíte nám věřit na slovo.
+100| Chcete chvíli na jevišti? Pak se hodí i {t:web_cartao_titulo}.
+101| Na konci večera počítáme: 240 losů po 2 eurech je 480 eur.
+102| Do části {t:web_reconciliar_titulo} zapíšeme prodej a kasu.
+103| Sedí to. Po odečtení 120 eur nákladů zbývá 360 eur na kostýmy.
+104| Zopakujme si to, ať to zítra zvládnete sami.
+105| Zeptejte se na povolení, spočítejte to a teprve pak vyberte vzhled.
+106| V klidu si přečtěte náhled a vytiskněte zkušební list.
+107| Zapište, kdo si bere který svazek, a útržky si nechte do konce.
+108| A čas losování oznamte dřív, než prodáte první los.
+109| Odkaz na generátor a na příklad se všemi výpočty je v popisku.
+110| Máte už návrh z Canvy? Další video je pro vás.
+111| Hodně štěstí s vaší tombolou.

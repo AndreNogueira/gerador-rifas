@@ -1,0 +1,106 @@
+001| Dua tiket ini dibuat tanpa Canva dan tanpa program desain apa pun.
+002| Yang kiri butuh dua menit. Yang kanan sepuluh menit.
+003| Yang pertama desain jadi, tinggal ketik teksnya.
+004| Yang kedua disusun satu per satu, di editor di situs itu sendiri.
+005| Kita buat keduanya sampai selesai, agar tahu mana yang cocok.
+006| Contohnya rekaan: penampungan hewan yang perlu memperbaiki atap.
+007| Ada undian besar dari pintu ke pintu, dan yang kecil di acara makan malam.
+008| Yang besar mendesak. Yang kecil butuh tiket dengan desain sendiri.
+009| Kalau cuma mau tahu pilih mana, jawabannya ada di bab terakhir.
+010| Sebelum menjual, penampungan menanyakan izin ke pemerintah setempat.
+011| Aturan tiap tempat berbeda, jadi lakukan hal yang sama.
+012| Mulai dari yang besar. Di generator, buka opsi ini di langkah 1:
+013| {t:web_galeria}.
+014| Ada 25 desain: Natal, Paskah, pesta rakyat, sekolah, dan sepak bola.
+015| Ada juga yang cocok untuk apa saja, dengan sedikit hiasan.
+016| Pilih sesuai acaranya, soal warna santai: sebentar lagi kita ubah.
+017| Untuk penampungan kita pilih ini, namanya Solidária.
+018| Ingat printer: latar terang lebih hemat tinta daripada gelap.
+019| Di {t:web_galeria_tamanho} ada tiga ukuran: 5, 8, atau 10.
+020| Dengan 5, tiketnya panjang dan baris untuk nama lebar.
+021| Dengan 10, lebih kecil, tapi hemat kertas separuh.
+022| Yang 8 di tengah, sedikit lebih tinggi.
+023| Ada 250 tiket untuk dijual keliling. Pilih 10, cukup 25 lembar.
+024| Sekarang teksnya. Judulnya Undian Sahabat Berbulu, di bawahnya nama tempat.
+025| Contoh berubah saat Anda mengetik. Yang terlihat, itu hasilnya.
+026| Hadiah bisa 3 sampai 10. Makin banyak, makin kecil hurufnya.
+027| Kita isi tiga: akhir pekan di desa, makan malam, dan sekeranjang buah.
+028| Pilih tanggal pengundian dan ketik harga tiap tiket.
+029| Kalau semua kosong, situs bertanya apakah mau pakai teks contoh.
+030| Baca pertanyaannya. Tak ada yang mau menjual undian berhadiah rekaan.
+031| Lihat tiketnya: nomor sudah ada dua, di sobekan dan bagian utama.
+032| Baris untuk nama dan telepon juga sudah ada.
+033| Sobekan, bagian di kiri, disimpan penjual.
+034| Sudah bagus. Klik {t:web_galeria_usar}.
+035| Desain itu jadi templat Anda, dan langkah 2 sudah beres.
+036| Sekarang kita beri ciri penampungan.
+037| Di {t:web_cor_numeros} pilih biru tua, warna logonya.
+038| Hindari kuning dan jingga muda, sulit dibaca di malam hari.
+039| Kalau dicetak hitam putih, biarkan warna ini.
+040| Lalu tambahkan {c:web_logotipo}. PNG atau JPG, maksimal 2 MB.
+041| PNG tanpa latar paling pas, tak ada kotak putih di sekelilingnya.
+042| Posisinya otomatis: situs mencari tempat kosong di tiket.
+043| Bisa pilih salah satu sudut, dan memperbesar atau memperkecil gambar.
+044| Gambar muncul di semua tiket, bukan cuma yang pertama.
+045| Kalau menutupi nomor, muncul peringatan. Kecilkan atau pindah sudut.
+046| Jangan lewatkan: tiket dengan nomor tertutup tidak bisa dipakai.
+047| Lalu nomornya: 1 sampai 250. Ringkasan bilang 25 lembar kertas.
+048| Aktifkan juga {t:web_marcas}, penunjuk arah gunting.
+049| Buka pratinjau dan baca satu tiket dari ujung ke ujung.
+050| Nama penampungan benar? Tanggalnya? Harganya?
+051| Beri nama berkas, klik {t:gerar}, lalu unduh.
+052| Selesai. Dari awal sampai sini cuma beberapa menit.
+053| Kalau cukup ini, jeda video dan silakan mencetak.
+054| Tapi desain ini tak bisa satu hal: memindahkan unsurnya.
+055| Untuk makan malam, mereka mau tiket dengan foto anjing penampungan.
+056| Di bawah galeri ada tautan ke {t:web_editor}.
+057| Editor terbuka dengan tiket yang sudah jadi, sangat menghemat kerja.
+058| Ada judul, dua hadiah, tanggal, nomor, dan sobekan.
+059| Tiap hal yang terlihat adalah unsur, diubah satu per satu.
+060| Hanya teks, kotak, garis, gambar, dan nomor. Itu saja.
+061| Klik judulnya, lalu di sampingnya ubah teks, ukuran, dan warna.
+062| Ketik Makan Malam Atap, dan perbesar sedikit hurufnya.
+063| Begitu juga nama tempat, hadiah, dan tanggalnya.
+064| Untuk memindahkan unsur, cukup seret.
+065| Di ponsel, pilih unsur dari daftar ini daripada mengetuknya.
+066| Kurang hadiah ketiga. Pilih yang kedua dan klik satu tombol:
+067| {t:web_editor_duplicar}. Salinannya muncul di samping, ubah teksnya.
+068| Sekarang foto anjingnya, lewat tombol gambar.
+069| Batasnya 1 MB, jadi pakai foto yang kecil.
+070| Kalau menutupi teks, klik {t:web_editor_tras} sampai pas.
+071| Unsur bertumpuk seperti kertas di meja: ada yang di atas.
+072| Terakhir, pilih kotak sobekan dan ganti warnanya.
+073| Dua atau tiga warna cukup. Tiket dibaca di tangan, sering terburu-buru.
+074| Salah? {t:web_editor_desfazer} mundur satu langkah demi langkah.
+075| Di editor ada satu aturan saja yang tak boleh dilanggar.
+076| 0001 harus muncul sekali, atau dua kali kalau ada sobekan.
+077| Itulah yang akan diganti generator dengan nomor asli.
+078| Lihat kalau saya tambah nomor ketiga.
+079| Muncul pesan, dan tombol pakai desain tidak berfungsi.
+080| Buang nomor berlebih, semua kembali normal.
+081| Di teks lain, hati-hati dengan angka yang diawali nol.
+082| Nomor telepon berisi 000 bisa tertukar dengan nomor tiket.
+083| Tulis menyambung tanpa spasi, masalah hilang.
+084| Tiketnya siap. Klik {t:web_galeria_usar}.
+085| Kembali ke generator, selanjutnya Anda sudah tahu.
+086| Langkah 1 berisi desain kita, langkah 2 sudah beres.
+087| Ada 120 tiket, lima per lembar. Jadi 24 lembar.
+088| Aktifkan {t:web_marcas}, beri nama berkas, lalu buat.
+089| Karena ini butuh usaha, klik {t:web_guardados_guardar}.
+090| Semuanya tersimpan di browser, untuk acara makan lain.
+091| Cetak selembar 100 persen, tanpa disesuaikan, lalu gunting satu tiket.
+092| Di sinilah ketahuan apakah fotonya gelap atau buram.
+093| Baca sejauh lengan. Kalau tak terbaca, hurufnya terlalu kecil.
+094| Jadi, mana yang cocok?
+095| Pilih galeri kalau buru-buru, atau cuma mau mengetik lalu mencetak.
+096| Ubah teks, warna nomor, dan logo, tiket jadi hari ini.
+097| Itu cukup untuk kebanyakan undian, dan tak perlu malu.
+098| Pilih editor kalau mau memindahkan unsur atau memasang foto.
+099| Selalu mulai dari contoh, bukan halaman kosong.
+100| Siapkan sepuluh menit, plus sedikit untuk ditunjukkan ke orang.
+101| Orang lain langsung melihat salah yang tak lagi kita lihat.
+102| Kalau ragu, mulai dari galeri. Dua menit sudah tahu cukup atau tidak.
+103| Keduanya mencetak nomor yang sama di sobekan dan tiket.
+104| Di deskripsi ada halaman berisi semua desain, per acara.
+105| Kalau tiket sudah siap, lihat cara mencetak dan memotongnya.
+106| Itu video berikutnya. Sampai jumpa.

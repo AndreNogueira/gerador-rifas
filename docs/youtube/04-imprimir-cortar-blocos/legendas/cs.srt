@@ -1,0 +1,558 @@
+1
+00:00:00,000 --> 00:00:04,531
+Tento stoh losů jsem nastříhal
+najednou, abych to měl rychle.
+
+2
+00:00:04,611 --> 00:00:10,113
+A teď po čísle 1 jde 9 a po 9 jde 17.
+
+3
+00:00:10,193 --> 00:00:14,644
+Nikdo špatně nečísloval.
+Problém byl ve způsobu stříhání.
+
+4
+00:00:14,724 --> 00:00:19,902
+V tomto videu přejdete od PDF
+k blokům připraveným k prodeji.
+
+5
+00:00:19,982 --> 00:00:25,727
+Bez prohozených čísel,
+zmenšených losů a zbytečného papíru.
+
+6
+00:00:25,807 --> 00:00:31,713
+A chcete-li: jak vše předat
+tiskárně s jasnou objednávkou.
+
+7
+00:00:31,793 --> 00:00:37,457
+Příklad je vymyšlený:
+dechovka potřebuje tubu.
+
+8
+00:00:37,537 --> 00:00:44,620
+Prodá 800 losů a každý z 20
+muzikantů si vezme blok po 40.
+
+9
+00:00:44,700 --> 00:00:50,348
+První rozhodnutí padá před
+tiskem: kolik losů na list.
+
+10
+00:00:50,428 --> 00:00:54,977
+U hotových návrhů, které má Generátor
+tomboly, jsou tři velikosti.
+
+11
+00:00:55,057 --> 00:00:58,978
+Při 5 na list spotřebuje
+800 losů 160 listů.
+
+12
+00:00:59,058 --> 00:01:01,960
+Při 8 je to 100 listů. Při 10 je to 80.
+
+13
+00:01:02,040 --> 00:01:06,118
+Menší šetří papír,
+ale písmo se také zmenší.
+
+14
+00:01:06,198 --> 00:01:11,767
+Dechovka má ceny s dlouhými
+názvy, proto střed: 8.
+
+15
+00:01:11,847 --> 00:01:16,768
+Použijeme návrh a zadáme čísla 1 až 800.
+
+16
+00:01:16,848 --> 00:01:20,691
+Hned se objeví upozornění,
+kterému stojí za to rozumět.
+
+17
+00:01:20,771 --> 00:01:26,184
+Generátor dělí práci do
+souborů po 300 číslech.
+
+18
+00:01:26,264 --> 00:01:30,577
+Ale 300 nevychází na listy po 8 losech.
+
+19
+00:01:30,657 --> 00:01:34,422
+Napíšeme sem 200 a upozornění zmizí.
+
+20
+00:01:34,502 --> 00:01:40,149
+Vzniknou 4 soubory po 25 plných
+listech. Hned uvidíte proč.
+
+21
+00:01:40,229 --> 00:01:45,720
+A všimněte si: 25 listů po 8 je
+200 losů, tedy pět bloků po 40.
+
+22
+00:01:45,800 --> 00:01:52,320
+Každý soubor dá přesně pět
+bloků, bez zbylých losů.
+
+23
+00:01:52,400 --> 00:01:57,783
+Teď list. Tady zvolíte papír,
+okraj a počet losů.
+
+24
+00:01:57,863 --> 00:02:03,406
+Okraj je bílý pruh,
+kam mnoho tiskáren nedosáhne.
+
+25
+00:02:03,486 --> 00:02:07,182
+Je na 5 milimetrech. A co o jeden víc?
+
+26
+00:02:07,262 --> 00:02:12,323
+Podívejte při 6: místo 8 se vejde jen 5.
+
+27
+00:02:12,403 --> 00:02:16,661
+Ze 100 listů je 160,
+kvůli jednomu milimetru.
+
+28
+00:02:16,741 --> 00:02:22,526
+Okraj měňte jen tehdy,
+když tiskárna ořízne návrh.
+
+29
+00:02:22,606 --> 00:02:26,900
+Vrátíme 5 a na list se zase vejde 8.
+
+30
+00:02:26,980 --> 00:02:30,676
+Pak zapneme tuto volbu: „Ořezové značky“.
+
+31
+00:02:30,756 --> 00:02:36,379
+Jsou to krátké čárky na
+okrajích, kudy vést nůž.
+
+32
+00:02:36,459 --> 00:02:40,476
+Potřebují okraj aspoň 3 milimetry.
+
+33
+00:02:40,556 --> 00:02:45,457
+Objeví se jen u jednoho
+opakovaného losu, jako je náš.
+
+34
+00:02:45,537 --> 00:02:52,420
+Má-li PDF už hotový celý list,
+stříhejte po linkách.
+
+35
+00:02:52,500 --> 00:02:57,921
+Před vytvořením je volba,
+která závisí na stříhání.
+
+36
+00:02:58,001 --> 00:03:01,748
+Jmenuje se „Pořadí
+čísel“ a má dvě možnosti.
+
+37
+00:03:01,828 --> 00:03:07,089
+„List po listu“ je běžná:
+čísla jdou po listu.
+
+38
+00:03:07,169 --> 00:03:12,431
+Při volbě „Po stozích“ jdou z
+listu na list na stejném místě.
+
+39
+00:03:12,511 --> 00:03:17,215
+Pak rozříznete všechny
+listy souboru naráz.
+
+40
+00:03:17,295 --> 00:03:23,114
+Každý stoh vyjde popořadě:
+první 1 až 25, druhý 26 až 50.
+
+41
+00:03:23,194 --> 00:03:27,738
+Stohy naskládáte na sebe a je hotovo.
+
+42
+00:03:27,818 --> 00:03:32,761
+Skvělé s dobrou řezačkou.
+Bez ní zůstaňte u běžné.
+
+43
+00:03:32,841 --> 00:03:40,400
+Dechovka nemá řezačku na silné
+stohy, tedy list po listu.
+
+44
+00:03:40,900 --> 00:03:46,752
+Soubory pojmenujeme a
+klikneme na „Vytvořit PDF“.
+
+45
+00:03:48,252 --> 00:03:52,754
+Čtyři soubory přijdou
+v komprimované složce.
+
+46
+00:03:52,834 --> 00:03:57,869
+Každý název říká čísla:
+1 až 200, 201 až 400.
+
+47
+00:03:57,949 --> 00:04:03,062
+Netiskněte hned vše.
+Jen první stránku prvního souboru.
+
+48
+00:04:03,142 --> 00:04:08,177
+Najděte volbu velikosti,
+v každém programu se jmenuje jinak.
+
+49
+00:04:08,257 --> 00:04:13,293
+Zvolte „Skutečná velikost“ nebo 100
+procent. Nikdy „Přizpůsobit stránce“.
+
+50
+00:04:13,373 --> 00:04:19,913
+Zkontrolujte, že tiskárna
+má stejný papír, A4.
+
+51
+00:04:20,413 --> 00:04:26,518
+Vezměte pravítko. Náš los má
+mít asi 98 na 70 milimetrů.
+
+52
+00:04:26,598 --> 00:04:30,717
+Je-li o dost menší,
+tiskárna stránku zmenšila.
+
+53
+00:04:30,797 --> 00:04:35,299
+Projděte i čtyři okraje:
+nechybí kus návrhu?
+
+54
+00:04:35,379 --> 00:04:40,491
+A přečtěte nejmenší text ze
+vzdálenosti, v jaké se los drží.
+
+55
+00:04:40,571 --> 00:04:46,370
+Tisknete-li černobíle, ověřte,
+že světlé barvy jsou čitelné.
+
+56
+00:04:46,450 --> 00:04:50,799
+Nakonec pište perem, které
+použijete, a přejeďte prstem.
+
+57
+00:04:50,879 --> 00:04:57,720
+Na lesklém papíře se inkoust rozmazává.
+Na matném schne rychle.
+
+58
+00:04:57,800 --> 00:05:03,318
+Jaký papír? Běžný stačí,
+prodají-li se losy za jedno odpoledne.
+
+59
+00:05:03,398 --> 00:05:08,840
+Měsíc v peněženkách?
+Papír 160 g vydrží lépe.
+
+60
+00:05:08,920 --> 00:05:14,132
+Než koupíte balík, zjistěte v
+návodu, co tiskárna zvládne.
+
+61
+00:05:14,212 --> 00:05:18,657
+Pak tiskněte soubor po
+souboru a stohy oddělujte.
+
+62
+00:05:18,737 --> 00:05:23,718
+Na každý stoh dejte lístek s jeho čísly.
+
+63
+00:05:23,798 --> 00:05:27,783
+Zasekne-li se tiskárna,
+víte přesně, kde skončila.
+
+64
+00:05:27,863 --> 00:05:32,768
+Nechte inkoust pár minut zaschnout,
+než ho složíte či stříháte.
+
+65
+00:05:32,848 --> 00:05:39,520
+Dochází-li inkoust, poslední
+jsou bledé: zkontrolujte je.
+
+66
+00:05:39,600 --> 00:05:44,421
+Teď stříhání. Podívejte
+na pořadí čísel na listu.
+
+67
+00:05:44,501 --> 00:05:50,303
+Jako text: zleva doprava a shora dolů.
+
+68
+00:05:50,383 --> 00:05:54,714
+První list má 1 až 8. Druhý 9 až 16.
+
+69
+00:05:54,794 --> 00:05:59,126
+Nejjednodušší je stříhat po jednom listu.
+
+70
+00:05:59,206 --> 00:06:03,864
+Nastříhejte, osm seřaďte
+a vezměte další list.
+
+71
+00:06:03,944 --> 00:06:10,100
+U 100 listů to trvá,
+ale těžko se spletete.
+
+72
+00:06:10,600 --> 00:06:15,748
+S řezačkou zvládnete pět listů najednou.
+
+73
+00:06:15,828 --> 00:06:21,385
+Proč pět? Protože 5 listů
+po 8 je 40 losů: celý blok.
+
+74
+00:06:21,465 --> 00:06:26,613
+Držte pevně: ujede-li jeden,
+jeho losy budou křivé.
+
+75
+00:06:26,693 --> 00:06:32,005
+Nejdřív řez uprostřed
+shora dolů, pak ostatní.
+
+76
+00:06:32,085 --> 00:06:37,396
+Po řezu máte osm hromádek po pěti losech.
+
+77
+00:06:37,476 --> 00:06:43,114
+Nahoře jsou čísla 1 až 8.
+Srovnejte hromádky v tom pořadí.
+
+78
+00:06:43,194 --> 00:06:48,261
+Teď vezměte z každé horní
+los, od první po osmou.
+
+79
+00:06:48,341 --> 00:06:51,774
+Máte 1 až 8. Zopakujte a máte 9 až 16.
+
+80
+00:06:51,854 --> 00:06:57,928
+Po pěti kolech je blok hotový a seřazený.
+
+81
+00:06:59,428 --> 00:07:07,220
+Stříhal jsem vše naráz bez
+té volby, proto šla 9 po 1.
+
+82
+00:07:07,300 --> 00:07:12,307
+Poklepejte blok o stůl,
+ať se zarovná strana útržku.
+
+83
+00:07:12,387 --> 00:07:17,240
+Útržek je pruh vlevo se stejným číslem.
+
+84
+00:07:17,320 --> 00:07:20,555
+Sešijte ho tam u okraje dvěma sponkami.
+
+85
+00:07:20,635 --> 00:07:25,488
+Prodejce odtrhne los a
+útržek zůstane v bloku.
+
+86
+00:07:25,568 --> 00:07:31,192
+Bez perforace nejdřív přehněte po
+čárkované lince, přes pravítko.
+
+87
+00:07:31,272 --> 00:07:35,277
+Po ostrém přehybu se
+papír trhá mnohem lépe.
+
+88
+00:07:35,357 --> 00:07:40,133
+Na každý blok dejte obálku
+s prvním a posledním číslem.
+
+89
+00:07:40,213 --> 00:07:46,720
+A před předáním obě zkontrolujte.
+Deset sekund na blok.
+
+90
+00:07:46,800 --> 00:07:51,593
+Nehoda se stane vždycky.
+Třeba se roztrhne los 250.
+
+91
+00:07:51,673 --> 00:07:57,374
+Nic negenerujte znovu.
+Soubor už je v počítači.
+
+92
+00:07:57,454 --> 00:08:01,504
+Číslo 250 je ve druhém souboru,
+který začíná na 201.
+
+93
+00:08:01,584 --> 00:08:06,872
+Najděte jeho stránku:
+tady je to strana 7, od 249 do 256.
+
+94
+00:08:06,952 --> 00:08:11,910
+Vytiskněte jen ji, vystřihněte
+250 a ostatních sedm zničte.
+
+95
+00:08:11,990 --> 00:08:17,774
+Důležité: těch sedm už existuje
+a dvě stejné být nesmí.
+
+96
+00:08:17,854 --> 00:08:22,152
+Roztržený los také zničte,
+ze stejného důvodu.
+
+97
+00:08:22,232 --> 00:08:29,020
+Byl-li prodaný, hned ho
+vyměňte a poznačte si to.
+
+98
+00:08:29,100 --> 00:08:35,704
+Nemáte řezačku nebo máte tisíce losů?
+Zeptejte se v tiskárně na cenu.
+
+99
+00:08:35,784 --> 00:08:39,892
+K tomu je toto tlačítko:
+„Objednávkový list (PDF)“.
+
+100
+00:08:39,972 --> 00:08:45,529
+Jedna strana s objednávkou:
+množství, stránky, papír a barva.
+
+101
+00:08:45,609 --> 00:08:51,328
+Říká i, že čísla už jsou v PDF,
+aby se nedělala dvakrát.
+
+102
+00:08:51,408 --> 00:08:57,287
+Dvě věci doplníte ručně:
+perforaci a losy v bloku.
+
+103
+00:08:57,367 --> 00:09:02,119
+Pošlete list s PDF a
+chtějte zkušební výtisk.
+
+104
+00:09:02,199 --> 00:09:07,193
+Chtějte skutečnou velikost,
+100 procent, a výtisk změřte.
+
+105
+00:09:07,273 --> 00:09:12,589
+Zeptejte se i na termín a
+nechte si pár dní rezervu.
+
+106
+00:09:12,669 --> 00:09:18,306
+Řekněte, že PDF nemá spadávku,
+ať posoudí, zda je potřeba.
+
+107
+00:09:18,386 --> 00:09:23,944
+A domluvte, kdo losy seřadí:
+oni, nebo dechovka.
+
+108
+00:09:24,024 --> 00:09:30,920
+Tiskárna řeže mnoho listů
+najednou a víte, co to udělá.
+
+109
+00:09:31,000 --> 00:09:36,009
+Shrnutí: velikost volte podle
+toho, kdo bude los číst.
+
+110
+00:09:36,089 --> 00:09:40,463
+Nastavte maximum na soubor
+a zapněte ořezové značky.
+
+111
+00:09:40,543 --> 00:09:43,882
+Vytiskněte list na 100
+procent a změřte ho.
+
+112
+00:09:43,962 --> 00:09:49,369
+Stříhejte po listu nebo po
+bloku a skládejte popořadě.
+
+113
+00:09:49,449 --> 00:09:54,459
+Čísla napište na obálku a
+soubory schovejte do losování.
+
+114
+00:09:54,539 --> 00:10:00,503
+V popisku je návod pro tiskárny,
+pošlete ho s sebou.
+
+115
+00:10:00,583 --> 00:10:06,228
+S bloky v ruce zbývá
+prodat je a hlídat peníze.
+
+116
+00:10:06,308 --> 00:10:12,500
+O tom je video o prodeji a
+vyúčtování. Ať se dobře stříhá!

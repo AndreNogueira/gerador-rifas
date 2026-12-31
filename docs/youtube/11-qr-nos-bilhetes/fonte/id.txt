@@ -1,0 +1,116 @@
+001| Tiket ini punya kotak kecil di sudut. Saya arahkan kamera.
+002| Ponsel membuka halaman berisi {t:web_qr_valido} dan nomor tiket.
+003| Di video ini kita pasang kode begini di tiap tiket undian.
+004| Dan lihat apa yang dikonfirmasi halaman itu, untuk dijelaskan.
+005| Pakai {n:app_nome}, lewat browser, tanpa akun.
+006| Contoh rekaan: paduan suara menjual 400 tiket untuk perjalanan.
+007| Mulai dari akhir: halaman di ponsel pembeli.
+008| Baris pertama bertuliskan {t:web_qr_valido}.
+009| Artinya kode itu diterbitkan situs ini, untuk tiket ini.
+010| Baris kedua nomor. Cocokkan dengan yang tercetak: harus sama.
+011| Sama dengan nomor di sobekan, di sisi penjual.
+012| Kalau ada seri, hurufnya juga muncul, sebelum nomor.
+013| Lalu nama undian dan {t:web_qr_id}. Nanti dibahas.
+014| Bagaimana kalau ada yang mengubah huruf atau angka di kode?
+015| Halaman menjawab lain: {t:web_qr_invalido}.
+016| Tiap kode punya tanda tangan situs. Diutak-atik, rusak.
+017| Jadi nomor asal tulis tak lolos sebagai kode situs.
+018| Halaman memakai bahasa ponsel, jika salah satu dari 23 bahasa.
+019| Ringan: cepat terbuka, bahkan di bazar bersinyal lemah.
+020| Coba dengan ponsel Anda setelah tiket pertama tercetak.
+021| Pembeli tak perlu memasang atau mengetik. Cukup kamera.
+022| Di bawah hasil ada peringatan, baca pelan-pelan.
+023| Kode tak membuktikan tiket sudah dibayar, atau menang.
+024| Itu urusan panitia, tercatat di daftar penjualan.
+025| Ia juga tak membedakan asli dan salinan.
+026| Tiket fotokopi atau buatan ulang orang lain berkode sama.
+027| Jadi kalau ragu, panitia yang memutuskan.
+028| Saat undian, cocokkan nomor dengan sobekan dan nama di daftar.
+029| Simpan sobekan dan daftar sampai hadiah diserahkan.
+030| Anda sudah tahu apa yang tampil di ponsel pembeli.
+031| Mari buat tiket paduan suara. Pertama, desain.
+032| Kode QR jalan bila templat satu tiket diulang di lembar.
+033| Itu desain situs, atau satu tiket buatan Canva.
+034| Kalau PDF sudah berisi selembar penuh, opsi tak muncul.
+035| Ekspor satu tiket saja, biarkan generator mengisi lembar.
+036| Soal ukuran, pikirkan kodenya: perlu ruang lega.
+037| 5 tiket per lembar lega. 10 jadi sempit.
+038| Ketik judul, Undian Paduan Suara, hadiah, dan tanggal.
+039| Lalu klik {t:web_galeria_usar}.
+040| Di langkah nomor, isi 1 sampai 400.
+041| Sedikit di bawah ada kotak yang kita cari.
+042| Namanya {t:web_qr}.
+043| Tak perlu membuat kode di situs lain. Sudah diurus.
+044| Centang, dan di pratinjau tiap tiket muncul kode.
+045| Terlihat sama, tapi beda: tiap kode memuat nomornya.
+046| Di {t:web_qr_posicao}, {t:web_precario_auto} mencari ruang kosong.
+047| Atau pilih salah satu dari empat sudut tiket.
+048| Lihat kalau kode raksasa ditaruh di sudut bernomor.
+049| Situs memperingatkan menutupi nomor. Kembali ke otomatis.
+050| Di {t:web_qr_tamanho}, atur seberapa besar.
+051| Kalau pasang logo juga, cek keduanya muat tanpa bersentuhan.
+052| Terlalu kecil, kamera lama sulit membacanya.
+053| Terlalu besar, ruang hadiah dan tanggal terambil.
+054| Kalau ragu, perbesar sedikit. Nanti diuji di kertas.
+055| Satu kolom perlu dijelaskan: {t:web_qr_id}.
+056| Delapan huruf dan angka buatan situs untuk undian Anda.
+057| Gunanya? Bayangkan dua undian Natal di satu daerah.
+058| Satu milik paduan suara, satu pramuka, sama-sama punya 25.
+059| Namanya sama, nomornya mirip. Kode pengenalnya beda.
+060| Tapi ini berguna hanya jika orang tahu kode Anda.
+061| Tulis di poster dan halaman paduan suara, terlihat pembeli.
+062| Pemindai membandingkan keduanya: undiannya sama atau tidak.
+063| Simpan baik-baik, mungkin masih diperlukan.
+064| Kalau bundel basah, buat ulang nomor itu saja di situs.
+065| Agar kodenya sama, pakai nama dan kode pengenal yang sama.
+066| Tombol {t:web_qr_id_novo} membuat baru. Hanya untuk undian lain.
+067| Tinggal langkah terakhir, yang tampak paling sepele.
+068| Sampai di nama berkas, berhenti sebentar.
+069| Nama ini muncul di halaman kode sebagai nama undian.
+070| Pakai nama yang dikenali pembeli, bukan “tes 2”.
+071| Aksen hilang di kode, nama dipotong di 20 karakter.
+072| Dengan QR, batasnya 10.000 nomor per permintaan.
+073| Lebih dari itu, buat dua: 1–10.000, lalu sisanya.
+074| Keduanya dengan nama dan kode pengenal yang sama.
+075| 400 kita jauh di bawahnya. Klik {t:gerar}.
+076| Unduh berkas dan buka yang pertama.
+077| Sebelum keluar, klik {t:web_guardados_guardar}.
+078| Semua opsi tersimpan, termasuk QR dan kode pengenal.
+079| Hanya di browser ini, jadi catat kode pengenalnya juga.
+080| Terbaca di layar belum tentu di kertas. Selalu uji.
+081| Cetak lembar pertama ukuran sebenarnya di printer Anda.
+082| Pindai dengan dua ponsel, salah satunya model lama.
+083| Coba juga malam hari, dengan lampu seperti acara.
+084| Cek nomor di halaman sama dengan yang tercetak.
+085| Kalau gagal, cek tiga hal, urut begini.
+086| Ukuran: perbesar di generator, cetak ulang lembar uji.
+087| Tinta: kode luntur atau pucat tak terbaca.
+088| Potongan: gunting tak boleh memakan kotak.
+089| Simpan tiket uji ini untuk dibandingkan nanti.
+090| Ke percetakan? Bawa lembar ini, minta contoh yang sama.
+091| Kode berguna hanya kalau orang tahu ada.
+092| Banyak orang mengira kotak itu iklan.
+093| Tulis di poster: arahkan kamera ke kode di tiket Anda.
+094| Bisa juga peragakan dengan tiket. Sepuluh detik.
+095| Ajari penjual menjawab singkat gunanya.
+096| Misalnya: kode ini terbit dari situs tempat kami membuat undian.
+097| Juga tampil nomor dan nama undian, untuk dicocokkan.
+098| Katakan juga ini bukan bukti bayar: itu di daftar.
+099| Pekerjaan lain tetap di sobekan dan daftar.
+100| Di sana tercatat siapa membeli nomor apa dan sudah bayar.
+101| Kode yang sama juga berguna di {t:web_cartao_titulo}.
+102| Setelah undian, situs membuat halaman hadiah dan nomor.
+103| Kalau nama undian diisi, kartunya juga memuat QR.
+104| Pakai nama dan kode pengenal yang sama dengan tiket.
+105| Hadirin mengarahkan kamera ke layar dan membaca nomornya.
+106| Momen pas untuk foto, hadiah di sampingnya.
+107| Kita cek ulang sebelum semua lembar dicetak.
+108| QR aktif, tak menutupi nomor, hadiah, atau tanggal.
+109| Nama undian adalah yang dikenal pembeli.
+110| Kode pengenal disimpan dan ditulis di poster.
+111| Nomornya dari awal sampai akhir, tak ada yang kurang.
+112| Lembar uji sudah dipindai dua ponsel.
+113| Izin sudah beres. Tanyakan ke pemerintah setempat.
+114| Di deskripsi ada tautan generator dan panduan nomor.
+115| Ada video undian juga, bisa dicek siapa saja.
+116| Sampai jumpa, selamat berjualan.

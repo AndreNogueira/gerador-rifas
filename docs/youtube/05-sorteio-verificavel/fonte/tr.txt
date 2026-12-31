@@ -1,0 +1,119 @@
+001| Biri kâseden kâğıt çeker, numarayı okur ve ödül başkanın kuzenine gider.
+002| Şanstı. Ama salonda buna kim inanır?
+003| Kâğıtlı bir kâseyle elde yalnızca düzenleyenin sözü var.
+004| Bu videoda herkesin evde tekrarlayabileceği bir çekiliş yapıyoruz.
+005| Önce neden işlediğini göreceğiz. Sonra bir ödül, ardından üç ödül çekeceğiz.
+006| {n:app_nome} sitesinin {t:web_sorteio} sayfası, tarayıcıda, hesapsız.
+007| Bir an bilgisayarları unutun ve bir yemek tarifi düşünün.
+008| Aynı malzeme ve aynı adımlarla hep aynı kek çıkar.
+009| Burada malzeme üç: hangi numaralar, kaç çekileceği ve bir kod.
+010| Adımlar herkese açık. İsteyen okusun diye sitede yazılı.
+011| Bu yüzden üç malzemeye sahip olan aynı kazanana ulaşır.
+012| Ama burada bir tuzak var, iyi anlamak gerek.
+013| Tarif herkese açıksa kodu seçen sonucu da seçebilir.
+014| Kuzenin numarası çıkana kadar kod denemek yeterdi.
+015| Hesap doğru olacağından kimse de fark etmezdi.
+016| O yüzden kodun iki koşulu sağlaması gerekir.
+017| Onu kimse seçemesin, çekilişi düzenleyen bile.
+018| Bilet satışı bitmeden de kimse bilmesin.
+019| Tam bunu yapan herkese açık bir hizmet var: drand.
+020| Birçok kuruluş birlikte düzenli aralıklarla rastgele bir değer yayımlar.
+021| Her değerin bir tur numarası var ve herkes bakabilsin diye yayında kalır.
+022| Ne kulüp, ne okul, ne site orada ne çıkacağını seçer.
+023| Bir ayrıntı: düğmeye basınca tarayıcınız o hizmete bağlanır.
+024| Site bunu yapmadan önce burada uyarır.
+025| Örneğimiz hayali: 800 bilet satacak bir bisiklet kulübü.
+026| Ödüller bir bisiklet, bir kask ve bir termos.
+027| İlk biletten önce kulüp dört şeyi yazıp herkese gösterir.
+028| O kâğıdı okuyan, telefon etmeden çekilişi tekrarlayabilmeli.
+029| Çekiliş ne zaman: pazar, saat beşte, lokalde.
+030| Kod nereden: drand'dan, o saatte tek bir kez istenir.
+031| Hangi numaralar girer: yalnız satılan biletler.
+032| Bir de kimsenin almaya gelmediği ödüle ne olacağı.
+033| Bu listenin en önemli kısmı “tek bir kez”.
+034| Düğme hep en yeni kodu getirir. Yine basarsanız başka kod gelir.
+035| Sonucu beğenene kadar basan seçiyor demektir, her şey baştan başlar.
+036| Satıştan önce bu yöntemi izni veren makama da gösterin.
+037| Belediyeye sorun. Çekiliş için kurallar olabilir.
+038| Pazar geldi. Bilgisayara dokunmadan önce satış biter.
+039| Koçanlar sayılır, hangi numaraların kaldığına bakılır.
+040| Kulüp 1'den 611'e sattı, yırtılan 13 hariç.
+041| Sayfaya çekilişin ilk ve son numarasını yazıyoruz: 1 ve 800.
+042| {t:web_saltar} alanına girmeyenleri yazıyoruz: 13, virgül, 612 tire 800.
+043| Aralık tireyle yazılır. Tek tek yazmaya gerek yok.
+044| Karışık sattıysanız bu liste için ne kadar gerekiyorsa o kadar zaman ayırın.
+045| İki kişi koçanlardan kontrol etsin, biri okusun, öbürü işaretlesin.
+046| Listeyi yüksek sesle okuyup düzeltecek bir şey var mı diye sorun.
+047| Ya şimdi ya hiç: listeyi sonra değiştirmek sonucu değiştirir.
+048| Çok boşluk olunca iyi bir yol daha var:
+049| {t:web_sorteio_lista}.
+050| Bilet listesini açıp numara sütununu ve girecek satırları seçersiniz.
+051| Örneğin yalnız ödeme sütunu dolu olanları.
+052| Liste cihazınızda okunur: adlar ve iletişim bilgileri gönderilmez.
+053| Sayfa kaç numaranın gireceğini söyler ve listenin bir mührünü gösterir.
+054| Bu mührü de duyurun: listeyle oynanırsa değişir.
+055| En basit durumla başlayalım: tek ödül.
+056| {t:web_sorteio_quantos} alanında 1 kalır. Saat beş.
+057| Bir kez {t:web_sorteio_drand} düğmesine basıyoruz.
+058| Alan drand sözcüğü, tur numarası ve uzun bir değerle doldu.
+059| Canlı yapıyorsanız kodu herkese gösterip fotoğrafını çekin.
+060| Ancak ondan sonra {t:web_sorteio_sortear} düğmesine basıyoruz.
+061| İşte kazanan. Bu numara artık salondaki kimseye bağlı değil.
+062| Aynı verilerle tekrarlarsak yine aynısı çıkar. Bakalım.
+063| Ödül birden fazlaysa? İki yol var.
+064| En hızlısı tek kodla bir seferde üç numara istemek.
+065| Sırayla çıkar: ilki birinci ödüle, böyle gider.
+066| Öbür yol daha gösterişli: her ödüle bir kod.
+067| {t:web_sorteio_premios} seçeneğini açıyoruz.
+068| Üç olana kadar {t:web_sorteio_premio_mais} düğmesine basıyoruz.
+069| İlk kodu istiyor, bir dakika bekleyip ikincisini istiyoruz.
+070| drand'ın yeni değer yayımlaması, salonun alkışlaması bu kadar sürer.
+071| Bu saatleri de önceden duyurmayı unutmayın.
+072| Üç kod yerindeyken çekiyoruz.
+073| Ödül kazanan bir numara başka ödüle tekrar çıkmaz.
+074| Projeksiyon varsa çekilişin adını yazıp şu düğmeye basın:
+075| {t:web_palco_abrir}.
+076| Ekran kısa bir geri sayım yapıp kazananı, ödül ödül gösterir.
+077| {t:web_sorteio_ler_voz} düğmesi gürültülü salonda işe yarar.
+078| {t:web_palco_seguinte} de sıradaki ödüle geçer.
+079| Kazananlar belli. Sırada salonda olmayanları inandırmak.
+080| Sıra hiçbir kâğıt kâsesinin yapamadığında.
+081| {t:web_copiar_ligacao} düğmesine basıp bağlantıyı başka telefona yolluyoruz.
+082| Bağlantıda numaralar, atlananlar ve kodlar var.
+083| Bu telefon hesabı kendisi yaptı ve aynı kazananlara ulaştı.
+084| Kodda tek bir harf değiştirin. Sonuç tamamen değişir.
+085| Bağlantıya güvenmeyen her şeyi elle yazıp düğmeye basabilir.
+086| Siteye güvenmeyen de rehberdeki yöntemi başka programda izleyebilir.
+087| Rehberde bu anlatım isteyene verilmek üzere basıma hazır.
+088| Sıra bisikleti vermekte. Bunun için {t:web_cartao_titulo} var.
+089| Ödülü yazıp numarayı ve bir tasarım seçiyoruz.
+090| Her şey uyumlu olsun diye biletlerle aynı tasarımı seçebilirsiniz.
+091| Yansıtmak ya da basıp fotoğraf çekmek için bir sayfa çıkar.
+092| Alkışlamadan önce bileti isteyip koçanla karşılaştırın.
+093| Sonra {t:web_sorteio_partilhar} numaraları ve bağlantıyı gruba yollar.
+094| Hep sorulan sorular var. Yanıtı hazır olsun.
+095| İlki: saat beşte internet giderse?
+096| drand yanıt vermezse sayfa uyarır ve tekrar denemenize izin verir.
+097| O zaman ne yapacağınızı önceden seçin: örneğin yarım saat bekleyin.
+098| Yapılmayacak şey: herkesin önünde alelacele kod uydurmak.
+099| İkincisi: A ve B gibi aynı numaralı seriler varsa?
+100| Sayfa numara çeker, harf değil. 42 iki kişide olabilir.
+101| En basiti: her seriye bir ödül verip sırayla çekmek.
+102| Henüz basmadıysanız serisiz, tek sıra numara kullanın.
+103| Üçüncüsü: kazanan salonda değilse?
+104| Adı ve iletişimi olan satış listesi bunun için.
+105| Kimse çıkmazsa afişe yazdığınız kurala uyun.
+106| Sırf geceyi bitirmek işinize geliyor diye yeniden çekmeyin.
+107| Son olarak bu sayfanın ne olmadığını bilmek gerek.
+108| İznin yerini tutmaz, çekilişe yasal geçerlilik de vermez.
+109| Bazı yerlerde başka yöntem ya da hazır bir kurul istenebilir.
+110| Hangi bileti sattığınızı da bilmez. O liste sizin, doğru olmalı.
+111| Yaptığı şu: seçimi düzenleyenin elinden alır.
+112| Özetle: saati duyurun, listeyi kapatın, kodu tek bir kez isteyin.
+113| Herkes hesabı yeniden yapsın diye bağlantıyı paylaşın.
+114| O günden önce prova yapın. Kod olarak bir sözcük yazıp çekin.
+115| Yardım edecek kişilerle, o bilgisayarda ve o salonda yapın.
+116| İnternet çekiyor mu, arka sıra numaraları okuyor mu, bakın.
+117| Sonra yazdıklarınızı silin, prova çekilişle karışmasın.
+118| Rehberin tamamı açıklamada. Bugün bir deneme çekilişi yapın.
+119| Böylece asıl günde yalnızca alkışları düşünürsünüz.

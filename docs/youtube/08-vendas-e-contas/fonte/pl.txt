@@ -1,0 +1,118 @@
+001| Jedenasta w nocy, a skarbnik liczy pieniądze po raz trzeci.
+002| W kasie miało być 801 euro. Jest 789.
+003| Brakuje dwunastu euro, a na sali jest dwunastu sprzedawców.
+004| Kto się pomylił? Ustalimy to w niecałą minutę.
+005| Ale to możliwe tylko dzięki pracy przed pierwszą sprzedażą.
+006| Zobaczysz: listy, podział losów i rozliczenie.
+007| Zmyślony przypadek: klub łyżwiarski chce łyżwy do wypożyczania.
+008| 600 losów po 1,50 euro i dwunastu sprzedawców.
+009| Zacznij od podziału: 600 losów na dwanaście osób, po 50.
+010| Nie rozdawaj losów na chybił trafił. Zawsze kolejne numery.
+011| Wtedy jedna linijka mówi, co kto wziął.
+012| Ten podział robi za ciebie {n:app_nome}, jednym polem.
+013| W polu {t:max_ficheiro} wpisujemy 50.
+014| Podsumowanie mówi teraz 12 PDF. Plik na osobę.
+015| Pierwszy od 1 do 50, drugi od 51 do 100, aż do 600.
+016| Generujemy, drukujemy i robimy dwanaście bloczków.
+017| Teraz najważniejsza kartka, a generator ją zrobi.
+018| W polu {t:web_entrega_por_bloco} wpisz 50 i kliknij:
+019| {t:web_folha_entrega}.
+020| Linia na bloczek, z pierwszym i ostatnim numerem.
+021| Miejsce na sprzedawcę, datę, sprzedane, zwrócone i podpis.
+022| Kto bierze bloczek, podpisuje, a zwroty się zapisuje.
+023| Dużo jak na loterię? O jedenastej podziękujesz.
+024| Ktoś sprzedał wszystko i chce więcej? Nie z bloczka sąsiada.
+025| Niech ktoś, kto przestał, odda swój, i podpiszcie zamianę.
+026| Wtedy każdy numer ma zawsze jednego odpowiedzialnego.
+027| Sprzedawca potrzebuje własnej listy. Robi ją ten przycisk:
+028| {t:web_folha_controlo}.
+029| Linia na los, z miejscem na nazwisko, kontakt i płatność.
+030| Pełna lista ma wszystkie 600 numerów po kolei.
+031| Dla jednego bloczka zmień numery przed kliknięciem.
+032| Od 1 do 50 to dwie strony: po 36 linii.
+033| Potem 51 do 100, aż do ostatniego. Dwanaście razy.
+034| Na koniec ustaw znów od 1 do 600, by się nie pomylić.
+035| Przypnij listę do bloczka. Zawsze idą razem.
+036| Niech piszą tylko potrzebne: nazwisko i kontakt, nic więcej.
+037| Sprzedajecie na stoisku z komputerem? Jest inny sposób.
+038| Przycisk {c:web_exportar_csv} daje listę do Excela lub Calc.
+039| Linia na los, puste kolumny: nazwisko, kontakt i płatność.
+040| Linia na sprzedaż i x w kolumnie płatności.
+041| Plus to filtr: dwa kliknięcia i widać, kto nie zapłacił.
+042| Wybierz jeden sposób. Dwie listy zawsze się rozjadą.
+043| Jedna osoba pisze, inni ją pytają.
+044| Przed wyjściem policz drobne na resztę i zapisz kwotę.
+045| To nie pieniądze z loterii. Zmieszane nigdy się nie zgodzą.
+046| Przy sprzedaży liczy się kolejność.
+047| Najpierw pieniądze, potem linia, na końcu los.
+048| Kto najpierw odrywa, zapomina o linii.
+049| Odcinek zostaje w bloczku, z tym samym numerem.
+050| Drugi dowód: gdy lista zamoknie, mówią odcinki.
+051| A gdy ktoś mówi „zapłacę jutro”? Zawsze się zdarza.
+052| Zapisz nazwisko, płatność pusta, los zatrzymaj.
+053| Numer zarezerwowany do soboty, potem wraca do sprzedaży.
+054| Los zmienia właściciela tylko razem z pieniędzmi.
+055| Zapamiętaj to zdanie. Przyda się o jedenastej.
+056| Niektórzy gubią los albo zapominają numer.
+057| Dla nich generator pisze wiadomość. Przycisk:
+058| {t:web_msg_comprador_botao}.
+059| Wpisz numer losu, imię i termin losowania.
+060| Poniżej pojawia się gotowy tekst.
+061| Ten przycisk otwiera WhatsApp z tekstem: {t:web_msg_comprador_whatsapp}.
+062| To ty wybierasz osobę i klikasz wyślij.
+063| Generator nie zapisuje imion ani numerów i sam nic nie wysyła.
+064| Wyślij dopiero po zapłacie, bo tekst potwierdza los.
+065| Nie zostawiaj rozliczeń na koniec. Jeden dzień w tygodniu.
+066| Wtedy każdy oddaje pieniądze i mówi, ile losów sprzedał.
+067| Liczą dwie osoby, po kolei, bez mówienia sumy na głos.
+068| Obie mają tę samą liczbę? Policzone.
+069| Rachunek robi {t:web_calculadora}, niżej na stronie.
+070| To część {t:web_reconciliar_titulo}.
+071| Ktoś sprzedał 20 losów po 1,50 i oddaje 30 euro.
+072| Wpisujemy trzy wartości, a strona mówi: zgadza się.
+073| Za mało lub za dużo? Strona od razu poda kwotę.
+074| Nadwyżka to też błąd: zwykle niezapisana sprzedaż.
+075| Pieniądze do koperty, z datą i kwotą na wierzchu.
+076| Błąd nigdy nie ma więcej niż siedem dni.
+077| Błąd sprzed tygodnia pamiętasz. Sprzed dwóch miesięcy nie.
+078| Dzień przed losowaniem wracają wszystkie bloczki.
+079| Najpierw policz niesprzedane: klub ma 66.
+080| Z 600 zostało 66, więc sprzedano 534.
+081| Zapisz pozostałe numery, kolejne jako zakres.
+082| Dodaj też zniszczone losy, które są unieważnione.
+083| A obiecane? Zapłacone dziś albo nie wchodzą.
+084| Ustal to z góry i powiedz. Potem byłoby nieuczciwie.
+085| Ta lista trafia do pola {t:web_saltar} na stronie losowania.
+086| Pokaż ją wszystkim przed losowaniem i nie zmieniaj.
+087| Masz listę na komputerze? Jest skrót:
+088| {t:web_sorteio_lista}.
+089| Otwórz plik i wybierz wiersze z płatnością.
+090| Biorą udział tylko opłacone, nazwiska zostają u ciebie.
+091| Wracamy do kasy: 534 losy po 1,50 euro.
+092| W kalkulatorze: 534 sprzedane i 789 euro w ręku.
+093| Powinno być 801. Strona mówi, że brakuje 12.
+094| Dwanaście euro to osiem losów.
+095| Nie szukamy już pieniędzy, lecz ośmiu linii na liście.
+096| W ostatnim tygodniu nikt nie liczył bloczek po bloczku.
+097| Robimy to teraz, z arkuszem wydania.
+098| Na bloczek: 50 minus zwrócone, razy 1,50 euro.
+099| Zgadza się z kopertą? Idziemy dalej.
+100| Jedenaście się zgadza. Siódmy, 301 do 350, nie.
+101| Sprzedał 50, więc 75 euro. Oddał 63.
+102| Jego lista: osiem linii z nazwiskiem bez ptaszka.
+103| Osiem losów od tych, co mówili „zapłacę jutro”.
+104| Nikt nie wziął pieniędzy. Ktoś był miły
+105| i wydał losy przed zapłatą.
+106| Osiem telefonów i kasa się zgadza przed losowaniem.
+107| Bez list podejrzanych byłoby dwanaście osób.
+108| Z listami to tylko rozmowa między znajomymi.
+109| Po nagrodach zrób kartkę z czterema liczbami.
+110| Sprzedane losy, wpływy, koszty i ile zostało.
+111| Tę kartkę pokaż wszystkim, pomoże za rok.
+112| Na listach są dane ludzi. Gdy niepotrzebne, zniszcz.
+113| Stowarzyszenie musi trzymać papiery? Zapytaj, jak długo.
+114| W skrócie: bloczek i lista na osobę, kolejne numery.
+115| Najpierw pieniądze, potem linia, na końcu los.
+116| Rozliczenie co tydzień i lista reszty przed losowaniem.
+117| Linki do generatora i kalkulatora są w opisie.
+118| Udanej sprzedaży i niech kasa zgodzi się od razu.

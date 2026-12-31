@@ -1,0 +1,118 @@
+001| Klockan är elva på kvällen, och kassören räknar pengarna för tredje gången.
+002| Det borde finnas 801 euro. Det finns 789.
+003| Tolv euro fattas, och i rummet sitter tolv som sålt lotter.
+004| Vem gjorde fel? Vi tar reda på det på under en minut.
+005| Men det går bara för att jobbet gjordes före första försäljningen.
+006| Du får se: göra listor, dela ut lotter och avsluta räkenskaperna.
+007| Påhittat: en skridskoklubb vill köpa skridskor för utlåning.
+008| 600 lotter à 1,50 euro och tolv säljare.
+009| Börja med delningen: 600 lotter på tolv personer, 50 var.
+010| Dela inte ut lotter på måfå. Alltid nummer i följd.
+011| Då räcker en rad för vad var och en fick.
+012| Appen {n:app_nome} gör uppdelningen åt dig, med ett enda fält.
+013| I {t:max_ficheiro} skriver vi 50.
+014| Nu säger sammanfattningen 12 PDF:er. En fil per person.
+015| Den första har 1 till 50, den andra 51 till 100, upp till 600.
+016| Skapa, skriv ut och gör tolv häften.
+017| Nu det viktigaste bladet, och generatorn gör det.
+018| Skriv 50 i {t:web_entrega_por_bloco} och klicka på knappen:
+019| {t:web_folha_entrega}.
+020| En rad per häfte, med första och sista numret.
+021| Plats för säljare, datum, sålda, återlämnade och signatur.
+022| Säljaren signerar vid uttag, och återlämnat noteras.
+023| Mycket för ett lotteri? Klockan elva är du tacksam.
+024| Sålt slut och vill ha fler? Ta inte ur grannens häfte.
+025| Be någon som slutat lämna tillbaka, och signera bytet.
+026| Då har varje nummer alltid en ansvarig.
+027| Säljaren behöver en egen lista. Den görs med den här knappen:
+028| {t:web_folha_controlo}.
+029| En rad per lott, med plats för namn, kontakt och betalning.
+030| Hela listan har alla 600 nummer i rad.
+031| För ett enda häfte, ändra numren innan du klickar.
+032| 1 till 50 blir två sidor: 36 rader på varje.
+033| Sedan 51 till 100, till sista häftet. Tolv gånger.
+034| Ställ tillbaka 1 till 600 på slutet, mot senare misstag.
+035| Fäst listan vid häftet. De hör alltid ihop.
+036| Skriv bara det nödvändiga: namn och kontakt, inget mer.
+037| Säljer ni vid ett stånd med dator finns ett annat sätt.
+038| Knappen {c:web_exportar_csv} ger samma lista för Excel eller Calc.
+039| En rad per lott, med tomma kolumner för namn, kontakt och betalt.
+040| En rad per köp, och ett x i betalningskolumnen.
+041| Fördelen är filtret: två klick visar vem som inte betalt.
+042| Välj ett sätt. Två listor blir alltid olika.
+043| En person skriver, de andra frågar.
+044| Räkna växelpengarna innan ni går och skriv upp summan.
+045| De hör inte till lotteriet. Blandas de stämmer inget.
+046| När man säljer spelar ordningen roll.
+047| Först pengarna, sedan raden, sist lotten.
+048| River man först glömmer man raden.
+049| Talongen sitter kvar i häftet med samma nummer.
+050| Andra beviset: blir listan blöt berättar talongerna.
+051| Och ”jag betalar i morgon”? Händer alltid.
+052| Skriv namnet, lämna betalningen tom och behåll lotten.
+053| Numret reserveras till lördag, sedan säljs det igen.
+054| Lotten byter bara ägare när pengarna gör det.
+055| Kom ihåg meningen. Vi behöver den klockan elva.
+056| Vissa tappar lotten eller glömmer numret.
+057| Generatorn skriver ett meddelande åt dem. Knappen:
+058| {t:web_msg_comprador_botao}.
+059| Skriv lottnummer, namn och när dragningen är.
+060| Texten visas nedanför, klar att skicka.
+061| Knappen öppnar WhatsApp med texten: {t:web_msg_comprador_whatsapp}.
+062| Du väljer personen och trycker på skicka.
+063| Generatorn sparar inte namn eller nummer och skickar inget själv.
+064| Skicka först efter betalning, för texten bekräftar lotten.
+065| Lämna inte räkningen till slutet. Välj en dag i veckan.
+066| Då lämnar alla pengarna och säger hur många lotter de sålt.
+067| Två räknar efter varandra, utan att säga summan högt.
+068| Får båda samma tal är det räknat.
+069| Räkningen görs i {t:web_calculadora}, längre ner på sidan.
+070| Avsnittet heter {t:web_reconciliar_titulo}.
+071| Säg att någon sålt 20 lotter à 1,50 och lämnar 30 euro.
+072| Skriv de tre värdena, och sidan svarar: det stämmer.
+073| Fattas eller finns för mycket säger sidan hur mycket.
+074| Överskott är också fel: oftast en oskriven försäljning.
+075| Pengarna i ett kuvert, med datum och summa utanpå.
+076| Då blir inget fel äldre än sju dagar.
+077| Ett veckogammalt fel minns man. Ett tvåmånaders inte.
+078| Dagen före dragningen kommer alla häften tillbaka.
+079| Räkna de osålda först: klubben har 66.
+080| Av 600 blev 66 över, alltså 534 sålda.
+081| Skriv upp numren som blev över, i följd som intervall.
+082| Lägg till skadade lotter, som makuleras.
+083| Och lovade lotter? Betalt i dag, annars inte med.
+084| Bestäm det före och säg det. Efteråt är orättvist.
+085| Listan går i fältet {t:web_saltar} på dragningssidan.
+086| Visa den för alla före dragningen och ändra inget sedan.
+087| Har ni listan i datorn finns en genväg:
+088| {t:web_sorteio_lista}.
+089| Öppna filen och välj raderna med ifylld betalning.
+090| Bara betalda lotter är med, namnen stannar hos dig.
+091| Tillbaka till kassan: 534 lotter à 1,50 euro.
+092| I kalkylatorn skriver vi 534 sålda och 789 euro i handen.
+093| Det skulle vara 801. Sidan säger att 12 fattas.
+094| Tolv euro är åtta lotter.
+095| Vi letar inte pengar, utan åtta rader i en lista.
+096| Sista veckan räknade ingen häfte för häfte.
+097| Det gör vi nu, med utlämningsbladet.
+098| Per häfte: 50 minus återlämnade, gånger 1,50 euro.
+099| Stämmer det med kuvertet går vi vidare.
+100| Elva häften stämmer. Det sjunde, 301 till 350, inte.
+101| Alla 50 sålda, så 75 euro. Inlämnat: 63.
+102| Listan: åtta rader med namn utan bock.
+103| Åtta lotter åt folk som sa ”jag betalar i morgon”.
+104| Ingen tog pengar. Någon var snäll
+105| och lämnade ut lotterna före betalningen.
+106| Åtta samtal, och kassan stämmer före dragningen.
+107| Utan listor hade tolv personer misstänkts.
+108| Med listor blir det bara ett samtal mellan vänner.
+109| Efter prisutdelningen, gör ett slutblad med fyra tal.
+110| Sålda lotter, inkomna pengar, kostnader och överskott.
+111| Visa bladet för alla, det hjälper nästa år.
+112| Listorna har namn och kontakter. Förstör dem sedan.
+113| Måste föreningen spara papper? Fråga hur länge.
+114| Kort: häfte och lista per person, nummer i följd.
+115| Först pengarna, sedan raden, sist lotten.
+116| Räkna varje vecka, och restlistan före dragningen.
+117| Länkarna till generator och kalkylator finns i beskrivningen.
+118| Lycka till, och må kassan stämma direkt.

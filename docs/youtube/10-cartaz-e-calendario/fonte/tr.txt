@@ -1,0 +1,109 @@
+001| Saat kaçta? Nerede? Cumartesi de var mı?
+002| Şenlik düzenleyen bunları günde onlarca kez yanıtlar.
+003| İki yaprak kâğıt sizin yerinize yanıtlar: afiş ve takvim.
+004| Afiş insanları çağırır. Takvim her saatte ne olduğunu söyler.
+005| İkisini de {n:app_nome} ile, tarayıcıda, hesapsız yapacağız.
+006| Örneğimiz hayali: bir kütüphanenin üç günlük kitap fuarı.
+007| Bilgisayardan önce olacak her şeyin listesini yapın.
+008| Her biri için dört yanıt: ne, hangi gün, saat kaçta ve nerede.
+009| Her gruba kurulum ve toplama için ne kadar gerektiğini sorun.
+010| Hep unutulan bu süredir ve bütün öğleden sonrayı geciktirir.
+011| Bir yanıt eksikse bilene hemen telefon edin.
+012| Bir satırı kurşun kalemle değiştirmek otuz afişi değiştirmekten kolaydır.
+013| Fuarımızın iki yeri var: salon ve bahçe.
+014| Masal saati, atölye, konser ve çekiliş var.
+015| Takvimle başlıyoruz, çünkü programın yürüyüp yürümediğini o gösterir.
+016| Sonra içinden en iyilerini afişe alırız.
+017| Sayfanın adı {t:web_calendario_titulo}.
+018| İlk seçim: tipik bir hafta mı, tarihli günler mi.
+019| Tipik hafta, kulüp antrenmanları gibi tekrar edenler için.
+020| Fuar bir kez oluyor, o yüzden tarihli günleri seçiyoruz.
+021| Program değişebilirse de başlayın: burada her şey düzeltilir.
+022| Üç tarihi ayarlıyoruz: cuma, cumartesi ve pazar.
+023| Daha fazlası gerekirse {t:web_calendario_mais_dia} düğmesi var.
+024| Günler haftanın günüyle çıkar, kimse yanlış okumasın.
+025| Her günün bir adı olabilir. Cuma okul günü.
+026| Bir gün tatilse bu kutu etkinlik olmadığını gösterir.
+027| Şimdi etkinlikler. İlki masal saati, 10-11 arası, bahçede.
+028| Üç gün de var, o yüzden aşağıda üçünü de işaretliyoruz.
+029| Bitiş isteğe bağlı ama ailelerin çocukları ne zaman alacağını söyler.
+030| Bir kez yazılır, üç kez çıkar. Bu sayfanın büyük avantajı.
+031| Sağda yaprak siz yazdıkça oluşur.
+032| {t:web_calendario_mais_atividade} ile cumartesi atölyesini ekliyoruz.
+033| Saati bilmiyorsanız yalnızca sabah ya da öğleden sonra deyin.
+034| Biz biliyoruz: 15.00-17.00, salonda.
+035| Konser kaldı, yine cumartesi, 16.30'da, salonda.
+036| İşte bir uyarı: atölye ve konser aynı yerde çakışıyor.
+037| Salonda hem makaslı atölye hem ses kuran bir grup olacaktı.
+038| Kâğıtta bunu kimse fark etmemişti.
+039| Konseri 17.30'a alıyoruz, uyarı kayboluyor.
+040| Arada yarım saat kalıyor: masalar toplanır, çalgılar akort edilir.
+041| Uyarı yalnız yer ikisinde de aynı yazılırsa çıkar.
+042| O yüzden her yerin adını şimdiden belirleyin, sonra değiştirmeyin.
+043| Son olarak pazar 18.00'de çekiliş.
+044| {t:web_calendario_destaque} seçeneğini açıyoruz: bu anı kimse kaçırmak istemez.
+045| Bir tasarım seçip başlığı yazıyoruz: Kitap Fuarı.
+046| {t:web_calendario_disposicao} bölümünde programı dizmenin iki yolu var.
+047| Liste günleri art arda gösterir. Menü gibi okunur.
+048| Tablo günleri yan yana, saatleri yukarıdan aşağıya dizer.
+049| Etkinlik azsa liste daha net. Çoksa tablo yardımcı olur.
+050| Fuarımızda az var, listede kalıyoruz.
+051| Kâğıt kaldı, o da yaprağın nereye konacağına bağlı.
+052| A3 girişe asılır. A5 her ziyaretçinin eline sığar.
+053| Yaprak çok dolarsa bitiş saatini ya da yeri gizleyin.
+054| Kaydetmeden programı birine yüksek sesle okuyun.
+055| Gözün artık görmediği hatayı kulak yakalar.
+056| Hazır. {t:web_precario_pdf} düğmesine basıp dosyayı saklıyoruz.
+057| Şenliği değil sabit programı olanlar için bir parantez.
+058| Bir kulüp, bir kurs, bir gündüz merkezi ya da müzik okulu.
+059| {c:web_calendario_semana_tipo} seçin, tarih yerine haftanın günleri gelir.
+060| Küçüklerin antrenmanı pazartesi, çarşamba, cuma, 18.30'da.
+061| Büyüklerinki salı ve perşembe, bir saat sonra.
+062| İki etkinlik yazdınız, hafta hazır.
+063| Burada tablo listeyi geçer: boş saatler hemen görülür.
+064| Eylülde basılır, yaza kadar duvarda kalır.
+065| Kitap fuarına dönelim.
+066| Şimdi afiş, burada kural başka: az söyle.
+067| Bütün programı kopyalamak istersiniz. Yapmayın.
+068| Geçen üç saniye bakar. Neyi, ne zaman, nerede olduğunu anlamalı.
+069| İlk dört alan bunlar: başlık, alt başlık, tarih ve saat, yer.
+070| Bir şey yazmazsanız örnek çıkar. Yanlışlıkla onu basmayın.
+071| Kitap Fuarı. Vadi Kütüphanesi. Cumadan pazara, 10.00-19.00.
+072| {c:web_cartaz_programa} alanına yalnız en çok çeken üç şeyi koyuyoruz.
+073| Masal saati, konser ve çekiliş, her biri kendi saatiyle.
+074| Kalanı girişteki takvimde. Afiş her şeyi söylemek zorunda değil.
+075| Boş satıra en çok sorulanı yazıyoruz: giriş serbest.
+076| Aynı şenlik olduğu anlaşılsın diye takvimle aynı tasarımı seçin.
+077| İki yaprak aynı kapıda yan yana duracak.
+078| Üç rengi değiştirip düzenleyenin logosunu ekleyebilirsiniz.
+079| Bütün arka planı kaplayan kendi fotoğrafınızı da koyabilirsiniz.
+080| Fotoğraf yalnız dosyaya girer. Site onu tutmaz.
+081| Az ayrıntılı olanı seçin, kullanma izniniz varsa.
+082| Bizimkinde tasarım yeter. Fotoğrafı kaldırıyoruz.
+083| Küçük ve çok yararlı bir şey eksik: {t:web_cartaz_link}.
+084| Kütüphanenin sayfa adresini yapıştırıyoruz, afişe QR kodu geliyor.
+085| {t:web_cartaz_link_legenda} alanına içeriği yazıyoruz: tam program.
+086| Daha fazlasını isteyen adres ezberlemek zorunda kalmaz.
+087| Açıklamasız bir kodu neredeyse kimse açmaz.
+088| Afiş A4, A3 ya da A2 çıkar, yazı kâğıtla büyür.
+089| PDF'i baskı için, resmi telefon için saklayın.
+090| A4 evde basılır. A3 ve A2 fotokopicide.
+091| Sokağa asılacaksa kalın kâğıt ya da şeffaf dosya kullanın.
+092| Birini A4 basıp kapıya asın. Karşı kaldırımdan okunuyor mu?
+093| Telefonu koda tutup doğru sayfanın açıldığını kontrol edin.
+094| Bu denemeyi kâğıtta yapın. Ekranda her şey okunur görünür.
+095| Düzenlemeye yardım etmemiş birine fuarın ne zaman olduğunu sorun.
+096| Sosyal ağlar ve gruplar için {t:web_precario_imagem} düğmesine basın.
+097| Resmi bir hafta önce ve bir de önceki gün gönderin.
+098| İyi yerlere asılan on beş afiş rastgele elliden iyidir.
+099| İnsanların durduğu yerleri seçin: fırın, okul, durak.
+100| Sokağa asmadan o yer için izin gerekip gerekmediğini sorun.
+101| Artık telefon çaldığında yanıt zaten kapıda.
+102| Bu kadar: çağıran bir afiş, yol gösteren bir takvim.
+103| Yalnız afişi gösterecek olsanız da önce takvimi yapın.
+104| Konserin atölyeyle çakıştığını o gösterdi.
+105| Bir saat değişirse iki yaprağı düzeltip astıklarınızı yenileyin.
+106| Şenlik bitince afişleri toplayın. Doğa teşekkür eder.
+107| İki sayfanın bağlantıları açıklamada.
+108| Şenlikte yemek varsa fiyat listesi ve kupon videosuna bakın.
+109| İyi şenlikler.

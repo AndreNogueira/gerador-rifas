@@ -1,0 +1,119 @@
+001| Någon drar en lapp ur skålen, och vinsten går till ordförandens kusin.
+002| Det var tur. Men vem i salen tror det?
+003| Med en skål lappar har man bara arrangörens ord.
+004| I den här videon gör vi en dragning som vem som helst kan göra om.
+005| Först varför det funkar. Sedan drar vi en vinst, och därefter tre.
+006| Vi använder sidan {t:web_sorteio} i appen {n:app_nome}, utan konto.
+007| Glöm datorer en stund och tänk på ett recept.
+008| Samma ingredienser och steg ger alltid samma kaka.
+009| Här är de tre: vilka nummer, hur många som dras och en kod.
+010| Stegen är offentliga och står på sidan för den som vill läsa.
+011| Den som har de tre ingredienserna får samma vinnare.
+012| Men det finns en fälla som är bra att förstå.
+013| Är receptet offentligt kan den som väljer koden välja resultatet.
+014| Man behöver bara testa koder tills kusinens nummer kommer.
+015| Och ingen märker det, för räkningen stämmer.
+016| Koden måste alltså uppfylla två villkor.
+017| Ingen får kunna välja den, inte ens arrangören.
+018| Och ingen får känna till den före försäljningens slut.
+019| Det finns en offentlig tjänst som gör just det: drand.
+020| Flera organisationer ger tillsammans ut slumpvärden med jämna mellanrum.
+021| Varje värde har ett rundnummer och går att slå upp för alla.
+022| Ingen klubb, skola eller sajt väljer vad som kommer ut.
+023| En detalj: när du klickar ansluter webbläsaren till den tjänsten.
+024| Sidan säger det här, innan det sker.
+025| Vårt exempel är påhittat: en cykelklubb med 800 lotter.
+026| Vinsterna: en cykel, en hjälm och en termos.
+027| Före första lotten skriver klubben ner fyra saker och visar alla.
+028| Den som läser bladet ska kunna göra om dragningen utan att ringa.
+029| När: söndag klockan fem, i klubblokalen.
+030| Var koden kommer ifrån: drand, hämtad en enda gång, då.
+031| Vilka nummer: bara sålda lotter.
+032| Och vad som händer med en vinst ingen hämtar.
+033| ”En enda gång” är viktigast på listan.
+034| Knappen hämtar alltid senaste koden. Senare klick ger en annan.
+035| Klicka tills det passar är att välja. Då är vi tillbaka i början.
+036| Visa metoden även för den som ger tillståndet, före försäljningen.
+037| Fråga kommunen: det kan finnas regler för dragningen.
+038| Söndag. Innan någon rör datorn stänger försäljningen.
+039| Talongerna räknas: vilka nummer faller bort?
+040| Klubben sålde 1 till 611, utom 13, som gick sönder.
+041| På sidan skriver vi första och sista numret: 1 och 800.
+042| I {t:web_saltar} skriver vi: 13, komma, 612 streck 800.
+043| Ett intervall skrivs med streck, inte ett i taget.
+044| Har ni sålt med luckor, ta god tid på er med listan.
+045| Låt två kontrollera mot talongerna: en läser, en bockar.
+046| Läs listan högt och fråga om någon vill rätta något.
+047| Nu eller aldrig: ändringar senare ändrar resultatet.
+048| Det finns ett annat sätt, bra vid många luckor:
+049| {t:web_sorteio_lista}.
+050| Du öppnar lottlistan, väljer nummerkolumnen och raderna.
+051| Till exempel bara de med ifylld betalningskolumn.
+052| Listan läses på din enhet: namnen skickas ingenstans.
+053| Sidan säger hur många nummer som är med och visar en sorts sigill.
+054| Meddela även sigillet: ändras listan ändras det.
+055| Vi börjar enklast: en enda vinst.
+056| I {t:web_sorteio_quantos} står 1. Klockan är fem.
+057| Vi klickar en gång på {t:web_sorteio_drand}.
+058| Nu står drand, rundnumret och ett långt värde i fältet.
+059| Är ni på plats? Visa koden för alla och ta ett foto.
+060| Först då klickar vi på {t:web_sorteio_sortear}.
+061| Här är vinnaren. Numret beror inte längre på någon i salen.
+062| Med samma uppgifter blir det samma igen. Vi testar.
+063| Och om det finns flera vinster? Två vägar finns.
+064| Snabbast: tre nummer på en gång, med en kod.
+065| De kommer i ordning: första till första vinsten, och så vidare.
+066| Mer show: en kod per vinst.
+067| Vi slår på valet {t:web_sorteio_premios}.
+068| Med {t:web_sorteio_premio_mais} tills vi har tre.
+069| Första koden, vänta en minut, sedan den andra.
+070| Då hinner drand ge ett nytt värde och salen applådera.
+071| Meddela även de tiderna i förväg.
+072| Med de tre koderna på plats drar vi.
+073| Ett nummer som redan vunnit kommer inte igen.
+074| Finns en projektor, skriv titeln och klicka på den här knappen:
+075| {t:web_palco_abrir}.
+076| Skärmen räknar ner och visar varje vinstnummer, en vinst i taget.
+077| Knappen {t:web_sorteio_ler_voz} hjälper i en bullrig lokal.
+078| Och {t:web_palco_seguinte} går vidare till nästa.
+079| Vi har vinnare. Nu ska de som inte var där övertygas.
+080| Nu kommer det ingen lappskål klarar.
+081| Vi klickar på {t:web_copiar_ligacao} och skickar till en annan mobil.
+082| Länken har numren, listan över överhoppade och koderna.
+083| Mobilen räknade om själv och fick samma vinnare.
+084| Ändra ett enda tecken i koden så blir resultatet helt annat.
+085| Litar man inte på länken kan man skriva in allt och klicka själv.
+086| Litar man inte på sajten finns metoden att följa i ett annat program.
+087| Guiden har förklaringen klar att skriva ut.
+088| Nu cykeln. Till det finns {t:web_cartao_titulo}.
+089| Vi skriver vinsten, väljer nummer och design.
+090| Välj samma design som lotterna, så hänger allt ihop.
+091| Det blir en sida att projicera eller skriva ut för fotot.
+092| Före applåden, jämför lotten med talongen.
+093| Sedan skickar {t:web_sorteio_partilhar} numren och länken till gruppen.
+094| Vissa frågor kommer alltid. Ha svaren redo.
+095| Först: tänk om internet ligger nere klockan fem?
+096| Svarar drand inte säger sidan till, och du kan försöka igen.
+097| Kom överens i förväg om vad ni gör, till exempel vänta en halvtimme.
+098| Hitta aldrig på en kod på stående fot inför alla.
+099| För det andra: serier A och B med samma nummer?
+100| Sidan drar nummer, inte bokstäver. 42 kan vara två personers.
+101| Enklast: en vinst per serie, en dragning i taget.
+102| Inte tryckt än? Numrera löpande, utan serier.
+103| För det tredje: tänk om vinnaren inte är där?
+104| Därför finns försäljningslistan, med namn och kontakt.
+105| Dyker ingen upp, följ regeln på affischen.
+106| Dra inte om bara för att kvällen ska ta slut.
+107| Till sist: vad sidan inte är.
+108| Den ersätter inget tillstånd och ger ingen juridisk giltighet.
+109| Ibland krävs en annan metod eller en jury på plats.
+110| Den vet inte heller vad ni sålt. Den listan måste stämma.
+111| Den tar valet ur arrangörens händer.
+112| Kort: meddela tiden, stäng listan, hämta koden en gång.
+113| Och dela länken, så att alla kan räkna efter.
+114| Öva först: skriv ett ord som kod och dra.
+115| Med era hjälpare, på datorn och i lokalen.
+116| Når internet dit, och ser bakersta raden numren?
+117| Radera sedan allt, så ingen tar övningen för riktig.
+118| Hela guiden finns i beskrivningen. Öva redan i dag.
+119| Då behöver du på den stora dagen bara tänka på applåderna.

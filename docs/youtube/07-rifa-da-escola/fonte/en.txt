@@ -1,0 +1,170 @@
+# Six classes, one planetarium
+> Table shot: six envelopes marked "Class 1" to "Class 6" and a wall calendar.
+Six classes, a trip to the planetarium and 900 euros the school does not have.
+The parents' association has five weeks to raise it with a raffle.
+The tickets are not the hard part. It is having six classes selling at once
+without losing numbers, losing money or putting children in charge of the cash.
+> Home page of the site. Back to the calendar: circle the last week.
+We will follow this raffle week by week, up to the draw in the playground.
+The school is made up, but you can copy it all: the sums, the dates, the lists.
+~ 1.5
+# Week 1: decide in a meeting
+> Sheet of paper with the decisions written by hand, one per line.
+In the first week, nothing gets printed. You decide.
+First decision: who gives permission. Talk to the head of the school early on.
+Second: the permit. Ask your local authority whether you need one.
+The rules change with the country and the type of raffle, and answers take time.
+If the answer is late, the selling waits. Never the other way round.
+Third: who sells. Here, only adults sell: parents, grandparents, anyone willing.
+Fourth: who keeps the money. Two people, and never one alone.
+It is not a lack of trust. It protects whoever takes on the job.
+> Calculator. Type 80 in {t:web_calc_custo_premios}, 40 in {t:web_calc_outros_custos}, 1 as the price, 1200 tickets and 85 as the percentage.
+Fifth: the price. We open the {t:web_calculadora} and try 1 euro.
+A shop donated the bicycle. The other two prizes cost 80 euros.
+Paper and ink add 40. And we enter 1200 tickets, which is 200 per class.
+Many families are helping, so we expect to sell 85 per cent.
+~ 2
+> Point to the profit at 85%.
+That gives exactly 900 euros. Enough for the coach and the entrance tickets.
+If the sums did not work, we would change them here, not halfway through selling.
+And if it goes badly? With 120 tickets sold, the costs are already covered.
+~ 1
+# Week 1: why we do not use series
+> Generator, step 3. Point to {t:web_prefixos}, empty.
+Now, a choice that looks small and decides how the draw will go.
+The generator can make series: a letter for each class, with its own numbers.
+That is great for keeping sales apart. But each class would have a ticket 1.
+> Write on paper: A-0001, B-0001, C-0001. Circle all three.
+And the draw page only draws numbers, it does not draw letters.
+If 1 came out, who would win? Six families would hold the same number.
+> Cross it out and write: 1 to 200, 201 to 400, 401 to 600, 601 to 800, 801 to 1000, 1001 to 1200.
+So we use a single numbering, from 1 to 1200, and split it into ranges.
+Class 1 gets 1 to 200, class 2 gets 201 to 400, and so on.
+Every number exists only once. And the number tells you the class.
+If a lost ticket turns up in the playground, you know who to return it to.
+~ 1.5
+# Week 2: the tickets
+> Open {t:web_galeria} and choose the "Escola" design.
+In week two we make the tickets, with a design from the {n:app_nome}.
+There is one called Escola, Portuguese for school, with the stub in place.
+> Choose 10 in {t:web_galeria_tamanho}. Type the title, organisation, prizes and date.
+We choose 10 per sheet: that is 120 sheets instead of 240.
+The title is Planetarium Raffle, so everyone knows what the money is for.
+We type the school, the three prizes, the date of the draw and the price.
+> Show the sample ticket. Move the mouse over the completed fields.
+A child's name never goes on the ticket, and neither does the seller's.
+These papers travel all over town. The name of the school is enough.
+> Click {t:web_galeria_usar}. In step 3, type 1200 in {t:ate}.
+We use the design and ask for the numbers from 1 to 1200.
+~ 1
+> Type 200 in {t:max_ficheiro}. Point to the summary.
+And now the trick that saves an afternoon: the maximum per file.
+We type 200, which is the number of tickets for one class.
+The summary says 1200 numbers, 6 PDFs and 120 sheets of paper.
+Six classes, six files. Each one has 20 sheets.
+> Type "Planetarium Raffle" in {t:nome_ficheiros}. Click {t:gerar}.
+We name it, check the sheet calmly and click {t:gerar}.
+~ 4
+> Open the ZIP. Show the six files with the ranges in their names.
+Here are the six, and each name tells you the numbers inside.
+You can send one to each class, or print everything in one place.
+> Print window with "Actual size" selected.
+Whoever prints them must use "Actual size", or 100 per cent.
+~ 1.5
+# Week 2: one envelope per class
+> Generator: type 1 and 200 in {t:de} and {t:ate}. Type "Class 1" as the name. Click {t:web_folha_controlo}.
+Each class still needs its list. We make it with the same number fields.
+We enter 1 to 200, name it Class 1 and ask for this sheet:
+{t:web_folha_controlo}.
+> Open the control sheet. Show the columns.
+Out comes a list with only that class's numbers, with room for name and contact.
+> Change to 201 and 400, "Class 2". Repeat. Show six files.
+We change to 201 to 400, class 2, and repeat up to class 6.
+The tickets are already made, so this only changes the list and nothing else.
+~ 1
+> Fill an envelope: tickets, list and a sheet with four lines.
+Each class gets an envelope with its tickets, its list and a sheet of rules.
+There are four rules, and they fit on half a page.
+Write the buyer on the list at the moment of the sale.
+Hand in the money every Friday, in a sealed envelope marked with the amount.
+Return the unsold tickets by the day before the draw.
+And if in doubt, ask. The organiser's contact is at the bottom of the sheet.
+~ 1
+> Close the class 1 envelope and write the date.
+The lists contain people's contact details. Keep them locked away.
+After the draw, once the prizes are handed over, destroy them.
+~ 1.5
+# Weeks 3 and 4: selling
+> Raffle poster on a glass door. Next to it, drawings of the three prizes.
+For the next two weeks, you sell. A poster at the entrance helps a lot.
+The site makes posters too, with the same prizes and the same date.
+Agree with the school where you can sell: at the gate, at events, at meetings.
+> A whiteboard with six lines, one per class, and a bar growing on each.
+On Fridays, the association adds up the envelopes and updates a board.
+The board shows how much is left to raise, not which class sold the most.
+The idea is for everyone to get to the planetarium, not to run a race.
+> One class's list: lines filled in with made-up first names and blank lines.
+After the first week, class 3 is stuck, and class 1 has sold out.
+Do you move tickets from one envelope to the other? No.
+If numbers change class, nobody knows who answers for them.
+It is better for class 1 to help sell class 3's tickets, on the same list.
+By the end of the second week, only the last tickets are left to sell.
+~ 1.5
+# Week 5: close the accounts
+> Six returned envelopes. Sort the unsold tickets into piles.
+The day before the draw, the envelopes come back. Time to close.
+Classes 1 and 4 sold everything. The other four returned some tickets.
+> Write the ranges on paper: 371-400, 561-600, 981-1000, 1141-1200.
+We write down the leftover numbers, as ranges, and count them: 150.
+So 1050 were sold. Let us see whether the money agrees.
+> Calculator, section {t:web_reconciliar_titulo}. Type 1, 1050 and 1050.
+In {t:web_reconciliar_titulo} we enter the price, the sales and the cash.
+It matches: 1050 euros. Minus the 120 of costs, that leaves 930.
+The trip is paid for, with 30 euros to spare.
+> Tape the list of unsold numbers to the door.
+The list of unsold tickets goes on display before the draw.
+That way nobody can say a number was taken out afterwards.
+~ 1.5
+# The draw in the playground
+> Laptop on a table in the empty playground, with the page {t:web_sorteio} open.
+The day is here. In the playground: a laptop, a loudspeaker and a crowd.
+We open the page {t:web_sorteio} and enter 1 to 1200.
+> Type 371-400, 561-600, 981-1000, 1141-1200 in {t:web_saltar}.
+In {t:web_saltar} we put the 150 that nobody bought.
+> Turn on {t:web_sorteio_premios}.
+We will start with the third prize and end with the first, the bicycle.
+We want three moments, one per prize. So we turn on this option:
+{t:web_sorteio_premios}.
+> Wait for the announced time. Click {t:web_sorteio_drand}.
+The school announced three times: four, ten past four and twenty past four.
+At four o'clock sharp, we get the code from drand, a public source.
+Nobody at the school chooses that code, and nobody knew it before.
+> Click {t:web_sorteio_sortear} and then {t:web_sorteio_ler_voz}.
+We draw, and the site reads the number aloud for the whole playground.
+~ 3
+> Click {t:web_sorteio_premio_mais}. Get another code. Draw again.
+At ten past four, we add a prize, with a new code.
+The first number stays as it was, and the second comes out.
+A ticket that has already won cannot come out again.
+~ 2
+At twenty past, the same for the bicycle. The whole playground goes quiet.
+> Leaf through the list of the class that holds the number and put a finger on the line.
+The number tells us the class, and its list tells us who to call.
+In public, say only the number. The name is up to the person who won.
+And say how long the prize can be claimed, as set out in the rules.
+> Click {t:web_copiar_ligacao}. Paste the link into a message to the families.
+Then copy the link to the draw and send it to the families.
+Anyone who could not come can repeat it at home and see the same numbers.
+Add one line with the total raised. Families like to know.
+~ 1.5
+# The calendar on one page
+> Wall calendar with the five weeks filled in. The sentences appear on screen.
+If you are going to run your school's raffle, take a photo of this calendar.
+Week 1: permission, permit, price and who keeps the money.
+Week 2: tickets with a single numbering, and one envelope per class.
+Weeks 3 and 4: sell, and count the money every Friday.
+Week 5: return, check, publish what was left over and draw.
+> End screen: the page of the guide for schools, with room for the suggested videos.
+The guide for schools, with more advice, is in the description.
+Enjoy your raffle, and enjoy the planetarium.
+~ 8

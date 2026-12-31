@@ -1,0 +1,570 @@
+1
+00:00:00,000 --> 00:00:05,167
+Elf uur 's avonds, en de penningmeester
+telt het geld voor de derde keer.
+
+2
+00:00:05,247 --> 00:00:08,437
+Er moest 801 euro in de
+kas zitten. Er zit 789.
+
+3
+00:00:08,517 --> 00:00:13,532
+Er ontbreekt 12 euro, en in de
+zaal zitten twaalf verkopers.
+
+4
+00:00:13,612 --> 00:00:18,703
+Wie vergiste zich? Dat zoeken
+we in minder dan een minuut uit.
+
+5
+00:00:18,783 --> 00:00:24,026
+Maar dat lukt alleen omdat alles
+voor de eerste verkoop klaar was.
+
+6
+00:00:24,106 --> 00:00:29,578
+Je ziet: lijsten maken, loten
+verdelen en de rekening sluiten.
+
+7
+00:00:29,658 --> 00:00:35,433
+Verzonnen: een schaatsclub
+wil leenschaatsen kopen.
+
+8
+00:00:35,513 --> 00:00:41,420
+600 loten van 1,50 euro
+en twaalf verkopers.
+
+9
+00:00:41,500 --> 00:00:47,065
+Eerst verdelen: 600 loten
+over twaalf mensen, 50 elk.
+
+10
+00:00:47,145 --> 00:00:52,091
+Geef niet lukraak loten.
+Altijd opeenvolgende nummers.
+
+11
+00:00:52,171 --> 00:00:57,426
+Zo zegt één regel wat ieder meekreeg.
+
+12
+00:00:57,506 --> 00:01:02,065
+De Loterijgenerator doet die
+verdeling voor je, met één veld.
+
+13
+00:01:02,145 --> 00:01:05,932
+Bij “Maximum aantal nummers
+per bestand” typen we 50.
+
+14
+00:01:06,012 --> 00:01:10,803
+Het overzicht zegt nu 12 PDF's.
+Een bestand per persoon.
+
+15
+00:01:10,883 --> 00:01:16,216
+Het eerste 1 tot 50,
+het tweede 51 tot 100, tot 600.
+
+16
+00:01:16,296 --> 00:01:21,043
+We maken ze, printen en
+maken twaalf boekjes.
+
+17
+00:01:22,543 --> 00:01:27,103
+Nu het belangrijkste blad,
+en de generator maakt het.
+
+18
+00:01:27,183 --> 00:01:31,587
+Typ bij “Loten per boekje”
+50 en klik op deze knop:
+
+19
+00:01:31,667 --> 00:01:33,520
+“Uitgifteblad (PDF)”.
+
+20
+00:01:33,600 --> 00:01:38,005
+Een regel per boekje,
+met eerste en laatste nummer.
+
+21
+00:01:38,085 --> 00:01:43,650
+En plek voor verkoper, datum,
+verkocht, terug en paraaf.
+
+22
+00:01:43,730 --> 00:01:48,521
+Wie een boekje neemt, parafeert,
+en teruggaves worden genoteerd.
+
+23
+00:01:48,601 --> 00:01:53,083
+Veel voor een loterij?
+Om elf uur ben je blij.
+
+24
+00:01:53,163 --> 00:01:58,264
+Iemand uitverkocht en wil meer?
+Neem niet van een ander.
+
+25
+00:01:58,344 --> 00:02:03,135
+Vraag een boekje terug van
+wie stopte en teken de ruil.
+
+26
+00:02:03,215 --> 00:02:09,120
+Zo heeft elk nummer altijd
+één verantwoordelijke.
+
+27
+00:02:09,200 --> 00:02:15,459
+Verkopers hebben een eigen lijst
+nodig. Die maak je met deze knop:
+
+28
+00:02:15,539 --> 00:02:17,656
+“Controleblad (PDF)”.
+
+29
+00:02:17,736 --> 00:02:24,079
+Een regel per lot, met plek
+voor naam, contact en betaling.
+
+30
+00:02:24,159 --> 00:02:28,643
+De volledige lijst heeft
+alle 600 nummers op een rij.
+
+31
+00:02:28,723 --> 00:02:34,897
+Voor één boekje wijzig je
+de nummers voor je klikt.
+
+32
+00:02:34,977 --> 00:02:39,546
+Van 1 tot 50 zijn twee
+pagina's: 36 regels elk.
+
+33
+00:02:39,626 --> 00:02:44,955
+Dan 51 tot 100, tot het
+laatste boekje. Twaalf keer.
+
+34
+00:02:45,035 --> 00:02:51,279
+Zet op het eind weer 1 tot
+600, tegen latere fouten.
+
+35
+00:02:51,359 --> 00:02:56,350
+Klem elke lijst bij zijn
+boekje. Ze blijven samen.
+
+36
+00:02:56,430 --> 00:03:04,020
+Vraag alleen wat nodig is:
+naam en contact, meer niet.
+
+37
+00:03:04,100 --> 00:03:08,741
+Verkoop je aan een stand met
+computer, dan kan het anders.
+
+38
+00:03:08,821 --> 00:03:14,072
+De knop “Lijst exporteren” geeft
+de lijst voor Excel of Calc.
+
+39
+00:03:14,152 --> 00:03:19,631
+Een regel per lot, met lege kolommen
+voor naam, contact en betaling.
+
+40
+00:03:19,711 --> 00:03:24,580
+Vul per verkoop een regel in
+en zet een x bij betaling.
+
+41
+00:03:24,660 --> 00:03:29,682
+Voordeel: filteren. Twee klikken
+en je ziet wie nog moet betalen.
+
+42
+00:03:29,762 --> 00:03:35,317
+Kies één manier.
+Twee lijsten lopen altijd uiteen.
+
+43
+00:03:35,397 --> 00:03:40,320
+Eén persoon schrijft,
+de anderen vragen het.
+
+44
+00:03:40,400 --> 00:03:45,692
+Tel vooraf het wisselgeld
+en schrijf het bedrag op.
+
+45
+00:03:45,772 --> 00:03:51,447
+Dat is niet van de loterij.
+Meng je het, dan klopt niets.
+
+46
+00:03:51,527 --> 00:03:54,824
+Bij het verkopen telt de volgorde.
+
+47
+00:03:54,904 --> 00:04:00,042
+Eerst het geld, dan de regel,
+en pas dan het lot.
+
+48
+00:04:00,122 --> 00:04:04,724
+Wie eerst afscheurt, vergeet de regel.
+
+49
+00:04:04,804 --> 00:04:09,482
+De strook blijft in het boekje,
+met hetzelfde nummer.
+
+50
+00:04:09,562 --> 00:04:14,777
+Tweede bewijs: wordt de lijst
+nat, dan vertellen de stroken.
+
+51
+00:04:14,857 --> 00:04:18,921
+En bij ‘ik betaal morgen’? Gebeurt altijd.
+
+52
+00:04:19,001 --> 00:04:24,369
+Noteer de naam, laat betaling
+leeg en hou het lot bij.
+
+53
+00:04:24,449 --> 00:04:29,895
+Het nummer blijft tot zaterdag
+gereserveerd, daarna terug.
+
+54
+00:04:29,975 --> 00:04:34,116
+Het lot wisselt alleen
+als ook het geld wisselt.
+
+55
+00:04:34,196 --> 00:04:40,220
+Onthoud die zin.
+We hebben hem om elf uur nodig.
+
+56
+00:04:40,300 --> 00:04:45,145
+Sommige kopers verliezen het
+lot of vergeten het nummer.
+
+57
+00:04:45,225 --> 00:04:49,548
+Voor hen schrijft de generator
+een bericht. De knop:
+
+58
+00:04:49,628 --> 00:04:52,459
+“Bericht voor de koper (WhatsApp)”.
+
+59
+00:04:52,539 --> 00:04:56,713
+Typ lotnummer, naam en
+wanneer de trekking is.
+
+60
+00:04:56,793 --> 00:05:00,145
+Eronder staat de tekst,
+klaar om te sturen.
+
+61
+00:05:00,225 --> 00:05:05,444
+Deze knop opent WhatsApp met het
+bericht: “Openen in WhatsApp”.
+
+62
+00:05:05,524 --> 00:05:09,324
+Jij kiest de persoon
+en drukt op verzenden.
+
+63
+00:05:09,404 --> 00:05:14,324
+De generator bewaart geen naam
+of nummer en stuurt niets zelf.
+
+64
+00:05:14,404 --> 00:05:21,720
+Stuur pas na betaling, want
+de tekst bevestigt het lot.
+
+65
+00:05:21,800 --> 00:05:26,089
+Wacht niet tot het eind.
+Kies een vaste dag per week.
+
+66
+00:05:26,169 --> 00:05:31,608
+Dan geeft ieder het geld af en
+zegt hoeveel loten verkocht zijn.
+
+67
+00:05:31,688 --> 00:05:37,357
+Twee tellen na elkaar, zonder
+het bedrag luidop te zeggen.
+
+68
+00:05:37,437 --> 00:05:41,036
+Komen beide op hetzelfde,
+dan is het geteld.
+
+69
+00:05:41,116 --> 00:05:45,865
+Reken in de “Lotenrekenaar”,
+verder op de pagina.
+
+70
+00:05:45,945 --> 00:05:48,854
+Het onderdeel heet
+“Contante verkoop afstemmen”.
+
+71
+00:05:48,934 --> 00:05:54,373
+Stel: 20 loten van 1,50 euro
+verkocht, 30 euro ingeleverd.
+
+72
+00:05:54,453 --> 00:05:58,972
+Typ de drie waarden,
+en de pagina zegt: klopt.
+
+73
+00:05:59,052 --> 00:06:03,341
+Te weinig of te veel?
+De pagina zegt meteen hoeveel.
+
+74
+00:06:03,421 --> 00:06:08,936
+Te veel is ook een fout:
+bijna altijd een niet genoteerde verkoop.
+
+75
+00:06:09,016 --> 00:06:13,765
+Het geld gaat in een
+envelop met datum en bedrag.
+
+76
+00:06:13,845 --> 00:06:17,214
+Zo is een fout nooit
+ouder dan zeven dagen.
+
+77
+00:06:17,294 --> 00:06:23,620
+Een fout van een week onthoud je.
+Van twee maanden niet.
+
+78
+00:06:23,700 --> 00:06:28,393
+De dag voor de trekking
+komen alle boekjes terug.
+
+79
+00:06:28,473 --> 00:06:32,358
+Tel eerst de niet verkochte loten: 66.
+
+80
+00:06:32,438 --> 00:06:35,589
+Van 600 bleven 66, dus 534 verkocht.
+
+81
+00:06:35,669 --> 00:06:40,802
+Noteer de overblijvende nummers,
+opeenvolgende als reeks.
+
+82
+00:06:40,882 --> 00:06:44,914
+Ook de beschadigde, die vervallen.
+
+83
+00:06:44,994 --> 00:06:49,613
+En beloofde loten? Vandaag
+betaald of ze doen niet mee.
+
+84
+00:06:49,693 --> 00:06:54,533
+Beslis dat vooraf en zeg het.
+Achteraf is oneerlijk.
+
+85
+00:06:54,613 --> 00:06:59,893
+Deze lijst gaat in het veld “Nummers
+overslaan” op de trekkingspagina.
+
+86
+00:06:59,973 --> 00:07:06,093
+Toon ze iedereen voor de
+trekking en wijzig niet meer.
+
+87
+00:07:06,173 --> 00:07:09,690
+Vulde je de lijst op de computer
+in, dan is er een kortere weg:
+
+88
+00:07:09,770 --> 00:07:12,334
+“Alleen de nummers op een lijst doen mee”.
+
+89
+00:07:12,414 --> 00:07:16,960
+Open het bestand en kies de
+rijen met betaling ingevuld.
+
+90
+00:07:17,040 --> 00:07:23,820
+Alleen betaalde loten doen mee,
+namen blijven op je toestel.
+
+91
+00:07:23,900 --> 00:07:28,431
+Terug naar de kas:
+534 loten van 1,50 euro.
+
+92
+00:07:28,511 --> 00:07:34,468
+In de rekenaar typen we 534
+verkocht en 789 euro in hand.
+
+93
+00:07:34,968 --> 00:07:38,654
+Het moest 801 zijn.
+De pagina zegt: 12 te kort.
+
+94
+00:07:38,734 --> 00:07:40,882
+Twaalf euro is acht loten.
+
+95
+00:07:40,962 --> 00:07:46,339
+We zoeken geen geld meer,
+maar acht regels in een lijst.
+
+96
+00:07:46,419 --> 00:07:51,564
+In de laatste week rekende
+niemand boekje per boekje.
+
+97
+00:07:51,644 --> 00:07:55,561
+Dat doen we nu, met het uitgifteblad.
+
+98
+00:07:55,641 --> 00:08:00,479
+Per boekje: 50 min terug, maal 1,50 euro.
+
+99
+00:08:00,559 --> 00:08:06,243
+Klopt het met de envelop,
+dan het volgende.
+
+100
+00:08:06,323 --> 00:08:10,393
+Elf boekjes kloppen.
+Het zevende, 301 tot 350, niet.
+
+101
+00:08:10,473 --> 00:08:15,541
+Alle 50 verkocht,
+dus 75 euro. Ingeleverd: 63.
+
+102
+00:08:15,621 --> 00:08:20,690
+Zijn lijst: acht regels
+met naam en zonder vinkje.
+
+103
+00:08:20,770 --> 00:08:24,456
+Acht loten van wie zei ‘ik betaal morgen’.
+
+104
+00:08:24,536 --> 00:08:27,837
+Niemand nam geld. Iemand was aardig
+
+105
+00:08:27,917 --> 00:08:31,757
+en gaf de loten voor de betaling.
+
+106
+00:08:31,837 --> 00:08:36,368
+Acht telefoontjes, en de
+kas klopt voor de trekking.
+
+107
+00:08:36,448 --> 00:08:40,287
+Zonder lijsten hing
+verdenking over twaalf mensen.
+
+108
+00:08:40,367 --> 00:08:47,400
+Met lijsten is het een
+praatje onder vrienden.
+
+109
+00:08:47,900 --> 00:08:52,960
+Na de prijzen maak je een
+eindblad met vier cijfers.
+
+110
+00:08:53,040 --> 00:08:57,377
+Verkochte loten, ontvangen
+geld, kosten en overschot.
+
+111
+00:08:57,457 --> 00:09:02,589
+Toon dat blad aan iedereen,
+het helpt volgend jaar.
+
+112
+00:09:02,669 --> 00:09:07,874
+De lijsten hebben namen en
+contacten. Vernietig ze daarna.
+
+113
+00:09:07,954 --> 00:09:13,159
+Moet je vereniging papieren
+bewaren? Vraag hoe lang.
+
+114
+00:09:13,239 --> 00:09:18,372
+Kort: een boekje en lijst per
+persoon, opeenvolgende nummers.
+
+115
+00:09:18,452 --> 00:09:22,644
+Eerst het geld, dan de regel, dan het lot.
+
+116
+00:09:22,724 --> 00:09:27,422
+Elke week rekenen, en de
+restlijst voor de trekking.
+
+117
+00:09:27,502 --> 00:09:32,272
+De links naar generator en
+rekenaar staan in de beschrijving.
+
+118
+00:09:32,352 --> 00:09:37,400
+Veel verkoop, en dat de kas meteen klopt.

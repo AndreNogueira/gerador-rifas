@@ -1,0 +1,109 @@
+001| O której? Gdzie? A w sobotę też?
+002| Kto organizuje imprezę, odpowiada na to dziesiątki razy dziennie.
+003| Dwie kartki odpowiedzą za ciebie: plakat i harmonogram.
+004| Plakat przyciąga ludzi. Harmonogram mówi, co i kiedy.
+005| Oba zrobi {n:app_nome}, w przeglądarce, bez konta.
+006| Przykład jest zmyślony: trzydniowe targi książki w bibliotece.
+007| Przed komputerem spisz wszystko, co się będzie działo.
+008| Przy każdym punkcie cztery odpowiedzi: co, który dzień, godzina i gdzie.
+009| Zapytaj każdą grupę, ile czasu potrzebuje na rozłożenie i sprzątanie.
+010| O tym czasie prawie zawsze się zapomina i opóźnia on całe popołudnie.
+011| Brakuje odpowiedzi? Zadzwoń od razu do kogoś, kto wie.
+012| Łatwiej zmienić linijkę ołówkiem niż trzydzieści plakatów.
+013| Nasze targi mają dwa miejsca: aulę i ogród.
+014| Będzie czytanie bajek, warsztaty, koncert i losowanie loterii.
+015| Zaczynamy od harmonogramu, bo on pokazuje, czy program działa.
+016| Dopiero potem bierzemy z niego najlepsze na plakat.
+017| Strona nazywa się {t:web_calendario_titulo}.
+018| Najpierw wybór: typowy tydzień czy dni z datą.
+019| Typowy tydzień jest na to, co się powtarza, jak treningi.
+020| Targi są tylko raz, więc wybieramy dni z datą.
+021| Program może się zmienić? Zacznij i tak: wszystko da się poprawić.
+022| Ustawiamy trzy daty: piątek, sobotę i niedzielę.
+023| Trzeba więcej? Jest przycisk {t:web_calendario_mais_dia}.
+024| Od razu z dniem tygodnia, żeby nikt się nie pomylił.
+025| Każdy dzień może mieć nazwę. Piątek to dzień szkół.
+026| Jeśli dzień to święto, to pole zaznacza, że nic się nie dzieje.
+027| Teraz zajęcia. Najpierw czytanie bajek, od dziesiątej do jedenastej, w ogrodzie.
+028| Jest we wszystkie trzy dni, więc zaznaczamy je na dole.
+029| Koniec jest opcjonalny, ale pomaga rodzicom odebrać dzieci.
+030| Wpisujesz raz, pojawia się trzy razy. To wielka zaleta tej strony.
+031| Po prawej kartka powstaje, gdy piszesz.
+032| Przyciskiem {t:web_calendario_mais_atividade} dodajemy sobotnie warsztaty.
+033| Nie znasz godziny? Możesz napisać tylko rano albo po południu.
+034| My znamy: od 15 do 17, w auli.
+035| Teraz koncert, też w sobotę, o wpół do piątej, w auli.
+036| I ostrzeżenie: warsztaty i koncert nakładają się w tym samym miejscu.
+037| W auli byłyby warsztaty z nożyczkami i zespół rozstawiający sprzęt.
+038| Na kartce nikt tego nie zauważył.
+039| Przesuwamy koncert na wpół do szóstej i ostrzeżenie znika.
+040| Zostaje pół godziny na stoły i strojenie.
+041| Ostrzeżenie pojawia się tylko, gdy miejsce wpisano tak samo.
+042| Ustal więc teraz nazwy miejsc i nie zmieniaj ich po drodze.
+043| Na końcu losowanie loterii, w niedzielę o szóstej wieczorem.
+044| Włączamy opcję {t:web_calendario_destaque}: tego momentu nikt nie chce przegapić.
+045| Wybieramy wzór i wpisujemy tytuł: Targi książki.
+046| W polu {t:web_calendario_disposicao} są dwa sposoby ułożenia programu.
+047| Lista pokazuje dzień po dniu. Czyta się ją jak menu.
+048| Siatka stawia dni obok siebie, a godziny z góry na dół.
+049| Przy kilku zajęciach jaśniejsza jest lista, przy wielu pomaga siatka.
+050| U nas jest ich mało, więc zostajemy przy liście.
+051| Teraz papier, a to zależy od tego, gdzie zawiśnie.
+052| A3 na wejściu. A5 mieści się w dłoni gościa.
+053| Można ukryć godzinę końca lub miejsce, gdy kartka jest zbyt pełna.
+054| Przed zapisaniem przeczytaj program komuś na głos.
+055| Czego oczy już nie widzą, uszy wyłapią.
+056| Gotowe. Klikamy {t:web_precario_pdf} i zapisujemy plik.
+057| Nawiasem, dla tych, którzy mają stały grafik zamiast imprezy.
+058| Klub, grupa młodzieżowa, świetlica lub szkoła muzyczna.
+059| Wybierz {c:web_calendario_semana_tipo}: zamiast dat masz dni tygodnia.
+060| Najmłodsi trenują w poniedziałki, środy i piątki o wpół do siódmej.
+061| Starsi we wtorki i czwartki, godzinę później.
+062| Dwa wpisy i tydzień gotowy.
+063| Tu siatka wygrywa z listą: od razu widać wolne godziny.
+064| Drukujesz we wrześniu i wisi do lata.
+065| Wracamy do targów książki.
+066| Teraz plakat, a tu inna zasada: mówić mało.
+067| Kusi, by skopiować cały program. Nie rób tego.
+068| Przechodzień patrzy trzy sekundy: co, kiedy i gdzie.
+069| To cztery pierwsze pola: tytuł, podtytuł, data i godzina, miejsce.
+070| Jeśli nic nie wpiszesz, jest przykład. Nie drukuj go przez pomyłkę.
+071| Targi książki. Biblioteka w Dolinie. Od piątku do niedzieli, 10 do 19.
+072| W polu {c:web_cartaz_programa} dajemy tylko trzy rzeczy, które ściągną najwięcej ludzi.
+073| Bajki, koncert i losowanie, każde z godziną.
+074| Reszta wisi przy wejściu. Plakat nie musi mówić wszystkiego.
+075| A w wolnej linii to, o co pytają najczęściej: wstęp wolny.
+076| Wybierz ten sam wzór co harmonogram, żeby było widać, że to to samo.
+077| Obie kartki zawisną na tych samych drzwiach.
+078| Można zmienić trzy kolory i dodać logo organizatora.
+079| Można też dać własne zdjęcie na całe tło.
+080| Zdjęcie trafia tylko do pliku. Strona go nie zachowuje.
+081| Wybierz spokojne zdjęcie i tylko takie, którego możesz użyć.
+082| U nas wystarczy wzór. Usuwamy zdjęcie.
+083| Jeszcze drobiazg, bardzo przydatny: {t:web_cartaz_link}.
+084| Wklejamy adres strony biblioteki i plakat dostaje kod QR.
+085| W polu {t:web_cartaz_link_legenda} piszemy, co tam jest: pełny program.
+086| Wtedy nikt nie musi zapamiętywać adresu.
+087| Kodu bez opisu prawie nikt nie otwiera.
+088| Plakat jest w A4, A3 lub A2, a litery rosną z papierem.
+089| PDF zachowaj do druku, obraz na telefon.
+090| A4 wydrukujesz w domu. A3 i A2 w punkcie ksero.
+091| Na dwór poproś o gruby papier albo włóż w koszulkę.
+092| Powieś jeden w A4 na drzwiach. Czytelny z drugiej strony ulicy?
+093| Skieruj telefon na kod i sprawdź, czy otwiera właściwą stronę.
+094| Zrób ten test na papierze. Na ekranie wszystko wydaje się czytelne.
+095| Zapytaj kogoś spoza organizacji, kiedy są targi.
+096| Do mediów i grup użyj {t:web_precario_imagem}.
+097| Wyślij obraz tydzień wcześniej i jeszcze raz w przeddzień.
+098| Piętnaście dobrze powieszonych plakatów bije pięćdziesiąt na chybił trafił.
+099| Wybierz miejsca, gdzie ludzie stają: piekarnia, szkoła, przystanek.
+100| Przed powieszeniem zapytaj, czy to miejsce wymaga zgody.
+101| Gdy teraz zadzwoni telefon, odpowiedź już wisi na drzwiach.
+102| I tyle: plakat, który woła, i harmonogram, który prowadzi.
+103| Zrób najpierw harmonogram, choćbyś pokazał tylko plakat.
+104| To on pokazał, że koncert nakłada się na warsztaty.
+105| Zmieniła się godzina? Popraw obie kartki i wymień te powieszone.
+106| Po imprezie zdejmij plakaty. Okolica podziękuje.
+107| Linki do obu stron są w opisie.
+108| Masz na imprezie jedzenie? Zobacz film o cenniku i bonach.
+109| Udanej zabawy.

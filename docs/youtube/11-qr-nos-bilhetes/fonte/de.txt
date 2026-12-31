@@ -1,0 +1,116 @@
+001| Dieses Los hat ein Quadrat in der Ecke. Ich richte die Kamera darauf.
+002| Das Handy zeigt {t:web_qr_valido} und die Losnummer.
+003| In diesem Video kommt so ein Code auf jedes Los einer Tombola.
+004| Und wir sehen, was diese Seite bestätigt, um es Käufern zu erklären.
+005| Wir nutzen den {n:app_nome}, im Browser, ohne Konto.
+006| Erfunden: Ein Chor verkauft 400 Lose für eine Reise.
+007| Fangen wir am Ende an: die Seite auf dem Handy des Käufers.
+008| Oben steht {t:web_qr_valido}.
+009| Das heißt: Diese Website hat den Code für dieses Los ausgegeben.
+010| Darunter die Nummer. Sie muss mit der gedruckten übereinstimmen.
+011| Dieselbe Nummer steht auf dem Abschnitt beim Verkäufer.
+012| Bei Serien erscheint auch der Buchstabe vor der Nummer.
+013| Dann der Name der Tombola und {t:web_qr_id}. Dazu kommen wir.
+014| Was, wenn jemand ein Zeichen im Code ändert?
+015| Dann meldet die Seite {t:web_qr_invalido}.
+016| Jeder Code trägt eine Signatur der Website. Ändern zerstört sie.
+017| Eine ausgedachte Nummer gilt also nicht als Code der Seite.
+018| Die Seite erscheint in der Handysprache, wenn es eine der 23 ist.
+019| Und sie ist leicht: Sie lädt auch bei schwachem Netz schnell.
+020| Testen Sie es mit Ihrem Handy, sobald das erste Los gedruckt ist.
+021| Der Käufer installiert und tippt nichts. Die Kamera reicht.
+022| Darunter steht ein Hinweis, den man in Ruhe lesen sollte.
+023| Der Code beweist weder Zahlung noch Gewinn.
+024| Das ist Sache der Veranstalter und steht in der Verkaufsliste.
+025| Er unterscheidet auch nicht Original und Kopie.
+026| Eine Kopie oder ein nachgemachtes Los zeigt denselben Code.
+027| Im Zweifel entscheidet die Organisation.
+028| Bei der Ziehung Nummer mit Abschnitt und Listennamen vergleichen.
+029| Abschnitte und Liste bis zur Preisübergabe aufheben.
+030| Sie wissen nun, was auf dem Handy erscheint.
+031| Machen wir die Chorlose. Zuerst das Design.
+032| Der QR-Code geht bei einer Vorlage mit einem wiederholten Los.
+033| Das gilt für die Designs der Seite und ein einzelnes Los aus Canva.
+034| Enthält Ihr PDF schon ein ganzes Blatt, fehlt die Option.
+035| Dann exportieren Sie ein Los und lassen den Generator das Blatt füllen.
+036| Planen Sie den Platz ein: Der Code braucht Luft.
+037| Bei 5 Losen pro Blatt ist reichlich Platz, bei 10 wird es eng.
+038| Wir tippen Titel Chortombola, Preise und Ziehungsdatum.
+039| Und klicken auf {t:web_galeria_usar}.
+040| Beim Nummernschritt geben wir 1 bis 400 ein.
+041| Etwas weiter unten ist das Kästchen, das wir suchen.
+042| Es heißt {t:web_qr}.
+043| Sie müssen keine Codes anderswo erstellen. Das ist erledigt.
+044| Häkchen setzen, und in der Vorschau erscheint je ein Code.
+045| Sie sehen gleich aus, sind es aber nicht: jeder trägt seine Nummer.
+046| Bei {t:web_qr_posicao} sucht {t:web_precario_auto} freien Platz.
+047| Oder wählen Sie eine der vier Ecken.
+048| Sehen Sie: ein riesiger Code in der Ecke, wo die Nummer steht.
+049| Die Seite warnt, er verdecke eine Nummer. Zurück auf automatisch.
+050| Bei {t:web_qr_tamanho} bestimmen Sie den Platz.
+051| Mit Chorlogo dazu: passen beide, ohne sich zu berühren?
+052| Zu klein, und ältere Kameras tun sich schwer.
+053| Zu groß, und er nimmt Preisen und Datum Platz weg.
+054| Im Zweifel etwas größer. Gleich testen wir auf Papier.
+055| Noch dieses Feld: {t:web_qr_id}.
+056| Acht Zeichen, die die Seite für Ihre Tombola erzeugt.
+057| Wozu? Stellen Sie sich zwei Weihnachtstombolas im Ort vor.
+058| Eine vom Chor, eine von den Pfadfindern, beide mit Los 25.
+059| Gleicher Name, ähnliche Nummern. Die Kennung ist anders.
+060| Das nützt nur, wenn man Ihre kennt.
+061| Schreiben Sie sie aufs Plakat und auf die Chorseite.
+062| Wer scannt, vergleicht beide und sieht, ob es dieselbe Tombola ist.
+063| Bewahren Sie sie auf, Sie brauchen sie vielleicht wieder.
+064| Wird ein Bündel nass, erzeugen Sie nur diese Nummern neu.
+065| Für gleiche Codes denselben Namen und dieselbe Kennung verwenden.
+066| {t:web_qr_id_novo} macht eine neue. Nur für eine andere Tombola.
+067| Der letzte Schritt wirkt am unwichtigsten.
+068| Jetzt der Dateiname, und hier kurz innehalten.
+069| Dieser Name erscheint auf der Codeseite als Name der Tombola.
+070| Einen Namen, den Käufer kennen: Chortombola, nicht „Test 2“.
+071| Akzente fallen im Code weg, und nach zwanzig Zeichen ist Schluss.
+072| Mit QR gilt eine Grenze von 10 000 Nummern pro Auftrag.
+073| Für mehr zwei Aufträge: 1 bis 10 000, dann der Rest.
+074| Bei beiden gleicher Name und gleiche Kennung.
+075| Unsere 400 sind weit darunter. Wir klicken auf {t:gerar}.
+076| Wir laden herunter und öffnen die erste Datei.
+077| Vor dem Gehen klicken wir auf {t:web_guardados_guardar}.
+078| Alle Optionen bleiben gespeichert, auch QR und Kennung.
+079| Nur in diesem Browser, also die Kennung extra notieren.
+080| Was am Bildschirm lesbar ist, ist es auf Papier nicht immer. Testen.
+081| Erstes Blatt in Originalgröße auf dem richtigen Drucker.
+082| Mit zwei Handys scannen, eines davon älter.
+083| Auch abends, im Licht des Festes.
+084| Stimmt die Nummer auf der Seite mit der gedruckten überein?
+085| Klappt das Scannen nicht, drei Dinge prüfen.
+086| Größe: im Generator vergrößern und neu testen.
+087| Tinte: verschmiert oder zu blass wird nicht gelesen.
+088| Schnitt: Die Schere darf nichts vom Quadrat nehmen.
+089| Testlos aufheben, zum Vergleich mit späteren.
+090| Für die Druckerei dieses Blatt mitbringen und einen Probedruck verlangen.
+091| Der Code nützt nur, wenn die Leute von ihm wissen.
+092| Viele halten das Quadrat für Werbung.
+093| Aufs Plakat: Richten Sie die Kamera auf den Code Ihres Loses.
+094| Sie können es mit einem Los zeigen. Zehn Sekunden.
+095| Und die Verkäufer sollen kurz erklären, wozu er da ist.
+096| Etwa: Er zeigt, dass der Code von unserer Losseite stammt.
+097| Und er zeigt Nummer und Tombola zum Vergleich mit dem Papier.
+098| Und: Er beweist keine Zahlung, die steht in der Liste.
+099| Alles andere bleibt: in Abschnitten und Liste.
+100| Dort steht, wer welche Nummer kaufte und wer bezahlt hat.
+101| Noch ein Ort für den Code: die {t:web_cartao_titulo}.
+102| Nach der Ziehung erstellt die Website ein Blatt mit Preis und Nummer.
+103| Mit Tombolanamen trägt die Karte auch den QR-Code.
+104| Denselben Namen und dieselbe Kennung wie auf den Losen.
+105| Wer im Saal ist, scannt und liest die Nummer am Handy.
+106| Ein schöner Fotomoment, mit dem Preis daneben.
+107| Vor dem Massendruck kurz prüfen.
+108| QR an, ohne Nummer, Preise oder Datum zu verdecken.
+109| Der Tombolaname ist der, den Käufer kennen.
+110| Die Kennung ist notiert und steht auf dem Plakat.
+111| Die Nummern sind vollständig, von der ersten bis zur letzten.
+112| Das Testblatt wurde mit zwei Handys gescannt.
+113| Und die Genehmigung: Fragen Sie bei der Gemeinde.
+114| Unten finden Sie die Links zu Generator und Nummerierungs-Leitfaden.
+115| Auf dem Kanal zeigt ein Video, wie alle die Ziehung prüfen können.
+116| Bis dahin, guten Verkauf.

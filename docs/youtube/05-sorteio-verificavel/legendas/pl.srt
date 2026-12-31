@@ -1,0 +1,569 @@
+1
+00:00:00,000 --> 00:00:06,259
+Ktoś wyciąga karteczkę,
+a nagroda trafia do kuzyna prezesa.
+
+2
+00:00:06,339 --> 00:00:09,913
+To był fart. Ale kto na sali w to uwierzy?
+
+3
+00:00:09,993 --> 00:00:14,164
+Przy misce z karteczkami zostaje
+tylko słowo organizatora.
+
+4
+00:00:14,244 --> 00:00:19,534
+W tym filmie zrobimy losowanie,
+które każdy powtórzy w domu.
+
+5
+00:00:19,614 --> 00:00:25,052
+Najpierw dlaczego to działa.
+Potem jedna nagroda, a potem trzy.
+
+6
+00:00:25,132 --> 00:00:32,300
+Używamy strony „Losowanie”,
+którą ma Generator losów, bez konta.
+
+7
+00:00:32,800 --> 00:00:36,944
+Zapomnij na chwilę o komputerach
+i pomyśl o przepisie.
+
+8
+00:00:37,024 --> 00:00:41,942
+Te same składniki i kroki
+zawsze dają to samo ciasto.
+
+9
+00:00:42,022 --> 00:00:47,786
+Tu są trzy: które numery,
+ile się losuje i kod.
+
+10
+00:00:47,866 --> 00:00:52,854
+Kroki są publiczne i spisane na stronie.
+
+11
+00:00:52,934 --> 00:00:59,001
+Kto ma te trzy składniki,
+dojdzie do tego samego zwycięzcy.
+
+12
+00:00:59,081 --> 00:01:02,591
+Ale jest tu pułapka,
+którą warto zrozumieć.
+
+13
+00:01:02,671 --> 00:01:07,660
+Skoro przepis jest jawny,
+kto wybiera kod, może wybrać wynik.
+
+14
+00:01:07,740 --> 00:01:11,602
+Wystarczy próbować kodów,
+aż wyjdzie numer kuzyna.
+
+15
+00:01:11,682 --> 00:01:15,474
+I nikt by nie zauważył,
+bo rachunek się zgadza.
+
+16
+00:01:15,554 --> 00:01:18,642
+Kod musi więc spełniać dwa warunki.
+
+17
+00:01:18,722 --> 00:01:22,585
+Nikt nie może go wybrać,
+nawet organizator.
+
+18
+00:01:22,665 --> 00:01:28,520
+I nikt nie może go znać
+przed końcem sprzedaży.
+
+19
+00:01:28,600 --> 00:01:33,265
+Jest publiczna usługa,
+która robi właśnie to: drand.
+
+20
+00:01:33,345 --> 00:01:39,196
+Kilka organizacji razem publikuje
+losową wartość w równych odstępach.
+
+21
+00:01:39,276 --> 00:01:44,778
+Każda wartość ma numer rundy
+i jest dostępna dla każdego.
+
+22
+00:01:44,858 --> 00:01:49,244
+Żaden klub, szkoła ani strona
+nie wybiera, co wyjdzie.
+
+23
+00:01:49,324 --> 00:01:54,268
+Szczegół: po kliknięciu
+przeglądarka łączy się z tą usługą.
+
+24
+00:01:54,348 --> 00:01:58,420
+Strona mówi o tym tutaj, zanim to zrobisz.
+
+25
+00:01:58,500 --> 00:02:04,228
+Przykład jest zmyślony:
+klub kolarski z 800 losami.
+
+26
+00:02:04,308 --> 00:02:08,933
+Nagrody: rower, kask i termos.
+
+27
+00:02:09,013 --> 00:02:15,108
+Przed pierwszym losem klub spisuje
+cztery rzeczy i pokazuje wszystkim.
+
+28
+00:02:15,188 --> 00:02:20,475
+Kto przeczyta kartkę,
+powtórzy losowanie bez dzwonienia.
+
+29
+00:02:20,555 --> 00:02:24,592
+Kiedy: w niedzielę o piątej
+po południu, w siedzibie.
+
+30
+00:02:24,672 --> 00:02:29,223
+Skąd kod: z drand,
+pobrany raz, o tej godzinie.
+
+31
+00:02:29,303 --> 00:02:32,458
+Które numery: tylko sprzedane losy.
+
+32
+00:02:32,538 --> 00:02:37,575
+I co z nagrodą, po którą
+nikt się nie zgłosi.
+
+33
+00:02:37,655 --> 00:02:41,324
+„Tylko raz” to najważniejszy
+punkt na liście.
+
+34
+00:02:41,404 --> 00:02:46,691
+Przycisk daje zawsze najnowszy kod.
+Kliknięcie później da inny.
+
+35
+00:02:46,771 --> 00:02:52,572
+Klikać, aż się spodoba, to wybierać.
+I wracamy do początku.
+
+36
+00:02:52,652 --> 00:02:58,233
+Pokaż metodę też temu, kto wydaje
+zezwolenie, przed sprzedażą.
+
+37
+00:02:58,313 --> 00:03:05,320
+Zapytaj w urzędzie gminy:
+mogą być przepisy o losowaniu.
+
+38
+00:03:05,400 --> 00:03:10,176
+Niedziela. Zanim ktoś dotknie
+komputera, sprzedaż się kończy.
+
+39
+00:03:10,256 --> 00:03:14,561
+Liczymy odcinki: które numery odpadają?
+
+40
+00:03:14,641 --> 00:03:19,652
+Klub sprzedał od 1 do 611,
+bez 13, który się podarł.
+
+41
+00:03:19,732 --> 00:03:24,977
+Na stronie wpisujemy pierwszy
+i ostatni numer: 1 i 800.
+
+42
+00:03:25,057 --> 00:03:30,460
+W polu „Pomiń numery”: 13,
+przecinek, 612 myślnik 800.
+
+43
+00:03:30,540 --> 00:03:35,707
+Zakres zapisuje się z
+myślnikiem, nie po jednym.
+
+44
+00:03:35,787 --> 00:03:41,659
+Sprzedaż z lukami?
+Daj sobie czas na tę listę.
+
+45
+00:03:41,739 --> 00:03:47,298
+Niech dwie osoby sprawdzą ją z odcinkami:
+jedna czyta, druga odhacza.
+
+46
+00:03:47,378 --> 00:03:53,093
+Przeczytaj listę na głos i
+zapytaj, czy ktoś coś poprawia.
+
+47
+00:03:53,173 --> 00:03:59,059
+Teraz albo nigdy:
+późniejsza zmiana zmienia wynik.
+
+48
+00:03:59,559 --> 00:04:03,081
+Jest inny sposób, dobry przy wielu lukach:
+
+49
+00:04:03,161 --> 00:04:05,901
+„Losuj tylko numery z listy”.
+
+50
+00:04:05,981 --> 00:04:12,009
+Otwierasz listę losów,
+wybierasz kolumnę numerów i wiersze.
+
+51
+00:04:12,089 --> 00:04:16,708
+Na przykład tylko te z
+wypełnioną płatnością.
+
+52
+00:04:16,788 --> 00:04:22,347
+Lista czytana jest na twoim urządzeniu:
+nazwiska nie są wysyłane.
+
+53
+00:04:22,427 --> 00:04:28,143
+Strona podaje, ile numerów bierze
+udział, i pokazuje coś jak pieczęć.
+
+54
+00:04:28,223 --> 00:04:34,500
+Ogłoś też tę pieczęć:
+zmiana listy ją zmienia.
+
+55
+00:04:35,000 --> 00:04:38,338
+Zacznijmy od najprostszego: jedna nagroda.
+
+56
+00:04:38,418 --> 00:04:42,411
+W polu „Ile numerów wylosować”
+zostaje 1. Jest piąta.
+
+57
+00:04:42,491 --> 00:04:47,482
+Klikamy raz „Pobierz kod z drand”.
+
+58
+00:04:47,982 --> 00:04:53,502
+W polu widać słowo drand,
+numer rundy i długą wartość.
+
+59
+00:04:53,582 --> 00:04:59,320
+Na żywo? Pokaż kod
+wszystkim i zrób mu zdjęcie.
+
+60
+00:04:59,400 --> 00:05:03,373
+Dopiero wtedy klikamy „Losuj”.
+
+61
+00:05:04,873 --> 00:05:10,538
+Oto zwycięzca. Ten numer nie
+zależy już od nikogo na sali.
+
+62
+00:05:10,618 --> 00:05:17,500
+Z tymi samymi danymi
+wyjdzie to samo. Sprawdźmy.
+
+63
+00:05:18,000 --> 00:05:21,838
+A przy kilku nagrodach? Są dwie drogi.
+
+64
+00:05:21,918 --> 00:05:26,660
+Najszybciej: trzy numery
+naraz, z jednym kodem.
+
+65
+00:05:26,740 --> 00:05:31,934
+Wychodzą po kolei: pierwszy to
+pierwsza nagroda, i tak dalej.
+
+66
+00:05:32,014 --> 00:05:36,681
+Więcej emocji: kod dla każdej nagrody.
+
+67
+00:05:36,761 --> 00:05:41,126
+Włączamy opcję „Kilka nagród,
+każda z własnym kodem”.
+
+68
+00:05:41,206 --> 00:05:44,592
+Przyciskiem „Dodaj nagrodę” aż do trzech.
+
+69
+00:05:44,672 --> 00:05:49,640
+Pierwszy kod, minuta czekania, drugi kod.
+
+70
+00:05:49,720 --> 00:05:54,613
+Tyle drand potrzebuje na nową
+wartość, a sala na brawa.
+
+71
+00:05:54,693 --> 00:06:01,015
+Te godziny też ogłoś z wyprzedzeniem.
+
+72
+00:06:01,515 --> 00:06:06,029
+Mamy trzy kody, więc losujemy.
+
+73
+00:06:07,529 --> 00:06:13,620
+Numer, który już wygrał,
+nie wypadnie drugi raz.
+
+74
+00:06:13,700 --> 00:06:18,729
+Jest rzutnik? Wpisz tytuł
+i kliknij ten przycisk:
+
+75
+00:06:18,809 --> 00:06:22,292
+„Pokaż na pełnym ekranie”.
+
+76
+00:06:22,792 --> 00:06:28,813
+Ekran odlicza i pokazuje każdy
+wygrany numer, nagroda po nagrodzie.
+
+77
+00:06:28,893 --> 00:06:32,855
+Przycisk „Przeczytaj na głos”
+pomaga w hałaśliwej sali.
+
+78
+00:06:32,935 --> 00:06:38,400
+A „Następna nagroda” przechodzi dalej.
+
+79
+00:06:40,900 --> 00:06:45,124
+Są zwycięzcy. Teraz przekonać nieobecnych.
+
+80
+00:06:45,204 --> 00:06:49,357
+Teraz to, czego nie zrobi
+żadna miska z karteczkami.
+
+81
+00:06:49,437 --> 00:06:53,942
+Klikamy „Kopiuj link” i
+wysyłamy na inny telefon.
+
+82
+00:06:54,022 --> 00:06:58,246
+Link zawiera numery,
+listę pominiętych i kody.
+
+83
+00:06:58,326 --> 00:07:05,470
+Ten telefon sam policzył od nowa
+i ma tych samych zwycięzców.
+
+84
+00:07:05,970 --> 00:07:11,181
+Zmień jeden znak w kodzie:
+wynik będzie zupełnie inny.
+
+85
+00:07:11,261 --> 00:07:16,261
+Kto nie ufa linkowi, może
+wpisać wszystko i kliknąć sam.
+
+86
+00:07:16,341 --> 00:07:21,764
+A kto nie ufa stronie,
+przejdzie metodę w innym programie.
+
+87
+00:07:21,844 --> 00:07:27,920
+Poradnik ma to objaśnienie
+gotowe do druku.
+
+88
+00:07:28,000 --> 00:07:32,372
+Teraz rower. Jest do
+tego „Karta zwycięzcy”.
+
+89
+00:07:32,452 --> 00:07:36,129
+Wpisujemy nagrodę, wybieramy numer i wzór.
+
+90
+00:07:36,209 --> 00:07:41,346
+Wybierz wzór jak na losach,
+żeby wszystko pasowało.
+
+91
+00:07:41,426 --> 00:07:46,077
+Wychodzi strona do wyświetlenia
+lub druku do zdjęcia.
+
+92
+00:07:46,157 --> 00:07:50,111
+Przed brawami porównaj los z odcinkiem.
+
+93
+00:07:50,191 --> 00:07:56,700
+Potem „Udostępnij wynik”
+wysyła numery i link do grupy.
+
+94
+00:07:57,200 --> 00:08:02,527
+Są pytania, które zawsze
+padają. Miej odpowiedzi.
+
+95
+00:08:02,607 --> 00:08:06,742
+Po pierwsze: co, gdy o
+piątej padnie internet?
+
+96
+00:08:06,822 --> 00:08:11,990
+Gdy drand nie odpowiada, strona
+informuje i można spróbować ponownie.
+
+97
+00:08:12,070 --> 00:08:17,318
+Ustalcie wcześniej, co wtedy,
+np. pół godziny czekania.
+
+98
+00:08:17,398 --> 00:08:22,964
+Nie wolno na szybko zmyślać
+kodu przy wszystkich.
+
+99
+00:08:23,044 --> 00:08:28,610
+Po drugie: co z seriami A
+i B z tymi samymi numerami?
+
+100
+00:08:28,690 --> 00:08:34,256
+Strona losuje numery, nie litery.
+42 może należeć do dwóch osób.
+
+101
+00:08:34,336 --> 00:08:40,379
+Najprościej: nagroda na
+serię, losowana po kolei.
+
+102
+00:08:40,459 --> 00:08:45,230
+Nie drukowaliście?
+Numerujcie po kolei, bez serii.
+
+103
+00:08:45,310 --> 00:08:49,127
+Po trzecie: co,
+gdy zwycięzcy nie ma na sali?
+
+104
+00:08:49,207 --> 00:08:54,375
+Po to jest lista sprzedaży,
+z nazwiskiem i kontaktem.
+
+105
+00:08:54,455 --> 00:08:59,067
+Nikt się nie zgłasza?
+Stosuj zasadę z plakatu.
+
+106
+00:08:59,147 --> 00:09:05,020
+Nie losuj od nowa tylko po
+to, by skończyć wieczór.
+
+107
+00:09:05,100 --> 00:09:08,774
+Na koniec: czym ta strona nie jest.
+
+108
+00:09:08,854 --> 00:09:13,054
+Nie zastępuje zezwolenia
+i nie daje mocy prawnej.
+
+109
+00:09:13,134 --> 00:09:17,860
+Gdzieniegdzie wymagana jest inna
+metoda lub komisja na miejscu.
+
+110
+00:09:17,940 --> 00:09:23,566
+Nie wie też, co sprzedano.
+Ta lista musi się zgadzać.
+
+111
+00:09:23,646 --> 00:09:28,921
+Odbiera organizatorowi możliwość wyboru.
+
+112
+00:09:29,001 --> 00:09:33,952
+Krótko: ogłoś godzinę,
+zamknij listę, kod pobierz raz.
+
+113
+00:09:34,032 --> 00:09:39,283
+I udostępnij link,
+by każdy mógł przeliczyć.
+
+114
+00:09:39,363 --> 00:09:44,764
+Zrób próbę: wpisz dowolne
+słowo jako kod i losuj.
+
+115
+00:09:44,844 --> 00:09:50,245
+Z pomocnikami, na komputerze
+i w sali losowania.
+
+116
+00:09:50,325 --> 00:09:55,576
+Czy internet tam działa i czy
+ostatni rząd widzi numery?
+
+117
+00:09:55,656 --> 00:10:01,658
+Potem wszystko skasuj, żeby nikt
+nie pomylił próby z losowaniem.
+
+118
+00:10:01,738 --> 00:10:07,064
+Pełny poradnik jest w opisie.
+Zrób dziś próbne losowanie.
+
+119
+00:10:07,144 --> 00:10:13,600
+W wielkim dniu zostaną ci
+tylko brawa do pilnowania.

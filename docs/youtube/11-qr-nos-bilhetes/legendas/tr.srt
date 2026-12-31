@@ -1,0 +1,556 @@
+1
+00:00:00,000 --> 00:00:06,521
+Bu biletin köşesinde bir kare var.
+Kamerayı ona tutacağım.
+
+2
+00:00:07,021 --> 00:00:12,561
+Telefon bir sayfa açtı:
+“Geçerli kod” ve bilet numarası.
+
+3
+00:00:12,641 --> 00:00:17,957
+Bir çekilişteki her bilete böyle
+bir kodun nasıl konduğunu göreceğiz.
+
+4
+00:00:18,037 --> 00:00:22,903
+Alıcıya anlatabilmek için
+sayfanın neyi doğruladığını da.
+
+5
+00:00:22,983 --> 00:00:27,025
+Çekiliş Oluşturucu ile,
+tarayıcıda, hesapsız.
+
+6
+00:00:27,105 --> 00:00:34,300
+Örneğimiz hayali: bir gezi
+için 400 bilet satan bir koro.
+
+7
+00:00:34,800 --> 00:00:39,881
+Sondan başlayalım: alıcının
+telefonunda açılan sayfa.
+
+8
+00:00:39,961 --> 00:00:42,648
+İlk satır şunu söyler: “Geçerli kod”.
+
+9
+00:00:42,728 --> 00:00:47,809
+Yani kodu bu site, bu bilet için verdi.
+
+10
+00:00:47,889 --> 00:00:53,868
+İkinci satır numara. Basılı
+olanla karşılaştırın: aynı olmalı.
+
+11
+00:00:53,948 --> 00:00:58,281
+Koçandaki, satıcı
+tarafındaki numarayla aynı.
+
+12
+00:00:58,361 --> 00:01:03,068
+Çekilişte seriler varsa
+numaradan önce harf de çıkar.
+
+13
+00:01:03,148 --> 00:01:09,579
+Sonra çekilişin adı ve
+“Çekiliş kimliği”. Ona geleceğiz.
+
+14
+00:01:09,659 --> 00:01:15,273
+Ya biri koddaki bir harfi
+ya da rakamı değiştirirse?
+
+15
+00:01:15,773 --> 00:01:20,630
+Sayfa başka yanıt verir:
+“Geçersiz veya değiştirilmiş kod”.
+
+16
+00:01:20,710 --> 00:01:26,688
+Her kodda sitenin imzası var.
+Oynanırsa imza bozulur.
+
+17
+00:01:26,768 --> 00:01:32,625
+Bu yüzden rastgele yazılan bir
+numara sitenin kodu sayılmaz.
+
+18
+00:01:32,705 --> 00:01:37,636
+Sayfa, sitenin 23 dilinden
+biriyse telefonun dilinde açılır.
+
+19
+00:01:37,716 --> 00:01:42,648
+Hafiftir de: az çeken bir
+panayırda bile hızlı açılır.
+
+20
+00:01:42,728 --> 00:01:48,183
+İlk bileti basınca kendi
+telefonunuzla deneyin.
+
+21
+00:01:48,263 --> 00:01:54,400
+Alan hiçbir şey kurmaz,
+yazmaz. Kamera yeter.
+
+22
+00:01:54,900 --> 00:02:00,057
+Sonucun altında bir uyarı
+var, sakince okuyun.
+
+23
+00:02:00,137 --> 00:02:04,659
+Kod biletin ödendiğini ya
+da kazandığını kanıtlamaz.
+
+24
+00:02:04,739 --> 00:02:09,420
+O, düzenleyenin işi ve
+satış listesinde durur.
+
+25
+00:02:09,500 --> 00:02:12,990
+Aslı kopyadan da ayırmaz.
+
+26
+00:02:13,070 --> 00:02:18,941
+Fotokopi ya da yeniden yapılan
+bilet aynı kodu gösterir.
+
+27
+00:02:19,021 --> 00:02:23,464
+Bu yüzden kuşkuda kararı
+düzenleyenler verir.
+
+28
+00:02:23,544 --> 00:02:29,177
+Çekilişte numarayı koçanla ve
+listedeki adla karşılaştırın.
+
+29
+00:02:29,257 --> 00:02:35,200
+Ödül verilene kadar koçanları
+ve listeyi saklayın.
+
+30
+00:02:35,700 --> 00:02:39,900
+Artık alıcının telefonunda
+ne göreceğini biliyorsunuz.
+
+31
+00:02:39,980 --> 00:02:44,492
+Koronun biletlerini yapalım. Önce tasarım.
+
+32
+00:02:44,572 --> 00:02:50,251
+QR kodu, tasarım tekrarlanan
+tek bir biletken çalışır.
+
+33
+00:02:50,331 --> 00:02:56,399
+Sitenin hazır tasarımları ve
+Canva'da tek bilet çizenler böyle.
+
+34
+00:02:56,479 --> 00:03:01,536
+PDF'inizde bütün yaprak
+hazırsa seçenek görünmez.
+
+35
+00:03:01,616 --> 00:03:06,750
+O durumda tek bilet dışa aktarıp
+yaprağı oluşturucu doldursun.
+
+36
+00:03:06,830 --> 00:03:12,587
+Boyutta kodu şimdiden düşünün:
+nefes alacak yer ister.
+
+37
+00:03:12,667 --> 00:03:18,502
+Yaprakta 5 biletle yer bol.
+10 ile her şey sıkışır.
+
+38
+00:03:18,582 --> 00:03:23,638
+Başlık Koro Çekilişi, ödüller
+ve çekiliş tarihini yazıyoruz.
+
+39
+00:03:23,718 --> 00:03:28,020
+Ve şuna basıyoruz: “Bu şablonu kullan”.
+
+40
+00:03:29,520 --> 00:03:34,600
+Numara adımında 1'den 400'e yazıyoruz.
+
+41
+00:03:35,100 --> 00:03:38,592
+Biraz aşağıda aradığımız kutu var.
+
+42
+00:03:38,672 --> 00:03:43,962
+Adı “Her biletin üzerinde
+doğrulama QR kodu”.
+
+43
+00:03:44,462 --> 00:03:49,193
+Başka sitede kod yapmanız
+gerekmez. O iş halledildi.
+
+44
+00:03:49,273 --> 00:03:54,514
+Kutuyu açınca önizlemede
+her bilette bir kod çıkar.
+
+45
+00:03:54,594 --> 00:03:59,543
+Hepsi aynı görünür ama değil:
+her biri kendi numarasını taşır.
+
+46
+00:03:59,623 --> 00:04:04,281
+“QR konumu” alanında
+“Otomatik” boş yer arar.
+
+47
+00:04:04,361 --> 00:04:08,144
+İsterseniz biletin dört
+köşesinden birini seçin.
+
+48
+00:04:08,224 --> 00:04:13,465
+Numaranın olduğu köşeye kocaman
+bir kod koyunca ne oluyor, bakın.
+
+49
+00:04:13,545 --> 00:04:19,630
+Site numarayı kapattığını uyarır.
+Otomatiğe dönüyoruz.
+
+50
+00:04:19,710 --> 00:04:22,983
+“QR boyutu” alanında ne kadar
+yer tutacağını seçersiniz.
+
+51
+00:04:23,063 --> 00:04:28,304
+Koronun logosunu da koyarsanız
+ikisi birbirine değmesin.
+
+52
+00:04:28,384 --> 00:04:33,261
+Fazla küçükse eski kameralar zor okur.
+
+53
+00:04:33,341 --> 00:04:38,363
+Fazla büyükse ödüllerin
+ve tarihin yerini çalar.
+
+54
+00:04:38,443 --> 00:04:44,900
+Kararsızsanız biraz büyük yapın.
+Kâğıtta deneyeceğiz.
+
+55
+00:04:45,400 --> 00:04:49,373
+Sıra bu alanı açıklamakta:
+“Çekiliş kimliği”.
+
+56
+00:04:49,453 --> 00:04:54,221
+Sitenin çekilişiniz için
+ürettiği sekiz harf ve rakam.
+
+57
+00:04:54,301 --> 00:04:59,546
+Neye yarar? Aynı kasabada
+iki yılbaşı çekilişi düşünün.
+
+58
+00:04:59,626 --> 00:05:04,951
+Biri koronun, biri izcilerin,
+ikisinde de 25 numaralı bilet var.
+
+59
+00:05:05,031 --> 00:05:10,196
+Adlar ve numaralar benzer. Kimlik farklı.
+
+60
+00:05:10,276 --> 00:05:14,727
+Ama yalnız insanlar
+sizinkini bilirse işe yarar.
+
+61
+00:05:14,807 --> 00:05:19,813
+Afişe ve koronun sayfasına,
+görünür yere yazın.
+
+62
+00:05:19,893 --> 00:05:26,218
+Alıcı ikisini karşılaştırıp
+aynı çekiliş mi görür.
+
+63
+00:05:26,298 --> 00:05:31,225
+Güvenli yerde de saklayın,
+yine gerekebilir.
+
+64
+00:05:31,305 --> 00:05:35,993
+Bir deste ıslanırsa yalnız o
+numaraları yeniden oluşturun.
+
+65
+00:05:36,073 --> 00:05:42,351
+Kodlar aynı çıksın diye aynı
+ad ve aynı kimlik kullanılmalı.
+
+66
+00:05:42,431 --> 00:05:48,700
+“Yenisini oluştur” düğmesi yenisini
+yapar. Yalnız başka çekiliş için.
+
+67
+00:05:49,200 --> 00:05:53,279
+Geriye en önemsiz görünen son adım kaldı.
+
+68
+00:05:53,359 --> 00:05:58,042
+Dosya adına geldik, burada
+bir saniye durmak iyi olur.
+
+69
+00:05:58,122 --> 00:06:02,805
+Bu ad kod sayfasında
+çekilişin adı olarak görünür.
+
+70
+00:06:02,885 --> 00:06:08,325
+Alıcının tanıyacağı bir ad yazın:
+Koro Çekilişi, “deneme 2” değil.
+
+71
+00:06:08,405 --> 00:06:13,240
+Kodda aksanlar düşer ve
+ad yirmi harfte kesilir.
+
+72
+00:06:13,320 --> 00:06:18,608
+Adet için: QR ile istek
+başına en çok 10 000 numara.
+
+73
+00:06:18,688 --> 00:06:24,127
+Fazlası için iki istek:
+1-10 000, sonrası ikinciye.
+
+74
+00:06:24,207 --> 00:06:27,681
+İkisinde de aynı ad ve aynı kimlik.
+
+75
+00:06:27,761 --> 00:06:34,251
+Bizim 400 bundan çok uzak.
+Basıyoruz: “PDF oluştur”.
+
+76
+00:06:36,751 --> 00:06:40,300
+Dosyaları indirip ilkini açıyoruz.
+
+77
+00:06:40,380 --> 00:06:44,686
+Çıkmadan şuna basıyoruz:
+“Bir sonraki sefer için kaydet”.
+
+78
+00:06:44,766 --> 00:06:49,676
+QR ve kimlik dahil tüm
+seçenekler saklanır.
+
+79
+00:06:49,756 --> 00:06:56,700
+Yalnız bu tarayıcıda,
+o yüzden kimliği ayrıca not edin.
+
+80
+00:06:57,200 --> 00:07:02,267
+Ekranda okunan kod kâğıtta
+okunmayabilir. Hep deneyin.
+
+81
+00:07:02,347 --> 00:07:07,567
+İlk yaprağı gerçek boyutta,
+kullanacağınız yazıcıda basın.
+
+82
+00:07:07,647 --> 00:07:12,560
+Biri eskilerden olan iki telefonla okutun.
+
+83
+00:07:12,640 --> 00:07:18,672
+Akşam da, şenlikteki ışıkla deneyin.
+
+84
+00:07:19,172 --> 00:07:24,161
+Sayfadaki numara
+bilettekiyle aynı mı, bakın.
+
+85
+00:07:24,241 --> 00:07:28,309
+Okunmuyorsa sırayla üç şeye bakın.
+
+86
+00:07:28,389 --> 00:07:33,533
+Boyut: oluşturucuda büyütüp
+deneme yaprağını yine basın.
+
+87
+00:07:33,613 --> 00:07:37,834
+Mürekkep: dağılmış ya da
+çok soluk kod okunmaz.
+
+88
+00:07:37,914 --> 00:07:43,789
+Kesim: makas karenin bir
+parçasını götürmesin.
+
+89
+00:07:43,869 --> 00:07:49,704
+Sonrakilerle karşılaştırmak
+için deneme biletini saklayın.
+
+90
+00:07:49,784 --> 00:07:56,120
+Matbaaya gidiyorsa bu yaprağı
+götürüp aynısından prova isteyin.
+
+91
+00:07:56,200 --> 00:08:00,710
+Kod yalnız insanlar
+varlığını bilirse işe yarar.
+
+92
+00:08:00,790 --> 00:08:04,825
+Çoğu kişi kareyi görüp reklam sanır.
+
+93
+00:08:04,905 --> 00:08:10,206
+Afişe yazın: kamerayı
+biletinizdeki koda tutun.
+
+94
+00:08:10,286 --> 00:08:15,983
+Elde bir biletle göstermek
+de olur. On saniye.
+
+95
+00:08:16,063 --> 00:08:21,364
+Satıcılara da ne işe yaradığını
+kısaca anlatmayı öğretin.
+
+96
+00:08:21,444 --> 00:08:27,062
+Şöyle olabilir: kodun çekilişi
+yaptığımız siteden çıktığını gösterir.
+
+97
+00:08:27,142 --> 00:08:31,968
+Kâğıtla karşılaştırmak için
+numarayı ve çekiliş adını gösterir.
+
+98
+00:08:32,048 --> 00:08:37,716
+Ödemeyi kanıtlamadığını
+da söyleyin: o listede.
+
+99
+00:08:37,796 --> 00:08:43,335
+Kalan iş hep olduğu yerde:
+koçanlarda ve listede.
+
+100
+00:08:43,415 --> 00:08:49,820
+Her numarayı kimin aldığı ve
+kimin ödediği orada yazar.
+
+101
+00:08:49,900 --> 00:08:55,649
+Aynı kodun işe yaradığı bir
+yer daha var: “Kazanan kartı”.
+
+102
+00:08:55,729 --> 00:09:00,986
+Çekilişten sonra site ödül
+ve numaralı bir sayfa yapar.
+
+103
+00:09:01,066 --> 00:09:05,995
+Çekilişin adını yazarsanız
+kartta QR kodu da olur.
+
+104
+00:09:06,075 --> 00:09:10,428
+Biletlerdeki adı ve kimliği kullanın.
+
+105
+00:09:10,508 --> 00:09:16,340
+Salondaki herkes kamerayı
+ekrana tutup numarayı okur.
+
+106
+00:09:16,420 --> 00:09:22,600
+Ödül yanında fotoğraf için iyi bir an.
+
+107
+00:09:23,100 --> 00:09:27,824
+Tüm yaprakları yazıcıya
+yollamadan bir daha bakalım.
+
+108
+00:09:27,904 --> 00:09:32,781
+QR açık, numarayı,
+ödülleri ve tarihi kapatmıyor.
+
+109
+00:09:32,861 --> 00:09:36,060
+Çekilişin adı alıcının bildiği ad.
+
+110
+00:09:36,140 --> 00:09:39,873
+Kimlik saklandı ve afişe yazıldı.
+
+111
+00:09:39,953 --> 00:09:44,144
+Numaralar ilkten sona,
+hiçbiri eksik değil.
+
+112
+00:09:44,224 --> 00:09:47,652
+Deneme yaprağı iki telefonla okundu.
+
+113
+00:09:47,732 --> 00:09:53,837
+İzin de tamam. Belediyeye sorun.
+
+114
+00:09:53,917 --> 00:09:59,099
+Açıklamada oluşturucu ve numaralandırma
+rehberi bağlantıları var.
+
+115
+00:09:59,179 --> 00:10:04,895
+Kanalda herkes doğrulayabilsin
+diye çekiliş videosu da var.
+
+116
+00:10:04,975 --> 00:10:08,000
+O zamana kadar bol satışlar.

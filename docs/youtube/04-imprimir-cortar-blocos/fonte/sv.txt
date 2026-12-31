@@ -1,0 +1,116 @@
+001| Den här högen lotter klippte jag i ett svep, för att spara tid.
+002| Och nu kommer efter lott 1 nummer 9, och efter 9 kommer 17.
+003| Ingen numrerade fel. Det var sättet att klippa.
+004| I den här videon går du från PDF till häften klara att sälja.
+005| Utan omkastade nummer, krympta lotter eller slösat papper.
+006| Och om du vill: hur du lämnar allt till ett tryckeri med tydlig beställning.
+007| Vårt exempel är påhittat: en blåsorkester behöver en tuba.
+008| De säljer 800 lotter, och var och en av 20 musiker tar ett häfte på 40.
+009| Första beslutet tas före utskriften: hur många lotter per ark.
+010| I de färdiga designerna i appen {n:app_nome} finns tre storlekar.
+011| Med 5 per ark går 800 lotter åt 160 ark.
+012| Med 8 blir det 100 ark. Med 10 blir det 80.
+013| Mindre sparar papper, men texten krymper också.
+014| Orkestern har vinster med långa namn, så det blir mellanvägen: 8.
+015| Vi använder designen och beställer numren 1 till 800.
+016| Direkt kommer en varning som är värd att förstå.
+017| Generatorn delar arbetet i filer med 300 nummer var.
+018| Men 300 går inte jämnt ut med ark om 8 lotter.
+019| Vi skriver 200 här, och varningen försvinner.
+020| Det ger 4 filer på 25 fulla ark. Snart ser du varför.
+021| Och titta: 25 ark med 8 är 200 lotter, alltså fem häften om 40.
+022| Varje fil ger exakt fem häften, utan lösa lotter.
+023| Nu arket. Här väljer du papper, marginal och lotter per ark.
+024| Marginalen är den vita kanten som många skrivare inte når.
+025| Den står på 5 millimeter. Och en till?
+026| Se vid 6: i stället för 8 får bara 5 plats.
+027| De 100 arken blir 160, för en millimeters skull.
+028| Ändra marginalen bara om skrivaren skär i designen.
+029| Tillbaka till 5, och arket rymmer 8 igen.
+030| Sedan slår vi på det här valet: {t:web_marcas}.
+031| Det är korta streck i marginalen som visar var bladet ska gå.
+032| De kräver minst 3 millimeters marginal.
+033| De syns bara när mallen är en lott som upprepas, som vår.
+034| Har din PDF redan ett helt ark, klipp efter linjerna.
+035| Innan vi skapar finns ett val som beror på hur du klipper.
+036| Det heter {t:web_ordem} och har två alternativ.
+037| {t:web_ordem_folha} är det vanliga: numren löper inom varje ark.
+038| Med {t:web_ordem_pilha} löper de från ark till ark, på samma ställe.
+039| Då klipper du alla ark i en fil på en gång.
+040| Varje hög kommer i ordning: först 1 till 25, sedan 26 till 50.
+041| Lägg högarna på varandra, så är det klart.
+042| Toppen med en bra skärmaskin. Annars, håll dig till det vanliga.
+043| Orkestern saknar skärmaskin för tjocka buntar, så det blir ark för ark.
+044| Vi döper filerna och klickar på {t:gerar}.
+045| Fyra filer kommer tillsammans i en komprimerad mapp.
+046| Varje namn visar numren: 1 till 200, 201 till 400.
+047| Skriv inte ut allt direkt. Bara sida 1 av första filen.
+048| Leta upp storleksvalet, som heter olika i olika program.
+049| Välj ”Verklig storlek” eller 100 procent. Aldrig ”Anpassa till sidan”.
+050| Kolla också att skrivaren har samma papper valt: A4.
+051| Ta en linjal. Vår lott bör mäta ungefär 98 gånger 70 millimeter.
+052| Är den tydligt mindre har skrivaren krympt sidan.
+053| Titta även på de fyra kanterna: fattas något?
+054| Och läs den minsta texten på det avstånd man håller en lott.
+055| Skriver du svartvitt, kolla att ljusa färger går att läsa.
+056| Skriv till sist med pennan ni ska använda och gnugga.
+057| På blankt papper kan bläcket kladda. På matt torkar det fort.
+058| Vilket papper? Vanligt duger om allt säljs en eftermiddag.
+059| En månad i plånböcker? 160-grams papper håller bättre.
+060| Innan du köper ett paket, kolla i manualen vad skrivaren klarar.
+061| Skriv sedan ut en fil i taget och håll högarna isär.
+062| Lägg en lapp på varje hög med dess nummer.
+063| Krånglar skrivaren vet du exakt var den stannade.
+064| Låt bläcket torka några minuter före stapling eller klippning.
+065| Tar bläcket slut blir de sista bleka: kolla dem först.
+066| Dags att klippa. Titta på nummerordningen på ett ark.
+067| Som text: vänster till höger, uppifrån och ner.
+068| Ark ett har 1 till 8. Ark två 9 till 16.
+069| Enklast är att klippa ett ark i taget.
+070| Klipp, lägg de åtta i ordning och ta nästa ark.
+071| Med 100 ark tar det tid, men det går nästan inte att göra fel.
+072| Med skärmaskin kan du skära fem ark samtidigt.
+073| Varför fem? För 5 ark med 8 är 40 lotter: ett helt häfte.
+074| Håll stadigt: glider ett blir dess lotter sneda.
+075| Först snittet i mitten uppifrån och ner, sedan de andra.
+076| Efter skärningen ligger åtta småhögar, fem lotter i varje.
+077| Överst ligger 1 till 8. Lägg högarna i den ordningen.
+078| Ta nu översta lotten ur varje, från den första till den åttonde.
+079| Du har 1 till 8. Gör om, så kommer 9 till 16.
+080| Efter fem varv är häftet klart och i ordning.
+081| Jag klippte allt ihop utan det valet, så 9 kom efter 1.
+082| Knacka häftet mot bordet, jämnt på talongsidan.
+083| Talongen är remsan till vänster med samma nummer.
+084| Häfta där, nära kanten, med två klamrar.
+085| Då river säljaren av lotten och talongen sitter kvar.
+086| Saknas perforering, vik först vid streckade linjen, med linjal.
+087| Papper rivs mycket bättre längs en skarp vikning.
+088| Sätt ett omslag på varje häfte med första och sista numret.
+089| Och kontrollera båda innan du lämnar över. Tio sekunder per häfte.
+090| Något händer alltid. Tänk att lott 250 gick sönder.
+091| Skapa inget på nytt. Filen finns redan på datorn.
+092| Nummer 250 ligger i andra filen, som börjar på 201.
+093| Leta upp sidan: här är det sida 7, från 249 till 256.
+094| Skriv bara ut den sidan, klipp ut 250 och förstör de andra sju.
+095| Viktigt: de sju finns redan, och det får inte finnas två lika.
+096| Förstör även den trasiga lotten, av samma skäl.
+097| Var den redan såld, byt på stället och anteckna.
+098| Ingen skärmaskin eller tusentals lotter? Be ett tryckeri om pris.
+099| För det finns den här knappen: {t:web_ficha_descarregar}.
+100| En sida med beställningen: antal, sidor, papper och färg.
+101| Där står också att numren redan finns i PDF:en, så inte två gånger.
+102| Två saker fyller du i själv: perforering och lotter per häfte.
+103| Skicka bladet med PDF:erna och be om ett provtryck.
+104| Be om verklig storlek, 100 procent, och mät provet med linjal.
+105| Fråga även hur lång tid det tar, och lägg in marginal.
+106| Säg att PDF:en saknar utfall, så de ser om designen behöver det.
+107| Och bestäm vem som sorterar lotterna, de eller orkestern.
+108| Ett tryckeri skär många ark på en gång, och du har sett effekten.
+109| Kort sagt: välj storlek efter vem som ska läsa lotten.
+110| Ställ in rätt max per fil och slå på skärmärkena.
+111| Skriv ut ett ark i 100 procent och mät det.
+112| Klipp ett ark i taget, eller ett häfte, och lägg i ordning.
+113| Skriv numren på omslaget och spara filerna till dragningen.
+114| I beskrivningen finns guiden för tryckerier, skicka den med.
+115| Med häftena i handen återstår att sälja och hålla koll på pengarna.
+116| Mer om det i videon om försäljning och redovisning. Klipp lugnt!

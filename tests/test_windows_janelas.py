@@ -325,6 +325,38 @@ def test_a_ordem_dos_numeros_vai_num_guardado_e_um_antigo_e_folha_a_folha(mundo,
     assert app.v_por_pilha.get() is bool(guardada)
 
 
+# ------------------------------------------------------------------ de quanto em quanto e sufixo (#503)
+def test_o_passo_e_o_sufixo_vao_no_pedido_no_resumo_e_nos_ficheiros_antigos_nao_ficam(mundo, tmp_path, monkeypatch):
+    app, f, armazem = mundo.app, tmp_path / "x.rifas", mundo.A.core.guardados_armazem
+    monkeypatch.setattr(mundo.A.filedialog, "asksaveasfilename", lambda **k: str(f))
+    app._abrir_extra("opcoes", mundo.X.Opcoes)
+    assert (app._trabalho().passo, app._trabalho().sufixo) == (1, "")
+    antigo = armazem.de_pedido("velho", {k: v for k, v in app._campos_do_pedido().items() if k not in ("passo", "sufixo")}, "", "", 1)
+    app.v_fim.set("100"); app.v_passo.set("2"); app.v_sufixo.set("-A")                 # noqa: E702
+    assert (app._trabalho().passo, app._trabalho().sufixo) == (2, "-A") and "0099-A" in app.l_resumo.cget("text")
+    assert app._bilhetes_do_pedido()[1][-1] == ("", "0099-A")
+    assert app._guardar_pedido() == f
+    novo = armazem.de_pedido("novo", app._campos_do_pedido(), "", "", 1)
+    app._limpar_tudo()
+    assert (app.v_passo.get(), app.v_sufixo.get()) == ("1", "")
+    assert app._abrir_pedido(str(f)) and (app.v_passo.get(), app.v_sufixo.get()) == ("2", "-A")
+    app._usar_guardado(antigo)
+    assert (app.v_passo.get(), app.v_sufixo.get()) == ("1", "")
+    app._usar_guardado(novo)
+    assert (app.v_passo.get(), app.v_sufixo.get()) == ("2", "-A")
+
+
+def test_o_sorteio_da_app_ja_vem_com_o_passo_da_rifa(mundo):
+    app = mundo.app
+    app.v_fim.set("9"); app.v_passo.set("4")                                           # noqa: E702
+    app._abrir_extra("sorteio", mundo.X.Sorteio)
+    j = app.w_extras["sorteio"]
+    j.v_semente.set("lotaria"); j.v_quantos.set("3")                                   # noqa: E702
+    assert j.v_passo.get() == "4" and sorted(j.sortear()) == [1, 5, 9]
+    j.v_passo.set("0")
+    assert j.numeros == [] and j.sortear() is None and "1000" in j.l_estado.cget("text")
+
+
 # ------------------------------------------------------------------ os meus guardados (#266)
 def _guardados(mundo):
     mundo.app._abrir_extra("guardados", mundo.X.Guardados)
@@ -428,3 +460,20 @@ def test_um_guardado_sem_ficheiros_avisa_e_durante_uma_geracao_nao_se_usa(mundo)
     mundo.app.a_gerar = False
     j.usar(j.lista[0])
     assert not j.winfo_exists() and len(mundo.avisos) == 1
+
+
+# ------------------------------------------------------------------ crachás, certificados e marcadores (#514)
+def test_a_janela_dos_crachas_guarda_o_pdf_da_lista_e_pergunta_antes_de_a_perder(mundo, monkeypatch, tmp_path):
+    mundo.app._abrir_extra("crachas", mundo.X.Crachas)
+    j = mundo.app.w_extras["crachas"]
+    texto = ["Ana Sá\nRui"]
+    monkeypatch.setattr(j.nomes, "get", lambda *_: texto[0], raising=False)          # a caixa de várias linhas a fingir não guarda texto
+    j.protocolos["WM_DELETE_WINDOW"]()
+    assert j.winfo_exists() and len(mundo.perguntas) == 1                            # a lista por guardar não se perde sem perguntar
+    destino = j._guardar_pdf(str(tmp_path / "crachas.pdf"))
+    assert destino.read_bytes().startswith(b"%PDF")
+    texto[0] = "Ana\nשלום"
+    assert j._guardar_pdf(str(tmp_path / "nao.pdf")) is None and "2" in j.l_erro.cget("text") and "שלום" not in j.l_erro.cget("text")
+    mundo.resposta = True
+    j.protocolos["WM_DELETE_WINDOW"]()
+    assert not j.winfo_exists()

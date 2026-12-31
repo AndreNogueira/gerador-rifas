@@ -1,0 +1,118 @@
+001| Elf uur 's avonds, en de penningmeester telt het geld voor de derde keer.
+002| Er moest 801 euro in de kas zitten. Er zit 789.
+003| Er ontbreekt 12 euro, en in de zaal zitten twaalf verkopers.
+004| Wie vergiste zich? Dat zoeken we in minder dan een minuut uit.
+005| Maar dat lukt alleen omdat alles voor de eerste verkoop klaar was.
+006| Je ziet: lijsten maken, loten verdelen en de rekening sluiten.
+007| Verzonnen: een schaatsclub wil leenschaatsen kopen.
+008| 600 loten van 1,50 euro en twaalf verkopers.
+009| Eerst verdelen: 600 loten over twaalf mensen, 50 elk.
+010| Geef niet lukraak loten. Altijd opeenvolgende nummers.
+011| Zo zegt één regel wat ieder meekreeg.
+012| De {n:app_nome} doet die verdeling voor je, met één veld.
+013| Bij {t:max_ficheiro} typen we 50.
+014| Het overzicht zegt nu 12 PDF's. Een bestand per persoon.
+015| Het eerste 1 tot 50, het tweede 51 tot 100, tot 600.
+016| We maken ze, printen en maken twaalf boekjes.
+017| Nu het belangrijkste blad, en de generator maakt het.
+018| Typ bij {t:web_entrega_por_bloco} 50 en klik op deze knop:
+019| {t:web_folha_entrega}.
+020| Een regel per boekje, met eerste en laatste nummer.
+021| En plek voor verkoper, datum, verkocht, terug en paraaf.
+022| Wie een boekje neemt, parafeert, en teruggaves worden genoteerd.
+023| Veel voor een loterij? Om elf uur ben je blij.
+024| Iemand uitverkocht en wil meer? Neem niet van een ander.
+025| Vraag een boekje terug van wie stopte en teken de ruil.
+026| Zo heeft elk nummer altijd één verantwoordelijke.
+027| Verkopers hebben een eigen lijst nodig. Die maak je met deze knop:
+028| {t:web_folha_controlo}.
+029| Een regel per lot, met plek voor naam, contact en betaling.
+030| De volledige lijst heeft alle 600 nummers op een rij.
+031| Voor één boekje wijzig je de nummers voor je klikt.
+032| Van 1 tot 50 zijn twee pagina's: 36 regels elk.
+033| Dan 51 tot 100, tot het laatste boekje. Twaalf keer.
+034| Zet op het eind weer 1 tot 600, tegen latere fouten.
+035| Klem elke lijst bij zijn boekje. Ze blijven samen.
+036| Vraag alleen wat nodig is: naam en contact, meer niet.
+037| Verkoop je aan een stand met computer, dan kan het anders.
+038| De knop {c:web_exportar_csv} geeft de lijst voor Excel of Calc.
+039| Een regel per lot, met lege kolommen voor naam, contact en betaling.
+040| Vul per verkoop een regel in en zet een x bij betaling.
+041| Voordeel: filteren. Twee klikken en je ziet wie nog moet betalen.
+042| Kies één manier. Twee lijsten lopen altijd uiteen.
+043| Eén persoon schrijft, de anderen vragen het.
+044| Tel vooraf het wisselgeld en schrijf het bedrag op.
+045| Dat is niet van de loterij. Meng je het, dan klopt niets.
+046| Bij het verkopen telt de volgorde.
+047| Eerst het geld, dan de regel, en pas dan het lot.
+048| Wie eerst afscheurt, vergeet de regel.
+049| De strook blijft in het boekje, met hetzelfde nummer.
+050| Tweede bewijs: wordt de lijst nat, dan vertellen de stroken.
+051| En bij ‘ik betaal morgen’? Gebeurt altijd.
+052| Noteer de naam, laat betaling leeg en hou het lot bij.
+053| Het nummer blijft tot zaterdag gereserveerd, daarna terug.
+054| Het lot wisselt alleen als ook het geld wisselt.
+055| Onthoud die zin. We hebben hem om elf uur nodig.
+056| Sommige kopers verliezen het lot of vergeten het nummer.
+057| Voor hen schrijft de generator een bericht. De knop:
+058| {t:web_msg_comprador_botao}.
+059| Typ lotnummer, naam en wanneer de trekking is.
+060| Eronder staat de tekst, klaar om te sturen.
+061| Deze knop opent WhatsApp met het bericht: {t:web_msg_comprador_whatsapp}.
+062| Jij kiest de persoon en drukt op verzenden.
+063| De generator bewaart geen naam of nummer en stuurt niets zelf.
+064| Stuur pas na betaling, want de tekst bevestigt het lot.
+065| Wacht niet tot het eind. Kies een vaste dag per week.
+066| Dan geeft ieder het geld af en zegt hoeveel loten verkocht zijn.
+067| Twee tellen na elkaar, zonder het bedrag luidop te zeggen.
+068| Komen beide op hetzelfde, dan is het geteld.
+069| Reken in de {t:web_calculadora}, verder op de pagina.
+070| Het onderdeel heet {t:web_reconciliar_titulo}.
+071| Stel: 20 loten van 1,50 euro verkocht, 30 euro ingeleverd.
+072| Typ de drie waarden, en de pagina zegt: klopt.
+073| Te weinig of te veel? De pagina zegt meteen hoeveel.
+074| Te veel is ook een fout: bijna altijd een niet genoteerde verkoop.
+075| Het geld gaat in een envelop met datum en bedrag.
+076| Zo is een fout nooit ouder dan zeven dagen.
+077| Een fout van een week onthoud je. Van twee maanden niet.
+078| De dag voor de trekking komen alle boekjes terug.
+079| Tel eerst de niet verkochte loten: 66.
+080| Van 600 bleven 66, dus 534 verkocht.
+081| Noteer de overblijvende nummers, opeenvolgende als reeks.
+082| Ook de beschadigde, die vervallen.
+083| En beloofde loten? Vandaag betaald of ze doen niet mee.
+084| Beslis dat vooraf en zeg het. Achteraf is oneerlijk.
+085| Deze lijst gaat in het veld {t:web_saltar} op de trekkingspagina.
+086| Toon ze iedereen voor de trekking en wijzig niet meer.
+087| Vulde je de lijst op de computer in, dan is er een kortere weg:
+088| {t:web_sorteio_lista}.
+089| Open het bestand en kies de rijen met betaling ingevuld.
+090| Alleen betaalde loten doen mee, namen blijven op je toestel.
+091| Terug naar de kas: 534 loten van 1,50 euro.
+092| In de rekenaar typen we 534 verkocht en 789 euro in hand.
+093| Het moest 801 zijn. De pagina zegt: 12 te kort.
+094| Twaalf euro is acht loten.
+095| We zoeken geen geld meer, maar acht regels in een lijst.
+096| In de laatste week rekende niemand boekje per boekje.
+097| Dat doen we nu, met het uitgifteblad.
+098| Per boekje: 50 min terug, maal 1,50 euro.
+099| Klopt het met de envelop, dan het volgende.
+100| Elf boekjes kloppen. Het zevende, 301 tot 350, niet.
+101| Alle 50 verkocht, dus 75 euro. Ingeleverd: 63.
+102| Zijn lijst: acht regels met naam en zonder vinkje.
+103| Acht loten van wie zei ‘ik betaal morgen’.
+104| Niemand nam geld. Iemand was aardig
+105| en gaf de loten voor de betaling.
+106| Acht telefoontjes, en de kas klopt voor de trekking.
+107| Zonder lijsten hing verdenking over twaalf mensen.
+108| Met lijsten is het een praatje onder vrienden.
+109| Na de prijzen maak je een eindblad met vier cijfers.
+110| Verkochte loten, ontvangen geld, kosten en overschot.
+111| Toon dat blad aan iedereen, het helpt volgend jaar.
+112| De lijsten hebben namen en contacten. Vernietig ze daarna.
+113| Moet je vereniging papieren bewaren? Vraag hoe lang.
+114| Kort: een boekje en lijst per persoon, opeenvolgende nummers.
+115| Eerst het geld, dan de regel, dan het lot.
+116| Elke week rekenen, en de restlijst voor de trekking.
+117| De links naar generator en rekenaar staan in de beschrijving.
+118| Veel verkoop, en dat de kas meteen klopt.

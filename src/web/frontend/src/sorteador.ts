@@ -130,6 +130,13 @@ function* intervalo(de: number, ate: number): Generator<number> {
   for (let n = de; n <= ate; n++) yield n;
 }
 
+/** #503: os números de uma rifa numerada de `passo` em `passo`, para o sorteio só ter os que se imprimem; undefined = de 1 em 1, entram todos. */
+export function contados(de: number, ate: number, passo: number): number[] | undefined {
+  // um intervalo que não serve recusa-o o `sortear`
+  if (passo === 1 || !Number.isInteger(de) || !(ate >= de && ate - de < MAX_NUMEROS)) return undefined;
+  return Array.from({ length: Math.floor((ate - de) / passo) + 1 }, (_, i) => de + i * passo);
+}
+
 /** Os números sorteados pela ordem em que saem, ou null se os dados não servem (intervalo, quantidade ou semente inválidos). Com `lista`, só esses entram. */
 export function sortear(
   de: number,

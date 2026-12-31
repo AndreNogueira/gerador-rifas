@@ -54,6 +54,9 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Uitgifteblad voor lotenboekjes:** geef op hoeveel loten een boekje telt en download een pdf met één regel per boekje en ruimte voor verkoper, datum, verkocht, retour en paraaf.
 - **Alleen onder de verkochte loten trekken:** open in de [trekking](/sorteio) de lotenlijst of plak de nummers, en alleen die doen mee. De namen verlaten uw apparaat niet, en wie de link krijgt, kan controleren welke lijst is gebruikt.
 - **Trekking op volledig scherm:** om te projecteren op het feest. Bij de [trekking](/sorteio) de titel, een korte aftelling en het winnende nummer heel groot, één prijs tegelijk.
+- **Nummeren in stappen van 2 en achtervoegsel:** tel in stappen van 2, 5 of een ander getal en zet een tekst na de cijfers (0001-A). U vindt dit bij ‘Stapgrootte’ en ‘Achtervoegsel’.
+- **[Naambadges, oorkondes en tafelkaartjes](/crachas-e-certificados):** plak een namenlijst en download één A4-pdf; lange namen krimpen en de lijst wordt niet bewaard.
+- **Bord met vrije en bezette nummers:** markeer op het [bord](/quadro-de-numeros) de nummers die al bezet zijn, deel een afbeelding met alleen nummers en trek aan het einde onder de bezette. De namen blijven op uw apparaat.
 - **Afbeelding van de trekking:** maak bij de [trekking](/sorteio) een vierkante of staande afbeelding van de uitslag voor sociale media. Uw trekkingen staan in een lijst die alleen op dit apparaat blijft.
 
 ### Verbeterd

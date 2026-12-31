@@ -1,0 +1,573 @@
+1
+00:00:00,000 --> 00:00:04,106
+Čtyři svazky losů,
+po jednom pro každý tým v klubu.
+
+2
+00:00:04,186 --> 00:00:07,988
+Každý má své písmeno a barvu: A, B, C a D.
+
+3
+00:00:08,068 --> 00:00:12,479
+Když peníze přijdou na stůl,
+nikdo se neptá, čí jsou.
+
+4
+00:00:12,559 --> 00:00:17,883
+A najde-li se útržek na zemi,
+ví se, komu ho vrátit.
+
+5
+00:00:17,963 --> 00:00:23,211
+Tomu se říká prodej po sériích
+a v tomto videu se to naučíte.
+
+6
+00:00:23,291 --> 00:00:28,919
+Naučíte se také vynechat
+čísla a dodělat losy později.
+
+7
+00:00:28,999 --> 00:00:34,247
+A na konci to, na co skoro
+všichni zapomínají: losování.
+
+8
+00:00:34,327 --> 00:00:39,194
+Se sériemi jsou čtyři losy
+s číslem 27. Který vyhraje?
+
+9
+00:00:39,274 --> 00:00:44,751
+Příklad je vymyšlený:
+basketbalový klub se čtyřmi týmy.
+
+10
+00:00:44,831 --> 00:00:50,155
+Každý prodává své losy,
+aby zaplatil cesty v sezóně.
+
+11
+00:00:50,235 --> 00:00:57,900
+Povolení je vyřízené. Když ne,
+zeptejte se nejdřív na obci.
+
+12
+00:00:58,400 --> 00:01:02,752
+Než sáhneme na generátor,
+musíme se rozhodnout.
+
+13
+00:01:02,832 --> 00:01:07,716
+První možnost je průběžné
+číslování od 1 do 400.
+
+14
+00:01:07,796 --> 00:01:13,656
+Tým A bere 1 až 100,
+tým B 101 až 200 a tak dále.
+
+15
+00:01:13,736 --> 00:01:18,886
+Žádné číslo se neopakuje
+a losuje se najednou.
+
+16
+00:01:18,966 --> 00:01:24,559
+Háček: los 154 nikomu
+neřekne, že patří týmu B.
+
+17
+00:01:24,639 --> 00:01:32,005
+Druhá jsou série: každý tým
+má 1 až 100 se svým písmenem.
+
+18
+00:01:32,085 --> 00:01:38,831
+Hned je vidět, čí los je,
+a každý tým počítá jen svoje.
+
+19
+00:01:38,911 --> 00:01:44,770
+Háček: čísla se opakují a
+losování chce víc pozornosti.
+
+20
+00:01:44,850 --> 00:01:50,887
+Jedno losování a pár prodejců?
+Číslujte průběžně.
+
+21
+00:01:50,967 --> 00:01:57,092
+Když se každá skupina zúčtuje
+zvlášť nebo má svou cenu, série.
+
+22
+00:01:57,172 --> 00:02:04,700
+Klub chce týmy porovnat,
+tak jdeme do sérií.
+
+23
+00:02:05,200 --> 00:02:10,740
+Vzhled losu je vybraný.
+To bylo v jiném videu.
+
+24
+00:02:10,820 --> 00:02:14,129
+Jdeme rovnou ke kroku 3, k číslům.
+
+25
+00:02:14,209 --> 00:02:19,750
+Zadáme 1 až 100. Tolik bude
+mít každý tým, ne dohromady.
+
+26
+00:02:19,830 --> 00:02:26,114
+Teď pole „Předpona nebo série“.
+Zatím jedno: písmeno A a pomlčka.
+
+27
+00:02:26,194 --> 00:02:31,073
+Podívejte na list:
+první los je teď A-0001.
+
+28
+00:02:31,153 --> 00:02:35,702
+Písmeno je i na útržku,
+vedle stejného čísla.
+
+29
+00:02:35,782 --> 00:02:41,075
+Pomlčka není nutná, ale dobře
+oddělí písmeno od číslic.
+
+30
+00:02:41,155 --> 00:02:45,868
+Přidáme ostatní,
+oddělené čárkou: B, C a D.
+
+31
+00:02:45,948 --> 00:02:50,745
+Souhrn: 400 čísel ve 4 PDF
+a na 80 listech papíru.
+
+32
+00:02:50,825 --> 00:02:56,696
+Tady se mnozí pletou:
+čtyři série po 100 je 400 losů.
+
+33
+00:02:56,776 --> 00:03:02,161
+Kdybychom napsali 400, vyšlo by 1600.
+
+34
+00:03:02,661 --> 00:03:07,292
+Předpona má pravidla.
+Napíšu 5 A a web to odmítne.
+
+35
+00:03:07,372 --> 00:03:13,078
+Bez číslic, spletly by se s číslem losu.
+
+36
+00:03:13,158 --> 00:03:19,360
+Máte třídy 5 A a 5 B? Použijte
+jen písmena nebo krátký název.
+
+37
+00:03:19,440 --> 00:03:24,980
+Písmena, mezera, tečka,
+pomlčka či lomítko, do šesti znaků.
+
+38
+00:03:25,060 --> 00:03:30,022
+Sérií může být až dvanáct, každá jiná.
+
+39
+00:03:30,102 --> 00:03:35,900
+Velké A a malé a se počítají jako totéž.
+
+40
+00:03:36,400 --> 00:03:40,840
+Teď zapneme volbu „Jiná
+barva pro každou sérii“.
+
+41
+00:03:41,340 --> 00:03:45,964
+Čísla série A jsou červená.
+Série B budou modrá.
+
+42
+00:03:46,044 --> 00:03:51,035
+Barvy vybírá web, aby se
+na papíře dobře lišily.
+
+43
+00:03:51,115 --> 00:03:56,474
+Náhled ukazuje první sérii.
+Ostatní uvidíte v souborech.
+
+44
+00:03:56,554 --> 00:04:01,839
+Byla-li zvolená „Barva čísel“,
+se sériemi neplatí.
+
+45
+00:04:01,919 --> 00:04:06,102
+Tisknete černobíle?
+Na barvy se nespoléhejte.
+
+46
+00:04:06,182 --> 00:04:10,880
+Červená a modrá mohou dát stejnou
+šedou. Písmeno je vidět vždy.
+
+47
+00:04:10,960 --> 00:04:16,172
+Nebo dejte každému týmu
+jinou barvu papíru.
+
+48
+00:04:16,252 --> 00:04:21,500
+Na stole to vypadá hezky a
+neubírá to inkoust navíc.
+
+49
+00:04:22,000 --> 00:04:27,182
+Některá čísla tisknout nechceme,
+na to je „Přeskočit čísla“.
+
+50
+00:04:27,262 --> 00:04:31,291
+Třeba 13, protože ji
+někdo nechce ani zadarmo.
+
+51
+00:04:31,371 --> 00:04:36,121
+Nebo posledních pět jako
+rezervu pro sponzory.
+
+52
+00:04:36,201 --> 00:04:41,095
+Napíšeme 13, čárka, 96 pomlčka 100.
+Jedno číslo a rozsah.
+
+53
+00:04:41,175 --> 00:04:45,853
+Jde jich zadat až padesát,
+vždy oddělené čárkami.
+
+54
+00:04:45,933 --> 00:04:50,611
+Souhrn klesl na 376 čísel.
+U každého týmu o šest méně.
+
+55
+00:04:50,691 --> 00:04:55,440
+Na listu jde po 12 hned 14.
+Žádné prázdné místo.
+
+56
+00:04:55,520 --> 00:05:00,198
+Vynechaná čísla platí pro
+všechny série, ne jen pro jednu.
+
+57
+00:05:00,278 --> 00:05:04,884
+Zmizí i ze seznamu losů
+a z kontrolního listu.
+
+58
+00:05:04,964 --> 00:05:09,786
+Napište si, která jste vyřadili.
+Budete to potřebovat při losování.
+
+59
+00:05:09,866 --> 00:05:16,700
+Až sponzoři budou chtít svoje,
+vytisknete je později zvlášť.
+
+60
+00:05:17,200 --> 00:05:22,722
+Jsou tu ještě dvě volby, které
+mění, jak číslo na losu vypadá.
+
+61
+00:05:22,802 --> 00:05:26,036
+První se jmenuje „Krok číslování“.
+
+62
+00:05:26,116 --> 00:05:31,243
+Když napíšete 2, čísla jdou
+po dvou: 0001, 0003, 0005.
+
+63
+00:05:31,323 --> 00:05:36,845
+Pozor: od 1 do 100 teď vyjde
+jen 50 losů na tým, po číslo 99.
+
+64
+00:05:36,925 --> 00:05:41,815
+Druhá je „Přípona“, text,
+který stojí za číslicemi.
+
+65
+00:05:41,895 --> 00:05:46,234
+S pomlčkou a N, třeba na Vánoce,
+bude první los A-0001-N.
+
+66
+00:05:46,314 --> 00:05:51,362
+Tyto losy si tak nespletete
+s losy z velikonoční tomboly.
+
+67
+00:05:51,442 --> 00:05:57,122
+Platí pravidla předpony, bez číslic,
+a je stejná pro všechny série.
+
+68
+00:05:57,202 --> 00:06:03,039
+Dlouhá přípona chce víc místa,
+zkontrolujte ji v náhledu.
+
+69
+00:06:03,119 --> 00:06:10,300
+Náš klub nepotřebuje ani jedno,
+vracíme se k původnímu nastavení.
+
+70
+00:06:10,800 --> 00:06:16,680
+Pojmenujeme soubory a
+klikneme na „Vytvořit PDF“.
+
+71
+00:06:19,180 --> 00:06:23,787
+Čtyři PDF, jedno pro každý
+tým, s písmenem v názvu.
+
+72
+00:06:23,867 --> 00:06:29,473
+Série nad 300 čísel se
+rozdělí do více souborů.
+
+73
+00:06:29,553 --> 00:06:34,391
+Upozornění říká,
+že poslední list týmu není plný.
+
+74
+00:06:34,471 --> 00:06:39,846
+Není to chyba: 94 losů nezaplní
+listy po pěti. Jedno místo zbude.
+
+75
+00:06:39,926 --> 00:06:45,225
+Vše stáhneme v ZIPu a každému
+týmu pošleme jen jeho soubor.
+
+76
+00:06:45,305 --> 00:06:50,066
+Nebo vše vytiskneme v klubu
+a rozdáme nastříhané svazky.
+
+77
+00:06:50,146 --> 00:06:54,753
+Tak či tak si zapište,
+kdo dostal který svazek a kdy.
+
+78
+00:06:54,833 --> 00:06:59,978
+„Kontrolní list“ má stejné
+pořadí: nejdřív A, pak B.
+
+79
+00:07:00,058 --> 00:07:05,050
+A soubor z tlačítka „Exportovat
+seznam“ má sloupec se sérií.
+
+80
+00:07:05,130 --> 00:07:12,700
+Nakonec každý tým odevzdá tři věci:
+peníze, útržky a svůj list.
+
+81
+00:07:13,200 --> 00:07:17,196
+Tým B vyprodal za dva týdny. Co teď?
+
+82
+00:07:17,276 --> 00:07:22,207
+Vraťte se do generátoru se stejným
+návrhem a chtějte jen chybějící.
+
+83
+00:07:22,287 --> 00:07:29,001
+Od 101 do 150 jen s předponou B.
+Pole „Přeskočit čísla“ vymažte.
+
+84
+00:07:29,081 --> 00:07:35,116
+Nikdy netiskněte znovu 1 až 100:
+byly by dvojité losy.
+
+85
+00:07:35,196 --> 00:07:40,976
+Dva majitelé jednoho čísla
+je v tombole to nejhorší.
+
+86
+00:07:41,056 --> 00:07:47,430
+Poškozený los? Číslo nikomu
+nedávejte. Na listu ho škrtněte.
+
+87
+00:07:47,510 --> 00:07:54,700
+Dotisk mění součet, hned to
+řekněte tomu, kdo losuje.
+
+88
+00:07:55,200 --> 00:08:00,876
+Zpět k otázce z úvodu:
+čtyři losy s číslem 27.
+
+89
+00:08:00,956 --> 00:08:06,284
+Stránka „Losování“ losuje
+čísla a o písmenech neví.
+
+90
+00:08:06,364 --> 00:08:10,819
+Padne-li 27, chybí vědět,
+jestli A, B, C, nebo D.
+
+91
+00:08:10,899 --> 00:08:17,622
+Jsou dva správné způsoby a
+oba se oznamují před prodejem.
+
+92
+00:08:17,702 --> 00:08:23,901
+První: cena pro každý tým a
+zvláštní losování pro každou sérii.
+
+93
+00:08:23,981 --> 00:08:29,832
+Každé losování dostane svůj
+veřejný kód, v jinou hodinu.
+
+94
+00:08:29,912 --> 00:08:36,286
+Se stejným kódem a čísly
+by vyšlo čtyřikrát totéž.
+
+95
+00:08:36,366 --> 00:08:41,432
+V každém vyřaďte jen losy,
+které ten tým neprodal.
+
+96
+00:08:41,512 --> 00:08:47,449
+Druhý, když je jedna cena
+pro všechny: tabulka.
+
+97
+00:08:47,529 --> 00:08:53,642
+A má 1 až 100, B 101 až
+200, C do 300, D do 400.
+
+98
+00:08:53,722 --> 00:08:59,224
+Padesát dodělaných pro B
+jde na konec: 401 až 450.
+
+99
+00:08:59,304 --> 00:09:05,329
+Losuje se 1 až 450 a čte z tabulky.
+Padne 227, vyhrává C-0027.
+
+100
+00:09:05,409 --> 00:09:11,521
+A padne-li 401, vyhrává B-0101.
+Vyzkoušejte si dvě tři předem.
+
+101
+00:09:11,601 --> 00:09:17,626
+Do pole „Přeskočit čísla“ napište
+neprodaná čísla z tabulky.
+
+102
+00:09:17,706 --> 00:09:23,469
+A také ta z úvodu:
+13 je 13, 113, 213 a 313.
+
+103
+00:09:23,549 --> 00:09:29,313
+Tabulku vyvěste u stolu,
+než získáte kód pro losování.
+
+104
+00:09:29,393 --> 00:09:35,069
+Tak si každý může cestu
+k výherci zopakovat.
+
+105
+00:09:35,149 --> 00:09:41,174
+Tiskli jste po dvou? Do pole
+„Krok číslování“ napište totéž.
+
+106
+00:09:41,254 --> 00:09:47,900
+Tak nikdy nepadne číslo,
+které není na žádném losu.
+
+107
+00:09:48,400 --> 00:09:50,172
+Shrňme to.
+
+108
+00:09:50,252 --> 00:09:55,344
+Jedna tombola a jedna cena?
+Průběžné číslování je nejjednodušší.
+
+109
+00:09:55,424 --> 00:09:59,511
+Snáz se vysvětlí a ještě snáz losuje.
+
+110
+00:09:59,591 --> 00:10:04,837
+Více skupin s vlastními účty?
+Každé písmeno a barva.
+
+111
+00:10:04,917 --> 00:10:10,163
+Přečtěte si souhrn:
+celkový počet se násobí sériemi.
+
+112
+00:10:10,243 --> 00:10:14,794
+Vyřadíte-li čísla, seznam si
+nechte u kontrolního listu.
+
+113
+00:10:14,874 --> 00:10:19,733
+A způsob losování zvolte
+před prvním prodaným losem.
+
+114
+00:10:19,813 --> 00:10:25,213
+Návod k číslování a odkaz
+na generátor jsou v popisku.
+
+115
+00:10:25,293 --> 00:10:30,462
+O losování samotném je
+na kanálu zvláštní video.
+
+116
+00:10:30,542 --> 00:10:35,556
+A nemáte-li ještě vzhled losu,
+to už jsme také ukázali.
+
+117
+00:10:35,636 --> 00:10:40,300
+Ať se prodává a vyhraje nejlepší tým.

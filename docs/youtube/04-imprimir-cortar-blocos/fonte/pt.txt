@@ -1,0 +1,185 @@
+# O corte que baralha os números
+> Plano da mesa: um monte de folhas cortadas de uma vez. Virar os três primeiros bilhetes: 0001, 0009, 0017.
+Cortei este monte de rifas de uma só vez, para despachar.
+E agora o bilhete a seguir ao número 1 é o 9, e a seguir ao 9 é o 17.
+Ninguém numerou mal. O problema foi a maneira de cortar.
+Neste vídeo vai ver como passar do PDF a blocos prontos a vender.
+> Um bloco agrafado de 40 bilhetes, folheado devagar.
+Sem números trocados, sem bilhetes encolhidos e sem gastar papel a mais.
+E, se preferir, como entregar tudo a uma gráfica com o pedido bem escrito.
+> Página do gerador, com o desenho «Quermesse» já em uso.
+O nosso exemplo é inventado: uma banda filarmónica precisa de uma tuba.
+Vai vender 800 bilhetes, e cada um dos 20 músicos leva um bloco de 40.
+~ 1.5
+# Quantos bilhetes por folha
+> Abrir {t:web_galeria}. Apontar para {t:web_galeria_tamanho}.
+A primeira decisão toma-se antes de imprimir: quantos bilhetes por folha.
+Nos desenhos prontos do {n:app_nome}, há três tamanhos.
+> Escolher 5, depois 8, depois 10. Ver o bilhete de amostra a mudar.
+Com 5 por folha, os 800 bilhetes gastam 160 folhas.
+Com 8, são 100 folhas. Com 10, são 80.
+Mais pequeno poupa papel, mas a letra também encolhe.
+A banda tem prémios com nomes compridos, por isso fica no meio-termo: 8.
+> Escolher 8 e carregar em {t:web_galeria_usar}. No passo 3, escrever 800 em {t:ate}.
+Usamos o desenho e pedimos os números de 1 até 800.
+~ 1
+> Aparece o aviso sobre o múltiplo de 8, por baixo de {t:max_ficheiro}.
+E aparece logo um aviso, que vale a pena perceber.
+O gerador divide o trabalho em vários ficheiros, com 300 números cada.
+Mas 300 não dá uma conta certa com folhas de 8 bilhetes.
+> Escrever 200 em {t:max_ficheiro}. O aviso desaparece.
+Escrevemos 200 neste campo, e o aviso desaparece.
+Ficam 4 ficheiros de 25 folhas, todas cheias. Já vai ver para que servem.
+E repare: 25 folhas de 8 são 200 bilhetes, ou seja, cinco blocos de 40.
+Cada ficheiro dá cinco blocos certos, sem bilhetes soltos no fim.
+~ 1.5
+# Margem e marcas de corte
+> Passo 1, por baixo do modelo. Mostrar {t:lay_papel}, {t:lay_margem} e {t:lay_por_folha}.
+Agora, a folha. Aqui escolhe o papel, a margem e quantas rifas quer.
+A margem é a faixa branca à volta, onde muitas impressoras não chegam.
+Está em 5 milímetros. E se pusermos só mais um?
+> Escrever 6 na margem. Apontar para a linha do resultado e depois para o resumo.
+Veja o que acontece com 6: deixam de caber 8 e passam a caber 5.
+As 100 folhas passam a 160, por causa de um milímetro.
+Por isso, mude a margem só se a sua impressora cortar a beira do desenho.
+> Voltar a escrever 5. O resultado volta a 8 por folha.
+Voltamos aos 5, e a folha volta a levar 8.
+~ 1
+> Ligar {t:web_marcas}. Aproximar o canto da folha na pré-visualização.
+A seguir ligamos esta opção: {t:web_marcas}.
+São estes traços curtos, nas margens, que mostram onde passar a lâmina.
+Precisam de uma margem de 3 milímetros, pelo menos.
+Só aparecem quando o modelo é uma rifa repetida, como a nossa.
+Se o seu PDF já traz a folha montada, corte pelas linhas do desenho.
+~ 1.5
+# Folha a folha ou por pilha
+> Passo 3. Apontar para {t:web_ordem} e alternar entre as duas opções.
+Antes de gerar, há uma escolha que tem a ver com a maneira de cortar.
+Chama-se {t:web_ordem}, e tem duas opções.
+{t:web_ordem_folha} é a normal: os números seguem dentro de cada folha.
+Com {t:web_ordem_pilha}, seguem de folha para folha, sempre no mesmo sítio.
+> Escolher {t:web_ordem_pilha}. A pré-visualização mostra 0001, 0026, 0051.
+Assim pode cortar de uma vez todas as folhas de um ficheiro.
+Cada monte sai já por ordem: o primeiro do 1 ao 25, o segundo do 26 ao 50.
+Depois põe os montes uns em cima dos outros, e está feito.
+É ótimo com uma boa guilhotina. Sem ela, fique na opção normal.
+> Voltar a escolher {t:web_ordem_folha}.
+A banda não tem guilhotina para folhas grossas, por isso fica folha a folha.
+~ 2
+# A folha de teste
+> Passo 4. Escrever «Rifa da Tuba» em {t:nome_ficheiros} e carregar em {t:gerar}.
+Damos um nome aos ficheiros e carregamos em {t:gerar}.
+~ 3
+> Carregar em {t:web_descarregar}. Abrir o ZIP e mostrar os quatro PDFs.
+Como são quatro ficheiros, vêm juntos numa pasta comprimida.
+O nome de cada um diz que números leva: do 1 ao 200, do 201 ao 400.
+> Abrir o primeiro PDF e a janela de impressão. Escolher só a página 1.
+Não imprima já tudo. Peça só a primeira página do primeiro ficheiro.
+E procure a opção do tamanho, que muda de nome conforme o programa.
+Escolha «Tamanho real», ou 100 por cento. Nunca «Ajustar à página».
+Confirme também que o papel escolhido na impressora é o mesmo, A4.
+~ 2
+> Medir um bilhete impresso com uma régua: perto de 98 por 70 mm.
+Agora pegue numa régua. O nosso bilhete deve medir perto de 98 por 70 milímetros.
+Se medir bastante menos, a impressora encolheu a folha.
+> Pousar a folha na mesa e apontar para as quatro beiras.
+Veja também as quatro beiras: falta algum bocado do desenho?
+E leia o texto mais pequeno, à distância a que se segura um bilhete.
+Se vai imprimir a preto e branco, confirme que as cores claras ainda se leem.
+> Escrever um nome a caneta num bilhete e passar o dedo.
+Por fim, escreva com a caneta que vão usar e passe o dedo.
+Em papel brilhante, a tinta pode borrar. Num papel baço, seca depressa.
+~ 1.5
+# Papel e impressão
+> Duas amostras de papel lado a lado, dobradas com os dedos: normal e grossa.
+Que papel usar? O normal serve, se os bilhetes se venderem numa só tarde.
+Se vão andar um mês em carteiras, um papel de 160 gramas aguenta melhor.
+Antes de comprar uma resma, veja no manual o que a impressora aceita.
+> Impressora a trabalhar. Sai o primeiro monte de 25 folhas, com um papel a dizer «1 a 200».
+Depois, imprima um ficheiro de cada vez e separe os montes.
+Ponha um papel em cima de cada monte, com os números que lá estão.
+Se a impressora encravar, sabe exatamente onde parou.
+E deixe a tinta secar uns minutos antes de empilhar ou de cortar.
+Se a tinta falhar a meio, os últimos saem pálidos: veja-os antes de cortar.
+~ 1
+# Cortar sem perder a ordem
+> Uma folha impressa vista de cima. Seguir os números com o dedo: 1, 2, depois 3, 4.
+Chegámos ao corte. Olhe para a ordem dos números numa folha.
+Leem-se como um texto: da esquerda para a direita, e de cima para baixo.
+A primeira folha tem do 1 ao 8. A segunda, do 9 ao 16.
+> Cortar uma folha só, primeiro ao meio, depois na horizontal. Empilhar 1 a 8.
+A maneira mais simples é cortar uma folha de cada vez.
+Corta, empilha os oito por ordem e pega na folha seguinte.
+Para 100 folhas é demorado, mas quase não há como falhar.
+~ 2
+> Alinhar cinco folhas, bater os cantos na mesa e pôr na guilhotina.
+Quem tem uma guilhotina pode cortar cinco folhas ao mesmo tempo.
+Porquê cinco? Porque 5 folhas de 8 são 40 bilhetes: um bloco inteiro.
+> Cortar pelas marcas. Pousar os oito montinhos na mesa, por ordem.
+Segure bem as folhas: se uma fugir, cinco bilhetes ficam tortos.
+Comece pelo corte ao meio, de cima a baixo, e só depois os outros.
+Depois do corte, ficam oito montinhos, cada um com cinco bilhetes.
+Por cima estão os números de 1 a 8. Ponha os montinhos por essa ordem.
+> Tirar o bilhete de cima de cada montinho, da esquerda para a direita. Repetir.
+Agora tire o bilhete de cima de cada um, do primeiro ao oitavo.
+Já tem do 1 ao 8. Repita, e vem do 9 ao 16.
+Ao fim de cinco voltas, o bloco está pronto e por ordem.
+~ 3
+Cortei tudo junto sem escolher essa opção, e por isso o 9 vinha a seguir ao 1.
+~ 1.5
+# Juntar os blocos
+> Bater o bloco na mesa. Apontar para a faixa do talão, à esquerda.
+Bata o bloco na mesa, para alinhar os bilhetes pelo lado do talão.
+O talão é esta faixa à esquerda, que repete o número do bilhete.
+> Agrafar duas vezes na faixa do talão, junto à beira.
+Agrafe aí, junto à beira, com dois agrafos.
+Assim, quem vende rasga o bilhete e o talão fica preso ao bloco.
+> Dobrar um bilhete pela linha tracejada, com uma régua, e rasgar.
+Se não tiver picotado, dobre primeiro pela linha tracejada, com uma régua.
+O papel rasga muito melhor por uma dobra bem marcada.
+> Escrever numa capa de cartolina: «Bloco 1, do 0001 ao 0040».
+Ponha uma capa em cada bloco, com o primeiro e o último número.
+E confira os dois antes de o entregar. São dez segundos por bloco.
+~ 1.5
+# Um bilhete estragado
+> Um bilhete rasgado: número 0250.
+Há sempre um acidente. Imagine que o bilhete 250 se rasgou.
+Não precisa de gerar nada outra vez. O ficheiro já está no computador.
+> Abrir o ficheiro «0201 - 0400» e ir à página 7. Apontar para o 0250.
+O 250 está no segundo ficheiro, que começa no 201.
+Procure a página dele: aqui, é a página 7, que vai do 249 ao 256.
+> Imprimir só essa página, cortar o 0250 e riscar os outros sete.
+Imprima só essa página, corte o 250 e destrua os outros sete.
+Isto é importante: esses sete já existem, e não pode haver dois iguais.
+E destrua também o bilhete rasgado, pela mesma razão.
+Se o bilhete já tinha sido vendido, troque-o na hora e tome nota.
+~ 1.5
+# Se for para uma gráfica
+> No gerador, carregar em {t:web_ficha_descarregar} e abrir o ficheiro.
+Se não tem guilhotina, ou se são milhares, vale a pena pedir um preço numa gráfica.
+Para isso há este botão: {t:web_ficha_descarregar}.
+> Percorrer a ficha com o rato: quantidade, páginas, papel, cor, numeração.
+É uma página com o resumo do pedido: quantidade, páginas, papel e cor.
+Diz também que a numeração já vai no PDF, para não a fazerem duas vezes.
+> Marcar o picotado com uma caneta e escrever 40 na linha dos blocos.
+Duas coisas preenche à mão: se quer picotado e quantos bilhetes por bloco.
+> Escrever um e-mail com os quatro PDFs e a ficha em anexo.
+Envie a ficha com os PDFs e peça uma prova antes da tiragem.
+Peça tamanho real, a 100 por cento, e meça a prova com a régua.
+Pergunte também quanto tempo demora, e conte com uns dias de folga.
+Avise que o PDF não traz sangria, para verem se o desenho precisa dela.
+E combine quem põe os bilhetes por ordem, se são eles ou se é a banda.
+Uma gráfica corta muitas folhas de uma vez, e já viu o que isso faz.
+~ 1.5
+# A lista para o dia da impressão
+> Plano da mesa: os vinte blocos em fila. As frases aparecem escritas no ecrã, uma a uma.
+Em resumo: escolha o tamanho a pensar em quem vai ler o bilhete.
+Acerte o máximo por ficheiro e ligue as marcas de corte.
+Imprima uma folha a 100 por cento e meça-a.
+Corte uma folha de cada vez, ou um bloco inteiro, e junte pela ordem.
+Escreva os números na capa e guarde os ficheiros até ao sorteio.
+> Ecrã final: a página do guia para gráficas e espaço para os vídeos sugeridos.
+Na descrição está o guia para gráficas, que pode enviar a quem for imprimir.
+E, com os blocos na mão, falta vendê-los sem perder a conta ao dinheiro.
+É disso que trata o vídeo sobre vendas e contas. Bom corte!
+~ 8

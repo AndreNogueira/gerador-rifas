@@ -1,0 +1,108 @@
+001| Zaterdagavond, een volle kraam en altijd die vraag: hoeveel kost het water?
+002| Wie bedient, hoort niets, rekent uit het hoofd en zoekt wisselgeld.
+003| En de rij staat nog altijd stil.
+004| In deze video lossen we dat op met drie dingen van papier.
+005| Een prijslijst die je van ver leest, genummerde bonnen en afhaaletiketten.
+006| Alles in de {n:app_nome}, in de browser, zonder account.
+007| Ons voorbeeld is verzonnen: een buurtfeest van de bewoners.
+008| Voor we prijzen schrijven, moet er iets beslist worden.
+009| Krijgt elke kraam geld, of verkoopt één kassa fiches?
+010| Met geld aan elke kraam heb je overal wisselgeld en vertrouwen nodig.
+011| Met fiches blijft het geld op één plek, bij een of twee mensen.
+012| Wie opdient, krijgt alleen bonnen. Geen wisselgeld, schone handen.
+013| Op een klein feestje met één kraam volstaat geld.
+014| Ons feest heeft een bar en een keuken, dus kiezen we fiches.
+015| Maar fiches vragen een regel: wat met de overschotten aan het eind?
+016| Bijvoorbeeld: inruilen aan de kassa tot een bepaald uur. Beslis en schrijf het op.
+017| Kopers moeten dat weten voor ze wisselen, niet erna.
+018| Elke fiche is 50 cent waard. Zo komt bijna elke prijs mooi uit.
+019| We beginnen bovenaan, bij {t:web_precario_ocasiao}.
+020| Kies een feest en de site stelt een ontwerp en een eerste lijst voor.
+021| Daaronder staat de catalogus: drank, eten, zoetigheden en spelletjes.
+022| We klikken aan wat we verkopen en halen weg wat we niet hebben.
+023| In plaats van te zoeken kun je de naam in het zoekvak typen.
+024| Ontbreekt er iets, typ de naam hier en voeg het toe.
+025| Elk artikel heeft een plaatje, dat je kunt wisselen of vervangen door een foto.
+026| Een plaatje helpt wie slecht ziet of onze taal niet spreekt.
+027| Zet niet alles erop. Een korte lijst lees je van achteraan in de rij.
+028| Bij {t:web_precario_combos} zetten we samen wat samen verkocht wordt.
+029| De onze heeft een hamburger, frieten en frisdrank.
+030| We geven hem een naam en klikken op {t:web_precario_combo_juntar}.
+031| Kies er een dat snel uit de keuken komt, want het wordt het meest besteld.
+032| Een menu scheelt praten: één woord in plaats van drie.
+033| Prijzen kunnen in de munt van je land. Wij willen fiches.
+034| We zetten {c:web_precario_moeda_inventada} aan en typen de naam.
+035| Nu typen we in de lijst hoeveel fiches elk artikel kost.
+036| Water 2, frisdrank 3, frieten 5 en hamburger 8.
+037| Samen zou het menu 16 fiches zijn. Wij verkopen het voor 14.
+038| Kosten meerdere artikelen hetzelfde: {t:web_precario_preco_categoria}.
+039| Eén keer typen, en alle dranken in die categorie krijgen die prijs.
+040| Kleine en grote bekers? Deze optie geeft elk artikel twee prijzen.
+041| Die hebben we niet nodig, dus blijft ze uit.
+042| Weet je een prijs nog niet? Laat leeg: je krijgt een lijntje om in te vullen.
+043| En één regel mag niet ontbreken: wat een fiche in geld waard is.
+044| Die zetten we in {c:web_precario_campo_rodape}, zodat niemand moet vragen.
+045| Als titel typen we Buurtfeest, met eronder de datum.
+046| Bij {t:web_precario_formato}: A4 voor de toog, A3 om op te hangen.
+047| Er zijn ook tafelkaartjes, vier per vel, voor korte lijsten.
+048| Je kunt de kleuren veranderen en het logo van je vereniging toevoegen.
+049| Rechts zie je altijd het vel zoals het wordt. Geen verrassingen.
+050| Bij weinig artikelen wordt de tekst groot, bij veel komen er kolommen.
+051| Bevalt het, klik op {t:web_precario_pdf}.
+052| Er is ook {t:web_precario_imagem}, handig voor de groepschat.
+053| Zo weten velen al bij aankomst wat ze gaan bestellen.
+054| Print een vel, hang het op en ga drie stappen achteruit.
+055| Moet je turen, haal artikelen weg of neem A3.
+056| Buiten? Lamineer de vellen. Eén bui verpest de inkt.
+057| Maak een kopie per toog en een voor het begin van de rij.
+058| Voor je eten verkoopt, check ook de regels van de feestlocatie.
+059| Met de verzonnen munt aan verscheen hier een nieuw deel.
+060| Het heet {t:web_vales_titulo}: onze fiches op papier.
+061| We typen de naam in enkelvoud en hoeveel fiches elk briefje waard is.
+062| We maken bonnen van 5 fiches, die aan de kassa 2,50 euro kosten.
+063| We hebben ook bonnen van 1 nodig, anders kan niemand 8 betalen.
+064| Deze eerst. Die van 1 doen we daarna, op dezelfde manier.
+065| Geef een soort een andere titel of kleur, zodat je ze in het donker niet verwart.
+066| En zet de naam van het feest erop, tegen bonnen van elders.
+067| We klikken op {t:web_vales_criar}.
+068| Nu zijn we in de lotengenerator, met de bon al als sjabloon.
+069| Deze regel zegt dat er 9 bonnen op een A4 passen.
+070| We vragen de nummers 1 tot 450, precies 50 vellen.
+071| Twee kassa's? Geef elk een eigen serie: A en B.
+072| Typ dat in {t:web_prefixos}, dan heeft elke kassa haar nummers.
+073| Wij hebben er één, dus laten we het veld leeg.
+074| En we kiezen {t:modo_unico}, zodat alles in één bestand komt.
+075| We geven het bestand een naam en klikken op {t:gerar}.
+076| Print liefst op gekleurd papier. Dan verwar je ze niet snel.
+077| Knip ze uit en houd ze samen per 50, op volgorde.
+078| Waarvoor dient het nummer op elke bon? Om af te rekenen.
+079| En bewaar onverkochte bundels bij het geld, nooit op de toog.
+080| Begon de kassa bij 1 en eindigde bij 312, dan zijn er 312 verkocht.
+081| À 2,50 euro moet er dan 780 euro in de kassa zitten.
+082| Dan het derde: voor wie ergens betaalt en ergens anders ophaalt.
+083| We gaan terug naar de prijslijst en scrollen tot {t:web_etiquetas_titulo}.
+084| Je krijgt een etiket per artikel, met plaatje, naam en ophaalplek.
+085| Bij {c:web_etiquetas_zona} zeggen we: drank aan de bar, eten in de keuken.
+086| We kiezen hoeveel van elk, en de site zegt hoeveel vellen dat zijn.
+087| Het moet niet meteen kloppen: je kunt halverwege bijprinten.
+088| Heeft het artikel een prijs, toon die op het etiket of verberg ze.
+089| Een menu geeft een etiket per artikel, elk met zijn plek.
+090| Je haalt de hamburger uit de keuken en de frisdrank aan de bar.
+091| De etiketten komen per zone, klaar om aan elk team te geven.
+092| We downloaden, printen op ware grootte en knippen langs de lijnen.
+093| Oefen vooraf met het team: één koopt, één bedient.
+094| Zo werkt het, met iemand die met honger aankomt.
+095| Die leest de prijslijst in de rij en kiest voor de kassa.
+096| Een menu van 14 fiches: twee bonnen van 5 en vier van 1.
+097| Geld wisselen voor bonnen en de bonnen voor het eten afgeven.
+098| Met de etiketten naar bar en keuken, en de rij blijft doorlopen.
+099| Let op: streep elke gebruikte bon door of scheur hem.
+100| Aan bar en keuken gaan de ingeleverde etiketten in een doos.
+101| Na afloop tel je ze en weet je hoeveel van alles verkocht is.
+102| Die telling is goud waard voor de inkopen volgend jaar.
+103| En noteer per shift het eerste en laatste verkochte nummer.
+104| Samengevat: korte prijslijst, genummerde bonnen, etiketten met de plek.
+105| In die volgorde, want bonnen en etiketten komen uit de prijslijst.
+106| De gids voor de prijslijst, met de startlink, staat in de beschrijving.
+107| Heeft je feest ook een loterij? Op het kanaal staat een video van a tot z.
+108| Veel plezier.

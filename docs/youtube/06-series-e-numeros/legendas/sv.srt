@@ -1,0 +1,575 @@
+1
+00:00:00,000 --> 00:00:04,106
+Fyra lottbuntar,
+en för varje lag i klubben.
+
+2
+00:00:04,186 --> 00:00:07,988
+Varje bunt har sin bokstav
+och färg: A, B, C och D.
+
+3
+00:00:08,068 --> 00:00:12,479
+När pengarna läggs på bordet
+frågar ingen vems de är.
+
+4
+00:00:12,559 --> 00:00:17,883
+Och hittar man en talong på
+golvet vet man vem som ska ha den.
+
+5
+00:00:17,963 --> 00:00:23,211
+Det kallas att sälja i serier,
+och i den här videon lär du dig det.
+
+6
+00:00:23,291 --> 00:00:28,919
+Du lär dig också att hoppa över
+nummer och lägga till lotter senare.
+
+7
+00:00:28,999 --> 00:00:34,247
+Till sist det nästan
+alla glömmer: dragningen.
+
+8
+00:00:34,327 --> 00:00:39,194
+Med serier finns fyra lotter
+med nummer 27. Vilken vinner?
+
+9
+00:00:39,274 --> 00:00:44,751
+Vårt exempel är påhittat:
+en basketklubb med fyra lag.
+
+10
+00:00:44,831 --> 00:00:50,155
+Varje lag säljer egna lotter,
+för att betala årets resor.
+
+11
+00:00:50,235 --> 00:00:57,900
+Tillståndet är klart. Annars,
+fråga kommunen innan du säljer.
+
+12
+00:00:58,400 --> 00:01:02,752
+Innan vi rör generatorn
+finns det ett val att göra.
+
+13
+00:01:02,832 --> 00:01:07,716
+Första alternativet är en löpande
+numrering, från 1 till 400.
+
+14
+00:01:07,796 --> 00:01:13,656
+Lag A tar 1 till 100, lag B
+101 till 200, och så vidare.
+
+15
+00:01:13,736 --> 00:01:18,886
+Inga nummer upprepas,
+och dragningen görs på en gång.
+
+16
+00:01:18,966 --> 00:01:24,559
+Haken: lott 154 säger ingen
+att den hör till lag B.
+
+17
+00:01:24,639 --> 00:01:32,005
+Det andra är serier: varje lag
+har 1 till 100, med egen bokstav.
+
+18
+00:01:32,085 --> 00:01:38,831
+Man ser direkt vems lotten är,
+och varje lag räknar bara sina.
+
+19
+00:01:38,911 --> 00:01:44,770
+Haken: numren upprepas,
+och dragningen kräver mer omsorg.
+
+20
+00:01:44,850 --> 00:01:50,887
+En enda dragning och få
+säljare? Numrera löpande.
+
+21
+00:01:50,967 --> 00:01:57,092
+Redovisar varje grupp för sig,
+eller har egen vinst, välj serier.
+
+22
+00:01:57,172 --> 00:02:04,700
+Vår klubb vill jämföra lagen,
+så vi väljer serier.
+
+23
+00:02:05,200 --> 00:02:10,740
+Lottdesignen är redan vald.
+Det var i en annan video.
+
+24
+00:02:10,820 --> 00:02:14,129
+Vi går direkt till steg 3, numren.
+
+25
+00:02:14,209 --> 00:02:19,750
+Vi skriver 1 till 100.
+Det får varje lag, inte totalt.
+
+26
+00:02:19,830 --> 00:02:26,114
+Nu fältet ”Prefix eller serier”.
+Först bara ett: A och ett bindestreck.
+
+27
+00:02:26,194 --> 00:02:31,073
+Titta på arket: första
+lotten heter nu A-0001.
+
+28
+00:02:31,153 --> 00:02:35,702
+Bokstaven syns även på talongen,
+bredvid samma nummer.
+
+29
+00:02:35,782 --> 00:02:41,075
+Bindestrecket är inget måste,
+men skiljer bokstav och siffror.
+
+30
+00:02:41,155 --> 00:02:45,868
+Vi lägger till de andra,
+med komma: B, C och D.
+
+31
+00:02:45,948 --> 00:02:50,745
+Se sammanfattningen: 400 nummer,
+i 4 PDF:er och 80 pappersark.
+
+32
+00:02:50,825 --> 00:02:56,696
+Här går många fel:
+fyra serier om 100 är 400 lotter.
+
+33
+00:02:56,776 --> 00:03:02,161
+Hade vi skrivit 400 hade det blivit 1600.
+
+34
+00:03:02,661 --> 00:03:07,292
+Ett prefix har regler.
+Skriver jag 5 A säger sidan nej.
+
+35
+00:03:07,372 --> 00:03:13,078
+Inga siffror, för de
+förväxlas med lottnumret.
+
+36
+00:03:13,158 --> 00:03:19,360
+Heter klasserna 5 A och 5 B, använd
+bara bokstäver eller ett kort namn.
+
+37
+00:03:19,440 --> 00:03:24,980
+Bokstäver, mellanslag, punkt, bindestreck
+eller snedstreck, högst sex tecken.
+
+38
+00:03:25,060 --> 00:03:30,022
+Du kan ha upp till tolv
+serier, alla olika.
+
+39
+00:03:30,102 --> 00:03:35,900
+Stort A och litet a räknas som samma.
+
+40
+00:03:36,400 --> 00:03:40,840
+Nu slår vi på ”En färg per serie”.
+
+41
+00:03:41,340 --> 00:03:45,964
+Numren i serie A är röda.
+Serie B blir blå.
+
+42
+00:03:46,044 --> 00:03:51,035
+Sidan väljer färger som går
+lätt att skilja på papper.
+
+43
+00:03:51,115 --> 00:03:56,474
+Förhandsvisningen visar första serien.
+De andra ser du i filerna.
+
+44
+00:03:56,554 --> 00:04:01,839
+Hade du valt ”Färg på numren”,
+så gäller den inte med serier.
+
+45
+00:04:01,919 --> 00:04:06,102
+Skriver du ut i svartvitt?
+Lita då inte på färgerna.
+
+46
+00:04:06,182 --> 00:04:10,880
+Rött och blått kan bli samma grå.
+Bokstaven syns alltid.
+
+47
+00:04:10,960 --> 00:04:16,172
+Eller ha olika pappersfärg för varje lag.
+
+48
+00:04:16,252 --> 00:04:21,500
+Snyggt på bordet och
+drar inget extra bläck.
+
+49
+00:04:22,000 --> 00:04:27,182
+Vissa nummer vill vi inte skriva ut,
+och det är ”Hoppa över nummer” till för.
+
+50
+00:04:27,262 --> 00:04:31,291
+Till exempel 13, som en del
+inte vill ha ens gratis.
+
+51
+00:04:31,371 --> 00:04:36,121
+Eller de fem sista,
+att spara till sponsorerna.
+
+52
+00:04:36,201 --> 00:04:41,095
+Vi skriver 13, komma, 96 bindestreck 100.
+Ett nummer och ett intervall.
+
+53
+00:04:41,175 --> 00:04:45,853
+Upp till femtio sådana,
+alltid med komma emellan.
+
+54
+00:04:45,933 --> 00:04:50,611
+Det blev 376 nummer.
+Sex färre för varje lag.
+
+55
+00:04:50,691 --> 00:04:55,440
+På arket kommer 14 direkt
+efter 12. Ingen tom plats.
+
+56
+00:04:55,520 --> 00:05:00,198
+Överhoppade nummer gäller
+alla serier, inte bara en.
+
+57
+00:05:00,278 --> 00:05:04,884
+De försvinner även från
+lottlistan och kontrollbladet.
+
+58
+00:05:04,964 --> 00:05:09,786
+Skriv upp vilka du tog bort.
+Det behövs på dragningsdagen.
+
+59
+00:05:09,866 --> 00:05:16,700
+Vill sponsorerna ha sina skriver
+du ut dem separat senare.
+
+60
+00:05:17,200 --> 00:05:22,722
+Två val till ändrar hur
+numret ser ut på lotten.
+
+61
+00:05:22,802 --> 00:05:26,036
+Det första heter ”Steg mellan numren”.
+
+62
+00:05:26,116 --> 00:05:31,243
+Skriver du 2 hoppar numren
+två steg: 0001, 0003, 0005.
+
+63
+00:05:31,323 --> 00:05:36,845
+Obs: från 1 till 100 blir det nu
+bara 50 lotter per lag, upp till 99.
+
+64
+00:05:36,925 --> 00:05:41,815
+Det andra är ”Suffix”,
+en text som står efter siffrorna.
+
+65
+00:05:41,895 --> 00:05:46,234
+Med bindestreck och N, till exempel
+för jul, blir den första A-0001-N.
+
+66
+00:05:46,314 --> 00:05:51,362
+Då blandas lotterna inte ihop
+med dem till påsklotteriet.
+
+67
+00:05:51,442 --> 00:05:57,122
+Samma regler som för prefixet,
+inga siffror, och lika i alla serier.
+
+68
+00:05:57,202 --> 00:06:03,039
+Ett långt suffix tar plats,
+så kontrollera förhandsvisningen.
+
+69
+00:06:03,119 --> 00:06:10,300
+Vår klubb behöver inget av dem,
+så vi går tillbaka till det vi hade.
+
+70
+00:06:10,800 --> 00:06:16,680
+Vi döper filerna och
+klickar på ”Skapa PDF:er”.
+
+71
+00:06:19,180 --> 00:06:23,787
+Fyra PDF:er, en per lag,
+med bokstaven i namnet.
+
+72
+00:06:23,867 --> 00:06:29,473
+Går en serie över 300 nummer
+delas den på flera filer.
+
+73
+00:06:29,553 --> 00:06:34,391
+Varningen säger att sista arket
+för varje lag inte blir fullt.
+
+74
+00:06:34,471 --> 00:06:39,846
+Inget fel: 94 lotter fyller inte
+ark om fem. En plats blir över.
+
+75
+00:06:39,926 --> 00:06:45,225
+Vi laddar ner allt som ZIP och
+skickar varje lag bara sin fil.
+
+76
+00:06:45,305 --> 00:06:50,066
+Eller så skriver vi ut allt i
+klubben och delar ut klippta buntar.
+
+77
+00:06:50,146 --> 00:06:54,753
+Skriv i båda fallen vem som fick
+vilken bunt, och vilken dag.
+
+78
+00:06:54,833 --> 00:06:59,978
+Ett ”Kontrollblad” går i samma
+ordning: först A, sedan B.
+
+79
+00:07:00,058 --> 00:07:05,050
+Och i ”Exportera lista” finns en
+kolumn med serien, bra att filtrera.
+
+80
+00:07:05,130 --> 00:07:12,700
+I slutet lämnar varje lag tre saker:
+pengar, talonger och sitt blad.
+
+81
+00:07:13,200 --> 00:07:17,196
+Lag B sålde slut på två veckor. Och nu?
+
+82
+00:07:17,276 --> 00:07:22,207
+Gå tillbaka till generatorn,
+samma design, och beställ bara resten.
+
+83
+00:07:22,287 --> 00:07:29,001
+Från 101 till 150, med bara prefix B.
+Töm ”Hoppa över nummer” först.
+
+84
+00:07:29,081 --> 00:07:35,116
+Skriv aldrig ut 1 till 100 igen:
+då finns dubbletter där ute.
+
+85
+00:07:35,196 --> 00:07:40,976
+Två ägare till samma nummer
+är det värsta i ett lotteri.
+
+86
+00:07:41,056 --> 00:07:47,430
+Blir en lott förstörd, ge inte numret
+till någon annan. Stryk det på bladet.
+
+87
+00:07:47,510 --> 00:07:54,700
+Extraupplagan ändrar totalen,
+så säg till den som drar.
+
+88
+00:07:55,200 --> 00:08:00,876
+Tillbaka till frågan i början:
+fyra lotter med nummer 27.
+
+89
+00:08:00,956 --> 00:08:06,284
+Sidan ”Dragning” drar nummer
+och vet inget om bokstäver.
+
+90
+00:08:06,364 --> 00:08:10,819
+Kommer 27 upp vet vi inte
+om det är A, B, C eller D.
+
+91
+00:08:10,899 --> 00:08:17,622
+Det finns två bra sätt, och båda
+meddelas före försäljningen.
+
+92
+00:08:17,702 --> 00:08:23,901
+Det första: en vinst per lag
+och en egen dragning per serie.
+
+93
+00:08:23,981 --> 00:08:29,832
+Varje dragning får sin offentliga
+kod, vid olika tidpunkt.
+
+94
+00:08:29,912 --> 00:08:36,286
+Med samma kod och nummer hade
+alla fyra gett samma resultat.
+
+95
+00:08:36,366 --> 00:08:41,432
+Ta i varje bara bort lotterna
+som det laget inte sålde.
+
+96
+00:08:41,512 --> 00:08:47,449
+Det andra, när alla tävlar
+om en vinst: en tabell.
+
+97
+00:08:47,529 --> 00:08:53,642
+A har 1 till 100, B 101 till
+200, C till 300, D till 400.
+
+98
+00:08:53,722 --> 00:08:59,224
+De femtio som B beställde
+senare läggs sist, 401 till 450.
+
+99
+00:08:59,304 --> 00:09:05,329
+Man drar 1 till 450 och läser av.
+Blir det 227 vinner C-0027.
+
+100
+00:09:05,409 --> 00:09:11,521
+Och blir det 401 vinner B-0101.
+Testa två tre i förväg.
+
+101
+00:09:11,601 --> 00:09:17,626
+I ”Hoppa över nummer” skriver
+du tabellnumren som inte sålts.
+
+102
+00:09:17,706 --> 00:09:23,469
+Även de från början:
+13 blir 13, 113, 213 och 313.
+
+103
+00:09:23,549 --> 00:09:29,313
+Sätt upp tabellen vid bordet,
+innan du hämtar dragningskoden.
+
+104
+00:09:29,393 --> 00:09:35,069
+Då kan vem som helst
+följa vägen till vinnaren.
+
+105
+00:09:35,149 --> 00:09:41,174
+Skrev du ut med två steg?
+Ange samma i ”Steg mellan numren”.
+
+106
+00:09:41,254 --> 00:09:47,900
+Då kommer det aldrig ett nummer
+som inte finns på någon lott.
+
+107
+00:09:48,400 --> 00:09:50,172
+Vi samlar ihop det.
+
+108
+00:09:50,252 --> 00:09:55,344
+Ett lotteri, en vinst?
+Löpande numrering är enklast.
+
+109
+00:09:55,424 --> 00:09:59,511
+Lättare att förklara,
+och ännu lättare att dra.
+
+110
+00:09:59,591 --> 00:10:04,837
+Flera grupper med egen kassa?
+En bokstav och en färg var.
+
+111
+00:10:04,917 --> 00:10:10,163
+Läs sammanfattningen först:
+totalen gångras med antalet serier.
+
+112
+00:10:10,243 --> 00:10:14,794
+Tar du bort nummer, spara
+listan med kontrollbladet.
+
+113
+00:10:14,874 --> 00:10:19,733
+Och bestäm hur ni drar
+innan första lotten säljs.
+
+114
+00:10:19,813 --> 00:10:25,213
+Guiden om numrering och länken till
+generatorn finns i beskrivningen.
+
+115
+00:10:25,293 --> 00:10:30,462
+Vill du se dragningen i lugn och
+ro finns en egen video på kanalen.
+
+116
+00:10:30,542 --> 00:10:35,556
+Och saknar du fortfarande
+lottdesign har vi tagit det också.
+
+117
+00:10:35,636 --> 00:10:40,300
+Lycka till, och må bästa laget vinna.

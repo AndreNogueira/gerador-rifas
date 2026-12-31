@@ -1,0 +1,116 @@
+001| Ten stos losów pociąłem za jednym razem, żeby było szybciej.
+002| I teraz po numerze 1 jest 9, a po 9 jest 17.
+003| Nikt źle nie ponumerował. Chodzi o sposób cięcia.
+004| W tym filmie przejdziesz od PDF do bloczków gotowych do sprzedaży.
+005| Bez pomieszanych numerów, zmniejszonych losów i marnowania papieru.
+006| A jeśli chcesz: jak oddać wszystko drukarni z jasnym zamówieniem.
+007| Przykład jest zmyślony: orkiestra dęta potrzebuje tuby.
+008| Sprzeda 800 losów, a każdy z 20 muzyków bierze bloczek po 40.
+009| Pierwsza decyzja zapada przed drukiem: ile losów na kartce.
+010| W gotowych wzorach, które daje {n:app_nome}, są trzy rozmiary.
+011| Przy 5 na kartce 800 losów to 160 kartek.
+012| Przy 8 to 100 kartek. Przy 10 to 80.
+013| Mniejsze oszczędzają papier, ale litery też maleją.
+014| Orkiestra ma nagrody z długimi nazwami, więc środek: 8.
+015| Używamy wzoru i zamawiamy numery od 1 do 800.
+016| Od razu pojawia się ostrzeżenie, które warto zrozumieć.
+017| Generator dzieli pracę na pliki po 300 numerów.
+018| Ale 300 nie dzieli się równo na kartki po 8 losów.
+019| Wpisujemy tu 200 i ostrzeżenie znika.
+020| To 4 pliki po 25 pełnych kartek. Zaraz zobaczysz, po co.
+021| I zobacz: 25 kartek po 8 to 200 losów, czyli pięć bloczków po 40.
+022| Każdy plik daje równo pięć bloczków, bez luźnych losów.
+023| Teraz kartka. Tu wybierasz papier, margines i liczbę losów.
+024| Margines to biały pas, którego wiele drukarek nie sięga.
+025| Ustawiony jest na 5 milimetrów. A gdyby jeden więcej?
+026| Zobacz przy 6: zamiast 8 mieści się tylko 5.
+027| Ze 100 kartek robi się 160, przez jeden milimetr.
+028| Zmieniaj margines, tylko gdy drukarka ucina brzeg wzoru.
+029| Wracamy do 5 i na kartce znów jest 8.
+030| Potem włączamy tę opcję: {t:web_marcas}.
+031| To krótkie kreski na marginesach, które pokazują, gdzie ciąć.
+032| Potrzebują marginesu co najmniej 3 milimetry.
+033| Są tylko, gdy szablon to jeden powtórzony los, jak nasz.
+034| Jeśli twój PDF to już cała kartka, tnij po liniach wzoru.
+035| Przed generowaniem jeszcze wybór, który zależy od cięcia.
+036| To opcja {t:web_ordem}, ma dwie możliwości.
+037| {t:web_ordem_folha} to zwykła: numery idą w obrębie kartki.
+038| Przy {t:web_ordem_pilha} idą z kartki na kartkę, w tym samym miejscu.
+039| Wtedy tniesz wszystkie kartki pliku naraz.
+040| Każdy stosik wychodzi po kolei: od 1 do 25, potem od 26 do 50.
+041| Kładziesz stosiki na siebie i gotowe.
+042| Świetne z dobrą gilotyną. Bez niej zostań przy zwykłej.
+043| Orkiestra nie ma gilotyny do grubych stosów, więc kartka po kartce.
+044| Nazywamy pliki i klikamy {t:gerar}.
+045| Cztery pliki przychodzą razem w skompresowanym folderze.
+046| Każda nazwa mówi o numerach: 1 do 200, 201 do 400.
+047| Nie drukuj od razu wszystkiego. Tylko stronę 1 pierwszego pliku.
+048| Znajdź opcję rozmiaru, w każdym programie nazywa się inaczej.
+049| Wybierz „Rozmiar rzeczywisty” albo 100 procent. Nigdy „Dopasuj do strony”.
+050| Sprawdź też, czy w drukarce ustawiony jest ten sam papier, A4.
+051| Teraz linijka. Nasz los powinien mieć około 98 na 70 milimetrów.
+052| Jeśli jest wyraźnie mniejszy, drukarka zmniejszyła stronę.
+053| Sprawdź też cztery brzegi: czy czegoś nie brakuje?
+054| I przeczytaj najmniejszy tekst z odległości, w jakiej trzyma się los.
+055| Przy druku czarno-białym sprawdź, czy jasne kolory są czytelne.
+056| Na koniec napisz długopisem, którego użyjecie, i potrzyj.
+057| Na błyszczącym papierze tusz może się rozmazać. Na matowym schnie szybko.
+058| Jaki papier? Zwykły wystarczy, gdy losy sprzedadzą się w jedno popołudnie.
+059| Miesiąc w portfelach? Papier 160 g wytrzyma lepiej.
+060| Przed zakupem ryzy sprawdź w instrukcji, co przyjmuje drukarka.
+061| Potem drukuj plik po pliku i trzymaj stosy osobno.
+062| Na każdym stosie połóż kartkę z jego numerami.
+063| Gdy drukarka się zatnie, wiesz dokładnie, gdzie stanęła.
+064| Daj tuszowi kilka minut, zanim złożysz lub potniesz.
+065| Gdy kończy się tusz, ostatnie wychodzą blade: sprawdź je wcześniej.
+066| Czas na cięcie. Spójrz na kolejność numerów na kartce.
+067| Jak tekst: od lewej do prawej i od góry do dołu.
+068| Pierwsza kartka ma 1 do 8. Druga 9 do 16.
+069| Najprościej ciąć po jednej kartce.
+070| Tniesz, układasz osiem po kolei i bierzesz następną.
+071| Przy 100 kartkach to długo trwa, ale trudno się pomylić.
+072| Z gilotyną można ciąć pięć kartek naraz.
+073| Czemu pięć? Bo 5 kartek po 8 to 40 losów: cały bloczek.
+074| Trzymaj mocno: jak jedna ucieknie, jej losy wyjdą krzywo.
+075| Najpierw cięcie przez środek z góry na dół, potem reszta.
+076| Po cięciu masz osiem kupek po pięć losów.
+077| Na wierzchu są numery od 1 do 8. Ułóż kupki w tej kolejności.
+078| Teraz weź z każdej los z wierzchu, od pierwszej do ósmej.
+079| Masz od 1 do 8. Powtórz i jest od 9 do 16.
+080| Po pięciu rundach bloczek jest gotowy i po kolei.
+081| Pociąłem wszystko razem bez tej opcji, więc 9 szło po 1.
+082| Postukaj bloczkiem o stół, żeby wyrównać stronę z odcinkiem.
+083| Odcinek to pasek po lewej z tym samym numerem.
+084| Zszyj tam, przy brzegu, dwiema zszywkami.
+085| Sprzedawca odrywa los, a odcinek zostaje w bloczku.
+086| Bez perforacji najpierw zegnij wzdłuż przerywanej linii, przy linijce.
+087| Po mocnym zagięciu papier rwie się dużo lepiej.
+088| Na każdy bloczek daj okładkę z pierwszym i ostatnim numerem.
+089| I sprawdź oba przed wydaniem. To dziesięć sekund na bloczek.
+090| Zawsze coś się zdarzy. Powiedzmy, że los 250 się podarł.
+091| Nie generuj od nowa. Plik jest już na komputerze.
+092| Numer 250 jest w drugim pliku, który zaczyna się od 201.
+093| Znajdź jego stronę: tu to strona 7, od 249 do 256.
+094| Wydrukuj tylko ją, wytnij 250 i zniszcz pozostałe siedem.
+095| To ważne: te siedem już istnieje, nie może być dwóch takich samych.
+096| Podarty los też zniszcz, z tego samego powodu.
+097| Był już sprzedany? Wymień go od razu i zapisz.
+098| Bez gilotyny lub przy tysiącach losów zapytaj o cenę w drukarni.
+099| Jest do tego przycisk: {t:web_ficha_descarregar}.
+100| To jedna strona z zamówieniem: ilość, strony, papier i kolor.
+101| Mówi też, że numery są już w PDF, żeby nie dodać ich dwa razy.
+102| Dwie rzeczy dopisujesz ręcznie: perforację i losy w bloczku.
+103| Wyślij kartę z plikami PDF i poproś o wydruk próbny.
+104| Poproś o rozmiar rzeczywisty, 100 procent, i zmierz próbkę.
+105| Zapytaj też o termin i zostaw kilka dni zapasu.
+106| Powiedz, że PDF nie ma spadów, by sprawdzili, czy są potrzebne.
+107| I ustal, kto układa losy po kolei: oni czy orkiestra.
+108| Drukarnia tnie wiele kartek naraz, a już widać, czym to grozi.
+109| W skrócie: rozmiar dobierz do tego, kto będzie czytał los.
+110| Ustaw maksimum na plik i włącz znaczniki cięcia.
+111| Wydrukuj kartkę w 100 procentach i ją zmierz.
+112| Tnij po kartce albo po bloczku i układaj po kolei.
+113| Numery na okładkę, a pliki zachowaj do losowania.
+114| W opisie jest poradnik dla drukarni, wyślij go wykonawcy.
+115| Z bloczkami w ręku zostaje sprzedać je i pilnować pieniędzy.
+116| O tym jest film o sprzedaży i rozliczeniu. Udanego cięcia!

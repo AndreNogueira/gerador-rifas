@@ -1,0 +1,118 @@
+001| Són les onze de la nit, i el tresorer compta els diners per tercer cop.
+002| Hi hauria d'haver 801 euros a la caixa. N'hi ha 789.
+003| Falten dotze euros, i a la sala hi ha dotze persones que han venut butlletes.
+004| Qui s'ha equivocat? En aquest vídeo ho descobrim, en menys d'un minut.
+005| Però només és possible perquè la feina es va fer abans de la primera venda.
+006| Veureu com preparar les llistes, repartir les butlletes i tancar comptes.
+007| El cas és inventat: un club de patinatge vol patins per deixar.
+008| Té 600 butlletes a 1 euro i 50, i dotze persones per vendre.
+009| Comenceu pel repartiment. 600 butlletes entre dotze: 50 cadascú.
+010| No doneu butlletes a l'atzar. Doneu sempre números seguits.
+011| Amb números seguits, una línia basta per dir què s'ha endut cadascú.
+012| El {n:app_nome} fa el repartiment per vosaltres, amb un sol camp.
+013| A {t:max_ficheiro} escrivim 50.
+014| El resum diu ara 12 PDF. Un fitxer per a cada persona.
+015| El primer va de l'1 al 50, el segon del 51 al 100, i així fins al 600.
+016| Generem, imprimim i fem dotze talonaris.
+017| Ara, el full més important de la rifa, i el generador el fa.
+018| A {t:web_entrega_por_bloco} escriviu 50 i cliqueu aquest botó:
+019| {t:web_folha_entrega}.
+020| Surt una línia per talonari, amb el primer i l'últim número.
+021| I lloc per a venedor, data, venudes, tornades i rúbrica.
+022| La persona rubrica quan s'endú el talonari, i s'apunta el que torna.
+023| Sembla molt per a una rifa. A les onze de la nit ho agraireu.
+024| I si algú ho ven tot i en vol més? No en tragueu del veí.
+025| Demaneu un talonari a qui ha plegat de vendre i signeu el canvi.
+026| Així, cada número té sempre un sol responsable.
+027| Qui ven necessita la seva llista. La fa aquest botó:
+028| {t:web_folha_controlo}.
+029| Surt una línia per butlleta, amb lloc per a nom, contacte i pagament.
+030| Si demaneu la llista sencera, surten els 600 números seguits.
+031| Per a un sol talonari, canvieu els números abans de clicar.
+032| De l'1 al 50 són dues pàgines: 36 línies cadascuna.
+033| Després del 51 al 100, i fins a l'últim talonari. Són dotze cops.
+034| Al final, torneu a posar de l'1 al 600, per no equivocar-vos.
+035| Subjecteu cada llista al seu talonari. Van sempre junts.
+036| I que escriguin només el que cal: un nom i un contacte, res més.
+037| Si es ven en una parada amb ordinador, hi ha una altra manera.
+038| El botó {c:web_exportar_csv} dona la mateixa llista per a Excel o Calc.
+039| Té una línia per butlleta, amb Nom, Contacte i Pagat buits.
+040| Ompliu una línia per venda i poseu una x al pagament.
+041| L'avantatge és el filtre: amb dos clics veieu qui falta pagar.
+042| Trieu una sola manera. Dues llistes alhora acaben sempre diferents.
+043| Una persona escriu, i les altres li pregunten.
+044| Abans d'anar a vendre, compteu el canvi i apunteu la quantitat.
+045| Aquests diners no són de la rifa. Si no els separeu, no quadra mai.
+046| En vendre, l'ordre dels gestos compta.
+047| Primer els diners, després la línia a la llista, i al final la butlleta.
+048| Qui arrenca la butlleta primer s'oblida d'escriure la línia.
+049| Al talonari queda el taló, amb el mateix número que la butlleta.
+050| És la segona prova: si la llista es mulla, els talons ho expliquen.
+051| I quan algú diu «et pago demà»? Passa sempre.
+052| Escriviu el nom, deixeu el pagament en blanc i quedeu-vos la butlleta.
+053| Digueu que el número es guarda fins dissabte, i després torna a la venda.
+054| La butlleta només canvia de mans quan canvien els diners.
+055| Recordeu bé aquesta frase. La necessitarem a les onze de la nit.
+056| Hi ha compradors que perden la butlleta, o obliden el número.
+057| Per a ells, el generador escriu un missatge. El botó és aquest:
+058| {t:web_msg_comprador_botao}.
+059| Escriviu el número de la butlleta, el nom i quan és el sorteig.
+060| A sota apareix el text, a punt per enviar.
+061| Aquest botó obre WhatsApp amb el missatge: {t:web_msg_comprador_whatsapp}.
+062| Sou vosaltres qui trieu la persona i premeu enviar.
+063| El generador no desa nom ni número, i no envia res tot sol.
+064| Envieu-lo després de cobrar: diu que la butlleta està confirmada.
+065| No deixeu els comptes per al final. Marqueu un dia a la setmana.
+066| Aquell dia, cadascú lliura els diners i diu quantes butlletes ha venut.
+067| Que comptin dues persones, una rere l'altra, sense dir la quantitat.
+068| Si totes dues arriben al mateix, està comptat.
+069| El compte es fa a la {t:web_calculadora}, més avall a la pàgina.
+070| La secció es diu {t:web_reconciliar_titulo}.
+071| Algú ha venut 20 butlletes a 1 euro i 50, i lliura 30 euros.
+072| Escrivim els tres valors, i la pàgina respon: quadra.
+073| I si falten o sobren diners, la pàgina diu quants.
+074| Que sobri també és un error: sovint una venda que ningú va apuntar.
+075| Els diners van a un sobre, amb la data i l'import a fora.
+076| Així, cap error té més de set dies.
+077| Un error de set dies encara es recorda. Un de dos mesos, no.
+078| El dia abans del sorteig tornen tots els talonaris, venuts o no.
+079| Compteu primer les butlletes per vendre: el club en té 66.
+080| Si n'hi havia 600 i en sobren 66, se n'han venut 534.
+081| Escriviu els números que sobren. Els seguits van en un interval.
+082| Afegiu-hi les butlletes malmeses, que queden anul·lades.
+083| I les que algú va prometre pagar? Es paguen avui, o no entren.
+084| Decidiu-ho abans i digueu-ho als venedors. Després és injust.
+085| Aquesta llista va al camp {t:web_saltar}, a la pàgina del sorteig.
+086| Ensenyeu-la a tothom abans de sortejar, i no la toqueu més.
+087| Si heu omplert la llista a l'ordinador, hi ha una drecera:
+088| {t:web_sorteio_lista}.
+089| Obriu el fitxer i trieu les files amb el pagament ple.
+090| Només entren les butlletes pagades, i els noms queden al vostre aparell.
+091| Tornem a la caixa. Van ser 534 butlletes, a 1 euro i 50.
+092| A la calculadora escrivim 534 venudes i 789 euros a la mà.
+093| Havien de ser 801 euros. La pàgina diu que en falten 12.
+094| Dotze euros són vuit butlletes.
+095| Ja no busquem diners. Busquem vuit línies en una llista.
+096| L'última setmana, amb presses, ningú va comptar talonari a talonari.
+097| Fem ara els comptes, amb el full de lliurament dels talonaris.
+098| Per a cada talonari: 50, menys les tornades, a 1 euro i 50.
+099| Si coincideix amb el sobre d'aquella persona, passem al següent.
+100| Onze talonaris quadren. El setè, del 301 al 350, no.
+101| Ha venut les 50 butlletes, i devia 75 euros. N'ha lliurat 63.
+102| Obrim la seva llista: vuit línies amb nom i sense marca.
+103| Són vuit butlletes de qui va dir «et pago demà».
+104| Ningú ha agafat diners. Algú va ser amable
+105| i va donar les butlletes abans de cobrar.
+106| Són vuit trucades, i la caixa quadra abans del sorteig.
+107| Sense les llistes, era una sospita sobre dotze persones.
+108| Amb elles, és una conversa entre amics i un avís per a la pròxima.
+109| Lliurats els premis, feu un full final amb quatre xifres.
+110| Butlletes venudes, diners rebuts, costos i quant ha sobrat.
+111| Aquest full és per ensenyar a tothom, i ajuda per a l'any que ve.
+112| Les llistes tenen noms i contactes. Quan no calguin, destruïu-les.
+113| Si l'associació ha de guardar documents, pregunteu quant temps.
+114| En resum: un talonari i una llista per persona, amb números seguits.
+115| Primer els diners, després la línia, i al final la butlleta.
+116| Comptes cada setmana, i la llista del que sobra abans del sorteig.
+117| Els enllaços al generador i a la calculadora són a la descripció.
+118| Bones vendes, i que la caixa quadri a la primera.

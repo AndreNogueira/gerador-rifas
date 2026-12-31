@@ -512,3 +512,21 @@
     margin: 8px 0;
   }
 }
+
+// alvos de 44 px na escolha do desenho dos crachás (#514)
+.crachas-tipo label {
+  min-height: 2.75rem;
+  align-items: center;
+}
+
+// a lista de nomes dos crachás (#514): o aspeto dos outros campos (o `textarea` não o herda)
+.crachas-lista textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px 12px;
+  border: var(--borda) solid var(--linha);
+  border-radius: var(--raio-c);
+  background: var(--campo);
+  color: var(--texto);
+  resize: vertical;
+}

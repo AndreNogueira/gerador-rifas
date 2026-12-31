@@ -1,0 +1,551 @@
+1
+00:00:00,000 --> 00:00:04,857
+Isto é uma folha com cinco bilhetes
+de rifa, numerados, com talão.
+
+2
+00:00:04,937 --> 00:00:09,421
+Daqui a dez minutos vai saber
+fazer trezentos iguais a estes.
+
+3
+00:00:09,501 --> 00:00:14,957
+E não é só imprimir: vai saber que
+preço pedir, quem ficou com cada número
+
+4
+00:00:15,037 --> 00:00:18,996
+e como sortear sem que ninguém
+desconfie do resultado.
+
+5
+00:00:19,076 --> 00:00:24,308
+Vamos fazer uma rifa inteira,
+do princípio ao fim, no Gerador de Rifas.
+
+6
+00:00:24,388 --> 00:00:28,572
+Funciona no browser, sem criar
+conta e sem instalar nada.
+
+7
+00:00:28,652 --> 00:00:34,557
+O nosso caso é inventado: um grupo de
+teatro que quer fatos novos para uma peça.
+
+8
+00:00:34,637 --> 00:00:40,620
+Precisa de juntar trezentos
+euros e tem um mês até à estreia.
+
+9
+00:00:40,700 --> 00:00:45,034
+Antes de abrir o computador,
+há quatro coisas a decidir.
+
+10
+00:00:45,114 --> 00:00:51,024
+A primeira são os prémios. O grupo tem
+três: um cabaz, um jantar e um livro.
+
+11
+00:00:51,104 --> 00:00:57,250
+A segunda é a data do sorteio, que será
+no dia da estreia, à frente do público.
+
+12
+00:00:57,330 --> 00:01:01,743
+A terceira é a licença,
+e esta não pode ficar para o fim.
+
+13
+00:01:01,823 --> 00:01:07,969
+Em Portugal, pergunte na câmara municipal
+se a sua rifa precisa de autorização.
+
+14
+00:01:08,049 --> 00:01:11,831
+As regras mudam conforme
+o país e o tipo de rifa.
+
+15
+00:01:11,911 --> 00:01:14,511
+E a resposta pode demorar semanas.
+
+16
+00:01:14,591 --> 00:01:17,900
+Por isso, pergunte
+primeiro e venda depois.
+
+17
+00:01:17,980 --> 00:01:22,708
+A quarta decisão é o preço,
+e aqui não vale a pena adivinhar.
+
+18
+00:01:22,788 --> 00:01:28,304
+O site tem uma página chamada
+«Calculadora de rifa», que faz as contas.
+
+19
+00:01:28,384 --> 00:01:34,057
+Em «Custo dos prémios» escrevemos 90
+euros, porque o livro foi oferecido.
+
+20
+00:01:34,137 --> 00:01:38,313
+Em «Outros custos» pomos 30
+euros, para papel e tinta.
+
+21
+00:01:38,393 --> 00:01:41,703
+O bilhete custa 2 euros,
+e vamos fazer 300.
+
+22
+00:01:41,783 --> 00:01:46,274
+Só falta uma pergunta honesta:
+quantos vamos mesmo vender?
+
+23
+00:01:46,354 --> 00:01:52,583
+Quase nunca se vende tudo,
+por isso escrevemos 70 por cento.
+
+24
+00:01:53,083 --> 00:01:58,126
+Se vender tudo, o grupo recebe
+600 euros e fica com 480 de lucro.
+
+25
+00:01:58,206 --> 00:02:03,643
+Se vender 70 por cento, o lucro é
+de 300 euros. É mesmo o que precisa.
+
+26
+00:02:03,723 --> 00:02:08,608
+E repare neste número: bastam 60
+bilhetes para pagar os custos.
+
+27
+00:02:08,688 --> 00:02:13,101
+A partir do bilhete 61, tudo
+o que entra é para os fatos.
+
+28
+00:02:13,181 --> 00:02:18,697
+Se o lucro não chegasse, era agora
+que mudávamos o preço ou os prémios.
+
+29
+00:02:18,777 --> 00:02:25,400
+Experimente dois ou três preços
+antes de avançar. Não custa nada.
+
+30
+00:02:25,900 --> 00:02:30,538
+Este botão leva-nos ao gerador,
+já com os 300 números escritos.
+
+31
+00:02:30,618 --> 00:02:34,806
+A página tem quatro passos,
+numerados de cima para baixo.
+
+32
+00:02:34,886 --> 00:02:39,674
+O primeiro é o desenho. Quem tem
+um modelo em PDF carrega-o aqui.
+
+33
+00:02:39,754 --> 00:02:43,568
+Nós não temos nenhum,
+e por isso abrimos esta opção:
+
+34
+00:02:43,648 --> 00:02:47,863
+«Não tem modelo?
+Escolha um desenho pronto».
+
+35
+00:02:47,943 --> 00:02:53,629
+Há 25 desenhos, para o Natal, para a
+escola, para os bombeiros, para o verão.
+
+36
+00:02:53,709 --> 00:02:57,448
+Para um grupo de teatro,
+o desenho Cinema fica bem.
+
+37
+00:02:57,528 --> 00:03:03,215
+Em «Bilhetes por folha A4» deixamos 5,
+para um bilhete grande e fácil de ler.
+
+38
+00:03:03,295 --> 00:03:07,857
+Agora escrevemos o título,
+Rifa da Estreia, e o nome do grupo.
+
+39
+00:03:07,937 --> 00:03:11,602
+À medida que escreve,
+o bilhete muda à sua frente.
+
+40
+00:03:11,682 --> 00:03:15,646
+Depois, os três prémios,
+do maior para o mais pequeno.
+
+41
+00:03:15,726 --> 00:03:19,989
+Escreva curto: um prémio que
+cabe numa linha lê-se melhor.
+
+42
+00:03:20,069 --> 00:03:25,231
+E não prometa nada que ainda não
+tenha na mão ou combinado com alguém.
+
+43
+00:03:25,311 --> 00:03:30,323
+Escolhemos a data do sorteio no
+calendário e pomos o preço, 2 euros.
+
+44
+00:03:30,403 --> 00:03:35,041
+Se a licença tiver um número,
+este campo serve para o escrever.
+
+45
+00:03:35,121 --> 00:03:41,189
+Quando estiver tudo certo,
+carregamos em «Usar este desenho».
+
+46
+00:03:42,689 --> 00:03:46,952
+O passo 2, que é a letra dos
+números, ficou feito sozinho.
+
+47
+00:03:47,032 --> 00:03:53,400
+E à direita já aparece a primeira
+folha, com números verdadeiros.
+
+48
+00:03:53,900 --> 00:03:58,172
+No passo 3 dizemos que números
+queremos: de 1 até 300.
+
+49
+00:03:58,252 --> 00:04:03,249
+O campo «Algarismos» está em 4,
+e por isso o primeiro sai 0001.
+
+50
+00:04:03,329 --> 00:04:08,568
+Os zeros à esquerda não são enfeite:
+mantêm tudo pela ordem certa.
+
+51
+00:04:08,648 --> 00:04:13,001
+Repare que o número aparece
+duas vezes em cada bilhete.
+
+52
+00:04:13,081 --> 00:04:17,998
+Um fica no talão, com quem vende.
+O outro vai com quem compra.
+
+53
+00:04:18,078 --> 00:04:23,236
+Se houver uma dúvida no dia do
+sorteio, é este par que a resolve.
+
+54
+00:04:23,316 --> 00:04:27,588
+Por isso, combine já quem
+guarda os talões até ao fim.
+
+55
+00:04:27,668 --> 00:04:32,101
+Ligamos também «Marcas de corte»,
+para cortar a direito.
+
+56
+00:04:32,181 --> 00:04:38,388
+São traços curtos nas margens da folha,
+que mostram por onde passar a tesoura.
+
+57
+00:04:38,468 --> 00:04:44,110
+Este resumo diz o que vai sair:
+300 números, 1 PDF, 60 folhas de papel.
+
+58
+00:04:44,190 --> 00:04:49,720
+Leia-o sempre. É aqui que
+se apanha um zero a mais.
+
+59
+00:04:49,800 --> 00:04:54,092
+No passo 4 falta só dar um nome
+aos ficheiros. É obrigatório.
+
+60
+00:04:54,172 --> 00:04:59,825
+Antes de gerar, abrimos a pré-visualização
+em grande e lemos um bilhete inteiro.
+
+61
+00:04:59,905 --> 00:05:03,265
+Leia-o como se fosse a
+pessoa que o vai comprar.
+
+62
+00:05:03,345 --> 00:05:08,569
+O título está certo? A data está certa?
+Os prémios estão pela ordem certa?
+
+63
+00:05:08,649 --> 00:05:13,443
+Corrigir agora custa um minuto.
+Depois de impresso, custa 60 folhas.
+
+64
+00:05:13,523 --> 00:05:18,678
+Está tudo bem, por isso
+carregamos em «Gerar PDFs».
+
+65
+00:05:21,178 --> 00:05:26,903
+O gerador escreve os números todos e, no
+fim, confere o ficheiro página a página.
+
+66
+00:05:26,983 --> 00:05:31,490
+Quando aparece esta linha verde,
+o PDF está pronto e verificado.
+
+67
+00:05:31,570 --> 00:05:35,862
+Carregamos em «Descarregar»,
+e o ficheiro fica no computador.
+
+68
+00:05:35,942 --> 00:05:42,100
+O nome diz logo que números tem
+lá dentro, do primeiro ao último.
+
+69
+00:05:42,600 --> 00:05:48,252
+Ao imprimir, há um erro que estraga
+muitas rifas: a opção «Ajustar à página».
+
+70
+00:05:48,332 --> 00:05:55,266
+Essa opção encolhe os bilhetes.
+Escolha «Tamanho real», ou 100 por cento.
+
+71
+00:05:55,766 --> 00:06:00,450
+Imprima primeiro uma única folha,
+corte um bilhete e pegue nele.
+
+72
+00:06:00,530 --> 00:06:05,288
+Lê-se bem? Há espaço para escrever
+o nome? Então imprima o resto.
+
+73
+00:06:05,368 --> 00:06:12,302
+Papel normal serve. Se o bilhete vai
+andar em bolsos, use um mais grosso.
+
+74
+00:06:13,802 --> 00:06:18,486
+Corte uma folha de cada vez e
+junte os bilhetes logo pela ordem.
+
+75
+00:06:18,566 --> 00:06:25,420
+Se cortar um monte de folhas juntas,
+os números saltam de cinco em cinco.
+
+76
+00:06:25,500 --> 00:06:29,962
+Agora vem a parte em que muitas
+rifas se baralham: a venda.
+
+77
+00:06:30,042 --> 00:06:35,814
+O botão «Folha de controlo» dá uma lista
+de todos os números, para imprimir.
+
+78
+00:06:35,894 --> 00:06:41,896
+Cada linha tem espaço para o nome, para
+o contacto e para marcar quem já pagou.
+
+79
+00:06:41,976 --> 00:06:47,362
+O grupo tem dez pessoas a vender,
+e cada uma leva 30 bilhetes seguidos.
+
+80
+00:06:47,442 --> 00:06:52,751
+A primeira leva do 1 ao 30, a segunda
+do 31 ao 60, e assim por diante.
+
+81
+00:06:52,831 --> 00:06:58,141
+Anote quem levou cada maço.
+Se faltar dinheiro, sabe a quem perguntar.
+
+82
+00:06:58,221 --> 00:07:03,376
+E peça os talões de volta com o
+dinheiro, uns dias antes do sorteio.
+
+83
+00:07:03,456 --> 00:07:08,457
+Quem prefere o computador usa
+«Exportar lista», que abre no Excel.
+
+84
+00:07:08,537 --> 00:07:13,770
+E antes de fechar a página, carregue
+em «Guardar para a próxima vez».
+
+85
+00:07:13,850 --> 00:07:20,200
+Assim, se precisar de mais bilhetes,
+encontra tudo como deixou.
+
+86
+00:07:20,700 --> 00:07:25,653
+Chegou o dia da estreia. O grupo
+vendeu 240 bilhetes, do 1 ao 240.
+
+87
+00:07:25,733 --> 00:07:29,694
+Abrimos a página «Sorteio»
+e escrevemos de 1 até 300.
+
+88
+00:07:29,774 --> 00:07:34,726
+Em «Saltar números» tiramos os que
+ninguém comprou, do 241 ao 300.
+
+89
+00:07:34,806 --> 00:07:40,598
+Fechamos esta lista antes de pedir o
+código, porque mudá-la muda o resultado.
+
+90
+00:07:40,678 --> 00:07:43,877
+Como há três prémios,
+pedimos três números.
+
+91
+00:07:43,957 --> 00:07:48,070
+Falta o mais importante:
+o «Código público do sorteio».
+
+92
+00:07:48,150 --> 00:07:54,171
+É este código que decide o resultado,
+por isso ninguém do grupo o pode escolher.
+
+93
+00:07:54,251 --> 00:07:59,661
+Este botão vai buscá-lo ao drand,
+uma fonte pública de números ao acaso.
+
+94
+00:07:59,741 --> 00:08:04,770
+O grupo anunciou a hora antes de
+vender, e a venda já está fechada.
+
+95
+00:08:04,850 --> 00:08:07,951
+Agora sim: «Sortear».
+
+96
+00:08:09,451 --> 00:08:14,861
+O primeiro número ganha o cabaz,
+o segundo o jantar, o terceiro o livro.
+
+97
+00:08:14,941 --> 00:08:20,198
+Copiamos a ligação e pomo-la no grupo
+de mensagens e na porta da sala.
+
+98
+00:08:20,278 --> 00:08:24,011
+Com ela, qualquer pessoa
+repete o sorteio em casa.
+
+99
+00:08:24,091 --> 00:08:30,187
+Com os mesmos dados sai sempre o mesmo
+resultado. Não é preciso acreditar em nós.
+
+100
+00:08:30,267 --> 00:08:36,720
+Se quiser um momento de palco,
+faça também o «Cartão do vencedor».
+
+101
+00:08:36,800 --> 00:08:41,935
+No fim da noite, as contas:
+240 bilhetes a 2 euros são 480 euros.
+
+102
+00:08:42,015 --> 00:08:47,793
+Em «Reconciliar vendas» escrevemos o
+que se vendeu e o que está na caixa.
+
+103
+00:08:47,873 --> 00:08:54,249
+Bate certo. Tirando os 120 de custos,
+ficam 360 euros para os fatos.
+
+104
+00:08:54,329 --> 00:08:58,100
+Vamos recapitular, para
+poder fazer isto amanhã.
+
+105
+00:08:58,180 --> 00:09:03,557
+Pergunte pela licença, faça as
+contas e só depois escolha o desenho.
+
+106
+00:09:03,637 --> 00:09:08,612
+Leia a pré-visualização com calma
+e imprima uma folha de teste.
+
+107
+00:09:08,692 --> 00:09:13,105
+Anote quem leva cada maço e
+guarde os talões até ao fim.
+
+108
+00:09:13,185 --> 00:09:18,160
+E anuncie a hora do sorteio antes
+de vender o primeiro bilhete.
+
+109
+00:09:18,240 --> 00:09:24,659
+A ligação para o gerador e para um exemplo
+com todas as contas está na descrição.
+
+110
+00:09:24,739 --> 00:09:29,714
+Se já tem um desenho feito no Canva,
+o próximo vídeo é para si.
+
+111
+00:09:29,794 --> 00:09:33,300
+Boa sorte com a sua rifa.

@@ -1,0 +1,532 @@
+1
+00:00:00,000 --> 00:00:05,096
+Sabato sera, il banco pieno, e la
+solita domanda: quanto costa l'acqua?
+
+2
+00:00:05,176 --> 00:00:09,397
+Chi serve non sente, fa i
+conti a mente e cerca il resto.
+
+3
+00:00:09,477 --> 00:00:12,167
+E intanto la fila resta ferma.
+
+4
+00:00:12,247 --> 00:00:16,030
+In questo video risolviamo
+con tre cose di carta.
+
+5
+00:00:16,110 --> 00:00:21,643
+Un listino che si legge da lontano,
+buoni numerati ed etichette.
+
+6
+00:00:21,723 --> 00:00:26,163
+Tutto nel Generatore di lotteria,
+nel browser, senza creare un account.
+
+7
+00:00:26,243 --> 00:00:32,700
+L'esempio è inventato: la Festa della
+Piazza, organizzata dagli abitanti.
+
+8
+00:00:33,200 --> 00:00:36,853
+Prima di scrivere i prezzi,
+c'è una decisione da prendere.
+
+9
+00:00:36,933 --> 00:00:41,730
+Ogni banco incassa soldi,
+o una sola cassa vende gettoni?
+
+10
+00:00:41,810 --> 00:00:47,368
+Con i soldi a ogni banco,
+servono resto e fiducia dappertutto.
+
+11
+00:00:47,448 --> 00:00:53,006
+Con i gettoni i soldi stanno in un
+posto solo, con una o due persone.
+
+12
+00:00:53,086 --> 00:00:58,110
+Chi serve riceve solo buoni.
+Niente resto, e mani pulite.
+
+13
+00:00:58,190 --> 00:01:02,606
+In una festa piccola, con un
+solo banco, i soldi bastano.
+
+14
+00:01:02,686 --> 00:01:08,168
+Alla Festa della Piazza ci sono bar
+e cucina, quindi usiamo i gettoni.
+
+15
+00:01:08,248 --> 00:01:13,958
+Ma serve una regola: cosa succede
+a quelli che avanzano la sera?
+
+16
+00:01:14,038 --> 00:01:19,672
+Si rendono in cassa fino a una certa
+ora, per esempio. Decida e lo scriva.
+
+17
+00:01:19,752 --> 00:01:25,082
+Chi compra deve saperlo prima
+di cambiare i soldi, non dopo.
+
+18
+00:01:25,162 --> 00:01:32,300
+Un gettone vale 50 centesimi.
+Così quasi tutti i prezzi tornano.
+
+19
+00:01:32,800 --> 00:01:35,664
+Partiamo dall'alto, da «Occasione e tema».
+
+20
+00:01:35,744 --> 00:01:41,629
+Scelta la festa, il sito propone
+il disegno e un primo elenco.
+
+21
+00:01:41,709 --> 00:01:46,309
+Sotto c'è il catalogo:
+bevande, cibo, dolci e giochi.
+
+22
+00:01:46,389 --> 00:01:50,613
+Clicchiamo ciò che vendiamo e
+togliamo ciò che non abbiamo.
+
+23
+00:01:50,693 --> 00:01:56,275
+Invece di cercare con gli occhi,
+scriva il nome nella ricerca.
+
+24
+00:01:56,355 --> 00:02:01,409
+Se manca qualcosa, scriviamo
+il nome qui e lo aggiungiamo.
+
+25
+00:02:01,489 --> 00:02:07,071
+Ogni articolo ha un disegno:
+può cambiarlo o usare una sua foto.
+
+26
+00:02:07,151 --> 00:02:12,658
+Un'immagine aiuta chi non legge
+da lontano o non parla la lingua.
+
+27
+00:02:12,738 --> 00:02:18,018
+Non metta tutto. Un elenco corto
+si legge dal fondo della fila.
+
+28
+00:02:18,098 --> 00:02:23,001
+In «Combo e menu» uniamo
+articoli che si vendono insieme.
+
+29
+00:02:23,081 --> 00:02:27,153
+Il nostro ha hamburger, patatine e bibita.
+
+30
+00:02:27,233 --> 00:02:31,003
+Gli diamo un nome e clicchiamo
+su «Aggiungi il combo».
+
+31
+00:02:31,083 --> 00:02:36,288
+Scelga qualcosa di veloce in
+cucina: sarà il più richiesto.
+
+32
+00:02:36,368 --> 00:02:42,700
+Un menu fa parlare meno:
+una parola invece di tre.
+
+33
+00:02:43,200 --> 00:02:47,592
+I prezzi possono essere nella valuta
+del suo paese. Noi vogliamo gettoni.
+
+34
+00:02:47,672 --> 00:02:51,212
+Attiviamo «Valuta inventata»
+e le diamo un nome.
+
+35
+00:02:51,292 --> 00:02:55,897
+Ora nell'elenco scriviamo quanti
+gettoni costa ogni articolo.
+
+36
+00:02:55,977 --> 00:03:00,440
+L'acqua costa 2, la bibita 3,
+le patatine 5 e l'hamburger 8.
+
+37
+00:03:00,520 --> 00:03:04,415
+Sommando, il menu farebbe 16
+gettoni. Lo vendiamo a 14.
+
+38
+00:03:04,495 --> 00:03:09,313
+Se più cose costano uguale,
+c'è «Prezzo della categoria».
+
+39
+00:03:09,393 --> 00:03:14,708
+Si scrive una volta, e tutta la
+categoria prende quel prezzo.
+
+40
+00:03:14,788 --> 00:03:19,819
+Bicchieri piccoli e grandi? Questa
+opzione dà due prezzi a ogni articolo.
+
+41
+00:03:19,899 --> 00:03:23,794
+Qui non serve, quindi la lasciamo spenta.
+
+42
+00:03:23,874 --> 00:03:28,976
+Non sa un prezzo? Lo lasci vuoto:
+esce una riga da compilare a mano.
+
+43
+00:03:29,056 --> 00:03:33,945
+E una riga non può mancare:
+quanto vale un gettone in soldi.
+
+44
+00:03:34,025 --> 00:03:39,500
+La mettiamo in «Piè di pagina»,
+così nessuno chiede.
+
+45
+00:03:40,000 --> 00:03:44,214
+Come titolo scriviamo Festa
+della Piazza e sotto la data.
+
+46
+00:03:44,294 --> 00:03:48,734
+In «Formato», A4 per il
+banco e A3 da appendere.
+
+47
+00:03:48,814 --> 00:03:53,705
+Ci sono anche cartoncini da tavolo,
+quattro per foglio, per elenchi brevi.
+
+48
+00:03:53,785 --> 00:03:57,773
+Può cambiare i colori e aggiungere
+il logo dell'associazione.
+
+49
+00:03:57,853 --> 00:04:03,348
+A destra vede il foglio come uscirà.
+Nessuna sorpresa in stampa.
+
+50
+00:04:03,428 --> 00:04:08,998
+Con pochi articoli il testo cresce,
+con molti va su colonne.
+
+51
+00:04:09,078 --> 00:04:14,721
+Quando le piace, clicchi su «Scarica PDF».
+
+52
+00:04:15,221 --> 00:04:20,188
+C'è anche «Scarica immagine»,
+comodo per il gruppo.
+
+53
+00:04:20,268 --> 00:04:24,708
+Così molti arrivano alla festa
+sapendo già cosa chiedere.
+
+54
+00:04:24,788 --> 00:04:29,227
+Stampi un foglio, lo attacchi al
+muro e faccia tre passi indietro.
+
+55
+00:04:29,307 --> 00:04:33,973
+Se deve strizzare gli occhi,
+tolga articoli o passi all'A3.
+
+56
+00:04:34,053 --> 00:04:39,774
+Se la festa è all'aperto, plastifichi
+i fogli. La pioggia li rovina.
+
+57
+00:04:39,854 --> 00:04:44,444
+Una copia per ogni banco e
+un'altra all'inizio della fila.
+
+58
+00:04:44,524 --> 00:04:51,900
+Prima di vendere cibo, veda anche
+le regole del luogo della festa.
+
+59
+00:04:52,400 --> 00:04:56,944
+Con la valuta inventata attiva,
+qui è comparsa una parte nuova.
+
+60
+00:04:57,024 --> 00:05:01,646
+Si chiama «Buoni numerati»:
+i nostri gettoni di carta.
+
+61
+00:05:01,726 --> 00:05:06,583
+Scriviamo il nome al singolare e
+quanti gettoni vale ogni foglietto.
+
+62
+00:05:06,663 --> 00:05:11,442
+Facciamo buoni da 5 gettoni,
+che in cassa costano 2 euro e mezzo.
+
+63
+00:05:11,522 --> 00:05:17,791
+Servono anche buoni da 1, o un
+prezzo di 8 non si potrebbe pagare.
+
+64
+00:05:17,871 --> 00:05:23,433
+Prima questi. Quelli da 1 gettone
+si fanno dopo, allo stesso modo.
+
+65
+00:05:23,513 --> 00:05:28,919
+Cambi titolo o colore a un tipo,
+per non confonderli al buio.
+
+66
+00:05:28,999 --> 00:05:34,092
+E il nome della festa, così
+non portano buoni di altrove.
+
+67
+00:05:34,172 --> 00:05:38,650
+Clicchiamo su «Crea i buoni numerati».
+
+68
+00:05:40,150 --> 00:05:45,242
+Siamo nel generatore, con il
+buono già scelto come modello.
+
+69
+00:05:45,322 --> 00:05:49,161
+Questa riga dice che stanno
+9 buoni per foglio A4.
+
+70
+00:05:49,241 --> 00:05:53,706
+Chiediamo i numeri da 1 a 450,
+che fanno 50 fogli giusti.
+
+71
+00:05:53,786 --> 00:05:58,722
+Con due casse, dia a
+ognuna la sua serie: A e B.
+
+72
+00:05:58,802 --> 00:06:04,443
+Si scrive in «Prefisso o serie»,
+e ogni cassa ha i suoi numeri.
+
+73
+00:06:04,523 --> 00:06:08,362
+Noi ne abbiamo una sola,
+quindi lasciamo il campo vuoto.
+
+74
+00:06:08,442 --> 00:06:13,064
+E scegliamo «Un solo PDF»,
+per avere tutto in un file.
+
+75
+00:06:13,144 --> 00:06:18,954
+Diamo un nome al file e
+clicchiamo su «Genera PDF».
+
+76
+00:06:20,454 --> 00:06:26,330
+Stampi su carta colorata,
+se può. Si confonde di meno.
+
+77
+00:06:26,410 --> 00:06:32,613
+Li tagli e li leghi a mazzi
+di 50, in ordine di numero.
+
+78
+00:06:33,113 --> 00:06:37,421
+A cosa serve il numero su
+ogni buono? A fare i conti.
+
+79
+00:06:37,501 --> 00:06:42,437
+Tenga i mazzi invenduti
+con i soldi, mai sul banco.
+
+80
+00:06:42,517 --> 00:06:47,374
+Se la cassa è partita da 1 ed
+è a 312, ha venduto 312 buoni.
+
+81
+00:06:47,454 --> 00:06:53,500
+A 2 euro e mezzo l'uno,
+in cassa ci devono essere 780 euro.
+
+82
+00:06:54,000 --> 00:06:58,568
+Manca il terzo pezzo, per chi paga
+in un posto e ritira in un altro.
+
+83
+00:06:58,648 --> 00:07:03,144
+Torniamo al listino e scendiamo
+fino a «Etichette di ritiro».
+
+84
+00:07:03,224 --> 00:07:08,579
+Esce un'etichetta per articolo:
+immagine, nome e dove si ritira.
+
+85
+00:07:08,659 --> 00:07:13,155
+In «Dove si ritira»:
+bevande al bar, cibo in cucina.
+
+86
+00:07:13,235 --> 00:07:18,089
+Scegliamo quante ne vogliamo,
+e il sito dice quanti fogli sono.
+
+87
+00:07:18,169 --> 00:07:23,094
+Non serve azzeccare subito:
+può stamparne altre durante la serata.
+
+88
+00:07:23,174 --> 00:07:27,671
+Se l'articolo ha un prezzo, può
+mostrarlo sull'etichetta o nasconderlo.
+
+89
+00:07:27,751 --> 00:07:32,390
+Un menu dà un'etichetta per
+articolo, ognuna col suo posto.
+
+90
+00:07:32,470 --> 00:07:36,823
+La persona prende l'hamburger
+in cucina e la bibita al bar.
+
+91
+00:07:36,903 --> 00:07:41,543
+Le etichette escono raggruppate
+per zona, pronte per ogni squadra.
+
+92
+00:07:41,623 --> 00:07:48,700
+Le scarichiamo, stampiamo in dimensioni
+effettive e tagliamo sulle guide.
+
+93
+00:07:50,200 --> 00:07:55,427
+Prima di aprire, faccia una prova:
+uno compra e uno serve.
+
+94
+00:07:55,507 --> 00:08:00,266
+Vediamo come funziona,
+con qualcuno che arriva affamato.
+
+95
+00:08:00,346 --> 00:08:04,793
+Legge il listino in fila e
+decide prima della cassa.
+
+96
+00:08:04,873 --> 00:08:09,710
+Vuole un menu, 14 gettoni:
+due buoni da 5 e quattro da 1.
+
+97
+00:08:09,790 --> 00:08:14,549
+Cambia soldi in buoni e consegna
+quelli di ciò che vuole mangiare.
+
+98
+00:08:14,629 --> 00:08:20,091
+Riceve le etichette, va al bar
+e in cucina, e la fila scorre.
+
+99
+00:08:20,171 --> 00:08:25,554
+Un'attenzione: barri o strappi ogni
+buono usato, così non torna in cassa.
+
+100
+00:08:25,634 --> 00:08:30,471
+Al bar e in cucina le etichette
+ricevute vanno in una scatola.
+
+101
+00:08:30,551 --> 00:08:34,608
+Alla fine, contarle dice quanto
+si è venduto di ogni cosa.
+
+102
+00:08:34,688 --> 00:08:38,666
+Quel conto vale oro per la
+spesa dell'anno prossimo.
+
+103
+00:08:38,746 --> 00:08:44,929
+E annoti il primo e l'ultimo
+numero venduto in ogni turno.
+
+104
+00:08:45,429 --> 00:08:51,125
+Riassumendo: listino corto,
+buoni numerati, etichette col posto.
+
+105
+00:08:51,205 --> 00:08:56,900
+Li faccia in quest'ordine:
+buoni ed etichette nascono dal listino.
+
+106
+00:08:56,980 --> 00:09:01,974
+La guida del listino è nella descrizione,
+con il link per iniziare.
+
+107
+00:09:02,054 --> 00:09:08,140
+Se c'è anche una lotteria,
+sul canale un video la fa per intero.
+
+108
+00:09:08,220 --> 00:09:10,500
+Buona festa.

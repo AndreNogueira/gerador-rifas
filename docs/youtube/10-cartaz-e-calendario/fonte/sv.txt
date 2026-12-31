@@ -1,0 +1,109 @@
+001| Vilken tid? Var är det? Och finns det på lördag också?
+002| Den som ordnar en fest får svara på det här tiotals gånger om dagen.
+003| Två blad svarar åt dig: en affisch och ett schema.
+004| Affischen lockar folk. Schemat säger vad som händer när.
+005| Vi gör båda i appen {n:app_nome}, i webbläsaren, utan konto.
+006| Exemplet är påhittat: en bokmässa i tre dagar på ett bibliotek.
+007| Före datorn: gör en lista över allt som ska hända.
+008| För varje sak fyra svar: vad, vilken dag, vilken tid och var.
+009| Fråga varje grupp hur lång tid de behöver för att bygga upp och plocka ner.
+010| Den tiden glöms nästan alltid och försenar hela eftermiddagen.
+011| Saknas ett svar, ring direkt den som vet.
+012| Det är lättare att ändra en blyertsrad än trettio affischer.
+013| Vår mässa har två platser: hörsalen och trädgården.
+014| Det blir sagostund, verkstad, konsert och lottdragningen.
+015| Vi börjar med schemat, för det visar om programmet går ihop.
+016| Först sedan tar vi det bästa ur det till affischen.
+017| Sidan heter {t:web_calendario_titulo}.
+018| Första valet: en typvecka eller dagar med datum.
+019| Typveckan är för sådant som återkommer, som klubbträningar.
+020| Mässan sker bara en gång, så vi väljer dagar med datum.
+021| Kan programmet ändras? Börja ändå: allt går att rätta.
+022| Vi ställer in tre datum: fredag, lördag och söndag.
+023| Behöver du fler finns {t:web_calendario_mais_dia}.
+024| De visas med veckodag, så ingen läser fel.
+025| Varje dag kan få ett namn. Fredagen är skolornas dag.
+026| Är en dag röd markerar rutan att inget händer.
+027| Nu aktiviteterna. Först sagostunden, tio till elva, i trädgården.
+028| Den är alla tre dagar, så vi kryssar alla tre här nere.
+029| Sluttiden är frivillig, men hjälper föräldrar att hämta.
+030| Skriv en gång, syns tre gånger. Det är sidans stora fördel.
+031| Till höger byggs bladet medan du skriver.
+032| Med {t:web_calendario_mais_atividade} lägger vi till lördagens verkstad.
+033| Vet du inte tiden än går det att skriva förmiddag eller eftermiddag.
+034| Vi vet: 15 till 17, i hörsalen.
+035| Så konserten, också lördag, halv fem, i hörsalen.
+036| Och här en varning: verkstaden och konserten krockar på samma plats.
+037| Hörsalen skulle ha verkstad med saxar och ett band som riggar.
+038| På pappret hade ingen märkt det.
+039| Vi flyttar konserten till halv sex, och varningen försvinner.
+040| En halvtimme emellan, för borden och instrumenten.
+041| Varningen syns bara om platsen skrivs likadant i båda.
+042| Bestäm nu vad varje plats heter, och ändra inte halvvägs.
+043| Sist lottdragningen, söndag klockan sex på kvällen.
+044| Vi slår på {t:web_calendario_destaque}, för den stunden vill ingen missa.
+045| Vi väljer design och skriver titeln: Bokmässa.
+046| I {t:web_calendario_disposicao} finns två sätt att ordna programmet.
+047| Listan visar en dag efter en annan. Den läses som en meny.
+048| Rutnätet lägger dagarna bredvid varandra och tiderna uppifrån och ner.
+049| Med få aktiviteter är listan tydligast, med många hjälper rutnätet.
+050| Vår mässa har få, så vi behåller listan.
+051| Nu papperet, och det beror på var bladet ska sitta.
+052| A3 vid entrén. A5 ryms i varje besökares hand.
+053| Dölj sluttid eller plats om bladet blir för fullt.
+054| Läs programmet högt för någon innan du sparar.
+055| Det ögonen inte längre ser hör öronen.
+056| Klart. Vi klickar på {t:web_precario_pdf} och sparar filen.
+057| En parentes, för dig som har ett fast schema och ingen fest.
+058| En klubb, ungdomsgrupp, dagcentral eller musikskola.
+059| Välj {c:web_calendario_semana_tipo}: i stället för datum får du veckodagar.
+060| De yngsta tränar måndag, onsdag och fredag halv sju.
+061| De äldre tisdag och torsdag, en timme senare.
+062| Två aktiviteter, och veckan är klar.
+063| Här slår rutnätet listan: lediga tider syns direkt.
+064| Skriv ut i september, så sitter det till sommaren.
+065| Tillbaka till bokmässan.
+066| Nu affischen, och här gäller en annan regel: säg lite.
+067| Man vill kopiera hela programmet. Gör inte det.
+068| Förbipasserande tittar tre sekunder: vad, när och var.
+069| Det är de fyra första fälten: titel, underrubrik, datum och tid, plats.
+070| Skriver du inget visas ett exempel. Skriv inte ut det av misstag.
+071| Bokmässa. Dalbiblioteket. Fredag till söndag, klockan 10 till 19.
+072| I {c:web_cartaz_programa} tar vi bara tre saker, de som drar mest folk.
+073| Sagostund, konsert och dragning, var och en med sin tid.
+074| Resten finns på schemat vid entrén. Affischen behöver inte säga allt.
+075| Och på en fri rad det folk frågar mest: fri entré.
+076| Välj samma design som schemat, så ser man att det är samma fest.
+077| De två bladen sitter ihop på samma dörr.
+078| Du kan byta de tre färgerna och lägga till logotypen.
+079| Du kan även ha ett eget foto som hela bakgrunden.
+080| Fotot hamnar bara i filen. Sidan sparar det inte.
+081| Välj ett foto utan mycket detaljer, och bara om du får använda det.
+082| För oss räcker designen. Vi tar bort fotot.
+083| En liten men nyttig sak återstår: {t:web_cartaz_link}.
+084| Vi klistrar in bibliotekets adress, och affischen får en QR-kod.
+085| I {t:web_cartaz_link_legenda} skriver vi vad som finns där: hela programmet.
+086| Då slipper folk lägga en adress på minnet.
+087| En kod utan förklaring öppnar nästan ingen.
+088| Affischen finns i A4, A3 eller A2, och texten växer med.
+089| Spara PDF:en till trycket och bilden till mobilen.
+090| A4 skrivs ut hemma. A3 och A2 på kopieringsfirma.
+091| Ute: be om tjockt papper eller plastficka.
+092| Sätt ett A4 på en dörr. Går det att läsa från andra sidan gatan?
+093| Rikta mobilen mot koden och se att rätt sida öppnas.
+094| Gör testet på papper. På skärmen ser allt läsbart ut.
+095| Fråga någon som inte var med när mässan är.
+096| För sociala medier och grupper: {t:web_precario_imagem}.
+097| Skicka bilden en vecka innan och igen dagen före.
+098| Femton väl placerade affischer slår femtio på måfå.
+099| Välj ställen där folk stannar: bageriet, skolan, hållplatsen.
+100| Fråga innan du sätter upp om platsen kräver tillstånd.
+101| Ringer telefonen nu finns svaret redan på dörren.
+102| Klart: en affisch som lockar och ett schema som visar vägen.
+103| Gör schemat först, även om du bara visar affischen.
+104| Det var det som visade konserten ovanpå verkstaden.
+105| Ändras en tid, rätta båda bladen och byt dem som redan sitter uppe.
+106| Ta ner affischerna efter festen. Bygden tackar dig.
+107| Länkarna till båda sidorna finns i beskrivningen.
+108| Finns mat på festen? Se videon om prislistan och biljetterna.
+109| Ha en bra fest.

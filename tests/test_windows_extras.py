@@ -309,3 +309,13 @@ def test_exportar_folha_de_entrega_nome_e_blocos():
     assert nome == "Entrega - Rifa de Natal.pdf" and pdf.startswith(b"%PDF")
     texto = pypdf.PdfReader(io.BytesIO(pdf)).pages[0].extract_text()
     assert "Entrega dos blocos" in texto and "A-001" in texto and "B-004" in texto
+
+
+# ------------------------------------------------------------------ crachás, certificados e marcadores (#514)
+def test_crachas_da_janela_windows_o_mesmo_dicionario_do_site():
+    """A janela (app/extras.Crachas) monta o dicionário do site (com a lista tal como está na caixa) e passa-o a `crachas.de_dict`/`criar_pdf`."""
+    from core import crachas
+    d = {"tipo": "mesa", "nomes": "Ana\n\nRui", "evento": "Festa", "texto": "", "frase": "", "data": ""}
+    x = crachas.de_dict(d)
+    assert x == crachas.Lista(tipo="mesa", nomes="Ana\n\nRui", evento="Festa") and crachas.criar_pdf(x, "pt").startswith(b"%PDF")
+    assert erro_de(crachas.criar_pdf, crachas.de_dict({**d, "nomes": "Ana\nשלום"}), "pt")[1] == "err_crachas_letra"

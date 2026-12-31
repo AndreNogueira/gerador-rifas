@@ -1,0 +1,567 @@
+1
+00:00:00,000 --> 00:00:06,521
+Dieses Los hat ein Quadrat in der Ecke.
+Ich richte die Kamera darauf.
+
+2
+00:00:07,021 --> 00:00:12,561
+Das Handy zeigt „Gültiger
+Code“ und die Losnummer.
+
+3
+00:00:12,641 --> 00:00:17,957
+In diesem Video kommt so ein
+Code auf jedes Los einer Tombola.
+
+4
+00:00:18,037 --> 00:00:22,903
+Und wir sehen, was diese Seite
+bestätigt, um es Käufern zu erklären.
+
+5
+00:00:22,983 --> 00:00:27,025
+Wir nutzen den Tombola-Generator,
+im Browser, ohne Konto.
+
+6
+00:00:27,105 --> 00:00:34,300
+Erfunden: Ein Chor verkauft
+400 Lose für eine Reise.
+
+7
+00:00:34,800 --> 00:00:39,881
+Fangen wir am Ende an:
+die Seite auf dem Handy des Käufers.
+
+8
+00:00:39,961 --> 00:00:42,648
+Oben steht „Gültiger Code“.
+
+9
+00:00:42,728 --> 00:00:47,809
+Das heißt: Diese Website hat den
+Code für dieses Los ausgegeben.
+
+10
+00:00:47,889 --> 00:00:53,868
+Darunter die Nummer. Sie muss mit
+der gedruckten übereinstimmen.
+
+11
+00:00:53,948 --> 00:00:58,281
+Dieselbe Nummer steht auf
+dem Abschnitt beim Verkäufer.
+
+12
+00:00:58,361 --> 00:01:03,068
+Bei Serien erscheint auch
+der Buchstabe vor der Nummer.
+
+13
+00:01:03,148 --> 00:01:09,579
+Dann der Name der Tombola und
+„Kennung der Tombola“. Dazu kommen wir.
+
+14
+00:01:09,659 --> 00:01:15,273
+Was, wenn jemand ein
+Zeichen im Code ändert?
+
+15
+00:01:15,773 --> 00:01:20,630
+Dann meldet die Seite
+„Ungültiger oder veränderter Code“.
+
+16
+00:01:20,710 --> 00:01:26,688
+Jeder Code trägt eine Signatur
+der Website. Ändern zerstört sie.
+
+17
+00:01:26,768 --> 00:01:32,625
+Eine ausgedachte Nummer gilt
+also nicht als Code der Seite.
+
+18
+00:01:32,705 --> 00:01:37,636
+Die Seite erscheint in der Handysprache,
+wenn es eine der 23 ist.
+
+19
+00:01:37,716 --> 00:01:42,648
+Und sie ist leicht: Sie lädt
+auch bei schwachem Netz schnell.
+
+20
+00:01:42,728 --> 00:01:48,183
+Testen Sie es mit Ihrem Handy,
+sobald das erste Los gedruckt ist.
+
+21
+00:01:48,263 --> 00:01:54,400
+Der Käufer installiert und
+tippt nichts. Die Kamera reicht.
+
+22
+00:01:54,900 --> 00:02:00,057
+Darunter steht ein Hinweis,
+den man in Ruhe lesen sollte.
+
+23
+00:02:00,137 --> 00:02:04,659
+Der Code beweist weder
+Zahlung noch Gewinn.
+
+24
+00:02:04,739 --> 00:02:09,420
+Das ist Sache der Veranstalter
+und steht in der Verkaufsliste.
+
+25
+00:02:09,500 --> 00:02:12,990
+Er unterscheidet auch
+nicht Original und Kopie.
+
+26
+00:02:13,070 --> 00:02:18,941
+Eine Kopie oder ein nachgemachtes
+Los zeigt denselben Code.
+
+27
+00:02:19,021 --> 00:02:23,464
+Im Zweifel entscheidet die Organisation.
+
+28
+00:02:23,544 --> 00:02:29,177
+Bei der Ziehung Nummer mit Abschnitt
+und Listennamen vergleichen.
+
+29
+00:02:29,257 --> 00:02:35,200
+Abschnitte und Liste bis
+zur Preisübergabe aufheben.
+
+30
+00:02:35,700 --> 00:02:39,900
+Sie wissen nun, was auf
+dem Handy erscheint.
+
+31
+00:02:39,980 --> 00:02:44,492
+Machen wir die Chorlose.
+Zuerst das Design.
+
+32
+00:02:44,572 --> 00:02:50,251
+Der QR-Code geht bei einer Vorlage
+mit einem wiederholten Los.
+
+33
+00:02:50,331 --> 00:02:56,399
+Das gilt für die Designs der Seite
+und ein einzelnes Los aus Canva.
+
+34
+00:02:56,479 --> 00:03:01,536
+Enthält Ihr PDF schon ein
+ganzes Blatt, fehlt die Option.
+
+35
+00:03:01,616 --> 00:03:06,750
+Dann exportieren Sie ein Los und
+lassen den Generator das Blatt füllen.
+
+36
+00:03:06,830 --> 00:03:12,587
+Planen Sie den Platz ein:
+Der Code braucht Luft.
+
+37
+00:03:12,667 --> 00:03:18,502
+Bei 5 Losen pro Blatt ist reichlich
+Platz, bei 10 wird es eng.
+
+38
+00:03:18,582 --> 00:03:23,638
+Wir tippen Titel Chortombola,
+Preise und Ziehungsdatum.
+
+39
+00:03:23,718 --> 00:03:28,020
+Und klicken auf „Diese Vorlage verwenden“.
+
+40
+00:03:29,520 --> 00:03:34,600
+Beim Nummernschritt
+geben wir 1 bis 400 ein.
+
+41
+00:03:35,100 --> 00:03:38,592
+Etwas weiter unten ist das
+Kästchen, das wir suchen.
+
+42
+00:03:38,672 --> 00:03:43,962
+Es heißt „Prüf-QR-Code auf jedem Los“.
+
+43
+00:03:44,462 --> 00:03:49,193
+Sie müssen keine Codes anderswo
+erstellen. Das ist erledigt.
+
+44
+00:03:49,273 --> 00:03:54,514
+Häkchen setzen, und in der
+Vorschau erscheint je ein Code.
+
+45
+00:03:54,594 --> 00:03:59,543
+Sie sehen gleich aus, sind es aber
+nicht: jeder trägt seine Nummer.
+
+46
+00:03:59,623 --> 00:04:04,281
+Bei „Position des QR-Codes“
+sucht „Automatisch“ freien Platz.
+
+47
+00:04:04,361 --> 00:04:08,144
+Oder wählen Sie eine der vier Ecken.
+
+48
+00:04:08,224 --> 00:04:13,465
+Sehen Sie: ein riesiger Code in
+der Ecke, wo die Nummer steht.
+
+49
+00:04:13,545 --> 00:04:19,630
+Die Seite warnt, er verdecke eine
+Nummer. Zurück auf automatisch.
+
+50
+00:04:19,710 --> 00:04:22,983
+Bei „Größe des QR-Codes“
+bestimmen Sie den Platz.
+
+51
+00:04:23,063 --> 00:04:28,304
+Mit Chorlogo dazu: passen beide,
+ohne sich zu berühren?
+
+52
+00:04:28,384 --> 00:04:33,261
+Zu klein, und ältere
+Kameras tun sich schwer.
+
+53
+00:04:33,341 --> 00:04:38,363
+Zu groß, und er nimmt
+Preisen und Datum Platz weg.
+
+54
+00:04:38,443 --> 00:04:44,900
+Im Zweifel etwas größer.
+Gleich testen wir auf Papier.
+
+55
+00:04:45,400 --> 00:04:49,373
+Noch dieses Feld: „Kennung der Tombola“.
+
+56
+00:04:49,453 --> 00:04:54,221
+Acht Zeichen, die die Seite
+für Ihre Tombola erzeugt.
+
+57
+00:04:54,301 --> 00:04:59,546
+Wozu? Stellen Sie sich zwei
+Weihnachtstombolas im Ort vor.
+
+58
+00:04:59,626 --> 00:05:04,951
+Eine vom Chor, eine von den
+Pfadfindern, beide mit Los 25.
+
+59
+00:05:05,031 --> 00:05:10,196
+Gleicher Name, ähnliche Nummern.
+Die Kennung ist anders.
+
+60
+00:05:10,276 --> 00:05:14,727
+Das nützt nur, wenn man Ihre kennt.
+
+61
+00:05:14,807 --> 00:05:19,813
+Schreiben Sie sie aufs
+Plakat und auf die Chorseite.
+
+62
+00:05:19,893 --> 00:05:26,218
+Wer scannt, vergleicht beide und
+sieht, ob es dieselbe Tombola ist.
+
+63
+00:05:26,298 --> 00:05:31,225
+Bewahren Sie sie auf,
+Sie brauchen sie vielleicht wieder.
+
+64
+00:05:31,305 --> 00:05:35,993
+Wird ein Bündel nass, erzeugen
+Sie nur diese Nummern neu.
+
+65
+00:05:36,073 --> 00:05:42,351
+Für gleiche Codes denselben Namen
+und dieselbe Kennung verwenden.
+
+66
+00:05:42,431 --> 00:05:48,700
+„Neue erstellen“ macht eine neue.
+Nur für eine andere Tombola.
+
+67
+00:05:49,200 --> 00:05:53,279
+Der letzte Schritt wirkt am unwichtigsten.
+
+68
+00:05:53,359 --> 00:05:58,042
+Jetzt der Dateiname,
+und hier kurz innehalten.
+
+69
+00:05:58,122 --> 00:06:02,805
+Dieser Name erscheint auf der
+Codeseite als Name der Tombola.
+
+70
+00:06:02,885 --> 00:06:08,325
+Einen Namen, den Käufer kennen:
+Chortombola, nicht „Test 2“.
+
+71
+00:06:08,405 --> 00:06:13,240
+Akzente fallen im Code weg,
+und nach zwanzig Zeichen ist Schluss.
+
+72
+00:06:13,320 --> 00:06:18,608
+Mit QR gilt eine Grenze von
+10 000 Nummern pro Auftrag.
+
+73
+00:06:18,688 --> 00:06:24,127
+Für mehr zwei Aufträge:
+1 bis 10 000, dann der Rest.
+
+74
+00:06:24,207 --> 00:06:27,681
+Bei beiden gleicher Name
+und gleiche Kennung.
+
+75
+00:06:27,761 --> 00:06:34,251
+Unsere 400 sind weit darunter.
+Wir klicken auf „PDFs erzeugen“.
+
+76
+00:06:36,751 --> 00:06:40,300
+Wir laden herunter und
+öffnen die erste Datei.
+
+77
+00:06:40,380 --> 00:06:44,686
+Vor dem Gehen klicken wir auf
+„Für das nächste Mal speichern“.
+
+78
+00:06:44,766 --> 00:06:49,676
+Alle Optionen bleiben gespeichert,
+auch QR und Kennung.
+
+79
+00:06:49,756 --> 00:06:56,700
+Nur in diesem Browser, also
+die Kennung extra notieren.
+
+80
+00:06:57,200 --> 00:07:02,267
+Was am Bildschirm lesbar ist,
+ist es auf Papier nicht immer. Testen.
+
+81
+00:07:02,347 --> 00:07:07,567
+Erstes Blatt in Originalgröße
+auf dem richtigen Drucker.
+
+82
+00:07:07,647 --> 00:07:12,560
+Mit zwei Handys scannen,
+eines davon älter.
+
+83
+00:07:12,640 --> 00:07:18,672
+Auch abends, im Licht des Festes.
+
+84
+00:07:19,172 --> 00:07:24,161
+Stimmt die Nummer auf der Seite
+mit der gedruckten überein?
+
+85
+00:07:24,241 --> 00:07:28,309
+Klappt das Scannen nicht,
+drei Dinge prüfen.
+
+86
+00:07:28,389 --> 00:07:33,533
+Größe: im Generator
+vergrößern und neu testen.
+
+87
+00:07:33,613 --> 00:07:37,834
+Tinte: verschmiert oder zu
+blass wird nicht gelesen.
+
+88
+00:07:37,914 --> 00:07:43,789
+Schnitt: Die Schere darf
+nichts vom Quadrat nehmen.
+
+89
+00:07:43,869 --> 00:07:49,704
+Testlos aufheben,
+zum Vergleich mit späteren.
+
+90
+00:07:49,784 --> 00:07:56,120
+Für die Druckerei dieses Blatt mitbringen
+und einen Probedruck verlangen.
+
+91
+00:07:56,200 --> 00:08:00,710
+Der Code nützt nur, wenn
+die Leute von ihm wissen.
+
+92
+00:08:00,790 --> 00:08:04,825
+Viele halten das Quadrat für Werbung.
+
+93
+00:08:04,905 --> 00:08:10,206
+Aufs Plakat: Richten Sie die
+Kamera auf den Code Ihres Loses.
+
+94
+00:08:10,286 --> 00:08:15,983
+Sie können es mit einem
+Los zeigen. Zehn Sekunden.
+
+95
+00:08:16,063 --> 00:08:21,364
+Und die Verkäufer sollen kurz
+erklären, wozu er da ist.
+
+96
+00:08:21,444 --> 00:08:27,062
+Etwa: Er zeigt, dass der Code
+von unserer Losseite stammt.
+
+97
+00:08:27,142 --> 00:08:31,968
+Und er zeigt Nummer und Tombola
+zum Vergleich mit dem Papier.
+
+98
+00:08:32,048 --> 00:08:37,716
+Und: Er beweist keine Zahlung,
+die steht in der Liste.
+
+99
+00:08:37,796 --> 00:08:43,335
+Alles andere bleibt:
+in Abschnitten und Liste.
+
+100
+00:08:43,415 --> 00:08:49,820
+Dort steht, wer welche Nummer
+kaufte und wer bezahlt hat.
+
+101
+00:08:49,900 --> 00:08:55,649
+Noch ein Ort für den Code:
+die „Gewinnerkarte“.
+
+102
+00:08:55,729 --> 00:09:00,986
+Nach der Ziehung erstellt die Website
+ein Blatt mit Preis und Nummer.
+
+103
+00:09:01,066 --> 00:09:05,995
+Mit Tombolanamen trägt die
+Karte auch den QR-Code.
+
+104
+00:09:06,075 --> 00:09:10,428
+Denselben Namen und dieselbe
+Kennung wie auf den Losen.
+
+105
+00:09:10,508 --> 00:09:16,340
+Wer im Saal ist, scannt und
+liest die Nummer am Handy.
+
+106
+00:09:16,420 --> 00:09:22,600
+Ein schöner Fotomoment,
+mit dem Preis daneben.
+
+107
+00:09:23,100 --> 00:09:27,824
+Vor dem Massendruck kurz prüfen.
+
+108
+00:09:27,904 --> 00:09:32,781
+QR an, ohne Nummer, Preise
+oder Datum zu verdecken.
+
+109
+00:09:32,861 --> 00:09:36,060
+Der Tombolaname ist der,
+den Käufer kennen.
+
+110
+00:09:36,140 --> 00:09:39,873
+Die Kennung ist notiert
+und steht auf dem Plakat.
+
+111
+00:09:39,953 --> 00:09:44,144
+Die Nummern sind vollständig,
+von der ersten bis zur letzten.
+
+112
+00:09:44,224 --> 00:09:47,652
+Das Testblatt wurde mit
+zwei Handys gescannt.
+
+113
+00:09:47,732 --> 00:09:53,837
+Und die Genehmigung:
+Fragen Sie bei der Gemeinde.
+
+114
+00:09:53,917 --> 00:09:59,099
+Unten finden Sie die Links zu
+Generator und Nummerierungs-Leitfaden.
+
+115
+00:09:59,179 --> 00:10:04,895
+Auf dem Kanal zeigt ein Video,
+wie alle die Ziehung prüfen können.
+
+116
+00:10:04,975 --> 00:10:08,000
+Bis dahin, guten Verkauf.

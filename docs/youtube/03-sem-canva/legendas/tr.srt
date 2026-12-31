@@ -1,0 +1,518 @@
+1
+00:00:00,000 --> 00:00:05,663
+Bu iki bilet Canva olmadan, hiçbir
+tasarım programı kullanmadan yapıldı.
+
+2
+00:00:05,743 --> 00:00:09,970
+Soldaki iki dakika sürdü.
+Sağdaki on dakika.
+
+3
+00:00:10,050 --> 00:00:14,579
+Birincisi hazır bir tasarım,
+yalnızca metni yazıyorsunuz.
+
+4
+00:00:14,659 --> 00:00:19,944
+İkincisi sitedeki bir
+düzenleyicide parça parça kuruldu.
+
+5
+00:00:20,024 --> 00:00:24,629
+Hangisi size uygun görün diye
+ikisini de sonuna kadar yapacağız.
+
+6
+00:00:24,709 --> 00:00:30,522
+Örneğimiz hayali: çatısını onarması
+gereken bir hayvan barınağı.
+
+7
+00:00:30,602 --> 00:00:35,963
+Kapı kapı satılacak büyük bir çekiliş
+ve bir yemekte küçük bir tane olacak.
+
+8
+00:00:36,043 --> 00:00:41,328
+Büyüğü acele. Küçüğü kendine
+özgü tasarımlı bir bilet istiyor.
+
+9
+00:00:41,408 --> 00:00:46,844
+Yalnızca hangisini seçeceğinizi merak
+ediyorsanız kısa yanıt son bölümde.
+
+10
+00:00:46,924 --> 00:00:52,662
+Satıştan önce barınak
+belediyeden izni sordu.
+
+11
+00:00:52,742 --> 00:00:58,700
+Kurallar yerden yere değişir,
+siz de aynısını yapın.
+
+12
+00:00:59,200 --> 00:01:04,571
+Büyük çekilişle başlayalım. Oluşturucuda
+1. adımdaki şu seçeneği açıyoruz:
+
+13
+00:01:04,651 --> 00:01:08,998
+“Şablonunuz yok mu?
+Hazır bir tasarım seçin”.
+
+14
+00:01:09,078 --> 00:01:14,449
+25 tasarım var. Noel, Paskalya,
+mahalle şenlikleri, okul ve futbol.
+
+15
+00:01:14,529 --> 00:01:19,044
+Az süslü, her işe uyan birkaç tane de var.
+
+16
+00:01:19,124 --> 00:01:24,495
+Duruma göre seçin, renklere takılmayın:
+onları birazdan değiştireceğiz.
+
+17
+00:01:24,575 --> 00:01:28,701
+Barınak için şunu seçtik, adı Solidária.
+
+18
+00:01:28,781 --> 00:01:34,230
+Yazıcıyı düşünün: açık zemin
+koyudan daha az mürekkep harcar.
+
+19
+00:01:34,310 --> 00:01:38,591
+“A4 sayfası başına bilet” alanında
+üç boyut var: 5, 8 ya da 10.
+
+20
+00:01:38,671 --> 00:01:43,575
+5'te bilet uzun olur,
+ad satırları geniştir.
+
+21
+00:01:43,655 --> 00:01:47,469
+10'da bilet küçülür ama kâğıt yarıya iner.
+
+22
+00:01:47,549 --> 00:01:50,895
+8 ortada kalır ve biraz daha yüksektir.
+
+23
+00:01:50,975 --> 00:01:56,502
+Kapıda satılacak 250 bilet var.
+10'u seçiyoruz, 25 yaprak yetiyor.
+
+24
+00:01:56,582 --> 00:02:02,655
+Sıra metinlerde. Başlık Patili Dostlar
+Çekilişi, altında barınağın adı.
+
+25
+00:02:02,735 --> 00:02:08,106
+Yazdıkça örnek değişiyor.
+Ne görüyorsanız o çıkacak.
+
+26
+00:02:08,186 --> 00:02:14,102
+3 ile 10 arasında ödül olabilir.
+Ne kadar çok, yazı o kadar küçük.
+
+27
+00:02:14,182 --> 00:02:19,787
+Üç tane koyuyoruz: kırda hafta sonu,
+akşam yemeği, meyve sepeti.
+
+28
+00:02:19,867 --> 00:02:24,927
+Çekiliş tarihini seçip
+bilet fiyatını yazıyoruz.
+
+29
+00:02:25,007 --> 00:02:30,846
+Her şeyi boş bırakırsanız site
+örnek metinleri kullanmayı sorar.
+
+30
+00:02:30,926 --> 00:02:36,453
+O soruyu okuyun. Kimse uydurma
+ödüllü çekiliş satmak istemez.
+
+31
+00:02:36,533 --> 00:02:42,605
+Bilete bakın: numara zaten iki
+yerde, koçanda ve büyük parçada.
+
+32
+00:02:42,685 --> 00:02:46,732
+Ad ve telefon satırları da hazır.
+
+33
+00:02:46,812 --> 00:02:51,093
+Koçan, yani sol parça, satıcıda kalır.
+
+34
+00:02:51,173 --> 00:02:56,100
+Güzel oldu. Tıklıyoruz:
+“Bu şablonu kullan”.
+
+35
+00:02:57,600 --> 00:03:02,400
+Tasarım artık şablonunuz,
+2. adım da tamam.
+
+36
+00:03:02,480 --> 00:03:05,520
+Şimdi ona barınağın havasını verelim.
+
+37
+00:03:05,600 --> 00:03:10,800
+“Numara rengi” için logonun
+rengi olan koyu maviyi seçiyoruz.
+
+38
+00:03:10,880 --> 00:03:15,600
+Sarıdan ve açık turuncudan
+kaçının, akşam zor okunur.
+
+39
+00:03:15,680 --> 00:03:20,480
+Siyah beyaz basacaksanız bu
+rengi olduğu gibi bırakın.
+
+40
+00:03:20,560 --> 00:03:26,000
+Sonra “Logo” ekliyoruz.
+PNG ya da JPG, en çok 2 MB.
+
+41
+00:03:26,080 --> 00:03:33,340
+Arka plansız PNG en iyisi,
+çevresinde beyaz kare kalmaz.
+
+42
+00:03:33,840 --> 00:03:39,440
+Konum otomatik:
+site bilette boş bir yer bulur.
+
+43
+00:03:39,520 --> 00:03:44,880
+Dört köşeden birini seçip resmi
+büyütebilir ya da küçültebilirsiniz.
+
+44
+00:03:44,960 --> 00:03:50,080
+Resim yalnızca ilk bilette
+değil, hepsinde çıkar.
+
+45
+00:03:50,160 --> 00:03:56,000
+Numarayı kapatırsa uyarı çıkar.
+Küçültün ya da köşeyi değiştirin.
+
+46
+00:03:56,080 --> 00:04:03,020
+Bunu asla geçmeyin:
+numarası kapalı bilet işe yaramaz.
+
+47
+00:04:03,100 --> 00:04:07,864
+Numaralar kaldı: 1'den 250'ye.
+Özet 25 yaprak diyor.
+
+48
+00:04:07,944 --> 00:04:13,093
+Makasın yolunu gösteren “Kesim
+işaretleri” seçeneğini de açıyoruz.
+
+49
+00:04:13,173 --> 00:04:18,245
+Önizlemeyi açıp bir bileti
+baştan sona okuyoruz.
+
+50
+00:04:18,325 --> 00:04:23,089
+Barınağın adı doğru mu?
+Tarih doğru mu? Ya fiyat?
+
+51
+00:04:23,169 --> 00:04:30,052
+Dosyaya ad verip “PDF oluştur”
+düğmesine basıyor ve indiriyoruz.
+
+52
+00:04:32,552 --> 00:04:36,931
+Bitti. Baştan buraya birkaç dakika geçti.
+
+53
+00:04:37,011 --> 00:04:41,084
+Yalnızca bu yetiyorsa videoyu
+durdurup basmaya gidebilirsiniz.
+
+54
+00:04:41,164 --> 00:04:48,120
+Ama bu tasarımların izin vermediği bir
+şey var: parçaları yerinden oynatmak.
+
+55
+00:04:48,200 --> 00:04:53,678
+Yemek için barınak, kendi köpeğinin
+fotoğrafı olan bir bilet istiyor.
+
+56
+00:04:53,758 --> 00:04:58,540
+Galerinin altında bir bağlantı var:
+“Şablon düzenleyici”.
+
+57
+00:04:58,620 --> 00:05:03,866
+Düzenleyici hazır bir biletle
+açılır, bu çok iş kurtarır.
+
+58
+00:05:03,946 --> 00:05:08,034
+Başlık, iki ödül, tarih,
+numara ve koçan var.
+
+59
+00:05:08,114 --> 00:05:12,511
+Gördüğünüz her şey bir parça,
+her parça ayrı ayrı değişir.
+
+60
+00:05:12,591 --> 00:05:17,528
+Yalnızca metinler, dikdörtgenler,
+çizgiler, resimler ve numara. O kadar.
+
+61
+00:05:17,608 --> 00:05:22,777
+Başlığa tıklayıp yanda metni,
+boyutu ve rengi değiştiriyoruz.
+
+62
+00:05:22,857 --> 00:05:27,486
+Çatı Yemeği yazıp harfleri
+biraz büyütüyoruz.
+
+63
+00:05:27,566 --> 00:05:31,962
+Barınağın adı, ödüller ve tarih
+için de aynısını yapıyoruz.
+
+64
+00:05:32,042 --> 00:05:35,590
+Bir parçayı taşımak
+için sürüklemeniz yeter.
+
+65
+00:05:35,670 --> 00:05:42,802
+Telefondaysanız parçaya dokunmaya
+uğraşmayın, listeden seçin.
+
+66
+00:05:42,882 --> 00:05:48,514
+Üçüncü ödül eksik. İkinciyi
+seçip bir düğmeye basıyoruz:
+
+67
+00:05:48,594 --> 00:05:53,300
+“Çoğalt”. Kopya yanda çıkar,
+yalnızca metni değiştirmek kalır.
+
+68
+00:05:53,380 --> 00:05:57,082
+Sıra köpeğin fotoğrafında,
+resim düğmesiyle.
+
+69
+00:05:57,162 --> 00:06:01,945
+Burada sınır 1 MB,
+küçük bir fotoğraf kullanın.
+
+70
+00:06:02,025 --> 00:06:06,962
+Metni kapatırsa yerine oturana kadar
+“Arkaya gönder” düğmesine basın.
+
+71
+00:06:07,042 --> 00:06:13,060
+Parçaların sırası masadaki kâğıtlar
+gibi: bazıları öbürlerinin üstünde.
+
+72
+00:06:13,140 --> 00:06:17,922
+Son olarak koçanın dikdörtgenini
+seçip rengini değiştiriyoruz.
+
+73
+00:06:18,002 --> 00:06:23,789
+İki üç renk yeter. Bilet elde,
+çoğu zaman aceleyle okunur.
+
+74
+00:06:23,869 --> 00:06:29,920
+Yanlış mı yaptınız?
+“Geri al” adım adım geri gider.
+
+75
+00:06:30,000 --> 00:06:34,071
+Düzenleyicide bir tek kural
+var, o da çiğnenmemeli.
+
+76
+00:06:34,151 --> 00:06:39,144
+0001 bir kez, bilette koçan
+varsa iki kez yer almalı.
+
+77
+00:06:39,224 --> 00:06:43,525
+Oluşturucunun gerçek numaralarla
+değiştireceği şey bu.
+
+78
+00:06:43,605 --> 00:06:47,445
+Üçüncü bir numara koyarsam
+ne olduğuna bakın.
+
+79
+00:06:47,525 --> 00:06:52,903
+Bir mesaj çıkar ve tasarımı
+kullanma düğmesi çalışmaz olur.
+
+80
+00:06:52,983 --> 00:06:56,592
+Fazla numarayı kaldırınca
+her şey normale döner.
+
+81
+00:06:56,672 --> 00:07:01,666
+Öbür metinlerde sıfırla
+başlayan rakamlara dikkat edin.
+
+82
+00:07:01,746 --> 00:07:06,585
+Ortasında 000 olan bir telefon
+bilet numarasıyla karışır.
+
+83
+00:07:06,665 --> 00:07:12,620
+Onu boşluksuz, bitişik
+yazın, sorun kalkar.
+
+84
+00:07:12,700 --> 00:07:18,609
+Bilet hazır. Tıklıyoruz:
+“Bu şablonu kullan”.
+
+85
+00:07:20,109 --> 00:07:24,594
+Oluşturucuya dönüyoruz,
+buradan sonrasını biliyorsunuz.
+
+86
+00:07:24,674 --> 00:07:29,003
+1. adımda tasarımımız var,
+2. adım zaten tamam.
+
+87
+00:07:29,083 --> 00:07:33,335
+120 bilet, her yaprakta beş.
+24 yaprak eder.
+
+88
+00:07:33,415 --> 00:07:39,789
+“Kesim işaretleri” seçeneğini açıp
+dosyaya ad veriyor ve oluşturuyoruz.
+
+89
+00:07:42,289 --> 00:07:47,546
+Bu kadar uğraştık, “Bir sonraki sefer
+için kaydet” düğmesine basıyoruz.
+
+90
+00:07:47,626 --> 00:07:52,111
+Başka bir yemek için her
+şey tarayıcınızda kalır.
+
+91
+00:07:52,191 --> 00:07:57,990
+Bir yaprağı yüzde 100,
+sığdırmadan basın ve bir bilet kesin.
+
+92
+00:07:58,070 --> 00:08:03,095
+Fotoğraf koyu ya da bulanık
+mı çıkmış, şimdi belli olur.
+
+93
+00:08:03,175 --> 00:08:10,400
+Kolunuzu uzatıp okuyun.
+Okunmuyorsa yazı fazla küçük.
+
+94
+00:08:10,900 --> 00:08:12,984
+Peki sizin için hangisi?
+
+95
+00:08:13,064 --> 00:08:18,394
+Aceleniz varsa ya da yalnızca
+yazıp basacaksanız galeriyi seçin.
+
+96
+00:08:18,474 --> 00:08:23,496
+Metni, numara rengini ve logoyu
+değiştirirsiniz, biletler bugün hazır.
+
+97
+00:08:23,576 --> 00:08:28,674
+Çoğu çekilişe bu yeter,
+bunda utanılacak bir şey yok.
+
+98
+00:08:28,754 --> 00:08:34,162
+Parçaları taşımak ya da fotoğraf koymak
+istiyorsanız düzenleyiciyi seçin.
+
+99
+00:08:34,242 --> 00:08:38,567
+Hep örnekten başlayın, boş sayfadan değil.
+
+100
+00:08:38,647 --> 00:08:43,436
+On dakika ayırın, birine
+göstermek için de biraz daha.
+
+101
+00:08:43,516 --> 00:08:47,996
+İkinci bir kişi artık
+görmediğimiz hatayı hemen görür.
+
+102
+00:08:48,076 --> 00:08:53,870
+Kararsızsanız galeriden başlayın.
+İki dakikada yeter mi anlarsınız.
+
+103
+00:08:53,950 --> 00:08:58,894
+İki durumda da numara koçanda
+ve bilette hep aynı çıkar.
+
+104
+00:08:58,974 --> 00:09:04,382
+Açıklamada duruma göre ayrılmış
+tüm tasarımların sayfası var.
+
+105
+00:09:04,462 --> 00:09:10,024
+Biletler hazır olunca nasıl
+basılıp düzgün kesileceğine bakın.
+
+106
+00:09:10,104 --> 00:09:14,000
+Sıradaki video bu. Görüşmek üzere.

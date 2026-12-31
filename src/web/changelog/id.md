@@ -54,6 +54,9 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Lembar serah terima bundel:** isikan jumlah tiket per bundel lalu unduh PDF dengan satu baris per bundel dan tempat untuk penjual, tanggal, terjual, kembali, dan paraf.
 - **Mengundi hanya tiket yang terjual:** di [pengundian](/sorteio), buka daftar tiket atau tempelkan nomornya, dan hanya itu yang ikut. Nama tidak keluar dari perangkat Anda, dan penerima tautan dapat memastikan daftar mana yang dipakai.
 - **Pengundian layar penuh:** untuk diproyeksikan di acara. Di [pengundian](/sorteio), judul, hitung mundur singkat, dan nomor pemenang dengan huruf sangat besar, satu hadiah setiap kali.
+- **Penomoran selisih 2 dan akhiran:** hitung dengan selisih 2, 5 atau angka lain dan tambahkan teks setelah angka (0001-A). Ada di “Selisih nomor” dan “Akhiran”.
+- **[Tanda nama, sertifikat, dan kartu meja](/crachas-e-certificados):** tempel daftar nama dan unduh satu PDF A4; nama panjang mengecil dan daftarnya tidak disimpan.
+- **Papan nomor tersedia dan terisi:** di [papan](/quadro-de-numeros), tandai nomor yang sudah diambil, bagikan gambar yang hanya berisi nomor dan, di akhir, undi di antara yang terisi. Nama tetap di perangkat Anda.
 - **Gambar undian:** di [undian](/sorteio), buat gambar hasil persegi atau vertikal untuk media sosial. Undian yang Anda buat tersimpan dalam daftar hanya di perangkat ini.
 
 ### Ditingkatkan

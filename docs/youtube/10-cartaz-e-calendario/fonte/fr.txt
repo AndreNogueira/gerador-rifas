@@ -1,0 +1,109 @@
+001| C'est à quelle heure ? Où ? Et samedi, il y en a aussi ?
+002| Qui organise une fête répond à ça des dizaines de fois par jour.
+003| Deux feuilles répondent pour vous : une affiche et un calendrier.
+004| L'affiche attire les gens. Le calendrier dit ce qu'il y a à chaque heure.
+005| Faisons les deux dans le {n:app_nome}, au navigateur, sans compte.
+006| L'exemple est inventé : la foire du livre d'une bibliothèque, sur trois jours.
+007| Avant l'ordinateur, listez tout ce qui va se passer.
+008| Pour chaque chose, quatre réponses : quoi, quel jour, quelle heure et où.
+009| Demandez à chaque groupe le temps pour installer et ranger.
+010| Ce temps est presque toujours oublié, et il retarde tout l'après-midi.
+011| S'il manque une réponse, appelez tout de suite qui la connaît.
+012| Mieux vaut changer une ligne au crayon que trente affiches dans la rue.
+013| Notre foire a deux lieux : l'auditorium et le jardin.
+014| Il y a des contes, un atelier, un concert et le tirage de la tombola.
+015| On commence par le calendrier : il montre si le programme tient.
+016| Ensuite seulement, on en tire le meilleur pour l'affiche.
+017| La page s'appelle {t:web_calendario_titulo}.
+018| Premier choix : une semaine type ou des jours datés.
+019| La semaine type, pour ce qui se répète, comme les entraînements d'un club.
+020| La foire n'a lieu qu'une fois, on choisit donc des jours datés.
+021| Si le programme peut changer, commencez quand même : tout se corrige.
+022| On règle les trois dates : vendredi, samedi et dimanche.
+023| S'il en faut plus, il y a le bouton {t:web_calendario_mais_dia}.
+024| Elles affichent le jour de la semaine, pour éviter les erreurs.
+025| Chaque jour peut avoir un nom. Vendredi, c'est le jour des écoles.
+026| Jour férié ? Cette case indique qu'il n'y a rien.
+027| Les activités. D'abord les contes, de dix à onze heures, au jardin.
+028| Ça se passe les trois jours, on coche donc les trois ici en bas.
+029| La fin est facultative, mais les parents savent quand revenir.
+030| On l'écrit une fois, elle sort trois fois. Le grand atout de cette page.
+031| À droite, la feuille se compose pendant que vous tapez.
+032| Avec {t:web_calendario_mais_atividade}, on ajoute l'atelier du samedi.
+033| Sans heure précise, dites juste le matin ou l'après-midi.
+034| Nous, on sait : de 15 h à 17 h, à l'auditorium.
+035| Puis le concert, samedi aussi, à 16 h 30, à l'auditorium.
+036| Et voici une alerte : atelier et concert se croisent au même endroit.
+037| Un atelier avec des ciseaux et un groupe qui installe sa sono.
+038| Sur le papier, personne ne l'avait vu.
+039| On passe le concert à 17 h 30, et l'alerte disparaît.
+040| Une demi-heure entre les deux, pour ranger les tables et s'accorder.
+041| L'alerte n'apparaît que si le lieu est écrit pareil dans les deux.
+042| Fixez donc le nom de chaque lieu, et n'en changez pas en route.
+043| Enfin, le tirage de la tombola, dimanche à 18 h.
+044| On active {t:web_calendario_destaque} : personne ne veut le rater.
+045| On choisit un dessin et on écrit le titre : Foire du Livre.
+046| Dans {t:web_calendario_disposicao}, deux façons de ranger le programme.
+047| La liste montre un jour après l'autre. Ça se lit comme un menu.
+048| La grille met les jours côte à côte et les heures de haut en bas.
+049| Peu d'activités : la liste est plus claire. Beaucoup : la grille aide.
+050| Notre foire en a peu, on garde donc la liste.
+051| Reste le papier, selon l'endroit où ira la feuille.
+052| En A3 à l'entrée. En A5, elle tient dans la main de chaque visiteur.
+053| Masquez l'heure de fin ou le lieu si la feuille est trop chargée.
+054| Avant d'enregistrer, lisez le programme à voix haute à quelqu'un.
+055| Les erreurs que les yeux ne voient plus, les oreilles les attrapent.
+056| C'est prêt. On clique sur {t:web_precario_pdf} et on garde le fichier.
+057| Une parenthèse, pour ceux qui ont un horaire fixe et pas une fête.
+058| Un club, un catéchisme, un accueil de jour ou une école de musique.
+059| Choisissez {c:web_calendario_semana_tipo} : des jours, pas des dates.
+060| Les petits s'entraînent lundi, mercredi et vendredi, à 18 h 30.
+061| Les grands, mardi et jeudi, une heure plus tard.
+062| Deux activités saisies, et la semaine est faite.
+063| Ici la grille gagne : on voit tout de suite les heures libres.
+064| Imprimée en septembre, elle reste au mur jusqu'à l'été.
+065| Revenons à la foire du livre.
+066| Maintenant l'affiche, avec une autre règle : dire peu.
+067| La tentation : recopier tout le programme. Ne le faites pas.
+068| Un passant regarde trois secondes. Il doit saisir quoi, quand et où.
+069| Les quatre premiers champs : titre, sous-titre, date et heure, lieu.
+070| Sans rien saisir, un exemple s'affiche. Ne l'imprimez pas par erreur.
+071| Foire du Livre. Bibliothèque du Val. Du vendredi au dimanche, 10 h à 19 h.
+072| Dans {c:web_cartaz_programa}, trois choses seulement, les plus attirantes.
+073| Les contes, le concert et le tirage, chacun avec son heure.
+074| Le reste est au calendrier, à l'entrée. L'affiche ne dit pas tout.
+075| Sur une ligne libre, ce qu'on demande le plus : entrée libre.
+076| Prenez le dessin du calendrier, pour qu'on voie que c'est la même fête.
+077| Les deux feuilles seront sur la même porte.
+078| Changez les trois couleurs et ajoutez le logo de l'organisateur.
+079| Vous pouvez aussi couvrir tout le fond avec une photo à vous.
+080| La photo ne va que dans le fichier. Le site ne la garde pas.
+081| Choisissez-en une peu détaillée, et seulement si vous en avez le droit.
+082| Ici, le dessin suffit. On retire la photo.
+083| Un petit détail très utile : {t:web_cartaz_link}.
+084| On colle l'adresse de la bibliothèque, et l'affiche gagne un QR code.
+085| Dans {t:web_cartaz_link_legenda} : programme complet.
+086| Ainsi, pas besoin de retenir une adresse pour en savoir plus.
+087| Un code sans explication, presque personne ne l'ouvre.
+088| L'affiche sort en A4, A3 ou A2, et la lettre grandit avec le papier.
+089| Gardez le PDF pour imprimer et l'image pour le téléphone.
+090| Le A4 s'imprime chez soi. Le A3 et le A2, dans une boutique de copies.
+091| Dehors, demandez un papier épais ou mettez une pochette plastique.
+092| Collez-en une en A4 sur une porte. Lisible depuis l'autre trottoir ?
+093| Visez le code avec le téléphone et vérifiez que la bonne page s'ouvre.
+094| Faites ce test sur papier. À l'écran, tout semble lisible.
+095| Demandez à quelqu'un d'extérieur de vous dire quand est la foire.
+096| Pour les réseaux et les groupes : {t:web_precario_imagem}.
+097| Envoyez l'image une semaine avant, puis la veille.
+098| Quinze affiches bien placées valent plus que cinquante au hasard.
+099| Choisissez où l'on s'arrête : la boulangerie, l'école, l'arrêt de bus.
+100| Avant de coller dans la rue, demandez s'il faut une autorisation là.
+101| Désormais, quand le téléphone sonne, la réponse est sur la porte.
+102| Et voilà : une affiche pour attirer, un calendrier pour guider.
+103| Faites d'abord le calendrier, même pour ne montrer que l'affiche.
+104| C'est lui qui a montré le concert posé sur l'atelier.
+105| Si une heure change, corrigez les deux feuilles et remplacez-les.
+106| La fête finie, retirez les affiches. La commune vous remercie.
+107| Les liens vers les deux pages sont dans la description.
+108| S'il y a à manger, voyez la vidéo sur la carte des prix et les bons.
+109| Bonne fête.

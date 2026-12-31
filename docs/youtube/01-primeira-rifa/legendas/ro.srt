@@ -1,0 +1,547 @@
+1
+00:00:00,000 --> 00:00:04,857
+Aceasta e o foaie cu cinci bilete
+de tombolă, numerotate, cu taloan.
+
+2
+00:00:04,937 --> 00:00:09,421
+În zece minute vei ști să
+faci trei sute ca acestea.
+
+3
+00:00:09,501 --> 00:00:14,957
+Și nu e doar tipărire: vei ști ce
+preț să ceri, cine are fiecare număr
+
+4
+00:00:15,037 --> 00:00:18,996
+și cum să faci tragerea fără ca
+cineva să se îndoiască de rezultat.
+
+5
+00:00:19,076 --> 00:00:24,308
+Facem o tombolă întreagă, cap-coadă,
+cu aplicația Generator de tombolă.
+
+6
+00:00:24,388 --> 00:00:28,572
+Merge în browser, fără cont
+și fără să instalezi ceva.
+
+7
+00:00:28,652 --> 00:00:34,557
+Exemplul e inventat: o trupă de teatru
+vrea costume noi pentru o piesă.
+
+8
+00:00:34,637 --> 00:00:40,620
+Trebuie să strângă trei sute de
+euro și are o lună până la premieră.
+
+9
+00:00:40,700 --> 00:00:45,034
+Înainte să deschizi calculatorul,
+ai patru lucruri de hotărât.
+
+10
+00:00:45,114 --> 00:00:51,024
+Întâi, premiile. Trupa are trei:
+un coș, o cină și o carte.
+
+11
+00:00:51,104 --> 00:00:57,250
+Apoi, data tragerii: în ziua
+premierei, în fața publicului.
+
+12
+00:00:57,330 --> 00:01:01,743
+A treia e autorizația, și asta
+nu poate rămâne pe la urmă.
+
+13
+00:01:01,823 --> 00:01:07,969
+Întreabă la primărie dacă tombola
+ta are nevoie de autorizație.
+
+14
+00:01:08,049 --> 00:01:11,831
+Regulile diferă după țară
+și după tipul de tombolă.
+
+15
+00:01:11,911 --> 00:01:14,511
+Iar răspunsul poate dura săptămâni.
+
+16
+00:01:14,591 --> 00:01:17,900
+Așa că întreabă întâi și vinde apoi.
+
+17
+00:01:17,980 --> 00:01:22,708
+A patra decizie e prețul,
+și aici nu are rost să ghicești.
+
+18
+00:01:22,788 --> 00:01:28,304
+Pagina „Calculator de tombolă”
+de pe site face socotelile.
+
+19
+00:01:28,384 --> 00:01:34,057
+La „Costul premiilor” scriem
+90 de euro: cartea e donată.
+
+20
+00:01:34,137 --> 00:01:38,313
+La „Alte costuri” punem 30
+de euro: hârtie și cerneală.
+
+21
+00:01:38,393 --> 00:01:41,703
+Biletul costă 2 euro, și facem 300.
+
+22
+00:01:41,783 --> 00:01:46,274
+Mai e o întrebare cinstită:
+câte vom vinde cu adevărat?
+
+23
+00:01:46,354 --> 00:01:52,583
+Rar se vinde tot,
+așa că scriem 70 la sută.
+
+24
+00:01:53,083 --> 00:01:58,126
+Dacă se vinde tot, trupa primește
+600 de euro, din care câștigă 480.
+
+25
+00:01:58,206 --> 00:02:03,643
+La 70 la sută, câștigul e de 300
+de euro. Exact cât îi trebuie.
+
+26
+00:02:03,723 --> 00:02:08,608
+Și uite: 60 de bilete ajung
+ca să acopere costurile.
+
+27
+00:02:08,688 --> 00:02:13,101
+De la biletul 61 încolo,
+tot ce intră e pentru costume.
+
+28
+00:02:13,181 --> 00:02:18,697
+Dacă profitul n-ar ajunge, acum
+am schimba prețul sau premiile.
+
+29
+00:02:18,777 --> 00:02:25,400
+Încearcă două-trei prețuri înainte
+să continui. Nu costă nimic.
+
+30
+00:02:25,900 --> 00:02:30,538
+Butonul ne duce la generator,
+cu cele 300 de numere deja scrise.
+
+31
+00:02:30,618 --> 00:02:34,806
+Pagina are patru pași,
+numerotați de sus în jos.
+
+32
+00:02:34,886 --> 00:02:39,674
+Primul e modelul. Dacă ai un
+șablon PDF, îl încarci aici.
+
+33
+00:02:39,754 --> 00:02:43,568
+Noi nu avem, așa că
+deschidem opțiunea asta:
+
+34
+00:02:43,648 --> 00:02:47,863
+„Nu aveți un șablon?
+Alegeți un model gata făcut”.
+
+35
+00:02:47,943 --> 00:02:53,629
+Sunt 25 de modele: de Crăciun,
+de școală, de pompieri, de vară.
+
+36
+00:02:53,709 --> 00:02:57,448
+Pentru o trupă de teatru,
+modelul Cinema se potrivește.
+
+37
+00:02:57,528 --> 00:03:03,215
+La „Bilete pe foaie A4” lăsăm 5:
+bilete mari și ușor de citit.
+
+38
+00:03:03,295 --> 00:03:07,857
+Scriem acum titlul, Tombola
+Premierei, și numele trupei.
+
+39
+00:03:07,937 --> 00:03:11,602
+Pe măsură ce scrii, biletul
+se schimbă sub ochii tăi.
+
+40
+00:03:11,682 --> 00:03:15,646
+Apoi cele trei premii, de la
+cel mai mare la cel mai mic.
+
+41
+00:03:15,726 --> 00:03:19,989
+Scrie scurt: un premiu pe un
+singur rând se citește mai bine.
+
+42
+00:03:20,069 --> 00:03:25,231
+Și nu promite ce nu ai deja
+sau n-ai stabilit cu cineva.
+
+43
+00:03:25,311 --> 00:03:30,323
+Alegem data tragerii din
+calendar și punem prețul, 2 euro.
+
+44
+00:03:30,403 --> 00:03:35,041
+Dacă autorizația are un număr,
+îl scrii în acest câmp.
+
+45
+00:03:35,121 --> 00:03:41,189
+Când totul e în regulă,
+apăsăm „Folosește acest șablon”.
+
+46
+00:03:42,689 --> 00:03:46,952
+Pasul 2, fontul numerelor,
+s-a făcut singur.
+
+47
+00:03:47,032 --> 00:03:53,400
+În dreapta apare deja prima
+foaie, cu numere reale.
+
+48
+00:03:53,900 --> 00:03:58,172
+La pasul 3 spunem ce numere
+vrem: de la 1 la 300.
+
+49
+00:03:58,252 --> 00:04:03,249
+Câmpul „Cifre” e la 4,
+deci primul număr iese 0001.
+
+50
+00:04:03,329 --> 00:04:08,568
+Zerourile din față nu sunt
+decor: țin totul în ordine.
+
+51
+00:04:08,648 --> 00:04:13,001
+Observă că numărul apare de
+două ori pe fiecare bilet.
+
+52
+00:04:13,081 --> 00:04:17,998
+Unul rămâne pe taloan, la vânzător.
+Celălalt pleacă la cumpărător.
+
+53
+00:04:18,078 --> 00:04:23,236
+La o neînțelegere în ziua tragerii,
+perechea asta lămurește.
+
+54
+00:04:23,316 --> 00:04:27,588
+Stabilește acum cine păstrează
+taloanele până la sfârșit.
+
+55
+00:04:27,668 --> 00:04:32,101
+Activăm și „Marcaje de
+tăiere”, ca să tăiem drept.
+
+56
+00:04:32,181 --> 00:04:38,388
+Sunt liniuțe pe margini
+care arată pe unde să tai.
+
+57
+00:04:38,468 --> 00:04:44,110
+Rezumatul spune ce iese:
+300 de numere, 1 PDF, 60 de coli.
+
+58
+00:04:44,190 --> 00:04:49,720
+Citește-l mereu.
+Aici prinzi un zero în plus.
+
+59
+00:04:49,800 --> 00:04:54,092
+La pasul 4 mai trebuie doar
+numele fișierelor. E obligatoriu.
+
+60
+00:04:54,172 --> 00:04:59,825
+Înainte de generare, mărim
+previzualizarea și citim un bilet întreg.
+
+61
+00:04:59,905 --> 00:05:03,265
+Citește-l ca și cum tu l-ai cumpăra.
+
+62
+00:05:03,345 --> 00:05:08,569
+Titlul e corect? Data?
+Premiile sunt în ordinea bună?
+
+63
+00:05:08,649 --> 00:05:13,443
+Acum corectezi într-un minut.
+După tipărire, pierzi 60 de coli.
+
+64
+00:05:13,523 --> 00:05:18,678
+Totul e bine, așa că
+apăsăm „Generează PDF-uri”.
+
+65
+00:05:21,178 --> 00:05:26,903
+Generatorul scrie numerele și apoi
+verifică fișierul pagină cu pagină.
+
+66
+00:05:26,983 --> 00:05:31,490
+Când apare rândul verde,
+PDF-ul e gata și verificat.
+
+67
+00:05:31,570 --> 00:05:35,862
+Apăsăm „Descarcă”,
+iar fișierul rămâne pe calculator.
+
+68
+00:05:35,942 --> 00:05:42,100
+Numele arată ce numere conține,
+de la primul la ultimul.
+
+69
+00:05:42,600 --> 00:05:48,252
+La tipărire, o greșeală strică multe
+tombole: „Potrivire la pagină”.
+
+70
+00:05:48,332 --> 00:05:55,266
+Micșorează biletele. Alege
+„Dimensiune reală”, adică 100 la sută.
+
+71
+00:05:55,766 --> 00:06:00,450
+Tipărește întâi o singură foaie,
+taie un bilet și ia-l în mână.
+
+72
+00:06:00,530 --> 00:06:05,288
+Se citește bine? E loc pentru nume?
+Atunci tipărește restul.
+
+73
+00:06:05,368 --> 00:06:12,302
+Hârtia obișnuită e bună.
+Pentru buzunare, ia una mai groasă.
+
+74
+00:06:13,802 --> 00:06:18,486
+Taie câte o foaie și adună
+biletele direct în ordine.
+
+75
+00:06:18,566 --> 00:06:25,420
+Dacă tai un teanc odată,
+numerele sar din cinci în cinci.
+
+76
+00:06:25,500 --> 00:06:29,962
+Urmează partea unde multe
+tombole se încurcă: vânzarea.
+
+77
+00:06:30,042 --> 00:06:35,814
+Butonul „Fișă de control” dă
+lista numerelor, de tipărit.
+
+78
+00:06:35,894 --> 00:06:41,896
+Fiecare rând are loc de nume,
+contact și bifă de plată.
+
+79
+00:06:41,976 --> 00:06:47,362
+Trupa are zece vânzători,
+fiecare cu 30 de bilete la rând.
+
+80
+00:06:47,442 --> 00:06:52,751
+Primul ia de la 1 la 30,
+al doilea de la 31 la 60, și tot așa.
+
+81
+00:06:52,831 --> 00:06:58,141
+Notează cine a luat fiecare teanc.
+Dacă lipsesc bani, știi pe cine întrebi.
+
+82
+00:06:58,221 --> 00:07:03,376
+Cere taloanele și banii cu
+câteva zile înainte de tragere.
+
+83
+00:07:03,456 --> 00:07:08,457
+Pe calculator, folosește
+„Exportă lista”, pentru Excel.
+
+84
+00:07:08,537 --> 00:07:13,770
+Înainte să închizi pagina, apasă
+„Salvează pentru data viitoare”.
+
+85
+00:07:13,850 --> 00:07:20,200
+Dacă îți mai trebuie bilete,
+găsești totul cum l-ai lăsat.
+
+86
+00:07:20,700 --> 00:07:25,653
+E seara premierei. Trupa a vândut
+240 de bilete, de la 1 la 240.
+
+87
+00:07:25,733 --> 00:07:29,694
+Deschidem pagina „Tragere”
+și scriem de la 1 la 300.
+
+88
+00:07:29,774 --> 00:07:34,726
+La „Sari peste numere” scoatem
+biletele nevândute, de la 241 la 300.
+
+89
+00:07:34,806 --> 00:07:40,598
+Închidem lista înainte de cod:
+dacă o schimbi, se schimbă rezultatul.
+
+90
+00:07:40,678 --> 00:07:43,877
+Sunt trei premii, deci cerem trei numere.
+
+91
+00:07:43,957 --> 00:07:48,070
+Lipsește ce e mai important:
+„Codul public al tragerii”.
+
+92
+00:07:48,150 --> 00:07:54,171
+Codul decide rezultatul, deci
+nimeni din trupă nu-l poate alege.
+
+93
+00:07:54,251 --> 00:07:59,661
+Butonul îl ia de la drand,
+o sursă publică de numere aleatorii.
+
+94
+00:07:59,741 --> 00:08:04,770
+Ora a fost anunțată înainte de
+vânzare, iar vânzarea s-a încheiat.
+
+95
+00:08:04,850 --> 00:08:07,951
+Acum: „Trage”.
+
+96
+00:08:09,451 --> 00:08:14,861
+Primul număr câștigă coșul,
+al doilea cina, al treilea cartea.
+
+97
+00:08:14,941 --> 00:08:20,198
+Copiem linkul în grupul de
+mesaje și îl punem pe ușa sălii.
+
+98
+00:08:20,278 --> 00:08:24,011
+Cu el, oricine poate
+repeta tragerea acasă.
+
+99
+00:08:24,091 --> 00:08:30,187
+Cu aceleași date iese același rezultat.
+Nu trebuie să ne crezi pe cuvânt.
+
+100
+00:08:30,267 --> 00:08:36,720
+Pentru un moment pe scenă,
+fă și „Cardul câștigătorului”.
+
+101
+00:08:36,800 --> 00:08:41,935
+La final, socotelile: 240 de
+bilete a 2 euro fac 480 de euro.
+
+102
+00:08:42,015 --> 00:08:47,793
+La „Reconcilierea vânzărilor în
+numerar” scriem vânzările și casa.
+
+103
+00:08:47,873 --> 00:08:54,249
+Se potrivește. Minus 120 costuri,
+rămân 360 de euro pentru costume.
+
+104
+00:08:54,329 --> 00:08:58,100
+Să recapitulăm, ca să
+poți face asta mâine.
+
+105
+00:08:58,180 --> 00:09:03,557
+Întreabă de autorizație,
+fă socotelile și abia apoi alege modelul.
+
+106
+00:09:03,637 --> 00:09:08,612
+Citește previzualizarea cu atenție
+și tipărește o foaie de probă.
+
+107
+00:09:08,692 --> 00:09:13,105
+Notează cine ia fiecare teanc și
+păstrează taloanele până la capăt.
+
+108
+00:09:13,185 --> 00:09:18,160
+Și anunță ora tragerii înainte
+de a vinde primul bilet.
+
+109
+00:09:18,240 --> 00:09:24,659
+Linkul spre generator și un
+exemplu complet sunt în descriere.
+
+110
+00:09:24,739 --> 00:09:29,714
+Dacă ai un model făcut în Canva,
+următorul videoclip e pentru tine.
+
+111
+00:09:29,794 --> 00:09:33,300
+Succes la tombolă!

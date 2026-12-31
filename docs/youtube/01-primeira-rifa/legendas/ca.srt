@@ -1,0 +1,548 @@
+1
+00:00:00,000 --> 00:00:04,857
+Això és un full amb cinc butlletes
+de rifa, numerades i amb taló.
+
+2
+00:00:04,937 --> 00:00:09,421
+D'aquí a deu minuts en sabreu
+fer tres-centes com aquestes.
+
+3
+00:00:09,501 --> 00:00:14,957
+I no és només imprimir: sabreu
+quin preu posar, qui té cada número
+
+4
+00:00:15,037 --> 00:00:18,996
+i com fer el sorteig sense
+que ningú dubti del resultat.
+
+5
+00:00:19,076 --> 00:00:24,308
+Farem una rifa sencera, de principi
+a fi, amb el Generador de Rifes.
+
+6
+00:00:24,388 --> 00:00:28,572
+Funciona al navegador, sense crear
+compte i sense instal·lar res.
+
+7
+00:00:28,652 --> 00:00:34,557
+El cas és inventat: un grup de teatre
+vol vestits nous per a una obra.
+
+8
+00:00:34,637 --> 00:00:40,620
+Ha de reunir tres-cents euros
+i té un mes fins a l'estrena.
+
+9
+00:00:40,700 --> 00:00:45,034
+Abans d'obrir l'ordinador,
+cal decidir quatre coses.
+
+10
+00:00:45,114 --> 00:00:51,024
+Primer, els premis. El grup en té tres:
+un cistell, un sopar i un llibre.
+
+11
+00:00:51,104 --> 00:00:57,250
+Segon, la data del sorteig:
+el dia de l'estrena, davant del públic.
+
+12
+00:00:57,330 --> 00:01:01,743
+Tercer, la llicència, i això
+no es pot deixar per al final.
+
+13
+00:01:01,823 --> 00:01:07,969
+Pregunteu a l'ajuntament si la
+vostra rifa necessita autorització.
+
+14
+00:01:08,049 --> 00:01:11,831
+Les normes canvien segons
+el país i el tipus de rifa.
+
+15
+00:01:11,911 --> 00:01:14,511
+I la resposta pot trigar setmanes.
+
+16
+00:01:14,591 --> 00:01:17,900
+Per això, pregunteu
+primer i veneu després.
+
+17
+00:01:17,980 --> 00:01:22,708
+La quarta decisió és el preu,
+i aquí no cal endevinar.
+
+18
+00:01:22,788 --> 00:01:28,304
+El web té una pàgina, «Calculadora
+de rifa», que fa els comptes.
+
+19
+00:01:28,384 --> 00:01:34,057
+A «Cost dels premis» posem
+90 euros: el llibre és donat.
+
+20
+00:01:34,137 --> 00:01:38,313
+A «Altres costos» posem 30
+euros, de paper i tinta.
+
+21
+00:01:38,393 --> 00:01:41,703
+La butlleta val 2 euros, i en farem 300.
+
+22
+00:01:41,783 --> 00:01:46,274
+Falta una pregunta sincera:
+quantes en vendrem de debò?
+
+23
+00:01:46,354 --> 00:01:52,583
+Gairebé mai no es ven tot,
+així que hi posem un 70 per cent.
+
+24
+00:01:53,083 --> 00:01:58,126
+Si es ven tot, el grup rep
+600 euros i en guanya 480.
+
+25
+00:01:58,206 --> 00:02:03,643
+Si ven el 70 per cent, guanya
+300 euros. Just el que necessita.
+
+26
+00:02:03,723 --> 00:02:08,608
+I fixeu-vos: amb 60 butlletes
+ja es cobreixen els costos.
+
+27
+00:02:08,688 --> 00:02:13,101
+A partir de la butlleta 61,
+tot el que entra és per als vestits.
+
+28
+00:02:13,181 --> 00:02:18,697
+Si el guany no arribés,
+ara canviaríem el preu o els premis.
+
+29
+00:02:18,777 --> 00:02:25,400
+Proveu dos o tres preus abans
+de continuar. No costa res.
+
+30
+00:02:25,900 --> 00:02:30,538
+Aquest botó ens porta al generador,
+amb els 300 números ja escrits.
+
+31
+00:02:30,618 --> 00:02:34,806
+La pàgina té quatre passos,
+numerats de dalt a baix.
+
+32
+00:02:34,886 --> 00:02:39,674
+El primer és el disseny. Si teniu
+una plantilla en PDF, pugeu-la aquí.
+
+33
+00:02:39,754 --> 00:02:43,568
+Nosaltres no en tenim cap,
+així que obrim aquesta opció:
+
+34
+00:02:43,648 --> 00:02:47,863
+«No té plantilla?
+Trieu un disseny ja fet».
+
+35
+00:02:47,943 --> 00:02:53,629
+Hi ha 25 dissenys: per a Nadal,
+l'escola, els bombers, l'estiu.
+
+36
+00:02:53,709 --> 00:02:57,448
+Per a un grup de teatre,
+el disseny Cinema va bé.
+
+37
+00:02:57,528 --> 00:03:03,215
+A «Butlletes per full A4» deixem 5:
+butlletes grans i fàcils de llegir.
+
+38
+00:03:03,295 --> 00:03:07,857
+Ara escrivim el títol, Rifa de
+l'Estrena, i el nom del grup.
+
+39
+00:03:07,937 --> 00:03:11,602
+Mentre escriviu, la butlleta
+canvia davant vostre.
+
+40
+00:03:11,682 --> 00:03:15,646
+Després, els tres premis,
+del més gran al més petit.
+
+41
+00:03:15,726 --> 00:03:19,989
+Sigueu breus: un premi que cap
+en una línia es llegeix millor.
+
+42
+00:03:20,069 --> 00:03:25,231
+I no prometeu res que encara no
+tingueu o no hàgiu pactat amb algú.
+
+43
+00:03:25,311 --> 00:03:30,323
+Triem la data del sorteig al
+calendari i posem el preu, 2 euros.
+
+44
+00:03:30,403 --> 00:03:35,041
+Si la llicència té un número,
+aquest camp serveix per escriure'l.
+
+45
+00:03:35,121 --> 00:03:41,189
+Quan tot sigui correcte, cliquem
+«Fes servir aquesta plantilla».
+
+46
+00:03:42,689 --> 00:03:46,952
+El pas 2, la lletra dels
+números, s'ha fet sol.
+
+47
+00:03:47,032 --> 00:03:53,400
+I a la dreta ja surt el primer
+full, amb números de debò.
+
+48
+00:03:53,900 --> 00:03:58,172
+Al pas 3 diem quins números
+volem: de l'1 al 300.
+
+49
+00:03:58,252 --> 00:04:03,249
+El camp «Xifres» està a 4,
+per això el primer surt 0001.
+
+50
+00:04:03,329 --> 00:04:08,568
+Els zeros al davant no són decoració:
+mantenen l'ordre correcte.
+
+51
+00:04:08,648 --> 00:04:13,001
+Fixeu-vos que el número surt
+dues vegades a cada butlleta.
+
+52
+00:04:13,081 --> 00:04:17,998
+Un es queda al taló, amb qui ven.
+L'altre se'n va amb qui compra.
+
+53
+00:04:18,078 --> 00:04:23,236
+Si hi ha un dubte el dia del sorteig,
+aquesta parella el resol.
+
+54
+00:04:23,316 --> 00:04:27,588
+Per això, acordeu ara qui
+guarda els talons fins al final.
+
+55
+00:04:27,668 --> 00:04:32,101
+Activem també «Marques de
+tall», per tallar recte.
+
+56
+00:04:32,181 --> 00:04:38,388
+Són ratlletes als marges que
+mostren per on passar les tisores.
+
+57
+00:04:38,468 --> 00:04:44,110
+El resum diu què sortirà:
+300 números, 1 PDF, 60 fulls de paper.
+
+58
+00:04:44,190 --> 00:04:49,720
+Llegiu-lo sempre. És aquí
+on es caça un zero de més.
+
+59
+00:04:49,800 --> 00:04:54,092
+Al pas 4 només cal posar nom
+als fitxers. És obligatori.
+
+60
+00:04:54,172 --> 00:04:59,825
+Abans de generar, ampliem la
+previsualització i llegim una butlleta.
+
+61
+00:04:59,905 --> 00:05:03,265
+Llegiu-la com si fóssiu qui la comprarà.
+
+62
+00:05:03,345 --> 00:05:08,569
+El títol és correcte? La data?
+Els premis van en l'ordre correcte?
+
+63
+00:05:08,649 --> 00:05:13,443
+Corregir ara és un minut.
+Un cop imprès, són 60 fulls.
+
+64
+00:05:13,523 --> 00:05:18,678
+Tot és correcte, així que
+cliquem «Genera els PDF».
+
+65
+00:05:21,178 --> 00:05:26,903
+El generador escriu els números i
+després revisa el fitxer pàgina a pàgina.
+
+66
+00:05:26,983 --> 00:05:31,490
+Quan surt aquesta línia verda,
+el PDF està llest i comprovat.
+
+67
+00:05:31,570 --> 00:05:35,862
+Cliquem «Baixa», i el
+fitxer queda a l'ordinador.
+
+68
+00:05:35,942 --> 00:05:42,100
+El nom ja diu quins números
+hi ha, del primer a l'últim.
+
+69
+00:05:42,600 --> 00:05:48,252
+En imprimir, un error espatlla
+moltes rifes: «Ajusta a la pàgina».
+
+70
+00:05:48,332 --> 00:05:55,266
+Aquesta opció encongeix les butlletes.
+Trieu «Mida real», o 100 %.
+
+71
+00:05:55,766 --> 00:06:00,450
+Imprimiu primer un sol full,
+talleu una butlleta i agafeu-la.
+
+72
+00:06:00,530 --> 00:06:05,288
+Es llegeix bé? Hi ha lloc per al nom?
+Doncs imprimiu la resta.
+
+73
+00:06:05,368 --> 00:06:12,302
+Val el paper normal. Si ha d'anar a
+la butxaca, useu-ne un de gruixut.
+
+74
+00:06:13,802 --> 00:06:18,486
+Talleu un full cada vegada i
+ajunteu les butlletes en ordre.
+
+75
+00:06:18,566 --> 00:06:25,420
+Si talleu molts fulls alhora,
+els números salten de cinc en cinc.
+
+76
+00:06:25,500 --> 00:06:29,962
+Ara ve la part on moltes
+rifes s'emboliquen: la venda.
+
+77
+00:06:30,042 --> 00:06:35,814
+El botó «Full de control»
+dona els números per imprimir.
+
+78
+00:06:35,894 --> 00:06:41,896
+Cada línia té lloc per al nom,
+el contacte i per marcar qui ha pagat.
+
+79
+00:06:41,976 --> 00:06:47,362
+El grup té deu venedors, i cadascú
+s'emporta 30 butlletes seguides.
+
+80
+00:06:47,442 --> 00:06:52,751
+El primer té de l'1 al 30,
+el segon del 31 al 60, i així.
+
+81
+00:06:52,831 --> 00:06:58,141
+Anoteu qui té cada feix. Si falten
+diners, sabreu a qui preguntar.
+
+82
+00:06:58,221 --> 00:07:03,376
+I recolliu talons i diners
+uns dies abans del sorteig.
+
+83
+00:07:03,456 --> 00:07:08,457
+Si preferiu l'ordinador, useu
+«Exporta la llista», per a Excel.
+
+84
+00:07:08,537 --> 00:07:13,770
+I abans de tancar la pàgina, cliqueu
+«Guardar per a la pròxima vegada».
+
+85
+00:07:13,850 --> 00:07:20,200
+Així, si cal fer més butlletes,
+ho trobareu tot com ho heu deixat.
+
+86
+00:07:20,700 --> 00:07:25,653
+Arriba l'estrena. El grup ha venut
+240 butlletes, de l'1 al 240.
+
+87
+00:07:25,733 --> 00:07:29,694
+Obrim la pàgina «Sorteig»
+i escrivim de l'1 al 300.
+
+88
+00:07:29,774 --> 00:07:34,726
+A «Omet números» traiem les que
+ningú va comprar, del 241 al 300.
+
+89
+00:07:34,806 --> 00:07:40,598
+Tanquem la llista abans del codi:
+canviar-la canvia el resultat.
+
+90
+00:07:40,678 --> 00:07:43,877
+Com que hi ha tres premis,
+demanem tres números.
+
+91
+00:07:43,957 --> 00:07:48,070
+Falta el més important:
+el «Codi públic del sorteig».
+
+92
+00:07:48,150 --> 00:07:54,171
+Aquest codi decideix el resultat:
+ningú del grup el pot triar.
+
+93
+00:07:54,251 --> 00:07:59,661
+Aquest botó el porta de drand,
+una font pública de números a l'atzar.
+
+94
+00:07:59,741 --> 00:08:04,770
+El grup va anunciar l'hora abans de
+vendre, i la venda ja és tancada.
+
+95
+00:08:04,850 --> 00:08:07,951
+Ara sí: «Sorteja».
+
+96
+00:08:09,451 --> 00:08:14,861
+El primer número guanya el cistell,
+el segon el sopar, el tercer el llibre.
+
+97
+00:08:14,941 --> 00:08:20,198
+Posem l'enllaç al grup de
+missatges i a la porta de la sala.
+
+98
+00:08:20,278 --> 00:08:24,011
+Amb ell, qualsevol pot
+repetir el sorteig a casa.
+
+99
+00:08:24,091 --> 00:08:30,187
+Amb les mateixes dades surt el mateix
+resultat. No cal que ens cregueu.
+
+100
+00:08:30,267 --> 00:08:36,720
+Si voleu un moment d'escenari,
+feu també la «Targeta del guanyador».
+
+101
+00:08:36,800 --> 00:08:41,935
+Al final de la nit, els comptes:
+240 butlletes a 2 euros són 480 euros.
+
+102
+00:08:42,015 --> 00:08:47,793
+A «Reconciliar vendes» apuntem
+el que s'ha venut i la caixa.
+
+103
+00:08:47,873 --> 00:08:54,249
+Quadra. Trets 120 de costos,
+queden 360 euros per als vestits.
+
+104
+00:08:54,329 --> 00:08:58,100
+Repassem-ho, perquè demà ho pugueu fer.
+
+105
+00:08:58,180 --> 00:09:03,557
+Pregunteu per la llicència,
+feu comptes i després trieu el disseny.
+
+106
+00:09:03,637 --> 00:09:08,612
+Llegiu la previsualització amb
+calma i imprimiu un full de prova.
+
+107
+00:09:08,692 --> 00:09:13,105
+Anoteu qui té cada feix i
+guardeu els talons fins al final.
+
+108
+00:09:13,185 --> 00:09:18,160
+I anuncieu l'hora del sorteig abans
+de vendre la primera butlleta.
+
+109
+00:09:18,240 --> 00:09:24,659
+L'enllaç al generador i a un
+exemple complet és a la descripció.
+
+110
+00:09:24,739 --> 00:09:29,714
+Si ja teniu un disseny fet a Canva,
+el vídeo següent és per a vosaltres.
+
+111
+00:09:29,794 --> 00:09:33,300
+Sort amb la rifa.

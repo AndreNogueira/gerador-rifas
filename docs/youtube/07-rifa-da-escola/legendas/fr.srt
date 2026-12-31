@@ -1,0 +1,532 @@
+1
+00:00:00,000 --> 00:00:05,455
+Six classes, une sortie au planétarium
+et 900 euros que l'école n'a pas.
+
+2
+00:00:05,535 --> 00:00:10,678
+L'association de parents a cinq semaines
+pour les réunir avec une tombola.
+
+3
+00:00:10,758 --> 00:00:16,291
+Le plus dur, ce ne sont pas les billets.
+C'est six classes qui vendent
+
+4
+00:00:16,371 --> 00:00:22,372
+sans perdre de numéros ni d'argent,
+et sans confier les comptes aux enfants.
+
+5
+00:00:22,452 --> 00:00:27,517
+Suivons cette tombola semaine par
+semaine, jusqu'au tirage dans la cour.
+
+6
+00:00:27,597 --> 00:00:35,020
+L'école est inventée, mais tout se
+copie : comptes, délais et listes.
+
+7
+00:00:35,100 --> 00:00:38,665
+La première semaine,
+on n'imprime rien. On décide.
+
+8
+00:00:38,745 --> 00:00:44,279
+Première décision : qui autorise.
+Parlez à la direction dès le début.
+
+9
+00:00:44,359 --> 00:00:48,799
+Deuxième : l'autorisation.
+Demandez à la mairie s'il en faut une.
+
+10
+00:00:48,879 --> 00:00:54,340
+Les règles changent selon le pays et
+la tombola, et la réponse peut traîner.
+
+11
+00:00:54,420 --> 00:00:58,423
+Si la réponse tarde, la vente
+attend. Jamais l'inverse.
+
+12
+00:00:58,503 --> 00:01:04,037
+Troisième : qui vend. Ici, des adultes :
+parents, grands-parents, volontaires.
+
+13
+00:01:04,117 --> 00:01:08,849
+Quatrième : qui garde l'argent.
+Deux personnes, jamais une seule.
+
+14
+00:01:08,929 --> 00:01:13,223
+Ce n'est pas de la méfiance.
+C'est protéger celui qui accepte la tâche.
+
+15
+00:01:13,303 --> 00:01:18,545
+Cinquième, le prix. Testons 1 euro
+dans le « Calculateur de tombola ».
+
+16
+00:01:18,625 --> 00:01:24,305
+Un magasin a offert le vélo.
+Les deux autres lots coûtent 80 euros.
+
+17
+00:01:24,385 --> 00:01:29,554
+Papier et encre : 40 de plus.
+Et 1200 billets, soit 200 par classe.
+
+18
+00:01:29,634 --> 00:01:36,092
+Beaucoup de familles aident, alors
+on compte en vendre 85 pour cent.
+
+19
+00:01:36,592 --> 00:01:41,396
+Cela fait tout juste 900 euros.
+De quoi payer le car et les entrées.
+
+20
+00:01:41,476 --> 00:01:45,989
+Si le compte n'y était pas,
+on changeait ici, pas en pleine vente.
+
+21
+00:01:46,069 --> 00:01:52,020
+Et si ça va mal ? Avec 120 billets
+vendus, les coûts sont déjà payés.
+
+22
+00:01:52,100 --> 00:01:57,735
+Maintenant, un choix qui semble petit
+et qui décide le jour du tirage.
+
+23
+00:01:57,815 --> 00:02:04,122
+Le générateur sait faire des séries :
+une lettre par classe et ses numéros.
+
+24
+00:02:04,202 --> 00:02:09,920
+Pratique pour séparer les ventes.
+Mais chaque classe aurait un billet 1.
+
+25
+00:02:10,000 --> 00:02:14,542
+Et la page de tirage ne tire que
+des numéros, pas des lettres.
+
+26
+00:02:14,622 --> 00:02:20,341
+Si le 1 sortait, qui gagnait ?
+Six familles avec le même numéro.
+
+27
+00:02:20,421 --> 00:02:26,644
+D'où une seule numérotation,
+de 1 à 1200, répartie par tranches.
+
+28
+00:02:26,724 --> 00:02:32,275
+La classe 1 a de 1 à 200, la classe
+2 de 201 à 400, et ainsi de suite.
+
+29
+00:02:32,355 --> 00:02:37,821
+Chaque numéro n'existe qu'une fois.
+Et il dit tout de suite la classe.
+
+30
+00:02:37,901 --> 00:02:45,120
+Un billet perdu dans la cour ?
+Vous savez à qui le rendre.
+
+31
+00:02:45,200 --> 00:02:51,278
+La deuxième semaine, on fait les billets,
+avec un dessin du Générateur de tombola.
+
+32
+00:02:51,358 --> 00:02:55,522
+L'un s'appelle Escola, école en portugais,
+avec le talon déjà en place.
+
+33
+00:02:55,602 --> 00:03:00,098
+On choisit 10 par feuille :
+120 feuilles au lieu de 240.
+
+34
+00:03:00,178 --> 00:03:06,506
+Titre : Tombola du Planétarium.
+Tous savent à quoi sert l'argent.
+
+35
+00:03:06,586 --> 00:03:11,998
+On saisit l'école, les trois lots,
+la date du tirage et le prix.
+
+36
+00:03:12,078 --> 00:03:17,656
+Jamais le nom d'un enfant sur
+le billet, ni celui du vendeur.
+
+37
+00:03:17,736 --> 00:03:22,400
+Ces papiers circulent partout.
+Le nom de l'école suffit.
+
+38
+00:03:22,480 --> 00:03:27,727
+On utilise le dessin et on
+demande les numéros de 1 à 1200.
+
+39
+00:03:27,807 --> 00:03:32,719
+Et voici l'astuce qui sauve un
+après-midi : le maximum par fichier.
+
+40
+00:03:32,799 --> 00:03:36,797
+On écrit 200, le nombre
+de billets d'une classe.
+
+41
+00:03:36,877 --> 00:03:41,457
+Le résumé : 1200 numéros,
+6 PDF et 120 feuilles de papier.
+
+42
+00:03:41,537 --> 00:03:45,701
+Six classes, six fichiers.
+Chacun a 20 feuilles.
+
+43
+00:03:45,781 --> 00:03:52,856
+On le nomme, on regarde la feuille
+et on clique sur « Générer les PDF ».
+
+44
+00:03:55,356 --> 00:03:59,936
+Voici les six, et chaque
+nom dit ses numéros.
+
+45
+00:04:00,016 --> 00:04:04,845
+Envoyez-en un à chaque classe,
+ou imprimez tout au même endroit.
+
+46
+00:04:04,925 --> 00:04:12,420
+Qui imprime doit choisir
+« Taille réelle », ou 100 pour cent.
+
+47
+00:04:12,500 --> 00:04:17,861
+Il manque la liste de chaque classe.
+On la fait avec les mêmes champs.
+
+48
+00:04:17,941 --> 00:04:22,774
+De 1 à 200, on la nomme Classe
+1 et on demande cette feuille :
+
+49
+00:04:22,854 --> 00:04:24,739
+« Feuille de suivi (PDF) ».
+
+50
+00:04:24,819 --> 00:04:30,558
+Une liste avec les seuls numéros de
+la classe, nom et contact compris.
+
+51
+00:04:30,638 --> 00:04:35,017
+On passe à 201 à 400, classe 2,
+et ainsi jusqu'à la classe 6.
+
+52
+00:04:35,097 --> 00:04:41,988
+Les billets sont faits :
+seule la liste change, rien d'autre.
+
+53
+00:04:42,068 --> 00:04:47,807
+Chaque classe reçoit une enveloppe :
+billets, liste et feuille de règles.
+
+54
+00:04:47,887 --> 00:04:50,981
+Quatre règles,
+qui tiennent sur une demi-page.
+
+55
+00:04:51,061 --> 00:04:54,836
+Noter l'acheteur sur la
+liste au moment de la vente.
+
+56
+00:04:54,916 --> 00:05:00,806
+Remettre l'argent chaque vendredi,
+en enveloppe fermée, montant écrit.
+
+57
+00:05:00,886 --> 00:05:05,114
+Rendre les billets invendus au
+plus tard la veille du tirage.
+
+58
+00:05:05,194 --> 00:05:11,707
+En cas de doute, demander.
+Le contact de l'organisateur est en bas.
+
+59
+00:05:11,787 --> 00:05:15,863
+Ces listes contiennent des
+contacts. Gardez-les sous clé.
+
+60
+00:05:15,943 --> 00:05:21,520
+Après le tirage et la remise
+des lots, détruisez-les.
+
+61
+00:05:21,600 --> 00:05:26,866
+Les deux semaines suivantes, on vend.
+Une affiche à l'entrée aide.
+
+62
+00:05:26,946 --> 00:05:31,830
+Le site fait aussi des affiches,
+avec les mêmes lots et la même date.
+
+63
+00:05:31,910 --> 00:05:37,558
+Voyez avec la direction où vendre :
+au portail, à la fête, en réunion.
+
+64
+00:05:37,638 --> 00:05:42,217
+Le vendredi, l'association additionne
+les enveloppes et met à jour un tableau.
+
+65
+00:05:42,297 --> 00:05:47,716
+Le tableau montre ce qui manque,
+pas quelle classe a le plus vendu.
+
+66
+00:05:47,796 --> 00:05:52,604
+Le but : que toutes aillent au
+planétarium, pas faire la course.
+
+67
+00:05:52,684 --> 00:05:57,950
+Après une semaine, la classe 3
+stagne et la classe 1 a tout vendu.
+
+68
+00:05:58,030 --> 00:06:01,922
+On passe des billets d'une
+enveloppe à l'autre ? Non.
+
+69
+00:06:02,002 --> 00:06:06,962
+Si les numéros changent de
+classe, personne n'en répond.
+
+70
+00:06:07,042 --> 00:06:12,156
+Mieux : la classe 1 aide à vendre
+ceux de la 3, sur la même liste.
+
+71
+00:06:12,236 --> 00:06:18,620
+Fin de la deuxième semaine,
+il ne reste que les derniers billets.
+
+72
+00:06:18,700 --> 00:06:23,272
+La veille du tirage,
+les enveloppes reviennent. On clôture.
+
+73
+00:06:23,352 --> 00:06:28,457
+Les classes 1 et 4 ont tout vendu.
+Les autres ont rendu des billets.
+
+74
+00:06:28,537 --> 00:06:33,872
+On note les numéros restants,
+par tranches, et on compte : 150.
+
+75
+00:06:33,952 --> 00:06:38,447
+Donc 1050 vendus.
+Voyons si l'argent dit pareil.
+
+76
+00:06:38,527 --> 00:06:44,014
+Dans « Rapprocher les ventes en
+espèces », prix, ventes et caisse.
+
+77
+00:06:44,094 --> 00:06:48,666
+C'est juste : 1050 euros.
+Moins 120 de coûts, restent 930.
+
+78
+00:06:48,746 --> 00:06:51,869
+La sortie est payée,
+avec 30 euros de marge.
+
+79
+00:06:51,949 --> 00:06:56,673
+La liste des invendus est
+affichée avant le tirage.
+
+80
+00:06:56,753 --> 00:07:02,520
+Ainsi, personne ne dira qu'un
+numéro a été retiré après.
+
+81
+00:07:02,600 --> 00:07:08,085
+Le grand jour. Dans la cour :
+un ordinateur, une enceinte et du monde.
+
+82
+00:07:08,165 --> 00:07:12,202
+Ouvrons la page « Tirage »
+et saisissons de 1 à 1200.
+
+83
+00:07:12,282 --> 00:07:16,243
+Dans « Ignorer des numéros »,
+les 150 que personne n'a achetés.
+
+84
+00:07:16,323 --> 00:07:21,503
+On commence par le troisième lot et
+on finit par le premier, le vélo.
+
+85
+00:07:21,583 --> 00:07:26,611
+On veut trois moments, un par lot.
+On active donc cette option :
+
+86
+00:07:26,691 --> 00:07:29,889
+« Plusieurs lots, chacun
+avec son propre code ».
+
+87
+00:07:29,969 --> 00:07:35,149
+L'école a annoncé trois heures :
+16 h, 16 h 10 et 16 h 20.
+
+88
+00:07:35,229 --> 00:07:40,486
+À 16 h pile, on prend le code
+chez drand, une source publique.
+
+89
+00:07:40,566 --> 00:07:45,518
+Personne à l'école ne choisit ce
+code, ni ne le connaissait avant.
+
+90
+00:07:45,598 --> 00:07:52,053
+On tire, et le site lit le numéro
+à voix haute, pour toute la cour.
+
+91
+00:07:53,553 --> 00:07:58,123
+À 16 h 10, on ajoute un lot,
+avec un nouveau code.
+
+92
+00:07:58,203 --> 00:08:02,088
+Le premier numéro ne change
+pas, et le deuxième sort.
+
+93
+00:08:02,168 --> 00:08:06,870
+Un billet déjà gagnant ne ressort pas.
+
+94
+00:08:07,370 --> 00:08:13,084
+À 16 h 20, pareil pour le vélo.
+Toute la cour se tait.
+
+95
+00:08:13,164 --> 00:08:17,582
+Le numéro donne la classe,
+et sa liste dit qui appeler.
+
+96
+00:08:17,662 --> 00:08:22,385
+En public, dites juste le numéro.
+Le nom regarde le gagnant.
+
+97
+00:08:22,465 --> 00:08:27,569
+Et dites jusqu'à quand retirer le
+lot, comme prévu dans les règles.
+
+98
+00:08:27,649 --> 00:08:31,914
+Puis copiez le lien du tirage
+et envoyez-le aux familles.
+
+99
+00:08:31,994 --> 00:08:36,412
+Les absents le refont chez eux
+et voient les mêmes numéros.
+
+100
+00:08:36,492 --> 00:08:43,020
+Ajoutez une ligne avec le total récolté.
+Les familles aiment savoir.
+
+101
+00:08:43,100 --> 00:08:47,347
+Pour la tombola de votre école,
+photographiez ce calendrier.
+
+102
+00:08:47,427 --> 00:08:51,816
+Semaine 1 : accord, autorisation,
+prix et qui garde l'argent.
+
+103
+00:08:51,896 --> 00:08:56,427
+Semaine 2 : billets à numérotation
+unique, une enveloppe par classe.
+
+104
+00:08:56,507 --> 00:09:00,612
+Semaines 3 et 4 : vendre et
+compter l'argent chaque vendredi.
+
+105
+00:09:00,692 --> 00:09:05,010
+Semaine 5 : rendre, vérifier,
+afficher le reste et tirer au sort.
+
+106
+00:09:05,090 --> 00:09:09,195
+Le guide pour les écoles, avec plus
+de conseils, est en description.
+
+107
+00:09:09,275 --> 00:09:13,400
+Bonne tombola, et bonne
+visite au planétarium.

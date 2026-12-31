@@ -99,6 +99,8 @@ class Campos(BaseModel):
     saltar: str = Field("", max_length=300)        # «13, 100-110»: numeros que nunca se imprimem
     cor_serie: str = Field("", max_length=1)       # «1» = uma cor para cada serie
     por_pilha: str = Field("", max_length=1)       # «1» = cada posicao da folha com numeros seguidos de folha em folha; vazio = folha a folha
+    passo: str = Field("1", max_length=20)         # de quanto em quanto se conta (2: 0001, 0003, 0005...)
+    sufixo: str = Field("", max_length=20)         # «-A»: texto depois dos algarismos, o mesmo em todas as series
     marcas: str = Field("", max_length=1)          # «1» = marcas de corte nas margens da folha (so templates de uma rifa)
     logo_posicao: str = Field("", max_length=2)    # onde fica o logotipo em cada rifa: se | sd | ie | id; vazio = um sitio livre (core.lugares)
     logo_tamanho: str = Field("25", max_length=3)  # altura do logotipo em % da rifa (10 a 40)
@@ -201,6 +203,8 @@ class GuardadoCampos(BaseModel):
     assinatura: str | None = Field(None, max_length=1)
     preco: str | None = Field(None, max_length=20)
     por_pilha: str | None = Field(None, max_length=1)      # sem ele, folha a folha (`guardados.ts`)
+    passo: str | None = Field(None, max_length=20)         # sem ele, de 1 em 1
+    sufixo: str | None = Field(None, max_length=20)        # sem ele, nenhum
 
 
 class GuardadoCodigo(BaseModel):

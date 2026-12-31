@@ -1,0 +1,118 @@
+001| Il est 23 heures, et le trésorier compte l'argent pour la troisième fois.
+002| Il devrait y avoir 801 euros en caisse. Il y en a 789.
+003| Il manque douze euros, et douze personnes dans la salle ont vendu des billets.
+004| Qui s'est trompé ? Cette vidéo le trouve, en moins d'une minute.
+005| Mais c'est possible parce que le travail a été fait avant la première vente.
+006| Vous verrez comment préparer les listes, répartir et boucler les comptes.
+007| Cas inventé : un club de patinage veut des patins à prêter.
+008| Il a 600 billets à 1 euro 50, et douze vendeurs.
+009| D'abord le partage. 600 billets pour douze personnes : 50 chacune.
+010| Pas de billets au hasard. Donnez toujours des numéros qui se suivent.
+011| Ainsi, une ligne suffit pour dire ce que chacun a pris.
+012| Le {n:app_nome} fait ce partage pour vous, avec un seul champ.
+013| Dans {t:max_ficheiro}, on écrit 50.
+014| Le résumé annonce 12 PDF. Un fichier par personne.
+015| Le premier va de 1 à 50, le deuxième de 51 à 100, et ainsi jusqu'à 600.
+016| On génère, on imprime et on fait douze carnets.
+017| La feuille la plus importante, et le générateur vous la fait.
+018| Dans {t:web_entrega_por_bloco}, écrivez 50 et cliquez ici :
+019| {t:web_folha_entrega}.
+020| Une ligne par carnet, avec le premier et le dernier numéro.
+021| Et la place du vendeur, de la date, des vendus, rendus et de la signature.
+022| La personne signe en prenant le carnet, et on note les retours.
+023| Ça semble beaucoup. Vous serez content à 23 heures.
+024| Quelqu'un a tout vendu et en veut plus ? Pas le carnet du voisin.
+025| Reprenez un carnet à qui a arrêté de vendre et signez l'échange.
+026| Ainsi, chaque numéro n'a toujours qu'un seul responsable.
+027| Chaque vendeur a besoin de sa liste. Ce bouton la fait :
+028| {t:web_folha_controlo}.
+029| Une ligne par billet, avec nom, contact et paiement.
+030| La liste complète donne les 600 numéros à la suite.
+031| Pour un seul carnet, changez les numéros avant de cliquer.
+032| De 1 à 50, deux pages : 36 lignes chacune.
+033| Puis de 51 à 100, et jusqu'au dernier carnet. Douze fois.
+034| À la fin, remettez de 1 à 600, pour ne pas vous tromper.
+035| Attachez chaque liste à son carnet. Ils vont toujours ensemble.
+036| Et qu'on n'écrive que l'utile : un nom et un contact, rien de plus.
+037| Si on vend à un stand avec ordinateur, il y a une autre façon.
+038| Le bouton {c:web_exportar_csv} donne la même liste pour Excel ou Calc.
+039| Une ligne par billet, avec Nom, Contact et Payé vides.
+040| Une ligne par vente, et un x dans la colonne du paiement.
+041| L'atout, c'est le filtre : en deux clics, les impayés.
+042| Choisissez une seule méthode. Deux listes finissent toujours différentes.
+043| Une personne écrit, et les autres lui demandent.
+044| Avant d'aller vendre, comptez la monnaie et notez la somme.
+045| Cet argent n'est pas à la tombola. Mélangé, rien ne tombe jamais juste.
+046| À la vente, l'ordre des gestes compte.
+047| D'abord l'argent, puis la ligne sur la liste, et enfin le billet.
+048| Qui détache le billet d'abord oublie d'écrire la ligne.
+049| Au carnet reste le talon, avec le numéro du billet parti.
+050| C'est la seconde preuve : liste mouillée, les talons racontent.
+051| Et quand on vous dit « je te paie demain » ? Ça arrive toujours.
+052| Notez le nom, laissez le paiement vide et gardez le billet.
+053| Dites que le numéro est réservé jusqu'à samedi, puis remis en vente.
+054| Le billet ne change de main que quand l'argent aussi.
+055| Retenez bien cette phrase. Elle servira à 23 heures.
+056| Des acheteurs perdent le billet, ou oublient le numéro.
+057| Pour eux, le générateur écrit un message. Voici le bouton :
+058| {t:web_msg_comprador_botao}.
+059| Le numéro du billet, le nom et la date du tirage.
+060| Le texte apparaît dessous, prêt à envoyer.
+061| Ce bouton ouvre WhatsApp avec le message : {t:web_msg_comprador_whatsapp}.
+062| C'est vous qui choisissez la personne et envoyez.
+063| Le générateur ne garde ni nom ni numéro, et n'envoie rien seul.
+064| Envoyez après le paiement : le texte dit que le billet est confirmé.
+065| Ne laissez pas les comptes à la fin. Fixez un jour par semaine.
+066| Ce jour-là, chacun remet l'argent et dit ses billets vendus.
+067| Faites compter deux personnes à la suite, sans dire la somme.
+068| Si les deux trouvent pareil, c'est compté.
+069| Le calcul se fait dans le {t:web_calculadora}, plus bas sur la page.
+070| C'est {t:web_reconciliar_titulo}.
+071| Quelqu'un a vendu 20 billets à 1 euro 50 et remet 30 euros.
+072| On saisit les trois valeurs : la page dit que c'est juste.
+073| Et s'il manque ou reste de l'argent, la page dit combien.
+074| Un surplus est aussi une erreur : souvent une vente non notée.
+075| L'argent va dans une enveloppe, date et somme écrites dessus.
+076| Ainsi, aucune erreur n'a plus de sept jours.
+077| Une erreur d'une semaine, on s'en souvient. Pas de deux mois.
+078| La veille du tirage, tous les carnets reviennent, vendus ou non.
+079| Comptez d'abord les invendus : le club en a 66.
+080| Sur 600, il en reste 66 : 534 vendus.
+081| Notez les numéros restants. Ceux qui se suivent, en intervalle.
+082| Ajoutez les billets abîmés, qui sont annulés.
+083| Et ceux promis ? Payés aujourd'hui, ou ils ne comptent pas.
+084| Décidez-le avant et dites-le aux vendeurs. Après, c'est injuste.
+085| Cette liste va dans le champ {t:web_saltar}, à la page de tirage.
+086| Montrez-la à tous avant de tirer, et n'y touchez plus.
+087| Si la liste est sur ordinateur, il y a un raccourci :
+088| {t:web_sorteio_lista}.
+089| Ouvrez le fichier et prenez les lignes au paiement rempli.
+090| Seuls les billets payés participent, et les noms restent chez vous.
+091| Retour à la caisse : 534 billets à 1 euro 50.
+092| Dans le calculateur, 534 vendus et 789 euros en main.
+093| Il faudrait 801 euros. La page dit qu'il en manque 12.
+094| Douze euros, c'est huit billets.
+095| On ne cherche donc plus de l'argent, mais huit lignes sur une liste.
+096| La dernière semaine, pressés, personne n'a compté carnet par carnet.
+097| On le fait maintenant, avec la feuille de remise des carnets.
+098| Par carnet : 50, moins les rendus, à 1 euro 50.
+099| Si ça correspond à son enveloppe, on passe au suivant.
+100| Onze carnets sont justes. Le septième, de 301 à 350, non.
+101| Il a vendu les 50 billets : 75 euros dus. Il en a remis 63.
+102| On ouvre sa liste : huit lignes avec un nom et sans coche.
+103| Huit billets de gens qui ont dit « je te paie demain ».
+104| Personne n'a pris d'argent. Quelqu'un a été gentil
+105| et a donné les billets avant d'être payé.
+106| Huit coups de fil, et la caisse est juste avant le tirage.
+107| Sans les listes, on soupçonnait douze personnes.
+108| Avec, c'est une discussion entre amis et une leçon pour la suite.
+109| Les lots remis, faites une feuille finale avec quatre chiffres.
+110| Billets vendus, argent reçu, coûts et ce qui reste.
+111| Cette feuille se montre à tous, et aide pour l'an prochain.
+112| Les listes ont des noms et contacts. Inutiles, détruisez-les.
+113| Si votre association doit archiver, demandez combien de temps.
+114| En bref : un carnet et une liste par personne, numéros à la suite.
+115| D'abord l'argent, puis la ligne, et enfin le billet.
+116| Comptes chaque semaine, et liste des restants avant le tirage.
+117| Les liens du générateur et du calculateur sont en description.
+118| Bonnes ventes, et que la caisse tombe juste du premier coup.

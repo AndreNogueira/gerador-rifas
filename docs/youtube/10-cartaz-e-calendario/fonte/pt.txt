@@ -1,0 +1,168 @@
+# Três perguntas, a toda a hora
+> Plano da mesa: um telemóvel cheio de mensagens. «A que horas é?» «Onde?» «No sábado também há?»
+A que horas é? Onde é? E no sábado também há?
+Quem organiza uma festa responde a isto dezenas de vezes por dia.
+Duas folhas de papel respondem por si: um cartaz e um calendário.
+> Mostrar o cartaz e o calendário já impressos, lado a lado.
+O cartaz chama as pessoas. O calendário diz-lhes o que há em cada hora.
+Vamos fazer os dois no {n:app_nome}, no browser, sem criar conta.
+O exemplo é inventado: a feira do livro de uma biblioteca, com três dias.
+~ 2
+# Primeiro, a lista no papel
+> Uma folha com três colunas: sexta, sábado, domingo. Escrever atividades à mão.
+Antes do computador, faça uma lista com tudo o que vai acontecer.
+Para cada coisa, quatro respostas: o quê, em que dia, a que horas e onde.
+Pergunte a cada grupo quanto tempo precisa para montar e desmontar.
+É esse tempo que quase sempre fica esquecido, e que atrasa a tarde toda.
+Se faltar uma resposta, telefone já a quem a sabe.
+É mais fácil mudar uma linha a lápis do que trinta cartazes na rua.
+A nossa feira tem dois sítios: o auditório e o jardim.
+Há uma hora do conto, uma oficina, um concerto e o sorteio da rifa.
+~ 1.5
+Começamos pelo calendário, porque é ele que mostra se o programa funciona.
+Só depois tiramos dele o melhor para pôr no cartaz.
+~ 1.5
+# Os dias do calendário
+> Abrir a página {t:web_calendario_titulo}.
+A página chama-se {t:web_calendario_titulo}.
+> Mostrar as duas opções no topo de {t:web_calendario_dias}.
+A primeira escolha é entre uma semana tipo e dias com data.
+A semana tipo serve para o que se repete, como os treinos de um clube.
+A feira acontece uma vez só, por isso escolhemos dias com data.
+> Escolher {c:web_calendario_com_datas}. Acertar as três datas no calendário.
+Se o programa ainda pode mudar, comece na mesma: aqui tudo se corrige.
+Acertamos as três datas: sexta, sábado e domingo.
+Se precisar de mais, há o botão {t:web_calendario_mais_dia}.
+> Escrever «Dia das escolas» no nome do primeiro dia.
+Aparecem já com o dia da semana, para ninguém se enganar a ler.
+Cada dia pode ter um nome. A sexta é o dia das escolas.
+> Mostrar a caixa {t:web_calendario_nao_conta}, sem a ligar.
+E se um dia for feriado, esta caixa marca que não há atividades.
+~ 2
+# As atividades, uma a uma
+> Primeira atividade: escrever «Hora do conto», 10:00, 11:00, «Jardim».
+Agora as atividades. A primeira é a hora do conto, das dez às onze, no jardim.
+> Marcar sexta, sábado e domingo nos dias dessa atividade.
+Acontece nos três dias, por isso marcamos os três aqui em baixo.
+O fim é opcional, mas ajuda os pais a saber quando vêm buscar os filhos.
+Escreve-se uma vez e aparece três. É a grande vantagem desta página.
+> Carregar em {t:web_calendario_mais_atividade}. Escrever a oficina, só no sábado.
+À direita, a folha vai-se compondo enquanto escreve.
+Com {t:web_calendario_mais_atividade} juntamos a oficina de sábado.
+> Mostrar {t:web_calendario_manha} e {t:web_calendario_tarde} ao lado de {t:web_calendario_hora_exata}.
+Se ainda não sabe a hora certa, pode dizer só de manhã ou de tarde.
+Nós sabemos: das 15 às 17, no auditório.
+> Juntar o concerto, sábado, 16:30, 18:00, auditório. Aparece o aviso.
+Falta o concerto, também no sábado, às quatro e meia, no auditório.
+~ 2
+> Aproximar o aviso por baixo da pré-visualização.
+E aqui está um aviso: a oficina e o concerto cruzam-se no mesmo local.
+O auditório teria uma oficina com tesouras e uma banda a montar o som.
+Na folha de papel ninguém tinha reparado nisto.
+> Mudar o concerto para as 17:30. O aviso desaparece.
+Passamos o concerto para as cinco e meia, e o aviso desaparece.
+Fica meia hora entre os dois, para arrumar as mesas e afinar os instrumentos.
+> Juntar o sorteio da rifa, domingo, 18:00, e ligar {t:web_calendario_destaque}.
+O aviso só aparece se escrever o local da mesma maneira nas duas.
+Por isso, decida já como se chama cada sítio, e não mude a meio.
+Por fim, o sorteio da rifa, no domingo às seis da tarde.
+Ligamos {t:web_calendario_destaque}, porque é o momento que ninguém quer perder.
+~ 2
+# Lista ou grelha?
+> Escolher um desenho em {t:web_precario_aspeto}. Escrever o título.
+Escolhemos um desenho e escrevemos o título: Feira do Livro.
+> Mostrar {c:web_calendario_lista} e depois {t:web_calendario_grelha}.
+Em {t:web_calendario_disposicao} há duas maneiras de arrumar o programa.
+A lista mostra um dia a seguir ao outro. Lê-se como uma ementa.
+A grelha põe os dias lado a lado e as horas de cima para baixo.
+Com poucas atividades, a lista é mais clara. Com muitas, a grelha ajuda.
+A nossa feira tem poucas, por isso ficamos com a lista.
+> Trocar o formato entre A4 e A3 e a orientação.
+Falta escolher o papel, e isso depende de onde a folha vai ficar.
+Em A3 cola-se à entrada. Em A5 cabe na mão de cada visitante.
+> Carregar em {t:web_precario_pdf}. Abrir o ficheiro.
+Pode esconder a hora de fim ou o local, se a folha ficar muito cheia.
+Antes de guardar, leia o programa em voz alta a outra pessoa.
+Os erros que os olhos já não veem, os ouvidos apanham.
+Está pronto. Carregamos em {t:web_precario_pdf} e guardamos o ficheiro.
+~ 3
+# E se for todas as semanas?
+> Carregar em {t:web_precario_recomecar} e escolher {c:web_calendario_semana_tipo}.
+Um parêntesis, para quem não tem uma festa, mas um horário fixo.
+Um clube, uma catequese, um centro de dia ou uma escola de música.
+Escolha {c:web_calendario_semana_tipo} e, em vez de datas, tem dias da semana.
+> Preencher segunda, quarta e sexta com um treino às 18:30; terça e quinta com outro às 19:30.
+O treino dos mais novos é às segundas, quartas e sextas, às seis e meia.
+O dos mais velhos fica para as terças e quintas, uma hora mais tarde.
+São duas atividades escritas, e a semana está feita.
+> Mostrar a grelha horária com a semana preenchida.
+Aqui a grelha ganha à lista: vê-se logo que horas estão livres.
+Imprime-se em setembro e fica na parede até ao verão.
+~ 1.5
+Voltemos à feira do livro.
+~ 1.5
+# O cartaz: dizer pouco
+> Abrir a página {t:web_cartaz_titulo}. A pré-visualização mostra um exemplo.
+Agora o cartaz, e aqui a regra é outra: dizer pouco.
+A tentação é copiar o programa todo. Não o faça.
+Quem passa na rua olha três segundos. Tem de perceber o quê, quando e onde.
+> Escrever o título, o subtítulo, a data e hora e o local.
+São os quatro primeiros campos: título, subtítulo, data e hora, e local.
+Se não escrever nada, a página mostra um exemplo. Não o imprima por engano.
+Feira do Livro. Biblioteca do Vale. De sexta a domingo, das 10 às 19 horas.
+> Em {t:web_cartaz_programa}, juntar três linhas com hora e atividade.
+Em {c:web_cartaz_programa} pomos só três coisas, as que trazem mais gente.
+A hora do conto, o concerto e o sorteio, cada um com a sua hora.
+O resto está no calendário, à entrada. O cartaz não tem de dizer tudo.
+> Em {t:web_cartaz_linhas_livres}, escrever «Entrada livre».
+E numa linha livre escrevemos o que mais perguntam: entrada livre.
+~ 2
+# Cores, fotografia e código QR
+> Percorrer três ou quatro desenhos em {t:web_precario_aspeto}.
+Escolha o mesmo desenho do calendário, para se ver que é a mesma festa.
+> Mudar a cor principal. Juntar um logótipo inventado.
+As duas folhas vão estar juntas na mesma porta.
+Pode mudar as três cores e juntar o logótipo de quem organiza.
+> Carregar em {t:web_cartaz_fundo_escolher} e escolher uma fotografia de livros.
+Também pode pôr uma fotografia sua a cobrir o fundo todo.
+A fotografia só entra no ficheiro. O site não fica com ela.
+Escolha uma com pouco pormenor, e só se tiver autorização para a usar.
+> Tirar a fotografia. Descer até {t:web_cartaz_link} e colar um endereço.
+Na nossa, o desenho chega. Tiramos a fotografia.
+Falta uma coisa pequena e muito útil: {t:web_cartaz_link}.
+Colamos o endereço da página da biblioteca, e o cartaz ganha um código QR.
+> Escrever «Programa completo» em {t:web_cartaz_link_legenda}.
+Em {t:web_cartaz_link_legenda} dizemos o que lá está: programa completo.
+Assim, quem quiser saber mais não precisa de decorar um endereço.
+Um código sem explicação quase ninguém o abre.
+~ 2
+# Imprimir e espalhar
+> Mostrar A4, A3 e A2 em {t:web_precario_formato}.
+O cartaz sai em A4, A3 ou A2, e a letra cresce com o papel.
+Guarde o PDF para a impressão e a imagem para o telemóvel.
+O A4 imprime-se em casa. O A3 e o A2, numa loja de fotocópias.
+> Imprimir em A4, colar numa porta e afastar a câmara.
+Se for para a rua, peça papel grosso ou meta a folha numa capa de plástico.
+Imprima um em A4 e cole-o numa porta. Lê-se do outro lado da rua?
+Aponte o telemóvel ao código e confirme que abre a página certa.
+Faça este teste em papel. No ecrã, tudo parece legível.
+Peça a alguém que não ajudou a organizar para lhe dizer quando é a feira.
+> Carregar em {t:web_precario_imagem} e enviar para um grupo de mensagens.
+Para as redes e para os grupos, use {t:web_precario_imagem}.
+Mande a imagem uma semana antes e outra vez na véspera.
+Quinze cartazes bem colocados valem mais do que cinquenta ao acaso.
+Escolha sítios onde as pessoas param: a padaria, a escola, a paragem.
+Antes de colar na rua, pergunte se é preciso autorização para aquele sítio.
+~ 2
+> Plano final: a porta da biblioteca com o cartaz e o calendário lado a lado.
+Agora, quando o telefone tocar, a resposta já está na porta.
+E pronto: um cartaz para chamar, um calendário para orientar.
+Faça primeiro o calendário, mesmo que só vá mostrar o cartaz.
+Foi ele que nos mostrou o concerto em cima da oficina.
+Se uma hora mudar, corrija as duas folhas e troque as que já colou.
+> Ecrã final: as duas páginas do site e espaço para os vídeos sugeridos.
+Quando a festa acabar, tire os cartazes da rua. A terra agradece.
+As ligações para as duas páginas estão na descrição.
+E se a sua festa tem comida, veja o vídeo do preçário e dos vales.
+Boa festa.
+~ 8

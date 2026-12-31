@@ -23,6 +23,8 @@ a fase:
 | Vídeos de **numerar por pilha** (#498), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (sem ele o tópico, já traduzido, não aparece no tutorial) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_pilha` em `fazer_videos_windows.py` e a do site mais abaixo | #498 |
 | Vídeos da **folha de entrega dos blocos** (#499), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (o tópico `tut_f_entrega_*` já está traduzido); a janela `app/extras.py::FolhaDeEntrega` falta provar num Windows com ecrã (`teste_extras.py`) | **bloqueado**: chave do bucket (`docs/ASSETS.md`) e, no Windows, ecrã. Cenas: `cena_entrega` em `fazer_videos_windows.py` e a do site mais abaixo | #499 |
 | Vídeos de **sortear só os bilhetes vendidos** (#500), site e Windows, e o registo `lista_sorteio` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket e, para o de Windows, um ecrã. A cena do site está mais abaixo; a de Windows está por escrever | #500 |
+| Vídeos de **numerar de 2 em 2 e sufixo** (#503), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (sem ele o tópico, já traduzido, não aparece no tutorial) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_passo` em `fazer_videos_windows.py` e a do site mais abaixo | #503 |
+| Vídeo do **quadro de números** (#502), só do site, e o registo `quadro` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #502 |
 | Vídeos de **«Os meus guardados»** na app Windows (#266) e `"windows"` no registo `guardados` de `core/tutorial.py` | **bloqueado**: precisa de um Windows com ecrã. A janela (`app/extras.py::Guardados`) e a cena (`cena_guardados` em `fazer_videos_windows.py`) estão feitas |
 | Vídeo do **sorteio em ecrã inteiro** (#501), só do site, e o registo `palco` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #501 |
 | Vídeo da **imagem do sorteio e histórico no aparelho** (#511), só do site, e o registo `sorteio_imagem` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #511 |
@@ -238,6 +240,82 @@ Entra na lista `CENAS`, depois da do sorteio, no mesmo commit que os vídeos `we
       await legenda(page, T("Enter ou Espaço avança, Esc sai", "Enter or Space moves on, Esc leaves"), 2400);
       await clicar(page, page.getByTestId("palco-avancar"));
       await legenda(page, T("No fim, todos os números", "At the end, all the numbers"), 2400);
+    },
+  },
+```
+
+## Cena do vídeo de numerar de 2 em 2 e sufixo (#503), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, depois da das séries, no mesmo commit que os vídeos `web_passo_pt.mp4`/`web_passo_en.mp4` e que a
+`Funcionalidade("passo", …)`, pela mesma razão que a da cartela.
+
+```ts
+  {
+    id: "passo",
+    template: UMA_RIFA,
+    rodar: async (page, T) => {
+      await legenda(page, T("Numerar de 2 em 2 e sufixo", "Count by 2 and suffix"));
+      await escrever(page, page.getByTestId("ate"), "100");
+      await escrever(page, page.getByTestId("passo"), "2");
+      await legenda(page, T("«De quanto em quanto»: 2", "“Count by”: 2"), 1600);
+      await escrever(page, page.getByTestId("sufixo"), "-A");
+      await legenda(page, T("«Sufixo»: um texto depois dos algarismos", "“Suffix”: a text after the digits"), 1600);
+      await expect(page.getByTestId("resumo")).toContainText("0099-A");
+      await legenda(page, T("O resumo diz o último que existe: 0099-A", "The summary shows the last one that exists: 0099-A"), 2400);
+      await clicar(page, page.getByTestId("previa"));
+      await expect(page.getByTestId("titulo-visor")).toContainText("0003-A");
+      await legenda(page, T("Só saem os ímpares, no bilhete e no talão", "Only odd numbers are printed, on the ticket and on the stub"), 3600);
+    },
+  },
+```
+
+## Cena do vídeo dos crachás e certificados (#514), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, depois da da cartela, no mesmo commit que os vídeos `web_crachas_pt.mp4`/`web_crachas_en.mp4` e que a
+`Funcionalidade("crachas", …)`, pela mesma razão que a da cartela. Os nomes do vídeo são inventados.
+
+```ts
+  {
+    id: "crachas",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/crachas-e-certificados" : `/${lg}/crachas-e-certificados`);
+      await legenda(page, T("Crachás, certificados e marcadores", "Badges, certificates and place cards"), 2000);
+      await page.getByTestId("crachas-nomes").fill("Ana Sá\nRui Gomes\nBeatriz Lima");
+      await escrever(page, page.getByTestId("crachas-evento"), T("Festa da Escola", "School party"));
+      await ir(page, page.getByTestId("crachas-previa"));
+      await legenda(page, T("Dez crachás por folha, com marcas de corte", "Ten badges per sheet, with cut marks"), 2400);
+      await clicar(page, page.getByTestId("crachas-tipo-mesa"));
+      await legenda(page, T("Marcadores de mesa, para dobrar", "Folding table place cards"), 2400);
+      await clicar(page, page.getByTestId("crachas-tipo-certificado"));
+      await legenda(page, T("Certificados com data e assinatura", "Certificates with date and signature"), 2400);
+      await ir(page, page.getByTestId("crachas-pdf"));
+      await legenda(page, T("Um só PDF; a lista não é guardada", "A single PDF; the list is not stored"), 2400);
+    },
+  },
+```
+
+## Cena do vídeo do quadro de números (#502), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, depois da de sortear só os vendidos, no mesmo commit que os vídeos `web_quadro_pt.mp4`/`web_quadro_en.mp4` e que a
+`Funcionalidade("quadro", …)` do comentário em `core/tutorial.py`.
+
+```ts
+  {
+    id: "quadro",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/quadro-de-numeros" : `/${lg}/quadro-de-numeros`);
+      const numero = (n: number) => page.locator(`.quadro-grelha [data-n="${n}"]`);
+      await expect(numero(1)).toBeVisible();
+      await legenda(page, T("Quadro de números livres e ocupados", "Board of free and taken numbers"), 2000);
+      for (const n of [3, 7, 12]) await clicar(page, numero(n));
+      await escrever(page, page.getByTestId("quadro-nome"), "Ana");
+      await legenda(page, T("Os nomes ficam só no seu aparelho", "Names stay only on your device"), 2200);
+      await clicar(page, page.getByTestId("quadro-fazer-imagem"));
+      await ir(page, page.getByTestId("quadro-imagens"));
+      await legenda(page, T("A imagem mostra só números", "The image shows only numbers"), 2400);
+      await clicar(page, page.getByTestId("quadro-sortear"));
+      await ir(page, page.getByTestId("sorteio-lista-prova"));
+      await legenda(page, T("No fim, sorteie só entre os ocupados", "At the end, draw only among the taken ones"), 2400);
     },
   },
 ```

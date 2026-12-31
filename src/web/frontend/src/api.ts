@@ -90,6 +90,10 @@ export interface Campos {
   prefixos: string;
   /** Números ou intervalos que nunca se imprimem («13, 100-110»). */
   saltar: string;
+  /** De quanto em quanto se conta a partir do primeiro número («2»: 0001, 0003, 0005…). */
+  passo: string;
+  /** Texto depois dos algarismos («-A»), igual em todas as séries. */
+  sufixo: string;
   /** «1» = uma cor para cada série. */
   cor_serie: string;
   /** «1» = por pilha: cada posição da folha com números seguidos de folha em folha; vazio = folha a folha. */
@@ -128,6 +132,8 @@ export interface GuardadoCampos {
   cor_serie: string;
   cor_numeros: string;
   por_pilha?: string;
+  passo?: string;
+  sufixo?: string;
   nome_saida: string;
   porfolha?: string;
   marcas?: string;
@@ -236,6 +242,16 @@ export interface PedidoCartela {
   preco: string;
   data: string;
   inicio: 0 | 1;
+}
+
+/** O corpo de `POST /api/crachas/{previa.png,pdf}` (`core/crachas.py`): os nomes só entram no ficheiro que se desenha, nada se guarda. */
+export interface PedidoCrachas {
+  tipo: "cracha" | "certificado" | "mesa";
+  nomes: string;
+  evento: string;
+  texto: string;
+  frase: string;
+  data: string;
 }
 
 /** O catálogo do cartaz (`GET /api/cartaz/catalogo`): os desenhos (e as suas três cores), os formatos, os lugares do logótipo e os limites de cada campo. */
@@ -722,6 +738,9 @@ export const api = {
     pedir<Blob>("POST", "/api/cartao-vencedor.pdf", { json: p, bruto: true }),
   calendarioPdf: (p: PedidoCalendario) =>
     pedir<Blob>("POST", "/api/calendario/pdf", { json: p, bruto: true }),
+  crachasPrevia: (p: PedidoCrachas, sinal?: AbortSignal) =>
+    pedir<Blob>("POST", "/api/crachas/previa.png", { json: p, bruto: true, sinal }),
+  crachasPdf: (p: PedidoCrachas) => pedir<Blob>("POST", "/api/crachas/pdf", { json: p, bruto: true }),
   cartelaPrevia: (p: PedidoCartela, sinal?: AbortSignal) =>
     pedir<Blob>("POST", "/api/cartela/previa.png", { json: p, bruto: true, sinal }),
   cartelaPdf: (p: PedidoCartela) => pedir<Blob>("POST", "/api/cartela/pdf", { json: p, bruto: true }),

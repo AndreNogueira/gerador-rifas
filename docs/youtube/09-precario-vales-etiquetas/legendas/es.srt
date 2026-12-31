@@ -1,0 +1,534 @@
+1
+00:00:00,000 --> 00:00:05,096
+Sábado por la noche, el puesto lleno,
+y la de siempre: ¿cuánto es el agua?
+
+2
+00:00:05,176 --> 00:00:09,397
+Quien atiende no oye, hace
+cuentas de cabeza y busca cambio.
+
+3
+00:00:09,477 --> 00:00:12,167
+Y mientras, la cola sigue parada.
+
+4
+00:00:12,247 --> 00:00:16,030
+En este vídeo lo resolvemos
+con tres cosas de papel.
+
+5
+00:00:16,110 --> 00:00:21,643
+Una lista de precios que se lee de
+lejos, vales con número y etiquetas.
+
+6
+00:00:21,723 --> 00:00:26,163
+Todo en el Generador de Rifas,
+en el navegador, sin crear cuenta.
+
+7
+00:00:26,243 --> 00:00:32,700
+El ejemplo es inventado: la Fiesta de
+la Plaza, organizada por los vecinos.
+
+8
+00:00:33,200 --> 00:00:36,853
+Antes de escribir precios,
+hay una decisión que tomar.
+
+9
+00:00:36,933 --> 00:00:41,730
+¿Cada puesto cobra en dinero,
+o hay una sola caja que vende fichas?
+
+10
+00:00:41,810 --> 00:00:47,368
+Con dinero en cada puesto, hace
+falta cambio y confianza en todos.
+
+11
+00:00:47,448 --> 00:00:53,006
+Con fichas, el dinero está en un solo
+sitio, a cargo de una o dos personas.
+
+12
+00:00:53,086 --> 00:00:58,110
+Quien sirve solo recibe vales.
+No da cambio, y tiene las manos limpias.
+
+13
+00:00:58,190 --> 00:01:02,606
+En una fiesta pequeña, con un
+solo puesto, el dinero basta.
+
+14
+00:01:02,686 --> 00:01:08,168
+En la Fiesta de la Plaza hay bar
+y cocina, así que elegimos fichas.
+
+15
+00:01:08,248 --> 00:01:13,958
+Pero las fichas piden una regla:
+¿qué pasa con las que sobran al final?
+
+16
+00:01:14,038 --> 00:01:19,672
+Pueden devolverse en caja hasta cierta
+hora, por ejemplo. Decida y anótelo.
+
+17
+00:01:19,752 --> 00:01:25,082
+Quien compra debe saberlo antes
+de cambiar su dinero, no después.
+
+18
+00:01:25,162 --> 00:01:32,300
+Cada ficha vale 50 céntimos.
+Así casi todos los precios salen redondos.
+
+19
+00:01:32,800 --> 00:01:35,664
+Empezamos arriba, en «Ocasión y tema».
+
+20
+00:01:35,744 --> 00:01:41,629
+Al elegir una fiesta, el sitio
+propone el diseño y una primera lista.
+
+21
+00:01:41,709 --> 00:01:46,309
+Debajo está el catálogo,
+con bebidas, comida, dulces y juegos.
+
+22
+00:01:46,389 --> 00:01:50,613
+Pulsamos lo que vamos a vender
+y quitamos lo que no tenemos.
+
+23
+00:01:50,693 --> 00:01:56,275
+En vez de buscar con la vista,
+puede escribir el nombre en el buscador.
+
+24
+00:01:56,355 --> 00:02:01,409
+Si falta algo, escribimos el nombre
+aquí y lo añadimos a la lista.
+
+25
+00:02:01,489 --> 00:02:07,071
+Cada artículo trae un dibujo,
+y puede cambiarlo por otro o por su foto.
+
+26
+00:02:07,151 --> 00:02:12,658
+Una imagen ayuda a quien no lee de
+lejos o no habla nuestro idioma.
+
+27
+00:02:12,738 --> 00:02:18,018
+Resista la tentación de ponerlo todo.
+Una lista corta se lee desde la cola.
+
+28
+00:02:18,098 --> 00:02:23,001
+En «Combos y menús» juntamos
+artículos que se venden a la vez.
+
+29
+00:02:23,081 --> 00:02:27,153
+El nuestro lleva hamburguesa,
+patatas fritas y refresco.
+
+30
+00:02:27,233 --> 00:02:31,003
+Le damos nombre y pulsamos
+«Añadir el combo».
+
+31
+00:02:31,083 --> 00:02:36,288
+Elija uno que salga rápido de cocina,
+porque será el más pedido.
+
+32
+00:02:36,368 --> 00:02:42,700
+Un menú ahorra palabras:
+la persona dice una en vez de tres.
+
+33
+00:02:43,200 --> 00:02:47,592
+Los precios pueden salir en la moneda
+de su país. Nosotros queremos fichas.
+
+34
+00:02:47,672 --> 00:02:51,212
+Activamos «Moneda inventada»
+y escribimos su nombre.
+
+35
+00:02:51,292 --> 00:02:55,897
+Ahora vamos a la lista y ponemos
+cuántas fichas cuesta cada artículo.
+
+36
+00:02:55,977 --> 00:03:00,440
+El agua cuesta 2, el refresco 3,
+las patatas 5 y la hamburguesa 8.
+
+37
+00:03:00,520 --> 00:03:04,415
+Todo sumado, el menú serían
+16 fichas. Lo vendemos por 14.
+
+38
+00:03:04,495 --> 00:03:09,313
+Si varios cuestan lo mismo, hay un
+atajo: «Precio de la categoría».
+
+39
+00:03:09,393 --> 00:03:14,708
+Se escribe una vez, y todas las bebidas
+de la categoría quedan a ese precio.
+
+40
+00:03:14,788 --> 00:03:19,819
+¿Vasos pequeños y grandes? Esta
+opción da dos precios a cada artículo.
+
+41
+00:03:19,899 --> 00:03:23,794
+Aquí no la necesitamos,
+así que la dejamos apagada.
+
+42
+00:03:23,874 --> 00:03:28,976
+¿No sabe un precio? Déjelo vacío:
+sale una raya para escribirlo a mano.
+
+43
+00:03:29,056 --> 00:03:33,945
+Y hay una línea que no puede faltar:
+cuánto vale una ficha en dinero.
+
+44
+00:03:34,025 --> 00:03:39,500
+La ponemos en «Pie de página»,
+para que nadie pregunte.
+
+45
+00:03:40,000 --> 00:03:44,214
+De título escribimos Fiesta de
+la Plaza y, debajo, la fecha.
+
+46
+00:03:44,294 --> 00:03:48,734
+En «Formato», el A4 es para
+la barra y el A3 para colgar.
+
+47
+00:03:48,814 --> 00:03:53,705
+También hay tarjetas de mesa,
+cuatro por hoja, para listas pequeñas.
+
+48
+00:03:53,785 --> 00:03:57,773
+Puede cambiar los colores y añadir
+el logotipo de la asociación.
+
+49
+00:03:57,853 --> 00:04:03,348
+A la derecha ve la hoja tal como saldrá.
+No hay sorpresas en la impresora.
+
+50
+00:04:03,428 --> 00:04:08,998
+La letra crece con pocos artículos
+y pasa a columnas cuando hay muchos.
+
+51
+00:04:09,078 --> 00:04:14,721
+Cuando le guste, pulse «Descargar PDF».
+
+52
+00:04:15,221 --> 00:04:20,188
+También hay «Descargar imagen»,
+para mandarla al grupo.
+
+53
+00:04:20,268 --> 00:04:24,708
+Así mucha gente llega a la fiesta
+sabiendo ya lo que va a pedir.
+
+54
+00:04:24,788 --> 00:04:29,227
+Imprima una hoja, péguela en
+la pared y aléjese tres pasos.
+
+55
+00:04:29,307 --> 00:04:33,973
+Si tiene que entornar los ojos,
+quite artículos o pase a A3.
+
+56
+00:04:34,053 --> 00:04:39,774
+Si la fiesta es al aire libre, plastifique
+las hojas. La lluvia las arruina.
+
+57
+00:04:39,854 --> 00:04:44,444
+Haga una copia para cada barra y
+otra para el principio de la cola.
+
+58
+00:04:44,524 --> 00:04:51,900
+Antes de vender comida, mire también
+las normas del lugar de la fiesta.
+
+59
+00:04:52,400 --> 00:04:56,944
+Con la moneda inventada activada,
+apareció aquí una parte nueva.
+
+60
+00:04:57,024 --> 00:05:01,646
+Se llama «Vales numerados»,
+y son nuestras fichas en papel.
+
+61
+00:05:01,726 --> 00:05:06,583
+Escribimos el nombre en singular
+y cuántas fichas vale cada papel.
+
+62
+00:05:06,663 --> 00:05:11,442
+Hacemos vales de 5 fichas,
+que en caja cuestan 2 euros y medio.
+
+63
+00:05:11,522 --> 00:05:17,791
+También hacen falta vales de 1 ficha,
+o no se podría pagar un precio de 8.
+
+64
+00:05:17,871 --> 00:05:23,433
+Primero hacemos estos. Los de 1
+ficha se hacen después, igual.
+
+65
+00:05:23,513 --> 00:05:28,919
+Cambie el título o el color de uno,
+para no confundirlos a oscuras.
+
+66
+00:05:28,999 --> 00:05:34,092
+Y ponemos el nombre de la fiesta,
+para que no traigan vales de otro sitio.
+
+67
+00:05:34,172 --> 00:05:38,650
+Pulsamos «Crear vales numerados».
+
+68
+00:05:40,150 --> 00:05:45,242
+Estamos en el generador de rifas,
+con el vale ya elegido como plantilla.
+
+69
+00:05:45,322 --> 00:05:49,161
+Esta línea dice que caben
+9 vales en cada hoja A4.
+
+70
+00:05:49,241 --> 00:05:53,706
+Pedimos los números del 1 al
+450, que son 50 hojas justas.
+
+71
+00:05:53,786 --> 00:05:58,722
+Si tiene dos cajas, dé a
+cada una su serie: A y B.
+
+72
+00:05:58,802 --> 00:06:04,443
+Se escribe en «Prefijo o series»,
+y cada caja tiene sus números.
+
+73
+00:06:04,523 --> 00:06:08,362
+Nosotros solo tenemos una,
+así que dejamos el campo vacío.
+
+74
+00:06:08,442 --> 00:06:13,064
+Y elegimos «Un solo PDF»,
+para que salga todo en un archivo.
+
+75
+00:06:13,144 --> 00:06:18,954
+Damos nombre al archivo
+y pulsamos «Generar PDF».
+
+76
+00:06:20,454 --> 00:06:26,330
+Imprima en papel de color, si puede.
+Así cuesta más confundirlo.
+
+77
+00:06:26,410 --> 00:06:32,613
+Córtelos y sujételos en tacos
+de 50, por orden de número.
+
+78
+00:06:33,113 --> 00:06:37,421
+¿Para qué sirve el número de cada
+vale? Para hacer las cuentas.
+
+79
+00:06:37,501 --> 00:06:42,437
+Guarde los tacos sin vender junto
+al dinero, nunca en la barra.
+
+80
+00:06:42,517 --> 00:06:47,374
+Si la caja empezó en el 1 y acabó
+en el 312, se vendieron 312 vales.
+
+81
+00:06:47,454 --> 00:06:53,500
+A 2 euros y medio cada uno,
+tiene que haber 780 euros en la caja.
+
+82
+00:06:54,000 --> 00:06:58,568
+Falta la tercera pieza, para quien
+paga en un sitio y recoge en otro.
+
+83
+00:06:58,648 --> 00:07:03,144
+Volvemos a la lista de precios y
+bajamos hasta «Etiquetas de recogida».
+
+84
+00:07:03,224 --> 00:07:08,579
+Sale una etiqueta por artículo,
+con imagen, nombre y dónde se recoge.
+
+85
+00:07:08,659 --> 00:07:13,155
+En «Dónde se recoge» ponemos:
+bebidas en barra, comida en cocina.
+
+86
+00:07:13,235 --> 00:07:18,089
+Elegimos cuántas queremos de cada,
+y el sitio dice cuántas hojas son.
+
+87
+00:07:18,169 --> 00:07:23,094
+No hace falta acertar a la primera:
+puede imprimir más durante la noche.
+
+88
+00:07:23,174 --> 00:07:27,671
+Si el artículo tiene precio, puede
+mostrarlo en la etiqueta u ocultarlo.
+
+89
+00:07:27,751 --> 00:07:32,390
+Un menú da una etiqueta por cada
+artículo, cada una con su sitio.
+
+90
+00:07:32,470 --> 00:07:36,823
+La persona recoge la hamburguesa en
+cocina y el refresco en la barra.
+
+91
+00:07:36,903 --> 00:07:41,543
+Las etiquetas salen agrupadas por
+zona, listas para cada equipo.
+
+92
+00:07:41,623 --> 00:07:48,700
+Descargamos las etiquetas, imprimimos
+a tamaño real y cortamos por las guías.
+
+93
+00:07:50,200 --> 00:07:55,427
+Antes de abrir, haga un ensayo con
+el equipo: uno compra y otro sirve.
+
+94
+00:07:55,507 --> 00:08:00,266
+Veamos cómo funciona todo,
+con alguien que llega con hambre.
+
+95
+00:08:00,346 --> 00:08:04,793
+Lee los precios en la cola y
+decide antes de llegar a la caja.
+
+96
+00:08:04,873 --> 00:08:09,710
+Pide un menú, que son 14 fichas:
+dos vales de 5 y cuatro de 1.
+
+97
+00:08:09,790 --> 00:08:14,549
+Cambia dinero por vales y entrega
+los vales de lo que quiere comer.
+
+98
+00:08:14,629 --> 00:08:20,091
+Recibe las etiquetas, va al bar y a
+la cocina, y la cola sigue avanzando.
+
+99
+00:08:20,171 --> 00:08:25,554
+Un cuidado: tache o rompa cada vale
+usado, para que no vuelva a la caja.
+
+100
+00:08:25,634 --> 00:08:30,471
+En la barra y la cocina,
+las etiquetas recibidas van a una caja.
+
+101
+00:08:30,551 --> 00:08:34,608
+Al final, contarlas dice
+cuánto se vendió de cada cosa.
+
+102
+00:08:34,688 --> 00:08:38,666
+Esa cuenta vale oro para las
+compras del año que viene.
+
+103
+00:08:38,746 --> 00:08:44,929
+Y anote el primer y el último
+número vendido en cada turno.
+
+104
+00:08:45,429 --> 00:08:51,125
+Resumiendo: una lista corta, vales
+con número, etiquetas con el sitio.
+
+105
+00:08:51,205 --> 00:08:56,900
+Hágalos en este orden, porque vales
+y etiquetas nacen de la lista.
+
+106
+00:08:56,980 --> 00:09:01,974
+La guía de la lista de precios está
+en la descripción, con el enlace.
+
+107
+00:09:02,054 --> 00:09:08,140
+Si la fiesta tiene rifa, en el canal
+hay un vídeo que la hace entera.
+
+108
+00:09:08,220 --> 00:09:10,500
+Buena fiesta.

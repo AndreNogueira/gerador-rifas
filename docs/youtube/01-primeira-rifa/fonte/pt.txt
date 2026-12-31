@@ -1,0 +1,178 @@
+# O que vai ter no fim
+> Plano da mesa: a folha impressa com cinco bilhetes, um bilhete já cortado e um maço preso com um elástico.
+Isto é uma folha com cinco bilhetes de rifa, numerados, com talão.
+Daqui a dez minutos vai saber fazer trezentos iguais a estes.
+E não é só imprimir: vai saber que preço pedir, quem ficou com cada número
+e como sortear sem que ninguém desconfie do resultado.
+> Página inicial do site, no computador. Descer devagar até aos desenhos e voltar acima.
+Vamos fazer uma rifa inteira, do princípio ao fim, no {n:app_nome}.
+Funciona no browser, sem criar conta e sem instalar nada.
+O nosso caso é inventado: um grupo de teatro que quer fatos novos para uma peça.
+Precisa de juntar trezentos euros e tem um mês até à estreia.
+~ 1.5
+# Decidir antes de desenhar
+> Uma folha de papel com quatro linhas escritas à mão: prémios, preço, data, licença.
+Antes de abrir o computador, há quatro coisas a decidir.
+A primeira são os prémios. O grupo tem três: um cabaz, um jantar e um livro.
+A segunda é a data do sorteio, que será no dia da estreia, à frente do público.
+A terceira é a licença, e esta não pode ficar para o fim.
+Em Portugal, pergunte na câmara municipal se a sua rifa precisa de autorização.
+As regras mudam conforme o país e o tipo de rifa.
+E a resposta pode demorar semanas.
+Por isso, pergunte primeiro e venda depois.
+> Descer na página inicial até às ferramentas e abrir a calculadora.
+A quarta decisão é o preço, e aqui não vale a pena adivinhar.
+O site tem uma página chamada {t:web_calculadora}, que faz as contas.
+> Escrever 90 em {t:web_calc_custo_premios} e 30 em {t:web_calc_outros_custos}.
+Em {t:web_calc_custo_premios} escrevemos 90 euros, porque o livro foi oferecido.
+Em {c:web_calc_outros_custos} pomos 30 euros, para papel e tinta.
+> Escrever 2 no preço, 300 no número de bilhetes e 70 na percentagem.
+O bilhete custa 2 euros, e vamos fazer 300.
+Só falta uma pergunta honesta: quantos vamos mesmo vender?
+Quase nunca se vende tudo, por isso escrevemos 70 por cento.
+~ 2
+> Apontar para os resultados, um de cada vez.
+Se vender tudo, o grupo recebe 600 euros e fica com 480 de lucro.
+Se vender 70 por cento, o lucro é de 300 euros. É mesmo o que precisa.
+E repare neste número: bastam 60 bilhetes para pagar os custos.
+A partir do bilhete 61, tudo o que entra é para os fatos.
+Se o lucro não chegasse, era agora que mudávamos o preço ou os prémios.
+Experimente dois ou três preços antes de avançar. Não custa nada.
+~ 2
+# Escolher o desenho do bilhete
+> Carregar em {t:web_calc_criar|n=300}, na calculadora. Abre o gerador.
+Este botão leva-nos ao gerador, já com os 300 números escritos.
+A página tem quatro passos, numerados de cima para baixo.
+> Mostrar os cartões 1, 2, 3 e 4, descendo devagar. Voltar ao passo 1.
+O primeiro é o desenho. Quem tem um modelo em PDF carrega-o aqui.
+Nós não temos nenhum, e por isso abrimos esta opção:
+{t:web_galeria}.
+~ 1
+> Abrir a galeria, abrir a lista de desenhos e percorrê-la. Escolher «Cinema».
+Há 25 desenhos, para o Natal, para a escola, para os bombeiros, para o verão.
+Para um grupo de teatro, o desenho Cinema fica bem.
+> Em {t:web_galeria_tamanho}, deixar 5.
+Em {t:web_galeria_tamanho} deixamos 5, para um bilhete grande e fácil de ler.
+> Escrever o título e a organização. O bilhete de amostra muda a cada letra.
+Agora escrevemos o título, Rifa da Estreia, e o nome do grupo.
+À medida que escreve, o bilhete muda à sua frente.
+> Escrever os três prémios: «Cabaz de produtos da terra», «Jantar para dois», «Livro autografado».
+Depois, os três prémios, do maior para o mais pequeno.
+Escreva curto: um prémio que cabe numa linha lê-se melhor.
+E não prometa nada que ainda não tenha na mão ou combinado com alguém.
+> Abrir {t:web_data_escolher}, escolher o dia. Escrever «2 €» no preço do bilhete.
+Escolhemos a data do sorteio no calendário e pomos o preço, 2 euros.
+Se a licença tiver um número, este campo serve para o escrever.
+> Carregar em {t:web_galeria_usar}. Esperar pela pré-visualização.
+Quando estiver tudo certo, carregamos em {t:web_galeria_usar}.
+~ 3
+> Mostrar o visto verde no passo 1 e o do passo 2.
+O passo 2, que é a letra dos números, ficou feito sozinho.
+E à direita já aparece a primeira folha, com números verdadeiros.
+~ 2
+# Escolher os números
+> Passo 3. Mostrar {t:de} com 1, {t:ate} com 300 e {t:algarismos} com 4.
+No passo 3 dizemos que números queremos: de 1 até 300.
+O campo {t:algarismos} está em 4, e por isso o primeiro sai 0001.
+Os zeros à esquerda não são enfeite: mantêm tudo pela ordem certa.
+> Apontar para o número no talão e depois para o número no bilhete, na pré-visualização.
+Repare que o número aparece duas vezes em cada bilhete.
+Um fica no talão, com quem vende. O outro vai com quem compra.
+Se houver uma dúvida no dia do sorteio, é este par que a resolve.
+Por isso, combine já quem guarda os talões até ao fim.
+> Ligar {t:web_marcas}, no fim do passo 1.
+Ligamos também {t:web_marcas}, para cortar a direito.
+São traços curtos nas margens da folha, que mostram por onde passar a tesoura.
+> Apontar para a linha do resumo, por baixo dos campos do passo 3.
+Este resumo diz o que vai sair: 300 números, 1 PDF, 60 folhas de papel.
+Leia-o sempre. É aqui que se apanha um zero a mais.
+~ 1.5
+# Ver a folha e gerar o PDF
+> Passo 4. Escrever «Rifa da Estreia» em {t:nome_ficheiros}.
+No passo 4 falta só dar um nome aos ficheiros. É obrigatório.
+> Expandir a pré-visualização e aproximar um bilhete.
+Antes de gerar, abrimos a pré-visualização em grande e lemos um bilhete inteiro.
+Leia-o como se fosse a pessoa que o vai comprar.
+O título está certo? A data está certa? Os prémios estão pela ordem certa?
+Corrigir agora custa um minuto. Depois de impresso, custa 60 folhas.
+> Fechar a vista grande. Carregar em {t:gerar} e esperar pela confirmação.
+Está tudo bem, por isso carregamos em {t:gerar}.
+~ 4
+O gerador escreve os números todos e, no fim, confere o ficheiro página a página.
+Quando aparece esta linha verde, o PDF está pronto e verificado.
+> Carregar em {t:web_descarregar}. Mostrar o ficheiro na pasta das transferências.
+Carregamos em {t:web_descarregar}, e o ficheiro fica no computador.
+O nome diz logo que números tem lá dentro, do primeiro ao último.
+~ 2
+# Imprimir e cortar
+> Abrir o PDF, abrir a janela de impressão e mostrar a opção do tamanho.
+Ao imprimir, há um erro que estraga muitas rifas: a opção «Ajustar à página».
+Essa opção encolhe os bilhetes. Escolha «Tamanho real», ou 100 por cento.
+~ 2
+> Imprimir só a primeira folha. Cortar um bilhete e pousá-lo na mesa.
+Imprima primeiro uma única folha, corte um bilhete e pegue nele.
+Lê-se bem? Há espaço para escrever o nome? Então imprima o resto.
+Papel normal serve. Se o bilhete vai andar em bolsos, use um mais grosso.
+~ 3
+> Cortar uma folha pelas marcas e empilhar os cinco bilhetes por ordem.
+Corte uma folha de cada vez e junte os bilhetes logo pela ordem.
+Se cortar um monte de folhas juntas, os números saltam de cinco em cinco.
+~ 1.5
+# Vender sem perder a conta
+> Voltar ao gerador. Carregar em {t:web_folha_controlo} e abrir o ficheiro.
+Agora vem a parte em que muitas rifas se baralham: a venda.
+O botão {c:web_folha_controlo} dá uma lista de todos os números, para imprimir.
+Cada linha tem espaço para o nome, para o contacto e para marcar quem já pagou.
+> Mostrar dez maços de bilhetes na mesa, cada um com um papel com o intervalo.
+O grupo tem dez pessoas a vender, e cada uma leva 30 bilhetes seguidos.
+A primeira leva do 1 ao 30, a segunda do 31 ao 60, e assim por diante.
+Anote quem levou cada maço. Se faltar dinheiro, sabe a quem perguntar.
+E peça os talões de volta com o dinheiro, uns dias antes do sorteio.
+> Gerador: carregar em {t:web_exportar_csv} e abrir a lista numa folha de cálculo.
+Quem prefere o computador usa {c:web_exportar_csv}, que abre no Excel.
+> Passar o rato por {t:web_guardados_guardar}.
+E antes de fechar a página, carregue em {t:web_guardados_guardar}.
+Assim, se precisar de mais bilhetes, encontra tudo como deixou.
+~ 2
+# Sortear à frente de todos
+> Página {t:web_sorteio}, com o ecrã projetado numa sala vazia ou num portátil em cima do palco.
+Chegou o dia da estreia. O grupo vendeu 240 bilhetes, do 1 ao 240.
+Abrimos a página {t:web_sorteio} e escrevemos de 1 até 300.
+> Escrever 241-300 em {t:web_saltar} e 3 em {t:web_sorteio_quantos}.
+Em {t:web_saltar} tiramos os que ninguém comprou, do 241 ao 300.
+Fechamos esta lista antes de pedir o código, porque mudá-la muda o resultado.
+Como há três prémios, pedimos três números.
+> Apontar para o campo {t:web_sorteio_semente}, ainda vazio.
+Falta o mais importante: o {t:web_sorteio_semente}.
+É este código que decide o resultado, por isso ninguém do grupo o pode escolher.
+> Carregar em {t:web_sorteio_drand}. O campo enche-se.
+Este botão vai buscá-lo ao drand, uma fonte pública de números ao acaso.
+O grupo anunciou a hora antes de vender, e a venda já está fechada.
+> Carregar em {t:web_sorteio_sortear}. Esperar pelos três números.
+Agora sim: {t:web_sorteio_sortear}.
+~ 3
+O primeiro número ganha o cabaz, o segundo o jantar, o terceiro o livro.
+> Carregar em {t:web_copiar_ligacao} e abrir a ligação noutro separador: aparece o mesmo resultado.
+Copiamos a ligação e pomo-la no grupo de mensagens e na porta da sala.
+Com ela, qualquer pessoa repete o sorteio em casa.
+Com os mesmos dados sai sempre o mesmo resultado. Não é preciso acreditar em nós.
+> Mostrar a parte {t:web_cartao_titulo} e descarregar um cartão.
+Se quiser um momento de palco, faça também o {t:web_cartao_titulo}.
+~ 1.5
+# Contas finais e o que fazer a seguir
+> Calculadora, secção {t:web_reconciliar_titulo}. Escrever 2, 240 e 480.
+No fim da noite, as contas: 240 bilhetes a 2 euros são 480 euros.
+Em {t:web_reconciliar_titulo} escrevemos o que se vendeu e o que está na caixa.
+Bate certo. Tirando os 120 de custos, ficam 360 euros para os fatos.
+~ 1
+> Plano da mesa outra vez: os talões presos com um elástico e a folha de controlo preenchida.
+Vamos recapitular, para poder fazer isto amanhã.
+Pergunte pela licença, faça as contas e só depois escolha o desenho.
+Leia a pré-visualização com calma e imprima uma folha de teste.
+Anote quem leva cada maço e guarde os talões até ao fim.
+E anuncie a hora do sorteio antes de vender o primeiro bilhete.
+> Ecrã final: a página inicial do site e espaço para os dois vídeos sugeridos.
+A ligação para o gerador e para um exemplo com todas as contas está na descrição.
+Se já tem um desenho feito no Canva, o próximo vídeo é para si.
+Boa sorte com a sua rifa.
+~ 8

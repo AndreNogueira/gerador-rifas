@@ -1,0 +1,106 @@
+001| Diese zwei Lose entstanden ohne Canva und ohne jedes Grafikprogramm.
+002| Das linke dauerte zwei Minuten, das rechte zehn.
+003| Das erste ist ein fertiges Design, in dem man nur den Text schreibt.
+004| Das zweite wurde Stück für Stück gebaut, in einem Editor auf der Website.
+005| Wir machen beide ganz fertig, damit Sie wissen, welches zu Ihnen passt.
+006| Das Beispiel ist erfunden: Ein Tierheim muss sein Dach reparieren.
+007| Es plant eine große Tombola von Tür zu Tür und eine kleine bei einem Essen.
+008| Die große eilt. Die kleine braucht ein Los mit eigenem Design.
+009| Wollen Sie nur wissen, welche Wahl: Die kurze Antwort kommt am Ende.
+010| Vor dem Verkauf fragte das Tierheim bei der Gemeinde nach der Genehmigung.
+011| Die Regeln sind von Ort zu Ort verschieden, machen Sie es genauso.
+012| Zuerst die große Tombola. Im Generator öffnen wir diese Option in Schritt 1:
+013| {t:web_galeria}.
+014| 25 Designs: Weihnachten, Ostern, Sommerfeste, Schule und Fußball.
+015| Es gibt auch welche für alles, mit wenig Schmuck.
+016| Wählen Sie nach Anlass, egal welche Farben: Die ändern wir gleich.
+017| Für das Tierheim nehmen wir dieses, es heißt Solidária.
+018| Denken Sie an den Drucker: Heller Grund braucht weniger Tinte als dunkler.
+019| Bei {t:web_galeria_tamanho} gibt es drei Größen: 5, 8 oder 10.
+020| Bei 5 ist das Los lang und die Zeilen für den Namen sind breit.
+021| Bei 10 ist es kleiner, braucht aber nur halb so viel Papier.
+022| Das mit 8 liegt dazwischen und ist etwas höher.
+023| 250 Lose für die Haustür. Wir nehmen 10, da reichen 25 Blätter.
+024| Jetzt die Texte. Der Titel ist Pfotentombola, darunter das Tierheim.
+025| Das Muster ändert sich beim Tippen. Was Sie sehen, kommt auch raus.
+026| Möglich sind 3 bis 10 Preise. Je mehr, desto kleiner die Schrift.
+027| Wir nehmen drei: ein Wochenende auf dem Land, ein Essen und einen Obstkorb.
+028| Wir wählen das Ziehungsdatum und tippen den Lospreis ein.
+029| Lassen Sie alles leer, fragt die Seite, ob Sie Beispieltexte wollen.
+030| Lesen Sie die Frage. Niemand will erfundene Preise verkaufen.
+031| Sehen Sie: Die Nummer steht schon zweimal da, am Abschnitt und im Hauptteil.
+032| Die Zeilen für Name und Telefon sind auch schon da.
+033| Der Abschnitt links bleibt beim Verkäufer.
+034| Sieht gut aus. Wir klicken auf {t:web_galeria_usar}.
+035| Das Design ist jetzt Ihre Vorlage, und Schritt 2 ist erledigt.
+036| Nun geben wir ihm das Gesicht des Tierheims.
+037| Bei {t:web_cor_numeros} wählen wir ein dunkles Blau, die Farbe des Logos.
+038| Kein Gelb oder helles Orange, das liest sich abends schlecht.
+039| Und drucken Sie schwarz-weiß, lassen Sie diese Farbe, wie sie ist.
+040| Dann das {c:web_logotipo}. PNG oder JPG, bis 2 MB.
+041| Ideal ist ein PNG ohne Hintergrund, dann gibt es keinen weißen Kasten.
+042| Die Position ist automatisch: Die Seite sucht einen freien Platz.
+043| Sie können eine der vier Ecken wählen und das Bild vergrößern oder verkleinern.
+044| Das Bild kommt auf jedes Los, nicht nur auf das erste im Blatt.
+045| Verdeckt es eine Nummer, kommt eine Warnung. Verkleinern oder Ecke wechseln.
+046| Nie durchgehen lassen: Ein Los mit verdeckter Nummer ist wertlos.
+047| Jetzt die Nummern: 1 bis 250. Die Übersicht sagt 25 Blatt Papier.
+048| Wir schalten auch {t:web_marcas} ein, die zeigen, wo man schneidet.
+049| Wir öffnen die Vorschau und lesen ein Los von vorn bis hinten.
+050| Ist der Name richtig geschrieben? Stimmt das Datum? Und der Preis?
+051| Datei benennen, auf {t:gerar} klicken und herunterladen.
+052| Fertig. Vom Anfang bis hier sind es nur ein paar Minuten.
+053| Reicht Ihnen das, stoppen Sie das Video und gehen Sie drucken.
+054| Eines geht bei diesen Designs aber nicht: die Teile verschieben.
+055| Fürs Essen will das Tierheim ein Los mit dem Foto seines Haushundes.
+056| Unter der Galerie ist ein Link zum {t:web_editor}.
+057| Der Editor öffnet mit einem fertigen Los, das spart viel Arbeit.
+058| Darauf: Titel, zwei Preise, Datum, Nummer und ein Abschnitt.
+059| Alles, was Sie sehen, ist ein Teil, und jedes ändert man einzeln.
+060| Nur Texte, Rechtecke, Linien, Bilder und die Nummer. Sonst nichts.
+061| Wir klicken auf den Titel und ändern daneben Text, Größe und Farbe.
+062| Wir schreiben Dach-Dinner und machen die Schrift etwas größer.
+063| Genauso beim Namen des Tierheims, den Preisen und dem Datum.
+064| Zum Verschieben ziehen Sie ein Teil einfach.
+065| Am Handy wählen Sie das Teil aus dieser Liste, statt es zu treffen.
+066| Es fehlt ein dritter Preis. Wir wählen den zweiten und klicken:
+067| {t:web_editor_duplicar}. Die Kopie erscheint daneben, nur noch Text ändern.
+068| Jetzt das Hundefoto, mit dem Bild-Knopf.
+069| Hier ist das Limit 1 MB, also ein kleines Foto.
+070| Verdeckt es den Text, klicken Sie {t:web_editor_tras}, bis es passt.
+071| Die Teile liegen wie Blätter auf dem Tisch: Manche liegen oben.
+072| Zum Schluss wählen wir das Rechteck vom Abschnitt und färben es anders.
+073| Zwei, drei Farben reichen. Ein Los liest man in der Hand, oft in Eile.
+074| Vertan? {t:web_editor_desfazer} geht Schritt für Schritt zurück.
+075| Im Editor gibt es eine einzige Regel, die nicht brechen darf.
+076| 0001 muss einmal vorkommen, oder bei einem Los mit Abschnitt zweimal.
+077| Das ersetzt der Generator durch die echten Nummern.
+078| Sehen Sie, was bei einer dritten Nummer passiert.
+079| Eine Meldung erscheint, und der Knopf zum Verwenden geht nicht mehr.
+080| Die Nummer zu viel raus, und alles ist wieder normal.
+081| Bei anderen Texten Vorsicht mit Ziffern, die mit null beginnen.
+082| Eine Telefonnummer mit 000 darin wirkt wie eine Losnummer.
+083| Schreiben Sie sie ohne Leerzeichen, und das Problem ist weg.
+084| Das Los ist fertig. Wir klicken auf {t:web_galeria_usar}.
+085| Zurück im Generator, und ab hier kennen Sie den Weg.
+086| Schritt 1 hat unser Design, Schritt 2 ist schon erledigt.
+087| 120 Lose, fünf pro Blatt. Das sind 24 Blätter.
+088| Wir schalten {t:web_marcas} ein, benennen die Datei und erzeugen.
+089| Weil das Arbeit war, klicken wir auf {t:web_guardados_guardar}.
+090| Alles bleibt in Ihrem Browser, für das nächste Essen.
+091| Ein Blatt mit 100 Prozent drucken, nicht angepasst, und ein Los ausschneiden.
+092| Jetzt zeigt sich, ob das Foto dunkel oder unscharf ist.
+093| Armlänge Abstand. Liest man es nicht, ist die Schrift zu klein.
+094| Also, welches passt zu Ihnen?
+095| Die Galerie, wenn es eilt oder Sie nur tippen und drucken wollen.
+096| Text, Nummernfarbe und Logo ändern, und heute haben Sie Lose.
+097| Das reicht für die meisten Tombolas, und das ist völlig in Ordnung.
+098| Den Editor, wenn Sie Teile verschieben oder ein Foto einfügen wollen.
+099| Beginnen Sie immer mit dem Beispiel, nicht mit einem leeren Blatt.
+100| Rechnen Sie zehn Minuten, plus ein paar, um es jemandem zu zeigen.
+101| Ein zweiter Blick findet sofort den Fehler, den wir übersehen.
+102| Unsicher? Nehmen Sie die Galerie. In zwei Minuten wissen Sie, ob es reicht.
+103| So oder so steht die Nummer auf Abschnitt und Los, immer gleich.
+104| Unten finden Sie die Seite mit allen Designs, nach Anlass sortiert.
+105| Sind die Lose fertig, sehen Sie, wie man sie druckt und schneidet.
+106| Das ist das nächste Video. Bis gleich.

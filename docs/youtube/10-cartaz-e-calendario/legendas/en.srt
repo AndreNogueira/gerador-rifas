@@ -1,0 +1,541 @@
+1
+00:00:00,000 --> 00:00:03,446
+What time is it? Where is it?
+Is it on Saturday too?
+
+2
+00:00:03,526 --> 00:00:08,539
+Anyone who organises an event
+answers this dozens of times a day.
+
+3
+00:00:08,619 --> 00:00:13,631
+Two sheets of paper can answer
+for you: a poster and a schedule.
+
+4
+00:00:13,711 --> 00:00:19,194
+The poster brings people in. The schedule
+tells them what is on at each hour.
+
+5
+00:00:19,274 --> 00:00:24,600
+We will make both in the Raffle Generator,
+in the browser, with no account.
+
+6
+00:00:24,680 --> 00:00:31,900
+The example is made up: a library's
+book fair that lasts three days.
+
+7
+00:00:32,400 --> 00:00:37,317
+Before the computer, make a list
+of everything that will happen.
+
+8
+00:00:37,397 --> 00:00:42,929
+For each thing, four answers:
+what, which day, what time and where.
+
+9
+00:00:43,009 --> 00:00:48,079
+Ask each group how much time they
+need to set up and pack away.
+
+10
+00:00:48,159 --> 00:00:53,614
+That time is nearly always forgotten,
+and it delays the whole afternoon.
+
+11
+00:00:53,694 --> 00:00:57,458
+If an answer is missing,
+call the person who knows it now.
+
+12
+00:00:57,538 --> 00:01:02,609
+It is easier to change a line in pencil
+than thirty posters on the street.
+
+13
+00:01:02,689 --> 00:01:06,760
+Our fair has two places:
+the auditorium and the garden.
+
+14
+00:01:06,840 --> 00:01:13,411
+There is story time, a workshop,
+a concert and the raffle draw.
+
+15
+00:01:13,491 --> 00:01:19,099
+We start with the schedule, because
+it shows whether the programme works.
+
+16
+00:01:19,179 --> 00:01:24,520
+Only then do we take the
+best of it for the poster.
+
+17
+00:01:24,600 --> 00:01:28,010
+The page is called “Activity calendar”.
+
+18
+00:01:28,090 --> 00:01:32,585
+The first choice is between a
+typical week and dated days.
+
+19
+00:01:32,665 --> 00:01:38,014
+The typical week is for what repeats,
+like a club's training sessions.
+
+20
+00:01:38,094 --> 00:01:42,900
+The fair happens only once,
+so we choose dated days.
+
+21
+00:01:42,980 --> 00:01:48,328
+If the programme may still change, start
+anyway: everything here can be corrected.
+
+22
+00:01:48,408 --> 00:01:52,128
+We set the three dates:
+Friday, Saturday and Sunday.
+
+23
+00:01:52,208 --> 00:01:56,006
+If you need more, there
+is the button “Add a day”.
+
+24
+00:01:56,086 --> 00:02:00,891
+They show with the day of the week,
+so nobody reads them wrong.
+
+25
+00:02:00,971 --> 00:02:05,157
+Each day can have a name.
+Friday is schools day.
+
+26
+00:02:05,237 --> 00:02:11,700
+And if a day is a holiday,
+this box marks that nothing is on.
+
+27
+00:02:12,200 --> 00:02:18,071
+Now the activities. First, story time,
+from ten to eleven, in the garden.
+
+28
+00:02:18,151 --> 00:02:22,953
+It happens on all three days,
+so we tick the three down here.
+
+29
+00:02:23,033 --> 00:02:28,446
+The end time is optional, but it tells
+parents when to pick up their children.
+
+30
+00:02:28,526 --> 00:02:33,634
+You type it once and it appears three
+times. That is this page's big advantage.
+
+31
+00:02:33,714 --> 00:02:37,601
+On the right, the sheet
+takes shape as you type.
+
+32
+00:02:37,681 --> 00:02:41,950
+With “Add an activity” we
+add Saturday's workshop.
+
+33
+00:02:42,030 --> 00:02:47,061
+If you do not know the exact time yet,
+you can just say morning or afternoon.
+
+34
+00:02:47,141 --> 00:02:50,113
+We do know it: 3 to 5 pm,
+in the auditorium.
+
+35
+00:02:50,193 --> 00:02:56,804
+Next, the concert, also on Saturday,
+at half past four, in the auditorium.
+
+36
+00:02:57,304 --> 00:03:02,564
+And here is a warning: the workshop and
+the concert clash in the same place.
+
+37
+00:03:02,644 --> 00:03:07,905
+The auditorium would have a workshop
+with scissors and a band setting up.
+
+38
+00:03:07,985 --> 00:03:11,490
+On the sheet of paper,
+nobody had noticed this.
+
+39
+00:03:11,570 --> 00:03:16,297
+We move the concert to half past
+five, and the warning goes away.
+
+40
+00:03:16,377 --> 00:03:22,171
+That leaves half an hour to clear
+the tables and tune the instruments.
+
+41
+00:03:22,251 --> 00:03:27,130
+The warning only appears if you
+type the place the same way in both.
+
+42
+00:03:27,210 --> 00:03:32,013
+So decide now what each place is called,
+and do not change it halfway.
+
+43
+00:03:32,093 --> 00:03:36,285
+Last, the raffle draw,
+on Sunday at six in the evening.
+
+44
+00:03:36,365 --> 00:03:42,900
+We turn on “Highlighted”,
+because nobody wants to miss it.
+
+45
+00:03:43,400 --> 00:03:47,985
+We choose a design and
+type the title: Book Fair.
+
+46
+00:03:48,065 --> 00:03:52,261
+In “Layout” there are two
+ways to lay out the programme.
+
+47
+00:03:52,341 --> 00:03:57,159
+The list shows one day after
+another. It reads like a menu.
+
+48
+00:03:57,239 --> 00:04:02,057
+The grid puts the days side by side,
+with the hours from top to bottom.
+
+49
+00:04:02,137 --> 00:04:07,655
+With few activities, the list is
+clearer. With many, the grid helps.
+
+50
+00:04:07,735 --> 00:04:11,931
+Our fair has only a few,
+so we stay with the list.
+
+51
+00:04:12,011 --> 00:04:16,985
+Now the paper size, and that
+depends on where the sheet will go.
+
+52
+00:04:17,065 --> 00:04:21,728
+In A3 it goes on the door.
+In A5 it fits in each visitor's hand.
+
+53
+00:04:21,808 --> 00:04:27,092
+You can hide the end time or the
+place if the sheet gets too full.
+
+54
+00:04:27,172 --> 00:04:31,835
+Before saving, read the
+programme aloud to someone else.
+
+55
+00:04:31,915 --> 00:04:36,033
+Mistakes that your eyes no
+longer see, your ears will catch.
+
+56
+00:04:36,113 --> 00:04:42,900
+It is ready. We click
+“Download PDF” and save the file.
+
+57
+00:04:44,400 --> 00:04:49,284
+A quick aside, for those who have a
+regular timetable instead of an event.
+
+58
+00:04:49,364 --> 00:04:54,404
+A sports club, a day centre,
+a youth group or a music school.
+
+59
+00:04:54,484 --> 00:04:59,135
+Choose “Typical week”,
+and instead of dates you get weekdays.
+
+60
+00:04:59,215 --> 00:05:04,720
+Junior training is on Mondays,
+Wednesdays and Fridays, at half past six.
+
+61
+00:05:04,800 --> 00:05:10,072
+Senior training goes on Tuesdays
+and Thursdays, one hour later.
+
+62
+00:05:10,152 --> 00:05:14,106
+Two activities typed,
+and the week is done.
+
+63
+00:05:14,186 --> 00:05:18,992
+Here the grid beats the list:
+you see at once which hours are free.
+
+64
+00:05:19,072 --> 00:05:24,603
+Print it in September and it
+stays on the wall until summer.
+
+65
+00:05:24,683 --> 00:05:28,120
+Now, back to the book fair.
+
+66
+00:05:28,200 --> 00:05:32,166
+Now the poster, and here the
+rule is different: say little.
+
+67
+00:05:32,246 --> 00:05:35,901
+The temptation is to copy the
+whole programme. Do not do it.
+
+68
+00:05:35,981 --> 00:05:41,737
+People walking by look for three seconds.
+They must get what, when and where.
+
+69
+00:05:41,817 --> 00:05:47,339
+Those are the first four fields: title,
+subtitle, date and time, and place.
+
+70
+00:05:47,419 --> 00:05:53,175
+If you type nothing, the page shows an
+example. Do not print it by mistake.
+
+71
+00:05:53,255 --> 00:05:59,011
+Book Fair. Valley Library.
+Friday to Sunday, from 10 am to 7 pm.
+
+72
+00:05:59,091 --> 00:06:03,758
+In “Programme” we put only three things,
+the ones that bring most people.
+
+73
+00:06:03,838 --> 00:06:08,738
+Story time, the concert and the
+raffle draw, each with its own time.
+
+74
+00:06:08,818 --> 00:06:14,184
+The rest is in the schedule, at the door.
+The poster need not say it all.
+
+75
+00:06:14,264 --> 00:06:20,900
+And on a free line we write what
+people ask most: free entry.
+
+76
+00:06:21,400 --> 00:06:26,576
+Choose the same design as the schedule,
+so it is clearly the same event.
+
+77
+00:06:26,656 --> 00:06:30,056
+The two sheets will hang
+together on the same door.
+
+78
+00:06:30,136 --> 00:06:34,646
+You can change the three colours
+and add the organiser's logo.
+
+79
+00:06:34,726 --> 00:06:38,866
+You can also use a photo of your
+own to cover the whole background.
+
+80
+00:06:38,946 --> 00:06:43,234
+The photo only goes into the file.
+The site does not keep it.
+
+81
+00:06:43,314 --> 00:06:48,416
+Choose one with little detail,
+and only if you are allowed to use it.
+
+82
+00:06:48,496 --> 00:06:51,970
+For ours, the design is enough.
+We remove the photo.
+
+83
+00:06:52,050 --> 00:06:56,412
+One small and very useful thing
+is left: “Link (for the QR code)”.
+
+84
+00:06:56,492 --> 00:07:01,890
+We paste the address of the library's
+page, and the poster gets a QR code.
+
+85
+00:07:01,970 --> 00:07:06,702
+In “Link caption” we say what
+it leads to: full programme.
+
+86
+00:07:06,782 --> 00:07:11,514
+That way, anyone who wants more does
+not have to memorise an address.
+
+87
+00:07:11,594 --> 00:07:16,500
+A code with no explanation is
+one that hardly anyone opens.
+
+88
+00:07:17,000 --> 00:07:21,534
+The poster comes in A4, A3 or A2,
+and the text grows with the paper.
+
+89
+00:07:21,614 --> 00:07:26,069
+Keep the PDF for printing
+and the picture for phones.
+
+90
+00:07:26,149 --> 00:07:30,917
+A4 prints at home. For A3
+and A2, go to a copy shop.
+
+91
+00:07:30,997 --> 00:07:36,782
+If it goes outdoors, ask for thick paper
+or put the sheet in a plastic sleeve.
+
+92
+00:07:36,862 --> 00:07:41,864
+Print one in A4 and put it on a door.
+Can you read it from across the street?
+
+93
+00:07:41,944 --> 00:07:46,869
+Point your phone at the code and
+check that it opens the right page.
+
+94
+00:07:46,949 --> 00:07:51,170
+Do this test on paper. On screen,
+everything looks readable.
+
+95
+00:07:51,250 --> 00:07:56,878
+Ask someone who did not help organise
+it to tell you when the fair is.
+
+96
+00:07:56,958 --> 00:08:01,335
+For social media and group
+chats, use “Download image”.
+
+97
+00:08:01,415 --> 00:08:05,636
+Send the picture a week before,
+and again the day before.
+
+98
+00:08:05,716 --> 00:08:10,875
+Fifteen posters in the right
+places beat fifty at random.
+
+99
+00:08:10,955 --> 00:08:16,270
+Choose places where people stop:
+the bakery, the school, the bus stop.
+
+100
+00:08:16,350 --> 00:08:23,715
+Before putting posters up, ask if
+you need permission for that spot.
+
+101
+00:08:24,215 --> 00:08:28,827
+Now, when the phone rings,
+the answer is already on the door.
+
+102
+00:08:28,907 --> 00:08:33,597
+And that is it: a poster to bring
+people in, a schedule to guide them.
+
+103
+00:08:33,677 --> 00:08:38,367
+Make the schedule first, even if
+you will only show the poster.
+
+104
+00:08:38,447 --> 00:08:42,589
+It was the schedule that showed us
+the concert on top of the workshop.
+
+105
+00:08:42,669 --> 00:08:47,828
+If a time changes, correct both sheets
+and replace the ones already up.
+
+106
+00:08:47,908 --> 00:08:52,911
+When the event is over, take the
+posters down. Your town will thank you.
+
+107
+00:08:52,991 --> 00:08:56,977
+The links to both pages
+are in the description.
+
+108
+00:08:57,057 --> 00:09:02,138
+And if your event has food, watch the
+video on price lists and vouchers.
+
+109
+00:09:02,218 --> 00:09:04,500
+Have a great event.

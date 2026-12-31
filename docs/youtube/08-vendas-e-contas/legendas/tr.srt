@@ -1,0 +1,568 @@
+1
+00:00:00,000 --> 00:00:05,167
+Gece on bir ve sayman
+parayı üçüncü kez sayıyor.
+
+2
+00:00:05,247 --> 00:00:08,437
+Kasada 801 euro olmalıydı. 789 var.
+
+3
+00:00:08,517 --> 00:00:13,532
+On iki euro eksik ve
+salonda on iki satıcı var.
+
+4
+00:00:13,612 --> 00:00:18,703
+Kim yanıldı? Bir dakikadan
+kısa sürede bulacağız.
+
+5
+00:00:18,783 --> 00:00:24,026
+Bu yalnızca iş ilk satıştan
+önce yapıldığı için mümkün.
+
+6
+00:00:24,106 --> 00:00:29,578
+Liste hazırlamayı, bilet dağıtmayı
+ve kasa kapatmayı göreceksiniz.
+
+7
+00:00:29,658 --> 00:00:35,433
+Örnek hayali: bir paten kulübü ödünç
+vermek için paten almak istiyor.
+
+8
+00:00:35,513 --> 00:00:41,420
+Tanesi 1,50 euroluk 600
+bilet ve on iki satıcı var.
+
+9
+00:00:41,500 --> 00:00:47,065
+Paylaştırmayla başlayın.
+600 bilet 12 kişiye: kişi başı 50.
+
+10
+00:00:47,145 --> 00:00:52,091
+Biletleri rastgele vermeyin.
+Hep art arda numaralar verin.
+
+11
+00:00:52,171 --> 00:00:57,426
+Art arda olunca kimin ne
+aldığını bir satır anlatır.
+
+12
+00:00:57,506 --> 00:01:02,065
+Çekiliş Oluşturucu bunu tek bir
+alanla sizin yerinize böler.
+
+13
+00:01:02,145 --> 00:01:05,932
+“Dosya başına en fazla numara”
+alanına 50 yazıyoruz.
+
+14
+00:01:06,012 --> 00:01:10,803
+Özet artık 12 PDF diyor.
+Kişi başı bir dosya.
+
+15
+00:01:10,883 --> 00:01:16,216
+İlki 1-50, ikincisi 51-100
+ve böyle 600'e kadar.
+
+16
+00:01:16,296 --> 00:01:21,043
+Oluşturup basıyor ve
+on iki koçan yapıyoruz.
+
+17
+00:01:22,543 --> 00:01:27,103
+Şimdi en önemli kâğıt,
+onu da oluşturucu hazırlıyor.
+
+18
+00:01:27,183 --> 00:01:31,587
+“Koçan başına bilet” alanına
+50 yazıp şu düğmeye basın:
+
+19
+00:01:31,667 --> 00:01:33,520
+“Teslim çizelgesi (PDF)”.
+
+20
+00:01:33,600 --> 00:01:38,005
+Koçan başına bir satır çıkar,
+ilk ve son numarayla.
+
+21
+00:01:38,085 --> 00:01:43,650
+Satıcı, tarih, satılan, iade
+edilen ve paraf için yer de var.
+
+22
+00:01:43,730 --> 00:01:48,521
+Koçanı alan paraf atar,
+geri getirdiği de yazılır.
+
+23
+00:01:48,601 --> 00:01:53,083
+Bir çekiliş için çok gibi görünür.
+Gece on birde teşekkür edersiniz.
+
+24
+00:01:53,163 --> 00:01:58,264
+Biri hepsini satıp daha isterse?
+Yandakinin koçanından almayın.
+
+25
+00:01:58,344 --> 00:02:03,135
+Satmayı bırakandan bir koçan geri
+alın ve değişikliği imzalayın.
+
+26
+00:02:03,215 --> 00:02:09,120
+Böylece her numaranın her
+an tek bir sorumlusu olur.
+
+27
+00:02:09,200 --> 00:02:15,459
+Satıcıya kendi listesi gerekir.
+Oluşturucu bunu şu düğmeyle yapar:
+
+28
+00:02:15,539 --> 00:02:17,656
+“Kontrol çizelgesi (PDF)”.
+
+29
+00:02:17,736 --> 00:02:24,079
+Bilet başına bir satır: ad,
+iletişim ve ödeme için yer.
+
+30
+00:02:24,159 --> 00:02:28,643
+Tüm listeyi isterseniz 600
+numaranın hepsi art arda gelir.
+
+31
+00:02:28,723 --> 00:02:34,897
+Tek bir koçanın listesi için
+düğmeden önce numaraları değiştirin.
+
+32
+00:02:34,977 --> 00:02:39,546
+1'den 50'ye iki sayfa çıkar:
+her birine 36 satır sığar.
+
+33
+00:02:39,626 --> 00:02:44,955
+Sonra 51-100, son koçana
+kadar. On iki kez.
+
+34
+00:02:45,035 --> 00:02:51,279
+Sonda 1-600'e geri dönün,
+sonra yanılmayın.
+
+35
+00:02:51,359 --> 00:02:56,350
+Her listeyi koçanına iliştirin.
+İkisi hep birlikte gezer.
+
+36
+00:02:56,430 --> 00:03:04,020
+Yalnız gerekeni yazdırın:
+bir ad ve bir iletişim, o kadar.
+
+37
+00:03:04,100 --> 00:03:08,741
+Satış bilgisayarlı bir masada
+yapılıyorsa başka yol var.
+
+38
+00:03:08,821 --> 00:03:14,072
+“Listeyi dışa aktar” düğmesi aynı
+listeyi Excel ya da Calc için verir.
+
+39
+00:03:14,152 --> 00:03:19,631
+Bilet başına satır var; ad,
+iletişim ve ödeme sütunları boş.
+
+40
+00:03:19,711 --> 00:03:24,580
+Her satışta bir satır doldurup
+ödeme sütununa x koyun.
+
+41
+00:03:24,660 --> 00:03:29,682
+İyi yanı süzme: iki tıkla
+ödemeyenleri görürsünüz.
+
+42
+00:03:29,762 --> 00:03:35,317
+Tek bir yol seçin.
+İki liste hep farklı çıkar.
+
+43
+00:03:35,397 --> 00:03:40,320
+Bir kişi yazar, öbürleri ona sorar.
+
+44
+00:03:40,400 --> 00:03:45,692
+Satışa çıkmadan bozuk
+parayı sayıp tutarı yazın.
+
+45
+00:03:45,772 --> 00:03:51,447
+O para çekilişin değil.
+Ayırmazsanız hesap hiç tutmaz.
+
+46
+00:03:51,527 --> 00:03:54,824
+Satış anında hareketlerin sırası önemli.
+
+47
+00:03:54,904 --> 00:04:00,042
+Önce para, sonra listedeki
+satır, en son bilet.
+
+48
+00:04:00,122 --> 00:04:04,724
+Bileti önce koparan satırı yazmayı unutur.
+
+49
+00:04:04,804 --> 00:04:09,482
+Koçanda, giden biletle aynı numara kalır.
+
+50
+00:04:09,562 --> 00:04:14,777
+İkinci kanıt bu:
+liste ıslanırsa koçanlar anlatır.
+
+51
+00:04:14,857 --> 00:04:18,921
+Peki biri “yarın öderim” derse? Hep olur.
+
+52
+00:04:19,001 --> 00:04:24,369
+Adı yazın, ödemeyi boş
+bırakın ve bileti siz tutun.
+
+53
+00:04:24,449 --> 00:04:29,895
+Numaranın cumartesiye kadar ayrıldığını,
+sonra satışa döneceğini söyleyin.
+
+54
+00:04:29,975 --> 00:04:34,116
+Bilet ancak para el
+değiştirince el değiştirir.
+
+55
+00:04:34,196 --> 00:04:40,220
+Bu cümleyi aklınızda tutun.
+Gece on birde lazım olacak.
+
+56
+00:04:40,300 --> 00:04:45,145
+Bazı alıcılar bileti kaybeder
+ya da numarasını unutur.
+
+57
+00:04:45,225 --> 00:04:49,548
+Onlar için oluşturucu
+mesaj yazar. Düğmesi şu:
+
+58
+00:04:49,628 --> 00:04:52,459
+“Alıcı için mesaj (WhatsApp)”.
+
+59
+00:04:52,539 --> 00:04:56,713
+Bilet numarasını, adı ve
+çekiliş zamanını yazın.
+
+60
+00:04:56,793 --> 00:05:00,145
+Altta gönderilmeye hazır metin çıkar.
+
+61
+00:05:00,225 --> 00:05:05,444
+Mesaj yazılı WhatsApp'ı açan
+düğme: “WhatsApp'ta aç”.
+
+62
+00:05:05,524 --> 00:05:09,324
+Kişiyi siz seçer, gönder
+düğmesine siz basarsınız.
+
+63
+00:05:09,404 --> 00:05:14,324
+Oluşturucu adı da numarayı da saklamaz,
+kendiliğinden bir şey göndermez.
+
+64
+00:05:14,404 --> 00:05:21,720
+Parayı aldıktan sonra gönderin,
+çünkü metin biletin onaylandığını söyler.
+
+65
+00:05:21,800 --> 00:05:26,089
+Hesabı sona bırakmayın.
+Haftada bir gün belirleyin.
+
+66
+00:05:26,169 --> 00:05:31,608
+O gün herkes parayı getirir,
+kaç bilet sattığını söyler.
+
+67
+00:05:31,688 --> 00:05:37,357
+İki kişi sırayla saysın,
+tutarı yüksek sesle söylemeden.
+
+68
+00:05:37,437 --> 00:05:41,036
+İkisi aynı sayıyı bulursa sayım tamamdır.
+
+69
+00:05:41,116 --> 00:05:45,865
+Hesap “Çekiliş hesaplayıcı”
+sayfasında, biraz aşağıda yapılır.
+
+70
+00:05:45,945 --> 00:05:48,854
+Bölümün adı “Nakit satış mutabakatı”.
+
+71
+00:05:48,934 --> 00:05:54,373
+Diyelim biri 1,50'den 20 bilet
+sattı ve 30 euro getirdi.
+
+72
+00:05:54,453 --> 00:05:58,972
+Üç değeri yazıyoruz,
+sayfa yanıtlıyor: tutuyor.
+
+73
+00:05:59,052 --> 00:06:03,341
+Para eksik ya da fazlaysa sayfa
+ne kadar olduğunu hemen söyler.
+
+74
+00:06:03,421 --> 00:06:08,936
+Fazlalık da hatadır:
+çoğu zaman yazılmamış bir satıştır.
+
+75
+00:06:09,016 --> 00:06:13,765
+Para, üstünde tarih ve
+tutar yazan bir zarfa girer.
+
+76
+00:06:13,845 --> 00:06:17,214
+Böylece bir hata hiçbir
+zaman yedi günden eski olmaz.
+
+77
+00:06:17,294 --> 00:06:23,620
+Yedi günlük hata hatırlanır.
+İki aylık hata hatırlanmaz.
+
+78
+00:06:23,700 --> 00:06:28,393
+Çekilişten bir gün önce satılmış
+satılmamış tüm koçanlar döner.
+
+79
+00:06:28,473 --> 00:06:32,358
+Önce satılmayan biletleri
+sayın: kulüpte 66 tane.
+
+80
+00:06:32,438 --> 00:06:35,589
+600 vardı, 66 kaldı, demek 534 satıldı.
+
+81
+00:06:35,669 --> 00:06:40,802
+Kalan numaraları yazın.
+Art arda olanlar aralık yazılır.
+
+82
+00:06:40,882 --> 00:06:44,914
+Bozulan biletleri de
+ekleyin, onlar iptaldir.
+
+83
+00:06:44,994 --> 00:06:49,613
+Ödeme sözü verilenler?
+Ya bugün ödenir ya da girmez.
+
+84
+00:06:49,693 --> 00:06:54,533
+Buna önceden karar verip satıcılara
+söyleyin. Sonradan karar haksızlık olur.
+
+85
+00:06:54,613 --> 00:06:59,893
+Bu liste çekiliş sayfasındaki
+“Numaraları atla” alanına gider.
+
+86
+00:06:59,973 --> 00:07:06,093
+Çekmeden önce herkese
+gösterin, sonra ellemeyin.
+
+87
+00:07:06,173 --> 00:07:09,690
+Listeyi bilgisayarda
+doldurduysanız kestirme var:
+
+88
+00:07:09,770 --> 00:07:12,334
+“Yalnızca bir listedeki
+numaralar katılsın”.
+
+89
+00:07:12,414 --> 00:07:16,960
+Dosyayı açıp ödemesi dolu satırları seçin.
+
+90
+00:07:17,040 --> 00:07:23,820
+Çekilişe yalnız ödenen biletler
+girer, adlar cihazınızda kalır.
+
+91
+00:07:23,900 --> 00:07:28,431
+Kasaya dönelim. Tanesi
+1,50 eurodan 534 bilet.
+
+92
+00:07:28,511 --> 00:07:34,468
+Hesaplayıcıya 534 satış ve
+eldeki 789 euroyu yazıyoruz.
+
+93
+00:07:34,968 --> 00:07:38,654
+801 euro olmalıydı. Sayfa 12 eksik diyor.
+
+94
+00:07:38,734 --> 00:07:40,882
+On iki euro sekiz bilet demek.
+
+95
+00:07:40,962 --> 00:07:46,339
+Artık para aramıyoruz.
+Bir listede sekiz satır arıyoruz.
+
+96
+00:07:46,419 --> 00:07:51,564
+Son hafta telaştan kimse
+koçan koçan hesap yapmadı.
+
+97
+00:07:51,644 --> 00:07:55,561
+Şimdi teslim çizelgesiyle yapıyoruz.
+
+98
+00:07:55,641 --> 00:08:00,479
+Her koçanda: 50 eksi
+iadeler, çarpı 1,50 euro.
+
+99
+00:08:00,559 --> 00:08:06,243
+Sonuç o kişinin zarfındakiyle
+aynıysa sıradakine geçilir.
+
+100
+00:08:06,323 --> 00:08:10,393
+On bir koçan tutuyor.
+Yedincisi, 301-350, tutmuyor.
+
+101
+00:08:10,473 --> 00:08:15,541
+50 biletin hepsi satılmış,
+75 euro getirmeliydi. 63 getirmiş.
+
+102
+00:08:15,621 --> 00:08:20,690
+Listesini açıyoruz: adı olan
+ama işareti olmayan sekiz satır.
+
+103
+00:08:20,770 --> 00:08:24,456
+Bunlar “yarın öderim”
+diyenlerin sekiz bileti.
+
+104
+00:08:24,536 --> 00:08:27,837
+Kimse para almadı. Biri nazik davranıp
+
+105
+00:08:27,917 --> 00:08:31,757
+parayı almadan biletleri vermiş.
+
+106
+00:08:31,837 --> 00:08:36,368
+Sekiz telefon, kasa
+çekilişten önce denkleşir.
+
+107
+00:08:36,448 --> 00:08:40,287
+Listeler olmasa on iki
+kişiye şüphe düşerdi.
+
+108
+00:08:40,367 --> 00:08:47,400
+Listelerle yalnızca arkadaşça bir
+konuşma ve gelecek için bir ders.
+
+109
+00:08:47,900 --> 00:08:52,960
+Ödülleri verdikten sonra dört
+sayılık bir son kâğıt hazırlayın.
+
+110
+00:08:53,040 --> 00:08:57,377
+Satılan bilet, alınan para,
+masraflar ve kalan.
+
+111
+00:08:57,457 --> 00:09:02,589
+Bu kâğıt herkese gösterilir,
+seneye de çok yardımcı olur.
+
+112
+00:09:02,669 --> 00:09:07,874
+Listelerde ise ad ve iletişim var.
+Gerek kalmayınca yok edin.
+
+113
+00:09:07,954 --> 00:09:13,159
+Derneğiniz belge saklamak zorundaysa
+ne kadar süre olduğunu sorun.
+
+114
+00:09:13,239 --> 00:09:18,372
+Özetle: kişi başı bir koçan ve
+bir liste, hep art arda numaralar.
+
+115
+00:09:18,452 --> 00:09:22,644
+Önce para, sonra satır, en son bilet.
+
+116
+00:09:22,724 --> 00:09:27,422
+Her hafta hesap, çekilişten
+önce de kalanların listesi.
+
+117
+00:09:27,502 --> 00:09:32,272
+Oluşturucu ve hesaplayıcı
+bağlantıları açıklamada.
+
+118
+00:09:32,352 --> 00:09:37,400
+Bol satışlar, kasanız ilk seferde tutsun.

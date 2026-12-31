@@ -1,0 +1,549 @@
+1
+00:00:00,000 --> 00:00:04,857
+This is a sheet with five raffle
+tickets, numbered, each with a stub.
+
+2
+00:00:04,937 --> 00:00:09,421
+Ten minutes from now, you will know how
+to make three hundred just like these.
+
+3
+00:00:09,501 --> 00:00:14,957
+And it is not only printing: you will know
+what price to ask, who has each number,
+
+4
+00:00:15,037 --> 00:00:18,996
+and how to run the draw without
+anyone doubting the result.
+
+5
+00:00:19,076 --> 00:00:24,308
+We are going to make a whole raffle, start
+to finish, with the Raffle Generator.
+
+6
+00:00:24,388 --> 00:00:28,572
+It works in your browser, with no
+account and nothing to install.
+
+7
+00:00:28,652 --> 00:00:34,557
+Our example is made up: a theatre group
+that wants new costumes for a play.
+
+8
+00:00:34,637 --> 00:00:40,620
+They need to raise 300 euros,
+and opening night is a month away.
+
+9
+00:00:40,700 --> 00:00:45,034
+Before you open the computer,
+there are four things to decide.
+
+10
+00:00:45,114 --> 00:00:51,024
+First, the prizes. The group has three:
+a food hamper, a dinner and a book.
+
+11
+00:00:51,104 --> 00:00:57,250
+Second, the date of the draw:
+opening night, in front of the audience.
+
+12
+00:00:57,330 --> 00:01:01,743
+Third, the permit, and this
+one cannot wait until the end.
+
+13
+00:01:01,823 --> 00:01:07,969
+Ask your local authority whether your
+raffle needs a permit or a licence.
+
+14
+00:01:08,049 --> 00:01:11,831
+The rules change with the country
+and with the type of raffle.
+
+15
+00:01:11,911 --> 00:01:14,511
+And an answer can take weeks.
+
+16
+00:01:14,591 --> 00:01:17,900
+So ask first, and sell later.
+
+17
+00:01:17,980 --> 00:01:22,708
+The fourth decision is the price,
+and there is no need to guess.
+
+18
+00:01:22,788 --> 00:01:28,304
+The site has a page called “Raffle
+Calculator” that does the sums.
+
+19
+00:01:28,384 --> 00:01:34,057
+In “Cost of the prizes” we type 90
+euros, because the book was donated.
+
+20
+00:01:34,137 --> 00:01:38,313
+In “Other costs” we put 30
+euros, for paper and ink.
+
+21
+00:01:38,393 --> 00:01:41,703
+A ticket costs 2 euros,
+and we will make 300.
+
+22
+00:01:41,783 --> 00:01:46,274
+Now one honest question:
+how many will we really sell?
+
+23
+00:01:46,354 --> 00:01:52,583
+You almost never sell them all,
+so we type 70 per cent.
+
+24
+00:01:53,083 --> 00:01:58,126
+If every ticket sells, the group takes
+600 euros and keeps 480 as profit.
+
+25
+00:01:58,206 --> 00:02:03,643
+If 70 per cent sell, the profit is
+300 euros. Exactly what they need.
+
+26
+00:02:03,723 --> 00:02:08,608
+And look at this number:
+60 tickets are enough to cover the costs.
+
+27
+00:02:08,688 --> 00:02:13,101
+From ticket 61 on, everything that
+comes in goes to the costumes.
+
+28
+00:02:13,181 --> 00:02:18,697
+If the profit were too low, now is when
+we would change the price or the prizes.
+
+29
+00:02:18,777 --> 00:02:25,400
+Try two or three prices before
+you go on. It costs nothing.
+
+30
+00:02:25,900 --> 00:02:30,538
+This button takes us to the generator,
+with the 300 numbers already filled in.
+
+31
+00:02:30,618 --> 00:02:34,806
+The page has four steps,
+numbered from top to bottom.
+
+32
+00:02:34,886 --> 00:02:39,674
+The first one is the design. If you have
+your own PDF template, upload it here.
+
+33
+00:02:39,754 --> 00:02:43,568
+We do not have one,
+so we open this option:
+
+34
+00:02:43,648 --> 00:02:47,863
+“No template? Pick a ready-made design”.
+
+35
+00:02:47,943 --> 00:02:53,629
+There are 25 designs: for Christmas,
+for schools, for firefighters, for summer.
+
+36
+00:02:53,709 --> 00:02:57,448
+For a theatre group,
+the cinema design is a good fit.
+
+37
+00:02:57,528 --> 00:03:03,215
+In “Tickets per A4 sheet” we leave 5,
+for a big ticket that is easy to read.
+
+38
+00:03:03,295 --> 00:03:07,857
+Now we type the title, Opening Night
+Raffle, and the name of the group.
+
+39
+00:03:07,937 --> 00:03:11,602
+As you type, the ticket
+changes in front of you.
+
+40
+00:03:11,682 --> 00:03:15,646
+Then the three prizes, from
+the biggest to the smallest.
+
+41
+00:03:15,726 --> 00:03:19,989
+Keep them short: a prize that fits
+on one line is easier to read.
+
+42
+00:03:20,069 --> 00:03:25,231
+And do not promise anything you do not
+already have, or have agreed with someone.
+
+43
+00:03:25,311 --> 00:03:30,323
+We pick the date of the draw on the
+calendar and add the price, 2 euros.
+
+44
+00:03:30,403 --> 00:03:35,041
+If your permit has a number,
+there is a field for it here.
+
+45
+00:03:35,121 --> 00:03:41,189
+When everything is right,
+we click “Use this template”.
+
+46
+00:03:42,689 --> 00:03:46,952
+Step 2, the typeface of the
+numbers, has been done for us.
+
+47
+00:03:47,032 --> 00:03:53,400
+And on the right, there is the
+first sheet, with real numbers.
+
+48
+00:03:53,900 --> 00:03:58,172
+In step 3 we say which numbers
+we want: from 1 to 300.
+
+49
+00:03:58,252 --> 00:04:03,249
+The field “Digits” is set to 4,
+so the first one comes out as 0001.
+
+50
+00:04:03,329 --> 00:04:08,568
+Those leading zeros are not decoration:
+they keep everything in the right order.
+
+51
+00:04:08,648 --> 00:04:13,001
+Notice that the number
+appears twice on each ticket.
+
+52
+00:04:13,081 --> 00:04:17,998
+One stays on the stub, with the seller.
+The other goes with the buyer.
+
+53
+00:04:18,078 --> 00:04:23,236
+If there is a question on the day
+of the draw, this pair answers it.
+
+54
+00:04:23,316 --> 00:04:27,588
+So agree now on who keeps
+the stubs until the end.
+
+55
+00:04:27,668 --> 00:04:32,101
+We also turn on “Crop marks”,
+to cut straight.
+
+56
+00:04:32,181 --> 00:04:38,388
+They are short lines in the
+margins that show you where to cut.
+
+57
+00:04:38,468 --> 00:04:44,110
+This summary tells you what will come out:
+300 numbers, 1 PDF, 60 sheets of paper.
+
+58
+00:04:44,190 --> 00:04:49,720
+Always read it. This is where
+you catch one zero too many.
+
+59
+00:04:49,800 --> 00:04:54,092
+In step 4, all that is left is to
+name the files. This one is required.
+
+60
+00:04:54,172 --> 00:04:59,825
+Before creating the files, we enlarge
+the preview and read one whole ticket.
+
+61
+00:04:59,905 --> 00:05:03,265
+Read it as if you were
+the person buying it.
+
+62
+00:05:03,345 --> 00:05:08,569
+Is the title right? Is the date right?
+Are the prizes in the right order?
+
+63
+00:05:08,649 --> 00:05:13,443
+Fixing it now takes a minute.
+Once printed, it costs you 60 sheets.
+
+64
+00:05:13,523 --> 00:05:18,678
+Everything looks good,
+so we click “Generate PDFs”.
+
+65
+00:05:21,178 --> 00:05:26,903
+The generator writes every number and
+then checks the file, page by page.
+
+66
+00:05:26,983 --> 00:05:31,490
+When you see this line with a tick,
+the PDF is ready and checked.
+
+67
+00:05:31,570 --> 00:05:35,862
+We click “Download”, and the
+file is saved to the computer.
+
+68
+00:05:35,942 --> 00:05:42,100
+Its name tells you which numbers
+are inside, from first to last.
+
+69
+00:05:42,600 --> 00:05:48,252
+When you print, one setting ruins
+a lot of raffles: "Fit to page".
+
+70
+00:05:48,332 --> 00:05:55,266
+It shrinks the tickets. Choose
+"Actual size", or 100 per cent.
+
+71
+00:05:55,766 --> 00:06:00,450
+Print a single sheet first,
+cut out one ticket and hold it.
+
+72
+00:06:00,530 --> 00:06:05,288
+Can you read it? Is there room to
+write a name? Then print the rest.
+
+73
+00:06:05,368 --> 00:06:12,302
+Plain paper is fine. If tickets will
+live in pockets, use something thicker.
+
+74
+00:06:13,802 --> 00:06:18,486
+Cut one sheet at a time and put
+the tickets in order as you go.
+
+75
+00:06:18,566 --> 00:06:25,420
+If you cut a thick pile at once,
+the numbers in each stack jump by five.
+
+76
+00:06:25,500 --> 00:06:29,962
+Now comes the part where many
+raffles get messy: the selling.
+
+77
+00:06:30,042 --> 00:06:35,814
+The button “Control sheet” gives you
+a list of all the numbers, to print.
+
+78
+00:06:35,894 --> 00:06:41,896
+Each line has room for a name, a contact
+and a place to mark who has paid.
+
+79
+00:06:41,976 --> 00:06:47,362
+The group has ten sellers,
+and each one takes 30 tickets in a row.
+
+80
+00:06:47,442 --> 00:06:52,751
+The first takes 1 to 30,
+the second takes 31 to 60, and so on.
+
+81
+00:06:52,831 --> 00:06:58,141
+Write down who took each bundle.
+If money is missing, you know who to ask.
+
+82
+00:06:58,221 --> 00:07:03,376
+And ask for the stubs back with the
+money, a few days before the draw.
+
+83
+00:07:03,456 --> 00:07:08,457
+If you prefer the computer,
+use “Export list”, which opens in Excel.
+
+84
+00:07:08,537 --> 00:07:13,770
+And before you close the page,
+click “Save for next time”.
+
+85
+00:07:13,850 --> 00:07:20,200
+That way, if you need more tickets,
+you will find everything as you left it.
+
+86
+00:07:20,700 --> 00:07:25,653
+Opening night is here. The group
+sold 240 tickets, from 1 to 240.
+
+87
+00:07:25,733 --> 00:07:29,694
+We open the page “Draw”
+and enter 1 to 300.
+
+88
+00:07:29,774 --> 00:07:34,726
+In “Skip numbers” we take out the
+ones nobody bought, 241 to 300.
+
+89
+00:07:34,806 --> 00:07:40,598
+We close this list before getting the
+code: changing it changes the result.
+
+90
+00:07:40,678 --> 00:07:43,877
+There are three prizes,
+so we ask for three numbers.
+
+91
+00:07:43,957 --> 00:07:48,070
+The most important part is missing:
+the “Public draw code”.
+
+92
+00:07:48,150 --> 00:07:54,171
+This code decides the result,
+so nobody in the group may choose it.
+
+93
+00:07:54,251 --> 00:07:59,661
+This button gets it from drand,
+a public source of random numbers.
+
+94
+00:07:59,741 --> 00:08:04,770
+The group announced the time before
+selling, and sales are already closed.
+
+95
+00:08:04,850 --> 00:08:07,951
+And now: “Draw”.
+
+96
+00:08:09,451 --> 00:08:14,861
+The first number wins the hamper,
+the second the dinner, the third the book.
+
+97
+00:08:14,941 --> 00:08:20,198
+We copy the link and put it in the
+group chat and on the door of the hall.
+
+98
+00:08:20,278 --> 00:08:24,011
+With it, anyone can
+repeat the draw at home.
+
+99
+00:08:24,091 --> 00:08:30,187
+The same data always gives the same
+result. No need to trust our word.
+
+100
+00:08:30,267 --> 00:08:36,720
+If you want a moment on stage,
+make the “Winner's card” too.
+
+101
+00:08:36,800 --> 00:08:41,935
+At the end of the night, the sums:
+240 tickets at 2 euros make 480 euros.
+
+102
+00:08:42,015 --> 00:08:47,793
+In “Cash sales reconciliation” we enter
+what was sold and what is in the cash box.
+
+103
+00:08:47,873 --> 00:08:54,249
+It matches. Minus the 120 of costs,
+there are 360 euros for the costumes.
+
+104
+00:08:54,329 --> 00:08:58,100
+Let us go over it once more,
+so you can do this tomorrow.
+
+105
+00:08:58,180 --> 00:09:03,557
+Ask about the permit, do the sums,
+and only then choose the design.
+
+106
+00:09:03,637 --> 00:09:08,612
+Read the preview calmly
+and print one test sheet.
+
+107
+00:09:08,692 --> 00:09:13,105
+Write down who takes each bundle
+and keep the stubs until the end.
+
+108
+00:09:13,185 --> 00:09:18,160
+And announce the time of the draw
+before you sell the first ticket.
+
+109
+00:09:18,240 --> 00:09:24,659
+The link to the generator and to a fully
+worked example is in the description.
+
+110
+00:09:24,739 --> 00:09:29,714
+If you already have a design made
+in Canva, the next video is for you.
+
+111
+00:09:29,794 --> 00:09:33,300
+Good luck with your raffle.

@@ -1,0 +1,116 @@
+001| Vé này có ô vuông nhỏ ở góc. Tôi sẽ đưa camera vào.
+002| Điện thoại mở trang ghi {t:web_qr_valido} và số vé.
+003| Video này chỉ cách đặt mã như vậy lên mọi vé.
+004| Và xem trang xác nhận gì, để giải thích cho người mua.
+005| Dùng {n:app_nome}, trên trình duyệt, không cần tài khoản.
+006| Ví dụ giả định: dàn hợp xướng bán 400 vé để đi xa.
+007| Bắt đầu từ cuối: trang mở trên máy người mua.
+008| Dòng đầu ghi {t:web_qr_valido}.
+009| Nghĩa là trang này đã phát mã cho đúng vé này.
+010| Dòng hai là số. So với số in: phải giống nhau.
+011| Đó cũng là số trên cuống, phía người bán.
+012| Nếu có sê-ri, chữ cái cũng hiện trước số.
+013| Rồi đến tên đợt và {t:web_qr_id}. Sẽ nói sau.
+014| Nếu ai đó đổi một chữ hay số trong mã thì sao?
+015| Trang trả lời khác: {t:web_qr_invalido}.
+016| Mỗi mã có chữ ký của trang. Sửa là hỏng chữ ký.
+017| Số gõ đại không thể giả làm mã của trang.
+018| Trang hiện theo ngôn ngữ máy, nếu thuộc 23 ngôn ngữ.
+019| Trang nhẹ: mở nhanh, cả ở hội chợ sóng yếu.
+020| Hãy thử bằng máy bạn khi in vé đầu tiên.
+021| Người mua không cài, không gõ gì. Chỉ cần camera.
+022| Dưới kết quả có lời lưu ý, nên đọc chậm.
+023| Mã không chứng minh vé đã trả tiền, hay đã trúng.
+024| Việc đó thuộc ban tổ chức, ghi trong danh sách bán.
+025| Nó cũng không phân biệt bản gốc với bản sao.
+026| Vé photocopy hay người khác làm lại hiện cùng mã.
+027| Nên khi nghi ngờ, ban tổ chức quyết định.
+028| Khi bốc, đối chiếu số với cuống và tên trong danh sách.
+029| Giữ cuống và danh sách đến khi trao giải xong.
+030| Bạn đã biết điều gì hiện trên máy người mua.
+031| Giờ làm vé cho dàn hợp xướng. Trước hết, mẫu.
+032| Mã QR chạy khi mẫu là một vé lặp lại trên tờ.
+033| Đó là mẫu có sẵn, hoặc một vé làm trong Canva.
+034| Nếu PDF đã dàn cả tờ, tùy chọn không hiện.
+035| Khi đó xuất một vé, để trình tạo lấp đầy tờ.
+036| Về cỡ, nghĩ đến mã: nó cần chỗ thoáng.
+037| 5 vé mỗi tờ thì rộng rãi. 10 thì chật hơn.
+038| Gõ tiêu đề Bốc thăm Hợp xướng, giải và ngày bốc.
+039| Rồi bấm {t:web_galeria_usar}.
+040| Ở bước số, nhập từ 1 đến 400.
+041| Xuống một chút là ô ta cần.
+042| Đó là {t:web_qr}.
+043| Không cần tạo mã ở trang khác. Đã lo sẵn.
+044| Đánh dấu ô, bản xem trước hiện mã trên mỗi vé.
+045| Trông giống nhau nhưng khác: mỗi mã mang số riêng.
+046| Ở {t:web_qr_posicao}, {t:web_precario_auto} tìm chỗ trống.
+047| Hoặc chọn một trong bốn góc vé.
+048| Xem khi đặt mã thật to vào góc đã có số.
+049| Trang cảnh báo che số vé. Ta trở về tự động.
+050| Ở {t:web_qr_tamanho}, quyết định nó chiếm bao nhiêu.
+051| Nếu thêm cả logo, xem hai thứ có vừa, không chạm.
+052| Nhỏ quá, camera cũ khó đọc.
+053| To quá, chiếm chỗ của giải và ngày.
+054| Phân vân thì làm to hơn chút. Sắp thử trên giấy.
+055| Còn một ô cần giải thích: {t:web_qr_id}.
+056| Tám chữ và số do trang tạo cho đợt của bạn.
+057| Để làm gì? Giả sử cùng nơi có hai đợt Giáng sinh.
+058| Một của hợp xướng, một của hướng đạo, đều có vé 25.
+059| Cùng tên, số giống nhau. Mã nhận dạng thì khác.
+060| Nhưng chỉ có ích khi mọi người biết mã của bạn.
+061| Ghi lên áp phích và trang của dàn hợp xướng.
+062| Người quét so hai mã để biết có đúng đợt đó.
+063| Cất ở nơi an toàn, có thể còn cần đến.
+064| Tập vé bị ướt thì tạo lại riêng các số đó.
+065| Muốn mã giống hệt, dùng cùng tên và mã nhận dạng.
+066| Nút {t:web_qr_id_novo} tạo mới. Chỉ dùng cho đợt khác.
+067| Còn bước cuối, trông như ít quan trọng nhất.
+068| Đến tên tệp, nên dừng lại một giây.
+069| Tên này hiện trên trang mã, làm tên đợt bốc.
+070| Đặt tên người mua nhận ra, đừng “thử 2”.
+071| Dấu bị bỏ trong mã, tên cắt ở 20 ký tự.
+072| Có QR thì tối đa 10.000 số mỗi lần.
+073| Nhiều hơn thì làm hai lần: 1–10.000, rồi tiếp.
+074| Cả hai lần cùng tên và cùng mã nhận dạng.
+075| 400 của ta còn xa mức đó. Bấm {t:gerar}.
+076| Tải tệp về và mở tệp đầu tiên.
+077| Trước khi rời đi, bấm {t:web_guardados_guardar}.
+078| Mọi tùy chọn được lưu, cả QR và mã nhận dạng.
+079| Chỉ lưu trên trình duyệt này, nên ghi mã ra nơi khác.
+080| Đọc được trên màn hình chưa chắc trên giấy. Hãy thử.
+081| In tờ đầu kích thước thực, trên máy in sẽ dùng.
+082| Quét bằng hai điện thoại, một chiếc đời cũ.
+083| Thử cả ban đêm, với ánh đèn như ở hội.
+084| Xem số trên trang có đúng số in trên vé.
+085| Nếu không quét được, kiểm ba thứ theo thứ tự.
+086| Kích thước: phóng to trong trình tạo, in thử lại.
+087| Mực: mã nhòe hoặc quá nhạt không đọc được.
+088| Đường cắt: kéo không được phạm vào ô vuông.
+089| Giữ vé thử này để so với các vé in sau.
+090| Gửi tiệm in thì đưa tờ này, xin bản thử giống vậy.
+091| Mã chỉ có ích khi người ta biết có nó.
+092| Nhiều người thấy ô vuông tưởng là quảng cáo.
+093| Ghi trên áp phích: đưa camera vào mã trên vé của bạn.
+094| Có thể làm mẫu với vé trên tay. Mười giây.
+095| Dạy người bán trả lời ngắn gọn nó để làm gì.
+096| Ví dụ: mã này do trang ta dùng làm vé phát ra.
+097| Nó hiện số và tên đợt, để so với tờ vé.
+098| Cũng nói rằng nó không chứng minh đã trả tiền.
+099| Phần còn lại vẫn ở cuống và danh sách.
+100| Ở đó ghi ai mua số nào và ai đã trả.
+101| Cùng mã còn hữu ích ở {t:web_cartao_titulo}.
+102| Sau khi bốc, trang làm một tờ có giải và số.
+103| Gõ tên đợt thì thẻ cũng có mã QR.
+104| Dùng cùng tên và mã nhận dạng như trên vé.
+105| Người trong phòng quét màn hình và đọc số trên máy.
+106| Lúc đẹp để chụp ảnh, giải thưởng bên cạnh.
+107| Rà lại trước khi in hết các tờ.
+108| QR đã bật, không che số, giải hay ngày.
+109| Tên đợt là tên người mua biết.
+110| Mã nhận dạng đã lưu và ghi trên áp phích.
+111| Số chạy từ đầu đến cuối, không thiếu.
+112| Tờ thử đã quét bằng hai điện thoại.
+113| Giấy phép đã xong. Hỏi chính quyền địa phương.
+114| Phần mô tả có liên kết trình tạo và hướng dẫn số.
+115| Kênh còn video bốc thăm mà ai cũng kiểm tra được.
+116| Hẹn gặp lại, chúc bán đắt.

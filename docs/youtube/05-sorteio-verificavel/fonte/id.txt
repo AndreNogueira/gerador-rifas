@@ -1,0 +1,119 @@
+001| Seseorang menarik kertas dari mangkuk, hadiahnya ke sepupu ketua.
+002| Itu keberuntungan. Tapi siapa di ruangan yang percaya?
+003| Dengan mangkuk kertas, yang ada cuma kata panitia.
+004| Di video ini, pengundian yang bisa diulang siapa saja di rumah.
+005| Dulu cara kerjanya, lalu undi satu hadiah, lalu tiga.
+006| Pakai halaman {t:web_sorteio} di {n:app_nome}, tanpa akun.
+007| Lupakan komputer sebentar dan bayangkan resep.
+008| Bahan dan langkah sama, kuenya selalu sama.
+009| Ada tiga bahan: nomor peserta, jumlah undian, dan sebuah kode.
+010| Langkahnya terbuka, tertulis di situs untuk dibaca siapa saja.
+011| Siapa punya tiga bahan itu mendapat pemenang yang sama.
+012| Tapi ada jebakan yang perlu dipahami.
+013| Kalau resepnya terbuka, pemilih kode bisa memilih hasil.
+014| Tinggal coba kode sampai nomor si sepupu keluar.
+015| Tak ada yang sadar, karena hitungannya benar.
+016| Jadi kode harus memenuhi dua syarat.
+017| Tak seorang pun bisa memilihnya, panitia pun tidak.
+018| Dan tak ada yang boleh tahu sebelum penjualan selesai.
+019| Ada layanan publik persis untuk itu, namanya drand.
+020| Beberapa organisasi bersama menerbitkan nilai acak secara berkala.
+021| Tiap nilai punya nomor ronde dan bisa dilihat siapa saja.
+022| Tak ada klub, sekolah, atau situs yang memilih hasilnya.
+023| Catatan: saat tombol ditekan, browser menghubungi layanan itu.
+024| Situs memberi tahu di sini, sebelum melakukannya.
+025| Contohnya rekaan: klub sepeda dengan 800 tiket.
+026| Hadiahnya sepeda, helm, dan botol termos.
+027| Sebelum tiket pertama, klub menulis empat hal dan menunjukkannya.
+028| Pembaca lembar itu harus bisa mengulang undian tanpa menelepon.
+029| Kapan: Minggu, pukul lima sore, di sekretariat.
+030| Kode dari mana: drand, diambil sekali saja, saat itu.
+031| Nomor yang ikut: hanya tiket terjual.
+032| Juga: bagaimana hadiah yang tak diambil.
+033| “Sekali saja” adalah bagian terpenting daftar ini.
+034| Tombol selalu memberi kode terbaru. Tekan lagi, lain lagi.
+035| Menekan sampai suka berarti memilih. Kita balik ke awal.
+036| Tunjukkan juga cara ini ke pemberi izin, sebelum menjual.
+037| Tanyakan ke pemerintah setempat. Bisa ada aturan undian.
+038| Hari Minggu. Sebelum menyentuh komputer, penjualan ditutup.
+039| Hitung sobekan dan lihat nomor yang tak ikut.
+040| Klub menjual 1 sampai 611, kecuali 13 yang robek.
+041| Di halaman, ketik nomor pertama dan terakhir: 1 dan 800.
+042| Di {t:web_saltar} yang tak ikut: 13, koma, 612-800.
+043| Rentang ditulis dengan tanda hubung, tak perlu satu per satu.
+044| Kalau terjual acak, cek daftar ini tanpa terburu-buru.
+045| Minta dua orang mencocokkan: satu membaca, satu menandai.
+046| Bacakan daftarnya, tanya apakah ada yang perlu dikoreksi.
+047| Sekarang atau tidak: mengubah daftar mengubah hasil.
+048| Ada cara lain, bagus kalau banyak yang bolong:
+049| {t:web_sorteio_lista}.
+050| Buka daftar tiket, pilih kolom nomor dan baris yang ikut.
+051| Misalnya hanya yang kolom pembayarannya terisi.
+052| Daftar dibaca di perangkat Anda: nama dan kontak tak dikirim.
+053| Halaman menampilkan jumlah nomor dan semacam segel daftar.
+054| Umumkan juga segelnya: kalau daftar diutak-atik, segel berubah.
+055| Mulai dari yang paling mudah: satu hadiah.
+056| Di {t:web_sorteio_quantos} tetap 1. Sudah pukul lima.
+057| Klik {t:web_sorteio_drand} satu kali.
+058| Kolomnya berisi kata drand, nomor ronde, dan nilai panjang.
+059| Kalau langsung, tunjukkan kode ini dan foto.
+060| Baru kemudian klik {t:web_sorteio_sortear}.
+061| Ini pemenangnya. Tak lagi bergantung pada siapa pun di ruangan.
+062| Ulangi dengan data sama, hasilnya sama. Mari cek.
+063| Kalau hadiahnya lebih dari satu? Ada dua cara.
+064| Paling cepat: tiga nomor sekaligus, dengan satu kode.
+065| Keluar berurutan: pertama untuk hadiah pertama, dan seterusnya.
+066| Cara lain lebih seru: satu kode tiap hadiah.
+067| Aktifkan opsi {t:web_sorteio_premios}.
+068| Pakai {t:web_sorteio_premio_mais} sampai ada tiga.
+069| Ambil kode pertama, tunggu semenit, ambil yang kedua.
+070| Waktu bagi drand menerbitkan nilai baru, dan untuk tepuk tangan.
+071| Umumkan juga jam-jam ini jauh sebelumnya.
+072| Tiga kode siap, kita undi.
+073| Nomor yang sudah menang tak keluar untuk hadiah lain.
+074| Ada proyektor? Ketik judul undian dan klik tombol ini:
+075| {t:web_palco_abrir}.
+076| Layar menghitung mundur, lalu menampilkan pemenang satu per satu.
+077| Tombol {t:web_sorteio_ler_voz} membantu di ruangan ramai.
+078| Dan {t:web_palco_seguinte} lanjut ke hadiah selanjutnya.
+079| Pemenang ada. Tinggal meyakinkan yang tak hadir.
+080| Sekarang bagian yang tak bisa dilakukan mangkuk kertas.
+081| Klik {t:web_copiar_ligacao}, kirim ke ponsel lain.
+082| Tautannya membawa nomor, daftar dilewati, dan kode.
+083| Ponsel ini menghitung sendiri dan mendapat pemenang sama.
+084| Coba ubah satu huruf kode. Hasilnya berubah total.
+085| Tak percaya tautan? Ketik semua sendiri, lalu klik.
+086| Tak percaya situs? Ikuti metode di panduan lewat program lain.
+087| Panduan itu punya penjelasan siap cetak untuk yang bertanya.
+088| Tinggal serahkan sepeda. Ada {t:web_cartao_titulo}.
+089| Ketik hadiah, pilih nomor dan desain.
+090| Bisa pakai desain seperti tiket, agar serasi.
+091| Jadilah satu halaman untuk diproyeksikan atau dicetak dan difoto.
+092| Sebelum tepuk tangan, cocokkan tiket dengan sobekan.
+093| Lalu {t:web_sorteio_partilhar} mengirim nomor dan tautan ke grup.
+094| Ada pertanyaan yang selalu muncul. Siapkan jawabannya.
+095| Pertama: bagaimana kalau internet mati pukul lima?
+096| Kalau drand tak menjawab, halaman memberi tahu, bisa coba lagi.
+097| Sepakati dulu langkahnya: misalnya tunggu setengah jam.
+098| Jangan mengarang kode terburu-buru di depan orang.
+099| Kedua: ada seri A dan B dengan nomor sama?
+100| Halaman ini mengundi nomor, bukan huruf. 42 bisa dua orang.
+101| Paling mudah: satu hadiah per seri, undi satu-satu.
+102| Belum mencetak? Pakai nomor berurutan tanpa seri.
+103| Ketiga: kalau pemenang tak hadir?
+104| Untuk itu ada daftar penjualan berisi nama dan kontak.
+105| Kalau tak ada yang muncul, ikuti aturan di poster.
+106| Jangan undi ulang hanya agar acara cepat selesai.
+107| Terakhir, ketahui apa yang bukan fungsi halaman ini.
+108| Ia tak menggantikan izin, tak memberi kekuatan hukum.
+109| Sebagian tempat bisa mensyaratkan cara lain atau juri.
+110| Ia tak tahu tiket terjual. Daftar itu milik Anda, harus benar.
+111| Yang ia lakukan: mengambil pilihan dari tangan panitia.
+112| Ringkasnya: umumkan jam, tutup daftar, ambil kode sekali.
+113| Bagikan tautan agar siapa pun bisa menghitung ulang.
+114| Latihan dulu. Ketik kata apa saja sebagai kode, lalu undi.
+115| Lakukan bersama para pembantu, di komputer dan ruangan itu.
+116| Cek internetnya dan apakah baris belakang bisa membaca.
+117| Lalu hapus isian, agar latihan tak tertukar dengan asli.
+118| Panduan lengkap di deskripsi. Coba latihan hari ini.
+119| Di hari-H, tinggal memikirkan tepuk tangan.

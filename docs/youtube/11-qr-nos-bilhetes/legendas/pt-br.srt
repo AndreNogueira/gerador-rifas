@@ -1,0 +1,575 @@
+1
+00:00:00,000 --> 00:00:06,521
+Este bilhete tem um quadradinho no canto.
+Vou apontar a câmera para ele.
+
+2
+00:00:07,021 --> 00:00:12,561
+O celular abriu uma página que diz
+«Código válido» e o número do bilhete.
+
+3
+00:00:12,641 --> 00:00:17,957
+Neste vídeo vemos como colocar um código
+desses em cada bilhete de uma rifa.
+
+4
+00:00:18,037 --> 00:00:22,903
+E vemos o que essa página confirma,
+para explicar a quem compra.
+
+5
+00:00:22,983 --> 00:00:27,025
+Usamos o Gerador de Rifas,
+no navegador, sem criar conta.
+
+6
+00:00:27,105 --> 00:00:34,300
+O exemplo é inventado: um coral que
+vende 400 bilhetes para pagar uma viagem.
+
+7
+00:00:34,800 --> 00:00:39,881
+Vamos começar pelo fim: a página
+que abre no celular de quem compra.
+
+8
+00:00:39,961 --> 00:00:42,648
+A primeira linha diz «Código válido».
+
+9
+00:00:42,728 --> 00:00:47,809
+Quer dizer que o código foi emitido
+por este site, para este bilhete.
+
+10
+00:00:47,889 --> 00:00:53,868
+A segunda linha é o número. Compare
+com o impresso: precisam ser iguais.
+
+11
+00:00:53,948 --> 00:00:58,281
+É o mesmo número que está no
+canhoto, do lado de quem vendeu.
+
+12
+00:00:58,361 --> 00:01:03,068
+Se a rifa tiver séries, a letra
+também aparece, antes do número.
+
+13
+00:01:03,148 --> 00:01:09,579
+Depois vem o nome da rifa e o
+«Identificador da rifa». Já chegamos lá.
+
+14
+00:01:09,659 --> 00:01:15,273
+E se alguém trocar uma letra
+ou um algarismo no código?
+
+15
+00:01:15,773 --> 00:01:20,630
+A página responde de outro jeito:
+«Código inválido ou alterado».
+
+16
+00:01:20,710 --> 00:01:26,688
+Cada código leva uma assinatura feita
+pelo site. Mexer nele a estraga.
+
+17
+00:01:26,768 --> 00:01:32,625
+Por isso, um número digitado ao
+acaso não passa por código do site.
+
+18
+00:01:32,705 --> 00:01:37,636
+A página aparece no idioma do
+celular, se for um dos 23 do site.
+
+19
+00:01:37,716 --> 00:01:42,648
+E é leve: abre rápido, mesmo no
+meio de uma feira com sinal fraco.
+
+20
+00:01:42,728 --> 00:01:48,183
+Teste com o seu celular, quando
+tiver o primeiro bilhete impresso.
+
+21
+00:01:48,263 --> 00:01:54,400
+Quem compra não instala nada
+nem digita nada. Basta a câmera.
+
+22
+00:01:54,900 --> 00:02:00,057
+Embaixo do resultado tem um aviso,
+e vale a pena ler com calma.
+
+23
+00:02:00,137 --> 00:02:04,659
+O código não prova que o bilhete
+foi pago, nem que ganhou.
+
+24
+00:02:04,739 --> 00:02:09,420
+Isso é com quem organiza a rifa,
+e fica na lista de vendas.
+
+25
+00:02:09,500 --> 00:02:12,990
+Ele também não separa o
+original de uma cópia.
+
+26
+00:02:13,070 --> 00:02:18,941
+Um bilhete copiado, ou refeito por
+outra pessoa, mostra o mesmo código.
+
+27
+00:02:19,021 --> 00:02:23,464
+Por isso, em caso de dúvida,
+quem decide é a organização.
+
+28
+00:02:23,544 --> 00:02:29,177
+No sorteio, confira o número com
+o canhoto e com o nome na lista.
+
+29
+00:02:29,257 --> 00:02:35,200
+Guarde os canhotos e a lista
+até o prêmio ser entregue.
+
+30
+00:02:35,700 --> 00:02:39,900
+Você já sabe o que vai aparecer
+no celular de quem compra.
+
+31
+00:02:39,980 --> 00:02:44,492
+Vamos então fazer os bilhetes
+do coral. Primeiro, o desenho.
+
+32
+00:02:44,572 --> 00:02:50,251
+O código QR funciona quando o modelo
+tem um só bilhete, repetido na folha.
+
+33
+00:02:50,331 --> 00:02:56,399
+É o caso dos desenhos prontos do site
+e de quem faz um bilhete só no Canva.
+
+34
+00:02:56,479 --> 00:03:01,536
+Se o seu PDF já traz a folha inteira
+montada, a opção não aparece.
+
+35
+00:03:01,616 --> 00:03:06,750
+Nesse caso, exporte um bilhete só
+e deixe o gerador encher a folha.
+
+36
+00:03:06,830 --> 00:03:12,587
+Sobre o tamanho, já pense no código:
+ele precisa de espaço para respirar.
+
+37
+00:03:12,667 --> 00:03:18,502
+Com 5 bilhetes por folha sobra lugar.
+Com 10, fica tudo mais apertado.
+
+38
+00:03:18,582 --> 00:03:23,638
+Digitamos o título, Rifa do Coro,
+os prêmios e a data do sorteio.
+
+39
+00:03:23,718 --> 00:03:28,020
+E clicamos em «Usar este desenho».
+
+40
+00:03:29,520 --> 00:03:34,600
+No passo dos números,
+digitamos de 1 até 400.
+
+41
+00:03:35,100 --> 00:03:38,592
+Um pouco mais abaixo está
+a caixa que procuramos.
+
+42
+00:03:38,672 --> 00:03:43,962
+Chama-se «Código QR de
+verificação em cada bilhete».
+
+43
+00:03:44,462 --> 00:03:49,193
+Não precisa criar nenhum código em
+outro site. Isso já está resolvido.
+
+44
+00:03:49,273 --> 00:03:54,514
+Marcamos a caixa, e na pré-visualização
+aparece um código em cada bilhete.
+
+45
+00:03:54,594 --> 00:03:59,543
+Parecem todos iguais, mas não são:
+cada um leva o próprio número.
+
+46
+00:03:59,623 --> 00:04:04,281
+Em «Posição do QR», a opção
+«Automático» procura um espaço livre.
+
+47
+00:04:04,361 --> 00:04:08,144
+Se preferir, escolha um dos
+quatro cantos do bilhete.
+
+48
+00:04:08,224 --> 00:04:13,465
+Veja o que acontece com um código enorme,
+no canto onde já está o número.
+
+49
+00:04:13,545 --> 00:04:19,630
+O site avisa que ele cobre um número
+da rifa. Voltamos ao automático.
+
+50
+00:04:19,710 --> 00:04:22,983
+Em «Tamanho do QR» você decide
+quanto espaço ele ocupa.
+
+51
+00:04:23,063 --> 00:04:28,304
+Se também colocar o logotipo do coral,
+veja se cabem os dois sem encostar.
+
+52
+00:04:28,384 --> 00:04:33,261
+Se for pequeno demais, as câmeras
+mais antigas têm dificuldade para ler.
+
+53
+00:04:33,341 --> 00:04:38,363
+Grande demais, ele rouba espaço dos
+prêmios e da data, que também importam.
+
+54
+00:04:38,443 --> 00:04:44,900
+Na dúvida, faça um pouco maior.
+Já vamos testar no papel.
+
+55
+00:04:45,400 --> 00:04:49,373
+Falta explicar este campo:
+«Identificador da rifa».
+
+56
+00:04:49,453 --> 00:04:54,221
+São oito letras e algarismos
+que o site cria para a sua rifa.
+
+57
+00:04:54,301 --> 00:04:59,546
+Para que servem? Imagine duas
+rifas de Natal na mesma cidade.
+
+58
+00:04:59,626 --> 00:05:04,951
+Uma é do coral, a outra é dos escoteiros,
+e as duas têm o bilhete 25.
+
+59
+00:05:05,031 --> 00:05:10,196
+Têm o mesmo nome e números parecidos.
+O identificador é diferente.
+
+60
+00:05:10,276 --> 00:05:14,727
+Mas isso só funciona se as
+pessoas souberem qual é o seu.
+
+61
+00:05:14,807 --> 00:05:19,813
+Escreva no cartaz e na página do
+coral, à vista de quem compra.
+
+62
+00:05:19,893 --> 00:05:26,218
+Quem ler o código no bilhete compara
+os dois e vê se é a mesma rifa.
+
+63
+00:05:26,298 --> 00:05:31,225
+E guarde em um lugar seguro,
+porque ainda pode precisar.
+
+64
+00:05:31,305 --> 00:05:35,993
+Se um bloco molhar, você volta
+ao site e gera só esses números.
+
+65
+00:05:36,073 --> 00:05:42,351
+Para saírem iguais, use o mesmo
+nome e o mesmo identificador.
+
+66
+00:05:42,431 --> 00:05:48,700
+O botão «Criar outro» cria um
+novo. Use só para outra rifa.
+
+67
+00:05:49,200 --> 00:05:53,279
+Falta só o último passo,
+que parece o menos importante.
+
+68
+00:05:53,359 --> 00:05:58,042
+Chegamos ao nome dos arquivos,
+e aqui vale parar um segundo.
+
+69
+00:05:58,122 --> 00:06:02,805
+É esse nome que aparece na página
+do código, como nome da rifa.
+
+70
+00:06:02,885 --> 00:06:08,325
+Escreva um nome que o comprador reconheça:
+Rifa do Coro, e não «teste 2».
+
+71
+00:06:08,405 --> 00:06:13,240
+No código, os acentos somem,
+e o nome é cortado em vinte letras.
+
+72
+00:06:13,320 --> 00:06:18,608
+Sobre quantidade, com QR há um
+limite de 10 000 números por pedido.
+
+73
+00:06:18,688 --> 00:06:24,127
+Para mais que isso, faça dois pedidos:
+de 1 a 10 000, e daí para frente.
+
+74
+00:06:24,207 --> 00:06:27,681
+Nos dois, o mesmo nome
+e o mesmo identificador.
+
+75
+00:06:27,761 --> 00:06:34,251
+Nossos 400 estão muito longe disso.
+Clicamos em «Gerar PDFs».
+
+76
+00:06:36,751 --> 00:06:40,300
+Baixamos os arquivos e abrimos o primeiro.
+
+77
+00:06:40,380 --> 00:06:44,686
+Antes de sair, clicamos em
+«Salvar para a próxima vez».
+
+78
+00:06:44,766 --> 00:06:49,676
+Ficam salvas todas as opções,
+inclusive o QR e o identificador.
+
+79
+00:06:49,756 --> 00:06:56,700
+Fica salvo só neste navegador,
+então anote o identificador à parte.
+
+80
+00:06:57,200 --> 00:07:02,267
+Um código que se lê na tela pode
+não se ler no papel. Teste sempre.
+
+81
+00:07:02,347 --> 00:07:07,567
+Imprima a primeira folha em tamanho
+real, na impressora que vai usar.
+
+82
+00:07:07,647 --> 00:07:12,560
+Leia com dois celulares diferentes,
+um deles dos mais antigos.
+
+83
+00:07:12,640 --> 00:07:18,672
+Teste também à noite,
+com a luz que vai ter na festa.
+
+84
+00:07:19,172 --> 00:07:24,161
+Veja se o número na página é o
+mesmo que está impresso no bilhete.
+
+85
+00:07:24,241 --> 00:07:28,309
+Se a leitura falhar, veja
+três coisas, nesta ordem.
+
+86
+00:07:28,389 --> 00:07:33,533
+O tamanho: aumente no gerador e
+imprima de novo a folha de teste.
+
+87
+00:07:33,613 --> 00:07:37,834
+A tinta: um código borrado
+ou muito claro não se lê.
+
+88
+00:07:37,914 --> 00:07:43,789
+E o corte: a tesoura não pode
+levar um pedaço do quadrado.
+
+89
+00:07:43,869 --> 00:07:49,704
+Guarde esse bilhete de teste.
+Serve para comparar com os próximos.
+
+90
+00:07:49,784 --> 00:07:56,120
+Se vai para uma gráfica, leve
+essa folha e peça uma prova igual.
+
+91
+00:07:56,200 --> 00:08:00,710
+O código só é útil se as pessoas
+souberem que ele está ali.
+
+92
+00:08:00,790 --> 00:08:04,825
+Muita gente vê o quadrado
+e pensa que é propaganda.
+
+93
+00:08:04,905 --> 00:08:10,206
+Coloque uma frase no cartaz: aponte a
+câmera para o código do seu bilhete.
+
+94
+00:08:10,286 --> 00:08:15,983
+Você também pode mostrar como se faz,
+com um bilhete na mão. São dez segundos.
+
+95
+00:08:16,063 --> 00:08:21,364
+E ensine quem vende a responder,
+em poucas palavras, para que serve.
+
+96
+00:08:21,444 --> 00:08:27,062
+Pode ser assim: mostra que este código
+saiu do site onde fizemos a rifa.
+
+97
+00:08:27,142 --> 00:08:31,968
+E mostra o número e o nome da rifa,
+para comparar com o papel.
+
+98
+00:08:32,048 --> 00:08:37,716
+E diga também que não prova o
+pagamento: isso está na lista.
+
+99
+00:08:37,796 --> 00:08:43,335
+O resto do trabalho continua onde
+sempre esteve: nos canhotos e na lista.
+
+100
+00:08:43,415 --> 00:08:49,820
+É ali que fica anotado quem comprou
+cada número e quem já pagou.
+
+101
+00:08:49,900 --> 00:08:55,649
+Há ainda um lugar onde o mesmo
+código ajuda: o «Cartão do vencedor».
+
+102
+00:08:55,729 --> 00:09:00,986
+Depois do sorteio, o site faz uma
+página com o prêmio e o número.
+
+103
+00:09:01,066 --> 00:09:05,995
+Se você digitar o nome da rifa,
+o cartão leva também o código QR.
+
+104
+00:09:06,075 --> 00:09:10,428
+Use o mesmo nome e o mesmo
+identificador dos bilhetes.
+
+105
+00:09:10,508 --> 00:09:16,340
+Quem está na sala aponta a câmera
+para o telão e lê o número no celular.
+
+106
+00:09:16,420 --> 00:09:22,600
+É um bom momento para a foto,
+com o prêmio do lado.
+
+107
+00:09:23,100 --> 00:09:27,824
+Vamos revisar, antes de mandar
+todas as folhas para a impressora.
+
+108
+00:09:27,904 --> 00:09:32,781
+O QR está ligado e não cobre o número,
+nem os prêmios, nem a data.
+
+109
+00:09:32,861 --> 00:09:36,060
+O nome da rifa é o que
+o comprador conhece.
+
+110
+00:09:36,140 --> 00:09:39,873
+O identificador está
+salvo e escrito no cartaz.
+
+111
+00:09:39,953 --> 00:09:44,144
+Os números vão do primeiro
+ao último, sem faltar nenhum.
+
+112
+00:09:44,224 --> 00:09:47,652
+A folha de teste foi
+lida por dois celulares.
+
+113
+00:09:47,732 --> 00:09:53,837
+E a autorização está resolvida. No Brasil,
+confira no Ministério da Fazenda.
+
+114
+00:09:53,917 --> 00:09:59,099
+Na descrição tem o link do
+gerador e do guia de numeração.
+
+115
+00:09:59,179 --> 00:10:04,895
+No canal há também um vídeo sobre o
+sorteio, que todos podem conferir.
+
+116
+00:10:04,975 --> 00:10:08,000
+Até lá, boas vendas.

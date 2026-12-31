@@ -1,0 +1,192 @@
+# The question that ruins a draw
+> Table shot: a bowl of folded papers. A hand takes one out and opens it.
+Someone pulls a slip from the bowl, and the prize goes to the chairman's cousin.
+It was luck. But who in the room believes it?
+With a bowl of paper slips, all you have is the organiser's word.
+In this video we run a draw that anyone can repeat at home.
+First we see why it works. Then we do it, with one prize and with three.
+> The page {t:web_sorteio}, still empty.
+We use the page {t:web_sorteio} of the {n:app_nome}, with no account.
+~ 2
+# Why it can be checked
+> Whiteboard or sheet of paper: "numbers + code = result".
+Forget computers for a moment and think of a recipe.
+The same ingredients and the same steps always give the same cake.
+Here there are three: which numbers go in, how many are drawn, and a code.
+The steps are public. They are written on the site for anyone to read.
+So anyone with the three ingredients reaches the same winner.
+~ 1.5
+> On the paper, a circle around the word "code".
+But there is a trap here, and it is worth understanding.
+If the recipe is public, whoever chooses the code can choose the result.
+They could simply try codes until the cousin's number came up.
+And nobody would notice, because the sum would be correct.
+So the code has to meet two conditions.
+Nobody can choose it, not even the people running the raffle.
+And nobody can know it before ticket sales are over.
+~ 1.5
+# Where the code comes from
+> The page {t:web_sorteio}: zoom in on the button {t:web_sorteio_drand}, without clicking.
+There is a public service that does exactly this, and it is called drand.
+Several organisations together publish a random value at regular intervals.
+Each value has a round number and stays public for anyone to look up.
+No club, no school and no website chooses what comes out.
+> Point to the notice near the button.
+One detail: when you click the button, your browser connects to that service.
+The site tells you so here, before you do it.
+~ 1.5
+# Agree the rules before you sell
+> A simple poster with the date, the time, the prizes and the line "drand code at 5 pm".
+Our example is made up: a cycling club with 800 tickets to sell.
+The prizes are a bicycle, a helmet and an insulated bottle.
+Before the first ticket, the club writes down four things for all to see.
+Whoever reads that sheet must be able to redo the draw without calling you.
+When the draw is: Sunday, at five in the afternoon, at the clubhouse.
+Where the code comes from: drand, requested only once, at that time.
+Which numbers go in: only the tickets that were sold.
+And what happens to a prize that nobody claims.
+~ 1
+> Underline "only once" on the poster.
+"Only once" is the most important part of this list.
+The button always brings the latest code. Clicking again later brings another one.
+Clicking until you like the result is choosing. We would be back at the start.
+> A sheet of paper with the question "Is this method accepted?".
+Also show this method to whoever gives you the permit, before you start selling.
+Ask your local authority. There may be specific rules for the draw.
+~ 1.5
+# Close the list of numbers
+> A completed sales sheet. Cross out the lines of the unsold tickets.
+Sunday is here. Before anyone touches the computer, sales stop.
+The stubs are counted, and we see which numbers stay out.
+The club sold tickets 1 to 611, except number 13, which got torn.
+> On the page, type 1 in {t:de} and 800 in {t:ate}.
+On the page, we type the first and the last number of the raffle: 1 and 800.
+> Type "13, 612-800" in {t:web_saltar}.
+In {t:web_saltar} go the ones left out: 13, comma, 612 hyphen 800.
+A range is written with a hyphen. There is no need to list them one by one.
+If your sales left gaps, take all the time you need over this list.
+Ask two people to check it against the stubs: one reads, the other ticks.
+Read the list aloud and ask if anyone has something to correct.
+It is now or never: changing the list later changes the result.
+~ 2
+> Turn on {t:web_sorteio_lista} and open a sample CSV file.
+There is another way, good when there are many gaps:
+{t:web_sorteio_lista}.
+You open the ticket list, pick the number column and the rows that go in.
+For example, only those with the payment column filled in.
+The list is read on your device: names and contacts are not sent anywhere.
+> Zoom in on the count and the list fingerprint.
+The page says how many numbers go in and shows a kind of seal for the list.
+Announce that seal too: if anyone touches the list, it changes.
+~ 2
+# Draw one prize
+> In {t:web_sorteio_quantos}, leave 1. Show a clock reaching 5 pm.
+Let us start with the simplest case: a single prize.
+In {t:web_sorteio_quantos} we leave 1. It is five o'clock.
+> Click {t:web_sorteio_drand} once. The field fills in.
+We click {t:web_sorteio_drand}, once.
+~ 2
+> Zoom in on the field {t:web_sorteio_semente}.
+The field now holds the word drand, the round number and a long value.
+If you are live, show this code to everyone and take a photo of it.
+> Click {t:web_sorteio_sortear}.
+Only then do we click {t:web_sorteio_sortear}.
+~ 3
+> Zoom in on the number drawn.
+Here is the winner. This number no longer depends on anyone in the room.
+If we repeat it with the same data, we get the same number. Let us check.
+~ 2
+# Three prizes, three codes
+> Back to the fields. Point to {t:web_sorteio_quantos}.
+What if there is more than one prize? There are two ways.
+The quickest is to ask for three numbers at once, with a single code.
+They come out in order: the first is for the first prize, and so on.
+> Turn on {t:web_sorteio_premios}. Click {t:web_sorteio_premio_mais} twice.
+The other way makes a better show: one code for each prize.
+We turn on this option: {t:web_sorteio_premios}.
+And we use {t:web_sorteio_premio_mais} until we have three.
+> Click the drand button of the first prize. Wait. Repeat for the other two.
+We get the first code, wait a minute and get the second.
+That gives drand time to publish a new value, and the room time to clap.
+Remember to announce these times in advance too.
+~ 2
+> With the three fields filled in, click {t:web_sorteio_sortear}.
+With the three codes in place, we draw.
+~ 3
+A number that has already won a prize cannot come up for another.
+~ 1.5
+# Project it at the party
+> Type the title in {t:web_palco_titulo} and click {t:web_palco_abrir}.
+If there is a projector, type the raffle title and click this button:
+{t:web_palco_abrir}.
+~ 2
+> Let the countdown run until the number appears in huge figures.
+The screen counts down and shows the winning number, one prize at a time.
+> Click {t:web_sorteio_ler_voz} and then {t:web_palco_seguinte}.
+The button {t:web_sorteio_ler_voz} helps in a noisy room.
+And {t:web_palco_seguinte} moves on to the prize that comes next.
+~ 4
+# Check it on another device
+> Click {t:web_copiar_ligacao}. Send the link to a phone.
+We have winners. Now to convince those who were not in the room.
+Now comes the part that no bowl of paper slips can do.
+We click {t:web_copiar_ligacao} and send it to another phone.
+> Phone: open the link. Put the two screens side by side.
+The link carries the numbers, the skipped list and the codes.
+This phone did the sums again, on its own, and reached the same winners.
+~ 2
+> On the phone, change one digit of the code and draw: another number comes out.
+Try changing a single character of the code. The result changes completely.
+Anyone who does not trust the link can type it all in and click the button.
+> Open the guide to the draw and show the section with the method, step by step.
+And anyone who does not trust the site can follow the method in another program.
+The guide has that explanation ready to print, for anyone who asks.
+~ 1.5
+# Show the winner
+> Section {t:web_cartao_titulo}. Type "Bicycle" in {t:web_cartao_premio} and choose the number.
+Now to hand over the bicycle. For that there is the {t:web_cartao_titulo}.
+We type the prize, choose the number and a design.
+> Click {t:web_cartao_descarregar}. Open the page in full screen.
+You can choose the same design as the tickets, so that everything matches.
+You get one page to project, or to print and use for the photo.
+Before the applause, ask for the ticket and compare it with the stub.
+> Click {t:web_sorteio_partilhar} and show the options.
+Then {t:web_sorteio_partilhar} sends the numbers and the link to the group.
+~ 2
+# Questions people will ask you
+> Sheet with three handwritten questions. Point to the first.
+Some questions always come up. It pays to have the answers ready.
+The first one: what if the internet fails at five o'clock?
+If drand does not answer, the page tells you and lets you try again.
+Agree beforehand what you will do then: for example, wait half an hour.
+What you cannot do is make up a code on the spot, in front of everyone.
+> Point to the second question. Show two tickets: A-0042 and B-0042.
+The second: what if the raffle has series, like A and B, with the same numbers?
+This page draws numbers, not letters. Number 42 could belong to two people.
+The simplest way out is one prize per series, drawn one at a time.
+If you have not printed yet, use one continuous numbering, with no series.
+> Point to the third question.
+The third: what if the winner is not in the room?
+That is what the sales list is for, with the buyer's name and contact.
+If nobody turns up, follow the rule you wrote on the poster.
+Do not draw again just because it would be handy to finish the night.
+~ 1.5
+# What this page does not do
+> Scroll down to the explanations at the end of the page {t:web_sorteio}.
+To finish, it helps to know what this page is not.
+It does not replace a permit, and it gives the draw no legal value.
+Some places may require another method, or a jury in the room.
+It does not know which tickets you sold. That list is yours, and must be right.
+What it does is take the choice out of the organiser's hands.
+~ 1
+> Table shot: the bowl pushed aside, the phone with the result in front.
+In short: announce the time, close the list, get the code only once.
+And share the link, so that anyone can do the sums again.
+> End screen: the page {t:web_sorteio}, with room for the suggested videos.
+Before the day, rehearse. Type any word as the code and draw.
+Do it with the people who will help, on the computer and in the room you will use.
+Check that the internet reaches it and that the back row can read the numbers.
+Then clear what you typed, so nobody mistakes the rehearsal for the real draw.
+The full guide is in the description. Try a practice draw today.
+That way, on the big day, all you have to worry about is the applause.
+~ 8

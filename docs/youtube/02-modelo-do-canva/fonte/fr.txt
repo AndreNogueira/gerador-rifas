@@ -1,0 +1,105 @@
+001| Votre billet est dessiné dans Canva et il est joli. Il manque les numéros.
+002| Vous pouvez dupliquer la page, changer 0001 en 0002, quatre cents fois.
+003| Ou dessiner un seul billet et laisser le reste au générateur.
+004| Dans cette vidéo, on fait ça, de Canva jusqu'à la feuille imprimée.
+005| L'exemple est inventé : un groupe de scouts veut acheter une tente.
+006| Il va vendre 400 billets, avec un dessin déjà fait dans Canva.
+007| Il vous faudra deux fichiers : le billet et une ligne de dix chiffres.
+008| Pas besoin de bien dessiner, ni de payer un imprimeur pour numéroter.
+009| Et à la fin, les erreurs les plus courantes et le message de chacune.
+010| Dans Canva, créez une page à la taille d'un billet, pas d'une feuille.
+011| Un bon format : 19 centimètres sur 5 et demi. Il en tient cinq sur un A4.
+012| Le billet a deux parties. À gauche, le talon, que le vendeur garde.
+013| À droite, la partie principale, qui part avec l'acheteur.
+014| Sur le talon, laissez deux lignes vides pour le nom et le contact.
+015| Rien au ras du bord : une coupe de travers ne doit pas emporter de lettres.
+016| L'étape qui fait tout marcher : écrivez 0001 dans une zone de texte.
+017| Placez-le exactement où vous voulez le numéro, police et taille définitives.
+018| Puis écrivez encore 0001 sur le talon. Il peut être tourné, pas grave.
+019| Les deux sont remplacés en même temps, toujours par le même numéro.
+020| C'est cette paire qui, au tirage, dit à qui est le billet gagnant.
+021| Une règle sans exception : 0001 doit être du texte, jamais une image.
+022| Si le numéro est dans une photo, le générateur ne peut pas le lire.
+023| Et donnez à chaque numéro sa propre zone, à part des autres mots.
+024| Laissez de l'espace autour. Quatre chiffres vont jusqu'à 9999.
+025| Les autres nombres du dessin, comme la date ou le prix, ne bougent pas.
+026| Vérifiez aussi que le billet dit qui organise et quand a lieu le tirage.
+027| Et demandez à la mairie s'il faut une autorisation, avant de vendre.
+028| Le générateur écrit les numéros avec la police de votre dessin.
+029| Pour ça, il doit voir les dix chiffres dans cette police.
+030| Le billet ne montre que le zéro et le un. Il manque les huit autres.
+031| Faites donc une deuxième page à part, avec juste ceci : 0123456789.
+032| Utilisez exactement la même police que le numéro du billet.
+033| Et s'il est en gras sur le billet, il doit l'être ici aussi.
+034| La couleur et la taille importent peu. Seule la forme des chiffres compte.
+035| Sans PDF, une image PNG ou JPG avec les dix convient aussi.
+036| Dans ce cas, mettez-les sur une ligne, dans l'ordre, sans se toucher.
+037| Faites-la grande : une petite image s'imprime avec des contours flous.
+038| Mais le PDF gagne toujours : il reste net à toutes les tailles.
+039| En cas d'oubli, l'étape 2 du générateur a une aide avec ces règles.
+040| Il reste à sortir les deux fichiers de Canva, de la même façon.
+041| Cliquez sur « Partager », « Télécharger », puis « PDF pour impression ».
+042| N'activez pas les traits de coupe de Canva. Le générateur met les siens.
+043| Donnez-leur des noms clairs, comme billet et chiffres.
+044| Si vous les inversez à l'envoi, vous avez une erreur. On y revient.
+045| Le billet et les chiffres sont côte à côte, prêts pour la suite.
+046| Un autre logiciel ? Ça marche aussi, s'il exporte un PDF avec du texte.
+047| On ouvre le {n:app_nome} et, à l'étape 1, on choisit le billet.
+048| Une coche apparaît : une tombola trouvée, avec le numéro 0001.
+049| À l'étape 2, on choisit le fichier des chiffres.
+050| Autre coche, avec le nom de la police copiée de votre PDF.
+051| La feuille apparaît à droite : cinq billets, avec cinq numéros différents.
+052| Vous n'en avez dessiné qu'un. Le générateur a rempli la feuille de copies.
+053| Et sur chacun, il a changé le numéro du talon et celui du billet.
+054| Ici, changez le papier, la marge et le nombre de billets par feuille.
+055| Au-delà de 24, le site prévient : trop petits et durs à couper.
+056| Activons {t:web_marcas}, pour savoir où couper.
+057| À l'étape 3, on demande les numéros de 1 à 400.
+058| On laisse {t:modo_varios}, avec 300 numéros maximum par fichier.
+059| On en aura deux : un jusqu'à 300 et un avec les cent restants.
+060| Pour tout réunir, choisissez {t:modo_unico}.
+061| Avec deux, un avantage : en cas de bourrage, on n'en refait qu'un.
+062| Le résumé le confirme : 400 numéros, sur 80 feuilles de papier.
+063| Avec le prix, un euro, vous voyez aussi la recette si tout est vendu.
+064| Lots et papier ne sont pas déduits, alors ne fêtez pas ça tout de suite.
+065| Arrêtez-vous un instant et zoomez sur l'aperçu.
+066| Comparez les chiffres avec ceux de votre dessin. Même police ?
+067| Le numéro est à sa place, sans rien cacher ? Sur le talon aussi ?
+068| Si quelque chose cloche, corrigez dans Canva et importez à nouveau.
+069| Si tout est bon, nommez les fichiers et cliquez sur {t:gerar}.
+070| Les deux fichiers viennent en un ZIP. Chaque nom dit ses numéros.
+071| Provoquons les erreurs, pour savoir quoi faire quand elles arrivent.
+072| Première erreur : je n'ai pas trouvé les numéros d'exemple.
+073| Ici, j'ai inversé les fichiers : les chiffres à la place du billet.
+074| Sinon, 0001 est une image. Retournez dans Canva et écrivez-le en texte.
+075| Vérifiez aussi que vous avez écrit 0001 avec les zéros, pas juste 1.
+076| Deuxième erreur : impossible d'ouvrir ce fichier en tant que PDF.
+077| Ça arrive quand le billet est téléchargé de Canva en image.
+078| Téléchargez-le à nouveau et choisissez « PDF pour impression ».
+079| La troisième n'est qu'un avertissement : la police des chiffres diffère.
+080| Vous pouvez continuer, mais les numéros n'iront pas avec le dessin.
+081| Revenez au deuxième fichier et corrigez la police ou le gras.
+082| La règle est toujours la même : corrigez dans Canva et importez à nouveau.
+083| Et si toute la feuille est déjà montée dans Canva ? Ça marche aussi.
+084| Écrivez un numéro différent sur chacun : 0001, 0002, 0003, etc.
+085| Chaque numéro apparaît deux fois : sur le talon et sur le billet.
+086| Le générateur compte les billets de la page et garde votre disposition.
+087| Mais vous perdez des options, comme le logo ou les traits de coupe.
+088| Si vous débutez, dessinez un seul billet. C'est moins de travail.
+089| Et si vous changez de papier, la feuille se réorganise toute seule.
+090| Pour imprimer, choisissez « Taille réelle », ou 100 pour cent.
+091| Imprimez une feuille et mesurez un billet : environ 19 centimètres.
+092| Ensuite, imprimez les 79 autres.
+093| Coupez une feuille à la fois, pour garder les numéros à la suite.
+094| Faites des liasses de vingt ou cinquante, avec l'intervalle écrit dessus.
+095| Avant de partir, cliquez sur {t:web_guardados_guardar} et nommez-le.
+096| Billet, chiffres et options restent enregistrés dans votre navigateur.
+097| L'an prochain, changez la date dans Canva, importez le billet, c'est fait.
+098| Passons au résumé, qui est court.
+099| Un billet, avec 0001 en texte, sur le talon et la partie principale.
+100| Une deuxième page, avec 0123456789 dans la même police.
+101| La couleur et la taille de cette deuxième page ne comptent pas.
+102| Les deux en PDF pour impression. Ensuite, autant de numéros que voulu.
+103| Le lien du générateur est en description, avec un guide de numérotation.
+104| Pas de Canva ? La prochaine vidéo montre comment faire le billet sans lui.
+105| En attendant, bonnes ventes.

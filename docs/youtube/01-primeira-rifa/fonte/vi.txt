@@ -1,0 +1,111 @@
+001| Đây là một tờ có năm vé bốc thăm, đánh số và có cuống.
+002| Mười phút nữa, bạn sẽ làm được ba trăm vé như thế này.
+003| Không chỉ in: bạn còn biết định giá bao nhiêu, ai giữ số nào,
+004| và cách bốc thăm để không ai nghi ngờ kết quả.
+005| Ta sẽ làm trọn một buổi bốc thăm bằng {n:app_nome}.
+006| Chạy trên trình duyệt, không cần tài khoản hay cài đặt.
+007| Ví dụ giả định: một nhóm kịch muốn sắm trang phục mới cho vở diễn.
+008| Họ cần 300 euro, và còn một tháng nữa là công diễn.
+009| Trước khi mở máy tính, có bốn điều cần quyết định.
+010| Một là giải thưởng. Nhóm có ba: giỏ quà, bữa tối và một cuốn sách.
+011| Hai là ngày bốc thăm: đêm công diễn, ngay trước khán giả.
+012| Ba là giấy phép, việc này không thể để đến cuối.
+013| Hãy hỏi chính quyền địa phương xem bốc thăm có cần giấy phép không.
+014| Quy định khác nhau tùy nước và loại bốc thăm.
+015| Trả lời có thể mất vài tuần.
+016| Vậy hãy hỏi trước, bán sau.
+017| Bốn là giá vé, và không cần phải đoán.
+018| Trang web có trang {t:web_calculadora} để tính toán.
+019| Ở {t:web_calc_custo_premios} ta nhập 90 euro, vì sách được tặng.
+020| Ở {c:web_calc_outros_custos} nhập 30 euro, cho giấy và mực.
+021| Vé giá 2 euro, và ta làm 300 vé.
+022| Còn một câu hỏi thật lòng: sẽ bán được bao nhiêu vé?
+023| Hiếm khi bán hết, nên ta nhập 70 phần trăm.
+024| Nếu bán hết, nhóm thu 600 euro và lãi 480 euro.
+025| Bán 70 phần trăm thì lãi 300 euro. Đúng số họ cần.
+026| Và để ý: chỉ cần 60 vé là đủ bù chi phí.
+027| Từ vé thứ 61, mọi khoản thu đều dành cho trang phục.
+028| Nếu lãi chưa đủ, đây là lúc đổi giá vé hoặc giải thưởng.
+029| Hãy thử hai ba mức giá trước khi làm tiếp. Không mất gì.
+030| Nút này đưa ta đến trình tạo, đã điền sẵn 300 số.
+031| Trang có bốn bước, đánh số từ trên xuống.
+032| Bước đầu là thiết kế. Có mẫu PDF thì tải lên ở đây.
+033| Ta không có, nên mở tùy chọn này:
+034| {t:web_galeria}.
+035| Có 25 thiết kế: Giáng sinh, trường học, cứu hỏa, mùa hè.
+036| Với nhóm kịch, mẫu Cinema rất hợp.
+037| Ở {t:web_galeria_tamanho} để 5, vé to và dễ đọc.
+038| Rồi gõ tiêu đề, Bốc thăm đêm công diễn, và tên nhóm.
+039| Bạn gõ đến đâu, vé thay đổi ngay đến đó.
+040| Tiếp theo là ba giải, từ lớn nhất đến nhỏ nhất.
+041| Viết ngắn thôi: giải vừa một dòng sẽ dễ đọc hơn.
+042| Đừng hứa thứ bạn chưa có hay chưa thỏa thuận với ai.
+043| Chọn ngày bốc thăm trên lịch và nhập giá vé, 2 euro.
+044| Nếu giấy phép có số, hãy ghi vào ô này.
+045| Khi mọi thứ đã đúng, ta bấm {t:web_galeria_usar}.
+046| Bước 2, kiểu chữ của số, đã tự xong.
+047| Bên phải đã hiện tờ đầu tiên, với số thật.
+048| Ở bước 3 ta chọn các số: từ 1 đến 300.
+049| Ô {t:algarismos} đang là 4, nên số đầu là 0001.
+050| Các số 0 ở đầu không để trang trí: chúng giữ đúng thứ tự.
+051| Để ý rằng số xuất hiện hai lần trên mỗi vé.
+052| Một số ở cuống cho người bán, số kia cho người mua.
+053| Nếu có thắc mắc khi bốc thăm, cặp số này sẽ giải quyết.
+054| Vậy hãy thống nhất ngay ai giữ cuống đến cuối.
+055| Ta bật thêm {t:web_marcas}, để cắt cho thẳng.
+056| Đó là vạch ngắn ở lề giấy, chỉ chỗ đưa kéo.
+057| Tóm tắt này cho biết: 300 số, 1 PDF, 60 tờ giấy.
+058| Luôn đọc nó. Đây là chỗ phát hiện thừa một số 0.
+059| Ở bước 4 chỉ còn đặt tên tệp. Bắt buộc phải có.
+060| Trước khi tạo, ta phóng to bản xem trước và đọc trọn một vé.
+061| Hãy đọc như thể bạn là người mua.
+062| Tiêu đề đúng chưa? Ngày đúng chưa? Giải đúng thứ tự chưa?
+063| Sửa bây giờ mất một phút. In rồi thì mất 60 tờ.
+064| Mọi thứ ổn, nên ta bấm {t:gerar}.
+065| Trình tạo viết hết các số rồi kiểm tra tệp từng trang.
+066| Khi dòng xanh này hiện ra, PDF đã sẵn sàng và được kiểm tra.
+067| Ta bấm {t:web_descarregar}, tệp được lưu vào máy.
+068| Tên tệp cho biết ngay số đầu và số cuối bên trong.
+069| Khi in, có một lỗi làm hỏng nhiều đợt vé: “Vừa với trang”.
+070| Tùy chọn đó thu nhỏ vé. Chọn “Kích thước thực” hoặc 100%.
+071| Trước hết in một tờ, cắt một vé và cầm thử.
+072| Có dễ đọc không? Có chỗ ghi tên không? Vậy in phần còn lại.
+073| Giấy thường là được. Vé bỏ túi thì dùng giấy dày hơn.
+074| Cắt từng tờ một và xếp vé theo thứ tự ngay.
+075| Cắt cả xấp một lần, số trong mỗi chồng sẽ nhảy cách năm.
+076| Giờ đến phần nhiều đợt bốc thăm bị rối: bán vé.
+077| Nút {c:web_folha_controlo} cho danh sách mọi số để in ra.
+078| Mỗi dòng có chỗ ghi tên, liên hệ và đánh dấu đã trả tiền.
+079| Nhóm có mười người bán, mỗi người nhận 30 vé liền số.
+080| Người thứ nhất bán 1 đến 30, người thứ hai 31 đến 60, cứ thế.
+081| Ghi lại ai nhận tập nào. Thiếu tiền thì biết hỏi ai.
+082| Và thu lại cuống cùng tiền vài ngày trước khi bốc thăm.
+083| Thích máy tính thì dùng {c:web_exportar_csv}, mở bằng Excel.
+084| Trước khi đóng trang, hãy bấm {t:web_guardados_guardar}.
+085| Nhờ vậy, cần thêm vé thì mọi thứ vẫn như cũ.
+086| Đến đêm công diễn. Nhóm bán được 240 vé, từ 1 đến 240.
+087| Ta mở trang {t:web_sorteio} và nhập từ 1 đến 300.
+088| Ở {t:web_saltar} ta bỏ các vé không ai mua, 241 đến 300.
+089| Chốt danh sách trước khi lấy mã, vì đổi nó là đổi kết quả.
+090| Vì có ba giải, ta lấy ba số.
+091| Còn thiếu điều quan trọng nhất: {t:web_sorteio_semente}.
+092| Mã này quyết định kết quả, nên không ai trong nhóm được chọn.
+093| Nút này lấy mã từ drand, một nguồn số ngẫu nhiên công khai.
+094| Nhóm đã báo giờ trước khi bán, và việc bán đã đóng.
+095| Giờ thì: {t:web_sorteio_sortear}.
+096| Số đầu trúng giỏ quà, số hai bữa tối, số ba cuốn sách.
+097| Sao chép liên kết, gửi vào nhóm chat và dán lên cửa hội trường.
+098| Có nó, ai cũng có thể làm lại lần bốc thăm ở nhà.
+099| Cùng dữ liệu luôn ra cùng kết quả. Không cần tin lời chúng tôi.
+100| Muốn có khoảnh khắc trên sân khấu, hãy làm cả {t:web_cartao_titulo}.
+101| Cuối đêm, tính sổ: 240 vé giá 2 euro là 480 euro.
+102| Ở {t:web_reconciliar_titulo} ta nhập số đã bán và tiền trong quỹ.
+103| Khớp. Trừ 120 chi phí, còn 360 euro cho trang phục.
+104| Ôn lại nhé, để ngày mai bạn tự làm được.
+105| Hỏi về giấy phép, tính toán, rồi mới chọn thiết kế.
+106| Đọc kỹ bản xem trước và in thử một tờ.
+107| Ghi ai nhận tập nào và giữ cuống đến cuối.
+108| Và công bố giờ bốc thăm trước khi bán vé đầu tiên.
+109| Liên kết đến trình tạo và ví dụ tính đầy đủ có trong mô tả.
+110| Nếu đã có thiết kế trong Canva, video tiếp theo dành cho bạn.
+111| Chúc buổi bốc thăm của bạn may mắn.

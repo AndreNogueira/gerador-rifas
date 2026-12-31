@@ -1,0 +1,118 @@
+001| E unsprezece noaptea, iar casierul numără banii a treia oară.
+002| În casă ar trebui să fie 801 de euro. Sunt 789.
+003| Lipsesc doisprezece euro, și în sală sunt doisprezece care au vândut bilete.
+004| Cine a greșit? În videoclip aflăm, în mai puțin de un minut.
+005| Dar se poate doar pentru că treaba s-a făcut înainte de prima vânzare.
+006| Vezi cum pregătești listele, împarți biletele și închizi conturile.
+007| Cazul e inventat: un club de patinaj vrea patine de împrumutat.
+008| Are 600 de bilete la 1 euro și 50, și doisprezece vânzători.
+009| Începe cu împărțirea. 600 de bilete la doisprezece: câte 50.
+010| Nu da bilete la întâmplare. Dă mereu numere la rând.
+011| Cu numere la rând, un rând ajunge ca să spui ce a luat fiecare.
+012| {n:app_nome} face împărțirea pentru tine, cu un singur câmp.
+013| La {t:max_ficheiro} scriem 50.
+014| Rezumatul arată acum 12 PDF-uri. Un fișier de om.
+015| Primul merge de la 1 la 50, al doilea de la 51 la 100, și tot așa până la 600.
+016| Generăm, tipărim și facem douăsprezece carnete.
+017| Acum cea mai importantă foaie a tombolei, și generatorul ți-o face.
+018| La {t:web_entrega_por_bloco} scrie 50 și apasă butonul ăsta:
+019| {t:web_folha_entrega}.
+020| Iese un rând pe carnet, cu primul și ultimul număr.
+021| Și loc pentru vânzător, dată, vândute, returnate și semnătură.
+022| Omul semnează când ia carnetul, și se notează ce aduce înapoi.
+023| Pare mult pentru o tombolă. La unsprezece noaptea o să fii recunoscător.
+024| Și dacă cineva vinde tot și mai vrea? Nu lua din carnetul vecinului.
+025| Cere un carnet de la cine a încetat să vândă și semnați schimbul.
+026| Așa, fiecare număr are mereu un singur responsabil.
+027| Cine vinde are nevoie de lista lui. O face butonul ăsta:
+028| {t:web_folha_controlo}.
+029| Iese un rând pe bilet, cu loc de nume, contact și plată.
+030| Dacă ceri toată lista, ies cele 600 de numere la rând.
+031| Pentru un singur carnet, schimbă numerele înainte să apeși.
+032| De la 1 la 50 ies două pagini: câte 36 de rânduri.
+033| Apoi 51–100, și tot așa până la ultimul carnet. De douăsprezece ori.
+034| La final, pune iar de la 1 la 600, ca să nu greșești mai târziu.
+035| Prinde fiecare listă de carnetul ei. Merg mereu împreună.
+036| Și să scrie doar ce trebuie: un nume și un contact, atât.
+037| Dacă se vinde la o tarabă cu calculator, mai e o cale.
+038| Butonul {c:web_exportar_csv} dă aceeași listă pentru Excel sau Calc.
+039| Are un rând pe bilet, cu Nume, Contact și Plătit goale.
+040| Completezi un rând pe vânzare și pui un x la plată.
+041| Avantajul e filtrul: din două clicuri vezi cine n-a plătit.
+042| Alege o singură metodă. Două liste ajung mereu diferite.
+043| Un om scrie, iar ceilalți îl întreabă.
+044| Înainte de vânzare, numără mărunțișul pentru rest și notează suma.
+045| Banii ăia nu sunt ai tombolei. Amestecați, conturile nu ies niciodată.
+046| La vânzare, ordinea gesturilor contează.
+047| Întâi banii, apoi rândul în listă, și abia la urmă biletul.
+048| Cine rupe întâi biletul uită să scrie rândul.
+049| În carnet rămâne taloanul, cu același număr ca biletul plecat.
+050| E a doua dovadă: dacă se udă lista, taloanele spun povestea.
+051| Și când cineva zice „plătesc mâine”? Se întâmplă mereu.
+052| Scrie numele, lasă plata goală și păstrează biletul la tine.
+053| Spune că numărul e ținut până sâmbătă, apoi revine la vânzare.
+054| Biletul trece din mână doar când trec și banii.
+055| Ține minte fraza asta. O să ne trebuiască la unsprezece noaptea.
+056| Unii cumpărători pierd biletul sau uită numărul.
+057| Pentru ei, generatorul scrie un mesaj. Butonul e ăsta:
+058| {t:web_msg_comprador_botao}.
+059| Scrie numărul biletului, numele și când e tragerea.
+060| Dedesubt apare textul, gata de trimis.
+061| Butonul ăsta deschide WhatsApp cu mesajul: {t:web_msg_comprador_whatsapp}.
+062| Tu alegi persoana și apeși trimite.
+063| Generatorul nu păstrează numele sau numărul și nu trimite nimic singur.
+064| Trimite-l doar după plată: textul spune că biletul e confirmat.
+065| Nu lăsa socotelile la final. Fixează o zi pe săptămână.
+066| În ziua aceea, fiecare predă banii și spune câte bilete a vândut.
+067| Pune doi să numere, pe rând, fără să spună suma cu voce tare.
+068| Dacă ajung amândoi la aceeași sumă, e numărat.
+069| Socoteala se face în {t:web_calculadora}, mai jos pe pagină.
+070| E {t:web_reconciliar_titulo}.
+071| Cineva a vândut 20 de bilete la 1 euro și 50 și predă 30 de euro.
+072| Scriem cele trei valori, și pagina răspunde: se potrivește.
+073| Iar dacă lipsesc sau prisosesc bani, pagina spune pe loc cât.
+074| Și prisosul e greșeală: de obicei o vânzare nescrisă.
+075| Banii merg într-un plic, cu data și suma pe afară.
+076| Așa, nicio greșeală nu e mai veche de șapte zile.
+077| O greșeală de o săptămână se ține minte. Una de două luni, nu.
+078| Cu o zi înainte de tragere se întorc toate carnetele.
+079| Numără întâi biletele nevândute: clubul are 66.
+080| Din 600 au rămas 66: s-au vândut 534.
+081| Scrie numerele rămase. Cele la rând se trec ca interval.
+082| Adaugă și biletele stricate, care se anulează.
+083| Și cele promise? Ori se plătesc azi, ori nu intră.
+084| Hotărăște dinainte și spune vânzătorilor. După ar fi nedrept.
+085| Lista asta merge în câmpul {t:web_saltar}, pe pagina tragerii.
+086| Arat-o tuturor înainte de tragere și n-o mai atinge.
+087| Dacă ai completat lista pe calculator, e o scurtătură:
+088| {t:web_sorteio_lista}.
+089| Deschide fișierul și alege rândurile cu plata completată.
+090| Intră doar biletele plătite, iar numele rămân pe aparatul tău.
+091| Revenim la casă. Au fost 534 de bilete, la 1 euro și 50.
+092| În calculator scriem 534 vândute și 789 de euro în mână.
+093| Trebuiau 801 euro. Pagina spune că lipsesc 12.
+094| Doisprezece euro înseamnă opt bilete.
+095| Deci nu mai căutăm bani. Căutăm opt rânduri într-o listă.
+096| În ultima săptămână, în grabă, nimeni n-a socotit carnet cu carnet.
+097| Facem asta acum, cu fișa de predare a carnetelor.
+098| Pe carnet: 50, minus cele returnate, la 1 euro și 50.
+099| Dacă iese cât e în plicul omului, trecem la următorul.
+100| Unsprezece carnete se potrivesc. Al șaptelea, 301–350, nu.
+101| A vândut toate cele 50 de bilete: avea de dat 75 de euro. A dat 63.
+102| Deschidem lista lui: opt rânduri cu nume și fără bifă.
+103| Sunt opt bilete ale celor care au zis „plătesc mâine”.
+104| Nimeni n-a luat bani. Cineva a fost drăguț
+105| și a dat biletele înainte să ia banii.
+106| Sunt opt telefoane, și casa iese înainte de tragere.
+107| Fără liste, era o bănuială asupra a doisprezece oameni.
+108| Cu ele, e o discuție între prieteni și o lecție pentru data viitoare.
+109| După premii, fă o foaie finală cu patru numere.
+110| Bilete vândute, bani primiți, costuri și cât a rămas.
+111| Foaia se arată tuturor și ajută mult la anul.
+112| Listele au nume și contacte. Când nu mai trebuie, distruge-le.
+113| Dacă asociația trebuie să păstreze acte, întreabă cât timp.
+114| Pe scurt: un carnet și o listă de om, cu numere la rând.
+115| Întâi banii, apoi rândul, și abia la urmă biletul.
+116| Socoteli săptămânale și lista celor rămase înainte de tragere.
+117| Linkurile spre generator și calculator sunt în descriere.
+118| Vânzări bune, și să iasă casa din prima.

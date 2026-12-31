@@ -175,6 +175,7 @@ class App(ctk.CTk):
         # opcoes das janelas «Extras» (so da sessao; ver extras.py): series, cor, logotipo e marcas de corte
         self.v_prefixos, self.v_saltar = ctk.StringVar(), ctk.StringVar()
         self.v_cor_serie, self.v_marcas = tk.BooleanVar(value=False), tk.BooleanVar(value=False)
+        self.v_passo, self.v_sufixo = ctk.StringVar(value="1"), ctk.StringVar()      # de quanto em quanto se conta; texto depois dos algarismos
         self.v_por_pilha = tk.BooleanVar(value=False)      # a ordem dos numeros: folha a folha ou por pilha
         self.v_cor_numeros, self.v_logo = ctk.StringVar(), ctk.StringVar()
         self.v_logo_pos, self.v_logo_tam = ctk.StringVar(value=core.lugares.AUTO), ctk.StringVar(value=str(core.marca.TAMANHO_PADRAO))
@@ -409,7 +410,7 @@ class App(ctk.CTk):
         self.e_max.pack(side="left", padx=10)
         self.l_resumo = self._etiqueta(c)
         self.l_resumo.pack(fill="x", padx=16, pady=(5, 11))
-        for v in (self.v_inicio, self.v_fim, self.v_digitos, self.v_max, self.v_prefixos, self.v_saltar):
+        for v in (self.v_inicio, self.v_fim, self.v_digitos, self.v_max, self.v_prefixos, self.v_saltar, self.v_passo, self.v_sufixo):
             v.trace_add("write", lambda *_: self._resumo())
 
         # 4. destino
@@ -651,6 +652,7 @@ class App(ctk.CTk):
         m.add_command(label=t("web_calendario_titulo") + "…", command=lambda: self._abrir_extra("calendario", extras.Calendario), state=livre)
         m.add_command(label=t("web_cartaz_titulo") + "…", command=lambda: self._abrir_extra("cartaz", extras.Cartaz), state=livre)
         m.add_command(label=t("web_cartela_titulo") + "…", command=lambda: self._abrir_extra("cartela", extras.Cartela), state=livre)
+        m.add_command(label=t("web_crachas_titulo") + "…", command=lambda: self._abrir_extra("crachas", extras.Crachas), state=livre)
         m.add_command(label=t("web_sorteio") + "…", command=lambda: self._abrir_extra("sorteio", extras.Sorteio))
         m.add_separator()
         m.add_command(label=t("web_exportar_csv") + "…", command=self._exportar_csv)
@@ -904,7 +906,7 @@ class App(ctk.CTk):
         tr = core.pedido.trabalho_de_campos(
             self.v_saida.get(), self.v_nome.get(), self.v_inicio.get(), self.v_fim.get(), self.v_max.get(),
             self.v_digitos.get(), self.modo, self.v_prefixos.get(), self.v_saltar.get(), self.v_cor_serie.get(), self.v_cor_numeros.get(),
-            self.v_por_pilha.get())
+            self.v_por_pilha.get(), self.v_passo.get(), self.v_sufixo.get())
         if com_logotipo and self.v_logo.get():
             tam = core.pedido.inteiro_ou_nada(self.v_logo_tam.get().strip())
             tr.marca = core.marca.ler_ficheiro(self.v_logo.get(), self.v_logo_pos.get(),
@@ -989,7 +991,7 @@ class App(ctk.CTk):
             try:
                 png = core.pedido.previa_png(prep, tr, dpi=200)
                 self.fila.put(("previa", png, tr, prep.por_pagina))
-                if core.lugares.tapa_numero(prep, tr.marca, tr.qr, tr.prefixos):
+                if core.lugares.tapa_numero(prep, tr.marca, tr.qr, tr.prefixos, tr.sufixo):
                     self.fila.put(("log", core.msg("aviso_tapa_numero")))
             except Exception as e:
                 self.fila.put(("previa_erro", e))
@@ -1018,7 +1020,7 @@ class App(ctk.CTk):
         if prep is None:
             return
         try:
-            plano = core.planear(tr, prep.por_pagina)
+            plano = core.series.planear_partes(tr, prep.por_pagina)
         except core.ErroRifas as e:
             messagebox.showwarning(t("app_nome"), str(e))
             return
@@ -1027,7 +1029,7 @@ class App(ctk.CTk):
                 t("app_nome"), t("conf_muitas", n=d.n, w=f"{d.celula.width / core.MM:.0f}",
                                  h=f"{d.celula.height / core.MM:.0f}")):
             return
-        existentes = [p.name for p, _, _ in plano if p.exists()]
+        existentes = [p.destino.name for p in plano if p.destino.exists()]
         if existentes:
             lista = "\n".join(existentes[:6]) + ("\n…" if len(existentes) > 6 else "")
             if not messagebox.askyesno(t("app_nome"), t("existem", n=len(existentes), lista=lista)):
@@ -1122,7 +1124,8 @@ class App(ctk.CTk):
         return {"inicio": self.v_inicio.get(), "fim": self.v_fim.get(), "digitos": self.v_digitos.get(), "max_ficheiro": self.v_max.get(), "modo": self.modo,
                 "papel": self.v_papel.get(), "margem": self.v_margem.get(), "porfolha": self.v_porfolha.get(), "nome": self.v_nome.get(),
                 "prefixos": self.v_prefixos.get(), "saltar": self.v_saltar.get(), "cor_serie": bool(self.v_cor_serie.get()), "marcas": bool(self.v_marcas.get()),
-                "por_pilha": bool(self.v_por_pilha.get()), "cor_numeros": self.v_cor_numeros.get(), "logo_pos": self.v_logo_pos.get(), "logo_tam": self.v_logo_tam.get()}
+                "por_pilha": bool(self.v_por_pilha.get()), "passo": self.v_passo.get(), "sufixo": self.v_sufixo.get(),
+                "cor_numeros": self.v_cor_numeros.get(), "logo_pos": self.v_logo_pos.get(), "logo_tam": self.v_logo_tam.get()}
 
     def _guardar_pedido(self) -> Path | None:
         """Pergunta onde guardar e escreve o pedido. O caminho, ou None se desistiu/falhou ou se um campo nao se consegue guardar (e diz qual)."""
@@ -1171,6 +1174,8 @@ class App(ctk.CTk):
             if chave in c:
                 var.set(c[chave])
         self.v_por_pilha.set(c.get("por_pilha", False))    # um pedido anterior a esta opcao e folha a folha, esteja a janela como estiver
+        self.v_passo.set(c.get("passo", "1"))              # idem: de 1 em 1 e sem sufixo
+        self.v_sufixo.set(c.get("sufixo", ""))
         if "papel" in c:
             self.v_papel.set(c["papel"])
             if hasattr(self, "m_papel") and self.m_papel.winfo_exists():
@@ -1199,8 +1204,9 @@ class App(ctk.CTk):
 
     def _usar_guardado(self, g: core.guardados_armazem.GuardadoComCaminhos) -> None:
         """Repoe um guardado: os campos, o modelo e os algarismos dele. A pasta de destino fica; o logotipo sai (nao faz parte do guardado)."""
-        # um guardado anterior a ordem dos numeros e folha a folha, esteja a janela como estiver
-        campos, saida = {**self._campos_do_pedido(), "por_pilha": False, **core.guardados_armazem.para_pedido(g)}, self.v_saida.get()
+        # um guardado anterior a estas opcoes e folha a folha, de 1 em 1 e sem sufixo, esteja a janela como estiver
+        antigas = {"por_pilha": False, "passo": "1", "sufixo": ""}
+        campos, saida = {**self._campos_do_pedido(), **antigas, **core.guardados_armazem.para_pedido(g)}, self.v_saida.get()
         self._limpar_tudo()
         self.v_saida.set(saida)
         self.v_alg.set(g.algarismos_caminho)
@@ -1265,6 +1271,11 @@ class App(ctk.CTk):
 
     def _ev_cartela(self, token: int, png: bytes | None, erro: Exception | None) -> None:
         j = self.w_extras.get("cartela")
+        if j is not None and j.winfo_exists():
+            j.resultado(token, png, erro)
+
+    def _ev_crachas(self, token: int, png: bytes | None, erro: Exception | None) -> None:
+        j = self.w_extras.get("crachas")
         if j is not None and j.winfo_exists():
             j.resultado(token, png, erro)
 
@@ -1409,7 +1420,7 @@ class App(ctk.CTk):
                          (self.v_porfolha, "")):
             v.set(valor)
         for v, valor in ((self.v_prefixos, ""), (self.v_saltar, ""), (self.v_cor_serie, False), (self.v_marcas, False),
-                         (self.v_por_pilha, False), (self.v_cor_numeros, ""), (self.v_logo, ""), (self.v_logo_pos, core.lugares.AUTO),
+                         (self.v_por_pilha, False), (self.v_passo, "1"), (self.v_sufixo, ""), (self.v_cor_numeros, ""), (self.v_logo, ""), (self.v_logo_pos, core.lugares.AUTO),
                          (self.v_logo_tam, str(core.marca.TAMANHO_PADRAO))):
             v.set(valor)
         self._apagar_pasta_galeria()

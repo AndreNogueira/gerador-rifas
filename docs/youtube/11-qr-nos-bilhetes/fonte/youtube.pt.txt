@@ -1,0 +1,23 @@
+Código QR nos bilhetes da rifa: como pôr e o que confirma
+Como pôr um código QR em cada bilhete de uma rifa, onde o colocar, para que serve o identificador e o que aparece no telemóvel de quem o lê.
+
+Criar os bilhetes: https://gerador-rifas.onrender.com/criar
+Guia para numerar os bilhetes: https://gerador-rifas.onrender.com/como-numerar-bilhetes-de-rifa
+Perguntas frequentes: https://gerador-rifas.onrender.com/perguntas-frequentes
+
+Capítulos
+{capitulos}
+
+O que precisa de saber
+- o QR funciona com modelos de um só bilhete, repetido na folha;
+- com QR, o limite é de 10 000 números por pedido;
+- a página confirma que o código foi emitido pelo site para aquele bilhete;
+- não prova que o bilhete foi pago nem que ganhou, e uma cópia mostra o mesmo código;
+- guarde o identificador da rifa: precisa dele para reimprimir.
+
+Em Portugal, pergunte na câmara municipal se a rifa precisa de licença. As regras variam, e este vídeo não é aconselhamento jurídico.
+
+O coro e os prémios deste vídeo são inventados.
+Legendas em 23 línguas. São traduções ainda por rever por falantes nativos: se vir um erro, diga-nos nos comentários.
+
+#rifa #qrcode #bilhetes

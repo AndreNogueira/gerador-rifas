@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Hiện chưa có thông tin liên hệ công khai.",
     "contacto_pagina_com": "Nếu có câu hỏi, lỗi hoặc góp ý, hãy viết đến {email}. Bạn đại diện cho một hội, chính quyền địa phương hay nhà in? Hãy viết cho chúng tôi.",
     "contacto_pagina_sem": "Hiện chưa có thông tin liên hệ công khai. Bạn có thể để lại bình luận trên trang; bình luận là công khai, nên đừng ghi thông tin liên hệ vào đó.",
-    "atualizado": "26 tháng 12 năm 2026",
+    "atualizado": "31 tháng 12 năm 2026",
 }
 
 AVISO = ("Phiên bản tạm thời, cần được xem xét lại với sự hỗ trợ pháp lý. Nếu có điều gì ở đây khác với những gì dịch vụ làm, xin hãy báo để chúng tôi sửa. "
@@ -52,7 +52,8 @@ TEXTOS = {
                             "Để biết dịch vụ được sử dụng như thế nào, chúng tôi ghi lại các số đếm: bao nhiêu lượt truy cập, lượt tạo và lượt tải về, ngôn ngữ và giao diện được chọn, và loại màn hình. "
                             "Chúng tôi cũng ghi lại quốc gia của lượt truy cập (chỉ mã, ví dụ «PT»), do mạng của nhà cung cấp lưu trữ suy ra từ địa chỉ IP; chúng tôi không lưu chính địa chỉ IP. Chúng tôi không bao giờ ghi lại địa chỉ IP, tên tệp, nội dung tệp hay nhận dạng đầy đủ của trình duyệt.",
                             "Địa chỉ IP chỉ được dùng trong bộ nhớ, trong chốc lát, để giới hạn số yêu cầu mỗi phút, và chúng tôi không lưu nó. Nhà cung cấp dịch vụ lưu trữ "
-                            "(Render, tại Frankfurt, Liên minh châu Âu) có thể ghi lại địa chỉ IP trong nhật ký kỹ thuật của họ."]},
+                            "(Render, tại Frankfurt, Liên minh châu Âu) có thể ghi lại địa chỉ IP trong nhật ký kỹ thuật của họ.",
+                            "Với thẻ tên, giấy khen và bảng tên để bàn, danh sách tên và các dòng chữ chỉ được gửi đến máy chủ để tạo PDF và không được lưu lại. Số liệu chỉ ghi mẫu đã chọn và số tên theo khoảng."]},
             {"titulo": "Trong trình duyệt của bạn",
              "paragrafos": ["Chúng tôi lưu tùy chọn của bạn trong trình duyệt (bộ nhớ cục bộ): ngôn ngữ, giao diện, chế độ sáng hoặc tối và các giá trị biểu mẫu gần nhất. Để bạn không phải "
                             "làm lại từ năm này sang năm khác, tệp chữ số cũng có thể được giữ trong trình duyệt của bạn (không bao giờ trên máy chủ của chúng tôi); “Xóa tất cả” sẽ xóa nó. "
@@ -65,6 +66,9 @@ TEXTOS = {
             {"titulo": "Cơ sở pháp lý và thời hạn lưu giữ",
              "paragrafos": ["Chúng tôi xử lý dữ liệu này dựa trên lợi ích hợp pháp của chúng tôi trong việc cung cấp dịch vụ và giữ cho dịch vụ an toàn (GDPR, Điều 6(1)(f)). "
                             "Các tệp chỉ tồn tại vài phút; các số đếm tổng hợp không nhận dạng ai."]},
+            {"titulo": "Bảng số",
+             "paragrafos": ["Trên trang “Bảng số”, các số đã có người, tên bạn viết và tên buổi bốc thăm chỉ được lưu trong trình duyệt của bạn (bộ nhớ cục bộ), cho đến khi bạn bấm “Xóa hết” hoặc xóa dữ liệu của trang này; một số trình duyệt tự xóa sau một thời gian không truy cập. Chúng tôi không gửi chúng lên máy chủ của mình và không đưa vào thống kê.",
+                            "Tên chỉ rời khỏi trang khi chính bạn mang đi: trong tệp hoặc danh sách bạn lưu, hoặc trong hình ảnh nếu bạn chọn hiện tên. Chỉ có số được chuyển sang phần bốc thăm. Đây là dữ liệu của người khác: người tổ chức có trách nhiệm chỉ giữ trong thời gian cần thiết và chỉ cho đúng người xem."]},
             {"titulo": "Quyền của bạn",
              "paragrafos": ["Bạn có quyền truy cập, chỉnh sửa, xóa và phản đối, cũng như khiếu nại với cơ quan bảo vệ dữ liệu của bạn (ở Bồ Đào Nha là "
                             "CNPD, cnpd.pt). Vì chúng tôi không giữ dữ liệu nhận dạng bạn, trên thực tế có rất ít thứ để truy cập hay xóa; nếu còn băn khoăn, hãy trao đổi với chúng tôi."]},

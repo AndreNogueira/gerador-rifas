@@ -1,0 +1,577 @@
+1
+00:00:00,000 --> 00:00:05,167
+Son las once de la noche, y el tesorero
+cuenta el dinero por tercera vez.
+
+2
+00:00:05,247 --> 00:00:08,437
+Debía haber 801 euros en la caja. Hay 789.
+
+3
+00:00:08,517 --> 00:00:13,532
+Faltan doce euros, y en la sala hay
+doce personas que vendieron boletos.
+
+4
+00:00:13,612 --> 00:00:18,703
+¿Quién se equivocó? En este vídeo lo
+averiguamos, en menos de un minuto.
+
+5
+00:00:18,783 --> 00:00:24,026
+Pero solo es posible porque el trabajo
+se hizo antes de la primera venta.
+
+6
+00:00:24,106 --> 00:00:29,578
+Verá cómo preparar las listas,
+repartir los boletos y cerrar las cuentas.
+
+7
+00:00:29,658 --> 00:00:35,433
+El caso es inventado: un club de patinaje
+quiere comprar patines para prestar.
+
+8
+00:00:35,513 --> 00:00:41,420
+Tiene 600 boletos a 1 euro y 50,
+y doce personas para vender.
+
+9
+00:00:41,500 --> 00:00:47,065
+Empiece por el reparto. Son 600 boletos
+entre doce personas: 50 cada una.
+
+10
+00:00:47,145 --> 00:00:52,091
+No entregue boletos al azar.
+Entregue siempre números seguidos.
+
+11
+00:00:52,171 --> 00:00:57,426
+Con números seguidos, basta una
+línea para saber qué llevó cada uno.
+
+12
+00:00:57,506 --> 00:01:02,065
+El Generador de Rifas hace ese
+reparto por usted, con un solo campo.
+
+13
+00:01:02,145 --> 00:01:05,932
+En «Máximo de números por
+archivo» escribimos 50.
+
+14
+00:01:06,012 --> 00:01:10,803
+El resumen dice ahora 12 PDF.
+Es un archivo para cada persona.
+
+15
+00:01:10,883 --> 00:01:16,216
+El primero va del 1 al 50, el segundo
+del 51 al 100, y así hasta el 600.
+
+16
+00:01:16,296 --> 00:01:21,043
+Generamos, imprimimos y
+hacemos doce talonarios.
+
+17
+00:01:22,543 --> 00:01:27,103
+Ahora, la hoja más importante de
+la rifa, y el generador se la hace.
+
+18
+00:01:27,183 --> 00:01:31,587
+En «Boletos por talonario»
+escriba 50 y pulse este botón:
+
+19
+00:01:31,667 --> 00:01:33,520
+«Hoja de entrega (PDF)».
+
+20
+00:01:33,600 --> 00:01:38,005
+Sale una línea por talonario,
+con el primer y el último número.
+
+21
+00:01:38,085 --> 00:01:43,650
+Y sitio para vendedor, fecha,
+vendidos, devueltos y firma.
+
+22
+00:01:43,730 --> 00:01:48,521
+La persona firma al llevarse el talonario,
+y se apunta lo que devuelve.
+
+23
+00:01:48,601 --> 00:01:53,083
+Parece mucho para una rifa.
+Lo agradecerá a las once de la noche.
+
+24
+00:01:53,163 --> 00:01:58,264
+¿Y si alguien vende todo y pide más?
+No saque del talonario del vecino.
+
+25
+00:01:58,344 --> 00:02:03,135
+Pida un talonario a quien dejó
+de vender y firme el cambio.
+
+26
+00:02:03,215 --> 00:02:09,120
+Así, en cada momento, cada
+número tiene un solo responsable.
+
+27
+00:02:09,200 --> 00:02:15,459
+Quien vende necesita su lista.
+El generador la hace con este botón:
+
+28
+00:02:15,539 --> 00:02:17,656
+«Hoja de control (PDF)».
+
+29
+00:02:17,736 --> 00:02:24,079
+Sale una línea por boleto,
+con sitio para nombre, contacto y pago.
+
+30
+00:02:24,159 --> 00:02:28,643
+Si pide la lista entera,
+salen los 600 números seguidos.
+
+31
+00:02:28,723 --> 00:02:34,897
+Para la de un solo talonario, cambie
+los números antes de pulsar el botón.
+
+32
+00:02:34,977 --> 00:02:39,546
+Del 1 al 50 son dos páginas:
+caben 36 líneas en cada una.
+
+33
+00:02:39,626 --> 00:02:44,955
+Luego del 51 al 100, y así hasta el
+último talonario. Son doce veces.
+
+34
+00:02:45,035 --> 00:02:51,279
+Al final, vuelva a poner del 1 al
+600, para no equivocarse luego.
+
+35
+00:02:51,359 --> 00:02:56,350
+Sujete cada lista a su talonario.
+Van siempre juntos.
+
+36
+00:02:56,430 --> 00:03:04,020
+Y pida que escriban solo lo necesario:
+un nombre y un contacto, nada más.
+
+37
+00:03:04,100 --> 00:03:08,741
+Si se vende en un puesto con
+ordenador, hay otra forma.
+
+38
+00:03:08,821 --> 00:03:14,072
+El botón «Exportar lista» da la
+misma lista para Excel o Calc.
+
+39
+00:03:14,152 --> 00:03:19,631
+Trae una línea por boleto,
+con Nombre, Contacto y Pagado vacíos.
+
+40
+00:03:19,711 --> 00:03:24,580
+Rellene una línea por venta y
+ponga una x en la columna del pago.
+
+41
+00:03:24,660 --> 00:03:29,682
+La ventaja es el filtro: con dos
+clics ve solo quién falta por pagar.
+
+42
+00:03:29,762 --> 00:03:35,317
+Elija una sola forma. Dos listas
+a la vez siempre acaban distintas.
+
+43
+00:03:35,397 --> 00:03:40,320
+Una persona escribe,
+y las demás le preguntan.
+
+44
+00:03:40,400 --> 00:03:45,692
+Antes de salir a vender, cuente las
+monedas del cambio y anote el valor.
+
+45
+00:03:45,772 --> 00:03:51,447
+Ese dinero no es de la rifa. Si no
+lo separa, las cuentas nunca cuadran.
+
+46
+00:03:51,527 --> 00:03:54,824
+Al vender, el orden de los gestos importa.
+
+47
+00:03:54,904 --> 00:04:00,042
+Primero el dinero, luego la línea
+en la lista, y al final el boleto.
+
+48
+00:04:00,122 --> 00:04:04,724
+Quien arranca el boleto primero
+se olvida de escribir la línea.
+
+49
+00:04:04,804 --> 00:04:09,482
+En el talonario queda el talón,
+con el mismo número del boleto que salió.
+
+50
+00:04:09,562 --> 00:04:14,777
+Es la segunda prueba: si la lista se
+moja, los talones cuentan la historia.
+
+51
+00:04:14,857 --> 00:04:18,921
+¿Y cuando alguien dice «te
+pago mañana»? Pasa siempre.
+
+52
+00:04:19,001 --> 00:04:24,369
+Escriba el nombre, deje el pago
+en blanco y quédese con el boleto.
+
+53
+00:04:24,449 --> 00:04:29,895
+Diga que el número queda reservado hasta
+el sábado, y luego vuelve a la venta.
+
+54
+00:04:29,975 --> 00:04:34,116
+El boleto solo cambia de manos
+cuando el dinero también.
+
+55
+00:04:34,196 --> 00:04:40,220
+Guarde bien esta frase.
+La necesitaremos a las once de la noche.
+
+56
+00:04:40,300 --> 00:04:45,145
+Hay compradores que pierden el
+boleto, u olvidan el número.
+
+57
+00:04:45,225 --> 00:04:49,548
+Para ellos, el generador escribe
+un mensaje. El botón es este:
+
+58
+00:04:49,628 --> 00:04:52,459
+«Mensaje para el comprador (WhatsApp)».
+
+59
+00:04:52,539 --> 00:04:56,713
+Escriba el número del boleto,
+el nombre y cuándo es el sorteo.
+
+60
+00:04:56,793 --> 00:05:00,145
+Debajo aparece el texto,
+listo para enviar.
+
+61
+00:05:00,225 --> 00:05:05,444
+Este botón abre WhatsApp con el
+mensaje: «Abrir en WhatsApp».
+
+62
+00:05:05,524 --> 00:05:09,324
+Usted elige la persona y pulsa enviar.
+
+63
+00:05:09,404 --> 00:05:14,324
+El generador no guarda nombre
+ni número, y no envía nada solo.
+
+64
+00:05:14,404 --> 00:05:21,720
+Envíelo solo tras cobrar, porque
+dice que el boleto está confirmado.
+
+65
+00:05:21,800 --> 00:05:26,089
+No deje las cuentas para el final.
+Fije un día a la semana.
+
+66
+00:05:26,169 --> 00:05:31,608
+Ese día, cada uno entrega el dinero
+y dice cuántos boletos vendió.
+
+67
+00:05:31,688 --> 00:05:37,357
+Que cuenten dos, uno tras otro,
+sin decir la cifra en voz alta.
+
+68
+00:05:37,437 --> 00:05:41,036
+Si los dos llegan a la
+misma cifra, está contado.
+
+69
+00:05:41,116 --> 00:05:45,865
+La cuenta se hace en la «Calculadora
+de rifa», más abajo en la página.
+
+70
+00:05:45,945 --> 00:05:48,854
+Es «Conciliar las ventas en efectivo».
+
+71
+00:05:48,934 --> 00:05:54,373
+Imagine que alguien vendió 20 boletos
+a 1 euro y 50, y entrega 30 euros.
+
+72
+00:05:54,453 --> 00:05:58,972
+Escribimos los tres valores,
+y la página responde: cuadra.
+
+73
+00:05:59,052 --> 00:06:03,341
+Y si falta o sobra dinero,
+la página dice enseguida cuánto.
+
+74
+00:06:03,421 --> 00:06:08,936
+Que sobre también es un error:
+casi siempre una venta que nadie apuntó.
+
+75
+00:06:09,016 --> 00:06:13,765
+El dinero va a un sobre, con la
+fecha y el importe por fuera.
+
+76
+00:06:13,845 --> 00:06:17,214
+Así, ningún error tiene más de siete días.
+
+77
+00:06:17,294 --> 00:06:23,620
+Y un error de siete días aún se
+recuerda. Uno de dos meses, no.
+
+78
+00:06:23,700 --> 00:06:28,393
+El día antes del sorteo vuelven
+todos los talonarios, vendidos o no.
+
+79
+00:06:28,473 --> 00:06:32,358
+Cuente primero los boletos
+sin vender: el club tiene 66.
+
+80
+00:06:32,438 --> 00:06:35,589
+Si había 600 y sobraron
+66, se vendieron 534.
+
+81
+00:06:35,669 --> 00:06:40,802
+Escriba los números que sobraron.
+Los seguidos van en un intervalo.
+
+82
+00:06:40,882 --> 00:06:44,914
+Añada también los boletos
+estropeados, que quedan anulados.
+
+83
+00:06:44,994 --> 00:06:49,613
+¿Y los que alguien prometió pagar?
+O se pagan hoy, o no entran.
+
+84
+00:06:49,693 --> 00:06:54,533
+Decídalo antes y dígalo a quien vende.
+Es injusto decidirlo después.
+
+85
+00:06:54,613 --> 00:06:59,893
+Esta lista va al campo «Saltar números»,
+en la página del sorteo.
+
+86
+00:06:59,973 --> 00:07:06,093
+Enséñela a todos antes de sortear,
+y no la toque después.
+
+87
+00:07:06,173 --> 00:07:09,690
+Si rellenó la lista en el
+ordenador, hay un atajo:
+
+88
+00:07:09,770 --> 00:07:12,334
+«Solo entran los números de una lista».
+
+89
+00:07:12,414 --> 00:07:16,960
+Abra el archivo y elija las
+filas con el pago relleno.
+
+90
+00:07:17,040 --> 00:07:23,820
+Solo entran los boletos pagados,
+y los nombres quedan en su aparato.
+
+91
+00:07:23,900 --> 00:07:28,431
+Volvemos a la caja. Fueron 534
+boletos, a 1 euro y 50 cada uno.
+
+92
+00:07:28,511 --> 00:07:34,468
+En la calculadora escribimos 534
+vendidos y 789 euros en mano.
+
+93
+00:07:34,968 --> 00:07:38,654
+Debían ser 801 euros.
+La página dice que faltan 12.
+
+94
+00:07:38,734 --> 00:07:40,882
+Doce euros son ocho boletos.
+
+95
+00:07:40,962 --> 00:07:46,339
+Así que ya no buscamos dinero.
+Buscamos ocho líneas en una lista.
+
+96
+00:07:46,419 --> 00:07:51,564
+La última semana, con prisas, nadie
+hizo cuentas talonario a talonario.
+
+97
+00:07:51,644 --> 00:07:55,561
+Las hacemos ahora, con la hoja
+de entrega de los talonarios.
+
+98
+00:07:55,641 --> 00:08:00,479
+Para cada talonario: 50, menos los
+devueltos, a 1 euro y 50 cada uno.
+
+99
+00:08:00,559 --> 00:08:06,243
+Si coincide con el sobre de esa
+persona, se pasa al siguiente.
+
+100
+00:08:06,323 --> 00:08:10,393
+Once talonarios cuadran.
+El séptimo, del 301 al 350, no.
+
+101
+00:08:10,473 --> 00:08:15,541
+Vendió los 50 boletos, y debía
+entregar 75 euros. Entregó 63.
+
+102
+00:08:15,621 --> 00:08:20,690
+Abrimos su lista, y ahí están:
+ocho líneas con nombre y sin marca.
+
+103
+00:08:20,770 --> 00:08:24,456
+Son ocho boletos de gente
+que dijo «te pago mañana».
+
+104
+00:08:24,536 --> 00:08:27,837
+Nadie se llevó dinero. Alguien fue amable
+
+105
+00:08:27,917 --> 00:08:31,757
+y entregó los boletos antes de cobrar.
+
+106
+00:08:31,837 --> 00:08:36,368
+Son ocho llamadas, y la caja
+queda bien antes del sorteo.
+
+107
+00:08:36,448 --> 00:08:40,287
+Sin las listas, sería una
+sospecha sobre doce personas.
+
+108
+00:08:40,367 --> 00:08:47,400
+Con ellas, es una charla entre
+amigos y un aviso para la próxima.
+
+109
+00:08:47,900 --> 00:08:52,960
+Tras entregar los premios, haga
+una hoja final con cuatro cifras.
+
+110
+00:08:53,040 --> 00:08:57,377
+Boletos vendidos, dinero recibido,
+costes y cuánto sobró.
+
+111
+00:08:57,457 --> 00:09:02,589
+Esa hoja es para enseñar a todos,
+y ayuda mucho en la rifa que viene.
+
+112
+00:09:02,669 --> 00:09:07,874
+Las listas tienen nombres y contactos.
+Cuando no hagan falta, destrúyalas.
+
+113
+00:09:07,954 --> 00:09:13,159
+Si su asociación debe guardar
+documentos, pregunte cuánto tiempo.
+
+114
+00:09:13,239 --> 00:09:18,372
+En resumen: un talonario y una lista
+por persona, con números seguidos.
+
+115
+00:09:18,452 --> 00:09:22,644
+Primero el dinero, luego la
+línea, y al final el boleto.
+
+116
+00:09:22,724 --> 00:09:27,422
+Cuentas cada semana, y la lista
+de lo sobrante antes del sorteo.
+
+117
+00:09:27,502 --> 00:09:32,272
+Los enlaces al generador y a la
+calculadora están en la descripción.
+
+118
+00:09:32,352 --> 00:09:37,400
+Buenas ventas, y que la
+caja cuadre a la primera.

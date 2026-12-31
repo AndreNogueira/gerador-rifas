@@ -1,0 +1,116 @@
+001| Am tăiat teancul ăsta de bilete dintr-o dată, ca să termin repede.
+002| Iar acum după biletul 1 vine 9, și după 9 vine 17.
+003| Nimeni n-a numerotat greșit. Problema a fost felul în care am tăiat.
+004| În videoclip vezi cum ajungi de la PDF la carnete gata de vândut.
+005| Fără numere amestecate, bilete micșorate sau hârtie irosită.
+006| Și, dacă preferi, cum dai totul la tipografie cu o comandă clară.
+007| Exemplul e inventat: o fanfară are nevoie de o tubă.
+008| Vinde 800 de bilete, și fiecare dintre cei 20 de muzicanți ia un carnet de 40.
+009| Prima decizie vine înainte de tipar: câte bilete pe foaie.
+010| La modelele gata făcute din {n:app_nome} sunt trei mărimi.
+011| Cu 5 pe foaie, cele 800 de bilete consumă 160 de coli.
+012| Cu 8, sunt 100 de coli. Cu 10, sunt 80.
+013| Mai mic economisește hârtie, dar și scrisul se micșorează.
+014| Fanfara are premii cu nume lungi, așa că ia calea de mijloc: 8.
+015| Folosim modelul și cerem numerele de la 1 la 800.
+016| Apare imediat un avertisment, pe care merită să-l înțelegi.
+017| Generatorul împarte treaba în fișiere de câte 300 de numere.
+018| Dar 300 nu iese exact cu foi de 8 bilete.
+019| Scriem 200 în acest câmp, și avertismentul dispare.
+020| Ies 4 fișiere de 25 de coli pline. Vezi imediat la ce ajută.
+021| Și observă: 25 de coli a 8 înseamnă 200 de bilete, deci cinci carnete de 40.
+022| Fiecare fișier dă fix cinci carnete, fără bilete răzlețe la final.
+023| Acum foaia. Aici alegi hârtia, marginea și câte bilete vrei.
+024| Marginea e banda albă din jur, unde multe imprimante nu ajung.
+025| E la 5 milimetri. Dar dacă punem încă unul?
+026| Uite cu 6: nu mai intră 8, ci 5.
+027| Cele 100 de coli devin 160, din cauza unui milimetru.
+028| Schimbă marginea doar dacă imprimanta taie din marginea modelului.
+029| Revenim la 5, și pe foaie intră iar 8.
+030| Apoi activăm opțiunea asta: {t:web_marcas}.
+031| Sunt liniuțele de pe margini, care arată pe unde treci cu lama.
+032| Au nevoie de o margine de cel puțin 3 milimetri.
+033| Apar doar când șablonul e un bilet repetat, ca al nostru.
+034| Dacă PDF-ul tău are deja foaia montată, taie pe liniile modelului.
+035| Înainte de generare, e o alegere care ține de cum tai.
+036| Se numește {t:web_ordem} și are două opțiuni.
+037| {t:web_ordem_folha} e cea obișnuită: numerele curg în fiecare foaie.
+038| Cu {t:web_ordem_pilha}, curg de la o foaie la alta, pe același loc.
+039| Așa poți tăia dintr-o dată toate foile unui fișier.
+040| Fiecare teanc iese în ordine: primul de la 1 la 25, al doilea de la 26 la 50.
+041| Apoi pui teancurile unul peste altul, și gata.
+042| E grozavă cu o ghilotină bună. Fără ea, rămâi la cea obișnuită.
+043| Fanfara n-are ghilotină pentru teancuri groase, deci taie foaie cu foaie.
+044| Dăm nume fișierelor și apăsăm {t:gerar}.
+045| Fiind patru fișiere, vin împreună într-un dosar comprimat.
+046| Fiecare nume spune ce numere are: 1–200, 201–400.
+047| Nu tipări totul. Cere doar prima pagină din primul fișier.
+048| Și caută opțiunea de mărime, care are alt nume în fiecare program.
+049| Alege „Dimensiune reală”, 100 la sută. Niciodată „Potrivire la pagină”.
+050| Verifică și că hârtia aleasă în imprimantă e aceeași, A4.
+051| Ia o riglă. Biletul nostru trebuie să aibă cam 98 pe 70 de milimetri.
+052| Dacă are mult mai puțin, imprimanta a micșorat foaia.
+053| Uită-te și la cele patru margini: lipsește ceva din model?
+054| Și citește textul cel mai mic de la distanța la care ții un bilet.
+055| La alb-negru, verifică dacă se mai citesc culorile deschise.
+056| La final, scrie cu pixul pe care îl veți folosi și treci cu degetul.
+057| Pe hârtie lucioasă, cerneala se întinde. Pe cea mată se usucă repede.
+058| Ce hârtie? Cea obișnuită merge, dacă biletele se vând într-o după-amiază.
+059| Dacă stau o lună în portofele, una de 160 de grame ține mai bine.
+060| Înainte să cumperi un top, vezi în manual ce acceptă imprimanta.
+061| Apoi tipărește câte un fișier și ține teancurile separate.
+062| Pune pe fiecare teanc un bilețel cu numerele din el.
+063| Dacă se blochează imprimanta, știi exact unde s-a oprit.
+064| Lasă cerneala să se usuce câteva minute înainte să stivuiești sau să tai.
+065| Dacă se termină cerneala, ultimele ies palide: verifică-le înainte.
+066| Am ajuns la tăiat. Uite ordinea numerelor pe o foaie.
+067| Se citesc ca un text: de la stânga la dreapta și de sus în jos.
+068| Prima foaie are de la 1 la 8. A doua, de la 9 la 16.
+069| Cel mai simplu e să tai câte o foaie.
+070| Tai, aduni cele opt în ordine și iei foaia următoare.
+071| La 100 de coli merge încet, dar e aproape imposibil să greșești.
+072| Cu o ghilotină poți tăia cinci foi deodată.
+073| De ce cinci? Pentru că 5 foi de 8 fac 40 de bilete: un carnet întreg.
+074| Ține bine foile: dacă fuge una, cinci bilete ies strâmbe.
+075| Începe cu tăietura din mijloc, de sus până jos, apoi celelalte.
+076| După tăiat rămân opt teancuri mici, cu câte cinci bilete.
+077| Deasupra sunt numerele de la 1 la 8. Așază teancurile în ordinea asta.
+078| Ia acum biletul de sus din fiecare, de la primul la al optulea.
+079| Ai de la 1 la 8. Repetă, și ies de la 9 la 16.
+080| După cinci ture, carnetul e gata și în ordine.
+081| Am tăiat tot fără opțiunea asta, de aceea după 1 venea 9.
+082| Bate carnetul de masă, ca să aliniezi biletele pe partea taloanului.
+083| Taloanul e banda din stânga, care repetă numărul biletului.
+084| Capsează acolo, aproape de margine, cu două capse.
+085| Așa, vânzătorul rupe biletul, iar taloanul rămâne în carnet.
+086| Fără perforație, îndoaie întâi pe linia punctată, cu rigla.
+087| Hârtia se rupe mult mai bine pe o îndoitură bine marcată.
+088| Pune o copertă pe fiecare carnet, cu primul și ultimul număr.
+089| Verifică-le pe amândouă înainte să-l dai. Zece secunde pe carnet.
+090| Mereu se întâmplă ceva. Să zicem că s-a rupt biletul 250.
+091| Nu trebuie generat nimic din nou. Fișierul e deja pe calculator.
+092| 250 e în al doilea fișier, care începe de la 201.
+093| Găsește pagina lui: aici e pagina 7, de la 249 la 256.
+094| Tipărește doar pagina aceea, taie 250 și distruge celelalte șapte.
+095| E important: cele șapte există deja și nu pot fi două la fel.
+096| Distruge și biletul rupt, din același motiv.
+097| Dacă era deja vândut, schimbă-l pe loc și notează.
+098| Fără ghilotină, sau la mii de bucăți, cere un preț la tipografie.
+099| Pentru asta e butonul: {t:web_ficha_descarregar}.
+100| E o pagină cu rezumatul comenzii: cantitate, pagini, hârtie și culoare.
+101| Spune și că numerotarea e deja în PDF, ca să nu fie făcută de două ori.
+102| Două lucruri completezi de mână: perforația și biletele pe carnet.
+103| Trimite fișa cu PDF-urile și cere o probă înainte de tiraj.
+104| Cere dimensiune reală, 100 la sută, și măsoară proba cu rigla.
+105| Întreabă și cât durează, și lasă câteva zile de rezervă.
+106| Anunță că PDF-ul n-are bleed, ca să vadă dacă modelul are nevoie.
+107| Stabilește cine pune biletele în ordine, tipografia sau fanfara.
+108| Tipografia taie multe coli deodată, și ai văzut ce iese.
+109| Pe scurt: alege mărimea gândindu-te cine va citi biletul.
+110| Reglează maximul pe fișier și activează marcajele de tăiere.
+111| Tipărește o foaie la 100 la sută și măsoar-o.
+112| Taie foaie cu foaie, sau un carnet întreg, și adună în ordine.
+113| Scrie numerele pe copertă și păstrează fișierele până la tragere.
+114| În descriere e ghidul pentru tipografii, de trimis cui tipărește.
+115| Cu carnetele în mână, rămâne să le vinzi fără să pierzi socoteala.
+116| Despre asta e videoclipul cu vânzări și conturi. Spor la tăiat!

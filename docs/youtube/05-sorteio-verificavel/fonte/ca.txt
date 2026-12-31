@@ -1,0 +1,119 @@
+001| Algú treu un paper del bol, llegeix el número, i guanya el cosí del president.
+002| Ha estat sort. Però qui de la sala s'ho creu?
+003| Amb un bol de paperets, només hi ha la paraula de qui organitza.
+004| En aquest vídeo fem un sorteig que qualsevol pot repetir a casa.
+005| Primer veiem per què funciona. Després sortegem un premi, i després tres.
+006| Fem servir la pàgina {t:web_sorteio} del {n:app_nome}, sense compte.
+007| Deixeu els ordinadors un moment i penseu en una recepta.
+008| Amb els mateixos ingredients i passos, sempre surt el mateix pastís.
+009| Aquí n'hi ha tres: quins números entren, quants se sortegen i un codi.
+010| Els passos són públics. Són escrits al web, per a qui els vulgui llegir.
+011| Qui tingui els tres ingredients arriba al mateix guanyador.
+012| Però hi ha una trampa, i convé entendre-la bé.
+013| Si la recepta és pública, qui tria el codi pot triar el resultat.
+014| N'hi hauria prou provant codis fins que sortís el número del cosí.
+015| I ningú ho notaria, perquè el compte seria correcte.
+016| Així que el codi ha de complir dues condicions.
+017| Ningú no el pot triar, ni tan sols qui organitza la rifa.
+018| I ningú no el pot saber abans que acabi la venda de butlletes.
+019| Hi ha un servei públic que fa justament això, i es diu drand.
+020| Diverses organitzacions publiquen juntes un valor a l'atzar, a intervals fixos.
+021| Cada valor té un número de ronda i queda publicat per a qui el vulgui veure.
+022| Cap club, escola ni web tria el que en surt.
+023| Un detall: en clicar, el vostre navegador es connecta a aquest servei.
+024| El web us n'avisa aquí, abans de fer-ho.
+025| L'exemple és inventat: un club ciclista amb 800 butlletes per vendre.
+026| Els premis són una bicicleta, un casc i un termo.
+027| Abans de la primera butlleta, el club escriu quatre coses i les ensenya.
+028| Qui llegeixi aquest full ha de poder refer el sorteig sense trucar-vos.
+029| Quan és el sorteig: diumenge, a les cinc de la tarda, a la seu.
+030| D'on ve el codi: de drand, demanat un sol cop, a aquella hora.
+031| Quins números entren: només les butlletes venudes.
+032| I què passa amb un premi que ningú ve a recollir.
+033| «Un sol cop» és el més important d'aquesta llista.
+034| El botó porta sempre el codi més recent. Clicar de nou en porta un altre.
+035| Qui clica fins que li agrada el resultat està triant. Tornem al principi.
+036| Ensenyeu el mètode a qui us dona la llicència, abans de vendre.
+037| Pregunteu a l'ajuntament. Hi pot haver normes per al sorteig.
+038| És diumenge. Abans de tocar l'ordinador, la venda s'acaba.
+039| Es compten els talons i es veu quins números queden fora.
+040| El club ha venut de l'1 al 611, menys el 13, que es va estripar.
+041| A la pàgina escrivim el primer i l'últim número de la rifa: 1 i 800.
+042| A {t:web_saltar} hi van els que no entren: 13, coma, 612 guionet 800.
+043| Un interval s'escriu amb un guionet. No cal posar-los un a un.
+044| Si heu venut salpicat, preneu-vos tot el temps amb aquesta llista.
+045| Que dues persones la comprovin amb els talons: una llegeix, l'altra marca.
+046| Llegiu la llista en veu alta i pregunteu si cal corregir res.
+047| Ara o mai: canviar la llista després canvia el resultat.
+048| Hi ha una altra manera, útil quan hi ha molts forats:
+049| {t:web_sorteio_lista}.
+050| Obriu la llista de butlletes, trieu la columna i les files que entren.
+051| Per exemple, només les que tenen la columna del pagament plena.
+052| La llista es llegeix al vostre aparell: noms i contactes no s'envien.
+053| La pàgina diu quants números entren i mostra una mena de segell.
+054| Anuncieu també el segell: si algú toca la llista, canvia.
+055| Comencem pel cas més senzill: un sol premi.
+056| A {t:web_sorteio_quantos} deixem 1. Són les cinc de la tarda.
+057| Cliquem un cop {t:web_sorteio_drand}.
+058| El camp ara té la paraula drand, la ronda i un valor llarg.
+059| Si és en directe, ensenyeu el codi a tothom i feu-ne una foto.
+060| Només llavors cliquem {t:web_sorteio_sortear}.
+061| Heus aquí el guanyador. Aquest número ja no depèn de ningú de la sala.
+062| Amb les mateixes dades, torna a sortir el mateix. Comprovem-ho.
+063| I si hi ha més d'un premi? Hi ha dos camins.
+064| El més ràpid és demanar tres números de cop, amb un sol codi.
+065| Surten en ordre: el primer per al primer premi, i així successivament.
+066| L'altre dona més espectacle: un codi per a cada premi.
+067| Activem l'opció {t:web_sorteio_premios}.
+068| I fem servir {t:web_sorteio_premio_mais} fins a tenir-ne tres.
+069| Demanem el primer codi, esperem un minut i demanem el segon.
+070| Dona temps que drand publiqui un valor nou, i que la sala aplaudeixi.
+071| No oblideu anunciar també aquestes hores amb antelació.
+072| Amb els tres codis posats, sortegem.
+073| Un número que ja ha guanyat no torna a sortir per a un altre premi.
+074| Si hi ha projector, escriviu el títol de la rifa i cliqueu aquest botó:
+075| {t:web_palco_abrir}.
+076| La pantalla fa un compte enrere i mostra el guanyador, premi a premi.
+077| El botó {t:web_sorteio_ler_voz} ajuda en una sala sorollosa.
+078| I {t:web_palco_seguinte} passa al premi següent.
+079| Ja tenim guanyadors. Falta convèncer qui no hi era.
+080| Ara ve allò que cap bol de paperets pot fer.
+081| Cliquem {t:web_copiar_ligacao} i l'enviem a un altre mòbil.
+082| L'enllaç porta els números, els omesos i els codis.
+083| Aquest mòbil ha refet els comptes sol i ha trobat els mateixos guanyadors.
+084| Canvieu una sola lletra del codi: el resultat canvia del tot.
+085| Qui no es fiï de l'enllaç pot escriure-ho tot a mà i clicar.
+086| I qui no es fiï del web pot seguir el mètode de la guia en un altre programa.
+087| La guia té aquesta explicació a punt d'imprimir, per a qui la demani.
+088| Falta lliurar la bici. Per això hi ha la {t:web_cartao_titulo}.
+089| Escrivim el premi, triem el número i un disseny.
+090| Trieu el mateix disseny que les butlletes, perquè tot lligui.
+091| Surt una pàgina per projectar, o per imprimir i fer la foto.
+092| Abans d'aplaudir, demaneu la butlleta i compareu-la amb el taló.
+093| Després, {t:web_sorteio_partilhar} envia números i enllaç al grup.
+094| Hi ha preguntes que sempre surten. Val la pena tenir la resposta.
+095| La primera: i si falla internet a les cinc de la tarda?
+096| Si drand no respon, la pàgina avisa i deixa tornar-ho a provar.
+097| Acordeu abans què fareu llavors: per exemple, esperar mitja hora.
+098| El que no podeu és inventar un codi amb presses, davant de tothom.
+099| La segona: i si hi ha sèries, A i B, amb els mateixos números?
+100| Aquesta pàgina sorteja números, no lletres. El 42 pot ser de dues persones.
+101| El més senzill és un premi per sèrie, i sortejar-les una a una.
+102| Si encara no heu imprès, useu una numeració seguida, sense sèries.
+103| La tercera: i si qui ha guanyat no és a la sala?
+104| Per a això serveix la llista de vendes, amb nom i contacte.
+105| Si no apareix ningú, seguiu la regla que vau escriure al cartell.
+106| No torneu a sortejar només perquè convé acabar la nit.
+107| Per acabar, convé saber què no és aquesta pàgina.
+108| No substitueix una llicència ni dona valor legal al sorteig.
+109| En alguns llocs poden exigir un altre mètode, o un jurat present.
+110| Tampoc sap quines butlletes heu venut. La llista és vostra i ha de ser bona.
+111| El que fa és treure la tria de les mans de qui organitza.
+112| En resum: anuncieu l'hora, tanqueu la llista, demaneu el codi un sol cop.
+113| I compartiu l'enllaç, perquè qualsevol pugui refer els comptes.
+114| Abans del dia, assageu. Escriviu qualsevol paraula com a codi i sortegeu.
+115| Feu-ho amb qui ajudarà, a l'ordinador i a la sala del sorteig.
+116| Mireu que arribi internet i que l'última fila llegeixi els números.
+117| Després esborreu-ho tot, perquè ningú confongui l'assaig amb el sorteig.
+118| La guia completa és a la descripció. Feu avui un sorteig de prova.
+119| Així, el dia de veritat, només haureu de pensar en els aplaudiments.

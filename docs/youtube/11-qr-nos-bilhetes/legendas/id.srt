@@ -1,0 +1,560 @@
+1
+00:00:00,000 --> 00:00:06,521
+Tiket ini punya kotak kecil
+di sudut. Saya arahkan kamera.
+
+2
+00:00:07,021 --> 00:00:12,561
+Ponsel membuka halaman berisi
+“Kode valid” dan nomor tiket.
+
+3
+00:00:12,641 --> 00:00:17,957
+Di video ini kita pasang kode
+begini di tiap tiket undian.
+
+4
+00:00:18,037 --> 00:00:22,903
+Dan lihat apa yang dikonfirmasi
+halaman itu, untuk dijelaskan.
+
+5
+00:00:22,983 --> 00:00:27,025
+Pakai Pembuat Undian,
+lewat browser, tanpa akun.
+
+6
+00:00:27,105 --> 00:00:34,300
+Contoh rekaan: paduan suara
+menjual 400 tiket untuk perjalanan.
+
+7
+00:00:34,800 --> 00:00:39,881
+Mulai dari akhir:
+halaman di ponsel pembeli.
+
+8
+00:00:39,961 --> 00:00:42,648
+Baris pertama bertuliskan “Kode valid”.
+
+9
+00:00:42,728 --> 00:00:47,809
+Artinya kode itu diterbitkan
+situs ini, untuk tiket ini.
+
+10
+00:00:47,889 --> 00:00:53,868
+Baris kedua nomor. Cocokkan
+dengan yang tercetak: harus sama.
+
+11
+00:00:53,948 --> 00:00:58,281
+Sama dengan nomor di
+sobekan, di sisi penjual.
+
+12
+00:00:58,361 --> 00:01:03,068
+Kalau ada seri, hurufnya
+juga muncul, sebelum nomor.
+
+13
+00:01:03,148 --> 00:01:09,579
+Lalu nama undian dan “Kode
+pengenal undian”. Nanti dibahas.
+
+14
+00:01:09,659 --> 00:01:15,273
+Bagaimana kalau ada yang mengubah
+huruf atau angka di kode?
+
+15
+00:01:15,773 --> 00:01:20,630
+Halaman menjawab lain:
+“Kode tidak valid atau telah diubah”.
+
+16
+00:01:20,710 --> 00:01:26,688
+Tiap kode punya tanda tangan
+situs. Diutak-atik, rusak.
+
+17
+00:01:26,768 --> 00:01:32,625
+Jadi nomor asal tulis tak
+lolos sebagai kode situs.
+
+18
+00:01:32,705 --> 00:01:37,636
+Halaman memakai bahasa ponsel,
+jika salah satu dari 23 bahasa.
+
+19
+00:01:37,716 --> 00:01:42,648
+Ringan: cepat terbuka,
+bahkan di bazar bersinyal lemah.
+
+20
+00:01:42,728 --> 00:01:48,183
+Coba dengan ponsel Anda
+setelah tiket pertama tercetak.
+
+21
+00:01:48,263 --> 00:01:54,400
+Pembeli tak perlu memasang
+atau mengetik. Cukup kamera.
+
+22
+00:01:54,900 --> 00:02:00,057
+Di bawah hasil ada peringatan,
+baca pelan-pelan.
+
+23
+00:02:00,137 --> 00:02:04,659
+Kode tak membuktikan tiket
+sudah dibayar, atau menang.
+
+24
+00:02:04,739 --> 00:02:09,420
+Itu urusan panitia,
+tercatat di daftar penjualan.
+
+25
+00:02:09,500 --> 00:02:12,990
+Ia juga tak membedakan asli dan salinan.
+
+26
+00:02:13,070 --> 00:02:18,941
+Tiket fotokopi atau buatan
+ulang orang lain berkode sama.
+
+27
+00:02:19,021 --> 00:02:23,464
+Jadi kalau ragu, panitia yang memutuskan.
+
+28
+00:02:23,544 --> 00:02:29,177
+Saat undian, cocokkan nomor
+dengan sobekan dan nama di daftar.
+
+29
+00:02:29,257 --> 00:02:35,200
+Simpan sobekan dan daftar
+sampai hadiah diserahkan.
+
+30
+00:02:35,700 --> 00:02:39,900
+Anda sudah tahu apa yang
+tampil di ponsel pembeli.
+
+31
+00:02:39,980 --> 00:02:44,492
+Mari buat tiket paduan
+suara. Pertama, desain.
+
+32
+00:02:44,572 --> 00:02:50,251
+Kode QR jalan bila templat
+satu tiket diulang di lembar.
+
+33
+00:02:50,331 --> 00:02:56,399
+Itu desain situs, atau
+satu tiket buatan Canva.
+
+34
+00:02:56,479 --> 00:03:01,536
+Kalau PDF sudah berisi selembar
+penuh, opsi tak muncul.
+
+35
+00:03:01,616 --> 00:03:06,750
+Ekspor satu tiket saja,
+biarkan generator mengisi lembar.
+
+36
+00:03:06,830 --> 00:03:12,587
+Soal ukuran, pikirkan kodenya:
+perlu ruang lega.
+
+37
+00:03:12,667 --> 00:03:18,502
+5 tiket per lembar lega. 10 jadi sempit.
+
+38
+00:03:18,582 --> 00:03:23,638
+Ketik judul, Undian Paduan
+Suara, hadiah, dan tanggal.
+
+39
+00:03:23,718 --> 00:03:28,020
+Lalu klik “Gunakan templat ini”.
+
+40
+00:03:29,520 --> 00:03:34,600
+Di langkah nomor, isi 1 sampai 400.
+
+41
+00:03:35,100 --> 00:03:38,592
+Sedikit di bawah ada kotak yang kita cari.
+
+42
+00:03:38,672 --> 00:03:43,962
+Namanya “Kode QR verifikasi
+pada setiap tiket”.
+
+43
+00:03:44,462 --> 00:03:49,193
+Tak perlu membuat kode di
+situs lain. Sudah diurus.
+
+44
+00:03:49,273 --> 00:03:54,514
+Centang, dan di pratinjau
+tiap tiket muncul kode.
+
+45
+00:03:54,594 --> 00:03:59,543
+Terlihat sama, tapi beda:
+tiap kode memuat nomornya.
+
+46
+00:03:59,623 --> 00:04:04,281
+Di “Posisi QR”, “Otomatis”
+mencari ruang kosong.
+
+47
+00:04:04,361 --> 00:04:08,144
+Atau pilih salah satu
+dari empat sudut tiket.
+
+48
+00:04:08,224 --> 00:04:13,465
+Lihat kalau kode raksasa
+ditaruh di sudut bernomor.
+
+49
+00:04:13,545 --> 00:04:19,630
+Situs memperingatkan menutupi
+nomor. Kembali ke otomatis.
+
+50
+00:04:19,710 --> 00:04:22,983
+Di “Ukuran QR”, atur seberapa besar.
+
+51
+00:04:23,063 --> 00:04:28,304
+Kalau pasang logo juga,
+cek keduanya muat tanpa bersentuhan.
+
+52
+00:04:28,384 --> 00:04:33,261
+Terlalu kecil, kamera
+lama sulit membacanya.
+
+53
+00:04:33,341 --> 00:04:38,363
+Terlalu besar, ruang hadiah
+dan tanggal terambil.
+
+54
+00:04:38,443 --> 00:04:44,900
+Kalau ragu, perbesar sedikit.
+Nanti diuji di kertas.
+
+55
+00:04:45,400 --> 00:04:49,373
+Satu kolom perlu dijelaskan:
+“Kode pengenal undian”.
+
+56
+00:04:49,453 --> 00:04:54,221
+Delapan huruf dan angka buatan
+situs untuk undian Anda.
+
+57
+00:04:54,301 --> 00:04:59,546
+Gunanya? Bayangkan dua
+undian Natal di satu daerah.
+
+58
+00:04:59,626 --> 00:05:04,951
+Satu milik paduan suara,
+satu pramuka, sama-sama punya 25.
+
+59
+00:05:05,031 --> 00:05:10,196
+Namanya sama, nomornya mirip.
+Kode pengenalnya beda.
+
+60
+00:05:10,276 --> 00:05:14,727
+Tapi ini berguna hanya
+jika orang tahu kode Anda.
+
+61
+00:05:14,807 --> 00:05:19,813
+Tulis di poster dan halaman
+paduan suara, terlihat pembeli.
+
+62
+00:05:19,893 --> 00:05:26,218
+Pemindai membandingkan keduanya:
+undiannya sama atau tidak.
+
+63
+00:05:26,298 --> 00:05:31,225
+Simpan baik-baik,
+mungkin masih diperlukan.
+
+64
+00:05:31,305 --> 00:05:35,993
+Kalau bundel basah, buat
+ulang nomor itu saja di situs.
+
+65
+00:05:36,073 --> 00:05:42,351
+Agar kodenya sama, pakai nama
+dan kode pengenal yang sama.
+
+66
+00:05:42,431 --> 00:05:48,700
+Tombol “Buat yang lain” membuat
+baru. Hanya untuk undian lain.
+
+67
+00:05:49,200 --> 00:05:53,279
+Tinggal langkah terakhir,
+yang tampak paling sepele.
+
+68
+00:05:53,359 --> 00:05:58,042
+Sampai di nama berkas, berhenti sebentar.
+
+69
+00:05:58,122 --> 00:06:02,805
+Nama ini muncul di halaman
+kode sebagai nama undian.
+
+70
+00:06:02,885 --> 00:06:08,325
+Pakai nama yang dikenali
+pembeli, bukan “tes 2”.
+
+71
+00:06:08,405 --> 00:06:13,240
+Aksen hilang di kode,
+nama dipotong di 20 karakter.
+
+72
+00:06:13,320 --> 00:06:18,608
+Dengan QR, batasnya 10.000
+nomor per permintaan.
+
+73
+00:06:18,688 --> 00:06:24,127
+Lebih dari itu, buat dua:
+1–10.000, lalu sisanya.
+
+74
+00:06:24,207 --> 00:06:27,681
+Keduanya dengan nama dan
+kode pengenal yang sama.
+
+75
+00:06:27,761 --> 00:06:34,251
+400 kita jauh di bawahnya.
+Klik “Buat PDF”.
+
+76
+00:06:36,751 --> 00:06:40,300
+Unduh berkas dan buka yang pertama.
+
+77
+00:06:40,380 --> 00:06:44,686
+Sebelum keluar, klik
+“Simpan untuk lain kali”.
+
+78
+00:06:44,766 --> 00:06:49,676
+Semua opsi tersimpan,
+termasuk QR dan kode pengenal.
+
+79
+00:06:49,756 --> 00:06:56,700
+Hanya di browser ini, jadi
+catat kode pengenalnya juga.
+
+80
+00:06:57,200 --> 00:07:02,267
+Terbaca di layar belum
+tentu di kertas. Selalu uji.
+
+81
+00:07:02,347 --> 00:07:07,567
+Cetak lembar pertama ukuran
+sebenarnya di printer Anda.
+
+82
+00:07:07,647 --> 00:07:12,560
+Pindai dengan dua ponsel,
+salah satunya model lama.
+
+83
+00:07:12,640 --> 00:07:18,672
+Coba juga malam hari,
+dengan lampu seperti acara.
+
+84
+00:07:19,172 --> 00:07:24,161
+Cek nomor di halaman sama
+dengan yang tercetak.
+
+85
+00:07:24,241 --> 00:07:28,309
+Kalau gagal, cek tiga hal, urut begini.
+
+86
+00:07:28,389 --> 00:07:33,533
+Ukuran: perbesar di generator,
+cetak ulang lembar uji.
+
+87
+00:07:33,613 --> 00:07:37,834
+Tinta: kode luntur atau pucat tak terbaca.
+
+88
+00:07:37,914 --> 00:07:43,789
+Potongan: gunting tak boleh memakan kotak.
+
+89
+00:07:43,869 --> 00:07:49,704
+Simpan tiket uji ini
+untuk dibandingkan nanti.
+
+90
+00:07:49,784 --> 00:07:56,120
+Ke percetakan? Bawa lembar ini,
+minta contoh yang sama.
+
+91
+00:07:56,200 --> 00:08:00,710
+Kode berguna hanya kalau orang tahu ada.
+
+92
+00:08:00,790 --> 00:08:04,825
+Banyak orang mengira kotak itu iklan.
+
+93
+00:08:04,905 --> 00:08:10,206
+Tulis di poster: arahkan
+kamera ke kode di tiket Anda.
+
+94
+00:08:10,286 --> 00:08:15,983
+Bisa juga peragakan dengan
+tiket. Sepuluh detik.
+
+95
+00:08:16,063 --> 00:08:21,364
+Ajari penjual menjawab singkat gunanya.
+
+96
+00:08:21,444 --> 00:08:27,062
+Misalnya: kode ini terbit dari
+situs tempat kami membuat undian.
+
+97
+00:08:27,142 --> 00:08:31,968
+Juga tampil nomor dan nama
+undian, untuk dicocokkan.
+
+98
+00:08:32,048 --> 00:08:37,716
+Katakan juga ini bukan
+bukti bayar: itu di daftar.
+
+99
+00:08:37,796 --> 00:08:43,335
+Pekerjaan lain tetap
+di sobekan dan daftar.
+
+100
+00:08:43,415 --> 00:08:49,820
+Di sana tercatat siapa membeli
+nomor apa dan sudah bayar.
+
+101
+00:08:49,900 --> 00:08:55,649
+Kode yang sama juga berguna
+di “Kartu pemenang”.
+
+102
+00:08:55,729 --> 00:09:00,986
+Setelah undian, situs membuat
+halaman hadiah dan nomor.
+
+103
+00:09:01,066 --> 00:09:05,995
+Kalau nama undian diisi,
+kartunya juga memuat QR.
+
+104
+00:09:06,075 --> 00:09:10,428
+Pakai nama dan kode pengenal
+yang sama dengan tiket.
+
+105
+00:09:10,508 --> 00:09:16,340
+Hadirin mengarahkan kamera ke
+layar dan membaca nomornya.
+
+106
+00:09:16,420 --> 00:09:22,600
+Momen pas untuk foto,
+hadiah di sampingnya.
+
+107
+00:09:23,100 --> 00:09:27,824
+Kita cek ulang sebelum
+semua lembar dicetak.
+
+108
+00:09:27,904 --> 00:09:32,781
+QR aktif, tak menutupi nomor,
+hadiah, atau tanggal.
+
+109
+00:09:32,861 --> 00:09:36,060
+Nama undian adalah yang dikenal pembeli.
+
+110
+00:09:36,140 --> 00:09:39,873
+Kode pengenal disimpan
+dan ditulis di poster.
+
+111
+00:09:39,953 --> 00:09:44,144
+Nomornya dari awal sampai
+akhir, tak ada yang kurang.
+
+112
+00:09:44,224 --> 00:09:47,652
+Lembar uji sudah dipindai dua ponsel.
+
+113
+00:09:47,732 --> 00:09:53,837
+Izin sudah beres.
+Tanyakan ke pemerintah setempat.
+
+114
+00:09:53,917 --> 00:09:59,099
+Di deskripsi ada tautan
+generator dan panduan nomor.
+
+115
+00:09:59,179 --> 00:10:04,895
+Ada video undian juga,
+bisa dicek siapa saja.
+
+116
+00:10:04,975 --> 00:10:08,000
+Sampai jumpa, selamat berjualan.

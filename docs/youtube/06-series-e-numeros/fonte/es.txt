@@ -1,0 +1,117 @@
+001| Cuatro tacos de boletos, uno para cada equipo del club.
+002| Cada taco tiene su letra y su color: A, B, C y D.
+003| Cuando el dinero llega a la mesa, nadie pregunta de quién es.
+004| Si aparece un talón tirado en el suelo, también se sabe a quién devolverlo.
+005| Esto se llama vender por series, y en este vídeo va a aprender a hacerlo.
+006| También sabrá quitar números de la lista y añadir boletos más tarde.
+007| Y al final resolvemos la parte que casi todos olvidan: el sorteo.
+008| Con series, hay cuatro boletos con el número 27. ¿Cuál gana?
+009| Nuestro ejemplo es inventado: un club de baloncesto con cuatro equipos.
+010| Cada uno venderá sus boletos, para pagar los desplazamientos del año.
+011| La licencia ya está en orden. Si la suya no, pregunte en el ayuntamiento.
+012| Antes de tocar el generador, hay una elección que hacer.
+013| La primera opción es una numeración seguida, del 1 al 400.
+014| El equipo A lleva del 1 al 100, el B del 101 al 200, y así.
+015| No hay números repetidos, y el sorteo se hace de una sola vez.
+016| La pega es que el boleto 154 no dice a nadie que es del equipo B.
+017| La segunda son las series: cada equipo tiene del 1 al 100, con su letra.
+018| Se ve enseguida de quién es el boleto, y cada equipo cuenta los suyos.
+019| La pega es que los números se repiten, y el sorteo pide más cuidado.
+020| Si hay un solo sorteo y pocos vendedores, use la numeración seguida.
+021| Si cada grupo rinde cuentas aparte, o tiene su premio, use series.
+022| Nuestro club quiere comparar los equipos, así que vamos con las series.
+023| El diseño del boleto ya está elegido. Eso se vio en otro vídeo.
+024| Vamos directos al paso 3, el de los números.
+025| Escribimos del 1 al 100. Es lo que tendrá cada equipo, no el total.
+026| Ahora el campo {t:web_prefixos}. Empezamos con uno: la letra A y un guion.
+027| Mire la hoja: el primer boleto pasó a ser el A-0001.
+028| Y la letra salió también en el talón, junto al mismo número.
+029| El guion no es obligatorio, pero separa bien la letra de las cifras.
+030| Añadimos las otras, separadas por comas: B, C y D.
+031| Mire el resumen: 400 números, en 4 PDF y 80 hojas de papel.
+032| Aquí muchos se equivocan: cuatro series de 100 son 400 boletos.
+033| Si hubiéramos escrito 400 en el campo, saldrían 1600.
+034| Un prefijo tiene reglas. Si escribo 5 A, el sitio lo rechaza.
+035| No puede llevar cifras, porque se confundirían con el número del boleto.
+036| Si sus clases son 5.º A y 5.º B, use solo las letras o un nombre corto.
+037| Puede llevar letras, espacio, punto, guion o barra, hasta seis caracteres.
+038| Y puede haber hasta doce series, todas diferentes entre sí.
+039| Una A mayúscula y una a minúscula cuentan como la misma.
+040| Ahora activamos {t:web_cor_serie}.
+041| Los números de la serie A salen en rojo. Los de la B saldrán en azul.
+042| El sitio elige los colores para que se distingan bien en papel.
+043| La vista previa muestra la primera serie. Las otras, en los archivos.
+044| Si había elegido {t:web_cor_numeros}, con series deja de contar.
+045| ¿Va a imprimir en blanco y negro? Entonces no se fíe de los colores.
+046| Rojo y azul pueden dar el mismo gris. La letra se ve siempre.
+047| Otra idea es usar papel de un color distinto para cada equipo.
+048| Queda bonito en la mesa y no gasta más tinta.
+049| Hay números que no queremos imprimir, y para eso está {t:web_saltar}.
+050| Puede ser el 13, porque hay quien no lo quiere ni regalado.
+051| O pueden ser los últimos cinco, para guardarlos a los patrocinadores.
+052| Escribimos 13, coma, 96 guion 100. Un número suelto y un intervalo.
+053| Puede escribir hasta cincuenta, siempre separados por comas.
+054| El resumen bajó a 376 números. Son seis menos en cada equipo.
+055| En la hoja, tras el 12 viene el 14. No queda ningún hueco vacío.
+056| Los números saltados valen para todas las series, no solo para una.
+057| Y también desaparecen de la lista de boletos y de la hoja de control.
+058| Apunte cuáles quitó. Lo va a necesitar el día del sorteo.
+059| Cuando los patrocinadores quieran los suyos, los imprime aparte.
+060| Quedan dos opciones que cambian cómo sale el número en el boleto.
+061| La primera se llama {t:web_passo}.
+062| Si escribe 2, los números van de dos en dos: 0001, 0003, 0005.
+063| Ojo: del 1 al 100 ahora salen solo 50 boletos por equipo, hasta el 99.
+064| La segunda es el {t:web_sufixo}, un texto que va después de las cifras.
+065| Con un guion y una N, de Navidad, el primero queda A-0001-N.
+066| Sirve para no confundir estos boletos con los de la rifa de Pascua.
+067| Sigue las reglas del prefijo, sin cifras, y es igual en todas las series.
+068| Un sufijo largo ocupa más, así que revíselo en la vista previa.
+069| Nuestro club no necesita ninguna, así que volvemos a como estaba.
+070| Damos nombre a los archivos y pulsamos {t:gerar}.
+071| Salen cuatro PDF, uno por equipo, con la letra en el nombre.
+072| Si una serie pasa de 300 números, se divide en más de un archivo.
+073| Este aviso dice que la última hoja de cada equipo no queda llena.
+074| No es un error: 94 boletos no llenan hojas de cinco. Sobra un hueco.
+075| Descargamos todo en un ZIP y enviamos a cada equipo solo su archivo.
+076| O imprimimos todo en el club y entregamos los tacos ya cortados.
+077| En los dos casos, apunte quién recibió cada taco, y qué día.
+078| La {c:web_folha_controlo} sigue el mismo orden: primero la A, luego la B.
+079| Y {c:web_exportar_csv} trae una columna con la serie, útil para filtrar.
+080| Así, al final, cada equipo entrega dinero, talones y su hoja.
+081| El equipo B lo vendió todo en dos semanas. ¿Y ahora?
+082| Vuelva al generador con el mismo diseño y pida solo lo que falta.
+083| Del 101 al 150, con un solo prefijo, B. Borre lo que había en {t:web_saltar}.
+084| Nunca vuelva a imprimir del 1 al 100: habría boletos repetidos en la calle.
+085| Dos dueños para un mismo número es lo peor que le puede pasar a una rifa.
+086| Si un boleto se estropea, no dé su número a otro. Táchelo en la hoja.
+087| Esta tirada cambia el total: avise ya a quien lleva el sorteo.
+088| Volvemos a la pregunta inicial: hay cuatro boletos con el número 27.
+089| La página {t:web_sorteio} sortea números, y no sabe nada de letras.
+090| Si sale el 27, falta saber si es el A, el B, el C o el D.
+091| Hay dos maneras correctas de resolverlo, y ambas se anuncian antes.
+092| La primera: un premio por equipo, y un sorteo aparte para cada serie.
+093| Cada sorteo lleva su código público, obtenido a una hora distinta.
+094| Con el mismo código y números, saldría igual en las cuatro.
+095| En cada uno, quite solo los boletos que ese equipo no vendió.
+096| La segunda sirve cuando hay un solo premio para todos: una tabla.
+097| A tiene del 1 al 100, B del 101 al 200, C hasta 300, D hasta 400.
+098| Los cincuenta que B pidió después van al final, del 401 al 450.
+099| Se sortea del 1 al 450 y se lee la tabla. Si sale 227, gana C-0027.
+100| Y si sale 401, gana B-0101. Pruebe dos o tres antes del día.
+101| En {t:web_saltar}, escriba los números de la tabla que no se vendieron.
+102| Y los que quitó al principio: el 13 es el 13, 113, 213 y 313.
+103| Coloque la tabla junto a la mesa antes de pedir el código del sorteo.
+104| Así, cualquiera puede rehacer el camino hasta el ganador.
+105| Si imprimió de dos en dos, escriba lo mismo en {t:web_passo}.
+106| Así nunca sale un número que no esté en ningún boleto.
+107| Pongamos orden.
+108| ¿Una sola rifa y un solo premio? La numeración seguida es lo más simple.
+109| Cuesta menos explicarla, y menos aún sortear.
+110| ¿Varios grupos con cuentas separadas? Una letra y un color para cada uno.
+111| Lea el resumen antes de generar: el total se multiplica por las series.
+112| Si quita números, guarde la lista junto a la hoja de control.
+113| Y elija cómo sortear antes de vender el primer boleto.
+114| La guía de numeración está en la descripción, con el enlace al generador.
+115| Si quiere ver el sorteo con calma, hay un vídeo entero en el canal.
+116| Y si aún no tiene el diseño del boleto, también lo hemos visto.
+117| Buenas ventas, y que gane el mejor equipo.

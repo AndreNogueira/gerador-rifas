@@ -1,0 +1,119 @@
+001| Quelqu'un tire un papier du bol, lit le numéro, et le cousin du président gagne.
+002| C'était la chance. Mais qui dans la salle le croit ?
+003| Avec un bol de papiers, il n'y a que la parole de l'organisateur.
+004| Dans cette vidéo, un tirage que chacun peut refaire chez soi.
+005| D'abord pourquoi ça marche. Puis on tire un lot, et ensuite trois.
+006| Avec la page {t:web_sorteio} du {n:app_nome}, au navigateur, sans compte.
+007| Oubliez les ordinateurs un instant et pensez à une recette.
+008| Mêmes ingrédients et mêmes étapes : toujours le même gâteau.
+009| Ici, trois ingrédients : les numéros en jeu, combien on en tire et un code.
+010| Les étapes sont publiques. Elles sont écrites sur le site, pour qui veut.
+011| Avec les trois ingrédients, on arrive au même gagnant.
+012| Mais il y a un piège, qu'il faut bien comprendre.
+013| Si la recette est publique, qui choisit le code peut choisir le résultat.
+014| Il suffirait d'essayer des codes jusqu'au numéro du cousin.
+015| Et personne ne le verrait, car le calcul serait juste.
+016| Le code doit donc remplir deux conditions.
+017| Personne ne peut le choisir, pas même les organisateurs.
+018| Et personne ne peut le connaître avant la fin de la vente des billets.
+019| Un service public fait exactement ça : il s'appelle drand.
+020| Des organisations publient ensemble une valeur au hasard, à intervalles fixes.
+021| Chaque valeur a un numéro de tour et reste publiée pour qui veut la voir.
+022| Aucun club, aucune école ni aucun site ne choisit ce qui sort.
+023| Un détail : en cliquant, votre navigateur se connecte à ce service.
+024| Le site vous prévient ici, avant de le faire.
+025| L'exemple est inventé : un club cycliste avec 800 billets à vendre.
+026| Les lots : un vélo, un casque et une gourde isotherme.
+027| Avant le premier billet, le club écrit quatre choses et les montre à tous.
+028| Qui lit cette feuille doit pouvoir refaire le tirage sans vous appeler.
+029| Quand a lieu le tirage : dimanche, à 17 heures, au local du club.
+030| D'où vient le code : de drand, demandé une seule fois, à cette heure.
+031| Quels numéros participent : seulement les billets vendus.
+032| Et ce que devient un lot que personne ne vient chercher.
+033| « Une seule fois », c'est le plus important de cette liste.
+034| Le bouton donne toujours le dernier code. Recliquer en donne un autre.
+035| Cliquer jusqu'à aimer le résultat, c'est choisir. Retour au départ.
+036| Montrez aussi la méthode à qui vous autorise, avant de vendre.
+037| Demandez à la mairie. Des règles peuvent viser le tirage.
+038| Dimanche. Avant de toucher à l'ordinateur, la vente s'arrête.
+039| On compte les talons et on voit quels numéros restent dehors.
+040| Le club a vendu les billets de 1 à 611, sauf le 13, déchiré.
+041| Sur la page, le premier et le dernier numéro de la tombola : 1 et 800.
+042| Dans {t:web_saltar}, les exclus : 13, virgule, 612 tiret 800.
+043| Un intervalle s'écrit avec un tiret. Pas besoin de les lister un à un.
+044| Si les ventes sont dispersées, prenez tout votre temps sur cette liste.
+045| Faites-la vérifier à deux sur les talons : l'un lit, l'autre coche.
+046| Lisez la liste à voix haute et demandez s'il y a une correction.
+047| C'est maintenant ou jamais : changer la liste change le résultat.
+048| Autre façon, pratique quand il y a beaucoup de trous :
+049| {t:web_sorteio_lista}.
+050| Ouvrez la liste des billets, choisissez la colonne et les lignes retenues.
+051| Par exemple, seulement celles dont le paiement est rempli.
+052| La liste se lit sur votre appareil : noms et contacts ne sont pas envoyés.
+053| La page dit combien de numéros participent et affiche une sorte de sceau.
+054| Annoncez aussi ce sceau : si on touche à la liste, il change.
+055| D'abord le cas le plus simple : un seul lot.
+056| Dans {t:web_sorteio_quantos}, on laisse 1. Il est 17 heures.
+057| On clique une fois sur {t:web_sorteio_drand}.
+058| Le champ contient le mot drand, le numéro de tour et une longue valeur.
+059| En direct, montrez ce code à tous et prenez-le en photo.
+060| Ensuite seulement, on clique sur {t:web_sorteio_sortear}.
+061| Voilà le gagnant. Ce numéro ne dépend plus de personne dans la salle.
+062| Mêmes données, même résultat. Vérifions.
+063| Et s'il y a plusieurs lots ? Deux chemins.
+064| Le plus rapide : tirer trois numéros d'un coup, avec un seul code.
+065| Ils sortent dans l'ordre : le premier pour le premier lot, etc.
+066| L'autre fait plus de spectacle : un code par lot.
+067| On active l'option {t:web_sorteio_premios}.
+068| Et {t:web_sorteio_premio_mais} jusqu'à en avoir trois.
+069| On prend le premier code, on attend une minute, puis le deuxième.
+070| Le temps que drand publie une valeur, et que la salle applaudisse.
+071| Pensez à annoncer aussi ces heures à l'avance.
+072| Les trois codes en place, on tire.
+073| Un numéro déjà gagnant ne ressort pas pour un autre lot.
+074| S'il y a un projecteur, saisissez le titre et cliquez sur ce bouton :
+075| {t:web_palco_abrir}.
+076| L'écran fait un compte à rebours et montre le gagnant, lot par lot.
+077| Le bouton {t:web_sorteio_ler_voz} aide dans une salle bruyante.
+078| Et {t:web_palco_seguinte} passe au lot d'après.
+079| Voilà les gagnants. Reste à convaincre les absents.
+080| Voici ce qu'aucun bol de papiers ne sait faire.
+081| On clique sur {t:web_copiar_ligacao} et on l'envoie à un autre téléphone.
+082| Le lien porte les numéros, les exclus et les codes.
+083| Ce téléphone a refait le calcul seul et trouvé les mêmes gagnants.
+084| Changez une seule lettre du code : le résultat change complètement.
+085| Qui doute du lien peut tout saisir à la main et cliquer.
+086| Et qui doute du site peut suivre la méthode du guide dans un autre logiciel.
+087| Le guide a cette explication prête à imprimer, pour qui la demande.
+088| Reste à remettre le vélo. Pour ça, il y a la {t:web_cartao_titulo}.
+089| On écrit le lot, on choisit le numéro et un dessin.
+090| Prenez le même dessin que les billets, pour que tout s'accorde.
+091| Une page à projeter, ou à imprimer pour la photo.
+092| Avant d'applaudir, demandez le billet et comparez-le au talon.
+093| Puis {t:web_sorteio_partilhar} envoie numéros et lien au groupe.
+094| Des questions reviennent toujours. Ayez la réponse prête.
+095| La première : et si internet tombe à 17 heures ?
+096| Si drand ne répond pas, la page le dit et laisse réessayer.
+097| Convenez avant quoi faire : par exemple, attendre une demi-heure.
+098| Ce qu'il ne faut pas : inventer un code à la hâte, devant tout le monde.
+099| La deuxième : et s'il y a des séries, A et B, aux mêmes numéros ?
+100| Cette page tire des numéros, pas des lettres. Le 42 peut avoir deux maîtres.
+101| Le plus simple : un lot par série, tirées une à une.
+102| Si rien n'est imprimé, prenez une numérotation continue, sans séries.
+103| La troisième : et si le gagnant n'est pas dans la salle ?
+104| C'est à ça que sert la liste des ventes, avec nom et contact.
+105| Si personne ne vient, suivez la règle écrite sur l'affiche.
+106| Ne retirez pas au sort juste pour finir la soirée.
+107| Pour finir, sachez ce que cette page n'est pas.
+108| Elle ne remplace pas une autorisation et ne rend pas le tirage légal.
+109| Certains lieux peuvent exiger une autre méthode, ou un jury présent.
+110| Elle ignore quels billets sont vendus. Cette liste est à vous : soignez-la.
+111| Elle retire le choix des mains de l'organisateur.
+112| En bref : annoncez l'heure, fermez la liste, demandez le code une fois.
+113| Et partagez le lien, pour que chacun puisse refaire le calcul.
+114| Avant le jour J, répétez. Tapez un mot quelconque comme code et tirez.
+115| Avec ceux qui aideront, sur l'ordinateur et dans la salle du tirage.
+116| Vérifiez internet et que le dernier rang lit les numéros.
+117| Puis effacez tout, pour ne pas confondre essai et tirage.
+118| Le guide complet est en description. Faites un essai dès aujourd'hui.
+119| Le grand jour, il ne restera qu'à penser aux applaudissements.

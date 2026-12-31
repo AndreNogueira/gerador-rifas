@@ -1,0 +1,117 @@
+001| Quatre liasses de billets, une pour chaque équipe du club.
+002| Chaque liasse a sa lettre et sa couleur : A, B, C et D.
+003| Quand l'argent arrive sur la table, personne ne demande à qui il est.
+004| Et un talon trouvé par terre, on sait aussi à qui le rendre.
+005| On appelle ça vendre par séries, et cette vidéo vous l'apprend.
+006| Vous saurez aussi retirer des numéros et ajouter des billets plus tard.
+007| Et à la fin, ce que presque tout le monde oublie : le tirage.
+008| Avec des séries, il y a quatre billets n° 27. Lequel gagne ?
+009| Notre exemple est inventé : un club de basket, avec quatre équipes.
+010| Chacune vendra ses billets, pour payer les déplacements de l'année.
+011| L'autorisation est réglée. Sinon, demandez à la mairie avant de vendre.
+012| Avant de toucher au générateur, il y a un choix à faire.
+013| Première option : une numérotation continue, de 1 à 400.
+014| L'équipe A prend de 1 à 100, la B de 101 à 200, et ainsi de suite.
+015| Pas de numéros en double, et un seul tirage.
+016| Le hic : le billet 154 ne dit à personne qu'il est de l'équipe B.
+017| Deuxième : les séries. Chaque équipe a de 1 à 100, avec sa lettre.
+018| On voit tout de suite à qui est le billet, et chacun compte les siens.
+019| Le hic : les numéros se répètent, et le tirage demande plus de soin.
+020| Un seul tirage et peu de vendeurs ? Numérotation continue.
+021| Si chaque groupe fait ses comptes, ou a son lot, prenez des séries.
+022| Notre club veut comparer les équipes, donc on prend les séries.
+023| Le dessin du billet est choisi. C'était dans une autre vidéo.
+024| Allons droit à l'étape 3, celle des numéros.
+025| On écrit de 1 à 100. C'est ce qu'aura chaque équipe, pas le total.
+026| Le champ {t:web_prefixos}. D'abord un seul : la lettre A et un tiret.
+027| Regardez la feuille : le premier billet est devenu A-0001.
+028| Et la lettre est aussi sur le talon, à côté du même numéro.
+029| Le tiret n'est pas obligatoire, mais il sépare bien lettre et chiffres.
+030| Ajoutons les autres, séparées par des virgules : B, C et D.
+031| Le résumé : 400 numéros, en 4 PDF et 80 feuilles de papier.
+032| Beaucoup se trompent ici : quatre séries de 100 font 400 billets.
+033| Avec 400 dans le champ, on en aurait eu 1600.
+034| Un préfixe a des règles. Si j'écris 5 A, le site refuse.
+035| Pas de chiffres : on les confondrait avec le numéro du billet.
+036| Pour les classes 5e A et 5e B, mettez juste les lettres ou un nom court.
+037| Lettres, espace, point, tiret ou barre, jusqu'à six caractères.
+038| Et jusqu'à douze séries, toutes différentes les unes des autres.
+039| Un A majuscule et un a minuscule comptent pour le même.
+040| Maintenant, on active {t:web_cor_serie}.
+041| Les numéros de la série A sont rouges. Ceux de la B seront bleus.
+042| Le site choisit les couleurs pour bien les distinguer sur le papier.
+043| L'aperçu montre la première série. Les autres sont dans les fichiers.
+044| Si vous aviez choisi {t:web_cor_numeros}, elle ne compte plus.
+045| Vous imprimez en noir et blanc ? Ne vous fiez pas aux couleurs.
+046| Rouge et bleu peuvent donner le même gris. La lettre se voit toujours.
+047| Autre idée : une couleur de papier différente par équipe.
+048| C'est joli sur la table et ça ne prend pas plus d'encre.
+049| Pour les numéros à ne pas imprimer, il y a {t:web_saltar}.
+050| Le 13, par exemple : certains n'en voudraient pas même gratuit.
+051| Ou les cinq derniers, à garder pour les sponsors.
+052| On écrit 13, virgule, 96 tiret 100. Un numéro seul et un intervalle.
+053| Jusqu'à cinquante de ce genre, toujours séparés par des virgules.
+054| Le résumé passe à 376 numéros. Soit six de moins par équipe.
+055| Sur la feuille, le 14 suit le 12. Aucune place vide.
+056| Les numéros sautés valent pour toutes les séries, pas une seule.
+057| Ils disparaissent aussi de la liste et de la feuille de suivi.
+058| Notez ceux que vous retirez. Il le faudra le jour du tirage.
+059| Quand les sponsors veulent les leurs, imprimez-les à part.
+060| Deux autres options changent l'aspect du numéro sur le billet.
+061| La première : {t:web_passo}.
+062| Avec 2, les numéros vont de deux en deux : 0001, 0003, 0005.
+063| Attention : de 1 à 100, il n'y a plus que 50 billets par équipe, jusqu'à 99.
+064| La seconde est le {t:web_sufixo}, un texte placé après les chiffres.
+065| Avec un tiret et un N, pour Noël, le premier devient A-0001-N.
+066| Ainsi, on ne les confond pas avec les billets de la tombola de Pâques.
+067| Mêmes règles que le préfixe, sans chiffres, et pareil pour chaque série.
+068| Un suffixe long prend de la place : vérifiez dans l'aperçu.
+069| Notre club n'a besoin d'aucune des deux : on revient comme avant.
+070| On nomme les fichiers et on clique sur {t:gerar}.
+071| Quatre PDF sortent, un par équipe, avec la lettre dans le nom.
+072| Au-delà de 300 numéros, une série se répartit en plusieurs fichiers.
+073| Ici : la dernière feuille de chaque équipe n'est pas pleine.
+074| Pas une erreur : 94 billets ne remplissent pas des feuilles de cinq.
+075| On télécharge un ZIP et on envoie à chaque équipe son fichier.
+076| Ou on imprime tout au club et on remet les liasses coupées.
+077| Dans les deux cas, notez qui a reçu chaque liasse, et quel jour.
+078| La {c:web_folha_controlo} suit le même ordre : d'abord la A, puis la B.
+079| Et {c:web_exportar_csv} a une colonne série, pratique pour filtrer.
+080| Chaque équipe rend alors argent, talons et sa feuille.
+081| L'équipe B a tout vendu en deux semaines. Et maintenant ?
+082| Retournez au générateur, même dessin, et demandez le reste.
+083| De 101 à 150, seul préfixe B. Videz le champ {t:web_saltar}.
+084| Ne réimprimez jamais de 1 à 100 : des billets en double circuleraient.
+085| Deux propriétaires pour un numéro, c'est le pire pour une tombola.
+086| Billet abîmé ? Ne donnez pas son numéro à un autre. Rayez-le.
+087| Ce tirage en plus change le total : prévenez le responsable du tirage.
+088| Retour à la question du début : quatre billets ont le numéro 27.
+089| La page {t:web_sorteio} tire des numéros et ignore les lettres.
+090| Si le 27 sort, est-ce le A, le B, le C ou le D ?
+091| Deux façons justes de régler ça, à annoncer avant de vendre.
+092| La première : un lot par équipe et un tirage pour chaque série.
+093| Chaque tirage a son code public, obtenu à une heure différente.
+094| Même code et mêmes numéros donneraient le même résultat partout.
+095| À chaque fois, retirez seulement les invendus de cette équipe.
+096| La seconde sert s'il n'y a qu'un lot pour tous : un tableau.
+097| A a 1 à 100, B 101 à 200, C jusqu'à 300, D jusqu'à 400.
+098| Les cinquante ajoutés de B vont à la fin, de 401 à 450.
+099| On tire de 1 à 450 et on lit le tableau. Si 227 sort, C-0027 gagne.
+100| Et si 401 sort, B-0101 gagne. Essayez-en deux ou trois avant.
+101| Dans {t:web_saltar}, mettez les numéros du tableau non vendus.
+102| Et ceux retirés au début : le 13 devient 13, 113, 213 et 313.
+103| Affichez le tableau près de la table avant de demander le code.
+104| Ainsi, chacun peut refaire le chemin jusqu'au gagnant.
+105| Imprimé de deux en deux ? Mettez la même valeur dans {t:web_passo}.
+106| Ainsi, aucun numéro absent des billets ne peut sortir.
+107| Faisons le point.
+108| Une seule tombola, un seul lot ? La numérotation continue, c'est simple.
+109| Moins à expliquer, et encore moins pour le tirage.
+110| Plusieurs groupes aux comptes séparés ? Une lettre et une couleur chacun.
+111| Lisez le résumé avant de générer : le total se multiplie par les séries.
+112| Si vous retirez des numéros, gardez la liste avec la feuille de suivi.
+113| Et choisissez le mode de tirage avant de vendre le premier billet.
+114| Le guide de numérotation est en description, avec le lien du générateur.
+115| Pour le tirage en détail, une vidéo entière est sur la chaîne.
+116| Et pour le dessin du billet, on s'en est aussi occupés.
+117| Bonnes ventes, et que la meilleure équipe gagne.

@@ -1,0 +1,566 @@
+1
+00:00:00,000 --> 00:00:06,521
+Dit lot heeft een vierkantje in de
+hoek. Ik richt mijn camera erop.
+
+2
+00:00:07,021 --> 00:00:12,561
+De gsm toont “Geldige
+code” en het lotnummer.
+
+3
+00:00:12,641 --> 00:00:17,957
+In deze video zetten we zo'n
+code op elk lot van een loterij.
+
+4
+00:00:18,037 --> 00:00:22,903
+En we zien wat die pagina bevestigt,
+om het kopers uit te leggen.
+
+5
+00:00:22,983 --> 00:00:27,025
+We gebruiken de Loterijgenerator,
+in de browser, zonder account.
+
+6
+00:00:27,105 --> 00:00:34,300
+Verzonnen: een koor verkoopt
+400 loten voor een reis.
+
+7
+00:00:34,800 --> 00:00:39,881
+Eerst het einde: de pagina
+op de gsm van de koper.
+
+8
+00:00:39,961 --> 00:00:42,648
+Bovenaan staat “Geldige code”.
+
+9
+00:00:42,728 --> 00:00:47,809
+Dat betekent: deze site gaf
+de code uit, voor dit lot.
+
+10
+00:00:47,889 --> 00:00:53,868
+Daaronder het nummer. Het moet
+gelijk zijn aan het gedrukte.
+
+11
+00:00:53,948 --> 00:00:58,281
+Hetzelfde nummer als op
+de strook bij de verkoper.
+
+12
+00:00:58,361 --> 00:01:03,068
+Bij series staat de letter
+ook vóór het nummer.
+
+13
+00:01:03,148 --> 00:01:09,579
+Dan de naam van de loterij en “Kenmerk
+van de loterij”. Daar komen we op.
+
+14
+00:01:09,659 --> 00:01:15,273
+En als iemand een teken
+in de code verandert?
+
+15
+00:01:15,773 --> 00:01:20,630
+Dan antwoordt de pagina
+“Ongeldige of gewijzigde code”.
+
+16
+00:01:20,710 --> 00:01:26,688
+Elke code draagt een handtekening
+van de site. Knoeien breekt ze.
+
+17
+00:01:26,768 --> 00:01:32,625
+Een verzonnen nummer gaat dus
+niet door voor code van de site.
+
+18
+00:01:32,705 --> 00:01:37,636
+De pagina volgt de taal van de
+gsm, als die een van de 23 is.
+
+19
+00:01:37,716 --> 00:01:42,648
+En ze is licht: ze opent
+snel, ook bij zwak bereik.
+
+20
+00:01:42,728 --> 00:01:48,183
+Probeer het met je eigen gsm
+zodra het eerste lot geprint is.
+
+21
+00:01:48,263 --> 00:01:54,400
+De koper installeert en typt
+niets. De camera volstaat.
+
+22
+00:01:54,900 --> 00:02:00,057
+Daaronder staat een opmerking
+die je rustig moet lezen.
+
+23
+00:02:00,137 --> 00:02:04,659
+De code bewijst niet dat er
+betaald is of dat het wint.
+
+24
+00:02:04,739 --> 00:02:09,420
+Dat is voor de organisatie
+en staat in de verkooplijst.
+
+25
+00:02:09,500 --> 00:02:12,990
+Ze onderscheidt ook geen
+origineel van een kopie.
+
+26
+00:02:13,070 --> 00:02:18,941
+Een kopie of nagemaakt
+lot toont dezelfde code.
+
+27
+00:02:19,021 --> 00:02:23,464
+Bij twijfel beslist de organisatie.
+
+28
+00:02:23,544 --> 00:02:29,177
+Bij de trekking vergelijk je nummer,
+strook en naam op de lijst.
+
+29
+00:02:29,257 --> 00:02:35,200
+Bewaar stroken en lijst
+tot de prijs is uitgereikt.
+
+30
+00:02:35,700 --> 00:02:39,900
+Je weet nu wat er op de
+gsm van de koper komt.
+
+31
+00:02:39,980 --> 00:02:44,492
+Maken we de koorloten. Eerst het ontwerp.
+
+32
+00:02:44,572 --> 00:02:50,251
+De QR-code werkt bij een
+sjabloon met één herhaald lot.
+
+33
+00:02:50,331 --> 00:02:56,399
+Dat geldt voor de ontwerpen van de
+site en een enkel lot uit Canva.
+
+34
+00:02:56,479 --> 00:03:01,536
+Bevat je PDF al een vol vel,
+dan verschijnt de optie niet.
+
+35
+00:03:01,616 --> 00:03:06,750
+Exporteer dan één lot en laat
+de generator het vel vullen.
+
+36
+00:03:06,830 --> 00:03:12,587
+Denk bij het formaat al aan de
+code: die heeft ruimte nodig.
+
+37
+00:03:12,667 --> 00:03:18,502
+Met 5 per vel is er ruimte
+genoeg, met 10 wordt het krap.
+
+38
+00:03:18,582 --> 00:03:23,638
+We typen de titel, Koorloterij,
+de prijzen en de datum.
+
+39
+00:03:23,718 --> 00:03:28,020
+En klikken op “Dit sjabloon gebruiken”.
+
+40
+00:03:29,520 --> 00:03:34,600
+Bij de nummers typen we 1 tot 400.
+
+41
+00:03:35,100 --> 00:03:38,592
+Wat lager staat het vakje dat we zoeken.
+
+42
+00:03:38,672 --> 00:03:43,962
+Het heet “Verificatie-QR-code op elk lot”.
+
+43
+00:03:44,462 --> 00:03:49,193
+Je hoeft elders geen code
+te maken. Dat is geregeld.
+
+44
+00:03:49,273 --> 00:03:54,514
+Vink aan en in het voorbeeld
+verschijnt op elk lot een code.
+
+45
+00:03:54,594 --> 00:03:59,543
+Ze lijken gelijk, maar niet:
+elk draagt zijn eigen nummer.
+
+46
+00:03:59,623 --> 00:04:04,281
+Bij “Positie van de QR” zoekt
+“Automatisch” een vrije plek.
+
+47
+00:04:04,361 --> 00:04:08,144
+Of kies een van de vier
+hoeken van het lot.
+
+48
+00:04:08,224 --> 00:04:13,465
+Kijk: een enorme code in de
+hoek waar al het nummer staat.
+
+49
+00:04:13,545 --> 00:04:19,630
+De site waarschuwt dat hij een nummer
+bedekt. Terug naar automatisch.
+
+50
+00:04:19,710 --> 00:04:22,983
+Bij “Grootte van de QR”
+kies je hoe groot hij wordt.
+
+51
+00:04:23,063 --> 00:04:28,304
+Met het koorlogo erbij:
+passen beide zonder elkaar te raken?
+
+52
+00:04:28,384 --> 00:04:33,261
+Te klein, en oudere
+camera's hebben moeite.
+
+53
+00:04:33,341 --> 00:04:38,363
+Te groot, en hij pakt
+plek van prijzen en datum.
+
+54
+00:04:38,443 --> 00:04:44,900
+Bij twijfel iets groter.
+Straks testen we op papier.
+
+55
+00:04:45,400 --> 00:04:49,373
+Nog dit veld: “Kenmerk van de loterij”.
+
+56
+00:04:49,453 --> 00:04:54,221
+Acht letters en cijfers die
+de site voor je loterij maakt.
+
+57
+00:04:54,301 --> 00:04:59,546
+Waarvoor? Stel:
+twee kerstloterijen in hetzelfde dorp.
+
+58
+00:04:59,626 --> 00:05:04,951
+Een van het koor, een van
+de scouts, beide met lot 25.
+
+59
+00:05:05,031 --> 00:05:10,196
+Zelfde naam, gelijke nummers.
+Het kenmerk verschilt.
+
+60
+00:05:10,276 --> 00:05:14,727
+Dat werkt alleen als
+mensen het jouwe kennen.
+
+61
+00:05:14,807 --> 00:05:19,813
+Zet het op de affiche en op de koorpagina.
+
+62
+00:05:19,893 --> 00:05:26,218
+Wie scant, vergelijkt en ziet
+of het dezelfde loterij is.
+
+63
+00:05:26,298 --> 00:05:31,225
+Bewaar het goed, je kunt
+het nog nodig hebben.
+
+64
+00:05:31,305 --> 00:05:35,993
+Wordt een bundel nat, maak dan
+alleen die nummers opnieuw.
+
+65
+00:05:36,073 --> 00:05:42,351
+Gebruik voor gelijke codes
+dezelfde naam en hetzelfde kenmerk.
+
+66
+00:05:42,431 --> 00:05:48,700
+“Nieuw kenmerk maken” geeft een nieuw.
+Alleen voor een andere loterij.
+
+67
+00:05:49,200 --> 00:05:53,279
+Nu de laatste stap,
+die het minst belangrijk lijkt.
+
+68
+00:05:53,359 --> 00:05:58,042
+De naam van de bestanden:
+hier even stilstaan.
+
+69
+00:05:58,122 --> 00:06:02,805
+Die naam verschijnt op de
+codepagina als naam van de loterij.
+
+70
+00:06:02,885 --> 00:06:08,325
+Kies een herkenbare naam:
+Koorloterij, niet ‘test 2’.
+
+71
+00:06:08,405 --> 00:06:13,240
+Accenten vallen weg in de code,
+en na twintig tekens stopt de naam.
+
+72
+00:06:13,320 --> 00:06:18,608
+Met QR geldt een grens van
+10 000 nummers per aanvraag.
+
+73
+00:06:18,688 --> 00:06:24,127
+Meer? Twee aanvragen:
+1 tot 10 000, en dan verder.
+
+74
+00:06:24,207 --> 00:06:27,681
+Beide met dezelfde naam
+en hetzelfde kenmerk.
+
+75
+00:06:27,761 --> 00:06:34,251
+Onze 400 zitten daar ver onder.
+We klikken op “Pdf's maken”.
+
+76
+00:06:36,751 --> 00:06:40,300
+We downloaden en openen
+het eerste bestand.
+
+77
+00:06:40,380 --> 00:06:44,686
+Voor we weggaan, klikken we op
+“Bewaren voor de volgende keer”.
+
+78
+00:06:44,766 --> 00:06:49,676
+Alle opties zijn bewaard,
+ook de QR en het kenmerk.
+
+79
+00:06:49,756 --> 00:06:56,700
+Alleen in deze browser,
+dus noteer het kenmerk ook elders.
+
+80
+00:06:57,200 --> 00:07:02,267
+Leesbaar op scherm is niet
+altijd leesbaar op papier. Test.
+
+81
+00:07:02,347 --> 00:07:07,567
+Print het eerste vel op ware
+grootte op de juiste printer.
+
+82
+00:07:07,647 --> 00:07:12,560
+Scan het met twee gsm's,
+een ervan een oudere.
+
+83
+00:07:12,640 --> 00:07:18,672
+Probeer ook 's avonds,
+met het licht van het feest.
+
+84
+00:07:19,172 --> 00:07:24,161
+Klopt het nummer op de
+pagina met het gedrukte?
+
+85
+00:07:24,241 --> 00:07:28,309
+Lukt scannen niet, kijk dan
+drie dingen na, in volgorde.
+
+86
+00:07:28,389 --> 00:07:33,533
+Grootte: maak hem groter
+en print de test opnieuw.
+
+87
+00:07:33,613 --> 00:07:37,834
+Inkt: een vlekkerige of
+bleke code leest niet.
+
+88
+00:07:37,914 --> 00:07:43,789
+Snede: de schaar mag niets
+van het vierkant pakken.
+
+89
+00:07:43,869 --> 00:07:49,704
+Bewaar dit testlot om
+later te vergelijken.
+
+90
+00:07:49,784 --> 00:07:56,120
+Naar een drukker? Neem dit
+vel mee en vraag zo'n proef.
+
+91
+00:07:56,200 --> 00:08:00,710
+De code helpt alleen als
+mensen weten dat hij er is.
+
+92
+00:08:00,790 --> 00:08:04,825
+Velen denken dat het
+vierkantje reclame is.
+
+93
+00:08:04,905 --> 00:08:10,206
+Zet op de affiche: richt je
+camera op de code van je lot.
+
+94
+00:08:10,286 --> 00:08:15,983
+Je kunt het voordoen met
+een lot. Tien seconden.
+
+95
+00:08:16,063 --> 00:08:21,364
+Leer verkopers kort
+zeggen waarvoor het dient.
+
+96
+00:08:21,444 --> 00:08:27,062
+Zoiets: deze code komt van de site
+waarmee we de loterij maakten.
+
+97
+00:08:27,142 --> 00:08:31,968
+En hij toont nummer en naam,
+om met het papier te vergelijken.
+
+98
+00:08:32,048 --> 00:08:37,716
+En zeg dat hij geen betaling
+bewijst: die staat op de lijst.
+
+99
+00:08:37,796 --> 00:08:43,335
+De rest blijft waar het was:
+op stroken en lijst.
+
+100
+00:08:43,415 --> 00:08:49,820
+Daar staat wie elk nummer
+kocht en wie betaalde.
+
+101
+00:08:49,900 --> 00:08:55,649
+Nog een plek waar de code
+helpt: de “Winnaarskaart”.
+
+102
+00:08:55,729 --> 00:09:00,986
+Na de trekking maakt de site
+een pagina met prijs en nummer.
+
+103
+00:09:01,066 --> 00:09:05,995
+Typ de loterijnaam en de
+kaart krijgt ook de QR-code.
+
+104
+00:09:06,075 --> 00:09:10,428
+Gebruik dezelfde naam en
+hetzelfde kenmerk als op de loten.
+
+105
+00:09:10,508 --> 00:09:16,340
+Wie in de zaal is, richt de
+camera en leest het nummer.
+
+106
+00:09:16,420 --> 00:09:22,600
+Een mooi fotomoment, met de prijs ernaast.
+
+107
+00:09:23,100 --> 00:09:27,824
+Even nakijken voor alles
+naar de printer gaat.
+
+108
+00:09:27,904 --> 00:09:32,781
+De QR staat aan en bedekt
+geen nummer, prijs of datum.
+
+109
+00:09:32,861 --> 00:09:36,060
+De naam is die de koper kent.
+
+110
+00:09:36,140 --> 00:09:39,873
+Het kenmerk is bewaard
+en staat op de affiche.
+
+111
+00:09:39,953 --> 00:09:44,144
+De nummers lopen van eerste
+tot laatste, zonder gaten.
+
+112
+00:09:44,224 --> 00:09:47,652
+Het testvel is met twee gsm's gescand.
+
+113
+00:09:47,732 --> 00:09:53,837
+En de vergunning:
+vraag het bij de gemeente.
+
+114
+00:09:53,917 --> 00:09:59,099
+In de beschrijving: links naar
+de generator en de nummergids.
+
+115
+00:09:59,179 --> 00:10:04,895
+Op het kanaal staat een video over een
+trekking die iedereen kan nakijken.
+
+116
+00:10:04,975 --> 00:10:08,000
+Tot dan, veel verkoop.

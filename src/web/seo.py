@@ -197,7 +197,7 @@ def _share_image(lg: str) -> str:
 
 # «Para o resto da festa» na página inicial (#281): as mesmas ligações que `Landing.tsx`
 _PARTY_TOOLS = (("/precario", "web_precario_titulo"), ("/cartaz", "web_cartaz_titulo"), ("/calendario-de-atividades", "web_calendario_titulo"),
-                ("/cartela-de-rifa", "web_cartela_titulo"), ("/calculadora-de-rifa", "web_calculadora"), ("/sorteio", "web_sorteio"))
+                ("/cartela-de-rifa", "web_cartela_titulo"), ("/quadro-de-numeros", "web_quadro_titulo"), ("/crachas-e-certificados", "web_crachas_titulo"), ("/calculadora-de-rifa", "web_calculadora"), ("/sorteio", "web_sorteio"))
 
 
 def _party_tools_html(lg: str) -> str:
@@ -413,6 +413,21 @@ def _body_cartela(lg: str) -> str:
     return (f"<h1>{html.escape(_page_name('web_cartela_h1')(lg))}</h1><p>{html.escape(i18n.traduzir('web_cartela_intro', lg))}</p>"
             f"<p>{html.escape(texto('d_cartela', lg))}</p><p>{html.escape(i18n.traduzir('web_cartela_dica', lg))}</p>"
             f"{_draw_link(lg, '/sorteio', sorteio)}{_raffle_link(lg, 'web_lp_cta')}{_back_link(lg)}")
+
+
+def _body_quadro(lg: str) -> str:
+    """O quadro de números livres e ocupados (`/quadro-de-numeros`, #502): o que a página faz e onde ficam os nomes (o resto desenha-o o React)."""
+    sorteio = i18n.traduzir("web_sorteio", lg)
+    return (f"<h1>{html.escape(_page_name('web_quadro_h1')(lg))}</h1><p>{html.escape(i18n.traduzir('web_quadro_intro', lg))}</p>"
+            f"<p>{html.escape(texto('d_quadro', lg))}</p><p>{html.escape(i18n.traduzir('web_quadro_privado', lg))}</p>"
+            f"{_draw_link(lg, '/sorteio', sorteio)}{_raffle_link(lg, 'web_lp_cta')}{_back_link(lg)}")
+
+
+def _body_crachas(lg: str) -> str:
+    """Crachás, certificados e marcadores (`/crachas-e-certificados`, #514): o que a página mostra, com a ligação ao gerador (o resto desenha-o o React)."""
+    return (f"<h1>{html.escape(_page_name('web_crachas_h1')(lg))}</h1><p>{html.escape(i18n.traduzir('web_crachas_intro', lg))}</p>"
+            f"<p>{html.escape(texto('d_crachas', lg))}</p><p>{html.escape(i18n.traduzir('web_crachas_privacidade', lg))}</p>"
+            f"{_raffle_link(lg, 'web_lp_cta')}{_back_link(lg)}")
 
 
 def _guide_list(lg: str, menos: str = "") -> str:
@@ -669,7 +684,7 @@ def _faq_page(base: str, lg: str) -> dict:
     }
 
 
-_TITULO_SEM_APP = ("/", "/sorteio", "/cartaz", "/cartela-de-rifa", "/modelos-de-rifa", *blog.CAMINHOS.values())   # títulos já descritivos: perdem o nome da app em vez de serem cortados
+_TITULO_SEM_APP = ("/", "/sorteio", "/cartaz", "/cartela-de-rifa", "/quadro-de-numeros", "/crachas-e-certificados", "/modelos-de-rifa", *blog.CAMINHOS.values())   # títulos já descritivos: perdem o nome da app em vez de serem cortados
 
 
 @dataclass(frozen=True)
@@ -725,6 +740,8 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina("/calendario-de-atividades", "d_calendario", _body_calendar, _ptbr_nome(_page_name("web_calendario_titulo"), "Agenda de atividades")),
     Pagina("/cartaz", "d_cartaz", _body_cartaz, _ptbr_nome(_page_name("web_cartaz_h1"), "Cartaz de evento para imprimir")),
     Pagina("/cartela-de-rifa", "d_cartela", _body_cartela, _ptbr_nome(_page_name("web_cartela_h1"), "Cartela de rifa com 100 números para imprimir")),
+    Pagina("/quadro-de-numeros", "d_quadro", _body_quadro, _page_name("web_quadro_h1")),
+    Pagina("/crachas-e-certificados", "d_crachas", _body_crachas, _ptbr_nome(_page_name("web_crachas_h1"), "Crachás e certificados para imprimir")),
     Pagina(guias.INDICE, "d_comofazer", _body_howto, _howto_name),
     Pagina(guias.CAMINHOS["escolas"], "d_guia_escolas", _body_guide("escolas"), lambda lg: guias.guia("escolas", lg)["titulo"]),
     Pagina(guias.CAMINHOS["associacoes"], "d_guia_associacoes", _body_guide("associacoes"),
@@ -1170,6 +1187,8 @@ def llms(base: str) -> str:
         "numbered by the generator.\n"
         f"- [Raffle poster maker]({base}/cartaz): make a poster PDF announcing the raffle, the prizes and the draw date.\n"
         f"- [100-number raffle sheet]({base}/cartela-de-rifa): printable A4 sheet with 100 squares (00-99 or 1-100) to write names on by hand.\n"
+        f"- [Raffle number board]({base}/quadro-de-numeros): mark free and taken numbers and share an image of the board; names stay in the browser.\n"
+        f"- [Name badges and certificates]({base}/crachas-e-certificados): paste a list of names and get badges, certificates or folding place cards in one A4 PDF.\n"
         f"- [Price list generator]({base}/precario): make a priced menu/price sheet PDF for a fair or fundraiser.\n"
         f"- [Raffle profitability calculator]({base}/calculadora-de-rifa): work out the raffle's profit before setting "
         "the ticket price.\n"

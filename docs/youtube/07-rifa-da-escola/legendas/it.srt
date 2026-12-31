@@ -1,0 +1,530 @@
+1
+00:00:00,000 --> 00:00:05,455
+Sei classi, una gita al planetario
+e 900 euro che la scuola non ha.
+
+2
+00:00:05,535 --> 00:00:10,678
+I genitori hanno cinque settimane
+per raccoglierli con una lotteria.
+
+3
+00:00:10,758 --> 00:00:16,291
+Il difficile non sono i biglietti.
+È avere sei classi che vendono insieme
+
+4
+00:00:16,371 --> 00:00:22,372
+senza perdere numeri né soldi,
+e senza far tenere i conti ai bambini.
+
+5
+00:00:22,452 --> 00:00:27,517
+Seguiamo questa lotteria settimana
+per settimana, fino all'estrazione.
+
+6
+00:00:27,597 --> 00:00:35,020
+La scuola è inventata, ma può copiare
+tutto: conti, scadenze ed elenchi.
+
+7
+00:00:35,100 --> 00:00:38,665
+La prima settimana non si
+stampa nulla. Si decide.
+
+8
+00:00:38,745 --> 00:00:44,279
+Prima decisione: chi autorizza. Parli
+subito con la direzione della scuola.
+
+9
+00:00:44,359 --> 00:00:48,799
+Seconda: l'autorizzazione.
+Chieda in comune se serve.
+
+10
+00:00:48,879 --> 00:00:54,340
+Le regole cambiano per paese e tipo di
+lotteria, e la risposta può tardare.
+
+11
+00:00:54,420 --> 00:00:58,423
+Se la risposta tarda, la vendita
+aspetta. Mai il contrario.
+
+12
+00:00:58,503 --> 00:01:04,037
+Terza: chi vende. Qui solo adulti:
+genitori, nonni e chi vuole.
+
+13
+00:01:04,117 --> 00:01:08,849
+Quarta: chi tiene i soldi.
+Due persone, mai una sola.
+
+14
+00:01:08,929 --> 00:01:13,223
+Non è sfiducia. Serve a
+proteggere chi accetta il compito.
+
+15
+00:01:13,303 --> 00:01:18,545
+Quinta, il prezzo. Proviamo 1 euro
+nella «Calcolatrice della lotteria».
+
+16
+00:01:18,625 --> 00:01:24,305
+Un negozio ha regalato la bici.
+Gli altri due premi costano 80 euro.
+
+17
+00:01:24,385 --> 00:01:29,554
+Carta e inchiostro sono altri 40.
+E 1200 biglietti, 200 per classe.
+
+18
+00:01:29,634 --> 00:01:36,092
+Aiutano tante famiglie, quindi
+contiamo di vendere l'85 per cento.
+
+19
+00:01:36,592 --> 00:01:41,396
+Fanno esattamente 900 euro.
+Bastano per il pullman e i biglietti.
+
+20
+00:01:41,476 --> 00:01:45,989
+Se i conti non tornassero,
+si cambia ora, non a vendita in corso.
+
+21
+00:01:46,069 --> 00:01:52,020
+E se va male? Con 120 biglietti
+venduti, i costi sono già pagati.
+
+22
+00:01:52,100 --> 00:01:57,735
+Ora una scelta che sembra piccola
+e che decide l'estrazione.
+
+23
+00:01:57,815 --> 00:02:04,122
+Il generatore sa fare serie:
+una lettera per classe, con i suoi numeri.
+
+24
+00:02:04,202 --> 00:02:09,920
+Utile per separare le vendite.
+Ma ogni classe avrebbe il suo biglietto 1.
+
+25
+00:02:10,000 --> 00:02:14,542
+E la pagina dell'estrazione
+estrae solo numeri, non lettere.
+
+26
+00:02:14,622 --> 00:02:20,341
+Se uscisse l'1, chi vincerebbe?
+Sei famiglie con lo stesso numero.
+
+27
+00:02:20,421 --> 00:02:26,644
+Perciò una sola numerazione,
+da 1 a 1200, divisa in intervalli.
+
+28
+00:02:26,724 --> 00:02:32,275
+La classe 1 ha da 1 a 200,
+la classe 2 da 201 a 400, e così via.
+
+29
+00:02:32,355 --> 00:02:37,821
+Ogni numero esiste una volta sola.
+E il numero dice la classe.
+
+30
+00:02:37,901 --> 00:02:45,120
+Un biglietto perso in cortile?
+Sa già a chi restituirlo.
+
+31
+00:02:45,200 --> 00:02:51,278
+La seconda settimana facciamo i biglietti,
+con un disegno del Generatore di lotteria.
+
+32
+00:02:51,358 --> 00:02:55,522
+Ce n'è uno chiamato Escola, scuola
+in portoghese, con la matrice pronta.
+
+33
+00:02:55,602 --> 00:03:00,098
+Scegliamo 10 per foglio:
+120 fogli invece di 240.
+
+34
+00:03:00,178 --> 00:03:06,506
+Il titolo è Lotteria del Planetario,
+così si sa a cosa servono i soldi.
+
+35
+00:03:06,586 --> 00:03:11,998
+Scriviamo la scuola, i tre premi,
+la data dell'estrazione e il prezzo.
+
+36
+00:03:12,078 --> 00:03:17,656
+Sul biglietto mai il nome di
+un bambino, né di chi lo vende.
+
+37
+00:03:17,736 --> 00:03:22,400
+Questi fogli girano ovunque.
+Basta il nome della scuola.
+
+38
+00:03:22,480 --> 00:03:27,727
+Usiamo il disegno e chiediamo
+i numeri da 1 a 1200.
+
+39
+00:03:27,807 --> 00:03:32,719
+E ora il trucco che salva un
+pomeriggio: il massimo per file.
+
+40
+00:03:32,799 --> 00:03:36,797
+Scriviamo 200, i biglietti di una classe.
+
+41
+00:03:36,877 --> 00:03:41,457
+Il riepilogo dice 1200 numeri,
+6 PDF e 120 fogli di carta.
+
+42
+00:03:41,537 --> 00:03:45,701
+Sei classi, sei file. Ognuno ha 20 fogli.
+
+43
+00:03:45,781 --> 00:03:52,856
+Diamo il nome, guardiamo il foglio
+e clicchiamo su «Genera PDF».
+
+44
+00:03:55,356 --> 00:03:59,936
+Eccoli tutti e sei, e ogni
+nome dice i suoi numeri.
+
+45
+00:04:00,016 --> 00:04:04,845
+Può mandarne uno a ogni classe,
+o stampare tutto in un posto solo.
+
+46
+00:04:04,925 --> 00:04:12,420
+Chi stampa deve usare «Dimensioni
+effettive», o 100 per cento.
+
+47
+00:04:12,500 --> 00:04:17,861
+Manca l'elenco di ogni classe.
+Lo facciamo con gli stessi campi.
+
+48
+00:04:17,941 --> 00:04:22,774
+Da 1 a 200, lo chiamiamo Classe
+1 e chiediamo questo foglio:
+
+49
+00:04:22,854 --> 00:04:24,739
+«Foglio di controllo (PDF)».
+
+50
+00:04:24,819 --> 00:04:30,558
+Esce un elenco con i soli numeri
+della classe, con nome e contatto.
+
+51
+00:04:30,638 --> 00:04:35,017
+Passiamo a 201 a 400, classe 2,
+e così fino alla classe 6.
+
+52
+00:04:35,097 --> 00:04:41,988
+I biglietti sono fatti:
+cambia solo l'elenco, nient'altro.
+
+53
+00:04:42,068 --> 00:04:47,807
+Ogni classe riceve una busta:
+biglietti, elenco e foglio di regole.
+
+54
+00:04:47,887 --> 00:04:50,981
+Sono quattro regole,
+e stanno in mezza pagina.
+
+55
+00:04:51,061 --> 00:04:54,836
+Segnare l'acquirente nell'elenco
+al momento della vendita.
+
+56
+00:04:54,916 --> 00:05:00,806
+Consegnare i soldi ogni venerdì,
+in busta chiusa, con l'importo scritto.
+
+57
+00:05:00,886 --> 00:05:05,114
+Restituire i biglietti invenduti
+entro la vigilia dell'estrazione.
+
+58
+00:05:05,194 --> 00:05:11,707
+E nel dubbio, chiedere.
+Il contatto di chi organizza è in fondo.
+
+59
+00:05:11,787 --> 00:05:15,863
+Gli elenchi hanno contatti di
+persone. Li tenga sotto chiave.
+
+60
+00:05:15,943 --> 00:05:21,520
+Dopo l'estrazione e la consegna
+dei premi, li distrugga.
+
+61
+00:05:21,600 --> 00:05:26,866
+Nelle due settimane seguenti si vende.
+Un cartello all'ingresso aiuta.
+
+62
+00:05:26,946 --> 00:05:31,830
+Il sito fa anche le locandine,
+con gli stessi premi e la stessa data.
+
+63
+00:05:31,910 --> 00:05:37,558
+Concordi dove vendere: al cancello,
+alla festa, alle riunioni.
+
+64
+00:05:37,638 --> 00:05:42,217
+Il venerdì l'associazione somma
+le buste e aggiorna un tabellone.
+
+65
+00:05:42,297 --> 00:05:47,716
+Il tabellone mostra quanto manca,
+non quale classe ha venduto di più.
+
+66
+00:05:47,796 --> 00:05:52,604
+L'idea è andare tutti al
+planetario, non fare una gara.
+
+67
+00:05:52,684 --> 00:05:57,950
+Dopo una settimana, la classe
+3 è ferma e la 1 ha finito.
+
+68
+00:05:58,030 --> 00:06:01,922
+Si passano biglietti da
+una busta all'altra? No.
+
+69
+00:06:02,002 --> 00:06:06,962
+Se i numeri cambiano classe,
+nessuno ne risponde.
+
+70
+00:06:07,042 --> 00:06:12,156
+Meglio che la classe 1 aiuti a
+vendere quelli della 3, stesso elenco.
+
+71
+00:06:12,236 --> 00:06:18,620
+Alla fine della seconda settimana
+restano solo gli ultimi.
+
+72
+00:06:18,700 --> 00:06:23,272
+La vigilia tornano le buste.
+È ora di chiudere.
+
+73
+00:06:23,352 --> 00:06:28,457
+Le classi 1 e 4 hanno venduto tutto.
+Le altre hanno reso biglietti.
+
+74
+00:06:28,537 --> 00:06:33,872
+Annotiamo i numeri rimasti,
+a intervalli, e contiamo: sono 150.
+
+75
+00:06:33,952 --> 00:06:38,447
+Quindi venduti 1050. Vediamo
+se i soldi dicono lo stesso.
+
+76
+00:06:38,527 --> 00:06:44,014
+In «Riconciliare le vendite in contanti»
+mettiamo prezzo, venduti e cassa.
+
+77
+00:06:44,094 --> 00:06:48,666
+Torna: 1050 euro. Tolti i
+120 di costi, restano 930.
+
+78
+00:06:48,746 --> 00:06:51,869
+La gita è pagata, con 30 euro di margine.
+
+79
+00:06:51,949 --> 00:06:56,673
+L'elenco degli invenduti resta
+in vista, prima dell'estrazione.
+
+80
+00:06:56,753 --> 00:07:02,520
+Così nessuno può dire che un
+numero è stato tolto dopo.
+
+81
+00:07:02,600 --> 00:07:08,085
+È il giorno. In cortile:
+un portatile, una cassa e tanta gente.
+
+82
+00:07:08,165 --> 00:07:12,202
+Apriamo la pagina «Estrazione»
+e scriviamo da 1 a 1200.
+
+83
+00:07:12,282 --> 00:07:16,243
+In «Salta numeri» mettiamo i
+150 che nessuno ha comprato.
+
+84
+00:07:16,323 --> 00:07:21,503
+Partiamo dal terzo premio e
+finiamo col primo, la bici.
+
+85
+00:07:21,583 --> 00:07:26,611
+Vogliamo tre momenti, uno per premio.
+Perciò attiviamo questa opzione:
+
+86
+00:07:26,691 --> 00:07:29,889
+«Più premi, ciascuno
+con il proprio codice».
+
+87
+00:07:29,969 --> 00:07:35,149
+La scuola ha annunciato tre orari:
+le 16:00, le 16:10 e le 16:20.
+
+88
+00:07:35,229 --> 00:07:40,486
+Alle quattro in punto prendiamo il
+codice da drand, una fonte pubblica.
+
+89
+00:07:40,566 --> 00:07:45,518
+Nessuno a scuola sceglie quel codice,
+e nessuno lo sapeva prima.
+
+90
+00:07:45,598 --> 00:07:52,053
+Estraiamo, e il sito legge il numero
+ad alta voce, per tutto il cortile.
+
+91
+00:07:53,553 --> 00:07:58,123
+Alle 16:10 aggiungiamo un
+premio, con un codice nuovo.
+
+92
+00:07:58,203 --> 00:08:02,088
+Il primo numero resta com'era,
+ed esce il secondo.
+
+93
+00:08:02,168 --> 00:08:06,870
+Un biglietto che ha già
+vinto non esce di nuovo.
+
+94
+00:08:07,370 --> 00:08:13,084
+Alle 16:20, lo stesso per la
+bici. Tutto il cortile tace.
+
+95
+00:08:13,164 --> 00:08:17,582
+Dal numero sappiamo la classe,
+e il suo elenco dice chi chiamare.
+
+96
+00:08:17,662 --> 00:08:22,385
+In pubblico dica solo il numero.
+Sul nome decide chi ha vinto.
+
+97
+00:08:22,465 --> 00:08:27,569
+E dica fino a quando si può
+ritirare il premio, come da regole.
+
+98
+00:08:27,649 --> 00:08:31,914
+Poi copi il link dell'estrazione
+e lo mandi alle famiglie.
+
+99
+00:08:31,994 --> 00:08:36,412
+Chi non è venuto la ripete a
+casa e vede gli stessi numeri.
+
+100
+00:08:36,492 --> 00:08:43,020
+Aggiunga una riga col totale raccolto.
+Le famiglie vogliono saperlo.
+
+101
+00:08:43,100 --> 00:08:47,347
+Se fa la lotteria della sua scuola,
+fotografi questo calendario.
+
+102
+00:08:47,427 --> 00:08:51,816
+Settimana 1: permesso, autorizzazione,
+prezzo e chi tiene i soldi.
+
+103
+00:08:51,896 --> 00:08:56,427
+Settimana 2: biglietti a numerazione
+unica e una busta per classe.
+
+104
+00:08:56,507 --> 00:09:00,612
+Settimane 3 e 4: vendere e
+contare i soldi ogni venerdì.
+
+105
+00:09:00,692 --> 00:09:05,010
+Settimana 5: restituire, controllare,
+pubblicare gli avanzi, estrarre.
+
+106
+00:09:05,090 --> 00:09:09,195
+La guida per le scuole, con più
+consigli, è nella descrizione.
+
+107
+00:09:09,275 --> 00:09:13,400
+Buona lotteria,
+e buona gita al planetario.

@@ -1,0 +1,118 @@
+001| Son las once de la noche, y el tesorero cuenta el dinero por tercera vez.
+002| Debía haber 801 euros en la caja. Hay 789.
+003| Faltan doce euros, y en la sala hay doce personas que vendieron boletos.
+004| ¿Quién se equivocó? En este vídeo lo averiguamos, en menos de un minuto.
+005| Pero solo es posible porque el trabajo se hizo antes de la primera venta.
+006| Verá cómo preparar las listas, repartir los boletos y cerrar las cuentas.
+007| El caso es inventado: un club de patinaje quiere comprar patines para prestar.
+008| Tiene 600 boletos a 1 euro y 50, y doce personas para vender.
+009| Empiece por el reparto. Son 600 boletos entre doce personas: 50 cada una.
+010| No entregue boletos al azar. Entregue siempre números seguidos.
+011| Con números seguidos, basta una línea para saber qué llevó cada uno.
+012| El {n:app_nome} hace ese reparto por usted, con un solo campo.
+013| En {t:max_ficheiro} escribimos 50.
+014| El resumen dice ahora 12 PDF. Es un archivo para cada persona.
+015| El primero va del 1 al 50, el segundo del 51 al 100, y así hasta el 600.
+016| Generamos, imprimimos y hacemos doce talonarios.
+017| Ahora, la hoja más importante de la rifa, y el generador se la hace.
+018| En {t:web_entrega_por_bloco} escriba 50 y pulse este botón:
+019| {t:web_folha_entrega}.
+020| Sale una línea por talonario, con el primer y el último número.
+021| Y sitio para vendedor, fecha, vendidos, devueltos y firma.
+022| La persona firma al llevarse el talonario, y se apunta lo que devuelve.
+023| Parece mucho para una rifa. Lo agradecerá a las once de la noche.
+024| ¿Y si alguien vende todo y pide más? No saque del talonario del vecino.
+025| Pida un talonario a quien dejó de vender y firme el cambio.
+026| Así, en cada momento, cada número tiene un solo responsable.
+027| Quien vende necesita su lista. El generador la hace con este botón:
+028| {t:web_folha_controlo}.
+029| Sale una línea por boleto, con sitio para nombre, contacto y pago.
+030| Si pide la lista entera, salen los 600 números seguidos.
+031| Para la de un solo talonario, cambie los números antes de pulsar el botón.
+032| Del 1 al 50 son dos páginas: caben 36 líneas en cada una.
+033| Luego del 51 al 100, y así hasta el último talonario. Son doce veces.
+034| Al final, vuelva a poner del 1 al 600, para no equivocarse luego.
+035| Sujete cada lista a su talonario. Van siempre juntos.
+036| Y pida que escriban solo lo necesario: un nombre y un contacto, nada más.
+037| Si se vende en un puesto con ordenador, hay otra forma.
+038| El botón {c:web_exportar_csv} da la misma lista para Excel o Calc.
+039| Trae una línea por boleto, con Nombre, Contacto y Pagado vacíos.
+040| Rellene una línea por venta y ponga una x en la columna del pago.
+041| La ventaja es el filtro: con dos clics ve solo quién falta por pagar.
+042| Elija una sola forma. Dos listas a la vez siempre acaban distintas.
+043| Una persona escribe, y las demás le preguntan.
+044| Antes de salir a vender, cuente las monedas del cambio y anote el valor.
+045| Ese dinero no es de la rifa. Si no lo separa, las cuentas nunca cuadran.
+046| Al vender, el orden de los gestos importa.
+047| Primero el dinero, luego la línea en la lista, y al final el boleto.
+048| Quien arranca el boleto primero se olvida de escribir la línea.
+049| En el talonario queda el talón, con el mismo número del boleto que salió.
+050| Es la segunda prueba: si la lista se moja, los talones cuentan la historia.
+051| ¿Y cuando alguien dice «te pago mañana»? Pasa siempre.
+052| Escriba el nombre, deje el pago en blanco y quédese con el boleto.
+053| Diga que el número queda reservado hasta el sábado, y luego vuelve a la venta.
+054| El boleto solo cambia de manos cuando el dinero también.
+055| Guarde bien esta frase. La necesitaremos a las once de la noche.
+056| Hay compradores que pierden el boleto, u olvidan el número.
+057| Para ellos, el generador escribe un mensaje. El botón es este:
+058| {t:web_msg_comprador_botao}.
+059| Escriba el número del boleto, el nombre y cuándo es el sorteo.
+060| Debajo aparece el texto, listo para enviar.
+061| Este botón abre WhatsApp con el mensaje: {t:web_msg_comprador_whatsapp}.
+062| Usted elige la persona y pulsa enviar.
+063| El generador no guarda nombre ni número, y no envía nada solo.
+064| Envíelo solo tras cobrar, porque dice que el boleto está confirmado.
+065| No deje las cuentas para el final. Fije un día a la semana.
+066| Ese día, cada uno entrega el dinero y dice cuántos boletos vendió.
+067| Que cuenten dos, uno tras otro, sin decir la cifra en voz alta.
+068| Si los dos llegan a la misma cifra, está contado.
+069| La cuenta se hace en la {t:web_calculadora}, más abajo en la página.
+070| Es {t:web_reconciliar_titulo}.
+071| Imagine que alguien vendió 20 boletos a 1 euro y 50, y entrega 30 euros.
+072| Escribimos los tres valores, y la página responde: cuadra.
+073| Y si falta o sobra dinero, la página dice enseguida cuánto.
+074| Que sobre también es un error: casi siempre una venta que nadie apuntó.
+075| El dinero va a un sobre, con la fecha y el importe por fuera.
+076| Así, ningún error tiene más de siete días.
+077| Y un error de siete días aún se recuerda. Uno de dos meses, no.
+078| El día antes del sorteo vuelven todos los talonarios, vendidos o no.
+079| Cuente primero los boletos sin vender: el club tiene 66.
+080| Si había 600 y sobraron 66, se vendieron 534.
+081| Escriba los números que sobraron. Los seguidos van en un intervalo.
+082| Añada también los boletos estropeados, que quedan anulados.
+083| ¿Y los que alguien prometió pagar? O se pagan hoy, o no entran.
+084| Decídalo antes y dígalo a quien vende. Es injusto decidirlo después.
+085| Esta lista va al campo {t:web_saltar}, en la página del sorteo.
+086| Enséñela a todos antes de sortear, y no la toque después.
+087| Si rellenó la lista en el ordenador, hay un atajo:
+088| {t:web_sorteio_lista}.
+089| Abra el archivo y elija las filas con el pago relleno.
+090| Solo entran los boletos pagados, y los nombres quedan en su aparato.
+091| Volvemos a la caja. Fueron 534 boletos, a 1 euro y 50 cada uno.
+092| En la calculadora escribimos 534 vendidos y 789 euros en mano.
+093| Debían ser 801 euros. La página dice que faltan 12.
+094| Doce euros son ocho boletos.
+095| Así que ya no buscamos dinero. Buscamos ocho líneas en una lista.
+096| La última semana, con prisas, nadie hizo cuentas talonario a talonario.
+097| Las hacemos ahora, con la hoja de entrega de los talonarios.
+098| Para cada talonario: 50, menos los devueltos, a 1 euro y 50 cada uno.
+099| Si coincide con el sobre de esa persona, se pasa al siguiente.
+100| Once talonarios cuadran. El séptimo, del 301 al 350, no.
+101| Vendió los 50 boletos, y debía entregar 75 euros. Entregó 63.
+102| Abrimos su lista, y ahí están: ocho líneas con nombre y sin marca.
+103| Son ocho boletos de gente que dijo «te pago mañana».
+104| Nadie se llevó dinero. Alguien fue amable
+105| y entregó los boletos antes de cobrar.
+106| Son ocho llamadas, y la caja queda bien antes del sorteo.
+107| Sin las listas, sería una sospecha sobre doce personas.
+108| Con ellas, es una charla entre amigos y un aviso para la próxima.
+109| Tras entregar los premios, haga una hoja final con cuatro cifras.
+110| Boletos vendidos, dinero recibido, costes y cuánto sobró.
+111| Esa hoja es para enseñar a todos, y ayuda mucho en la rifa que viene.
+112| Las listas tienen nombres y contactos. Cuando no hagan falta, destrúyalas.
+113| Si su asociación debe guardar documentos, pregunte cuánto tiempo.
+114| En resumen: un talonario y una lista por persona, con números seguidos.
+115| Primero el dinero, luego la línea, y al final el boleto.
+116| Cuentas cada semana, y la lista de lo sobrante antes del sorteo.
+117| Los enlaces al generador y a la calculadora están en la descripción.
+118| Buenas ventas, y que la caja cuadre a la primera.
