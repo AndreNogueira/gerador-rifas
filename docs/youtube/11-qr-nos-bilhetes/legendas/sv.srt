@@ -1,0 +1,544 @@
+1
+00:00:00,000 --> 00:00:06,521
+Den här lotten har en liten ruta i
+hörnet. Jag riktar kameran mot den.
+
+2
+00:00:07,021 --> 00:00:12,561
+Mobilen visar ”Giltig kod” och lottnumret.
+
+3
+00:00:12,641 --> 00:00:17,957
+I den här videon sätter vi
+en sådan kod på varje lott.
+
+4
+00:00:18,037 --> 00:00:22,903
+Och ser vad sidan bekräftar,
+så du kan förklara för köparna.
+
+5
+00:00:22,983 --> 00:00:27,025
+Vi använder appen Lotterigenerator,
+i webbläsaren, utan konto.
+
+6
+00:00:27,105 --> 00:00:34,300
+Påhittat: en kör säljer
+400 lotter till en resa.
+
+7
+00:00:34,800 --> 00:00:39,881
+Vi börjar i slutet:
+sidan på köparens mobil.
+
+8
+00:00:39,961 --> 00:00:42,648
+Överst står ”Giltig kod”.
+
+9
+00:00:42,728 --> 00:00:47,809
+Det betyder att den här sajten
+gav ut koden till den här lotten.
+
+10
+00:00:47,889 --> 00:00:53,868
+Sedan numret. Det måste
+stämma med det tryckta.
+
+11
+00:00:53,948 --> 00:00:58,281
+Samma nummer som på säljarens talong.
+
+12
+00:00:58,361 --> 00:01:03,068
+Vid serier syns även
+bokstaven före numret.
+
+13
+00:01:03,148 --> 00:01:09,579
+Sedan lotteriets namn och ”Lotteriets
+id-kod”. Mer om det strax.
+
+14
+00:01:09,659 --> 00:01:15,273
+Och om någon ändrar ett tecken i koden?
+
+15
+00:01:15,773 --> 00:01:20,630
+Då svarar sidan ”Ogiltig
+eller ändrad kod”.
+
+16
+00:01:20,710 --> 00:01:26,688
+Varje kod har sajtens signatur.
+Mixtrar man går den sönder.
+
+17
+00:01:26,768 --> 00:01:32,625
+Ett påhittat nummer går
+alltså inte för sajtens kod.
+
+18
+00:01:32,705 --> 00:01:37,636
+Sidan visas på mobilens språk,
+om det är ett av de 23.
+
+19
+00:01:37,716 --> 00:01:42,648
+Och den är lätt: öppnas snabbt
+även med dålig täckning.
+
+20
+00:01:42,728 --> 00:01:48,183
+Testa med din mobil när
+första lotten är utskriven.
+
+21
+00:01:48,263 --> 00:01:54,400
+Köparen installerar och
+skriver inget. Kameran räcker.
+
+22
+00:01:54,900 --> 00:02:00,057
+Under resultatet finns en notis
+värd att läsa i lugn och ro.
+
+23
+00:02:00,137 --> 00:02:04,659
+Koden bevisar inte att lotten
+är betald eller har vunnit.
+
+24
+00:02:04,739 --> 00:02:09,420
+Det avgör arrangören och
+står i försäljningslistan.
+
+25
+00:02:09,500 --> 00:02:12,990
+Den skiljer heller inte
+original från kopia.
+
+26
+00:02:13,070 --> 00:02:18,941
+En kopierad eller efterliknad
+lott visar samma kod.
+
+27
+00:02:19,021 --> 00:02:23,464
+Vid tvivel bestämmer arrangören.
+
+28
+00:02:23,544 --> 00:02:29,177
+Vid dragningen, jämför numret
+med talong och namn i listan.
+
+29
+00:02:29,257 --> 00:02:35,200
+Spara talonger och lista
+tills vinsten är utlämnad.
+
+30
+00:02:35,700 --> 00:02:39,900
+Nu vet du vad som syns på köparens mobil.
+
+31
+00:02:39,980 --> 00:02:44,492
+Vi gör körens lotter. Först designen.
+
+32
+00:02:44,572 --> 00:02:50,251
+QR-koden funkar när mallen
+har en enda lott som upprepas.
+
+33
+00:02:50,331 --> 00:02:56,399
+Det gäller sajtens designer
+och en enskild lott från Canva.
+
+34
+00:02:56,479 --> 00:03:01,536
+Har din PDF redan ett
+helt ark visas inte valet.
+
+35
+00:03:01,616 --> 00:03:06,750
+Exportera då en lott och
+låt generatorn fylla arket.
+
+36
+00:03:06,830 --> 00:03:12,587
+Tänk på koden redan vid
+storleken: den behöver luft.
+
+37
+00:03:12,667 --> 00:03:18,502
+Med 5 lotter per ark finns gott
+om plats, med 10 blir det trångt.
+
+38
+00:03:18,582 --> 00:03:23,638
+Vi skriver titeln Körlotteriet,
+vinsterna och datumet.
+
+39
+00:03:23,718 --> 00:03:28,020
+Och klickar på ”Använd den här mallen”.
+
+40
+00:03:29,520 --> 00:03:34,600
+I nummersteget skriver vi 1 till 400.
+
+41
+00:03:35,100 --> 00:03:38,592
+Lite längre ner finns rutan vi söker.
+
+42
+00:03:38,672 --> 00:03:43,962
+Den heter ”Verifierings-QR-kod
+på varje lott”.
+
+43
+00:03:44,462 --> 00:03:49,193
+Du behöver inte göra koder på
+andra sajter. Det är fixat.
+
+44
+00:03:49,273 --> 00:03:54,514
+Kryssa i, så syns en kod på
+varje lott i förhandsvisningen.
+
+45
+00:03:54,594 --> 00:03:59,543
+De ser lika ut men är inte det:
+var och en har sitt nummer.
+
+46
+00:03:59,623 --> 00:04:04,281
+I ”QR-kodens placering” letar
+”Automatiskt” upp en ledig plats.
+
+47
+00:04:04,361 --> 00:04:08,144
+Eller välj ett av lottens fyra hörn.
+
+48
+00:04:08,224 --> 00:04:13,465
+Se: en jättekod i hörnet
+där numret redan står.
+
+49
+00:04:13,545 --> 00:04:19,630
+Sidan varnar att den täcker ett nummer.
+Tillbaka till automatiskt.
+
+50
+00:04:19,710 --> 00:04:22,983
+I ”QR-kodens storlek”
+väljer du hur stor den blir.
+
+51
+00:04:23,063 --> 00:04:28,304
+Lägger du in körens logga,
+kolla att båda får plats.
+
+52
+00:04:28,384 --> 00:04:33,261
+För liten, och äldre kameror får svårt.
+
+53
+00:04:33,341 --> 00:04:38,363
+För stor, och den tar plats
+från vinster och datum.
+
+54
+00:04:38,443 --> 00:04:44,900
+Osäker? Gör den lite större.
+Vi testar på papper snart.
+
+55
+00:04:45,400 --> 00:04:49,373
+Ett fält till: ”Lotteriets id-kod”.
+
+56
+00:04:49,453 --> 00:04:54,221
+Åtta tecken som sajten
+skapar för ditt lotteri.
+
+57
+00:04:54,301 --> 00:04:59,546
+Vad för? Tänk två jullotterier i samma by.
+
+58
+00:04:59,626 --> 00:05:04,951
+Körens och scouternas, båda med lott 25.
+
+59
+00:05:05,031 --> 00:05:10,196
+Samma namn och liknande
+nummer. Id-koden skiljer.
+
+60
+00:05:10,276 --> 00:05:14,727
+Det hjälper bara om folk
+vet vilken som är er.
+
+61
+00:05:14,807 --> 00:05:19,813
+Skriv den på affischen och på körens sida.
+
+62
+00:05:19,893 --> 00:05:26,218
+Den som skannar jämför och
+ser om det är samma lotteri.
+
+63
+00:05:26,298 --> 00:05:31,225
+Spara den säkert, du kan behöva den igen.
+
+64
+00:05:31,305 --> 00:05:35,993
+Blir en bunt blöt,
+skapa bara de numren igen.
+
+65
+00:05:36,073 --> 00:05:42,351
+För lika koder, samma
+namn och samma id-kod.
+
+66
+00:05:42,431 --> 00:05:48,700
+”Skapa en ny” ger en ny.
+Bara för ett annat lotteri.
+
+67
+00:05:49,200 --> 00:05:53,279
+Sista steget, som verkar minst viktigt.
+
+68
+00:05:53,359 --> 00:05:58,042
+Filnamnet: stanna upp en sekund.
+
+69
+00:05:58,122 --> 00:06:02,805
+Namnet visas på kodsidan
+som lotteriets namn.
+
+70
+00:06:02,885 --> 00:06:08,325
+Välj ett köparen känner igen:
+Körlotteriet, inte ”test 2”.
+
+71
+00:06:08,405 --> 00:06:13,240
+Accenter försvinner i koden,
+och namnet kapas vid tjugo tecken.
+
+72
+00:06:13,320 --> 00:06:18,608
+Med QR går högst 10 000
+nummer per beställning.
+
+73
+00:06:18,688 --> 00:06:24,127
+Mer? Gör två: 1 till 10
+000, och sedan resten.
+
+74
+00:06:24,207 --> 00:06:27,681
+Samma namn och id-kod i båda.
+
+75
+00:06:27,761 --> 00:06:34,251
+Våra 400 är långt ifrån.
+Vi klickar på ”Skapa PDF:er”.
+
+76
+00:06:36,751 --> 00:06:40,300
+Vi laddar ner och öppnar första filen.
+
+77
+00:06:40,380 --> 00:06:44,686
+Innan vi går klickar vi på
+”Spara till nästa gång”.
+
+78
+00:06:44,766 --> 00:06:49,676
+Alla val sparas, även QR och id-koden.
+
+79
+00:06:49,756 --> 00:06:56,700
+Bara i den här webbläsaren,
+så skriv upp id-koden.
+
+80
+00:06:57,200 --> 00:07:02,267
+Det som läses på skärmen läses
+inte alltid på papper. Testa.
+
+81
+00:07:02,347 --> 00:07:07,567
+Skriv ut första arket i verklig
+storlek på rätt skrivare.
+
+82
+00:07:07,647 --> 00:07:12,560
+Läs av med två mobiler, en av dem äldre.
+
+83
+00:07:12,640 --> 00:07:18,672
+Testa även på kvällen, i festens ljus.
+
+84
+00:07:19,172 --> 00:07:24,161
+Stämmer numret på sidan med det tryckta?
+
+85
+00:07:24,241 --> 00:07:28,309
+Går det inte, kolla tre
+saker i tur och ordning.
+
+86
+00:07:28,389 --> 00:07:33,533
+Storleken: förstora och
+skriv ut testarket igen.
+
+87
+00:07:33,613 --> 00:07:37,834
+Bläcket: kladdig eller
+blek kod går inte att läsa.
+
+88
+00:07:37,914 --> 00:07:43,789
+Klippet: saxen får inte ta något av rutan.
+
+89
+00:07:43,869 --> 00:07:49,704
+Spara testlotten för att jämföra senare.
+
+90
+00:07:49,784 --> 00:07:56,120
+Ska ett tryckeri göra det, ta med
+arket och be om ett likadant prov.
+
+91
+00:07:56,200 --> 00:08:00,710
+Koden är nyttig bara om
+folk vet att den finns.
+
+92
+00:08:00,790 --> 00:08:04,825
+Många tror att rutan är reklam.
+
+93
+00:08:04,905 --> 00:08:10,206
+Skriv på affischen:
+rikta kameran mot koden på din lott.
+
+94
+00:08:10,286 --> 00:08:15,983
+Visa gärna med en lott.
+Det tar tio sekunder.
+
+95
+00:08:16,063 --> 00:08:21,364
+Lär säljarna säga kort
+vad den är till för.
+
+96
+00:08:21,444 --> 00:08:27,062
+Till exempel: koden kommer från
+sajten där vi gjorde lotteriet.
+
+97
+00:08:27,142 --> 00:08:31,968
+Den visar nummer och namn
+att jämföra med pappret.
+
+98
+00:08:32,048 --> 00:08:37,716
+Och säg att den inte bevisar
+betalning: det står i listan.
+
+99
+00:08:37,796 --> 00:08:43,335
+Resten finns kvar på talonger och lista.
+
+100
+00:08:43,415 --> 00:08:49,820
+Där står vem som köpt varje
+nummer och vem som betalat.
+
+101
+00:08:49,900 --> 00:08:55,649
+Koden kommer till nytta
+även på ”Vinnarkort”.
+
+102
+00:08:55,729 --> 00:09:00,986
+Efter dragningen gör sidan
+ett blad med vinst och nummer.
+
+103
+00:09:01,066 --> 00:09:05,995
+Skriver du lotteriets
+namn får kortet QR-koden.
+
+104
+00:09:06,075 --> 00:09:10,428
+Använd samma namn och
+id-kod som på lotterna.
+
+105
+00:09:10,508 --> 00:09:16,340
+De i salen riktar kameran
+mot skärmen och läser numret.
+
+106
+00:09:16,420 --> 00:09:22,600
+Ett fint fotoögonblick,
+med vinsten bredvid.
+
+107
+00:09:23,100 --> 00:09:27,824
+En koll innan alla ark går till skrivaren.
+
+108
+00:09:27,904 --> 00:09:32,781
+QR är på och täcker inget
+nummer, vinst eller datum.
+
+109
+00:09:32,861 --> 00:09:36,060
+Namnet är det köparen känner till.
+
+110
+00:09:36,140 --> 00:09:39,873
+Id-koden är sparad och står på affischen.
+
+111
+00:09:39,953 --> 00:09:44,144
+Numren går från första
+till sista, utan luckor.
+
+112
+00:09:44,224 --> 00:09:47,652
+Testarket lästes av två mobiler.
+
+113
+00:09:47,732 --> 00:09:53,837
+Och tillståndet: fråga kommunen.
+
+114
+00:09:53,917 --> 00:09:59,099
+I beskrivningen finns länkar
+till generatorn och nummerguiden.
+
+115
+00:09:59,179 --> 00:10:04,895
+På kanalen finns en video om en
+dragning alla kan kontrollera.
+
+116
+00:10:04,975 --> 00:10:08,000
+Tills dess, lycka till.

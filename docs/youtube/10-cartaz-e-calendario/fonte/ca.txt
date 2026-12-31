@@ -1,0 +1,109 @@
+001| A quina hora és? On és? I dissabte també n'hi ha?
+002| Qui organitza una festa respon això desenes de vegades al dia.
+003| Dos fulls de paper responen per vosaltres: un cartell i un calendari.
+004| El cartell crida la gent. El calendari diu què hi ha a cada hora.
+005| Farem tots dos al {n:app_nome}, al navegador, sense compte.
+006| L'exemple és inventat: la fira del llibre d'una biblioteca, de tres dies.
+007| Abans de l'ordinador, feu una llista de tot el que passarà.
+008| De cada cosa, quatre respostes: què, quin dia, a quina hora i on.
+009| Pregunteu a cada grup quant temps necessita per muntar i desmuntar.
+010| Aquest temps quasi sempre s'oblida, i endarrereix tota la tarda.
+011| Si falta una resposta, truqueu ja a qui la sap.
+012| És més fàcil canviar una línia a llapis que trenta cartells al carrer.
+013| La nostra fira té dos llocs: l'auditori i el jardí.
+014| Hi ha contes, un taller, un concert i el sorteig de la rifa.
+015| Comencem pel calendari, perquè mostra si el programa funciona.
+016| Només després en traiem el millor per al cartell.
+017| La pàgina es diu {t:web_calendario_titulo}.
+018| La primera tria: una setmana tipus o dies amb data.
+019| La setmana tipus és per al que es repeteix, com els entrenaments.
+020| La fira és un sol cop, així que triem dies amb data.
+021| Si el programa pot canviar, comenceu igual: aquí tot es corregeix.
+022| Posem les tres dates: divendres, dissabte i diumenge.
+023| Si en calen més, hi ha el botó {t:web_calendario_mais_dia}.
+024| Surten amb el dia de la setmana, perquè ningú s'equivoqui.
+025| Cada dia pot tenir un nom. Divendres és el dia de les escoles.
+026| Si un dia és festiu, aquesta casella marca que no hi ha res.
+027| Ara les activitats. Primer els contes, de deu a onze, al jardí.
+028| Es fa els tres dies, així que els marquem tots tres aquí sota.
+029| La fi és opcional, però ajuda els pares a saber quan tornar.
+030| S'escriu un cop i surt tres. És el gran avantatge d'aquesta pàgina.
+031| A la dreta, el full es va component mentre escriviu.
+032| Amb {t:web_calendario_mais_atividade} afegim el taller de dissabte.
+033| Si no sabeu l'hora, podeu dir només al matí o a la tarda.
+034| Nosaltres ho sabem: de 15 a 17, a l'auditori.
+035| Falta el concert, també dissabte, a dos quarts de cinc, allà.
+036| I surt un avís: el taller i el concert coincideixen al mateix lloc.
+037| Un taller amb tisores i un grup muntant el so alhora.
+038| Sobre el paper ningú no se n'havia adonat.
+039| Passem el concert a dos quarts de sis, i l'avís desapareix.
+040| Queda mitja hora entre tots dos, per recollir taules i afinar.
+041| L'avís només surt si escriviu el lloc igual a totes dues.
+042| Decidiu ja com es diu cada lloc, i no ho canvieu a mitges.
+043| Per acabar, el sorteig de la rifa, diumenge a les sis de la tarda.
+044| Activem {t:web_calendario_destaque}: ningú no s'ho vol perdre.
+045| Triem un disseny i escrivim el títol: Fira del Llibre.
+046| A {t:web_calendario_disposicao} hi ha dues maneres d'ordenar el programa.
+047| La llista mostra un dia rere l'altre. Es llegeix com un menú.
+048| La graella posa els dies de costat i les hores de dalt a baix.
+049| Amb poques activitats, la llista és més clara. Amb moltes, la graella.
+050| La nostra fira en té poques, així que ens quedem la llista.
+051| Falta triar el paper, segons on anirà el full.
+052| En A3 va a l'entrada. En A5 cap a la mà de cada visitant.
+053| Podeu amagar l'hora de fi o el lloc si el full queda massa ple.
+054| Abans de desar, llegiu el programa en veu alta a algú.
+055| Els errors que els ulls ja no veuen, les orelles els cacen.
+056| Ja està. Cliquem {t:web_precario_pdf} i desem el fitxer.
+057| Un parèntesi, per a qui té un horari fix i no una festa.
+058| Un club, una catequesi, un centre de dia o una escola de música.
+059| Trieu {c:web_calendario_semana_tipo}: dies en lloc de dates.
+060| Els petits entrenen dilluns, dimecres i divendres, a les 18.30.
+061| Els grans, dimarts i dijous, una hora més tard.
+062| Dues activitats escrites, i la setmana està feta.
+063| Aquí guanya la graella: es veu de seguida quines hores són lliures.
+064| S'imprimeix al setembre i es queda a la paret fins a l'estiu.
+065| Tornem a la fira del llibre.
+066| Ara el cartell, i aquí la regla és una altra: dir poc.
+067| La temptació és copiar tot el programa. No ho feu.
+068| Qui passa mira tres segons. Ha d'entendre què, quan i on.
+069| Són els quatre primers camps: títol, subtítol, data i hora, i lloc.
+070| Si no escriviu res, surt un exemple. No l'imprimiu per error.
+071| Fira del Llibre. Biblioteca de la Vall. De divendres a diumenge, de 10 a 19.
+072| A {c:web_cartaz_programa} hi posem tres coses, les que més atrauen.
+073| Els contes, el concert i el sorteig, cadascun amb la seva hora.
+074| La resta és al calendari, a l'entrada. El cartell no ho ha de dir tot.
+075| I en una línia lliure, el que més pregunten: entrada lliure.
+076| Trieu el disseny del calendari, perquè es vegi que és la mateixa festa.
+077| Els dos fulls estaran junts a la mateixa porta.
+078| Podeu canviar els tres colors i afegir el logotip de l'organitzador.
+079| També podeu posar una foto vostra cobrint tot el fons.
+080| La foto només va al fitxer. El web no se la queda.
+081| Trieu-ne una amb poc detall, i només si la podeu fer servir.
+082| Al nostre, amb el disseny n'hi ha prou. Traiem la foto.
+083| Falta una cosa petita i molt útil: {t:web_cartaz_link}.
+084| Enganxem l'adreça de la biblioteca, i el cartell guanya un codi QR.
+085| A {t:web_cartaz_link_legenda} diem què hi ha: programa complet.
+086| Així, qui en vulgui saber més no ha de recordar cap adreça.
+087| Un codi sense explicació quasi ningú no l'obre.
+088| El cartell surt en A4, A3 o A2, i la lletra creix amb el paper.
+089| Deseu el PDF per imprimir i la imatge per al mòbil.
+090| L'A4 s'imprimeix a casa. L'A3 i l'A2, en una copisteria.
+091| Si va al carrer, demaneu paper gruixut o poseu-lo en una funda de plàstic.
+092| Enganxeu-ne un en A4 en una porta. Es llegeix des de l'altra vorera?
+093| Apunteu el mòbil al codi i comproveu que obre la pàgina correcta.
+094| Feu aquesta prova en paper. A la pantalla tot sembla llegible.
+095| Demaneu a algú de fora que us digui quan és la fira.
+096| Per a xarxes i grups, feu servir {t:web_precario_imagem}.
+097| Envieu la imatge una setmana abans i un altre cop la vigília.
+098| Quinze cartells ben posats valen més que cinquanta a l'atzar.
+099| Trieu llocs on la gent s'atura: el forn, l'escola, la parada.
+100| Abans d'enganxar al carrer, pregunteu si cal permís en aquell lloc.
+101| Ara, quan soni el telèfon, la resposta ja és a la porta.
+102| I ja està: un cartell per cridar, un calendari per orientar.
+103| Feu primer el calendari, encara que només ensenyeu el cartell.
+104| És ell que ens va mostrar el concert a sobre del taller.
+105| Si canvia una hora, corregiu els dos fulls i canvieu els penjats.
+106| Acabada la festa, traieu els cartells. El poble ho agraeix.
+107| Els enllaços a les dues pàgines són a la descripció.
+108| Si hi ha menjar, mireu el vídeo de la llista de preus i els vals.
+109| Bona festa.

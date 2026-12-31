@@ -1,0 +1,536 @@
+1
+00:00:00,000 --> 00:00:03,446
+Hoe laat is het? Waar is het?
+En is het zaterdag ook?
+
+2
+00:00:03,526 --> 00:00:08,539
+Wie een feest organiseert,
+hoort dat tientallen keren per dag.
+
+3
+00:00:08,619 --> 00:00:13,631
+Twee bladen antwoorden voor je:
+een affiche en een programma.
+
+4
+00:00:13,711 --> 00:00:19,194
+De affiche trekt mensen.
+Het programma zegt wat er wanneer is.
+
+5
+00:00:19,274 --> 00:00:24,600
+We maken beide in de Loterijgenerator,
+in de browser, zonder account.
+
+6
+00:00:24,680 --> 00:00:31,900
+Ons voorbeeld is verzonnen: een driedaagse
+boekenmarkt van een bibliotheek.
+
+7
+00:00:32,400 --> 00:00:37,317
+Maak vóór de computer een
+lijst van alles wat er gebeurt.
+
+8
+00:00:37,397 --> 00:00:42,929
+Bij elk punt vier antwoorden:
+wat, welke dag, hoe laat en waar.
+
+9
+00:00:43,009 --> 00:00:48,079
+Vraag elke groep hoeveel tijd ze nodig
+heeft om op te bouwen en af te breken.
+
+10
+00:00:48,159 --> 00:00:53,614
+Die tijd wordt bijna altijd vergeten
+en vertraagt de hele middag.
+
+11
+00:00:53,694 --> 00:00:57,458
+Ontbreekt een antwoord,
+bel meteen wie het weet.
+
+12
+00:00:57,538 --> 00:01:02,609
+Een potloodregel wijzigen is
+makkelijker dan dertig affiches.
+
+13
+00:01:02,689 --> 00:01:06,760
+Onze markt heeft twee plekken:
+de zaal en de tuin.
+
+14
+00:01:06,840 --> 00:01:13,411
+Er is voorleesuur, een workshop,
+een concert en de loterijtrekking.
+
+15
+00:01:13,491 --> 00:01:19,099
+We beginnen met het programma,
+want dat toont of het klopt.
+
+16
+00:01:19,179 --> 00:01:24,520
+Pas daarna halen we er het
+beste uit voor de affiche.
+
+17
+00:01:24,600 --> 00:01:28,010
+De pagina heet “Activiteitenkalender”.
+
+18
+00:01:28,090 --> 00:01:32,585
+Eerste keuze:
+een standaardweek of dagen met datum.
+
+19
+00:01:32,665 --> 00:01:38,014
+De standaardweek is voor wat
+terugkomt, zoals clubtrainingen.
+
+20
+00:01:38,094 --> 00:01:42,900
+De markt is eenmalig,
+dus kiezen we dagen met datum.
+
+21
+00:01:42,980 --> 00:01:48,328
+Kan het nog veranderen? Begin toch:
+hier corrigeer je alles.
+
+22
+00:01:48,408 --> 00:01:52,128
+We zetten de drie data:
+vrijdag, zaterdag en zondag.
+
+23
+00:01:52,208 --> 00:01:56,006
+Heb je er meer nodig,
+dan is er “Dag toevoegen”.
+
+24
+00:01:56,086 --> 00:02:00,891
+Met de weekdag erbij,
+zodat niemand zich vergist.
+
+25
+00:02:00,971 --> 00:02:05,157
+Elke dag kan een naam hebben.
+Vrijdag is schooldag.
+
+26
+00:02:05,237 --> 00:02:11,700
+Is een dag een feestdag,
+dan zegt dit vakje dat er niets is.
+
+27
+00:02:12,200 --> 00:02:18,071
+Nu de activiteiten. Eerst het
+voorleesuur, tien tot elf, in de tuin.
+
+28
+00:02:18,151 --> 00:02:22,953
+Het is alle drie de dagen,
+dus vinken we ze hier aan.
+
+29
+00:02:23,033 --> 00:02:28,446
+Het einduur is optioneel,
+maar helpt ouders bij het ophalen.
+
+30
+00:02:28,526 --> 00:02:33,634
+Eén keer typen, drie keer zichtbaar.
+Dat is het grote voordeel hier.
+
+31
+00:02:33,714 --> 00:02:37,601
+Rechts ontstaat het blad terwijl je typt.
+
+32
+00:02:37,681 --> 00:02:41,950
+Met “Activiteit toevoegen” voegen
+we de workshop van zaterdag toe.
+
+33
+00:02:42,030 --> 00:02:47,061
+Weet je het uur nog niet,
+zeg dan alleen voor- of namiddag.
+
+34
+00:02:47,141 --> 00:02:50,113
+Wij weten het: 15 tot 17 uur, in de zaal.
+
+35
+00:02:50,193 --> 00:02:56,804
+Nu het concert, ook zaterdag,
+half vijf, in de zaal.
+
+36
+00:02:57,304 --> 00:03:02,564
+En hier een waarschuwing: workshop en
+concert overlappen op dezelfde plek.
+
+37
+00:03:02,644 --> 00:03:07,905
+De zaal zou een workshop met scharen
+en een opbouwende band hebben.
+
+38
+00:03:07,985 --> 00:03:11,490
+Op papier had niemand dat gezien.
+
+39
+00:03:11,570 --> 00:03:16,297
+We zetten het concert om half
+zes en de waarschuwing verdwijnt.
+
+40
+00:03:16,377 --> 00:03:22,171
+Een half uur ertussen,
+om tafels te ruimen en te stemmen.
+
+41
+00:03:22,251 --> 00:03:27,130
+De waarschuwing komt alleen als
+de plek identiek geschreven is.
+
+42
+00:03:27,210 --> 00:03:32,013
+Beslis dus nu hoe elke plek heet,
+en verander dat niet meer.
+
+43
+00:03:32,093 --> 00:03:36,285
+Tot slot de loterijtrekking,
+zondag om zes uur 's avonds.
+
+44
+00:03:36,365 --> 00:03:42,900
+We zetten “Uitgelicht” aan:
+dat moment wil niemand missen.
+
+45
+00:03:43,400 --> 00:03:47,985
+We kiezen een ontwerp en
+typen de titel: Boekenmarkt.
+
+46
+00:03:48,065 --> 00:03:52,261
+Bij “Indeling” zijn er twee
+manieren om te ordenen.
+
+47
+00:03:52,341 --> 00:03:57,159
+De lijst toont dag na dag.
+Ze leest als een menukaart.
+
+48
+00:03:57,239 --> 00:04:02,057
+Het raster zet dagen naast elkaar
+en uren van boven naar onder.
+
+49
+00:04:02,137 --> 00:04:07,655
+Bij weinig activiteiten is de lijst
+helderder, bij veel het raster.
+
+50
+00:04:07,735 --> 00:04:11,931
+Wij hebben er weinig,
+dus houden we de lijst.
+
+51
+00:04:12,011 --> 00:04:16,985
+Nu het papier, dat hangt
+af van waar het blad komt.
+
+52
+00:04:17,065 --> 00:04:21,728
+A3 bij de ingang. A5 past in
+de hand van elke bezoeker.
+
+53
+00:04:21,808 --> 00:04:27,092
+Je kunt het einduur of de plek
+verbergen als het te vol wordt.
+
+54
+00:04:27,172 --> 00:04:31,835
+Lees het programma voor het
+bewaren hardop aan iemand voor.
+
+55
+00:04:31,915 --> 00:04:36,033
+Wat de ogen niet meer zien, horen de oren.
+
+56
+00:04:36,113 --> 00:04:42,900
+Klaar. We klikken op “PDF downloaden”
+en bewaren het bestand.
+
+57
+00:04:44,400 --> 00:04:49,284
+Even tussendoor, voor wie geen
+feest heeft maar een vast rooster.
+
+58
+00:04:49,364 --> 00:04:54,404
+Een sportclub, jeugdgroep,
+dagcentrum of muziekschool.
+
+59
+00:04:54,484 --> 00:04:59,135
+Kies “Standaardweek”: in plaats
+van data krijg je weekdagen.
+
+60
+00:04:59,215 --> 00:05:04,720
+De jongsten trainen maandag,
+woensdag en vrijdag om half zeven.
+
+61
+00:05:04,800 --> 00:05:10,072
+De ouderen dinsdag en
+donderdag, een uur later.
+
+62
+00:05:10,152 --> 00:05:14,106
+Twee activiteiten typen
+en de week is klaar.
+
+63
+00:05:14,186 --> 00:05:18,992
+Hier wint het raster van de lijst:
+vrije uren zie je meteen.
+
+64
+00:05:19,072 --> 00:05:24,603
+Print in september en
+het hangt tot de zomer.
+
+65
+00:05:24,683 --> 00:05:28,120
+Terug naar de boekenmarkt.
+
+66
+00:05:28,200 --> 00:05:32,166
+Nu de affiche, en hier geldt
+iets anders: zeg weinig.
+
+67
+00:05:32,246 --> 00:05:35,901
+Je wilt het hele programma
+overnemen. Doe het niet.
+
+68
+00:05:35,981 --> 00:05:41,737
+Voorbijgangers kijken drie seconden:
+wat, wanneer en waar.
+
+69
+00:05:41,817 --> 00:05:47,339
+Dat zijn de vier eerste velden:
+titel, ondertitel, datum en uur, plek.
+
+70
+00:05:47,419 --> 00:05:53,175
+Typ je niets, dan staat er een voorbeeld.
+Print dat niet per ongeluk.
+
+71
+00:05:53,255 --> 00:05:59,011
+Boekenmarkt. Bibliotheek De Vallei.
+Vrijdag tot zondag, 10 tot 19 uur.
+
+72
+00:05:59,091 --> 00:06:03,758
+Bij “Programma” zetten we maar
+drie dingen, de grootste trekkers.
+
+73
+00:06:03,838 --> 00:06:08,738
+Voorleesuur, concert en
+trekking, elk met zijn uur.
+
+74
+00:06:08,818 --> 00:06:14,184
+De rest hangt bij de ingang.
+De affiche moet niet alles zeggen.
+
+75
+00:06:14,264 --> 00:06:20,900
+En op een vrije regel wat
+iedereen vraagt: gratis toegang.
+
+76
+00:06:21,400 --> 00:06:26,576
+Kies hetzelfde ontwerp als het programma,
+dan is het hetzelfde feest.
+
+77
+00:06:26,656 --> 00:06:30,056
+De twee bladen hangen
+samen op dezelfde deur.
+
+78
+00:06:30,136 --> 00:06:34,646
+Je kunt de drie kleuren
+wijzigen en het logo toevoegen.
+
+79
+00:06:34,726 --> 00:06:38,866
+Je kunt ook een eigen foto als
+hele achtergrond gebruiken.
+
+80
+00:06:38,946 --> 00:06:43,234
+De foto komt alleen in het bestand.
+De site houdt ze niet.
+
+81
+00:06:43,314 --> 00:06:48,416
+Kies een rustige foto,
+en alleen als je ze mag gebruiken.
+
+82
+00:06:48,496 --> 00:06:51,970
+Bij ons volstaat het ontwerp.
+We halen de foto weg.
+
+83
+00:06:52,050 --> 00:06:56,412
+Nog iets kleins maar handigs:
+“Link (voor de QR-code)”.
+
+84
+00:06:56,492 --> 00:07:01,890
+Plak het adres van de bibliotheeksite
+erin en de affiche krijgt een QR-code.
+
+85
+00:07:01,970 --> 00:07:06,702
+Bij “Onderschrift van de link” zeggen
+we wat erachter zit: volledig programma.
+
+86
+00:07:06,782 --> 00:07:11,514
+Zo hoeft niemand een adres te onthouden.
+
+87
+00:07:11,594 --> 00:07:16,500
+Een code zonder uitleg
+opent bijna niemand.
+
+88
+00:07:17,000 --> 00:07:21,534
+De affiche is er in A4,
+A3 of A2, en de tekst groeit mee.
+
+89
+00:07:21,614 --> 00:07:26,069
+Hou de PDF voor de druk en de
+afbeelding voor de telefoon.
+
+90
+00:07:26,149 --> 00:07:30,917
+A4 print je thuis.
+A3 en A2 in een copyshop.
+
+91
+00:07:30,997 --> 00:07:36,782
+Voor buiten: dik papier
+of een plastic hoes.
+
+92
+00:07:36,862 --> 00:07:41,864
+Hang er één op A4 aan een deur.
+Lees je het van de overkant?
+
+93
+00:07:41,944 --> 00:07:46,869
+Richt je telefoon op de code en
+kijk of de juiste pagina opent.
+
+94
+00:07:46,949 --> 00:07:51,170
+Doe die test op papier.
+Op het scherm lijkt alles leesbaar.
+
+95
+00:07:51,250 --> 00:07:56,878
+Vraag iemand die niet
+meehielp wanneer de markt is.
+
+96
+00:07:56,958 --> 00:08:01,335
+Voor sociale media en groepen:
+“Afbeelding downloaden”.
+
+97
+00:08:01,415 --> 00:08:05,636
+Stuur de afbeelding een week
+ervoor en nog eens de dag voordien.
+
+98
+00:08:05,716 --> 00:08:10,875
+Vijftien goed geplaatste affiches
+verslaan vijftig lukrake.
+
+99
+00:08:10,955 --> 00:08:16,270
+Kies plekken waar mensen stoppen:
+bakker, school, bushalte.
+
+100
+00:08:16,350 --> 00:08:23,715
+Vraag voor het ophangen of
+daar een toestemming nodig is.
+
+101
+00:08:24,215 --> 00:08:28,827
+Gaat nu de telefoon, dan staat
+het antwoord al op de deur.
+
+102
+00:08:28,907 --> 00:08:33,597
+Klaar: een affiche die roept,
+een programma dat wijst.
+
+103
+00:08:33,677 --> 00:08:38,367
+Maak eerst het programma,
+ook als je alleen de affiche toont.
+
+104
+00:08:38,447 --> 00:08:42,589
+Dat toonde ons het concert
+bovenop de workshop.
+
+105
+00:08:42,669 --> 00:08:47,828
+Verandert een uur, verbeter beide
+bladen en vervang wat al hangt.
+
+106
+00:08:47,908 --> 00:08:52,911
+Haal na het feest de affiches weg.
+Je buurt is dankbaar.
+
+107
+00:08:52,991 --> 00:08:56,977
+De links naar beide pagina's
+staan in de beschrijving.
+
+108
+00:08:57,057 --> 00:09:02,138
+Is er eten op je feest? Bekijk de
+video over prijslijst en bonnen.
+
+109
+00:09:02,218 --> 00:09:04,500
+Veel plezier.

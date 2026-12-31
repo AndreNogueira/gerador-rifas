@@ -1,0 +1,116 @@
+001| Este bilhete tem um quadradinho no canto. Vou apontar a câmera para ele.
+002| O celular abriu uma página que diz {t:web_qr_valido} e o número do bilhete.
+003| Neste vídeo vemos como colocar um código desses em cada bilhete de uma rifa.
+004| E vemos o que essa página confirma, para explicar a quem compra.
+005| Usamos o {n:app_nome}, no navegador, sem criar conta.
+006| O exemplo é inventado: um coral que vende 400 bilhetes para pagar uma viagem.
+007| Vamos começar pelo fim: a página que abre no celular de quem compra.
+008| A primeira linha diz {t:web_qr_valido}.
+009| Quer dizer que o código foi emitido por este site, para este bilhete.
+010| A segunda linha é o número. Compare com o impresso: precisam ser iguais.
+011| É o mesmo número que está no canhoto, do lado de quem vendeu.
+012| Se a rifa tiver séries, a letra também aparece, antes do número.
+013| Depois vem o nome da rifa e o {t:web_qr_id}. Já chegamos lá.
+014| E se alguém trocar uma letra ou um algarismo no código?
+015| A página responde de outro jeito: {t:web_qr_invalido}.
+016| Cada código leva uma assinatura feita pelo site. Mexer nele a estraga.
+017| Por isso, um número digitado ao acaso não passa por código do site.
+018| A página aparece no idioma do celular, se for um dos 23 do site.
+019| E é leve: abre rápido, mesmo no meio de uma feira com sinal fraco.
+020| Teste com o seu celular, quando tiver o primeiro bilhete impresso.
+021| Quem compra não instala nada nem digita nada. Basta a câmera.
+022| Embaixo do resultado tem um aviso, e vale a pena ler com calma.
+023| O código não prova que o bilhete foi pago, nem que ganhou.
+024| Isso é com quem organiza a rifa, e fica na lista de vendas.
+025| Ele também não separa o original de uma cópia.
+026| Um bilhete copiado, ou refeito por outra pessoa, mostra o mesmo código.
+027| Por isso, em caso de dúvida, quem decide é a organização.
+028| No sorteio, confira o número com o canhoto e com o nome na lista.
+029| Guarde os canhotos e a lista até o prêmio ser entregue.
+030| Você já sabe o que vai aparecer no celular de quem compra.
+031| Vamos então fazer os bilhetes do coral. Primeiro, o desenho.
+032| O código QR funciona quando o modelo tem um só bilhete, repetido na folha.
+033| É o caso dos desenhos prontos do site e de quem faz um bilhete só no Canva.
+034| Se o seu PDF já traz a folha inteira montada, a opção não aparece.
+035| Nesse caso, exporte um bilhete só e deixe o gerador encher a folha.
+036| Sobre o tamanho, já pense no código: ele precisa de espaço para respirar.
+037| Com 5 bilhetes por folha sobra lugar. Com 10, fica tudo mais apertado.
+038| Digitamos o título, Rifa do Coro, os prêmios e a data do sorteio.
+039| E clicamos em {t:web_galeria_usar}.
+040| No passo dos números, digitamos de 1 até 400.
+041| Um pouco mais abaixo está a caixa que procuramos.
+042| Chama-se {t:web_qr}.
+043| Não precisa criar nenhum código em outro site. Isso já está resolvido.
+044| Marcamos a caixa, e na pré-visualização aparece um código em cada bilhete.
+045| Parecem todos iguais, mas não são: cada um leva o próprio número.
+046| Em {t:web_qr_posicao}, a opção {t:web_precario_auto} procura um espaço livre.
+047| Se preferir, escolha um dos quatro cantos do bilhete.
+048| Veja o que acontece com um código enorme, no canto onde já está o número.
+049| O site avisa que ele cobre um número da rifa. Voltamos ao automático.
+050| Em {t:web_qr_tamanho} você decide quanto espaço ele ocupa.
+051| Se também colocar o logotipo do coral, veja se cabem os dois sem encostar.
+052| Se for pequeno demais, as câmeras mais antigas têm dificuldade para ler.
+053| Grande demais, ele rouba espaço dos prêmios e da data, que também importam.
+054| Na dúvida, faça um pouco maior. Já vamos testar no papel.
+055| Falta explicar este campo: {t:web_qr_id}.
+056| São oito letras e algarismos que o site cria para a sua rifa.
+057| Para que servem? Imagine duas rifas de Natal na mesma cidade.
+058| Uma é do coral, a outra é dos escoteiros, e as duas têm o bilhete 25.
+059| Têm o mesmo nome e números parecidos. O identificador é diferente.
+060| Mas isso só funciona se as pessoas souberem qual é o seu.
+061| Escreva no cartaz e na página do coral, à vista de quem compra.
+062| Quem ler o código no bilhete compara os dois e vê se é a mesma rifa.
+063| E guarde em um lugar seguro, porque ainda pode precisar.
+064| Se um bloco molhar, você volta ao site e gera só esses números.
+065| Para saírem iguais, use o mesmo nome e o mesmo identificador.
+066| O botão {t:web_qr_id_novo} cria um novo. Use só para outra rifa.
+067| Falta só o último passo, que parece o menos importante.
+068| Chegamos ao nome dos arquivos, e aqui vale parar um segundo.
+069| É esse nome que aparece na página do código, como nome da rifa.
+070| Escreva um nome que o comprador reconheça: Rifa do Coro, e não «teste 2».
+071| No código, os acentos somem, e o nome é cortado em vinte letras.
+072| Sobre quantidade, com QR há um limite de 10 000 números por pedido.
+073| Para mais que isso, faça dois pedidos: de 1 a 10 000, e daí para frente.
+074| Nos dois, o mesmo nome e o mesmo identificador.
+075| Nossos 400 estão muito longe disso. Clicamos em {t:gerar}.
+076| Baixamos os arquivos e abrimos o primeiro.
+077| Antes de sair, clicamos em {t:web_guardados_guardar}.
+078| Ficam salvas todas as opções, inclusive o QR e o identificador.
+079| Fica salvo só neste navegador, então anote o identificador à parte.
+080| Um código que se lê na tela pode não se ler no papel. Teste sempre.
+081| Imprima a primeira folha em tamanho real, na impressora que vai usar.
+082| Leia com dois celulares diferentes, um deles dos mais antigos.
+083| Teste também à noite, com a luz que vai ter na festa.
+084| Veja se o número na página é o mesmo que está impresso no bilhete.
+085| Se a leitura falhar, veja três coisas, nesta ordem.
+086| O tamanho: aumente no gerador e imprima de novo a folha de teste.
+087| A tinta: um código borrado ou muito claro não se lê.
+088| E o corte: a tesoura não pode levar um pedaço do quadrado.
+089| Guarde esse bilhete de teste. Serve para comparar com os próximos.
+090| Se vai para uma gráfica, leve essa folha e peça uma prova igual.
+091| O código só é útil se as pessoas souberem que ele está ali.
+092| Muita gente vê o quadrado e pensa que é propaganda.
+093| Coloque uma frase no cartaz: aponte a câmera para o código do seu bilhete.
+094| Você também pode mostrar como se faz, com um bilhete na mão. São dez segundos.
+095| E ensine quem vende a responder, em poucas palavras, para que serve.
+096| Pode ser assim: mostra que este código saiu do site onde fizemos a rifa.
+097| E mostra o número e o nome da rifa, para comparar com o papel.
+098| E diga também que não prova o pagamento: isso está na lista.
+099| O resto do trabalho continua onde sempre esteve: nos canhotos e na lista.
+100| É ali que fica anotado quem comprou cada número e quem já pagou.
+101| Há ainda um lugar onde o mesmo código ajuda: o {t:web_cartao_titulo}.
+102| Depois do sorteio, o site faz uma página com o prêmio e o número.
+103| Se você digitar o nome da rifa, o cartão leva também o código QR.
+104| Use o mesmo nome e o mesmo identificador dos bilhetes.
+105| Quem está na sala aponta a câmera para o telão e lê o número no celular.
+106| É um bom momento para a foto, com o prêmio do lado.
+107| Vamos revisar, antes de mandar todas as folhas para a impressora.
+108| O QR está ligado e não cobre o número, nem os prêmios, nem a data.
+109| O nome da rifa é o que o comprador conhece.
+110| O identificador está salvo e escrito no cartaz.
+111| Os números vão do primeiro ao último, sem faltar nenhum.
+112| A folha de teste foi lida por dois celulares.
+113| E a autorização está resolvida. No Brasil, confira no Ministério da Fazenda.
+114| Na descrição tem o link do gerador e do guia de numeração.
+115| No canal há também um vídeo sobre o sorteio, que todos podem conferir.
+116| Até lá, boas vendas.

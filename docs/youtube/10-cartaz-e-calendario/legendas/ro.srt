@@ -1,0 +1,536 @@
+1
+00:00:00,000 --> 00:00:03,446
+La ce oră e? Unde e? Și sâmbătă se ține?
+
+2
+00:00:03,526 --> 00:00:08,539
+Cine organizează o serbare răspunde
+la asta de zeci de ori pe zi.
+
+3
+00:00:08,619 --> 00:00:13,631
+Două foi răspund în locul tău:
+un afiș și un calendar.
+
+4
+00:00:13,711 --> 00:00:19,194
+Afișul cheamă lumea.
+Calendarul spune ce e la fiecare oră.
+
+5
+00:00:19,274 --> 00:00:24,600
+Le facem pe amândouă în Generator
+de tombolă, în browser, fără cont.
+
+6
+00:00:24,680 --> 00:00:31,900
+Exemplul e inventat: târgul de carte
+al unei biblioteci, de trei zile.
+
+7
+00:00:32,400 --> 00:00:37,317
+Înainte de calculator, fă o
+listă cu tot ce se va întâmpla.
+
+8
+00:00:37,397 --> 00:00:42,929
+Pentru fiecare, patru răspunsuri:
+ce, în ce zi, la ce oră și unde.
+
+9
+00:00:43,009 --> 00:00:48,079
+Întreabă fiecare grup cât îi ia
+să pregătească și să strângă.
+
+10
+00:00:48,159 --> 00:00:53,614
+Timpul ăsta se uită aproape mereu
+și întârzie toată după-amiaza.
+
+11
+00:00:53,694 --> 00:00:57,458
+Dacă lipsește un răspuns,
+sună chiar acum pe cine îl știe.
+
+12
+00:00:57,538 --> 00:01:02,609
+Mai ușor schimbi un rând cu
+creionul decât treizeci de afișe.
+
+13
+00:01:02,689 --> 00:01:06,760
+Târgul nostru are două locuri:
+auditoriul și grădina.
+
+14
+00:01:06,840 --> 00:01:13,411
+Sunt povești, un atelier,
+un concert și tragerea tombolei.
+
+15
+00:01:13,491 --> 00:01:19,099
+Începem cu calendarul, pentru
+că arată dacă programul merge.
+
+16
+00:01:19,179 --> 00:01:24,520
+Abia apoi luăm din el ce
+e mai bun pentru afiș.
+
+17
+00:01:24,600 --> 00:01:28,010
+Pagina se numește
+„Calendar de activități”.
+
+18
+00:01:28,090 --> 00:01:32,585
+Prima alegere: o săptămână
+tip sau zile cu dată.
+
+19
+00:01:32,665 --> 00:01:38,014
+Săptămâna tip e pentru ce se repetă,
+ca antrenamentele unui club.
+
+20
+00:01:38,094 --> 00:01:42,900
+Târgul e o singură dată,
+deci alegem zile cu dată.
+
+21
+00:01:42,980 --> 00:01:48,328
+Dacă programul se mai poate schimba,
+începe oricum: totul se corectează.
+
+22
+00:01:48,408 --> 00:01:52,128
+Punem cele trei date:
+vineri, sâmbătă și duminică.
+
+23
+00:01:52,208 --> 00:01:56,006
+Dacă îți trebuie mai multe,
+ai butonul „Adăugați o zi”.
+
+24
+00:01:56,086 --> 00:02:00,891
+Apar cu ziua săptămânii,
+ca să nu greșească nimeni.
+
+25
+00:02:00,971 --> 00:02:05,157
+Fiecare zi poate avea un nume.
+Vineri e ziua școlilor.
+
+26
+00:02:05,237 --> 00:02:11,700
+Dacă o zi e liberă, căsuța
+asta arată că nu e nimic.
+
+27
+00:02:12,200 --> 00:02:18,071
+Activitățile. Întâi poveștile,
+de la zece la unsprezece, în grădină.
+
+28
+00:02:18,151 --> 00:02:22,953
+Sunt în toate trei zilele,
+deci le bifăm aici jos.
+
+29
+00:02:23,033 --> 00:02:28,446
+Sfârșitul e opțional, dar părinții
+știu când să vină după copii.
+
+30
+00:02:28,526 --> 00:02:33,634
+Scrii o dată și apare de trei ori.
+Marele avantaj al paginii.
+
+31
+00:02:33,714 --> 00:02:37,601
+În dreapta, foaia se
+compune în timp ce scrii.
+
+32
+00:02:37,681 --> 00:02:41,950
+Cu „Adăugați o activitate”
+punem atelierul de sâmbătă.
+
+33
+00:02:42,030 --> 00:02:47,061
+Dacă nu știi ora, poți scrie
+doar dimineața sau după-amiaza.
+
+34
+00:02:47,141 --> 00:02:50,113
+Noi știm: de la 15 la 17, în auditoriu.
+
+35
+00:02:50,193 --> 00:02:56,804
+Urmează concertul, tot sâmbătă,
+la patru și jumătate, tot acolo.
+
+36
+00:02:57,304 --> 00:03:02,564
+Și apare un avertisment: atelierul și
+concertul se suprapun în același loc.
+
+37
+00:03:02,644 --> 00:03:07,905
+Un atelier cu foarfeci și o
+trupă care își pune sunetul.
+
+38
+00:03:07,985 --> 00:03:11,490
+Pe hârtie nu observase nimeni.
+
+39
+00:03:11,570 --> 00:03:16,297
+Mutăm concertul la cinci și
+jumătate și avertismentul dispare.
+
+40
+00:03:16,377 --> 00:03:22,171
+Rămâne o jumătate de oră, de strâns
+mesele și acordat instrumentele.
+
+41
+00:03:22,251 --> 00:03:27,130
+Avertismentul apare doar dacă
+scrii locul la fel la amândouă.
+
+42
+00:03:27,210 --> 00:03:32,013
+Hotărăște acum cum se numește
+fiecare loc și nu schimba pe parcurs.
+
+43
+00:03:32,093 --> 00:03:36,285
+La final, tragerea tombolei,
+duminică la șase seara.
+
+44
+00:03:36,365 --> 00:03:42,900
+Activăm „Evidențiată”:
+nimeni nu vrea s-o rateze.
+
+45
+00:03:43,400 --> 00:03:47,985
+Alegem un model și scriem
+titlul: Târgul de Carte.
+
+46
+00:03:48,065 --> 00:03:52,261
+La „Aranjare” sunt două
+feluri de a așeza programul.
+
+47
+00:03:52,341 --> 00:03:57,159
+Lista arată o zi după alta.
+Se citește ca un meniu.
+
+48
+00:03:57,239 --> 00:04:02,057
+Grila pune zilele alături
+și orele de sus în jos.
+
+49
+00:04:02,137 --> 00:04:07,655
+La puține activități, lista e
+mai clară. La multe, ajută grila.
+
+50
+00:04:07,735 --> 00:04:11,931
+Târgul nostru are puține,
+așa că rămânem la listă.
+
+51
+00:04:12,011 --> 00:04:16,985
+Mai alegem hârtia, după
+locul unde va sta foaia.
+
+52
+00:04:17,065 --> 00:04:21,728
+În A3 merge la intrare.
+În A5 încape în mâna fiecărui vizitator.
+
+53
+00:04:21,808 --> 00:04:27,092
+Poți ascunde ora de final sau
+locul, dacă foaia e prea plină.
+
+54
+00:04:27,172 --> 00:04:31,835
+Înainte să salvezi, citește
+programul cu voce tare cuiva.
+
+55
+00:04:31,915 --> 00:04:36,033
+Greșelile pe care ochii nu le
+mai văd, urechile le prind.
+
+56
+00:04:36,113 --> 00:04:42,900
+Gata. Apăsăm „Descarcă
+PDF” și salvăm fișierul.
+
+57
+00:04:44,400 --> 00:04:49,284
+O paranteză, pentru cine are
+un orar fix, nu o serbare.
+
+58
+00:04:49,364 --> 00:04:54,404
+Un club, o cateheză, un centru
+de zi sau o școală de muzică.
+
+59
+00:04:54,484 --> 00:04:59,135
+Alege „Săptămână tip”:
+zile în loc de date.
+
+60
+00:04:59,215 --> 00:05:04,720
+Cei mici se antrenează luni,
+miercuri și vineri, la 18:30.
+
+61
+00:05:04,800 --> 00:05:10,072
+Cei mari, marți și joi,
+cu o oră mai târziu.
+
+62
+00:05:10,152 --> 00:05:14,106
+Scrii două activități și săptămâna e gata.
+
+63
+00:05:14,186 --> 00:05:18,992
+Aici grila câștigă:
+se văd imediat orele libere.
+
+64
+00:05:19,072 --> 00:05:24,603
+Se tipărește în septembrie și
+stă pe perete până la vară.
+
+65
+00:05:24,683 --> 00:05:28,120
+Să revenim la târgul de carte.
+
+66
+00:05:28,200 --> 00:05:32,166
+Acum afișul, și aici
+regula e alta: spui puțin.
+
+67
+00:05:32,246 --> 00:05:35,901
+Tentația e să copiezi
+tot programul. N-o face.
+
+68
+00:05:35,981 --> 00:05:41,737
+Cine trece se uită trei secunde.
+Trebuie să afle ce, când și unde.
+
+69
+00:05:41,817 --> 00:05:47,339
+Sunt primele patru câmpuri:
+titlu, subtitlu, data și ora, locul.
+
+70
+00:05:47,419 --> 00:05:53,175
+Dacă nu scrii nimic, apare un exemplu.
+Nu îl tipări din greșeală.
+
+71
+00:05:53,255 --> 00:05:59,011
+Târgul de Carte. Biblioteca Văii.
+De vineri până duminică, 10–19.
+
+72
+00:05:59,091 --> 00:06:03,758
+La „Program” punem doar trei
+lucruri, cele care atrag.
+
+73
+00:06:03,838 --> 00:06:08,738
+Poveștile, concertul și
+tragerea, fiecare cu ora lui.
+
+74
+00:06:08,818 --> 00:06:14,184
+Restul e în calendar, la intrare.
+Afișul nu trebuie să spună tot.
+
+75
+00:06:14,264 --> 00:06:20,900
+Și pe un rând liber, întrebarea
+cea mai deasă: intrare liberă.
+
+76
+00:06:21,400 --> 00:06:26,576
+Alege modelul calendarului,
+să se vadă că e aceeași serbare.
+
+77
+00:06:26,656 --> 00:06:30,056
+Cele două foi vor sta pe aceeași ușă.
+
+78
+00:06:30,136 --> 00:06:34,646
+Poți schimba cele trei culori
+și adăuga sigla organizatorului.
+
+79
+00:06:34,726 --> 00:06:38,866
+Poți pune și o poză a
+ta peste tot fundalul.
+
+80
+00:06:38,946 --> 00:06:43,234
+Poza intră doar în fișier.
+Site-ul nu o păstrează.
+
+81
+00:06:43,314 --> 00:06:48,416
+Alege una cu puține detalii și
+doar dacă ai voie s-o folosești.
+
+82
+00:06:48,496 --> 00:06:51,970
+La noi ajunge modelul. Scoatem poza.
+
+83
+00:06:52,050 --> 00:06:56,412
+Mai e ceva mic și foarte util:
+„Legătură (pentru codul QR)”.
+
+84
+00:06:56,492 --> 00:07:01,890
+Lipim adresa bibliotecii și
+afișul primește un cod QR.
+
+85
+00:07:01,970 --> 00:07:06,702
+La „Textul legăturii” spunem
+ce e acolo: programul complet.
+
+86
+00:07:06,782 --> 00:07:11,514
+Așa, cine vrea mai mult nu
+trebuie să țină minte adresa.
+
+87
+00:07:11,594 --> 00:07:16,500
+Un cod fără explicație nu-l
+deschide aproape nimeni.
+
+88
+00:07:17,000 --> 00:07:21,534
+Afișul iese în A4, A3 sau A2,
+iar scrisul crește cu hârtia.
+
+89
+00:07:21,614 --> 00:07:26,069
+Păstrează PDF-ul pentru tipar
+și imaginea pentru telefon.
+
+90
+00:07:26,149 --> 00:07:30,917
+A4 se tipărește acasă.
+A3 și A2, la un centru de copiere.
+
+91
+00:07:30,997 --> 00:07:36,782
+Afară, cere hârtie groasă sau pune
+foaia într-o folie de plastic.
+
+92
+00:07:36,862 --> 00:07:41,864
+Lipește unul A4 pe o ușă.
+Se citește de peste stradă?
+
+93
+00:07:41,944 --> 00:07:46,869
+Îndreaptă telefonul spre cod și
+verifică dacă deschide pagina bună.
+
+94
+00:07:46,949 --> 00:07:51,170
+Fă testul pe hârtie.
+Pe ecran totul pare lizibil.
+
+95
+00:07:51,250 --> 00:07:56,878
+Roagă pe cineva din afară
+să-ți spună când e târgul.
+
+96
+00:07:56,958 --> 00:08:01,335
+Pentru rețele și grupuri,
+folosește „Descarcă imaginea”.
+
+97
+00:08:01,415 --> 00:08:05,636
+Trimite imaginea cu o săptămână
+înainte și din nou în ajun.
+
+98
+00:08:05,716 --> 00:08:10,875
+Cincisprezece afișe bine puse
+bat cincizeci la întâmplare.
+
+99
+00:08:10,955 --> 00:08:16,270
+Alege locuri unde lumea se oprește:
+brutăria, școala, stația.
+
+100
+00:08:16,350 --> 00:08:23,715
+Înainte să lipești pe stradă,
+întreabă dacă acolo trebuie aprobare.
+
+101
+00:08:24,215 --> 00:08:28,827
+Acum, când sună telefonul,
+răspunsul e deja pe ușă.
+
+102
+00:08:28,907 --> 00:08:33,597
+Și gata: un afiș care cheamă,
+un calendar care îndrumă.
+
+103
+00:08:33,677 --> 00:08:38,367
+Fă întâi calendarul,
+chiar dacă arăți doar afișul.
+
+104
+00:08:38,447 --> 00:08:42,589
+El ne-a arătat concertul
+suprapus peste atelier.
+
+105
+00:08:42,669 --> 00:08:47,828
+Dacă se schimbă o oră, corectează
+ambele foi și înlocuiește-le.
+
+106
+00:08:47,908 --> 00:08:52,911
+După serbare, dă jos afișele.
+Localitatea îți mulțumește.
+
+107
+00:08:52,991 --> 00:08:56,977
+Linkurile spre cele două
+pagini sunt în descriere.
+
+108
+00:08:57,057 --> 00:09:02,138
+Dacă e și mâncare, vezi videoclipul
+cu lista de prețuri și bonurile.
+
+109
+00:09:02,218 --> 00:09:04,500
+Spor la serbare.

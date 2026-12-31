@@ -1,0 +1,526 @@
+1
+00:00:00,000 --> 00:00:03,446
+O której? Gdzie? A w sobotę też?
+
+2
+00:00:03,526 --> 00:00:08,539
+Kto organizuje imprezę, odpowiada
+na to dziesiątki razy dziennie.
+
+3
+00:00:08,619 --> 00:00:13,631
+Dwie kartki odpowiedzą za ciebie:
+plakat i harmonogram.
+
+4
+00:00:13,711 --> 00:00:19,194
+Plakat przyciąga ludzi.
+Harmonogram mówi, co i kiedy.
+
+5
+00:00:19,274 --> 00:00:24,600
+Oba zrobi Generator losów,
+w przeglądarce, bez konta.
+
+6
+00:00:24,680 --> 00:00:31,900
+Przykład jest zmyślony:
+trzydniowe targi książki w bibliotece.
+
+7
+00:00:32,400 --> 00:00:37,317
+Przed komputerem spisz wszystko,
+co się będzie działo.
+
+8
+00:00:37,397 --> 00:00:42,929
+Przy każdym punkcie cztery odpowiedzi:
+co, który dzień, godzina i gdzie.
+
+9
+00:00:43,009 --> 00:00:48,079
+Zapytaj każdą grupę, ile czasu
+potrzebuje na rozłożenie i sprzątanie.
+
+10
+00:00:48,159 --> 00:00:53,614
+O tym czasie prawie zawsze się
+zapomina i opóźnia on całe popołudnie.
+
+11
+00:00:53,694 --> 00:00:57,458
+Brakuje odpowiedzi? Zadzwoń
+od razu do kogoś, kto wie.
+
+12
+00:00:57,538 --> 00:01:02,609
+Łatwiej zmienić linijkę ołówkiem
+niż trzydzieści plakatów.
+
+13
+00:01:02,689 --> 00:01:06,760
+Nasze targi mają dwa
+miejsca: aulę i ogród.
+
+14
+00:01:06,840 --> 00:01:13,411
+Będzie czytanie bajek, warsztaty,
+koncert i losowanie loterii.
+
+15
+00:01:13,491 --> 00:01:19,099
+Zaczynamy od harmonogramu,
+bo on pokazuje, czy program działa.
+
+16
+00:01:19,179 --> 00:01:24,520
+Dopiero potem bierzemy z
+niego najlepsze na plakat.
+
+17
+00:01:24,600 --> 00:01:28,010
+Strona nazywa się „Kalendarz zajęć”.
+
+18
+00:01:28,090 --> 00:01:32,585
+Najpierw wybór: typowy
+tydzień czy dni z datą.
+
+19
+00:01:32,665 --> 00:01:38,014
+Typowy tydzień jest na to,
+co się powtarza, jak treningi.
+
+20
+00:01:38,094 --> 00:01:42,900
+Targi są tylko raz,
+więc wybieramy dni z datą.
+
+21
+00:01:42,980 --> 00:01:48,328
+Program może się zmienić? Zacznij
+i tak: wszystko da się poprawić.
+
+22
+00:01:48,408 --> 00:01:52,128
+Ustawiamy trzy daty:
+piątek, sobotę i niedzielę.
+
+23
+00:01:52,208 --> 00:01:56,006
+Trzeba więcej?
+Jest przycisk „Dodaj dzień”.
+
+24
+00:01:56,086 --> 00:02:00,891
+Od razu z dniem tygodnia,
+żeby nikt się nie pomylił.
+
+25
+00:02:00,971 --> 00:02:05,157
+Każdy dzień może mieć nazwę.
+Piątek to dzień szkół.
+
+26
+00:02:05,237 --> 00:02:11,700
+Jeśli dzień to święto, to pole
+zaznacza, że nic się nie dzieje.
+
+27
+00:02:12,200 --> 00:02:18,071
+Teraz zajęcia. Najpierw czytanie bajek,
+od dziesiątej do jedenastej, w ogrodzie.
+
+28
+00:02:18,151 --> 00:02:22,953
+Jest we wszystkie trzy dni,
+więc zaznaczamy je na dole.
+
+29
+00:02:23,033 --> 00:02:28,446
+Koniec jest opcjonalny,
+ale pomaga rodzicom odebrać dzieci.
+
+30
+00:02:28,526 --> 00:02:33,634
+Wpisujesz raz, pojawia się trzy razy.
+To wielka zaleta tej strony.
+
+31
+00:02:33,714 --> 00:02:37,601
+Po prawej kartka powstaje, gdy piszesz.
+
+32
+00:02:37,681 --> 00:02:41,950
+Przyciskiem „Dodaj zajęcie”
+dodajemy sobotnie warsztaty.
+
+33
+00:02:42,030 --> 00:02:47,061
+Nie znasz godziny? Możesz napisać
+tylko rano albo po południu.
+
+34
+00:02:47,141 --> 00:02:50,113
+My znamy: od 15 do 17, w auli.
+
+35
+00:02:50,193 --> 00:02:56,804
+Teraz koncert, też w sobotę,
+o wpół do piątej, w auli.
+
+36
+00:02:57,304 --> 00:03:02,564
+I ostrzeżenie: warsztaty i koncert
+nakładają się w tym samym miejscu.
+
+37
+00:03:02,644 --> 00:03:07,905
+W auli byłyby warsztaty z nożyczkami
+i zespół rozstawiający sprzęt.
+
+38
+00:03:07,985 --> 00:03:11,490
+Na kartce nikt tego nie zauważył.
+
+39
+00:03:11,570 --> 00:03:16,297
+Przesuwamy koncert na wpół do
+szóstej i ostrzeżenie znika.
+
+40
+00:03:16,377 --> 00:03:22,171
+Zostaje pół godziny na stoły i strojenie.
+
+41
+00:03:22,251 --> 00:03:27,130
+Ostrzeżenie pojawia się tylko,
+gdy miejsce wpisano tak samo.
+
+42
+00:03:27,210 --> 00:03:32,013
+Ustal więc teraz nazwy miejsc
+i nie zmieniaj ich po drodze.
+
+43
+00:03:32,093 --> 00:03:36,285
+Na końcu losowanie loterii,
+w niedzielę o szóstej wieczorem.
+
+44
+00:03:36,365 --> 00:03:42,900
+Włączamy opcję „Wyróżnione”:
+tego momentu nikt nie chce przegapić.
+
+45
+00:03:43,400 --> 00:03:47,985
+Wybieramy wzór i wpisujemy
+tytuł: Targi książki.
+
+46
+00:03:48,065 --> 00:03:52,261
+W polu „Układ” są dwa
+sposoby ułożenia programu.
+
+47
+00:03:52,341 --> 00:03:57,159
+Lista pokazuje dzień po dniu.
+Czyta się ją jak menu.
+
+48
+00:03:57,239 --> 00:04:02,057
+Siatka stawia dni obok siebie,
+a godziny z góry na dół.
+
+49
+00:04:02,137 --> 00:04:07,655
+Przy kilku zajęciach jaśniejsza jest
+lista, przy wielu pomaga siatka.
+
+50
+00:04:07,735 --> 00:04:11,931
+U nas jest ich mało,
+więc zostajemy przy liście.
+
+51
+00:04:12,011 --> 00:04:16,985
+Teraz papier, a to zależy
+od tego, gdzie zawiśnie.
+
+52
+00:04:17,065 --> 00:04:21,728
+A3 na wejściu.
+A5 mieści się w dłoni gościa.
+
+53
+00:04:21,808 --> 00:04:27,092
+Można ukryć godzinę końca lub miejsce,
+gdy kartka jest zbyt pełna.
+
+54
+00:04:27,172 --> 00:04:31,835
+Przed zapisaniem przeczytaj
+program komuś na głos.
+
+55
+00:04:31,915 --> 00:04:36,033
+Czego oczy już nie widzą, uszy wyłapią.
+
+56
+00:04:36,113 --> 00:04:42,900
+Gotowe. Klikamy „Pobierz
+PDF” i zapisujemy plik.
+
+57
+00:04:44,400 --> 00:04:49,284
+Nawiasem, dla tych, którzy mają
+stały grafik zamiast imprezy.
+
+58
+00:04:49,364 --> 00:04:54,404
+Klub, grupa młodzieżowa,
+świetlica lub szkoła muzyczna.
+
+59
+00:04:54,484 --> 00:04:59,135
+Wybierz „Typowy tydzień”:
+zamiast dat masz dni tygodnia.
+
+60
+00:04:59,215 --> 00:05:04,720
+Najmłodsi trenują w poniedziałki,
+środy i piątki o wpół do siódmej.
+
+61
+00:05:04,800 --> 00:05:10,072
+Starsi we wtorki i czwartki,
+godzinę później.
+
+62
+00:05:10,152 --> 00:05:14,106
+Dwa wpisy i tydzień gotowy.
+
+63
+00:05:14,186 --> 00:05:18,992
+Tu siatka wygrywa z listą:
+od razu widać wolne godziny.
+
+64
+00:05:19,072 --> 00:05:24,603
+Drukujesz we wrześniu i wisi do lata.
+
+65
+00:05:24,683 --> 00:05:28,120
+Wracamy do targów książki.
+
+66
+00:05:28,200 --> 00:05:32,166
+Teraz plakat, a tu inna
+zasada: mówić mało.
+
+67
+00:05:32,246 --> 00:05:35,901
+Kusi, by skopiować cały
+program. Nie rób tego.
+
+68
+00:05:35,981 --> 00:05:41,737
+Przechodzień patrzy trzy
+sekundy: co, kiedy i gdzie.
+
+69
+00:05:41,817 --> 00:05:47,339
+To cztery pierwsze pola: tytuł,
+podtytuł, data i godzina, miejsce.
+
+70
+00:05:47,419 --> 00:05:53,175
+Jeśli nic nie wpiszesz, jest przykład.
+Nie drukuj go przez pomyłkę.
+
+71
+00:05:53,255 --> 00:05:59,011
+Targi książki. Biblioteka w Dolinie.
+Od piątku do niedzieli, 10 do 19.
+
+72
+00:05:59,091 --> 00:06:03,758
+W polu „Program” dajemy tylko trzy
+rzeczy, które ściągną najwięcej ludzi.
+
+73
+00:06:03,838 --> 00:06:08,738
+Bajki, koncert i losowanie,
+każde z godziną.
+
+74
+00:06:08,818 --> 00:06:14,184
+Reszta wisi przy wejściu.
+Plakat nie musi mówić wszystkiego.
+
+75
+00:06:14,264 --> 00:06:20,900
+A w wolnej linii to, o co
+pytają najczęściej: wstęp wolny.
+
+76
+00:06:21,400 --> 00:06:26,576
+Wybierz ten sam wzór co harmonogram,
+żeby było widać, że to to samo.
+
+77
+00:06:26,656 --> 00:06:30,056
+Obie kartki zawisną na
+tych samych drzwiach.
+
+78
+00:06:30,136 --> 00:06:34,646
+Można zmienić trzy kolory
+i dodać logo organizatora.
+
+79
+00:06:34,726 --> 00:06:38,866
+Można też dać własne zdjęcie na całe tło.
+
+80
+00:06:38,946 --> 00:06:43,234
+Zdjęcie trafia tylko do pliku.
+Strona go nie zachowuje.
+
+81
+00:06:43,314 --> 00:06:48,416
+Wybierz spokojne zdjęcie i tylko
+takie, którego możesz użyć.
+
+82
+00:06:48,496 --> 00:06:51,970
+U nas wystarczy wzór. Usuwamy zdjęcie.
+
+83
+00:06:52,050 --> 00:06:56,412
+Jeszcze drobiazg, bardzo przydatny:
+„Link (do kodu QR)”.
+
+84
+00:06:56,492 --> 00:07:01,890
+Wklejamy adres strony biblioteki
+i plakat dostaje kod QR.
+
+85
+00:07:01,970 --> 00:07:06,702
+W polu „Podpis linku” piszemy,
+co tam jest: pełny program.
+
+86
+00:07:06,782 --> 00:07:11,514
+Wtedy nikt nie musi zapamiętywać adresu.
+
+87
+00:07:11,594 --> 00:07:16,500
+Kodu bez opisu prawie nikt nie otwiera.
+
+88
+00:07:17,000 --> 00:07:21,534
+Plakat jest w A4, A3 lub A2,
+a litery rosną z papierem.
+
+89
+00:07:21,614 --> 00:07:26,069
+PDF zachowaj do druku, obraz na telefon.
+
+90
+00:07:26,149 --> 00:07:30,917
+A4 wydrukujesz w domu.
+A3 i A2 w punkcie ksero.
+
+91
+00:07:30,997 --> 00:07:36,782
+Na dwór poproś o gruby
+papier albo włóż w koszulkę.
+
+92
+00:07:36,862 --> 00:07:41,864
+Powieś jeden w A4 na drzwiach.
+Czytelny z drugiej strony ulicy?
+
+93
+00:07:41,944 --> 00:07:46,869
+Skieruj telefon na kod i sprawdź,
+czy otwiera właściwą stronę.
+
+94
+00:07:46,949 --> 00:07:51,170
+Zrób ten test na papierze.
+Na ekranie wszystko wydaje się czytelne.
+
+95
+00:07:51,250 --> 00:07:56,878
+Zapytaj kogoś spoza
+organizacji, kiedy są targi.
+
+96
+00:07:56,958 --> 00:08:01,335
+Do mediów i grup użyj „Pobierz obraz”.
+
+97
+00:08:01,415 --> 00:08:05,636
+Wyślij obraz tydzień wcześniej
+i jeszcze raz w przeddzień.
+
+98
+00:08:05,716 --> 00:08:10,875
+Piętnaście dobrze powieszonych plakatów
+bije pięćdziesiąt na chybił trafił.
+
+99
+00:08:10,955 --> 00:08:16,270
+Wybierz miejsca, gdzie ludzie stają:
+piekarnia, szkoła, przystanek.
+
+100
+00:08:16,350 --> 00:08:23,715
+Przed powieszeniem zapytaj,
+czy to miejsce wymaga zgody.
+
+101
+00:08:24,215 --> 00:08:28,827
+Gdy teraz zadzwoni telefon,
+odpowiedź już wisi na drzwiach.
+
+102
+00:08:28,907 --> 00:08:33,597
+I tyle: plakat, który woła,
+i harmonogram, który prowadzi.
+
+103
+00:08:33,677 --> 00:08:38,367
+Zrób najpierw harmonogram,
+choćbyś pokazał tylko plakat.
+
+104
+00:08:38,447 --> 00:08:42,589
+To on pokazał, że koncert
+nakłada się na warsztaty.
+
+105
+00:08:42,669 --> 00:08:47,828
+Zmieniła się godzina? Popraw obie
+kartki i wymień te powieszone.
+
+106
+00:08:47,908 --> 00:08:52,911
+Po imprezie zdejmij plakaty.
+Okolica podziękuje.
+
+107
+00:08:52,991 --> 00:08:56,977
+Linki do obu stron są w opisie.
+
+108
+00:08:57,057 --> 00:09:02,138
+Masz na imprezie jedzenie?
+Zobacz film o cenniku i bonach.
+
+109
+00:09:02,218 --> 00:09:04,500
+Udanej zabawy.

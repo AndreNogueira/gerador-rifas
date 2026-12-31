@@ -1,0 +1,116 @@
+001| Na tomto losu je v rohu čtvereček. Namířím na něj foťák.
+002| Mobil ukáže {t:web_qr_valido} a číslo losu.
+003| V tomto videu dáme takový kód na každý los tomboly.
+004| A zjistíme, co ta stránka potvrzuje, abyste to vysvětlili kupujícím.
+005| Poslouží nám {n:app_nome}, v prohlížeči, bez účtu.
+006| Vymyšlené: sbor prodává 400 losů na zájezd.
+007| Začneme od konce: stránkou v mobilu kupujícího.
+008| Nahoře je {t:web_qr_valido}.
+009| Znamená to, že kód vydal tento web, pro tento los.
+010| Pod tím číslo. Musí se shodovat s vytištěným.
+011| Je to stejné číslo jako na útržku prodejce.
+012| U sérií je před číslem i písmeno.
+013| Pak název tomboly a {t:web_qr_id}. K tomu se dostaneme.
+014| A když někdo změní znak v kódu?
+015| Stránka odpoví: {t:web_qr_invalido}.
+016| Každý kód má podpis webu. Zásah ho poruší.
+017| Vymyšlené číslo tedy za kód webu neprojde.
+018| Stránka se zobrazí v jazyce mobilu, je-li jedním z 23.
+019| A je lehká: otevře se rychle i se slabým signálem.
+020| Zkuste to svým mobilem, až vytisknete první los.
+021| Kupující nic neinstaluje ani nepíše. Stačí foťák.
+022| Pod výsledkem je upozornění, které si přečtěte v klidu.
+023| Kód nedokazuje platbu ani výhru.
+024| To je věc pořadatele a seznamu prodejů.
+025| Nerozliší ani originál od kopie.
+026| Okopírovaný či napodobený los ukáže stejný kód.
+027| Při pochybnosti rozhoduje pořadatel.
+028| Při losování porovnejte číslo s útržkem a jménem v seznamu.
+029| Útržky a seznam schovejte do předání ceny.
+030| Teď víte, co uvidí kupující.
+031| Uděláme losy pro sbor. Nejdřív vzhled.
+032| QR kód funguje, když šablona má jeden opakovaný los.
+033| To platí pro návrhy webu a jeden los z Canvy.
+034| Má-li PDF už celý list, volba se neobjeví.
+035| Pak exportujte jeden los a generátor list zaplní.
+036| Na kód myslete už u velikosti: potřebuje místo.
+037| Při 5 losech na list je místa dost, při 10 je těsno.
+038| Napíšeme název Sborová tombola, ceny a datum.
+039| A klikneme na {t:web_galeria_usar}.
+040| V kroku s čísly zadáme 1 až 400.
+041| O kousek níž je políčko, které hledáme.
+042| Jmenuje se {t:web_qr}.
+043| Nemusíte kódy dělat jinde. To je vyřešené.
+044| Zaškrtneme a v náhledu má každý los kód.
+045| Vypadají stejně, ale každý nese své číslo.
+046| V poli {t:web_qr_posicao} volba {t:web_precario_auto} hledá volné místo.
+047| Nebo zvolte jeden ze čtyř rohů.
+048| Podívejte: obří kód v rohu, kde už je číslo.
+049| Web varuje, že zakrývá číslo. Vrátíme automatiku.
+050| V poli {t:web_qr_tamanho} určíte, kolik zabere.
+051| S logem sboru ověřte, že se vejdou a nedotýkají.
+052| Příliš malý a starší foťáky mají potíž.
+053| Příliš velký a ubírá místo cenám a datu.
+054| Váháte? Udělejte ho větší. Hned ho otestujeme na papíře.
+055| Ještě jedno pole: {t:web_qr_id}.
+056| Osm znaků, které web vytvoří pro vaši tombolu.
+057| K čemu? Dvě vánoční tomboly v jedné obci.
+058| Jedna sboru, druhá skautů, obě s losem 25.
+059| Stejný název, podobná čísla. Identifikátor se liší.
+060| Funguje to, jen když lidé znají ten váš.
+061| Napište ho na plakát a na stránku sboru.
+062| Kdo naskenuje, porovná a pozná, zda je to táž tombola.
+063| Uschovejte ho, může se ještě hodit.
+064| Namočí-li se svazek, vygenerujte jen ta čísla.
+065| Pro stejné kódy použijte stejný název i identifikátor.
+066| {t:web_qr_id_novo} udělá nový. Jen pro jinou tombolu.
+067| Zbývá poslední krok, zdánlivě nejméně důležitý.
+068| Název souborů: tady se na chvíli zastavte.
+069| Ten název se ukáže na stránce kódu jako jméno tomboly.
+070| Zvolte srozumitelný: Sborová tombola, ne „test 2“.
+071| Diakritika v kódu vypadne a název se uřízne na dvaceti znacích.
+072| S QR je limit 10 000 čísel na zadání.
+073| Víc? Dvě zadání: 1 až 10 000 a dál.
+074| V obou stejný název a identifikátor.
+075| Našich 400 je daleko pod tím. Klikneme na {t:gerar}.
+076| Stáhneme a otevřeme první soubor.
+077| Před odchodem klikneme na {t:web_guardados_guardar}.
+078| Uloží se vše, i QR a identifikátor.
+079| Jen v tomto prohlížeči, identifikátor si poznamenejte.
+080| Co se čte z obrazovky, nemusí z papíru. Testujte.
+081| Vytiskněte první list ve skutečné velikosti na té tiskárně.
+082| Naskenujte dvěma mobily, jedním starším.
+083| Zkuste i večer, ve světle na akci.
+084| Sedí číslo na stránce s vytištěným?
+085| Nejde-li sken, zkontrolujte tři věci po řadě.
+086| Velikost: zvětšete a test vytiskněte znovu.
+087| Inkoust: rozmazaný či bledý kód nejde přečíst.
+088| Střih: nůžky nesmí ukrojit kus čtverce.
+089| Zkušební los schovejte na porovnání.
+090| Do tiskárny vezměte list a chtějte stejný nátisk.
+091| Kód je k užitku, jen když o něm lidé vědí.
+092| Mnozí myslí, že čtvereček je reklama.
+093| Na plakát: namiřte foťák na kód na svém losu.
+094| Můžete to ukázat s losem v ruce. Deset sekund.
+095| Naučte prodejce krátce říct, k čemu je.
+096| Třeba: kód pochází z webu, kde jsme tombolu udělali.
+097| Ukáže číslo a název k porovnání s papírem.
+098| A řekněte, že platbu nedokazuje: ta je v seznamu.
+099| Zbytek zůstává na útržcích a v seznamu.
+100| Tam je, kdo si které číslo koupil a kdo zaplatil.
+101| Kód se hodí ještě jinde: {t:web_cartao_titulo}.
+102| Po losování web udělá stránku s cenou a číslem.
+103| Zadáte-li název tomboly, karta dostane i QR.
+104| Použijte stejný název a identifikátor jako na losech.
+105| Kdo je v sále, namíří foťák a přečte číslo.
+106| Hezká chvíle na fotku s cenou.
+107| Zkontrolujme to, než vše půjde do tiskárny.
+108| QR je zapnutý a nezakrývá číslo, ceny ani datum.
+109| Název tomboly je ten, který kupující zná.
+110| Identifikátor je uložený a na plakátu.
+111| Čísla jdou od prvního po poslední, bez mezer.
+112| Zkušební list přečetly dva mobily.
+113| A povolení: zeptejte se na obci.
+114| V popisku jsou odkazy na generátor a návod k číslování.
+115| Na kanálu je video o losování, které si každý ověří.
+116| Zatím ahoj a ať se prodává.

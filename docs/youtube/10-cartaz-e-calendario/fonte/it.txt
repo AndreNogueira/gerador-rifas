@@ -1,0 +1,109 @@
+001| A che ora è? Dov'è? E c'è anche sabato?
+002| Chi organizza una festa risponde a questo decine di volte al giorno.
+003| Due fogli di carta rispondono per lei: una locandina e un calendario.
+004| La locandina richiama. Il calendario dice cosa c'è a ogni ora.
+005| Li facciamo nel {n:app_nome}, nel browser, senza account.
+006| L'esempio è inventato: la fiera del libro di una biblioteca, di tre giorni.
+007| Prima del computer, faccia un elenco di tutto ciò che succederà.
+008| Per ogni cosa, quattro risposte: cosa, che giorno, che ora e dove.
+009| Chieda a ogni gruppo quanto tempo serve per montare e smontare.
+010| Quel tempo si dimentica quasi sempre, e ritarda tutto il pomeriggio.
+011| Se manca una risposta, telefoni subito a chi la sa.
+012| Meglio cambiare una riga a matita che trenta locandine per strada.
+013| La nostra fiera ha due posti: l'auditorium e il giardino.
+014| Ci sono letture, un laboratorio, un concerto e l'estrazione.
+015| Partiamo dal calendario, perché mostra se il programma funziona.
+016| Solo dopo ne prendiamo il meglio per la locandina.
+017| La pagina si chiama {t:web_calendario_titulo}.
+018| La prima scelta: una settimana tipo o giorni con data.
+019| La settimana tipo serve per ciò che si ripete, come gli allenamenti.
+020| La fiera c'è una volta sola, quindi scegliamo giorni con data.
+021| Se il programma può cambiare, inizi lo stesso: qui tutto si corregge.
+022| Impostiamo le tre date: venerdì, sabato e domenica.
+023| Se ne servono altri, c'è il pulsante {t:web_calendario_mais_dia}.
+024| Escono già col giorno della settimana, così nessuno sbaglia.
+025| Ogni giorno può avere un nome. Venerdì è il giorno delle scuole.
+026| Se un giorno è festivo, questa casella segna che non c'è nulla.
+027| Ora le attività. Prima le letture, dalle dieci alle undici, in giardino.
+028| Si ripetono tutti e tre i giorni, quindi li spuntiamo qui sotto.
+029| La fine è facoltativa, ma i genitori sanno quando tornare.
+030| Si scrive una volta e compare tre. È il grande vantaggio di questa pagina.
+031| A destra, il foglio si compone mentre scrive.
+032| Con {t:web_calendario_mais_atividade} aggiungiamo il laboratorio.
+033| Se non sa ancora l'ora, può dire solo mattina o pomeriggio.
+034| Noi la sappiamo: dalle 15 alle 17, in auditorium.
+035| Manca il concerto, sempre sabato, alle quattro e mezza, lì.
+036| Ed ecco un avviso: laboratorio e concerto si accavallano nello stesso posto.
+037| Un laboratorio con le forbici e una band che monta il suono.
+038| Sulla carta nessuno se n'era accorto.
+039| Spostiamo il concerto alle cinque e mezza, e l'avviso sparisce.
+040| Resta mezz'ora tra i due, per sistemare i tavoli e accordarsi.
+041| L'avviso compare solo se scrive il luogo allo stesso modo.
+042| Decida quindi il nome di ogni posto, e non lo cambi a metà.
+043| Infine l'estrazione della lotteria, domenica alle sei di sera.
+044| Attiviamo {t:web_calendario_destaque}: nessuno vuole perderla.
+045| Scegliamo un disegno e scriviamo il titolo: Fiera del Libro.
+046| In {t:web_calendario_disposicao} ci sono due modi di disporre il programma.
+047| L'elenco mostra un giorno dopo l'altro. Si legge come un menu.
+048| La griglia affianca i giorni, con le ore dall'alto in basso.
+049| Con poche attività è più chiaro l'elenco. Con tante, aiuta la griglia.
+050| La nostra fiera ne ha poche, quindi teniamo l'elenco.
+051| Resta la carta, e dipende da dove starà il foglio.
+052| In A3 va all'ingresso. In A5 sta in mano a ogni visitatore.
+053| Può nascondere l'ora di fine o il luogo, se il foglio è troppo pieno.
+054| Prima di salvare, legga il programma ad alta voce a un'altra persona.
+055| Gli errori che gli occhi non vedono più, le orecchie li colgono.
+056| È pronto. Clicchiamo su {t:web_precario_pdf} e salviamo il file.
+057| Una parentesi, per chi ha un orario fisso e non una festa.
+058| Una società sportiva, il catechismo, un centro diurno o una scuola di musica.
+059| Scelga {c:web_calendario_semana_tipo}: giorni invece di date.
+060| I piccoli si allenano lunedì, mercoledì e venerdì, alle sei e mezza.
+061| I grandi martedì e giovedì, un'ora più tardi.
+062| Due attività scritte, e la settimana è fatta.
+063| Qui la griglia vince: si vede subito quali ore sono libere.
+064| Si stampa a settembre e resta al muro fino all'estate.
+065| Torniamo alla fiera del libro.
+066| Ora la locandina, e qui la regola è un'altra: dire poco.
+067| La tentazione è copiare tutto il programma. Non lo faccia.
+068| Chi passa guarda tre secondi. Deve capire cosa, quando e dove.
+069| Sono i primi quattro campi: titolo, sottotitolo, data e ora, luogo.
+070| Se non scrive nulla, compare un esempio. Non lo stampi per sbaglio.
+071| Fiera del Libro. Biblioteca della Valle. Da venerdì a domenica, 10 - 19.
+072| In {c:web_cartaz_programa} mettiamo tre cose, quelle che attirano di più.
+073| Le letture, il concerto e l'estrazione, ognuna con la sua ora.
+074| Il resto è nel calendario all'ingresso. La locandina non dice tutto.
+075| E in una riga libera, la domanda più frequente: ingresso libero.
+076| Scelga il disegno del calendario, così si vede che è la stessa festa.
+077| I due fogli staranno insieme sulla stessa porta.
+078| Può cambiare i tre colori e aggiungere il logo di chi organizza.
+079| Può anche mettere una sua foto a coprire tutto lo sfondo.
+080| La foto entra solo nel file. Il sito non la tiene.
+081| Ne scelga una con pochi dettagli, e solo se può usarla.
+082| Nel nostro basta il disegno. Togliamo la foto.
+083| Manca una cosa piccola e utile: {t:web_cartaz_link}.
+084| Incolliamo l'indirizzo della biblioteca, e compare un QR code.
+085| In {t:web_cartaz_link_legenda} diciamo cosa c'è: programma completo.
+086| Così chi vuole sapere di più non deve ricordare un indirizzo.
+087| Un codice senza spiegazione non lo apre quasi nessuno.
+088| La locandina esce in A4, A3 o A2, e il testo cresce con la carta.
+089| Tenga il PDF per la stampa e l'immagine per il telefono.
+090| L'A4 si stampa a casa. L'A3 e l'A2, in copisteria.
+091| Per la strada, chieda carta spessa o usi una busta di plastica.
+092| Ne attacchi una in A4 a una porta. Si legge dall'altro lato della strada?
+093| Punti il telefono sul codice e controlli che si apra la pagina giusta.
+094| Faccia la prova su carta. Sullo schermo sembra tutto leggibile.
+095| Chieda a un estraneo all'organizzazione di dirle quando è la fiera.
+096| Per social e gruppi, usi {t:web_precario_imagem}.
+097| Mandi l'immagine una settimana prima e di nuovo la vigilia.
+098| Quindici locandine ben messe valgono più di cinquanta a caso.
+099| Scelga dove la gente si ferma: il panificio, la scuola, la fermata.
+100| Prima di attaccare per strada, chieda se lì serve un permesso.
+101| Ora, quando squilla il telefono, la risposta è già sulla porta.
+102| Ecco: una locandina per richiamare, un calendario per orientare.
+103| Faccia prima il calendario, anche se mostrerà solo la locandina.
+104| È lui che ci ha mostrato il concerto sopra il laboratorio.
+105| Se un'ora cambia, corregga i due fogli e sostituisca quelli attaccati.
+106| Finita la festa, tolga le locandine. Il paese ringrazia.
+107| I link alle due pagine sono nella descrizione.
+108| Se c'è da mangiare, guardi il video sul listino e i buoni.
+109| Buona festa.

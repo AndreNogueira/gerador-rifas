@@ -1,0 +1,540 @@
+1
+00:00:00,000 --> 00:00:03,446
+A che ora è? Dov'è? E c'è anche sabato?
+
+2
+00:00:03,526 --> 00:00:08,539
+Chi organizza una festa risponde a
+questo decine di volte al giorno.
+
+3
+00:00:08,619 --> 00:00:13,631
+Due fogli di carta rispondono per lei:
+una locandina e un calendario.
+
+4
+00:00:13,711 --> 00:00:19,194
+La locandina richiama.
+Il calendario dice cosa c'è a ogni ora.
+
+5
+00:00:19,274 --> 00:00:24,600
+Li facciamo nel Generatore di lotteria,
+nel browser, senza account.
+
+6
+00:00:24,680 --> 00:00:31,900
+L'esempio è inventato: la fiera del
+libro di una biblioteca, di tre giorni.
+
+7
+00:00:32,400 --> 00:00:37,317
+Prima del computer, faccia un
+elenco di tutto ciò che succederà.
+
+8
+00:00:37,397 --> 00:00:42,929
+Per ogni cosa, quattro risposte:
+cosa, che giorno, che ora e dove.
+
+9
+00:00:43,009 --> 00:00:48,079
+Chieda a ogni gruppo quanto tempo
+serve per montare e smontare.
+
+10
+00:00:48,159 --> 00:00:53,614
+Quel tempo si dimentica quasi sempre,
+e ritarda tutto il pomeriggio.
+
+11
+00:00:53,694 --> 00:00:57,458
+Se manca una risposta,
+telefoni subito a chi la sa.
+
+12
+00:00:57,538 --> 00:01:02,609
+Meglio cambiare una riga a matita
+che trenta locandine per strada.
+
+13
+00:01:02,689 --> 00:01:06,760
+La nostra fiera ha due posti:
+l'auditorium e il giardino.
+
+14
+00:01:06,840 --> 00:01:13,411
+Ci sono letture, un laboratorio,
+un concerto e l'estrazione.
+
+15
+00:01:13,491 --> 00:01:19,099
+Partiamo dal calendario, perché
+mostra se il programma funziona.
+
+16
+00:01:19,179 --> 00:01:24,520
+Solo dopo ne prendiamo il
+meglio per la locandina.
+
+17
+00:01:24,600 --> 00:01:28,010
+La pagina si chiama
+«Calendario delle attività».
+
+18
+00:01:28,090 --> 00:01:32,585
+La prima scelta: una settimana
+tipo o giorni con data.
+
+19
+00:01:32,665 --> 00:01:38,014
+La settimana tipo serve per ciò che
+si ripete, come gli allenamenti.
+
+20
+00:01:38,094 --> 00:01:42,900
+La fiera c'è una volta sola,
+quindi scegliamo giorni con data.
+
+21
+00:01:42,980 --> 00:01:48,328
+Se il programma può cambiare,
+inizi lo stesso: qui tutto si corregge.
+
+22
+00:01:48,408 --> 00:01:52,128
+Impostiamo le tre date:
+venerdì, sabato e domenica.
+
+23
+00:01:52,208 --> 00:01:56,006
+Se ne servono altri, c'è il
+pulsante «Aggiungi giorno».
+
+24
+00:01:56,086 --> 00:02:00,891
+Escono già col giorno della
+settimana, così nessuno sbaglia.
+
+25
+00:02:00,971 --> 00:02:05,157
+Ogni giorno può avere un nome.
+Venerdì è il giorno delle scuole.
+
+26
+00:02:05,237 --> 00:02:11,700
+Se un giorno è festivo, questa
+casella segna che non c'è nulla.
+
+27
+00:02:12,200 --> 00:02:18,071
+Ora le attività. Prima le letture,
+dalle dieci alle undici, in giardino.
+
+28
+00:02:18,151 --> 00:02:22,953
+Si ripetono tutti e tre i giorni,
+quindi li spuntiamo qui sotto.
+
+29
+00:02:23,033 --> 00:02:28,446
+La fine è facoltativa, ma i
+genitori sanno quando tornare.
+
+30
+00:02:28,526 --> 00:02:33,634
+Si scrive una volta e compare tre.
+È il grande vantaggio di questa pagina.
+
+31
+00:02:33,714 --> 00:02:37,601
+A destra, il foglio si
+compone mentre scrive.
+
+32
+00:02:37,681 --> 00:02:41,950
+Con «Aggiungi attività»
+aggiungiamo il laboratorio.
+
+33
+00:02:42,030 --> 00:02:47,061
+Se non sa ancora l'ora,
+può dire solo mattina o pomeriggio.
+
+34
+00:02:47,141 --> 00:02:50,113
+Noi la sappiamo: dalle 15
+alle 17, in auditorium.
+
+35
+00:02:50,193 --> 00:02:56,804
+Manca il concerto, sempre sabato,
+alle quattro e mezza, lì.
+
+36
+00:02:57,304 --> 00:03:02,564
+Ed ecco un avviso: laboratorio e concerto
+si accavallano nello stesso posto.
+
+37
+00:03:02,644 --> 00:03:07,905
+Un laboratorio con le forbici
+e una band che monta il suono.
+
+38
+00:03:07,985 --> 00:03:11,490
+Sulla carta nessuno se n'era accorto.
+
+39
+00:03:11,570 --> 00:03:16,297
+Spostiamo il concerto alle cinque
+e mezza, e l'avviso sparisce.
+
+40
+00:03:16,377 --> 00:03:22,171
+Resta mezz'ora tra i due,
+per sistemare i tavoli e accordarsi.
+
+41
+00:03:22,251 --> 00:03:27,130
+L'avviso compare solo se scrive
+il luogo allo stesso modo.
+
+42
+00:03:27,210 --> 00:03:32,013
+Decida quindi il nome di ogni
+posto, e non lo cambi a metà.
+
+43
+00:03:32,093 --> 00:03:36,285
+Infine l'estrazione della lotteria,
+domenica alle sei di sera.
+
+44
+00:03:36,365 --> 00:03:42,900
+Attiviamo «In evidenza»:
+nessuno vuole perderla.
+
+45
+00:03:43,400 --> 00:03:47,985
+Scegliamo un disegno e scriviamo
+il titolo: Fiera del Libro.
+
+46
+00:03:48,065 --> 00:03:52,261
+In «Disposizione» ci sono due
+modi di disporre il programma.
+
+47
+00:03:52,341 --> 00:03:57,159
+L'elenco mostra un giorno dopo
+l'altro. Si legge come un menu.
+
+48
+00:03:57,239 --> 00:04:02,057
+La griglia affianca i giorni,
+con le ore dall'alto in basso.
+
+49
+00:04:02,137 --> 00:04:07,655
+Con poche attività è più chiaro l'elenco.
+Con tante, aiuta la griglia.
+
+50
+00:04:07,735 --> 00:04:11,931
+La nostra fiera ne ha poche,
+quindi teniamo l'elenco.
+
+51
+00:04:12,011 --> 00:04:16,985
+Resta la carta, e dipende
+da dove starà il foglio.
+
+52
+00:04:17,065 --> 00:04:21,728
+In A3 va all'ingresso.
+In A5 sta in mano a ogni visitatore.
+
+53
+00:04:21,808 --> 00:04:27,092
+Può nascondere l'ora di fine o il
+luogo, se il foglio è troppo pieno.
+
+54
+00:04:27,172 --> 00:04:31,835
+Prima di salvare, legga il programma
+ad alta voce a un'altra persona.
+
+55
+00:04:31,915 --> 00:04:36,033
+Gli errori che gli occhi non
+vedono più, le orecchie li colgono.
+
+56
+00:04:36,113 --> 00:04:42,900
+È pronto. Clicchiamo su
+«Scarica PDF» e salviamo il file.
+
+57
+00:04:44,400 --> 00:04:49,284
+Una parentesi, per chi ha un
+orario fisso e non una festa.
+
+58
+00:04:49,364 --> 00:04:54,404
+Una società sportiva, il catechismo,
+un centro diurno o una scuola di musica.
+
+59
+00:04:54,484 --> 00:04:59,135
+Scelga «Settimana tipo»:
+giorni invece di date.
+
+60
+00:04:59,215 --> 00:05:04,720
+I piccoli si allenano lunedì,
+mercoledì e venerdì, alle sei e mezza.
+
+61
+00:05:04,800 --> 00:05:10,072
+I grandi martedì e giovedì,
+un'ora più tardi.
+
+62
+00:05:10,152 --> 00:05:14,106
+Due attività scritte,
+e la settimana è fatta.
+
+63
+00:05:14,186 --> 00:05:18,992
+Qui la griglia vince: si vede
+subito quali ore sono libere.
+
+64
+00:05:19,072 --> 00:05:24,603
+Si stampa a settembre e resta
+al muro fino all'estate.
+
+65
+00:05:24,683 --> 00:05:28,120
+Torniamo alla fiera del libro.
+
+66
+00:05:28,200 --> 00:05:32,166
+Ora la locandina, e qui la
+regola è un'altra: dire poco.
+
+67
+00:05:32,246 --> 00:05:35,901
+La tentazione è copiare tutto
+il programma. Non lo faccia.
+
+68
+00:05:35,981 --> 00:05:41,737
+Chi passa guarda tre secondi.
+Deve capire cosa, quando e dove.
+
+69
+00:05:41,817 --> 00:05:47,339
+Sono i primi quattro campi: titolo,
+sottotitolo, data e ora, luogo.
+
+70
+00:05:47,419 --> 00:05:53,175
+Se non scrive nulla, compare un esempio.
+Non lo stampi per sbaglio.
+
+71
+00:05:53,255 --> 00:05:59,011
+Fiera del Libro. Biblioteca della Valle.
+Da venerdì a domenica, 10 - 19.
+
+72
+00:05:59,091 --> 00:06:03,758
+In «Programma» mettiamo tre cose,
+quelle che attirano di più.
+
+73
+00:06:03,838 --> 00:06:08,738
+Le letture, il concerto e l'estrazione,
+ognuna con la sua ora.
+
+74
+00:06:08,818 --> 00:06:14,184
+Il resto è nel calendario all'ingresso.
+La locandina non dice tutto.
+
+75
+00:06:14,264 --> 00:06:20,900
+E in una riga libera, la domanda
+più frequente: ingresso libero.
+
+76
+00:06:21,400 --> 00:06:26,576
+Scelga il disegno del calendario,
+così si vede che è la stessa festa.
+
+77
+00:06:26,656 --> 00:06:30,056
+I due fogli staranno
+insieme sulla stessa porta.
+
+78
+00:06:30,136 --> 00:06:34,646
+Può cambiare i tre colori e
+aggiungere il logo di chi organizza.
+
+79
+00:06:34,726 --> 00:06:38,866
+Può anche mettere una sua foto
+a coprire tutto lo sfondo.
+
+80
+00:06:38,946 --> 00:06:43,234
+La foto entra solo nel file.
+Il sito non la tiene.
+
+81
+00:06:43,314 --> 00:06:48,416
+Ne scelga una con pochi dettagli,
+e solo se può usarla.
+
+82
+00:06:48,496 --> 00:06:51,970
+Nel nostro basta il disegno.
+Togliamo la foto.
+
+83
+00:06:52,050 --> 00:06:56,412
+Manca una cosa piccola e utile:
+«Link (per il QR code)».
+
+84
+00:06:56,492 --> 00:07:01,890
+Incolliamo l'indirizzo della
+biblioteca, e compare un QR code.
+
+85
+00:07:01,970 --> 00:07:06,702
+In «Didascalia del link» diciamo
+cosa c'è: programma completo.
+
+86
+00:07:06,782 --> 00:07:11,514
+Così chi vuole sapere di più
+non deve ricordare un indirizzo.
+
+87
+00:07:11,594 --> 00:07:16,500
+Un codice senza spiegazione
+non lo apre quasi nessuno.
+
+88
+00:07:17,000 --> 00:07:21,534
+La locandina esce in A4, A3 o A2,
+e il testo cresce con la carta.
+
+89
+00:07:21,614 --> 00:07:26,069
+Tenga il PDF per la stampa e
+l'immagine per il telefono.
+
+90
+00:07:26,149 --> 00:07:30,917
+L'A4 si stampa a casa.
+L'A3 e l'A2, in copisteria.
+
+91
+00:07:30,997 --> 00:07:36,782
+Per la strada, chieda carta spessa
+o usi una busta di plastica.
+
+92
+00:07:36,862 --> 00:07:41,864
+Ne attacchi una in A4 a una porta.
+Si legge dall'altro lato della strada?
+
+93
+00:07:41,944 --> 00:07:46,869
+Punti il telefono sul codice e
+controlli che si apra la pagina giusta.
+
+94
+00:07:46,949 --> 00:07:51,170
+Faccia la prova su carta.
+Sullo schermo sembra tutto leggibile.
+
+95
+00:07:51,250 --> 00:07:56,878
+Chieda a un estraneo all'organizzazione
+di dirle quando è la fiera.
+
+96
+00:07:56,958 --> 00:08:01,335
+Per social e gruppi,
+usi «Scarica immagine».
+
+97
+00:08:01,415 --> 00:08:05,636
+Mandi l'immagine una settimana
+prima e di nuovo la vigilia.
+
+98
+00:08:05,716 --> 00:08:10,875
+Quindici locandine ben messe
+valgono più di cinquanta a caso.
+
+99
+00:08:10,955 --> 00:08:16,270
+Scelga dove la gente si ferma:
+il panificio, la scuola, la fermata.
+
+100
+00:08:16,350 --> 00:08:23,715
+Prima di attaccare per strada,
+chieda se lì serve un permesso.
+
+101
+00:08:24,215 --> 00:08:28,827
+Ora, quando squilla il telefono,
+la risposta è già sulla porta.
+
+102
+00:08:28,907 --> 00:08:33,597
+Ecco: una locandina per richiamare,
+un calendario per orientare.
+
+103
+00:08:33,677 --> 00:08:38,367
+Faccia prima il calendario,
+anche se mostrerà solo la locandina.
+
+104
+00:08:38,447 --> 00:08:42,589
+È lui che ci ha mostrato il
+concerto sopra il laboratorio.
+
+105
+00:08:42,669 --> 00:08:47,828
+Se un'ora cambia, corregga i due
+fogli e sostituisca quelli attaccati.
+
+106
+00:08:47,908 --> 00:08:52,911
+Finita la festa, tolga le
+locandine. Il paese ringrazia.
+
+107
+00:08:52,991 --> 00:08:56,977
+I link alle due pagine
+sono nella descrizione.
+
+108
+00:08:57,057 --> 00:09:02,138
+Se c'è da mangiare, guardi il
+video sul listino e i buoni.
+
+109
+00:09:02,218 --> 00:09:04,500
+Buona festa.
