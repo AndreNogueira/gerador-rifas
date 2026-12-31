@@ -8,6 +8,8 @@ Dois vídeos verticais (1080×1920), **não publicados**. O de 60 s tem narraç�
 | `raffle-60s-en.mp4` | inglês | 60 s |
 | `legendas/raffle-60s.<língua>.srt` | 23 línguas | para o vídeo de 60 s |
 
+Para fazer vídeos novos: [`GUIA.md`](GUIA.md). Guiões por gravar: [`GUIOES.md`](GUIOES.md).
+
 ## Antes de publicar
 
 - Foram gravados na versão 4.0.0: publicar só depois de ela estar em `main`.
