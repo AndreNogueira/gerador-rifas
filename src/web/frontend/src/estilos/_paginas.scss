@@ -468,12 +468,6 @@ dialog.palco {
     }
   }
   .sorteios-feitos {
-    // a mesma caixa do resultado: sobre o fundo do cartão o destaque de alguns temas não chega a AA
-    padding: 12px 16px;
-    border: var(--borda) solid var(--linha);
-    border-radius: var(--raio-c);
-    background: var(--campo);
-
     ul {
       display: grid;
       gap: 8px;
