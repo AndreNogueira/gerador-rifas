@@ -6,6 +6,7 @@
  - com mais colunas é uma **tabela**: os números vêm de UMA coluna, a do cabeçalho do nosso CSV ou a que a pessoa escolher, e as linhas que entram
    são as de quem comprou, no nosso CSV, ou as que a pessoa escolher quando há colunas por preencher (os bilhetes por vender também lá estão);
  - um número é a célula inteira, até 9 algarismos, com o prefixo da série se o tiver («A-0001»). Tudo o resto se avisa e fica de fora;
+ - o sufixo («0001-A», #503) só se aceita na coluna «Número» do nosso CSV: noutro sítio qualquer «24-Dez» ou «12a» passavam por rifas;
  - o sorteio só conhece inteiros: com mais de uma série não há sorteio, em vez de juntar o A-0001 com o B-0001.
 """
 from __future__ import annotations
@@ -25,6 +26,7 @@ MAX_TEXTO = 20                          # carateres de cada exemplo
 TODAS = -1                              # «todas as colunas»: só se oferece quando todas as células são números
 _ESPACOS = " \t\r\n\u00a0\ufeff"
 _NUMERO = re.compile(r"('?)([A-Za-z .\-/]{0,6})([0-9]{1,9})")
+_COM_SUFIXO = re.compile(r"(.*[0-9])([A-Za-z.\-/][A-Za-z .\-/]{0,5})")
 _INTERVALO = re.compile(r"([0-9]{1,9})[ \t]*[-–][ \t]*([0-9]{1,9})")
 _FIM_DE_CELULA = {s: re.compile(f"[{s}\r\n]") for s in ("", "\t", ";", ",")}
 
@@ -159,8 +161,15 @@ def _na_coluna(linha: list, i: int) -> str:
     return linha[i] if i < len(linha) else ""
 
 
-def _somar(celulas: list, intervalos: bool) -> dict:
-    """Os números das células: `lidos`, `ilegiveis` e `series`."""
+def _numero_com_sufixo(celula: str) -> tuple[str, int] | None:
+    """`_numero` de uma célula do nosso CSV, com ou sem sufixo. Um sufixo diferente conta como outra série: duas rifas misturadas não se sorteiam juntas."""
+    m = _COM_SUFIXO.fullmatch(celula)
+    lido = _numero(m[1]) if m else None
+    return (f"{lido[0]}…{m[2]}", lido[1]) if lido else _numero(celula)
+
+
+def _somar(celulas: list, intervalos: bool, nossa: bool = False) -> dict:
+    """Os números das células: `lidos`, `ilegiveis` e `series`. `nossa`: a coluna «Número» do nosso CSV, que pode ter sufixo."""
     lidos: list[int] = []
     ilegiveis, prefixos = [], {}
     for c in celulas:
@@ -170,7 +179,7 @@ def _somar(celulas: list, intervalos: bool) -> dict:
                 raise ErroLista("numeros a mais")
             prefixos[""] = None
             lidos.extend(varios)
-        elif (lido := _numero(c)) is not None:
+        elif (lido := (_numero_com_sufixo if nossa else _numero)(c)) is not None:
             prefixos[lido[0]] = None
             lidos.append(lido[1])
         else:
@@ -255,7 +264,7 @@ def ler(texto: str, cabecalho: str, coluna: int | None = None, linhas: str | Non
         return Leitura(**base, falta="linhas")
     entram = [linha for linha in dados if escolhida.coluna is None or
               (v := _na_coluna(linha, escolhida.coluna)) and (not escolhida.valor or v.lower() == escolhida.valor.lower())]
-    return Leitura(**base, linhas=escolhida.id, **_somar([_na_coluna(linha, coluna) for linha in entram], intervalos=False))
+    return Leitura(**base, linhas=escolhida.id, **_somar([_na_coluna(linha, coluna) for linha in entram], intervalos=False, nossa=nossa and coluna == 1))
 
 
 def _aviso(n: int, exemplos) -> Aviso:

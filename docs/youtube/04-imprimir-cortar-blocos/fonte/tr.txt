@@ -1,0 +1,116 @@
+001| Acele olsun diye bu bilet destesini tek seferde kestim.
+002| Şimdi 1'den sonraki bilet 9, 9'dan sonraki de 17.
+003| Numaralar yanlış basılmadı. Sorun kesme şeklinde.
+004| Bu videoda PDF'ten satışa hazır koçanlara nasıl geçileceğini göreceksiniz.
+005| Numaralar karışmadan, biletler küçülmeden, fazla kâğıt harcamadan.
+006| İsterseniz her şeyi düzgün bir siparişle matbaaya vermeyi de.
+007| Örneğimiz hayali: bir bando tubaya ihtiyaç duyuyor.
+008| 800 bilet satılacak, 20 müzisyenin her biri 40'lık bir koçan alacak.
+009| İlk karar basmadan önce verilir: yaprak başına kaç bilet.
+010| {n:app_nome} sitesinin hazır tasarımlarında üç boyut var.
+011| Yaprakta 5 bilet olursa 800 bilet 160 yaprak tutar.
+012| 8 olursa 100 yaprak. 10 olursa 80.
+013| Küçüğü kâğıt kazandırır ama yazı da küçülür.
+014| Bandonun ödül adları uzun, o yüzden ortasını seçiyor: 8.
+015| Tasarımı kullanıp 1'den 800'e numara istiyoruz.
+016| Hemen bir uyarı çıkıyor, anlamaya değer.
+017| Oluşturucu işi her biri 300 numaralık dosyalara böler.
+018| Ama 300, 8 biletlik yapraklara tam bölünmez.
+019| Bu alana 200 yazıyoruz, uyarı kayboluyor.
+020| 25 yapraklık 4 dosya, hepsi dolu. Neye yaradığını göreceksiniz.
+021| Dikkat: 8'erlik 25 yaprak 200 bilet, yani 40'lık beş koçan.
+022| Her dosya tam beş koçan verir, sonda artan bilet yok.
+023| Sıra yaprakta. Kâğıt, kenar boşluğu ve bilet sayısı burada seçilir.
+024| Kenar boşluğu çevredeki beyaz şerit, çoğu yazıcı oraya yetişemez.
+025| 5 milimetrede. Peki yalnız bir tane daha koyarsak?
+026| 6 olunca bakın: 8 sığmıyor, 5 sığıyor.
+027| Bir milimetre yüzünden 100 yaprak 160 oluyor.
+028| Boşluğu yalnız yazıcı tasarımın kenarını kesiyorsa değiştirin.
+029| 5'e dönüyoruz, yaprak yine 8 alıyor.
+030| Sonra şu seçeneği açıyoruz: {t:web_marcas}.
+031| Kenarlardaki kısa çizgiler, bıçağın yolunu gösterir.
+032| En az 3 milimetrelik boşluk ister.
+033| Yalnız tasarım tekrarlanan tek bir biletse görünür.
+034| PDF'iniz yaprağı hazır getiriyorsa tasarımın çizgilerinden kesin.
+035| Oluşturmadan önce kesme şekliyle ilgili bir seçim var.
+036| Adı {t:web_ordem}, iki seçeneği var.
+037| {t:web_ordem_folha} normal olanı: numaralar her yaprağın içinde sürer.
+038| {t:web_ordem_pilha} ile yapraktan yaprağa, hep aynı yerde sürer.
+039| Böylece bir dosyanın tüm yapraklarını birden kesebilirsiniz.
+040| Her yığın sırayla çıkar: ilki 1-25, ikincisi 26-50.
+041| Sonra yığınları üst üste koyarsınız, bitti.
+042| İyi bir giyotinle harika. Yoksa normal seçenekte kalın.
+043| Bandonun kalın yığın kesen giyotini yok, o yüzden yaprak yaprak.
+044| Dosyalara ad verip {t:gerar} düğmesine basıyoruz.
+045| Dört dosya olduğu için sıkıştırılmış tek klasörde gelirler.
+046| Her birinin adı numaraları söyler: 1-200, 201-400.
+047| Hepsini hemen basmayın. Yalnız ilk dosyanın ilk sayfasını isteyin.
+048| Boyut ayarını bulun, her programda adı farklıdır.
+049| “Gerçek boyut” ya da %100 seçin. Asla “Sayfaya sığdır” değil.
+050| Yazıcıda seçili kâğıdın da A4 olduğunu kontrol edin.
+051| Bir cetvel alın. Biletimiz yaklaşık 98'e 70 milimetre olmalı.
+052| Belirgin şekilde küçükse yazıcı yaprağı küçültmüştür.
+053| Dört kenara da bakın: tasarımdan eksik bir parça var mı?
+054| En küçük yazıyı bilet tutulan mesafeden okuyun.
+055| Siyah beyaz basacaksanız açık renklerin okunduğuna bakın.
+056| Son olarak kullanacağınız kalemle yazıp parmağınızı sürün.
+057| Parlak kâğıtta mürekkep dağılabilir. Mat kâğıtta çabuk kurur.
+058| Hangi kâğıt? Biletler tek günde satılacaksa normali yeter.
+059| Bir ay cüzdanda dolaşacaksa 160 gramlık kâğıt daha dayanıklı.
+060| Top almadan önce yazıcının ne kabul ettiğine kılavuzdan bakın.
+061| Sonra her seferinde bir dosya basıp yığınları ayırın.
+062| Her yığının üstüne içindeki numaraları yazan bir kâğıt koyun.
+063| Yazıcı sıkışırsa nerede kaldığını tam bilirsiniz.
+064| Dizmeden ya da kesmeden mürekkebi birkaç dakika kurutun.
+065| Mürekkep biterse sonuncular soluk çıkar: kesmeden bakın.
+066| Kesime geldik. Bir yapraktaki numara sırasına bakın.
+067| Metin gibi okunur: soldan sağa, yukarıdan aşağıya.
+068| İlk yaprakta 1-8. İkincide 9-16.
+069| En basit yol her seferinde bir yaprak kesmek.
+070| Kesip sekizini sırayla dizer, sonraki yaprağı alırsınız.
+071| 100 yaprak için uzun sürer ama yanılmak zordur.
+072| Giyotini olan beş yaprağı birden kesebilir.
+073| Neden beş? 8'erlik 5 yaprak 40 bilet: tam bir koçan.
+074| Yaprakları sıkı tutun: biri kayarsa beş bilet yamuk çıkar.
+075| Önce yukarıdan aşağı ortadan kesin, sonra öbürlerini.
+076| Kesimden sonra sekiz küçük yığın, her birinde beş bilet.
+077| Üstte 1'den 8'e numaralar var. Yığınları bu sırayla dizin.
+078| Şimdi birinciden sekizinciye her birinin üstündeki bileti alın.
+079| 1-8 hazır. Tekrarlayın, 9-16 gelir.
+080| Beş tur sonunda koçan hazır ve sıralı.
+081| O seçeneği seçmeden hepsini birlikte kestim, 1'den sonra 9 geldi.
+082| Koçan tarafı hizalansın diye desteyi masaya vurun.
+083| Koçan, soldaki bilet numarasını tekrarlayan şerit.
+084| Oradan, kenara yakın, iki zımba vurun.
+085| Böylece satıcı bileti koparır, koçan destede kalır.
+086| Perfore değilse önce kesik çizgiden cetvelle katlayın.
+087| Kâğıt iyi bastırılmış bir kattan çok daha düzgün yırtılır.
+088| Her koçana ilk ve son numaralı bir kapak koyun.
+089| Teslim etmeden ikisini de kontrol edin. Koçan başı on saniye.
+090| Hep bir aksilik olur. Diyelim 250 numaralı bilet yırtıldı.
+091| Hiçbir şeyi yeniden oluşturmayın. Dosya zaten bilgisayarda.
+092| 250, 201'den başlayan ikinci dosyada.
+093| Sayfasını bulun: burada 7. sayfa, 249'dan 256'ya.
+094| Yalnız onu basıp 250'yi kesin, öbür yediyi yok edin.
+095| Bu önemli: o yedi zaten var, aynısından iki tane olamaz.
+096| Yırtık bileti de aynı nedenle yok edin.
+097| Bilet satılmışsa hemen değiştirip not alın.
+098| Giyotin yoksa ya da binlerce bilet varsa matbaadan fiyat alın.
+099| Bunun için şu düğme var: {t:web_ficha_descarregar}.
+100| Sipariş özeti olan bir sayfa: adet, sayfa, kâğıt ve renk.
+101| Numaraların PDF'te olduğunu da yazar, iki kez basılmasın.
+102| İki şeyi elle yazın: perfore istiyor musunuz, koçanda kaç bilet.
+103| Formu PDF'lerle gönderip baskıdan önce prova isteyin.
+104| Gerçek boyut, %100 isteyin ve provayı cetvelle ölçün.
+105| Ne kadar süreceğini de sorun, birkaç gün pay bırakın.
+106| PDF'te taşma payı olmadığını söyleyin, gerekiyor mu baksınlar.
+107| Biletleri kimin sıraya koyacağını konuşun: onlar mı, bando mu.
+108| Matbaa çok yaprağı birden keser, bunun ne yaptığını gördünüz.
+109| Özetle: boyutu bileti okuyacak kişiyi düşünerek seçin.
+110| Dosya başına en fazlayı ayarlayın, kesim işaretlerini açın.
+111| Bir yaprağı %100 basıp ölçün.
+112| Yaprak yaprak ya da koçan koçan kesin, sırayla birleştirin.
+113| Kapağa numaraları yazın, dosyaları çekilişe kadar saklayın.
+114| Açıklamada matbaalar için rehber var, basacak kişiye yollayın.
+115| Koçanlar elde, sıra parayı kaybetmeden satmakta.
+116| Onu satış ve hesap videosu anlatıyor. İyi kesimler!

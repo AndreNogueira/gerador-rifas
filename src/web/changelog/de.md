@@ -54,6 +54,7 @@
 - **Ausgabeliste für die Losblöcke:** Geben Sie an, wie viele Lose ein Block hat, und laden Sie ein PDF mit einer Zeile pro Block und Platz für Verkäufer, Datum, verkauft, zurück und Kürzel herunter.
 - **Nur unter den verkauften Losen ziehen:** Öffnen Sie in der [Ziehung](/sorteio) die Losliste oder fügen Sie die Nummern ein, und nur diese nehmen teil. Die Namen verlassen Ihr Gerät nicht, und wer den Link bekommt, kann prüfen, welche Liste verwendet wurde.
 - **Ziehung im Vollbild:** zum Projizieren auf dem Fest. Bei der [Ziehung](/sorteio) erscheinen Titel, kurzer Countdown und die Gewinnernummer riesig, ein Preis nach dem anderen.
+- **In Zweierschritten nummerieren und Suffix:** Zählen Sie in Schritten von 2, 5 oder einer anderen Zahl und fügen Sie nach den Ziffern einen Text hinzu (0001-A). Zu finden unter „Schrittweite“ und „Suffix“.
 
 ### Verbessert
 - **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.

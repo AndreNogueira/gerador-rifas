@@ -1,0 +1,106 @@
+001| Bu iki bilet Canva olmadan, hiçbir tasarım programı kullanmadan yapıldı.
+002| Soldaki iki dakika sürdü. Sağdaki on dakika.
+003| Birincisi hazır bir tasarım, yalnızca metni yazıyorsunuz.
+004| İkincisi sitedeki bir düzenleyicide parça parça kuruldu.
+005| Hangisi size uygun görün diye ikisini de sonuna kadar yapacağız.
+006| Örneğimiz hayali: çatısını onarması gereken bir hayvan barınağı.
+007| Kapı kapı satılacak büyük bir çekiliş ve bir yemekte küçük bir tane olacak.
+008| Büyüğü acele. Küçüğü kendine özgü tasarımlı bir bilet istiyor.
+009| Yalnızca hangisini seçeceğinizi merak ediyorsanız kısa yanıt son bölümde.
+010| Satıştan önce barınak belediyeden izni sordu.
+011| Kurallar yerden yere değişir, siz de aynısını yapın.
+012| Büyük çekilişle başlayalım. Oluşturucuda 1. adımdaki şu seçeneği açıyoruz:
+013| {t:web_galeria}.
+014| 25 tasarım var. Noel, Paskalya, mahalle şenlikleri, okul ve futbol.
+015| Az süslü, her işe uyan birkaç tane de var.
+016| Duruma göre seçin, renklere takılmayın: onları birazdan değiştireceğiz.
+017| Barınak için şunu seçtik, adı Solidária.
+018| Yazıcıyı düşünün: açık zemin koyudan daha az mürekkep harcar.
+019| {t:web_galeria_tamanho} alanında üç boyut var: 5, 8 ya da 10.
+020| 5'te bilet uzun olur, ad satırları geniştir.
+021| 10'da bilet küçülür ama kâğıt yarıya iner.
+022| 8 ortada kalır ve biraz daha yüksektir.
+023| Kapıda satılacak 250 bilet var. 10'u seçiyoruz, 25 yaprak yetiyor.
+024| Sıra metinlerde. Başlık Patili Dostlar Çekilişi, altında barınağın adı.
+025| Yazdıkça örnek değişiyor. Ne görüyorsanız o çıkacak.
+026| 3 ile 10 arasında ödül olabilir. Ne kadar çok, yazı o kadar küçük.
+027| Üç tane koyuyoruz: kırda hafta sonu, akşam yemeği, meyve sepeti.
+028| Çekiliş tarihini seçip bilet fiyatını yazıyoruz.
+029| Her şeyi boş bırakırsanız site örnek metinleri kullanmayı sorar.
+030| O soruyu okuyun. Kimse uydurma ödüllü çekiliş satmak istemez.
+031| Bilete bakın: numara zaten iki yerde, koçanda ve büyük parçada.
+032| Ad ve telefon satırları da hazır.
+033| Koçan, yani sol parça, satıcıda kalır.
+034| Güzel oldu. Tıklıyoruz: {t:web_galeria_usar}.
+035| Tasarım artık şablonunuz, 2. adım da tamam.
+036| Şimdi ona barınağın havasını verelim.
+037| {t:web_cor_numeros} için logonun rengi olan koyu maviyi seçiyoruz.
+038| Sarıdan ve açık turuncudan kaçının, akşam zor okunur.
+039| Siyah beyaz basacaksanız bu rengi olduğu gibi bırakın.
+040| Sonra {c:web_logotipo} ekliyoruz. PNG ya da JPG, en çok 2 MB.
+041| Arka plansız PNG en iyisi, çevresinde beyaz kare kalmaz.
+042| Konum otomatik: site bilette boş bir yer bulur.
+043| Dört köşeden birini seçip resmi büyütebilir ya da küçültebilirsiniz.
+044| Resim yalnızca ilk bilette değil, hepsinde çıkar.
+045| Numarayı kapatırsa uyarı çıkar. Küçültün ya da köşeyi değiştirin.
+046| Bunu asla geçmeyin: numarası kapalı bilet işe yaramaz.
+047| Numaralar kaldı: 1'den 250'ye. Özet 25 yaprak diyor.
+048| Makasın yolunu gösteren {t:web_marcas} seçeneğini de açıyoruz.
+049| Önizlemeyi açıp bir bileti baştan sona okuyoruz.
+050| Barınağın adı doğru mu? Tarih doğru mu? Ya fiyat?
+051| Dosyaya ad verip {t:gerar} düğmesine basıyor ve indiriyoruz.
+052| Bitti. Baştan buraya birkaç dakika geçti.
+053| Yalnızca bu yetiyorsa videoyu durdurup basmaya gidebilirsiniz.
+054| Ama bu tasarımların izin vermediği bir şey var: parçaları yerinden oynatmak.
+055| Yemek için barınak, kendi köpeğinin fotoğrafı olan bir bilet istiyor.
+056| Galerinin altında bir bağlantı var: {t:web_editor}.
+057| Düzenleyici hazır bir biletle açılır, bu çok iş kurtarır.
+058| Başlık, iki ödül, tarih, numara ve koçan var.
+059| Gördüğünüz her şey bir parça, her parça ayrı ayrı değişir.
+060| Yalnızca metinler, dikdörtgenler, çizgiler, resimler ve numara. O kadar.
+061| Başlığa tıklayıp yanda metni, boyutu ve rengi değiştiriyoruz.
+062| Çatı Yemeği yazıp harfleri biraz büyütüyoruz.
+063| Barınağın adı, ödüller ve tarih için de aynısını yapıyoruz.
+064| Bir parçayı taşımak için sürüklemeniz yeter.
+065| Telefondaysanız parçaya dokunmaya uğraşmayın, listeden seçin.
+066| Üçüncü ödül eksik. İkinciyi seçip bir düğmeye basıyoruz:
+067| {t:web_editor_duplicar}. Kopya yanda çıkar, yalnızca metni değiştirmek kalır.
+068| Sıra köpeğin fotoğrafında, resim düğmesiyle.
+069| Burada sınır 1 MB, küçük bir fotoğraf kullanın.
+070| Metni kapatırsa yerine oturana kadar {t:web_editor_tras} düğmesine basın.
+071| Parçaların sırası masadaki kâğıtlar gibi: bazıları öbürlerinin üstünde.
+072| Son olarak koçanın dikdörtgenini seçip rengini değiştiriyoruz.
+073| İki üç renk yeter. Bilet elde, çoğu zaman aceleyle okunur.
+074| Yanlış mı yaptınız? {t:web_editor_desfazer} adım adım geri gider.
+075| Düzenleyicide bir tek kural var, o da çiğnenmemeli.
+076| 0001 bir kez, bilette koçan varsa iki kez yer almalı.
+077| Oluşturucunun gerçek numaralarla değiştireceği şey bu.
+078| Üçüncü bir numara koyarsam ne olduğuna bakın.
+079| Bir mesaj çıkar ve tasarımı kullanma düğmesi çalışmaz olur.
+080| Fazla numarayı kaldırınca her şey normale döner.
+081| Öbür metinlerde sıfırla başlayan rakamlara dikkat edin.
+082| Ortasında 000 olan bir telefon bilet numarasıyla karışır.
+083| Onu boşluksuz, bitişik yazın, sorun kalkar.
+084| Bilet hazır. Tıklıyoruz: {t:web_galeria_usar}.
+085| Oluşturucuya dönüyoruz, buradan sonrasını biliyorsunuz.
+086| 1. adımda tasarımımız var, 2. adım zaten tamam.
+087| 120 bilet, her yaprakta beş. 24 yaprak eder.
+088| {t:web_marcas} seçeneğini açıp dosyaya ad veriyor ve oluşturuyoruz.
+089| Bu kadar uğraştık, {t:web_guardados_guardar} düğmesine basıyoruz.
+090| Başka bir yemek için her şey tarayıcınızda kalır.
+091| Bir yaprağı yüzde 100, sığdırmadan basın ve bir bilet kesin.
+092| Fotoğraf koyu ya da bulanık mı çıkmış, şimdi belli olur.
+093| Kolunuzu uzatıp okuyun. Okunmuyorsa yazı fazla küçük.
+094| Peki sizin için hangisi?
+095| Aceleniz varsa ya da yalnızca yazıp basacaksanız galeriyi seçin.
+096| Metni, numara rengini ve logoyu değiştirirsiniz, biletler bugün hazır.
+097| Çoğu çekilişe bu yeter, bunda utanılacak bir şey yok.
+098| Parçaları taşımak ya da fotoğraf koymak istiyorsanız düzenleyiciyi seçin.
+099| Hep örnekten başlayın, boş sayfadan değil.
+100| On dakika ayırın, birine göstermek için de biraz daha.
+101| İkinci bir kişi artık görmediğimiz hatayı hemen görür.
+102| Kararsızsanız galeriden başlayın. İki dakikada yeter mi anlarsınız.
+103| İki durumda da numara koçanda ve bilette hep aynı çıkar.
+104| Açıklamada duruma göre ayrılmış tüm tasarımların sayfası var.
+105| Biletler hazır olunca nasıl basılıp düzgün kesileceğine bakın.
+106| Sıradaki video bu. Görüşmek üzere.

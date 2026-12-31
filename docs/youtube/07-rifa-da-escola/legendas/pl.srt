@@ -1,0 +1,528 @@
+1
+00:00:00,000 --> 00:00:05,455
+Sześć klas, wycieczka do planetarium
+i 900 euro, których szkoła nie ma.
+
+2
+00:00:05,535 --> 00:00:10,678
+Rada rodziców ma pięć tygodni,
+by zebrać je loterią.
+
+3
+00:00:10,758 --> 00:00:16,291
+Trudne nie są losy. Trudne jest,
+że sześć klas sprzedaje naraz,
+
+4
+00:00:16,371 --> 00:00:22,372
+i to bez gubienia numerów i pieniędzy,
+i bez dzieci przy kasie.
+
+5
+00:00:22,452 --> 00:00:27,517
+Prześledzimy tę loterię tydzień po
+tygodniu, aż do losowania na boisku.
+
+6
+00:00:27,597 --> 00:00:35,020
+Szkoła jest zmyślona, ale możesz skopiować
+wszystko: rachunki, terminy, listy.
+
+7
+00:00:35,100 --> 00:00:38,665
+W pierwszym tygodniu nic się nie
+drukuje. Podejmuje się decyzje.
+
+8
+00:00:38,745 --> 00:00:44,279
+Po pierwsze: kto się zgadza?
+Porozmawiaj od razu z dyrekcją szkoły.
+
+9
+00:00:44,359 --> 00:00:48,799
+Po drugie: zezwolenie.
+Zapytaj w urzędzie gminy.
+
+10
+00:00:48,879 --> 00:00:54,340
+Przepisy zależą od kraju i rodzaju
+loterii, a odpowiedź może potrwać.
+
+11
+00:00:54,420 --> 00:00:58,423
+Jeśli odpowiedź się spóźnia,
+sprzedaż czeka. Nigdy odwrotnie.
+
+12
+00:00:58,503 --> 00:01:04,037
+Po trzecie: kto sprzedaje? Tylko dorośli:
+rodzice, dziadkowie, kto chce.
+
+13
+00:01:04,117 --> 00:01:08,849
+Po czwarte: kto trzyma pieniądze?
+Dwie osoby, nigdy jedna sama.
+
+14
+00:01:08,929 --> 00:01:13,223
+To nie brak zaufania. To ochrona
+tych, którzy się tego podejmują.
+
+15
+00:01:13,303 --> 00:01:18,545
+Po piąte: cena. Otwieramy
+„Kalkulator losów” i sprawdzamy 1 euro.
+
+16
+00:01:18,625 --> 00:01:24,305
+Rower podarował sklep.
+Dwie pozostałe nagrody kosztują 80 euro.
+
+17
+00:01:24,385 --> 00:01:29,554
+Papier i tusz to jeszcze 40.
+I 1200 losów, po 200 na klasę.
+
+18
+00:01:29,634 --> 00:01:36,092
+Pomaga wiele rodzin, więc
+liczymy na sprzedaż 85 procent.
+
+19
+00:01:36,592 --> 00:01:41,396
+Wychodzi dokładnie 900 euro.
+Starczy na autokar i bilety.
+
+20
+00:01:41,476 --> 00:01:45,989
+Gdyby się nie zgadzało, zmienia
+się tu, nie w środku sprzedaży.
+
+21
+00:01:46,069 --> 00:01:52,020
+A jak pójdzie źle? Przy 120 sprzedanych
+losach koszty są już pokryte.
+
+22
+00:01:52,100 --> 00:01:57,735
+Teraz wybór, który wygląda na
+drobny, a decyduje o losowaniu.
+
+23
+00:01:57,815 --> 00:02:04,122
+Generator umie robić serie:
+litera dla klasy, z własnymi numerami.
+
+24
+00:02:04,202 --> 00:02:09,920
+Świetnie, by rozdzielić sprzedaż.
+Ale każda klasa miałaby los 1.
+
+25
+00:02:10,000 --> 00:02:14,542
+A strona losowania losuje
+tylko numery, nie litery.
+
+26
+00:02:14,622 --> 00:02:20,341
+Wypadnie 1 i kto wygrywa?
+Sześć rodzin z tym samym numerem.
+
+27
+00:02:20,421 --> 00:02:26,644
+Dlatego jedna numeracja od 1 do
+1200, podzielona na przedziały.
+
+28
+00:02:26,724 --> 00:02:32,275
+Klasa 1 ma od 1 do 200, klasa
+2 od 201 do 400, i tak dalej.
+
+29
+00:02:32,355 --> 00:02:37,821
+Każdy numer jest tylko raz.
+A po numerze od razu widać klasę.
+
+30
+00:02:37,901 --> 00:02:45,120
+Los zgubiony na boisku?
+Wiadomo, komu go oddać.
+
+31
+00:02:45,200 --> 00:02:51,278
+W drugim tygodniu robimy losy,
+ze wzorem, który daje Generator losów.
+
+32
+00:02:51,358 --> 00:02:55,522
+Jest taki o nazwie Escola, czyli
+szkoła po portugalsku, z odcinkiem.
+
+33
+00:02:55,602 --> 00:03:00,098
+Bierzemy 10 na kartkę:
+120 kartek zamiast 240.
+
+34
+00:03:00,178 --> 00:03:06,506
+Tytuł to Loteria na planetarium,
+żeby każdy wiedział, na co idą pieniądze.
+
+35
+00:03:06,586 --> 00:03:11,998
+Wpisujemy szkołę, trzy nagrody,
+datę losowania i cenę.
+
+36
+00:03:12,078 --> 00:03:17,656
+Na losie nigdy nie ma imienia
+dziecka ani sprzedającego.
+
+37
+00:03:17,736 --> 00:03:22,400
+Te kartki krążą po całym mieście.
+Wystarczy nazwa szkoły.
+
+38
+00:03:22,480 --> 00:03:27,727
+Używamy wzoru i zamawiamy
+numery od 1 do 1200.
+
+39
+00:03:27,807 --> 00:03:32,719
+A teraz sztuczka, która oszczędza
+popołudnie: maksimum na plik.
+
+40
+00:03:32,799 --> 00:03:36,797
+Wpisujemy 200, tyle losów ma jedna klasa.
+
+41
+00:03:36,877 --> 00:03:41,457
+Podsumowanie mówi:
+1200 numerów, 6 PDF i 120 kartek.
+
+42
+00:03:41,537 --> 00:03:45,701
+Sześć klas, sześć plików.
+Każdy ma 20 kartek.
+
+43
+00:03:45,781 --> 00:03:52,856
+Nazywamy, spokojnie oglądamy
+arkusz i klikamy „Generuj PDF”.
+
+44
+00:03:55,356 --> 00:03:59,936
+Oto sześć plików, a każda
+nazwa mówi, jakie ma numery.
+
+45
+00:04:00,016 --> 00:04:04,845
+Można wysłać po jednym do klasy albo
+drukować wszystko w jednym miejscu.
+
+46
+00:04:04,925 --> 00:04:12,420
+Kto by nie drukował:
+„Rozmiar rzeczywisty” albo 100 procent.
+
+47
+00:04:12,500 --> 00:04:17,861
+Brakuje listy dla każdej klasy,
+z tymi samymi polami numerów.
+
+48
+00:04:17,941 --> 00:04:22,774
+Wpisujemy od 1 do 200, nazywamy
+Klasa 1 i prosimy o tę kartkę:
+
+49
+00:04:22,854 --> 00:04:24,739
+„Arkusz kontrolny (PDF)”.
+
+50
+00:04:24,819 --> 00:04:30,558
+Wychodzi lista tylko z numerami tej klasy,
+z miejscem na nazwisko i kontakt.
+
+51
+00:04:30,638 --> 00:04:35,017
+Potem od 201 do 400,
+klasa 2, i tak aż do klasy 6.
+
+52
+00:04:35,097 --> 00:04:41,988
+Losy są gotowe, więc zmienia
+się tylko lista i nic więcej.
+
+53
+00:04:42,068 --> 00:04:47,807
+Każda klasa dostaje kopertę z losami,
+listą i kartką z zasadami.
+
+54
+00:04:47,887 --> 00:04:50,981
+To cztery zasady i
+mieszczą się na pół strony.
+
+55
+00:04:51,061 --> 00:04:54,836
+Zapisać kupującego na liście
+od razu przy sprzedaży.
+
+56
+00:04:54,916 --> 00:05:00,806
+Oddawać pieniądze w każdy piątek,
+w zaklejonej kopercie z kwotą.
+
+57
+00:05:00,886 --> 00:05:05,114
+Niesprzedane losy zwrócić
+do dnia przed losowaniem.
+
+58
+00:05:05,194 --> 00:05:11,707
+A w razie wątpliwości pytać. Kontakt
+do organizatora jest na dole kartki.
+
+59
+00:05:11,787 --> 00:05:15,863
+Na listach są dane kontaktowe ludzi.
+Trzymaj je pod zamknięciem.
+
+60
+00:05:15,943 --> 00:05:21,520
+Po losowaniu i wydaniu nagród zniszcz je.
+
+61
+00:05:21,600 --> 00:05:26,866
+Przez kolejne dwa tygodnie się sprzedaje.
+Plakat przy wejściu bardzo pomaga.
+
+62
+00:05:26,946 --> 00:05:31,830
+Strona robi też plakaty,
+z tymi samymi nagrodami i datą.
+
+63
+00:05:31,910 --> 00:05:37,558
+Ustal ze szkołą, gdzie można sprzedawać:
+przy bramie, na festynie, na zebraniu.
+
+64
+00:05:37,638 --> 00:05:42,217
+W piątki rada liczy koperty
+i uzupełnia tablicę.
+
+65
+00:05:42,297 --> 00:05:47,716
+Tablica pokazuje, ile brakuje,
+a nie która klasa sprzedała najwięcej.
+
+66
+00:05:47,796 --> 00:05:52,604
+Chodzi o to, by wszyscy
+pojechali, a nie o wyścig.
+
+67
+00:05:52,684 --> 00:05:57,950
+Po pierwszym tygodniu klasa 3 stoi,
+a klasa 1 wyprzedała wszystko.
+
+68
+00:05:58,030 --> 00:06:01,922
+Przełożyć losy z jednej
+koperty do drugiej? Nie.
+
+69
+00:06:02,002 --> 00:06:06,962
+Gdy numery zmieniają klasę,
+nikt nie wie, kto za nie odpowiada.
+
+70
+00:06:07,042 --> 00:06:12,156
+Lepiej niech klasa 1 pomoże sprzedać
+losy trzeciej, na tej samej liście.
+
+71
+00:06:12,236 --> 00:06:18,620
+Po drugim tygodniu zostało
+sprzedać już tylko ostatnie losy.
+
+72
+00:06:18,700 --> 00:06:23,272
+Dzień przed losowaniem
+wracają koperty. Czas zamknąć.
+
+73
+00:06:23,352 --> 00:06:28,457
+Klasy 1 i 4 sprzedały wszystko.
+Cztery pozostałe zwróciły losy.
+
+74
+00:06:28,537 --> 00:06:33,872
+Spisujemy pozostałe numery w
+przedziałach i liczymy: 150.
+
+75
+00:06:33,952 --> 00:06:38,447
+Czyli sprzedano 1050. Zobaczymy,
+czy pieniądze mówią to samo.
+
+76
+00:06:38,527 --> 00:06:44,014
+Pod „Rozliczenie sprzedaży gotówkowej”
+podajemy cenę, sprzedane i kasę.
+
+77
+00:06:44,094 --> 00:06:48,666
+Zgadza się: 1050 euro.
+Po 120 kosztów zostaje 930.
+
+78
+00:06:48,746 --> 00:06:51,869
+Wycieczka opłacona, z zapasem 30 euro.
+
+79
+00:06:51,949 --> 00:06:56,673
+Lista niesprzedanych losów
+wisi przed losowaniem.
+
+80
+00:06:56,753 --> 00:07:02,520
+Wtedy nikt nie powie,
+że numer usunięto po fakcie.
+
+81
+00:07:02,600 --> 00:07:08,085
+Nadszedł dzień. Na boisku:
+laptop, głośnik i tłum.
+
+82
+00:07:08,165 --> 00:07:12,202
+Otwieramy stronę „Losowanie”
+i wpisujemy od 1 do 1200.
+
+83
+00:07:12,282 --> 00:07:16,243
+W polu „Pomiń numery” wpisujemy
+150, których nikt nie kupił.
+
+84
+00:07:16,323 --> 00:07:21,503
+Zaczniemy od trzeciej nagrody,
+a skończymy na pierwszej, rowerze.
+
+85
+00:07:21,583 --> 00:07:26,611
+Trzy momenty, po jednym na nagrodę.
+Włączamy więc tę opcję:
+
+86
+00:07:26,691 --> 00:07:29,889
+„Kilka nagród, każda z własnym kodem”.
+
+87
+00:07:29,969 --> 00:07:35,149
+Szkoła ogłosiła trzy godziny: czwartą,
+dziesięć po i dwadzieścia po czwartej.
+
+88
+00:07:35,229 --> 00:07:40,486
+Punkt czwarta pobieramy kod
+z drand, publicznego źródła.
+
+89
+00:07:40,566 --> 00:07:45,518
+Nikt w szkole nie wybiera tego
+kodu i nikt go wcześniej nie znał.
+
+90
+00:07:45,598 --> 00:07:52,053
+Losujemy, a strona czyta numer
+na głos dla całego boiska.
+
+91
+00:07:53,553 --> 00:07:58,123
+Dziesięć po czwartej dodajemy
+nagrodę, z nowym kodem.
+
+92
+00:07:58,203 --> 00:08:02,088
+Pierwszy numer zostaje, a wypada drugi.
+
+93
+00:08:02,168 --> 00:08:06,870
+Los, który już wygrał,
+nie wypadnie drugi raz.
+
+94
+00:08:07,370 --> 00:08:13,084
+Dwadzieścia po czwartej to samo
+dla roweru. Boisko cichnie.
+
+95
+00:08:13,164 --> 00:08:17,582
+Po numerze znamy klasę, a jej
+lista mówi, do kogo dzwonić.
+
+96
+00:08:17,662 --> 00:08:22,385
+Publicznie podaj tylko numer.
+O nazwisku decyduje zwycięzca.
+
+97
+00:08:22,465 --> 00:08:27,569
+I powiedz, do kiedy można odebrać
+nagrodę, zgodnie z zasadami.
+
+98
+00:08:27,649 --> 00:08:31,914
+Potem skopiuj link do
+losowania i wyślij rodzinom.
+
+99
+00:08:31,994 --> 00:08:36,412
+Kto nie mógł przyjść, powtórzy je
+w domu i zobaczy te same numery.
+
+100
+00:08:36,492 --> 00:08:43,020
+Dodaj linijkę z zebraną kwotą.
+Rodziny chcą wiedzieć.
+
+101
+00:08:43,100 --> 00:08:47,347
+Robisz loterię w swojej szkole?
+Zrób zdjęcie tego kalendarza.
+
+102
+00:08:47,427 --> 00:08:51,816
+Tydzień 1: zgoda, zezwolenie,
+cena i kto trzyma pieniądze.
+
+103
+00:08:51,896 --> 00:08:56,427
+Tydzień 2: losy z jedną numeracją
+i koperta dla każdej klasy.
+
+104
+00:08:56,507 --> 00:09:00,612
+Tygodnie 3 i 4: sprzedaż i
+liczenie pieniędzy w każdy piątek.
+
+105
+00:09:00,692 --> 00:09:05,010
+Tydzień 5: zwroty, sprawdzenie,
+wywieszenie reszty i losowanie.
+
+106
+00:09:05,090 --> 00:09:09,195
+Poradnik dla szkół, z większą
+liczbą rad, jest w opisie.
+
+107
+00:09:09,275 --> 00:09:13,400
+Udanej loterii i udanej
+wizyty w planetarium.

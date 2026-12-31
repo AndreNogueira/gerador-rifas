@@ -1,0 +1,111 @@
+001| Esta é uma folha com cinco bilhetes de rifa, numerados e com canhoto.
+002| Em dez minutos você vai saber fazer trezentos iguaizinhos a estes.
+003| E não é só imprimir: você vai saber quanto cobrar, quem ficou com cada número
+004| e como fazer o sorteio sem ninguém desconfiar do resultado.
+005| Vamos fazer uma rifa inteira, do começo ao fim, no {n:app_nome}.
+006| Funciona no navegador, sem criar conta e sem instalar nada.
+007| Nosso exemplo é inventado: um grupo de teatro quer figurino novo para uma peça.
+008| Ele precisa juntar trezentos euros e tem um mês até a estreia.
+009| Antes de abrir o computador, tem quatro coisas para decidir.
+010| A primeira são os prêmios. O grupo tem três: uma cesta, um jantar e um livro.
+011| A segunda é a data do sorteio, que vai ser no dia da estreia, na frente do público.
+012| A terceira é a autorização, e essa não pode ficar para o fim.
+013| No Brasil, rifa é regulada por lei federal e, em regra, exige autorização prévia.
+014| Segundo a Fazenda, só entidades beneficentes podem vender rifa.
+015| E a autorização pode demorar semanas.
+016| Então confira no Ministério da Fazenda antes de vender.
+017| A quarta decisão é o preço, e aqui não vale a pena chutar.
+018| O site tem uma página chamada {t:web_calculadora}, que faz as contas.
+019| Em {t:web_calc_custo_premios} digitamos 90 euros, porque o livro foi doado.
+020| Em {c:web_calc_outros_custos} colocamos 30 euros, para papel e tinta.
+021| O bilhete custa 2 euros, e vamos fazer 300.
+022| Só falta uma pergunta sincera: quantos a gente vai vender mesmo?
+023| Quase nunca se vende tudo, por isso digitamos 70 por cento.
+024| Vendendo tudo, o grupo recebe 600 euros e fica com 480 de lucro.
+025| Vendendo 70 por cento, o lucro é de 300 euros. É exatamente o que ele precisa.
+026| E repare neste número: bastam 60 bilhetes para pagar os custos.
+027| A partir do bilhete 61, tudo o que entra vai para o figurino.
+028| Se o lucro não fosse suficiente, era agora que a gente mudava preço ou prêmios.
+029| Teste dois ou três preços antes de seguir em frente. Não custa nada.
+030| Este botão leva a gente para o gerador, já com os 300 números preenchidos.
+031| A página tem quatro passos, numerados de cima para baixo.
+032| O primeiro é o desenho. Quem tem um modelo em PDF envia o arquivo aqui.
+033| Como não temos nenhum, vamos abrir esta opção:
+034| {t:web_galeria}.
+035| São 25 desenhos, para o Natal, para a escola, para os bombeiros, para o verão.
+036| Para um grupo de teatro, o desenho Cinema cai bem.
+037| Em {t:web_galeria_tamanho} deixamos 5, para um bilhete grande e fácil de ler.
+038| Agora digitamos o título, Rifa da Estreia, e o nome do grupo.
+039| Enquanto você digita, o bilhete vai mudando na sua frente.
+040| Depois, os três prêmios, do maior para o menor.
+041| Escreva pouco: um prêmio que cabe em uma linha é mais fácil de ler.
+042| E não prometa nada que você ainda não tenha em mãos ou combinado com alguém.
+043| Escolhemos a data do sorteio no calendário e colocamos o preço, 2 euros.
+044| Se a autorização tiver um número, é neste campo que ele vai.
+045| Quando estiver tudo certo, é só clicar em {t:web_galeria_usar}.
+046| O passo 2, que é a fonte dos números, já ficou pronto sozinho.
+047| E à direita já aparece a primeira folha, com os números de verdade.
+048| No passo 3 dizemos quais números queremos: de 1 até 300.
+049| O campo {t:algarismos} está em 4, por isso o primeiro sai como 0001.
+050| Os zeros à esquerda não são enfeite: eles mantêm tudo na ordem certa.
+051| Repare que o número aparece duas vezes em cada bilhete.
+052| Um fica no canhoto, com quem vende. O outro vai com quem compra.
+053| Se der alguma dúvida no dia do sorteio, é esse par que resolve.
+054| Por isso, já combine quem vai guardar os canhotos até o fim.
+055| Ativamos também {t:web_marcas}, para cortar bem reto.
+056| São tracinhos nas margens da folha, que mostram por onde passar a tesoura.
+057| Este resumo mostra o que vai sair: 300 números, 1 PDF, 60 folhas de papel.
+058| Leia sempre. É aqui que você pega um zero a mais.
+059| No passo 4 só falta dar um nome aos arquivos. É obrigatório.
+060| Antes de gerar, abrimos a pré-visualização grande e lemos um bilhete inteiro.
+061| Leia como se você fosse a pessoa que vai comprar.
+062| O título está certo? E a data? Os prêmios estão na ordem certa?
+063| Corrigir agora leva um minuto. Depois de impresso, custa 60 folhas.
+064| Está tudo certo, então vamos clicar em {t:gerar}.
+065| O gerador escreve todos os números e, no fim, confere o arquivo página por página.
+066| Quando aparecer esta linha verde, o PDF está pronto e verificado.
+067| Clicamos em {t:web_descarregar}, e o arquivo fica salvo no computador.
+068| O nome já diz quais números tem dentro, do primeiro ao último.
+069| Na hora de imprimir, um erro estraga muitas rifas: a opção «Ajustar à página».
+070| Essa opção encolhe os bilhetes. Escolha «Tamanho real», ou 100 por cento.
+071| Imprima primeiro uma folha só, corte um bilhete e pegue na mão.
+072| Dá para ler bem? Tem espaço para escrever o nome? Então imprima o resto.
+073| Papel comum serve. Se o bilhete vai andar no bolso, use um mais grosso.
+074| Corte uma folha de cada vez e já vá juntando os bilhetes em ordem.
+075| Se você cortar várias folhas juntas, os números vão pular de cinco em cinco.
+076| Agora vem a parte em que muitas rifas viram bagunça: a venda.
+077| O botão {c:web_folha_controlo} gera uma lista com todos os números para imprimir.
+078| Cada linha tem espaço para o nome, o contato e para marcar quem já pagou.
+079| O grupo tem dez pessoas vendendo, e cada uma leva 30 bilhetes em sequência.
+080| A primeira leva do 1 ao 30, a segunda do 31 ao 60, e assim por diante.
+081| Anote quem levou cada bloco. Se faltar dinheiro, você sabe para quem perguntar.
+082| E peça os canhotos de volta com o dinheiro, alguns dias antes do sorteio.
+083| Quem prefere o computador usa {c:web_exportar_csv}, que abre no Excel.
+084| E antes de fechar a página, clique em {t:web_guardados_guardar}.
+085| Assim, se precisar de mais bilhetes, você encontra tudo como deixou.
+086| Chegou o dia da estreia. O grupo vendeu 240 bilhetes, do 1 ao 240.
+087| Abrimos a página {t:web_sorteio} e colocamos de 1 até 300.
+088| Em {t:web_saltar} tiramos os que ninguém comprou, do 241 ao 300.
+089| Fechamos essa lista antes de pedir o código: mexer nela muda o resultado.
+090| Como são três prêmios, pedimos três números.
+091| Falta o mais importante: o {t:web_sorteio_semente}.
+092| É esse código que decide o resultado, por isso ninguém do grupo pode escolher.
+093| Este botão busca o código no drand, uma fonte pública de números aleatórios.
+094| O grupo avisou o horário antes de vender, e as vendas já estão encerradas.
+095| Agora sim: {t:web_sorteio_sortear}.
+096| O primeiro número ganha a cesta, o segundo o jantar, o terceiro o livro.
+097| Copiamos o link e colocamos no grupo de mensagens e na porta da sala.
+098| Com ele, qualquer pessoa refaz o sorteio em casa.
+099| Com os mesmos dados, o resultado é sempre igual. Ninguém precisa confiar na gente.
+100| Se quiser um momento de palco, faça também o {t:web_cartao_titulo}.
+101| No fim da noite, as contas: 240 bilhetes a 2 euros dão 480 euros.
+102| Em {t:web_reconciliar_titulo} colocamos o que foi vendido e o que está no caixa.
+103| Bateu. Tirando os 120 de custos, sobram 360 euros para o figurino.
+104| Vamos recapitular, para você conseguir fazer isso amanhã.
+105| Confira a autorização, faça as contas e só depois escolha o desenho.
+106| Leia a pré-visualização com calma e imprima uma folha de teste.
+107| Anote quem leva cada bloco e guarde os canhotos até o fim.
+108| E avise o horário do sorteio antes de vender o primeiro bilhete.
+109| O link do gerador e de um exemplo com todas as contas está na descrição.
+110| Se você já tem um desenho pronto no Canva, o próximo vídeo é para você.
+111| Boa sorte com a sua rifa.

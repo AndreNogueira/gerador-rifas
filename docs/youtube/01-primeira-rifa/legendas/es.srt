@@ -1,0 +1,550 @@
+1
+00:00:00,000 --> 00:00:04,857
+Esto es una hoja con cinco boletos
+de rifa, numerados y con talón.
+
+2
+00:00:04,937 --> 00:00:09,421
+En diez minutos sabrá hacer
+trescientos iguales a estos.
+
+3
+00:00:09,501 --> 00:00:14,957
+Y no es solo imprimir: sabrá qué
+precio pedir, quién tiene cada número
+
+4
+00:00:15,037 --> 00:00:18,996
+y cómo sortear sin que
+nadie dude del resultado.
+
+5
+00:00:19,076 --> 00:00:24,308
+Haremos una rifa completa, de principio
+a fin, con el Generador de Rifas.
+
+6
+00:00:24,388 --> 00:00:28,572
+Funciona en el navegador,
+sin crear cuenta y sin instalar nada.
+
+7
+00:00:28,652 --> 00:00:34,557
+Nuestro caso es inventado: un grupo de
+teatro que quiere trajes para una obra.
+
+8
+00:00:34,637 --> 00:00:40,620
+Necesita juntar trescientos euros
+y tiene un mes hasta el estreno.
+
+9
+00:00:40,700 --> 00:00:45,034
+Antes de abrir el ordenador,
+hay cuatro cosas que decidir.
+
+10
+00:00:45,114 --> 00:00:51,024
+Primero, los premios. El grupo tiene tres:
+una cesta, una cena y un libro.
+
+11
+00:00:51,104 --> 00:00:57,250
+Segundo, la fecha del sorteo:
+el día del estreno, delante del público.
+
+12
+00:00:57,330 --> 00:01:01,743
+Tercero, la licencia, y esto no
+se puede dejar para el final.
+
+13
+00:01:01,823 --> 00:01:07,969
+Pregunte en su ayuntamiento si
+la rifa necesita autorización.
+
+14
+00:01:08,049 --> 00:01:11,831
+Las reglas cambian según
+el país y el tipo de rifa.
+
+15
+00:01:11,911 --> 00:01:14,511
+Y la respuesta puede tardar semanas.
+
+16
+00:01:14,591 --> 00:01:17,900
+Así que pregunte primero y venda después.
+
+17
+00:01:17,980 --> 00:01:22,708
+La cuarta decisión es el precio,
+y aquí no hace falta adivinar.
+
+18
+00:01:22,788 --> 00:01:28,304
+La página «Calculadora de rifa»
+del sitio hace las cuentas.
+
+19
+00:01:28,384 --> 00:01:34,057
+En «Costo de los premios» ponemos
+90 euros: el libro fue donado.
+
+20
+00:01:34,137 --> 00:01:38,313
+En «Otros costos» van 30
+euros de papel y tinta.
+
+21
+00:01:38,393 --> 00:01:41,703
+El boleto cuesta 2 euros,
+y vamos a hacer 300.
+
+22
+00:01:41,783 --> 00:01:46,274
+Solo falta una pregunta sincera:
+¿cuántos venderemos de verdad?
+
+23
+00:01:46,354 --> 00:01:52,583
+Casi nunca se vende todo,
+así que ponemos un 70 por ciento.
+
+24
+00:01:53,083 --> 00:01:58,126
+Si se vende todo, el grupo
+recibe 600 euros y gana 480.
+
+25
+00:01:58,206 --> 00:02:03,643
+Si vende el 70 por ciento, gana
+300 euros. Justo lo que necesita.
+
+26
+00:02:03,723 --> 00:02:08,608
+Y fíjese en este número: bastan
+60 boletos para cubrir los costes.
+
+27
+00:02:08,688 --> 00:02:13,101
+A partir del boleto 61, todo lo
+que entra es para los trajes.
+
+28
+00:02:13,181 --> 00:02:18,697
+Si la ganancia no llegara, ahora
+cambiaríamos el precio o los premios.
+
+29
+00:02:18,777 --> 00:02:25,400
+Pruebe dos o tres precios antes
+de seguir. No cuesta nada.
+
+30
+00:02:25,900 --> 00:02:30,538
+Este botón nos lleva al generador,
+con los 300 números ya escritos.
+
+31
+00:02:30,618 --> 00:02:34,806
+La página tiene cuatro pasos,
+numerados de arriba abajo.
+
+32
+00:02:34,886 --> 00:02:39,674
+El primero es el diseño. Si tiene
+una plantilla en PDF, súbala aquí.
+
+33
+00:02:39,754 --> 00:02:43,568
+Nosotros no tenemos,
+así que abrimos esta opción:
+
+34
+00:02:43,648 --> 00:02:47,863
+«¿No tiene plantilla?
+Elija un diseño listo».
+
+35
+00:02:47,943 --> 00:02:53,629
+Hay 25 diseños: para Navidad,
+la escuela, los bomberos, el verano.
+
+36
+00:02:53,709 --> 00:02:57,448
+Para un grupo de teatro,
+el diseño Cinema queda bien.
+
+37
+00:02:57,528 --> 00:03:03,215
+En «Boletos por hoja A4» dejamos 5:
+boletos grandes y fáciles de leer.
+
+38
+00:03:03,295 --> 00:03:07,857
+Ahora escribimos el título, Rifa
+del Estreno, y el nombre del grupo.
+
+39
+00:03:07,937 --> 00:03:11,602
+Mientras escribe,
+el boleto cambia ante sus ojos.
+
+40
+00:03:11,682 --> 00:03:15,646
+Luego, los tres premios,
+del más grande al más pequeño.
+
+41
+00:03:15,726 --> 00:03:19,989
+Sea breve: un premio que cabe
+en una línea se lee mejor.
+
+42
+00:03:20,069 --> 00:03:25,231
+Y no prometa nada que aún no tenga
+en la mano o acordado con alguien.
+
+43
+00:03:25,311 --> 00:03:30,323
+Elegimos la fecha del sorteo en el
+calendario y el precio, 2 euros.
+
+44
+00:03:30,403 --> 00:03:35,041
+Si la licencia tiene un número,
+este campo sirve para escribirlo.
+
+45
+00:03:35,121 --> 00:03:41,189
+Cuando todo esté bien,
+pulsamos «Usar esta plantilla».
+
+46
+00:03:42,689 --> 00:03:46,952
+El paso 2, la letra de los
+números, ya se ha hecho solo.
+
+47
+00:03:47,032 --> 00:03:53,400
+Y a la derecha ya aparece la
+primera hoja, con números de verdad.
+
+48
+00:03:53,900 --> 00:03:58,172
+En el paso 3 decimos qué
+números queremos: del 1 al 300.
+
+49
+00:03:58,252 --> 00:04:03,249
+El campo «Dígitos» está en 4,
+así que el primero sale 0001.
+
+50
+00:04:03,329 --> 00:04:08,568
+Los ceros a la izquierda no son
+adorno: mantienen todo en orden.
+
+51
+00:04:08,648 --> 00:04:13,001
+Fíjese en que el número aparece
+dos veces en cada boleto.
+
+52
+00:04:13,081 --> 00:04:17,998
+Uno queda en el talón, con quien vende.
+El otro va con quien compra.
+
+53
+00:04:18,078 --> 00:04:23,236
+Si hay una duda el día del
+sorteo, este par la resuelve.
+
+54
+00:04:23,316 --> 00:04:27,588
+Así que acuerden ya quién guarda
+los talones hasta el final.
+
+55
+00:04:27,668 --> 00:04:32,101
+Activamos también «Marcas de
+corte», para cortar recto.
+
+56
+00:04:32,181 --> 00:04:38,388
+Son rayitas en los márgenes
+que indican por dónde cortar.
+
+57
+00:04:38,468 --> 00:04:44,110
+El resumen dice qué saldrá:
+300 números, 1 PDF, 60 hojas de papel.
+
+58
+00:04:44,190 --> 00:04:49,720
+Léalo siempre. Aquí es donde
+se descubre un cero de más.
+
+59
+00:04:49,800 --> 00:04:54,092
+En el paso 4 solo falta dar nombre
+a los archivos. Es obligatorio.
+
+60
+00:04:54,172 --> 00:04:59,825
+Antes de generar, ampliamos la vista
+previa y leemos un boleto entero.
+
+61
+00:04:59,905 --> 00:05:03,265
+Léalo como si fuera la
+persona que lo va a comprar.
+
+62
+00:05:03,345 --> 00:05:08,569
+¿El título está bien? ¿La fecha?
+¿Los premios en el orden correcto?
+
+63
+00:05:08,649 --> 00:05:13,443
+Corregir ahora cuesta un minuto.
+Ya impreso, cuesta 60 hojas.
+
+64
+00:05:13,523 --> 00:05:18,678
+Todo está bien, así que
+pulsamos «Generar PDF».
+
+65
+00:05:21,178 --> 00:05:26,903
+El generador escribe todos los números
+y revisa el archivo hoja por hoja.
+
+66
+00:05:26,983 --> 00:05:31,490
+Cuando aparece esta línea verde,
+el PDF está listo y verificado.
+
+67
+00:05:31,570 --> 00:05:35,862
+Pulsamos «Descargar», y el
+archivo queda en el ordenador.
+
+68
+00:05:35,942 --> 00:05:42,100
+El nombre ya dice qué números hay
+dentro, del primero al último.
+
+69
+00:05:42,600 --> 00:05:48,252
+Al imprimir, un error estropea
+muchas rifas: «Ajustar a la página».
+
+70
+00:05:48,332 --> 00:05:55,266
+Esa opción encoge los boletos.
+Elija «Tamaño real», o 100 por ciento.
+
+71
+00:05:55,766 --> 00:06:00,450
+Imprima primero una sola hoja,
+corte un boleto y téngalo en la mano.
+
+72
+00:06:00,530 --> 00:06:05,288
+¿Se lee bien? ¿Hay espacio para el
+nombre? Entonces imprima el resto.
+
+73
+00:06:05,368 --> 00:06:12,302
+Vale el papel normal. Para llevarlo
+en el bolsillo, use uno más grueso.
+
+74
+00:06:13,802 --> 00:06:18,486
+Corte una hoja cada vez y vaya
+juntando los boletos en orden.
+
+75
+00:06:18,566 --> 00:06:25,420
+Si corta un montón de hojas a la vez,
+los números saltan de 5 en 5.
+
+76
+00:06:25,500 --> 00:06:29,962
+Ahora llega la parte en la que
+muchas rifas se lían: la venta.
+
+77
+00:06:30,042 --> 00:06:35,814
+El botón «Hoja de control» da la
+lista de números para imprimir.
+
+78
+00:06:35,894 --> 00:06:41,896
+Cada línea tiene sitio para nombre,
+contacto y marcar quién ha pagado.
+
+79
+00:06:41,976 --> 00:06:47,362
+El grupo tiene diez vendedores,
+y cada uno lleva 30 boletos seguidos.
+
+80
+00:06:47,442 --> 00:06:52,751
+El primero lleva del 1 al 30,
+el segundo del 31 al 60, y así.
+
+81
+00:06:52,831 --> 00:06:58,141
+Anote quién se llevó cada taco.
+Si falta dinero, sabrá a quién preguntar.
+
+82
+00:06:58,221 --> 00:07:03,376
+Y pida los talones con el dinero
+unos días antes del sorteo.
+
+83
+00:07:03,456 --> 00:07:08,457
+Si prefiere el ordenador,
+use «Exportar lista», que abre en Excel.
+
+84
+00:07:08,537 --> 00:07:13,770
+Y antes de cerrar la página,
+pulse «Guardar para la próxima vez».
+
+85
+00:07:13,850 --> 00:07:20,200
+Así, si necesita más boletos,
+lo encuentra todo como lo dejó.
+
+86
+00:07:20,700 --> 00:07:25,653
+Llegó el día del estreno. El grupo
+vendió 240 boletos, del 1 al 240.
+
+87
+00:07:25,733 --> 00:07:29,694
+Abrimos la página «Sorteo»
+y escribimos del 1 al 300.
+
+88
+00:07:29,774 --> 00:07:34,726
+En «Saltar números» quitamos los
+que nadie compró, del 241 al 300.
+
+89
+00:07:34,806 --> 00:07:40,598
+Cerramos la lista antes de pedir el
+código: cambiarla cambia el resultado.
+
+90
+00:07:40,678 --> 00:07:43,877
+Como hay tres premios,
+pedimos tres números.
+
+91
+00:07:43,957 --> 00:07:48,070
+Falta lo más importante:
+el «Código público del sorteo».
+
+92
+00:07:48,150 --> 00:07:54,171
+Este código decide el resultado:
+nadie del grupo puede elegirlo.
+
+93
+00:07:54,251 --> 00:07:59,661
+Este botón lo trae de drand,
+una fuente pública de números al azar.
+
+94
+00:07:59,741 --> 00:08:04,770
+El grupo anunció la hora antes de
+vender, y la venta ya está cerrada.
+
+95
+00:08:04,850 --> 00:08:07,951
+Ahora sí: «Sortear».
+
+96
+00:08:09,451 --> 00:08:14,861
+El primer número gana la cesta,
+el segundo la cena y el tercero el libro.
+
+97
+00:08:14,941 --> 00:08:20,198
+Copiamos el enlace al grupo de
+mensajes y a la puerta de la sala.
+
+98
+00:08:20,278 --> 00:08:24,011
+Con él, cualquiera
+repite el sorteo en casa.
+
+99
+00:08:24,091 --> 00:08:30,187
+Con los mismos datos sale siempre el
+mismo resultado. No hay que creernos.
+
+100
+00:08:30,267 --> 00:08:36,720
+Si quiere un momento de escenario,
+haga también la «Tarjeta del ganador».
+
+101
+00:08:36,800 --> 00:08:41,935
+Al final de la noche, las cuentas:
+240 boletos a 2 euros son 480 euros.
+
+102
+00:08:42,015 --> 00:08:47,793
+En «Conciliar las ventas en efectivo»
+apuntamos lo vendido y la caja.
+
+103
+00:08:47,873 --> 00:08:54,249
+Cuadra. Quitando 120 de costes,
+quedan 360 euros para los trajes.
+
+104
+00:08:54,329 --> 00:08:58,100
+Repasemos, para que
+pueda hacer esto mañana.
+
+105
+00:08:58,180 --> 00:09:03,557
+Pregunte por la licencia, haga las
+cuentas y luego elija el diseño.
+
+106
+00:09:03,637 --> 00:09:08,612
+Lea la vista previa con calma
+e imprima una hoja de prueba.
+
+107
+00:09:08,692 --> 00:09:13,105
+Anote quién lleva cada taco y
+guarde los talones hasta el final.
+
+108
+00:09:13,185 --> 00:09:18,160
+Y anuncie la hora del sorteo
+antes de vender el primer boleto.
+
+109
+00:09:18,240 --> 00:09:24,659
+El enlace al generador y a un ejemplo
+completo está en la descripción.
+
+110
+00:09:24,739 --> 00:09:29,714
+Si ya tiene un diseño hecho en Canva,
+el próximo vídeo es para usted.
+
+111
+00:09:29,794 --> 00:09:33,300
+Suerte con su rifa.

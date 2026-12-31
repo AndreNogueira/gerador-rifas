@@ -1,0 +1,516 @@
+1
+00:00:00,000 --> 00:00:04,106
+Empat bundel tiket,
+satu untuk tiap tim di klub.
+
+2
+00:00:04,186 --> 00:00:07,988
+Tiap bundel punya huruf
+dan warna: A, B, C, dan D.
+
+3
+00:00:08,068 --> 00:00:12,479
+Saat uang terkumpul, tak ada
+yang bertanya milik siapa.
+
+4
+00:00:12,559 --> 00:00:17,883
+Kalau ada sobekan tercecer, juga
+ketahuan harus dikembalikan ke siapa.
+
+5
+00:00:17,963 --> 00:00:23,211
+Ini namanya jualan per seri,
+dan di video ini Anda belajar caranya.
+
+6
+00:00:23,291 --> 00:00:28,919
+Anda juga belajar mengeluarkan nomor,
+dan menambah tiket belakangan.
+
+7
+00:00:28,999 --> 00:00:34,247
+Di akhir, kita bereskan yang
+sering dilupakan: pengundian.
+
+8
+00:00:34,327 --> 00:00:39,194
+Dengan seri, ada empat tiket
+nomor 27. Mana yang menang?
+
+9
+00:00:39,274 --> 00:00:44,751
+Contohnya rekaan:
+klub basket dengan empat tim.
+
+10
+00:00:44,831 --> 00:00:50,155
+Tiap tim menjual tiketnya sendiri,
+untuk ongkos tandang setahun.
+
+11
+00:00:50,235 --> 00:00:57,900
+Izin sudah beres. Kalau belum, tanya
+pemerintah setempat sebelum menjual.
+
+12
+00:00:58,400 --> 00:01:02,752
+Sebelum menyentuh generator,
+ada pilihan yang harus dibuat.
+
+13
+00:01:02,832 --> 00:01:07,716
+Pilihan pertama: penomoran
+berurutan, dari 1 sampai 400.
+
+14
+00:01:07,796 --> 00:01:13,656
+Tim A ambil 1 sampai 100,
+B 101 sampai 200, dan seterusnya.
+
+15
+00:01:13,736 --> 00:01:18,886
+Tak ada nomor ganda,
+dan pengundian cukup sekali.
+
+16
+00:01:18,966 --> 00:01:24,559
+Kekurangannya, tiket 154 tidak
+menunjukkan bahwa itu milik tim B.
+
+17
+00:01:24,639 --> 00:01:32,005
+Kedua, seri: tiap tim punya 1
+sampai 100, dengan hurufnya sendiri.
+
+18
+00:01:32,085 --> 00:01:38,831
+Langsung tahu pemiliknya,
+dan tiap tim menghitung tanpa rumus.
+
+19
+00:01:38,911 --> 00:01:44,770
+Kekurangannya, nomor berulang,
+jadi pengundian perlu lebih cermat.
+
+20
+00:01:44,850 --> 00:01:50,887
+Satu pengundian dan sedikit penjual?
+Pakai nomor berurutan.
+
+21
+00:01:50,967 --> 00:01:57,092
+Kalau tiap kelompok setor terpisah
+atau punya hadiah sendiri, pakai seri.
+
+22
+00:01:57,172 --> 00:02:04,700
+Klub kita mau membandingkan
+tim, jadi pakai seri.
+
+23
+00:02:05,200 --> 00:02:10,740
+Desain tiket sudah dipilih.
+Itu dibahas di video lain.
+
+24
+00:02:10,820 --> 00:02:14,129
+Langsung ke langkah 3, soal nomor.
+
+25
+00:02:14,209 --> 00:02:19,750
+Ketik 1 sampai 100.
+Itu jatah tiap tim, bukan totalnya.
+
+26
+00:02:19,830 --> 00:02:26,114
+Di kolom “Awalan atau seri”,
+isi satu dulu: huruf A dan tanda hubung.
+
+27
+00:02:26,194 --> 00:02:31,073
+Lihat lembarnya:
+tiket pertama jadi A-0001.
+
+28
+00:02:31,153 --> 00:02:35,702
+Hurufnya juga muncul di sobekan,
+di samping nomor yang sama.
+
+29
+00:02:35,782 --> 00:02:41,075
+Tanda hubung tidak wajib, tapi
+huruf dan angka jadi terpisah jelas.
+
+30
+00:02:41,155 --> 00:02:45,868
+Tambahkan yang lain,
+dipisah koma: B, C, dan D.
+
+31
+00:02:45,948 --> 00:02:50,745
+Ringkasannya: 400 nomor,
+4 PDF, dan 80 lembar kertas.
+
+32
+00:02:50,825 --> 00:02:56,696
+Di sini banyak yang keliru:
+empat seri isi 100 berarti 400 tiket.
+
+33
+00:02:56,776 --> 00:03:02,161
+Kalau kolomnya diisi 400, keluarnya 1600.
+
+34
+00:03:02,661 --> 00:03:07,292
+Awalan ada aturannya.
+Kalau saya ketik 5 A, situs menolak.
+
+35
+00:03:07,372 --> 00:03:13,078
+Tak boleh berisi angka, karena
+tertukar dengan nomor tiket.
+
+36
+00:03:13,158 --> 00:03:19,360
+Kalau kelas Anda 5 A dan 5 B,
+pakai huruf saja atau nama pendek.
+
+37
+00:03:19,440 --> 00:03:24,980
+Boleh huruf, spasi, titik, tanda
+hubung, garis miring, maksimal enam.
+
+38
+00:03:25,060 --> 00:03:30,022
+Bisa sampai dua belas seri,
+semuanya harus berbeda.
+
+39
+00:03:30,102 --> 00:03:35,900
+A kapital dan a kecil dianggap sama.
+
+40
+00:03:36,400 --> 00:03:40,840
+Sekarang aktifkan “Warna
+berbeda untuk setiap seri”.
+
+41
+00:03:41,340 --> 00:03:45,964
+Nomor seri A jadi merah.
+Seri B nanti biru.
+
+42
+00:03:46,044 --> 00:03:51,035
+Warnanya dipilih situs,
+agar mudah dibedakan di kertas.
+
+43
+00:03:51,115 --> 00:03:56,474
+Pratinjau menampilkan seri pertama.
+Sisanya ada di berkas.
+
+44
+00:03:56,554 --> 00:04:01,839
+Kalau tadi memilih “Warna nomor”,
+di sini tak berlaku lagi.
+
+45
+00:04:01,919 --> 00:04:06,102
+Cetak hitam putih? Jangan andalkan warna.
+
+46
+00:04:06,182 --> 00:04:10,880
+Merah dan biru bisa jadi abu-abu
+sama. Hurufnya selalu terlihat.
+
+47
+00:04:10,960 --> 00:04:16,172
+Bisa juga pakai kertas
+berwarna beda untuk tiap tim.
+
+48
+00:04:16,252 --> 00:04:21,500
+Cantik di meja dan tidak boros tinta.
+
+49
+00:04:22,000 --> 00:04:27,182
+Ada nomor yang tak mau dicetak?
+Untuk itu ada “Lewati nomor”.
+
+50
+00:04:27,262 --> 00:04:31,291
+Misalnya 13, karena ada yang
+tak mau, gratis sekalipun.
+
+51
+00:04:31,371 --> 00:04:36,121
+Atau lima terakhir,
+disimpan untuk sponsor.
+
+52
+00:04:36,201 --> 00:04:41,095
+Ketik 13, koma, 96 tanda hubung 100.
+Satu nomor dan satu rentang.
+
+53
+00:04:41,175 --> 00:04:45,853
+Bisa sampai lima puluh isian
+seperti ini, dipisah koma.
+
+54
+00:04:45,933 --> 00:04:50,611
+Ringkasan turun jadi 376 nomor.
+Tiap tim kurang enam.
+
+55
+00:04:50,691 --> 00:04:55,440
+Di lembar, setelah 12 langsung 14.
+Tak ada tempat kosong.
+
+56
+00:04:55,520 --> 00:05:00,198
+Nomor yang dilewati
+berlaku untuk semua seri.
+
+57
+00:05:00,278 --> 00:05:04,884
+Nomor itu juga hilang dari
+daftar tiket dan lembar kontrol.
+
+58
+00:05:04,964 --> 00:05:09,786
+Catat nomor yang dikeluarkan.
+Perlu saat pengundian.
+
+59
+00:05:09,866 --> 00:05:16,700
+Kalau sponsor minta,
+cetak terpisah belakangan.
+
+60
+00:05:17,200 --> 00:05:23,080
+Beri nama berkas, lalu klik “Buat PDF”.
+
+61
+00:05:25,580 --> 00:05:30,187
+Jadi empat PDF, satu per tim,
+namanya memuat hurufnya.
+
+62
+00:05:30,267 --> 00:05:35,873
+Seri lebih dari 300 nomor
+dibagi ke beberapa berkas.
+
+63
+00:05:35,953 --> 00:05:40,791
+Peringatan ini: lembar
+terakhir tiap tim tidak penuh.
+
+64
+00:05:40,871 --> 00:05:46,246
+Bukan salah: 94 tiket tak pas
+lima per lembar. Sisa satu tempat.
+
+65
+00:05:46,326 --> 00:05:51,625
+Unduh semua dalam ZIP,
+kirim tiap tim berkasnya saja.
+
+66
+00:05:51,705 --> 00:05:56,466
+Atau cetak semua di klub, lalu
+bagikan bundel yang sudah dipotong.
+
+67
+00:05:56,546 --> 00:06:01,153
+Apa pun caranya, catat siapa
+menerima bundel dan kapan.
+
+68
+00:06:01,233 --> 00:06:06,378
+“Lembar kontrol” urutannya
+sama: A dulu, lalu B.
+
+69
+00:06:06,458 --> 00:06:11,450
+Di “Ekspor daftar” ada kolom
+seri, enak untuk disaring.
+
+70
+00:06:11,530 --> 00:06:19,100
+Akhirnya tiap tim setor tiga hal:
+uang, sobekan, dan lembarnya.
+
+71
+00:06:19,600 --> 00:06:23,596
+Tim B habis terjual
+dalam dua minggu. Lalu?
+
+72
+00:06:23,676 --> 00:06:28,607
+Kembali ke generator dengan desain
+sama, minta kekurangannya saja.
+
+73
+00:06:28,687 --> 00:06:35,401
+Dari 101 sampai 150, awalan B saja.
+Kosongkan “Lewati nomor”.
+
+74
+00:06:35,481 --> 00:06:41,516
+Jangan cetak ulang 1 sampai 100:
+tiket jadi ganda.
+
+75
+00:06:41,596 --> 00:06:47,376
+Satu nomor dua pemilik adalah
+hal terburuk dalam undian.
+
+76
+00:06:47,456 --> 00:06:53,830
+Tiket rusak? Jangan beri nomornya
+ke orang lain. Coret di lembar.
+
+77
+00:06:53,910 --> 00:07:01,100
+Cetakan tambahan mengubah total,
+jadi beri tahu pengundi segera.
+
+78
+00:07:01,600 --> 00:07:07,348
+Kembali ke pertanyaan awal:
+ada empat tiket nomor 27.
+
+79
+00:07:07,428 --> 00:07:12,823
+Halaman “Pengundian” mengundi
+nomor, tak kenal huruf.
+
+80
+00:07:12,903 --> 00:07:17,415
+Kalau keluar 27, belum
+jelas itu A, B, C, atau D.
+
+81
+00:07:17,495 --> 00:07:24,303
+Ada dua cara yang benar,
+keduanya diumumkan sebelum menjual.
+
+82
+00:07:24,383 --> 00:07:30,661
+Pertama: satu hadiah per tim,
+dan pengundian terpisah tiap seri.
+
+83
+00:07:30,741 --> 00:07:36,666
+Tiap pengundian pakai kode publik
+sendiri, diambil di jam berbeda.
+
+84
+00:07:36,746 --> 00:07:43,201
+Kode dan nomor sama akan memberi
+hasil sama di keempatnya.
+
+85
+00:07:43,281 --> 00:07:48,411
+Di tiap pengundian, keluarkan hanya
+tiket yang tak terjual tim itu.
+
+86
+00:07:48,491 --> 00:07:54,504
+Kedua, untuk satu hadiah
+bagi semua: pakai tabel.
+
+87
+00:07:54,584 --> 00:08:00,774
+A nomor 1 sampai 100, B 101 sampai
+200, C sampai 300, D sampai 400.
+
+88
+00:08:00,854 --> 00:08:06,426
+Lima puluh tambahan tim B
+ditaruh di akhir, 401 sampai 450.
+
+89
+00:08:06,506 --> 00:08:12,607
+Undi 1 sampai 450, lalu baca tabel.
+Keluar 227, C-0027 menang.
+
+90
+00:08:12,687 --> 00:08:18,877
+Kalau keluar 401, B-0101 menang.
+Coba dua tiga sebelum hari H.
+
+91
+00:08:18,957 --> 00:08:25,059
+Di “Lewati nomor”, ketik nomor
+tabel yang tidak terjual.
+
+92
+00:08:25,139 --> 00:08:30,975
+Juga yang dikeluarkan di awal:
+13 jadi 13, 113, 213, dan 313.
+
+93
+00:08:31,055 --> 00:08:36,892
+Tempel tabel di samping meja
+sebelum mengambil kode undian.
+
+94
+00:08:36,972 --> 00:08:44,300
+Jadi siapa pun bisa
+menelusuri sampai ke pemenang.
+
+95
+00:08:44,800 --> 00:08:46,572
+Kita rapikan.
+
+96
+00:08:46,652 --> 00:08:51,744
+Satu undian, satu hadiah?
+Nomor berurutan paling mudah.
+
+97
+00:08:51,824 --> 00:08:55,911
+Lebih mudah dijelaskan, apalagi diundi.
+
+98
+00:08:55,991 --> 00:09:01,237
+Beberapa kelompok terpisah?
+Satu huruf dan warna untuk tiap kelompok.
+
+99
+00:09:01,317 --> 00:09:06,563
+Baca ringkasan sebelum membuat:
+total dikali jumlah seri.
+
+100
+00:09:06,643 --> 00:09:11,194
+Kalau mengeluarkan nomor, simpan
+daftarnya bersama lembar kontrol.
+
+101
+00:09:11,274 --> 00:09:16,133
+Tentukan cara mengundi
+sebelum menjual tiket pertama.
+
+102
+00:09:16,213 --> 00:09:21,613
+Panduan penomoran dan tautan
+generator ada di deskripsi.
+
+103
+00:09:21,693 --> 00:09:26,862
+Mau pelajari pengundian?
+Ada video khusus di kanal ini.
+
+104
+00:09:26,942 --> 00:09:31,956
+Belum punya desain tiket?
+Itu juga sudah kami bahas.
+
+105
+00:09:32,036 --> 00:09:36,700
+Selamat berjualan,
+semoga tim terbaik menang.

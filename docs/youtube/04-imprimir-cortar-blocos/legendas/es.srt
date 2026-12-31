@@ -1,0 +1,577 @@
+1
+00:00:00,000 --> 00:00:04,531
+Corté este montón de boletos de
+una sola vez, para acabar antes.
+
+2
+00:00:04,611 --> 00:00:10,113
+Y ahora el boleto que sigue al número
+1 es el 9, y al 9 le sigue el 17.
+
+3
+00:00:10,193 --> 00:00:14,644
+Nadie numeró mal.
+El problema fue la forma de cortar.
+
+4
+00:00:14,724 --> 00:00:19,902
+En este vídeo verá cómo pasar del
+PDF a talonarios listos para vender.
+
+5
+00:00:19,982 --> 00:00:25,727
+Sin números cambiados, sin boletos
+encogidos y sin gastar papel de más.
+
+6
+00:00:25,807 --> 00:00:31,713
+Y, si lo prefiere, cómo entregar todo
+a una imprenta con el pedido claro.
+
+7
+00:00:31,793 --> 00:00:37,457
+El ejemplo es inventado:
+una banda de música necesita una tuba.
+
+8
+00:00:37,537 --> 00:00:44,620
+Venderá 800 boletos, y cada uno de los
+20 músicos lleva un talonario de 40.
+
+9
+00:00:44,700 --> 00:00:50,348
+La primera decisión va antes de
+imprimir: cuántos boletos por hoja.
+
+10
+00:00:50,428 --> 00:00:54,977
+En los diseños listos del Generador
+de Rifas, hay tres tamaños.
+
+11
+00:00:55,057 --> 00:00:58,978
+Con 5 por hoja, los 800
+boletos gastan 160 hojas.
+
+12
+00:00:59,058 --> 00:01:01,960
+Con 8, son 100 hojas. Con 10, son 80.
+
+13
+00:01:02,040 --> 00:01:06,118
+Más pequeño ahorra papel,
+pero la letra también encoge.
+
+14
+00:01:06,198 --> 00:01:11,767
+La banda tiene premios con nombres largos,
+así que va en el término medio: 8.
+
+15
+00:01:11,847 --> 00:01:16,768
+Usamos el diseño y pedimos
+los números del 1 al 800.
+
+16
+00:01:16,848 --> 00:01:20,691
+Y enseguida sale un aviso,
+que conviene entender.
+
+17
+00:01:20,771 --> 00:01:26,184
+El generador reparte el trabajo en
+varios archivos, de 300 números cada uno.
+
+18
+00:01:26,264 --> 00:01:30,577
+Pero 300 no da una cuenta
+exacta con hojas de 8 boletos.
+
+19
+00:01:30,657 --> 00:01:34,422
+Escribimos 200 en este campo,
+y el aviso desaparece.
+
+20
+00:01:34,502 --> 00:01:40,149
+Quedan 4 archivos de 25 hojas,
+todas llenas. Ya verá para qué sirve.
+
+21
+00:01:40,229 --> 00:01:45,720
+Y fíjese: 25 hojas de 8 son 200 boletos,
+o sea, cinco talonarios de 40.
+
+22
+00:01:45,800 --> 00:01:52,320
+Cada archivo da cinco talonarios justos,
+sin boletos sueltos al final.
+
+23
+00:01:52,400 --> 00:01:57,783
+Ahora, la hoja. Aquí elige el papel,
+el margen y cuántas rifas quiere.
+
+24
+00:01:57,863 --> 00:02:03,406
+El margen es la franja blanca alrededor,
+donde muchas impresoras no llegan.
+
+25
+00:02:03,486 --> 00:02:07,182
+Está en 5 milímetros.
+¿Y si ponemos solo uno más?
+
+26
+00:02:07,262 --> 00:02:12,323
+Mire lo que pasa con 6:
+ya no caben 8 y pasan a caber 5.
+
+27
+00:02:12,403 --> 00:02:16,661
+Las 100 hojas pasan a
+160, por un milímetro.
+
+28
+00:02:16,741 --> 00:02:22,526
+Así que cambie el margen solo si su
+impresora corta el borde del diseño.
+
+29
+00:02:22,606 --> 00:02:26,900
+Volvemos a 5, y la hoja vuelve a llevar 8.
+
+30
+00:02:26,980 --> 00:02:30,676
+Luego activamos esta opción:
+«Marcas de corte».
+
+31
+00:02:30,756 --> 00:02:36,379
+Son estas rayitas en los márgenes,
+que muestran por dónde pasar la cuchilla.
+
+32
+00:02:36,459 --> 00:02:40,476
+Necesitan un margen de 3
+milímetros, como mínimo.
+
+33
+00:02:40,556 --> 00:02:45,457
+Solo aparecen cuando la plantilla es
+un boleto repetido, como el nuestro.
+
+34
+00:02:45,537 --> 00:02:52,420
+Si su PDF ya trae la hoja montada,
+corte por las líneas del diseño.
+
+35
+00:02:52,500 --> 00:02:57,921
+Antes de generar, hay una elección
+que tiene que ver con cómo cortar.
+
+36
+00:02:58,001 --> 00:03:01,748
+Se llama «Orden de los números»,
+y tiene dos opciones.
+
+37
+00:03:01,828 --> 00:03:07,089
+«Hoja a hoja» es la normal:
+los números siguen dentro de cada hoja.
+
+38
+00:03:07,169 --> 00:03:12,431
+Con «Por pila», siguen de hoja a
+hoja, siempre en el mismo sitio.
+
+39
+00:03:12,511 --> 00:03:17,215
+Así puede cortar de una vez
+todas las hojas de un archivo.
+
+40
+00:03:17,295 --> 00:03:23,114
+Cada montón sale en orden: el primero
+del 1 al 25, el segundo del 26 al 50.
+
+41
+00:03:23,194 --> 00:03:27,738
+Luego pone los montones uno
+encima de otro, y listo.
+
+42
+00:03:27,818 --> 00:03:32,761
+Va genial con una buena guillotina.
+Sin ella, deje la opción normal.
+
+43
+00:03:32,841 --> 00:03:40,400
+La banda no tiene guillotina para
+pilas gruesas, así que va hoja a hoja.
+
+44
+00:03:40,900 --> 00:03:46,752
+Damos nombre a los archivos
+y pulsamos «Generar PDF».
+
+45
+00:03:48,252 --> 00:03:52,754
+Como son cuatro archivos, vienen
+juntos en una carpeta comprimida.
+
+46
+00:03:52,834 --> 00:03:57,869
+El nombre de cada uno dice qué números
+lleva: del 1 al 200, del 201 al 400.
+
+47
+00:03:57,949 --> 00:04:03,062
+No imprima todo todavía. Pida solo
+la primera página del primer archivo.
+
+48
+00:04:03,142 --> 00:04:08,177
+Y busque la opción de tamaño,
+que cambia de nombre según el programa.
+
+49
+00:04:08,257 --> 00:04:13,293
+Elija «Tamaño real», o 100 por ciento.
+Nunca «Ajustar a la página».
+
+50
+00:04:13,373 --> 00:04:19,913
+Confirme también que el papel elegido
+en la impresora es el mismo, A4.
+
+51
+00:04:20,413 --> 00:04:26,518
+Ahora coja una regla. Nuestro boleto
+debe medir casi 98 por 70 milímetros.
+
+52
+00:04:26,598 --> 00:04:30,717
+Si mide bastante menos,
+la impresora ha encogido la hoja.
+
+53
+00:04:30,797 --> 00:04:35,299
+Mire también los cuatro bordes:
+¿falta algún trozo del diseño?
+
+54
+00:04:35,379 --> 00:04:40,491
+Y lea el texto más pequeño, a la
+distancia a la que se coge un boleto.
+
+55
+00:04:40,571 --> 00:04:46,370
+Si va a imprimir en blanco y negro,
+confirme que los colores claros se leen.
+
+56
+00:04:46,450 --> 00:04:50,799
+Por último, escriba con el
+bolígrafo que usarán y pase el dedo.
+
+57
+00:04:50,879 --> 00:04:57,720
+En papel brillante, la tinta puede
+emborronar. En mate, seca deprisa.
+
+58
+00:04:57,800 --> 00:05:03,318
+¿Qué papel usar? El normal sirve,
+si los boletos se venden en una tarde.
+
+59
+00:05:03,398 --> 00:05:08,840
+Si van a pasar un mes en carteras,
+uno de 160 gramos aguanta mejor.
+
+60
+00:05:08,920 --> 00:05:14,132
+Antes de comprar un paquete, mire en
+el manual qué admite la impresora.
+
+61
+00:05:14,212 --> 00:05:18,657
+Luego imprima un archivo cada
+vez y separe los montones.
+
+62
+00:05:18,737 --> 00:05:23,718
+Ponga un papel encima de cada
+montón, con los números que hay.
+
+63
+00:05:23,798 --> 00:05:27,783
+Si la impresora se atasca,
+sabe exactamente dónde se paró.
+
+64
+00:05:27,863 --> 00:05:32,768
+Y deje secar la tinta unos
+minutos antes de apilar o cortar.
+
+65
+00:05:32,848 --> 00:05:39,520
+Si falla la tinta a mitad, los últimos
+salen pálidos: revíselos antes.
+
+66
+00:05:39,600 --> 00:05:44,421
+Llegamos al corte. Mire el orden
+de los números en una hoja.
+
+67
+00:05:44,501 --> 00:05:50,303
+Se leen como un texto:
+de izquierda a derecha y de arriba abajo.
+
+68
+00:05:50,383 --> 00:05:54,714
+La primera hoja tiene del 1 al 8.
+La segunda, del 9 al 16.
+
+69
+00:05:54,794 --> 00:05:59,126
+Lo más sencillo es
+cortar una hoja cada vez.
+
+70
+00:05:59,206 --> 00:06:03,864
+Corta, apila los ocho en orden
+y coge la hoja siguiente.
+
+71
+00:06:03,944 --> 00:06:10,100
+Con 100 hojas es lento, pero
+casi no hay forma de fallar.
+
+72
+00:06:10,600 --> 00:06:15,748
+Quien tiene guillotina puede
+cortar cinco hojas a la vez.
+
+73
+00:06:15,828 --> 00:06:21,385
+¿Por qué cinco? Porque 5 hojas de 8
+son 40 boletos: un talonario entero.
+
+74
+00:06:21,465 --> 00:06:26,613
+Sujete bien las hojas: si una se mueve,
+cinco boletos salen torcidos.
+
+75
+00:06:26,693 --> 00:06:32,005
+Empiece por el corte del medio,
+de arriba abajo, y luego los demás.
+
+76
+00:06:32,085 --> 00:06:37,396
+Tras el corte quedan ocho montoncitos,
+de cinco boletos cada uno.
+
+77
+00:06:37,476 --> 00:06:43,114
+Encima están los números del 1 al 8.
+Ponga los montoncitos en ese orden.
+
+78
+00:06:43,194 --> 00:06:48,261
+Ahora coja el boleto de arriba de
+cada uno, del primero al octavo.
+
+79
+00:06:48,341 --> 00:06:51,774
+Ya tiene del 1 al 8.
+Repita, y salen del 9 al 16.
+
+80
+00:06:51,854 --> 00:06:57,928
+Tras cinco vueltas,
+el talonario está listo y en orden.
+
+81
+00:06:59,428 --> 00:07:07,220
+Corté todo junto sin esa opción,
+y por eso el 9 venía detrás del 1.
+
+82
+00:07:07,300 --> 00:07:12,307
+Golpee el talonario en la mesa para
+alinear los boletos por el talón.
+
+83
+00:07:12,387 --> 00:07:17,240
+El talón es esta franja de la izquierda,
+que repite el número del boleto.
+
+84
+00:07:17,320 --> 00:07:20,555
+Grape ahí, cerca del
+borde, con dos grapas.
+
+85
+00:07:20,635 --> 00:07:25,488
+Así, quien vende arranca el boleto
+y el talón queda en el talonario.
+
+86
+00:07:25,568 --> 00:07:31,192
+Si no hay troquelado, doble antes por
+la línea de puntos, con una regla.
+
+87
+00:07:31,272 --> 00:07:35,277
+El papel se rasga mucho mejor
+por un doblez bien marcado.
+
+88
+00:07:35,357 --> 00:07:40,133
+Ponga una tapa en cada talonario,
+con el primer y el último número.
+
+89
+00:07:40,213 --> 00:07:46,720
+Y revise ambos antes de entregarlo.
+Son diez segundos por talonario.
+
+90
+00:07:46,800 --> 00:07:51,593
+Siempre hay un accidente.
+Imagine que el boleto 250 se rompió.
+
+91
+00:07:51,673 --> 00:07:57,374
+No hace falta generar nada otra vez.
+El archivo ya está en el ordenador.
+
+92
+00:07:57,454 --> 00:08:01,504
+El 250 está en el segundo archivo,
+que empieza en el 201.
+
+93
+00:08:01,584 --> 00:08:06,872
+Busque su página: aquí es la
+página 7, que va del 249 al 256.
+
+94
+00:08:06,952 --> 00:08:11,910
+Imprima solo esa página, corte el
+250 y destruya los otros siete.
+
+95
+00:08:11,990 --> 00:08:17,774
+Esto importa: esos siete ya existen,
+y no puede haber dos iguales.
+
+96
+00:08:17,854 --> 00:08:22,152
+Y destruya también el boleto
+roto, por la misma razón.
+
+97
+00:08:22,232 --> 00:08:29,020
+Si ya estaba vendido,
+cámbielo en el acto y anótelo.
+
+98
+00:08:29,100 --> 00:08:35,704
+Sin guillotina, o si son miles, merece
+la pena pedir precio en una imprenta.
+
+99
+00:08:35,784 --> 00:08:39,892
+Para eso está este botón:
+«Hoja de pedido (PDF)».
+
+100
+00:08:39,972 --> 00:08:45,529
+Es una página con el resumen del pedido:
+cantidad, páginas, papel y color.
+
+101
+00:08:45,609 --> 00:08:51,328
+También dice que la numeración ya va
+en el PDF, para no hacerla dos veces.
+
+102
+00:08:51,408 --> 00:08:57,287
+Dos cosas las rellena a mano:
+troquelado y boletos por talonario.
+
+103
+00:08:57,367 --> 00:09:02,119
+Envíe la hoja con los PDF y pida
+una prueba antes de la tirada.
+
+104
+00:09:02,199 --> 00:09:07,193
+Pida tamaño real, al 100 por ciento,
+y mida la prueba con la regla.
+
+105
+00:09:07,273 --> 00:09:12,589
+Pregunte también cuánto tarda,
+y cuente con unos días de margen.
+
+106
+00:09:12,669 --> 00:09:18,306
+Avise de que el PDF no lleva sangrado,
+por si el diseño lo necesita.
+
+107
+00:09:18,386 --> 00:09:23,944
+Y acuerde quién ordena los boletos,
+si la imprenta o la banda.
+
+108
+00:09:24,024 --> 00:09:30,920
+Una imprenta corta muchas hojas
+a la vez, y ya vio lo que pasa.
+
+109
+00:09:31,000 --> 00:09:36,009
+En resumen: elija el tamaño pensando
+en quién va a leer el boleto.
+
+110
+00:09:36,089 --> 00:09:40,463
+Ajuste el máximo por archivo
+y active las marcas de corte.
+
+111
+00:09:40,543 --> 00:09:43,882
+Imprima una hoja al 100
+por ciento y mídala.
+
+112
+00:09:43,962 --> 00:09:49,369
+Corte hoja a hoja, o un talonario
+entero, y junte en orden.
+
+113
+00:09:49,449 --> 00:09:54,459
+Escriba los números en la tapa y
+guarde los archivos hasta el sorteo.
+
+114
+00:09:54,539 --> 00:10:00,503
+En la descripción está la guía para
+imprentas, para quien vaya a imprimir.
+
+115
+00:10:00,583 --> 00:10:06,228
+Con los talonarios en la mano,
+falta venderlos sin perder la cuenta.
+
+116
+00:10:06,308 --> 00:10:12,500
+De eso trata el vídeo sobre
+ventas y cuentas. ¡Buen corte!

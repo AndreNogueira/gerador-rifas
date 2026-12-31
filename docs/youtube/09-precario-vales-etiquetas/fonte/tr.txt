@@ -1,0 +1,108 @@
+001| Cumartesi akşamı, tezgâh dolu ve hep aynı soru: su kaç para?
+002| Servis eden duymuyor, kafadan hesap yapıyor ve para üstü arıyor.
+003| Bu arada kuyruk yerinde sayıyor.
+004| Bu videoda bunu kâğıttan üç şeyle çözüyoruz.
+005| Uzaktan okunan fiyat listesi, numaralı kuponlar ve sipariş etiketleri.
+006| Hepsi {n:app_nome} ile, tarayıcıda, hesap açmadan.
+007| Örneğimiz hayali: mahallelilerin düzenlediği Meydan Şenliği.
+008| Fiyat yazmadan önce verilecek bir karar var.
+009| Her tezgâh para mı alacak, yoksa tek kasa jeton mu satacak?
+010| Her tezgâhta para varsa hepsinde para üstü ve güven gerekir.
+011| Jetonla para tek yerde, bir iki kişinin elinde kalır.
+012| Servis eden yalnız kupon alır. Para üstü yok, eller temiz.
+013| Tek tezgâhlı küçük bir şenlikte para yeter de artar.
+014| Meydan Şenliği'nde bar ve mutfak var, o yüzden jetonu seçtik.
+015| Ama jeton bir kural ister: gece sonunda kalanlar ne olacak?
+016| Örneğin belli bir saate kadar kasaya iade edilir. Karar verip yazın.
+017| Alan bunu parasını değiştirmeden önce bilmeli, sonra değil.
+018| Bir jeton 50 sent. Böylece fiyatların çoğu tam çıkar.
+019| Yukarıdan başlıyoruz: {t:web_precario_ocasiao}.
+020| Bir şenlik seçince site tasarım ve ilk ürün listesini önerir.
+021| Altında katalog var: içecek, yiyecek, tatlı ve oyunlar.
+022| Satacaklarımıza tıklıyor, olmayanları çıkarıyoruz.
+023| Gözle aramak yerine arama kutusuna adını yazabilirsiniz.
+024| Eksik bir şey varsa adını buraya yazıp listeye ekliyoruz.
+025| Her ürünün bir resmi var, başkasıyla ya da kendi fotoğrafınızla değişir.
+026| Resim, uzağı iyi göremeyene ve dilimizi bilmeyene yardım eder.
+027| Her şeyi koymaya kalkmayın. Kısa liste kuyruğun sonundan okunur.
+028| {t:web_precario_combos} bölümünde birlikte satılanları topluyoruz.
+029| Bizimkinde hamburger, patates kızartması ve gazoz var.
+030| Ona bir ad verip {t:web_precario_combo_juntar} düğmesine basıyoruz.
+031| Mutfaktan çabuk çıkanı seçin, en çok o istenecek.
+032| Menü laf kısaltır: kişi üç yerine tek sözcük söyler.
+033| Fiyatlar ülkenizin parasıyla da olur. Biz jeton istiyoruz.
+034| {c:web_precario_moeda_inventada} seçeneğini açıp adını yazıyoruz.
+035| Şimdi listede her ürünün kaç jeton olduğunu yazıyoruz.
+036| Su 2, gazoz 3, patates 5, hamburger 8.
+037| Toplamda menü 16 jeton ederdi. 14'e satıyoruz.
+038| Fiyatlar aynıysa kestirme var: {t:web_precario_preco_categoria}.
+039| Bir kez yazarsınız, o kategorideki tüm içecekler o fiyatı alır.
+040| Küçük ve büyük bardak mı var? Bu seçenek her ürüne iki fiyat verir.
+041| Bize gerek yok, kapalı bırakıyoruz.
+042| Bir fiyatı bilmiyor musunuz? Boş bırakın: elle yazmalık çizgi çıkar.
+043| Eksik olmaması gereken satır: bir jeton kaç para.
+044| {c:web_precario_campo_rodape} alanına yazıyoruz, kimse sormasın.
+045| Başlığa Meydan Şenliği, altına tarihi yazıyoruz.
+046| {t:web_precario_formato} bölümünde A4 tezgâha, A3 asmaya uygun.
+047| Masa kartları da var, yaprakta dört tane, kısa listeler için.
+048| Renkleri değiştirip derneğin logosunu ekleyebilirsiniz.
+049| Sağda yaprağın nasıl çıkacağını hep görürsünüz. Yazıcıda sürpriz yok.
+050| Ürün azsa yazı büyür, çoksa sütunlara geçer.
+051| Gördüğünüzü beğenince {t:web_precario_pdf} düğmesine basın.
+052| Gruba göndermek için {t:web_precario_imagem} da var.
+053| Böylece çoğu şenliğe ne isteyeceğini bilerek gelir.
+054| Bir yaprak basıp duvara asın ve üç adım geri çekilin.
+055| Gözünüzü kısıyorsanız ürün çıkarın ya da A3'e geçin.
+056| Şenlik açık havadaysa yaprakları kaplatın. Yağmur mürekkebi bozar.
+057| Her tezgâha bir kopya, kuyruğun başına da bir tane yapın.
+058| Yiyecek satmadan önce şenlik yerinin kurallarına da bakın.
+059| Uydurma para açıkken burada yeni bir bölüm belirdi.
+060| Adı {t:web_vales_titulo}: kâğıt hâlindeki jetonlarımız.
+061| Adını tekil yazıp her kâğıdın kaç jeton ettiğini giriyoruz.
+062| 5 jetonluk kuponlar yapıyoruz, kasada 2,50 euro eder.
+063| 1 jetonluk kupon da lazım, yoksa 8'lik fiyat ödenemez.
+064| Önce bunlar. 1 jetonlukları sonra aynı yolla yaparız.
+065| Birinin başlığını ya da rengini değiştirin, karanlıkta karışmasın.
+066| Şenliğin adını da yazıyoruz, başka yerden kupon getiren olmasın.
+067| {t:web_vales_criar} düğmesine basıyoruz.
+068| Çekiliş oluşturucudayız, kupon şablon olarak seçili.
+069| Bu satır her A4 yaprağına 9 kupon sığdığını söylüyor.
+070| 1'den 450'ye numara istiyoruz, tam 50 yaprak eder.
+071| İki satış kasanız varsa her birine seri verin: A ve B.
+072| {t:web_prefixos} alanına yazılır, her kasanın numaraları ayrı olur.
+073| Bizde tek kasa var, alanı boş bırakıyoruz.
+074| Her şey tek dosyada çıksın diye {t:modo_unico} seçiyoruz.
+075| Dosyaya ad verip {t:gerar} düğmesine basıyoruz.
+076| Olursa renkli kâğıda basın. Başka şeyle zor karışır.
+077| Kesip numara sırasıyla 50'lik desteler hâlinde bağlayın.
+078| Her kupondaki numara ne işe yarar? Hesap tutmaya.
+079| Satılmayan desteleri paranın yanında tutun, asla tezgâhta değil.
+080| Kasa 1'de başlayıp 312'de kaldıysa 312 kupon satılmıştır.
+081| Tanesi 2,50 eurodan, kasada 780 euro olmalı.
+082| Üçüncü parça kaldı: bir yerde ödeyip başka yerden alan için.
+083| Fiyat listesine dönüp {t:web_etiquetas_titulo} bölümüne iniyoruz.
+084| Her ürüne bir etiket: resim, ad ve teslim yeri.
+085| {c:web_etiquetas_zona} alanına yazıyoruz: içecek barda, yemek mutfakta.
+086| Her birinden kaç tane seçiyoruz, site kaç yaprak olduğunu söylüyor.
+087| İlk seferde tutturmanız gerekmez: gece ortasında yine basarsınız.
+088| Ürünün fiyatı varsa etikette gösterebilir ya da gizleyebilirsiniz.
+089| Menü her ürün için ayrı etiket verir, her biri kendi yeriyle.
+090| Kişi hamburgeri mutfaktan, gazozu bardan alır.
+091| Etiketler bölgeye göre gruplu çıkar, her ekibe vermeye hazır.
+092| İndirip gerçek boyutta basıyor ve kılavuz çizgilerden kesiyoruz.
+093| Açmadan ekiple prova yapın: biri alsın, biri versin.
+094| Aç gelen bir kişiyle her şeyin nasıl işlediğine bakalım.
+095| Kuyrukta listeyi okur, kasaya varmadan karar verir.
+096| Bir menü ister, 14 jeton: iki tane 5'lik ve dört tane 1'lik.
+097| Parayı kupona çevirir ve yemek istediklerinin kuponlarını verir.
+098| Etiketleri alır, bara ve mutfağa gider, kuyruk ilerler.
+099| Dikkat: kullanılan kuponu çizin ya da yırtın, kasaya dönmesin.
+100| Barda ve mutfakta alınan etiketler bir kutuya gider.
+101| Sonda saymak her şeyden ne kadar satıldığını söyler.
+102| Bu hesap seneye yapılacak alışveriş için altın değerinde.
+103| Her nöbetin ilk ve son satılan numarasını da not edin.
+104| Özetle: kısa bir fiyat listesi, numaralı kuponlar, yerli etiketler.
+105| Bu sırayla yapın, çünkü kupon ve etiket listeden doğar.
+106| Fiyat listesi rehberi, başlama bağlantısıyla açıklamada.
+107| Şenlikte çekiliş de varsa kanalda baştan sona anlatan bir video var.
+108| İyi şenlikler.

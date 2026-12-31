@@ -1,0 +1,118 @@
+001| Sono le undici di sera, e il tesoriere conta i soldi per la terza volta.
+002| In cassa dovrebbero esserci 801 euro. Ce ne sono 789.
+003| Mancano dodici euro, e in sala dodici persone hanno venduto biglietti.
+004| Chi ha sbagliato? In questo video lo scopriamo, in meno di un minuto.
+005| Ma è possibile solo perché il lavoro è stato fatto prima della vendita.
+006| Vedrà come preparare gli elenchi, dividere i biglietti e chiudere i conti.
+007| Il caso è inventato: un club di pattinaggio vuole pattini da prestare.
+008| Ha 600 biglietti a 1 euro e 50, e dodici persone che vendono.
+009| Cominci dalla divisione. 600 biglietti per dodici persone: 50 a testa.
+010| Non dia biglietti a caso. Dia sempre numeri di seguito.
+011| Con numeri di seguito, basta una riga per dire cosa ha preso ognuno.
+012| Il {n:app_nome} fa la divisione per lei, con un solo campo.
+013| In {t:max_ficheiro} scriviamo 50.
+014| Il riepilogo ora dice 12 PDF. Un file per ogni persona.
+015| Il primo va da 1 a 50, il secondo da 51 a 100, e così fino a 600.
+016| Generiamo, stampiamo e facciamo dodici blocchetti.
+017| Ora il foglio più importante, e il generatore glielo fa.
+018| In {t:web_entrega_por_bloco} scriva 50 e clicchi su questo pulsante:
+019| {t:web_folha_entrega}.
+020| Esce una riga per blocchetto, con il primo e l'ultimo numero.
+021| E spazio per venditore, data, venduti, resi e sigla.
+022| La persona sigla quando prende il blocchetto, e si annota il reso.
+023| Sembra tanto per una lotteria. Alle undici di sera ringrazierà.
+024| E se qualcuno vende tutto e ne vuole altri? Non dal blocchetto del vicino.
+025| Chieda un blocchetto a chi ha smesso di vendere e firmate lo scambio.
+026| Così ogni numero ha sempre un solo responsabile.
+027| Chi vende ha bisogno del suo elenco. Lo fa questo pulsante:
+028| {t:web_folha_controlo}.
+029| Una riga per biglietto, con spazio per nome, contatto e pagamento.
+030| Se chiede tutto, escono i 600 numeri di seguito.
+031| Per un solo blocchetto, cambi i numeri prima di cliccare.
+032| Da 1 a 50 sono due pagine: 36 righe ciascuna.
+033| Poi da 51 a 100, e fino all'ultimo blocchetto. Dodici volte.
+034| Alla fine rimetta da 1 a 600, per non sbagliare più avanti.
+035| Unisca ogni elenco al suo blocchetto. Vanno sempre insieme.
+036| E si scriva solo il necessario: un nome e un contatto, nient'altro.
+037| Se si vende a un banco con computer, c'è un altro modo.
+038| Il pulsante {c:web_exportar_csv} dà lo stesso elenco per Excel o Calc.
+039| Ha una riga per biglietto, con Nome, Contatto e Pagato vuoti.
+040| Compili una riga per vendita e metta una x sul pagamento.
+041| Il vantaggio è il filtro: con due clic vede chi deve pagare.
+042| Scelga un solo modo. Due elenchi insieme finiscono sempre diversi.
+043| Una persona scrive, e le altre chiedono a lei.
+044| Prima di vendere, conti le monete per il resto e annoti la somma.
+045| Quei soldi non sono della lotteria. Se li mescola, i conti non tornano.
+046| Quando vende, l'ordine dei gesti conta.
+047| Prima i soldi, poi la riga sull'elenco, e solo alla fine il biglietto.
+048| Chi stacca prima il biglietto si dimentica la riga.
+049| Nel blocchetto resta la matrice, con lo stesso numero del biglietto.
+050| È la seconda prova: se l'elenco si bagna, parlano le matrici.
+051| E quando qualcuno dice «pago domani»? Succede sempre.
+052| Scriva il nome, lasci vuoto il pagamento e tenga il biglietto.
+053| Dica che il numero è riservato fino a sabato, poi torna in vendita.
+054| Il biglietto passa di mano solo quando passano i soldi.
+055| Ricordi bene questa frase. Ci servirà alle undici di sera.
+056| Qualche acquirente perde il biglietto o dimentica il numero.
+057| Per loro il generatore scrive un messaggio. Il pulsante è questo:
+058| {t:web_msg_comprador_botao}.
+059| Scriva il numero del biglietto, il nome e quando si estrae.
+060| Sotto compare il testo, pronto da inviare.
+061| Questo pulsante apre WhatsApp col messaggio: {t:web_msg_comprador_whatsapp}.
+062| È lei a scegliere la persona e a premere invia.
+063| Il generatore non salva nome né numero, e non invia nulla da solo.
+064| Lo invii solo dopo l'incasso: dice che il biglietto è confermato.
+065| Non lasci i conti alla fine. Fissi un giorno alla settimana.
+066| Quel giorno ognuno consegna i soldi e dice quanti biglietti ha venduto.
+067| Faccia contare due persone, una dopo l'altra, senza dire la somma.
+068| Se le due arrivano alla stessa cifra, è contato.
+069| Il conto si fa nella {t:web_calculadora}, più in basso nella pagina.
+070| È {t:web_reconciliar_titulo}.
+071| Qualcuno ha venduto 20 biglietti a 1 euro e 50 e consegna 30 euro.
+072| Scriviamo i tre valori, e la pagina risponde: torna.
+073| E se mancano o avanzano soldi, la pagina dice subito quanto.
+074| Anche avanzare è un errore: di solito una vendita non scritta.
+075| I soldi vanno in una busta, con data e somma fuori.
+076| Così nessun errore ha più di sette giorni.
+077| Un errore di una settimana si ricorda. Uno di due mesi, no.
+078| Il giorno prima dell'estrazione tornano tutti i blocchetti.
+079| Conti prima gli invenduti: il club ne ha 66.
+080| Su 600 ne sono rimasti 66: venduti 534.
+081| Scriva i numeri rimasti. Quelli di seguito in un intervallo.
+082| Aggiunga i biglietti rovinati, che sono annullati.
+083| E quelli promessi? O si pagano oggi, o non entrano.
+084| Lo decida prima e lo dica a chi vende. Dopo sarebbe ingiusto.
+085| Questa lista va nel campo {t:web_saltar}, nella pagina di estrazione.
+086| La mostri a tutti prima di estrarre, e non la tocchi più.
+087| Se ha compilato l'elenco al computer, c'è una scorciatoia:
+088| {t:web_sorteio_lista}.
+089| Apra il file e scelga le righe col pagamento compilato.
+090| Entrano solo i biglietti pagati, e i nomi restano sul suo dispositivo.
+091| Torniamo alla cassa. 534 biglietti, a 1 euro e 50 l'uno.
+092| Nella calcolatrice: 534 venduti e 789 euro in mano.
+093| Dovevano essere 801 euro. La pagina dice che ne mancano 12.
+094| Dodici euro sono otto biglietti.
+095| Non cerchiamo più soldi. Cerchiamo otto righe in un elenco.
+096| Nell'ultima settimana, di fretta, nessuno ha contato a blocchetti.
+097| Facciamo ora i conti, col foglio di consegna dei blocchetti.
+098| Per ogni blocchetto: 50, meno i resi, a 1 euro e 50 l'uno.
+099| Se coincide con la sua busta, si passa al successivo.
+100| Undici blocchetti tornano. Il settimo, da 301 a 350, no.
+101| Ha venduto i 50 biglietti: doveva 75 euro. Ne ha consegnati 63.
+102| Apriamo il suo elenco: otto righe con nome e senza spunta.
+103| Sono otto biglietti di chi ha detto «pago domani».
+104| Nessuno ha preso soldi. Qualcuno è stato gentile
+105| e ha dato i biglietti prima di incassare.
+106| Sono otto telefonate, e la cassa torna prima dell'estrazione.
+107| Senza gli elenchi, era un sospetto su dodici persone.
+108| Con loro è una chiacchierata tra amici e un avviso per la prossima.
+109| Consegnati i premi, faccia un foglio finale con quattro numeri.
+110| Biglietti venduti, soldi ricevuti, costi e quanto è avanzato.
+111| Quel foglio si mostra a tutti, e aiuta per l'anno prossimo.
+112| Gli elenchi hanno nomi e contatti. Quando non servono, li distrugga.
+113| Se l'associazione deve conservare documenti, chieda per quanto.
+114| In breve: un blocchetto e un elenco a testa, numeri di seguito.
+115| Prima i soldi, poi la riga, e solo alla fine il biglietto.
+116| Conti ogni settimana, e la lista degli avanzi prima dell'estrazione.
+117| I link al generatore e alla calcolatrice sono nella descrizione.
+118| Buone vendite, e che la cassa torni al primo colpo.

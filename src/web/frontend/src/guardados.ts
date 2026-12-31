@@ -28,6 +28,8 @@ export interface OpcoesGuardado {
   cor_serie: string;
   cor_numeros: string;
   por_pilha?: string; // falta num guardado antigo, que é «folha a folha»
+  passo?: string; // idem: de 1 em 1
+  sufixo?: string; // idem: nenhum
   // só nos guardados mais recentes: num antigo, sem eles, estes campos do formulário ficam como estão
   porfolha?: string;
   marcas?: string;
@@ -56,6 +58,8 @@ const CAMPO = {
   cor_serie: "cor_serie",
   cor_numeros: "cor_numeros",
   por_pilha: "por_pilha",
+  passo: "passo",
+  sufixo: "sufixo",
   porfolha: "porfolha",
   marcas: "marcas",
   logo_posicao: "logo_posicao",
@@ -203,6 +207,8 @@ export function camposDasOpcoes(o: OpcoesGuardado): Partial<Campos> {
   }
   // um guardado com QR anterior ao identificador é de uma rifa sem ele: não pode ficar o que estava no formulário
   if (campos.qr !== undefined && campos.qr_id === undefined) campos.qr_id = "";
+  campos.passo ??= "1";
+  campos.sufixo ??= "";
   campos.por_pilha ??= ""; // anterior à ordem dos números: folha a folha, esteja o formulário como estiver
   return campos as Partial<Campos>;
 }

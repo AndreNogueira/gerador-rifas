@@ -1,0 +1,118 @@
+001| Jedenáct v noci a pokladník počítá peníze potřetí.
+002| V pokladně mělo být 801 eur. Je tam 789.
+003| Chybí 12 eur a v místnosti sedí dvanáct prodejců.
+004| Kdo se spletl? Zjistíme to za necelou minutu.
+005| Jde to ale jen díky práci před prvním prodejem.
+006| Uvidíte: seznamy, rozdělení losů a vyúčtování.
+007| Vymyšlený příklad: klub chce koupit brusle na půjčování.
+008| 600 losů po 1,50 eura a dvanáct prodejců.
+009| Začněte dělením: 600 losů na dvanáct lidí, po 50.
+010| Nerozdávejte losy nahodile. Vždy čísla po sobě.
+011| Pak jeden řádek řekne, co kdo dostal.
+012| To rozdělení za vás udělá {n:app_nome}, jedním polem.
+013| Do pole {t:max_ficheiro} napíšeme 50.
+014| Souhrn teď říká 12 PDF. Soubor na osobu.
+015| První má 1 až 50, druhý 51 až 100, až po 600.
+016| Vygenerujeme, vytiskneme a uděláme dvanáct bloků.
+017| Teď nejdůležitější list a generátor ho udělá.
+018| Do pole {t:web_entrega_por_bloco} napište 50 a klikněte:
+019| {t:web_folha_entrega}.
+020| Řádek na blok, s prvním a posledním číslem.
+021| Místo na prodejce, datum, prodané, vrácené a podpis.
+022| Kdo bere blok, podepíše se, a vrácené se zapíše.
+023| Hodně na tombolu? V jedenáct budete rádi.
+024| Vyprodal a chce víc? Neberte ze sousedova bloku.
+025| Ať ten, kdo skončil, vrátí svůj, a výměnu podepište.
+026| Každé číslo pak má vždy jednoho odpovědného.
+027| Prodejce potřebuje svůj seznam. Udělá ho toto tlačítko:
+028| {t:web_folha_controlo}.
+029| Řádek na los, s místem na jméno, kontakt a platbu.
+030| Celý seznam má všech 600 čísel za sebou.
+031| Pro jeden blok změňte čísla před kliknutím.
+032| Od 1 do 50 jsou dvě strany: po 36 řádcích.
+033| Pak 51 až 100, až po poslední. Dvanáctkrát.
+034| Nakonec vraťte 1 až 600, ať se později nespletete.
+035| Seznam připněte k bloku. Patří k sobě.
+036| Pište jen potřebné: jméno a kontakt, víc nic.
+037| Prodáváte u stánku s počítačem? Jde to i jinak.
+038| Tlačítko {c:web_exportar_csv} dá seznam pro Excel nebo Calc.
+039| Řádek na los, prázdné sloupce na jméno, kontakt a platbu.
+040| Řádek na prodej a x ve sloupci platby.
+041| Výhoda je filtr: dva kliky a vidíte, kdo neplatil.
+042| Zvolte jeden způsob. Dva seznamy se vždy rozejdou.
+043| Píše jeden a ostatní se ptají jeho.
+044| Před cestou spočítejte drobné a zapište částku.
+045| To nejsou peníze tomboly. Smíchané nikdy nesedí.
+046| Při prodeji záleží na pořadí.
+047| Nejdřív peníze, pak řádek, a nakonec los.
+048| Kdo nejdřív utrhne, zapomene na řádek.
+049| V bloku zůstane útržek se stejným číslem.
+050| Druhý důkaz: namočí-li se seznam, mluví útržky.
+051| A když někdo řekne „zaplatím zítra“? Stává se.
+052| Zapište jméno, platbu prázdnou a los si nechte.
+053| Číslo je do soboty rezervované, pak se zase prodává.
+054| Los mění majitele jen spolu s penězi.
+055| Zapamatujte si to. V jedenáct se to bude hodit.
+056| Někdo los ztratí nebo zapomene číslo.
+057| Pro ně generátor napíše zprávu. Tlačítko:
+058| {t:web_msg_comprador_botao}.
+059| Napište číslo losu, jméno a kdy je losování.
+060| Pod tím se objeví hotový text.
+061| Toto tlačítko otevře WhatsApp s textem: {t:web_msg_comprador_whatsapp}.
+062| Osobu vybíráte vy a vy stisknete odeslat.
+063| Generátor neukládá jméno ani číslo a sám nic neposílá.
+064| Pošlete až po zaplacení, text los potvrzuje.
+065| Účty nenechávejte na konec. Jeden den v týdnu.
+066| Ten den každý odevzdá peníze a řekne, kolik prodal.
+067| Počítají dva po sobě, bez vyslovení částky.
+068| Vyjde-li oběma totéž, je spočítáno.
+069| Počítá {t:web_calculadora}, níž na stránce.
+070| Část se jmenuje {t:web_reconciliar_titulo}.
+071| Někdo prodal 20 losů po 1,50 a odevzdá 30 eur.
+072| Zadáme tři hodnoty a stránka řekne: sedí.
+073| Chybí nebo přebývá? Stránka hned řekne kolik.
+074| Přebytek je také chyba: obvykle nezapsaný prodej.
+075| Peníze do obálky, zvenku datum a částku.
+076| Chyba tak není nikdy starší než sedm dní.
+077| Týden starou chybu si pamatujete. Dvouměsíční ne.
+078| Den před losováním se vrátí všechny bloky.
+079| Nejdřív spočítejte neprodané: klub má 66.
+080| Z 600 zbylo 66, prodáno je tedy 534.
+081| Zbylá čísla zapište, ta po sobě jako rozsah.
+082| Přidejte i poškozené losy, které neplatí.
+083| A slíbené? Zaplacené dnes, jinak nehrají.
+084| Rozhodněte předem a řekněte to. Potom by to bylo nefér.
+085| Tenhle seznam patří do pole {t:web_saltar} u losování.
+086| Ukažte ho všem před losováním a neměňte ho.
+087| Máte seznam v počítači? Je tu zkratka:
+088| {t:web_sorteio_lista}.
+089| Otevřete soubor a vyberte řádky s platbou.
+090| Hrají jen zaplacené losy, jména zůstanou u vás.
+091| Zpět k pokladně: 534 losů po 1,50 eura.
+092| Do kalkulátoru: 534 prodaných a 789 eur v ruce.
+093| Mělo být 801. Stránka říká, že chybí 12.
+094| Dvanáct eur je osm losů.
+095| Nehledáme už peníze, ale osm řádků v seznamu.
+096| Poslední týden nikdo nepočítal blok po bloku.
+097| Uděláme to teď s výdejním listem.
+098| Na blok: 50 minus vrácené, krát 1,50 eura.
+099| Sedí-li obálka, jdeme dál.
+100| Jedenáct bloků sedí. Sedmý, 301 až 350, ne.
+101| Prodal všech 50, tedy 75 eur. Odevzdal 63.
+102| Jeho seznam: osm řádků se jménem bez fajfky.
+103| Osm losů pro ty, co řekli „zaplatím zítra“.
+104| Nikdo peníze nevzal. Někdo byl hodný
+105| a vydal losy dřív, než dostal peníze.
+106| Osm telefonátů a pokladna sedí před losováním.
+107| Bez seznamů by bylo v podezření dvanáct lidí.
+108| Se seznamy je to jen řeč mezi přáteli.
+109| Po předání cen udělejte list se čtyřmi čísly.
+110| Prodané losy, přijaté peníze, náklady a zbytek.
+111| List ukažte všem, pomůže za rok.
+112| V seznamech jsou jména a kontakty. Pak je zničte.
+113| Musí spolek uchovávat doklady? Zjistěte jak dlouho.
+114| Shrnutí: blok a seznam na osobu, čísla po sobě.
+115| Nejdřív peníze, pak řádek, a nakonec los.
+116| Účty každý týden a zbytek před losováním.
+117| Odkazy na generátor a kalkulátor jsou v popisku.
+118| Ať se prodává a pokladna sedí napoprvé.

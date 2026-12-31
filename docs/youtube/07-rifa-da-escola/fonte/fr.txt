@@ -1,0 +1,107 @@
+001| Six classes, une sortie au planétarium et 900 euros que l'école n'a pas.
+002| L'association de parents a cinq semaines pour les réunir avec une tombola.
+003| Le plus dur, ce ne sont pas les billets. C'est six classes qui vendent
+004| sans perdre de numéros ni d'argent, et sans confier les comptes aux enfants.
+005| Suivons cette tombola semaine par semaine, jusqu'au tirage dans la cour.
+006| L'école est inventée, mais tout se copie : comptes, délais et listes.
+007| La première semaine, on n'imprime rien. On décide.
+008| Première décision : qui autorise. Parlez à la direction dès le début.
+009| Deuxième : l'autorisation. Demandez à la mairie s'il en faut une.
+010| Les règles changent selon le pays et la tombola, et la réponse peut traîner.
+011| Si la réponse tarde, la vente attend. Jamais l'inverse.
+012| Troisième : qui vend. Ici, des adultes : parents, grands-parents, volontaires.
+013| Quatrième : qui garde l'argent. Deux personnes, jamais une seule.
+014| Ce n'est pas de la méfiance. C'est protéger celui qui accepte la tâche.
+015| Cinquième, le prix. Testons 1 euro dans le {t:web_calculadora}.
+016| Un magasin a offert le vélo. Les deux autres lots coûtent 80 euros.
+017| Papier et encre : 40 de plus. Et 1200 billets, soit 200 par classe.
+018| Beaucoup de familles aident, alors on compte en vendre 85 pour cent.
+019| Cela fait tout juste 900 euros. De quoi payer le car et les entrées.
+020| Si le compte n'y était pas, on changeait ici, pas en pleine vente.
+021| Et si ça va mal ? Avec 120 billets vendus, les coûts sont déjà payés.
+022| Maintenant, un choix qui semble petit et qui décide le jour du tirage.
+023| Le générateur sait faire des séries : une lettre par classe et ses numéros.
+024| Pratique pour séparer les ventes. Mais chaque classe aurait un billet 1.
+025| Et la page de tirage ne tire que des numéros, pas des lettres.
+026| Si le 1 sortait, qui gagnait ? Six familles avec le même numéro.
+027| D'où une seule numérotation, de 1 à 1200, répartie par tranches.
+028| La classe 1 a de 1 à 200, la classe 2 de 201 à 400, et ainsi de suite.
+029| Chaque numéro n'existe qu'une fois. Et il dit tout de suite la classe.
+030| Un billet perdu dans la cour ? Vous savez à qui le rendre.
+031| La deuxième semaine, on fait les billets, avec un dessin du {n:app_nome}.
+032| L'un s'appelle Escola, école en portugais, avec le talon déjà en place.
+033| On choisit 10 par feuille : 120 feuilles au lieu de 240.
+034| Titre : Tombola du Planétarium. Tous savent à quoi sert l'argent.
+035| On saisit l'école, les trois lots, la date du tirage et le prix.
+036| Jamais le nom d'un enfant sur le billet, ni celui du vendeur.
+037| Ces papiers circulent partout. Le nom de l'école suffit.
+038| On utilise le dessin et on demande les numéros de 1 à 1200.
+039| Et voici l'astuce qui sauve un après-midi : le maximum par fichier.
+040| On écrit 200, le nombre de billets d'une classe.
+041| Le résumé : 1200 numéros, 6 PDF et 120 feuilles de papier.
+042| Six classes, six fichiers. Chacun a 20 feuilles.
+043| On le nomme, on regarde la feuille et on clique sur {t:gerar}.
+044| Voici les six, et chaque nom dit ses numéros.
+045| Envoyez-en un à chaque classe, ou imprimez tout au même endroit.
+046| Qui imprime doit choisir « Taille réelle », ou 100 pour cent.
+047| Il manque la liste de chaque classe. On la fait avec les mêmes champs.
+048| De 1 à 200, on la nomme Classe 1 et on demande cette feuille :
+049| {t:web_folha_controlo}.
+050| Une liste avec les seuls numéros de la classe, nom et contact compris.
+051| On passe à 201 à 400, classe 2, et ainsi jusqu'à la classe 6.
+052| Les billets sont faits : seule la liste change, rien d'autre.
+053| Chaque classe reçoit une enveloppe : billets, liste et feuille de règles.
+054| Quatre règles, qui tiennent sur une demi-page.
+055| Noter l'acheteur sur la liste au moment de la vente.
+056| Remettre l'argent chaque vendredi, en enveloppe fermée, montant écrit.
+057| Rendre les billets invendus au plus tard la veille du tirage.
+058| En cas de doute, demander. Le contact de l'organisateur est en bas.
+059| Ces listes contiennent des contacts. Gardez-les sous clé.
+060| Après le tirage et la remise des lots, détruisez-les.
+061| Les deux semaines suivantes, on vend. Une affiche à l'entrée aide.
+062| Le site fait aussi des affiches, avec les mêmes lots et la même date.
+063| Voyez avec la direction où vendre : au portail, à la fête, en réunion.
+064| Le vendredi, l'association additionne les enveloppes et met à jour un tableau.
+065| Le tableau montre ce qui manque, pas quelle classe a le plus vendu.
+066| Le but : que toutes aillent au planétarium, pas faire la course.
+067| Après une semaine, la classe 3 stagne et la classe 1 a tout vendu.
+068| On passe des billets d'une enveloppe à l'autre ? Non.
+069| Si les numéros changent de classe, personne n'en répond.
+070| Mieux : la classe 1 aide à vendre ceux de la 3, sur la même liste.
+071| Fin de la deuxième semaine, il ne reste que les derniers billets.
+072| La veille du tirage, les enveloppes reviennent. On clôture.
+073| Les classes 1 et 4 ont tout vendu. Les autres ont rendu des billets.
+074| On note les numéros restants, par tranches, et on compte : 150.
+075| Donc 1050 vendus. Voyons si l'argent dit pareil.
+076| Dans {t:web_reconciliar_titulo}, prix, ventes et caisse.
+077| C'est juste : 1050 euros. Moins 120 de coûts, restent 930.
+078| La sortie est payée, avec 30 euros de marge.
+079| La liste des invendus est affichée avant le tirage.
+080| Ainsi, personne ne dira qu'un numéro a été retiré après.
+081| Le grand jour. Dans la cour : un ordinateur, une enceinte et du monde.
+082| Ouvrons la page {t:web_sorteio} et saisissons de 1 à 1200.
+083| Dans {t:web_saltar}, les 150 que personne n'a achetés.
+084| On commence par le troisième lot et on finit par le premier, le vélo.
+085| On veut trois moments, un par lot. On active donc cette option :
+086| {t:web_sorteio_premios}.
+087| L'école a annoncé trois heures : 16 h, 16 h 10 et 16 h 20.
+088| À 16 h pile, on prend le code chez drand, une source publique.
+089| Personne à l'école ne choisit ce code, ni ne le connaissait avant.
+090| On tire, et le site lit le numéro à voix haute, pour toute la cour.
+091| À 16 h 10, on ajoute un lot, avec un nouveau code.
+092| Le premier numéro ne change pas, et le deuxième sort.
+093| Un billet déjà gagnant ne ressort pas.
+094| À 16 h 20, pareil pour le vélo. Toute la cour se tait.
+095| Le numéro donne la classe, et sa liste dit qui appeler.
+096| En public, dites juste le numéro. Le nom regarde le gagnant.
+097| Et dites jusqu'à quand retirer le lot, comme prévu dans les règles.
+098| Puis copiez le lien du tirage et envoyez-le aux familles.
+099| Les absents le refont chez eux et voient les mêmes numéros.
+100| Ajoutez une ligne avec le total récolté. Les familles aiment savoir.
+101| Pour la tombola de votre école, photographiez ce calendrier.
+102| Semaine 1 : accord, autorisation, prix et qui garde l'argent.
+103| Semaine 2 : billets à numérotation unique, une enveloppe par classe.
+104| Semaines 3 et 4 : vendre et compter l'argent chaque vendredi.
+105| Semaine 5 : rendre, vérifier, afficher le reste et tirer au sort.
+106| Le guide pour les écoles, avec plus de conseils, est en description.
+107| Bonne tombola, et bonne visite au planétarium.

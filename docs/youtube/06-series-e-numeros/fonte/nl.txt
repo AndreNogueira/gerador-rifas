@@ -1,0 +1,105 @@
+001| Vier bundels loten, een voor elk team van de club.
+002| Elk bundel heeft een eigen letter en kleur: A, B, C en D.
+003| Ligt het geld op tafel, dan vraagt niemand van wie het is.
+004| En vind je een strook op de grond, dan weet je van wie die is.
+005| Dit heet verkopen per serie, en in deze video leer je het.
+006| Je leert ook nummers overslaan en later loten bijmaken.
+007| En op het einde wat bijna iedereen vergeet: de trekking.
+008| Met series zijn er vier loten met nummer 27. Welk wint?
+009| Ons voorbeeld is verzonnen: een basketbalclub met vier teams.
+010| Elk team verkoopt eigen loten, voor de verplaatsingen van het jaar.
+011| De vergunning is geregeld. Zo niet, vraag eerst bij de gemeente.
+012| Voor we aan de generator komen, is er een keuze te maken.
+013| De eerste optie is één doorlopende nummering, van 1 tot 400.
+014| Team A neemt 1 tot 100, B 101 tot 200, enzovoort.
+015| Geen dubbele nummers, en de trekking is in één keer gedaan.
+016| Het nadeel: lot 154 zegt niemand dat het van team B is.
+017| De tweede is series: elk team heeft 1 tot 100, met een eigen letter.
+018| Je ziet meteen van wie het lot is, en elk team telt gewoon zijn eigen.
+019| Het nadeel: nummers herhalen zich, en de trekking vraagt meer aandacht.
+020| Eén trekking en weinig verkopers? Nummer dan doorlopend.
+021| Rekent elke groep apart af of heeft ze een eigen prijs, neem series.
+022| Onze club wil de teams vergelijken, dus gaan we voor series.
+023| Het lotontwerp is al gekozen. Dat was in een andere video.
+024| We gaan meteen naar stap 3, de nummers.
+025| We typen 1 tot 100. Dat krijgt elk team, niet het totaal.
+026| Nu het veld {t:web_prefixos}. Eerst maar één: A met een streepje.
+027| Kijk naar het vel: het eerste lot is nu A-0001.
+028| De letter staat ook op de strook, naast hetzelfde nummer.
+029| Het streepje hoeft niet, maar scheidt de letter goed van de cijfers.
+030| We voegen de andere toe, met komma's: B, C en D.
+031| Het overzicht: 400 nummers, in 4 PDF's en 80 vellen papier.
+032| Hier vergissen veel mensen zich: vier series van 100 zijn 400 loten.
+033| Hadden we 400 getypt, dan kwamen er 1600 uit.
+034| Een voorvoegsel heeft regels. Typ ik 5 A, dan weigert de site.
+035| Geen cijfers, want die verwar je met het lotnummer.
+036| Heten je klassen 5 A en 5 B, gebruik letters of een korte naam.
+037| Letters, spatie, punt, streepje of schuine streep, tot zes tekens.
+038| Je kunt tot twaalf series hebben, allemaal verschillend.
+039| Een hoofdletter A en een kleine a tellen als hetzelfde.
+040| Nu zetten we {t:web_cor_serie} aan.
+041| De nummers van serie A zijn rood. Die van B worden blauw.
+042| De site kiest de kleuren, zodat je ze op papier goed onderscheidt.
+043| Het voorbeeld toont de eerste serie. De andere zie je in de bestanden.
+044| Had je een {t:web_cor_numeros} gekozen, dan telt die nu niet meer.
+045| Print je zwart-wit? Vertrouw dan niet op kleuren.
+046| Rood en blauw kunnen hetzelfde grijs worden. De letter zie je altijd.
+047| Of gebruik voor elk team papier in een andere kleur.
+048| Staat mooi op tafel en kost geen extra inkt.
+049| Sommige nummers willen we niet printen, daarvoor is er {t:web_saltar}.
+050| Bijvoorbeeld 13, omdat sommigen dat niet eens cadeau willen.
+051| Of de laatste vijf, om voor de sponsors te bewaren.
+052| We typen 13, komma, 96 streepje 100. Eén nummer en één bereik.
+053| Tot vijftig daarvan, altijd met komma's ertussen.
+054| Het overzicht zakt naar 376 nummers. Zes minder per team.
+055| Op het vel komt na 12 meteen 14. Geen lege plek.
+056| Overgeslagen nummers gelden voor alle series, niet voor één.
+057| Ze verdwijnen ook uit de lotenlijst en het controleblad.
+058| Schrijf op welke je weghaalde. Dat heb je nodig bij de trekking.
+059| Willen de sponsors hun loten, dan print je die later apart.
+060| We geven de bestanden een naam en klikken op {t:gerar}.
+061| Vier PDF's, een per team, met de letter in de naam.
+062| Gaat een serie boven 300 nummers, dan wordt ze over bestanden verdeeld.
+063| Deze melding zegt dat het laatste vel van elk team niet vol is.
+064| Geen fout: 94 loten vullen geen vellen van vijf. Eén plek blijft over.
+065| We downloaden alles in een ZIP en sturen elk team alleen zijn bestand.
+066| Of we printen alles op de club en delen geknipte bundels uit.
+067| Noteer hoe dan ook wie welk bundel kreeg, en op welke dag.
+068| Het {c:web_folha_controlo} volgt dezelfde volgorde: eerst A, dan B.
+069| En bij {c:web_exportar_csv} staat een kolom met de serie, handig filteren.
+070| Zo levert elk team op het eind drie dingen in: geld, stroken en zijn blad.
+071| Team B was in twee weken uitverkocht. Wat nu?
+072| Terug naar de generator, hetzelfde ontwerp, en vraag alleen wat ontbreekt.
+073| Van 101 tot 150, met alleen voorvoegsel B. Maak {t:web_saltar} leeg.
+074| Print nooit opnieuw 1 tot 100: dan zijn er dubbele loten op straat.
+075| Twee eigenaars van één nummer is het ergste in een loterij.
+076| Is een lot beschadigd, geef het nummer niet door. Streep het af op het blad.
+077| Dit verandert het totaal, dus verwittig meteen wie de trekking doet.
+078| Terug naar de vraag van het begin: vier loten met nummer 27.
+079| De pagina {t:web_sorteio} trekt nummers en weet niets van letters.
+080| Valt 27, dan weet je nog niet of het A, B, C of D is.
+081| Er zijn twee goede manieren, en beide kondig je aan vóór de verkoop.
+082| De eerste: een prijs per team en een aparte trekking per serie.
+083| Elke trekking krijgt een eigen openbare code, op een ander uur.
+084| Met dezelfde code en nummers kwam vier keer hetzelfde eruit.
+085| Haal in elke trekking alleen de niet verkochte loten van dat team weg.
+086| De tweede, bij één prijs voor iedereen: een tabel.
+087| A heeft 1 tot 100, B 101 tot 200, C tot 300, D tot 400.
+088| De vijftig die B later vroeg, gaan achteraan: 401 tot 450.
+089| Je trekt van 1 tot 450 en leest de tabel. Bij 227 wint C-0027.
+090| En bij 401 wint B-0101. Probeer er vooraf twee of drie.
+091| Vul bij {t:web_saltar} de niet verkochte tabelnummers in.
+092| Ook die van het begin: 13 wordt 13, 113, 213 en 313.
+093| Hang de tabel bij de tafel, voor je de trekkingscode haalt.
+094| Zo kan iedereen de weg naar de winnaar volgen.
+095| Even op een rij.
+096| Eén loterij, één prijs? Doorlopend nummeren is het eenvoudigst.
+097| Makkelijker uit te leggen en nog makkelijker te trekken.
+098| Meerdere groepen met eigen rekening? Elk een letter en een kleur.
+099| Lees het overzicht eerst: het totaal gaat maal het aantal series.
+100| Haal je nummers weg, bewaar de lijst bij het controleblad.
+101| En kies de trekking voor je het eerste lot verkoopt.
+102| De gids over nummeren en de link naar de generator staan in de beschrijving.
+103| Wil je de trekking rustig zien, er staat een video over op het kanaal.
+104| En heb je nog geen lotontwerp, ook dat hebben we al gedaan.
+105| Veel verkoop, en dat het beste team mag winnen.

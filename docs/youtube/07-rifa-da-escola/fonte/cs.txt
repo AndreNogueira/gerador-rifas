@@ -1,0 +1,107 @@
+001| Šest tříd, výlet do planetária a 900 eur, které škola nemá.
+002| Sdružení rodičů má pět týdnů, aby je získalo tombolou.
+003| Těžké nejsou losy. Těžké je, že prodává šest tříd najednou,
+004| a přitom neztratit čísla ani peníze a nenechat pokladnu dětem.
+005| Projdeme tombolu týden po týdnu až k losování na školním dvoře.
+006| Škola je vymyšlená, ale můžete opsat všechno: počty, termíny i seznamy.
+007| První týden se nic netiskne. Rozhoduje se.
+008| Zaprvé: kdo to povolí? Hned na začátku mluvte s vedením školy.
+009| Zadruhé: povolení. Zeptejte se na obci.
+010| Pravidla se liší podle země a typu tomboly a odpověď může trvat.
+011| Když se odpověď zdrží, prodej počká. Nikdy naopak.
+012| Zatřetí: kdo prodává? Jen dospělí: rodiče, prarodiče, kdo chce.
+013| Začtvrté: kdo drží peníze? Dva lidé, nikdy jeden sám.
+014| Není to nedůvěra. Chrání to toho, kdo se toho ujme.
+015| Zapáté: cena. Otevřeme {t:web_calculadora} a zkusíme 1 euro.
+016| Kolo darovala prodejna. Další dvě ceny stojí 80 eur.
+017| Papír a inkoust dalších 40. A 1200 losů, tedy 200 na třídu.
+018| Pomáhá hodně rodin, tak počítáme s prodejem 85 procent.
+019| To dá přesně 900 eur. Na autobus i vstupné.
+020| Kdyby to nevyšlo, změní se to teď, ne uprostřed prodeje.
+021| A když to nepůjde? Se 120 prodanými losy jsou náklady zaplacené.
+022| Teď volba, která vypadá drobně, a přitom rozhodne o losování.
+023| Generátor umí série: písmeno pro každou třídu a vlastní čísla.
+024| Skvělé pro oddělení prodeje. Ale každá třída by měla los 1.
+025| A stránka losování losuje jen čísla, ne písmena.
+026| Padne-li 1, kdo vyhrál? Šest rodin se stejným číslem v ruce.
+027| Proto jediné číslování od 1 do 1200, rozdělené na úseky.
+028| Třída 1 má 1 až 200, třída 2 201 až 400 a tak dál.
+029| Každé číslo existuje jen jednou. A hned z něj poznáte třídu.
+030| Najde-li se los na dvoře, víte, komu ho vrátit.
+031| Ve druhém týdnu uděláme losy s návrhem, který nabízí {n:app_nome}.
+032| Jeden se jmenuje Escola, portugalsky škola, a útržek už má na místě.
+033| Zvolíme 10 na list: 120 listů místo 240.
+034| Název je Tombola na planetárium, ať každý ví, na co peníze jsou.
+035| Napíšeme školu, tři ceny, datum losování a cenu losu.
+036| Na los nikdy nepatří jméno dítěte ani prodejce.
+037| Tyhle papírky kolují po celém městě. Stačí jméno školy.
+038| Použijeme návrh a zadáme čísla od 1 do 1200.
+039| A teď trik, který ušetří odpoledne: maximum na soubor.
+040| Napíšeme 200, tolik losů má jedna třída.
+041| Souhrn říká: 1200 čísel, 6 PDF a 120 listů papíru.
+042| Šest tříd, šest souborů. Každý má 20 listů.
+043| Pojmenujeme je, v klidu zkontrolujeme list a klikneme na {t:gerar}.
+044| Tady je všech šest a každý název říká, jaká má čísla.
+045| Můžete poslat každé třídě jeden, nebo vše vytisknout na jednom místě.
+046| Ať tiskne kdokoli: „Skutečná velikost“ nebo 100 procent.
+047| Zbývá seznam pro každou třídu, se stejnými poli s čísly.
+048| Napíšeme 1 až 200, nazveme ho Třída 1 a chceme tento list:
+049| {t:web_folha_controlo}.
+050| Vyjede seznam jen s čísly té třídy, s místem na jméno a kontakt.
+051| Pak 201 až 400, třída 2, a tak dál až po třídu 6.
+052| Losy už jsou hotové, mění se tedy jen seznam.
+053| Každá třída dostane obálku s losy, seznamem a listem s pravidly.
+054| Pravidla jsou čtyři a vejdou se na půl stránky.
+055| Kupujícího zapsat do seznamu hned při prodeji.
+056| Každý pátek odevzdat peníze v zalepené obálce s částkou.
+057| Neprodané losy vrátit nejpozději den před losováním.
+058| A když si nejste jistí, ptejte se. Kontakt na pořadatele je dole na listu.
+059| V seznamech jsou kontakty lidí. Mějte je pod zámkem.
+060| Po losování a předání cen je zničte.
+061| Další dva týdny se prodává. Plakát u vchodu hodně pomůže.
+062| Web dělá i plakáty, se stejnými cenami a datem.
+063| Domluvte se se školou, kde se smí prodávat: u brány, na akci, na schůzce.
+064| V pátek sdružení sečte obálky a doplní nástěnku.
+065| Nástěnka ukazuje, kolik chybí, ne která třída prodala nejvíc.
+066| Jde o to, aby jeli všichni, ne o závody.
+067| Po prvním týdnu třída 3 stojí a třída 1 vyprodala.
+068| Přesunout losy z jedné obálky do druhé? Ne.
+069| Když čísla změní třídu, nikdo neví, kdo za ně odpovídá.
+070| Lépe ať třída 1 pomůže prodávat losy trojky, na stejném seznamu.
+071| Po druhém týdnu už zbývá prodat jen poslední losy.
+072| Den před losováním se vrátí obálky. Je čas uzavřít.
+073| Třídy 1 a 4 prodaly vše. Ostatní čtyři vrátily losy.
+074| Zbylá čísla zapíšeme po úsecích a spočítáme: 150.
+075| Prodalo se tedy 1050. Uvidíme, jestli peníze říkají totéž.
+076| Do {t:web_reconciliar_titulo} zadáme cenu, prodané losy a pokladnu.
+077| Sedí to: 1050 eur. Po 120 nákladech zbývá 930.
+078| Výlet je zaplacený a 30 eur zbývá.
+079| Seznam neprodaných losů visí před losováním.
+080| Nikdo pak neřekne, že někdo číslo vyřadil dodatečně.
+081| Je tu ten den. Na dvoře notebook, reproduktor a spousta lidí.
+082| Otevřeme stránku {t:web_sorteio} a zadáme od 1 do 1200.
+083| Do pole {t:web_saltar} dáme 150 losů, které nikdo nekoupil.
+084| Začneme třetí cenou a skončíme první, kolem.
+085| Tři chvíle, jedna na každou cenu. Proto zapneme tuto volbu:
+086| {t:web_sorteio_premios}.
+087| Škola oznámila tři časy: čtyři, čtyři deset a čtyři dvacet.
+088| Přesně ve čtyři získáme kód z drand, veřejného zdroje.
+089| Ten kód nikdo ze školy nevybírá a předem ho nikdo neznal.
+090| Losujeme a web číslo přečte nahlas pro celý dvůr.
+091| Ve čtyři deset přidáme cenu s novým kódem.
+092| První číslo zůstane a padne druhé.
+093| Los, který už vyhrál, podruhé nepadne.
+094| Ve čtyři dvacet totéž pro kolo. Celý dvůr ztichne.
+095| Podle čísla známe třídu a její seznam řekne, komu volat.
+096| Nahlas říkejte jen číslo. O jméně rozhodne výherce.
+097| A řekněte, do kdy si lze cenu vyzvednout, jak stojí v pravidlech.
+098| Pak zkopírujte odkaz na losování a pošlete ho rodinám.
+099| Kdo nemohl přijít, zopakuje si ho doma a uvidí stejná čísla.
+100| Přidejte řádek s vybranou částkou. Rodiny to chtějí vědět.
+101| Chystáte tombolu ve své škole? Vyfoťte si tento kalendář.
+102| Týden 1: souhlas, povolení, cena a kdo drží peníze.
+103| Týden 2: losy s jedním číslováním a obálka pro každou třídu.
+104| Týdny 3 a 4: prodávat a každý pátek počítat peníze.
+105| Týden 5: vrátit, zkontrolovat, vyvěsit zbytek a losovat.
+106| Návod pro školy s dalšími radami je v popisku.
+107| Ať se tombola vydaří a užijte si planetárium.

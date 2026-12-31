@@ -1,0 +1,530 @@
+1
+00:00:00,000 --> 00:00:05,096
+Sâmbătă seara, taraba plină și
+veșnica întrebare: cât e apa?
+
+2
+00:00:05,176 --> 00:00:09,397
+Cel de la tejghea nu aude,
+socotește în cap și caută rest.
+
+3
+00:00:09,477 --> 00:00:12,167
+Între timp, coada stă pe loc.
+
+4
+00:00:12,247 --> 00:00:16,030
+În videoclip rezolvăm asta
+cu trei lucruri din hârtie.
+
+5
+00:00:16,110 --> 00:00:21,643
+O listă de prețuri vizibilă de departe,
+bonuri numerotate și etichete.
+
+6
+00:00:21,723 --> 00:00:26,163
+Totul în Generator de tombolă,
+în browser, fără cont.
+
+7
+00:00:26,243 --> 00:00:32,700
+Exemplul e inventat: Petrecerea
+din Piață, făcută de locatari.
+
+8
+00:00:33,200 --> 00:00:36,853
+Înainte de prețuri,
+avem o decizie de luat.
+
+9
+00:00:36,933 --> 00:00:41,730
+Fiecare tarabă ia bani sau o
+singură casă vinde jetoane?
+
+10
+00:00:41,810 --> 00:00:47,368
+Cu bani la fiecare tarabă, ai nevoie
+de rest și încredere peste tot.
+
+11
+00:00:47,448 --> 00:00:53,006
+Cu jetoane, banii stau într-un
+loc, la unul sau doi oameni.
+
+12
+00:00:53,086 --> 00:00:58,110
+Cine servește primește doar bonuri.
+Nu dă rest și are mâinile curate.
+
+13
+00:00:58,190 --> 00:01:02,606
+La o petrecere mică, cu o
+tarabă, banii sunt de ajuns.
+
+14
+00:01:02,686 --> 00:01:08,168
+La Petrecerea din Piață sunt bar și
+bucătărie, deci alegem jetoanele.
+
+15
+00:01:08,248 --> 00:01:13,958
+Dar trebuie o regulă:
+ce se face cu cele rămase la sfârșit?
+
+16
+00:01:14,038 --> 00:01:19,672
+Se pot returna la casă până la o oră,
+de exemplu. Hotărăște și notează.
+
+17
+00:01:19,752 --> 00:01:25,082
+Cumpărătorul trebuie să știe asta
+înainte să dea banii, nu după.
+
+18
+00:01:25,162 --> 00:01:32,300
+Un jeton face 50 de cenți.
+Așa aproape toate prețurile ies rotund.
+
+19
+00:01:32,800 --> 00:01:35,664
+Începem de sus, la „Ocazie și temă”.
+
+20
+00:01:35,744 --> 00:01:41,629
+Alegi o petrecere și site-ul
+propune modelul și o primă listă.
+
+21
+00:01:41,709 --> 00:01:46,309
+Dedesubt e catalogul: băuturi,
+mâncare, dulciuri și jocuri.
+
+22
+00:01:46,389 --> 00:01:50,613
+Apăsăm pe ce vindem și scoatem ce nu avem.
+
+23
+00:01:50,693 --> 00:01:56,275
+În loc să cauți cu ochii,
+scrie numele în căutare.
+
+24
+00:01:56,355 --> 00:02:01,409
+Dacă lipsește ceva, scriem
+numele aici și îl adăugăm.
+
+25
+00:02:01,489 --> 00:02:07,071
+Fiecare articol are un desen:
+îl poți schimba sau pune poza ta.
+
+26
+00:02:07,151 --> 00:02:12,658
+O imagine ajută pe cine nu citește
+de departe sau nu știe limba.
+
+27
+00:02:12,738 --> 00:02:18,018
+Nu pune totul. O listă scurtă
+se citește de la capătul cozii.
+
+28
+00:02:18,098 --> 00:02:23,001
+La „Combo-uri și meniuri” punem
+la un loc ce se vinde împreună.
+
+29
+00:02:23,081 --> 00:02:27,153
+Al nostru are burger,
+cartofi prăjiți și suc.
+
+30
+00:02:27,233 --> 00:02:31,003
+Îi dăm un nume și apăsăm
+„Adaugă combo-ul”.
+
+31
+00:02:31,083 --> 00:02:36,288
+Alege ceva rapid la bucătărie,
+că va fi cel mai cerut.
+
+32
+00:02:36,368 --> 00:02:42,700
+Un meniu scurtează vorba:
+un cuvânt în loc de trei.
+
+33
+00:02:43,200 --> 00:02:47,592
+Prețurile pot fi în moneda
+țării tale. Noi vrem jetoane.
+
+34
+00:02:47,672 --> 00:02:51,212
+Activăm „Monedă inventată” și îi dăm nume.
+
+35
+00:02:51,292 --> 00:02:55,897
+Acum, în listă, scriem câte
+jetoane costă fiecare articol.
+
+36
+00:02:55,977 --> 00:03:00,440
+Apa e 2, sucul 3,
+cartofii 5, iar burgerul 8.
+
+37
+00:03:00,520 --> 00:03:04,415
+Adunat, meniul ar face 16
+jetoane. Îl vindem cu 14.
+
+38
+00:03:04,495 --> 00:03:09,313
+Dacă mai multe costă la fel,
+ai „Prețul categoriei”.
+
+39
+00:03:09,393 --> 00:03:14,708
+Scrii o dată și toată
+categoria primește acel preț.
+
+40
+00:03:14,788 --> 00:03:19,819
+Pahare mici și mari? Opțiunea asta
+dă două prețuri fiecărui articol.
+
+41
+00:03:19,899 --> 00:03:23,794
+Aici nu ne trebuie, deci o lăsăm oprită.
+
+42
+00:03:23,874 --> 00:03:28,976
+Nu știi un preț? Lasă gol:
+apare o linie de completat de mână.
+
+43
+00:03:29,056 --> 00:03:33,945
+Și nu poate lipsi:
+cât face un jeton în bani.
+
+44
+00:03:34,025 --> 00:03:39,500
+Scriem asta în „Subsol”,
+ca să nu întrebe nimeni.
+
+45
+00:03:40,000 --> 00:03:44,214
+La titlu scriem Petrecerea
+din Piață și dedesubt data.
+
+46
+00:03:44,294 --> 00:03:48,734
+La „Format”, A4 pentru
+tejghea și A3 de agățat.
+
+47
+00:03:48,814 --> 00:03:53,705
+Sunt și cartonașe de masă,
+patru pe foaie, pentru liste mici.
+
+48
+00:03:53,785 --> 00:03:57,773
+Poți schimba culorile și
+adăuga sigla asociației.
+
+49
+00:03:57,853 --> 00:04:03,348
+În dreapta vezi foaia cum va ieși.
+Fără surprize la imprimantă.
+
+50
+00:04:03,428 --> 00:04:08,998
+Scrisul crește la puține articole
+și trece pe coloane la multe.
+
+51
+00:04:09,078 --> 00:04:14,721
+Când îți place, apasă „Descarcă PDF”.
+
+52
+00:04:15,221 --> 00:04:20,188
+Mai e și „Descarcă imaginea”,
+bun de trimis în grup.
+
+53
+00:04:20,268 --> 00:04:24,708
+Așa mulți vin la petrecere
+știind deja ce cer.
+
+54
+00:04:24,788 --> 00:04:29,227
+Tipărește o foaie, lipește-o pe
+perete și dă-te trei pași înapoi.
+
+55
+00:04:29,307 --> 00:04:33,973
+Dacă trebuie să mijești ochii,
+scoate articole sau treci la A3.
+
+56
+00:04:34,053 --> 00:04:39,774
+Afară, plastifiază foile.
+O ploaie strică cerneala.
+
+57
+00:04:39,854 --> 00:04:44,444
+Câte o copie la fiecare tejghea
+și una la începutul cozii.
+
+58
+00:04:44,524 --> 00:04:51,900
+Înainte să vinzi mâncare, vezi
+și regulile locului petrecerii.
+
+59
+00:04:52,400 --> 00:04:56,944
+Cu moneda inventată activată,
+a apărut aici o parte nouă.
+
+60
+00:04:57,024 --> 00:05:01,646
+Se numește „Bonuri numerotate”:
+jetoanele noastre din hârtie.
+
+61
+00:05:01,726 --> 00:05:06,583
+Scriem numele la singular și
+câte jetoane face fiecare bon.
+
+62
+00:05:06,663 --> 00:05:11,442
+Facem bonuri de 5 jetoane, care
+la casă costă 2 euro și jumătate.
+
+63
+00:05:11,522 --> 00:05:17,791
+Trebuie și bonuri de 1 jeton,
+altfel 8 nu se poate plăti.
+
+64
+00:05:17,871 --> 00:05:23,433
+Întâi pe acestea. Cele de 1
+jeton le facem după, la fel.
+
+65
+00:05:23,513 --> 00:05:28,919
+Schimbă titlul sau culoarea unora,
+ca să nu le încurci pe întuneric.
+
+66
+00:05:28,999 --> 00:05:34,092
+Și punem numele petrecerii,
+să nu vină cu bonuri din altă parte.
+
+67
+00:05:34,172 --> 00:05:38,650
+Apăsăm „Creează bonurile numerotate”.
+
+68
+00:05:40,150 --> 00:05:45,242
+Suntem în generator,
+cu bonul deja ales ca șablon.
+
+69
+00:05:45,322 --> 00:05:49,161
+Rândul acesta spune că intră
+9 bonuri pe o foaie A4.
+
+70
+00:05:49,241 --> 00:05:53,706
+Cerem numerele de la 1 la
+450, adică fix 50 de coli.
+
+71
+00:05:53,786 --> 00:05:58,722
+Cu două case,
+dă fiecăreia seria ei: A și B.
+
+72
+00:05:58,802 --> 00:06:04,443
+Scrii la „Prefix sau serii”,
+și fiecare casă are numerele ei.
+
+73
+00:06:04,523 --> 00:06:08,362
+Noi avem una, așa că lăsăm câmpul gol.
+
+74
+00:06:08,442 --> 00:06:13,064
+Și alegem „Un singur PDF”,
+ca să iasă totul într-un fișier.
+
+75
+00:06:13,144 --> 00:06:18,954
+Dăm nume fișierului și
+apăsăm „Generează PDF-uri”.
+
+76
+00:06:20,454 --> 00:06:26,330
+Tipărește pe hârtie colorată,
+dacă poți. Se confundă mai greu.
+
+77
+00:06:26,410 --> 00:06:32,613
+Taie-le și leagă-le în teancuri
+de 50, în ordinea numerelor.
+
+78
+00:06:33,113 --> 00:06:37,421
+La ce e bun numărul de
+pe bon? La socoteli.
+
+79
+00:06:37,501 --> 00:06:42,437
+Ține teancurile nevândute lângă
+bani, niciodată pe tejghea.
+
+80
+00:06:42,517 --> 00:06:47,374
+Dacă de la 1 s-a ajuns la 312,
+s-au vândut 312 bonuri.
+
+81
+00:06:47,454 --> 00:06:53,500
+La 2 euro și jumătate bucata,
+în casă trebuie să fie 780 de euro.
+
+82
+00:06:54,000 --> 00:06:58,568
+Mai e a treia piesă, pentru cine
+plătește într-un loc și ia în altul.
+
+83
+00:06:58,648 --> 00:07:03,144
+Revenim la lista de prețuri și
+coborâm la „Etichete de ridicare”.
+
+84
+00:07:03,224 --> 00:07:08,579
+Iese o etichetă pe articol,
+cu imagine, nume și locul ridicării.
+
+85
+00:07:08,659 --> 00:07:13,155
+La „Unde se ridică”: băuturi
+la bar, mâncare la bucătărie.
+
+86
+00:07:13,235 --> 00:07:18,089
+Alegem câte vrem din fiecare,
+iar site-ul spune câte coli ies.
+
+87
+00:07:18,169 --> 00:07:23,094
+Nu trebuie să nimerești din prima:
+poți tipări și mai târziu.
+
+88
+00:07:23,174 --> 00:07:27,671
+Dacă articolul are preț, îl poți
+arăta pe etichetă sau ascunde.
+
+89
+00:07:27,751 --> 00:07:32,390
+Un meniu dă câte o etichetă pe
+articol, fiecare cu locul ei.
+
+90
+00:07:32,470 --> 00:07:36,823
+Omul ia burgerul de la
+bucătărie și sucul de la bar.
+
+91
+00:07:36,903 --> 00:07:41,543
+Etichetele ies grupate pe zone,
+gata de dat fiecărei echipe.
+
+92
+00:07:41,623 --> 00:07:48,700
+Le descărcăm, tipărim la dimensiune
+reală și tăiem pe ghidaje.
+
+93
+00:07:50,200 --> 00:07:55,427
+Înainte de deschidere, faceți o repetiție:
+unul cumpără, altul servește.
+
+94
+00:07:55,507 --> 00:08:00,266
+Să vedem cum merge,
+cu cineva care vine flămând.
+
+95
+00:08:00,346 --> 00:08:04,793
+Citește lista în coadă și se
+hotărăște înainte de casă.
+
+96
+00:08:04,873 --> 00:08:09,710
+Vrea un meniu, 14 jetoane:
+două bonuri de 5 și patru de 1.
+
+97
+00:08:09,790 --> 00:08:14,549
+Schimbă banii în bonuri și le predă
+pe cele pentru ce vrea să mănânce.
+
+98
+00:08:14,629 --> 00:08:20,091
+Primește etichetele, merge la bar
+și la bucătărie, iar coada curge.
+
+99
+00:08:20,171 --> 00:08:25,554
+Atenție: tăiați sau rupeți fiecare
+bon folosit, să nu se întoarcă.
+
+100
+00:08:25,634 --> 00:08:30,471
+La bar și la bucătărie,
+etichetele primite merg într-o cutie.
+
+101
+00:08:30,551 --> 00:08:34,608
+La final, numărându-le afli
+cât s-a vândut din fiecare.
+
+102
+00:08:34,688 --> 00:08:38,666
+Socoteala asta e aur pentru
+cumpărăturile de la anul.
+
+103
+00:08:38,746 --> 00:08:44,929
+Și notează primul și ultimul
+număr vândut în fiecare tură.
+
+104
+00:08:45,429 --> 00:08:51,125
+Pe scurt: listă scurtă, bonuri
+numerotate, etichete cu locul.
+
+105
+00:08:51,205 --> 00:08:56,900
+Fă-le în ordinea asta: bonurile
+și etichetele pornesc din listă.
+
+106
+00:08:56,980 --> 00:09:01,974
+Ghidul listei de prețuri e în
+descriere, cu linkul de start.
+
+107
+00:09:02,054 --> 00:09:08,140
+Dacă ai și tombolă, pe canal e un
+videoclip care o face cap-coadă.
+
+108
+00:09:08,220 --> 00:09:10,500
+Petrecere frumoasă.

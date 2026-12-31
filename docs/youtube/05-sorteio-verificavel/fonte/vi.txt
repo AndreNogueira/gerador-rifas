@@ -1,0 +1,119 @@
+001| Ai đó bốc tờ giấy trong bát, và giải thuộc về em họ chủ tịch.
+002| Là may mắn. Nhưng trong phòng ai tin?
+003| Với bát giấy, chỉ còn lời của người tổ chức.
+004| Video này làm buổi bốc thăm mà ai cũng làm lại được ở nhà.
+005| Trước hết là cách hoạt động, rồi bốc một giải, rồi ba.
+006| Dùng trang {t:web_sorteio} của {n:app_nome}, không cần tài khoản.
+007| Tạm quên máy tính, hãy nghĩ đến công thức nấu ăn.
+008| Cùng nguyên liệu, cùng các bước, luôn ra cùng chiếc bánh.
+009| Ở đây có ba thứ: số nào tham gia, bốc mấy số và một mã.
+010| Các bước công khai, ghi trên trang cho ai muốn đọc.
+011| Vậy ai có ba thứ đó sẽ ra cùng người thắng.
+012| Nhưng có một cái bẫy cần hiểu rõ.
+013| Công thức công khai thì người chọn mã chọn được kết quả.
+014| Chỉ cần thử mã đến khi ra số của người em họ.
+015| Và chẳng ai biết, vì phép tính vẫn đúng.
+016| Vậy mã phải thỏa hai điều kiện.
+017| Không ai chọn được nó, kể cả người tổ chức.
+018| Và không ai biết nó trước khi ngừng bán vé.
+019| Có một dịch vụ công khai làm đúng việc này: drand.
+020| Nhiều tổ chức cùng công bố giá trị ngẫu nhiên theo chu kỳ.
+021| Mỗi giá trị có số vòng, công khai để ai cũng tra được.
+022| Không câu lạc bộ, trường hay trang web nào chọn được nó.
+023| Lưu ý: bấm nút thì trình duyệt kết nối đến dịch vụ đó.
+024| Trang báo cho bạn ở đây, trước khi làm.
+025| Ví dụ giả định: câu lạc bộ xe đạp bán 800 vé.
+026| Giải gồm xe đạp, mũ bảo hiểm và bình giữ nhiệt.
+027| Trước vé đầu tiên, họ ghi bốn điều và cho mọi người xem.
+028| Đọc tờ đó là làm lại được buổi bốc, khỏi gọi điện.
+029| Khi nào bốc: Chủ nhật, 5 giờ chiều, tại trụ sở.
+030| Mã từ đâu: drand, lấy đúng một lần, vào giờ đó.
+031| Số nào tham gia: chỉ vé đã bán.
+032| Và giải không ai đến nhận thì sao.
+033| “Đúng một lần” là phần quan trọng nhất.
+034| Nút luôn lấy mã mới nhất. Bấm lại là ra mã khác.
+035| Bấm đến khi ưng là đang chọn, quay lại từ đầu.
+036| Cũng cho nơi cấp phép xem cách này trước khi bán.
+037| Hỏi chính quyền địa phương. Có thể có quy định bốc thăm.
+038| Đến Chủ nhật. Trước khi mở máy, ngừng bán.
+039| Đếm cuống và xem số nào không tham gia.
+040| Đã bán từ 1 đến 611, trừ vé 13 bị rách.
+041| Trên trang, gõ số đầu và số cuối: 1 và 800.
+042| Ở {t:web_saltar} ghi số không tham gia: 13, phẩy, 612-800.
+043| Khoảng số viết bằng gạch nối, khỏi liệt kê từng số.
+044| Nếu bán rải rác, hãy kiểm danh sách thật kỹ.
+045| Nhờ hai người đối chiếu cuống: một đọc, một đánh dấu.
+046| Đọc to danh sách và hỏi ai cần sửa gì không.
+047| Bây giờ hoặc không: đổi sau là đổi kết quả.
+048| Còn một cách, hợp khi trống nhiều số:
+049| {t:web_sorteio_lista}.
+050| Mở danh sách vé, chọn cột số và các dòng tham gia.
+051| Ví dụ chỉ những dòng đã điền cột thanh toán.
+052| Danh sách đọc trên máy bạn: tên, liên hệ không gửi đi.
+053| Trang báo số lượng tham gia và một dạng “dấu niêm”.
+054| Công bố cả dấu niêm: ai sửa danh sách là nó đổi.
+055| Bắt đầu từ trường hợp đơn giản: một giải.
+056| Ở {t:web_sorteio_quantos} để 1. Đã 5 giờ.
+057| Bấm {t:web_sorteio_drand} một lần.
+058| Ô hiện chữ drand, số vòng và một giá trị dài.
+059| Nếu làm trực tiếp, cho mọi người xem mã và chụp ảnh.
+060| Sau đó mới bấm {t:web_sorteio_sortear}.
+061| Đây là người trúng. Không còn phụ thuộc ai trong phòng.
+062| Làm lại cùng dữ liệu sẽ ra như cũ. Thử xem.
+063| Nếu nhiều giải thì sao? Có hai cách.
+064| Nhanh nhất: lấy ba số một lần, với một mã.
+065| Số ra theo thứ tự: đầu cho giải nhất, cứ thế.
+066| Cách kia hấp dẫn hơn: mỗi giải một mã.
+067| Bật tùy chọn {t:web_sorteio_premios}.
+068| Dùng {t:web_sorteio_premio_mais} cho đủ ba.
+069| Lấy mã đầu, đợi một phút, lấy mã thứ hai.
+070| Để drand kịp công bố giá trị mới, cả phòng vỗ tay.
+071| Cũng nhớ thông báo trước các giờ này.
+072| Đủ ba mã rồi, ta bốc.
+073| Số đã trúng không ra lại cho giải khác.
+074| Có máy chiếu thì gõ tiêu đề và bấm nút này:
+075| {t:web_palco_abrir}.
+076| Màn hình đếm ngược, rồi hiện số trúng từng giải.
+077| Nút {t:web_sorteio_ler_voz} hữu ích nơi ồn ào.
+078| Và {t:web_palco_seguinte} chuyển sang giải kế tiếp.
+079| Có người thắng. Còn thuyết phục người vắng mặt.
+080| Giờ là phần mà bát giấy không làm được.
+081| Bấm {t:web_copiar_ligacao}, gửi sang máy khác.
+082| Liên kết mang các số, danh sách bỏ qua và mã.
+083| Máy này tự tính lại và ra đúng những người thắng.
+084| Thử đổi một ký tự của mã. Kết quả đổi hẳn.
+085| Không tin liên kết thì gõ tay rồi bấm nút.
+086| Không tin trang thì làm theo cách trong hướng dẫn bằng phần mềm khác.
+087| Hướng dẫn có phần giải thích in được cho ai cần.
+088| Giờ trao xe đạp. Có {t:web_cartao_titulo} cho việc đó.
+089| Gõ giải thưởng, chọn số và một mẫu.
+090| Chọn mẫu giống vé cho đồng bộ.
+091| Ra một trang để chiếu, hoặc in ra chụp ảnh.
+092| Trước khi vỗ tay, đối chiếu vé với cuống.
+093| Rồi {t:web_sorteio_partilhar} gửi số và liên kết vào nhóm.
+094| Có những câu luôn được hỏi. Hãy chuẩn bị sẵn.
+095| Một: 5 giờ mà mất mạng thì sao?
+096| drand không trả lời thì trang báo và cho thử lại.
+097| Thống nhất trước cách xử lý: ví dụ đợi nửa giờ.
+098| Không được vội bịa mã trước mặt mọi người.
+099| Hai: có sê-ri A và B cùng số thì sao?
+100| Trang bốc số, không bốc chữ. Số 42 có thể hai người.
+101| Đơn giản nhất: mỗi sê-ri một giải, bốc lần lượt.
+102| Chưa in thì dùng một dãy số, không sê-ri.
+103| Ba: người trúng không có mặt?
+104| Vì thế có danh sách bán vé ghi tên, liên hệ.
+105| Không ai đến thì theo quy tắc ghi trên áp phích.
+106| Đừng bốc lại chỉ để buổi tối xong sớm.
+107| Cuối cùng, nên biết trang này không phải gì.
+108| Nó không thay giấy phép, không tạo giá trị pháp lý.
+109| Vài nơi có thể đòi cách khác hoặc ban giám khảo.
+110| Nó không biết vé đã bán. Danh sách là của bạn, phải đúng.
+111| Nó làm một việc: lấy quyền chọn khỏi tay người tổ chức.
+112| Tóm lại: báo giờ, chốt danh sách, lấy mã một lần.
+113| Chia sẻ liên kết để ai cũng tính lại được.
+114| Trước ngày đó hãy tập: gõ từ bất kỳ làm mã rồi bốc.
+115| Tập cùng người giúp, trên máy tính và ở phòng bốc.
+116| Xem mạng có tới không, hàng cuối đọc được số không.
+117| Rồi xóa hết, để không ai nhầm buổi tập với thật.
+118| Hướng dẫn đầy đủ ở mô tả. Hãy tập ngay hôm nay.
+119| Đến ngày thật, bạn chỉ cần lo tiếng vỗ tay.

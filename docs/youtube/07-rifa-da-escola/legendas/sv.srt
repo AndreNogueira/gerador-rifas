@@ -1,0 +1,530 @@
+1
+00:00:00,000 --> 00:00:05,455
+Sex klasser, ett besök på planetariet
+och 900 euro som skolan inte har.
+
+2
+00:00:05,535 --> 00:00:10,678
+Föräldraföreningen har fem veckor på
+sig att få ihop dem med ett lotteri.
+
+3
+00:00:10,758 --> 00:00:16,291
+Lotterna är inte det svåra.
+Det är att sex klasser säljer samtidigt,
+
+4
+00:00:16,371 --> 00:00:22,372
+utan att tappa nummer eller pengar,
+och utan att barnen får sköta kassan.
+
+5
+00:00:22,452 --> 00:00:27,517
+Vi följer lotteriet vecka för vecka,
+fram till dragningen på skolgården.
+
+6
+00:00:27,597 --> 00:00:35,020
+Skolan är påhittad, men kopiera gärna
+allt: räkningen, tiderna, listorna.
+
+7
+00:00:35,100 --> 00:00:38,665
+Första veckan skrivs
+inget ut. Man bestämmer.
+
+8
+00:00:38,745 --> 00:00:44,279
+Först: vem ger lov? Prata med
+rektorn redan från början.
+
+9
+00:00:44,359 --> 00:00:48,799
+Sedan: tillståndet. Fråga kommunen.
+
+10
+00:00:48,879 --> 00:00:54,340
+Reglerna beror på land och typ
+av lotteri, och svaret kan dröja.
+
+11
+00:00:54,420 --> 00:00:58,423
+Dröjer svaret så väntar
+försäljningen. Aldrig tvärtom.
+
+12
+00:00:58,503 --> 00:01:04,037
+Tredje: vem säljer? Här bara vuxna:
+föräldrar, mormor, farfar, vem som vill.
+
+13
+00:01:04,117 --> 00:01:08,849
+Fjärde: vem tar hand om pengarna?
+Två personer, aldrig en ensam.
+
+14
+00:01:08,929 --> 00:01:13,223
+Det är inte misstro. Det skyddar
+den som tar på sig uppgiften.
+
+15
+00:01:13,303 --> 00:01:18,545
+Femte: priset. Vi öppnar
+”Lottokalkylator” och testar 1 euro.
+
+16
+00:01:18,625 --> 00:01:24,305
+En butik skänkte cykeln.
+De andra två vinsterna kostar 80 euro.
+
+17
+00:01:24,385 --> 00:01:29,554
+Papper och bläck: 40 till.
+Och 1200 lotter, alltså 200 per klass.
+
+18
+00:01:29,634 --> 00:01:36,092
+Många familjer hjälper till,
+så vi räknar med att sälja 85 procent.
+
+19
+00:01:36,592 --> 00:01:41,396
+Det blir precis 900 euro.
+Nog till bussen och inträdet.
+
+20
+00:01:41,476 --> 00:01:45,989
+Gick det inte ihop skulle man ändra
+här, inte mitt i försäljningen.
+
+21
+00:01:46,069 --> 00:01:52,020
+Och om det går snett? Med 120
+sålda lotter är kostnaderna täckta.
+
+22
+00:01:52,100 --> 00:01:57,735
+Nu ett val som verkar litet
+men avgör dragningsdagen.
+
+23
+00:01:57,815 --> 00:02:04,122
+Generatorn kan göra serier:
+en bokstav per klass, med egna nummer.
+
+24
+00:02:04,202 --> 00:02:09,920
+Bra för att skilja försäljningen.
+Men då skulle varje klass ha en lott 1.
+
+25
+00:02:10,000 --> 00:02:14,542
+Och dragningssidan drar
+bara nummer, inga bokstäver.
+
+26
+00:02:14,622 --> 00:02:20,341
+Kom 1:an upp, vem vinner?
+Sex familjer med samma nummer i handen.
+
+27
+00:02:20,421 --> 00:02:26,644
+Därför en enda numrering,
+1 till 1200, delad i intervall.
+
+28
+00:02:26,724 --> 00:02:32,275
+Klass 1 får 1 till 200, klass
+2 201 till 400, och så vidare.
+
+29
+00:02:32,355 --> 00:02:37,821
+Varje nummer finns bara en gång.
+Och numret visar klassen direkt.
+
+30
+00:02:37,901 --> 00:02:45,120
+Ligger en lott på skolgården vet
+du vem den ska tillbaka till.
+
+31
+00:02:45,200 --> 00:02:51,278
+Vecka två gör vi lotterna, med en
+design från appen Lotterigenerator.
+
+32
+00:02:51,358 --> 00:02:55,522
+En heter Escola, skola på portugisiska,
+med talongen på plats.
+
+33
+00:02:55,602 --> 00:03:00,098
+Vi väljer 10 per ark:
+120 ark i stället för 240.
+
+34
+00:03:00,178 --> 00:03:06,506
+Titeln är Planetarielotteriet,
+så alla vet vad pengarna går till.
+
+35
+00:03:06,586 --> 00:03:11,998
+Vi skriver skolan, de tre vinsterna,
+dragningsdatum och pris.
+
+36
+00:03:12,078 --> 00:03:17,656
+Ett barns namn kommer aldrig på
+lotten, och inte säljarens heller.
+
+37
+00:03:17,736 --> 00:03:22,400
+Lapparna sprids över hela stan.
+Skolans namn räcker.
+
+38
+00:03:22,480 --> 00:03:27,727
+Vi använder designen och
+beställer numren 1 till 1200.
+
+39
+00:03:27,807 --> 00:03:32,719
+Och nu knepet som sparar en
+eftermiddag: max per fil.
+
+40
+00:03:32,799 --> 00:03:36,797
+Vi skriver 200, så många
+lotter har en klass.
+
+41
+00:03:36,877 --> 00:03:41,457
+Sammanfattningen säger 1200 nummer,
+6 PDF:er och 120 pappersark.
+
+42
+00:03:41,537 --> 00:03:45,701
+Sex klasser, sex filer.
+Var och en har 20 ark.
+
+43
+00:03:45,781 --> 00:03:52,856
+Vi döper, tittar lugnt på arket
+och klickar på ”Skapa PDF:er”.
+
+44
+00:03:55,356 --> 00:03:59,936
+Här är de sex, och varje namn
+visar vilka nummer den har.
+
+45
+00:04:00,016 --> 00:04:04,845
+Skicka en till varje klass,
+eller skriv ut allt på ett ställe.
+
+46
+00:04:04,925 --> 00:04:12,420
+Vem som än skriver ut:
+”Verklig storlek” eller 100 procent.
+
+47
+00:04:12,500 --> 00:04:17,861
+Nu fattas listan för varje
+klass, med samma nummerfält.
+
+48
+00:04:17,941 --> 00:04:22,774
+Vi skriver 1 till 200, döper den
+Klass 1 och begär det här bladet:
+
+49
+00:04:22,854 --> 00:04:24,739
+”Kontrollblad (PDF)”.
+
+50
+00:04:24,819 --> 00:04:30,558
+Ut kommer en lista med bara klassens
+nummer, med plats för namn och kontakt.
+
+51
+00:04:30,638 --> 00:04:35,017
+Sedan 201 till 400, klass 2,
+och så vidare till klass 6.
+
+52
+00:04:35,097 --> 00:04:41,988
+Lotterna är redan gjorda,
+så det här ändrar bara listan.
+
+53
+00:04:42,068 --> 00:04:47,807
+Varje klass får ett kuvert med lotter,
+lista och ett blad med regler.
+
+54
+00:04:47,887 --> 00:04:50,981
+Det är fyra regler som
+får plats på en halv sida.
+
+55
+00:04:51,061 --> 00:04:54,836
+Skriv köparen på listan direkt vid köpet.
+
+56
+00:04:54,916 --> 00:05:00,806
+Lämna pengarna varje fredag i
+igenklistrat kuvert med summan skriven.
+
+57
+00:05:00,886 --> 00:05:05,114
+Lämna tillbaka osålda lotter
+senast dagen före dragningen.
+
+58
+00:05:05,194 --> 00:05:11,707
+Och fråga om ni är osäkra.
+Arrangörens kontakt står längst ner.
+
+59
+00:05:11,787 --> 00:05:15,863
+Listorna har folks
+kontaktuppgifter. Lås in dem.
+
+60
+00:05:15,943 --> 00:05:21,520
+Efter dragningen och utdelningen
+av vinsterna förstör ni dem.
+
+61
+00:05:21,600 --> 00:05:26,866
+De följande två veckorna säljer man.
+En affisch vid entrén hjälper mycket.
+
+62
+00:05:26,946 --> 00:05:31,830
+Sidan gör också affischer,
+med samma vinster och datum.
+
+63
+00:05:31,910 --> 00:05:37,558
+Kom överens med skolan om var man får
+sälja: vid grinden, på fest, på möten.
+
+64
+00:05:37,638 --> 00:05:42,217
+Varje fredag räknar föreningen
+kuverten och uppdaterar en tavla.
+
+65
+00:05:42,297 --> 00:05:47,716
+Tavlan visar hur mycket som fattas,
+inte vilken klass som sålt mest.
+
+66
+00:05:47,796 --> 00:05:52,604
+Alla ska till planetariet,
+det är ingen tävling.
+
+67
+00:05:52,684 --> 00:05:57,950
+Efter första veckan står klass 3
+still, och klass 1 har sålt slut.
+
+68
+00:05:58,030 --> 00:06:01,922
+Flytta lotter från ett
+kuvert till ett annat? Nej.
+
+69
+00:06:02,002 --> 00:06:06,962
+Byter nummer klass vet ingen
+vem som ansvarar för dem.
+
+70
+00:06:07,042 --> 00:06:12,156
+Låt hellre klass 1 hjälpa till att
+sälja treans lotter, på samma lista.
+
+71
+00:06:12,236 --> 00:06:18,620
+Efter andra veckan återstår
+bara de sista lotterna.
+
+72
+00:06:18,700 --> 00:06:23,272
+Dagen före dragningen kommer
+kuverten tillbaka. Dags att stänga.
+
+73
+00:06:23,352 --> 00:06:28,457
+Klass 1 och 4 sålde allt.
+De andra fyra lämnade tillbaka lotter.
+
+74
+00:06:28,537 --> 00:06:33,872
+Vi skriver upp de kvarvarande
+numren i intervall och räknar: 150.
+
+75
+00:06:33,952 --> 00:06:38,447
+Alltså såldes 1050. Vi får se
+om pengarna säger samma sak.
+
+76
+00:06:38,527 --> 00:06:44,014
+I ”Avstämning av kontantförsäljning”
+skriver vi pris, sålda och kassan.
+
+77
+00:06:44,094 --> 00:06:48,666
+Det stämmer: 1050 euro.
+Minus 120 i kostnader blir 930 kvar.
+
+78
+00:06:48,746 --> 00:06:51,869
+Besöket är betalt, med 30 euro tillgodo.
+
+79
+00:06:51,949 --> 00:06:56,673
+Listan över osålda lotter
+sätts upp före dragningen.
+
+80
+00:06:56,753 --> 00:07:02,520
+Då kan ingen säga att ett
+nummer togs bort efteråt.
+
+81
+00:07:02,600 --> 00:07:08,085
+Dagen är här. På skolgården:
+en dator, en högtalare och mycket folk.
+
+82
+00:07:08,165 --> 00:07:12,202
+Vi öppnar sidan ”Dragning”
+och skriver 1 till 1200.
+
+83
+00:07:12,282 --> 00:07:16,243
+I ”Hoppa över nummer” skriver
+vi de 150 som ingen köpte.
+
+84
+00:07:16,323 --> 00:07:21,503
+Vi börjar med tredje vinsten och
+slutar med den första, cykeln.
+
+85
+00:07:21,583 --> 00:07:26,611
+Tre ögonblick, ett per vinst.
+Därför slår vi på det här valet:
+
+86
+00:07:26,691 --> 00:07:29,889
+”Flera priser, vart och
+ett med sin egen kod”.
+
+87
+00:07:29,969 --> 00:07:35,149
+Skolan meddelade tre tider: fyra,
+tio över fyra och tjugo över fyra.
+
+88
+00:07:35,229 --> 00:07:40,486
+Prick fyra hämtar vi koden
+från drand, en offentlig källa.
+
+89
+00:07:40,566 --> 00:07:45,518
+Ingen på skolan väljer koden,
+och ingen kände till den innan.
+
+90
+00:07:45,598 --> 00:07:52,053
+Vi drar, och sidan läser upp
+numret högt för hela skolgården.
+
+91
+00:07:53,553 --> 00:07:58,123
+Tio över fyra lägger vi
+till en vinst, med ny kod.
+
+92
+00:07:58,203 --> 00:08:02,088
+Första numret står kvar,
+och det andra kommer upp.
+
+93
+00:08:02,168 --> 00:08:06,870
+En lott som redan vunnit
+kan inte komma upp igen.
+
+94
+00:08:07,370 --> 00:08:13,084
+Tjugo över fyra, samma sak för
+cykeln. Hela skolgården tystnar.
+
+95
+00:08:13,164 --> 00:08:17,582
+Numret visar klassen,
+och klassens lista vem vi ska ringa.
+
+96
+00:08:17,662 --> 00:08:22,385
+Säg bara numret offentligt.
+Namnet är vinnarens sak.
+
+97
+00:08:22,465 --> 00:08:27,569
+Och säg hur länge vinsten
+kan hämtas, enligt reglerna.
+
+98
+00:08:27,649 --> 00:08:31,914
+Kopiera sedan länken till dragningen
+och skicka till familjerna.
+
+99
+00:08:31,994 --> 00:08:36,412
+Den som inte kunde komma gör om
+den hemma och ser samma nummer.
+
+100
+00:08:36,492 --> 00:08:43,020
+Lägg till en rad med insamlad
+summa. Familjerna vill veta.
+
+101
+00:08:43,100 --> 00:08:47,347
+Ska du ha ett skollotteri?
+Ta ett foto av den här kalendern.
+
+102
+00:08:47,427 --> 00:08:51,816
+Vecka 1: lov, tillstånd, pris
+och vem som har hand om pengarna.
+
+103
+00:08:51,896 --> 00:08:56,427
+Vecka 2: lotter med en enda numrering,
+och ett kuvert per klass.
+
+104
+00:08:56,507 --> 00:09:00,612
+Vecka 3 och 4: sälj,
+och räkna pengarna varje fredag.
+
+105
+00:09:00,692 --> 00:09:05,010
+Vecka 5: lämna tillbaka,
+kontrollera, sätt upp resten och dra.
+
+106
+00:09:05,090 --> 00:09:09,195
+Guiden för skolor, med fler
+råd, finns i beskrivningen.
+
+107
+00:09:09,275 --> 00:09:13,400
+Lycka till med lotteriet,
+och ha kul på planetariet.

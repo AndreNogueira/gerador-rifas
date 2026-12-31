@@ -1,0 +1,119 @@
+001| Cineva scoate un bilet din bol, citește numărul, și câștigă vărul președintelui.
+002| A fost noroc. Dar cine din sală crede asta?
+003| Cu un bol de bilețele, ai doar cuvântul organizatorului.
+004| În videoclip facem o tragere pe care oricine o poate repeta acasă.
+005| Întâi vedem de ce merge. Apoi tragem un premiu, și pe urmă trei.
+006| Folosim pagina {t:web_sorteio} din {n:app_nome}, fără cont.
+007| Lasă calculatoarele puțin și gândește-te la o rețetă.
+008| Cu aceleași ingrediente și pași, iese mereu aceeași prăjitură.
+009| Aici sunt trei: ce numere intră, câte se trag și un cod.
+010| Pașii sunt publici. Sunt scriși pe site, pentru cine vrea să-i citească.
+011| Cine are cele trei ingrediente ajunge la același câștigător.
+012| Dar e aici o capcană, pe care merită s-o înțelegi bine.
+013| Dacă rețeta e publică, cine alege codul poate alege rezultatul.
+014| Ar ajunge să încerce coduri până iese numărul vărului.
+015| Și nimeni n-ar observa, pentru că socoteala ar fi corectă.
+016| Deci codul trebuie să îndeplinească două condiții.
+017| Nimeni nu-l poate alege, nici măcar organizatorul tombolei.
+018| Și nimeni nu-l poate ști înainte să se încheie vânzarea.
+019| Există un serviciu public care face exact asta, și se numește drand.
+020| Mai multe organizații publică împreună o valoare aleatorie, la intervale fixe.
+021| Fiecare valoare are un număr de rundă și rămâne publică pentru oricine.
+022| Niciun club, școală sau site nu alege ce iese.
+023| Un amănunt: când apeși, browserul tău se conectează la acel serviciu.
+024| Site-ul te anunță aici, înainte s-o facă.
+025| Exemplul e inventat: un club de ciclism cu 800 de bilete de vândut.
+026| Premiile sunt o bicicletă, o cască și un termos.
+027| Înainte de primul bilet, clubul scrie patru lucruri și le arată tuturor.
+028| Cine citește foaia trebuie să poată reface tragerea fără să te sune.
+029| Când e tragerea: duminică, la cinci după-amiaza, la sediu.
+030| De unde vine codul: de la drand, cerut o singură dată, la ora aceea.
+031| Ce numere intră: doar biletele vândute.
+032| Și ce se întâmplă cu un premiu pe care nu-l ridică nimeni.
+033| „O singură dată” e cel mai important din lista asta.
+034| Butonul aduce mereu cel mai nou cod. Dacă apeși iar, aduce altul.
+035| Cine apasă până îi place rezultatul, alege. Și o luăm de la capăt.
+036| Arată metoda și celui care dă autorizația, înainte să vinzi.
+037| Întreabă la primărie. Pot exista reguli pentru tragere.
+038| E duminică. Înainte să atingi calculatorul, vânzarea se oprește.
+039| Se numără taloanele și se vede ce numere rămân pe dinafară.
+040| Clubul a vândut de la 1 la 611, fără 13, care s-a rupt.
+041| Pe pagină scriem primul și ultimul număr al tombolei: 1 și 800.
+042| La {t:web_saltar} intră cele excluse: 13, virgulă, 612 liniuță 800.
+043| Un interval se scrie cu liniuță. Nu trebuie pus număr cu număr.
+044| Dacă ai vândut pe sărite, ia-ți tot timpul cu lista asta.
+045| Roagă doi oameni s-o verifice pe taloane: unul citește, altul bifează.
+046| Citește lista cu voce tare și întreabă dacă e ceva de corectat.
+047| Acum ori niciodată: dacă schimbi lista după, se schimbă rezultatul.
+048| Mai e o cale, bună când sunt multe goluri:
+049| {t:web_sorteio_lista}.
+050| Deschizi lista biletelor, alegi coloana numerelor și rândurile care intră.
+051| De exemplu, doar cele cu coloana de plată completată.
+052| Lista se citește pe aparatul tău: numele și contactele nu se trimit.
+053| Pagina spune câte numere intră și arată un fel de sigiliu al listei.
+054| Anunță și sigiliul: dacă umblă cineva la listă, se schimbă.
+055| Începem cu cazul cel mai simplu: un singur premiu.
+056| La {t:web_sorteio_quantos} lăsăm 1. E ora cinci.
+057| Apăsăm o dată pe {t:web_sorteio_drand}.
+058| Câmpul are acum cuvântul drand, runda și o valoare lungă.
+059| Dacă e în direct, arată codul tuturor și fă-i o poză.
+060| Abia apoi apăsăm {t:web_sorteio_sortear}.
+061| Iată câștigătorul. Numărul nu mai depinde de nimeni din sală.
+062| Cu aceleași date iese din nou la fel. Să verificăm.
+063| Și dacă sunt mai multe premii? Sunt două căi.
+064| Cea mai rapidă: trei numere deodată, cu un singur cod.
+065| Ies în ordine: primul pentru premiul întâi, și tot așa.
+066| Cealaltă face mai mult spectacol: un cod pentru fiecare premiu.
+067| Activăm opțiunea {t:web_sorteio_premios}.
+068| Și folosim {t:web_sorteio_premio_mais} până avem trei.
+069| Cerem primul cod, așteptăm un minut și îl cerem pe al doilea.
+070| E timp ca drand să publice o valoare nouă, și sala să aplaude.
+071| Nu uita să anunți din timp și orele astea.
+072| Cu cele trei coduri puse, tragem.
+073| Un număr care a câștigat nu mai iese pentru alt premiu.
+074| Dacă ai proiector, scrie titlul tombolei și apasă butonul ăsta:
+075| {t:web_palco_abrir}.
+076| Ecranul numără invers și arată numărul câștigător, premiu cu premiu.
+077| Butonul {t:web_sorteio_ler_voz} ajută într-o sală gălăgioasă.
+078| Iar {t:web_palco_seguinte} trece la premiul următor.
+079| Avem câștigători. Rămâne să-i convingem pe cei absenți.
+080| Urmează ce niciun bol de bilețele nu poate face.
+081| Apăsăm {t:web_copiar_ligacao} și îl trimitem pe alt telefon.
+082| Linkul duce numerele, lista celor sărite și codurile.
+083| Telefonul ăsta a refăcut singur socoteala și a ajuns la aceiași câștigători.
+084| Schimbă o singură literă din cod: rezultatul se schimbă complet.
+085| Cine nu se încrede în link scrie totul de mână și apasă butonul.
+086| Iar cine nu se încrede în site urmează metoda din ghid în alt program.
+087| Ghidul are explicația gata de tipărit, pentru cine o cere.
+088| Mai rămâne de dat bicicleta. Pentru asta e {t:web_cartao_titulo}.
+089| Scriem premiul, alegem numărul și un model.
+090| Alege același model ca la bilete, să se potrivească totul.
+091| Iese o pagină de proiectat, sau de tipărit pentru poză.
+092| Înainte de aplauze, cere biletul și compară-l cu taloanul.
+093| Apoi, {t:web_sorteio_partilhar} trimite numerele și linkul în grup.
+094| Sunt întrebări care apar mereu. E bine să ai răspunsul pregătit.
+095| Prima: și dacă pică internetul la ora cinci?
+096| Dacă drand nu răspunde, pagina te anunță și poți încerca iar.
+097| Stabilește dinainte ce faci: de exemplu, aștepți o jumătate de oră.
+098| Ce nu poți face e să inventezi un cod pe fugă, în fața tuturor.
+099| A doua: și dacă tombola are serii, A și B, cu aceleași numere?
+100| Pagina trage numere, nu litere. 42 poate fi al două persoane.
+101| Cel mai simplu: un premiu pe serie, și tragi câte una.
+102| Dacă n-ai tipărit încă, folosește o numerotare continuă, fără serii.
+103| A treia: și dacă cel care a câștigat nu e în sală?
+104| Pentru asta e lista vânzărilor, cu nume și contact.
+105| Dacă nu apare nimeni, respectă regula scrisă pe afiș.
+106| Nu trage din nou doar fiindcă ar fi comod să închei seara.
+107| La final, e bine să știi ce nu este pagina asta.
+108| Nu ține loc de autorizație și nu dă tragerii valoare legală.
+109| În unele locuri se poate cere altă metodă sau un juriu prezent.
+110| Nici nu știe ce bilete ai vândut. Lista e a ta și trebuie să fie corectă.
+111| Ce face e să ia alegerea din mâinile organizatorului.
+112| Pe scurt: anunță ora, închide lista, cere codul o singură dată.
+113| Și trimite linkul, ca oricine să poată reface socoteala.
+114| Înainte de ziua cea mare, repetă. Scrie orice cuvânt drept cod și trage.
+115| Fă-o cu cei care ajută, pe calculator și în sala tragerii.
+116| Vezi dacă ajunge internetul și dacă ultimul rând poate citi numerele.
+117| Apoi șterge tot, să nu se confunde repetiția cu tragerea.
+118| Ghidul complet e în descriere. Fă azi o tragere de probă.
+119| Așa, în ziua adevărată, te mai gândești doar la aplauze.

@@ -1,0 +1,32 @@
+Imprimir e cortar rifas numeradas sem trocar a ordem
+Do PDF aos blocos agrafados: quantos bilhetes por folha, margem, marcas de corte, folha de teste, corte pela ordem certa e a ficha para a gráfica.
+
+Abrir o Gerador de Rifas: https://gerador-rifas.onrender.com/criar
+Guia para gráficas (pode enviá-lo a quem vai imprimir): https://gerador-rifas.onrender.com/rifas-para-graficas
+
+Capítulos
+0:00 O corte que baralha os números
+0:44 Quantos bilhetes por folha
+1:52 Margem e marcas de corte
+2:52 Folha a folha ou por pilha
+3:40 A folha de teste
+4:57 Papel e impressão
+5:39 Cortar sem perder a ordem
+7:07 Juntar os blocos
+7:46 Um bilhete estragado
+8:29 Se for para uma gráfica
+9:31 A lista para o dia da impressão
+
+Lista rápida
+- máximo por ficheiro: um múltiplo dos bilhetes por folha;
+- impressão em «Tamanho real» ou 100 %, nunca «Ajustar à página»;
+- uma folha de teste, medida com uma régua;
+- cortar uma folha de cada vez, ou as folhas de um bloco inteiro;
+- um bilhete reimpresso substitui o estragado, que se destrói.
+
+Antes de vender, confirme na câmara municipal (ou na autoridade do seu país) se a rifa precisa de licença.
+
+A banda, a rifa e os números deste vídeo são inventados.
+Legendas em 23 línguas. São traduções ainda por rever por falantes nativos: se vir um erro, diga-nos nos comentários.
+
+#rifas #imprimirrifas #blocosderifas

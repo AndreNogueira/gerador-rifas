@@ -1,0 +1,107 @@
+001| Sei classi, una gita al planetario e 900 euro che la scuola non ha.
+002| I genitori hanno cinque settimane per raccoglierli con una lotteria.
+003| Il difficile non sono i biglietti. È avere sei classi che vendono insieme
+004| senza perdere numeri né soldi, e senza far tenere i conti ai bambini.
+005| Seguiamo questa lotteria settimana per settimana, fino all'estrazione.
+006| La scuola è inventata, ma può copiare tutto: conti, scadenze ed elenchi.
+007| La prima settimana non si stampa nulla. Si decide.
+008| Prima decisione: chi autorizza. Parli subito con la direzione della scuola.
+009| Seconda: l'autorizzazione. Chieda in comune se serve.
+010| Le regole cambiano per paese e tipo di lotteria, e la risposta può tardare.
+011| Se la risposta tarda, la vendita aspetta. Mai il contrario.
+012| Terza: chi vende. Qui solo adulti: genitori, nonni e chi vuole.
+013| Quarta: chi tiene i soldi. Due persone, mai una sola.
+014| Non è sfiducia. Serve a proteggere chi accetta il compito.
+015| Quinta, il prezzo. Proviamo 1 euro nella {t:web_calculadora}.
+016| Un negozio ha regalato la bici. Gli altri due premi costano 80 euro.
+017| Carta e inchiostro sono altri 40. E 1200 biglietti, 200 per classe.
+018| Aiutano tante famiglie, quindi contiamo di vendere l'85 per cento.
+019| Fanno esattamente 900 euro. Bastano per il pullman e i biglietti.
+020| Se i conti non tornassero, si cambia ora, non a vendita in corso.
+021| E se va male? Con 120 biglietti venduti, i costi sono già pagati.
+022| Ora una scelta che sembra piccola e che decide l'estrazione.
+023| Il generatore sa fare serie: una lettera per classe, con i suoi numeri.
+024| Utile per separare le vendite. Ma ogni classe avrebbe il suo biglietto 1.
+025| E la pagina dell'estrazione estrae solo numeri, non lettere.
+026| Se uscisse l'1, chi vincerebbe? Sei famiglie con lo stesso numero.
+027| Perciò una sola numerazione, da 1 a 1200, divisa in intervalli.
+028| La classe 1 ha da 1 a 200, la classe 2 da 201 a 400, e così via.
+029| Ogni numero esiste una volta sola. E il numero dice la classe.
+030| Un biglietto perso in cortile? Sa già a chi restituirlo.
+031| La seconda settimana facciamo i biglietti, con un disegno del {n:app_nome}.
+032| Ce n'è uno chiamato Escola, scuola in portoghese, con la matrice pronta.
+033| Scegliamo 10 per foglio: 120 fogli invece di 240.
+034| Il titolo è Lotteria del Planetario, così si sa a cosa servono i soldi.
+035| Scriviamo la scuola, i tre premi, la data dell'estrazione e il prezzo.
+036| Sul biglietto mai il nome di un bambino, né di chi lo vende.
+037| Questi fogli girano ovunque. Basta il nome della scuola.
+038| Usiamo il disegno e chiediamo i numeri da 1 a 1200.
+039| E ora il trucco che salva un pomeriggio: il massimo per file.
+040| Scriviamo 200, i biglietti di una classe.
+041| Il riepilogo dice 1200 numeri, 6 PDF e 120 fogli di carta.
+042| Sei classi, sei file. Ognuno ha 20 fogli.
+043| Diamo il nome, guardiamo il foglio e clicchiamo su {t:gerar}.
+044| Eccoli tutti e sei, e ogni nome dice i suoi numeri.
+045| Può mandarne uno a ogni classe, o stampare tutto in un posto solo.
+046| Chi stampa deve usare «Dimensioni effettive», o 100 per cento.
+047| Manca l'elenco di ogni classe. Lo facciamo con gli stessi campi.
+048| Da 1 a 200, lo chiamiamo Classe 1 e chiediamo questo foglio:
+049| {t:web_folha_controlo}.
+050| Esce un elenco con i soli numeri della classe, con nome e contatto.
+051| Passiamo a 201 a 400, classe 2, e così fino alla classe 6.
+052| I biglietti sono fatti: cambia solo l'elenco, nient'altro.
+053| Ogni classe riceve una busta: biglietti, elenco e foglio di regole.
+054| Sono quattro regole, e stanno in mezza pagina.
+055| Segnare l'acquirente nell'elenco al momento della vendita.
+056| Consegnare i soldi ogni venerdì, in busta chiusa, con l'importo scritto.
+057| Restituire i biglietti invenduti entro la vigilia dell'estrazione.
+058| E nel dubbio, chiedere. Il contatto di chi organizza è in fondo.
+059| Gli elenchi hanno contatti di persone. Li tenga sotto chiave.
+060| Dopo l'estrazione e la consegna dei premi, li distrugga.
+061| Nelle due settimane seguenti si vende. Un cartello all'ingresso aiuta.
+062| Il sito fa anche le locandine, con gli stessi premi e la stessa data.
+063| Concordi dove vendere: al cancello, alla festa, alle riunioni.
+064| Il venerdì l'associazione somma le buste e aggiorna un tabellone.
+065| Il tabellone mostra quanto manca, non quale classe ha venduto di più.
+066| L'idea è andare tutti al planetario, non fare una gara.
+067| Dopo una settimana, la classe 3 è ferma e la 1 ha finito.
+068| Si passano biglietti da una busta all'altra? No.
+069| Se i numeri cambiano classe, nessuno ne risponde.
+070| Meglio che la classe 1 aiuti a vendere quelli della 3, stesso elenco.
+071| Alla fine della seconda settimana restano solo gli ultimi.
+072| La vigilia tornano le buste. È ora di chiudere.
+073| Le classi 1 e 4 hanno venduto tutto. Le altre hanno reso biglietti.
+074| Annotiamo i numeri rimasti, a intervalli, e contiamo: sono 150.
+075| Quindi venduti 1050. Vediamo se i soldi dicono lo stesso.
+076| In {t:web_reconciliar_titulo} mettiamo prezzo, venduti e cassa.
+077| Torna: 1050 euro. Tolti i 120 di costi, restano 930.
+078| La gita è pagata, con 30 euro di margine.
+079| L'elenco degli invenduti resta in vista, prima dell'estrazione.
+080| Così nessuno può dire che un numero è stato tolto dopo.
+081| È il giorno. In cortile: un portatile, una cassa e tanta gente.
+082| Apriamo la pagina {t:web_sorteio} e scriviamo da 1 a 1200.
+083| In {t:web_saltar} mettiamo i 150 che nessuno ha comprato.
+084| Partiamo dal terzo premio e finiamo col primo, la bici.
+085| Vogliamo tre momenti, uno per premio. Perciò attiviamo questa opzione:
+086| {t:web_sorteio_premios}.
+087| La scuola ha annunciato tre orari: le 16:00, le 16:10 e le 16:20.
+088| Alle quattro in punto prendiamo il codice da drand, una fonte pubblica.
+089| Nessuno a scuola sceglie quel codice, e nessuno lo sapeva prima.
+090| Estraiamo, e il sito legge il numero ad alta voce, per tutto il cortile.
+091| Alle 16:10 aggiungiamo un premio, con un codice nuovo.
+092| Il primo numero resta com'era, ed esce il secondo.
+093| Un biglietto che ha già vinto non esce di nuovo.
+094| Alle 16:20, lo stesso per la bici. Tutto il cortile tace.
+095| Dal numero sappiamo la classe, e il suo elenco dice chi chiamare.
+096| In pubblico dica solo il numero. Sul nome decide chi ha vinto.
+097| E dica fino a quando si può ritirare il premio, come da regole.
+098| Poi copi il link dell'estrazione e lo mandi alle famiglie.
+099| Chi non è venuto la ripete a casa e vede gli stessi numeri.
+100| Aggiunga una riga col totale raccolto. Le famiglie vogliono saperlo.
+101| Se fa la lotteria della sua scuola, fotografi questo calendario.
+102| Settimana 1: permesso, autorizzazione, prezzo e chi tiene i soldi.
+103| Settimana 2: biglietti a numerazione unica e una busta per classe.
+104| Settimane 3 e 4: vendere e contare i soldi ogni venerdì.
+105| Settimana 5: restituire, controllare, pubblicare gli avanzi, estrarre.
+106| La guida per le scuole, con più consigli, è nella descrizione.
+107| Buona lotteria, e buona gita al planetario.

@@ -325,6 +325,38 @@ def test_a_ordem_dos_numeros_vai_num_guardado_e_um_antigo_e_folha_a_folha(mundo,
     assert app.v_por_pilha.get() is bool(guardada)
 
 
+# ------------------------------------------------------------------ de quanto em quanto e sufixo (#503)
+def test_o_passo_e_o_sufixo_vao_no_pedido_no_resumo_e_nos_ficheiros_antigos_nao_ficam(mundo, tmp_path, monkeypatch):
+    app, f, armazem = mundo.app, tmp_path / "x.rifas", mundo.A.core.guardados_armazem
+    monkeypatch.setattr(mundo.A.filedialog, "asksaveasfilename", lambda **k: str(f))
+    app._abrir_extra("opcoes", mundo.X.Opcoes)
+    assert (app._trabalho().passo, app._trabalho().sufixo) == (1, "")
+    antigo = armazem.de_pedido("velho", {k: v for k, v in app._campos_do_pedido().items() if k not in ("passo", "sufixo")}, "", "", 1)
+    app.v_fim.set("100"); app.v_passo.set("2"); app.v_sufixo.set("-A")                 # noqa: E702
+    assert (app._trabalho().passo, app._trabalho().sufixo) == (2, "-A") and "0099-A" in app.l_resumo.cget("text")
+    assert app._bilhetes_do_pedido()[1][-1] == ("", "0099-A")
+    assert app._guardar_pedido() == f
+    novo = armazem.de_pedido("novo", app._campos_do_pedido(), "", "", 1)
+    app._limpar_tudo()
+    assert (app.v_passo.get(), app.v_sufixo.get()) == ("1", "")
+    assert app._abrir_pedido(str(f)) and (app.v_passo.get(), app.v_sufixo.get()) == ("2", "-A")
+    app._usar_guardado(antigo)
+    assert (app.v_passo.get(), app.v_sufixo.get()) == ("1", "")
+    app._usar_guardado(novo)
+    assert (app.v_passo.get(), app.v_sufixo.get()) == ("2", "-A")
+
+
+def test_o_sorteio_da_app_ja_vem_com_o_passo_da_rifa(mundo):
+    app = mundo.app
+    app.v_fim.set("9"); app.v_passo.set("4")                                           # noqa: E702
+    app._abrir_extra("sorteio", mundo.X.Sorteio)
+    j = app.w_extras["sorteio"]
+    j.v_semente.set("lotaria"); j.v_quantos.set("3")                                   # noqa: E702
+    assert j.v_passo.get() == "4" and sorted(j.sortear()) == [1, 5, 9]
+    j.v_passo.set("0")
+    assert j.numeros == [] and j.sortear() is None and "1000" in j.l_estado.cget("text")
+
+
 # ------------------------------------------------------------------ os meus guardados (#266)
 def _guardados(mundo):
     mundo.app._abrir_extra("guardados", mundo.X.Guardados)

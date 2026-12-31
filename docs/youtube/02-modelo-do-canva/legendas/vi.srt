@@ -1,0 +1,504 @@
+1
+00:00:00,000 --> 00:00:05,417
+Bạn đã thiết kế vé trong Canva,
+rất đẹp. Giờ chỉ thiếu số.
+
+2
+00:00:05,497 --> 00:00:11,524
+Bạn có thể nhân bản trang,
+đổi 0001 thành 0002, bốn trăm lần.
+
+3
+00:00:11,604 --> 00:00:16,333
+Hoặc chỉ thiết kế một vé và
+để phần còn lại cho trình tạo.
+
+4
+00:00:16,413 --> 00:00:21,448
+Video này làm theo cách thứ
+hai, từ Canva đến tờ in.
+
+5
+00:00:21,528 --> 00:00:26,716
+Ví dụ giả định: một đội
+hướng đạo muốn mua lều.
+
+6
+00:00:26,796 --> 00:00:31,296
+Họ sẽ bán 400 vé, với thiết
+kế đã làm sẵn trong Canva.
+
+7
+00:00:31,376 --> 00:00:36,869
+Bạn cần hai tệp: tờ vé,
+và một dòng gồm mười chữ số.
+
+8
+00:00:36,949 --> 00:00:42,594
+Không cần giỏi thiết kế, cũng
+không phải trả nhà in để đánh số.
+
+9
+00:00:42,674 --> 00:00:49,900
+Cuối video là các lỗi hay gặp
+và thông báo của từng lỗi.
+
+10
+00:00:50,400 --> 00:00:55,942
+Trong Canva, tạo trang cỡ bằng
+một vé, không phải cả tờ giấy.
+
+11
+00:00:56,022 --> 00:01:01,642
+Cỡ hợp lý là 19 × 5,5 cm.
+Xếp được năm vé trên tờ A4.
+
+12
+00:01:01,722 --> 00:01:07,501
+Vé có hai phần. Bên trái
+là cuống, người bán giữ.
+
+13
+00:01:07,581 --> 00:01:12,094
+Bên phải là phần chính,
+giao cho người mua.
+
+14
+00:01:12,174 --> 00:01:17,082
+Trên cuống, chừa hai dòng
+trống cho tên và liên hệ.
+
+15
+00:01:17,162 --> 00:01:22,941
+Đừng để gì sát mép: cắt lệch một
+chút cũng không được mất chữ.
+
+16
+00:01:23,021 --> 00:01:28,641
+Giờ là bước then chốt:
+gõ 0001 vào một hộp văn bản.
+
+17
+00:01:28,721 --> 00:01:34,501
+Đặt đúng chỗ muốn in số,
+với phông và cỡ chữ cuối cùng.
+
+18
+00:01:34,581 --> 00:01:40,122
+Rồi gõ 0001 lần nữa trên cuống.
+Xoay ngang cũng không sao.
+
+19
+00:01:40,202 --> 00:01:45,031
+Cả hai được thay cùng lúc,
+luôn bằng cùng một số.
+
+20
+00:01:45,111 --> 00:01:50,415
+Ngày bốc thăm, cặp số này
+cho biết vé trúng là của ai.
+
+21
+00:01:50,495 --> 00:01:56,037
+Một quy tắc không ngoại lệ:
+0001 phải là văn bản, không là ảnh.
+
+22
+00:01:56,117 --> 00:02:01,737
+Nếu số nằm trong một tấm ảnh,
+trình tạo không đọc được.
+
+23
+00:02:01,817 --> 00:02:07,200
+Mỗi số một hộp riêng,
+tách khỏi các chữ khác.
+
+24
+00:02:07,280 --> 00:02:12,901
+Chừa khoảng trống xung quanh.
+Bốn chữ số đủ đến 9999.
+
+25
+00:02:12,981 --> 00:02:18,523
+Các số khác trong thiết kế,
+như ngày hay giá, giữ nguyên.
+
+26
+00:02:18,603 --> 00:02:24,223
+Tiện thể, kiểm tra vé có ghi
+ai tổ chức và ngày bốc thăm.
+
+27
+00:02:24,303 --> 00:02:31,900
+Và hỏi chính quyền địa phương xem
+có cần giấy phép, trước khi bán.
+
+28
+00:02:32,400 --> 00:02:36,765
+Trình tạo viết số bằng phông
+chữ trong thiết kế của bạn.
+
+29
+00:02:36,845 --> 00:02:41,925
+Muốn vậy, nó cần biết mười chữ
+số trông thế nào ở phông đó.
+
+30
+00:02:42,005 --> 00:02:46,450
+Vé chỉ có số 0 và 1.
+Còn thiếu tám chữ số kia.
+
+31
+00:02:46,530 --> 00:02:52,324
+Vậy hãy làm trang thứ hai,
+riêng, chỉ gõ: 0123456789.
+
+32
+00:02:52,404 --> 00:02:56,293
+Dùng đúng phông của số trên vé.
+
+33
+00:02:56,373 --> 00:03:00,818
+Nếu trên vé in đậm thì
+ở đây cũng phải đậm.
+
+34
+00:03:00,898 --> 00:03:06,454
+Màu và cỡ không quan trọng.
+Quan trọng là hình dạng chữ số.
+
+35
+00:03:06,534 --> 00:03:12,011
+Nếu không xuất được PDF, ảnh PNG
+hoặc JPG có đủ mười số cũng được.
+
+36
+00:03:12,091 --> 00:03:17,091
+Khi đó, xếp chúng một dòng,
+đúng thứ tự, không chạm nhau.
+
+37
+00:03:17,171 --> 00:03:23,045
+Làm ảnh lớn, vì ảnh nhỏ
+in ra sẽ bị mờ viền.
+
+38
+00:03:23,125 --> 00:03:27,490
+Nhưng PDF vẫn tốt nhất:
+nét ở mọi kích thước.
+
+39
+00:03:27,570 --> 00:03:35,500
+Lỡ quên, bước 2 của trình tạo có
+phần trợ giúp về các quy tắc này.
+
+40
+00:03:36,000 --> 00:03:41,270
+Giờ lấy hai tệp ra khỏi Canva,
+cách làm giống nhau.
+
+41
+00:03:41,350 --> 00:03:46,921
+Bấm Chia sẻ, rồi Tải xuống,
+và chọn PDF bản in.
+
+42
+00:03:47,001 --> 00:03:52,346
+Đừng bật dấu cắt của Canva.
+Trình tạo sẽ thêm nếu bạn muốn.
+
+43
+00:03:52,426 --> 00:03:57,320
+Đặt tên tệp dễ nhận ra, như vé và chữ số.
+
+44
+00:03:57,400 --> 00:04:02,217
+Nếu tải lên nhầm chỗ sẽ
+báo lỗi, ta sẽ xem sau.
+
+45
+00:04:02,297 --> 00:04:08,245
+Giờ vé và chữ số nằm cạnh nhau,
+sẵn sàng cho bước tiếp.
+
+46
+00:04:08,325 --> 00:04:15,100
+Dùng chương trình khác? Được,
+miễn xuất PDF có chữ thật.
+
+47
+00:04:15,600 --> 00:04:22,940
+Mở Trình tạo vé số và
+ở bước 1, chọn tệp vé.
+
+48
+00:04:23,440 --> 00:04:29,355
+Dấu tích hiện ra, kèm kết quả:
+một vé, số 0001.
+
+49
+00:04:29,435 --> 00:04:34,751
+Ở bước 2, chọn tệp chữ số.
+
+50
+00:04:35,251 --> 00:04:39,843
+Lại một dấu tích, kèm tên
+phông được lấy từ PDF của bạn.
+
+51
+00:04:39,923 --> 00:04:45,605
+Bên phải hiện ra tờ in:
+năm vé, năm số khác nhau.
+
+52
+00:04:45,685 --> 00:04:50,043
+Bạn chỉ thiết kế một vé.
+Trình tạo lấp đầy tờ bằng bản sao.
+
+53
+00:04:50,123 --> 00:04:54,637
+Và mỗi vé đều được đổi số
+cả ở cuống lẫn phần chính.
+
+54
+00:04:54,717 --> 00:04:59,698
+Ở đây đổi được giấy, lề và số vé mỗi tờ.
+
+55
+00:04:59,778 --> 00:05:05,227
+Quá 24 vé, trang sẽ cảnh báo:
+vé nhỏ và khó cắt.
+
+56
+00:05:05,307 --> 00:05:10,700
+Ta bật “Dấu cắt”, để biết chỗ cắt.
+
+57
+00:05:11,200 --> 00:05:14,325
+Ở bước 3 ta yêu cầu số từ 1 đến 400.
+
+58
+00:05:14,405 --> 00:05:19,641
+Để “Nhiều PDF”, mỗi tệp tối đa 300 số.
+
+59
+00:05:19,721 --> 00:05:24,331
+Sẽ ra hai tệp: một đến 300,
+một gồm một trăm số còn lại.
+
+60
+00:05:24,411 --> 00:05:28,005
+Muốn gộp một tệp, chọn “Một PDF”.
+
+61
+00:05:28,085 --> 00:05:33,555
+Hai tệp có lợi: máy in kẹt
+giấy thì chỉ in lại một tệp.
+
+62
+00:05:33,635 --> 00:05:37,776
+Tóm tắt xác nhận: 400 số, trên 80 tờ giấy.
+
+63
+00:05:37,856 --> 00:05:43,170
+Nhập giá 1 euro, bạn thấy
+thêm tiền thu nếu bán hết.
+
+64
+00:05:43,250 --> 00:05:48,720
+Chưa trừ giải thưởng và
+giấy, nên đừng vội mừng.
+
+65
+00:05:48,800 --> 00:05:52,785
+Giờ dừng một chút và
+phóng to bản xem trước.
+
+66
+00:05:52,865 --> 00:05:57,710
+So chữ số với thiết kế của bạn.
+Cùng phông không?
+
+67
+00:05:57,790 --> 00:06:02,088
+Số đúng chỗ, không che gì chứ?
+Trên cuống cũng vậy?
+
+68
+00:06:02,168 --> 00:06:07,951
+Nếu có gì lệch, quay lại
+Canva sửa rồi tải lên lại.
+
+69
+00:06:08,031 --> 00:06:15,159
+Nếu đã ổn, đặt tên tệp và bấm “Tạo PDF”.
+
+70
+00:06:17,659 --> 00:06:25,100
+Hai tệp nằm chung một ZIP.
+Tên mỗi tệp cho biết các số.
+
+71
+00:06:25,600 --> 00:06:30,856
+Ta cố tình gây lỗi,
+để bạn biết làm gì khi gặp.
+
+72
+00:06:30,936 --> 00:06:34,689
+Lỗi thứ nhất: không tìm thấy các số mẫu.
+
+73
+00:06:34,769 --> 00:06:39,574
+Ở đây tôi để nhầm:
+tệp chữ số vào chỗ của vé.
+
+74
+00:06:39,654 --> 00:06:45,662
+Nếu không nhầm thì 0001 là ảnh.
+Vào Canva gõ lại thành chữ.
+
+75
+00:06:45,742 --> 00:06:52,353
+Kiểm tra bạn đã gõ 0001
+có số 0, không chỉ số 1.
+
+76
+00:06:52,853 --> 00:06:57,282
+Lỗi thứ hai: không mở được
+tệp này dưới dạng PDF.
+
+77
+00:06:57,362 --> 00:07:02,468
+Lỗi này xảy ra khi tải
+vé từ Canva về dạng ảnh.
+
+78
+00:07:02,548 --> 00:07:08,032
+Tải lại và chọn PDF bản in.
+
+79
+00:07:08,532 --> 00:07:13,938
+Cái thứ ba là cảnh báo, không
+phải lỗi: phông chữ số khác.
+
+80
+00:07:14,018 --> 00:07:19,425
+Vẫn làm tiếp được, nhưng
+số sẽ không khớp thiết kế.
+
+81
+00:07:19,505 --> 00:07:23,633
+Quay lại tệp thứ hai và
+chỉnh phông hoặc độ đậm.
+
+82
+00:07:23,713 --> 00:07:30,700
+Lỗi nào cũng vậy:
+sửa trong Canva rồi tải lên lại.
+
+83
+00:07:31,200 --> 00:07:36,995
+Đã dàn cả tờ nhiều vé
+trong Canva? Vẫn dùng được.
+
+84
+00:07:37,075 --> 00:07:42,635
+Ghi mỗi vé một số khác nhau:
+0001, 0002, 0003, cứ thế.
+
+85
+00:07:42,715 --> 00:07:47,648
+Mỗi số xuất hiện hai lần:
+ở cuống và trên vé.
+
+86
+00:07:47,728 --> 00:07:52,740
+Trình tạo đếm số vé trên
+trang và giữ cách dàn của bạn.
+
+87
+00:07:52,820 --> 00:07:58,537
+Nhưng mất vài tùy chọn,
+như thêm logo hay dấu cắt.
+
+88
+00:07:58,617 --> 00:08:03,707
+Nếu mới bắt đầu, chỉ thiết
+kế một vé. Đỡ tốn công hơn.
+
+89
+00:08:03,787 --> 00:08:10,300
+Sau này đổi giấy, tờ in tự sắp xếp lại.
+
+90
+00:08:10,800 --> 00:08:15,076
+Khi in, chọn “Kích thước thực”, hoặc 100%.
+
+91
+00:08:15,156 --> 00:08:20,988
+In thử một tờ rồi đo vé: phải gần 19 cm.
+
+92
+00:08:21,068 --> 00:08:23,555
+Rồi in 79 tờ còn lại.
+
+93
+00:08:23,635 --> 00:08:28,378
+Cắt từng tờ một, để số liền nhau.
+
+94
+00:08:28,458 --> 00:08:33,901
+Bó thành tập 20 hoặc 50 vé,
+ghi khoảng số lên trên.
+
+95
+00:08:33,981 --> 00:08:39,658
+Trước khi rời đi,
+bấm “Lưu cho lần sau” và đặt tên.
+
+96
+00:08:39,738 --> 00:08:44,947
+Vé, chữ số và tùy chọn được
+lưu trong trình duyệt của bạn.
+
+97
+00:08:45,027 --> 00:08:52,206
+Năm sau đổi ngày trong Canva,
+tải vé mới lên là xong.
+
+98
+00:08:52,706 --> 00:08:54,882
+Tóm tắt, ngắn thôi.
+
+99
+00:08:54,962 --> 00:09:00,561
+Một vé, số 0001 gõ dạng chữ,
+ở cuống và phần chính.
+
+100
+00:09:00,641 --> 00:09:04,450
+Trang thứ hai, ghi 0123456789 cùng phông.
+
+101
+00:09:04,530 --> 00:09:08,340
+Màu và cỡ của trang thứ
+hai không quan trọng.
+
+102
+00:09:08,420 --> 00:09:13,396
+Cả hai là PDF bản in.
+Số bao nhiêu tùy bạn.
+
+103
+00:09:13,476 --> 00:09:18,997
+Liên kết trình tạo và hướng
+dẫn đánh số có trong mô tả.
+
+104
+00:09:19,077 --> 00:09:24,364
+Không dùng Canva? Video sau
+chỉ cách làm vé không cần nó.
+
+105
+00:09:24,444 --> 00:09:27,500
+Hẹn gặp lại, chúc bán đắt vé.

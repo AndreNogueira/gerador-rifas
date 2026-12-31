@@ -1,0 +1,524 @@
+1
+00:00:00,000 --> 00:00:05,663
+Diese zwei Lose entstanden ohne
+Canva und ohne jedes Grafikprogramm.
+
+2
+00:00:05,743 --> 00:00:09,970
+Das linke dauerte zwei
+Minuten, das rechte zehn.
+
+3
+00:00:10,050 --> 00:00:14,579
+Das erste ist ein fertiges Design,
+in dem man nur den Text schreibt.
+
+4
+00:00:14,659 --> 00:00:19,944
+Das zweite wurde Stück für Stück gebaut,
+in einem Editor auf der Website.
+
+5
+00:00:20,024 --> 00:00:24,629
+Wir machen beide ganz fertig, damit
+Sie wissen, welches zu Ihnen passt.
+
+6
+00:00:24,709 --> 00:00:30,522
+Das Beispiel ist erfunden:
+Ein Tierheim muss sein Dach reparieren.
+
+7
+00:00:30,602 --> 00:00:35,963
+Es plant eine große Tombola von Tür zu
+Tür und eine kleine bei einem Essen.
+
+8
+00:00:36,043 --> 00:00:41,328
+Die große eilt. Die kleine braucht
+ein Los mit eigenem Design.
+
+9
+00:00:41,408 --> 00:00:46,844
+Wollen Sie nur wissen, welche Wahl:
+Die kurze Antwort kommt am Ende.
+
+10
+00:00:46,924 --> 00:00:52,662
+Vor dem Verkauf fragte das Tierheim
+bei der Gemeinde nach der Genehmigung.
+
+11
+00:00:52,742 --> 00:00:58,700
+Die Regeln sind von Ort zu Ort
+verschieden, machen Sie es genauso.
+
+12
+00:00:59,200 --> 00:01:04,571
+Zuerst die große Tombola. Im Generator
+öffnen wir diese Option in Schritt 1:
+
+13
+00:01:04,651 --> 00:01:08,998
+„Keine Vorlage? Wählen
+Sie ein fertiges Design“.
+
+14
+00:01:09,078 --> 00:01:14,449
+25 Designs: Weihnachten, Ostern,
+Sommerfeste, Schule und Fußball.
+
+15
+00:01:14,529 --> 00:01:19,044
+Es gibt auch welche für
+alles, mit wenig Schmuck.
+
+16
+00:01:19,124 --> 00:01:24,495
+Wählen Sie nach Anlass, egal welche
+Farben: Die ändern wir gleich.
+
+17
+00:01:24,575 --> 00:01:28,701
+Für das Tierheim nehmen wir
+dieses, es heißt Solidária.
+
+18
+00:01:28,781 --> 00:01:34,230
+Denken Sie an den Drucker: Heller Grund
+braucht weniger Tinte als dunkler.
+
+19
+00:01:34,310 --> 00:01:38,591
+Bei „Lose pro A4-Blatt“ gibt
+es drei Größen: 5, 8 oder 10.
+
+20
+00:01:38,671 --> 00:01:43,575
+Bei 5 ist das Los lang und die
+Zeilen für den Namen sind breit.
+
+21
+00:01:43,655 --> 00:01:47,469
+Bei 10 ist es kleiner, braucht
+aber nur halb so viel Papier.
+
+22
+00:01:47,549 --> 00:01:50,895
+Das mit 8 liegt dazwischen
+und ist etwas höher.
+
+23
+00:01:50,975 --> 00:01:56,502
+250 Lose für die Haustür.
+Wir nehmen 10, da reichen 25 Blätter.
+
+24
+00:01:56,582 --> 00:02:02,655
+Jetzt die Texte. Der Titel ist
+Pfotentombola, darunter das Tierheim.
+
+25
+00:02:02,735 --> 00:02:08,106
+Das Muster ändert sich beim Tippen.
+Was Sie sehen, kommt auch raus.
+
+26
+00:02:08,186 --> 00:02:14,102
+Möglich sind 3 bis 10 Preise.
+Je mehr, desto kleiner die Schrift.
+
+27
+00:02:14,182 --> 00:02:19,787
+Wir nehmen drei: ein Wochenende auf
+dem Land, ein Essen und einen Obstkorb.
+
+28
+00:02:19,867 --> 00:02:24,927
+Wir wählen das Ziehungsdatum
+und tippen den Lospreis ein.
+
+29
+00:02:25,007 --> 00:02:30,846
+Lassen Sie alles leer, fragt die
+Seite, ob Sie Beispieltexte wollen.
+
+30
+00:02:30,926 --> 00:02:36,453
+Lesen Sie die Frage. Niemand
+will erfundene Preise verkaufen.
+
+31
+00:02:36,533 --> 00:02:42,605
+Sehen Sie: Die Nummer steht schon zweimal
+da, am Abschnitt und im Hauptteil.
+
+32
+00:02:42,685 --> 00:02:46,732
+Die Zeilen für Name und
+Telefon sind auch schon da.
+
+33
+00:02:46,812 --> 00:02:51,093
+Der Abschnitt links bleibt beim Verkäufer.
+
+34
+00:02:51,173 --> 00:02:56,100
+Sieht gut aus. Wir klicken
+auf „Diese Vorlage verwenden“.
+
+35
+00:02:57,600 --> 00:03:02,400
+Das Design ist jetzt Ihre Vorlage,
+und Schritt 2 ist erledigt.
+
+36
+00:03:02,480 --> 00:03:05,520
+Nun geben wir ihm das
+Gesicht des Tierheims.
+
+37
+00:03:05,600 --> 00:03:10,800
+Bei „Farbe der Nummern“ wählen wir
+ein dunkles Blau, die Farbe des Logos.
+
+38
+00:03:10,880 --> 00:03:15,600
+Kein Gelb oder helles Orange,
+das liest sich abends schlecht.
+
+39
+00:03:15,680 --> 00:03:20,480
+Und drucken Sie schwarz-weiß,
+lassen Sie diese Farbe, wie sie ist.
+
+40
+00:03:20,560 --> 00:03:26,000
+Dann das „Logo“. PNG oder JPG, bis 2 MB.
+
+41
+00:03:26,080 --> 00:03:33,340
+Ideal ist ein PNG ohne Hintergrund,
+dann gibt es keinen weißen Kasten.
+
+42
+00:03:33,840 --> 00:03:39,440
+Die Position ist automatisch:
+Die Seite sucht einen freien Platz.
+
+43
+00:03:39,520 --> 00:03:44,880
+Sie können eine der vier Ecken wählen
+und das Bild vergrößern oder verkleinern.
+
+44
+00:03:44,960 --> 00:03:50,080
+Das Bild kommt auf jedes Los,
+nicht nur auf das erste im Blatt.
+
+45
+00:03:50,160 --> 00:03:56,000
+Verdeckt es eine Nummer, kommt eine
+Warnung. Verkleinern oder Ecke wechseln.
+
+46
+00:03:56,080 --> 00:04:03,020
+Nie durchgehen lassen: Ein Los
+mit verdeckter Nummer ist wertlos.
+
+47
+00:04:03,100 --> 00:04:07,864
+Jetzt die Nummern: 1 bis 250.
+Die Übersicht sagt 25 Blatt Papier.
+
+48
+00:04:07,944 --> 00:04:13,093
+Wir schalten auch „Schnittmarken“
+ein, die zeigen, wo man schneidet.
+
+49
+00:04:13,173 --> 00:04:18,245
+Wir öffnen die Vorschau und lesen
+ein Los von vorn bis hinten.
+
+50
+00:04:18,325 --> 00:04:23,089
+Ist der Name richtig geschrieben?
+Stimmt das Datum? Und der Preis?
+
+51
+00:04:23,169 --> 00:04:30,052
+Datei benennen, auf „PDFs erzeugen“
+klicken und herunterladen.
+
+52
+00:04:32,552 --> 00:04:36,931
+Fertig. Vom Anfang bis hier
+sind es nur ein paar Minuten.
+
+53
+00:04:37,011 --> 00:04:41,084
+Reicht Ihnen das, stoppen Sie
+das Video und gehen Sie drucken.
+
+54
+00:04:41,164 --> 00:04:48,120
+Eines geht bei diesen Designs
+aber nicht: die Teile verschieben.
+
+55
+00:04:48,200 --> 00:04:53,678
+Fürs Essen will das Tierheim ein
+Los mit dem Foto seines Haushundes.
+
+56
+00:04:53,758 --> 00:04:58,540
+Unter der Galerie ist ein
+Link zum „Vorlageneditor“.
+
+57
+00:04:58,620 --> 00:05:03,866
+Der Editor öffnet mit einem
+fertigen Los, das spart viel Arbeit.
+
+58
+00:05:03,946 --> 00:05:08,034
+Darauf: Titel, zwei Preise,
+Datum, Nummer und ein Abschnitt.
+
+59
+00:05:08,114 --> 00:05:12,511
+Alles, was Sie sehen, ist ein Teil,
+und jedes ändert man einzeln.
+
+60
+00:05:12,591 --> 00:05:17,528
+Nur Texte, Rechtecke, Linien,
+Bilder und die Nummer. Sonst nichts.
+
+61
+00:05:17,608 --> 00:05:22,777
+Wir klicken auf den Titel und ändern
+daneben Text, Größe und Farbe.
+
+62
+00:05:22,857 --> 00:05:27,486
+Wir schreiben Dach-Dinner und
+machen die Schrift etwas größer.
+
+63
+00:05:27,566 --> 00:05:31,962
+Genauso beim Namen des Tierheims,
+den Preisen und dem Datum.
+
+64
+00:05:32,042 --> 00:05:35,590
+Zum Verschieben ziehen
+Sie ein Teil einfach.
+
+65
+00:05:35,670 --> 00:05:42,802
+Am Handy wählen Sie das Teil aus
+dieser Liste, statt es zu treffen.
+
+66
+00:05:42,882 --> 00:05:48,514
+Es fehlt ein dritter Preis.
+Wir wählen den zweiten und klicken:
+
+67
+00:05:48,594 --> 00:05:53,300
+„Duplizieren“. Die Kopie erscheint
+daneben, nur noch Text ändern.
+
+68
+00:05:53,380 --> 00:05:57,082
+Jetzt das Hundefoto, mit dem Bild-Knopf.
+
+69
+00:05:57,162 --> 00:06:01,945
+Hier ist das Limit 1 MB,
+also ein kleines Foto.
+
+70
+00:06:02,025 --> 00:06:06,962
+Verdeckt es den Text, klicken
+Sie „Nach hinten“, bis es passt.
+
+71
+00:06:07,042 --> 00:06:13,060
+Die Teile liegen wie Blätter auf
+dem Tisch: Manche liegen oben.
+
+72
+00:06:13,140 --> 00:06:17,922
+Zum Schluss wählen wir das Rechteck
+vom Abschnitt und färben es anders.
+
+73
+00:06:18,002 --> 00:06:23,789
+Zwei, drei Farben reichen. Ein Los
+liest man in der Hand, oft in Eile.
+
+74
+00:06:23,869 --> 00:06:29,920
+Vertan? „Rückgängig“ geht
+Schritt für Schritt zurück.
+
+75
+00:06:30,000 --> 00:06:34,071
+Im Editor gibt es eine einzige
+Regel, die nicht brechen darf.
+
+76
+00:06:34,151 --> 00:06:39,144
+0001 muss einmal vorkommen, oder
+bei einem Los mit Abschnitt zweimal.
+
+77
+00:06:39,224 --> 00:06:43,525
+Das ersetzt der Generator
+durch die echten Nummern.
+
+78
+00:06:43,605 --> 00:06:47,445
+Sehen Sie, was bei einer
+dritten Nummer passiert.
+
+79
+00:06:47,525 --> 00:06:52,903
+Eine Meldung erscheint, und der
+Knopf zum Verwenden geht nicht mehr.
+
+80
+00:06:52,983 --> 00:06:56,592
+Die Nummer zu viel raus,
+und alles ist wieder normal.
+
+81
+00:06:56,672 --> 00:07:01,666
+Bei anderen Texten Vorsicht mit
+Ziffern, die mit null beginnen.
+
+82
+00:07:01,746 --> 00:07:06,585
+Eine Telefonnummer mit 000
+darin wirkt wie eine Losnummer.
+
+83
+00:07:06,665 --> 00:07:12,620
+Schreiben Sie sie ohne Leerzeichen,
+und das Problem ist weg.
+
+84
+00:07:12,700 --> 00:07:18,609
+Das Los ist fertig. Wir klicken
+auf „Diese Vorlage verwenden“.
+
+85
+00:07:20,109 --> 00:07:24,594
+Zurück im Generator,
+und ab hier kennen Sie den Weg.
+
+86
+00:07:24,674 --> 00:07:29,003
+Schritt 1 hat unser Design,
+Schritt 2 ist schon erledigt.
+
+87
+00:07:29,083 --> 00:07:33,335
+120 Lose, fünf pro Blatt.
+Das sind 24 Blätter.
+
+88
+00:07:33,415 --> 00:07:39,789
+Wir schalten „Schnittmarken“ ein,
+benennen die Datei und erzeugen.
+
+89
+00:07:42,289 --> 00:07:47,546
+Weil das Arbeit war, klicken wir
+auf „Für das nächste Mal speichern“.
+
+90
+00:07:47,626 --> 00:07:52,111
+Alles bleibt in Ihrem Browser,
+für das nächste Essen.
+
+91
+00:07:52,191 --> 00:07:57,990
+Ein Blatt mit 100 Prozent drucken,
+nicht angepasst, und ein Los ausschneiden.
+
+92
+00:07:58,070 --> 00:08:03,095
+Jetzt zeigt sich, ob das Foto
+dunkel oder unscharf ist.
+
+93
+00:08:03,175 --> 00:08:10,400
+Armlänge Abstand. Liest man es
+nicht, ist die Schrift zu klein.
+
+94
+00:08:10,900 --> 00:08:12,984
+Also, welches passt zu Ihnen?
+
+95
+00:08:13,064 --> 00:08:18,394
+Die Galerie, wenn es eilt oder
+Sie nur tippen und drucken wollen.
+
+96
+00:08:18,474 --> 00:08:23,496
+Text, Nummernfarbe und Logo ändern,
+und heute haben Sie Lose.
+
+97
+00:08:23,576 --> 00:08:28,674
+Das reicht für die meisten Tombolas,
+und das ist völlig in Ordnung.
+
+98
+00:08:28,754 --> 00:08:34,162
+Den Editor, wenn Sie Teile verschieben
+oder ein Foto einfügen wollen.
+
+99
+00:08:34,242 --> 00:08:38,567
+Beginnen Sie immer mit dem Beispiel,
+nicht mit einem leeren Blatt.
+
+100
+00:08:38,647 --> 00:08:43,436
+Rechnen Sie zehn Minuten, plus ein
+paar, um es jemandem zu zeigen.
+
+101
+00:08:43,516 --> 00:08:47,996
+Ein zweiter Blick findet sofort
+den Fehler, den wir übersehen.
+
+102
+00:08:48,076 --> 00:08:53,870
+Unsicher? Nehmen Sie die Galerie.
+In zwei Minuten wissen Sie, ob es reicht.
+
+103
+00:08:53,950 --> 00:08:58,894
+So oder so steht die Nummer auf
+Abschnitt und Los, immer gleich.
+
+104
+00:08:58,974 --> 00:09:04,382
+Unten finden Sie die Seite mit
+allen Designs, nach Anlass sortiert.
+
+105
+00:09:04,462 --> 00:09:10,024
+Sind die Lose fertig, sehen Sie,
+wie man sie druckt und schneidet.
+
+106
+00:09:10,104 --> 00:09:14,000
+Das ist das nächste Video. Bis gleich.

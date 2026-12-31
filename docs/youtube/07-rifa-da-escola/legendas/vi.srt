@@ -1,0 +1,506 @@
+1
+00:00:00,000 --> 00:00:05,455
+Sáu lớp, chuyến thăm nhà chiếu hình
+vũ trụ và 900 euro trường không có.
+
+2
+00:00:05,535 --> 00:00:10,678
+Hội phụ huynh có năm tuần để
+gom đủ bằng một đợt bốc thăm.
+
+3
+00:00:10,758 --> 00:00:16,291
+Cái khó không phải vé,
+mà là sáu lớp cùng bán một lúc
+
+4
+00:00:16,371 --> 00:00:22,372
+không mất số, không mất tiền,
+không để trẻ em giữ sổ sách.
+
+5
+00:00:22,452 --> 00:00:27,517
+Ta theo đợt này từng tuần,
+đến buổi bốc thăm ở sân trường.
+
+6
+00:00:27,597 --> 00:00:35,020
+Trường là giả định, nhưng phép tính,
+thời hạn, danh sách đều dùng được.
+
+7
+00:00:35,100 --> 00:00:38,665
+Tuần đầu không in gì cả. Chỉ quyết định.
+
+8
+00:00:38,745 --> 00:00:44,279
+Một: ai cho phép. Trao đổi
+với ban giám hiệu ngay từ đầu.
+
+9
+00:00:44,359 --> 00:00:48,799
+Hai: giấy phép. Hỏi chính quyền
+địa phương xem có cần không.
+
+10
+00:00:48,879 --> 00:00:54,340
+Quy định tùy nước và loại
+bốc thăm, trả lời có thể lâu.
+
+11
+00:00:54,420 --> 00:00:58,423
+Trả lời chậm thì việc bán phải đợi.
+Không bao giờ ngược lại.
+
+12
+00:00:58,503 --> 00:01:04,037
+Ba: ai bán. Chỉ người lớn:
+cha mẹ, ông bà, ai muốn giúp.
+
+13
+00:01:04,117 --> 00:01:08,849
+Bốn: ai giữ tiền. Hai người,
+không bao giờ một mình.
+
+14
+00:01:08,929 --> 00:01:13,223
+Không phải nghi ngờ,
+mà để bảo vệ người nhận việc.
+
+15
+00:01:13,303 --> 00:01:18,545
+Năm: giá. Mở “Máy tính
+vé số” và thử 1 euro.
+
+16
+00:01:18,625 --> 00:01:24,305
+Xe đạp do cửa hàng tặng.
+Hai giải kia tốn 80 euro.
+
+17
+00:01:24,385 --> 00:01:29,554
+Giấy mực thêm 40.
+Nhập 1200 vé, tức 200 mỗi lớp.
+
+18
+00:01:29,634 --> 00:01:36,092
+Nhiều gia đình giúp,
+nên dự tính bán 85 phần trăm.
+
+19
+00:01:36,592 --> 00:01:41,396
+Đúng 900 euro. Đủ tiền xe và vé vào cửa.
+
+20
+00:01:41,476 --> 00:01:45,989
+Nếu tính không đủ, sửa ngay
+đây, đừng giữa lúc đang bán.
+
+21
+00:01:46,069 --> 00:01:52,020
+Lỡ ế? Bán 120 vé là đã đủ chi phí.
+
+22
+00:01:52,100 --> 00:01:57,735
+Giờ một lựa chọn tưởng nhỏ
+mà quyết định ngày bốc thăm.
+
+23
+00:01:57,815 --> 00:02:04,122
+Trình tạo làm được sê-ri:
+mỗi lớp một chữ cái, số riêng.
+
+24
+00:02:04,202 --> 00:02:09,920
+Rất tiện để tách doanh số.
+Nhưng lớp nào cũng có vé số 1.
+
+25
+00:02:10,000 --> 00:02:14,542
+Mà trang bốc thăm chỉ
+bốc số, không bốc chữ.
+
+26
+00:02:14,622 --> 00:02:20,341
+Ra số 1 thì ai trúng?
+Sáu gia đình cùng cầm số đó.
+
+27
+00:02:20,421 --> 00:02:26,644
+Nên ta dùng một dãy số,
+1 đến 1200, chia theo khoảng.
+
+28
+00:02:26,724 --> 00:02:32,275
+Lớp 1 từ 1 đến 200,
+lớp 2 từ 201 đến 400, cứ thế.
+
+29
+00:02:32,355 --> 00:02:37,821
+Mỗi số chỉ có một. Nhìn số là biết lớp.
+
+30
+00:02:37,901 --> 00:02:45,120
+Nhặt được vé rơi ở sân,
+bạn biết trả cho ai.
+
+31
+00:02:45,200 --> 00:02:51,278
+Tuần hai làm vé, với một
+thiết kế của Trình tạo vé số.
+
+32
+00:02:51,358 --> 00:02:55,522
+Có mẫu tên Escola, nghĩa là
+trường học, đã sẵn cuống.
+
+33
+00:02:55,602 --> 00:03:00,098
+Chọn 10 vé mỗi tờ: 120 tờ thay vì 240.
+
+34
+00:03:00,178 --> 00:03:06,506
+Tiêu đề Bốc thăm Thiên văn,
+ai cũng biết tiền để làm gì.
+
+35
+00:03:06,586 --> 00:03:11,998
+Gõ tên trường, ba giải,
+ngày bốc thăm và giá.
+
+36
+00:03:12,078 --> 00:03:17,656
+Không bao giờ ghi tên trẻ trên vé,
+cũng không ghi tên người bán.
+
+37
+00:03:17,736 --> 00:03:22,400
+Những tờ này đi khắp nơi.
+Tên trường là đủ.
+
+38
+00:03:22,480 --> 00:03:27,727
+Dùng thiết kế đó và lấy số từ 1 đến 1200.
+
+39
+00:03:27,807 --> 00:03:32,719
+Giờ đến mẹo tiết kiệm cả buổi
+chiều: số tối đa mỗi tệp.
+
+40
+00:03:32,799 --> 00:03:36,797
+Nhập 200, là số vé của một lớp.
+
+41
+00:03:36,877 --> 00:03:41,457
+Tóm tắt: 1200 số,
+6 tệp PDF và 120 tờ giấy.
+
+42
+00:03:41,537 --> 00:03:45,701
+Sáu lớp, sáu tệp. Mỗi tệp 20 tờ.
+
+43
+00:03:45,781 --> 00:03:52,856
+Đặt tên, xem kỹ tờ in rồi bấm “Tạo PDF”.
+
+44
+00:03:55,356 --> 00:03:59,936
+Đủ sáu tệp, tên tệp ghi các số bên trong.
+
+45
+00:04:00,016 --> 00:04:04,845
+Gửi mỗi lớp một tệp,
+hoặc in hết ở một nơi.
+
+46
+00:04:04,925 --> 00:04:12,420
+Ai in cũng phải chọn
+“Kích thước thực”, hoặc 100%.
+
+47
+00:04:12,500 --> 00:04:17,861
+Mỗi lớp cần danh sách.
+Làm bằng đúng các ô số đó.
+
+48
+00:04:17,941 --> 00:04:22,774
+Nhập 1 đến 200, đặt tên
+Lớp 1 và lấy phiếu này:
+
+49
+00:04:22,854 --> 00:04:24,739
+“Phiếu kiểm soát (PDF)”.
+
+50
+00:04:24,819 --> 00:04:30,558
+Ra danh sách chỉ gồm số của lớp
+đó, có chỗ ghi tên, liên hệ.
+
+51
+00:04:30,638 --> 00:04:35,017
+Đổi thành 201 đến 400,
+lớp 2, lặp đến lớp 6.
+
+52
+00:04:35,097 --> 00:04:41,988
+Vé đã làm xong, nên bước
+này chỉ đổi danh sách.
+
+53
+00:04:42,068 --> 00:04:47,807
+Mỗi lớp nhận phong bì gồm vé,
+danh sách và tờ quy tắc.
+
+54
+00:04:47,887 --> 00:04:50,981
+Có bốn quy tắc, vừa nửa trang.
+
+55
+00:04:51,061 --> 00:04:54,836
+Ghi người mua vào danh sách ngay lúc bán.
+
+56
+00:04:54,916 --> 00:05:00,806
+Thứ Sáu nộp tiền, trong phong
+bì dán kín có ghi số tiền.
+
+57
+00:05:00,886 --> 00:05:05,114
+Trả lại vé chưa bán chậm
+nhất hôm trước ngày bốc.
+
+58
+00:05:05,194 --> 00:05:11,707
+Không rõ thì hỏi. Liên hệ
+của ban tổ chức ở cuối tờ.
+
+59
+00:05:11,787 --> 00:05:15,863
+Danh sách có thông tin liên hệ.
+Cất kỹ, khóa lại.
+
+60
+00:05:15,943 --> 00:05:21,520
+Bốc thăm và trao giải xong thì hủy chúng.
+
+61
+00:05:21,600 --> 00:05:26,866
+Hai tuần tiếp là bán.
+Áp phích ở cổng giúp nhiều.
+
+62
+00:05:26,946 --> 00:05:31,830
+Trang cũng làm áp phích,
+cùng giải và cùng ngày.
+
+63
+00:05:31,910 --> 00:05:37,558
+Thống nhất với trường chỗ bán:
+cổng, lễ hội, họp phụ huynh.
+
+64
+00:05:37,638 --> 00:05:42,217
+Thứ Sáu, hội cộng các
+phong bì và cập nhật bảng.
+
+65
+00:05:42,297 --> 00:05:47,716
+Bảng ghi còn thiếu bao nhiêu,
+không ghi lớp nào bán nhiều.
+
+66
+00:05:47,796 --> 00:05:52,604
+Mục tiêu là cả trường
+được đi, không phải đua.
+
+67
+00:05:52,684 --> 00:05:57,950
+Sau một tuần, lớp 3 đứng
+yên, lớp 1 đã bán hết.
+
+68
+00:05:58,030 --> 00:06:01,922
+Chuyển vé từ phong bì này
+sang phong bì kia? Không.
+
+69
+00:06:02,002 --> 00:06:06,962
+Số đổi lớp thì không ai
+biết ai chịu trách nhiệm.
+
+70
+00:06:07,042 --> 00:06:12,156
+Lớp 1 nên giúp bán vé lớp 3,
+ghi cùng danh sách đó.
+
+71
+00:06:12,236 --> 00:06:18,620
+Hết tuần hai, chỉ còn vài vé cuối.
+
+72
+00:06:18,700 --> 00:06:23,272
+Trước ngày bốc, phong bì
+được nộp lại. Đến lúc chốt.
+
+73
+00:06:23,352 --> 00:06:28,457
+Lớp 1 và 4 bán hết.
+Bốn lớp kia trả lại vé.
+
+74
+00:06:28,537 --> 00:06:33,872
+Ghi số còn thừa theo
+khoảng rồi đếm: 150 vé.
+
+75
+00:06:33,952 --> 00:06:38,447
+Vậy đã bán 1050. Xem tiền có khớp không.
+
+76
+00:06:38,527 --> 00:06:44,014
+Ở “Đối soát tiền bán vé” nhập
+giá, số đã bán và tiền quỹ.
+
+77
+00:06:44,094 --> 00:06:48,666
+Khớp: 1050 euro. Trừ 120 chi phí, còn 930.
+
+78
+00:06:48,746 --> 00:06:51,869
+Chuyến đi đủ tiền, dư 30 euro.
+
+79
+00:06:51,949 --> 00:06:56,673
+Danh sách vé chưa bán
+được dán trước khi bốc.
+
+80
+00:06:56,753 --> 00:07:02,520
+Vậy không ai nói được số bị bỏ ra sau đó.
+
+81
+00:07:02,600 --> 00:07:08,085
+Đến ngày. Sân trường có máy
+tính, loa và rất đông người.
+
+82
+00:07:08,165 --> 00:07:12,202
+Mở trang “Bốc thăm” và nhập từ 1 đến 1200.
+
+83
+00:07:12,282 --> 00:07:16,243
+Ở “Bỏ qua các số” nhập
+150 số không ai mua.
+
+84
+00:07:16,323 --> 00:07:21,503
+Ta bốc từ giải ba,
+kết thúc ở giải nhất là xe đạp.
+
+85
+00:07:21,583 --> 00:07:26,611
+Ta muốn ba khoảnh khắc,
+mỗi giải một. Nên bật tùy chọn này:
+
+86
+00:07:26,691 --> 00:07:29,889
+“Nhiều giải thưởng, mỗi giải có mã riêng”.
+
+87
+00:07:29,969 --> 00:07:35,149
+Trường đã báo ba giờ:
+4 giờ, 4 giờ 10 và 4 giờ 20.
+
+88
+00:07:35,229 --> 00:07:40,486
+Đúng 4 giờ, lấy mã từ drand,
+một nguồn công khai.
+
+89
+00:07:40,566 --> 00:07:45,518
+Không ai ở trường chọn mã đó,
+cũng chẳng biết trước.
+
+90
+00:07:45,598 --> 00:07:52,053
+Bốc, và trang đọc to số cho cả sân nghe.
+
+91
+00:07:53,553 --> 00:07:58,123
+4 giờ 10, thêm một giải, với mã mới.
+
+92
+00:07:58,203 --> 00:08:02,088
+Số đầu giữ nguyên, và ra số thứ hai.
+
+93
+00:08:02,168 --> 00:08:06,870
+Vé đã trúng không ra lại nữa.
+
+94
+00:08:07,370 --> 00:08:13,084
+4 giờ 20, đến lượt xe đạp. Cả sân lặng im.
+
+95
+00:08:13,164 --> 00:08:17,582
+Nhìn số biết lớp,
+danh sách cho biết gọi ai.
+
+96
+00:08:17,662 --> 00:08:22,385
+Trước đám đông chỉ đọc số.
+Tên tùy người trúng.
+
+97
+00:08:22,465 --> 00:08:27,569
+Nói cả hạn nhận giải, đúng như quy tắc.
+
+98
+00:08:27,649 --> 00:08:31,914
+Rồi sao chép liên kết bốc
+thăm, gửi cho các gia đình.
+
+99
+00:08:31,994 --> 00:08:36,412
+Ai không đến được làm lại
+ở nhà, ra đúng các số đó.
+
+100
+00:08:36,492 --> 00:08:43,020
+Thêm một dòng tổng tiền gom
+được. Phụ huynh muốn biết.
+
+101
+00:08:43,100 --> 00:08:47,347
+Định làm ở trường bạn,
+hãy chụp lại lịch này.
+
+102
+00:08:47,427 --> 00:08:51,816
+Tuần 1: cho phép, giấy phép,
+giá và người giữ tiền.
+
+103
+00:08:51,896 --> 00:08:56,427
+Tuần 2: vé một dãy số,
+mỗi lớp một phong bì.
+
+104
+00:08:56,507 --> 00:09:00,612
+Tuần 3 và 4: bán,
+thứ Sáu nào cũng đếm tiền.
+
+105
+00:09:00,692 --> 00:09:05,010
+Tuần 5: trả vé, đối chiếu,
+công bố số thừa, bốc thăm.
+
+106
+00:09:05,090 --> 00:09:09,195
+Hướng dẫn cho trường
+học có trong phần mô tả.
+
+107
+00:09:09,275 --> 00:09:13,400
+Chúc bốc thăm vui, đi thăm vui.

@@ -1,0 +1,105 @@
+001| Tiene el boleto diseñado en Canva y queda bonito. Ahora faltan los números.
+002| Puede duplicar la página, cambiar 0001 por 0002, y repetirlo cuatrocientas veces.
+003| O puede diseñar un solo boleto y dejar el resto al generador.
+004| En este vídeo hacemos lo segundo, desde Canva hasta la hoja impresa.
+005| El ejemplo es inventado: un grupo scout quiere comprar una tienda de campaña.
+006| Va a vender 400 boletos, con un diseño que ya hizo en Canva.
+007| Necesitará dos archivos: el boleto y una línea con diez cifras.
+008| No necesita saber diseñar bien, ni pagar a una imprenta para numerar.
+009| Y al final vemos los errores más comunes, con el mensaje de cada uno.
+010| En Canva, cree una página del tamaño de un boleto, no de una hoja.
+011| Una buena medida es 19 por 5 centímetros y medio. Caben cinco en un A4.
+012| El boleto tiene dos partes. A la izquierda va el talón, para quien vende.
+013| A la derecha va la parte principal, que se lleva quien compra.
+014| En el talón, deje dos líneas en blanco para el nombre y el contacto.
+015| Y no pegue nada al borde: un corte algo torcido no debe llevarse letras.
+016| Ahora, el paso que lo hace funcionar: escriba 0001 en un cuadro de texto.
+017| Póngalo justo donde quiere el número, con la letra y el tamaño finales.
+018| Luego escriba 0001 otra vez en el talón. Puede ir girado, no pasa nada.
+019| Los dos se cambian a la vez, siempre por el mismo número.
+020| Ese par es el que, el día del sorteo, dice de quién es el boleto premiado.
+021| Hay una regla sin excepciones: el 0001 debe ser texto, nunca una imagen.
+022| Si el número está dentro de una foto, el generador no lo puede leer.
+023| Y dé a cada número su propio cuadro, separado de las demás palabras.
+024| Deje también algo de espacio alrededor. Cuatro cifras llegan hasta 9999.
+025| Los otros números del diseño, como la fecha o el precio, no cambian.
+026| De paso, confirme que el boleto dice quién organiza y cuándo es el sorteo.
+027| Y pregunte en el ayuntamiento si la rifa necesita licencia, antes de vender.
+028| El generador escribe los números con la letra de su diseño.
+029| Para eso, necesita ver cómo son las diez cifras en esa letra.
+030| El boleto solo muestra el cero y el uno. Faltan los otros ocho.
+031| Así que haga una segunda página aparte y escriba solo esto: 0123456789.
+032| Use exactamente la misma letra que el número del boleto.
+033| Y si en el boleto está en negrita, aquí también debe estarlo.
+034| El color y el tamaño no importan. Lo que cuenta es la forma de las cifras.
+035| Si no logra el PDF, también sirve una imagen PNG o JPG con las diez.
+036| En ese caso, póngalas en una sola línea, en orden y sin tocarse.
+037| Hágala grande, porque una imagen pequeña se imprime con los bordes borrosos.
+038| Pero el PDF siempre gana: se ve nítido a cualquier tamaño.
+039| Si un día lo olvida, en el paso 2 del generador hay ayuda con estas reglas.
+040| Falta sacar los dos archivos de Canva, y el camino es igual para ambos.
+041| Pulse «Compartir», luego «Descargar», y elija «PDF para impresión».
+042| No active las marcas de corte de Canva. El generador pone las suyas, si quiere.
+043| Póngales nombres que se entiendan, como boleto y cifras.
+044| Si los confunde al subirlos, sale un error, y ahora lo veremos.
+045| El boleto y las cifras quedan así juntos, listos para el paso siguiente.
+046| ¿Usa otro programa? También sirve, si exporta un PDF con texto.
+047| Abrimos el {n:app_nome} y, en el paso 1, elegimos el archivo del boleto.
+048| Sale una marca, y al lado dice qué encontró: una rifa, con el número 0001.
+049| En el paso 2, elegimos el archivo de las cifras.
+050| Otra marca, con el nombre de la letra copiada de su PDF.
+051| Y la hoja aparece a la derecha: cinco boletos, con cinco números distintos.
+052| Solo diseñó uno. El generador llenó la hoja con copias de él.
+053| Y en cada uno cambió el número del talón y el del boleto.
+054| Aquí puede cambiar el papel, el margen y cuántas rifas van por hoja.
+055| Si pone más de 24, el sitio avisa: quedan pequeñas y cuesta cortarlas.
+056| Activamos {t:web_marcas}, para saber dónde cortar.
+057| En el paso 3 pedimos los números del 1 al 400.
+058| Dejamos {t:modo_varios}, con 300 números por archivo, como máximo.
+059| Saldrán dos: uno hasta el 300 y otro con los cien que faltan.
+060| Si prefiere todo junto, elija {t:modo_unico}.
+061| Con dos hay una ventaja: si la impresora se atasca, repite solo uno.
+062| El resumen lo confirma: 400 números, en 80 hojas de papel.
+063| Si pone el precio, un euro, verá también cuánto entra si vende todo.
+064| La cuenta no descuenta premios ni papel, así que no lo celebre todavía.
+065| Ahora deténgase un momento y acerque la vista previa.
+066| Compare las cifras con las de su diseño. ¿La letra es la misma?
+067| ¿El número está en su sitio, sin tapar nada? ¿En el talón también?
+068| Si algo está torcido, vuelva a Canva, corrija y súbalo otra vez.
+069| Si todo está bien, dé nombre a los archivos y pulse {t:gerar}.
+070| Como son dos archivos, vienen en un ZIP. Cada nombre dice qué números trae.
+071| Vamos a provocar errores, para saber qué hacer cuando le pasen.
+072| Primer error: no encontré los números de ejemplo.
+073| Aquí cambié los archivos: puse las cifras donde va el boleto.
+074| Si no fue eso, el 0001 es una imagen. Vuelva a Canva y escríbalo como texto.
+075| Confirme también que escribió 0001 con los ceros, y no solo el número 1.
+076| Segundo error: no se pudo abrir este archivo como PDF.
+077| Pasa cuando el boleto se descarga de Canva como imagen.
+078| Descárguelo otra vez y elija «PDF para impresión».
+079| El tercero no es un error, es un aviso: la letra de las cifras es distinta.
+080| El generador deja seguir, pero los números no pegarán con el diseño.
+081| Vuelva al segundo archivo y ajuste la letra o la negrita.
+082| En todos los casos la regla es la misma: corrija en Canva y suba de nuevo.
+083| ¿Y si ya montó la hoja entera en Canva, con varios boletos? También sirve.
+084| Escriba un número distinto en cada uno: 0001, 0002, 0003, y así.
+085| Cada número aparece dos veces: una en el talón y otra en el boleto.
+086| El generador cuenta los boletos de la página y respeta su disposición.
+087| Pero pierde algunas opciones, como poner el logotipo o las marcas de corte.
+088| Si empieza ahora, diseñe un solo boleto. Da menos trabajo.
+089| Y si un día cambia de papel, la hoja se ordena sola otra vez.
+090| Para imprimir, elija «Tamaño real», o 100 por ciento.
+091| Saque primero una hoja y mida un boleto: debe tener unos 19 centímetros.
+092| Ahora sí, imprima las otras 79.
+093| Corte una hoja cada vez, para que los números queden seguidos.
+094| Y haga tacos de veinte o de cincuenta, con el intervalo escrito encima.
+095| Antes de salir, pulse {t:web_guardados_guardar} y escriba un nombre.
+096| El boleto, las cifras y las opciones se guardan en su navegador.
+097| El año que viene cambia la fecha en Canva, sube el boleto nuevo y listo.
+098| Vamos al resumen, que es corto.
+099| Un boleto, con el 0001 como texto, en el talón y en la parte principal.
+100| Una segunda página, con 0123456789 en la misma letra.
+101| El color y el tamaño de esa segunda página no cuentan.
+102| Los dos en PDF para impresión. El resto son los números que quiera.
+103| El enlace al generador está en la descripción, con una guía de numeración.
+104| ¿No usa Canva? El próximo vídeo muestra cómo hacer el boleto sin él.
+105| Hasta entonces, buenas ventas.

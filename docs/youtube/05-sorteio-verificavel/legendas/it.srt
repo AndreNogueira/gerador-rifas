@@ -1,0 +1,586 @@
+1
+00:00:00,000 --> 00:00:06,259
+Qualcuno pesca un foglietto, legge il
+numero, e vince il cugino del presidente.
+
+2
+00:00:06,339 --> 00:00:09,913
+È stata fortuna. Ma chi in sala ci crede?
+
+3
+00:00:09,993 --> 00:00:14,164
+Con una ciotola di foglietti,
+c'è solo la parola di chi organizza.
+
+4
+00:00:14,244 --> 00:00:19,534
+In questo video facciamo un'estrazione
+che chiunque può rifare a casa.
+
+5
+00:00:19,614 --> 00:00:25,052
+Prima vediamo perché funziona.
+Poi estraiamo un premio, e poi tre.
+
+6
+00:00:25,132 --> 00:00:32,300
+Usiamo la pagina «Estrazione» del
+Generatore di lotteria, senza account.
+
+7
+00:00:32,800 --> 00:00:36,944
+Lasci stare i computer un
+attimo e pensi a una ricetta.
+
+8
+00:00:37,024 --> 00:00:41,942
+Con gli stessi ingredienti e passaggi,
+esce sempre la stessa torta.
+
+9
+00:00:42,022 --> 00:00:47,786
+Qui gli ingredienti sono tre: i numeri
+in gara, quanti estrarne e un codice.
+
+10
+00:00:47,866 --> 00:00:52,854
+I passaggi sono pubblici. Sono scritti
+nel sito, per chi vuole leggerli.
+
+11
+00:00:52,934 --> 00:00:59,001
+Chi ha i tre ingredienti
+arriva allo stesso vincitore.
+
+12
+00:00:59,081 --> 00:01:02,591
+Ma c'è una trappola,
+che conviene capire bene.
+
+13
+00:01:02,671 --> 00:01:07,660
+Se la ricetta è pubblica, chi sceglie
+il codice può scegliere il risultato.
+
+14
+00:01:07,740 --> 00:01:11,602
+Basterebbe provare codici finché
+esce il numero del cugino.
+
+15
+00:01:11,682 --> 00:01:15,474
+E nessuno se ne accorgerebbe,
+perché il conto sarebbe giusto.
+
+16
+00:01:15,554 --> 00:01:18,642
+Quindi il codice deve
+rispettare due condizioni.
+
+17
+00:01:18,722 --> 00:01:22,585
+Nessuno può sceglierlo,
+nemmeno chi organizza la lotteria.
+
+18
+00:01:22,665 --> 00:01:28,520
+E nessuno può conoscerlo
+prima che finisca la vendita.
+
+19
+00:01:28,600 --> 00:01:33,265
+C'è un servizio pubblico che fa
+proprio questo, e si chiama drand.
+
+20
+00:01:33,345 --> 00:01:39,196
+Più organizzazioni insieme pubblicano
+un valore casuale, a intervalli fissi.
+
+21
+00:01:39,276 --> 00:01:44,778
+Ogni valore ha un numero di round e
+resta pubblico per chi vuole vederlo.
+
+22
+00:01:44,858 --> 00:01:49,244
+Nessun club, nessuna scuola e
+nessun sito sceglie cosa esce.
+
+23
+00:01:49,324 --> 00:01:54,268
+Un dettaglio: cliccando, il suo
+browser si collega a quel servizio.
+
+24
+00:01:54,348 --> 00:01:58,420
+Il sito la avvisa qui, prima di farlo.
+
+25
+00:01:58,500 --> 00:02:04,228
+L'esempio è inventato: un club
+ciclistico con 800 biglietti da vendere.
+
+26
+00:02:04,308 --> 00:02:08,933
+I premi sono una bici,
+un casco e una borraccia termica.
+
+27
+00:02:09,013 --> 00:02:15,108
+Prima del primo biglietto, il club
+scrive quattro cose e le mostra a tutti.
+
+28
+00:02:15,188 --> 00:02:20,475
+Chi legge quel foglio deve poter
+rifare l'estrazione senza chiamarla.
+
+29
+00:02:20,555 --> 00:02:24,592
+Quando si estrae: domenica,
+alle cinque del pomeriggio, in sede.
+
+30
+00:02:24,672 --> 00:02:29,223
+Da dove viene il codice: da drand,
+chiesto una volta sola, a quell'ora.
+
+31
+00:02:29,303 --> 00:02:32,458
+Quali numeri entrano:
+solo i biglietti venduti.
+
+32
+00:02:32,538 --> 00:02:37,575
+E cosa succede a un
+premio che nessuno ritira.
+
+33
+00:02:37,655 --> 00:02:41,324
+«Una volta sola» è la cosa più
+importante di questa lista.
+
+34
+00:02:41,404 --> 00:02:46,691
+Il pulsante dà sempre il codice più
+recente. Ricliccare ne dà un altro.
+
+35
+00:02:46,771 --> 00:02:52,572
+Cliccare finché piace il risultato
+è scegliere. Si torna da capo.
+
+36
+00:02:52,652 --> 00:02:58,233
+Mostri il metodo anche a chi dà
+l'autorizzazione, prima di vendere.
+
+37
+00:02:58,313 --> 00:03:05,320
+Chieda in comune. Possono
+esserci regole per l'estrazione.
+
+38
+00:03:05,400 --> 00:03:10,176
+È domenica. Prima di toccare il
+computer, la vendita si chiude.
+
+39
+00:03:10,256 --> 00:03:14,561
+Si contano le matrici e si vede
+quali numeri restano fuori.
+
+40
+00:03:14,641 --> 00:03:19,652
+Il club ha venduto da 1 a 611,
+tranne il 13, che si è strappato.
+
+41
+00:03:19,732 --> 00:03:24,977
+Nella pagina scriviamo il primo
+e l'ultimo numero: 1 e 800.
+
+42
+00:03:25,057 --> 00:03:30,460
+In «Salta numeri» vanno gli esclusi:
+13, virgola, 612 trattino 800.
+
+43
+00:03:30,540 --> 00:03:35,707
+Un intervallo si scrive con un trattino.
+Non serve elencarli uno a uno.
+
+44
+00:03:35,787 --> 00:03:41,659
+Se ha venduto a salti, si prenda
+tutto il tempo per questa lista.
+
+45
+00:03:41,739 --> 00:03:47,298
+La faccia controllare da due persone
+sulle matrici: una legge, una spunta.
+
+46
+00:03:47,378 --> 00:03:53,093
+Legga la lista ad alta voce e
+chieda se c'è da correggere.
+
+47
+00:03:53,173 --> 00:03:59,059
+Ora o mai più: cambiare la
+lista dopo cambia il risultato.
+
+48
+00:03:59,559 --> 00:04:03,081
+C'è un altro modo, utile
+quando ci sono molti buchi:
+
+49
+00:04:03,161 --> 00:04:05,901
+«Partecipano solo i numeri di un elenco».
+
+50
+00:04:05,981 --> 00:04:12,009
+Apra l'elenco dei biglietti, scelga
+la colonna e le righe che entrano.
+
+51
+00:04:12,089 --> 00:04:16,708
+Per esempio, solo quelle con la
+colonna del pagamento compilata.
+
+52
+00:04:16,788 --> 00:04:22,347
+La lista si legge sul suo dispositivo:
+nomi e contatti non vengono inviati.
+
+53
+00:04:22,427 --> 00:04:28,143
+La pagina dice quanti numeri entrano
+e mostra una specie di sigillo.
+
+54
+00:04:28,223 --> 00:04:34,500
+Annunci anche il sigillo:
+se qualcuno tocca la lista, cambia.
+
+55
+00:04:35,000 --> 00:04:38,338
+Cominciamo dal caso più
+semplice: un solo premio.
+
+56
+00:04:38,418 --> 00:04:42,411
+In «Quanti numeri estrarre»
+resta 1. Sono le cinque.
+
+57
+00:04:42,491 --> 00:04:47,482
+Clicchiamo una volta su
+«Ottieni il codice da drand».
+
+58
+00:04:47,982 --> 00:04:53,502
+Il campo ora ha la parola drand,
+il round e un valore lungo.
+
+59
+00:04:53,582 --> 00:04:59,320
+Se è dal vivo, mostri il
+codice a tutti e lo fotografi.
+
+60
+00:04:59,400 --> 00:05:03,373
+Solo dopo clicchiamo su «Estrai».
+
+61
+00:05:04,873 --> 00:05:10,538
+Ecco il vincitore. Questo numero
+non dipende più da nessuno in sala.
+
+62
+00:05:10,618 --> 00:05:17,500
+Con gli stessi dati, esce di
+nuovo lo stesso. Verifichiamo.
+
+63
+00:05:18,000 --> 00:05:21,838
+E con più di un premio?
+Ci sono due strade.
+
+64
+00:05:21,918 --> 00:05:26,660
+La più rapida: tre numeri in
+una volta, con un solo codice.
+
+65
+00:05:26,740 --> 00:05:31,934
+Escono in ordine: il primo per
+il primo premio, e così via.
+
+66
+00:05:32,014 --> 00:05:36,681
+L'altra fa più spettacolo:
+un codice per ogni premio.
+
+67
+00:05:36,761 --> 00:05:41,126
+Attiviamo l'opzione «Più premi,
+ciascuno con il proprio codice».
+
+68
+00:05:41,206 --> 00:05:44,592
+E usiamo «Aggiungi premio»
+fino ad averne tre.
+
+69
+00:05:44,672 --> 00:05:49,640
+Chiediamo il primo codice, aspettiamo
+un minuto e chiediamo il secondo.
+
+70
+00:05:49,720 --> 00:05:54,613
+Così drand pubblica un valore
+nuovo, e la sala applaude.
+
+71
+00:05:54,693 --> 00:06:01,015
+Si ricordi di annunciare in
+anticipo anche questi orari.
+
+72
+00:06:01,515 --> 00:06:06,029
+Con i tre codici a posto, estraiamo.
+
+73
+00:06:07,529 --> 00:06:13,620
+Un numero che ha già vinto
+non esce per un altro premio.
+
+74
+00:06:13,700 --> 00:06:18,729
+Se c'è un proiettore, scriva il
+titolo e clicchi su questo pulsante:
+
+75
+00:06:18,809 --> 00:06:22,292
+«Mostra a schermo intero».
+
+76
+00:06:22,792 --> 00:06:28,813
+Lo schermo fa un conto alla rovescia
+e mostra il vincitore, uno per volta.
+
+77
+00:06:28,893 --> 00:06:32,855
+Il pulsante «Leggi ad alta voce»
+aiuta in una sala rumorosa.
+
+78
+00:06:32,935 --> 00:06:38,400
+E «Premio successivo»
+passa al premio dopo.
+
+79
+00:06:40,900 --> 00:06:45,124
+Ci sono i vincitori.
+Resta da convincere chi non c'era.
+
+80
+00:06:45,204 --> 00:06:49,357
+Ora ciò che nessuna ciotola
+di foglietti sa fare.
+
+81
+00:06:49,437 --> 00:06:53,942
+Clicchiamo su «Copia link» e lo
+mandiamo a un altro telefono.
+
+82
+00:06:54,022 --> 00:06:58,246
+Il link porta i numeri,
+gli esclusi e i codici.
+
+83
+00:06:58,326 --> 00:07:05,470
+Questo telefono ha rifatto i conti da
+solo e trovato gli stessi vincitori.
+
+84
+00:07:05,970 --> 00:07:11,181
+Cambi una sola lettera del codice:
+il risultato cambia del tutto.
+
+85
+00:07:11,261 --> 00:07:16,261
+Chi non si fida del link può
+scrivere tutto a mano e cliccare.
+
+86
+00:07:16,341 --> 00:07:21,764
+E chi non si fida del sito segue il
+metodo della guida in un altro programma.
+
+87
+00:07:21,844 --> 00:07:27,920
+La guida ha quella spiegazione pronta
+da stampare, per chi la chiede.
+
+88
+00:07:28,000 --> 00:07:32,372
+Resta da consegnare la bici.
+Per questo c'è la «Carta del vincitore».
+
+89
+00:07:32,452 --> 00:07:36,129
+Scriviamo il premio,
+scegliamo il numero e un disegno.
+
+90
+00:07:36,209 --> 00:07:41,346
+Scelga lo stesso disegno dei
+biglietti, così è tutto coordinato.
+
+91
+00:07:41,426 --> 00:07:46,077
+Esce una pagina da proiettare,
+o da stampare per la foto.
+
+92
+00:07:46,157 --> 00:07:50,111
+Prima di applaudire, chieda il
+biglietto e lo confronti con la matrice.
+
+93
+00:07:50,191 --> 00:07:56,700
+Poi «Condividi il risultato»
+manda numeri e link al gruppo.
+
+94
+00:07:57,200 --> 00:08:02,527
+Certe domande arrivano sempre.
+Meglio avere la risposta pronta.
+
+95
+00:08:02,607 --> 00:08:06,742
+La prima: e se internet cade alle cinque?
+
+96
+00:08:06,822 --> 00:08:11,990
+Se drand non risponde,
+la pagina avvisa e lascia riprovare.
+
+97
+00:08:12,070 --> 00:08:17,318
+Decida prima cosa fare:
+per esempio, aspettare mezz'ora.
+
+98
+00:08:17,398 --> 00:08:22,964
+Non può inventare un codice
+in fretta, davanti a tutti.
+
+99
+00:08:23,044 --> 00:08:28,610
+La seconda: e se ci sono serie,
+A e B, con gli stessi numeri?
+
+100
+00:08:28,690 --> 00:08:34,256
+Questa pagina estrae numeri, non lettere.
+Il 42 può essere di due persone.
+
+101
+00:08:34,336 --> 00:08:40,379
+La cosa più semplice: un premio per
+serie, una estrazione alla volta.
+
+102
+00:08:40,459 --> 00:08:45,230
+Se non ha ancora stampato, usi una
+numerazione continua, senza serie.
+
+103
+00:08:45,310 --> 00:08:49,127
+La terza: e se chi ha vinto non è in sala?
+
+104
+00:08:49,207 --> 00:08:54,375
+Serve l'elenco delle vendite,
+con nome e contatto.
+
+105
+00:08:54,455 --> 00:08:59,067
+Se nessuno si presenta, segua la
+regola scritta sulla locandina.
+
+106
+00:08:59,147 --> 00:09:05,020
+Non estragga di nuovo solo perché
+fa comodo chiudere la serata.
+
+107
+00:09:05,100 --> 00:09:08,774
+Per finire, è bene sapere
+cosa questa pagina non è.
+
+108
+00:09:08,854 --> 00:09:13,054
+Non sostituisce un'autorizzazione
+né dà valore legale all'estrazione.
+
+109
+00:09:13,134 --> 00:09:17,860
+In alcuni posti possono chiedere un
+altro metodo, o una giuria presente.
+
+110
+00:09:17,940 --> 00:09:23,566
+Non sa quali biglietti ha venduto.
+Quella lista è sua, e dev'essere giusta.
+
+111
+00:09:23,646 --> 00:09:28,921
+Quello che fa è togliere la
+scelta di mano a chi organizza.
+
+112
+00:09:29,001 --> 00:09:33,952
+In breve: annunci l'ora, chiuda la lista,
+chieda il codice una volta sola.
+
+113
+00:09:34,032 --> 00:09:39,283
+E condivida il link, così
+chiunque può rifare i conti.
+
+114
+00:09:39,363 --> 00:09:44,764
+Prima del giorno, faccia una prova.
+Scriva una parola come codice ed estragga.
+
+115
+00:09:44,844 --> 00:09:50,245
+La faccia con chi aiuterà,
+al computer e nella sala dell'estrazione.
+
+116
+00:09:50,325 --> 00:09:55,576
+Controlli che internet arrivi e
+che l'ultima fila legga i numeri.
+
+117
+00:09:55,656 --> 00:10:01,658
+Poi cancelli tutto, per non
+confondere prova ed estrazione.
+
+118
+00:10:01,738 --> 00:10:07,064
+La guida completa è nella descrizione.
+Faccia oggi un'estrazione di prova.
+
+119
+00:10:07,144 --> 00:10:13,600
+Così il giorno vero dovrà
+pensare solo agli applausi.

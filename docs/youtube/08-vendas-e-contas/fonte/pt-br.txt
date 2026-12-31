@@ -1,0 +1,118 @@
+001| São onze da noite, e o tesoureiro conta o dinheiro pela terceira vez.
+002| Era para ter 801 euros no caixa. Tem 789.
+003| Faltam doze euros, e na sala há doze pessoas que venderam bilhetes.
+004| Quem errou? Neste vídeo vamos descobrir, em menos de um minuto.
+005| Mas só dá porque o trabalho foi feito antes da primeira venda.
+006| Você vai ver como preparar as listas, dividir os bilhetes e fechar as contas.
+007| O caso é inventado: um clube de patinação quer comprar patins para emprestar.
+008| São 600 bilhetes a 1 euro e 50, e doze pessoas para vender.
+009| Comece pela divisão. São 600 bilhetes para doze pessoas: 50 para cada uma.
+010| Não entregue bilhetes ao acaso. Entregue sempre números em sequência.
+011| Com números em sequência, uma linha basta para dizer o que cada um levou.
+012| O {n:app_nome} faz essa divisão para você, com um campo só.
+013| Em {t:max_ficheiro} digitamos 50.
+014| O resumo passa a dizer 12 PDFs. É um arquivo para cada pessoa.
+015| O primeiro vai do 1 ao 50, o segundo do 51 ao 100, e assim até o 600.
+016| Geramos, imprimimos e montamos doze blocos.
+017| Agora, a folha mais importante da rifa, e o gerador faz para você.
+018| Em {t:web_entrega_por_bloco} digite 50 e clique neste botão:
+019| {t:web_folha_entrega}.
+020| Sai uma linha por bloco, com o primeiro e o último número.
+021| E espaço para o vendedor, a data, os vendidos, os devolvidos e a rubrica.
+022| A pessoa rubrica quando leva o bloco, e anota-se o que devolve.
+023| Parece muito para uma rifa. Às onze da noite você vai agradecer.
+024| E se alguém vender tudo e pedir mais? Não tire do bloco do colega.
+025| Peça de volta o bloco de quem parou de vender e assine a troca.
+026| Assim, a cada momento, cada número tem um só responsável.
+027| Quem vende precisa da própria lista. O gerador faz isso com este botão:
+028| {t:web_folha_controlo}.
+029| Sai uma linha por bilhete, com espaço para nome, contato e pagamento.
+030| Se pedir a lista inteira, vêm os 600 números, um atrás do outro.
+031| Para a lista de um bloco só, mude os números antes de clicar no botão.
+032| De 1 a 50 dá duas páginas: cabem 36 linhas em cada uma.
+033| Depois de 51 a 100, e assim até o último bloco. São doze vezes.
+034| No fim, volte para 1 a 600, para não se enganar mais tarde.
+035| Prenda cada lista ao seu bloco. Os dois andam sempre juntos.
+036| E peça que anotem só o necessário: um nome e um contato, mais nada.
+037| Se a venda é em uma banca com computador, há outro jeito.
+038| O botão {c:web_exportar_csv} dá a mesma lista para o Excel ou o Calc.
+039| Tem uma linha por bilhete, e as colunas Nome, Contato e Pago vêm vazias.
+040| Preencha uma linha por venda e coloque um x na coluna do pagamento.
+041| A vantagem é o filtro: com dois cliques, você vê só quem falta pagar.
+042| Escolha um jeito só. Duas listas ao mesmo tempo sempre acabam diferentes.
+043| Uma pessoa anota, e as outras perguntam para ela.
+044| Antes de sair vendendo, conte as moedas do troco e anote o valor.
+045| Esse dinheiro não é da rifa. Se não separar, as contas nunca batem.
+046| Na hora de vender, a ordem dos passos importa.
+047| Primeiro o dinheiro, depois a linha na lista, e só no fim o bilhete.
+048| Quem destaca o bilhete primeiro esquece de anotar a linha.
+049| No bloco fica o canhoto, com o mesmo número do bilhete que saiu.
+050| É a segunda prova: se a lista molhar, os canhotos contam a história.
+051| E quando alguém diz «te pago amanhã»? Sempre acontece.
+052| Anote o nome, deixe o pagamento em branco e guarde o bilhete com você.
+053| Diga que o número fica reservado até sábado, e depois volta à venda.
+054| O bilhete só muda de mão quando o dinheiro muda também.
+055| Guarde bem essa frase. Vamos precisar dela às onze da noite.
+056| Tem comprador que perde o bilhete, ou que esquece o número.
+057| Para esses, o gerador escreve uma mensagem. O botão é este:
+058| {t:web_msg_comprador_botao}.
+059| Digite o número do bilhete, o nome e quando é o sorteio.
+060| O texto aparece embaixo, pronto para enviar.
+061| Este botão abre o WhatsApp com a mensagem escrita: {t:web_msg_comprador_whatsapp}.
+062| Você escolhe a pessoa e clica em enviar.
+063| O gerador não guarda o nome nem o número, e não envia nada sozinho.
+064| Envie só depois de receber, porque o texto diz que o bilhete está confirmado.
+065| Não deixe as contas para o fim. Marque um dia por semana.
+066| Nesse dia, cada pessoa entrega o dinheiro e diz quantos bilhetes vendeu.
+067| Coloque duas pessoas para contar, uma depois da outra, sem dizer o valor.
+068| Se as duas chegam ao mesmo número, está contado.
+069| A conta se faz na {t:web_calculadora}, mais abaixo na página.
+070| A seção se chama {t:web_reconciliar_titulo}.
+071| Imagine que alguém vendeu 20 bilhetes a 1 euro e 50, e entrega 30 euros.
+072| Digitamos os três valores, e a página responde: bate certinho.
+073| E se faltar ou sobrar dinheiro, a página já diz quanto.
+074| Sobrar também é erro: quase sempre é uma venda que ninguém anotou.
+075| O dinheiro vai para um envelope, com a data e o valor por fora.
+076| Assim, um erro nunca tem mais de sete dias.
+077| E um erro de sete dias ainda se lembra. Um de dois meses, não.
+078| Um dia antes do sorteio, voltam todos os blocos, vendidos ou não.
+079| Conte primeiro os bilhetes não vendidos: o clube tem 66.
+080| Se eram 600 e sobraram 66, foram vendidos 534.
+081| Anote os números que sobraram. Os seguidos viram um intervalo.
+082| Junte também os bilhetes estragados, que ficam anulados.
+083| E os que alguém prometeu pagar? Ou pagam hoje, ou não entram.
+084| Decida isso antes, e avise quem vende. É injusto decidir depois.
+085| É essa lista que vai no campo {t:web_saltar}, na página do sorteio.
+086| Mostre a lista a todos antes de sortear, e não mexa mais nela.
+087| Se você preencheu a lista no computador, há um atalho:
+088| {t:web_sorteio_lista}.
+089| Abra o arquivo e escolha as linhas com o pagamento preenchido.
+090| Só entram no sorteio os bilhetes pagos, e os nomes ficam no seu aparelho.
+091| Voltando ao caixa. Foram 534 bilhetes, a 1 euro e 50 cada um.
+092| Na calculadora digitamos 534 vendidos e 789 euros em mãos.
+093| Era para ser 801 euros. A página diz que faltam 12.
+094| Doze euros são oito bilhetes.
+095| Então não procuramos mais dinheiro. Procuramos oito linhas em uma lista.
+096| Na última semana, na correria, ninguém fez as contas bloco por bloco.
+097| Fazemos agora, com a folha de entrega dos blocos.
+098| Para cada bloco: 50, menos os devolvidos, a 1 euro e 50 cada um.
+099| Se o resultado é o que está no envelope da pessoa, passamos ao próximo.
+100| Onze blocos batem. O sétimo, do 301 ao 350, não.
+101| Vendeu os 50 bilhetes, e devia ter entregado 75 euros. Entregou 63.
+102| Abrimos a lista, e lá estão: oito linhas com nome e sem marca.
+103| São oito bilhetes de quem disse «te pago amanhã».
+104| Ninguém pegou dinheiro. Alguém foi gentil
+105| e entregou os bilhetes antes de receber.
+106| São oito telefonemas, e o caixa fecha certo antes do sorteio.
+107| Sem as listas, seria uma suspeita sobre doze pessoas.
+108| Com elas, é só uma conversa entre amigos, e um toque para a próxima vez.
+109| Depois de entregar os prêmios, faça uma folha final com quatro números.
+110| Bilhetes vendidos, dinheiro recebido, custos e quanto sobrou.
+111| Essa folha é para mostrar a todos, e ajuda muito na rifa do ano que vem.
+112| Já as listas têm nomes e contatos. Quando não precisar mais, destrua.
+113| Se sua associação precisa guardar documentos, pergunte por quanto tempo.
+114| Resumindo: um bloco e uma lista por pessoa, com números em sequência.
+115| Primeiro o dinheiro, depois a linha, e só no fim o bilhete.
+116| Contas toda semana, e a lista do que sobrou antes do sorteio.
+117| Os links do gerador e da calculadora estão na descrição.
+118| Boas vendas, e que o caixa feche certo de primeira.

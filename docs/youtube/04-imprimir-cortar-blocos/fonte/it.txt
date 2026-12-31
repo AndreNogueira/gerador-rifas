@@ -1,0 +1,116 @@
+001| Ho tagliato questa pila di biglietti tutta in una volta, per fare prima.
+002| E ora dopo il biglietto 1 viene il 9, e dopo il 9 il 17.
+003| Nessuno ha numerato male. Il problema è stato come ho tagliato.
+004| In questo video vedrà come passare dal PDF a blocchetti pronti da vendere.
+005| Senza numeri mischiati, biglietti rimpiccioliti o carta sprecata.
+006| E, se preferisce, come affidare tutto a una tipografia con un ordine chiaro.
+007| L'esempio è inventato: a una banda musicale serve una tuba.
+008| Venderà 800 biglietti, e ognuno dei 20 musicisti ha un blocchetto da 40.
+009| La prima decisione viene prima di stampare: quanti biglietti per foglio.
+010| Nei disegni pronti del {n:app_nome} ci sono tre misure.
+011| Con 5 per foglio, gli 800 biglietti usano 160 fogli.
+012| Con 8 sono 100 fogli. Con 10 sono 80.
+013| Più piccolo risparmia carta, ma anche il testo si rimpicciolisce.
+014| La banda ha premi dai nomi lunghi, quindi sceglie la via di mezzo: 8.
+015| Usiamo il disegno e chiediamo i numeri da 1 a 800.
+016| Compare subito un avviso, che vale la pena capire.
+017| Il generatore divide il lavoro in più file, con 300 numeri ciascuno.
+018| Ma 300 non fa un conto giusto con fogli da 8 biglietti.
+019| Scriviamo 200 in questo campo, e l'avviso sparisce.
+020| Vengono 4 file da 25 fogli, tutti pieni. Vedrà a cosa serve.
+021| E guardi: 25 fogli da 8 fanno 200 biglietti, cioè cinque blocchetti da 40.
+022| Ogni file dà cinque blocchetti giusti, senza biglietti sciolti alla fine.
+023| Ora il foglio. Qui sceglie la carta, il margine e quanti biglietti vuole.
+024| Il margine è la fascia bianca attorno, dove molte stampanti non arrivano.
+025| È a 5 millimetri. E se ne aggiungiamo uno solo?
+026| Guardi con 6: non ne stanno più 8, ma 5.
+027| I 100 fogli diventano 160, per un millimetro.
+028| Cambi il margine solo se la stampante taglia il bordo del disegno.
+029| Torniamo a 5, e il foglio ne porta di nuovo 8.
+030| Poi attiviamo questa opzione: {t:web_marcas}.
+031| Sono questi trattini nei margini, che mostrano dove passare la lama.
+032| Serve un margine di almeno 3 millimetri.
+033| Compaiono solo se il modello è un biglietto ripetuto, come il nostro.
+034| Se il suo PDF ha già il foglio montato, tagli sulle linee del disegno.
+035| Prima di generare, c'è una scelta che dipende da come si taglia.
+036| Si chiama {t:web_ordem}, e ha due opzioni.
+037| {t:web_ordem_folha} è quella normale: i numeri seguono in ogni foglio.
+038| Con {t:web_ordem_pilha}, seguono da foglio a foglio, nella stessa posizione.
+039| Così può tagliare in un colpo tutti i fogli di un file.
+040| Ogni mucchio esce in ordine: il primo da 1 a 25, il secondo da 26 a 50.
+041| Poi mette i mucchi uno sopra l'altro, ed è fatto.
+042| Ottimo con una buona taglierina. Senza, resti sull'opzione normale.
+043| La banda non ha una taglierina per pile alte, quindi va foglio per foglio.
+044| Diamo un nome ai file e clicchiamo su {t:gerar}.
+045| Sono quattro file, quindi arrivano insieme in una cartella compressa.
+046| Ogni nome dice i suoi numeri: da 1 a 200, da 201 a 400.
+047| Non stampi tutto. Chieda solo la prima pagina del primo file.
+048| E cerchi l'opzione della dimensione, che cambia nome secondo il programma.
+049| Scelga «Dimensioni effettive», o 100 %. Mai «Adatta alla pagina».
+050| Controlli anche che la carta scelta nella stampante sia la stessa, A4.
+051| Ora prenda un righello. Il biglietto deve misurare circa 98 per 70 mm.
+052| Se misura parecchio meno, la stampante ha ristretto il foglio.
+053| Guardi anche i quattro bordi: manca qualche pezzo del disegno?
+054| E legga il testo più piccolo, alla distanza in cui si tiene un biglietto.
+055| Se stampa in bianco e nero, controlli che i colori chiari si leggano.
+056| Infine, scriva con la penna che userete e ci passi il dito.
+057| Su carta lucida l'inchiostro può sbavare. Su carta opaca asciuga presto.
+058| Che carta? Va bene la normale, se i biglietti si vendono in un pomeriggio.
+059| Se restano un mese nei portafogli, una da 160 grammi regge meglio.
+060| Prima di comprare una risma, veda sul manuale cosa accetta la stampante.
+061| Poi stampi un file alla volta e tenga separati i mucchi.
+062| Metta un foglietto su ogni mucchio, con i numeri che contiene.
+063| Se la stampante si inceppa, sa esattamente dove si è fermata.
+064| E lasci asciugare l'inchiostro qualche minuto prima di impilare o tagliare.
+065| Se l'inchiostro cala, gli ultimi escono pallidi: li guardi prima.
+066| Ed eccoci al taglio. Guardi l'ordine dei numeri su un foglio.
+067| Si leggono come un testo: da sinistra a destra e dall'alto in basso.
+068| Il primo foglio ha da 1 a 8. Il secondo, da 9 a 16.
+069| Il modo più semplice è tagliare un foglio alla volta.
+070| Taglia, impila gli otto in ordine e prende il foglio dopo.
+071| Con 100 fogli è lento, ma è quasi impossibile sbagliare.
+072| Con una taglierina si possono tagliare cinque fogli insieme.
+073| Perché cinque? Perché 5 fogli da 8 fanno 40 biglietti: un blocchetto intero.
+074| Tenga fermi i fogli: se uno scappa, cinque biglietti vengono storti.
+075| Cominci dal taglio in mezzo, dall'alto in basso, poi gli altri.
+076| Dopo il taglio ci sono otto mucchietti, da cinque biglietti ciascuno.
+077| Sopra ci sono i numeri da 1 a 8. Metta i mucchietti in quell'ordine.
+078| Ora prenda il biglietto in cima a ognuno, dal primo all'ottavo.
+079| Ha da 1 a 8. Ripeta, e vengono da 9 a 16.
+080| Dopo cinque giri, il blocchetto è pronto e in ordine.
+081| Ho tagliato tutto senza quell'opzione, perciò dopo l'1 veniva il 9.
+082| Batta il blocchetto sul tavolo per allineare i biglietti dalla matrice.
+083| La matrice è questa fascia a sinistra, che ripete il numero del biglietto.
+084| Pinzi lì, vicino al bordo, con due punti.
+085| Così chi vende stacca il biglietto e la matrice resta nel blocchetto.
+086| Senza perforazione, pieghi prima sulla linea tratteggiata, con un righello.
+087| La carta si strappa molto meglio su una piega ben segnata.
+088| Metta una copertina a ogni blocchetto, con il primo e l'ultimo numero.
+089| E controlli entrambi prima di consegnarlo. Dieci secondi a blocchetto.
+090| C'è sempre un incidente. Immagini che il biglietto 250 si sia strappato.
+091| Non serve generare di nuovo. Il file è già nel computer.
+092| Il 250 è nel secondo file, che inizia da 201.
+093| Trovi la sua pagina: qui è la pagina 7, da 249 a 256.
+094| Stampi solo quella pagina, tagli il 250 e distrugga gli altri sette.
+095| È importante: quei sette esistono già, e non ce ne possono essere due.
+096| E distrugga anche il biglietto strappato, per lo stesso motivo.
+097| Se era già venduto, lo cambi subito e ne prenda nota.
+098| Senza taglierina, o per migliaia, conviene un preventivo in tipografia.
+099| Per questo c'è il pulsante: {t:web_ficha_descarregar}.
+100| È una pagina con il riepilogo dell'ordine: quantità, pagine, carta e colore.
+101| Dice anche che i numeri sono già nel PDF, per non farli due volte.
+102| Due cose le compila a mano: perforazione e biglietti per blocchetto.
+103| Mandi la scheda con i PDF e chieda una prova prima della tiratura.
+104| Chieda dimensioni reali, al 100 %, e misuri la prova col righello.
+105| Chieda anche i tempi, e tenga qualche giorno di margine.
+106| Avvisi che il PDF non ha abbondanza, per vedere se al disegno serve.
+107| E concordi chi mette in ordine i biglietti, la tipografia o la banda.
+108| Una tipografia taglia molti fogli insieme, e ha visto cosa succede.
+109| In breve: scelga la misura pensando a chi leggerà il biglietto.
+110| Imposti il massimo per file e attivi i segni di taglio.
+111| Stampi un foglio al 100 % e lo misuri.
+112| Tagli un foglio alla volta, o un blocchetto intero, e unisca in ordine.
+113| Scriva i numeri sulla copertina e tenga i file fino all'estrazione.
+114| In descrizione c'è la guida per tipografie, da mandare a chi stampa.
+115| Con i blocchetti in mano, resta venderli senza perdere i conti.
+116| Ne parla il video su vendite e conti. Buon taglio!

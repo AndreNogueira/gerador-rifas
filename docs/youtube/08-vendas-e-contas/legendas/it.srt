@@ -1,0 +1,578 @@
+1
+00:00:00,000 --> 00:00:05,167
+Sono le undici di sera, e il tesoriere
+conta i soldi per la terza volta.
+
+2
+00:00:05,247 --> 00:00:08,437
+In cassa dovrebbero esserci
+801 euro. Ce ne sono 789.
+
+3
+00:00:08,517 --> 00:00:13,532
+Mancano dodici euro, e in sala dodici
+persone hanno venduto biglietti.
+
+4
+00:00:13,612 --> 00:00:18,703
+Chi ha sbagliato? In questo video
+lo scopriamo, in meno di un minuto.
+
+5
+00:00:18,783 --> 00:00:24,026
+Ma è possibile solo perché il lavoro
+è stato fatto prima della vendita.
+
+6
+00:00:24,106 --> 00:00:29,578
+Vedrà come preparare gli elenchi,
+dividere i biglietti e chiudere i conti.
+
+7
+00:00:29,658 --> 00:00:35,433
+Il caso è inventato: un club di
+pattinaggio vuole pattini da prestare.
+
+8
+00:00:35,513 --> 00:00:41,420
+Ha 600 biglietti a 1 euro e 50,
+e dodici persone che vendono.
+
+9
+00:00:41,500 --> 00:00:47,065
+Cominci dalla divisione. 600 biglietti
+per dodici persone: 50 a testa.
+
+10
+00:00:47,145 --> 00:00:52,091
+Non dia biglietti a caso.
+Dia sempre numeri di seguito.
+
+11
+00:00:52,171 --> 00:00:57,426
+Con numeri di seguito, basta una
+riga per dire cosa ha preso ognuno.
+
+12
+00:00:57,506 --> 00:01:02,065
+Il Generatore di lotteria fa la
+divisione per lei, con un solo campo.
+
+13
+00:01:02,145 --> 00:01:05,932
+In «Massimo di numeri
+per file» scriviamo 50.
+
+14
+00:01:06,012 --> 00:01:10,803
+Il riepilogo ora dice 12 PDF.
+Un file per ogni persona.
+
+15
+00:01:10,883 --> 00:01:16,216
+Il primo va da 1 a 50, il secondo
+da 51 a 100, e così fino a 600.
+
+16
+00:01:16,296 --> 00:01:21,043
+Generiamo, stampiamo e
+facciamo dodici blocchetti.
+
+17
+00:01:22,543 --> 00:01:27,103
+Ora il foglio più importante,
+e il generatore glielo fa.
+
+18
+00:01:27,183 --> 00:01:31,587
+In «Biglietti per blocchetto» scriva
+50 e clicchi su questo pulsante:
+
+19
+00:01:31,667 --> 00:01:33,520
+«Foglio di consegna (PDF)».
+
+20
+00:01:33,600 --> 00:01:38,005
+Esce una riga per blocchetto,
+con il primo e l'ultimo numero.
+
+21
+00:01:38,085 --> 00:01:43,650
+E spazio per venditore,
+data, venduti, resi e sigla.
+
+22
+00:01:43,730 --> 00:01:48,521
+La persona sigla quando prende il
+blocchetto, e si annota il reso.
+
+23
+00:01:48,601 --> 00:01:53,083
+Sembra tanto per una lotteria.
+Alle undici di sera ringrazierà.
+
+24
+00:01:53,163 --> 00:01:58,264
+E se qualcuno vende tutto e ne vuole
+altri? Non dal blocchetto del vicino.
+
+25
+00:01:58,344 --> 00:02:03,135
+Chieda un blocchetto a chi ha smesso
+di vendere e firmate lo scambio.
+
+26
+00:02:03,215 --> 00:02:09,120
+Così ogni numero ha sempre
+un solo responsabile.
+
+27
+00:02:09,200 --> 00:02:15,459
+Chi vende ha bisogno del suo
+elenco. Lo fa questo pulsante:
+
+28
+00:02:15,539 --> 00:02:17,656
+«Foglio di controllo (PDF)».
+
+29
+00:02:17,736 --> 00:02:24,079
+Una riga per biglietto, con spazio
+per nome, contatto e pagamento.
+
+30
+00:02:24,159 --> 00:02:28,643
+Se chiede tutto, escono
+i 600 numeri di seguito.
+
+31
+00:02:28,723 --> 00:02:34,897
+Per un solo blocchetto,
+cambi i numeri prima di cliccare.
+
+32
+00:02:34,977 --> 00:02:39,546
+Da 1 a 50 sono due pagine:
+36 righe ciascuna.
+
+33
+00:02:39,626 --> 00:02:44,955
+Poi da 51 a 100, e fino all'ultimo
+blocchetto. Dodici volte.
+
+34
+00:02:45,035 --> 00:02:51,279
+Alla fine rimetta da 1 a 600,
+per non sbagliare più avanti.
+
+35
+00:02:51,359 --> 00:02:56,350
+Unisca ogni elenco al suo blocchetto.
+Vanno sempre insieme.
+
+36
+00:02:56,430 --> 00:03:04,020
+E si scriva solo il necessario:
+un nome e un contatto, nient'altro.
+
+37
+00:03:04,100 --> 00:03:08,741
+Se si vende a un banco con
+computer, c'è un altro modo.
+
+38
+00:03:08,821 --> 00:03:14,072
+Il pulsante «Esporta elenco» dà
+lo stesso elenco per Excel o Calc.
+
+39
+00:03:14,152 --> 00:03:19,631
+Ha una riga per biglietto,
+con Nome, Contatto e Pagato vuoti.
+
+40
+00:03:19,711 --> 00:03:24,580
+Compili una riga per vendita
+e metta una x sul pagamento.
+
+41
+00:03:24,660 --> 00:03:29,682
+Il vantaggio è il filtro:
+con due clic vede chi deve pagare.
+
+42
+00:03:29,762 --> 00:03:35,317
+Scelga un solo modo. Due elenchi
+insieme finiscono sempre diversi.
+
+43
+00:03:35,397 --> 00:03:40,320
+Una persona scrive,
+e le altre chiedono a lei.
+
+44
+00:03:40,400 --> 00:03:45,692
+Prima di vendere, conti le monete
+per il resto e annoti la somma.
+
+45
+00:03:45,772 --> 00:03:51,447
+Quei soldi non sono della lotteria.
+Se li mescola, i conti non tornano.
+
+46
+00:03:51,527 --> 00:03:54,824
+Quando vende, l'ordine dei gesti conta.
+
+47
+00:03:54,904 --> 00:04:00,042
+Prima i soldi, poi la riga sull'elenco,
+e solo alla fine il biglietto.
+
+48
+00:04:00,122 --> 00:04:04,724
+Chi stacca prima il biglietto
+si dimentica la riga.
+
+49
+00:04:04,804 --> 00:04:09,482
+Nel blocchetto resta la matrice,
+con lo stesso numero del biglietto.
+
+50
+00:04:09,562 --> 00:04:14,777
+È la seconda prova: se l'elenco
+si bagna, parlano le matrici.
+
+51
+00:04:14,857 --> 00:04:18,921
+E quando qualcuno dice
+«pago domani»? Succede sempre.
+
+52
+00:04:19,001 --> 00:04:24,369
+Scriva il nome, lasci vuoto il
+pagamento e tenga il biglietto.
+
+53
+00:04:24,449 --> 00:04:29,895
+Dica che il numero è riservato fino
+a sabato, poi torna in vendita.
+
+54
+00:04:29,975 --> 00:04:34,116
+Il biglietto passa di mano
+solo quando passano i soldi.
+
+55
+00:04:34,196 --> 00:04:40,220
+Ricordi bene questa frase.
+Ci servirà alle undici di sera.
+
+56
+00:04:40,300 --> 00:04:45,145
+Qualche acquirente perde il
+biglietto o dimentica il numero.
+
+57
+00:04:45,225 --> 00:04:49,548
+Per loro il generatore scrive un
+messaggio. Il pulsante è questo:
+
+58
+00:04:49,628 --> 00:04:52,459
+«Messaggio per l'acquirente (WhatsApp)».
+
+59
+00:04:52,539 --> 00:04:56,713
+Scriva il numero del biglietto,
+il nome e quando si estrae.
+
+60
+00:04:56,793 --> 00:05:00,145
+Sotto compare il testo, pronto da inviare.
+
+61
+00:05:00,225 --> 00:05:05,444
+Questo pulsante apre WhatsApp col
+messaggio: «Apri in WhatsApp».
+
+62
+00:05:05,524 --> 00:05:09,324
+È lei a scegliere la
+persona e a premere invia.
+
+63
+00:05:09,404 --> 00:05:14,324
+Il generatore non salva nome né
+numero, e non invia nulla da solo.
+
+64
+00:05:14,404 --> 00:05:21,720
+Lo invii solo dopo l'incasso:
+dice che il biglietto è confermato.
+
+65
+00:05:21,800 --> 00:05:26,089
+Non lasci i conti alla fine.
+Fissi un giorno alla settimana.
+
+66
+00:05:26,169 --> 00:05:31,608
+Quel giorno ognuno consegna i soldi
+e dice quanti biglietti ha venduto.
+
+67
+00:05:31,688 --> 00:05:37,357
+Faccia contare due persone,
+una dopo l'altra, senza dire la somma.
+
+68
+00:05:37,437 --> 00:05:41,036
+Se le due arrivano alla
+stessa cifra, è contato.
+
+69
+00:05:41,116 --> 00:05:45,865
+Il conto si fa nella «Calcolatrice della
+lotteria», più in basso nella pagina.
+
+70
+00:05:45,945 --> 00:05:48,854
+È «Riconciliare le vendite in contanti».
+
+71
+00:05:48,934 --> 00:05:54,373
+Qualcuno ha venduto 20 biglietti
+a 1 euro e 50 e consegna 30 euro.
+
+72
+00:05:54,453 --> 00:05:58,972
+Scriviamo i tre valori,
+e la pagina risponde: torna.
+
+73
+00:05:59,052 --> 00:06:03,341
+E se mancano o avanzano soldi,
+la pagina dice subito quanto.
+
+74
+00:06:03,421 --> 00:06:08,936
+Anche avanzare è un errore:
+di solito una vendita non scritta.
+
+75
+00:06:09,016 --> 00:06:13,765
+I soldi vanno in una busta,
+con data e somma fuori.
+
+76
+00:06:13,845 --> 00:06:17,214
+Così nessun errore ha più di sette giorni.
+
+77
+00:06:17,294 --> 00:06:23,620
+Un errore di una settimana si
+ricorda. Uno di due mesi, no.
+
+78
+00:06:23,700 --> 00:06:28,393
+Il giorno prima dell'estrazione
+tornano tutti i blocchetti.
+
+79
+00:06:28,473 --> 00:06:32,358
+Conti prima gli invenduti:
+il club ne ha 66.
+
+80
+00:06:32,438 --> 00:06:35,589
+Su 600 ne sono rimasti 66: venduti 534.
+
+81
+00:06:35,669 --> 00:06:40,802
+Scriva i numeri rimasti.
+Quelli di seguito in un intervallo.
+
+82
+00:06:40,882 --> 00:06:44,914
+Aggiunga i biglietti rovinati,
+che sono annullati.
+
+83
+00:06:44,994 --> 00:06:49,613
+E quelli promessi?
+O si pagano oggi, o non entrano.
+
+84
+00:06:49,693 --> 00:06:54,533
+Lo decida prima e lo dica a chi
+vende. Dopo sarebbe ingiusto.
+
+85
+00:06:54,613 --> 00:06:59,893
+Questa lista va nel campo «Salta numeri»,
+nella pagina di estrazione.
+
+86
+00:06:59,973 --> 00:07:06,093
+La mostri a tutti prima di
+estrarre, e non la tocchi più.
+
+87
+00:07:06,173 --> 00:07:09,690
+Se ha compilato l'elenco al
+computer, c'è una scorciatoia:
+
+88
+00:07:09,770 --> 00:07:12,334
+«Partecipano solo i numeri di un elenco».
+
+89
+00:07:12,414 --> 00:07:16,960
+Apra il file e scelga le
+righe col pagamento compilato.
+
+90
+00:07:17,040 --> 00:07:23,820
+Entrano solo i biglietti pagati,
+e i nomi restano sul suo dispositivo.
+
+91
+00:07:23,900 --> 00:07:28,431
+Torniamo alla cassa.
+534 biglietti, a 1 euro e 50 l'uno.
+
+92
+00:07:28,511 --> 00:07:34,468
+Nella calcolatrice:
+534 venduti e 789 euro in mano.
+
+93
+00:07:34,968 --> 00:07:38,654
+Dovevano essere 801 euro.
+La pagina dice che ne mancano 12.
+
+94
+00:07:38,734 --> 00:07:40,882
+Dodici euro sono otto biglietti.
+
+95
+00:07:40,962 --> 00:07:46,339
+Non cerchiamo più soldi.
+Cerchiamo otto righe in un elenco.
+
+96
+00:07:46,419 --> 00:07:51,564
+Nell'ultima settimana, di fretta,
+nessuno ha contato a blocchetti.
+
+97
+00:07:51,644 --> 00:07:55,561
+Facciamo ora i conti, col foglio
+di consegna dei blocchetti.
+
+98
+00:07:55,641 --> 00:08:00,479
+Per ogni blocchetto: 50,
+meno i resi, a 1 euro e 50 l'uno.
+
+99
+00:08:00,559 --> 00:08:06,243
+Se coincide con la sua busta,
+si passa al successivo.
+
+100
+00:08:06,323 --> 00:08:10,393
+Undici blocchetti tornano.
+Il settimo, da 301 a 350, no.
+
+101
+00:08:10,473 --> 00:08:15,541
+Ha venduto i 50 biglietti:
+doveva 75 euro. Ne ha consegnati 63.
+
+102
+00:08:15,621 --> 00:08:20,690
+Apriamo il suo elenco:
+otto righe con nome e senza spunta.
+
+103
+00:08:20,770 --> 00:08:24,456
+Sono otto biglietti di chi
+ha detto «pago domani».
+
+104
+00:08:24,536 --> 00:08:27,837
+Nessuno ha preso soldi.
+Qualcuno è stato gentile
+
+105
+00:08:27,917 --> 00:08:31,757
+e ha dato i biglietti prima di incassare.
+
+106
+00:08:31,837 --> 00:08:36,368
+Sono otto telefonate, e la cassa
+torna prima dell'estrazione.
+
+107
+00:08:36,448 --> 00:08:40,287
+Senza gli elenchi, era un
+sospetto su dodici persone.
+
+108
+00:08:40,367 --> 00:08:47,400
+Con loro è una chiacchierata tra
+amici e un avviso per la prossima.
+
+109
+00:08:47,900 --> 00:08:52,960
+Consegnati i premi, faccia un
+foglio finale con quattro numeri.
+
+110
+00:08:53,040 --> 00:08:57,377
+Biglietti venduti, soldi ricevuti,
+costi e quanto è avanzato.
+
+111
+00:08:57,457 --> 00:09:02,589
+Quel foglio si mostra a tutti,
+e aiuta per l'anno prossimo.
+
+112
+00:09:02,669 --> 00:09:07,874
+Gli elenchi hanno nomi e contatti.
+Quando non servono, li distrugga.
+
+113
+00:09:07,954 --> 00:09:13,159
+Se l'associazione deve conservare
+documenti, chieda per quanto.
+
+114
+00:09:13,239 --> 00:09:18,372
+In breve: un blocchetto e un
+elenco a testa, numeri di seguito.
+
+115
+00:09:18,452 --> 00:09:22,644
+Prima i soldi, poi la riga,
+e solo alla fine il biglietto.
+
+116
+00:09:22,724 --> 00:09:27,422
+Conti ogni settimana, e la lista
+degli avanzi prima dell'estrazione.
+
+117
+00:09:27,502 --> 00:09:32,272
+I link al generatore e alla
+calcolatrice sono nella descrizione.
+
+118
+00:09:32,352 --> 00:09:37,400
+Buone vendite, e che la
+cassa torni al primo colpo.

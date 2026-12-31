@@ -1,0 +1,579 @@
+1
+00:00:00,000 --> 00:00:05,167
+Il est 23 heures, et le trésorier
+compte l'argent pour la troisième fois.
+
+2
+00:00:05,247 --> 00:00:08,437
+Il devrait y avoir 801 euros
+en caisse. Il y en a 789.
+
+3
+00:00:08,517 --> 00:00:13,532
+Il manque douze euros, et douze personnes
+dans la salle ont vendu des billets.
+
+4
+00:00:13,612 --> 00:00:18,703
+Qui s'est trompé ? Cette vidéo
+le trouve, en moins d'une minute.
+
+5
+00:00:18,783 --> 00:00:24,026
+Mais c'est possible parce que le travail
+a été fait avant la première vente.
+
+6
+00:00:24,106 --> 00:00:29,578
+Vous verrez comment préparer les listes,
+répartir et boucler les comptes.
+
+7
+00:00:29,658 --> 00:00:35,433
+Cas inventé : un club de patinage
+veut des patins à prêter.
+
+8
+00:00:35,513 --> 00:00:41,420
+Il a 600 billets à 1 euro
+50, et douze vendeurs.
+
+9
+00:00:41,500 --> 00:00:47,065
+D'abord le partage. 600 billets
+pour douze personnes : 50 chacune.
+
+10
+00:00:47,145 --> 00:00:52,091
+Pas de billets au hasard. Donnez
+toujours des numéros qui se suivent.
+
+11
+00:00:52,171 --> 00:00:57,426
+Ainsi, une ligne suffit pour
+dire ce que chacun a pris.
+
+12
+00:00:57,506 --> 00:01:02,065
+Le Générateur de tombola fait ce
+partage pour vous, avec un seul champ.
+
+13
+00:01:02,145 --> 00:01:05,932
+Dans « Maximum de numéros
+par fichier », on écrit 50.
+
+14
+00:01:06,012 --> 00:01:10,803
+Le résumé annonce 12 PDF.
+Un fichier par personne.
+
+15
+00:01:10,883 --> 00:01:16,216
+Le premier va de 1 à 50, le deuxième
+de 51 à 100, et ainsi jusqu'à 600.
+
+16
+00:01:16,296 --> 00:01:21,043
+On génère, on imprime et
+on fait douze carnets.
+
+17
+00:01:22,543 --> 00:01:27,103
+La feuille la plus importante,
+et le générateur vous la fait.
+
+18
+00:01:27,183 --> 00:01:31,587
+Dans « Billets par carnet »,
+écrivez 50 et cliquez ici :
+
+19
+00:01:31,667 --> 00:01:33,520
+« Feuille de remise (PDF) ».
+
+20
+00:01:33,600 --> 00:01:38,005
+Une ligne par carnet, avec le
+premier et le dernier numéro.
+
+21
+00:01:38,085 --> 00:01:43,650
+Et la place du vendeur, de la date,
+des vendus, rendus et de la signature.
+
+22
+00:01:43,730 --> 00:01:48,521
+La personne signe en prenant le
+carnet, et on note les retours.
+
+23
+00:01:48,601 --> 00:01:53,083
+Ça semble beaucoup.
+Vous serez content à 23 heures.
+
+24
+00:01:53,163 --> 00:01:58,264
+Quelqu'un a tout vendu et en veut
+plus ? Pas le carnet du voisin.
+
+25
+00:01:58,344 --> 00:02:03,135
+Reprenez un carnet à qui a arrêté
+de vendre et signez l'échange.
+
+26
+00:02:03,215 --> 00:02:09,120
+Ainsi, chaque numéro n'a
+toujours qu'un seul responsable.
+
+27
+00:02:09,200 --> 00:02:15,459
+Chaque vendeur a besoin de
+sa liste. Ce bouton la fait :
+
+28
+00:02:15,539 --> 00:02:17,656
+« Feuille de suivi (PDF) ».
+
+29
+00:02:17,736 --> 00:02:24,079
+Une ligne par billet,
+avec nom, contact et paiement.
+
+30
+00:02:24,159 --> 00:02:28,643
+La liste complète donne
+les 600 numéros à la suite.
+
+31
+00:02:28,723 --> 00:02:34,897
+Pour un seul carnet, changez
+les numéros avant de cliquer.
+
+32
+00:02:34,977 --> 00:02:39,546
+De 1 à 50, deux pages : 36 lignes chacune.
+
+33
+00:02:39,626 --> 00:02:44,955
+Puis de 51 à 100, et jusqu'au
+dernier carnet. Douze fois.
+
+34
+00:02:45,035 --> 00:02:51,279
+À la fin, remettez de 1 à 600,
+pour ne pas vous tromper.
+
+35
+00:02:51,359 --> 00:02:56,350
+Attachez chaque liste à son carnet.
+Ils vont toujours ensemble.
+
+36
+00:02:56,430 --> 00:03:04,020
+Et qu'on n'écrive que l'utile :
+un nom et un contact, rien de plus.
+
+37
+00:03:04,100 --> 00:03:08,741
+Si on vend à un stand avec ordinateur,
+il y a une autre façon.
+
+38
+00:03:08,821 --> 00:03:14,072
+Le bouton « Exporter la liste » donne
+la même liste pour Excel ou Calc.
+
+39
+00:03:14,152 --> 00:03:19,631
+Une ligne par billet, avec
+Nom, Contact et Payé vides.
+
+40
+00:03:19,711 --> 00:03:24,580
+Une ligne par vente, et un x
+dans la colonne du paiement.
+
+41
+00:03:24,660 --> 00:03:29,682
+L'atout, c'est le filtre :
+en deux clics, les impayés.
+
+42
+00:03:29,762 --> 00:03:35,317
+Choisissez une seule méthode. Deux
+listes finissent toujours différentes.
+
+43
+00:03:35,397 --> 00:03:40,320
+Une personne écrit,
+et les autres lui demandent.
+
+44
+00:03:40,400 --> 00:03:45,692
+Avant d'aller vendre, comptez
+la monnaie et notez la somme.
+
+45
+00:03:45,772 --> 00:03:51,447
+Cet argent n'est pas à la tombola.
+Mélangé, rien ne tombe jamais juste.
+
+46
+00:03:51,527 --> 00:03:54,824
+À la vente, l'ordre des gestes compte.
+
+47
+00:03:54,904 --> 00:04:00,042
+D'abord l'argent, puis la ligne
+sur la liste, et enfin le billet.
+
+48
+00:04:00,122 --> 00:04:04,724
+Qui détache le billet d'abord
+oublie d'écrire la ligne.
+
+49
+00:04:04,804 --> 00:04:09,482
+Au carnet reste le talon,
+avec le numéro du billet parti.
+
+50
+00:04:09,562 --> 00:04:14,777
+C'est la seconde preuve :
+liste mouillée, les talons racontent.
+
+51
+00:04:14,857 --> 00:04:18,921
+Et quand on vous dit « je te paie
+demain » ? Ça arrive toujours.
+
+52
+00:04:19,001 --> 00:04:24,369
+Notez le nom, laissez le paiement
+vide et gardez le billet.
+
+53
+00:04:24,449 --> 00:04:29,895
+Dites que le numéro est réservé
+jusqu'à samedi, puis remis en vente.
+
+54
+00:04:29,975 --> 00:04:34,116
+Le billet ne change de main
+que quand l'argent aussi.
+
+55
+00:04:34,196 --> 00:04:40,220
+Retenez bien cette phrase.
+Elle servira à 23 heures.
+
+56
+00:04:40,300 --> 00:04:45,145
+Des acheteurs perdent le billet,
+ou oublient le numéro.
+
+57
+00:04:45,225 --> 00:04:49,548
+Pour eux, le générateur écrit
+un message. Voici le bouton :
+
+58
+00:04:49,628 --> 00:04:52,459
+« Message pour l'acheteur (WhatsApp) ».
+
+59
+00:04:52,539 --> 00:04:56,713
+Le numéro du billet,
+le nom et la date du tirage.
+
+60
+00:04:56,793 --> 00:05:00,145
+Le texte apparaît dessous, prêt à envoyer.
+
+61
+00:05:00,225 --> 00:05:05,444
+Ce bouton ouvre WhatsApp avec le
+message : « Ouvrir dans WhatsApp ».
+
+62
+00:05:05,524 --> 00:05:09,324
+C'est vous qui choisissez
+la personne et envoyez.
+
+63
+00:05:09,404 --> 00:05:14,324
+Le générateur ne garde ni nom ni
+numéro, et n'envoie rien seul.
+
+64
+00:05:14,404 --> 00:05:21,720
+Envoyez après le paiement :
+le texte dit que le billet est confirmé.
+
+65
+00:05:21,800 --> 00:05:26,089
+Ne laissez pas les comptes à la fin.
+Fixez un jour par semaine.
+
+66
+00:05:26,169 --> 00:05:31,608
+Ce jour-là, chacun remet l'argent
+et dit ses billets vendus.
+
+67
+00:05:31,688 --> 00:05:37,357
+Faites compter deux personnes
+à la suite, sans dire la somme.
+
+68
+00:05:37,437 --> 00:05:41,036
+Si les deux trouvent pareil, c'est compté.
+
+69
+00:05:41,116 --> 00:05:45,865
+Le calcul se fait dans le « Calculateur
+de tombola », plus bas sur la page.
+
+70
+00:05:45,945 --> 00:05:48,854
+C'est « Rapprocher les
+ventes en espèces ».
+
+71
+00:05:48,934 --> 00:05:54,373
+Quelqu'un a vendu 20 billets
+à 1 euro 50 et remet 30 euros.
+
+72
+00:05:54,453 --> 00:05:58,972
+On saisit les trois valeurs :
+la page dit que c'est juste.
+
+73
+00:05:59,052 --> 00:06:03,341
+Et s'il manque ou reste de
+l'argent, la page dit combien.
+
+74
+00:06:03,421 --> 00:06:08,936
+Un surplus est aussi une erreur :
+souvent une vente non notée.
+
+75
+00:06:09,016 --> 00:06:13,765
+L'argent va dans une enveloppe,
+date et somme écrites dessus.
+
+76
+00:06:13,845 --> 00:06:17,214
+Ainsi, aucune erreur
+n'a plus de sept jours.
+
+77
+00:06:17,294 --> 00:06:23,620
+Une erreur d'une semaine,
+on s'en souvient. Pas de deux mois.
+
+78
+00:06:23,700 --> 00:06:28,393
+La veille du tirage, tous les
+carnets reviennent, vendus ou non.
+
+79
+00:06:28,473 --> 00:06:32,358
+Comptez d'abord les invendus :
+le club en a 66.
+
+80
+00:06:32,438 --> 00:06:35,589
+Sur 600, il en reste 66 : 534 vendus.
+
+81
+00:06:35,669 --> 00:06:40,802
+Notez les numéros restants.
+Ceux qui se suivent, en intervalle.
+
+82
+00:06:40,882 --> 00:06:44,914
+Ajoutez les billets abîmés,
+qui sont annulés.
+
+83
+00:06:44,994 --> 00:06:49,613
+Et ceux promis ? Payés aujourd'hui,
+ou ils ne comptent pas.
+
+84
+00:06:49,693 --> 00:06:54,533
+Décidez-le avant et dites-le aux
+vendeurs. Après, c'est injuste.
+
+85
+00:06:54,613 --> 00:06:59,893
+Cette liste va dans le champ « Ignorer
+des numéros », à la page de tirage.
+
+86
+00:06:59,973 --> 00:07:06,093
+Montrez-la à tous avant de
+tirer, et n'y touchez plus.
+
+87
+00:07:06,173 --> 00:07:09,690
+Si la liste est sur ordinateur,
+il y a un raccourci :
+
+88
+00:07:09,770 --> 00:07:12,334
+« Seuls les numéros d'une
+liste participent ».
+
+89
+00:07:12,414 --> 00:07:16,960
+Ouvrez le fichier et prenez
+les lignes au paiement rempli.
+
+90
+00:07:17,040 --> 00:07:23,820
+Seuls les billets payés participent,
+et les noms restent chez vous.
+
+91
+00:07:23,900 --> 00:07:28,431
+Retour à la caisse :
+534 billets à 1 euro 50.
+
+92
+00:07:28,511 --> 00:07:34,468
+Dans le calculateur,
+534 vendus et 789 euros en main.
+
+93
+00:07:34,968 --> 00:07:38,654
+Il faudrait 801 euros.
+La page dit qu'il en manque 12.
+
+94
+00:07:38,734 --> 00:07:40,882
+Douze euros, c'est huit billets.
+
+95
+00:07:40,962 --> 00:07:46,339
+On ne cherche donc plus de l'argent,
+mais huit lignes sur une liste.
+
+96
+00:07:46,419 --> 00:07:51,564
+La dernière semaine, pressés,
+personne n'a compté carnet par carnet.
+
+97
+00:07:51,644 --> 00:07:55,561
+On le fait maintenant, avec la
+feuille de remise des carnets.
+
+98
+00:07:55,641 --> 00:08:00,479
+Par carnet : 50, moins
+les rendus, à 1 euro 50.
+
+99
+00:08:00,559 --> 00:08:06,243
+Si ça correspond à son enveloppe,
+on passe au suivant.
+
+100
+00:08:06,323 --> 00:08:10,393
+Onze carnets sont justes.
+Le septième, de 301 à 350, non.
+
+101
+00:08:10,473 --> 00:08:15,541
+Il a vendu les 50 billets :
+75 euros dus. Il en a remis 63.
+
+102
+00:08:15,621 --> 00:08:20,690
+On ouvre sa liste : huit lignes
+avec un nom et sans coche.
+
+103
+00:08:20,770 --> 00:08:24,456
+Huit billets de gens qui ont
+dit « je te paie demain ».
+
+104
+00:08:24,536 --> 00:08:27,837
+Personne n'a pris d'argent.
+Quelqu'un a été gentil
+
+105
+00:08:27,917 --> 00:08:31,757
+et a donné les billets avant d'être payé.
+
+106
+00:08:31,837 --> 00:08:36,368
+Huit coups de fil, et la caisse
+est juste avant le tirage.
+
+107
+00:08:36,448 --> 00:08:40,287
+Sans les listes,
+on soupçonnait douze personnes.
+
+108
+00:08:40,367 --> 00:08:47,400
+Avec, c'est une discussion entre
+amis et une leçon pour la suite.
+
+109
+00:08:47,900 --> 00:08:52,960
+Les lots remis, faites une feuille
+finale avec quatre chiffres.
+
+110
+00:08:53,040 --> 00:08:57,377
+Billets vendus, argent reçu,
+coûts et ce qui reste.
+
+111
+00:08:57,457 --> 00:09:02,589
+Cette feuille se montre à tous,
+et aide pour l'an prochain.
+
+112
+00:09:02,669 --> 00:09:07,874
+Les listes ont des noms et contacts.
+Inutiles, détruisez-les.
+
+113
+00:09:07,954 --> 00:09:13,159
+Si votre association doit archiver,
+demandez combien de temps.
+
+114
+00:09:13,239 --> 00:09:18,372
+En bref : un carnet et une liste
+par personne, numéros à la suite.
+
+115
+00:09:18,452 --> 00:09:22,644
+D'abord l'argent, puis la
+ligne, et enfin le billet.
+
+116
+00:09:22,724 --> 00:09:27,422
+Comptes chaque semaine, et liste
+des restants avant le tirage.
+
+117
+00:09:27,502 --> 00:09:32,272
+Les liens du générateur et du
+calculateur sont en description.
+
+118
+00:09:32,352 --> 00:09:37,400
+Bonnes ventes, et que la caisse
+tombe juste du premier coup.

@@ -1,0 +1,119 @@
+001| Jemand zieht einen Zettel, und der Preis geht an den Cousin des Vorsitzenden.
+002| Es war Glück. Aber wer im Saal glaubt das?
+003| Bei einer Schüssel voller Zettel gibt es nur das Wort der Veranstalter.
+004| In diesem Video ziehen wir so, dass jeder es daheim wiederholen kann.
+005| Erst sehen wir, warum das geht. Dann ziehen wir einen Preis, dann drei.
+006| Wir nutzen die Seite {t:web_sorteio} im {n:app_nome}, ohne Konto.
+007| Vergessen Sie kurz die Computer und denken Sie an ein Rezept.
+008| Gleiche Zutaten und Schritte ergeben immer denselben Kuchen.
+009| Hier gibt es drei: welche Nummern, wie viele gezogen werden und ein Code.
+010| Die Schritte sind öffentlich und auf der Website nachzulesen.
+011| Wer die drei Zutaten hat, kommt auf denselben Gewinner.
+012| Aber hier ist eine Falle, die man verstehen sollte.
+013| Ist das Rezept öffentlich, kann der Codewähler das Ergebnis wählen.
+014| Man müsste nur Codes probieren, bis die Nummer des Cousins kommt.
+015| Und niemand merkt es, denn die Rechnung stimmt ja.
+016| Also muss der Code zwei Bedingungen erfüllen.
+017| Niemand darf ihn wählen können, auch nicht die Veranstalter.
+018| Und niemand darf ihn kennen, bevor der Verkauf vorbei ist.
+019| Ein öffentlicher Dienst macht genau das: Er heißt drand.
+020| Mehrere Organisationen veröffentlichen gemeinsam regelmäßig Zufallswerte.
+021| Jeder Wert hat eine Rundennummer und bleibt für alle abrufbar.
+022| Kein Verein, keine Schule und keine Website wählt, was herauskommt.
+023| Ein Detail: Beim Klick verbindet sich Ihr Browser mit diesem Dienst.
+024| Die Seite sagt Ihnen das hier, bevor es passiert.
+025| Unser Beispiel ist erfunden: ein Radsportverein mit 800 Losen.
+026| Preise: ein Fahrrad, ein Helm und eine Thermosflasche.
+027| Vor dem ersten Los schreibt der Verein vier Dinge auf und zeigt sie allen.
+028| Wer das Blatt liest, muss die Ziehung ohne Anruf wiederholen können.
+029| Wann gezogen wird: Sonntag um fünf im Vereinsheim.
+030| Woher der Code kommt: von drand, einmal angefordert, zu dieser Zeit.
+031| Welche Nummern: nur die verkauften Lose.
+032| Und was mit einem Preis passiert, den keiner abholt.
+033| „Nur einmal“ ist das Wichtigste auf dieser Liste.
+034| Der Knopf holt immer den neuesten Code. Später klicken bringt einen anderen.
+035| Klicken, bis es passt, heißt wählen. Dann wären wir wieder am Anfang.
+036| Zeigen Sie die Methode auch der Genehmigungsstelle, vor dem Verkauf.
+037| Fragen Sie bei der Gemeinde: Es kann Regeln für die Ziehung geben.
+038| Sonntag. Bevor jemand den Computer anfasst, ist Verkaufsschluss.
+039| Die Abschnitte werden gezählt: Welche Nummern bleiben draußen?
+040| Verkauft wurden 1 bis 611, außer der 13, die zerrissen ist.
+041| Auf der Seite erste und letzte Nummer eintragen: 1 und 800.
+042| Bei {t:web_saltar} kommt raus: 13, Komma, 612 Strich 800.
+043| Ein Bereich mit Bindestrich. Nicht einzeln auflisten.
+044| Wurde lückenhaft verkauft, nehmen Sie sich Zeit für diese Liste.
+045| Zwei Personen prüfen sie an den Abschnitten: eine liest, eine hakt ab.
+046| Liste laut vorlesen und fragen, ob jemand etwas zu korrigieren hat.
+047| Jetzt oder nie: Spätere Änderungen ändern das Ergebnis.
+048| Es gibt einen anderen Weg, gut bei vielen Lücken:
+049| {t:web_sorteio_lista}.
+050| Sie öffnen die Losliste, wählen die Nummernspalte und die Zeilen.
+051| Zum Beispiel nur die mit ausgefüllter Zahlungsspalte.
+052| Die Liste wird auf Ihrem Gerät gelesen: Namen werden nicht gesendet.
+053| Die Seite sagt, wie viele teilnehmen, und zeigt eine Art Siegel.
+054| Sagen Sie auch das Siegel an: Jede Änderung der Liste ändert es.
+055| Fangen wir einfach an: nur ein Preis.
+056| Bei {t:web_sorteio_quantos} bleibt 1. Es ist fünf Uhr.
+057| Wir klicken einmal auf {t:web_sorteio_drand}.
+058| Nun stehen im Feld drand, die Rundennummer und ein langer Wert.
+059| Live? Zeigen Sie allen den Code und fotografieren Sie ihn.
+060| Erst dann klicken wir auf {t:web_sorteio_sortear}.
+061| Der Gewinner. Diese Nummer hängt von niemandem im Saal mehr ab.
+062| Mit denselben Daten kommt dasselbe heraus. Probieren wir es.
+063| Und bei mehreren Preisen? Es gibt zwei Wege.
+064| Am schnellsten: drei Nummern auf einmal, mit einem Code.
+065| Sie kommen der Reihe nach: die erste für den ersten Preis, und so weiter.
+066| Mehr Spannung: ein Code für jeden Preis.
+067| Wir schalten die Option {t:web_sorteio_premios} ein.
+068| Mit {t:web_sorteio_premio_mais} bis es drei sind.
+069| Erster Code, eine Minute warten, zweiter Code.
+070| Zeit für drand für einen neuen Wert, und für den Saal zum Klatschen.
+071| Kündigen Sie auch diese Uhrzeiten vorher an.
+072| Mit drei Codes an Ort und Stelle ziehen wir.
+073| Eine Nummer, die schon gewonnen hat, kommt nicht noch einmal.
+074| Gibt es einen Beamer, den Titel eintippen und diesen Knopf klicken:
+075| {t:web_palco_abrir}.
+076| Der Bildschirm zählt herunter und zeigt jede Gewinnernummer, Preis für Preis.
+077| Der Knopf {t:web_sorteio_ler_voz} hilft in lauten Sälen.
+078| Und {t:web_palco_seguinte} geht zum folgenden Preis.
+079| Gewinner stehen fest. Nun die überzeugen, die nicht dabei waren.
+080| Jetzt kommt, was keine Zettelschüssel kann.
+081| Wir klicken auf {t:web_copiar_ligacao} und schicken ihn an ein anderes Handy.
+082| Der Link enthält Nummern, übersprungene Liste und Codes.
+083| Dieses Handy hat neu gerechnet und dieselben Gewinner erhalten.
+084| Ändern Sie ein Zeichen im Code: Das Ergebnis wird völlig anders.
+085| Wer dem Link nicht traut, tippt alles ein und klickt selbst.
+086| Und wer der Website nicht traut, folgt der Methode in einem anderen Programm.
+087| Die Erklärung gibt es druckfertig im Leitfaden, für alle, die fragen.
+088| Nun das Fahrrad. Dafür gibt es die {t:web_cartao_titulo}.
+089| Preis eintippen, Nummer und Design wählen.
+090| Wählen Sie das Design der Lose, dann passt alles zusammen.
+091| Eine Seite zum Projizieren oder Drucken fürs Foto.
+092| Vor dem Applaus das Los mit dem Abschnitt vergleichen.
+093| Dann schickt {t:web_sorteio_partilhar} Nummern und Link an die Gruppe.
+094| Manche Fragen kommen immer. Gut, die Antworten parat zu haben.
+095| Erstens: Was, wenn um fünf das Internet ausfällt?
+096| Antwortet drand nicht, meldet die Seite das, und Sie versuchen es erneut.
+097| Vorher absprechen, was dann passiert, etwa eine halbe Stunde warten.
+098| Nie vor allen Leuten einen Code erfinden.
+099| Zweitens: Serien A und B mit denselben Nummern?
+100| Diese Seite zieht Nummern, keine Buchstaben. Die 42 kann zweien gehören.
+101| Am einfachsten: ein Preis je Serie, einzeln gezogen.
+102| Noch nicht gedruckt? Dann durchgehend nummerieren, ohne Serien.
+103| Drittens: Was, wenn der Gewinner nicht im Saal ist?
+104| Dafür ist die Verkaufsliste da, mit Name und Kontakt.
+105| Meldet sich niemand, gilt die Regel auf dem Plakat.
+106| Nicht neu ziehen, nur damit der Abend endet.
+107| Zum Schluss, was diese Seite nicht ist.
+108| Sie ersetzt keine Genehmigung und gibt der Ziehung keine Rechtskraft.
+109| Mancherorts wird eine andere Methode oder eine Jury verlangt.
+110| Sie weiß auch nicht, was verkauft ist. Die Liste ist Ihre und muss stimmen.
+111| Sie nimmt den Veranstaltern die Wahl aus der Hand.
+112| Kurz: Zeit ansagen, Liste schließen, Code nur einmal holen.
+113| Und den Link teilen, damit jeder nachrechnen kann.
+114| Vorher proben: irgendein Wort als Code eintippen und ziehen.
+115| Mit den Helfern, am Computer und im Ziehungsraum.
+116| Reicht das Internet dorthin? Liest die letzte Reihe die Zahlen?
+117| Dann alles löschen, damit die Probe nicht mit der Ziehung verwechselt wird.
+118| Der ganze Leitfaden steht unten. Probieren Sie heute eine Übungsziehung.
+119| So müssen Sie am großen Tag nur noch an den Applaus denken.

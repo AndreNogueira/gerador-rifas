@@ -1,0 +1,548 @@
+1
+00:00:00,000 --> 00:00:04,857
+Dit is een vel met vijf genummerde
+loten, elk met een strook.
+
+2
+00:00:04,937 --> 00:00:09,421
+Over tien minuten weet je hoe
+je er driehonderd zo maakt.
+
+3
+00:00:09,501 --> 00:00:14,957
+En niet alleen printen: je weet welke
+prijs je vraagt, wie welk nummer heeft
+
+4
+00:00:15,037 --> 00:00:18,996
+en hoe je trekt zonder dat
+iemand aan de uitslag twijfelt.
+
+5
+00:00:19,076 --> 00:00:24,308
+We maken een hele loterij, van begin
+tot eind, met de Loterijgenerator.
+
+6
+00:00:24,388 --> 00:00:28,572
+Hij werkt in je browser, zonder
+account en zonder iets te installeren.
+
+7
+00:00:28,652 --> 00:00:34,557
+Ons verzonnen voorbeeld: een theatergroep
+wil nieuwe kostuums voor een stuk.
+
+8
+00:00:34,637 --> 00:00:40,620
+Ze moeten 300 euro ophalen en
+de première is over een maand.
+
+9
+00:00:40,700 --> 00:00:45,034
+Voor je de computer openklapt,
+zijn er vier dingen te beslissen.
+
+10
+00:00:45,114 --> 00:00:51,024
+Eerst de prijzen. De groep heeft er drie:
+een mand, een etentje en een boek.
+
+11
+00:00:51,104 --> 00:00:57,250
+Dan de trekkingsdatum: op de avond
+van de première, voor het publiek.
+
+12
+00:00:57,330 --> 00:01:01,743
+Ten derde de vergunning, en die
+kan niet tot het laatst wachten.
+
+13
+00:01:01,823 --> 00:01:07,969
+Vraag bij de gemeente of jouw
+loterij een vergunning nodig heeft.
+
+14
+00:01:08,049 --> 00:01:11,831
+De regels verschillen per
+land en per soort loterij.
+
+15
+00:01:11,911 --> 00:01:14,511
+En een antwoord kan weken duren.
+
+16
+00:01:14,591 --> 00:01:17,900
+Dus eerst vragen, dan verkopen.
+
+17
+00:01:17,980 --> 00:01:22,708
+De vierde beslissing is de prijs,
+en daar hoef je niet naar te gissen.
+
+18
+00:01:22,788 --> 00:01:28,304
+De site heeft een pagina “Lotenrekenaar”,
+die het rekenwerk doet.
+
+19
+00:01:28,384 --> 00:01:34,057
+Bij “Kosten van de prijzen” vullen we
+90 euro in: het boek is geschonken.
+
+20
+00:01:34,137 --> 00:01:38,313
+Bij “Andere kosten” 30 euro,
+voor papier en inkt.
+
+21
+00:01:38,393 --> 00:01:41,703
+Een lot kost 2 euro en we maken er 300.
+
+22
+00:01:41,783 --> 00:01:46,274
+Nog één eerlijke vraag:
+hoeveel gaan we er echt verkopen?
+
+23
+00:01:46,354 --> 00:01:52,583
+Alles verkopen lukt bijna nooit,
+dus vullen we 70 procent in.
+
+24
+00:01:53,083 --> 00:01:58,126
+Verkoopt alles, dan int de groep 600
+euro en houdt 480 euro winst over.
+
+25
+00:01:58,206 --> 00:02:03,643
+Bij 70 procent is de winst 300 euro.
+Precies wat ze nodig hebben.
+
+26
+00:02:03,723 --> 00:02:08,608
+En kijk naar dit getal: met 60
+loten zijn de kosten al gedekt.
+
+27
+00:02:08,688 --> 00:02:13,101
+Vanaf lot 61 gaat alles wat
+binnenkomt naar de kostuums.
+
+28
+00:02:13,181 --> 00:02:18,697
+Was de winst te laag, dan pasten we
+nu de lotprijs of de prijzen aan.
+
+29
+00:02:18,777 --> 00:02:25,400
+Probeer twee of drie prijzen voor
+je verdergaat. Het kost niets.
+
+30
+00:02:25,900 --> 00:02:30,538
+Deze knop brengt ons naar de generator,
+met de 300 nummers al ingevuld.
+
+31
+00:02:30,618 --> 00:02:34,806
+De pagina heeft vier stappen,
+van boven naar beneden genummerd.
+
+32
+00:02:34,886 --> 00:02:39,674
+Eerst het ontwerp. Heb je een
+PDF-sjabloon, dan upload je dat hier.
+
+33
+00:02:39,754 --> 00:02:43,568
+Wij hebben er geen,
+dus openen we deze optie:
+
+34
+00:02:43,648 --> 00:02:47,863
+“Geen sjabloon? Kies een
+kant-en-klaar ontwerp”.
+
+35
+00:02:47,943 --> 00:02:53,629
+Er zijn 25 ontwerpen: voor Kerst,
+school, de brandweer, de zomer.
+
+36
+00:02:53,709 --> 00:02:57,448
+Voor een theatergroep past
+het ontwerp Cinema goed.
+
+37
+00:02:57,528 --> 00:03:03,215
+Bij “Loten per A4-vel” houden we 5:
+grote, goed leesbare loten.
+
+38
+00:03:03,295 --> 00:03:07,857
+Nu de titel, Premièreloterij,
+en de naam van de groep.
+
+39
+00:03:07,937 --> 00:03:11,602
+Terwijl je typt, verandert
+het lot voor je ogen.
+
+40
+00:03:11,682 --> 00:03:15,646
+Daarna de drie prijzen,
+van groot naar klein.
+
+41
+00:03:15,726 --> 00:03:19,989
+Hou het kort: een prijs
+op één regel leest beter.
+
+42
+00:03:20,069 --> 00:03:25,231
+En beloof niets wat je niet in
+handen hebt of hebt afgesproken.
+
+43
+00:03:25,311 --> 00:03:30,323
+We kiezen de trekkingsdatum in de
+kalender en zetten de prijs, 2 euro.
+
+44
+00:03:30,403 --> 00:03:35,041
+Heeft de vergunning een nummer,
+dan is er hier een veld voor.
+
+45
+00:03:35,121 --> 00:03:41,189
+Als alles klopt, klikken we
+op “Dit sjabloon gebruiken”.
+
+46
+00:03:42,689 --> 00:03:46,952
+Stap 2, het lettertype van de
+nummers, is vanzelf gebeurd.
+
+47
+00:03:47,032 --> 00:03:53,400
+En rechts zie je al het
+eerste vel, met echte nummers.
+
+48
+00:03:53,900 --> 00:03:58,172
+Bij stap 3 zeggen we welke
+nummers we willen: van 1 tot 300.
+
+49
+00:03:58,252 --> 00:04:03,249
+Het veld “Cijfers” staat op 4,
+dus het eerste wordt 0001.
+
+50
+00:04:03,329 --> 00:04:08,568
+De nullen vooraan zijn geen versiering:
+zo blijft alles in de juiste volgorde.
+
+51
+00:04:08,648 --> 00:04:13,001
+Let op: het nummer staat
+twee keer op elk lot.
+
+52
+00:04:13,081 --> 00:04:17,998
+Eén blijft op de strook bij de verkoper.
+De andere gaat met de koper mee.
+
+53
+00:04:18,078 --> 00:04:23,236
+Is er op de trekkingsdag een twijfel,
+dan lost dit paar die op.
+
+54
+00:04:23,316 --> 00:04:27,588
+Spreek dus nu af wie de
+stroken tot het einde bewaart.
+
+55
+00:04:27,668 --> 00:04:32,101
+We zetten ook “Snijmarkeringen”
+aan, om recht te knippen.
+
+56
+00:04:32,181 --> 00:04:38,388
+Dat zijn korte streepjes in de
+marges die tonen waar de schaar moet.
+
+57
+00:04:38,468 --> 00:04:44,110
+Het overzicht toont wat eruit komt:
+300 nummers, 1 PDF, 60 vellen papier.
+
+58
+00:04:44,190 --> 00:04:49,720
+Lees het altijd.
+Hier vang je een nul te veel.
+
+59
+00:04:49,800 --> 00:04:54,092
+Bij stap 4 geef je alleen nog de
+bestanden een naam. Dat is verplicht.
+
+60
+00:04:54,172 --> 00:04:59,825
+Voor het maken vergroten we het
+voorbeeld en lezen we een heel lot.
+
+61
+00:04:59,905 --> 00:05:03,265
+Lees het alsof je het zelf gaat kopen.
+
+62
+00:05:03,345 --> 00:05:08,569
+Klopt de titel? De datum?
+Staan de prijzen in de juiste volgorde?
+
+63
+00:05:08,649 --> 00:05:13,443
+Nu verbeteren kost een minuut.
+Na het printen kost het 60 vellen.
+
+64
+00:05:13,523 --> 00:05:18,678
+Alles klopt, dus klikken
+we op “Pdf's maken”.
+
+65
+00:05:21,178 --> 00:05:26,903
+De generator schrijft alle nummers
+en controleert dan elke pagina.
+
+66
+00:05:26,983 --> 00:05:31,490
+Zie je deze groene regel, dan is
+de PDF klaar en gecontroleerd.
+
+67
+00:05:31,570 --> 00:05:35,862
+We klikken op “Downloaden” en
+het bestand staat op de computer.
+
+68
+00:05:35,942 --> 00:05:42,100
+De naam zegt meteen welke nummers erin
+zitten, van de eerste tot de laatste.
+
+69
+00:05:42,600 --> 00:05:48,252
+Bij het printen verpest één instelling
+veel loterijen: ‘Aanpassen aan pagina’.
+
+70
+00:05:48,332 --> 00:05:55,266
+Die verkleint de loten.
+Kies ‘Werkelijke grootte’ of 100 procent.
+
+71
+00:05:55,766 --> 00:06:00,450
+Print eerst één vel, knip er een
+lot uit en neem het in je hand.
+
+72
+00:06:00,530 --> 00:06:05,288
+Goed leesbaar? Plek voor
+een naam? Print dan de rest.
+
+73
+00:06:05,368 --> 00:06:12,302
+Gewoon papier volstaat. Gaan de loten
+in broekzakken, neem dan dikker.
+
+74
+00:06:13,802 --> 00:06:18,486
+Knip één vel tegelijk en leg
+de loten meteen op volgorde.
+
+75
+00:06:18,566 --> 00:06:25,420
+Knip je een stapel tegelijk,
+dan springen de nummers per vijf.
+
+76
+00:06:25,500 --> 00:06:29,962
+Nu het deel waar veel loterijen
+de tel kwijtraken: de verkoop.
+
+77
+00:06:30,042 --> 00:06:35,814
+De knop “Controleblad” geeft een
+lijst van alle nummers om te printen.
+
+78
+00:06:35,894 --> 00:06:41,896
+Elke regel heeft plek voor naam,
+contact en wie al betaald heeft.
+
+79
+00:06:41,976 --> 00:06:47,362
+De groep heeft tien verkopers,
+die elk 30 loten op een rij krijgen.
+
+80
+00:06:47,442 --> 00:06:52,751
+De eerste neemt 1 tot 30,
+de tweede 31 tot 60, en zo verder.
+
+81
+00:06:52,831 --> 00:06:58,141
+Noteer wie welk bundeltje heeft. Mist er
+geld, dan weet je bij wie je moet zijn.
+
+82
+00:06:58,221 --> 00:07:03,376
+En vraag stroken en geld een paar
+dagen voor de trekking terug.
+
+83
+00:07:03,456 --> 00:07:08,457
+Liever op de computer?
+“Lijst exporteren” opent in Excel.
+
+84
+00:07:08,537 --> 00:07:13,770
+En voor je de pagina sluit, klik je
+op “Bewaren voor de volgende keer”.
+
+85
+00:07:13,850 --> 00:07:20,200
+Heb je dan meer loten nodig, dan vind
+je alles zoals je het achterliet.
+
+86
+00:07:20,700 --> 00:07:25,653
+De première is er. De groep
+verkocht 240 loten, van 1 tot 240.
+
+87
+00:07:25,733 --> 00:07:29,694
+We openen de pagina “Trekking”
+en vullen 1 tot 300 in.
+
+88
+00:07:29,774 --> 00:07:34,726
+Bij “Nummers overslaan” halen we
+weg wat niemand kocht: 241 tot 300.
+
+89
+00:07:34,806 --> 00:07:40,598
+Deze lijst ligt vast voor we de code
+halen: anders verandert de uitslag.
+
+90
+00:07:40,678 --> 00:07:43,877
+Er zijn drie prijzen,
+dus vragen we drie nummers.
+
+91
+00:07:43,957 --> 00:07:48,070
+Nu nog het belangrijkste:
+de “Openbare trekkingscode”.
+
+92
+00:07:48,150 --> 00:07:54,171
+Deze code bepaalt de uitslag,
+dus niemand van de groep mag hem kiezen.
+
+93
+00:07:54,251 --> 00:07:59,661
+Deze knop haalt hem op bij drand, een
+openbare bron van willekeurige getallen.
+
+94
+00:07:59,741 --> 00:08:04,770
+De tijd was aangekondigd voor de verkoop,
+en de verkoop is al gesloten.
+
+95
+00:08:04,850 --> 00:08:07,951
+En nu: “Trekken”.
+
+96
+00:08:09,451 --> 00:08:14,861
+Het eerste nummer wint de mand, het
+tweede het etentje, het derde het boek.
+
+97
+00:08:14,941 --> 00:08:20,198
+We zetten de link in de groepschat
+en op de deur van de zaal.
+
+98
+00:08:20,278 --> 00:08:24,011
+Daarmee kan iedereen de
+trekking thuis herhalen.
+
+99
+00:08:24,091 --> 00:08:30,187
+Dezelfde gegevens geven altijd dezelfde
+uitslag. Je hoeft ons niet te geloven.
+
+100
+00:08:30,267 --> 00:08:36,720
+Wil je een moment op het podium,
+maak dan ook de “Winnaarskaart”.
+
+101
+00:08:36,800 --> 00:08:41,935
+Aan het eind van de avond:
+240 loten van 2 euro is 480 euro.
+
+102
+00:08:42,015 --> 00:08:47,793
+Bij “Contante verkoop afstemmen”
+vullen we de verkoop en de kas in.
+
+103
+00:08:47,873 --> 00:08:54,249
+Het klopt. Na 120 euro kosten blijft
+360 euro over voor de kostuums.
+
+104
+00:08:54,329 --> 00:08:58,100
+Nog even herhalen, zodat
+je het morgen zelf kunt.
+
+105
+00:08:58,180 --> 00:09:03,557
+Vraag naar de vergunning, reken het
+uit en kies dan pas het ontwerp.
+
+106
+00:09:03,637 --> 00:09:08,612
+Lees rustig het voorbeeld
+en print een proefvel.
+
+107
+00:09:08,692 --> 00:09:13,105
+Noteer wie welk bundeltje neemt en
+bewaar de stroken tot het einde.
+
+108
+00:09:13,185 --> 00:09:18,160
+En kondig het uur van de trekking
+aan voor je het eerste lot verkoopt.
+
+109
+00:09:18,240 --> 00:09:24,659
+De link naar de generator en een
+rekenvoorbeeld staat in de beschrijving.
+
+110
+00:09:24,739 --> 00:09:29,714
+Heb je al een ontwerp uit Canva,
+dan is de volgende video voor jou.
+
+111
+00:09:29,794 --> 00:09:33,300
+Veel succes met je loterij.

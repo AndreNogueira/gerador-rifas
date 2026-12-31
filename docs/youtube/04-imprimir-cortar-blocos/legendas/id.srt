@@ -1,0 +1,560 @@
+1
+00:00:00,000 --> 00:00:04,531
+Saya potong setumpuk tiket
+ini sekaligus, biar cepat.
+
+2
+00:00:04,611 --> 00:00:10,113
+Akibatnya setelah tiket 1 datang 9,
+dan setelah 9 datang 17.
+
+3
+00:00:10,193 --> 00:00:14,644
+Nomornya benar.
+Masalahnya cara memotongnya.
+
+4
+00:00:14,724 --> 00:00:19,902
+Di video ini: dari PDF
+sampai buku tiket siap jual.
+
+5
+00:00:19,982 --> 00:00:25,727
+Tanpa nomor acak, tiket menyusut,
+atau kertas terbuang.
+
+6
+00:00:25,807 --> 00:00:31,713
+Kalau mau, juga cara memesan
+ke percetakan dengan jelas.
+
+7
+00:00:31,793 --> 00:00:37,457
+Contohnya rekaan:
+korps musik butuh sebuah tuba.
+
+8
+00:00:37,537 --> 00:00:44,620
+Mereka menjual 800 tiket, 20 pemain
+masing-masing satu buku isi 40.
+
+9
+00:00:44,700 --> 00:00:50,348
+Keputusan pertama sebelum mencetak:
+berapa tiket per lembar.
+
+10
+00:00:50,428 --> 00:00:54,977
+Di desain siap pakai Pembuat
+Undian, ada tiga ukuran.
+
+11
+00:00:55,057 --> 00:00:58,978
+Dengan 5 per lembar,
+800 tiket butuh 160 lembar.
+
+12
+00:00:59,058 --> 00:01:01,960
+Dengan 8, 100 lembar. Dengan 10, 80.
+
+13
+00:01:02,040 --> 00:01:06,118
+Lebih kecil hemat kertas,
+tapi hurufnya ikut kecil.
+
+14
+00:01:06,198 --> 00:01:11,767
+Nama hadiahnya panjang,
+jadi pilih tengah: 8.
+
+15
+00:01:11,847 --> 00:01:16,768
+Pakai desain itu dan
+minta nomor 1 sampai 800.
+
+16
+00:01:16,848 --> 00:01:20,691
+Langsung muncul peringatan
+yang perlu dipahami.
+
+17
+00:01:20,771 --> 00:01:26,184
+Generator membagi pekerjaan
+jadi berkas isi 300 nomor.
+
+18
+00:01:26,264 --> 00:01:30,577
+Tapi 300 tak pas untuk lembar isi 8 tiket.
+
+19
+00:01:30,657 --> 00:01:34,422
+Ketik 200 di kolom ini,
+peringatannya hilang.
+
+20
+00:01:34,502 --> 00:01:40,149
+Jadi 4 berkas, 25 lembar penuh.
+Nanti kelihatan gunanya.
+
+21
+00:01:40,229 --> 00:01:45,720
+25 lembar isi 8 adalah 200 tiket,
+yaitu lima buku isi 40.
+
+22
+00:01:45,800 --> 00:01:52,320
+Tiap berkas jadi lima buku
+pas, tanpa tiket lepas.
+
+23
+00:01:52,400 --> 00:01:57,783
+Sekarang lembarnya. Pilih kertas,
+margin, dan jumlah tiket.
+
+24
+00:01:57,863 --> 00:02:03,406
+Margin adalah jalur putih
+tepi yang sering tak tercetak.
+
+25
+00:02:03,486 --> 00:02:07,182
+Sekarang 5 milimeter.
+Kalau ditambah satu saja?
+
+26
+00:02:07,262 --> 00:02:12,323
+Dengan 6, muat 8 jadi cuma 5.
+
+27
+00:02:12,403 --> 00:02:16,661
+100 lembar jadi 160,
+gara-gara satu milimeter.
+
+28
+00:02:16,741 --> 00:02:22,526
+Ubah margin hanya kalau
+printer memotong tepi desain.
+
+29
+00:02:22,606 --> 00:02:26,900
+Kembali ke 5, lembar muat 8 lagi.
+
+30
+00:02:26,980 --> 00:02:30,676
+Lalu aktifkan opsi ini: “Tanda potong”.
+
+31
+00:02:30,756 --> 00:02:36,379
+Garis pendek di margin ini
+menunjukkan jalur pisau.
+
+32
+00:02:36,459 --> 00:02:40,476
+Perlu margin minimal 3 milimeter.
+
+33
+00:02:40,556 --> 00:02:45,457
+Hanya muncul bila templatnya
+satu tiket diulang.
+
+34
+00:02:45,537 --> 00:02:52,420
+Kalau PDF sudah berisi satu
+lembar, potong di garis desain.
+
+35
+00:02:52,500 --> 00:02:57,921
+Sebelum dibuat,
+ada pilihan soal cara memotong.
+
+36
+00:02:58,001 --> 00:03:01,748
+Namanya “Urutan nomor”, ada dua pilihan.
+
+37
+00:03:01,828 --> 00:03:07,089
+“Lembar demi lembar” itu biasa:
+nomor berurut di tiap lembar.
+
+38
+00:03:07,169 --> 00:03:12,431
+Dengan “Per tumpukan”, berurut
+antar lembar, di posisi sama.
+
+39
+00:03:12,511 --> 00:03:17,215
+Semua lembar satu berkas
+bisa dipotong sekaligus.
+
+40
+00:03:17,295 --> 00:03:23,114
+Tiap tumpukan urut: pertama 1
+sampai 25, kedua 26 sampai 50.
+
+41
+00:03:23,194 --> 00:03:27,738
+Lalu tumpuk semuanya, beres.
+
+42
+00:03:27,818 --> 00:03:32,761
+Bagus kalau punya alat potong.
+Kalau tidak, pakai yang biasa.
+
+43
+00:03:32,841 --> 00:03:40,400
+Korps tak punya alat potong tebal,
+jadi lembar demi lembar.
+
+44
+00:03:40,900 --> 00:03:46,752
+Beri nama berkas, lalu klik “Buat PDF”.
+
+45
+00:03:48,252 --> 00:03:52,754
+Empat berkas itu datang dalam
+satu folder terkompresi.
+
+46
+00:03:52,834 --> 00:03:57,869
+Namanya menyebut nomor:
+1 sampai 200, 201 sampai 400.
+
+47
+00:03:57,949 --> 00:04:03,062
+Jangan cetak semua dulu.
+Cetak halaman pertama saja.
+
+48
+00:04:03,142 --> 00:04:08,177
+Cari opsi ukuran,
+namanya beda di tiap program.
+
+49
+00:04:08,257 --> 00:04:13,293
+Pilih “Ukuran sebenarnya”, atau
+100 persen. Jangan disesuaikan.
+
+50
+00:04:13,373 --> 00:04:19,913
+Pastikan kertas di printer juga A4.
+
+51
+00:04:20,413 --> 00:04:26,518
+Ambil penggaris. Tiket harus
+sekitar 98 kali 70 milimeter.
+
+52
+00:04:26,598 --> 00:04:30,717
+Kalau jauh lebih kecil,
+printer mengecilkan halaman.
+
+53
+00:04:30,797 --> 00:04:35,299
+Cek keempat tepi: ada desain yang hilang?
+
+54
+00:04:35,379 --> 00:04:40,491
+Baca teks terkecil pada
+jarak memegang tiket.
+
+55
+00:04:40,571 --> 00:04:46,370
+Kalau cetak hitam putih,
+cek warna pucat masih terbaca.
+
+56
+00:04:46,450 --> 00:04:50,799
+Terakhir, tulis dengan pena
+yang akan dipakai, lalu usap.
+
+57
+00:04:50,879 --> 00:04:57,720
+Di kertas mengilap tinta bisa luntur.
+Di kertas doff cepat kering.
+
+58
+00:04:57,800 --> 00:05:03,318
+Kertas apa? Biasa cukup kalau
+tiket habis dalam sesore.
+
+59
+00:05:03,398 --> 00:05:08,840
+Kalau sebulan di dompet,
+kertas 160 gram lebih awet.
+
+60
+00:05:08,920 --> 00:05:14,132
+Sebelum beli satu rim, cek manual printer.
+
+61
+00:05:14,212 --> 00:05:18,657
+Lalu cetak satu berkas tiap
+kali, pisahkan tumpukannya.
+
+62
+00:05:18,737 --> 00:05:23,718
+Taruh catatan di tiap
+tumpukan berisi nomornya.
+
+63
+00:05:23,798 --> 00:05:27,783
+Kalau printer macet,
+Anda tahu berhenti di mana.
+
+64
+00:05:27,863 --> 00:05:32,768
+Biarkan tinta kering sebentar
+sebelum ditumpuk atau dipotong.
+
+65
+00:05:32,848 --> 00:05:39,520
+Kalau tinta menipis, tiket
+akhir pucat. Cek sebelum potong.
+
+66
+00:05:39,600 --> 00:05:44,421
+Saatnya memotong.
+Lihat urutan nomor di satu lembar.
+
+67
+00:05:44,501 --> 00:05:50,303
+Terbaca seperti tulisan:
+kiri ke kanan, atas ke bawah.
+
+68
+00:05:50,383 --> 00:05:54,714
+Lembar pertama 1 sampai 8.
+Kedua, 9 sampai 16.
+
+69
+00:05:54,794 --> 00:05:59,126
+Cara termudah: potong
+selembar demi selembar.
+
+70
+00:05:59,206 --> 00:06:03,864
+Potong, tumpuk delapan berurutan,
+ambil lembar berikutnya.
+
+71
+00:06:03,944 --> 00:06:10,100
+Untuk 100 lembar lama,
+tapi nyaris tak bisa salah.
+
+72
+00:06:10,600 --> 00:06:15,748
+Punya alat potong?
+Bisa lima lembar sekaligus.
+
+73
+00:06:15,828 --> 00:06:21,385
+Kenapa lima? 5 lembar isi
+8 jadi 40 tiket: satu buku.
+
+74
+00:06:21,465 --> 00:06:26,613
+Pegang kuat: kalau bergeser,
+tiketnya miring.
+
+75
+00:06:26,693 --> 00:06:32,005
+Mulai potong tengah dari atas
+ke bawah, baru yang lain.
+
+76
+00:06:32,085 --> 00:06:37,396
+Setelah dipotong ada
+delapan tumpukan isi lima.
+
+77
+00:06:37,476 --> 00:06:43,114
+Paling atas nomor 1 sampai 8.
+Susun sesuai urutan itu.
+
+78
+00:06:43,194 --> 00:06:48,261
+Ambil tiket teratas tiap tumpukan,
+pertama sampai kedelapan.
+
+79
+00:06:48,341 --> 00:06:51,774
+Sudah 1 sampai 8.
+Ulangi, jadi 9 sampai 16.
+
+80
+00:06:51,854 --> 00:06:57,928
+Setelah lima putaran, buku siap dan urut.
+
+81
+00:06:59,428 --> 00:07:07,220
+Saya potong semua tanpa opsi
+itu, makanya 9 setelah 1.
+
+82
+00:07:07,300 --> 00:07:12,307
+Ketuk buku di meja agar sisi sobekan rata.
+
+83
+00:07:12,387 --> 00:07:17,240
+Sobekan adalah jalur kiri
+yang mengulang nomor tiket.
+
+84
+00:07:17,320 --> 00:07:20,555
+Staples di situ, dekat tepi, dua kali.
+
+85
+00:07:20,635 --> 00:07:25,488
+Penjual merobek tiket,
+sobekan tetap di buku.
+
+86
+00:07:25,568 --> 00:07:31,192
+Tanpa perforasi? Lipat dulu di
+garis putus, pakai penggaris.
+
+87
+00:07:31,272 --> 00:07:35,277
+Kertas lebih mudah sobek di lipatan tegas.
+
+88
+00:07:35,357 --> 00:07:40,133
+Beri sampul tiap buku, dengan
+nomor pertama dan terakhir.
+
+89
+00:07:40,213 --> 00:07:46,720
+Cek keduanya sebelum diserahkan.
+Sepuluh detik per buku.
+
+90
+00:07:46,800 --> 00:07:51,593
+Selalu ada insiden.
+Misalnya tiket 250 robek.
+
+91
+00:07:51,673 --> 00:07:57,374
+Tak perlu membuat ulang.
+Berkasnya ada di komputer.
+
+92
+00:07:57,454 --> 00:08:01,504
+Nomor 250 ada di berkas kedua, mulai 201.
+
+93
+00:08:01,584 --> 00:08:06,872
+Cari halamannya: halaman 7,
+dari 249 sampai 256.
+
+94
+00:08:06,952 --> 00:08:11,910
+Cetak halaman itu, potong 250,
+musnahkan tujuh lainnya.
+
+95
+00:08:11,990 --> 00:08:17,774
+Penting: tujuh itu sudah
+ada, tak boleh ada dobel.
+
+96
+00:08:17,854 --> 00:08:22,152
+Musnahkan juga yang robek,
+dengan alasan sama.
+
+97
+00:08:22,232 --> 00:08:29,020
+Kalau sudah terjual,
+ganti saat itu dan catat.
+
+98
+00:08:29,100 --> 00:08:35,704
+Tanpa alat potong, atau ribuan
+tiket? Tanya harga percetakan.
+
+99
+00:08:35,784 --> 00:08:39,892
+Ada tombolnya: “Lembar pesanan (PDF)”.
+
+100
+00:08:39,972 --> 00:08:45,529
+Satu halaman ringkasan: jumlah,
+halaman, kertas, dan warna.
+
+101
+00:08:45,609 --> 00:08:51,328
+Tertulis nomor sudah ada di PDF,
+agar tak diberi dua kali.
+
+102
+00:08:51,408 --> 00:08:57,287
+Isi tangan: perlu perforasi
+atau tidak, dan isi per buku.
+
+103
+00:08:57,367 --> 00:09:02,119
+Kirim lembar pesanan dan PDF,
+minta contoh cetak dulu.
+
+104
+00:09:02,199 --> 00:09:07,193
+Minta ukuran sebenarnya,
+100 persen, lalu ukur contohnya.
+
+105
+00:09:07,273 --> 00:09:12,589
+Tanya lama pengerjaan,
+dan sisakan beberapa hari.
+
+106
+00:09:12,669 --> 00:09:18,306
+Beri tahu PDF tanpa bleed,
+agar dicek apakah perlu.
+
+107
+00:09:18,386 --> 00:09:23,944
+Sepakati siapa mengurutkan
+tiket: mereka atau korps.
+
+108
+00:09:24,024 --> 00:09:30,920
+Percetakan memotong banyak lembar
+sekaligus. Anda tahu akibatnya.
+
+109
+00:09:31,000 --> 00:09:36,009
+Ringkasnya: pilih ukuran
+demi orang yang membacanya.
+
+110
+00:09:36,089 --> 00:09:40,463
+Atur maksimal per berkas
+dan aktifkan tanda potong.
+
+111
+00:09:40,543 --> 00:09:43,882
+Cetak selembar 100 persen dan ukur.
+
+112
+00:09:43,962 --> 00:09:49,369
+Potong per lembar, atau
+per buku, lalu tumpuk urut.
+
+113
+00:09:49,449 --> 00:09:54,459
+Tulis nomor di sampul,
+simpan berkas sampai pengundian.
+
+114
+00:09:54,539 --> 00:10:00,503
+Panduan percetakan ada di
+deskripsi, bisa dikirim.
+
+115
+00:10:00,583 --> 00:10:06,228
+Buku sudah jadi, tinggal
+menjual sambil jaga uangnya.
+
+116
+00:10:06,308 --> 00:10:12,500
+Itu dibahas di video penjualan
+dan kas. Selamat memotong!

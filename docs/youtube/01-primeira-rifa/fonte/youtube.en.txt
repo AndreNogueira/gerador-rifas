@@ -1,0 +1,21 @@
+How to Make Numbered Raffle Tickets, From Price to Prize Draw
+In this video we run a whole raffle: working out the price, designing the ticket, numbering, printing, selling and drawing the winners. All in the browser, with no account.
+
+Open the raffle ticket generator: https://gerador-rifas.onrender.com/en/criar
+A worked example with all the sums: https://gerador-rifas.onrender.com/en/exemplo-de-rifa-resolvido
+Raffle calculator: https://gerador-rifas.onrender.com/en/calculadora-de-rifa
+
+Chapters
+{capitulos}
+
+What to have ready
+- the prizes, the date of the draw and the price you have in mind;
+- A4 paper and scissors or a paper cutter;
+- the answer from your local authority about permits or licences. Rules vary, and this video is not legal advice.
+
+When you print, choose "Actual size" or 100%, never "Fit to page".
+
+The theatre group, the prizes and the numbers in this video are made up.
+Subtitles in 23 languages. They are translations still waiting for a native speaker's review: if you spot a mistake, tell us in the comments.
+
+#raffle #raffletickets #fundraising

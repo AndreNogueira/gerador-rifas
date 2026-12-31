@@ -1,0 +1,529 @@
+1
+00:00:00,000 --> 00:00:04,857
+Đây là một tờ có năm vé bốc
+thăm, đánh số và có cuống.
+
+2
+00:00:04,937 --> 00:00:09,421
+Mười phút nữa, bạn sẽ làm
+được ba trăm vé như thế này.
+
+3
+00:00:09,501 --> 00:00:14,957
+Không chỉ in: bạn còn biết định
+giá bao nhiêu, ai giữ số nào,
+
+4
+00:00:15,037 --> 00:00:18,996
+và cách bốc thăm để không
+ai nghi ngờ kết quả.
+
+5
+00:00:19,076 --> 00:00:24,308
+Ta sẽ làm trọn một buổi bốc
+thăm bằng Trình tạo vé số.
+
+6
+00:00:24,388 --> 00:00:28,572
+Chạy trên trình duyệt,
+không cần tài khoản hay cài đặt.
+
+7
+00:00:28,652 --> 00:00:34,557
+Ví dụ giả định: một nhóm kịch muốn
+sắm trang phục mới cho vở diễn.
+
+8
+00:00:34,637 --> 00:00:40,620
+Họ cần 300 euro, và còn
+một tháng nữa là công diễn.
+
+9
+00:00:40,700 --> 00:00:45,034
+Trước khi mở máy tính,
+có bốn điều cần quyết định.
+
+10
+00:00:45,114 --> 00:00:51,024
+Một là giải thưởng. Nhóm có ba:
+giỏ quà, bữa tối và một cuốn sách.
+
+11
+00:00:51,104 --> 00:00:57,250
+Hai là ngày bốc thăm:
+đêm công diễn, ngay trước khán giả.
+
+12
+00:00:57,330 --> 00:01:01,743
+Ba là giấy phép, việc này
+không thể để đến cuối.
+
+13
+00:01:01,823 --> 00:01:07,969
+Hãy hỏi chính quyền địa phương xem
+bốc thăm có cần giấy phép không.
+
+14
+00:01:08,049 --> 00:01:11,831
+Quy định khác nhau tùy
+nước và loại bốc thăm.
+
+15
+00:01:11,911 --> 00:01:14,511
+Trả lời có thể mất vài tuần.
+
+16
+00:01:14,591 --> 00:01:17,900
+Vậy hãy hỏi trước, bán sau.
+
+17
+00:01:17,980 --> 00:01:22,708
+Bốn là giá vé, và không cần phải đoán.
+
+18
+00:01:22,788 --> 00:01:28,304
+Trang web có trang “Máy
+tính vé số” để tính toán.
+
+19
+00:01:28,384 --> 00:01:34,057
+Ở “Chi phí giải thưởng” ta nhập
+90 euro, vì sách được tặng.
+
+20
+00:01:34,137 --> 00:01:38,313
+Ở “Chi phí khác” nhập 30
+euro, cho giấy và mực.
+
+21
+00:01:38,393 --> 00:01:41,703
+Vé giá 2 euro, và ta làm 300 vé.
+
+22
+00:01:41,783 --> 00:01:46,274
+Còn một câu hỏi thật lòng:
+sẽ bán được bao nhiêu vé?
+
+23
+00:01:46,354 --> 00:01:52,583
+Hiếm khi bán hết,
+nên ta nhập 70 phần trăm.
+
+24
+00:01:53,083 --> 00:01:58,126
+Nếu bán hết, nhóm thu
+600 euro và lãi 480 euro.
+
+25
+00:01:58,206 --> 00:02:03,643
+Bán 70 phần trăm thì lãi
+300 euro. Đúng số họ cần.
+
+26
+00:02:03,723 --> 00:02:08,608
+Và để ý: chỉ cần 60 vé là đủ bù chi phí.
+
+27
+00:02:08,688 --> 00:02:13,101
+Từ vé thứ 61, mọi khoản thu
+đều dành cho trang phục.
+
+28
+00:02:13,181 --> 00:02:18,697
+Nếu lãi chưa đủ, đây là lúc
+đổi giá vé hoặc giải thưởng.
+
+29
+00:02:18,777 --> 00:02:25,400
+Hãy thử hai ba mức giá trước
+khi làm tiếp. Không mất gì.
+
+30
+00:02:25,900 --> 00:02:30,538
+Nút này đưa ta đến trình
+tạo, đã điền sẵn 300 số.
+
+31
+00:02:30,618 --> 00:02:34,806
+Trang có bốn bước, đánh số từ trên xuống.
+
+32
+00:02:34,886 --> 00:02:39,674
+Bước đầu là thiết kế.
+Có mẫu PDF thì tải lên ở đây.
+
+33
+00:02:39,754 --> 00:02:43,568
+Ta không có, nên mở tùy chọn này:
+
+34
+00:02:43,648 --> 00:02:47,863
+“Chưa có mẫu? Chọn một thiết kế có sẵn”.
+
+35
+00:02:47,943 --> 00:02:53,629
+Có 25 thiết kế: Giáng sinh,
+trường học, cứu hỏa, mùa hè.
+
+36
+00:02:53,709 --> 00:02:57,448
+Với nhóm kịch, mẫu Cinema rất hợp.
+
+37
+00:02:57,528 --> 00:03:03,215
+Ở “Số vé trên một tờ A4”
+để 5, vé to và dễ đọc.
+
+38
+00:03:03,295 --> 00:03:07,857
+Rồi gõ tiêu đề, Bốc thăm
+đêm công diễn, và tên nhóm.
+
+39
+00:03:07,937 --> 00:03:11,602
+Bạn gõ đến đâu, vé thay đổi ngay đến đó.
+
+40
+00:03:11,682 --> 00:03:15,646
+Tiếp theo là ba giải,
+từ lớn nhất đến nhỏ nhất.
+
+41
+00:03:15,726 --> 00:03:19,989
+Viết ngắn thôi: giải vừa
+một dòng sẽ dễ đọc hơn.
+
+42
+00:03:20,069 --> 00:03:25,231
+Đừng hứa thứ bạn chưa có
+hay chưa thỏa thuận với ai.
+
+43
+00:03:25,311 --> 00:03:30,323
+Chọn ngày bốc thăm trên
+lịch và nhập giá vé, 2 euro.
+
+44
+00:03:30,403 --> 00:03:35,041
+Nếu giấy phép có số, hãy ghi vào ô này.
+
+45
+00:03:35,121 --> 00:03:41,189
+Khi mọi thứ đã đúng,
+ta bấm “Dùng mẫu này”.
+
+46
+00:03:42,689 --> 00:03:46,952
+Bước 2, kiểu chữ của số, đã tự xong.
+
+47
+00:03:47,032 --> 00:03:53,400
+Bên phải đã hiện tờ đầu tiên, với số thật.
+
+48
+00:03:53,900 --> 00:03:58,172
+Ở bước 3 ta chọn các số: từ 1 đến 300.
+
+49
+00:03:58,252 --> 00:04:03,249
+Ô “Chữ số” đang là 4, nên số đầu là 0001.
+
+50
+00:04:03,329 --> 00:04:08,568
+Các số 0 ở đầu không để trang trí:
+chúng giữ đúng thứ tự.
+
+51
+00:04:08,648 --> 00:04:13,001
+Để ý rằng số xuất hiện
+hai lần trên mỗi vé.
+
+52
+00:04:13,081 --> 00:04:17,998
+Một số ở cuống cho người bán,
+số kia cho người mua.
+
+53
+00:04:18,078 --> 00:04:23,236
+Nếu có thắc mắc khi bốc thăm,
+cặp số này sẽ giải quyết.
+
+54
+00:04:23,316 --> 00:04:27,588
+Vậy hãy thống nhất ngay
+ai giữ cuống đến cuối.
+
+55
+00:04:27,668 --> 00:04:32,101
+Ta bật thêm “Dấu cắt”, để cắt cho thẳng.
+
+56
+00:04:32,181 --> 00:04:38,388
+Đó là vạch ngắn ở lề
+giấy, chỉ chỗ đưa kéo.
+
+57
+00:04:38,468 --> 00:04:44,110
+Tóm tắt này cho biết:
+300 số, 1 PDF, 60 tờ giấy.
+
+58
+00:04:44,190 --> 00:04:49,720
+Luôn đọc nó. Đây là chỗ
+phát hiện thừa một số 0.
+
+59
+00:04:49,800 --> 00:04:54,092
+Ở bước 4 chỉ còn đặt tên tệp.
+Bắt buộc phải có.
+
+60
+00:04:54,172 --> 00:04:59,825
+Trước khi tạo, ta phóng to bản
+xem trước và đọc trọn một vé.
+
+61
+00:04:59,905 --> 00:05:03,265
+Hãy đọc như thể bạn là người mua.
+
+62
+00:05:03,345 --> 00:05:08,569
+Tiêu đề đúng chưa? Ngày đúng
+chưa? Giải đúng thứ tự chưa?
+
+63
+00:05:08,649 --> 00:05:13,443
+Sửa bây giờ mất một phút.
+In rồi thì mất 60 tờ.
+
+64
+00:05:13,523 --> 00:05:18,678
+Mọi thứ ổn, nên ta bấm “Tạo PDF”.
+
+65
+00:05:21,178 --> 00:05:26,903
+Trình tạo viết hết các số
+rồi kiểm tra tệp từng trang.
+
+66
+00:05:26,983 --> 00:05:31,490
+Khi dòng xanh này hiện ra,
+PDF đã sẵn sàng và được kiểm tra.
+
+67
+00:05:31,570 --> 00:05:35,862
+Ta bấm “Tải về”, tệp được lưu vào máy.
+
+68
+00:05:35,942 --> 00:05:42,100
+Tên tệp cho biết ngay số
+đầu và số cuối bên trong.
+
+69
+00:05:42,600 --> 00:05:48,252
+Khi in, có một lỗi làm hỏng
+nhiều đợt vé: “Vừa với trang”.
+
+70
+00:05:48,332 --> 00:05:55,266
+Tùy chọn đó thu nhỏ vé.
+Chọn “Kích thước thực” hoặc 100%.
+
+71
+00:05:55,766 --> 00:06:00,450
+Trước hết in một tờ,
+cắt một vé và cầm thử.
+
+72
+00:06:00,530 --> 00:06:05,288
+Có dễ đọc không? Có chỗ ghi
+tên không? Vậy in phần còn lại.
+
+73
+00:06:05,368 --> 00:06:12,302
+Giấy thường là được.
+Vé bỏ túi thì dùng giấy dày hơn.
+
+74
+00:06:13,802 --> 00:06:18,486
+Cắt từng tờ một và xếp
+vé theo thứ tự ngay.
+
+75
+00:06:18,566 --> 00:06:25,420
+Cắt cả xấp một lần, số trong
+mỗi chồng sẽ nhảy cách năm.
+
+76
+00:06:25,500 --> 00:06:29,962
+Giờ đến phần nhiều đợt
+bốc thăm bị rối: bán vé.
+
+77
+00:06:30,042 --> 00:06:35,814
+Nút “Phiếu kiểm soát” cho
+danh sách mọi số để in ra.
+
+78
+00:06:35,894 --> 00:06:41,896
+Mỗi dòng có chỗ ghi tên,
+liên hệ và đánh dấu đã trả tiền.
+
+79
+00:06:41,976 --> 00:06:47,362
+Nhóm có mười người bán,
+mỗi người nhận 30 vé liền số.
+
+80
+00:06:47,442 --> 00:06:52,751
+Người thứ nhất bán 1 đến 30,
+người thứ hai 31 đến 60, cứ thế.
+
+81
+00:06:52,831 --> 00:06:58,141
+Ghi lại ai nhận tập nào.
+Thiếu tiền thì biết hỏi ai.
+
+82
+00:06:58,221 --> 00:07:03,376
+Và thu lại cuống cùng tiền
+vài ngày trước khi bốc thăm.
+
+83
+00:07:03,456 --> 00:07:08,457
+Thích máy tính thì dùng
+“Xuất danh sách”, mở bằng Excel.
+
+84
+00:07:08,537 --> 00:07:13,770
+Trước khi đóng trang,
+hãy bấm “Lưu cho lần sau”.
+
+85
+00:07:13,850 --> 00:07:20,200
+Nhờ vậy, cần thêm vé
+thì mọi thứ vẫn như cũ.
+
+86
+00:07:20,700 --> 00:07:25,653
+Đến đêm công diễn. Nhóm bán
+được 240 vé, từ 1 đến 240.
+
+87
+00:07:25,733 --> 00:07:29,694
+Ta mở trang “Bốc thăm”
+và nhập từ 1 đến 300.
+
+88
+00:07:29,774 --> 00:07:34,726
+Ở “Bỏ qua các số” ta bỏ các
+vé không ai mua, 241 đến 300.
+
+89
+00:07:34,806 --> 00:07:40,598
+Chốt danh sách trước khi lấy mã,
+vì đổi nó là đổi kết quả.
+
+90
+00:07:40,678 --> 00:07:43,877
+Vì có ba giải, ta lấy ba số.
+
+91
+00:07:43,957 --> 00:07:48,070
+Còn thiếu điều quan trọng nhất:
+“Mã bốc thăm công khai”.
+
+92
+00:07:48,150 --> 00:07:54,171
+Mã này quyết định kết quả,
+nên không ai trong nhóm được chọn.
+
+93
+00:07:54,251 --> 00:07:59,661
+Nút này lấy mã từ drand,
+một nguồn số ngẫu nhiên công khai.
+
+94
+00:07:59,741 --> 00:08:04,770
+Nhóm đã báo giờ trước khi
+bán, và việc bán đã đóng.
+
+95
+00:08:04,850 --> 00:08:07,951
+Giờ thì: “Bốc thăm”.
+
+96
+00:08:09,451 --> 00:08:14,861
+Số đầu trúng giỏ quà,
+số hai bữa tối, số ba cuốn sách.
+
+97
+00:08:14,941 --> 00:08:20,198
+Sao chép liên kết, gửi vào nhóm
+chat và dán lên cửa hội trường.
+
+98
+00:08:20,278 --> 00:08:24,011
+Có nó, ai cũng có thể làm
+lại lần bốc thăm ở nhà.
+
+99
+00:08:24,091 --> 00:08:30,187
+Cùng dữ liệu luôn ra cùng kết quả.
+Không cần tin lời chúng tôi.
+
+100
+00:08:30,267 --> 00:08:36,720
+Muốn có khoảnh khắc trên sân khấu,
+hãy làm cả “Thẻ người thắng cuộc”.
+
+101
+00:08:36,800 --> 00:08:41,935
+Cuối đêm, tính sổ:
+240 vé giá 2 euro là 480 euro.
+
+102
+00:08:42,015 --> 00:08:47,793
+Ở “Đối soát tiền bán vé” ta nhập
+số đã bán và tiền trong quỹ.
+
+103
+00:08:47,873 --> 00:08:54,249
+Khớp. Trừ 120 chi phí,
+còn 360 euro cho trang phục.
+
+104
+00:08:54,329 --> 00:08:58,100
+Ôn lại nhé, để ngày mai bạn tự làm được.
+
+105
+00:08:58,180 --> 00:09:03,557
+Hỏi về giấy phép, tính toán,
+rồi mới chọn thiết kế.
+
+106
+00:09:03,637 --> 00:09:08,612
+Đọc kỹ bản xem trước và in thử một tờ.
+
+107
+00:09:08,692 --> 00:09:13,105
+Ghi ai nhận tập nào và giữ cuống đến cuối.
+
+108
+00:09:13,185 --> 00:09:18,160
+Và công bố giờ bốc thăm
+trước khi bán vé đầu tiên.
+
+109
+00:09:18,240 --> 00:09:24,659
+Liên kết đến trình tạo và ví
+dụ tính đầy đủ có trong mô tả.
+
+110
+00:09:24,739 --> 00:09:29,714
+Nếu đã có thiết kế trong Canva,
+video tiếp theo dành cho bạn.
+
+111
+00:09:29,794 --> 00:09:33,300
+Chúc buổi bốc thăm của bạn may mắn.

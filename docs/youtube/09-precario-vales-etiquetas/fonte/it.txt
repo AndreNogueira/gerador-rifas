@@ -1,0 +1,108 @@
+001| Sabato sera, il banco pieno, e la solita domanda: quanto costa l'acqua?
+002| Chi serve non sente, fa i conti a mente e cerca il resto.
+003| E intanto la fila resta ferma.
+004| In questo video risolviamo con tre cose di carta.
+005| Un listino che si legge da lontano, buoni numerati ed etichette.
+006| Tutto nel {n:app_nome}, nel browser, senza creare un account.
+007| L'esempio è inventato: la Festa della Piazza, organizzata dagli abitanti.
+008| Prima di scrivere i prezzi, c'è una decisione da prendere.
+009| Ogni banco incassa soldi, o una sola cassa vende gettoni?
+010| Con i soldi a ogni banco, servono resto e fiducia dappertutto.
+011| Con i gettoni i soldi stanno in un posto solo, con una o due persone.
+012| Chi serve riceve solo buoni. Niente resto, e mani pulite.
+013| In una festa piccola, con un solo banco, i soldi bastano.
+014| Alla Festa della Piazza ci sono bar e cucina, quindi usiamo i gettoni.
+015| Ma serve una regola: cosa succede a quelli che avanzano la sera?
+016| Si rendono in cassa fino a una certa ora, per esempio. Decida e lo scriva.
+017| Chi compra deve saperlo prima di cambiare i soldi, non dopo.
+018| Un gettone vale 50 centesimi. Così quasi tutti i prezzi tornano.
+019| Partiamo dall'alto, da {t:web_precario_ocasiao}.
+020| Scelta la festa, il sito propone il disegno e un primo elenco.
+021| Sotto c'è il catalogo: bevande, cibo, dolci e giochi.
+022| Clicchiamo ciò che vendiamo e togliamo ciò che non abbiamo.
+023| Invece di cercare con gli occhi, scriva il nome nella ricerca.
+024| Se manca qualcosa, scriviamo il nome qui e lo aggiungiamo.
+025| Ogni articolo ha un disegno: può cambiarlo o usare una sua foto.
+026| Un'immagine aiuta chi non legge da lontano o non parla la lingua.
+027| Non metta tutto. Un elenco corto si legge dal fondo della fila.
+028| In {t:web_precario_combos} uniamo articoli che si vendono insieme.
+029| Il nostro ha hamburger, patatine e bibita.
+030| Gli diamo un nome e clicchiamo su {t:web_precario_combo_juntar}.
+031| Scelga qualcosa di veloce in cucina: sarà il più richiesto.
+032| Un menu fa parlare meno: una parola invece di tre.
+033| I prezzi possono essere nella valuta del suo paese. Noi vogliamo gettoni.
+034| Attiviamo {c:web_precario_moeda_inventada} e le diamo un nome.
+035| Ora nell'elenco scriviamo quanti gettoni costa ogni articolo.
+036| L'acqua costa 2, la bibita 3, le patatine 5 e l'hamburger 8.
+037| Sommando, il menu farebbe 16 gettoni. Lo vendiamo a 14.
+038| Se più cose costano uguale, c'è {t:web_precario_preco_categoria}.
+039| Si scrive una volta, e tutta la categoria prende quel prezzo.
+040| Bicchieri piccoli e grandi? Questa opzione dà due prezzi a ogni articolo.
+041| Qui non serve, quindi la lasciamo spenta.
+042| Non sa un prezzo? Lo lasci vuoto: esce una riga da compilare a mano.
+043| E una riga non può mancare: quanto vale un gettone in soldi.
+044| La mettiamo in {c:web_precario_campo_rodape}, così nessuno chiede.
+045| Come titolo scriviamo Festa della Piazza e sotto la data.
+046| In {t:web_precario_formato}, A4 per il banco e A3 da appendere.
+047| Ci sono anche cartoncini da tavolo, quattro per foglio, per elenchi brevi.
+048| Può cambiare i colori e aggiungere il logo dell'associazione.
+049| A destra vede il foglio come uscirà. Nessuna sorpresa in stampa.
+050| Con pochi articoli il testo cresce, con molti va su colonne.
+051| Quando le piace, clicchi su {t:web_precario_pdf}.
+052| C'è anche {t:web_precario_imagem}, comodo per il gruppo.
+053| Così molti arrivano alla festa sapendo già cosa chiedere.
+054| Stampi un foglio, lo attacchi al muro e faccia tre passi indietro.
+055| Se deve strizzare gli occhi, tolga articoli o passi all'A3.
+056| Se la festa è all'aperto, plastifichi i fogli. La pioggia li rovina.
+057| Una copia per ogni banco e un'altra all'inizio della fila.
+058| Prima di vendere cibo, veda anche le regole del luogo della festa.
+059| Con la valuta inventata attiva, qui è comparsa una parte nuova.
+060| Si chiama {t:web_vales_titulo}: i nostri gettoni di carta.
+061| Scriviamo il nome al singolare e quanti gettoni vale ogni foglietto.
+062| Facciamo buoni da 5 gettoni, che in cassa costano 2 euro e mezzo.
+063| Servono anche buoni da 1, o un prezzo di 8 non si potrebbe pagare.
+064| Prima questi. Quelli da 1 gettone si fanno dopo, allo stesso modo.
+065| Cambi titolo o colore a un tipo, per non confonderli al buio.
+066| E il nome della festa, così non portano buoni di altrove.
+067| Clicchiamo su {t:web_vales_criar}.
+068| Siamo nel generatore, con il buono già scelto come modello.
+069| Questa riga dice che stanno 9 buoni per foglio A4.
+070| Chiediamo i numeri da 1 a 450, che fanno 50 fogli giusti.
+071| Con due casse, dia a ognuna la sua serie: A e B.
+072| Si scrive in {t:web_prefixos}, e ogni cassa ha i suoi numeri.
+073| Noi ne abbiamo una sola, quindi lasciamo il campo vuoto.
+074| E scegliamo {t:modo_unico}, per avere tutto in un file.
+075| Diamo un nome al file e clicchiamo su {t:gerar}.
+076| Stampi su carta colorata, se può. Si confonde di meno.
+077| Li tagli e li leghi a mazzi di 50, in ordine di numero.
+078| A cosa serve il numero su ogni buono? A fare i conti.
+079| Tenga i mazzi invenduti con i soldi, mai sul banco.
+080| Se la cassa è partita da 1 ed è a 312, ha venduto 312 buoni.
+081| A 2 euro e mezzo l'uno, in cassa ci devono essere 780 euro.
+082| Manca il terzo pezzo, per chi paga in un posto e ritira in un altro.
+083| Torniamo al listino e scendiamo fino a {t:web_etiquetas_titulo}.
+084| Esce un'etichetta per articolo: immagine, nome e dove si ritira.
+085| In {c:web_etiquetas_zona}: bevande al bar, cibo in cucina.
+086| Scegliamo quante ne vogliamo, e il sito dice quanti fogli sono.
+087| Non serve azzeccare subito: può stamparne altre durante la serata.
+088| Se l'articolo ha un prezzo, può mostrarlo sull'etichetta o nasconderlo.
+089| Un menu dà un'etichetta per articolo, ognuna col suo posto.
+090| La persona prende l'hamburger in cucina e la bibita al bar.
+091| Le etichette escono raggruppate per zona, pronte per ogni squadra.
+092| Le scarichiamo, stampiamo in dimensioni effettive e tagliamo sulle guide.
+093| Prima di aprire, faccia una prova: uno compra e uno serve.
+094| Vediamo come funziona, con qualcuno che arriva affamato.
+095| Legge il listino in fila e decide prima della cassa.
+096| Vuole un menu, 14 gettoni: due buoni da 5 e quattro da 1.
+097| Cambia soldi in buoni e consegna quelli di ciò che vuole mangiare.
+098| Riceve le etichette, va al bar e in cucina, e la fila scorre.
+099| Un'attenzione: barri o strappi ogni buono usato, così non torna in cassa.
+100| Al bar e in cucina le etichette ricevute vanno in una scatola.
+101| Alla fine, contarle dice quanto si è venduto di ogni cosa.
+102| Quel conto vale oro per la spesa dell'anno prossimo.
+103| E annoti il primo e l'ultimo numero venduto in ogni turno.
+104| Riassumendo: listino corto, buoni numerati, etichette col posto.
+105| Li faccia in quest'ordine: buoni ed etichette nascono dal listino.
+106| La guida del listino è nella descrizione, con il link per iniziare.
+107| Se c'è anche una lotteria, sul canale un video la fa per intero.
+108| Buona festa.

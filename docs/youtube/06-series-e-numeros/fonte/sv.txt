@@ -1,0 +1,105 @@
+001| Fyra lottbuntar, en för varje lag i klubben.
+002| Varje bunt har sin bokstav och färg: A, B, C och D.
+003| När pengarna läggs på bordet frågar ingen vems de är.
+004| Och hittar man en talong på golvet vet man vem som ska ha den.
+005| Det kallas att sälja i serier, och i den här videon lär du dig det.
+006| Du lär dig också att hoppa över nummer och lägga till lotter senare.
+007| Till sist det nästan alla glömmer: dragningen.
+008| Med serier finns fyra lotter med nummer 27. Vilken vinner?
+009| Vårt exempel är påhittat: en basketklubb med fyra lag.
+010| Varje lag säljer egna lotter, för att betala årets resor.
+011| Tillståndet är klart. Annars, fråga kommunen innan du säljer.
+012| Innan vi rör generatorn finns det ett val att göra.
+013| Första alternativet är en löpande numrering, från 1 till 400.
+014| Lag A tar 1 till 100, lag B 101 till 200, och så vidare.
+015| Inga nummer upprepas, och dragningen görs på en gång.
+016| Haken: lott 154 säger ingen att den hör till lag B.
+017| Det andra är serier: varje lag har 1 till 100, med egen bokstav.
+018| Man ser direkt vems lotten är, och varje lag räknar bara sina.
+019| Haken: numren upprepas, och dragningen kräver mer omsorg.
+020| En enda dragning och få säljare? Numrera löpande.
+021| Redovisar varje grupp för sig, eller har egen vinst, välj serier.
+022| Vår klubb vill jämföra lagen, så vi väljer serier.
+023| Lottdesignen är redan vald. Det var i en annan video.
+024| Vi går direkt till steg 3, numren.
+025| Vi skriver 1 till 100. Det får varje lag, inte totalt.
+026| Nu fältet {t:web_prefixos}. Först bara ett: A och ett bindestreck.
+027| Titta på arket: första lotten heter nu A-0001.
+028| Bokstaven syns även på talongen, bredvid samma nummer.
+029| Bindestrecket är inget måste, men skiljer bokstav och siffror.
+030| Vi lägger till de andra, med komma: B, C och D.
+031| Se sammanfattningen: 400 nummer, i 4 PDF:er och 80 pappersark.
+032| Här går många fel: fyra serier om 100 är 400 lotter.
+033| Hade vi skrivit 400 hade det blivit 1600.
+034| Ett prefix har regler. Skriver jag 5 A säger sidan nej.
+035| Inga siffror, för de förväxlas med lottnumret.
+036| Heter klasserna 5 A och 5 B, använd bara bokstäver eller ett kort namn.
+037| Bokstäver, mellanslag, punkt, bindestreck eller snedstreck, högst sex tecken.
+038| Du kan ha upp till tolv serier, alla olika.
+039| Stort A och litet a räknas som samma.
+040| Nu slår vi på {t:web_cor_serie}.
+041| Numren i serie A är röda. Serie B blir blå.
+042| Sidan väljer färger som går lätt att skilja på papper.
+043| Förhandsvisningen visar första serien. De andra ser du i filerna.
+044| Hade du valt {t:web_cor_numeros}, så gäller den inte med serier.
+045| Skriver du ut i svartvitt? Lita då inte på färgerna.
+046| Rött och blått kan bli samma grå. Bokstaven syns alltid.
+047| Eller ha olika pappersfärg för varje lag.
+048| Snyggt på bordet och drar inget extra bläck.
+049| Vissa nummer vill vi inte skriva ut, och det är {t:web_saltar} till för.
+050| Till exempel 13, som en del inte vill ha ens gratis.
+051| Eller de fem sista, att spara till sponsorerna.
+052| Vi skriver 13, komma, 96 bindestreck 100. Ett nummer och ett intervall.
+053| Upp till femtio sådana, alltid med komma emellan.
+054| Det blev 376 nummer. Sex färre för varje lag.
+055| På arket kommer 14 direkt efter 12. Ingen tom plats.
+056| Överhoppade nummer gäller alla serier, inte bara en.
+057| De försvinner även från lottlistan och kontrollbladet.
+058| Skriv upp vilka du tog bort. Det behövs på dragningsdagen.
+059| Vill sponsorerna ha sina skriver du ut dem separat senare.
+060| Vi döper filerna och klickar på {t:gerar}.
+061| Fyra PDF:er, en per lag, med bokstaven i namnet.
+062| Går en serie över 300 nummer delas den på flera filer.
+063| Varningen säger att sista arket för varje lag inte blir fullt.
+064| Inget fel: 94 lotter fyller inte ark om fem. En plats blir över.
+065| Vi laddar ner allt som ZIP och skickar varje lag bara sin fil.
+066| Eller så skriver vi ut allt i klubben och delar ut klippta buntar.
+067| Skriv i båda fallen vem som fick vilken bunt, och vilken dag.
+068| Ett {c:web_folha_controlo} går i samma ordning: först A, sedan B.
+069| Och i {c:web_exportar_csv} finns en kolumn med serien, bra att filtrera.
+070| I slutet lämnar varje lag tre saker: pengar, talonger och sitt blad.
+071| Lag B sålde slut på två veckor. Och nu?
+072| Gå tillbaka till generatorn, samma design, och beställ bara resten.
+073| Från 101 till 150, med bara prefix B. Töm {t:web_saltar} först.
+074| Skriv aldrig ut 1 till 100 igen: då finns dubbletter där ute.
+075| Två ägare till samma nummer är det värsta i ett lotteri.
+076| Blir en lott förstörd, ge inte numret till någon annan. Stryk det på bladet.
+077| Extraupplagan ändrar totalen, så säg till den som drar.
+078| Tillbaka till frågan i början: fyra lotter med nummer 27.
+079| Sidan {t:web_sorteio} drar nummer och vet inget om bokstäver.
+080| Kommer 27 upp vet vi inte om det är A, B, C eller D.
+081| Det finns två bra sätt, och båda meddelas före försäljningen.
+082| Det första: en vinst per lag och en egen dragning per serie.
+083| Varje dragning får sin offentliga kod, vid olika tidpunkt.
+084| Med samma kod och nummer hade alla fyra gett samma resultat.
+085| Ta i varje bara bort lotterna som det laget inte sålde.
+086| Det andra, när alla tävlar om en vinst: en tabell.
+087| A har 1 till 100, B 101 till 200, C till 300, D till 400.
+088| De femtio som B beställde senare läggs sist, 401 till 450.
+089| Man drar 1 till 450 och läser av. Blir det 227 vinner C-0027.
+090| Och blir det 401 vinner B-0101. Testa två tre i förväg.
+091| I {t:web_saltar} skriver du tabellnumren som inte sålts.
+092| Även de från början: 13 blir 13, 113, 213 och 313.
+093| Sätt upp tabellen vid bordet, innan du hämtar dragningskoden.
+094| Då kan vem som helst följa vägen till vinnaren.
+095| Vi samlar ihop det.
+096| Ett lotteri, en vinst? Löpande numrering är enklast.
+097| Lättare att förklara, och ännu lättare att dra.
+098| Flera grupper med egen kassa? En bokstav och en färg var.
+099| Läs sammanfattningen först: totalen gångras med antalet serier.
+100| Tar du bort nummer, spara listan med kontrollbladet.
+101| Och bestäm hur ni drar innan första lotten säljs.
+102| Guiden om numrering och länken till generatorn finns i beskrivningen.
+103| Vill du se dragningen i lugn och ro finns en egen video på kanalen.
+104| Och saknar du fortfarande lottdesign har vi tagit det också.
+105| Lycka till, och må bästa laget vinna.

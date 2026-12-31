@@ -1,0 +1,583 @@
+1
+00:00:00,000 --> 00:00:06,259
+Jemand zieht einen Zettel, und der Preis
+geht an den Cousin des Vorsitzenden.
+
+2
+00:00:06,339 --> 00:00:09,913
+Es war Glück. Aber wer im Saal glaubt das?
+
+3
+00:00:09,993 --> 00:00:14,164
+Bei einer Schüssel voller Zettel gibt
+es nur das Wort der Veranstalter.
+
+4
+00:00:14,244 --> 00:00:19,534
+In diesem Video ziehen wir so,
+dass jeder es daheim wiederholen kann.
+
+5
+00:00:19,614 --> 00:00:25,052
+Erst sehen wir, warum das geht.
+Dann ziehen wir einen Preis, dann drei.
+
+6
+00:00:25,132 --> 00:00:32,300
+Wir nutzen die Seite „Ziehung“
+im Tombola-Generator, ohne Konto.
+
+7
+00:00:32,800 --> 00:00:36,944
+Vergessen Sie kurz die Computer
+und denken Sie an ein Rezept.
+
+8
+00:00:37,024 --> 00:00:41,942
+Gleiche Zutaten und Schritte
+ergeben immer denselben Kuchen.
+
+9
+00:00:42,022 --> 00:00:47,786
+Hier gibt es drei: welche Nummern,
+wie viele gezogen werden und ein Code.
+
+10
+00:00:47,866 --> 00:00:52,854
+Die Schritte sind öffentlich
+und auf der Website nachzulesen.
+
+11
+00:00:52,934 --> 00:00:59,001
+Wer die drei Zutaten hat,
+kommt auf denselben Gewinner.
+
+12
+00:00:59,081 --> 00:01:02,591
+Aber hier ist eine Falle,
+die man verstehen sollte.
+
+13
+00:01:02,671 --> 00:01:07,660
+Ist das Rezept öffentlich, kann
+der Codewähler das Ergebnis wählen.
+
+14
+00:01:07,740 --> 00:01:11,602
+Man müsste nur Codes probieren,
+bis die Nummer des Cousins kommt.
+
+15
+00:01:11,682 --> 00:01:15,474
+Und niemand merkt es,
+denn die Rechnung stimmt ja.
+
+16
+00:01:15,554 --> 00:01:18,642
+Also muss der Code zwei
+Bedingungen erfüllen.
+
+17
+00:01:18,722 --> 00:01:22,585
+Niemand darf ihn wählen können,
+auch nicht die Veranstalter.
+
+18
+00:01:22,665 --> 00:01:28,520
+Und niemand darf ihn kennen,
+bevor der Verkauf vorbei ist.
+
+19
+00:01:28,600 --> 00:01:33,265
+Ein öffentlicher Dienst macht
+genau das: Er heißt drand.
+
+20
+00:01:33,345 --> 00:01:39,196
+Mehrere Organisationen veröffentlichen
+gemeinsam regelmäßig Zufallswerte.
+
+21
+00:01:39,276 --> 00:01:44,778
+Jeder Wert hat eine Rundennummer
+und bleibt für alle abrufbar.
+
+22
+00:01:44,858 --> 00:01:49,244
+Kein Verein, keine Schule und keine
+Website wählt, was herauskommt.
+
+23
+00:01:49,324 --> 00:01:54,268
+Ein Detail: Beim Klick verbindet
+sich Ihr Browser mit diesem Dienst.
+
+24
+00:01:54,348 --> 00:01:58,420
+Die Seite sagt Ihnen das
+hier, bevor es passiert.
+
+25
+00:01:58,500 --> 00:02:04,228
+Unser Beispiel ist erfunden:
+ein Radsportverein mit 800 Losen.
+
+26
+00:02:04,308 --> 00:02:08,933
+Preise: ein Fahrrad,
+ein Helm und eine Thermosflasche.
+
+27
+00:02:09,013 --> 00:02:15,108
+Vor dem ersten Los schreibt der Verein
+vier Dinge auf und zeigt sie allen.
+
+28
+00:02:15,188 --> 00:02:20,475
+Wer das Blatt liest, muss die Ziehung
+ohne Anruf wiederholen können.
+
+29
+00:02:20,555 --> 00:02:24,592
+Wann gezogen wird:
+Sonntag um fünf im Vereinsheim.
+
+30
+00:02:24,672 --> 00:02:29,223
+Woher der Code kommt: von drand,
+einmal angefordert, zu dieser Zeit.
+
+31
+00:02:29,303 --> 00:02:32,458
+Welche Nummern: nur die verkauften Lose.
+
+32
+00:02:32,538 --> 00:02:37,575
+Und was mit einem Preis
+passiert, den keiner abholt.
+
+33
+00:02:37,655 --> 00:02:41,324
+„Nur einmal“ ist das
+Wichtigste auf dieser Liste.
+
+34
+00:02:41,404 --> 00:02:46,691
+Der Knopf holt immer den neuesten Code.
+Später klicken bringt einen anderen.
+
+35
+00:02:46,771 --> 00:02:52,572
+Klicken, bis es passt, heißt wählen.
+Dann wären wir wieder am Anfang.
+
+36
+00:02:52,652 --> 00:02:58,233
+Zeigen Sie die Methode auch der
+Genehmigungsstelle, vor dem Verkauf.
+
+37
+00:02:58,313 --> 00:03:05,320
+Fragen Sie bei der Gemeinde:
+Es kann Regeln für die Ziehung geben.
+
+38
+00:03:05,400 --> 00:03:10,176
+Sonntag. Bevor jemand den Computer
+anfasst, ist Verkaufsschluss.
+
+39
+00:03:10,256 --> 00:03:14,561
+Die Abschnitte werden gezählt:
+Welche Nummern bleiben draußen?
+
+40
+00:03:14,641 --> 00:03:19,652
+Verkauft wurden 1 bis 611,
+außer der 13, die zerrissen ist.
+
+41
+00:03:19,732 --> 00:03:24,977
+Auf der Seite erste und letzte
+Nummer eintragen: 1 und 800.
+
+42
+00:03:25,057 --> 00:03:30,460
+Bei „Nummern überspringen“ kommt
+raus: 13, Komma, 612 Strich 800.
+
+43
+00:03:30,540 --> 00:03:35,707
+Ein Bereich mit Bindestrich.
+Nicht einzeln auflisten.
+
+44
+00:03:35,787 --> 00:03:41,659
+Wurde lückenhaft verkauft,
+nehmen Sie sich Zeit für diese Liste.
+
+45
+00:03:41,739 --> 00:03:47,298
+Zwei Personen prüfen sie an den
+Abschnitten: eine liest, eine hakt ab.
+
+46
+00:03:47,378 --> 00:03:53,093
+Liste laut vorlesen und fragen,
+ob jemand etwas zu korrigieren hat.
+
+47
+00:03:53,173 --> 00:03:59,059
+Jetzt oder nie: Spätere
+Änderungen ändern das Ergebnis.
+
+48
+00:03:59,559 --> 00:04:03,081
+Es gibt einen anderen Weg,
+gut bei vielen Lücken:
+
+49
+00:04:03,161 --> 00:04:05,901
+„Nur Nummern aus einer Liste nehmen teil“.
+
+50
+00:04:05,981 --> 00:04:12,009
+Sie öffnen die Losliste, wählen
+die Nummernspalte und die Zeilen.
+
+51
+00:04:12,089 --> 00:04:16,708
+Zum Beispiel nur die mit
+ausgefüllter Zahlungsspalte.
+
+52
+00:04:16,788 --> 00:04:22,347
+Die Liste wird auf Ihrem Gerät gelesen:
+Namen werden nicht gesendet.
+
+53
+00:04:22,427 --> 00:04:28,143
+Die Seite sagt, wie viele teilnehmen,
+und zeigt eine Art Siegel.
+
+54
+00:04:28,223 --> 00:04:34,500
+Sagen Sie auch das Siegel an:
+Jede Änderung der Liste ändert es.
+
+55
+00:04:35,000 --> 00:04:38,338
+Fangen wir einfach an: nur ein Preis.
+
+56
+00:04:38,418 --> 00:04:42,411
+Bei „Wie viele Nummern ziehen“
+bleibt 1. Es ist fünf Uhr.
+
+57
+00:04:42,491 --> 00:04:47,482
+Wir klicken einmal auf
+„Code von drand holen“.
+
+58
+00:04:47,982 --> 00:04:53,502
+Nun stehen im Feld drand,
+die Rundennummer und ein langer Wert.
+
+59
+00:04:53,582 --> 00:04:59,320
+Live? Zeigen Sie allen den
+Code und fotografieren Sie ihn.
+
+60
+00:04:59,400 --> 00:05:03,373
+Erst dann klicken wir auf „Ziehen“.
+
+61
+00:05:04,873 --> 00:05:10,538
+Der Gewinner. Diese Nummer hängt
+von niemandem im Saal mehr ab.
+
+62
+00:05:10,618 --> 00:05:17,500
+Mit denselben Daten kommt
+dasselbe heraus. Probieren wir es.
+
+63
+00:05:18,000 --> 00:05:21,838
+Und bei mehreren Preisen?
+Es gibt zwei Wege.
+
+64
+00:05:21,918 --> 00:05:26,660
+Am schnellsten: drei Nummern
+auf einmal, mit einem Code.
+
+65
+00:05:26,740 --> 00:05:31,934
+Sie kommen der Reihe nach: die erste
+für den ersten Preis, und so weiter.
+
+66
+00:05:32,014 --> 00:05:36,681
+Mehr Spannung: ein Code für jeden Preis.
+
+67
+00:05:36,761 --> 00:05:41,126
+Wir schalten die Option „Mehrere
+Preise, jeder mit eigenem Code“ ein.
+
+68
+00:05:41,206 --> 00:05:44,592
+Mit „Preis hinzufügen“ bis es drei sind.
+
+69
+00:05:44,672 --> 00:05:49,640
+Erster Code, eine Minute
+warten, zweiter Code.
+
+70
+00:05:49,720 --> 00:05:54,613
+Zeit für drand für einen neuen Wert,
+und für den Saal zum Klatschen.
+
+71
+00:05:54,693 --> 00:06:01,015
+Kündigen Sie auch diese
+Uhrzeiten vorher an.
+
+72
+00:06:01,515 --> 00:06:06,029
+Mit drei Codes an Ort
+und Stelle ziehen wir.
+
+73
+00:06:07,529 --> 00:06:13,620
+Eine Nummer, die schon gewonnen
+hat, kommt nicht noch einmal.
+
+74
+00:06:13,700 --> 00:06:18,729
+Gibt es einen Beamer, den Titel
+eintippen und diesen Knopf klicken:
+
+75
+00:06:18,809 --> 00:06:22,292
+„Im Vollbild zeigen“.
+
+76
+00:06:22,792 --> 00:06:28,813
+Der Bildschirm zählt herunter und zeigt
+jede Gewinnernummer, Preis für Preis.
+
+77
+00:06:28,893 --> 00:06:32,855
+Der Knopf „Laut vorlesen“
+hilft in lauten Sälen.
+
+78
+00:06:32,935 --> 00:06:38,400
+Und „Nächster Preis“
+geht zum folgenden Preis.
+
+79
+00:06:40,900 --> 00:06:45,124
+Gewinner stehen fest. Nun die
+überzeugen, die nicht dabei waren.
+
+80
+00:06:45,204 --> 00:06:49,357
+Jetzt kommt, was keine
+Zettelschüssel kann.
+
+81
+00:06:49,437 --> 00:06:53,942
+Wir klicken auf „Link kopieren“ und
+schicken ihn an ein anderes Handy.
+
+82
+00:06:54,022 --> 00:06:58,246
+Der Link enthält Nummern,
+übersprungene Liste und Codes.
+
+83
+00:06:58,326 --> 00:07:05,470
+Dieses Handy hat neu gerechnet
+und dieselben Gewinner erhalten.
+
+84
+00:07:05,970 --> 00:07:11,181
+Ändern Sie ein Zeichen im Code:
+Das Ergebnis wird völlig anders.
+
+85
+00:07:11,261 --> 00:07:16,261
+Wer dem Link nicht traut,
+tippt alles ein und klickt selbst.
+
+86
+00:07:16,341 --> 00:07:21,764
+Und wer der Website nicht traut, folgt
+der Methode in einem anderen Programm.
+
+87
+00:07:21,844 --> 00:07:27,920
+Die Erklärung gibt es druckfertig
+im Leitfaden, für alle, die fragen.
+
+88
+00:07:28,000 --> 00:07:32,372
+Nun das Fahrrad. Dafür gibt
+es die „Gewinnerkarte“.
+
+89
+00:07:32,452 --> 00:07:36,129
+Preis eintippen, Nummer und Design wählen.
+
+90
+00:07:36,209 --> 00:07:41,346
+Wählen Sie das Design der Lose,
+dann passt alles zusammen.
+
+91
+00:07:41,426 --> 00:07:46,077
+Eine Seite zum Projizieren
+oder Drucken fürs Foto.
+
+92
+00:07:46,157 --> 00:07:50,111
+Vor dem Applaus das Los mit
+dem Abschnitt vergleichen.
+
+93
+00:07:50,191 --> 00:07:56,700
+Dann schickt „Ergebnis teilen“
+Nummern und Link an die Gruppe.
+
+94
+00:07:57,200 --> 00:08:02,527
+Manche Fragen kommen immer.
+Gut, die Antworten parat zu haben.
+
+95
+00:08:02,607 --> 00:08:06,742
+Erstens: Was, wenn um fünf
+das Internet ausfällt?
+
+96
+00:08:06,822 --> 00:08:11,990
+Antwortet drand nicht, meldet die
+Seite das, und Sie versuchen es erneut.
+
+97
+00:08:12,070 --> 00:08:17,318
+Vorher absprechen, was dann passiert,
+etwa eine halbe Stunde warten.
+
+98
+00:08:17,398 --> 00:08:22,964
+Nie vor allen Leuten einen Code erfinden.
+
+99
+00:08:23,044 --> 00:08:28,610
+Zweitens: Serien A und
+B mit denselben Nummern?
+
+100
+00:08:28,690 --> 00:08:34,256
+Diese Seite zieht Nummern, keine
+Buchstaben. Die 42 kann zweien gehören.
+
+101
+00:08:34,336 --> 00:08:40,379
+Am einfachsten: ein Preis
+je Serie, einzeln gezogen.
+
+102
+00:08:40,459 --> 00:08:45,230
+Noch nicht gedruckt?
+Dann durchgehend nummerieren, ohne Serien.
+
+103
+00:08:45,310 --> 00:08:49,127
+Drittens: Was, wenn der
+Gewinner nicht im Saal ist?
+
+104
+00:08:49,207 --> 00:08:54,375
+Dafür ist die Verkaufsliste
+da, mit Name und Kontakt.
+
+105
+00:08:54,455 --> 00:08:59,067
+Meldet sich niemand, gilt
+die Regel auf dem Plakat.
+
+106
+00:08:59,147 --> 00:09:05,020
+Nicht neu ziehen,
+nur damit der Abend endet.
+
+107
+00:09:05,100 --> 00:09:08,774
+Zum Schluss, was diese Seite nicht ist.
+
+108
+00:09:08,854 --> 00:09:13,054
+Sie ersetzt keine Genehmigung und
+gibt der Ziehung keine Rechtskraft.
+
+109
+00:09:13,134 --> 00:09:17,860
+Mancherorts wird eine andere
+Methode oder eine Jury verlangt.
+
+110
+00:09:17,940 --> 00:09:23,566
+Sie weiß auch nicht, was verkauft ist.
+Die Liste ist Ihre und muss stimmen.
+
+111
+00:09:23,646 --> 00:09:28,921
+Sie nimmt den Veranstaltern
+die Wahl aus der Hand.
+
+112
+00:09:29,001 --> 00:09:33,952
+Kurz: Zeit ansagen, Liste schließen,
+Code nur einmal holen.
+
+113
+00:09:34,032 --> 00:09:39,283
+Und den Link teilen,
+damit jeder nachrechnen kann.
+
+114
+00:09:39,363 --> 00:09:44,764
+Vorher proben: irgendein Wort
+als Code eintippen und ziehen.
+
+115
+00:09:44,844 --> 00:09:50,245
+Mit den Helfern,
+am Computer und im Ziehungsraum.
+
+116
+00:09:50,325 --> 00:09:55,576
+Reicht das Internet dorthin?
+Liest die letzte Reihe die Zahlen?
+
+117
+00:09:55,656 --> 00:10:01,658
+Dann alles löschen, damit die Probe
+nicht mit der Ziehung verwechselt wird.
+
+118
+00:10:01,738 --> 00:10:07,064
+Der ganze Leitfaden steht unten.
+Probieren Sie heute eine Übungsziehung.
+
+119
+00:10:07,144 --> 00:10:13,600
+So müssen Sie am großen Tag
+nur noch an den Applaus denken.

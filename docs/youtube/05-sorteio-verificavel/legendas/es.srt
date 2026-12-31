@@ -1,0 +1,589 @@
+1
+00:00:00,000 --> 00:00:06,259
+Alguien saca un papel del bol, lee el
+número, y gana el primo del presidente.
+
+2
+00:00:06,339 --> 00:00:09,913
+Fue suerte. Pero ¿quién
+en la sala se lo cree?
+
+3
+00:00:09,993 --> 00:00:14,164
+Con un bol de papelitos, solo
+queda la palabra de quien organiza.
+
+4
+00:00:14,244 --> 00:00:19,534
+En este vídeo hacemos un sorteo que
+cualquiera puede repetir en casa.
+
+5
+00:00:19,614 --> 00:00:25,052
+Primero vemos por qué funciona.
+Luego sorteamos un premio, y después tres.
+
+6
+00:00:25,132 --> 00:00:32,300
+Usamos la página «Sorteo» del Generador
+de Rifas, en el navegador y sin cuenta.
+
+7
+00:00:32,800 --> 00:00:36,944
+Olvide los ordenadores un
+momento y piense en una receta.
+
+8
+00:00:37,024 --> 00:00:41,942
+Con los mismos ingredientes y pasos,
+siempre sale el mismo bizcocho.
+
+9
+00:00:42,022 --> 00:00:47,786
+Aquí hay tres ingredientes: qué números
+entran, cuántos salen y un código.
+
+10
+00:00:47,866 --> 00:00:52,854
+Los pasos son públicos. Están escritos
+en el sitio, para quien quiera leerlos.
+
+11
+00:00:52,934 --> 00:00:59,001
+Así, quien tenga los tres
+ingredientes llega al mismo ganador.
+
+12
+00:00:59,081 --> 00:01:02,591
+Pero hay una trampa,
+y conviene entenderla bien.
+
+13
+00:01:02,671 --> 00:01:07,660
+Si la receta es pública, quien elige
+el código puede elegir el resultado.
+
+14
+00:01:07,740 --> 00:01:11,602
+Bastaba probar códigos hasta
+que saliera el número del primo.
+
+15
+00:01:11,682 --> 00:01:15,474
+Y nadie lo notaría,
+porque la cuenta estaría bien.
+
+16
+00:01:15,554 --> 00:01:18,642
+Así que el código debe
+cumplir dos condiciones.
+
+17
+00:01:18,722 --> 00:01:22,585
+Nadie puede elegirlo,
+ni siquiera quien organiza la rifa.
+
+18
+00:01:22,665 --> 00:01:28,520
+Y nadie puede conocerlo antes de
+que acabe la venta de boletos.
+
+19
+00:01:28,600 --> 00:01:33,265
+Hay un servicio público que hace
+justo eso, y se llama drand.
+
+20
+00:01:33,345 --> 00:01:39,196
+Varias organizaciones publican juntas
+un valor al azar, a intervalos fijos.
+
+21
+00:01:39,276 --> 00:01:44,778
+Cada valor tiene un número de ronda y
+queda publicado para quien quiera verlo.
+
+22
+00:01:44,858 --> 00:01:49,244
+Ningún club, colegio ni
+sitio web elige lo que sale.
+
+23
+00:01:49,324 --> 00:01:54,268
+Un detalle: al pulsar el botón,
+su navegador se conecta a ese servicio.
+
+24
+00:01:54,348 --> 00:01:58,420
+El sitio se lo avisa aquí,
+antes de hacerlo.
+
+25
+00:01:58,500 --> 00:02:04,228
+El ejemplo es inventado: un club
+ciclista con 800 boletos por vender.
+
+26
+00:02:04,308 --> 00:02:08,933
+Los premios son una bicicleta,
+un casco y un termo.
+
+27
+00:02:09,013 --> 00:02:15,108
+Antes del primer boleto, el club escribe
+cuatro cosas y las enseña a todos.
+
+28
+00:02:15,188 --> 00:02:20,475
+Quien lea esa hoja debe poder
+rehacer el sorteo sin llamarle.
+
+29
+00:02:20,555 --> 00:02:24,592
+Cuándo es el sorteo: domingo,
+a las cinco de la tarde, en la sede.
+
+30
+00:02:24,672 --> 00:02:29,223
+De dónde sale el código: de drand,
+pedido una sola vez, a esa hora.
+
+31
+00:02:29,303 --> 00:02:32,458
+Qué números entran:
+solo los boletos vendidos.
+
+32
+00:02:32,538 --> 00:02:37,575
+Y qué pasa con un premio
+que nadie viene a recoger.
+
+33
+00:02:37,655 --> 00:02:41,324
+«Una sola vez» es lo más
+importante de esta lista.
+
+34
+00:02:41,404 --> 00:02:46,691
+El botón trae siempre el código más
+reciente. Pulsar otra vez trae otro.
+
+35
+00:02:46,771 --> 00:02:52,572
+Pulsar hasta que le guste el
+resultado es elegir. Vuelta al inicio.
+
+36
+00:02:52,652 --> 00:02:58,233
+Enseñe también el método a quien
+le da la licencia, antes de vender.
+
+37
+00:02:58,313 --> 00:03:05,320
+Pregunte en su ayuntamiento.
+Puede haber reglas para el sorteo.
+
+38
+00:03:05,400 --> 00:03:10,176
+Llegó el domingo. Antes de tocar
+el ordenador, se acaba la venta.
+
+39
+00:03:10,256 --> 00:03:14,561
+Se cuentan los talones y se
+ve qué números quedaron fuera.
+
+40
+00:03:14,641 --> 00:03:19,652
+El club vendió los boletos del 1
+al 611, menos el 13, que se rompió.
+
+41
+00:03:19,732 --> 00:03:24,977
+En la página escribimos el primer y
+el último número de la rifa: 1 y 800.
+
+42
+00:03:25,057 --> 00:03:30,460
+En «Saltar números» van los que no
+entran: 13, coma, 612 guion 800.
+
+43
+00:03:30,540 --> 00:03:35,707
+Un intervalo se escribe con un guion.
+No hace falta ponerlos uno a uno.
+
+44
+00:03:35,787 --> 00:03:41,659
+Si vendió boletos salteados,
+tómese todo el tiempo con esta lista.
+
+45
+00:03:41,739 --> 00:03:47,298
+Que dos personas la comprueben con
+los talones: una lee y la otra marca.
+
+46
+00:03:47,378 --> 00:03:53,093
+Lea la lista en voz alta y pregunte
+si alguien quiere corregir algo.
+
+47
+00:03:53,173 --> 00:03:59,059
+Es ahora o nunca: cambiar la
+lista después cambia el resultado.
+
+48
+00:03:59,559 --> 00:04:03,081
+Hay otra forma, útil
+cuando hay muchos huecos:
+
+49
+00:04:03,161 --> 00:04:05,901
+«Solo entran los números de una lista».
+
+50
+00:04:05,981 --> 00:04:12,009
+Abre la lista de boletos, elige la
+columna de números y las filas que entran.
+
+51
+00:04:12,089 --> 00:04:16,708
+Por ejemplo, solo las que tienen
+rellena la columna de pago.
+
+52
+00:04:16,788 --> 00:04:22,347
+La lista se lee en su aparato:
+nombres y contactos no se envían.
+
+53
+00:04:22,427 --> 00:04:28,143
+La página dice cuántos números entran
+y muestra una especie de sello.
+
+54
+00:04:28,223 --> 00:04:34,500
+Anuncie también ese sello:
+si alguien toca la lista, cambia.
+
+55
+00:04:35,000 --> 00:04:38,338
+Empecemos por el caso más
+sencillo: un solo premio.
+
+56
+00:04:38,418 --> 00:04:42,411
+En «Cuántos números sortear» dejamos 1.
+Son las cinco de la tarde.
+
+57
+00:04:42,491 --> 00:04:47,482
+Pulsamos una vez en
+«Obtener el código de drand».
+
+58
+00:04:47,982 --> 00:04:53,502
+El campo tiene ahora la palabra
+drand, la ronda y un valor largo.
+
+59
+00:04:53,582 --> 00:04:59,320
+Si es en vivo, enseñe este
+código a todos y hágale una foto.
+
+60
+00:04:59,400 --> 00:05:03,373
+Solo entonces pulsamos «Sortear».
+
+61
+00:05:04,873 --> 00:05:10,538
+Aquí está el ganador. Este número
+ya no depende de nadie en la sala.
+
+62
+00:05:10,618 --> 00:05:17,500
+Si repetimos con los mismos datos,
+sale otra vez igual. Comprobémoslo.
+
+63
+00:05:18,000 --> 00:05:21,838
+¿Y si hay más de un premio?
+Hay dos caminos.
+
+64
+00:05:21,918 --> 00:05:26,660
+El más rápido es pedir tres números
+a la vez, con un solo código.
+
+65
+00:05:26,740 --> 00:05:31,934
+Salen en orden: el primero para el
+primer premio, y así sucesivamente.
+
+66
+00:05:32,014 --> 00:05:36,681
+El otro da más espectáculo:
+un código para cada premio.
+
+67
+00:05:36,761 --> 00:05:41,126
+Activamos la opción «Varios premios,
+cada uno con su propio código».
+
+68
+00:05:41,206 --> 00:05:44,592
+Y usamos «Añadir premio» hasta tener tres.
+
+69
+00:05:44,672 --> 00:05:49,640
+Pedimos el primer código, esperamos
+un minuto y pedimos el segundo.
+
+70
+00:05:49,720 --> 00:05:54,613
+Da tiempo a que drand publique un
+valor nuevo, y a que la sala aplauda.
+
+71
+00:05:54,693 --> 00:06:01,015
+No olvide anunciar también
+estas horas, con antelación.
+
+72
+00:06:01,515 --> 00:06:06,029
+Con los tres códigos puestos, sorteamos.
+
+73
+00:06:07,529 --> 00:06:13,620
+Un número que ya ganó un premio
+no vuelve a salir para otro.
+
+74
+00:06:13,700 --> 00:06:18,729
+Si hay proyector, escriba el título
+de la rifa y pulse este botón:
+
+75
+00:06:18,809 --> 00:06:22,292
+«Mostrar a pantalla completa».
+
+76
+00:06:22,792 --> 00:06:28,813
+La pantalla hace una cuenta atrás y
+muestra el número ganador, uno a uno.
+
+77
+00:06:28,893 --> 00:06:32,855
+El botón «Leer en voz alta»
+ayuda en una sala ruidosa.
+
+78
+00:06:32,935 --> 00:06:38,400
+Y «Siguiente premio» pasa
+al premio que viene después.
+
+79
+00:06:40,900 --> 00:06:45,124
+Ya hay ganadores. Falta convencer
+a quien no estuvo en la sala.
+
+80
+00:06:45,204 --> 00:06:49,357
+Ahora viene lo que ningún
+bol de papelitos puede hacer.
+
+81
+00:06:49,437 --> 00:06:53,942
+Pulsamos «Copiar enlace» y
+lo mandamos a otro móvil.
+
+82
+00:06:54,022 --> 00:06:58,246
+El enlace lleva los números,
+los saltados y los códigos.
+
+83
+00:06:58,326 --> 00:07:05,470
+Este móvil rehízo las cuentas él
+solo y llegó a los mismos ganadores.
+
+84
+00:07:05,970 --> 00:07:11,181
+Pruebe a cambiar una sola letra del
+código. El resultado cambia por completo.
+
+85
+00:07:11,261 --> 00:07:16,261
+Quien no se fíe del enlace puede
+escribirlo todo a mano y pulsar el botón.
+
+86
+00:07:16,341 --> 00:07:21,764
+Y quien no se fíe del sitio puede seguir
+el método de la guía en otro programa.
+
+87
+00:07:21,844 --> 00:07:27,920
+La guía tiene esa explicación lista
+para imprimir, para quien la pida.
+
+88
+00:07:28,000 --> 00:07:32,372
+Falta entregar la bicicleta.
+Para eso está la «Tarjeta del ganador».
+
+89
+00:07:32,452 --> 00:07:36,129
+Escribimos el premio,
+elegimos el número y un diseño.
+
+90
+00:07:36,209 --> 00:07:41,346
+Puede elegir el mismo diseño de
+los boletos, para que todo combine.
+
+91
+00:07:41,426 --> 00:07:46,077
+Sale una página para proyectar,
+o para imprimir y hacer la foto.
+
+92
+00:07:46,157 --> 00:07:50,111
+Antes de aplaudir, pida el
+boleto y compárelo con el talón.
+
+93
+00:07:50,191 --> 00:07:56,700
+Luego, «Compartir resultado»
+manda números y enlace al grupo.
+
+94
+00:07:57,200 --> 00:08:02,527
+Hay preguntas que siempre salen.
+Conviene tener la respuesta lista.
+
+95
+00:08:02,607 --> 00:08:06,742
+La primera: ¿y si falla internet
+a las cinco de la tarde?
+
+96
+00:08:06,822 --> 00:08:11,990
+Si drand no responde, la página
+avisa y deja intentarlo otra vez.
+
+97
+00:08:12,070 --> 00:08:17,318
+Acuerde antes qué hará entonces:
+por ejemplo, esperar media hora.
+
+98
+00:08:17,398 --> 00:08:22,964
+Lo que no puede es inventar un
+código con prisas, delante de todos.
+
+99
+00:08:23,044 --> 00:08:28,610
+La segunda: ¿y si la rifa tiene series,
+A y B, con los mismos números?
+
+100
+00:08:28,690 --> 00:08:34,256
+Esta página sortea números, no letras.
+El 42 puede ser de dos personas.
+
+101
+00:08:34,336 --> 00:08:40,379
+Lo más sencillo es un premio por
+serie, y sortear una cada vez.
+
+102
+00:08:40,459 --> 00:08:45,230
+Si aún no imprimió, use una
+numeración seguida, sin series.
+
+103
+00:08:45,310 --> 00:08:49,127
+La tercera: ¿y si quien
+ganó no está en la sala?
+
+104
+00:08:49,207 --> 00:08:54,375
+Para eso sirve la lista de
+ventas, con nombre y contacto.
+
+105
+00:08:54,455 --> 00:08:59,067
+Si nadie aparece, cumpla la
+regla que escribió en el cartel.
+
+106
+00:08:59,147 --> 00:09:05,020
+No sortee otra vez solo porque
+conviene cerrar la noche.
+
+107
+00:09:05,100 --> 00:09:08,774
+Para acabar, conviene saber
+lo que esta página no es.
+
+108
+00:09:08,854 --> 00:09:13,054
+No sustituye una licencia
+ni da valor legal al sorteo.
+
+109
+00:09:13,134 --> 00:09:17,860
+En algunos sitios pueden exigir
+otro método, o un jurado presente.
+
+110
+00:09:17,940 --> 00:09:23,566
+Tampoco sabe qué boletos vendió.
+Esa lista es suya y debe estar bien.
+
+111
+00:09:23,646 --> 00:09:28,921
+Lo que hace es quitar la elección
+de las manos de quien organiza.
+
+112
+00:09:29,001 --> 00:09:33,952
+En resumen: anuncie la hora, cierre
+la lista, pida el código una sola vez.
+
+113
+00:09:34,032 --> 00:09:39,283
+Y comparta el enlace, para que
+cualquiera pueda rehacer las cuentas.
+
+114
+00:09:39,363 --> 00:09:44,764
+Antes del día, ensaye. Escriba
+cualquier palabra como código y sortee.
+
+115
+00:09:44,844 --> 00:09:50,245
+Hágalo con quienes van a ayudar,
+en el ordenador y en la sala del sorteo.
+
+116
+00:09:50,325 --> 00:09:55,576
+Vea si llega internet y si la
+última fila puede leer los números.
+
+117
+00:09:55,656 --> 00:10:01,658
+Luego borre todo, para que nadie
+confunda el ensayo con el sorteo.
+
+118
+00:10:01,738 --> 00:10:07,064
+La guía completa está en la descripción.
+Haga hoy un sorteo de prueba.
+
+119
+00:10:07,144 --> 00:10:13,600
+Así, el día de verdad, solo
+se preocupará de los aplausos.
