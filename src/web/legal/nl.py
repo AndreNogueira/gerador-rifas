@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Er is op dit moment geen openbaar contact.",
     "contacto_pagina_com": "Voor vragen, fouten of suggesties kunt u mailen naar {email}. Vertegenwoordigt u een vereniging, een gemeente of een drukkerij? Schrijf ons ook.",
     "contacto_pagina_sem": "Er is op dit moment geen openbaar contact. U kunt op de site een reactie achterlaten; reacties zijn openbaar, schrijf er dus geen contactgegevens in.",
-    "atualizado": "25 december 2026",
+    "atualizado": "31 december 2026",
 }
 
 AVISO = ("Voorlopige versie, nog na te kijken met juridische hulp. Wijkt iets hier af van wat de dienst doet, vraag ons dan het te corrigeren. "
@@ -50,7 +50,8 @@ TEXTOS = {
                             "Om te weten hoe de dienst wordt gebruikt, registreren we tellingen: hoeveel bezoeken, generaties en downloads, de gekozen taal en het gekozen thema en het schermtype. "
                             "We registreren ook het land van het bezoek (alleen de code, bijvoorbeeld «PT»), dat het hostingnetwerk afleidt uit het IP-adres; het IP zelf bewaren we niet. We registreren nooit IP-adressen, bestandsnamen, de inhoud van bestanden of de volledige browseraanduiding.",
                             "Het IP-adres wordt alleen kortstondig in het geheugen gebruikt om het aantal opdrachten per minuut te beperken en wordt door ons niet bewaard. De hostingaanbieder "
-                            "(Render, in Frankfurt, Europese Unie) kan IP-adressen in zijn technische logboeken vastleggen."]},
+                            "(Render, in Frankfurt, Europese Unie) kan IP-adressen in zijn technische logboeken vastleggen.",
+                            "Bij naambadges, oorkondes en tafelkaartjes gaan de namenlijst en de teksten alleen naar de server om de pdf te maken en worden ze niet bewaard. In de tellingen komen alleen het gekozen ontwerp en ongeveer hoeveel namen het waren (in klassen)."]},
             {"titulo": "In uw browser",
              "paragrafos": ["We bewaren in uw browser (lokale opslag) uw voorkeuren: de taal, het thema, de lichte of donkere modus en de laatste formulierwaarden. "
                             "Om het werk van jaar tot jaar niet te herhalen kan ook het cijferbestand in uw browser blijven (nooit op onze server); ‘Alles wissen’ verwijdert het. "

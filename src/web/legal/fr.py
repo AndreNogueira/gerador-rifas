@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Il n'y a pas de contact public pour le moment.",
     "contacto_pagina_com": "Pour toute question, erreur ou suggestion, écrivez à {email}. Vous représentez une association, une mairie ou une imprimerie ? Écrivez-nous aussi.",
     "contacto_pagina_sem": "Il n'y a pas de contact public pour le moment. Vous pouvez laisser un commentaire sur le site ; les commentaires sont publics, n'y écrivez donc pas vos coordonnées.",
-    "atualizado": "25 décembre 2026",
+    "atualizado": "31 décembre 2026",
 }
 
 AVISO = ("Version provisoire, à revoir avec un appui juridique. Si quelque chose ici diffère de ce que fait le service, demandez-nous de le corriger. "
@@ -50,7 +50,8 @@ TEXTOS = {
                             "Pour savoir comment le service est utilisé, nous enregistrons des comptages : combien de visites, générations et téléchargements, la langue et le thème choisis et le type d'écran. "
                             "Nous enregistrons aussi le pays de la visite (seulement le code, par exemple « PT »), que le réseau de l'hébergeur déduit de l'adresse IP ; nous ne conservons pas l'IP elle-même. Nous n'enregistrons jamais d'adresses IP, de noms de fichiers, le contenu des fichiers ni l'identification complète du navigateur.",
                             "L'adresse IP n'est utilisée qu'en mémoire, quelques instants, pour limiter le nombre de demandes par minute, et n'est pas conservée par nous. L'hébergeur "
-                            "(Render, à Francfort, dans l'Union européenne) peut enregistrer des adresses IP dans ses journaux techniques."]},
+                            "(Render, à Francfort, dans l'Union européenne) peut enregistrer des adresses IP dans ses journaux techniques.",
+                            "Pour les badges, diplômes et marque-places, la liste des noms et les textes sont envoyés au serveur uniquement pour créer le PDF et ne sont pas conservés. Les comptages ne retiennent que le modèle choisi et le nombre approximatif de noms (par tranches)."]},
             {"titulo": "Dans votre navigateur",
              "paragrafos": ["Nous conservons dans votre navigateur (stockage local) vos préférences : la langue, le thème visuel, le mode clair ou sombre et les dernières valeurs du formulaire. "
                             "Pour ne pas refaire le travail d'une année à l'autre, le fichier des chiffres peut aussi être gardé dans votre navigateur (jamais sur notre serveur) ; « Tout effacer » le supprime. "

@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Şu anda herkese açık bir iletişim yok.",
     "contacto_pagina_com": "Sorular, hatalar ya da öneriler için {email} adresine yazın. Bir derneği, bir belediyeyi ya da bir matbaayı mı temsil ediyorsunuz? Siz de bize yazın.",
     "contacto_pagina_sem": "Şu anda herkese açık bir iletişim yok. Sitede yorum bırakabilirsiniz; yorumlar herkese açıktır, bu yüzden oraya iletişim bilgisi yazmayın.",
-    "atualizado": "25 Aralık 2026",
+    "atualizado": "31 Aralık 2026",
 }
 
 AVISO = ("Geçici sürüm; hukuki destekle gözden geçirilmelidir. Burada bir şey hizmetin yaptığından farklıysa düzeltmemizi isteyin. "
@@ -50,7 +50,8 @@ TEXTOS = {
                             "Hizmetin nasıl kullanıldığını bilmek için sayımlar kaydederiz: kaç ziyaret, üretim ve indirme, seçilen dil ve tema ile ekran türü. "
                             "Ziyaretin ülkesini de kaydederiz (yalnızca kodu, örneğin «PT»); bunu barındırma ağı IP adresinden çıkarır, IP'nin kendisini saklamayız. IP adreslerini, dosya adlarını, dosya içeriğini ve tarayıcının tam kimliğini asla kaydetmeyiz.",
                             "IP adresi yalnızca bellekte, bir an için, dakikadaki istek sayısını sınırlamak amacıyla kullanılır ve bizce saklanmaz. Barındırma sağlayıcısı "
-                            "(Frankfurt'taki Render, Avrupa Birliği) teknik kayıtlarında IP adreslerini tutabilir."]},
+                            "(Frankfurt'taki Render, Avrupa Birliği) teknik kayıtlarında IP adreslerini tutabilir.",
+                            "Yaka kartları, sertifikalar ve masa isimliklerinde isim listesi ve metinler yalnızca PDF'i oluşturmak için sunucuya gönderilir ve saklanmaz. Sayımlara yalnızca seçilen tasarım ve yaklaşık isim sayısı (aralık olarak) girer."]},
             {"titulo": "Tarayıcınızda",
              "paragrafos": ["Tarayıcınızda (yerel depolama) tercihlerinizi saklarız: dil, görsel tema, açık veya koyu mod ve formun son değerleri. "
                             "Yıldan yıla işi tekrarlamamanız için rakam dosyası da tarayıcınızda kalabilir (asla sunucumuzda değil); «Hepsini temizle» onu siler. "

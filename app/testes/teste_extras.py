@@ -399,6 +399,20 @@ ficheiros = sorted(p.name for p in (SAIDA / "pdfs").glob("*.pdf"))
 ok(len(ficheiros) == 1, f"gera um PDF ({ficheiros})")
 ok(a.st_estado is not None and a.st_estado[0] == "est_ok", "geracao com prefixo, cor, logotipo e marcas termina sem erros")
 
+# --- crachas, certificados e marcadores (#514): previa, PDF e aviso com o numero da linha
+a._abrir_extra("crachas", extras.Crachas)
+j = a.w_extras["crachas"]
+j.nomes.insert("1.0", "Ana Sá\nRui Gomes")
+j._desenhar()
+pump(20, lambda: j._foto is not None)
+ok(j._foto is not None and j.l_erro.cget("text") == "", "crachas: previa desenhada")
+destino = j._guardar_pdf(str(SAIDA / "crachas.pdf"))
+ok(destino is not None and destino.read_bytes() == core.crachas.criar_pdf(j.lista(), j.lingua), "crachas: o PDF e o do core")
+j.nomes.insert("end", "\nשלום")
+ok(j._guardar_pdf(str(SAIDA / "nao.pdf")) is None and "3" in j.l_erro.cget("text"), "crachas: nome sem letra da aviso com a linha")
+j.marcar_guardada()
+j.destroy()
+
 # --- cartela de 100 numeros (#371): previa, PDF, erro no campo e passagem ao sorteio com o 0 incluido
 a._abrir_extra("cartela", extras.Cartela)
 c = a.w_extras["cartela"]

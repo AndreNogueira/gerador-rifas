@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Momentan nu există un contact public.",
     "contacto_pagina_com": "Pentru întrebări, erori sau sugestii, scrieți la {email}. Reprezentați o asociație, o primărie sau o tipografie? Scrieți-ne și dumneavoastră.",
     "contacto_pagina_sem": "Momentan nu există un contact public. Puteți lăsa un comentariu pe site; comentariile sunt publice, așa că nu scrieți acolo date de contact.",
-    "atualizado": "25 decembrie 2026",
+    "atualizado": "31 decembrie 2026",
 }
 
 AVISO = ("Versiune provizorie, de revizuit cu sprijin juridic. Dacă ceva de aici diferă de ceea ce face serviciul, cereți-ne să corectăm. "
@@ -50,7 +50,8 @@ TEXTOS = {
                             "Pentru a ști cum este folosit serviciul, înregistrăm contorizări: câte vizite, generări și descărcări, limba și tema alese și tipul de ecran. "
                             "Înregistrăm și țara vizitei (doar codul, de exemplu «PT»), pe care rețeaua găzduirii o deduce din adresa IP; adresa IP în sine nu o păstrăm. Nu înregistrăm niciodată adrese IP, nume de fișiere, conținutul fișierelor și nici identificarea completă a browserului.",
                             "Adresa IP este folosită doar în memorie, pentru câteva clipe, ca să limiteze numărul de cereri pe minut, și nu este păstrată de noi. Furnizorul de găzduire "
-                            "(Render, la Frankfurt, în Uniunea Europeană) poate înregistra adrese IP în jurnalele sale tehnice."]},
+                            "(Render, la Frankfurt, în Uniunea Europeană) poate înregistra adrese IP în jurnalele sale tehnice.",
+                            "La ecusoane, diplome și plăcuțe de masă, lista de nume și textele sunt trimise la server doar pentru a face PDF-ul și nu sunt păstrate. În numărători intră doar modelul ales și câte nume au fost, pe intervale."]},
             {"titulo": "În browserul dvs.",
              "paragrafos": ["Păstrăm în browserul dvs. (stocare locală) preferințele: limba, tema vizuală, modul luminos sau întunecat și ultimele valori ale formularului. "
                             "Ca să nu repetați munca de la un an la altul, și fișierul cu cifre poate rămâne în browserul dvs. (niciodată pe serverul nostru); „Șterge tot” îl elimină. "

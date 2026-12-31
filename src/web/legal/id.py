@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Saat ini belum ada kontak publik.",
     "contacto_pagina_com": "Untuk pertanyaan, kesalahan atau saran, tulis ke {email}. Anda mewakili perkumpulan, pemerintah daerah, atau percetakan? Silakan tulis kepada kami juga.",
     "contacto_pagina_sem": "Saat ini belum ada kontak publik. Anda bisa meninggalkan komentar di situs; komentar bersifat publik, jadi jangan menulis data kontak di sana.",
-    "atualizado": "25 Desember 2026",
+    "atualizado": "31 Desember 2026",
 }
 
 AVISO = ("Versi sementara, yang masih perlu ditinjau dengan dukungan hukum. Jika ada yang di sini berbeda dari yang dilakukan layanan, mohon beri tahu kami agar kami perbaiki. "
@@ -52,7 +52,8 @@ TEXTOS = {
                             "Untuk mengetahui bagaimana layanan dipakai, kami mencatat hitungan: berapa kunjungan, pembuatan dan unduhan, bahasa dan tema yang dipilih serta jenis layar. "
                             "Kami juga mencatat negara kunjungan (hanya kodenya, misalnya «PT»), yang disimpulkan jaringan hosting dari alamat IP; IP itu sendiri tidak kami simpan. Kami tidak pernah mencatat alamat IP, nama berkas, isi berkas atau identitas lengkap browser.",
                             "Alamat IP hanya dipakai di memori, sesaat, untuk membatasi jumlah permintaan per menit, dan tidak kami simpan. Penyedia hosting "
-                            "(Render, di Frankfurt, Uni Eropa) dapat mencatat alamat IP dalam log teknisnya."]},
+                            "(Render, di Frankfurt, Uni Eropa) dapat mencatat alamat IP dalam log teknisnya.",
+                            "Untuk tanda nama, sertifikat, dan kartu meja, daftar nama dan teks dikirim ke server hanya untuk membuat PDF dan tidak disimpan. Hitungan hanya mencatat desain yang dipilih dan kira-kira berapa nama (dalam rentang)."]},
             {"titulo": "Di browser Anda",
              "paragrafos": ["Kami menyimpan preferensi Anda di browser (penyimpanan lokal): bahasa, tema visual, mode terang atau gelap, dan nilai formulir terakhir. Agar Anda tidak "
                             "mengulang pekerjaan dari tahun ke tahun, berkas angka juga dapat disimpan di browser Anda (tidak pernah di server kami); “Bersihkan semua” menghapusnya. "

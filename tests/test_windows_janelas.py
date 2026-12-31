@@ -460,3 +460,20 @@ def test_um_guardado_sem_ficheiros_avisa_e_durante_uma_geracao_nao_se_usa(mundo)
     mundo.app.a_gerar = False
     j.usar(j.lista[0])
     assert not j.winfo_exists() and len(mundo.avisos) == 1
+
+
+# ------------------------------------------------------------------ crachás, certificados e marcadores (#514)
+def test_a_janela_dos_crachas_guarda_o_pdf_da_lista_e_pergunta_antes_de_a_perder(mundo, monkeypatch, tmp_path):
+    mundo.app._abrir_extra("crachas", mundo.X.Crachas)
+    j = mundo.app.w_extras["crachas"]
+    texto = ["Ana Sá\nRui"]
+    monkeypatch.setattr(j.nomes, "get", lambda *_: texto[0], raising=False)          # a caixa de várias linhas a fingir não guarda texto
+    j.protocolos["WM_DELETE_WINDOW"]()
+    assert j.winfo_exists() and len(mundo.perguntas) == 1                            # a lista por guardar não se perde sem perguntar
+    destino = j._guardar_pdf(str(tmp_path / "crachas.pdf"))
+    assert destino.read_bytes().startswith(b"%PDF")
+    texto[0] = "Ana\nשלום"
+    assert j._guardar_pdf(str(tmp_path / "nao.pdf")) is None and "2" in j.l_erro.cget("text") and "שלום" not in j.l_erro.cget("text")
+    mundo.resposta = True
+    j.protocolos["WM_DELETE_WINDOW"]()
+    assert not j.winfo_exists()

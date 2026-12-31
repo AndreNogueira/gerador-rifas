@@ -55,6 +55,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Losowanie tylko wśród sprzedanych losów:** w [losowaniu](/sorteio) otwórz listę losów albo wklej numery, a udział wezmą tylko one. Imiona nie opuszczają urządzenia, a kto dostanie link, może sprawdzić, której listy użyto.
 - **Losowanie na pełnym ekranie:** do wyświetlenia na imprezie. W [losowaniu](/sorteio) tytuł, krótkie odliczanie i zwycięski numer wielkimi cyframi, jedna nagroda naraz.
 - **Numerowanie co 2 i sufiks:** numeruj co 2, co 5 lub z innym krokiem i dodaj tekst po cyfrach (0001-A). Znajdziesz to w polach „Co ile numerować” i „Sufiks”.
+- **[Identyfikatory, dyplomy i wizytówki](/crachas-e-certificados):** wklej listę nazwisk i pobierz jeden PDF A4; długie nazwiska się zmniejszają, a lista nie jest zapisywana.
 
 ### Ulepszono
 - **Samouczek i Pomoc połączone** w jedną sekcję.

@@ -55,6 +55,7 @@
 - **Yalnızca satılan biletler arasında çekiliş:** [çekilişte](/sorteio) bilet listesini açın veya numaraları yapıştırın; yalnızca onlar katılır. Adlar cihazınızdan çıkmaz ve bağlantıyı alan kişi hangi listenin kullanıldığını doğrulayabilir.
 - **Tam ekran çekiliş:** şenlikte yansıtmak için. [Çekilişte](/sorteio) başlık, kısa bir geri sayım ve dev rakamlarla kazanan numara, her seferinde bir ödül.
 - **İkişer ikişer numaralandırma ve sonek:** ikişer, beşer veya başka bir artışla sayın ve rakamlardan sonra metin ekleyin (0001-A). “Numara artışı” ve “Sonek” alanlarındadır.
+- **[Yaka kartları, sertifikalar ve masa isimlikleri](/crachas-e-certificados):** isim listesini yapıştırıp tek bir A4 PDF indirin; uzun isimler küçülür ve liste saklanmaz.
 
 ### İyileştirildi
 - **Eğitim ve Yardım birleştirildi** tek bir bölümde.

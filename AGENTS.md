@@ -209,6 +209,7 @@ src/core/    lógica pura, SEM UI nem Windows (usado pela app Windows e pela web
   lugares.py        onde ficam o logótipo e o QR em cada rifa: canto escolhido ou automático (zonas livres que `galeria.py` escreve no `/Keywords` do PDF; noutros modelos, um canto sem números) e aviso `aviso_tapa_numero`
   qr.py             M6: QR por bilhete sem BD (base32(evento|serie|numero).HMAC-SHA256 80 bits, URL …/V/<codigo> maiúsculas, segno mask fixa); GET /v|V/{codigo} (sem JS, noindex, no-store)
   tutorial.py       8 tópicos base + FUNCIONALIDADES por plataforma; idiomas/tutoriais.py em todas as línguas
+  crachas.py        #514: crachás (10/A4), certificados e marcadores de mesa dobráveis a partir de uma lista de nomes, um só PDF; os nomes nunca se guardam nem saem nos erros (só o n.º da linha); web/rotas_crachas.py + Crachas.tsx + extras.Crachas
   sorteio.py        M7: sorteio verificável em Python (espelhado em web/frontend/src/sorteador.ts com mesmos vetores nos testes); SHA-256(semente:contador:j) com rejeição; docs/SORTEIO.md
   sorteio_lista.py  #500: lê a lista de vendidos (CSV ou coluna de números) sem apanhar outros algarismos, e a impressão digital (SHA-256); espelhado em web/frontend/src/listaSorteio.ts com os mesmos casos (listaSorteio.casos.json); docs/SORTEIO.md
   pedido.py         campos de texto -> Trabalho e resumo
