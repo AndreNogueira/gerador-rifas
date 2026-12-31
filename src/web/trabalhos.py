@@ -138,7 +138,7 @@ def previa(pasta: str, tpl_nome: str, alg_nome: str, papel: str, margem: str, po
            inicio: int, fim: int, digitos: int, prefixo: str = "", cor: tuple | None = None, saltar: tuple = (),
            marcas: bool = False, logo_posicao: str = "", logo_tamanho: str = "25", qr: tuple | None = None,
            assinatura: str = "", por_pilha: bool = False, por_ficheiro: int | None = None,
-           passo: int = 1, sufixo: str = "", prefixos: tuple = (), verso: str = "") -> tuple:
+           passo: int = 1, sufixo: str = "", verso: str = "", prefixos: tuple = ()) -> tuple:
     """PDF de 1 pagina (2 com texto no `verso`) com os numeros da 1.a folha: ("ok", bytes, por_pagina, o logotipo ou o QR tapa um numero?) | erro. `prefixo`, `cor`, `saltar`, `passo` e `sufixo`: ver core.series."""
     try:
         prep = _com_folha(_preparado(pasta, tpl_nome, alg_nome), papel, margem, porfolha, marcas)
@@ -240,7 +240,7 @@ def editor_png(desenho: dict, dpi: int = 110) -> tuple:
         return _erro(e)
 
 
-def png(pdf: str, dpi: int = 150, todas: bool = False) -> tuple:
+def png(pdf: str, todas: bool = False, dpi: int = 150) -> tuple:
     """A 1.a pagina de um PDF (ou `todas`, umas por baixo das outras: a previa com verso) como PNG (para os browsers que nao mostram PDFs, como o Chrome do Android): (\"ok\", bytes) | erro."""
     try:
         return ("ok", (core.motor.png_das_paginas if todas else core.motor.png_de_pagina)(Path(pdf), dpi))

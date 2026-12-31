@@ -26,6 +26,16 @@ Outros templates (5 000 números, um PDF): `aleatorio_s1.pdf` 9,6 s (520/s); `te
 
 Pedidos pequenos (típicos): carregar o template 0,2–0,6 s, os algarismos 0,5–0,9 s (3,3 s na 1.ª vez com um PNG), «calcular» ≈ 0,1 s, pré-visualizar 0,09–0,2 s, descarregar 0,2–0,7 s. O serviço já estava acordado (o anti-sono chama `/health`): `acordar_s` ≈ 0,2 s; o *cold start* de um serviço adormecido não se mediu.
 
+### Texto no verso (#504): o dobro das páginas quase não custa
+Medido **localmente** (não no Render), 30 000 números com o modelo de 5 bilhetes por página: sem verso, os PDFs são iguais byte a byte aos de antes.
+
+| Saída | Sem verso | Com verso | Memória máx. do processo | Tamanho |
+|---|---:|---:|---:|---:|
+| um PDF (6 000 → 12 000 páginas) | 7,0 s | 7,5 s | 79 → 122 MB | 2,46 → 3,36 MB |
+| PDFs de 300 números | 8,1 s | 8,5 s | 57 → 84 MB | 10,56 → 13,52 MB |
+
+O texto entra uma vez por ficheiro e as folhas cheias partilham o conteúdo da página do verso. Descobrir a parte de cada bilhete onde se escreve custa ≈ 22 ms por análise do modelo.
+
 ### Recursos (métricas do Render durante as medições)
 - **CPU:** o limite é **0,15** (não 0,1) e o gerador **gasta-o todo** enquanto gera (máx. 0,15).
 - **Memória:** 154 MiB em repouso; **máx. ≈ 187 MiB** de 512 MiB (limite) depois de gerar 30 000 números: sobra mais de metade.
