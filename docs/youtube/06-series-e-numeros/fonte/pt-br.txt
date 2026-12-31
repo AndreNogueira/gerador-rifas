@@ -57,49 +57,61 @@
 057| Eles também somem da lista de bilhetes e da folha de controle.
 058| Anote quais você tirou. Vai precisar disso no dia do sorteio.
 059| Quando os patrocinadores quiserem os deles, você imprime à parte, depois.
-060| Damos um nome aos arquivos e clicamos em {t:gerar}.
-061| Saíram quatro PDFs, um para cada time, com a letra no nome.
-062| Se uma série passar de 300 números, ela é dividida em mais de um arquivo.
-063| Este aviso diz que a última folha de cada time não fica cheia.
-064| Não é erro: 94 bilhetes não fecham folhas de cinco. Sobra um espaço.
-065| Baixamos tudo em um ZIP e mandamos para cada time só o arquivo dele.
-066| Ou imprimimos tudo no clube, e entregamos os blocos já cortados.
-067| Nos dois casos, anote quem recebeu cada bloco, e em que dia.
-068| A {c:web_folha_controlo} segue a mesma ordem: primeiro a A, depois a B.
-069| E em {c:web_exportar_csv} há uma coluna com a série, boa para filtrar.
-070| No fim, cada time entrega três coisas: dinheiro, canhotos e a sua folha.
-071| O time B vendeu tudo em duas semanas. E agora?
-072| Volte ao gerador com o mesmo desenho e peça só o que falta.
-073| De 101 a 150, com um prefixo só, o B. Apague o que estava em {t:web_saltar}.
-074| Nunca imprima de 1 a 100 de novo: ficaria com bilhetes repetidos na rua.
-075| Dois donos para o mesmo número é o pior que pode acontecer numa rifa.
-076| Se um bilhete estragar, não dê o número a outra pessoa. Risque na folha.
-077| Essa impressão extra muda o total, então avise já quem cuida do sorteio.
-078| Voltando à pergunta do início: há quatro bilhetes com o número 27.
-079| A página {t:web_sorteio} sorteia números, e não sabe nada de letras.
-080| Se sair o 27, falta saber se é o A, o B, o C ou o D.
-081| Há dois jeitos certos de resolver, e os dois se anunciam antes de vender.
-082| O primeiro: um prêmio por time, e um sorteio separado para cada série.
-083| Cada sorteio tem o seu código público, obtido em um horário diferente.
-084| Com o mesmo código e os mesmos números, os quatro dariam o mesmo resultado.
-085| Em cada um, tire só os bilhetes que aquele time não vendeu.
-086| O segundo serve quando há um só prêmio para todo mundo: uma tabela.
-087| A fica com os números de 1 a 100, B de 101 a 200, C até 300, D até 400.
-088| Os cinquenta que o B pediu depois vão para o fim, do 401 ao 450.
-089| O sorteio é de 1 a 450, e aí se lê a tabela. Se sair o 227, ganha o C-0027.
-090| E se sair o 401, ganha o B-0101. Teste dois ou três antes do dia.
-091| Em {t:web_saltar}, digite os números da tabela que não foram vendidos.
-092| E os que você tirou no início: o 13 é o 13, o 113, o 213 e o 313.
-093| Coloque a tabela ao lado da mesa, antes de pedir o código do sorteio.
-094| Assim, qualquer pessoa consegue refazer o caminho até o vencedor.
-095| Vamos organizar as ideias.
-096| Uma rifa só e um prêmio só? A numeração única é o mais simples.
-097| Dá menos trabalho para explicar, e menos ainda para sortear.
-098| Vários grupos com contas separadas? Uma letra e uma cor para cada um.
-099| Leia o resumo antes de gerar, porque o total é multiplicado pelas séries.
-100| Se tirar números, guarde a lista junto com a folha de controle.
-101| E escolha como vai sortear antes de vender o primeiro bilhete.
-102| O guia sobre numeração está na descrição, com o link do gerador.
-103| Se quiser ver o sorteio com calma, há um vídeo só sobre isso no canal.
-104| E se ainda não tem o desenho do bilhete, também já falamos disso.
-105| Boas vendas, e que vença o melhor time.
+060| Há ainda duas opções que mudam o jeito como o número sai no bilhete.
+061| A primeira se chama {t:web_passo}.
+062| Se digitar 2, os números vão de dois em dois: 0001, 0003, 0005.
+063| Atenção: de 1 a 100 agora saem só 50 bilhetes por time, até o 99.
+064| A segunda é o {t:web_sufixo}, um texto que vem depois dos algarismos.
+065| Com um hífen e um N, de Natal, o primeiro fica A-0001-N.
+066| Serve para não confundir estes bilhetes com os da rifa de Páscoa.
+067| Segue as regras do prefixo, sem algarismos, e é igual em todas as séries.
+068| Um sufixo comprido pede mais espaço, então confira na pré-visualização.
+069| O nosso clube não precisa de nenhuma das duas, e voltamos ao que estava.
+070| Damos um nome aos arquivos e clicamos em {t:gerar}.
+071| Saíram quatro PDFs, um para cada time, com a letra no nome.
+072| Se uma série passar de 300 números, ela é dividida em mais de um arquivo.
+073| Este aviso diz que a última folha de cada time não fica cheia.
+074| Não é erro: 94 bilhetes não fecham folhas de cinco. Sobra um espaço.
+075| Baixamos tudo em um ZIP e mandamos para cada time só o arquivo dele.
+076| Ou imprimimos tudo no clube, e entregamos os blocos já cortados.
+077| Nos dois casos, anote quem recebeu cada bloco, e em que dia.
+078| A {c:web_folha_controlo} segue a mesma ordem: primeiro a A, depois a B.
+079| E em {c:web_exportar_csv} há uma coluna com a série, boa para filtrar.
+080| No fim, cada time entrega três coisas: dinheiro, canhotos e a sua folha.
+081| O time B vendeu tudo em duas semanas. E agora?
+082| Volte ao gerador com o mesmo desenho e peça só o que falta.
+083| De 101 a 150, com um prefixo só, o B. Apague o que estava em {t:web_saltar}.
+084| Nunca imprima de 1 a 100 de novo: ficaria com bilhetes repetidos na rua.
+085| Dois donos para o mesmo número é o pior que pode acontecer numa rifa.
+086| Se um bilhete estragar, não dê o número a outra pessoa. Risque na folha.
+087| Essa impressão extra muda o total, então avise já quem cuida do sorteio.
+088| Voltando à pergunta do início: há quatro bilhetes com o número 27.
+089| A página {t:web_sorteio} sorteia números, e não sabe nada de letras.
+090| Se sair o 27, falta saber se é o A, o B, o C ou o D.
+091| Há dois jeitos certos de resolver, e os dois se anunciam antes de vender.
+092| O primeiro: um prêmio por time, e um sorteio separado para cada série.
+093| Cada sorteio tem o seu código público, obtido em um horário diferente.
+094| Com o mesmo código e os mesmos números, os quatro dariam o mesmo resultado.
+095| Em cada um, tire só os bilhetes que aquele time não vendeu.
+096| O segundo serve quando há um só prêmio para todo mundo: uma tabela.
+097| A fica com os números de 1 a 100, B de 101 a 200, C até 300, D até 400.
+098| Os cinquenta que o B pediu depois vão para o fim, do 401 ao 450.
+099| O sorteio é de 1 a 450, e aí se lê a tabela. Se sair o 227, ganha o C-0027.
+100| E se sair o 401, ganha o B-0101. Teste dois ou três antes do dia.
+101| Em {t:web_saltar}, digite os números da tabela que não foram vendidos.
+102| E os que você tirou no início: o 13 é o 13, o 113, o 213 e o 313.
+103| Coloque a tabela ao lado da mesa, antes de pedir o código do sorteio.
+104| Assim, qualquer pessoa consegue refazer o caminho até o vencedor.
+105| Se imprimiu de dois em dois, digite o mesmo em {t:web_passo}.
+106| Assim nunca sai um número que não está em nenhum bilhete.
+107| Vamos organizar as ideias.
+108| Uma rifa só e um prêmio só? A numeração única é o mais simples.
+109| Dá menos trabalho para explicar, e menos ainda para sortear.
+110| Vários grupos com contas separadas? Uma letra e uma cor para cada um.
+111| Leia o resumo antes de gerar, porque o total é multiplicado pelas séries.
+112| Se tirar números, guarde a lista junto com a folha de controle.
+113| E escolha como vai sortear antes de vender o primeiro bilhete.
+114| O guia sobre numeração está na descrição, com o link do gerador.
+115| Se quiser ver o sorteio com calma, há um vídeo só sobre isso no canal.
+116| E se ainda não tem o desenho do bilhete, também já falamos disso.
+117| Boas vendas, e que vença o melhor time.

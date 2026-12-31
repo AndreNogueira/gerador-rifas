@@ -57,49 +57,61 @@
 057| Znikają też z listy losów i arkusza kontrolnego.
 058| Zapisz, które odjąłeś. Przyda się w dniu losowania.
 059| Gdy sponsorzy chcą swoich, drukujesz je osobno później.
-060| Nazywamy pliki i klikamy {t:gerar}.
-061| Cztery PDF, po jednym na drużynę, z literą w nazwie.
-062| Seria powyżej 300 numerów dzieli się na kilka plików.
-063| Ten komunikat mówi, że ostatnia kartka drużyny nie jest pełna.
-064| To nie błąd: 94 losy nie zapełnią kartek po pięć. Zostaje miejsce.
-065| Pobieramy wszystko w ZIP i każdej drużynie wysyłamy tylko jej plik.
-066| Albo drukujemy w klubie i rozdajemy pocięte pliki losów.
-067| W obu przypadkach zapisz, kto, który plik i kiedy dostał.
-068| {c:web_folha_controlo} idzie w tej samej kolejności: najpierw A, potem B.
-069| A w pliku z przycisku {c:web_exportar_csv} seria ma swoją kolumnę.
-070| Na końcu każda drużyna oddaje trzy rzeczy: pieniądze, odcinki i arkusz.
-071| Drużyna B sprzedała wszystko w dwa tygodnie. I co teraz?
-072| Wróć do generatora z tym samym wzorem i zamów tylko brakujące.
-073| Od 101 do 150, tylko z prefiksem B. Wyczyść pole {c:web_saltar}.
-074| Nigdy nie drukuj od 1 do 100 ponownie: byłyby podwójne losy.
-075| Dwóch właścicieli jednego numeru to najgorsze w loterii.
-076| Los się zniszczył? Nie dawaj numeru innemu. Skreśl go na arkuszu.
-077| Dodruk zmienia sumę, więc od razu powiadom osobę od losowania.
-078| Wracamy do pytania z początku: cztery losy z numerem 27.
-079| Strona {t:web_sorteio} losuje numery i nie zna liter.
-080| Wypadnie 27? Trzeba jeszcze wiedzieć: A, B, C czy D.
-081| Są dwa dobre sposoby i oba ogłasza się przed sprzedażą.
-082| Pierwszy: nagroda na drużynę i osobne losowanie dla każdej serii.
-083| Każde losowanie ma swój publiczny kod, pobrany o innej godzinie.
-084| Ten sam kod i numery dałyby cztery razy ten sam wynik.
-085| W każdym usuń tylko losy niesprzedane przez tę drużynę.
-086| Drugi, gdy jest jedna nagroda dla wszystkich: tabela.
-087| A ma od 1 do 100, B od 101 do 200, C do 300, D do 400.
-088| Pięćdziesiąt dodrukowanych dla B idzie na koniec: od 401 do 450.
-089| Losujesz od 1 do 450 i czytasz tabelę. Przy 227 wygrywa C-0027.
-090| A przy 401 wygrywa B-0101. Sprawdź dwa, trzy przed dniem.
-091| W polu {t:web_saltar} wpisz niesprzedane numery z tabeli.
-092| Także te z początku: 13 to 13, 113, 213 i 313.
-093| Powieś tabelę przy stole, zanim pobierzesz kod losowania.
-094| Wtedy każdy może odtworzyć drogę do zwycięzcy.
-095| Podsumujmy.
-096| Jedna loteria i jedna nagroda? Numeracja po kolei jest najprostsza.
-097| Łatwiej wyjaśnić i jeszcze łatwiej losować.
-098| Kilka grup z osobną kasą? Każdej litera i kolor.
-099| Czytaj podsumowanie: liczba mnoży się przez liczbę serii.
-100| Pomijasz numery? Trzymaj listę przy arkuszu kontrolnym.
-101| I wybierz sposób losowania przed pierwszym losem.
-102| Poradnik o numeracji i link do generatora są w opisie.
-103| O samym losowaniu jest osobny film na kanale.
-104| A jeśli brakuje wzoru losu, też już to pokazaliśmy.
-105| Udanej sprzedaży i niech wygra najlepsza drużyna.
+060| Są jeszcze dwie opcje, które zmieniają wygląd numeru na losie.
+061| Pierwsza to {t:web_passo}.
+062| Po wpisaniu 2 numery idą co dwa: 0001, 0003, 0005.
+063| Uwaga: od 1 do 100 wychodzi teraz tylko 50 losów na drużynę, do 99.
+064| Druga to {t:web_sufixo}, czyli tekst po cyfrach.
+065| Łącznik i N, np. na Boże Narodzenie: pierwszy to A-0001-N.
+066| Dzięki temu nie pomylisz ich z losami z loterii wielkanocnej.
+067| Zasady jak dla prefiksu, bez cyfr, i tak samo we wszystkich seriach.
+068| Długi sufiks zajmuje więcej miejsca, więc sprawdź podgląd.
+069| Nasz klub nie potrzebuje żadnej z nich, więc wracamy do poprzednich ustawień.
+070| Nazywamy pliki i klikamy {t:gerar}.
+071| Cztery PDF, po jednym na drużynę, z literą w nazwie.
+072| Seria powyżej 300 numerów dzieli się na kilka plików.
+073| Ten komunikat mówi, że ostatnia kartka drużyny nie jest pełna.
+074| To nie błąd: 94 losy nie zapełnią kartek po pięć. Zostaje miejsce.
+075| Pobieramy wszystko w ZIP i każdej drużynie wysyłamy tylko jej plik.
+076| Albo drukujemy w klubie i rozdajemy pocięte pliki losów.
+077| W obu przypadkach zapisz, kto, który plik i kiedy dostał.
+078| {c:web_folha_controlo} idzie w tej samej kolejności: najpierw A, potem B.
+079| A w pliku z przycisku {c:web_exportar_csv} seria ma swoją kolumnę.
+080| Na końcu każda drużyna oddaje trzy rzeczy: pieniądze, odcinki i arkusz.
+081| Drużyna B sprzedała wszystko w dwa tygodnie. I co teraz?
+082| Wróć do generatora z tym samym wzorem i zamów tylko brakujące.
+083| Od 101 do 150, tylko z prefiksem B. Wyczyść pole {c:web_saltar}.
+084| Nigdy nie drukuj od 1 do 100 ponownie: byłyby podwójne losy.
+085| Dwóch właścicieli jednego numeru to najgorsze w loterii.
+086| Los się zniszczył? Nie dawaj numeru innemu. Skreśl go na arkuszu.
+087| Dodruk zmienia sumę, więc od razu powiadom osobę od losowania.
+088| Wracamy do pytania z początku: cztery losy z numerem 27.
+089| Strona {t:web_sorteio} losuje numery i nie zna liter.
+090| Wypadnie 27? Trzeba jeszcze wiedzieć: A, B, C czy D.
+091| Są dwa dobre sposoby i oba ogłasza się przed sprzedażą.
+092| Pierwszy: nagroda na drużynę i osobne losowanie dla każdej serii.
+093| Każde losowanie ma swój publiczny kod, pobrany o innej godzinie.
+094| Ten sam kod i numery dałyby cztery razy ten sam wynik.
+095| W każdym usuń tylko losy niesprzedane przez tę drużynę.
+096| Drugi, gdy jest jedna nagroda dla wszystkich: tabela.
+097| A ma od 1 do 100, B od 101 do 200, C do 300, D do 400.
+098| Pięćdziesiąt dodrukowanych dla B idzie na koniec: od 401 do 450.
+099| Losujesz od 1 do 450 i czytasz tabelę. Przy 227 wygrywa C-0027.
+100| A przy 401 wygrywa B-0101. Sprawdź dwa, trzy przed dniem.
+101| W polu {t:web_saltar} wpisz niesprzedane numery z tabeli.
+102| Także te z początku: 13 to 13, 113, 213 i 313.
+103| Powieś tabelę przy stole, zanim pobierzesz kod losowania.
+104| Wtedy każdy może odtworzyć drogę do zwycięzcy.
+105| Drukowane co dwa? Wpisz tę samą wartość w polu {t:web_passo}.
+106| Wtedy nigdy nie wypadnie numer, którego nie ma na żadnym losie.
+107| Podsumujmy.
+108| Jedna loteria i jedna nagroda? Numeracja po kolei jest najprostsza.
+109| Łatwiej wyjaśnić i jeszcze łatwiej losować.
+110| Kilka grup z osobną kasą? Każdej litera i kolor.
+111| Czytaj podsumowanie: liczba mnoży się przez liczbę serii.
+112| Pomijasz numery? Trzymaj listę przy arkuszu kontrolnym.
+113| I wybierz sposób losowania przed pierwszym losem.
+114| Poradnik o numeracji i link do generatora są w opisie.
+115| O samym losowaniu jest osobny film na kanale.
+116| A jeśli brakuje wzoru losu, też już to pokazaliśmy.
+117| Udanej sprzedaży i niech wygra najlepsza drużyna.

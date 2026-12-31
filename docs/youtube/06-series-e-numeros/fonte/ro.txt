@@ -57,49 +57,61 @@
 057| Dispar și din lista biletelor, și din fișa de control.
 058| Notează pe care le-ai scos. Îți trebuie în ziua tragerii.
 059| Când sponsorii le vor pe ale lor, le tipărești separat.
-060| Dăm nume fișierelor și apăsăm {t:gerar}.
-061| Ies patru PDF-uri, unul pe echipă, cu litera în nume.
-062| Dacă o serie trece de 300 de numere, se împarte în mai multe fișiere.
-063| Avertismentul spune că ultima foaie a fiecărei echipe nu e plină.
-064| Nu e eroare: 94 de bilete nu umplu foi de câte cinci. Rămâne un loc.
-065| Descărcăm un ZIP și trimitem fiecărei echipe doar fișierul ei.
-066| Sau tipărim la club și dăm teancurile gata tăiate.
-067| Oricum, notează cine a primit fiecare teanc și în ce zi.
-068| {c:web_folha_controlo} urmează aceeași ordine: întâi A, apoi B.
-069| Iar {c:web_exportar_csv} are o coloană cu seria, bună de filtrat.
-070| La final, fiecare echipă aduce banii, taloanele și fișa ei.
-071| Echipa B a vândut tot în două săptămâni. Și acum?
-072| Te întorci în generator, același model, și ceri doar ce lipsește.
-073| De la 101 la 150, doar prefixul B. Golește câmpul {t:web_saltar}.
-074| Nu retipări de la 1 la 100: ar circula bilete duble.
-075| Doi stăpâni pentru un număr e cel mai rău lucru la o tombolă.
-076| Dacă un bilet se strică, nu da numărul altcuiva. Taie-l de pe fișă.
-077| Tirajul nou schimbă totalul: anunță-l pe cel care face tragerea.
-078| Revenim la întrebarea de la început: patru bilete au numărul 27.
-079| Pagina {t:web_sorteio} trage numere și nu știe nimic de litere.
-080| Dacă iese 27, mai trebuie să știm dacă e A, B, C sau D.
-081| Sunt două moduri corecte, și se anunță înainte de vânzare.
-082| Primul: un premiu pe echipă și câte o tragere pentru fiecare serie.
-083| Fiecare tragere are codul ei public, luat la altă oră.
-084| Cu același cod și aceleași numere, ieșea la fel în toate patru.
-085| La fiecare, scoate doar biletele nevândute de acea echipă.
-086| Al doilea merge la un singur premiu pentru toți: un tabel.
-087| A are de la 1 la 100, B de la 101 la 200, C până la 300, D până la 400.
-088| Cele cincizeci cerute de B se pun la coadă, de la 401 la 450.
-089| Se trage de la 1 la 450 și se citește tabelul. La 227, câștigă C-0027.
-090| Iar la 401, câștigă B-0101. Încearcă două-trei înainte.
-091| La {t:web_saltar}, scrie numerele din tabel rămase nevândute.
-092| Și cele scoase la început: 13 înseamnă 13, 113, 213 și 313.
-093| Pune tabelul lângă masă înainte să ceri codul tragerii.
-094| Așa oricine poate reface drumul până la câștigător.
-095| Să facem ordine.
-096| O tombolă și un premiu? Numerotarea continuă e cea mai simplă.
-097| E mai ușor de explicat, și încă și mai ușor de tras.
-098| Mai multe grupuri cu conturi separate? O literă și o culoare fiecăruia.
-099| Citește rezumatul înainte de generare: totalul se înmulțește cu seriile.
-100| Dacă scoți numere, ține lista lângă fișa de control.
-101| Și alege cum faci tragerea înainte să vinzi primul bilet.
-102| Ghidul de numerotare e în descriere, cu linkul spre generator.
-103| Pentru tragere pe îndelete, e un videoclip întreg pe canal.
-104| Iar dacă nu ai model de bilet, am vorbit și despre asta.
-105| Spor la vândut, și să câștige cea mai bună echipă.
+060| Mai sunt două opțiuni care schimbă felul în care apare numărul pe bilet.
+061| Prima se numește {t:web_passo}.
+062| Dacă scrii 2, numerele merg din doi în doi: 0001, 0003, 0005.
+063| Atenție: de la 1 la 100 ies acum doar 50 de bilete de echipă, până la 99.
+064| A doua este {t:web_sufixo}, un text care vine după cifre.
+065| Cu o cratimă și N, de exemplu de Crăciun, primul devine A-0001-N.
+066| Așa nu confunzi biletele acestea cu cele de la tombola de Paște.
+067| Are regulile prefixului, fără cifre, și e același la toate seriile.
+068| Un sufix lung cere mai mult loc, deci verifică în previzualizare.
+069| Clubul nostru nu are nevoie de niciuna, așa că revenim cum era.
+070| Dăm nume fișierelor și apăsăm {t:gerar}.
+071| Ies patru PDF-uri, unul pe echipă, cu litera în nume.
+072| Dacă o serie trece de 300 de numere, se împarte în mai multe fișiere.
+073| Avertismentul spune că ultima foaie a fiecărei echipe nu e plină.
+074| Nu e eroare: 94 de bilete nu umplu foi de câte cinci. Rămâne un loc.
+075| Descărcăm un ZIP și trimitem fiecărei echipe doar fișierul ei.
+076| Sau tipărim la club și dăm teancurile gata tăiate.
+077| Oricum, notează cine a primit fiecare teanc și în ce zi.
+078| {c:web_folha_controlo} urmează aceeași ordine: întâi A, apoi B.
+079| Iar {c:web_exportar_csv} are o coloană cu seria, bună de filtrat.
+080| La final, fiecare echipă aduce banii, taloanele și fișa ei.
+081| Echipa B a vândut tot în două săptămâni. Și acum?
+082| Te întorci în generator, același model, și ceri doar ce lipsește.
+083| De la 101 la 150, doar prefixul B. Golește câmpul {t:web_saltar}.
+084| Nu retipări de la 1 la 100: ar circula bilete duble.
+085| Doi stăpâni pentru un număr e cel mai rău lucru la o tombolă.
+086| Dacă un bilet se strică, nu da numărul altcuiva. Taie-l de pe fișă.
+087| Tirajul nou schimbă totalul: anunță-l pe cel care face tragerea.
+088| Revenim la întrebarea de la început: patru bilete au numărul 27.
+089| Pagina {t:web_sorteio} trage numere și nu știe nimic de litere.
+090| Dacă iese 27, mai trebuie să știm dacă e A, B, C sau D.
+091| Sunt două moduri corecte, și se anunță înainte de vânzare.
+092| Primul: un premiu pe echipă și câte o tragere pentru fiecare serie.
+093| Fiecare tragere are codul ei public, luat la altă oră.
+094| Cu același cod și aceleași numere, ieșea la fel în toate patru.
+095| La fiecare, scoate doar biletele nevândute de acea echipă.
+096| Al doilea merge la un singur premiu pentru toți: un tabel.
+097| A are de la 1 la 100, B de la 101 la 200, C până la 300, D până la 400.
+098| Cele cincizeci cerute de B se pun la coadă, de la 401 la 450.
+099| Se trage de la 1 la 450 și se citește tabelul. La 227, câștigă C-0027.
+100| Iar la 401, câștigă B-0101. Încearcă două-trei înainte.
+101| La {t:web_saltar}, scrie numerele din tabel rămase nevândute.
+102| Și cele scoase la început: 13 înseamnă 13, 113, 213 și 313.
+103| Pune tabelul lângă masă înainte să ceri codul tragerii.
+104| Așa oricine poate reface drumul până la câștigător.
+105| Ai tipărit din doi în doi? Scrie la fel la {t:web_passo}.
+106| Așa nu iese niciodată un număr care nu e pe niciun bilet.
+107| Să facem ordine.
+108| O tombolă și un premiu? Numerotarea continuă e cea mai simplă.
+109| E mai ușor de explicat, și încă și mai ușor de tras.
+110| Mai multe grupuri cu conturi separate? O literă și o culoare fiecăruia.
+111| Citește rezumatul înainte de generare: totalul se înmulțește cu seriile.
+112| Dacă scoți numere, ține lista lângă fișa de control.
+113| Și alege cum faci tragerea înainte să vinzi primul bilet.
+114| Ghidul de numerotare e în descriere, cu linkul spre generator.
+115| Pentru tragere pe îndelete, e un videoclip întreg pe canal.
+116| Iar dacă nu ai model de bilet, am vorbit și despre asta.
+117| Spor la vândut, și să câștige cea mai bună echipă.

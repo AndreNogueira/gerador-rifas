@@ -57,49 +57,61 @@
 057| Spariscono anche dall'elenco dei biglietti e dal foglio di controllo.
 058| Si annoti quali ha tolto. Le servirà il giorno dell'estrazione.
 059| Quando gli sponsor vorranno i loro, li stampa a parte, più tardi.
-060| Diamo un nome ai file e clicchiamo su {t:gerar}.
-061| Escono quattro PDF, uno per squadra, con la lettera nel nome.
-062| Se una serie supera i 300 numeri, si divide in più file.
-063| Questo avviso dice che l'ultimo foglio di ogni squadra non è pieno.
-064| Non è un errore: 94 biglietti non riempiono fogli da cinque.
-065| Scarichiamo uno ZIP e mandiamo a ogni squadra solo il suo file.
-066| Oppure stampiamo al club e consegniamo i blocchi già tagliati.
-067| In entrambi i casi, annoti chi ha ricevuto ogni blocco, e quando.
-068| Il {c:web_folha_controlo} segue lo stesso ordine: prima A, poi B.
-069| E {c:web_exportar_csv} ha una colonna con la serie, utile per filtrare.
-070| Così ogni squadra consegna soldi, matrici e il suo foglio.
-071| La squadra B ha venduto tutto in due settimane. E ora?
-072| Torni al generatore con lo stesso disegno e chieda ciò che manca.
-073| Da 101 a 150, con il solo prefisso B. Svuoti il campo {t:web_saltar}.
-074| Non ristampi mai da 1 a 100: circolerebbero biglietti doppi.
-075| Due proprietari per un numero è il peggio che possa capitare.
-076| Biglietto rovinato? Non dia il numero a un altro. Lo cancelli.
-077| Questa tiratura cambia il totale: avvisi chi cura l'estrazione.
-078| Torniamo alla domanda iniziale: quattro biglietti hanno il 27.
-079| La pagina {t:web_sorteio} estrae numeri, e non sa nulla di lettere.
-080| Se esce il 27, resta da sapere se è A, B, C o D.
-081| Ci sono due modi corretti, e si annunciano entrambi prima di vendere.
-082| Il primo: un premio per squadra e un'estrazione per ogni serie.
-083| Ogni estrazione ha il suo codice pubblico, preso a un'ora diversa.
-084| Stesso codice e numeri darebbero lo stesso risultato nelle quattro.
-085| In ognuna, tolga solo i biglietti invenduti di quella squadra.
-086| Il secondo serve con un premio unico per tutti: una tabella.
-087| A ha da 1 a 100, B da 101 a 200, C fino a 300, D fino a 400.
-088| I cinquanta chiesti dopo da B vanno in fondo, da 401 a 450.
-089| Si estrae da 1 a 450 e si legge la tabella. Se esce 227, vince C-0027.
-090| E se esce 401, vince B-0101. Ne provi due o tre prima.
-091| In {t:web_saltar}, scriva i numeri della tabella non venduti.
-092| E quelli tolti all'inizio: il 13 diventa 13, 113, 213 e 313.
-093| Appenda la tabella al tavolo prima di chiedere il codice.
-094| Così chiunque può rifare il percorso fino al vincitore.
-095| Mettiamo ordine.
-096| Una lotteria e un premio? La numerazione continua è la più semplice.
-097| È più facile da spiegare, e ancora di più da estrarre.
-098| Più gruppi con conti separati? Una lettera e un colore ciascuno.
-099| Legga il riepilogo prima di generare: il totale si moltiplica per serie.
-100| Se toglie numeri, tenga l'elenco con il foglio di controllo.
-101| E scelga come estrarre prima di vendere il primo biglietto.
-102| La guida alla numerazione è in descrizione, col link al generatore.
-103| Per l'estrazione con calma, c'è un intero video sul canale.
-104| E per il disegno del biglietto, abbiamo già visto anche quello.
-105| Buone vendite, e che vinca la squadra migliore.
+060| Ci sono altre due opzioni che cambiano il numero stampato sul biglietto.
+061| La prima è {t:web_passo}.
+062| Se scrive 2, i numeri vanno di due in due: 0001, 0003, 0005.
+063| Attenzione: da 1 a 100 escono solo 50 biglietti per squadra, fino al 99.
+064| La seconda è il {t:web_sufixo}, un testo che viene dopo le cifre.
+065| Con un trattino e una N, di Natale, il primo diventa A-0001-N.
+066| Così non si confondono con i biglietti della lotteria di Pasqua.
+067| Segue le regole del prefisso, senza cifre, ed è uguale in tutte le serie.
+068| Un suffisso lungo occupa più spazio: controlli nell'anteprima.
+069| Al nostro club non serve nessuna delle due: torniamo come prima.
+070| Diamo un nome ai file e clicchiamo su {t:gerar}.
+071| Escono quattro PDF, uno per squadra, con la lettera nel nome.
+072| Se una serie supera i 300 numeri, si divide in più file.
+073| Questo avviso dice che l'ultimo foglio di ogni squadra non è pieno.
+074| Non è un errore: 94 biglietti non riempiono fogli da cinque.
+075| Scarichiamo uno ZIP e mandiamo a ogni squadra solo il suo file.
+076| Oppure stampiamo al club e consegniamo i blocchi già tagliati.
+077| In entrambi i casi, annoti chi ha ricevuto ogni blocco, e quando.
+078| Il {c:web_folha_controlo} segue lo stesso ordine: prima A, poi B.
+079| E {c:web_exportar_csv} ha una colonna con la serie, utile per filtrare.
+080| Così ogni squadra consegna soldi, matrici e il suo foglio.
+081| La squadra B ha venduto tutto in due settimane. E ora?
+082| Torni al generatore con lo stesso disegno e chieda ciò che manca.
+083| Da 101 a 150, con il solo prefisso B. Svuoti il campo {t:web_saltar}.
+084| Non ristampi mai da 1 a 100: circolerebbero biglietti doppi.
+085| Due proprietari per un numero è il peggio che possa capitare.
+086| Biglietto rovinato? Non dia il numero a un altro. Lo cancelli.
+087| Questa tiratura cambia il totale: avvisi chi cura l'estrazione.
+088| Torniamo alla domanda iniziale: quattro biglietti hanno il 27.
+089| La pagina {t:web_sorteio} estrae numeri, e non sa nulla di lettere.
+090| Se esce il 27, resta da sapere se è A, B, C o D.
+091| Ci sono due modi corretti, e si annunciano entrambi prima di vendere.
+092| Il primo: un premio per squadra e un'estrazione per ogni serie.
+093| Ogni estrazione ha il suo codice pubblico, preso a un'ora diversa.
+094| Stesso codice e numeri darebbero lo stesso risultato nelle quattro.
+095| In ognuna, tolga solo i biglietti invenduti di quella squadra.
+096| Il secondo serve con un premio unico per tutti: una tabella.
+097| A ha da 1 a 100, B da 101 a 200, C fino a 300, D fino a 400.
+098| I cinquanta chiesti dopo da B vanno in fondo, da 401 a 450.
+099| Si estrae da 1 a 450 e si legge la tabella. Se esce 227, vince C-0027.
+100| E se esce 401, vince B-0101. Ne provi due o tre prima.
+101| In {t:web_saltar}, scriva i numeri della tabella non venduti.
+102| E quelli tolti all'inizio: il 13 diventa 13, 113, 213 e 313.
+103| Appenda la tabella al tavolo prima di chiedere il codice.
+104| Così chiunque può rifare il percorso fino al vincitore.
+105| Ha stampato di due in due? Scriva lo stesso in {t:web_passo}.
+106| Così non esce mai un numero che non è su nessun biglietto.
+107| Mettiamo ordine.
+108| Una lotteria e un premio? La numerazione continua è la più semplice.
+109| È più facile da spiegare, e ancora di più da estrarre.
+110| Più gruppi con conti separati? Una lettera e un colore ciascuno.
+111| Legga il riepilogo prima di generare: il totale si moltiplica per serie.
+112| Se toglie numeri, tenga l'elenco con il foglio di controllo.
+113| E scelga come estrarre prima di vendere il primo biglietto.
+114| La guida alla numerazione è in descrizione, col link al generatore.
+115| Per l'estrazione con calma, c'è un intero video sul canale.
+116| E per il disegno del biglietto, abbiamo già visto anche quello.
+117| Buone vendite, e che vinca la squadra migliore.

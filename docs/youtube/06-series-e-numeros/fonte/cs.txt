@@ -57,49 +57,61 @@
 057| Zmizí i ze seznamu losů a z kontrolního listu.
 058| Napište si, která jste vyřadili. Budete to potřebovat při losování.
 059| Až sponzoři budou chtít svoje, vytisknete je později zvlášť.
-060| Pojmenujeme soubory a klikneme na {t:gerar}.
-061| Čtyři PDF, jedno pro každý tým, s písmenem v názvu.
-062| Série nad 300 čísel se rozdělí do více souborů.
-063| Upozornění říká, že poslední list týmu není plný.
-064| Není to chyba: 94 losů nezaplní listy po pěti. Jedno místo zbude.
-065| Vše stáhneme v ZIPu a každému týmu pošleme jen jeho soubor.
-066| Nebo vše vytiskneme v klubu a rozdáme nastříhané svazky.
-067| Tak či tak si zapište, kdo dostal který svazek a kdy.
-068| {c:web_folha_controlo} má stejné pořadí: nejdřív A, pak B.
-069| A soubor z tlačítka {c:web_exportar_csv} má sloupec se sérií.
-070| Nakonec každý tým odevzdá tři věci: peníze, útržky a svůj list.
-071| Tým B vyprodal za dva týdny. Co teď?
-072| Vraťte se do generátoru se stejným návrhem a chtějte jen chybějící.
-073| Od 101 do 150 jen s předponou B. Pole {t:web_saltar} vymažte.
-074| Nikdy netiskněte znovu 1 až 100: byly by dvojité losy.
-075| Dva majitelé jednoho čísla je v tombole to nejhorší.
-076| Poškozený los? Číslo nikomu nedávejte. Na listu ho škrtněte.
-077| Dotisk mění součet, hned to řekněte tomu, kdo losuje.
-078| Zpět k otázce z úvodu: čtyři losy s číslem 27.
-079| Stránka {t:web_sorteio} losuje čísla a o písmenech neví.
-080| Padne-li 27, chybí vědět, jestli A, B, C, nebo D.
-081| Jsou dva správné způsoby a oba se oznamují před prodejem.
-082| První: cena pro každý tým a zvláštní losování pro každou sérii.
-083| Každé losování dostane svůj veřejný kód, v jinou hodinu.
-084| Se stejným kódem a čísly by vyšlo čtyřikrát totéž.
-085| V každém vyřaďte jen losy, které ten tým neprodal.
-086| Druhý, když je jedna cena pro všechny: tabulka.
-087| A má 1 až 100, B 101 až 200, C do 300, D do 400.
-088| Padesát dodělaných pro B jde na konec: 401 až 450.
-089| Losuje se 1 až 450 a čte z tabulky. Padne 227, vyhrává C-0027.
-090| A padne-li 401, vyhrává B-0101. Vyzkoušejte si dvě tři předem.
-091| Do pole {t:web_saltar} napište neprodaná čísla z tabulky.
-092| A také ta z úvodu: 13 je 13, 113, 213 a 313.
-093| Tabulku vyvěste u stolu, než získáte kód pro losování.
-094| Tak si každý může cestu k výherci zopakovat.
-095| Shrňme to.
-096| Jedna tombola a jedna cena? Průběžné číslování je nejjednodušší.
-097| Snáz se vysvětlí a ještě snáz losuje.
-098| Více skupin s vlastními účty? Každé písmeno a barva.
-099| Přečtěte si souhrn: celkový počet se násobí sériemi.
-100| Vyřadíte-li čísla, seznam si nechte u kontrolního listu.
-101| A způsob losování zvolte před prvním prodaným losem.
-102| Návod k číslování a odkaz na generátor jsou v popisku.
-103| O losování samotném je na kanálu zvláštní video.
-104| A nemáte-li ještě vzhled losu, to už jsme také ukázali.
-105| Ať se prodává a vyhraje nejlepší tým.
+060| Jsou tu ještě dvě volby, které mění, jak číslo na losu vypadá.
+061| První se jmenuje {t:web_passo}.
+062| Když napíšete 2, čísla jdou po dvou: 0001, 0003, 0005.
+063| Pozor: od 1 do 100 teď vyjde jen 50 losů na tým, po číslo 99.
+064| Druhá je {t:web_sufixo}, text, který stojí za číslicemi.
+065| S pomlčkou a N, třeba na Vánoce, bude první los A-0001-N.
+066| Tyto losy si tak nespletete s losy z velikonoční tomboly.
+067| Platí pravidla předpony, bez číslic, a je stejná pro všechny série.
+068| Dlouhá přípona chce víc místa, zkontrolujte ji v náhledu.
+069| Náš klub nepotřebuje ani jedno, vracíme se k původnímu nastavení.
+070| Pojmenujeme soubory a klikneme na {t:gerar}.
+071| Čtyři PDF, jedno pro každý tým, s písmenem v názvu.
+072| Série nad 300 čísel se rozdělí do více souborů.
+073| Upozornění říká, že poslední list týmu není plný.
+074| Není to chyba: 94 losů nezaplní listy po pěti. Jedno místo zbude.
+075| Vše stáhneme v ZIPu a každému týmu pošleme jen jeho soubor.
+076| Nebo vše vytiskneme v klubu a rozdáme nastříhané svazky.
+077| Tak či tak si zapište, kdo dostal který svazek a kdy.
+078| {c:web_folha_controlo} má stejné pořadí: nejdřív A, pak B.
+079| A soubor z tlačítka {c:web_exportar_csv} má sloupec se sérií.
+080| Nakonec každý tým odevzdá tři věci: peníze, útržky a svůj list.
+081| Tým B vyprodal za dva týdny. Co teď?
+082| Vraťte se do generátoru se stejným návrhem a chtějte jen chybějící.
+083| Od 101 do 150 jen s předponou B. Pole {t:web_saltar} vymažte.
+084| Nikdy netiskněte znovu 1 až 100: byly by dvojité losy.
+085| Dva majitelé jednoho čísla je v tombole to nejhorší.
+086| Poškozený los? Číslo nikomu nedávejte. Na listu ho škrtněte.
+087| Dotisk mění součet, hned to řekněte tomu, kdo losuje.
+088| Zpět k otázce z úvodu: čtyři losy s číslem 27.
+089| Stránka {t:web_sorteio} losuje čísla a o písmenech neví.
+090| Padne-li 27, chybí vědět, jestli A, B, C, nebo D.
+091| Jsou dva správné způsoby a oba se oznamují před prodejem.
+092| První: cena pro každý tým a zvláštní losování pro každou sérii.
+093| Každé losování dostane svůj veřejný kód, v jinou hodinu.
+094| Se stejným kódem a čísly by vyšlo čtyřikrát totéž.
+095| V každém vyřaďte jen losy, které ten tým neprodal.
+096| Druhý, když je jedna cena pro všechny: tabulka.
+097| A má 1 až 100, B 101 až 200, C do 300, D do 400.
+098| Padesát dodělaných pro B jde na konec: 401 až 450.
+099| Losuje se 1 až 450 a čte z tabulky. Padne 227, vyhrává C-0027.
+100| A padne-li 401, vyhrává B-0101. Vyzkoušejte si dvě tři předem.
+101| Do pole {t:web_saltar} napište neprodaná čísla z tabulky.
+102| A také ta z úvodu: 13 je 13, 113, 213 a 313.
+103| Tabulku vyvěste u stolu, než získáte kód pro losování.
+104| Tak si každý může cestu k výherci zopakovat.
+105| Tiskli jste po dvou? Do pole {t:web_passo} napište totéž.
+106| Tak nikdy nepadne číslo, které není na žádném losu.
+107| Shrňme to.
+108| Jedna tombola a jedna cena? Průběžné číslování je nejjednodušší.
+109| Snáz se vysvětlí a ještě snáz losuje.
+110| Více skupin s vlastními účty? Každé písmeno a barva.
+111| Přečtěte si souhrn: celkový počet se násobí sériemi.
+112| Vyřadíte-li čísla, seznam si nechte u kontrolního listu.
+113| A způsob losování zvolte před prvním prodaným losem.
+114| Návod k číslování a odkaz na generátor jsou v popisku.
+115| O losování samotném je na kanálu zvláštní video.
+116| A nemáte-li ještě vzhled losu, to už jsme také ukázali.
+117| Ať se prodává a vyhraje nejlepší tým.

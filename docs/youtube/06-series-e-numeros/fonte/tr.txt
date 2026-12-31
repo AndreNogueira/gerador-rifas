@@ -57,49 +57,61 @@
 057| Bilet listesinden ve kontrol çizelgesinden de silinirler.
 058| Hangilerini çıkardığınızı kâğıda yazın. Çekiliş günü lazım olacak.
 059| Sponsorlar kendilerinkini isteyince sonra ayrıca basarsınız.
-060| Dosyalara ad verip {t:gerar} düğmesine basıyoruz.
-061| Dört PDF çıktı, her takıma bir tane, adında harfiyle.
-062| Bir seri 300 numarayı geçerse birden fazla dosyaya bölünür.
-063| Bu uyarı her takımın son yaprağının dolmayacağını söylüyor.
-064| Hata değil: 94 bilet beşlik yaprakları doldurmaz. Bir yer boş kalır.
-065| Hepsini ZIP olarak indirip her takıma yalnızca kendi dosyasını yolluyoruz.
-066| Ya da kulüpte hepsini basıp desteleri kesilmiş olarak veriyoruz.
-067| İki durumda da kimin hangi desteyi ne gün aldığını yazın.
-068| {c:web_folha_controlo} aynı sırayı izler: önce A, sonra B.
-069| {c:web_exportar_csv} dosyasında da süzmeye yarayan bir seri sütunu var.
-070| Böylece sonda her takım üç şey teslim eder: para, koçanlar ve çizelgesi.
-071| B takımı iki haftada hepsini sattı. Şimdi ne olacak?
-072| Aynı tasarımla oluşturucuya dönüp yalnızca eksik olanı isteyin.
-073| Tek bir önekle, B ile, 101'den 150'ye. {t:web_saltar} alanını silin.
-074| 1'den 100'e asla yeniden basmayın: ortada çift biletler dolaşır.
-075| Aynı numaranın iki sahibi olması bir çekilişte olabilecek en kötü şeydir.
-076| Bilet bozulursa numarasını başkasına vermeyin. Çizelgede üstünü çizin.
-077| Bu yeni baskı toplamı değiştirir, çekilişi yapana haber verin.
-078| Baştaki soruya geldik: 27 numaralı dört bilet var.
-079| {t:web_sorteio} sayfası numara çeker ve harflerden haberi yoktur.
-080| 27 çıkarsa A mı, B mi, C mi, D mi olduğunu bilmek gerekir.
-081| Bunun iki doğru yolu var ve ikisi de satıştan önce duyurulur.
-082| Birincisi: takım başına bir ödül ve her seriye ayrı çekiliş.
-083| Her çekilişin, başka bir saatte alınan kendi herkese açık kodu olur.
-084| Aynı kod ve aynı numaralarla dördünde de aynı sonuç çıkardı.
-085| Her birinde yalnızca o takımın satmadığı biletleri çıkarın.
-086| İkincisi herkese tek bir ödül olduğunda işe yarar: bir tablo.
-087| A 1-100, B 101-200, C 300'e kadar, D 400'e kadar.
-088| B'nin sonradan istediği elli bilet sona, 401-450 arasına gider.
-089| 1'den 450'ye çekip tablodan okursunuz. 227 çıkarsa C-0027 kazanır.
-090| 401 çıkarsa B-0101 kazanır. O günden önce iki üç tanesini deneyin.
-091| {t:web_saltar} alanına tablodaki satılmayan numaraları yazın.
-092| Başta çıkardıklarınızı da: 13, hem 13 hem 113, 213 ve 313'tür.
-093| Çekiliş kodunu istemeden tabloyu masanın yanına asın.
-094| Böylece herkes kazanana giden yolu yeniden izleyebilir.
-095| Fikirleri toparlayalım.
-096| Tek çekiliş ve tek ödül mü? En basiti tek sıra numaralandırma.
-097| Anlatması daha kolay, çekmesi daha da kolay.
-098| Hesabı ayrı birkaç grup mu? Her birine bir harf ve bir renk.
-099| Oluşturmadan önce özeti okuyun, çünkü toplam seri sayısıyla çarpılır.
-100| Numara çıkarırsanız listeyi kontrol çizelgesinin yanında saklayın.
-101| Çekiliş yöntemini de ilk bileti satmadan önce seçin.
-102| Numaralandırma rehberi ve oluşturucu bağlantısı açıklamada.
-103| Çekilişi sakin sakin görmek isterseniz kanalda yalnız ona dair bir video var.
-104| Bilet tasarımınız henüz yoksa onu da anlatmıştık.
-105| Bol satışlar, en iyi takım kazansın.
+060| Numaranın bilette nasıl çıkacağını değiştiren iki seçenek daha var.
+061| Birincisinin adı {t:web_passo}.
+062| 2 yazarsanız numaralar ikişer artar: 0001, 0003, 0005.
+063| Dikkat: 1'den 100'e artık takım başına yalnız 50 bilet çıkar, 99'a kadar.
+064| İkincisi {t:web_sufixo}: rakamlardan sonra gelen bir metin.
+065| Tire ve N harfiyle, örneğin Noel için, ilk bilet A-0001-N olur.
+066| Böylece bu biletler Paskalya çekilişininkilerle karışmaz.
+067| Önek kurallarına uyar: rakam olmaz, bütün serilerde aynıdır.
+068| Uzun bir sonek daha çok yer ister, önizlemeden kontrol edin.
+069| Kulübümüze ikisi de gerekmiyor, eski haline dönüyoruz.
+070| Dosyalara ad verip {t:gerar} düğmesine basıyoruz.
+071| Dört PDF çıktı, her takıma bir tane, adında harfiyle.
+072| Bir seri 300 numarayı geçerse birden fazla dosyaya bölünür.
+073| Bu uyarı her takımın son yaprağının dolmayacağını söylüyor.
+074| Hata değil: 94 bilet beşlik yaprakları doldurmaz. Bir yer boş kalır.
+075| Hepsini ZIP olarak indirip her takıma yalnızca kendi dosyasını yolluyoruz.
+076| Ya da kulüpte hepsini basıp desteleri kesilmiş olarak veriyoruz.
+077| İki durumda da kimin hangi desteyi ne gün aldığını yazın.
+078| {c:web_folha_controlo} aynı sırayı izler: önce A, sonra B.
+079| {c:web_exportar_csv} dosyasında da süzmeye yarayan bir seri sütunu var.
+080| Böylece sonda her takım üç şey teslim eder: para, koçanlar ve çizelgesi.
+081| B takımı iki haftada hepsini sattı. Şimdi ne olacak?
+082| Aynı tasarımla oluşturucuya dönüp yalnızca eksik olanı isteyin.
+083| Tek bir önekle, B ile, 101'den 150'ye. {t:web_saltar} alanını silin.
+084| 1'den 100'e asla yeniden basmayın: ortada çift biletler dolaşır.
+085| Aynı numaranın iki sahibi olması bir çekilişte olabilecek en kötü şeydir.
+086| Bilet bozulursa numarasını başkasına vermeyin. Çizelgede üstünü çizin.
+087| Bu yeni baskı toplamı değiştirir, çekilişi yapana haber verin.
+088| Baştaki soruya geldik: 27 numaralı dört bilet var.
+089| {t:web_sorteio} sayfası numara çeker ve harflerden haberi yoktur.
+090| 27 çıkarsa A mı, B mi, C mi, D mi olduğunu bilmek gerekir.
+091| Bunun iki doğru yolu var ve ikisi de satıştan önce duyurulur.
+092| Birincisi: takım başına bir ödül ve her seriye ayrı çekiliş.
+093| Her çekilişin, başka bir saatte alınan kendi herkese açık kodu olur.
+094| Aynı kod ve aynı numaralarla dördünde de aynı sonuç çıkardı.
+095| Her birinde yalnızca o takımın satmadığı biletleri çıkarın.
+096| İkincisi herkese tek bir ödül olduğunda işe yarar: bir tablo.
+097| A 1-100, B 101-200, C 300'e kadar, D 400'e kadar.
+098| B'nin sonradan istediği elli bilet sona, 401-450 arasına gider.
+099| 1'den 450'ye çekip tablodan okursunuz. 227 çıkarsa C-0027 kazanır.
+100| 401 çıkarsa B-0101 kazanır. O günden önce iki üç tanesini deneyin.
+101| {t:web_saltar} alanına tablodaki satılmayan numaraları yazın.
+102| Başta çıkardıklarınızı da: 13, hem 13 hem 113, 213 ve 313'tür.
+103| Çekiliş kodunu istemeden tabloyu masanın yanına asın.
+104| Böylece herkes kazanana giden yolu yeniden izleyebilir.
+105| İkişer artırarak bastıysanız {t:web_passo} alanına da aynısını yazın.
+106| Böylece hiçbir bilette olmayan bir numara asla çıkmaz.
+107| Fikirleri toparlayalım.
+108| Tek çekiliş ve tek ödül mü? En basiti tek sıra numaralandırma.
+109| Anlatması daha kolay, çekmesi daha da kolay.
+110| Hesabı ayrı birkaç grup mu? Her birine bir harf ve bir renk.
+111| Oluşturmadan önce özeti okuyun, çünkü toplam seri sayısıyla çarpılır.
+112| Numara çıkarırsanız listeyi kontrol çizelgesinin yanında saklayın.
+113| Çekiliş yöntemini de ilk bileti satmadan önce seçin.
+114| Numaralandırma rehberi ve oluşturucu bağlantısı açıklamada.
+115| Çekilişi sakin sakin görmek isterseniz kanalda yalnız ona dair bir video var.
+116| Bilet tasarımınız henüz yoksa onu da anlatmıştık.
+117| Bol satışlar, en iyi takım kazansın.

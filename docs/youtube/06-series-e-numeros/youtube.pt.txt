@@ -12,10 +12,11 @@ Capítulos
 2:05 Escrever as séries
 3:36 Uma cor para cada série
 4:21 Números a saltar
-5:17 Gerar e distribuir
-6:19 Faltam bilhetes a meio da venda
-7:01 Sortear quando há séries
-8:44 O que levar daqui
+5:17 De N em N e um sufixo
+6:10 Gerar e distribuir
+7:13 Faltam bilhetes a meio da venda
+7:55 Sortear quando há séries
+9:48 O que levar daqui
 
 A tabela usada no sorteio do exemplo
 A-0001 a A-0100: 1 a 100

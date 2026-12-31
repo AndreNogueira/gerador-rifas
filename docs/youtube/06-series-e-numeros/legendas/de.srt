@@ -292,229 +292,288 @@ Wollen die Sponsoren ihre,
 drucken Sie sie später extra.
 
 60
-00:05:17,200 --> 00:05:23,080
+00:05:17,200 --> 00:05:22,722
+Zwei weitere Optionen ändern,
+wie die Nummer auf dem Los erscheint.
+
+61
+00:05:22,802 --> 00:05:26,036
+Die erste heißt „Schrittweite“.
+
+62
+00:05:26,116 --> 00:05:31,243
+Mit 2 zählt es in Zweierschritten:
+0001, 0003, 0005.
+
+63
+00:05:31,323 --> 00:05:36,845
+Achtung: Von 1 bis 100 gibt es dann
+nur 50 Lose pro Team, bis zur 99.
+
+64
+00:05:36,925 --> 00:05:41,815
+Die zweite ist das „Suffix“,
+ein Text hinter den Ziffern.
+
+65
+00:05:41,895 --> 00:05:46,234
+Mit Bindestrich und N,
+etwa für Weihnachten: A-0001-N.
+
+66
+00:05:46,314 --> 00:05:51,362
+So verwechselt man diese Lose
+nicht mit denen der Ostertombola.
+
+67
+00:05:51,442 --> 00:05:57,122
+Es gelten die Präfix-Regeln,
+ohne Ziffern, gleich für alle Serien.
+
+68
+00:05:57,202 --> 00:06:03,039
+Ein langes Suffix braucht Platz,
+also in der Vorschau prüfen.
+
+69
+00:06:03,119 --> 00:06:10,300
+Unser Verein braucht beides
+nicht, also zurück wie vorher.
+
+70
+00:06:10,800 --> 00:06:16,680
 Wir benennen die Dateien und
 klicken auf „PDFs erzeugen“.
 
-61
-00:05:25,580 --> 00:05:30,187
+71
+00:06:19,180 --> 00:06:23,787
 Vier PDFs, eins pro Team,
 mit dem Buchstaben im Namen.
 
-62
-00:05:30,267 --> 00:05:35,873
+72
+00:06:23,867 --> 00:06:29,473
 Hat eine Serie mehr als 300 Nummern,
 wird sie auf mehrere Dateien verteilt.
 
-63
-00:05:35,953 --> 00:05:40,791
+73
+00:06:29,553 --> 00:06:34,391
 Dieser Hinweis sagt: Das letzte
 Blatt jedes Teams ist nicht voll.
 
-64
-00:05:40,871 --> 00:05:46,246
+74
+00:06:34,471 --> 00:06:39,846
 Kein Fehler: 94 Lose füllen keine
 Fünferblätter. Ein Platz bleibt frei.
 
-65
-00:05:46,326 --> 00:05:51,625
+75
+00:06:39,926 --> 00:06:45,225
 Wir laden alles als ZIP und
 schicken jedem Team nur seine Datei.
 
-66
-00:05:51,705 --> 00:05:56,466
+76
+00:06:45,305 --> 00:06:50,066
 Oder wir drucken alles im Verein und
 geben die Bündel geschnitten aus.
 
-67
-00:05:56,546 --> 00:06:01,153
+77
+00:06:50,146 --> 00:06:54,753
 So oder so: Notieren Sie,
 wer wann welches Bündel bekam.
 
-68
-00:06:01,233 --> 00:06:06,378
+78
+00:06:54,833 --> 00:06:59,978
 Das „Kontrollblatt“ hat dieselbe
 Reihenfolge: erst A, dann B.
 
-69
-00:06:06,458 --> 00:06:11,450
+79
+00:07:00,058 --> 00:07:05,050
 Und bei „Liste exportieren“ gibt
 es eine Spalte mit der Serie.
 
-70
-00:06:11,530 --> 00:06:19,100
+80
+00:07:05,130 --> 00:07:12,700
 Am Ende liefert jedes Team drei Dinge:
 Geld, Abschnitte und sein Blatt.
 
-71
-00:06:19,600 --> 00:06:23,596
+81
+00:07:13,200 --> 00:07:17,196
 Team B hat in zwei Wochen
 alles verkauft. Und jetzt?
 
-72
-00:06:23,676 --> 00:06:28,607
+82
+00:07:17,276 --> 00:07:22,207
 Zurück zum Generator, gleiches Design,
 nur das Fehlende bestellen.
 
-73
-00:06:28,687 --> 00:06:35,401
+83
+00:07:22,287 --> 00:07:29,001
 Von 101 bis 150, nur mit Präfix B.
 „Nummern überspringen“ vorher leeren.
 
-74
-00:06:35,481 --> 00:06:41,516
+84
+00:07:29,081 --> 00:07:35,116
 Nie 1 bis 100 neu drucken,
 sonst sind Lose doppelt im Umlauf.
 
-75
-00:06:41,596 --> 00:06:47,376
+85
+00:07:35,196 --> 00:07:40,976
 Zwei Besitzer für eine Nummer: Schlimmeres
 gibt es bei einer Tombola nicht.
 
-76
-00:06:47,456 --> 00:06:53,830
+86
+00:07:41,056 --> 00:07:47,430
 Ein kaputtes Los? Nummer nicht neu
 vergeben, sondern auf dem Blatt streichen.
 
-77
-00:06:53,910 --> 00:07:01,100
+87
+00:07:47,510 --> 00:07:54,700
 Das ändert die Gesamtzahl, also gleich
 die Ziehungsleitung informieren.
 
-78
-00:07:01,600 --> 00:07:07,348
+88
+00:07:55,200 --> 00:08:00,876
 Zurück zur Frage vom Anfang:
 vier Lose mit der Nummer 27.
 
-79
-00:07:07,428 --> 00:07:12,823
+89
+00:08:00,956 --> 00:08:06,284
 Die Seite „Ziehung“ zieht Nummern
 und weiß nichts von Buchstaben.
 
-80
-00:07:12,903 --> 00:07:17,415
+90
+00:08:06,364 --> 00:08:10,819
 Kommt die 27, fehlt noch: A, B, C oder D?
 
-81
-00:07:17,495 --> 00:07:24,303
+91
+00:08:10,899 --> 00:08:17,622
 Zwei saubere Wege, und beide
 kündigt man vor dem Verkauf an.
 
-82
-00:07:24,383 --> 00:07:30,661
+92
+00:08:17,702 --> 00:08:23,901
 Erstens: ein Preis pro Team und
 eine eigene Ziehung je Serie.
 
-83
-00:07:30,741 --> 00:07:36,666
+93
+00:08:23,981 --> 00:08:29,832
 Jede Ziehung bekommt ihren
 öffentlichen Code, zu anderer Uhrzeit.
 
-84
-00:07:36,746 --> 00:07:43,201
+94
+00:08:29,912 --> 00:08:36,286
 Mit gleichem Code und gleichen
 Nummern käme viermal dasselbe heraus.
 
-85
-00:07:43,281 --> 00:07:48,411
+95
+00:08:36,366 --> 00:08:41,432
 Nehmen Sie jeweils nur die
 unverkauften Lose dieses Teams raus.
 
-86
-00:07:48,491 --> 00:07:54,504
+96
+00:08:41,512 --> 00:08:47,449
 Zweitens, bei nur einem
 Preis für alle: eine Tabelle.
 
-87
-00:07:54,584 --> 00:08:00,774
+97
+00:08:47,529 --> 00:08:53,642
 A hat 1 bis 100, B 101 bis
 200, C bis 300, D bis 400.
 
-88
-00:08:00,854 --> 00:08:06,426
+98
+00:08:53,722 --> 00:08:59,224
 Die fünfzig, die B nachbestellt hat,
 kommen ans Ende: 401 bis 450.
 
-89
-00:08:06,506 --> 00:08:12,607
+99
+00:08:59,304 --> 00:09:05,329
 Man zieht von 1 bis 450 und liest ab.
 Kommt 227, gewinnt C-0027.
 
-90
-00:08:12,687 --> 00:08:18,877
+100
+00:09:05,409 --> 00:09:11,521
 Und bei 401 gewinnt B-0101.
 Testen Sie vorher zwei, drei.
 
-91
-00:08:18,957 --> 00:08:25,059
+101
+00:09:11,601 --> 00:09:17,626
 Bei „Nummern überspringen“ die
 unverkauften Tabellennummern eintragen.
 
-92
-00:08:25,139 --> 00:08:30,975
+102
+00:09:17,706 --> 00:09:23,469
 Auch die vom Anfang: Aus 13
 werden 13, 113, 213 und 313.
 
-93
-00:08:31,055 --> 00:08:36,892
+103
+00:09:23,549 --> 00:09:29,313
 Hängen Sie die Tabelle am Tisch auf,
 bevor Sie den Ziehungscode holen.
 
-94
-00:08:36,972 --> 00:08:44,300
+104
+00:09:29,393 --> 00:09:35,069
 So kann jeder den Weg zum
 Gewinner nachvollziehen.
 
-95
-00:08:44,800 --> 00:08:46,572
+105
+00:09:35,149 --> 00:09:41,174
+In Zweierschritten gedruckt?
+Dasselbe bei „Schrittweite“ eintragen.
+
+106
+00:09:41,254 --> 00:09:47,900
+So kommt nie eine Nummer heraus,
+die auf keinem Los steht.
+
+107
+00:09:48,400 --> 00:09:50,172
 Fassen wir zusammen.
 
-96
-00:08:46,652 --> 00:08:51,744
+108
+00:09:50,252 --> 00:09:55,344
 Eine Tombola, ein Preis? Durchgehend
 nummerieren ist am einfachsten.
 
-97
-00:08:51,824 --> 00:08:55,911
+109
+00:09:55,424 --> 00:09:59,511
 Leichter zu erklären und
 noch leichter zu ziehen.
 
-98
-00:08:55,991 --> 00:09:01,237
+110
+00:09:59,591 --> 00:10:04,837
 Mehrere Gruppen mit eigener Kasse?
 Je ein Buchstabe und eine Farbe.
 
-99
-00:09:01,317 --> 00:09:06,563
+111
+00:10:04,917 --> 00:10:10,163
 Lesen Sie die Übersicht vorher:
 Die Summe vervielfacht sich je Serie.
 
-100
-00:09:06,643 --> 00:09:11,194
+112
+00:10:10,243 --> 00:10:14,794
 Lassen Sie Nummern weg, legen
 Sie die Liste zum Kontrollblatt.
 
-101
-00:09:11,274 --> 00:09:16,133
+113
+00:10:14,874 --> 00:10:19,733
 Und legen Sie die Ziehungsart
 vor dem ersten Los fest.
 
-102
-00:09:16,213 --> 00:09:21,613
+114
+00:10:19,813 --> 00:10:25,213
 Die Anleitung zum Nummerieren und
 der Generator-Link stehen unten.
 
-103
-00:09:21,693 --> 00:09:26,862
+115
+00:10:25,293 --> 00:10:30,462
 Zur Ziehung gibt es ein
 eigenes Video auf dem Kanal.
 
-104
-00:09:26,942 --> 00:09:31,956
+116
+00:10:30,542 --> 00:10:35,556
 Und falls Ihnen noch das Losdesign
 fehlt: Auch das haben wir gezeigt.
 
-105
-00:09:32,036 --> 00:09:36,700
+117
+00:10:35,636 --> 00:10:40,300
 Guten Verkauf, und möge
 das beste Team gewinnen.
