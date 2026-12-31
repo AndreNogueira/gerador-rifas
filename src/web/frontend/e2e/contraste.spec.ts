@@ -108,8 +108,7 @@ for (const tema of TEMAS) {
               );
           }
           await page.keyboard.press("Escape");
-          // a imagem do resultado e os sorteios feitos neste aparelho (#511), com o resultado à vista
-          await page.getByTestId("sorteio-mostrar-aqui").click();
+          // a imagem do resultado e os sorteios feitos neste aparelho (#511): o resultado já se viu no ecrã, está à vista na página
           await page.getByTestId("sorteio-imagem-fazer").click();
           await expect(page.getByTestId("sorteio-imagem-previa")).toBeVisible();
           await expect(page.getByTestId("sorteios-feitos")).toBeVisible();

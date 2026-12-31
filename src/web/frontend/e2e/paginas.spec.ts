@@ -132,7 +132,8 @@ test.describe("páginas, sorteio e PWA", () => {
     await page.getByTestId("sorteio-semente").fill("semente-um");
     const pedidos: string[] = [];
     page.on("request", (r) => {
-      if (/^https?:/.test(r.url())) pedidos.push(r.url());
+      // as miniaturas do cartão do vencedor são ficheiros do site; o que não pode haver é um pedido à API nem um envio
+      if (r.method() !== "GET" || new URL(r.url()).pathname.startsWith("/api/")) pedidos.push(r.url());
     });
     await page.getByTestId("sorteio-sortear").click();
     for (const [formato, altura] of [
