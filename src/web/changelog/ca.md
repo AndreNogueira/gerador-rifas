@@ -55,6 +55,8 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Sortejar només les butlletes venudes:** al [sorteig](/sorteio), obriu la llista de butlletes o enganxeu els números i només hi entren aquests. Els noms no surten del vostre dispositiu, i qui rep l'enllaç confirma quina llista hi va entrar.
 - **Sorteig a pantalla completa:** per projectar a la festa. Al [sorteig](/sorteio), el títol, un compte enrere curt i el número guanyador amb lletres enormes, un premi cada vegada.
 - **Numerar de 2 en 2 i sufix:** compteu de 2 en 2, de 5 en 5 o amb un altre interval, i afegiu un text després de les xifres (0001-A). És a «De quant en quant» i «Sufix».
+- **[Acreditacions, diplomes i targetes de taula](/crachas-e-certificados):** enganxeu una llista de noms i baixeu un sol PDF A4; els noms llargs s'encongeixen i la llista no es desa.
+- **Tauler de números lliures i ocupats:** al [tauler](/quadro-de-numeros), marqueu els que ja tenen amo, compartiu una imatge només amb números i, al final, sortegeu entre els ocupats. Els noms es queden al vostre dispositiu.
 - **Text al revers de la butlleta:** escriviu les regles, la recollida de premis o els contactes a «Text del revers» i, després de cada full, el PDF porta el del revers, a punt per imprimir a doble cara.
 
 ### Millorat

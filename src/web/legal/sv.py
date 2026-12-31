@@ -51,7 +51,8 @@ TEXTOS = {
                             "För att veta hur tjänsten används registrerar vi räkningar: hur många besök, skapanden och nedladdningar, valt språk och tema samt skärmtyp. "
                             "Vi registrerar också besökets land (bara koden, till exempel «PT»), som värdnätverket härleder från IP-adressen; själva IP-adressen sparar vi inte. Vi registrerar aldrig IP-adresser, filnamn, filernas innehåll eller webbläsarens fullständiga identifiering.",
                             "IP-adressen används bara i minnet, ett ögonblick, för att begränsa antalet beställningar per minut, och sparas inte av oss. Värdleverantören "
-                            "(Render, i Frankfurt, Europeiska unionen) kan registrera IP-adresser i sina tekniska loggar."]},
+                            "(Render, i Frankfurt, Europeiska unionen) kan registrera IP-adresser i sina tekniska loggar.",
+                            "För namnbrickor, diplom och bordskort skickas namnlistan och texterna till servern bara för att göra pdf-filen och sparas inte. I statistiken ingår bara vald mall och ungefär hur många namn det var (i intervall)."]},
             {"titulo": "I din webbläsare",
              "paragrafos": ["Vi sparar dina inställningar i din webbläsare (lokal lagring): språk, tema, ljust eller mörkt läge och formulärets senaste värden. "
                             "För att du inte ska upprepa arbetet från år till år kan även siffrofilen finnas kvar i din webbläsare (aldrig på vår server); ”Rensa allt” tar bort den. "
@@ -63,6 +64,9 @@ TEXTOS = {
             {"titulo": "Rättslig grund och lagring",
              "paragrafos": ["Vi behandlar uppgifterna med stöd av berättigat intresse att tillhandahålla tjänsten och hålla den säker (GDPR, artikel 6.1 f). Filerna finns i minuter; "
                             "de sammanlagda räkningarna identifierar ingen."]},
+            {"titulo": "Nummertavla",
+             "paragrafos": ["På sidan ”Nummertavla” sparas de upptagna numren, namnen du skriver och lotteriets namn bara i din webbläsare (lokal lagring), tills du trycker på ”Radera allt” eller rensar webbplatsens data; vissa webbläsare raderar dem själva efter en tid utan besök. Vi skickar dem inte till vår server och de ingår inte i statistiken.",
+                            "Namnen lämnar sidan bara när du tar med dem: i filen eller listan som du sparar, eller på bilden om du väljer att visa dem. Till dragningen går bara nummer. Det är andra personers uppgifter: den som ordnar lotteriet ansvarar för att bara spara dem så länge de behövs och bara visa dem för dem som ska se dem."]},
             {"titulo": "Dina rättigheter",
              "paragrafos": ["Du har rätt till tillgång, rättelse, radering och invändning, och att klaga hos din dataskyddsmyndighet (i Portugal CNPD, cnpd.pt). "
                             "Eftersom vi inte sparar uppgifter som identifierar dig finns i praktiken lite att få del av eller radera; hör av dig om du undrar något."]},

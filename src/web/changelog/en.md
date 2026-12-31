@@ -55,6 +55,8 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Draw only the tickets sold:** in the [draw](/sorteio), open the ticket list or paste the numbers and only those are included. Names never leave your device, and whoever gets the link can confirm which list was used.
 - **Full-screen draw:** to project at the party. In the [draw](/sorteio), the title, a short countdown and the winning number in huge type, one prize at a time.
 - **Count by 2 and suffix:** count by 2, by 5 or by any other step, and add a text after the digits (0001-A). Look for “Count by” and “Suffix”.
+- **[Name badges, certificates and place cards](/crachas-e-certificados):** paste a list of names and download a single A4 PDF; long names shrink and the list is not stored.
+- **Board of free and taken numbers:** on the [board](/quadro-de-numeros), mark the numbers already taken, share an image with numbers only and, at the end, draw among the taken ones. Names stay on your device.
 - **Text on the back of the ticket:** type the rules, prize collection or contact details in “Text on the back” and, after each sheet, the PDF now has the one for the back, ready for double-sided printing.
 
 ### Improved

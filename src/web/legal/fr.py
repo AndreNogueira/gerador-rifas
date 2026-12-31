@@ -51,7 +51,8 @@ TEXTOS = {
                             "Pour savoir comment le service est utilisé, nous enregistrons des comptages : combien de visites, générations et téléchargements, la langue et le thème choisis et le type d'écran. "
                             "Nous enregistrons aussi le pays de la visite (seulement le code, par exemple « PT »), que le réseau de l'hébergeur déduit de l'adresse IP ; nous ne conservons pas l'IP elle-même. Nous n'enregistrons jamais d'adresses IP, de noms de fichiers, le contenu des fichiers ni l'identification complète du navigateur.",
                             "L'adresse IP n'est utilisée qu'en mémoire, quelques instants, pour limiter le nombre de demandes par minute, et n'est pas conservée par nous. L'hébergeur "
-                            "(Render, à Francfort, dans l'Union européenne) peut enregistrer des adresses IP dans ses journaux techniques."]},
+                            "(Render, à Francfort, dans l'Union européenne) peut enregistrer des adresses IP dans ses journaux techniques.",
+                            "Pour les badges, diplômes et marque-places, la liste des noms et les textes sont envoyés au serveur uniquement pour créer le PDF et ne sont pas conservés. Les comptages ne retiennent que le modèle choisi et le nombre approximatif de noms (par tranches)."]},
             {"titulo": "Dans votre navigateur",
              "paragrafos": ["Nous conservons dans votre navigateur (stockage local) vos préférences : la langue, le thème visuel, le mode clair ou sombre et les dernières valeurs du formulaire. "
                             "Pour ne pas refaire le travail d'une année à l'autre, le fichier des chiffres peut aussi être gardé dans votre navigateur (jamais sur notre serveur) ; « Tout effacer » le supprime. "
@@ -63,6 +64,9 @@ TEXTOS = {
             {"titulo": "Base légale et conservation",
              "paragrafos": ["Nous traitons ces données au titre de l'intérêt légitime de fournir le service et de le sécuriser (RGPD, article 6, paragraphe 1, point f). Les fichiers durent quelques minutes ; "
                             "les comptages agrégés n'identifient personne."]},
+            {"titulo": "Tableau des numéros",
+             "paragrafos": ["Sur la page « Tableau des numéros », les numéros pris, les noms que vous écrivez et le nom de la tombola sont enregistrés uniquement dans votre navigateur (stockage local), jusqu'à ce que vous cliquiez sur « Tout effacer » ou effaciez les données de ce site ; certains navigateurs les effacent d'eux-mêmes après un certain temps sans visite. Nous ne les envoyons pas à notre serveur et ils n'entrent pas dans les statistiques.",
+                            "Les noms ne quittent la page que lorsque vous les emportez : dans le fichier ou la liste que vous enregistrez, ou dans l'image, si vous choisissez de les afficher. Seuls des numéros passent au tirage. Ce sont les données d'autres personnes : il revient à l'organisateur de la tombola de ne les garder que le temps nécessaire et de ne les montrer qu'à qui de droit."]},
             {"titulo": "Vos droits",
              "paragrafos": ["Vous avez un droit d'accès, de rectification, d'effacement et d'opposition, et le droit d'introduire une réclamation auprès de votre autorité de protection des données (au Portugal, la CNPD, cnpd.pt). "
                             "Comme nous ne conservons aucune donnée qui vous identifie, il y a en pratique peu à consulter ou à effacer ; en cas de doute, contactez-nous."]},

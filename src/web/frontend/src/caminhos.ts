@@ -26,6 +26,8 @@ export const KNOWN_PATHS = [
   "/calendario-de-atividades",
   "/cartaz",
   "/cartela-de-rifa",
+  "/quadro-de-numeros",
+  "/crachas-e-certificados",
   "/modelos-de-rifa",
   "/como-fazer",
   "/glossario-de-rifas",

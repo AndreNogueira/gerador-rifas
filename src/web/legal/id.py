@@ -53,7 +53,8 @@ TEXTOS = {
                             "Untuk mengetahui bagaimana layanan dipakai, kami mencatat hitungan: berapa kunjungan, pembuatan dan unduhan, bahasa dan tema yang dipilih serta jenis layar. "
                             "Kami juga mencatat negara kunjungan (hanya kodenya, misalnya «PT»), yang disimpulkan jaringan hosting dari alamat IP; IP itu sendiri tidak kami simpan. Kami tidak pernah mencatat alamat IP, nama berkas, isi berkas atau identitas lengkap browser.",
                             "Alamat IP hanya dipakai di memori, sesaat, untuk membatasi jumlah permintaan per menit, dan tidak kami simpan. Penyedia hosting "
-                            "(Render, di Frankfurt, Uni Eropa) dapat mencatat alamat IP dalam log teknisnya."]},
+                            "(Render, di Frankfurt, Uni Eropa) dapat mencatat alamat IP dalam log teknisnya.",
+                            "Untuk tanda nama, sertifikat, dan kartu meja, daftar nama dan teks dikirim ke server hanya untuk membuat PDF dan tidak disimpan. Hitungan hanya mencatat desain yang dipilih dan kira-kira berapa nama (dalam rentang)."]},
             {"titulo": "Di browser Anda",
              "paragrafos": ["Kami menyimpan preferensi Anda di browser (penyimpanan lokal): bahasa, tema visual, mode terang atau gelap, dan nilai formulir terakhir. Agar Anda tidak "
                             "mengulang pekerjaan dari tahun ke tahun, berkas angka juga dapat disimpan di browser Anda (tidak pernah di server kami); “Bersihkan semua” menghapusnya. "
@@ -65,6 +66,9 @@ TEXTOS = {
             {"titulo": "Dasar hukum dan retensi",
              "paragrafos": ["Kami memproses data ini berdasarkan kepentingan sah kami untuk menyediakan layanan dan menjaganya tetap aman (GDPR, Pasal 6(1)(f)). "
                             "Berkas hanya bertahan beberapa menit; hitungan agregat tidak mengidentifikasi siapa pun."]},
+            {"titulo": "Papan nomor",
+             "paragrafos": ["Di halaman “Papan nomor”, nomor terisi, nama yang Anda tulis, dan nama undian hanya disimpan di browser Anda (penyimpanan lokal), sampai Anda menekan “Hapus semua” atau menghapus data situs ini; sebagian browser menghapusnya sendiri setelah lama tidak ada kunjungan. Kami tidak mengirimnya ke server kami dan tidak memasukkannya ke statistik.",
+                            "Nama hanya keluar dari halaman saat Anda membawanya: dalam berkas atau daftar yang Anda simpan, atau dalam gambar, jika Anda memilih menampilkannya. Hanya nomor yang masuk ke undian. Ini data orang lain: penyelenggara undian bertanggung jawab menyimpannya hanya selama diperlukan dan memperlihatkannya hanya kepada yang berhak."]},
             {"titulo": "Hak Anda",
              "paragrafos": ["Anda berhak atas akses, perbaikan, penghapusan dan keberatan, serta mengajukan pengaduan ke otoritas perlindungan data Anda (di Portugal, "
                             "CNPD, cnpd.pt). Karena kami tidak menyimpan data yang mengidentifikasi Anda, dalam praktiknya hanya sedikit yang dapat diakses atau dihapus; jika ragu, hubungi kami."]},

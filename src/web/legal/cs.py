@@ -51,7 +51,8 @@ TEXTOS = {
                             "Abychom věděli, jak se služba používá, zaznamenáváme počty: kolik návštěv, generování a stažení, zvolený jazyk a motiv a typ obrazovky. "
                             "Zaznamenáváme také zemi návštěvy (jen kód, například «PT»), kterou síť hostingu odvodí z IP adresy; samotnou IP adresu neukládáme. Nikdy nezaznamenáváme IP adresy, názvy souborů, obsah souborů ani úplnou identifikaci prohlížeče.",
                             "IP adresa se používá jen v paměti, na okamžik, k omezení počtu zakázek za minutu a my ji neukládáme. Poskytovatel hostingu "
-                            "(Render, ve Frankfurtu, v Evropské unii) může IP adresy zaznamenávat ve svých technických protokolech."]},
+                            "(Render, ve Frankfurtu, v Evropské unii) může IP adresy zaznamenávat ve svých technických protokolech.",
+                            "U jmenovek, diplomů a cedulek se seznam jmen a texty posílají na server jen kvůli vytvoření PDF a neukládají se. Do statistik se zapisuje jen zvolený vzor a přibližný počet jmen (v rozmezích)."]},
             {"titulo": "Ve vašem prohlížeči",
              "paragrafos": ["Ve vašem prohlížeči (místní úložiště) ukládáme vaše předvolby: jazyk, motiv, světlý nebo tmavý režim a poslední hodnoty formuláře. "
                             "Abyste nemuseli práci opakovat z roku na rok, může ve vašem prohlížeči zůstat i soubor s číslicemi (nikdy na našem serveru); „Vymazat vše“ ho smaže. "
@@ -63,6 +64,9 @@ TEXTOS = {
             {"titulo": "Právní základ a uchovávání",
              "paragrafos": ["Tyto údaje zpracováváme na základě oprávněného zájmu poskytovat službu a udržovat ji bezpečnou (GDPR, čl. 6 odst. 1 písm. f). Soubory vydrží minuty; "
                             "souhrnné počty nikoho neidentifikují."]},
+            {"titulo": "Tabule čísel",
+             "paragrafos": ["Na stránce „Tabule čísel“ se obsazená čísla, jména, která napíšete, a název tomboly ukládají jen do vašeho prohlížeče (místní úložiště), dokud nestisknete „Smazat vše“ nebo nevymažete data tohoto webu; některé prohlížeče je po čase bez návštěvy smažou samy. Na náš server je neposíláme a do statistik nevstupují.",
+                            "Jména opustí stránku jen tehdy, když si je odnesete: v souboru nebo seznamu, který si uložíte, nebo na obrázku, pokud je zvolíte zobrazit. Do losování jdou jen čísla. Jsou to údaje jiných lidí: je na pořadateli tomboly, aby je uchovával jen po nezbytnou dobu a ukazoval jen těm, kdo je mají vidět."]},
             {"titulo": "Vaše práva",
              "paragrafos": ["Máte právo na přístup, opravu, výmaz a vznesení námitky a právo podat stížnost u svého úřadu pro ochranu údajů (v Portugalsku CNPD, cnpd.pt). "
                             "Protože neukládáme údaje, které by vás identifikovaly, je prakticky málo, k čemu přistupovat nebo co mazat; máte-li otázky, napište nám."]},

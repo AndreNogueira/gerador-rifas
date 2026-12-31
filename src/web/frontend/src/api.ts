@@ -246,6 +246,16 @@ export interface PedidoCartela {
   inicio: 0 | 1;
 }
 
+/** O corpo de `POST /api/crachas/{previa.png,pdf}` (`core/crachas.py`): os nomes só entram no ficheiro que se desenha, nada se guarda. */
+export interface PedidoCrachas {
+  tipo: "cracha" | "certificado" | "mesa";
+  nomes: string;
+  evento: string;
+  texto: string;
+  frase: string;
+  data: string;
+}
+
 /** O catálogo do cartaz (`GET /api/cartaz/catalogo`): os desenhos (e as suas três cores), os formatos, os lugares do logótipo e os limites de cada campo. */
 export interface CartazCatalogo {
   desenhos: { id: string; nome: string; cores: string[] }[];
@@ -730,6 +740,9 @@ export const api = {
     pedir<Blob>("POST", "/api/cartao-vencedor.pdf", { json: p, bruto: true }),
   calendarioPdf: (p: PedidoCalendario) =>
     pedir<Blob>("POST", "/api/calendario/pdf", { json: p, bruto: true }),
+  crachasPrevia: (p: PedidoCrachas, sinal?: AbortSignal) =>
+    pedir<Blob>("POST", "/api/crachas/previa.png", { json: p, bruto: true, sinal }),
+  crachasPdf: (p: PedidoCrachas) => pedir<Blob>("POST", "/api/crachas/pdf", { json: p, bruto: true }),
   cartelaPrevia: (p: PedidoCartela, sinal?: AbortSignal) =>
     pedir<Blob>("POST", "/api/cartela/previa.png", { json: p, bruto: true, sinal }),
   cartelaPdf: (p: PedidoCartela) => pedir<Blob>("POST", "/api/cartela/pdf", { json: p, bruto: true }),

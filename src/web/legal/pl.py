@@ -51,7 +51,8 @@ TEXTOS = {
                             "Aby wiedzieć, jak serwis jest używany, zapisujemy liczniki: ile wizyt, generowań i pobrań, wybrany język i motyw oraz typ ekranu. "
                             "Zapisujemy też kraj wizyty (tylko kod, np. «PT»), który sieć hostingu ustala na podstawie adresu IP; samego IP nie przechowujemy. Nigdy nie zapisujemy adresów IP, nazw plików, zawartości plików ani pełnego identyfikatora przeglądarki.",
                             "Adres IP jest używany tylko w pamięci, przez chwilę, do ograniczenia liczby zamówień na minutę i nie jest przez nas przechowywany. Dostawca hostingu "
-                            "(Render, we Frankfurcie, w Unii Europejskiej) może zapisywać adresy IP w swoich dziennikach technicznych."]},
+                            "(Render, we Frankfurcie, w Unii Europejskiej) może zapisywać adresy IP w swoich dziennikach technicznych.",
+                            "Przy identyfikatorach, dyplomach i wizytówkach lista nazwisk i teksty trafiają na serwer tylko po to, by zrobić PDF, i nie są zapisywane. W statystykach jest tylko wybrany wzór i przedział liczby nazwisk."]},
             {"titulo": "W Twojej przeglądarce",
              "paragrafos": ["W Twojej przeglądarce (pamięć lokalna) zapisujemy Twoje preferencje: język, motyw, tryb jasny lub ciemny i ostatnie wartości formularza. "
                             "Aby nie powtarzać pracy z roku na rok, plik z cyframi może też zostać w Twojej przeglądarce (nigdy na naszym serwerze); „Wyczyść wszystko” go usuwa. "
@@ -63,6 +64,9 @@ TEXTOS = {
             {"titulo": "Podstawa prawna i przechowywanie",
              "paragrafos": ["Przetwarzamy te dane na podstawie prawnie uzasadnionego interesu w świadczeniu usługi i jej zabezpieczeniu (RODO, art. 6 ust. 1 lit. f). Pliki żyją minuty; "
                             "zbiorcze liczniki nikogo nie identyfikują."]},
+            {"titulo": "Tablica numerów",
+             "paragrafos": ["Na stronie „Tablica numerów” zajęte numery, wpisane imiona i nazwa loterii są zapisywane tylko w Twojej przeglądarce (pamięć lokalna), dopóki nie klikniesz „Usuń wszystko” lub nie wyczyścisz danych tej strony; niektóre przeglądarki same je usuwają po pewnym czasie bez odwiedzin. Nie wysyłamy ich na nasz serwer i nie trafiają do statystyk.",
+                            "Imiona opuszczają stronę tylko wtedy, gdy je zabierasz: w pliku lub na liście, które zapiszesz, albo na obrazie, jeśli zechcesz je pokazać. Do losowania przechodzą tylko numery. To dane innych osób: organizator loterii powinien przechowywać je tylko tak długo, jak trzeba, i pokazywać tylko tym, którzy mogą je zobaczyć."]},
             {"titulo": "Twoje prawa",
              "paragrafos": ["Masz prawo dostępu, sprostowania, usunięcia i sprzeciwu oraz prawo wniesienia skargi do organu ochrony danych (w Portugalii CNPD, cnpd.pt). "
                             "Ponieważ nie przechowujemy danych, które Cię identyfikują, w praktyce jest mało do wglądu lub usunięcia; w razie wątpliwości skontaktuj się z nami."]},

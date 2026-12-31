@@ -55,6 +55,8 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Chỉ bốc thăm trong các vé đã bán:** trong trang [bốc thăm](/sorteio), mở danh sách vé hoặc dán các số và chỉ những số đó tham gia. Tên không rời khỏi thiết bị của bạn, và người nhận liên kết xác nhận được danh sách nào đã dùng.
 - **Bốc thăm toàn màn hình:** để chiếu trong buổi lễ. Ở trang [bốc thăm](/sorteio) có tên, đếm ngược ngắn và số trúng bằng chữ thật lớn, mỗi lần một giải.
 - **Đánh số cách 2 và hậu tố:** đếm cách 2, cách 5 hoặc theo bước khác và thêm chữ sau các chữ số (0001-A). Có ở “Bước số” và “Hậu tố”.
+- **[Thẻ tên, giấy khen và bảng tên để bàn](/crachas-e-certificados):** dán danh sách tên và tải một tệp PDF A4; tên dài tự thu nhỏ và danh sách không được lưu.
+- **Bảng số còn trống và đã có người:** trên [bảng](/quadro-de-numeros), đánh dấu các số đã có người lấy, chia sẻ hình ảnh chỉ có số và cuối cùng bốc thăm trong các số đó. Tên nằm trên thiết bị của bạn.
 - **Chữ ở mặt sau của vé:** viết quy định, cách nhận giải hoặc thông tin liên hệ vào “Chữ ở mặt sau”, và sau mỗi tờ PDF có mặt sau tương ứng, sẵn sàng để in hai mặt.
 
 ### Đã cải thiện

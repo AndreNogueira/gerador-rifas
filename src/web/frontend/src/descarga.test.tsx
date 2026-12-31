@@ -49,6 +49,7 @@ const CASOS: [string, string, RegExp, string][] = [
   ["/precario", "etiquetas-pdf", /etiquetas\.pdf$/, "etiquetas.pdf"],
   ["/cartaz", "cartaz-pdf", /cartaz\/pdf$/, "cartaz.pdf"],
   ["/cartela-de-rifa", "cartela-pdf", /cartela\/pdf$/, "cartela.pdf"],
+  ["/crachas-e-certificados", "crachas-pdf", /crachas\/pdf$/, "crachas.pdf"],
   ["/calendario-de-atividades", "calendario-pdf", /calendario\/pdf$/, "calendario.pdf"],
   ["/criar", "exportar-csv", /lista\.csv$/, "rifas.csv"],
   ["/criar", "exportar-controlo", /controlo\.pdf$/, "Controlo - rifas.pdf"],
@@ -61,6 +62,8 @@ describe("um pedido de cada vez por botão", () => {
       lento = url;
       await abrir(pagina);
       if (pagina === "/cartaz") await userEvent.type(await screen.findByTestId("cartaz-titulo"), "Festa");
+      if (pagina === "/crachas-e-certificados")
+        await userEvent.type(await screen.findByTestId("crachas-nomes"), "Ana");
       const botao = await screen.findByTestId(id);
       await waitFor(() => expect(botao).toBeEnabled());
       for (let i = 0; i < 3; i++) await userEvent.click(botao);

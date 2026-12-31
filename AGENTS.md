@@ -210,6 +210,7 @@ src/core/    lógica pura, SEM UI nem Windows (usado pela app Windows e pela web
   lugares.py        onde ficam o logótipo e o QR em cada rifa: canto escolhido ou automático (zonas livres que `galeria.py` escreve no `/Keywords` do PDF; noutros modelos, um canto sem números) e aviso `aviso_tapa_numero`
   qr.py             M6: QR por bilhete sem BD (base32(evento|serie|numero).HMAC-SHA256 80 bits, URL …/V/<codigo> maiúsculas, segno mask fixa); GET /v|V/{codigo} (sem JS, noindex, no-store)
   tutorial.py       8 tópicos base + FUNCIONALIDADES por plataforma; idiomas/tutoriais.py em todas as línguas
+  crachas.py        #514: crachás (10/A4), certificados e marcadores de mesa dobráveis a partir de uma lista de nomes, um só PDF; os nomes nunca se guardam nem saem nos erros (só o n.º da linha); web/rotas_crachas.py + Crachas.tsx + extras.Crachas
   sorteio.py        M7: sorteio verificável em Python (espelhado em web/frontend/src/sorteador.ts com mesmos vetores nos testes); SHA-256(semente:contador:j) com rejeição; docs/SORTEIO.md
   sorteio_lista.py  #500: lê a lista de vendidos (CSV ou coluna de números) sem apanhar outros algarismos, e a impressão digital (SHA-256); espelhado em web/frontend/src/listaSorteio.ts com os mesmos casos (listaSorteio.casos.json); docs/SORTEIO.md
   pedido.py         campos de texto -> Trabalho e resumo
@@ -234,7 +235,7 @@ src/web/     API FastAPI e frontend (só chama `core`; proibido importar pypdf/P
   api_v1.py         API pública v1 (/api/v1, Swagger /api/v1/docs, chaves_api.py, docs/API.md)
   seo.py / seo_textos*.py / seo_bd.py / guias/ / indexnow.py  SEO nas 22 línguas + editável na BD (docs/SEO.md)
   observabilidade.py / metricas.py / sistema.py / admin.py / relatorio*.py / alertas.py / historico.py / copia.py / auditoria.py / objetivos.py / quotas.py / opiniao.py / github_issues.py
-  frontend/         React + Vite + TS (pnpm): api.ts, i18n.tsx, sessao.tsx, Gerador.tsx, Editor.tsx, Precario.tsx, Vales.tsx, Etiquetas.tsx, Sorteio.tsx, Admin*.tsx, Cabecalho.tsx, icones.tsx (SVG manual), estilos/ (Sass: _tokens.scss = Premiado; _geometria.scss fixo; um tema por ficheiro em estilos/temas/_<id>.scss, além do Premiado; temas.test.tsx proíbe mexer em geometria), public/sw.js, servidor-falso.ts, dist/ (ignorado)
+  frontend/         React + Vite + TS (pnpm): api.ts, i18n.tsx, sessao.tsx, Gerador.tsx, Editor.tsx, Precario.tsx, Vales.tsx, Etiquetas.tsx, Sorteio.tsx, Quadro.tsx (#502: números livres e ocupados, só no browser; docs/QUADRO.md), Admin*.tsx, Cabecalho.tsx, icones.tsx (SVG manual), estilos/ (Sass: _tokens.scss = Premiado; _geometria.scss fixo; um tema por ficheiro em estilos/temas/_<id>.scss, além do Premiado; temas.test.tsx proíbe mexer em geometria), public/sw.js, servidor-falso.ts, dist/ (ignorado)
 
 tests/       pytest (raiz): core, API (test_web_api.py), privacidade, SEO, cabeçalhos, traduções, funcionalidades, fixtures; testes frontend em *.test.tsx
 app/         app Windows (versão em `app/app.py::VERSAO`): extras.py, ambiente.py (SistemaWindows), widgets.py, testes/, assets/, construir.bat

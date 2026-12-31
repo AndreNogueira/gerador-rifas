@@ -51,7 +51,8 @@ TEXTOS = {
                             "Para saber cómo se usa el servicio registramos recuentos: cuántas visitas, generaciones y descargas, el idioma y el tema elegidos y el tipo de pantalla. "
                             "También registramos el país de la visita (solo el código, por ejemplo «PT»), que la red del alojamiento deduce de la dirección IP; la propia IP no la guardamos. Nunca registramos direcciones IP, nombres de archivos, el contenido de los archivos ni la identificación completa del navegador.",
                             "La dirección IP se usa solo en memoria, unos instantes, para limitar el número de pedidos por minuto, y no la guardamos. El proveedor de alojamiento "
-                            "(Render, en Fráncfort, Unión Europea) puede registrar direcciones IP en sus registros técnicos."]},
+                            "(Render, en Fráncfort, Unión Europea) puede registrar direcciones IP en sus registros técnicos.",
+                            "En las credenciales, diplomas y tarjetas de mesa, la lista de nombres y los textos se envían al servidor solo para hacer el PDF y no se guardan. En los recuentos solo entra el diseño elegido y cuántos nombres había, por tramos."]},
             {"titulo": "En su navegador",
              "paragrafos": ["Guardamos en su navegador (almacenamiento local) sus preferencias: el idioma, el tema visual, el modo claro u oscuro y los últimos valores del formulario. "
                             "Para no repetir el trabajo de un año a otro, el archivo de dígitos también puede quedar guardado en su navegador (nunca en nuestro servidor); «Borrar todo» lo elimina. "
@@ -63,6 +64,9 @@ TEXTOS = {
             {"titulo": "Base legal y conservación",
              "paragrafos": ["Tratamos estos datos por interés legítimo en prestar el servicio y mantenerlo seguro (RGPD, artículo 6.1.f). Los archivos duran minutos; "
                             "los recuentos agregados no identifican a nadie."]},
+            {"titulo": "Tablero de números",
+             "paragrafos": ["En la página «Tablero de números», los números ocupados, los nombres que escriba y el nombre de la rifa se guardan solo en su navegador (almacenamiento local), hasta que pulse «Borrar todo» o borre los datos de este sitio; algunos navegadores los borran solos tras un tiempo sin visitas. No los enviamos a nuestro servidor ni entran en las estadísticas.",
+                            "Los nombres solo salen de la página cuando usted los lleva: en el archivo o en la lista que guarde, o en la imagen, si elige mostrarlos. Al sorteo pasan solo números. Son datos de otras personas: corresponde a quien organiza la rifa guardarlos solo mientras los necesite y mostrarlos solo a quien deba verlos."]},
             {"titulo": "Sus derechos",
              "paragrafos": ["Tiene derecho de acceso, rectificación, supresión y oposición, y a presentar una reclamación ante su autoridad de protección de datos (en Portugal, la CNPD, cnpd.pt). "
                             "Como no guardamos datos que lo identifiquen, en la práctica hay poco que consultar o borrar; si tiene dudas, hable con nosotros."]},

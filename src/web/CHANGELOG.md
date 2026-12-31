@@ -57,6 +57,8 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Sortear só os bilhetes vendidos:** no [sorteio](/sorteio), abra a lista de bilhetes ou cole os números e só esses entram. Os nomes não saem do seu aparelho, e quem recebe a ligação confirma que lista entrou.
 - **Sorteio em ecrã inteiro:** para projetar na festa. No [sorteio](/sorteio), o título, uma contagem curta e o número vencedor em letras enormes, um prémio de cada vez.
 - **Numerar de 2 em 2 e sufixo:** conte de 2 em 2, de 5 em 5 ou com outro intervalo, e acrescente um texto depois dos algarismos (0001-A). Está em «De quanto em quanto» e «Sufixo».
+- **[Crachás, certificados e marcadores de mesa](/crachas-e-certificados):** cole uma lista de nomes e descarregue um só PDF em A4; os nomes compridos encolhem e a lista não é guardada.
+- **Quadro de números livres e ocupados:** no [quadro](/quadro-de-numeros), marque o que já tem dono, partilhe uma imagem só com números e sorteie no fim entre os ocupados. Os nomes ficam no seu aparelho.
 - **Texto no verso do bilhete:** escreva as regras, o levantamento dos prémios ou os contactos em «Texto do verso» e o PDF passa a trazer, depois de cada folha, a do verso, pronta a imprimir dos dois lados.
 
 ### Melhorado
