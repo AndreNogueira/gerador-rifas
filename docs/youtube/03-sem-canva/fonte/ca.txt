@@ -1,0 +1,106 @@
+001| Aquestes dues butlletes s'han fet sense Canva ni cap programa de disseny.
+002| La de l'esquerra va costar dos minuts. La de la dreta, deu.
+003| La primera és un disseny ja fet, on només s'escriu el text.
+004| La segona es va muntar peça a peça, en un editor del mateix web.
+005| Farem les dues fins al final, per saber quina us va millor.
+006| L'exemple és inventat: un refugi d'animals que ha d'arreglar la teulada.
+007| Farà una rifa gran, de porta en porta, i una petita, en un sopar.
+008| La gran té pressa. La petita demana una butlleta amb disseny propi.
+009| Si només voleu saber quina triar, la resposta curta és a l'últim capítol.
+010| Abans de vendre, el refugi va preguntar a l'ajuntament per la llicència.
+011| Les normes canvien d'un lloc a l'altre, així que feu el mateix.
+012| Comencem per la rifa gran. Al generador, obrim aquesta opció del pas 1:
+013| {t:web_galeria}.
+014| Són 25 dissenys: Nadal, Pasqua, festes d'estiu, escola i futbol.
+015| També n'hi ha que serveixen per a tot, amb poca decoració.
+016| Trieu per l'ocasió, sense mirar els colors: ara els canviarem.
+017| Per al refugi triem aquest, que es diu Solidária.
+018| Penseu en la impressora: un fons clar gasta menys tinta que un de fosc.
+019| A {t:web_galeria_tamanho} hi ha tres mides: 5, 8 o 10.
+020| Amb 5, la butlleta és llarga i les línies per al nom són amples.
+021| Amb 10 és més petita, però gasta la meitat de paper.
+022| La de 8 queda al mig, i és una mica més alta.
+023| Són 250 butlletes per vendre a les portes. En triem 10: 25 fulls.
+024| Ara els textos. El títol és Rifa dels Peluts, i a sota, el nom del refugi.
+025| La mostra canvia mentre escriviu. El que veieu és el que sortirà.
+026| Podeu posar de 3 a 10 premis. Com més n'hi ha, més petita la lletra.
+027| En posem tres: un cap de setmana al camp, un sopar i un cistell de fruita.
+028| Triem la data del sorteig i escrivim el preu de cada butlleta.
+029| Si ho deixeu en blanc, el web pregunta si voleu els textos d'exemple.
+030| Llegiu la pregunta. Ningú no vol vendre premis inventats.
+031| Mireu: el número ja hi és dues vegades, al taló i a la part gran.
+032| Les línies per al nom i el telèfon també vénen fetes.
+033| El taló, la part de l'esquerra, es queda amb qui ven.
+034| Està bé. Cliquem {t:web_galeria_usar}.
+035| El disseny ara és la vostra plantilla, i el pas 2 ja està fet.
+036| Ara li donarem l'aire del refugi.
+037| A {t:web_cor_numeros} triem un blau fosc, el color del logotip.
+038| Eviteu el groc i el taronja clar, que es llegeixen malament de nit.
+039| I si imprimireu en blanc i negre, deixeu aquest color com està.
+040| Després afegim el {c:web_logotipo}: PNG o JPG, fins a 2 MB.
+041| Un PNG sense fons és ideal, perquè no deixa un quadrat blanc al voltant.
+042| La posició és automàtica: el web busca un lloc lliure a la butlleta.
+043| Podeu triar un dels quatre cantons i fer la imatge més gran o petita.
+044| La imatge surt a totes les butlletes, no només a la primera del full.
+045| Si tapa un número, surt un avís. Feu-la petita o canvieu de cantó.
+046| No ho deixeu passar mai: un número tapat és una butlleta que no serveix.
+047| Falten els números: de l'1 al 250. El resum diu 25 fulls de paper.
+048| Activem també {t:web_marcas}, que mostren on tallar.
+049| Obrim la previsualització i llegim una butlleta de cap a cap.
+050| El nom del refugi està bé? La data és correcta? I el preu?
+051| Posem nom al fitxer, cliquem {t:gerar} i el baixem.
+052| I ja està. Del principi fins aquí han passat pocs minuts.
+053| Si només necessiteu això, pareu el vídeo i aneu a imprimir.
+054| Però hi ha una cosa que aquests dissenys no permeten: moure les peces.
+055| Per al sopar, el refugi vol una butlleta amb la foto del gos de la casa.
+056| Sota la galeria hi ha un enllaç a l'{t:web_editor}.
+057| L'editor s'obre amb una butlleta ja muntada, i estalvia molta feina.
+058| Té títol, dos premis, la data, el número i un taló.
+059| Cada cosa que veieu és una peça, i cada peça es canvia a part.
+060| Només textos, rectangles, línies, imatges i el número. Res més.
+061| Cliquem el títol i, al costat, canviem el text, la mida i el color.
+062| Escrivim Sopar de la Teulada, i fem la lletra una mica més gran.
+063| Fem el mateix amb el nom del refugi, els premis i la data.
+064| Per moure una peça, només cal arrossegar-la.
+065| Al mòbil, trieu la peça en aquesta llista en lloc d'encertar-la.
+066| Ens falta un tercer premi. Triem el segon i cliquem un botó:
+067| {t:web_editor_duplicar}. La còpia surt al costat, i només cal canviar el text.
+068| Ara la foto del gos, amb el botó d'imatge.
+069| Aquí el límit és d'1 MB, així que feu servir una foto petita.
+070| Si tapa el text, cliqueu {t:web_editor_tras} fins que quedi al seu lloc.
+071| Les peces són com fulls en una taula: unes queden sobre les altres.
+072| Per acabar, triem el rectangle del taló i li donem un altre color.
+073| Dos o tres colors basten. Una butlleta es llegeix a la mà, sovint amb presses.
+074| Us heu equivocat? {t:web_editor_desfazer} torna enrere, pas a pas.
+075| A l'editor hi ha una regla, només una, que no pot fallar.
+076| El 0001 ha de sortir una vegada o, si hi ha taló, dues.
+077| És el que el generador canviarà pels números de debò.
+078| Mireu què passa si poso un tercer número.
+079| Surt un missatge, i el botó per fer servir el disseny deixa d'anar.
+080| Traiem el número de més, i tot torna a la normalitat.
+081| Als altres textos, compte amb les xifres que comencen per zero.
+082| Un telèfon amb 000 al mig es confon amb el número de la butlleta.
+083| Escriviu-lo tot junt, sense espais, i el problema desapareix.
+084| La butlleta està llesta. Cliquem {t:web_galeria_usar}.
+085| Tornem al generador, i d'aquí endavant ja coneixeu el camí.
+086| El pas 1 té el nostre disseny, i el pas 2 ja està fet.
+087| Són 120 butlletes, cinc per full. Surten 24 fulls.
+088| Activem {t:web_marcas}, posem nom al fitxer i generem.
+089| I com que ha costat, cliquem {t:web_guardados_guardar}.
+090| Tot queda al vostre navegador, per a un altre sopar.
+091| Imprimiu un full al 100 %, sense ajustar a la pàgina, i talleu una butlleta.
+092| Ara és quan es veu si la foto ha quedat fosca o borrosa.
+093| Llegiu-la amb el braç estirat. Si no es llegeix, la lletra és massa petita.
+094| Llavors, quina és per a vosaltres?
+095| Trieu la galeria si teniu pressa o només voleu escriure i imprimir.
+096| Canvieu text, color dels números i logotip, i avui teniu butlletes.
+097| És el que serveix a la majoria de rifes, i no hi ha cap vergonya.
+098| Trieu l'editor si voleu moure les peces o posar una foto.
+099| Comenceu sempre per l'exemple, no per un full en blanc.
+100| Compteu deu minuts, i uns quants més per ensenyar-ho a algú.
+101| Una altra persona veu de seguida l'error que nosaltres ja no veiem.
+102| Si dubteu, comenceu per la galeria. En dos minuts sabreu si n'hi ha prou.
+103| En tots dos casos, el número surt al taló i a la butlleta, igual.
+104| A la descripció teniu la pàgina amb tots els dissenys, per ocasió.
+105| Quan les butlletes estiguin llestes, mireu com imprimir-les i tallar-les.
+106| És el vídeo següent. Fins ara.

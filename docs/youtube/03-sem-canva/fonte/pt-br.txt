@@ -1,0 +1,106 @@
+001| Estes dois bilhetes foram feitos sem Canva e sem nenhum programa de desenho.
+002| O da esquerda levou dois minutos. O da direita levou dez.
+003| O primeiro é um desenho pronto, em que você só digita o texto.
+004| O segundo foi montado peça por peça, em um editor que fica no próprio site.
+005| Vamos fazer os dois até o fim, para você saber qual serve para você.
+006| O exemplo é inventado: um abrigo de animais que precisa consertar o telhado.
+007| Vai ter uma rifa grande, de porta em porta, e outra pequena, em um jantar.
+008| A grande tem pressa. A pequena pede um bilhete com desenho próprio.
+009| Se só quer saber qual escolher, a resposta curta está no último capítulo.
+010| Antes de vender qualquer uma, o abrigo conferiu as regras de autorização.
+011| As regras mudam de um lugar para outro, então faça o mesmo.
+012| Começamos pela rifa grande. No gerador, abrimos esta opção do passo 1:
+013| {t:web_galeria}.
+014| São 25 desenhos. Tem Natal, Páscoa, festas juninas, escola e futebol.
+015| Tem também alguns que servem para tudo, com pouca decoração.
+016| Escolha pela ocasião, sem se prender às cores: já vamos mudar algumas.
+017| Para o abrigo escolhemos este, que se chama Solidária.
+018| Pense na impressora: um fundo claro gasta menos tinta que um escuro.
+019| Em {t:web_galeria_tamanho} há três tamanhos: 5, 8 ou 10.
+020| Com 5, o bilhete é comprido, e as linhas para o nome são largas.
+021| Com 10, ele é menor, mas gasta metade do papel.
+022| O de 8 fica no meio, e é um pouco mais alto.
+023| São 250 bilhetes para vender na porta. Escolhemos 10, e bastam 25 folhas.
+024| Agora os textos. O título é Rifa dos Patudos, e embaixo vai o nome do abrigo.
+025| Repare que a amostra muda enquanto você digita. O que vê é o que sai.
+026| Pode ter de 3 a 10 prêmios. Quanto mais você puser, menor fica a letra.
+027| Colocamos três: um fim de semana no campo, um jantar e uma cesta de frutas.
+028| Escolhemos a data do sorteio e digitamos o preço de cada bilhete.
+029| Se deixar tudo em branco, o site pergunta se quer os textos de exemplo.
+030| Leia essa pergunta. Ninguém quer vender rifa com prêmio inventado.
+031| Olhe o bilhete: o número já aparece duas vezes, no canhoto e na parte maior.
+032| As linhas para o nome e o telefone também já vêm prontas.
+033| O canhoto, que é a parte da esquerda, fica com quem vende.
+034| Ficou bom. Clicamos em {t:web_galeria_usar}.
+035| O desenho virou o seu modelo, e o passo 2 já ficou pronto.
+036| Agora vamos deixar com a cara do abrigo.
+037| Em {t:web_cor_numeros} escolhemos um azul-escuro, a cor do logotipo.
+038| Fuja do amarelo e do laranja-claro, que são ruins de ler à noite.
+039| E se vai imprimir em preto e branco, deixe essa cor como está.
+040| Depois colocamos o {c:web_logotipo}. Pode ser PNG ou JPG, até 2 megas.
+041| Um PNG sem fundo é o ideal, porque não deixa um quadrado branco em volta.
+042| A posição está no automático: o site procura um espaço livre no bilhete.
+043| Dá para escolher um dos quatro cantos, e aumentar ou diminuir a imagem.
+044| A imagem sai em todos os bilhetes, e não só no primeiro da folha.
+045| Se a imagem cobrir um número, aparece um aviso. Diminua ou mude de canto.
+046| Nunca deixe isso passar: número coberto é um bilhete que não serve.
+047| Faltam os números: de 1 a 250. O resumo mostra 25 folhas de papel.
+048| Ativamos também {t:web_marcas}, que mostram onde passar a tesoura.
+049| Abrimos a pré-visualização e lemos um bilhete de ponta a ponta.
+050| O nome do abrigo está certo? A data está certa? E o preço?
+051| Damos um nome ao arquivo, clicamos em {t:gerar} e baixamos.
+052| E está feito. Do começo até aqui, foram só alguns minutos.
+053| Se é só disso que você precisa, pode parar o vídeo e ir imprimir.
+054| Mas tem uma coisa que esses desenhos não deixam: mudar as peças de lugar.
+055| Para o jantar, o abrigo quer um bilhete com a foto do cachorro da casa.
+056| Embaixo da galeria há um link para o {t:web_editor}.
+057| O editor abre com um bilhete já montado, e isso poupa muito trabalho.
+058| Ele tem título, dois prêmios, a data, o número e um canhoto.
+059| Cada coisa que você vê é uma peça, e cada peça muda separadamente.
+060| São só textos, retângulos, linhas, imagens e o número. Mais nada.
+061| Clicamos no título e, ao lado, mudamos o texto, o tamanho e a cor.
+062| Digitamos Jantar do Telhado, e deixamos a letra um pouco maior.
+063| Fazemos o mesmo com o nome do abrigo, os prêmios e a data.
+064| Para mudar uma peça de lugar, é só arrastar.
+065| No celular, escolha a peça nesta lista em vez de tentar tocar nela.
+066| Falta um terceiro prêmio. Selecionamos o segundo e clicamos em um botão:
+067| {t:web_editor_duplicar}. A cópia aparece ao lado, e é só mudar o texto.
+068| Agora a foto do cachorro, com o botão de imagem.
+069| Aqui o limite é de 1 mega, então use uma foto pequena.
+070| Se ela cobrir o texto, clique em {t:web_editor_tras} até ficar no lugar.
+071| As peças são como folhas em uma mesa: umas ficam por cima das outras.
+072| Por fim, selecionamos o retângulo do canhoto e damos outra cor.
+073| Duas ou três cores bastam. Bilhete se lê na mão, muitas vezes com pressa.
+074| Errou? {t:web_editor_desfazer} volta atrás, um passo de cada vez.
+075| No editor tem uma regra, só uma, que não pode falhar.
+076| O 0001 tem que aparecer uma vez ou, se o bilhete tiver canhoto, duas.
+077| É ele que o gerador vai trocar pelos números de verdade.
+078| Veja o que acontece se eu colocar um terceiro número.
+079| Aparece uma mensagem, e o botão para usar o desenho para de funcionar.
+080| Tiramos o número a mais, e tudo volta ao normal.
+081| Nos outros textos, cuidado com números que começam com zero.
+082| Um telefone com 000 no meio se confunde com o número do bilhete.
+083| Escreva tudo junto, sem espaços, e o problema some.
+084| O bilhete está pronto. Clicamos em {t:web_galeria_usar}.
+085| Voltamos ao gerador, e daqui para frente você já conhece o caminho.
+086| O passo 1 tem o nosso desenho, e o passo 2 já está pronto.
+087| São 120 bilhetes, com cinco em cada folha. Dá 24 folhas.
+088| Ativamos {t:web_marcas}, damos um nome ao arquivo e geramos.
+089| E como isso deu trabalho, clicamos em {t:web_guardados_guardar}.
+090| Fica tudo no seu navegador, para usar de novo em outro jantar.
+091| Imprima uma folha a 100 por cento, sem ajustar à página, e corte um bilhete.
+092| É agora que se descobre se a foto saiu escura ou desfocada.
+093| Leia com o braço esticado. Se não dá para ler, a letra é pequena demais.
+094| Então, qual deles é para você?
+095| Escolha a galeria se tem pressa ou se só quer digitar e imprimir.
+096| Muda o texto, a cor dos números e o logotipo, e tem bilhetes hoje.
+097| É o que atende a maioria das rifas, e não há vergonha nenhuma nisso.
+098| Escolha o editor se quer mudar as peças de lugar ou colocar uma foto.
+099| Comece sempre pelo exemplo, e não por uma folha em branco.
+100| Conte com dez minutos, e mais alguns para mostrar a alguém.
+101| Outra pessoa vê na hora o erro que a gente já não enxerga.
+102| E se ficar em dúvida, comece pela galeria. Em dois minutos você já sabe.
+103| Nos dois casos, o número sai no canhoto e no bilhete, sempre igual.
+104| Na descrição está a página com todos os desenhos, separados por ocasião.
+105| Quando os bilhetes estiverem prontos, veja como imprimir e cortar bem.
+106| Esse é o próximo vídeo. Até já.

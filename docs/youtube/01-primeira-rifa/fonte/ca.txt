@@ -1,0 +1,111 @@
+001| Això és un full amb cinc butlletes de rifa, numerades i amb taló.
+002| D'aquí a deu minuts en sabreu fer tres-centes com aquestes.
+003| I no és només imprimir: sabreu quin preu posar, qui té cada número
+004| i com fer el sorteig sense que ningú dubti del resultat.
+005| Farem una rifa sencera, de principi a fi, amb el {n:app_nome}.
+006| Funciona al navegador, sense crear compte i sense instal·lar res.
+007| El cas és inventat: un grup de teatre vol vestits nous per a una obra.
+008| Ha de reunir tres-cents euros i té un mes fins a l'estrena.
+009| Abans d'obrir l'ordinador, cal decidir quatre coses.
+010| Primer, els premis. El grup en té tres: un cistell, un sopar i un llibre.
+011| Segon, la data del sorteig: el dia de l'estrena, davant del públic.
+012| Tercer, la llicència, i això no es pot deixar per al final.
+013| Pregunteu a l'ajuntament si la vostra rifa necessita autorització.
+014| Les normes canvien segons el país i el tipus de rifa.
+015| I la resposta pot trigar setmanes.
+016| Per això, pregunteu primer i veneu després.
+017| La quarta decisió és el preu, i aquí no cal endevinar.
+018| El web té una pàgina, {t:web_calculadora}, que fa els comptes.
+019| A {t:web_calc_custo_premios} posem 90 euros: el llibre és donat.
+020| A {c:web_calc_outros_custos} posem 30 euros, de paper i tinta.
+021| La butlleta val 2 euros, i en farem 300.
+022| Falta una pregunta sincera: quantes en vendrem de debò?
+023| Gairebé mai no es ven tot, així que hi posem un 70 per cent.
+024| Si es ven tot, el grup rep 600 euros i en guanya 480.
+025| Si ven el 70 per cent, guanya 300 euros. Just el que necessita.
+026| I fixeu-vos: amb 60 butlletes ja es cobreixen els costos.
+027| A partir de la butlleta 61, tot el que entra és per als vestits.
+028| Si el guany no arribés, ara canviaríem el preu o els premis.
+029| Proveu dos o tres preus abans de continuar. No costa res.
+030| Aquest botó ens porta al generador, amb els 300 números ja escrits.
+031| La pàgina té quatre passos, numerats de dalt a baix.
+032| El primer és el disseny. Si teniu una plantilla en PDF, pugeu-la aquí.
+033| Nosaltres no en tenim cap, així que obrim aquesta opció:
+034| {t:web_galeria}.
+035| Hi ha 25 dissenys: per a Nadal, l'escola, els bombers, l'estiu.
+036| Per a un grup de teatre, el disseny Cinema va bé.
+037| A {t:web_galeria_tamanho} deixem 5: butlletes grans i fàcils de llegir.
+038| Ara escrivim el títol, Rifa de l'Estrena, i el nom del grup.
+039| Mentre escriviu, la butlleta canvia davant vostre.
+040| Després, els tres premis, del més gran al més petit.
+041| Sigueu breus: un premi que cap en una línia es llegeix millor.
+042| I no prometeu res que encara no tingueu o no hàgiu pactat amb algú.
+043| Triem la data del sorteig al calendari i posem el preu, 2 euros.
+044| Si la llicència té un número, aquest camp serveix per escriure'l.
+045| Quan tot sigui correcte, cliquem {t:web_galeria_usar}.
+046| El pas 2, la lletra dels números, s'ha fet sol.
+047| I a la dreta ja surt el primer full, amb números de debò.
+048| Al pas 3 diem quins números volem: de l'1 al 300.
+049| El camp {t:algarismos} està a 4, per això el primer surt 0001.
+050| Els zeros al davant no són decoració: mantenen l'ordre correcte.
+051| Fixeu-vos que el número surt dues vegades a cada butlleta.
+052| Un es queda al taló, amb qui ven. L'altre se'n va amb qui compra.
+053| Si hi ha un dubte el dia del sorteig, aquesta parella el resol.
+054| Per això, acordeu ara qui guarda els talons fins al final.
+055| Activem també {t:web_marcas}, per tallar recte.
+056| Són ratlletes als marges que mostren per on passar les tisores.
+057| El resum diu què sortirà: 300 números, 1 PDF, 60 fulls de paper.
+058| Llegiu-lo sempre. És aquí on es caça un zero de més.
+059| Al pas 4 només cal posar nom als fitxers. És obligatori.
+060| Abans de generar, ampliem la previsualització i llegim una butlleta.
+061| Llegiu-la com si fóssiu qui la comprarà.
+062| El títol és correcte? La data? Els premis van en l'ordre correcte?
+063| Corregir ara és un minut. Un cop imprès, són 60 fulls.
+064| Tot és correcte, així que cliquem {t:gerar}.
+065| El generador escriu els números i després revisa el fitxer pàgina a pàgina.
+066| Quan surt aquesta línia verda, el PDF està llest i comprovat.
+067| Cliquem {t:web_descarregar}, i el fitxer queda a l'ordinador.
+068| El nom ja diu quins números hi ha, del primer a l'últim.
+069| En imprimir, un error espatlla moltes rifes: «Ajusta a la pàgina».
+070| Aquesta opció encongeix les butlletes. Trieu «Mida real», o 100 %.
+071| Imprimiu primer un sol full, talleu una butlleta i agafeu-la.
+072| Es llegeix bé? Hi ha lloc per al nom? Doncs imprimiu la resta.
+073| Val el paper normal. Si ha d'anar a la butxaca, useu-ne un de gruixut.
+074| Talleu un full cada vegada i ajunteu les butlletes en ordre.
+075| Si talleu molts fulls alhora, els números salten de cinc en cinc.
+076| Ara ve la part on moltes rifes s'emboliquen: la venda.
+077| El botó {c:web_folha_controlo} dona els números per imprimir.
+078| Cada línia té lloc per al nom, el contacte i per marcar qui ha pagat.
+079| El grup té deu venedors, i cadascú s'emporta 30 butlletes seguides.
+080| El primer té de l'1 al 30, el segon del 31 al 60, i així.
+081| Anoteu qui té cada feix. Si falten diners, sabreu a qui preguntar.
+082| I recolliu talons i diners uns dies abans del sorteig.
+083| Si preferiu l'ordinador, useu {c:web_exportar_csv}, per a Excel.
+084| I abans de tancar la pàgina, cliqueu {t:web_guardados_guardar}.
+085| Així, si cal fer més butlletes, ho trobareu tot com ho heu deixat.
+086| Arriba l'estrena. El grup ha venut 240 butlletes, de l'1 al 240.
+087| Obrim la pàgina {t:web_sorteio} i escrivim de l'1 al 300.
+088| A {t:web_saltar} traiem les que ningú va comprar, del 241 al 300.
+089| Tanquem la llista abans del codi: canviar-la canvia el resultat.
+090| Com que hi ha tres premis, demanem tres números.
+091| Falta el més important: el {t:web_sorteio_semente}.
+092| Aquest codi decideix el resultat: ningú del grup el pot triar.
+093| Aquest botó el porta de drand, una font pública de números a l'atzar.
+094| El grup va anunciar l'hora abans de vendre, i la venda ja és tancada.
+095| Ara sí: {t:web_sorteio_sortear}.
+096| El primer número guanya el cistell, el segon el sopar, el tercer el llibre.
+097| Posem l'enllaç al grup de missatges i a la porta de la sala.
+098| Amb ell, qualsevol pot repetir el sorteig a casa.
+099| Amb les mateixes dades surt el mateix resultat. No cal que ens cregueu.
+100| Si voleu un moment d'escenari, feu també la {t:web_cartao_titulo}.
+101| Al final de la nit, els comptes: 240 butlletes a 2 euros són 480 euros.
+102| A {t:web_reconciliar_titulo} apuntem el que s'ha venut i la caixa.
+103| Quadra. Trets 120 de costos, queden 360 euros per als vestits.
+104| Repassem-ho, perquè demà ho pugueu fer.
+105| Pregunteu per la llicència, feu comptes i després trieu el disseny.
+106| Llegiu la previsualització amb calma i imprimiu un full de prova.
+107| Anoteu qui té cada feix i guardeu els talons fins al final.
+108| I anuncieu l'hora del sorteig abans de vendre la primera butlleta.
+109| L'enllaç al generador i a un exemple complet és a la descripció.
+110| Si ja teniu un disseny fet a Canva, el vídeo següent és per a vosaltres.
+111| Sort amb la rifa.

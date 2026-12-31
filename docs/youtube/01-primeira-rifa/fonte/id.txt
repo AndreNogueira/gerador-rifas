@@ -1,0 +1,111 @@
+001| Ini selembar berisi lima tiket undian bernomor, lengkap dengan sobekan.
+002| Sepuluh menit lagi, Anda bisa membuat tiga ratus tiket seperti ini.
+003| Bukan cuma mencetak: Anda akan tahu harganya, siapa pegang nomor mana,
+004| dan cara mengundi tanpa ada yang meragukan hasilnya.
+005| Kita akan buat satu undian dari awal sampai akhir dengan {n:app_nome}.
+006| Berjalan di browser, tanpa akun dan tanpa instalasi.
+007| Contohnya rekaan: kelompok teater yang ingin kostum baru untuk pementasan.
+008| Mereka perlu 300 euro, dan pementasan perdana tinggal sebulan.
+009| Sebelum membuka komputer, ada empat hal yang perlu diputuskan.
+010| Pertama, hadiah. Ada tiga: bingkisan makanan, makan malam, dan sebuah buku.
+011| Kedua, tanggal pengundian: di malam perdana, di depan penonton.
+012| Ketiga, izin, dan ini tidak boleh ditunda sampai akhir.
+013| Tanyakan ke pemerintah setempat apakah undian Anda perlu izin.
+014| Aturannya beda di tiap negara dan jenis undian.
+015| Jawabannya bisa berminggu-minggu.
+016| Jadi, tanya dulu, baru jual.
+017| Keempat, harga, dan ini tidak perlu ditebak.
+018| Situs ini punya halaman {t:web_calculadora} untuk menghitungnya.
+019| Di {t:web_calc_custo_premios} kita isi 90 euro, karena bukunya sumbangan.
+020| Di {c:web_calc_outros_custos} isi 30 euro, untuk kertas dan tinta.
+021| Tiket 2 euro, dan kita buat 300.
+022| Satu pertanyaan jujur lagi: berapa yang benar-benar akan terjual?
+023| Jarang terjual habis, jadi kita isi 70 persen.
+024| Kalau terjual habis, masuk 600 euro dengan untung 480.
+025| Kalau 70 persen terjual, untungnya 300 euro. Pas sesuai kebutuhan.
+026| Perhatikan: cukup 60 tiket untuk menutup biaya.
+027| Mulai tiket ke-61, semua pemasukan untuk kostum.
+028| Kalau untungnya kurang, sekaranglah saatnya mengubah harga atau hadiah.
+029| Coba dua atau tiga harga sebelum lanjut. Gratis.
+030| Tombol ini membawa kita ke generator, dengan 300 nomor sudah terisi.
+031| Halamannya punya empat langkah, urut dari atas ke bawah.
+032| Pertama, desain. Kalau punya templat PDF, unggah di sini.
+033| Kita tidak punya, jadi kita buka pilihan ini:
+034| {t:web_galeria}.
+035| Ada 25 desain: untuk Natal, sekolah, pemadam, musim panas.
+036| Untuk kelompok teater, desain Cinema cocok.
+037| Di {t:web_galeria_tamanho} kita biarkan 5, agar tiket besar dan mudah dibaca.
+038| Lalu ketik judul, Undian Malam Perdana, dan nama kelompoknya.
+039| Sambil Anda mengetik, tiketnya langsung berubah.
+040| Lalu tiga hadiah, dari yang terbesar ke terkecil.
+041| Tulis singkat: hadiah yang muat satu baris lebih enak dibaca.
+042| Jangan janjikan yang belum Anda punya atau belum disepakati.
+043| Pilih tanggal pengundian di kalender dan isi harga, 2 euro.
+044| Kalau izinnya bernomor, tulis di kolom ini.
+045| Kalau semua sudah benar, klik {t:web_galeria_usar}.
+046| Langkah 2, jenis huruf nomor, sudah terisi otomatis.
+047| Di kanan sudah muncul lembar pertama, dengan nomor asli.
+048| Di langkah 3 kita tentukan nomornya: dari 1 sampai 300.
+049| Kolom {t:algarismos} diisi 4, jadi nomor pertama 0001.
+050| Nol di depan bukan hiasan: urutannya jadi tetap rapi.
+051| Perhatikan, nomornya muncul dua kali di tiap tiket.
+052| Satu di sobekan untuk penjual, satu lagi untuk pembeli.
+053| Kalau ada keraguan saat pengundian, pasangan inilah jawabannya.
+054| Jadi, sepakati sekarang siapa yang menyimpan sobekan sampai akhir.
+055| Aktifkan juga {t:web_marcas}, agar potongannya lurus.
+056| Itu garis pendek di tepi lembar, penunjuk arah gunting.
+057| Ringkasan ini: 300 nomor, 1 PDF, 60 lembar kertas.
+058| Selalu baca. Di sini kelebihan angka nol ketahuan.
+059| Di langkah 4 tinggal memberi nama berkas. Ini wajib.
+060| Sebelum dibuat, perbesar pratinjau dan baca satu tiket utuh.
+061| Bacalah seolah Anda pembelinya.
+062| Judulnya benar? Tanggalnya benar? Urutan hadiahnya benar?
+063| Memperbaiki sekarang semenit. Setelah dicetak, rugi 60 lembar.
+064| Semua sudah beres, jadi kita klik {t:gerar}.
+065| Generator menulis semua nomor, lalu memeriksa berkas per halaman.
+066| Kalau baris hijau ini muncul, PDF siap dan sudah diperiksa.
+067| Kita klik {t:web_descarregar}, dan berkas tersimpan di komputer.
+068| Namanya langsung menunjukkan nomor pertama sampai terakhir.
+069| Saat mencetak, satu opsi sering merusak undian: “Sesuaikan dengan halaman”.
+070| Opsi itu mengecilkan tiket. Pilih “Ukuran sebenarnya”, atau 100 persen.
+071| Cetak satu lembar dulu, gunting satu tiket, lalu pegang.
+072| Terbaca jelas? Ada tempat menulis nama? Baru cetak sisanya.
+073| Kertas biasa cukup. Kalau tiket akan dikantongi, pakai yang lebih tebal.
+074| Potong selembar demi selembar dan langsung urutkan tiketnya.
+075| Kalau setumpuk dipotong sekaligus, nomor tiap tumpukan loncat lima.
+076| Sekarang bagian yang sering bikin kacau: penjualan.
+077| Tombol {c:web_folha_controlo} memberi daftar semua nomor untuk dicetak.
+078| Tiap baris ada tempat untuk nama, kontak, dan tanda sudah bayar.
+079| Ada sepuluh penjual, masing-masing membawa 30 tiket berurutan.
+080| Yang pertama nomor 1 sampai 30, kedua 31 sampai 60, dan seterusnya.
+081| Catat siapa membawa bundel mana. Kalau uang kurang, tahu harus tanya siapa.
+082| Minta sobekan dan uangnya beberapa hari sebelum pengundian.
+083| Lebih suka komputer? Pakai {c:web_exportar_csv}, bisa dibuka di Excel.
+084| Sebelum menutup halaman, klik {t:web_guardados_guardar}.
+085| Jadi kalau perlu tiket lagi, semuanya masih seperti semula.
+086| Tibalah malam perdana. Terjual 240 tiket, nomor 1 sampai 240.
+087| Buka halaman {t:web_sorteio} dan isi 1 sampai 300.
+088| Di {t:web_saltar} keluarkan yang tak laku, 241 sampai 300.
+089| Tetapkan daftar ini sebelum ambil kode: daftar berubah, hasil berubah.
+090| Ada tiga hadiah, jadi kita minta tiga nomor.
+091| Tinggal yang terpenting: {t:web_sorteio_semente}.
+092| Kode ini menentukan hasil, jadi tak seorang anggota pun boleh memilihnya.
+093| Tombol ini mengambilnya dari drand, sumber publik angka acak.
+094| Jamnya diumumkan sebelum penjualan, dan penjualan sudah ditutup.
+095| Sekarang: {t:web_sorteio_sortear}.
+096| Nomor pertama dapat bingkisan, kedua makan malam, ketiga buku.
+097| Salin tautannya, kirim ke grup obrolan dan tempel di pintu aula.
+098| Dengan itu, siapa pun bisa mengulang pengundian di rumah.
+099| Data sama, hasil selalu sama. Tidak perlu sekadar percaya kami.
+100| Mau momen di panggung? Buat juga {t:web_cartao_titulo}.
+101| Akhir malam, hitung: 240 tiket kali 2 euro jadi 480 euro.
+102| Di {t:web_reconciliar_titulo} isi yang terjual dan uang di kas.
+103| Cocok. Dikurangi biaya 120, sisa 360 euro untuk kostum.
+104| Kita ulangi, agar besok Anda bisa melakukannya.
+105| Tanya soal izin, hitung, baru pilih desainnya.
+106| Baca pratinjau dengan teliti dan cetak satu lembar uji.
+107| Catat siapa membawa bundel dan simpan sobekan sampai akhir.
+108| Umumkan jam pengundian sebelum menjual tiket pertama.
+109| Tautan generator dan contoh lengkap hitungannya ada di deskripsi.
+110| Sudah punya desain di Canva? Video berikutnya untuk Anda.
+111| Semoga sukses dengan undian Anda.

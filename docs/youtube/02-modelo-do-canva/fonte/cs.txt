@@ -1,0 +1,105 @@
+001| Los máte navržený v Canvě a vypadá hezky. Teď chybí čísla.
+002| Můžete kopírovat stránku, měnit 0001 na 0002, a to čtyřistakrát.
+003| Nebo navrhnete jen jeden los a zbytek necháte na generátoru.
+004| V tomto videu uděláme to druhé, od Canvy po vytištěný list.
+005| Příklad je vymyšlený: skautský oddíl si chce koupit stan.
+006| Prodá 400 losů s návrhem, který už má hotový v Canvě.
+007| Potřebujete dva soubory: los a jeden řádek s deseti číslicemi.
+008| Nemusíte umět navrhovat ani platit tiskárnu za číslování.
+009| Na konci projdeme nejčastější chyby a hlášku u každé.
+010| V Canvě vytvořte stránku o velikosti losu, ne listu.
+011| Dobrý rozměr je 19 na 5,5 centimetru. Na A4 se jich vejde pět.
+012| Los má dvě části. Vlevo útržek, který si nechá prodejce.
+013| Vpravo hlavní část, kterou dostane kupující.
+014| Na útržku nechte dva prázdné řádky na jméno a kontakt.
+015| A nic až k okraji: křivý střih nesmí zasáhnout písmena.
+016| Teď krok, na kterém vše stojí: napište 0001 do textového pole.
+017| Umístěte ho přesně tam, kde má být číslo, v konečném písmu.
+018| Pak napište 0001 znovu na útržek. Může být otočené.
+019| Obě se nahradí najednou, vždy stejným číslem.
+020| Tahle dvojice v den losování řekne, komu patří výherní los.
+021| Pravidlo bez výjimek: 0001 musí být text, nikdy obrázek.
+022| Je-li číslo součástí fotky, generátor ho nepřečte.
+023| Každé číslo dejte do vlastního pole, odděleně od slov.
+024| Nechte kolem něj trochu místa. Čtyři číslice stačí do 9999.
+025| Ostatní čísla v návrhu, třeba datum nebo cena, zůstanou.
+026| Zkontrolujte, že los říká, kdo pořádá a kdy je losování.
+027| A než začnete prodávat, zeptejte se na obci na povolení.
+028| Generátor píše čísla písmem z vašeho návrhu.
+029| Proto musí vidět všech deset číslic v tom písmu.
+030| Na losu je jen nula a jednička. Zbylých osm chybí.
+031| Udělejte tedy druhou stránku a napište jen: 0123456789.
+032| Přesně stejným písmem jako číslo na losu.
+033| A je-li na losu tučné, i tady musí být tučné.
+034| Na barvě a velikosti nezáleží. Jde o tvar číslic.
+035| Když PDF nejde, poslouží i obrázek PNG nebo JPG s deseti.
+036| Pak je dejte do jednoho řádku, popořadě a bez dotyků.
+037| Udělejte ho velký, malý obrázek se tiskne s neostrými okraji.
+038| Ale PDF vždy vyhrává: je ostré v jakékoli velikosti.
+039| Kdybyste to zapomněli, v kroku 2 generátoru je nápověda.
+040| Teď dostaneme oba soubory z Canvy, u obou stejně.
+041| Klikněte na „Sdílet“, pak „Stáhnout“ a vyberte „Tiskové PDF“.
+042| Ořezové značky v Canvě nezapínejte. Generátor dá vlastní.
+043| Pojmenujte soubory srozumitelně, třeba los a číslice.
+044| Kdo je při nahrání prohodí, uvidí chybu. K tomu se dostaneme.
+045| Los i číslice tak leží vedle sebe, připravené na další krok.
+046| Jiný program? Taky jde, pokud exportuje PDF s textem.
+047| Otevřeme {n:app_nome} a v kroku 1 vybereme soubor s losem.
+048| Objeví se fajfka a vedle: jeden los s číslem 0001.
+049| V kroku 2 vybereme soubor s číslicemi.
+050| Další fajfka, s názvem písma převzatého z vašeho PDF.
+051| A vpravo je list: pět losů s pěti různými čísly.
+052| Navrhli jste jen jeden. Generátor zaplnil list kopiemi.
+053| A na každé změnil číslo na útržku i na losu.
+054| Tady změníte papír, okraj a počet losů na stránku.
+055| Nad 24 web varuje: budou malé a špatně se stříhají.
+056| Zapneme volbu {t:web_marcas}, abychom věděli, kde stříhat.
+057| V kroku 3 chceme čísla od 1 do 400.
+058| Necháme {t:modo_varios}, nejvýš 300 čísel v souboru.
+059| Vzniknou dva: do 300 a druhý se zbylou stovkou.
+060| Chcete vše pohromadě? Zvolte {t:modo_unico}.
+061| Dva mají výhodu: když se tiskárna zasekne, opakujete jen jeden.
+062| Souhrn potvrzuje: 400 čísel na 80 listech papíru.
+063| Když zadáte cenu, 1 euro, uvidíte i příjem za vyprodáno.
+064| Ceny ani papír nejsou odečtené, tak ještě neslavte.
+065| Teď se zastavte a přibližte si náhled.
+066| Porovnejte číslice s těmi v návrhu. Je to stejné písmo?
+067| Je číslo na svém místě a nic nezakrývá? I na útržku?
+068| Je něco křivě? Vraťte se do Canvy, opravte a nahrajte znovu.
+069| Když je vše v pořádku, pojmenujte soubory a dejte {t:gerar}.
+070| Oba soubory přijdou v jednom ZIPu. Názvy říkají, jaká mají čísla.
+071| Vyvolejme chyby, ať víte, co dělat, až se vám stanou.
+072| První chyba: nenašel jsem ukázková čísla.
+073| Tady jsem soubory prohodil: číslice místo losu.
+074| Nic jste neprohodili? Pak je 0001 obrázek. V Canvě ho napište jako text.
+075| Ověřte také, že jste napsali 0001 s nulami, ne jen 1.
+076| Druhá chyba: soubor se nepodařilo otevřít jako PDF.
+077| To se stane, když los stáhnete z Canvy jako obrázek.
+078| Stáhněte ho znovu a zvolte „Tiskové PDF“.
+079| Třetí není chyba, ale upozornění: písmo číslic je jiné.
+080| Můžete pokračovat, ale čísla se k návrhu nebudou hodit.
+081| Vraťte se k druhému souboru a upravte písmo nebo tučnost.
+082| Pravidlo je vždy stejné: opravte v Canvě a nahrajte znovu.
+083| A máte-li v Canvě už celý list s více losy? Taky to jde.
+084| Na každý napište jiné číslo: 0001, 0002, 0003 a tak dále.
+085| Každé číslo je dvakrát: na útržku a na losu.
+086| Generátor spočítá losy na stránce a zachová vaše rozložení.
+087| Přijdete ale o možnosti, jako je logo nebo ořezové značky.
+088| Když teprve začínáte, navrhněte jeden los. Je to méně práce.
+089| A když změníte papír, list se sám znovu uspořádá.
+090| Při tisku zvolte „Skutečná velikost“ nebo 100 procent.
+091| Nejdřív vytiskněte jeden list a změřte los: asi 19 centimetrů.
+092| Pak vytiskněte zbylých 79.
+093| Stříhejte po jednom listu, ať čísla jdou po sobě.
+094| A udělejte svazky po 20 nebo 50 s rozsahem nahoře.
+095| Než odejdete, klikněte na {t:web_guardados_guardar} a zadejte název.
+096| Los, číslice i volby zůstanou uložené ve vašem prohlížeči.
+097| Příští rok změňte datum v Canvě, nahrajte nový los a hotovo.
+098| Teď krátké shrnutí.
+099| Jeden los s 0001 jako textem, na útržku i na hlavní části.
+100| Druhá stránka s 0123456789 stejným písmem.
+101| Barva a velikost té druhé stránky nerozhodují.
+102| Obojí jako tiskové PDF. Zbytek je tolik čísel, kolik chcete.
+103| Odkaz na generátor a návod k číslování najdete v popisku.
+104| Nemáte Canvu? Další video ukáže, jak udělat los bez ní.
+105| Zatím ahoj a ať se prodává.

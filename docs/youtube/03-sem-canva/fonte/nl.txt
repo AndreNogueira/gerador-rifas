@@ -1,0 +1,106 @@
+001| Deze twee loten zijn gemaakt zonder Canva en zonder tekenprogramma.
+002| Het linker kostte twee minuten, het rechter tien.
+003| Het eerste is een kant-en-klaar ontwerp: je typt alleen de tekst.
+004| Het tweede is stuk voor stuk opgebouwd, in een editor op de site zelf.
+005| We maken ze allebei helemaal af, zodat je weet welke bij je past.
+006| Ons voorbeeld is verzonnen: een dierenasiel moet het dak herstellen.
+007| Ze houden een grote loterij, deur aan deur, en een kleine op een etentje.
+008| De grote heeft haast. De kleine vraagt een lot met een eigen ontwerp.
+009| Wil je alleen weten welke je kiest: het korte antwoord staat achteraan.
+010| Voor de verkoop vroeg het asiel bij de gemeente naar de vergunning.
+011| De regels verschillen van plek tot plek, dus doe hetzelfde.
+012| Eerst de grote loterij. In de generator openen we deze optie bij stap 1:
+013| {t:web_galeria}.
+014| Er zijn 25 ontwerpen: Kerst, Pasen, zomerfeesten, school en voetbal.
+015| Er zijn er ook die overal bij passen, met weinig versiering.
+016| Kies op gelegenheid en let niet op de kleuren: die veranderen we zo.
+017| Voor het asiel kiezen we deze, die Solidária heet.
+018| Denk aan de printer: een lichte achtergrond vraagt minder inkt.
+019| Bij {t:web_galeria_tamanho} zijn er drie formaten: 5, 8 of 10.
+020| Met 5 is het lot lang en zijn de lijnen voor de naam breed.
+021| Met 10 is het kleiner, maar kost het half zoveel papier.
+022| Die van 8 zit ertussen en is iets hoger.
+023| 250 loten om aan de deur te verkopen. We kiezen 10: 25 vellen is genoeg.
+024| Nu de teksten. De titel is Pootjesloterij, met daaronder het asiel.
+025| Het voorbeeld verandert terwijl je typt. Wat je ziet, komt eruit.
+026| Je kunt 3 tot 10 prijzen hebben. Hoe meer, hoe kleiner de letters.
+027| Wij nemen er drie: een weekend buiten, een etentje en een fruitmand.
+028| We kiezen de trekkingsdatum en typen de prijs van een lot.
+029| Laat je alles leeg, dan vraagt de site of je voorbeeldteksten wilt.
+030| Lees die vraag. Niemand wil een loterij met verzonnen prijzen verkopen.
+031| Kijk: het nummer staat er al twee keer, op de strook en het grote deel.
+032| De lijnen voor naam en telefoon zijn er ook al.
+033| De strook, het linkerdeel, blijft bij de verkoper.
+034| Ziet er goed uit. We klikken op {t:web_galeria_usar}.
+035| Het ontwerp is nu je sjabloon, en stap 2 is al gedaan.
+036| Nu geven we het het gezicht van het asiel.
+037| Bij {t:web_cor_numeros} kiezen we donkerblauw, de kleur van het logo.
+038| Vermijd geel en lichtoranje, die lees je 's avonds slecht.
+039| En print je zwart-wit, laat deze kleur dan zoals ze is.
+040| Dan het {c:web_logotipo}. PNG of JPG, tot 2 MB.
+041| Een PNG zonder achtergrond is ideaal: geen wit vierkant eromheen.
+042| De plaats is automatisch: de site zoekt een vrij plekje op het lot.
+043| Je kunt een van de vier hoeken kiezen en de afbeelding groter of kleiner maken.
+044| De afbeelding komt op elk lot, niet alleen op het eerste van het vel.
+045| Bedekt ze een nummer, dan komt een waarschuwing. Verklein of kies een hoek.
+046| Laat dit nooit door: een lot met een bedekt nummer is waardeloos.
+047| Nu de nummers: 1 tot 250. Het overzicht zegt 25 vellen papier.
+048| We zetten ook {t:web_marcas} aan, die tonen waar je knipt.
+049| We openen het voorbeeld en lezen een lot van begin tot eind.
+050| Staat de naam goed? Klopt de datum? En de prijs?
+051| We geven het bestand een naam, klikken op {t:gerar} en downloaden.
+052| Klaar. Van het begin tot hier duurde het maar een paar minuten.
+053| Heb je alleen dit nodig, stop dan de video en ga printen.
+054| Maar één ding kan met deze ontwerpen niet: de onderdelen verplaatsen.
+055| Voor het etentje wil het asiel een lot met een foto van hun huishond.
+056| Onder de galerij staat een link naar de {t:web_editor}.
+057| De editor opent met een lot dat al klaar is, dat scheelt veel werk.
+058| Erop: titel, twee prijzen, datum, nummer en een strook.
+059| Alles wat je ziet is een onderdeel, en elk pas je apart aan.
+060| Alleen teksten, rechthoeken, lijnen, afbeeldingen en het nummer.
+061| We klikken op de titel en passen ernaast tekst, grootte en kleur aan.
+062| We typen Dakdiner en maken de letters wat groter.
+063| Zo ook met de naam van het asiel, de prijzen en de datum.
+064| Om iets te verplaatsen, sleep je het gewoon.
+065| Op je telefoon kies je het onderdeel uit deze lijst in plaats van te mikken.
+066| Er ontbreekt een derde prijs. We kiezen de tweede en klikken:
+067| {t:web_editor_duplicar}. De kopie verschijnt ernaast, alleen de tekst nog.
+068| Nu de hondenfoto, met de knop voor afbeeldingen.
+069| Hier is de limiet 1 MB, dus neem een kleine foto.
+070| Bedekt ze de tekst, klik op {t:web_editor_tras} tot het goed zit.
+071| De onderdelen liggen als papieren op tafel: sommige liggen bovenop.
+072| Tot slot kiezen we de rechthoek van de strook en geven die een andere kleur.
+073| Twee, drie kleuren volstaan. Een lot lees je in de hand, vaak haastig.
+074| Foutje? {t:web_editor_desfazer} gaat stap voor stap terug.
+075| In de editor is er één regel die niet mag mislopen.
+076| 0001 moet één keer voorkomen, of twee keer als het lot een strook heeft.
+077| Dat vervangt de generator door de echte nummers.
+078| Kijk wat er gebeurt bij een derde nummer.
+079| Er komt een melding en de knop om het ontwerp te gebruiken werkt niet meer.
+080| We halen het extra nummer weg en alles is weer gewoon.
+081| Let bij andere teksten op cijfers die met een nul beginnen.
+082| Een telefoonnummer met 000 erin lijkt op een lotnummer.
+083| Schrijf het aan elkaar, zonder spaties, en het probleem is weg.
+084| Het lot is klaar. We klikken op {t:web_galeria_usar}.
+085| We zijn weer in de generator, vanaf hier ken je de weg.
+086| Stap 1 heeft ons ontwerp, en stap 2 is al gedaan.
+087| 120 loten, vijf per vel. Dat zijn 24 vellen.
+088| We zetten {t:web_marcas} aan, geven het bestand een naam en maken het.
+089| Omdat dit werk was, klikken we op {t:web_guardados_guardar}.
+090| Alles blijft in je browser, voor een volgend etentje.
+091| Print een vel op 100 procent, niet passend gemaakt, en knip er een lot uit.
+092| Nu zie je of de foto donker of wazig is geworden.
+093| Lees het op armlengte. Lukt dat niet, dan zijn de letters te klein.
+094| Dus, welk is voor jou?
+095| Kies de galerij als je haast hebt of alleen wilt typen en printen.
+096| Je past tekst, nummerkleur en logo aan en hebt vandaag loten.
+097| Dat is genoeg voor de meeste loterijen, en daar is niets mis mee.
+098| Kies de editor als je onderdelen wilt verplaatsen of een foto toevoegen.
+099| Begin altijd vanaf het voorbeeld, niet van een leeg blad.
+100| Reken op tien minuten, plus een paar om het iemand te tonen.
+101| Een tweede persoon ziet meteen de fout die wij niet meer zien.
+102| Twijfel je, begin met de galerij. In twee minuten weet je of het genoeg is.
+103| Hoe dan ook staat het nummer op strook en lot, altijd hetzelfde.
+104| In de beschrijving staat de pagina met alle ontwerpen, per gelegenheid.
+105| Zijn de loten klaar, bekijk dan hoe je ze goed print en knipt.
+106| Dat is de volgende video. Tot zo.

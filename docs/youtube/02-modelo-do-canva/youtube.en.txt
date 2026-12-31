@@ -1,0 +1,29 @@
+How to Number Raffle Tickets Made in Canva (Without Copying Pages)
+Design a single ticket in Canva and leave the numbering to the generator: 400 different tickets without copying pages. Includes the most common errors and how to fix them.
+
+Open the raffle ticket generator: https://gerador-rifas.onrender.com/en/criar
+Guide to numbering tickets: https://gerador-rifas.onrender.com/en/como-numerar-bilhetes-de-rifa
+Raffle calculator: https://gerador-rifas.onrender.com/en/calculadora-de-rifa
+
+Chapters
+0:00 The trouble with numbering in Canva
+0:55 Prepare the ticket in Canva
+2:41 The file with the digits
+3:47 Download both as PDF
+4:29 Upload to the generator
+5:28 Choose the numbers and create the files
+6:50 When an error appears
+7:59 If you already designed the whole sheet
+8:38 Print, and keep it for next year
+
+The two files you need
+- the ticket as a PDF, with 0001 typed as text on the stub and on the main part;
+- another PDF with 0123456789, in the same font and weight.
+In Canva: Share, Download, PDF Print.
+
+Raffle rules vary: ask your local authority whether you need a permit or licence. This video is not legal advice.
+
+The scout group and the numbers in this video are made up. Canva is a trademark of its owner; this video is not connected to it.
+Subtitles in 23 languages. They are translations still waiting for a native speaker's review: if you spot a mistake, tell us in the comments.
+
+#canva #raffletickets #fundraising

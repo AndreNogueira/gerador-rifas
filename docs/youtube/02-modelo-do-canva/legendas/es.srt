@@ -1,0 +1,521 @@
+1
+00:00:00,000 --> 00:00:05,417
+Tiene el boleto diseñado en Canva y
+queda bonito. Ahora faltan los números.
+
+2
+00:00:05,497 --> 00:00:11,524
+Puede duplicar la página, cambiar 0001
+por 0002, y repetirlo cuatrocientas veces.
+
+3
+00:00:11,604 --> 00:00:16,333
+O puede diseñar un solo boleto
+y dejar el resto al generador.
+
+4
+00:00:16,413 --> 00:00:21,448
+En este vídeo hacemos lo segundo,
+desde Canva hasta la hoja impresa.
+
+5
+00:00:21,528 --> 00:00:26,716
+El ejemplo es inventado: un grupo scout
+quiere comprar una tienda de campaña.
+
+6
+00:00:26,796 --> 00:00:31,296
+Va a vender 400 boletos,
+con un diseño que ya hizo en Canva.
+
+7
+00:00:31,376 --> 00:00:36,869
+Necesitará dos archivos:
+el boleto y una línea con diez cifras.
+
+8
+00:00:36,949 --> 00:00:42,594
+No necesita saber diseñar bien,
+ni pagar a una imprenta para numerar.
+
+9
+00:00:42,674 --> 00:00:49,900
+Y al final vemos los errores más
+comunes, con el mensaje de cada uno.
+
+10
+00:00:50,400 --> 00:00:55,942
+En Canva, cree una página del
+tamaño de un boleto, no de una hoja.
+
+11
+00:00:56,022 --> 00:01:01,642
+Una buena medida es 19 por 5 centímetros
+y medio. Caben cinco en un A4.
+
+12
+00:01:01,722 --> 00:01:07,501
+El boleto tiene dos partes. A la
+izquierda va el talón, para quien vende.
+
+13
+00:01:07,581 --> 00:01:12,094
+A la derecha va la parte principal,
+que se lleva quien compra.
+
+14
+00:01:12,174 --> 00:01:17,082
+En el talón, deje dos líneas en
+blanco para el nombre y el contacto.
+
+15
+00:01:17,162 --> 00:01:22,941
+Y no pegue nada al borde: un corte
+algo torcido no debe llevarse letras.
+
+16
+00:01:23,021 --> 00:01:28,641
+Ahora, el paso que lo hace funcionar:
+escriba 0001 en un cuadro de texto.
+
+17
+00:01:28,721 --> 00:01:34,501
+Póngalo justo donde quiere el número,
+con la letra y el tamaño finales.
+
+18
+00:01:34,581 --> 00:01:40,122
+Luego escriba 0001 otra vez en el talón.
+Puede ir girado, no pasa nada.
+
+19
+00:01:40,202 --> 00:01:45,031
+Los dos se cambian a la vez,
+siempre por el mismo número.
+
+20
+00:01:45,111 --> 00:01:50,415
+Ese par es el que, el día del sorteo,
+dice de quién es el boleto premiado.
+
+21
+00:01:50,495 --> 00:01:56,037
+Hay una regla sin excepciones:
+el 0001 debe ser texto, nunca una imagen.
+
+22
+00:01:56,117 --> 00:02:01,737
+Si el número está dentro de una foto,
+el generador no lo puede leer.
+
+23
+00:02:01,817 --> 00:02:07,200
+Y dé a cada número su propio cuadro,
+separado de las demás palabras.
+
+24
+00:02:07,280 --> 00:02:12,901
+Deje también algo de espacio alrededor.
+Cuatro cifras llegan hasta 9999.
+
+25
+00:02:12,981 --> 00:02:18,523
+Los otros números del diseño,
+como la fecha o el precio, no cambian.
+
+26
+00:02:18,603 --> 00:02:24,223
+De paso, confirme que el boleto dice
+quién organiza y cuándo es el sorteo.
+
+27
+00:02:24,303 --> 00:02:31,900
+Y pregunte en el ayuntamiento si la
+rifa necesita licencia, antes de vender.
+
+28
+00:02:32,400 --> 00:02:36,765
+El generador escribe los números
+con la letra de su diseño.
+
+29
+00:02:36,845 --> 00:02:41,925
+Para eso, necesita ver cómo son
+las diez cifras en esa letra.
+
+30
+00:02:42,005 --> 00:02:46,450
+El boleto solo muestra el cero
+y el uno. Faltan los otros ocho.
+
+31
+00:02:46,530 --> 00:02:52,324
+Así que haga una segunda página aparte
+y escriba solo esto: 0123456789.
+
+32
+00:02:52,404 --> 00:02:56,293
+Use exactamente la misma letra
+que el número del boleto.
+
+33
+00:02:56,373 --> 00:03:00,818
+Y si en el boleto está en negrita,
+aquí también debe estarlo.
+
+34
+00:03:00,898 --> 00:03:06,454
+El color y el tamaño no importan.
+Lo que cuenta es la forma de las cifras.
+
+35
+00:03:06,534 --> 00:03:12,011
+Si no logra el PDF, también sirve
+una imagen PNG o JPG con las diez.
+
+36
+00:03:12,091 --> 00:03:17,091
+En ese caso, póngalas en una sola
+línea, en orden y sin tocarse.
+
+37
+00:03:17,171 --> 00:03:23,045
+Hágala grande, porque una imagen pequeña
+se imprime con los bordes borrosos.
+
+38
+00:03:23,125 --> 00:03:27,490
+Pero el PDF siempre gana:
+se ve nítido a cualquier tamaño.
+
+39
+00:03:27,570 --> 00:03:35,500
+Si un día lo olvida, en el paso 2 del
+generador hay ayuda con estas reglas.
+
+40
+00:03:36,000 --> 00:03:41,270
+Falta sacar los dos archivos de Canva,
+y el camino es igual para ambos.
+
+41
+00:03:41,350 --> 00:03:46,921
+Pulse «Compartir», luego «Descargar»,
+y elija «PDF para impresión».
+
+42
+00:03:47,001 --> 00:03:52,346
+No active las marcas de corte de Canva.
+El generador pone las suyas, si quiere.
+
+43
+00:03:52,426 --> 00:03:57,320
+Póngales nombres que se entiendan,
+como boleto y cifras.
+
+44
+00:03:57,400 --> 00:04:02,217
+Si los confunde al subirlos,
+sale un error, y ahora lo veremos.
+
+45
+00:04:02,297 --> 00:04:08,245
+El boleto y las cifras quedan así juntos,
+listos para el paso siguiente.
+
+46
+00:04:08,325 --> 00:04:15,100
+¿Usa otro programa? También sirve,
+si exporta un PDF con texto.
+
+47
+00:04:15,600 --> 00:04:22,940
+Abrimos el Generador de Rifas y, en el
+paso 1, elegimos el archivo del boleto.
+
+48
+00:04:23,440 --> 00:04:29,355
+Sale una marca, y al lado dice qué
+encontró: una rifa, con el número 0001.
+
+49
+00:04:29,435 --> 00:04:34,751
+En el paso 2, elegimos
+el archivo de las cifras.
+
+50
+00:04:35,251 --> 00:04:39,843
+Otra marca, con el nombre de
+la letra copiada de su PDF.
+
+51
+00:04:39,923 --> 00:04:45,605
+Y la hoja aparece a la derecha: cinco
+boletos, con cinco números distintos.
+
+52
+00:04:45,685 --> 00:04:50,043
+Solo diseñó uno. El generador
+llenó la hoja con copias de él.
+
+53
+00:04:50,123 --> 00:04:54,637
+Y en cada uno cambió el número
+del talón y el del boleto.
+
+54
+00:04:54,717 --> 00:04:59,698
+Aquí puede cambiar el papel,
+el margen y cuántas rifas van por hoja.
+
+55
+00:04:59,778 --> 00:05:05,227
+Si pone más de 24, el sitio avisa:
+quedan pequeñas y cuesta cortarlas.
+
+56
+00:05:05,307 --> 00:05:10,700
+Activamos «Marcas de corte»,
+para saber dónde cortar.
+
+57
+00:05:11,200 --> 00:05:14,325
+En el paso 3 pedimos los
+números del 1 al 400.
+
+58
+00:05:14,405 --> 00:05:19,641
+Dejamos «Varios PDF», con 300
+números por archivo, como máximo.
+
+59
+00:05:19,721 --> 00:05:24,331
+Saldrán dos: uno hasta el 300
+y otro con los cien que faltan.
+
+60
+00:05:24,411 --> 00:05:28,005
+Si prefiere todo junto,
+elija «Un solo PDF».
+
+61
+00:05:28,085 --> 00:05:33,555
+Con dos hay una ventaja: si la
+impresora se atasca, repite solo uno.
+
+62
+00:05:33,635 --> 00:05:37,776
+El resumen lo confirma:
+400 números, en 80 hojas de papel.
+
+63
+00:05:37,856 --> 00:05:43,170
+Si pone el precio, un euro, verá
+también cuánto entra si vende todo.
+
+64
+00:05:43,250 --> 00:05:48,720
+La cuenta no descuenta premios ni papel,
+así que no lo celebre todavía.
+
+65
+00:05:48,800 --> 00:05:52,785
+Ahora deténgase un momento
+y acerque la vista previa.
+
+66
+00:05:52,865 --> 00:05:57,710
+Compare las cifras con las de su
+diseño. ¿La letra es la misma?
+
+67
+00:05:57,790 --> 00:06:02,088
+¿El número está en su sitio,
+sin tapar nada? ¿En el talón también?
+
+68
+00:06:02,168 --> 00:06:07,951
+Si algo está torcido, vuelva a
+Canva, corrija y súbalo otra vez.
+
+69
+00:06:08,031 --> 00:06:15,159
+Si todo está bien, dé nombre a los
+archivos y pulse «Generar PDF».
+
+70
+00:06:17,659 --> 00:06:25,100
+Como son dos archivos, vienen en un ZIP.
+Cada nombre dice qué números trae.
+
+71
+00:06:25,600 --> 00:06:30,856
+Vamos a provocar errores, para
+saber qué hacer cuando le pasen.
+
+72
+00:06:30,936 --> 00:06:34,689
+Primer error: no encontré
+los números de ejemplo.
+
+73
+00:06:34,769 --> 00:06:39,574
+Aquí cambié los archivos:
+puse las cifras donde va el boleto.
+
+74
+00:06:39,654 --> 00:06:45,662
+Si no fue eso, el 0001 es una imagen.
+Vuelva a Canva y escríbalo como texto.
+
+75
+00:06:45,742 --> 00:06:52,353
+Confirme también que escribió 0001
+con los ceros, y no solo el número 1.
+
+76
+00:06:52,853 --> 00:06:57,282
+Segundo error: no se pudo
+abrir este archivo como PDF.
+
+77
+00:06:57,362 --> 00:07:02,468
+Pasa cuando el boleto se
+descarga de Canva como imagen.
+
+78
+00:07:02,548 --> 00:07:08,032
+Descárguelo otra vez y
+elija «PDF para impresión».
+
+79
+00:07:08,532 --> 00:07:13,938
+El tercero no es un error, es un aviso:
+la letra de las cifras es distinta.
+
+80
+00:07:14,018 --> 00:07:19,425
+El generador deja seguir, pero los
+números no pegarán con el diseño.
+
+81
+00:07:19,505 --> 00:07:23,633
+Vuelva al segundo archivo y
+ajuste la letra o la negrita.
+
+82
+00:07:23,713 --> 00:07:30,700
+En todos los casos la regla es la misma:
+corrija en Canva y suba de nuevo.
+
+83
+00:07:31,200 --> 00:07:36,995
+¿Y si ya montó la hoja entera en Canva,
+con varios boletos? También sirve.
+
+84
+00:07:37,075 --> 00:07:42,635
+Escriba un número distinto en cada uno:
+0001, 0002, 0003, y así.
+
+85
+00:07:42,715 --> 00:07:47,648
+Cada número aparece dos veces:
+una en el talón y otra en el boleto.
+
+86
+00:07:47,728 --> 00:07:52,740
+El generador cuenta los boletos de
+la página y respeta su disposición.
+
+87
+00:07:52,820 --> 00:07:58,537
+Pero pierde algunas opciones, como
+poner el logotipo o las marcas de corte.
+
+88
+00:07:58,617 --> 00:08:03,707
+Si empieza ahora, diseñe un
+solo boleto. Da menos trabajo.
+
+89
+00:08:03,787 --> 00:08:10,300
+Y si un día cambia de papel,
+la hoja se ordena sola otra vez.
+
+90
+00:08:10,800 --> 00:08:15,076
+Para imprimir, elija «Tamaño
+real», o 100 por ciento.
+
+91
+00:08:15,156 --> 00:08:20,988
+Saque primero una hoja y mida un boleto:
+debe tener unos 19 centímetros.
+
+92
+00:08:21,068 --> 00:08:23,555
+Ahora sí, imprima las otras 79.
+
+93
+00:08:23,635 --> 00:08:28,378
+Corte una hoja cada vez, para
+que los números queden seguidos.
+
+94
+00:08:28,458 --> 00:08:33,901
+Y haga tacos de veinte o de cincuenta,
+con el intervalo escrito encima.
+
+95
+00:08:33,981 --> 00:08:39,658
+Antes de salir, pulse «Guardar para
+la próxima vez» y escriba un nombre.
+
+96
+00:08:39,738 --> 00:08:44,947
+El boleto, las cifras y las
+opciones se guardan en su navegador.
+
+97
+00:08:45,027 --> 00:08:52,206
+El año que viene cambia la fecha en
+Canva, sube el boleto nuevo y listo.
+
+98
+00:08:52,706 --> 00:08:54,882
+Vamos al resumen, que es corto.
+
+99
+00:08:54,962 --> 00:09:00,561
+Un boleto, con el 0001 como texto,
+en el talón y en la parte principal.
+
+100
+00:09:00,641 --> 00:09:04,450
+Una segunda página,
+con 0123456789 en la misma letra.
+
+101
+00:09:04,530 --> 00:09:08,340
+El color y el tamaño de esa
+segunda página no cuentan.
+
+102
+00:09:08,420 --> 00:09:13,396
+Los dos en PDF para impresión.
+El resto son los números que quiera.
+
+103
+00:09:13,476 --> 00:09:18,997
+El enlace al generador está en la
+descripción, con una guía de numeración.
+
+104
+00:09:19,077 --> 00:09:24,364
+¿No usa Canva? El próximo vídeo
+muestra cómo hacer el boleto sin él.
+
+105
+00:09:24,444 --> 00:09:27,500
+Hasta entonces, buenas ventas.

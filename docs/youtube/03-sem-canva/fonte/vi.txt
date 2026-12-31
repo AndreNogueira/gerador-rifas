@@ -1,0 +1,106 @@
+001| Hai vé này làm không cần Canva hay phần mềm thiết kế nào.
+002| Vé bên trái mất hai phút. Vé bên phải mất mười phút.
+003| Vé đầu là mẫu có sẵn, chỉ việc gõ chữ.
+004| Vé thứ hai ghép từng phần, trong trình chỉnh sửa ngay trên trang.
+005| Ta làm cả hai đến cùng, để biết cái nào hợp với bạn.
+006| Ví dụ giả định: một trạm cứu hộ thú cần sửa mái nhà.
+007| Họ bốc thăm lớn, bán từng nhà, và một đợt nhỏ ở bữa tối.
+008| Đợt lớn cần gấp. Đợt nhỏ cần vé thiết kế riêng.
+009| Chỉ muốn biết nên chọn gì, xem chương cuối.
+010| Trước khi bán, trạm đã hỏi chính quyền địa phương về giấy phép.
+011| Quy định mỗi nơi một khác, nên bạn cũng làm vậy.
+012| Bắt đầu với đợt lớn. Ở bước 1 của trình tạo, mở mục này:
+013| {t:web_galeria}.
+014| Có 25 mẫu: Giáng sinh, Phục sinh, lễ hội hè, trường học, bóng đá.
+015| Cũng có vài mẫu dùng cho mọi dịp, ít trang trí.
+016| Chọn theo dịp, đừng bận tâm màu sắc: ta sắp đổi.
+017| Trạm chọn mẫu này, tên là Solidária.
+018| Nghĩ đến máy in: nền sáng tốn ít mực hơn nền tối.
+019| Ở {t:web_galeria_tamanho} có ba cỡ: 5, 8 hoặc 10.
+020| Cỡ 5, vé dài, dòng ghi tên rộng.
+021| Cỡ 10, vé nhỏ hơn nhưng tốn nửa số giấy.
+022| Cỡ 8 ở giữa, và cao hơn một chút.
+023| Có 250 vé bán tận cửa. Ta chọn 10, chỉ cần 25 tờ.
+024| Giờ đến chữ. Tiêu đề là Bốc thăm Bạn bốn chân, dưới là tên trạm.
+025| Mẫu xem trước đổi ngay khi bạn gõ. Thấy sao in vậy.
+026| Có thể có 3 đến 10 giải. Càng nhiều giải, chữ càng nhỏ.
+027| Ta nhập ba: cuối tuần ở quê, bữa tối và giỏ trái cây.
+028| Chọn ngày bốc thăm và nhập giá mỗi vé.
+029| Để trống hết, trang sẽ hỏi có dùng chữ mẫu không.
+030| Đọc kỹ câu hỏi đó. Chẳng ai muốn bán vé với giải bịa.
+031| Nhìn vé: số đã có hai chỗ, ở cuống và phần chính.
+032| Dòng ghi tên và điện thoại cũng có sẵn.
+033| Cuống, phần bên trái, người bán giữ.
+034| Ổn rồi. Ta bấm {t:web_galeria_usar}.
+035| Thiết kế thành mẫu của bạn, và bước 2 đã xong.
+036| Giờ làm cho vé mang dấu ấn của trạm.
+037| Ở {t:web_cor_numeros} chọn xanh đậm, màu của logo.
+038| Tránh vàng và cam nhạt, khó đọc vào buổi tối.
+039| Nếu in đen trắng, cứ để nguyên màu này.
+040| Rồi thêm {c:web_logotipo}. Tệp PNG hoặc JPG, tối đa 2 MB.
+041| PNG không nền là tốt nhất, vì không để lại ô vuông trắng.
+042| Vị trí để tự động: trang tự tìm chỗ trống trên vé.
+043| Bạn có thể chọn một góc, và phóng to hay thu nhỏ ảnh.
+044| Ảnh có trên mọi vé, không chỉ vé đầu của tờ.
+045| Nếu ảnh che số, sẽ có cảnh báo. Thu nhỏ hoặc đổi góc.
+046| Đừng bỏ qua: số bị che là vé không dùng được.
+047| Còn các số: từ 1 đến 250. Tóm tắt báo 25 tờ giấy.
+048| Bật thêm {t:web_marcas}, chỉ chỗ đưa kéo.
+049| Mở bản xem trước và đọc một vé từ đầu đến cuối.
+050| Tên trạm viết đúng chưa? Ngày? Giá?
+051| Đặt tên tệp, bấm {t:gerar} rồi tải về.
+052| Xong. Từ đầu đến giờ chỉ vài phút.
+053| Nếu chỉ cần vậy, dừng video và đi in.
+054| Nhưng các mẫu này không cho một việc: dời các phần.
+055| Cho bữa tối, trạm muốn vé có ảnh chú chó của trạm.
+056| Dưới thư viện có liên kết đến {t:web_editor}.
+057| Trình chỉnh sửa mở sẵn một vé, đỡ rất nhiều công.
+058| Có tiêu đề, hai giải, ngày, số và cuống.
+059| Mỗi thứ bạn thấy là một phần, sửa riêng từng phần.
+060| Chỉ có chữ, hình chữ nhật, đường kẻ, ảnh và số.
+061| Bấm vào tiêu đề, rồi đổi chữ, cỡ và màu ở bên cạnh.
+062| Gõ Bữa tối Mái nhà, và cho chữ lớn hơn chút.
+063| Làm tương tự với tên trạm, các giải và ngày.
+064| Muốn dời một phần, chỉ cần kéo.
+065| Trên điện thoại, chọn phần trong danh sách thay vì chạm vào.
+066| Còn thiếu giải ba. Chọn giải hai rồi bấm một nút:
+067| {t:web_editor_duplicar}. Bản sao hiện bên cạnh, chỉ cần sửa chữ.
+068| Giờ thêm ảnh chú chó, bằng nút ảnh.
+069| Giới hạn ở đây là 1 MB, nên dùng ảnh nhỏ.
+070| Nếu ảnh che chữ, bấm {t:web_editor_tras} đến khi vừa ý.
+071| Các phần xếp lớp như giấy trên bàn: tờ này đè tờ kia.
+072| Cuối cùng, chọn hình chữ nhật của cuống và đổi màu.
+073| Hai ba màu là đủ. Vé được đọc trên tay, thường vội.
+074| Làm nhầm? {t:web_editor_desfazer} lùi lại từng bước một.
+075| Trình chỉnh sửa có một quy tắc duy nhất, không được sai.
+076| 0001 phải xuất hiện một lần, hoặc hai nếu có cuống.
+077| Trình tạo sẽ thay nó bằng các số thật.
+078| Xem chuyện gì nếu tôi thêm số thứ ba.
+079| Hiện thông báo, và nút dùng thiết kế ngừng hoạt động.
+080| Xóa số thừa, mọi thứ trở lại bình thường.
+081| Ở chữ khác, cẩn thận với số bắt đầu bằng 0.
+082| Số điện thoại có 000 ở giữa dễ lẫn với số vé.
+083| Viết liền, không dấu cách, là hết vấn đề.
+084| Vé đã xong. Ta bấm {t:web_galeria_usar}.
+085| Quay lại trình tạo, từ đây bạn biết đường rồi.
+086| Bước 1 có thiết kế của ta, bước 2 đã xong.
+087| Có 120 vé, mỗi tờ năm vé. Thành 24 tờ.
+088| Bật {t:web_marcas}, đặt tên tệp rồi tạo.
+089| Vì tốn công, ta bấm {t:web_guardados_guardar}.
+090| Mọi thứ lưu trong trình duyệt, để dùng cho bữa sau.
+091| In một tờ ở 100%, không co theo trang, rồi cắt một vé.
+092| Lúc này mới biết ảnh có bị tối hay mờ không.
+093| Cầm xa một sải tay. Không đọc được là chữ quá nhỏ.
+094| Vậy cái nào hợp với bạn?
+095| Chọn thư viện nếu vội, hoặc chỉ muốn gõ rồi in.
+096| Đổi chữ, màu số và logo, là có vé ngay hôm nay.
+097| Đa số đợt bốc thăm chỉ cần vậy, chẳng có gì ngại.
+098| Chọn trình chỉnh sửa nếu muốn dời phần hay thêm ảnh.
+099| Luôn bắt đầu từ mẫu, đừng từ trang trắng.
+100| Dành mười phút, thêm vài phút cho người khác xem.
+101| Người thứ hai thấy ngay lỗi mà ta không còn thấy.
+102| Còn phân vân, thử thư viện trước. Hai phút là biết đủ chưa.
+103| Cách nào số cũng in giống nhau ở cuống và vé.
+104| Trong mô tả có trang gồm mọi mẫu, chia theo dịp.
+105| Khi vé xong, hãy xem cách in và cắt cho đẹp.
+106| Đó là video tiếp theo. Hẹn gặp lại.

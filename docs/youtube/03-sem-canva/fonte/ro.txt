@@ -1,0 +1,106 @@
+001| Aceste două bilete au fost făcute fără Canva și fără program de design.
+002| Cel din stânga a durat două minute. Cel din dreapta, zece.
+003| Primul e un model gata făcut, în care scrii doar textul.
+004| Al doilea e montat bucată cu bucată, într-un editor chiar de pe site.
+005| Le facem pe amândouă până la capăt, ca să vezi care ți se potrivește.
+006| Exemplul e inventat: un adăpost de animale trebuie să repare acoperișul.
+007| Va avea o tombolă mare, din ușă în ușă, și una mică, la o cină.
+008| Cea mare e urgentă. Cea mică cere un bilet cu model propriu.
+009| Dacă vrei doar să știi ce să alegi, răspunsul scurt e în ultimul capitol.
+010| Înainte de vânzare, adăpostul a întrebat la primărie de autorizație.
+011| Regulile diferă de la loc la loc, așa că fă și tu la fel.
+012| Începem cu tombola mare. În generator, deschidem opțiunea de la pasul 1:
+013| {t:web_galeria}.
+014| Sunt 25 de modele: Crăciun, Paște, sărbători de vară, școală și fotbal.
+015| Mai sunt și unele bune la orice, cu puțină decorație.
+016| Alege după ocazie, fără să te uiți la culori: le schimbăm imediat.
+017| Pentru adăpost îl alegem pe acesta, care se numește Solidária.
+018| Gândește-te la imprimantă: un fundal deschis consumă mai puțină cerneală.
+019| La {t:web_galeria_tamanho} sunt trei mărimi: 5, 8 sau 10.
+020| Cu 5, biletul e lung, iar rândurile pentru nume sunt late.
+021| Cu 10 e mai mic, dar consumă jumătate din hârtie.
+022| Cel de 8 e la mijloc și puțin mai înalt.
+023| Sunt 250 de bilete de vândut pe la uși. Alegem 10: ajung 25 de coli.
+024| Acum textele. Titlul e Tombola Lăbuțelor, și dedesubt numele adăpostului.
+025| Mostra se schimbă în timp ce scrii. Ce vezi e ce iese.
+026| Poți pune între 3 și 10 premii. Cu cât sunt mai multe, cu atât scrisul scade.
+027| Punem trei: un weekend la țară, o cină și un coș cu fructe.
+028| Alegem data tragerii și scriem prețul fiecărui bilet.
+029| Dacă lași totul gol, site-ul întreabă dacă vrei textele de exemplu.
+030| Citește întrebarea. Nimeni nu vrea să vândă premii inventate.
+031| Uite: numărul e deja de două ori, pe taloan și pe partea mare.
+032| Rândurile pentru nume și telefon sunt și ele gata.
+033| Taloanul, partea din stânga, rămâne la vânzător.
+034| E bine. Apăsăm {t:web_galeria_usar}.
+035| Modelul a devenit șablonul tău, iar pasul 2 e făcut.
+036| Acum îi dăm chipul adăpostului.
+037| La {t:web_cor_numeros} alegem un albastru închis, culoarea siglei.
+038| Evită galbenul și portocaliul deschis, care se citesc prost seara.
+039| Iar dacă tipărești alb-negru, lasă culoarea cum e.
+040| Apoi adăugăm {c:web_logotipo}: PNG sau JPG, până la 2 MB.
+041| Un PNG fără fundal e ideal, pentru că nu lasă un pătrat alb în jur.
+042| Poziția e automată: site-ul caută un loc liber pe bilet.
+043| Poți alege unul din cele patru colțuri și mări sau micșora imaginea.
+044| Imaginea apare pe toate biletele, nu doar pe primul de pe foaie.
+045| Dacă acoperă un număr, apare un avertisment. Micșoreaz-o sau mut-o.
+046| Nu trece peste asta: un număr acoperit e un bilet bun de nimic.
+047| Mai lipsesc numerele: de la 1 la 250. Rezumatul spune 25 de coli.
+048| Activăm și {t:web_marcas}, care arată pe unde să tai.
+049| Deschidem previzualizarea și citim un bilet de la un capăt la altul.
+050| Numele adăpostului e scris bine? Data e corectă? Și prețul?
+051| Dăm un nume fișierului, apăsăm {t:gerar} și descărcăm.
+052| Și gata. De la început până aici au trecut câteva minute.
+053| Dacă îți ajunge atât, oprește videoclipul și du-te la tipărit.
+054| Dar un lucru nu se poate cu aceste modele: să muți piesele.
+055| Pentru cină, adăpostul vrea un bilet cu poza câinelui casei.
+056| Sub galerie e un link spre {t:web_editor}.
+057| Editorul se deschide cu un bilet gata montat și te scutește de muncă.
+058| Are titlu, două premii, data, numărul și un taloan.
+059| Fiecare lucru pe care îl vezi e o piesă și se schimbă separat.
+060| Doar texte, dreptunghiuri, linii, imagini și numărul. Atât.
+061| Apăsăm pe titlu și, alături, schimbăm textul, mărimea și culoarea.
+062| Scriem Cina Acoperișului și mărim puțin scrisul.
+063| La fel cu numele adăpostului, premiile și data.
+064| Ca să muți o piesă, o tragi pur și simplu.
+065| Pe telefon, alege piesa din această listă în loc să o nimerești.
+066| Ne lipsește al treilea premiu. Alegem al doilea și apăsăm un buton:
+067| {t:web_editor_duplicar}. Copia apare alături și schimbăm doar textul.
+068| Acum poza câinelui, cu butonul pentru imagine.
+069| Aici limita e de 1 MB, deci folosește o poză mică.
+070| Dacă acoperă textul, apasă {t:web_editor_tras} până stă la locul ei.
+071| Piesele stau ca foile pe masă: unele sunt peste altele.
+072| La final, alegem dreptunghiul taloanului și îi dăm altă culoare.
+073| Două sau trei culori ajung. Biletul se citește în mână, adesea în grabă.
+074| Ai greșit? {t:web_editor_desfazer} te întoarce, pas cu pas.
+075| În editor e o regulă, una singură, care nu trebuie încălcată.
+076| 0001 trebuie să apară o dată sau, dacă biletul are taloan, de două ori.
+077| Pe el îl înlocuiește generatorul cu numerele reale.
+078| Uite ce se întâmplă dacă pun al treilea număr.
+079| Apare un mesaj, iar butonul de folosit modelul nu mai merge.
+080| Ștergem numărul în plus și totul revine la normal.
+081| În celelalte texte, atenție la cifrele care încep cu zero.
+082| Un telefon cu 000 la mijloc se confundă cu numărul biletului.
+083| Scrie-l legat, fără spații, și problema dispare.
+084| Biletul e gata. Apăsăm {t:web_galeria_usar}.
+085| Ne întoarcem la generator, și de aici știi drumul.
+086| Pasul 1 are modelul nostru, iar pasul 2 e deja făcut.
+087| Sunt 120 de bilete, cinci pe foaie. Ies 24 de coli.
+088| Activăm {t:web_marcas}, dăm un nume fișierului și generăm.
+089| Și cum a fost ceva de muncă, apăsăm {t:web_guardados_guardar}.
+090| Totul rămâne în browserul tău, pentru o altă cină.
+091| Tipărește o foaie la 100 la sută, fără potrivire la pagină, și taie un bilet.
+092| Acum se vede dacă poza a ieșit întunecată sau neclară.
+093| Citește-l cu brațul întins. Dacă nu se vede, scrisul e prea mic.
+094| Deci, care e pentru tine?
+095| Alege galeria dacă te grăbești sau vrei doar să scrii și să tipărești.
+096| Schimbi textul, culoarea numerelor și sigla, și azi ai bilete.
+097| E tot ce le trebuie celor mai multe tombole, și nu e nicio rușine.
+098| Alege editorul dacă vrei să muți piesele sau să pui o poză.
+099| Pornește mereu de la exemplu, nu de la o foaie goală.
+100| Socotește zece minute și încă puțin ca să-l arăți cuiva.
+101| Altcineva vede pe loc greșeala pe care noi n-o mai vedem.
+102| Dacă eziți, începe cu galeria. În două minute știi dacă îți ajunge.
+103| În ambele cazuri, numărul e pe taloan și pe bilet, identic.
+104| În descriere e pagina cu toate modelele, pe ocazii.
+105| Când biletele sunt gata, vezi cum să le tipărești și să le tai bine.
+106| Asta e în videoclipul următor. Ne vedem.

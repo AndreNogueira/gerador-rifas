@@ -1,0 +1,170 @@
+# Two ways to make the ticket
+> Table with two different tickets side by side: one from the gallery and one made in the editor.
+These two tickets were made without Canva and without any design software.
+The one on the left took two minutes. The one on the right took ten.
+The first is a ready-made design, where you only type the text.
+The second was put together piece by piece, in an editor on the site itself.
+> Home page of the site, at the designs.
+We will make both from start to finish, so you know which one suits you.
+The example is made up: an animal shelter that needs to repair its roof.
+It will run a big raffle, door to door, and a small one, at a dinner.
+The big one is urgent. The small one calls for a ticket of its own design.
+If you only want to know which to choose, the short answer is in the last chapter.
+Before selling either one, the shelter asked its local authority about a permit.
+The rules change from place to place, so do the same.
+~ 2
+# The ready-made design
+> Generator page, step 1. Click {t:web_galeria}.
+Let us start with the big raffle. In the generator, we open this option in step 1:
+{t:web_galeria}.
+~ 1
+> Open the list and scroll slowly through the designs.
+There are 25 designs: Christmas, Easter, summer festivals, school and football.
+There are also a few that suit anything, with very little decoration.
+Choose by occasion, and do not worry about the colours: we will change some soon.
+> Choose "Solidária".
+For the shelter we choose this one, which is called Solidária.
+Think of your printer: a light background uses less ink than a dark one.
+> Open {t:web_galeria_tamanho} and show the three options.
+In {t:web_galeria_tamanho} there are three sizes: 5, 8 or 10.
+With 5, the ticket is long, and the lines for the name are wide.
+With 10, it is smaller, but it uses half the paper.
+The one with 8 is in between, and a little taller.
+> Choose 10.
+There are 250 tickets to sell at the door. We choose 10, and 25 sheets will do.
+> Type the title and the organisation, letter by letter.
+Now the text. The title is Happy Paws Raffle, with the shelter's name below it.
+Notice that the sample changes as you type. What you see is what you get.
+> Show {t:web_galeria_n_premios} and type the three prizes.
+You can have 3 to 10 prizes. The more you add, the smaller the letters get.
+We add three: a weekend in the country, a dinner and a basket of fruit.
+> Choose the date on the calendar, in {t:web_galeria_data}. Type the price.
+We choose the date of the draw and type the price of each ticket.
+If you leave it all blank, the site asks whether to use the sample text.
+Read that question. Nobody wants to sell a raffle with invented prizes.
+> Show the sample ticket and point to the number on both parts.
+Look at the ticket: the number is already there twice, once on the stub.
+The lines for the name and the phone number are there as well.
+The stub, which is the part on the left, stays with the seller.
+> Click {t:web_galeria_usar} and wait for the sheet.
+Looks good. We click {t:web_galeria_usar}.
+~ 3
+# The logo and the colours
+> Show the ticks in steps 1 and 2 and the sheet with ten tickets.
+The design is now your template, and step 2 has been done for you.
+Next, let us make it look like the shelter's own.
+> Step 3: open {t:web_cor_numeros} and choose a dark blue.
+In {t:web_cor_numeros} we choose a dark blue, the colour of the logo.
+Avoid yellow and light orange, which are hard to read at night.
+And if you will print in black and white, leave this colour alone.
+> Click {t:web_logotipo} and choose the logo file.
+Then we add the {c:web_logotipo}. It can be a PNG or a JPG, up to 2 MB.
+A PNG with no background is best, as it leaves no white square around it.
+~ 2
+> Show {t:web_logo_posicao} set to automatic and move {t:web_logo_tamanho}.
+The position is automatic: the site looks for a free spot on the ticket.
+You can choose one of the four corners, and make the image bigger or smaller.
+The image goes on every ticket, not just the first one on the sheet.
+> Make it too big, until the warning appears. Go back to the previous size.
+If the image covers a number, a warning appears. Shrink it or change corners.
+Never let this slip through: a ticket with a hidden number is no use.
+~ 1.5
+# Create the big raffle
+> Step 3: {t:de} 1, {t:ate} 250. Point to the summary.
+Now the numbers: from 1 to 250. The summary says 25 sheets of paper.
+> Turn on {t:web_marcas}, at the end of step 1.
+We also turn on {t:web_marcas}, which show you where to cut.
+> Expand the preview.
+We open the preview and read one ticket from end to end.
+Is the shelter's name spelled right? Is the date correct? And the price?
+> Step 4: type the name in {t:nome_ficheiros}, click {t:gerar} and then {t:web_descarregar}.
+We name the file, click {t:gerar} and download it.
+~ 4
+> Show the open PDF, with ten tickets.
+And it is done. From the start to here, it took a few minutes.
+If this is all you need, you can stop the video and go and print.
+But there is one thing these designs do not let you do: move the pieces around.
+~ 1.5
+# Build the ticket in the editor
+> Step 1 of the generator: click {t:web_editor}.
+For the dinner, the shelter wants a ticket with a photo of its house dog.
+Below the gallery there is a link to the {t:web_editor}.
+> The editor opens with a sample ticket.
+The editor opens with a ticket already in place, and that saves a lot of work.
+It has a title, two prizes, the date, the number and a stub.
+Each thing you see is a piece, and you change each piece separately.
+They are only texts, rectangles, lines, images and the number. Nothing else.
+> Click the title. Show the panel beside it: text, size, colour, bold.
+We click the title and, next to it, we change the text, the size and the colour.
+> Type "The Roof Dinner". Increase the size.
+We type The Roof Dinner, and make the letters a little bigger.
+We do the same with the shelter's name, the prizes and the date.
+> Drag the title somewhere else.
+To move a piece, just drag it.
+On a phone, pick the piece from this list instead of trying to tap it.
+> Show the list {t:web_editor_elementos}.
+~ 1.5
+> Select the second prize, click {t:web_editor_duplicar} and drag the copy down.
+We need a third prize. We select the second one and click a button:
+{t:web_editor_duplicar}. The copy appears beside it, and we just change the text.
+> Click + {t:web_editor_imagem} and choose the photo. Drag the corner to make it smaller.
+Now the photo of the dog, with the image button.
+The limit here is 1 MB, so use a small photo.
+> Click {t:web_editor_tras} until the image is behind the text.
+If it covers the text, click {t:web_editor_tras} until it sits right.
+Pieces are stacked like papers on a desk: some lie on top of others.
+> Change the colour of the stub rectangle.
+Finally, we select the stub rectangle and give it another colour.
+Two or three colours are enough. People read a ticket in the hand, in a hurry.
+> Click {t:web_editor_desfazer} and {t:web_editor_refazer}.
+Made a mistake? {t:web_editor_desfazer} goes back, one step at a time.
+~ 1.5
+# The rule about the number
+> Select the 0001 on the stub and then the 0001 on the ticket.
+In the editor there is one rule, and only one, that you cannot break.
+0001 has to appear once or, if the ticket has a stub, twice.
+That is what the generator will replace with the real numbers.
+> Click + {t:web_editor_numero}. The message appears and the button is greyed out.
+Watch what happens if I add a third number.
+A message appears, and the button to use the design stops working.
+> Click {t:web_editor_desfazer}.
+We remove the extra number, and everything goes back to normal.
+In the other texts, be careful with digits that start with a zero.
+A phone number with 000 in the middle looks like a ticket number.
+Write it all together, with no spaces, and the problem goes away.
+~ 1.5
+# Use the design and create the files
+> Click {t:web_galeria_usar}. The generator opens with the design in step 1.
+The ticket is ready. We click {t:web_galeria_usar}.
+~ 3
+We are back in the generator, and from here you know the way.
+Step 1 has our design, and step 2 is already done.
+> {t:ate}: 120. Turn on {t:web_marcas}. Type the name and click {t:gerar}.
+There are 120 tickets, five on each sheet. That makes 24 sheets.
+We turn on {t:web_marcas}, name the file and create it.
+~ 4
+> Click {t:web_guardados_guardar} and type "Dinner".
+And since this took some work, we click {t:web_guardados_guardar}.
+It all stays in your own browser, ready for the next dinner.
+> Print one sheet at 100%. Cut one ticket from each raffle.
+Print one sheet at 100 per cent, not fitted to the page, and cut out a ticket.
+This is when you find out if the photo came out dark or blurry.
+Read it at arm's length. If you cannot, the letters are too small.
+~ 2
+# Which one to choose
+> The two tickets side by side, as at the start.
+So, which of them is for you?
+Choose the gallery if you are in a hurry, or just want to type and print.
+You change the text, the number colour and the logo, and have tickets today.
+It is all most raffles need, and there is no shame in that.
+Choose the editor if you want to move the pieces or add a photo.
+Always start from the sample, not from a blank page.
+Allow ten minutes, and a few more to show it to someone.
+A second person spots at once the mistake we no longer see.
+And if you cannot decide, start with the gallery. In two minutes you will know.
+Either way, the number is on the stub and on the ticket, always the same.
+> End screen: the page with all the designs, with room for the two suggested videos.
+In the description you will find a page with every design, sorted by occasion.
+When your tickets are ready, see how to print and cut them well.
+That is the next video. See you there.
+~ 8

@@ -1,0 +1,111 @@
+001| Bu, numaralı ve koçanlı beş çekiliş biletinden oluşan bir sayfa.
+002| On dakika sonra bunlardan üç yüz tane yapmayı bileceksiniz.
+003| İş basmakla bitmiyor: kaça satacağınızı, hangi numaranın kimde olduğunu
+004| ve kimseyi kuşkulandırmadan çekiliş yapmayı öğreneceksiniz.
+005| {n:app_nome} ile baştan sona bir çekiliş hazırlayacağız.
+006| Tarayıcıda çalışır: hesap açmadan, hiçbir şey kurmadan.
+007| Örneğimiz hayali: bir oyun için yeni kostüm isteyen bir tiyatro grubu.
+008| 300 euro toplamaları gerekiyor ve prömiyere bir ay var.
+009| Bilgisayarı açmadan önce karar verilecek dört şey var.
+010| Birincisi ödüller. Grubun üç ödülü var: bir sepet, bir akşam yemeği, bir kitap.
+011| İkincisi çekiliş tarihi: prömiyer akşamı, seyircinin önünde.
+012| Üçüncüsü izin ve bu sona bırakılamaz.
+013| Çekilişinizin izne bağlı olup olmadığını belediyeden sorun.
+014| Kurallar ülkeye ve çekiliş türüne göre değişir.
+015| Yanıt da haftalar sürebilir.
+016| Bu yüzden önce sorun, sonra satın.
+017| Dördüncü karar fiyat ve tahmin etmenize gerek yok.
+018| Sitede hesapları yapan bir sayfa var: {t:web_calculadora}.
+019| {t:web_calc_custo_premios} alanına 90 euro yazıyoruz, çünkü kitap hediye.
+020| {c:web_calc_outros_custos} alanına kâğıt ve mürekkep için 30 euro yazıyoruz.
+021| Bilet 2 euro ve 300 tane yapacağız.
+022| Geriye dürüst bir soru kalıyor: gerçekte kaç tane satacağız?
+023| Hepsi neredeyse hiç satılmaz, bu yüzden yüzde 70 yazıyoruz.
+024| Hepsi satılırsa grup 600 euro toplar, 480 euro kâr kalır.
+025| Yüzde 70 satılırsa kâr 300 euro. Tam da ihtiyaçları kadar.
+026| Şu sayıya bakın: 60 bilet masrafları karşılamaya yetiyor.
+027| 61. biletten sonra gelen her şey kostümlere.
+028| Kâr yetmeseydi, fiyatı ya da ödülleri şimdi değiştirirdik.
+029| Devam etmeden iki üç fiyat deneyin. Hiçbir maliyeti yok.
+030| Bu düğme, 300 numara hazır girilmiş olarak oluşturucuya götürür.
+031| Sayfada yukarıdan aşağıya numaralanmış dört adım var.
+032| İlki tasarım. Kendi PDF şablonunuz varsa buraya yükleyin.
+033| Bizim yok, o yüzden şu seçeneği açıyoruz:
+034| {t:web_galeria}.
+035| 25 tasarım var: Noel, okul, itfaiyeciler ve yaz için.
+036| Bir tiyatro grubuna Cinema tasarımı yakışır.
+037| {t:web_galeria_tamanho} alanında 5 kalsın: bilet büyük ve okunaklı olur.
+038| Şimdi başlığı, Prömiyer Çekilişi, ve grubun adını yazıyoruz.
+039| Siz yazdıkça bilet gözünüzün önünde değişir.
+040| Sonra üç ödül, büyükten küçüğe.
+041| Kısa yazın: tek satıra sığan ödül daha kolay okunur.
+042| Elinizde olmayan ya da söz almadığınız bir şeyi vaat etmeyin.
+043| Takvimden çekiliş tarihini seçip fiyatı, 2 euro, giriyoruz.
+044| İzninizin numarası varsa burada onun için bir alan var.
+045| Her şey doğru olunca tıklıyoruz: {t:web_galeria_usar}.
+046| 2. adım, yani numaraların yazı tipi, kendiliğinden halloldu.
+047| Sağda da gerçek numaralarla ilk sayfa görünüyor.
+048| 3. adımda numaraları belirtiyoruz: 1'den 300'e.
+049| {t:algarismos} alanı 4, bu yüzden ilk numara 0001 çıkıyor.
+050| Baştaki sıfırlar süs değil: her şeyi doğru sırada tutar.
+051| Numaranın her bilette iki kez yer aldığına dikkat edin.
+052| Biri koçanda, satıcıda kalır. Diğeri alıcıya gider.
+053| Çekiliş günü bir soru çıkarsa bu ikili çözer.
+054| Koçanları sona kadar kimin saklayacağını şimdiden kararlaştırın.
+055| Düz kesmek için {t:web_marcas} seçeneğini de açıyoruz.
+056| Bunlar kenarlardaki kısa çizgiler, makasın yolunu gösterir.
+057| Bu özet ne çıkacağını söyler: 300 numara, 1 PDF, 60 yaprak kâğıt.
+058| Hep okuyun. Fazladan bir sıfır burada yakalanır.
+059| 4. adımda yalnızca dosyalara ad vermek kalıyor. Bu zorunlu.
+060| Oluşturmadan önce önizlemeyi büyütüp bir bileti baştan sona okuyoruz.
+061| Onu satın alacak kişiymiş gibi okuyun.
+062| Başlık doğru mu? Tarih doğru mu? Ödüller sırasıyla mı?
+063| Şimdi düzeltmek bir dakika. Bastıktan sonra 60 yaprak gider.
+064| Her şey yolunda, o hâlde {t:gerar} düğmesine basıyoruz.
+065| Oluşturucu tüm numaraları yazar, sonra dosyayı sayfa sayfa denetler.
+066| Bu yeşil satır çıkınca PDF hazır ve doğrulanmış demektir.
+067| {t:web_descarregar} düğmesine basıyoruz, dosya bilgisayara iner.
+068| Adı, içinde hangi numaraların olduğunu hemen söyler: ilkten sona.
+069| Basarken bir ayar birçok çekilişi mahveder: “Sayfaya sığdır”.
+070| Biletleri küçültür. “Gerçek boyut” ya da yüzde 100 seçin.
+071| Önce tek bir sayfa basın, bir bilet kesip elinize alın.
+072| Okunuyor mu? Ad yazacak yer var mı? O zaman gerisini basın.
+073| Normal kâğıt olur. Biletler cepte gezecekse daha kalın kâğıt kullanın.
+074| Her seferinde bir yaprak kesin ve biletleri hemen sıraya koyun.
+075| Bir deste yaprağı birden keserseniz numaralar beşer beşer atlar.
+076| Şimdi birçok çekilişin karıştığı yere geldik: satış.
+077| {c:web_folha_controlo} düğmesi tüm numaraların basılacak listesini verir.
+078| Her satırda ad, iletişim ve ödeme işareti için yer var.
+079| Grupta on satıcı var, her biri art arda 30 bilet alıyor.
+080| Birincisi 1'den 30'a, ikincisi 31'den 60'a, böyle gider.
+081| Kimin hangi desteyi aldığını not edin. Para eksikse kime soracağınız bellidir.
+082| Koçanları parayla birlikte çekilişten birkaç gün önce geri isteyin.
+083| Bilgisayarı seçenler için: {c:web_exportar_csv}. Excel'de açılır.
+084| Sayfayı kapatmadan önce {t:web_guardados_guardar} düğmesine basın.
+085| Daha fazla bilet gerekirse her şeyi bıraktığınız gibi bulursunuz.
+086| Prömiyer günü geldi. Grup 1'den 240'a kadar 240 bilet sattı.
+087| {t:web_sorteio} sayfasını açıp 1'den 300'e yazıyoruz.
+088| {t:web_saltar} alanında satılmayanları, 241'den 300'e, çıkarıyoruz.
+089| Kodu istemeden listeyi kapatıyoruz: liste değişirse sonuç değişir.
+090| Üç ödül var, o yüzden üç numara istiyoruz.
+091| En önemlisi eksik: {t:web_sorteio_semente}.
+092| Sonucu bu kod belirler, bu yüzden gruptan kimse onu seçemez.
+093| Bu düğme kodu drand'dan, herkese açık bir rastgele sayı kaynağından alır.
+094| Grup saati satıştan önce duyurdu, satış da kapandı.
+095| Şimdi sıra geldi: {t:web_sorteio_sortear}.
+096| İlk numara sepeti, ikinci yemeği, üçüncü kitabı kazanır.
+097| Bağlantıyı kopyalayıp mesaj grubuna ve salonun kapısına koyuyoruz.
+098| Onunla herkes çekilişi evde tekrarlayabilir.
+099| Aynı veriler hep aynı sonucu verir. Sözümüze güvenmeniz gerekmez.
+100| Sahnede bir an isterseniz {t:web_cartao_titulo} da hazırlayın.
+101| Gecenin sonunda hesap: 2 eurodan 240 bilet, 480 euro eder.
+102| {t:web_reconciliar_titulo} bölümüne satılanı ve kasadakini yazıyoruz.
+103| Tutuyor. 120 euro masraf çıkınca kostümlere 360 euro kalıyor.
+104| Yarın siz de yapabilin diye bir kez daha geçelim.
+105| İzni sorun, hesabı yapın, tasarımı ancak ondan sonra seçin.
+106| Önizlemeyi sakince okuyun ve bir deneme sayfası basın.
+107| Kimin hangi desteyi aldığını yazın, koçanları sona kadar saklayın.
+108| Çekilişin saatini de ilk bileti satmadan önce duyurun.
+109| Oluşturucunun ve tüm hesaplı bir örneğin bağlantısı açıklamada.
+110| Canva'da hazır tasarımınız varsa sıradaki video sizin için.
+111| Çekilişinizde bol şans!

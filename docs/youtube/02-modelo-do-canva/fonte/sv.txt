@@ -1,0 +1,105 @@
+001| Din lott är designad i Canva och ser fin ut. Nu saknas numren.
+002| Du kan kopiera sidan, ändra 0001 till 0002 och göra det fyrahundra gånger.
+003| Eller så designar du bara en lott och låter generatorn göra resten.
+004| I den här videon gör vi det senare, från Canva till utskrivet ark.
+005| Exemplet är påhittat: en scoutkår vill köpa ett tält.
+006| De ska sälja 400 lotter, med en design som redan finns i Canva.
+007| Du behöver två filer: lotten och en rad med tio siffror.
+008| Du behöver inte kunna designa, eller betala ett tryckeri för numreringen.
+009| På slutet tittar vi på de vanligaste felen och meddelandet för varje.
+010| Skapa i Canva en sida i lottstorlek, inte i arkstorlek.
+011| Ett bra mått är 19 gånger 5,5 centimeter. Fem får plats på ett A4.
+012| Lotten har två delar. Till vänster talongen, som säljaren sparar.
+013| Till höger huvuddelen, som följer med köparen.
+014| Lämna två tomma rader på talongen för namn och kontakt.
+015| Och inget nära kanten: ett snett klipp får inte ta några bokstäver.
+016| Nu steget som får allt att funka: skriv 0001 i en textruta.
+017| Lägg den precis där numret ska sitta, i slutligt typsnitt och storlek.
+018| Skriv 0001 en gång till på talongen. Roterat går också bra.
+019| Båda byts samtidigt, alltid mot samma nummer.
+020| Det paret visar på dragningsdagen vem vinstlotten tillhör.
+021| En regel utan undantag: 0001 måste vara text, aldrig en bild.
+022| Sitter numret i ett foto kan generatorn inte läsa det.
+023| Ge varje nummer en egen ruta, skild från andra ord.
+024| Lämna lite luft runt om. Fyra siffror räcker till 9999.
+025| Andra siffror i designen, som datum eller pris, står kvar som de är.
+026| Kolla också att lotten säger vem som ordnar och när dragningen sker.
+027| Och fråga kommunen om lotteriet kräver tillstånd, innan du säljer.
+028| Generatorn skriver numren i typsnittet från din design.
+029| Då behöver den se hur alla tio siffror ser ut i det typsnittet.
+030| Lotten visar bara noll och ett. De andra åtta saknas.
+031| Gör därför en andra, separat sida och skriv bara: 0123456789.
+032| Använd exakt samma typsnitt som numret på lotten.
+033| Och är det fetstil på lotten måste det vara fetstil här också.
+034| Färg och storlek spelar ingen roll. Det är siffrornas form som räknas.
+035| Går det inte med PDF duger en PNG- eller JPG-bild med alla tio.
+036| Sätt dem då på en rad, i ordning och utan att de rör vid varandra.
+037| Gör den stor, för en liten bild får suddiga kanter i tryck.
+038| Men PDF vinner alltid: den är skarp i alla storlekar.
+039| Glömmer du det här har steg 2 i generatorn en hjälp med reglerna.
+040| Nu tar vi ut båda filerna ur Canva, på samma sätt.
+041| Klicka på ”Dela”, sedan ”Ladda ner” och välj ”PDF för utskrift”.
+042| Slå inte på skärmärken i Canva. Generatorn lägger dit egna.
+043| Ge filerna namn du känner igen, som lott och siffror.
+044| Byter du plats på dem får du ett fel direkt. Mer om det strax.
+045| Så ligger lott och siffror sida vid sida, redo för nästa steg.
+046| Annat program? Det går också, om det exporterar en PDF med text.
+047| Vi öppnar appen {n:app_nome} och väljer lottfilen i steg 1.
+048| En bock visas, och bredvid: en lott, med numret 0001.
+049| I steg 2 väljer vi filen med siffrorna.
+050| En bock till, med namnet på typsnittet från din PDF.
+051| Och arket syns till höger: fem lotter med fem olika nummer.
+052| Du designade bara en. Generatorn fyllde arket med kopior.
+053| Och på varje ändrade den numret på både talong och lott.
+054| Här ändrar du papper, marginal och antal lotter per ark.
+055| Över 24 varnar sidan: de blir små och svåra att klippa.
+056| Vi slår på {t:web_marcas}, för att veta var vi ska klippa.
+057| I steg 3 ber vi om numren 1 till 400.
+058| Vi behåller {t:modo_varios}, med högst 300 nummer per fil.
+059| Det blir två: en upp till 300 och en med de hundra som är kvar.
+060| Vill du ha allt i ett, välj {t:modo_unico}.
+061| Två har en fördel: krånglar skrivaren gör du bara om den ena.
+062| Sammanfattningen bekräftar: 400 nummer, på 80 pappersark.
+063| Skriver du priset, en euro, ser du vad det ger om allt säljs.
+064| Vinster och papper är inte avdragna, så fira inte än.
+065| Stanna upp och zooma in i förhandsvisningen.
+066| Jämför siffrorna med dem i din design. Är det samma typsnitt?
+067| Sitter numret rätt utan att täcka något? Även på talongen?
+068| Är något snett, gå tillbaka till Canva, rätta och ladda upp igen.
+069| Stämmer allt, döp filerna och klicka på {t:gerar}.
+070| De två filerna kommer i en ZIP. Varje namn visar sina nummer.
+071| Vi framkallar felen, så du vet vad du gör när de dyker upp.
+072| Första felet: hittade inte exempelnumren.
+073| Här bytte jag plats på filerna: siffrorna där lotten skulle vara.
+074| Ingen förväxling? Då är 0001 en bild. Skriv det som text i Canva.
+075| Kolla också att du skrev 0001 med nollorna, inte bara 1.
+076| Andra felet: filen kunde inte öppnas som PDF.
+077| Det händer när lotten laddats ner från Canva som bild.
+078| Ladda ner den igen och välj ”PDF för utskrift”.
+079| Det tredje är inget fel utan en varning: typsnittet skiljer sig.
+080| Du kan fortsätta, men numren passar inte till designen.
+081| Gå tillbaka till andra filen och rätta typsnitt eller fetstil.
+082| Regeln är alltid densamma: rätta i Canva och ladda upp igen.
+083| Har du redan ett helt ark med flera lotter i Canva? Det går också.
+084| Skriv olika nummer på varje: 0001, 0002, 0003 och så vidare.
+085| Varje nummer står två gånger: på talongen och på lotten.
+086| Generatorn räknar lotterna på sidan och behåller din layout.
+087| Men du tappar vissa val, som logotyp eller skärmärken.
+088| Börjar du nu, designa bara en lott. Det är mindre jobb.
+089| Och byter du papper ordnas arket om av sig självt.
+090| Vid utskrift, välj ”Verklig storlek” eller 100 procent.
+091| Skriv ut ett ark först och mät en lott: ungefär 19 centimeter.
+092| Skriv sedan ut de andra 79.
+093| Klipp ett ark i taget, så att numren håller ordningen.
+094| Och gör buntar om tjugo eller femtio, med intervallet överst.
+095| Innan du går, klicka på {t:web_guardados_guardar} och skriv ett namn.
+096| Lott, siffror och val sparas i din egen webbläsare.
+097| Nästa år: ändra datum i Canva, ladda upp nya lotten, klart.
+098| Kort sammanfattning.
+099| En lott med 0001 som text, på talongen och på huvuddelen.
+100| En andra sida med 0123456789 i samma typsnitt.
+101| Färg och storlek på den andra sidan räknas inte.
+102| Båda som PDF för utskrift. Resten är så många nummer du vill.
+103| Länken till generatorn och en guide om numrering finns i beskrivningen.
+104| Inget Canva? Nästa video visar hur du gör lotten utan det.
+105| Tills dess, lycka till med försäljningen.

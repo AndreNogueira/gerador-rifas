@@ -1,0 +1,111 @@
+001| To arkusz z pięcioma ponumerowanymi losami, każdy z odcinkiem.
+002| Za dziesięć minut zrobisz takich trzysta.
+003| I nie tylko wydrukujesz: dowiesz się, jaką dać cenę, kto ma który numer
+004| i jak losować, żeby nikt nie wątpił w wynik.
+005| Zrobimy całą loterię od początku do końca, a pomoże {n:app_nome}.
+006| Działa w przeglądarce, bez konta i bez instalowania.
+007| Nasz przykład jest zmyślony: grupa teatralna chce nowych kostiumów do sztuki.
+008| Musi zebrać 300 euro, a do premiery został miesiąc.
+009| Zanim otworzysz komputer, trzeba ustalić cztery rzeczy.
+010| Po pierwsze nagrody. Grupa ma trzy: kosz, kolację i książkę.
+011| Po drugie data losowania: w dniu premiery, przy publiczności.
+012| Po trzecie zezwolenie, i tego nie można odkładać na koniec.
+013| Zapytaj w urzędzie gminy, czy twoja loteria wymaga zezwolenia.
+014| Przepisy zależą od kraju i od rodzaju loterii.
+015| A na odpowiedź można czekać tygodnie.
+016| Dlatego najpierw pytaj, potem sprzedawaj.
+017| Czwarta decyzja to cena, i nie trzeba jej zgadywać.
+018| Na stronie jest {t:web_calculadora}, który liczy za ciebie.
+019| W polu {t:web_calc_custo_premios} wpisujemy 90 euro: książka to darowizna.
+020| W polu {c:web_calc_outros_custos} 30 euro, na papier i tusz.
+021| Los kosztuje 2 euro, a zrobimy ich 300.
+022| Zostaje uczciwe pytanie: ile naprawdę sprzedamy?
+023| Rzadko sprzedaje się wszystko, więc wpisujemy 70 procent.
+024| Przy komplecie grupa zbiera 600 euro, z czego 480 to zysk.
+025| Przy 70 procentach zysk to 300 euro. Dokładnie tyle, ile trzeba.
+026| I spójrz na tę liczbę: 60 losów wystarczy, by pokryć koszty.
+027| Od losu 61 wszystko, co wpłynie, idzie na kostiumy.
+028| Gdyby zysk był za mały, teraz zmienilibyśmy cenę losu albo nagrody.
+029| Wypróbuj dwie, trzy ceny, zanim pójdziesz dalej. To nic nie kosztuje.
+030| Ten przycisk prowadzi do generatora, z wpisanymi już 300 numerami.
+031| Strona ma cztery kroki, ponumerowane od góry do dołu.
+032| Pierwszy to wzór. Masz szablon w PDF? Wgrywasz go tutaj.
+033| My nie mamy, więc otwieramy tę opcję:
+034| {t:web_galeria}.
+035| Jest 25 wzorów: na święta, dla szkoły, dla strażaków, na lato.
+036| Dla grupy teatralnej dobrze pasuje wzór Cinema.
+037| W polu {t:web_galeria_tamanho} zostawiamy 5: losy duże i czytelne.
+038| Teraz tytuł, Loteria premierowa, i nazwa grupy.
+039| W miarę pisania los zmienia się na twoich oczach.
+040| Potem trzy nagrody, od największej do najmniejszej.
+041| Pisz krótko: nagrodę w jednej linii łatwiej przeczytać.
+042| I nie obiecuj niczego, czego nie masz albo nie masz obiecanego.
+043| Wybieramy datę losowania w kalendarzu i cenę, 2 euro.
+044| Jeśli zezwolenie ma numer, jest na niego pole.
+045| Gdy wszystko się zgadza, klikamy {t:web_galeria_usar}.
+046| Krok 2, czyli czcionka numerów, zrobił się sam.
+047| A po prawej jest już pierwszy arkusz, z prawdziwymi numerami.
+048| W kroku 3 mówimy, jakie numery chcemy: od 1 do 300.
+049| Pole {t:algarismos} ma wartość 4, więc pierwszy to 0001.
+050| Zera na początku to nie ozdoba: trzymają wszystko w dobrej kolejności.
+051| Zauważ, że numer pojawia się na każdym losie dwa razy.
+052| Jeden zostaje na odcinku u sprzedawcy. Drugi idzie z kupującym.
+053| Gdy w dniu losowania jest wątpliwość, ta para ją rozstrzyga.
+054| Ustalcie więc już teraz, kto do końca trzyma odcinki.
+055| Włączamy też {t:web_marcas}, żeby ciąć prosto.
+056| To krótkie kreski na marginesach, które pokazują, gdzie ciąć.
+057| Podsumowanie mówi, co wyjdzie: 300 numerów, 1 PDF, 60 kartek papieru.
+058| Zawsze je czytaj. Tu wyłapiesz jedno zero za dużo.
+059| W kroku 4 zostaje nazwać pliki. To pole jest wymagane.
+060| Przed generowaniem powiększamy podgląd i czytamy cały los.
+061| Przeczytaj go oczami kupującego.
+062| Tytuł się zgadza? Data? Nagrody w dobrej kolejności?
+063| Poprawka teraz to minuta. Po druku to 60 kartek.
+064| Wszystko gra, więc klikamy {t:gerar}.
+065| Generator wpisuje wszystkie numery, a potem sprawdza plik strona po stronie.
+066| Gdy pojawi się ta zielona linia, PDF jest gotowy i sprawdzony.
+067| Klikamy {t:web_descarregar} i plik jest na komputerze.
+068| Nazwa od razu mówi, jakie numery są w środku, od pierwszego do ostatniego.
+069| Przy druku jedno ustawienie psuje wiele loterii: „Dopasuj do strony”.
+070| Ono zmniejsza losy. Wybierz „Rozmiar rzeczywisty” albo 100 procent.
+071| Najpierw wydrukuj jedną kartkę, wytnij los i weź go do ręki.
+072| Czytelny? Jest miejsce na nazwisko? To drukuj resztę.
+073| Zwykły papier wystarczy. Jeśli losy trafią do kieszeni, weź grubszy.
+074| Tnij po jednej kartce i od razu układaj losy po kolei.
+075| Jeśli tniesz cały stos naraz, numery skaczą co pięć.
+076| Teraz moment, w którym wiele loterii się gubi: sprzedaż.
+077| Przycisk {c:web_folha_controlo} daje listę wszystkich numerów do druku.
+078| Każdy wiersz ma miejsce na nazwisko, kontakt i znak, kto zapłacił.
+079| Grupa ma dziesięciu sprzedawców, każdy bierze 30 kolejnych losów.
+080| Pierwszy bierze od 1 do 30, drugi od 31 do 60, i tak dalej.
+081| Zapisz, kto wziął który plik losów. Brakuje pieniędzy? Wiesz, kogo pytać.
+082| Odbierz odcinki razem z pieniędzmi kilka dni przed losowaniem.
+083| Wolisz komputer? {c:web_exportar_csv} otwiera się w Excelu.
+084| A zanim zamkniesz stronę, kliknij {t:web_guardados_guardar}.
+085| Gdy będzie trzeba więcej losów, znajdziesz wszystko tak, jak było.
+086| Nadszedł dzień premiery. Grupa sprzedała 240 losów, od 1 do 240.
+087| Otwieramy stronę {t:web_sorteio} i wpisujemy od 1 do 300.
+088| W polu {t:web_saltar} usuwamy niesprzedane, od 241 do 300.
+089| Listę zamykamy przed pobraniem kodu, bo jej zmiana zmienia wynik.
+090| Są trzy nagrody, więc losujemy trzy numery.
+091| Brakuje najważniejszego: {t:web_sorteio_semente}.
+092| Ten kod decyduje o wyniku, więc nikt z grupy nie może go wybrać.
+093| Ten przycisk pobiera go z drand, publicznego źródła liczb losowych.
+094| Godzinę ogłoszono przed sprzedażą, a sprzedaż jest już zamknięta.
+095| Teraz: {t:web_sorteio_sortear}.
+096| Pierwszy numer wygrywa kosz, drugi kolację, trzeci książkę.
+097| Kopiujemy link na czat grupy i wieszamy go na drzwiach sali.
+098| Dzięki niemu każdy może powtórzyć losowanie w domu.
+099| Te same dane zawsze dają ten sam wynik. Nie trzeba nam wierzyć na słowo.
+100| Chcesz momentu na scenie? Przyda się jeszcze {t:web_cartao_titulo}.
+101| Na koniec wieczoru rachunek: 240 losów po 2 euro to 480 euro.
+102| W sekcji {t:web_reconciliar_titulo} wpisujemy sprzedaż i kasę.
+103| Zgadza się. Po 120 euro kosztów zostaje 360 euro na kostiumy.
+104| Powtórzmy, żeby jutro zrobić to samodzielnie.
+105| Zapytaj o zezwolenie, policz i dopiero potem wybierz wzór.
+106| Spokojnie przeczytaj podgląd i wydrukuj kartkę próbną.
+107| Zapisz, kto bierze który plik, i trzymaj odcinki do końca.
+108| I ogłoś godzinę losowania, zanim sprzedasz pierwszy los.
+109| Link do generatora i do przykładu z obliczeniami jest w opisie.
+110| Masz już wzór zrobiony w Canva? Następny film jest dla ciebie.
+111| Powodzenia z twoją loterią.

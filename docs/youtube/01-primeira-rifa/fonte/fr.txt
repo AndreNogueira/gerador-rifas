@@ -1,0 +1,111 @@
+001| Voici une feuille avec cinq billets de tombola numérotés, avec talon.
+002| Dans dix minutes, vous saurez en faire trois cents comme ceux-là.
+003| Et pas seulement imprimer : vous saurez quel prix fixer, qui a chaque numéro
+004| et comment tirer au sort sans que personne doute du résultat.
+005| Nous allons faire une tombola de A à Z avec le {n:app_nome}.
+006| Il marche dans le navigateur, sans compte et sans rien installer.
+007| Notre cas est inventé : une troupe de théâtre veut des costumes neufs.
+008| Elle doit réunir trois cents euros, un mois avant la première.
+009| Avant d'ouvrir l'ordinateur, il y a quatre choses à décider.
+010| D'abord les lots. La troupe en a trois : un panier, un dîner et un livre.
+011| Ensuite la date du tirage : le soir de la première, devant le public.
+012| Puis l'autorisation, et celle-là ne peut pas attendre la fin.
+013| Demandez à la mairie si votre tombola a besoin d'une autorisation.
+014| Les règles changent selon le pays et le type de tombola.
+015| La réponse peut prendre des semaines.
+016| Donc demandez d'abord, et vendez ensuite.
+017| La quatrième décision, c'est le prix, et inutile de deviner.
+018| La page {t:web_calculadora} du site fait les comptes.
+019| Dans {t:web_calc_custo_premios}, 90 euros : le livre a été offert.
+020| Dans {c:web_calc_outros_custos}, 30 euros pour papier et encre.
+021| Le billet coûte 2 euros, et nous en ferons 300.
+022| Reste une question honnête : combien allons-nous vraiment en vendre ?
+023| On vend rarement tout, alors nous mettons 70 pour cent.
+024| Si tout part, la troupe reçoit 600 euros et gagne 480.
+025| À 70 pour cent, le bénéfice est de 300 euros. Juste ce qu'il faut.
+026| Et notez ce chiffre : 60 billets suffisent pour couvrir les coûts.
+027| À partir du billet 61, tout ce qui rentre va aux costumes.
+028| Si le bénéfice ne suffisait pas, on changerait le prix ou les lots.
+029| Essayez deux ou trois prix avant d'avancer. Ça ne coûte rien.
+030| Ce bouton mène au générateur, avec les 300 numéros déjà saisis.
+031| La page a quatre étapes, numérotées de haut en bas.
+032| D'abord le dessin. Si vous avez un modèle en PDF, importez-le ici.
+033| Nous n'en avons pas, alors nous ouvrons cette option :
+034| {t:web_galeria}.
+035| Il y a 25 dessins : pour Noël, l'école, les pompiers, l'été.
+036| Pour une troupe de théâtre, le dessin Cinema convient bien.
+037| Dans {t:web_galeria_tamanho}, gardons 5 : de grands billets, bien lisibles.
+038| Saisissons le titre, Tombola de la Première, et le nom de la troupe.
+039| Pendant que vous tapez, le billet change sous vos yeux.
+040| Puis les trois lots, du plus gros au plus petit.
+041| Soyez bref : un lot qui tient sur une ligne se lit mieux.
+042| Ne promettez rien que vous n'ayez pas déjà, ou convenu avec quelqu'un.
+043| Choisissons la date du tirage au calendrier et le prix, 2 euros.
+044| Si l'autorisation a un numéro, ce champ sert à l'écrire.
+045| Quand tout est bon, on clique sur {t:web_galeria_usar}.
+046| L'étape 2, la police des numéros, s'est faite toute seule.
+047| Et à droite, la première feuille apparaît, avec de vrais numéros.
+048| À l'étape 3, on indique les numéros voulus : de 1 à 300.
+049| Le champ {t:algarismos} est à 4, donc le premier sort 0001.
+050| Les zéros devant ne sont pas décoratifs : ils gardent le bon ordre.
+051| Notez que le numéro apparaît deux fois sur chaque billet.
+052| L'un reste au talon, chez le vendeur. L'autre part avec l'acheteur.
+053| En cas de doute le jour du tirage, cette paire tranche.
+054| Décidez donc tout de suite qui garde les talons jusqu'à la fin.
+055| Activons aussi {t:web_marcas}, pour couper droit.
+056| De petits traits dans les marges montrent où passer les ciseaux.
+057| Le résumé dit ce qui sortira : 300 numéros, 1 PDF, 60 feuilles.
+058| Lisez-le toujours. C'est là qu'on repère un zéro de trop.
+059| À l'étape 4, il reste à nommer les fichiers. C'est obligatoire.
+060| Avant de générer, agrandissons l'aperçu et lisons un billet entier.
+061| Lisez-le comme si vous étiez l'acheteur.
+062| Le titre est juste ? La date aussi ? Les lots sont dans l'ordre ?
+063| Corriger maintenant prend une minute. Une fois imprimé, 60 feuilles.
+064| Tout va bien, alors on clique sur {t:gerar}.
+065| Le générateur écrit les numéros puis vérifie le fichier page par page.
+066| Quand cette ligne verte apparaît, le PDF est prêt et vérifié.
+067| On clique sur {t:web_descarregar}, et le fichier est enregistré.
+068| Le nom dit quels numéros il contient, du premier au dernier.
+069| À l'impression, une erreur gâche des tombolas : « Ajuster à la page ».
+070| Elle rétrécit les billets. Choisissez « Taille réelle », ou 100 %.
+071| Imprimez d'abord une seule feuille, coupez un billet et prenez-le.
+072| Lisible ? De la place pour le nom ? Alors imprimez le reste.
+073| Le papier ordinaire suffit. Pour les poches, prenez plus épais.
+074| Coupez une feuille à la fois et rangez les billets dans l'ordre.
+075| Si vous coupez une pile d'un coup, les numéros sautent de 5 en 5.
+076| Voici la partie où beaucoup de tombolas s'embrouillent : la vente.
+077| Le bouton {c:web_folha_controlo} liste les numéros à imprimer.
+078| Chaque ligne a la place du nom, du contact et du paiement.
+079| La troupe compte dix vendeurs, chacun avec 30 billets à la suite.
+080| Le premier prend de 1 à 30, le deuxième de 31 à 60, etc.
+081| Notez qui prend chaque liasse, au cas où il manquerait de l'argent.
+082| Récupérez talons et argent quelques jours avant le tirage.
+083| Sur ordinateur, utilisez {c:web_exportar_csv}, qui s'ouvre dans Excel.
+084| Avant de fermer, cliquez sur {t:web_guardados_guardar}.
+085| Ainsi, pour refaire des billets, vous retrouvez tout tel quel.
+086| Le soir de la première, la troupe a vendu 240 billets, de 1 à 240.
+087| Ouvrons la page {t:web_sorteio} et saisissons de 1 à 300.
+088| Dans {t:web_saltar}, on enlève les invendus, de 241 à 300.
+089| On fige la liste avant le code : la changer change le résultat.
+090| Comme il y a trois lots, on demande trois numéros.
+091| Il manque l'essentiel : le {t:web_sorteio_semente}.
+092| Ce code décide du résultat : personne dans la troupe ne le choisit.
+093| Ce bouton va le chercher chez drand, source publique de hasard.
+094| L'heure a été annoncée avant la vente, et la vente est déjà close.
+095| Cette fois : {t:web_sorteio_sortear}.
+096| Le premier numéro gagne le panier, le deuxième le dîner, puis le livre.
+097| On met le lien dans le groupe de messages et sur la porte de la salle.
+098| Avec lui, chacun peut refaire le tirage chez soi.
+099| Mêmes données, même résultat. Pas besoin de nous croire sur parole.
+100| Pour un moment sur scène, faites aussi la {t:web_cartao_titulo}.
+101| En fin de soirée, les comptes : 240 billets à 2 euros font 480 euros.
+102| Dans {t:web_reconciliar_titulo}, on note les ventes et la caisse.
+103| C'est juste. Moins 120 de coûts, restent 360 euros pour les costumes.
+104| Récapitulons, pour que vous puissiez le refaire demain.
+105| Voyez l'autorisation, faites les comptes, puis choisissez le dessin.
+106| Lisez l'aperçu calmement et imprimez une feuille d'essai.
+107| Notez qui prend chaque liasse et gardez les talons jusqu'à la fin.
+108| Et annoncez l'heure du tirage avant de vendre le premier billet.
+109| Le lien du générateur et d'un exemple complet est dans la description.
+110| Si vous avez un dessin fait sur Canva, la prochaine vidéo est pour vous.
+111| Bonne chance pour votre tombola.

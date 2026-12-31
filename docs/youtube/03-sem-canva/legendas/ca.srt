@@ -1,0 +1,524 @@
+1
+00:00:00,000 --> 00:00:05,663
+Aquestes dues butlletes s'han fet
+sense Canva ni cap programa de disseny.
+
+2
+00:00:05,743 --> 00:00:09,970
+La de l'esquerra va costar dos
+minuts. La de la dreta, deu.
+
+3
+00:00:10,050 --> 00:00:14,579
+La primera és un disseny ja fet,
+on només s'escriu el text.
+
+4
+00:00:14,659 --> 00:00:19,944
+La segona es va muntar peça a peça,
+en un editor del mateix web.
+
+5
+00:00:20,024 --> 00:00:24,629
+Farem les dues fins al final,
+per saber quina us va millor.
+
+6
+00:00:24,709 --> 00:00:30,522
+L'exemple és inventat: un refugi
+d'animals que ha d'arreglar la teulada.
+
+7
+00:00:30,602 --> 00:00:35,963
+Farà una rifa gran, de porta en
+porta, i una petita, en un sopar.
+
+8
+00:00:36,043 --> 00:00:41,328
+La gran té pressa. La petita demana
+una butlleta amb disseny propi.
+
+9
+00:00:41,408 --> 00:00:46,844
+Si només voleu saber quina triar,
+la resposta curta és a l'últim capítol.
+
+10
+00:00:46,924 --> 00:00:52,662
+Abans de vendre, el refugi va preguntar
+a l'ajuntament per la llicència.
+
+11
+00:00:52,742 --> 00:00:58,700
+Les normes canvien d'un lloc a
+l'altre, així que feu el mateix.
+
+12
+00:00:59,200 --> 00:01:04,571
+Comencem per la rifa gran. Al generador,
+obrim aquesta opció del pas 1:
+
+13
+00:01:04,651 --> 00:01:08,998
+«No té plantilla?
+Trieu un disseny ja fet».
+
+14
+00:01:09,078 --> 00:01:14,449
+Són 25 dissenys: Nadal, Pasqua,
+festes d'estiu, escola i futbol.
+
+15
+00:01:14,529 --> 00:01:19,044
+També n'hi ha que serveixen
+per a tot, amb poca decoració.
+
+16
+00:01:19,124 --> 00:01:24,495
+Trieu per l'ocasió, sense mirar
+els colors: ara els canviarem.
+
+17
+00:01:24,575 --> 00:01:28,701
+Per al refugi triem aquest,
+que es diu Solidária.
+
+18
+00:01:28,781 --> 00:01:34,230
+Penseu en la impressora: un fons clar
+gasta menys tinta que un de fosc.
+
+19
+00:01:34,310 --> 00:01:38,591
+A «Butlletes per full A4»
+hi ha tres mides: 5, 8 o 10.
+
+20
+00:01:38,671 --> 00:01:43,575
+Amb 5, la butlleta és llarga i
+les línies per al nom són amples.
+
+21
+00:01:43,655 --> 00:01:47,469
+Amb 10 és més petita,
+però gasta la meitat de paper.
+
+22
+00:01:47,549 --> 00:01:50,895
+La de 8 queda al mig,
+i és una mica més alta.
+
+23
+00:01:50,975 --> 00:01:56,502
+Són 250 butlletes per vendre a
+les portes. En triem 10: 25 fulls.
+
+24
+00:01:56,582 --> 00:02:02,655
+Ara els textos. El títol és Rifa dels
+Peluts, i a sota, el nom del refugi.
+
+25
+00:02:02,735 --> 00:02:08,106
+La mostra canvia mentre escriviu.
+El que veieu és el que sortirà.
+
+26
+00:02:08,186 --> 00:02:14,102
+Podeu posar de 3 a 10 premis.
+Com més n'hi ha, més petita la lletra.
+
+27
+00:02:14,182 --> 00:02:19,787
+En posem tres: un cap de setmana al camp,
+un sopar i un cistell de fruita.
+
+28
+00:02:19,867 --> 00:02:24,927
+Triem la data del sorteig i
+escrivim el preu de cada butlleta.
+
+29
+00:02:25,007 --> 00:02:30,846
+Si ho deixeu en blanc, el web pregunta
+si voleu els textos d'exemple.
+
+30
+00:02:30,926 --> 00:02:36,453
+Llegiu la pregunta. Ningú no
+vol vendre premis inventats.
+
+31
+00:02:36,533 --> 00:02:42,605
+Mireu: el número ja hi és dues
+vegades, al taló i a la part gran.
+
+32
+00:02:42,685 --> 00:02:46,732
+Les línies per al nom i el
+telèfon també vénen fetes.
+
+33
+00:02:46,812 --> 00:02:51,093
+El taló, la part de l'esquerra,
+es queda amb qui ven.
+
+34
+00:02:51,173 --> 00:02:56,100
+Està bé. Cliquem «Fes
+servir aquesta plantilla».
+
+35
+00:02:57,600 --> 00:03:02,400
+El disseny ara és la vostra
+plantilla, i el pas 2 ja està fet.
+
+36
+00:03:02,480 --> 00:03:05,520
+Ara li donarem l'aire del refugi.
+
+37
+00:03:05,600 --> 00:03:10,800
+A «Color dels números» triem un
+blau fosc, el color del logotip.
+
+38
+00:03:10,880 --> 00:03:15,600
+Eviteu el groc i el taronja clar,
+que es llegeixen malament de nit.
+
+39
+00:03:15,680 --> 00:03:20,480
+I si imprimireu en blanc i negre,
+deixeu aquest color com està.
+
+40
+00:03:20,560 --> 00:03:26,000
+Després afegim el «Logotip»:
+PNG o JPG, fins a 2 MB.
+
+41
+00:03:26,080 --> 00:03:33,340
+Un PNG sense fons és ideal, perquè
+no deixa un quadrat blanc al voltant.
+
+42
+00:03:33,840 --> 00:03:39,440
+La posició és automàtica: el web
+busca un lloc lliure a la butlleta.
+
+43
+00:03:39,520 --> 00:03:44,880
+Podeu triar un dels quatre cantons
+i fer la imatge més gran o petita.
+
+44
+00:03:44,960 --> 00:03:50,080
+La imatge surt a totes les butlletes,
+no només a la primera del full.
+
+45
+00:03:50,160 --> 00:03:56,000
+Si tapa un número, surt un avís.
+Feu-la petita o canvieu de cantó.
+
+46
+00:03:56,080 --> 00:04:03,020
+No ho deixeu passar mai: un número
+tapat és una butlleta que no serveix.
+
+47
+00:04:03,100 --> 00:04:07,864
+Falten els números: de l'1 al 250.
+El resum diu 25 fulls de paper.
+
+48
+00:04:07,944 --> 00:04:13,093
+Activem també «Marques de tall»,
+que mostren on tallar.
+
+49
+00:04:13,173 --> 00:04:18,245
+Obrim la previsualització i
+llegim una butlleta de cap a cap.
+
+50
+00:04:18,325 --> 00:04:23,089
+El nom del refugi està bé?
+La data és correcta? I el preu?
+
+51
+00:04:23,169 --> 00:04:30,052
+Posem nom al fitxer, cliquem
+«Genera els PDF» i el baixem.
+
+52
+00:04:32,552 --> 00:04:36,931
+I ja està. Del principi fins
+aquí han passat pocs minuts.
+
+53
+00:04:37,011 --> 00:04:41,084
+Si només necessiteu això,
+pareu el vídeo i aneu a imprimir.
+
+54
+00:04:41,164 --> 00:04:48,120
+Però hi ha una cosa que aquests
+dissenys no permeten: moure les peces.
+
+55
+00:04:48,200 --> 00:04:53,678
+Per al sopar, el refugi vol una
+butlleta amb la foto del gos de la casa.
+
+56
+00:04:53,758 --> 00:04:58,540
+Sota la galeria hi ha un enllaç
+a l'«Editor de plantilles».
+
+57
+00:04:58,620 --> 00:05:03,866
+L'editor s'obre amb una butlleta
+ja muntada, i estalvia molta feina.
+
+58
+00:05:03,946 --> 00:05:08,034
+Té títol, dos premis,
+la data, el número i un taló.
+
+59
+00:05:08,114 --> 00:05:12,511
+Cada cosa que veieu és una peça,
+i cada peça es canvia a part.
+
+60
+00:05:12,591 --> 00:05:17,528
+Només textos, rectangles, línies,
+imatges i el número. Res més.
+
+61
+00:05:17,608 --> 00:05:22,777
+Cliquem el títol i, al costat,
+canviem el text, la mida i el color.
+
+62
+00:05:22,857 --> 00:05:27,486
+Escrivim Sopar de la Teulada,
+i fem la lletra una mica més gran.
+
+63
+00:05:27,566 --> 00:05:31,962
+Fem el mateix amb el nom del
+refugi, els premis i la data.
+
+64
+00:05:32,042 --> 00:05:35,590
+Per moure una peça,
+només cal arrossegar-la.
+
+65
+00:05:35,670 --> 00:05:42,802
+Al mòbil, trieu la peça en aquesta
+llista en lloc d'encertar-la.
+
+66
+00:05:42,882 --> 00:05:48,514
+Ens falta un tercer premi.
+Triem el segon i cliquem un botó:
+
+67
+00:05:48,594 --> 00:05:53,300
+«Duplica». La còpia surt al costat,
+i només cal canviar el text.
+
+68
+00:05:53,380 --> 00:05:57,082
+Ara la foto del gos, amb el botó d'imatge.
+
+69
+00:05:57,162 --> 00:06:01,945
+Aquí el límit és d'1 MB, així
+que feu servir una foto petita.
+
+70
+00:06:02,025 --> 00:06:06,962
+Si tapa el text, cliqueu «Envia
+enrere» fins que quedi al seu lloc.
+
+71
+00:06:07,042 --> 00:06:13,060
+Les peces són com fulls en una taula:
+unes queden sobre les altres.
+
+72
+00:06:13,140 --> 00:06:17,922
+Per acabar, triem el rectangle del
+taló i li donem un altre color.
+
+73
+00:06:18,002 --> 00:06:23,789
+Dos o tres colors basten. Una butlleta
+es llegeix a la mà, sovint amb presses.
+
+74
+00:06:23,869 --> 00:06:29,920
+Us heu equivocat? «Desfés»
+torna enrere, pas a pas.
+
+75
+00:06:30,000 --> 00:06:34,071
+A l'editor hi ha una regla,
+només una, que no pot fallar.
+
+76
+00:06:34,151 --> 00:06:39,144
+El 0001 ha de sortir una
+vegada o, si hi ha taló, dues.
+
+77
+00:06:39,224 --> 00:06:43,525
+És el que el generador
+canviarà pels números de debò.
+
+78
+00:06:43,605 --> 00:06:47,445
+Mireu què passa si poso un tercer número.
+
+79
+00:06:47,525 --> 00:06:52,903
+Surt un missatge, i el botó per
+fer servir el disseny deixa d'anar.
+
+80
+00:06:52,983 --> 00:06:56,592
+Traiem el número de més,
+i tot torna a la normalitat.
+
+81
+00:06:56,672 --> 00:07:01,666
+Als altres textos, compte amb
+les xifres que comencen per zero.
+
+82
+00:07:01,746 --> 00:07:06,585
+Un telèfon amb 000 al mig es confon
+amb el número de la butlleta.
+
+83
+00:07:06,665 --> 00:07:12,620
+Escriviu-lo tot junt, sense espais,
+i el problema desapareix.
+
+84
+00:07:12,700 --> 00:07:18,609
+La butlleta està llesta. Cliquem
+«Fes servir aquesta plantilla».
+
+85
+00:07:20,109 --> 00:07:24,594
+Tornem al generador, i d'aquí
+endavant ja coneixeu el camí.
+
+86
+00:07:24,674 --> 00:07:29,003
+El pas 1 té el nostre disseny,
+i el pas 2 ja està fet.
+
+87
+00:07:29,083 --> 00:07:33,335
+Són 120 butlletes, cinc
+per full. Surten 24 fulls.
+
+88
+00:07:33,415 --> 00:07:39,789
+Activem «Marques de tall»,
+posem nom al fitxer i generem.
+
+89
+00:07:42,289 --> 00:07:47,546
+I com que ha costat, cliquem
+«Guardar per a la pròxima vegada».
+
+90
+00:07:47,626 --> 00:07:52,111
+Tot queda al vostre navegador,
+per a un altre sopar.
+
+91
+00:07:52,191 --> 00:07:57,990
+Imprimiu un full al 100 %, sense ajustar
+a la pàgina, i talleu una butlleta.
+
+92
+00:07:58,070 --> 00:08:03,095
+Ara és quan es veu si la foto
+ha quedat fosca o borrosa.
+
+93
+00:08:03,175 --> 00:08:10,400
+Llegiu-la amb el braç estirat. Si no
+es llegeix, la lletra és massa petita.
+
+94
+00:08:10,900 --> 00:08:12,984
+Llavors, quina és per a vosaltres?
+
+95
+00:08:13,064 --> 00:08:18,394
+Trieu la galeria si teniu pressa
+o només voleu escriure i imprimir.
+
+96
+00:08:18,474 --> 00:08:23,496
+Canvieu text, color dels números
+i logotip, i avui teniu butlletes.
+
+97
+00:08:23,576 --> 00:08:28,674
+És el que serveix a la majoria de
+rifes, i no hi ha cap vergonya.
+
+98
+00:08:28,754 --> 00:08:34,162
+Trieu l'editor si voleu moure
+les peces o posar una foto.
+
+99
+00:08:34,242 --> 00:08:38,567
+Comenceu sempre per l'exemple,
+no per un full en blanc.
+
+100
+00:08:38,647 --> 00:08:43,436
+Compteu deu minuts, i uns quants
+més per ensenyar-ho a algú.
+
+101
+00:08:43,516 --> 00:08:47,996
+Una altra persona veu de seguida
+l'error que nosaltres ja no veiem.
+
+102
+00:08:48,076 --> 00:08:53,870
+Si dubteu, comenceu per la galeria.
+En dos minuts sabreu si n'hi ha prou.
+
+103
+00:08:53,950 --> 00:08:58,894
+En tots dos casos, el número surt
+al taló i a la butlleta, igual.
+
+104
+00:08:58,974 --> 00:09:04,382
+A la descripció teniu la pàgina
+amb tots els dissenys, per ocasió.
+
+105
+00:09:04,462 --> 00:09:10,024
+Quan les butlletes estiguin llestes,
+mireu com imprimir-les i tallar-les.
+
+106
+00:09:10,104 --> 00:09:14,000
+És el vídeo següent. Fins ara.

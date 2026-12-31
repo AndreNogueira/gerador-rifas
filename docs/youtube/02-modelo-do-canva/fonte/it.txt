@@ -1,0 +1,105 @@
+001| Ha il biglietto disegnato in Canva ed è bello. Ora mancano i numeri.
+002| Può duplicare la pagina, cambiare 0001 in 0002, e ripeterlo 400 volte.
+003| Oppure disegna un solo biglietto e lascia il resto al generatore.
+004| In questo video facciamo così, da Canva fino al foglio stampato.
+005| L'esempio è inventato: un gruppo scout vuole comprare una tenda.
+006| Venderà 400 biglietti, con un disegno che ha già fatto in Canva.
+007| Servono due file: il biglietto e una riga con dieci cifre.
+008| Non serve saper disegnare bene, né pagare una tipografia per numerare.
+009| E alla fine vediamo gli errori più comuni, con il messaggio di ognuno.
+010| In Canva, crei una pagina grande come un biglietto, non come un foglio.
+011| Una buona misura è 19 per 5 centimetri e mezzo. Ne stanno cinque su un A4.
+012| Il biglietto ha due parti. A sinistra la matrice, che tiene chi vende.
+013| A destra la parte principale, che va a chi compra.
+014| Sulla matrice, lasci due righe vuote per il nome e il contatto.
+015| Niente a filo del bordo: un taglio storto non deve portarsi via lettere.
+016| Ora il passo che fa funzionare tutto: scriva 0001 in una casella di testo.
+017| Lo metta nel punto esatto del numero, con carattere e dimensione finali.
+018| Poi scriva di nuovo 0001 sulla matrice. Può essere ruotato, non importa.
+019| I due vengono cambiati insieme, sempre con lo stesso numero.
+020| È questa coppia che, all'estrazione, dice di chi è il biglietto vincente.
+021| C'è una regola senza eccezioni: 0001 deve essere testo, mai un'immagine.
+022| Se il numero è dentro una foto, il generatore non riesce a leggerlo.
+023| E dia a ogni numero la sua casella, separata dalle altre parole.
+024| Lasci anche un po' di spazio attorno. Quattro cifre arrivano fino a 9999.
+025| Gli altri numeri del disegno, come data o prezzo, restano come sono.
+026| Intanto controlli che il biglietto dica chi organizza e quando si estrae.
+027| E chieda in comune se serve un'autorizzazione, prima di vendere.
+028| Il generatore scrive i numeri con il carattere del suo disegno.
+029| Per farlo, deve vedere le dieci cifre in quel carattere.
+030| Il biglietto mostra solo lo zero e l'uno. Mancano le altre otto.
+031| Faccia quindi una seconda pagina a parte e scriva solo: 0123456789.
+032| Usi esattamente lo stesso carattere del numero sul biglietto.
+033| E se sul biglietto è in grassetto, deve esserlo anche qui.
+034| Colore e dimensione non contano. Conta la forma delle cifre.
+035| Se non ottiene il PDF, va bene anche un'immagine PNG o JPG con le dieci.
+036| In tal caso, le metta su una sola riga, in ordine e senza toccarsi.
+037| La faccia grande: un'immagine piccola si stampa con i bordi sfocati.
+038| Ma il PDF vince sempre: resta nitido a qualsiasi dimensione.
+039| Se un giorno lo dimentica, il passo 2 ha un aiuto con queste regole.
+040| Restano da esportare i due file da Canva, nello stesso modo.
+041| Clicchi su «Condividi», poi «Scarica», e scelga «Stampa PDF».
+042| Non attivi i segni di taglio di Canva. Il generatore mette i suoi.
+043| Dia ai file nomi chiari, come biglietto e cifre.
+044| Chi li scambia al caricamento vede un errore, e ci arriviamo.
+045| Biglietto e cifre stanno fianco a fianco, pronti per il passo seguente.
+046| Usa un altro programma? Va bene, se esporta un PDF con testo.
+047| Apriamo il {n:app_nome} e, al passo 1, scegliamo il file del biglietto.
+048| Compare una spunta, e dice cosa ha trovato: una lotteria, numero 0001.
+049| Al passo 2, scegliamo il file delle cifre.
+050| Altra spunta, col nome del carattere copiato dal suo PDF.
+051| E il foglio appare a destra: cinque biglietti, con cinque numeri diversi.
+052| Ne ha disegnato uno. Il generatore ha riempito il foglio di copie.
+053| E su ognuno ha cambiato il numero della matrice e del biglietto.
+054| Qui può cambiare carta, margine e quanti biglietti stanno sul foglio.
+055| Oltre 24, il sito avvisa: diventano piccoli e difficili da tagliare.
+056| Attiviamo {t:web_marcas}, per sapere dove tagliare.
+057| Al passo 3 chiediamo i numeri da 1 a 400.
+058| Lasciamo {t:modo_varios}, con al massimo 300 numeri per file.
+059| Ne escono due: uno fino a 300 e un altro con i cento che mancano.
+060| Se preferisce tutto insieme, scelga {t:modo_unico}.
+061| Con due c'è un vantaggio: se la stampante si inceppa, ne rifà uno solo.
+062| Il riepilogo conferma: 400 numeri, su 80 fogli di carta.
+063| Con il prezzo, un euro, vede anche quanto entra se vende tutto.
+064| Il conto non toglie premi né carta, quindi non festeggi ancora.
+065| Ora si fermi un momento e ingrandisca l'anteprima.
+066| Confronti le cifre con quelle del disegno. Il carattere è lo stesso?
+067| Il numero è al suo posto, senza coprire nulla? Anche sulla matrice?
+068| Se qualcosa è storto, torni in Canva, corregga e carichi di nuovo.
+069| Se è tutto a posto, dia un nome ai file e clicchi su {t:gerar}.
+070| Sono due file, quindi arrivano in uno ZIP. Ogni nome dice quali numeri.
+071| Provochiamo gli errori, per sapere cosa fare quando le capitano.
+072| Primo errore: non ho trovato i numeri di esempio.
+073| Qui ho scambiato i file: ho messo le cifre al posto del biglietto.
+074| Altrimenti 0001 è un'immagine. Torni in Canva e lo scriva come testo.
+075| Controlli anche di aver scritto 0001 con gli zeri, e non solo 1.
+076| Secondo errore: impossibile aprire questo file come PDF.
+077| Succede quando si scarica il biglietto da Canva come immagine.
+078| Lo scarichi di nuovo e scelga «Stampa PDF».
+079| Il terzo è un avviso, non un errore: il carattere delle cifre è diverso.
+080| Il generatore lascia continuare, ma i numeri non si accorderanno.
+081| Torni al secondo file e sistemi il carattere o il grassetto.
+082| La regola è sempre la stessa: corregga in Canva e carichi di nuovo.
+083| E se ha già montato tutto il foglio in Canva? Va bene lo stesso.
+084| Scriva un numero diverso su ciascuno: 0001, 0002, 0003, e così via.
+085| Ogni numero compare due volte: sulla matrice e sul biglietto.
+086| Il generatore conta i biglietti della pagina e rispetta la disposizione.
+087| Però perde alcune opzioni, come il logo o i segni di taglio.
+088| Se inizia ora, disegni un solo biglietto. È meno lavoro.
+089| E se un giorno cambia carta, il foglio si riorganizza da solo.
+090| Per stampare, scelga «Dimensioni effettive», o 100 per cento.
+091| Stampi prima un foglio e misuri un biglietto: circa 19 centimetri.
+092| Poi stampi gli altri 79.
+093| Tagli un foglio alla volta, così i numeri restano in sequenza.
+094| E faccia blocchi da venti o cinquanta, con l'intervallo scritto sopra.
+095| Prima di uscire, clicchi su {t:web_guardados_guardar} e scriva un nome.
+096| Biglietto, cifre e opzioni restano salvati nel suo browser.
+097| L'anno prossimo cambi la data in Canva, carichi il biglietto e basta.
+098| Ecco il riepilogo, che è breve.
+099| Un biglietto, con 0001 come testo, sulla matrice e sulla parte principale.
+100| Una seconda pagina, con 0123456789 nello stesso carattere.
+101| Colore e dimensione di quella seconda pagina non contano.
+102| Entrambi in «Stampa PDF». Poi tutti i numeri che vuole.
+103| Il link al generatore è in descrizione, con una guida alla numerazione.
+104| Non usa Canva? Il prossimo video mostra come fare il biglietto senza.
+105| A presto, e buone vendite.
