@@ -315,7 +315,15 @@ export function Sorteio({ qr }: { qr: boolean }) {
           quantos: MAX_QUANTOS,
         }),
       );
-    const pesquisa = pesquisaDoSorteio(numeroDe(de), numeroDe(ate), excluir, codigos, undefined, prova, lerPasso(passo));
+    const pesquisa = pesquisaDoSorteio(
+      numeroDe(de),
+      numeroDe(ate),
+      excluir,
+      codigos,
+      undefined,
+      prova,
+      lerPasso(passo),
+    );
     return mostrar(r, pesquisa, aqui);
   };
 
