@@ -57,6 +57,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Penomoran selisih 2 dan akhiran:** hitung dengan selisih 2, 5 atau angka lain dan tambahkan teks setelah angka (0001-A). Ada di “Selisih nomor” dan “Akhiran”.
 - **[Tanda nama, sertifikat, dan kartu meja](/crachas-e-certificados):** tempel daftar nama dan unduh satu PDF A4; nama panjang mengecil dan daftarnya tidak disimpan.
 - **Papan nomor tersedia dan terisi:** di [papan](/quadro-de-numeros), tandai nomor yang sudah diambil, bagikan gambar yang hanya berisi nomor dan, di akhir, undi di antara yang terisi. Nama tetap di perangkat Anda.
+- **Bukti tiket berupa gambar:** di pesan untuk pembeli, buat gambar berisi nama undian, nomor dan tanggal pengundian, untuk dibagikan atau diunduh. Tanpa nama pembeli atau harga, dan menyatakan bahwa ia tidak menggantikan tiket kertas.
 
 ### Ditingkatkan
 - **Tutorial dan Bantuan disatukan** menjadi satu bagian.

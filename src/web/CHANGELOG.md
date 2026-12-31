@@ -59,6 +59,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Numerar de 2 em 2 e sufixo:** conte de 2 em 2, de 5 em 5 ou com outro intervalo, e acrescente um texto depois dos algarismos (0001-A). Está em «De quanto em quanto» e «Sufixo».
 - **[Crachás, certificados e marcadores de mesa](/crachas-e-certificados):** cole uma lista de nomes e descarregue um só PDF em A4; os nomes compridos encolhem e a lista não é guardada.
 - **Quadro de números livres e ocupados:** no [quadro](/quadro-de-numeros), marque o que já tem dono, partilhe uma imagem só com números e sorteie no fim entre os ocupados. Os nomes ficam no seu aparelho.
+- **Comprovativo do bilhete em imagem:** na mensagem para o comprador, faça uma imagem com o nome da rifa, o número e a data do sorteio, para partilhar ou descarregar. Sem o nome do comprador nem preço, e avisa que não substitui o bilhete em papel.
 
 ### Melhorado
 - **Tutorial e Ajuda unificados** numa só secção coerente, mais fácil de navegar.

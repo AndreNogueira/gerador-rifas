@@ -617,3 +617,25 @@
     color: var(--suave);
   }
 }
+
+// a mensagem para o comprador e o comprovativo em imagem (#508)
+.mensagem-comprador,
+.comprovativo {
+  display: grid;
+  gap: 8px;
+}
+.comprovativo {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--linha);
+
+  p {
+    margin: 0;
+  }
+  img {
+    justify-self: center;
+    width: min(100%, 18rem);
+    height: auto;
+    border: 1px solid var(--linha);
+  }
+}

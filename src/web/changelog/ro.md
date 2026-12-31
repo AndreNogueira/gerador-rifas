@@ -57,6 +57,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Numerotare din 2 în 2 și sufix:** numărați din 2 în 2, din 5 în 5 sau cu alt pas și adăugați un text după cifre (0001-A). Se află la „Pasul numerotării” și „Sufix”.
 - **[Ecusoane, diplome și plăcuțe de masă](/crachas-e-certificados):** lipiți o listă de nume și descărcați un singur PDF A4; numele lungi se micșorează, iar lista nu este păstrată.
 - **Tabla numerelor libere și ocupate:** pe [tablă](/quadro-de-numeros), marcați numerele deja luate, distribuiți o imagine doar cu numere și, la final, extrageți dintre cele ocupate. Numele rămân pe dispozitivul dumneavoastră.
+- **Dovada biletului ca imagine:** în mesajul pentru cumpărător, creați o imagine cu numele tombolei, numărul și data tragerii, de partajat sau descărcat. Fără numele cumpărătorului sau preț, cu precizarea că nu înlocuiește biletul pe hârtie.
 
 ### Îmbunătățit
 - **Tutorial și Ajutor unificate** într-o singură secțiune.

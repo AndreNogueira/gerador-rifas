@@ -57,6 +57,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Count by 2 and suffix:** count by 2, by 5 or by any other step, and add a text after the digits (0001-A). Look for “Count by” and “Suffix”.
 - **[Name badges, certificates and place cards](/crachas-e-certificados):** paste a list of names and download a single A4 PDF; long names shrink and the list is not stored.
 - **Board of free and taken numbers:** on the [board](/quadro-de-numeros), mark the numbers already taken, share an image with numbers only and, at the end, draw among the taken ones. Names stay on your device.
+- **Ticket receipt as an image:** in the message for the buyer, make a picture with the raffle name, the number and the draw date, to share or download. No buyer name or price, and it states that it does not replace the paper ticket.
 
 ### Improved
 - **Tutorial and Help unified** into one section.

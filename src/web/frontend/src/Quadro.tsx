@@ -12,6 +12,7 @@ import { guardarBlob, nomeSeguro, useUmPedidoPorBotao } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { localeDe, useI18n } from "./i18n";
 import { Icone } from "./icones";
+import { descarregar, partilhar, partilhavel } from "./imagemCanvas";
 import { ligacaoPorSortear } from "./listaSorteio";
 import { Back } from "./paginas";
 import {
@@ -260,7 +261,7 @@ function ImagemDoQuadro({ q, livres, ocupados }: { q: Dados; livres: string; ocu
   const [feitas, setFeitas] = useState<Imagens | null>(null);
   useEffect(() => () => feitas?.urls.forEach(URL.revokeObjectURL), [feitas]);
   const prontas = feitas?.q === q && feitas.comNomes === comNomes ? feitas : null; // mudou alguma coisa: já não servem
-  const partilhavel = !!prontas && !!navigator.canShare?.({ files: prontas.ficheiros });
+  const podePartilhar = !!prontas && partilhavel(prontas.ficheiros);
 
   const fazer = () =>
     correr("fazer", async () => {
@@ -272,21 +273,6 @@ function ImagemDoQuadro({ q, livres, ocupados }: { q: Dados; livres: string; ocu
         aviso(t("web_quadro_imagem_erro"), "erro");
       }
     });
-  const descarregar = (ficheiros: File[]) =>
-    correr("descarregar", async () => {
-      for (const [i, f] of ficheiros.entries()) {
-        if (i) await new Promise((r) => setTimeout(r, 400)); // várias de seguida: há browsers que só ficavam com a última
-        guardarBlob(f, f.name);
-      }
-    });
-  const partilhar = async (ficheiros: File[]) => {
-    try {
-      await navigator.share({ files: ficheiros });
-    } catch (e) {
-      if ((e as Error)?.name !== "AbortError") await descarregar(ficheiros); // fechar a janela de partilha não é um erro
-    }
-  };
-
   return (
     <section className="cartao texto-pagina">
       <h2>{t("web_quadro_imagem")}</h2>
@@ -330,7 +316,7 @@ function ImagemDoQuadro({ q, livres, ocupados }: { q: Dados; livres: string; ocu
             ))}
           </ul>
           <div className="quadro-acoes">
-            {partilhavel && (
+            {podePartilhar && (
               <button
                 type="button"
                 onClick={() => void partilhar(prontas.ficheiros)}
@@ -342,9 +328,9 @@ function ImagemDoQuadro({ q, livres, ocupados }: { q: Dados; livres: string; ocu
             )}
             <button
               type="button"
-              className={partilhavel ? "secundario" : undefined}
+              className={podePartilhar ? "secundario" : undefined}
               {...estado("descarregar")}
-              onClick={() => void descarregar(prontas.ficheiros)}
+              onClick={() => void correr("descarregar", () => descarregar(prontas.ficheiros))}
               data-testid="quadro-descarregar"
             >
               <Icone nome="descarregar" />

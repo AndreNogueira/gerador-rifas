@@ -57,6 +57,7 @@
 - **İkişer ikişer numaralandırma ve sonek:** ikişer, beşer veya başka bir artışla sayın ve rakamlardan sonra metin ekleyin (0001-A). “Numara artışı” ve “Sonek” alanlarındadır.
 - **[Yaka kartları, sertifikalar ve masa isimlikleri](/crachas-e-certificados):** isim listesini yapıştırıp tek bir A4 PDF indirin; uzun isimler küçülür ve liste saklanmaz.
 - **Boş ve dolu numaralar tablosu:** [tabloda](/quadro-de-numeros) alınmış numaraları işaretleyin, yalnızca numaralı bir görsel paylaşın ve sonunda dolular arasında çekiliş yapın. Adlar cihazınızda kalır.
+- **Görsel olarak bilet belgesi:** alıcı için mesajda çekilişin adı, numara ve çekiliş tarihiyle paylaşabileceğiniz veya indirebileceğiniz bir görsel oluşturun. Alıcı adı ve fiyat içermez, kâğıt biletin yerine geçmediğini belirtir.
 
 ### İyileştirildi
 - **Eğitim ve Yardım birleştirildi** tek bir bölümde.

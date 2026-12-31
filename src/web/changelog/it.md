@@ -57,6 +57,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Numerare di 2 in 2 e suffisso:** conti di 2 in 2, di 5 in 5 o con un altro passo e aggiunga un testo dopo le cifre (0001-A). Si trova in «Passo della numerazione» e «Suffisso».
 - **[Badge, attestati e segnaposto](/crachas-e-certificados):** incolla un elenco di nomi e scarica un unico PDF A4; i nomi lunghi si rimpiccioliscono e l'elenco non viene conservato.
 - **Tabellone dei numeri liberi e occupati:** nel [tabellone](/quadro-de-numeros) segni i numeri già presi, condivida un'immagine con i soli numeri e, alla fine, estragga tra gli occupati. I nomi restano sul suo dispositivo.
+- **Ricevuta del biglietto come immagine:** nel messaggio per l'acquirente, crei un'immagine con il nome della lotteria, il numero e la data dell'estrazione, da condividere o scaricare. Senza il nome dell'acquirente né il prezzo, e avvisa che non sostituisce il biglietto di carta.
 
 ### Migliorato
 - **Tutorial e Aiuto unificati** in un’unica sezione.
