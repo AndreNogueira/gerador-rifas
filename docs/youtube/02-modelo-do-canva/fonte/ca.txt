@@ -1,0 +1,105 @@
+001| Teniu la butlleta dissenyada a Canva i queda bonica. Falten els números.
+002| Podeu duplicar la pàgina, canviar 0001 per 0002, quatre-centes vegades.
+003| O podeu dissenyar una sola butlleta i deixar la resta al generador.
+004| En aquest vídeo fem això segon, de Canva fins al full imprès.
+005| L'exemple és inventat: un grup d'escoltes vol comprar una tenda.
+006| Vendrà 400 butlletes, amb un disseny que ja ha fet a Canva.
+007| Necessitareu dos fitxers: la butlleta i una línia amb deu xifres.
+008| No cal saber dissenyar bé, ni pagar una impremta per numerar.
+009| I al final veiem els errors més comuns, amb el missatge de cadascun.
+010| A Canva, creeu una pàgina de la mida d'una butlleta, no d'un full.
+011| Una bona mida és 19 per 5 centímetres i mig. N'hi caben cinc en un A4.
+012| La butlleta té dues parts. A l'esquerra, el taló, que es queda qui ven.
+013| A la dreta, la part principal, que se'n va amb qui compra.
+014| Al taló, deixeu dues línies en blanc per al nom i el contacte.
+015| I res arran de la vora: un tall torçat no s'ha d'emportar lletres.
+016| Ara, el pas que ho fa funcionar: escriviu 0001 en un quadre de text.
+017| Poseu-lo on voleu el número, amb la lletra i la mida definitives.
+018| Després escriviu 0001 al taló. Pot estar girat, no passa res.
+019| Tots dos es canvien alhora, sempre pel mateix número.
+020| És aquesta parella la que, al sorteig, diu de qui és la butlleta premiada.
+021| Hi ha una regla sense excepcions: el 0001 ha de ser text, mai imatge.
+022| Si el número és dins d'una foto, el generador no el pot llegir.
+023| I doneu a cada número el seu quadre, separat de les altres paraules.
+024| Deixeu també espai al voltant. Quatre xifres arriben fins a 9999.
+025| Els altres números del disseny, com la data o el preu, no canvien.
+026| De passada, confirmeu que hi diu qui organitza i quan és el sorteig.
+027| I pregunteu a l'ajuntament si cal llicència, abans de vendre.
+028| El generador escriu els números amb la lletra del vostre disseny.
+029| Per això, necessita veure les deu xifres amb aquesta lletra.
+030| La butlleta només mostra el zero i l'u. Falten les altres vuit.
+031| Per tant, feu una segona pàgina a part i escriviu només: 0123456789.
+032| Feu servir exactament la mateixa lletra que el número de la butlleta.
+033| I si a la butlleta és en negreta, aquí també ha de ser-ho.
+034| El color i la mida no importen. El que compta és la forma de les xifres.
+035| Si no teniu el PDF, també serveix una imatge PNG o JPG amb les deu.
+036| En aquest cas, poseu-les en una línia, en ordre i sense tocar-se.
+037| Feu-la gran, perquè una imatge petita s'imprimeix amb vores borroses.
+038| Però el PDF sempre guanya: es veu nítid a qualsevol mida.
+039| Si ho oblideu, el pas 2 del generador té una ajuda amb aquestes regles.
+040| Falta treure els dos fitxers de Canva, i el camí és igual.
+041| Cliqueu «Comparteix», després «Baixa», i trieu «PDF per imprimir».
+042| No activeu les marques de tall de Canva. El generador hi posa les seves.
+043| Poseu noms clars als fitxers, com butlleta i xifres.
+044| Qui els intercanvia en pujar-los veu un error, i ja hi arribarem.
+045| La butlleta i les xifres queden de costat, a punt per al pas següent.
+046| Un altre programa? També serveix, si exporta un PDF amb text.
+047| Obrim el {n:app_nome} i, al pas 1, triem el fitxer de la butlleta.
+048| Surt una marca, i al costat diu què ha trobat: una rifa, número 0001.
+049| Al pas 2, triem el fitxer de les xifres.
+050| Una altra marca, amb el nom de la lletra copiada del vostre PDF.
+051| I a la dreta surt el full: cinc butlletes, amb cinc números diferents.
+052| N'heu dissenyat una. El generador ha omplert el full amb còpies.
+053| I a cadascuna ha canviat el número del taló i el de la butlleta.
+054| Aquí podeu canviar paper, marge i quantes butlletes van per full.
+055| Si en poseu més de 24, el web avisa: queden petites i costen de tallar.
+056| Activem {t:web_marcas}, per saber on tallar.
+057| Al pas 3 demanem els números de l'1 al 400.
+058| Deixem {t:modo_varios}, amb un màxim de 300 números per fitxer.
+059| En sortiran dos: un fins al 300 i un altre amb els cent que falten.
+060| Si ho voleu tot junt, trieu {t:modo_unico}.
+061| Amb dos hi ha un avantatge: si s'encalla la impressora, en repetiu un.
+062| El resum ho confirma: 400 números, en 80 fulls de paper.
+063| Amb el preu, un euro, veieu també quant entra si es ven tot.
+064| El compte no descompta premis ni paper, així que no ho celebreu encara.
+065| Ara atureu-vos un moment i amplieu la previsualització.
+066| Compareu les xifres amb les del disseny. És la mateixa lletra?
+067| El número és al seu lloc, sense tapar res? Al taló també?
+068| Si hi ha res torçat, torneu a Canva, corregiu i pugeu-ho de nou.
+069| Si tot és correcte, poseu nom als fitxers i cliqueu {t:gerar}.
+070| Com que són dos fitxers, venen en un ZIP. Cada nom diu quins números.
+071| Provoquem els errors, per saber què fer quan us passin.
+072| Primer error: no he trobat els números d'exemple.
+073| Aquí he intercanviat els fitxers: les xifres on va la butlleta.
+074| Si no, el 0001 és una imatge. Torneu a Canva i escriviu-lo com a text.
+075| Confirmeu també que heu escrit 0001 amb els zeros, no només l'1.
+076| Segon error: no s'ha pogut obrir aquest fitxer com a PDF.
+077| Passa quan la butlleta es baixa de Canva com a imatge.
+078| Baixeu-la de nou i trieu «PDF per imprimir».
+079| El tercer és un avís, no un error: la lletra de les xifres és diferent.
+080| El generador deixa continuar, però els números no lligaran amb el disseny.
+081| Torneu al segon fitxer i ajusteu la lletra o la negreta.
+082| La regla és sempre la mateixa: corregiu a Canva i torneu a pujar.
+083| I si ja heu muntat el full sencer a Canva? També serveix.
+084| Escriviu un número diferent a cadascuna: 0001, 0002, 0003, etc.
+085| Cada número surt dues vegades: al taló i a la butlleta.
+086| El generador compta les butlletes de la pàgina i respecta la disposició.
+087| Però perdeu opcions, com el logotip o les marques de tall.
+088| Si comenceu ara, dissenyeu una sola butlleta. És menys feina.
+089| I si un dia canvieu de paper, el full es torna a ordenar sol.
+090| Per imprimir, trieu «Mida real», o 100 per cent.
+091| Imprimiu primer un full i mesureu una butlleta: uns 19 centímetres.
+092| Després, imprimiu les altres 79.
+093| Talleu un full cada vegada, perquè els números quedin seguits.
+094| I feu feixos de vint o cinquanta, amb l'interval escrit a sobre.
+095| Abans de marxar, cliqueu {t:web_guardados_guardar} i poseu-hi un nom.
+096| La butlleta, les xifres i les opcions queden al vostre navegador.
+097| L'any que ve canvieu la data a Canva, pugeu la butlleta i llestos.
+098| Anem al resum, que és curt.
+099| Una butlleta, amb el 0001 com a text, al taló i a la part principal.
+100| Una segona pàgina, amb 0123456789 amb la mateixa lletra.
+101| El color i la mida d'aquesta segona pàgina no compten.
+102| Tots dos en «PDF per imprimir». La resta, tants números com vulgueu.
+103| L'enllaç al generador és a la descripció, amb una guia de numeració.
+104| No feu servir Canva? El vídeo següent mostra com fer-la sense.
+105| Fins aviat, i bones vendes.

@@ -1,0 +1,111 @@
+001| Questo è un foglio con cinque biglietti di lotteria numerati, con matrice.
+002| Fra dieci minuti saprà farne trecento uguali a questi.
+003| E non solo stamparli: saprà che prezzo chiedere, chi ha ogni numero
+004| e come fare l'estrazione senza che nessuno dubiti del risultato.
+005| Faremo una lotteria intera, dall'inizio alla fine, con il {n:app_nome}.
+006| Funziona nel browser, senza creare un account e senza installare nulla.
+007| Il caso è inventato: una compagnia teatrale vuole costumi per uno spettacolo.
+008| Deve raccogliere trecento euro e ha un mese prima del debutto.
+009| Prima di aprire il computer, ci sono quattro cose da decidere.
+010| Primo, i premi. La compagnia ne ha tre: un cesto, una cena e un libro.
+011| Secondo, la data dell'estrazione: la sera del debutto, davanti al pubblico.
+012| Terzo, l'autorizzazione, e questa non può aspettare la fine.
+013| Chieda in comune se la sua lotteria richiede un'autorizzazione.
+014| Le regole cambiano secondo il paese e il tipo di lotteria.
+015| E la risposta può richiedere settimane.
+016| Quindi prima chieda, poi venda.
+017| La quarta decisione è il prezzo, e qui non serve tirare a indovinare.
+018| La pagina {t:web_calculadora} del sito fa i conti.
+019| In {t:web_calc_custo_premios} scriviamo 90 euro: il libro è donato.
+020| In {c:web_calc_outros_custos} mettiamo 30 euro di carta e inchiostro.
+021| Il biglietto costa 2 euro, e ne faremo 300.
+022| Resta una domanda onesta: quanti ne venderemo davvero?
+023| Quasi mai si vende tutto, quindi scriviamo 70 per cento.
+024| Se vende tutto, il gruppo incassa 600 euro e ne guadagna 480.
+025| Al 70 per cento, il guadagno è di 300 euro. Proprio quello che serve.
+026| E guardi questo numero: bastano 60 biglietti per coprire i costi.
+027| Dal biglietto 61 in poi, tutto ciò che entra va ai costumi.
+028| Se il guadagno non bastasse, ora cambieremmo il prezzo o i premi.
+029| Provi due o tre prezzi prima di andare avanti. Non costa nulla.
+030| Questo pulsante porta al generatore, con i 300 numeri già scritti.
+031| La pagina ha quattro passi, numerati dall'alto in basso.
+032| Il primo è il disegno. Chi ha un modello in PDF lo carica qui.
+033| Noi non ne abbiamo, quindi apriamo questa opzione:
+034| {t:web_galeria}.
+035| Ci sono 25 disegni: per Natale, la scuola, i pompieri, l'estate.
+036| Per una compagnia teatrale, il disegno Cinema va bene.
+037| In {t:web_galeria_tamanho} lasciamo 5: biglietti grandi e facili da leggere.
+038| Ora scriviamo il titolo, Lotteria della Prima, e il nome del gruppo.
+039| Mentre scrive, il biglietto cambia sotto i suoi occhi.
+040| Poi i tre premi, dal più grande al più piccolo.
+041| Sia breve: un premio che sta in una riga si legge meglio.
+042| E non prometta nulla che non abbia già in mano o concordato.
+043| Scegliamo la data dell'estrazione nel calendario e il prezzo, 2 euro.
+044| Se l'autorizzazione ha un numero, questo campo serve a scriverlo.
+045| Quando tutto è a posto, clicchiamo su {t:web_galeria_usar}.
+046| Il passo 2, il carattere dei numeri, si è fatto da solo.
+047| E a destra compare già il primo foglio, con numeri veri.
+048| Al passo 3 diciamo quali numeri vogliamo: da 1 a 300.
+049| Il campo {t:algarismos} è su 4, quindi il primo esce 0001.
+050| Gli zeri a sinistra non sono decorativi: tengono tutto in ordine.
+051| Noti che il numero compare due volte su ogni biglietto.
+052| Uno resta sulla matrice, al venditore. L'altro va a chi compra.
+053| Se c'è un dubbio il giorno dell'estrazione, questa coppia lo risolve.
+054| Perciò decida subito chi custodisce le matrici fino alla fine.
+055| Attiviamo anche {t:web_marcas}, per tagliare dritto.
+056| Sono trattini nei margini che mostrano dove passare le forbici.
+057| Il riepilogo dice cosa uscirà: 300 numeri, 1 PDF, 60 fogli di carta.
+058| Lo legga sempre. È qui che si scopre uno zero di troppo.
+059| Al passo 4 resta solo da dare un nome ai file. È obbligatorio.
+060| Prima di generare, ingrandiamo l'anteprima e leggiamo un biglietto.
+061| Lo legga come se fosse chi lo comprerà.
+062| Il titolo è giusto? E la data? I premi sono nell'ordine giusto?
+063| Correggere ora costa un minuto. Dopo la stampa, costa 60 fogli.
+064| Va tutto bene, quindi clicchiamo su {t:gerar}.
+065| Il generatore scrive i numeri e poi controlla il file pagina per pagina.
+066| Quando compare questa riga verde, il PDF è pronto e verificato.
+067| Clicchiamo su {t:web_descarregar}, e il file resta nel computer.
+068| Il nome dice subito quali numeri contiene, dal primo all'ultimo.
+069| Nella stampa, un errore rovina molte lotterie: «Adatta alla pagina».
+070| Rimpicciolisce i biglietti. Scelga «Dimensioni effettive», o 100 %.
+071| Stampi prima un solo foglio, tagli un biglietto e lo prenda in mano.
+072| Si legge bene? C'è spazio per il nome? Allora stampi il resto.
+073| Va bene la carta normale. Se starà in tasca, ne usi una più spessa.
+074| Tagli un foglio alla volta e riunisca subito i biglietti in ordine.
+075| Tagliando una pila di fogli insieme, i numeri saltano di 5 in 5.
+076| Ora arriva la parte in cui molte lotterie si confondono: la vendita.
+077| Il pulsante {c:web_folha_controlo} dà i numeri da stampare.
+078| Ogni riga ha spazio per nome, contatto e per segnare chi ha pagato.
+079| Il gruppo ha dieci venditori, e ognuno prende 30 biglietti di seguito.
+080| Il primo ha da 1 a 30, il secondo da 31 a 60, e così via.
+081| Annoti chi prende ogni blocco. Se mancano soldi, sa a chi chiedere.
+082| E ritiri matrici e soldi qualche giorno prima dell'estrazione.
+083| Se preferisce il computer, usi {c:web_exportar_csv}, per Excel.
+084| E prima di chiudere, clicchi su {t:web_guardados_guardar}.
+085| Così, se servono altri biglietti, ritrova tutto come l'ha lasciato.
+086| È la sera del debutto. Il gruppo ha venduto i biglietti da 1 a 240.
+087| Apriamo la pagina {t:web_sorteio} e scriviamo da 1 a 300.
+088| In {t:web_saltar} togliamo quelli invenduti, da 241 a 300.
+089| Chiudiamo l'elenco prima del codice: cambiarlo cambia il risultato.
+090| Con tre premi, chiediamo tre numeri.
+091| Manca la cosa più importante: il {t:web_sorteio_semente}.
+092| Questo codice decide il risultato: nessuno del gruppo può sceglierlo.
+093| Questo pulsante lo prende da drand, una fonte pubblica di numeri casuali.
+094| Il gruppo ha annunciato l'ora prima di vendere, e la vendita è chiusa.
+095| Ora sì: {t:web_sorteio_sortear}.
+096| Il primo numero vince il cesto, il secondo la cena, il terzo il libro.
+097| Mettiamo il link nel gruppo di messaggi e sulla porta della sala.
+098| Con quello, chiunque può rifare l'estrazione a casa.
+099| Con gli stessi dati il risultato è lo stesso. Non serve fidarsi di noi.
+100| Per un momento sul palco, prepari anche la {t:web_cartao_titulo}.
+101| A fine serata, i conti: 240 biglietti a 2 euro fanno 480 euro.
+102| In {t:web_reconciliar_titulo} segniamo vendite e cassa.
+103| Torna. Tolti 120 di costi, restano 360 euro per i costumi.
+104| Ricapitoliamo, così potrà rifarlo domani.
+105| Chieda l'autorizzazione, faccia i conti e poi scelga il disegno.
+106| Legga l'anteprima con calma e stampi un foglio di prova.
+107| Annoti chi prende ogni blocco e conservi le matrici fino alla fine.
+108| E annunci l'ora dell'estrazione prima di vendere il primo biglietto.
+109| Il link al generatore e a un esempio completo è nella descrizione.
+110| Se ha già un disegno fatto in Canva, il prossimo video fa per lei.
+111| Buona fortuna con la sua lotteria.

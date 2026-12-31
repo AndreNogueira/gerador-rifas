@@ -1,0 +1,111 @@
+001| Das ist ein Blatt mit fünf nummerierten Tombola-Losen, jedes mit Abschnitt.
+002| In zehn Minuten wissen Sie, wie Sie dreihundert davon machen.
+003| Und nicht nur drucken: welcher Preis passt, wer welche Nummer hat
+004| und wie Sie ziehen, ohne dass jemand am Ergebnis zweifelt.
+005| Wir machen eine ganze Tombola von Anfang bis Ende mit dem {n:app_nome}.
+006| Er läuft im Browser, ohne Konto und ohne Installation.
+007| Unser Beispiel ist erfunden: Eine Theatergruppe braucht neue Kostüme.
+008| Sie muss 300 Euro zusammenbekommen und hat einen Monat bis zur Premiere.
+009| Bevor Sie den Computer öffnen, sind vier Dinge zu entscheiden.
+010| Erstens die Preise. Die Gruppe hat drei: Geschenkkorb, Abendessen und Buch.
+011| Zweitens der Ziehungstermin: am Abend der Premiere, vor dem Publikum.
+012| Drittens die Genehmigung, und die darf nicht bis zum Schluss warten.
+013| Fragen Sie bei Ihrer Gemeinde, ob Ihre Tombola eine Genehmigung braucht.
+014| Die Regeln hängen vom Land und von der Art der Tombola ab.
+015| Und die Antwort kann Wochen dauern.
+016| Also erst fragen, dann verkaufen.
+017| Die vierte Entscheidung ist der Preis, und hier muss man nicht raten.
+018| Die Website hat eine Seite namens {t:web_calculadora}, die alles ausrechnet.
+019| Bei {t:web_calc_custo_premios} tragen wir 90 Euro ein, das Buch war gespendet.
+020| Bei {c:web_calc_outros_custos} 30 Euro, für Papier und Tinte.
+021| Ein Los kostet 2 Euro, und wir machen 300.
+022| Bleibt eine ehrliche Frage: Wie viele werden wir wirklich verkaufen?
+023| Fast nie wird alles verkauft, deshalb tragen wir 70 Prozent ein.
+024| Wird alles verkauft, nimmt die Gruppe 600 Euro ein, 480 davon Gewinn.
+025| Bei 70 Prozent sind es 300 Euro Gewinn. Genau das, was sie braucht.
+026| Und beachten Sie diese Zahl: 60 Lose reichen, um die Kosten zu decken.
+027| Ab Los 61 geht alles, was reinkommt, in die Kostüme.
+028| Wäre der Gewinn zu klein, würden wir jetzt Lospreis oder Preise ändern.
+029| Probieren Sie zwei, drei Preise aus, bevor Sie weitermachen. Kostet nichts.
+030| Diese Schaltfläche führt zum Generator, die 300 Nummern sind schon eingetragen.
+031| Die Seite hat vier Schritte, von oben nach unten nummeriert.
+032| Zuerst das Design. Wer eine PDF-Vorlage hat, lädt sie hier hoch.
+033| Wir haben keine, also öffnen wir diese Option:
+034| {t:web_galeria}.
+035| Es gibt 25 Designs: für Weihnachten, die Schule, die Feuerwehr, den Sommer.
+036| Zu einer Theatergruppe passt das Design Cinema gut.
+037| Bei {t:web_galeria_tamanho} bleiben wir bei 5: große, gut lesbare Lose.
+038| Jetzt der Titel, Premierentombola, und der Name der Gruppe.
+039| Beim Tippen verändert sich das Los direkt vor Ihnen.
+040| Dann die drei Preise, vom größten zum kleinsten.
+041| Fassen Sie sich kurz: Ein Preis in einer Zeile liest sich besser.
+042| Und versprechen Sie nichts, was nicht schon da oder fest zugesagt ist.
+043| Wir wählen das Ziehungsdatum im Kalender und den Lospreis, 2 Euro.
+044| Hat die Genehmigung eine Nummer, gibt es dafür hier ein Feld.
+045| Wenn alles stimmt, klicken wir auf {t:web_galeria_usar}.
+046| Schritt 2, die Schrift der Nummern, hat sich von selbst erledigt.
+047| Und rechts sehen Sie schon das erste Blatt, mit echten Nummern.
+048| In Schritt 3 sagen wir, welche Nummern wir wollen: von 1 bis 300.
+049| Das Feld {t:algarismos} steht auf 4, deshalb ist die erste 0001.
+050| Die führenden Nullen sind keine Zierde: Sie halten alles in der Reihenfolge.
+051| Beachten Sie: Die Nummer steht auf jedem Los zweimal.
+052| Eine bleibt beim Verkäufer am Abschnitt, die andere bekommt der Käufer.
+053| Gibt es am Ziehungstag eine Frage, klärt sie dieses Paar.
+054| Legen Sie also jetzt fest, wer die Abschnitte bis zum Ende aufbewahrt.
+055| Wir schalten auch {t:web_marcas} ein, für gerade Schnitte.
+056| Das sind kurze Striche am Blattrand, die zeigen, wo die Schere langgeht.
+057| Die Übersicht zeigt, was herauskommt: 300 Nummern, 1 PDF, 60 Blatt Papier.
+058| Lesen Sie sie immer. Hier fällt eine Null zu viel auf.
+059| In Schritt 4 fehlt nur noch ein Name für die Dateien. Er ist Pflicht.
+060| Vor dem Erzeugen vergrößern wir die Vorschau und lesen ein ganzes Los.
+061| Lesen Sie es, als wollten Sie es selbst kaufen.
+062| Stimmt der Titel? Das Datum? Sind die Preise in der richtigen Reihenfolge?
+063| Jetzt korrigieren kostet eine Minute. Nach dem Druck kostet es 60 Blätter.
+064| Alles passt, also klicken wir auf {t:gerar}.
+065| Der Generator schreibt alle Nummern und prüft die Datei dann Seite für Seite.
+066| Erscheint diese grüne Zeile, ist das PDF fertig und geprüft.
+067| Ein Klick auf {t:web_descarregar}, und die Datei liegt auf dem Computer.
+068| Der Name verrät gleich, welche Nummern drin sind, von der ersten bis zur letzten.
+069| Beim Drucken ruiniert eine Einstellung viele Tombolas: „An Seite anpassen“.
+070| Sie verkleinert die Lose. Wählen Sie „Tatsächliche Größe“ oder 100 Prozent.
+071| Drucken Sie erst ein Blatt, schneiden Sie ein Los aus und nehmen es in die Hand.
+072| Gut lesbar? Platz für den Namen? Dann drucken Sie den Rest.
+073| Normales Papier reicht. Kommen die Lose in Hosentaschen, nehmen Sie dickeres.
+074| Schneiden Sie Blatt für Blatt und sortieren Sie die Lose gleich.
+075| Schneiden Sie viele Blätter auf einmal, springen die Nummern in Fünferschritten.
+076| Jetzt kommt, wobei viele Tombolas durcheinandergeraten: der Verkauf.
+077| Der Knopf {c:web_folha_controlo} gibt eine Liste aller Nummern zum Drucken.
+078| Jede Zeile hat Platz für Name, Kontakt und ein Zeichen, wer bezahlt hat.
+079| Die Gruppe hat zehn Verkäufer, jeder bekommt 30 Lose in Folge.
+080| Der erste nimmt 1 bis 30, der zweite 31 bis 60, und so weiter.
+081| Notieren Sie, wer welches Bündel hat. Fehlt Geld, wissen Sie, wen Sie fragen.
+082| Und holen Sie Abschnitte samt Geld ein paar Tage vor der Ziehung zurück.
+083| Lieber am Computer? Mit {c:web_exportar_csv} geht die Liste in Excel auf.
+084| Und bevor Sie die Seite schließen, klicken Sie auf {t:web_guardados_guardar}.
+085| Brauchen Sie dann mehr Lose, finden Sie alles so vor, wie Sie es verlassen haben.
+086| Die Premiere ist da. Die Gruppe hat 240 Lose verkauft, von 1 bis 240.
+087| Wir öffnen die Seite {t:web_sorteio} und geben 1 bis 300 ein.
+088| Bei {t:web_saltar} nehmen wir die unverkauften raus, 241 bis 300.
+089| Die Liste steht fest, bevor wir den Code holen: Sie ändert sonst das Ergebnis.
+090| Bei drei Preisen ziehen wir drei Nummern.
+091| Jetzt fehlt noch das Wichtigste: {t:web_sorteio_semente}.
+092| Dieser Code entscheidet das Ergebnis, also darf ihn niemand aus der Gruppe wählen.
+093| Dieser Knopf holt ihn von drand, einer öffentlichen Quelle für Zufallszahlen.
+094| Die Uhrzeit war vor dem Verkauf angekündigt, und der Verkauf ist beendet.
+095| Jetzt aber: {t:web_sorteio_sortear}.
+096| Die erste Nummer gewinnt den Korb, die zweite das Essen, die dritte das Buch.
+097| Wir kopieren den Link in die Chatgruppe und hängen ihn an die Saaltür.
+098| Damit kann jeder die Ziehung zu Hause wiederholen.
+099| Gleiche Daten, immer gleiches Ergebnis. Niemand muss uns einfach glauben.
+100| Wollen Sie einen Bühnenmoment, machen Sie auch die {t:web_cartao_titulo}.
+101| Am Ende des Abends die Rechnung: 240 Lose zu 2 Euro sind 480 Euro.
+102| In {t:web_reconciliar_titulo} tragen wir Verkauf und Kasseninhalt ein.
+103| Es stimmt. Abzüglich 120 Euro Kosten bleiben 360 Euro für die Kostüme.
+104| Fassen wir zusammen, damit Sie es morgen nachmachen können.
+105| Genehmigung klären, rechnen und erst dann das Design wählen.
+106| Lesen Sie die Vorschau in Ruhe und drucken Sie ein Testblatt.
+107| Notieren Sie, wer welches Bündel hat, und bewahren Sie die Abschnitte auf.
+108| Und kündigen Sie die Uhrzeit der Ziehung an, bevor Sie das erste Los verkaufen.
+109| Der Link zum Generator und zu einem durchgerechneten Beispiel steht unten.
+110| Haben Sie schon ein Design aus Canva, ist das nächste Video für Sie.
+111| Viel Glück mit Ihrer Tombola.

@@ -1,0 +1,548 @@
+1
+00:00:00,000 --> 00:00:04,857
+Das ist ein Blatt mit fünf nummerierten
+Tombola-Losen, jedes mit Abschnitt.
+
+2
+00:00:04,937 --> 00:00:09,421
+In zehn Minuten wissen Sie,
+wie Sie dreihundert davon machen.
+
+3
+00:00:09,501 --> 00:00:14,957
+Und nicht nur drucken: welcher
+Preis passt, wer welche Nummer hat
+
+4
+00:00:15,037 --> 00:00:18,996
+und wie Sie ziehen, ohne dass
+jemand am Ergebnis zweifelt.
+
+5
+00:00:19,076 --> 00:00:24,308
+Wir machen eine ganze Tombola von Anfang
+bis Ende mit dem Tombola-Generator.
+
+6
+00:00:24,388 --> 00:00:28,572
+Er läuft im Browser, ohne
+Konto und ohne Installation.
+
+7
+00:00:28,652 --> 00:00:34,557
+Unser Beispiel ist erfunden:
+Eine Theatergruppe braucht neue Kostüme.
+
+8
+00:00:34,637 --> 00:00:40,620
+Sie muss 300 Euro zusammenbekommen
+und hat einen Monat bis zur Premiere.
+
+9
+00:00:40,700 --> 00:00:45,034
+Bevor Sie den Computer öffnen,
+sind vier Dinge zu entscheiden.
+
+10
+00:00:45,114 --> 00:00:51,024
+Erstens die Preise. Die Gruppe hat drei:
+Geschenkkorb, Abendessen und Buch.
+
+11
+00:00:51,104 --> 00:00:57,250
+Zweitens der Ziehungstermin:
+am Abend der Premiere, vor dem Publikum.
+
+12
+00:00:57,330 --> 00:01:01,743
+Drittens die Genehmigung, und die
+darf nicht bis zum Schluss warten.
+
+13
+00:01:01,823 --> 00:01:07,969
+Fragen Sie bei Ihrer Gemeinde,
+ob Ihre Tombola eine Genehmigung braucht.
+
+14
+00:01:08,049 --> 00:01:11,831
+Die Regeln hängen vom Land und
+von der Art der Tombola ab.
+
+15
+00:01:11,911 --> 00:01:14,511
+Und die Antwort kann Wochen dauern.
+
+16
+00:01:14,591 --> 00:01:17,900
+Also erst fragen, dann verkaufen.
+
+17
+00:01:17,980 --> 00:01:22,708
+Die vierte Entscheidung ist der Preis,
+und hier muss man nicht raten.
+
+18
+00:01:22,788 --> 00:01:28,304
+Die Website hat eine Seite namens
+„Rifa-Rechner“, die alles ausrechnet.
+
+19
+00:01:28,384 --> 00:01:34,057
+Bei „Kosten der Preise“ tragen wir
+90 Euro ein, das Buch war gespendet.
+
+20
+00:01:34,137 --> 00:01:38,313
+Bei „Weitere Kosten“ 30 Euro,
+für Papier und Tinte.
+
+21
+00:01:38,393 --> 00:01:41,703
+Ein Los kostet 2 Euro, und wir machen 300.
+
+22
+00:01:41,783 --> 00:01:46,274
+Bleibt eine ehrliche Frage:
+Wie viele werden wir wirklich verkaufen?
+
+23
+00:01:46,354 --> 00:01:52,583
+Fast nie wird alles verkauft,
+deshalb tragen wir 70 Prozent ein.
+
+24
+00:01:53,083 --> 00:01:58,126
+Wird alles verkauft, nimmt die Gruppe
+600 Euro ein, 480 davon Gewinn.
+
+25
+00:01:58,206 --> 00:02:03,643
+Bei 70 Prozent sind es 300 Euro Gewinn.
+Genau das, was sie braucht.
+
+26
+00:02:03,723 --> 00:02:08,608
+Und beachten Sie diese Zahl:
+60 Lose reichen, um die Kosten zu decken.
+
+27
+00:02:08,688 --> 00:02:13,101
+Ab Los 61 geht alles,
+was reinkommt, in die Kostüme.
+
+28
+00:02:13,181 --> 00:02:18,697
+Wäre der Gewinn zu klein, würden wir
+jetzt Lospreis oder Preise ändern.
+
+29
+00:02:18,777 --> 00:02:25,400
+Probieren Sie zwei, drei Preise aus,
+bevor Sie weitermachen. Kostet nichts.
+
+30
+00:02:25,900 --> 00:02:30,538
+Diese Schaltfläche führt zum Generator,
+die 300 Nummern sind schon eingetragen.
+
+31
+00:02:30,618 --> 00:02:34,806
+Die Seite hat vier Schritte,
+von oben nach unten nummeriert.
+
+32
+00:02:34,886 --> 00:02:39,674
+Zuerst das Design. Wer eine
+PDF-Vorlage hat, lädt sie hier hoch.
+
+33
+00:02:39,754 --> 00:02:43,568
+Wir haben keine, also
+öffnen wir diese Option:
+
+34
+00:02:43,648 --> 00:02:47,863
+„Keine Vorlage? Wählen
+Sie ein fertiges Design“.
+
+35
+00:02:47,943 --> 00:02:53,629
+Es gibt 25 Designs: für Weihnachten,
+die Schule, die Feuerwehr, den Sommer.
+
+36
+00:02:53,709 --> 00:02:57,448
+Zu einer Theatergruppe
+passt das Design Cinema gut.
+
+37
+00:02:57,528 --> 00:03:03,215
+Bei „Lose pro A4-Blatt“ bleiben
+wir bei 5: große, gut lesbare Lose.
+
+38
+00:03:03,295 --> 00:03:07,857
+Jetzt der Titel, Premierentombola,
+und der Name der Gruppe.
+
+39
+00:03:07,937 --> 00:03:11,602
+Beim Tippen verändert sich
+das Los direkt vor Ihnen.
+
+40
+00:03:11,682 --> 00:03:15,646
+Dann die drei Preise,
+vom größten zum kleinsten.
+
+41
+00:03:15,726 --> 00:03:19,989
+Fassen Sie sich kurz: Ein Preis
+in einer Zeile liest sich besser.
+
+42
+00:03:20,069 --> 00:03:25,231
+Und versprechen Sie nichts, was nicht
+schon da oder fest zugesagt ist.
+
+43
+00:03:25,311 --> 00:03:30,323
+Wir wählen das Ziehungsdatum im
+Kalender und den Lospreis, 2 Euro.
+
+44
+00:03:30,403 --> 00:03:35,041
+Hat die Genehmigung eine Nummer,
+gibt es dafür hier ein Feld.
+
+45
+00:03:35,121 --> 00:03:41,189
+Wenn alles stimmt, klicken wir
+auf „Diese Vorlage verwenden“.
+
+46
+00:03:42,689 --> 00:03:46,952
+Schritt 2, die Schrift der Nummern,
+hat sich von selbst erledigt.
+
+47
+00:03:47,032 --> 00:03:53,400
+Und rechts sehen Sie schon das
+erste Blatt, mit echten Nummern.
+
+48
+00:03:53,900 --> 00:03:58,172
+In Schritt 3 sagen wir, welche
+Nummern wir wollen: von 1 bis 300.
+
+49
+00:03:58,252 --> 00:04:03,249
+Das Feld „Ziffern“ steht auf 4,
+deshalb ist die erste 0001.
+
+50
+00:04:03,329 --> 00:04:08,568
+Die führenden Nullen sind keine Zierde:
+Sie halten alles in der Reihenfolge.
+
+51
+00:04:08,648 --> 00:04:13,001
+Beachten Sie: Die Nummer
+steht auf jedem Los zweimal.
+
+52
+00:04:13,081 --> 00:04:17,998
+Eine bleibt beim Verkäufer am Abschnitt,
+die andere bekommt der Käufer.
+
+53
+00:04:18,078 --> 00:04:23,236
+Gibt es am Ziehungstag eine
+Frage, klärt sie dieses Paar.
+
+54
+00:04:23,316 --> 00:04:27,588
+Legen Sie also jetzt fest, wer die
+Abschnitte bis zum Ende aufbewahrt.
+
+55
+00:04:27,668 --> 00:04:32,101
+Wir schalten auch „Schnittmarken“
+ein, für gerade Schnitte.
+
+56
+00:04:32,181 --> 00:04:38,388
+Das sind kurze Striche am Blattrand,
+die zeigen, wo die Schere langgeht.
+
+57
+00:04:38,468 --> 00:04:44,110
+Die Übersicht zeigt, was herauskommt:
+300 Nummern, 1 PDF, 60 Blatt Papier.
+
+58
+00:04:44,190 --> 00:04:49,720
+Lesen Sie sie immer.
+Hier fällt eine Null zu viel auf.
+
+59
+00:04:49,800 --> 00:04:54,092
+In Schritt 4 fehlt nur noch ein Name
+für die Dateien. Er ist Pflicht.
+
+60
+00:04:54,172 --> 00:04:59,825
+Vor dem Erzeugen vergrößern wir die
+Vorschau und lesen ein ganzes Los.
+
+61
+00:04:59,905 --> 00:05:03,265
+Lesen Sie es, als wollten
+Sie es selbst kaufen.
+
+62
+00:05:03,345 --> 00:05:08,569
+Stimmt der Titel? Das Datum? Sind die
+Preise in der richtigen Reihenfolge?
+
+63
+00:05:08,649 --> 00:05:13,443
+Jetzt korrigieren kostet eine Minute.
+Nach dem Druck kostet es 60 Blätter.
+
+64
+00:05:13,523 --> 00:05:18,678
+Alles passt, also klicken
+wir auf „PDFs erzeugen“.
+
+65
+00:05:21,178 --> 00:05:26,903
+Der Generator schreibt alle Nummern und
+prüft die Datei dann Seite für Seite.
+
+66
+00:05:26,983 --> 00:05:31,490
+Erscheint diese grüne Zeile,
+ist das PDF fertig und geprüft.
+
+67
+00:05:31,570 --> 00:05:35,862
+Ein Klick auf „Herunterladen“,
+und die Datei liegt auf dem Computer.
+
+68
+00:05:35,942 --> 00:05:42,100
+Der Name verrät gleich, welche Nummern
+drin sind, von der ersten bis zur letzten.
+
+69
+00:05:42,600 --> 00:05:48,252
+Beim Drucken ruiniert eine Einstellung
+viele Tombolas: „An Seite anpassen“.
+
+70
+00:05:48,332 --> 00:05:55,266
+Sie verkleinert die Lose. Wählen Sie
+„Tatsächliche Größe“ oder 100 Prozent.
+
+71
+00:05:55,766 --> 00:06:00,450
+Drucken Sie erst ein Blatt, schneiden Sie
+ein Los aus und nehmen es in die Hand.
+
+72
+00:06:00,530 --> 00:06:05,288
+Gut lesbar? Platz für den Namen?
+Dann drucken Sie den Rest.
+
+73
+00:06:05,368 --> 00:06:12,302
+Normales Papier reicht. Kommen die Lose
+in Hosentaschen, nehmen Sie dickeres.
+
+74
+00:06:13,802 --> 00:06:18,486
+Schneiden Sie Blatt für Blatt und
+sortieren Sie die Lose gleich.
+
+75
+00:06:18,566 --> 00:06:25,420
+Schneiden Sie viele Blätter auf einmal,
+springen die Nummern in Fünferschritten.
+
+76
+00:06:25,500 --> 00:06:29,962
+Jetzt kommt, wobei viele Tombolas
+durcheinandergeraten: der Verkauf.
+
+77
+00:06:30,042 --> 00:06:35,814
+Der Knopf „Kontrollblatt“ gibt eine
+Liste aller Nummern zum Drucken.
+
+78
+00:06:35,894 --> 00:06:41,896
+Jede Zeile hat Platz für Name,
+Kontakt und ein Zeichen, wer bezahlt hat.
+
+79
+00:06:41,976 --> 00:06:47,362
+Die Gruppe hat zehn Verkäufer,
+jeder bekommt 30 Lose in Folge.
+
+80
+00:06:47,442 --> 00:06:52,751
+Der erste nimmt 1 bis 30,
+der zweite 31 bis 60, und so weiter.
+
+81
+00:06:52,831 --> 00:06:58,141
+Notieren Sie, wer welches Bündel hat.
+Fehlt Geld, wissen Sie, wen Sie fragen.
+
+82
+00:06:58,221 --> 00:07:03,376
+Und holen Sie Abschnitte samt Geld
+ein paar Tage vor der Ziehung zurück.
+
+83
+00:07:03,456 --> 00:07:08,457
+Lieber am Computer? Mit „Liste
+exportieren“ geht die Liste in Excel auf.
+
+84
+00:07:08,537 --> 00:07:13,770
+Und bevor Sie die Seite schließen, klicken
+Sie auf „Für das nächste Mal speichern“.
+
+85
+00:07:13,850 --> 00:07:20,200
+Brauchen Sie dann mehr Lose, finden Sie
+alles so vor, wie Sie es verlassen haben.
+
+86
+00:07:20,700 --> 00:07:25,653
+Die Premiere ist da. Die Gruppe hat
+240 Lose verkauft, von 1 bis 240.
+
+87
+00:07:25,733 --> 00:07:29,694
+Wir öffnen die Seite „Ziehung“
+und geben 1 bis 300 ein.
+
+88
+00:07:29,774 --> 00:07:34,726
+Bei „Nummern überspringen“ nehmen wir
+die unverkauften raus, 241 bis 300.
+
+89
+00:07:34,806 --> 00:07:40,598
+Die Liste steht fest, bevor wir den Code
+holen: Sie ändert sonst das Ergebnis.
+
+90
+00:07:40,678 --> 00:07:43,877
+Bei drei Preisen ziehen wir drei Nummern.
+
+91
+00:07:43,957 --> 00:07:48,070
+Jetzt fehlt noch das Wichtigste:
+„Öffentlicher Ziehungscode“.
+
+92
+00:07:48,150 --> 00:07:54,171
+Dieser Code entscheidet das Ergebnis, also
+darf ihn niemand aus der Gruppe wählen.
+
+93
+00:07:54,251 --> 00:07:59,661
+Dieser Knopf holt ihn von drand, einer
+öffentlichen Quelle für Zufallszahlen.
+
+94
+00:07:59,741 --> 00:08:04,770
+Die Uhrzeit war vor dem Verkauf
+angekündigt, und der Verkauf ist beendet.
+
+95
+00:08:04,850 --> 00:08:07,951
+Jetzt aber: „Ziehen“.
+
+96
+00:08:09,451 --> 00:08:14,861
+Die erste Nummer gewinnt den Korb,
+die zweite das Essen, die dritte das Buch.
+
+97
+00:08:14,941 --> 00:08:20,198
+Wir kopieren den Link in die Chatgruppe
+und hängen ihn an die Saaltür.
+
+98
+00:08:20,278 --> 00:08:24,011
+Damit kann jeder die Ziehung
+zu Hause wiederholen.
+
+99
+00:08:24,091 --> 00:08:30,187
+Gleiche Daten, immer gleiches Ergebnis.
+Niemand muss uns einfach glauben.
+
+100
+00:08:30,267 --> 00:08:36,720
+Wollen Sie einen Bühnenmoment,
+machen Sie auch die „Gewinnerkarte“.
+
+101
+00:08:36,800 --> 00:08:41,935
+Am Ende des Abends die Rechnung:
+240 Lose zu 2 Euro sind 480 Euro.
+
+102
+00:08:42,015 --> 00:08:47,793
+In „Bareinnahmen abgleichen“ tragen
+wir Verkauf und Kasseninhalt ein.
+
+103
+00:08:47,873 --> 00:08:54,249
+Es stimmt. Abzüglich 120 Euro Kosten
+bleiben 360 Euro für die Kostüme.
+
+104
+00:08:54,329 --> 00:08:58,100
+Fassen wir zusammen, damit Sie
+es morgen nachmachen können.
+
+105
+00:08:58,180 --> 00:09:03,557
+Genehmigung klären, rechnen und
+erst dann das Design wählen.
+
+106
+00:09:03,637 --> 00:09:08,612
+Lesen Sie die Vorschau in Ruhe
+und drucken Sie ein Testblatt.
+
+107
+00:09:08,692 --> 00:09:13,105
+Notieren Sie, wer welches Bündel hat,
+und bewahren Sie die Abschnitte auf.
+
+108
+00:09:13,185 --> 00:09:18,160
+Und kündigen Sie die Uhrzeit der Ziehung
+an, bevor Sie das erste Los verkaufen.
+
+109
+00:09:18,240 --> 00:09:24,659
+Der Link zum Generator und zu einem
+durchgerechneten Beispiel steht unten.
+
+110
+00:09:24,739 --> 00:09:29,714
+Haben Sie schon ein Design aus Canva,
+ist das nächste Video für Sie.
+
+111
+00:09:29,794 --> 00:09:33,300
+Viel Glück mit Ihrer Tombola.

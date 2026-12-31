@@ -1,0 +1,548 @@
+1
+00:00:00,000 --> 00:00:04,857
+Ini selembar berisi lima tiket undian
+bernomor, lengkap dengan sobekan.
+
+2
+00:00:04,937 --> 00:00:09,421
+Sepuluh menit lagi, Anda bisa
+membuat tiga ratus tiket seperti ini.
+
+3
+00:00:09,501 --> 00:00:14,957
+Bukan cuma mencetak: Anda akan tahu
+harganya, siapa pegang nomor mana,
+
+4
+00:00:15,037 --> 00:00:18,996
+dan cara mengundi tanpa ada
+yang meragukan hasilnya.
+
+5
+00:00:19,076 --> 00:00:24,308
+Kita akan buat satu undian dari awal
+sampai akhir dengan Pembuat Undian.
+
+6
+00:00:24,388 --> 00:00:28,572
+Berjalan di browser, tanpa
+akun dan tanpa instalasi.
+
+7
+00:00:28,652 --> 00:00:34,557
+Contohnya rekaan: kelompok teater yang
+ingin kostum baru untuk pementasan.
+
+8
+00:00:34,637 --> 00:00:40,620
+Mereka perlu 300 euro,
+dan pementasan perdana tinggal sebulan.
+
+9
+00:00:40,700 --> 00:00:45,034
+Sebelum membuka komputer,
+ada empat hal yang perlu diputuskan.
+
+10
+00:00:45,114 --> 00:00:51,024
+Pertama, hadiah. Ada tiga: bingkisan
+makanan, makan malam, dan sebuah buku.
+
+11
+00:00:51,104 --> 00:00:57,250
+Kedua, tanggal pengundian:
+di malam perdana, di depan penonton.
+
+12
+00:00:57,330 --> 00:01:01,743
+Ketiga, izin, dan ini tidak
+boleh ditunda sampai akhir.
+
+13
+00:01:01,823 --> 00:01:07,969
+Tanyakan ke pemerintah setempat
+apakah undian Anda perlu izin.
+
+14
+00:01:08,049 --> 00:01:11,831
+Aturannya beda di tiap
+negara dan jenis undian.
+
+15
+00:01:11,911 --> 00:01:14,511
+Jawabannya bisa berminggu-minggu.
+
+16
+00:01:14,591 --> 00:01:17,900
+Jadi, tanya dulu, baru jual.
+
+17
+00:01:17,980 --> 00:01:22,708
+Keempat, harga, dan ini
+tidak perlu ditebak.
+
+18
+00:01:22,788 --> 00:01:28,304
+Situs ini punya halaman “Kalkulator
+undian” untuk menghitungnya.
+
+19
+00:01:28,384 --> 00:01:34,057
+Di “Biaya hadiah” kita isi 90
+euro, karena bukunya sumbangan.
+
+20
+00:01:34,137 --> 00:01:38,313
+Di “Biaya lain” isi 30 euro,
+untuk kertas dan tinta.
+
+21
+00:01:38,393 --> 00:01:41,703
+Tiket 2 euro, dan kita buat 300.
+
+22
+00:01:41,783 --> 00:01:46,274
+Satu pertanyaan jujur lagi:
+berapa yang benar-benar akan terjual?
+
+23
+00:01:46,354 --> 00:01:52,583
+Jarang terjual habis,
+jadi kita isi 70 persen.
+
+24
+00:01:53,083 --> 00:01:58,126
+Kalau terjual habis, masuk
+600 euro dengan untung 480.
+
+25
+00:01:58,206 --> 00:02:03,643
+Kalau 70 persen terjual, untungnya
+300 euro. Pas sesuai kebutuhan.
+
+26
+00:02:03,723 --> 00:02:08,608
+Perhatikan: cukup 60
+tiket untuk menutup biaya.
+
+27
+00:02:08,688 --> 00:02:13,101
+Mulai tiket ke-61, semua
+pemasukan untuk kostum.
+
+28
+00:02:13,181 --> 00:02:18,697
+Kalau untungnya kurang, sekaranglah
+saatnya mengubah harga atau hadiah.
+
+29
+00:02:18,777 --> 00:02:25,400
+Coba dua atau tiga harga
+sebelum lanjut. Gratis.
+
+30
+00:02:25,900 --> 00:02:30,538
+Tombol ini membawa kita ke generator,
+dengan 300 nomor sudah terisi.
+
+31
+00:02:30,618 --> 00:02:34,806
+Halamannya punya empat langkah,
+urut dari atas ke bawah.
+
+32
+00:02:34,886 --> 00:02:39,674
+Pertama, desain. Kalau punya
+templat PDF, unggah di sini.
+
+33
+00:02:39,754 --> 00:02:43,568
+Kita tidak punya, jadi
+kita buka pilihan ini:
+
+34
+00:02:43,648 --> 00:02:47,863
+“Tidak punya templat?
+Pilih desain siap pakai”.
+
+35
+00:02:47,943 --> 00:02:53,629
+Ada 25 desain: untuk Natal,
+sekolah, pemadam, musim panas.
+
+36
+00:02:53,709 --> 00:02:57,448
+Untuk kelompok teater,
+desain Cinema cocok.
+
+37
+00:02:57,528 --> 00:03:03,215
+Di “Tiket per lembar A4” kita biarkan 5,
+agar tiket besar dan mudah dibaca.
+
+38
+00:03:03,295 --> 00:03:07,857
+Lalu ketik judul, Undian Malam
+Perdana, dan nama kelompoknya.
+
+39
+00:03:07,937 --> 00:03:11,602
+Sambil Anda mengetik,
+tiketnya langsung berubah.
+
+40
+00:03:11,682 --> 00:03:15,646
+Lalu tiga hadiah, dari
+yang terbesar ke terkecil.
+
+41
+00:03:15,726 --> 00:03:19,989
+Tulis singkat: hadiah yang muat
+satu baris lebih enak dibaca.
+
+42
+00:03:20,069 --> 00:03:25,231
+Jangan janjikan yang belum Anda
+punya atau belum disepakati.
+
+43
+00:03:25,311 --> 00:03:30,323
+Pilih tanggal pengundian di
+kalender dan isi harga, 2 euro.
+
+44
+00:03:30,403 --> 00:03:35,041
+Kalau izinnya bernomor,
+tulis di kolom ini.
+
+45
+00:03:35,121 --> 00:03:41,189
+Kalau semua sudah benar,
+klik “Gunakan templat ini”.
+
+46
+00:03:42,689 --> 00:03:46,952
+Langkah 2, jenis huruf nomor,
+sudah terisi otomatis.
+
+47
+00:03:47,032 --> 00:03:53,400
+Di kanan sudah muncul lembar
+pertama, dengan nomor asli.
+
+48
+00:03:53,900 --> 00:03:58,172
+Di langkah 3 kita tentukan
+nomornya: dari 1 sampai 300.
+
+49
+00:03:58,252 --> 00:04:03,249
+Kolom “Angka” diisi 4,
+jadi nomor pertama 0001.
+
+50
+00:04:03,329 --> 00:04:08,568
+Nol di depan bukan hiasan:
+urutannya jadi tetap rapi.
+
+51
+00:04:08,648 --> 00:04:13,001
+Perhatikan, nomornya muncul
+dua kali di tiap tiket.
+
+52
+00:04:13,081 --> 00:04:17,998
+Satu di sobekan untuk penjual,
+satu lagi untuk pembeli.
+
+53
+00:04:18,078 --> 00:04:23,236
+Kalau ada keraguan saat pengundian,
+pasangan inilah jawabannya.
+
+54
+00:04:23,316 --> 00:04:27,588
+Jadi, sepakati sekarang siapa yang
+menyimpan sobekan sampai akhir.
+
+55
+00:04:27,668 --> 00:04:32,101
+Aktifkan juga “Tanda potong”,
+agar potongannya lurus.
+
+56
+00:04:32,181 --> 00:04:38,388
+Itu garis pendek di tepi lembar,
+penunjuk arah gunting.
+
+57
+00:04:38,468 --> 00:04:44,110
+Ringkasan ini: 300 nomor,
+1 PDF, 60 lembar kertas.
+
+58
+00:04:44,190 --> 00:04:49,720
+Selalu baca. Di sini
+kelebihan angka nol ketahuan.
+
+59
+00:04:49,800 --> 00:04:54,092
+Di langkah 4 tinggal memberi
+nama berkas. Ini wajib.
+
+60
+00:04:54,172 --> 00:04:59,825
+Sebelum dibuat, perbesar pratinjau
+dan baca satu tiket utuh.
+
+61
+00:04:59,905 --> 00:05:03,265
+Bacalah seolah Anda pembelinya.
+
+62
+00:05:03,345 --> 00:05:08,569
+Judulnya benar? Tanggalnya benar?
+Urutan hadiahnya benar?
+
+63
+00:05:08,649 --> 00:05:13,443
+Memperbaiki sekarang semenit.
+Setelah dicetak, rugi 60 lembar.
+
+64
+00:05:13,523 --> 00:05:18,678
+Semua sudah beres,
+jadi kita klik “Buat PDF”.
+
+65
+00:05:21,178 --> 00:05:26,903
+Generator menulis semua nomor,
+lalu memeriksa berkas per halaman.
+
+66
+00:05:26,983 --> 00:05:31,490
+Kalau baris hijau ini muncul,
+PDF siap dan sudah diperiksa.
+
+67
+00:05:31,570 --> 00:05:35,862
+Kita klik “Unduh”,
+dan berkas tersimpan di komputer.
+
+68
+00:05:35,942 --> 00:05:42,100
+Namanya langsung menunjukkan
+nomor pertama sampai terakhir.
+
+69
+00:05:42,600 --> 00:05:48,252
+Saat mencetak, satu opsi sering merusak
+undian: “Sesuaikan dengan halaman”.
+
+70
+00:05:48,332 --> 00:05:55,266
+Opsi itu mengecilkan tiket. Pilih
+“Ukuran sebenarnya”, atau 100 persen.
+
+71
+00:05:55,766 --> 00:06:00,450
+Cetak satu lembar dulu,
+gunting satu tiket, lalu pegang.
+
+72
+00:06:00,530 --> 00:06:05,288
+Terbaca jelas? Ada tempat
+menulis nama? Baru cetak sisanya.
+
+73
+00:06:05,368 --> 00:06:12,302
+Kertas biasa cukup. Kalau tiket akan
+dikantongi, pakai yang lebih tebal.
+
+74
+00:06:13,802 --> 00:06:18,486
+Potong selembar demi selembar
+dan langsung urutkan tiketnya.
+
+75
+00:06:18,566 --> 00:06:25,420
+Kalau setumpuk dipotong sekaligus,
+nomor tiap tumpukan loncat lima.
+
+76
+00:06:25,500 --> 00:06:29,962
+Sekarang bagian yang sering
+bikin kacau: penjualan.
+
+77
+00:06:30,042 --> 00:06:35,814
+Tombol “Lembar kontrol” memberi
+daftar semua nomor untuk dicetak.
+
+78
+00:06:35,894 --> 00:06:41,896
+Tiap baris ada tempat untuk nama,
+kontak, dan tanda sudah bayar.
+
+79
+00:06:41,976 --> 00:06:47,362
+Ada sepuluh penjual, masing-masing
+membawa 30 tiket berurutan.
+
+80
+00:06:47,442 --> 00:06:52,751
+Yang pertama nomor 1 sampai 30,
+kedua 31 sampai 60, dan seterusnya.
+
+81
+00:06:52,831 --> 00:06:58,141
+Catat siapa membawa bundel mana.
+Kalau uang kurang, tahu harus tanya siapa.
+
+82
+00:06:58,221 --> 00:07:03,376
+Minta sobekan dan uangnya
+beberapa hari sebelum pengundian.
+
+83
+00:07:03,456 --> 00:07:08,457
+Lebih suka komputer? Pakai “Ekspor
+daftar”, bisa dibuka di Excel.
+
+84
+00:07:08,537 --> 00:07:13,770
+Sebelum menutup halaman,
+klik “Simpan untuk lain kali”.
+
+85
+00:07:13,850 --> 00:07:20,200
+Jadi kalau perlu tiket lagi,
+semuanya masih seperti semula.
+
+86
+00:07:20,700 --> 00:07:25,653
+Tibalah malam perdana. Terjual
+240 tiket, nomor 1 sampai 240.
+
+87
+00:07:25,733 --> 00:07:29,694
+Buka halaman “Pengundian”
+dan isi 1 sampai 300.
+
+88
+00:07:29,774 --> 00:07:34,726
+Di “Lewati nomor” keluarkan
+yang tak laku, 241 sampai 300.
+
+89
+00:07:34,806 --> 00:07:40,598
+Tetapkan daftar ini sebelum ambil kode:
+daftar berubah, hasil berubah.
+
+90
+00:07:40,678 --> 00:07:43,877
+Ada tiga hadiah, jadi
+kita minta tiga nomor.
+
+91
+00:07:43,957 --> 00:07:48,070
+Tinggal yang terpenting:
+“Kode publik undian”.
+
+92
+00:07:48,150 --> 00:07:54,171
+Kode ini menentukan hasil, jadi tak
+seorang anggota pun boleh memilihnya.
+
+93
+00:07:54,251 --> 00:07:59,661
+Tombol ini mengambilnya dari drand,
+sumber publik angka acak.
+
+94
+00:07:59,741 --> 00:08:04,770
+Jamnya diumumkan sebelum penjualan,
+dan penjualan sudah ditutup.
+
+95
+00:08:04,850 --> 00:08:07,951
+Sekarang: “Undi”.
+
+96
+00:08:09,451 --> 00:08:14,861
+Nomor pertama dapat bingkisan,
+kedua makan malam, ketiga buku.
+
+97
+00:08:14,941 --> 00:08:20,198
+Salin tautannya, kirim ke grup
+obrolan dan tempel di pintu aula.
+
+98
+00:08:20,278 --> 00:08:24,011
+Dengan itu, siapa pun bisa
+mengulang pengundian di rumah.
+
+99
+00:08:24,091 --> 00:08:30,187
+Data sama, hasil selalu sama.
+Tidak perlu sekadar percaya kami.
+
+100
+00:08:30,267 --> 00:08:36,720
+Mau momen di panggung?
+Buat juga “Kartu pemenang”.
+
+101
+00:08:36,800 --> 00:08:41,935
+Akhir malam, hitung:
+240 tiket kali 2 euro jadi 480 euro.
+
+102
+00:08:42,015 --> 00:08:47,793
+Di “Rekonsiliasi penjualan tunai”
+isi yang terjual dan uang di kas.
+
+103
+00:08:47,873 --> 00:08:54,249
+Cocok. Dikurangi biaya 120,
+sisa 360 euro untuk kostum.
+
+104
+00:08:54,329 --> 00:08:58,100
+Kita ulangi, agar besok
+Anda bisa melakukannya.
+
+105
+00:08:58,180 --> 00:09:03,557
+Tanya soal izin, hitung,
+baru pilih desainnya.
+
+106
+00:09:03,637 --> 00:09:08,612
+Baca pratinjau dengan teliti
+dan cetak satu lembar uji.
+
+107
+00:09:08,692 --> 00:09:13,105
+Catat siapa membawa bundel dan
+simpan sobekan sampai akhir.
+
+108
+00:09:13,185 --> 00:09:18,160
+Umumkan jam pengundian
+sebelum menjual tiket pertama.
+
+109
+00:09:18,240 --> 00:09:24,659
+Tautan generator dan contoh lengkap
+hitungannya ada di deskripsi.
+
+110
+00:09:24,739 --> 00:09:29,714
+Sudah punya desain di Canva?
+Video berikutnya untuk Anda.
+
+111
+00:09:29,794 --> 00:09:33,300
+Semoga sukses dengan undian Anda.

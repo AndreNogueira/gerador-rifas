@@ -1,0 +1,527 @@
+1
+00:00:00,000 --> 00:00:05,663
+Ces deux billets ont été faits sans
+Canva et sans logiciel de dessin.
+
+2
+00:00:05,743 --> 00:00:09,970
+Celui de gauche a pris deux
+minutes. Celui de droite, dix.
+
+3
+00:00:10,050 --> 00:00:14,579
+Le premier est un dessin tout prêt :
+on écrit juste le texte.
+
+4
+00:00:14,659 --> 00:00:19,944
+Le second est monté pièce par pièce,
+dans un éditeur du site lui-même.
+
+5
+00:00:20,024 --> 00:00:24,629
+On va faire les deux jusqu'au bout,
+pour savoir lequel vous convient.
+
+6
+00:00:24,709 --> 00:00:30,522
+L'exemple est inventé : un refuge
+pour animaux doit réparer son toit.
+
+7
+00:00:30,602 --> 00:00:35,963
+Il aura une grande tombola, en
+porte-à-porte, et une petite, à un dîner.
+
+8
+00:00:36,043 --> 00:00:41,328
+La grande presse. La petite demande
+un billet avec son propre dessin.
+
+9
+00:00:41,408 --> 00:00:46,844
+Pour savoir lequel choisir,
+la réponse courte est au dernier chapitre.
+
+10
+00:00:46,924 --> 00:00:52,662
+Avant de vendre, le refuge a demandé à
+la mairie s'il fallait une autorisation.
+
+11
+00:00:52,742 --> 00:00:58,700
+Les règles changent d'un endroit
+à l'autre, alors faites pareil.
+
+12
+00:00:59,200 --> 00:01:04,571
+D'abord la grande tombola. Dans le
+générateur, cette option de l'étape 1 :
+
+13
+00:01:04,651 --> 00:01:08,998
+« Pas de modèle ? Choisissez
+un dessin prêt à l'emploi ».
+
+14
+00:01:09,078 --> 00:01:14,449
+Il y a 25 dessins : Noël, Pâques,
+fêtes d'été, école et football.
+
+15
+00:01:14,529 --> 00:01:19,044
+Il y en a aussi qui vont avec
+tout, avec peu de décoration.
+
+16
+00:01:19,124 --> 00:01:24,495
+Choisissez selon l'occasion, sans
+penser aux couleurs : on va les changer.
+
+17
+00:01:24,575 --> 00:01:28,701
+Pour le refuge, on prend celui-ci,
+qui s'appelle Solidária.
+
+18
+00:01:28,781 --> 00:01:34,230
+Pensez à l'imprimante : un fond
+clair use moins d'encre qu'un foncé.
+
+19
+00:01:34,310 --> 00:01:38,591
+Dans « Billets par feuille A4 »,
+trois tailles : 5, 8 ou 10.
+
+20
+00:01:38,671 --> 00:01:43,575
+Avec 5, le billet est long et les
+lignes pour le nom sont larges.
+
+21
+00:01:43,655 --> 00:01:47,469
+Avec 10, il est plus petit, mais
+il prend moitié moins de papier.
+
+22
+00:01:47,549 --> 00:01:50,895
+Celui de 8 est entre les
+deux, et un peu plus haut.
+
+23
+00:01:50,975 --> 00:01:56,502
+Il y a 250 billets à vendre aux portes.
+On prend 10 : 25 feuilles.
+
+24
+00:01:56,582 --> 00:02:02,655
+Les textes. Le titre : Tombola des
+Museaux, et dessous le nom du refuge.
+
+25
+00:02:02,735 --> 00:02:08,106
+L'aperçu change pendant que vous tapez.
+Ce que vous voyez, c'est le résultat.
+
+26
+00:02:08,186 --> 00:02:14,102
+De 3 à 10 lots. Plus vous en mettez,
+plus la lettre est petite.
+
+27
+00:02:14,182 --> 00:02:19,787
+On en met trois : un week-end à la
+campagne, un dîner et des fruits.
+
+28
+00:02:19,867 --> 00:02:24,927
+On choisit la date du tirage et
+on écrit le prix de chaque billet.
+
+29
+00:02:25,007 --> 00:02:30,846
+Si tout reste vide, le site propose
+d'utiliser les textes d'exemple.
+
+30
+00:02:30,926 --> 00:02:36,453
+Lisez la question. Personne ne
+veut vendre des lots inventés.
+
+31
+00:02:36,533 --> 00:02:42,605
+Regardez : le numéro est déjà deux fois,
+au talon et sur la grande partie.
+
+32
+00:02:42,685 --> 00:02:46,732
+Les lignes pour le nom et
+le téléphone sont là aussi.
+
+33
+00:02:46,812 --> 00:02:51,093
+Le talon, la partie de gauche,
+reste chez le vendeur.
+
+34
+00:02:51,173 --> 00:02:56,100
+C'est bon. On clique sur
+« Utiliser ce modèle ».
+
+35
+00:02:57,600 --> 00:03:02,400
+Le dessin devient votre modèle,
+et l'étape 2 est faite.
+
+36
+00:03:02,480 --> 00:03:05,520
+Donnons-lui maintenant
+le visage du refuge.
+
+37
+00:03:05,600 --> 00:03:10,800
+Dans « Couleur des numéros »,
+on prend un bleu foncé, celui du logo.
+
+38
+00:03:10,880 --> 00:03:15,600
+Évitez le jaune et l'orange clair,
+qui se lisent mal le soir.
+
+39
+00:03:15,680 --> 00:03:20,480
+Et pour une impression en noir
+et blanc, laissez cette couleur.
+
+40
+00:03:20,560 --> 00:03:26,000
+Puis on ajoute le « Logo » :
+PNG ou JPG, jusqu'à 2 Mo.
+
+41
+00:03:26,080 --> 00:03:33,340
+Un PNG sans fond est idéal :
+pas de carré blanc autour.
+
+42
+00:03:33,840 --> 00:03:39,440
+La position est automatique :
+le site cherche un endroit libre.
+
+43
+00:03:39,520 --> 00:03:44,880
+Choisissez un des quatre coins,
+et agrandissez ou réduisez l'image.
+
+44
+00:03:44,960 --> 00:03:50,080
+L'image sort sur tous les billets,
+pas seulement le premier de la feuille.
+
+45
+00:03:50,160 --> 00:03:56,000
+Si elle cache un numéro, une alerte
+apparaît. Réduisez-la ou changez de coin.
+
+46
+00:03:56,080 --> 00:04:03,020
+Ne laissez jamais passer : un numéro
+caché, c'est un billet inutilisable.
+
+47
+00:04:03,100 --> 00:04:07,864
+Les numéros : de 1 à 250.
+Le résumé annonce 25 feuilles de papier.
+
+48
+00:04:07,944 --> 00:04:13,093
+Activons aussi « Traits de coupe »,
+qui montrent où couper.
+
+49
+00:04:13,173 --> 00:04:18,245
+On ouvre l'aperçu et on lit
+un billet d'un bout à l'autre.
+
+50
+00:04:18,325 --> 00:04:23,089
+Le nom du refuge est bien écrit ?
+La date est bonne ? Et le prix ?
+
+51
+00:04:23,169 --> 00:04:30,052
+On nomme le fichier, on clique sur
+« Générer les PDF » et on télécharge.
+
+52
+00:04:32,552 --> 00:04:36,931
+Et voilà. Depuis le début,
+quelques minutes seulement.
+
+53
+00:04:37,011 --> 00:04:41,084
+Si ça vous suffit, arrêtez
+la vidéo et allez imprimer.
+
+54
+00:04:41,164 --> 00:04:48,120
+Mais ces dessins ne permettent pas
+une chose : déplacer les éléments.
+
+55
+00:04:48,200 --> 00:04:53,678
+Pour le dîner, le refuge veut un billet
+avec la photo du chien de la maison.
+
+56
+00:04:53,758 --> 00:04:58,540
+Sous la galerie, il y a un lien
+vers l'« Éditeur de modèles ».
+
+57
+00:04:58,620 --> 00:05:03,866
+L'éditeur s'ouvre avec un billet déjà
+monté, ce qui épargne du travail.
+
+58
+00:05:03,946 --> 00:05:08,034
+Titre, deux lots, la date,
+le numéro et un talon.
+
+59
+00:05:08,114 --> 00:05:12,511
+Chaque chose visible est un élément,
+et chacun se modifie à part.
+
+60
+00:05:12,591 --> 00:05:17,528
+Juste des textes, rectangles, lignes,
+images et le numéro. C'est tout.
+
+61
+00:05:17,608 --> 00:05:22,777
+On clique sur le titre et, à côté,
+on change texte, taille et couleur.
+
+62
+00:05:22,857 --> 00:05:27,486
+On écrit Dîner du Toit,
+et on agrandit un peu la lettre.
+
+63
+00:05:27,566 --> 00:05:31,962
+Pareil pour le nom du refuge,
+les lots et la date.
+
+64
+00:05:32,042 --> 00:05:35,590
+Pour déplacer un élément,
+il suffit de le faire glisser.
+
+65
+00:05:35,670 --> 00:05:42,802
+Sur téléphone, choisissez l'élément
+dans cette liste, sans le viser.
+
+66
+00:05:42,882 --> 00:05:48,514
+Il manque un troisième lot.
+On choisit le deuxième et un bouton :
+
+67
+00:05:48,594 --> 00:05:53,300
+« Dupliquer ». La copie apparaît à
+côté, il reste le texte à changer.
+
+68
+00:05:53,380 --> 00:05:57,082
+Maintenant la photo du chien,
+avec le bouton image.
+
+69
+00:05:57,162 --> 00:06:01,945
+Ici, la limite est de 1 Mo,
+donc prenez une petite photo.
+
+70
+00:06:02,025 --> 00:06:06,962
+Si elle cache le texte, cliquez
+sur « Reculer » jusqu'à la placer.
+
+71
+00:06:07,042 --> 00:06:13,060
+Les éléments s'empilent comme des
+feuilles : certains passent au-dessus.
+
+72
+00:06:13,140 --> 00:06:17,922
+Enfin, on choisit le rectangle
+du talon et on change sa couleur.
+
+73
+00:06:18,002 --> 00:06:23,789
+Deux ou trois couleurs suffisent.
+Un billet se lit en main, souvent vite.
+
+74
+00:06:23,869 --> 00:06:29,920
+Une erreur ? « Annuler »
+revient en arrière, pas à pas.
+
+75
+00:06:30,000 --> 00:06:34,071
+Dans l'éditeur, une règle, une seule,
+ne doit pas être enfreinte.
+
+76
+00:06:34,151 --> 00:06:39,144
+0001 doit apparaître une fois,
+ou deux si le billet a un talon.
+
+77
+00:06:39,224 --> 00:06:43,525
+C'est lui que le générateur
+remplacera par les vrais numéros.
+
+78
+00:06:43,605 --> 00:06:47,445
+Voyez ce qui se passe si
+j'ajoute un troisième numéro.
+
+79
+00:06:47,525 --> 00:06:52,903
+Un message apparaît, et le bouton pour
+utiliser le dessin ne marche plus.
+
+80
+00:06:52,983 --> 00:06:56,592
+On retire le numéro en trop,
+et tout redevient normal.
+
+81
+00:06:56,672 --> 00:07:01,666
+Dans les autres textes, attention
+aux chiffres qui commencent par zéro.
+
+82
+00:07:01,746 --> 00:07:06,585
+Un téléphone avec 000 au milieu
+ressemble au numéro du billet.
+
+83
+00:07:06,665 --> 00:07:12,620
+Écrivez-le d'un bloc, sans espaces,
+et le problème disparaît.
+
+84
+00:07:12,700 --> 00:07:18,609
+Le billet est prêt. On clique
+sur « Utiliser ce modèle ».
+
+85
+00:07:20,109 --> 00:07:24,594
+Retour au générateur, et la
+suite, vous la connaissez.
+
+86
+00:07:24,674 --> 00:07:29,003
+L'étape 1 a notre dessin,
+et l'étape 2 est déjà faite.
+
+87
+00:07:29,083 --> 00:07:33,335
+Il y a 120 billets, cinq par
+feuille. Soit 24 feuilles.
+
+88
+00:07:33,415 --> 00:07:39,789
+On active « Traits de coupe »,
+on nomme le fichier et on génère.
+
+89
+00:07:42,289 --> 00:07:47,546
+Et comme c'était du travail, cliquons sur
+« Enregistrer pour la prochaine fois ».
+
+90
+00:07:47,626 --> 00:07:52,111
+Tout reste dans votre navigateur,
+pour un autre dîner.
+
+91
+00:07:52,191 --> 00:07:57,990
+Imprimez une feuille à 100 %, sans
+ajuster à la page, et coupez un billet.
+
+92
+00:07:58,070 --> 00:08:03,095
+C'est là qu'on voit si la
+photo est sombre ou floue.
+
+93
+00:08:03,175 --> 00:08:10,400
+Lisez-le à bout de bras.
+Sinon, la lettre est trop petite.
+
+94
+00:08:10,900 --> 00:08:12,984
+Alors, lequel est pour vous ?
+
+95
+00:08:13,064 --> 00:08:18,394
+La galerie si vous êtes pressé ou
+voulez juste écrire et imprimer.
+
+96
+00:08:18,474 --> 00:08:23,496
+Texte, couleur des numéros, logo,
+et vous avez des billets aujourd'hui.
+
+97
+00:08:23,576 --> 00:08:28,674
+C'est ce qui suffit à la plupart
+des tombolas, sans aucune honte.
+
+98
+00:08:28,754 --> 00:08:34,162
+L'éditeur si vous voulez déplacer
+les éléments ou ajouter une photo.
+
+99
+00:08:34,242 --> 00:08:38,567
+Partez toujours de l'exemple,
+pas d'une feuille blanche.
+
+100
+00:08:38,647 --> 00:08:43,436
+Comptez dix minutes, et quelques-unes
+pour le montrer à quelqu'un.
+
+101
+00:08:43,516 --> 00:08:47,996
+Une autre personne voit tout de
+suite l'erreur qu'on ne voit plus.
+
+102
+00:08:48,076 --> 00:08:53,870
+En cas de doute, la galerie.
+En deux minutes, vous saurez si ça suffit.
+
+103
+00:08:53,950 --> 00:08:58,894
+Dans les deux cas, le numéro est au
+talon et sur le billet, identique.
+
+104
+00:08:58,974 --> 00:09:04,382
+Dans la description, la page de tous
+les dessins, classés par occasion.
+
+105
+00:09:04,462 --> 00:09:10,024
+Quand vos billets sont prêts, voyez
+comment bien les imprimer et couper.
+
+106
+00:09:10,104 --> 00:09:14,000
+C'est la prochaine vidéo. À tout de suite.

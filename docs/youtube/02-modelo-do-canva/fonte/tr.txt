@@ -1,0 +1,105 @@
+001| Biletiniz Canva'da hazır ve güzel. Şimdi sıra numaralarda.
+002| Sayfayı kopyalayıp 0001'i 0002 yapabilir, bunu dört yüz kez tekrarlayabilirsiniz.
+003| Ya da tek bir bilet tasarlayıp gerisini oluşturucuya bırakırsınız.
+004| Bu videoda ikincisini yapıyoruz: Canva'dan basılmış sayfaya kadar.
+005| Örneğimiz hayali: bir izci grubu çadır almak istiyor.
+006| Canva'da hazırladıkları tasarımla 400 bilet satacaklar.
+007| İki dosya gerekecek: bilet ve on rakamlı bir satır.
+008| İyi çizmeniz ya da numaralatmak için matbaaya para ödemeniz gerekmez.
+009| Sonda da sık yapılan hataları ve her birinde çıkan mesajı göreceğiz.
+010| Canva'da bir sayfa değil, bir bilet boyutunda sayfa açın.
+011| İyi bir ölçü 19'a 5,5 santimetre. Bir A4 yaprağına beş tane sığar.
+012| Biletin iki parçası var. Solda koçan, satıcıda kalır.
+013| Sağda ana parça, alıcıya gider.
+014| Koçanda ad ve iletişim için iki boş satır bırakın.
+015| Kenara da bir şey koymayın: biraz yamuk bir kesim harf götürmesin.
+016| Şimdi her şeyi çalıştıran adım: bir metin kutusuna 0001 yazın.
+017| Numarayı istediğiniz yere, son yazı tipi ve boyutuyla koyun.
+018| Sonra koçana bir daha 0001 yazın. Dönük olabilir, sorun değil.
+019| İkisi aynı anda, hep aynı numarayla değişir.
+020| Çekiliş günü kazanan biletin kimin olduğunu bu ikili söyler.
+021| İstisnasız kural: 0001 metin olmalı, asla resim değil.
+022| Numara bir fotoğrafın içindeyse oluşturucu onu okuyamaz.
+023| Her numaraya da öbür sözcüklerden ayrı, kendi kutusunu verin.
+024| Çevresinde biraz boşluk bırakın. Dört rakam 9999'a kadar yeter.
+025| Tarih ya da fiyat gibi tasarımdaki öbür sayılar olduğu gibi kalır.
+026| Bu arada bilette düzenleyenin ve çekiliş tarihinin yazdığına bakın.
+027| Satmadan önce izin gerekip gerekmediğini de belediyeden sorun.
+028| Oluşturucu numaraları tasarımınızın yazı tipiyle yazar.
+029| Bunun için on rakamın o yazı tipinde nasıl göründüğünü görmesi gerekir.
+030| Bilette yalnızca sıfır ve bir var. Öbür sekizi eksik.
+031| O yüzden ayrı bir ikinci sayfa açıp yalnızca şunu yazın: 0123456789.
+032| Bilet numarasıyla tam olarak aynı yazı tipini kullanın.
+033| Bilette kalınsa burada da kalın olmalı.
+034| Renk ve boyut önemli değil. Önemli olan rakamların şekli.
+035| PDF alamazsanız on rakamlı bir PNG ya da JPG resim de olur.
+036| O zaman hepsini tek satıra, sırayla ve birbirine değmeden koyun.
+037| Büyük yapın, çünkü küçük resim yumuşak kenarlarla basılır.
+038| Ama PDF her zaman daha iyi: her boyutta net kalır.
+039| Unutursanız oluşturucunun 2. adımında bu kuralları anlatan bir yardım var.
+040| Geriye iki dosyayı Canva'dan almak kalıyor, ikisinde yol aynı.
+041| “Paylaş”a, sonra “İndir”e basın ve “PDF Baskı” seçin.
+042| Canva'nın kesim işaretlerini açmayın. İsterseniz oluşturucu kendininkini koyar.
+043| Dosyalara bilet ve rakamlar gibi anlaşılır adlar verin.
+044| Yüklerken karıştıran hemen bir hata görür, ona geleceğiz.
+045| Bilet ve rakamlar böylece yan yana, sonraki adıma hazır.
+046| Başka program mı? Metinli PDF dışa aktarıyorsa o da olur.
+047| {n:app_nome} sitesini açıp 1. adımda bilet dosyasını seçiyoruz.
+048| Bir onay işareti çıkıyor, yanında bulunan yazıyor: 0001 numaralı bir bilet.
+049| 2. adımda rakam dosyasını seçiyoruz.
+050| Bir onay daha, PDF'inizden alınan yazı tipinin adıyla.
+051| Sayfa da sağda beliriyor: beş farklı numaralı beş bilet.
+052| Siz bir tane tasarladınız. Oluşturucu sayfayı kopyalarıyla doldurdu.
+053| Her birinde de koçanın ve biletin numarasını değiştirdi.
+054| Burada kâğıdı, kenar boşluğunu ve yaprak başına bileti değiştirebilirsiniz.
+055| 24'ten fazla koyarsanız site uyarır: küçük kalır, kesmesi zor olur.
+056| Nereden keseceğimizi bilmek için {t:web_marcas} seçeneğini açıyoruz.
+057| 3. adımda 1'den 400'e kadar numara istiyoruz.
+058| {t:modo_varios} seçili kalsın, her dosyada en çok 300 numara.
+059| İki dosya çıkacak: biri 300'e kadar, öbürü kalan yüz numarayla.
+060| Hepsi bir arada olsun derseniz {t:modo_unico} seçin.
+061| İkiye bölmenin iyi yanı: yazıcı sıkışırsa yalnızca birini tekrarlarsınız.
+062| Özet doğruluyor: 80 yaprak kâğıtta 400 numara.
+063| Fiyatı, bir euro, yazarsanız hepsi satılırsa ne geleceğini de görürsünüz.
+064| Hesap ödülleri ve kâğıdı düşmüyor, hemen kutlamayın.
+065| Şimdi bir an durun ve önizlemeyi yakınlaştırın.
+066| Rakamları tasarımınızdakilerle karşılaştırın. Yazı tipi aynı mı?
+067| Numara yerinde mi, bir şeyi kapatmıyor mu? Koçanda da mı?
+068| Bir şey yamuksa Canva'ya dönüp düzeltin ve yeniden yükleyin.
+069| Her şey doğruysa dosyalara ad verin ve {t:gerar} düğmesine basın.
+070| İki dosya olduğu için ZIP'te gelirler. Her ad hangi numaralar olduğunu söyler.
+071| Başınıza gelince ne yapacağınızı bilin diye hataları bilerek çıkaralım.
+072| Birinci hata: örnek numaralar bulunamadı.
+073| Burada dosyaları karıştırdım: bilet yerine rakamları koydum.
+074| Karışmadıysa 0001 resim hâlindedir. Canva'da metin olarak yazın.
+075| 0001'i sıfırlarıyla yazdığınızı da kontrol edin, yalnızca 1 değil.
+076| İkinci hata: bu dosya PDF olarak açılamadı.
+077| Bileti Canva'dan resim olarak indirince bu olur.
+078| Yeniden indirin ve “PDF Baskı” seçin.
+079| Üçüncüsü hata değil, uyarı: rakamların yazı tipi farklı.
+080| Oluşturucu devam etmenize izin verir ama numaralar tasarıma uymaz.
+081| İkinci dosyaya dönüp yazı tipini ya da kalınlığı düzeltin.
+082| Kural hep aynı: Canva'da düzeltin ve yeniden yükleyin.
+083| Canva'da bütün sayfayı birkaç biletle hazırladıysanız? O da olur.
+084| Her birine farklı numara yazın: 0001, 0002, 0003 diye gitsin.
+085| Her numara iki kez görünür: koçanda ve bilette.
+086| Oluşturucu sayfadaki biletleri sayar ve düzeninize uyar.
+087| Ama logo ya da kesim işaretleri gibi bazı seçenekleri kaybedersiniz.
+088| Yeni başlıyorsanız tek bilet tasarlayın. Daha az iş.
+089| Bir gün kâğıt değiştirirseniz sayfa kendiliğinden yeniden dizilir.
+090| Basarken “Gerçek boyut” ya da yüzde 100 seçin.
+091| Önce tek yaprak alıp bir bileti ölçün: 19 santimetreye yakın olmalı.
+092| Sonra kalan 79'u basın.
+093| Numaralar sırayla kalsın diye her seferinde bir yaprak kesin.
+094| Üstüne aralığı yazarak yirmilik ya da ellilik desteler yapın.
+095| Çıkmadan {t:web_guardados_guardar} düğmesine basıp bir ad yazın.
+096| Bilet, rakamlar ve ayarlar tarayıcınızda saklanır.
+097| Seneye Canva'da tarihi değiştirip yeni bileti yüklersiniz, o kadar.
+098| Kısaca özetleyelim.
+099| 0001'in metin olarak yazdığı bir bilet, koçanda ve ana parçada.
+100| Aynı yazı tipiyle 0123456789 yazan ikinci bir sayfa.
+101| O ikinci sayfanın rengi ve boyutu önemli değil.
+102| İkisi de baskı PDF'i. Gerisi istediğiniz numaralar.
+103| Oluşturucu bağlantısı ve numaralandırma rehberi açıklamada.
+104| Canva kullanmıyor musunuz? Sıradaki videoda bileti onsuz yapıyoruz.
+105| O zamana kadar bol satışlar.

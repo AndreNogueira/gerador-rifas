@@ -1,0 +1,519 @@
+1
+00:00:00,000 --> 00:00:05,663
+Te dwa losy powstały bez Canvy
+i bez programu graficznego.
+
+2
+00:00:05,743 --> 00:00:09,970
+Lewy zajął dwie minuty, prawy dziesięć.
+
+3
+00:00:10,050 --> 00:00:14,579
+Pierwszy to gotowy wzór,
+w którym wpisuje się tylko tekst.
+
+4
+00:00:14,659 --> 00:00:19,944
+Drugi powstał kawałek po kawałku,
+w edytorze na samej stronie.
+
+5
+00:00:20,024 --> 00:00:24,629
+Zrobimy oba do końca, żebyś
+wiedział, który ci pasuje.
+
+6
+00:00:24,709 --> 00:00:30,522
+Przykład jest zmyślony: schronisko
+dla zwierząt musi naprawić dach.
+
+7
+00:00:30,602 --> 00:00:35,963
+Będzie duża loteria, od drzwi
+do drzwi, i mała, na kolacji.
+
+8
+00:00:36,043 --> 00:00:41,328
+Duża się spieszy.
+Mała wymaga losu z własnym wzorem.
+
+9
+00:00:41,408 --> 00:00:46,844
+Chcesz tylko wiedzieć, co wybrać?
+Krótka odpowiedź jest na końcu.
+
+10
+00:00:46,924 --> 00:00:52,662
+Przed sprzedażą schronisko spytało
+w urzędzie gminy o zezwolenie.
+
+11
+00:00:52,742 --> 00:00:58,700
+Przepisy różnią się w różnych
+miejscach, więc zrób to samo.
+
+12
+00:00:59,200 --> 00:01:04,571
+Zacznijmy od dużej. W generatorze
+otwieramy tę opcję w kroku 1:
+
+13
+00:01:04,651 --> 00:01:08,998
+„Nie masz szablonu? Wybierz gotowy wzór”.
+
+14
+00:01:09,078 --> 00:01:14,449
+Jest 25 wzorów: święta, Wielkanoc,
+letnie festyny, szkoła i piłka nożna.
+
+15
+00:01:14,529 --> 00:01:19,044
+Są też takie do wszystkiego,
+z niewielką ozdobą.
+
+16
+00:01:19,124 --> 00:01:24,495
+Wybierz według okazji i nie przejmuj
+się kolorami: zaraz je zmienimy.
+
+17
+00:01:24,575 --> 00:01:28,701
+Dla schroniska bierzemy ten,
+który nazywa się Solidária.
+
+18
+00:01:28,781 --> 00:01:34,230
+Pomyśl o drukarce: jasne tło
+zużywa mniej tuszu niż ciemne.
+
+19
+00:01:34,310 --> 00:01:38,591
+W polu „Losy na arkuszu A4”
+są trzy rozmiary: 5, 8 lub 10.
+
+20
+00:01:38,671 --> 00:01:43,575
+Przy 5 los jest długi,
+a linie na nazwisko szerokie.
+
+21
+00:01:43,655 --> 00:01:47,469
+Przy 10 jest mniejszy,
+ale zużywa o połowę mniej papieru.
+
+22
+00:01:47,549 --> 00:01:50,895
+Ten z 8 jest pośrodku i trochę wyższy.
+
+23
+00:01:50,975 --> 00:01:56,502
+250 losów do sprzedaży po domach.
+Bierzemy 10 i wystarczy 25 kartek.
+
+24
+00:01:56,582 --> 00:02:02,655
+Teraz teksty. Tytuł to Loteria Łapek,
+a pod nim nazwa schroniska.
+
+25
+00:02:02,735 --> 00:02:08,106
+Próbka zmienia się, gdy piszesz.
+Co widzisz, to wyjdzie.
+
+26
+00:02:08,186 --> 00:02:14,102
+Nagród może być od 3 do 10.
+Im więcej, tym mniejsze litery.
+
+27
+00:02:14,182 --> 00:02:19,787
+Dajemy trzy: weekend na wsi,
+kolację i kosz owoców.
+
+28
+00:02:19,867 --> 00:02:24,927
+Wybieramy datę losowania
+i wpisujemy cenę losu.
+
+29
+00:02:25,007 --> 00:02:30,846
+Zostawisz wszystko puste? Strona
+spyta, czy dać teksty przykładowe.
+
+30
+00:02:30,926 --> 00:02:36,453
+Przeczytaj to pytanie. Nikt nie
+chce sprzedawać zmyślonych nagród.
+
+31
+00:02:36,533 --> 00:02:42,605
+Spójrz: numer jest już dwa razy,
+na odcinku i na większej części.
+
+32
+00:02:42,685 --> 00:02:46,732
+Linie na nazwisko i telefon też są gotowe.
+
+33
+00:02:46,812 --> 00:02:51,093
+Odcinek, czyli lewa część,
+zostaje u sprzedawcy.
+
+34
+00:02:51,173 --> 00:02:56,100
+Wygląda dobrze.
+Klikamy „Użyj tego szablonu”.
+
+35
+00:02:57,600 --> 00:03:02,400
+Wzór stał się twoim szablonem,
+a krok 2 jest gotowy.
+
+36
+00:03:02,480 --> 00:03:05,520
+Teraz nadamy mu charakter schroniska.
+
+37
+00:03:05,600 --> 00:03:10,800
+W polu „Kolor numerów” wybieramy
+ciemny błękit, kolor logo.
+
+38
+00:03:10,880 --> 00:03:15,600
+Unikaj żółtego i jasnego pomarańczu,
+źle się je czyta wieczorem.
+
+39
+00:03:15,680 --> 00:03:20,480
+A przy druku czarno-białym
+zostaw ten kolor bez zmian.
+
+40
+00:03:20,560 --> 00:03:26,000
+Potem dodajemy „Logo”.
+PNG albo JPG, do 2 MB.
+
+41
+00:03:26,080 --> 00:03:33,340
+Najlepszy jest PNG bez tła,
+bo nie zostaje biały kwadrat.
+
+42
+00:03:33,840 --> 00:03:39,440
+Pozycja jest automatyczna:
+strona szuka wolnego miejsca na losie.
+
+43
+00:03:39,520 --> 00:03:44,880
+Możesz wybrać jeden z czterech rogów
+i powiększyć lub zmniejszyć obraz.
+
+44
+00:03:44,960 --> 00:03:50,080
+Obraz pojawia się na każdym
+losie, nie tylko na pierwszym.
+
+45
+00:03:50,160 --> 00:03:56,000
+Zasłania numer? Pojawi się ostrzeżenie.
+Zmniejsz go lub zmień róg.
+
+46
+00:03:56,080 --> 00:04:03,020
+Nigdy tego nie przepuść: los z
+zasłoniętym numerem jest nic niewart.
+
+47
+00:04:03,100 --> 00:04:07,864
+Teraz numery: od 1 do 250.
+Podsumowanie mówi: 25 kartek.
+
+48
+00:04:07,944 --> 00:04:13,093
+Włączamy też „Znaczniki cięcia”,
+które pokazują, gdzie ciąć.
+
+49
+00:04:13,173 --> 00:04:18,245
+Otwieramy podgląd i czytamy
+jeden los od początku do końca.
+
+50
+00:04:18,325 --> 00:04:23,089
+Nazwa dobrze napisana?
+Data się zgadza? A cena?
+
+51
+00:04:23,169 --> 00:04:30,052
+Nazywamy plik, klikamy
+„Generuj PDF” i pobieramy.
+
+52
+00:04:32,552 --> 00:04:36,931
+Gotowe. Od początku do
+teraz minęło kilka minut.
+
+53
+00:04:37,011 --> 00:04:41,084
+Jeśli to wystarczy, możesz
+wyłączyć film i iść drukować.
+
+54
+00:04:41,164 --> 00:04:48,120
+Ale jednego te wzory nie pozwalają:
+przestawiać elementów.
+
+55
+00:04:48,200 --> 00:04:53,678
+Na kolację schronisko chce
+los ze zdjęciem swojego psa.
+
+56
+00:04:53,758 --> 00:04:58,540
+Pod galerią jest link,
+a tam „Edytor szablonów”.
+
+57
+00:04:58,620 --> 00:05:03,866
+Edytor otwiera się z gotowym
+losem, co oszczędza dużo pracy.
+
+58
+00:05:03,946 --> 00:05:08,034
+Ma tytuł, dwie nagrody,
+datę, numer i odcinek.
+
+59
+00:05:08,114 --> 00:05:12,511
+Każda rzecz to element,
+a każdy zmienia się osobno.
+
+60
+00:05:12,591 --> 00:05:17,528
+To tylko teksty, prostokąty,
+linie, obrazy i numer. Nic więcej.
+
+61
+00:05:17,608 --> 00:05:22,777
+Klikamy tytuł i obok zmieniamy
+tekst, rozmiar i kolor.
+
+62
+00:05:22,857 --> 00:05:27,486
+Piszemy Kolacja na dach i
+trochę powiększamy litery.
+
+63
+00:05:27,566 --> 00:05:31,962
+Tak samo z nazwą schroniska,
+nagrodami i datą.
+
+64
+00:05:32,042 --> 00:05:35,590
+Aby przesunąć element,
+po prostu go przeciągnij.
+
+65
+00:05:35,670 --> 00:05:42,802
+Na telefonie wybierz element z tej
+listy, zamiast w niego celować.
+
+66
+00:05:42,882 --> 00:05:48,514
+Brakuje trzeciej nagrody.
+Wybieramy drugą i klikamy przycisk:
+
+67
+00:05:48,594 --> 00:05:53,300
+„Duplikuj”. Kopia pojawia się
+obok, zostaje zmienić tekst.
+
+68
+00:05:53,380 --> 00:05:57,082
+Teraz zdjęcie psa, przyciskiem obrazu.
+
+69
+00:05:57,162 --> 00:06:01,945
+Tu limit to 1 MB,
+więc użyj małego zdjęcia.
+
+70
+00:06:02,025 --> 00:06:06,962
+Zasłania tekst? Klikaj „Przesuń
+do tyłu”, aż będzie dobrze.
+
+71
+00:06:07,042 --> 00:06:13,060
+Elementy leżą jak kartki
+na stole: jedne na drugich.
+
+72
+00:06:13,140 --> 00:06:17,922
+Na koniec wybieramy prostokąt
+odcinka i dajemy mu inny kolor.
+
+73
+00:06:18,002 --> 00:06:23,789
+Dwa, trzy kolory wystarczą.
+Los czyta się w ręku, często w pośpiechu.
+
+74
+00:06:23,869 --> 00:06:29,920
+Pomyłka? „Cofnij” cofa, po jednym kroku.
+
+75
+00:06:30,000 --> 00:06:34,071
+W edytorze jest jedna zasada,
+której nie wolno złamać.
+
+76
+00:06:34,151 --> 00:06:39,144
+0001 ma być raz, a jeśli
+los ma odcinek, dwa razy.
+
+77
+00:06:39,224 --> 00:06:43,525
+To właśnie generator
+zamieni na prawdziwe numery.
+
+78
+00:06:43,605 --> 00:06:47,445
+Zobacz, co się stanie,
+gdy dodam trzeci numer.
+
+79
+00:06:47,525 --> 00:06:52,903
+Pojawia się komunikat i przycisk
+użycia wzoru przestaje działać.
+
+80
+00:06:52,983 --> 00:06:56,592
+Usuwamy nadmiarowy numer
+i wszystko wraca do normy.
+
+81
+00:06:56,672 --> 00:07:01,666
+W innych tekstach uważaj na
+cyfry zaczynające się od zera.
+
+82
+00:07:01,746 --> 00:07:06,585
+Telefon z 000 w środku
+myli się z numerem losu.
+
+83
+00:07:06,665 --> 00:07:12,620
+Wpisz go łącznie,
+bez spacji, i problem znika.
+
+84
+00:07:12,700 --> 00:07:18,609
+Los gotowy. Klikamy „Użyj tego szablonu”.
+
+85
+00:07:20,109 --> 00:07:24,594
+Wracamy do generatora,
+a dalej już znasz drogę.
+
+86
+00:07:24,674 --> 00:07:29,003
+W kroku 1 jest nasz wzór,
+a krok 2 jest już gotowy.
+
+87
+00:07:29,083 --> 00:07:33,335
+To 120 losów, po pięć na
+kartce. Czyli 24 kartki.
+
+88
+00:07:33,415 --> 00:07:39,789
+Włączamy „Znaczniki cięcia”,
+nazywamy plik i generujemy.
+
+89
+00:07:42,289 --> 00:07:47,546
+Skoro to kosztowało pracę,
+klikamy „Zapisz na następny raz”.
+
+90
+00:07:47,626 --> 00:07:52,111
+Wszystko zostaje w przeglądarce,
+na kolejną kolację.
+
+91
+00:07:52,191 --> 00:07:57,990
+Wydrukuj kartkę w 100 procentach,
+bez dopasowania, i wytnij los.
+
+92
+00:07:58,070 --> 00:08:03,095
+Teraz okaże się, czy zdjęcie
+wyszło ciemne lub nieostre.
+
+93
+00:08:03,175 --> 00:08:10,400
+Czytaj na wyciągnięcie ręki.
+Nie da się? Litery są za małe.
+
+94
+00:08:10,900 --> 00:08:12,984
+To który jest dla ciebie?
+
+95
+00:08:13,064 --> 00:08:18,394
+Galeria, gdy się spieszysz albo
+chcesz tylko wpisać i wydrukować.
+
+96
+00:08:18,474 --> 00:08:23,496
+Zmieniasz tekst, kolor numerów
+i logo, i dziś masz losy.
+
+97
+00:08:23,576 --> 00:08:28,674
+To wystarcza większości loterii
+i nie ma w tym nic złego.
+
+98
+00:08:28,754 --> 00:08:34,162
+Edytor, gdy chcesz przestawiać
+elementy albo dodać zdjęcie.
+
+99
+00:08:34,242 --> 00:08:38,567
+Zawsze zaczynaj od przykładu,
+nie od pustej kartki.
+
+100
+00:08:38,647 --> 00:08:43,436
+Licz dziesięć minut i jeszcze
+kilka, żeby komuś pokazać.
+
+101
+00:08:43,516 --> 00:08:47,996
+Druga osoba od razu widzi błąd,
+którego my już nie widzimy.
+
+102
+00:08:48,076 --> 00:08:53,870
+Nie wiesz? Zacznij od galerii.
+Po dwóch minutach wiesz, czy wystarczy.
+
+103
+00:08:53,950 --> 00:08:58,894
+Tak czy inaczej numer jest na
+odcinku i na losie, zawsze ten sam.
+
+104
+00:08:58,974 --> 00:09:04,382
+W opisie jest strona ze
+wszystkimi wzorami, według okazji.
+
+105
+00:09:04,462 --> 00:09:10,024
+Gdy losy będą gotowe, zobacz,
+jak je dobrze drukować i ciąć.
+
+106
+00:09:10,104 --> 00:09:14,000
+To następny film. Do zobaczenia.

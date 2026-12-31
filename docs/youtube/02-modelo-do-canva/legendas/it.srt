@@ -1,0 +1,519 @@
+1
+00:00:00,000 --> 00:00:05,417
+Ha il biglietto disegnato in Canva
+ed è bello. Ora mancano i numeri.
+
+2
+00:00:05,497 --> 00:00:11,524
+Può duplicare la pagina, cambiare
+0001 in 0002, e ripeterlo 400 volte.
+
+3
+00:00:11,604 --> 00:00:16,333
+Oppure disegna un solo biglietto
+e lascia il resto al generatore.
+
+4
+00:00:16,413 --> 00:00:21,448
+In questo video facciamo così,
+da Canva fino al foglio stampato.
+
+5
+00:00:21,528 --> 00:00:26,716
+L'esempio è inventato: un gruppo
+scout vuole comprare una tenda.
+
+6
+00:00:26,796 --> 00:00:31,296
+Venderà 400 biglietti, con un
+disegno che ha già fatto in Canva.
+
+7
+00:00:31,376 --> 00:00:36,869
+Servono due file: il biglietto
+e una riga con dieci cifre.
+
+8
+00:00:36,949 --> 00:00:42,594
+Non serve saper disegnare bene,
+né pagare una tipografia per numerare.
+
+9
+00:00:42,674 --> 00:00:49,900
+E alla fine vediamo gli errori più
+comuni, con il messaggio di ognuno.
+
+10
+00:00:50,400 --> 00:00:55,942
+In Canva, crei una pagina grande come
+un biglietto, non come un foglio.
+
+11
+00:00:56,022 --> 00:01:01,642
+Una buona misura è 19 per 5 centimetri
+e mezzo. Ne stanno cinque su un A4.
+
+12
+00:01:01,722 --> 00:01:07,501
+Il biglietto ha due parti. A sinistra
+la matrice, che tiene chi vende.
+
+13
+00:01:07,581 --> 00:01:12,094
+A destra la parte principale,
+che va a chi compra.
+
+14
+00:01:12,174 --> 00:01:17,082
+Sulla matrice, lasci due righe
+vuote per il nome e il contatto.
+
+15
+00:01:17,162 --> 00:01:22,941
+Niente a filo del bordo: un taglio
+storto non deve portarsi via lettere.
+
+16
+00:01:23,021 --> 00:01:28,641
+Ora il passo che fa funzionare tutto:
+scriva 0001 in una casella di testo.
+
+17
+00:01:28,721 --> 00:01:34,501
+Lo metta nel punto esatto del numero,
+con carattere e dimensione finali.
+
+18
+00:01:34,581 --> 00:01:40,122
+Poi scriva di nuovo 0001 sulla matrice.
+Può essere ruotato, non importa.
+
+19
+00:01:40,202 --> 00:01:45,031
+I due vengono cambiati insieme,
+sempre con lo stesso numero.
+
+20
+00:01:45,111 --> 00:01:50,415
+È questa coppia che, all'estrazione,
+dice di chi è il biglietto vincente.
+
+21
+00:01:50,495 --> 00:01:56,037
+C'è una regola senza eccezioni:
+0001 deve essere testo, mai un'immagine.
+
+22
+00:01:56,117 --> 00:02:01,737
+Se il numero è dentro una foto,
+il generatore non riesce a leggerlo.
+
+23
+00:02:01,817 --> 00:02:07,200
+E dia a ogni numero la sua casella,
+separata dalle altre parole.
+
+24
+00:02:07,280 --> 00:02:12,901
+Lasci anche un po' di spazio attorno.
+Quattro cifre arrivano fino a 9999.
+
+25
+00:02:12,981 --> 00:02:18,523
+Gli altri numeri del disegno,
+come data o prezzo, restano come sono.
+
+26
+00:02:18,603 --> 00:02:24,223
+Intanto controlli che il biglietto
+dica chi organizza e quando si estrae.
+
+27
+00:02:24,303 --> 00:02:31,900
+E chieda in comune se serve
+un'autorizzazione, prima di vendere.
+
+28
+00:02:32,400 --> 00:02:36,765
+Il generatore scrive i numeri
+con il carattere del suo disegno.
+
+29
+00:02:36,845 --> 00:02:41,925
+Per farlo, deve vedere le
+dieci cifre in quel carattere.
+
+30
+00:02:42,005 --> 00:02:46,450
+Il biglietto mostra solo lo zero
+e l'uno. Mancano le altre otto.
+
+31
+00:02:46,530 --> 00:02:52,324
+Faccia quindi una seconda pagina
+a parte e scriva solo: 0123456789.
+
+32
+00:02:52,404 --> 00:02:56,293
+Usi esattamente lo stesso
+carattere del numero sul biglietto.
+
+33
+00:02:56,373 --> 00:03:00,818
+E se sul biglietto è in grassetto,
+deve esserlo anche qui.
+
+34
+00:03:00,898 --> 00:03:06,454
+Colore e dimensione non contano.
+Conta la forma delle cifre.
+
+35
+00:03:06,534 --> 00:03:12,011
+Se non ottiene il PDF, va bene anche
+un'immagine PNG o JPG con le dieci.
+
+36
+00:03:12,091 --> 00:03:17,091
+In tal caso, le metta su una sola
+riga, in ordine e senza toccarsi.
+
+37
+00:03:17,171 --> 00:03:23,045
+La faccia grande: un'immagine piccola
+si stampa con i bordi sfocati.
+
+38
+00:03:23,125 --> 00:03:27,490
+Ma il PDF vince sempre:
+resta nitido a qualsiasi dimensione.
+
+39
+00:03:27,570 --> 00:03:35,500
+Se un giorno lo dimentica, il passo
+2 ha un aiuto con queste regole.
+
+40
+00:03:36,000 --> 00:03:41,270
+Restano da esportare i due file
+da Canva, nello stesso modo.
+
+41
+00:03:41,350 --> 00:03:46,921
+Clicchi su «Condividi»,
+poi «Scarica», e scelga «Stampa PDF».
+
+42
+00:03:47,001 --> 00:03:52,346
+Non attivi i segni di taglio di Canva.
+Il generatore mette i suoi.
+
+43
+00:03:52,426 --> 00:03:57,320
+Dia ai file nomi chiari,
+come biglietto e cifre.
+
+44
+00:03:57,400 --> 00:04:02,217
+Chi li scambia al caricamento
+vede un errore, e ci arriviamo.
+
+45
+00:04:02,297 --> 00:04:08,245
+Biglietto e cifre stanno fianco a
+fianco, pronti per il passo seguente.
+
+46
+00:04:08,325 --> 00:04:15,100
+Usa un altro programma? Va bene,
+se esporta un PDF con testo.
+
+47
+00:04:15,600 --> 00:04:22,940
+Apriamo il Generatore di lotteria e, al
+passo 1, scegliamo il file del biglietto.
+
+48
+00:04:23,440 --> 00:04:29,355
+Compare una spunta, e dice cosa ha
+trovato: una lotteria, numero 0001.
+
+49
+00:04:29,435 --> 00:04:34,751
+Al passo 2, scegliamo il file delle cifre.
+
+50
+00:04:35,251 --> 00:04:39,843
+Altra spunta, col nome del
+carattere copiato dal suo PDF.
+
+51
+00:04:39,923 --> 00:04:45,605
+E il foglio appare a destra: cinque
+biglietti, con cinque numeri diversi.
+
+52
+00:04:45,685 --> 00:04:50,043
+Ne ha disegnato uno. Il generatore
+ha riempito il foglio di copie.
+
+53
+00:04:50,123 --> 00:04:54,637
+E su ognuno ha cambiato il numero
+della matrice e del biglietto.
+
+54
+00:04:54,717 --> 00:04:59,698
+Qui può cambiare carta, margine e
+quanti biglietti stanno sul foglio.
+
+55
+00:04:59,778 --> 00:05:05,227
+Oltre 24, il sito avvisa: diventano
+piccoli e difficili da tagliare.
+
+56
+00:05:05,307 --> 00:05:10,700
+Attiviamo «Segni di taglio»,
+per sapere dove tagliare.
+
+57
+00:05:11,200 --> 00:05:14,325
+Al passo 3 chiediamo i numeri da 1 a 400.
+
+58
+00:05:14,405 --> 00:05:19,641
+Lasciamo «Più PDF», con al
+massimo 300 numeri per file.
+
+59
+00:05:19,721 --> 00:05:24,331
+Ne escono due: uno fino a 300 e
+un altro con i cento che mancano.
+
+60
+00:05:24,411 --> 00:05:28,005
+Se preferisce tutto insieme,
+scelga «Un solo PDF».
+
+61
+00:05:28,085 --> 00:05:33,555
+Con due c'è un vantaggio: se la
+stampante si inceppa, ne rifà uno solo.
+
+62
+00:05:33,635 --> 00:05:37,776
+Il riepilogo conferma:
+400 numeri, su 80 fogli di carta.
+
+63
+00:05:37,856 --> 00:05:43,170
+Con il prezzo, un euro, vede
+anche quanto entra se vende tutto.
+
+64
+00:05:43,250 --> 00:05:48,720
+Il conto non toglie premi né carta,
+quindi non festeggi ancora.
+
+65
+00:05:48,800 --> 00:05:52,785
+Ora si fermi un momento e
+ingrandisca l'anteprima.
+
+66
+00:05:52,865 --> 00:05:57,710
+Confronti le cifre con quelle del
+disegno. Il carattere è lo stesso?
+
+67
+00:05:57,790 --> 00:06:02,088
+Il numero è al suo posto, senza
+coprire nulla? Anche sulla matrice?
+
+68
+00:06:02,168 --> 00:06:07,951
+Se qualcosa è storto, torni in Canva,
+corregga e carichi di nuovo.
+
+69
+00:06:08,031 --> 00:06:15,159
+Se è tutto a posto, dia un nome
+ai file e clicchi su «Genera PDF».
+
+70
+00:06:17,659 --> 00:06:25,100
+Sono due file, quindi arrivano in uno ZIP.
+Ogni nome dice quali numeri.
+
+71
+00:06:25,600 --> 00:06:30,856
+Provochiamo gli errori, per sapere
+cosa fare quando le capitano.
+
+72
+00:06:30,936 --> 00:06:34,689
+Primo errore: non ho
+trovato i numeri di esempio.
+
+73
+00:06:34,769 --> 00:06:39,574
+Qui ho scambiato i file: ho messo
+le cifre al posto del biglietto.
+
+74
+00:06:39,654 --> 00:06:45,662
+Altrimenti 0001 è un'immagine.
+Torni in Canva e lo scriva come testo.
+
+75
+00:06:45,742 --> 00:06:52,353
+Controlli anche di aver scritto
+0001 con gli zeri, e non solo 1.
+
+76
+00:06:52,853 --> 00:06:57,282
+Secondo errore: impossibile
+aprire questo file come PDF.
+
+77
+00:06:57,362 --> 00:07:02,468
+Succede quando si scarica il
+biglietto da Canva come immagine.
+
+78
+00:07:02,548 --> 00:07:08,032
+Lo scarichi di nuovo
+e scelga «Stampa PDF».
+
+79
+00:07:08,532 --> 00:07:13,938
+Il terzo è un avviso, non un errore:
+il carattere delle cifre è diverso.
+
+80
+00:07:14,018 --> 00:07:19,425
+Il generatore lascia continuare,
+ma i numeri non si accorderanno.
+
+81
+00:07:19,505 --> 00:07:23,633
+Torni al secondo file e sistemi
+il carattere o il grassetto.
+
+82
+00:07:23,713 --> 00:07:30,700
+La regola è sempre la stessa:
+corregga in Canva e carichi di nuovo.
+
+83
+00:07:31,200 --> 00:07:36,995
+E se ha già montato tutto il
+foglio in Canva? Va bene lo stesso.
+
+84
+00:07:37,075 --> 00:07:42,635
+Scriva un numero diverso su ciascuno:
+0001, 0002, 0003, e così via.
+
+85
+00:07:42,715 --> 00:07:47,648
+Ogni numero compare due volte:
+sulla matrice e sul biglietto.
+
+86
+00:07:47,728 --> 00:07:52,740
+Il generatore conta i biglietti della
+pagina e rispetta la disposizione.
+
+87
+00:07:52,820 --> 00:07:58,537
+Però perde alcune opzioni,
+come il logo o i segni di taglio.
+
+88
+00:07:58,617 --> 00:08:03,707
+Se inizia ora, disegni un
+solo biglietto. È meno lavoro.
+
+89
+00:08:03,787 --> 00:08:10,300
+E se un giorno cambia carta,
+il foglio si riorganizza da solo.
+
+90
+00:08:10,800 --> 00:08:15,076
+Per stampare, scelga «Dimensioni
+effettive», o 100 per cento.
+
+91
+00:08:15,156 --> 00:08:20,988
+Stampi prima un foglio e misuri
+un biglietto: circa 19 centimetri.
+
+92
+00:08:21,068 --> 00:08:23,555
+Poi stampi gli altri 79.
+
+93
+00:08:23,635 --> 00:08:28,378
+Tagli un foglio alla volta,
+così i numeri restano in sequenza.
+
+94
+00:08:28,458 --> 00:08:33,901
+E faccia blocchi da venti o cinquanta,
+con l'intervallo scritto sopra.
+
+95
+00:08:33,981 --> 00:08:39,658
+Prima di uscire, clicchi su «Salva per
+la prossima volta» e scriva un nome.
+
+96
+00:08:39,738 --> 00:08:44,947
+Biglietto, cifre e opzioni
+restano salvati nel suo browser.
+
+97
+00:08:45,027 --> 00:08:52,206
+L'anno prossimo cambi la data in Canva,
+carichi il biglietto e basta.
+
+98
+00:08:52,706 --> 00:08:54,882
+Ecco il riepilogo, che è breve.
+
+99
+00:08:54,962 --> 00:09:00,561
+Un biglietto, con 0001 come testo,
+sulla matrice e sulla parte principale.
+
+100
+00:09:00,641 --> 00:09:04,450
+Una seconda pagina,
+con 0123456789 nello stesso carattere.
+
+101
+00:09:04,530 --> 00:09:08,340
+Colore e dimensione di quella
+seconda pagina non contano.
+
+102
+00:09:08,420 --> 00:09:13,396
+Entrambi in «Stampa PDF».
+Poi tutti i numeri che vuole.
+
+103
+00:09:13,476 --> 00:09:18,997
+Il link al generatore è in descrizione,
+con una guida alla numerazione.
+
+104
+00:09:19,077 --> 00:09:24,364
+Non usa Canva? Il prossimo video
+mostra come fare il biglietto senza.
+
+105
+00:09:24,444 --> 00:09:27,500
+A presto, e buone vendite.

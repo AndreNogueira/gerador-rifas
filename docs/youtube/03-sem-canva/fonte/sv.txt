@@ -1,0 +1,106 @@
+001| De här två lotterna gjordes utan Canva och utan något ritprogram.
+002| Den vänstra tog två minuter, den högra tio.
+003| Den första är en färdig design där man bara skriver texten.
+004| Den andra byggdes bit för bit, i en redigerare på själva sajten.
+005| Vi gör båda hela vägen, så att du vet vilken som passar dig.
+006| Exemplet är påhittat: ett djurhem som måste laga taket.
+007| De kör ett stort lotteri, dörr till dörr, och ett litet på en middag.
+008| Det stora är bråttom. Det lilla kräver en lott med egen design.
+009| Vill du bara veta vilken du ska välja, finns svaret i sista kapitlet.
+010| Innan någon försäljning frågade djurhemmet kommunen om tillstånd.
+011| Reglerna skiljer sig från plats till plats, så gör likadant.
+012| Vi börjar med det stora. I generatorn öppnar vi det här valet i steg 1:
+013| {t:web_galeria}.
+014| Det finns 25 designer: jul, påsk, sommarfester, skola och fotboll.
+015| Några passar till allt, med lite dekoration.
+016| Välj efter tillfälle och strunta i färgerna: vi ändrar dem snart.
+017| För djurhemmet väljer vi den här, som heter Solidária.
+018| Tänk på skrivaren: ljus bakgrund drar mindre bläck än mörk.
+019| I {t:web_galeria_tamanho} finns tre storlekar: 5, 8 eller 10.
+020| Med 5 blir lotten lång, med breda rader för namnet.
+021| Med 10 blir den mindre, men drar hälften så mycket papper.
+022| Den med 8 ligger mittemellan och är lite högre.
+023| 250 lotter att sälja vid dörren. Vi väljer 10, och 25 ark räcker.
+024| Nu texterna. Titeln är Tasslotteriet, med djurhemmets namn under.
+025| Exemplet ändras medan du skriver. Det du ser är det du får.
+026| Du kan ha 3 till 10 vinster. Ju fler, desto mindre text.
+027| Vi tar tre: en helg på landet, en middag och en fruktkorg.
+028| Vi väljer dragningsdatum och skriver priset på en lott.
+029| Lämnar du allt tomt frågar sidan om du vill ha exempeltexter.
+030| Läs frågan. Ingen vill sälja ett lotteri med påhittade vinster.
+031| Titta: numret står redan två gånger, på talongen och på stora delen.
+032| Raderna för namn och telefon finns också.
+033| Talongen, delen till vänster, stannar hos säljaren.
+034| Ser bra ut. Vi klickar på {t:web_galeria_usar}.
+035| Designen är nu din mall, och steg 2 är klart.
+036| Nu ger vi den djurhemmets ansikte.
+037| I {t:web_cor_numeros} väljer vi mörkblått, logotypens färg.
+038| Undvik gult och ljusorange, som syns dåligt på kvällen.
+039| Och skriver du ut i svartvitt, låt färgen vara.
+040| Sedan lägger vi till {c:web_logotipo}. PNG eller JPG, upp till 2 MB.
+041| En PNG utan bakgrund är bäst, då blir det ingen vit ruta runt.
+042| Placeringen är automatisk: sidan letar upp en ledig plats på lotten.
+043| Du kan välja ett av fyra hörn och göra bilden större eller mindre.
+044| Bilden kommer på varje lott, inte bara den första på arket.
+045| Täcker den ett nummer kommer en varning. Förminska eller byt hörn.
+046| Släpp aldrig igenom det: en lott med dolt nummer är värdelös.
+047| Nu numren: 1 till 250. Sammanfattningen säger 25 pappersark.
+048| Vi slår även på {t:web_marcas}, som visar var du ska klippa.
+049| Vi öppnar förhandsvisningen och läser en lott från början till slut.
+050| Är namnet rätt stavat? Stämmer datumet? Och priset?
+051| Vi döper filen, klickar på {t:gerar} och laddar ner.
+052| Klart. Från början och hit tog det bara några minuter.
+053| Räcker det här kan du stänga videon och gå och skriva ut.
+054| Men en sak går inte med de här designerna: att flytta delarna.
+055| Till middagen vill djurhemmet ha en lott med foto på husets hund.
+056| Under galleriet finns en länk till {t:web_editor}.
+057| Redigeraren öppnar med en färdig lott, och det sparar mycket jobb.
+058| Den har titel, två vinster, datum, nummer och en talong.
+059| Varje sak du ser är en del, och varje del ändras för sig.
+060| Bara texter, rektanglar, linjer, bilder och numret. Inget mer.
+061| Vi klickar på titeln och ändrar text, storlek och färg bredvid.
+062| Vi skriver Takmiddagen och gör bokstäverna lite större.
+063| Likadant med djurhemmets namn, vinsterna och datumet.
+064| För att flytta en del drar du bara i den.
+065| På mobilen väljer du delen i listan istället för att sikta.
+066| Vi behöver en tredje vinst. Vi väljer den andra och klickar:
+067| {t:web_editor_duplicar}. Kopian hamnar bredvid, bara texten kvar att ändra.
+068| Nu hundfotot, med bildknappen.
+069| Här är gränsen 1 MB, så ta ett litet foto.
+070| Täcker det texten, klicka på {t:web_editor_tras} tills det sitter rätt.
+071| Delarna ligger som papper på ett bord: vissa ligger överst.
+072| Till sist väljer vi talongens rektangel och ger den en annan färg.
+073| Två tre färger räcker. En lott läses i handen, ofta i all hast.
+074| Gjort fel? {t:web_editor_desfazer} backar, ett steg i taget.
+075| I redigeraren finns en enda regel som inte får brytas.
+076| 0001 måste finnas en gång, eller två om lotten har talong.
+077| Det är den generatorn byter mot riktiga nummer.
+078| Se vad som händer om jag lägger till ett tredje nummer.
+079| Ett meddelande visas, och knappen för att använda designen slutar funka.
+080| Vi tar bort extranumret, och allt är som vanligt igen.
+081| I övriga texter, se upp med siffror som börjar på noll.
+082| Ett telefonnummer med 000 i mitten liknar ett lottnummer.
+083| Skriv det ihop, utan mellanslag, så är problemet borta.
+084| Lotten är klar. Vi klickar på {t:web_galeria_usar}.
+085| Vi är tillbaka i generatorn, och härifrån kan du vägen.
+086| Steg 1 har vår design, och steg 2 är redan klart.
+087| Det är 120 lotter, fem per ark. Det blir 24 ark.
+088| Vi slår på {t:web_marcas}, döper filen och skapar.
+089| Eftersom det tog jobb klickar vi på {t:web_guardados_guardar}.
+090| Allt sparas i din webbläsare, till nästa middag.
+091| Skriv ut ett ark i 100 procent, utan anpassning, och klipp ur en lott.
+092| Nu märker du om fotot blev mörkt eller suddigt.
+093| Läs med rak arm. Går det inte är bokstäverna för små.
+094| Så, vilken passar dig?
+095| Välj galleriet om du har bråttom eller bara vill skriva och skriva ut.
+096| Ändra text, nummerfärg och logotyp, så har du lotter i dag.
+097| Det räcker för de flesta lotterier, och det är inget att skämmas för.
+098| Välj redigeraren om du vill flytta delar eller lägga in ett foto.
+099| Börja alltid från exemplet, inte från ett tomt blad.
+100| Räkna med tio minuter, och några till för att visa någon.
+101| En till person ser direkt felet vi inte längre ser.
+102| Osäker? Börja med galleriet. Efter två minuter vet du om det räcker.
+103| Oavsett står numret på talong och lott, alltid samma.
+104| I beskrivningen finns sidan med alla designer, efter tillfälle.
+105| När lotterna är klara, se hur du skriver ut och klipper dem bra.
+106| Det är nästa video. Vi ses.

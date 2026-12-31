@@ -1,0 +1,105 @@
+001| Bạn đã thiết kế vé trong Canva, rất đẹp. Giờ chỉ thiếu số.
+002| Bạn có thể nhân bản trang, đổi 0001 thành 0002, bốn trăm lần.
+003| Hoặc chỉ thiết kế một vé và để phần còn lại cho trình tạo.
+004| Video này làm theo cách thứ hai, từ Canva đến tờ in.
+005| Ví dụ giả định: một đội hướng đạo muốn mua lều.
+006| Họ sẽ bán 400 vé, với thiết kế đã làm sẵn trong Canva.
+007| Bạn cần hai tệp: tờ vé, và một dòng gồm mười chữ số.
+008| Không cần giỏi thiết kế, cũng không phải trả nhà in để đánh số.
+009| Cuối video là các lỗi hay gặp và thông báo của từng lỗi.
+010| Trong Canva, tạo trang cỡ bằng một vé, không phải cả tờ giấy.
+011| Cỡ hợp lý là 19 × 5,5 cm. Xếp được năm vé trên tờ A4.
+012| Vé có hai phần. Bên trái là cuống, người bán giữ.
+013| Bên phải là phần chính, giao cho người mua.
+014| Trên cuống, chừa hai dòng trống cho tên và liên hệ.
+015| Đừng để gì sát mép: cắt lệch một chút cũng không được mất chữ.
+016| Giờ là bước then chốt: gõ 0001 vào một hộp văn bản.
+017| Đặt đúng chỗ muốn in số, với phông và cỡ chữ cuối cùng.
+018| Rồi gõ 0001 lần nữa trên cuống. Xoay ngang cũng không sao.
+019| Cả hai được thay cùng lúc, luôn bằng cùng một số.
+020| Ngày bốc thăm, cặp số này cho biết vé trúng là của ai.
+021| Một quy tắc không ngoại lệ: 0001 phải là văn bản, không là ảnh.
+022| Nếu số nằm trong một tấm ảnh, trình tạo không đọc được.
+023| Mỗi số một hộp riêng, tách khỏi các chữ khác.
+024| Chừa khoảng trống xung quanh. Bốn chữ số đủ đến 9999.
+025| Các số khác trong thiết kế, như ngày hay giá, giữ nguyên.
+026| Tiện thể, kiểm tra vé có ghi ai tổ chức và ngày bốc thăm.
+027| Và hỏi chính quyền địa phương xem có cần giấy phép, trước khi bán.
+028| Trình tạo viết số bằng phông chữ trong thiết kế của bạn.
+029| Muốn vậy, nó cần biết mười chữ số trông thế nào ở phông đó.
+030| Vé chỉ có số 0 và 1. Còn thiếu tám chữ số kia.
+031| Vậy hãy làm trang thứ hai, riêng, chỉ gõ: 0123456789.
+032| Dùng đúng phông của số trên vé.
+033| Nếu trên vé in đậm thì ở đây cũng phải đậm.
+034| Màu và cỡ không quan trọng. Quan trọng là hình dạng chữ số.
+035| Nếu không xuất được PDF, ảnh PNG hoặc JPG có đủ mười số cũng được.
+036| Khi đó, xếp chúng một dòng, đúng thứ tự, không chạm nhau.
+037| Làm ảnh lớn, vì ảnh nhỏ in ra sẽ bị mờ viền.
+038| Nhưng PDF vẫn tốt nhất: nét ở mọi kích thước.
+039| Lỡ quên, bước 2 của trình tạo có phần trợ giúp về các quy tắc này.
+040| Giờ lấy hai tệp ra khỏi Canva, cách làm giống nhau.
+041| Bấm Chia sẻ, rồi Tải xuống, và chọn PDF bản in.
+042| Đừng bật dấu cắt của Canva. Trình tạo sẽ thêm nếu bạn muốn.
+043| Đặt tên tệp dễ nhận ra, như vé và chữ số.
+044| Nếu tải lên nhầm chỗ sẽ báo lỗi, ta sẽ xem sau.
+045| Giờ vé và chữ số nằm cạnh nhau, sẵn sàng cho bước tiếp.
+046| Dùng chương trình khác? Được, miễn xuất PDF có chữ thật.
+047| Mở {n:app_nome} và ở bước 1, chọn tệp vé.
+048| Dấu tích hiện ra, kèm kết quả: một vé, số 0001.
+049| Ở bước 2, chọn tệp chữ số.
+050| Lại một dấu tích, kèm tên phông được lấy từ PDF của bạn.
+051| Bên phải hiện ra tờ in: năm vé, năm số khác nhau.
+052| Bạn chỉ thiết kế một vé. Trình tạo lấp đầy tờ bằng bản sao.
+053| Và mỗi vé đều được đổi số cả ở cuống lẫn phần chính.
+054| Ở đây đổi được giấy, lề và số vé mỗi tờ.
+055| Quá 24 vé, trang sẽ cảnh báo: vé nhỏ và khó cắt.
+056| Ta bật {t:web_marcas}, để biết chỗ cắt.
+057| Ở bước 3 ta yêu cầu số từ 1 đến 400.
+058| Để {t:modo_varios}, mỗi tệp tối đa 300 số.
+059| Sẽ ra hai tệp: một đến 300, một gồm một trăm số còn lại.
+060| Muốn gộp một tệp, chọn {t:modo_unico}.
+061| Hai tệp có lợi: máy in kẹt giấy thì chỉ in lại một tệp.
+062| Tóm tắt xác nhận: 400 số, trên 80 tờ giấy.
+063| Nhập giá 1 euro, bạn thấy thêm tiền thu nếu bán hết.
+064| Chưa trừ giải thưởng và giấy, nên đừng vội mừng.
+065| Giờ dừng một chút và phóng to bản xem trước.
+066| So chữ số với thiết kế của bạn. Cùng phông không?
+067| Số đúng chỗ, không che gì chứ? Trên cuống cũng vậy?
+068| Nếu có gì lệch, quay lại Canva sửa rồi tải lên lại.
+069| Nếu đã ổn, đặt tên tệp và bấm {t:gerar}.
+070| Hai tệp nằm chung một ZIP. Tên mỗi tệp cho biết các số.
+071| Ta cố tình gây lỗi, để bạn biết làm gì khi gặp.
+072| Lỗi thứ nhất: không tìm thấy các số mẫu.
+073| Ở đây tôi để nhầm: tệp chữ số vào chỗ của vé.
+074| Nếu không nhầm thì 0001 là ảnh. Vào Canva gõ lại thành chữ.
+075| Kiểm tra bạn đã gõ 0001 có số 0, không chỉ số 1.
+076| Lỗi thứ hai: không mở được tệp này dưới dạng PDF.
+077| Lỗi này xảy ra khi tải vé từ Canva về dạng ảnh.
+078| Tải lại và chọn PDF bản in.
+079| Cái thứ ba là cảnh báo, không phải lỗi: phông chữ số khác.
+080| Vẫn làm tiếp được, nhưng số sẽ không khớp thiết kế.
+081| Quay lại tệp thứ hai và chỉnh phông hoặc độ đậm.
+082| Lỗi nào cũng vậy: sửa trong Canva rồi tải lên lại.
+083| Đã dàn cả tờ nhiều vé trong Canva? Vẫn dùng được.
+084| Ghi mỗi vé một số khác nhau: 0001, 0002, 0003, cứ thế.
+085| Mỗi số xuất hiện hai lần: ở cuống và trên vé.
+086| Trình tạo đếm số vé trên trang và giữ cách dàn của bạn.
+087| Nhưng mất vài tùy chọn, như thêm logo hay dấu cắt.
+088| Nếu mới bắt đầu, chỉ thiết kế một vé. Đỡ tốn công hơn.
+089| Sau này đổi giấy, tờ in tự sắp xếp lại.
+090| Khi in, chọn “Kích thước thực”, hoặc 100%.
+091| In thử một tờ rồi đo vé: phải gần 19 cm.
+092| Rồi in 79 tờ còn lại.
+093| Cắt từng tờ một, để số liền nhau.
+094| Bó thành tập 20 hoặc 50 vé, ghi khoảng số lên trên.
+095| Trước khi rời đi, bấm {t:web_guardados_guardar} và đặt tên.
+096| Vé, chữ số và tùy chọn được lưu trong trình duyệt của bạn.
+097| Năm sau đổi ngày trong Canva, tải vé mới lên là xong.
+098| Tóm tắt, ngắn thôi.
+099| Một vé, số 0001 gõ dạng chữ, ở cuống và phần chính.
+100| Trang thứ hai, ghi 0123456789 cùng phông.
+101| Màu và cỡ của trang thứ hai không quan trọng.
+102| Cả hai là PDF bản in. Số bao nhiêu tùy bạn.
+103| Liên kết trình tạo và hướng dẫn đánh số có trong mô tả.
+104| Không dùng Canva? Video sau chỉ cách làm vé không cần nó.
+105| Hẹn gặp lại, chúc bán đắt vé.

@@ -1,0 +1,521 @@
+1
+00:00:00,000 --> 00:00:05,663
+De här två lotterna gjordes utan
+Canva och utan något ritprogram.
+
+2
+00:00:05,743 --> 00:00:09,970
+Den vänstra tog två
+minuter, den högra tio.
+
+3
+00:00:10,050 --> 00:00:14,579
+Den första är en färdig design
+där man bara skriver texten.
+
+4
+00:00:14,659 --> 00:00:19,944
+Den andra byggdes bit för bit,
+i en redigerare på själva sajten.
+
+5
+00:00:20,024 --> 00:00:24,629
+Vi gör båda hela vägen, så att
+du vet vilken som passar dig.
+
+6
+00:00:24,709 --> 00:00:30,522
+Exemplet är påhittat:
+ett djurhem som måste laga taket.
+
+7
+00:00:30,602 --> 00:00:35,963
+De kör ett stort lotteri, dörr till
+dörr, och ett litet på en middag.
+
+8
+00:00:36,043 --> 00:00:41,328
+Det stora är bråttom. Det lilla
+kräver en lott med egen design.
+
+9
+00:00:41,408 --> 00:00:46,844
+Vill du bara veta vilken du ska välja,
+finns svaret i sista kapitlet.
+
+10
+00:00:46,924 --> 00:00:52,662
+Innan någon försäljning frågade
+djurhemmet kommunen om tillstånd.
+
+11
+00:00:52,742 --> 00:00:58,700
+Reglerna skiljer sig från plats
+till plats, så gör likadant.
+
+12
+00:00:59,200 --> 00:01:04,571
+Vi börjar med det stora. I generatorn
+öppnar vi det här valet i steg 1:
+
+13
+00:01:04,651 --> 00:01:08,998
+”Ingen mall? Välj en färdig design”.
+
+14
+00:01:09,078 --> 00:01:14,449
+Det finns 25 designer: jul, påsk,
+sommarfester, skola och fotboll.
+
+15
+00:01:14,529 --> 00:01:19,044
+Några passar till allt,
+med lite dekoration.
+
+16
+00:01:19,124 --> 00:01:24,495
+Välj efter tillfälle och strunta
+i färgerna: vi ändrar dem snart.
+
+17
+00:01:24,575 --> 00:01:28,701
+För djurhemmet väljer vi den
+här, som heter Solidária.
+
+18
+00:01:28,781 --> 00:01:34,230
+Tänk på skrivaren: ljus bakgrund
+drar mindre bläck än mörk.
+
+19
+00:01:34,310 --> 00:01:38,591
+I ”Lotter per A4-ark” finns
+tre storlekar: 5, 8 eller 10.
+
+20
+00:01:38,671 --> 00:01:43,575
+Med 5 blir lotten lång,
+med breda rader för namnet.
+
+21
+00:01:43,655 --> 00:01:47,469
+Med 10 blir den mindre,
+men drar hälften så mycket papper.
+
+22
+00:01:47,549 --> 00:01:50,895
+Den med 8 ligger mittemellan
+och är lite högre.
+
+23
+00:01:50,975 --> 00:01:56,502
+250 lotter att sälja vid dörren.
+Vi väljer 10, och 25 ark räcker.
+
+24
+00:01:56,582 --> 00:02:02,655
+Nu texterna. Titeln är Tasslotteriet,
+med djurhemmets namn under.
+
+25
+00:02:02,735 --> 00:02:08,106
+Exemplet ändras medan du skriver.
+Det du ser är det du får.
+
+26
+00:02:08,186 --> 00:02:14,102
+Du kan ha 3 till 10 vinster.
+Ju fler, desto mindre text.
+
+27
+00:02:14,182 --> 00:02:19,787
+Vi tar tre: en helg på landet,
+en middag och en fruktkorg.
+
+28
+00:02:19,867 --> 00:02:24,927
+Vi väljer dragningsdatum och
+skriver priset på en lott.
+
+29
+00:02:25,007 --> 00:02:30,846
+Lämnar du allt tomt frågar sidan
+om du vill ha exempeltexter.
+
+30
+00:02:30,926 --> 00:02:36,453
+Läs frågan. Ingen vill sälja ett
+lotteri med påhittade vinster.
+
+31
+00:02:36,533 --> 00:02:42,605
+Titta: numret står redan två gånger,
+på talongen och på stora delen.
+
+32
+00:02:42,685 --> 00:02:46,732
+Raderna för namn och telefon finns också.
+
+33
+00:02:46,812 --> 00:02:51,093
+Talongen, delen till vänster,
+stannar hos säljaren.
+
+34
+00:02:51,173 --> 00:02:56,100
+Ser bra ut. Vi klickar på
+”Använd den här mallen”.
+
+35
+00:02:57,600 --> 00:03:02,400
+Designen är nu din mall,
+och steg 2 är klart.
+
+36
+00:03:02,480 --> 00:03:05,520
+Nu ger vi den djurhemmets ansikte.
+
+37
+00:03:05,600 --> 00:03:10,800
+I ”Färg på numren” väljer vi
+mörkblått, logotypens färg.
+
+38
+00:03:10,880 --> 00:03:15,600
+Undvik gult och ljusorange,
+som syns dåligt på kvällen.
+
+39
+00:03:15,680 --> 00:03:20,480
+Och skriver du ut i svartvitt,
+låt färgen vara.
+
+40
+00:03:20,560 --> 00:03:26,000
+Sedan lägger vi till ”Logotyp”.
+PNG eller JPG, upp till 2 MB.
+
+41
+00:03:26,080 --> 00:03:33,340
+En PNG utan bakgrund är bäst,
+då blir det ingen vit ruta runt.
+
+42
+00:03:33,840 --> 00:03:39,440
+Placeringen är automatisk:
+sidan letar upp en ledig plats på lotten.
+
+43
+00:03:39,520 --> 00:03:44,880
+Du kan välja ett av fyra hörn och
+göra bilden större eller mindre.
+
+44
+00:03:44,960 --> 00:03:50,080
+Bilden kommer på varje lott,
+inte bara den första på arket.
+
+45
+00:03:50,160 --> 00:03:56,000
+Täcker den ett nummer kommer en
+varning. Förminska eller byt hörn.
+
+46
+00:03:56,080 --> 00:04:03,020
+Släpp aldrig igenom det:
+en lott med dolt nummer är värdelös.
+
+47
+00:04:03,100 --> 00:04:07,864
+Nu numren: 1 till 250.
+Sammanfattningen säger 25 pappersark.
+
+48
+00:04:07,944 --> 00:04:13,093
+Vi slår även på ”Skärmärken”,
+som visar var du ska klippa.
+
+49
+00:04:13,173 --> 00:04:18,245
+Vi öppnar förhandsvisningen och
+läser en lott från början till slut.
+
+50
+00:04:18,325 --> 00:04:23,089
+Är namnet rätt stavat?
+Stämmer datumet? Och priset?
+
+51
+00:04:23,169 --> 00:04:30,052
+Vi döper filen, klickar på
+”Skapa PDF:er” och laddar ner.
+
+52
+00:04:32,552 --> 00:04:36,931
+Klart. Från början och hit
+tog det bara några minuter.
+
+53
+00:04:37,011 --> 00:04:41,084
+Räcker det här kan du stänga
+videon och gå och skriva ut.
+
+54
+00:04:41,164 --> 00:04:48,120
+Men en sak går inte med de här
+designerna: att flytta delarna.
+
+55
+00:04:48,200 --> 00:04:53,678
+Till middagen vill djurhemmet ha
+en lott med foto på husets hund.
+
+56
+00:04:53,758 --> 00:04:58,540
+Under galleriet finns en
+länk till ”Mallredigerare”.
+
+57
+00:04:58,620 --> 00:05:03,866
+Redigeraren öppnar med en färdig
+lott, och det sparar mycket jobb.
+
+58
+00:05:03,946 --> 00:05:08,034
+Den har titel, två vinster,
+datum, nummer och en talong.
+
+59
+00:05:08,114 --> 00:05:12,511
+Varje sak du ser är en del,
+och varje del ändras för sig.
+
+60
+00:05:12,591 --> 00:05:17,528
+Bara texter, rektanglar, linjer,
+bilder och numret. Inget mer.
+
+61
+00:05:17,608 --> 00:05:22,777
+Vi klickar på titeln och ändrar
+text, storlek och färg bredvid.
+
+62
+00:05:22,857 --> 00:05:27,486
+Vi skriver Takmiddagen och
+gör bokstäverna lite större.
+
+63
+00:05:27,566 --> 00:05:31,962
+Likadant med djurhemmets namn,
+vinsterna och datumet.
+
+64
+00:05:32,042 --> 00:05:35,590
+För att flytta en del drar du bara i den.
+
+65
+00:05:35,670 --> 00:05:42,802
+På mobilen väljer du delen i
+listan istället för att sikta.
+
+66
+00:05:42,882 --> 00:05:48,514
+Vi behöver en tredje vinst.
+Vi väljer den andra och klickar:
+
+67
+00:05:48,594 --> 00:05:53,300
+”Duplicera”. Kopian hamnar bredvid,
+bara texten kvar att ändra.
+
+68
+00:05:53,380 --> 00:05:57,082
+Nu hundfotot, med bildknappen.
+
+69
+00:05:57,162 --> 00:06:01,945
+Här är gränsen 1 MB, så ta ett litet foto.
+
+70
+00:06:02,025 --> 00:06:06,962
+Täcker det texten, klicka på ”Flytta
+bakåt” tills det sitter rätt.
+
+71
+00:06:07,042 --> 00:06:13,060
+Delarna ligger som papper på
+ett bord: vissa ligger överst.
+
+72
+00:06:13,140 --> 00:06:17,922
+Till sist väljer vi talongens
+rektangel och ger den en annan färg.
+
+73
+00:06:18,002 --> 00:06:23,789
+Två tre färger räcker. En lott
+läses i handen, ofta i all hast.
+
+74
+00:06:23,869 --> 00:06:29,920
+Gjort fel? ”Ångra” backar,
+ett steg i taget.
+
+75
+00:06:30,000 --> 00:06:34,071
+I redigeraren finns en enda
+regel som inte får brytas.
+
+76
+00:06:34,151 --> 00:06:39,144
+0001 måste finnas en gång,
+eller två om lotten har talong.
+
+77
+00:06:39,224 --> 00:06:43,525
+Det är den generatorn
+byter mot riktiga nummer.
+
+78
+00:06:43,605 --> 00:06:47,445
+Se vad som händer om jag
+lägger till ett tredje nummer.
+
+79
+00:06:47,525 --> 00:06:52,903
+Ett meddelande visas, och knappen för
+att använda designen slutar funka.
+
+80
+00:06:52,983 --> 00:06:56,592
+Vi tar bort extranumret,
+och allt är som vanligt igen.
+
+81
+00:06:56,672 --> 00:07:01,666
+I övriga texter, se upp med
+siffror som börjar på noll.
+
+82
+00:07:01,746 --> 00:07:06,585
+Ett telefonnummer med 000 i
+mitten liknar ett lottnummer.
+
+83
+00:07:06,665 --> 00:07:12,620
+Skriv det ihop, utan mellanslag,
+så är problemet borta.
+
+84
+00:07:12,700 --> 00:07:18,609
+Lotten är klar. Vi klickar
+på ”Använd den här mallen”.
+
+85
+00:07:20,109 --> 00:07:24,594
+Vi är tillbaka i generatorn,
+och härifrån kan du vägen.
+
+86
+00:07:24,674 --> 00:07:29,003
+Steg 1 har vår design,
+och steg 2 är redan klart.
+
+87
+00:07:29,083 --> 00:07:33,335
+Det är 120 lotter,
+fem per ark. Det blir 24 ark.
+
+88
+00:07:33,415 --> 00:07:39,789
+Vi slår på ”Skärmärken”,
+döper filen och skapar.
+
+89
+00:07:42,289 --> 00:07:47,546
+Eftersom det tog jobb klickar
+vi på ”Spara till nästa gång”.
+
+90
+00:07:47,626 --> 00:07:52,111
+Allt sparas i din webbläsare,
+till nästa middag.
+
+91
+00:07:52,191 --> 00:07:57,990
+Skriv ut ett ark i 100 procent,
+utan anpassning, och klipp ur en lott.
+
+92
+00:07:58,070 --> 00:08:03,095
+Nu märker du om fotot
+blev mörkt eller suddigt.
+
+93
+00:08:03,175 --> 00:08:10,400
+Läs med rak arm. Går det
+inte är bokstäverna för små.
+
+94
+00:08:10,900 --> 00:08:12,984
+Så, vilken passar dig?
+
+95
+00:08:13,064 --> 00:08:18,394
+Välj galleriet om du har bråttom
+eller bara vill skriva och skriva ut.
+
+96
+00:08:18,474 --> 00:08:23,496
+Ändra text, nummerfärg och logotyp,
+så har du lotter i dag.
+
+97
+00:08:23,576 --> 00:08:28,674
+Det räcker för de flesta lotterier,
+och det är inget att skämmas för.
+
+98
+00:08:28,754 --> 00:08:34,162
+Välj redigeraren om du vill flytta
+delar eller lägga in ett foto.
+
+99
+00:08:34,242 --> 00:08:38,567
+Börja alltid från exemplet,
+inte från ett tomt blad.
+
+100
+00:08:38,647 --> 00:08:43,436
+Räkna med tio minuter,
+och några till för att visa någon.
+
+101
+00:08:43,516 --> 00:08:47,996
+En till person ser direkt
+felet vi inte längre ser.
+
+102
+00:08:48,076 --> 00:08:53,870
+Osäker? Börja med galleriet.
+Efter två minuter vet du om det räcker.
+
+103
+00:08:53,950 --> 00:08:58,894
+Oavsett står numret på talong
+och lott, alltid samma.
+
+104
+00:08:58,974 --> 00:09:04,382
+I beskrivningen finns sidan med
+alla designer, efter tillfälle.
+
+105
+00:09:04,462 --> 00:09:10,024
+När lotterna är klara, se hur du
+skriver ut och klipper dem bra.
+
+106
+00:09:10,104 --> 00:09:14,000
+Det är nästa video. Vi ses.

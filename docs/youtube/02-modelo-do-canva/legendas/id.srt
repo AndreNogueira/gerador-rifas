@@ -1,0 +1,517 @@
+1
+00:00:00,000 --> 00:00:05,417
+Tiket Anda sudah didesain di
+Canva dan bagus. Tinggal nomornya.
+
+2
+00:00:05,497 --> 00:00:11,524
+Bisa saja halaman digandakan, 0001
+diubah jadi 0002, empat ratus kali.
+
+3
+00:00:11,604 --> 00:00:16,333
+Atau desain satu tiket saja,
+sisanya serahkan ke generator.
+
+4
+00:00:16,413 --> 00:00:21,448
+Di video ini kita pakai cara kedua,
+dari Canva sampai lembar cetak.
+
+5
+00:00:21,528 --> 00:00:26,716
+Contohnya rekaan:
+regu pramuka ingin membeli tenda.
+
+6
+00:00:26,796 --> 00:00:31,296
+Mereka akan menjual 400 tiket,
+dengan desain yang sudah dibuat di Canva.
+
+7
+00:00:31,376 --> 00:00:36,869
+Perlu dua berkas: tiketnya,
+dan satu baris berisi sepuluh angka.
+
+8
+00:00:36,949 --> 00:00:42,594
+Tak perlu jago desain atau membayar
+percetakan untuk penomoran.
+
+9
+00:00:42,674 --> 00:00:49,900
+Di akhir, kita lihat kesalahan
+yang sering terjadi dan pesannya.
+
+10
+00:00:50,400 --> 00:00:55,942
+Di Canva, buat halaman seukuran
+satu tiket, bukan satu lembar.
+
+11
+00:00:56,022 --> 00:01:01,642
+Ukuran yang pas 19 kali 5,5 sentimeter.
+Muat lima di kertas A4.
+
+12
+00:01:01,722 --> 00:01:07,501
+Tiket punya dua bagian.
+Kiri adalah sobekan, disimpan penjual.
+
+13
+00:01:07,581 --> 00:01:12,094
+Kanan adalah bagian utama, untuk pembeli.
+
+14
+00:01:12,174 --> 00:01:17,082
+Di sobekan, sisakan dua baris
+kosong untuk nama dan kontak.
+
+15
+00:01:17,162 --> 00:01:22,941
+Jauhkan semuanya dari tepi:
+potongan miring tak boleh memakan huruf.
+
+16
+00:01:23,021 --> 00:01:28,641
+Sekarang langkah kuncinya:
+ketik 0001 di sebuah kotak teks.
+
+17
+00:01:28,721 --> 00:01:34,501
+Letakkan tepat di tempat nomor,
+dengan huruf dan ukuran final.
+
+18
+00:01:34,581 --> 00:01:40,122
+Lalu ketik 0001 lagi di sobekan.
+Boleh diputar, tidak masalah.
+
+19
+00:01:40,202 --> 00:01:45,031
+Keduanya diganti sekaligus,
+selalu dengan nomor yang sama.
+
+20
+00:01:45,111 --> 00:01:50,415
+Saat pengundian, pasangan ini
+menunjukkan pemilik tiket pemenang.
+
+21
+00:01:50,495 --> 00:01:56,037
+Satu aturan tanpa kecuali:
+0001 harus teks, bukan gambar.
+
+22
+00:01:56,117 --> 00:02:01,737
+Kalau nomornya ada di dalam foto,
+generator tidak bisa membacanya.
+
+23
+00:02:01,817 --> 00:02:07,200
+Beri tiap nomor kotak sendiri,
+terpisah dari kata lain.
+
+24
+00:02:07,280 --> 00:02:12,901
+Sisakan juga ruang di sekitarnya.
+Empat digit cukup sampai 9999.
+
+25
+00:02:12,981 --> 00:02:18,523
+Angka lain di desain, seperti
+tanggal atau harga, tetap begitu.
+
+26
+00:02:18,603 --> 00:02:24,223
+Pastikan juga tiket menyebut
+penyelenggara dan tanggal pengundian.
+
+27
+00:02:24,303 --> 00:02:31,900
+Tanyakan ke pemerintah setempat
+apakah perlu izin, sebelum menjual.
+
+28
+00:02:32,400 --> 00:02:36,765
+Generator menulis nomor dengan
+jenis huruf desain Anda.
+
+29
+00:02:36,845 --> 00:02:41,925
+Untuk itu, ia perlu melihat
+sepuluh angka dalam huruf tersebut.
+
+30
+00:02:42,005 --> 00:02:46,450
+Tiket hanya menampilkan nol dan satu.
+Delapan lainnya belum ada.
+
+31
+00:02:46,530 --> 00:02:52,324
+Jadi, buat halaman kedua terpisah
+dan ketik ini saja: 0123456789.
+
+32
+00:02:52,404 --> 00:02:56,293
+Pakai huruf yang persis
+sama dengan nomor di tiket.
+
+33
+00:02:56,373 --> 00:03:00,818
+Kalau di tiket tebal,
+di sini juga harus tebal.
+
+34
+00:03:00,898 --> 00:03:06,454
+Warna dan ukuran bebas.
+Yang penting bentuk angkanya.
+
+35
+00:03:06,534 --> 00:03:12,011
+Kalau PDF tak bisa, gambar PNG atau
+JPG berisi sepuluh angka juga bisa.
+
+36
+00:03:12,091 --> 00:03:17,091
+Taruh dalam satu baris, berurutan,
+dan tidak saling bersentuhan.
+
+37
+00:03:17,171 --> 00:03:23,045
+Buat besar, karena gambar kecil
+tercetak dengan tepi kabur.
+
+38
+00:03:23,125 --> 00:03:27,490
+Tapi PDF tetap terbaik:
+tajam di ukuran berapa pun.
+
+39
+00:03:27,570 --> 00:03:35,500
+Kalau lupa, langkah 2 di generator
+punya bantuan berisi aturan ini.
+
+40
+00:03:36,000 --> 00:03:41,270
+Sekarang ambil kedua berkas
+dari Canva. Caranya sama.
+
+41
+00:03:41,350 --> 00:03:46,921
+Klik Bagikan, lalu Unduh,
+dan pilih PDF Cetak.
+
+42
+00:03:47,001 --> 00:03:52,346
+Jangan aktifkan tanda potong Canva.
+Generator bisa menambahkannya.
+
+43
+00:03:52,426 --> 00:03:57,320
+Beri nama berkas yang jelas,
+misalnya tiket dan angka.
+
+44
+00:03:57,400 --> 00:04:02,217
+Kalau tertukar saat diunggah,
+muncul kesalahan. Nanti kita bahas.
+
+45
+00:04:02,297 --> 00:04:08,245
+Kini tiket dan angka berjajar,
+siap untuk langkah berikutnya.
+
+46
+00:04:08,325 --> 00:04:15,100
+Pakai program lain? Bisa,
+asal ekspor PDF-nya berisi teks.
+
+47
+00:04:15,600 --> 00:04:22,940
+Buka Pembuat Undian dan,
+di langkah 1, pilih berkas tiket.
+
+48
+00:04:23,440 --> 00:04:29,355
+Muncul centang, dan hasilnya:
+satu tiket, dengan nomor 0001.
+
+49
+00:04:29,435 --> 00:04:34,751
+Di langkah 2, pilih berkas angka.
+
+50
+00:04:35,251 --> 00:04:39,843
+Centang lagi, dengan nama huruf
+yang disalin dari PDF Anda.
+
+51
+00:04:39,923 --> 00:04:45,605
+Di kanan muncul lembarnya:
+lima tiket, lima nomor berbeda.
+
+52
+00:04:45,685 --> 00:04:50,043
+Anda cuma mendesain satu. Generator
+mengisi lembar dengan salinannya.
+
+53
+00:04:50,123 --> 00:04:54,637
+Di tiap salinan, nomor sobekan
+dan nomor tiket diganti.
+
+54
+00:04:54,717 --> 00:04:59,698
+Di sini bisa ubah kertas, margin,
+dan jumlah tiket per lembar.
+
+55
+00:04:59,778 --> 00:05:05,227
+Lebih dari 24, situs memperingatkan:
+tiket kecil dan sulit dipotong.
+
+56
+00:05:05,307 --> 00:05:10,700
+Aktifkan “Tanda potong”,
+agar tahu di mana memotong.
+
+57
+00:05:11,200 --> 00:05:14,325
+Di langkah 3 kita minta
+nomor 1 sampai 400.
+
+58
+00:05:14,405 --> 00:05:19,641
+Biarkan “Beberapa PDF”,
+maksimal 300 nomor per berkas.
+
+59
+00:05:19,721 --> 00:05:24,331
+Jadi dua: satu sampai 300,
+satu lagi berisi seratus sisanya.
+
+60
+00:05:24,411 --> 00:05:28,005
+Kalau mau jadi satu, pilih “Satu PDF”.
+
+61
+00:05:28,085 --> 00:05:33,555
+Dua berkas ada untungnya:
+kalau printer macet, ulang satu saja.
+
+62
+00:05:33,635 --> 00:05:37,776
+Ringkasannya: 400 nomor,
+di 80 lembar kertas.
+
+63
+00:05:37,856 --> 00:05:43,170
+Isi harga 1 euro, terlihat juga
+pemasukan bila terjual habis.
+
+64
+00:05:43,250 --> 00:05:48,720
+Itu belum dikurangi hadiah dan
+kertas, jadi jangan girang dulu.
+
+65
+00:05:48,800 --> 00:05:52,785
+Sekarang berhenti sebentar
+dan perbesar pratinjau.
+
+66
+00:05:52,865 --> 00:05:57,710
+Bandingkan angkanya dengan
+desain Anda. Hurufnya sama?
+
+67
+00:05:57,790 --> 00:06:02,088
+Nomornya pas, tidak menutupi
+apa pun? Di sobekan juga?
+
+68
+00:06:02,168 --> 00:06:07,951
+Kalau ada yang miring,
+perbaiki di Canva lalu unggah lagi.
+
+69
+00:06:08,031 --> 00:06:15,159
+Kalau sudah benar, beri nama
+berkas dan klik “Buat PDF”.
+
+70
+00:06:17,659 --> 00:06:25,100
+Dua berkas itu jadi satu ZIP.
+Namanya menyebut nomor di dalamnya.
+
+71
+00:06:25,600 --> 00:06:30,856
+Kita sengaja memicu kesalahan,
+agar Anda tahu harus berbuat apa.
+
+72
+00:06:30,936 --> 00:06:34,689
+Kesalahan pertama:
+nomor contoh tidak ditemukan.
+
+73
+00:06:34,769 --> 00:06:39,574
+Di sini berkasnya tertukar:
+angka masuk ke tempat tiket.
+
+74
+00:06:39,654 --> 00:06:45,662
+Kalau tidak tertukar, 0001 berupa gambar.
+Ketik sebagai teks di Canva.
+
+75
+00:06:45,742 --> 00:06:52,353
+Pastikan juga Anda mengetik 0001
+dengan nol, bukan angka 1 saja.
+
+76
+00:06:52,853 --> 00:06:57,282
+Kesalahan kedua: berkas ini
+tidak bisa dibuka sebagai PDF.
+
+77
+00:06:57,362 --> 00:07:02,468
+Ini terjadi kalau tiket diunduh
+dari Canva sebagai gambar.
+
+78
+00:07:02,548 --> 00:07:08,032
+Unduh ulang dan pilih PDF Cetak.
+
+79
+00:07:08,532 --> 00:07:13,938
+Yang ketiga bukan kesalahan,
+tapi peringatan: huruf angkanya beda.
+
+80
+00:07:14,018 --> 00:07:19,425
+Boleh lanjut, tapi nomornya
+tidak akan serasi dengan desain.
+
+81
+00:07:19,505 --> 00:07:23,633
+Kembali ke berkas kedua dan
+betulkan huruf atau tebalnya.
+
+82
+00:07:23,713 --> 00:07:30,700
+Aturannya selalu sama:
+perbaiki di Canva, unggah lagi.
+
+83
+00:07:31,200 --> 00:07:36,995
+Sudah menyusun satu lembar
+penuh di Canva? Itu juga bisa.
+
+84
+00:07:37,075 --> 00:07:42,635
+Tulis nomor berbeda di tiap tiket:
+0001, 0002, 0003, dan seterusnya.
+
+85
+00:07:42,715 --> 00:07:47,648
+Tiap nomor muncul dua kali:
+di sobekan dan di tiket.
+
+86
+00:07:47,728 --> 00:07:52,740
+Generator menghitung tiket di
+halaman dan menjaga susunan Anda.
+
+87
+00:07:52,820 --> 00:07:58,537
+Tapi beberapa opsi hilang, seperti
+menambah logo atau tanda potong.
+
+88
+00:07:58,617 --> 00:08:03,707
+Kalau baru mulai, desain satu
+tiket saja. Lebih ringan.
+
+89
+00:08:03,787 --> 00:08:10,300
+Kalau suatu hari ganti kertas,
+lembarnya tersusun ulang sendiri.
+
+90
+00:08:10,800 --> 00:08:15,076
+Untuk mencetak, pilih “Ukuran
+sebenarnya”, atau 100 persen.
+
+91
+00:08:15,156 --> 00:08:20,988
+Cetak satu lembar dulu dan ukur
+tiketnya: sekitar 19 sentimeter.
+
+92
+00:08:21,068 --> 00:08:23,555
+Baru cetak 79 sisanya.
+
+93
+00:08:23,635 --> 00:08:28,378
+Potong selembar demi selembar,
+agar nomornya tetap urut.
+
+94
+00:08:28,458 --> 00:08:33,901
+Buat bundel isi 20 atau 50, dengan
+rentang nomor tertulis di atasnya.
+
+95
+00:08:33,981 --> 00:08:39,658
+Sebelum keluar, klik “Simpan
+untuk lain kali” dan beri nama.
+
+96
+00:08:39,738 --> 00:08:44,947
+Tiket, angka, dan opsinya
+tersimpan di browser Anda.
+
+97
+00:08:45,027 --> 00:08:52,206
+Tahun depan, ubah tanggal di Canva,
+unggah tiket baru, selesai.
+
+98
+00:08:52,706 --> 00:08:54,882
+Ringkasannya, singkat saja.
+
+99
+00:08:54,962 --> 00:09:00,561
+Satu tiket, 0001 diketik sebagai
+teks, di sobekan dan bagian utama.
+
+100
+00:09:00,641 --> 00:09:04,450
+Halaman kedua, berisi 0123456789
+dengan huruf yang sama.
+
+101
+00:09:04,530 --> 00:09:08,340
+Warna dan ukuran halaman
+kedua itu tidak berpengaruh.
+
+102
+00:09:08,420 --> 00:09:13,396
+Keduanya PDF Cetak.
+Nomornya sebanyak yang Anda mau.
+
+103
+00:09:13,476 --> 00:09:18,997
+Tautan generator dan panduan
+penomoran ada di deskripsi.
+
+104
+00:09:19,077 --> 00:09:24,364
+Tidak pakai Canva? Video berikutnya
+cara membuat tiket tanpanya.
+
+105
+00:09:24,444 --> 00:09:27,500
+Sampai jumpa, selamat berjualan.

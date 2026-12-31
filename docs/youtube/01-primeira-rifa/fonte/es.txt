@@ -1,0 +1,111 @@
+001| Esto es una hoja con cinco boletos de rifa, numerados y con talón.
+002| En diez minutos sabrá hacer trescientos iguales a estos.
+003| Y no es solo imprimir: sabrá qué precio pedir, quién tiene cada número
+004| y cómo sortear sin que nadie dude del resultado.
+005| Haremos una rifa completa, de principio a fin, con el {n:app_nome}.
+006| Funciona en el navegador, sin crear cuenta y sin instalar nada.
+007| Nuestro caso es inventado: un grupo de teatro que quiere trajes para una obra.
+008| Necesita juntar trescientos euros y tiene un mes hasta el estreno.
+009| Antes de abrir el ordenador, hay cuatro cosas que decidir.
+010| Primero, los premios. El grupo tiene tres: una cesta, una cena y un libro.
+011| Segundo, la fecha del sorteo: el día del estreno, delante del público.
+012| Tercero, la licencia, y esto no se puede dejar para el final.
+013| Pregunte en su ayuntamiento si la rifa necesita autorización.
+014| Las reglas cambian según el país y el tipo de rifa.
+015| Y la respuesta puede tardar semanas.
+016| Así que pregunte primero y venda después.
+017| La cuarta decisión es el precio, y aquí no hace falta adivinar.
+018| La página {t:web_calculadora} del sitio hace las cuentas.
+019| En {t:web_calc_custo_premios} ponemos 90 euros: el libro fue donado.
+020| En {c:web_calc_outros_custos} van 30 euros de papel y tinta.
+021| El boleto cuesta 2 euros, y vamos a hacer 300.
+022| Solo falta una pregunta sincera: ¿cuántos venderemos de verdad?
+023| Casi nunca se vende todo, así que ponemos un 70 por ciento.
+024| Si se vende todo, el grupo recibe 600 euros y gana 480.
+025| Si vende el 70 por ciento, gana 300 euros. Justo lo que necesita.
+026| Y fíjese en este número: bastan 60 boletos para cubrir los costes.
+027| A partir del boleto 61, todo lo que entra es para los trajes.
+028| Si la ganancia no llegara, ahora cambiaríamos el precio o los premios.
+029| Pruebe dos o tres precios antes de seguir. No cuesta nada.
+030| Este botón nos lleva al generador, con los 300 números ya escritos.
+031| La página tiene cuatro pasos, numerados de arriba abajo.
+032| El primero es el diseño. Si tiene una plantilla en PDF, súbala aquí.
+033| Nosotros no tenemos, así que abrimos esta opción:
+034| {t:web_galeria}.
+035| Hay 25 diseños: para Navidad, la escuela, los bomberos, el verano.
+036| Para un grupo de teatro, el diseño Cinema queda bien.
+037| En {t:web_galeria_tamanho} dejamos 5: boletos grandes y fáciles de leer.
+038| Ahora escribimos el título, Rifa del Estreno, y el nombre del grupo.
+039| Mientras escribe, el boleto cambia ante sus ojos.
+040| Luego, los tres premios, del más grande al más pequeño.
+041| Sea breve: un premio que cabe en una línea se lee mejor.
+042| Y no prometa nada que aún no tenga en la mano o acordado con alguien.
+043| Elegimos la fecha del sorteo en el calendario y el precio, 2 euros.
+044| Si la licencia tiene un número, este campo sirve para escribirlo.
+045| Cuando todo esté bien, pulsamos {t:web_galeria_usar}.
+046| El paso 2, la letra de los números, ya se ha hecho solo.
+047| Y a la derecha ya aparece la primera hoja, con números de verdad.
+048| En el paso 3 decimos qué números queremos: del 1 al 300.
+049| El campo {t:algarismos} está en 4, así que el primero sale 0001.
+050| Los ceros a la izquierda no son adorno: mantienen todo en orden.
+051| Fíjese en que el número aparece dos veces en cada boleto.
+052| Uno queda en el talón, con quien vende. El otro va con quien compra.
+053| Si hay una duda el día del sorteo, este par la resuelve.
+054| Así que acuerden ya quién guarda los talones hasta el final.
+055| Activamos también {t:web_marcas}, para cortar recto.
+056| Son rayitas en los márgenes que indican por dónde cortar.
+057| El resumen dice qué saldrá: 300 números, 1 PDF, 60 hojas de papel.
+058| Léalo siempre. Aquí es donde se descubre un cero de más.
+059| En el paso 4 solo falta dar nombre a los archivos. Es obligatorio.
+060| Antes de generar, ampliamos la vista previa y leemos un boleto entero.
+061| Léalo como si fuera la persona que lo va a comprar.
+062| ¿El título está bien? ¿La fecha? ¿Los premios en el orden correcto?
+063| Corregir ahora cuesta un minuto. Ya impreso, cuesta 60 hojas.
+064| Todo está bien, así que pulsamos {t:gerar}.
+065| El generador escribe todos los números y revisa el archivo hoja por hoja.
+066| Cuando aparece esta línea verde, el PDF está listo y verificado.
+067| Pulsamos {t:web_descarregar}, y el archivo queda en el ordenador.
+068| El nombre ya dice qué números hay dentro, del primero al último.
+069| Al imprimir, un error estropea muchas rifas: «Ajustar a la página».
+070| Esa opción encoge los boletos. Elija «Tamaño real», o 100 por ciento.
+071| Imprima primero una sola hoja, corte un boleto y téngalo en la mano.
+072| ¿Se lee bien? ¿Hay espacio para el nombre? Entonces imprima el resto.
+073| Vale el papel normal. Para llevarlo en el bolsillo, use uno más grueso.
+074| Corte una hoja cada vez y vaya juntando los boletos en orden.
+075| Si corta un montón de hojas a la vez, los números saltan de 5 en 5.
+076| Ahora llega la parte en la que muchas rifas se lían: la venta.
+077| El botón {c:web_folha_controlo} da la lista de números para imprimir.
+078| Cada línea tiene sitio para nombre, contacto y marcar quién ha pagado.
+079| El grupo tiene diez vendedores, y cada uno lleva 30 boletos seguidos.
+080| El primero lleva del 1 al 30, el segundo del 31 al 60, y así.
+081| Anote quién se llevó cada taco. Si falta dinero, sabrá a quién preguntar.
+082| Y pida los talones con el dinero unos días antes del sorteo.
+083| Si prefiere el ordenador, use {c:web_exportar_csv}, que abre en Excel.
+084| Y antes de cerrar la página, pulse {t:web_guardados_guardar}.
+085| Así, si necesita más boletos, lo encuentra todo como lo dejó.
+086| Llegó el día del estreno. El grupo vendió 240 boletos, del 1 al 240.
+087| Abrimos la página {t:web_sorteio} y escribimos del 1 al 300.
+088| En {t:web_saltar} quitamos los que nadie compró, del 241 al 300.
+089| Cerramos la lista antes de pedir el código: cambiarla cambia el resultado.
+090| Como hay tres premios, pedimos tres números.
+091| Falta lo más importante: el {t:web_sorteio_semente}.
+092| Este código decide el resultado: nadie del grupo puede elegirlo.
+093| Este botón lo trae de drand, una fuente pública de números al azar.
+094| El grupo anunció la hora antes de vender, y la venta ya está cerrada.
+095| Ahora sí: {t:web_sorteio_sortear}.
+096| El primer número gana la cesta, el segundo la cena y el tercero el libro.
+097| Copiamos el enlace al grupo de mensajes y a la puerta de la sala.
+098| Con él, cualquiera repite el sorteo en casa.
+099| Con los mismos datos sale siempre el mismo resultado. No hay que creernos.
+100| Si quiere un momento de escenario, haga también la {t:web_cartao_titulo}.
+101| Al final de la noche, las cuentas: 240 boletos a 2 euros son 480 euros.
+102| En {t:web_reconciliar_titulo} apuntamos lo vendido y la caja.
+103| Cuadra. Quitando 120 de costes, quedan 360 euros para los trajes.
+104| Repasemos, para que pueda hacer esto mañana.
+105| Pregunte por la licencia, haga las cuentas y luego elija el diseño.
+106| Lea la vista previa con calma e imprima una hoja de prueba.
+107| Anote quién lleva cada taco y guarde los talones hasta el final.
+108| Y anuncie la hora del sorteo antes de vender el primer boleto.
+109| El enlace al generador y a un ejemplo completo está en la descripción.
+110| Si ya tiene un diseño hecho en Canva, el próximo vídeo es para usted.
+111| Suerte con su rifa.

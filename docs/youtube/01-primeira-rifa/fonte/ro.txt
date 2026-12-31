@@ -1,0 +1,111 @@
+001| Aceasta e o foaie cu cinci bilete de tombolă, numerotate, cu taloan.
+002| În zece minute vei ști să faci trei sute ca acestea.
+003| Și nu e doar tipărire: vei ști ce preț să ceri, cine are fiecare număr
+004| și cum să faci tragerea fără ca cineva să se îndoiască de rezultat.
+005| Facem o tombolă întreagă, cap-coadă, cu aplicația {n:app_nome}.
+006| Merge în browser, fără cont și fără să instalezi ceva.
+007| Exemplul e inventat: o trupă de teatru vrea costume noi pentru o piesă.
+008| Trebuie să strângă trei sute de euro și are o lună până la premieră.
+009| Înainte să deschizi calculatorul, ai patru lucruri de hotărât.
+010| Întâi, premiile. Trupa are trei: un coș, o cină și o carte.
+011| Apoi, data tragerii: în ziua premierei, în fața publicului.
+012| A treia e autorizația, și asta nu poate rămâne pe la urmă.
+013| Întreabă la primărie dacă tombola ta are nevoie de autorizație.
+014| Regulile diferă după țară și după tipul de tombolă.
+015| Iar răspunsul poate dura săptămâni.
+016| Așa că întreabă întâi și vinde apoi.
+017| A patra decizie e prețul, și aici nu are rost să ghicești.
+018| Pagina {t:web_calculadora} de pe site face socotelile.
+019| La {t:web_calc_custo_premios} scriem 90 de euro: cartea e donată.
+020| La {c:web_calc_outros_custos} punem 30 de euro: hârtie și cerneală.
+021| Biletul costă 2 euro, și facem 300.
+022| Mai e o întrebare cinstită: câte vom vinde cu adevărat?
+023| Rar se vinde tot, așa că scriem 70 la sută.
+024| Dacă se vinde tot, trupa primește 600 de euro, din care câștigă 480.
+025| La 70 la sută, câștigul e de 300 de euro. Exact cât îi trebuie.
+026| Și uite: 60 de bilete ajung ca să acopere costurile.
+027| De la biletul 61 încolo, tot ce intră e pentru costume.
+028| Dacă profitul n-ar ajunge, acum am schimba prețul sau premiile.
+029| Încearcă două-trei prețuri înainte să continui. Nu costă nimic.
+030| Butonul ne duce la generator, cu cele 300 de numere deja scrise.
+031| Pagina are patru pași, numerotați de sus în jos.
+032| Primul e modelul. Dacă ai un șablon PDF, îl încarci aici.
+033| Noi nu avem, așa că deschidem opțiunea asta:
+034| {t:web_galeria}.
+035| Sunt 25 de modele: de Crăciun, de școală, de pompieri, de vară.
+036| Pentru o trupă de teatru, modelul Cinema se potrivește.
+037| La {t:web_galeria_tamanho} lăsăm 5: bilete mari și ușor de citit.
+038| Scriem acum titlul, Tombola Premierei, și numele trupei.
+039| Pe măsură ce scrii, biletul se schimbă sub ochii tăi.
+040| Apoi cele trei premii, de la cel mai mare la cel mai mic.
+041| Scrie scurt: un premiu pe un singur rând se citește mai bine.
+042| Și nu promite ce nu ai deja sau n-ai stabilit cu cineva.
+043| Alegem data tragerii din calendar și punem prețul, 2 euro.
+044| Dacă autorizația are un număr, îl scrii în acest câmp.
+045| Când totul e în regulă, apăsăm {t:web_galeria_usar}.
+046| Pasul 2, fontul numerelor, s-a făcut singur.
+047| În dreapta apare deja prima foaie, cu numere reale.
+048| La pasul 3 spunem ce numere vrem: de la 1 la 300.
+049| Câmpul {t:algarismos} e la 4, deci primul număr iese 0001.
+050| Zerourile din față nu sunt decor: țin totul în ordine.
+051| Observă că numărul apare de două ori pe fiecare bilet.
+052| Unul rămâne pe taloan, la vânzător. Celălalt pleacă la cumpărător.
+053| La o neînțelegere în ziua tragerii, perechea asta lămurește.
+054| Stabilește acum cine păstrează taloanele până la sfârșit.
+055| Activăm și {t:web_marcas}, ca să tăiem drept.
+056| Sunt liniuțe pe margini care arată pe unde să tai.
+057| Rezumatul spune ce iese: 300 de numere, 1 PDF, 60 de coli.
+058| Citește-l mereu. Aici prinzi un zero în plus.
+059| La pasul 4 mai trebuie doar numele fișierelor. E obligatoriu.
+060| Înainte de generare, mărim previzualizarea și citim un bilet întreg.
+061| Citește-l ca și cum tu l-ai cumpăra.
+062| Titlul e corect? Data? Premiile sunt în ordinea bună?
+063| Acum corectezi într-un minut. După tipărire, pierzi 60 de coli.
+064| Totul e bine, așa că apăsăm {t:gerar}.
+065| Generatorul scrie numerele și apoi verifică fișierul pagină cu pagină.
+066| Când apare rândul verde, PDF-ul e gata și verificat.
+067| Apăsăm {t:web_descarregar}, iar fișierul rămâne pe calculator.
+068| Numele arată ce numere conține, de la primul la ultimul.
+069| La tipărire, o greșeală strică multe tombole: „Potrivire la pagină”.
+070| Micșorează biletele. Alege „Dimensiune reală”, adică 100 la sută.
+071| Tipărește întâi o singură foaie, taie un bilet și ia-l în mână.
+072| Se citește bine? E loc pentru nume? Atunci tipărește restul.
+073| Hârtia obișnuită e bună. Pentru buzunare, ia una mai groasă.
+074| Taie câte o foaie și adună biletele direct în ordine.
+075| Dacă tai un teanc odată, numerele sar din cinci în cinci.
+076| Urmează partea unde multe tombole se încurcă: vânzarea.
+077| Butonul {c:web_folha_controlo} dă lista numerelor, de tipărit.
+078| Fiecare rând are loc de nume, contact și bifă de plată.
+079| Trupa are zece vânzători, fiecare cu 30 de bilete la rând.
+080| Primul ia de la 1 la 30, al doilea de la 31 la 60, și tot așa.
+081| Notează cine a luat fiecare teanc. Dacă lipsesc bani, știi pe cine întrebi.
+082| Cere taloanele și banii cu câteva zile înainte de tragere.
+083| Pe calculator, folosește {c:web_exportar_csv}, pentru Excel.
+084| Înainte să închizi pagina, apasă {t:web_guardados_guardar}.
+085| Dacă îți mai trebuie bilete, găsești totul cum l-ai lăsat.
+086| E seara premierei. Trupa a vândut 240 de bilete, de la 1 la 240.
+087| Deschidem pagina {t:web_sorteio} și scriem de la 1 la 300.
+088| La {t:web_saltar} scoatem biletele nevândute, de la 241 la 300.
+089| Închidem lista înainte de cod: dacă o schimbi, se schimbă rezultatul.
+090| Sunt trei premii, deci cerem trei numere.
+091| Lipsește ce e mai important: {t:web_sorteio_semente}.
+092| Codul decide rezultatul, deci nimeni din trupă nu-l poate alege.
+093| Butonul îl ia de la drand, o sursă publică de numere aleatorii.
+094| Ora a fost anunțată înainte de vânzare, iar vânzarea s-a încheiat.
+095| Acum: {t:web_sorteio_sortear}.
+096| Primul număr câștigă coșul, al doilea cina, al treilea cartea.
+097| Copiem linkul în grupul de mesaje și îl punem pe ușa sălii.
+098| Cu el, oricine poate repeta tragerea acasă.
+099| Cu aceleași date iese același rezultat. Nu trebuie să ne crezi pe cuvânt.
+100| Pentru un moment pe scenă, fă și {t:web_cartao_titulo}.
+101| La final, socotelile: 240 de bilete a 2 euro fac 480 de euro.
+102| La {t:web_reconciliar_titulo} scriem vânzările și casa.
+103| Se potrivește. Minus 120 costuri, rămân 360 de euro pentru costume.
+104| Să recapitulăm, ca să poți face asta mâine.
+105| Întreabă de autorizație, fă socotelile și abia apoi alege modelul.
+106| Citește previzualizarea cu atenție și tipărește o foaie de probă.
+107| Notează cine ia fiecare teanc și păstrează taloanele până la capăt.
+108| Și anunță ora tragerii înainte de a vinde primul bilet.
+109| Linkul spre generator și un exemplu complet sunt în descriere.
+110| Dacă ai un model făcut în Canva, următorul videoclip e pentru tine.
+111| Succes la tombolă!

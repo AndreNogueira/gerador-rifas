@@ -1,0 +1,546 @@
+1
+00:00:00,000 --> 00:00:04,857
+Det här är ett ark med fem numrerade
+lotter, var och en med talong.
+
+2
+00:00:04,937 --> 00:00:09,421
+Om tio minuter vet du hur
+du gör trehundra likadana.
+
+3
+00:00:09,501 --> 00:00:14,957
+Och inte bara skriver ut: du vet vilket
+pris du tar, vem som har vilket nummer
+
+4
+00:00:15,037 --> 00:00:18,996
+och hur du drar utan att
+någon tvivlar på resultatet.
+
+5
+00:00:19,076 --> 00:00:24,308
+Vi gör ett helt lotteri, från början
+till slut, med appen Lotterigenerator.
+
+6
+00:00:24,388 --> 00:00:28,572
+Det funkar i webbläsaren, utan
+konto och utan att installera något.
+
+7
+00:00:28,652 --> 00:00:34,557
+Vårt exempel är påhittat: en teatergrupp
+vill ha nya kostymer till en pjäs.
+
+8
+00:00:34,637 --> 00:00:40,620
+De behöver få ihop 300 euro och
+har en månad till premiären.
+
+9
+00:00:40,700 --> 00:00:45,034
+Innan du öppnar datorn finns
+det fyra saker att bestämma.
+
+10
+00:00:45,114 --> 00:00:51,024
+Först vinsterna. Gruppen har tre:
+en korg, en middag och en bok.
+
+11
+00:00:51,104 --> 00:00:57,250
+För det andra dragningsdatumet:
+premiärkvällen, inför publiken.
+
+12
+00:00:57,330 --> 00:01:01,743
+För det tredje tillståndet,
+och det kan inte vänta till sist.
+
+13
+00:01:01,823 --> 00:01:07,969
+Fråga kommunen om ditt
+lotteri behöver tillstånd.
+
+14
+00:01:08,049 --> 00:01:11,831
+Reglerna beror på land
+och på typ av lotteri.
+
+15
+00:01:11,911 --> 00:01:14,511
+Och svaret kan ta veckor.
+
+16
+00:01:14,591 --> 00:01:17,900
+Så fråga först och sälj sedan.
+
+17
+00:01:17,980 --> 00:01:22,708
+Det fjärde beslutet är priset,
+och här behöver du inte gissa.
+
+18
+00:01:22,788 --> 00:01:28,304
+Sajten har en sida som heter
+”Lottokalkylator”, som räknar ut allt.
+
+19
+00:01:28,384 --> 00:01:34,057
+I ”Kostnad för vinsterna” skriver
+vi 90 euro, för boken skänktes.
+
+20
+00:01:34,137 --> 00:01:38,313
+I ”Andra kostnader” 30 euro,
+för papper och bläck.
+
+21
+00:01:38,393 --> 00:01:41,703
+En lott kostar 2 euro, och vi gör 300.
+
+22
+00:01:41,783 --> 00:01:46,274
+Kvar är en ärlig fråga:
+hur många säljer vi egentligen?
+
+23
+00:01:46,354 --> 00:01:52,583
+Man säljer nästan aldrig alla,
+så vi skriver 70 procent.
+
+24
+00:01:53,083 --> 00:01:58,126
+Säljs allt får gruppen in 600
+euro och behåller 480 i vinst.
+
+25
+00:01:58,206 --> 00:02:03,643
+Vid 70 procent är vinsten 300
+euro. Precis vad de behöver.
+
+26
+00:02:03,723 --> 00:02:08,608
+Och titta på den här siffran: 60 lotter
+räcker för att täcka kostnaderna.
+
+27
+00:02:08,688 --> 00:02:13,101
+Från lott 61 går allt som
+kommer in till kostymerna.
+
+28
+00:02:13,181 --> 00:02:18,697
+Vore vinsten för liten skulle vi nu
+ändra lottpriset eller vinsterna.
+
+29
+00:02:18,777 --> 00:02:25,400
+Prova två tre priser innan du
+går vidare. Det kostar inget.
+
+30
+00:02:25,900 --> 00:02:30,538
+Den här knappen tar oss till generatorn,
+med de 300 numren redan ifyllda.
+
+31
+00:02:30,618 --> 00:02:34,806
+Sidan har fyra steg,
+numrerade uppifrån och ner.
+
+32
+00:02:34,886 --> 00:02:39,674
+Först designen. Har du en
+PDF-mall laddar du upp den här.
+
+33
+00:02:39,754 --> 00:02:43,568
+Vi har ingen, så vi öppnar det här valet:
+
+34
+00:02:43,648 --> 00:02:47,863
+”Ingen mall? Välj en färdig design”.
+
+35
+00:02:47,943 --> 00:02:53,629
+Det finns 25 designer: för julen,
+skolan, brandkåren, sommaren.
+
+36
+00:02:53,709 --> 00:02:57,448
+För en teatergrupp passar
+designen Cinema bra.
+
+37
+00:02:57,528 --> 00:03:03,215
+I ”Lotter per A4-ark” behåller vi 5:
+stora lotter som är lätta att läsa.
+
+38
+00:03:03,295 --> 00:03:07,857
+Nu titeln, Premiärlotteriet,
+och gruppens namn.
+
+39
+00:03:07,937 --> 00:03:11,602
+Medan du skriver ändras
+lotten framför dig.
+
+40
+00:03:11,682 --> 00:03:15,646
+Sedan de tre vinsterna,
+från störst till minst.
+
+41
+00:03:15,726 --> 00:03:19,989
+Skriv kort: en vinst på en
+rad är lättare att läsa.
+
+42
+00:03:20,069 --> 00:03:25,231
+Och lova inget du inte redan
+har eller har kommit överens om.
+
+43
+00:03:25,311 --> 00:03:30,323
+Vi väljer dragningsdatum i
+kalendern och sätter priset, 2 euro.
+
+44
+00:03:30,403 --> 00:03:35,041
+Har tillståndet ett nummer
+finns det ett fält för det här.
+
+45
+00:03:35,121 --> 00:03:41,189
+När allt stämmer klickar vi
+på ”Använd den här mallen”.
+
+46
+00:03:42,689 --> 00:03:46,952
+Steg 2, typsnittet för numren,
+gjordes av sig självt.
+
+47
+00:03:47,032 --> 00:03:53,400
+Och till höger syns redan första
+arket, med riktiga nummer.
+
+48
+00:03:53,900 --> 00:03:58,172
+I steg 3 anger vi vilka nummer
+vi vill ha: från 1 till 300.
+
+49
+00:03:58,252 --> 00:04:03,249
+Fältet ”Siffror” står på 4,
+så det första blir 0001.
+
+50
+00:04:03,329 --> 00:04:08,568
+Nollorna först är inte pynt:
+de håller allt i rätt ordning.
+
+51
+00:04:08,648 --> 00:04:13,001
+Lägg märke till att numret
+står två gånger på varje lott.
+
+52
+00:04:13,081 --> 00:04:17,998
+Ett stannar på talongen hos säljaren.
+Det andra följer med köparen.
+
+53
+00:04:18,078 --> 00:04:23,236
+Blir det en fråga på dragningsdagen
+löser det här paret den.
+
+54
+00:04:23,316 --> 00:04:27,588
+Kom därför överens nu om vem som
+sparar talongerna till slutet.
+
+55
+00:04:27,668 --> 00:04:32,101
+Vi slår också på ”Skärmärken”,
+för att klippa rakt.
+
+56
+00:04:32,181 --> 00:04:38,388
+Det är korta streck i marginalen
+som visar var saxen ska gå.
+
+57
+00:04:38,468 --> 00:04:44,110
+Sammanfattningen visar vad du får:
+300 nummer, 1 PDF, 60 pappersark.
+
+58
+00:04:44,190 --> 00:04:49,720
+Läs den alltid. Här upptäcker
+du en nolla för mycket.
+
+59
+00:04:49,800 --> 00:04:54,092
+I steg 4 återstår bara att döpa
+filerna. Det är obligatoriskt.
+
+60
+00:04:54,172 --> 00:04:59,825
+Innan vi skapar förstorar vi
+förhandsvisningen och läser en hel lott.
+
+61
+00:04:59,905 --> 00:05:03,265
+Läs den som om du vore den som köper den.
+
+62
+00:05:03,345 --> 00:05:08,569
+Stämmer titeln? Datumet?
+Står vinsterna i rätt ordning?
+
+63
+00:05:08,649 --> 00:05:13,443
+Rätta nu tar en minut.
+Efter utskrift kostar det 60 ark.
+
+64
+00:05:13,523 --> 00:05:18,678
+Allt ser bra ut, så vi
+klickar på ”Skapa PDF:er”.
+
+65
+00:05:21,178 --> 00:05:26,903
+Generatorn skriver alla nummer och
+kontrollerar sedan filen sida för sida.
+
+66
+00:05:26,983 --> 00:05:31,490
+När den gröna raden syns är
+PDF:en klar och kontrollerad.
+
+67
+00:05:31,570 --> 00:05:35,862
+Vi klickar på ”Ladda ner”,
+och filen hamnar på datorn.
+
+68
+00:05:35,942 --> 00:05:42,100
+Namnet visar direkt vilka nummer som
+finns i den, från första till sista.
+
+69
+00:05:42,600 --> 00:05:48,252
+Vid utskrift förstör en inställning
+många lotterier: ”Anpassa till sidan”.
+
+70
+00:05:48,332 --> 00:05:55,266
+Den krymper lotterna.
+Välj ”Verklig storlek” eller 100 procent.
+
+71
+00:05:55,766 --> 00:06:00,450
+Skriv ut ett ark först,
+klipp ur en lott och känn på den.
+
+72
+00:06:00,530 --> 00:06:05,288
+Går den att läsa? Finns plats
+för ett namn? Skriv då ut resten.
+
+73
+00:06:05,368 --> 00:06:12,302
+Vanligt papper går bra.
+Ska lotterna ligga i fickor, ta tjockare.
+
+74
+00:06:13,802 --> 00:06:18,486
+Klipp ett ark i taget och lägg
+lotterna i ordning direkt.
+
+75
+00:06:18,566 --> 00:06:25,420
+Klipper du en hel hög på en
+gång hoppar numren med fem.
+
+76
+00:06:25,500 --> 00:06:29,962
+Nu kommer det som många lotterier
+rör ihop: försäljningen.
+
+77
+00:06:30,042 --> 00:06:35,814
+Knappen ”Kontrollblad” ger en lista
+över alla nummer att skriva ut.
+
+78
+00:06:35,894 --> 00:06:41,896
+Varje rad har plats för namn,
+kontakt och vem som betalat.
+
+79
+00:06:41,976 --> 00:06:47,362
+Gruppen har tio säljare, och var
+och en tar 30 lotter i följd.
+
+80
+00:06:47,442 --> 00:06:52,751
+Den första tar 1 till 30,
+den andra 31 till 60, och så vidare.
+
+81
+00:06:52,831 --> 00:06:58,141
+Anteckna vem som fick vilken bunt.
+Saknas pengar vet du vem du frågar.
+
+82
+00:06:58,221 --> 00:07:03,376
+Och samla in talonger och pengar
+några dagar före dragningen.
+
+83
+00:07:03,456 --> 00:07:08,457
+Vill du hellre ha det i datorn?
+”Exportera lista” öppnas i Excel.
+
+84
+00:07:08,537 --> 00:07:13,770
+Och innan du stänger sidan klickar
+du på ”Spara till nästa gång”.
+
+85
+00:07:13,850 --> 00:07:20,200
+Behöver du fler lotter hittar
+du då allt som du lämnade det.
+
+86
+00:07:20,700 --> 00:07:25,653
+Premiären är här. Gruppen sålde
+240 lotter, från 1 till 240.
+
+87
+00:07:25,733 --> 00:07:29,694
+Vi öppnar sidan ”Dragning”
+och skriver 1 till 300.
+
+88
+00:07:29,774 --> 00:07:34,726
+I ”Hoppa över nummer” tar vi bort
+dem ingen köpte, 241 till 300.
+
+89
+00:07:34,806 --> 00:07:40,598
+Listan låses innan vi hämtar koden:
+ändrar man den ändras resultatet.
+
+90
+00:07:40,678 --> 00:07:43,877
+Det finns tre vinster,
+så vi drar tre nummer.
+
+91
+00:07:43,957 --> 00:07:48,070
+Nu återstår det viktigaste:
+”Offentlig dragningskod”.
+
+92
+00:07:48,150 --> 00:07:54,171
+Den koden avgör resultatet,
+så ingen i gruppen får välja den.
+
+93
+00:07:54,251 --> 00:07:59,661
+Knappen hämtar den från drand,
+en offentlig källa för slumptal.
+
+94
+00:07:59,741 --> 00:08:04,770
+Tiden meddelades före försäljningen,
+och försäljningen är stängd.
+
+95
+00:08:04,850 --> 00:08:07,951
+Nu så: ”Dra”.
+
+96
+00:08:09,451 --> 00:08:14,861
+Första numret vinner korgen,
+det andra middagen, det tredje boken.
+
+97
+00:08:14,941 --> 00:08:20,198
+Vi kopierar länken till gruppchatten
+och till dörren in till salen.
+
+98
+00:08:20,278 --> 00:08:24,011
+Med den kan vem som helst
+göra om dragningen hemma.
+
+99
+00:08:24,091 --> 00:08:30,187
+Samma uppgifter ger alltid samma resultat.
+Ingen behöver tro på vårt ord.
+
+100
+00:08:30,267 --> 00:08:36,720
+Vill du ha ett ögonblick på
+scen, gör även ”Vinnarkort”.
+
+101
+00:08:36,800 --> 00:08:41,935
+I slutet av kvällen räknar vi:
+240 lotter à 2 euro blir 480 euro.
+
+102
+00:08:42,015 --> 00:08:47,793
+I ”Avstämning av kontantförsäljning”
+skriver vi det sålda och kassan.
+
+103
+00:08:47,873 --> 00:08:54,249
+Det stämmer. Minus 120 i kostnader
+blir det 360 euro till kostymerna.
+
+104
+00:08:54,329 --> 00:08:58,100
+Vi repeterar, så att du
+kan göra det här i morgon.
+
+105
+00:08:58,180 --> 00:09:03,557
+Fråga om tillstånd, räkna
+först och välj designen sedan.
+
+106
+00:09:03,637 --> 00:09:08,612
+Läs förhandsvisningen i lugn
+och ro och skriv ut ett provark.
+
+107
+00:09:08,692 --> 00:09:13,105
+Anteckna vem som tar vilken bunt
+och spara talongerna till slutet.
+
+108
+00:09:13,185 --> 00:09:18,160
+Och meddela dragningstiden innan
+du säljer den första lotten.
+
+109
+00:09:18,240 --> 00:09:24,659
+Länken till generatorn och till ett helt
+uträknat exempel finns i beskrivningen.
+
+110
+00:09:24,739 --> 00:09:29,714
+Har du redan en design från
+Canva är nästa video för dig.
+
+111
+00:09:29,794 --> 00:09:33,300
+Lycka till med ditt lotteri.
