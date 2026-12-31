@@ -1,8 +1,8 @@
-"""Narração do vídeo de 60 s: lê `legendas/raffle-60s.en.srt` com a voz Kokoro (Apache 2.0, corre no computador).
+"""Narração de um vídeo de 60 s: lê um `.srt` em inglês (por omissão `legendas/raffle-60s.en.srt`) com a voz Kokoro (Apache 2.0, corre no computador).
 
 Numa pasta com `kokoro-v1.0.onnx` e `voices-v1.0.bin` (github.com/thewh1teagle/kokoro-onnx, «model-files-v1.0»):
 
-    uv run --no-project --with kokoro-onnx --with soundfile --with numpy python <repo>/docs/divulgacao/videos/voz.py
+    uv run --no-project --with kokoro-onnx --with soundfile --with numpy python <repo>/docs/divulgacao/videos/voz.py [ficheiro.en.srt]
 
 Escreve `voz.wav`. Para misturar com o vídeo sem som e com a música de `som.py` (a música baixa enquanto a voz fala):
 
@@ -11,6 +11,7 @@ Escreve `voz.wav`. Para misturar com o vídeo sem som e com a música de `som.py
     [md][v2]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11,aresample=48000[a]"
     -map 0:v -map "[a]" -c:v copy -c:a aac -b:a 192k -t 60 saida.mp4
 """
+import sys
 from pathlib import Path
 
 import numpy as np
@@ -27,7 +28,8 @@ def segundos(hora: str) -> float:
 
 def main() -> None:
     motor = Kokoro("kokoro-v1.0.onnx", "voices-v1.0.bin")
-    srt = (Path(__file__).parent / "legendas" / "raffle-60s.en.srt").read_text(encoding="utf-8")
+    ficheiro = Path(sys.argv[1]) if len(sys.argv) > 1 else Path(__file__).parent / "legendas" / "raffle-60s.en.srt"
+    srt = ficheiro.read_text(encoding="utf-8")
     pista = np.zeros(60 * TAXA, dtype=np.float32)
     for bloco in srt.strip().split("\n\n"):
         _, tempo, texto = bloco.split("\n", 2)

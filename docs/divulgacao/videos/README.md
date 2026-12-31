@@ -8,6 +8,8 @@ Dois vídeos verticais (1080×1920), **não publicados**. O de 60 s tem narraç�
 | `raffle-60s-en.mp4` | inglês | 60 s |
 | `legendas/raffle-60s.<língua>.srt` | 23 línguas | para o vídeo de 60 s |
 
+Para fazer vídeos novos: [`GUIA.md`](GUIA.md). Guiões por gravar: [`GUIOES.md`](GUIOES.md).
+
 ## Antes de publicar
 
 - Foram gravados na versão 4.0.0: publicar só depois de ela estar em `main`.
@@ -28,7 +30,7 @@ Para carregar legendas: YouTube Studio → vídeo → «Legendas» → língua �
 
 O script de gravação produz o vídeo sem som; a música e os efeitos vêm de `som.py` e a narração de `voz.py`. Os passos estão no topo de `gravar_60s.cjs` (precisa de `ffmpeg` e de um Chromium do Playwright). O script faz um sorteio com um código real do drand. As legendas têm tempos fixos: se mudar a duração de uma cena, é preciso ajustar os `.srt`.
 
-O vídeo de 22 s não tem script guardado.
+Do vídeo de 22 s só ficou guardada a gravação dos cinco passos ([`gravar_short_pt.cjs`](gravar_short_pt.cjs), não voltada a correr); a abertura, o fecho e a montagem final não.
 
 ## Skills usadas
 
