@@ -1069,7 +1069,8 @@ class Documento:
     """Um PDF de saida: o fundo (template sem numeros) e guardado uma so vez como Form XObject e cada
     pagina so tem a referencia a ele + os numeros."""
 
-    def __init__(self, prep: Preparado, marca=None, qr=None, assinatura: str = "", prefixos: tuple = ()):
+    def __init__(self, prep: Preparado, marca=None, qr=None, assinatura: str = "", prefixos: tuple = (), sufixo: str = ""):
+        self.sufixo = sufixo                # o mesmo em todos os bilhetes (series.py)
         self.info = prep.info
         self.caixa = prep.info.caixa
         self.disp = prep.disp
@@ -1100,7 +1101,7 @@ class Documento:
         self.marcas = self._ops_marcas()
         self.qr = qr if self.disp is not None else None
         marca = marca if self.disp is not None else None
-        lugar_logo, self.lugar_qr = lugares.lugares(self.info, bbox, marca, self.qr, prefixos)
+        lugar_logo, self.lugar_qr = lugares.lugares(self.info, bbox, marca, self.qr, prefixos, sufixo)
         self.logo = self._logotipo(marca, lugar_logo) if marca is not None else ""
         self.assinatura_ops = self._assinatura(assinatura) if self.disp is not None and assinatura else ""
 
@@ -1150,7 +1151,7 @@ class Documento:
         """O QR de verificacao deste bilhete, no seu lugar da rifa (coordenadas do template, dentro do q...Q da rifa)."""
         from . import qr as modulo_qr
         x, y, x1, _y1 = self.lugar_qr
-        return modulo_qr.ops_pdf(modulo_qr.modulos(modulo_qr.url(self.qr, prefixo.strip(), num)), x, y, x1 - x)
+        return modulo_qr.ops_pdf(modulo_qr.modulos(modulo_qr.url(self.qr, prefixo.strip(), num + self.sufixo)), x, y, x1 - x)
 
     def _ops_marcas(self) -> str:
         """Marcas de corte (tracos curtos pretos) a prolongar cada linha de corte: nas margens da folha (como sempre)
@@ -1193,12 +1194,14 @@ class Documento:
         return "q 0 G 0.4 w\n" + "\n".join(linhas) + "\nQ\n" if linhas else ""
 
     def _escrever(self, slot: Slot, num: str, prefixo: str, cor: tuple | None) -> str:
-        """Os operadores de um numero (e do prefixo, se houver) no sitio do numero de exemplo `slot`."""
+        """Os operadores de um numero (e do prefixo e do sufixo, se houver) no sitio do numero de exemplo `slot`."""
         ops = self.ctxs[id(self.prep.escritores[slot.fonte])].ops(slot, num, cor)
         if prefixo:
-            ops += self._ops_prefixo(slot, num, prefixo, cor)
-            if (cabe := lugares.encaixe(self.info, slot, num, prefixo)) is not None:
-                ops = self._encaixar(slot, ops, *cabe)
+            ops += self._ops_letras(slot, num, prefixo, cor)
+        if self.sufixo:
+            ops += self._ops_letras(slot, num, self.sufixo, cor, depois=True)
+        if (cabe := lugares.encaixe(self.info, slot, num, prefixo, self.sufixo, self.bbox)) is not None:
+            ops = self._encaixar(slot, ops, *cabe)
         return ops
 
     def _encaixar(self, slot: Slot, ops: str, escala: float, desvio: float) -> str:
@@ -1209,20 +1212,20 @@ class Documento:
         dx, dy = eu[0] * desvio + ev[0] * dv, -(eu[1] * desvio + ev[1] * dv)
         return f"q {_f(escala)} 0 0 {_f(escala)} {_f(x + dx - escala * x)} {_f(y + dy - escala * y)} cm\n{ops}Q\n"
 
-    def _ops_prefixo(self, slot: Slot, num: str, prefixo: str, cor: tuple | None) -> str:
-        """O prefixo em Helvetica-Bold, com o mesmo tamanho e cor dos algarismos, a terminar um pouco antes do 1.o algarismo
-        (os algarismos ficam exatamente onde estariam sem prefixo: o prefixo cresce para a esquerda)."""
+    def _ops_letras(self, slot: Slot, num: str, texto: str, cor: tuple | None, depois: bool = False) -> str:
+        """O prefixo (ou, `depois`, o sufixo) em Helvetica-Bold, com o mesmo tamanho e cor dos algarismos, a terminar um pouco antes do 1.o algarismo
+        (ou a comecar um pouco depois do ultimo): os algarismos ficam exatamente onde estariam sem ele e cresce para fora."""
         from .series import largura_do_prefixo
         k = fator_ajuste(slot, num)
         tam = slot.tamanho * k
         bloco = slot.avanco * min(1.0, len(num) / max(len(slot.texto), 1))        # largura aproximada do numero, centrado na caixa
-        u = slot.avanco / 2 - bloco / 2 - 0.15 * tam - largura_do_prefixo(prefixo, tam)
+        u = slot.avanco / 2 + bloco / 2 + 0.15 * tam if depois else slot.avanco / 2 - bloco / 2 - 0.15 * tam - largura_do_prefixo(texto, tam)
         eu, ev = EIXOS[slot.rot]
         dv = -0.35 * slot.tamanho * (1 - k)
         x = slot.origem[0] + eu[0] * u + ev[0] * dv + self.caixa[0]
         y = self.caixa[3] - (slot.origem[1] + eu[1] * u + ev[1] * dv)
         r, g, b = cor or slot.cor
-        return f"BT /FB {_f(tam)} Tf {_f(r)} {_f(g)} {_f(b)} rg {_matriz_texto(slot.rot, x, y)} ({prefixo}) Tj ET\n"
+        return f"BT /FB {_f(tam)} Tf {_f(r)} {_f(g)} {_f(b)} rg {_matriz_texto(slot.rot, x, y)} ({texto}) Tj ET\n"
 
     def adicionar_linha(self, linha: list, prefixo: str = "", cor: tuple | None = None) -> None:
         if self.disp is not None:
@@ -1271,6 +1274,8 @@ class Trabalho:
     # series e saltos (ver series.py); por omissao nada disto muda o resultado
     prefixos: tuple = ()                # texto antes dos algarismos; com mais de um, cada um e uma serie com os seus ficheiros
     saltar: tuple = ()                  # ((a, b), ...) numeros que nunca se imprimem
+    passo: int = 1                      # de quanto em quanto se conta a partir do `inicio` (2: 1, 3, 5...); o `fim` pode nao calhar
+    sufixo: str = ""                    # texto depois dos algarismos, o mesmo em todas as series
     cor_por_serie: bool = False         # com varias series, uma cor para cada
     marca: object | None = None         # core.marca.Marca: o logotipo em cada rifa (so templates de uma rifa, em folha)
     cor_numeros: tuple | None = None    # (r, g, b) 0..1: a cor dos numeros (a da serie, se ha, ganha)
@@ -1301,7 +1306,7 @@ def validar(tr: Trabalho, por_pagina: int) -> None:
         raise ErroRifas("err_intervalo")
     if not 1 <= tr.digitos <= MAX_DIGITOS:
         raise ErroRifas("err_digitos", max=MAX_DIGITOS)
-    if tr.prefixos or tr.saltar:
+    if tr.prefixos or tr.saltar or tr.sufixo or tr.passo != 1:
         from .series import validar_extras
         validar_extras(tr)
     if tr.por_ficheiro is not None:
@@ -1313,7 +1318,8 @@ def validar(tr: Trabalho, por_pagina: int) -> None:
 
 
 def planear(tr: Trabalho, por_pagina: int) -> list:
-    """[(caminho do PDF, primeiro numero, ultimo numero)]; `por_pagina` = rifas por pagina de saida."""
+    """[(caminho do PDF, primeiro numero, ultimo numero)]; `por_pagina` = rifas por pagina de saida. So o intervalo simples: com series, saltos ou
+    passo o plano e o de `series.planear_partes`."""
     validar(tr, por_pagina)
     largura = max(tr.digitos, len(str(tr.fim)))
     if tr.por_ficheiro is None:
@@ -1349,8 +1355,8 @@ def linhas_de_numeros(a: int, b: int, n_campos: int, largura: int, por_pilha: bo
 
 def _montar(linhas: list, prep: Preparado, progresso: Callable[[], None] | None = None,
             cancelar: threading.Event | None = None, prefixo: str = "", cor: tuple | None = None, marca=None, qr=None,
-            assinatura: str = "", prefixos: tuple = ()) -> Documento:
-    doc = Documento(prep, marca, qr, assinatura, prefixos or (prefixo,))
+            assinatura: str = "", prefixos: tuple = (), sufixo: str = "") -> Documento:
+    doc = Documento(prep, marca, qr, assinatura, prefixos or (prefixo,), sufixo)
     for row in linhas:
         if cancelar is not None and cancelar.is_set():
             raise Cancelado()
@@ -1407,11 +1413,11 @@ def gerar(tr: Trabalho, prep: Preparado, log: Log = _sem_log,
           progresso: Callable[[int, int], None] | None = None,
           cancelar: threading.Event | None = None) -> list:
     """Gera os PDFs. progresso(feitas, total) conta paginas. Devolve [Resultado]."""
-    from .series import planear_partes
+    from . import series
     info = prep.info
     por_pagina = prep.por_pagina
-    partes = planear_partes(tr, por_pagina)
-    largura = max(tr.digitos, len(str(tr.fim)))
+    partes = series.planear_partes(tr, por_pagina)
+    largura = series.largura(tr.digitos, tr.inicio, tr.fim, tr.passo)
     if prep.disp is not None:
         d = prep.disp
         log(msg("log_folha", papel=d.papel, n=d.n, w=f"{d.celula.width / MM:.0f}", h=f"{d.celula.height / MM:.0f}"))
@@ -1428,7 +1434,7 @@ def gerar(tr: Trabalho, prep: Preparado, log: Log = _sem_log,
     except OSError as e:
         raise ErroRifas("err_pasta", erro=str(e)) from e
 
-    if lugares.tapa_numero(prep, tr.marca, tr.qr, tr.prefixos):
+    if lugares.tapa_numero(prep, tr.marca, tr.qr, tr.prefixos, tr.sufixo):
         log(msg("aviso_tapa_numero"))
     total = sum(-(-len(p.numeros) // por_pagina) for p in partes)
     feitas = 0
@@ -1445,7 +1451,7 @@ def gerar(tr: Trabalho, prep: Preparado, log: Log = _sem_log,
         nums = [f"{i:0{largura}d}" for i in parte.numeros]
         linhas = em_linhas(nums, por_pagina, tr.por_pilha)
         log(msg("log_a_gerar", nome=destino.name, paginas=len(linhas)))
-        doc = _montar(linhas, prep, passo, cancelar, parte.prefixo, parte.cor, tr.marca, tr.qr, tr.assinatura, tr.prefixos)
+        doc = _montar(linhas, prep, passo, cancelar, parte.prefixo, parte.cor, tr.marca, tr.qr, tr.assinatura, tr.prefixos, tr.sufixo)
         try:
             doc.gravar(destino)
         except Exception as e:
@@ -1465,49 +1471,39 @@ def gerar(tr: Trabalho, prep: Preparado, log: Log = _sem_log,
 
 def pagina_previa(prep: Preparado, inicio: int, digitos: int, fim: int | None = None, dpi: int = 160, prefixo: str = "",
                   cor: tuple | None = None, saltar: tuple = (), marca=None, assinatura: str = "", prefixos: tuple = (),
-                  por_pilha: bool = False, por_ficheiro: int | None = None) -> bytes:
-    """PNG da 1.a pagina, com os numeros dela (e, como `pdf_da_previa`, prefixo, cor, saltos, logotipo e ordem)."""
+                  por_pilha: bool = False, por_ficheiro: int | None = None, passo: int = 1, sufixo: str = "") -> bytes:
+    """PNG da 1.a pagina, com os numeros dela (e, como `pdf_da_previa`, prefixo, sufixo, cor, saltos, passo, logotipo e ordem)."""
     return png_de_pagina(pdf_da_previa(prep, inicio, digitos, fim, prefixo, cor, saltar, marca, assinatura=assinatura, prefixos=prefixos,
-                                       por_pilha=por_pilha, por_ficheiro=por_ficheiro), dpi)
+                                       por_pilha=por_pilha, por_ficheiro=por_ficheiro, passo=passo, sufixo=sufixo), dpi)
 
 
 def pdf_da_previa(prep: Preparado, inicio: int, digitos: int, fim: int | None = None, prefixo: str = "",
                   cor: tuple | None = None, saltar: tuple = (), marca=None, qr=None, assinatura: str = "", prefixos: tuple = (),
-                  por_pilha: bool = False, por_ficheiro: int | None = None) -> bytes:
+                  por_pilha: bool = False, por_ficheiro: int | None = None, passo: int = 1, sufixo: str = "") -> bytes:
     """PDF de 1 pagina (bytes) com os numeros da 1.a folha (`numeros_da_previa`): o que `pagina_previa` desenha, mas ainda vetorial
-    (a webapp mostra-o no browser com PDF.js). `prefixo`, `cor` e `saltar`: como num pedido com series (ver series.py);
+    (a webapp mostra-o no browser com PDF.js). `prefixo`, `cor`, `saltar`, `passo` e `sufixo`: como num pedido com series (ver series.py);
     `prefixos`: os de todas as series, para o logotipo e o QR ficarem onde ficam nos PDFs gerados."""
-    linhas = [numeros_da_previa(prep.por_pagina, inicio, digitos, fim, saltar, por_pilha, por_ficheiro)]
-    doc = _montar(linhas, prep, prefixo=prefixo, cor=cor, marca=marca, qr=qr, assinatura=assinatura, prefixos=prefixos)
+    linhas = [numeros_da_previa(prep.por_pagina, inicio, digitos, fim, saltar, por_pilha, por_ficheiro, passo)]
+    doc = _montar(linhas, prep, prefixo=prefixo, cor=cor, marca=marca, qr=qr, assinatura=assinatura, prefixos=prefixos, sufixo=sufixo)
     buf = io.BytesIO()
     doc.gravar(buf)
     return buf.getvalue()
 
 
 def numeros_da_previa(n: int, inicio: int, digitos: int, fim: int | None = None, saltar: tuple = (), por_pilha: bool = False,
-                      por_ficheiro: int | None = None) -> list[str]:
-    """Os numeros (sem prefixo) que `pdf_da_previa` desenha numa folha de `n` rifas: os primeiros `n` do intervalo que nao se saltam ou, por pilha
+                      por_ficheiro: int | None = None, passo: int = 1) -> list[str]:
+    """Os numeros (sem prefixo nem sufixo) que `pdf_da_previa` desenha numa folha de `n` rifas: os primeiros `n` que se imprimem ou, por pilha
     (que precisa do `fim`), o 1.o de cada posicao na 1.a folha do 1.o ficheiro. So contas: o intervalo pode ser enorme."""
-    largura = max(digitos, len(str(fim if fim is not None else inicio + n)))
+    from . import series
+    largura = series.largura(digitos, inicio, fim if fim is not None else inicio + n * passo, passo)
+    qtd = n if fim is None else series.quantos(inicio, fim, saltar, passo)
     if por_pilha and fim is not None:
-        from .series import numero_na_ordem, quantos
-        qtd = quantos(inicio, fim, saltar)
         if por_ficheiro is not None and por_ficheiro > 0:
             qtd = min(qtd, por_ficheiro)
-        return [f"{numero_na_ordem(inicio, saltar, i):0{largura}d}" for i in inicios_das_pilhas(qtd, n)]
-    if saltar:
-        primeiros: list = []
-        i, ultimo = inicio, inicio + n + sum(b - a + 1 for a, b in saltar) if fim is None else fim
-        while len(primeiros) < n and i <= ultimo:       # avanca de salto em salto: nunca percorre o intervalo todo
-            salto = max((b for a, b in saltar if a <= i <= b), default=None)
-            if salto is None:
-                primeiros.append(i)
-                i += 1
-            else:
-                i = salto + 1
-        return [f"{i:0{largura}d}" for i in primeiros]
-    ultimo = inicio + n - 1 if fim is None else min(fim, inicio + n - 1)
-    return [f"{i:0{largura}d}" for i in range(inicio, ultimo + 1)]
+        ordens = inicios_das_pilhas(qtd, n)
+    else:
+        ordens = range(min(qtd, n))
+    return [f"{series.numero_na_ordem(inicio, saltar, i, passo):0{largura}d}" for i in ordens]
 
 
 def pagina_template(caminho: Path, dpi: int = 90) -> bytes:

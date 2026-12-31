@@ -444,6 +444,37 @@ export function CartaoNumeros({
       <p className="suave dica" id="dica-prefixos">
         {t("web_prefixos_dica")}
       </p>
+      <div className="linha extras">
+        <label>
+          {t("web_sufixo")}
+          <input
+            value={campos.sufixo}
+            onChange={(e) => mudar("sufixo", e.target.value)}
+            placeholder="-A"
+            maxLength={20}
+            autoComplete="off"
+            data-testid="sufixo"
+            {...estado("sufixo", "dica-sufixo")}
+          />
+        </label>
+        <label>
+          {t("web_passo")}
+          <input
+            value={campos.passo}
+            onChange={(e) => mudar("passo", e.target.value)}
+            inputMode="numeric"
+            maxLength={20}
+            autoComplete="off"
+            data-testid="passo"
+            {...estado("passo", "dica-passo")}
+          />
+        </label>
+      </div>
+      {erroDe("sufixo", "passo")}
+      <p className="suave dica">
+        <span id="dica-sufixo">{t("web_sufixo_dica")}</span>{" "}
+        <span id="dica-passo">{t("web_passo_dica")}</span>
+      </p>
       <label className="opcao">
         <input
           type="checkbox"

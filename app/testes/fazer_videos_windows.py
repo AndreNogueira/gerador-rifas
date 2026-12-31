@@ -420,6 +420,25 @@ def cena_pilha(a, g, T):
     g.segundos(4.2, T("Corte juntas as folhas do PDF: cada monte sai por ordem", "Cut the PDF's sheets together: every pile comes out in order"))
 
 
+def cena_passo(a, g, T):
+    """#503. Falta gravar em Windows com ecrã: só entra em CENAS (com UMA_RIFA) com o vídeo e com "windows" em `core/tutorial.py`, como a da cartela."""
+    g.segundos(1.8, T("Numerar de 2 em 2 e sufixo", "Count by 2 and suffix"))
+    a.v_fim.set("100")
+    j = abrir(a, "opcoes", extras.Opcoes, "+660+60")
+    g.segundos(1.4, T("Menu «Extras» → «Séries, cor e logótipo…»", "Menu “Extras” → “Series, color and logo…”"))
+    g.legenda = T("«De quanto em quanto»: 2", "“Count by”: 2")
+    g.escrever(a.v_passo, "2", 1)
+    g.segundos(1.4)
+    g.legenda = T("«Sufixo»: um texto depois dos algarismos", "“Suffix”: a text after the digits")
+    g.escrever(a.v_sufixo, "-A", 1)
+    g.segundos(1.4)
+    j.destroy()
+    g.segundos(3.0, T("O resumo diz os números e o último que existe: 0099-A", "The summary shows the numbers and the last one that exists: 0099-A"))
+    a._previa()
+    esperar(a, lambda: a.st_titulo[0] == "previa_titulo_n")
+    g.segundos(3.6, T("Só saem os ímpares, no bilhete e no talão", "Only odd numbers are printed, on the ticket and on the stub"))
+
+
 def cena_cartela(a, g, T):
     """#371. Falta gravar em Windows com ecrã: só entra em CENAS com o vídeo e com "windows" em `core/tutorial.py` (tests/test_funcionalidades.py)."""
     g.segundos(1.8, T("Cartela de 100 números", "100-number raffle sheet"))

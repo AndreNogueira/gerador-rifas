@@ -1,6 +1,8 @@
 import { createHash, randomBytes } from "node:crypto";
 import { describe, expect, it } from "vitest";
+import { lerPasso } from "./passo";
 import {
+  contados,
   type Intervalo,
   lerExcluir,
   MAX_NUMEROS,
@@ -214,5 +216,32 @@ describe("lerExcluir", () => {
     ]);
     for (const mau of ["a", "5-3", "1-2-3", "-5", "1e3"]) expect(lerExcluir(mau), mau).toBeNull();
     expect(lerExcluir(Array.from({ length: 51 }, (_, i) => i).join(","))).toBeNull();
+  });
+});
+
+describe("uma rifa numerada de N em N (#503)", () => {
+  it("o sorteio só tem os números que existem; o mesmo vetor de tests/test_passo_e_sufixo.py", () => {
+    const entram = contados(1, 1000, 2);
+    expect(entram).toHaveLength(500);
+    expect(sortear(1, 1000, 5, "semente-um", [[13, 13]], entram)).toEqual([663, 443, 191, 207, 309]);
+    expect(sortear(1, 10, 6, "a", [], contados(1, 10, 2))).toBeNull(); // só há 5
+    expect(contados(5, 6, 1000)).toEqual([5]);
+  });
+
+  it("de 1 em 1 entram todos, como sempre, e um intervalo que não serve recusa-o o `sortear`", () => {
+    for (const [de, ate, passo] of [
+      [1, 100, 1],
+      [10, 1, 2],
+      [Number.NaN, 5, 2],
+      [1, Number.NaN, 2],
+      [0.5, 9, 2],
+      [1, 1e15, 2],
+    ] as const)
+      expect(contados(de, ate, passo)).toBeUndefined();
+  });
+
+  it("lê o passo como o gerador", () => {
+    expect(["", " ", "1", " 2 ", "1000"].map(lerPasso)).toEqual([1, 1, 1, 2, 1000]);
+    expect(["0", "-2", "1001", "1.5", "1e2", "x", "2 3"].map(lerPasso)).toEqual(Array(7).fill(null));
   });
 });
