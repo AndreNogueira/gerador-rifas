@@ -1,0 +1,523 @@
+1
+00:00:00,000 --> 00:00:05,663
+Aceste două bilete au fost făcute
+fără Canva și fără program de design.
+
+2
+00:00:05,743 --> 00:00:09,970
+Cel din stânga a durat două minute.
+Cel din dreapta, zece.
+
+3
+00:00:10,050 --> 00:00:14,579
+Primul e un model gata făcut,
+în care scrii doar textul.
+
+4
+00:00:14,659 --> 00:00:19,944
+Al doilea e montat bucată cu bucată,
+într-un editor chiar de pe site.
+
+5
+00:00:20,024 --> 00:00:24,629
+Le facem pe amândouă până la capăt,
+ca să vezi care ți se potrivește.
+
+6
+00:00:24,709 --> 00:00:30,522
+Exemplul e inventat: un adăpost de
+animale trebuie să repare acoperișul.
+
+7
+00:00:30,602 --> 00:00:35,963
+Va avea o tombolă mare, din ușă
+în ușă, și una mică, la o cină.
+
+8
+00:00:36,043 --> 00:00:41,328
+Cea mare e urgentă. Cea mică
+cere un bilet cu model propriu.
+
+9
+00:00:41,408 --> 00:00:46,844
+Dacă vrei doar să știi ce să alegi,
+răspunsul scurt e în ultimul capitol.
+
+10
+00:00:46,924 --> 00:00:52,662
+Înainte de vânzare, adăpostul a
+întrebat la primărie de autorizație.
+
+11
+00:00:52,742 --> 00:00:58,700
+Regulile diferă de la loc la
+loc, așa că fă și tu la fel.
+
+12
+00:00:59,200 --> 00:01:04,571
+Începem cu tombola mare. În generator,
+deschidem opțiunea de la pasul 1:
+
+13
+00:01:04,651 --> 00:01:08,998
+„Nu aveți un șablon?
+Alegeți un model gata făcut”.
+
+14
+00:01:09,078 --> 00:01:14,449
+Sunt 25 de modele: Crăciun, Paște,
+sărbători de vară, școală și fotbal.
+
+15
+00:01:14,529 --> 00:01:19,044
+Mai sunt și unele bune la
+orice, cu puțină decorație.
+
+16
+00:01:19,124 --> 00:01:24,495
+Alege după ocazie, fără să te uiți
+la culori: le schimbăm imediat.
+
+17
+00:01:24,575 --> 00:01:28,701
+Pentru adăpost îl alegem pe acesta,
+care se numește Solidária.
+
+18
+00:01:28,781 --> 00:01:34,230
+Gândește-te la imprimantă: un fundal
+deschis consumă mai puțină cerneală.
+
+19
+00:01:34,310 --> 00:01:38,591
+La „Bilete pe foaie A4” sunt
+trei mărimi: 5, 8 sau 10.
+
+20
+00:01:38,671 --> 00:01:43,575
+Cu 5, biletul e lung,
+iar rândurile pentru nume sunt late.
+
+21
+00:01:43,655 --> 00:01:47,469
+Cu 10 e mai mic,
+dar consumă jumătate din hârtie.
+
+22
+00:01:47,549 --> 00:01:50,895
+Cel de 8 e la mijloc și puțin mai înalt.
+
+23
+00:01:50,975 --> 00:01:56,502
+Sunt 250 de bilete de vândut pe la uși.
+Alegem 10: ajung 25 de coli.
+
+24
+00:01:56,582 --> 00:02:02,655
+Acum textele. Titlul e Tombola Lăbuțelor,
+și dedesubt numele adăpostului.
+
+25
+00:02:02,735 --> 00:02:08,106
+Mostra se schimbă în timp
+ce scrii. Ce vezi e ce iese.
+
+26
+00:02:08,186 --> 00:02:14,102
+Poți pune între 3 și 10 premii. Cu cât
+sunt mai multe, cu atât scrisul scade.
+
+27
+00:02:14,182 --> 00:02:19,787
+Punem trei: un weekend la țară,
+o cină și un coș cu fructe.
+
+28
+00:02:19,867 --> 00:02:24,927
+Alegem data tragerii și
+scriem prețul fiecărui bilet.
+
+29
+00:02:25,007 --> 00:02:30,846
+Dacă lași totul gol, site-ul întreabă
+dacă vrei textele de exemplu.
+
+30
+00:02:30,926 --> 00:02:36,453
+Citește întrebarea. Nimeni nu
+vrea să vândă premii inventate.
+
+31
+00:02:36,533 --> 00:02:42,605
+Uite: numărul e deja de două ori,
+pe taloan și pe partea mare.
+
+32
+00:02:42,685 --> 00:02:46,732
+Rândurile pentru nume și
+telefon sunt și ele gata.
+
+33
+00:02:46,812 --> 00:02:51,093
+Taloanul, partea din stânga,
+rămâne la vânzător.
+
+34
+00:02:51,173 --> 00:02:56,100
+E bine. Apăsăm „Folosește acest șablon”.
+
+35
+00:02:57,600 --> 00:03:02,400
+Modelul a devenit șablonul
+tău, iar pasul 2 e făcut.
+
+36
+00:03:02,480 --> 00:03:05,520
+Acum îi dăm chipul adăpostului.
+
+37
+00:03:05,600 --> 00:03:10,800
+La „Culoarea numerelor” alegem un
+albastru închis, culoarea siglei.
+
+38
+00:03:10,880 --> 00:03:15,600
+Evită galbenul și portocaliul deschis,
+care se citesc prost seara.
+
+39
+00:03:15,680 --> 00:03:20,480
+Iar dacă tipărești alb-negru,
+lasă culoarea cum e.
+
+40
+00:03:20,560 --> 00:03:26,000
+Apoi adăugăm „Siglă”:
+PNG sau JPG, până la 2 MB.
+
+41
+00:03:26,080 --> 00:03:33,340
+Un PNG fără fundal e ideal, pentru
+că nu lasă un pătrat alb în jur.
+
+42
+00:03:33,840 --> 00:03:39,440
+Poziția e automată: site-ul
+caută un loc liber pe bilet.
+
+43
+00:03:39,520 --> 00:03:44,880
+Poți alege unul din cele patru
+colțuri și mări sau micșora imaginea.
+
+44
+00:03:44,960 --> 00:03:50,080
+Imaginea apare pe toate biletele,
+nu doar pe primul de pe foaie.
+
+45
+00:03:50,160 --> 00:03:56,000
+Dacă acoperă un număr, apare un
+avertisment. Micșoreaz-o sau mut-o.
+
+46
+00:03:56,080 --> 00:04:03,020
+Nu trece peste asta: un număr
+acoperit e un bilet bun de nimic.
+
+47
+00:04:03,100 --> 00:04:07,864
+Mai lipsesc numerele: de la 1 la 250.
+Rezumatul spune 25 de coli.
+
+48
+00:04:07,944 --> 00:04:13,093
+Activăm și „Marcaje de tăiere”,
+care arată pe unde să tai.
+
+49
+00:04:13,173 --> 00:04:18,245
+Deschidem previzualizarea și citim
+un bilet de la un capăt la altul.
+
+50
+00:04:18,325 --> 00:04:23,089
+Numele adăpostului e scris bine?
+Data e corectă? Și prețul?
+
+51
+00:04:23,169 --> 00:04:30,052
+Dăm un nume fișierului, apăsăm
+„Generează PDF-uri” și descărcăm.
+
+52
+00:04:32,552 --> 00:04:36,931
+Și gata. De la început până
+aici au trecut câteva minute.
+
+53
+00:04:37,011 --> 00:04:41,084
+Dacă îți ajunge atât, oprește
+videoclipul și du-te la tipărit.
+
+54
+00:04:41,164 --> 00:04:48,120
+Dar un lucru nu se poate cu
+aceste modele: să muți piesele.
+
+55
+00:04:48,200 --> 00:04:53,678
+Pentru cină, adăpostul vrea un
+bilet cu poza câinelui casei.
+
+56
+00:04:53,758 --> 00:04:58,540
+Sub galerie e un link
+spre „Editor de șabloane”.
+
+57
+00:04:58,620 --> 00:05:03,866
+Editorul se deschide cu un bilet
+gata montat și te scutește de muncă.
+
+58
+00:05:03,946 --> 00:05:08,034
+Are titlu, două premii,
+data, numărul și un taloan.
+
+59
+00:05:08,114 --> 00:05:12,511
+Fiecare lucru pe care îl vezi e
+o piesă și se schimbă separat.
+
+60
+00:05:12,591 --> 00:05:17,528
+Doar texte, dreptunghiuri,
+linii, imagini și numărul. Atât.
+
+61
+00:05:17,608 --> 00:05:22,777
+Apăsăm pe titlu și, alături,
+schimbăm textul, mărimea și culoarea.
+
+62
+00:05:22,857 --> 00:05:27,486
+Scriem Cina Acoperișului
+și mărim puțin scrisul.
+
+63
+00:05:27,566 --> 00:05:31,962
+La fel cu numele adăpostului,
+premiile și data.
+
+64
+00:05:32,042 --> 00:05:35,590
+Ca să muți o piesă, o tragi pur și simplu.
+
+65
+00:05:35,670 --> 00:05:42,802
+Pe telefon, alege piesa din această
+listă în loc să o nimerești.
+
+66
+00:05:42,882 --> 00:05:48,514
+Ne lipsește al treilea premiu.
+Alegem al doilea și apăsăm un buton:
+
+67
+00:05:48,594 --> 00:05:53,300
+„Duplică”. Copia apare alături
+și schimbăm doar textul.
+
+68
+00:05:53,380 --> 00:05:57,082
+Acum poza câinelui,
+cu butonul pentru imagine.
+
+69
+00:05:57,162 --> 00:06:01,945
+Aici limita e de 1 MB,
+deci folosește o poză mică.
+
+70
+00:06:02,025 --> 00:06:06,962
+Dacă acoperă textul, apasă „Du
+în spate” până stă la locul ei.
+
+71
+00:06:07,042 --> 00:06:13,060
+Piesele stau ca foile pe masă:
+unele sunt peste altele.
+
+72
+00:06:13,140 --> 00:06:17,922
+La final, alegem dreptunghiul
+taloanului și îi dăm altă culoare.
+
+73
+00:06:18,002 --> 00:06:23,789
+Două sau trei culori ajung. Biletul
+se citește în mână, adesea în grabă.
+
+74
+00:06:23,869 --> 00:06:29,920
+Ai greșit? „Anulează”
+te întoarce, pas cu pas.
+
+75
+00:06:30,000 --> 00:06:34,071
+În editor e o regulă, una singură,
+care nu trebuie încălcată.
+
+76
+00:06:34,151 --> 00:06:39,144
+0001 trebuie să apară o dată sau,
+dacă biletul are taloan, de două ori.
+
+77
+00:06:39,224 --> 00:06:43,525
+Pe el îl înlocuiește
+generatorul cu numerele reale.
+
+78
+00:06:43,605 --> 00:06:47,445
+Uite ce se întâmplă dacă
+pun al treilea număr.
+
+79
+00:06:47,525 --> 00:06:52,903
+Apare un mesaj, iar butonul de
+folosit modelul nu mai merge.
+
+80
+00:06:52,983 --> 00:06:56,592
+Ștergem numărul în plus
+și totul revine la normal.
+
+81
+00:06:56,672 --> 00:07:01,666
+În celelalte texte, atenție
+la cifrele care încep cu zero.
+
+82
+00:07:01,746 --> 00:07:06,585
+Un telefon cu 000 la mijloc se
+confundă cu numărul biletului.
+
+83
+00:07:06,665 --> 00:07:12,620
+Scrie-l legat, fără spații,
+și problema dispare.
+
+84
+00:07:12,700 --> 00:07:18,609
+Biletul e gata. Apăsăm
+„Folosește acest șablon”.
+
+85
+00:07:20,109 --> 00:07:24,594
+Ne întoarcem la generator,
+și de aici știi drumul.
+
+86
+00:07:24,674 --> 00:07:29,003
+Pasul 1 are modelul nostru,
+iar pasul 2 e deja făcut.
+
+87
+00:07:29,083 --> 00:07:33,335
+Sunt 120 de bilete, cinci
+pe foaie. Ies 24 de coli.
+
+88
+00:07:33,415 --> 00:07:39,789
+Activăm „Marcaje de tăiere”,
+dăm un nume fișierului și generăm.
+
+89
+00:07:42,289 --> 00:07:47,546
+Și cum a fost ceva de muncă,
+apăsăm „Salvează pentru data viitoare”.
+
+90
+00:07:47,626 --> 00:07:52,111
+Totul rămâne în browserul
+tău, pentru o altă cină.
+
+91
+00:07:52,191 --> 00:07:57,990
+Tipărește o foaie la 100 la sută, fără
+potrivire la pagină, și taie un bilet.
+
+92
+00:07:58,070 --> 00:08:03,095
+Acum se vede dacă poza a
+ieșit întunecată sau neclară.
+
+93
+00:08:03,175 --> 00:08:10,400
+Citește-l cu brațul întins.
+Dacă nu se vede, scrisul e prea mic.
+
+94
+00:08:10,900 --> 00:08:12,984
+Deci, care e pentru tine?
+
+95
+00:08:13,064 --> 00:08:18,394
+Alege galeria dacă te grăbești sau
+vrei doar să scrii și să tipărești.
+
+96
+00:08:18,474 --> 00:08:23,496
+Schimbi textul, culoarea numerelor
+și sigla, și azi ai bilete.
+
+97
+00:08:23,576 --> 00:08:28,674
+E tot ce le trebuie celor mai multe
+tombole, și nu e nicio rușine.
+
+98
+00:08:28,754 --> 00:08:34,162
+Alege editorul dacă vrei să
+muți piesele sau să pui o poză.
+
+99
+00:08:34,242 --> 00:08:38,567
+Pornește mereu de la exemplu,
+nu de la o foaie goală.
+
+100
+00:08:38,647 --> 00:08:43,436
+Socotește zece minute și încă
+puțin ca să-l arăți cuiva.
+
+101
+00:08:43,516 --> 00:08:47,996
+Altcineva vede pe loc greșeala
+pe care noi n-o mai vedem.
+
+102
+00:08:48,076 --> 00:08:53,870
+Dacă eziți, începe cu galeria.
+În două minute știi dacă îți ajunge.
+
+103
+00:08:53,950 --> 00:08:58,894
+În ambele cazuri, numărul e pe
+taloan și pe bilet, identic.
+
+104
+00:08:58,974 --> 00:09:04,382
+În descriere e pagina cu
+toate modelele, pe ocazii.
+
+105
+00:09:04,462 --> 00:09:10,024
+Când biletele sunt gata, vezi cum
+să le tipărești și să le tai bine.
+
+106
+00:09:10,104 --> 00:09:14,000
+Asta e în videoclipul următor. Ne vedem.

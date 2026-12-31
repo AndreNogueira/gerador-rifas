@@ -1,0 +1,578 @@
+1
+00:00:00,000 --> 00:00:04,106
+Patru teancuri de bilete, câte unul
+pentru fiecare echipă a clubului.
+
+2
+00:00:04,186 --> 00:00:07,988
+Fiecare teanc are litera și
+culoarea lui: A, B, C și D.
+
+3
+00:00:08,068 --> 00:00:12,479
+Când banii ajung pe masă,
+nimeni nu întreabă ai cui sunt.
+
+4
+00:00:12,559 --> 00:00:17,883
+Iar dacă apare un taloan pe jos,
+se știe și cui să-l dai înapoi.
+
+5
+00:00:17,963 --> 00:00:23,211
+Asta se numește vânzare pe serii,
+și în videoclip înveți cum se face.
+
+6
+00:00:23,291 --> 00:00:28,919
+Vei ști și să scoți numere și
+să adaugi bilete mai târziu.
+
+7
+00:00:28,999 --> 00:00:34,247
+La final rezolvăm ce uită
+aproape toată lumea: tragerea.
+
+8
+00:00:34,327 --> 00:00:39,194
+Cu serii, sunt patru bilete
+cu numărul 27. Care câștigă?
+
+9
+00:00:39,274 --> 00:00:44,751
+Exemplul e inventat: un club
+de baschet cu patru echipe.
+
+10
+00:00:44,831 --> 00:00:50,155
+Fiecare își vinde biletele,
+ca să plătească deplasările din an.
+
+11
+00:00:50,235 --> 00:00:57,900
+Autorizația e rezolvată. Dacă a ta
+nu e, întreabă întâi la primărie.
+
+12
+00:00:58,400 --> 00:01:02,752
+Înainte să atingem generatorul,
+avem de făcut o alegere.
+
+13
+00:01:02,832 --> 00:01:07,716
+Prima variantă e o numerotare
+continuă, de la 1 la 400.
+
+14
+00:01:07,796 --> 00:01:13,656
+Echipa A ia de la 1 la 100,
+B de la 101 la 200, și tot așa.
+
+15
+00:01:13,736 --> 00:01:18,886
+Nu se repetă numere,
+iar tragerea se face dintr-o dată.
+
+16
+00:01:18,966 --> 00:01:24,559
+Problema: biletul 154 nu spune
+nimănui că e al echipei B.
+
+17
+00:01:24,639 --> 00:01:32,005
+A doua sunt seriile: fiecare echipă
+are de la 1 la 100, cu litera ei.
+
+18
+00:01:32,085 --> 00:01:38,831
+Se vede pe loc al cui e biletul,
+și fiecare echipă le numără pe ale ei.
+
+19
+00:01:38,911 --> 00:01:44,770
+Problema: numerele se repetă,
+iar tragerea cere mai multă grijă.
+
+20
+00:01:44,850 --> 00:01:50,887
+O singură tragere și puțini
+vânzători? Numerotare continuă.
+
+21
+00:01:50,967 --> 00:01:57,092
+Dacă fiecare grup dă socoteală
+separat sau are premiul lui, ia serii.
+
+22
+00:01:57,172 --> 00:02:04,700
+Clubul vrea să compare echipele,
+așa că alegem seriile.
+
+23
+00:02:05,200 --> 00:02:10,740
+Modelul biletului e deja ales.
+A fost în alt videoclip.
+
+24
+00:02:10,820 --> 00:02:14,129
+Mergem direct la pasul 3, cel cu numere.
+
+25
+00:02:14,209 --> 00:02:19,750
+Scriem de la 1 la 100.
+Atât primește fiecare echipă, nu totalul.
+
+26
+00:02:19,830 --> 00:02:26,114
+Acum câmpul „Prefix sau serii”.
+Începem cu unul: litera A și o cratimă.
+
+27
+00:02:26,194 --> 00:02:31,073
+Uite foaia: primul bilet a devenit A-0001.
+
+28
+00:02:31,153 --> 00:02:35,702
+Litera a apărut și pe taloan,
+lângă același număr.
+
+29
+00:02:35,782 --> 00:02:41,075
+Cratima nu e obligatorie,
+dar desparte bine litera de cifre.
+
+30
+00:02:41,155 --> 00:02:45,868
+Adăugăm restul, separate
+prin virgule: B, C și D.
+
+31
+00:02:45,948 --> 00:02:50,745
+Uite rezumatul: 400 de numere,
+în 4 PDF-uri și 80 de coli.
+
+32
+00:02:50,825 --> 00:02:56,696
+Aici mulți greșesc: patru serii
+de 100 înseamnă 400 de bilete.
+
+33
+00:02:56,776 --> 00:03:02,161
+Dacă scriam 400 în câmp, ieșeau 1600.
+
+34
+00:03:02,661 --> 00:03:07,292
+Prefixul are reguli.
+Dacă scriu 5 A, site-ul refuză.
+
+35
+00:03:07,372 --> 00:03:13,078
+Nu poate avea cifre, că s-ar
+confunda cu numărul biletului.
+
+36
+00:03:13,158 --> 00:03:19,360
+Pentru clasele 5 A și 5 B, pune
+doar literele sau un nume scurt.
+
+37
+00:03:19,440 --> 00:03:24,980
+Poate avea litere, spațiu, punct,
+cratimă sau bară, până la șase semne.
+
+38
+00:03:25,060 --> 00:03:30,022
+Și poți avea până la douăsprezece
+serii, toate diferite.
+
+39
+00:03:30,102 --> 00:03:35,900
+Un A mare și un a mic contează la fel.
+
+40
+00:03:36,400 --> 00:03:40,840
+Acum activăm „O culoare
+pentru fiecare serie”.
+
+41
+00:03:41,340 --> 00:03:45,964
+Numerele din seria A sunt roșii.
+Cele din B vor ieși albastre.
+
+42
+00:03:46,044 --> 00:03:51,035
+Culorile le alege site-ul,
+ca să se deosebească bine pe hârtie.
+
+43
+00:03:51,115 --> 00:03:56,474
+Previzualizarea arată prima serie.
+Pe celelalte le vezi în fișiere.
+
+44
+00:03:56,554 --> 00:04:01,839
+Dacă ai ales „Culoarea numerelor”,
+la serii nu mai contează.
+
+45
+00:04:01,919 --> 00:04:06,102
+Tipărești alb-negru?
+Atunci nu te baza pe culori.
+
+46
+00:04:06,182 --> 00:04:10,880
+Roșu și albastru pot da același gri.
+Litera se vede mereu.
+
+47
+00:04:10,960 --> 00:04:16,172
+Altă idee: hârtie de altă
+culoare pentru fiecare echipă.
+
+48
+00:04:16,252 --> 00:04:21,500
+Arată bine pe masă și nu
+consumă mai multă cerneală.
+
+49
+00:04:22,000 --> 00:04:27,182
+Sunt numere pe care nu vrem să le tipărim:
+pentru ele e „Sari peste numere”.
+
+50
+00:04:27,262 --> 00:04:31,291
+Poate fi 13, că unii
+nu-l cumpără nici cadou.
+
+51
+00:04:31,371 --> 00:04:36,121
+Sau ultimele cinci,
+păstrate pentru sponsori.
+
+52
+00:04:36,201 --> 00:04:41,095
+Scriem 13, virgulă, 96 cratimă 100.
+Un număr singur și un interval.
+
+53
+00:04:41,175 --> 00:04:45,853
+Poți scrie până la cincizeci,
+mereu separate prin virgule.
+
+54
+00:04:45,933 --> 00:04:50,611
+Rezumatul a coborât la 376 de numere.
+Șase mai puține de echipă.
+
+55
+00:04:50,691 --> 00:04:55,440
+Pe foaie, după 12 vine 14.
+Nu rămâne niciun loc gol.
+
+56
+00:04:55,520 --> 00:05:00,198
+Numerele sărite se aplică
+tuturor seriilor, nu doar uneia.
+
+57
+00:05:00,278 --> 00:05:04,884
+Dispar și din lista biletelor,
+și din fișa de control.
+
+58
+00:05:04,964 --> 00:05:09,786
+Notează pe care le-ai scos.
+Îți trebuie în ziua tragerii.
+
+59
+00:05:09,866 --> 00:05:16,700
+Când sponsorii le vor pe ale
+lor, le tipărești separat.
+
+60
+00:05:17,200 --> 00:05:22,722
+Mai sunt două opțiuni care schimbă
+felul în care apare numărul pe bilet.
+
+61
+00:05:22,802 --> 00:05:26,036
+Prima se numește „Pasul numerotării”.
+
+62
+00:05:26,116 --> 00:05:31,243
+Dacă scrii 2, numerele merg din
+doi în doi: 0001, 0003, 0005.
+
+63
+00:05:31,323 --> 00:05:36,845
+Atenție: de la 1 la 100 ies acum doar
+50 de bilete de echipă, până la 99.
+
+64
+00:05:36,925 --> 00:05:41,815
+A doua este „Sufix”,
+un text care vine după cifre.
+
+65
+00:05:41,895 --> 00:05:46,234
+Cu o cratimă și N, de exemplu de
+Crăciun, primul devine A-0001-N.
+
+66
+00:05:46,314 --> 00:05:51,362
+Așa nu confunzi biletele acestea
+cu cele de la tombola de Paște.
+
+67
+00:05:51,442 --> 00:05:57,122
+Are regulile prefixului, fără cifre,
+și e același la toate seriile.
+
+68
+00:05:57,202 --> 00:06:03,039
+Un sufix lung cere mai mult loc,
+deci verifică în previzualizare.
+
+69
+00:06:03,119 --> 00:06:10,300
+Clubul nostru nu are nevoie de
+niciuna, așa că revenim cum era.
+
+70
+00:06:10,800 --> 00:06:16,680
+Dăm nume fișierelor și
+apăsăm „Generează PDF-uri”.
+
+71
+00:06:19,180 --> 00:06:23,787
+Ies patru PDF-uri, unul pe
+echipă, cu litera în nume.
+
+72
+00:06:23,867 --> 00:06:29,473
+Dacă o serie trece de 300 de numere,
+se împarte în mai multe fișiere.
+
+73
+00:06:29,553 --> 00:06:34,391
+Avertismentul spune că ultima
+foaie a fiecărei echipe nu e plină.
+
+74
+00:06:34,471 --> 00:06:39,846
+Nu e eroare: 94 de bilete nu umplu
+foi de câte cinci. Rămâne un loc.
+
+75
+00:06:39,926 --> 00:06:45,225
+Descărcăm un ZIP și trimitem
+fiecărei echipe doar fișierul ei.
+
+76
+00:06:45,305 --> 00:06:50,066
+Sau tipărim la club și dăm
+teancurile gata tăiate.
+
+77
+00:06:50,146 --> 00:06:54,753
+Oricum, notează cine a primit
+fiecare teanc și în ce zi.
+
+78
+00:06:54,833 --> 00:06:59,978
+„Fișă de control” urmează
+aceeași ordine: întâi A, apoi B.
+
+79
+00:07:00,058 --> 00:07:05,050
+Iar „Exportă lista” are o coloană
+cu seria, bună de filtrat.
+
+80
+00:07:05,130 --> 00:07:12,700
+La final, fiecare echipă aduce
+banii, taloanele și fișa ei.
+
+81
+00:07:13,200 --> 00:07:17,196
+Echipa B a vândut tot în
+două săptămâni. Și acum?
+
+82
+00:07:17,276 --> 00:07:22,207
+Te întorci în generator, același
+model, și ceri doar ce lipsește.
+
+83
+00:07:22,287 --> 00:07:29,001
+De la 101 la 150, doar prefixul B.
+Golește câmpul „Sari peste numere”.
+
+84
+00:07:29,081 --> 00:07:35,116
+Nu retipări de la 1 la 100:
+ar circula bilete duble.
+
+85
+00:07:35,196 --> 00:07:40,976
+Doi stăpâni pentru un număr e
+cel mai rău lucru la o tombolă.
+
+86
+00:07:41,056 --> 00:07:47,430
+Dacă un bilet se strică, nu da
+numărul altcuiva. Taie-l de pe fișă.
+
+87
+00:07:47,510 --> 00:07:54,700
+Tirajul nou schimbă totalul:
+anunță-l pe cel care face tragerea.
+
+88
+00:07:55,200 --> 00:08:00,876
+Revenim la întrebarea de la început:
+patru bilete au numărul 27.
+
+89
+00:08:00,956 --> 00:08:06,284
+Pagina „Tragere” trage numere
+și nu știe nimic de litere.
+
+90
+00:08:06,364 --> 00:08:10,819
+Dacă iese 27, mai trebuie să
+știm dacă e A, B, C sau D.
+
+91
+00:08:10,899 --> 00:08:17,622
+Sunt două moduri corecte,
+și se anunță înainte de vânzare.
+
+92
+00:08:17,702 --> 00:08:23,901
+Primul: un premiu pe echipă și câte
+o tragere pentru fiecare serie.
+
+93
+00:08:23,981 --> 00:08:29,832
+Fiecare tragere are codul
+ei public, luat la altă oră.
+
+94
+00:08:29,912 --> 00:08:36,286
+Cu același cod și aceleași numere,
+ieșea la fel în toate patru.
+
+95
+00:08:36,366 --> 00:08:41,432
+La fiecare, scoate doar biletele
+nevândute de acea echipă.
+
+96
+00:08:41,512 --> 00:08:47,449
+Al doilea merge la un singur
+premiu pentru toți: un tabel.
+
+97
+00:08:47,529 --> 00:08:53,642
+A are de la 1 la 100, B de la 101 la
+200, C până la 300, D până la 400.
+
+98
+00:08:53,722 --> 00:08:59,224
+Cele cincizeci cerute de B se
+pun la coadă, de la 401 la 450.
+
+99
+00:08:59,304 --> 00:09:05,329
+Se trage de la 1 la 450 și se citește
+tabelul. La 227, câștigă C-0027.
+
+100
+00:09:05,409 --> 00:09:11,521
+Iar la 401, câștigă B-0101.
+Încearcă două-trei înainte.
+
+101
+00:09:11,601 --> 00:09:17,626
+La „Sari peste numere”, scrie
+numerele din tabel rămase nevândute.
+
+102
+00:09:17,706 --> 00:09:23,469
+Și cele scoase la început:
+13 înseamnă 13, 113, 213 și 313.
+
+103
+00:09:23,549 --> 00:09:29,313
+Pune tabelul lângă masă
+înainte să ceri codul tragerii.
+
+104
+00:09:29,393 --> 00:09:35,069
+Așa oricine poate reface
+drumul până la câștigător.
+
+105
+00:09:35,149 --> 00:09:41,174
+Ai tipărit din doi în doi?
+Scrie la fel la „Pasul numerotării”.
+
+106
+00:09:41,254 --> 00:09:47,900
+Așa nu iese niciodată un număr
+care nu e pe niciun bilet.
+
+107
+00:09:48,400 --> 00:09:50,172
+Să facem ordine.
+
+108
+00:09:50,252 --> 00:09:55,344
+O tombolă și un premiu?
+Numerotarea continuă e cea mai simplă.
+
+109
+00:09:55,424 --> 00:09:59,511
+E mai ușor de explicat,
+și încă și mai ușor de tras.
+
+110
+00:09:59,591 --> 00:10:04,837
+Mai multe grupuri cu conturi separate?
+O literă și o culoare fiecăruia.
+
+111
+00:10:04,917 --> 00:10:10,163
+Citește rezumatul înainte de generare:
+totalul se înmulțește cu seriile.
+
+112
+00:10:10,243 --> 00:10:14,794
+Dacă scoți numere, ține
+lista lângă fișa de control.
+
+113
+00:10:14,874 --> 00:10:19,733
+Și alege cum faci tragerea
+înainte să vinzi primul bilet.
+
+114
+00:10:19,813 --> 00:10:25,213
+Ghidul de numerotare e în descriere,
+cu linkul spre generator.
+
+115
+00:10:25,293 --> 00:10:30,462
+Pentru tragere pe îndelete,
+e un videoclip întreg pe canal.
+
+116
+00:10:30,542 --> 00:10:35,556
+Iar dacă nu ai model de bilet,
+am vorbit și despre asta.
+
+117
+00:10:35,636 --> 00:10:40,300
+Spor la vândut, și să
+câștige cea mai bună echipă.

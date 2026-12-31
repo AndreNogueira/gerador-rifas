@@ -1,0 +1,108 @@
+001| Sobota večer, plný stánek a pořád stejná otázka: kolik stojí voda?
+002| Obsluha neslyší, počítá z hlavy a hledá drobné.
+003| A fronta se ani nehne.
+004| V tomto videu to vyřešíme třemi věcmi z papíru.
+005| Ceník čitelný zdálky, číslované poukázky a štítky k vyzvednutí.
+006| Všechno zvládne {n:app_nome}, v prohlížeči, bez účtu.
+007| Příklad je vymyšlený: sousedská slavnost, kterou pořádají obyvatelé.
+008| Než napíšeme ceny, je třeba se rozhodnout.
+009| Bere každý stánek peníze, nebo jedna pokladna prodává žetony?
+010| S penězi u každého stánku potřebujete všude drobné a důvěru.
+011| Se žetony zůstávají peníze na jednom místě, u jednoho či dvou lidí.
+012| Obsluha bere jen poukázky. Nevrací a má čisté ruce.
+013| Na malé akci s jedním stánkem peníze stačí.
+014| Naše slavnost má bar a kuchyň, tak volíme žetony.
+015| Žetony ale chtějí pravidlo: co s těmi, které na konci zbudou?
+016| Třeba vracení v pokladně do určité hodiny. Rozhodněte a napište to.
+017| Kupující to musí vědět před výměnou, ne po ní.
+018| Jeden žeton má hodnotu 50 centů. Skoro každá cena tak vyjde přesně.
+019| Začneme nahoře, v části {t:web_precario_ocasiao}.
+020| Vyberte akci a web navrhne vzhled i první seznam zboží.
+021| Níž je katalog: nápoje, jídlo, sladkosti a hry.
+022| Klikneme na to, co prodáváme, a smažeme, co nemáme.
+023| Místo hledání očima můžete název napsat do vyhledávání.
+024| Když něco chybí, napíšeme název sem a přidáme ho.
+025| Každá položka má obrázek, který lze vyměnit za jiný nebo za vaši fotku.
+026| Obrázek pomůže těm, kdo špatně vidí nebo neumějí náš jazyk.
+027| Nedávejte tam všechno. Krátký seznam se přečte i z konce fronty.
+028| V části {t:web_precario_combos} spojíme to, co se prodává dohromady.
+029| Naše má hamburger, hranolky a limonádu.
+030| Dáme jí název a klikneme na {t:web_precario_combo_juntar}.
+031| Zvolte tu, kterou kuchyň udělá rychle, bude nejžádanější.
+032| Menu šetří řeči: jedno slovo místo tří.
+033| Ceny mohou být ve vaší měně. My chceme žetony.
+034| Zapneme volbu {c:web_precario_moeda_inventada} a napíšeme její název.
+035| Teď v seznamu napíšeme, kolik žetonů stojí každá položka.
+036| Voda 2, limonáda 3, hranolky 5 a hamburger 8.
+037| Dohromady by menu bylo 16 žetonů. Prodáváme ho za 14.
+038| Stojí-li víc věcí stejně, je zkratka: {t:web_precario_preco_categoria}.
+039| Napíšete jednou a všechny nápoje té kategorie mají tuto cenu.
+040| Malé a velké kelímky? Tato volba dá každé položce dvě ceny.
+041| Tady ji nepotřebujeme, necháme ji vypnutou.
+042| Ještě neznáte cenu? Nechte prázdno: vyjde linka na dopsání.
+043| A jeden řádek nesmí chybět: kolik je žeton v penězích.
+044| Napíšeme ho do pole {c:web_precario_campo_rodape}, ať se nikdo neptá.
+045| Jako název napíšeme Sousedská slavnost a pod něj datum.
+046| V poli {t:web_precario_formato} je A4 na pult a A3 na zavěšení.
+047| Jsou i stolní kartičky, čtyři na list, pro krátké seznamy.
+048| Můžete změnit barvy a přidat logo spolku.
+049| Vpravo vždy vidíte list, jak vyjde. Tiskárna nepřekvapí.
+050| Při málu položek písmo roste, při mnoha se rozdělí do sloupců.
+051| Až se vám to bude líbit, klikněte na {t:web_precario_pdf}.
+052| Je tu i {t:web_precario_imagem}, hodí se do skupinového chatu.
+053| Mnozí tak přijdou už s jasnou objednávkou.
+054| Vytiskněte list, přilepte ho na zeď a couvněte tři kroky.
+055| Musíte-li mhouřit oči, uberte položky nebo přejděte na A3.
+056| Venku listy zalaminujte. Jeden déšť zničí inkoust.
+057| Udělejte kopii ke každému pultu a jednu na začátek fronty.
+058| Před prodejem jídla si zjistěte i pravidla místa konání.
+059| Se zapnutou vymyšlenou měnou se tu objevila nová část.
+060| Jmenuje se {t:web_vales_titulo} a jsou to naše žetony na papíře.
+061| Napíšeme název v jednotném čísle a kolik žetonů má každý lístek.
+062| Uděláme poukázky po 5 žetonech, v pokladně stojí 2,50 eura.
+063| Potřebujeme i po 1, jinak by cena 8 nešla zaplatit.
+064| Nejdřív tyto. Po 1 uděláme pak, stejným způsobem.
+065| Jedněm změňte název nebo barvu, ať se ve tmě nepletou.
+066| A dáme tam název slavnosti, ať nikdo nenosí cizí poukázky.
+067| Klikneme na {t:web_vales_criar}.
+068| Jsme v generátoru tomboly, poukázka je už jako šablona.
+069| Tento řádek říká, že na A4 se vejde 9 poukázek.
+070| Zadáme čísla 1 až 450, to je přesně 50 listů.
+071| Dvě pokladny? Dejte každé vlastní sérii: A a B.
+072| Napíšete to do pole {t:web_prefixos} a každá pokladna má svá čísla.
+073| My máme jednu, pole necháme prázdné.
+074| A zvolíme {t:modo_unico}, ať je vše v jednom souboru.
+075| Soubor pojmenujeme a klikneme na {t:gerar}.
+076| Tiskněte na barevný papír, pokud můžete. Hůř se zamění.
+077| Nastříhejte je a svažte po 50 podle čísel.
+078| K čemu je číslo na poukázce? Na vyúčtování.
+079| Neprodané svazky mějte u peněz, nikdy na pultu.
+080| Začala pokladna na 1 a skončila na 312? Prodalo se 312 poukázek.
+081| Po 2,50 eura musí být v pokladně 780 eur.
+082| Teď třetí věc: když se platí jinde, než se vyzvedává.
+083| Vrátíme se k ceníku a sjedeme na část {t:web_etiquetas_titulo}.
+084| Štítek na položku, s obrázkem, názvem a místem vyzvednutí.
+085| Do pole {c:web_etiquetas_zona} píšeme: nápoje na baru, jídlo v kuchyni.
+086| Zvolíme počet od každé a web řekne, kolik je to listů.
+087| Nemusíte to trefit napoprvé: během večera můžete dotisknout.
+088| Má-li položka cenu, můžete ji na štítku ukázat, nebo skrýt.
+089| Menu dá štítek pro každou položku, každý se svým místem.
+090| Hamburger se vyzvedne v kuchyni a limonáda na baru.
+091| Štítky vyjdou seřazené podle zón, pro každý tým hotové.
+092| Stáhneme je, vytiskneme ve skutečné velikosti a stříháme podle linek.
+093| Před otevřením si to nacvičte: jeden kupuje, druhý obsluhuje.
+094| Podívejme se, jak to jde s někým, kdo přijde hladový.
+095| Přečte si ceník ve frontě a rozhodne se před pokladnou.
+096| Chce menu za 14 žetonů: dvě poukázky po 5 a čtyři po 1.
+097| Vymění peníze za poukázky a odevzdá je za jídlo.
+098| Dostane štítky, zajde na bar a do kuchyně a fronta jde dál.
+099| Pozor: každou použitou poukázku škrtněte nebo roztrhněte.
+100| Na baru i v kuchyni se štítky házejí do krabice.
+101| Na konci je spočítáte a víte, kolik se čeho prodalo.
+102| To číslo má cenu zlata pro nákupy na příští rok.
+103| A zapište první a poslední prodané číslo každé směny.
+104| Shrnutí: krátký ceník, číslované poukázky, štítky s místem.
+105| V tomto pořadí, protože poukázky i štítky vznikají z ceníku.
+106| Návod k ceníku s odkazem pro začátek je v popisku.
+107| Máte na slavnosti i tombolu? Na kanálu je video od začátku do konce.
+108| Hezkou zábavu.

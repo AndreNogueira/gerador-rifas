@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "De moment no hi ha cap contacte públic.",
     "contacto_pagina_com": "Per a dubtes, errors o suggeriments, escriviu a {email}. Representeu una associació, un ajuntament o una impremta? Escriviu-nos també.",
     "contacto_pagina_sem": "De moment no hi ha cap contacte públic. Podeu deixar un comentari al lloc; els comentaris són públics, o sigui que no hi escriviu dades de contacte.",
-    "atualizado": "26 de desembre de 2026",
+    "atualizado": "31 de desembre de 2026",
 }
 
 AVISO = ("Versió provisional, pendent de revisar amb suport jurídic. Si alguna cosa d'aquí difereix del que fa el servei, demaneu-nos que ho corregim. "
@@ -52,7 +52,8 @@ TEXTOS = {
                             "Per saber com es fa servir el servei, enregistrem recomptes: quantes visites, generacions i baixades, la llengua i el tema triats i el tipus de pantalla. "
                             "També enregistrem el país de la visita (només el codi, per exemple «PT»), que la xarxa de l'allotjament dedueix de l'adreça IP; la IP en si no la guardem. Mai no enregistrem adreces IP, noms de fitxers, continguts dels fitxers ni la identificació completa del navegador.",
                             "L'adreça IP només es fa servir a la memòria, durant uns instants, per limitar el nombre de sol·licituds per minut, i no la desem. L'empresa d'allotjament "
-                            "(Render, a Frankfurt, a la Unió Europea) pot registrar adreces IP als seus registres tècnics."]},
+                            "(Render, a Frankfurt, a la Unió Europea) pot registrar adreces IP als seus registres tècnics.",
+                            "A les acreditacions, diplomes i targetes de taula, la llista de noms i els textos s'envien al servidor només per fer el PDF i no es desen. Als recomptes només hi entra el disseny triat i quants noms hi havia, per trams."]},
             {"titulo": "Al vostre navegador",
              "paragrafos": ["Desem les vostres preferències al navegador (emmagatzematge local): la llengua, el tema visual, el mode clar o fosc i els últims valors del formulari. Perquè no "
                             "hàgiu de repetir la feina d'un any a l'altre, el fitxer de xifres també es pot conservar al navegador (mai al nostre servidor); «Neteja-ho tot» l'esborra. "

@@ -1,0 +1,526 @@
+1
+00:00:00,000 --> 00:00:05,096
+Sobotni wieczór, pełne stoisko i
+to samo pytanie: ile kosztuje woda?
+
+2
+00:00:05,176 --> 00:00:09,397
+Obsługa nie słyszy, liczy
+w pamięci i szuka reszty.
+
+3
+00:00:09,477 --> 00:00:12,167
+A kolejka dalej stoi.
+
+4
+00:00:12,247 --> 00:00:16,030
+W tym filmie rozwiązujemy to
+trzema rzeczami z papieru.
+
+5
+00:00:16,110 --> 00:00:21,643
+Czytelny z daleka cennik,
+numerowane bony i etykiety odbioru.
+
+6
+00:00:21,723 --> 00:00:26,163
+Wszystko robi Generator losów,
+w przeglądarce, bez konta.
+
+7
+00:00:26,243 --> 00:00:32,700
+Przykład jest zmyślony: festyn sąsiedzki
+organizowany przez mieszkańców.
+
+8
+00:00:33,200 --> 00:00:36,853
+Zanim napiszemy ceny,
+trzeba coś postanowić.
+
+9
+00:00:36,933 --> 00:00:41,730
+Gotówka na każdym stoisku
+czy jedna kasa z żetonami?
+
+10
+00:00:41,810 --> 00:00:47,368
+Z gotówką na każdym stoisku
+wszędzie trzeba reszty i zaufania.
+
+11
+00:00:47,448 --> 00:00:53,006
+Z żetonami pieniądze są w jednym
+miejscu, u jednej czy dwóch osób.
+
+12
+00:00:53,086 --> 00:00:58,110
+Obsługa bierze tylko bony.
+Bez reszty i z czystymi rękami.
+
+13
+00:00:58,190 --> 00:01:02,606
+Na małej imprezie z jednym
+stoiskiem wystarczy gotówka.
+
+14
+00:01:02,686 --> 00:01:08,168
+U nas jest bar i kuchnia,
+więc wybieramy żetony.
+
+15
+00:01:08,248 --> 00:01:13,958
+Żetony wymagają zasady:
+co z tymi, które zostaną na koniec?
+
+16
+00:01:14,038 --> 00:01:19,672
+Na przykład zwrot w kasie do
+określonej godziny. Ustal i zapisz.
+
+17
+00:01:19,752 --> 00:01:25,082
+Kupujący muszą to wiedzieć
+przed wymianą, a nie po niej.
+
+18
+00:01:25,162 --> 00:01:32,300
+Każdy żeton to 50 centów.
+Wtedy prawie każda cena wychodzi równo.
+
+19
+00:01:32,800 --> 00:01:35,664
+Zaczynamy od góry,
+od pola „Okazja i motyw”.
+
+20
+00:01:35,744 --> 00:01:41,629
+Wybierz okazję, a strona
+zaproponuje wzór i pierwszą listę.
+
+21
+00:01:41,709 --> 00:01:46,309
+Niżej katalog: napoje,
+jedzenie, słodycze i gry.
+
+22
+00:01:46,389 --> 00:01:50,613
+Klikamy to, co sprzedajemy,
+i usuwamy to, czego nie mamy.
+
+23
+00:01:50,693 --> 00:01:56,275
+Zamiast szukać wzrokiem,
+wpisz nazwę w wyszukiwarkę.
+
+24
+00:01:56,355 --> 00:02:01,409
+Czegoś brakuje? Wpisujemy
+nazwę tutaj i dodajemy.
+
+25
+00:02:01,489 --> 00:02:07,071
+Każda pozycja ma obrazek, który można
+zmienić na inny albo własne zdjęcie.
+
+26
+00:02:07,151 --> 00:02:12,658
+Obrazek pomaga tym, którzy słabo
+widzą lub nie znają języka.
+
+27
+00:02:12,738 --> 00:02:18,018
+Nie dawaj wszystkiego.
+Krótką listę widać z końca kolejki.
+
+28
+00:02:18,098 --> 00:02:23,001
+W sekcji „Zestawy i menu” łączymy
+to, co sprzedaje się razem.
+
+29
+00:02:23,081 --> 00:02:27,153
+Nasz ma hamburgera, frytki i napój.
+
+30
+00:02:27,233 --> 00:02:31,003
+Nadajemy nazwę i klikamy „Dodaj zestaw”.
+
+31
+00:02:31,083 --> 00:02:36,288
+Wybierz taki, który kuchnia robi szybko,
+bo będzie najczęściej zamawiany.
+
+32
+00:02:36,368 --> 00:02:42,700
+Zestaw oszczędza gadania:
+jedno słowo zamiast trzech.
+
+33
+00:02:43,200 --> 00:02:47,592
+Ceny mogą być w walucie twojego
+kraju. My chcemy żetony.
+
+34
+00:02:47,672 --> 00:02:51,212
+Włączamy opcję „Wymyślona
+waluta” i wpisujemy nazwę.
+
+35
+00:02:51,292 --> 00:02:55,897
+Teraz na liście wpisujemy,
+ile żetonów kosztuje każda pozycja.
+
+36
+00:02:55,977 --> 00:03:00,440
+Woda 2, napój 3, frytki 5, hamburger 8.
+
+37
+00:03:00,520 --> 00:03:04,415
+Razem zestaw to 16 żetonów.
+Sprzedajemy go za 14.
+
+38
+00:03:04,495 --> 00:03:09,313
+Gdy kilka rzeczy kosztuje tyle samo,
+jest skrót: „Cena kategorii”.
+
+39
+00:03:09,393 --> 00:03:14,708
+Wpisujesz raz i wszystkie
+napoje z kategorii mają tę cenę.
+
+40
+00:03:14,788 --> 00:03:19,819
+Małe i duże kubki? Ta opcja
+daje każdej pozycji dwie ceny.
+
+41
+00:03:19,899 --> 00:03:23,794
+Tu jej nie potrzebujemy,
+więc zostaje wyłączona.
+
+42
+00:03:23,874 --> 00:03:28,976
+Nie znasz ceny? Zostaw puste:
+wyjdzie kreska do wpisania.
+
+43
+00:03:29,056 --> 00:03:33,945
+Jednej linii nie może zabraknąć:
+ile wart jest żeton w pieniądzach.
+
+44
+00:03:34,025 --> 00:03:39,500
+Piszemy ją w polu „Stopka”,
+żeby nikt nie musiał pytać.
+
+45
+00:03:40,000 --> 00:03:44,214
+Jako tytuł wpisujemy Festyn
+sąsiedzki, a pod nim datę.
+
+46
+00:03:44,294 --> 00:03:48,734
+W polu „Format” A4 na ladę,
+A3 do powieszenia.
+
+47
+00:03:48,814 --> 00:03:53,705
+Są też karty stołowe, cztery
+na kartce, na krótkie listy.
+
+48
+00:03:53,785 --> 00:03:57,773
+Można zmienić kolory i
+dodać logo stowarzyszenia.
+
+49
+00:03:57,853 --> 00:04:03,348
+Po prawej zawsze widać kartkę,
+jaka wyjdzie. Bez niespodzianek.
+
+50
+00:04:03,428 --> 00:04:08,998
+Przy kilku pozycjach litery rosną,
+przy wielu robią się kolumny.
+
+51
+00:04:09,078 --> 00:04:14,721
+Gdy się podoba, kliknij „Pobierz PDF”.
+
+52
+00:04:15,221 --> 00:04:20,188
+Jest też „Pobierz obraz”,
+dobry na czat grupy.
+
+53
+00:04:20,268 --> 00:04:24,708
+Wiele osób przyjdzie już
+z decyzją, co zamówić.
+
+54
+00:04:24,788 --> 00:04:29,227
+Wydrukuj kartkę, powieś i
+cofnij się o trzy kroki.
+
+55
+00:04:29,307 --> 00:04:33,973
+Musisz mrużyć oczy?
+Usuń pozycje albo przejdź na A3.
+
+56
+00:04:34,053 --> 00:04:39,774
+Impreza na dworze? Zalaminuj kartki.
+Jeden deszcz niszczy tusz.
+
+57
+00:04:39,854 --> 00:04:44,444
+Zrób kopię na każdą ladę i
+jedną na początek kolejki.
+
+58
+00:04:44,524 --> 00:04:51,900
+Przed sprzedażą jedzenia sprawdź
+też zasady miejsca imprezy.
+
+59
+00:04:52,400 --> 00:04:56,944
+Po włączeniu wymyślonej waluty
+pojawiła się tu nowa część.
+
+60
+00:04:57,024 --> 00:05:01,646
+Nazywa się „Numerowane bony”
+i to nasze żetony z papieru.
+
+61
+00:05:01,726 --> 00:05:06,583
+Wpisujemy nazwę w liczbie pojedynczej
+i ile żetonów wart jest kwitek.
+
+62
+00:05:06,663 --> 00:05:11,442
+Robimy bony po 5 żetonów,
+które w kasie kosztują 2,50 euro.
+
+63
+00:05:11,522 --> 00:05:17,791
+Potrzebne są też po 1, bo ceny
+8 nie da się inaczej zapłacić.
+
+64
+00:05:17,871 --> 00:05:23,433
+Najpierw te. Po 1 zrobimy potem, tak samo.
+
+65
+00:05:23,513 --> 00:05:28,919
+Zmień tytuł lub kolor jednych,
+żeby nie mylić ich po ciemku.
+
+66
+00:05:28,999 --> 00:05:34,092
+I dodajemy nazwę festynu, żeby
+nikt nie przynosił obcych bonów.
+
+67
+00:05:34,172 --> 00:05:38,650
+Klikamy „Utwórz numerowane bony”.
+
+68
+00:05:40,150 --> 00:05:45,242
+Jesteśmy w generatorze losów,
+z bonem już jako szablonem.
+
+69
+00:05:45,322 --> 00:05:49,161
+Ta linia mówi, że na
+A4 mieści się 9 bonów.
+
+70
+00:05:49,241 --> 00:05:53,706
+Zamawiamy numery od 1 do 450,
+czyli równo 50 kartek.
+
+71
+00:05:53,786 --> 00:05:58,722
+Dwie kasy? Daj każdej swoją serię: A i B.
+
+72
+00:05:58,802 --> 00:06:04,443
+Wpisz to w pole „Prefiks lub serie”,
+a każda kasa ma swoje numery.
+
+73
+00:06:04,523 --> 00:06:08,362
+My mamy jedną, więc pole zostaje puste.
+
+74
+00:06:08,442 --> 00:06:13,064
+I wybieramy „Jeden PDF”, żeby
+wszystko było w jednym pliku.
+
+75
+00:06:13,144 --> 00:06:18,954
+Nazywamy plik i klikamy „Generuj PDF”.
+
+76
+00:06:20,454 --> 00:06:26,330
+Drukuj na kolorowym papierze,
+jeśli możesz. Trudniej pomylić.
+
+77
+00:06:26,410 --> 00:06:32,613
+Potnij je i trzymaj po 50,
+w kolejności numerów.
+
+78
+00:06:33,113 --> 00:06:37,421
+Po co numer na każdym bonie? Do rozliczeń.
+
+79
+00:06:37,501 --> 00:06:42,437
+Niesprzedane pliki trzymaj z
+pieniędzmi, nigdy na ladzie.
+
+80
+00:06:42,517 --> 00:06:47,374
+Kasa zaczęła od 1 i skończyła
+na 312? Sprzedano 312 bonów.
+
+81
+00:06:47,454 --> 00:06:53,500
+Po 2,50 euro w kasie musi być 780 euro.
+
+82
+00:06:54,000 --> 00:06:58,568
+Teraz trzecia rzecz: gdy płaci się
+w jednym miejscu, a odbiera w innym.
+
+83
+00:06:58,648 --> 00:07:03,144
+Wracamy do cennika i zjeżdżamy
+do sekcji „Etykiety odbioru”.
+
+84
+00:07:03,224 --> 00:07:08,579
+Etykieta na pozycję, z obrazkiem,
+nazwą i miejscem odbioru.
+
+85
+00:07:08,659 --> 00:07:13,155
+W polu „Gdzie odbiór” piszemy:
+napoje w barze, jedzenie w kuchni.
+
+86
+00:07:13,235 --> 00:07:18,089
+Wybieramy, ile z każdej,
+a strona podaje liczbę kartek.
+
+87
+00:07:18,169 --> 00:07:23,094
+Nie trzeba trafić od razu:
+można dodrukować w trakcie.
+
+88
+00:07:23,174 --> 00:07:27,671
+Jeśli pozycja ma cenę, możesz ją
+pokazać na etykiecie albo ukryć.
+
+89
+00:07:27,751 --> 00:07:32,390
+Zestaw daje etykietę na każdą
+pozycję, każda ze swoim miejscem.
+
+90
+00:07:32,470 --> 00:07:36,823
+Hamburgera odbiera się w
+kuchni, a napój w barze.
+
+91
+00:07:36,903 --> 00:07:41,543
+Etykiety wychodzą pogrupowane
+strefami, gotowe dla każdej ekipy.
+
+92
+00:07:41,623 --> 00:07:48,700
+Pobieramy, drukujemy w rozmiarze
+rzeczywistym i tniemy po liniach.
+
+93
+00:07:50,200 --> 00:07:55,427
+Przed otwarciem przećwiczcie:
+jeden kupuje, drugi obsługuje.
+
+94
+00:07:55,507 --> 00:08:00,266
+Zobaczmy to na osobie,
+która przychodzi głodna.
+
+95
+00:08:00,346 --> 00:08:04,793
+Czyta cennik w kolejce
+i decyduje przed kasą.
+
+96
+00:08:04,873 --> 00:08:09,710
+Chce zestaw za 14 żetonów:
+dwa bony po 5 i cztery po 1.
+
+97
+00:08:09,790 --> 00:08:14,549
+Zamienia pieniądze na bony
+i oddaje je za jedzenie.
+
+98
+00:08:14,629 --> 00:08:20,091
+Dostaje etykiety, idzie do baru
+i kuchni, a kolejka idzie dalej.
+
+99
+00:08:20,171 --> 00:08:25,554
+Uwaga: skreśl lub
+przedrzyj każdy zużyty bon.
+
+100
+00:08:25,634 --> 00:08:30,471
+W barze i kuchni etykiety
+trafiają do pudełka.
+
+101
+00:08:30,551 --> 00:08:34,608
+Na koniec liczysz je i wiesz,
+ile czego sprzedano.
+
+102
+00:08:34,688 --> 00:08:38,666
+Te liczby są na wagę złota
+przy zakupach za rok.
+
+103
+00:08:38,746 --> 00:08:44,929
+I zapisz pierwszy i ostatni numer
+sprzedany na każdej zmianie.
+
+104
+00:08:45,429 --> 00:08:51,125
+W skrócie: krótki cennik,
+numerowane bony, etykiety z miejscem.
+
+105
+00:08:51,205 --> 00:08:56,900
+W tej kolejności, bo bony i
+etykiety powstają z cennika.
+
+106
+00:08:56,980 --> 00:09:01,974
+Poradnik o cenniku z linkiem
+na start jest w opisie.
+
+107
+00:09:02,054 --> 00:09:08,140
+Na festynie jest też loteria?
+Na kanale jest film od początku do końca.
+
+108
+00:09:08,220 --> 00:09:10,500
+Udanej zabawy.

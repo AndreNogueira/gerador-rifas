@@ -1,0 +1,572 @@
+1
+00:00:00,000 --> 00:00:06,521
+Aquesta butlleta té un quadradet
+al cantó. Hi apunto la càmera.
+
+2
+00:00:07,021 --> 00:00:12,561
+El mòbil ha obert una pàgina que
+diu «Codi vàlid» i el número.
+
+3
+00:00:12,641 --> 00:00:17,957
+En aquest vídeo posem un codi
+així a cada butlleta d'una rifa.
+
+4
+00:00:18,037 --> 00:00:22,903
+I veiem què confirma la pàgina,
+per explicar-ho a qui compra.
+
+5
+00:00:22,983 --> 00:00:27,025
+Fem servir el Generador de Rifes,
+al navegador, sense compte.
+
+6
+00:00:27,105 --> 00:00:34,300
+L'exemple és inventat: una coral ven
+400 butlletes per pagar un viatge.
+
+7
+00:00:34,800 --> 00:00:39,881
+Comencem pel final: la pàgina que
+s'obre al mòbil de qui compra.
+
+8
+00:00:39,961 --> 00:00:42,648
+La primera línia diu «Codi vàlid».
+
+9
+00:00:42,728 --> 00:00:47,809
+Vol dir que aquest web ha emès
+el codi, per a aquesta butlleta.
+
+10
+00:00:47,889 --> 00:00:53,868
+La segona és el número. Compareu-lo
+amb l'imprès: han de ser iguals.
+
+11
+00:00:53,948 --> 00:00:58,281
+És el mateix número que el del
+taló, al costat de qui ha venut.
+
+12
+00:00:58,361 --> 00:01:03,068
+Si hi ha sèries, la lletra
+també surt, abans del número.
+
+13
+00:01:03,148 --> 00:01:09,579
+Després, el nom. Aviat veurem
+l'«Identificador de la rifa».
+
+14
+00:01:09,659 --> 00:01:15,273
+I si algú canvia una lletra
+o una xifra del codi?
+
+15
+00:01:15,773 --> 00:01:20,630
+La pàgina respon diferent:
+«Codi no vàlid o alterat».
+
+16
+00:01:20,710 --> 00:01:26,688
+Cada codi porta una signatura del web.
+Si el toquen, es trenca.
+
+17
+00:01:26,768 --> 00:01:32,625
+Així, un número escrit a l'atzar
+no passa per codi del web.
+
+18
+00:01:32,705 --> 00:01:37,636
+La pàgina surt en la llengua del
+mòbil, si és una de les 23 del web.
+
+19
+00:01:37,716 --> 00:01:42,648
+I és lleugera: s'obre ràpid,
+fins i tot amb poca cobertura.
+
+20
+00:01:42,728 --> 00:01:48,183
+Proveu-ho amb el vostre mòbil,
+quan tingueu la primera impresa.
+
+21
+00:01:48,263 --> 00:01:54,400
+Qui compra no instal·la ni escriu res.
+N'hi ha prou amb la càmera.
+
+22
+00:01:54,900 --> 00:02:00,057
+Sota el resultat hi ha un avís,
+que convé llegir amb calma.
+
+23
+00:02:00,137 --> 00:02:04,659
+El codi no prova que la butlleta
+s'hagi pagat, ni que hagi guanyat.
+
+24
+00:02:04,739 --> 00:02:09,420
+Això és de qui organitza,
+i queda a la llista de vendes.
+
+25
+00:02:09,500 --> 00:02:12,990
+Tampoc distingeix l'original d'una còpia.
+
+26
+00:02:13,070 --> 00:02:18,941
+Una butlleta fotocopiada, o refeta
+per algú altre, mostra el mateix codi.
+
+27
+00:02:19,021 --> 00:02:23,464
+Per això, en cas de dubte,
+decideix l'organització.
+
+28
+00:02:23,544 --> 00:02:29,177
+Al sorteig, compareu el número
+amb el taló i el nom de la llista.
+
+29
+00:02:29,257 --> 00:02:35,200
+Guardeu talons i llista fins
+que s'hagi lliurat el premi.
+
+30
+00:02:35,700 --> 00:02:39,900
+Ja sabeu què sortirà
+al mòbil de qui compra.
+
+31
+00:02:39,980 --> 00:02:44,492
+Fem les butlletes de la coral.
+Primer, el disseny.
+
+32
+00:02:44,572 --> 00:02:50,251
+El codi QR funciona si la plantilla
+és una butlleta repetida al full.
+
+33
+00:02:50,331 --> 00:02:56,399
+És el cas dels dissenys del web i
+d'una sola butlleta feta a Canva.
+
+34
+00:02:56,479 --> 00:03:01,536
+Si el PDF ja porta tot el
+full muntat, l'opció no surt.
+
+35
+00:03:01,616 --> 00:03:06,750
+En aquest cas, exporteu una sola butlleta
+i que el generador ompli el full.
+
+36
+00:03:06,830 --> 00:03:12,587
+Sobre la mida, penseu ja en
+el codi: necessita espai.
+
+37
+00:03:12,667 --> 00:03:18,502
+Amb 5 butlletes per full sobra
+lloc. Amb 10, tot va més just.
+
+38
+00:03:18,582 --> 00:03:23,638
+Escrivim el títol, Rifa de la Coral,
+els premis i la data del sorteig.
+
+39
+00:03:23,718 --> 00:03:28,020
+I cliquem «Fes servir aquesta plantilla».
+
+40
+00:03:29,520 --> 00:03:34,600
+Al pas dels números,
+escrivim de l'1 al 400.
+
+41
+00:03:35,100 --> 00:03:38,592
+Una mica més avall hi ha
+la casella que busquem.
+
+42
+00:03:38,672 --> 00:03:43,962
+Es diu «Codi QR de
+verificació a cada butlleta».
+
+43
+00:03:44,462 --> 00:03:49,193
+No cal crear codis en un
+altre web. Ja està resolt.
+
+44
+00:03:49,273 --> 00:03:54,514
+Marquem la casella, i surt un
+codi a cada butlleta de la mostra.
+
+45
+00:03:54,594 --> 00:03:59,543
+Semblen iguals, però no:
+cada un porta el seu número.
+
+46
+00:03:59,623 --> 00:04:04,281
+A «Posició del QR», l'opció
+«Automàtic» busca un espai lliure.
+
+47
+00:04:04,361 --> 00:04:08,144
+Si ho preferiu, trieu
+un dels quatre cantons.
+
+48
+00:04:08,224 --> 00:04:13,465
+Mireu amb un codi enorme,
+al cantó on ja hi ha el número.
+
+49
+00:04:13,545 --> 00:04:19,630
+El web avisa que tapa un número.
+Tornem a l'automàtic.
+
+50
+00:04:19,710 --> 00:04:22,983
+A «Mida del QR» decidiu quant espai ocupa.
+
+51
+00:04:23,063 --> 00:04:28,304
+Si poseu també el logotip de la
+coral, mireu que no es toquin.
+
+52
+00:04:28,384 --> 00:04:33,261
+Massa petit, i les càmeres
+antigues costen de llegir-lo.
+
+53
+00:04:33,341 --> 00:04:38,363
+Massa gran, i treu lloc als premis
+i a la data, que també compten.
+
+54
+00:04:38,443 --> 00:04:44,900
+Si dubteu, feu-lo una mica més
+gran. El provarem en paper.
+
+55
+00:04:45,400 --> 00:04:49,373
+Falta explicar aquest camp:
+«Identificador de la rifa».
+
+56
+00:04:49,453 --> 00:04:54,221
+Són vuit lletres i xifres que el
+web crea per a la vostra rifa.
+
+57
+00:04:54,301 --> 00:04:59,546
+Per a què? Imagineu dues rifes
+de Nadal al mateix poble.
+
+58
+00:04:59,626 --> 00:05:04,951
+Una és de la coral, l'altra dels
+escoltes, i totes dues tenen la 25.
+
+59
+00:05:05,031 --> 00:05:10,196
+Mateix nom i números semblants.
+L'identificador és diferent.
+
+60
+00:05:10,276 --> 00:05:14,727
+Però només serveix si la
+gent sap quin és el vostre.
+
+61
+00:05:14,807 --> 00:05:19,813
+Escriviu-lo al cartell i a la
+pàgina de la coral, ben visible.
+
+62
+00:05:19,893 --> 00:05:26,218
+Qui llegeix el codi compara
+i veu si és la mateixa rifa.
+
+63
+00:05:26,298 --> 00:05:31,225
+I guardeu-lo en un lloc segur,
+que encara us pot caldre.
+
+64
+00:05:31,305 --> 00:05:35,993
+Si un feix es mulla, torneu al web
+i genereu només aquells números.
+
+65
+00:05:36,073 --> 00:05:42,351
+Perquè surtin iguals, mateix
+nom i mateix identificador.
+
+66
+00:05:42,431 --> 00:05:48,700
+El botó «Crea'n un altre» en fa
+un de nou, per a una altra rifa.
+
+67
+00:05:49,200 --> 00:05:53,279
+Falta l'últim pas,
+que sembla el menys important.
+
+68
+00:05:53,359 --> 00:05:58,042
+Arribem al nom dels fitxers,
+i aquí convé parar un segon.
+
+69
+00:05:58,122 --> 00:06:02,805
+És el nom que surt a la pàgina
+del codi, com a nom de la rifa.
+
+70
+00:06:02,885 --> 00:06:08,325
+Poseu un nom reconeixible:
+Rifa de la Coral, no «prova 2».
+
+71
+00:06:08,405 --> 00:06:13,240
+Els accents es perden al codi,
+i el nom es talla a les vint lletres.
+
+72
+00:06:13,320 --> 00:06:18,608
+Amb QR hi ha un límit de
+10 000 números per petició.
+
+73
+00:06:18,688 --> 00:06:24,127
+Per a més, feu dues peticions:
+de l'1 al 10 000, i la resta.
+
+74
+00:06:24,207 --> 00:06:27,681
+A totes dues, el mateix
+nom i identificador.
+
+75
+00:06:27,761 --> 00:06:34,251
+Els nostres 400 en queden lluny.
+Cliquem «Genera els PDF».
+
+76
+00:06:36,751 --> 00:06:40,300
+Baixem els fitxers i obrim el primer.
+
+77
+00:06:40,380 --> 00:06:44,686
+Abans de sortir, cliquem
+«Guardar per a la pròxima vegada».
+
+78
+00:06:44,766 --> 00:06:49,676
+Queden desades totes les opcions,
+amb el QR i l'identificador.
+
+79
+00:06:49,756 --> 00:06:56,700
+Només en aquest navegador:
+apunteu l'identificador a part.
+
+80
+00:06:57,200 --> 00:07:02,267
+Un codi que es llegeix a la pantalla
+pot fallar en paper. Proveu-lo.
+
+81
+00:07:02,347 --> 00:07:07,567
+Imprimiu el primer full a mida real,
+a la impressora que fareu servir.
+
+82
+00:07:07,647 --> 00:07:12,560
+Llegiu-lo amb dos mòbils diferents,
+un dels quals sigui antic.
+
+83
+00:07:12,640 --> 00:07:18,672
+Proveu-ho també de nit,
+amb la llum de la festa.
+
+84
+00:07:19,172 --> 00:07:24,161
+Mireu que el número de la pàgina
+sigui el que hi ha imprès.
+
+85
+00:07:24,241 --> 00:07:28,309
+Si la lectura falla, mireu
+tres coses, en aquest ordre.
+
+86
+00:07:28,389 --> 00:07:33,533
+La mida: feu-lo més gran al
+generador i reimprimiu la prova.
+
+87
+00:07:33,613 --> 00:07:37,834
+La tinta: un codi emborronat
+o massa clar no es llegeix.
+
+88
+00:07:37,914 --> 00:07:43,789
+I el tall: les tisores no es
+poden endur un tros del quadrat.
+
+89
+00:07:43,869 --> 00:07:49,704
+Guardeu aquesta butlleta de prova,
+per comparar-la després.
+
+90
+00:07:49,784 --> 00:07:56,120
+Si va a una impremta, porteu el
+full i demaneu una prova igual.
+
+91
+00:07:56,200 --> 00:08:00,710
+El codi només serveix si
+la gent sap que hi és.
+
+92
+00:08:00,790 --> 00:08:04,825
+Molta gent veu el quadrat
+i pensa que és publicitat.
+
+93
+00:08:04,905 --> 00:08:10,206
+Al cartell: apunteu la càmera
+al codi de la vostra butlleta.
+
+94
+00:08:10,286 --> 00:08:15,983
+Podeu ensenyar com es fa,
+amb una a la mà. Són deu segons.
+
+95
+00:08:16,063 --> 00:08:21,364
+I ensenyeu a qui ven a dir,
+en poques paraules, per a què serveix.
+
+96
+00:08:21,444 --> 00:08:27,062
+Per exemple: mostra que aquest
+codi ve del web on hem fet la rifa.
+
+97
+00:08:27,142 --> 00:08:31,968
+I mostra el número i el nom de la
+rifa, per comparar amb el paper.
+
+98
+00:08:32,048 --> 00:08:37,716
+I digueu també que no prova el
+pagament: això és a la llista.
+
+99
+00:08:37,796 --> 00:08:43,335
+La resta de la feina és on sempre:
+als talons i a la llista.
+
+100
+00:08:43,415 --> 00:08:49,820
+Allà hi ha qui ha comprat
+cada número i qui ja ha pagat.
+
+101
+00:08:49,900 --> 00:08:55,649
+Hi ha un altre lloc on el codi ajuda:
+la «Targeta del guanyador».
+
+102
+00:08:55,729 --> 00:09:00,986
+Després del sorteig, el web fa
+una pàgina amb premi i número.
+
+103
+00:09:01,066 --> 00:09:05,995
+Si escriviu el nom de la rifa,
+la targeta també porta el codi QR.
+
+104
+00:09:06,075 --> 00:09:10,428
+Feu servir el mateix nom i
+identificador de les butlletes.
+
+105
+00:09:10,508 --> 00:09:16,340
+La sala apunta a la pantalla
+i llegeix el número al mòbil.
+
+106
+00:09:16,420 --> 00:09:22,600
+És un bon moment per a la foto,
+amb el premi al costat.
+
+107
+00:09:23,100 --> 00:09:27,824
+Repassem-ho, abans d'enviar
+tots els fulls a la impressora.
+
+108
+00:09:27,904 --> 00:09:32,781
+El QR està activat i no
+tapa número, premis ni data.
+
+109
+00:09:32,861 --> 00:09:36,060
+El nom de la rifa és el
+que coneix qui compra.
+
+110
+00:09:36,140 --> 00:09:39,873
+L'identificador està
+desat i escrit al cartell.
+
+111
+00:09:39,953 --> 00:09:44,144
+Els números van del primer
+a l'últim, sense cap buit.
+
+112
+00:09:44,224 --> 00:09:47,652
+El full de prova l'han llegit dos mòbils.
+
+113
+00:09:47,732 --> 00:09:53,837
+I la llicència està resolta.
+Pregunteu a l'ajuntament.
+
+114
+00:09:53,917 --> 00:09:59,099
+A la descripció hi ha els enllaços al
+generador i a la guia de numeració.
+
+115
+00:09:59,179 --> 00:10:04,895
+Al canal hi ha un vídeo del sorteig,
+perquè tothom el pugui comprovar.
+
+116
+00:10:04,975 --> 00:10:08,000
+Fins llavors, bones vendes.

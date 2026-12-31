@@ -1,0 +1,530 @@
+1
+00:00:00,000 --> 00:00:05,455
+Seis clases, una visita al planetario
+y 900 euros que el colegio no tiene.
+
+2
+00:00:05,535 --> 00:00:10,678
+La asociación de padres tiene cinco
+semanas para juntarlos con una rifa.
+
+3
+00:00:10,758 --> 00:00:16,291
+Lo difícil no son los boletos.
+Es tener seis clases vendiendo a la vez
+
+4
+00:00:16,371 --> 00:00:22,372
+sin perder números, sin perder dinero
+y sin poner a niños a llevar cuentas.
+
+5
+00:00:22,452 --> 00:00:27,517
+Vamos a seguir esta rifa semana a
+semana, hasta el sorteo en el patio.
+
+6
+00:00:27,597 --> 00:00:35,020
+El colegio es inventado, pero puede
+copiarlo todo: cuentas, plazos y listas.
+
+7
+00:00:35,100 --> 00:00:38,665
+La primera semana no se
+imprime nada. Se decide.
+
+8
+00:00:38,745 --> 00:00:44,279
+Primera decisión: quién autoriza.
+Hable con la dirección desde el principio.
+
+9
+00:00:44,359 --> 00:00:48,799
+Segunda: la licencia. Pregunte en
+su ayuntamiento si la necesita.
+
+10
+00:00:48,879 --> 00:00:54,340
+Las reglas cambian según el país y el
+tipo de rifa, y la respuesta puede tardar.
+
+11
+00:00:54,420 --> 00:00:58,423
+Si la respuesta tarda,
+la venta espera. Nunca al revés.
+
+12
+00:00:58,503 --> 00:01:04,037
+Tercera: quién vende. Aquí solo venden
+adultos: padres, abuelos y quien quiera.
+
+13
+00:01:04,117 --> 00:01:08,849
+Cuarta: quién guarda el dinero.
+Dos personas, nunca una sola.
+
+14
+00:01:08,929 --> 00:01:13,223
+No es desconfianza. Es para
+proteger a quien acepta la tarea.
+
+15
+00:01:13,303 --> 00:01:18,545
+Quinta: el precio. Abrimos la
+«Calculadora de rifa» y probamos 1 euro.
+
+16
+00:01:18,625 --> 00:01:24,305
+Una tienda regaló la bicicleta.
+Los otros dos premios cuestan 80 euros.
+
+17
+00:01:24,385 --> 00:01:29,554
+Papel y tinta son 40 más. Y ponemos
+1200 boletos, o sea 200 por clase.
+
+18
+00:01:29,634 --> 00:01:36,092
+Son muchas familias ayudando,
+así que contamos vender el 85 por ciento.
+
+19
+00:01:36,592 --> 00:01:41,396
+Da justo 900 euros. Alcanza
+para el autobús y las entradas.
+
+20
+00:01:41,476 --> 00:01:45,989
+Si la cuenta no saliera,
+se cambiaba aquí, y no en plena venta.
+
+21
+00:01:46,069 --> 00:01:52,020
+¿Y si sale mal? Con 120 boletos vendidos,
+los costes ya están pagados.
+
+22
+00:01:52,100 --> 00:01:57,735
+Ahora, una elección que parece pequeña
+y que decide el día del sorteo.
+
+23
+00:01:57,815 --> 00:02:04,122
+El generador sabe hacer series:
+una letra por clase, con sus números.
+
+24
+00:02:04,202 --> 00:02:09,920
+Es genial para separar ventas.
+Pero cada clase tendría su boleto 1.
+
+25
+00:02:10,000 --> 00:02:14,542
+Y la página del sorteo solo
+saca números, no saca letras.
+
+26
+00:02:14,622 --> 00:02:20,341
+Si saliera el 1, ¿quién ganaba?
+Seis familias con el mismo número.
+
+27
+00:02:20,421 --> 00:02:26,644
+Por eso usamos una sola numeración,
+del 1 al 1200, repartida por intervalos.
+
+28
+00:02:26,724 --> 00:02:32,275
+La clase 1 tiene del 1 al 200,
+la clase 2 del 201 al 400, y así.
+
+29
+00:02:32,355 --> 00:02:37,821
+Cada número existe una sola vez.
+Y por el número se sabe la clase.
+
+30
+00:02:37,901 --> 00:02:45,120
+Si aparece un boleto perdido en el
+patio, ya sabe a quién devolverlo.
+
+31
+00:02:45,200 --> 00:02:51,278
+La segunda semana hacemos los boletos,
+con un diseño del Generador de Rifas.
+
+32
+00:02:51,358 --> 00:02:55,522
+Hay uno llamado Escola, escuela en
+portugués, con el talón ya puesto.
+
+33
+00:02:55,602 --> 00:03:00,098
+Elegimos 10 por hoja:
+son 120 hojas, en vez de 240.
+
+34
+00:03:00,178 --> 00:03:06,506
+El título es Rifa del Planetario,
+y todos saben para qué es el dinero.
+
+35
+00:03:06,586 --> 00:03:11,998
+Escribimos el colegio, los tres premios,
+la fecha del sorteo y el precio.
+
+36
+00:03:12,078 --> 00:03:17,656
+En el boleto nunca va el nombre de
+un niño, ni el de quien lo vende.
+
+37
+00:03:17,736 --> 00:03:22,400
+Estos papeles van por todo el pueblo.
+Basta el nombre del colegio.
+
+38
+00:03:22,480 --> 00:03:27,727
+Usamos el diseño y pedimos
+los números del 1 al 1200.
+
+39
+00:03:27,807 --> 00:03:32,719
+Y ahora el truco que ahorra una
+tarde: el máximo por archivo.
+
+40
+00:03:32,799 --> 00:03:36,797
+Escribimos 200, que son
+los boletos de una clase.
+
+41
+00:03:36,877 --> 00:03:41,457
+El resumen dice 1200 números,
+6 PDF y 120 hojas de papel.
+
+42
+00:03:41,537 --> 00:03:45,701
+Seis clases, seis archivos.
+Cada uno tiene 20 hojas.
+
+43
+00:03:45,781 --> 00:03:52,856
+Le damos nombre, miramos la hoja
+con calma y pulsamos «Generar PDF».
+
+44
+00:03:55,356 --> 00:03:59,936
+Aquí están los seis, y cada
+nombre dice los números que lleva.
+
+45
+00:04:00,016 --> 00:04:04,845
+Puede enviar uno a cada clase,
+o imprimirlo todo en un solo sitio.
+
+46
+00:04:04,925 --> 00:04:12,420
+Quien imprima debe usar
+«Tamaño real», o 100 por ciento.
+
+47
+00:04:12,500 --> 00:04:17,861
+Falta la lista de cada clase.
+La hacemos con los mismos campos.
+
+48
+00:04:17,941 --> 00:04:22,774
+Escribimos del 1 al 200,
+le ponemos Clase 1 y pedimos esta hoja:
+
+49
+00:04:22,854 --> 00:04:24,739
+«Hoja de control (PDF)».
+
+50
+00:04:24,819 --> 00:04:30,558
+Sale una lista solo con los números
+de esa clase, con nombre y contacto.
+
+51
+00:04:30,638 --> 00:04:35,017
+Cambiamos a 201 a 400, clase 2,
+y repetimos hasta la clase 6.
+
+52
+00:04:35,097 --> 00:04:41,988
+Los boletos ya están hechos:
+esto solo cambia la lista, nada más.
+
+53
+00:04:42,068 --> 00:04:47,807
+Cada clase recibe un sobre con los
+boletos, la lista y una hoja de reglas.
+
+54
+00:04:47,887 --> 00:04:50,981
+Son cuatro reglas,
+y caben en media página.
+
+55
+00:04:51,061 --> 00:04:54,836
+Apuntar al comprador en la lista,
+en el momento de la venta.
+
+56
+00:04:54,916 --> 00:05:00,806
+Entregar el dinero cada viernes, en un
+sobre cerrado, con el importe escrito.
+
+57
+00:05:00,886 --> 00:05:05,114
+Devolver los boletos sin vender
+hasta la víspera del sorteo.
+
+58
+00:05:05,194 --> 00:05:11,707
+Y ante la duda, preguntar.
+El contacto del organizador está al final.
+
+59
+00:05:11,787 --> 00:05:15,863
+Las listas tienen contactos de
+personas. Guárdelas bajo llave.
+
+60
+00:05:15,943 --> 00:05:21,520
+Tras el sorteo y la entrega
+de premios, destrúyalas.
+
+61
+00:05:21,600 --> 00:05:26,866
+Las dos semanas siguientes, a vender.
+Un cartel en la entrada ayuda mucho.
+
+62
+00:05:26,946 --> 00:05:31,830
+El sitio también hace carteles,
+con los mismos premios y la misma fecha.
+
+63
+00:05:31,910 --> 00:05:37,558
+Acuerde con la dirección dónde vender:
+en la puerta, en la fiesta, en juntas.
+
+64
+00:05:37,638 --> 00:05:42,217
+Los viernes, la asociación suma
+los sobres y actualiza un panel.
+
+65
+00:05:42,297 --> 00:05:47,716
+El panel muestra cuánto falta para
+la visita, no qué clase vendió más.
+
+66
+00:05:47,796 --> 00:05:52,604
+La idea es que todas lleguen al
+planetario, no hacer una carrera.
+
+67
+00:05:52,684 --> 00:05:57,950
+Tras la primera semana, la clase 3
+está parada y la 1 lo vendió todo.
+
+68
+00:05:58,030 --> 00:06:01,922
+¿Se pasan boletos de un sobre a otro? No.
+
+69
+00:06:02,002 --> 00:06:06,962
+Si los números cambian de clase,
+nadie sabe quién responde por ellos.
+
+70
+00:06:07,042 --> 00:06:12,156
+Mejor que la clase 1 ayude a vender
+los de la clase 3, en la misma lista.
+
+71
+00:06:12,236 --> 00:06:18,620
+Al final de la segunda semana,
+solo quedan por vender los últimos.
+
+72
+00:06:18,700 --> 00:06:23,272
+La víspera del sorteo,
+vuelven los sobres. Toca cerrar.
+
+73
+00:06:23,352 --> 00:06:28,457
+Las clases 1 y 4 vendieron todo.
+Las otras cuatro devolvieron boletos.
+
+74
+00:06:28,537 --> 00:06:33,872
+Apuntamos los números sobrantes,
+en intervalos, y contamos: son 150.
+
+75
+00:06:33,952 --> 00:06:38,447
+Entonces se vendieron 1050.
+Veamos si el dinero dice lo mismo.
+
+76
+00:06:38,527 --> 00:06:44,014
+En «Conciliar las ventas en efectivo»
+ponemos precio, vendidos y la caja.
+
+77
+00:06:44,094 --> 00:06:48,666
+Cuadra: 1050 euros. Quitando
+120 de costes, quedan 930.
+
+78
+00:06:48,746 --> 00:06:51,869
+La visita está pagada,
+con 30 euros de margen.
+
+79
+00:06:51,949 --> 00:06:56,673
+La lista de boletos sin vender
+queda a la vista, antes del sorteo.
+
+80
+00:06:56,753 --> 00:07:02,520
+Así nadie puede decir que
+se quitó un número después.
+
+81
+00:07:02,600 --> 00:07:08,085
+Llegó el día. En el patio hay un
+portátil, un altavoz y mucha gente.
+
+82
+00:07:08,165 --> 00:07:12,202
+Abrimos la página «Sorteo»
+y escribimos del 1 al 1200.
+
+83
+00:07:12,282 --> 00:07:16,243
+En «Saltar números» ponemos
+los 150 que nadie compró.
+
+84
+00:07:16,323 --> 00:07:21,503
+Empezaremos por el tercer premio y
+acabaremos en el primero, la bici.
+
+85
+00:07:21,583 --> 00:07:26,611
+Queremos tres momentos, uno por premio.
+Así que activamos esta opción:
+
+86
+00:07:26,691 --> 00:07:29,889
+«Varios premios, cada uno
+con su propio código».
+
+87
+00:07:29,969 --> 00:07:35,149
+El colegio anunció tres horas:
+las 16:00, las 16:10 y las 16:20.
+
+88
+00:07:35,229 --> 00:07:40,486
+A las cuatro en punto, pedimos el
+código a drand, una fuente pública.
+
+89
+00:07:40,566 --> 00:07:45,518
+Nadie del colegio elige ese código,
+y nadie lo conocía antes.
+
+90
+00:07:45,598 --> 00:07:52,053
+Sorteamos, y el sitio lee el número
+en voz alta, para todo el patio.
+
+91
+00:07:53,553 --> 00:07:58,123
+A las cuatro y diez, añadimos
+un premio, con un código nuevo.
+
+92
+00:07:58,203 --> 00:08:02,088
+El primer número queda
+igual, y sale el segundo.
+
+93
+00:08:02,168 --> 00:08:06,870
+Un boleto que ya ganó no vuelve a salir.
+
+94
+00:08:07,370 --> 00:08:13,084
+A las cuatro y veinte, lo mismo
+para la bici. Todo el patio calla.
+
+95
+00:08:13,164 --> 00:08:17,582
+Por el número sabemos la clase,
+y su lista dice a quién llamar.
+
+96
+00:08:17,662 --> 00:08:22,385
+En público, diga solo el número.
+El nombre es cosa del ganador.
+
+97
+00:08:22,465 --> 00:08:27,569
+Y diga hasta qué día se puede
+recoger el premio, según las reglas.
+
+98
+00:08:27,649 --> 00:08:31,914
+Luego copie el enlace del
+sorteo y envíelo a las familias.
+
+99
+00:08:31,994 --> 00:08:36,412
+Quien no pudo venir lo repite
+en casa y ve los mismos números.
+
+100
+00:08:36,492 --> 00:08:43,020
+Añada una línea con el total recaudado.
+A las familias les gusta saberlo.
+
+101
+00:08:43,100 --> 00:08:47,347
+Si va a hacer la rifa de su colegio,
+haga una foto a este calendario.
+
+102
+00:08:47,427 --> 00:08:51,816
+Semana 1: permiso, licencia,
+precio y quién guarda el dinero.
+
+103
+00:08:51,896 --> 00:08:56,427
+Semana 2: boletos con una sola
+numeración y un sobre por clase.
+
+104
+00:08:56,507 --> 00:09:00,612
+Semanas 3 y 4: vender y
+contar el dinero cada viernes.
+
+105
+00:09:00,692 --> 00:09:05,010
+Semana 5: devolver, comprobar,
+publicar lo sobrante y sortear.
+
+106
+00:09:05,090 --> 00:09:09,195
+La guía para colegios, con más
+consejos, está en la descripción.
+
+107
+00:09:09,275 --> 00:09:13,400
+Buena rifa, y buena visita al planetario.

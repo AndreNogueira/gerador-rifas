@@ -1,0 +1,541 @@
+1
+00:00:00,000 --> 00:00:05,167
+Jedenáct v noci a pokladník
+počítá peníze potřetí.
+
+2
+00:00:05,247 --> 00:00:08,437
+V pokladně mělo být 801 eur. Je tam 789.
+
+3
+00:00:08,517 --> 00:00:13,532
+Chybí 12 eur a v místnosti
+sedí dvanáct prodejců.
+
+4
+00:00:13,612 --> 00:00:18,703
+Kdo se spletl? Zjistíme
+to za necelou minutu.
+
+5
+00:00:18,783 --> 00:00:24,026
+Jde to ale jen díky práci
+před prvním prodejem.
+
+6
+00:00:24,106 --> 00:00:29,578
+Uvidíte: seznamy,
+rozdělení losů a vyúčtování.
+
+7
+00:00:29,658 --> 00:00:35,433
+Vymyšlený příklad: klub chce
+koupit brusle na půjčování.
+
+8
+00:00:35,513 --> 00:00:41,420
+600 losů po 1,50 eura a dvanáct prodejců.
+
+9
+00:00:41,500 --> 00:00:47,065
+Začněte dělením: 600 losů
+na dvanáct lidí, po 50.
+
+10
+00:00:47,145 --> 00:00:52,091
+Nerozdávejte losy nahodile.
+Vždy čísla po sobě.
+
+11
+00:00:52,171 --> 00:00:57,426
+Pak jeden řádek řekne, co kdo dostal.
+
+12
+00:00:57,506 --> 00:01:02,065
+To rozdělení za vás udělá
+Generátor tomboly, jedním polem.
+
+13
+00:01:02,145 --> 00:01:05,932
+Do pole „Maximum čísel
+na soubor“ napíšeme 50.
+
+14
+00:01:06,012 --> 00:01:10,803
+Souhrn teď říká 12 PDF. Soubor na osobu.
+
+15
+00:01:10,883 --> 00:01:16,216
+První má 1 až 50,
+druhý 51 až 100, až po 600.
+
+16
+00:01:16,296 --> 00:01:21,043
+Vygenerujeme, vytiskneme
+a uděláme dvanáct bloků.
+
+17
+00:01:22,543 --> 00:01:27,103
+Teď nejdůležitější list
+a generátor ho udělá.
+
+18
+00:01:27,183 --> 00:01:31,587
+Do pole „Losů v bloku“
+napište 50 a klikněte:
+
+19
+00:01:31,667 --> 00:01:33,520
+„Výdejní list (PDF)“.
+
+20
+00:01:33,600 --> 00:01:38,005
+Řádek na blok, s prvním
+a posledním číslem.
+
+21
+00:01:38,085 --> 00:01:43,650
+Místo na prodejce, datum,
+prodané, vrácené a podpis.
+
+22
+00:01:43,730 --> 00:01:48,521
+Kdo bere blok, podepíše se,
+a vrácené se zapíše.
+
+23
+00:01:48,601 --> 00:01:53,083
+Hodně na tombolu? V jedenáct budete rádi.
+
+24
+00:01:53,163 --> 00:01:58,264
+Vyprodal a chce víc?
+Neberte ze sousedova bloku.
+
+25
+00:01:58,344 --> 00:02:03,135
+Ať ten, kdo skončil, vrátí
+svůj, a výměnu podepište.
+
+26
+00:02:03,215 --> 00:02:09,120
+Každé číslo pak má vždy
+jednoho odpovědného.
+
+27
+00:02:09,200 --> 00:02:15,459
+Prodejce potřebuje svůj seznam.
+Udělá ho toto tlačítko:
+
+28
+00:02:15,539 --> 00:02:17,656
+„Kontrolní list (PDF)“.
+
+29
+00:02:17,736 --> 00:02:24,079
+Řádek na los, s místem na
+jméno, kontakt a platbu.
+
+30
+00:02:24,159 --> 00:02:28,643
+Celý seznam má všech 600 čísel za sebou.
+
+31
+00:02:28,723 --> 00:02:34,897
+Pro jeden blok změňte
+čísla před kliknutím.
+
+32
+00:02:34,977 --> 00:02:39,546
+Od 1 do 50 jsou dvě strany: po 36 řádcích.
+
+33
+00:02:39,626 --> 00:02:44,955
+Pak 51 až 100, až po
+poslední. Dvanáctkrát.
+
+34
+00:02:45,035 --> 00:02:51,279
+Nakonec vraťte 1 až 600,
+ať se později nespletete.
+
+35
+00:02:51,359 --> 00:02:56,350
+Seznam připněte k bloku. Patří k sobě.
+
+36
+00:02:56,430 --> 00:03:04,020
+Pište jen potřebné:
+jméno a kontakt, víc nic.
+
+37
+00:03:04,100 --> 00:03:08,741
+Prodáváte u stánku s počítačem?
+Jde to i jinak.
+
+38
+00:03:08,821 --> 00:03:14,072
+Tlačítko „Exportovat seznam“
+dá seznam pro Excel nebo Calc.
+
+39
+00:03:14,152 --> 00:03:19,631
+Řádek na los, prázdné sloupce
+na jméno, kontakt a platbu.
+
+40
+00:03:19,711 --> 00:03:24,580
+Řádek na prodej a x ve sloupci platby.
+
+41
+00:03:24,660 --> 00:03:29,682
+Výhoda je filtr: dva kliky
+a vidíte, kdo neplatil.
+
+42
+00:03:29,762 --> 00:03:35,317
+Zvolte jeden způsob.
+Dva seznamy se vždy rozejdou.
+
+43
+00:03:35,397 --> 00:03:40,320
+Píše jeden a ostatní se ptají jeho.
+
+44
+00:03:40,400 --> 00:03:45,692
+Před cestou spočítejte
+drobné a zapište částku.
+
+45
+00:03:45,772 --> 00:03:51,447
+To nejsou peníze tomboly.
+Smíchané nikdy nesedí.
+
+46
+00:03:51,527 --> 00:03:54,824
+Při prodeji záleží na pořadí.
+
+47
+00:03:54,904 --> 00:04:00,042
+Nejdřív peníze, pak řádek, a nakonec los.
+
+48
+00:04:00,122 --> 00:04:04,724
+Kdo nejdřív utrhne, zapomene na řádek.
+
+49
+00:04:04,804 --> 00:04:09,482
+V bloku zůstane útržek se stejným číslem.
+
+50
+00:04:09,562 --> 00:04:14,777
+Druhý důkaz: namočí-li
+se seznam, mluví útržky.
+
+51
+00:04:14,857 --> 00:04:18,921
+A když někdo řekne
+„zaplatím zítra“? Stává se.
+
+52
+00:04:19,001 --> 00:04:24,369
+Zapište jméno, platbu
+prázdnou a los si nechte.
+
+53
+00:04:24,449 --> 00:04:29,895
+Číslo je do soboty rezervované,
+pak se zase prodává.
+
+54
+00:04:29,975 --> 00:04:34,116
+Los mění majitele jen spolu s penězi.
+
+55
+00:04:34,196 --> 00:04:40,220
+Zapamatujte si to.
+V jedenáct se to bude hodit.
+
+56
+00:04:40,300 --> 00:04:45,145
+Někdo los ztratí nebo zapomene číslo.
+
+57
+00:04:45,225 --> 00:04:49,548
+Pro ně generátor napíše zprávu. Tlačítko:
+
+58
+00:04:49,628 --> 00:04:52,459
+„Zpráva pro kupujícího (WhatsApp)“.
+
+59
+00:04:52,539 --> 00:04:56,713
+Napište číslo losu,
+jméno a kdy je losování.
+
+60
+00:04:56,793 --> 00:05:00,145
+Pod tím se objeví hotový text.
+
+61
+00:05:00,225 --> 00:05:05,444
+Toto tlačítko otevře WhatsApp s
+textem: „Otevřít ve WhatsApp“.
+
+62
+00:05:05,524 --> 00:05:09,324
+Osobu vybíráte vy a vy stisknete odeslat.
+
+63
+00:05:09,404 --> 00:05:14,324
+Generátor neukládá jméno ani
+číslo a sám nic neposílá.
+
+64
+00:05:14,404 --> 00:05:21,720
+Pošlete až po zaplacení,
+text los potvrzuje.
+
+65
+00:05:21,800 --> 00:05:26,089
+Účty nenechávejte na konec.
+Jeden den v týdnu.
+
+66
+00:05:26,169 --> 00:05:31,608
+Ten den každý odevzdá peníze
+a řekne, kolik prodal.
+
+67
+00:05:31,688 --> 00:05:37,357
+Počítají dva po sobě,
+bez vyslovení částky.
+
+68
+00:05:37,437 --> 00:05:41,036
+Vyjde-li oběma totéž, je spočítáno.
+
+69
+00:05:41,116 --> 00:05:45,865
+Počítá „Kalkulátor tomboly“,
+níž na stránce.
+
+70
+00:05:45,945 --> 00:05:48,854
+Část se jmenuje „Vyúčtování
+tržby v hotovosti“.
+
+71
+00:05:48,934 --> 00:05:54,373
+Někdo prodal 20 losů po
+1,50 a odevzdá 30 eur.
+
+72
+00:05:54,453 --> 00:05:58,972
+Zadáme tři hodnoty a stránka řekne: sedí.
+
+73
+00:05:59,052 --> 00:06:03,341
+Chybí nebo přebývá?
+Stránka hned řekne kolik.
+
+74
+00:06:03,421 --> 00:06:08,936
+Přebytek je také chyba:
+obvykle nezapsaný prodej.
+
+75
+00:06:09,016 --> 00:06:13,765
+Peníze do obálky, zvenku datum a částku.
+
+76
+00:06:13,845 --> 00:06:17,214
+Chyba tak není nikdy starší než sedm dní.
+
+77
+00:06:17,294 --> 00:06:23,620
+Týden starou chybu si
+pamatujete. Dvouměsíční ne.
+
+78
+00:06:23,700 --> 00:06:28,393
+Den před losováním se vrátí všechny bloky.
+
+79
+00:06:28,473 --> 00:06:32,358
+Nejdřív spočítejte neprodané: klub má 66.
+
+80
+00:06:32,438 --> 00:06:35,589
+Z 600 zbylo 66, prodáno je tedy 534.
+
+81
+00:06:35,669 --> 00:06:40,802
+Zbylá čísla zapište,
+ta po sobě jako rozsah.
+
+82
+00:06:40,882 --> 00:06:44,914
+Přidejte i poškozené losy, které neplatí.
+
+83
+00:06:44,994 --> 00:06:49,613
+A slíbené? Zaplacené dnes, jinak nehrají.
+
+84
+00:06:49,693 --> 00:06:54,533
+Rozhodněte předem a řekněte to.
+Potom by to bylo nefér.
+
+85
+00:06:54,613 --> 00:06:59,893
+Tenhle seznam patří do pole
+„Přeskočit čísla“ u losování.
+
+86
+00:06:59,973 --> 00:07:06,093
+Ukažte ho všem před
+losováním a neměňte ho.
+
+87
+00:07:06,173 --> 00:07:09,690
+Máte seznam v počítači? Je tu zkratka:
+
+88
+00:07:09,770 --> 00:07:12,334
+„Losovat jen čísla ze seznamu“.
+
+89
+00:07:12,414 --> 00:07:16,960
+Otevřete soubor a vyberte řádky s platbou.
+
+90
+00:07:17,040 --> 00:07:23,820
+Hrají jen zaplacené losy,
+jména zůstanou u vás.
+
+91
+00:07:23,900 --> 00:07:28,431
+Zpět k pokladně: 534 losů po 1,50 eura.
+
+92
+00:07:28,511 --> 00:07:34,468
+Do kalkulátoru:
+534 prodaných a 789 eur v ruce.
+
+93
+00:07:34,968 --> 00:07:38,654
+Mělo být 801. Stránka říká, že chybí 12.
+
+94
+00:07:38,734 --> 00:07:40,882
+Dvanáct eur je osm losů.
+
+95
+00:07:40,962 --> 00:07:46,339
+Nehledáme už peníze,
+ale osm řádků v seznamu.
+
+96
+00:07:46,419 --> 00:07:51,564
+Poslední týden nikdo
+nepočítal blok po bloku.
+
+97
+00:07:51,644 --> 00:07:55,561
+Uděláme to teď s výdejním listem.
+
+98
+00:07:55,641 --> 00:08:00,479
+Na blok: 50 minus vrácené, krát 1,50 eura.
+
+99
+00:08:00,559 --> 00:08:06,243
+Sedí-li obálka, jdeme dál.
+
+100
+00:08:06,323 --> 00:08:10,393
+Jedenáct bloků sedí.
+Sedmý, 301 až 350, ne.
+
+101
+00:08:10,473 --> 00:08:15,541
+Prodal všech 50, tedy 75 eur. Odevzdal 63.
+
+102
+00:08:15,621 --> 00:08:20,690
+Jeho seznam: osm řádků
+se jménem bez fajfky.
+
+103
+00:08:20,770 --> 00:08:24,456
+Osm losů pro ty,
+co řekli „zaplatím zítra“.
+
+104
+00:08:24,536 --> 00:08:27,837
+Nikdo peníze nevzal. Někdo byl hodný
+
+105
+00:08:27,917 --> 00:08:31,757
+a vydal losy dřív, než dostal peníze.
+
+106
+00:08:31,837 --> 00:08:36,368
+Osm telefonátů a pokladna
+sedí před losováním.
+
+107
+00:08:36,448 --> 00:08:40,287
+Bez seznamů by bylo v
+podezření dvanáct lidí.
+
+108
+00:08:40,367 --> 00:08:47,400
+Se seznamy je to jen řeč mezi přáteli.
+
+109
+00:08:47,900 --> 00:08:52,960
+Po předání cen udělejte
+list se čtyřmi čísly.
+
+110
+00:08:53,040 --> 00:08:57,377
+Prodané losy, přijaté
+peníze, náklady a zbytek.
+
+111
+00:08:57,457 --> 00:09:02,589
+List ukažte všem, pomůže za rok.
+
+112
+00:09:02,669 --> 00:09:07,874
+V seznamech jsou jména a
+kontakty. Pak je zničte.
+
+113
+00:09:07,954 --> 00:09:13,159
+Musí spolek uchovávat doklady?
+Zjistěte jak dlouho.
+
+114
+00:09:13,239 --> 00:09:18,372
+Shrnutí: blok a seznam
+na osobu, čísla po sobě.
+
+115
+00:09:18,452 --> 00:09:22,644
+Nejdřív peníze, pak řádek, a nakonec los.
+
+116
+00:09:22,724 --> 00:09:27,422
+Účty každý týden a zbytek před losováním.
+
+117
+00:09:27,502 --> 00:09:32,272
+Odkazy na generátor a
+kalkulátor jsou v popisku.
+
+118
+00:09:32,352 --> 00:09:37,400
+Ať se prodává a pokladna sedí napoprvé.

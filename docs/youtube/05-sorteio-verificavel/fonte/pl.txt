@@ -1,0 +1,119 @@
+001| Ktoś wyciąga karteczkę, a nagroda trafia do kuzyna prezesa.
+002| To był fart. Ale kto na sali w to uwierzy?
+003| Przy misce z karteczkami zostaje tylko słowo organizatora.
+004| W tym filmie zrobimy losowanie, które każdy powtórzy w domu.
+005| Najpierw dlaczego to działa. Potem jedna nagroda, a potem trzy.
+006| Używamy strony {t:web_sorteio}, którą ma {n:app_nome}, bez konta.
+007| Zapomnij na chwilę o komputerach i pomyśl o przepisie.
+008| Te same składniki i kroki zawsze dają to samo ciasto.
+009| Tu są trzy: które numery, ile się losuje i kod.
+010| Kroki są publiczne i spisane na stronie.
+011| Kto ma te trzy składniki, dojdzie do tego samego zwycięzcy.
+012| Ale jest tu pułapka, którą warto zrozumieć.
+013| Skoro przepis jest jawny, kto wybiera kod, może wybrać wynik.
+014| Wystarczy próbować kodów, aż wyjdzie numer kuzyna.
+015| I nikt by nie zauważył, bo rachunek się zgadza.
+016| Kod musi więc spełniać dwa warunki.
+017| Nikt nie może go wybrać, nawet organizator.
+018| I nikt nie może go znać przed końcem sprzedaży.
+019| Jest publiczna usługa, która robi właśnie to: drand.
+020| Kilka organizacji razem publikuje losową wartość w równych odstępach.
+021| Każda wartość ma numer rundy i jest dostępna dla każdego.
+022| Żaden klub, szkoła ani strona nie wybiera, co wyjdzie.
+023| Szczegół: po kliknięciu przeglądarka łączy się z tą usługą.
+024| Strona mówi o tym tutaj, zanim to zrobisz.
+025| Przykład jest zmyślony: klub kolarski z 800 losami.
+026| Nagrody: rower, kask i termos.
+027| Przed pierwszym losem klub spisuje cztery rzeczy i pokazuje wszystkim.
+028| Kto przeczyta kartkę, powtórzy losowanie bez dzwonienia.
+029| Kiedy: w niedzielę o piątej po południu, w siedzibie.
+030| Skąd kod: z drand, pobrany raz, o tej godzinie.
+031| Które numery: tylko sprzedane losy.
+032| I co z nagrodą, po którą nikt się nie zgłosi.
+033| „Tylko raz” to najważniejszy punkt na liście.
+034| Przycisk daje zawsze najnowszy kod. Kliknięcie później da inny.
+035| Klikać, aż się spodoba, to wybierać. I wracamy do początku.
+036| Pokaż metodę też temu, kto wydaje zezwolenie, przed sprzedażą.
+037| Zapytaj w urzędzie gminy: mogą być przepisy o losowaniu.
+038| Niedziela. Zanim ktoś dotknie komputera, sprzedaż się kończy.
+039| Liczymy odcinki: które numery odpadają?
+040| Klub sprzedał od 1 do 611, bez 13, który się podarł.
+041| Na stronie wpisujemy pierwszy i ostatni numer: 1 i 800.
+042| W polu {t:web_saltar}: 13, przecinek, 612 myślnik 800.
+043| Zakres zapisuje się z myślnikiem, nie po jednym.
+044| Sprzedaż z lukami? Daj sobie czas na tę listę.
+045| Niech dwie osoby sprawdzą ją z odcinkami: jedna czyta, druga odhacza.
+046| Przeczytaj listę na głos i zapytaj, czy ktoś coś poprawia.
+047| Teraz albo nigdy: późniejsza zmiana zmienia wynik.
+048| Jest inny sposób, dobry przy wielu lukach:
+049| {t:web_sorteio_lista}.
+050| Otwierasz listę losów, wybierasz kolumnę numerów i wiersze.
+051| Na przykład tylko te z wypełnioną płatnością.
+052| Lista czytana jest na twoim urządzeniu: nazwiska nie są wysyłane.
+053| Strona podaje, ile numerów bierze udział, i pokazuje coś jak pieczęć.
+054| Ogłoś też tę pieczęć: zmiana listy ją zmienia.
+055| Zacznijmy od najprostszego: jedna nagroda.
+056| W polu {t:web_sorteio_quantos} zostaje 1. Jest piąta.
+057| Klikamy raz {t:web_sorteio_drand}.
+058| W polu widać słowo drand, numer rundy i długą wartość.
+059| Na żywo? Pokaż kod wszystkim i zrób mu zdjęcie.
+060| Dopiero wtedy klikamy {t:web_sorteio_sortear}.
+061| Oto zwycięzca. Ten numer nie zależy już od nikogo na sali.
+062| Z tymi samymi danymi wyjdzie to samo. Sprawdźmy.
+063| A przy kilku nagrodach? Są dwie drogi.
+064| Najszybciej: trzy numery naraz, z jednym kodem.
+065| Wychodzą po kolei: pierwszy to pierwsza nagroda, i tak dalej.
+066| Więcej emocji: kod dla każdej nagrody.
+067| Włączamy opcję {t:web_sorteio_premios}.
+068| Przyciskiem {t:web_sorteio_premio_mais} aż do trzech.
+069| Pierwszy kod, minuta czekania, drugi kod.
+070| Tyle drand potrzebuje na nową wartość, a sala na brawa.
+071| Te godziny też ogłoś z wyprzedzeniem.
+072| Mamy trzy kody, więc losujemy.
+073| Numer, który już wygrał, nie wypadnie drugi raz.
+074| Jest rzutnik? Wpisz tytuł i kliknij ten przycisk:
+075| {t:web_palco_abrir}.
+076| Ekran odlicza i pokazuje każdy wygrany numer, nagroda po nagrodzie.
+077| Przycisk {t:web_sorteio_ler_voz} pomaga w hałaśliwej sali.
+078| A {t:web_palco_seguinte} przechodzi dalej.
+079| Są zwycięzcy. Teraz przekonać nieobecnych.
+080| Teraz to, czego nie zrobi żadna miska z karteczkami.
+081| Klikamy {t:web_copiar_ligacao} i wysyłamy na inny telefon.
+082| Link zawiera numery, listę pominiętych i kody.
+083| Ten telefon sam policzył od nowa i ma tych samych zwycięzców.
+084| Zmień jeden znak w kodzie: wynik będzie zupełnie inny.
+085| Kto nie ufa linkowi, może wpisać wszystko i kliknąć sam.
+086| A kto nie ufa stronie, przejdzie metodę w innym programie.
+087| Poradnik ma to objaśnienie gotowe do druku.
+088| Teraz rower. Jest do tego {t:web_cartao_titulo}.
+089| Wpisujemy nagrodę, wybieramy numer i wzór.
+090| Wybierz wzór jak na losach, żeby wszystko pasowało.
+091| Wychodzi strona do wyświetlenia lub druku do zdjęcia.
+092| Przed brawami porównaj los z odcinkiem.
+093| Potem {t:web_sorteio_partilhar} wysyła numery i link do grupy.
+094| Są pytania, które zawsze padają. Miej odpowiedzi.
+095| Po pierwsze: co, gdy o piątej padnie internet?
+096| Gdy drand nie odpowiada, strona informuje i można spróbować ponownie.
+097| Ustalcie wcześniej, co wtedy, np. pół godziny czekania.
+098| Nie wolno na szybko zmyślać kodu przy wszystkich.
+099| Po drugie: co z seriami A i B z tymi samymi numerami?
+100| Strona losuje numery, nie litery. 42 może należeć do dwóch osób.
+101| Najprościej: nagroda na serię, losowana po kolei.
+102| Nie drukowaliście? Numerujcie po kolei, bez serii.
+103| Po trzecie: co, gdy zwycięzcy nie ma na sali?
+104| Po to jest lista sprzedaży, z nazwiskiem i kontaktem.
+105| Nikt się nie zgłasza? Stosuj zasadę z plakatu.
+106| Nie losuj od nowa tylko po to, by skończyć wieczór.
+107| Na koniec: czym ta strona nie jest.
+108| Nie zastępuje zezwolenia i nie daje mocy prawnej.
+109| Gdzieniegdzie wymagana jest inna metoda lub komisja na miejscu.
+110| Nie wie też, co sprzedano. Ta lista musi się zgadzać.
+111| Odbiera organizatorowi możliwość wyboru.
+112| Krótko: ogłoś godzinę, zamknij listę, kod pobierz raz.
+113| I udostępnij link, by każdy mógł przeliczyć.
+114| Zrób próbę: wpisz dowolne słowo jako kod i losuj.
+115| Z pomocnikami, na komputerze i w sali losowania.
+116| Czy internet tam działa i czy ostatni rząd widzi numery?
+117| Potem wszystko skasuj, żeby nikt nie pomylił próby z losowaniem.
+118| Pełny poradnik jest w opisie. Zrób dziś próbne losowanie.
+119| W wielkim dniu zostaną ci tylko brawa do pilnowania.

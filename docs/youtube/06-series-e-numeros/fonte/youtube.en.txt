@@ -1,0 +1,24 @@
+Raffle Tickets for Several Teams: Series, Colours and Skipped Numbers
+One bundle of raffle tickets per team, each with its own letter and colour. How to leave numbers out, print more halfway through and run the draw when four tickets share the number 27.
+
+Open the raffle ticket generator: https://gerador-rifas.onrender.com/en/criar
+Guide to numbering tickets: https://gerador-rifas.onrender.com/en/como-numerar-bilhetes-de-rifa
+The draw page: https://gerador-rifas.onrender.com/en/sorteio
+Guide for clubs: https://gerador-rifas.onrender.com/en/rifas-para-clubes
+
+Chapters
+{capitulos}
+
+The table used for the draw in the example
+A-0001 to A-0100: 1 to 100
+B-0001 to B-0100: 101 to 200
+C-0001 to C-0100: 201 to 300
+D-0001 to D-0100: 301 to 400
+B-0101 to B-0150: 401 to 450
+
+Raffle rules vary: ask your local authority whether you need a permit or licence. This video is not legal advice.
+
+The club, the teams and the numbers in this video are made up.
+Subtitles in 23 languages. They are translations still waiting for a native speaker's review: if you spot a mistake, tell us in the comments.
+
+#raffletickets #sportsclub #fundraising

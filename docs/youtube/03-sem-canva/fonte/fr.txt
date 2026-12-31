@@ -1,0 +1,106 @@
+001| Ces deux billets ont été faits sans Canva et sans logiciel de dessin.
+002| Celui de gauche a pris deux minutes. Celui de droite, dix.
+003| Le premier est un dessin tout prêt : on écrit juste le texte.
+004| Le second est monté pièce par pièce, dans un éditeur du site lui-même.
+005| On va faire les deux jusqu'au bout, pour savoir lequel vous convient.
+006| L'exemple est inventé : un refuge pour animaux doit réparer son toit.
+007| Il aura une grande tombola, en porte-à-porte, et une petite, à un dîner.
+008| La grande presse. La petite demande un billet avec son propre dessin.
+009| Pour savoir lequel choisir, la réponse courte est au dernier chapitre.
+010| Avant de vendre, le refuge a demandé à la mairie s'il fallait une autorisation.
+011| Les règles changent d'un endroit à l'autre, alors faites pareil.
+012| D'abord la grande tombola. Dans le générateur, cette option de l'étape 1 :
+013| {t:web_galeria}.
+014| Il y a 25 dessins : Noël, Pâques, fêtes d'été, école et football.
+015| Il y en a aussi qui vont avec tout, avec peu de décoration.
+016| Choisissez selon l'occasion, sans penser aux couleurs : on va les changer.
+017| Pour le refuge, on prend celui-ci, qui s'appelle Solidária.
+018| Pensez à l'imprimante : un fond clair use moins d'encre qu'un foncé.
+019| Dans {t:web_galeria_tamanho}, trois tailles : 5, 8 ou 10.
+020| Avec 5, le billet est long et les lignes pour le nom sont larges.
+021| Avec 10, il est plus petit, mais il prend moitié moins de papier.
+022| Celui de 8 est entre les deux, et un peu plus haut.
+023| Il y a 250 billets à vendre aux portes. On prend 10 : 25 feuilles.
+024| Les textes. Le titre : Tombola des Museaux, et dessous le nom du refuge.
+025| L'aperçu change pendant que vous tapez. Ce que vous voyez, c'est le résultat.
+026| De 3 à 10 lots. Plus vous en mettez, plus la lettre est petite.
+027| On en met trois : un week-end à la campagne, un dîner et des fruits.
+028| On choisit la date du tirage et on écrit le prix de chaque billet.
+029| Si tout reste vide, le site propose d'utiliser les textes d'exemple.
+030| Lisez la question. Personne ne veut vendre des lots inventés.
+031| Regardez : le numéro est déjà deux fois, au talon et sur la grande partie.
+032| Les lignes pour le nom et le téléphone sont là aussi.
+033| Le talon, la partie de gauche, reste chez le vendeur.
+034| C'est bon. On clique sur {t:web_galeria_usar}.
+035| Le dessin devient votre modèle, et l'étape 2 est faite.
+036| Donnons-lui maintenant le visage du refuge.
+037| Dans {t:web_cor_numeros}, on prend un bleu foncé, celui du logo.
+038| Évitez le jaune et l'orange clair, qui se lisent mal le soir.
+039| Et pour une impression en noir et blanc, laissez cette couleur.
+040| Puis on ajoute le {c:web_logotipo} : PNG ou JPG, jusqu'à 2 Mo.
+041| Un PNG sans fond est idéal : pas de carré blanc autour.
+042| La position est automatique : le site cherche un endroit libre.
+043| Choisissez un des quatre coins, et agrandissez ou réduisez l'image.
+044| L'image sort sur tous les billets, pas seulement le premier de la feuille.
+045| Si elle cache un numéro, une alerte apparaît. Réduisez-la ou changez de coin.
+046| Ne laissez jamais passer : un numéro caché, c'est un billet inutilisable.
+047| Les numéros : de 1 à 250. Le résumé annonce 25 feuilles de papier.
+048| Activons aussi {t:web_marcas}, qui montrent où couper.
+049| On ouvre l'aperçu et on lit un billet d'un bout à l'autre.
+050| Le nom du refuge est bien écrit ? La date est bonne ? Et le prix ?
+051| On nomme le fichier, on clique sur {t:gerar} et on télécharge.
+052| Et voilà. Depuis le début, quelques minutes seulement.
+053| Si ça vous suffit, arrêtez la vidéo et allez imprimer.
+054| Mais ces dessins ne permettent pas une chose : déplacer les éléments.
+055| Pour le dîner, le refuge veut un billet avec la photo du chien de la maison.
+056| Sous la galerie, il y a un lien vers l'{t:web_editor}.
+057| L'éditeur s'ouvre avec un billet déjà monté, ce qui épargne du travail.
+058| Titre, deux lots, la date, le numéro et un talon.
+059| Chaque chose visible est un élément, et chacun se modifie à part.
+060| Juste des textes, rectangles, lignes, images et le numéro. C'est tout.
+061| On clique sur le titre et, à côté, on change texte, taille et couleur.
+062| On écrit Dîner du Toit, et on agrandit un peu la lettre.
+063| Pareil pour le nom du refuge, les lots et la date.
+064| Pour déplacer un élément, il suffit de le faire glisser.
+065| Sur téléphone, choisissez l'élément dans cette liste, sans le viser.
+066| Il manque un troisième lot. On choisit le deuxième et un bouton :
+067| {t:web_editor_duplicar}. La copie apparaît à côté, il reste le texte à changer.
+068| Maintenant la photo du chien, avec le bouton image.
+069| Ici, la limite est de 1 Mo, donc prenez une petite photo.
+070| Si elle cache le texte, cliquez sur {t:web_editor_tras} jusqu'à la placer.
+071| Les éléments s'empilent comme des feuilles : certains passent au-dessus.
+072| Enfin, on choisit le rectangle du talon et on change sa couleur.
+073| Deux ou trois couleurs suffisent. Un billet se lit en main, souvent vite.
+074| Une erreur ? {t:web_editor_desfazer} revient en arrière, pas à pas.
+075| Dans l'éditeur, une règle, une seule, ne doit pas être enfreinte.
+076| 0001 doit apparaître une fois, ou deux si le billet a un talon.
+077| C'est lui que le générateur remplacera par les vrais numéros.
+078| Voyez ce qui se passe si j'ajoute un troisième numéro.
+079| Un message apparaît, et le bouton pour utiliser le dessin ne marche plus.
+080| On retire le numéro en trop, et tout redevient normal.
+081| Dans les autres textes, attention aux chiffres qui commencent par zéro.
+082| Un téléphone avec 000 au milieu ressemble au numéro du billet.
+083| Écrivez-le d'un bloc, sans espaces, et le problème disparaît.
+084| Le billet est prêt. On clique sur {t:web_galeria_usar}.
+085| Retour au générateur, et la suite, vous la connaissez.
+086| L'étape 1 a notre dessin, et l'étape 2 est déjà faite.
+087| Il y a 120 billets, cinq par feuille. Soit 24 feuilles.
+088| On active {t:web_marcas}, on nomme le fichier et on génère.
+089| Et comme c'était du travail, cliquons sur {t:web_guardados_guardar}.
+090| Tout reste dans votre navigateur, pour un autre dîner.
+091| Imprimez une feuille à 100 %, sans ajuster à la page, et coupez un billet.
+092| C'est là qu'on voit si la photo est sombre ou floue.
+093| Lisez-le à bout de bras. Sinon, la lettre est trop petite.
+094| Alors, lequel est pour vous ?
+095| La galerie si vous êtes pressé ou voulez juste écrire et imprimer.
+096| Texte, couleur des numéros, logo, et vous avez des billets aujourd'hui.
+097| C'est ce qui suffit à la plupart des tombolas, sans aucune honte.
+098| L'éditeur si vous voulez déplacer les éléments ou ajouter une photo.
+099| Partez toujours de l'exemple, pas d'une feuille blanche.
+100| Comptez dix minutes, et quelques-unes pour le montrer à quelqu'un.
+101| Une autre personne voit tout de suite l'erreur qu'on ne voit plus.
+102| En cas de doute, la galerie. En deux minutes, vous saurez si ça suffit.
+103| Dans les deux cas, le numéro est au talon et sur le billet, identique.
+104| Dans la description, la page de tous les dessins, classés par occasion.
+105| Quand vos billets sont prêts, voyez comment bien les imprimer et couper.
+106| C'est la prochaine vidéo. À tout de suite.

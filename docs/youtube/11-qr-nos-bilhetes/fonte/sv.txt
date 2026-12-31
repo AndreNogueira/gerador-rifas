@@ -1,0 +1,116 @@
+001| Den här lotten har en liten ruta i hörnet. Jag riktar kameran mot den.
+002| Mobilen visar {t:web_qr_valido} och lottnumret.
+003| I den här videon sätter vi en sådan kod på varje lott.
+004| Och ser vad sidan bekräftar, så du kan förklara för köparna.
+005| Vi använder appen {n:app_nome}, i webbläsaren, utan konto.
+006| Påhittat: en kör säljer 400 lotter till en resa.
+007| Vi börjar i slutet: sidan på köparens mobil.
+008| Överst står {t:web_qr_valido}.
+009| Det betyder att den här sajten gav ut koden till den här lotten.
+010| Sedan numret. Det måste stämma med det tryckta.
+011| Samma nummer som på säljarens talong.
+012| Vid serier syns även bokstaven före numret.
+013| Sedan lotteriets namn och {t:web_qr_id}. Mer om det strax.
+014| Och om någon ändrar ett tecken i koden?
+015| Då svarar sidan {t:web_qr_invalido}.
+016| Varje kod har sajtens signatur. Mixtrar man går den sönder.
+017| Ett påhittat nummer går alltså inte för sajtens kod.
+018| Sidan visas på mobilens språk, om det är ett av de 23.
+019| Och den är lätt: öppnas snabbt även med dålig täckning.
+020| Testa med din mobil när första lotten är utskriven.
+021| Köparen installerar och skriver inget. Kameran räcker.
+022| Under resultatet finns en notis värd att läsa i lugn och ro.
+023| Koden bevisar inte att lotten är betald eller har vunnit.
+024| Det avgör arrangören och står i försäljningslistan.
+025| Den skiljer heller inte original från kopia.
+026| En kopierad eller efterliknad lott visar samma kod.
+027| Vid tvivel bestämmer arrangören.
+028| Vid dragningen, jämför numret med talong och namn i listan.
+029| Spara talonger och lista tills vinsten är utlämnad.
+030| Nu vet du vad som syns på köparens mobil.
+031| Vi gör körens lotter. Först designen.
+032| QR-koden funkar när mallen har en enda lott som upprepas.
+033| Det gäller sajtens designer och en enskild lott från Canva.
+034| Har din PDF redan ett helt ark visas inte valet.
+035| Exportera då en lott och låt generatorn fylla arket.
+036| Tänk på koden redan vid storleken: den behöver luft.
+037| Med 5 lotter per ark finns gott om plats, med 10 blir det trångt.
+038| Vi skriver titeln Körlotteriet, vinsterna och datumet.
+039| Och klickar på {t:web_galeria_usar}.
+040| I nummersteget skriver vi 1 till 400.
+041| Lite längre ner finns rutan vi söker.
+042| Den heter {t:web_qr}.
+043| Du behöver inte göra koder på andra sajter. Det är fixat.
+044| Kryssa i, så syns en kod på varje lott i förhandsvisningen.
+045| De ser lika ut men är inte det: var och en har sitt nummer.
+046| I {t:web_qr_posicao} letar {t:web_precario_auto} upp en ledig plats.
+047| Eller välj ett av lottens fyra hörn.
+048| Se: en jättekod i hörnet där numret redan står.
+049| Sidan varnar att den täcker ett nummer. Tillbaka till automatiskt.
+050| I {t:web_qr_tamanho} väljer du hur stor den blir.
+051| Lägger du in körens logga, kolla att båda får plats.
+052| För liten, och äldre kameror får svårt.
+053| För stor, och den tar plats från vinster och datum.
+054| Osäker? Gör den lite större. Vi testar på papper snart.
+055| Ett fält till: {t:web_qr_id}.
+056| Åtta tecken som sajten skapar för ditt lotteri.
+057| Vad för? Tänk två jullotterier i samma by.
+058| Körens och scouternas, båda med lott 25.
+059| Samma namn och liknande nummer. Id-koden skiljer.
+060| Det hjälper bara om folk vet vilken som är er.
+061| Skriv den på affischen och på körens sida.
+062| Den som skannar jämför och ser om det är samma lotteri.
+063| Spara den säkert, du kan behöva den igen.
+064| Blir en bunt blöt, skapa bara de numren igen.
+065| För lika koder, samma namn och samma id-kod.
+066| {t:web_qr_id_novo} ger en ny. Bara för ett annat lotteri.
+067| Sista steget, som verkar minst viktigt.
+068| Filnamnet: stanna upp en sekund.
+069| Namnet visas på kodsidan som lotteriets namn.
+070| Välj ett köparen känner igen: Körlotteriet, inte ”test 2”.
+071| Accenter försvinner i koden, och namnet kapas vid tjugo tecken.
+072| Med QR går högst 10 000 nummer per beställning.
+073| Mer? Gör två: 1 till 10 000, och sedan resten.
+074| Samma namn och id-kod i båda.
+075| Våra 400 är långt ifrån. Vi klickar på {t:gerar}.
+076| Vi laddar ner och öppnar första filen.
+077| Innan vi går klickar vi på {t:web_guardados_guardar}.
+078| Alla val sparas, även QR och id-koden.
+079| Bara i den här webbläsaren, så skriv upp id-koden.
+080| Det som läses på skärmen läses inte alltid på papper. Testa.
+081| Skriv ut första arket i verklig storlek på rätt skrivare.
+082| Läs av med två mobiler, en av dem äldre.
+083| Testa även på kvällen, i festens ljus.
+084| Stämmer numret på sidan med det tryckta?
+085| Går det inte, kolla tre saker i tur och ordning.
+086| Storleken: förstora och skriv ut testarket igen.
+087| Bläcket: kladdig eller blek kod går inte att läsa.
+088| Klippet: saxen får inte ta något av rutan.
+089| Spara testlotten för att jämföra senare.
+090| Ska ett tryckeri göra det, ta med arket och be om ett likadant prov.
+091| Koden är nyttig bara om folk vet att den finns.
+092| Många tror att rutan är reklam.
+093| Skriv på affischen: rikta kameran mot koden på din lott.
+094| Visa gärna med en lott. Det tar tio sekunder.
+095| Lär säljarna säga kort vad den är till för.
+096| Till exempel: koden kommer från sajten där vi gjorde lotteriet.
+097| Den visar nummer och namn att jämföra med pappret.
+098| Och säg att den inte bevisar betalning: det står i listan.
+099| Resten finns kvar på talonger och lista.
+100| Där står vem som köpt varje nummer och vem som betalat.
+101| Koden kommer till nytta även på {t:web_cartao_titulo}.
+102| Efter dragningen gör sidan ett blad med vinst och nummer.
+103| Skriver du lotteriets namn får kortet QR-koden.
+104| Använd samma namn och id-kod som på lotterna.
+105| De i salen riktar kameran mot skärmen och läser numret.
+106| Ett fint fotoögonblick, med vinsten bredvid.
+107| En koll innan alla ark går till skrivaren.
+108| QR är på och täcker inget nummer, vinst eller datum.
+109| Namnet är det köparen känner till.
+110| Id-koden är sparad och står på affischen.
+111| Numren går från första till sista, utan luckor.
+112| Testarket lästes av två mobiler.
+113| Och tillståndet: fråga kommunen.
+114| I beskrivningen finns länkar till generatorn och nummerguiden.
+115| På kanalen finns en video om en dragning alla kan kontrollera.
+116| Tills dess, lycka till.

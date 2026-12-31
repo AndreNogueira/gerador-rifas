@@ -1,0 +1,570 @@
+1
+00:00:00,000 --> 00:00:06,521
+Biletul ăsta are un pătrățel în
+colț. Îndrept camera spre el.
+
+2
+00:00:07,021 --> 00:00:12,561
+Telefonul a deschis o pagină:
+„Cod valid” și numărul biletului.
+
+3
+00:00:12,641 --> 00:00:17,957
+În videoclip vedem cum pui un asemenea
+cod pe fiecare bilet de tombolă.
+
+4
+00:00:18,037 --> 00:00:22,903
+Și vedem ce confirmă pagina,
+ca să explici cumpărătorilor.
+
+5
+00:00:22,983 --> 00:00:27,025
+Folosim Generator de tombolă,
+în browser, fără cont.
+
+6
+00:00:27,105 --> 00:00:34,300
+Exemplul e inventat: un cor vinde 400
+de bilete ca să plătească o excursie.
+
+7
+00:00:34,800 --> 00:00:39,881
+Începem cu sfârșitul: pagina
+care se deschide la cumpărător.
+
+8
+00:00:39,961 --> 00:00:42,648
+Primul rând spune „Cod valid”.
+
+9
+00:00:42,728 --> 00:00:47,809
+Înseamnă că acest site a emis
+codul, pentru acest bilet.
+
+10
+00:00:47,889 --> 00:00:53,868
+Al doilea rând e numărul. Compară-l
+cu cel tipărit: trebuie să fie la fel.
+
+11
+00:00:53,948 --> 00:00:58,281
+E același număr de pe taloan,
+din partea vânzătorului.
+
+12
+00:00:58,361 --> 00:01:03,068
+Dacă tombola are serii, apare
+și litera, înaintea numărului.
+
+13
+00:01:03,148 --> 00:01:09,579
+Apoi numele tombolei și „Identificatorul
+tombolei”. Ajungem și acolo.
+
+14
+00:01:09,659 --> 00:01:15,273
+Și dacă cineva schimbă o
+literă sau o cifră din cod?
+
+15
+00:01:15,773 --> 00:01:20,630
+Pagina răspunde altfel:
+„Cod invalid sau modificat”.
+
+16
+00:01:20,710 --> 00:01:26,688
+Fiecare cod are o semnătură a site-ului.
+Dacă-l modifici, se strică.
+
+17
+00:01:26,768 --> 00:01:32,625
+Așa, un număr scris la întâmplare
+nu trece drept cod al site-ului.
+
+18
+00:01:32,705 --> 00:01:37,636
+Pagina apare în limba telefonului,
+dacă e una dintre cele 23.
+
+19
+00:01:37,716 --> 00:01:42,648
+Și e ușoară: se deschide repede,
+chiar cu semnal slab.
+
+20
+00:01:42,728 --> 00:01:48,183
+Încearcă cu telefonul tău,
+când ai primul bilet tipărit.
+
+21
+00:01:48,263 --> 00:01:54,400
+Cumpărătorul nu instalează și
+nu scrie nimic. Ajunge camera.
+
+22
+00:01:54,900 --> 00:02:00,057
+Sub rezultat e un avertisment,
+care merită citit cu atenție.
+
+23
+00:02:00,137 --> 00:02:04,659
+Codul nu dovedește că biletul a
+fost plătit, nici că a câștigat.
+
+24
+00:02:04,739 --> 00:02:09,420
+Asta ține de organizator și
+rămâne în lista vânzărilor.
+
+25
+00:02:09,500 --> 00:02:12,990
+Nici nu deosebește originalul de o copie.
+
+26
+00:02:13,070 --> 00:02:18,941
+Un bilet copiat la xerox,
+sau refăcut de altul, arată același cod.
+
+27
+00:02:19,021 --> 00:02:23,464
+De aceea, la îndoială,
+decide organizatorul.
+
+28
+00:02:23,544 --> 00:02:29,177
+La tragere, compară numărul cu
+taloanul și cu numele din listă.
+
+29
+00:02:29,257 --> 00:02:35,200
+Păstrează taloanele și
+lista până e predat premiul.
+
+30
+00:02:35,700 --> 00:02:39,900
+Acum știi ce va apărea pe
+telefonul cumpărătorului.
+
+31
+00:02:39,980 --> 00:02:44,492
+Facem biletele corului. Întâi, modelul.
+
+32
+00:02:44,572 --> 00:02:50,251
+Codul QR merge când șablonul e
+un singur bilet repetat pe foaie.
+
+33
+00:02:50,331 --> 00:02:56,399
+E cazul modelelor de pe site și
+al unui bilet unic făcut în Canva.
+
+34
+00:02:56,479 --> 00:03:01,536
+Dacă PDF-ul tău are deja foaia
+întreagă, opțiunea nu apare.
+
+35
+00:03:01,616 --> 00:03:06,750
+Atunci exportă un singur bilet și
+lasă generatorul să umple foaia.
+
+36
+00:03:06,830 --> 00:03:12,587
+La mărime, gândește-te deja
+la cod: are nevoie de spațiu.
+
+37
+00:03:12,667 --> 00:03:18,502
+Cu 5 bilete pe foaie e loc destul.
+Cu 10, totul e mai înghesuit.
+
+38
+00:03:18,582 --> 00:03:23,638
+Scriem titlul, Tombola Corului,
+premiile și data tragerii.
+
+39
+00:03:23,718 --> 00:03:28,020
+Și apăsăm „Folosește acest șablon”.
+
+40
+00:03:29,520 --> 00:03:34,600
+La pasul numerelor, scriem de la 1 la 400.
+
+41
+00:03:35,100 --> 00:03:38,592
+Puțin mai jos e căsuța pe care o căutăm.
+
+42
+00:03:38,672 --> 00:03:43,962
+Se numește „Cod QR de
+verificare pe fiecare bilet”.
+
+43
+00:03:44,462 --> 00:03:49,193
+Nu trebuie să faci coduri
+pe alt site. E rezolvat.
+
+44
+00:03:49,273 --> 00:03:54,514
+Bifăm, și în previzualizare
+apare un cod pe fiecare bilet.
+
+45
+00:03:54,594 --> 00:03:59,543
+Par la fel, dar nu sunt:
+fiecare are numărul lui.
+
+46
+00:03:59,623 --> 00:04:04,281
+La „Poziția codului QR”, opțiunea
+„Automat” caută un loc liber.
+
+47
+00:04:04,361 --> 00:04:08,144
+Dacă preferi, alege unul
+din cele patru colțuri.
+
+48
+00:04:08,224 --> 00:04:13,465
+Uite cu un cod uriaș,
+în colțul unde e deja numărul.
+
+49
+00:04:13,545 --> 00:04:19,630
+Site-ul avertizează că acoperă
+un număr. Revenim la automat.
+
+50
+00:04:19,710 --> 00:04:22,983
+La „Dimensiunea codului QR”
+hotărăști cât loc ocupă.
+
+51
+00:04:23,063 --> 00:04:28,304
+Dacă pui și sigla corului, vezi să
+încapă amândouă fără să se atingă.
+
+52
+00:04:28,384 --> 00:04:33,261
+Prea mic, și camerele
+vechi îl citesc greu.
+
+53
+00:04:33,341 --> 00:04:38,363
+Prea mare, și ia locul premiilor
+și datei, care contează și ele.
+
+54
+00:04:38,443 --> 00:04:44,900
+Dacă eziți, fă-l puțin mai
+mare. Îl testăm pe hârtie.
+
+55
+00:04:45,400 --> 00:04:49,373
+Mai e de explicat câmpul:
+„Identificatorul tombolei”.
+
+56
+00:04:49,453 --> 00:04:54,221
+Sunt opt litere și cifre pe care
+site-ul le creează pentru tombola ta.
+
+57
+00:04:54,301 --> 00:04:59,546
+La ce bun? Gândește-te la două
+tombole de Crăciun în același sat.
+
+58
+00:04:59,626 --> 00:05:04,951
+Una e a corului, alta a cercetașilor,
+și ambele au biletul 25.
+
+59
+00:05:05,031 --> 00:05:10,196
+Același nume și numere asemănătoare.
+Identificatorul diferă.
+
+60
+00:05:10,276 --> 00:05:14,727
+Dar ajută doar dacă
+lumea știe care e al tău.
+
+61
+00:05:14,807 --> 00:05:19,813
+Scrie-l pe afiș și pe
+pagina corului, la vedere.
+
+62
+00:05:19,893 --> 00:05:26,218
+Cine citește codul compară cele
+două și vede dacă e aceeași tombolă.
+
+63
+00:05:26,298 --> 00:05:31,225
+Și păstrează-l bine,
+că îți mai poate trebui.
+
+64
+00:05:31,305 --> 00:05:35,993
+Dacă se udă un teanc, revii pe
+site și generezi doar acele numere.
+
+65
+00:05:36,073 --> 00:05:42,351
+Ca să iasă la fel, folosește
+același nume și identificator.
+
+66
+00:05:42,431 --> 00:05:48,700
+Butonul „Creați altul” face unul
+nou, doar pentru altă tombolă.
+
+67
+00:05:49,200 --> 00:05:53,279
+Mai rămâne ultimul pas, care
+pare cel mai puțin important.
+
+68
+00:05:53,359 --> 00:05:58,042
+Am ajuns la numele fișierelor,
+și aici merită să stai o secundă.
+
+69
+00:05:58,122 --> 00:06:02,805
+Numele ăsta apare pe pagina
+codului, ca nume al tombolei.
+
+70
+00:06:02,885 --> 00:06:08,325
+Pune un nume ușor de recunoscut:
+Tombola Corului, nu „test 2”.
+
+71
+00:06:08,405 --> 00:06:13,240
+În cod se pierd diacriticele,
+iar numele se taie la douăzeci de litere.
+
+72
+00:06:13,320 --> 00:06:18,608
+Cu QR există o limită de
+10 000 de numere pe cerere.
+
+73
+00:06:18,688 --> 00:06:24,127
+Peste, faci două cereri:
+1–10 000, apoi restul.
+
+74
+00:06:24,207 --> 00:06:27,681
+La amândouă, același
+nume și identificator.
+
+75
+00:06:27,761 --> 00:06:34,251
+Cele 400 ale noastre sunt departe
+de asta. Apăsăm „Generează PDF-uri”.
+
+76
+00:06:36,751 --> 00:06:40,300
+Descărcăm fișierele și
+îl deschidem pe primul.
+
+77
+00:06:40,380 --> 00:06:44,686
+Înainte de ieșire, apăsăm
+„Salvează pentru data viitoare”.
+
+78
+00:06:44,766 --> 00:06:49,676
+Se salvează toate opțiunile,
+inclusiv QR și identificatorul.
+
+79
+00:06:49,756 --> 00:06:56,700
+Doar în acest browser:
+notează identificatorul și separat.
+
+80
+00:06:57,200 --> 00:07:02,267
+Un cod citit pe ecran poate să nu
+meargă pe hârtie. Testează mereu.
+
+81
+00:07:02,347 --> 00:07:07,567
+Tipărește prima foaie la
+dimensiune reală, pe imprimanta ta.
+
+82
+00:07:07,647 --> 00:07:12,560
+Citește-l cu două telefoane
+diferite, unul mai vechi.
+
+83
+00:07:12,640 --> 00:07:18,672
+Încearcă și seara,
+cu lumina de la petrecere.
+
+84
+00:07:19,172 --> 00:07:24,161
+Verifică dacă numărul din
+pagină e cel tipărit pe bilet.
+
+85
+00:07:24,241 --> 00:07:28,309
+Dacă nu se citește, verifică
+trei lucruri, în ordinea asta.
+
+86
+00:07:28,389 --> 00:07:33,533
+Mărimea: mărește-l în
+generator și retipărește proba.
+
+87
+00:07:33,613 --> 00:07:37,834
+Cerneala: un cod întins sau
+prea palid nu se citește.
+
+88
+00:07:37,914 --> 00:07:43,789
+Și tăietura: foarfeca nu
+trebuie să ia din pătrat.
+
+89
+00:07:43,869 --> 00:07:49,704
+Păstrează biletul de probă,
+să-l compari cu următoarele.
+
+90
+00:07:49,784 --> 00:07:56,120
+La tipografie, du foaia asta
+și cere o probă identică.
+
+91
+00:07:56,200 --> 00:08:00,710
+Codul ajută doar dacă
+lumea știe că e acolo.
+
+92
+00:08:00,790 --> 00:08:04,825
+Mulți văd pătratul și cred că e reclamă.
+
+93
+00:08:04,905 --> 00:08:10,206
+Pune pe afiș: îndreaptă camera
+spre codul biletului tău.
+
+94
+00:08:10,286 --> 00:08:15,983
+Poți arăta și cum se face,
+cu biletul în mână. Zece secunde.
+
+95
+00:08:16,063 --> 00:08:21,364
+Și învață vânzătorii să spună
+pe scurt la ce folosește.
+
+96
+00:08:21,444 --> 00:08:27,062
+De exemplu: arată că acest cod vine
+de pe site-ul unde am făcut tombola.
+
+97
+00:08:27,142 --> 00:08:31,968
+Și arată numărul și numele
+tombolei, de comparat cu hârtia.
+
+98
+00:08:32,048 --> 00:08:37,716
+Și spune și că nu dovedește
+plata: asta e în listă.
+
+99
+00:08:37,796 --> 00:08:43,335
+Restul muncii rămâne unde a fost
+mereu: la taloane și în listă.
+
+100
+00:08:43,415 --> 00:08:49,820
+Acolo scrie cine a cumpărat
+fiecare număr și cine a plătit.
+
+101
+00:08:49,900 --> 00:08:55,649
+Mai e un loc unde codul ajută:
+„Cardul câștigătorului”.
+
+102
+00:08:55,729 --> 00:09:00,986
+După tragere, site-ul face o
+pagină cu premiul și numărul.
+
+103
+00:09:01,066 --> 00:09:05,995
+Dacă scrii numele tombolei,
+cardul are și codul QR.
+
+104
+00:09:06,075 --> 00:09:10,428
+Folosește același nume și
+identificator ca la bilete.
+
+105
+00:09:10,508 --> 00:09:16,340
+Cei din sală îndreaptă camera
+spre ecran și citesc numărul.
+
+106
+00:09:16,420 --> 00:09:22,600
+E un moment bun pentru poză,
+cu premiul alături.
+
+107
+00:09:23,100 --> 00:09:27,824
+Să recapitulăm, înainte să trimitem
+toate colile la imprimantă.
+
+108
+00:09:27,904 --> 00:09:32,781
+QR-ul e activ și nu acoperă
+numărul, premiile sau data.
+
+109
+00:09:32,861 --> 00:09:36,060
+Numele tombolei e cel pe
+care îl știe cumpărătorul.
+
+110
+00:09:36,140 --> 00:09:39,873
+Identificatorul e salvat și scris pe afiș.
+
+111
+00:09:39,953 --> 00:09:44,144
+Numerele merg de la primul
+la ultimul, fără goluri.
+
+112
+00:09:44,224 --> 00:09:47,652
+Foaia de probă a fost
+citită de două telefoane.
+
+113
+00:09:47,732 --> 00:09:53,837
+Și autorizația e rezolvată.
+Întreabă la primărie.
+
+114
+00:09:53,917 --> 00:09:59,099
+În descriere sunt linkurile spre
+generator și ghidul de numerotare.
+
+115
+00:09:59,179 --> 00:10:04,895
+Pe canal e și un videoclip despre tragere,
+ca oricine s-o poată verifica.
+
+116
+00:10:04,975 --> 00:10:08,000
+Până atunci, spor la vândut.

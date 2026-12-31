@@ -98,6 +98,12 @@ def test_a_pagina_confirma_um_codigo_emitido_com_o_aviso_e_sem_indexar(c, monkey
     assert "Código válido" in sem_evento and "Rifa:" not in sem_evento
 
 
+def test_a_pagina_mostra_o_sufixo_como_esta_no_bilhete(c, monkeypatch):
+    monkeypatch.setenv("VERIFICACAO_CHAVE", CHAVE)
+    r = c.get(f"/V/{_codigo(numero='0003-X')}", headers={"Accept-Language": "pt"})
+    assert r.status_code == 200 and "Bilhete A-0003-X<" in r.text
+
+
 @pytest.mark.parametrize("codigo", ["", "LIXO", "AAAA.BBBB", "MFRGG.AAAAAAAAAAAAAAAA", "A" * 200])
 def test_um_codigo_invalido_ou_alterado_nao_valida(c, monkeypatch, codigo):
     monkeypatch.setenv("VERIFICACAO_CHAVE", CHAVE)

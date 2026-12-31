@@ -90,6 +90,12 @@ CHAVES: dict[str, dict[str, str]] = {
         "id": "Tandai nomor undian yang terisi, bagikan gambar nomor yang tersedia di WhatsApp, lalu undi di akhir. Nama tetap di perangkat Anda. Gratis.",
         "vi": "Đánh dấu các số đã có người, chia sẻ hình ảnh các số còn trống qua WhatsApp và bốc thăm khi kết thúc. Tên nằm trên thiết bị của bạn. Miễn phí.",
     },
+    "d_crachas": {
+        "ca": "Enganxeu una llista de noms i baixeu acreditacions, diplomes o targetes de taula en un sol PDF A4, a punt per imprimir. Gratuït, sense registre.",
+        "uk": "Вставте список імен і завантажте бейджі, грамоти або картки на стіл одним PDF A4, готовим до друку та нарізання. Безкоштовно, без реєстрації.",
+        "id": "Tempel daftar nama dan unduh tanda nama, sertifikat, atau kartu meja dalam satu PDF A4 yang siap dicetak dan dipotong. Gratis, tanpa daftar.",
+        "vi": "Dán danh sách tên và tải thẻ tên, giấy khen hoặc bảng tên để bàn trong một tệp PDF A4, sẵn để in và cắt. Miễn phí, không cần đăng ký.",
+    },
     "d_cartaz": {
         "ca": "Feu el cartell d'una festa: títol, data, hora, lloc, programa i un codi QR opcional per a qualsevol enllaç que vulgueu. PDF gratuït, en A4, A3 o A2.",
         "uk": "Складіть афішу свята: назва, дата, час, місце, програма і необов'язковий QR-код на будь-яке посилання. Безкоштовний PDF, у A4, A3 або A2.",

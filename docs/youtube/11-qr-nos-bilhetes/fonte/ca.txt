@@ -1,0 +1,116 @@
+001| Aquesta butlleta té un quadradet al cantó. Hi apunto la càmera.
+002| El mòbil ha obert una pàgina que diu {t:web_qr_valido} i el número.
+003| En aquest vídeo posem un codi així a cada butlleta d'una rifa.
+004| I veiem què confirma la pàgina, per explicar-ho a qui compra.
+005| Fem servir el {n:app_nome}, al navegador, sense compte.
+006| L'exemple és inventat: una coral ven 400 butlletes per pagar un viatge.
+007| Comencem pel final: la pàgina que s'obre al mòbil de qui compra.
+008| La primera línia diu {t:web_qr_valido}.
+009| Vol dir que aquest web ha emès el codi, per a aquesta butlleta.
+010| La segona és el número. Compareu-lo amb l'imprès: han de ser iguals.
+011| És el mateix número que el del taló, al costat de qui ha venut.
+012| Si hi ha sèries, la lletra també surt, abans del número.
+013| Després, el nom. Aviat veurem l'{t:web_qr_id}.
+014| I si algú canvia una lletra o una xifra del codi?
+015| La pàgina respon diferent: {t:web_qr_invalido}.
+016| Cada codi porta una signatura del web. Si el toquen, es trenca.
+017| Així, un número escrit a l'atzar no passa per codi del web.
+018| La pàgina surt en la llengua del mòbil, si és una de les 23 del web.
+019| I és lleugera: s'obre ràpid, fins i tot amb poca cobertura.
+020| Proveu-ho amb el vostre mòbil, quan tingueu la primera impresa.
+021| Qui compra no instal·la ni escriu res. N'hi ha prou amb la càmera.
+022| Sota el resultat hi ha un avís, que convé llegir amb calma.
+023| El codi no prova que la butlleta s'hagi pagat, ni que hagi guanyat.
+024| Això és de qui organitza, i queda a la llista de vendes.
+025| Tampoc distingeix l'original d'una còpia.
+026| Una butlleta fotocopiada, o refeta per algú altre, mostra el mateix codi.
+027| Per això, en cas de dubte, decideix l'organització.
+028| Al sorteig, compareu el número amb el taló i el nom de la llista.
+029| Guardeu talons i llista fins que s'hagi lliurat el premi.
+030| Ja sabeu què sortirà al mòbil de qui compra.
+031| Fem les butlletes de la coral. Primer, el disseny.
+032| El codi QR funciona si la plantilla és una butlleta repetida al full.
+033| És el cas dels dissenys del web i d'una sola butlleta feta a Canva.
+034| Si el PDF ja porta tot el full muntat, l'opció no surt.
+035| En aquest cas, exporteu una sola butlleta i que el generador ompli el full.
+036| Sobre la mida, penseu ja en el codi: necessita espai.
+037| Amb 5 butlletes per full sobra lloc. Amb 10, tot va més just.
+038| Escrivim el títol, Rifa de la Coral, els premis i la data del sorteig.
+039| I cliquem {t:web_galeria_usar}.
+040| Al pas dels números, escrivim de l'1 al 400.
+041| Una mica més avall hi ha la casella que busquem.
+042| Es diu {t:web_qr}.
+043| No cal crear codis en un altre web. Ja està resolt.
+044| Marquem la casella, i surt un codi a cada butlleta de la mostra.
+045| Semblen iguals, però no: cada un porta el seu número.
+046| A {t:web_qr_posicao}, l'opció {t:web_precario_auto} busca un espai lliure.
+047| Si ho preferiu, trieu un dels quatre cantons.
+048| Mireu amb un codi enorme, al cantó on ja hi ha el número.
+049| El web avisa que tapa un número. Tornem a l'automàtic.
+050| A {t:web_qr_tamanho} decidiu quant espai ocupa.
+051| Si poseu també el logotip de la coral, mireu que no es toquin.
+052| Massa petit, i les càmeres antigues costen de llegir-lo.
+053| Massa gran, i treu lloc als premis i a la data, que també compten.
+054| Si dubteu, feu-lo una mica més gran. El provarem en paper.
+055| Falta explicar aquest camp: {t:web_qr_id}.
+056| Són vuit lletres i xifres que el web crea per a la vostra rifa.
+057| Per a què? Imagineu dues rifes de Nadal al mateix poble.
+058| Una és de la coral, l'altra dels escoltes, i totes dues tenen la 25.
+059| Mateix nom i números semblants. L'identificador és diferent.
+060| Però només serveix si la gent sap quin és el vostre.
+061| Escriviu-lo al cartell i a la pàgina de la coral, ben visible.
+062| Qui llegeix el codi compara i veu si és la mateixa rifa.
+063| I guardeu-lo en un lloc segur, que encara us pot caldre.
+064| Si un feix es mulla, torneu al web i genereu només aquells números.
+065| Perquè surtin iguals, mateix nom i mateix identificador.
+066| El botó {t:web_qr_id_novo} en fa un de nou, per a una altra rifa.
+067| Falta l'últim pas, que sembla el menys important.
+068| Arribem al nom dels fitxers, i aquí convé parar un segon.
+069| És el nom que surt a la pàgina del codi, com a nom de la rifa.
+070| Poseu un nom reconeixible: Rifa de la Coral, no «prova 2».
+071| Els accents es perden al codi, i el nom es talla a les vint lletres.
+072| Amb QR hi ha un límit de 10 000 números per petició.
+073| Per a més, feu dues peticions: de l'1 al 10 000, i la resta.
+074| A totes dues, el mateix nom i identificador.
+075| Els nostres 400 en queden lluny. Cliquem {t:gerar}.
+076| Baixem els fitxers i obrim el primer.
+077| Abans de sortir, cliquem {t:web_guardados_guardar}.
+078| Queden desades totes les opcions, amb el QR i l'identificador.
+079| Només en aquest navegador: apunteu l'identificador a part.
+080| Un codi que es llegeix a la pantalla pot fallar en paper. Proveu-lo.
+081| Imprimiu el primer full a mida real, a la impressora que fareu servir.
+082| Llegiu-lo amb dos mòbils diferents, un dels quals sigui antic.
+083| Proveu-ho també de nit, amb la llum de la festa.
+084| Mireu que el número de la pàgina sigui el que hi ha imprès.
+085| Si la lectura falla, mireu tres coses, en aquest ordre.
+086| La mida: feu-lo més gran al generador i reimprimiu la prova.
+087| La tinta: un codi emborronat o massa clar no es llegeix.
+088| I el tall: les tisores no es poden endur un tros del quadrat.
+089| Guardeu aquesta butlleta de prova, per comparar-la després.
+090| Si va a una impremta, porteu el full i demaneu una prova igual.
+091| El codi només serveix si la gent sap que hi és.
+092| Molta gent veu el quadrat i pensa que és publicitat.
+093| Al cartell: apunteu la càmera al codi de la vostra butlleta.
+094| Podeu ensenyar com es fa, amb una a la mà. Són deu segons.
+095| I ensenyeu a qui ven a dir, en poques paraules, per a què serveix.
+096| Per exemple: mostra que aquest codi ve del web on hem fet la rifa.
+097| I mostra el número i el nom de la rifa, per comparar amb el paper.
+098| I digueu també que no prova el pagament: això és a la llista.
+099| La resta de la feina és on sempre: als talons i a la llista.
+100| Allà hi ha qui ha comprat cada número i qui ja ha pagat.
+101| Hi ha un altre lloc on el codi ajuda: la {t:web_cartao_titulo}.
+102| Després del sorteig, el web fa una pàgina amb premi i número.
+103| Si escriviu el nom de la rifa, la targeta també porta el codi QR.
+104| Feu servir el mateix nom i identificador de les butlletes.
+105| La sala apunta a la pantalla i llegeix el número al mòbil.
+106| És un bon moment per a la foto, amb el premi al costat.
+107| Repassem-ho, abans d'enviar tots els fulls a la impressora.
+108| El QR està activat i no tapa número, premis ni data.
+109| El nom de la rifa és el que coneix qui compra.
+110| L'identificador està desat i escrit al cartell.
+111| Els números van del primer a l'últim, sense cap buit.
+112| El full de prova l'han llegit dos mòbils.
+113| I la llicència està resolta. Pregunteu a l'ajuntament.
+114| A la descripció hi ha els enllaços al generador i a la guia de numeració.
+115| Al canal hi ha un vídeo del sorteig, perquè tothom el pugui comprovar.
+116| Fins llavors, bones vendes.

@@ -1,0 +1,111 @@
+001| Dit is een vel met vijf genummerde loten, elk met een strook.
+002| Over tien minuten weet je hoe je er driehonderd zo maakt.
+003| En niet alleen printen: je weet welke prijs je vraagt, wie welk nummer heeft
+004| en hoe je trekt zonder dat iemand aan de uitslag twijfelt.
+005| We maken een hele loterij, van begin tot eind, met de {n:app_nome}.
+006| Hij werkt in je browser, zonder account en zonder iets te installeren.
+007| Ons verzonnen voorbeeld: een theatergroep wil nieuwe kostuums voor een stuk.
+008| Ze moeten 300 euro ophalen en de première is over een maand.
+009| Voor je de computer openklapt, zijn er vier dingen te beslissen.
+010| Eerst de prijzen. De groep heeft er drie: een mand, een etentje en een boek.
+011| Dan de trekkingsdatum: op de avond van de première, voor het publiek.
+012| Ten derde de vergunning, en die kan niet tot het laatst wachten.
+013| Vraag bij de gemeente of jouw loterij een vergunning nodig heeft.
+014| De regels verschillen per land en per soort loterij.
+015| En een antwoord kan weken duren.
+016| Dus eerst vragen, dan verkopen.
+017| De vierde beslissing is de prijs, en daar hoef je niet naar te gissen.
+018| De site heeft een pagina {t:web_calculadora}, die het rekenwerk doet.
+019| Bij {t:web_calc_custo_premios} vullen we 90 euro in: het boek is geschonken.
+020| Bij {c:web_calc_outros_custos} 30 euro, voor papier en inkt.
+021| Een lot kost 2 euro en we maken er 300.
+022| Nog één eerlijke vraag: hoeveel gaan we er echt verkopen?
+023| Alles verkopen lukt bijna nooit, dus vullen we 70 procent in.
+024| Verkoopt alles, dan int de groep 600 euro en houdt 480 euro winst over.
+025| Bij 70 procent is de winst 300 euro. Precies wat ze nodig hebben.
+026| En kijk naar dit getal: met 60 loten zijn de kosten al gedekt.
+027| Vanaf lot 61 gaat alles wat binnenkomt naar de kostuums.
+028| Was de winst te laag, dan pasten we nu de lotprijs of de prijzen aan.
+029| Probeer twee of drie prijzen voor je verdergaat. Het kost niets.
+030| Deze knop brengt ons naar de generator, met de 300 nummers al ingevuld.
+031| De pagina heeft vier stappen, van boven naar beneden genummerd.
+032| Eerst het ontwerp. Heb je een PDF-sjabloon, dan upload je dat hier.
+033| Wij hebben er geen, dus openen we deze optie:
+034| {t:web_galeria}.
+035| Er zijn 25 ontwerpen: voor Kerst, school, de brandweer, de zomer.
+036| Voor een theatergroep past het ontwerp Cinema goed.
+037| Bij {t:web_galeria_tamanho} houden we 5: grote, goed leesbare loten.
+038| Nu de titel, Premièreloterij, en de naam van de groep.
+039| Terwijl je typt, verandert het lot voor je ogen.
+040| Daarna de drie prijzen, van groot naar klein.
+041| Hou het kort: een prijs op één regel leest beter.
+042| En beloof niets wat je niet in handen hebt of hebt afgesproken.
+043| We kiezen de trekkingsdatum in de kalender en zetten de prijs, 2 euro.
+044| Heeft de vergunning een nummer, dan is er hier een veld voor.
+045| Als alles klopt, klikken we op {t:web_galeria_usar}.
+046| Stap 2, het lettertype van de nummers, is vanzelf gebeurd.
+047| En rechts zie je al het eerste vel, met echte nummers.
+048| Bij stap 3 zeggen we welke nummers we willen: van 1 tot 300.
+049| Het veld {t:algarismos} staat op 4, dus het eerste wordt 0001.
+050| De nullen vooraan zijn geen versiering: zo blijft alles in de juiste volgorde.
+051| Let op: het nummer staat twee keer op elk lot.
+052| Eén blijft op de strook bij de verkoper. De andere gaat met de koper mee.
+053| Is er op de trekkingsdag een twijfel, dan lost dit paar die op.
+054| Spreek dus nu af wie de stroken tot het einde bewaart.
+055| We zetten ook {t:web_marcas} aan, om recht te knippen.
+056| Dat zijn korte streepjes in de marges die tonen waar de schaar moet.
+057| Het overzicht toont wat eruit komt: 300 nummers, 1 PDF, 60 vellen papier.
+058| Lees het altijd. Hier vang je een nul te veel.
+059| Bij stap 4 geef je alleen nog de bestanden een naam. Dat is verplicht.
+060| Voor het maken vergroten we het voorbeeld en lezen we een heel lot.
+061| Lees het alsof je het zelf gaat kopen.
+062| Klopt de titel? De datum? Staan de prijzen in de juiste volgorde?
+063| Nu verbeteren kost een minuut. Na het printen kost het 60 vellen.
+064| Alles klopt, dus klikken we op {t:gerar}.
+065| De generator schrijft alle nummers en controleert dan elke pagina.
+066| Zie je deze groene regel, dan is de PDF klaar en gecontroleerd.
+067| We klikken op {t:web_descarregar} en het bestand staat op de computer.
+068| De naam zegt meteen welke nummers erin zitten, van de eerste tot de laatste.
+069| Bij het printen verpest één instelling veel loterijen: ‘Aanpassen aan pagina’.
+070| Die verkleint de loten. Kies ‘Werkelijke grootte’ of 100 procent.
+071| Print eerst één vel, knip er een lot uit en neem het in je hand.
+072| Goed leesbaar? Plek voor een naam? Print dan de rest.
+073| Gewoon papier volstaat. Gaan de loten in broekzakken, neem dan dikker.
+074| Knip één vel tegelijk en leg de loten meteen op volgorde.
+075| Knip je een stapel tegelijk, dan springen de nummers per vijf.
+076| Nu het deel waar veel loterijen de tel kwijtraken: de verkoop.
+077| De knop {c:web_folha_controlo} geeft een lijst van alle nummers om te printen.
+078| Elke regel heeft plek voor naam, contact en wie al betaald heeft.
+079| De groep heeft tien verkopers, die elk 30 loten op een rij krijgen.
+080| De eerste neemt 1 tot 30, de tweede 31 tot 60, en zo verder.
+081| Noteer wie welk bundeltje heeft. Mist er geld, dan weet je bij wie je moet zijn.
+082| En vraag stroken en geld een paar dagen voor de trekking terug.
+083| Liever op de computer? {c:web_exportar_csv} opent in Excel.
+084| En voor je de pagina sluit, klik je op {t:web_guardados_guardar}.
+085| Heb je dan meer loten nodig, dan vind je alles zoals je het achterliet.
+086| De première is er. De groep verkocht 240 loten, van 1 tot 240.
+087| We openen de pagina {t:web_sorteio} en vullen 1 tot 300 in.
+088| Bij {t:web_saltar} halen we weg wat niemand kocht: 241 tot 300.
+089| Deze lijst ligt vast voor we de code halen: anders verandert de uitslag.
+090| Er zijn drie prijzen, dus vragen we drie nummers.
+091| Nu nog het belangrijkste: de {t:web_sorteio_semente}.
+092| Deze code bepaalt de uitslag, dus niemand van de groep mag hem kiezen.
+093| Deze knop haalt hem op bij drand, een openbare bron van willekeurige getallen.
+094| De tijd was aangekondigd voor de verkoop, en de verkoop is al gesloten.
+095| En nu: {t:web_sorteio_sortear}.
+096| Het eerste nummer wint de mand, het tweede het etentje, het derde het boek.
+097| We zetten de link in de groepschat en op de deur van de zaal.
+098| Daarmee kan iedereen de trekking thuis herhalen.
+099| Dezelfde gegevens geven altijd dezelfde uitslag. Je hoeft ons niet te geloven.
+100| Wil je een moment op het podium, maak dan ook de {t:web_cartao_titulo}.
+101| Aan het eind van de avond: 240 loten van 2 euro is 480 euro.
+102| Bij {t:web_reconciliar_titulo} vullen we de verkoop en de kas in.
+103| Het klopt. Na 120 euro kosten blijft 360 euro over voor de kostuums.
+104| Nog even herhalen, zodat je het morgen zelf kunt.
+105| Vraag naar de vergunning, reken het uit en kies dan pas het ontwerp.
+106| Lees rustig het voorbeeld en print een proefvel.
+107| Noteer wie welk bundeltje neemt en bewaar de stroken tot het einde.
+108| En kondig het uur van de trekking aan voor je het eerste lot verkoopt.
+109| De link naar de generator en een rekenvoorbeeld staat in de beschrijving.
+110| Heb je al een ontwerp uit Canva, dan is de volgende video voor jou.
+111| Veel succes met je loterij.

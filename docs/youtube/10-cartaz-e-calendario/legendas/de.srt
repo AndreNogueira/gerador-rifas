@@ -1,0 +1,534 @@
+1
+00:00:00,000 --> 00:00:03,446
+Wann ist es? Wo ist es?
+Und gibt es das auch am Samstag?
+
+2
+00:00:03,526 --> 00:00:08,539
+Wer ein Fest organisiert,
+beantwortet das dutzende Male am Tag.
+
+3
+00:00:08,619 --> 00:00:13,631
+Zwei Blätter antworten für Sie:
+ein Plakat und ein Zeitplan.
+
+4
+00:00:13,711 --> 00:00:19,194
+Das Plakat lockt die Leute.
+Der Plan sagt, was wann los ist.
+
+5
+00:00:19,274 --> 00:00:24,600
+Beides machen wir mit dem
+Tombola-Generator, im Browser, ohne Konto.
+
+6
+00:00:24,680 --> 00:00:31,900
+Das Beispiel ist erfunden: ein
+dreitägiger Büchermarkt einer Bibliothek.
+
+7
+00:00:32,400 --> 00:00:37,317
+Vor dem Computer: eine Liste
+mit allem, was passieren wird.
+
+8
+00:00:37,397 --> 00:00:42,929
+Zu jedem Punkt vier Antworten:
+was, welcher Tag, wann und wo.
+
+9
+00:00:43,009 --> 00:00:48,079
+Fragen Sie jede Gruppe, wie viel Zeit
+sie zum Auf- und Abbauen braucht.
+
+10
+00:00:48,159 --> 00:00:53,614
+Diese Zeit wird fast immer vergessen
+und verzögert den ganzen Nachmittag.
+
+11
+00:00:53,694 --> 00:00:57,458
+Fehlt eine Antwort, rufen
+Sie gleich an, wer sie weiß.
+
+12
+00:00:57,538 --> 00:01:02,609
+Eine Zeile mit Bleistift ändert
+man leichter als dreißig Plakate.
+
+13
+00:01:02,689 --> 00:01:06,760
+Unser Markt hat zwei Orte:
+den Saal und den Garten.
+
+14
+00:01:06,840 --> 00:01:13,411
+Es gibt Vorlesestunde, Workshop,
+Konzert und die Tombolaziehung.
+
+15
+00:01:13,491 --> 00:01:19,099
+Wir fangen mit dem Plan an, denn
+er zeigt, ob das Programm aufgeht.
+
+16
+00:01:19,179 --> 00:01:24,520
+Erst dann nehmen wir das
+Beste daraus fürs Plakat.
+
+17
+00:01:24,600 --> 00:01:28,010
+Die Seite heißt „Aktivitätenkalender“.
+
+18
+00:01:28,090 --> 00:01:32,585
+Erste Wahl: eine Musterwoche
+oder Tage mit Datum.
+
+19
+00:01:32,665 --> 00:01:38,014
+Die Musterwoche ist für Wiederkehrendes,
+etwa das Vereinstraining.
+
+20
+00:01:38,094 --> 00:01:42,900
+Der Markt ist einmalig,
+also wählen wir Tage mit Datum.
+
+21
+00:01:42,980 --> 00:01:48,328
+Kann sich noch was ändern? Trotzdem
+anfangen: Alles lässt sich korrigieren.
+
+22
+00:01:48,408 --> 00:01:52,128
+Drei Daten einstellen:
+Freitag, Samstag und Sonntag.
+
+23
+00:01:52,208 --> 00:01:56,006
+Brauchen Sie mehr,
+gibt es „Tag hinzufügen“.
+
+24
+00:01:56,086 --> 00:02:00,891
+Mit Wochentag, damit
+niemand sich verliest.
+
+25
+00:02:00,971 --> 00:02:05,157
+Jeder Tag kann einen Namen haben.
+Freitag ist Schultag.
+
+26
+00:02:05,237 --> 00:02:11,700
+Ist ein Tag Feiertag, markiert
+dieses Kästchen: nichts los.
+
+27
+00:02:12,200 --> 00:02:18,071
+Nun die Aktivitäten. Zuerst die
+Vorlesestunde, zehn bis elf, im Garten.
+
+28
+00:02:18,151 --> 00:02:22,953
+Sie ist an allen drei Tagen,
+also haken wir alle drei an.
+
+29
+00:02:23,033 --> 00:02:28,446
+Das Ende ist optional,
+hilft aber Eltern beim Abholen.
+
+30
+00:02:28,526 --> 00:02:33,634
+Einmal tippen, dreimal erscheinen.
+Das ist der große Vorteil dieser Seite.
+
+31
+00:02:33,714 --> 00:02:37,601
+Rechts entsteht beim Tippen das Blatt.
+
+32
+00:02:37,681 --> 00:02:41,950
+Mit „Aktivität hinzufügen“
+kommt der Samstagsworkshop dazu.
+
+33
+00:02:42,030 --> 00:02:47,061
+Uhrzeit noch offen? Dann reicht
+vormittags oder nachmittags.
+
+34
+00:02:47,141 --> 00:02:50,113
+Wir wissen sie: 15 bis 17 Uhr, im Saal.
+
+35
+00:02:50,193 --> 00:02:56,804
+Jetzt das Konzert, auch
+Samstag, halb fünf, im Saal.
+
+36
+00:02:57,304 --> 00:03:02,564
+Und hier eine Warnung: Workshop und
+Konzert überschneiden sich am Ort.
+
+37
+00:03:02,644 --> 00:03:07,905
+Im Saal wäre ein Workshop mit Scheren
+und eine Band beim Soundcheck.
+
+38
+00:03:07,985 --> 00:03:11,490
+Auf dem Zettel war das
+niemandem aufgefallen.
+
+39
+00:03:11,570 --> 00:03:16,297
+Wir verschieben das Konzert auf halb
+sechs, und die Warnung verschwindet.
+
+40
+00:03:16,377 --> 00:03:22,171
+Eine halbe Stunde dazwischen,
+für Tische und Instrumente.
+
+41
+00:03:22,251 --> 00:03:27,130
+Die Warnung kommt nur, wenn der Ort
+in beiden gleich geschrieben ist.
+
+42
+00:03:27,210 --> 00:03:32,013
+Legen Sie die Ortsnamen jetzt fest
+und ändern Sie sie nicht mittendrin.
+
+43
+00:03:32,093 --> 00:03:36,285
+Zuletzt die Tombolaziehung,
+Sonntag um sechs Uhr abends.
+
+44
+00:03:36,365 --> 00:03:42,900
+Wir aktivieren „Hervorgehoben“:
+den Moment will keiner verpassen.
+
+45
+00:03:43,400 --> 00:03:47,985
+Wir wählen ein Design und
+den Titel: Büchermarkt.
+
+46
+00:03:48,065 --> 00:03:52,261
+Bei „Anordnung“ gibt es zwei
+Arten, das Programm zu ordnen.
+
+47
+00:03:52,341 --> 00:03:57,159
+Die Liste zeigt Tag für Tag.
+Sie liest sich wie eine Speisekarte.
+
+48
+00:03:57,239 --> 00:04:02,057
+Das Raster stellt die Tage nebeneinander,
+die Zeiten von oben nach unten.
+
+49
+00:04:02,137 --> 00:04:07,655
+Bei wenig Programm ist die Liste
+klarer. Bei viel hilft das Raster.
+
+50
+00:04:07,735 --> 00:04:11,931
+Wir haben wenig, also
+bleibt es bei der Liste.
+
+51
+00:04:12,011 --> 00:04:16,985
+Nun das Papier, und das hängt
+davon ab, wo das Blatt hinkommt.
+
+52
+00:04:17,065 --> 00:04:21,728
+A3 an den Eingang.
+A5 passt in jede Besucherhand.
+
+53
+00:04:21,808 --> 00:04:27,092
+Endzeit oder Ort lassen sich
+ausblenden, wenn es zu voll wird.
+
+54
+00:04:27,172 --> 00:04:31,835
+Vor dem Speichern das Programm
+jemandem laut vorlesen.
+
+55
+00:04:31,915 --> 00:04:36,033
+Was die Augen übersehen, hören die Ohren.
+
+56
+00:04:36,113 --> 00:04:42,900
+Fertig. Wir klicken auf „PDF
+herunterladen“ und speichern die Datei.
+
+57
+00:04:44,400 --> 00:04:49,284
+Kurz für alle, die kein Fest haben,
+sondern einen festen Stundenplan.
+
+58
+00:04:49,364 --> 00:04:54,404
+Sportverein, Jugendgruppe,
+Tagesstätte oder Musikschule.
+
+59
+00:04:54,484 --> 00:04:59,135
+Wählen Sie „Musterwoche“:
+statt Daten gibt es Wochentage.
+
+60
+00:04:59,215 --> 00:05:04,720
+Die Jüngsten trainieren Montag,
+Mittwoch und Freitag um halb sieben.
+
+61
+00:05:04,800 --> 00:05:10,072
+Die Älteren dienstags und
+donnerstags, eine Stunde später.
+
+62
+00:05:10,152 --> 00:05:14,106
+Zwei Einträge, und die Woche steht.
+
+63
+00:05:14,186 --> 00:05:18,992
+Hier schlägt das Raster die Liste:
+freie Zeiten sieht man sofort.
+
+64
+00:05:19,072 --> 00:05:24,603
+Im September drucken,
+bis zum Sommer an der Wand.
+
+65
+00:05:24,683 --> 00:05:28,120
+Zurück zum Büchermarkt.
+
+66
+00:05:28,200 --> 00:05:32,166
+Nun das Plakat,
+und hier gilt: wenig sagen.
+
+67
+00:05:32,246 --> 00:05:35,901
+Man will das ganze Programm
+kopieren. Lassen Sie das.
+
+68
+00:05:35,981 --> 00:05:41,737
+Passanten schauen drei Sekunden:
+was, wann und wo.
+
+69
+00:05:41,817 --> 00:05:47,339
+Das sind die vier ersten Felder: Titel,
+Untertitel, Datum und Uhrzeit, Ort.
+
+70
+00:05:47,419 --> 00:05:53,175
+Ohne Eingabe zeigt die Seite ein Beispiel.
+Nicht aus Versehen drucken.
+
+71
+00:05:53,255 --> 00:05:59,011
+Büchermarkt. Talbibliothek.
+Freitag bis Sonntag, 10 bis 19 Uhr.
+
+72
+00:05:59,091 --> 00:06:03,758
+Bei „Programm“ nur drei Dinge,
+die am meisten Leute bringen.
+
+73
+00:06:03,838 --> 00:06:08,738
+Vorlesestunde, Konzert und
+Ziehung, jeweils mit Uhrzeit.
+
+74
+00:06:08,818 --> 00:06:14,184
+Der Rest hängt am Eingang.
+Das Plakat muss nicht alles sagen.
+
+75
+00:06:14,264 --> 00:06:20,900
+In eine freie Zeile,
+was alle fragen: Eintritt frei.
+
+76
+00:06:21,400 --> 00:06:26,576
+Dasselbe Design wie beim Plan,
+damit man sieht: gleiches Fest.
+
+77
+00:06:26,656 --> 00:06:30,056
+Beide hängen an derselben Tür.
+
+78
+00:06:30,136 --> 00:06:34,646
+Sie können die drei Farben
+ändern und das Logo ergänzen.
+
+79
+00:06:34,726 --> 00:06:38,866
+Auch ein eigenes Foto als
+ganzer Hintergrund geht.
+
+80
+00:06:38,946 --> 00:06:43,234
+Das Foto landet nur in der Datei.
+Die Seite behält es nicht.
+
+81
+00:06:43,314 --> 00:06:48,416
+Wählen Sie ein ruhiges Foto,
+und nur mit Nutzungsrecht.
+
+82
+00:06:48,496 --> 00:06:51,970
+Bei uns reicht das Design.
+Wir nehmen das Foto raus.
+
+83
+00:06:52,050 --> 00:06:56,412
+Noch etwas Kleines, sehr Nützliches:
+„Link (für den QR-Code)“.
+
+84
+00:06:56,492 --> 00:07:01,890
+Adresse der Bibliotheksseite einfügen,
+und das Plakat bekommt einen QR-Code.
+
+85
+00:07:01,970 --> 00:07:06,702
+Bei „Beschriftung des Links“ steht,
+was dahintersteckt: ganzes Programm.
+
+86
+00:07:06,782 --> 00:07:11,514
+So muss sich niemand eine Adresse merken.
+
+87
+00:07:11,594 --> 00:07:16,500
+Einen Code ohne Erklärung
+öffnet kaum jemand.
+
+88
+00:07:17,000 --> 00:07:21,534
+Das Plakat gibt es in A4,
+A3 oder A2, die Schrift wächst mit.
+
+89
+00:07:21,614 --> 00:07:26,069
+PDF für den Druck,
+Bild fürs Handy aufheben.
+
+90
+00:07:26,149 --> 00:07:30,917
+A4 daheim drucken. A3 und A2 im Copyshop.
+
+91
+00:07:30,997 --> 00:07:36,782
+Für draußen dickes Papier
+oder eine Plastikhülle nehmen.
+
+92
+00:07:36,862 --> 00:07:41,864
+Eins in A4 an eine Tür.
+Lesbar von der anderen Straßenseite?
+
+93
+00:07:41,944 --> 00:07:46,869
+Handy auf den Code halten und prüfen,
+ob die richtige Seite aufgeht.
+
+94
+00:07:46,949 --> 00:07:51,170
+Testen Sie auf Papier.
+Am Bildschirm wirkt alles lesbar.
+
+95
+00:07:51,250 --> 00:07:56,878
+Fragen Sie jemanden Unbeteiligtes,
+wann der Markt ist.
+
+96
+00:07:56,958 --> 00:08:01,335
+Für soziale Netze und Gruppen:
+„Bild herunterladen“.
+
+97
+00:08:01,415 --> 00:08:05,636
+Das Bild eine Woche vorher
+schicken und nochmal am Vortag.
+
+98
+00:08:05,716 --> 00:08:10,875
+Fünfzehn gut platzierte Plakate
+schlagen fünfzig beliebige.
+
+99
+00:08:10,955 --> 00:08:16,270
+Orte, wo Leute stehen bleiben:
+Bäckerei, Schule, Haltestelle.
+
+100
+00:08:16,350 --> 00:08:23,715
+Vor dem Aufhängen fragen,
+ob der Ort eine Erlaubnis braucht.
+
+101
+00:08:24,215 --> 00:08:28,827
+Klingelt jetzt das Telefon,
+steht die Antwort schon an der Tür.
+
+102
+00:08:28,907 --> 00:08:33,597
+Und das war's: ein Plakat,
+das lockt, ein Plan, der führt.
+
+103
+00:08:33,677 --> 00:08:38,367
+Erst den Plan machen, auch
+wenn Sie nur das Plakat zeigen.
+
+104
+00:08:38,447 --> 00:08:42,589
+Er hat uns das Konzert
+über dem Workshop gezeigt.
+
+105
+00:08:42,669 --> 00:08:47,828
+Ändert sich eine Zeit, beide Blätter
+korrigieren und die aushängenden tauschen.
+
+106
+00:08:47,908 --> 00:08:52,911
+Nach dem Fest die Plakate abnehmen.
+Der Ort dankt es Ihnen.
+
+107
+00:08:52,991 --> 00:08:56,977
+Die Links zu beiden Seiten
+stehen in der Beschreibung.
+
+108
+00:08:57,057 --> 00:09:02,138
+Gibt es bei Ihnen Essen? Sehen Sie das
+Video zu Preisliste und Gutscheinen.
+
+109
+00:09:02,218 --> 00:09:04,500
+Schönes Fest.

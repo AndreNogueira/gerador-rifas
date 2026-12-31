@@ -102,6 +102,10 @@ FUNCIONALIDADES = (
     # `tut_f_cartela_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados (docs/ASSETS.md: precisa da chave do bucket).
     # Ao gravar: Funcionalidade("cartela", PLATAFORMAS, "web_cartela_titulo", ("win_m_extras", "web_cartela_titulo")) - ou so ("web",) enquanto
     # faltar o de Windows -, a cena de docs/PENDENTE.md em e2e/videos.spec.ts e `cena_cartela` em CENAS (app/testes/fazer_videos_windows.py).
+    # #514: crachas, certificados e marcadores existem no site (`/crachas-e-certificados`) e na app Windows (menu «Extras», `app/extras.py::Crachas`),
+    # com o topico `tut_f_crachas_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados, como a cartela. Ao gravar:
+    # Funcionalidade("crachas", PLATAFORMAS, "web_crachas_titulo", ("win_m_extras", "web_crachas_titulo")) - ou so ("web",) enquanto faltar o de
+    # Windows -, a cena de docs/PENDENTE.md em e2e/videos.spec.ts e `cena_crachas` em CENAS (app/testes/fazer_videos_windows.py).
     # #498: numerar por pilha existe no site (passo «Numeros», «Ordem dos numeros») e na app Windows (menu «Extras», `app/extras.py::Opcoes`), com o topico
     # `tut_f_pilha_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados (docs/ASSETS.md: precisa da chave do bucket).
     # Ao gravar: Funcionalidade("pilha", PLATAFORMAS, "web_ordem", ("win_m_extras", "win_opcoes")) - ou so ("web",) enquanto faltar o de
@@ -117,6 +121,10 @@ FUNCIONALIDADES = (
     # #501: o sorteio em ecra inteiro, para projetar na festa, so no site por agora (docs/PENDENTE.md: a paridade na app Windows esta por decidir e
     # aqui nao ha ecra para a provar). O topico `tut_f_palco_*` ja esta nas 22 linguas, mas so entra aqui com os videos gravados E publicados, como a
     # cartela. Ao gravar: Funcionalidade("palco", ("web",), "web_sorteio") e a cena de docs/PENDENTE.md em e2e/videos.spec.ts.
+    # #503: contar de N em N e sufixo existem no site (passo «Numeros») e na app Windows (menu «Extras», `app/extras.py::Opcoes`), com o topico
+    # `tut_f_passo_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados (docs/ASSETS.md: precisa da chave do bucket).
+    # Ao gravar: Funcionalidade("passo", PLATAFORMAS, "web_passo", ("win_m_extras", "win_opcoes")) - ou so ("web",) enquanto faltar o de
+    # Windows -, a cena de docs/PENDENTE.md em e2e/videos.spec.ts e `cena_passo` em CENAS (app/testes/fazer_videos_windows.py).
     # #502: o quadro de numeros livres e ocupados (`/quadro-de-numeros`) e so do site: serve para marcar com o dedo e partilhar no WhatsApp a partir
     # do telemovel, os dados ficam no proprio browser e a app Windows nao tem janela de partilha. Quem usa o computador ja la tem a lista de
     # bilhetes em CSV e o sorteio so com os vendidos (#500). O topico `tut_f_quadro_*` esta nas 22 linguas, mas so entra aqui com o video gravado

@@ -1,0 +1,116 @@
+001| Na tym losie jest kwadracik w rogu. Kieruję na niego aparat.
+002| Telefon pokazuje {t:web_qr_valido} i numer losu.
+003| W tym filmie dodajemy taki kod na każdym losie loterii.
+004| I sprawdzamy, co ta strona potwierdza, by wyjaśnić to kupującym.
+005| Zrobi to {n:app_nome}, w przeglądarce, bez konta.
+006| Zmyślone: chór sprzedaje 400 losów na wyjazd.
+007| Zacznijmy od końca: strona na telefonie kupującego.
+008| Na górze widać {t:web_qr_valido}.
+009| Znaczy to, że kod wydała ta strona, dla tego losu.
+010| Niżej numer. Musi się zgadzać z wydrukowanym.
+011| To ten sam numer co na odcinku u sprzedawcy.
+012| Przy seriach przed numerem jest też litera.
+013| Potem nazwa loterii i {t:web_qr_id}. O nim za chwilę.
+014| A jeśli ktoś zmieni znak w kodzie?
+015| Strona odpowie: {t:web_qr_invalido}.
+016| Każdy kod ma podpis strony. Grzebanie w nim go psuje.
+017| Wymyślony numer nie uchodzi więc za kod strony.
+018| Strona jest w języku telefonu, jeśli to jeden z 23.
+019| I jest lekka: otwiera się szybko nawet przy słabym zasięgu.
+020| Sprawdź to telefonem, gdy wydrukujesz pierwszy los.
+021| Kupujący nic nie instaluje ani nie wpisuje. Wystarczy aparat.
+022| Pod wynikiem jest uwaga, którą warto spokojnie przeczytać.
+023| Kod nie dowodzi, że los opłacono albo że wygrał.
+024| To sprawa organizatora i listy sprzedaży.
+025| Nie odróżnia też oryginału od kopii.
+026| Skserowany lub podrobiony los ma ten sam kod.
+027| W razie wątpliwości decyduje organizacja.
+028| Przy losowaniu porównaj numer z odcinkiem i nazwiskiem z listy.
+029| Trzymaj odcinki i listę do wydania nagrody.
+030| Już wiesz, co zobaczy kupujący.
+031| Zróbmy losy chóru. Najpierw wzór.
+032| Kod QR działa, gdy szablon to jeden powtarzany los.
+033| Tak jest we wzorach strony i przy jednym losie z Canvy.
+034| Jeśli PDF to już cała kartka, opcja się nie pojawi.
+035| Wtedy wyeksportuj jeden los i niech generator zapełni kartkę.
+036| Myśl o kodzie już przy rozmiarze: potrzebuje miejsca.
+037| Przy 5 losach na kartce miejsca dość, przy 10 robi się ciasno.
+038| Wpisujemy tytuł Loteria chóru, nagrody i datę.
+039| I klikamy {t:web_galeria_usar}.
+040| W kroku numerów wpisujemy od 1 do 400.
+041| Trochę niżej jest pole, którego szukamy.
+042| To {t:web_qr}.
+043| Nie musisz tworzyć kodów gdzie indziej. To załatwione.
+044| Zaznaczamy i w podglądzie każdy los ma kod.
+045| Wyglądają tak samo, ale każdy ma swój numer.
+046| W polu {t:web_qr_posicao} opcja {t:web_precario_auto} szuka wolnego miejsca.
+047| Możesz też wybrać jeden z czterech rogów.
+048| Zobacz: wielki kod w rogu, gdzie jest już numer.
+049| Strona ostrzega, że zasłania numer. Wracamy na automat.
+050| W polu {t:web_qr_tamanho} ustalasz, ile zajmie.
+051| Z logo chóru sprawdź, czy oba mieszczą się bez stykania.
+052| Za mały? Starsze aparaty będą miały kłopot.
+053| Za duży? Zabiera miejsce nagrodom i dacie.
+054| W razie wątpliwości daj większy. Zaraz sprawdzimy na papierze.
+055| Jeszcze jedno pole: {t:web_qr_id}.
+056| To osiem liter i cyfr, które strona tworzy dla loterii.
+057| Po co? Wyobraź sobie dwie loterie świąteczne w jednej wsi.
+058| Jedna chóru, druga harcerzy, obie mają los 25.
+059| Ta sama nazwa, podobne numery. Identyfikator inny.
+060| To działa tylko, gdy ludzie znają twój.
+061| Napisz go na plakacie i stronie chóru.
+062| Kto skanuje, porówna i zobaczy, czy to ta sama loteria.
+063| Schowaj go, może się jeszcze przydać.
+064| Plik losów zamókł? Wygeneruj tylko te numery.
+065| By kody były te same, użyj tej samej nazwy i identyfikatora.
+066| {t:web_qr_id_novo} daje nowy. Tylko dla innej loterii.
+067| Ostatni krok, który wygląda na najmniej ważny.
+068| Nazwa plików: tu warto się zatrzymać.
+069| Ta nazwa pojawia się na stronie kodu jako nazwa loterii.
+070| Daj nazwę, którą kupujący pozna: Loteria chóru, nie „test 2”.
+071| Kod gubi polskie znaki, a nazwa kończy się na dwudziestu znakach.
+072| Z QR limit to 10 000 numerów na zamówienie.
+073| Więcej? Dwa zamówienia: 1 do 10 000 i dalej.
+074| W obu ta sama nazwa i identyfikator.
+075| Nasze 400 to daleko od limitu. Klikamy {t:gerar}.
+076| Pobieramy i otwieramy pierwszy plik.
+077| Przed wyjściem klikamy {t:web_guardados_guardar}.
+078| Zapisane są wszystkie opcje, także QR i identyfikator.
+079| Tylko w tej przeglądarce, więc zapisz identyfikator osobno.
+080| Kod czytelny na ekranie może nie być na papierze. Testuj.
+081| Wydrukuj pierwszą kartkę w rozmiarze rzeczywistym na tej drukarce.
+082| Zeskanuj dwoma telefonami, jednym starszym.
+083| Spróbuj też wieczorem, przy świetle z imprezy.
+084| Czy numer na stronie zgadza się z wydrukiem?
+085| Skan nie działa? Sprawdź trzy rzeczy po kolei.
+086| Rozmiar: powiększ i wydrukuj próbę jeszcze raz.
+087| Tusz: rozmazany lub blady kod się nie czyta.
+088| Cięcie: nożyczki nie mogą zabrać kawałka kwadratu.
+089| Zachowaj ten los próbny do porównania.
+090| Do drukarni weź tę kartkę i poproś o taką próbę.
+091| Kod się przyda, tylko gdy ludzie o nim wiedzą.
+092| Wielu myśli, że kwadrat to reklama.
+093| Na plakacie: skieruj aparat na kod na swoim losie.
+094| Można to pokazać z losem w ręku. Dziesięć sekund.
+095| Naucz sprzedawców krótko mówić, po co to jest.
+096| Na przykład: ten kod pochodzi ze strony, na której zrobiliśmy loterię.
+097| Pokazuje numer i nazwę do porównania z papierem.
+098| I powiedz, że nie dowodzi zapłaty: to jest na liście.
+099| Reszta zostaje, gdzie była: w odcinkach i liście.
+100| Tam zapisano, kto kupił numer i kto zapłacił.
+101| Ten kod przyda się jeszcze: {t:web_cartao_titulo}.
+102| Po losowaniu strona robi kartkę z nagrodą i numerem.
+103| Wpisz nazwę loterii, a karta też dostanie kod QR.
+104| Użyj tej samej nazwy i identyfikatora co na losach.
+105| Kto jest na sali, skieruje aparat i przeczyta numer.
+106| Dobry moment na zdjęcie z nagrodą.
+107| Sprawdźmy, zanim wszystko pójdzie do druku.
+108| QR włączony i nie zasłania numeru, nagród ani daty.
+109| Nazwa loterii to ta, którą zna kupujący.
+110| Identyfikator zapisany i na plakacie.
+111| Numery od pierwszego do ostatniego, bez braków.
+112| Kartkę próbną zeskanowały dwa telefony.
+113| A zezwolenie: zapytaj w urzędzie gminy.
+114| W opisie są linki do generatora i poradnika o numeracji.
+115| Na kanale jest film o losowaniu, które każdy może sprawdzić.
+116| Do zobaczenia i udanej sprzedaży.

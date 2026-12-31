@@ -1,0 +1,555 @@
+1
+00:00:00,000 --> 00:00:05,167
+Klockan är elva på kvällen, och kassören
+räknar pengarna för tredje gången.
+
+2
+00:00:05,247 --> 00:00:08,437
+Det borde finnas 801 euro. Det finns 789.
+
+3
+00:00:08,517 --> 00:00:13,532
+Tolv euro fattas, och i rummet
+sitter tolv som sålt lotter.
+
+4
+00:00:13,612 --> 00:00:18,703
+Vem gjorde fel? Vi tar reda
+på det på under en minut.
+
+5
+00:00:18,783 --> 00:00:24,026
+Men det går bara för att jobbet
+gjordes före första försäljningen.
+
+6
+00:00:24,106 --> 00:00:29,578
+Du får se: göra listor, dela ut
+lotter och avsluta räkenskaperna.
+
+7
+00:00:29,658 --> 00:00:35,433
+Påhittat: en skridskoklubb vill
+köpa skridskor för utlåning.
+
+8
+00:00:35,513 --> 00:00:41,420
+600 lotter à 1,50 euro och tolv säljare.
+
+9
+00:00:41,500 --> 00:00:47,065
+Börja med delningen:
+600 lotter på tolv personer, 50 var.
+
+10
+00:00:47,145 --> 00:00:52,091
+Dela inte ut lotter på måfå.
+Alltid nummer i följd.
+
+11
+00:00:52,171 --> 00:00:57,426
+Då räcker en rad för vad var och en fick.
+
+12
+00:00:57,506 --> 00:01:02,065
+Appen Lotterigenerator gör
+uppdelningen åt dig, med ett enda fält.
+
+13
+00:01:02,145 --> 00:01:05,932
+I ”Max antal nummer
+per fil” skriver vi 50.
+
+14
+00:01:06,012 --> 00:01:10,803
+Nu säger sammanfattningen 12
+PDF:er. En fil per person.
+
+15
+00:01:10,883 --> 00:01:16,216
+Den första har 1 till 50,
+den andra 51 till 100, upp till 600.
+
+16
+00:01:16,296 --> 00:01:21,043
+Skapa, skriv ut och gör tolv häften.
+
+17
+00:01:22,543 --> 00:01:27,103
+Nu det viktigaste bladet,
+och generatorn gör det.
+
+18
+00:01:27,183 --> 00:01:31,587
+Skriv 50 i ”Lotter per
+häfte” och klicka på knappen:
+
+19
+00:01:31,667 --> 00:01:33,520
+”Utlämningsblad (PDF)”.
+
+20
+00:01:33,600 --> 00:01:38,005
+En rad per häfte,
+med första och sista numret.
+
+21
+00:01:38,085 --> 00:01:43,650
+Plats för säljare, datum,
+sålda, återlämnade och signatur.
+
+22
+00:01:43,730 --> 00:01:48,521
+Säljaren signerar vid uttag,
+och återlämnat noteras.
+
+23
+00:01:48,601 --> 00:01:53,083
+Mycket för ett lotteri?
+Klockan elva är du tacksam.
+
+24
+00:01:53,163 --> 00:01:58,264
+Sålt slut och vill ha fler?
+Ta inte ur grannens häfte.
+
+25
+00:01:58,344 --> 00:02:03,135
+Be någon som slutat lämna
+tillbaka, och signera bytet.
+
+26
+00:02:03,215 --> 00:02:09,120
+Då har varje nummer alltid en ansvarig.
+
+27
+00:02:09,200 --> 00:02:15,459
+Säljaren behöver en egen lista.
+Den görs med den här knappen:
+
+28
+00:02:15,539 --> 00:02:17,656
+”Kontrollblad (PDF)”.
+
+29
+00:02:17,736 --> 00:02:24,079
+En rad per lott, med plats för
+namn, kontakt och betalning.
+
+30
+00:02:24,159 --> 00:02:28,643
+Hela listan har alla 600 nummer i rad.
+
+31
+00:02:28,723 --> 00:02:34,897
+För ett enda häfte, ändra
+numren innan du klickar.
+
+32
+00:02:34,977 --> 00:02:39,546
+1 till 50 blir två sidor:
+36 rader på varje.
+
+33
+00:02:39,626 --> 00:02:44,955
+Sedan 51 till 100, till
+sista häftet. Tolv gånger.
+
+34
+00:02:45,035 --> 00:02:51,279
+Ställ tillbaka 1 till 600 på
+slutet, mot senare misstag.
+
+35
+00:02:51,359 --> 00:02:56,350
+Fäst listan vid häftet.
+De hör alltid ihop.
+
+36
+00:02:56,430 --> 00:03:04,020
+Skriv bara det nödvändiga:
+namn och kontakt, inget mer.
+
+37
+00:03:04,100 --> 00:03:08,741
+Säljer ni vid ett stånd med
+dator finns ett annat sätt.
+
+38
+00:03:08,821 --> 00:03:14,072
+Knappen ”Exportera lista” ger
+samma lista för Excel eller Calc.
+
+39
+00:03:14,152 --> 00:03:19,631
+En rad per lott, med tomma kolumner
+för namn, kontakt och betalt.
+
+40
+00:03:19,711 --> 00:03:24,580
+En rad per köp, och ett
+x i betalningskolumnen.
+
+41
+00:03:24,660 --> 00:03:29,682
+Fördelen är filtret:
+två klick visar vem som inte betalt.
+
+42
+00:03:29,762 --> 00:03:35,317
+Välj ett sätt.
+Två listor blir alltid olika.
+
+43
+00:03:35,397 --> 00:03:40,320
+En person skriver, de andra frågar.
+
+44
+00:03:40,400 --> 00:03:45,692
+Räkna växelpengarna innan
+ni går och skriv upp summan.
+
+45
+00:03:45,772 --> 00:03:51,447
+De hör inte till lotteriet.
+Blandas de stämmer inget.
+
+46
+00:03:51,527 --> 00:03:54,824
+När man säljer spelar ordningen roll.
+
+47
+00:03:54,904 --> 00:04:00,042
+Först pengarna, sedan raden, sist lotten.
+
+48
+00:04:00,122 --> 00:04:04,724
+River man först glömmer man raden.
+
+49
+00:04:04,804 --> 00:04:09,482
+Talongen sitter kvar i
+häftet med samma nummer.
+
+50
+00:04:09,562 --> 00:04:14,777
+Andra beviset: blir listan
+blöt berättar talongerna.
+
+51
+00:04:14,857 --> 00:04:18,921
+Och ”jag betalar i morgon”? Händer alltid.
+
+52
+00:04:19,001 --> 00:04:24,369
+Skriv namnet, lämna betalningen
+tom och behåll lotten.
+
+53
+00:04:24,449 --> 00:04:29,895
+Numret reserveras till lördag,
+sedan säljs det igen.
+
+54
+00:04:29,975 --> 00:04:34,116
+Lotten byter bara ägare
+när pengarna gör det.
+
+55
+00:04:34,196 --> 00:04:40,220
+Kom ihåg meningen.
+Vi behöver den klockan elva.
+
+56
+00:04:40,300 --> 00:04:45,145
+Vissa tappar lotten eller glömmer numret.
+
+57
+00:04:45,225 --> 00:04:49,548
+Generatorn skriver ett
+meddelande åt dem. Knappen:
+
+58
+00:04:49,628 --> 00:04:52,459
+”Meddelande till köparen (WhatsApp)”.
+
+59
+00:04:52,539 --> 00:04:56,713
+Skriv lottnummer, namn
+och när dragningen är.
+
+60
+00:04:56,793 --> 00:05:00,145
+Texten visas nedanför, klar att skicka.
+
+61
+00:05:00,225 --> 00:05:05,444
+Knappen öppnar WhatsApp med
+texten: ”Öppna i WhatsApp”.
+
+62
+00:05:05,524 --> 00:05:09,324
+Du väljer personen och trycker på skicka.
+
+63
+00:05:09,404 --> 00:05:14,324
+Generatorn sparar inte namn eller
+nummer och skickar inget själv.
+
+64
+00:05:14,404 --> 00:05:21,720
+Skicka först efter betalning,
+för texten bekräftar lotten.
+
+65
+00:05:21,800 --> 00:05:26,089
+Lämna inte räkningen till slutet.
+Välj en dag i veckan.
+
+66
+00:05:26,169 --> 00:05:31,608
+Då lämnar alla pengarna och
+säger hur många lotter de sålt.
+
+67
+00:05:31,688 --> 00:05:37,357
+Två räknar efter varandra,
+utan att säga summan högt.
+
+68
+00:05:37,437 --> 00:05:41,036
+Får båda samma tal är det räknat.
+
+69
+00:05:41,116 --> 00:05:45,865
+Räkningen görs i ”Lottokalkylator”,
+längre ner på sidan.
+
+70
+00:05:45,945 --> 00:05:48,854
+Avsnittet heter ”Avstämning
+av kontantförsäljning”.
+
+71
+00:05:48,934 --> 00:05:54,373
+Säg att någon sålt 20 lotter
+à 1,50 och lämnar 30 euro.
+
+72
+00:05:54,453 --> 00:05:58,972
+Skriv de tre värdena,
+och sidan svarar: det stämmer.
+
+73
+00:05:59,052 --> 00:06:03,341
+Fattas eller finns för mycket
+säger sidan hur mycket.
+
+74
+00:06:03,421 --> 00:06:08,936
+Överskott är också fel:
+oftast en oskriven försäljning.
+
+75
+00:06:09,016 --> 00:06:13,765
+Pengarna i ett kuvert,
+med datum och summa utanpå.
+
+76
+00:06:13,845 --> 00:06:17,214
+Då blir inget fel äldre än sju dagar.
+
+77
+00:06:17,294 --> 00:06:23,620
+Ett veckogammalt fel minns man.
+Ett tvåmånaders inte.
+
+78
+00:06:23,700 --> 00:06:28,393
+Dagen före dragningen
+kommer alla häften tillbaka.
+
+79
+00:06:28,473 --> 00:06:32,358
+Räkna de osålda först: klubben har 66.
+
+80
+00:06:32,438 --> 00:06:35,589
+Av 600 blev 66 över, alltså 534 sålda.
+
+81
+00:06:35,669 --> 00:06:40,802
+Skriv upp numren som blev över,
+i följd som intervall.
+
+82
+00:06:40,882 --> 00:06:44,914
+Lägg till skadade lotter, som makuleras.
+
+83
+00:06:44,994 --> 00:06:49,613
+Och lovade lotter?
+Betalt i dag, annars inte med.
+
+84
+00:06:49,693 --> 00:06:54,533
+Bestäm det före och säg det.
+Efteråt är orättvist.
+
+85
+00:06:54,613 --> 00:06:59,893
+Listan går i fältet ”Hoppa
+över nummer” på dragningssidan.
+
+86
+00:06:59,973 --> 00:07:06,093
+Visa den för alla före
+dragningen och ändra inget sedan.
+
+87
+00:07:06,173 --> 00:07:09,690
+Har ni listan i datorn finns en genväg:
+
+88
+00:07:09,770 --> 00:07:12,334
+”Bara numren i en lista är med”.
+
+89
+00:07:12,414 --> 00:07:16,960
+Öppna filen och välj raderna
+med ifylld betalning.
+
+90
+00:07:17,040 --> 00:07:23,820
+Bara betalda lotter är med,
+namnen stannar hos dig.
+
+91
+00:07:23,900 --> 00:07:28,431
+Tillbaka till kassan:
+534 lotter à 1,50 euro.
+
+92
+00:07:28,511 --> 00:07:34,468
+I kalkylatorn skriver vi 534
+sålda och 789 euro i handen.
+
+93
+00:07:34,968 --> 00:07:38,654
+Det skulle vara 801.
+Sidan säger att 12 fattas.
+
+94
+00:07:38,734 --> 00:07:40,882
+Tolv euro är åtta lotter.
+
+95
+00:07:40,962 --> 00:07:46,339
+Vi letar inte pengar,
+utan åtta rader i en lista.
+
+96
+00:07:46,419 --> 00:07:51,564
+Sista veckan räknade
+ingen häfte för häfte.
+
+97
+00:07:51,644 --> 00:07:55,561
+Det gör vi nu, med utlämningsbladet.
+
+98
+00:07:55,641 --> 00:08:00,479
+Per häfte: 50 minus återlämnade,
+gånger 1,50 euro.
+
+99
+00:08:00,559 --> 00:08:06,243
+Stämmer det med kuvertet går vi vidare.
+
+100
+00:08:06,323 --> 00:08:10,393
+Elva häften stämmer.
+Det sjunde, 301 till 350, inte.
+
+101
+00:08:10,473 --> 00:08:15,541
+Alla 50 sålda, så 75 euro. Inlämnat: 63.
+
+102
+00:08:15,621 --> 00:08:20,690
+Listan: åtta rader med namn utan bock.
+
+103
+00:08:20,770 --> 00:08:24,456
+Åtta lotter åt folk som
+sa ”jag betalar i morgon”.
+
+104
+00:08:24,536 --> 00:08:27,837
+Ingen tog pengar. Någon var snäll
+
+105
+00:08:27,917 --> 00:08:31,757
+och lämnade ut lotterna före betalningen.
+
+106
+00:08:31,837 --> 00:08:36,368
+Åtta samtal, och kassan
+stämmer före dragningen.
+
+107
+00:08:36,448 --> 00:08:40,287
+Utan listor hade tolv personer misstänkts.
+
+108
+00:08:40,367 --> 00:08:47,400
+Med listor blir det bara
+ett samtal mellan vänner.
+
+109
+00:08:47,900 --> 00:08:52,960
+Efter prisutdelningen,
+gör ett slutblad med fyra tal.
+
+110
+00:08:53,040 --> 00:08:57,377
+Sålda lotter, inkomna pengar,
+kostnader och överskott.
+
+111
+00:08:57,457 --> 00:09:02,589
+Visa bladet för alla,
+det hjälper nästa år.
+
+112
+00:09:02,669 --> 00:09:07,874
+Listorna har namn och kontakter.
+Förstör dem sedan.
+
+113
+00:09:07,954 --> 00:09:13,159
+Måste föreningen spara
+papper? Fråga hur länge.
+
+114
+00:09:13,239 --> 00:09:18,372
+Kort: häfte och lista per
+person, nummer i följd.
+
+115
+00:09:18,452 --> 00:09:22,644
+Först pengarna, sedan raden, sist lotten.
+
+116
+00:09:22,724 --> 00:09:27,422
+Räkna varje vecka,
+och restlistan före dragningen.
+
+117
+00:09:27,502 --> 00:09:32,272
+Länkarna till generator och
+kalkylator finns i beskrivningen.
+
+118
+00:09:32,352 --> 00:09:37,400
+Lycka till, och må kassan stämma direkt.

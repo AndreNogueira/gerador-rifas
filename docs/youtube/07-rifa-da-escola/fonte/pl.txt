@@ -1,0 +1,107 @@
+001| Sześć klas, wycieczka do planetarium i 900 euro, których szkoła nie ma.
+002| Rada rodziców ma pięć tygodni, by zebrać je loterią.
+003| Trudne nie są losy. Trudne jest, że sześć klas sprzedaje naraz,
+004| i to bez gubienia numerów i pieniędzy, i bez dzieci przy kasie.
+005| Prześledzimy tę loterię tydzień po tygodniu, aż do losowania na boisku.
+006| Szkoła jest zmyślona, ale możesz skopiować wszystko: rachunki, terminy, listy.
+007| W pierwszym tygodniu nic się nie drukuje. Podejmuje się decyzje.
+008| Po pierwsze: kto się zgadza? Porozmawiaj od razu z dyrekcją szkoły.
+009| Po drugie: zezwolenie. Zapytaj w urzędzie gminy.
+010| Przepisy zależą od kraju i rodzaju loterii, a odpowiedź może potrwać.
+011| Jeśli odpowiedź się spóźnia, sprzedaż czeka. Nigdy odwrotnie.
+012| Po trzecie: kto sprzedaje? Tylko dorośli: rodzice, dziadkowie, kto chce.
+013| Po czwarte: kto trzyma pieniądze? Dwie osoby, nigdy jedna sama.
+014| To nie brak zaufania. To ochrona tych, którzy się tego podejmują.
+015| Po piąte: cena. Otwieramy {t:web_calculadora} i sprawdzamy 1 euro.
+016| Rower podarował sklep. Dwie pozostałe nagrody kosztują 80 euro.
+017| Papier i tusz to jeszcze 40. I 1200 losów, po 200 na klasę.
+018| Pomaga wiele rodzin, więc liczymy na sprzedaż 85 procent.
+019| Wychodzi dokładnie 900 euro. Starczy na autokar i bilety.
+020| Gdyby się nie zgadzało, zmienia się tu, nie w środku sprzedaży.
+021| A jak pójdzie źle? Przy 120 sprzedanych losach koszty są już pokryte.
+022| Teraz wybór, który wygląda na drobny, a decyduje o losowaniu.
+023| Generator umie robić serie: litera dla klasy, z własnymi numerami.
+024| Świetnie, by rozdzielić sprzedaż. Ale każda klasa miałaby los 1.
+025| A strona losowania losuje tylko numery, nie litery.
+026| Wypadnie 1 i kto wygrywa? Sześć rodzin z tym samym numerem.
+027| Dlatego jedna numeracja od 1 do 1200, podzielona na przedziały.
+028| Klasa 1 ma od 1 do 200, klasa 2 od 201 do 400, i tak dalej.
+029| Każdy numer jest tylko raz. A po numerze od razu widać klasę.
+030| Los zgubiony na boisku? Wiadomo, komu go oddać.
+031| W drugim tygodniu robimy losy, ze wzorem, który daje {n:app_nome}.
+032| Jest taki o nazwie Escola, czyli szkoła po portugalsku, z odcinkiem.
+033| Bierzemy 10 na kartkę: 120 kartek zamiast 240.
+034| Tytuł to Loteria na planetarium, żeby każdy wiedział, na co idą pieniądze.
+035| Wpisujemy szkołę, trzy nagrody, datę losowania i cenę.
+036| Na losie nigdy nie ma imienia dziecka ani sprzedającego.
+037| Te kartki krążą po całym mieście. Wystarczy nazwa szkoły.
+038| Używamy wzoru i zamawiamy numery od 1 do 1200.
+039| A teraz sztuczka, która oszczędza popołudnie: maksimum na plik.
+040| Wpisujemy 200, tyle losów ma jedna klasa.
+041| Podsumowanie mówi: 1200 numerów, 6 PDF i 120 kartek.
+042| Sześć klas, sześć plików. Każdy ma 20 kartek.
+043| Nazywamy, spokojnie oglądamy arkusz i klikamy {t:gerar}.
+044| Oto sześć plików, a każda nazwa mówi, jakie ma numery.
+045| Można wysłać po jednym do klasy albo drukować wszystko w jednym miejscu.
+046| Kto by nie drukował: „Rozmiar rzeczywisty” albo 100 procent.
+047| Brakuje listy dla każdej klasy, z tymi samymi polami numerów.
+048| Wpisujemy od 1 do 200, nazywamy Klasa 1 i prosimy o tę kartkę:
+049| {t:web_folha_controlo}.
+050| Wychodzi lista tylko z numerami tej klasy, z miejscem na nazwisko i kontakt.
+051| Potem od 201 do 400, klasa 2, i tak aż do klasy 6.
+052| Losy są gotowe, więc zmienia się tylko lista i nic więcej.
+053| Każda klasa dostaje kopertę z losami, listą i kartką z zasadami.
+054| To cztery zasady i mieszczą się na pół strony.
+055| Zapisać kupującego na liście od razu przy sprzedaży.
+056| Oddawać pieniądze w każdy piątek, w zaklejonej kopercie z kwotą.
+057| Niesprzedane losy zwrócić do dnia przed losowaniem.
+058| A w razie wątpliwości pytać. Kontakt do organizatora jest na dole kartki.
+059| Na listach są dane kontaktowe ludzi. Trzymaj je pod zamknięciem.
+060| Po losowaniu i wydaniu nagród zniszcz je.
+061| Przez kolejne dwa tygodnie się sprzedaje. Plakat przy wejściu bardzo pomaga.
+062| Strona robi też plakaty, z tymi samymi nagrodami i datą.
+063| Ustal ze szkołą, gdzie można sprzedawać: przy bramie, na festynie, na zebraniu.
+064| W piątki rada liczy koperty i uzupełnia tablicę.
+065| Tablica pokazuje, ile brakuje, a nie która klasa sprzedała najwięcej.
+066| Chodzi o to, by wszyscy pojechali, a nie o wyścig.
+067| Po pierwszym tygodniu klasa 3 stoi, a klasa 1 wyprzedała wszystko.
+068| Przełożyć losy z jednej koperty do drugiej? Nie.
+069| Gdy numery zmieniają klasę, nikt nie wie, kto za nie odpowiada.
+070| Lepiej niech klasa 1 pomoże sprzedać losy trzeciej, na tej samej liście.
+071| Po drugim tygodniu zostało sprzedać już tylko ostatnie losy.
+072| Dzień przed losowaniem wracają koperty. Czas zamknąć.
+073| Klasy 1 i 4 sprzedały wszystko. Cztery pozostałe zwróciły losy.
+074| Spisujemy pozostałe numery w przedziałach i liczymy: 150.
+075| Czyli sprzedano 1050. Zobaczymy, czy pieniądze mówią to samo.
+076| Pod {t:web_reconciliar_titulo} podajemy cenę, sprzedane i kasę.
+077| Zgadza się: 1050 euro. Po 120 kosztów zostaje 930.
+078| Wycieczka opłacona, z zapasem 30 euro.
+079| Lista niesprzedanych losów wisi przed losowaniem.
+080| Wtedy nikt nie powie, że numer usunięto po fakcie.
+081| Nadszedł dzień. Na boisku: laptop, głośnik i tłum.
+082| Otwieramy stronę {t:web_sorteio} i wpisujemy od 1 do 1200.
+083| W polu {t:web_saltar} wpisujemy 150, których nikt nie kupił.
+084| Zaczniemy od trzeciej nagrody, a skończymy na pierwszej, rowerze.
+085| Trzy momenty, po jednym na nagrodę. Włączamy więc tę opcję:
+086| {t:web_sorteio_premios}.
+087| Szkoła ogłosiła trzy godziny: czwartą, dziesięć po i dwadzieścia po czwartej.
+088| Punkt czwarta pobieramy kod z drand, publicznego źródła.
+089| Nikt w szkole nie wybiera tego kodu i nikt go wcześniej nie znał.
+090| Losujemy, a strona czyta numer na głos dla całego boiska.
+091| Dziesięć po czwartej dodajemy nagrodę, z nowym kodem.
+092| Pierwszy numer zostaje, a wypada drugi.
+093| Los, który już wygrał, nie wypadnie drugi raz.
+094| Dwadzieścia po czwartej to samo dla roweru. Boisko cichnie.
+095| Po numerze znamy klasę, a jej lista mówi, do kogo dzwonić.
+096| Publicznie podaj tylko numer. O nazwisku decyduje zwycięzca.
+097| I powiedz, do kiedy można odebrać nagrodę, zgodnie z zasadami.
+098| Potem skopiuj link do losowania i wyślij rodzinom.
+099| Kto nie mógł przyjść, powtórzy je w domu i zobaczy te same numery.
+100| Dodaj linijkę z zebraną kwotą. Rodziny chcą wiedzieć.
+101| Robisz loterię w swojej szkole? Zrób zdjęcie tego kalendarza.
+102| Tydzień 1: zgoda, zezwolenie, cena i kto trzyma pieniądze.
+103| Tydzień 2: losy z jedną numeracją i koperta dla każdej klasy.
+104| Tygodnie 3 i 4: sprzedaż i liczenie pieniędzy w każdy piątek.
+105| Tydzień 5: zwroty, sprawdzenie, wywieszenie reszty i losowanie.
+106| Poradnik dla szkół, z większą liczbą rad, jest w opisie.
+107| Udanej loterii i udanej wizyty w planetarium.

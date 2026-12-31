@@ -1,0 +1,117 @@
+001| Quatre feixos de butlletes, un per a cada equip del club.
+002| Cada feix té la seva lletra i el seu color: A, B, C i D.
+003| Quan els diners arriben a taula, ningú no pregunta de qui són.
+004| I si apareix un taló per terra, també se sap a qui tornar-lo.
+005| Això és vendre per sèries, i en aquest vídeo aprendreu a fer-ho.
+006| També sabreu treure números i afegir butlletes més tard.
+007| I al final resolem allò que gairebé tothom oblida: el sorteig.
+008| Amb sèries, hi ha quatre butlletes amb el número 27. Quina guanya?
+009| El nostre exemple és inventat: un club de bàsquet amb quatre equips.
+010| Cadascun vendrà les seves butlletes, per pagar els viatges de l'any.
+011| La llicència ja està resolta. Si no, pregunteu a l'ajuntament abans.
+012| Abans de tocar el generador, cal fer una tria.
+013| La primera opció és una numeració seguida, de l'1 al 400.
+014| L'equip A té de l'1 al 100, el B del 101 al 200, i així.
+015| No hi ha números repetits, i el sorteig es fa d'una sola vegada.
+016| El problema: la butlleta 154 no diu a ningú que és de l'equip B.
+017| La segona són les sèries: cada equip té de l'1 al 100, amb la seva lletra.
+018| Es veu de seguida de qui és, i cada equip compta les seves.
+019| El problema: els números es repeteixen, i el sorteig demana més cura.
+020| Un sol sorteig i pocs venedors? Feu servir la numeració seguida.
+021| Si cada grup passa comptes a part, o té premi propi, useu sèries.
+022| El club vol comparar els equips, així que anem per les sèries.
+023| El disseny de la butlleta ja està triat. Va ser en un altre vídeo.
+024| Anem directes al pas 3, el dels números.
+025| Escrivim de l'1 al 100. És el que tindrà cada equip, no el total.
+026| Ara el camp {t:web_prefixos}. Comencem amb un: la lletra A i un guionet.
+027| Mireu el full: la primera butlleta ara és l'A-0001.
+028| I la lletra també surt al taló, al costat del mateix número.
+029| El guionet no és obligatori, però separa bé la lletra de les xifres.
+030| Afegim les altres, separades per comes: B, C i D.
+031| Mireu el resum: 400 números, en 4 PDF i 80 fulls de paper.
+032| Aquí molta gent s'equivoca: quatre sèries de 100 són 400 butlletes.
+033| Amb 400 al camp, n'haurien sortit 1600.
+034| Un prefix té regles. Si escric 5 A, el web ho rebutja.
+035| No pot tenir xifres: es confondrien amb el número de la butlleta.
+036| Si les classes són 5è A i 5è B, useu les lletres o un nom curt.
+037| Lletres, espai, punt, guionet o barra, fins a sis caràcters.
+038| I hi pot haver fins a dotze sèries, totes diferents.
+039| Una A majúscula i una a minúscula compten com la mateixa.
+040| Ara activem {t:web_cor_serie}.
+041| Els números de la sèrie A són vermells. Els de la B seran blaus.
+042| El web tria els colors perquè es distingeixin bé sobre paper.
+043| La previsualització mostra la primera sèrie. Les altres, als fitxers.
+044| Si heu triat {t:web_cor_numeros}, amb sèries ja no compta.
+045| Imprimireu en blanc i negre? Llavors no us fieu dels colors.
+046| Vermell i blau poden donar el mateix gris. La lletra es veu sempre.
+047| Una altra idea: paper d'un color diferent per a cada equip.
+048| Fa goig a la taula i no gasta més tinta.
+049| Hi ha números que no volem imprimir: per això hi ha {t:web_saltar}.
+050| Pot ser el 13, perquè hi ha qui no el vol ni regalat.
+051| O els últims cinc, per guardar-los als patrocinadors.
+052| Escrivim 13, coma, 96 guionet 100. Un número sol i un interval.
+053| En podeu escriure fins a cinquanta, sempre separats per comes.
+054| El resum baixa a 376 números. Són sis menys per equip.
+055| Al full, després del 12 ve el 14. No queda cap espai buit.
+056| Els números omesos valen per a totes les sèries, no només una.
+057| I també desapareixen de la llista i del full de control.
+058| Apunteu quins heu tret. Us caldrà el dia del sorteig.
+059| Quan els patrocinadors vulguin els seus, imprimiu-los a part.
+060| Hi ha dues opcions més que canvien com surt el número a la butlleta.
+061| La primera és {t:web_passo}.
+062| Si escriviu 2, els números van de dos en dos: 0001, 0003, 0005.
+063| Compte: de l'1 al 100 ara surten només 50 butlletes per equip, fins al 99.
+064| La segona és el {t:web_sufixo}, un text que va després de les xifres.
+065| Amb un guionet i una N, de Nadal, la primera queda A-0001-N.
+066| Serveix per no confondre-les amb les butlletes de la rifa de Pasqua.
+067| Segueix les regles del prefix, sense xifres, i és igual a totes les sèries.
+068| Un sufix llarg ocupa més: comproveu-ho a la previsualització.
+069| Al nostre club no li cal cap de les dues: tornem a com era.
+070| Posem nom als fitxers i cliquem {t:gerar}.
+071| Surten quatre PDF, un per equip, amb la lletra al nom.
+072| Si una sèrie passa de 300 números, es divideix en més d'un fitxer.
+073| Aquest avís diu que l'últim full de cada equip no queda ple.
+074| No és un error: 94 butlletes no omplen fulls de cinc. Sobra un espai.
+075| Baixem-ho en un ZIP i enviem a cada equip només el seu fitxer.
+076| O ho imprimim al club i donem els feixos ja tallats.
+077| En tots dos casos, apunteu qui ha rebut cada feix, i quin dia.
+078| El {c:web_folha_controlo} segueix el mateix ordre: primer A, després B.
+079| I {c:web_exportar_csv} té una columna de sèrie, útil per filtrar.
+080| Així cada equip entrega diners, talons i el seu full.
+081| L'equip B ho ha venut tot en dues setmanes. I ara?
+082| Torneu al generador amb el mateix disseny i demaneu el que falta.
+083| Del 101 al 150, amb un sol prefix, B. Buideu el camp {t:web_saltar}.
+084| No torneu a imprimir de l'1 al 100: hi hauria butlletes repetides.
+085| Dos amos per a un número és el pitjor que pot passar en una rifa.
+086| Si una butlleta es malmet, no doneu el número a ningú. Ratlleu-lo.
+087| Aquesta tirada canvia el total: aviseu qui porta el sorteig.
+088| Tornem a la pregunta inicial: quatre butlletes tenen el 27.
+089| La pàgina {t:web_sorteio} sorteja números i no sap res de lletres.
+090| Si surt el 27, cal saber si és l'A, el B, el C o el D.
+091| Hi ha dues maneres correctes, i s'anuncien abans de vendre.
+092| La primera: un premi per equip i un sorteig per a cada sèrie.
+093| Cada sorteig té el seu codi públic, a una hora diferent.
+094| Amb el mateix codi i números, sortiria el mateix a les quatre.
+095| A cadascun, traieu només les butlletes que l'equip no ha venut.
+096| La segona serveix si hi ha un sol premi per a tothom: un quadre.
+097| A té de l'1 al 100, B del 101 al 200, C fins al 300, D fins al 400.
+098| Les cinquanta que B va demanar van al final, del 401 al 450.
+099| Se sorteja de l'1 al 450 i es llegeix el quadre. Si surt 227, és C-0027.
+100| I si surt 401, guanya B-0101. Proveu-ne dos o tres abans.
+101| A {t:web_saltar}, escriviu els números del quadre no venuts.
+102| I els trets al principi: el 13 és el 13, 113, 213 i 313.
+103| Pengeu el quadre al costat de la taula abans de demanar el codi.
+104| Així qualsevol pot refer el camí fins al guanyador.
+105| Si heu imprès de dos en dos, escriviu el mateix a {t:web_passo}.
+106| Així no surt mai un número que no sigui a cap butlleta.
+107| Posem-ho en ordre.
+108| Una sola rifa i un premi? La numeració seguida és la més senzilla.
+109| Costa menys d'explicar, i menys encara de sortejar.
+110| Diversos grups amb comptes a part? Una lletra i un color per a cadascun.
+111| Llegiu el resum abans de generar: el total es multiplica per les sèries.
+112| Si traieu números, guardeu la llista amb el full de control.
+113| I trieu com sortejar abans de vendre la primera butlleta.
+114| La guia de numeració és a la descripció, amb l'enllaç al generador.
+115| Per veure el sorteig amb calma, hi ha un vídeo sencer al canal.
+116| I si encara no teniu el disseny, això també ho hem tractat.
+117| Bones vendes, i que guanyi el millor equip.

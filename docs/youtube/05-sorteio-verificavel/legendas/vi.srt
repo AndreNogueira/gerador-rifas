@@ -1,0 +1,554 @@
+1
+00:00:00,000 --> 00:00:06,259
+Ai đó bốc tờ giấy trong bát,
+và giải thuộc về em họ chủ tịch.
+
+2
+00:00:06,339 --> 00:00:09,913
+Là may mắn. Nhưng trong phòng ai tin?
+
+3
+00:00:09,993 --> 00:00:14,164
+Với bát giấy, chỉ còn
+lời của người tổ chức.
+
+4
+00:00:14,244 --> 00:00:19,534
+Video này làm buổi bốc thăm
+mà ai cũng làm lại được ở nhà.
+
+5
+00:00:19,614 --> 00:00:25,052
+Trước hết là cách hoạt động,
+rồi bốc một giải, rồi ba.
+
+6
+00:00:25,132 --> 00:00:32,300
+Dùng trang “Bốc thăm” của Trình
+tạo vé số, không cần tài khoản.
+
+7
+00:00:32,800 --> 00:00:36,944
+Tạm quên máy tính,
+hãy nghĩ đến công thức nấu ăn.
+
+8
+00:00:37,024 --> 00:00:41,942
+Cùng nguyên liệu, cùng các bước,
+luôn ra cùng chiếc bánh.
+
+9
+00:00:42,022 --> 00:00:47,786
+Ở đây có ba thứ: số nào tham
+gia, bốc mấy số và một mã.
+
+10
+00:00:47,866 --> 00:00:52,854
+Các bước công khai,
+ghi trên trang cho ai muốn đọc.
+
+11
+00:00:52,934 --> 00:00:59,001
+Vậy ai có ba thứ đó sẽ
+ra cùng người thắng.
+
+12
+00:00:59,081 --> 00:01:02,591
+Nhưng có một cái bẫy cần hiểu rõ.
+
+13
+00:01:02,671 --> 00:01:07,660
+Công thức công khai thì người
+chọn mã chọn được kết quả.
+
+14
+00:01:07,740 --> 00:01:11,602
+Chỉ cần thử mã đến khi
+ra số của người em họ.
+
+15
+00:01:11,682 --> 00:01:15,474
+Và chẳng ai biết, vì phép tính vẫn đúng.
+
+16
+00:01:15,554 --> 00:01:18,642
+Vậy mã phải thỏa hai điều kiện.
+
+17
+00:01:18,722 --> 00:01:22,585
+Không ai chọn được nó,
+kể cả người tổ chức.
+
+18
+00:01:22,665 --> 00:01:28,520
+Và không ai biết nó
+trước khi ngừng bán vé.
+
+19
+00:01:28,600 --> 00:01:33,265
+Có một dịch vụ công khai
+làm đúng việc này: drand.
+
+20
+00:01:33,345 --> 00:01:39,196
+Nhiều tổ chức cùng công bố giá
+trị ngẫu nhiên theo chu kỳ.
+
+21
+00:01:39,276 --> 00:01:44,778
+Mỗi giá trị có số vòng,
+công khai để ai cũng tra được.
+
+22
+00:01:44,858 --> 00:01:49,244
+Không câu lạc bộ, trường hay
+trang web nào chọn được nó.
+
+23
+00:01:49,324 --> 00:01:54,268
+Lưu ý: bấm nút thì trình
+duyệt kết nối đến dịch vụ đó.
+
+24
+00:01:54,348 --> 00:01:58,420
+Trang báo cho bạn ở đây, trước khi làm.
+
+25
+00:01:58,500 --> 00:02:04,228
+Ví dụ giả định:
+câu lạc bộ xe đạp bán 800 vé.
+
+26
+00:02:04,308 --> 00:02:08,933
+Giải gồm xe đạp, mũ bảo
+hiểm và bình giữ nhiệt.
+
+27
+00:02:09,013 --> 00:02:15,108
+Trước vé đầu tiên, họ ghi bốn
+điều và cho mọi người xem.
+
+28
+00:02:15,188 --> 00:02:20,475
+Đọc tờ đó là làm lại được
+buổi bốc, khỏi gọi điện.
+
+29
+00:02:20,555 --> 00:02:24,592
+Khi nào bốc: Chủ nhật,
+5 giờ chiều, tại trụ sở.
+
+30
+00:02:24,672 --> 00:02:29,223
+Mã từ đâu: drand,
+lấy đúng một lần, vào giờ đó.
+
+31
+00:02:29,303 --> 00:02:32,458
+Số nào tham gia: chỉ vé đã bán.
+
+32
+00:02:32,538 --> 00:02:37,575
+Và giải không ai đến nhận thì sao.
+
+33
+00:02:37,655 --> 00:02:41,324
+“Đúng một lần” là phần quan trọng nhất.
+
+34
+00:02:41,404 --> 00:02:46,691
+Nút luôn lấy mã mới nhất.
+Bấm lại là ra mã khác.
+
+35
+00:02:46,771 --> 00:02:52,572
+Bấm đến khi ưng là đang
+chọn, quay lại từ đầu.
+
+36
+00:02:52,652 --> 00:02:58,233
+Cũng cho nơi cấp phép xem
+cách này trước khi bán.
+
+37
+00:02:58,313 --> 00:03:05,320
+Hỏi chính quyền địa phương.
+Có thể có quy định bốc thăm.
+
+38
+00:03:05,400 --> 00:03:10,176
+Đến Chủ nhật. Trước khi mở máy, ngừng bán.
+
+39
+00:03:10,256 --> 00:03:14,561
+Đếm cuống và xem số nào không tham gia.
+
+40
+00:03:14,641 --> 00:03:19,652
+Đã bán từ 1 đến 611, trừ vé 13 bị rách.
+
+41
+00:03:19,732 --> 00:03:24,977
+Trên trang, gõ số đầu
+và số cuối: 1 và 800.
+
+42
+00:03:25,057 --> 00:03:30,460
+Ở “Bỏ qua các số” ghi số không
+tham gia: 13, phẩy, 612-800.
+
+43
+00:03:30,540 --> 00:03:35,707
+Khoảng số viết bằng gạch nối,
+khỏi liệt kê từng số.
+
+44
+00:03:35,787 --> 00:03:41,659
+Nếu bán rải rác,
+hãy kiểm danh sách thật kỹ.
+
+45
+00:03:41,739 --> 00:03:47,298
+Nhờ hai người đối chiếu cuống:
+một đọc, một đánh dấu.
+
+46
+00:03:47,378 --> 00:03:53,093
+Đọc to danh sách và hỏi
+ai cần sửa gì không.
+
+47
+00:03:53,173 --> 00:03:59,059
+Bây giờ hoặc không:
+đổi sau là đổi kết quả.
+
+48
+00:03:59,559 --> 00:04:03,081
+Còn một cách, hợp khi trống nhiều số:
+
+49
+00:04:03,161 --> 00:04:05,901
+“Chỉ các số trong danh sách tham gia”.
+
+50
+00:04:05,981 --> 00:04:12,009
+Mở danh sách vé, chọn cột
+số và các dòng tham gia.
+
+51
+00:04:12,089 --> 00:04:16,708
+Ví dụ chỉ những dòng
+đã điền cột thanh toán.
+
+52
+00:04:16,788 --> 00:04:22,347
+Danh sách đọc trên máy bạn:
+tên, liên hệ không gửi đi.
+
+53
+00:04:22,427 --> 00:04:28,143
+Trang báo số lượng tham
+gia và một dạng “dấu niêm”.
+
+54
+00:04:28,223 --> 00:04:34,500
+Công bố cả dấu niêm:
+ai sửa danh sách là nó đổi.
+
+55
+00:04:35,000 --> 00:04:38,338
+Bắt đầu từ trường hợp đơn giản: một giải.
+
+56
+00:04:38,418 --> 00:04:42,411
+Ở “Số lượng số cần bốc” để 1. Đã 5 giờ.
+
+57
+00:04:42,491 --> 00:04:47,482
+Bấm “Lấy mã từ drand” một lần.
+
+58
+00:04:47,982 --> 00:04:53,502
+Ô hiện chữ drand,
+số vòng và một giá trị dài.
+
+59
+00:04:53,582 --> 00:04:59,320
+Nếu làm trực tiếp, cho mọi
+người xem mã và chụp ảnh.
+
+60
+00:04:59,400 --> 00:05:03,373
+Sau đó mới bấm “Bốc thăm”.
+
+61
+00:05:04,873 --> 00:05:10,538
+Đây là người trúng.
+Không còn phụ thuộc ai trong phòng.
+
+62
+00:05:10,618 --> 00:05:17,500
+Làm lại cùng dữ liệu
+sẽ ra như cũ. Thử xem.
+
+63
+00:05:18,000 --> 00:05:21,838
+Nếu nhiều giải thì sao? Có hai cách.
+
+64
+00:05:21,918 --> 00:05:26,660
+Nhanh nhất: lấy ba số một lần, với một mã.
+
+65
+00:05:26,740 --> 00:05:31,934
+Số ra theo thứ tự:
+đầu cho giải nhất, cứ thế.
+
+66
+00:05:32,014 --> 00:05:36,681
+Cách kia hấp dẫn hơn: mỗi giải một mã.
+
+67
+00:05:36,761 --> 00:05:41,126
+Bật tùy chọn “Nhiều giải thưởng,
+mỗi giải có mã riêng”.
+
+68
+00:05:41,206 --> 00:05:44,592
+Dùng “Thêm giải thưởng” cho đủ ba.
+
+69
+00:05:44,672 --> 00:05:49,640
+Lấy mã đầu, đợi một phút, lấy mã thứ hai.
+
+70
+00:05:49,720 --> 00:05:54,613
+Để drand kịp công bố giá
+trị mới, cả phòng vỗ tay.
+
+71
+00:05:54,693 --> 00:06:01,015
+Cũng nhớ thông báo trước các giờ này.
+
+72
+00:06:01,515 --> 00:06:06,029
+Đủ ba mã rồi, ta bốc.
+
+73
+00:06:07,529 --> 00:06:13,620
+Số đã trúng không ra lại cho giải khác.
+
+74
+00:06:13,700 --> 00:06:18,729
+Có máy chiếu thì gõ
+tiêu đề và bấm nút này:
+
+75
+00:06:18,809 --> 00:06:22,292
+“Hiển thị toàn màn hình”.
+
+76
+00:06:22,792 --> 00:06:28,813
+Màn hình đếm ngược,
+rồi hiện số trúng từng giải.
+
+77
+00:06:28,893 --> 00:06:32,855
+Nút “Đọc to” hữu ích nơi ồn ào.
+
+78
+00:06:32,935 --> 00:06:38,400
+Và “Giải tiếp theo”
+chuyển sang giải kế tiếp.
+
+79
+00:06:40,900 --> 00:06:45,124
+Có người thắng.
+Còn thuyết phục người vắng mặt.
+
+80
+00:06:45,204 --> 00:06:49,357
+Giờ là phần mà bát giấy không làm được.
+
+81
+00:06:49,437 --> 00:06:53,942
+Bấm “Sao chép liên kết”,
+gửi sang máy khác.
+
+82
+00:06:54,022 --> 00:06:58,246
+Liên kết mang các số,
+danh sách bỏ qua và mã.
+
+83
+00:06:58,326 --> 00:07:05,470
+Máy này tự tính lại và ra
+đúng những người thắng.
+
+84
+00:07:05,970 --> 00:07:11,181
+Thử đổi một ký tự của mã. Kết quả đổi hẳn.
+
+85
+00:07:11,261 --> 00:07:16,261
+Không tin liên kết thì gõ tay rồi bấm nút.
+
+86
+00:07:16,341 --> 00:07:21,764
+Không tin trang thì làm theo cách
+trong hướng dẫn bằng phần mềm khác.
+
+87
+00:07:21,844 --> 00:07:27,920
+Hướng dẫn có phần giải
+thích in được cho ai cần.
+
+88
+00:07:28,000 --> 00:07:32,372
+Giờ trao xe đạp.
+Có “Thẻ người thắng cuộc” cho việc đó.
+
+89
+00:07:32,452 --> 00:07:36,129
+Gõ giải thưởng, chọn số và một mẫu.
+
+90
+00:07:36,209 --> 00:07:41,346
+Chọn mẫu giống vé cho đồng bộ.
+
+91
+00:07:41,426 --> 00:07:46,077
+Ra một trang để chiếu,
+hoặc in ra chụp ảnh.
+
+92
+00:07:46,157 --> 00:07:50,111
+Trước khi vỗ tay, đối chiếu vé với cuống.
+
+93
+00:07:50,191 --> 00:07:56,700
+Rồi “Chia sẻ kết quả” gửi
+số và liên kết vào nhóm.
+
+94
+00:07:57,200 --> 00:08:02,527
+Có những câu luôn được hỏi.
+Hãy chuẩn bị sẵn.
+
+95
+00:08:02,607 --> 00:08:06,742
+Một: 5 giờ mà mất mạng thì sao?
+
+96
+00:08:06,822 --> 00:08:11,990
+drand không trả lời thì
+trang báo và cho thử lại.
+
+97
+00:08:12,070 --> 00:08:17,318
+Thống nhất trước cách xử lý:
+ví dụ đợi nửa giờ.
+
+98
+00:08:17,398 --> 00:08:22,964
+Không được vội bịa mã trước mặt mọi người.
+
+99
+00:08:23,044 --> 00:08:28,610
+Hai: có sê-ri A và B cùng số thì sao?
+
+100
+00:08:28,690 --> 00:08:34,256
+Trang bốc số, không bốc chữ.
+Số 42 có thể hai người.
+
+101
+00:08:34,336 --> 00:08:40,379
+Đơn giản nhất: mỗi sê-ri
+một giải, bốc lần lượt.
+
+102
+00:08:40,459 --> 00:08:45,230
+Chưa in thì dùng một dãy số, không sê-ri.
+
+103
+00:08:45,310 --> 00:08:49,127
+Ba: người trúng không có mặt?
+
+104
+00:08:49,207 --> 00:08:54,375
+Vì thế có danh sách bán
+vé ghi tên, liên hệ.
+
+105
+00:08:54,455 --> 00:08:59,067
+Không ai đến thì theo quy
+tắc ghi trên áp phích.
+
+106
+00:08:59,147 --> 00:09:05,020
+Đừng bốc lại chỉ để buổi tối xong sớm.
+
+107
+00:09:05,100 --> 00:09:08,774
+Cuối cùng, nên biết
+trang này không phải gì.
+
+108
+00:09:08,854 --> 00:09:13,054
+Nó không thay giấy phép,
+không tạo giá trị pháp lý.
+
+109
+00:09:13,134 --> 00:09:17,860
+Vài nơi có thể đòi cách
+khác hoặc ban giám khảo.
+
+110
+00:09:17,940 --> 00:09:23,566
+Nó không biết vé đã bán.
+Danh sách là của bạn, phải đúng.
+
+111
+00:09:23,646 --> 00:09:28,921
+Nó làm một việc: lấy quyền
+chọn khỏi tay người tổ chức.
+
+112
+00:09:29,001 --> 00:09:33,952
+Tóm lại: báo giờ, chốt
+danh sách, lấy mã một lần.
+
+113
+00:09:34,032 --> 00:09:39,283
+Chia sẻ liên kết để ai cũng tính lại được.
+
+114
+00:09:39,363 --> 00:09:44,764
+Trước ngày đó hãy tập:
+gõ từ bất kỳ làm mã rồi bốc.
+
+115
+00:09:44,844 --> 00:09:50,245
+Tập cùng người giúp,
+trên máy tính và ở phòng bốc.
+
+116
+00:09:50,325 --> 00:09:55,576
+Xem mạng có tới không,
+hàng cuối đọc được số không.
+
+117
+00:09:55,656 --> 00:10:01,658
+Rồi xóa hết, để không ai
+nhầm buổi tập với thật.
+
+118
+00:10:01,738 --> 00:10:07,064
+Hướng dẫn đầy đủ ở mô tả.
+Hãy tập ngay hôm nay.
+
+119
+00:10:07,144 --> 00:10:13,600
+Đến ngày thật, bạn chỉ
+cần lo tiếng vỗ tay.

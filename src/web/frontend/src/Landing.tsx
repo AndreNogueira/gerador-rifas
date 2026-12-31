@@ -15,6 +15,7 @@ const FERRAMENTAS_DA_FESTA = [
   ["/calendario-de-atividades", "web_calendario_titulo"],
   ["/cartela-de-rifa", "web_cartela_titulo"],
   ["/quadro-de-numeros", "web_quadro_titulo"],
+  ["/crachas-e-certificados", "web_crachas_titulo"],
   ["/calculadora-de-rifa", "web_calculadora"],
   ["/sorteio", "web_sorteio"],
 ] as const;

@@ -1,0 +1,107 @@
+001| Zes klassen, een dagje planetarium en 900 euro die de school niet heeft.
+002| De oudervereniging heeft vijf weken om dat met een loterij bijeen te halen.
+003| De loten zijn niet het lastige. Lastig is dat zes klassen tegelijk verkopen,
+004| zonder nummers of geld te verliezen en zonder kinderen de kas te laten doen.
+005| We volgen deze loterij week per week, tot de trekking op de speelplaats.
+006| De school is verzonnen, maar kopieer gerust alles: sommen, data, lijsten.
+007| In de eerste week wordt niets geprint. Er wordt beslist.
+008| Eerst: wie geeft toestemming? Praat meteen met de schooldirectie.
+009| Dan: de vergunning. Vraag het bij de gemeente.
+010| De regels hangen af van land en soort loterij, en een antwoord kan duren.
+011| Komt het antwoord laat, dan wacht de verkoop. Nooit omgekeerd.
+012| Ten derde: wie verkoopt? Hier alleen volwassenen: ouders, grootouders, wie wil.
+013| Ten vierde: wie bewaart het geld? Twee mensen, nooit één alleen.
+014| Dat is geen wantrouwen. Het beschermt wie die taak op zich neemt.
+015| Ten vijfde: de prijs. We openen de {t:web_calculadora} en proberen 1 euro.
+016| De fiets is geschonken door een winkel. De andere twee prijzen kosten 80 euro.
+017| Papier en inkt: nog 40. En 1200 loten, dat is 200 per klas.
+018| Veel gezinnen helpen, dus we rekenen op 85 procent verkocht.
+019| Dat geeft precies 900 euro. Genoeg voor de bus en de toegang.
+020| Klopte de som niet, dan pasten we het hier aan, niet halverwege.
+021| En als het tegenvalt? Met 120 verkochte loten zijn de kosten al gedekt.
+022| Nu een keuze die klein lijkt en de trekkingsdag bepaalt.
+023| De generator kan series maken: een letter per klas, met eigen nummers.
+024| Handig om de verkoop te scheiden. Maar dan had elke klas een lot 1.
+025| En de trekkingspagina trekt alleen nummers, geen letters.
+026| Viel de 1, wie won er dan? Zes gezinnen met hetzelfde nummer.
+027| Daarom één nummering van 1 tot 1200, verdeeld in blokken.
+028| Klas 1 krijgt 1 tot 200, klas 2 201 tot 400, enzovoort.
+029| Elk nummer bestaat maar één keer. En het zegt meteen de klas.
+030| Ligt er een lot op de speelplaats, dan weet je aan wie het moet.
+031| In week twee maken we de loten, met een ontwerp van de {n:app_nome}.
+032| Eén heet Escola, Portugees voor school, met de strook al klaar.
+033| We kiezen 10 per vel: 120 vellen in plaats van 240.
+034| De titel is Planetariumloterij, zo weet iedereen waar het geld voor is.
+035| We typen de school, de drie prijzen, de trekkingsdatum en de lotprijs.
+036| Op het lot komt nooit de naam van een kind, ook niet van de verkoper.
+037| Die briefjes gaan de hele stad door. De naam van de school volstaat.
+038| We gebruiken het ontwerp en vragen de nummers 1 tot 1200.
+039| En nu de truc die een middag scheelt: het maximum per bestand.
+040| We typen 200, het aantal loten van één klas.
+041| Het overzicht zegt 1200 nummers, 6 PDF's en 120 vellen papier.
+042| Zes klassen, zes bestanden. Elk heeft 20 vellen.
+043| We geven een naam, bekijken het vel rustig en klikken op {t:gerar}.
+044| Hier zijn de zes, en elke naam zegt welke nummers erin zitten.
+045| Je kunt er elke klas een sturen, of alles op één plek printen.
+046| Wie het ook print: ‘Werkelijke grootte’ of 100 procent.
+047| Nu nog de lijst van elke klas, met dezelfde nummervelden.
+048| We typen 1 tot 200, noemen ze Klas 1 en vragen dit blad:
+049| {t:web_folha_controlo}.
+050| Er komt een lijst met alleen die nummers, met plek voor naam en contact.
+051| Dan 201 tot 400, klas 2, en zo verder tot klas 6.
+052| De loten zijn al klaar, dus alleen de lijst verandert.
+053| Elke klas krijgt een envelop met loten, lijst en een blad met regels.
+054| Het zijn vier regels, ze passen op een halve pagina.
+055| Schrijf de koper meteen bij de verkoop op de lijst.
+056| Lever elke vrijdag het geld in, in een dichte envelop met het bedrag erop.
+057| Geef niet verkochte loten terug tot de dag voor de trekking.
+058| En bij twijfel: vraag. Het contact van de organisatie staat onderaan.
+059| De lijsten bevatten contactgegevens. Berg ze goed op.
+060| Na de trekking en de uitreiking van de prijzen vernietig je ze.
+061| De volgende twee weken wordt verkocht. Een affiche aan de ingang helpt veel.
+062| De site maakt ook affiches, met dezelfde prijzen en datum.
+063| Spreek af waar er verkocht mag worden: aan de poort, op het feest, ouderavond.
+064| Op vrijdag telt de vereniging de enveloppen en werkt ze een bord bij.
+065| Het bord toont wat nog ontbreekt, niet welke klas het meest verkocht.
+066| Het doel is dat iedereen naar het planetarium gaat, geen wedstrijd.
+067| Na de eerste week staat klas 3 stil, en klas 1 is uitverkocht.
+068| Loten van de ene envelop naar de andere? Nee.
+069| Wisselen nummers van klas, dan weet niemand wie ervoor instaat.
+070| Beter helpt klas 1 de loten van klas 3 verkopen, op dezelfde lijst.
+071| Na de tweede week moeten alleen de laatste loten nog weg.
+072| De dag voor de trekking komen de enveloppen terug. Tijd om af te sluiten.
+073| Klas 1 en 4 verkochten alles. De andere vier brachten loten terug.
+074| We noteren de overgebleven nummers in blokken en tellen: 150.
+075| Er zijn dus 1050 verkocht. Eens zien of het geld hetzelfde zegt.
+076| Bij {t:web_reconciliar_titulo} vullen we prijs, verkocht en kas in.
+077| Het klopt: 1050 euro. Na 120 kosten blijft 930 over.
+078| De uitstap is betaald, met 30 euro over.
+079| De lijst van niet verkochte loten hangt uit vóór de trekking.
+080| Zo kan niemand zeggen dat er achteraf een nummer uit is gehaald.
+081| De dag is er. Op de speelplaats: een laptop, een box en veel volk.
+082| We openen de pagina {t:web_sorteio} en typen 1 tot 1200.
+083| Bij {t:web_saltar} zetten we de 150 die niemand kocht.
+084| We beginnen met de derde prijs en eindigen met de eerste, de fiets.
+085| Drie momenten, één per prijs. Dus zetten we deze optie aan:
+086| {t:web_sorteio_premios}.
+087| De school koos drie tijdstippen: vier uur, tien over vier en tien voor half vijf.
+088| Om vier uur stipt halen we de code bij drand, een openbare bron.
+089| Niemand op school kiest die code, en niemand kende hem op voorhand.
+090| We trekken, en de site leest het nummer hardop voor aan iedereen.
+091| Om tien over vier voegen we een prijs toe, met een nieuwe code.
+092| Het eerste nummer blijft, en het tweede komt eruit.
+093| Een lot dat al won, komt er niet nog eens uit.
+094| Om tien voor half vijf hetzelfde voor de fiets. Iedereen wordt stil.
+095| Aan het nummer zien we de klas, en haar lijst zegt wie we moeten bellen.
+096| Noem in het openbaar alleen het nummer. De naam is aan de winnaar.
+097| En zeg tot wanneer de prijs kan worden opgehaald, zoals in de regels.
+098| Kopieer dan de link naar de trekking en stuur hem naar de gezinnen.
+099| Wie niet kon komen, herhaalt ze thuis en ziet dezelfde nummers.
+100| Voeg een regel toe met het opgehaalde totaal. Gezinnen weten dat graag.
+101| Ga je voor je school een loterij doen? Maak een foto van deze kalender.
+102| Week 1: toestemming, vergunning, prijs en wie het geld bewaart.
+103| Week 2: loten met één nummering, en een envelop per klas.
+104| Week 3 en 4: verkopen, en elke vrijdag het geld tellen.
+105| Week 5: teruggeven, controleren, de rest uithangen en trekken.
+106| De gids voor scholen, met meer tips, staat in de beschrijving.
+107| Veel succes met je loterij, en veel plezier in het planetarium.

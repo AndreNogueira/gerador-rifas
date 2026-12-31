@@ -231,8 +231,11 @@ def folha_de_controlo(titulo: str, bilhetes: list, cabecalhos: tuple, nome: str 
     """O PDF A4 da folha de controlo: `bilhetes` = [numero formatado] (p.ex. «A-0001»: os prefixos so tem letras de A a Z, `series.ler_prefixos`);
     `cabecalhos` = (Numero, Nome, Contacto, Pago); `nome` = o da rifa, posto antes do titulo se houver letra para ele.
     36 linhas por pagina, com o titulo e «n / N» no topo."""
+    from reportlab.pdfbase.pdfmetrics import stringWidth
+
     def linha(numero, x, y):
-        return [f"BT /F 10 Tf {_f(x[0] + 5)} {_f(y + 6)} Td {_pdf_texto(numero)} Tj ET",
+        tamanho = min(10.0, (_LARGURAS[0] - 8) / max(stringWidth(numero, "Helvetica", 1), 1e-6))      # prefixo, algarismos e sufixo cabem na coluna
+        return [f"BT /F {_f(tamanho)} Tf {_f(x[0] + 5)} {_f(y + 6)} Td {_pdf_texto(numero)} Tj ET",
                 f"{_f(x[3] + _LARGURAS[3] / 2 - 5)} {_f(y + 5)} 10 10 re S"]      # a caixa de «pago»
     return _tabela_pdf(_CONTROLO, bilhetes, linha, titulo, cabecalhos, nome)
 

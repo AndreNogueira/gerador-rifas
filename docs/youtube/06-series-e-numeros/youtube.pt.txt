@@ -1,0 +1,33 @@
+Rifas por equipas: séries, cores e números a saltar
+Um bloco de rifas para cada equipa, com a sua letra e a sua cor. Como tirar números da lista, imprimir mais a meio da venda e sortear quando há quatro bilhetes com o número 27.
+
+Abrir o Gerador de Rifas: https://gerador-rifas.onrender.com/criar
+Guia para numerar bilhetes: https://gerador-rifas.onrender.com/como-numerar-bilhetes-de-rifa
+Página do sorteio: https://gerador-rifas.onrender.com/sorteio
+Guia para clubes: https://gerador-rifas.onrender.com/rifas-para-clubes
+
+Capítulos
+0:00 Quatro equipas, quatro blocos
+0:58 Séries ou uma numeração seguida?
+2:05 Escrever as séries
+3:36 Uma cor para cada série
+4:21 Números a saltar
+5:17 De N em N e um sufixo
+6:10 Gerar e distribuir
+7:13 Faltam bilhetes a meio da venda
+7:55 Sortear quando há séries
+9:48 O que levar daqui
+
+A tabela usada no sorteio do exemplo
+A-0001 a A-0100: 1 a 100
+B-0001 a B-0100: 101 a 200
+C-0001 a C-0100: 201 a 300
+D-0001 a D-0100: 301 a 400
+B-0101 a B-0150: 401 a 450
+
+As regras das rifas variam: pergunte na câmara municipal, ou à autoridade do seu país, se precisa de licença. Este vídeo não é aconselhamento jurídico.
+
+O clube, as equipas e os números deste vídeo são inventados.
+Legendas em 23 línguas. São traduções ainda por rever por falantes nativos: se vir um erro, diga-nos nos comentários.
+
+#rifas #clubes #rifanumerada

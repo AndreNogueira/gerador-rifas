@@ -1,0 +1,105 @@
+001| Seu bilhete está desenhado no Canva e ficou bonito. Agora faltam os números.
+002| Você pode duplicar a página, mudar 0001 para 0002, e repetir quatrocentas vezes.
+003| Ou pode desenhar um bilhete só e deixar o resto com o gerador.
+004| Neste vídeo vamos pelo segundo caminho, do Canva até a folha impressa.
+005| O exemplo é inventado: um grupo de escoteiros quer comprar uma barraca.
+006| Eles vão vender 400 bilhetes, com um desenho que já fizeram no Canva.
+007| Você vai precisar de dois arquivos: o bilhete e uma linha com dez algarismos.
+008| Não precisa saber desenhar bem, nem pagar uma gráfica para numerar.
+009| E no fim vemos os erros mais comuns, com a mensagem que aparece em cada um.
+010| No Canva, crie uma página do tamanho de um bilhete, e não de uma folha.
+011| Uma boa medida é 19 por 5 centímetros e meio. Cabem cinco em uma folha A4.
+012| O bilhete tem duas partes. À esquerda fica o canhoto, com quem vende.
+013| À direita fica a parte principal, que vai com quem compra.
+014| No canhoto, deixe duas linhas em branco para o nome e o contato.
+015| E não encoste nada na borda: um corte meio torto não pode levar letras.
+016| Agora, o passo que faz tudo funcionar: digite 0001 em uma caixa de texto.
+017| Coloque no lugar exato do número, com a fonte e o tamanho finais.
+018| Depois digite 0001 de novo no canhoto. Pode estar girado, sem problema.
+019| Os dois são trocados ao mesmo tempo, sempre pelo mesmo número.
+020| É esse par que, no dia do sorteio, mostra de quem é o bilhete premiado.
+021| Tem uma regra sem exceção: o 0001 precisa ser texto, nunca uma imagem.
+022| Se o número estiver dentro de uma foto, o gerador não consegue ler.
+023| E dê a cada número uma caixa só dele, separada das outras palavras.
+024| Deixe também um espaço em volta. Quatro algarismos vão até 9999.
+025| Os outros números do desenho, como a data ou o preço, ficam como estão.
+026| Aproveite e confira se o bilhete diz quem organiza e quando é o sorteio.
+027| E confira no site do Ministério da Fazenda as regras antes de vender.
+028| O gerador escreve os números com a fonte do seu desenho.
+029| Para isso, ele precisa ver como são os dez algarismos nessa fonte.
+030| O bilhete só mostra o zero e o um. Faltam os outros oito.
+031| Então faça uma segunda página, separada, e digite só isto: 0123456789.
+032| Use exatamente a mesma fonte do número do bilhete.
+033| E se no bilhete está em negrito, aqui também precisa estar.
+034| A cor e o tamanho não importam. O que vale é o formato dos algarismos.
+035| Se não der para ter o PDF, também serve uma imagem PNG ou JPG com os dez.
+036| Nesse caso, coloque os dez em uma linha só, em ordem, sem se encostarem.
+037| Faça a imagem grande, porque imagem pequena sai com os contornos borrados.
+038| Mas o PDF é sempre melhor: fica nítido em qualquer tamanho.
+039| Se um dia esquecer, o passo 2 do gerador tem uma ajuda com essas regras.
+040| Falta tirar os dois arquivos do Canva, e o caminho é igual para os dois.
+041| Clique em Compartilhar, depois em Baixar, e escolha PDF para impressão.
+042| Não ative as marcas de corte do Canva. O gerador coloca as dele, se quiser.
+043| Dê nomes fáceis de reconhecer, como bilhete e algarismos.
+044| Quem troca os dois na hora de enviar vê um erro, e já vamos chegar lá.
+045| Assim o bilhete e os algarismos ficam lado a lado, prontos para seguir.
+046| Usa outro programa? Também dá, desde que ele exporte um PDF com texto.
+047| Abrimos o {n:app_nome} e, no passo 1, escolhemos o arquivo do bilhete.
+048| Aparece um visto, e ao lado diz o que achou: uma rifa, com o número 0001.
+049| No passo 2, escolhemos o arquivo dos algarismos.
+050| Outro visto, com o nome da fonte que foi copiada do seu PDF.
+051| E a folha aparece à direita: cinco bilhetes, com cinco números diferentes.
+052| Você só desenhou um. O gerador encheu a folha com cópias dele.
+053| E em cada um trocou o número do canhoto e o número do bilhete.
+054| Aqui dá para mudar o papel, a margem e quantas rifas vão em cada folha.
+055| Acima de 24, o site avisa: elas ficam pequenas e difíceis de cortar.
+056| Ativamos {t:web_marcas}, para saber onde cortar.
+057| No passo 3 pedimos os números de 1 a 400.
+058| Deixamos {t:modo_varios}, com no máximo 300 números em cada arquivo.
+059| Vão sair dois: um até o 300, e outro com os cem que faltam.
+060| Se preferir tudo junto, escolha {t:modo_unico}.
+061| Com dois tem uma vantagem: se a impressora enroscar, você refaz só um.
+062| O resumo confirma: 400 números, em 80 folhas de papel.
+063| Se digitar o preço, um euro, você vê quanto entra se vender tudo.
+064| Essa conta não desconta prêmios nem papel, então não comemore ainda.
+065| Agora pare um instante e aumente a pré-visualização.
+066| Compare os algarismos com os do seu desenho. A fonte é a mesma?
+067| O número está no lugar, sem cobrir nada? No canhoto também?
+068| Se algo estiver torto, volte ao Canva, corrija e envie de novo.
+069| Se está tudo certo, dê um nome aos arquivos e clique em {t:gerar}.
+070| Como são dois arquivos, eles vêm em um ZIP. Cada nome diz os números.
+071| Vamos provocar os erros, para você saber o que fazer quando aparecerem.
+072| Primeiro erro: não encontrei os números de exemplo.
+073| Aqui troquei os arquivos: coloquei os algarismos no lugar do bilhete.
+074| Se não foi troca, o 0001 está como imagem. No Canva, digite como texto.
+075| Confira também se digitou 0001 com os zeros, e não só o número 1.
+076| Segundo erro: não foi possível abrir este arquivo como PDF.
+077| Isso acontece quando o bilhete é baixado do Canva como imagem.
+078| Baixe de novo e escolha PDF para impressão.
+079| O terceiro não é erro, é um aviso: a fonte dos algarismos é diferente.
+080| O gerador deixa continuar, mas os números não vão combinar com o desenho.
+081| Volte ao segundo arquivo e acerte a fonte ou o negrito.
+082| Em todos os casos a regra é a mesma: corrija no Canva e envie de novo.
+083| E se você já montou a folha inteira no Canva, com vários? Também serve.
+084| Digite um número diferente em cada um: 0001, 0002, 0003, e assim vai.
+085| Cada número aparece duas vezes: uma no canhoto e outra no bilhete.
+086| O gerador conta os bilhetes da página e respeita a sua organização.
+087| Só que você perde algumas opções, como o logotipo ou as marcas de corte.
+088| Se está começando agora, desenhe um bilhete só. Dá menos trabalho.
+089| E se um dia mudar de papel, a folha se reorganiza sozinha.
+090| Na hora de imprimir, escolha «Tamanho real», ou 100 por cento.
+091| Imprima uma folha primeiro e meça um bilhete: deve ter uns 19 centímetros.
+092| Aí sim, imprima as outras 79.
+093| Corte uma folha de cada vez, para os números ficarem em sequência.
+094| E faça blocos de vinte ou cinquenta, com o intervalo anotado em cima.
+095| Antes de sair, clique em {t:web_guardados_guardar} e digite um nome.
+096| O bilhete, os algarismos e as opções ficam salvos no seu navegador.
+097| No ano que vem, mude a data no Canva, envie o bilhete novo e pronto.
+098| Vamos ao resumo, que é curto.
+099| Um bilhete, com o 0001 digitado como texto, no canhoto e na parte maior.
+100| Uma segunda página, com 0123456789 na mesma fonte.
+101| A cor e o tamanho dessa segunda página não contam.
+102| Os dois em PDF para impressão. O resto são os números que você quiser.
+103| O link do gerador está na descrição, com um guia sobre numeração.
+104| Não usa o Canva? O próximo vídeo mostra como fazer o bilhete sem ele.
+105| Até lá, boas vendas.

@@ -1,0 +1,580 @@
+1
+00:00:00,000 --> 00:00:06,259
+Biri kâseden kâğıt çeker, numarayı
+okur ve ödül başkanın kuzenine gider.
+
+2
+00:00:06,339 --> 00:00:09,913
+Şanstı. Ama salonda buna kim inanır?
+
+3
+00:00:09,993 --> 00:00:14,164
+Kâğıtlı bir kâseyle elde
+yalnızca düzenleyenin sözü var.
+
+4
+00:00:14,244 --> 00:00:19,534
+Bu videoda herkesin evde
+tekrarlayabileceği bir çekiliş yapıyoruz.
+
+5
+00:00:19,614 --> 00:00:25,052
+Önce neden işlediğini göreceğiz. Sonra
+bir ödül, ardından üç ödül çekeceğiz.
+
+6
+00:00:25,132 --> 00:00:32,300
+Çekiliş Oluşturucu sitesinin “Çekiliş”
+sayfası, tarayıcıda, hesapsız.
+
+7
+00:00:32,800 --> 00:00:36,944
+Bir an bilgisayarları unutun
+ve bir yemek tarifi düşünün.
+
+8
+00:00:37,024 --> 00:00:41,942
+Aynı malzeme ve aynı
+adımlarla hep aynı kek çıkar.
+
+9
+00:00:42,022 --> 00:00:47,786
+Burada malzeme üç: hangi numaralar,
+kaç çekileceği ve bir kod.
+
+10
+00:00:47,866 --> 00:00:52,854
+Adımlar herkese açık.
+İsteyen okusun diye sitede yazılı.
+
+11
+00:00:52,934 --> 00:00:59,001
+Bu yüzden üç malzemeye sahip
+olan aynı kazanana ulaşır.
+
+12
+00:00:59,081 --> 00:01:02,591
+Ama burada bir tuzak var,
+iyi anlamak gerek.
+
+13
+00:01:02,671 --> 00:01:07,660
+Tarif herkese açıksa kodu
+seçen sonucu da seçebilir.
+
+14
+00:01:07,740 --> 00:01:11,602
+Kuzenin numarası çıkana
+kadar kod denemek yeterdi.
+
+15
+00:01:11,682 --> 00:01:15,474
+Hesap doğru olacağından
+kimse de fark etmezdi.
+
+16
+00:01:15,554 --> 00:01:18,642
+O yüzden kodun iki
+koşulu sağlaması gerekir.
+
+17
+00:01:18,722 --> 00:01:22,585
+Onu kimse seçemesin,
+çekilişi düzenleyen bile.
+
+18
+00:01:22,665 --> 00:01:28,520
+Bilet satışı bitmeden de kimse bilmesin.
+
+19
+00:01:28,600 --> 00:01:33,265
+Tam bunu yapan herkese
+açık bir hizmet var: drand.
+
+20
+00:01:33,345 --> 00:01:39,196
+Birçok kuruluş birlikte düzenli
+aralıklarla rastgele bir değer yayımlar.
+
+21
+00:01:39,276 --> 00:01:44,778
+Her değerin bir tur numarası var ve
+herkes bakabilsin diye yayında kalır.
+
+22
+00:01:44,858 --> 00:01:49,244
+Ne kulüp, ne okul, ne site
+orada ne çıkacağını seçer.
+
+23
+00:01:49,324 --> 00:01:54,268
+Bir ayrıntı: düğmeye basınca
+tarayıcınız o hizmete bağlanır.
+
+24
+00:01:54,348 --> 00:01:58,420
+Site bunu yapmadan önce burada uyarır.
+
+25
+00:01:58,500 --> 00:02:04,228
+Örneğimiz hayali: 800 bilet
+satacak bir bisiklet kulübü.
+
+26
+00:02:04,308 --> 00:02:08,933
+Ödüller bir bisiklet,
+bir kask ve bir termos.
+
+27
+00:02:09,013 --> 00:02:15,108
+İlk biletten önce kulüp dört
+şeyi yazıp herkese gösterir.
+
+28
+00:02:15,188 --> 00:02:20,475
+O kâğıdı okuyan, telefon etmeden
+çekilişi tekrarlayabilmeli.
+
+29
+00:02:20,555 --> 00:02:24,592
+Çekiliş ne zaman: pazar,
+saat beşte, lokalde.
+
+30
+00:02:24,672 --> 00:02:29,223
+Kod nereden: drand'dan,
+o saatte tek bir kez istenir.
+
+31
+00:02:29,303 --> 00:02:32,458
+Hangi numaralar girer:
+yalnız satılan biletler.
+
+32
+00:02:32,538 --> 00:02:37,575
+Bir de kimsenin almaya
+gelmediği ödüle ne olacağı.
+
+33
+00:02:37,655 --> 00:02:41,324
+Bu listenin en önemli kısmı “tek bir kez”.
+
+34
+00:02:41,404 --> 00:02:46,691
+Düğme hep en yeni kodu getirir.
+Yine basarsanız başka kod gelir.
+
+35
+00:02:46,771 --> 00:02:52,572
+Sonucu beğenene kadar basan seçiyor
+demektir, her şey baştan başlar.
+
+36
+00:02:52,652 --> 00:02:58,233
+Satıştan önce bu yöntemi izni
+veren makama da gösterin.
+
+37
+00:02:58,313 --> 00:03:05,320
+Belediyeye sorun.
+Çekiliş için kurallar olabilir.
+
+38
+00:03:05,400 --> 00:03:10,176
+Pazar geldi. Bilgisayara
+dokunmadan önce satış biter.
+
+39
+00:03:10,256 --> 00:03:14,561
+Koçanlar sayılır, hangi
+numaraların kaldığına bakılır.
+
+40
+00:03:14,641 --> 00:03:19,652
+Kulüp 1'den 611'e sattı,
+yırtılan 13 hariç.
+
+41
+00:03:19,732 --> 00:03:24,977
+Sayfaya çekilişin ilk ve son
+numarasını yazıyoruz: 1 ve 800.
+
+42
+00:03:25,057 --> 00:03:30,460
+“Numaraları atla” alanına girmeyenleri
+yazıyoruz: 13, virgül, 612 tire 800.
+
+43
+00:03:30,540 --> 00:03:35,707
+Aralık tireyle yazılır.
+Tek tek yazmaya gerek yok.
+
+44
+00:03:35,787 --> 00:03:41,659
+Karışık sattıysanız bu liste için ne
+kadar gerekiyorsa o kadar zaman ayırın.
+
+45
+00:03:41,739 --> 00:03:47,298
+İki kişi koçanlardan kontrol etsin,
+biri okusun, öbürü işaretlesin.
+
+46
+00:03:47,378 --> 00:03:53,093
+Listeyi yüksek sesle okuyup
+düzeltecek bir şey var mı diye sorun.
+
+47
+00:03:53,173 --> 00:03:59,059
+Ya şimdi ya hiç: listeyi sonra
+değiştirmek sonucu değiştirir.
+
+48
+00:03:59,559 --> 00:04:03,081
+Çok boşluk olunca iyi bir yol daha var:
+
+49
+00:04:03,161 --> 00:04:05,901
+“Yalnızca bir listedeki
+numaralar katılsın”.
+
+50
+00:04:05,981 --> 00:04:12,009
+Bilet listesini açıp numara sütununu
+ve girecek satırları seçersiniz.
+
+51
+00:04:12,089 --> 00:04:16,708
+Örneğin yalnız ödeme sütunu dolu olanları.
+
+52
+00:04:16,788 --> 00:04:22,347
+Liste cihazınızda okunur:
+adlar ve iletişim bilgileri gönderilmez.
+
+53
+00:04:22,427 --> 00:04:28,143
+Sayfa kaç numaranın gireceğini söyler
+ve listenin bir mührünü gösterir.
+
+54
+00:04:28,223 --> 00:04:34,500
+Bu mührü de duyurun:
+listeyle oynanırsa değişir.
+
+55
+00:04:35,000 --> 00:04:38,338
+En basit durumla başlayalım: tek ödül.
+
+56
+00:04:38,418 --> 00:04:42,411
+“Kaç numara çekilecek”
+alanında 1 kalır. Saat beş.
+
+57
+00:04:42,491 --> 00:04:47,482
+Bir kez “Kodu drand'dan
+al” düğmesine basıyoruz.
+
+58
+00:04:47,982 --> 00:04:53,502
+Alan drand sözcüğü, tur numarası
+ve uzun bir değerle doldu.
+
+59
+00:04:53,582 --> 00:04:59,320
+Canlı yapıyorsanız kodu herkese
+gösterip fotoğrafını çekin.
+
+60
+00:04:59,400 --> 00:05:03,373
+Ancak ondan sonra “Çek”
+düğmesine basıyoruz.
+
+61
+00:05:04,873 --> 00:05:10,538
+İşte kazanan. Bu numara artık
+salondaki kimseye bağlı değil.
+
+62
+00:05:10,618 --> 00:05:17,500
+Aynı verilerle tekrarlarsak
+yine aynısı çıkar. Bakalım.
+
+63
+00:05:18,000 --> 00:05:21,838
+Ödül birden fazlaysa? İki yol var.
+
+64
+00:05:21,918 --> 00:05:26,660
+En hızlısı tek kodla bir
+seferde üç numara istemek.
+
+65
+00:05:26,740 --> 00:05:31,934
+Sırayla çıkar:
+ilki birinci ödüle, böyle gider.
+
+66
+00:05:32,014 --> 00:05:36,681
+Öbür yol daha gösterişli:
+her ödüle bir kod.
+
+67
+00:05:36,761 --> 00:05:41,126
+“Birden çok ödül, her birinin
+kendi kodu” seçeneğini açıyoruz.
+
+68
+00:05:41,206 --> 00:05:44,592
+Üç olana kadar “Ödül ekle”
+düğmesine basıyoruz.
+
+69
+00:05:44,672 --> 00:05:49,640
+İlk kodu istiyor, bir dakika
+bekleyip ikincisini istiyoruz.
+
+70
+00:05:49,720 --> 00:05:54,613
+drand'ın yeni değer yayımlaması,
+salonun alkışlaması bu kadar sürer.
+
+71
+00:05:54,693 --> 00:06:01,015
+Bu saatleri de önceden
+duyurmayı unutmayın.
+
+72
+00:06:01,515 --> 00:06:06,029
+Üç kod yerindeyken çekiyoruz.
+
+73
+00:06:07,529 --> 00:06:13,620
+Ödül kazanan bir numara
+başka ödüle tekrar çıkmaz.
+
+74
+00:06:13,700 --> 00:06:18,729
+Projeksiyon varsa çekilişin
+adını yazıp şu düğmeye basın:
+
+75
+00:06:18,809 --> 00:06:22,292
+“Tam ekranda göster”.
+
+76
+00:06:22,792 --> 00:06:28,813
+Ekran kısa bir geri sayım yapıp
+kazananı, ödül ödül gösterir.
+
+77
+00:06:28,893 --> 00:06:32,855
+“Sesli oku” düğmesi
+gürültülü salonda işe yarar.
+
+78
+00:06:32,935 --> 00:06:38,400
+“Sonraki ödül” de sıradaki ödüle geçer.
+
+79
+00:06:40,900 --> 00:06:45,124
+Kazananlar belli. Sırada
+salonda olmayanları inandırmak.
+
+80
+00:06:45,204 --> 00:06:49,357
+Sıra hiçbir kâğıt kâsesinin yapamadığında.
+
+81
+00:06:49,437 --> 00:06:53,942
+“Bağlantıyı kopyala” düğmesine basıp
+bağlantıyı başka telefona yolluyoruz.
+
+82
+00:06:54,022 --> 00:06:58,246
+Bağlantıda numaralar,
+atlananlar ve kodlar var.
+
+83
+00:06:58,326 --> 00:07:05,470
+Bu telefon hesabı kendisi yaptı
+ve aynı kazananlara ulaştı.
+
+84
+00:07:05,970 --> 00:07:11,181
+Kodda tek bir harf değiştirin.
+Sonuç tamamen değişir.
+
+85
+00:07:11,261 --> 00:07:16,261
+Bağlantıya güvenmeyen her şeyi
+elle yazıp düğmeye basabilir.
+
+86
+00:07:16,341 --> 00:07:21,764
+Siteye güvenmeyen de rehberdeki
+yöntemi başka programda izleyebilir.
+
+87
+00:07:21,844 --> 00:07:27,920
+Rehberde bu anlatım isteyene
+verilmek üzere basıma hazır.
+
+88
+00:07:28,000 --> 00:07:32,372
+Sıra bisikleti vermekte.
+Bunun için “Kazanan kartı” var.
+
+89
+00:07:32,452 --> 00:07:36,129
+Ödülü yazıp numarayı ve
+bir tasarım seçiyoruz.
+
+90
+00:07:36,209 --> 00:07:41,346
+Her şey uyumlu olsun diye biletlerle
+aynı tasarımı seçebilirsiniz.
+
+91
+00:07:41,426 --> 00:07:46,077
+Yansıtmak ya da basıp fotoğraf
+çekmek için bir sayfa çıkar.
+
+92
+00:07:46,157 --> 00:07:50,111
+Alkışlamadan önce bileti
+isteyip koçanla karşılaştırın.
+
+93
+00:07:50,191 --> 00:07:56,700
+Sonra “Sonucu paylaş” numaraları
+ve bağlantıyı gruba yollar.
+
+94
+00:07:57,200 --> 00:08:02,527
+Hep sorulan sorular var.
+Yanıtı hazır olsun.
+
+95
+00:08:02,607 --> 00:08:06,742
+İlki: saat beşte internet giderse?
+
+96
+00:08:06,822 --> 00:08:11,990
+drand yanıt vermezse sayfa uyarır
+ve tekrar denemenize izin verir.
+
+97
+00:08:12,070 --> 00:08:17,318
+O zaman ne yapacağınızı önceden seçin:
+örneğin yarım saat bekleyin.
+
+98
+00:08:17,398 --> 00:08:22,964
+Yapılmayacak şey: herkesin
+önünde alelacele kod uydurmak.
+
+99
+00:08:23,044 --> 00:08:28,610
+İkincisi: A ve B gibi aynı
+numaralı seriler varsa?
+
+100
+00:08:28,690 --> 00:08:34,256
+Sayfa numara çeker, harf değil.
+42 iki kişide olabilir.
+
+101
+00:08:34,336 --> 00:08:40,379
+En basiti: her seriye bir
+ödül verip sırayla çekmek.
+
+102
+00:08:40,459 --> 00:08:45,230
+Henüz basmadıysanız serisiz,
+tek sıra numara kullanın.
+
+103
+00:08:45,310 --> 00:08:49,127
+Üçüncüsü: kazanan salonda değilse?
+
+104
+00:08:49,207 --> 00:08:54,375
+Adı ve iletişimi olan
+satış listesi bunun için.
+
+105
+00:08:54,455 --> 00:08:59,067
+Kimse çıkmazsa afişe
+yazdığınız kurala uyun.
+
+106
+00:08:59,147 --> 00:09:05,020
+Sırf geceyi bitirmek işinize
+geliyor diye yeniden çekmeyin.
+
+107
+00:09:05,100 --> 00:09:08,774
+Son olarak bu sayfanın ne
+olmadığını bilmek gerek.
+
+108
+00:09:08,854 --> 00:09:13,054
+İznin yerini tutmaz, çekilişe
+yasal geçerlilik de vermez.
+
+109
+00:09:13,134 --> 00:09:17,860
+Bazı yerlerde başka yöntem ya
+da hazır bir kurul istenebilir.
+
+110
+00:09:17,940 --> 00:09:23,566
+Hangi bileti sattığınızı da bilmez.
+O liste sizin, doğru olmalı.
+
+111
+00:09:23,646 --> 00:09:28,921
+Yaptığı şu: seçimi
+düzenleyenin elinden alır.
+
+112
+00:09:29,001 --> 00:09:33,952
+Özetle: saati duyurun, listeyi
+kapatın, kodu tek bir kez isteyin.
+
+113
+00:09:34,032 --> 00:09:39,283
+Herkes hesabı yeniden yapsın
+diye bağlantıyı paylaşın.
+
+114
+00:09:39,363 --> 00:09:44,764
+O günden önce prova yapın.
+Kod olarak bir sözcük yazıp çekin.
+
+115
+00:09:44,844 --> 00:09:50,245
+Yardım edecek kişilerle,
+o bilgisayarda ve o salonda yapın.
+
+116
+00:09:50,325 --> 00:09:55,576
+İnternet çekiyor mu, arka sıra
+numaraları okuyor mu, bakın.
+
+117
+00:09:55,656 --> 00:10:01,658
+Sonra yazdıklarınızı silin,
+prova çekilişle karışmasın.
+
+118
+00:10:01,738 --> 00:10:07,064
+Rehberin tamamı açıklamada.
+Bugün bir deneme çekilişi yapın.
+
+119
+00:10:07,144 --> 00:10:13,600
+Böylece asıl günde yalnızca
+alkışları düşünürsünüz.

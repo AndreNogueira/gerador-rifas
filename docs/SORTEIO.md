@@ -4,7 +4,7 @@ A página **Sorteio** (`/sorteio`) sorteia números de forma que **qualquer pess
 
 ## O que decide o resultado
 
-Só quatro coisas: os números que entram (o intervalo sem os que se saltam ou, se a houver, a lista de vendidos), **quantos** se sorteiam e o **código público do sorteio**. No algoritmo, no código e nas ligações (`s=`, `p=`) este código chama-se **semente**, o termo técnico; nos textos do site chama-se sempre «código público do sorteio» (issue #375), porque «semente» não diz nada a quem não é da área. Não há acaso escondido: com os mesmos quatro dados sai sempre o mesmo resultado.
+Só quatro coisas: os números que entram (o intervalo, contado de quanto em quanto se numerou a rifa e sem os que se saltam, ou, se a houver, a lista de vendidos), **quantos** se sorteiam e o **código público do sorteio**. No algoritmo, no código e nas ligações (`s=`, `p=`) este código chama-se **semente**, o termo técnico; nos textos do site chama-se sempre «código público do sorteio» (issue #375), porque «semente» não diz nada a quem não é da área. Não há acaso escondido: com os mesmos quatro dados sai sempre o mesmo resultado.
 
 ## O algoritmo (a referência é `src/core/sorteio.py`; o browser faz o mesmo em `sorteador.ts`)
 
@@ -27,6 +27,14 @@ Os mesmos vetores estão em `tests/test_sorteio.py` (Python) e `src/web/frontend
 
 A mesma descrição, em 22 línguas e com o código Python que corre sozinho, está na secção «O que entregar à câmara» do guia `/sorteio-de-rifa-verificavel` (`src/web/guias/sorteio_metodo.py`, issue #310), para juntar ao pedido de autorização. A exigência só foi confirmada em [Lisboa](https://servicos.lisboa.pt/pedidos/detalhe/jogos-de-fortuna-ou-azar-autorizacao-de-exploracao) (visto em 2026-12-23): linguagem de programação, algoritmo e, se subsistirem dúvidas, uma simulação. O texto nunca diz que a câmara aceita.
 
+## Rifas numeradas de N em N (#503)
+
+Numa rifa de 1 a 1000 numerada de 2 em 2 não há 0002: em «De quanto em quanto» escreve-se o mesmo que ao gerar, e o passo 1 só tem 1, 3, 5… 999. É o mesmo que saltar todos os outros (`sorteio.contados`), por isso os passos 2 a 4 e os vetores não mudam. Na ligação vai em `ps=2`, à frente (uma ligação cortada continua a dizê-lo); sem ele conta-se de 1 em 1, como em todas as ligações anteriores. Na app Windows o campo já vem com o da rifa da janela principal. Com uma lista manda a lista, e o campo não aparece no site.
+
+```python
+sorteio.sortear(1, 1000, 5, "semente-um", ((13, 13),), sorteio.contados(1, 1000, 2))   # [663, 443, 191, 207, 309]
+```
+
 ## Só entre os números de uma lista (#500)
 
 «Só entram os números de uma lista» substitui o passo 1 pela lista. É exatamente o mesmo que saltar todos os números que lá não estão: uma lista com todos os números do intervalo dá o sorteio de sempre, e a folha para a câmara municipal continua certa. A lista lê-se no browser (`listaSorteio.ts`) ou na app Windows (`core/sorteio_lista.py`, a referência); os casos de teste são os mesmos, em `src/web/frontend/src/listaSorteio.casos.json`.
@@ -40,8 +48,8 @@ sorteio.sortear(1, 100, 3, "semente-um", (), [3, 14, 15, 35, 65, 79, 89, 92])   
 - **Lista:** uma coluna de números, ou uma só linha com números separados por espaços, `,` ou `;`. Aceita intervalos (`13, 100-110`).
 - **Tabela** (mais do que uma coluna): os números vêm de **uma** coluna. Na nossa lista em CSV é «Número» (na língua em uso); nas outras escolhe-a a pessoa. Sem escolha não entra nenhum número: um telefone ou uma data nunca passam por rifas.
 - **Linhas que entram:** a nossa lista tem todos os bilhetes, vendidos ou não, por isso entram só as linhas com «Nome» preenchido (senão «Contacto», senão «Pago»). Na dúvida escolhe a pessoa, com a contagem de cada hipótese à vista: ninguém preenchido, uma venda só com o contacto, um «Pago» com «sim» e «não», ou outra tabela com colunas por preencher.
-- **Um número** é a célula inteira, com 1 a 9 algarismos, e pode ter antes o prefixo da série (`A-0001` conta como 1). O resto (`12a`, `1.5`, `-5`, `12/03`, `Rua 5`) avisa-se e fica de fora, tal como os repetidos (contam uma vez) e os que estão fora do intervalo ou em «Saltar números».
-- **Várias séries não se sorteiam juntas:** o sorteio só conhece inteiros e A-0001 e B-0001 seriam ambos o 1. A página recusa e diz porquê; sorteia-se uma série de cada vez.
+- **Um número** é a célula inteira, com 1 a 9 algarismos, e pode ter antes o prefixo da série (`A-0001` conta como 1). Na coluna «Número» da nossa lista em CSV, e só aí, aceita-se também o sufixo da rifa (`0001-A`): noutro sítio, `24-Dez` passava por uma rifa. O resto (`12a`, `1.5`, `-5`, `12/03`, `Rua 5`) avisa-se e fica de fora, tal como os repetidos (contam uma vez) e os que estão fora do intervalo ou em «Saltar números».
+- **Várias séries não se sorteiam juntas:** o sorteio só conhece inteiros e A-0001 e B-0001 seriam ambos o 1. A página recusa e diz porquê; sorteia-se uma série de cada vez. Um sufixo diferente conta como outra série (duas rifas misturadas no mesmo ficheiro).
 - Limites: 8 MB por ficheiro (UTF-8, UTF-16 ou Windows-1252) e 1 000 000 de números.
 
 ### A impressão digital

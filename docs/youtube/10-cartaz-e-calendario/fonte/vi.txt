@@ -1,0 +1,109 @@
+001| Mấy giờ? Ở đâu? Thứ Bảy có không?
+002| Người tổ chức trả lời mấy câu này hàng chục lần mỗi ngày.
+003| Hai tờ giấy trả lời thay bạn: áp phích và lịch.
+004| Áp phích mời người đến. Lịch cho biết giờ nào có gì.
+005| Ta làm cả hai trong {n:app_nome}, trên trình duyệt, không tài khoản.
+006| Ví dụ giả định: hội sách ba ngày của một thư viện.
+007| Trước khi mở máy, ghi ra mọi thứ sẽ diễn ra.
+008| Mỗi việc trả lời bốn câu: gì, ngày nào, mấy giờ, ở đâu.
+009| Hỏi mỗi nhóm cần bao lâu để dựng và dọn.
+010| Khoảng đó hay bị quên, làm trễ cả buổi chiều.
+011| Thiếu câu trả lời thì gọi ngay người biết.
+012| Sửa một dòng bút chì dễ hơn thay ba mươi áp phích.
+013| Hội sách có hai chỗ: hội trường và vườn.
+014| Có giờ kể chuyện, xưởng thủ công, hòa nhạc và bốc thăm.
+015| Làm lịch trước, vì lịch cho thấy chương trình có ổn không.
+016| Sau đó mới chọn phần hay nhất cho áp phích.
+017| Trang đó tên là {t:web_calendario_titulo}.
+018| Chọn trước: tuần mẫu hay các ngày có ngày tháng.
+019| Tuần mẫu cho việc lặp lại, như buổi tập của câu lạc bộ.
+020| Hội sách chỉ một lần, nên chọn ngày cụ thể.
+021| Chương trình còn đổi thì cứ làm: sửa được hết.
+022| Đặt ba ngày: thứ Sáu, thứ Bảy, Chủ nhật.
+023| Cần thêm thì có nút {t:web_calendario_mais_dia}.
+024| Có sẵn thứ trong tuần, nên không ai đọc nhầm.
+025| Mỗi ngày đặt tên được. Thứ Sáu là ngày trường học.
+026| Nếu là ngày nghỉ, ô này đánh dấu không có hoạt động.
+027| Giờ đến hoạt động. Kể chuyện, mười đến mười một giờ, ở vườn.
+028| Cả ba ngày đều có, nên đánh dấu cả ba ở dưới.
+029| Giờ kết thúc không bắt buộc, nhưng giúp phụ huynh đón con.
+030| Gõ một lần, hiện ba lần. Đó là lợi thế của trang này.
+031| Bên phải, tờ lịch hình thành khi bạn gõ.
+032| Bấm {t:web_calendario_mais_atividade} để thêm xưởng thứ Bảy.
+033| Chưa biết giờ chính xác thì ghi sáng hoặc chiều.
+034| Ta biết: 15 đến 17 giờ, ở hội trường.
+035| Còn hòa nhạc, cũng thứ Bảy, bốn rưỡi, ở hội trường.
+036| Có cảnh báo: xưởng và hòa nhạc trùng chỗ.
+037| Hội trường vừa cắt dán, vừa có ban nhạc dựng âm thanh.
+038| Trên giấy, chẳng ai để ý.
+039| Dời hòa nhạc sang năm rưỡi, cảnh báo biến mất.
+040| Giữa hai việc có nửa giờ dọn bàn và chỉnh nhạc cụ.
+041| Cảnh báo chỉ hiện nếu ghi địa điểm giống hệt nhau.
+042| Vậy đặt tên từng chỗ ngay, đừng đổi giữa chừng.
+043| Cuối cùng là bốc thăm, Chủ nhật lúc sáu giờ chiều.
+044| Bật {t:web_calendario_destaque}, vì không ai muốn bỏ lỡ.
+045| Chọn mẫu và gõ tiêu đề: Hội Sách.
+046| Ở {t:web_calendario_disposicao} có hai cách sắp xếp.
+047| Danh sách xếp ngày nối ngày. Đọc như thực đơn.
+048| Lưới đặt các ngày cạnh nhau, giờ từ trên xuống.
+049| Ít hoạt động thì danh sách rõ hơn. Nhiều thì lưới.
+050| Hội sách ít việc, nên ta giữ danh sách.
+051| Còn chọn giấy, tùy tờ lịch dán ở đâu.
+052| A3 dán ở cửa. A5 vừa tay từng khách.
+053| Tờ quá chật thì ẩn giờ kết thúc hoặc địa điểm.
+054| Trước khi lưu, đọc to chương trình cho người khác.
+055| Lỗi mắt không còn thấy, tai sẽ bắt được.
+056| Xong. Bấm {t:web_precario_pdf} và lưu tệp.
+057| Nói thêm cho ai có lịch cố định, không phải lễ hội.
+058| Câu lạc bộ, trung tâm ban ngày, đoàn hay trường nhạc.
+059| Chọn {c:web_calendario_semana_tipo}: thay ngày tháng bằng thứ.
+060| Lớp nhỏ tập thứ Hai, Tư, Sáu lúc sáu rưỡi.
+061| Lớp lớn thứ Ba và Năm, muộn hơn một giờ.
+062| Gõ hai hoạt động là xong cả tuần.
+063| Ở đây lưới hơn danh sách: thấy ngay giờ nào trống.
+064| In hồi tháng Chín, treo đến hè.
+065| Trở lại hội sách.
+066| Giờ đến áp phích, quy tắc khác: nói ít.
+067| Dễ muốn chép cả chương trình. Đừng.
+068| Người qua đường nhìn ba giây: gì, khi nào, ở đâu.
+069| Đó là bốn ô đầu: tiêu đề, phụ đề, ngày giờ, địa điểm.
+070| Không gõ gì thì hiện mẫu. Đừng in nhầm.
+071| Hội Sách. Thư viện Thung Lũng. Thứ Sáu–CN, 10–19 giờ.
+072| Ở {c:web_cartaz_programa} chỉ ghi ba mục hút khách nhất.
+073| Kể chuyện, hòa nhạc và bốc thăm, kèm giờ.
+074| Phần còn lại ở lịch ngoài cửa. Áp phích không cần đủ.
+075| Một dòng tự do ghi điều hay hỏi nhất: vào cửa tự do.
+076| Chọn mẫu giống lịch, để thấy là cùng một hội.
+077| Hai tờ sẽ nằm cạnh nhau trên cùng cánh cửa.
+078| Đổi được ba màu và thêm logo ban tổ chức.
+079| Cũng có thể dùng ảnh của bạn phủ kín nền.
+080| Ảnh chỉ nằm trong tệp. Trang không giữ.
+081| Chọn ảnh ít chi tiết, và chỉ khi được phép.
+082| Tờ của ta mẫu là đủ. Bỏ ảnh đi.
+083| Còn một thứ nhỏ rất hữu ích: {t:web_cartaz_link}.
+084| Dán địa chỉ trang thư viện, áp phích có mã QR.
+085| Ở {t:web_cartaz_link_legenda} ghi nội dung: chương trình đầy đủ.
+086| Ai muốn biết thêm khỏi phải nhớ địa chỉ.
+087| Mã không giải thích thì hầu như chẳng ai quét.
+088| Áp phích có cỡ A4, A3 hay A2, chữ to theo giấy.
+089| Giữ PDF để in và ảnh cho điện thoại.
+090| A4 in ở nhà. A3 và A2 ra tiệm photo.
+091| Dán ngoài trời thì dùng giấy dày hoặc bọc nhựa.
+092| In một tờ A4, dán lên cửa. Bên kia đường đọc được không?
+093| Quét mã bằng điện thoại, xem có mở đúng trang.
+094| Thử trên giấy. Trên màn hình cái gì cũng rõ.
+095| Nhờ người ngoài ban tổ chức nói hội diễn ra khi nào.
+096| Cho mạng xã hội và nhóm, dùng {t:web_precario_imagem}.
+097| Gửi ảnh trước một tuần và lần nữa hôm trước.
+098| Mười lăm tờ đúng chỗ hơn năm mươi tờ dán bừa.
+099| Chọn nơi người ta dừng: tiệm bánh, trường, trạm xe.
+100| Trước khi dán ngoài phố, hỏi xem chỗ đó cần phép không.
+101| Giờ điện thoại reo, câu trả lời đã ở trên cửa.
+102| Vậy là xong: áp phích mời, lịch chỉ đường.
+103| Làm lịch trước, dù chỉ định dán áp phích.
+104| Chính lịch cho thấy hòa nhạc đè lên xưởng.
+105| Đổi giờ thì sửa cả hai và thay tờ đã dán.
+106| Hết hội thì gỡ áp phích. Khu phố sẽ cảm ơn.
+107| Liên kết đến hai trang có trong mô tả.
+108| Có đồ ăn thì xem video bảng giá và phiếu.
+109| Chúc hội vui.

@@ -1,0 +1,519 @@
+1
+00:00:00,000 --> 00:00:05,663
+Dua tiket ini dibuat tanpa Canva
+dan tanpa program desain apa pun.
+
+2
+00:00:05,743 --> 00:00:09,970
+Yang kiri butuh dua menit.
+Yang kanan sepuluh menit.
+
+3
+00:00:10,050 --> 00:00:14,579
+Yang pertama desain jadi,
+tinggal ketik teksnya.
+
+4
+00:00:14,659 --> 00:00:19,944
+Yang kedua disusun satu per satu,
+di editor di situs itu sendiri.
+
+5
+00:00:20,024 --> 00:00:24,629
+Kita buat keduanya sampai selesai,
+agar tahu mana yang cocok.
+
+6
+00:00:24,709 --> 00:00:30,522
+Contohnya rekaan: penampungan
+hewan yang perlu memperbaiki atap.
+
+7
+00:00:30,602 --> 00:00:35,963
+Ada undian besar dari pintu ke pintu,
+dan yang kecil di acara makan malam.
+
+8
+00:00:36,043 --> 00:00:41,328
+Yang besar mendesak. Yang kecil
+butuh tiket dengan desain sendiri.
+
+9
+00:00:41,408 --> 00:00:46,844
+Kalau cuma mau tahu pilih mana,
+jawabannya ada di bab terakhir.
+
+10
+00:00:46,924 --> 00:00:52,662
+Sebelum menjual, penampungan
+menanyakan izin ke pemerintah setempat.
+
+11
+00:00:52,742 --> 00:00:58,700
+Aturan tiap tempat berbeda,
+jadi lakukan hal yang sama.
+
+12
+00:00:59,200 --> 00:01:04,571
+Mulai dari yang besar. Di generator,
+buka opsi ini di langkah 1:
+
+13
+00:01:04,651 --> 00:01:08,998
+“Tidak punya templat?
+Pilih desain siap pakai”.
+
+14
+00:01:09,078 --> 00:01:14,449
+Ada 25 desain: Natal, Paskah,
+pesta rakyat, sekolah, dan sepak bola.
+
+15
+00:01:14,529 --> 00:01:19,044
+Ada juga yang cocok untuk apa
+saja, dengan sedikit hiasan.
+
+16
+00:01:19,124 --> 00:01:24,495
+Pilih sesuai acaranya, soal warna
+santai: sebentar lagi kita ubah.
+
+17
+00:01:24,575 --> 00:01:28,701
+Untuk penampungan kita pilih
+ini, namanya Solidária.
+
+18
+00:01:28,781 --> 00:01:34,230
+Ingat printer: latar terang
+lebih hemat tinta daripada gelap.
+
+19
+00:01:34,310 --> 00:01:38,591
+Di “Tiket per lembar A4” ada
+tiga ukuran: 5, 8, atau 10.
+
+20
+00:01:38,671 --> 00:01:43,575
+Dengan 5, tiketnya panjang
+dan baris untuk nama lebar.
+
+21
+00:01:43,655 --> 00:01:47,469
+Dengan 10, lebih kecil,
+tapi hemat kertas separuh.
+
+22
+00:01:47,549 --> 00:01:50,895
+Yang 8 di tengah, sedikit lebih tinggi.
+
+23
+00:01:50,975 --> 00:01:56,502
+Ada 250 tiket untuk dijual keliling.
+Pilih 10, cukup 25 lembar.
+
+24
+00:01:56,582 --> 00:02:02,655
+Sekarang teksnya. Judulnya Undian
+Sahabat Berbulu, di bawahnya nama tempat.
+
+25
+00:02:02,735 --> 00:02:08,106
+Contoh berubah saat Anda mengetik.
+Yang terlihat, itu hasilnya.
+
+26
+00:02:08,186 --> 00:02:14,102
+Hadiah bisa 3 sampai 10.
+Makin banyak, makin kecil hurufnya.
+
+27
+00:02:14,182 --> 00:02:19,787
+Kita isi tiga: akhir pekan di desa,
+makan malam, dan sekeranjang buah.
+
+28
+00:02:19,867 --> 00:02:24,927
+Pilih tanggal pengundian
+dan ketik harga tiap tiket.
+
+29
+00:02:25,007 --> 00:02:30,846
+Kalau semua kosong, situs bertanya
+apakah mau pakai teks contoh.
+
+30
+00:02:30,926 --> 00:02:36,453
+Baca pertanyaannya. Tak ada yang
+mau menjual undian berhadiah rekaan.
+
+31
+00:02:36,533 --> 00:02:42,605
+Lihat tiketnya: nomor sudah ada dua,
+di sobekan dan bagian utama.
+
+32
+00:02:42,685 --> 00:02:46,732
+Baris untuk nama dan
+telepon juga sudah ada.
+
+33
+00:02:46,812 --> 00:02:51,093
+Sobekan, bagian di kiri, disimpan penjual.
+
+34
+00:02:51,173 --> 00:02:56,100
+Sudah bagus. Klik “Gunakan templat ini”.
+
+35
+00:02:57,600 --> 00:03:02,400
+Desain itu jadi templat Anda,
+dan langkah 2 sudah beres.
+
+36
+00:03:02,480 --> 00:03:05,520
+Sekarang kita beri ciri penampungan.
+
+37
+00:03:05,600 --> 00:03:10,800
+Di “Warna nomor” pilih
+biru tua, warna logonya.
+
+38
+00:03:10,880 --> 00:03:15,600
+Hindari kuning dan jingga muda,
+sulit dibaca di malam hari.
+
+39
+00:03:15,680 --> 00:03:20,480
+Kalau dicetak hitam putih,
+biarkan warna ini.
+
+40
+00:03:20,560 --> 00:03:26,000
+Lalu tambahkan “Logo”.
+PNG atau JPG, maksimal 2 MB.
+
+41
+00:03:26,080 --> 00:03:33,340
+PNG tanpa latar paling pas,
+tak ada kotak putih di sekelilingnya.
+
+42
+00:03:33,840 --> 00:03:39,440
+Posisinya otomatis:
+situs mencari tempat kosong di tiket.
+
+43
+00:03:39,520 --> 00:03:44,880
+Bisa pilih salah satu sudut,
+dan memperbesar atau memperkecil gambar.
+
+44
+00:03:44,960 --> 00:03:50,080
+Gambar muncul di semua tiket,
+bukan cuma yang pertama.
+
+45
+00:03:50,160 --> 00:03:56,000
+Kalau menutupi nomor, muncul peringatan.
+Kecilkan atau pindah sudut.
+
+46
+00:03:56,080 --> 00:04:03,020
+Jangan lewatkan: tiket dengan
+nomor tertutup tidak bisa dipakai.
+
+47
+00:04:03,100 --> 00:04:07,864
+Lalu nomornya: 1 sampai 250.
+Ringkasan bilang 25 lembar kertas.
+
+48
+00:04:07,944 --> 00:04:13,093
+Aktifkan juga “Tanda potong”,
+penunjuk arah gunting.
+
+49
+00:04:13,173 --> 00:04:18,245
+Buka pratinjau dan baca satu
+tiket dari ujung ke ujung.
+
+50
+00:04:18,325 --> 00:04:23,089
+Nama penampungan benar?
+Tanggalnya? Harganya?
+
+51
+00:04:23,169 --> 00:04:30,052
+Beri nama berkas, klik
+“Buat PDF”, lalu unduh.
+
+52
+00:04:32,552 --> 00:04:36,931
+Selesai. Dari awal sampai
+sini cuma beberapa menit.
+
+53
+00:04:37,011 --> 00:04:41,084
+Kalau cukup ini, jeda
+video dan silakan mencetak.
+
+54
+00:04:41,164 --> 00:04:48,120
+Tapi desain ini tak bisa satu hal:
+memindahkan unsurnya.
+
+55
+00:04:48,200 --> 00:04:53,678
+Untuk makan malam, mereka mau tiket
+dengan foto anjing penampungan.
+
+56
+00:04:53,758 --> 00:04:58,540
+Di bawah galeri ada tautan
+ke “Editor templat”.
+
+57
+00:04:58,620 --> 00:05:03,866
+Editor terbuka dengan tiket yang
+sudah jadi, sangat menghemat kerja.
+
+58
+00:05:03,946 --> 00:05:08,034
+Ada judul, dua hadiah,
+tanggal, nomor, dan sobekan.
+
+59
+00:05:08,114 --> 00:05:12,511
+Tiap hal yang terlihat adalah
+unsur, diubah satu per satu.
+
+60
+00:05:12,591 --> 00:05:17,528
+Hanya teks, kotak, garis,
+gambar, dan nomor. Itu saja.
+
+61
+00:05:17,608 --> 00:05:22,777
+Klik judulnya, lalu di sampingnya
+ubah teks, ukuran, dan warna.
+
+62
+00:05:22,857 --> 00:05:27,486
+Ketik Makan Malam Atap,
+dan perbesar sedikit hurufnya.
+
+63
+00:05:27,566 --> 00:05:31,962
+Begitu juga nama tempat,
+hadiah, dan tanggalnya.
+
+64
+00:05:32,042 --> 00:05:35,590
+Untuk memindahkan unsur, cukup seret.
+
+65
+00:05:35,670 --> 00:05:42,802
+Di ponsel, pilih unsur dari
+daftar ini daripada mengetuknya.
+
+66
+00:05:42,882 --> 00:05:48,514
+Kurang hadiah ketiga.
+Pilih yang kedua dan klik satu tombol:
+
+67
+00:05:48,594 --> 00:05:53,300
+“Gandakan”. Salinannya muncul
+di samping, ubah teksnya.
+
+68
+00:05:53,380 --> 00:05:57,082
+Sekarang foto anjingnya,
+lewat tombol gambar.
+
+69
+00:05:57,162 --> 00:06:01,945
+Batasnya 1 MB, jadi pakai foto yang kecil.
+
+70
+00:06:02,025 --> 00:06:06,962
+Kalau menutupi teks, klik
+“Kirim ke belakang” sampai pas.
+
+71
+00:06:07,042 --> 00:06:13,060
+Unsur bertumpuk seperti kertas
+di meja: ada yang di atas.
+
+72
+00:06:13,140 --> 00:06:17,922
+Terakhir, pilih kotak
+sobekan dan ganti warnanya.
+
+73
+00:06:18,002 --> 00:06:23,789
+Dua atau tiga warna cukup. Tiket
+dibaca di tangan, sering terburu-buru.
+
+74
+00:06:23,869 --> 00:06:29,920
+Salah? “Urungkan” mundur
+satu langkah demi langkah.
+
+75
+00:06:30,000 --> 00:06:34,071
+Di editor ada satu aturan
+saja yang tak boleh dilanggar.
+
+76
+00:06:34,151 --> 00:06:39,144
+0001 harus muncul sekali,
+atau dua kali kalau ada sobekan.
+
+77
+00:06:39,224 --> 00:06:43,525
+Itulah yang akan diganti
+generator dengan nomor asli.
+
+78
+00:06:43,605 --> 00:06:47,445
+Lihat kalau saya tambah nomor ketiga.
+
+79
+00:06:47,525 --> 00:06:52,903
+Muncul pesan, dan tombol
+pakai desain tidak berfungsi.
+
+80
+00:06:52,983 --> 00:06:56,592
+Buang nomor berlebih,
+semua kembali normal.
+
+81
+00:06:56,672 --> 00:07:01,666
+Di teks lain, hati-hati
+dengan angka yang diawali nol.
+
+82
+00:07:01,746 --> 00:07:06,585
+Nomor telepon berisi 000 bisa
+tertukar dengan nomor tiket.
+
+83
+00:07:06,665 --> 00:07:12,620
+Tulis menyambung tanpa
+spasi, masalah hilang.
+
+84
+00:07:12,700 --> 00:07:18,609
+Tiketnya siap. Klik “Gunakan templat ini”.
+
+85
+00:07:20,109 --> 00:07:24,594
+Kembali ke generator,
+selanjutnya Anda sudah tahu.
+
+86
+00:07:24,674 --> 00:07:29,003
+Langkah 1 berisi desain kita,
+langkah 2 sudah beres.
+
+87
+00:07:29,083 --> 00:07:33,335
+Ada 120 tiket, lima per
+lembar. Jadi 24 lembar.
+
+88
+00:07:33,415 --> 00:07:39,789
+Aktifkan “Tanda potong”,
+beri nama berkas, lalu buat.
+
+89
+00:07:42,289 --> 00:07:47,546
+Karena ini butuh usaha,
+klik “Simpan untuk lain kali”.
+
+90
+00:07:47,626 --> 00:07:52,111
+Semuanya tersimpan di browser,
+untuk acara makan lain.
+
+91
+00:07:52,191 --> 00:07:57,990
+Cetak selembar 100 persen, tanpa
+disesuaikan, lalu gunting satu tiket.
+
+92
+00:07:58,070 --> 00:08:03,095
+Di sinilah ketahuan apakah
+fotonya gelap atau buram.
+
+93
+00:08:03,175 --> 00:08:10,400
+Baca sejauh lengan. Kalau tak
+terbaca, hurufnya terlalu kecil.
+
+94
+00:08:10,900 --> 00:08:12,984
+Jadi, mana yang cocok?
+
+95
+00:08:13,064 --> 00:08:18,394
+Pilih galeri kalau buru-buru,
+atau cuma mau mengetik lalu mencetak.
+
+96
+00:08:18,474 --> 00:08:23,496
+Ubah teks, warna nomor,
+dan logo, tiket jadi hari ini.
+
+97
+00:08:23,576 --> 00:08:28,674
+Itu cukup untuk kebanyakan
+undian, dan tak perlu malu.
+
+98
+00:08:28,754 --> 00:08:34,162
+Pilih editor kalau mau memindahkan
+unsur atau memasang foto.
+
+99
+00:08:34,242 --> 00:08:38,567
+Selalu mulai dari contoh,
+bukan halaman kosong.
+
+100
+00:08:38,647 --> 00:08:43,436
+Siapkan sepuluh menit, plus
+sedikit untuk ditunjukkan ke orang.
+
+101
+00:08:43,516 --> 00:08:47,996
+Orang lain langsung melihat
+salah yang tak lagi kita lihat.
+
+102
+00:08:48,076 --> 00:08:53,870
+Kalau ragu, mulai dari galeri.
+Dua menit sudah tahu cukup atau tidak.
+
+103
+00:08:53,950 --> 00:08:58,894
+Keduanya mencetak nomor yang
+sama di sobekan dan tiket.
+
+104
+00:08:58,974 --> 00:09:04,382
+Di deskripsi ada halaman
+berisi semua desain, per acara.
+
+105
+00:09:04,462 --> 00:09:10,024
+Kalau tiket sudah siap, lihat
+cara mencetak dan memotongnya.
+
+106
+00:09:10,104 --> 00:09:14,000
+Itu video berikutnya. Sampai jumpa.

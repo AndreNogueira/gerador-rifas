@@ -1,0 +1,109 @@
+001| ¿A qué hora es? ¿Dónde es? ¿Y el sábado también hay?
+002| Quien organiza una fiesta responde a esto decenas de veces al día.
+003| Dos hojas de papel responden por usted: un cartel y un calendario.
+004| El cartel llama a la gente. El calendario dice qué hay a cada hora.
+005| Vamos a hacer los dos en el {n:app_nome}, en el navegador, sin cuenta.
+006| El ejemplo es inventado: la feria del libro de una biblioteca, de tres días.
+007| Antes del ordenador, haga una lista con todo lo que va a pasar.
+008| De cada cosa, cuatro respuestas: qué, qué día, a qué hora y dónde.
+009| Pregunte a cada grupo cuánto tiempo necesita para montar y desmontar.
+010| Ese tiempo casi siempre se olvida, y retrasa toda la tarde.
+011| Si falta una respuesta, llame ya a quien la sabe.
+012| Es más fácil cambiar una línea a lápiz que treinta carteles en la calle.
+013| Nuestra feria tiene dos sitios: el auditorio y el jardín.
+014| Hay cuentacuentos, un taller, un concierto y el sorteo de la rifa.
+015| Empezamos por el calendario, porque muestra si el programa funciona.
+016| Solo después sacamos de él lo mejor para el cartel.
+017| La página se llama {t:web_calendario_titulo}.
+018| Primero se elige entre una semana tipo y días con fecha.
+019| La semana tipo es para lo que se repite, como los entrenos de un club.
+020| La feria es una sola vez, así que elegimos días con fecha.
+021| Si el programa aún puede cambiar, empiece igual: aquí todo se corrige.
+022| Ponemos las tres fechas: viernes, sábado y domingo.
+023| Si necesita más, está el botón {t:web_calendario_mais_dia}.
+024| Salen ya con el día de la semana, para que nadie se equivoque al leer.
+025| Cada día puede tener un nombre. El viernes es el día de los colegios.
+026| Si un día es festivo, esta casilla marca que no hay actividades.
+027| Las actividades. El cuentacuentos es de diez a once, en el jardín.
+028| Ocurre los tres días, así que marcamos los tres aquí abajo.
+029| La hora de fin es opcional, pero los padres saben cuándo recoger.
+030| Se escribe una vez y aparece tres. Es la gran ventaja de esta página.
+031| A la derecha, la hoja se va componiendo mientras escribe.
+032| Con {t:web_calendario_mais_atividade} añadimos el taller del sábado.
+033| Si aún no sabe la hora, puede decir solo por la mañana o por la tarde.
+034| Nosotros sabemos: de 15 a 17, en el auditorio.
+035| Falta el concierto, también el sábado, a las cuatro y media, allí.
+036| Y sale un aviso: el taller y el concierto se cruzan en el mismo sitio.
+037| El auditorio tendría un taller con tijeras y un grupo montando el sonido.
+038| En el papel nadie se había dado cuenta.
+039| Pasamos el concierto a las cinco y media, y el aviso desaparece.
+040| Queda media hora entre los dos, para recoger mesas y afinar.
+041| El aviso solo sale si escribe el lugar igual en las dos.
+042| Así que decida ya cómo se llama cada sitio, y no lo cambie a medias.
+043| Por último, el sorteo de la rifa, el domingo a las seis de la tarde.
+044| Activamos {t:web_calendario_destaque}: nadie quiere perdérselo.
+045| Elegimos un diseño y escribimos el título: Feria del Libro.
+046| En {t:web_calendario_disposicao} hay dos maneras de ordenar el programa.
+047| La lista muestra un día tras otro. Se lee como un menú.
+048| La cuadrícula pone los días en columnas y las horas de arriba abajo.
+049| Con pocas actividades, la lista es más clara. Con muchas, la cuadrícula.
+050| Nuestra feria tiene pocas, así que nos quedamos con la lista.
+051| Falta elegir el papel, según dónde vaya a estar la hoja.
+052| En A3 se pega en la entrada. En A5 cabe en la mano de cada visitante.
+053| Puede ocultar la hora de fin o el lugar, si la hoja queda muy llena.
+054| Antes de guardar, lea el programa en voz alta a otra persona.
+055| Los errores que los ojos ya no ven, los oídos los pillan.
+056| Listo. Pulsamos {t:web_precario_pdf} y guardamos el archivo.
+057| Un inciso, para quien no tiene una fiesta, sino un horario fijo.
+058| Un club, una catequesis, un centro de día o una escuela de música.
+059| Elija {c:web_calendario_semana_tipo}: en vez de fechas, hay días.
+060| Los pequeños entrenan lunes, miércoles y viernes, a las seis y media.
+061| Los mayores, martes y jueves, una hora más tarde.
+062| Se escriben dos actividades, y la semana está hecha.
+063| Aquí la cuadrícula gana: se ve enseguida qué horas están libres.
+064| Se imprime en septiembre y queda en la pared hasta el verano.
+065| Volvamos a la feria del libro.
+066| Ahora el cartel, y aquí la regla es otra: decir poco.
+067| La tentación es copiar todo el programa. No lo haga.
+068| Quien pasa mira tres segundos. Debe entender qué, cuándo y dónde.
+069| Son los cuatro primeros campos: título, subtítulo, fecha y hora, y lugar.
+070| Si no escribe nada, sale un ejemplo. No lo imprima por error.
+071| Feria del Libro. Biblioteca del Valle. De viernes a domingo, de 10 a 19.
+072| En {c:web_cartaz_programa} ponemos tres cosas, las que más atraen.
+073| El cuentacuentos, el concierto y el sorteo, cada uno con su hora.
+074| El resto está en el calendario de la entrada. El cartel no lo dice todo.
+075| Y en una línea libre ponemos lo que más preguntan: entrada libre.
+076| Elija el mismo diseño del calendario, para que se vea que es la misma fiesta.
+077| Las dos hojas estarán juntas en la misma puerta.
+078| Puede cambiar los tres colores y añadir el logotipo del organizador.
+079| También puede poner una foto suya cubriendo todo el fondo.
+080| La foto solo va al archivo. El sitio no se la queda.
+081| Elija una con poco detalle, y solo si tiene permiso para usarla.
+082| En el nuestro, el diseño basta. Quitamos la foto.
+083| Falta algo pequeño y muy útil: {t:web_cartaz_link}.
+084| Pegamos la dirección de la biblioteca, y el cartel gana un código QR.
+085| En {t:web_cartaz_link_legenda} decimos qué hay: programa completo.
+086| Así, quien quiera saber más no tiene que memorizar una dirección.
+087| Un código sin explicación casi nadie lo abre.
+088| El cartel sale en A4, A3 o A2, y la letra crece con el papel.
+089| Guarde el PDF para imprimir y la imagen para el móvil.
+090| El A4 se imprime en casa. El A3 y el A2, en una copistería.
+091| Si va a la calle, pida papel grueso o métalo en una funda de plástico.
+092| Imprima uno en A4 y péguelo en una puerta. ¿Se lee desde la otra acera?
+093| Apunte el móvil al código y compruebe que abre la página correcta.
+094| Haga esta prueba en papel. En pantalla todo parece legible.
+095| Pida a alguien ajeno a la organización que le diga cuándo es la feria.
+096| Para redes y grupos, use {t:web_precario_imagem}.
+097| Mande la imagen una semana antes y otra vez la víspera.
+098| Quince carteles bien puestos valen más que cincuenta al azar.
+099| Elija sitios donde la gente se para: la panadería, el colegio, la parada.
+100| Antes de pegar en la calle, pregunte si hace falta permiso en ese sitio.
+101| Ahora, cuando suene el teléfono, la respuesta ya está en la puerta.
+102| Y listo: un cartel para llamar, un calendario para orientar.
+103| Haga primero el calendario, aunque solo vaya a enseñar el cartel.
+104| Él nos mostró el concierto encima del taller.
+105| Si cambia una hora, corrija las dos hojas y sustituya las ya pegadas.
+106| Cuando acabe la fiesta, quite los carteles. El pueblo lo agradece.
+107| Los enlaces a las dos páginas están en la descripción.
+108| Si la fiesta tiene comida, vea el vídeo de la lista de precios y los vales.
+109| Buena fiesta.

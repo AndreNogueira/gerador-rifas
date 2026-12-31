@@ -1,0 +1,108 @@
+001| Samstagabend, voller Stand und die ewige Frage: Was kostet das Wasser?
+002| Wer bedient, hört nichts, rechnet im Kopf und sucht Wechselgeld.
+003| Und die Schlange steht immer noch.
+004| In diesem Video lösen wir das mit drei Dingen aus Papier.
+005| Eine weithin lesbare Preisliste, nummerierte Gutscheine und Abholetiketten.
+006| Alles mit dem {n:app_nome}, im Browser, ohne Konto.
+007| Das Beispiel ist erfunden: ein Straßenfest, organisiert von den Nachbarn.
+008| Bevor wir Preise schreiben, eine Entscheidung.
+009| Kassiert jeder Stand Bargeld, oder verkauft eine Kasse Wertmarken?
+010| Mit Bargeld an jedem Stand braucht jeder Wechselgeld und Vertrauen.
+011| Mit Marken bleibt das Geld an einem Ort, bei ein, zwei Personen.
+012| Wer serviert, nimmt nur Gutscheine. Kein Wechselgeld, saubere Hände.
+013| Bei einem kleinen Fest mit einem Stand reicht Bargeld.
+014| Unser Fest hat Bar und Küche, also nehmen wir Marken.
+015| Marken brauchen aber eine Regel: Was passiert mit den übrigen am Ende?
+016| Zum Beispiel: Rückgabe an der Kasse bis zu einer Uhrzeit. Festlegen, aufschreiben.
+017| Käufer müssen das wissen, bevor sie tauschen, nicht danach.
+018| Jede Marke ist 50 Cent wert. So gehen fast alle Preise glatt auf.
+019| Wir beginnen oben, bei {t:web_precario_ocasiao}.
+020| Wählen Sie ein Fest, schlägt die Seite Design und eine erste Liste vor.
+021| Darunter der Katalog: Getränke, Essen, Süßes und Spiele.
+022| Wir klicken an, was wir verkaufen, und entfernen den Rest.
+023| Statt zu suchen, können Sie den Namen ins Suchfeld tippen.
+024| Fehlt etwas, tippen wir den Namen hier und fügen es hinzu.
+025| Jeder Artikel hat ein Bild, austauschbar gegen ein anderes oder ein Foto.
+026| Ein Bild hilft, wer schlecht sieht oder unsere Sprache nicht spricht.
+027| Nicht alles draufpacken. Eine kurze Liste liest man von ganz hinten.
+028| Bei {t:web_precario_combos} kommt zusammen, was zusammen verkauft wird.
+029| Unsere hat Hamburger, Pommes und Limo.
+030| Name vergeben und {t:web_precario_combo_juntar} klicken.
+031| Nehmen Sie eines, das die Küche schnell macht, denn es wird am meisten bestellt.
+032| Ein Menü spart Worte: ein Wort statt drei.
+033| Preise können in Ihrer Landeswährung sein. Wir wollen Marken.
+034| Wir aktivieren {c:web_precario_moeda_inventada} und tippen den Namen.
+035| Jetzt zur Liste: Wie viele Marken kostet jeder Artikel?
+036| Wasser 2, Limo 3, Pommes 5 und Hamburger 8.
+037| Zusammen wären das 16 Marken. Als Menü verkaufen wir es für 14.
+038| Kosten mehrere gleich viel, hilft eine Abkürzung: {t:web_precario_preco_categoria}.
+039| Einmal eintippen, und alle Getränke der Kategorie bekommen diesen Preis.
+040| Kleine und große Becher? Diese Option gibt jedem Artikel zwei Preise.
+041| Die brauchen wir nicht, also bleibt sie aus.
+042| Preis noch unklar? Leer lassen, dann kommt ein Strich zum Ausfüllen.
+043| Eine Zeile darf nicht fehlen: was eine Marke in Geld wert ist.
+044| Die steht bei {c:web_precario_campo_rodape}, damit niemand fragen muss.
+045| Als Titel Straßenfest und darunter das Datum.
+046| Bei {t:web_precario_formato}: A4 für die Theke, A3 zum Aufhängen.
+047| Es gibt auch Tischkarten, vier pro Blatt, für kurze Listen.
+048| Sie können die Farben ändern und das Vereinslogo ergänzen.
+049| Rechts sehen Sie immer das Blatt, wie es wird. Keine Druckerüberraschung.
+050| Bei wenigen Artikeln wird die Schrift groß, bei vielen kommen Spalten.
+051| Gefällt es, klicken Sie auf {t:web_precario_pdf}.
+052| Es gibt auch {t:web_precario_imagem}, gut für die Gruppe.
+053| So wissen viele schon vorher, was sie bestellen.
+054| Ein Blatt drucken, an die Wand und drei Schritte zurück.
+055| Müssen Sie blinzeln, streichen Sie Artikel oder nehmen A3.
+056| Draußen die Blätter laminieren. Ein Regenguss ruiniert die Tinte.
+057| Eine Kopie pro Theke und eine für den Anfang der Schlange.
+058| Vor dem Essensverkauf auch die Regeln des Veranstaltungsorts prüfen.
+059| Mit eigener Währung ist hier ein neuer Bereich erschienen.
+060| Er heißt {t:web_vales_titulo}, unsere Marken auf Papier.
+061| Wir tippen den Namen im Singular und wie viele Marken ein Zettel wert ist.
+062| Wir machen 5er-Gutscheine, die an der Kasse 2,50 Euro kosten.
+063| Auch 1er braucht es, sonst kann niemand einen Preis von 8 zahlen.
+064| Zuerst diese. Die 1er danach, auf dieselbe Art.
+065| Ändern Sie Titel oder Farbe einer Sorte, damit man sie im Dunkeln erkennt.
+066| Und der Festname drauf, damit keiner fremde Gutscheine mitbringt.
+067| Wir klicken auf {t:web_vales_criar}.
+068| Jetzt sind wir im Losgenerator, mit dem Gutschein schon als Vorlage.
+069| Diese Zeile sagt: 9 Gutscheine passen auf ein A4-Blatt.
+070| Wir fordern 1 bis 450 an, genau 50 Blätter.
+071| Zwei Kassen? Geben Sie jeder eine eigene Serie: A und B.
+072| Bei {t:web_prefixos} eintragen, dann hat jede Kasse ihre Nummern.
+073| Wir haben nur eine, also bleibt das Feld leer.
+074| Und wir wählen {t:modo_unico}, damit alles in einer Datei landet.
+075| Datei benennen und auf {t:gerar} klicken.
+076| Am besten auf farbigem Papier. Dann verwechselt man es schwer.
+077| Zuschneiden und in Bündeln zu 50 zusammenhalten, der Nummer nach.
+078| Wozu die Nummer auf jedem Gutschein? Zum Abrechnen.
+079| Und unverkaufte Bündel beim Geld lagern, nie auf der Theke.
+080| Von 1 gestartet, bei 312 geendet: 312 Gutscheine verkauft.
+081| Zu je 2,50 Euro müssen 780 Euro in der Kasse sein.
+082| Nun das Dritte: für Zahlen an einem Ort, Abholen an einem anderen.
+083| Zurück zur Preisliste und runter zu {t:web_etiquetas_titulo}.
+084| Ein Etikett pro Artikel, mit Bild, Name und Abholort.
+085| Bei {c:web_etiquetas_zona} sagen wir: Getränke an der Bar, Essen in der Küche.
+086| Wir wählen die Anzahl je Sorte, und die Seite nennt die Blätter.
+087| Es muss nicht gleich stimmen: Man kann mittendrin nachdrucken.
+088| Hat der Artikel einen Preis, zeigen oder verstecken Sie ihn.
+089| Ein Menü gibt ein Etikett pro Artikel, jedes mit seinem Ort.
+090| Man holt den Hamburger in der Küche und die Limo an der Bar.
+091| Die Etiketten kommen nach Zonen sortiert, fertig für jedes Team.
+092| Herunterladen, in Originalgröße drucken und an den Hilfslinien schneiden.
+093| Vor dem Start mit dem Team proben: einer kauft, einer bedient.
+094| So läuft alles, wenn jemand hungrig ankommt.
+095| Man liest die Preisliste in der Schlange und entscheidet vor der Kasse.
+096| Ein Menü für 14 Marken: zwei 5er und vier 1er.
+097| Man tauscht Geld gegen Gutscheine und gibt die fürs Essen ab.
+098| Man bekommt die Etiketten, holt an Bar und Küche, die Schlange läuft.
+099| Vorsicht: Jeden benutzten Gutschein durchstreichen oder zerreißen.
+100| An Bar und Küche wandern die Etiketten in eine Kiste.
+101| Am Ende zählt man sie und weiß, was wie oft verkauft wurde.
+102| Diese Zählung ist Gold wert für den Einkauf nächstes Jahr.
+103| Und notieren Sie pro Schicht die erste und letzte verkaufte Nummer.
+104| Kurz: knappe Preisliste, nummerierte Gutscheine, Etiketten mit Ort.
+105| In dieser Reihenfolge, denn Gutscheine und Etiketten kommen aus der Liste.
+106| Der Leitfaden zur Preisliste mit Startlink steht in der Beschreibung.
+107| Hat Ihr Fest auch eine Tombola? Ein Video auf dem Kanal zeigt alles.
+108| Schönes Fest.

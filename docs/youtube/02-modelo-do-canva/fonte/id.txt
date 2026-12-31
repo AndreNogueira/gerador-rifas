@@ -1,0 +1,105 @@
+001| Tiket Anda sudah didesain di Canva dan bagus. Tinggal nomornya.
+002| Bisa saja halaman digandakan, 0001 diubah jadi 0002, empat ratus kali.
+003| Atau desain satu tiket saja, sisanya serahkan ke generator.
+004| Di video ini kita pakai cara kedua, dari Canva sampai lembar cetak.
+005| Contohnya rekaan: regu pramuka ingin membeli tenda.
+006| Mereka akan menjual 400 tiket, dengan desain yang sudah dibuat di Canva.
+007| Perlu dua berkas: tiketnya, dan satu baris berisi sepuluh angka.
+008| Tak perlu jago desain atau membayar percetakan untuk penomoran.
+009| Di akhir, kita lihat kesalahan yang sering terjadi dan pesannya.
+010| Di Canva, buat halaman seukuran satu tiket, bukan satu lembar.
+011| Ukuran yang pas 19 kali 5,5 sentimeter. Muat lima di kertas A4.
+012| Tiket punya dua bagian. Kiri adalah sobekan, disimpan penjual.
+013| Kanan adalah bagian utama, untuk pembeli.
+014| Di sobekan, sisakan dua baris kosong untuk nama dan kontak.
+015| Jauhkan semuanya dari tepi: potongan miring tak boleh memakan huruf.
+016| Sekarang langkah kuncinya: ketik 0001 di sebuah kotak teks.
+017| Letakkan tepat di tempat nomor, dengan huruf dan ukuran final.
+018| Lalu ketik 0001 lagi di sobekan. Boleh diputar, tidak masalah.
+019| Keduanya diganti sekaligus, selalu dengan nomor yang sama.
+020| Saat pengundian, pasangan ini menunjukkan pemilik tiket pemenang.
+021| Satu aturan tanpa kecuali: 0001 harus teks, bukan gambar.
+022| Kalau nomornya ada di dalam foto, generator tidak bisa membacanya.
+023| Beri tiap nomor kotak sendiri, terpisah dari kata lain.
+024| Sisakan juga ruang di sekitarnya. Empat digit cukup sampai 9999.
+025| Angka lain di desain, seperti tanggal atau harga, tetap begitu.
+026| Pastikan juga tiket menyebut penyelenggara dan tanggal pengundian.
+027| Tanyakan ke pemerintah setempat apakah perlu izin, sebelum menjual.
+028| Generator menulis nomor dengan jenis huruf desain Anda.
+029| Untuk itu, ia perlu melihat sepuluh angka dalam huruf tersebut.
+030| Tiket hanya menampilkan nol dan satu. Delapan lainnya belum ada.
+031| Jadi, buat halaman kedua terpisah dan ketik ini saja: 0123456789.
+032| Pakai huruf yang persis sama dengan nomor di tiket.
+033| Kalau di tiket tebal, di sini juga harus tebal.
+034| Warna dan ukuran bebas. Yang penting bentuk angkanya.
+035| Kalau PDF tak bisa, gambar PNG atau JPG berisi sepuluh angka juga bisa.
+036| Taruh dalam satu baris, berurutan, dan tidak saling bersentuhan.
+037| Buat besar, karena gambar kecil tercetak dengan tepi kabur.
+038| Tapi PDF tetap terbaik: tajam di ukuran berapa pun.
+039| Kalau lupa, langkah 2 di generator punya bantuan berisi aturan ini.
+040| Sekarang ambil kedua berkas dari Canva. Caranya sama.
+041| Klik Bagikan, lalu Unduh, dan pilih PDF Cetak.
+042| Jangan aktifkan tanda potong Canva. Generator bisa menambahkannya.
+043| Beri nama berkas yang jelas, misalnya tiket dan angka.
+044| Kalau tertukar saat diunggah, muncul kesalahan. Nanti kita bahas.
+045| Kini tiket dan angka berjajar, siap untuk langkah berikutnya.
+046| Pakai program lain? Bisa, asal ekspor PDF-nya berisi teks.
+047| Buka {n:app_nome} dan, di langkah 1, pilih berkas tiket.
+048| Muncul centang, dan hasilnya: satu tiket, dengan nomor 0001.
+049| Di langkah 2, pilih berkas angka.
+050| Centang lagi, dengan nama huruf yang disalin dari PDF Anda.
+051| Di kanan muncul lembarnya: lima tiket, lima nomor berbeda.
+052| Anda cuma mendesain satu. Generator mengisi lembar dengan salinannya.
+053| Di tiap salinan, nomor sobekan dan nomor tiket diganti.
+054| Di sini bisa ubah kertas, margin, dan jumlah tiket per lembar.
+055| Lebih dari 24, situs memperingatkan: tiket kecil dan sulit dipotong.
+056| Aktifkan {t:web_marcas}, agar tahu di mana memotong.
+057| Di langkah 3 kita minta nomor 1 sampai 400.
+058| Biarkan {t:modo_varios}, maksimal 300 nomor per berkas.
+059| Jadi dua: satu sampai 300, satu lagi berisi seratus sisanya.
+060| Kalau mau jadi satu, pilih {t:modo_unico}.
+061| Dua berkas ada untungnya: kalau printer macet, ulang satu saja.
+062| Ringkasannya: 400 nomor, di 80 lembar kertas.
+063| Isi harga 1 euro, terlihat juga pemasukan bila terjual habis.
+064| Itu belum dikurangi hadiah dan kertas, jadi jangan girang dulu.
+065| Sekarang berhenti sebentar dan perbesar pratinjau.
+066| Bandingkan angkanya dengan desain Anda. Hurufnya sama?
+067| Nomornya pas, tidak menutupi apa pun? Di sobekan juga?
+068| Kalau ada yang miring, perbaiki di Canva lalu unggah lagi.
+069| Kalau sudah benar, beri nama berkas dan klik {t:gerar}.
+070| Dua berkas itu jadi satu ZIP. Namanya menyebut nomor di dalamnya.
+071| Kita sengaja memicu kesalahan, agar Anda tahu harus berbuat apa.
+072| Kesalahan pertama: nomor contoh tidak ditemukan.
+073| Di sini berkasnya tertukar: angka masuk ke tempat tiket.
+074| Kalau tidak tertukar, 0001 berupa gambar. Ketik sebagai teks di Canva.
+075| Pastikan juga Anda mengetik 0001 dengan nol, bukan angka 1 saja.
+076| Kesalahan kedua: berkas ini tidak bisa dibuka sebagai PDF.
+077| Ini terjadi kalau tiket diunduh dari Canva sebagai gambar.
+078| Unduh ulang dan pilih PDF Cetak.
+079| Yang ketiga bukan kesalahan, tapi peringatan: huruf angkanya beda.
+080| Boleh lanjut, tapi nomornya tidak akan serasi dengan desain.
+081| Kembali ke berkas kedua dan betulkan huruf atau tebalnya.
+082| Aturannya selalu sama: perbaiki di Canva, unggah lagi.
+083| Sudah menyusun satu lembar penuh di Canva? Itu juga bisa.
+084| Tulis nomor berbeda di tiap tiket: 0001, 0002, 0003, dan seterusnya.
+085| Tiap nomor muncul dua kali: di sobekan dan di tiket.
+086| Generator menghitung tiket di halaman dan menjaga susunan Anda.
+087| Tapi beberapa opsi hilang, seperti menambah logo atau tanda potong.
+088| Kalau baru mulai, desain satu tiket saja. Lebih ringan.
+089| Kalau suatu hari ganti kertas, lembarnya tersusun ulang sendiri.
+090| Untuk mencetak, pilih “Ukuran sebenarnya”, atau 100 persen.
+091| Cetak satu lembar dulu dan ukur tiketnya: sekitar 19 sentimeter.
+092| Baru cetak 79 sisanya.
+093| Potong selembar demi selembar, agar nomornya tetap urut.
+094| Buat bundel isi 20 atau 50, dengan rentang nomor tertulis di atasnya.
+095| Sebelum keluar, klik {t:web_guardados_guardar} dan beri nama.
+096| Tiket, angka, dan opsinya tersimpan di browser Anda.
+097| Tahun depan, ubah tanggal di Canva, unggah tiket baru, selesai.
+098| Ringkasannya, singkat saja.
+099| Satu tiket, 0001 diketik sebagai teks, di sobekan dan bagian utama.
+100| Halaman kedua, berisi 0123456789 dengan huruf yang sama.
+101| Warna dan ukuran halaman kedua itu tidak berpengaruh.
+102| Keduanya PDF Cetak. Nomornya sebanyak yang Anda mau.
+103| Tautan generator dan panduan penomoran ada di deskripsi.
+104| Tidak pakai Canva? Video berikutnya cara membuat tiket tanpanya.
+105| Sampai jumpa, selamat berjualan.

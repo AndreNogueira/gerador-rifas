@@ -1,0 +1,107 @@
+001| Enam kelas, satu kunjungan planetarium, dan 900 euro yang sekolah tak punya.
+002| Perkumpulan orang tua punya lima minggu untuk mengumpulkannya lewat undian.
+003| Yang sulit bukan tiketnya, tapi enam kelas berjualan sekaligus
+004| tanpa nomor hilang, uang hilang, atau anak-anak mengurus uang.
+005| Kita ikuti undian ini minggu demi minggu, sampai pengundian di halaman.
+006| Sekolahnya rekaan, tapi hitungan, jadwal, dan daftarnya bisa Anda tiru.
+007| Minggu pertama tidak mencetak apa pun. Hanya memutuskan.
+008| Pertama: siapa yang mengizinkan. Bicarakan dengan sekolah sejak awal.
+009| Kedua: izin. Tanyakan ke pemerintah setempat apakah diperlukan.
+010| Aturan beda tiap negara dan jenis undian, dan jawabannya bisa lama.
+011| Kalau jawaban telat, penjualan menunggu. Bukan sebaliknya.
+012| Ketiga: siapa penjual. Hanya orang dewasa: orang tua, kakek-nenek, relawan.
+013| Keempat: pemegang uang. Dua orang, jangan pernah satu orang saja.
+014| Bukan curiga. Ini melindungi yang menerima tugas itu.
+015| Kelima: harga. Buka {t:web_calculadora} dan coba 1 euro.
+016| Sepeda disumbang toko. Dua hadiah lain harganya 80 euro.
+017| Kertas dan tinta 40 lagi. Isi 1200 tiket, yaitu 200 per kelas.
+018| Banyak keluarga membantu, jadi kita perkirakan laku 85 persen.
+019| Pas 900 euro. Cukup untuk bus dan tiket masuk.
+020| Kalau hitungan tak cukup, ubah sekarang, bukan di tengah penjualan.
+021| Kalau seret? Terjual 120 tiket saja, biaya sudah tertutup.
+022| Lalu satu pilihan yang tampak sepele tapi menentukan hari pengundian.
+023| Generator bisa membuat seri: satu huruf per kelas, dengan nomornya.
+024| Bagus untuk memisahkan penjualan. Tapi tiap kelas punya tiket 1.
+025| Dan halaman pengundian hanya mengundi nomor, bukan huruf.
+026| Kalau keluar 1, siapa menang? Enam keluarga memegang nomor itu.
+027| Jadi pakai satu penomoran, 1 sampai 1200, dibagi per rentang.
+028| Kelas 1 dapat 1 sampai 200, kelas 2 dari 201 sampai 400, dan seterusnya.
+029| Tiap nomor hanya ada satu. Dari nomornya ketahuan kelasnya.
+030| Kalau ada tiket tercecer, Anda tahu harus dikembalikan ke siapa.
+031| Minggu kedua membuat tiket, dengan desain dari {n:app_nome}.
+032| Ada yang bernama Escola, artinya sekolah, sobekannya sudah siap.
+033| Pilih 10 per lembar: cukup 120 lembar, bukan 240.
+034| Judulnya Undian Planetarium, jadi semua tahu uangnya untuk apa.
+035| Ketik nama sekolah, tiga hadiah, tanggal pengundian, dan harga.
+036| Nama anak tak pernah ditulis di tiket, nama penjual juga tidak.
+037| Kertas ini beredar ke mana-mana. Nama sekolah sudah cukup.
+038| Pakai desain itu dan minta nomor 1 sampai 1200.
+039| Sekarang trik hemat setengah hari: maksimal per berkas.
+040| Ketik 200, jumlah tiket satu kelas.
+041| Ringkasannya: 1200 nomor, 6 PDF, dan 120 lembar kertas.
+042| Enam kelas, enam berkas. Masing-masing 20 lembar.
+043| Beri nama, cek lembarnya pelan-pelan, lalu klik {t:gerar}.
+044| Ini keenamnya, dan tiap nama menyebut nomornya.
+045| Bisa dikirim satu per kelas, atau dicetak di satu tempat.
+046| Siapa pun mencetak, harus “Ukuran sebenarnya”, atau 100 persen.
+047| Tiap kelas masih perlu daftar. Buat dengan kolom nomor yang sama.
+048| Isi 1 sampai 200, beri nama Kelas 1, dan minta lembar ini:
+049| {t:web_folha_controlo}.
+050| Jadilah daftar nomor kelas itu saja, dengan tempat nama dan kontak.
+051| Ubah ke 201 sampai 400, kelas 2, ulangi sampai kelas 6.
+052| Tiket sudah jadi, jadi ini hanya mengubah daftarnya.
+053| Tiap kelas dapat amplop berisi tiket, daftar, dan selembar aturan.
+054| Ada empat aturan, muat setengah halaman.
+055| Tulis pembeli di daftar saat itu juga ketika menjual.
+056| Setor uang tiap Jumat dalam amplop tertutup bertulis jumlahnya.
+057| Kembalikan tiket tak terjual sebelum hari pengundian.
+058| Kalau ragu, tanya. Kontak penyelenggara ada di bawah.
+059| Daftar berisi kontak orang. Simpan terkunci.
+060| Setelah pengundian dan hadiah diserahkan, musnahkan.
+061| Dua minggu berikutnya berjualan. Poster di pintu masuk sangat membantu.
+062| Situs juga membuat poster, dengan hadiah dan tanggal yang sama.
+063| Sepakati tempat jualan dengan sekolah: gerbang, acara, rapat.
+064| Tiap Jumat, panitia menjumlah amplop dan memperbarui papan.
+065| Papan menunjukkan kekurangan dana, bukan kelas paling laris.
+066| Tujuannya semua ke planetarium, bukan berlomba.
+067| Setelah seminggu, kelas 3 macet, dan kelas 1 habis terjual.
+068| Pindahkan tiket antar amplop? Jangan.
+069| Kalau nomor pindah kelas, tak jelas siapa penanggung jawabnya.
+070| Lebih baik kelas 1 bantu menjual tiket kelas 3, di daftar yang sama.
+071| Akhir minggu kedua, tinggal tiket-tiket terakhir.
+072| Sehari sebelum pengundian, amplop kembali. Saatnya tutup buku.
+073| Kelas 1 dan 4 habis. Empat lainnya mengembalikan tiket.
+074| Catat nomor sisa per rentang dan hitung: ada 150.
+075| Jadi terjual 1050. Cek apakah uangnya cocok.
+076| Di {t:web_reconciliar_titulo} isi harga, jumlah terjual, dan uang kas.
+077| Cocok: 1050 euro. Dikurangi biaya 120, sisa 930.
+078| Kunjungan terbayar, sisa 30 euro.
+079| Daftar tiket tak terjual dipajang sebelum pengundian.
+080| Jadi tak ada yang bisa bilang nomor dicabut belakangan.
+081| Harinya tiba. Di halaman ada laptop, pengeras suara, dan banyak orang.
+082| Buka halaman {t:web_sorteio} dan isi 1 sampai 1200.
+083| Di {t:web_saltar} masukkan 150 yang tak dibeli.
+084| Mulai dari hadiah ketiga, akhiri dengan pertama: sepeda.
+085| Kita mau tiga momen, satu per hadiah. Jadi aktifkan opsi ini:
+086| {t:web_sorteio_premios}.
+087| Sekolah mengumumkan tiga jam: empat, empat sepuluh, empat dua puluh.
+088| Pukul empat tepat, ambil kode dari drand, sumber publik.
+089| Tak seorang pun di sekolah memilih atau tahu kode itu sebelumnya.
+090| Undi, dan situs membacakan nomornya untuk seluruh halaman.
+091| Pukul empat sepuluh, tambah satu hadiah, dengan kode baru.
+092| Nomor pertama tetap, lalu keluar yang kedua.
+093| Tiket yang sudah menang tidak keluar lagi.
+094| Pukul empat dua puluh, giliran sepeda. Seluruh halaman hening.
+095| Dari nomor ketahuan kelas, daftarnya memberi tahu siapa dihubungi.
+096| Di depan umum, sebut nomornya saja. Nama terserah pemenang.
+097| Sebutkan juga batas ambil hadiah, sesuai aturan.
+098| Lalu salin tautan pengundian dan kirim ke keluarga.
+099| Yang tak bisa datang bisa mengulang di rumah, hasilnya sama.
+100| Tambahkan total dana terkumpul. Keluarga senang tahu.
+101| Kalau mau buat undian sekolah, foto jadwal ini.
+102| Minggu 1: izin sekolah, izin resmi, harga, pemegang uang.
+103| Minggu 2: tiket dengan satu penomoran, satu amplop per kelas.
+104| Minggu 3 dan 4: jual, hitung uang tiap Jumat.
+105| Minggu 5: kembalikan, cocokkan, umumkan sisa, undi.
+106| Panduan untuk sekolah ada di deskripsi.
+107| Selamat mengundi, dan selamat ke planetarium.

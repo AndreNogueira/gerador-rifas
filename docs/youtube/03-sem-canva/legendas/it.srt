@@ -1,0 +1,525 @@
+1
+00:00:00,000 --> 00:00:05,663
+Questi due biglietti sono fatti senza
+Canva e senza programmi di disegno.
+
+2
+00:00:05,743 --> 00:00:09,970
+Quello a sinistra ha richiesto due
+minuti. Quello a destra, dieci.
+
+3
+00:00:10,050 --> 00:00:14,579
+Il primo è un disegno pronto,
+dove si scrive solo il testo.
+
+4
+00:00:14,659 --> 00:00:19,944
+Il secondo è montato pezzo per pezzo,
+in un editor nel sito stesso.
+
+5
+00:00:20,024 --> 00:00:24,629
+Li facciamo entrambi fino in fondo,
+per sapere quale fa per lei.
+
+6
+00:00:24,709 --> 00:00:30,522
+L'esempio è inventato: un rifugio
+per animali deve riparare il tetto.
+
+7
+00:00:30,602 --> 00:00:35,963
+Avrà una lotteria grande, porta a
+porta, e una piccola, a una cena.
+
+8
+00:00:36,043 --> 00:00:41,328
+La grande ha fretta. La piccola vuole
+un biglietto con un disegno proprio.
+
+9
+00:00:41,408 --> 00:00:46,844
+Se vuole solo sapere quale scegliere,
+la risposta è nell'ultimo capitolo.
+
+10
+00:00:46,924 --> 00:00:52,662
+Prima di vendere, il rifugio ha chiesto
+in comune se serve l'autorizzazione.
+
+11
+00:00:52,742 --> 00:00:58,700
+Le regole cambiano da un posto
+all'altro, quindi faccia lo stesso.
+
+12
+00:00:59,200 --> 00:01:04,571
+Partiamo dalla lotteria grande.
+Al passo 1 apriamo questa opzione:
+
+13
+00:01:04,651 --> 00:01:08,998
+«Non hai un modello?
+Scegli un disegno già pronto».
+
+14
+00:01:09,078 --> 00:01:14,449
+Sono 25 disegni: Natale, Pasqua,
+feste estive, scuola e calcio.
+
+15
+00:01:14,529 --> 00:01:19,044
+Ce ne sono anche alcuni adatti
+a tutto, con poca decorazione.
+
+16
+00:01:19,124 --> 00:01:24,495
+Scelga in base all'occasione, senza
+badare ai colori: ora li cambiamo.
+
+17
+00:01:24,575 --> 00:01:28,701
+Per il rifugio scegliamo questo,
+che si chiama Solidária.
+
+18
+00:01:28,781 --> 00:01:34,230
+Pensi alla stampante: uno sfondo
+chiaro consuma meno inchiostro.
+
+19
+00:01:34,310 --> 00:01:38,591
+In «Biglietti per foglio A4»
+ci sono tre misure: 5, 8 o 10.
+
+20
+00:01:38,671 --> 00:01:43,575
+Con 5, il biglietto è lungo e le
+righe per il nome sono larghe.
+
+21
+00:01:43,655 --> 00:01:47,469
+Con 10 è più piccolo,
+ma usa metà della carta.
+
+22
+00:01:47,549 --> 00:01:50,895
+Quello da 8 sta nel mezzo,
+ed è un po' più alto.
+
+23
+00:01:50,975 --> 00:01:56,502
+Sono 250 biglietti da vendere alle porte.
+Scegliamo 10: bastano 25 fogli.
+
+24
+00:01:56,582 --> 00:02:02,655
+Ora i testi. Il titolo è Lotteria
+Zampette, e sotto il nome del rifugio.
+
+25
+00:02:02,735 --> 00:02:08,106
+L'anteprima cambia mentre scrive.
+Quello che vede è quello che esce.
+
+26
+00:02:08,186 --> 00:02:14,102
+Può avere da 3 a 10 premi.
+Più ne mette, più piccolo il carattere.
+
+27
+00:02:14,182 --> 00:02:19,787
+Ne mettiamo tre: un weekend in campagna,
+una cena e un cesto di frutta.
+
+28
+00:02:19,867 --> 00:02:24,927
+Scegliamo la data dell'estrazione e
+scriviamo il prezzo del biglietto.
+
+29
+00:02:25,007 --> 00:02:30,846
+Se lascia tutto vuoto, il sito
+chiede se usare i testi di esempio.
+
+30
+00:02:30,926 --> 00:02:36,453
+Legga la domanda. Nessuno
+vuole vendere premi inventati.
+
+31
+00:02:36,533 --> 00:02:42,605
+Guardi: il numero c'è già due volte,
+sulla matrice e sulla parte grande.
+
+32
+00:02:42,685 --> 00:02:46,732
+Ci sono già anche le righe
+per il nome e il telefono.
+
+33
+00:02:46,812 --> 00:02:51,093
+La matrice, la parte a
+sinistra, resta a chi vende.
+
+34
+00:02:51,173 --> 00:02:56,100
+Va bene. Clicchiamo su
+«Usa questo modello».
+
+35
+00:02:57,600 --> 00:03:02,400
+Il disegno è diventato il suo
+modello, e il passo 2 è fatto.
+
+36
+00:03:02,480 --> 00:03:05,520
+Ora diamogli il volto del rifugio.
+
+37
+00:03:05,600 --> 00:03:10,800
+In «Colore dei numeri» scegliamo
+un blu scuro, il colore del logo.
+
+38
+00:03:10,880 --> 00:03:15,600
+Eviti il giallo e l'arancione chiaro,
+che si leggono male di sera.
+
+39
+00:03:15,680 --> 00:03:20,480
+E se stampa in bianco e nero,
+lasci questo colore com'è.
+
+40
+00:03:20,560 --> 00:03:26,000
+Poi aggiungiamo il «Logo»:
+PNG o JPG, fino a 2 MB.
+
+41
+00:03:26,080 --> 00:03:33,340
+L'ideale è un PNG senza sfondo,
+che non lascia un quadrato bianco.
+
+42
+00:03:33,840 --> 00:03:39,440
+La posizione è automatica: il sito
+cerca un punto libero sul biglietto.
+
+43
+00:03:39,520 --> 00:03:44,880
+Può scegliere uno dei quattro angoli
+e ingrandire o ridurre l'immagine.
+
+44
+00:03:44,960 --> 00:03:50,080
+L'immagine esce su tutti i biglietti,
+non solo sul primo del foglio.
+
+45
+00:03:50,160 --> 00:03:56,000
+Se copre un numero, compare un avviso.
+La riduca o cambi angolo.
+
+46
+00:03:56,080 --> 00:04:03,020
+Non lo trascuri mai: un numero
+coperto è un biglietto inutile.
+
+47
+00:04:03,100 --> 00:04:07,864
+Mancano i numeri: da 1 a 250.
+Il riepilogo dice 25 fogli di carta.
+
+48
+00:04:07,944 --> 00:04:13,093
+Attiviamo anche «Segni di taglio»,
+che mostrano dove tagliare.
+
+49
+00:04:13,173 --> 00:04:18,245
+Apriamo l'anteprima e leggiamo
+un biglietto da cima a fondo.
+
+50
+00:04:18,325 --> 00:04:23,089
+Il nome del rifugio è scritto bene?
+La data è giusta? E il prezzo?
+
+51
+00:04:23,169 --> 00:04:30,052
+Diamo un nome al file, clicchiamo
+su «Genera PDF» e scarichiamo.
+
+52
+00:04:32,552 --> 00:04:36,931
+Ed è fatto. Dall'inizio a qui,
+sono passati pochi minuti.
+
+53
+00:04:37,011 --> 00:04:41,084
+Se le serve solo questo,
+fermi il video e vada a stampare.
+
+54
+00:04:41,164 --> 00:04:48,120
+Ma c'è una cosa che questi disegni
+non permettono: spostare i pezzi.
+
+55
+00:04:48,200 --> 00:04:53,678
+Per la cena, il rifugio vuole un
+biglietto con la foto del cane di casa.
+
+56
+00:04:53,758 --> 00:04:58,540
+Sotto la galleria c'è un
+link a «Editor di modelli».
+
+57
+00:04:58,620 --> 00:05:03,866
+L'editor si apre con un biglietto
+già montato, e risparmia lavoro.
+
+58
+00:05:03,946 --> 00:05:08,034
+Ha titolo, due premi, la data,
+il numero e una matrice.
+
+59
+00:05:08,114 --> 00:05:12,511
+Ogni cosa che vede è un pezzo,
+e ogni pezzo si cambia a parte.
+
+60
+00:05:12,591 --> 00:05:17,528
+Solo testi, rettangoli, linee,
+immagini e il numero. Nient'altro.
+
+61
+00:05:17,608 --> 00:05:22,777
+Clicchiamo sul titolo e, di lato,
+cambiamo testo, misura e colore.
+
+62
+00:05:22,857 --> 00:05:27,486
+Scriviamo Cena del Tetto,
+e ingrandiamo un po' il carattere.
+
+63
+00:05:27,566 --> 00:05:31,962
+Lo stesso per il nome del
+rifugio, i premi e la data.
+
+64
+00:05:32,042 --> 00:05:35,590
+Per spostare un pezzo, basta trascinarlo.
+
+65
+00:05:35,670 --> 00:05:42,802
+Sul telefono, scelga il pezzo da
+questa lista invece di toccarlo.
+
+66
+00:05:42,882 --> 00:05:48,514
+Manca un terzo premio.
+Scegliamo il secondo e un pulsante:
+
+67
+00:05:48,594 --> 00:05:53,300
+«Duplica». La copia compare di
+fianco, e si cambia il testo.
+
+68
+00:05:53,380 --> 00:05:57,082
+Ora la foto del cane,
+con il pulsante dell'immagine.
+
+69
+00:05:57,162 --> 00:06:01,945
+Qui il limite è di 1 MB,
+quindi usi una foto piccola.
+
+70
+00:06:02,025 --> 00:06:06,962
+Se copre il testo, clicchi su
+«Porta indietro» finché sta a posto.
+
+71
+00:06:07,042 --> 00:06:13,060
+I pezzi sono come fogli su un tavolo:
+alcuni stanno sopra gli altri.
+
+72
+00:06:13,140 --> 00:06:17,922
+Infine scegliamo il rettangolo della
+matrice e gli diamo un altro colore.
+
+73
+00:06:18,002 --> 00:06:23,789
+Due o tre colori bastano. Un biglietto
+si legge in mano, spesso in fretta.
+
+74
+00:06:23,869 --> 00:06:29,920
+Ha sbagliato? «Annulla» torna
+indietro, un passo alla volta.
+
+75
+00:06:30,000 --> 00:06:34,071
+Nell'editor c'è una regola,
+e una sola, che non può saltare.
+
+76
+00:06:34,151 --> 00:06:39,144
+Lo 0001 deve comparire una
+volta o, con la matrice, due.
+
+77
+00:06:39,224 --> 00:06:43,525
+È quello che il generatore
+sostituirà con i numeri veri.
+
+78
+00:06:43,605 --> 00:06:47,445
+Guardi cosa succede se
+aggiungo un terzo numero.
+
+79
+00:06:47,525 --> 00:06:52,903
+Compare un messaggio, e il pulsante
+per usare il disegno si blocca.
+
+80
+00:06:52,983 --> 00:06:56,592
+Togliamo il numero in più,
+e tutto torna normale.
+
+81
+00:06:56,672 --> 00:07:01,666
+Negli altri testi, attenzione
+alle cifre che iniziano con zero.
+
+82
+00:07:01,746 --> 00:07:06,585
+Un telefono con 000 in mezzo si
+confonde con il numero del biglietto.
+
+83
+00:07:06,665 --> 00:07:12,620
+Lo scriva tutto attaccato,
+senza spazi, e il problema sparisce.
+
+84
+00:07:12,700 --> 00:07:18,609
+Il biglietto è pronto.
+Clicchiamo su «Usa questo modello».
+
+85
+00:07:20,109 --> 00:07:24,594
+Torniamo al generatore,
+e da qui conosce la strada.
+
+86
+00:07:24,674 --> 00:07:29,003
+Il passo 1 ha il nostro disegno,
+e il passo 2 è già fatto.
+
+87
+00:07:29,083 --> 00:07:33,335
+Sono 120 biglietti, cinque
+per foglio. Fanno 24 fogli.
+
+88
+00:07:33,415 --> 00:07:39,789
+Attiviamo «Segni di taglio»,
+diamo un nome al file e generiamo.
+
+89
+00:07:42,289 --> 00:07:47,546
+E visto il lavoro fatto, clicchiamo
+su «Salva per la prossima volta».
+
+90
+00:07:47,626 --> 00:07:52,111
+Resta tutto nel suo browser,
+per un'altra cena.
+
+91
+00:07:52,191 --> 00:07:57,990
+Stampi un foglio al 100 %, senza adattare
+alla pagina, e tagli un biglietto.
+
+92
+00:07:58,070 --> 00:08:03,095
+È ora che si vede se la foto
+è venuta scura o sfocata.
+
+93
+00:08:03,175 --> 00:08:10,400
+Lo legga a braccio teso. Se non si
+legge, il carattere è troppo piccolo.
+
+94
+00:08:10,900 --> 00:08:12,984
+Allora, quale fa per lei?
+
+95
+00:08:13,064 --> 00:08:18,394
+Scelga la galleria se ha fretta
+o vuole solo scrivere e stampare.
+
+96
+00:08:18,474 --> 00:08:23,496
+Cambia testo, colore dei numeri
+e logo, e oggi ha i biglietti.
+
+97
+00:08:23,576 --> 00:08:28,674
+Basta a quasi tutte le lotterie,
+e non c'è niente di male.
+
+98
+00:08:28,754 --> 00:08:34,162
+Scelga l'editor se vuole spostare
+i pezzi o mettere una foto.
+
+99
+00:08:34,242 --> 00:08:38,567
+Parta sempre dall'esempio,
+non da un foglio bianco.
+
+100
+00:08:38,647 --> 00:08:43,436
+Conti dieci minuti, e qualcuno
+in più per mostrarlo a qualcuno.
+
+101
+00:08:43,516 --> 00:08:47,996
+Un'altra persona vede subito
+l'errore che noi non vediamo più.
+
+102
+00:08:48,076 --> 00:08:53,870
+Se è indeciso, parta dalla galleria.
+In due minuti sa se le basta.
+
+103
+00:08:53,950 --> 00:08:58,894
+In entrambi i casi il numero è
+su matrice e biglietto, identico.
+
+104
+00:08:58,974 --> 00:09:04,382
+Nella descrizione c'è la pagina
+con tutti i disegni, per occasione.
+
+105
+00:09:04,462 --> 00:09:10,024
+Quando i biglietti sono pronti,
+veda come stamparli e tagliarli bene.
+
+106
+00:09:10,104 --> 00:09:14,000
+È il prossimo video. A presto.

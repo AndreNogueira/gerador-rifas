@@ -1,0 +1,105 @@
+001| Masz los zaprojektowany w Canva i wygląda ładnie. Brakuje numerów.
+002| Można skopiować stronę, zmienić 0001 na 0002, i tak czterysta razy.
+003| Albo zaprojektować jeden los i resztę zostawić generatorowi.
+004| W tym filmie robimy to drugie, od Canvy po wydrukowany arkusz.
+005| Przykład jest zmyślony: drużyna harcerska chce kupić namiot.
+006| Sprzeda 400 losów, ze wzorem gotowym już w Canva.
+007| Potrzebne są dwa pliki: los i jedna linijka z dziesięcioma cyframi.
+008| Nie musisz umieć projektować ani płacić drukarni za numerację.
+009| Na końcu zobaczymy najczęstsze błędy i komunikat przy każdym.
+010| W Canva utwórz stronę wielkości losu, nie arkusza.
+011| Dobry rozmiar to 19 na 5,5 centymetra. Na A4 mieści się pięć.
+012| Los ma dwie części. Po lewej odcinek, który zostaje u sprzedawcy.
+013| Po prawej część główna, którą dostaje kupujący.
+014| Na odcinku zostaw dwie puste linie na nazwisko i kontakt.
+015| I nic przy krawędzi: krzywe cięcie nie może zabrać liter.
+016| Teraz kluczowy krok: wpisz 0001 w polu tekstowym.
+017| Ustaw je dokładnie tam, gdzie ma być numer, w docelowej czcionce.
+018| Potem wpisz 0001 jeszcze raz na odcinku. Może być obrócone.
+019| Oba są podmieniane naraz, zawsze na ten sam numer.
+020| Ta para w dniu losowania mówi, czyj jest wygrany los.
+021| Jedna zasada bez wyjątków: 0001 musi być tekstem, nigdy obrazem.
+022| Jeśli numer jest częścią zdjęcia, generator go nie przeczyta.
+023| Każdemu numerowi daj osobne pole, oddzielone od innych słów.
+024| Zostaw też trochę miejsca wokół. Cztery cyfry sięgają 9999.
+025| Inne liczby we wzorze, jak data czy cena, zostają bez zmian.
+026| Sprawdź też, czy los mówi, kto organizuje i kiedy losowanie.
+027| I zapytaj w urzędzie gminy o zezwolenie, zanim zaczniesz sprzedawać.
+028| Generator pisze numery czcionką z twojego wzoru.
+029| Dlatego musi zobaczyć wszystkie dziesięć cyfr w tej czcionce.
+030| Na losie są tylko zero i jeden. Pozostałych ośmiu brakuje.
+031| Zrób więc drugą, osobną stronę i wpisz tylko: 0123456789.
+032| Dokładnie tą samą czcionką co numer na losie.
+033| A jeśli na losie jest pogrubiony, tu też musi być.
+034| Kolor i rozmiar nie mają znaczenia. Liczy się kształt cyfr.
+035| Jeśli PDF się nie uda, wystarczy obraz PNG lub JPG z dziesięcioma.
+036| Wtedy ustaw je w jednej linii, po kolei i bez stykania.
+037| Zrób go dużym, bo mały obraz drukuje się z rozmytymi brzegami.
+038| Ale PDF zawsze wygrywa: jest ostry w każdym rozmiarze.
+039| Gdy o tym zapomnisz, w kroku 2 generatora jest pomoc z zasadami.
+040| Teraz pobieramy oba pliki z Canvy, tak samo dla obu.
+041| Kliknij „Udostępnij”, potem „Pobierz” i wybierz „PDF do druku”.
+042| Nie włączaj znaczników cięcia w Canva. Generator doda własne.
+043| Nazwij pliki tak, by je rozpoznać, np. los i cyfry.
+044| Gdy je zamienisz przy wgrywaniu, zobaczysz błąd. Zaraz do tego dojdziemy.
+045| Tak los i cyfry leżą obok siebie, gotowe na kolejny krok.
+046| Inny program? Też się da, jeśli eksportuje PDF z tekstem.
+047| Otwieramy {n:app_nome} i w kroku 1 wybieramy plik losu.
+048| Pojawia się ptaszek, a obok: jeden los, z numerem 0001.
+049| W kroku 2 wybieramy plik z cyframi.
+050| Drugi ptaszek, z nazwą czcionki wziętej z twojego PDF.
+051| A po prawej jest arkusz: pięć losów z pięcioma różnymi numerami.
+052| Zaprojektowany był tylko jeden. Generator wypełnił arkusz kopiami.
+053| I na każdej zmienił numer na odcinku i na losie.
+054| Tu zmienisz papier, margines i liczbę losów na stronie.
+055| Powyżej 24 strona ostrzega: będą małe i trudne do cięcia.
+056| Włączamy opcję {t:web_marcas}, żeby wiedzieć, gdzie ciąć.
+057| W kroku 3 prosimy o numery od 1 do 400.
+058| Zostawiamy {t:modo_varios}, najwyżej po 300 numerów w pliku.
+059| Wyjdą dwa: do 300 i drugi z pozostałą setką.
+060| Wolisz wszystko razem? Wybierz {t:modo_unico}.
+061| Dwa mają zaletę: gdy drukarka się zatnie, powtarzasz tylko jeden.
+062| Podsumowanie potwierdza: 400 numerów na 80 kartkach.
+063| Wpisując cenę, 1 euro, widzisz też wpływ przy sprzedaży wszystkiego.
+064| Nagród i papieru nie odjęto, więc jeszcze nie świętuj.
+065| Teraz zatrzymaj się i przybliż podgląd.
+066| Porównaj cyfry z tymi we wzorze. To ta sama czcionka?
+067| Czy numer jest na miejscu i nic nie zasłania? Na odcinku też?
+068| Coś jest krzywo? Wróć do Canvy, popraw i wgraj ponownie.
+069| Jeśli wszystko gra, nazwij pliki i kliknij {t:gerar}.
+070| Dwa pliki przychodzą w jednym ZIP-ie. Nazwy mówią, jakie mają numery.
+071| Wywołajmy błędy, żebyś wiedział, co robić, gdy się pojawią.
+072| Pierwszy błąd: nie znaleziono numerów przykładowych.
+073| Tu zamieniłem pliki: cyfry trafiły w miejsce losu.
+074| Bez zamiany? To 0001 jest obrazem. W Canva wpisz je jako tekst.
+075| Sprawdź też, czy wpisane jest 0001 z zerami, a nie samo 1.
+076| Drugi błąd: nie udało się otworzyć pliku jako PDF.
+077| Tak jest, gdy los pobrano z Canvy jako obraz.
+078| Pobierz go jeszcze raz i wybierz „PDF do druku”.
+079| Trzeci to nie błąd, lecz ostrzeżenie: czcionka cyfr jest inna.
+080| Można iść dalej, ale numery nie będą pasować do wzoru.
+081| Wróć do drugiego pliku i popraw czcionkę albo pogrubienie.
+082| Zasada jest zawsze ta sama: popraw w Canva i wgraj od nowa.
+083| A gdy w Canva jest już cały arkusz z wieloma losami? Też się da.
+084| Na każdym wpisz inny numer: 0001, 0002, 0003 i tak dalej.
+085| Każdy numer jest dwa razy: na odcinku i na losie.
+086| Generator liczy losy na stronie i zachowuje twój układ.
+087| Tracisz jednak opcje, jak logo czy znaczniki cięcia.
+088| Zaczynasz dopiero? Zaprojektuj jeden los. To mniej pracy.
+089| A przy zmianie papieru arkusz sam się ułoży na nowo.
+090| Przy druku wybierz „Rozmiar rzeczywisty” albo 100 procent.
+091| Wydrukuj najpierw jedną kartkę i zmierz los: około 19 centymetrów.
+092| Potem pozostałe 79.
+093| Tnij po jednej kartce, żeby numery szły po kolei.
+094| I zrób pliki po 20 lub 50, z zakresem na wierzchu.
+095| Na koniec kliknij {t:web_guardados_guardar} i wpisz nazwę.
+096| Los, cyfry i opcje zostają zapisane w twojej przeglądarce.
+097| Za rok zmień datę w Canva, wgraj nowy los i gotowe.
+098| Teraz krótkie podsumowanie.
+099| Jeden los z 0001 jako tekst, na odcinku i na części głównej.
+100| Druga strona z 0123456789 tą samą czcionką.
+101| Kolor i rozmiar tej drugiej strony się nie liczą.
+102| Oba jako PDF do druku. Reszta to tyle numerów, ile chcesz.
+103| Link do generatora i poradnik o numerowaniu są w opisie.
+104| Nie używasz Canvy? Następny film pokaże los bez niej.
+105| Do zobaczenia i udanej sprzedaży.

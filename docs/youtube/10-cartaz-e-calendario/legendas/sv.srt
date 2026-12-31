@@ -1,0 +1,529 @@
+1
+00:00:00,000 --> 00:00:03,446
+Vilken tid? Var är det?
+Och finns det på lördag också?
+
+2
+00:00:03,526 --> 00:00:08,539
+Den som ordnar en fest får svara
+på det här tiotals gånger om dagen.
+
+3
+00:00:08,619 --> 00:00:13,631
+Två blad svarar åt dig:
+en affisch och ett schema.
+
+4
+00:00:13,711 --> 00:00:19,194
+Affischen lockar folk.
+Schemat säger vad som händer när.
+
+5
+00:00:19,274 --> 00:00:24,600
+Vi gör båda i appen Lotterigenerator,
+i webbläsaren, utan konto.
+
+6
+00:00:24,680 --> 00:00:31,900
+Exemplet är påhittat: en bokmässa
+i tre dagar på ett bibliotek.
+
+7
+00:00:32,400 --> 00:00:37,317
+Före datorn: gör en lista
+över allt som ska hända.
+
+8
+00:00:37,397 --> 00:00:42,929
+För varje sak fyra svar: vad,
+vilken dag, vilken tid och var.
+
+9
+00:00:43,009 --> 00:00:48,079
+Fråga varje grupp hur lång tid de
+behöver för att bygga upp och plocka ner.
+
+10
+00:00:48,159 --> 00:00:53,614
+Den tiden glöms nästan alltid
+och försenar hela eftermiddagen.
+
+11
+00:00:53,694 --> 00:00:57,458
+Saknas ett svar, ring direkt den som vet.
+
+12
+00:00:57,538 --> 00:01:02,609
+Det är lättare att ändra en
+blyertsrad än trettio affischer.
+
+13
+00:01:02,689 --> 00:01:06,760
+Vår mässa har två platser:
+hörsalen och trädgården.
+
+14
+00:01:06,840 --> 00:01:13,411
+Det blir sagostund, verkstad,
+konsert och lottdragningen.
+
+15
+00:01:13,491 --> 00:01:19,099
+Vi börjar med schemat, för det
+visar om programmet går ihop.
+
+16
+00:01:19,179 --> 00:01:24,520
+Först sedan tar vi det
+bästa ur det till affischen.
+
+17
+00:01:24,600 --> 00:01:28,010
+Sidan heter ”Aktivitetskalender”.
+
+18
+00:01:28,090 --> 00:01:32,585
+Första valet: en typvecka
+eller dagar med datum.
+
+19
+00:01:32,665 --> 00:01:38,014
+Typveckan är för sådant som
+återkommer, som klubbträningar.
+
+20
+00:01:38,094 --> 00:01:42,900
+Mässan sker bara en gång,
+så vi väljer dagar med datum.
+
+21
+00:01:42,980 --> 00:01:48,328
+Kan programmet ändras?
+Börja ändå: allt går att rätta.
+
+22
+00:01:48,408 --> 00:01:52,128
+Vi ställer in tre datum:
+fredag, lördag och söndag.
+
+23
+00:01:52,208 --> 00:01:56,006
+Behöver du fler finns ”Lägg till dag”.
+
+24
+00:01:56,086 --> 00:02:00,891
+De visas med veckodag, så ingen läser fel.
+
+25
+00:02:00,971 --> 00:02:05,157
+Varje dag kan få ett namn.
+Fredagen är skolornas dag.
+
+26
+00:02:05,237 --> 00:02:11,700
+Är en dag röd markerar
+rutan att inget händer.
+
+27
+00:02:12,200 --> 00:02:18,071
+Nu aktiviteterna. Först sagostunden,
+tio till elva, i trädgården.
+
+28
+00:02:18,151 --> 00:02:22,953
+Den är alla tre dagar,
+så vi kryssar alla tre här nere.
+
+29
+00:02:23,033 --> 00:02:28,446
+Sluttiden är frivillig,
+men hjälper föräldrar att hämta.
+
+30
+00:02:28,526 --> 00:02:33,634
+Skriv en gång, syns tre gånger.
+Det är sidans stora fördel.
+
+31
+00:02:33,714 --> 00:02:37,601
+Till höger byggs bladet medan du skriver.
+
+32
+00:02:37,681 --> 00:02:41,950
+Med ”Lägg till aktivitet” lägger
+vi till lördagens verkstad.
+
+33
+00:02:42,030 --> 00:02:47,061
+Vet du inte tiden än går det att
+skriva förmiddag eller eftermiddag.
+
+34
+00:02:47,141 --> 00:02:50,113
+Vi vet: 15 till 17, i hörsalen.
+
+35
+00:02:50,193 --> 00:02:56,804
+Så konserten, också lördag,
+halv fem, i hörsalen.
+
+36
+00:02:57,304 --> 00:03:02,564
+Och här en varning: verkstaden och
+konserten krockar på samma plats.
+
+37
+00:03:02,644 --> 00:03:07,905
+Hörsalen skulle ha verkstad med
+saxar och ett band som riggar.
+
+38
+00:03:07,985 --> 00:03:11,490
+På pappret hade ingen märkt det.
+
+39
+00:03:11,570 --> 00:03:16,297
+Vi flyttar konserten till halv
+sex, och varningen försvinner.
+
+40
+00:03:16,377 --> 00:03:22,171
+En halvtimme emellan,
+för borden och instrumenten.
+
+41
+00:03:22,251 --> 00:03:27,130
+Varningen syns bara om platsen
+skrivs likadant i båda.
+
+42
+00:03:27,210 --> 00:03:32,013
+Bestäm nu vad varje plats heter,
+och ändra inte halvvägs.
+
+43
+00:03:32,093 --> 00:03:36,285
+Sist lottdragningen,
+söndag klockan sex på kvällen.
+
+44
+00:03:36,365 --> 00:03:42,900
+Vi slår på ”Framhävd”,
+för den stunden vill ingen missa.
+
+45
+00:03:43,400 --> 00:03:47,985
+Vi väljer design och
+skriver titeln: Bokmässa.
+
+46
+00:03:48,065 --> 00:03:52,261
+I ”Layout” finns två sätt
+att ordna programmet.
+
+47
+00:03:52,341 --> 00:03:57,159
+Listan visar en dag efter en
+annan. Den läses som en meny.
+
+48
+00:03:57,239 --> 00:04:02,057
+Rutnätet lägger dagarna bredvid
+varandra och tiderna uppifrån och ner.
+
+49
+00:04:02,137 --> 00:04:07,655
+Med få aktiviteter är listan tydligast,
+med många hjälper rutnätet.
+
+50
+00:04:07,735 --> 00:04:11,931
+Vår mässa har få, så vi behåller listan.
+
+51
+00:04:12,011 --> 00:04:16,985
+Nu papperet, och det beror
+på var bladet ska sitta.
+
+52
+00:04:17,065 --> 00:04:21,728
+A3 vid entrén. A5 ryms
+i varje besökares hand.
+
+53
+00:04:21,808 --> 00:04:27,092
+Dölj sluttid eller plats
+om bladet blir för fullt.
+
+54
+00:04:27,172 --> 00:04:31,835
+Läs programmet högt för
+någon innan du sparar.
+
+55
+00:04:31,915 --> 00:04:36,033
+Det ögonen inte längre ser hör öronen.
+
+56
+00:04:36,113 --> 00:04:42,900
+Klart. Vi klickar på ”Ladda
+ner PDF” och sparar filen.
+
+57
+00:04:44,400 --> 00:04:49,284
+En parentes, för dig som har
+ett fast schema och ingen fest.
+
+58
+00:04:49,364 --> 00:04:54,404
+En klubb, ungdomsgrupp,
+dagcentral eller musikskola.
+
+59
+00:04:54,484 --> 00:04:59,135
+Välj ”Typvecka”: i stället
+för datum får du veckodagar.
+
+60
+00:04:59,215 --> 00:05:04,720
+De yngsta tränar måndag,
+onsdag och fredag halv sju.
+
+61
+00:05:04,800 --> 00:05:10,072
+De äldre tisdag och torsdag,
+en timme senare.
+
+62
+00:05:10,152 --> 00:05:14,106
+Två aktiviteter, och veckan är klar.
+
+63
+00:05:14,186 --> 00:05:18,992
+Här slår rutnätet listan:
+lediga tider syns direkt.
+
+64
+00:05:19,072 --> 00:05:24,603
+Skriv ut i september,
+så sitter det till sommaren.
+
+65
+00:05:24,683 --> 00:05:28,120
+Tillbaka till bokmässan.
+
+66
+00:05:28,200 --> 00:05:32,166
+Nu affischen, och här gäller
+en annan regel: säg lite.
+
+67
+00:05:32,246 --> 00:05:35,901
+Man vill kopiera hela
+programmet. Gör inte det.
+
+68
+00:05:35,981 --> 00:05:41,737
+Förbipasserande tittar tre
+sekunder: vad, när och var.
+
+69
+00:05:41,817 --> 00:05:47,339
+Det är de fyra första fälten: titel,
+underrubrik, datum och tid, plats.
+
+70
+00:05:47,419 --> 00:05:53,175
+Skriver du inget visas ett exempel.
+Skriv inte ut det av misstag.
+
+71
+00:05:53,255 --> 00:05:59,011
+Bokmässa. Dalbiblioteket. Fredag
+till söndag, klockan 10 till 19.
+
+72
+00:05:59,091 --> 00:06:03,758
+I ”Program” tar vi bara tre
+saker, de som drar mest folk.
+
+73
+00:06:03,838 --> 00:06:08,738
+Sagostund, konsert och dragning,
+var och en med sin tid.
+
+74
+00:06:08,818 --> 00:06:14,184
+Resten finns på schemat vid entrén.
+Affischen behöver inte säga allt.
+
+75
+00:06:14,264 --> 00:06:20,900
+Och på en fri rad det folk
+frågar mest: fri entré.
+
+76
+00:06:21,400 --> 00:06:26,576
+Välj samma design som schemat,
+så ser man att det är samma fest.
+
+77
+00:06:26,656 --> 00:06:30,056
+De två bladen sitter ihop på samma dörr.
+
+78
+00:06:30,136 --> 00:06:34,646
+Du kan byta de tre färgerna
+och lägga till logotypen.
+
+79
+00:06:34,726 --> 00:06:38,866
+Du kan även ha ett eget
+foto som hela bakgrunden.
+
+80
+00:06:38,946 --> 00:06:43,234
+Fotot hamnar bara i filen.
+Sidan sparar det inte.
+
+81
+00:06:43,314 --> 00:06:48,416
+Välj ett foto utan mycket detaljer,
+och bara om du får använda det.
+
+82
+00:06:48,496 --> 00:06:51,970
+För oss räcker designen.
+Vi tar bort fotot.
+
+83
+00:06:52,050 --> 00:06:56,412
+En liten men nyttig sak återstår:
+”Länk (till QR-koden)”.
+
+84
+00:06:56,492 --> 00:07:01,890
+Vi klistrar in bibliotekets adress,
+och affischen får en QR-kod.
+
+85
+00:07:01,970 --> 00:07:06,702
+I ”Länkens bildtext” skriver vi
+vad som finns där: hela programmet.
+
+86
+00:07:06,782 --> 00:07:11,514
+Då slipper folk lägga en adress på minnet.
+
+87
+00:07:11,594 --> 00:07:16,500
+En kod utan förklaring
+öppnar nästan ingen.
+
+88
+00:07:17,000 --> 00:07:21,534
+Affischen finns i A4,
+A3 eller A2, och texten växer med.
+
+89
+00:07:21,614 --> 00:07:26,069
+Spara PDF:en till trycket
+och bilden till mobilen.
+
+90
+00:07:26,149 --> 00:07:30,917
+A4 skrivs ut hemma.
+A3 och A2 på kopieringsfirma.
+
+91
+00:07:30,997 --> 00:07:36,782
+Ute: be om tjockt papper eller plastficka.
+
+92
+00:07:36,862 --> 00:07:41,864
+Sätt ett A4 på en dörr. Går det
+att läsa från andra sidan gatan?
+
+93
+00:07:41,944 --> 00:07:46,869
+Rikta mobilen mot koden och
+se att rätt sida öppnas.
+
+94
+00:07:46,949 --> 00:07:51,170
+Gör testet på papper.
+På skärmen ser allt läsbart ut.
+
+95
+00:07:51,250 --> 00:07:56,878
+Fråga någon som inte
+var med när mässan är.
+
+96
+00:07:56,958 --> 00:08:01,335
+För sociala medier och grupper:
+”Ladda ner bild”.
+
+97
+00:08:01,415 --> 00:08:05,636
+Skicka bilden en vecka
+innan och igen dagen före.
+
+98
+00:08:05,716 --> 00:08:10,875
+Femton väl placerade
+affischer slår femtio på måfå.
+
+99
+00:08:10,955 --> 00:08:16,270
+Välj ställen där folk stannar:
+bageriet, skolan, hållplatsen.
+
+100
+00:08:16,350 --> 00:08:23,715
+Fråga innan du sätter upp
+om platsen kräver tillstånd.
+
+101
+00:08:24,215 --> 00:08:28,827
+Ringer telefonen nu finns
+svaret redan på dörren.
+
+102
+00:08:28,907 --> 00:08:33,597
+Klart: en affisch som lockar
+och ett schema som visar vägen.
+
+103
+00:08:33,677 --> 00:08:38,367
+Gör schemat först, även om
+du bara visar affischen.
+
+104
+00:08:38,447 --> 00:08:42,589
+Det var det som visade
+konserten ovanpå verkstaden.
+
+105
+00:08:42,669 --> 00:08:47,828
+Ändras en tid, rätta båda bladen
+och byt dem som redan sitter uppe.
+
+106
+00:08:47,908 --> 00:08:52,911
+Ta ner affischerna efter
+festen. Bygden tackar dig.
+
+107
+00:08:52,991 --> 00:08:56,977
+Länkarna till båda sidorna
+finns i beskrivningen.
+
+108
+00:08:57,057 --> 00:09:02,138
+Finns mat på festen? Se videon
+om prislistan och biljetterna.
+
+109
+00:09:02,218 --> 00:09:04,500
+Ha en bra fest.

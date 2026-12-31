@@ -1,0 +1,116 @@
+001| Tento stoh losů jsem nastříhal najednou, abych to měl rychle.
+002| A teď po čísle 1 jde 9 a po 9 jde 17.
+003| Nikdo špatně nečísloval. Problém byl ve způsobu stříhání.
+004| V tomto videu přejdete od PDF k blokům připraveným k prodeji.
+005| Bez prohozených čísel, zmenšených losů a zbytečného papíru.
+006| A chcete-li: jak vše předat tiskárně s jasnou objednávkou.
+007| Příklad je vymyšlený: dechovka potřebuje tubu.
+008| Prodá 800 losů a každý z 20 muzikantů si vezme blok po 40.
+009| První rozhodnutí padá před tiskem: kolik losů na list.
+010| U hotových návrhů, které má {n:app_nome}, jsou tři velikosti.
+011| Při 5 na list spotřebuje 800 losů 160 listů.
+012| Při 8 je to 100 listů. Při 10 je to 80.
+013| Menší šetří papír, ale písmo se také zmenší.
+014| Dechovka má ceny s dlouhými názvy, proto střed: 8.
+015| Použijeme návrh a zadáme čísla 1 až 800.
+016| Hned se objeví upozornění, kterému stojí za to rozumět.
+017| Generátor dělí práci do souborů po 300 číslech.
+018| Ale 300 nevychází na listy po 8 losech.
+019| Napíšeme sem 200 a upozornění zmizí.
+020| Vzniknou 4 soubory po 25 plných listech. Hned uvidíte proč.
+021| A všimněte si: 25 listů po 8 je 200 losů, tedy pět bloků po 40.
+022| Každý soubor dá přesně pět bloků, bez zbylých losů.
+023| Teď list. Tady zvolíte papír, okraj a počet losů.
+024| Okraj je bílý pruh, kam mnoho tiskáren nedosáhne.
+025| Je na 5 milimetrech. A co o jeden víc?
+026| Podívejte při 6: místo 8 se vejde jen 5.
+027| Ze 100 listů je 160, kvůli jednomu milimetru.
+028| Okraj měňte jen tehdy, když tiskárna ořízne návrh.
+029| Vrátíme 5 a na list se zase vejde 8.
+030| Pak zapneme tuto volbu: {t:web_marcas}.
+031| Jsou to krátké čárky na okrajích, kudy vést nůž.
+032| Potřebují okraj aspoň 3 milimetry.
+033| Objeví se jen u jednoho opakovaného losu, jako je náš.
+034| Má-li PDF už hotový celý list, stříhejte po linkách.
+035| Před vytvořením je volba, která závisí na stříhání.
+036| Jmenuje se {t:web_ordem} a má dvě možnosti.
+037| {t:web_ordem_folha} je běžná: čísla jdou po listu.
+038| Při volbě {t:web_ordem_pilha} jdou z listu na list na stejném místě.
+039| Pak rozříznete všechny listy souboru naráz.
+040| Každý stoh vyjde popořadě: první 1 až 25, druhý 26 až 50.
+041| Stohy naskládáte na sebe a je hotovo.
+042| Skvělé s dobrou řezačkou. Bez ní zůstaňte u běžné.
+043| Dechovka nemá řezačku na silné stohy, tedy list po listu.
+044| Soubory pojmenujeme a klikneme na {t:gerar}.
+045| Čtyři soubory přijdou v komprimované složce.
+046| Každý název říká čísla: 1 až 200, 201 až 400.
+047| Netiskněte hned vše. Jen první stránku prvního souboru.
+048| Najděte volbu velikosti, v každém programu se jmenuje jinak.
+049| Zvolte „Skutečná velikost“ nebo 100 procent. Nikdy „Přizpůsobit stránce“.
+050| Zkontrolujte, že tiskárna má stejný papír, A4.
+051| Vezměte pravítko. Náš los má mít asi 98 na 70 milimetrů.
+052| Je-li o dost menší, tiskárna stránku zmenšila.
+053| Projděte i čtyři okraje: nechybí kus návrhu?
+054| A přečtěte nejmenší text ze vzdálenosti, v jaké se los drží.
+055| Tisknete-li černobíle, ověřte, že světlé barvy jsou čitelné.
+056| Nakonec pište perem, které použijete, a přejeďte prstem.
+057| Na lesklém papíře se inkoust rozmazává. Na matném schne rychle.
+058| Jaký papír? Běžný stačí, prodají-li se losy za jedno odpoledne.
+059| Měsíc v peněženkách? Papír 160 g vydrží lépe.
+060| Než koupíte balík, zjistěte v návodu, co tiskárna zvládne.
+061| Pak tiskněte soubor po souboru a stohy oddělujte.
+062| Na každý stoh dejte lístek s jeho čísly.
+063| Zasekne-li se tiskárna, víte přesně, kde skončila.
+064| Nechte inkoust pár minut zaschnout, než ho složíte či stříháte.
+065| Dochází-li inkoust, poslední jsou bledé: zkontrolujte je.
+066| Teď stříhání. Podívejte na pořadí čísel na listu.
+067| Jako text: zleva doprava a shora dolů.
+068| První list má 1 až 8. Druhý 9 až 16.
+069| Nejjednodušší je stříhat po jednom listu.
+070| Nastříhejte, osm seřaďte a vezměte další list.
+071| U 100 listů to trvá, ale těžko se spletete.
+072| S řezačkou zvládnete pět listů najednou.
+073| Proč pět? Protože 5 listů po 8 je 40 losů: celý blok.
+074| Držte pevně: ujede-li jeden, jeho losy budou křivé.
+075| Nejdřív řez uprostřed shora dolů, pak ostatní.
+076| Po řezu máte osm hromádek po pěti losech.
+077| Nahoře jsou čísla 1 až 8. Srovnejte hromádky v tom pořadí.
+078| Teď vezměte z každé horní los, od první po osmou.
+079| Máte 1 až 8. Zopakujte a máte 9 až 16.
+080| Po pěti kolech je blok hotový a seřazený.
+081| Stříhal jsem vše naráz bez té volby, proto šla 9 po 1.
+082| Poklepejte blok o stůl, ať se zarovná strana útržku.
+083| Útržek je pruh vlevo se stejným číslem.
+084| Sešijte ho tam u okraje dvěma sponkami.
+085| Prodejce odtrhne los a útržek zůstane v bloku.
+086| Bez perforace nejdřív přehněte po čárkované lince, přes pravítko.
+087| Po ostrém přehybu se papír trhá mnohem lépe.
+088| Na každý blok dejte obálku s prvním a posledním číslem.
+089| A před předáním obě zkontrolujte. Deset sekund na blok.
+090| Nehoda se stane vždycky. Třeba se roztrhne los 250.
+091| Nic negenerujte znovu. Soubor už je v počítači.
+092| Číslo 250 je ve druhém souboru, který začíná na 201.
+093| Najděte jeho stránku: tady je to strana 7, od 249 do 256.
+094| Vytiskněte jen ji, vystřihněte 250 a ostatních sedm zničte.
+095| Důležité: těch sedm už existuje a dvě stejné být nesmí.
+096| Roztržený los také zničte, ze stejného důvodu.
+097| Byl-li prodaný, hned ho vyměňte a poznačte si to.
+098| Nemáte řezačku nebo máte tisíce losů? Zeptejte se v tiskárně na cenu.
+099| K tomu je toto tlačítko: {t:web_ficha_descarregar}.
+100| Jedna strana s objednávkou: množství, stránky, papír a barva.
+101| Říká i, že čísla už jsou v PDF, aby se nedělala dvakrát.
+102| Dvě věci doplníte ručně: perforaci a losy v bloku.
+103| Pošlete list s PDF a chtějte zkušební výtisk.
+104| Chtějte skutečnou velikost, 100 procent, a výtisk změřte.
+105| Zeptejte se i na termín a nechte si pár dní rezervu.
+106| Řekněte, že PDF nemá spadávku, ať posoudí, zda je potřeba.
+107| A domluvte, kdo losy seřadí: oni, nebo dechovka.
+108| Tiskárna řeže mnoho listů najednou a víte, co to udělá.
+109| Shrnutí: velikost volte podle toho, kdo bude los číst.
+110| Nastavte maximum na soubor a zapněte ořezové značky.
+111| Vytiskněte list na 100 procent a změřte ho.
+112| Stříhejte po listu nebo po bloku a skládejte popořadě.
+113| Čísla napište na obálku a soubory schovejte do losování.
+114| V popisku je návod pro tiskárny, pošlete ho s sebou.
+115| S bloky v ruce zbývá prodat je a hlídat peníze.
+116| O tom je video o prodeji a vyúčtování. Ať se dobře stříhá!

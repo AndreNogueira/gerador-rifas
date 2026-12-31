@@ -1,0 +1,547 @@
+1
+00:00:00,000 --> 00:00:04,857
+Questo è un foglio con cinque biglietti
+di lotteria numerati, con matrice.
+
+2
+00:00:04,937 --> 00:00:09,421
+Fra dieci minuti saprà farne
+trecento uguali a questi.
+
+3
+00:00:09,501 --> 00:00:14,957
+E non solo stamparli: saprà che
+prezzo chiedere, chi ha ogni numero
+
+4
+00:00:15,037 --> 00:00:18,996
+e come fare l'estrazione senza
+che nessuno dubiti del risultato.
+
+5
+00:00:19,076 --> 00:00:24,308
+Faremo una lotteria intera, dall'inizio
+alla fine, con il Generatore di lotteria.
+
+6
+00:00:24,388 --> 00:00:28,572
+Funziona nel browser, senza creare
+un account e senza installare nulla.
+
+7
+00:00:28,652 --> 00:00:34,557
+Il caso è inventato: una compagnia
+teatrale vuole costumi per uno spettacolo.
+
+8
+00:00:34,637 --> 00:00:40,620
+Deve raccogliere trecento euro
+e ha un mese prima del debutto.
+
+9
+00:00:40,700 --> 00:00:45,034
+Prima di aprire il computer,
+ci sono quattro cose da decidere.
+
+10
+00:00:45,114 --> 00:00:51,024
+Primo, i premi. La compagnia ne ha tre:
+un cesto, una cena e un libro.
+
+11
+00:00:51,104 --> 00:00:57,250
+Secondo, la data dell'estrazione:
+la sera del debutto, davanti al pubblico.
+
+12
+00:00:57,330 --> 00:01:01,743
+Terzo, l'autorizzazione,
+e questa non può aspettare la fine.
+
+13
+00:01:01,823 --> 00:01:07,969
+Chieda in comune se la sua lotteria
+richiede un'autorizzazione.
+
+14
+00:01:08,049 --> 00:01:11,831
+Le regole cambiano secondo il
+paese e il tipo di lotteria.
+
+15
+00:01:11,911 --> 00:01:14,511
+E la risposta può richiedere settimane.
+
+16
+00:01:14,591 --> 00:01:17,900
+Quindi prima chieda, poi venda.
+
+17
+00:01:17,980 --> 00:01:22,708
+La quarta decisione è il prezzo,
+e qui non serve tirare a indovinare.
+
+18
+00:01:22,788 --> 00:01:28,304
+La pagina «Calcolatrice della
+lotteria» del sito fa i conti.
+
+19
+00:01:28,384 --> 00:01:34,057
+In «Costo dei premi» scriviamo
+90 euro: il libro è donato.
+
+20
+00:01:34,137 --> 00:01:38,313
+In «Altri costi» mettiamo 30
+euro di carta e inchiostro.
+
+21
+00:01:38,393 --> 00:01:41,703
+Il biglietto costa 2
+euro, e ne faremo 300.
+
+22
+00:01:41,783 --> 00:01:46,274
+Resta una domanda onesta:
+quanti ne venderemo davvero?
+
+23
+00:01:46,354 --> 00:01:52,583
+Quasi mai si vende tutto,
+quindi scriviamo 70 per cento.
+
+24
+00:01:53,083 --> 00:01:58,126
+Se vende tutto, il gruppo incassa
+600 euro e ne guadagna 480.
+
+25
+00:01:58,206 --> 00:02:03,643
+Al 70 per cento, il guadagno è di
+300 euro. Proprio quello che serve.
+
+26
+00:02:03,723 --> 00:02:08,608
+E guardi questo numero: bastano
+60 biglietti per coprire i costi.
+
+27
+00:02:08,688 --> 00:02:13,101
+Dal biglietto 61 in poi,
+tutto ciò che entra va ai costumi.
+
+28
+00:02:13,181 --> 00:02:18,697
+Se il guadagno non bastasse,
+ora cambieremmo il prezzo o i premi.
+
+29
+00:02:18,777 --> 00:02:25,400
+Provi due o tre prezzi prima di
+andare avanti. Non costa nulla.
+
+30
+00:02:25,900 --> 00:02:30,538
+Questo pulsante porta al generatore,
+con i 300 numeri già scritti.
+
+31
+00:02:30,618 --> 00:02:34,806
+La pagina ha quattro passi,
+numerati dall'alto in basso.
+
+32
+00:02:34,886 --> 00:02:39,674
+Il primo è il disegno. Chi ha
+un modello in PDF lo carica qui.
+
+33
+00:02:39,754 --> 00:02:43,568
+Noi non ne abbiamo,
+quindi apriamo questa opzione:
+
+34
+00:02:43,648 --> 00:02:47,863
+«Non hai un modello?
+Scegli un disegno già pronto».
+
+35
+00:02:47,943 --> 00:02:53,629
+Ci sono 25 disegni: per Natale,
+la scuola, i pompieri, l'estate.
+
+36
+00:02:53,709 --> 00:02:57,448
+Per una compagnia teatrale,
+il disegno Cinema va bene.
+
+37
+00:02:57,528 --> 00:03:03,215
+In «Biglietti per foglio A4» lasciamo 5:
+biglietti grandi e facili da leggere.
+
+38
+00:03:03,295 --> 00:03:07,857
+Ora scriviamo il titolo, Lotteria
+della Prima, e il nome del gruppo.
+
+39
+00:03:07,937 --> 00:03:11,602
+Mentre scrive, il biglietto
+cambia sotto i suoi occhi.
+
+40
+00:03:11,682 --> 00:03:15,646
+Poi i tre premi, dal più
+grande al più piccolo.
+
+41
+00:03:15,726 --> 00:03:19,989
+Sia breve: un premio che sta
+in una riga si legge meglio.
+
+42
+00:03:20,069 --> 00:03:25,231
+E non prometta nulla che non
+abbia già in mano o concordato.
+
+43
+00:03:25,311 --> 00:03:30,323
+Scegliamo la data dell'estrazione
+nel calendario e il prezzo, 2 euro.
+
+44
+00:03:30,403 --> 00:03:35,041
+Se l'autorizzazione ha un numero,
+questo campo serve a scriverlo.
+
+45
+00:03:35,121 --> 00:03:41,189
+Quando tutto è a posto,
+clicchiamo su «Usa questo modello».
+
+46
+00:03:42,689 --> 00:03:46,952
+Il passo 2, il carattere dei
+numeri, si è fatto da solo.
+
+47
+00:03:47,032 --> 00:03:53,400
+E a destra compare già il
+primo foglio, con numeri veri.
+
+48
+00:03:53,900 --> 00:03:58,172
+Al passo 3 diciamo quali
+numeri vogliamo: da 1 a 300.
+
+49
+00:03:58,252 --> 00:04:03,249
+Il campo «Cifre» è su 4,
+quindi il primo esce 0001.
+
+50
+00:04:03,329 --> 00:04:08,568
+Gli zeri a sinistra non sono decorativi:
+tengono tutto in ordine.
+
+51
+00:04:08,648 --> 00:04:13,001
+Noti che il numero compare
+due volte su ogni biglietto.
+
+52
+00:04:13,081 --> 00:04:17,998
+Uno resta sulla matrice, al venditore.
+L'altro va a chi compra.
+
+53
+00:04:18,078 --> 00:04:23,236
+Se c'è un dubbio il giorno
+dell'estrazione, questa coppia lo risolve.
+
+54
+00:04:23,316 --> 00:04:27,588
+Perciò decida subito chi custodisce
+le matrici fino alla fine.
+
+55
+00:04:27,668 --> 00:04:32,101
+Attiviamo anche «Segni di taglio»,
+per tagliare dritto.
+
+56
+00:04:32,181 --> 00:04:38,388
+Sono trattini nei margini che
+mostrano dove passare le forbici.
+
+57
+00:04:38,468 --> 00:04:44,110
+Il riepilogo dice cosa uscirà:
+300 numeri, 1 PDF, 60 fogli di carta.
+
+58
+00:04:44,190 --> 00:04:49,720
+Lo legga sempre. È qui che
+si scopre uno zero di troppo.
+
+59
+00:04:49,800 --> 00:04:54,092
+Al passo 4 resta solo da dare
+un nome ai file. È obbligatorio.
+
+60
+00:04:54,172 --> 00:04:59,825
+Prima di generare, ingrandiamo
+l'anteprima e leggiamo un biglietto.
+
+61
+00:04:59,905 --> 00:05:03,265
+Lo legga come se fosse chi lo comprerà.
+
+62
+00:05:03,345 --> 00:05:08,569
+Il titolo è giusto? E la data?
+I premi sono nell'ordine giusto?
+
+63
+00:05:08,649 --> 00:05:13,443
+Correggere ora costa un minuto.
+Dopo la stampa, costa 60 fogli.
+
+64
+00:05:13,523 --> 00:05:18,678
+Va tutto bene, quindi
+clicchiamo su «Genera PDF».
+
+65
+00:05:21,178 --> 00:05:26,903
+Il generatore scrive i numeri e poi
+controlla il file pagina per pagina.
+
+66
+00:05:26,983 --> 00:05:31,490
+Quando compare questa riga verde,
+il PDF è pronto e verificato.
+
+67
+00:05:31,570 --> 00:05:35,862
+Clicchiamo su «Scarica»,
+e il file resta nel computer.
+
+68
+00:05:35,942 --> 00:05:42,100
+Il nome dice subito quali numeri
+contiene, dal primo all'ultimo.
+
+69
+00:05:42,600 --> 00:05:48,252
+Nella stampa, un errore rovina molte
+lotterie: «Adatta alla pagina».
+
+70
+00:05:48,332 --> 00:05:55,266
+Rimpicciolisce i biglietti.
+Scelga «Dimensioni effettive», o 100 %.
+
+71
+00:05:55,766 --> 00:06:00,450
+Stampi prima un solo foglio, tagli
+un biglietto e lo prenda in mano.
+
+72
+00:06:00,530 --> 00:06:05,288
+Si legge bene? C'è spazio per
+il nome? Allora stampi il resto.
+
+73
+00:06:05,368 --> 00:06:12,302
+Va bene la carta normale. Se starà
+in tasca, ne usi una più spessa.
+
+74
+00:06:13,802 --> 00:06:18,486
+Tagli un foglio alla volta e riunisca
+subito i biglietti in ordine.
+
+75
+00:06:18,566 --> 00:06:25,420
+Tagliando una pila di fogli insieme,
+i numeri saltano di 5 in 5.
+
+76
+00:06:25,500 --> 00:06:29,962
+Ora arriva la parte in cui molte
+lotterie si confondono: la vendita.
+
+77
+00:06:30,042 --> 00:06:35,814
+Il pulsante «Foglio di controllo»
+dà i numeri da stampare.
+
+78
+00:06:35,894 --> 00:06:41,896
+Ogni riga ha spazio per nome,
+contatto e per segnare chi ha pagato.
+
+79
+00:06:41,976 --> 00:06:47,362
+Il gruppo ha dieci venditori,
+e ognuno prende 30 biglietti di seguito.
+
+80
+00:06:47,442 --> 00:06:52,751
+Il primo ha da 1 a 30,
+il secondo da 31 a 60, e così via.
+
+81
+00:06:52,831 --> 00:06:58,141
+Annoti chi prende ogni blocco.
+Se mancano soldi, sa a chi chiedere.
+
+82
+00:06:58,221 --> 00:07:03,376
+E ritiri matrici e soldi qualche
+giorno prima dell'estrazione.
+
+83
+00:07:03,456 --> 00:07:08,457
+Se preferisce il computer,
+usi «Esporta elenco», per Excel.
+
+84
+00:07:08,537 --> 00:07:13,770
+E prima di chiudere, clicchi su
+«Salva per la prossima volta».
+
+85
+00:07:13,850 --> 00:07:20,200
+Così, se servono altri biglietti,
+ritrova tutto come l'ha lasciato.
+
+86
+00:07:20,700 --> 00:07:25,653
+È la sera del debutto. Il gruppo
+ha venduto i biglietti da 1 a 240.
+
+87
+00:07:25,733 --> 00:07:29,694
+Apriamo la pagina «Estrazione»
+e scriviamo da 1 a 300.
+
+88
+00:07:29,774 --> 00:07:34,726
+In «Salta numeri» togliamo
+quelli invenduti, da 241 a 300.
+
+89
+00:07:34,806 --> 00:07:40,598
+Chiudiamo l'elenco prima del codice:
+cambiarlo cambia il risultato.
+
+90
+00:07:40,678 --> 00:07:43,877
+Con tre premi, chiediamo tre numeri.
+
+91
+00:07:43,957 --> 00:07:48,070
+Manca la cosa più importante:
+il «Codice pubblico dell'estrazione».
+
+92
+00:07:48,150 --> 00:07:54,171
+Questo codice decide il risultato:
+nessuno del gruppo può sceglierlo.
+
+93
+00:07:54,251 --> 00:07:59,661
+Questo pulsante lo prende da drand,
+una fonte pubblica di numeri casuali.
+
+94
+00:07:59,741 --> 00:08:04,770
+Il gruppo ha annunciato l'ora prima
+di vendere, e la vendita è chiusa.
+
+95
+00:08:04,850 --> 00:08:07,951
+Ora sì: «Estrai».
+
+96
+00:08:09,451 --> 00:08:14,861
+Il primo numero vince il cesto,
+il secondo la cena, il terzo il libro.
+
+97
+00:08:14,941 --> 00:08:20,198
+Mettiamo il link nel gruppo di
+messaggi e sulla porta della sala.
+
+98
+00:08:20,278 --> 00:08:24,011
+Con quello, chiunque può
+rifare l'estrazione a casa.
+
+99
+00:08:24,091 --> 00:08:30,187
+Con gli stessi dati il risultato è
+lo stesso. Non serve fidarsi di noi.
+
+100
+00:08:30,267 --> 00:08:36,720
+Per un momento sul palco, prepari
+anche la «Carta del vincitore».
+
+101
+00:08:36,800 --> 00:08:41,935
+A fine serata, i conti:
+240 biglietti a 2 euro fanno 480 euro.
+
+102
+00:08:42,015 --> 00:08:47,793
+In «Riconciliare le vendite in
+contanti» segniamo vendite e cassa.
+
+103
+00:08:47,873 --> 00:08:54,249
+Torna. Tolti 120 di costi,
+restano 360 euro per i costumi.
+
+104
+00:08:54,329 --> 00:08:58,100
+Ricapitoliamo, così potrà rifarlo domani.
+
+105
+00:08:58,180 --> 00:09:03,557
+Chieda l'autorizzazione, faccia
+i conti e poi scelga il disegno.
+
+106
+00:09:03,637 --> 00:09:08,612
+Legga l'anteprima con calma
+e stampi un foglio di prova.
+
+107
+00:09:08,692 --> 00:09:13,105
+Annoti chi prende ogni blocco e
+conservi le matrici fino alla fine.
+
+108
+00:09:13,185 --> 00:09:18,160
+E annunci l'ora dell'estrazione
+prima di vendere il primo biglietto.
+
+109
+00:09:18,240 --> 00:09:24,659
+Il link al generatore e a un esempio
+completo è nella descrizione.
+
+110
+00:09:24,739 --> 00:09:29,714
+Se ha già un disegno fatto in Canva,
+il prossimo video fa per lei.
+
+111
+00:09:29,794 --> 00:09:33,300
+Buona fortuna con la sua lotteria.

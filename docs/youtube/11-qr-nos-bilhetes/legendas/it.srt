@@ -1,0 +1,574 @@
+1
+00:00:00,000 --> 00:00:06,521
+Questo biglietto ha un quadratino
+d'angolo. Ci punto la fotocamera.
+
+2
+00:00:07,021 --> 00:00:12,561
+Il telefono ha aperto una pagina:
+«Codice valido» e il numero del biglietto.
+
+3
+00:00:12,641 --> 00:00:17,957
+In questo video mettiamo un codice
+così su ogni biglietto di una lotteria.
+
+4
+00:00:18,037 --> 00:00:22,903
+E vediamo cosa conferma quella pagina,
+per spiegarlo a chi compra.
+
+5
+00:00:22,983 --> 00:00:27,025
+Usiamo il Generatore di lotteria,
+nel browser, senza account.
+
+6
+00:00:27,105 --> 00:00:34,300
+L'esempio è inventato: un coro vende
+400 biglietti per pagare un viaggio.
+
+7
+00:00:34,800 --> 00:00:39,881
+Partiamo dalla fine:
+la pagina che si apre a chi compra.
+
+8
+00:00:39,961 --> 00:00:42,648
+La prima riga dice «Codice valido».
+
+9
+00:00:42,728 --> 00:00:47,809
+Vuol dire che questo sito ha emesso
+il codice, per questo biglietto.
+
+10
+00:00:47,889 --> 00:00:53,868
+La seconda è il numero. Lo confronti
+con quello stampato: dev'essere uguale.
+
+11
+00:00:53,948 --> 00:00:58,281
+È lo stesso numero della matrice,
+dalla parte di chi ha venduto.
+
+12
+00:00:58,361 --> 00:01:03,068
+Se ci sono serie, compare anche
+la lettera, prima del numero.
+
+13
+00:01:03,148 --> 00:01:09,579
+Poi il nome. Dopo spieghiamo
+l'«Identificativo della lotteria».
+
+14
+00:01:09,659 --> 00:01:15,273
+E se qualcuno cambia una
+lettera o una cifra nel codice?
+
+15
+00:01:15,773 --> 00:01:20,630
+La pagina risponde diversamente:
+«Codice non valido o alterato».
+
+16
+00:01:20,710 --> 00:01:26,688
+Ogni codice ha una firma del sito.
+Se lo si tocca, la firma salta.
+
+17
+00:01:26,768 --> 00:01:32,625
+Così un numero scritto a caso
+non passa per un codice del sito.
+
+18
+00:01:32,705 --> 00:01:37,636
+La pagina è nella lingua del telefono,
+se è una delle 23 del sito.
+
+19
+00:01:37,716 --> 00:01:42,648
+Ed è leggera: si apre in fretta,
+anche con poco segnale.
+
+20
+00:01:42,728 --> 00:01:48,183
+Provi col suo telefono, appena
+ha il primo biglietto stampato.
+
+21
+00:01:48,263 --> 00:01:54,400
+Chi compra non installa né scrive
+nulla. Basta la fotocamera.
+
+22
+00:01:54,900 --> 00:02:00,057
+Sotto il risultato c'è un
+avviso, da leggere con calma.
+
+23
+00:02:00,137 --> 00:02:04,659
+Il codice non prova che il biglietto
+sia pagato, né che abbia vinto.
+
+24
+00:02:04,739 --> 00:02:09,420
+Di questo risponde chi organizza,
+e sta nell'elenco delle vendite.
+
+25
+00:02:09,500 --> 00:02:12,990
+Non distingue nemmeno
+l'originale da una copia.
+
+26
+00:02:13,070 --> 00:02:18,941
+Un biglietto fotocopiato, o rifatto
+da altri, mostra lo stesso codice.
+
+27
+00:02:19,021 --> 00:02:23,464
+Perciò, nel dubbio,
+decide l'organizzazione.
+
+28
+00:02:23,544 --> 00:02:29,177
+All'estrazione, confronti il numero
+con la matrice e il nome in elenco.
+
+29
+00:02:29,257 --> 00:02:35,200
+Conservi matrici ed elenco
+fino alla consegna del premio.
+
+30
+00:02:35,700 --> 00:02:39,900
+Ora sa cosa comparirà sul
+telefono di chi compra.
+
+31
+00:02:39,980 --> 00:02:44,492
+Facciamo i biglietti del
+coro. Prima, il disegno.
+
+32
+00:02:44,572 --> 00:02:50,251
+Il QR funziona se il modello è un
+solo biglietto ripetuto sul foglio.
+
+33
+00:02:50,331 --> 00:02:56,399
+È il caso dei disegni del sito e di
+un solo biglietto fatto in Canva.
+
+34
+00:02:56,479 --> 00:03:01,536
+Se il suo PDF ha già tutto il foglio
+montato, l'opzione non compare.
+
+35
+00:03:01,616 --> 00:03:06,750
+In tal caso esporti un biglietto
+solo e lasci riempire il generatore.
+
+36
+00:03:06,830 --> 00:03:12,587
+Sulla misura, pensi già al codice:
+ha bisogno di spazio.
+
+37
+00:03:12,667 --> 00:03:18,502
+Con 5 biglietti per foglio c'è posto.
+Con 10, tutto è più stretto.
+
+38
+00:03:18,582 --> 00:03:23,638
+Scriviamo il titolo, Lotteria
+del Coro, i premi e la data.
+
+39
+00:03:23,718 --> 00:03:28,020
+E clicchiamo su «Usa questo modello».
+
+40
+00:03:29,520 --> 00:03:34,600
+Al passo dei numeri, scriviamo da 1 a 400.
+
+41
+00:03:35,100 --> 00:03:38,592
+Un po' più in basso c'è
+la casella che cerchiamo.
+
+42
+00:03:38,672 --> 00:03:43,962
+Si chiama «Codice QR di
+verifica su ogni biglietto».
+
+43
+00:03:44,462 --> 00:03:49,193
+Non serve creare codici
+altrove. Ci pensa il sito.
+
+44
+00:03:49,273 --> 00:03:54,514
+Spuntiamo, e nell'anteprima compare
+un codice su ogni biglietto.
+
+45
+00:03:54,594 --> 00:03:59,543
+Sembrano uguali, ma no:
+ognuno porta il suo numero.
+
+46
+00:03:59,623 --> 00:04:04,281
+In «Posizione del QR»,
+«Automatico» cerca uno spazio libero.
+
+47
+00:04:04,361 --> 00:04:08,144
+Se preferisce, scelga
+uno dei quattro angoli.
+
+48
+00:04:08,224 --> 00:04:13,465
+Guardi con un codice enorme,
+nell'angolo dove c'è già il numero.
+
+49
+00:04:13,545 --> 00:04:19,630
+Il sito avvisa che copre un numero.
+Torniamo ad automatico.
+
+50
+00:04:19,710 --> 00:04:22,983
+In «Dimensione del QR»
+decide quanto spazio occupa.
+
+51
+00:04:23,063 --> 00:04:28,304
+Con anche il logo del coro,
+controlli che i due non si tocchino.
+
+52
+00:04:28,384 --> 00:04:33,261
+Troppo piccolo, e le fotocamere
+vecchie faticano a leggerlo.
+
+53
+00:04:33,341 --> 00:04:38,363
+Troppo grande, e ruba posto a premi
+e data, che contano anche loro.
+
+54
+00:04:38,443 --> 00:04:44,900
+Nel dubbio, un po' più grande.
+Lo proveremo su carta.
+
+55
+00:04:45,400 --> 00:04:49,373
+Resta da spiegare questo campo:
+«Identificativo della lotteria».
+
+56
+00:04:49,453 --> 00:04:54,221
+Sono otto lettere e cifre che il
+sito crea per la sua lotteria.
+
+57
+00:04:54,301 --> 00:04:59,546
+A cosa servono? Immagini due lotterie
+di Natale nello stesso paese.
+
+58
+00:04:59,626 --> 00:05:04,951
+Una è del coro, l'altra degli scout,
+ed entrambe hanno il biglietto 25.
+
+59
+00:05:05,031 --> 00:05:10,196
+Stesso nome e numeri simili.
+L'identificativo è diverso.
+
+60
+00:05:10,276 --> 00:05:14,727
+Ma serve che la gente
+sappia qual è il suo.
+
+61
+00:05:14,807 --> 00:05:19,813
+Lo scriva sulla locandina e sulla
+pagina del coro, ben visibile.
+
+62
+00:05:19,893 --> 00:05:26,218
+Chi legge il codice confronta i
+due e vede se è la stessa lotteria.
+
+63
+00:05:26,298 --> 00:05:31,225
+E lo conservi al sicuro,
+perché può ancora servire.
+
+64
+00:05:31,305 --> 00:05:35,993
+Se un blocco si bagna, torna
+al sito e rigenera quei numeri.
+
+65
+00:05:36,073 --> 00:05:42,351
+Perché i codici siano uguali,
+stesso nome e stesso identificativo.
+
+66
+00:05:42,431 --> 00:05:48,700
+Il pulsante «Creane un altro» ne fa
+uno nuovo, per un'altra lotteria.
+
+67
+00:05:49,200 --> 00:05:53,279
+Resta l'ultimo passo,
+che sembra il meno importante.
+
+68
+00:05:53,359 --> 00:05:58,042
+Siamo al nome dei file, e qui
+conviene fermarsi un secondo.
+
+69
+00:05:58,122 --> 00:06:02,805
+È il nome che compare sulla pagina
+del codice, come nome della lotteria.
+
+70
+00:06:02,885 --> 00:06:08,325
+Un nome riconoscibile:
+Lotteria del Coro, non «prova 2».
+
+71
+00:06:08,405 --> 00:06:13,240
+Gli accenti cadono nel codice,
+e il nome si taglia a venti lettere.
+
+72
+00:06:13,320 --> 00:06:18,608
+Con il QR c'è un limite di
+10 000 numeri per richiesta.
+
+73
+00:06:18,688 --> 00:06:24,127
+Oltre, faccia due richieste:
+da 1 a 10 000, e poi il resto.
+
+74
+00:06:24,207 --> 00:06:27,681
+In entrambe, stesso nome
+e stesso identificativo.
+
+75
+00:06:27,761 --> 00:06:34,251
+I nostri 400 ne sono lontani.
+Clicchiamo su «Genera PDF».
+
+76
+00:06:36,751 --> 00:06:40,300
+Scarichiamo i file e apriamo il primo.
+
+77
+00:06:40,380 --> 00:06:44,686
+Prima di uscire, clicchiamo su
+«Salva per la prossima volta».
+
+78
+00:06:44,766 --> 00:06:49,676
+Restano salvate tutte le opzioni,
+QR e identificativo compresi.
+
+79
+00:06:49,756 --> 00:06:56,700
+Solo in questo browser: annoti
+l'identificativo anche altrove.
+
+80
+00:06:57,200 --> 00:07:02,267
+Un codice leggibile a schermo può
+non esserlo su carta. Provi sempre.
+
+81
+00:07:02,347 --> 00:07:07,567
+Stampi il primo foglio a dimensioni
+reali, sulla stampante che userà.
+
+82
+00:07:07,647 --> 00:07:12,560
+Lo legga con due telefoni
+diversi, di cui uno vecchio.
+
+83
+00:07:12,640 --> 00:07:18,672
+Provi anche di sera, con la
+luce che ci sarà alla festa.
+
+84
+00:07:19,172 --> 00:07:24,161
+Controlli che il numero sulla
+pagina sia quello stampato.
+
+85
+00:07:24,241 --> 00:07:28,309
+Se la lettura fallisce,
+guardi tre cose, in quest'ordine.
+
+86
+00:07:28,389 --> 00:07:33,533
+La misura: la ingrandisca nel
+generatore e ristampi la prova.
+
+87
+00:07:33,613 --> 00:07:37,834
+L'inchiostro: un codice sbavato
+o troppo chiaro non si legge.
+
+88
+00:07:37,914 --> 00:07:43,789
+E il taglio: le forbici non devono
+portar via un pezzo del quadrato.
+
+89
+00:07:43,869 --> 00:07:49,704
+Conservi questo biglietto di prova,
+per confrontarlo con i successivi.
+
+90
+00:07:49,784 --> 00:07:56,120
+Se va in tipografia, porti il
+foglio e chieda una prova uguale.
+
+91
+00:07:56,200 --> 00:08:00,710
+Il codice serve solo
+se la gente sa che c'è.
+
+92
+00:08:00,790 --> 00:08:04,825
+Molti vedono il quadrato
+e pensano sia pubblicità.
+
+93
+00:08:04,905 --> 00:08:10,206
+Sulla locandina: inquadri
+il codice del suo biglietto.
+
+94
+00:08:10,286 --> 00:08:15,983
+Può anche mostrare come,
+biglietto in mano. Dieci secondi.
+
+95
+00:08:16,063 --> 00:08:21,364
+E insegni a chi vende a dire,
+in poche parole, a cosa serve.
+
+96
+00:08:21,444 --> 00:08:27,062
+Per esempio: mostra che il codice
+viene dal sito della nostra lotteria.
+
+97
+00:08:27,142 --> 00:08:31,968
+E mostra numero e nome della lotteria,
+da confrontare con la carta.
+
+98
+00:08:32,048 --> 00:08:37,716
+E dica anche che non prova il
+pagamento: quello è in elenco.
+
+99
+00:08:37,796 --> 00:08:43,335
+Il resto del lavoro sta dove è
+sempre stato: matrici ed elenco.
+
+100
+00:08:43,415 --> 00:08:49,820
+Lì è scritto chi ha comprato
+ogni numero e chi ha pagato.
+
+101
+00:08:49,900 --> 00:08:55,649
+C'è un altro posto dove il codice
+aiuta: la «Carta del vincitore».
+
+102
+00:08:55,729 --> 00:09:00,986
+Dopo l'estrazione, il sito fa
+una pagina con premio e numero.
+
+103
+00:09:01,066 --> 00:09:05,995
+Se scrive il nome della lotteria,
+la carta porta anche il QR.
+
+104
+00:09:06,075 --> 00:09:10,428
+Usi lo stesso nome e lo stesso
+identificativo dei biglietti.
+
+105
+00:09:10,508 --> 00:09:16,340
+Chi è in sala inquadra lo schermo
+e legge il numero sul telefono.
+
+106
+00:09:16,420 --> 00:09:22,600
+È un buon momento per la foto,
+con il premio accanto.
+
+107
+00:09:23,100 --> 00:09:27,824
+Ripassiamo, prima di mandare
+tutti i fogli in stampa.
+
+108
+00:09:27,904 --> 00:09:32,781
+Il QR è attivo e non copre
+numero, premi né data.
+
+109
+00:09:32,861 --> 00:09:36,060
+Il nome della lotteria è
+quello che conosce chi compra.
+
+110
+00:09:36,140 --> 00:09:39,873
+L'identificativo è salvato
+e scritto sulla locandina.
+
+111
+00:09:39,953 --> 00:09:44,144
+I numeri vanno dal primo
+all'ultimo, senza buchi.
+
+112
+00:09:44,224 --> 00:09:47,652
+Il foglio di prova è stato
+letto da due telefoni.
+
+113
+00:09:47,732 --> 00:09:53,837
+E l'autorizzazione è a posto.
+Chieda in comune.
+
+114
+00:09:53,917 --> 00:09:59,099
+In descrizione ci sono i link al
+generatore e alla guida di numerazione.
+
+115
+00:09:59,179 --> 00:10:04,895
+Sul canale c'è un video sull'estrazione,
+perché tutti possano verificarla.
+
+116
+00:10:04,975 --> 00:10:08,000
+Fino ad allora, buone vendite.

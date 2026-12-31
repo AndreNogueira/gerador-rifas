@@ -1,0 +1,105 @@
+001| Je lot is ontworpen in Canva en ziet er mooi uit. Nu nog de nummers.
+002| Je kunt de pagina kopiëren, 0001 in 0002 veranderen, en dat 400 keer doen.
+003| Of je ontwerpt maar één lot en laat de rest aan de generator over.
+004| In deze video doen we dat laatste, van Canva tot het geprinte vel.
+005| Ons voorbeeld is verzonnen: een scoutinggroep wil een tent kopen.
+006| Ze verkopen 400 loten, met een ontwerp dat al in Canva klaarstaat.
+007| Je hebt twee bestanden nodig: het lot en een regel met tien cijfers.
+008| Je hoeft niet te kunnen ontwerpen of een drukker te betalen voor de nummers.
+009| Op het einde bekijken we de meest gemaakte fouten en de melding erbij.
+010| Maak in Canva een pagina zo groot als een lot, niet als een vel.
+011| Een goede maat is 19 bij 5,5 centimeter. Er passen er vijf op een A4.
+012| Het lot heeft twee delen. Links de strook, die de verkoper houdt.
+013| Rechts het hoofddeel, dat met de koper meegaat.
+014| Laat op de strook twee lege lijnen voor naam en contact.
+015| En niets tegen de rand: een scheve knip mag geen letters raken.
+016| Nu de stap die alles doet werken: typ 0001 in een tekstvak.
+017| Zet het precies waar het nummer moet komen, in het juiste lettertype.
+018| Typ 0001 ook op de strook. Gedraaid is geen probleem.
+019| Allebei worden tegelijk vervangen, altijd door hetzelfde nummer.
+020| Dat paar zegt op de trekkingsdag van wie het winnende lot is.
+021| Eén regel zonder uitzondering: 0001 moet tekst zijn, nooit een afbeelding.
+022| Zit het nummer in een foto, dan kan de generator het niet lezen.
+023| Geef elk nummer een eigen vak, los van de andere woorden.
+024| Laat ook wat ruimte eromheen. Vier cijfers gaan tot 9999.
+025| Andere cijfers in het ontwerp, zoals datum of prijs, blijven zoals ze zijn.
+026| Kijk ook of op het lot staat wie het organiseert en wanneer de trekking is.
+027| En vraag bij de gemeente of je een vergunning nodig hebt, vóór de verkoop.
+028| De generator schrijft de nummers in het lettertype van je ontwerp.
+029| Daarvoor moet hij de tien cijfers in dat lettertype zien.
+030| Op het lot staan alleen nul en één. De andere acht ontbreken.
+031| Maak dus een tweede, aparte pagina en typ alleen dit: 0123456789.
+032| Precies hetzelfde lettertype als het nummer op het lot.
+033| En is het op het lot vet, dan moet het hier ook vet zijn.
+034| Kleur en grootte maken niet uit. Het gaat om de vorm van de cijfers.
+035| Lukt een PDF niet, dan kan ook een PNG of JPG met alle tien.
+036| Zet ze dan op één regel, op volgorde, zonder dat ze elkaar raken.
+037| Maak ze groot, want een kleine afbeelding print met wazige randen.
+038| Maar de PDF wint altijd: die blijft scherp op elke grootte.
+039| Vergeet je dit ooit: stap 2 van de generator heeft hulp met deze regels.
+040| Nu halen we beide bestanden uit Canva, op dezelfde manier.
+041| Klik op ‘Delen’, dan ‘Downloaden’ en kies ‘Pdf voor afdrukken’.
+042| Zet de snijmarkeringen van Canva niet aan. De generator doet dat zelf.
+043| Geef de bestanden duidelijke namen, zoals lot en cijfers.
+044| Wissel je ze om bij het uploaden, dan zie je een fout. Daar komen we op.
+045| Zo staan lot en cijfers naast elkaar, klaar voor de volgende stap.
+046| Een ander programma? Kan ook, als het een PDF met tekst maakt.
+047| We openen de {n:app_nome} en kiezen bij stap 1 het bestand van het lot.
+048| Er komt een vinkje, en daarnaast: één lot, met nummer 0001.
+049| Bij stap 2 kiezen we het bestand met de cijfers.
+050| Nog een vinkje, met de naam van het lettertype uit je PDF.
+051| En rechts verschijnt het vel: vijf loten met vijf verschillende nummers.
+052| Je ontwierp er maar één. De generator vult het vel met kopieën.
+053| En op elk veranderde hij het nummer op de strook én op het lot.
+054| Hier kies je het papier, de marge en hoeveel loten per vel.
+055| Boven de 24 waarschuwt de site: ze worden klein en lastig te knippen.
+056| We zetten {t:web_marcas} aan, om te weten waar we knippen.
+057| Bij stap 3 vragen we de nummers 1 tot 400.
+058| We laten {t:modo_varios} staan, met hooguit 300 nummers per bestand.
+059| Dat worden er twee: tot 300, en een met de overige honderd.
+060| Wil je alles samen, kies dan {t:modo_unico}.
+061| Twee heeft een voordeel: loopt de printer vast, dan doe je er maar één over.
+062| Het overzicht bevestigt: 400 nummers, op 80 vellen papier.
+063| Vul je de prijs in, 1 euro, dan zie je ook wat alles verkocht oplevert.
+064| Prijzen en papier zijn er nog niet af, dus juich nog niet.
+065| Stop even en zoom in op het voorbeeld.
+066| Vergelijk de cijfers met die in je ontwerp. Is het hetzelfde lettertype?
+067| Staat het nummer goed, zonder iets te bedekken? Ook op de strook?
+068| Staat iets scheef, ga terug naar Canva, verbeter het en upload opnieuw.
+069| Is alles goed, geef de bestanden een naam en klik op {t:gerar}.
+070| De twee bestanden komen in één ZIP. Elke naam zegt welke nummers erin zitten.
+071| Laten we de fouten uitlokken, zodat je weet wat je dan moet doen.
+072| Eerste fout: voorbeeldnummers niet gevonden.
+073| Hier heb ik de bestanden verwisseld: de cijfers op de plek van het lot.
+074| Niet verwisseld? Dan is 0001 een afbeelding. Typ het in Canva als tekst.
+075| Controleer ook dat je 0001 met nullen typte, en niet alleen 1.
+076| Tweede fout: dit bestand kan niet als PDF worden geopend.
+077| Dat gebeurt als het lot uit Canva als afbeelding is gedownload.
+078| Download het opnieuw en kies ‘Pdf voor afdrukken’.
+079| De derde is geen fout maar een waarschuwing: het lettertype is anders.
+080| Je kunt doorgaan, maar de nummers passen dan niet bij het ontwerp.
+081| Ga terug naar het tweede bestand en pas lettertype of vet aan.
+082| De regel is altijd dezelfde: verbeter in Canva en upload opnieuw.
+083| En heb je al een heel vel met meerdere loten in Canva? Dat kan ook.
+084| Typ op elk een ander nummer: 0001, 0002, 0003, enzovoort.
+085| Elk nummer staat twee keer: op de strook en op het lot.
+086| De generator telt de loten op de pagina en houdt jouw indeling aan.
+087| Je verliest wel opties, zoals een logo of snijmarkeringen.
+088| Begin je nu pas, ontwerp dan één lot. Dat is minder werk.
+089| En wissel je van papier, dan schikt het vel zich weer vanzelf.
+090| Kies bij het printen ‘Werkelijke grootte’ of 100 procent.
+091| Print eerst één vel en meet een lot: ongeveer 19 centimeter.
+092| Dan de andere 79.
+093| Knip vel voor vel, zodat de nummers op volgorde blijven.
+094| En maak bundels van twintig of vijftig, met het bereik erbovenop.
+095| Voor je weggaat, klik op {t:web_guardados_guardar} en geef een naam.
+096| Lot, cijfers en opties blijven bewaard in je browser.
+097| Volgend jaar: datum in Canva wijzigen, nieuw lot uploaden en klaar.
+098| Nu de korte samenvatting.
+099| Eén lot met 0001 als tekst, op de strook en op het hoofddeel.
+100| Een tweede pagina met 0123456789 in hetzelfde lettertype.
+101| Kleur en grootte van die tweede pagina tellen niet.
+102| Allebei als pdf voor afdrukken. De rest: zoveel nummers als je wilt.
+103| De link naar de generator en een gids over nummeren staan in de beschrijving.
+104| Geen Canva? De volgende video laat zien hoe je het lot zonder maakt.
+105| Tot dan, veel verkoop.

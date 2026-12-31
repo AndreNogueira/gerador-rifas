@@ -1,0 +1,579 @@
+1
+00:00:00,000 --> 00:00:04,531
+J'ai coupé cette pile de billets
+d'un seul coup, pour aller vite.
+
+2
+00:00:04,611 --> 00:00:10,113
+Et maintenant, après le billet 1
+vient le 9, et après le 9, le 17.
+
+3
+00:00:10,193 --> 00:00:14,644
+Personne n'a mal numéroté.
+Le problème, c'est la façon de couper.
+
+4
+00:00:14,724 --> 00:00:19,902
+Dans cette vidéo, on passe du
+PDF à des carnets prêts à vendre.
+
+5
+00:00:19,982 --> 00:00:25,727
+Sans numéros mélangés, sans billets
+rétrécis et sans papier gaspillé.
+
+6
+00:00:25,807 --> 00:00:31,713
+Et, si vous préférez, comment tout
+confier à un imprimeur, bien expliqué.
+
+7
+00:00:31,793 --> 00:00:37,457
+L'exemple est inventé :
+une fanfare a besoin d'un tuba.
+
+8
+00:00:37,537 --> 00:00:44,620
+Elle vendra 800 billets, et chacun des
+20 musiciens prend un carnet de 40.
+
+9
+00:00:44,700 --> 00:00:50,348
+D'abord, avant d'imprimer :
+combien de billets par feuille ?
+
+10
+00:00:50,428 --> 00:00:54,977
+Dans les dessins prêts du Générateur
+de tombola, il y a trois tailles.
+
+11
+00:00:55,057 --> 00:00:58,978
+Avec 5 par feuille, les 800
+billets prennent 160 feuilles.
+
+12
+00:00:59,058 --> 00:01:01,960
+Avec 8, cela fait 100
+feuilles. Avec 10, 80.
+
+13
+00:01:02,040 --> 00:01:06,118
+Plus petit, on économise le papier,
+mais le texte rétrécit aussi.
+
+14
+00:01:06,198 --> 00:01:11,767
+La fanfare a des lots aux noms longs,
+elle prend donc l'entre-deux : 8.
+
+15
+00:01:11,847 --> 00:01:16,768
+On utilise le dessin et on
+demande les numéros de 1 à 800.
+
+16
+00:01:16,848 --> 00:01:20,691
+Une alerte apparaît aussitôt,
+et elle mérite d'être comprise.
+
+17
+00:01:20,771 --> 00:01:26,184
+Le générateur répartit le travail
+en fichiers de 300 numéros chacun.
+
+18
+00:01:26,264 --> 00:01:30,577
+Mais 300 ne tombe pas juste
+avec des feuilles de 8 billets.
+
+19
+00:01:30,657 --> 00:01:34,422
+On écrit 200 dans ce champ,
+et l'alerte disparaît.
+
+20
+00:01:34,502 --> 00:01:40,149
+Cela donne 4 fichiers de 25 feuilles
+pleines. Vous verrez pourquoi.
+
+21
+00:01:40,229 --> 00:01:45,720
+Notez : 25 feuilles de 8 font 200
+billets, soit cinq carnets de 40.
+
+22
+00:01:45,800 --> 00:01:52,320
+Chaque fichier donne cinq carnets
+pile, sans billet isolé à la fin.
+
+23
+00:01:52,400 --> 00:01:57,783
+La feuille. Ici, on choisit le papier,
+la marge et le nombre de billets.
+
+24
+00:01:57,863 --> 00:02:03,406
+La marge est la bande blanche autour,
+où beaucoup d'imprimantes ne vont pas.
+
+25
+00:02:03,486 --> 00:02:07,182
+Elle est à 5 millimètres.
+Et si on en ajoute juste un ?
+
+26
+00:02:07,262 --> 00:02:12,323
+Voyez avec 6 : il n'en
+tient plus 8, mais 5.
+
+27
+00:02:12,403 --> 00:02:16,661
+Les 100 feuilles deviennent
+160, pour un millimètre.
+
+28
+00:02:16,741 --> 00:02:22,526
+Changez la marge seulement si votre
+imprimante rogne le bord du dessin.
+
+29
+00:02:22,606 --> 00:02:26,900
+On revient à 5, et la
+feuille en reprend 8.
+
+30
+00:02:26,980 --> 00:02:30,676
+Ensuite, on active cette option :
+« Traits de coupe ».
+
+31
+00:02:30,756 --> 00:02:36,379
+Ce sont ces petits traits dans les marges,
+qui montrent où passer la lame.
+
+32
+00:02:36,459 --> 00:02:40,476
+Il leur faut une marge
+d'au moins 3 millimètres.
+
+33
+00:02:40,556 --> 00:02:45,457
+Ils n'apparaissent que si le modèle
+est un billet répété, comme le nôtre.
+
+34
+00:02:45,537 --> 00:02:52,420
+Si votre PDF a déjà la feuille montée,
+coupez sur les lignes du dessin.
+
+35
+00:02:52,500 --> 00:02:57,921
+Avant de générer, un choix
+lié à la façon de couper.
+
+36
+00:02:58,001 --> 00:03:01,748
+Il s'appelle « Ordre des numéros »,
+avec deux options.
+
+37
+00:03:01,828 --> 00:03:07,089
+« Feuille par feuille » est la normale :
+les numéros se suivent dans la feuille.
+
+38
+00:03:07,169 --> 00:03:12,431
+Avec « Par pile », ils se
+suivent d'une feuille à l'autre.
+
+39
+00:03:12,511 --> 00:03:17,215
+On peut alors couper d'un coup
+toutes les feuilles d'un fichier.
+
+40
+00:03:17,295 --> 00:03:23,114
+Chaque tas sort dans l'ordre : le premier
+de 1 à 25, le deuxième de 26 à 50.
+
+41
+00:03:23,194 --> 00:03:27,738
+Puis on empile les tas les uns
+sur les autres, et c'est fait.
+
+42
+00:03:27,818 --> 00:03:32,761
+Idéal avec un bon massicot.
+Sans lui, gardez l'option normale.
+
+43
+00:03:32,841 --> 00:03:40,400
+La fanfare n'a pas de massicot pour les
+grosses piles : feuille par feuille.
+
+44
+00:03:40,900 --> 00:03:46,752
+On nomme les fichiers et on
+clique sur « Générer les PDF ».
+
+45
+00:03:48,252 --> 00:03:52,754
+Quatre fichiers, donc ils arrivent
+dans un dossier compressé.
+
+46
+00:03:52,834 --> 00:03:57,869
+Chaque nom dit ses numéros :
+de 1 à 200, de 201 à 400.
+
+47
+00:03:57,949 --> 00:04:03,062
+N'imprimez pas tout. Demandez seulement
+la première page du premier fichier.
+
+48
+00:04:03,142 --> 00:04:08,177
+Et cherchez l'option de taille,
+dont le nom change selon le logiciel.
+
+49
+00:04:08,257 --> 00:04:13,293
+Choisissez « Taille réelle », ou 100 %.
+Jamais « Ajuster à la page ».
+
+50
+00:04:13,373 --> 00:04:19,913
+Vérifiez aussi que le papier choisi
+dans l'imprimante est bien du A4.
+
+51
+00:04:20,413 --> 00:04:26,518
+Prenez une règle. Notre billet doit
+mesurer près de 98 sur 70 millimètres.
+
+52
+00:04:26,598 --> 00:04:30,717
+S'il mesure nettement moins,
+l'imprimante a rétréci la feuille.
+
+53
+00:04:30,797 --> 00:04:35,299
+Regardez aussi les quatre bords :
+manque-t-il un morceau du dessin ?
+
+54
+00:04:35,379 --> 00:04:40,491
+Et lisez le plus petit texte,
+à la distance où l'on tient un billet.
+
+55
+00:04:40,571 --> 00:04:46,370
+En noir et blanc, vérifiez que les
+couleurs claires se lisent encore.
+
+56
+00:04:46,450 --> 00:04:50,799
+Enfin, écrivez avec le stylo
+prévu et passez le doigt.
+
+57
+00:04:50,879 --> 00:04:57,720
+Sur papier brillant, l'encre peut baver.
+Sur papier mat, elle sèche vite.
+
+58
+00:04:57,800 --> 00:05:03,318
+Quel papier ? L'ordinaire suffit,
+si tout se vend en un après-midi.
+
+59
+00:05:03,398 --> 00:05:08,840
+S'ils passent un mois dans des
+portefeuilles, un 160 grammes tient mieux.
+
+60
+00:05:08,920 --> 00:05:14,132
+Avant d'acheter une ramette, voyez au
+manuel ce que l'imprimante accepte.
+
+61
+00:05:14,212 --> 00:05:18,657
+Puis imprimez un fichier à
+la fois et séparez les tas.
+
+62
+00:05:18,737 --> 00:05:23,718
+Posez un papier sur chaque
+tas, avec ses numéros.
+
+63
+00:05:23,798 --> 00:05:27,783
+En cas de bourrage, vous savez
+exactement où ça s'est arrêté.
+
+64
+00:05:27,863 --> 00:05:32,768
+Et laissez sécher l'encre quelques
+minutes avant d'empiler ou de couper.
+
+65
+00:05:32,848 --> 00:05:39,520
+Si l'encre faiblit, les derniers
+sortent pâles : regardez-les avant.
+
+66
+00:05:39,600 --> 00:05:44,421
+Place à la découpe. Regardez
+l'ordre des numéros sur une feuille.
+
+67
+00:05:44,501 --> 00:05:50,303
+Ils se lisent comme un texte :
+de gauche à droite et de haut en bas.
+
+68
+00:05:50,383 --> 00:05:54,714
+La première feuille a de 1 à 8.
+La deuxième, de 9 à 16.
+
+69
+00:05:54,794 --> 00:05:59,126
+Le plus simple est de couper
+une feuille à la fois.
+
+70
+00:05:59,206 --> 00:06:03,864
+On coupe, on empile les huit dans
+l'ordre et on prend la suivante.
+
+71
+00:06:03,944 --> 00:06:10,100
+Pour 100 feuilles c'est long,
+mais presque impossible de se tromper.
+
+72
+00:06:10,600 --> 00:06:15,748
+Avec un massicot, on peut
+couper cinq feuilles à la fois.
+
+73
+00:06:15,828 --> 00:06:21,385
+Pourquoi cinq ? Parce que 5 feuilles de
+8 font 40 billets : un carnet entier.
+
+74
+00:06:21,465 --> 00:06:26,613
+Tenez bien les feuilles : si une glisse,
+cinq billets sortent de travers.
+
+75
+00:06:26,693 --> 00:06:32,005
+Commencez par la coupe du milieu,
+de haut en bas, puis les autres.
+
+76
+00:06:32,085 --> 00:06:37,396
+Après la coupe, il y a huit
+petits tas de cinq billets.
+
+77
+00:06:37,476 --> 00:06:43,114
+Au-dessus, les numéros 1 à 8.
+Rangez les tas dans cet ordre.
+
+78
+00:06:43,194 --> 00:06:48,261
+Prenez le billet du dessus de
+chacun, du premier au huitième.
+
+79
+00:06:48,341 --> 00:06:51,774
+Vous avez de 1 à 8.
+Recommencez, et voici de 9 à 16.
+
+80
+00:06:51,854 --> 00:06:57,928
+Au bout de cinq tours,
+le carnet est prêt et dans l'ordre.
+
+81
+00:06:59,428 --> 00:07:07,220
+J'ai tout coupé sans cette option,
+voilà pourquoi le 9 suivait le 1.
+
+82
+00:07:07,300 --> 00:07:12,307
+Tapez le carnet sur la table pour
+aligner les billets côté talon.
+
+83
+00:07:12,387 --> 00:07:17,240
+Le talon est cette bande à gauche,
+qui répète le numéro du billet.
+
+84
+00:07:17,320 --> 00:07:20,555
+Agrafez là, près du bord,
+avec deux agrafes.
+
+85
+00:07:20,635 --> 00:07:25,488
+Le vendeur détache le billet
+et le talon reste au carnet.
+
+86
+00:07:25,568 --> 00:07:31,192
+Sans perforation, pliez d'abord
+sur les pointillés, avec une règle.
+
+87
+00:07:31,272 --> 00:07:35,277
+Le papier se déchire bien
+mieux sur un pli bien marqué.
+
+88
+00:07:35,357 --> 00:07:40,133
+Mettez une couverture à chaque carnet,
+avec le premier et le dernier numéro.
+
+89
+00:07:40,213 --> 00:07:46,720
+Et vérifiez les deux avant de le
+remettre. Dix secondes par carnet.
+
+90
+00:07:46,800 --> 00:07:51,593
+Il y a toujours un accident.
+Imaginez que le billet 250 se déchire.
+
+91
+00:07:51,673 --> 00:07:57,374
+Inutile de regénérer.
+Le fichier est déjà sur l'ordinateur.
+
+92
+00:07:57,454 --> 00:08:01,504
+Le 250 est dans le deuxième
+fichier, qui commence à 201.
+
+93
+00:08:01,584 --> 00:08:06,872
+Trouvez sa page : ici la
+page 7, qui va de 249 à 256.
+
+94
+00:08:06,952 --> 00:08:11,910
+Imprimez cette page seule, coupez
+le 250 et détruisez les sept autres.
+
+95
+00:08:11,990 --> 00:08:17,774
+Important : ces sept existent déjà,
+il ne peut pas y en avoir deux.
+
+96
+00:08:17,854 --> 00:08:22,152
+Détruisez aussi le billet
+déchiré, pour la même raison.
+
+97
+00:08:22,232 --> 00:08:29,020
+S'il était déjà vendu,
+échangez-le tout de suite et notez-le.
+
+98
+00:08:29,100 --> 00:08:35,704
+Sans massicot, ou par milliers,
+demandez un prix à un imprimeur.
+
+99
+00:08:35,784 --> 00:08:39,892
+Il y a ce bouton pour ça :
+« Fiche de commande (PDF) ».
+
+100
+00:08:39,972 --> 00:08:45,529
+Une page qui résume la commande :
+quantité, pages, papier et couleur.
+
+101
+00:08:45,609 --> 00:08:51,328
+Elle dit que la numérotation est
+dans le PDF, pour ne pas la refaire.
+
+102
+00:08:51,408 --> 00:08:57,287
+Deux choses à remplir à la main :
+perforation et billets par carnet.
+
+103
+00:08:57,367 --> 00:09:02,119
+Envoyez la fiche avec les PDF et
+demandez une épreuve avant le tirage.
+
+104
+00:09:02,199 --> 00:09:07,193
+Demandez la taille réelle, à 100 %,
+et mesurez l'épreuve à la règle.
+
+105
+00:09:07,273 --> 00:09:12,589
+Demandez aussi le délai,
+et gardez quelques jours de marge.
+
+106
+00:09:12,669 --> 00:09:18,306
+Signalez que le PDF n'a pas de fond
+perdu, au cas où le dessin en veut.
+
+107
+00:09:18,386 --> 00:09:23,944
+Et convenez qui met les billets en
+ordre, l'imprimeur ou la fanfare.
+
+108
+00:09:24,024 --> 00:09:30,920
+Un imprimeur coupe beaucoup de feuilles
+d'un coup, vous avez vu l'effet.
+
+109
+00:09:31,000 --> 00:09:36,009
+En bref : choisissez la taille
+en pensant à qui lira le billet.
+
+110
+00:09:36,089 --> 00:09:40,463
+Réglez le maximum par fichier
+et activez les traits de coupe.
+
+111
+00:09:40,543 --> 00:09:43,882
+Imprimez une feuille
+à 100 % et mesurez-la.
+
+112
+00:09:43,962 --> 00:09:49,369
+Coupez feuille par feuille, ou un
+carnet entier, et rangez dans l'ordre.
+
+113
+00:09:49,449 --> 00:09:54,459
+Numéros sur la couverture,
+et fichiers gardés jusqu'au tirage.
+
+114
+00:09:54,539 --> 00:10:00,503
+Le guide pour imprimeurs est en
+description, à envoyer à qui imprimera.
+
+115
+00:10:00,583 --> 00:10:06,228
+Carnets en main, il reste à les vendre
+sans perdre le compte de l'argent.
+
+116
+00:10:06,308 --> 00:10:12,500
+C'est le sujet de la vidéo sur les
+ventes et les comptes. Bonne découpe !

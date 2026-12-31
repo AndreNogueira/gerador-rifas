@@ -1,0 +1,523 @@
+1
+00:00:00,000 --> 00:00:05,096
+Sabtu malam, stan penuh,
+dan pertanyaan biasa: air berapa?
+
+2
+00:00:05,176 --> 00:00:09,397
+Penjaga tak mendengar, menghitung
+di kepala, lalu cari kembalian.
+
+3
+00:00:09,477 --> 00:00:12,167
+Antrean pun tak bergerak.
+
+4
+00:00:12,247 --> 00:00:16,030
+Di video ini kita atasi
+dengan tiga benda dari kertas.
+
+5
+00:00:16,110 --> 00:00:21,643
+Daftar harga terbaca dari jauh,
+kupon bernomor, dan label pesanan.
+
+6
+00:00:21,723 --> 00:00:26,163
+Semuanya di Pembuat Undian,
+lewat browser, tanpa akun.
+
+7
+00:00:26,243 --> 00:00:32,700
+Contohnya rekaan:
+pesta alun-alun yang diadakan warga.
+
+8
+00:00:33,200 --> 00:00:36,853
+Sebelum menulis harga, ada satu keputusan.
+
+9
+00:00:36,933 --> 00:00:41,730
+Tiap stan terima uang, atau satu
+kasir saja yang menjual token?
+
+10
+00:00:41,810 --> 00:00:47,368
+Uang di semua stan berarti perlu
+kembalian dan kepercayaan di semua.
+
+11
+00:00:47,448 --> 00:00:53,006
+Dengan token, uang di satu tempat,
+dipegang satu atau dua orang.
+
+12
+00:00:53,086 --> 00:00:58,110
+Stan hanya terima kupon.
+Tanpa kembalian, tangan tetap bersih.
+
+13
+00:00:58,190 --> 00:01:02,606
+Di pesta kecil dengan satu stan,
+uang tunai sudah cukup.
+
+14
+00:01:02,686 --> 00:01:08,168
+Pesta kita punya bar dan
+dapur, jadi pakai token.
+
+15
+00:01:08,248 --> 00:01:13,958
+Tapi token butuh aturan:
+bagaimana yang sisa di akhir malam?
+
+16
+00:01:14,038 --> 00:01:19,672
+Misalnya bisa dikembalikan sampai
+jam tertentu. Putuskan, lalu tulis.
+
+17
+00:01:19,752 --> 00:01:25,082
+Pembeli harus tahu sebelum
+menukar uang, bukan sesudahnya.
+
+18
+00:01:25,162 --> 00:01:32,300
+Satu token 50 sen.
+Jadi hampir semua harga pas.
+
+19
+00:01:32,800 --> 00:01:35,664
+Mulai dari atas, di “Acara dan tema”.
+
+20
+00:01:35,744 --> 00:01:41,629
+Pilih acaranya, situs menyarankan
+desain dan daftar barang awal.
+
+21
+00:01:41,709 --> 00:01:46,309
+Di bawahnya ada katalog: minuman,
+makanan, camilan, dan permainan.
+
+22
+00:01:46,389 --> 00:01:50,613
+Klik yang akan dijual,
+buang yang tidak ada.
+
+23
+00:01:50,693 --> 00:01:56,275
+Daripada mencari, ketik
+namanya di kotak pencarian.
+
+24
+00:01:56,355 --> 00:02:01,409
+Kalau ada yang kurang, ketik
+namanya di sini lalu tambahkan.
+
+25
+00:02:01,489 --> 00:02:07,071
+Tiap barang punya gambar, bisa
+diganti, juga dengan foto Anda.
+
+26
+00:02:07,151 --> 00:02:12,658
+Gambar membantu yang rabun
+jauh atau tak paham bahasanya.
+
+27
+00:02:12,738 --> 00:02:18,018
+Jangan semua dimasukkan. Daftar
+pendek terbaca dari ujung antrean.
+
+28
+00:02:18,098 --> 00:02:23,001
+Di “Paket dan menu”, gabungkan
+yang sering dibeli bersama.
+
+29
+00:02:23,081 --> 00:02:27,153
+Punya kita: burger,
+kentang goreng, dan soda.
+
+30
+00:02:27,233 --> 00:02:31,003
+Beri nama lalu klik “Tambahkan paket”.
+
+31
+00:02:31,083 --> 00:02:36,288
+Pilih yang cepat dari dapur,
+karena paling laris.
+
+32
+00:02:36,368 --> 00:02:42,700
+Paket menghemat bicara:
+satu kata, bukan tiga.
+
+33
+00:02:43,200 --> 00:02:47,592
+Harga bisa pakai mata uang
+negara Anda. Kita mau token.
+
+34
+00:02:47,672 --> 00:02:51,212
+Aktifkan “Mata uang rekaan”
+dan ketik namanya.
+
+35
+00:02:51,292 --> 00:02:55,897
+Lalu di daftar,
+isi berapa token tiap barang.
+
+36
+00:02:55,977 --> 00:03:00,440
+Air 2, soda 3, kentang 5, dan burger 8.
+
+37
+00:03:00,520 --> 00:03:04,415
+Kalau dijumlah paket ini 16. Kita jual 14.
+
+38
+00:03:04,495 --> 00:03:09,313
+Banyak yang harganya sama?
+Ada jalan pintas: “Harga kategori”.
+
+39
+00:03:09,393 --> 00:03:14,708
+Isi sekali, semua minuman di
+kategori itu berharga sama.
+
+40
+00:03:14,788 --> 00:03:19,819
+Gelas kecil dan besar? Opsi ini
+memberi dua harga tiap barang.
+
+41
+00:03:19,899 --> 00:03:23,794
+Di sini tak perlu, jadi biarkan mati.
+
+42
+00:03:23,874 --> 00:03:28,976
+Harga belum pasti? Kosongkan:
+muncul garis untuk ditulis tangan.
+
+43
+00:03:29,056 --> 00:03:33,945
+Satu baris wajib ada:
+nilai satu token dalam uang.
+
+44
+00:03:34,025 --> 00:03:39,500
+Tulis di “Catatan kaki”,
+jadi tak perlu ditanya.
+
+45
+00:03:40,000 --> 00:03:44,214
+Judulnya Pesta Alun-Alun,
+di bawahnya tanggal.
+
+46
+00:03:44,294 --> 00:03:48,734
+Di “Ukuran”, A4 untuk meja
+kasir, A3 untuk digantung.
+
+47
+00:03:48,814 --> 00:03:53,705
+Ada juga kartu meja, empat per
+lembar, untuk daftar pendek.
+
+48
+00:03:53,785 --> 00:03:57,773
+Warna bisa diubah dan logo
+perkumpulan ditambahkan.
+
+49
+00:03:57,853 --> 00:04:03,348
+Di kanan selalu tampak hasil
+cetaknya. Tanpa kejutan.
+
+50
+00:04:03,428 --> 00:04:08,998
+Barang sedikit, huruf besar.
+Barang banyak, jadi kolom.
+
+51
+00:04:09,078 --> 00:04:14,721
+Kalau sudah suka, klik “Unduh PDF”.
+
+52
+00:04:15,221 --> 00:04:20,188
+Ada juga “Unduh gambar”,
+untuk dikirim ke grup.
+
+53
+00:04:20,268 --> 00:04:24,708
+Jadi banyak orang datang
+sudah tahu mau pesan apa.
+
+54
+00:04:24,788 --> 00:04:29,227
+Cetak selembar, tempel di dinding,
+dan mundur tiga langkah.
+
+55
+00:04:29,307 --> 00:04:33,973
+Kalau harus menyipitkan mata,
+kurangi barang atau pakai A3.
+
+56
+00:04:34,053 --> 00:04:39,774
+Pesta di luar? Laminasi.
+Sekali hujan tinta rusak.
+
+57
+00:04:39,854 --> 00:04:44,444
+Buat satu untuk tiap meja
+dan satu di awal antrean.
+
+58
+00:04:44,524 --> 00:04:51,900
+Sebelum jual makanan, cek juga
+aturan di tempat pestanya.
+
+59
+00:04:52,400 --> 00:04:56,944
+Dengan mata uang rekaan aktif,
+muncul bagian baru di sini.
+
+60
+00:04:57,024 --> 00:05:01,646
+Namanya “Kupon bernomor”,
+token kita dari kertas.
+
+61
+00:05:01,726 --> 00:05:06,583
+Ketik nama tunggalnya dan
+nilai token tiap lembar.
+
+62
+00:05:06,663 --> 00:05:11,442
+Kita buat kupon 5 token,
+di kasir harganya 2,50 euro.
+
+63
+00:05:11,522 --> 00:05:17,791
+Perlu juga kupon 1 token,
+kalau tidak, harga 8 tak terbayar.
+
+64
+00:05:17,871 --> 00:05:23,433
+Buat ini dulu. Kupon 1 token
+menyusul dengan cara sama.
+
+65
+00:05:23,513 --> 00:05:28,919
+Ubah judul atau warna salah satunya,
+agar tak tertukar saat gelap.
+
+66
+00:05:28,999 --> 00:05:34,092
+Cantumkan nama pesta, agar kupon
+dari tempat lain tak dipakai.
+
+67
+00:05:34,172 --> 00:05:38,650
+Klik “Buat kupon bernomor”.
+
+68
+00:05:40,150 --> 00:05:45,242
+Kita di generator undian,
+kupon sudah jadi templat.
+
+69
+00:05:45,322 --> 00:05:49,161
+Baris ini bilang 9 kupon
+muat di tiap lembar A4.
+
+70
+00:05:49,241 --> 00:05:53,706
+Minta nomor 1 sampai 450, pas 50 lembar.
+
+71
+00:05:53,786 --> 00:05:58,722
+Ada dua kasir?
+Beri masing-masing seri: A dan B.
+
+72
+00:05:58,802 --> 00:06:04,443
+Ketik di “Awalan atau seri”,
+tiap kasir punya nomornya sendiri.
+
+73
+00:06:04,523 --> 00:06:08,362
+Kita cuma satu, jadi kolomnya kosong.
+
+74
+00:06:08,442 --> 00:06:13,064
+Pilih “Satu PDF”, semua dalam satu berkas.
+
+75
+00:06:13,144 --> 00:06:18,954
+Beri nama berkas lalu klik “Buat PDF”.
+
+76
+00:06:20,454 --> 00:06:26,330
+Kalau bisa cetak di kertas warna.
+Lebih sulit tertukar.
+
+77
+00:06:26,410 --> 00:06:32,613
+Potong dan ikat per 50, urut nomornya.
+
+78
+00:06:33,113 --> 00:06:37,421
+Untuk apa nomor di tiap
+kupon? Untuk menghitung.
+
+79
+00:06:37,501 --> 00:06:42,437
+Simpan bundel belum terjual
+bersama uang, jangan di meja.
+
+80
+00:06:42,517 --> 00:06:47,374
+Mulai nomor 1, berakhir 312,
+berarti terjual 312 kupon.
+
+81
+00:06:47,454 --> 00:06:53,500
+Dengan 2,50 euro per kupon,
+harus ada 780 euro di kotak.
+
+82
+00:06:54,000 --> 00:06:58,568
+Benda ketiga, untuk yang bayar di
+satu tempat, ambil di tempat lain.
+
+83
+00:06:58,648 --> 00:07:03,144
+Kembali ke daftar harga,
+gulir ke “Label pengambilan”.
+
+84
+00:07:03,224 --> 00:07:08,579
+Satu label per barang: gambar,
+nama, dan tempat ambilnya.
+
+85
+00:07:08,659 --> 00:07:13,155
+Di “Di mana diambil” tulis:
+minuman di bar, makanan di dapur.
+
+86
+00:07:13,235 --> 00:07:18,089
+Pilih jumlah tiap barang,
+situs menghitung lembarnya.
+
+87
+00:07:18,169 --> 00:07:23,094
+Tak harus pas sejak awal:
+bisa cetak lagi di tengah malam.
+
+88
+00:07:23,174 --> 00:07:27,671
+Kalau barang berharga, bisa ditampilkan
+di label atau disembunyikan.
+
+89
+00:07:27,751 --> 00:07:32,390
+Paket memberi satu label per
+barang, dengan tempatnya.
+
+90
+00:07:32,470 --> 00:07:36,823
+Burger diambil di dapur, soda di bar.
+
+91
+00:07:36,903 --> 00:07:41,543
+Label keluar per zona,
+siap dibagi ke tiap tim.
+
+92
+00:07:41,623 --> 00:07:48,700
+Unduh label, cetak ukuran sebenarnya,
+potong di garis panduan.
+
+93
+00:07:50,200 --> 00:07:55,427
+Sebelum buka, latihan dengan tim:
+satu membeli, satu melayani.
+
+94
+00:07:55,507 --> 00:08:00,266
+Kita lihat jalannya,
+dengan orang yang datang lapar.
+
+95
+00:08:00,346 --> 00:08:04,793
+Ia baca daftar harga di antrean
+dan memutuskan sebelum kasir.
+
+96
+00:08:04,873 --> 00:08:09,710
+Ia pesan paket, 14 token:
+dua kupon 5 dan empat kupon 1.
+
+97
+00:08:09,790 --> 00:08:14,549
+Ia tukar uang jadi kupon,
+lalu serahkan kupon pesanannya.
+
+98
+00:08:14,629 --> 00:08:20,091
+Ia terima label, ke bar dan
+dapur, antrean terus jalan.
+
+99
+00:08:20,171 --> 00:08:25,554
+Awas: coret atau sobek kupon
+bekas, agar tak kembali.
+
+100
+00:08:25,634 --> 00:08:30,471
+Di bar dan dapur, label
+yang diterima masuk kotak.
+
+101
+00:08:30,551 --> 00:08:34,608
+Di akhir, hitung label:
+ketahuan terjual berapa.
+
+102
+00:08:34,688 --> 00:08:38,666
+Angka itu berharga untuk
+belanja tahun depan.
+
+103
+00:08:38,746 --> 00:08:44,929
+Catat juga nomor pertama
+dan terakhir tiap giliran.
+
+104
+00:08:45,429 --> 00:08:51,125
+Ringkasnya: daftar pendek,
+kupon bernomor, label bertempat.
+
+105
+00:08:51,205 --> 00:08:56,900
+Buat berurutan, karena kupon dan
+label lahir dari daftar harga.
+
+106
+00:08:56,980 --> 00:09:01,974
+Panduan daftar harga dan
+tautan mulai ada di deskripsi.
+
+107
+00:09:02,054 --> 00:09:08,140
+Ada undian juga?
+Di kanal ada video lengkapnya.
+
+108
+00:09:08,220 --> 00:09:10,500
+Selamat berpesta.

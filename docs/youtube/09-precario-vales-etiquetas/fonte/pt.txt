@@ -1,0 +1,163 @@
+# Uma fila que não anda
+> Plano da mesa: um papel escrito à mão com preços riscados e uma caixa com moedas misturadas.
+Sábado à noite, a banca cheia, e a pergunta de sempre: quanto é a água?
+Quem atende não ouve, faz contas de cabeça e procura troco.
+E, entretanto, a fila continua parada.
+> Mostrar o preçário impresso, um maço de vales e uma folha de etiquetas.
+Neste vídeo resolvemos isso com três coisas de papel.
+Um preçário que se lê ao longe, vales com número e etiquetas para os pedidos.
+> Abrir a página do preçário no {n:app_nome}.
+Fazemos tudo no {n:app_nome}, no browser, sem criar conta.
+O exemplo é inventado: a Festa do Largo, organizada pelos moradores.
+~ 2
+# Dinheiro ou fichas?
+> Folha com duas colunas: «dinheiro» e «fichas».
+Antes de escrever preços, há uma decisão a tomar.
+Cada banca recebe dinheiro, ou há uma só caixa que vende fichas?
+Com dinheiro em todas as bancas, precisa de troco e de confiança em todas.
+Com fichas, o dinheiro fica num só sítio, à guarda de uma ou duas pessoas.
+Quem serve só recebe vales. Não faz trocos, e as mãos ficam limpas.
+Numa festa pequena, com uma banca só, o dinheiro chega bem.
+Na Festa do Largo há um bar e uma cozinha, por isso escolhemos as fichas.
+Mas as fichas pedem uma regra: o que acontece às que sobram no fim da noite?
+Podem devolver-se na caixa até certa hora, por exemplo. Decida e escreva-o.
+Quem compra tem de saber isto antes de trocar o dinheiro, e não depois.
+Cada ficha vale 50 cêntimos. Assim, quase todos os preços dão conta certa.
+~ 2
+# Escolher os artigos
+> Em {t:web_precario_ocasiao}, escolher a festa popular.
+Começamos em cima, em {t:web_precario_ocasiao}.
+Ao escolher uma festa, o site propõe o desenho e uma primeira lista de artigos.
+> Percorrer o catálogo. Desmarcar as pipocas, marcar o caldo verde.
+Por baixo está o catálogo, com bebidas, comida, doces e jogos.
+Carregamos no que vamos vender e tiramos o que não temos.
+> Escrever «Bolo da vizinha» em {t:web_precario_nome_artigo} e juntar.
+Em vez de procurar com os olhos, pode escrever o nome na caixa da pesquisa.
+Se faltar alguma coisa, escrevemos o nome aqui e juntamo-la à lista.
+Cada artigo traz um desenho, e pode trocá-lo por outro ou por uma foto sua.
+Uma imagem ajuda quem não lê bem ao longe, e quem não fala a nossa língua.
+Resista à tentação de pôr tudo. Uma lista curta lê-se da ponta da fila.
+> Secção {t:web_precario_combos}: escolher hambúrguer, batatas fritas e refrigerante.
+Em {t:web_precario_combos} juntamos artigos que se vendem ao mesmo tempo.
+O nosso leva hambúrguer, batatas fritas e refrigerante.
+> Escrever «Menu do Largo» no nome e carregar em {t:web_precario_combo_juntar}.
+Damos-lhe um nome e carregamos em {t:web_precario_combo_juntar}.
+Escolha um que saia depressa da cozinha, porque vai ser o mais pedido.
+Um menu poupa conversa: a pessoa diz uma palavra em vez de três.
+~ 2
+# Pôr os preços em fichas
+> Secção {t:web_precario_moeda}. Ligar a moeda inventada e escrever «fichas».
+Os preços podem sair na moeda do seu país. Nós queremos fichas.
+Ligamos {c:web_precario_moeda_inventada} e escrevemos o nome dela.
+> Subir até à lista dos preços. Escrever o preço de cada artigo.
+Agora vamos à lista e escrevemos quantas fichas custa cada artigo.
+A água custa 2, o refrigerante 3, as batatas 5 e o hambúrguer 8.
+Tudo somado, o menu seriam 16 fichas. Vendemo-lo por 14.
+> Deixar um artigo sem preço e mostrar o traço na pré-visualização.
+Se vários artigos custam o mesmo, há um atalho: {t:web_precario_preco_categoria}.
+Escreve-se uma vez, e todas as bebidas dessa categoria ficam com esse preço.
+> Ligar {t:web_precario_tamanhos} e mostrar as duas colunas. Voltar a desligar.
+Vende copos pequenos e grandes? Esta opção dá dois preços a cada artigo.
+Aqui não precisamos dela, por isso deixamo-la desligada.
+Ainda não sabe um preço? Deixe-o vazio: sai um traço para escrever à mão.
+> Escrever «1 ficha = 0,50 €» no rodapé.
+E há uma linha que não pode faltar: quanto vale uma ficha em dinheiro.
+Escrevemo-la em {c:web_precario_campo_rodape}, para ninguém ter de perguntar.
+~ 2
+# Dar bom aspeto e imprimir
+> Secção {t:web_precario_aspeto}: título, subtítulo, formato.
+No título escrevemos Festa do Largo e, por baixo, a data.
+> Trocar entre A4 e A3 em {t:web_precario_formato}.
+Em {t:web_precario_formato}, o A4 serve para o balcão e o A3 para pendurar.
+Há também cartões de mesa, quatro por folha, para listas pequenas.
+> Mudar uma cor e juntar um logótipo inventado.
+Pode mudar as cores e juntar o logótipo da associação.
+> Descarregar o PDF. Colar a folha na parede e afastar a câmara três metros.
+À direita vê sempre a folha como vai sair. Não há surpresas na impressora.
+A letra cresce quando há poucos artigos e passa a colunas quando há muitos.
+Quando gostar do que vê, carregue em {t:web_precario_pdf}.
+~ 2
+> Carregar em {t:web_precario_imagem} e mostrar a imagem num telemóvel.
+Há também {t:web_precario_imagem}, que serve para mandar para o grupo.
+Assim, muita gente já chega à festa a saber o que vai pedir.
+Imprima uma folha, cole-a na parede e afaste-se três passos.
+Se tiver de semicerrar os olhos, tire artigos ou passe para A3.
+Se a festa é ao ar livre, plastifique as folhas. Uma chuvada estraga a tinta.
+Faça uma cópia para cada balcão e outra para o início da fila.
+Antes de vender comida, veja também as regras do sítio onde vai fazer a festa.
+~ 2
+# Fazer os vales numerados
+> Voltar a {t:web_precario_moeda}. Aproximar a parte {t:web_vales_titulo}.
+Com a moeda inventada ligada, apareceu aqui uma parte nova.
+Chama-se {t:web_vales_titulo}, e são as nossas fichas em papel.
+> Escrever «ficha» em {t:web_vales_singular} e 5 nas unidades.
+Escrevemos o nome no singular e quantas fichas vale cada papel.
+Fazemos vales de 5 fichas, que na caixa custam 2 euros e meio.
+Precisamos também de vales de 1 ficha, senão um preço de 8 não se consegue pagar.
+Fazemos primeiro estes. Os de 1 ficha fazem-se depois, da mesma maneira.
+Mude o título ou a cor de um deles, para não se confundirem no escuro.
+> Escrever o nome da festa no campo da organização.
+E pomos o nome da festa, para ninguém trazer vales de outro sítio.
+> Carregar em {t:web_vales_criar}. Abre o gerador.
+Carregamos em {t:web_vales_criar}.
+~ 3
+Estamos no gerador das rifas, com o vale já escolhido como modelo.
+> Apontar para a linha que diz quantos cabem por folha.
+Esta linha diz que cabem 9 vales em cada folha A4.
+> Passo 3: de 1 até 450. Escolher {t:modo_unico}.
+Pedimos os números de 1 até 450, que são 50 folhas certas.
+Se tiver duas caixas a vender, dê a cada uma a sua série: A e B.
+Escreve-se em {t:web_prefixos}, e cada caixa fica com os seus números.
+Nós temos uma só, por isso deixamos o campo vazio.
+E escolhemos {t:modo_unico}, para sair tudo num só ficheiro.
+> Escrever «Vales do Largo» no nome, gerar e descarregar.
+Damos um nome ao ficheiro e carregamos em {t:gerar}.
+~ 3
+Imprima em papel de cor, se puder. É mais difícil confundir com outra coisa.
+Corte-os e prenda-os em maços de 50, pela ordem dos números.
+~ 2
+Para que serve o número em cada vale? Para fazer contas.
+E guarde os maços por vender junto do dinheiro, nunca no balcão.
+Se a caixa começou no 1 e acabou no 312, venderam-se 312 vales.
+A 2 euros e meio cada um, têm de estar 780 euros na caixa.
+~ 2
+# Etiquetas para levantar o pedido
+> Voltar ao preçário e descer até {t:web_etiquetas_titulo}.
+Falta a terceira peça, para quem paga num sítio e levanta noutro.
+Voltamos ao preçário e descemos até {t:web_etiquetas_titulo}.
+Sai uma etiqueta por artigo, com a imagem, o nome e o sítio onde se levanta.
+> Em {t:web_etiquetas_zona}, escrever «Bar» nas bebidas e «Cozinha» na comida.
+Em {c:web_etiquetas_zona} dizemos: bebidas no bar, comida na cozinha.
+> Escrever 20 em {t:web_etiquetas_copias}. Ler a linha do total.
+Escolhemos quantas queremos de cada, e o site diz quantas folhas são.
+> Carregar em {t:web_etiquetas_ver} e aproximar uma etiqueta.
+Não precisa de acertar à primeira: pode imprimir mais a meio da noite.
+Se o artigo tem preço, pode mostrá-lo na etiqueta ou escondê-lo.
+Um menu dá uma etiqueta por cada artigo, cada uma com o seu sítio.
+A pessoa leva o hambúrguer da cozinha e o refrigerante do bar.
+> Carregar em {t:web_etiquetas_pdf}. Imprimir e cortar uma folha.
+As etiquetas saem agrupadas por zona, prontas a dar a cada equipa.
+Descarregamos as etiquetas, imprimimos em tamanho real e cortamos pelas guias.
+~ 3
+# A noite da festa
+> Mesa com três caixas: vales por vender, vales recebidos, etiquetas.
+Antes de abrir, faça um ensaio com a equipa: um compra, outro serve.
+Vejamos como tudo funciona, com uma pessoa que chega com fome.
+Lê o preçário na fila e decide-se antes de chegar à caixa.
+Pede um menu, que são 14 fichas: dois vales de 5 e quatro de 1.
+Troca dinheiro por vales e entrega os vales do que quer comer.
+Recebe as etiquetas, vai ao bar e à cozinha, e a fila continua a andar.
+> Uma mão risca um vale usado e deita-o na caixa dos recebidos.
+Um cuidado: risque ou rasgue cada vale usado, para não voltar à caixa.
+No bar e na cozinha, as etiquetas recebidas vão para uma caixa.
+No fim, contá-las diz quanto se vendeu de cada coisa.
+Essa conta vale ouro para as compras do ano que vem.
+E anote o primeiro e o último número vendido por cada turno.
+~ 2
+> Ecrã final: o preçário pronto e espaço para os vídeos sugeridos.
+Recapitulando: um preçário curto, vales com número, etiquetas com o sítio.
+Faça-os por esta ordem, porque os vales e as etiquetas nascem do preçário.
+O guia do preçário está na descrição, com a ligação para começar.
+Se a festa também tem rifa, no canal há um vídeo que a faz do princípio ao fim.
+Boa festa.
+~ 8

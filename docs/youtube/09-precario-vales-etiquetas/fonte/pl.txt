@@ -1,0 +1,108 @@
+001| Sobotni wieczór, pełne stoisko i to samo pytanie: ile kosztuje woda?
+002| Obsługa nie słyszy, liczy w pamięci i szuka reszty.
+003| A kolejka dalej stoi.
+004| W tym filmie rozwiązujemy to trzema rzeczami z papieru.
+005| Czytelny z daleka cennik, numerowane bony i etykiety odbioru.
+006| Wszystko robi {n:app_nome}, w przeglądarce, bez konta.
+007| Przykład jest zmyślony: festyn sąsiedzki organizowany przez mieszkańców.
+008| Zanim napiszemy ceny, trzeba coś postanowić.
+009| Gotówka na każdym stoisku czy jedna kasa z żetonami?
+010| Z gotówką na każdym stoisku wszędzie trzeba reszty i zaufania.
+011| Z żetonami pieniądze są w jednym miejscu, u jednej czy dwóch osób.
+012| Obsługa bierze tylko bony. Bez reszty i z czystymi rękami.
+013| Na małej imprezie z jednym stoiskiem wystarczy gotówka.
+014| U nas jest bar i kuchnia, więc wybieramy żetony.
+015| Żetony wymagają zasady: co z tymi, które zostaną na koniec?
+016| Na przykład zwrot w kasie do określonej godziny. Ustal i zapisz.
+017| Kupujący muszą to wiedzieć przed wymianą, a nie po niej.
+018| Każdy żeton to 50 centów. Wtedy prawie każda cena wychodzi równo.
+019| Zaczynamy od góry, od pola {t:web_precario_ocasiao}.
+020| Wybierz okazję, a strona zaproponuje wzór i pierwszą listę.
+021| Niżej katalog: napoje, jedzenie, słodycze i gry.
+022| Klikamy to, co sprzedajemy, i usuwamy to, czego nie mamy.
+023| Zamiast szukać wzrokiem, wpisz nazwę w wyszukiwarkę.
+024| Czegoś brakuje? Wpisujemy nazwę tutaj i dodajemy.
+025| Każda pozycja ma obrazek, który można zmienić na inny albo własne zdjęcie.
+026| Obrazek pomaga tym, którzy słabo widzą lub nie znają języka.
+027| Nie dawaj wszystkiego. Krótką listę widać z końca kolejki.
+028| W sekcji {t:web_precario_combos} łączymy to, co sprzedaje się razem.
+029| Nasz ma hamburgera, frytki i napój.
+030| Nadajemy nazwę i klikamy {t:web_precario_combo_juntar}.
+031| Wybierz taki, który kuchnia robi szybko, bo będzie najczęściej zamawiany.
+032| Zestaw oszczędza gadania: jedno słowo zamiast trzech.
+033| Ceny mogą być w walucie twojego kraju. My chcemy żetony.
+034| Włączamy opcję {c:web_precario_moeda_inventada} i wpisujemy nazwę.
+035| Teraz na liście wpisujemy, ile żetonów kosztuje każda pozycja.
+036| Woda 2, napój 3, frytki 5, hamburger 8.
+037| Razem zestaw to 16 żetonów. Sprzedajemy go za 14.
+038| Gdy kilka rzeczy kosztuje tyle samo, jest skrót: {t:web_precario_preco_categoria}.
+039| Wpisujesz raz i wszystkie napoje z kategorii mają tę cenę.
+040| Małe i duże kubki? Ta opcja daje każdej pozycji dwie ceny.
+041| Tu jej nie potrzebujemy, więc zostaje wyłączona.
+042| Nie znasz ceny? Zostaw puste: wyjdzie kreska do wpisania.
+043| Jednej linii nie może zabraknąć: ile wart jest żeton w pieniądzach.
+044| Piszemy ją w polu {c:web_precario_campo_rodape}, żeby nikt nie musiał pytać.
+045| Jako tytuł wpisujemy Festyn sąsiedzki, a pod nim datę.
+046| W polu {t:web_precario_formato} A4 na ladę, A3 do powieszenia.
+047| Są też karty stołowe, cztery na kartce, na krótkie listy.
+048| Można zmienić kolory i dodać logo stowarzyszenia.
+049| Po prawej zawsze widać kartkę, jaka wyjdzie. Bez niespodzianek.
+050| Przy kilku pozycjach litery rosną, przy wielu robią się kolumny.
+051| Gdy się podoba, kliknij {t:web_precario_pdf}.
+052| Jest też {t:web_precario_imagem}, dobry na czat grupy.
+053| Wiele osób przyjdzie już z decyzją, co zamówić.
+054| Wydrukuj kartkę, powieś i cofnij się o trzy kroki.
+055| Musisz mrużyć oczy? Usuń pozycje albo przejdź na A3.
+056| Impreza na dworze? Zalaminuj kartki. Jeden deszcz niszczy tusz.
+057| Zrób kopię na każdą ladę i jedną na początek kolejki.
+058| Przed sprzedażą jedzenia sprawdź też zasady miejsca imprezy.
+059| Po włączeniu wymyślonej waluty pojawiła się tu nowa część.
+060| Nazywa się {t:web_vales_titulo} i to nasze żetony z papieru.
+061| Wpisujemy nazwę w liczbie pojedynczej i ile żetonów wart jest kwitek.
+062| Robimy bony po 5 żetonów, które w kasie kosztują 2,50 euro.
+063| Potrzebne są też po 1, bo ceny 8 nie da się inaczej zapłacić.
+064| Najpierw te. Po 1 zrobimy potem, tak samo.
+065| Zmień tytuł lub kolor jednych, żeby nie mylić ich po ciemku.
+066| I dodajemy nazwę festynu, żeby nikt nie przynosił obcych bonów.
+067| Klikamy {t:web_vales_criar}.
+068| Jesteśmy w generatorze losów, z bonem już jako szablonem.
+069| Ta linia mówi, że na A4 mieści się 9 bonów.
+070| Zamawiamy numery od 1 do 450, czyli równo 50 kartek.
+071| Dwie kasy? Daj każdej swoją serię: A i B.
+072| Wpisz to w pole {t:web_prefixos}, a każda kasa ma swoje numery.
+073| My mamy jedną, więc pole zostaje puste.
+074| I wybieramy {t:modo_unico}, żeby wszystko było w jednym pliku.
+075| Nazywamy plik i klikamy {t:gerar}.
+076| Drukuj na kolorowym papierze, jeśli możesz. Trudniej pomylić.
+077| Potnij je i trzymaj po 50, w kolejności numerów.
+078| Po co numer na każdym bonie? Do rozliczeń.
+079| Niesprzedane pliki trzymaj z pieniędzmi, nigdy na ladzie.
+080| Kasa zaczęła od 1 i skończyła na 312? Sprzedano 312 bonów.
+081| Po 2,50 euro w kasie musi być 780 euro.
+082| Teraz trzecia rzecz: gdy płaci się w jednym miejscu, a odbiera w innym.
+083| Wracamy do cennika i zjeżdżamy do sekcji {t:web_etiquetas_titulo}.
+084| Etykieta na pozycję, z obrazkiem, nazwą i miejscem odbioru.
+085| W polu {c:web_etiquetas_zona} piszemy: napoje w barze, jedzenie w kuchni.
+086| Wybieramy, ile z każdej, a strona podaje liczbę kartek.
+087| Nie trzeba trafić od razu: można dodrukować w trakcie.
+088| Jeśli pozycja ma cenę, możesz ją pokazać na etykiecie albo ukryć.
+089| Zestaw daje etykietę na każdą pozycję, każda ze swoim miejscem.
+090| Hamburgera odbiera się w kuchni, a napój w barze.
+091| Etykiety wychodzą pogrupowane strefami, gotowe dla każdej ekipy.
+092| Pobieramy, drukujemy w rozmiarze rzeczywistym i tniemy po liniach.
+093| Przed otwarciem przećwiczcie: jeden kupuje, drugi obsługuje.
+094| Zobaczmy to na osobie, która przychodzi głodna.
+095| Czyta cennik w kolejce i decyduje przed kasą.
+096| Chce zestaw za 14 żetonów: dwa bony po 5 i cztery po 1.
+097| Zamienia pieniądze na bony i oddaje je za jedzenie.
+098| Dostaje etykiety, idzie do baru i kuchni, a kolejka idzie dalej.
+099| Uwaga: skreśl lub przedrzyj każdy zużyty bon.
+100| W barze i kuchni etykiety trafiają do pudełka.
+101| Na koniec liczysz je i wiesz, ile czego sprzedano.
+102| Te liczby są na wagę złota przy zakupach za rok.
+103| I zapisz pierwszy i ostatni numer sprzedany na każdej zmianie.
+104| W skrócie: krótki cennik, numerowane bony, etykiety z miejscem.
+105| W tej kolejności, bo bony i etykiety powstają z cennika.
+106| Poradnik o cenniku z linkiem na start jest w opisie.
+107| Na festynie jest też loteria? Na kanale jest film od początku do końca.
+108| Udanej zabawy.

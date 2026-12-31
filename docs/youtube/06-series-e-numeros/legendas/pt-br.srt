@@ -1,0 +1,579 @@
+1
+00:00:00,000 --> 00:00:04,106
+Quatro blocos de bilhetes,
+um para cada time do clube.
+
+2
+00:00:04,186 --> 00:00:07,988
+Cada bloco tem a sua letra
+e a sua cor: A, B, C e D.
+
+3
+00:00:08,068 --> 00:00:12,479
+Quando o dinheiro chega à mesa,
+ninguém pergunta de quem é.
+
+4
+00:00:12,559 --> 00:00:17,883
+Se um canhoto aparecer perdido no chão,
+também se sabe para quem devolver.
+
+5
+00:00:17,963 --> 00:00:23,211
+Isso se chama vender por séries,
+e neste vídeo você vai aprender.
+
+6
+00:00:23,291 --> 00:00:28,919
+Também vai aprender a tirar números
+da lista, e a criar bilhetes depois.
+
+7
+00:00:28,999 --> 00:00:34,247
+E no fim resolvemos o que quase
+todo mundo esquece: o sorteio.
+
+8
+00:00:34,327 --> 00:00:39,194
+Com séries, há quatro bilhetes
+com o número 27. Qual deles ganha?
+
+9
+00:00:39,274 --> 00:00:44,751
+Nosso exemplo é inventado:
+um clube de basquete, com quatro times.
+
+10
+00:00:44,831 --> 00:00:50,155
+Cada um vai vender os seus bilhetes,
+para pagar as viagens do ano.
+
+11
+00:00:50,235 --> 00:00:57,900
+A autorização já está resolvida. Se a
+sua não está, confira antes de vender.
+
+12
+00:00:58,400 --> 00:01:02,752
+Antes de mexer no gerador,
+é preciso fazer uma escolha.
+
+13
+00:01:02,832 --> 00:01:07,716
+A primeira opção é uma
+numeração só, de 1 a 400.
+
+14
+00:01:07,796 --> 00:01:13,656
+O time A leva do 1 ao 100, o B do
+101 ao 200, e assim por diante.
+
+15
+00:01:13,736 --> 00:01:18,886
+Não há números repetidos,
+e o sorteio é feito de uma vez só.
+
+16
+00:01:18,966 --> 00:01:24,559
+O problema é que o bilhete 154
+não diz a ninguém que é do time B.
+
+17
+00:01:24,639 --> 00:01:32,005
+A segunda são as séries: cada time tem
+do 1 ao 100, com a sua própria letra.
+
+18
+00:01:32,085 --> 00:01:38,831
+Dá para ver de quem é o bilhete, e cada
+time conta os seus sem fazer contas.
+
+19
+00:01:38,911 --> 00:01:44,770
+O problema é que os números se repetem,
+e o sorteio pede mais cuidado.
+
+20
+00:01:44,850 --> 00:01:50,887
+Se é um sorteio só e pouca gente
+vendendo, use a numeração única.
+
+21
+00:01:50,967 --> 00:01:57,092
+Se cada grupo presta contas à parte,
+ou tem um prêmio próprio, use séries.
+
+22
+00:01:57,172 --> 00:02:04,700
+Nosso clube quer comparar os times,
+por isso vamos de séries.
+
+23
+00:02:05,200 --> 00:02:10,740
+O desenho do bilhete já está escolhido.
+Isso ficou para outro vídeo.
+
+24
+00:02:10,820 --> 00:02:14,129
+Vamos direto ao passo 3, o dos números.
+
+25
+00:02:14,209 --> 00:02:19,750
+Digitamos de 1 até 100. É o que
+cada time vai ter, e não o total.
+
+26
+00:02:19,830 --> 00:02:26,114
+Agora o campo «Prefixo ou séries».
+Começamos com um só: a letra A e um hífen.
+
+27
+00:02:26,194 --> 00:02:31,073
+Olhe a folha: o primeiro
+bilhete agora é o A-0001.
+
+28
+00:02:31,153 --> 00:02:35,702
+E a letra também saiu no canhoto,
+ao lado do mesmo número.
+
+29
+00:02:35,782 --> 00:02:41,075
+O hífen não é obrigatório,
+mas separa bem a letra dos algarismos.
+
+30
+00:02:41,155 --> 00:02:45,868
+Acrescentamos as outras,
+separadas por vírgulas: B, C e D.
+
+31
+00:02:45,948 --> 00:02:50,745
+Veja o resumo: 400 números,
+em 4 PDFs e 80 folhas de papel.
+
+32
+00:02:50,825 --> 00:02:56,696
+É aqui que muita gente erra:
+quatro séries de 100 são 400 bilhetes.
+
+33
+00:02:56,776 --> 00:03:02,161
+Se tivéssemos digitado 400
+no campo, sairiam 1600.
+
+34
+00:03:02,661 --> 00:03:07,292
+O prefixo tem regras.
+Se eu digitar 5 A, o site recusa.
+
+35
+00:03:07,372 --> 00:03:13,078
+Ele não pode ter algarismos, que se
+confundiriam com o número do bilhete.
+
+36
+00:03:13,158 --> 00:03:19,360
+Se as suas turmas são o 5º A e o 5º B,
+use só letras, ou um nome curto.
+
+37
+00:03:19,440 --> 00:03:24,980
+Pode ter letras, espaço, ponto,
+hífen ou barra, até seis caracteres.
+
+38
+00:03:25,060 --> 00:03:30,022
+E pode ter até doze séries,
+todas diferentes umas das outras.
+
+39
+00:03:30,102 --> 00:03:35,900
+Um A maiúsculo e um a
+minúsculo contam como a mesma.
+
+40
+00:03:36,400 --> 00:03:40,840
+Agora ativamos «Uma cor para cada série».
+
+41
+00:03:41,340 --> 00:03:45,964
+Os números da série A ficaram
+vermelhos. Os da B vão sair azuis.
+
+42
+00:03:46,044 --> 00:03:51,035
+O site escolhe as cores, para
+se diferenciarem bem no papel.
+
+43
+00:03:51,115 --> 00:03:56,474
+A pré-visualização mostra a primeira
+série. As outras estão nos arquivos.
+
+44
+00:03:56,554 --> 00:04:01,839
+Se você tinha escolhido uma «Cor dos
+números», com séries ela não vale.
+
+45
+00:04:01,919 --> 00:04:06,102
+Vai imprimir em preto e branco?
+Então não confie nas cores.
+
+46
+00:04:06,182 --> 00:04:10,880
+Vermelho e azul podem dar o mesmo
+cinza. A letra aparece sempre.
+
+47
+00:04:10,960 --> 00:04:16,172
+Outra ideia é usar uma cor de
+papel diferente para cada time.
+
+48
+00:04:16,252 --> 00:04:21,500
+Fica bonito na mesa e
+não gasta mais tinta.
+
+49
+00:04:22,000 --> 00:04:27,182
+Há números que não queremos imprimir,
+e para isso serve «Saltar números».
+
+50
+00:04:27,262 --> 00:04:31,291
+Pode ser o 13, porque tem gente
+que não compra nem de graça.
+
+51
+00:04:31,371 --> 00:04:36,121
+Ou podem ser os últimos cinco,
+para guardar para os patrocinadores.
+
+52
+00:04:36,201 --> 00:04:41,095
+Digitamos 13, vírgula, 96 hífen 100.
+Um número solto e um intervalo.
+
+53
+00:04:41,175 --> 00:04:45,853
+Dá para digitar até cinquenta desses,
+sempre separados por vírgulas.
+
+54
+00:04:45,933 --> 00:04:50,611
+O resumo caiu para 376 números.
+São seis a menos em cada time.
+
+55
+00:04:50,691 --> 00:04:55,440
+Na folha, depois do 12 vem direto o 14.
+Não sobra nenhum espaço vazio.
+
+56
+00:04:55,520 --> 00:05:00,198
+Os números pulados valem para
+todas as séries, e não só para uma.
+
+57
+00:05:00,278 --> 00:05:04,884
+Eles também somem da lista de
+bilhetes e da folha de controle.
+
+58
+00:05:04,964 --> 00:05:09,786
+Anote quais você tirou.
+Vai precisar disso no dia do sorteio.
+
+59
+00:05:09,866 --> 00:05:16,700
+Quando os patrocinadores quiserem os
+deles, você imprime à parte, depois.
+
+60
+00:05:17,200 --> 00:05:22,722
+Há ainda duas opções que mudam o
+jeito como o número sai no bilhete.
+
+61
+00:05:22,802 --> 00:05:26,036
+A primeira se chama «De quanto em quanto».
+
+62
+00:05:26,116 --> 00:05:31,243
+Se digitar 2, os números vão de
+dois em dois: 0001, 0003, 0005.
+
+63
+00:05:31,323 --> 00:05:36,845
+Atenção: de 1 a 100 agora saem só
+50 bilhetes por time, até o 99.
+
+64
+00:05:36,925 --> 00:05:41,815
+A segunda é o «Sufixo», um texto
+que vem depois dos algarismos.
+
+65
+00:05:41,895 --> 00:05:46,234
+Com um hífen e um N, de Natal,
+o primeiro fica A-0001-N.
+
+66
+00:05:46,314 --> 00:05:51,362
+Serve para não confundir estes
+bilhetes com os da rifa de Páscoa.
+
+67
+00:05:51,442 --> 00:05:57,122
+Segue as regras do prefixo, sem
+algarismos, e é igual em todas as séries.
+
+68
+00:05:57,202 --> 00:06:03,039
+Um sufixo comprido pede mais espaço,
+então confira na pré-visualização.
+
+69
+00:06:03,119 --> 00:06:10,300
+O nosso clube não precisa de nenhuma
+das duas, e voltamos ao que estava.
+
+70
+00:06:10,800 --> 00:06:16,680
+Damos um nome aos arquivos
+e clicamos em «Gerar PDFs».
+
+71
+00:06:19,180 --> 00:06:23,787
+Saíram quatro PDFs, um para
+cada time, com a letra no nome.
+
+72
+00:06:23,867 --> 00:06:29,473
+Se uma série passar de 300 números,
+ela é dividida em mais de um arquivo.
+
+73
+00:06:29,553 --> 00:06:34,391
+Este aviso diz que a última folha
+de cada time não fica cheia.
+
+74
+00:06:34,471 --> 00:06:39,846
+Não é erro: 94 bilhetes não fecham
+folhas de cinco. Sobra um espaço.
+
+75
+00:06:39,926 --> 00:06:45,225
+Baixamos tudo em um ZIP e mandamos
+para cada time só o arquivo dele.
+
+76
+00:06:45,305 --> 00:06:50,066
+Ou imprimimos tudo no clube,
+e entregamos os blocos já cortados.
+
+77
+00:06:50,146 --> 00:06:54,753
+Nos dois casos, anote quem
+recebeu cada bloco, e em que dia.
+
+78
+00:06:54,833 --> 00:06:59,978
+A «Folha de controle» segue a mesma
+ordem: primeiro a A, depois a B.
+
+79
+00:07:00,058 --> 00:07:05,050
+E em «Exportar lista» há uma coluna
+com a série, boa para filtrar.
+
+80
+00:07:05,130 --> 00:07:12,700
+No fim, cada time entrega três coisas:
+dinheiro, canhotos e a sua folha.
+
+81
+00:07:13,200 --> 00:07:17,196
+O time B vendeu tudo em
+duas semanas. E agora?
+
+82
+00:07:17,276 --> 00:07:22,207
+Volte ao gerador com o mesmo
+desenho e peça só o que falta.
+
+83
+00:07:22,287 --> 00:07:29,001
+De 101 a 150, com um prefixo só, o B.
+Apague o que estava em «Saltar números».
+
+84
+00:07:29,081 --> 00:07:35,116
+Nunca imprima de 1 a 100 de novo:
+ficaria com bilhetes repetidos na rua.
+
+85
+00:07:35,196 --> 00:07:40,976
+Dois donos para o mesmo número é o
+pior que pode acontecer numa rifa.
+
+86
+00:07:41,056 --> 00:07:47,430
+Se um bilhete estragar, não dê o
+número a outra pessoa. Risque na folha.
+
+87
+00:07:47,510 --> 00:07:54,700
+Essa impressão extra muda o total,
+então avise já quem cuida do sorteio.
+
+88
+00:07:55,200 --> 00:08:00,876
+Voltando à pergunta do início:
+há quatro bilhetes com o número 27.
+
+89
+00:08:00,956 --> 00:08:06,284
+A página «Sorteio» sorteia números,
+e não sabe nada de letras.
+
+90
+00:08:06,364 --> 00:08:10,819
+Se sair o 27, falta saber
+se é o A, o B, o C ou o D.
+
+91
+00:08:10,899 --> 00:08:17,622
+Há dois jeitos certos de resolver,
+e os dois se anunciam antes de vender.
+
+92
+00:08:17,702 --> 00:08:23,901
+O primeiro: um prêmio por time,
+e um sorteio separado para cada série.
+
+93
+00:08:23,981 --> 00:08:29,832
+Cada sorteio tem o seu código público,
+obtido em um horário diferente.
+
+94
+00:08:29,912 --> 00:08:36,286
+Com o mesmo código e os mesmos números,
+os quatro dariam o mesmo resultado.
+
+95
+00:08:36,366 --> 00:08:41,432
+Em cada um, tire só os bilhetes
+que aquele time não vendeu.
+
+96
+00:08:41,512 --> 00:08:47,449
+O segundo serve quando há um só
+prêmio para todo mundo: uma tabela.
+
+97
+00:08:47,529 --> 00:08:53,642
+A fica com os números de 1 a 100,
+B de 101 a 200, C até 300, D até 400.
+
+98
+00:08:53,722 --> 00:08:59,224
+Os cinquenta que o B pediu depois
+vão para o fim, do 401 ao 450.
+
+99
+00:08:59,304 --> 00:09:05,329
+O sorteio é de 1 a 450, e aí se lê a
+tabela. Se sair o 227, ganha o C-0027.
+
+100
+00:09:05,409 --> 00:09:11,521
+E se sair o 401, ganha o B-0101.
+Teste dois ou três antes do dia.
+
+101
+00:09:11,601 --> 00:09:17,626
+Em «Saltar números», digite os números
+da tabela que não foram vendidos.
+
+102
+00:09:17,706 --> 00:09:23,469
+E os que você tirou no início:
+o 13 é o 13, o 113, o 213 e o 313.
+
+103
+00:09:23,549 --> 00:09:29,313
+Coloque a tabela ao lado da mesa,
+antes de pedir o código do sorteio.
+
+104
+00:09:29,393 --> 00:09:35,069
+Assim, qualquer pessoa consegue
+refazer o caminho até o vencedor.
+
+105
+00:09:35,149 --> 00:09:41,174
+Se imprimiu de dois em dois, digite
+o mesmo em «De quanto em quanto».
+
+106
+00:09:41,254 --> 00:09:47,900
+Assim nunca sai um número que
+não está em nenhum bilhete.
+
+107
+00:09:48,400 --> 00:09:50,172
+Vamos organizar as ideias.
+
+108
+00:09:50,252 --> 00:09:55,344
+Uma rifa só e um prêmio só?
+A numeração única é o mais simples.
+
+109
+00:09:55,424 --> 00:09:59,511
+Dá menos trabalho para explicar,
+e menos ainda para sortear.
+
+110
+00:09:59,591 --> 00:10:04,837
+Vários grupos com contas separadas?
+Uma letra e uma cor para cada um.
+
+111
+00:10:04,917 --> 00:10:10,163
+Leia o resumo antes de gerar, porque
+o total é multiplicado pelas séries.
+
+112
+00:10:10,243 --> 00:10:14,794
+Se tirar números, guarde a lista
+junto com a folha de controle.
+
+113
+00:10:14,874 --> 00:10:19,733
+E escolha como vai sortear antes
+de vender o primeiro bilhete.
+
+114
+00:10:19,813 --> 00:10:25,213
+O guia sobre numeração está na
+descrição, com o link do gerador.
+
+115
+00:10:25,293 --> 00:10:30,462
+Se quiser ver o sorteio com calma,
+há um vídeo só sobre isso no canal.
+
+116
+00:10:30,542 --> 00:10:35,556
+E se ainda não tem o desenho do
+bilhete, também já falamos disso.
+
+117
+00:10:35,636 --> 00:10:40,300
+Boas vendas, e que vença o melhor time.

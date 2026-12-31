@@ -1,0 +1,106 @@
+001| Te dwa losy powstały bez Canvy i bez programu graficznego.
+002| Lewy zajął dwie minuty, prawy dziesięć.
+003| Pierwszy to gotowy wzór, w którym wpisuje się tylko tekst.
+004| Drugi powstał kawałek po kawałku, w edytorze na samej stronie.
+005| Zrobimy oba do końca, żebyś wiedział, który ci pasuje.
+006| Przykład jest zmyślony: schronisko dla zwierząt musi naprawić dach.
+007| Będzie duża loteria, od drzwi do drzwi, i mała, na kolacji.
+008| Duża się spieszy. Mała wymaga losu z własnym wzorem.
+009| Chcesz tylko wiedzieć, co wybrać? Krótka odpowiedź jest na końcu.
+010| Przed sprzedażą schronisko spytało w urzędzie gminy o zezwolenie.
+011| Przepisy różnią się w różnych miejscach, więc zrób to samo.
+012| Zacznijmy od dużej. W generatorze otwieramy tę opcję w kroku 1:
+013| {t:web_galeria}.
+014| Jest 25 wzorów: święta, Wielkanoc, letnie festyny, szkoła i piłka nożna.
+015| Są też takie do wszystkiego, z niewielką ozdobą.
+016| Wybierz według okazji i nie przejmuj się kolorami: zaraz je zmienimy.
+017| Dla schroniska bierzemy ten, który nazywa się Solidária.
+018| Pomyśl o drukarce: jasne tło zużywa mniej tuszu niż ciemne.
+019| W polu {t:web_galeria_tamanho} są trzy rozmiary: 5, 8 lub 10.
+020| Przy 5 los jest długi, a linie na nazwisko szerokie.
+021| Przy 10 jest mniejszy, ale zużywa o połowę mniej papieru.
+022| Ten z 8 jest pośrodku i trochę wyższy.
+023| 250 losów do sprzedaży po domach. Bierzemy 10 i wystarczy 25 kartek.
+024| Teraz teksty. Tytuł to Loteria Łapek, a pod nim nazwa schroniska.
+025| Próbka zmienia się, gdy piszesz. Co widzisz, to wyjdzie.
+026| Nagród może być od 3 do 10. Im więcej, tym mniejsze litery.
+027| Dajemy trzy: weekend na wsi, kolację i kosz owoców.
+028| Wybieramy datę losowania i wpisujemy cenę losu.
+029| Zostawisz wszystko puste? Strona spyta, czy dać teksty przykładowe.
+030| Przeczytaj to pytanie. Nikt nie chce sprzedawać zmyślonych nagród.
+031| Spójrz: numer jest już dwa razy, na odcinku i na większej części.
+032| Linie na nazwisko i telefon też są gotowe.
+033| Odcinek, czyli lewa część, zostaje u sprzedawcy.
+034| Wygląda dobrze. Klikamy {t:web_galeria_usar}.
+035| Wzór stał się twoim szablonem, a krok 2 jest gotowy.
+036| Teraz nadamy mu charakter schroniska.
+037| W polu {t:web_cor_numeros} wybieramy ciemny błękit, kolor logo.
+038| Unikaj żółtego i jasnego pomarańczu, źle się je czyta wieczorem.
+039| A przy druku czarno-białym zostaw ten kolor bez zmian.
+040| Potem dodajemy {c:web_logotipo}. PNG albo JPG, do 2 MB.
+041| Najlepszy jest PNG bez tła, bo nie zostaje biały kwadrat.
+042| Pozycja jest automatyczna: strona szuka wolnego miejsca na losie.
+043| Możesz wybrać jeden z czterech rogów i powiększyć lub zmniejszyć obraz.
+044| Obraz pojawia się na każdym losie, nie tylko na pierwszym.
+045| Zasłania numer? Pojawi się ostrzeżenie. Zmniejsz go lub zmień róg.
+046| Nigdy tego nie przepuść: los z zasłoniętym numerem jest nic niewart.
+047| Teraz numery: od 1 do 250. Podsumowanie mówi: 25 kartek.
+048| Włączamy też opcję {t:web_marcas}: pokazuje, gdzie ciąć.
+049| Otwieramy podgląd i czytamy jeden los od początku do końca.
+050| Nazwa dobrze napisana? Data się zgadza? A cena?
+051| Nazywamy plik, klikamy {t:gerar} i pobieramy.
+052| Gotowe. Od początku do teraz minęło kilka minut.
+053| Jeśli to wystarczy, możesz wyłączyć film i iść drukować.
+054| Ale jednego te wzory nie pozwalają: przestawiać elementów.
+055| Na kolację schronisko chce los ze zdjęciem swojego psa.
+056| Pod galerią jest link, a tam {t:web_editor}.
+057| Edytor otwiera się z gotowym losem, co oszczędza dużo pracy.
+058| Ma tytuł, dwie nagrody, datę, numer i odcinek.
+059| Każda rzecz to element, a każdy zmienia się osobno.
+060| To tylko teksty, prostokąty, linie, obrazy i numer. Nic więcej.
+061| Klikamy tytuł i obok zmieniamy tekst, rozmiar i kolor.
+062| Piszemy Kolacja na dach i trochę powiększamy litery.
+063| Tak samo z nazwą schroniska, nagrodami i datą.
+064| Aby przesunąć element, po prostu go przeciągnij.
+065| Na telefonie wybierz element z tej listy, zamiast w niego celować.
+066| Brakuje trzeciej nagrody. Wybieramy drugą i klikamy przycisk:
+067| {t:web_editor_duplicar}. Kopia pojawia się obok, zostaje zmienić tekst.
+068| Teraz zdjęcie psa, przyciskiem obrazu.
+069| Tu limit to 1 MB, więc użyj małego zdjęcia.
+070| Zasłania tekst? Klikaj {t:web_editor_tras}, aż będzie dobrze.
+071| Elementy leżą jak kartki na stole: jedne na drugich.
+072| Na koniec wybieramy prostokąt odcinka i dajemy mu inny kolor.
+073| Dwa, trzy kolory wystarczą. Los czyta się w ręku, często w pośpiechu.
+074| Pomyłka? {t:web_editor_desfazer} cofa, po jednym kroku.
+075| W edytorze jest jedna zasada, której nie wolno złamać.
+076| 0001 ma być raz, a jeśli los ma odcinek, dwa razy.
+077| To właśnie generator zamieni na prawdziwe numery.
+078| Zobacz, co się stanie, gdy dodam trzeci numer.
+079| Pojawia się komunikat i przycisk użycia wzoru przestaje działać.
+080| Usuwamy nadmiarowy numer i wszystko wraca do normy.
+081| W innych tekstach uważaj na cyfry zaczynające się od zera.
+082| Telefon z 000 w środku myli się z numerem losu.
+083| Wpisz go łącznie, bez spacji, i problem znika.
+084| Los gotowy. Klikamy {t:web_galeria_usar}.
+085| Wracamy do generatora, a dalej już znasz drogę.
+086| W kroku 1 jest nasz wzór, a krok 2 jest już gotowy.
+087| To 120 losów, po pięć na kartce. Czyli 24 kartki.
+088| Włączamy opcję {t:web_marcas}, nazywamy plik i generujemy.
+089| Skoro to kosztowało pracę, klikamy {t:web_guardados_guardar}.
+090| Wszystko zostaje w przeglądarce, na kolejną kolację.
+091| Wydrukuj kartkę w 100 procentach, bez dopasowania, i wytnij los.
+092| Teraz okaże się, czy zdjęcie wyszło ciemne lub nieostre.
+093| Czytaj na wyciągnięcie ręki. Nie da się? Litery są za małe.
+094| To który jest dla ciebie?
+095| Galeria, gdy się spieszysz albo chcesz tylko wpisać i wydrukować.
+096| Zmieniasz tekst, kolor numerów i logo, i dziś masz losy.
+097| To wystarcza większości loterii i nie ma w tym nic złego.
+098| Edytor, gdy chcesz przestawiać elementy albo dodać zdjęcie.
+099| Zawsze zaczynaj od przykładu, nie od pustej kartki.
+100| Licz dziesięć minut i jeszcze kilka, żeby komuś pokazać.
+101| Druga osoba od razu widzi błąd, którego my już nie widzimy.
+102| Nie wiesz? Zacznij od galerii. Po dwóch minutach wiesz, czy wystarczy.
+103| Tak czy inaczej numer jest na odcinku i na losie, zawsze ten sam.
+104| W opisie jest strona ze wszystkimi wzorami, według okazji.
+105| Gdy losy będą gotowe, zobacz, jak je dobrze drukować i ciąć.
+106| To następny film. Do zobaczenia.

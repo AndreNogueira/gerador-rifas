@@ -1,0 +1,541 @@
+1
+00:00:00,000 --> 00:00:03,446
+A que horas é? Onde é?
+E no sábado também há?
+
+2
+00:00:03,526 --> 00:00:08,539
+Quem organiza uma festa responde
+a isto dezenas de vezes por dia.
+
+3
+00:00:08,619 --> 00:00:13,631
+Duas folhas de papel respondem por si:
+um cartaz e um calendário.
+
+4
+00:00:13,711 --> 00:00:19,194
+O cartaz chama as pessoas. O calendário
+diz-lhes o que há em cada hora.
+
+5
+00:00:19,274 --> 00:00:24,600
+Vamos fazer os dois no Gerador de
+Rifas, no browser, sem criar conta.
+
+6
+00:00:24,680 --> 00:00:31,900
+O exemplo é inventado: a feira do
+livro de uma biblioteca, com três dias.
+
+7
+00:00:32,400 --> 00:00:37,317
+Antes do computador, faça uma
+lista com tudo o que vai acontecer.
+
+8
+00:00:37,397 --> 00:00:42,929
+Para cada coisa, quatro respostas:
+o quê, em que dia, a que horas e onde.
+
+9
+00:00:43,009 --> 00:00:48,079
+Pergunte a cada grupo quanto tempo
+precisa para montar e desmontar.
+
+10
+00:00:48,159 --> 00:00:53,614
+É esse tempo que quase sempre fica
+esquecido, e que atrasa a tarde toda.
+
+11
+00:00:53,694 --> 00:00:57,458
+Se faltar uma resposta,
+telefone já a quem a sabe.
+
+12
+00:00:57,538 --> 00:01:02,609
+É mais fácil mudar uma linha a
+lápis do que trinta cartazes na rua.
+
+13
+00:01:02,689 --> 00:01:06,760
+A nossa feira tem dois sítios:
+o auditório e o jardim.
+
+14
+00:01:06,840 --> 00:01:13,411
+Há uma hora do conto, uma oficina,
+um concerto e o sorteio da rifa.
+
+15
+00:01:13,491 --> 00:01:19,099
+Começamos pelo calendário, porque é
+ele que mostra se o programa funciona.
+
+16
+00:01:19,179 --> 00:01:24,520
+Só depois tiramos dele o
+melhor para pôr no cartaz.
+
+17
+00:01:24,600 --> 00:01:28,010
+A página chama-se
+«Calendário de atividades».
+
+18
+00:01:28,090 --> 00:01:32,585
+A primeira escolha é entre uma
+semana tipo e dias com data.
+
+19
+00:01:32,665 --> 00:01:38,014
+A semana tipo serve para o que se
+repete, como os treinos de um clube.
+
+20
+00:01:38,094 --> 00:01:42,900
+A feira acontece uma vez só,
+por isso escolhemos dias com data.
+
+21
+00:01:42,980 --> 00:01:48,328
+Se o programa ainda pode mudar,
+comece na mesma: aqui tudo se corrige.
+
+22
+00:01:48,408 --> 00:01:52,128
+Acertamos as três datas:
+sexta, sábado e domingo.
+
+23
+00:01:52,208 --> 00:01:56,006
+Se precisar de mais,
+há o botão «Acrescentar dia».
+
+24
+00:01:56,086 --> 00:02:00,891
+Aparecem já com o dia da semana,
+para ninguém se enganar a ler.
+
+25
+00:02:00,971 --> 00:02:05,157
+Cada dia pode ter um nome.
+A sexta é o dia das escolas.
+
+26
+00:02:05,237 --> 00:02:11,700
+E se um dia for feriado, esta
+caixa marca que não há atividades.
+
+27
+00:02:12,200 --> 00:02:18,071
+Agora as atividades. A primeira é a hora
+do conto, das dez às onze, no jardim.
+
+28
+00:02:18,151 --> 00:02:22,953
+Acontece nos três dias, por isso
+marcamos os três aqui em baixo.
+
+29
+00:02:23,033 --> 00:02:28,446
+O fim é opcional, mas ajuda os pais
+a saber quando vêm buscar os filhos.
+
+30
+00:02:28,526 --> 00:02:33,634
+Escreve-se uma vez e aparece três.
+É a grande vantagem desta página.
+
+31
+00:02:33,714 --> 00:02:37,601
+À direita, a folha vai-se
+compondo enquanto escreve.
+
+32
+00:02:37,681 --> 00:02:41,950
+Com «Acrescentar atividade»
+juntamos a oficina de sábado.
+
+33
+00:02:42,030 --> 00:02:47,061
+Se ainda não sabe a hora certa,
+pode dizer só de manhã ou de tarde.
+
+34
+00:02:47,141 --> 00:02:50,113
+Nós sabemos: das 15 às 17, no auditório.
+
+35
+00:02:50,193 --> 00:02:56,804
+Falta o concerto, também no sábado,
+às quatro e meia, no auditório.
+
+36
+00:02:57,304 --> 00:03:02,564
+E aqui está um aviso: a oficina e o
+concerto cruzam-se no mesmo local.
+
+37
+00:03:02,644 --> 00:03:07,905
+O auditório teria uma oficina com
+tesouras e uma banda a montar o som.
+
+38
+00:03:07,985 --> 00:03:11,490
+Na folha de papel ninguém
+tinha reparado nisto.
+
+39
+00:03:11,570 --> 00:03:16,297
+Passamos o concerto para as cinco
+e meia, e o aviso desaparece.
+
+40
+00:03:16,377 --> 00:03:22,171
+Fica meia hora entre os dois, para
+arrumar as mesas e afinar os instrumentos.
+
+41
+00:03:22,251 --> 00:03:27,130
+O aviso só aparece se escrever o
+local da mesma maneira nas duas.
+
+42
+00:03:27,210 --> 00:03:32,013
+Por isso, decida já como se chama
+cada sítio, e não mude a meio.
+
+43
+00:03:32,093 --> 00:03:36,285
+Por fim, o sorteio da rifa,
+no domingo às seis da tarde.
+
+44
+00:03:36,365 --> 00:03:42,900
+Ligamos «Em destaque», porque é o
+momento que ninguém quer perder.
+
+45
+00:03:43,400 --> 00:03:47,985
+Escolhemos um desenho e escrevemos
+o título: Feira do Livro.
+
+46
+00:03:48,065 --> 00:03:52,261
+Em «Disposição» há duas
+maneiras de arrumar o programa.
+
+47
+00:03:52,341 --> 00:03:57,159
+A lista mostra um dia a seguir
+ao outro. Lê-se como uma ementa.
+
+48
+00:03:57,239 --> 00:04:02,057
+A grelha põe os dias lado a lado
+e as horas de cima para baixo.
+
+49
+00:04:02,137 --> 00:04:07,655
+Com poucas atividades, a lista é mais
+clara. Com muitas, a grelha ajuda.
+
+50
+00:04:07,735 --> 00:04:11,931
+A nossa feira tem poucas,
+por isso ficamos com a lista.
+
+51
+00:04:12,011 --> 00:04:16,985
+Falta escolher o papel, e isso
+depende de onde a folha vai ficar.
+
+52
+00:04:17,065 --> 00:04:21,728
+Em A3 cola-se à entrada.
+Em A5 cabe na mão de cada visitante.
+
+53
+00:04:21,808 --> 00:04:27,092
+Pode esconder a hora de fim ou o local,
+se a folha ficar muito cheia.
+
+54
+00:04:27,172 --> 00:04:31,835
+Antes de guardar, leia o programa
+em voz alta a outra pessoa.
+
+55
+00:04:31,915 --> 00:04:36,033
+Os erros que os olhos já não
+veem, os ouvidos apanham.
+
+56
+00:04:36,113 --> 00:04:42,900
+Está pronto. Carregamos em
+«Descarregar PDF» e guardamos o ficheiro.
+
+57
+00:04:44,400 --> 00:04:49,284
+Um parêntesis, para quem não tem
+uma festa, mas um horário fixo.
+
+58
+00:04:49,364 --> 00:04:54,404
+Um clube, uma catequese, um centro
+de dia ou uma escola de música.
+
+59
+00:04:54,484 --> 00:04:59,135
+Escolha «Semana tipo» e, em vez
+de datas, tem dias da semana.
+
+60
+00:04:59,215 --> 00:05:04,720
+O treino dos mais novos é às segundas,
+quartas e sextas, às seis e meia.
+
+61
+00:05:04,800 --> 00:05:10,072
+O dos mais velhos fica para as terças
+e quintas, uma hora mais tarde.
+
+62
+00:05:10,152 --> 00:05:14,106
+São duas atividades escritas,
+e a semana está feita.
+
+63
+00:05:14,186 --> 00:05:18,992
+Aqui a grelha ganha à lista:
+vê-se logo que horas estão livres.
+
+64
+00:05:19,072 --> 00:05:24,603
+Imprime-se em setembro e
+fica na parede até ao verão.
+
+65
+00:05:24,683 --> 00:05:28,120
+Voltemos à feira do livro.
+
+66
+00:05:28,200 --> 00:05:32,166
+Agora o cartaz, e aqui a
+regra é outra: dizer pouco.
+
+67
+00:05:32,246 --> 00:05:35,901
+A tentação é copiar o
+programa todo. Não o faça.
+
+68
+00:05:35,981 --> 00:05:41,737
+Quem passa na rua olha três segundos.
+Tem de perceber o quê, quando e onde.
+
+69
+00:05:41,817 --> 00:05:47,339
+São os quatro primeiros campos:
+título, subtítulo, data e hora, e local.
+
+70
+00:05:47,419 --> 00:05:53,175
+Se não escrever nada, a página mostra
+um exemplo. Não o imprima por engano.
+
+71
+00:05:53,255 --> 00:05:59,011
+Feira do Livro. Biblioteca do Vale.
+De sexta a domingo, das 10 às 19 horas.
+
+72
+00:05:59,091 --> 00:06:03,758
+Em «Programa» pomos só três coisas,
+as que trazem mais gente.
+
+73
+00:06:03,838 --> 00:06:08,738
+A hora do conto, o concerto e o
+sorteio, cada um com a sua hora.
+
+74
+00:06:08,818 --> 00:06:14,184
+O resto está no calendário, à entrada.
+O cartaz não tem de dizer tudo.
+
+75
+00:06:14,264 --> 00:06:20,900
+E numa linha livre escrevemos o
+que mais perguntam: entrada livre.
+
+76
+00:06:21,400 --> 00:06:26,576
+Escolha o mesmo desenho do calendário,
+para se ver que é a mesma festa.
+
+77
+00:06:26,656 --> 00:06:30,056
+As duas folhas vão estar
+juntas na mesma porta.
+
+78
+00:06:30,136 --> 00:06:34,646
+Pode mudar as três cores e juntar
+o logótipo de quem organiza.
+
+79
+00:06:34,726 --> 00:06:38,866
+Também pode pôr uma fotografia
+sua a cobrir o fundo todo.
+
+80
+00:06:38,946 --> 00:06:43,234
+A fotografia só entra no ficheiro.
+O site não fica com ela.
+
+81
+00:06:43,314 --> 00:06:48,416
+Escolha uma com pouco pormenor,
+e só se tiver autorização para a usar.
+
+82
+00:06:48,496 --> 00:06:51,970
+Na nossa, o desenho chega.
+Tiramos a fotografia.
+
+83
+00:06:52,050 --> 00:06:56,412
+Falta uma coisa pequena e muito
+útil: «Ligação (para o QR)».
+
+84
+00:06:56,492 --> 00:07:01,890
+Colamos o endereço da página da
+biblioteca, e o cartaz ganha um código QR.
+
+85
+00:07:01,970 --> 00:07:06,702
+Em «Legenda da ligação» dizemos
+o que lá está: programa completo.
+
+86
+00:07:06,782 --> 00:07:11,514
+Assim, quem quiser saber mais não
+precisa de decorar um endereço.
+
+87
+00:07:11,594 --> 00:07:16,500
+Um código sem explicação
+quase ninguém o abre.
+
+88
+00:07:17,000 --> 00:07:21,534
+O cartaz sai em A4, A3 ou A2,
+e a letra cresce com o papel.
+
+89
+00:07:21,614 --> 00:07:26,069
+Guarde o PDF para a impressão
+e a imagem para o telemóvel.
+
+90
+00:07:26,149 --> 00:07:30,917
+O A4 imprime-se em casa.
+O A3 e o A2, numa loja de fotocópias.
+
+91
+00:07:30,997 --> 00:07:36,782
+Se for para a rua, peça papel grosso
+ou meta a folha numa capa de plástico.
+
+92
+00:07:36,862 --> 00:07:41,864
+Imprima um em A4 e cole-o numa porta.
+Lê-se do outro lado da rua?
+
+93
+00:07:41,944 --> 00:07:46,869
+Aponte o telemóvel ao código e
+confirme que abre a página certa.
+
+94
+00:07:46,949 --> 00:07:51,170
+Faça este teste em papel.
+No ecrã, tudo parece legível.
+
+95
+00:07:51,250 --> 00:07:56,878
+Peça a alguém que não ajudou a organizar
+para lhe dizer quando é a feira.
+
+96
+00:07:56,958 --> 00:08:01,335
+Para as redes e para os grupos,
+use «Descarregar imagem».
+
+97
+00:08:01,415 --> 00:08:05,636
+Mande a imagem uma semana
+antes e outra vez na véspera.
+
+98
+00:08:05,716 --> 00:08:10,875
+Quinze cartazes bem colocados valem
+mais do que cinquenta ao acaso.
+
+99
+00:08:10,955 --> 00:08:16,270
+Escolha sítios onde as pessoas param:
+a padaria, a escola, a paragem.
+
+100
+00:08:16,350 --> 00:08:23,715
+Antes de colar na rua, pergunte se é
+preciso autorização para aquele sítio.
+
+101
+00:08:24,215 --> 00:08:28,827
+Agora, quando o telefone tocar,
+a resposta já está na porta.
+
+102
+00:08:28,907 --> 00:08:33,597
+E pronto: um cartaz para chamar,
+um calendário para orientar.
+
+103
+00:08:33,677 --> 00:08:38,367
+Faça primeiro o calendário,
+mesmo que só vá mostrar o cartaz.
+
+104
+00:08:38,447 --> 00:08:42,589
+Foi ele que nos mostrou o
+concerto em cima da oficina.
+
+105
+00:08:42,669 --> 00:08:47,828
+Se uma hora mudar, corrija as duas
+folhas e troque as que já colou.
+
+106
+00:08:47,908 --> 00:08:52,911
+Quando a festa acabar, tire os
+cartazes da rua. A terra agradece.
+
+107
+00:08:52,991 --> 00:08:56,977
+As ligações para as duas
+páginas estão na descrição.
+
+108
+00:08:57,057 --> 00:09:02,138
+E se a sua festa tem comida,
+veja o vídeo do preçário e dos vales.
+
+109
+00:09:02,218 --> 00:09:04,500
+Boa festa.

@@ -1,0 +1,33 @@
+QR Codes on Raffle Tickets: How to Add Them, What They Confirm
+How to put a QR code on every raffle ticket, where to place it, what the raffle identifier is for, and what people see when they scan it.
+
+Create the tickets: https://gerador-rifas.onrender.com/en/criar
+Guide to numbering tickets: https://gerador-rifas.onrender.com/en/como-numerar-bilhetes-de-rifa
+Frequently asked questions: https://gerador-rifas.onrender.com/en/perguntas-frequentes
+
+Chapters
+0:00 The little square in the corner
+0:38 What the code confirms
+2:02 What the code does not prove
+2:46 Prepare the ticket
+3:46 Turn on the QR and choose its place
+5:02 The raffle identifier
+6:08 Create the tickets
+7:20 Test it on paper
+8:25 Explain it to buyers
+9:23 On the day of the draw
+9:58 Before you print them all
+
+What you need to know
+- the QR works with templates of a single ticket, repeated on the sheet;
+- with QR, the limit is 10,000 numbers per request;
+- the page confirms that the code was issued by the site for that ticket;
+- it does not prove the ticket was paid for or that it won, and a copy shows the same code;
+- keep the raffle identifier: you need it to reprint.
+
+Ask your local authority whether your raffle needs a permit. Rules vary, and this video is not legal advice.
+
+The choir and the prizes in this video are made up.
+Subtitles in 23 languages. They are translations still waiting for a native speaker's review: if you spot a mistake, tell us in the comments.
+
+#raffle #qrcode #raffletickets

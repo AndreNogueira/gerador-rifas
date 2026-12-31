@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "De momento no hay un contacto público.",
     "contacto_pagina_com": "Para dudas, errores o sugerencias, escriba a {email}. ¿Representa a una asociación, un ayuntamiento o una imprenta? Escríbanos también.",
     "contacto_pagina_sem": "De momento no hay un contacto público. Puede dejar un comentario en el sitio; los comentarios son públicos, así que no escriba allí datos de contacto.",
-    "atualizado": "26 de diciembre de 2026",
+    "atualizado": "31 de diciembre de 2026",
 }
 
 AVISO = ("Versión provisional, pendiente de revisión con apoyo jurídico. Si algo de aquí difiere de lo que hace el servicio, pídanos que lo corrijamos. "
@@ -50,7 +50,8 @@ TEXTOS = {
                             "Para saber cómo se usa el servicio registramos recuentos: cuántas visitas, generaciones y descargas, el idioma y el tema elegidos y el tipo de pantalla. "
                             "También registramos el país de la visita (solo el código, por ejemplo «PT»), que la red del alojamiento deduce de la dirección IP; la propia IP no la guardamos. Nunca registramos direcciones IP, nombres de archivos, el contenido de los archivos ni la identificación completa del navegador.",
                             "La dirección IP se usa solo en memoria, unos instantes, para limitar el número de pedidos por minuto, y no la guardamos. El proveedor de alojamiento "
-                            "(Render, en Fráncfort, Unión Europea) puede registrar direcciones IP en sus registros técnicos."]},
+                            "(Render, en Fráncfort, Unión Europea) puede registrar direcciones IP en sus registros técnicos.",
+                            "En las credenciales, diplomas y tarjetas de mesa, la lista de nombres y los textos se envían al servidor solo para hacer el PDF y no se guardan. En los recuentos solo entra el diseño elegido y cuántos nombres había, por tramos."]},
             {"titulo": "En su navegador",
              "paragrafos": ["Guardamos en su navegador (almacenamiento local) sus preferencias: el idioma, el tema visual, el modo claro u oscuro y los últimos valores del formulario. "
                             "Para no repetir el trabajo de un año a otro, el archivo de dígitos también puede quedar guardado en su navegador (nunca en nuestro servidor); «Borrar todo» lo elimina. "

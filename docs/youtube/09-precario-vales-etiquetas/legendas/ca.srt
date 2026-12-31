@@ -1,0 +1,531 @@
+1
+00:00:00,000 --> 00:00:05,096
+Dissabte al vespre, la parada plena, i
+la pregunta de sempre: quant val l'aigua?
+
+2
+00:00:05,176 --> 00:00:09,397
+Qui atén no sent,
+fa comptes de cap i busca canvi.
+
+3
+00:00:09,477 --> 00:00:12,167
+I mentrestant la cua no avança.
+
+4
+00:00:12,247 --> 00:00:16,030
+En aquest vídeo ho resolem
+amb tres coses de paper.
+
+5
+00:00:16,110 --> 00:00:21,643
+Una llista de preus que es llegeix
+de lluny, vals numerats i etiquetes.
+
+6
+00:00:21,723 --> 00:00:26,163
+Tot al Generador de Rifes,
+al navegador, sense crear compte.
+
+7
+00:00:26,243 --> 00:00:32,700
+L'exemple és inventat: la Festa de
+la Plaça, organitzada pels veïns.
+
+8
+00:00:33,200 --> 00:00:36,853
+Abans d'escriure preus,
+cal prendre una decisió.
+
+9
+00:00:36,933 --> 00:00:41,730
+Cada parada cobra en diners, o hi
+ha una sola caixa que ven fitxes?
+
+10
+00:00:41,810 --> 00:00:47,368
+Amb diners a cada parada,
+cal canvi i confiança a totes.
+
+11
+00:00:47,448 --> 00:00:53,006
+Amb fitxes, els diners són en un
+sol lloc, amb una o dues persones.
+
+12
+00:00:53,086 --> 00:00:58,110
+Qui serveix només rep vals.
+No torna canvi, i té les mans netes.
+
+13
+00:00:58,190 --> 00:01:02,606
+En una festa petita, amb una sola
+parada, amb diners n'hi ha prou.
+
+14
+00:01:02,686 --> 00:01:08,168
+A la Festa de la Plaça hi ha bar i
+cuina, així que triem les fitxes.
+
+15
+00:01:08,248 --> 00:01:13,958
+Però cal una regla: què passa amb
+les que sobren al final de la nit?
+
+16
+00:01:14,038 --> 00:01:19,672
+Es poden tornar a la caixa fins a
+una hora, per exemple. Apunteu-ho.
+
+17
+00:01:19,752 --> 00:01:25,082
+Qui compra ho ha de saber abans
+de canviar els diners, no després.
+
+18
+00:01:25,162 --> 00:01:32,300
+Cada fitxa val 50 cèntims.
+Així quasi tots els preus quadren.
+
+19
+00:01:32,800 --> 00:01:35,664
+Comencem a dalt, a «Ocasió i tema».
+
+20
+00:01:35,744 --> 00:01:41,629
+En triar una festa, el web proposa
+el disseny i una primera llista.
+
+21
+00:01:41,709 --> 00:01:46,309
+A sota hi ha el catàleg:
+begudes, menjar, dolços i jocs.
+
+22
+00:01:46,389 --> 00:01:50,613
+Cliquem el que vendrem i
+traiem el que no tenim.
+
+23
+00:01:50,693 --> 00:01:56,275
+En lloc de buscar amb els ulls,
+escriviu el nom a la cerca.
+
+24
+00:01:56,355 --> 00:02:01,409
+Si falta res, escrivim el nom
+aquí i l'afegim a la llista.
+
+25
+00:02:01,489 --> 00:02:07,071
+Cada article porta un dibuix:
+el podeu canviar o posar la vostra foto.
+
+26
+00:02:07,151 --> 00:02:12,658
+Una imatge ajuda qui no llegeix
+de lluny o no parla la llengua.
+
+27
+00:02:12,738 --> 00:02:18,018
+No hi poseu tot. Una llista curta
+es llegeix des del final de la cua.
+
+28
+00:02:18,098 --> 00:02:23,001
+A «Combos i menús» ajuntem
+articles que es venen alhora.
+
+29
+00:02:23,081 --> 00:02:27,153
+El nostre porta hamburguesa,
+patates fregides i refresc.
+
+30
+00:02:27,233 --> 00:02:31,003
+Li posem nom i cliquem «Afegeix el combo».
+
+31
+00:02:31,083 --> 00:02:36,288
+Trieu-ne un de ràpid a la cuina,
+perquè serà el més demanat.
+
+32
+00:02:36,368 --> 00:02:42,700
+Un menú estalvia paraules:
+una en lloc de tres.
+
+33
+00:02:43,200 --> 00:02:47,592
+Els preus poden sortir en la moneda
+del país. Nosaltres volem fitxes.
+
+34
+00:02:47,672 --> 00:02:51,212
+Activem «Moneda inventada» i li posem nom.
+
+35
+00:02:51,292 --> 00:02:55,897
+Ara a la llista posem quantes
+fitxes costa cada article.
+
+36
+00:02:55,977 --> 00:03:00,440
+L'aigua val 2, el refresc 3,
+les patates 5 i l'hamburguesa 8.
+
+37
+00:03:00,520 --> 00:03:04,415
+Tot sumat, el menú serien
+16 fitxes. El venem per 14.
+
+38
+00:03:04,495 --> 00:03:09,313
+Si n'hi ha que valen igual,
+hi ha «Preu de la categoria».
+
+39
+00:03:09,393 --> 00:03:14,708
+S'escriu un cop, i totes les begudes
+de la categoria queden igual.
+
+40
+00:03:14,788 --> 00:03:19,819
+Gots petits i grans? Aquesta opció
+dona dos preus a cada article.
+
+41
+00:03:19,899 --> 00:03:23,794
+Aquí no cal, així que la deixem apagada.
+
+42
+00:03:23,874 --> 00:03:28,976
+No sabeu un preu? Deixeu-lo buit:
+surt una ratlla per escriure'l a mà.
+
+43
+00:03:29,056 --> 00:03:33,945
+I hi ha una línia que no pot faltar:
+quant val una fitxa en diners.
+
+44
+00:03:34,025 --> 00:03:39,500
+La posem a «Peu de pàgina»,
+perquè ningú no ho pregunti.
+
+45
+00:03:40,000 --> 00:03:44,214
+Al títol escrivim Festa de
+la Plaça i, a sota, la data.
+
+46
+00:03:44,294 --> 00:03:48,734
+A «Format», l'A4 va al
+taulell i l'A3 es penja.
+
+47
+00:03:48,814 --> 00:03:53,705
+També hi ha targetes de taula,
+quatre per full, per a llistes curtes.
+
+48
+00:03:53,785 --> 00:03:57,773
+Podeu canviar els colors i afegir
+el logotip de l'associació.
+
+49
+00:03:57,853 --> 00:04:03,348
+A la dreta veieu el full tal
+com sortirà. Sense sorpreses.
+
+50
+00:04:03,428 --> 00:04:08,998
+La lletra creix amb pocs articles
+i fa columnes quan n'hi ha molts.
+
+51
+00:04:09,078 --> 00:04:14,721
+Quan us agradi, cliqueu «Baixa el PDF».
+
+52
+00:04:15,221 --> 00:04:20,188
+També hi ha «Baixa la imatge»,
+per enviar-la al grup.
+
+53
+00:04:20,268 --> 00:04:24,708
+Així molta gent arriba a la
+festa sabent què demanarà.
+
+54
+00:04:24,788 --> 00:04:29,227
+Imprimiu un full, enganxeu-lo a la
+paret i allunyeu-vos tres passes.
+
+55
+00:04:29,307 --> 00:04:33,973
+Si heu d'entretancar els ulls,
+traieu articles o passeu a A3.
+
+56
+00:04:34,053 --> 00:04:39,774
+Si la festa és a l'aire lliure,
+plastifiqueu els fulls. La pluja els mata.
+
+57
+00:04:39,854 --> 00:04:44,444
+Feu una còpia per a cada taulell
+i una per al principi de la cua.
+
+58
+00:04:44,524 --> 00:04:51,900
+Abans de vendre menjar, mireu també
+les normes del lloc de la festa.
+
+59
+00:04:52,400 --> 00:04:56,944
+Amb la moneda inventada activada,
+ha sortit una part nova.
+
+60
+00:04:57,024 --> 00:05:01,646
+Es diu «Vals numerats», i són
+les nostres fitxes en paper.
+
+61
+00:05:01,726 --> 00:05:06,583
+Escrivim el nom en singular i
+quantes fitxes val cada paper.
+
+62
+00:05:06,663 --> 00:05:11,442
+Fem vals de 5 fitxes, que a
+la caixa costen 2 euros i mig.
+
+63
+00:05:11,522 --> 00:05:17,791
+També calen vals d'1 fitxa,
+o no es podria pagar un preu de 8.
+
+64
+00:05:17,871 --> 00:05:23,433
+Primer fem aquests. Els d'1
+fitxa es fan després, igual.
+
+65
+00:05:23,513 --> 00:05:28,919
+Canvieu el títol o el color d'uns,
+per no confondre'ls de nit.
+
+66
+00:05:28,999 --> 00:05:34,092
+I hi posem el nom de la festa,
+perquè no en portin d'altres llocs.
+
+67
+00:05:34,172 --> 00:05:38,650
+Cliquem «Crea els vals numerats».
+
+68
+00:05:40,150 --> 00:05:45,242
+Som al generador de rifes,
+amb el val ja triat com a plantilla.
+
+69
+00:05:45,322 --> 00:05:49,161
+Aquesta línia diu que hi
+caben 9 vals per full A4.
+
+70
+00:05:49,241 --> 00:05:53,706
+Demanem els números de l'1 al
+450, que són 50 fulls justos.
+
+71
+00:05:53,786 --> 00:05:58,722
+Si teniu dues caixes, doneu
+a cadascuna una sèrie: A i B.
+
+72
+00:05:58,802 --> 00:06:04,443
+S'escriu a «Prefix o sèries»,
+i cada caixa té els seus números.
+
+73
+00:06:04,523 --> 00:06:08,362
+Nosaltres en tenim una,
+així que deixem el camp buit.
+
+74
+00:06:08,442 --> 00:06:13,064
+I triem «Un sol PDF»,
+per tenir-ho tot en un fitxer.
+
+75
+00:06:13,144 --> 00:06:18,954
+Posem nom al fitxer i
+cliquem «Genera els PDF».
+
+76
+00:06:20,454 --> 00:06:26,330
+Imprimiu en paper de color,
+si podeu. Es confon menys.
+
+77
+00:06:26,410 --> 00:06:32,613
+Talleu-los i feu feixos de
+50, per ordre de número.
+
+78
+00:06:33,113 --> 00:06:37,421
+Per a què serveix el número
+de cada val? Per fer comptes.
+
+79
+00:06:37,501 --> 00:06:42,437
+Guardeu els feixos no venuts
+amb els diners, mai al taulell.
+
+80
+00:06:42,517 --> 00:06:47,374
+Si la caixa ha anat de l'1
+al 312, s'han venut 312 vals.
+
+81
+00:06:47,454 --> 00:06:53,500
+A 2 euros i mig cadascun,
+hi ha d'haver 780 euros a la caixa.
+
+82
+00:06:54,000 --> 00:06:58,568
+Falta la tercera peça, per a qui
+paga en un lloc i recull en un altre.
+
+83
+00:06:58,648 --> 00:07:03,144
+Tornem a la llista de preus i baixem
+fins a «Etiquetes de recollida».
+
+84
+00:07:03,224 --> 00:07:08,579
+Surt una etiqueta per article,
+amb imatge, nom i on es recull.
+
+85
+00:07:08,659 --> 00:07:13,155
+A «On es recull»: begudes
+al bar, menjar a la cuina.
+
+86
+00:07:13,235 --> 00:07:18,089
+Triem quantes en volem de cada,
+i el web diu quants fulls són.
+
+87
+00:07:18,169 --> 00:07:23,094
+No cal encertar a la primera:
+se'n poden imprimir més durant la nit.
+
+88
+00:07:23,174 --> 00:07:27,671
+Si l'article té preu, el podeu
+mostrar a l'etiqueta o amagar-lo.
+
+89
+00:07:27,751 --> 00:07:32,390
+Un menú dona una etiqueta per article,
+cadascuna amb el seu lloc.
+
+90
+00:07:32,470 --> 00:07:36,823
+La persona recull l'hamburguesa
+a la cuina i el refresc al bar.
+
+91
+00:07:36,903 --> 00:07:41,543
+Les etiquetes surten agrupades
+per zona, a punt per a cada equip.
+
+92
+00:07:41,623 --> 00:07:48,700
+Les baixem, les imprimim a mida
+real i les tallem per les guies.
+
+93
+00:07:50,200 --> 00:07:55,427
+Abans d'obrir, feu un assaig amb l'equip:
+un compra, l'altre serveix.
+
+94
+00:07:55,507 --> 00:08:00,266
+Vegem com funciona,
+amb algú que arriba amb gana.
+
+95
+00:08:00,346 --> 00:08:04,793
+Llegeix els preus a la cua i
+decideix abans d'arribar a la caixa.
+
+96
+00:08:04,873 --> 00:08:09,710
+Demana un menú, 14 fitxes:
+dos vals de 5 i quatre d'1.
+
+97
+00:08:09,790 --> 00:08:14,549
+Canvia diners per vals i
+entrega els del que vol menjar.
+
+98
+00:08:14,629 --> 00:08:20,091
+Rep les etiquetes, va al bar
+i a la cuina, i la cua avança.
+
+99
+00:08:20,171 --> 00:08:25,554
+Compte: ratlleu o estripeu cada val
+usat, perquè no torni a la caixa.
+
+100
+00:08:25,634 --> 00:08:30,471
+Al bar i a la cuina,
+les etiquetes rebudes van a una capsa.
+
+101
+00:08:30,551 --> 00:08:34,608
+Al final, comptar-les diu
+quant s'ha venut de cada cosa.
+
+102
+00:08:34,688 --> 00:08:38,666
+Aquest compte val or per a
+les compres de l'any que ve.
+
+103
+00:08:38,746 --> 00:08:44,929
+I apunteu el primer i l'últim
+número venut a cada torn.
+
+104
+00:08:45,429 --> 00:08:51,125
+En resum: llista curta, vals
+numerats, etiquetes amb el lloc.
+
+105
+00:08:51,205 --> 00:08:56,900
+Feu-los en aquest ordre, perquè vals
+i etiquetes surten de la llista.
+
+106
+00:08:56,980 --> 00:09:01,974
+La guia de la llista de preus és
+a la descripció, amb l'enllaç.
+
+107
+00:09:02,054 --> 00:09:08,140
+Si hi ha rifa, al canal hi ha un
+vídeo que la fa de principi a fi.
+
+108
+00:09:08,220 --> 00:09:10,500
+Bona festa.

@@ -1,0 +1,105 @@
+001| Ai biletul desenat în Canva și arată bine. Acum lipsesc numerele.
+002| Poți dubla pagina, schimba 0001 în 0002, și asta de patru sute de ori.
+003| Sau desenezi un singur bilet și lași restul pe seama generatorului.
+004| În videoclipul ăsta facem a doua variantă, din Canva până la foaia tipărită.
+005| Exemplul e inventat: un grup de cercetași vrea să cumpere un cort.
+006| Va vinde 400 de bilete, cu un model făcut deja în Canva.
+007| Ai nevoie de două fișiere: biletul și un rând cu zece cifre.
+008| Nu trebuie să știi design, nici să plătești o tipografie pentru numere.
+009| La final vedem greșelile obișnuite, cu mesajul care apare la fiecare.
+010| În Canva, creează o pagină cât un bilet, nu cât o foaie.
+011| O mărime bună: 19 pe 5 centimetri și jumătate. Intră cinci pe un A4.
+012| Biletul are două părți. În stânga e taloanul, pe care îl ține vânzătorul.
+013| În dreapta e partea principală, care pleacă la cumpărător.
+014| Pe taloan, lasă două rânduri goale pentru nume și contact.
+015| Nimic lipit de margine: o tăietură strâmbă nu trebuie să ia litere.
+016| Pasul care face totul să meargă: scrie 0001 într-o casetă de text.
+017| Pune-l exact unde vrei numărul, cu fontul și mărimea finale.
+018| Apoi scrie 0001 și pe taloan. Poate fi rotit, nu e nicio problemă.
+019| Amândouă se schimbă deodată, mereu cu același număr.
+020| Perechea asta spune, la tragere, al cui e biletul câștigător.
+021| Există o regulă fără excepții: 0001 trebuie să fie text, nu imagine.
+022| Dacă numărul e într-o fotografie, generatorul nu îl poate citi.
+023| Dă fiecărui număr caseta lui, separată de celelalte cuvinte.
+024| Lasă și puțin spațiu în jur. Patru cifre ajung până la 9999.
+025| Celelalte numere din model, ca data sau prețul, rămân cum sunt.
+026| Verifică și că biletul spune cine organizează și când e tragerea.
+027| Și întreabă la primărie dacă îți trebuie autorizație, înainte să vinzi.
+028| Generatorul scrie numerele cu fontul modelului tău.
+029| Pentru asta trebuie să vadă cum arată toate cele zece cifre în acel font.
+030| Biletul arată doar zero și unu. Lipsesc celelalte opt.
+031| Așa că fă o a doua pagină separată și scrie doar: 0123456789.
+032| Folosește exact același font ca la numărul de pe bilet.
+033| Dacă pe bilet e aldin, și aici trebuie să fie aldin.
+034| Culoarea și mărimea nu contează. Contează forma cifrelor.
+035| Dacă nu obții PDF-ul, merge și o imagine PNG sau JPG cu toate zece.
+036| Atunci pune-le pe un singur rând, în ordine și fără să se atingă.
+037| Fă-o mare, pentru că o imagine mică se tipărește cu margini neclare.
+038| Dar PDF-ul câștigă mereu: rămâne clar la orice mărime.
+039| Dacă uiți, pasul 2 din generator are un ajutor cu aceste reguli.
+040| Mai rămâne să scoatem cele două fișiere din Canva, la fel pentru ambele.
+041| Apasă „Partajează”, apoi „Descarcă” și alege „PDF pentru imprimare”.
+042| Nu activa marcajele de tăiere din Canva. Generatorul le pune pe ale lui.
+043| Dă fișierelor nume clare, ca bilet și cifre.
+044| Dacă le inversezi la încărcare, apare o eroare. Ajungem și acolo.
+045| Biletul și cifrele stau alături, gata pentru pasul următor.
+046| Folosești alt program? Merge și el, dacă exportă PDF cu text.
+047| Deschidem {n:app_nome} și, la pasul 1, alegem fișierul biletului.
+048| Apare o bifă și ce a găsit: o tombolă, cu numărul 0001.
+049| La pasul 2, alegem fișierul cu cifre.
+050| Încă o bifă, cu numele fontului copiat din PDF-ul tău.
+051| Foaia apare în dreapta: cinci bilete, cu cinci numere diferite.
+052| Ai desenat unul. Generatorul a umplut foaia cu copii ale lui.
+053| Și pe fiecare a schimbat numărul taloanului și al biletului.
+054| Aici schimbi hârtia, marginea și câte bilete intră pe foaie.
+055| Peste 24, site-ul te avertizează: ies mici și greu de tăiat.
+056| Activăm {t:web_marcas}, ca să știm unde să tăiem.
+057| La pasul 3 cerem numerele de la 1 la 400.
+058| Lăsăm {t:modo_varios}, cu cel mult 300 de numere în fiecare fișier.
+059| Ies două: unul până la 300 și altul cu cele o sută rămase.
+060| Dacă vrei totul la un loc, alege {t:modo_unico}.
+061| Cu două ai un avantaj: la blocaj, tipărești din nou doar unul.
+062| Rezumatul confirmă: 400 de numere, pe 80 de coli de hârtie.
+063| Cu prețul, un euro, vezi și cât intră dacă se vând toate.
+064| Socoteala nu scade premiile și hârtia, deci nu sărbători încă.
+065| Acum oprește-te puțin și mărește previzualizarea.
+066| Compară cifrele cu cele din model. E același font?
+067| Numărul e la locul lui, fără să acopere ceva? Și pe taloan?
+068| Dacă ceva e strâmb, te întorci în Canva, corectezi și încarci iar.
+069| Dacă totul e bine, dă nume fișierelor și apasă {t:gerar}.
+070| Fiind două fișiere, vin într-un ZIP. Fiecare nume spune ce numere are.
+071| Provocăm erorile, ca să știi ce faci când apar.
+072| Prima eroare: nu am găsit numerele-exemplu.
+073| Aici am inversat fișierele: am pus cifrele în locul biletului.
+074| Altfel, 0001 e o imagine. Întoarce-te în Canva și scrie-l ca text.
+075| Verifică și că ai scris 0001 cu zerouri, nu doar cifra 1.
+076| A doua eroare: acest fișier nu a putut fi deschis ca PDF.
+077| Se întâmplă când biletul e descărcat din Canva ca imagine.
+078| Descarcă-l din nou și alege „PDF pentru imprimare”.
+079| A treia e doar un avertisment: fontul cifrelor e diferit.
+080| Poți continua, dar numerele nu se vor potrivi cu modelul.
+081| Revino la al doilea fișier și corectează fontul sau aldinul.
+082| Regula e mereu aceeași: corectează în Canva și încarcă din nou.
+083| Și dacă ai făcut deja toată foaia în Canva? Merge și așa.
+084| Scrie un număr diferit pe fiecare: 0001, 0002, 0003 și tot așa.
+085| Fiecare număr apare de două ori: pe taloan și pe bilet.
+086| Generatorul numără biletele din pagină și păstrează aranjarea ta.
+087| Doar că pierzi unele opțiuni, ca logoul sau marcajele de tăiere.
+088| Dacă abia începi, desenează un singur bilet. E mai puțină muncă.
+089| Iar dacă schimbi hârtia, foaia se aranjează singură din nou.
+090| La tipărire, alege „Dimensiune reală”, adică 100 la sută.
+091| Scoate întâi o foaie și măsoară un bilet: cam 19 centimetri.
+092| Apoi tipărește celelalte 79.
+093| Taie câte o foaie, ca numerele să rămână în ordine.
+094| Fă teancuri de douăzeci sau cincizeci, cu intervalul scris deasupra.
+095| Înainte să pleci, apasă {t:web_guardados_guardar} și scrie un nume.
+096| Biletul, cifrele și opțiunile rămân salvate în browserul tău.
+097| La anul schimbi data în Canva, încarci biletul nou și gata.
+098| Hai la rezumat, e scurt.
+099| Un bilet, cu 0001 scris ca text, pe taloan și pe partea principală.
+100| O a doua pagină, cu 0123456789 în același font.
+101| Culoarea și mărimea paginii a doua nu contează.
+102| Amândouă în „PDF pentru imprimare”. Restul sunt câte numere vrei.
+103| Linkul spre generator e în descriere, cu un ghid despre numerotare.
+104| Nu folosești Canva? Următorul videoclip arată cum faci biletul fără el.
+105| Până atunci, spor la vândut.

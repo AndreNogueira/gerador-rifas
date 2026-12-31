@@ -3,6 +3,9 @@
 Um pedido pode ter:
  - **prefixos**: texto desenhado ANTES dos algarismos (p.ex. «A-» -> A-0001). Com mais de um («A-, B-, C-») cada um e uma **serie**: o
    intervalo repete-se para cada serie, com o seu prefixo, e cada serie tem os seus ficheiros;
+ - **sufixo**: texto desenhado DEPOIS dos algarismos (0001-A), com as mesmas regras, o tamanho e a cor do prefixo. E um so, igual em todas as series:
+   nao as distingue, por isso nao entra no nome dos ficheiros nem na coluna «Serie» das listas;
+ - **passo**: de quanto em quanto se conta a partir do primeiro numero (2 -> 0001, 0003, 0005...); o ultimo e o maior que nao passa do «Ate»;
  - **saltar**: numeros ou intervalos que nunca se imprimem («13, 100-110»);
  - **cor por serie**: com varias series, cada uma tem a sua cor (a do prefixo e a dos algarismos).
 
@@ -21,6 +24,7 @@ from .motor import ErroRifas, Trabalho, nome_seguro, validar
 MAX_PREFIXO = 6
 MAX_SERIES = 12
 MAX_SALTAR = 50
+MAX_PASSO = 1000
 _PREFIXO_OK = re.compile(r"[A-Za-z .\-/]{1,%d}" % MAX_PREFIXO)
 _SEPARADORES = " .-/"
 
@@ -58,6 +62,22 @@ def ler_prefixos(txt: str) -> tuple[str, ...]:
     return tuple(itens)
 
 
+def ler_sufixo(txt: str) -> str:
+    """« -A » -> "-A"; vazio -> "". Levanta err_sufixo."""
+    txt = txt.strip()
+    if txt and not _PREFIXO_OK.fullmatch(txt):
+        raise ErroRifas("err_sufixo", max=MAX_PREFIXO)
+    return txt
+
+
+def ler_passo(txt: str) -> int:
+    """«2» -> 2; vazio -> 1. Levanta err_passo."""
+    txt = txt.strip()
+    if txt and not (re.fullmatch(r"[0-9]{1,9}", txt) and 1 <= int(txt) <= MAX_PASSO):
+        raise ErroRifas("err_passo", max=MAX_PASSO)
+    return int(txt or 1)
+
+
 def ler_saltar(txt: str) -> tuple[tuple[int, int], ...]:
     """«13, 100-110, 666» -> ((13, 13), (100, 110), (666, 666)). Levanta err_saltar."""
     saida = []
@@ -92,53 +112,74 @@ def _repetidas(prefixos) -> bool:
     return len({_no_nome(p, 0).casefold() for p in prefixos}) != len(prefixos)
 
 
-def numeros(inicio: int, fim: int, saltar: tuple[tuple[int, int], ...] = ()) -> list[int]:
-    """Os numeros a imprimir, por ordem, sem os que se saltam. Monta a lista toda: so depois de o limite de numeros ter sido verificado."""
+def _saltos_em_ordens(inicio: int, saltar: tuple[tuple[int, int], ...], passo: int) -> list[tuple[int, int]]:
+    """Os saltos em ordens da contagem (0 = o `inicio`, 1 = `inicio + passo`...), por ordem; os que caem entre dois numeros nao saltam nada."""
+    ordens = ((-((inicio - a) // passo), (b - inicio) // passo) for a, b in saltar)
+    return sorted((a, b) for a, b in ordens if a <= b)
+
+
+def numeros(inicio: int, fim: int, saltar: tuple[tuple[int, int], ...] = (), passo: int = 1) -> list[int]:
+    """Os numeros a imprimir, por ordem: de `passo` em `passo` a partir do `inicio`, sem os que se saltam (que nao mudam os seguintes) e sem passar do
+    `fim`. Monta a lista toda: so depois de o limite de numeros ter sido verificado."""
     if not saltar:
-        return list(range(inicio, fim + 1))
+        return list(range(inicio, fim + 1, passo))
     saida: list[int] = []
-    proximo = inicio
-    for a, b in sorted(saltar):                  # de salto em salto: nunca percorre os numeros saltados
-        saida.extend(range(proximo, min(a - 1, fim) + 1))
+    proximo, ultimo = 0, (fim - inicio) // passo
+    for a, b in _saltos_em_ordens(inicio, saltar, passo):                  # de salto em salto: nunca percorre os numeros saltados
+        saida.extend(range(inicio + proximo * passo, inicio + min(a - 1, ultimo) * passo + 1, passo))
         proximo = max(proximo, b + 1)
-    saida.extend(range(proximo, fim + 1))
+    saida.extend(range(inicio + proximo * passo, inicio + ultimo * passo + 1, passo))
     return saida
 
 
-def quantos(inicio: int, fim: int, saltar: tuple[tuple[int, int], ...] = ()) -> int:
+def quantos(inicio: int, fim: int, saltar: tuple[tuple[int, int], ...] = (), passo: int = 1) -> int:
     """`len(numeros(...))` so com contas: nunca monta a lista (o intervalo pode ser enorme e ainda nao ter passado por nenhum limite)."""
-    total, proximo = max(0, fim - inicio + 1), inicio
-    for a, b in sorted(saltar):
-        a, b = max(a, proximo), min(b, fim)
+    proximo, ultimo = 0, (fim - inicio) // passo
+    total = max(0, ultimo + 1)
+    for a, b in _saltos_em_ordens(inicio, saltar, passo):
+        a, b = max(a, proximo), min(b, ultimo)
         if a <= b:
             total -= b - a + 1
             proximo = b + 1
     return total
 
 
-def numero_na_ordem(inicio: int, saltar: tuple[tuple[int, int], ...], indice: int) -> int:
-    """`numeros(inicio, ..., saltar)[indice]` so com contas, como `quantos`."""
-    proximo = inicio
-    for a, b in sorted(saltar):
+def numero_na_ordem(inicio: int, saltar: tuple[tuple[int, int], ...], indice: int, passo: int = 1) -> int:
+    """`numeros(inicio, ..., saltar, passo)[indice]` so com contas, como `quantos`."""
+    proximo = 0
+    for a, b in _saltos_em_ordens(inicio, saltar, passo):
         livres = max(0, a - proximo)
         if indice < livres:
             break
         indice -= livres
         proximo = max(proximo, b + 1)
-    return proximo + indice
+    return inicio + (proximo + indice) * passo
+
+
+def largura(digitos: int, inicio: int, fim: int, passo: int = 1) -> int:
+    """Com quantos algarismos se escreve cada numero: os pedidos ou os do ultimo da contagem, se tiver mais (de 1 a 1000 de 2 em 2 e o 999)."""
+    return max(digitos, len(str(fim - (fim - inicio) % passo)))
+
+
+def amostra(tr: Trabalho) -> str:
+    """«0001, 0003… 0999»: os dois primeiros numeros da 1.a serie e o ultimo que existe mesmo, como saem impressos (so contas)."""
+    qtd, casas = quantos(tr.inicio, tr.fim, tr.saltar, tr.passo), largura(tr.digitos, tr.inicio, tr.fim, tr.passo)
+    ordens = range(qtd) if qtd <= 3 else (0, 1, qtd - 1)
+    nums = [f"{(tr.prefixos or ('',))[0]}{numero_na_ordem(tr.inicio, tr.saltar, i, tr.passo):0{casas}d}{tr.sufixo}" for i in ordens]
+    return ", ".join(nums) if qtd <= 3 else f"{nums[0]}, {nums[1]}… {nums[2]}"
 
 
 def contar(tr: Trabalho) -> int:
     """Quantos numeros (bilhetes) o pedido gera no total: os do intervalo sem os saltados, vezes o numero de series."""
-    return quantos(tr.inicio, tr.fim, tr.saltar) * max(1, len(tr.prefixos))
+    return quantos(tr.inicio, tr.fim, tr.saltar, tr.passo) * max(1, len(tr.prefixos))
 
 
 def bilhetes(tr: Trabalho) -> list[tuple[str, str]]:
     """Todos os bilhetes do pedido, por serie e por ordem: [(serie, numero formatado)] com a serie vazia se nao ha prefixos
-    e o numero ja com o prefixo («A-0001»). E o que as listas (CSV, folha de controlo) mostram."""
-    largura = max(tr.digitos, len(str(tr.fim)))
-    nums = numeros(tr.inicio, tr.fim, tr.saltar)
-    return [(etiqueta(p, i) if tr.prefixos else "", f"{p}{n:0{largura}d}") for i, p in enumerate(tr.prefixos or ("",)) for n in nums]
+    e o numero ja com o prefixo e o sufixo («A-0001»). E o que as listas (CSV, folha de controlo) mostram."""
+    casas = largura(tr.digitos, tr.inicio, tr.fim, tr.passo)
+    nums = numeros(tr.inicio, tr.fim, tr.saltar, tr.passo)
+    return [(etiqueta(p, i) if tr.prefixos else "", f"{p}{n:0{casas}d}{tr.sufixo}") for i, p in enumerate(tr.prefixos or ("",)) for n in nums]
 
 
 def cor_da_serie(tr: Trabalho, indice: int) -> tuple | None:
@@ -149,14 +190,18 @@ def cor_da_serie(tr: Trabalho, indice: int) -> tuple | None:
 
 
 def validar_extras(tr: Trabalho) -> None:
-    """Prefixos, saltos e serie: o que `motor.validar` nao conhece. Levanta ErroRifas."""
+    """Prefixos, sufixo, passo e saltos: o que `motor.validar` nao conhece. Levanta ErroRifas."""
     if len(tr.prefixos) > MAX_SERIES or any(not _PREFIXO_OK.fullmatch(p) for p in tr.prefixos):
         raise ErroRifas("err_prefixo", max=MAX_PREFIXO, series=MAX_SERIES)
     if _repetidas(tr.prefixos):
         raise ErroRifas("err_prefixo", max=MAX_PREFIXO, series=MAX_SERIES)
+    if tr.sufixo and not _PREFIXO_OK.fullmatch(tr.sufixo):
+        raise ErroRifas("err_sufixo", max=MAX_PREFIXO)
+    if not 1 <= tr.passo <= MAX_PASSO:
+        raise ErroRifas("err_passo", max=MAX_PASSO)
     if len(tr.saltar) > MAX_SALTAR or any(b < a for a, b in tr.saltar):
         raise ErroRifas("err_saltar")
-    if tr.saltar and not quantos(tr.inicio, tr.fim, tr.saltar):
+    if tr.saltar and not quantos(tr.inicio, tr.fim, tr.saltar, tr.passo):
         raise ErroRifas("err_intervalo")                               # os saltos comem o intervalo todo
 
 
@@ -173,8 +218,8 @@ def planear_partes(tr: Trabalho, por_pagina: int) -> list[Parte]:
     """O plano de ficheiros com series e saltos. Sem extras sai igual ao de `motor.planear` (mesmos nomes e intervalos)."""
     validar(tr, por_pagina)
     validar_extras(tr)
-    largura = max(tr.digitos, len(str(tr.fim)))
-    nums = numeros(tr.inicio, tr.fim, tr.saltar)
+    casas = largura(tr.digitos, tr.inicio, tr.fim, tr.passo)
+    nums = numeros(tr.inicio, tr.fim, tr.saltar, tr.passo)
     base = nome_seguro(tr.nome)
     series = tr.prefixos or ("",)
     com_serie = len(tr.prefixos) > 1
@@ -184,5 +229,5 @@ def planear_partes(tr: Trabalho, por_pagina: int) -> list[Parte]:
         blocos = [nums] if tr.por_ficheiro is None else [nums[k:k + tr.por_ficheiro] for k in range(0, len(nums), tr.por_ficheiro)]
         nome = f"{base} - {_no_nome(prefixo, i)}" if com_serie else base
         for bloco in blocos:
-            partes.append(Parte(tr.saida / f"{nome} - {bloco[0]:0{largura}d} - {bloco[-1]:0{largura}d}.pdf", bloco, prefixo, cor))
+            partes.append(Parte(tr.saida / f"{nome} - {bloco[0]:0{casas}d} - {bloco[-1]:0{casas}d}.pdf", bloco, prefixo, cor))
     return partes

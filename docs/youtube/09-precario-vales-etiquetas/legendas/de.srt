@@ -1,0 +1,534 @@
+1
+00:00:00,000 --> 00:00:05,096
+Samstagabend, voller Stand und die
+ewige Frage: Was kostet das Wasser?
+
+2
+00:00:05,176 --> 00:00:09,397
+Wer bedient, hört nichts, rechnet
+im Kopf und sucht Wechselgeld.
+
+3
+00:00:09,477 --> 00:00:12,167
+Und die Schlange steht immer noch.
+
+4
+00:00:12,247 --> 00:00:16,030
+In diesem Video lösen wir das
+mit drei Dingen aus Papier.
+
+5
+00:00:16,110 --> 00:00:21,643
+Eine weithin lesbare Preisliste,
+nummerierte Gutscheine und Abholetiketten.
+
+6
+00:00:21,723 --> 00:00:26,163
+Alles mit dem Tombola-Generator,
+im Browser, ohne Konto.
+
+7
+00:00:26,243 --> 00:00:32,700
+Das Beispiel ist erfunden: ein
+Straßenfest, organisiert von den Nachbarn.
+
+8
+00:00:33,200 --> 00:00:36,853
+Bevor wir Preise schreiben,
+eine Entscheidung.
+
+9
+00:00:36,933 --> 00:00:41,730
+Kassiert jeder Stand Bargeld,
+oder verkauft eine Kasse Wertmarken?
+
+10
+00:00:41,810 --> 00:00:47,368
+Mit Bargeld an jedem Stand braucht
+jeder Wechselgeld und Vertrauen.
+
+11
+00:00:47,448 --> 00:00:53,006
+Mit Marken bleibt das Geld an
+einem Ort, bei ein, zwei Personen.
+
+12
+00:00:53,086 --> 00:00:58,110
+Wer serviert, nimmt nur Gutscheine.
+Kein Wechselgeld, saubere Hände.
+
+13
+00:00:58,190 --> 00:01:02,606
+Bei einem kleinen Fest mit
+einem Stand reicht Bargeld.
+
+14
+00:01:02,686 --> 00:01:08,168
+Unser Fest hat Bar und Küche,
+also nehmen wir Marken.
+
+15
+00:01:08,248 --> 00:01:13,958
+Marken brauchen aber eine Regel:
+Was passiert mit den übrigen am Ende?
+
+16
+00:01:14,038 --> 00:01:19,672
+Zum Beispiel: Rückgabe an der Kasse bis
+zu einer Uhrzeit. Festlegen, aufschreiben.
+
+17
+00:01:19,752 --> 00:01:25,082
+Käufer müssen das wissen,
+bevor sie tauschen, nicht danach.
+
+18
+00:01:25,162 --> 00:01:32,300
+Jede Marke ist 50 Cent wert.
+So gehen fast alle Preise glatt auf.
+
+19
+00:01:32,800 --> 00:01:35,664
+Wir beginnen oben, bei „Anlass und Motiv“.
+
+20
+00:01:35,744 --> 00:01:41,629
+Wählen Sie ein Fest, schlägt die
+Seite Design und eine erste Liste vor.
+
+21
+00:01:41,709 --> 00:01:46,309
+Darunter der Katalog: Getränke,
+Essen, Süßes und Spiele.
+
+22
+00:01:46,389 --> 00:01:50,613
+Wir klicken an, was wir verkaufen,
+und entfernen den Rest.
+
+23
+00:01:50,693 --> 00:01:56,275
+Statt zu suchen, können Sie
+den Namen ins Suchfeld tippen.
+
+24
+00:01:56,355 --> 00:02:01,409
+Fehlt etwas, tippen wir den
+Namen hier und fügen es hinzu.
+
+25
+00:02:01,489 --> 00:02:07,071
+Jeder Artikel hat ein Bild, austauschbar
+gegen ein anderes oder ein Foto.
+
+26
+00:02:07,151 --> 00:02:12,658
+Ein Bild hilft, wer schlecht sieht
+oder unsere Sprache nicht spricht.
+
+27
+00:02:12,738 --> 00:02:18,018
+Nicht alles draufpacken. Eine kurze
+Liste liest man von ganz hinten.
+
+28
+00:02:18,098 --> 00:02:23,001
+Bei „Kombis und Menüs“ kommt zusammen,
+was zusammen verkauft wird.
+
+29
+00:02:23,081 --> 00:02:27,153
+Unsere hat Hamburger, Pommes und Limo.
+
+30
+00:02:27,233 --> 00:02:31,003
+Name vergeben und
+„Kombi hinzufügen“ klicken.
+
+31
+00:02:31,083 --> 00:02:36,288
+Nehmen Sie eines, das die Küche schnell
+macht, denn es wird am meisten bestellt.
+
+32
+00:02:36,368 --> 00:02:42,700
+Ein Menü spart Worte: ein Wort statt drei.
+
+33
+00:02:43,200 --> 00:02:47,592
+Preise können in Ihrer Landeswährung
+sein. Wir wollen Marken.
+
+34
+00:02:47,672 --> 00:02:51,212
+Wir aktivieren „Eigene
+Währung“ und tippen den Namen.
+
+35
+00:02:51,292 --> 00:02:55,897
+Jetzt zur Liste: Wie viele
+Marken kostet jeder Artikel?
+
+36
+00:02:55,977 --> 00:03:00,440
+Wasser 2, Limo 3,
+Pommes 5 und Hamburger 8.
+
+37
+00:03:00,520 --> 00:03:04,415
+Zusammen wären das 16 Marken.
+Als Menü verkaufen wir es für 14.
+
+38
+00:03:04,495 --> 00:03:09,313
+Kosten mehrere gleich viel, hilft
+eine Abkürzung: „Kategoriepreis“.
+
+39
+00:03:09,393 --> 00:03:14,708
+Einmal eintippen, und alle Getränke
+der Kategorie bekommen diesen Preis.
+
+40
+00:03:14,788 --> 00:03:19,819
+Kleine und große Becher? Diese Option
+gibt jedem Artikel zwei Preise.
+
+41
+00:03:19,899 --> 00:03:23,794
+Die brauchen wir nicht,
+also bleibt sie aus.
+
+42
+00:03:23,874 --> 00:03:28,976
+Preis noch unklar? Leer lassen,
+dann kommt ein Strich zum Ausfüllen.
+
+43
+00:03:29,056 --> 00:03:33,945
+Eine Zeile darf nicht fehlen:
+was eine Marke in Geld wert ist.
+
+44
+00:03:34,025 --> 00:03:39,500
+Die steht bei „Fußzeile“,
+damit niemand fragen muss.
+
+45
+00:03:40,000 --> 00:03:44,214
+Als Titel Straßenfest
+und darunter das Datum.
+
+46
+00:03:44,294 --> 00:03:48,734
+Bei „Format“: A4 für die
+Theke, A3 zum Aufhängen.
+
+47
+00:03:48,814 --> 00:03:53,705
+Es gibt auch Tischkarten,
+vier pro Blatt, für kurze Listen.
+
+48
+00:03:53,785 --> 00:03:57,773
+Sie können die Farben ändern
+und das Vereinslogo ergänzen.
+
+49
+00:03:57,853 --> 00:04:03,348
+Rechts sehen Sie immer das Blatt,
+wie es wird. Keine Druckerüberraschung.
+
+50
+00:04:03,428 --> 00:04:08,998
+Bei wenigen Artikeln wird die Schrift
+groß, bei vielen kommen Spalten.
+
+51
+00:04:09,078 --> 00:04:14,721
+Gefällt es, klicken Sie
+auf „PDF herunterladen“.
+
+52
+00:04:15,221 --> 00:04:20,188
+Es gibt auch „Bild herunterladen“,
+gut für die Gruppe.
+
+53
+00:04:20,268 --> 00:04:24,708
+So wissen viele schon vorher,
+was sie bestellen.
+
+54
+00:04:24,788 --> 00:04:29,227
+Ein Blatt drucken, an die
+Wand und drei Schritte zurück.
+
+55
+00:04:29,307 --> 00:04:33,973
+Müssen Sie blinzeln, streichen
+Sie Artikel oder nehmen A3.
+
+56
+00:04:34,053 --> 00:04:39,774
+Draußen die Blätter laminieren.
+Ein Regenguss ruiniert die Tinte.
+
+57
+00:04:39,854 --> 00:04:44,444
+Eine Kopie pro Theke und eine
+für den Anfang der Schlange.
+
+58
+00:04:44,524 --> 00:04:51,900
+Vor dem Essensverkauf auch die
+Regeln des Veranstaltungsorts prüfen.
+
+59
+00:04:52,400 --> 00:04:56,944
+Mit eigener Währung ist hier
+ein neuer Bereich erschienen.
+
+60
+00:04:57,024 --> 00:05:01,646
+Er heißt „Nummerierte Gutscheine“,
+unsere Marken auf Papier.
+
+61
+00:05:01,726 --> 00:05:06,583
+Wir tippen den Namen im Singular und
+wie viele Marken ein Zettel wert ist.
+
+62
+00:05:06,663 --> 00:05:11,442
+Wir machen 5er-Gutscheine,
+die an der Kasse 2,50 Euro kosten.
+
+63
+00:05:11,522 --> 00:05:17,791
+Auch 1er braucht es, sonst kann
+niemand einen Preis von 8 zahlen.
+
+64
+00:05:17,871 --> 00:05:23,433
+Zuerst diese. Die 1er
+danach, auf dieselbe Art.
+
+65
+00:05:23,513 --> 00:05:28,919
+Ändern Sie Titel oder Farbe einer Sorte,
+damit man sie im Dunkeln erkennt.
+
+66
+00:05:28,999 --> 00:05:34,092
+Und der Festname drauf, damit
+keiner fremde Gutscheine mitbringt.
+
+67
+00:05:34,172 --> 00:05:38,650
+Wir klicken auf „Nummerierte
+Gutscheine erstellen“.
+
+68
+00:05:40,150 --> 00:05:45,242
+Jetzt sind wir im Losgenerator,
+mit dem Gutschein schon als Vorlage.
+
+69
+00:05:45,322 --> 00:05:49,161
+Diese Zeile sagt: 9 Gutscheine
+passen auf ein A4-Blatt.
+
+70
+00:05:49,241 --> 00:05:53,706
+Wir fordern 1 bis 450
+an, genau 50 Blätter.
+
+71
+00:05:53,786 --> 00:05:58,722
+Zwei Kassen? Geben Sie jeder
+eine eigene Serie: A und B.
+
+72
+00:05:58,802 --> 00:06:04,443
+Bei „Präfix oder Serien“ eintragen,
+dann hat jede Kasse ihre Nummern.
+
+73
+00:06:04,523 --> 00:06:08,362
+Wir haben nur eine,
+also bleibt das Feld leer.
+
+74
+00:06:08,442 --> 00:06:13,064
+Und wir wählen „Eine PDF“,
+damit alles in einer Datei landet.
+
+75
+00:06:13,144 --> 00:06:18,954
+Datei benennen und auf
+„PDFs erzeugen“ klicken.
+
+76
+00:06:20,454 --> 00:06:26,330
+Am besten auf farbigem Papier.
+Dann verwechselt man es schwer.
+
+77
+00:06:26,410 --> 00:06:32,613
+Zuschneiden und in Bündeln zu 50
+zusammenhalten, der Nummer nach.
+
+78
+00:06:33,113 --> 00:06:37,421
+Wozu die Nummer auf jedem
+Gutschein? Zum Abrechnen.
+
+79
+00:06:37,501 --> 00:06:42,437
+Und unverkaufte Bündel beim
+Geld lagern, nie auf der Theke.
+
+80
+00:06:42,517 --> 00:06:47,374
+Von 1 gestartet, bei 312 geendet:
+312 Gutscheine verkauft.
+
+81
+00:06:47,454 --> 00:06:53,500
+Zu je 2,50 Euro müssen 780
+Euro in der Kasse sein.
+
+82
+00:06:54,000 --> 00:06:58,568
+Nun das Dritte: für Zahlen an einem
+Ort, Abholen an einem anderen.
+
+83
+00:06:58,648 --> 00:07:03,144
+Zurück zur Preisliste und
+runter zu „Abholetiketten“.
+
+84
+00:07:03,224 --> 00:07:08,579
+Ein Etikett pro Artikel,
+mit Bild, Name und Abholort.
+
+85
+00:07:08,659 --> 00:07:13,155
+Bei „Wo abgeholt wird“ sagen wir:
+Getränke an der Bar, Essen in der Küche.
+
+86
+00:07:13,235 --> 00:07:18,089
+Wir wählen die Anzahl je Sorte,
+und die Seite nennt die Blätter.
+
+87
+00:07:18,169 --> 00:07:23,094
+Es muss nicht gleich stimmen:
+Man kann mittendrin nachdrucken.
+
+88
+00:07:23,174 --> 00:07:27,671
+Hat der Artikel einen Preis,
+zeigen oder verstecken Sie ihn.
+
+89
+00:07:27,751 --> 00:07:32,390
+Ein Menü gibt ein Etikett pro
+Artikel, jedes mit seinem Ort.
+
+90
+00:07:32,470 --> 00:07:36,823
+Man holt den Hamburger in der
+Küche und die Limo an der Bar.
+
+91
+00:07:36,903 --> 00:07:41,543
+Die Etiketten kommen nach Zonen
+sortiert, fertig für jedes Team.
+
+92
+00:07:41,623 --> 00:07:48,700
+Herunterladen, in Originalgröße drucken
+und an den Hilfslinien schneiden.
+
+93
+00:07:50,200 --> 00:07:55,427
+Vor dem Start mit dem Team proben:
+einer kauft, einer bedient.
+
+94
+00:07:55,507 --> 00:08:00,266
+So läuft alles, wenn
+jemand hungrig ankommt.
+
+95
+00:08:00,346 --> 00:08:04,793
+Man liest die Preisliste in der
+Schlange und entscheidet vor der Kasse.
+
+96
+00:08:04,873 --> 00:08:09,710
+Ein Menü für 14 Marken:
+zwei 5er und vier 1er.
+
+97
+00:08:09,790 --> 00:08:14,549
+Man tauscht Geld gegen Gutscheine
+und gibt die fürs Essen ab.
+
+98
+00:08:14,629 --> 00:08:20,091
+Man bekommt die Etiketten, holt an
+Bar und Küche, die Schlange läuft.
+
+99
+00:08:20,171 --> 00:08:25,554
+Vorsicht: Jeden benutzten Gutschein
+durchstreichen oder zerreißen.
+
+100
+00:08:25,634 --> 00:08:30,471
+An Bar und Küche wandern
+die Etiketten in eine Kiste.
+
+101
+00:08:30,551 --> 00:08:34,608
+Am Ende zählt man sie und weiß,
+was wie oft verkauft wurde.
+
+102
+00:08:34,688 --> 00:08:38,666
+Diese Zählung ist Gold wert
+für den Einkauf nächstes Jahr.
+
+103
+00:08:38,746 --> 00:08:44,929
+Und notieren Sie pro Schicht die
+erste und letzte verkaufte Nummer.
+
+104
+00:08:45,429 --> 00:08:51,125
+Kurz: knappe Preisliste, nummerierte
+Gutscheine, Etiketten mit Ort.
+
+105
+00:08:51,205 --> 00:08:56,900
+In dieser Reihenfolge, denn Gutscheine
+und Etiketten kommen aus der Liste.
+
+106
+00:08:56,980 --> 00:09:01,974
+Der Leitfaden zur Preisliste mit
+Startlink steht in der Beschreibung.
+
+107
+00:09:02,054 --> 00:09:08,140
+Hat Ihr Fest auch eine Tombola?
+Ein Video auf dem Kanal zeigt alles.
+
+108
+00:09:08,220 --> 00:09:10,500
+Schönes Fest.

@@ -1,0 +1,529 @@
+1
+00:00:00,000 --> 00:00:05,455
+Seis turmas, uma visita ao planetário
+e 900 euros que a escola não tem.
+
+2
+00:00:05,535 --> 00:00:10,678
+A associação de pais tem cinco semanas
+para juntar o valor com uma rifa.
+
+3
+00:00:10,758 --> 00:00:16,291
+O difícil não são os bilhetes.
+É ter seis turmas vendendo ao mesmo tempo
+
+4
+00:00:16,371 --> 00:00:22,372
+sem perder número, sem perder dinheiro
+e sem criança cuidando das contas.
+
+5
+00:00:22,452 --> 00:00:27,517
+Vamos acompanhar esta rifa semana
+a semana, até o sorteio no pátio.
+
+6
+00:00:27,597 --> 00:00:35,020
+A escola é inventada, mas você pode
+copiar tudo: contas, prazos e listas.
+
+7
+00:00:35,100 --> 00:00:38,665
+Na primeira semana não se
+imprime nada. É hora de decidir.
+
+8
+00:00:38,745 --> 00:00:44,279
+Primeira decisão: quem dá o aval. Fale
+com a direção da escola logo no início.
+
+9
+00:00:44,359 --> 00:00:48,799
+Segunda: a autorização. Confira
+no site do Ministério da Fazenda.
+
+10
+00:00:48,879 --> 00:00:54,340
+Segundo a Fazenda, só entidade
+beneficente pode. Veja se é o seu caso.
+
+11
+00:00:54,420 --> 00:00:58,423
+Se a resposta demorar,
+a venda espera. Nunca o contrário.
+
+12
+00:00:58,503 --> 00:01:04,037
+Terceira: quem vende. Aqui, só adultos:
+pais, avós e quem mais quiser.
+
+13
+00:01:04,117 --> 00:01:08,849
+Quarta: quem guarda o dinheiro.
+Duas pessoas, nunca uma sozinha.
+
+14
+00:01:08,929 --> 00:01:13,223
+Não é desconfiança. É para
+proteger quem aceita essa tarefa.
+
+15
+00:01:13,303 --> 00:01:18,545
+Quinta: o preço. Abrimos a
+«Calculadora de rifa» e testamos 1 euro.
+
+16
+00:01:18,625 --> 00:01:24,305
+A bicicleta foi doada por uma loja.
+Os outros dois prêmios custam 80 euros.
+
+17
+00:01:24,385 --> 00:01:29,554
+Papel e tinta são mais 40.
+E colocamos 1200 bilhetes, 200 por turma.
+
+18
+00:01:29,634 --> 00:01:36,092
+São muitas famílias ajudando,
+então esperamos vender 85 por cento.
+
+19
+00:01:36,592 --> 00:01:41,396
+Dá exatamente 900 euros.
+É o bastante para o ônibus e os ingressos.
+
+20
+00:01:41,476 --> 00:01:45,989
+Se a conta não fechasse, mudávamos
+aqui, e não no meio da venda.
+
+21
+00:01:46,069 --> 00:01:52,020
+E se der errado? Com 120 bilhetes
+vendidos, os custos já estão pagos.
+
+22
+00:01:52,100 --> 00:01:57,735
+Agora, uma escolha que parece
+pequena e decide o dia do sorteio.
+
+23
+00:01:57,815 --> 00:02:04,122
+O gerador sabe fazer séries: uma letra
+para cada turma, com seus números.
+
+24
+00:02:04,202 --> 00:02:09,920
+É ótimo para separar as vendas.
+Mas cada turma teria o seu bilhete 1.
+
+25
+00:02:10,000 --> 00:02:14,542
+E a página do sorteio só
+sorteia números, não letras.
+
+26
+00:02:14,622 --> 00:02:20,341
+Se saísse o 1, quem ganhava?
+Seis famílias com o mesmo número na mão.
+
+27
+00:02:20,421 --> 00:02:26,644
+Por isso usamos uma numeração só,
+de 1 a 1200, dividida em intervalos.
+
+28
+00:02:26,724 --> 00:02:32,275
+A turma 1 fica do 1 ao 200, a turma
+2 do 201 ao 400, e assim por diante.
+
+29
+00:02:32,355 --> 00:02:37,821
+Cada número existe uma vez só.
+E pelo número já se sabe a turma.
+
+30
+00:02:37,901 --> 00:02:45,120
+Se um bilhete aparecer perdido no
+pátio, você sabe para quem devolver.
+
+31
+00:02:45,200 --> 00:02:51,278
+Na segunda semana fazemos os bilhetes,
+com um desenho do Gerador de Rifas.
+
+32
+00:02:51,358 --> 00:02:55,522
+Tem um que se chama Escola,
+com o canhoto já no lugar.
+
+33
+00:02:55,602 --> 00:03:00,098
+Escolhemos 10 por folha:
+são 120 folhas, em vez de 240.
+
+34
+00:03:00,178 --> 00:03:06,506
+O título é Rifa do Planetário, para
+todos saberem para que é o dinheiro.
+
+35
+00:03:06,586 --> 00:03:11,998
+Digitamos a escola, os três prêmios,
+a data do sorteio e o preço.
+
+36
+00:03:12,078 --> 00:03:17,656
+No bilhete nunca vai nome de
+criança, nem o de quem vende.
+
+37
+00:03:17,736 --> 00:03:22,400
+Esses papéis circulam pela cidade
+toda. Basta o nome da escola.
+
+38
+00:03:22,480 --> 00:03:27,727
+Usamos o desenho e pedimos
+os números de 1 até 1200.
+
+39
+00:03:27,807 --> 00:03:32,719
+E agora o truque que economiza
+uma tarde: o máximo por arquivo.
+
+40
+00:03:32,799 --> 00:03:36,797
+Digitamos 200, que são
+os bilhetes de uma turma.
+
+41
+00:03:36,877 --> 00:03:41,457
+O resumo diz 1200 números,
+6 PDFs e 120 folhas de papel.
+
+42
+00:03:41,537 --> 00:03:45,701
+Seis turmas, seis arquivos.
+Cada um tem 20 folhas.
+
+43
+00:03:45,781 --> 00:03:52,856
+Damos o nome, olhamos a folha com
+calma e clicamos em «Gerar PDFs».
+
+44
+00:03:55,356 --> 00:03:59,936
+Aqui estão os seis, e cada
+nome diz os números que tem.
+
+45
+00:04:00,016 --> 00:04:04,845
+Pode enviar um para cada turma,
+ou imprimir tudo em um lugar só.
+
+46
+00:04:04,925 --> 00:04:12,420
+Quem for imprimir precisa usar
+«Tamanho real», ou 100 por cento.
+
+47
+00:04:12,500 --> 00:04:17,861
+Falta a lista de cada turma.
+Fazemos com os mesmos campos dos números.
+
+48
+00:04:17,941 --> 00:04:22,774
+Digitamos de 1 a 200, damos o
+nome Turma 1 e pedimos esta folha:
+
+49
+00:04:22,854 --> 00:04:24,739
+«Folha de controle (PDF)».
+
+50
+00:04:24,819 --> 00:04:30,558
+Sai uma lista só com os números da turma,
+com espaço para nome e contato.
+
+51
+00:04:30,638 --> 00:04:35,017
+Mudamos para 201 a 400, turma 2,
+e repetimos até a turma 6.
+
+52
+00:04:35,097 --> 00:04:41,988
+Os bilhetes já estão prontos,
+então isso só muda a lista, mais nada.
+
+53
+00:04:42,068 --> 00:04:47,807
+Cada turma recebe um envelope com
+bilhetes, lista e uma folha de regras.
+
+54
+00:04:47,887 --> 00:04:50,981
+São quatro regras, e cabem em meia página.
+
+55
+00:04:51,061 --> 00:04:54,836
+Anotar o comprador na
+lista, na hora da venda.
+
+56
+00:04:54,916 --> 00:05:00,806
+Entregar o dinheiro toda sexta,
+em envelope fechado, com o valor escrito.
+
+57
+00:05:00,886 --> 00:05:05,114
+Devolver os bilhetes não vendidos
+até a véspera do sorteio.
+
+58
+00:05:05,194 --> 00:05:11,707
+E, na dúvida, perguntar. O contato de
+quem organiza está no fim da folha.
+
+59
+00:05:11,787 --> 00:05:15,863
+As listas têm contatos de pessoas.
+Guarde em lugar fechado.
+
+60
+00:05:15,943 --> 00:05:21,520
+Depois do sorteio e da entrega
+dos prêmios, destrua as listas.
+
+61
+00:05:21,600 --> 00:05:26,866
+Nas duas semanas seguintes, é vender.
+Um cartaz na entrada ajuda muito.
+
+62
+00:05:26,946 --> 00:05:31,830
+O site também faz cartazes,
+com os mesmos prêmios e a mesma data.
+
+63
+00:05:31,910 --> 00:05:37,558
+Combine com a direção onde dá para vender:
+no portão, na festa, na reunião.
+
+64
+00:05:37,638 --> 00:05:42,217
+Toda sexta, a associação soma os
+envelopes e atualiza um quadro.
+
+65
+00:05:42,297 --> 00:05:47,716
+O quadro mostra quanto falta para a
+visita, não que turma vendeu mais.
+
+66
+00:05:47,796 --> 00:05:52,604
+A ideia é todas irem ao planetário,
+não fazer uma corrida.
+
+67
+00:05:52,684 --> 00:05:57,950
+No fim da primeira semana, a turma
+3 empacou, e a turma 1 esgotou.
+
+68
+00:05:58,030 --> 00:06:01,922
+Passamos bilhetes de um
+envelope para o outro? Não.
+
+69
+00:06:02,002 --> 00:06:06,962
+Se os números mudam de turma,
+ninguém sabe quem responde por eles.
+
+70
+00:06:07,042 --> 00:06:12,156
+Melhor a turma 1 ajudar a vender
+os da turma 3, na mesma lista.
+
+71
+00:06:12,236 --> 00:06:18,620
+No fim da segunda semana,
+só faltam os últimos bilhetes.
+
+72
+00:06:18,700 --> 00:06:23,272
+Na véspera do sorteio,
+os envelopes voltam. É hora de fechar.
+
+73
+00:06:23,352 --> 00:06:28,457
+As turmas 1 e 4 venderam tudo.
+As outras quatro devolveram bilhetes.
+
+74
+00:06:28,537 --> 00:06:33,872
+Anotamos os números que sobraram,
+em intervalos, e contamos: são 150.
+
+75
+00:06:33,952 --> 00:06:38,447
+Então foram vendidos 1050.
+Vamos ver se o dinheiro bate.
+
+76
+00:06:38,527 --> 00:06:44,014
+Em «Reconciliar vendas» colocamos
+o preço, os vendidos e o caixa.
+
+77
+00:06:44,094 --> 00:06:48,666
+Bateu: 1050 euros. Tirando
+os 120 de custos, sobram 930.
+
+78
+00:06:48,746 --> 00:06:51,869
+A visita está paga, com 30 euros de folga.
+
+79
+00:06:51,949 --> 00:06:56,673
+A lista dos bilhetes não vendidos
+fica à vista, antes do sorteio.
+
+80
+00:06:56,753 --> 00:07:02,520
+Assim ninguém pode dizer que
+um número foi tirado depois.
+
+81
+00:07:02,600 --> 00:07:08,085
+Chegou o dia. No pátio há um notebook,
+uma caixa de som e muita gente.
+
+82
+00:07:08,165 --> 00:07:12,202
+Abrimos a página «Sorteio»
+e colocamos de 1 até 1200.
+
+83
+00:07:12,282 --> 00:07:16,243
+Em «Saltar números» colocamos
+os 150 que ninguém comprou.
+
+84
+00:07:16,323 --> 00:07:21,503
+Vamos começar pelo terceiro prêmio
+e terminar no primeiro, a bicicleta.
+
+85
+00:07:21,583 --> 00:07:26,611
+Queremos três momentos, um por prêmio.
+Então ativamos esta opção:
+
+86
+00:07:26,691 --> 00:07:29,889
+«Vários prêmios, cada
+um com o seu código».
+
+87
+00:07:29,969 --> 00:07:35,149
+A escola marcou três horários:
+quatro, quatro e dez, e quatro e vinte.
+
+88
+00:07:35,229 --> 00:07:40,486
+Às quatro em ponto, pegamos o
+código no drand, uma fonte pública.
+
+89
+00:07:40,566 --> 00:07:45,518
+Ninguém na escola escolhe esse código,
+e ninguém o conhecia antes.
+
+90
+00:07:45,598 --> 00:07:52,053
+Sorteamos, e o site lê o número
+em voz alta, para o pátio todo.
+
+91
+00:07:53,553 --> 00:07:58,123
+Às quatro e dez, acrescentamos
+um prêmio, com um código novo.
+
+92
+00:07:58,203 --> 00:08:02,088
+O primeiro número continua
+igual, e sai o segundo.
+
+93
+00:08:02,168 --> 00:08:06,870
+Bilhete que já ganhou não sai de novo.
+
+94
+00:08:07,370 --> 00:08:13,084
+Às quatro e vinte, o mesmo, para a
+bicicleta. O pátio inteiro se cala.
+
+95
+00:08:13,164 --> 00:08:17,582
+Pelo número sabemos a turma,
+e a lista dela diz para quem ligar.
+
+96
+00:08:17,662 --> 00:08:22,385
+Em público, diga só o número.
+O nome fica com quem ganhou.
+
+97
+00:08:22,465 --> 00:08:27,569
+E diga até quando o prêmio pode
+ser retirado, como está nas regras.
+
+98
+00:08:27,649 --> 00:08:31,914
+Depois, copie o link do sorteio
+e envie para as famílias.
+
+99
+00:08:31,994 --> 00:08:36,412
+Quem não pôde ir refaz em casa,
+e vê os mesmos números.
+
+100
+00:08:36,492 --> 00:08:43,020
+Junte uma linha com o total arrecadado.
+As famílias gostam de saber.
+
+101
+00:08:43,100 --> 00:08:47,347
+Se vai fazer a rifa da sua escola,
+tire uma foto deste calendário.
+
+102
+00:08:47,427 --> 00:08:51,816
+Semana 1: aval da escola, autorização,
+preço e quem guarda o dinheiro.
+
+103
+00:08:51,896 --> 00:08:56,427
+Semana 2: bilhetes com uma numeração
+só, e um envelope por turma.
+
+104
+00:08:56,507 --> 00:09:00,612
+Semanas 3 e 4: vender,
+e contar o dinheiro toda sexta.
+
+105
+00:09:00,692 --> 00:09:05,010
+Semana 5: devolver, conferir,
+divulgar o que sobrou e sortear.
+
+106
+00:09:05,090 --> 00:09:09,195
+O guia para escolas, com mais
+dicas, está na descrição.
+
+107
+00:09:09,275 --> 00:09:13,400
+Boa rifa, e boa visita ao planetário.

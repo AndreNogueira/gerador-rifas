@@ -1,0 +1,107 @@
+001| Sis classes, una visita al planetari i 900 euros que l'escola no té.
+002| L'associació de pares té cinc setmanes per reunir-los amb una rifa.
+003| El difícil no són les butlletes. És tenir sis classes venent alhora
+004| sense perdre números ni diners, i sense posar nens a portar comptes.
+005| Seguirem aquesta rifa setmana a setmana, fins al sorteig al pati.
+006| L'escola és inventada, però ho podeu copiar tot: comptes, terminis i llistes.
+007| La primera setmana no s'imprimeix res. Es decideix.
+008| Primera decisió: qui autoritza. Parleu amb la direcció des del principi.
+009| Segona: la llicència. Pregunteu a l'ajuntament si cal.
+010| Les normes canvien segons el país i la rifa, i la resposta pot trigar.
+011| Si la resposta triga, la venda espera. Mai al revés.
+012| Tercera: qui ven. Aquí només venen adults: pares, avis i qui vulgui.
+013| Quarta: qui guarda els diners. Dues persones, mai una de sola.
+014| No és desconfiança. És per protegir qui accepta la tasca.
+015| Cinquena: el preu. Obrim la {t:web_calculadora} i provem 1 euro.
+016| Una botiga va regalar la bici. Els altres dos premis costen 80 euros.
+017| Paper i tinta són 40 més. I 1200 butlletes, o sigui 200 per classe.
+018| Hi ajuden moltes famílies, així que comptem vendre'n el 85 per cent.
+019| Surten exactament 900 euros. Arriba per a l'autocar i les entrades.
+020| Si el compte no sortís, es canviaria ara, no a mitja venda.
+021| I si va malament? Amb 120 butlletes venudes, els costos ja estan pagats.
+022| Ara, una tria que sembla petita i que decideix el dia del sorteig.
+023| El generador sap fer sèries: una lletra per classe, amb els seus números.
+024| Va bé per separar vendes. Però cada classe tindria la butlleta 1.
+025| I la pàgina del sorteig només treu números, no lletres.
+026| Si sortís l'1, qui guanyaria? Sis famílies amb el mateix número.
+027| Per això fem una sola numeració, de l'1 al 1200, per intervals.
+028| La classe 1 té de l'1 al 200, la classe 2 del 201 al 400, i així.
+029| Cada número només existeix una vegada. I el número diu la classe.
+030| Una butlleta perduda al pati? Ja sabeu a qui tornar-la.
+031| La segona setmana fem les butlletes, amb un disseny del {n:app_nome}.
+032| N'hi ha un que es diu Escola, escola en portuguès, amb el taló posat.
+033| En triem 10 per full: són 120 fulls en lloc de 240.
+034| El títol és Rifa del Planetari, i tothom sap per a què són els diners.
+035| Escrivim l'escola, els tres premis, la data del sorteig i el preu.
+036| A la butlleta mai no hi va el nom d'un nen, ni el de qui la ven.
+037| Aquests papers volten per tot arreu. Amb el nom de l'escola n'hi ha prou.
+038| Fem servir el disseny i demanem els números de l'1 al 1200.
+039| I ara el truc que estalvia una tarda: el màxim per fitxer.
+040| Escrivim 200, que són les butlletes d'una classe.
+041| El resum diu 1200 números, 6 PDF i 120 fulls de paper.
+042| Sis classes, sis fitxers. Cadascun té 20 fulls.
+043| Hi posem el nom, mirem el full amb calma i cliquem {t:gerar}.
+044| Aquí hi ha els sis, i cada nom diu quins números porta.
+045| Podeu enviar-ne un a cada classe, o imprimir-ho tot en un lloc.
+046| Qui imprimeixi ha de triar «Mida real», o 100 per cent.
+047| Falta la llista de cada classe. La fem amb els mateixos camps.
+048| De l'1 al 200, li posem Classe 1 i demanem aquest full:
+049| {t:web_folha_controlo}.
+050| Surt una llista només amb els números d'aquella classe, amb nom i contacte.
+051| Canviem a 201 a 400, classe 2, i repetim fins a la classe 6.
+052| Les butlletes ja estan fetes: això només canvia la llista.
+053| Cada classe rep un sobre amb les butlletes, la llista i un full de normes.
+054| Són quatre normes, i caben en mitja pàgina.
+055| Apuntar el comprador a la llista en el moment de la venda.
+056| Lliurar els diners cada divendres, en sobre tancat, amb l'import escrit.
+057| Tornar les butlletes no venudes fins a la vigília del sorteig.
+058| I si hi ha dubtes, preguntar. El contacte de qui organitza és al final.
+059| Les llistes tenen contactes de persones. Guardeu-les sota clau.
+060| Després del sorteig i del lliurament de premis, destruïu-les.
+061| Les dues setmanes següents, a vendre. Un cartell a l'entrada ajuda.
+062| El web també fa cartells, amb els mateixos premis i la mateixa data.
+063| Acordeu on vendre: a la porta, a la festa, a les reunions.
+064| Cada divendres, l'associació suma els sobres i actualitza un panell.
+065| El panell mostra quant falta, no quina classe ha venut més.
+066| La idea és que totes arribin al planetari, no fer una cursa.
+067| Al cap d'una setmana, la classe 3 està aturada i la 1 ho ha venut tot.
+068| Es passen butlletes d'un sobre a l'altre? No.
+069| Si els números canvien de classe, ningú no en respon.
+070| Millor que la classe 1 ajudi a vendre les de la 3, a la mateixa llista.
+071| Al final de la segona setmana, només queden les últimes.
+072| La vigília del sorteig tornen els sobres. Toca tancar.
+073| Les classes 1 i 4 ho han venut tot. Les altres han tornat butlletes.
+074| Apuntem els números que sobren, per intervals, i comptem: són 150.
+075| Així, se n'han venut 1050. Vegem si els diners diuen el mateix.
+076| A {t:web_reconciliar_titulo} posem preu, venudes i caixa.
+077| Quadra: 1050 euros. Trets 120 de costos, en queden 930.
+078| La visita està pagada, amb 30 euros de marge.
+079| La llista de butlletes no venudes queda a la vista abans del sorteig.
+080| Així ningú no pot dir que s'ha tret un número després.
+081| Arriba el dia. Al pati hi ha un portàtil, un altaveu i molta gent.
+082| Obrim la pàgina {t:web_sorteio} i escrivim de l'1 al 1200.
+083| A {t:web_saltar} posem els 150 que ningú va comprar.
+084| Comencem pel tercer premi i acabem amb el primer, la bici.
+085| Volem tres moments, un per premi. Així que activem aquesta opció:
+086| {t:web_sorteio_premios}.
+087| L'escola va anunciar tres hores: les 16:00, les 16:10 i les 16:20.
+088| A les quatre en punt, agafem el codi a drand, una font pública.
+089| Ningú de l'escola tria aquest codi, i ningú el coneixia abans.
+090| Sortegem, i el web llegeix el número en veu alta, per a tot el pati.
+091| A les 16:10 afegim un premi, amb un codi nou.
+092| El primer número queda igual, i surt el segon.
+093| Una butlleta que ja ha guanyat no torna a sortir.
+094| A les 16:20, el mateix per a la bici. Tot el pati calla.
+095| Pel número sabem la classe, i la seva llista diu a qui trucar.
+096| En públic, digueu només el número. El nom és cosa de qui ha guanyat.
+097| I digueu fins quan es pot recollir el premi, com deien les normes.
+098| Després copieu l'enllaç del sorteig i envieu-lo a les famílies.
+099| Qui no hagi pogut venir el repeteix a casa i veu els mateixos números.
+100| Afegiu una línia amb el total recaptat. A les famílies els agrada saber-ho.
+101| Si fareu la rifa de la vostra escola, fotografieu aquest calendari.
+102| Setmana 1: permís, llicència, preu i qui guarda els diners.
+103| Setmana 2: butlletes amb una sola numeració i un sobre per classe.
+104| Setmanes 3 i 4: vendre i comptar els diners cada divendres.
+105| Setmana 5: tornar, comprovar, publicar el que sobra i sortejar.
+106| La guia per a escoles, amb més consells, és a la descripció.
+107| Bona rifa, i bona visita al planetari.

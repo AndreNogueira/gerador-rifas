@@ -1,0 +1,531 @@
+1
+00:00:00,000 --> 00:00:03,446
+Jam berapa? Di mana? Sabtu juga ada?
+
+2
+00:00:03,526 --> 00:00:08,539
+Penyelenggara acara menjawabnya
+puluhan kali sehari.
+
+3
+00:00:08,619 --> 00:00:13,631
+Dua lembar kertas menjawab
+untuk Anda: poster dan jadwal.
+
+4
+00:00:13,711 --> 00:00:19,194
+Poster mengundang orang.
+Jadwal memberi tahu apa di tiap jam.
+
+5
+00:00:19,274 --> 00:00:24,600
+Kita buat keduanya di Pembuat Undian,
+lewat browser, tanpa akun.
+
+6
+00:00:24,680 --> 00:00:31,900
+Contohnya rekaan: bazar buku
+perpustakaan selama tiga hari.
+
+7
+00:00:32,400 --> 00:00:37,317
+Sebelum ke komputer, tulis
+semua yang akan berlangsung.
+
+8
+00:00:37,397 --> 00:00:42,929
+Tiap acara, empat jawaban: apa,
+hari apa, jam berapa, di mana.
+
+9
+00:00:43,009 --> 00:00:48,079
+Tanya tiap kelompok berapa
+lama untuk pasang dan bongkar.
+
+10
+00:00:48,159 --> 00:00:53,614
+Waktu itu hampir selalu terlupa,
+dan seluruh sore molor.
+
+11
+00:00:53,694 --> 00:00:57,458
+Kalau ada jawaban kurang,
+segera telepon yang tahu.
+
+12
+00:00:57,538 --> 00:01:02,609
+Lebih mudah mengubah coretan
+pensil daripada tiga puluh poster.
+
+13
+00:01:02,689 --> 00:01:06,760
+Bazar kita punya dua tempat:
+aula dan taman.
+
+14
+00:01:06,840 --> 00:01:13,411
+Ada dongeng, lokakarya,
+konser, dan pengundian.
+
+15
+00:01:13,491 --> 00:01:19,099
+Mulai dari jadwal, karena di situ
+terlihat apakah acaranya jalan.
+
+16
+00:01:19,179 --> 00:01:24,520
+Baru ambil yang terbaik untuk poster.
+
+17
+00:01:24,600 --> 00:01:28,010
+Halamannya bernama “Kalender kegiatan”.
+
+18
+00:01:28,090 --> 00:01:32,585
+Pilihan pertama: minggu
+biasa atau hari bertanggal.
+
+19
+00:01:32,665 --> 00:01:38,014
+Minggu biasa untuk yang berulang,
+seperti latihan klub.
+
+20
+00:01:38,094 --> 00:01:42,900
+Bazar cuma sekali,
+jadi pilih hari bertanggal.
+
+21
+00:01:42,980 --> 00:01:48,328
+Kalau acara masih bisa berubah,
+mulai saja: semua bisa diperbaiki.
+
+22
+00:01:48,408 --> 00:01:52,128
+Atur tiga tanggal:
+Jumat, Sabtu, dan Minggu.
+
+23
+00:01:52,208 --> 00:01:56,006
+Kalau perlu lagi,
+ada tombol “Tambah hari”.
+
+24
+00:01:56,086 --> 00:02:00,891
+Sudah dengan nama harinya,
+jadi tak salah baca.
+
+25
+00:02:00,971 --> 00:02:05,157
+Tiap hari bisa diberi nama.
+Jumat hari sekolah.
+
+26
+00:02:05,237 --> 00:02:11,700
+Kalau hari libur, kotak ini
+menandai tak ada kegiatan.
+
+27
+00:02:12,200 --> 00:02:18,071
+Sekarang kegiatan. Dongeng,
+jam sepuluh sampai sebelas, di taman.
+
+28
+00:02:18,151 --> 00:02:22,953
+Berlangsung tiga hari, jadi
+centang ketiganya di bawah.
+
+29
+00:02:23,033 --> 00:02:28,446
+Jam selesai opsional, tapi orang
+tua tahu kapan menjemput anak.
+
+30
+00:02:28,526 --> 00:02:33,634
+Tulis sekali, muncul tiga kali.
+Itu keunggulan halaman ini.
+
+31
+00:02:33,714 --> 00:02:37,601
+Di kanan, lembarnya tersusun
+sambil Anda mengetik.
+
+32
+00:02:37,681 --> 00:02:41,950
+Dengan “Tambah kegiatan”
+tambahkan lokakarya Sabtu.
+
+33
+00:02:42,030 --> 00:02:47,061
+Belum tahu jam pasti?
+Bisa tulis pagi atau sore saja.
+
+34
+00:02:47,141 --> 00:02:50,113
+Kita tahu: jam 15 sampai 17, di aula.
+
+35
+00:02:50,193 --> 00:02:56,804
+Lalu konser, juga Sabtu,
+setengah lima, di aula.
+
+36
+00:02:57,304 --> 00:03:02,564
+Muncul peringatan: lokakarya dan
+konser bentrok di tempat sama.
+
+37
+00:03:02,644 --> 00:03:07,905
+Aula jadi ada lokakarya
+gunting dan band memasang alat.
+
+38
+00:03:07,985 --> 00:03:11,490
+Di kertas, tak ada yang menyadarinya.
+
+39
+00:03:11,570 --> 00:03:16,297
+Geser konser ke setengah enam,
+peringatannya hilang.
+
+40
+00:03:16,377 --> 00:03:22,171
+Ada setengah jam untuk membereskan
+meja dan menyetem alat.
+
+41
+00:03:22,251 --> 00:03:27,130
+Peringatan muncul hanya kalau
+tempatnya ditulis sama persis.
+
+42
+00:03:27,210 --> 00:03:32,013
+Jadi tetapkan nama tiap tempat
+sekarang, jangan diubah.
+
+43
+00:03:32,093 --> 00:03:36,285
+Terakhir, pengundian,
+Minggu jam enam sore.
+
+44
+00:03:36,365 --> 00:03:42,900
+Aktifkan “Disorot”,
+karena tak boleh terlewat.
+
+45
+00:03:43,400 --> 00:03:47,985
+Pilih desain dan ketik
+judulnya: Bazar Buku.
+
+46
+00:03:48,065 --> 00:03:52,261
+Di “Tata letak” ada dua
+cara menyusun acara.
+
+47
+00:03:52,341 --> 00:03:57,159
+Daftar menampilkan hari demi
+hari. Seperti membaca menu.
+
+48
+00:03:57,239 --> 00:04:02,057
+Kisi menjajarkan hari,
+jamnya dari atas ke bawah.
+
+49
+00:04:02,137 --> 00:04:07,655
+Sedikit kegiatan, daftar lebih
+jelas. Banyak, kisi membantu.
+
+50
+00:04:07,735 --> 00:04:11,931
+Kegiatan kita sedikit, jadi pakai daftar.
+
+51
+00:04:12,011 --> 00:04:16,985
+Tinggal kertasnya,
+tergantung akan ditempel di mana.
+
+52
+00:04:17,065 --> 00:04:21,728
+A3 ditempel di pintu.
+A5 muat di tangan pengunjung.
+
+53
+00:04:21,808 --> 00:04:27,092
+Kalau terlalu penuh,
+sembunyikan jam selesai atau tempat.
+
+54
+00:04:27,172 --> 00:04:31,835
+Sebelum disimpan, bacakan
+acaranya ke orang lain.
+
+55
+00:04:31,915 --> 00:04:36,033
+Salah yang lolos dari mata,
+tertangkap telinga.
+
+56
+00:04:36,113 --> 00:04:42,900
+Siap. Klik “Unduh PDF”
+dan simpan berkasnya.
+
+57
+00:04:44,400 --> 00:04:49,284
+Sekilas, untuk yang punya
+jadwal tetap, bukan acara.
+
+58
+00:04:49,364 --> 00:04:54,404
+Klub, pusat lansia, kelompok
+pemuda, atau sekolah musik.
+
+59
+00:04:54,484 --> 00:04:59,135
+Pilih “Minggu biasa”:
+tanggal jadi nama hari.
+
+60
+00:04:59,215 --> 00:05:04,720
+Latihan junior Senin, Rabu,
+dan Jumat, setengah tujuh.
+
+61
+00:05:04,800 --> 00:05:10,072
+Senior Selasa dan Kamis,
+satu jam lebih lambat.
+
+62
+00:05:10,152 --> 00:05:14,106
+Cukup dua kegiatan, seminggu beres.
+
+63
+00:05:14,186 --> 00:05:18,992
+Di sini kisi lebih unggul:
+jam kosong langsung terlihat.
+
+64
+00:05:19,072 --> 00:05:24,603
+Cetak bulan September,
+tempel sampai musim panas.
+
+65
+00:05:24,683 --> 00:05:28,120
+Kembali ke bazar buku.
+
+66
+00:05:28,200 --> 00:05:32,166
+Sekarang poster, aturannya
+beda: katakan sedikit.
+
+67
+00:05:32,246 --> 00:05:35,901
+Godaannya menyalin seluruh acara. Jangan.
+
+68
+00:05:35,981 --> 00:05:41,737
+Orang lewat melihat tiga detik:
+apa, kapan, di mana.
+
+69
+00:05:41,817 --> 00:05:47,339
+Itu empat kolom pertama: judul,
+subjudul, waktu, dan tempat.
+
+70
+00:05:47,419 --> 00:05:53,175
+Kalau kosong, muncul contoh.
+Jangan sampai ikut tercetak.
+
+71
+00:05:53,255 --> 00:05:59,011
+Bazar Buku. Perpustakaan Lembah.
+Jumat–Minggu, jam 10–19.
+
+72
+00:05:59,091 --> 00:06:03,758
+Di “Acara” isi tiga yang paling menarik.
+
+73
+00:06:03,838 --> 00:06:08,738
+Dongeng, konser, dan pengundian,
+masing-masing dengan jam.
+
+74
+00:06:08,818 --> 00:06:14,184
+Sisanya ada di jadwal di pintu.
+Poster tak perlu semua.
+
+75
+00:06:14,264 --> 00:06:20,900
+Di satu baris bebas, tulis: masuk gratis.
+
+76
+00:06:21,400 --> 00:06:26,576
+Pilih desain sama dengan jadwal,
+agar terlihat satu acara.
+
+77
+00:06:26,656 --> 00:06:30,056
+Kedua lembar akan berdampingan
+di pintu yang sama.
+
+78
+00:06:30,136 --> 00:06:34,646
+Bisa ubah tiga warna dan
+tambah logo penyelenggara.
+
+79
+00:06:34,726 --> 00:06:38,866
+Bisa juga foto sendiri
+menutupi seluruh latar.
+
+80
+00:06:38,946 --> 00:06:43,234
+Foto hanya masuk ke berkas.
+Situs tidak menyimpannya.
+
+81
+00:06:43,314 --> 00:06:48,416
+Pilih yang sederhana,
+dan hanya jika diizinkan.
+
+82
+00:06:48,496 --> 00:06:51,970
+Untuk kita, desainnya cukup.
+Fotonya dibuang.
+
+83
+00:06:52,050 --> 00:06:56,412
+Satu hal kecil tapi berguna:
+“Tautan (untuk kode QR)”.
+
+84
+00:06:56,492 --> 00:07:01,890
+Tempel alamat halaman perpustakaan,
+poster dapat kode QR.
+
+85
+00:07:01,970 --> 00:07:06,702
+Di “Keterangan tautan”
+tulis isinya: acara lengkap.
+
+86
+00:07:06,782 --> 00:07:11,514
+Yang mau tahu lebih tak
+perlu menghafal alamat.
+
+87
+00:07:11,594 --> 00:07:16,500
+Kode tanpa penjelasan
+nyaris tak ada yang buka.
+
+88
+00:07:17,000 --> 00:07:21,534
+Poster tersedia A4, A3,
+atau A2, hurufnya ikut membesar.
+
+89
+00:07:21,614 --> 00:07:26,069
+Simpan PDF untuk cetak
+dan gambar untuk ponsel.
+
+90
+00:07:26,149 --> 00:07:30,917
+A4 cetak di rumah.
+A3 dan A2 di tempat fotokopi.
+
+91
+00:07:30,997 --> 00:07:36,782
+Kalau di luar, pakai kertas
+tebal atau sampul plastik.
+
+92
+00:07:36,862 --> 00:07:41,864
+Cetak A4, tempel di pintu.
+Terbaca dari seberang jalan?
+
+93
+00:07:41,944 --> 00:07:46,869
+Pindai kodenya dan pastikan
+membuka halaman yang benar.
+
+94
+00:07:46,949 --> 00:07:51,170
+Uji di kertas. Di layar
+semua tampak terbaca.
+
+95
+00:07:51,250 --> 00:07:56,878
+Minta orang di luar panitia
+menyebut kapan bazarnya.
+
+96
+00:07:56,958 --> 00:08:01,335
+Untuk medsos dan grup,
+pakai “Unduh gambar”.
+
+97
+00:08:01,415 --> 00:08:05,636
+Kirim gambar seminggu sebelumnya
+dan sehari sebelumnya.
+
+98
+00:08:05,716 --> 00:08:10,875
+Lima belas poster di tempat pas
+lebih baik dari lima puluh acak.
+
+99
+00:08:10,955 --> 00:08:16,270
+Pilih tempat orang berhenti:
+toko roti, sekolah, halte.
+
+100
+00:08:16,350 --> 00:08:23,715
+Sebelum menempel di jalan,
+tanya apakah perlu izin.
+
+101
+00:08:24,215 --> 00:08:28,827
+Kini saat telepon berbunyi,
+jawabannya sudah di pintu.
+
+102
+00:08:28,907 --> 00:08:33,597
+Selesai: poster mengundang,
+jadwal menuntun.
+
+103
+00:08:33,677 --> 00:08:38,367
+Buat jadwal dulu, meski
+hanya akan pasang poster.
+
+104
+00:08:38,447 --> 00:08:42,589
+Jadwallah yang menunjukkan
+konser menimpa lokakarya.
+
+105
+00:08:42,669 --> 00:08:47,828
+Kalau jam berubah, perbaiki
+keduanya dan ganti yang ditempel.
+
+106
+00:08:47,908 --> 00:08:52,911
+Usai acara, copot posternya.
+Warga berterima kasih.
+
+107
+00:08:52,991 --> 00:08:56,977
+Tautan kedua halaman ada di deskripsi.
+
+108
+00:08:57,057 --> 00:09:02,138
+Ada makanan? Tonton video
+daftar harga dan kupon.
+
+109
+00:09:02,218 --> 00:09:04,500
+Selamat berpesta.

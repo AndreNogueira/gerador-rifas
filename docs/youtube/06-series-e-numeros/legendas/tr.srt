@@ -1,0 +1,574 @@
+1
+00:00:00,000 --> 00:00:04,106
+Dört deste bilet, kulübün
+her takımına bir tane.
+
+2
+00:00:04,186 --> 00:00:07,988
+Her destenin kendi harfi
+ve rengi var: A, B, C ve D.
+
+3
+00:00:08,068 --> 00:00:12,479
+Para masaya gelince kimse
+kimin diye sormuyor.
+
+4
+00:00:12,559 --> 00:00:17,883
+Yerde bir koçan bulunursa
+kime geri verileceği de belli.
+
+5
+00:00:17,963 --> 00:00:23,211
+Buna serilerle satış denir, bu videoda
+nasıl yapılacağını öğreneceksiniz.
+
+6
+00:00:23,291 --> 00:00:28,919
+Listeden numara çıkarmayı ve sonradan
+bilet eklemeyi de öğreneceksiniz.
+
+7
+00:00:28,999 --> 00:00:34,247
+Sonunda da hemen herkesin unuttuğu
+kısmı çözeceğiz: çekilişi.
+
+8
+00:00:34,327 --> 00:00:39,194
+Serilerde 27 numaralı dört
+bilet olur. Hangisi kazanır?
+
+9
+00:00:39,274 --> 00:00:44,751
+Örneğimiz hayali:
+dört takımlı bir basketbol kulübü.
+
+10
+00:00:44,831 --> 00:00:50,155
+Her takım yılın deplasmanlarını
+ödemek için kendi biletlerini satacak.
+
+11
+00:00:50,235 --> 00:00:57,900
+İzin halloldu. Sizinki hazır
+değilse satmadan belediyeye sorun.
+
+12
+00:00:58,400 --> 00:01:02,752
+Oluşturucuya geçmeden önce
+yapılacak bir seçim var.
+
+13
+00:01:02,832 --> 00:01:07,716
+İlk seçenek tek bir sıra: 1'den 400'e.
+
+14
+00:01:07,796 --> 00:01:13,656
+A takımı 1-100'ü, B takımı
+101-200'ü alır ve böyle gider.
+
+15
+00:01:13,736 --> 00:01:18,886
+Tekrar eden numara yok,
+çekiliş tek seferde yapılır.
+
+16
+00:01:18,966 --> 00:01:24,559
+Sakıncası: 154 numaralı bilet B
+takımından olduğunu kimseye söylemez.
+
+17
+00:01:24,639 --> 00:01:32,005
+İkincisi seriler: her takımda 1'den
+100'e, her biri kendi harfiyle.
+
+18
+00:01:32,085 --> 00:01:38,831
+Biletin kimin olduğu hemen görülür,
+her takım hesapsız sayar.
+
+19
+00:01:38,911 --> 00:01:44,770
+Sakıncası: numaralar tekrar eder,
+çekiliş daha çok dikkat ister.
+
+20
+00:01:44,850 --> 00:01:50,887
+Tek çekiliş ve az satıcı varsa
+tek sıra numara kullanın.
+
+21
+00:01:50,967 --> 00:01:57,092
+Her grup ayrı hesap veriyor ya da
+kendi ödülü varsa seri kullanın.
+
+22
+00:01:57,172 --> 00:02:04,700
+Kulübümüz takımları karşılaştırmak
+istiyor, o yüzden serilerle gidiyoruz.
+
+23
+00:02:05,200 --> 00:02:10,740
+Bilet tasarımı seçildi.
+O başka bir videonun konusuydu.
+
+24
+00:02:10,820 --> 00:02:14,129
+Doğrudan 3. adıma, numaralara geçiyoruz.
+
+25
+00:02:14,209 --> 00:02:19,750
+1'den 100'e yazıyoruz. Bu her
+takımın alacağı, toplam değil.
+
+26
+00:02:19,830 --> 00:02:26,114
+Sıra “Önek veya seriler” alanında.
+Bir taneyle başlayalım: A harfi ve tire.
+
+27
+00:02:26,194 --> 00:02:31,073
+Sayfaya bakın: ilk bilet A-0001 oldu.
+
+28
+00:02:31,153 --> 00:02:35,702
+Harf koçanda da, aynı
+numaranın yanında çıktı.
+
+29
+00:02:35,782 --> 00:02:41,075
+Tire zorunlu değil ama harfi
+rakamlardan güzel ayırır.
+
+30
+00:02:41,155 --> 00:02:45,868
+Öbürlerini virgülle ekliyoruz: B, C ve D.
+
+31
+00:02:45,948 --> 00:02:50,745
+Özete bakın: 400 numara,
+4 PDF ve 80 yaprak kâğıt.
+
+32
+00:02:50,825 --> 00:02:56,696
+Çok kişi burada yanılır:
+100'lük dört seri 400 bilet eder.
+
+33
+00:02:56,776 --> 00:03:02,161
+Alana 400 yazsaydık 1600 çıkardı.
+
+34
+00:03:02,661 --> 00:03:07,292
+Önekin kuralları var.
+5 A yazarsam site kabul etmez.
+
+35
+00:03:07,372 --> 00:03:13,078
+Rakam içeremez, yoksa
+bilet numarasıyla karışır.
+
+36
+00:03:13,158 --> 00:03:19,360
+Sınıflarınız 5-A ve 5-B ise yalnızca
+harfleri ya da kısa bir ad kullanın.
+
+37
+00:03:19,440 --> 00:03:24,980
+Harf, boşluk, nokta, tire ya da eğik
+çizgi olur, en çok altı karakter.
+
+38
+00:03:25,060 --> 00:03:30,022
+En çok on iki seri olabilir,
+hepsi birbirinden farklı.
+
+39
+00:03:30,102 --> 00:03:35,900
+Büyük A ile küçük a aynı sayılır.
+
+40
+00:03:36,400 --> 00:03:40,840
+Şimdi “Her seri için ayrı
+renk” seçeneğini açıyoruz.
+
+41
+00:03:41,340 --> 00:03:45,964
+A serisinin numaraları kırmızı
+oldu. B'ninkiler mavi çıkacak.
+
+42
+00:03:46,044 --> 00:03:51,035
+Renkleri kâğıtta iyi
+ayrılsın diye site seçer.
+
+43
+00:03:51,115 --> 00:03:56,474
+Önizleme ilk seriyi gösterir.
+Öbürlerini dosyalarda görürsünüz.
+
+44
+00:03:56,554 --> 00:04:01,839
+Bir “Numara rengi” seçtiyseniz
+serilerde artık geçerli olmaz.
+
+45
+00:04:01,919 --> 00:04:06,102
+Siyah beyaz mı basacaksınız?
+O zaman renklere güvenmeyin.
+
+46
+00:04:06,182 --> 00:04:10,880
+Kırmızı ile mavi aynı griyi verebilir.
+Harf her zaman görünür.
+
+47
+00:04:10,960 --> 00:04:16,172
+Bir fikir daha:
+her takıma farklı renkte kâğıt.
+
+48
+00:04:16,252 --> 00:04:21,500
+Masada güzel durur,
+fazla mürekkep de harcamaz.
+
+49
+00:04:22,000 --> 00:04:27,182
+Basmak istemediğimiz numaralar var,
+bunun için “Numaraları atla” var.
+
+50
+00:04:27,262 --> 00:04:31,291
+13 olabilir, çünkü
+bedavaya bile almayan olur.
+
+51
+00:04:31,371 --> 00:04:36,121
+Ya da son beşi, sponsorlara ayırmak için.
+
+52
+00:04:36,201 --> 00:04:41,095
+13, virgül, 96 tire 100 yazıyoruz.
+Tek bir sayı ve bir aralık.
+
+53
+00:04:41,175 --> 00:04:45,853
+Bunlardan en çok elli tane
+yazabilirsiniz, hep virgülle ayırarak.
+
+54
+00:04:45,933 --> 00:04:50,611
+Özet 376 numaraya indi.
+Her takımda altı tane eksik.
+
+55
+00:04:50,691 --> 00:04:55,440
+Sayfada 12'den sonra hemen
+14 geliyor. Boş yer kalmıyor.
+
+56
+00:04:55,520 --> 00:05:00,198
+Atlanan numaralar yalnızca bir seri
+için değil, hepsi için geçerli.
+
+57
+00:05:00,278 --> 00:05:04,884
+Bilet listesinden ve kontrol
+çizelgesinden de silinirler.
+
+58
+00:05:04,964 --> 00:05:09,786
+Hangilerini çıkardığınızı kâğıda
+yazın. Çekiliş günü lazım olacak.
+
+59
+00:05:09,866 --> 00:05:16,700
+Sponsorlar kendilerinkini
+isteyince sonra ayrıca basarsınız.
+
+60
+00:05:17,200 --> 00:05:22,722
+Numaranın bilette nasıl çıkacağını
+değiştiren iki seçenek daha var.
+
+61
+00:05:22,802 --> 00:05:26,036
+Birincisinin adı “Numara artışı”.
+
+62
+00:05:26,116 --> 00:05:31,243
+2 yazarsanız numaralar ikişer
+artar: 0001, 0003, 0005.
+
+63
+00:05:31,323 --> 00:05:36,845
+Dikkat: 1'den 100'e artık takım başına
+yalnız 50 bilet çıkar, 99'a kadar.
+
+64
+00:05:36,925 --> 00:05:41,815
+İkincisi “Sonek”:
+rakamlardan sonra gelen bir metin.
+
+65
+00:05:41,895 --> 00:05:46,234
+Tire ve N harfiyle, örneğin Noel
+için, ilk bilet A-0001-N olur.
+
+66
+00:05:46,314 --> 00:05:51,362
+Böylece bu biletler Paskalya
+çekilişininkilerle karışmaz.
+
+67
+00:05:51,442 --> 00:05:57,122
+Önek kurallarına uyar:
+rakam olmaz, bütün serilerde aynıdır.
+
+68
+00:05:57,202 --> 00:06:03,039
+Uzun bir sonek daha çok yer ister,
+önizlemeden kontrol edin.
+
+69
+00:06:03,119 --> 00:06:10,300
+Kulübümüze ikisi de gerekmiyor,
+eski haline dönüyoruz.
+
+70
+00:06:10,800 --> 00:06:16,680
+Dosyalara ad verip “PDF
+oluştur” düğmesine basıyoruz.
+
+71
+00:06:19,180 --> 00:06:23,787
+Dört PDF çıktı, her takıma
+bir tane, adında harfiyle.
+
+72
+00:06:23,867 --> 00:06:29,473
+Bir seri 300 numarayı geçerse
+birden fazla dosyaya bölünür.
+
+73
+00:06:29,553 --> 00:06:34,391
+Bu uyarı her takımın son
+yaprağının dolmayacağını söylüyor.
+
+74
+00:06:34,471 --> 00:06:39,846
+Hata değil: 94 bilet beşlik yaprakları
+doldurmaz. Bir yer boş kalır.
+
+75
+00:06:39,926 --> 00:06:45,225
+Hepsini ZIP olarak indirip her takıma
+yalnızca kendi dosyasını yolluyoruz.
+
+76
+00:06:45,305 --> 00:06:50,066
+Ya da kulüpte hepsini basıp
+desteleri kesilmiş olarak veriyoruz.
+
+77
+00:06:50,146 --> 00:06:54,753
+İki durumda da kimin hangi
+desteyi ne gün aldığını yazın.
+
+78
+00:06:54,833 --> 00:06:59,978
+“Kontrol çizelgesi” aynı
+sırayı izler: önce A, sonra B.
+
+79
+00:07:00,058 --> 00:07:05,050
+“Listeyi dışa aktar” dosyasında da
+süzmeye yarayan bir seri sütunu var.
+
+80
+00:07:05,130 --> 00:07:12,700
+Böylece sonda her takım üç şey teslim
+eder: para, koçanlar ve çizelgesi.
+
+81
+00:07:13,200 --> 00:07:17,196
+B takımı iki haftada hepsini
+sattı. Şimdi ne olacak?
+
+82
+00:07:17,276 --> 00:07:22,207
+Aynı tasarımla oluşturucuya dönüp
+yalnızca eksik olanı isteyin.
+
+83
+00:07:22,287 --> 00:07:29,001
+Tek bir önekle, B ile, 101'den 150'ye.
+“Numaraları atla” alanını silin.
+
+84
+00:07:29,081 --> 00:07:35,116
+1'den 100'e asla yeniden basmayın:
+ortada çift biletler dolaşır.
+
+85
+00:07:35,196 --> 00:07:40,976
+Aynı numaranın iki sahibi olması bir
+çekilişte olabilecek en kötü şeydir.
+
+86
+00:07:41,056 --> 00:07:47,430
+Bilet bozulursa numarasını başkasına
+vermeyin. Çizelgede üstünü çizin.
+
+87
+00:07:47,510 --> 00:07:54,700
+Bu yeni baskı toplamı değiştirir,
+çekilişi yapana haber verin.
+
+88
+00:07:55,200 --> 00:08:00,876
+Baştaki soruya geldik:
+27 numaralı dört bilet var.
+
+89
+00:08:00,956 --> 00:08:06,284
+“Çekiliş” sayfası numara çeker
+ve harflerden haberi yoktur.
+
+90
+00:08:06,364 --> 00:08:10,819
+27 çıkarsa A mı, B mi, C mi,
+D mi olduğunu bilmek gerekir.
+
+91
+00:08:10,899 --> 00:08:17,622
+Bunun iki doğru yolu var ve
+ikisi de satıştan önce duyurulur.
+
+92
+00:08:17,702 --> 00:08:23,901
+Birincisi: takım başına bir
+ödül ve her seriye ayrı çekiliş.
+
+93
+00:08:23,981 --> 00:08:29,832
+Her çekilişin, başka bir saatte
+alınan kendi herkese açık kodu olur.
+
+94
+00:08:29,912 --> 00:08:36,286
+Aynı kod ve aynı numaralarla
+dördünde de aynı sonuç çıkardı.
+
+95
+00:08:36,366 --> 00:08:41,432
+Her birinde yalnızca o takımın
+satmadığı biletleri çıkarın.
+
+96
+00:08:41,512 --> 00:08:47,449
+İkincisi herkese tek bir ödül
+olduğunda işe yarar: bir tablo.
+
+97
+00:08:47,529 --> 00:08:53,642
+A 1-100, B 101-200,
+C 300'e kadar, D 400'e kadar.
+
+98
+00:08:53,722 --> 00:08:59,224
+B'nin sonradan istediği elli
+bilet sona, 401-450 arasına gider.
+
+99
+00:08:59,304 --> 00:09:05,329
+1'den 450'ye çekip tablodan okursunuz.
+227 çıkarsa C-0027 kazanır.
+
+100
+00:09:05,409 --> 00:09:11,521
+401 çıkarsa B-0101 kazanır.
+O günden önce iki üç tanesini deneyin.
+
+101
+00:09:11,601 --> 00:09:17,626
+“Numaraları atla” alanına tablodaki
+satılmayan numaraları yazın.
+
+102
+00:09:17,706 --> 00:09:23,469
+Başta çıkardıklarınızı da: 13,
+hem 13 hem 113, 213 ve 313'tür.
+
+103
+00:09:23,549 --> 00:09:29,313
+Çekiliş kodunu istemeden
+tabloyu masanın yanına asın.
+
+104
+00:09:29,393 --> 00:09:35,069
+Böylece herkes kazanana giden
+yolu yeniden izleyebilir.
+
+105
+00:09:35,149 --> 00:09:41,174
+İkişer artırarak bastıysanız “Numara
+artışı” alanına da aynısını yazın.
+
+106
+00:09:41,254 --> 00:09:47,900
+Böylece hiçbir bilette olmayan
+bir numara asla çıkmaz.
+
+107
+00:09:48,400 --> 00:09:50,172
+Fikirleri toparlayalım.
+
+108
+00:09:50,252 --> 00:09:55,344
+Tek çekiliş ve tek ödül mü?
+En basiti tek sıra numaralandırma.
+
+109
+00:09:55,424 --> 00:09:59,511
+Anlatması daha kolay,
+çekmesi daha da kolay.
+
+110
+00:09:59,591 --> 00:10:04,837
+Hesabı ayrı birkaç grup mu?
+Her birine bir harf ve bir renk.
+
+111
+00:10:04,917 --> 00:10:10,163
+Oluşturmadan önce özeti okuyun,
+çünkü toplam seri sayısıyla çarpılır.
+
+112
+00:10:10,243 --> 00:10:14,794
+Numara çıkarırsanız listeyi kontrol
+çizelgesinin yanında saklayın.
+
+113
+00:10:14,874 --> 00:10:19,733
+Çekiliş yöntemini de ilk
+bileti satmadan önce seçin.
+
+114
+00:10:19,813 --> 00:10:25,213
+Numaralandırma rehberi ve
+oluşturucu bağlantısı açıklamada.
+
+115
+00:10:25,293 --> 00:10:30,462
+Çekilişi sakin sakin görmek isterseniz
+kanalda yalnız ona dair bir video var.
+
+116
+00:10:30,542 --> 00:10:35,556
+Bilet tasarımınız henüz
+yoksa onu da anlatmıştık.
+
+117
+00:10:35,636 --> 00:10:40,300
+Bol satışlar, en iyi takım kazansın.

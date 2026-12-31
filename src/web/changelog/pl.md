@@ -54,6 +54,8 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Arkusz wydania bloczków:** podaj, ile losów ma bloczek, i pobierz PDF z wierszem na każdy bloczek oraz miejscem na sprzedawcę, datę, sprzedane, zwrócone i parafkę.
 - **Losowanie tylko wśród sprzedanych losów:** w [losowaniu](/sorteio) otwórz listę losów albo wklej numery, a udział wezmą tylko one. Imiona nie opuszczają urządzenia, a kto dostanie link, może sprawdzić, której listy użyto.
 - **Losowanie na pełnym ekranie:** do wyświetlenia na imprezie. W [losowaniu](/sorteio) tytuł, krótkie odliczanie i zwycięski numer wielkimi cyframi, jedna nagroda naraz.
+- **Numerowanie co 2 i sufiks:** numeruj co 2, co 5 lub z innym krokiem i dodaj tekst po cyfrach (0001-A). Znajdziesz to w polach „Co ile numerować” i „Sufiks”.
+- **[Identyfikatory, dyplomy i wizytówki](/crachas-e-certificados):** wklej listę nazwisk i pobierz jeden PDF A4; długie nazwiska się zmniejszają, a lista nie jest zapisywana.
 - **Tablica wolnych i zajętych numerów:** na [tablicy](/quadro-de-numeros) zaznacz zajęte numery, udostępnij obraz z samymi numerami i na koniec losuj wśród zajętych. Imiona zostają na Twoim urządzeniu.
 
 ### Ulepszono

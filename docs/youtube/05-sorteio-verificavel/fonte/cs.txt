@@ -1,0 +1,119 @@
+001| Někdo vytáhne lístek a cena připadne bratranci předsedy.
+002| Bylo to štěstí. Ale kdo v sále tomu uvěří?
+003| S miskou lístků máte jen slovo pořadatele.
+004| V tomto videu uděláme losování, které si každý zopakuje doma.
+005| Nejdřív proč to funguje. Pak jedna cena a potom tři.
+006| Použijeme stránku {t:web_sorteio}, kterou má {n:app_nome}, bez účtu.
+007| Na chvíli zapomeňte na počítače a myslete na recept.
+008| Stejné suroviny a kroky dají vždy stejný koláč.
+009| Tady jsou tři: která čísla, kolik se losuje a kód.
+010| Postup je veřejný a popsaný na webu.
+011| Kdo má ty tři suroviny, dojde ke stejnému výherci.
+012| Je tu ale past, které stojí za to rozumět.
+013| Je-li recept veřejný, kdo vybírá kód, může vybrat výsledek.
+014| Stačilo by zkoušet kódy, dokud nevyjde bratrancovo číslo.
+015| A nikdo by si nevšiml, protože výpočet sedí.
+016| Kód tedy musí splnit dvě podmínky.
+017| Nikdo ho nesmí vybrat, ani pořadatel.
+018| A nikdo ho nesmí znát před koncem prodeje.
+019| Existuje veřejná služba, která dělá přesně to: drand.
+020| Několik organizací spolu pravidelně zveřejňuje náhodnou hodnotu.
+021| Každá hodnota má číslo kola a zůstává dohledatelná.
+022| Žádný klub, škola ani web nevybírá, co vyjde.
+023| Detail: po kliknutí se prohlížeč k té službě připojí.
+024| Web to tady oznámí, než to uděláte.
+025| Příklad je vymyšlený: cyklistický klub s 800 losy.
+026| Ceny: kolo, helma a termoska.
+027| Před prvním losem klub sepíše čtyři věci a ukáže všem.
+028| Kdo list přečte, zopakuje losování bez telefonování.
+029| Kdy: v neděli v pět odpoledne, v klubovně.
+030| Odkud kód: z drand, vyžádaný jednou, v tu hodinu.
+031| Která čísla: jen prodané losy.
+032| A co s cenou, pro kterou nikdo nepřijde.
+033| „Jen jednou“ je na seznamu to nejdůležitější.
+034| Tlačítko dá vždy nejnovější kód. Pozdější klik dá jiný.
+035| Klikat, dokud se to nelíbí, je vybírat. A jsme na začátku.
+036| Metodu ukažte i tomu, kdo vydává povolení, před prodejem.
+037| Zeptejte se na obci: pro losování mohou být pravidla.
+038| Neděle. Než se někdo dotkne počítače, prodej končí.
+039| Spočítají se útržky: která čísla vypadnou?
+040| Klub prodal 1 až 611, kromě 13, který se roztrhl.
+041| Na stránce zadáme první a poslední číslo: 1 a 800.
+042| Do pole {t:web_saltar}: 13, čárka, 612 pomlčka 800.
+043| Rozsah se píše s pomlčkou, ne po jednom.
+044| Prodávali jste s mezerami? Na seznam si udělejte čas.
+045| Ať ho dva zkontrolují podle útržků: jeden čte, druhý odškrtává.
+046| Seznam přečtěte nahlas a zeptejte se na opravy.
+047| Teď, nebo nikdy: pozdější změna změní výsledek.
+048| Je i jiný způsob, dobrý při mnoha mezerách:
+049| {t:web_sorteio_lista}.
+050| Otevřete seznam losů, zvolíte sloupec čísel a řádky.
+051| Třeba jen ty s vyplněnou platbou.
+052| Seznam se čte ve vašem zařízení: jména se neodesílají.
+053| Stránka řekne, kolik čísel hraje, a ukáže jakousi pečeť.
+054| Oznamte i tu pečeť: změna seznamu ji změní.
+055| Začneme nejjednodušším: jedna cena.
+056| V poli {t:web_sorteio_quantos} je 1. Je pět hodin.
+057| Jednou klikneme na {t:web_sorteio_drand}.
+058| V poli je slovo drand, číslo kola a dlouhá hodnota.
+059| Živě? Ukažte kód všem a vyfoťte ho.
+060| Teprve pak klikneme na {t:web_sorteio_sortear}.
+061| Tady je výherce. Číslo už nezávisí na nikom v sále.
+062| Se stejnými údaji vyjde totéž. Ověřme to.
+063| A když je cen víc? Jsou dvě cesty.
+064| Nejrychlejší: tři čísla najednou jedním kódem.
+065| Vyjdou popořadě: první pro první cenu, a tak dál.
+066| Víc napětí: kód pro každou cenu.
+067| Zapneme volbu {t:web_sorteio_premios}.
+068| Tlačítkem {t:web_sorteio_premio_mais} až na tři.
+069| První kód, minutu počkat, druhý kód.
+070| Tolik drand potřebuje na novou hodnotu a sál na potlesk.
+071| I tyto časy ohlaste předem.
+072| Máme tři kódy, losujeme.
+073| Číslo, které už vyhrálo, podruhé nepadne.
+074| Máte projektor? Napište název a klikněte na toto tlačítko:
+075| {t:web_palco_abrir}.
+076| Obrazovka odpočítá a ukáže každé výherní číslo, cenu po ceně.
+077| Tlačítko {t:web_sorteio_ler_voz} pomůže v hlučném sále.
+078| A {t:web_palco_seguinte} přejde dál.
+079| Máme výherce. Teď přesvědčit ty, kdo nebyli.
+080| Teď to, co žádná miska s lístky neumí.
+081| Klikneme na {t:web_copiar_ligacao} a pošleme na jiný mobil.
+082| Odkaz nese čísla, seznam vynechaných a kódy.
+083| Ten mobil si vše spočítal sám a má stejné výherce.
+084| Změňte jediný znak kódu a výsledek bude úplně jiný.
+085| Kdo odkazu nevěří, může vše napsat a kliknout sám.
+086| A kdo nevěří webu, projde metodu v jiném programu.
+087| Návod má to vysvětlení připravené k tisku.
+088| Teď kolo. K tomu je {t:web_cartao_titulo}.
+089| Napíšeme cenu, vybereme číslo a vzhled.
+090| Zvolte vzhled jako na losech, ať vše ladí.
+091| Vyjde stránka k promítnutí nebo tisku na fotku.
+092| Před potleskem porovnejte los s útržkem.
+093| Pak {t:web_sorteio_partilhar} pošle čísla a odkaz do skupiny.
+094| Některé otázky přijdou vždy. Mějte odpovědi.
+095| Zaprvé: co když v pět vypadne internet?
+096| Neodpoví-li drand, stránka to řekne a můžete to zkusit znovu.
+097| Domluvte se předem, co pak, třeba půl hodiny počkat.
+098| Kód nikdy nevymýšlejte narychlo před všemi.
+099| Zadruhé: co série A a B se stejnými čísly?
+100| Stránka losuje čísla, ne písmena. 42 může mít dva lidé.
+101| Nejjednodušší: cena pro každou sérii, losovaná zvlášť.
+102| Ještě netisknete? Číslujte průběžně, bez sérií.
+103| Zatřetí: co když výherce v sále není?
+104| Od toho je seznam prodejů se jménem a kontaktem.
+105| Nikdo se nehlásí? Řiďte se pravidlem z plakátu.
+106| Nelosujte znovu jen proto, že chcete mít hotovo.
+107| Nakonec: co tato stránka není.
+108| Nenahrazuje povolení a nedává právní platnost.
+109| Někde se vyžaduje jiná metoda nebo komise na místě.
+110| Neví ani, co jste prodali. Ten seznam musí sedět.
+111| Bere pořadateli možnost volby.
+112| Krátce: ohlaste čas, uzavřete seznam, kód vezměte jednou.
+113| A sdílejte odkaz, ať si to každý přepočítá.
+114| Nacvičte: napište libovolné slovo jako kód a losujte.
+115| S pomocníky, na počítači a v sále.
+116| Je tam internet a vidí zadní řada čísla?
+117| Pak vše smažte, ať se zkouška neplete s losováním.
+118| Celý návod je v popisku. Vyzkoušejte si losování už dnes.
+119| V den D pak řešíte jen potlesk.

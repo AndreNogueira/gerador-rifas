@@ -1,0 +1,116 @@
+001| Deze stapel loten knipte ik in één keer, om tijd te winnen.
+002| En nu komt na nummer 1 nummer 9, en na 9 komt 17.
+003| Niemand nummerde verkeerd. Het lag aan de manier van knippen.
+004| In deze video ga je van PDF naar boekjes klaar voor de verkoop.
+005| Zonder verwisselde nummers, gekrompen loten of verspild papier.
+006| En als je wilt: hoe je alles met een heldere bestelling naar de drukker brengt.
+007| Ons voorbeeld is verzonnen: een fanfare heeft een tuba nodig.
+008| Ze verkopen 800 loten, en elk van de 20 muzikanten neemt een boekje van 40.
+009| De eerste beslissing valt vóór het printen: hoeveel loten per vel.
+010| Bij de kant-en-klare ontwerpen van de {n:app_nome} zijn er drie formaten.
+011| Met 5 per vel kosten 800 loten 160 vellen.
+012| Met 8 zijn het 100 vellen. Met 10 zijn het er 80.
+013| Kleiner spaart papier, maar ook de letters krimpen.
+014| De fanfare heeft prijzen met lange namen, dus de middenweg: 8.
+015| We gebruiken het ontwerp en vragen de nummers 1 tot 800.
+016| Meteen komt er een waarschuwing die je moet begrijpen.
+017| De generator verdeelt het werk in bestanden van 300 nummers.
+018| Maar 300 komt niet mooi uit met vellen van 8 loten.
+019| We typen hier 200, en de waarschuwing verdwijnt.
+020| Dat geeft 4 bestanden van 25 volle vellen. Zo zie je waarom.
+021| En kijk: 25 vellen van 8 zijn 200 loten, dus vijf boekjes van 40.
+022| Elk bestand geeft precies vijf boekjes, zonder losse loten.
+023| Nu het vel. Hier kies je papier, marge en loten per vel.
+024| De marge is de witte rand die veel printers niet halen.
+025| Ze staat op 5 millimeter. En eentje meer?
+026| Kijk bij 6: in plaats van 8 passen er maar 5.
+027| De 100 vellen worden er 160, door één millimeter.
+028| Wijzig de marge dus alleen als je printer het ontwerp afsnijdt.
+029| Terug naar 5, en het vel neemt weer 8.
+030| Daarna zetten we deze optie aan: {t:web_marcas}.
+031| Dat zijn korte streepjes in de marge die tonen waar het mes moet.
+032| Ze vragen minstens 3 millimeter marge.
+033| Ze verschijnen alleen bij één herhaald lot, zoals het onze.
+034| Staat in je PDF al een vol vel, knip dan langs de lijnen.
+035| Voor het maken nog een keuze die afhangt van hoe je knipt.
+036| Ze heet {t:web_ordem} en heeft twee opties.
+037| {t:web_ordem_folha} is de gewone: nummers lopen binnen elk vel.
+038| Met {t:web_ordem_pilha} lopen ze van vel tot vel, op dezelfde plek.
+039| Dan knip je alle vellen van een bestand in één keer.
+040| Elk stapeltje ligt op volgorde: eerst 1 tot 25, dan 26 tot 50.
+041| Stapeltjes op elkaar, en klaar.
+042| Fijn met een goede snijmachine. Zonder blijf je bij het gewone.
+043| De fanfare heeft geen snijmachine voor dikke stapels, dus vel voor vel.
+044| We geven de bestanden een naam en klikken op {t:gerar}.
+045| Vier bestanden komen samen in een gecomprimeerde map.
+046| Elke naam zegt de nummers: 1 tot 200, 201 tot 400.
+047| Print niet meteen alles. Alleen pagina 1 van het eerste bestand.
+048| Zoek de grootte-optie, die in elk programma anders heet.
+049| Kies ‘Werkelijke grootte’ of 100 procent. Nooit ‘Aanpassen aan pagina’.
+050| Check ook dat in de printer hetzelfde papier gekozen is: A4.
+051| Neem nu een lat. Ons lot moet ongeveer 98 bij 70 millimeter zijn.
+052| Is het flink kleiner, dan heeft de printer de pagina verkleind.
+053| Kijk ook naar de vier randen: ontbreekt er iets?
+054| En lees de kleinste tekst op de afstand waarop je een lot vasthoudt.
+055| Print je zwart-wit, check dan of lichte kleuren leesbaar blijven.
+056| Schrijf tot slot met de pen die jullie gebruiken en veeg erover.
+057| Op glanzend papier kan inkt uitlopen. Op mat droogt ze snel.
+058| Welk papier? Gewoon volstaat als alles op één middag verkocht wordt.
+059| Een maand in portemonnees? Papier van 160 gram houdt beter.
+060| Voor je een pak koopt, check in de handleiding wat je printer aankan.
+061| Print dan bestand per bestand en houd de stapels apart.
+062| Leg op elke stapel een briefje met de nummers.
+063| Loopt de printer vast, dan weet je precies waar hij stopte.
+064| Laat de inkt enkele minuten drogen voor je stapelt of knipt.
+065| Raakt de inkt op, dan worden de laatste bleek: kijk eerst.
+066| Nu het knippen. Kijk naar de volgorde van de nummers op een vel.
+067| Zoals tekst: van links naar rechts en van boven naar onder.
+068| Vel één heeft 1 tot 8. Vel twee 9 tot 16.
+069| Het eenvoudigst is één vel tegelijk knippen.
+070| Knip, stapel de acht op volgorde en neem het volgende vel.
+071| Bij 100 vellen duurt het, maar fout gaan kan bijna niet.
+072| Met een snijmachine kun je vijf vellen tegelijk snijden.
+073| Waarom vijf? Omdat 5 vellen van 8 40 loten zijn: een heel boekje.
+074| Houd goed vast: schuift er één, dan worden zijn loten scheef.
+075| Eerst de snede in het midden, van boven naar onder, dan de rest.
+076| Na het snijden heb je acht stapeltjes van vijf loten.
+077| Bovenop liggen 1 tot 8. Leg de stapeltjes in die volgorde.
+078| Neem nu van elk het bovenste lot, van het eerste tot het achtste.
+079| Je hebt 1 tot 8. Nog eens, en je krijgt 9 tot 16.
+080| Na vijf rondes is het boekje klaar en op volgorde.
+081| Ik knipte alles samen zonder die optie, dus kwam 9 na 1.
+082| Tik het boekje op tafel, zodat de strookkant gelijk ligt.
+083| De strook is die band links met hetzelfde nummer.
+084| Zet daar, vlak bij de rand, twee nietjes.
+085| Zo scheur je het lot af en blijft de strook in het boekje.
+086| Zonder perforatie vouw je eerst op de stippellijn, met een lat.
+087| Papier scheurt veel beter op een scherpe vouw.
+088| Geef elk boekje een kaft met het eerste en laatste nummer.
+089| En controleer beide voor je het afgeeft. Tien seconden per boekje.
+090| Er gebeurt altijd iets. Stel dat lot 250 scheurde.
+091| Niets opnieuw maken. Het bestand staat al op de computer.
+092| Nummer 250 zit in het tweede bestand, dat bij 201 begint.
+093| Zoek de pagina: hier is het pagina 7, van 249 tot 256.
+094| Print alleen die pagina, knip 250 uit en vernietig de andere zeven.
+095| Belangrijk: die zeven bestaan al, en dubbele mag niet.
+096| Vernietig ook het gescheurde lot, om dezelfde reden.
+097| Was het al verkocht, ruil het meteen en noteer het.
+098| Geen snijmachine of duizenden loten? Vraag een prijs bij een drukker.
+099| Daarvoor is deze knop: {t:web_ficha_descarregar}.
+100| Eén pagina met de bestelling: aantal, pagina's, papier en kleur.
+101| Er staat ook dat de nummers al in de PDF zitten, dus niet dubbel.
+102| Twee dingen vul je zelf in: perforatie en loten per boekje.
+103| Stuur het formulier met de PDF's en vraag een proefdruk.
+104| Vraag ware grootte, 100 procent, en meet de proef na.
+105| Vraag ook hoe lang het duurt, en reken op wat marge.
+106| Meld dat de PDF geen afloop heeft, zodat zij kijken of het nodig is.
+107| En spreek af wie de loten sorteert, zij of de fanfare.
+108| Een drukker snijdt veel vellen tegelijk, en je zag wat dat doet.
+109| Samengevat: kies het formaat voor wie het lot moet lezen.
+110| Stel het maximum per bestand in en zet de snijmarkeringen aan.
+111| Print één vel op 100 procent en meet het.
+112| Knip vel voor vel, of per boekje, en leg op volgorde.
+113| Schrijf de nummers op de kaft en bewaar de bestanden tot de trekking.
+114| In de beschrijving staat de gids voor drukkers, stuur die mee.
+115| Met de boekjes in de hand moet je ze verkopen en het geld bijhouden.
+116| Daarover gaat de video over verkoop en rekeningen. Veel knipplezier!

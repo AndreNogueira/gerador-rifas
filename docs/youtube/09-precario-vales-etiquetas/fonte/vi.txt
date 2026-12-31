@@ -1,0 +1,108 @@
+001| Tối thứ Bảy, quầy đông, và câu hỏi quen: nước bao nhiêu?
+002| Người bán không nghe rõ, tính nhẩm rồi tìm tiền thối.
+003| Còn hàng người vẫn đứng yên.
+004| Video này giải quyết bằng ba thứ làm từ giấy.
+005| Bảng giá đọc được từ xa, phiếu có số và nhãn nhận món.
+006| Làm hết trong {n:app_nome}, trên trình duyệt, không cần tài khoản.
+007| Ví dụ giả định: hội chợ quảng trường do cư dân tổ chức.
+008| Trước khi ghi giá, có một điều phải quyết.
+009| Quầy nào cũng thu tiền, hay một quầy thu ngân bán xu?
+010| Thu tiền ở mọi quầy thì quầy nào cũng cần tiền lẻ và tin cậy.
+011| Dùng xu, tiền nằm một chỗ, do một hai người giữ.
+012| Người bán chỉ nhận phiếu. Không thối tiền, tay luôn sạch.
+013| Tiệc nhỏ chỉ một quầy thì dùng tiền mặt là ổn.
+014| Hội chợ ta có quầy nước và bếp, nên chọn xu.
+015| Nhưng xu cần quy tắc: xu thừa cuối buổi thì sao?
+016| Ví dụ được đổi lại đến giờ nào đó. Quyết rồi ghi ra.
+017| Người mua phải biết trước khi đổi tiền, không phải sau.
+018| Mỗi xu đáng 0,50 euro. Vậy hầu hết giá đều tròn.
+019| Bắt đầu từ trên cùng, ở {t:web_precario_ocasiao}.
+020| Chọn dịp, trang gợi ý mẫu và danh sách món ban đầu.
+021| Bên dưới là danh mục: đồ uống, món ăn, đồ ngọt, trò chơi.
+022| Bấm món sẽ bán, bỏ món không có.
+023| Khỏi dò bằng mắt, gõ tên vào ô tìm kiếm cũng được.
+024| Thiếu gì thì gõ tên vào đây rồi thêm vào danh sách.
+025| Mỗi món có hình, đổi được hình khác hoặc ảnh của bạn.
+026| Hình giúp người nhìn xa kém, hay không rành tiếng.
+027| Đừng đưa hết vào. Bảng ngắn, cuối hàng vẫn đọc được.
+028| Ở {t:web_precario_combos}, ghép các món hay mua cùng.
+029| Combo của ta: hamburger, khoai tây chiên, nước ngọt.
+030| Đặt tên rồi bấm {t:web_precario_combo_juntar}.
+031| Chọn món bếp ra nhanh, vì sẽ được gọi nhiều nhất.
+032| Combo đỡ phải nói: một từ thay cho ba.
+033| Giá có thể theo tiền nước bạn. Ta muốn dùng xu.
+034| Bật {c:web_precario_moeda_inventada} và gõ tên.
+035| Giờ ghi mỗi món giá bao nhiêu xu.
+036| Nước 2, nước ngọt 3, khoai 5, hamburger 8.
+037| Cộng lại combo là 16 xu. Ta bán 14.
+038| Nhiều món cùng giá? Có lối tắt: {t:web_precario_preco_categoria}.
+039| Ghi một lần, mọi đồ uống trong nhóm nhận giá đó.
+040| Có ly nhỏ và lớn? Tùy chọn này cho mỗi món hai giá.
+041| Ở đây không cần, nên để tắt.
+042| Chưa biết giá? Để trống: sẽ có vạch để viết tay.
+043| Một dòng không được thiếu: một xu bằng bao nhiêu tiền.
+044| Ghi ở {c:web_precario_campo_rodape}, khỏi ai phải hỏi.
+045| Tiêu đề là Hội chợ Quảng trường, dưới là ngày.
+046| Ở {t:web_precario_formato}, A4 cho quầy, A3 để treo.
+047| Có cả thẻ bàn, bốn thẻ một tờ, cho bảng ngắn.
+048| Đổi màu và thêm logo của hội được.
+049| Bên phải luôn thấy bản sẽ in. Không bất ngờ.
+050| Ít món thì chữ to, nhiều món thì chia cột.
+051| Ưng rồi thì bấm {t:web_precario_pdf}.
+052| Còn có {t:web_precario_imagem}, để gửi vào nhóm.
+053| Vậy nhiều người đến đã biết sẽ gọi gì.
+054| In một tờ, dán lên tường, lùi ba bước.
+055| Phải nheo mắt thì bớt món hoặc chuyển sang A3.
+056| Ngoài trời thì ép nhựa. Một trận mưa là hỏng mực.
+057| Mỗi quầy một bản, đầu hàng thêm một bản.
+058| Trước khi bán đồ ăn, xem cả quy định nơi tổ chức.
+059| Bật tiền tự đặt xong, ở đây hiện phần mới.
+060| Đó là {t:web_vales_titulo}, xu của ta bằng giấy.
+061| Gõ tên số ít và mỗi tờ đáng bao nhiêu xu.
+062| Làm phiếu 5 xu, ở quầy giá 2,50 euro.
+063| Cần cả phiếu 1 xu, không thì giá 8 không trả được.
+064| Làm loại này trước. Phiếu 1 xu làm sau, y như vậy.
+065| Đổi tiêu đề hoặc màu một loại, để khỏi lẫn trong tối.
+066| Ghi tên hội chợ, để không ai dùng phiếu nơi khác.
+067| Bấm {t:web_vales_criar}.
+068| Ta đang ở trình tạo vé, phiếu đã làm mẫu.
+069| Dòng này cho biết mỗi tờ A4 được 9 phiếu.
+070| Lấy số 1 đến 450, vừa đúng 50 tờ.
+071| Có hai quầy thu thì mỗi quầy một sê-ri: A và B.
+072| Gõ ở {t:web_prefixos}, mỗi quầy có số riêng.
+073| Ta chỉ có một, nên để trống ô.
+074| Chọn {t:modo_unico}, để gộp một tệp.
+075| Đặt tên tệp rồi bấm {t:gerar}.
+076| Được thì in giấy màu. Khó nhầm với thứ khác hơn.
+077| Cắt ra, bó mỗi tập 50 tờ theo thứ tự số.
+078| Số trên phiếu để làm gì? Để tính sổ.
+079| Cất tập chưa bán cùng tiền, đừng để trên quầy.
+080| Bắt đầu từ 1, dừng ở 312, là đã bán 312 phiếu.
+081| Mỗi phiếu 2,50 euro, hộp phải có 780 euro.
+082| Thứ ba, cho ai trả chỗ này mà lấy món chỗ khác.
+083| Quay lại bảng giá, cuộn xuống {t:web_etiquetas_titulo}.
+084| Mỗi món một nhãn: hình, tên và nơi nhận.
+085| Ở {c:web_etiquetas_zona} ghi: nước ở quầy, món ở bếp.
+086| Chọn số lượng mỗi loại, trang báo cần mấy tờ.
+087| Không cần đúng ngay: giữa buổi in thêm được.
+088| Món có giá thì có thể hiện hoặc ẩn trên nhãn.
+089| Combo cho mỗi món một nhãn, mỗi nhãn một nơi.
+090| Khách lấy hamburger ở bếp, nước ngọt ở quầy.
+091| Nhãn xếp theo khu vực, sẵn đưa cho từng nhóm.
+092| Tải nhãn, in kích thước thực, cắt theo đường dẫn.
+093| Trước khi mở, tập thử: một người mua, một người bán.
+094| Xem mọi thứ chạy ra sao, với một người đang đói.
+095| Đọc bảng giá khi xếp hàng, quyết trước khi tới quầy.
+096| Gọi combo 14 xu: hai phiếu 5 và bốn phiếu 1.
+097| Đổi tiền lấy phiếu rồi đưa phiếu cho món muốn ăn.
+098| Nhận nhãn, qua quầy nước và bếp, hàng vẫn trôi.
+099| Lưu ý: gạch hoặc xé phiếu đã dùng, để khỏi quay lại.
+100| Ở quầy nước và bếp, nhãn nhận được bỏ vào hộp.
+101| Cuối buổi đếm nhãn là biết món nào bán bao nhiêu.
+102| Con số đó quý như vàng khi mua sắm năm sau.
+103| Ghi cả số đầu và số cuối bán trong mỗi ca.
+104| Tóm lại: bảng giá ngắn, phiếu có số, nhãn ghi nơi nhận.
+105| Làm đúng thứ tự, vì phiếu và nhãn sinh ra từ bảng giá.
+106| Hướng dẫn bảng giá và liên kết bắt đầu có trong mô tả.
+107| Nếu có bốc thăm, kênh có video làm trọn từ đầu đến cuối.
+108| Chúc hội chợ vui.

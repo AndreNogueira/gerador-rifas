@@ -1,0 +1,544 @@
+1
+00:00:00,000 --> 00:00:04,857
+Tohle je list s pěti očíslovanými
+losy do tomboly, každý s útržkem.
+
+2
+00:00:04,937 --> 00:00:09,421
+Za deset minut budete umět
+udělat tři sta takových.
+
+3
+00:00:09,501 --> 00:00:14,957
+A nejen je vytisknout: budete vědět,
+jakou dát cenu, kdo má které číslo
+
+4
+00:00:15,037 --> 00:00:18,996
+a jak losovat, aby o
+výsledku nikdo nepochyboval.
+
+5
+00:00:19,076 --> 00:00:24,308
+Uděláme celou tombolu od začátku do
+konce, pomůže nám Generátor tomboly.
+
+6
+00:00:24,388 --> 00:00:28,572
+Funguje v prohlížeči,
+bez účtu a bez instalace.
+
+7
+00:00:28,652 --> 00:00:34,557
+Náš příklad je vymyšlený: divadelní
+soubor chce nové kostýmy na hru.
+
+8
+00:00:34,637 --> 00:00:40,620
+Potřebuje vybrat 300 eur
+a do premiéry zbývá měsíc.
+
+9
+00:00:40,700 --> 00:00:45,034
+Než otevřete počítač,
+je třeba rozhodnout čtyři věci.
+
+10
+00:00:45,114 --> 00:00:51,024
+Zaprvé ceny. Soubor má tři:
+dárkový koš, večeři a knihu.
+
+11
+00:00:51,104 --> 00:00:57,250
+Zadruhé datum losování:
+v den premiéry, před diváky.
+
+12
+00:00:57,330 --> 00:01:01,743
+Zatřetí povolení, a to
+nesmí počkat na konec.
+
+13
+00:01:01,823 --> 00:01:07,969
+Zeptejte se na obci, jestli
+vaše tombola potřebuje povolení.
+
+14
+00:01:08,049 --> 00:01:11,831
+Pravidla se liší podle
+země a typu tomboly.
+
+15
+00:01:11,911 --> 00:01:14,511
+A odpověď může trvat týdny.
+
+16
+00:01:14,591 --> 00:01:17,900
+Proto se nejdřív zeptejte
+a až potom prodávejte.
+
+17
+00:01:17,980 --> 00:01:22,708
+Čtvrté rozhodnutí je cena,
+a tady nemusíte hádat.
+
+18
+00:01:22,788 --> 00:01:28,304
+Web má stránku „Kalkulátor
+tomboly“, která to spočítá.
+
+19
+00:01:28,384 --> 00:01:34,057
+Do pole „Náklady na ceny“ píšeme
+90 eur, knihu jsme dostali darem.
+
+20
+00:01:34,137 --> 00:01:38,313
+Do pole „Další náklady“ dáme
+30 eur na papír a inkoust.
+
+21
+00:01:38,393 --> 00:01:41,703
+Los stojí 2 eura a uděláme jich 300.
+
+22
+00:01:41,783 --> 00:01:46,274
+Zbývá poctivá otázka:
+kolik jich opravdu prodáme?
+
+23
+00:01:46,354 --> 00:01:52,583
+Skoro nikdy se neprodá všechno,
+proto píšeme 70 procent.
+
+24
+00:01:53,083 --> 00:01:58,126
+Prodá-li se vše, soubor vybere
+600 eur a 480 z toho je zisk.
+
+25
+00:01:58,206 --> 00:02:03,643
+Při 70 procentech je zisk 300 eur.
+Přesně tolik, kolik potřebuje.
+
+26
+00:02:03,723 --> 00:02:08,608
+A všimněte si tohoto čísla:
+na náklady stačí prodat 60 losů.
+
+27
+00:02:08,688 --> 00:02:13,101
+Od 61. losu jde všechno,
+co přijde, na kostýmy.
+
+28
+00:02:13,181 --> 00:02:18,697
+Kdyby byl zisk malý, teď bychom
+změnili cenu losu nebo výhry.
+
+29
+00:02:18,777 --> 00:02:25,400
+Vyzkoušejte dvě tři ceny,
+než budete pokračovat. Nic to nestojí.
+
+30
+00:02:25,900 --> 00:02:30,538
+Toto tlačítko nás vezme do
+generátoru s už vyplněnými 300 čísly.
+
+31
+00:02:30,618 --> 00:02:34,806
+Stránka má čtyři kroky,
+očíslované shora dolů.
+
+32
+00:02:34,886 --> 00:02:39,674
+První je vzhled. Máte šablonu
+v PDF? Nahrajte ji sem.
+
+33
+00:02:39,754 --> 00:02:43,568
+My žádnou nemáme, proto
+otevřeme tuto možnost:
+
+34
+00:02:43,648 --> 00:02:47,863
+„Nemáte šablonu? Vyberte hotový návrh“.
+
+35
+00:02:47,943 --> 00:02:53,629
+Je tu 25 návrhů: na Vánoce,
+pro školu, pro hasiče, na léto.
+
+36
+00:02:53,709 --> 00:02:57,448
+K divadelnímu souboru
+se hodí návrh Cinema.
+
+37
+00:02:57,528 --> 00:03:03,215
+V poli „Losů na list A4“ necháme 5,
+los bude velký a čitelný.
+
+38
+00:03:03,295 --> 00:03:07,857
+Teď napíšeme název, Premiérová
+tombola, a jméno souboru.
+
+39
+00:03:07,937 --> 00:03:11,602
+Jak píšete, los se vám před očima mění.
+
+40
+00:03:11,682 --> 00:03:15,646
+Potom tři ceny, od největší po nejmenší.
+
+41
+00:03:15,726 --> 00:03:19,989
+Pište krátce: cena na
+jednom řádku se lépe čte.
+
+42
+00:03:20,069 --> 00:03:25,231
+A neslibujte nic, co ještě
+nemáte nebo nemáte domluvené.
+
+43
+00:03:25,311 --> 00:03:30,323
+V kalendáři vybereme datum
+losování a zadáme cenu, 2 eura.
+
+44
+00:03:30,403 --> 00:03:35,041
+Má-li povolení číslo,
+tady je pro něj pole.
+
+45
+00:03:35,121 --> 00:03:41,189
+Když je vše v pořádku,
+klikneme na „Použít tuto šablonu“.
+
+46
+00:03:42,689 --> 00:03:46,952
+Krok 2, tedy písmo čísel, se udělal sám.
+
+47
+00:03:47,032 --> 00:03:53,400
+A vpravo už vidíte první
+list se skutečnými čísly.
+
+48
+00:03:53,900 --> 00:03:58,172
+V kroku 3 řekneme, jaká
+čísla chceme: od 1 do 300.
+
+49
+00:03:58,252 --> 00:04:03,249
+Pole „Číslice“ je nastaveno
+na 4, takže první bude 0001.
+
+50
+00:04:03,329 --> 00:04:08,568
+Nuly na začátku nejsou ozdoba:
+drží všechno ve správném pořadí.
+
+51
+00:04:08,648 --> 00:04:13,001
+Všimněte si, že číslo je
+na každém losu dvakrát.
+
+52
+00:04:13,081 --> 00:04:17,998
+Jedno zůstane na útržku u prodejce.
+Druhé si odnese kupující.
+
+53
+00:04:18,078 --> 00:04:23,236
+Když bude v den losování nejasnost,
+rozhodne právě tato dvojice.
+
+54
+00:04:23,316 --> 00:04:27,588
+Domluvte se proto už teď,
+kdo bude útržky schovávat do konce.
+
+55
+00:04:27,668 --> 00:04:32,101
+Zapneme také „Ořezové značky“,
+ať stříháme rovně.
+
+56
+00:04:32,181 --> 00:04:38,388
+Jsou to krátké čárky na okrajích,
+které ukazují, kudy stříhat.
+
+57
+00:04:38,468 --> 00:04:44,110
+Souhrn říká, co vznikne:
+300 čísel, 1 PDF, 60 listů papíru.
+
+58
+00:04:44,190 --> 00:04:49,720
+Vždy si ho přečtěte.
+Tady chytíte jednu nulu navíc.
+
+59
+00:04:49,800 --> 00:04:54,092
+V kroku 4 už jen pojmenujete
+soubory. Je to povinné.
+
+60
+00:04:54,172 --> 00:04:59,825
+Před vytvořením si zvětšíme
+náhled a přečteme celý los.
+
+61
+00:04:59,905 --> 00:05:03,265
+Přečtěte ho, jako byste ho kupovali vy.
+
+62
+00:05:03,345 --> 00:05:08,569
+Je správný název? Datum?
+Jsou ceny ve správném pořadí?
+
+63
+00:05:08,649 --> 00:05:13,443
+Opravit teď trvá minutu.
+Po vytištění vás to stojí 60 listů.
+
+64
+00:05:13,523 --> 00:05:18,678
+Všechno sedí, takže
+klikneme na „Vytvořit PDF“.
+
+65
+00:05:21,178 --> 00:05:26,903
+Generátor zapíše všechna čísla a
+pak soubor zkontroluje po stránkách.
+
+66
+00:05:26,983 --> 00:05:31,490
+Když se objeví tento zelený řádek,
+PDF je hotové a zkontrolované.
+
+67
+00:05:31,570 --> 00:05:35,862
+Klikneme na „Stáhnout“
+a soubor je v počítači.
+
+68
+00:05:35,942 --> 00:05:42,100
+Název hned říká, jaká čísla jsou
+uvnitř, od prvního po poslední.
+
+69
+00:05:42,600 --> 00:05:48,252
+Při tisku zkazí mnoho tombol jedno
+nastavení: „Přizpůsobit stránce“.
+
+70
+00:05:48,332 --> 00:05:55,266
+To losy zmenší. Zvolte „Skutečná
+velikost“ nebo 100 procent.
+
+71
+00:05:55,766 --> 00:06:00,450
+Nejdřív vytiskněte jeden list,
+vystřihněte los a vezměte ho do ruky.
+
+72
+00:06:00,530 --> 00:06:05,288
+Je čitelný? Je kam napsat jméno?
+Pak vytiskněte zbytek.
+
+73
+00:06:05,368 --> 00:06:12,302
+Stačí běžný papír. Budou-li losy
+v kapsách, vezměte silnější.
+
+74
+00:06:13,802 --> 00:06:18,486
+Stříhejte po jednom
+listu a losy hned řaďte.
+
+75
+00:06:18,566 --> 00:06:25,420
+Stříháte-li celý štos najednou,
+čísla skáčou po pěti.
+
+76
+00:06:25,500 --> 00:06:29,962
+Teď přijde část, kde se
+mnoho tombol zamotá: prodej.
+
+77
+00:06:30,042 --> 00:06:35,814
+Tlačítko „Kontrolní list“ dá
+seznam všech čísel k vytištění.
+
+78
+00:06:35,894 --> 00:06:41,896
+Každý řádek má místo na jméno,
+kontakt a kdo už zaplatil.
+
+79
+00:06:41,976 --> 00:06:47,362
+Soubor má deset prodejců a
+každý si bere 30 losů po sobě.
+
+80
+00:06:47,442 --> 00:06:52,751
+První bere čísla 1 až 30,
+druhý 31 až 60 a tak dále.
+
+81
+00:06:52,831 --> 00:06:58,141
+Zapište, kdo si vzal který svazek.
+Chybí-li peníze, víte, koho se zeptat.
+
+82
+00:06:58,221 --> 00:07:03,376
+A pár dní před losováním si
+vyberte útržky i s penězi.
+
+83
+00:07:03,456 --> 00:07:08,457
+Raději na počítači?
+„Exportovat seznam“ se otevře v Excelu.
+
+84
+00:07:08,537 --> 00:07:13,770
+A než stránku zavřete,
+klikněte na „Uložit na příště“.
+
+85
+00:07:13,850 --> 00:07:20,200
+Pak při dalších losech najdete
+všechno tak, jak jste to nechali.
+
+86
+00:07:20,700 --> 00:07:25,653
+Je tu den premiéry. Soubor
+prodal 240 losů, od 1 do 240.
+
+87
+00:07:25,733 --> 00:07:29,694
+Otevřeme stránku „Losování“
+a zadáme od 1 do 300.
+
+88
+00:07:29,774 --> 00:07:34,726
+V poli „Přeskočit čísla“ vyřadíme ty,
+které nikdo nekoupil, 241 až 300.
+
+89
+00:07:34,806 --> 00:07:40,598
+Seznam uzavřeme před získáním kódu,
+protože jeho změna mění výsledek.
+
+90
+00:07:40,678 --> 00:07:43,877
+Ceny jsou tři, tak chceme tři čísla.
+
+91
+00:07:43,957 --> 00:07:48,070
+Chybí to nejdůležitější:
+„Veřejný kód losování“.
+
+92
+00:07:48,150 --> 00:07:54,171
+Tento kód rozhoduje o výsledku,
+nikdo ze souboru ho nesmí vybrat.
+
+93
+00:07:54,251 --> 00:07:59,661
+Tlačítko ho stáhne z drand,
+veřejného zdroje náhodných čísel.
+
+94
+00:07:59,741 --> 00:08:04,770
+Čas jsme oznámili před
+prodejem a prodej už skončil.
+
+95
+00:08:04,850 --> 00:08:07,951
+A teď: „Losovat“.
+
+96
+00:08:09,451 --> 00:08:14,861
+První číslo vyhrává koš,
+druhé večeři, třetí knihu.
+
+97
+00:08:14,941 --> 00:08:20,198
+Odkaz zkopírujeme do skupinového
+chatu a na dveře sálu.
+
+98
+00:08:20,278 --> 00:08:24,011
+Díky němu si losování
+kdokoli zopakuje doma.
+
+99
+00:08:24,091 --> 00:08:30,187
+Stejné údaje dají vždy stejný výsledek.
+Nemusíte nám věřit na slovo.
+
+100
+00:08:30,267 --> 00:08:36,720
+Chcete chvíli na jevišti?
+Pak se hodí i „Karta vítěze“.
+
+101
+00:08:36,800 --> 00:08:41,935
+Na konci večera počítáme:
+240 losů po 2 eurech je 480 eur.
+
+102
+00:08:42,015 --> 00:08:47,793
+Do části „Vyúčtování tržby v
+hotovosti“ zapíšeme prodej a kasu.
+
+103
+00:08:47,873 --> 00:08:54,249
+Sedí to. Po odečtení 120 eur
+nákladů zbývá 360 eur na kostýmy.
+
+104
+00:08:54,329 --> 00:08:58,100
+Zopakujme si to, ať to
+zítra zvládnete sami.
+
+105
+00:08:58,180 --> 00:09:03,557
+Zeptejte se na povolení, spočítejte
+to a teprve pak vyberte vzhled.
+
+106
+00:09:03,637 --> 00:09:08,612
+V klidu si přečtěte náhled
+a vytiskněte zkušební list.
+
+107
+00:09:08,692 --> 00:09:13,105
+Zapište, kdo si bere který svazek,
+a útržky si nechte do konce.
+
+108
+00:09:13,185 --> 00:09:18,160
+A čas losování oznamte dřív,
+než prodáte první los.
+
+109
+00:09:18,240 --> 00:09:24,659
+Odkaz na generátor a na příklad
+se všemi výpočty je v popisku.
+
+110
+00:09:24,739 --> 00:09:29,714
+Máte už návrh z Canvy?
+Další video je pro vás.
+
+111
+00:09:29,794 --> 00:09:33,300
+Hodně štěstí s vaší tombolou.

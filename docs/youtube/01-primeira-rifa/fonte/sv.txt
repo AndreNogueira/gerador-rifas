@@ -1,0 +1,111 @@
+001| Det här är ett ark med fem numrerade lotter, var och en med talong.
+002| Om tio minuter vet du hur du gör trehundra likadana.
+003| Och inte bara skriver ut: du vet vilket pris du tar, vem som har vilket nummer
+004| och hur du drar utan att någon tvivlar på resultatet.
+005| Vi gör ett helt lotteri, från början till slut, med appen {n:app_nome}.
+006| Det funkar i webbläsaren, utan konto och utan att installera något.
+007| Vårt exempel är påhittat: en teatergrupp vill ha nya kostymer till en pjäs.
+008| De behöver få ihop 300 euro och har en månad till premiären.
+009| Innan du öppnar datorn finns det fyra saker att bestämma.
+010| Först vinsterna. Gruppen har tre: en korg, en middag och en bok.
+011| För det andra dragningsdatumet: premiärkvällen, inför publiken.
+012| För det tredje tillståndet, och det kan inte vänta till sist.
+013| Fråga kommunen om ditt lotteri behöver tillstånd.
+014| Reglerna beror på land och på typ av lotteri.
+015| Och svaret kan ta veckor.
+016| Så fråga först och sälj sedan.
+017| Det fjärde beslutet är priset, och här behöver du inte gissa.
+018| Sajten har en sida som heter {t:web_calculadora}, som räknar ut allt.
+019| I {t:web_calc_custo_premios} skriver vi 90 euro, för boken skänktes.
+020| I {c:web_calc_outros_custos} 30 euro, för papper och bläck.
+021| En lott kostar 2 euro, och vi gör 300.
+022| Kvar är en ärlig fråga: hur många säljer vi egentligen?
+023| Man säljer nästan aldrig alla, så vi skriver 70 procent.
+024| Säljs allt får gruppen in 600 euro och behåller 480 i vinst.
+025| Vid 70 procent är vinsten 300 euro. Precis vad de behöver.
+026| Och titta på den här siffran: 60 lotter räcker för att täcka kostnaderna.
+027| Från lott 61 går allt som kommer in till kostymerna.
+028| Vore vinsten för liten skulle vi nu ändra lottpriset eller vinsterna.
+029| Prova två tre priser innan du går vidare. Det kostar inget.
+030| Den här knappen tar oss till generatorn, med de 300 numren redan ifyllda.
+031| Sidan har fyra steg, numrerade uppifrån och ner.
+032| Först designen. Har du en PDF-mall laddar du upp den här.
+033| Vi har ingen, så vi öppnar det här valet:
+034| {t:web_galeria}.
+035| Det finns 25 designer: för julen, skolan, brandkåren, sommaren.
+036| För en teatergrupp passar designen Cinema bra.
+037| I {t:web_galeria_tamanho} behåller vi 5: stora lotter som är lätta att läsa.
+038| Nu titeln, Premiärlotteriet, och gruppens namn.
+039| Medan du skriver ändras lotten framför dig.
+040| Sedan de tre vinsterna, från störst till minst.
+041| Skriv kort: en vinst på en rad är lättare att läsa.
+042| Och lova inget du inte redan har eller har kommit överens om.
+043| Vi väljer dragningsdatum i kalendern och sätter priset, 2 euro.
+044| Har tillståndet ett nummer finns det ett fält för det här.
+045| När allt stämmer klickar vi på {t:web_galeria_usar}.
+046| Steg 2, typsnittet för numren, gjordes av sig självt.
+047| Och till höger syns redan första arket, med riktiga nummer.
+048| I steg 3 anger vi vilka nummer vi vill ha: från 1 till 300.
+049| Fältet {t:algarismos} står på 4, så det första blir 0001.
+050| Nollorna först är inte pynt: de håller allt i rätt ordning.
+051| Lägg märke till att numret står två gånger på varje lott.
+052| Ett stannar på talongen hos säljaren. Det andra följer med köparen.
+053| Blir det en fråga på dragningsdagen löser det här paret den.
+054| Kom därför överens nu om vem som sparar talongerna till slutet.
+055| Vi slår också på {t:web_marcas}, för att klippa rakt.
+056| Det är korta streck i marginalen som visar var saxen ska gå.
+057| Sammanfattningen visar vad du får: 300 nummer, 1 PDF, 60 pappersark.
+058| Läs den alltid. Här upptäcker du en nolla för mycket.
+059| I steg 4 återstår bara att döpa filerna. Det är obligatoriskt.
+060| Innan vi skapar förstorar vi förhandsvisningen och läser en hel lott.
+061| Läs den som om du vore den som köper den.
+062| Stämmer titeln? Datumet? Står vinsterna i rätt ordning?
+063| Rätta nu tar en minut. Efter utskrift kostar det 60 ark.
+064| Allt ser bra ut, så vi klickar på {t:gerar}.
+065| Generatorn skriver alla nummer och kontrollerar sedan filen sida för sida.
+066| När den gröna raden syns är PDF:en klar och kontrollerad.
+067| Vi klickar på {t:web_descarregar}, och filen hamnar på datorn.
+068| Namnet visar direkt vilka nummer som finns i den, från första till sista.
+069| Vid utskrift förstör en inställning många lotterier: ”Anpassa till sidan”.
+070| Den krymper lotterna. Välj ”Verklig storlek” eller 100 procent.
+071| Skriv ut ett ark först, klipp ur en lott och känn på den.
+072| Går den att läsa? Finns plats för ett namn? Skriv då ut resten.
+073| Vanligt papper går bra. Ska lotterna ligga i fickor, ta tjockare.
+074| Klipp ett ark i taget och lägg lotterna i ordning direkt.
+075| Klipper du en hel hög på en gång hoppar numren med fem.
+076| Nu kommer det som många lotterier rör ihop: försäljningen.
+077| Knappen {c:web_folha_controlo} ger en lista över alla nummer att skriva ut.
+078| Varje rad har plats för namn, kontakt och vem som betalat.
+079| Gruppen har tio säljare, och var och en tar 30 lotter i följd.
+080| Den första tar 1 till 30, den andra 31 till 60, och så vidare.
+081| Anteckna vem som fick vilken bunt. Saknas pengar vet du vem du frågar.
+082| Och samla in talonger och pengar några dagar före dragningen.
+083| Vill du hellre ha det i datorn? {c:web_exportar_csv} öppnas i Excel.
+084| Och innan du stänger sidan klickar du på {t:web_guardados_guardar}.
+085| Behöver du fler lotter hittar du då allt som du lämnade det.
+086| Premiären är här. Gruppen sålde 240 lotter, från 1 till 240.
+087| Vi öppnar sidan {t:web_sorteio} och skriver 1 till 300.
+088| I {t:web_saltar} tar vi bort dem ingen köpte, 241 till 300.
+089| Listan låses innan vi hämtar koden: ändrar man den ändras resultatet.
+090| Det finns tre vinster, så vi drar tre nummer.
+091| Nu återstår det viktigaste: {t:web_sorteio_semente}.
+092| Den koden avgör resultatet, så ingen i gruppen får välja den.
+093| Knappen hämtar den från drand, en offentlig källa för slumptal.
+094| Tiden meddelades före försäljningen, och försäljningen är stängd.
+095| Nu så: {t:web_sorteio_sortear}.
+096| Första numret vinner korgen, det andra middagen, det tredje boken.
+097| Vi kopierar länken till gruppchatten och till dörren in till salen.
+098| Med den kan vem som helst göra om dragningen hemma.
+099| Samma uppgifter ger alltid samma resultat. Ingen behöver tro på vårt ord.
+100| Vill du ha ett ögonblick på scen, gör även {t:web_cartao_titulo}.
+101| I slutet av kvällen räknar vi: 240 lotter à 2 euro blir 480 euro.
+102| I {t:web_reconciliar_titulo} skriver vi det sålda och kassan.
+103| Det stämmer. Minus 120 i kostnader blir det 360 euro till kostymerna.
+104| Vi repeterar, så att du kan göra det här i morgon.
+105| Fråga om tillstånd, räkna först och välj designen sedan.
+106| Läs förhandsvisningen i lugn och ro och skriv ut ett provark.
+107| Anteckna vem som tar vilken bunt och spara talongerna till slutet.
+108| Och meddela dragningstiden innan du säljer den första lotten.
+109| Länken till generatorn och till ett helt uträknat exempel finns i beskrivningen.
+110| Har du redan en design från Canva är nästa video för dig.
+111| Lycka till med ditt lotteri.

@@ -1,0 +1,106 @@
+001| Tyto dva losy vznikly bez Canvy a bez grafického programu.
+002| Ten vlevo trval dvě minuty, ten vpravo deset.
+003| První je hotový návrh, kde se jen píše text.
+004| Druhý vznikal kousek po kousku v editoru přímo na webu.
+005| Oba dokončíme, ať víte, který je pro vás.
+006| Příklad je vymyšlený: zvířecí útulek musí opravit střechu.
+007| Chystá velkou tombolu dům od domu a malou na večeři.
+008| Ta velká spěchá. Malá chce los s vlastním vzhledem.
+009| Chcete jen vědět, co vybrat? Krátká odpověď je na konci.
+010| Než začal prodávat, zeptal se útulek na obci na povolení.
+011| Pravidla se místo od místa liší, udělejte totéž.
+012| Začneme velkou. V generátoru otevřeme v kroku 1 tuto možnost:
+013| {t:web_galeria}.
+014| Je jich 25: Vánoce, Velikonoce, letní slavnosti, škola a fotbal.
+015| Jsou i takové, které se hodí ke všemu, s málem ozdob.
+016| Vybírejte podle příležitosti a neřešte barvy: hned je změníme.
+017| Pro útulek bereme tento, jmenuje se Solidária.
+018| Myslete na tiskárnu: světlé pozadí bere méně inkoustu než tmavé.
+019| V poli {t:web_galeria_tamanho} jsou tři velikosti: 5, 8 nebo 10.
+020| Při 5 je los dlouhý a řádky na jméno široké.
+021| Při 10 je menší, ale spotřebuje polovinu papíru.
+022| Ten s 8 je uprostřed a o něco vyšší.
+023| 250 losů na prodej po domech. Volíme 10 a stačí 25 listů.
+024| Teď texty. Název je Tlapková tombola, pod ním jméno útulku.
+025| Ukázka se mění, jak píšete. Co vidíte, to vyjde.
+026| Cen může být 3 až 10. Čím víc, tím menší písmo.
+027| Dáme tři: víkend na venkově, večeři a koš ovoce.
+028| Vybereme datum losování a napíšeme cenu losu.
+029| Necháte-li vše prázdné, web se zeptá na ukázkové texty.
+030| Tu otázku si přečtěte. Nikdo nechce prodávat vymyšlené ceny.
+031| Podívejte: číslo už je tam dvakrát, na útržku i na větší části.
+032| Řádky na jméno a telefon jsou tam také.
+033| Útržek, tedy levá část, zůstává prodejci.
+034| Vypadá dobře. Klikneme na {t:web_galeria_usar}.
+035| Návrh je teď vaše šablona a krok 2 je hotový.
+036| Teď mu dáme tvář útulku.
+037| V poli {t:web_cor_numeros} zvolíme tmavě modrou, barvu loga.
+038| Vyhněte se žluté a světle oranžové, večer se špatně čtou.
+039| A budete-li tisknout černobíle, barvu nechte být.
+040| Pak přidáme {c:web_logotipo}. PNG nebo JPG, do 2 MB.
+041| Ideální je PNG bez pozadí, nezůstane kolem bílý čtverec.
+042| Umístění je automatické: web hledá na losu volné místo.
+043| Můžete zvolit jeden ze čtyř rohů a obrázek zvětšit či zmenšit.
+044| Obrázek je na každém losu, nejen na prvním na listu.
+045| Zakryje-li číslo, objeví se varování. Zmenšete ho nebo změňte roh.
+046| Tohle nikdy nepusťte: los se zakrytým číslem k ničemu není.
+047| Teď čísla: od 1 do 250. Souhrn říká 25 listů papíru.
+048| Zapneme také volbu {t:web_marcas}, ukáže, kde stříhat.
+049| Otevřeme náhled a přečteme jeden los od začátku do konce.
+050| Je jméno útulku správně? Sedí datum? A cena?
+051| Soubor pojmenujeme, klikneme na {t:gerar} a stáhneme.
+052| Hotovo. Od začátku sem to trvalo pár minut.
+053| Stačí-li vám tohle, zastavte video a jděte tisknout.
+054| Jedna věc ale s těmito návrhy nejde: přesouvat prvky.
+055| Na večeři chce útulek los s fotkou svého psa.
+056| Pod galerií je odkaz, kde najdete {t:web_editor}.
+057| Editor se otevře s hotovým losem, což ušetří hodně práce.
+058| Má název, dvě ceny, datum, číslo a útržek.
+059| Každá věc je prvek a každý se mění zvlášť.
+060| Jen texty, obdélníky, čáry, obrázky a číslo. Nic víc.
+061| Klikneme na název a vedle změníme text, velikost a barvu.
+062| Napíšeme Večeře na střechu a písmo trochu zvětšíme.
+063| Stejně tak jméno útulku, ceny a datum.
+064| Prvek přesunete tak, že ho přetáhnete.
+065| Na mobilu vyberte prvek v seznamu, místo abyste se trefovali.
+066| Chybí třetí cena. Vybereme druhou a klikneme na tlačítko:
+067| {t:web_editor_duplicar}. Kopie se objeví vedle, zbývá změnit text.
+068| Teď fotka psa, tlačítkem pro obrázek.
+069| Tady je limit 1 MB, použijte malou fotku.
+070| Zakrývá text? Klikejte na {t:web_editor_tras}, až bude dobře.
+071| Prvky leží jako papíry na stole: některé jsou nahoře.
+072| Nakonec vybereme obdélník útržku a dáme mu jinou barvu.
+073| Stačí dvě tři barvy. Los se čte v ruce, často ve spěchu.
+074| Chyba? {t:web_editor_desfazer} vrací po jednom kroku.
+075| V editoru je jediné pravidlo, které nesmíte porušit.
+076| 0001 musí být jednou, nebo dvakrát, má-li los útržek.
+077| To generátor nahradí skutečnými čísly.
+078| Podívejte, co se stane, když přidám třetí číslo.
+079| Objeví se hláška a tlačítko pro použití návrhu přestane fungovat.
+080| Přebytečné číslo smažeme a vše je zase v pořádku.
+081| V ostatních textech pozor na číslice začínající nulou.
+082| Telefon s 000 uprostřed vypadá jako číslo losu.
+083| Napište ho dohromady, bez mezer, a problém zmizí.
+084| Los je hotový. Klikneme na {t:web_galeria_usar}.
+085| Jsme zpět v generátoru a dál už cestu znáte.
+086| V kroku 1 je náš návrh a krok 2 je hotový.
+087| Je to 120 losů, po pěti na list. Tedy 24 listů.
+088| Zapneme volbu {t:web_marcas}, pojmenujeme soubor a vytvoříme ho.
+089| Dalo to práci, tak klikneme na {t:web_guardados_guardar}.
+090| Vše zůstane v prohlížeči, na příští večeři.
+091| Vytiskněte list na 100 procent, bez přizpůsobení, a vystřihněte los.
+092| Teď se ukáže, jestli fotka nevyšla tmavá nebo rozmazaná.
+093| Čtěte ho na natažené ruce. Nejde to? Písmo je moc malé.
+094| Tak který je pro vás?
+095| Galerii, když spěcháte nebo chcete jen napsat a vytisknout.
+096| Upravíte text, barvu čísel a logo a dnes máte losy.
+097| To stačí většině tombol a není to žádná ostuda.
+098| Editor, když chcete přesouvat prvky nebo přidat fotku.
+099| Vždy začněte od ukázky, ne od prázdného listu.
+100| Počítejte deset minut a pár navíc na ukázání někomu.
+101| Druhý člověk hned uvidí chybu, kterou už nevidíme.
+102| Váháte? Začněte galerií. Za dvě minuty víte, jestli stačí.
+103| Tak či tak je číslo na útržku i na losu, vždy stejné.
+104| V popisku je stránka se všemi návrhy podle příležitostí.
+105| Až budou losy hotové, podívejte se, jak je dobře tisknout a stříhat.
+106| To je další video. Zatím ahoj.
