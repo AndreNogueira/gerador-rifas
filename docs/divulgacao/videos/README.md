@@ -1,6 +1,6 @@
 # Vídeos para o YouTube (issue #379)
 
-Dois vídeos verticais (1080×1920), **não publicados**. O de 60 s tem música e efeitos criados por código (sem voz); o de 22 s está em silêncio.
+Dois vídeos verticais (1080×1920), **não publicados**. O de 60 s tem narração em inglês (voz sintética), música e efeitos; o de 22 s está em silêncio.
 
 | Ficheiro | Língua | Duração |
 |---|---|---|
@@ -26,7 +26,7 @@ Para carregar legendas: YouTube Studio → vídeo → «Legendas» → língua �
 
 ## Gravar outra vez
 
-O script de gravação produz o vídeo sem som; o som vem de `som.py`. Os passos estão no topo de `gravar_60s.cjs` (precisa de `ffmpeg` e de um Chromium do Playwright). O script faz um sorteio com um código real do drand. As legendas têm tempos fixos: se mudar a duração de uma cena, é preciso ajustar os `.srt`.
+O script de gravação produz o vídeo sem som; a música e os efeitos vêm de `som.py` e a narração de `voz.py`. Os passos estão no topo de `gravar_60s.cjs` (precisa de `ffmpeg` e de um Chromium do Playwright). O script faz um sorteio com um código real do drand. As legendas têm tempos fixos: se mudar a duração de uma cena, é preciso ajustar os `.srt`.
 
 O vídeo de 22 s não tem script guardado.
 
@@ -35,3 +35,5 @@ O vídeo de 22 s não tem script guardado.
 - `aaron-he-zhu/aaron-marketing-skills` → `short-video-scripter` (estrutura do guião)
 - `rediumvex/viral-hooks-skill` → `viral-hooks` (frase de abertura)
 - `itsjavi/skills` → `game-audio-procedural` (música e efeitos)
+
+A narração usa o [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0).
