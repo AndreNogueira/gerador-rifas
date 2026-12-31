@@ -108,6 +108,19 @@ for (const tema of TEMAS) {
               );
           }
           await page.keyboard.press("Escape");
+          // a imagem do resultado e os sorteios feitos neste aparelho (#511), com o resultado à vista
+          await page.getByTestId("sorteio-mostrar-aqui").click();
+          await page.getByTestId("sorteio-imagem-fazer").click();
+          await expect(page.getByTestId("sorteio-imagem-previa")).toBeVisible();
+          await expect(page.getByTestId("sorteios-feitos")).toBeVisible();
+          for (const zona of [".imagem-sorteio", ".sorteios-feitos"]) {
+            const nova = await medirContraste(page, zona);
+            medidos += nova.medidos;
+            for (const f of nova.falhas)
+              falhas.push(
+                `${caminho} (${zona})  ${f.alvo}  ${f.rácio} < ${f.esperado}  (${f.texto}, ${f.tamanho})`,
+              );
+          }
         }
         if (caminho === "/criar") {
           // o seletor de desenhos aberto: o painel é uma superfície nova do tema (com uma opção ativa e outra escolhida)

@@ -124,6 +124,38 @@ test.describe("páginas, sorteio e PWA", () => {
     await expect(page.getByTestId("sorteio-resultado").locator("li")).toHaveText(["29", "38", "74"]);
   });
 
+  test("a imagem do sorteio sai em PNG do tamanho certo, sem pedidos ao servidor, e a lista fica no aparelho (#511)", async ({
+    page,
+  }) => {
+    await page.goto("/sorteio");
+    await page.getByTestId("sorteio-n").fill("3");
+    await page.getByTestId("sorteio-semente").fill("semente-um");
+    const pedidos: string[] = [];
+    page.on("request", (r) => {
+      if (/^https?:/.test(r.url())) pedidos.push(r.url());
+    });
+    await page.getByTestId("sorteio-sortear").click();
+    for (const [formato, altura] of [
+      ["quadrado", 1080],
+      ["vertical", 1920],
+    ] as const) {
+      await page.getByTestId(`sorteio-imagem-${formato}`).check();
+      await page.getByTestId("sorteio-imagem-fazer").click();
+      const tamanho = await page
+        .getByTestId("sorteio-imagem-previa")
+        .evaluate((e: HTMLImageElement) => e.decode().then(() => [e.naturalWidth, e.naturalHeight]));
+      expect(tamanho).toEqual([1080, altura]);
+      const descarga = page.waitForEvent("download");
+      await page.getByTestId("sorteio-imagem-descarregar").click();
+      expect((await descarga).suggestedFilename()).toBe(`sorteio-${formato}.png`);
+    }
+    expect(pedidos).toEqual([]);
+    await page.goto("/sorteio");
+    await expect(page.getByTestId("sorteio-feito-0")).toContainText("29, 38, 74");
+    await page.getByTestId("sorteio-feito-0-abrir").click();
+    await expect(page.getByTestId("sorteio-resultado").locator("li")).toHaveText(["29", "38", "74"]);
+  });
+
   test("o sorteio em ecrã inteiro faz-se só com o teclado, cabe em 1280×720 e sai com Esc", async ({
     page,
   }) => {
