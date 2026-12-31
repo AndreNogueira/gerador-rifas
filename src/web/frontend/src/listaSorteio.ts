@@ -82,6 +82,16 @@ function lerNumero(celula: string): [string, number] | null {
   return [prefixo, Number(m[3])];
 }
 
+/**
+ * `lerNumero` de uma célula da coluna «Número» do nosso CSV, que pode ter sufixo («0001-A», #503): noutro sítio qualquer «24-Dez» ou «12a» passavam por
+ * rifas. Um sufixo diferente conta como outra série: duas rifas misturadas não se sorteiam juntas.
+ */
+function lerNumeroComSufixo(celula: string): [string, number] | null {
+  const m = /^(.*[0-9])([A-Za-z.\-/][A-Za-z .\-/]{0,5})$/.exec(celula);
+  const lido = m && lerNumero(m[1] as string);
+  return lido ? [`${lido[0]}…${m[2]}`, lido[1]] : lerNumero(celula);
+}
+
 function lerIntervalo(celula: string): Intervalo | null {
   const m = /^([0-9]{1,9})[ \t]*[-–][ \t]*([0-9]{1,9})$/.exec(celula);
   return m && Number(m[1]) <= Number(m[2]) ? [Number(m[1]), Number(m[2])] : null;
@@ -156,14 +166,18 @@ const VAZIA: Leitura = {
   series: [],
 };
 
-/** Os números das células: `lidos`, `ilegiveis` e `series`. */
-function somar(todas: string[], intervalos: boolean): Pick<Leitura, "lidos" | "ilegiveis" | "series"> {
+/** Os números das células: `lidos`, `ilegiveis` e `series`. `nossa`: a coluna «Número» do nosso CSV, que pode ter sufixo. */
+function somar(
+  todas: string[],
+  intervalos: boolean,
+  nossa = false,
+): Pick<Leitura, "lidos" | "ilegiveis" | "series"> {
   const lidos: number[] = [];
   const ilegiveis: string[] = [];
   const prefixos = new Set<string>();
   for (const c of todas) {
     const varios = intervalos ? lerIntervalo(c) : null;
-    const lido = varios ? null : lerNumero(c);
+    const lido = varios ? null : (nossa ? lerNumeroComSufixo : lerNumero)(c);
     if (varios) {
       if (varios[1] - varios[0] >= MAX_NUMEROS) throw new ErroLista("números a mais");
       prefixos.add("");
@@ -286,6 +300,7 @@ export function lerLista(
     ...somar(
       linhasQueEntram.map((l) => l[c] ?? ""),
       false,
+      nossa && c === 1,
     ),
   };
 }

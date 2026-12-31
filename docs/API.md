@@ -61,6 +61,8 @@ Estados do lote: `waiting_files` → `ready` → `running` (`cancelling`) → `d
 Estados de cada item: `pending`, `queued` (à espera da vez do motor), `running`, `done`, `errors`, `failed`, `cancelled`.
 Ordem dos números de cada item (`order`): `"sheet"` (por omissão, seguidos ao longo de cada folha) ou `"stack"` (por pilha: ao cortar juntas todas as folhas de
 um PDF, cada monte sai por ordem; é por ficheiro, ver `per_file`). As listas e a contagem não mudam.
+Contar de N em N (`step`, de 1 a 1000, 1 por omissão): `first` 1, `last` 1000 e `step` 2 dão 1, 3, 5… 999. `numbers` e a quota contam só os que existem, e
+`skip` não desloca os seguintes. Texto depois dos algarismos (`suffix`, até 6 caracteres, os mesmos dos prefixos): igual em todas as séries e fora do nome dos ficheiros.
 Fica de fora, por agora: logótipo e QR de verificação por item (só no site e na app Windows).
 
 ## Erros

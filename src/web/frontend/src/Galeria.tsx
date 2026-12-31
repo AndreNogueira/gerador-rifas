@@ -53,12 +53,11 @@ export const TAMANHOS = [
 ] as const;
 
 /** Quantos números vai ter a rifa, ou 0 se ainda não se sabe ao certo (séries e números saltados: aí é o resumo do gerador que faz as contas). */
-function quantosNumeros({ inicio, fim, prefixos, saltar }: Campos): number {
-  const [de, ate] = [inicio, fim].map((x) => (/^\d+$/.test(x.trim()) ? Number(x) : Number.NaN)) as [
-    number,
-    number,
-  ];
-  return ate >= de && !prefixos.trim() && !saltar.trim() ? ate - de + 1 : 0;
+function quantosNumeros({ inicio, fim, prefixos, saltar, passo }: Campos): number {
+  const [de, ate, cada] = [inicio, fim, passo.trim() || "1"].map((x) =>
+    /^\d+$/.test(x.trim()) ? Number(x) : Number.NaN,
+  ) as [number, number, number];
+  return ate >= de && cada > 0 && !prefixos.trim() && !saltar.trim() ? Math.floor((ate - de) / cada) + 1 : 0;
 }
 
 /** Quantos prémios a pessoa pode escolher (`core/galeria.py`: `MIN_PREMIOS`, `MAX_PREMIOS`). */

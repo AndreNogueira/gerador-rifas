@@ -54,6 +54,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Foglio di consegna dei blocchetti:** indichi quanti biglietti ha ogni blocchetto e scarichi un PDF con una riga per blocchetto e spazio per venditore, data, venduti, resi e sigla.
 - **Estrarre solo tra i biglietti venduti:** nell'[estrazione](/sorteio) apra l'elenco dei biglietti o incolli i numeri e partecipano solo quelli. I nomi non escono dal suo dispositivo, e chi riceve il link può confermare quale elenco è stato usato.
 - **Estrazione a schermo intero:** da proiettare alla festa. Nell'[estrazione](/sorteio), il titolo, un breve conto alla rovescia e il numero vincente a caratteri enormi, un premio alla volta.
+- **Numerare di 2 in 2 e suffisso:** conti di 2 in 2, di 5 in 5 o con un altro passo e aggiunga un testo dopo le cifre (0001-A). Si trova in «Passo della numerazione» e «Suffisso».
 - **[Badge, attestati e segnaposto](/crachas-e-certificados):** incolla un elenco di nomi e scarica un unico PDF A4; i nomi lunghi si rimpiccioliscono e l'elenco non viene conservato.
 
 ### Migliorato

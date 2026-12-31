@@ -51,6 +51,11 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_prefixos: "Prefixo ou séries",
     web_prefixos_dica: "Texto antes dos algarismos.",
     web_saltar: "Saltar números",
+    web_sufixo: "Sufixo",
+    web_sufixo_dica: "Texto depois dos algarismos (0001-A), igual em todas as séries.",
+    web_passo: "De quanto em quanto",
+    web_passo_dica: "De 2 em 2: 0001, 0003, 0005…",
+    err_passo: "«De quanto em quanto»: escreva um número inteiro de 1 a {max}.",
     web_preco_cada: "Preço de cada bilhete (opcional)",
     web_cor_serie: "Uma cor para cada série",
     web_ordem: "Ordem dos números",
@@ -714,6 +719,8 @@ export const CAMPOS_PADRAO: Campos = {
   porfolha: "",
   prefixos: "",
   saltar: "",
+  passo: "1",
+  sufixo: "",
   cor_serie: "",
   por_pilha: "",
   marcas: "",
@@ -1428,7 +1435,7 @@ export class ServidorFalso {
         resumo: {
           texto:
             this.calculoErro ||
-            `${Number(c.fim) - Number(c.inicio) + 1 - (c.saltar ? c.saltar.split(",").length : 0)} números`,
+            `${Math.floor((Number(c.fim) - Number(c.inicio)) / Number(c.passo || 1)) + 1 - (c.saltar ? c.saltar.split(",").length : 0)} números`,
           aviso: false,
           max_ativo: c.modo === "varios",
           campo: this.calculoCampo,

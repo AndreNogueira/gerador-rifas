@@ -137,13 +137,14 @@ def analisar(pasta: str, tpl_nome: str, alg_nome: str) -> tuple:
 def previa(pasta: str, tpl_nome: str, alg_nome: str, papel: str, margem: str, porfolha: str,
            inicio: int, fim: int, digitos: int, prefixo: str = "", cor: tuple | None = None, saltar: tuple = (),
            marcas: bool = False, logo_posicao: str = "", logo_tamanho: str = "25", qr: tuple | None = None,
-           assinatura: str = "", por_pilha: bool = False, por_ficheiro: int | None = None, prefixos: tuple = ()) -> tuple:
-    """PDF de 1 pagina com os numeros da 1.a folha: ("ok", bytes, por_pagina, o logotipo ou o QR tapa um numero?) | erro. `prefixo`, `cor` e `saltar`: ver core.series."""
+           assinatura: str = "", por_pilha: bool = False, por_ficheiro: int | None = None,
+           passo: int = 1, sufixo: str = "", prefixos: tuple = ()) -> tuple:
+    """PDF de 1 pagina com os numeros da 1.a folha: ("ok", bytes, por_pagina, o logotipo ou o QR tapa um numero?) | erro. `prefixo`, `cor`, `saltar`, `passo` e `sufixo`: ver core.series."""
     try:
         prep = _com_folha(_preparado(pasta, tpl_nome, alg_nome), papel, margem, porfolha, marcas)
         marca, qr_ = _marca(pasta, logo_posicao, logo_tamanho), _qr(qr)
-        return ("ok", core.pdf_da_previa(prep, inicio, digitos, fim, prefixo, cor, saltar, marca, qr_, assinatura, prefixos, por_pilha, por_ficheiro), prep.por_pagina,
-                core.lugares.tapa_numero(prep, marca, qr_, prefixos))
+        return ("ok", core.pdf_da_previa(prep, inicio, digitos, fim, prefixo, cor, saltar, marca, qr_, assinatura, prefixos, por_pilha, por_ficheiro, passo, sufixo),
+                prep.por_pagina, core.lugares.tapa_numero(prep, marca, qr_, prefixos, sufixo))
     except Exception as e:  # noqa: BLE001
         return _erro(e)
 
@@ -303,7 +304,8 @@ class _Progresso:
 def gerar(pasta: str, tpl_nome: str, alg_nome: str, nome: str, inicio: int, fim: int, por_ficheiro: int | None,
           digitos: int, papel: str, margem: str, porfolha: str, prefixos: tuple = (), saltar: tuple = (),
           cor_por_serie: bool = False, marcas: bool = False, logo_posicao: str = "", logo_tamanho: str = "25",
-          cor_numeros: tuple | None = None, qr: tuple | None = None, assinatura: str = "", por_pilha: bool = False) -> tuple:
+          cor_numeros: tuple | None = None, qr: tuple | None = None, assinatura: str = "", por_pilha: bool = False,
+          passo: int = 1, sufixo: str = "") -> tuple:
     """Gera os PDFs para `<pasta>/saida`. ("ok", [Resultado]) | ("cancelado",) | erro. O registo vai para `progresso.json`."""
     p = Path(pasta)
     prog = _Progresso(p / PROGRESSO)
@@ -311,7 +313,8 @@ def gerar(pasta: str, tpl_nome: str, alg_nome: str, nome: str, inicio: int, fim:
         prep = _com_folha(_preparado(pasta, tpl_nome, alg_nome), papel, margem, porfolha, marcas)
         tr = core.Trabalho(saida=p / "saida", nome=nome, inicio=inicio, fim=fim, por_ficheiro=por_ficheiro, digitos=digitos,
                            prefixos=prefixos, saltar=saltar, cor_por_serie=cor_por_serie, cor_numeros=cor_numeros,
-                           marca=_marca(pasta, logo_posicao, logo_tamanho), qr=_qr(qr), assinatura=assinatura, por_pilha=por_pilha)
+                           marca=_marca(pasta, logo_posicao, logo_tamanho), qr=_qr(qr), assinatura=assinatura, por_pilha=por_pilha,
+                           passo=passo, sufixo=sufixo)
         res = core.gerar(tr, prep, prog.log, prog.passo, Bandeira(p / CANCELAR))
         return ("ok", res)
     except Exception as e:  # noqa: BLE001
@@ -322,10 +325,11 @@ def gerar(pasta: str, tpl_nome: str, alg_nome: str, nome: str, inicio: int, fim:
 
 def tamanho_do_pedido(_pasta: str, _tpl_nome: str, _alg_nome: str, _nome: str, inicio: int, fim: int, por_ficheiro: int | None = None,
                       _digitos: int = 4, _papel: str = "", _margem: str = "", _porfolha: str = "", prefixos: tuple = (), saltar: tuple = (),
-                      *_resto) -> tuple[int, bool]:
-    """(quantos numeros sao, se saem em varios ficheiros) de um pedido com os argumentos de `gerar`. Conta as series e os numeros saltados com
+                      _cor_por_serie: bool = False, _marcas: bool = False, _logo_posicao: str = "", _logo_tamanho: str = "", _cor_numeros: tuple | None = None,
+                      _qr: tuple | None = None, _assinatura: str = "", _por_pilha: bool = False, passo: int = 1, _sufixo: str = "") -> tuple[int, bool]:
+    """(quantos numeros sao, se saem em varios ficheiros) de um pedido com os argumentos de `gerar`. Conta as series, os numeros saltados e o passo com
     `core.series.contar`, a mesma conta do limite de numeros (issue #420). Corre no servidor: nao toca no motor."""
-    numeros = core.series.contar(core.Trabalho(saida=Path(), inicio=inicio, fim=fim, prefixos=prefixos, saltar=saltar))
+    numeros = core.series.contar(core.Trabalho(saida=Path(), inicio=inicio, fim=fim, prefixos=prefixos, saltar=saltar, passo=passo))
     series = max(1, len(prefixos))                       # cada serie tem os seus ficheiros, mesmo com «um so PDF»
     return numeros, series > 1 or (por_ficheiro is not None and por_ficheiro < numeros)
 
