@@ -1,0 +1,108 @@
+001| Sabtu malam, stan penuh, dan pertanyaan biasa: air berapa?
+002| Penjaga tak mendengar, menghitung di kepala, lalu cari kembalian.
+003| Antrean pun tak bergerak.
+004| Di video ini kita atasi dengan tiga benda dari kertas.
+005| Daftar harga terbaca dari jauh, kupon bernomor, dan label pesanan.
+006| Semuanya di {n:app_nome}, lewat browser, tanpa akun.
+007| Contohnya rekaan: pesta alun-alun yang diadakan warga.
+008| Sebelum menulis harga, ada satu keputusan.
+009| Tiap stan terima uang, atau satu kasir saja yang menjual token?
+010| Uang di semua stan berarti perlu kembalian dan kepercayaan di semua.
+011| Dengan token, uang di satu tempat, dipegang satu atau dua orang.
+012| Stan hanya terima kupon. Tanpa kembalian, tangan tetap bersih.
+013| Di pesta kecil dengan satu stan, uang tunai sudah cukup.
+014| Pesta kita punya bar dan dapur, jadi pakai token.
+015| Tapi token butuh aturan: bagaimana yang sisa di akhir malam?
+016| Misalnya bisa dikembalikan sampai jam tertentu. Putuskan, lalu tulis.
+017| Pembeli harus tahu sebelum menukar uang, bukan sesudahnya.
+018| Satu token 50 sen. Jadi hampir semua harga pas.
+019| Mulai dari atas, di {t:web_precario_ocasiao}.
+020| Pilih acaranya, situs menyarankan desain dan daftar barang awal.
+021| Di bawahnya ada katalog: minuman, makanan, camilan, dan permainan.
+022| Klik yang akan dijual, buang yang tidak ada.
+023| Daripada mencari, ketik namanya di kotak pencarian.
+024| Kalau ada yang kurang, ketik namanya di sini lalu tambahkan.
+025| Tiap barang punya gambar, bisa diganti, juga dengan foto Anda.
+026| Gambar membantu yang rabun jauh atau tak paham bahasanya.
+027| Jangan semua dimasukkan. Daftar pendek terbaca dari ujung antrean.
+028| Di {t:web_precario_combos}, gabungkan yang sering dibeli bersama.
+029| Punya kita: burger, kentang goreng, dan soda.
+030| Beri nama lalu klik {t:web_precario_combo_juntar}.
+031| Pilih yang cepat dari dapur, karena paling laris.
+032| Paket menghemat bicara: satu kata, bukan tiga.
+033| Harga bisa pakai mata uang negara Anda. Kita mau token.
+034| Aktifkan {c:web_precario_moeda_inventada} dan ketik namanya.
+035| Lalu di daftar, isi berapa token tiap barang.
+036| Air 2, soda 3, kentang 5, dan burger 8.
+037| Kalau dijumlah paket ini 16. Kita jual 14.
+038| Banyak yang harganya sama? Ada jalan pintas: {t:web_precario_preco_categoria}.
+039| Isi sekali, semua minuman di kategori itu berharga sama.
+040| Gelas kecil dan besar? Opsi ini memberi dua harga tiap barang.
+041| Di sini tak perlu, jadi biarkan mati.
+042| Harga belum pasti? Kosongkan: muncul garis untuk ditulis tangan.
+043| Satu baris wajib ada: nilai satu token dalam uang.
+044| Tulis di {c:web_precario_campo_rodape}, jadi tak perlu ditanya.
+045| Judulnya Pesta Alun-Alun, di bawahnya tanggal.
+046| Di {t:web_precario_formato}, A4 untuk meja kasir, A3 untuk digantung.
+047| Ada juga kartu meja, empat per lembar, untuk daftar pendek.
+048| Warna bisa diubah dan logo perkumpulan ditambahkan.
+049| Di kanan selalu tampak hasil cetaknya. Tanpa kejutan.
+050| Barang sedikit, huruf besar. Barang banyak, jadi kolom.
+051| Kalau sudah suka, klik {t:web_precario_pdf}.
+052| Ada juga {t:web_precario_imagem}, untuk dikirim ke grup.
+053| Jadi banyak orang datang sudah tahu mau pesan apa.
+054| Cetak selembar, tempel di dinding, dan mundur tiga langkah.
+055| Kalau harus menyipitkan mata, kurangi barang atau pakai A3.
+056| Pesta di luar? Laminasi. Sekali hujan tinta rusak.
+057| Buat satu untuk tiap meja dan satu di awal antrean.
+058| Sebelum jual makanan, cek juga aturan di tempat pestanya.
+059| Dengan mata uang rekaan aktif, muncul bagian baru di sini.
+060| Namanya {t:web_vales_titulo}, token kita dari kertas.
+061| Ketik nama tunggalnya dan nilai token tiap lembar.
+062| Kita buat kupon 5 token, di kasir harganya 2,50 euro.
+063| Perlu juga kupon 1 token, kalau tidak, harga 8 tak terbayar.
+064| Buat ini dulu. Kupon 1 token menyusul dengan cara sama.
+065| Ubah judul atau warna salah satunya, agar tak tertukar saat gelap.
+066| Cantumkan nama pesta, agar kupon dari tempat lain tak dipakai.
+067| Klik {t:web_vales_criar}.
+068| Kita di generator undian, kupon sudah jadi templat.
+069| Baris ini bilang 9 kupon muat di tiap lembar A4.
+070| Minta nomor 1 sampai 450, pas 50 lembar.
+071| Ada dua kasir? Beri masing-masing seri: A dan B.
+072| Ketik di {t:web_prefixos}, tiap kasir punya nomornya sendiri.
+073| Kita cuma satu, jadi kolomnya kosong.
+074| Pilih {t:modo_unico}, semua dalam satu berkas.
+075| Beri nama berkas lalu klik {t:gerar}.
+076| Kalau bisa cetak di kertas warna. Lebih sulit tertukar.
+077| Potong dan ikat per 50, urut nomornya.
+078| Untuk apa nomor di tiap kupon? Untuk menghitung.
+079| Simpan bundel belum terjual bersama uang, jangan di meja.
+080| Mulai nomor 1, berakhir 312, berarti terjual 312 kupon.
+081| Dengan 2,50 euro per kupon, harus ada 780 euro di kotak.
+082| Benda ketiga, untuk yang bayar di satu tempat, ambil di tempat lain.
+083| Kembali ke daftar harga, gulir ke {t:web_etiquetas_titulo}.
+084| Satu label per barang: gambar, nama, dan tempat ambilnya.
+085| Di {c:web_etiquetas_zona} tulis: minuman di bar, makanan di dapur.
+086| Pilih jumlah tiap barang, situs menghitung lembarnya.
+087| Tak harus pas sejak awal: bisa cetak lagi di tengah malam.
+088| Kalau barang berharga, bisa ditampilkan di label atau disembunyikan.
+089| Paket memberi satu label per barang, dengan tempatnya.
+090| Burger diambil di dapur, soda di bar.
+091| Label keluar per zona, siap dibagi ke tiap tim.
+092| Unduh label, cetak ukuran sebenarnya, potong di garis panduan.
+093| Sebelum buka, latihan dengan tim: satu membeli, satu melayani.
+094| Kita lihat jalannya, dengan orang yang datang lapar.
+095| Ia baca daftar harga di antrean dan memutuskan sebelum kasir.
+096| Ia pesan paket, 14 token: dua kupon 5 dan empat kupon 1.
+097| Ia tukar uang jadi kupon, lalu serahkan kupon pesanannya.
+098| Ia terima label, ke bar dan dapur, antrean terus jalan.
+099| Awas: coret atau sobek kupon bekas, agar tak kembali.
+100| Di bar dan dapur, label yang diterima masuk kotak.
+101| Di akhir, hitung label: ketahuan terjual berapa.
+102| Angka itu berharga untuk belanja tahun depan.
+103| Catat juga nomor pertama dan terakhir tiap giliran.
+104| Ringkasnya: daftar pendek, kupon bernomor, label bertempat.
+105| Buat berurutan, karena kupon dan label lahir dari daftar harga.
+106| Panduan daftar harga dan tautan mulai ada di deskripsi.
+107| Ada undian juga? Di kanal ada video lengkapnya.
+108| Selamat berpesta.

@@ -1,0 +1,107 @@
+001| Șase clase, o vizită la planetariu și 900 de euro pe care școala nu îi are.
+002| Asociația părinților are cinci săptămâni să îi strângă cu o tombolă.
+003| Greul nu sunt biletele. E să ai șase clase care vând în același timp
+004| fără să pierzi numere sau bani și fără să dai conturile pe mâna copiilor.
+005| Urmărim tombola săptămână de săptămână, până la tragerea din curte.
+006| Școala e inventată, dar poți copia tot: socotelile, termenele și listele.
+007| În prima săptămână nu se tipărește nimic. Se hotărăște.
+008| Prima decizie: cine aprobă. Vorbește din start cu conducerea școlii.
+009| A doua: autorizația. Întreabă la primărie dacă îți trebuie.
+010| Regulile diferă după țară și tombolă, iar răspunsul poate întârzia.
+011| Dacă întârzie răspunsul, vânzarea așteaptă. Niciodată invers.
+012| A treia: cine vinde. Aici, doar adulți: părinți, bunici și cine mai vrea.
+013| A patra: cine ține banii. Doi oameni, niciodată unul singur.
+014| Nu e neîncredere. Îl protejează pe cel care primește sarcina.
+015| A cincea: prețul. Deschidem {t:web_calculadora} și încercăm 1 euro.
+016| Un magazin a donat bicicleta. Celelalte două premii costă 80 de euro.
+017| Hârtia și cerneala, încă 40. Și punem 1200 de bilete, 200 de clasă.
+018| Ajută multe familii, așa că socotim să vindem 85 la sută.
+019| Ies exact 900 de euro. Ajung pentru autocar și intrări.
+020| Dacă socoteala nu ieșea, schimbam acum, nu în toiul vânzării.
+021| Și dacă merge prost? La 120 de bilete vândute, costurile sunt plătite.
+022| Acum o alegere care pare mică și decide ziua tragerii.
+023| Generatorul face serii: o literă pentru fiecare clasă, cu numerele ei.
+024| Bine pentru separat vânzările. Dar fiecare clasă ar avea un bilet 1.
+025| Iar pagina de tragere scoate doar numere, nu și litere.
+026| Dacă ieșea 1, cine câștiga? Șase familii cu același număr.
+027| De aceea, o singură numerotare, de la 1 la 1200, împărțită pe intervale.
+028| Clasa 1 are de la 1 la 200, clasa 2 de la 201 la 400, și tot așa.
+029| Fiecare număr există o singură dată. Iar numărul spune clasa.
+030| Un bilet pierdut în curte? Știi deja cui să îl dai.
+031| În a doua săptămână facem biletele, cu un model din {n:app_nome}.
+032| Unul se numește Escola, școală în portugheză, cu taloanul deja pus.
+033| Alegem 10 pe foaie: ies 120 de coli, nu 240.
+034| Titlul e Tombola Planetariului, ca toți să știe la ce folosesc banii.
+035| Scriem școala, cele trei premii, data tragerii și prețul.
+036| Pe bilet nu apare niciodată numele unui copil, nici al vânzătorului.
+037| Hârtiile astea circulă peste tot. Ajunge numele școlii.
+038| Folosim modelul și cerem numerele de la 1 la 1200.
+039| Și trucul care economisește o după-amiază: maximul pe fișier.
+040| Scriem 200, adică biletele unei clase.
+041| Rezumatul spune: 1200 de numere, 6 PDF-uri și 120 de coli.
+042| Șase clase, șase fișiere. Fiecare are 20 de coli.
+043| Punem numele, ne uităm atent la foaie și apăsăm {t:gerar}.
+044| Iată-le pe toate șase, și fiecare nume spune ce numere are.
+045| Poți trimite câte unul fiecărei clase sau tipări totul într-un loc.
+046| Cine tipărește alege „Dimensiune reală”, adică 100 la sută.
+047| Mai trebuie lista fiecărei clase. O facem din aceleași câmpuri.
+048| De la 1 la 200, o numim Clasa 1 și cerem foaia asta:
+049| {t:web_folha_controlo}.
+050| Iese o listă doar cu numerele clasei, cu loc de nume și contact.
+051| Trecem la 201–400, clasa 2, și tot așa până la clasa 6.
+052| Biletele sunt gata: se schimbă doar lista, nimic altceva.
+053| Fiecare clasă primește un plic: bilete, listă și o foaie cu reguli.
+054| Sunt patru reguli și încap pe jumătate de pagină.
+055| Scrie cumpărătorul pe listă chiar în momentul vânzării.
+056| Predă banii în fiecare vineri, în plic închis, cu suma scrisă.
+057| Adu biletele nevândute până în ajunul tragerii.
+058| Și la îndoială, întreabă. Contactul organizatorului e jos pe foaie.
+059| Listele au contacte de oameni. Ține-le sub cheie.
+060| După tragere și predarea premiilor, distruge-le.
+061| Următoarele două săptămâni se vinde. Un afiș la intrare ajută mult.
+062| Site-ul face și afișe, cu aceleași premii și aceeași dată.
+063| Stabilește unde se vinde: la poartă, la serbare, la ședință.
+064| Vinerea, asociația adună plicurile și actualizează un panou.
+065| Panoul arată cât mai e de strâns, nu ce clasă a vândut mai mult.
+066| Ideea e să ajungă toate la planetariu, nu să facă o cursă.
+067| După o săptămână, clasa 3 stagnează, iar clasa 1 a vândut tot.
+068| Muți bilete dintr-un plic în altul? Nu.
+069| Dacă numerele își schimbă clasa, nimeni nu mai răspunde de ele.
+070| Mai bine clasa 1 ajută la vândut biletele clasei 3, pe aceeași listă.
+071| La finalul săptămânii a doua mai rămân doar ultimele bilete.
+072| În ajunul tragerii se întorc plicurile. E timpul să închidem.
+073| Clasele 1 și 4 au vândut tot. Celelalte au returnat bilete.
+074| Notăm numerele rămase, pe intervale, și numărăm: sunt 150.
+075| Deci s-au vândut 1050. Să vedem dacă banii spun la fel.
+076| La {t:web_reconciliar_titulo} punem prețul, vândute și casa.
+077| Se potrivește: 1050 de euro. Minus 120 costuri, rămân 930.
+078| Vizita e plătită, cu 30 de euro în plus.
+079| Lista biletelor nevândute stă la vedere, înainte de tragere.
+080| Așa nimeni nu poate spune că un număr a fost scos după.
+081| A venit ziua. În curte: un laptop, o boxă și multă lume.
+082| Deschidem pagina {t:web_sorteio} și scriem de la 1 la 1200.
+083| La {t:web_saltar} punem cele 150 necumpărate.
+084| Începem cu premiul al treilea și terminăm cu primul, bicicleta.
+085| Vrem trei momente, câte unul pe premiu. Așa că activăm opțiunea:
+086| {t:web_sorteio_premios}.
+087| Școala a anunțat trei ore: 16:00, 16:10 și 16:20.
+088| La patru fix, luăm codul de la drand, o sursă publică.
+089| Nimeni din școală nu alege codul și nimeni nu îl știa dinainte.
+090| Tragem, iar site-ul citește numărul cu voce tare, pentru toată curtea.
+091| La 16:10 adăugăm un premiu, cu un cod nou.
+092| Primul număr rămâne și iese al doilea.
+093| Un bilet care a câștigat nu mai iese.
+094| La 16:20, la fel pentru bicicletă. Toată curtea tace.
+095| Din număr aflăm clasa, iar lista ei spune pe cine sunăm.
+096| În public spune doar numărul. Numele ține de câștigător.
+097| Și spune până când se ridică premiul, cum scrie în reguli.
+098| Apoi copiază linkul tragerii și trimite-l familiilor.
+099| Cine n-a putut veni o repetă acasă și vede aceleași numere.
+100| Adaugă un rând cu suma strânsă. Familiile vor să știe.
+101| Dacă faci tombola școlii tale, fotografiază acest calendar.
+102| Săptămâna 1: aprobare, autorizație, preț și cine ține banii.
+103| Săptămâna 2: bilete cu o singură numerotare și un plic pe clasă.
+104| Săptămânile 3 și 4: vinzi și numeri banii în fiecare vineri.
+105| Săptămâna 5: returnezi, verifici, afișezi restul și tragi.
+106| Ghidul pentru școli, cu mai multe sfaturi, e în descriere.
+107| Spor la tombolă și vizită plăcută la planetariu.

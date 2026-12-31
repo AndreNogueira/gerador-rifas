@@ -1,0 +1,581 @@
+1
+00:00:00,000 --> 00:00:05,167
+It is eleven at night, and the treasurer
+is counting the money a third time.
+
+2
+00:00:05,247 --> 00:00:08,437
+There should be 801 euros
+in the box. There are 789.
+
+3
+00:00:08,517 --> 00:00:13,532
+Twelve euros are missing, and twelve
+people in the room sold tickets.
+
+4
+00:00:13,612 --> 00:00:18,703
+Who made the mistake? In this video
+we will find out, in under a minute.
+
+5
+00:00:18,783 --> 00:00:24,026
+But that only works because the
+groundwork was done before the first sale.
+
+6
+00:00:24,106 --> 00:00:29,578
+You will see how to prepare lists,
+share out tickets and close the accounts.
+
+7
+00:00:29,658 --> 00:00:35,433
+The case is made up: a skating club
+wants to buy skates to lend out.
+
+8
+00:00:35,513 --> 00:00:41,420
+It has 600 tickets at 1 euro 50,
+and twelve people to sell them.
+
+9
+00:00:41,500 --> 00:00:47,065
+Start with the split. That is 600
+tickets for twelve people: 50 each.
+
+10
+00:00:47,145 --> 00:00:52,091
+Do not hand out tickets at random.
+Always hand out numbers in a row.
+
+11
+00:00:52,171 --> 00:00:57,426
+With numbers in a row, one line is
+enough to say what each person took.
+
+12
+00:00:57,506 --> 00:01:02,065
+The Raffle Generator does that
+split for you, with a single field.
+
+13
+00:01:02,145 --> 00:01:05,932
+In “Maximum numbers per file” we type 50.
+
+14
+00:01:06,012 --> 00:01:10,803
+The summary now says 12 PDFs.
+That is one file for each person.
+
+15
+00:01:10,883 --> 00:01:16,216
+The first has 1 to 50, the second
+51 to 100, and so on up to 600.
+
+16
+00:01:16,296 --> 00:01:21,043
+We generate them, print
+them and make twelve books.
+
+17
+00:01:22,543 --> 00:01:27,103
+Now, the most important sheet in the
+raffle, and the generator makes it.
+
+18
+00:01:27,183 --> 00:01:31,587
+In “Tickets per book” type
+50 and click this button:
+
+19
+00:01:31,667 --> 00:01:33,520
+“Handout sheet (PDF)”.
+
+20
+00:01:33,600 --> 00:01:38,005
+You get one line per book,
+with its first and last number.
+
+21
+00:01:38,085 --> 00:01:43,650
+And room for the seller, the date,
+sold, returned and initials.
+
+22
+00:01:43,730 --> 00:01:48,521
+The person initials when taking the
+book, and you note what comes back.
+
+23
+00:01:48,601 --> 00:01:53,083
+It seems like a lot for a raffle.
+You will be grateful at eleven at night.
+
+24
+00:01:53,163 --> 00:01:58,264
+And if someone sells out and wants more?
+Do not take from a neighbour's book.
+
+25
+00:01:58,344 --> 00:02:03,135
+Ask someone who has stopped selling to
+return theirs, and sign for the swap.
+
+26
+00:02:03,215 --> 00:02:09,120
+That way, at any moment, each number
+has only one person in charge of it.
+
+27
+00:02:09,200 --> 00:02:15,459
+Each seller needs their own list.
+The generator makes it with this button:
+
+28
+00:02:15,539 --> 00:02:17,656
+“Control sheet (PDF)”.
+
+29
+00:02:17,736 --> 00:02:24,079
+You get one line per ticket, with room
+for the name, contact and payment.
+
+30
+00:02:24,159 --> 00:02:28,643
+If you ask for the full list,
+you get all 600 numbers in one go.
+
+31
+00:02:28,723 --> 00:02:34,897
+For a list of a single book, change the
+numbers before you click the button.
+
+32
+00:02:34,977 --> 00:02:39,546
+From 1 to 50 gives two pages:
+each one holds 36 lines.
+
+33
+00:02:39,626 --> 00:02:44,955
+Then 51 to 100, and so on up to
+the last book. Twelve times in all.
+
+34
+00:02:45,035 --> 00:02:51,279
+At the end, go back to 1 to 600,
+so it does not trip you up later.
+
+35
+00:02:51,359 --> 00:02:56,350
+Clip each list to its book.
+The two always travel together.
+
+36
+00:02:56,430 --> 00:03:04,020
+And ask people to write only what is
+needed: a name and a contact, no more.
+
+37
+00:03:04,100 --> 00:03:08,741
+If you sell at a stall with a
+computer, there is another way.
+
+38
+00:03:08,821 --> 00:03:14,072
+The button “Export list” gives you
+the same list for Excel or Calc.
+
+39
+00:03:14,152 --> 00:03:19,631
+It has one line per ticket, with empty
+columns for name, contact and payment.
+
+40
+00:03:19,711 --> 00:03:24,580
+Fill in one line per sale and
+put an x in the payment column.
+
+41
+00:03:24,660 --> 00:03:29,682
+The advantage is the filter: in two
+clicks, you see only those who still owe.
+
+42
+00:03:29,762 --> 00:03:35,317
+Choose one method only. Two lists at
+the same time never end up matching.
+
+43
+00:03:35,397 --> 00:03:40,320
+One person writes,
+and the others ask them.
+
+44
+00:03:40,400 --> 00:03:45,692
+Before you go out to sell, count the coins
+for change and write down the amount.
+
+45
+00:03:45,772 --> 00:03:51,447
+That money is not from the raffle.
+Mix it in and the accounts never match.
+
+46
+00:03:51,527 --> 00:03:54,824
+When you sell, the order
+of the steps matters.
+
+47
+00:03:54,904 --> 00:04:00,042
+First the money, then the line on
+the list, and only then the ticket.
+
+48
+00:04:00,122 --> 00:04:04,724
+If you tear off the ticket first,
+you forget to write the line.
+
+49
+00:04:04,804 --> 00:04:09,482
+The stub stays in the book, with the
+same number as the ticket that left.
+
+50
+00:04:09,562 --> 00:04:14,777
+It is your second proof: if the list
+gets wet, the stubs tell the story.
+
+51
+00:04:14,857 --> 00:04:18,921
+And when someone says "I will pay
+you tomorrow"? It always happens.
+
+52
+00:04:19,001 --> 00:04:24,369
+Write the name, leave the payment
+blank and keep the ticket with you.
+
+53
+00:04:24,449 --> 00:04:29,895
+Say the number is held until Saturday,
+and then goes back on sale.
+
+54
+00:04:29,975 --> 00:04:34,116
+The ticket only changes hands
+when the money does too.
+
+55
+00:04:34,196 --> 00:04:40,220
+Remember that sentence.
+We will need it at eleven at night.
+
+56
+00:04:40,300 --> 00:04:45,145
+Some buyers lose their ticket,
+or forget the number.
+
+57
+00:04:45,225 --> 00:04:49,548
+For them, the generator writes
+a message. This is the button:
+
+58
+00:04:49,628 --> 00:04:52,459
+“Message for the buyer (WhatsApp)”.
+
+59
+00:04:52,539 --> 00:04:56,713
+Type the ticket number, the name
+and when the draw takes place.
+
+60
+00:04:56,793 --> 00:05:00,145
+The text appears below, ready to send.
+
+61
+00:05:00,225 --> 00:05:05,444
+This button opens WhatsApp with the
+message typed in: “Open in WhatsApp”.
+
+62
+00:05:05,524 --> 00:05:09,324
+You are the one who chooses
+the person and presses send.
+
+63
+00:05:09,404 --> 00:05:14,324
+The generator does not store the name
+or number, and sends nothing on its own.
+
+64
+00:05:14,404 --> 00:05:21,720
+Send it only once you are paid, because
+the text says the ticket is confirmed.
+
+65
+00:05:21,800 --> 00:05:26,089
+Do not leave the accounts to the end.
+Set aside one day a week.
+
+66
+00:05:26,169 --> 00:05:31,608
+On that day, each person hands in the
+money and says how many tickets they sold.
+
+67
+00:05:31,688 --> 00:05:37,357
+Have two people count, one after the
+other, without saying the total aloud.
+
+68
+00:05:37,437 --> 00:05:41,036
+If both get the same number,
+the counting is done.
+
+69
+00:05:41,116 --> 00:05:45,865
+You do the sum in the “Raffle
+Calculator”, further down the page.
+
+70
+00:05:45,945 --> 00:05:48,854
+The section is called
+“Cash sales reconciliation”.
+
+71
+00:05:48,934 --> 00:05:54,373
+Imagine someone sold 20 tickets at
+1 euro 50, and hands in 30 euros.
+
+72
+00:05:54,453 --> 00:05:58,972
+We type the three values,
+and the page answers: it matches.
+
+73
+00:05:59,052 --> 00:06:03,341
+And if there is too little or too much,
+the page tells you by how much.
+
+74
+00:06:03,421 --> 00:06:08,936
+Too much is a mistake too: it is
+nearly always a sale nobody wrote down.
+
+75
+00:06:09,016 --> 00:06:13,765
+The money goes in an envelope, with
+the date and the amount on the outside.
+
+76
+00:06:13,845 --> 00:06:17,214
+That way, no mistake is ever
+more than seven days old.
+
+77
+00:06:17,294 --> 00:06:23,620
+And you still remember a week-old mistake.
+After two months, you do not.
+
+78
+00:06:23,700 --> 00:06:28,393
+The day before the draw, every
+book comes back, sold or not.
+
+79
+00:06:28,473 --> 00:06:32,358
+Count the unsold tickets
+first: the club has 66.
+
+80
+00:06:32,438 --> 00:06:35,589
+If there were 600 and 66 are
+left, then 534 were sold.
+
+81
+00:06:35,669 --> 00:06:40,802
+Write down the leftover numbers.
+Numbers in a row can go down as a range.
+
+82
+00:06:40,882 --> 00:06:44,914
+Add the damaged tickets as
+well, which are now void.
+
+83
+00:06:44,994 --> 00:06:49,613
+And tickets somebody promised to pay for?
+Paid today, or they are not in.
+
+84
+00:06:49,693 --> 00:06:54,533
+Decide that in advance and tell the
+sellers. Deciding later is unfair.
+
+85
+00:06:54,613 --> 00:06:59,893
+This is the list that goes in the
+field “Skip numbers”, on the draw page.
+
+86
+00:06:59,973 --> 00:07:06,093
+Show it to everyone before the draw,
+and do not touch it afterwards.
+
+87
+00:07:06,173 --> 00:07:09,690
+If your list is on the computer,
+there is a shortcut:
+
+88
+00:07:09,770 --> 00:07:12,334
+“Only include the numbers on a list”.
+
+89
+00:07:12,414 --> 00:07:16,960
+Open the file and choose the
+rows with payment filled in.
+
+90
+00:07:17,040 --> 00:07:23,820
+Only paid tickets go into the draw,
+and the names stay on your device.
+
+91
+00:07:23,900 --> 00:07:28,431
+Back to the cash box. There were
+534 tickets, at 1 euro 50 each.
+
+92
+00:07:28,511 --> 00:07:34,468
+In the calculator we type 534
+sold and 789 euros in hand.
+
+93
+00:07:34,968 --> 00:07:38,654
+It should be 801 euros.
+The page says that 12 are missing.
+
+94
+00:07:38,734 --> 00:07:40,882
+Twelve euros is eight tickets.
+
+95
+00:07:40,962 --> 00:07:46,339
+So we are no longer looking for money.
+We are looking for eight lines on a list.
+
+96
+00:07:46,419 --> 00:07:51,564
+In the last week, in the rush,
+nobody did the accounts book by book.
+
+97
+00:07:51,644 --> 00:07:55,561
+We do them now, with the
+handout sheet of the books.
+
+98
+00:07:55,641 --> 00:08:00,479
+For each book: 50, minus the
+returned ones, at 1 euro 50 each.
+
+99
+00:08:00,559 --> 00:08:06,243
+If that is what the person's envelope
+holds, we move on to the next one.
+
+100
+00:08:06,323 --> 00:08:10,393
+Eleven books match. The seventh,
+from 301 to 350, does not.
+
+101
+00:08:10,473 --> 00:08:15,541
+All 50 tickets were sold, so 75
+euros were due. Only 63 came in.
+
+102
+00:08:15,621 --> 00:08:20,690
+We open its list, and there they are:
+eight lines with a name and no tick.
+
+103
+00:08:20,770 --> 00:08:24,456
+Eight tickets for people who
+said "I will pay you tomorrow".
+
+104
+00:08:24,536 --> 00:08:27,837
+Nobody took any money. Somebody was kind
+
+105
+00:08:27,917 --> 00:08:31,757
+and handed over the
+tickets before being paid.
+
+106
+00:08:31,837 --> 00:08:36,368
+Eight phone calls, and the
+box is right before the draw.
+
+107
+00:08:36,448 --> 00:08:40,287
+Without the lists, it would have
+been suspicion over twelve people.
+
+108
+00:08:40,367 --> 00:08:47,400
+With them, it is just a chat between
+friends, and a tip for next time.
+
+109
+00:08:47,900 --> 00:08:52,960
+Once the prizes are handed over,
+make a final sheet with four numbers.
+
+110
+00:08:53,040 --> 00:08:57,377
+Tickets sold, money received,
+costs and how much was left.
+
+111
+00:08:57,457 --> 00:09:02,589
+That sheet is for everyone to see, and
+it helps a lot with next year's raffle.
+
+112
+00:09:02,669 --> 00:09:07,874
+The lists have names and contacts. Once
+you no longer need them, destroy them.
+
+113
+00:09:07,954 --> 00:09:13,159
+If your association has to
+keep records, ask for how long.
+
+114
+00:09:13,239 --> 00:09:18,372
+To sum up: one book and one list per
+person, always with numbers in a row.
+
+115
+00:09:18,452 --> 00:09:22,644
+First the money, then the line,
+and only then the ticket.
+
+116
+00:09:22,724 --> 00:09:27,422
+Accounts every week, and the list
+of what is left before the draw.
+
+117
+00:09:27,502 --> 00:09:32,272
+The links to the generator and the
+calculator are in the description.
+
+118
+00:09:32,352 --> 00:09:37,400
+Good luck with the sales, and may
+the cash box match first time.

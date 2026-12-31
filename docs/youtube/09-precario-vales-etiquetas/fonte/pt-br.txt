@@ -1,0 +1,108 @@
+001| Sábado à noite, a barraca cheia, e a pergunta de sempre: quanto é a água?
+002| Quem atende não ouve, faz conta de cabeça e procura troco.
+003| E enquanto isso, a fila fica parada.
+004| Neste vídeo resolvemos isso com três coisas de papel.
+005| Uma lista de preços legível de longe, vales numerados e etiquetas de retirada.
+006| Fazemos tudo no {n:app_nome}, no navegador, sem criar conta.
+007| O exemplo é inventado: a Festa do Largo, organizada pelos moradores.
+008| Antes de digitar os preços, há uma decisão a tomar.
+009| Cada barraca recebe dinheiro, ou há um só caixa que vende fichas?
+010| Com dinheiro em todas, você precisa de troco e de confiança em todas.
+011| Com fichas, o dinheiro fica em um lugar só, com uma ou duas pessoas.
+012| Quem serve só recebe vales. Não dá troco, e fica com as mãos limpas.
+013| Em uma festa pequena, com uma barraca só, dinheiro resolve bem.
+014| A Festa do Largo tem um bar e uma cozinha, então escolhemos as fichas.
+015| Mas ficha pede uma regra: o que acontece com as que sobram no fim da noite?
+016| Podem ser devolvidas no caixa até certa hora, por exemplo. Decida e anote.
+017| Quem compra precisa saber disso antes de trocar o dinheiro, e não depois.
+018| Cada ficha vale 50 centavos. Assim, quase todo preço dá conta certa.
+019| Começamos em cima, em {t:web_precario_ocasiao}.
+020| Ao escolher uma festa, o site sugere o desenho e uma primeira lista de itens.
+021| Embaixo está o catálogo, com bebidas, comidas, doces e jogos.
+022| Clicamos no que vamos vender e tiramos o que não temos.
+023| Em vez de procurar com os olhos, pode digitar o nome na caixa de busca.
+024| Se faltar algo, digitamos o nome aqui e colocamos na lista.
+025| Cada item tem um desenho, e dá para trocar por outro ou por uma foto sua.
+026| A imagem ajuda quem não lê bem de longe, e quem não fala a nossa língua.
+027| Resista à tentação de colocar tudo. Lista curta se lê do fim da fila.
+028| Em {t:web_precario_combos} juntamos itens que se vendem juntos.
+029| O nosso leva hambúrguer, batata frita e refrigerante.
+030| Damos um nome e clicamos em {t:web_precario_combo_juntar}.
+031| Escolha um que saia rápido da cozinha, porque vai ser o mais pedido.
+032| Um combo economiza conversa: a pessoa diz uma palavra em vez de três.
+033| Os preços podem sair na moeda do seu país. Nós queremos fichas.
+034| Ativamos {c:web_precario_moeda_inventada} e digitamos o nome dela.
+035| Agora vamos à lista e digitamos quantas fichas custa cada item.
+036| A água custa 2, o refrigerante 3, a batata 5 e o hambúrguer 8.
+037| Somando, o combo daria 16 fichas. Vendemos por 14.
+038| Se vários itens custam igual, há um atalho: {t:web_precario_preco_categoria}.
+039| Você digita uma vez, e todas as bebidas da categoria ficam com esse preço.
+040| Vende copo pequeno e grande? Esta opção dá dois preços para cada item.
+041| Aqui não precisamos, então deixamos desligada.
+042| Ainda não sabe um preço? Deixe vazio: sai um traço para preencher à mão.
+043| E há uma linha que não pode faltar: quanto vale uma ficha em dinheiro.
+044| Escrevemos em {c:web_precario_campo_rodape}, para ninguém precisar perguntar.
+045| No título escrevemos Festa do Largo e, embaixo, a data.
+046| Em {t:web_precario_formato}, A4 serve para o balcão e A3 para pendurar.
+047| Há também cartões de mesa, quatro por folha, para listas pequenas.
+048| Pode mudar as cores e colocar o logotipo da associação.
+049| À direita você vê sempre a folha como vai sair. Sem surpresas na impressora.
+050| A letra cresce quando há poucos itens e vira colunas quando há muitos.
+051| Quando gostar do que vê, clique em {t:web_precario_pdf}.
+052| Há também {t:web_precario_imagem}, que serve para mandar no grupo.
+053| Assim, muita gente já chega à festa sabendo o que vai pedir.
+054| Imprima uma folha, cole na parede e dê três passos para trás.
+055| Se precisar apertar os olhos, tire itens ou passe para A3.
+056| Se a festa é ao ar livre, plastifique as folhas. Uma chuva estraga a tinta.
+057| Faça uma cópia para cada balcão e outra para o começo da fila.
+058| Antes de vender comida, veja também as regras do local da festa.
+059| Com a moeda inventada ligada, apareceu aqui uma parte nova.
+060| Chama-se {t:web_vales_titulo}, e são as nossas fichas em papel.
+061| Digitamos o nome no singular e quantas fichas vale cada papel.
+062| Fazemos vales de 5 fichas, que no caixa custam 2 euros e meio.
+063| Precisamos também de vales de 1 ficha, senão não dá para pagar um preço de 8.
+064| Fazemos estes primeiro. Os de 1 ficha ficam para depois, do mesmo jeito.
+065| Mude o título ou a cor de um deles, para não confundir no escuro.
+066| E colocamos o nome da festa, para ninguém trazer vale de outro lugar.
+067| Clicamos em {t:web_vales_criar}.
+068| Estamos no gerador de rifas, com o vale já escolhido como modelo.
+069| Esta linha diz que cabem 9 vales em cada folha A4.
+070| Pedimos os números de 1 até 450, que dão 50 folhas certinhas.
+071| Se tiver dois caixas vendendo, dê a cada um a sua série: A e B.
+072| Digita-se em {t:web_prefixos}, e cada caixa fica com os seus números.
+073| Nós temos um só, então deixamos o campo vazio.
+074| E escolhemos {t:modo_unico}, para sair tudo em um arquivo só.
+075| Damos um nome ao arquivo e clicamos em {t:gerar}.
+076| Imprima em papel colorido, se puder. Fica mais difícil confundir com outra coisa.
+077| Corte e prenda em blocos de 50, na ordem dos números.
+078| Para que serve o número em cada vale? Para fazer as contas.
+079| E guarde os blocos não vendidos junto do dinheiro, nunca no balcão.
+080| Se o caixa começou no 1 e parou no 312, foram vendidos 312 vales.
+081| A 2 euros e meio cada um, precisam estar 780 euros no caixa.
+082| Falta a terceira peça, para quem paga em um lugar e retira em outro.
+083| Voltamos à lista de preços e descemos até {t:web_etiquetas_titulo}.
+084| Sai uma etiqueta por item, com a imagem, o nome e o local de retirada.
+085| Em {c:web_etiquetas_zona} dizemos: bebidas no bar, comida na cozinha.
+086| Escolhemos quantas queremos de cada, e o site diz quantas folhas dão.
+087| Não precisa acertar de primeira: pode imprimir mais no meio da noite.
+088| Se o item tem preço, dá para mostrar na etiqueta ou esconder.
+089| Um combo dá uma etiqueta por item, cada uma com o seu local.
+090| A pessoa pega o hambúrguer na cozinha e o refrigerante no bar.
+091| As etiquetas saem agrupadas por zona, prontas para cada equipe.
+092| Baixamos as etiquetas, imprimimos em tamanho real e cortamos pelas guias.
+093| Antes de abrir, faça um ensaio com a equipe: um compra, outro serve.
+094| Vamos ver como tudo funciona, com alguém que chega com fome.
+095| Lê a lista de preços na fila e se decide antes de chegar ao caixa.
+096| Pede um combo, que são 14 fichas: dois vales de 5 e quatro de 1.
+097| Troca dinheiro por vales e entrega os vales do que quer comer.
+098| Recebe as etiquetas, vai ao bar e à cozinha, e a fila continua andando.
+099| Um cuidado: risque ou rasgue cada vale usado, para ele não voltar ao caixa.
+100| No bar e na cozinha, as etiquetas recebidas vão para uma caixa.
+101| No fim, contando, você sabe quanto vendeu de cada coisa.
+102| Essa conta vale ouro para as compras do ano que vem.
+103| E anote o primeiro e o último número vendido em cada turno.
+104| Recapitulando: lista de preços curta, vales com número, etiquetas com o local.
+105| Faça nessa ordem, porque os vales e as etiquetas saem da lista de preços.
+106| O guia da lista de preços está na descrição, com o link para começar.
+107| Se a festa também tem rifa, há um vídeo no canal que faz tudo, do começo ao fim.
+108| Boa festa.

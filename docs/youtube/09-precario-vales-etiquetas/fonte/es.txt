@@ -1,0 +1,108 @@
+001| Sábado por la noche, el puesto lleno, y la de siempre: ¿cuánto es el agua?
+002| Quien atiende no oye, hace cuentas de cabeza y busca cambio.
+003| Y mientras, la cola sigue parada.
+004| En este vídeo lo resolvemos con tres cosas de papel.
+005| Una lista de precios que se lee de lejos, vales con número y etiquetas.
+006| Todo en el {n:app_nome}, en el navegador, sin crear cuenta.
+007| El ejemplo es inventado: la Fiesta de la Plaza, organizada por los vecinos.
+008| Antes de escribir precios, hay una decisión que tomar.
+009| ¿Cada puesto cobra en dinero, o hay una sola caja que vende fichas?
+010| Con dinero en cada puesto, hace falta cambio y confianza en todos.
+011| Con fichas, el dinero está en un solo sitio, a cargo de una o dos personas.
+012| Quien sirve solo recibe vales. No da cambio, y tiene las manos limpias.
+013| En una fiesta pequeña, con un solo puesto, el dinero basta.
+014| En la Fiesta de la Plaza hay bar y cocina, así que elegimos fichas.
+015| Pero las fichas piden una regla: ¿qué pasa con las que sobran al final?
+016| Pueden devolverse en caja hasta cierta hora, por ejemplo. Decida y anótelo.
+017| Quien compra debe saberlo antes de cambiar su dinero, no después.
+018| Cada ficha vale 50 céntimos. Así casi todos los precios salen redondos.
+019| Empezamos arriba, en {t:web_precario_ocasiao}.
+020| Al elegir una fiesta, el sitio propone el diseño y una primera lista.
+021| Debajo está el catálogo, con bebidas, comida, dulces y juegos.
+022| Pulsamos lo que vamos a vender y quitamos lo que no tenemos.
+023| En vez de buscar con la vista, puede escribir el nombre en el buscador.
+024| Si falta algo, escribimos el nombre aquí y lo añadimos a la lista.
+025| Cada artículo trae un dibujo, y puede cambiarlo por otro o por su foto.
+026| Una imagen ayuda a quien no lee de lejos o no habla nuestro idioma.
+027| Resista la tentación de ponerlo todo. Una lista corta se lee desde la cola.
+028| En {t:web_precario_combos} juntamos artículos que se venden a la vez.
+029| El nuestro lleva hamburguesa, patatas fritas y refresco.
+030| Le damos nombre y pulsamos {t:web_precario_combo_juntar}.
+031| Elija uno que salga rápido de cocina, porque será el más pedido.
+032| Un menú ahorra palabras: la persona dice una en vez de tres.
+033| Los precios pueden salir en la moneda de su país. Nosotros queremos fichas.
+034| Activamos {c:web_precario_moeda_inventada} y escribimos su nombre.
+035| Ahora vamos a la lista y ponemos cuántas fichas cuesta cada artículo.
+036| El agua cuesta 2, el refresco 3, las patatas 5 y la hamburguesa 8.
+037| Todo sumado, el menú serían 16 fichas. Lo vendemos por 14.
+038| Si varios cuestan lo mismo, hay un atajo: {t:web_precario_preco_categoria}.
+039| Se escribe una vez, y todas las bebidas de la categoría quedan a ese precio.
+040| ¿Vasos pequeños y grandes? Esta opción da dos precios a cada artículo.
+041| Aquí no la necesitamos, así que la dejamos apagada.
+042| ¿No sabe un precio? Déjelo vacío: sale una raya para escribirlo a mano.
+043| Y hay una línea que no puede faltar: cuánto vale una ficha en dinero.
+044| La ponemos en {c:web_precario_campo_rodape}, para que nadie pregunte.
+045| De título escribimos Fiesta de la Plaza y, debajo, la fecha.
+046| En {t:web_precario_formato}, el A4 es para la barra y el A3 para colgar.
+047| También hay tarjetas de mesa, cuatro por hoja, para listas pequeñas.
+048| Puede cambiar los colores y añadir el logotipo de la asociación.
+049| A la derecha ve la hoja tal como saldrá. No hay sorpresas en la impresora.
+050| La letra crece con pocos artículos y pasa a columnas cuando hay muchos.
+051| Cuando le guste, pulse {t:web_precario_pdf}.
+052| También hay {t:web_precario_imagem}, para mandarla al grupo.
+053| Así mucha gente llega a la fiesta sabiendo ya lo que va a pedir.
+054| Imprima una hoja, péguela en la pared y aléjese tres pasos.
+055| Si tiene que entornar los ojos, quite artículos o pase a A3.
+056| Si la fiesta es al aire libre, plastifique las hojas. La lluvia las arruina.
+057| Haga una copia para cada barra y otra para el principio de la cola.
+058| Antes de vender comida, mire también las normas del lugar de la fiesta.
+059| Con la moneda inventada activada, apareció aquí una parte nueva.
+060| Se llama {t:web_vales_titulo}, y son nuestras fichas en papel.
+061| Escribimos el nombre en singular y cuántas fichas vale cada papel.
+062| Hacemos vales de 5 fichas, que en caja cuestan 2 euros y medio.
+063| También hacen falta vales de 1 ficha, o no se podría pagar un precio de 8.
+064| Primero hacemos estos. Los de 1 ficha se hacen después, igual.
+065| Cambie el título o el color de uno, para no confundirlos a oscuras.
+066| Y ponemos el nombre de la fiesta, para que no traigan vales de otro sitio.
+067| Pulsamos {t:web_vales_criar}.
+068| Estamos en el generador de rifas, con el vale ya elegido como plantilla.
+069| Esta línea dice que caben 9 vales en cada hoja A4.
+070| Pedimos los números del 1 al 450, que son 50 hojas justas.
+071| Si tiene dos cajas, dé a cada una su serie: A y B.
+072| Se escribe en {t:web_prefixos}, y cada caja tiene sus números.
+073| Nosotros solo tenemos una, así que dejamos el campo vacío.
+074| Y elegimos {t:modo_unico}, para que salga todo en un archivo.
+075| Damos nombre al archivo y pulsamos {t:gerar}.
+076| Imprima en papel de color, si puede. Así cuesta más confundirlo.
+077| Córtelos y sujételos en tacos de 50, por orden de número.
+078| ¿Para qué sirve el número de cada vale? Para hacer las cuentas.
+079| Guarde los tacos sin vender junto al dinero, nunca en la barra.
+080| Si la caja empezó en el 1 y acabó en el 312, se vendieron 312 vales.
+081| A 2 euros y medio cada uno, tiene que haber 780 euros en la caja.
+082| Falta la tercera pieza, para quien paga en un sitio y recoge en otro.
+083| Volvemos a la lista de precios y bajamos hasta {t:web_etiquetas_titulo}.
+084| Sale una etiqueta por artículo, con imagen, nombre y dónde se recoge.
+085| En {c:web_etiquetas_zona} ponemos: bebidas en barra, comida en cocina.
+086| Elegimos cuántas queremos de cada, y el sitio dice cuántas hojas son.
+087| No hace falta acertar a la primera: puede imprimir más durante la noche.
+088| Si el artículo tiene precio, puede mostrarlo en la etiqueta u ocultarlo.
+089| Un menú da una etiqueta por cada artículo, cada una con su sitio.
+090| La persona recoge la hamburguesa en cocina y el refresco en la barra.
+091| Las etiquetas salen agrupadas por zona, listas para cada equipo.
+092| Descargamos las etiquetas, imprimimos a tamaño real y cortamos por las guías.
+093| Antes de abrir, haga un ensayo con el equipo: uno compra y otro sirve.
+094| Veamos cómo funciona todo, con alguien que llega con hambre.
+095| Lee los precios en la cola y decide antes de llegar a la caja.
+096| Pide un menú, que son 14 fichas: dos vales de 5 y cuatro de 1.
+097| Cambia dinero por vales y entrega los vales de lo que quiere comer.
+098| Recibe las etiquetas, va al bar y a la cocina, y la cola sigue avanzando.
+099| Un cuidado: tache o rompa cada vale usado, para que no vuelva a la caja.
+100| En la barra y la cocina, las etiquetas recibidas van a una caja.
+101| Al final, contarlas dice cuánto se vendió de cada cosa.
+102| Esa cuenta vale oro para las compras del año que viene.
+103| Y anote el primer y el último número vendido en cada turno.
+104| Resumiendo: una lista corta, vales con número, etiquetas con el sitio.
+105| Hágalos en este orden, porque vales y etiquetas nacen de la lista.
+106| La guía de la lista de precios está en la descripción, con el enlace.
+107| Si la fiesta tiene rifa, en el canal hay un vídeo que la hace entera.
+108| Buena fiesta.

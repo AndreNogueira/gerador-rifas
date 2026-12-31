@@ -1,0 +1,107 @@
+001| Seis clases, una visita al planetario y 900 euros que el colegio no tiene.
+002| La asociación de padres tiene cinco semanas para juntarlos con una rifa.
+003| Lo difícil no son los boletos. Es tener seis clases vendiendo a la vez
+004| sin perder números, sin perder dinero y sin poner a niños a llevar cuentas.
+005| Vamos a seguir esta rifa semana a semana, hasta el sorteo en el patio.
+006| El colegio es inventado, pero puede copiarlo todo: cuentas, plazos y listas.
+007| La primera semana no se imprime nada. Se decide.
+008| Primera decisión: quién autoriza. Hable con la dirección desde el principio.
+009| Segunda: la licencia. Pregunte en su ayuntamiento si la necesita.
+010| Las reglas cambian según el país y el tipo de rifa, y la respuesta puede tardar.
+011| Si la respuesta tarda, la venta espera. Nunca al revés.
+012| Tercera: quién vende. Aquí solo venden adultos: padres, abuelos y quien quiera.
+013| Cuarta: quién guarda el dinero. Dos personas, nunca una sola.
+014| No es desconfianza. Es para proteger a quien acepta la tarea.
+015| Quinta: el precio. Abrimos la {t:web_calculadora} y probamos 1 euro.
+016| Una tienda regaló la bicicleta. Los otros dos premios cuestan 80 euros.
+017| Papel y tinta son 40 más. Y ponemos 1200 boletos, o sea 200 por clase.
+018| Son muchas familias ayudando, así que contamos vender el 85 por ciento.
+019| Da justo 900 euros. Alcanza para el autobús y las entradas.
+020| Si la cuenta no saliera, se cambiaba aquí, y no en plena venta.
+021| ¿Y si sale mal? Con 120 boletos vendidos, los costes ya están pagados.
+022| Ahora, una elección que parece pequeña y que decide el día del sorteo.
+023| El generador sabe hacer series: una letra por clase, con sus números.
+024| Es genial para separar ventas. Pero cada clase tendría su boleto 1.
+025| Y la página del sorteo solo saca números, no saca letras.
+026| Si saliera el 1, ¿quién ganaba? Seis familias con el mismo número.
+027| Por eso usamos una sola numeración, del 1 al 1200, repartida por intervalos.
+028| La clase 1 tiene del 1 al 200, la clase 2 del 201 al 400, y así.
+029| Cada número existe una sola vez. Y por el número se sabe la clase.
+030| Si aparece un boleto perdido en el patio, ya sabe a quién devolverlo.
+031| La segunda semana hacemos los boletos, con un diseño del {n:app_nome}.
+032| Hay uno llamado Escola, escuela en portugués, con el talón ya puesto.
+033| Elegimos 10 por hoja: son 120 hojas, en vez de 240.
+034| El título es Rifa del Planetario, y todos saben para qué es el dinero.
+035| Escribimos el colegio, los tres premios, la fecha del sorteo y el precio.
+036| En el boleto nunca va el nombre de un niño, ni el de quien lo vende.
+037| Estos papeles van por todo el pueblo. Basta el nombre del colegio.
+038| Usamos el diseño y pedimos los números del 1 al 1200.
+039| Y ahora el truco que ahorra una tarde: el máximo por archivo.
+040| Escribimos 200, que son los boletos de una clase.
+041| El resumen dice 1200 números, 6 PDF y 120 hojas de papel.
+042| Seis clases, seis archivos. Cada uno tiene 20 hojas.
+043| Le damos nombre, miramos la hoja con calma y pulsamos {t:gerar}.
+044| Aquí están los seis, y cada nombre dice los números que lleva.
+045| Puede enviar uno a cada clase, o imprimirlo todo en un solo sitio.
+046| Quien imprima debe usar «Tamaño real», o 100 por ciento.
+047| Falta la lista de cada clase. La hacemos con los mismos campos.
+048| Escribimos del 1 al 200, le ponemos Clase 1 y pedimos esta hoja:
+049| {t:web_folha_controlo}.
+050| Sale una lista solo con los números de esa clase, con nombre y contacto.
+051| Cambiamos a 201 a 400, clase 2, y repetimos hasta la clase 6.
+052| Los boletos ya están hechos: esto solo cambia la lista, nada más.
+053| Cada clase recibe un sobre con los boletos, la lista y una hoja de reglas.
+054| Son cuatro reglas, y caben en media página.
+055| Apuntar al comprador en la lista, en el momento de la venta.
+056| Entregar el dinero cada viernes, en un sobre cerrado, con el importe escrito.
+057| Devolver los boletos sin vender hasta la víspera del sorteo.
+058| Y ante la duda, preguntar. El contacto del organizador está al final.
+059| Las listas tienen contactos de personas. Guárdelas bajo llave.
+060| Tras el sorteo y la entrega de premios, destrúyalas.
+061| Las dos semanas siguientes, a vender. Un cartel en la entrada ayuda mucho.
+062| El sitio también hace carteles, con los mismos premios y la misma fecha.
+063| Acuerde con la dirección dónde vender: en la puerta, en la fiesta, en juntas.
+064| Los viernes, la asociación suma los sobres y actualiza un panel.
+065| El panel muestra cuánto falta para la visita, no qué clase vendió más.
+066| La idea es que todas lleguen al planetario, no hacer una carrera.
+067| Tras la primera semana, la clase 3 está parada y la 1 lo vendió todo.
+068| ¿Se pasan boletos de un sobre a otro? No.
+069| Si los números cambian de clase, nadie sabe quién responde por ellos.
+070| Mejor que la clase 1 ayude a vender los de la clase 3, en la misma lista.
+071| Al final de la segunda semana, solo quedan por vender los últimos.
+072| La víspera del sorteo, vuelven los sobres. Toca cerrar.
+073| Las clases 1 y 4 vendieron todo. Las otras cuatro devolvieron boletos.
+074| Apuntamos los números sobrantes, en intervalos, y contamos: son 150.
+075| Entonces se vendieron 1050. Veamos si el dinero dice lo mismo.
+076| En {t:web_reconciliar_titulo} ponemos precio, vendidos y la caja.
+077| Cuadra: 1050 euros. Quitando 120 de costes, quedan 930.
+078| La visita está pagada, con 30 euros de margen.
+079| La lista de boletos sin vender queda a la vista, antes del sorteo.
+080| Así nadie puede decir que se quitó un número después.
+081| Llegó el día. En el patio hay un portátil, un altavoz y mucha gente.
+082| Abrimos la página {t:web_sorteio} y escribimos del 1 al 1200.
+083| En {t:web_saltar} ponemos los 150 que nadie compró.
+084| Empezaremos por el tercer premio y acabaremos en el primero, la bici.
+085| Queremos tres momentos, uno por premio. Así que activamos esta opción:
+086| {t:web_sorteio_premios}.
+087| El colegio anunció tres horas: las 16:00, las 16:10 y las 16:20.
+088| A las cuatro en punto, pedimos el código a drand, una fuente pública.
+089| Nadie del colegio elige ese código, y nadie lo conocía antes.
+090| Sorteamos, y el sitio lee el número en voz alta, para todo el patio.
+091| A las cuatro y diez, añadimos un premio, con un código nuevo.
+092| El primer número queda igual, y sale el segundo.
+093| Un boleto que ya ganó no vuelve a salir.
+094| A las cuatro y veinte, lo mismo para la bici. Todo el patio calla.
+095| Por el número sabemos la clase, y su lista dice a quién llamar.
+096| En público, diga solo el número. El nombre es cosa del ganador.
+097| Y diga hasta qué día se puede recoger el premio, según las reglas.
+098| Luego copie el enlace del sorteo y envíelo a las familias.
+099| Quien no pudo venir lo repite en casa y ve los mismos números.
+100| Añada una línea con el total recaudado. A las familias les gusta saberlo.
+101| Si va a hacer la rifa de su colegio, haga una foto a este calendario.
+102| Semana 1: permiso, licencia, precio y quién guarda el dinero.
+103| Semana 2: boletos con una sola numeración y un sobre por clase.
+104| Semanas 3 y 4: vender y contar el dinero cada viernes.
+105| Semana 5: devolver, comprobar, publicar lo sobrante y sortear.
+106| La guía para colegios, con más consejos, está en la descripción.
+107| Buena rifa, y buena visita al planetario.

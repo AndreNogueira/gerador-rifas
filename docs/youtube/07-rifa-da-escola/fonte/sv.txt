@@ -1,0 +1,107 @@
+001| Sex klasser, ett besök på planetariet och 900 euro som skolan inte har.
+002| Föräldraföreningen har fem veckor på sig att få ihop dem med ett lotteri.
+003| Lotterna är inte det svåra. Det är att sex klasser säljer samtidigt,
+004| utan att tappa nummer eller pengar, och utan att barnen får sköta kassan.
+005| Vi följer lotteriet vecka för vecka, fram till dragningen på skolgården.
+006| Skolan är påhittad, men kopiera gärna allt: räkningen, tiderna, listorna.
+007| Första veckan skrivs inget ut. Man bestämmer.
+008| Först: vem ger lov? Prata med rektorn redan från början.
+009| Sedan: tillståndet. Fråga kommunen.
+010| Reglerna beror på land och typ av lotteri, och svaret kan dröja.
+011| Dröjer svaret så väntar försäljningen. Aldrig tvärtom.
+012| Tredje: vem säljer? Här bara vuxna: föräldrar, mormor, farfar, vem som vill.
+013| Fjärde: vem tar hand om pengarna? Två personer, aldrig en ensam.
+014| Det är inte misstro. Det skyddar den som tar på sig uppgiften.
+015| Femte: priset. Vi öppnar {t:web_calculadora} och testar 1 euro.
+016| En butik skänkte cykeln. De andra två vinsterna kostar 80 euro.
+017| Papper och bläck: 40 till. Och 1200 lotter, alltså 200 per klass.
+018| Många familjer hjälper till, så vi räknar med att sälja 85 procent.
+019| Det blir precis 900 euro. Nog till bussen och inträdet.
+020| Gick det inte ihop skulle man ändra här, inte mitt i försäljningen.
+021| Och om det går snett? Med 120 sålda lotter är kostnaderna täckta.
+022| Nu ett val som verkar litet men avgör dragningsdagen.
+023| Generatorn kan göra serier: en bokstav per klass, med egna nummer.
+024| Bra för att skilja försäljningen. Men då skulle varje klass ha en lott 1.
+025| Och dragningssidan drar bara nummer, inga bokstäver.
+026| Kom 1:an upp, vem vinner? Sex familjer med samma nummer i handen.
+027| Därför en enda numrering, 1 till 1200, delad i intervall.
+028| Klass 1 får 1 till 200, klass 2 201 till 400, och så vidare.
+029| Varje nummer finns bara en gång. Och numret visar klassen direkt.
+030| Ligger en lott på skolgården vet du vem den ska tillbaka till.
+031| Vecka två gör vi lotterna, med en design från appen {n:app_nome}.
+032| En heter Escola, skola på portugisiska, med talongen på plats.
+033| Vi väljer 10 per ark: 120 ark i stället för 240.
+034| Titeln är Planetarielotteriet, så alla vet vad pengarna går till.
+035| Vi skriver skolan, de tre vinsterna, dragningsdatum och pris.
+036| Ett barns namn kommer aldrig på lotten, och inte säljarens heller.
+037| Lapparna sprids över hela stan. Skolans namn räcker.
+038| Vi använder designen och beställer numren 1 till 1200.
+039| Och nu knepet som sparar en eftermiddag: max per fil.
+040| Vi skriver 200, så många lotter har en klass.
+041| Sammanfattningen säger 1200 nummer, 6 PDF:er och 120 pappersark.
+042| Sex klasser, sex filer. Var och en har 20 ark.
+043| Vi döper, tittar lugnt på arket och klickar på {t:gerar}.
+044| Här är de sex, och varje namn visar vilka nummer den har.
+045| Skicka en till varje klass, eller skriv ut allt på ett ställe.
+046| Vem som än skriver ut: ”Verklig storlek” eller 100 procent.
+047| Nu fattas listan för varje klass, med samma nummerfält.
+048| Vi skriver 1 till 200, döper den Klass 1 och begär det här bladet:
+049| {t:web_folha_controlo}.
+050| Ut kommer en lista med bara klassens nummer, med plats för namn och kontakt.
+051| Sedan 201 till 400, klass 2, och så vidare till klass 6.
+052| Lotterna är redan gjorda, så det här ändrar bara listan.
+053| Varje klass får ett kuvert med lotter, lista och ett blad med regler.
+054| Det är fyra regler som får plats på en halv sida.
+055| Skriv köparen på listan direkt vid köpet.
+056| Lämna pengarna varje fredag i igenklistrat kuvert med summan skriven.
+057| Lämna tillbaka osålda lotter senast dagen före dragningen.
+058| Och fråga om ni är osäkra. Arrangörens kontakt står längst ner.
+059| Listorna har folks kontaktuppgifter. Lås in dem.
+060| Efter dragningen och utdelningen av vinsterna förstör ni dem.
+061| De följande två veckorna säljer man. En affisch vid entrén hjälper mycket.
+062| Sidan gör också affischer, med samma vinster och datum.
+063| Kom överens med skolan om var man får sälja: vid grinden, på fest, på möten.
+064| Varje fredag räknar föreningen kuverten och uppdaterar en tavla.
+065| Tavlan visar hur mycket som fattas, inte vilken klass som sålt mest.
+066| Alla ska till planetariet, det är ingen tävling.
+067| Efter första veckan står klass 3 still, och klass 1 har sålt slut.
+068| Flytta lotter från ett kuvert till ett annat? Nej.
+069| Byter nummer klass vet ingen vem som ansvarar för dem.
+070| Låt hellre klass 1 hjälpa till att sälja treans lotter, på samma lista.
+071| Efter andra veckan återstår bara de sista lotterna.
+072| Dagen före dragningen kommer kuverten tillbaka. Dags att stänga.
+073| Klass 1 och 4 sålde allt. De andra fyra lämnade tillbaka lotter.
+074| Vi skriver upp de kvarvarande numren i intervall och räknar: 150.
+075| Alltså såldes 1050. Vi får se om pengarna säger samma sak.
+076| I {t:web_reconciliar_titulo} skriver vi pris, sålda och kassan.
+077| Det stämmer: 1050 euro. Minus 120 i kostnader blir 930 kvar.
+078| Besöket är betalt, med 30 euro tillgodo.
+079| Listan över osålda lotter sätts upp före dragningen.
+080| Då kan ingen säga att ett nummer togs bort efteråt.
+081| Dagen är här. På skolgården: en dator, en högtalare och mycket folk.
+082| Vi öppnar sidan {t:web_sorteio} och skriver 1 till 1200.
+083| I {t:web_saltar} skriver vi de 150 som ingen köpte.
+084| Vi börjar med tredje vinsten och slutar med den första, cykeln.
+085| Tre ögonblick, ett per vinst. Därför slår vi på det här valet:
+086| {t:web_sorteio_premios}.
+087| Skolan meddelade tre tider: fyra, tio över fyra och tjugo över fyra.
+088| Prick fyra hämtar vi koden från drand, en offentlig källa.
+089| Ingen på skolan väljer koden, och ingen kände till den innan.
+090| Vi drar, och sidan läser upp numret högt för hela skolgården.
+091| Tio över fyra lägger vi till en vinst, med ny kod.
+092| Första numret står kvar, och det andra kommer upp.
+093| En lott som redan vunnit kan inte komma upp igen.
+094| Tjugo över fyra, samma sak för cykeln. Hela skolgården tystnar.
+095| Numret visar klassen, och klassens lista vem vi ska ringa.
+096| Säg bara numret offentligt. Namnet är vinnarens sak.
+097| Och säg hur länge vinsten kan hämtas, enligt reglerna.
+098| Kopiera sedan länken till dragningen och skicka till familjerna.
+099| Den som inte kunde komma gör om den hemma och ser samma nummer.
+100| Lägg till en rad med insamlad summa. Familjerna vill veta.
+101| Ska du ha ett skollotteri? Ta ett foto av den här kalendern.
+102| Vecka 1: lov, tillstånd, pris och vem som har hand om pengarna.
+103| Vecka 2: lotter med en enda numrering, och ett kuvert per klass.
+104| Vecka 3 och 4: sälj, och räkna pengarna varje fredag.
+105| Vecka 5: lämna tillbaka, kontrollera, sätt upp resten och dra.
+106| Guiden för skolor, med fler råd, finns i beskrivningen.
+107| Lycka till med lotteriet, och ha kul på planetariet.

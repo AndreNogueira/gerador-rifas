@@ -1,0 +1,534 @@
+1
+00:00:00,000 --> 00:00:05,096
+Samedi soir, stand plein, et la
+question : l'eau, c'est combien ?
+
+2
+00:00:05,176 --> 00:00:09,397
+Le vendeur n'entend pas, calcule
+de tête et cherche la monnaie.
+
+3
+00:00:09,477 --> 00:00:12,167
+Et pendant ce temps, la file n'avance pas.
+
+4
+00:00:12,247 --> 00:00:16,030
+Cette vidéo règle ça avec
+trois objets en papier.
+
+5
+00:00:16,110 --> 00:00:21,643
+Une carte des prix lisible de loin,
+des bons numérotés et des étiquettes.
+
+6
+00:00:21,723 --> 00:00:26,163
+Tout dans le Générateur de tombola,
+au navigateur, sans compte.
+
+7
+00:00:26,243 --> 00:00:32,700
+L'exemple est inventé : la Fête de la
+Place, organisée par les habitants.
+
+8
+00:00:33,200 --> 00:00:36,853
+Avant d'écrire les prix,
+il faut décider une chose.
+
+9
+00:00:36,933 --> 00:00:41,730
+Chaque stand encaisse, ou une
+seule caisse vend des jetons ?
+
+10
+00:00:41,810 --> 00:00:47,368
+Avec de l'argent partout, il faut de
+la monnaie et de la confiance partout.
+
+11
+00:00:47,448 --> 00:00:53,006
+Avec des jetons, l'argent reste au même
+endroit, chez une ou deux personnes.
+
+12
+00:00:53,086 --> 00:00:58,110
+Au service, on ne reçoit que des bons.
+Pas de monnaie, et les mains propres.
+
+13
+00:00:58,190 --> 00:01:02,606
+Pour une petite fête à un
+seul stand, l'argent suffit.
+
+14
+00:01:02,686 --> 00:01:08,168
+À la Fête de la Place, il y a un bar
+et une cuisine : on prend les jetons.
+
+15
+00:01:08,248 --> 00:01:13,958
+Mais il faut une règle : que deviennent
+les jetons restants le soir ?
+
+16
+00:01:14,038 --> 00:01:19,672
+Remboursés à la caisse jusqu'à une heure,
+par exemple. Décidez et notez-le.
+
+17
+00:01:19,752 --> 00:01:25,082
+L'acheteur doit le savoir avant
+d'échanger son argent, pas après.
+
+18
+00:01:25,162 --> 00:01:32,300
+Un jeton vaut 50 centimes.
+Presque tous les prix tombent juste.
+
+19
+00:01:32,800 --> 00:01:35,664
+On commence en haut,
+à « Occasion et thème ».
+
+20
+00:01:35,744 --> 00:01:41,629
+Choisissez une fête, et le site propose
+un dessin et une première liste.
+
+21
+00:01:41,709 --> 00:01:46,309
+En dessous, le catalogue :
+boissons, plats, douceurs et jeux.
+
+22
+00:01:46,389 --> 00:01:50,613
+On clique sur ce qu'on vend
+et on retire ce qu'on n'a pas.
+
+23
+00:01:50,693 --> 00:01:56,275
+Au lieu de chercher des yeux,
+tapez le nom dans la recherche.
+
+24
+00:01:56,355 --> 00:02:01,409
+S'il manque quelque chose,
+on tape son nom ici et on l'ajoute.
+
+25
+00:02:01,489 --> 00:02:07,071
+Chaque article a un dessin,
+remplaçable par un autre ou votre photo.
+
+26
+00:02:07,151 --> 00:02:12,658
+Une image aide qui lit mal de
+loin ou ne parle pas notre langue.
+
+27
+00:02:12,738 --> 00:02:18,018
+Ne mettez pas tout. Une liste
+courte se lit du bout de la file.
+
+28
+00:02:18,098 --> 00:02:23,001
+Dans « Formules et menus »,
+on groupe ce qui se vend ensemble.
+
+29
+00:02:23,081 --> 00:02:27,153
+La nôtre : hamburger, frites et soda.
+
+30
+00:02:27,233 --> 00:02:31,003
+On la nomme et on clique
+sur « Ajouter la formule ».
+
+31
+00:02:31,083 --> 00:02:36,288
+Choisissez du rapide en cuisine :
+ce sera le plus demandé.
+
+32
+00:02:36,368 --> 00:02:42,700
+Un menu évite de parler :
+un mot au lieu de trois.
+
+33
+00:02:43,200 --> 00:02:47,592
+Les prix peuvent être dans la monnaie
+de votre pays. Nous voulons des jetons.
+
+34
+00:02:47,672 --> 00:02:51,212
+On active « Monnaie
+inventée » et on la nomme.
+
+35
+00:02:51,292 --> 00:02:55,897
+Dans la liste, on écrit combien
+de jetons coûte chaque article.
+
+36
+00:02:55,977 --> 00:03:00,440
+L'eau coûte 2, le soda 3,
+les frites 5 et le hamburger 8.
+
+37
+00:03:00,520 --> 00:03:04,415
+Au total, le menu vaudrait
+16 jetons. On le vend 14.
+
+38
+00:03:04,495 --> 00:03:09,313
+Si plusieurs coûtent pareil,
+un raccourci : « Prix de la catégorie ».
+
+39
+00:03:09,393 --> 00:03:14,708
+On l'écrit une fois, et toute
+la catégorie prend ce prix.
+
+40
+00:03:14,788 --> 00:03:19,819
+Petits et grands verres ?
+Cette option donne deux prix par article.
+
+41
+00:03:19,899 --> 00:03:23,794
+Pas besoin ici, on la laisse désactivée.
+
+42
+00:03:23,874 --> 00:03:28,976
+Un prix inconnu ? Laissez vide :
+un trait à remplir à la main apparaît.
+
+43
+00:03:29,056 --> 00:03:33,945
+Et une ligne indispensable :
+ce que vaut un jeton en argent.
+
+44
+00:03:34,025 --> 00:03:39,500
+On l'écrit dans « Pied de page »,
+pour éviter les questions.
+
+45
+00:03:40,000 --> 00:03:44,214
+En titre, Fête de la Place,
+et dessous la date.
+
+46
+00:03:44,294 --> 00:03:48,734
+Dans « Format », A4 pour le
+comptoir, A3 à accrocher.
+
+47
+00:03:48,814 --> 00:03:53,705
+Il y a aussi des cartes de table,
+quatre par feuille, pour listes courtes.
+
+48
+00:03:53,785 --> 00:03:57,773
+Changez les couleurs et ajoutez
+le logo de l'association.
+
+49
+00:03:57,853 --> 00:04:03,348
+À droite, la feuille telle
+qu'elle sortira. Pas de surprise.
+
+50
+00:04:03,428 --> 00:04:08,998
+Peu d'articles : lettre plus grande.
+Beaucoup : des colonnes.
+
+51
+00:04:09,078 --> 00:04:14,721
+Quand ça vous plaît, cliquez
+sur « Télécharger le PDF ».
+
+52
+00:04:15,221 --> 00:04:20,188
+Il y a aussi « Télécharger l'image »,
+pratique pour le groupe.
+
+53
+00:04:20,268 --> 00:04:24,708
+Beaucoup arrivent ainsi à la
+fête en sachant quoi commander.
+
+54
+00:04:24,788 --> 00:04:29,227
+Imprimez une feuille, collez-la
+au mur et reculez de trois pas.
+
+55
+00:04:29,307 --> 00:04:33,973
+S'il faut plisser les yeux,
+retirez des articles ou passez en A3.
+
+56
+00:04:34,053 --> 00:04:39,774
+En plein air, plastifiez les feuilles.
+Une averse gâche l'encre.
+
+57
+00:04:39,854 --> 00:04:44,444
+Une copie par comptoir et une
+autre au début de la file.
+
+58
+00:04:44,524 --> 00:04:51,900
+Avant de vendre à manger, voyez
+aussi les règles du lieu de la fête.
+
+59
+00:04:52,400 --> 00:04:56,944
+La monnaie inventée activée,
+une nouvelle partie apparaît ici.
+
+60
+00:04:57,024 --> 00:05:01,646
+Elle s'appelle « Bons numérotés » :
+nos jetons en papier.
+
+61
+00:05:01,726 --> 00:05:06,583
+On écrit le nom au singulier et
+la valeur de chaque bon en jetons.
+
+62
+00:05:06,663 --> 00:05:11,442
+Des bons de 5 jetons, qui coûtent
+2 euros et demi à la caisse.
+
+63
+00:05:11,522 --> 00:05:17,791
+Il faut aussi des bons de 1 jeton,
+sinon on ne peut pas payer 8.
+
+64
+00:05:17,871 --> 00:05:23,433
+D'abord ceux-ci. Ceux de 1
+jeton se font après, pareil.
+
+65
+00:05:23,513 --> 00:05:28,919
+Changez le titre ou la couleur des
+uns, pour ne pas confondre le soir.
+
+66
+00:05:28,999 --> 00:05:34,092
+Et le nom de la fête, pour
+écarter les bons d'ailleurs.
+
+67
+00:05:34,172 --> 00:05:38,650
+On clique sur « Créer
+les bons numérotés ».
+
+68
+00:05:40,150 --> 00:05:45,242
+Nous voilà dans le générateur,
+avec le bon choisi comme modèle.
+
+69
+00:05:45,322 --> 00:05:49,161
+Cette ligne dit : 9 bons par feuille A4.
+
+70
+00:05:49,241 --> 00:05:53,706
+On demande les numéros de 1
+à 450, soit 50 feuilles pile.
+
+71
+00:05:53,786 --> 00:05:58,722
+Avec deux caisses, donnez à
+chacune sa série : A et B.
+
+72
+00:05:58,802 --> 00:06:04,443
+On l'écrit dans « Préfixe ou séries »,
+et chaque caisse a ses numéros.
+
+73
+00:06:04,523 --> 00:06:08,362
+Nous n'en avons qu'une,
+on laisse donc le champ vide.
+
+74
+00:06:08,442 --> 00:06:13,064
+Et on choisit « Un seul PDF »,
+pour tout avoir en un fichier.
+
+75
+00:06:13,144 --> 00:06:18,954
+On nomme le fichier et on
+clique sur « Générer les PDF ».
+
+76
+00:06:20,454 --> 00:06:26,330
+Imprimez sur papier de couleur,
+si possible. Moins de confusion.
+
+77
+00:06:26,410 --> 00:06:32,613
+Coupez-les et liez-les par 50,
+dans l'ordre des numéros.
+
+78
+00:06:33,113 --> 00:06:37,421
+À quoi sert le numéro de chaque
+bon ? À faire les comptes.
+
+79
+00:06:37,501 --> 00:06:42,437
+Gardez les liasses non vendues
+avec l'argent, jamais au comptoir.
+
+80
+00:06:42,517 --> 00:06:47,374
+Si la caisse a commencé à 1 et
+fini à 312, on a vendu 312 bons.
+
+81
+00:06:47,454 --> 00:06:53,500
+À 2 euros et demi chacun,
+il faut 780 euros dans la caisse.
+
+82
+00:06:54,000 --> 00:06:58,568
+La troisième pièce : pour qui paie
+à un endroit et retire ailleurs.
+
+83
+00:06:58,648 --> 00:07:03,144
+On revient à la carte et on descend
+jusqu'à « Étiquettes de retrait ».
+
+84
+00:07:03,224 --> 00:07:08,579
+Une étiquette par article :
+image, nom et lieu de retrait.
+
+85
+00:07:08,659 --> 00:07:13,155
+Dans « Où le retirer » :
+boissons au bar, plats en cuisine.
+
+86
+00:07:13,235 --> 00:07:18,089
+On choisit combien de chaque,
+et le site dit le nombre de feuilles.
+
+87
+00:07:18,169 --> 00:07:23,094
+Pas besoin de tomber juste :
+on peut en réimprimer dans la soirée.
+
+88
+00:07:23,174 --> 00:07:27,671
+Si l'article a un prix, affichez-le
+sur l'étiquette ou masquez-le.
+
+89
+00:07:27,751 --> 00:07:32,390
+Un menu donne une étiquette par
+article, chacune avec son lieu.
+
+90
+00:07:32,470 --> 00:07:36,823
+La personne prend le hamburger
+en cuisine et le soda au bar.
+
+91
+00:07:36,903 --> 00:07:41,543
+Les étiquettes sortent groupées par
+zone, prêtes pour chaque équipe.
+
+92
+00:07:41,623 --> 00:07:48,700
+On les télécharge, on imprime en
+taille réelle et on coupe aux repères.
+
+93
+00:07:50,200 --> 00:07:55,427
+Avant d'ouvrir, répétez en équipe :
+l'un achète, l'autre sert.
+
+94
+00:07:55,507 --> 00:08:00,266
+Voyons comment tout marche,
+avec quelqu'un qui arrive affamé.
+
+95
+00:08:00,346 --> 00:08:04,793
+Il lit les prix dans la file
+et choisit avant la caisse.
+
+96
+00:08:04,873 --> 00:08:09,710
+Il veut un menu, 14 jetons :
+deux bons de 5 et quatre de 1.
+
+97
+00:08:09,790 --> 00:08:14,549
+Il change son argent en bons et
+remet ceux de ce qu'il veut manger.
+
+98
+00:08:14,629 --> 00:08:20,091
+Il reçoit les étiquettes, va au bar
+et en cuisine, et la file avance.
+
+99
+00:08:20,171 --> 00:08:25,554
+Barrez ou déchirez chaque bon utilisé,
+pour qu'il ne revienne pas.
+
+100
+00:08:25,634 --> 00:08:30,471
+Au bar et en cuisine, les étiquettes
+reçues vont dans une boîte.
+
+101
+00:08:30,551 --> 00:08:34,608
+À la fin, les compter dit ce
+qu'on a vendu de chaque chose.
+
+102
+00:08:34,688 --> 00:08:38,666
+Ce compte vaut de l'or pour
+les courses de l'an prochain.
+
+103
+00:08:38,746 --> 00:08:44,929
+Notez aussi le premier et le
+dernier numéro vendu à chaque tour.
+
+104
+00:08:45,429 --> 00:08:51,125
+En bref : carte courte, bons
+numérotés, étiquettes avec le lieu.
+
+105
+00:08:51,205 --> 00:08:56,900
+Dans cet ordre, car bons et
+étiquettes viennent de la carte.
+
+106
+00:08:56,980 --> 00:09:01,974
+Le guide de la carte des prix
+est en description, avec le lien.
+
+107
+00:09:02,054 --> 00:09:08,140
+S'il y a aussi une tombola,
+une vidéo de la chaîne la fait en entier.
+
+108
+00:09:08,220 --> 00:09:10,500
+Bonne fête.

@@ -1,0 +1,524 @@
+1
+00:00:00,000 --> 00:00:05,455
+Altı sınıf, bir planetaryum gezisi
+ve okulun olmayan 900 eurosu.
+
+2
+00:00:05,535 --> 00:00:10,678
+Okul aile birliğinin bunu çekilişle
+toplamak için beş haftası var.
+
+3
+00:00:10,758 --> 00:00:16,291
+Zor olan biletler değil.
+Altı sınıfın aynı anda satış yapması,
+
+4
+00:00:16,371 --> 00:00:22,372
+üstelik numara ve para kaybetmeden,
+çocukları hesap işine sokmadan.
+
+5
+00:00:22,452 --> 00:00:27,517
+Bu çekilişi hafta hafta,
+avludaki kuraya kadar izleyeceğiz.
+
+6
+00:00:27,597 --> 00:00:35,020
+Okul hayali, ama hepsini alın:
+hesapları, süreleri ve listeleri.
+
+7
+00:00:35,100 --> 00:00:38,665
+İlk hafta hiçbir şey
+basılmaz. Karar verilir.
+
+8
+00:00:38,745 --> 00:00:44,279
+İlk karar: kim onay veriyor.
+Okul yönetimiyle en baştan konuşun.
+
+9
+00:00:44,359 --> 00:00:48,799
+İkincisi: izin. Belediyeden sorun.
+
+10
+00:00:48,879 --> 00:00:54,340
+Kurallar ülkeye ve çekiliş türüne
+göre değişir, yanıt da gecikebilir.
+
+11
+00:00:54,420 --> 00:00:58,423
+Yanıt gecikirse satış bekler.
+Asla tersi değil.
+
+12
+00:00:58,503 --> 00:01:04,037
+Üçüncüsü: kim satacak. Burada yalnızca
+yetişkinler: aileler ve isteyenler.
+
+13
+00:01:04,117 --> 00:01:08,849
+Dördüncüsü: parayı kim tutacak.
+İki kişi, asla tek kişi.
+
+14
+00:01:08,929 --> 00:01:13,223
+Güvensizlik değil.
+O işi üstleneni korumak için.
+
+15
+00:01:13,303 --> 00:01:18,545
+Beşincisi: fiyat. “Çekiliş hesaplayıcı”
+sayfasını açıp 1 euroyu deniyoruz.
+
+16
+00:01:18,625 --> 00:01:24,305
+Bisikleti bir dükkân hediye etti.
+Öbür iki ödül 80 euro tutuyor.
+
+17
+00:01:24,385 --> 00:01:29,554
+Kâğıt ve mürekkep 40 daha.
+1200 bilet koyuyoruz, sınıf başına 200.
+
+18
+00:01:29,634 --> 00:01:36,092
+Yardım eden aile çok, o yüzden
+yüzde 85 satacağımızı hesaplıyoruz.
+
+19
+00:01:36,592 --> 00:01:41,396
+Tam 900 euro ediyor. Otobüse
+ve giriş biletlerine yetiyor.
+
+20
+00:01:41,476 --> 00:01:45,989
+Hesap tutmasaydı burada değiştirirdik,
+satışın ortasında değil.
+
+21
+00:01:46,069 --> 00:01:52,020
+Ya kötü giderse? 120 bilet
+satılınca masraflar çıkmış olur.
+
+22
+00:01:52,100 --> 00:01:57,735
+Şimdi küçük görünen ama çekiliş
+gününü belirleyen bir seçim.
+
+23
+00:01:57,815 --> 00:02:04,122
+Oluşturucu seri yapabilir:
+her sınıfa bir harf ve kendi numaraları.
+
+24
+00:02:04,202 --> 00:02:09,920
+Satışları ayırmak için harika.
+Ama her sınıfın kendi 1 numarası olurdu.
+
+25
+00:02:10,000 --> 00:02:14,542
+Çekiliş sayfası da yalnızca
+sayı çeker, harf çekmez.
+
+26
+00:02:14,622 --> 00:02:20,341
+1 çıksa kim kazanırdı?
+Elinde aynı numara olan altı aile.
+
+27
+00:02:20,421 --> 00:02:26,644
+O yüzden tek sıra, 1'den 1200'e,
+ve aralıklara bölüyoruz.
+
+28
+00:02:26,724 --> 00:02:32,275
+1. sınıf 1-200'ü, 2.
+sınıf 201-400'ü alır ve böyle gider.
+
+29
+00:02:32,355 --> 00:02:37,821
+Her numara yalnız bir kez var.
+Numaradan sınıf da hemen belli olur.
+
+30
+00:02:37,901 --> 00:02:45,120
+Avluda kayıp bir bilet bulunursa
+kime vereceğinizi bilirsiniz.
+
+31
+00:02:45,200 --> 00:02:51,278
+İkinci hafta Çekiliş Oluşturucu
+tasarımıyla biletleri yapıyoruz.
+
+32
+00:02:51,358 --> 00:02:55,522
+Escola adlı bir tasarım var, koçanı hazır.
+
+33
+00:02:55,602 --> 00:03:00,098
+Yaprak başına 10 seçiyoruz:
+240 yerine 120 yaprak.
+
+34
+00:03:00,178 --> 00:03:06,506
+Başlık Planetaryum Çekilişi:
+paranın neye gittiğini herkes bilsin.
+
+35
+00:03:06,586 --> 00:03:11,998
+Okulu, üç ödülü, çekiliş
+tarihini ve fiyatı yazıyoruz.
+
+36
+00:03:12,078 --> 00:03:17,656
+Bilete asla bir çocuğun ya
+da satanın adı yazılmaz.
+
+37
+00:03:17,736 --> 00:03:22,400
+Bu kâğıtlar her yerde dolaşır.
+Okulun adı yeter.
+
+38
+00:03:22,480 --> 00:03:27,727
+Tasarımı kullanıp 1'den
+1200'e numara istiyoruz.
+
+39
+00:03:27,807 --> 00:03:32,719
+Şimdi bir öğleden sonra kazandıran
+püf noktası: dosya başına en çok.
+
+40
+00:03:32,799 --> 00:03:36,797
+200 yazıyoruz, yani bir sınıfın biletleri.
+
+41
+00:03:36,877 --> 00:03:41,457
+Özet 1200 numara,
+6 PDF ve 120 yaprak diyor.
+
+42
+00:03:41,537 --> 00:03:45,701
+Altı sınıf, altı dosya.
+Her birinde 20 yaprak.
+
+43
+00:03:45,781 --> 00:03:52,856
+Ad veriyor, sayfaya sakince bakıp
+“PDF oluştur” düğmesine basıyoruz.
+
+44
+00:03:55,356 --> 00:03:59,936
+İşte altısı, her ad taşıdığı
+numaraları söylüyor.
+
+45
+00:04:00,016 --> 00:04:04,845
+Her sınıfa birini gönderin ya
+da hepsini tek yerde basın.
+
+46
+00:04:04,925 --> 00:04:12,420
+Kim basarsa bassın “Gerçek
+boyut” ya da yüzde 100 olmalı.
+
+47
+00:04:12,500 --> 00:04:17,861
+Her sınıfın listesi eksik.
+Aynı numara alanlarıyla hazırlıyoruz.
+
+48
+00:04:17,941 --> 00:04:22,774
+1'den 200'e yazıp adına Sınıf 1
+diyor ve şu sayfayı istiyoruz:
+
+49
+00:04:22,854 --> 00:04:24,739
+“Kontrol çizelgesi (PDF)”.
+
+50
+00:04:24,819 --> 00:04:30,558
+Yalnız o sınıfın numaraları çıkar,
+ad ve iletişim yeri de var.
+
+51
+00:04:30,638 --> 00:04:35,017
+201-400, sınıf 2 yapıyoruz ve 6.
+sınıfa kadar sürdürüyoruz.
+
+52
+00:04:35,097 --> 00:04:41,988
+Biletler hazır, o yüzden yalnızca
+liste değişiyor, başka bir şey değil.
+
+53
+00:04:42,068 --> 00:04:47,807
+Her sınıf bir zarf alır: biletler,
+liste ve bir kural sayfası.
+
+54
+00:04:47,887 --> 00:04:50,981
+Dört kural var, yarım sayfaya sığar.
+
+55
+00:04:51,061 --> 00:04:54,836
+Alıcıyı satış anında listeye yazın.
+
+56
+00:04:54,916 --> 00:05:00,806
+Parayı her cuma, tutarı yazılı
+kapalı zarfta teslim edin.
+
+57
+00:05:00,886 --> 00:05:05,114
+Satılmayan biletleri çekilişten
+bir gün öncesine kadar geri verin.
+
+58
+00:05:05,194 --> 00:05:11,707
+Kuşkunuz varsa sorun.
+Düzenleyenin iletişimi sayfanın sonunda.
+
+59
+00:05:11,787 --> 00:05:15,863
+Listelerde insanların iletişim
+bilgileri var. Kapalı tutun.
+
+60
+00:05:15,943 --> 00:05:21,520
+Çekiliş ve ödül tesliminden
+sonra onları yok edin.
+
+61
+00:05:21,600 --> 00:05:26,866
+Sonraki iki hafta satış.
+Girişteki bir afiş çok yardımcı olur.
+
+62
+00:05:26,946 --> 00:05:31,830
+Site afiş de yapıyor,
+aynı ödüller ve aynı tarihle.
+
+63
+00:05:31,910 --> 00:05:37,558
+Nerede satılacağını yönetimle konuşun:
+kapıda, şenlikte, toplantıda.
+
+64
+00:05:37,638 --> 00:05:42,217
+Cumaları birlik zarfları
+toplar ve bir pano günceller.
+
+65
+00:05:42,297 --> 00:05:47,716
+Pano geziye ne kaldığını gösterir,
+hangi sınıfın çok sattığını değil.
+
+66
+00:05:47,796 --> 00:05:52,604
+Amaç herkesin planetaryuma
+gitmesi, yarış yapmak değil.
+
+67
+00:05:52,684 --> 00:05:57,950
+İlk hafta sonunda 3. sınıf tıkandı,
+1. sınıf hepsini sattı.
+
+68
+00:05:58,030 --> 00:06:01,922
+Bir zarftan öbürüne bilet
+aktarılır mı? Hayır.
+
+69
+00:06:02,002 --> 00:06:06,962
+Numaralar sınıf değiştirirse
+kimin sorumlu olduğu bilinmez.
+
+70
+00:06:07,042 --> 00:06:12,156
+İyisi 1. sınıfın, 3. sınıfınkileri
+aynı listeyle satmaya yardım etmesi.
+
+71
+00:06:12,236 --> 00:06:18,620
+İkinci haftanın sonunda
+yalnızca son biletler kaldı.
+
+72
+00:06:18,700 --> 00:06:23,272
+Çekilişten bir gün önce zarflar
+döner. Hesabı kapatma zamanı.
+
+73
+00:06:23,352 --> 00:06:28,457
+1. ve 4. sınıf hepsini sattı.
+Öbür dördü bilet geri verdi.
+
+74
+00:06:28,537 --> 00:06:33,872
+Kalan numaraları aralık olarak
+yazıp sayıyoruz: 150 tane.
+
+75
+00:06:33,952 --> 00:06:38,447
+Demek 1050 satıldı. Bakalım
+para da aynısını söylüyor mu.
+
+76
+00:06:38,527 --> 00:06:44,014
+“Nakit satış mutabakatı” bölümüne
+fiyatı, satışı ve kasayı yazıyoruz.
+
+77
+00:06:44,094 --> 00:06:48,666
+Tutuyor: 1050 euro.
+120 masraf çıkınca 930 kalıyor.
+
+78
+00:06:48,746 --> 00:06:51,869
+Gezi ödendi, 30 euro da arttı.
+
+79
+00:06:51,949 --> 00:06:56,673
+Satılmayan biletlerin listesi
+çekilişten önce ortada durur.
+
+80
+00:06:56,753 --> 00:07:02,520
+Böylece kimse bir numaranın
+sonradan çıkarıldığını söyleyemez.
+
+81
+00:07:02,600 --> 00:07:08,085
+Gün geldi. Avluda bir dizüstü,
+bir hoparlör ve büyük bir kalabalık.
+
+82
+00:07:08,165 --> 00:07:12,202
+“Çekiliş” sayfasını açıp
+1'den 1200'e yazıyoruz.
+
+83
+00:07:12,282 --> 00:07:16,243
+“Numaraları atla” alanına kimsenin
+almadığı 150'yi yazıyoruz.
+
+84
+00:07:16,323 --> 00:07:21,503
+Üçüncü ödülden başlayıp birinciyle,
+bisikletle bitireceğiz.
+
+85
+00:07:21,583 --> 00:07:26,611
+Ödül başına bir an olmak üzere
+üç an istiyoruz. Şunu açıyoruz:
+
+86
+00:07:26,691 --> 00:07:29,889
+“Birden çok ödül, her birinin kendi kodu”.
+
+87
+00:07:29,969 --> 00:07:35,149
+Okul üç saat duyurdu: dört,
+dördü on geçe ve dördü yirmi geçe.
+
+88
+00:07:35,229 --> 00:07:40,486
+Saat tam dörtte kodu herkese açık
+bir kaynak olan drand'dan alıyoruz.
+
+89
+00:07:40,566 --> 00:07:45,518
+Okulda kimse bu kodu seçmez,
+önceden bilen de olmadı.
+
+90
+00:07:45,598 --> 00:07:52,053
+Çekiyoruz, site numarayı bütün
+avluya yüksek sesle okuyor.
+
+91
+00:07:53,553 --> 00:07:58,123
+Dördü on geçe yeni bir kodla
+bir ödül daha ekliyoruz.
+
+92
+00:07:58,203 --> 00:08:02,088
+İlk numara aynı kalıyor, ikincisi çıkıyor.
+
+93
+00:08:02,168 --> 00:08:06,870
+Kazanmış bir bilet bir daha çıkmaz.
+
+94
+00:08:07,370 --> 00:08:13,084
+Dördü yirmi geçe bisiklet
+için aynısı. Avluda çıt yok.
+
+95
+00:08:13,164 --> 00:08:17,582
+Numaradan sınıfı, sınıfın listesinden
+de kimi arayacağımızı biliyoruz.
+
+96
+00:08:17,662 --> 00:08:22,385
+Herkesin önünde yalnız numarayı söyleyin.
+Ad, kazanana ait bir bilgidir.
+
+97
+00:08:22,465 --> 00:08:27,569
+Kurallarda yazdığı gibi ödülün hangi
+güne kadar alınacağını da söyleyin.
+
+98
+00:08:27,649 --> 00:08:31,914
+Sonra çekiliş bağlantısını
+kopyalayıp ailelere gönderin.
+
+99
+00:08:31,994 --> 00:08:36,412
+Gelemeyen evde tekrarlar
+ve aynı numaraları görür.
+
+100
+00:08:36,492 --> 00:08:43,020
+Toplanan tutarı da bir satırla
+yazın. Aileler bilmek ister.
+
+101
+00:08:43,100 --> 00:08:47,347
+Okulunuzda çekiliş yapacaksanız
+bu takvimin fotoğrafını çekin.
+
+102
+00:08:47,427 --> 00:08:51,816
+1. hafta: onay, izin,
+fiyat ve parayı kimin tutacağı.
+
+103
+00:08:51,896 --> 00:08:56,427
+2. hafta: tek sıra numaralı
+biletler ve her sınıfa bir zarf.
+
+104
+00:08:56,507 --> 00:09:00,612
+3. ve 4. hafta:
+satış ve her cuma para sayımı.
+
+105
+00:09:00,692 --> 00:09:05,010
+5. hafta: iade, kontrol,
+kalanları yayımlama ve çekiliş.
+
+106
+00:09:05,090 --> 00:09:09,195
+Daha çok öğüt içeren
+okul rehberi açıklamada.
+
+107
+00:09:09,275 --> 00:09:13,400
+Hayırlı çekilişler,
+iyi planetaryum gezileri.

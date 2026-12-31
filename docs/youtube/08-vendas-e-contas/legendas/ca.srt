@@ -1,0 +1,578 @@
+1
+00:00:00,000 --> 00:00:05,167
+Són les onze de la nit, i el tresorer
+compta els diners per tercer cop.
+
+2
+00:00:05,247 --> 00:00:08,437
+Hi hauria d'haver 801 euros
+a la caixa. N'hi ha 789.
+
+3
+00:00:08,517 --> 00:00:13,532
+Falten dotze euros, i a la sala hi ha
+dotze persones que han venut butlletes.
+
+4
+00:00:13,612 --> 00:00:18,703
+Qui s'ha equivocat? En aquest vídeo
+ho descobrim, en menys d'un minut.
+
+5
+00:00:18,783 --> 00:00:24,026
+Però només és possible perquè la feina
+es va fer abans de la primera venda.
+
+6
+00:00:24,106 --> 00:00:29,578
+Veureu com preparar les llistes,
+repartir les butlletes i tancar comptes.
+
+7
+00:00:29,658 --> 00:00:35,433
+El cas és inventat: un club de
+patinatge vol patins per deixar.
+
+8
+00:00:35,513 --> 00:00:41,420
+Té 600 butlletes a 1 euro i 50,
+i dotze persones per vendre.
+
+9
+00:00:41,500 --> 00:00:47,065
+Comenceu pel repartiment.
+600 butlletes entre dotze: 50 cadascú.
+
+10
+00:00:47,145 --> 00:00:52,091
+No doneu butlletes a l'atzar.
+Doneu sempre números seguits.
+
+11
+00:00:52,171 --> 00:00:57,426
+Amb números seguits, una línia basta
+per dir què s'ha endut cadascú.
+
+12
+00:00:57,506 --> 00:01:02,065
+El Generador de Rifes fa el repartiment
+per vosaltres, amb un sol camp.
+
+13
+00:01:02,145 --> 00:01:05,932
+A «Màxim de números per
+fitxer» escrivim 50.
+
+14
+00:01:06,012 --> 00:01:10,803
+El resum diu ara 12 PDF.
+Un fitxer per a cada persona.
+
+15
+00:01:10,883 --> 00:01:16,216
+El primer va de l'1 al 50, el segon
+del 51 al 100, i així fins al 600.
+
+16
+00:01:16,296 --> 00:01:21,043
+Generem, imprimim i fem dotze talonaris.
+
+17
+00:01:22,543 --> 00:01:27,103
+Ara, el full més important de
+la rifa, i el generador el fa.
+
+18
+00:01:27,183 --> 00:01:31,587
+A «Butlletes per talonari»
+escriviu 50 i cliqueu aquest botó:
+
+19
+00:01:31,667 --> 00:01:33,520
+«Full de lliurament (PDF)».
+
+20
+00:01:33,600 --> 00:01:38,005
+Surt una línia per talonari,
+amb el primer i l'últim número.
+
+21
+00:01:38,085 --> 00:01:43,650
+I lloc per a venedor, data,
+venudes, tornades i rúbrica.
+
+22
+00:01:43,730 --> 00:01:48,521
+La persona rubrica quan s'endú el
+talonari, i s'apunta el que torna.
+
+23
+00:01:48,601 --> 00:01:53,083
+Sembla molt per a una rifa.
+A les onze de la nit ho agraireu.
+
+24
+00:01:53,163 --> 00:01:58,264
+I si algú ho ven tot i en vol més?
+No en tragueu del veí.
+
+25
+00:01:58,344 --> 00:02:03,135
+Demaneu un talonari a qui ha
+plegat de vendre i signeu el canvi.
+
+26
+00:02:03,215 --> 00:02:09,120
+Així, cada número té
+sempre un sol responsable.
+
+27
+00:02:09,200 --> 00:02:15,459
+Qui ven necessita la seva
+llista. La fa aquest botó:
+
+28
+00:02:15,539 --> 00:02:17,656
+«Full de control (PDF)».
+
+29
+00:02:17,736 --> 00:02:24,079
+Surt una línia per butlleta,
+amb lloc per a nom, contacte i pagament.
+
+30
+00:02:24,159 --> 00:02:28,643
+Si demaneu la llista sencera,
+surten els 600 números seguits.
+
+31
+00:02:28,723 --> 00:02:34,897
+Per a un sol talonari, canvieu
+els números abans de clicar.
+
+32
+00:02:34,977 --> 00:02:39,546
+De l'1 al 50 són dues pàgines:
+36 línies cadascuna.
+
+33
+00:02:39,626 --> 00:02:44,955
+Després del 51 al 100, i fins a
+l'últim talonari. Són dotze cops.
+
+34
+00:02:45,035 --> 00:02:51,279
+Al final, torneu a posar de l'1
+al 600, per no equivocar-vos.
+
+35
+00:02:51,359 --> 00:02:56,350
+Subjecteu cada llista al seu
+talonari. Van sempre junts.
+
+36
+00:02:56,430 --> 00:03:04,020
+I que escriguin només el que cal:
+un nom i un contacte, res més.
+
+37
+00:03:04,100 --> 00:03:08,741
+Si es ven en una parada amb
+ordinador, hi ha una altra manera.
+
+38
+00:03:08,821 --> 00:03:14,072
+El botó «Exporta la llista» dona la
+mateixa llista per a Excel o Calc.
+
+39
+00:03:14,152 --> 00:03:19,631
+Té una línia per butlleta,
+amb Nom, Contacte i Pagat buits.
+
+40
+00:03:19,711 --> 00:03:24,580
+Ompliu una línia per venda
+i poseu una x al pagament.
+
+41
+00:03:24,660 --> 00:03:29,682
+L'avantatge és el filtre:
+amb dos clics veieu qui falta pagar.
+
+42
+00:03:29,762 --> 00:03:35,317
+Trieu una sola manera. Dues llistes
+alhora acaben sempre diferents.
+
+43
+00:03:35,397 --> 00:03:40,320
+Una persona escriu,
+i les altres li pregunten.
+
+44
+00:03:40,400 --> 00:03:45,692
+Abans d'anar a vendre, compteu
+el canvi i apunteu la quantitat.
+
+45
+00:03:45,772 --> 00:03:51,447
+Aquests diners no són de la rifa.
+Si no els separeu, no quadra mai.
+
+46
+00:03:51,527 --> 00:03:54,824
+En vendre, l'ordre dels gestos compta.
+
+47
+00:03:54,904 --> 00:04:00,042
+Primer els diners, després la línia
+a la llista, i al final la butlleta.
+
+48
+00:04:00,122 --> 00:04:04,724
+Qui arrenca la butlleta primer
+s'oblida d'escriure la línia.
+
+49
+00:04:04,804 --> 00:04:09,482
+Al talonari queda el taló,
+amb el mateix número que la butlleta.
+
+50
+00:04:09,562 --> 00:04:14,777
+És la segona prova: si la llista
+es mulla, els talons ho expliquen.
+
+51
+00:04:14,857 --> 00:04:18,921
+I quan algú diu «et pago demà»?
+Passa sempre.
+
+52
+00:04:19,001 --> 00:04:24,369
+Escriviu el nom, deixeu el pagament
+en blanc i quedeu-vos la butlleta.
+
+53
+00:04:24,449 --> 00:04:29,895
+Digueu que el número es guarda fins
+dissabte, i després torna a la venda.
+
+54
+00:04:29,975 --> 00:04:34,116
+La butlleta només canvia de
+mans quan canvien els diners.
+
+55
+00:04:34,196 --> 00:04:40,220
+Recordeu bé aquesta frase.
+La necessitarem a les onze de la nit.
+
+56
+00:04:40,300 --> 00:04:45,145
+Hi ha compradors que perden la
+butlleta, o obliden el número.
+
+57
+00:04:45,225 --> 00:04:49,548
+Per a ells, el generador escriu
+un missatge. El botó és aquest:
+
+58
+00:04:49,628 --> 00:04:52,459
+«Missatge per al comprador (WhatsApp)».
+
+59
+00:04:52,539 --> 00:04:56,713
+Escriviu el número de la butlleta,
+el nom i quan és el sorteig.
+
+60
+00:04:56,793 --> 00:05:00,145
+A sota apareix el text, a punt per enviar.
+
+61
+00:05:00,225 --> 00:05:05,444
+Aquest botó obre WhatsApp amb
+el missatge: «Obre a WhatsApp».
+
+62
+00:05:05,524 --> 00:05:09,324
+Sou vosaltres qui trieu la
+persona i premeu enviar.
+
+63
+00:05:09,404 --> 00:05:14,324
+El generador no desa nom ni
+número, i no envia res tot sol.
+
+64
+00:05:14,404 --> 00:05:21,720
+Envieu-lo després de cobrar:
+diu que la butlleta està confirmada.
+
+65
+00:05:21,800 --> 00:05:26,089
+No deixeu els comptes per al final.
+Marqueu un dia a la setmana.
+
+66
+00:05:26,169 --> 00:05:31,608
+Aquell dia, cadascú lliura els diners
+i diu quantes butlletes ha venut.
+
+67
+00:05:31,688 --> 00:05:37,357
+Que comptin dues persones, una rere
+l'altra, sense dir la quantitat.
+
+68
+00:05:37,437 --> 00:05:41,036
+Si totes dues arriben
+al mateix, està comptat.
+
+69
+00:05:41,116 --> 00:05:45,865
+El compte es fa a la «Calculadora
+de rifa», més avall a la pàgina.
+
+70
+00:05:45,945 --> 00:05:48,854
+La secció es diu «Reconciliar vendes».
+
+71
+00:05:48,934 --> 00:05:54,373
+Algú ha venut 20 butlletes a 1
+euro i 50, i lliura 30 euros.
+
+72
+00:05:54,453 --> 00:05:58,972
+Escrivim els tres valors,
+i la pàgina respon: quadra.
+
+73
+00:05:59,052 --> 00:06:03,341
+I si falten o sobren diners,
+la pàgina diu quants.
+
+74
+00:06:03,421 --> 00:06:08,936
+Que sobri també és un error:
+sovint una venda que ningú va apuntar.
+
+75
+00:06:09,016 --> 00:06:13,765
+Els diners van a un sobre,
+amb la data i l'import a fora.
+
+76
+00:06:13,845 --> 00:06:17,214
+Així, cap error té més de set dies.
+
+77
+00:06:17,294 --> 00:06:23,620
+Un error de set dies encara es
+recorda. Un de dos mesos, no.
+
+78
+00:06:23,700 --> 00:06:28,393
+El dia abans del sorteig tornen
+tots els talonaris, venuts o no.
+
+79
+00:06:28,473 --> 00:06:32,358
+Compteu primer les butlletes
+per vendre: el club en té 66.
+
+80
+00:06:32,438 --> 00:06:35,589
+Si n'hi havia 600 i en sobren
+66, se n'han venut 534.
+
+81
+00:06:35,669 --> 00:06:40,802
+Escriviu els números que sobren.
+Els seguits van en un interval.
+
+82
+00:06:40,882 --> 00:06:44,914
+Afegiu-hi les butlletes malmeses,
+que queden anul·lades.
+
+83
+00:06:44,994 --> 00:06:49,613
+I les que algú va prometre pagar?
+Es paguen avui, o no entren.
+
+84
+00:06:49,693 --> 00:06:54,533
+Decidiu-ho abans i digueu-ho
+als venedors. Després és injust.
+
+85
+00:06:54,613 --> 00:06:59,893
+Aquesta llista va al camp «Omet
+números», a la pàgina del sorteig.
+
+86
+00:06:59,973 --> 00:07:06,093
+Ensenyeu-la a tothom abans de
+sortejar, i no la toqueu més.
+
+87
+00:07:06,173 --> 00:07:09,690
+Si heu omplert la llista a
+l'ordinador, hi ha una drecera:
+
+88
+00:07:09,770 --> 00:07:12,334
+«Només hi entren els
+números d'una llista».
+
+89
+00:07:12,414 --> 00:07:16,960
+Obriu el fitxer i trieu les
+files amb el pagament ple.
+
+90
+00:07:17,040 --> 00:07:23,820
+Només entren les butlletes pagades,
+i els noms queden al vostre aparell.
+
+91
+00:07:23,900 --> 00:07:28,431
+Tornem a la caixa. Van ser
+534 butlletes, a 1 euro i 50.
+
+92
+00:07:28,511 --> 00:07:34,468
+A la calculadora escrivim 534
+venudes i 789 euros a la mà.
+
+93
+00:07:34,968 --> 00:07:38,654
+Havien de ser 801 euros.
+La pàgina diu que en falten 12.
+
+94
+00:07:38,734 --> 00:07:40,882
+Dotze euros són vuit butlletes.
+
+95
+00:07:40,962 --> 00:07:46,339
+Ja no busquem diners.
+Busquem vuit línies en una llista.
+
+96
+00:07:46,419 --> 00:07:51,564
+L'última setmana, amb presses,
+ningú va comptar talonari a talonari.
+
+97
+00:07:51,644 --> 00:07:55,561
+Fem ara els comptes, amb el full
+de lliurament dels talonaris.
+
+98
+00:07:55,641 --> 00:08:00,479
+Per a cada talonari: 50,
+menys les tornades, a 1 euro i 50.
+
+99
+00:08:00,559 --> 00:08:06,243
+Si coincideix amb el sobre d'aquella
+persona, passem al següent.
+
+100
+00:08:06,323 --> 00:08:10,393
+Onze talonaris quadren.
+El setè, del 301 al 350, no.
+
+101
+00:08:10,473 --> 00:08:15,541
+Ha venut les 50 butlletes,
+i devia 75 euros. N'ha lliurat 63.
+
+102
+00:08:15,621 --> 00:08:20,690
+Obrim la seva llista:
+vuit línies amb nom i sense marca.
+
+103
+00:08:20,770 --> 00:08:24,456
+Són vuit butlletes de qui
+va dir «et pago demà».
+
+104
+00:08:24,536 --> 00:08:27,837
+Ningú ha agafat diners. Algú va ser amable
+
+105
+00:08:27,917 --> 00:08:31,757
+i va donar les butlletes abans de cobrar.
+
+106
+00:08:31,837 --> 00:08:36,368
+Són vuit trucades, i la caixa
+quadra abans del sorteig.
+
+107
+00:08:36,448 --> 00:08:40,287
+Sense les llistes, era una
+sospita sobre dotze persones.
+
+108
+00:08:40,367 --> 00:08:47,400
+Amb elles, és una conversa entre
+amics i un avís per a la pròxima.
+
+109
+00:08:47,900 --> 00:08:52,960
+Lliurats els premis, feu un
+full final amb quatre xifres.
+
+110
+00:08:53,040 --> 00:08:57,377
+Butlletes venudes, diners rebuts,
+costos i quant ha sobrat.
+
+111
+00:08:57,457 --> 00:09:02,589
+Aquest full és per ensenyar a tothom,
+i ajuda per a l'any que ve.
+
+112
+00:09:02,669 --> 00:09:07,874
+Les llistes tenen noms i contactes.
+Quan no calguin, destruïu-les.
+
+113
+00:09:07,954 --> 00:09:13,159
+Si l'associació ha de guardar
+documents, pregunteu quant temps.
+
+114
+00:09:13,239 --> 00:09:18,372
+En resum: un talonari i una llista
+per persona, amb números seguits.
+
+115
+00:09:18,452 --> 00:09:22,644
+Primer els diners, després la
+línia, i al final la butlleta.
+
+116
+00:09:22,724 --> 00:09:27,422
+Comptes cada setmana, i la llista
+del que sobra abans del sorteig.
+
+117
+00:09:27,502 --> 00:09:32,272
+Els enllaços al generador i a la
+calculadora són a la descripció.
+
+118
+00:09:32,352 --> 00:09:37,400
+Bones vendes, i que la
+caixa quadri a la primera.

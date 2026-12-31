@@ -1,0 +1,108 @@
+001| Dissabte al vespre, la parada plena, i la pregunta de sempre: quant val l'aigua?
+002| Qui atén no sent, fa comptes de cap i busca canvi.
+003| I mentrestant la cua no avança.
+004| En aquest vídeo ho resolem amb tres coses de paper.
+005| Una llista de preus que es llegeix de lluny, vals numerats i etiquetes.
+006| Tot al {n:app_nome}, al navegador, sense crear compte.
+007| L'exemple és inventat: la Festa de la Plaça, organitzada pels veïns.
+008| Abans d'escriure preus, cal prendre una decisió.
+009| Cada parada cobra en diners, o hi ha una sola caixa que ven fitxes?
+010| Amb diners a cada parada, cal canvi i confiança a totes.
+011| Amb fitxes, els diners són en un sol lloc, amb una o dues persones.
+012| Qui serveix només rep vals. No torna canvi, i té les mans netes.
+013| En una festa petita, amb una sola parada, amb diners n'hi ha prou.
+014| A la Festa de la Plaça hi ha bar i cuina, així que triem les fitxes.
+015| Però cal una regla: què passa amb les que sobren al final de la nit?
+016| Es poden tornar a la caixa fins a una hora, per exemple. Apunteu-ho.
+017| Qui compra ho ha de saber abans de canviar els diners, no després.
+018| Cada fitxa val 50 cèntims. Així quasi tots els preus quadren.
+019| Comencem a dalt, a {t:web_precario_ocasiao}.
+020| En triar una festa, el web proposa el disseny i una primera llista.
+021| A sota hi ha el catàleg: begudes, menjar, dolços i jocs.
+022| Cliquem el que vendrem i traiem el que no tenim.
+023| En lloc de buscar amb els ulls, escriviu el nom a la cerca.
+024| Si falta res, escrivim el nom aquí i l'afegim a la llista.
+025| Cada article porta un dibuix: el podeu canviar o posar la vostra foto.
+026| Una imatge ajuda qui no llegeix de lluny o no parla la llengua.
+027| No hi poseu tot. Una llista curta es llegeix des del final de la cua.
+028| A {t:web_precario_combos} ajuntem articles que es venen alhora.
+029| El nostre porta hamburguesa, patates fregides i refresc.
+030| Li posem nom i cliquem {t:web_precario_combo_juntar}.
+031| Trieu-ne un de ràpid a la cuina, perquè serà el més demanat.
+032| Un menú estalvia paraules: una en lloc de tres.
+033| Els preus poden sortir en la moneda del país. Nosaltres volem fitxes.
+034| Activem {c:web_precario_moeda_inventada} i li posem nom.
+035| Ara a la llista posem quantes fitxes costa cada article.
+036| L'aigua val 2, el refresc 3, les patates 5 i l'hamburguesa 8.
+037| Tot sumat, el menú serien 16 fitxes. El venem per 14.
+038| Si n'hi ha que valen igual, hi ha {t:web_precario_preco_categoria}.
+039| S'escriu un cop, i totes les begudes de la categoria queden igual.
+040| Gots petits i grans? Aquesta opció dona dos preus a cada article.
+041| Aquí no cal, així que la deixem apagada.
+042| No sabeu un preu? Deixeu-lo buit: surt una ratlla per escriure'l a mà.
+043| I hi ha una línia que no pot faltar: quant val una fitxa en diners.
+044| La posem a {c:web_precario_campo_rodape}, perquè ningú no ho pregunti.
+045| Al títol escrivim Festa de la Plaça i, a sota, la data.
+046| A {t:web_precario_formato}, l'A4 va al taulell i l'A3 es penja.
+047| També hi ha targetes de taula, quatre per full, per a llistes curtes.
+048| Podeu canviar els colors i afegir el logotip de l'associació.
+049| A la dreta veieu el full tal com sortirà. Sense sorpreses.
+050| La lletra creix amb pocs articles i fa columnes quan n'hi ha molts.
+051| Quan us agradi, cliqueu {t:web_precario_pdf}.
+052| També hi ha {t:web_precario_imagem}, per enviar-la al grup.
+053| Així molta gent arriba a la festa sabent què demanarà.
+054| Imprimiu un full, enganxeu-lo a la paret i allunyeu-vos tres passes.
+055| Si heu d'entretancar els ulls, traieu articles o passeu a A3.
+056| Si la festa és a l'aire lliure, plastifiqueu els fulls. La pluja els mata.
+057| Feu una còpia per a cada taulell i una per al principi de la cua.
+058| Abans de vendre menjar, mireu també les normes del lloc de la festa.
+059| Amb la moneda inventada activada, ha sortit una part nova.
+060| Es diu {t:web_vales_titulo}, i són les nostres fitxes en paper.
+061| Escrivim el nom en singular i quantes fitxes val cada paper.
+062| Fem vals de 5 fitxes, que a la caixa costen 2 euros i mig.
+063| També calen vals d'1 fitxa, o no es podria pagar un preu de 8.
+064| Primer fem aquests. Els d'1 fitxa es fan després, igual.
+065| Canvieu el títol o el color d'uns, per no confondre'ls de nit.
+066| I hi posem el nom de la festa, perquè no en portin d'altres llocs.
+067| Cliquem {t:web_vales_criar}.
+068| Som al generador de rifes, amb el val ja triat com a plantilla.
+069| Aquesta línia diu que hi caben 9 vals per full A4.
+070| Demanem els números de l'1 al 450, que són 50 fulls justos.
+071| Si teniu dues caixes, doneu a cadascuna una sèrie: A i B.
+072| S'escriu a {t:web_prefixos}, i cada caixa té els seus números.
+073| Nosaltres en tenim una, així que deixem el camp buit.
+074| I triem {t:modo_unico}, per tenir-ho tot en un fitxer.
+075| Posem nom al fitxer i cliquem {t:gerar}.
+076| Imprimiu en paper de color, si podeu. Es confon menys.
+077| Talleu-los i feu feixos de 50, per ordre de número.
+078| Per a què serveix el número de cada val? Per fer comptes.
+079| Guardeu els feixos no venuts amb els diners, mai al taulell.
+080| Si la caixa ha anat de l'1 al 312, s'han venut 312 vals.
+081| A 2 euros i mig cadascun, hi ha d'haver 780 euros a la caixa.
+082| Falta la tercera peça, per a qui paga en un lloc i recull en un altre.
+083| Tornem a la llista de preus i baixem fins a {t:web_etiquetas_titulo}.
+084| Surt una etiqueta per article, amb imatge, nom i on es recull.
+085| A {c:web_etiquetas_zona}: begudes al bar, menjar a la cuina.
+086| Triem quantes en volem de cada, i el web diu quants fulls són.
+087| No cal encertar a la primera: se'n poden imprimir més durant la nit.
+088| Si l'article té preu, el podeu mostrar a l'etiqueta o amagar-lo.
+089| Un menú dona una etiqueta per article, cadascuna amb el seu lloc.
+090| La persona recull l'hamburguesa a la cuina i el refresc al bar.
+091| Les etiquetes surten agrupades per zona, a punt per a cada equip.
+092| Les baixem, les imprimim a mida real i les tallem per les guies.
+093| Abans d'obrir, feu un assaig amb l'equip: un compra, l'altre serveix.
+094| Vegem com funciona, amb algú que arriba amb gana.
+095| Llegeix els preus a la cua i decideix abans d'arribar a la caixa.
+096| Demana un menú, 14 fitxes: dos vals de 5 i quatre d'1.
+097| Canvia diners per vals i entrega els del que vol menjar.
+098| Rep les etiquetes, va al bar i a la cuina, i la cua avança.
+099| Compte: ratlleu o estripeu cada val usat, perquè no torni a la caixa.
+100| Al bar i a la cuina, les etiquetes rebudes van a una capsa.
+101| Al final, comptar-les diu quant s'ha venut de cada cosa.
+102| Aquest compte val or per a les compres de l'any que ve.
+103| I apunteu el primer i l'últim número venut a cada torn.
+104| En resum: llista curta, vals numerats, etiquetes amb el lloc.
+105| Feu-los en aquest ordre, perquè vals i etiquetes surten de la llista.
+106| La guia de la llista de preus és a la descripció, amb l'enllaç.
+107| Si hi ha rifa, al canal hi ha un vídeo que la fa de principi a fi.
+108| Bona festa.

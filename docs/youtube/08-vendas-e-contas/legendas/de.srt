@@ -1,0 +1,573 @@
+1
+00:00:00,000 --> 00:00:05,167
+Elf Uhr abends, und der Kassierer
+zählt das Geld zum dritten Mal.
+
+2
+00:00:05,247 --> 00:00:08,437
+801 Euro sollten in der
+Kasse sein. Es sind 789.
+
+3
+00:00:08,517 --> 00:00:13,532
+Zwölf Euro fehlen, und im Raum
+sitzen zwölf Losverkäufer.
+
+4
+00:00:13,612 --> 00:00:18,703
+Wer hat sich vertan? Das finden
+wir in unter einer Minute heraus.
+
+5
+00:00:18,783 --> 00:00:24,026
+Das geht nur, weil vor dem ersten
+Verkauf vorgearbeitet wurde.
+
+6
+00:00:24,106 --> 00:00:29,578
+Sie sehen: Listen vorbereiten,
+Lose verteilen und abrechnen.
+
+7
+00:00:29,658 --> 00:00:35,433
+Erfunden: Ein Rollschuhverein
+will Leih-Rollschuhe kaufen.
+
+8
+00:00:35,513 --> 00:00:41,420
+600 Lose zu 1,50 Euro und zwölf Verkäufer.
+
+9
+00:00:41,500 --> 00:00:47,065
+Erst teilen: 600 Lose auf zwölf
+Personen, also 50 pro Kopf.
+
+10
+00:00:47,145 --> 00:00:52,091
+Keine Lose wahllos ausgeben,
+immer fortlaufende Nummern.
+
+11
+00:00:52,171 --> 00:00:57,426
+So sagt eine Zeile,
+was jeder bekommen hat.
+
+12
+00:00:57,506 --> 00:01:02,065
+Der Tombola-Generator teilt das
+für Sie, mit nur einem Feld.
+
+13
+00:01:02,145 --> 00:01:05,932
+Bei „Maximale Nummern
+pro Datei“ tippen wir 50.
+
+14
+00:01:06,012 --> 00:01:10,803
+Die Übersicht zeigt nun 12 PDFs.
+Eine Datei pro Person.
+
+15
+00:01:10,883 --> 00:01:16,216
+Die erste hat 1 bis 50,
+die zweite 51 bis 100, bis 600.
+
+16
+00:01:16,296 --> 00:01:21,043
+Erzeugen, drucken und zwölf Blöcke machen.
+
+17
+00:01:22,543 --> 00:01:27,103
+Jetzt das wichtigste Blatt,
+und der Generator macht es.
+
+18
+00:01:27,183 --> 00:01:31,587
+Bei „Lose pro Block“ 50 eintippen
+und diesen Knopf klicken:
+
+19
+00:01:31,667 --> 00:01:33,520
+„Ausgabeliste (PDF)“.
+
+20
+00:01:33,600 --> 00:01:38,005
+Eine Zeile je Block,
+mit erster und letzter Nummer.
+
+21
+00:01:38,085 --> 00:01:43,650
+Und Platz für Verkäufer, Datum,
+verkauft, zurück und Unterschrift.
+
+22
+00:01:43,730 --> 00:01:48,521
+Wer den Block nimmt, unterschreibt,
+und Rückgaben werden notiert.
+
+23
+00:01:48,601 --> 00:01:53,083
+Viel Aufwand für eine Tombola?
+Um elf Uhr sind Sie dankbar.
+
+24
+00:01:53,163 --> 00:01:58,264
+Verkauft jemand alles und will mehr?
+Nicht vom Nachbarblock nehmen.
+
+25
+00:01:58,344 --> 00:02:03,135
+Jemand, der aufgehört hat, gibt
+seinen zurück, mit Unterschrift.
+
+26
+00:02:03,215 --> 00:02:09,120
+So hat jede Nummer immer genau
+eine verantwortliche Person.
+
+27
+00:02:09,200 --> 00:02:15,459
+Verkäufer brauchen eine eigene Liste.
+Der Generator macht sie so:
+
+28
+00:02:15,539 --> 00:02:17,656
+„Kontrollblatt (PDF)“.
+
+29
+00:02:17,736 --> 00:02:24,079
+Eine Zeile je Los, mit Platz
+für Name, Kontakt und Zahlung.
+
+30
+00:02:24,159 --> 00:02:28,643
+Die ganze Liste hat alle
+600 Nummern am Stück.
+
+31
+00:02:28,723 --> 00:02:34,897
+Für nur einen Block vor dem
+Klick die Nummern ändern.
+
+32
+00:02:34,977 --> 00:02:39,546
+Von 1 bis 50 sind es zwei
+Seiten: 36 Zeilen je Seite.
+
+33
+00:02:39,626 --> 00:02:44,955
+Dann 51 bis 100, bis zum
+letzten Block. Zwölfmal.
+
+34
+00:02:45,035 --> 00:02:51,279
+Am Ende wieder auf 1 bis 600,
+damit es später keine Fehler gibt.
+
+35
+00:02:51,359 --> 00:02:56,350
+Jede Liste an ihren Block klammern.
+Die bleiben zusammen.
+
+36
+00:02:56,430 --> 00:03:04,020
+Nur das Nötige aufschreiben:
+Name und Kontakt, sonst nichts.
+
+37
+00:03:04,100 --> 00:03:08,741
+Verkaufen Sie an einem Stand mit
+Computer, geht es auch anders.
+
+38
+00:03:08,821 --> 00:03:14,072
+Der Knopf „Liste exportieren“ liefert
+die Liste für Excel oder Calc.
+
+39
+00:03:14,152 --> 00:03:19,631
+Eine Zeile je Los, mit leeren Spalten
+für Name, Kontakt und Zahlung.
+
+40
+00:03:19,711 --> 00:03:24,580
+Pro Verkauf eine Zeile
+ausfüllen und bei Zahlung ein x.
+
+41
+00:03:24,660 --> 00:03:29,682
+Vorteil: der Filter. Zwei Klicks
+zeigen, wer noch zahlen muss.
+
+42
+00:03:29,762 --> 00:03:35,317
+Nur eine Methode wählen.
+Zwei Listen stimmen nie überein.
+
+43
+00:03:35,397 --> 00:03:40,320
+Eine Person schreibt,
+die anderen fragen sie.
+
+44
+00:03:40,400 --> 00:03:45,692
+Vor dem Losgehen das
+Wechselgeld zählen und notieren.
+
+45
+00:03:45,772 --> 00:03:51,447
+Das gehört nicht zur Tombola.
+Vermischt stimmt die Kasse nie.
+
+46
+00:03:51,527 --> 00:03:54,824
+Beim Verkaufen zählt die Reihenfolge.
+
+47
+00:03:54,904 --> 00:04:00,042
+Erst das Geld, dann die
+Zeile, dann erst das Los.
+
+48
+00:04:00,122 --> 00:04:04,724
+Wer zuerst abreißt, vergisst die Zeile.
+
+49
+00:04:04,804 --> 00:04:09,482
+Der Abschnitt bleibt im Block,
+mit derselben Nummer.
+
+50
+00:04:09,562 --> 00:04:14,777
+Zweiter Beweis: Wird die Liste
+nass, erzählen die Abschnitte.
+
+51
+00:04:14,857 --> 00:04:18,921
+Und bei „Ich zahl morgen“?
+Kommt immer vor.
+
+52
+00:04:19,001 --> 00:04:24,369
+Namen notieren, Zahlung
+leer lassen, Los behalten.
+
+53
+00:04:24,449 --> 00:04:29,895
+Reserviert bis Samstag,
+danach wieder im Verkauf.
+
+54
+00:04:29,975 --> 00:04:34,116
+Das Los wechselt nur die Hand,
+wenn auch das Geld wechselt.
+
+55
+00:04:34,196 --> 00:04:40,220
+Merken Sie sich den Satz.
+Um elf Uhr brauchen wir ihn.
+
+56
+00:04:40,300 --> 00:04:45,145
+Manche verlieren ihr Los
+oder vergessen die Nummer.
+
+57
+00:04:45,225 --> 00:04:49,548
+Für die schreibt der Generator
+eine Nachricht. Der Knopf:
+
+58
+00:04:49,628 --> 00:04:52,459
+„Nachricht für den Käufer (WhatsApp)“.
+
+59
+00:04:52,539 --> 00:04:56,713
+Losnummer, Name und
+Ziehungstermin eintippen.
+
+60
+00:04:56,793 --> 00:05:00,145
+Darunter erscheint der
+Text, fertig zum Senden.
+
+61
+00:05:00,225 --> 00:05:05,444
+Dieser Knopf öffnet WhatsApp mit
+dem Text: „In WhatsApp öffnen“.
+
+62
+00:05:05,524 --> 00:05:09,324
+Sie wählen die Person
+und drücken auf Senden.
+
+63
+00:05:09,404 --> 00:05:14,324
+Der Generator speichert weder Name
+noch Nummer und sendet nichts selbst.
+
+64
+00:05:14,404 --> 00:05:21,720
+Erst nach Zahlung senden,
+denn der Text bestätigt das Los.
+
+65
+00:05:21,800 --> 00:05:26,089
+Die Abrechnung nicht ans Ende legen.
+Ein fester Tag pro Woche.
+
+66
+00:05:26,169 --> 00:05:31,608
+Dann gibt jeder das Geld ab und sagt,
+wie viele Lose verkauft sind.
+
+67
+00:05:31,688 --> 00:05:37,357
+Zwei zählen nacheinander,
+ohne die Summe laut zu sagen.
+
+68
+00:05:37,437 --> 00:05:41,036
+Kommen beide auf dasselbe, stimmt es.
+
+69
+00:05:41,116 --> 00:05:45,865
+Gerechnet wird im „Rifa-Rechner“,
+weiter unten auf der Seite.
+
+70
+00:05:45,945 --> 00:05:48,854
+Der Abschnitt heißt
+„Bareinnahmen abgleichen“.
+
+71
+00:05:48,934 --> 00:05:54,373
+Jemand verkauft 20 Lose zu
+1,50 Euro und gibt 30 Euro ab.
+
+72
+00:05:54,453 --> 00:05:58,972
+Die drei Werte eintippen,
+und die Seite sagt: passt.
+
+73
+00:05:59,052 --> 00:06:03,341
+Fehlt oder bleibt Geld,
+sagt die Seite sofort wie viel.
+
+74
+00:06:03,421 --> 00:06:08,936
+Zu viel ist auch ein Fehler:
+meist ein nicht notierter Verkauf.
+
+75
+00:06:09,016 --> 00:06:13,765
+Das Geld in einen Umschlag,
+außen Datum und Betrag.
+
+76
+00:06:13,845 --> 00:06:17,214
+So ist kein Fehler älter als sieben Tage.
+
+77
+00:06:17,294 --> 00:06:23,620
+Eine Woche weiß man noch.
+Zwei Monate nicht mehr.
+
+78
+00:06:23,700 --> 00:06:28,393
+Am Vortag der Ziehung
+kommen alle Blöcke zurück.
+
+79
+00:06:28,473 --> 00:06:32,358
+Zuerst die unverkauften Lose zählen: 66.
+
+80
+00:06:32,438 --> 00:06:35,589
+Von 600 bleiben 66, also 534 verkauft.
+
+81
+00:06:35,669 --> 00:06:40,802
+Die übrigen Nummern notieren,
+fortlaufende als Bereich.
+
+82
+00:06:40,882 --> 00:06:44,914
+Auch die beschädigten,
+die nun ungültig sind.
+
+83
+00:06:44,994 --> 00:06:49,613
+Und versprochene?
+Heute bezahlt oder nicht dabei.
+
+84
+00:06:49,693 --> 00:06:54,533
+Vorher festlegen und den Verkäufern
+sagen. Nachher wäre unfair.
+
+85
+00:06:54,613 --> 00:06:59,893
+Diese Liste kommt ins Feld „Nummern
+überspringen“ auf der Ziehungsseite.
+
+86
+00:06:59,973 --> 00:07:06,093
+Vor der Ziehung allen zeigen
+und danach nicht ändern.
+
+87
+00:07:06,173 --> 00:07:09,690
+Steht die Liste am Computer,
+gibt es eine Abkürzung:
+
+88
+00:07:09,770 --> 00:07:12,334
+„Nur Nummern aus einer Liste nehmen teil“.
+
+89
+00:07:12,414 --> 00:07:16,960
+Datei öffnen und die Zeilen
+mit Zahlung auswählen.
+
+90
+00:07:17,040 --> 00:07:23,820
+Nur bezahlte Lose nehmen teil,
+Namen bleiben auf Ihrem Gerät.
+
+91
+00:07:23,900 --> 00:07:28,431
+Zurück zur Kasse:
+534 Lose zu je 1,50 Euro.
+
+92
+00:07:28,511 --> 00:07:34,468
+Im Rechner 534 verkauft und
+789 Euro in der Hand eintragen.
+
+93
+00:07:34,968 --> 00:07:38,654
+Es sollten 801 Euro sein.
+Die Seite sagt: 12 fehlen.
+
+94
+00:07:38,734 --> 00:07:40,882
+Zwölf Euro sind acht Lose.
+
+95
+00:07:40,962 --> 00:07:46,339
+Wir suchen kein Geld mehr,
+sondern acht Zeilen in einer Liste.
+
+96
+00:07:46,419 --> 00:07:51,564
+In der letzten Woche hat niemand
+Block für Block abgerechnet.
+
+97
+00:07:51,644 --> 00:07:55,561
+Jetzt tun wir es, mit der Ausgabeliste.
+
+98
+00:07:55,641 --> 00:08:00,479
+Je Block: 50 minus
+Rückgaben, mal 1,50 Euro.
+
+99
+00:08:00,559 --> 00:08:06,243
+Stimmt das mit dem Umschlag,
+weiter zum nächsten.
+
+100
+00:08:06,323 --> 00:08:10,393
+Elf Blöcke stimmen.
+Der siebte, 301 bis 350, nicht.
+
+101
+00:08:10,473 --> 00:08:15,541
+Alle 50 verkauft, also
+75 Euro. Abgegeben: 63.
+
+102
+00:08:15,621 --> 00:08:20,690
+Die Liste: acht Zeilen
+mit Name und ohne Haken.
+
+103
+00:08:20,770 --> 00:08:24,456
+Acht Lose von Leuten,
+die „ich zahl morgen“ sagten.
+
+104
+00:08:24,536 --> 00:08:27,837
+Niemand hat Geld genommen. Jemand war nett
+
+105
+00:08:27,917 --> 00:08:31,757
+und gab die Lose vor der Zahlung heraus.
+
+106
+00:08:31,837 --> 00:08:36,368
+Acht Anrufe, und die Kasse
+stimmt vor der Ziehung.
+
+107
+00:08:36,448 --> 00:08:40,287
+Ohne Listen stünden zwölf
+Leute unter Verdacht.
+
+108
+00:08:40,367 --> 00:08:47,400
+Mit Listen ist es nur ein
+Gespräch unter Freunden.
+
+109
+00:08:47,900 --> 00:08:52,960
+Nach der Preisvergabe ein
+Abschlussblatt mit vier Zahlen.
+
+110
+00:08:53,040 --> 00:08:57,377
+Verkaufte Lose, Einnahmen,
+Kosten und Überschuss.
+
+111
+00:08:57,457 --> 00:09:02,589
+Das Blatt für alle zeigt
+nächstes Jahr den Weg.
+
+112
+00:09:02,669 --> 00:09:07,874
+Die Listen haben Namen und
+Kontakte. Danach vernichten.
+
+113
+00:09:07,954 --> 00:09:13,159
+Muss Ihr Verein Unterlagen aufheben?
+Fragen Sie, wie lange.
+
+114
+00:09:13,239 --> 00:09:18,372
+Kurz: ein Block und eine Liste
+pro Person, fortlaufende Nummern.
+
+115
+00:09:18,452 --> 00:09:22,644
+Erst das Geld, dann die
+Zeile, dann das Los.
+
+116
+00:09:22,724 --> 00:09:27,422
+Wöchentlich abrechnen und vor
+der Ziehung die Restliste.
+
+117
+00:09:27,502 --> 00:09:32,272
+Die Links zu Generator
+und Rechner stehen unten.
+
+118
+00:09:32,352 --> 00:09:37,400
+Guten Verkauf, und möge
+die Kasse gleich stimmen.

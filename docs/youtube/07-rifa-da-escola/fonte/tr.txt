@@ -1,0 +1,107 @@
+001| Altı sınıf, bir planetaryum gezisi ve okulun olmayan 900 eurosu.
+002| Okul aile birliğinin bunu çekilişle toplamak için beş haftası var.
+003| Zor olan biletler değil. Altı sınıfın aynı anda satış yapması,
+004| üstelik numara ve para kaybetmeden, çocukları hesap işine sokmadan.
+005| Bu çekilişi hafta hafta, avludaki kuraya kadar izleyeceğiz.
+006| Okul hayali, ama hepsini alın: hesapları, süreleri ve listeleri.
+007| İlk hafta hiçbir şey basılmaz. Karar verilir.
+008| İlk karar: kim onay veriyor. Okul yönetimiyle en baştan konuşun.
+009| İkincisi: izin. Belediyeden sorun.
+010| Kurallar ülkeye ve çekiliş türüne göre değişir, yanıt da gecikebilir.
+011| Yanıt gecikirse satış bekler. Asla tersi değil.
+012| Üçüncüsü: kim satacak. Burada yalnızca yetişkinler: aileler ve isteyenler.
+013| Dördüncüsü: parayı kim tutacak. İki kişi, asla tek kişi.
+014| Güvensizlik değil. O işi üstleneni korumak için.
+015| Beşincisi: fiyat. {t:web_calculadora} sayfasını açıp 1 euroyu deniyoruz.
+016| Bisikleti bir dükkân hediye etti. Öbür iki ödül 80 euro tutuyor.
+017| Kâğıt ve mürekkep 40 daha. 1200 bilet koyuyoruz, sınıf başına 200.
+018| Yardım eden aile çok, o yüzden yüzde 85 satacağımızı hesaplıyoruz.
+019| Tam 900 euro ediyor. Otobüse ve giriş biletlerine yetiyor.
+020| Hesap tutmasaydı burada değiştirirdik, satışın ortasında değil.
+021| Ya kötü giderse? 120 bilet satılınca masraflar çıkmış olur.
+022| Şimdi küçük görünen ama çekiliş gününü belirleyen bir seçim.
+023| Oluşturucu seri yapabilir: her sınıfa bir harf ve kendi numaraları.
+024| Satışları ayırmak için harika. Ama her sınıfın kendi 1 numarası olurdu.
+025| Çekiliş sayfası da yalnızca sayı çeker, harf çekmez.
+026| 1 çıksa kim kazanırdı? Elinde aynı numara olan altı aile.
+027| O yüzden tek sıra, 1'den 1200'e, ve aralıklara bölüyoruz.
+028| 1. sınıf 1-200'ü, 2. sınıf 201-400'ü alır ve böyle gider.
+029| Her numara yalnız bir kez var. Numaradan sınıf da hemen belli olur.
+030| Avluda kayıp bir bilet bulunursa kime vereceğinizi bilirsiniz.
+031| İkinci hafta {n:app_nome} tasarımıyla biletleri yapıyoruz.
+032| Escola adlı bir tasarım var, koçanı hazır.
+033| Yaprak başına 10 seçiyoruz: 240 yerine 120 yaprak.
+034| Başlık Planetaryum Çekilişi: paranın neye gittiğini herkes bilsin.
+035| Okulu, üç ödülü, çekiliş tarihini ve fiyatı yazıyoruz.
+036| Bilete asla bir çocuğun ya da satanın adı yazılmaz.
+037| Bu kâğıtlar her yerde dolaşır. Okulun adı yeter.
+038| Tasarımı kullanıp 1'den 1200'e numara istiyoruz.
+039| Şimdi bir öğleden sonra kazandıran püf noktası: dosya başına en çok.
+040| 200 yazıyoruz, yani bir sınıfın biletleri.
+041| Özet 1200 numara, 6 PDF ve 120 yaprak diyor.
+042| Altı sınıf, altı dosya. Her birinde 20 yaprak.
+043| Ad veriyor, sayfaya sakince bakıp {t:gerar} düğmesine basıyoruz.
+044| İşte altısı, her ad taşıdığı numaraları söylüyor.
+045| Her sınıfa birini gönderin ya da hepsini tek yerde basın.
+046| Kim basarsa bassın “Gerçek boyut” ya da yüzde 100 olmalı.
+047| Her sınıfın listesi eksik. Aynı numara alanlarıyla hazırlıyoruz.
+048| 1'den 200'e yazıp adına Sınıf 1 diyor ve şu sayfayı istiyoruz:
+049| {t:web_folha_controlo}.
+050| Yalnız o sınıfın numaraları çıkar, ad ve iletişim yeri de var.
+051| 201-400, sınıf 2 yapıyoruz ve 6. sınıfa kadar sürdürüyoruz.
+052| Biletler hazır, o yüzden yalnızca liste değişiyor, başka bir şey değil.
+053| Her sınıf bir zarf alır: biletler, liste ve bir kural sayfası.
+054| Dört kural var, yarım sayfaya sığar.
+055| Alıcıyı satış anında listeye yazın.
+056| Parayı her cuma, tutarı yazılı kapalı zarfta teslim edin.
+057| Satılmayan biletleri çekilişten bir gün öncesine kadar geri verin.
+058| Kuşkunuz varsa sorun. Düzenleyenin iletişimi sayfanın sonunda.
+059| Listelerde insanların iletişim bilgileri var. Kapalı tutun.
+060| Çekiliş ve ödül tesliminden sonra onları yok edin.
+061| Sonraki iki hafta satış. Girişteki bir afiş çok yardımcı olur.
+062| Site afiş de yapıyor, aynı ödüller ve aynı tarihle.
+063| Nerede satılacağını yönetimle konuşun: kapıda, şenlikte, toplantıda.
+064| Cumaları birlik zarfları toplar ve bir pano günceller.
+065| Pano geziye ne kaldığını gösterir, hangi sınıfın çok sattığını değil.
+066| Amaç herkesin planetaryuma gitmesi, yarış yapmak değil.
+067| İlk hafta sonunda 3. sınıf tıkandı, 1. sınıf hepsini sattı.
+068| Bir zarftan öbürüne bilet aktarılır mı? Hayır.
+069| Numaralar sınıf değiştirirse kimin sorumlu olduğu bilinmez.
+070| İyisi 1. sınıfın, 3. sınıfınkileri aynı listeyle satmaya yardım etmesi.
+071| İkinci haftanın sonunda yalnızca son biletler kaldı.
+072| Çekilişten bir gün önce zarflar döner. Hesabı kapatma zamanı.
+073| 1. ve 4. sınıf hepsini sattı. Öbür dördü bilet geri verdi.
+074| Kalan numaraları aralık olarak yazıp sayıyoruz: 150 tane.
+075| Demek 1050 satıldı. Bakalım para da aynısını söylüyor mu.
+076| {t:web_reconciliar_titulo} bölümüne fiyatı, satışı ve kasayı yazıyoruz.
+077| Tutuyor: 1050 euro. 120 masraf çıkınca 930 kalıyor.
+078| Gezi ödendi, 30 euro da arttı.
+079| Satılmayan biletlerin listesi çekilişten önce ortada durur.
+080| Böylece kimse bir numaranın sonradan çıkarıldığını söyleyemez.
+081| Gün geldi. Avluda bir dizüstü, bir hoparlör ve büyük bir kalabalık.
+082| {t:web_sorteio} sayfasını açıp 1'den 1200'e yazıyoruz.
+083| {t:web_saltar} alanına kimsenin almadığı 150'yi yazıyoruz.
+084| Üçüncü ödülden başlayıp birinciyle, bisikletle bitireceğiz.
+085| Ödül başına bir an olmak üzere üç an istiyoruz. Şunu açıyoruz:
+086| {t:web_sorteio_premios}.
+087| Okul üç saat duyurdu: dört, dördü on geçe ve dördü yirmi geçe.
+088| Saat tam dörtte kodu herkese açık bir kaynak olan drand'dan alıyoruz.
+089| Okulda kimse bu kodu seçmez, önceden bilen de olmadı.
+090| Çekiyoruz, site numarayı bütün avluya yüksek sesle okuyor.
+091| Dördü on geçe yeni bir kodla bir ödül daha ekliyoruz.
+092| İlk numara aynı kalıyor, ikincisi çıkıyor.
+093| Kazanmış bir bilet bir daha çıkmaz.
+094| Dördü yirmi geçe bisiklet için aynısı. Avluda çıt yok.
+095| Numaradan sınıfı, sınıfın listesinden de kimi arayacağımızı biliyoruz.
+096| Herkesin önünde yalnız numarayı söyleyin. Ad, kazanana ait bir bilgidir.
+097| Kurallarda yazdığı gibi ödülün hangi güne kadar alınacağını da söyleyin.
+098| Sonra çekiliş bağlantısını kopyalayıp ailelere gönderin.
+099| Gelemeyen evde tekrarlar ve aynı numaraları görür.
+100| Toplanan tutarı da bir satırla yazın. Aileler bilmek ister.
+101| Okulunuzda çekiliş yapacaksanız bu takvimin fotoğrafını çekin.
+102| 1. hafta: onay, izin, fiyat ve parayı kimin tutacağı.
+103| 2. hafta: tek sıra numaralı biletler ve her sınıfa bir zarf.
+104| 3. ve 4. hafta: satış ve her cuma para sayımı.
+105| 5. hafta: iade, kontrol, kalanları yayımlama ve çekiliş.
+106| Daha çok öğüt içeren okul rehberi açıklamada.
+107| Hayırlı çekilişler, iyi planetaryum gezileri.

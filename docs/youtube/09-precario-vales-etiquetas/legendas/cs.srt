@@ -1,0 +1,528 @@
+1
+00:00:00,000 --> 00:00:05,096
+Sobota večer, plný stánek a pořád
+stejná otázka: kolik stojí voda?
+
+2
+00:00:05,176 --> 00:00:09,397
+Obsluha neslyší, počítá
+z hlavy a hledá drobné.
+
+3
+00:00:09,477 --> 00:00:12,167
+A fronta se ani nehne.
+
+4
+00:00:12,247 --> 00:00:16,030
+V tomto videu to vyřešíme
+třemi věcmi z papíru.
+
+5
+00:00:16,110 --> 00:00:21,643
+Ceník čitelný zdálky, číslované
+poukázky a štítky k vyzvednutí.
+
+6
+00:00:21,723 --> 00:00:26,163
+Všechno zvládne Generátor tomboly,
+v prohlížeči, bez účtu.
+
+7
+00:00:26,243 --> 00:00:32,700
+Příklad je vymyšlený: sousedská
+slavnost, kterou pořádají obyvatelé.
+
+8
+00:00:33,200 --> 00:00:36,853
+Než napíšeme ceny, je třeba se rozhodnout.
+
+9
+00:00:36,933 --> 00:00:41,730
+Bere každý stánek peníze, nebo
+jedna pokladna prodává žetony?
+
+10
+00:00:41,810 --> 00:00:47,368
+S penězi u každého stánku
+potřebujete všude drobné a důvěru.
+
+11
+00:00:47,448 --> 00:00:53,006
+Se žetony zůstávají peníze na jednom
+místě, u jednoho či dvou lidí.
+
+12
+00:00:53,086 --> 00:00:58,110
+Obsluha bere jen poukázky.
+Nevrací a má čisté ruce.
+
+13
+00:00:58,190 --> 00:01:02,606
+Na malé akci s jedním
+stánkem peníze stačí.
+
+14
+00:01:02,686 --> 00:01:08,168
+Naše slavnost má bar a
+kuchyň, tak volíme žetony.
+
+15
+00:01:08,248 --> 00:01:13,958
+Žetony ale chtějí pravidlo:
+co s těmi, které na konci zbudou?
+
+16
+00:01:14,038 --> 00:01:19,672
+Třeba vracení v pokladně do určité
+hodiny. Rozhodněte a napište to.
+
+17
+00:01:19,752 --> 00:01:25,082
+Kupující to musí vědět
+před výměnou, ne po ní.
+
+18
+00:01:25,162 --> 00:01:32,300
+Jeden žeton má hodnotu 50 centů.
+Skoro každá cena tak vyjde přesně.
+
+19
+00:01:32,800 --> 00:01:35,664
+Začneme nahoře, v části
+„Příležitost a motiv“.
+
+20
+00:01:35,744 --> 00:01:41,629
+Vyberte akci a web navrhne
+vzhled i první seznam zboží.
+
+21
+00:01:41,709 --> 00:01:46,309
+Níž je katalog: nápoje,
+jídlo, sladkosti a hry.
+
+22
+00:01:46,389 --> 00:01:50,613
+Klikneme na to, co prodáváme,
+a smažeme, co nemáme.
+
+23
+00:01:50,693 --> 00:01:56,275
+Místo hledání očima můžete
+název napsat do vyhledávání.
+
+24
+00:01:56,355 --> 00:02:01,409
+Když něco chybí, napíšeme
+název sem a přidáme ho.
+
+25
+00:02:01,489 --> 00:02:07,071
+Každá položka má obrázek, který lze
+vyměnit za jiný nebo za vaši fotku.
+
+26
+00:02:07,151 --> 00:02:12,658
+Obrázek pomůže těm, kdo špatně
+vidí nebo neumějí náš jazyk.
+
+27
+00:02:12,738 --> 00:02:18,018
+Nedávejte tam všechno. Krátký
+seznam se přečte i z konce fronty.
+
+28
+00:02:18,098 --> 00:02:23,001
+V části „Kombinace a menu“ spojíme
+to, co se prodává dohromady.
+
+29
+00:02:23,081 --> 00:02:27,153
+Naše má hamburger, hranolky a limonádu.
+
+30
+00:02:27,233 --> 00:02:31,003
+Dáme jí název a klikneme
+na „Přidat kombinaci“.
+
+31
+00:02:31,083 --> 00:02:36,288
+Zvolte tu, kterou kuchyň udělá
+rychle, bude nejžádanější.
+
+32
+00:02:36,368 --> 00:02:42,700
+Menu šetří řeči: jedno slovo místo tří.
+
+33
+00:02:43,200 --> 00:02:47,592
+Ceny mohou být ve vaší měně.
+My chceme žetony.
+
+34
+00:02:47,672 --> 00:02:51,212
+Zapneme volbu „Vymyšlená
+měna“ a napíšeme její název.
+
+35
+00:02:51,292 --> 00:02:55,897
+Teď v seznamu napíšeme,
+kolik žetonů stojí každá položka.
+
+36
+00:02:55,977 --> 00:03:00,440
+Voda 2, limonáda 3,
+hranolky 5 a hamburger 8.
+
+37
+00:03:00,520 --> 00:03:04,415
+Dohromady by menu bylo 16
+žetonů. Prodáváme ho za 14.
+
+38
+00:03:04,495 --> 00:03:09,313
+Stojí-li víc věcí stejně,
+je zkratka: „Cena kategorie“.
+
+39
+00:03:09,393 --> 00:03:14,708
+Napíšete jednou a všechny nápoje
+té kategorie mají tuto cenu.
+
+40
+00:03:14,788 --> 00:03:19,819
+Malé a velké kelímky?
+Tato volba dá každé položce dvě ceny.
+
+41
+00:03:19,899 --> 00:03:23,794
+Tady ji nepotřebujeme,
+necháme ji vypnutou.
+
+42
+00:03:23,874 --> 00:03:28,976
+Ještě neznáte cenu? Nechte prázdno:
+vyjde linka na dopsání.
+
+43
+00:03:29,056 --> 00:03:33,945
+A jeden řádek nesmí chybět:
+kolik je žeton v penězích.
+
+44
+00:03:34,025 --> 00:03:39,500
+Napíšeme ho do pole
+„Zápatí“, ať se nikdo neptá.
+
+45
+00:03:40,000 --> 00:03:44,214
+Jako název napíšeme Sousedská
+slavnost a pod něj datum.
+
+46
+00:03:44,294 --> 00:03:48,734
+V poli „Formát“ je A4 na
+pult a A3 na zavěšení.
+
+47
+00:03:48,814 --> 00:03:53,705
+Jsou i stolní kartičky, čtyři
+na list, pro krátké seznamy.
+
+48
+00:03:53,785 --> 00:03:57,773
+Můžete změnit barvy a přidat logo spolku.
+
+49
+00:03:57,853 --> 00:04:03,348
+Vpravo vždy vidíte list,
+jak vyjde. Tiskárna nepřekvapí.
+
+50
+00:04:03,428 --> 00:04:08,998
+Při málu položek písmo roste,
+při mnoha se rozdělí do sloupců.
+
+51
+00:04:09,078 --> 00:04:14,721
+Až se vám to bude líbit,
+klikněte na „Stáhnout PDF“.
+
+52
+00:04:15,221 --> 00:04:20,188
+Je tu i „Stáhnout obrázek“,
+hodí se do skupinového chatu.
+
+53
+00:04:20,268 --> 00:04:24,708
+Mnozí tak přijdou už s jasnou objednávkou.
+
+54
+00:04:24,788 --> 00:04:29,227
+Vytiskněte list, přilepte ho
+na zeď a couvněte tři kroky.
+
+55
+00:04:29,307 --> 00:04:33,973
+Musíte-li mhouřit oči, uberte
+položky nebo přejděte na A3.
+
+56
+00:04:34,053 --> 00:04:39,774
+Venku listy zalaminujte.
+Jeden déšť zničí inkoust.
+
+57
+00:04:39,854 --> 00:04:44,444
+Udělejte kopii ke každému pultu
+a jednu na začátek fronty.
+
+58
+00:04:44,524 --> 00:04:51,900
+Před prodejem jídla si zjistěte
+i pravidla místa konání.
+
+59
+00:04:52,400 --> 00:04:56,944
+Se zapnutou vymyšlenou měnou
+se tu objevila nová část.
+
+60
+00:04:57,024 --> 00:05:01,646
+Jmenuje se „Číslované poukázky“
+a jsou to naše žetony na papíře.
+
+61
+00:05:01,726 --> 00:05:06,583
+Napíšeme název v jednotném čísle
+a kolik žetonů má každý lístek.
+
+62
+00:05:06,663 --> 00:05:11,442
+Uděláme poukázky po 5 žetonech,
+v pokladně stojí 2,50 eura.
+
+63
+00:05:11,522 --> 00:05:17,791
+Potřebujeme i po 1, jinak
+by cena 8 nešla zaplatit.
+
+64
+00:05:17,871 --> 00:05:23,433
+Nejdřív tyto. Po 1 uděláme
+pak, stejným způsobem.
+
+65
+00:05:23,513 --> 00:05:28,919
+Jedněm změňte název nebo barvu,
+ať se ve tmě nepletou.
+
+66
+00:05:28,999 --> 00:05:34,092
+A dáme tam název slavnosti,
+ať nikdo nenosí cizí poukázky.
+
+67
+00:05:34,172 --> 00:05:38,650
+Klikneme na „Vytvořit číslované poukázky“.
+
+68
+00:05:40,150 --> 00:05:45,242
+Jsme v generátoru tomboly,
+poukázka je už jako šablona.
+
+69
+00:05:45,322 --> 00:05:49,161
+Tento řádek říká, že na
+A4 se vejde 9 poukázek.
+
+70
+00:05:49,241 --> 00:05:53,706
+Zadáme čísla 1 až 450,
+to je přesně 50 listů.
+
+71
+00:05:53,786 --> 00:05:58,722
+Dvě pokladny? Dejte každé
+vlastní sérii: A a B.
+
+72
+00:05:58,802 --> 00:06:04,443
+Napíšete to do pole „Předpona nebo
+série“ a každá pokladna má svá čísla.
+
+73
+00:06:04,523 --> 00:06:08,362
+My máme jednu, pole necháme prázdné.
+
+74
+00:06:08,442 --> 00:06:13,064
+A zvolíme „Jedno PDF“,
+ať je vše v jednom souboru.
+
+75
+00:06:13,144 --> 00:06:18,954
+Soubor pojmenujeme a
+klikneme na „Vytvořit PDF“.
+
+76
+00:06:20,454 --> 00:06:26,330
+Tiskněte na barevný papír,
+pokud můžete. Hůř se zamění.
+
+77
+00:06:26,410 --> 00:06:32,613
+Nastříhejte je a svažte po 50 podle čísel.
+
+78
+00:06:33,113 --> 00:06:37,421
+K čemu je číslo na poukázce?
+Na vyúčtování.
+
+79
+00:06:37,501 --> 00:06:42,437
+Neprodané svazky mějte
+u peněz, nikdy na pultu.
+
+80
+00:06:42,517 --> 00:06:47,374
+Začala pokladna na 1 a skončila
+na 312? Prodalo se 312 poukázek.
+
+81
+00:06:47,454 --> 00:06:53,500
+Po 2,50 eura musí být v pokladně 780 eur.
+
+82
+00:06:54,000 --> 00:06:58,568
+Teď třetí věc: když se platí
+jinde, než se vyzvedává.
+
+83
+00:06:58,648 --> 00:07:03,144
+Vrátíme se k ceníku a sjedeme
+na část „Štítky k vyzvednutí“.
+
+84
+00:07:03,224 --> 00:07:08,579
+Štítek na položku, s obrázkem,
+názvem a místem vyzvednutí.
+
+85
+00:07:08,659 --> 00:07:13,155
+Do pole „Kde se vyzvedává“ píšeme:
+nápoje na baru, jídlo v kuchyni.
+
+86
+00:07:13,235 --> 00:07:18,089
+Zvolíme počet od každé a web
+řekne, kolik je to listů.
+
+87
+00:07:18,169 --> 00:07:23,094
+Nemusíte to trefit napoprvé:
+během večera můžete dotisknout.
+
+88
+00:07:23,174 --> 00:07:27,671
+Má-li položka cenu, můžete ji
+na štítku ukázat, nebo skrýt.
+
+89
+00:07:27,751 --> 00:07:32,390
+Menu dá štítek pro každou
+položku, každý se svým místem.
+
+90
+00:07:32,470 --> 00:07:36,823
+Hamburger se vyzvedne v
+kuchyni a limonáda na baru.
+
+91
+00:07:36,903 --> 00:07:41,543
+Štítky vyjdou seřazené podle
+zón, pro každý tým hotové.
+
+92
+00:07:41,623 --> 00:07:48,700
+Stáhneme je, vytiskneme ve skutečné
+velikosti a stříháme podle linek.
+
+93
+00:07:50,200 --> 00:07:55,427
+Před otevřením si to nacvičte:
+jeden kupuje, druhý obsluhuje.
+
+94
+00:07:55,507 --> 00:08:00,266
+Podívejme se, jak to jde s
+někým, kdo přijde hladový.
+
+95
+00:08:00,346 --> 00:08:04,793
+Přečte si ceník ve frontě a
+rozhodne se před pokladnou.
+
+96
+00:08:04,873 --> 00:08:09,710
+Chce menu za 14 žetonů:
+dvě poukázky po 5 a čtyři po 1.
+
+97
+00:08:09,790 --> 00:08:14,549
+Vymění peníze za poukázky
+a odevzdá je za jídlo.
+
+98
+00:08:14,629 --> 00:08:20,091
+Dostane štítky, zajde na bar
+a do kuchyně a fronta jde dál.
+
+99
+00:08:20,171 --> 00:08:25,554
+Pozor: každou použitou poukázku
+škrtněte nebo roztrhněte.
+
+100
+00:08:25,634 --> 00:08:30,471
+Na baru i v kuchyni se
+štítky házejí do krabice.
+
+101
+00:08:30,551 --> 00:08:34,608
+Na konci je spočítáte a víte,
+kolik se čeho prodalo.
+
+102
+00:08:34,688 --> 00:08:38,666
+To číslo má cenu zlata
+pro nákupy na příští rok.
+
+103
+00:08:38,746 --> 00:08:44,929
+A zapište první a poslední
+prodané číslo každé směny.
+
+104
+00:08:45,429 --> 00:08:51,125
+Shrnutí: krátký ceník,
+číslované poukázky, štítky s místem.
+
+105
+00:08:51,205 --> 00:08:56,900
+V tomto pořadí, protože poukázky
+i štítky vznikají z ceníku.
+
+106
+00:08:56,980 --> 00:09:01,974
+Návod k ceníku s odkazem
+pro začátek je v popisku.
+
+107
+00:09:02,054 --> 00:09:08,140
+Máte na slavnosti i tombolu?
+Na kanálu je video od začátku do konce.
+
+108
+00:09:08,220 --> 00:09:10,500
+Hezkou zábavu.

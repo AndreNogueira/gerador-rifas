@@ -1,0 +1,107 @@
+001| Seis turmas, uma visita ao planetário e 900 euros que a escola não tem.
+002| A associação de pais tem cinco semanas para juntar o valor com uma rifa.
+003| O difícil não são os bilhetes. É ter seis turmas vendendo ao mesmo tempo
+004| sem perder número, sem perder dinheiro e sem criança cuidando das contas.
+005| Vamos acompanhar esta rifa semana a semana, até o sorteio no pátio.
+006| A escola é inventada, mas você pode copiar tudo: contas, prazos e listas.
+007| Na primeira semana não se imprime nada. É hora de decidir.
+008| Primeira decisão: quem dá o aval. Fale com a direção da escola logo no início.
+009| Segunda: a autorização. Confira no site do Ministério da Fazenda.
+010| Segundo a Fazenda, só entidade beneficente pode. Veja se é o seu caso.
+011| Se a resposta demorar, a venda espera. Nunca o contrário.
+012| Terceira: quem vende. Aqui, só adultos: pais, avós e quem mais quiser.
+013| Quarta: quem guarda o dinheiro. Duas pessoas, nunca uma sozinha.
+014| Não é desconfiança. É para proteger quem aceita essa tarefa.
+015| Quinta: o preço. Abrimos a {t:web_calculadora} e testamos 1 euro.
+016| A bicicleta foi doada por uma loja. Os outros dois prêmios custam 80 euros.
+017| Papel e tinta são mais 40. E colocamos 1200 bilhetes, 200 por turma.
+018| São muitas famílias ajudando, então esperamos vender 85 por cento.
+019| Dá exatamente 900 euros. É o bastante para o ônibus e os ingressos.
+020| Se a conta não fechasse, mudávamos aqui, e não no meio da venda.
+021| E se der errado? Com 120 bilhetes vendidos, os custos já estão pagos.
+022| Agora, uma escolha que parece pequena e decide o dia do sorteio.
+023| O gerador sabe fazer séries: uma letra para cada turma, com seus números.
+024| É ótimo para separar as vendas. Mas cada turma teria o seu bilhete 1.
+025| E a página do sorteio só sorteia números, não letras.
+026| Se saísse o 1, quem ganhava? Seis famílias com o mesmo número na mão.
+027| Por isso usamos uma numeração só, de 1 a 1200, dividida em intervalos.
+028| A turma 1 fica do 1 ao 200, a turma 2 do 201 ao 400, e assim por diante.
+029| Cada número existe uma vez só. E pelo número já se sabe a turma.
+030| Se um bilhete aparecer perdido no pátio, você sabe para quem devolver.
+031| Na segunda semana fazemos os bilhetes, com um desenho do {n:app_nome}.
+032| Tem um que se chama Escola, com o canhoto já no lugar.
+033| Escolhemos 10 por folha: são 120 folhas, em vez de 240.
+034| O título é Rifa do Planetário, para todos saberem para que é o dinheiro.
+035| Digitamos a escola, os três prêmios, a data do sorteio e o preço.
+036| No bilhete nunca vai nome de criança, nem o de quem vende.
+037| Esses papéis circulam pela cidade toda. Basta o nome da escola.
+038| Usamos o desenho e pedimos os números de 1 até 1200.
+039| E agora o truque que economiza uma tarde: o máximo por arquivo.
+040| Digitamos 200, que são os bilhetes de uma turma.
+041| O resumo diz 1200 números, 6 PDFs e 120 folhas de papel.
+042| Seis turmas, seis arquivos. Cada um tem 20 folhas.
+043| Damos o nome, olhamos a folha com calma e clicamos em {t:gerar}.
+044| Aqui estão os seis, e cada nome diz os números que tem.
+045| Pode enviar um para cada turma, ou imprimir tudo em um lugar só.
+046| Quem for imprimir precisa usar «Tamanho real», ou 100 por cento.
+047| Falta a lista de cada turma. Fazemos com os mesmos campos dos números.
+048| Digitamos de 1 a 200, damos o nome Turma 1 e pedimos esta folha:
+049| {t:web_folha_controlo}.
+050| Sai uma lista só com os números da turma, com espaço para nome e contato.
+051| Mudamos para 201 a 400, turma 2, e repetimos até a turma 6.
+052| Os bilhetes já estão prontos, então isso só muda a lista, mais nada.
+053| Cada turma recebe um envelope com bilhetes, lista e uma folha de regras.
+054| São quatro regras, e cabem em meia página.
+055| Anotar o comprador na lista, na hora da venda.
+056| Entregar o dinheiro toda sexta, em envelope fechado, com o valor escrito.
+057| Devolver os bilhetes não vendidos até a véspera do sorteio.
+058| E, na dúvida, perguntar. O contato de quem organiza está no fim da folha.
+059| As listas têm contatos de pessoas. Guarde em lugar fechado.
+060| Depois do sorteio e da entrega dos prêmios, destrua as listas.
+061| Nas duas semanas seguintes, é vender. Um cartaz na entrada ajuda muito.
+062| O site também faz cartazes, com os mesmos prêmios e a mesma data.
+063| Combine com a direção onde dá para vender: no portão, na festa, na reunião.
+064| Toda sexta, a associação soma os envelopes e atualiza um quadro.
+065| O quadro mostra quanto falta para a visita, não que turma vendeu mais.
+066| A ideia é todas irem ao planetário, não fazer uma corrida.
+067| No fim da primeira semana, a turma 3 empacou, e a turma 1 esgotou.
+068| Passamos bilhetes de um envelope para o outro? Não.
+069| Se os números mudam de turma, ninguém sabe quem responde por eles.
+070| Melhor a turma 1 ajudar a vender os da turma 3, na mesma lista.
+071| No fim da segunda semana, só faltam os últimos bilhetes.
+072| Na véspera do sorteio, os envelopes voltam. É hora de fechar.
+073| As turmas 1 e 4 venderam tudo. As outras quatro devolveram bilhetes.
+074| Anotamos os números que sobraram, em intervalos, e contamos: são 150.
+075| Então foram vendidos 1050. Vamos ver se o dinheiro bate.
+076| Em {t:web_reconciliar_titulo} colocamos o preço, os vendidos e o caixa.
+077| Bateu: 1050 euros. Tirando os 120 de custos, sobram 930.
+078| A visita está paga, com 30 euros de folga.
+079| A lista dos bilhetes não vendidos fica à vista, antes do sorteio.
+080| Assim ninguém pode dizer que um número foi tirado depois.
+081| Chegou o dia. No pátio há um notebook, uma caixa de som e muita gente.
+082| Abrimos a página {t:web_sorteio} e colocamos de 1 até 1200.
+083| Em {t:web_saltar} colocamos os 150 que ninguém comprou.
+084| Vamos começar pelo terceiro prêmio e terminar no primeiro, a bicicleta.
+085| Queremos três momentos, um por prêmio. Então ativamos esta opção:
+086| {t:web_sorteio_premios}.
+087| A escola marcou três horários: quatro, quatro e dez, e quatro e vinte.
+088| Às quatro em ponto, pegamos o código no drand, uma fonte pública.
+089| Ninguém na escola escolhe esse código, e ninguém o conhecia antes.
+090| Sorteamos, e o site lê o número em voz alta, para o pátio todo.
+091| Às quatro e dez, acrescentamos um prêmio, com um código novo.
+092| O primeiro número continua igual, e sai o segundo.
+093| Bilhete que já ganhou não sai de novo.
+094| Às quatro e vinte, o mesmo, para a bicicleta. O pátio inteiro se cala.
+095| Pelo número sabemos a turma, e a lista dela diz para quem ligar.
+096| Em público, diga só o número. O nome fica com quem ganhou.
+097| E diga até quando o prêmio pode ser retirado, como está nas regras.
+098| Depois, copie o link do sorteio e envie para as famílias.
+099| Quem não pôde ir refaz em casa, e vê os mesmos números.
+100| Junte uma linha com o total arrecadado. As famílias gostam de saber.
+101| Se vai fazer a rifa da sua escola, tire uma foto deste calendário.
+102| Semana 1: aval da escola, autorização, preço e quem guarda o dinheiro.
+103| Semana 2: bilhetes com uma numeração só, e um envelope por turma.
+104| Semanas 3 e 4: vender, e contar o dinheiro toda sexta.
+105| Semana 5: devolver, conferir, divulgar o que sobrou e sortear.
+106| O guia para escolas, com mais dicas, está na descrição.
+107| Boa rifa, e boa visita ao planetário.

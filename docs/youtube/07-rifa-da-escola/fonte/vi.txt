@@ -1,0 +1,107 @@
+001| Sáu lớp, chuyến thăm nhà chiếu hình vũ trụ và 900 euro trường không có.
+002| Hội phụ huynh có năm tuần để gom đủ bằng một đợt bốc thăm.
+003| Cái khó không phải vé, mà là sáu lớp cùng bán một lúc
+004| không mất số, không mất tiền, không để trẻ em giữ sổ sách.
+005| Ta theo đợt này từng tuần, đến buổi bốc thăm ở sân trường.
+006| Trường là giả định, nhưng phép tính, thời hạn, danh sách đều dùng được.
+007| Tuần đầu không in gì cả. Chỉ quyết định.
+008| Một: ai cho phép. Trao đổi với ban giám hiệu ngay từ đầu.
+009| Hai: giấy phép. Hỏi chính quyền địa phương xem có cần không.
+010| Quy định tùy nước và loại bốc thăm, trả lời có thể lâu.
+011| Trả lời chậm thì việc bán phải đợi. Không bao giờ ngược lại.
+012| Ba: ai bán. Chỉ người lớn: cha mẹ, ông bà, ai muốn giúp.
+013| Bốn: ai giữ tiền. Hai người, không bao giờ một mình.
+014| Không phải nghi ngờ, mà để bảo vệ người nhận việc.
+015| Năm: giá. Mở {t:web_calculadora} và thử 1 euro.
+016| Xe đạp do cửa hàng tặng. Hai giải kia tốn 80 euro.
+017| Giấy mực thêm 40. Nhập 1200 vé, tức 200 mỗi lớp.
+018| Nhiều gia đình giúp, nên dự tính bán 85 phần trăm.
+019| Đúng 900 euro. Đủ tiền xe và vé vào cửa.
+020| Nếu tính không đủ, sửa ngay đây, đừng giữa lúc đang bán.
+021| Lỡ ế? Bán 120 vé là đã đủ chi phí.
+022| Giờ một lựa chọn tưởng nhỏ mà quyết định ngày bốc thăm.
+023| Trình tạo làm được sê-ri: mỗi lớp một chữ cái, số riêng.
+024| Rất tiện để tách doanh số. Nhưng lớp nào cũng có vé số 1.
+025| Mà trang bốc thăm chỉ bốc số, không bốc chữ.
+026| Ra số 1 thì ai trúng? Sáu gia đình cùng cầm số đó.
+027| Nên ta dùng một dãy số, 1 đến 1200, chia theo khoảng.
+028| Lớp 1 từ 1 đến 200, lớp 2 từ 201 đến 400, cứ thế.
+029| Mỗi số chỉ có một. Nhìn số là biết lớp.
+030| Nhặt được vé rơi ở sân, bạn biết trả cho ai.
+031| Tuần hai làm vé, với một thiết kế của {n:app_nome}.
+032| Có mẫu tên Escola, nghĩa là trường học, đã sẵn cuống.
+033| Chọn 10 vé mỗi tờ: 120 tờ thay vì 240.
+034| Tiêu đề Bốc thăm Thiên văn, ai cũng biết tiền để làm gì.
+035| Gõ tên trường, ba giải, ngày bốc thăm và giá.
+036| Không bao giờ ghi tên trẻ trên vé, cũng không ghi tên người bán.
+037| Những tờ này đi khắp nơi. Tên trường là đủ.
+038| Dùng thiết kế đó và lấy số từ 1 đến 1200.
+039| Giờ đến mẹo tiết kiệm cả buổi chiều: số tối đa mỗi tệp.
+040| Nhập 200, là số vé của một lớp.
+041| Tóm tắt: 1200 số, 6 tệp PDF và 120 tờ giấy.
+042| Sáu lớp, sáu tệp. Mỗi tệp 20 tờ.
+043| Đặt tên, xem kỹ tờ in rồi bấm {t:gerar}.
+044| Đủ sáu tệp, tên tệp ghi các số bên trong.
+045| Gửi mỗi lớp một tệp, hoặc in hết ở một nơi.
+046| Ai in cũng phải chọn “Kích thước thực”, hoặc 100%.
+047| Mỗi lớp cần danh sách. Làm bằng đúng các ô số đó.
+048| Nhập 1 đến 200, đặt tên Lớp 1 và lấy phiếu này:
+049| {t:web_folha_controlo}.
+050| Ra danh sách chỉ gồm số của lớp đó, có chỗ ghi tên, liên hệ.
+051| Đổi thành 201 đến 400, lớp 2, lặp đến lớp 6.
+052| Vé đã làm xong, nên bước này chỉ đổi danh sách.
+053| Mỗi lớp nhận phong bì gồm vé, danh sách và tờ quy tắc.
+054| Có bốn quy tắc, vừa nửa trang.
+055| Ghi người mua vào danh sách ngay lúc bán.
+056| Thứ Sáu nộp tiền, trong phong bì dán kín có ghi số tiền.
+057| Trả lại vé chưa bán chậm nhất hôm trước ngày bốc.
+058| Không rõ thì hỏi. Liên hệ của ban tổ chức ở cuối tờ.
+059| Danh sách có thông tin liên hệ. Cất kỹ, khóa lại.
+060| Bốc thăm và trao giải xong thì hủy chúng.
+061| Hai tuần tiếp là bán. Áp phích ở cổng giúp nhiều.
+062| Trang cũng làm áp phích, cùng giải và cùng ngày.
+063| Thống nhất với trường chỗ bán: cổng, lễ hội, họp phụ huynh.
+064| Thứ Sáu, hội cộng các phong bì và cập nhật bảng.
+065| Bảng ghi còn thiếu bao nhiêu, không ghi lớp nào bán nhiều.
+066| Mục tiêu là cả trường được đi, không phải đua.
+067| Sau một tuần, lớp 3 đứng yên, lớp 1 đã bán hết.
+068| Chuyển vé từ phong bì này sang phong bì kia? Không.
+069| Số đổi lớp thì không ai biết ai chịu trách nhiệm.
+070| Lớp 1 nên giúp bán vé lớp 3, ghi cùng danh sách đó.
+071| Hết tuần hai, chỉ còn vài vé cuối.
+072| Trước ngày bốc, phong bì được nộp lại. Đến lúc chốt.
+073| Lớp 1 và 4 bán hết. Bốn lớp kia trả lại vé.
+074| Ghi số còn thừa theo khoảng rồi đếm: 150 vé.
+075| Vậy đã bán 1050. Xem tiền có khớp không.
+076| Ở {t:web_reconciliar_titulo} nhập giá, số đã bán và tiền quỹ.
+077| Khớp: 1050 euro. Trừ 120 chi phí, còn 930.
+078| Chuyến đi đủ tiền, dư 30 euro.
+079| Danh sách vé chưa bán được dán trước khi bốc.
+080| Vậy không ai nói được số bị bỏ ra sau đó.
+081| Đến ngày. Sân trường có máy tính, loa và rất đông người.
+082| Mở trang {t:web_sorteio} và nhập từ 1 đến 1200.
+083| Ở {t:web_saltar} nhập 150 số không ai mua.
+084| Ta bốc từ giải ba, kết thúc ở giải nhất là xe đạp.
+085| Ta muốn ba khoảnh khắc, mỗi giải một. Nên bật tùy chọn này:
+086| {t:web_sorteio_premios}.
+087| Trường đã báo ba giờ: 4 giờ, 4 giờ 10 và 4 giờ 20.
+088| Đúng 4 giờ, lấy mã từ drand, một nguồn công khai.
+089| Không ai ở trường chọn mã đó, cũng chẳng biết trước.
+090| Bốc, và trang đọc to số cho cả sân nghe.
+091| 4 giờ 10, thêm một giải, với mã mới.
+092| Số đầu giữ nguyên, và ra số thứ hai.
+093| Vé đã trúng không ra lại nữa.
+094| 4 giờ 20, đến lượt xe đạp. Cả sân lặng im.
+095| Nhìn số biết lớp, danh sách cho biết gọi ai.
+096| Trước đám đông chỉ đọc số. Tên tùy người trúng.
+097| Nói cả hạn nhận giải, đúng như quy tắc.
+098| Rồi sao chép liên kết bốc thăm, gửi cho các gia đình.
+099| Ai không đến được làm lại ở nhà, ra đúng các số đó.
+100| Thêm một dòng tổng tiền gom được. Phụ huynh muốn biết.
+101| Định làm ở trường bạn, hãy chụp lại lịch này.
+102| Tuần 1: cho phép, giấy phép, giá và người giữ tiền.
+103| Tuần 2: vé một dãy số, mỗi lớp một phong bì.
+104| Tuần 3 và 4: bán, thứ Sáu nào cũng đếm tiền.
+105| Tuần 5: trả vé, đối chiếu, công bố số thừa, bốc thăm.
+106| Hướng dẫn cho trường học có trong phần mô tả.
+107| Chúc bốc thăm vui, đi thăm vui.
