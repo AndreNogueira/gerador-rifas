@@ -1,0 +1,116 @@
+001| Bu biletin köşesinde bir kare var. Kamerayı ona tutacağım.
+002| Telefon bir sayfa açtı: {t:web_qr_valido} ve bilet numarası.
+003| Bir çekilişteki her bilete böyle bir kodun nasıl konduğunu göreceğiz.
+004| Alıcıya anlatabilmek için sayfanın neyi doğruladığını da.
+005| {n:app_nome} ile, tarayıcıda, hesapsız.
+006| Örneğimiz hayali: bir gezi için 400 bilet satan bir koro.
+007| Sondan başlayalım: alıcının telefonunda açılan sayfa.
+008| İlk satır şunu söyler: {t:web_qr_valido}.
+009| Yani kodu bu site, bu bilet için verdi.
+010| İkinci satır numara. Basılı olanla karşılaştırın: aynı olmalı.
+011| Koçandaki, satıcı tarafındaki numarayla aynı.
+012| Çekilişte seriler varsa numaradan önce harf de çıkar.
+013| Sonra çekilişin adı ve {t:web_qr_id}. Ona geleceğiz.
+014| Ya biri koddaki bir harfi ya da rakamı değiştirirse?
+015| Sayfa başka yanıt verir: {t:web_qr_invalido}.
+016| Her kodda sitenin imzası var. Oynanırsa imza bozulur.
+017| Bu yüzden rastgele yazılan bir numara sitenin kodu sayılmaz.
+018| Sayfa, sitenin 23 dilinden biriyse telefonun dilinde açılır.
+019| Hafiftir de: az çeken bir panayırda bile hızlı açılır.
+020| İlk bileti basınca kendi telefonunuzla deneyin.
+021| Alan hiçbir şey kurmaz, yazmaz. Kamera yeter.
+022| Sonucun altında bir uyarı var, sakince okuyun.
+023| Kod biletin ödendiğini ya da kazandığını kanıtlamaz.
+024| O, düzenleyenin işi ve satış listesinde durur.
+025| Aslı kopyadan da ayırmaz.
+026| Fotokopi ya da yeniden yapılan bilet aynı kodu gösterir.
+027| Bu yüzden kuşkuda kararı düzenleyenler verir.
+028| Çekilişte numarayı koçanla ve listedeki adla karşılaştırın.
+029| Ödül verilene kadar koçanları ve listeyi saklayın.
+030| Artık alıcının telefonunda ne göreceğini biliyorsunuz.
+031| Koronun biletlerini yapalım. Önce tasarım.
+032| QR kodu, tasarım tekrarlanan tek bir biletken çalışır.
+033| Sitenin hazır tasarımları ve Canva'da tek bilet çizenler böyle.
+034| PDF'inizde bütün yaprak hazırsa seçenek görünmez.
+035| O durumda tek bilet dışa aktarıp yaprağı oluşturucu doldursun.
+036| Boyutta kodu şimdiden düşünün: nefes alacak yer ister.
+037| Yaprakta 5 biletle yer bol. 10 ile her şey sıkışır.
+038| Başlık Koro Çekilişi, ödüller ve çekiliş tarihini yazıyoruz.
+039| Ve şuna basıyoruz: {t:web_galeria_usar}.
+040| Numara adımında 1'den 400'e yazıyoruz.
+041| Biraz aşağıda aradığımız kutu var.
+042| Adı {t:web_qr}.
+043| Başka sitede kod yapmanız gerekmez. O iş halledildi.
+044| Kutuyu açınca önizlemede her bilette bir kod çıkar.
+045| Hepsi aynı görünür ama değil: her biri kendi numarasını taşır.
+046| {t:web_qr_posicao} alanında {t:web_precario_auto} boş yer arar.
+047| İsterseniz biletin dört köşesinden birini seçin.
+048| Numaranın olduğu köşeye kocaman bir kod koyunca ne oluyor, bakın.
+049| Site numarayı kapattığını uyarır. Otomatiğe dönüyoruz.
+050| {t:web_qr_tamanho} alanında ne kadar yer tutacağını seçersiniz.
+051| Koronun logosunu da koyarsanız ikisi birbirine değmesin.
+052| Fazla küçükse eski kameralar zor okur.
+053| Fazla büyükse ödüllerin ve tarihin yerini çalar.
+054| Kararsızsanız biraz büyük yapın. Kâğıtta deneyeceğiz.
+055| Sıra bu alanı açıklamakta: {t:web_qr_id}.
+056| Sitenin çekilişiniz için ürettiği sekiz harf ve rakam.
+057| Neye yarar? Aynı kasabada iki yılbaşı çekilişi düşünün.
+058| Biri koronun, biri izcilerin, ikisinde de 25 numaralı bilet var.
+059| Adlar ve numaralar benzer. Kimlik farklı.
+060| Ama yalnız insanlar sizinkini bilirse işe yarar.
+061| Afişe ve koronun sayfasına, görünür yere yazın.
+062| Alıcı ikisini karşılaştırıp aynı çekiliş mi görür.
+063| Güvenli yerde de saklayın, yine gerekebilir.
+064| Bir deste ıslanırsa yalnız o numaraları yeniden oluşturun.
+065| Kodlar aynı çıksın diye aynı ad ve aynı kimlik kullanılmalı.
+066| {t:web_qr_id_novo} düğmesi yenisini yapar. Yalnız başka çekiliş için.
+067| Geriye en önemsiz görünen son adım kaldı.
+068| Dosya adına geldik, burada bir saniye durmak iyi olur.
+069| Bu ad kod sayfasında çekilişin adı olarak görünür.
+070| Alıcının tanıyacağı bir ad yazın: Koro Çekilişi, “deneme 2” değil.
+071| Kodda aksanlar düşer ve ad yirmi harfte kesilir.
+072| Adet için: QR ile istek başına en çok 10 000 numara.
+073| Fazlası için iki istek: 1-10 000, sonrası ikinciye.
+074| İkisinde de aynı ad ve aynı kimlik.
+075| Bizim 400 bundan çok uzak. Basıyoruz: {t:gerar}.
+076| Dosyaları indirip ilkini açıyoruz.
+077| Çıkmadan şuna basıyoruz: {t:web_guardados_guardar}.
+078| QR ve kimlik dahil tüm seçenekler saklanır.
+079| Yalnız bu tarayıcıda, o yüzden kimliği ayrıca not edin.
+080| Ekranda okunan kod kâğıtta okunmayabilir. Hep deneyin.
+081| İlk yaprağı gerçek boyutta, kullanacağınız yazıcıda basın.
+082| Biri eskilerden olan iki telefonla okutun.
+083| Akşam da, şenlikteki ışıkla deneyin.
+084| Sayfadaki numara bilettekiyle aynı mı, bakın.
+085| Okunmuyorsa sırayla üç şeye bakın.
+086| Boyut: oluşturucuda büyütüp deneme yaprağını yine basın.
+087| Mürekkep: dağılmış ya da çok soluk kod okunmaz.
+088| Kesim: makas karenin bir parçasını götürmesin.
+089| Sonrakilerle karşılaştırmak için deneme biletini saklayın.
+090| Matbaaya gidiyorsa bu yaprağı götürüp aynısından prova isteyin.
+091| Kod yalnız insanlar varlığını bilirse işe yarar.
+092| Çoğu kişi kareyi görüp reklam sanır.
+093| Afişe yazın: kamerayı biletinizdeki koda tutun.
+094| Elde bir biletle göstermek de olur. On saniye.
+095| Satıcılara da ne işe yaradığını kısaca anlatmayı öğretin.
+096| Şöyle olabilir: kodun çekilişi yaptığımız siteden çıktığını gösterir.
+097| Kâğıtla karşılaştırmak için numarayı ve çekiliş adını gösterir.
+098| Ödemeyi kanıtlamadığını da söyleyin: o listede.
+099| Kalan iş hep olduğu yerde: koçanlarda ve listede.
+100| Her numarayı kimin aldığı ve kimin ödediği orada yazar.
+101| Aynı kodun işe yaradığı bir yer daha var: {t:web_cartao_titulo}.
+102| Çekilişten sonra site ödül ve numaralı bir sayfa yapar.
+103| Çekilişin adını yazarsanız kartta QR kodu da olur.
+104| Biletlerdeki adı ve kimliği kullanın.
+105| Salondaki herkes kamerayı ekrana tutup numarayı okur.
+106| Ödül yanında fotoğraf için iyi bir an.
+107| Tüm yaprakları yazıcıya yollamadan bir daha bakalım.
+108| QR açık, numarayı, ödülleri ve tarihi kapatmıyor.
+109| Çekilişin adı alıcının bildiği ad.
+110| Kimlik saklandı ve afişe yazıldı.
+111| Numaralar ilkten sona, hiçbiri eksik değil.
+112| Deneme yaprağı iki telefonla okundu.
+113| İzin de tamam. Belediyeye sorun.
+114| Açıklamada oluşturucu ve numaralandırma rehberi bağlantıları var.
+115| Kanalda herkes doğrulayabilsin diye çekiliş videosu da var.
+116| O zamana kadar bol satışlar.

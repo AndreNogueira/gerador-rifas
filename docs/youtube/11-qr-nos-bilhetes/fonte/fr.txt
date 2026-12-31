@@ -1,0 +1,116 @@
+001| Ce billet a un petit carré dans le coin. Je le vise avec l'appareil photo.
+002| Le téléphone a ouvert une page : {t:web_qr_valido} et le numéro du billet.
+003| Dans cette vidéo, on met un tel code sur chaque billet d'une tombola.
+004| Et on voit ce que confirme la page, pour l'expliquer aux acheteurs.
+005| Avec le {n:app_nome}, au navigateur, sans compte.
+006| L'exemple est inventé : une chorale vend 400 billets pour payer un voyage.
+007| Commençons par la fin : la page qui s'ouvre chez l'acheteur.
+008| La première ligne dit {t:web_qr_valido}.
+009| Cela veut dire que ce site a émis le code, pour ce billet.
+010| La deuxième est le numéro. Comparez avec l'imprimé : il doit être le même.
+011| C'est le même numéro que sur le talon, côté vendeur.
+012| S'il y a des séries, la lettre apparaît aussi, avant le numéro.
+013| Puis le nom, et l'{t:web_qr_id}. On y vient.
+014| Et si quelqu'un change une lettre ou un chiffre du code ?
+015| La page répond autrement : {t:web_qr_invalido}.
+016| Chaque code a une signature du site. Le modifier casse la signature.
+017| Un numéro tapé au hasard ne passe pas pour un code du site.
+018| La page s'affiche dans la langue du téléphone, si c'est l'une des 23.
+019| Et elle est légère : elle s'ouvre vite, même avec peu de réseau.
+020| Essayez avec votre téléphone, dès le premier billet imprimé.
+021| L'acheteur n'installe et ne tape rien. L'appareil photo suffit.
+022| Sous le résultat, un avertissement qu'il faut lire attentivement.
+023| Le code ne prouve ni que le billet est payé, ni qu'il a gagné.
+024| Cela relève de l'organisateur, et c'est noté dans la liste des ventes.
+025| Il ne distingue pas non plus l'original d'une copie.
+026| Un billet photocopié, ou refait par un autre, montre le même code.
+027| En cas de doute, c'est donc l'organisation qui décide.
+028| Au tirage, comparez le numéro au talon et au nom de la liste.
+029| Gardez talons et liste jusqu'à la remise du lot.
+030| Vous savez ce qu'affichera le téléphone de l'acheteur.
+031| Faisons les billets de la chorale. D'abord, le dessin.
+032| Le code QR marche quand le modèle est un billet répété sur la feuille.
+033| C'est le cas des dessins du site, ou d'un billet unique fait dans Canva.
+034| Si votre PDF a déjà la feuille entière, l'option n'apparaît pas.
+035| Alors exportez un seul billet et laissez le générateur remplir la feuille.
+036| Pour la taille, pensez déjà au code : il lui faut de l'air.
+037| Avec 5 billets par feuille, il y a de la place. Avec 10, c'est plus serré.
+038| Le titre, Tombola de la Chorale, les lots et la date du tirage.
+039| Et on clique sur {t:web_galeria_usar}.
+040| À l'étape des numéros, on écrit de 1 à 400.
+041| Un peu plus bas, la case qu'on cherche.
+042| Elle s'appelle {t:web_qr}.
+043| Inutile de créer des codes ailleurs. C'est réglé.
+044| On coche, et un code apparaît sur chaque billet dans l'aperçu.
+045| Ils se ressemblent, mais non : chacun porte son propre numéro.
+046| Dans {t:web_qr_posicao}, {t:web_precario_auto} cherche un espace libre.
+047| Sinon, choisissez l'un des quatre coins du billet.
+048| Voyez avec un code énorme, dans le coin où est déjà le numéro.
+049| Le site prévient qu'il cache un numéro. Retour à l'automatique.
+050| Dans {t:web_qr_tamanho}, on décide la place qu'il prend.
+051| Avec aussi le logo de la chorale, vérifiez que les deux ne se touchent pas.
+052| Trop petit, les anciens appareils photo peinent à le lire.
+053| Trop grand, il prend la place des lots et de la date, qui comptent aussi.
+054| Dans le doute, un peu plus grand. On le testera sur papier.
+055| Reste à expliquer ce champ : {t:web_qr_id}.
+056| Huit lettres et chiffres que le site crée pour votre tombola.
+057| À quoi servent-ils ? Imaginez deux tombolas de Noël au même endroit.
+058| Chorale d'un côté, scouts de l'autre, et toutes deux ont le billet 25.
+059| Même nom et numéros proches. L'identifiant est différent.
+060| Mais il faut que les gens sachent lequel est le vôtre.
+061| Écrivez-le sur l'affiche et la page de la chorale, bien visible.
+062| Qui scanne le billet compare les deux et voit si c'est la même tombola.
+063| Et gardez-le en lieu sûr, il peut encore vous servir.
+064| Si une liasse est mouillée, retournez au site et régénérez ces numéros.
+065| Pour des codes identiques, même nom et même identifiant.
+066| Le bouton {t:web_qr_id_novo} en fait un neuf, pour une autre tombola.
+067| Reste la dernière étape, qui paraît la moins importante.
+068| Le nom des fichiers : ici, arrêtons-nous une seconde.
+069| C'est ce nom qui apparaît sur la page du code, comme nom de la tombola.
+070| Un nom reconnaissable : Tombola de la Chorale, pas « essai 2 ».
+071| Le code perd les accents, et le nom est coupé à vingt lettres.
+072| Avec QR, la limite est de 10 000 numéros par demande.
+073| Au-delà, faites deux demandes : de 1 à 10 000, puis la suite.
+074| Dans les deux, même nom et même identifiant.
+075| Nos 400 en sont loin. On clique sur {t:gerar}.
+076| On télécharge les fichiers et on ouvre le premier.
+077| Avant de partir, on clique sur {t:web_guardados_guardar}.
+078| Toutes les options sont gardées, QR et identifiant compris.
+079| Seulement dans ce navigateur : notez aussi l'identifiant ailleurs.
+080| Un code lisible à l'écran peut ne pas l'être sur papier. Testez toujours.
+081| Imprimez la première feuille en taille réelle, sur la bonne imprimante.
+082| Scannez avec deux téléphones différents, dont un ancien.
+083| Essayez aussi le soir, avec la lumière de la fête.
+084| Vérifiez que le numéro affiché est celui imprimé sur le billet.
+085| Si la lecture échoue, voyez trois choses, dans cet ordre.
+086| La taille : agrandissez au générateur et réimprimez le test.
+087| L'encre : un code baveux ou trop pâle ne se lit pas.
+088| Et la coupe : les ciseaux ne doivent pas entamer le carré.
+089| Gardez ce billet test, pour comparer avec les suivants.
+090| Chez un imprimeur, apportez cette feuille et demandez une épreuve pareille.
+091| Le code n'est utile que si les gens savent qu'il est là.
+092| Beaucoup voient le carré et pensent à de la publicité.
+093| Sur l'affiche : visez le code de votre billet avec l'appareil photo.
+094| Montrez aussi comment, billet en main. Dix secondes.
+095| Et apprenez aux vendeurs à dire, en peu de mots, à quoi ça sert.
+096| Par exemple : ce code vient bien du site où on a fait la tombola.
+097| Il montre aussi le numéro et le nom, à comparer avec le papier.
+098| Et précisez qu'il ne prouve pas le paiement : c'est dans la liste.
+099| Le reste du travail est toujours là : les talons et la liste.
+100| C'est là qu'on écrit qui a acheté chaque numéro et qui a payé.
+101| Le même code sert encore ailleurs : la {t:web_cartao_titulo}.
+102| Après le tirage, le site fait une page avec le lot et le numéro.
+103| Avec le nom de la tombola, la carte porte aussi le code QR.
+104| Même nom et même identifiant que sur les billets.
+105| Dans la salle, on vise l'écran et on lit le numéro sur son téléphone.
+106| Un bon moment pour la photo, avec le lot à côté.
+107| Vérifions, avant d'envoyer toutes les feuilles à l'imprimante.
+108| Le QR est activé et ne cache ni numéro, ni lots, ni date.
+109| Le nom de la tombola est celui que connaît l'acheteur.
+110| L'identifiant est gardé et écrit sur l'affiche.
+111| Les numéros vont du premier au dernier, sans trou.
+112| La feuille test a été lue par deux téléphones.
+113| Et l'autorisation est réglée. Demandez à la mairie.
+114| La description a les liens du générateur et du guide de numérotation.
+115| Sur la chaîne, une vidéo sur le tirage, pour que chacun puisse vérifier.
+116| D'ici là, bonnes ventes.

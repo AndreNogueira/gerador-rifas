@@ -1,0 +1,109 @@
+001| Wann ist es? Wo ist es? Und gibt es das auch am Samstag?
+002| Wer ein Fest organisiert, beantwortet das dutzende Male am Tag.
+003| Zwei Blätter antworten für Sie: ein Plakat und ein Zeitplan.
+004| Das Plakat lockt die Leute. Der Plan sagt, was wann los ist.
+005| Beides machen wir mit dem {n:app_nome}, im Browser, ohne Konto.
+006| Das Beispiel ist erfunden: ein dreitägiger Büchermarkt einer Bibliothek.
+007| Vor dem Computer: eine Liste mit allem, was passieren wird.
+008| Zu jedem Punkt vier Antworten: was, welcher Tag, wann und wo.
+009| Fragen Sie jede Gruppe, wie viel Zeit sie zum Auf- und Abbauen braucht.
+010| Diese Zeit wird fast immer vergessen und verzögert den ganzen Nachmittag.
+011| Fehlt eine Antwort, rufen Sie gleich an, wer sie weiß.
+012| Eine Zeile mit Bleistift ändert man leichter als dreißig Plakate.
+013| Unser Markt hat zwei Orte: den Saal und den Garten.
+014| Es gibt Vorlesestunde, Workshop, Konzert und die Tombolaziehung.
+015| Wir fangen mit dem Plan an, denn er zeigt, ob das Programm aufgeht.
+016| Erst dann nehmen wir das Beste daraus fürs Plakat.
+017| Die Seite heißt {t:web_calendario_titulo}.
+018| Erste Wahl: eine Musterwoche oder Tage mit Datum.
+019| Die Musterwoche ist für Wiederkehrendes, etwa das Vereinstraining.
+020| Der Markt ist einmalig, also wählen wir Tage mit Datum.
+021| Kann sich noch was ändern? Trotzdem anfangen: Alles lässt sich korrigieren.
+022| Drei Daten einstellen: Freitag, Samstag und Sonntag.
+023| Brauchen Sie mehr, gibt es {t:web_calendario_mais_dia}.
+024| Mit Wochentag, damit niemand sich verliest.
+025| Jeder Tag kann einen Namen haben. Freitag ist Schultag.
+026| Ist ein Tag Feiertag, markiert dieses Kästchen: nichts los.
+027| Nun die Aktivitäten. Zuerst die Vorlesestunde, zehn bis elf, im Garten.
+028| Sie ist an allen drei Tagen, also haken wir alle drei an.
+029| Das Ende ist optional, hilft aber Eltern beim Abholen.
+030| Einmal tippen, dreimal erscheinen. Das ist der große Vorteil dieser Seite.
+031| Rechts entsteht beim Tippen das Blatt.
+032| Mit {t:web_calendario_mais_atividade} kommt der Samstagsworkshop dazu.
+033| Uhrzeit noch offen? Dann reicht vormittags oder nachmittags.
+034| Wir wissen sie: 15 bis 17 Uhr, im Saal.
+035| Jetzt das Konzert, auch Samstag, halb fünf, im Saal.
+036| Und hier eine Warnung: Workshop und Konzert überschneiden sich am Ort.
+037| Im Saal wäre ein Workshop mit Scheren und eine Band beim Soundcheck.
+038| Auf dem Zettel war das niemandem aufgefallen.
+039| Wir verschieben das Konzert auf halb sechs, und die Warnung verschwindet.
+040| Eine halbe Stunde dazwischen, für Tische und Instrumente.
+041| Die Warnung kommt nur, wenn der Ort in beiden gleich geschrieben ist.
+042| Legen Sie die Ortsnamen jetzt fest und ändern Sie sie nicht mittendrin.
+043| Zuletzt die Tombolaziehung, Sonntag um sechs Uhr abends.
+044| Wir aktivieren {t:web_calendario_destaque}: den Moment will keiner verpassen.
+045| Wir wählen ein Design und den Titel: Büchermarkt.
+046| Bei {t:web_calendario_disposicao} gibt es zwei Arten, das Programm zu ordnen.
+047| Die Liste zeigt Tag für Tag. Sie liest sich wie eine Speisekarte.
+048| Das Raster stellt die Tage nebeneinander, die Zeiten von oben nach unten.
+049| Bei wenig Programm ist die Liste klarer. Bei viel hilft das Raster.
+050| Wir haben wenig, also bleibt es bei der Liste.
+051| Nun das Papier, und das hängt davon ab, wo das Blatt hinkommt.
+052| A3 an den Eingang. A5 passt in jede Besucherhand.
+053| Endzeit oder Ort lassen sich ausblenden, wenn es zu voll wird.
+054| Vor dem Speichern das Programm jemandem laut vorlesen.
+055| Was die Augen übersehen, hören die Ohren.
+056| Fertig. Wir klicken auf {t:web_precario_pdf} und speichern die Datei.
+057| Kurz für alle, die kein Fest haben, sondern einen festen Stundenplan.
+058| Sportverein, Jugendgruppe, Tagesstätte oder Musikschule.
+059| Wählen Sie {c:web_calendario_semana_tipo}: statt Daten gibt es Wochentage.
+060| Die Jüngsten trainieren Montag, Mittwoch und Freitag um halb sieben.
+061| Die Älteren dienstags und donnerstags, eine Stunde später.
+062| Zwei Einträge, und die Woche steht.
+063| Hier schlägt das Raster die Liste: freie Zeiten sieht man sofort.
+064| Im September drucken, bis zum Sommer an der Wand.
+065| Zurück zum Büchermarkt.
+066| Nun das Plakat, und hier gilt: wenig sagen.
+067| Man will das ganze Programm kopieren. Lassen Sie das.
+068| Passanten schauen drei Sekunden: was, wann und wo.
+069| Das sind die vier ersten Felder: Titel, Untertitel, Datum und Uhrzeit, Ort.
+070| Ohne Eingabe zeigt die Seite ein Beispiel. Nicht aus Versehen drucken.
+071| Büchermarkt. Talbibliothek. Freitag bis Sonntag, 10 bis 19 Uhr.
+072| Bei {c:web_cartaz_programa} nur drei Dinge, die am meisten Leute bringen.
+073| Vorlesestunde, Konzert und Ziehung, jeweils mit Uhrzeit.
+074| Der Rest hängt am Eingang. Das Plakat muss nicht alles sagen.
+075| In eine freie Zeile, was alle fragen: Eintritt frei.
+076| Dasselbe Design wie beim Plan, damit man sieht: gleiches Fest.
+077| Beide hängen an derselben Tür.
+078| Sie können die drei Farben ändern und das Logo ergänzen.
+079| Auch ein eigenes Foto als ganzer Hintergrund geht.
+080| Das Foto landet nur in der Datei. Die Seite behält es nicht.
+081| Wählen Sie ein ruhiges Foto, und nur mit Nutzungsrecht.
+082| Bei uns reicht das Design. Wir nehmen das Foto raus.
+083| Noch etwas Kleines, sehr Nützliches: {t:web_cartaz_link}.
+084| Adresse der Bibliotheksseite einfügen, und das Plakat bekommt einen QR-Code.
+085| Bei {t:web_cartaz_link_legenda} steht, was dahintersteckt: ganzes Programm.
+086| So muss sich niemand eine Adresse merken.
+087| Einen Code ohne Erklärung öffnet kaum jemand.
+088| Das Plakat gibt es in A4, A3 oder A2, die Schrift wächst mit.
+089| PDF für den Druck, Bild fürs Handy aufheben.
+090| A4 daheim drucken. A3 und A2 im Copyshop.
+091| Für draußen dickes Papier oder eine Plastikhülle nehmen.
+092| Eins in A4 an eine Tür. Lesbar von der anderen Straßenseite?
+093| Handy auf den Code halten und prüfen, ob die richtige Seite aufgeht.
+094| Testen Sie auf Papier. Am Bildschirm wirkt alles lesbar.
+095| Fragen Sie jemanden Unbeteiligtes, wann der Markt ist.
+096| Für soziale Netze und Gruppen: {t:web_precario_imagem}.
+097| Das Bild eine Woche vorher schicken und nochmal am Vortag.
+098| Fünfzehn gut platzierte Plakate schlagen fünfzig beliebige.
+099| Orte, wo Leute stehen bleiben: Bäckerei, Schule, Haltestelle.
+100| Vor dem Aufhängen fragen, ob der Ort eine Erlaubnis braucht.
+101| Klingelt jetzt das Telefon, steht die Antwort schon an der Tür.
+102| Und das war's: ein Plakat, das lockt, ein Plan, der führt.
+103| Erst den Plan machen, auch wenn Sie nur das Plakat zeigen.
+104| Er hat uns das Konzert über dem Workshop gezeigt.
+105| Ändert sich eine Zeit, beide Blätter korrigieren und die aushängenden tauschen.
+106| Nach dem Fest die Plakate abnehmen. Der Ort dankt es Ihnen.
+107| Die Links zu beiden Seiten stehen in der Beschreibung.
+108| Gibt es bei Ihnen Essen? Sehen Sie das Video zu Preisliste und Gutscheinen.
+109| Schönes Fest.

@@ -1,0 +1,116 @@
+001| Este boleto tiene un cuadradito en la esquina. Voy a enfocarlo con la cámara.
+002| El móvil abrió una página que dice {t:web_qr_valido} y el número del boleto.
+003| En este vídeo vemos cómo poner un código así en cada boleto de una rifa.
+004| Y vemos qué confirma esa página, para explicárselo a quien compra.
+005| Usamos el {n:app_nome}, en el navegador, sin crear cuenta.
+006| El ejemplo es inventado: un coro que vende 400 boletos para pagar un viaje.
+007| Empecemos por el final: la página que se abre en el móvil de quien compra.
+008| La primera línea dice {t:web_qr_valido}.
+009| Quiere decir que este sitio emitió el código, para este boleto.
+010| La segunda es el número. Compárelo con el impreso: tienen que ser iguales.
+011| Es el mismo número del talón, del lado de quien vendió.
+012| Si la rifa tiene series, la letra también sale, antes del número.
+013| Luego vienen el nombre de la rifa y el {t:web_qr_id}. Ya llegaremos.
+014| ¿Y si alguien cambia una letra o una cifra en el código?
+015| La página responde de otra manera: {t:web_qr_invalido}.
+016| Cada código lleva una firma del sitio. Si se manipula, la firma se rompe.
+017| Así, un número escrito al azar no pasa por código del sitio.
+018| La página sale en el idioma del móvil, si es uno de los 23 del sitio.
+019| Y es ligera: abre rápido, incluso en una feria con poca cobertura.
+020| Pruébelo con su móvil, cuando tenga el primer boleto impreso.
+021| Quien compra no instala ni escribe nada. Basta la cámara.
+022| Bajo el resultado hay un aviso, y conviene leerlo con calma.
+023| El código no prueba que el boleto se haya pagado, ni que haya ganado.
+024| Eso es cosa de quien organiza, y queda en la lista de ventas.
+025| Tampoco distingue el original de una copia.
+026| Un boleto fotocopiado, o rehecho por otra persona, muestra el mismo código.
+027| Por eso, ante la duda, decide la organización.
+028| En el sorteo, compare el número con el talón y con el nombre de la lista.
+029| Guarde los talones y la lista hasta que el premio esté entregado.
+030| Ya sabe lo que saldrá en el móvil de quien compra.
+031| Vamos a hacer los boletos del coro. Primero, el diseño.
+032| El código QR funciona cuando la plantilla es un boleto repetido en la hoja.
+033| Es el caso de los diseños del sitio y de un solo boleto hecho en Canva.
+034| Si su PDF ya trae la hoja entera montada, la opción no aparece.
+035| En ese caso, exporte un solo boleto y que el generador llene la hoja.
+036| En cuanto al tamaño, piense ya en el código: necesita espacio para respirar.
+037| Con 5 boletos por hoja sobra sitio. Con 10, todo queda más apretado.
+038| Escribimos el título, Rifa del Coro, los premios y la fecha del sorteo.
+039| Y pulsamos {t:web_galeria_usar}.
+040| En el paso de los números, escribimos del 1 al 400.
+041| Un poco más abajo está la casilla que buscamos.
+042| Se llama {t:web_qr}.
+043| No hace falta crear códigos en otro sitio. Eso ya está resuelto.
+044| Marcamos la casilla, y en la vista previa sale un código en cada boleto.
+045| Parecen iguales, pero no lo son: cada uno lleva su propio número.
+046| En {t:web_qr_posicao}, la opción {t:web_precario_auto} busca un hueco libre.
+047| Si prefiere, elija una de las cuatro esquinas del boleto.
+048| Vea qué pasa con un código enorme, en la esquina donde ya está el número.
+049| El sitio avisa de que tapa un número. Volvemos al automático.
+050| En {t:web_qr_tamanho} decide cuánto espacio ocupa.
+051| Si pone también el logotipo del coro, vea que ambos quepan sin tocarse.
+052| Demasiado pequeño, y las cámaras antiguas tienen dificultad para leerlo.
+053| Demasiado grande, y quita sitio a los premios y a la fecha, que importan.
+054| Si duda, hágalo un poco más grande. Ahora lo probaremos en papel.
+055| Falta explicar este campo: {t:web_qr_id}.
+056| Son ocho letras y cifras que el sitio crea para su rifa.
+057| ¿Para qué sirven? Imagine dos rifas de Navidad en el mismo pueblo.
+058| Una es del coro, otra de los scouts, y las dos tienen el boleto 25.
+059| Mismo nombre y números parecidos. El identificador es distinto.
+060| Pero eso solo sirve si la gente sabe cuál es el suyo.
+061| Escríbalo en el cartel y en la página del coro, a la vista de todos.
+062| Quien lea el código compara los dos y ve si es la misma rifa.
+063| Y guárdelo en un lugar seguro, porque aún puede necesitarlo.
+064| Si un taco se moja, vuelve al sitio y genera solo esos números.
+065| Para que salgan iguales, use el mismo nombre y el mismo identificador.
+066| El botón {t:web_qr_id_novo} crea uno nuevo. Úselo solo para otra rifa.
+067| Solo falta el último paso, que parece el menos importante.
+068| Llegamos al nombre de los archivos, y aquí conviene parar un segundo.
+069| Es este nombre el que sale en la página del código, como nombre de la rifa.
+070| Ponga un nombre reconocible: Rifa del Coro, y no «prueba 2».
+071| Los acentos se pierden en el código, y el nombre se corta a las veinte letras.
+072| En cantidad, con QR hay un límite de 10 000 números por pedido.
+073| Para más, haga dos pedidos: del 1 al 10 000, y de ahí en adelante.
+074| En los dos, el mismo nombre y el mismo identificador.
+075| Nuestros 400 están muy lejos. Pulsamos {t:gerar}.
+076| Descargamos los archivos y abrimos el primero.
+077| Antes de salir, pulsamos {t:web_guardados_guardar}.
+078| Quedan guardadas todas las opciones, incluidos el QR y el identificador.
+079| Se guarda solo en este navegador, así que anote el identificador aparte.
+080| Un código que se lee en pantalla puede no leerse en papel. Pruebe siempre.
+081| Imprima la primera hoja a tamaño real, en la impresora que usará.
+082| Léalo con dos móviles distintos, uno de ellos antiguo.
+083| Pruébelo también de noche, con la luz que habrá en la fiesta.
+084| Vea que el número de la página es el mismo que el impreso en el boleto.
+085| Si la lectura falla, mire tres cosas, en este orden.
+086| El tamaño: agrándelo en el generador y vuelva a imprimir la prueba.
+087| La tinta: un código emborronado o muy claro no se lee.
+088| Y el corte: las tijeras no pueden llevarse un trozo del cuadrado.
+089| Guarde este boleto de prueba. Sirve para comparar con los que imprima luego.
+090| Si va a una imprenta, lleve esta hoja y pida una prueba igual.
+091| El código solo es útil si la gente sabe que está ahí.
+092| Mucha gente ve el cuadrado y cree que es publicidad.
+093| Ponga en el cartel: apunte la cámara al código de su boleto.
+094| También puede enseñar cómo, con un boleto en la mano. Son diez segundos.
+095| Y enseñe a quien vende a contestar, en pocas palabras, para qué sirve.
+096| Puede ser así: muestra que este código salió del sitio donde hicimos la rifa.
+097| Y muestra el número y el nombre de la rifa, para comparar con el papel.
+098| Y diga también que no prueba el pago: eso está en la lista.
+099| El resto del trabajo sigue donde siempre: en los talones y en la lista.
+100| Ahí queda escrito quién compró cada número y quién ya pagó.
+101| Hay otro sitio donde el mismo código ayuda: la {t:web_cartao_titulo}.
+102| Tras el sorteo, el sitio hace una página con el premio y el número.
+103| Si escribe el nombre de la rifa, la tarjeta lleva también el código QR.
+104| Use el mismo nombre y el mismo identificador de los boletos.
+105| Quien esté en la sala apunta a la pantalla y lee el número en el móvil.
+106| Es un buen momento para la foto, con el premio al lado.
+107| Repasemos, antes de mandar todas las hojas a la impresora.
+108| El QR está activado y no tapa número, premios ni fecha.
+109| El nombre de la rifa es el que conoce quien compra.
+110| El identificador está guardado y escrito en el cartel.
+111| Los números van del primero al último, sin faltar ninguno.
+112| La hoja de prueba se leyó con dos móviles.
+113| Y la licencia está resuelta. Pregunte en su ayuntamiento.
+114| En la descripción está el enlace al generador y a la guía de numeración.
+115| En el canal hay un vídeo sobre el sorteo, para que todos puedan confirmarlo.
+116| Hasta entonces, buenas ventas.

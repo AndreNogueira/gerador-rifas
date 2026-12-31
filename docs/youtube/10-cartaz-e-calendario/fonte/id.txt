@@ -1,0 +1,109 @@
+001| Jam berapa? Di mana? Sabtu juga ada?
+002| Penyelenggara acara menjawabnya puluhan kali sehari.
+003| Dua lembar kertas menjawab untuk Anda: poster dan jadwal.
+004| Poster mengundang orang. Jadwal memberi tahu apa di tiap jam.
+005| Kita buat keduanya di {n:app_nome}, lewat browser, tanpa akun.
+006| Contohnya rekaan: bazar buku perpustakaan selama tiga hari.
+007| Sebelum ke komputer, tulis semua yang akan berlangsung.
+008| Tiap acara, empat jawaban: apa, hari apa, jam berapa, di mana.
+009| Tanya tiap kelompok berapa lama untuk pasang dan bongkar.
+010| Waktu itu hampir selalu terlupa, dan seluruh sore molor.
+011| Kalau ada jawaban kurang, segera telepon yang tahu.
+012| Lebih mudah mengubah coretan pensil daripada tiga puluh poster.
+013| Bazar kita punya dua tempat: aula dan taman.
+014| Ada dongeng, lokakarya, konser, dan pengundian.
+015| Mulai dari jadwal, karena di situ terlihat apakah acaranya jalan.
+016| Baru ambil yang terbaik untuk poster.
+017| Halamannya bernama {t:web_calendario_titulo}.
+018| Pilihan pertama: minggu biasa atau hari bertanggal.
+019| Minggu biasa untuk yang berulang, seperti latihan klub.
+020| Bazar cuma sekali, jadi pilih hari bertanggal.
+021| Kalau acara masih bisa berubah, mulai saja: semua bisa diperbaiki.
+022| Atur tiga tanggal: Jumat, Sabtu, dan Minggu.
+023| Kalau perlu lagi, ada tombol {t:web_calendario_mais_dia}.
+024| Sudah dengan nama harinya, jadi tak salah baca.
+025| Tiap hari bisa diberi nama. Jumat hari sekolah.
+026| Kalau hari libur, kotak ini menandai tak ada kegiatan.
+027| Sekarang kegiatan. Dongeng, jam sepuluh sampai sebelas, di taman.
+028| Berlangsung tiga hari, jadi centang ketiganya di bawah.
+029| Jam selesai opsional, tapi orang tua tahu kapan menjemput anak.
+030| Tulis sekali, muncul tiga kali. Itu keunggulan halaman ini.
+031| Di kanan, lembarnya tersusun sambil Anda mengetik.
+032| Dengan {t:web_calendario_mais_atividade} tambahkan lokakarya Sabtu.
+033| Belum tahu jam pasti? Bisa tulis pagi atau sore saja.
+034| Kita tahu: jam 15 sampai 17, di aula.
+035| Lalu konser, juga Sabtu, setengah lima, di aula.
+036| Muncul peringatan: lokakarya dan konser bentrok di tempat sama.
+037| Aula jadi ada lokakarya gunting dan band memasang alat.
+038| Di kertas, tak ada yang menyadarinya.
+039| Geser konser ke setengah enam, peringatannya hilang.
+040| Ada setengah jam untuk membereskan meja dan menyetem alat.
+041| Peringatan muncul hanya kalau tempatnya ditulis sama persis.
+042| Jadi tetapkan nama tiap tempat sekarang, jangan diubah.
+043| Terakhir, pengundian, Minggu jam enam sore.
+044| Aktifkan {t:web_calendario_destaque}, karena tak boleh terlewat.
+045| Pilih desain dan ketik judulnya: Bazar Buku.
+046| Di {t:web_calendario_disposicao} ada dua cara menyusun acara.
+047| Daftar menampilkan hari demi hari. Seperti membaca menu.
+048| Kisi menjajarkan hari, jamnya dari atas ke bawah.
+049| Sedikit kegiatan, daftar lebih jelas. Banyak, kisi membantu.
+050| Kegiatan kita sedikit, jadi pakai daftar.
+051| Tinggal kertasnya, tergantung akan ditempel di mana.
+052| A3 ditempel di pintu. A5 muat di tangan pengunjung.
+053| Kalau terlalu penuh, sembunyikan jam selesai atau tempat.
+054| Sebelum disimpan, bacakan acaranya ke orang lain.
+055| Salah yang lolos dari mata, tertangkap telinga.
+056| Siap. Klik {t:web_precario_pdf} dan simpan berkasnya.
+057| Sekilas, untuk yang punya jadwal tetap, bukan acara.
+058| Klub, pusat lansia, kelompok pemuda, atau sekolah musik.
+059| Pilih {c:web_calendario_semana_tipo}: tanggal jadi nama hari.
+060| Latihan junior Senin, Rabu, dan Jumat, setengah tujuh.
+061| Senior Selasa dan Kamis, satu jam lebih lambat.
+062| Cukup dua kegiatan, seminggu beres.
+063| Di sini kisi lebih unggul: jam kosong langsung terlihat.
+064| Cetak bulan September, tempel sampai musim panas.
+065| Kembali ke bazar buku.
+066| Sekarang poster, aturannya beda: katakan sedikit.
+067| Godaannya menyalin seluruh acara. Jangan.
+068| Orang lewat melihat tiga detik: apa, kapan, di mana.
+069| Itu empat kolom pertama: judul, subjudul, waktu, dan tempat.
+070| Kalau kosong, muncul contoh. Jangan sampai ikut tercetak.
+071| Bazar Buku. Perpustakaan Lembah. Jumat–Minggu, jam 10–19.
+072| Di {c:web_cartaz_programa} isi tiga yang paling menarik.
+073| Dongeng, konser, dan pengundian, masing-masing dengan jam.
+074| Sisanya ada di jadwal di pintu. Poster tak perlu semua.
+075| Di satu baris bebas, tulis: masuk gratis.
+076| Pilih desain sama dengan jadwal, agar terlihat satu acara.
+077| Kedua lembar akan berdampingan di pintu yang sama.
+078| Bisa ubah tiga warna dan tambah logo penyelenggara.
+079| Bisa juga foto sendiri menutupi seluruh latar.
+080| Foto hanya masuk ke berkas. Situs tidak menyimpannya.
+081| Pilih yang sederhana, dan hanya jika diizinkan.
+082| Untuk kita, desainnya cukup. Fotonya dibuang.
+083| Satu hal kecil tapi berguna: {t:web_cartaz_link}.
+084| Tempel alamat halaman perpustakaan, poster dapat kode QR.
+085| Di {t:web_cartaz_link_legenda} tulis isinya: acara lengkap.
+086| Yang mau tahu lebih tak perlu menghafal alamat.
+087| Kode tanpa penjelasan nyaris tak ada yang buka.
+088| Poster tersedia A4, A3, atau A2, hurufnya ikut membesar.
+089| Simpan PDF untuk cetak dan gambar untuk ponsel.
+090| A4 cetak di rumah. A3 dan A2 di tempat fotokopi.
+091| Kalau di luar, pakai kertas tebal atau sampul plastik.
+092| Cetak A4, tempel di pintu. Terbaca dari seberang jalan?
+093| Pindai kodenya dan pastikan membuka halaman yang benar.
+094| Uji di kertas. Di layar semua tampak terbaca.
+095| Minta orang di luar panitia menyebut kapan bazarnya.
+096| Untuk medsos dan grup, pakai {t:web_precario_imagem}.
+097| Kirim gambar seminggu sebelumnya dan sehari sebelumnya.
+098| Lima belas poster di tempat pas lebih baik dari lima puluh acak.
+099| Pilih tempat orang berhenti: toko roti, sekolah, halte.
+100| Sebelum menempel di jalan, tanya apakah perlu izin.
+101| Kini saat telepon berbunyi, jawabannya sudah di pintu.
+102| Selesai: poster mengundang, jadwal menuntun.
+103| Buat jadwal dulu, meski hanya akan pasang poster.
+104| Jadwallah yang menunjukkan konser menimpa lokakarya.
+105| Kalau jam berubah, perbaiki keduanya dan ganti yang ditempel.
+106| Usai acara, copot posternya. Warga berterima kasih.
+107| Tautan kedua halaman ada di deskripsi.
+108| Ada makanan? Tonton video daftar harga dan kupon.
+109| Selamat berpesta.

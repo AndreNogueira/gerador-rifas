@@ -1,0 +1,109 @@
+001| La ce oră e? Unde e? Și sâmbătă se ține?
+002| Cine organizează o serbare răspunde la asta de zeci de ori pe zi.
+003| Două foi răspund în locul tău: un afiș și un calendar.
+004| Afișul cheamă lumea. Calendarul spune ce e la fiecare oră.
+005| Le facem pe amândouă în {n:app_nome}, în browser, fără cont.
+006| Exemplul e inventat: târgul de carte al unei biblioteci, de trei zile.
+007| Înainte de calculator, fă o listă cu tot ce se va întâmpla.
+008| Pentru fiecare, patru răspunsuri: ce, în ce zi, la ce oră și unde.
+009| Întreabă fiecare grup cât îi ia să pregătească și să strângă.
+010| Timpul ăsta se uită aproape mereu și întârzie toată după-amiaza.
+011| Dacă lipsește un răspuns, sună chiar acum pe cine îl știe.
+012| Mai ușor schimbi un rând cu creionul decât treizeci de afișe.
+013| Târgul nostru are două locuri: auditoriul și grădina.
+014| Sunt povești, un atelier, un concert și tragerea tombolei.
+015| Începem cu calendarul, pentru că arată dacă programul merge.
+016| Abia apoi luăm din el ce e mai bun pentru afiș.
+017| Pagina se numește {t:web_calendario_titulo}.
+018| Prima alegere: o săptămână tip sau zile cu dată.
+019| Săptămâna tip e pentru ce se repetă, ca antrenamentele unui club.
+020| Târgul e o singură dată, deci alegem zile cu dată.
+021| Dacă programul se mai poate schimba, începe oricum: totul se corectează.
+022| Punem cele trei date: vineri, sâmbătă și duminică.
+023| Dacă îți trebuie mai multe, ai butonul {t:web_calendario_mais_dia}.
+024| Apar cu ziua săptămânii, ca să nu greșească nimeni.
+025| Fiecare zi poate avea un nume. Vineri e ziua școlilor.
+026| Dacă o zi e liberă, căsuța asta arată că nu e nimic.
+027| Activitățile. Întâi poveștile, de la zece la unsprezece, în grădină.
+028| Sunt în toate trei zilele, deci le bifăm aici jos.
+029| Sfârșitul e opțional, dar părinții știu când să vină după copii.
+030| Scrii o dată și apare de trei ori. Marele avantaj al paginii.
+031| În dreapta, foaia se compune în timp ce scrii.
+032| Cu {t:web_calendario_mais_atividade} punem atelierul de sâmbătă.
+033| Dacă nu știi ora, poți scrie doar dimineața sau după-amiaza.
+034| Noi știm: de la 15 la 17, în auditoriu.
+035| Urmează concertul, tot sâmbătă, la patru și jumătate, tot acolo.
+036| Și apare un avertisment: atelierul și concertul se suprapun în același loc.
+037| Un atelier cu foarfeci și o trupă care își pune sunetul.
+038| Pe hârtie nu observase nimeni.
+039| Mutăm concertul la cinci și jumătate și avertismentul dispare.
+040| Rămâne o jumătate de oră, de strâns mesele și acordat instrumentele.
+041| Avertismentul apare doar dacă scrii locul la fel la amândouă.
+042| Hotărăște acum cum se numește fiecare loc și nu schimba pe parcurs.
+043| La final, tragerea tombolei, duminică la șase seara.
+044| Activăm {t:web_calendario_destaque}: nimeni nu vrea s-o rateze.
+045| Alegem un model și scriem titlul: Târgul de Carte.
+046| La {t:web_calendario_disposicao} sunt două feluri de a așeza programul.
+047| Lista arată o zi după alta. Se citește ca un meniu.
+048| Grila pune zilele alături și orele de sus în jos.
+049| La puține activități, lista e mai clară. La multe, ajută grila.
+050| Târgul nostru are puține, așa că rămânem la listă.
+051| Mai alegem hârtia, după locul unde va sta foaia.
+052| În A3 merge la intrare. În A5 încape în mâna fiecărui vizitator.
+053| Poți ascunde ora de final sau locul, dacă foaia e prea plină.
+054| Înainte să salvezi, citește programul cu voce tare cuiva.
+055| Greșelile pe care ochii nu le mai văd, urechile le prind.
+056| Gata. Apăsăm {t:web_precario_pdf} și salvăm fișierul.
+057| O paranteză, pentru cine are un orar fix, nu o serbare.
+058| Un club, o cateheză, un centru de zi sau o școală de muzică.
+059| Alege {c:web_calendario_semana_tipo}: zile în loc de date.
+060| Cei mici se antrenează luni, miercuri și vineri, la 18:30.
+061| Cei mari, marți și joi, cu o oră mai târziu.
+062| Scrii două activități și săptămâna e gata.
+063| Aici grila câștigă: se văd imediat orele libere.
+064| Se tipărește în septembrie și stă pe perete până la vară.
+065| Să revenim la târgul de carte.
+066| Acum afișul, și aici regula e alta: spui puțin.
+067| Tentația e să copiezi tot programul. N-o face.
+068| Cine trece se uită trei secunde. Trebuie să afle ce, când și unde.
+069| Sunt primele patru câmpuri: titlu, subtitlu, data și ora, locul.
+070| Dacă nu scrii nimic, apare un exemplu. Nu îl tipări din greșeală.
+071| Târgul de Carte. Biblioteca Văii. De vineri până duminică, 10–19.
+072| La {c:web_cartaz_programa} punem doar trei lucruri, cele care atrag.
+073| Poveștile, concertul și tragerea, fiecare cu ora lui.
+074| Restul e în calendar, la intrare. Afișul nu trebuie să spună tot.
+075| Și pe un rând liber, întrebarea cea mai deasă: intrare liberă.
+076| Alege modelul calendarului, să se vadă că e aceeași serbare.
+077| Cele două foi vor sta pe aceeași ușă.
+078| Poți schimba cele trei culori și adăuga sigla organizatorului.
+079| Poți pune și o poză a ta peste tot fundalul.
+080| Poza intră doar în fișier. Site-ul nu o păstrează.
+081| Alege una cu puține detalii și doar dacă ai voie s-o folosești.
+082| La noi ajunge modelul. Scoatem poza.
+083| Mai e ceva mic și foarte util: {t:web_cartaz_link}.
+084| Lipim adresa bibliotecii și afișul primește un cod QR.
+085| La {t:web_cartaz_link_legenda} spunem ce e acolo: programul complet.
+086| Așa, cine vrea mai mult nu trebuie să țină minte adresa.
+087| Un cod fără explicație nu-l deschide aproape nimeni.
+088| Afișul iese în A4, A3 sau A2, iar scrisul crește cu hârtia.
+089| Păstrează PDF-ul pentru tipar și imaginea pentru telefon.
+090| A4 se tipărește acasă. A3 și A2, la un centru de copiere.
+091| Afară, cere hârtie groasă sau pune foaia într-o folie de plastic.
+092| Lipește unul A4 pe o ușă. Se citește de peste stradă?
+093| Îndreaptă telefonul spre cod și verifică dacă deschide pagina bună.
+094| Fă testul pe hârtie. Pe ecran totul pare lizibil.
+095| Roagă pe cineva din afară să-ți spună când e târgul.
+096| Pentru rețele și grupuri, folosește {t:web_precario_imagem}.
+097| Trimite imaginea cu o săptămână înainte și din nou în ajun.
+098| Cincisprezece afișe bine puse bat cincizeci la întâmplare.
+099| Alege locuri unde lumea se oprește: brutăria, școala, stația.
+100| Înainte să lipești pe stradă, întreabă dacă acolo trebuie aprobare.
+101| Acum, când sună telefonul, răspunsul e deja pe ușă.
+102| Și gata: un afiș care cheamă, un calendar care îndrumă.
+103| Fă întâi calendarul, chiar dacă arăți doar afișul.
+104| El ne-a arătat concertul suprapus peste atelier.
+105| Dacă se schimbă o oră, corectează ambele foi și înlocuiește-le.
+106| După serbare, dă jos afișele. Localitatea îți mulțumește.
+107| Linkurile spre cele două pagini sunt în descriere.
+108| Dacă e și mâncare, vezi videoclipul cu lista de prețuri și bonurile.
+109| Spor la serbare.

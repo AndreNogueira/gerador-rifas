@@ -1,0 +1,109 @@
+001| Hoe laat is het? Waar is het? En is het zaterdag ook?
+002| Wie een feest organiseert, hoort dat tientallen keren per dag.
+003| Twee bladen antwoorden voor je: een affiche en een programma.
+004| De affiche trekt mensen. Het programma zegt wat er wanneer is.
+005| We maken beide in de {n:app_nome}, in de browser, zonder account.
+006| Ons voorbeeld is verzonnen: een driedaagse boekenmarkt van een bibliotheek.
+007| Maak vóór de computer een lijst van alles wat er gebeurt.
+008| Bij elk punt vier antwoorden: wat, welke dag, hoe laat en waar.
+009| Vraag elke groep hoeveel tijd ze nodig heeft om op te bouwen en af te breken.
+010| Die tijd wordt bijna altijd vergeten en vertraagt de hele middag.
+011| Ontbreekt een antwoord, bel meteen wie het weet.
+012| Een potloodregel wijzigen is makkelijker dan dertig affiches.
+013| Onze markt heeft twee plekken: de zaal en de tuin.
+014| Er is voorleesuur, een workshop, een concert en de loterijtrekking.
+015| We beginnen met het programma, want dat toont of het klopt.
+016| Pas daarna halen we er het beste uit voor de affiche.
+017| De pagina heet {t:web_calendario_titulo}.
+018| Eerste keuze: een standaardweek of dagen met datum.
+019| De standaardweek is voor wat terugkomt, zoals clubtrainingen.
+020| De markt is eenmalig, dus kiezen we dagen met datum.
+021| Kan het nog veranderen? Begin toch: hier corrigeer je alles.
+022| We zetten de drie data: vrijdag, zaterdag en zondag.
+023| Heb je er meer nodig, dan is er {t:web_calendario_mais_dia}.
+024| Met de weekdag erbij, zodat niemand zich vergist.
+025| Elke dag kan een naam hebben. Vrijdag is schooldag.
+026| Is een dag een feestdag, dan zegt dit vakje dat er niets is.
+027| Nu de activiteiten. Eerst het voorleesuur, tien tot elf, in de tuin.
+028| Het is alle drie de dagen, dus vinken we ze hier aan.
+029| Het einduur is optioneel, maar helpt ouders bij het ophalen.
+030| Eén keer typen, drie keer zichtbaar. Dat is het grote voordeel hier.
+031| Rechts ontstaat het blad terwijl je typt.
+032| Met {t:web_calendario_mais_atividade} voegen we de workshop van zaterdag toe.
+033| Weet je het uur nog niet, zeg dan alleen voor- of namiddag.
+034| Wij weten het: 15 tot 17 uur, in de zaal.
+035| Nu het concert, ook zaterdag, half vijf, in de zaal.
+036| En hier een waarschuwing: workshop en concert overlappen op dezelfde plek.
+037| De zaal zou een workshop met scharen en een opbouwende band hebben.
+038| Op papier had niemand dat gezien.
+039| We zetten het concert om half zes en de waarschuwing verdwijnt.
+040| Een half uur ertussen, om tafels te ruimen en te stemmen.
+041| De waarschuwing komt alleen als de plek identiek geschreven is.
+042| Beslis dus nu hoe elke plek heet, en verander dat niet meer.
+043| Tot slot de loterijtrekking, zondag om zes uur 's avonds.
+044| We zetten {t:web_calendario_destaque} aan: dat moment wil niemand missen.
+045| We kiezen een ontwerp en typen de titel: Boekenmarkt.
+046| Bij {t:web_calendario_disposicao} zijn er twee manieren om te ordenen.
+047| De lijst toont dag na dag. Ze leest als een menukaart.
+048| Het raster zet dagen naast elkaar en uren van boven naar onder.
+049| Bij weinig activiteiten is de lijst helderder, bij veel het raster.
+050| Wij hebben er weinig, dus houden we de lijst.
+051| Nu het papier, dat hangt af van waar het blad komt.
+052| A3 bij de ingang. A5 past in de hand van elke bezoeker.
+053| Je kunt het einduur of de plek verbergen als het te vol wordt.
+054| Lees het programma voor het bewaren hardop aan iemand voor.
+055| Wat de ogen niet meer zien, horen de oren.
+056| Klaar. We klikken op {t:web_precario_pdf} en bewaren het bestand.
+057| Even tussendoor, voor wie geen feest heeft maar een vast rooster.
+058| Een sportclub, jeugdgroep, dagcentrum of muziekschool.
+059| Kies {c:web_calendario_semana_tipo}: in plaats van data krijg je weekdagen.
+060| De jongsten trainen maandag, woensdag en vrijdag om half zeven.
+061| De ouderen dinsdag en donderdag, een uur later.
+062| Twee activiteiten typen en de week is klaar.
+063| Hier wint het raster van de lijst: vrije uren zie je meteen.
+064| Print in september en het hangt tot de zomer.
+065| Terug naar de boekenmarkt.
+066| Nu de affiche, en hier geldt iets anders: zeg weinig.
+067| Je wilt het hele programma overnemen. Doe het niet.
+068| Voorbijgangers kijken drie seconden: wat, wanneer en waar.
+069| Dat zijn de vier eerste velden: titel, ondertitel, datum en uur, plek.
+070| Typ je niets, dan staat er een voorbeeld. Print dat niet per ongeluk.
+071| Boekenmarkt. Bibliotheek De Vallei. Vrijdag tot zondag, 10 tot 19 uur.
+072| Bij {c:web_cartaz_programa} zetten we maar drie dingen, de grootste trekkers.
+073| Voorleesuur, concert en trekking, elk met zijn uur.
+074| De rest hangt bij de ingang. De affiche moet niet alles zeggen.
+075| En op een vrije regel wat iedereen vraagt: gratis toegang.
+076| Kies hetzelfde ontwerp als het programma, dan is het hetzelfde feest.
+077| De twee bladen hangen samen op dezelfde deur.
+078| Je kunt de drie kleuren wijzigen en het logo toevoegen.
+079| Je kunt ook een eigen foto als hele achtergrond gebruiken.
+080| De foto komt alleen in het bestand. De site houdt ze niet.
+081| Kies een rustige foto, en alleen als je ze mag gebruiken.
+082| Bij ons volstaat het ontwerp. We halen de foto weg.
+083| Nog iets kleins maar handigs: {t:web_cartaz_link}.
+084| Plak het adres van de bibliotheeksite erin en de affiche krijgt een QR-code.
+085| Bij {t:web_cartaz_link_legenda} zeggen we wat erachter zit: volledig programma.
+086| Zo hoeft niemand een adres te onthouden.
+087| Een code zonder uitleg opent bijna niemand.
+088| De affiche is er in A4, A3 of A2, en de tekst groeit mee.
+089| Hou de PDF voor de druk en de afbeelding voor de telefoon.
+090| A4 print je thuis. A3 en A2 in een copyshop.
+091| Voor buiten: dik papier of een plastic hoes.
+092| Hang er één op A4 aan een deur. Lees je het van de overkant?
+093| Richt je telefoon op de code en kijk of de juiste pagina opent.
+094| Doe die test op papier. Op het scherm lijkt alles leesbaar.
+095| Vraag iemand die niet meehielp wanneer de markt is.
+096| Voor sociale media en groepen: {t:web_precario_imagem}.
+097| Stuur de afbeelding een week ervoor en nog eens de dag voordien.
+098| Vijftien goed geplaatste affiches verslaan vijftig lukrake.
+099| Kies plekken waar mensen stoppen: bakker, school, bushalte.
+100| Vraag voor het ophangen of daar een toestemming nodig is.
+101| Gaat nu de telefoon, dan staat het antwoord al op de deur.
+102| Klaar: een affiche die roept, een programma dat wijst.
+103| Maak eerst het programma, ook als je alleen de affiche toont.
+104| Dat toonde ons het concert bovenop de workshop.
+105| Verandert een uur, verbeter beide bladen en vervang wat al hangt.
+106| Haal na het feest de affiches weg. Je buurt is dankbaar.
+107| De links naar beide pagina's staan in de beschrijving.
+108| Is er eten op je feest? Bekijk de video over prijslijst en bonnen.
+109| Veel plezier.

@@ -1,0 +1,116 @@
+001| Dit lot heeft een vierkantje in de hoek. Ik richt mijn camera erop.
+002| De gsm toont {t:web_qr_valido} en het lotnummer.
+003| In deze video zetten we zo'n code op elk lot van een loterij.
+004| En we zien wat die pagina bevestigt, om het kopers uit te leggen.
+005| We gebruiken de {n:app_nome}, in de browser, zonder account.
+006| Verzonnen: een koor verkoopt 400 loten voor een reis.
+007| Eerst het einde: de pagina op de gsm van de koper.
+008| Bovenaan staat {t:web_qr_valido}.
+009| Dat betekent: deze site gaf de code uit, voor dit lot.
+010| Daaronder het nummer. Het moet gelijk zijn aan het gedrukte.
+011| Hetzelfde nummer als op de strook bij de verkoper.
+012| Bij series staat de letter ook vóór het nummer.
+013| Dan de naam van de loterij en {t:web_qr_id}. Daar komen we op.
+014| En als iemand een teken in de code verandert?
+015| Dan antwoordt de pagina {t:web_qr_invalido}.
+016| Elke code draagt een handtekening van de site. Knoeien breekt ze.
+017| Een verzonnen nummer gaat dus niet door voor code van de site.
+018| De pagina volgt de taal van de gsm, als die een van de 23 is.
+019| En ze is licht: ze opent snel, ook bij zwak bereik.
+020| Probeer het met je eigen gsm zodra het eerste lot geprint is.
+021| De koper installeert en typt niets. De camera volstaat.
+022| Daaronder staat een opmerking die je rustig moet lezen.
+023| De code bewijst niet dat er betaald is of dat het wint.
+024| Dat is voor de organisatie en staat in de verkooplijst.
+025| Ze onderscheidt ook geen origineel van een kopie.
+026| Een kopie of nagemaakt lot toont dezelfde code.
+027| Bij twijfel beslist de organisatie.
+028| Bij de trekking vergelijk je nummer, strook en naam op de lijst.
+029| Bewaar stroken en lijst tot de prijs is uitgereikt.
+030| Je weet nu wat er op de gsm van de koper komt.
+031| Maken we de koorloten. Eerst het ontwerp.
+032| De QR-code werkt bij een sjabloon met één herhaald lot.
+033| Dat geldt voor de ontwerpen van de site en een enkel lot uit Canva.
+034| Bevat je PDF al een vol vel, dan verschijnt de optie niet.
+035| Exporteer dan één lot en laat de generator het vel vullen.
+036| Denk bij het formaat al aan de code: die heeft ruimte nodig.
+037| Met 5 per vel is er ruimte genoeg, met 10 wordt het krap.
+038| We typen de titel, Koorloterij, de prijzen en de datum.
+039| En klikken op {t:web_galeria_usar}.
+040| Bij de nummers typen we 1 tot 400.
+041| Wat lager staat het vakje dat we zoeken.
+042| Het heet {t:web_qr}.
+043| Je hoeft elders geen code te maken. Dat is geregeld.
+044| Vink aan en in het voorbeeld verschijnt op elk lot een code.
+045| Ze lijken gelijk, maar niet: elk draagt zijn eigen nummer.
+046| Bij {t:web_qr_posicao} zoekt {t:web_precario_auto} een vrije plek.
+047| Of kies een van de vier hoeken van het lot.
+048| Kijk: een enorme code in de hoek waar al het nummer staat.
+049| De site waarschuwt dat hij een nummer bedekt. Terug naar automatisch.
+050| Bij {t:web_qr_tamanho} kies je hoe groot hij wordt.
+051| Met het koorlogo erbij: passen beide zonder elkaar te raken?
+052| Te klein, en oudere camera's hebben moeite.
+053| Te groot, en hij pakt plek van prijzen en datum.
+054| Bij twijfel iets groter. Straks testen we op papier.
+055| Nog dit veld: {t:web_qr_id}.
+056| Acht letters en cijfers die de site voor je loterij maakt.
+057| Waarvoor? Stel: twee kerstloterijen in hetzelfde dorp.
+058| Een van het koor, een van de scouts, beide met lot 25.
+059| Zelfde naam, gelijke nummers. Het kenmerk verschilt.
+060| Dat werkt alleen als mensen het jouwe kennen.
+061| Zet het op de affiche en op de koorpagina.
+062| Wie scant, vergelijkt en ziet of het dezelfde loterij is.
+063| Bewaar het goed, je kunt het nog nodig hebben.
+064| Wordt een bundel nat, maak dan alleen die nummers opnieuw.
+065| Gebruik voor gelijke codes dezelfde naam en hetzelfde kenmerk.
+066| {t:web_qr_id_novo} geeft een nieuw. Alleen voor een andere loterij.
+067| Nu de laatste stap, die het minst belangrijk lijkt.
+068| De naam van de bestanden: hier even stilstaan.
+069| Die naam verschijnt op de codepagina als naam van de loterij.
+070| Kies een herkenbare naam: Koorloterij, niet ‘test 2’.
+071| Accenten vallen weg in de code, en na twintig tekens stopt de naam.
+072| Met QR geldt een grens van 10 000 nummers per aanvraag.
+073| Meer? Twee aanvragen: 1 tot 10 000, en dan verder.
+074| Beide met dezelfde naam en hetzelfde kenmerk.
+075| Onze 400 zitten daar ver onder. We klikken op {t:gerar}.
+076| We downloaden en openen het eerste bestand.
+077| Voor we weggaan, klikken we op {t:web_guardados_guardar}.
+078| Alle opties zijn bewaard, ook de QR en het kenmerk.
+079| Alleen in deze browser, dus noteer het kenmerk ook elders.
+080| Leesbaar op scherm is niet altijd leesbaar op papier. Test.
+081| Print het eerste vel op ware grootte op de juiste printer.
+082| Scan het met twee gsm's, een ervan een oudere.
+083| Probeer ook 's avonds, met het licht van het feest.
+084| Klopt het nummer op de pagina met het gedrukte?
+085| Lukt scannen niet, kijk dan drie dingen na, in volgorde.
+086| Grootte: maak hem groter en print de test opnieuw.
+087| Inkt: een vlekkerige of bleke code leest niet.
+088| Snede: de schaar mag niets van het vierkant pakken.
+089| Bewaar dit testlot om later te vergelijken.
+090| Naar een drukker? Neem dit vel mee en vraag zo'n proef.
+091| De code helpt alleen als mensen weten dat hij er is.
+092| Velen denken dat het vierkantje reclame is.
+093| Zet op de affiche: richt je camera op de code van je lot.
+094| Je kunt het voordoen met een lot. Tien seconden.
+095| Leer verkopers kort zeggen waarvoor het dient.
+096| Zoiets: deze code komt van de site waarmee we de loterij maakten.
+097| En hij toont nummer en naam, om met het papier te vergelijken.
+098| En zeg dat hij geen betaling bewijst: die staat op de lijst.
+099| De rest blijft waar het was: op stroken en lijst.
+100| Daar staat wie elk nummer kocht en wie betaalde.
+101| Nog een plek waar de code helpt: de {t:web_cartao_titulo}.
+102| Na de trekking maakt de site een pagina met prijs en nummer.
+103| Typ de loterijnaam en de kaart krijgt ook de QR-code.
+104| Gebruik dezelfde naam en hetzelfde kenmerk als op de loten.
+105| Wie in de zaal is, richt de camera en leest het nummer.
+106| Een mooi fotomoment, met de prijs ernaast.
+107| Even nakijken voor alles naar de printer gaat.
+108| De QR staat aan en bedekt geen nummer, prijs of datum.
+109| De naam is die de koper kent.
+110| Het kenmerk is bewaard en staat op de affiche.
+111| De nummers lopen van eerste tot laatste, zonder gaten.
+112| Het testvel is met twee gsm's gescand.
+113| En de vergunning: vraag het bij de gemeente.
+114| In de beschrijving: links naar de generator en de nummergids.
+115| Op het kanaal staat een video over een trekking die iedereen kan nakijken.
+116| Tot dan, veel verkoop.

@@ -1,0 +1,116 @@
+001| Questo biglietto ha un quadratino d'angolo. Ci punto la fotocamera.
+002| Il telefono ha aperto una pagina: {t:web_qr_valido} e il numero del biglietto.
+003| In questo video mettiamo un codice così su ogni biglietto di una lotteria.
+004| E vediamo cosa conferma quella pagina, per spiegarlo a chi compra.
+005| Usiamo il {n:app_nome}, nel browser, senza account.
+006| L'esempio è inventato: un coro vende 400 biglietti per pagare un viaggio.
+007| Partiamo dalla fine: la pagina che si apre a chi compra.
+008| La prima riga dice {t:web_qr_valido}.
+009| Vuol dire che questo sito ha emesso il codice, per questo biglietto.
+010| La seconda è il numero. Lo confronti con quello stampato: dev'essere uguale.
+011| È lo stesso numero della matrice, dalla parte di chi ha venduto.
+012| Se ci sono serie, compare anche la lettera, prima del numero.
+013| Poi il nome. Dopo spieghiamo l'{t:web_qr_id}.
+014| E se qualcuno cambia una lettera o una cifra nel codice?
+015| La pagina risponde diversamente: {t:web_qr_invalido}.
+016| Ogni codice ha una firma del sito. Se lo si tocca, la firma salta.
+017| Così un numero scritto a caso non passa per un codice del sito.
+018| La pagina è nella lingua del telefono, se è una delle 23 del sito.
+019| Ed è leggera: si apre in fretta, anche con poco segnale.
+020| Provi col suo telefono, appena ha il primo biglietto stampato.
+021| Chi compra non installa né scrive nulla. Basta la fotocamera.
+022| Sotto il risultato c'è un avviso, da leggere con calma.
+023| Il codice non prova che il biglietto sia pagato, né che abbia vinto.
+024| Di questo risponde chi organizza, e sta nell'elenco delle vendite.
+025| Non distingue nemmeno l'originale da una copia.
+026| Un biglietto fotocopiato, o rifatto da altri, mostra lo stesso codice.
+027| Perciò, nel dubbio, decide l'organizzazione.
+028| All'estrazione, confronti il numero con la matrice e il nome in elenco.
+029| Conservi matrici ed elenco fino alla consegna del premio.
+030| Ora sa cosa comparirà sul telefono di chi compra.
+031| Facciamo i biglietti del coro. Prima, il disegno.
+032| Il QR funziona se il modello è un solo biglietto ripetuto sul foglio.
+033| È il caso dei disegni del sito e di un solo biglietto fatto in Canva.
+034| Se il suo PDF ha già tutto il foglio montato, l'opzione non compare.
+035| In tal caso esporti un biglietto solo e lasci riempire il generatore.
+036| Sulla misura, pensi già al codice: ha bisogno di spazio.
+037| Con 5 biglietti per foglio c'è posto. Con 10, tutto è più stretto.
+038| Scriviamo il titolo, Lotteria del Coro, i premi e la data.
+039| E clicchiamo su {t:web_galeria_usar}.
+040| Al passo dei numeri, scriviamo da 1 a 400.
+041| Un po' più in basso c'è la casella che cerchiamo.
+042| Si chiama {t:web_qr}.
+043| Non serve creare codici altrove. Ci pensa il sito.
+044| Spuntiamo, e nell'anteprima compare un codice su ogni biglietto.
+045| Sembrano uguali, ma no: ognuno porta il suo numero.
+046| In {t:web_qr_posicao}, {t:web_precario_auto} cerca uno spazio libero.
+047| Se preferisce, scelga uno dei quattro angoli.
+048| Guardi con un codice enorme, nell'angolo dove c'è già il numero.
+049| Il sito avvisa che copre un numero. Torniamo ad automatico.
+050| In {t:web_qr_tamanho} decide quanto spazio occupa.
+051| Con anche il logo del coro, controlli che i due non si tocchino.
+052| Troppo piccolo, e le fotocamere vecchie faticano a leggerlo.
+053| Troppo grande, e ruba posto a premi e data, che contano anche loro.
+054| Nel dubbio, un po' più grande. Lo proveremo su carta.
+055| Resta da spiegare questo campo: {t:web_qr_id}.
+056| Sono otto lettere e cifre che il sito crea per la sua lotteria.
+057| A cosa servono? Immagini due lotterie di Natale nello stesso paese.
+058| Una è del coro, l'altra degli scout, ed entrambe hanno il biglietto 25.
+059| Stesso nome e numeri simili. L'identificativo è diverso.
+060| Ma serve che la gente sappia qual è il suo.
+061| Lo scriva sulla locandina e sulla pagina del coro, ben visibile.
+062| Chi legge il codice confronta i due e vede se è la stessa lotteria.
+063| E lo conservi al sicuro, perché può ancora servire.
+064| Se un blocco si bagna, torna al sito e rigenera quei numeri.
+065| Perché i codici siano uguali, stesso nome e stesso identificativo.
+066| Il pulsante {t:web_qr_id_novo} ne fa uno nuovo, per un'altra lotteria.
+067| Resta l'ultimo passo, che sembra il meno importante.
+068| Siamo al nome dei file, e qui conviene fermarsi un secondo.
+069| È il nome che compare sulla pagina del codice, come nome della lotteria.
+070| Un nome riconoscibile: Lotteria del Coro, non «prova 2».
+071| Gli accenti cadono nel codice, e il nome si taglia a venti lettere.
+072| Con il QR c'è un limite di 10 000 numeri per richiesta.
+073| Oltre, faccia due richieste: da 1 a 10 000, e poi il resto.
+074| In entrambe, stesso nome e stesso identificativo.
+075| I nostri 400 ne sono lontani. Clicchiamo su {t:gerar}.
+076| Scarichiamo i file e apriamo il primo.
+077| Prima di uscire, clicchiamo su {t:web_guardados_guardar}.
+078| Restano salvate tutte le opzioni, QR e identificativo compresi.
+079| Solo in questo browser: annoti l'identificativo anche altrove.
+080| Un codice leggibile a schermo può non esserlo su carta. Provi sempre.
+081| Stampi il primo foglio a dimensioni reali, sulla stampante che userà.
+082| Lo legga con due telefoni diversi, di cui uno vecchio.
+083| Provi anche di sera, con la luce che ci sarà alla festa.
+084| Controlli che il numero sulla pagina sia quello stampato.
+085| Se la lettura fallisce, guardi tre cose, in quest'ordine.
+086| La misura: la ingrandisca nel generatore e ristampi la prova.
+087| L'inchiostro: un codice sbavato o troppo chiaro non si legge.
+088| E il taglio: le forbici non devono portar via un pezzo del quadrato.
+089| Conservi questo biglietto di prova, per confrontarlo con i successivi.
+090| Se va in tipografia, porti il foglio e chieda una prova uguale.
+091| Il codice serve solo se la gente sa che c'è.
+092| Molti vedono il quadrato e pensano sia pubblicità.
+093| Sulla locandina: inquadri il codice del suo biglietto.
+094| Può anche mostrare come, biglietto in mano. Dieci secondi.
+095| E insegni a chi vende a dire, in poche parole, a cosa serve.
+096| Per esempio: mostra che il codice viene dal sito della nostra lotteria.
+097| E mostra numero e nome della lotteria, da confrontare con la carta.
+098| E dica anche che non prova il pagamento: quello è in elenco.
+099| Il resto del lavoro sta dove è sempre stato: matrici ed elenco.
+100| Lì è scritto chi ha comprato ogni numero e chi ha pagato.
+101| C'è un altro posto dove il codice aiuta: la {t:web_cartao_titulo}.
+102| Dopo l'estrazione, il sito fa una pagina con premio e numero.
+103| Se scrive il nome della lotteria, la carta porta anche il QR.
+104| Usi lo stesso nome e lo stesso identificativo dei biglietti.
+105| Chi è in sala inquadra lo schermo e legge il numero sul telefono.
+106| È un buon momento per la foto, con il premio accanto.
+107| Ripassiamo, prima di mandare tutti i fogli in stampa.
+108| Il QR è attivo e non copre numero, premi né data.
+109| Il nome della lotteria è quello che conosce chi compra.
+110| L'identificativo è salvato e scritto sulla locandina.
+111| I numeri vanno dal primo all'ultimo, senza buchi.
+112| Il foglio di prova è stato letto da due telefoni.
+113| E l'autorizzazione è a posto. Chieda in comune.
+114| In descrizione ci sono i link al generatore e alla guida di numerazione.
+115| Sul canale c'è un video sull'estrazione, perché tutti possano verificarla.
+116| Fino ad allora, buone vendite.
