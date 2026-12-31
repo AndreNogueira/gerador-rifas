@@ -73,6 +73,17 @@ test.describe("o gerador, de ponta a ponta", () => {
     expect(f.nome).toBe("Impares - 0001 - 0023.pdf");
   });
 
+  test("com texto no verso, cada folha traz a sua folha do verso e diz-se como imprimir", async ({
+    page,
+  }) => {
+    await prepararFicheiros(page);
+    await page.getByTestId("ate").fill("12");
+    await page.getByTestId("verso").fill("Prémios até 31 de janeiro.\nContacto: 912 345 678");
+    await expect(page.getByTestId("resumo")).toContainText("frente e verso: 3 folhas de papel");
+    await gerarEDescarregar(page, "Verso", "12");
+    await expect(page.getByTestId("imprimir-verso")).toContainText("margem comprida");
+  });
+
   test("várias séries com saltos dão um ZIP com um PDF por série", async ({ page }) => {
     await prepararFicheiros(page);
     await page.getByTestId("ate").fill("10");

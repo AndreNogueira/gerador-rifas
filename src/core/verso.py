@@ -22,13 +22,12 @@ TAMANHO_MAX, TAMANHO_MIN = 11.0, 6.0     # a maior letra em que o texto cabe; ab
 ENTRELINHA = 1.25
 FOLGA = 3 * 72 / 25.4                    # 3 mm ate ao corte (ou 8 % do lado, nos bilhetes pequenos)
 _DESVIO = 4.0                            # o que os numeros de exemplo podem fugir da grelha (nem todos tem a mesma largura)
-_INVISIVEIS = dict.fromkeys((0x200B, 0x200C, 0x200D, 0x2060, 0xFE0E, 0xFE0F, 0xFEFF, 0xAD))
 
 
 def limpo(texto: str) -> str:
     """O texto como se imprime: letras compostas (NFC), sem carateres invisiveis nem espacos a mais, com as mudancas de linha que a pessoa escreveu."""
-    texto = unicodedata.normalize("NFC", texto).translate(_INVISIVEIS)
-    linhas = [" ".join(x.split()) for x in texto.replace("\r\n", "\n").replace("\r", "\n").split("\n")]
+    linhas = [" ".join(x.split()) for x in unicodedata.normalize("NFC", texto).replace("\r\n", "\n").replace("\r", "\n").split("\n")]
+    linhas = ["".join(c for c in x if c not in "\ufe0e\ufe0f" and unicodedata.category(c) not in ("Cc", "Cf")) for x in linhas]
     return "\n".join(linhas).strip("\n")
 
 
@@ -201,10 +200,10 @@ def _sem_talao(zona: tuple, info, perfis: _Perfis) -> tuple:
         else:
             no_inicio = a[e + 2] - zona[e] < zona[e + 2] - b[e]
             corte = a[e + 2] + 4 if no_inicio else b[e] - 4
-        cortes.append((forca >= 0.12, lado, e, corte, no_inicio))
+        cortes.append((forca >= 0.12, (b[e] - a[e + 2]) / lado, e, corte, no_inicio))
     if not cortes:
         return zona
-    *_, e, corte, no_inicio = max(cortes)                                            # com picotado; senao, ao longo do lado comprido
+    *_, e, corte, no_inicio = max(cortes)                                            # com picotado; senao, no sentido em que os numeros estao mais longe
     nova = list(zona)
     nova[e if no_inicio else e + 2] = corte
     return tuple(nova)

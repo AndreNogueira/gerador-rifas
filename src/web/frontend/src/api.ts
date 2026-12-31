@@ -94,6 +94,8 @@ export interface Campos {
   passo: string;
   /** Texto depois dos algarismos («-A»), igual em todas as séries. */
   sufixo: string;
+  /** O texto do verso de cada bilhete; vazio = sem verso. */
+  verso: string;
   /** «1» = uma cor para cada série. */
   cor_serie: string;
   /** «1» = por pilha: cada posição da folha com números seguidos de folha em folha; vazio = folha a folha. */
@@ -117,7 +119,7 @@ export interface Campos {
   /** O preço de cada bilhete, como a pessoa o escreveu: só para a conta do resumo. */
   preco: string;
 }
-/** O código do servidor de «Os meus guardados» (guardados.ts): só opções, nunca ficheiros - espelha web.modelos.GuardadoCampos. */
+/** O código do servidor de «Os meus guardados» (guardados.ts): só opções, nunca ficheiros nem o texto do verso (pode ter contactos) - espelha web.modelos.GuardadoCampos. */
 export interface GuardadoCampos {
   nome: string;
   inicio: string;

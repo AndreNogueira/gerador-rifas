@@ -23,6 +23,7 @@ a fase:
 | Vídeos de **numerar por pilha** (#498), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (sem ele o tópico, já traduzido, não aparece no tutorial) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_pilha` em `fazer_videos_windows.py` e a do site mais abaixo | #498 |
 | Vídeos da **folha de entrega dos blocos** (#499), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (o tópico `tut_f_entrega_*` já está traduzido); a janela `app/extras.py::FolhaDeEntrega` falta provar num Windows com ecrã (`teste_extras.py`) | **bloqueado**: chave do bucket (`docs/ASSETS.md`) e, no Windows, ecrã. Cenas: `cena_entrega` em `fazer_videos_windows.py` e a do site mais abaixo | #499 |
 | Vídeos de **sortear só os bilhetes vendidos** (#500), site e Windows, e o registo `lista_sorteio` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket e, para o de Windows, um ecrã. A cena do site está mais abaixo; a de Windows está por escrever | #500 |
+| Vídeos do **texto no verso do bilhete** (#504), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (o tópico `tut_f_verso_*` já está traduzido); a caixa «Texto do verso» de `app/extras.py::Opcoes` falta provar num Windows com ecrã (`teste_extras.py`) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_verso` em `fazer_videos_windows.py` e a do site mais abaixo | #504 |
 | Vídeos de **numerar de 2 em 2 e sufixo** (#503), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (sem ele o tópico, já traduzido, não aparece no tutorial) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_passo` em `fazer_videos_windows.py` e a do site mais abaixo | #503 |
 | Vídeos de **«Os meus guardados»** na app Windows (#266) e `"windows"` no registo `guardados` de `core/tutorial.py` | **bloqueado**: precisa de um Windows com ecrã. A janela (`app/extras.py::Guardados`) e a cena (`cena_guardados` em `fazer_videos_windows.py`) estão feitas |
 | Vídeo do **sorteio em ecrã inteiro** (#501), só do site, e o registo `palco` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #501 |
@@ -238,6 +239,27 @@ Entra na lista `CENAS`, depois da do sorteio, no mesmo commit que os vídeos `we
       await legenda(page, T("Enter ou Espaço avança, Esc sai", "Enter or Space moves on, Esc leaves"), 2400);
       await clicar(page, page.getByTestId("palco-avancar"));
       await legenda(page, T("No fim, todos os números", "At the end, all the numbers"), 2400);
+    },
+  },
+```
+
+## Cena do vídeo do texto no verso (#504), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, depois da das séries, no mesmo commit que os vídeos `web_verso_pt.mp4`/`web_verso_en.mp4` e que a
+`Funcionalidade("verso", …)`, pela mesma razão que a da cartela.
+
+```ts
+  {
+    id: "verso",
+    template: UMA_RIFA,
+    rodar: async (page, T) => {
+      await legenda(page, T("Texto no verso do bilhete", "Text on the back of the ticket"));
+      await escrever(page, page.getByTestId("verso"), T("Os prémios levantam-se até 31 de janeiro na sede.", "Collect prizes by January 31 at the club."));
+      await legenda(page, T("Escreva as regras ou os contactos", "Type the rules or the contact details"), 1800);
+      await expect(page.getByTestId("resumo")).toContainText(T("frente e verso", "double-sided"));
+      await clicar(page, page.getByTestId("previa"));
+      await expect(page.getByTestId("titulo-visor")).toContainText("0001");
+      await legenda(page, T("Depois de cada folha vem a do verso: imprima dos dois lados", "Each sheet is followed by its back: print on both sides"), 3600);
     },
   },
 ```
