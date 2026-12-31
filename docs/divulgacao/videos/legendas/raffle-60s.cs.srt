@@ -1,0 +1,60 @@
+1
+00:00:00,000 --> 00:00:02,950
+Číslujete 500 losů ručně?
+
+2
+00:00:03,000 --> 00:00:06,950
+Získejte je už očíslované a připravené k tisku.
+
+3
+00:00:07,000 --> 00:00:10,950
+Máte návrh z Canvy? Nahrajte ho.
+
+4
+00:00:11,000 --> 00:00:14,450
+Přidejte číslice 0–9 ve svém písmu.
+
+5
+00:00:14,500 --> 00:00:17,950
+Kolik losů? Například 500.
+
+6
+00:00:18,000 --> 00:00:20,950
+Pojmenujte soubory.
+
+7
+00:00:21,000 --> 00:00:23,950
+Klepněte na Vytvořit.
+
+8
+00:00:24,000 --> 00:00:26,450
+PDF soubory jsou připravené k tisku.
+
+9
+00:00:26,500 --> 00:00:30,950
+500 losů na 100 listech.
+
+10
+00:00:31,000 --> 00:00:35,950
+Nemáte návrh? Vyberte si hotový.
+
+11
+00:00:36,000 --> 00:00:41,450
+Doplňte název a ceny.
+
+12
+00:00:41,500 --> 00:00:46,450
+Před použitím zkontrolujte náhled.
+
+13
+00:00:46,500 --> 00:00:51,950
+Potom vylosujte výherce pomocí veřejného kódu.
+
+14
+00:00:52,000 --> 00:00:55,950
+Stejný kód, stejný výsledek. Ověřit může kdokoli.
+
+15
+00:00:56,000 --> 00:00:59,950
+Bez instalace a bez účtu. Odkaz v profilu kanálu.
+
