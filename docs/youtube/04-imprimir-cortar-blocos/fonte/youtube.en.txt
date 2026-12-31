@@ -1,0 +1,22 @@
+How to Print and Cut Raffle Tickets in the Right Order
+From PDF to stapled ticket books: how many tickets per sheet, margin, crop marks, a test sheet, cutting in the right order and the order form for a print shop.
+
+Open the raffle ticket generator: https://gerador-rifas.onrender.com/en/criar
+Guide for print shops (send it to whoever prints for you): https://gerador-rifas.onrender.com/en/rifas-para-graficas
+
+Chapters
+{capitulos}
+
+Quick list
+- maximum per file: a multiple of the tickets per sheet;
+- print at "Actual size" or 100%, never "Fit to page";
+- one test sheet, measured with a ruler;
+- cut one sheet at a time, or the sheets of one whole book;
+- a reprinted ticket replaces the damaged one, which you destroy.
+
+Before you sell, ask your local authority whether your raffle needs a permit.
+
+The band, the raffle and the numbers in this video are made up.
+Subtitles in 23 languages. They are translations still waiting for a native speaker's review: if you spot a mistake, tell us in the comments.
+
+#raffletickets #printing #fundraising

@@ -1,0 +1,119 @@
+001| Iemand trekt een briefje uit de kom, en de prijs gaat naar de neef van de baas.
+002| Het was geluk. Maar wie in de zaal gelooft dat?
+003| Met een kom briefjes heb je alleen het woord van de organisator.
+004| In deze video doen we een trekking die iedereen thuis kan herhalen.
+005| Eerst waarom het werkt. Dan trekken we één prijs, en daarna drie.
+006| We gebruiken de pagina {t:web_sorteio} van de {n:app_nome}, zonder account.
+007| Vergeet de computers even en denk aan een recept.
+008| Met dezelfde ingrediënten en stappen komt altijd dezelfde taart.
+009| Hier zijn het er drie: welke nummers, hoeveel er getrokken worden en een code.
+010| De stappen zijn openbaar en staan op de site voor wie wil lezen.
+011| Wie de drie ingrediënten heeft, komt bij dezelfde winnaar.
+012| Maar hier zit een valkuil die je moet snappen.
+013| Is het recept openbaar, dan kiest wie de code kiest ook de uitslag.
+014| Je hoeft maar codes te proberen tot het nummer van de neef komt.
+015| En niemand merkt het, want de som klopt.
+016| De code moet dus aan twee voorwaarden voldoen.
+017| Niemand mag hem kiezen, ook niet de organisatie.
+018| En niemand mag hem kennen voor de verkoop voorbij is.
+019| Er is een openbare dienst die precies dat doet: drand.
+020| Meerdere organisaties publiceren samen op vaste tijden een willekeurige waarde.
+021| Elke waarde heeft een rondenummer en blijft voor iedereen zichtbaar.
+022| Geen club, school of site kiest wat eruit komt.
+023| Een detail: bij het klikken maakt je browser verbinding met die dienst.
+024| De site zegt dat hier, voor je het doet.
+025| Ons voorbeeld is verzonnen: een wielerclub met 800 loten.
+026| De prijzen: een fiets, een helm en een thermosfles.
+027| Voor het eerste lot schrijft de club vier dingen op en toont ze aan iedereen.
+028| Wie het blad leest, kan de trekking herhalen zonder te bellen.
+029| Wanneer: zondag om vijf uur, in het clublokaal.
+030| Vanwaar de code komt: van drand, één keer opgevraagd, op dat uur.
+031| Welke nummers: alleen de verkochte loten.
+032| En wat er gebeurt met een prijs die niemand ophaalt.
+033| ‘Eén keer’ is het belangrijkste op die lijst.
+034| De knop haalt altijd de nieuwste code. Later klikken geeft een andere.
+035| Klikken tot het bevalt is kiezen. Dan staan we weer bij het begin.
+036| Toon de methode ook aan wie de vergunning geeft, voor de verkoop.
+037| Vraag bij de gemeente: er kunnen regels zijn voor de trekking.
+038| Zondag. Voor iemand de computer aanraakt, stopt de verkoop.
+039| De stroken worden geteld: welke nummers vallen weg?
+040| De club verkocht 1 tot 611, behalve 13, dat gescheurd is.
+041| Op de pagina typen we het eerste en laatste nummer: 1 en 800.
+042| Bij {t:web_saltar} komen: 13, komma, 612 streepje 800.
+043| Een reeks schrijf je met een streepje, niet één voor één.
+044| Verkocht je met gaten, neem dan alle tijd voor deze lijst.
+045| Laat twee mensen nakijken met de stroken: één leest, één vinkt.
+046| Lees de lijst voor en vraag of iemand iets moet verbeteren.
+047| Nu of nooit: later wijzigen verandert de uitslag.
+048| Er is een andere manier, handig bij veel gaten:
+049| {t:web_sorteio_lista}.
+050| Je opent de lotenlijst, kiest de nummerkolom en de rijen die meedoen.
+051| Bijvoorbeeld alleen die met de betaalkolom ingevuld.
+052| De lijst wordt op je toestel gelezen: namen worden niet verzonden.
+053| De pagina zegt hoeveel nummers meedoen en toont een soort zegel.
+054| Meld ook dat zegel: wie de lijst wijzigt, verandert het.
+055| Het eenvoudigste geval eerst: één prijs.
+056| Bij {t:web_sorteio_quantos} staat 1. Het is vijf uur.
+057| We klikken één keer op {t:web_sorteio_drand}.
+058| Het veld bevat nu drand, het rondenummer en een lange waarde.
+059| Ben je live? Toon de code aan iedereen en neem er een foto van.
+060| Pas dan klikken we op {t:web_sorteio_sortear}.
+061| Daar is de winnaar. Dit nummer hangt van niemand in de zaal af.
+062| Met dezelfde gegevens komt weer hetzelfde uit. Kijk maar.
+063| En bij meer prijzen? Er zijn twee manieren.
+064| Het snelst: drie nummers tegelijk, met één code.
+065| Ze komen op volgorde: het eerste voor de eerste prijs, enzovoort.
+066| Meer spektakel: een code per prijs.
+067| We zetten de optie {t:web_sorteio_premios} aan.
+068| Met {t:web_sorteio_premio_mais} tot we er drie hebben.
+069| Eerste code, een minuut wachten, tweede code.
+070| Zo publiceert drand een nieuwe waarde en kan de zaal klappen.
+071| Kondig ook die uren op voorhand aan.
+072| Met de drie codes op hun plaats trekken we.
+073| Een nummer dat al won, komt niet nog eens.
+074| Is er een beamer, typ de titel en klik op deze knop:
+075| {t:web_palco_abrir}.
+076| Het scherm telt af en toont elk winnend nummer, prijs per prijs.
+077| De knop {t:web_sorteio_ler_voz} helpt in een lawaaierige zaal.
+078| En {t:web_palco_seguinte} gaat naar de volgende.
+079| We hebben winnaars. Nu wie er niet bij was overtuigen.
+080| Nu komt wat geen kom met briefjes kan.
+081| We klikken op {t:web_copiar_ligacao} en sturen die naar een andere gsm.
+082| De link bevat de nummers, de overgeslagen lijst en de codes.
+083| Deze gsm rekende alles opnieuw uit en kreeg dezelfde winnaars.
+084| Verander één teken van de code: de uitslag wordt helemaal anders.
+085| Vertrouw je de link niet, typ dan alles in en klik zelf.
+086| Vertrouw je de site niet, volg de methode in een ander programma.
+087| De gids heeft die uitleg klaar om te printen.
+088| Nu de fiets. Daarvoor is er de {t:web_cartao_titulo}.
+089| We typen de prijs en kiezen nummer en ontwerp.
+090| Kies het ontwerp van de loten, dan past alles bij elkaar.
+091| Eén pagina om te projecteren of te printen voor de foto.
+092| Vraag voor het applaus het lot en vergelijk met de strook.
+093| Dan stuurt {t:web_sorteio_partilhar} nummers en link naar de groep.
+094| Sommige vragen komen altijd. Hou de antwoorden klaar.
+095| Eerst: wat als om vijf uur het internet uitvalt?
+096| Antwoordt drand niet, dan meldt de pagina het en probeer je opnieuw.
+097| Spreek vooraf af wat je dan doet, bijvoorbeeld een half uur wachten.
+098| Verzin nooit zomaar een code voor ieders neus.
+099| Ten tweede: wat met series A en B met dezelfde nummers?
+100| Deze pagina trekt nummers, geen letters. 42 kan van twee mensen zijn.
+101| Het eenvoudigst: een prijs per serie, één voor één getrokken.
+102| Nog niet geprint? Gebruik dan één doorlopende nummering.
+103| Ten derde: wat als de winnaar er niet is?
+104| Daarvoor is de verkooplijst, met naam en contact.
+105| Komt niemand, volg dan de regel op de affiche.
+106| Trek niet opnieuw alleen om de avond af te sluiten.
+107| Tot slot: wat deze pagina niet is.
+108| Ze vervangt geen vergunning en geeft geen juridische waarde.
+109| Soms eist men een andere methode of een jury ter plaatse.
+110| Ze weet ook niet wat je verkocht. Die lijst moet kloppen.
+111| Ze haalt de keuze uit handen van de organisator.
+112| Kort: kondig het uur aan, sluit de lijst, haal één keer de code.
+113| En deel de link, zodat iedereen kan narekenen.
+114| Oefen eerst: typ een woord als code en trek.
+115| Met je helpers, op de computer en in de zaal.
+116| Is er internet en leest de achterste rij de cijfers?
+117| Wis dan alles, zodat niemand de oefening voor echt houdt.
+118| De volledige gids staat in de beschrijving. Oefen vandaag nog.
+119| Zo hoef je op de grote dag alleen aan het applaus te denken.

@@ -1,0 +1,575 @@
+1
+00:00:00,000 --> 00:00:04,531
+Vaig tallar aquesta pila de butlletes
+d'un sol cop, per anar ràpid.
+
+2
+00:00:04,611 --> 00:00:10,113
+I ara després de la butlleta 1 ve
+la 9, i després de la 9, la 17.
+
+3
+00:00:10,193 --> 00:00:14,644
+Ningú no ha numerat malament.
+El problema ha estat com vaig tallar.
+
+4
+00:00:14,724 --> 00:00:19,902
+En aquest vídeo veureu com passar del
+PDF a talonaris a punt per vendre.
+
+5
+00:00:19,982 --> 00:00:25,727
+Sense números barrejats, butlletes
+encongides ni paper malgastat.
+
+6
+00:00:25,807 --> 00:00:31,713
+I, si ho preferiu, com encarregar-ho
+tot a una impremta ben explicat.
+
+7
+00:00:31,793 --> 00:00:37,457
+L'exemple és inventat: una banda
+de música necessita una tuba.
+
+8
+00:00:37,537 --> 00:00:44,620
+Vendrà 800 butlletes, i cada un dels
+20 músics porta un talonari de 40.
+
+9
+00:00:44,700 --> 00:00:50,348
+La primera decisió es pren abans
+d'imprimir: quantes butlletes per full.
+
+10
+00:00:50,428 --> 00:00:54,977
+Als dissenys ja fets del Generador
+de Rifes, hi ha tres mides.
+
+11
+00:00:55,057 --> 00:00:58,978
+Amb 5 per full, les 800
+butlletes gasten 160 fulls.
+
+12
+00:00:59,058 --> 00:01:01,960
+Amb 8, són 100 fulls. Amb 10, són 80.
+
+13
+00:01:02,040 --> 00:01:06,118
+Més petita estalvia paper,
+però la lletra també s'encongeix.
+
+14
+00:01:06,198 --> 00:01:11,767
+La banda té premis amb noms llargs,
+així que tria el terme mitjà: 8.
+
+15
+00:01:11,847 --> 00:01:16,768
+Fem servir el disseny i demanem
+els números de l'1 al 800.
+
+16
+00:01:16,848 --> 00:01:20,691
+I de seguida surt un avís,
+que val la pena entendre.
+
+17
+00:01:20,771 --> 00:01:26,184
+El generador reparteix la feina en
+fitxers de 300 números cadascun.
+
+18
+00:01:26,264 --> 00:01:30,577
+Però 300 no quadra amb
+fulls de 8 butlletes.
+
+19
+00:01:30,657 --> 00:01:34,422
+Escrivim 200 en aquest camp,
+i l'avís desapareix.
+
+20
+00:01:34,502 --> 00:01:40,149
+Surten 4 fitxers de 25 fulls plens.
+Ja veureu per a què serveix.
+
+21
+00:01:40,229 --> 00:01:45,720
+I fixeu-vos: 25 fulls de 8 són 200
+butlletes, o sigui, cinc talonaris de 40.
+
+22
+00:01:45,800 --> 00:01:52,320
+Cada fitxer dona cinc talonaris justos,
+sense butlletes soltes al final.
+
+23
+00:01:52,400 --> 00:01:57,783
+Ara, el full. Aquí trieu el paper,
+el marge i quantes butlletes voleu.
+
+24
+00:01:57,863 --> 00:02:03,406
+El marge és la franja blanca del voltant,
+on moltes impressores no arriben.
+
+25
+00:02:03,486 --> 00:02:07,182
+Està a 5 mil·límetres.
+I si n'hi posem només un més?
+
+26
+00:02:07,262 --> 00:02:12,323
+Mireu amb 6: ja no n'hi caben 8, sinó 5.
+
+27
+00:02:12,403 --> 00:02:16,661
+Els 100 fulls passen a ser
+160, per un mil·límetre.
+
+28
+00:02:16,741 --> 00:02:22,526
+Canvieu el marge només si la
+impressora talla la vora del disseny.
+
+29
+00:02:22,606 --> 00:02:26,900
+Tornem a 5, i el full en torna a portar 8.
+
+30
+00:02:26,980 --> 00:02:30,676
+Després activem aquesta opció:
+«Marques de tall».
+
+31
+00:02:30,756 --> 00:02:36,379
+Són aquestes ratlletes als marges,
+que mostren per on passar la fulla.
+
+32
+00:02:36,459 --> 00:02:40,476
+Necessiten un marge
+d'almenys 3 mil·límetres.
+
+33
+00:02:40,556 --> 00:02:45,457
+Només surten si la plantilla és una
+butlleta repetida, com la nostra.
+
+34
+00:02:45,537 --> 00:02:52,420
+Si el vostre PDF ja porta el full
+muntat, talleu per les línies.
+
+35
+00:02:52,500 --> 00:02:57,921
+Abans de generar,
+cal triar segons com tallareu.
+
+36
+00:02:58,001 --> 00:03:01,748
+Es diu «Ordre dels números»,
+i té dues opcions.
+
+37
+00:03:01,828 --> 00:03:07,089
+«Full a full» és la normal:
+els números segueixen dins de cada full.
+
+38
+00:03:07,169 --> 00:03:12,431
+Amb «Per pila», segueixen de
+full a full, al mateix lloc.
+
+39
+00:03:12,511 --> 00:03:17,215
+Així podeu tallar d'un cop
+tots els fulls d'un fitxer.
+
+40
+00:03:17,295 --> 00:03:23,114
+Cada munt surt en ordre: el primer
+de l'1 al 25, el segon del 26 al 50.
+
+41
+00:03:23,194 --> 00:03:27,738
+Després poseu els munts l'un
+sobre l'altre, i llestos.
+
+42
+00:03:27,818 --> 00:03:32,761
+Va molt bé amb una bona guillotina.
+Sense, quedeu-vos amb la normal.
+
+43
+00:03:32,841 --> 00:03:40,400
+La banda no té guillotina per a piles
+gruixudes, així que va full a full.
+
+44
+00:03:40,900 --> 00:03:46,752
+Posem nom als fitxers i
+cliquem «Genera els PDF».
+
+45
+00:03:48,252 --> 00:03:52,754
+Com que són quatre fitxers, venen
+junts en una carpeta comprimida.
+
+46
+00:03:52,834 --> 00:03:57,869
+Cada nom diu els seus números:
+de l'1 al 200, del 201 al 400.
+
+47
+00:03:57,949 --> 00:04:03,062
+No ho imprimiu tot. Demaneu només
+la primera pàgina del primer fitxer.
+
+48
+00:04:03,142 --> 00:04:08,177
+I busqueu l'opció de la mida,
+que canvia de nom segons el programa.
+
+49
+00:04:08,257 --> 00:04:13,293
+Trieu «Mida real», o 100 %.
+Mai «Ajusta a la pàgina».
+
+50
+00:04:13,373 --> 00:04:19,913
+Confirmeu també que el paper triat
+a la impressora és el mateix, A4.
+
+51
+00:04:20,413 --> 00:04:26,518
+Agafeu un regle. La butlleta ha de
+fer gairebé 98 per 70 mil·límetres.
+
+52
+00:04:26,598 --> 00:04:30,717
+Si fa força menys,
+la impressora ha encongit el full.
+
+53
+00:04:30,797 --> 00:04:35,299
+Mireu també les quatre vores:
+falta algun tros del disseny?
+
+54
+00:04:35,379 --> 00:04:40,491
+I llegiu el text més petit, a la
+distància que s'agafa una butlleta.
+
+55
+00:04:40,571 --> 00:04:46,370
+En blanc i negre, confirmeu que els
+colors clars encara es llegeixen.
+
+56
+00:04:46,450 --> 00:04:50,799
+Per acabar, escriviu amb el bolígraf
+que fareu servir i passeu-hi el dit.
+
+57
+00:04:50,879 --> 00:04:57,720
+En paper brillant, la tinta es pot
+esborronar. En mat, s'asseca aviat.
+
+58
+00:04:57,800 --> 00:05:03,318
+Quin paper? El normal serveix,
+si es venen en una sola tarda.
+
+59
+00:05:03,398 --> 00:05:08,840
+Si han d'anar un mes a la cartera,
+un de 160 grams aguanta millor.
+
+60
+00:05:08,920 --> 00:05:14,132
+Abans de comprar una raima, mireu
+al manual què accepta la impressora.
+
+61
+00:05:14,212 --> 00:05:18,657
+Després imprimiu un fitxer cada
+vegada i separeu els munts.
+
+62
+00:05:18,737 --> 00:05:23,718
+Poseu un paper sobre cada munt,
+amb els números que hi ha.
+
+63
+00:05:23,798 --> 00:05:27,783
+Si s'encalla la impressora,
+sabeu exactament on s'ha quedat.
+
+64
+00:05:27,863 --> 00:05:32,768
+I deixeu assecar la tinta uns
+minuts abans d'apilar o tallar.
+
+65
+00:05:32,848 --> 00:05:39,520
+Si falla la tinta, les últimes
+surten pàl·lides: mireu-les abans.
+
+66
+00:05:39,600 --> 00:05:44,421
+Arribem al tall. Mireu l'ordre
+dels números en un full.
+
+67
+00:05:44,501 --> 00:05:50,303
+Es llegeixen com un text:
+d'esquerra a dreta i de dalt a baix.
+
+68
+00:05:50,383 --> 00:05:54,714
+El primer full té de l'1 al 8.
+El segon, del 9 al 16.
+
+69
+00:05:54,794 --> 00:05:59,126
+El més senzill és tallar
+un full cada vegada.
+
+70
+00:05:59,206 --> 00:06:03,864
+Talleu, apileu les vuit en
+ordre i agafeu el full següent.
+
+71
+00:06:03,944 --> 00:06:10,100
+Amb 100 fulls és lent, però
+és gairebé impossible fallar.
+
+72
+00:06:10,600 --> 00:06:15,748
+Amb una guillotina es poden
+tallar cinc fulls alhora.
+
+73
+00:06:15,828 --> 00:06:21,385
+Per què cinc? Perquè 5 fulls de 8
+són 40 butlletes: un talonari sencer.
+
+74
+00:06:21,465 --> 00:06:26,613
+Agafeu bé els fulls: si un s'escapa,
+cinc butlletes surten tortes.
+
+75
+00:06:26,693 --> 00:06:32,005
+Comenceu pel tall del mig,
+de dalt a baix, i després els altres.
+
+76
+00:06:32,085 --> 00:06:37,396
+Després del tall queden vuit muntets,
+de cinc butlletes cadascun.
+
+77
+00:06:37,476 --> 00:06:43,114
+A sobre hi ha els números de l'1
+al 8. Ordeneu així els muntets.
+
+78
+00:06:43,194 --> 00:06:48,261
+Agafeu la butlleta de dalt de
+cadascun, del primer al vuitè.
+
+79
+00:06:48,341 --> 00:06:51,774
+Ja teniu de l'1 al 8.
+Repetiu, i surten del 9 al 16.
+
+80
+00:06:51,854 --> 00:06:57,928
+Al cap de cinc voltes,
+el talonari està a punt i en ordre.
+
+81
+00:06:59,428 --> 00:07:07,220
+Ho vaig tallar tot sense aquesta opció,
+i per això el 9 venia després de l'1.
+
+82
+00:07:07,300 --> 00:07:12,307
+Piqueu el talonari a la taula per
+alinear les butlletes pel taló.
+
+83
+00:07:12,387 --> 00:07:17,240
+El taló és aquesta franja esquerra,
+que repeteix el número de la butlleta.
+
+84
+00:07:17,320 --> 00:07:20,555
+Grapeu-hi, a prop de la
+vora, amb dues grapes.
+
+85
+00:07:20,635 --> 00:07:25,488
+Així qui ven arrenca la butlleta
+i el taló es queda al talonari.
+
+86
+00:07:25,568 --> 00:07:31,192
+Si no hi ha perforat, doblegueu abans
+per la línia de punts, amb un regle.
+
+87
+00:07:31,272 --> 00:07:35,277
+El paper s'estripa molt
+millor per un plec ben marcat.
+
+88
+00:07:35,357 --> 00:07:40,133
+Poseu una coberta a cada talonari,
+amb el primer i l'últim número.
+
+89
+00:07:40,213 --> 00:07:46,720
+I reviseu-los abans de lliurar-lo.
+Són deu segons per talonari.
+
+90
+00:07:46,800 --> 00:07:51,593
+Sempre hi ha un accident. Imagineu
+que la butlleta 250 s'ha estripat.
+
+91
+00:07:51,673 --> 00:07:57,374
+No cal generar res de nou.
+El fitxer ja és a l'ordinador.
+
+92
+00:07:57,454 --> 00:08:01,504
+La 250 és al segon fitxer,
+que comença al 201.
+
+93
+00:08:01,584 --> 00:08:06,872
+Busqueu la seva pàgina:
+aquí és la 7, que va del 249 al 256.
+
+94
+00:08:06,952 --> 00:08:11,910
+Imprimiu només aquesta pàgina,
+talleu la 250 i destruïu les altres set.
+
+95
+00:08:11,990 --> 00:08:17,774
+Això és important: aquestes set ja
+existeixen, no n'hi pot haver dues.
+
+96
+00:08:17,854 --> 00:08:22,152
+I destruïu també la butlleta
+estripada, per la mateixa raó.
+
+97
+00:08:22,232 --> 00:08:29,020
+Si ja estava venuda,
+canvieu-la al moment i apunteu-ho.
+
+98
+00:08:29,100 --> 00:08:35,704
+Sense guillotina, o si són milers,
+val la pena demanar preu a una impremta.
+
+99
+00:08:35,784 --> 00:08:39,892
+Per a això hi ha aquest botó:
+«Fitxa de comanda (PDF)».
+
+100
+00:08:39,972 --> 00:08:45,529
+És una pàgina amb el resum:
+quantitat, pàgines, paper i color.
+
+101
+00:08:45,609 --> 00:08:51,328
+També diu que la numeració ja va
+al PDF, per no fer-la dues vegades.
+
+102
+00:08:51,408 --> 00:08:57,287
+Dues coses les ompliu a mà:
+el perforat i les butlletes per talonari.
+
+103
+00:08:57,367 --> 00:09:02,119
+Envieu la fitxa amb els PDF i
+demaneu una prova abans del tiratge.
+
+104
+00:09:02,199 --> 00:09:07,193
+Demaneu mida real, al 100 %,
+i mesureu la prova amb el regle.
+
+105
+00:09:07,273 --> 00:09:12,589
+Pregunteu també quant triga,
+i compteu amb uns dies de marge.
+
+106
+00:09:12,669 --> 00:09:18,306
+Aviseu que el PDF no porta sang,
+per si el disseny la necessita.
+
+107
+00:09:18,386 --> 00:09:23,944
+I acordeu qui ordena les butlletes,
+la impremta o la banda.
+
+108
+00:09:24,024 --> 00:09:30,920
+Una impremta talla molts fulls
+alhora, i ja heu vist què passa.
+
+109
+00:09:31,000 --> 00:09:36,009
+En resum: trieu la mida pensant
+en qui llegirà la butlleta.
+
+110
+00:09:36,089 --> 00:09:40,463
+Ajusteu el màxim per fitxer i
+activeu les marques de tall.
+
+111
+00:09:40,543 --> 00:09:43,882
+Imprimiu un full al 100 % i mesureu-lo.
+
+112
+00:09:43,962 --> 00:09:49,369
+Talleu full a full, o un talonari
+sencer, i ajunteu en ordre.
+
+113
+00:09:49,449 --> 00:09:54,459
+Escriviu els números a la coberta i
+deseu els fitxers fins al sorteig.
+
+114
+00:09:54,539 --> 00:10:00,503
+A la descripció hi ha la guia per
+a impremtes, per a qui imprimeixi.
+
+115
+00:10:00,583 --> 00:10:06,228
+Amb els talonaris a la mà, falta
+vendre'ls sense perdre els comptes.
+
+116
+00:10:06,308 --> 00:10:12,500
+D'això parla el vídeo sobre
+vendes i comptes. Bon tall!

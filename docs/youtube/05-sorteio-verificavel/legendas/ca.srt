@@ -1,0 +1,588 @@
+1
+00:00:00,000 --> 00:00:06,259
+Algú treu un paper del bol, llegeix el
+número, i guanya el cosí del president.
+
+2
+00:00:06,339 --> 00:00:09,913
+Ha estat sort. Però qui
+de la sala s'ho creu?
+
+3
+00:00:09,993 --> 00:00:14,164
+Amb un bol de paperets, només hi
+ha la paraula de qui organitza.
+
+4
+00:00:14,244 --> 00:00:19,534
+En aquest vídeo fem un sorteig
+que qualsevol pot repetir a casa.
+
+5
+00:00:19,614 --> 00:00:25,052
+Primer veiem per què funciona.
+Després sortegem un premi, i després tres.
+
+6
+00:00:25,132 --> 00:00:32,300
+Fem servir la pàgina «Sorteig» del
+Generador de Rifes, sense compte.
+
+7
+00:00:32,800 --> 00:00:36,944
+Deixeu els ordinadors un
+moment i penseu en una recepta.
+
+8
+00:00:37,024 --> 00:00:41,942
+Amb els mateixos ingredients i passos,
+sempre surt el mateix pastís.
+
+9
+00:00:42,022 --> 00:00:47,786
+Aquí n'hi ha tres: quins números entren,
+quants se sortegen i un codi.
+
+10
+00:00:47,866 --> 00:00:52,854
+Els passos són públics. Són escrits
+al web, per a qui els vulgui llegir.
+
+11
+00:00:52,934 --> 00:00:59,001
+Qui tingui els tres ingredients
+arriba al mateix guanyador.
+
+12
+00:00:59,081 --> 00:01:02,591
+Però hi ha una trampa,
+i convé entendre-la bé.
+
+13
+00:01:02,671 --> 00:01:07,660
+Si la recepta és pública, qui tria
+el codi pot triar el resultat.
+
+14
+00:01:07,740 --> 00:01:11,602
+N'hi hauria prou provant codis
+fins que sortís el número del cosí.
+
+15
+00:01:11,682 --> 00:01:15,474
+I ningú ho notaria, perquè
+el compte seria correcte.
+
+16
+00:01:15,554 --> 00:01:18,642
+Així que el codi ha de
+complir dues condicions.
+
+17
+00:01:18,722 --> 00:01:22,585
+Ningú no el pot triar, ni tan
+sols qui organitza la rifa.
+
+18
+00:01:22,665 --> 00:01:28,520
+I ningú no el pot saber abans
+que acabi la venda de butlletes.
+
+19
+00:01:28,600 --> 00:01:33,265
+Hi ha un servei públic que fa
+justament això, i es diu drand.
+
+20
+00:01:33,345 --> 00:01:39,196
+Diverses organitzacions publiquen juntes
+un valor a l'atzar, a intervals fixos.
+
+21
+00:01:39,276 --> 00:01:44,778
+Cada valor té un número de ronda i queda
+publicat per a qui el vulgui veure.
+
+22
+00:01:44,858 --> 00:01:49,244
+Cap club, escola ni web
+tria el que en surt.
+
+23
+00:01:49,324 --> 00:01:54,268
+Un detall: en clicar, el vostre
+navegador es connecta a aquest servei.
+
+24
+00:01:54,348 --> 00:01:58,420
+El web us n'avisa aquí, abans de fer-ho.
+
+25
+00:01:58,500 --> 00:02:04,228
+L'exemple és inventat: un club
+ciclista amb 800 butlletes per vendre.
+
+26
+00:02:04,308 --> 00:02:08,933
+Els premis són una bicicleta,
+un casc i un termo.
+
+27
+00:02:09,013 --> 00:02:15,108
+Abans de la primera butlleta, el club
+escriu quatre coses i les ensenya.
+
+28
+00:02:15,188 --> 00:02:20,475
+Qui llegeixi aquest full ha de poder
+refer el sorteig sense trucar-vos.
+
+29
+00:02:20,555 --> 00:02:24,592
+Quan és el sorteig: diumenge,
+a les cinc de la tarda, a la seu.
+
+30
+00:02:24,672 --> 00:02:29,223
+D'on ve el codi: de drand,
+demanat un sol cop, a aquella hora.
+
+31
+00:02:29,303 --> 00:02:32,458
+Quins números entren:
+només les butlletes venudes.
+
+32
+00:02:32,538 --> 00:02:37,575
+I què passa amb un premi
+que ningú ve a recollir.
+
+33
+00:02:37,655 --> 00:02:41,324
+«Un sol cop» és el més
+important d'aquesta llista.
+
+34
+00:02:41,404 --> 00:02:46,691
+El botó porta sempre el codi més recent.
+Clicar de nou en porta un altre.
+
+35
+00:02:46,771 --> 00:02:52,572
+Qui clica fins que li agrada el resultat
+està triant. Tornem al principi.
+
+36
+00:02:52,652 --> 00:02:58,233
+Ensenyeu el mètode a qui us dona
+la llicència, abans de vendre.
+
+37
+00:02:58,313 --> 00:03:05,320
+Pregunteu a l'ajuntament.
+Hi pot haver normes per al sorteig.
+
+38
+00:03:05,400 --> 00:03:10,176
+És diumenge. Abans de tocar
+l'ordinador, la venda s'acaba.
+
+39
+00:03:10,256 --> 00:03:14,561
+Es compten els talons i es
+veu quins números queden fora.
+
+40
+00:03:14,641 --> 00:03:19,652
+El club ha venut de l'1 al 611,
+menys el 13, que es va estripar.
+
+41
+00:03:19,732 --> 00:03:24,977
+A la pàgina escrivim el primer i
+l'últim número de la rifa: 1 i 800.
+
+42
+00:03:25,057 --> 00:03:30,460
+A «Omet números» hi van els que no
+entren: 13, coma, 612 guionet 800.
+
+43
+00:03:30,540 --> 00:03:35,707
+Un interval s'escriu amb un guionet.
+No cal posar-los un a un.
+
+44
+00:03:35,787 --> 00:03:41,659
+Si heu venut salpicat, preneu-vos
+tot el temps amb aquesta llista.
+
+45
+00:03:41,739 --> 00:03:47,298
+Que dues persones la comprovin amb els
+talons: una llegeix, l'altra marca.
+
+46
+00:03:47,378 --> 00:03:53,093
+Llegiu la llista en veu alta i
+pregunteu si cal corregir res.
+
+47
+00:03:53,173 --> 00:03:59,059
+Ara o mai: canviar la llista
+després canvia el resultat.
+
+48
+00:03:59,559 --> 00:04:03,081
+Hi ha una altra manera,
+útil quan hi ha molts forats:
+
+49
+00:04:03,161 --> 00:04:05,901
+«Només hi entren els
+números d'una llista».
+
+50
+00:04:05,981 --> 00:04:12,009
+Obriu la llista de butlletes, trieu
+la columna i les files que entren.
+
+51
+00:04:12,089 --> 00:04:16,708
+Per exemple, només les que tenen
+la columna del pagament plena.
+
+52
+00:04:16,788 --> 00:04:22,347
+La llista es llegeix al vostre aparell:
+noms i contactes no s'envien.
+
+53
+00:04:22,427 --> 00:04:28,143
+La pàgina diu quants números
+entren i mostra una mena de segell.
+
+54
+00:04:28,223 --> 00:04:34,500
+Anuncieu també el segell:
+si algú toca la llista, canvia.
+
+55
+00:04:35,000 --> 00:04:38,338
+Comencem pel cas més
+senzill: un sol premi.
+
+56
+00:04:38,418 --> 00:04:42,411
+A «Quants números se sortegen» deixem 1.
+Són les cinc de la tarda.
+
+57
+00:04:42,491 --> 00:04:47,482
+Cliquem un cop «Obtén el codi de drand».
+
+58
+00:04:47,982 --> 00:04:53,502
+El camp ara té la paraula drand,
+la ronda i un valor llarg.
+
+59
+00:04:53,582 --> 00:04:59,320
+Si és en directe, ensenyeu el
+codi a tothom i feu-ne una foto.
+
+60
+00:04:59,400 --> 00:05:03,373
+Només llavors cliquem «Sorteja».
+
+61
+00:05:04,873 --> 00:05:10,538
+Heus aquí el guanyador. Aquest número
+ja no depèn de ningú de la sala.
+
+62
+00:05:10,618 --> 00:05:17,500
+Amb les mateixes dades, torna a
+sortir el mateix. Comprovem-ho.
+
+63
+00:05:18,000 --> 00:05:21,838
+I si hi ha més d'un premi?
+Hi ha dos camins.
+
+64
+00:05:21,918 --> 00:05:26,660
+El més ràpid és demanar tres
+números de cop, amb un sol codi.
+
+65
+00:05:26,740 --> 00:05:31,934
+Surten en ordre: el primer per al
+primer premi, i així successivament.
+
+66
+00:05:32,014 --> 00:05:36,681
+L'altre dona més espectacle:
+un codi per a cada premi.
+
+67
+00:05:36,761 --> 00:05:41,126
+Activem l'opció «Diversos premis,
+cadascun amb el seu codi».
+
+68
+00:05:41,206 --> 00:05:44,592
+I fem servir «Afegeix un
+premi» fins a tenir-ne tres.
+
+69
+00:05:44,672 --> 00:05:49,640
+Demanem el primer codi, esperem
+un minut i demanem el segon.
+
+70
+00:05:49,720 --> 00:05:54,613
+Dona temps que drand publiqui un
+valor nou, i que la sala aplaudeixi.
+
+71
+00:05:54,693 --> 00:06:01,015
+No oblideu anunciar també
+aquestes hores amb antelació.
+
+72
+00:06:01,515 --> 00:06:06,029
+Amb els tres codis posats, sortegem.
+
+73
+00:06:07,529 --> 00:06:13,620
+Un número que ja ha guanyat no
+torna a sortir per a un altre premi.
+
+74
+00:06:13,700 --> 00:06:18,729
+Si hi ha projector, escriviu el títol
+de la rifa i cliqueu aquest botó:
+
+75
+00:06:18,809 --> 00:06:22,292
+«Mostra a pantalla completa».
+
+76
+00:06:22,792 --> 00:06:28,813
+La pantalla fa un compte enrere i
+mostra el guanyador, premi a premi.
+
+77
+00:06:28,893 --> 00:06:32,855
+El botó «Llegeix en veu alta»
+ajuda en una sala sorollosa.
+
+78
+00:06:32,935 --> 00:06:38,400
+I «Premi següent» passa al premi següent.
+
+79
+00:06:40,900 --> 00:06:45,124
+Ja tenim guanyadors.
+Falta convèncer qui no hi era.
+
+80
+00:06:45,204 --> 00:06:49,357
+Ara ve allò que cap bol
+de paperets pot fer.
+
+81
+00:06:49,437 --> 00:06:53,942
+Cliquem «Copia l'enllaç» i
+l'enviem a un altre mòbil.
+
+82
+00:06:54,022 --> 00:06:58,246
+L'enllaç porta els números,
+els omesos i els codis.
+
+83
+00:06:58,326 --> 00:07:05,470
+Aquest mòbil ha refet els comptes sol
+i ha trobat els mateixos guanyadors.
+
+84
+00:07:05,970 --> 00:07:11,181
+Canvieu una sola lletra del codi:
+el resultat canvia del tot.
+
+85
+00:07:11,261 --> 00:07:16,261
+Qui no es fiï de l'enllaç pot
+escriure-ho tot a mà i clicar.
+
+86
+00:07:16,341 --> 00:07:21,764
+I qui no es fiï del web pot seguir el
+mètode de la guia en un altre programa.
+
+87
+00:07:21,844 --> 00:07:27,920
+La guia té aquesta explicació a punt
+d'imprimir, per a qui la demani.
+
+88
+00:07:28,000 --> 00:07:32,372
+Falta lliurar la bici. Per això
+hi ha la «Targeta del guanyador».
+
+89
+00:07:32,452 --> 00:07:36,129
+Escrivim el premi, triem
+el número i un disseny.
+
+90
+00:07:36,209 --> 00:07:41,346
+Trieu el mateix disseny que les
+butlletes, perquè tot lligui.
+
+91
+00:07:41,426 --> 00:07:46,077
+Surt una pàgina per projectar,
+o per imprimir i fer la foto.
+
+92
+00:07:46,157 --> 00:07:50,111
+Abans d'aplaudir, demaneu la
+butlleta i compareu-la amb el taló.
+
+93
+00:07:50,191 --> 00:07:56,700
+Després, «Comparteix el resultat»
+envia números i enllaç al grup.
+
+94
+00:07:57,200 --> 00:08:02,527
+Hi ha preguntes que sempre surten.
+Val la pena tenir la resposta.
+
+95
+00:08:02,607 --> 00:08:06,742
+La primera: i si falla internet
+a les cinc de la tarda?
+
+96
+00:08:06,822 --> 00:08:11,990
+Si drand no respon, la pàgina
+avisa i deixa tornar-ho a provar.
+
+97
+00:08:12,070 --> 00:08:17,318
+Acordeu abans què fareu llavors:
+per exemple, esperar mitja hora.
+
+98
+00:08:17,398 --> 00:08:22,964
+El que no podeu és inventar un
+codi amb presses, davant de tothom.
+
+99
+00:08:23,044 --> 00:08:28,610
+La segona: i si hi ha sèries,
+A i B, amb els mateixos números?
+
+100
+00:08:28,690 --> 00:08:34,256
+Aquesta pàgina sorteja números, no
+lletres. El 42 pot ser de dues persones.
+
+101
+00:08:34,336 --> 00:08:40,379
+El més senzill és un premi per
+sèrie, i sortejar-les una a una.
+
+102
+00:08:40,459 --> 00:08:45,230
+Si encara no heu imprès, useu una
+numeració seguida, sense sèries.
+
+103
+00:08:45,310 --> 00:08:49,127
+La tercera: i si qui ha
+guanyat no és a la sala?
+
+104
+00:08:49,207 --> 00:08:54,375
+Per a això serveix la llista
+de vendes, amb nom i contacte.
+
+105
+00:08:54,455 --> 00:08:59,067
+Si no apareix ningú, seguiu la
+regla que vau escriure al cartell.
+
+106
+00:08:59,147 --> 00:09:05,020
+No torneu a sortejar només
+perquè convé acabar la nit.
+
+107
+00:09:05,100 --> 00:09:08,774
+Per acabar, convé saber
+què no és aquesta pàgina.
+
+108
+00:09:08,854 --> 00:09:13,054
+No substitueix una llicència
+ni dona valor legal al sorteig.
+
+109
+00:09:13,134 --> 00:09:17,860
+En alguns llocs poden exigir un
+altre mètode, o un jurat present.
+
+110
+00:09:17,940 --> 00:09:23,566
+Tampoc sap quines butlletes heu venut.
+La llista és vostra i ha de ser bona.
+
+111
+00:09:23,646 --> 00:09:28,921
+El que fa és treure la tria
+de les mans de qui organitza.
+
+112
+00:09:29,001 --> 00:09:33,952
+En resum: anuncieu l'hora, tanqueu la
+llista, demaneu el codi un sol cop.
+
+113
+00:09:34,032 --> 00:09:39,283
+I compartiu l'enllaç, perquè
+qualsevol pugui refer els comptes.
+
+114
+00:09:39,363 --> 00:09:44,764
+Abans del dia, assageu. Escriviu
+qualsevol paraula com a codi i sortegeu.
+
+115
+00:09:44,844 --> 00:09:50,245
+Feu-ho amb qui ajudarà,
+a l'ordinador i a la sala del sorteig.
+
+116
+00:09:50,325 --> 00:09:55,576
+Mireu que arribi internet i que
+l'última fila llegeixi els números.
+
+117
+00:09:55,656 --> 00:10:01,658
+Després esborreu-ho tot, perquè ningú
+confongui l'assaig amb el sorteig.
+
+118
+00:10:01,738 --> 00:10:07,064
+La guia completa és a la descripció.
+Feu avui un sorteig de prova.
+
+119
+00:10:07,144 --> 00:10:13,600
+Així, el dia de veritat, només
+haureu de pensar en els aplaudiments.

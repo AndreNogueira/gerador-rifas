@@ -1,0 +1,575 @@
+1
+00:00:00,000 --> 00:00:04,531
+Diesen Stapel Lose habe ich auf einmal
+geschnitten, damit es schneller geht.
+
+2
+00:00:04,611 --> 00:00:10,113
+Und jetzt kommt nach der Nummer
+1 die 9, und nach der 9 die 17.
+
+3
+00:00:10,193 --> 00:00:14,644
+Falsch nummeriert hat niemand.
+Das Problem war, wie geschnitten wurde.
+
+4
+00:00:14,724 --> 00:00:19,902
+In diesem Video wird aus dem PDF
+ein Stapel verkaufsfertiger Blöcke.
+
+5
+00:00:19,982 --> 00:00:25,727
+Ohne vertauschte Nummern, geschrumpfte
+Lose oder verschwendetes Papier.
+
+6
+00:00:25,807 --> 00:00:31,713
+Und wenn Sie wollen: wie man alles
+sauber an eine Druckerei übergibt.
+
+7
+00:00:31,793 --> 00:00:37,457
+Unser Beispiel ist erfunden:
+Eine Blaskapelle braucht eine Tuba.
+
+8
+00:00:37,537 --> 00:00:44,620
+Sie verkauft 800 Lose, und jeder der
+20 Musiker nimmt einen Block mit 40.
+
+9
+00:00:44,700 --> 00:00:50,348
+Vor dem Drucken die erste Entscheidung:
+wie viele Lose pro Blatt.
+
+10
+00:00:50,428 --> 00:00:54,977
+Bei den fertigen Designs im
+Tombola-Generator gibt es drei Größen.
+
+11
+00:00:55,057 --> 00:00:58,978
+Mit 5 pro Blatt brauchen
+800 Lose 160 Blätter.
+
+12
+00:00:59,058 --> 00:01:01,960
+Mit 8 sind es 100. Mit 10 sind es 80.
+
+13
+00:01:02,040 --> 00:01:06,118
+Kleiner spart Papier, aber
+auch die Schrift schrumpft.
+
+14
+00:01:06,198 --> 00:01:11,767
+Die Kapelle hat Preise mit
+langen Namen, also die Mitte: 8.
+
+15
+00:01:11,847 --> 00:01:16,768
+Wir verwenden das Design
+und fordern 1 bis 800 an.
+
+16
+00:01:16,848 --> 00:01:20,691
+Gleich kommt eine Warnung,
+die man verstehen sollte.
+
+17
+00:01:20,771 --> 00:01:26,184
+Der Generator teilt die Arbeit
+in Dateien mit je 300 Nummern.
+
+18
+00:01:26,264 --> 00:01:30,577
+300 geht aber bei 8 Losen
+pro Blatt nicht glatt auf.
+
+19
+00:01:30,657 --> 00:01:34,422
+Wir tippen hier 200 ein,
+und die Warnung verschwindet.
+
+20
+00:01:34,502 --> 00:01:40,149
+Das gibt 4 Dateien mit je 25 vollen
+Blättern. Gleich sehen Sie, wozu.
+
+21
+00:01:40,229 --> 00:01:45,720
+Und sehen Sie: 25 Blätter zu 8 sind
+200 Lose, also fünf Blöcke zu 40.
+
+22
+00:01:45,800 --> 00:01:52,320
+Jede Datei ergibt genau fünf
+Blöcke, ohne lose Reste.
+
+23
+00:01:52,400 --> 00:01:57,783
+Nun das Blatt: Hier wählen Sie
+Papier, Rand und Lose pro Blatt.
+
+24
+00:01:57,863 --> 00:02:03,406
+Der Rand ist der weiße Streifen,
+den viele Drucker nicht erreichen.
+
+25
+00:02:03,486 --> 00:02:07,182
+Er steht auf 5 Millimetern.
+Und nur einer mehr?
+
+26
+00:02:07,262 --> 00:02:12,323
+Sehen Sie bei 6:
+Statt 8 passen nur noch 5.
+
+27
+00:02:12,403 --> 00:02:16,661
+Aus 100 Blättern werden 160,
+wegen eines Millimeters.
+
+28
+00:02:16,741 --> 00:02:22,526
+Ändern Sie den Rand nur, wenn Ihr
+Drucker das Design abschneidet.
+
+29
+00:02:22,606 --> 00:02:26,900
+Zurück auf 5, und wieder
+passen 8 aufs Blatt.
+
+30
+00:02:26,980 --> 00:02:30,676
+Dann schalten wir diese
+Option ein: „Schnittmarken“.
+
+31
+00:02:30,756 --> 00:02:36,379
+Das sind die kurzen Striche am Rand,
+die zeigen, wo die Klinge ansetzt.
+
+32
+00:02:36,459 --> 00:02:40,476
+Sie brauchen mindestens 3 Millimeter Rand.
+
+33
+00:02:40,556 --> 00:02:45,457
+Sie erscheinen nur bei einem
+wiederholten Los, wie bei uns.
+
+34
+00:02:45,537 --> 00:02:52,420
+Enthält Ihr PDF schon das ganze Blatt,
+schneiden Sie an dessen Linien.
+
+35
+00:02:52,500 --> 00:02:57,921
+Vor dem Erzeugen noch eine Wahl,
+die vom Schneiden abhängt.
+
+36
+00:02:58,001 --> 00:03:01,748
+Sie heißt „Reihenfolge der
+Nummern“ und hat zwei Optionen.
+
+37
+00:03:01,828 --> 00:03:07,089
+„Bogen für Bogen“ ist üblich:
+Die Nummern laufen auf jedem Blatt.
+
+38
+00:03:07,169 --> 00:03:12,431
+Bei „Nach Stapel“ laufen sie von
+Blatt zu Blatt, an derselben Stelle.
+
+39
+00:03:12,511 --> 00:03:17,215
+Dann schneiden Sie alle Blätter
+einer Datei in einem Zug.
+
+40
+00:03:17,295 --> 00:03:23,114
+Jeder Stapel ist sortiert:
+der erste 1 bis 25, der zweite 26 bis 50.
+
+41
+00:03:23,194 --> 00:03:27,738
+Stapel aufeinanderlegen, fertig.
+
+42
+00:03:27,818 --> 00:03:32,761
+Toll mit guter Schneidemaschine.
+Ohne bleiben Sie beim Normalen.
+
+43
+00:03:32,841 --> 00:03:40,400
+Die Kapelle hat keine für dicke
+Stapel, also Blatt für Blatt.
+
+44
+00:03:40,900 --> 00:03:46,752
+Dateien benennen und auf
+„PDFs erzeugen“ klicken.
+
+45
+00:03:48,252 --> 00:03:52,754
+Bei vier Dateien kommen sie
+in einem komprimierten Ordner.
+
+46
+00:03:52,834 --> 00:03:57,869
+Jeder Name nennt seine Nummern:
+1 bis 200, 201 bis 400.
+
+47
+00:03:57,949 --> 00:04:03,062
+Nicht gleich alles drucken.
+Nur Seite eins der ersten Datei.
+
+48
+00:04:03,142 --> 00:04:08,177
+Suchen Sie die Größenoption,
+die je nach Programm anders heißt.
+
+49
+00:04:08,257 --> 00:04:13,293
+Wählen Sie „Tatsächliche Größe“ oder
+100 Prozent. Nie „An Seite anpassen“.
+
+50
+00:04:13,373 --> 00:04:19,913
+Prüfen Sie auch, ob im Drucker
+dasselbe Papier eingestellt ist: A4.
+
+51
+00:04:20,413 --> 00:04:26,518
+Jetzt ein Lineal. Unser Los sollte
+etwa 98 mal 70 Millimeter messen.
+
+52
+00:04:26,598 --> 00:04:30,717
+Ist es deutlich kleiner, hat der
+Drucker die Seite verkleinert.
+
+53
+00:04:30,797 --> 00:04:35,299
+Prüfen Sie auch die vier Ränder:
+Fehlt etwas vom Design?
+
+54
+00:04:35,379 --> 00:04:40,491
+Und lesen Sie den kleinsten Text in
+dem Abstand, wie man ein Los hält.
+
+55
+00:04:40,571 --> 00:04:46,370
+Bei Schwarz-Weiß prüfen,
+ob helle Farben noch lesbar sind.
+
+56
+00:04:46,450 --> 00:04:50,799
+Zuletzt mit dem späteren Stift
+schreiben und darüberreiben.
+
+57
+00:04:50,879 --> 00:04:57,720
+Glanzpapier kann verschmieren.
+Mattes trocknet schnell.
+
+58
+00:04:57,800 --> 00:05:03,318
+Welches Papier? Normales reicht, wenn
+alles an einem Nachmittag verkauft wird.
+
+59
+00:05:03,398 --> 00:05:08,840
+Einen Monat im Portemonnaie?
+160-Gramm-Papier hält besser.
+
+60
+00:05:08,920 --> 00:05:14,132
+Vor dem Paket kaufen ins Handbuch
+schauen, was der Drucker schafft.
+
+61
+00:05:14,212 --> 00:05:18,657
+Dann Datei für Datei drucken
+und die Stapel trennen.
+
+62
+00:05:18,737 --> 00:05:23,718
+Legen Sie auf jeden Stapel
+einen Zettel mit seinen Nummern.
+
+63
+00:05:23,798 --> 00:05:27,783
+Klemmt der Drucker, wissen
+Sie genau, wo er stehen blieb.
+
+64
+00:05:27,863 --> 00:05:32,768
+Die Tinte ein paar Minuten trocknen
+lassen, vor Stapeln oder Schneiden.
+
+65
+00:05:32,848 --> 00:05:39,520
+Wird die Tinte knapp, werden die
+letzten blass: vorher prüfen.
+
+66
+00:05:39,600 --> 00:05:44,421
+Jetzt ans Schneiden. Schauen Sie auf
+die Nummernfolge auf einem Blatt.
+
+67
+00:05:44,501 --> 00:05:50,303
+Wie Text: von links nach
+rechts und von oben nach unten.
+
+68
+00:05:50,383 --> 00:05:54,714
+Blatt eins hat 1 bis 8.
+Blatt zwei 9 bis 16.
+
+69
+00:05:54,794 --> 00:05:59,126
+Am einfachsten:
+ein Blatt nach dem anderen.
+
+70
+00:05:59,206 --> 00:06:03,864
+Schneiden, die acht der Reihe
+nach stapeln, nächstes Blatt.
+
+71
+00:06:03,944 --> 00:06:10,100
+Bei 100 Blättern dauert das,
+aber schiefgehen kann kaum etwas.
+
+72
+00:06:10,600 --> 00:06:15,748
+Mit Schneidemaschine schaffen
+Sie fünf Blätter auf einmal.
+
+73
+00:06:15,828 --> 00:06:21,385
+Warum fünf? Weil 5 Blätter zu 8
+genau 40 Lose sind: ein Block.
+
+74
+00:06:21,465 --> 00:06:26,613
+Halten Sie gut fest: Rutscht eines,
+werden seine Lose schief.
+
+75
+00:06:26,693 --> 00:06:32,005
+Erst der Mittelschnitt von oben
+nach unten, dann die anderen.
+
+76
+00:06:32,085 --> 00:06:37,396
+Danach liegen acht Häufchen
+da, jedes mit fünf Losen.
+
+77
+00:06:37,476 --> 00:06:43,114
+Oben liegen die Nummern 1 bis 8.
+Legen Sie die Häufchen so hin.
+
+78
+00:06:43,194 --> 00:06:48,261
+Nun von jedem das oberste Los,
+vom ersten bis zum achten.
+
+79
+00:06:48,341 --> 00:06:51,774
+Das sind 1 bis 8. Wiederholen,
+und es kommen 9 bis 16.
+
+80
+00:06:51,854 --> 00:06:57,928
+Nach fünf Runden ist der
+Block fertig und geordnet.
+
+81
+00:06:59,428 --> 00:07:07,220
+Ich hatte alles zusammen geschnitten,
+ohne diese Option: darum die 9 nach der 1.
+
+82
+00:07:07,300 --> 00:07:12,307
+Klopfen Sie den Block auf den Tisch,
+bündig auf der Abschnittseite.
+
+83
+00:07:12,387 --> 00:07:17,240
+Der Abschnitt ist der linke
+Streifen mit derselben Nummer.
+
+84
+00:07:17,320 --> 00:07:20,555
+Dort am Rand mit zwei Klammern heften.
+
+85
+00:07:20,635 --> 00:07:25,488
+So reißt man das Los ab,
+und der Abschnitt bleibt im Block.
+
+86
+00:07:25,568 --> 00:07:31,192
+Ohne Perforation erst an der
+gestrichelten Linie falzen, mit Lineal.
+
+87
+00:07:31,272 --> 00:07:35,277
+An einem scharfen Falz
+reißt Papier viel besser.
+
+88
+00:07:35,357 --> 00:07:40,133
+Jeder Block bekommt ein Deckblatt
+mit erster und letzter Nummer.
+
+89
+00:07:40,213 --> 00:07:46,720
+Und prüfen Sie beide vor der Ausgabe.
+Zehn Sekunden pro Block.
+
+90
+00:07:46,800 --> 00:07:51,593
+Ein Unfall passiert immer.
+Angenommen, Los 250 ist zerrissen.
+
+91
+00:07:51,673 --> 00:07:57,374
+Nichts neu erzeugen. Die Datei
+liegt schon auf dem Computer.
+
+92
+00:07:57,454 --> 00:08:01,504
+Die 250 ist in der zweiten
+Datei, die bei 201 beginnt.
+
+93
+00:08:01,584 --> 00:08:06,872
+Suchen Sie die Seite:
+hier Seite 7, von 249 bis 256.
+
+94
+00:08:06,952 --> 00:08:11,910
+Nur diese Seite drucken, die 250
+ausschneiden, den Rest vernichten.
+
+95
+00:08:11,990 --> 00:08:17,774
+Wichtig: Diese sieben gibt es schon,
+und doppelt darf nichts sein.
+
+96
+00:08:17,854 --> 00:08:22,152
+Auch das zerrissene Los vernichten,
+aus demselben Grund.
+
+97
+00:08:22,232 --> 00:08:29,020
+War es schon verkauft,
+gleich tauschen und notieren.
+
+98
+00:08:29,100 --> 00:08:35,704
+Keine Schneidemaschine oder Tausende
+Lose? Fragen Sie eine Druckerei.
+
+99
+00:08:35,784 --> 00:08:39,892
+Dafür gibt es diesen Knopf:
+„Bestellzettel (PDF)“.
+
+100
+00:08:39,972 --> 00:08:45,529
+Eine Seite mit der Bestellung:
+Menge, Seiten, Papier und Farbe.
+
+101
+00:08:45,609 --> 00:08:51,328
+Sie sagt auch: Die Nummern sind
+schon im PDF, also nicht doppelt.
+
+102
+00:08:51,408 --> 00:08:57,287
+Zwei Dinge tragen Sie ein:
+Perforation und Lose pro Block.
+
+103
+00:08:57,367 --> 00:09:02,119
+Schicken Sie den Zettel mit den PDFs
+und bitten Sie um einen Probedruck.
+
+104
+00:09:02,199 --> 00:09:07,193
+Originalgröße, 100 Prozent,
+und den Probedruck nachmessen.
+
+105
+00:09:07,273 --> 00:09:12,589
+Fragen Sie auch nach der Dauer
+und planen Sie Puffer ein.
+
+106
+00:09:12,669 --> 00:09:18,306
+Das PDF hat keinen Beschnitt, damit
+die Druckerei prüft, ob er nötig ist.
+
+107
+00:09:18,386 --> 00:09:23,944
+Und klären Sie, wer die Lose sortiert:
+Druckerei oder Kapelle.
+
+108
+00:09:24,024 --> 00:09:30,920
+Eine Druckerei schneidet viele Blätter
+auf einmal. Sie wissen, was passiert.
+
+109
+00:09:31,000 --> 00:09:36,009
+Kurz: Die Größe nach dem wählen,
+der das Los lesen wird.
+
+110
+00:09:36,089 --> 00:09:40,463
+Maximum pro Datei richtig setzen
+und Schnittmarken einschalten.
+
+111
+00:09:40,543 --> 00:09:43,882
+Ein Blatt mit 100 Prozent
+drucken und messen.
+
+112
+00:09:43,962 --> 00:09:49,369
+Blatt für Blatt schneiden oder
+blockweise, und in Reihenfolge legen.
+
+113
+00:09:49,449 --> 00:09:54,459
+Nummern aufs Deckblatt,
+Dateien bis zur Ziehung aufheben.
+
+114
+00:09:54,539 --> 00:10:00,503
+Der Leitfaden für Druckereien
+steht unten, schicken Sie ihn mit.
+
+115
+00:10:00,583 --> 00:10:06,228
+Haben Sie die Blöcke, gilt es zu
+verkaufen und das Geld im Blick zu halten.
+
+116
+00:10:06,308 --> 00:10:12,500
+Darum geht's im Video zu Verkauf
+und Abrechnung. Gutes Schneiden!

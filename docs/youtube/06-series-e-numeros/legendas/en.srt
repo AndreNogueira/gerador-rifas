@@ -1,0 +1,522 @@
+1
+00:00:00,000 --> 00:00:04,106
+Four bundles of tickets,
+one for each team in the club.
+
+2
+00:00:04,186 --> 00:00:07,988
+Each bundle has its own letter
+and its own colour: A, B, C and D.
+
+3
+00:00:08,068 --> 00:00:12,479
+When the money reaches the table,
+nobody asks whose it is.
+
+4
+00:00:12,559 --> 00:00:17,883
+And if a stub turns up on the floor,
+you know who to give it back to.
+
+5
+00:00:17,963 --> 00:00:23,211
+This is called selling by series, and in
+this video you will learn how to do it.
+
+6
+00:00:23,291 --> 00:00:28,919
+You will also learn to leave numbers out,
+and to add more tickets later on.
+
+7
+00:00:28,999 --> 00:00:34,247
+And at the end we solve the part
+almost everyone forgets: the draw.
+
+8
+00:00:34,327 --> 00:00:39,194
+With series, there are four tickets
+with the number 27. Which one wins?
+
+9
+00:00:39,274 --> 00:00:44,751
+Our example is made up:
+a basketball club with four teams.
+
+10
+00:00:44,831 --> 00:00:50,155
+Each one will sell its own tickets,
+to pay for the season's travel.
+
+11
+00:00:50,235 --> 00:00:57,900
+The permit is already sorted. If yours
+is not, ask your local authority first.
+
+12
+00:00:58,400 --> 00:01:02,752
+Before we touch the generator,
+there is a choice to make.
+
+13
+00:01:02,832 --> 00:01:07,716
+The first option is a single
+run of numbers, from 1 to 400.
+
+14
+00:01:07,796 --> 00:01:13,656
+Team A takes 1 to 100, team B
+takes 101 to 200, and so on.
+
+15
+00:01:13,736 --> 00:01:18,886
+No number is repeated,
+and the draw is done in one go.
+
+16
+00:01:18,966 --> 00:01:24,559
+The catch is that ticket 154 does
+not tell anyone it belongs to team B.
+
+17
+00:01:24,639 --> 00:01:32,005
+The second is series: every team has
+1 to 100, each with its own letter.
+
+18
+00:01:32,085 --> 00:01:38,831
+You see at once whose ticket it is,
+and each team simply counts its own.
+
+19
+00:01:38,911 --> 00:01:44,770
+The catch is that numbers repeat,
+and the draw needs more care.
+
+20
+00:01:44,850 --> 00:01:50,887
+If you have one draw and only a few
+sellers, use a single run of numbers.
+
+21
+00:01:50,967 --> 00:01:57,092
+If each group settles its own accounts,
+or has its own prize, use series.
+
+22
+00:01:57,172 --> 00:02:04,700
+Our club wants to compare the teams,
+so we will go with series.
+
+23
+00:02:05,200 --> 00:02:10,740
+The ticket design is already chosen.
+That was in another video.
+
+24
+00:02:10,820 --> 00:02:14,129
+Let us go straight to step 3, the numbers.
+
+25
+00:02:14,209 --> 00:02:19,750
+We type from 1 to 100. That is
+what each team gets, not the total.
+
+26
+00:02:19,830 --> 00:02:26,114
+Now the field “Prefix or series”. We start
+with just one: the letter A and a hyphen.
+
+27
+00:02:26,194 --> 00:02:31,073
+Look at the sheet: the first
+ticket has become A-0001.
+
+28
+00:02:31,153 --> 00:02:35,702
+And the letter is on the stub as
+well, next to the same number.
+
+29
+00:02:35,782 --> 00:02:41,075
+The hyphen is optional, but it keeps
+the letter apart from the digits.
+
+30
+00:02:41,155 --> 00:02:45,868
+We add the others,
+separated by commas: B, C and D.
+
+31
+00:02:45,948 --> 00:02:50,745
+Look at the summary: 400 numbers,
+in 4 PDFs and 80 sheets of paper.
+
+32
+00:02:50,825 --> 00:02:56,696
+This is where many people slip up:
+four series of 100 make 400 tickets.
+
+33
+00:02:56,776 --> 00:03:02,161
+If we had typed 400 in the
+field, we would get 1600.
+
+34
+00:03:02,661 --> 00:03:07,292
+A prefix has rules.
+If I type 5 A, the site refuses it.
+
+35
+00:03:07,372 --> 00:03:13,078
+It cannot contain digits, because they
+would be confused with the ticket number.
+
+36
+00:03:13,158 --> 00:03:19,360
+If your classes are 5 A and 5 B,
+use only the letters, or a short name.
+
+37
+00:03:19,440 --> 00:03:24,980
+It can have letters, a space, a full stop,
+a hyphen or a slash, up to six in all.
+
+38
+00:03:25,060 --> 00:03:30,022
+And you can have up to twelve series,
+all different from each other.
+
+39
+00:03:30,102 --> 00:03:35,900
+A capital A and a small
+a count as the same one.
+
+40
+00:03:36,400 --> 00:03:40,840
+Now we turn on “A different
+color for each series”.
+
+41
+00:03:41,340 --> 00:03:45,964
+The numbers in series A have turned red.
+The ones in B will come out blue.
+
+42
+00:03:46,044 --> 00:03:51,035
+The site picks the colours, so that
+they are easy to tell apart on paper.
+
+43
+00:03:51,115 --> 00:03:56,474
+The preview shows the first series.
+You will see the others in the files.
+
+44
+00:03:56,554 --> 00:04:01,839
+If you had chosen a “Number color”,
+it no longer counts here.
+
+45
+00:04:01,919 --> 00:04:06,102
+Printing in black and white?
+Then do not rely on the colours.
+
+46
+00:04:06,182 --> 00:04:10,880
+Red and blue can come out as the
+same grey. The letter always shows.
+
+47
+00:04:10,960 --> 00:04:16,172
+Another idea is to use a different
+colour of paper for each team.
+
+48
+00:04:16,252 --> 00:04:21,500
+It looks good on the table
+and uses no extra ink.
+
+49
+00:04:22,000 --> 00:04:27,182
+There are numbers we do not want to
+print, and “Skip numbers” is for that.
+
+50
+00:04:27,262 --> 00:04:31,291
+It could be 13, because some people
+will not buy it at any price.
+
+51
+00:04:31,371 --> 00:04:36,121
+Or it could be the last five,
+to keep for the sponsors.
+
+52
+00:04:36,201 --> 00:04:41,095
+We type 13, comma, 96 hyphen 100.
+One single number and one range.
+
+53
+00:04:41,175 --> 00:04:45,853
+You can type up to fifty of these,
+always separated by commas.
+
+54
+00:04:45,933 --> 00:04:50,611
+The summary has gone down to 376 numbers.
+That is six fewer for each team.
+
+55
+00:04:50,691 --> 00:04:55,440
+On the sheet, 14 comes right after 12.
+There is no empty space.
+
+56
+00:04:55,520 --> 00:05:00,198
+Skipped numbers apply to
+every series, not just to one.
+
+57
+00:05:00,278 --> 00:05:04,884
+And they also disappear from the
+ticket list and the control sheet.
+
+58
+00:05:04,964 --> 00:05:09,786
+Write down which ones you left out.
+You will need that on the day of the draw.
+
+59
+00:05:09,866 --> 00:05:16,700
+When the sponsors want theirs,
+you print them separately, later on.
+
+60
+00:05:17,200 --> 00:05:23,080
+We name the files and
+click “Generate PDFs”.
+
+61
+00:05:25,580 --> 00:05:30,187
+We get four PDFs, one for each team,
+with the letter in the name.
+
+62
+00:05:30,267 --> 00:05:35,873
+If a series goes over 300 numbers,
+it is split into more than one file.
+
+63
+00:05:35,953 --> 00:05:40,791
+This warning says that the last
+sheet of each team is not full.
+
+64
+00:05:40,871 --> 00:05:46,246
+It is not an error: 94 tickets do not fill
+sheets of five. One space is left over.
+
+65
+00:05:46,326 --> 00:05:51,625
+We download everything in one ZIP
+and send each team only its own file.
+
+66
+00:05:51,705 --> 00:05:56,466
+Or we print it all at the club,
+and hand out the bundles already cut.
+
+67
+00:05:56,546 --> 00:06:01,153
+Either way, write down who received
+each bundle, and on what day.
+
+68
+00:06:01,233 --> 00:06:06,378
+The “Control sheet” follows the
+same order: first A, then B.
+
+69
+00:06:06,458 --> 00:06:11,450
+And in “Export list” there is a column
+with the series, good for filtering.
+
+70
+00:06:11,530 --> 00:06:19,100
+So at the end, each team hands in three
+things: money, stubs and its sheet.
+
+71
+00:06:19,600 --> 00:06:23,596
+Team B sold everything
+in two weeks. Now what?
+
+72
+00:06:23,676 --> 00:06:28,607
+Go back to the generator with the same
+design and ask only for what is missing.
+
+73
+00:06:28,687 --> 00:06:35,401
+From 101 to 150, with a single prefix,
+B. Clear what was in “Skip numbers”.
+
+74
+00:06:35,481 --> 00:06:41,516
+Never print 1 to 100 again: you would
+have duplicate tickets out there.
+
+75
+00:06:41,596 --> 00:06:47,376
+Two owners for the same number is the
+worst thing that can happen in a raffle.
+
+76
+00:06:47,456 --> 00:06:53,830
+And if a ticket is damaged, do not reuse
+its number. Cross it out on the sheet.
+
+77
+00:06:53,910 --> 00:07:01,100
+This extra print changes the total,
+so tell whoever runs the draw now.
+
+78
+00:07:01,600 --> 00:07:07,348
+Back to the question from the start:
+there are four tickets with the number 27.
+
+79
+00:07:07,428 --> 00:07:12,823
+The page “Draw” draws numbers,
+and it knows nothing about letters.
+
+80
+00:07:12,903 --> 00:07:17,415
+If 27 comes out, we still do
+not know if it is A, B, C or D.
+
+81
+00:07:17,495 --> 00:07:24,303
+There are two sound ways to solve this,
+and you announce either before selling.
+
+82
+00:07:24,383 --> 00:07:30,661
+The first: one prize per team,
+and a separate draw for each series.
+
+83
+00:07:30,741 --> 00:07:36,666
+Each draw gets its own public code,
+taken at a different time.
+
+84
+00:07:36,746 --> 00:07:43,201
+With the same code and the same numbers,
+all four would give the same result.
+
+85
+00:07:43,281 --> 00:07:48,411
+In each one, leave out only the
+tickets that team did not sell.
+
+86
+00:07:48,491 --> 00:07:54,504
+The second is for a single prize
+that everyone competes for: a table.
+
+87
+00:07:54,584 --> 00:08:00,774
+A gets numbers 1 to 100, B gets 101
+to 200, C up to 300, D up to 400.
+
+88
+00:08:00,854 --> 00:08:06,426
+The fifty that B asked for later
+go at the end, from 401 to 450.
+
+89
+00:08:06,506 --> 00:08:12,607
+You draw from 1 to 450 and read the table.
+If 227 comes out, C-0027 wins.
+
+90
+00:08:12,687 --> 00:08:18,877
+And if 401 comes out, B-0101 wins.
+Try two or three before the day.
+
+91
+00:08:18,957 --> 00:08:25,059
+In “Skip numbers”, type the
+table numbers that were not sold.
+
+92
+00:08:25,139 --> 00:08:30,975
+And the ones you left out at the start:
+13 becomes 13, 113, 213 and 313.
+
+93
+00:08:31,055 --> 00:08:36,892
+Put the table up next to the desk,
+before you get the code for the draw.
+
+94
+00:08:36,972 --> 00:08:44,300
+That way, anyone can retrace
+the steps to the winner.
+
+95
+00:08:44,800 --> 00:08:46,572
+Let us put it all in order.
+
+96
+00:08:46,652 --> 00:08:51,744
+One raffle and one prize?
+A single run of numbers is the simplest.
+
+97
+00:08:51,824 --> 00:08:55,911
+It is easier to explain,
+and easier still to draw.
+
+98
+00:08:55,991 --> 00:09:01,237
+Several groups with separate accounts?
+One letter and one colour for each.
+
+99
+00:09:01,317 --> 00:09:06,563
+Read the summary before you create the
+files: the total multiplies by the series.
+
+100
+00:09:06,643 --> 00:09:11,194
+If you leave numbers out, keep
+the list with the control sheet.
+
+101
+00:09:11,274 --> 00:09:16,133
+And decide how you will draw
+before you sell the first ticket.
+
+102
+00:09:16,213 --> 00:09:21,613
+The numbering guide is in the description,
+with the link to the generator.
+
+103
+00:09:21,693 --> 00:09:26,862
+If you want to take the draw slowly, there
+is a whole video on it on the channel.
+
+104
+00:09:26,942 --> 00:09:31,956
+And if you still have no ticket
+design, we have covered that too.
+
+105
+00:09:32,036 --> 00:09:36,700
+Good luck with the sales,
+and may the best team win.

@@ -1,0 +1,116 @@
+001| Vaig tallar aquesta pila de butlletes d'un sol cop, per anar ràpid.
+002| I ara després de la butlleta 1 ve la 9, i després de la 9, la 17.
+003| Ningú no ha numerat malament. El problema ha estat com vaig tallar.
+004| En aquest vídeo veureu com passar del PDF a talonaris a punt per vendre.
+005| Sense números barrejats, butlletes encongides ni paper malgastat.
+006| I, si ho preferiu, com encarregar-ho tot a una impremta ben explicat.
+007| L'exemple és inventat: una banda de música necessita una tuba.
+008| Vendrà 800 butlletes, i cada un dels 20 músics porta un talonari de 40.
+009| La primera decisió es pren abans d'imprimir: quantes butlletes per full.
+010| Als dissenys ja fets del {n:app_nome}, hi ha tres mides.
+011| Amb 5 per full, les 800 butlletes gasten 160 fulls.
+012| Amb 8, són 100 fulls. Amb 10, són 80.
+013| Més petita estalvia paper, però la lletra també s'encongeix.
+014| La banda té premis amb noms llargs, així que tria el terme mitjà: 8.
+015| Fem servir el disseny i demanem els números de l'1 al 800.
+016| I de seguida surt un avís, que val la pena entendre.
+017| El generador reparteix la feina en fitxers de 300 números cadascun.
+018| Però 300 no quadra amb fulls de 8 butlletes.
+019| Escrivim 200 en aquest camp, i l'avís desapareix.
+020| Surten 4 fitxers de 25 fulls plens. Ja veureu per a què serveix.
+021| I fixeu-vos: 25 fulls de 8 són 200 butlletes, o sigui, cinc talonaris de 40.
+022| Cada fitxer dona cinc talonaris justos, sense butlletes soltes al final.
+023| Ara, el full. Aquí trieu el paper, el marge i quantes butlletes voleu.
+024| El marge és la franja blanca del voltant, on moltes impressores no arriben.
+025| Està a 5 mil·límetres. I si n'hi posem només un més?
+026| Mireu amb 6: ja no n'hi caben 8, sinó 5.
+027| Els 100 fulls passen a ser 160, per un mil·límetre.
+028| Canvieu el marge només si la impressora talla la vora del disseny.
+029| Tornem a 5, i el full en torna a portar 8.
+030| Després activem aquesta opció: {t:web_marcas}.
+031| Són aquestes ratlletes als marges, que mostren per on passar la fulla.
+032| Necessiten un marge d'almenys 3 mil·límetres.
+033| Només surten si la plantilla és una butlleta repetida, com la nostra.
+034| Si el vostre PDF ja porta el full muntat, talleu per les línies.
+035| Abans de generar, cal triar segons com tallareu.
+036| Es diu {t:web_ordem}, i té dues opcions.
+037| {t:web_ordem_folha} és la normal: els números segueixen dins de cada full.
+038| Amb {t:web_ordem_pilha}, segueixen de full a full, al mateix lloc.
+039| Així podeu tallar d'un cop tots els fulls d'un fitxer.
+040| Cada munt surt en ordre: el primer de l'1 al 25, el segon del 26 al 50.
+041| Després poseu els munts l'un sobre l'altre, i llestos.
+042| Va molt bé amb una bona guillotina. Sense, quedeu-vos amb la normal.
+043| La banda no té guillotina per a piles gruixudes, així que va full a full.
+044| Posem nom als fitxers i cliquem {t:gerar}.
+045| Com que són quatre fitxers, venen junts en una carpeta comprimida.
+046| Cada nom diu els seus números: de l'1 al 200, del 201 al 400.
+047| No ho imprimiu tot. Demaneu només la primera pàgina del primer fitxer.
+048| I busqueu l'opció de la mida, que canvia de nom segons el programa.
+049| Trieu «Mida real», o 100 %. Mai «Ajusta a la pàgina».
+050| Confirmeu també que el paper triat a la impressora és el mateix, A4.
+051| Agafeu un regle. La butlleta ha de fer gairebé 98 per 70 mil·límetres.
+052| Si fa força menys, la impressora ha encongit el full.
+053| Mireu també les quatre vores: falta algun tros del disseny?
+054| I llegiu el text més petit, a la distància que s'agafa una butlleta.
+055| En blanc i negre, confirmeu que els colors clars encara es llegeixen.
+056| Per acabar, escriviu amb el bolígraf que fareu servir i passeu-hi el dit.
+057| En paper brillant, la tinta es pot esborronar. En mat, s'asseca aviat.
+058| Quin paper? El normal serveix, si es venen en una sola tarda.
+059| Si han d'anar un mes a la cartera, un de 160 grams aguanta millor.
+060| Abans de comprar una raima, mireu al manual què accepta la impressora.
+061| Després imprimiu un fitxer cada vegada i separeu els munts.
+062| Poseu un paper sobre cada munt, amb els números que hi ha.
+063| Si s'encalla la impressora, sabeu exactament on s'ha quedat.
+064| I deixeu assecar la tinta uns minuts abans d'apilar o tallar.
+065| Si falla la tinta, les últimes surten pàl·lides: mireu-les abans.
+066| Arribem al tall. Mireu l'ordre dels números en un full.
+067| Es llegeixen com un text: d'esquerra a dreta i de dalt a baix.
+068| El primer full té de l'1 al 8. El segon, del 9 al 16.
+069| El més senzill és tallar un full cada vegada.
+070| Talleu, apileu les vuit en ordre i agafeu el full següent.
+071| Amb 100 fulls és lent, però és gairebé impossible fallar.
+072| Amb una guillotina es poden tallar cinc fulls alhora.
+073| Per què cinc? Perquè 5 fulls de 8 són 40 butlletes: un talonari sencer.
+074| Agafeu bé els fulls: si un s'escapa, cinc butlletes surten tortes.
+075| Comenceu pel tall del mig, de dalt a baix, i després els altres.
+076| Després del tall queden vuit muntets, de cinc butlletes cadascun.
+077| A sobre hi ha els números de l'1 al 8. Ordeneu així els muntets.
+078| Agafeu la butlleta de dalt de cadascun, del primer al vuitè.
+079| Ja teniu de l'1 al 8. Repetiu, i surten del 9 al 16.
+080| Al cap de cinc voltes, el talonari està a punt i en ordre.
+081| Ho vaig tallar tot sense aquesta opció, i per això el 9 venia després de l'1.
+082| Piqueu el talonari a la taula per alinear les butlletes pel taló.
+083| El taló és aquesta franja esquerra, que repeteix el número de la butlleta.
+084| Grapeu-hi, a prop de la vora, amb dues grapes.
+085| Així qui ven arrenca la butlleta i el taló es queda al talonari.
+086| Si no hi ha perforat, doblegueu abans per la línia de punts, amb un regle.
+087| El paper s'estripa molt millor per un plec ben marcat.
+088| Poseu una coberta a cada talonari, amb el primer i l'últim número.
+089| I reviseu-los abans de lliurar-lo. Són deu segons per talonari.
+090| Sempre hi ha un accident. Imagineu que la butlleta 250 s'ha estripat.
+091| No cal generar res de nou. El fitxer ja és a l'ordinador.
+092| La 250 és al segon fitxer, que comença al 201.
+093| Busqueu la seva pàgina: aquí és la 7, que va del 249 al 256.
+094| Imprimiu només aquesta pàgina, talleu la 250 i destruïu les altres set.
+095| Això és important: aquestes set ja existeixen, no n'hi pot haver dues.
+096| I destruïu també la butlleta estripada, per la mateixa raó.
+097| Si ja estava venuda, canvieu-la al moment i apunteu-ho.
+098| Sense guillotina, o si són milers, val la pena demanar preu a una impremta.
+099| Per a això hi ha aquest botó: {t:web_ficha_descarregar}.
+100| És una pàgina amb el resum: quantitat, pàgines, paper i color.
+101| També diu que la numeració ja va al PDF, per no fer-la dues vegades.
+102| Dues coses les ompliu a mà: el perforat i les butlletes per talonari.
+103| Envieu la fitxa amb els PDF i demaneu una prova abans del tiratge.
+104| Demaneu mida real, al 100 %, i mesureu la prova amb el regle.
+105| Pregunteu també quant triga, i compteu amb uns dies de marge.
+106| Aviseu que el PDF no porta sang, per si el disseny la necessita.
+107| I acordeu qui ordena les butlletes, la impremta o la banda.
+108| Una impremta talla molts fulls alhora, i ja heu vist què passa.
+109| En resum: trieu la mida pensant en qui llegirà la butlleta.
+110| Ajusteu el màxim per fitxer i activeu les marques de tall.
+111| Imprimiu un full al 100 % i mesureu-lo.
+112| Talleu full a full, o un talonari sencer, i ajunteu en ordre.
+113| Escriviu els números a la coberta i deseu els fitxers fins al sorteig.
+114| A la descripció hi ha la guia per a impremtes, per a qui imprimeixi.
+115| Amb els talonaris a la mà, falta vendre'ls sense perdre els comptes.
+116| D'això parla el vídeo sobre vendes i comptes. Bon tall!

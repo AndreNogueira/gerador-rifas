@@ -1,0 +1,577 @@
+1
+00:00:00,000 --> 00:00:04,531
+Cortei este monte de rifas de
+uma só vez, para despachar.
+
+2
+00:00:04,611 --> 00:00:10,113
+E agora o bilhete a seguir ao número
+1 é o 9, e a seguir ao 9 é o 17.
+
+3
+00:00:10,193 --> 00:00:14,644
+Ninguém numerou mal.
+O problema foi a maneira de cortar.
+
+4
+00:00:14,724 --> 00:00:19,902
+Neste vídeo vai ver como passar
+do PDF a blocos prontos a vender.
+
+5
+00:00:19,982 --> 00:00:25,727
+Sem números trocados, sem bilhetes
+encolhidos e sem gastar papel a mais.
+
+6
+00:00:25,807 --> 00:00:31,713
+E, se preferir, como entregar tudo a
+uma gráfica com o pedido bem escrito.
+
+7
+00:00:31,793 --> 00:00:37,457
+O nosso exemplo é inventado:
+uma banda filarmónica precisa de uma tuba.
+
+8
+00:00:37,537 --> 00:00:44,620
+Vai vender 800 bilhetes, e cada um
+dos 20 músicos leva um bloco de 40.
+
+9
+00:00:44,700 --> 00:00:50,348
+A primeira decisão toma-se antes de
+imprimir: quantos bilhetes por folha.
+
+10
+00:00:50,428 --> 00:00:54,977
+Nos desenhos prontos do Gerador
+de Rifas, há três tamanhos.
+
+11
+00:00:55,057 --> 00:00:58,978
+Com 5 por folha, os 800
+bilhetes gastam 160 folhas.
+
+12
+00:00:59,058 --> 00:01:01,960
+Com 8, são 100 folhas. Com 10, são 80.
+
+13
+00:01:02,040 --> 00:01:06,118
+Mais pequeno poupa papel,
+mas a letra também encolhe.
+
+14
+00:01:06,198 --> 00:01:11,767
+A banda tem prémios com nomes compridos,
+por isso fica no meio-termo: 8.
+
+15
+00:01:11,847 --> 00:01:16,768
+Usamos o desenho e pedimos
+os números de 1 até 800.
+
+16
+00:01:16,848 --> 00:01:20,691
+E aparece logo um aviso,
+que vale a pena perceber.
+
+17
+00:01:20,771 --> 00:01:26,184
+O gerador divide o trabalho em vários
+ficheiros, com 300 números cada.
+
+18
+00:01:26,264 --> 00:01:30,577
+Mas 300 não dá uma conta certa
+com folhas de 8 bilhetes.
+
+19
+00:01:30,657 --> 00:01:34,422
+Escrevemos 200 neste campo,
+e o aviso desaparece.
+
+20
+00:01:34,502 --> 00:01:40,149
+Ficam 4 ficheiros de 25 folhas,
+todas cheias. Já vai ver para que servem.
+
+21
+00:01:40,229 --> 00:01:45,720
+E repare: 25 folhas de 8 são 200
+bilhetes, ou seja, cinco blocos de 40.
+
+22
+00:01:45,800 --> 00:01:52,320
+Cada ficheiro dá cinco blocos certos,
+sem bilhetes soltos no fim.
+
+23
+00:01:52,400 --> 00:01:57,783
+Agora, a folha. Aqui escolhe o papel,
+a margem e quantas rifas quer.
+
+24
+00:01:57,863 --> 00:02:03,406
+A margem é a faixa branca à volta,
+onde muitas impressoras não chegam.
+
+25
+00:02:03,486 --> 00:02:07,182
+Está em 5 milímetros.
+E se pusermos só mais um?
+
+26
+00:02:07,262 --> 00:02:12,323
+Veja o que acontece com 6:
+deixam de caber 8 e passam a caber 5.
+
+27
+00:02:12,403 --> 00:02:16,661
+As 100 folhas passam a 160,
+por causa de um milímetro.
+
+28
+00:02:16,741 --> 00:02:22,526
+Por isso, mude a margem só se a sua
+impressora cortar a beira do desenho.
+
+29
+00:02:22,606 --> 00:02:26,900
+Voltamos aos 5, e a folha volta a levar 8.
+
+30
+00:02:26,980 --> 00:02:30,676
+A seguir ligamos esta opção:
+«Marcas de corte».
+
+31
+00:02:30,756 --> 00:02:36,379
+São estes traços curtos, nas margens,
+que mostram onde passar a lâmina.
+
+32
+00:02:36,459 --> 00:02:40,476
+Precisam de uma margem de
+3 milímetros, pelo menos.
+
+33
+00:02:40,556 --> 00:02:45,457
+Só aparecem quando o modelo é
+uma rifa repetida, como a nossa.
+
+34
+00:02:45,537 --> 00:02:52,420
+Se o seu PDF já traz a folha montada,
+corte pelas linhas do desenho.
+
+35
+00:02:52,500 --> 00:02:57,921
+Antes de gerar, há uma escolha que
+tem a ver com a maneira de cortar.
+
+36
+00:02:58,001 --> 00:03:01,748
+Chama-se «Ordem dos números»,
+e tem duas opções.
+
+37
+00:03:01,828 --> 00:03:07,089
+«Folha a folha» é a normal:
+os números seguem dentro de cada folha.
+
+38
+00:03:07,169 --> 00:03:12,431
+Com «Por pilha», seguem de folha
+para folha, sempre no mesmo sítio.
+
+39
+00:03:12,511 --> 00:03:17,215
+Assim pode cortar de uma vez
+todas as folhas de um ficheiro.
+
+40
+00:03:17,295 --> 00:03:23,114
+Cada monte sai já por ordem: o primeiro
+do 1 ao 25, o segundo do 26 ao 50.
+
+41
+00:03:23,194 --> 00:03:27,738
+Depois põe os montes uns em
+cima dos outros, e está feito.
+
+42
+00:03:27,818 --> 00:03:32,761
+É ótimo com uma boa guilhotina.
+Sem ela, fique na opção normal.
+
+43
+00:03:32,841 --> 00:03:40,400
+A banda não tem guilhotina para folhas
+grossas, por isso fica folha a folha.
+
+44
+00:03:40,900 --> 00:03:46,752
+Damos um nome aos ficheiros
+e carregamos em «Gerar PDFs».
+
+45
+00:03:48,252 --> 00:03:52,754
+Como são quatro ficheiros,
+vêm juntos numa pasta comprimida.
+
+46
+00:03:52,834 --> 00:03:57,869
+O nome de cada um diz que números
+leva: do 1 ao 200, do 201 ao 400.
+
+47
+00:03:57,949 --> 00:04:03,062
+Não imprima já tudo. Peça só a
+primeira página do primeiro ficheiro.
+
+48
+00:04:03,142 --> 00:04:08,177
+E procure a opção do tamanho,
+que muda de nome conforme o programa.
+
+49
+00:04:08,257 --> 00:04:13,293
+Escolha «Tamanho real», ou 100 por
+cento. Nunca «Ajustar à página».
+
+50
+00:04:13,373 --> 00:04:19,913
+Confirme também que o papel escolhido
+na impressora é o mesmo, A4.
+
+51
+00:04:20,413 --> 00:04:26,518
+Agora pegue numa régua. O nosso bilhete
+deve medir perto de 98 por 70 milímetros.
+
+52
+00:04:26,598 --> 00:04:30,717
+Se medir bastante menos,
+a impressora encolheu a folha.
+
+53
+00:04:30,797 --> 00:04:35,299
+Veja também as quatro beiras:
+falta algum bocado do desenho?
+
+54
+00:04:35,379 --> 00:04:40,491
+E leia o texto mais pequeno,
+à distância a que se segura um bilhete.
+
+55
+00:04:40,571 --> 00:04:46,370
+Se vai imprimir a preto e branco, confirme
+que as cores claras ainda se leem.
+
+56
+00:04:46,450 --> 00:04:50,799
+Por fim, escreva com a caneta
+que vão usar e passe o dedo.
+
+57
+00:04:50,879 --> 00:04:57,720
+Em papel brilhante, a tinta pode borrar.
+Num papel baço, seca depressa.
+
+58
+00:04:57,800 --> 00:05:03,318
+Que papel usar? O normal serve,
+se os bilhetes se venderem numa só tarde.
+
+59
+00:05:03,398 --> 00:05:08,840
+Se vão andar um mês em carteiras,
+um papel de 160 gramas aguenta melhor.
+
+60
+00:05:08,920 --> 00:05:14,132
+Antes de comprar uma resma, veja no
+manual o que a impressora aceita.
+
+61
+00:05:14,212 --> 00:05:18,657
+Depois, imprima um ficheiro de
+cada vez e separe os montes.
+
+62
+00:05:18,737 --> 00:05:23,718
+Ponha um papel em cima de cada monte,
+com os números que lá estão.
+
+63
+00:05:23,798 --> 00:05:27,783
+Se a impressora encravar,
+sabe exatamente onde parou.
+
+64
+00:05:27,863 --> 00:05:32,768
+E deixe a tinta secar uns minutos
+antes de empilhar ou de cortar.
+
+65
+00:05:32,848 --> 00:05:39,520
+Se a tinta falhar a meio, os últimos
+saem pálidos: veja-os antes de cortar.
+
+66
+00:05:39,600 --> 00:05:44,421
+Chegámos ao corte. Olhe para a
+ordem dos números numa folha.
+
+67
+00:05:44,501 --> 00:05:50,303
+Leem-se como um texto: da esquerda
+para a direita, e de cima para baixo.
+
+68
+00:05:50,383 --> 00:05:54,714
+A primeira folha tem do 1 ao 8.
+A segunda, do 9 ao 16.
+
+69
+00:05:54,794 --> 00:05:59,126
+A maneira mais simples é
+cortar uma folha de cada vez.
+
+70
+00:05:59,206 --> 00:06:03,864
+Corta, empilha os oito por
+ordem e pega na folha seguinte.
+
+71
+00:06:03,944 --> 00:06:10,100
+Para 100 folhas é demorado,
+mas quase não há como falhar.
+
+72
+00:06:10,600 --> 00:06:15,748
+Quem tem uma guilhotina pode
+cortar cinco folhas ao mesmo tempo.
+
+73
+00:06:15,828 --> 00:06:21,385
+Porquê cinco? Porque 5 folhas de 8
+são 40 bilhetes: um bloco inteiro.
+
+74
+00:06:21,465 --> 00:06:26,613
+Segure bem as folhas: se uma fugir,
+cinco bilhetes ficam tortos.
+
+75
+00:06:26,693 --> 00:06:32,005
+Comece pelo corte ao meio, de cima
+a baixo, e só depois os outros.
+
+76
+00:06:32,085 --> 00:06:37,396
+Depois do corte, ficam oito montinhos,
+cada um com cinco bilhetes.
+
+77
+00:06:37,476 --> 00:06:43,114
+Por cima estão os números de 1 a 8.
+Ponha os montinhos por essa ordem.
+
+78
+00:06:43,194 --> 00:06:48,261
+Agora tire o bilhete de cima de
+cada um, do primeiro ao oitavo.
+
+79
+00:06:48,341 --> 00:06:51,774
+Já tem do 1 ao 8.
+Repita, e vem do 9 ao 16.
+
+80
+00:06:51,854 --> 00:06:57,928
+Ao fim de cinco voltas,
+o bloco está pronto e por ordem.
+
+81
+00:06:59,428 --> 00:07:07,220
+Cortei tudo junto sem escolher essa opção,
+e por isso o 9 vinha a seguir ao 1.
+
+82
+00:07:07,300 --> 00:07:12,307
+Bata o bloco na mesa, para alinhar
+os bilhetes pelo lado do talão.
+
+83
+00:07:12,387 --> 00:07:17,240
+O talão é esta faixa à esquerda,
+que repete o número do bilhete.
+
+84
+00:07:17,320 --> 00:07:20,555
+Agrafe aí, junto à beira,
+com dois agrafos.
+
+85
+00:07:20,635 --> 00:07:25,488
+Assim, quem vende rasga o bilhete
+e o talão fica preso ao bloco.
+
+86
+00:07:25,568 --> 00:07:31,192
+Se não tiver picotado, dobre primeiro
+pela linha tracejada, com uma régua.
+
+87
+00:07:31,272 --> 00:07:35,277
+O papel rasga muito melhor
+por uma dobra bem marcada.
+
+88
+00:07:35,357 --> 00:07:40,133
+Ponha uma capa em cada bloco,
+com o primeiro e o último número.
+
+89
+00:07:40,213 --> 00:07:46,720
+E confira os dois antes de o entregar.
+São dez segundos por bloco.
+
+90
+00:07:46,800 --> 00:07:51,593
+Há sempre um acidente.
+Imagine que o bilhete 250 se rasgou.
+
+91
+00:07:51,673 --> 00:07:57,374
+Não precisa de gerar nada outra vez.
+O ficheiro já está no computador.
+
+92
+00:07:57,454 --> 00:08:01,504
+O 250 está no segundo ficheiro,
+que começa no 201.
+
+93
+00:08:01,584 --> 00:08:06,872
+Procure a página dele: aqui,
+é a página 7, que vai do 249 ao 256.
+
+94
+00:08:06,952 --> 00:08:11,910
+Imprima só essa página, corte
+o 250 e destrua os outros sete.
+
+95
+00:08:11,990 --> 00:08:17,774
+Isto é importante: esses sete já existem,
+e não pode haver dois iguais.
+
+96
+00:08:17,854 --> 00:08:22,152
+E destrua também o bilhete
+rasgado, pela mesma razão.
+
+97
+00:08:22,232 --> 00:08:29,020
+Se o bilhete já tinha sido vendido,
+troque-o na hora e tome nota.
+
+98
+00:08:29,100 --> 00:08:35,704
+Se não tem guilhotina, ou se são milhares,
+vale a pena pedir um preço numa gráfica.
+
+99
+00:08:35,784 --> 00:08:39,892
+Para isso há este botão:
+«Ficha de encomenda (PDF)».
+
+100
+00:08:39,972 --> 00:08:45,529
+É uma página com o resumo do pedido:
+quantidade, páginas, papel e cor.
+
+101
+00:08:45,609 --> 00:08:51,328
+Diz também que a numeração já vai no
+PDF, para não a fazerem duas vezes.
+
+102
+00:08:51,408 --> 00:08:57,287
+Duas coisas preenche à mão: se quer
+picotado e quantos bilhetes por bloco.
+
+103
+00:08:57,367 --> 00:09:02,119
+Envie a ficha com os PDFs e
+peça uma prova antes da tiragem.
+
+104
+00:09:02,199 --> 00:09:07,193
+Peça tamanho real, a 100 por cento,
+e meça a prova com a régua.
+
+105
+00:09:07,273 --> 00:09:12,589
+Pergunte também quanto tempo demora,
+e conte com uns dias de folga.
+
+106
+00:09:12,669 --> 00:09:18,306
+Avise que o PDF não traz sangria,
+para verem se o desenho precisa dela.
+
+107
+00:09:18,386 --> 00:09:23,944
+E combine quem põe os bilhetes por
+ordem, se são eles ou se é a banda.
+
+108
+00:09:24,024 --> 00:09:30,920
+Uma gráfica corta muitas folhas de
+uma vez, e já viu o que isso faz.
+
+109
+00:09:31,000 --> 00:09:36,009
+Em resumo: escolha o tamanho a
+pensar em quem vai ler o bilhete.
+
+110
+00:09:36,089 --> 00:09:40,463
+Acerte o máximo por ficheiro
+e ligue as marcas de corte.
+
+111
+00:09:40,543 --> 00:09:43,882
+Imprima uma folha a
+100 por cento e meça-a.
+
+112
+00:09:43,962 --> 00:09:49,369
+Corte uma folha de cada vez, ou um
+bloco inteiro, e junte pela ordem.
+
+113
+00:09:49,449 --> 00:09:54,459
+Escreva os números na capa e
+guarde os ficheiros até ao sorteio.
+
+114
+00:09:54,539 --> 00:10:00,503
+Na descrição está o guia para gráficas,
+que pode enviar a quem for imprimir.
+
+115
+00:10:00,583 --> 00:10:06,228
+E, com os blocos na mão, falta vendê-los
+sem perder a conta ao dinheiro.
+
+116
+00:10:06,308 --> 00:10:12,500
+É disso que trata o vídeo sobre
+vendas e contas. Bom corte!

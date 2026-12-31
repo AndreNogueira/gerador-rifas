@@ -1,0 +1,116 @@
+001| Tôi cắt cả xấp vé này một lần cho nhanh.
+002| Và giờ sau vé số 1 là số 9, sau số 9 là 17.
+003| Số không sai. Vấn đề là cách cắt.
+004| Video này: từ tệp PDF đến các tập vé sẵn bán.
+005| Không lộn số, vé không bị co, không phí giấy.
+006| Nếu muốn, cả cách đặt tiệm in cho rõ ràng.
+007| Ví dụ giả định: đội kèn cần mua một chiếc tuba.
+008| Bán 800 vé, 20 nhạc công, mỗi người cầm một tập 40.
+009| Quyết định đầu tiên trước khi in: mỗi tờ mấy vé.
+010| Mẫu có sẵn của {n:app_nome} có ba cỡ.
+011| 5 vé mỗi tờ thì 800 vé tốn 160 tờ.
+012| 8 vé là 100 tờ. 10 vé là 80.
+013| Nhỏ hơn đỡ giấy, nhưng chữ cũng nhỏ đi.
+014| Tên giải dài, nên chọn mức giữa: 8.
+015| Dùng mẫu đó và lấy số từ 1 đến 800.
+016| Hiện ngay một cảnh báo, nên hiểu cho rõ.
+017| Trình tạo chia thành nhiều tệp, mỗi tệp 300 số.
+018| Nhưng 300 không chia chẵn cho tờ 8 vé.
+019| Nhập 200 vào ô này, cảnh báo biến mất.
+020| Được 4 tệp 25 tờ đầy. Lát nữa sẽ thấy lợi.
+021| 25 tờ 8 vé là 200 vé, tức năm tập 40.
+022| Mỗi tệp đúng năm tập, không dư vé lẻ.
+023| Giờ đến tờ in. Chọn giấy, lề và số vé.
+024| Lề là dải trắng quanh mép, nhiều máy không in tới.
+025| Đang là 5 mm. Thêm đúng 1 mm thì sao?
+026| Với 6 mm, không còn vừa 8 mà chỉ 5.
+027| 100 tờ thành 160, chỉ vì một milimét.
+028| Chỉ đổi lề khi máy in cắt mất mép thiết kế.
+029| Trở lại 5, tờ lại chứa 8 vé.
+030| Tiếp theo bật tùy chọn này: {t:web_marcas}.
+031| Vạch ngắn ở lề chỉ chỗ lưỡi dao đi.
+032| Cần lề ít nhất 3 mm.
+033| Chỉ hiện khi mẫu là một vé lặp lại.
+034| PDF đã dàn sẵn cả tờ thì cắt theo đường vẽ.
+035| Trước khi tạo, có lựa chọn liên quan cách cắt.
+036| Đó là {t:web_ordem}, có hai lựa chọn.
+037| {t:web_ordem_folha} là thường: số nối tiếp trong mỗi tờ.
+038| {t:web_ordem_pilha}: số chạy từ tờ này sang tờ khác, cùng chỗ.
+039| Vậy có thể cắt cả tệp một lần.
+040| Mỗi chồng ra đúng thứ tự: 1 đến 25, rồi 26 đến 50.
+041| Rồi xếp các chồng lên nhau là xong.
+042| Rất hợp nếu có dao xén tốt. Không thì dùng cách thường.
+043| Đội không có dao xén chồng dày, nên theo từng tờ.
+044| Đặt tên tệp rồi bấm {t:gerar}.
+045| Bốn tệp nằm chung một thư mục nén.
+046| Tên tệp ghi số: 1 đến 200, 201 đến 400.
+047| Đừng in hết vội. Chỉ in trang đầu của tệp đầu.
+048| Tìm tùy chọn kích cỡ, mỗi phần mềm gọi một kiểu.
+049| Chọn “Kích thước thực” hoặc 100%. Đừng “Vừa với trang”.
+050| Kiểm tra giấy trong máy in cũng là A4.
+051| Lấy thước đo. Vé nên gần 98 × 70 mm.
+052| Nhỏ hơn nhiều là máy in đã thu nhỏ trang.
+053| Xem cả bốn mép: có mất phần nào không?
+054| Đọc chữ nhỏ nhất ở khoảng cách cầm vé.
+055| In đen trắng thì xem màu nhạt còn đọc được không.
+056| Cuối cùng viết bằng bút sẽ dùng rồi miết ngón tay.
+057| Giấy bóng mực dễ nhòe. Giấy mờ khô nhanh.
+058| Giấy gì? Giấy thường đủ nếu bán hết trong một buổi.
+059| Nếu vé nằm ví cả tháng, giấy 160 gsm bền hơn.
+060| Trước khi mua cả ram, xem sách máy in nhận giấy gì.
+061| Rồi in từng tệp một, để riêng các chồng.
+062| Đặt mảnh giấy ghi số lên mỗi chồng.
+063| Máy kẹt giấy thì biết chính xác dừng ở đâu.
+064| Để mực khô vài phút trước khi chồng hay cắt.
+065| Mực sắp cạn thì vé cuối bị nhạt, xem trước khi cắt.
+066| Đến lúc cắt. Nhìn thứ tự số trên một tờ.
+067| Đọc như chữ viết: trái sang phải, trên xuống.
+068| Tờ đầu từ 1 đến 8. Tờ hai từ 9 đến 16.
+069| Đơn giản nhất là cắt từng tờ một.
+070| Cắt, xếp tám vé theo thứ tự, lấy tờ tiếp theo.
+071| 100 tờ thì lâu, nhưng gần như không thể sai.
+072| Có dao xén thì cắt năm tờ một lần.
+073| Sao lại năm? 5 tờ 8 vé là 40 vé: một tập.
+074| Giữ chặt: tờ nào xê dịch thì vé bị lệch.
+075| Cắt đường giữa từ trên xuống trước, rồi mới đến đường khác.
+076| Cắt xong có tám xấp, mỗi xấp năm vé.
+077| Trên cùng là số 1 đến 8. Xếp theo thứ tự đó.
+078| Lấy vé trên cùng mỗi xấp, từ xấp một đến tám.
+079| Được 1 đến 8. Lặp lại là 9 đến 16.
+080| Sau năm lượt, tập vé xong và đúng thứ tự.
+081| Tôi cắt cả xấp mà không chọn, nên 9 đứng sau 1.
+082| Gõ tập vé xuống bàn cho bằng phía cuống.
+083| Cuống là dải bên trái, lặp lại số của vé.
+084| Bấm hai ghim ở đó, sát mép.
+085| Người bán xé vé, cuống còn lại trên tập.
+086| Không có răng cưa thì gấp theo nét đứt bằng thước.
+087| Giấy xé dễ hơn nhiều theo nếp gấp rõ.
+088| Mỗi tập một bìa, ghi số đầu và số cuối.
+089| Kiểm tra cả hai trước khi giao. Mười giây mỗi tập.
+090| Luôn có sự cố. Giả sử vé 250 bị rách.
+091| Không cần tạo lại. Tệp vẫn ở trong máy.
+092| Số 250 ở tệp thứ hai, bắt đầu từ 201.
+093| Tìm trang của nó: trang 7, từ 249 đến 256.
+094| In riêng trang đó, cắt 250, hủy bảy vé kia.
+095| Quan trọng: bảy vé đó đã có, không được trùng.
+096| Hủy cả vé rách, cùng lý do.
+097| Nếu đã bán, đổi ngay tại chỗ và ghi lại.
+098| Không có dao xén hay hàng nghìn vé: hỏi giá tiệm in.
+099| Có nút cho việc này: {t:web_ficha_descarregar}.
+100| Một trang tóm tắt: số lượng, số trang, giấy và màu.
+101| Ghi rõ số đã có trong PDF, để khỏi đánh hai lần.
+102| Hai mục điền tay: có răng cưa không, mấy vé mỗi tập.
+103| Gửi phiếu cùng PDF, xin bản in thử trước khi in loạt.
+104| Yêu cầu kích thước thực 100%, rồi đo bản thử.
+105| Hỏi cả thời gian làm, và chừa dư vài ngày.
+106| Báo PDF không có tràn lề, để họ xem có cần.
+107| Thống nhất ai xếp thứ tự vé: tiệm hay đội.
+108| Tiệm in cắt nhiều tờ một lúc, bạn đã thấy hậu quả.
+109| Tóm lại: chọn cỡ theo người sẽ đọc vé.
+110| Đặt số tối đa mỗi tệp và bật dấu cắt.
+111| In một tờ ở 100% rồi đo.
+112| Cắt từng tờ, hoặc trọn một tập, rồi xếp theo thứ tự.
+113| Ghi số lên bìa và giữ tệp đến ngày bốc thăm.
+114| Hướng dẫn cho tiệm in ở phần mô tả, gửi cho họ được.
+115| Có tập vé rồi, còn bán mà không lạc tiền.
+116| Video về bán vé và sổ sách nói chuyện đó. Cắt vui nhé!

@@ -1,0 +1,502 @@
+1
+00:00:00,000 --> 00:00:04,106
+Bốn tập vé, mỗi đội
+trong câu lạc bộ một tập.
+
+2
+00:00:04,186 --> 00:00:07,988
+Mỗi tập có chữ cái và
+màu riêng: A, B, C và D.
+
+3
+00:00:08,068 --> 00:00:12,479
+Khi tiền về, không ai phải hỏi của ai.
+
+4
+00:00:12,559 --> 00:00:17,883
+Nếu nhặt được một cuống vé,
+cũng biết trả lại cho ai.
+
+5
+00:00:17,963 --> 00:00:23,211
+Đó là bán theo sê-ri,
+video này sẽ chỉ bạn cách làm.
+
+6
+00:00:23,291 --> 00:00:28,919
+Bạn cũng sẽ biết bỏ bớt
+số, và thêm vé sau này.
+
+7
+00:00:28,999 --> 00:00:34,247
+Cuối video là phần hầu như
+ai cũng quên: bốc thăm.
+
+8
+00:00:34,327 --> 00:00:39,194
+Có sê-ri thì có bốn vé
+số 27. Vé nào trúng?
+
+9
+00:00:39,274 --> 00:00:44,751
+Ví dụ giả định: một câu
+lạc bộ bóng rổ có bốn đội.
+
+10
+00:00:44,831 --> 00:00:50,155
+Mỗi đội bán vé của mình,
+để lo tiền đi thi đấu cả năm.
+
+11
+00:00:50,235 --> 00:00:57,900
+Giấy phép đã xong. Nếu chưa,
+hỏi chính quyền trước khi bán.
+
+12
+00:00:58,400 --> 00:01:02,752
+Trước khi vào trình tạo,
+có một lựa chọn cần làm.
+
+13
+00:01:02,832 --> 00:01:07,716
+Cách một là đánh số liền, từ 1 đến 400.
+
+14
+00:01:07,796 --> 00:01:13,656
+Đội A lấy 1 đến 100,
+đội B 101 đến 200, cứ thế.
+
+15
+00:01:13,736 --> 00:01:18,886
+Không số nào trùng,
+và chỉ bốc thăm một lần.
+
+16
+00:01:18,966 --> 00:01:24,559
+Nhược điểm: vé 154 không
+cho biết nó thuộc đội B.
+
+17
+00:01:24,639 --> 00:01:32,005
+Cách hai là sê-ri: đội nào cũng
+1 đến 100, mỗi đội một chữ.
+
+18
+00:01:32,085 --> 00:01:38,831
+Nhìn là biết vé của ai,
+mỗi đội tự đếm, khỏi tính.
+
+19
+00:01:38,911 --> 00:01:44,770
+Nhược điểm: số bị lặp,
+bốc thăm phải cẩn thận hơn.
+
+20
+00:01:44,850 --> 00:01:50,887
+Một lần bốc và ít người
+bán thì đánh số liền.
+
+21
+00:01:50,967 --> 00:01:57,092
+Nếu mỗi nhóm quyết toán riêng
+hay có giải riêng, dùng sê-ri.
+
+22
+00:01:57,172 --> 00:02:04,700
+Câu lạc bộ muốn so các
+đội, nên ta dùng sê-ri.
+
+23
+00:02:05,200 --> 00:02:10,740
+Thiết kế vé đã chọn rồi.
+Đó là chuyện của video khác.
+
+24
+00:02:10,820 --> 00:02:14,129
+Ta đến thẳng bước 3, phần số.
+
+25
+00:02:14,209 --> 00:02:19,750
+Nhập từ 1 đến 100. Đó là số
+của mỗi đội, không phải tổng.
+
+26
+00:02:19,830 --> 00:02:26,114
+Giờ đến ô “Tiền tố hoặc sê-ri”.
+Trước hết chỉ A và dấu gạch nối.
+
+27
+00:02:26,194 --> 00:02:31,073
+Nhìn tờ in: vé đầu đã thành A-0001.
+
+28
+00:02:31,153 --> 00:02:35,702
+Chữ cái cũng có trên
+cuống, cạnh cùng số đó.
+
+29
+00:02:35,782 --> 00:02:41,075
+Gạch nối không bắt buộc,
+nhưng tách rõ chữ và số.
+
+30
+00:02:41,155 --> 00:02:45,868
+Thêm các chữ còn lại,
+cách nhau dấu phẩy: B, C và D.
+
+31
+00:02:45,948 --> 00:02:50,745
+Tóm tắt: 400 số, 4 tệp PDF và 80 tờ giấy.
+
+32
+00:02:50,825 --> 00:02:56,696
+Nhiều người nhầm ở đây:
+bốn sê-ri 100 là 400 vé.
+
+33
+00:02:56,776 --> 00:03:02,161
+Nếu nhập 400 vào ô đó, sẽ ra 1600 vé.
+
+34
+00:03:02,661 --> 00:03:07,292
+Tiền tố có quy tắc.
+Gõ 5 A thì trang từ chối.
+
+35
+00:03:07,372 --> 00:03:13,078
+Không được có chữ số, vì dễ lẫn với số vé.
+
+36
+00:03:13,158 --> 00:03:19,360
+Nếu lớp là 5 A và 5 B,
+chỉ dùng chữ cái hoặc tên ngắn.
+
+37
+00:03:19,440 --> 00:03:24,980
+Được dùng chữ, dấu cách, chấm,
+gạch nối, gạch chéo, tối đa sáu.
+
+38
+00:03:25,060 --> 00:03:30,022
+Có thể có đến mười hai
+sê-ri, tất cả khác nhau.
+
+39
+00:03:30,102 --> 00:03:35,900
+A hoa và a thường được tính là một.
+
+40
+00:03:36,400 --> 00:03:40,840
+Giờ ta bật “Mỗi sê-ri một màu khác nhau”.
+
+41
+00:03:41,340 --> 00:03:45,964
+Số sê-ri A đã thành đỏ.
+Sê-ri B sẽ màu xanh.
+
+42
+00:03:46,044 --> 00:03:51,035
+Trang tự chọn màu,
+để dễ phân biệt trên giấy.
+
+43
+00:03:51,115 --> 00:03:56,474
+Bản xem trước chỉ hiện sê-ri đầu.
+Còn lại xem trong tệp.
+
+44
+00:03:56,554 --> 00:04:01,839
+Nếu đã chọn “Màu của các số”,
+ở đây nó không còn tác dụng.
+
+45
+00:04:01,919 --> 00:04:06,102
+In đen trắng? Đừng trông cậy vào màu.
+
+46
+00:04:06,182 --> 00:04:10,880
+Đỏ và xanh có thể ra cùng
+màu xám. Chữ thì luôn thấy.
+
+47
+00:04:10,960 --> 00:04:16,172
+Cũng có thể dùng giấy
+màu khác cho mỗi đội.
+
+48
+00:04:16,252 --> 00:04:21,500
+Đặt trên bàn rất đẹp
+mà không tốn thêm mực.
+
+49
+00:04:22,000 --> 00:04:27,182
+Có số ta không muốn in,
+đã có “Bỏ qua các số”.
+
+50
+00:04:27,262 --> 00:04:31,291
+Có thể là 13, vì có
+người cho cũng không lấy.
+
+51
+00:04:31,371 --> 00:04:36,121
+Hoặc năm số cuối, để dành cho nhà tài trợ.
+
+52
+00:04:36,201 --> 00:04:41,095
+Gõ 13, phẩy, 96 gạch nối 100.
+Một số lẻ và một khoảng.
+
+53
+00:04:41,175 --> 00:04:45,853
+Có thể ghi tới năm mươi mục,
+luôn cách nhau dấu phẩy.
+
+54
+00:04:45,933 --> 00:04:50,611
+Tóm tắt còn 376 số. Mỗi đội ít đi sáu vé.
+
+55
+00:04:50,691 --> 00:04:55,440
+Trên tờ in, sau 12 là 14 ngay.
+Không có chỗ trống.
+
+56
+00:04:55,520 --> 00:05:00,198
+Số bỏ qua áp dụng cho
+mọi sê-ri, không chỉ một.
+
+57
+00:05:00,278 --> 00:05:04,884
+Chúng cũng biến khỏi danh
+sách vé và phiếu kiểm soát.
+
+58
+00:05:04,964 --> 00:05:09,786
+Ghi lại số đã bỏ. Ngày bốc thăm sẽ cần.
+
+59
+00:05:09,866 --> 00:05:16,700
+Khi nhà tài trợ cần, in riêng cho họ sau.
+
+60
+00:05:17,200 --> 00:05:23,080
+Đặt tên tệp rồi bấm “Tạo PDF”.
+
+61
+00:05:25,580 --> 00:05:30,187
+Ra bốn PDF, mỗi đội một
+tệp, tên có chữ cái.
+
+62
+00:05:30,267 --> 00:05:35,873
+Sê-ri quá 300 số sẽ được
+chia thành nhiều tệp.
+
+63
+00:05:35,953 --> 00:05:40,791
+Cảnh báo này nói tờ cuối
+của mỗi đội không đầy.
+
+64
+00:05:40,871 --> 00:05:46,246
+Không phải lỗi: 94 vé không
+chia đủ tờ năm vé. Dư một chỗ.
+
+65
+00:05:46,326 --> 00:05:51,625
+Tải tất cả trong một ZIP,
+gửi mỗi đội đúng tệp của mình.
+
+66
+00:05:51,705 --> 00:05:56,466
+Hoặc in hết tại câu lạc bộ
+rồi giao các tập đã cắt.
+
+67
+00:05:56,546 --> 00:06:01,153
+Cách nào cũng ghi ai nhận
+tập nào, vào ngày nào.
+
+68
+00:06:01,233 --> 00:06:06,378
+“Phiếu kiểm soát” theo cùng
+thứ tự: A trước, rồi B.
+
+69
+00:06:06,458 --> 00:06:11,450
+Trong “Xuất danh sách” có
+cột sê-ri, tiện để lọc.
+
+70
+00:06:11,530 --> 00:06:19,100
+Cuối cùng mỗi đội nộp ba thứ:
+tiền, cuống và phiếu của mình.
+
+71
+00:06:19,600 --> 00:06:23,596
+Đội B bán hết trong hai tuần. Giờ sao?
+
+72
+00:06:23,676 --> 00:06:28,607
+Quay lại trình tạo với thiết
+kế cũ, chỉ lấy phần còn thiếu.
+
+73
+00:06:28,687 --> 00:06:35,401
+Từ 101 đến 150, một tiền tố B.
+Xóa ô “Bỏ qua các số”.
+
+74
+00:06:35,481 --> 00:06:41,516
+Đừng in lại 1 đến 100:
+sẽ có vé trùng ngoài kia.
+
+75
+00:06:41,596 --> 00:06:47,376
+Một số hai chủ là điều
+tệ nhất trong bốc thăm.
+
+76
+00:06:47,456 --> 00:06:53,830
+Vé hỏng thì đừng giao số đó
+cho ai. Gạch nó trên phiếu.
+
+77
+00:06:53,910 --> 00:07:01,100
+In thêm làm đổi tổng số,
+nên báo ngay người bốc thăm.
+
+78
+00:07:01,600 --> 00:07:07,348
+Trở lại câu hỏi đầu: có bốn vé số 27.
+
+79
+00:07:07,428 --> 00:07:12,823
+Trang “Bốc thăm” bốc số,
+không biết gì về chữ.
+
+80
+00:07:12,903 --> 00:07:17,415
+Ra 27 thì chưa biết là A, B, C hay D.
+
+81
+00:07:17,495 --> 00:07:24,303
+Có hai cách đúng, đều phải
+công bố trước khi bán.
+
+82
+00:07:24,383 --> 00:07:30,661
+Cách một: mỗi đội một giải,
+bốc riêng từng sê-ri.
+
+83
+00:07:30,741 --> 00:07:36,666
+Mỗi lần bốc dùng mã công
+khai riêng, lấy vào giờ khác.
+
+84
+00:07:36,746 --> 00:07:43,201
+Cùng mã và cùng số thì cả
+bốn lần ra một kết quả.
+
+85
+00:07:43,281 --> 00:07:48,411
+Ở mỗi lần, chỉ bỏ vé mà đội đó chưa bán.
+
+86
+00:07:48,491 --> 00:07:54,504
+Cách hai dành cho một
+giải chung: dùng một bảng.
+
+87
+00:07:54,584 --> 00:08:00,774
+A từ 1 đến 100, B 101 đến
+200, C đến 300, D đến 400.
+
+88
+00:08:00,854 --> 00:08:06,426
+Năm mươi vé B xin thêm
+xếp cuối, từ 401 đến 450.
+
+89
+00:08:06,506 --> 00:08:12,607
+Bốc từ 1 đến 450 rồi tra bảng.
+Ra 227 thì C-0027 trúng.
+
+90
+00:08:12,687 --> 00:08:18,877
+Ra 401 thì B-0101 trúng.
+Thử hai ba số trước ngày bốc.
+
+91
+00:08:18,957 --> 00:08:25,059
+Ở “Bỏ qua các số”, gõ các
+số trong bảng chưa bán được.
+
+92
+00:08:25,139 --> 00:08:30,975
+Cả số đã bỏ lúc đầu:
+13 thành 13, 113, 213 và 313.
+
+93
+00:08:31,055 --> 00:08:36,892
+Dán bảng cạnh bàn trước
+khi lấy mã bốc thăm.
+
+94
+00:08:36,972 --> 00:08:44,300
+Vậy ai cũng có thể lần
+lại đến người trúng.
+
+95
+00:08:44,800 --> 00:08:46,572
+Tóm lại nào.
+
+96
+00:08:46,652 --> 00:08:51,744
+Một đợt, một giải?
+Đánh số liền là đơn giản nhất.
+
+97
+00:08:51,824 --> 00:08:55,911
+Dễ giải thích, càng dễ bốc.
+
+98
+00:08:55,991 --> 00:09:01,237
+Nhiều nhóm tính riêng?
+Mỗi nhóm một chữ và một màu.
+
+99
+00:09:01,317 --> 00:09:06,563
+Đọc tóm tắt trước khi tạo:
+tổng nhân theo số sê-ri.
+
+100
+00:09:06,643 --> 00:09:11,194
+Nếu bỏ số, giữ danh sách
+cùng phiếu kiểm soát.
+
+101
+00:09:11,274 --> 00:09:16,133
+Và chọn cách bốc thăm
+trước khi bán vé đầu tiên.
+
+102
+00:09:16,213 --> 00:09:21,613
+Hướng dẫn đánh số và liên
+kết trình tạo có trong mô tả.
+
+103
+00:09:21,693 --> 00:09:26,862
+Muốn xem kỹ phần bốc thăm,
+kênh có video riêng.
+
+104
+00:09:26,942 --> 00:09:31,956
+Chưa có thiết kế vé?
+Chúng tôi cũng đã hướng dẫn.
+
+105
+00:09:32,036 --> 00:09:36,700
+Chúc bán đắt vé, và đội giỏi nhất thắng.

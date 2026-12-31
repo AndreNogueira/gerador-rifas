@@ -1,0 +1,577 @@
+1
+00:00:00,000 --> 00:00:06,259
+Seseorang menarik kertas dari mangkuk,
+hadiahnya ke sepupu ketua.
+
+2
+00:00:06,339 --> 00:00:09,913
+Itu keberuntungan.
+Tapi siapa di ruangan yang percaya?
+
+3
+00:00:09,993 --> 00:00:14,164
+Dengan mangkuk kertas,
+yang ada cuma kata panitia.
+
+4
+00:00:14,244 --> 00:00:19,534
+Di video ini, pengundian yang
+bisa diulang siapa saja di rumah.
+
+5
+00:00:19,614 --> 00:00:25,052
+Dulu cara kerjanya, lalu
+undi satu hadiah, lalu tiga.
+
+6
+00:00:25,132 --> 00:00:32,300
+Pakai halaman “Pengundian” di
+Pembuat Undian, tanpa akun.
+
+7
+00:00:32,800 --> 00:00:36,944
+Lupakan komputer sebentar
+dan bayangkan resep.
+
+8
+00:00:37,024 --> 00:00:41,942
+Bahan dan langkah sama,
+kuenya selalu sama.
+
+9
+00:00:42,022 --> 00:00:47,786
+Ada tiga bahan: nomor peserta,
+jumlah undian, dan sebuah kode.
+
+10
+00:00:47,866 --> 00:00:52,854
+Langkahnya terbuka, tertulis di
+situs untuk dibaca siapa saja.
+
+11
+00:00:52,934 --> 00:00:59,001
+Siapa punya tiga bahan itu
+mendapat pemenang yang sama.
+
+12
+00:00:59,081 --> 00:01:02,591
+Tapi ada jebakan yang perlu dipahami.
+
+13
+00:01:02,671 --> 00:01:07,660
+Kalau resepnya terbuka,
+pemilih kode bisa memilih hasil.
+
+14
+00:01:07,740 --> 00:01:11,602
+Tinggal coba kode sampai
+nomor si sepupu keluar.
+
+15
+00:01:11,682 --> 00:01:15,474
+Tak ada yang sadar,
+karena hitungannya benar.
+
+16
+00:01:15,554 --> 00:01:18,642
+Jadi kode harus memenuhi dua syarat.
+
+17
+00:01:18,722 --> 00:01:22,585
+Tak seorang pun bisa memilihnya,
+panitia pun tidak.
+
+18
+00:01:22,665 --> 00:01:28,520
+Dan tak ada yang boleh tahu
+sebelum penjualan selesai.
+
+19
+00:01:28,600 --> 00:01:33,265
+Ada layanan publik persis
+untuk itu, namanya drand.
+
+20
+00:01:33,345 --> 00:01:39,196
+Beberapa organisasi bersama
+menerbitkan nilai acak secara berkala.
+
+21
+00:01:39,276 --> 00:01:44,778
+Tiap nilai punya nomor ronde
+dan bisa dilihat siapa saja.
+
+22
+00:01:44,858 --> 00:01:49,244
+Tak ada klub, sekolah, atau
+situs yang memilih hasilnya.
+
+23
+00:01:49,324 --> 00:01:54,268
+Catatan: saat tombol ditekan,
+browser menghubungi layanan itu.
+
+24
+00:01:54,348 --> 00:01:58,420
+Situs memberi tahu di sini,
+sebelum melakukannya.
+
+25
+00:01:58,500 --> 00:02:04,228
+Contohnya rekaan:
+klub sepeda dengan 800 tiket.
+
+26
+00:02:04,308 --> 00:02:08,933
+Hadiahnya sepeda, helm, dan botol termos.
+
+27
+00:02:09,013 --> 00:02:15,108
+Sebelum tiket pertama, klub menulis
+empat hal dan menunjukkannya.
+
+28
+00:02:15,188 --> 00:02:20,475
+Pembaca lembar itu harus bisa
+mengulang undian tanpa menelepon.
+
+29
+00:02:20,555 --> 00:02:24,592
+Kapan: Minggu, pukul lima
+sore, di sekretariat.
+
+30
+00:02:24,672 --> 00:02:29,223
+Kode dari mana: drand,
+diambil sekali saja, saat itu.
+
+31
+00:02:29,303 --> 00:02:32,458
+Nomor yang ikut: hanya tiket terjual.
+
+32
+00:02:32,538 --> 00:02:37,575
+Juga: bagaimana hadiah yang tak diambil.
+
+33
+00:02:37,655 --> 00:02:41,324
+“Sekali saja” adalah bagian
+terpenting daftar ini.
+
+34
+00:02:41,404 --> 00:02:46,691
+Tombol selalu memberi kode terbaru.
+Tekan lagi, lain lagi.
+
+35
+00:02:46,771 --> 00:02:52,572
+Menekan sampai suka berarti
+memilih. Kita balik ke awal.
+
+36
+00:02:52,652 --> 00:02:58,233
+Tunjukkan juga cara ini ke
+pemberi izin, sebelum menjual.
+
+37
+00:02:58,313 --> 00:03:05,320
+Tanyakan ke pemerintah setempat.
+Bisa ada aturan undian.
+
+38
+00:03:05,400 --> 00:03:10,176
+Hari Minggu. Sebelum menyentuh
+komputer, penjualan ditutup.
+
+39
+00:03:10,256 --> 00:03:14,561
+Hitung sobekan dan lihat
+nomor yang tak ikut.
+
+40
+00:03:14,641 --> 00:03:19,652
+Klub menjual 1 sampai 611,
+kecuali 13 yang robek.
+
+41
+00:03:19,732 --> 00:03:24,977
+Di halaman, ketik nomor pertama
+dan terakhir: 1 dan 800.
+
+42
+00:03:25,057 --> 00:03:30,460
+Di “Lewati nomor” yang tak
+ikut: 13, koma, 612-800.
+
+43
+00:03:30,540 --> 00:03:35,707
+Rentang ditulis dengan tanda
+hubung, tak perlu satu per satu.
+
+44
+00:03:35,787 --> 00:03:41,659
+Kalau terjual acak,
+cek daftar ini tanpa terburu-buru.
+
+45
+00:03:41,739 --> 00:03:47,298
+Minta dua orang mencocokkan:
+satu membaca, satu menandai.
+
+46
+00:03:47,378 --> 00:03:53,093
+Bacakan daftarnya, tanya apakah
+ada yang perlu dikoreksi.
+
+47
+00:03:53,173 --> 00:03:59,059
+Sekarang atau tidak:
+mengubah daftar mengubah hasil.
+
+48
+00:03:59,559 --> 00:04:03,081
+Ada cara lain, bagus
+kalau banyak yang bolong:
+
+49
+00:04:03,161 --> 00:04:05,901
+“Hanya nomor dalam daftar yang ikut”.
+
+50
+00:04:05,981 --> 00:04:12,009
+Buka daftar tiket, pilih kolom
+nomor dan baris yang ikut.
+
+51
+00:04:12,089 --> 00:04:16,708
+Misalnya hanya yang kolom
+pembayarannya terisi.
+
+52
+00:04:16,788 --> 00:04:22,347
+Daftar dibaca di perangkat Anda:
+nama dan kontak tak dikirim.
+
+53
+00:04:22,427 --> 00:04:28,143
+Halaman menampilkan jumlah
+nomor dan semacam segel daftar.
+
+54
+00:04:28,223 --> 00:04:34,500
+Umumkan juga segelnya:
+kalau daftar diutak-atik, segel berubah.
+
+55
+00:04:35,000 --> 00:04:38,338
+Mulai dari yang paling mudah: satu hadiah.
+
+56
+00:04:38,418 --> 00:04:42,411
+Di “Berapa nomor yang diundi”
+tetap 1. Sudah pukul lima.
+
+57
+00:04:42,491 --> 00:04:47,482
+Klik “Ambil kode dari drand” satu kali.
+
+58
+00:04:47,982 --> 00:04:53,502
+Kolomnya berisi kata drand,
+nomor ronde, dan nilai panjang.
+
+59
+00:04:53,582 --> 00:04:59,320
+Kalau langsung,
+tunjukkan kode ini dan foto.
+
+60
+00:04:59,400 --> 00:05:03,373
+Baru kemudian klik “Undi”.
+
+61
+00:05:04,873 --> 00:05:10,538
+Ini pemenangnya. Tak lagi bergantung
+pada siapa pun di ruangan.
+
+62
+00:05:10,618 --> 00:05:17,500
+Ulangi dengan data sama,
+hasilnya sama. Mari cek.
+
+63
+00:05:18,000 --> 00:05:21,838
+Kalau hadiahnya lebih
+dari satu? Ada dua cara.
+
+64
+00:05:21,918 --> 00:05:26,660
+Paling cepat: tiga nomor
+sekaligus, dengan satu kode.
+
+65
+00:05:26,740 --> 00:05:31,934
+Keluar berurutan: pertama untuk
+hadiah pertama, dan seterusnya.
+
+66
+00:05:32,014 --> 00:05:36,681
+Cara lain lebih seru:
+satu kode tiap hadiah.
+
+67
+00:05:36,761 --> 00:05:41,126
+Aktifkan opsi “Beberapa hadiah,
+masing-masing dengan kodenya sendiri”.
+
+68
+00:05:41,206 --> 00:05:44,592
+Pakai “Tambah hadiah” sampai ada tiga.
+
+69
+00:05:44,672 --> 00:05:49,640
+Ambil kode pertama, tunggu
+semenit, ambil yang kedua.
+
+70
+00:05:49,720 --> 00:05:54,613
+Waktu bagi drand menerbitkan nilai
+baru, dan untuk tepuk tangan.
+
+71
+00:05:54,693 --> 00:06:01,015
+Umumkan juga jam-jam ini jauh sebelumnya.
+
+72
+00:06:01,515 --> 00:06:06,029
+Tiga kode siap, kita undi.
+
+73
+00:06:07,529 --> 00:06:13,620
+Nomor yang sudah menang tak
+keluar untuk hadiah lain.
+
+74
+00:06:13,700 --> 00:06:18,729
+Ada proyektor? Ketik judul
+undian dan klik tombol ini:
+
+75
+00:06:18,809 --> 00:06:22,292
+“Tampilkan layar penuh”.
+
+76
+00:06:22,792 --> 00:06:28,813
+Layar menghitung mundur, lalu
+menampilkan pemenang satu per satu.
+
+77
+00:06:28,893 --> 00:06:32,855
+Tombol “Baca dengan suara keras”
+membantu di ruangan ramai.
+
+78
+00:06:32,935 --> 00:06:38,400
+Dan “Hadiah berikutnya”
+lanjut ke hadiah selanjutnya.
+
+79
+00:06:40,900 --> 00:06:45,124
+Pemenang ada. Tinggal
+meyakinkan yang tak hadir.
+
+80
+00:06:45,204 --> 00:06:49,357
+Sekarang bagian yang tak bisa
+dilakukan mangkuk kertas.
+
+81
+00:06:49,437 --> 00:06:53,942
+Klik “Salin tautan”, kirim ke ponsel lain.
+
+82
+00:06:54,022 --> 00:06:58,246
+Tautannya membawa nomor,
+daftar dilewati, dan kode.
+
+83
+00:06:58,326 --> 00:07:05,470
+Ponsel ini menghitung sendiri
+dan mendapat pemenang sama.
+
+84
+00:07:05,970 --> 00:07:11,181
+Coba ubah satu huruf kode.
+Hasilnya berubah total.
+
+85
+00:07:11,261 --> 00:07:16,261
+Tak percaya tautan?
+Ketik semua sendiri, lalu klik.
+
+86
+00:07:16,341 --> 00:07:21,764
+Tak percaya situs? Ikuti metode
+di panduan lewat program lain.
+
+87
+00:07:21,844 --> 00:07:27,920
+Panduan itu punya penjelasan
+siap cetak untuk yang bertanya.
+
+88
+00:07:28,000 --> 00:07:32,372
+Tinggal serahkan sepeda.
+Ada “Kartu pemenang”.
+
+89
+00:07:32,452 --> 00:07:36,129
+Ketik hadiah, pilih nomor dan desain.
+
+90
+00:07:36,209 --> 00:07:41,346
+Bisa pakai desain seperti
+tiket, agar serasi.
+
+91
+00:07:41,426 --> 00:07:46,077
+Jadilah satu halaman untuk
+diproyeksikan atau dicetak dan difoto.
+
+92
+00:07:46,157 --> 00:07:50,111
+Sebelum tepuk tangan,
+cocokkan tiket dengan sobekan.
+
+93
+00:07:50,191 --> 00:07:56,700
+Lalu “Bagikan hasil” mengirim
+nomor dan tautan ke grup.
+
+94
+00:07:57,200 --> 00:08:02,527
+Ada pertanyaan yang selalu
+muncul. Siapkan jawabannya.
+
+95
+00:08:02,607 --> 00:08:06,742
+Pertama: bagaimana kalau
+internet mati pukul lima?
+
+96
+00:08:06,822 --> 00:08:11,990
+Kalau drand tak menjawab,
+halaman memberi tahu, bisa coba lagi.
+
+97
+00:08:12,070 --> 00:08:17,318
+Sepakati dulu langkahnya:
+misalnya tunggu setengah jam.
+
+98
+00:08:17,398 --> 00:08:22,964
+Jangan mengarang kode
+terburu-buru di depan orang.
+
+99
+00:08:23,044 --> 00:08:28,610
+Kedua: ada seri A dan B dengan nomor sama?
+
+100
+00:08:28,690 --> 00:08:34,256
+Halaman ini mengundi nomor,
+bukan huruf. 42 bisa dua orang.
+
+101
+00:08:34,336 --> 00:08:40,379
+Paling mudah: satu hadiah
+per seri, undi satu-satu.
+
+102
+00:08:40,459 --> 00:08:45,230
+Belum mencetak?
+Pakai nomor berurutan tanpa seri.
+
+103
+00:08:45,310 --> 00:08:49,127
+Ketiga: kalau pemenang tak hadir?
+
+104
+00:08:49,207 --> 00:08:54,375
+Untuk itu ada daftar penjualan
+berisi nama dan kontak.
+
+105
+00:08:54,455 --> 00:08:59,067
+Kalau tak ada yang muncul,
+ikuti aturan di poster.
+
+106
+00:08:59,147 --> 00:09:05,020
+Jangan undi ulang hanya
+agar acara cepat selesai.
+
+107
+00:09:05,100 --> 00:09:08,774
+Terakhir, ketahui apa yang
+bukan fungsi halaman ini.
+
+108
+00:09:08,854 --> 00:09:13,054
+Ia tak menggantikan izin,
+tak memberi kekuatan hukum.
+
+109
+00:09:13,134 --> 00:09:17,860
+Sebagian tempat bisa
+mensyaratkan cara lain atau juri.
+
+110
+00:09:17,940 --> 00:09:23,566
+Ia tak tahu tiket terjual.
+Daftar itu milik Anda, harus benar.
+
+111
+00:09:23,646 --> 00:09:28,921
+Yang ia lakukan: mengambil
+pilihan dari tangan panitia.
+
+112
+00:09:29,001 --> 00:09:33,952
+Ringkasnya: umumkan jam,
+tutup daftar, ambil kode sekali.
+
+113
+00:09:34,032 --> 00:09:39,283
+Bagikan tautan agar siapa
+pun bisa menghitung ulang.
+
+114
+00:09:39,363 --> 00:09:44,764
+Latihan dulu. Ketik kata apa
+saja sebagai kode, lalu undi.
+
+115
+00:09:44,844 --> 00:09:50,245
+Lakukan bersama para pembantu,
+di komputer dan ruangan itu.
+
+116
+00:09:50,325 --> 00:09:55,576
+Cek internetnya dan apakah
+baris belakang bisa membaca.
+
+117
+00:09:55,656 --> 00:10:01,658
+Lalu hapus isian, agar latihan
+tak tertukar dengan asli.
+
+118
+00:10:01,738 --> 00:10:07,064
+Panduan lengkap di deskripsi.
+Coba latihan hari ini.
+
+119
+00:10:07,144 --> 00:10:13,600
+Di hari-H, tinggal
+memikirkan tepuk tangan.
