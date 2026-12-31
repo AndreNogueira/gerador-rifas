@@ -117,7 +117,7 @@ export function Crachas() {
         <div className="precario-editor">
           <section className="cartao texto-pagina">
             <h2>{t("web_crachas_titulo")}</h2>
-            <fieldset className="calendario-tipo">
+            <fieldset className="calendario-tipo crachas-tipo">
               <legend>{t("web_crachas_desenho")}</legend>
               {TIPOS.map(({ id }) => (
                 <label key={id} className="precario-caixa">
