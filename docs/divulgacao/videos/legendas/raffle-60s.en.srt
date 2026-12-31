@@ -1,0 +1,60 @@
+1
+00:00:00,000 --> 00:00:02,950
+Numbering 500 raffle tickets by hand?
+
+2
+00:00:03,000 --> 00:00:06,950
+Get them already numbered, ready to print.
+
+3
+00:00:07,000 --> 00:00:10,950
+Got a design from Canva? Upload it.
+
+4
+00:00:11,000 --> 00:00:14,450
+Add the digits 0–9 in your font.
+
+5
+00:00:14,500 --> 00:00:17,950
+How many tickets? For example, 500.
+
+6
+00:00:18,000 --> 00:00:20,950
+Give your files a name.
+
+7
+00:00:21,000 --> 00:00:23,950
+Tap Generate.
+
+8
+00:00:24,000 --> 00:00:26,450
+Your PDFs are ready to print.
+
+9
+00:00:26,500 --> 00:00:30,950
+500 tickets on 100 sheets.
+
+10
+00:00:31,000 --> 00:00:35,950
+No design? Pick a ready-made one.
+
+11
+00:00:36,000 --> 00:00:41,450
+Add your title and prizes.
+
+12
+00:00:41,500 --> 00:00:46,450
+Check the preview before using it.
+
+13
+00:00:46,500 --> 00:00:51,950
+Then draw the winners with a public code.
+
+14
+00:00:52,000 --> 00:00:55,950
+Same code, same result. Anyone can check.
+
+15
+00:00:56,000 --> 00:00:59,950
+No install, no account. Link on the channel profile.
+
