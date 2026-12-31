@@ -5,8 +5,8 @@ arată bine. Acum lipsesc numerele.
 
 2
 00:00:05,497 --> 00:00:11,524
-Poți dubla pagina, schimba 0001 în 0002,
-și repeta de patru sute de ori.
+Poți dubla pagina, schimba 0001 în
+0002, și asta de patru sute de ori.
 
 3
 00:00:11,604 --> 00:00:16,333
@@ -408,7 +408,7 @@ corectează în Canva și încarcă din nou.
 
 83
 00:07:31,200 --> 00:07:36,995
-Dacă ai făcut deja toată
+Și dacă ai făcut deja toată
 foaia în Canva? Merge și așa.
 
 84

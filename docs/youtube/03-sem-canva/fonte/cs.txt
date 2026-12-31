@@ -45,7 +45,7 @@
 045| Zakryje-li číslo, objeví se varování. Zmenšete ho nebo změňte roh.
 046| Tohle nikdy nepusťte: los se zakrytým číslem k ničemu není.
 047| Teď čísla: od 1 do 250. Souhrn říká 25 listů papíru.
-048| Zapneme také {t:web_marcas}, ukážou, kde stříhat.
+048| Zapneme také volbu {t:web_marcas}, ukáže, kde stříhat.
 049| Otevřeme náhled a přečteme jeden los od začátku do konce.
 050| Je jméno útulku správně? Sedí datum? A cena?
 051| Soubor pojmenujeme, klikneme na {t:gerar} a stáhneme.
@@ -85,7 +85,7 @@
 085| Jsme zpět v generátoru a dál už cestu znáte.
 086| V kroku 1 je náš návrh a krok 2 je hotový.
 087| Je to 120 losů, po pěti na list. Tedy 24 listů.
-088| Zapneme {t:web_marcas}, pojmenujeme soubor a vytvoříme ho.
+088| Zapneme volbu {t:web_marcas}, pojmenujeme soubor a vytvoříme ho.
 089| Dalo to práci, tak klikneme na {t:web_guardados_guardar}.
 090| Vše zůstane v prohlížeči, na příští večeři.
 091| Vytiskněte list na 100 procent, bez přizpůsobení, a vystřihněte los.

@@ -15,14 +15,18 @@ A ordem é a das sugestões de pesquisa do YouTube em português e em inglês (d
 | 01 | [Como fazer rifas numeradas, do preço ao sorteio](01-primeira-rifa/README.md) | 9:39 / 10:08 | Pronto a gravar |
 | 02 | [Rifas no Canva: como pôr números diferentes em cada bilhete](02-modelo-do-canva/README.md) | 9:34 / 10:05 | Pronto a gravar |
 | 03 | [Fazer rifas sem Canva: desenho pronto ou bilhete à medida?](03-sem-canva/README.md) | 9:20 / 9:50 | Pronto a gravar |
-| 04 | Imprimir e cortar rifas numeradas sem trocar a ordem | 9:31 / 9:58 | Num próximo PR |
-| 05 | Sorteio de rifa que qualquer pessoa pode confirmar | 9:26 / 9:48 | Num próximo PR |
-| 06 | Rifas por equipas: séries, cores e números a saltar | 9:43 / 10:09 | Num próximo PR |
-| 07 | Rifa da escola: 5 semanas, da reunião ao sorteio | 9:19 / 9:45 | Num próximo PR |
-| 08 | Rifas: controlar as vendas e fechar as contas ao cêntimo | 9:16 / 9:59 | Num próximo PR |
-| 09 | Preçário, vales e etiquetas para a festa, sem filas | 9:16 / 9:57 | Num próximo PR |
-| 10 | Cartaz e programa da festa, prontos a imprimir | 9:11 / 9:25 | Num próximo PR |
-| 11 | Código QR nos bilhetes da rifa: como pôr e o que confirma | 9:32 / 10:05 | Num próximo PR |
+| 04 | Imprimir e cortar rifas numeradas sem trocar a ordem | 10:18 / 10:48 | Pronto a gravar |
+| 05 | Sorteio de rifa que qualquer pessoa pode confirmar | 10:20 / 10:42 | Pronto a gravar |
+| 06 | Rifas por equipas: séries, cores e números a saltar | 9:43 / 10:09 | Pronto a gravar |
+| 07 | Rifa da escola: 5 semanas, da reunião ao sorteio | 9:19 / 9:45 | Pronto a gravar |
+| 08 | Rifas: controlar as vendas e fechar as contas ao cêntimo | 9:43 / 10:26 | Pronto a gravar |
+| 09 | Preçário, vales e etiquetas para a festa, sem filas | 9:16 / 9:57 | Pronto a gravar |
+| 10 | Cartaz e programa da festa, prontos a imprimir | 9:11 / 9:25 | Pronto a gravar |
+| 11 | Código QR nos bilhetes da rifa: como pôr e o que confirma | 10:14 / 10:50 | Pronto a gravar |
+
+**Gravar primeiro o 01:** é o que responde à pesquisa mais comum («como fazer rifas»), passa por tudo o que os outros aprofundam e os outros podem ligar-se a ele.
+
+As pastas 04 a 11 chegam em PRs separados.
 
 ## O que há em cada pasta
 

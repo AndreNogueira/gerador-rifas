@@ -53,7 +53,7 @@
 053| A na každé změnil číslo na útržku i na losu.
 054| Tady změníte papír, okraj a počet losů na stránku.
 055| Nad 24 web varuje: budou malé a špatně se stříhají.
-056| Zapneme {t:web_marcas}, abychom věděli, kde stříhat.
+056| Zapneme volbu {t:web_marcas}, abychom věděli, kde stříhat.
 057| V kroku 3 chceme čísla od 1 do 400.
 058| Necháme {t:modo_varios}, nejvýš 300 čísel v souboru.
 059| Vzniknou dva: do 300 a druhý se zbylou stovkou.

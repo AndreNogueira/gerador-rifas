@@ -274,7 +274,7 @@ będą małe i trudne do cięcia.
 
 56
 00:05:05,307 --> 00:05:10,700
-Włączamy „Znaczniki cięcia”,
+Włączamy opcję „Znaczniki cięcia”,
 żeby wiedzieć, gdzie ciąć.
 
 57

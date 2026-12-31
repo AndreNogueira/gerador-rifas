@@ -1,7 +1,7 @@
 001| Teniu la butlleta dissenyada a Canva i queda bonica. Falten els números.
 002| Podeu duplicar la pàgina, canviar 0001 per 0002, quatre-centes vegades.
 003| O podeu dissenyar una sola butlleta i deixar la resta al generador.
-004| En aquest vídeo fem això segon, de Canva fins al full imprès.
+004| En aquest vídeo fem la segona, de Canva fins al full imprès.
 005| L'exemple és inventat: un grup d'escoltes vol comprar una tenda.
 006| Vendrà 400 butlletes, amb un disseny que ja ha fet a Canva.
 007| Necessitareu dos fitxers: la butlleta i una línia amb deu xifres.

@@ -273,7 +273,7 @@ budou malé a špatně se stříhají.
 
 56
 00:05:05,307 --> 00:05:10,700
-Zapneme „Ořezové značky“,
+Zapneme volbu „Ořezové značky“,
 abychom věděli, kde stříhat.
 
 57

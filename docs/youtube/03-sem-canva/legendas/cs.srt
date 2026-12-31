@@ -228,8 +228,8 @@ Souhrn říká 25 listů papíru.
 
 48
 00:04:07,944 --> 00:04:13,093
-Zapneme také „Ořezové značky“,
-ukážou, kde stříhat.
+Zapneme také volbu „Ořezové
+značky“, ukáže, kde stříhat.
 
 49
 00:04:13,173 --> 00:04:18,245
@@ -419,7 +419,7 @@ na list. Tedy 24 listů.
 
 88
 00:07:33,415 --> 00:07:39,789
-Zapneme „Ořezové značky“,
+Zapneme volbu „Ořezové značky“,
 pojmenujeme soubor a vytvoříme ho.
 
 89

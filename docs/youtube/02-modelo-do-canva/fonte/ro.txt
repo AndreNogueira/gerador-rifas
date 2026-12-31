@@ -1,5 +1,5 @@
 001| Ai biletul desenat în Canva și arată bine. Acum lipsesc numerele.
-002| Poți dubla pagina, schimba 0001 în 0002, și repeta de patru sute de ori.
+002| Poți dubla pagina, schimba 0001 în 0002, și asta de patru sute de ori.
 003| Sau desenezi un singur bilet și lași restul pe seama generatorului.
 004| În videoclipul ăsta facem a doua variantă, din Canva până la foaia tipărită.
 005| Exemplul e inventat: un grup de cercetași vrea să cumpere un cort.
@@ -80,7 +80,7 @@
 080| Poți continua, dar numerele nu se vor potrivi cu modelul.
 081| Revino la al doilea fișier și corectează fontul sau aldinul.
 082| Regula e mereu aceeași: corectează în Canva și încarcă din nou.
-083| Dacă ai făcut deja toată foaia în Canva? Merge și așa.
+083| Și dacă ai făcut deja toată foaia în Canva? Merge și așa.
 084| Scrie un număr diferit pe fiecare: 0001, 0002, 0003 și tot așa.
 085| Fiecare număr apare de două ori: pe taloan și pe bilet.
 086| Generatorul numără biletele din pagină și păstrează aranjarea ta.

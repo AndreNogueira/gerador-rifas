@@ -230,8 +230,8 @@ Podsumowanie mówi: 25 kartek.
 
 48
 00:04:07,944 --> 00:04:13,093
-Włączamy też „Znaczniki cięcia”,
-które pokazują, gdzie ciąć.
+Włączamy też opcję „Znaczniki
+cięcia”: pokazuje, gdzie ciąć.
 
 49
 00:04:13,173 --> 00:04:18,245
@@ -427,7 +427,7 @@ kartce. Czyli 24 kartki.
 
 88
 00:07:33,415 --> 00:07:39,789
-Włączamy „Znaczniki cięcia”,
+Włączamy opcję „Znaczniki cięcia”,
 nazywamy plik i generujemy.
 
 89

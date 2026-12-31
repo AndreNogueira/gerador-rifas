@@ -45,7 +45,7 @@
 045| Zasłania numer? Pojawi się ostrzeżenie. Zmniejsz go lub zmień róg.
 046| Nigdy tego nie przepuść: los z zasłoniętym numerem jest nic niewart.
 047| Teraz numery: od 1 do 250. Podsumowanie mówi: 25 kartek.
-048| Włączamy też {t:web_marcas}, które pokazują, gdzie ciąć.
+048| Włączamy też opcję {t:web_marcas}: pokazuje, gdzie ciąć.
 049| Otwieramy podgląd i czytamy jeden los od początku do końca.
 050| Nazwa dobrze napisana? Data się zgadza? A cena?
 051| Nazywamy plik, klikamy {t:gerar} i pobieramy.
@@ -85,7 +85,7 @@
 085| Wracamy do generatora, a dalej już znasz drogę.
 086| W kroku 1 jest nasz wzór, a krok 2 jest już gotowy.
 087| To 120 losów, po pięć na kartce. Czyli 24 kartki.
-088| Włączamy {t:web_marcas}, nazywamy plik i generujemy.
+088| Włączamy opcję {t:web_marcas}, nazywamy plik i generujemy.
 089| Skoro to kosztowało pracę, klikamy {t:web_guardados_guardar}.
 090| Wszystko zostaje w przeglądarce, na kolejną kolację.
 091| Wydrukuj kartkę w 100 procentach, bez dopasowania, i wytnij los.

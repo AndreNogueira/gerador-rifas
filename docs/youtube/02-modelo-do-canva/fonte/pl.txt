@@ -53,7 +53,7 @@
 053| I na każdej zmienił numer na odcinku i na losie.
 054| Tu zmienisz papier, margines i liczbę losów na stronie.
 055| Powyżej 24 strona ostrzega: będą małe i trudne do cięcia.
-056| Włączamy {t:web_marcas}, żeby wiedzieć, gdzie ciąć.
+056| Włączamy opcję {t:web_marcas}, żeby wiedzieć, gdzie ciąć.
 057| W kroku 3 prosimy o numery od 1 do 400.
 058| Zostawiamy {t:modo_varios}, najwyżej po 300 numerów w pliku.
 059| Wyjdą dwa: do 300 i drugi z pozostałą setką.
