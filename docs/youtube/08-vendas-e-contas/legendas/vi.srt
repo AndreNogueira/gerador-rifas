@@ -1,0 +1,530 @@
+1
+00:00:00,000 --> 00:00:05,167
+Mười một giờ đêm,
+thủ quỹ đếm tiền lần thứ ba.
+
+2
+00:00:05,247 --> 00:00:08,437
+Trong hộp phải có 801 euro. Chỉ có 789.
+
+3
+00:00:08,517 --> 00:00:13,532
+Thiếu 12 euro, và trong
+phòng có 12 người bán vé.
+
+4
+00:00:13,612 --> 00:00:18,703
+Ai nhầm? Video này tìm
+ra, chưa đến một phút.
+
+5
+00:00:18,783 --> 00:00:24,026
+Làm được là nhờ chuẩn bị
+trước lần bán đầu tiên.
+
+6
+00:00:24,106 --> 00:00:29,578
+Bạn sẽ thấy cách lập danh
+sách, chia vé và chốt sổ.
+
+7
+00:00:29,658 --> 00:00:35,433
+Chuyện giả định: câu lạc bộ
+trượt patin mua giày cho mượn.
+
+8
+00:00:35,513 --> 00:00:41,420
+Có 600 vé giá 1,50 euro, và 12 người bán.
+
+9
+00:00:41,500 --> 00:00:47,065
+Chia trước. 600 vé cho
+12 người: mỗi người 50.
+
+10
+00:00:47,145 --> 00:00:52,091
+Đừng phát bừa. Luôn phát số liền nhau.
+
+11
+00:00:52,171 --> 00:00:57,426
+Số liền nhau thì một
+dòng là biết ai cầm gì.
+
+12
+00:00:57,506 --> 00:01:02,065
+Trình tạo vé số chia
+giúp bạn, chỉ với một ô.
+
+13
+00:01:02,145 --> 00:01:05,932
+Ở “Số lượng tối đa mỗi tệp” nhập 50.
+
+14
+00:01:06,012 --> 00:01:10,803
+Tóm tắt thành 12 PDF, mỗi người một tệp.
+
+15
+00:01:10,883 --> 00:01:16,216
+Tệp đầu 1 đến 50,
+tệp hai 51 đến 100, đến 600.
+
+16
+00:01:16,296 --> 00:01:21,043
+Tạo, in và đóng thành 12 tập.
+
+17
+00:01:22,543 --> 00:01:27,103
+Giờ là tờ quan trọng nhất,
+trình tạo làm cho bạn.
+
+18
+00:01:27,183 --> 00:01:31,587
+Ở “Số vé mỗi tập” nhập 50 rồi bấm nút:
+
+19
+00:01:31,667 --> 00:01:33,520
+“Phiếu giao vé (PDF)”.
+
+20
+00:01:33,600 --> 00:01:38,005
+Mỗi tập một dòng, có số đầu và số cuối.
+
+21
+00:01:38,085 --> 00:01:43,650
+Có chỗ cho người bán, ngày,
+đã bán, trả lại, chữ ký.
+
+22
+00:01:43,730 --> 00:01:48,521
+Người nhận ký khi lấy tập, ghi số trả lại.
+
+23
+00:01:48,601 --> 00:01:53,083
+Có vẻ rườm rà. Mười một
+giờ đêm bạn sẽ cảm ơn.
+
+24
+00:01:53,163 --> 00:01:58,264
+Ai bán hết muốn thêm?
+Đừng lấy của tập khác.
+
+25
+00:01:58,344 --> 00:02:03,135
+Xin lại tập của người
+đã nghỉ bán, ký khi đổi.
+
+26
+00:02:03,215 --> 00:02:09,120
+Vậy lúc nào mỗi số cũng chỉ
+một người chịu trách nhiệm.
+
+27
+00:02:09,200 --> 00:02:15,459
+Người bán cần danh sách
+riêng. Tạo bằng nút này:
+
+28
+00:02:15,539 --> 00:02:17,656
+“Phiếu kiểm soát (PDF)”.
+
+29
+00:02:17,736 --> 00:02:24,079
+Mỗi vé một dòng: tên, liên hệ, thanh toán.
+
+30
+00:02:24,159 --> 00:02:28,643
+Xin cả danh sách thì ra 600 số liền.
+
+31
+00:02:28,723 --> 00:02:34,897
+Chỉ một tập thì đổi số trước khi bấm.
+
+32
+00:02:34,977 --> 00:02:39,546
+1 đến 50 ra hai trang, mỗi trang 36 dòng.
+
+33
+00:02:39,626 --> 00:02:44,955
+Rồi 51 đến 100, cứ thế. Mười hai lần.
+
+34
+00:02:45,035 --> 00:02:51,279
+Xong thì đặt lại 1 đến 600,
+để khỏi nhầm sau này.
+
+35
+00:02:51,359 --> 00:02:56,350
+Kẹp danh sách vào tập.
+Hai thứ luôn đi cùng.
+
+36
+00:02:56,430 --> 00:03:04,020
+Chỉ xin ghi thứ cần:
+tên và liên hệ, thế thôi.
+
+37
+00:03:04,100 --> 00:03:08,741
+Nếu bán ở quầy có máy tính, còn cách khác.
+
+38
+00:03:08,821 --> 00:03:14,072
+Nút “Xuất danh sách” cho
+danh sách để mở bằng Excel.
+
+39
+00:03:14,152 --> 00:03:19,631
+Mỗi vé một dòng, cột tên,
+liên hệ, đã trả còn trống.
+
+40
+00:03:19,711 --> 00:03:24,580
+Bán vé nào ghi dòng đó,
+đánh x vào cột trả tiền.
+
+41
+00:03:24,660 --> 00:03:29,682
+Lợi ở bộ lọc: hai cú
+bấm là thấy ai chưa trả.
+
+42
+00:03:29,762 --> 00:03:35,317
+Chỉ chọn một cách.
+Hai danh sách kiểu gì cũng lệch.
+
+43
+00:03:35,397 --> 00:03:40,320
+Một người ghi, những
+người khác hỏi người đó.
+
+44
+00:03:40,400 --> 00:03:45,692
+Trước khi đi bán,
+đếm tiền lẻ thối và ghi lại.
+
+45
+00:03:45,772 --> 00:03:51,447
+Đó không phải tiền bốc thăm.
+Trộn vào là lệch.
+
+46
+00:03:51,527 --> 00:03:54,824
+Lúc bán, thứ tự thao tác rất quan trọng.
+
+47
+00:03:54,904 --> 00:04:00,042
+Tiền trước, ghi danh sách, rồi mới đưa vé.
+
+48
+00:04:00,122 --> 00:04:04,724
+Xé vé trước thì hay quên ghi.
+
+49
+00:04:04,804 --> 00:04:09,482
+Cuống ở lại tập, cùng số với vé đã đưa.
+
+50
+00:04:09,562 --> 00:04:14,777
+Bằng chứng thứ hai:
+danh sách ướt thì còn cuống.
+
+51
+00:04:14,857 --> 00:04:18,921
+Còn ai bảo “mai trả”? Lúc nào cũng có.
+
+52
+00:04:19,001 --> 00:04:24,369
+Ghi tên, để trống phần trả, giữ vé lại.
+
+53
+00:04:24,449 --> 00:04:29,895
+Nói số được giữ đến thứ
+Bảy, sau đó bán lại.
+
+54
+00:04:29,975 --> 00:04:34,116
+Vé chỉ đổi chủ khi tiền cũng đổi chủ.
+
+55
+00:04:34,196 --> 00:04:40,220
+Nhớ câu này. Mười một giờ đêm sẽ cần.
+
+56
+00:04:40,300 --> 00:04:45,145
+Có người làm mất vé, hoặc quên số.
+
+57
+00:04:45,225 --> 00:04:49,548
+Trình tạo viết sẵn tin
+nhắn cho họ. Nút là:
+
+58
+00:04:49,628 --> 00:04:52,459
+“Tin nhắn cho người mua (WhatsApp)”.
+
+59
+00:04:52,539 --> 00:04:56,713
+Nhập số vé, tên và giờ bốc thăm.
+
+60
+00:04:56,793 --> 00:05:00,145
+Bên dưới hiện chữ sẵn để gửi.
+
+61
+00:05:00,225 --> 00:05:05,444
+Nút này mở WhatsApp kèm tin
+nhắn: “Mở trong WhatsApp”.
+
+62
+00:05:05,524 --> 00:05:09,324
+Bạn chọn người nhận và bấm gửi.
+
+63
+00:05:09,404 --> 00:05:14,324
+Không lưu tên, số, cũng không tự gửi gì.
+
+64
+00:05:14,404 --> 00:05:21,720
+Nhận tiền rồi mới gửi,
+vì tin nói vé đã xác nhận.
+
+65
+00:05:21,800 --> 00:05:26,089
+Đừng dồn sổ đến cuối.
+Chọn một ngày mỗi tuần.
+
+66
+00:05:26,169 --> 00:05:31,608
+Hôm đó mỗi người nộp tiền,
+báo số vé đã bán.
+
+67
+00:05:31,688 --> 00:05:37,357
+Hai người đếm lần lượt,
+không nói to con số.
+
+68
+00:05:37,437 --> 00:05:41,036
+Hai người ra cùng số là xong.
+
+69
+00:05:41,116 --> 00:05:45,865
+Phép tính làm ở “Máy tính
+vé số”, phía dưới trang.
+
+70
+00:05:45,945 --> 00:05:48,854
+Mục đó tên “Đối soát tiền bán vé”.
+
+71
+00:05:48,934 --> 00:05:54,373
+Giả sử bán 20 vé 1,50 euro, nộp 30 euro.
+
+72
+00:05:54,453 --> 00:05:58,972
+Nhập ba giá trị, trang đáp: khớp.
+
+73
+00:05:59,052 --> 00:06:03,341
+Thiếu hay dư, trang báo ngay bao nhiêu.
+
+74
+00:06:03,421 --> 00:06:08,936
+Dư cũng là sai: thường là vé bán quên ghi.
+
+75
+00:06:09,016 --> 00:06:13,765
+Tiền vào phong bì,
+ghi ngày và số tiền bên ngoài.
+
+76
+00:06:13,845 --> 00:06:17,214
+Vậy sai sót không bao giờ quá bảy ngày.
+
+77
+00:06:17,294 --> 00:06:23,620
+Sai bảy ngày còn nhớ.
+Sai hai tháng thì không.
+
+78
+00:06:23,700 --> 00:06:28,393
+Hôm trước ngày bốc,
+mọi tập nộp lại, bán hay chưa.
+
+79
+00:06:28,473 --> 00:06:32,358
+Đếm vé chưa bán trước: 66 vé.
+
+80
+00:06:32,438 --> 00:06:35,589
+600 còn 66, tức là bán được 534.
+
+81
+00:06:35,669 --> 00:06:40,802
+Ghi số còn lại. Số liền ghi thành khoảng.
+
+82
+00:06:40,882 --> 00:06:44,914
+Thêm cả vé hỏng, coi như hủy.
+
+83
+00:06:44,994 --> 00:06:49,613
+Vé hứa trả? Trả hôm nay,
+không thì không tính.
+
+84
+00:06:49,693 --> 00:06:54,533
+Quyết trước và báo người bán.
+Quyết sau là bất công.
+
+85
+00:06:54,613 --> 00:06:59,893
+Danh sách này vào ô “Bỏ qua
+các số” ở trang bốc thăm.
+
+86
+00:06:59,973 --> 00:07:06,093
+Cho mọi người xem trước
+khi bốc, rồi đừng sửa.
+
+87
+00:07:06,173 --> 00:07:09,690
+Nếu điền trên máy tính, có đường tắt:
+
+88
+00:07:09,770 --> 00:07:12,334
+“Chỉ các số trong danh sách tham gia”.
+
+89
+00:07:12,414 --> 00:07:16,960
+Mở tệp và chọn các dòng đã trả tiền.
+
+90
+00:07:17,040 --> 00:07:23,820
+Chỉ vé đã trả được bốc, tên vẫn ở máy bạn.
+
+91
+00:07:23,900 --> 00:07:28,431
+Trở lại hộp tiền.
+534 vé, mỗi vé 1,50 euro.
+
+92
+00:07:28,511 --> 00:07:34,468
+Trong máy tính nhập 534
+đã bán, 789 trong tay.
+
+93
+00:07:34,968 --> 00:07:38,654
+Phải là 801. Trang báo thiếu 12.
+
+94
+00:07:38,734 --> 00:07:40,882
+Mười hai euro là tám vé.
+
+95
+00:07:40,962 --> 00:07:46,339
+Vậy không tìm tiền nữa,
+tìm tám dòng trong danh sách.
+
+96
+00:07:46,419 --> 00:07:51,564
+Tuần cuối vội quá,
+không ai tính theo từng tập.
+
+97
+00:07:51,644 --> 00:07:55,561
+Giờ tính, bằng phiếu giao vé.
+
+98
+00:07:55,641 --> 00:08:00,479
+Mỗi tập: 50 trừ vé trả, nhân 1,50 euro.
+
+99
+00:08:00,559 --> 00:08:06,243
+Khớp phong bì người đó thì sang tập sau.
+
+100
+00:08:06,323 --> 00:08:10,393
+Mười một tập khớp.
+Tập bảy, 301 đến 350, không.
+
+101
+00:08:10,473 --> 00:08:15,541
+Bán đủ 50 vé, phải nộp 75 euro. Nộp 63.
+
+102
+00:08:15,621 --> 00:08:20,690
+Danh sách có tám dòng
+có tên mà chưa đánh dấu.
+
+103
+00:08:20,770 --> 00:08:24,456
+Tám vé của người bảo “mai trả”.
+
+104
+00:08:24,536 --> 00:08:27,837
+Không ai lấy tiền. Ai đó tốt bụng
+
+105
+00:08:27,917 --> 00:08:31,757
+đã đưa vé trước khi nhận tiền.
+
+106
+00:08:31,837 --> 00:08:36,368
+Tám cuộc gọi, hộp tiền
+đúng trước ngày bốc.
+
+107
+00:08:36,448 --> 00:08:40,287
+Không có danh sách thì
+là nghi ngờ 12 người.
+
+108
+00:08:40,367 --> 00:08:47,400
+Có rồi thì chỉ là trò
+chuyện và nhắc nhau lần sau.
+
+109
+00:08:47,900 --> 00:08:52,960
+Trao giải xong, lập tờ
+cuối gồm bốn con số.
+
+110
+00:08:53,040 --> 00:08:57,377
+Vé đã bán, tiền nhận, chi phí và số dư.
+
+111
+00:08:57,457 --> 00:09:02,589
+Tờ đó cho mọi người xem, giúp đợt năm sau.
+
+112
+00:09:02,669 --> 00:09:07,874
+Danh sách có tên, liên hệ.
+Hết cần thì hủy.
+
+113
+00:09:07,954 --> 00:09:13,159
+Hội phải lưu hồ sơ thì hỏi lưu bao lâu.
+
+114
+00:09:13,239 --> 00:09:18,372
+Tóm lại: mỗi người một tập,
+một danh sách, số liền.
+
+115
+00:09:18,452 --> 00:09:22,644
+Tiền trước, ghi dòng, rồi mới đến vé.
+
+116
+00:09:22,724 --> 00:09:27,422
+Tuần nào cũng tính sổ,
+chốt số còn lại trước khi bốc.
+
+117
+00:09:27,502 --> 00:09:32,272
+Liên kết trình tạo và
+máy tính có trong mô tả.
+
+118
+00:09:32,352 --> 00:09:37,400
+Bán đắt, và mong hộp
+tiền khớp ngay lần đầu.

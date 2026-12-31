@@ -1,0 +1,582 @@
+1
+00:00:00,000 --> 00:00:05,167
+São onze da noite, e o tesoureiro
+conta o dinheiro pela terceira vez.
+
+2
+00:00:05,247 --> 00:00:08,437
+Deviam estar 801 euros
+na caixa. Estão 789.
+
+3
+00:00:08,517 --> 00:00:13,532
+Faltam doze euros, e na sala há
+doze pessoas que venderam bilhetes.
+
+4
+00:00:13,612 --> 00:00:18,703
+Quem se enganou? Neste vídeo vamos
+descobrir, em menos de um minuto.
+
+5
+00:00:18,783 --> 00:00:24,026
+Mas só é possível porque o trabalho
+foi feito antes da primeira venda.
+
+6
+00:00:24,106 --> 00:00:29,578
+Vai ver como preparar as listas,
+repartir os bilhetes e fechar as contas.
+
+7
+00:00:29,658 --> 00:00:35,433
+O caso é inventado: um clube de patinagem
+quer comprar patins para emprestar.
+
+8
+00:00:35,513 --> 00:00:41,420
+Tem 600 bilhetes a 1 euro e 50,
+e doze pessoas para vender.
+
+9
+00:00:41,500 --> 00:00:47,065
+Comece pela divisão. São 600 bilhetes
+por doze pessoas: 50 para cada uma.
+
+10
+00:00:47,145 --> 00:00:52,091
+Não entregue bilhetes ao acaso.
+Entregue sempre números seguidos.
+
+11
+00:00:52,171 --> 00:00:57,426
+Com números seguidos, uma linha
+chega para dizer o que cada um levou.
+
+12
+00:00:57,506 --> 00:01:02,065
+O Gerador de Rifas faz essa
+divisão por si, com um só campo.
+
+13
+00:01:02,145 --> 00:01:05,932
+Em «Máximo de números por
+ficheiro» escrevemos 50.
+
+14
+00:01:06,012 --> 00:01:10,803
+O resumo passa a dizer 12 PDFs.
+É um ficheiro para cada pessoa.
+
+15
+00:01:10,883 --> 00:01:16,216
+O primeiro vai do 1 ao 50, o segundo
+do 51 ao 100, e assim até ao 600.
+
+16
+00:01:16,296 --> 00:01:21,043
+Geramos, imprimimos e fazemos doze blocos.
+
+17
+00:01:22,543 --> 00:01:27,103
+Agora, a folha mais importante
+da rifa, e o gerador faz-lha.
+
+18
+00:01:27,183 --> 00:01:31,587
+Em «Bilhetes por bloco» escreva
+50 e carregue neste botão:
+
+19
+00:01:31,667 --> 00:01:33,520
+«Folha de entrega (PDF)».
+
+20
+00:01:33,600 --> 00:01:38,005
+Sai uma linha por bloco,
+com o primeiro e o último número.
+
+21
+00:01:38,085 --> 00:01:43,650
+E espaço para o vendedor, a data,
+os vendidos, os devolvidos e a rubrica.
+
+22
+00:01:43,730 --> 00:01:48,521
+A pessoa rubrica quando leva o
+bloco, e anota-se o que devolve.
+
+23
+00:01:48,601 --> 00:01:53,083
+Parece muito para uma rifa.
+Vai agradecer às onze da noite.
+
+24
+00:01:53,163 --> 00:01:58,264
+E se alguém vender tudo e pedir mais?
+Não tire ao bloco do vizinho.
+
+25
+00:01:58,344 --> 00:02:03,135
+Peça um bloco de volta a quem
+parou de vender e assine a troca.
+
+26
+00:02:03,215 --> 00:02:09,120
+Assim, em cada momento, cada
+número tem um só responsável.
+
+27
+00:02:09,200 --> 00:02:15,459
+Quem vende precisa da sua própria lista.
+O gerador faz isso com este botão:
+
+28
+00:02:15,539 --> 00:02:17,656
+«Folha de controlo (PDF)».
+
+29
+00:02:17,736 --> 00:02:24,079
+Sai uma linha por bilhete, com espaço
+para o nome, o contacto e o pagamento.
+
+30
+00:02:24,159 --> 00:02:28,643
+Se pedir a lista toda,
+vem a dos 600 números, seguida.
+
+31
+00:02:28,723 --> 00:02:34,897
+Para uma lista só de um bloco, mude
+os números antes de carregar no botão.
+
+32
+00:02:34,977 --> 00:02:39,546
+De 1 a 50 dá duas páginas:
+cabem 36 linhas em cada uma.
+
+33
+00:02:39,626 --> 00:02:44,955
+Depois de 51 a 100, e assim até
+ao último bloco. São doze vezes.
+
+34
+00:02:45,035 --> 00:02:51,279
+No fim, volte a pôr de 1 a 600,
+para não se enganar mais tarde.
+
+35
+00:02:51,359 --> 00:02:56,350
+Prenda cada lista ao seu bloco.
+Andam sempre os dois juntos.
+
+36
+00:02:56,430 --> 00:03:04,020
+E peça que escrevam só o que faz falta:
+um nome e um contacto, mais nada.
+
+37
+00:03:04,100 --> 00:03:08,741
+Se a venda se faz numa banca com
+computador, há outra maneira.
+
+38
+00:03:08,821 --> 00:03:14,072
+O botão «Exportar lista» dá a mesma
+lista para o Excel ou para o Calc.
+
+39
+00:03:14,152 --> 00:03:19,631
+Tem uma linha por bilhete, e as colunas
+Nome, Contacto e Pago vêm vazias.
+
+40
+00:03:19,711 --> 00:03:24,580
+Preencha uma linha por venda e
+ponha um x na coluna do pagamento.
+
+41
+00:03:24,660 --> 00:03:29,682
+A vantagem é o filtro: com dois
+cliques, vê só os que faltam pagar.
+
+42
+00:03:29,762 --> 00:03:35,317
+Escolha uma só forma. Duas listas ao
+mesmo tempo acabam sempre diferentes.
+
+43
+00:03:35,397 --> 00:03:40,320
+Uma pessoa escreve,
+e as outras perguntam-lhe.
+
+44
+00:03:40,400 --> 00:03:45,692
+Antes de sair a vender, conte as
+moedas para trocos e escreva o valor.
+
+45
+00:03:45,772 --> 00:03:51,447
+Esse dinheiro não é da rifa. Se não o
+separar, as contas nunca batem certo.
+
+46
+00:03:51,527 --> 00:03:54,824
+Na hora de vender,
+a ordem dos gestos conta.
+
+47
+00:03:54,904 --> 00:04:00,042
+Primeiro o dinheiro, depois a linha
+na lista, e só no fim o bilhete.
+
+48
+00:04:00,122 --> 00:04:04,724
+Quem rasga o bilhete primeiro
+esquece-se de escrever a linha.
+
+49
+00:04:04,804 --> 00:04:09,482
+No bloco fica o talão, com o
+mesmo número do bilhete que saiu.
+
+50
+00:04:09,562 --> 00:04:14,777
+É a segunda prova: se a lista se
+molhar, os talões contam a história.
+
+51
+00:04:14,857 --> 00:04:18,921
+E quando alguém diz «pago-te
+amanhã»? Acontece sempre.
+
+52
+00:04:19,001 --> 00:04:24,369
+Escreva o nome, deixe o pagamento em
+branco e guarde o bilhete consigo.
+
+53
+00:04:24,449 --> 00:04:29,895
+Diga que o número fica reservado até
+sábado, e que depois volta à venda.
+
+54
+00:04:29,975 --> 00:04:34,116
+O bilhete só muda de mão
+quando o dinheiro muda também.
+
+55
+00:04:34,196 --> 00:04:40,220
+Guarde bem esta frase.
+Vamos precisar dela às onze da noite.
+
+56
+00:04:40,300 --> 00:04:45,145
+Há compradores que perdem o bilhete,
+ou que se esquecem do número.
+
+57
+00:04:45,225 --> 00:04:49,548
+Para esses, o gerador escreve
+uma mensagem. O botão é este:
+
+58
+00:04:49,628 --> 00:04:52,459
+«Mensagem para o comprador (WhatsApp)».
+
+59
+00:04:52,539 --> 00:04:56,713
+Escreva o número do bilhete,
+o nome e quando é o sorteio.
+
+60
+00:04:56,793 --> 00:05:00,145
+Por baixo aparece o texto,
+já pronto a enviar.
+
+61
+00:05:00,225 --> 00:05:05,444
+Este botão abre o WhatsApp com a
+mensagem escrita: «Abrir no WhatsApp».
+
+62
+00:05:05,524 --> 00:05:09,324
+É você que escolhe a pessoa
+e que carrega em enviar.
+
+63
+00:05:09,404 --> 00:05:14,324
+O gerador não guarda o nome nem o
+número, e não envia nada sozinho.
+
+64
+00:05:14,404 --> 00:05:21,720
+Envie-a só depois de receber, porque o
+texto diz que o bilhete está confirmado.
+
+65
+00:05:21,800 --> 00:05:26,089
+Não deixe as contas para o fim.
+Marque um dia por semana.
+
+66
+00:05:26,169 --> 00:05:31,608
+Nesse dia, cada pessoa entrega o
+dinheiro e diz quantos bilhetes vendeu.
+
+67
+00:05:31,688 --> 00:05:37,357
+Ponha dois a contar, um a seguir ao outro,
+sem dizerem o valor em voz alta.
+
+68
+00:05:37,437 --> 00:05:41,036
+Se os dois chegam ao mesmo
+número, está contado.
+
+69
+00:05:41,116 --> 00:05:45,865
+A conta faz-se na «Calculadora
+de rifa», mais abaixo na página.
+
+70
+00:05:45,945 --> 00:05:48,854
+A secção chama-se «Reconciliar vendas».
+
+71
+00:05:48,934 --> 00:05:54,373
+Imagine que alguém vendeu 20 bilhetes
+a 1 euro e 50, e entrega 30 euros.
+
+72
+00:05:54,453 --> 00:05:58,972
+Escrevemos os três valores,
+e a página responde: bate certo.
+
+73
+00:05:59,052 --> 00:06:03,341
+E se faltar ou sobrar dinheiro,
+a página diz logo quanto.
+
+74
+00:06:03,421 --> 00:06:08,936
+Sobrar também é um engano: quase sempre
+é uma venda que ninguém escreveu.
+
+75
+00:06:09,016 --> 00:06:13,765
+O dinheiro vai para um envelope,
+com a data e o valor por fora.
+
+76
+00:06:13,845 --> 00:06:17,214
+Assim, um engano nunca
+tem mais de sete dias.
+
+77
+00:06:17,294 --> 00:06:23,620
+E um engano de sete dias ainda
+se lembra. Um de dois meses, não.
+
+78
+00:06:23,700 --> 00:06:28,393
+No dia antes do sorteio, voltam
+todos os blocos, vendidos ou não.
+
+79
+00:06:28,473 --> 00:06:32,358
+Conte primeiro os bilhetes
+por vender: o clube tem 66.
+
+80
+00:06:32,438 --> 00:06:35,589
+Se havia 600 e sobraram
+66, venderam-se 534.
+
+81
+00:06:35,669 --> 00:06:40,802
+Escreva os números que sobraram.
+Os seguidos escrevem-se num intervalo.
+
+82
+00:06:40,882 --> 00:06:44,914
+Junte também os bilhetes
+estragados, que ficam anulados.
+
+83
+00:06:44,994 --> 00:06:49,613
+E os que alguém prometeu pagar?
+Ou se pagam hoje, ou não entram.
+
+84
+00:06:49,693 --> 00:06:54,533
+Decida isso antes, e diga-o a quem
+vende. É injusto decidir depois.
+
+85
+00:06:54,613 --> 00:06:59,893
+É esta lista que vai para o campo
+«Saltar números», na página do sorteio.
+
+86
+00:06:59,973 --> 00:07:06,093
+Mostre-a a toda a gente antes de
+sortear, e não lhe mexa depois.
+
+87
+00:07:06,173 --> 00:07:09,690
+Se preencheu a lista no
+computador, há um atalho:
+
+88
+00:07:09,770 --> 00:07:12,334
+«Só entram os números de uma lista».
+
+89
+00:07:12,414 --> 00:07:16,960
+Abra o ficheiro e escolha as
+linhas com o pagamento preenchido.
+
+90
+00:07:17,040 --> 00:07:23,820
+Só entram no sorteio os bilhetes pagos,
+e os nomes ficam no seu aparelho.
+
+91
+00:07:23,900 --> 00:07:28,431
+Voltamos à caixa. Foram 534
+bilhetes, a 1 euro e 50 cada um.
+
+92
+00:07:28,511 --> 00:07:34,468
+Na calculadora escrevemos 534
+vendidos e 789 euros na mão.
+
+93
+00:07:34,968 --> 00:07:38,654
+Deviam ser 801 euros.
+A página diz que faltam 12.
+
+94
+00:07:38,734 --> 00:07:40,882
+Doze euros são oito bilhetes.
+
+95
+00:07:40,962 --> 00:07:46,339
+Por isso já não procuramos dinheiro.
+Procuramos oito linhas numa lista.
+
+96
+00:07:46,419 --> 00:07:51,564
+Na última semana, com a pressa,
+ninguém fez as contas bloco a bloco.
+
+97
+00:07:51,644 --> 00:07:55,561
+Fazemo-las agora, com a
+folha de entrega dos blocos.
+
+98
+00:07:55,641 --> 00:08:00,479
+Para cada bloco: 50, menos os
+devolvidos, a 1 euro e 50 cada um.
+
+99
+00:08:00,559 --> 00:08:06,243
+Se o resultado é o que está no envelope
+dessa pessoa, passa-se ao seguinte.
+
+100
+00:08:06,323 --> 00:08:10,393
+Onze blocos batem certo.
+O sétimo, do 301 ao 350, não.
+
+101
+00:08:10,473 --> 00:08:15,541
+Vendeu os 50 bilhetes, e devia ter
+entregado 75 euros. Entregou 63.
+
+102
+00:08:15,621 --> 00:08:20,690
+Abrimos a lista dele, e lá estão:
+oito linhas com nome e sem visto.
+
+103
+00:08:20,770 --> 00:08:24,456
+São oito bilhetes de quem
+disse «pago-te amanhã».
+
+104
+00:08:24,536 --> 00:08:27,837
+Ninguém tirou dinheiro.
+Alguém foi simpático
+
+105
+00:08:27,917 --> 00:08:31,757
+e entregou os bilhetes
+antes de receber o dinheiro.
+
+106
+00:08:31,837 --> 00:08:36,368
+São oito telefonemas, e a caixa
+fica certa antes do sorteio.
+
+107
+00:08:36,448 --> 00:08:40,287
+Sem as listas, era uma
+suspeita sobre doze pessoas.
+
+108
+00:08:40,367 --> 00:08:47,400
+Com elas, é só uma conversa entre amigos,
+e um aviso para a próxima vez.
+
+109
+00:08:47,900 --> 00:08:52,960
+Depois de entregar os prémios, faça
+uma folha final com quatro números.
+
+110
+00:08:53,040 --> 00:08:57,377
+Bilhetes vendidos, dinheiro
+recebido, custos e quanto sobrou.
+
+111
+00:08:57,457 --> 00:09:02,589
+Essa folha é para mostrar a todos,
+e ajuda muito na rifa do ano que vem.
+
+112
+00:09:02,669 --> 00:09:07,874
+Já as listas têm nomes e contactos.
+Quando não fizerem falta, destrua-as.
+
+113
+00:09:07,954 --> 00:09:13,159
+Se a sua associação tem de guardar
+documentos, pergunte por quanto tempo.
+
+114
+00:09:13,239 --> 00:09:18,372
+Em resumo: um bloco e uma lista por
+pessoa, sempre com números seguidos.
+
+115
+00:09:18,452 --> 00:09:22,644
+Primeiro o dinheiro, depois a
+linha, e só no fim o bilhete.
+
+116
+00:09:22,724 --> 00:09:27,422
+Contas todas as semanas, e a lista
+do que sobrou antes do sorteio.
+
+117
+00:09:27,502 --> 00:09:32,272
+As ligações para o gerador e para
+a calculadora estão na descrição.
+
+118
+00:09:32,352 --> 00:09:37,400
+Boas vendas, e que a caixa
+bata certo à primeira.

@@ -1,0 +1,532 @@
+1
+00:00:00,000 --> 00:00:05,096
+Cumartesi akşamı, tezgâh dolu
+ve hep aynı soru: su kaç para?
+
+2
+00:00:05,176 --> 00:00:09,397
+Servis eden duymuyor, kafadan
+hesap yapıyor ve para üstü arıyor.
+
+3
+00:00:09,477 --> 00:00:12,167
+Bu arada kuyruk yerinde sayıyor.
+
+4
+00:00:12,247 --> 00:00:16,030
+Bu videoda bunu kâğıttan
+üç şeyle çözüyoruz.
+
+5
+00:00:16,110 --> 00:00:21,643
+Uzaktan okunan fiyat listesi,
+numaralı kuponlar ve sipariş etiketleri.
+
+6
+00:00:21,723 --> 00:00:26,163
+Hepsi Çekiliş Oluşturucu ile,
+tarayıcıda, hesap açmadan.
+
+7
+00:00:26,243 --> 00:00:32,700
+Örneğimiz hayali: mahallelilerin
+düzenlediği Meydan Şenliği.
+
+8
+00:00:33,200 --> 00:00:36,853
+Fiyat yazmadan önce
+verilecek bir karar var.
+
+9
+00:00:36,933 --> 00:00:41,730
+Her tezgâh para mı alacak,
+yoksa tek kasa jeton mu satacak?
+
+10
+00:00:41,810 --> 00:00:47,368
+Her tezgâhta para varsa hepsinde
+para üstü ve güven gerekir.
+
+11
+00:00:47,448 --> 00:00:53,006
+Jetonla para tek yerde,
+bir iki kişinin elinde kalır.
+
+12
+00:00:53,086 --> 00:00:58,110
+Servis eden yalnız kupon alır.
+Para üstü yok, eller temiz.
+
+13
+00:00:58,190 --> 00:01:02,606
+Tek tezgâhlı küçük bir
+şenlikte para yeter de artar.
+
+14
+00:01:02,686 --> 00:01:08,168
+Meydan Şenliği'nde bar ve mutfak
+var, o yüzden jetonu seçtik.
+
+15
+00:01:08,248 --> 00:01:13,958
+Ama jeton bir kural ister:
+gece sonunda kalanlar ne olacak?
+
+16
+00:01:14,038 --> 00:01:19,672
+Örneğin belli bir saate kadar kasaya
+iade edilir. Karar verip yazın.
+
+17
+00:01:19,752 --> 00:01:25,082
+Alan bunu parasını değiştirmeden
+önce bilmeli, sonra değil.
+
+18
+00:01:25,162 --> 00:01:32,300
+Bir jeton 50 sent. Böylece
+fiyatların çoğu tam çıkar.
+
+19
+00:01:32,800 --> 00:01:35,664
+Yukarıdan başlıyoruz: “Etkinlik ve tema”.
+
+20
+00:01:35,744 --> 00:01:41,629
+Bir şenlik seçince site tasarım
+ve ilk ürün listesini önerir.
+
+21
+00:01:41,709 --> 00:01:46,309
+Altında katalog var: içecek,
+yiyecek, tatlı ve oyunlar.
+
+22
+00:01:46,389 --> 00:01:50,613
+Satacaklarımıza tıklıyor,
+olmayanları çıkarıyoruz.
+
+23
+00:01:50,693 --> 00:01:56,275
+Gözle aramak yerine arama
+kutusuna adını yazabilirsiniz.
+
+24
+00:01:56,355 --> 00:02:01,409
+Eksik bir şey varsa adını
+buraya yazıp listeye ekliyoruz.
+
+25
+00:02:01,489 --> 00:02:07,071
+Her ürünün bir resmi var, başkasıyla
+ya da kendi fotoğrafınızla değişir.
+
+26
+00:02:07,151 --> 00:02:12,658
+Resim, uzağı iyi göremeyene ve
+dilimizi bilmeyene yardım eder.
+
+27
+00:02:12,738 --> 00:02:18,018
+Her şeyi koymaya kalkmayın.
+Kısa liste kuyruğun sonundan okunur.
+
+28
+00:02:18,098 --> 00:02:23,001
+“Kombolar ve menüler” bölümünde
+birlikte satılanları topluyoruz.
+
+29
+00:02:23,081 --> 00:02:27,153
+Bizimkinde hamburger,
+patates kızartması ve gazoz var.
+
+30
+00:02:27,233 --> 00:02:31,003
+Ona bir ad verip “Komboyu
+ekle” düğmesine basıyoruz.
+
+31
+00:02:31,083 --> 00:02:36,288
+Mutfaktan çabuk çıkanı seçin,
+en çok o istenecek.
+
+32
+00:02:36,368 --> 00:02:42,700
+Menü laf kısaltır: kişi üç
+yerine tek sözcük söyler.
+
+33
+00:02:43,200 --> 00:02:47,592
+Fiyatlar ülkenizin parasıyla
+da olur. Biz jeton istiyoruz.
+
+34
+00:02:47,672 --> 00:02:51,212
+“Uydurma para birimi”
+seçeneğini açıp adını yazıyoruz.
+
+35
+00:02:51,292 --> 00:02:55,897
+Şimdi listede her ürünün kaç
+jeton olduğunu yazıyoruz.
+
+36
+00:02:55,977 --> 00:03:00,440
+Su 2, gazoz 3, patates 5, hamburger 8.
+
+37
+00:03:00,520 --> 00:03:04,415
+Toplamda menü 16 jeton
+ederdi. 14'e satıyoruz.
+
+38
+00:03:04,495 --> 00:03:09,313
+Fiyatlar aynıysa kestirme var:
+“Kategori fiyatı”.
+
+39
+00:03:09,393 --> 00:03:14,708
+Bir kez yazarsınız, o kategorideki
+tüm içecekler o fiyatı alır.
+
+40
+00:03:14,788 --> 00:03:19,819
+Küçük ve büyük bardak mı var?
+Bu seçenek her ürüne iki fiyat verir.
+
+41
+00:03:19,899 --> 00:03:23,794
+Bize gerek yok, kapalı bırakıyoruz.
+
+42
+00:03:23,874 --> 00:03:28,976
+Bir fiyatı bilmiyor musunuz?
+Boş bırakın: elle yazmalık çizgi çıkar.
+
+43
+00:03:29,056 --> 00:03:33,945
+Eksik olmaması gereken satır:
+bir jeton kaç para.
+
+44
+00:03:34,025 --> 00:03:39,500
+“Alt bilgi” alanına
+yazıyoruz, kimse sormasın.
+
+45
+00:03:40,000 --> 00:03:44,214
+Başlığa Meydan Şenliği,
+altına tarihi yazıyoruz.
+
+46
+00:03:44,294 --> 00:03:48,734
+“Biçim” bölümünde A4
+tezgâha, A3 asmaya uygun.
+
+47
+00:03:48,814 --> 00:03:53,705
+Masa kartları da var, yaprakta
+dört tane, kısa listeler için.
+
+48
+00:03:53,785 --> 00:03:57,773
+Renkleri değiştirip derneğin
+logosunu ekleyebilirsiniz.
+
+49
+00:03:57,853 --> 00:04:03,348
+Sağda yaprağın nasıl çıkacağını hep
+görürsünüz. Yazıcıda sürpriz yok.
+
+50
+00:04:03,428 --> 00:04:08,998
+Ürün azsa yazı büyür,
+çoksa sütunlara geçer.
+
+51
+00:04:09,078 --> 00:04:14,721
+Gördüğünüzü beğenince
+“PDF indir” düğmesine basın.
+
+52
+00:04:15,221 --> 00:04:20,188
+Gruba göndermek için “Resmi indir” da var.
+
+53
+00:04:20,268 --> 00:04:24,708
+Böylece çoğu şenliğe ne
+isteyeceğini bilerek gelir.
+
+54
+00:04:24,788 --> 00:04:29,227
+Bir yaprak basıp duvara asın
+ve üç adım geri çekilin.
+
+55
+00:04:29,307 --> 00:04:33,973
+Gözünüzü kısıyorsanız ürün
+çıkarın ya da A3'e geçin.
+
+56
+00:04:34,053 --> 00:04:39,774
+Şenlik açık havadaysa yaprakları
+kaplatın. Yağmur mürekkebi bozar.
+
+57
+00:04:39,854 --> 00:04:44,444
+Her tezgâha bir kopya,
+kuyruğun başına da bir tane yapın.
+
+58
+00:04:44,524 --> 00:04:51,900
+Yiyecek satmadan önce şenlik
+yerinin kurallarına da bakın.
+
+59
+00:04:52,400 --> 00:04:56,944
+Uydurma para açıkken burada
+yeni bir bölüm belirdi.
+
+60
+00:04:57,024 --> 00:05:01,646
+Adı “Numaralı kuponlar”:
+kâğıt hâlindeki jetonlarımız.
+
+61
+00:05:01,726 --> 00:05:06,583
+Adını tekil yazıp her kâğıdın
+kaç jeton ettiğini giriyoruz.
+
+62
+00:05:06,663 --> 00:05:11,442
+5 jetonluk kuponlar yapıyoruz,
+kasada 2,50 euro eder.
+
+63
+00:05:11,522 --> 00:05:17,791
+1 jetonluk kupon da lazım,
+yoksa 8'lik fiyat ödenemez.
+
+64
+00:05:17,871 --> 00:05:23,433
+Önce bunlar. 1 jetonlukları
+sonra aynı yolla yaparız.
+
+65
+00:05:23,513 --> 00:05:28,919
+Birinin başlığını ya da rengini
+değiştirin, karanlıkta karışmasın.
+
+66
+00:05:28,999 --> 00:05:34,092
+Şenliğin adını da yazıyoruz,
+başka yerden kupon getiren olmasın.
+
+67
+00:05:34,172 --> 00:05:38,650
+“Numaralı kuponları oluştur”
+düğmesine basıyoruz.
+
+68
+00:05:40,150 --> 00:05:45,242
+Çekiliş oluşturucudayız,
+kupon şablon olarak seçili.
+
+69
+00:05:45,322 --> 00:05:49,161
+Bu satır her A4 yaprağına
+9 kupon sığdığını söylüyor.
+
+70
+00:05:49,241 --> 00:05:53,706
+1'den 450'ye numara istiyoruz,
+tam 50 yaprak eder.
+
+71
+00:05:53,786 --> 00:05:58,722
+İki satış kasanız varsa her
+birine seri verin: A ve B.
+
+72
+00:05:58,802 --> 00:06:04,443
+“Önek veya seriler” alanına yazılır,
+her kasanın numaraları ayrı olur.
+
+73
+00:06:04,523 --> 00:06:08,362
+Bizde tek kasa var, alanı boş bırakıyoruz.
+
+74
+00:06:08,442 --> 00:06:13,064
+Her şey tek dosyada çıksın
+diye “Tek PDF” seçiyoruz.
+
+75
+00:06:13,144 --> 00:06:18,954
+Dosyaya ad verip “PDF oluştur”
+düğmesine basıyoruz.
+
+76
+00:06:20,454 --> 00:06:26,330
+Olursa renkli kâğıda basın.
+Başka şeyle zor karışır.
+
+77
+00:06:26,410 --> 00:06:32,613
+Kesip numara sırasıyla 50'lik
+desteler hâlinde bağlayın.
+
+78
+00:06:33,113 --> 00:06:37,421
+Her kupondaki numara ne
+işe yarar? Hesap tutmaya.
+
+79
+00:06:37,501 --> 00:06:42,437
+Satılmayan desteleri paranın
+yanında tutun, asla tezgâhta değil.
+
+80
+00:06:42,517 --> 00:06:47,374
+Kasa 1'de başlayıp 312'de
+kaldıysa 312 kupon satılmıştır.
+
+81
+00:06:47,454 --> 00:06:53,500
+Tanesi 2,50 eurodan,
+kasada 780 euro olmalı.
+
+82
+00:06:54,000 --> 00:06:58,568
+Üçüncü parça kaldı: bir yerde
+ödeyip başka yerden alan için.
+
+83
+00:06:58,648 --> 00:07:03,144
+Fiyat listesine dönüp “Teslim
+etiketleri” bölümüne iniyoruz.
+
+84
+00:07:03,224 --> 00:07:08,579
+Her ürüne bir etiket:
+resim, ad ve teslim yeri.
+
+85
+00:07:08,659 --> 00:07:13,155
+“Nereden alınır” alanına yazıyoruz:
+içecek barda, yemek mutfakta.
+
+86
+00:07:13,235 --> 00:07:18,089
+Her birinden kaç tane seçiyoruz,
+site kaç yaprak olduğunu söylüyor.
+
+87
+00:07:18,169 --> 00:07:23,094
+İlk seferde tutturmanız gerekmez:
+gece ortasında yine basarsınız.
+
+88
+00:07:23,174 --> 00:07:27,671
+Ürünün fiyatı varsa etikette
+gösterebilir ya da gizleyebilirsiniz.
+
+89
+00:07:27,751 --> 00:07:32,390
+Menü her ürün için ayrı etiket
+verir, her biri kendi yeriyle.
+
+90
+00:07:32,470 --> 00:07:36,823
+Kişi hamburgeri mutfaktan,
+gazozu bardan alır.
+
+91
+00:07:36,903 --> 00:07:41,543
+Etiketler bölgeye göre gruplu
+çıkar, her ekibe vermeye hazır.
+
+92
+00:07:41,623 --> 00:07:48,700
+İndirip gerçek boyutta basıyor
+ve kılavuz çizgilerden kesiyoruz.
+
+93
+00:07:50,200 --> 00:07:55,427
+Açmadan ekiple prova yapın:
+biri alsın, biri versin.
+
+94
+00:07:55,507 --> 00:08:00,266
+Aç gelen bir kişiyle her şeyin
+nasıl işlediğine bakalım.
+
+95
+00:08:00,346 --> 00:08:04,793
+Kuyrukta listeyi okur,
+kasaya varmadan karar verir.
+
+96
+00:08:04,873 --> 00:08:09,710
+Bir menü ister, 14 jeton:
+iki tane 5'lik ve dört tane 1'lik.
+
+97
+00:08:09,790 --> 00:08:14,549
+Parayı kupona çevirir ve yemek
+istediklerinin kuponlarını verir.
+
+98
+00:08:14,629 --> 00:08:20,091
+Etiketleri alır, bara ve
+mutfağa gider, kuyruk ilerler.
+
+99
+00:08:20,171 --> 00:08:25,554
+Dikkat: kullanılan kuponu çizin
+ya da yırtın, kasaya dönmesin.
+
+100
+00:08:25,634 --> 00:08:30,471
+Barda ve mutfakta alınan
+etiketler bir kutuya gider.
+
+101
+00:08:30,551 --> 00:08:34,608
+Sonda saymak her şeyden ne
+kadar satıldığını söyler.
+
+102
+00:08:34,688 --> 00:08:38,666
+Bu hesap seneye yapılacak
+alışveriş için altın değerinde.
+
+103
+00:08:38,746 --> 00:08:44,929
+Her nöbetin ilk ve son satılan
+numarasını da not edin.
+
+104
+00:08:45,429 --> 00:08:51,125
+Özetle: kısa bir fiyat listesi,
+numaralı kuponlar, yerli etiketler.
+
+105
+00:08:51,205 --> 00:08:56,900
+Bu sırayla yapın, çünkü kupon
+ve etiket listeden doğar.
+
+106
+00:08:56,980 --> 00:09:01,974
+Fiyat listesi rehberi,
+başlama bağlantısıyla açıklamada.
+
+107
+00:09:02,054 --> 00:09:08,140
+Şenlikte çekiliş de varsa kanalda
+baştan sona anlatan bir video var.
+
+108
+00:09:08,220 --> 00:09:10,500
+İyi şenlikler.

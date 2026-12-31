@@ -1,0 +1,107 @@
+001| Sechs Klassen, ein Ausflug ins Planetarium und 900 Euro, die der Schule fehlen.
+002| Der Elternverein hat fünf Wochen, um sie mit einer Tombola zu sammeln.
+003| Schwierig sind nicht die Lose. Schwierig ist: Sechs Klassen verkaufen zugleich,
+004| ohne Nummern oder Geld zu verlieren und ohne dass Kinder die Kasse führen.
+005| Wir begleiten diese Tombola Woche für Woche bis zur Ziehung im Pausenhof.
+006| Die Schule ist erfunden, aber alles lässt sich kopieren: Rechnung, Termine, Listen.
+007| In der ersten Woche wird nichts gedruckt. Es wird entschieden.
+008| Erstens: Wer erlaubt das? Sprechen Sie früh mit der Schulleitung.
+009| Zweitens: die Genehmigung. Fragen Sie bei Ihrer Gemeinde nach.
+010| Die Regeln hängen von Land und Art der Tombola ab, die Antwort kann dauern.
+011| Kommt die Antwort spät, wartet der Verkauf. Niemals umgekehrt.
+012| Drittens: Wer verkauft? Hier nur Erwachsene: Eltern, Großeltern, wer will.
+013| Viertens: Wer hütet das Geld? Zwei Personen, nie eine allein.
+014| Das ist kein Misstrauen. Es schützt die, die das übernehmen.
+015| Fünftens: der Preis. Wir öffnen den {t:web_calculadora} und probieren 1 Euro.
+016| Das Fahrrad hat ein Laden gespendet. Die anderen zwei Preise kosten 80 Euro.
+017| Papier und Tinte: 40 mehr. Und 1200 Lose, also 200 pro Klasse.
+018| Viele Familien helfen mit, also rechnen wir mit 85 Prozent Verkauf.
+019| Das ergibt genau 900 Euro. Genug für Bus und Eintritt.
+020| Ginge es nicht auf, würde man hier ändern, nicht mitten im Verkauf.
+021| Und wenn es schiefgeht? Mit 120 verkauften Losen sind die Kosten gedeckt.
+022| Jetzt eine kleine Wahl, die über den Ziehungstag entscheidet.
+023| Der Generator kann Serien: ein Buchstabe pro Klasse, mit eigenen Nummern.
+024| Gut, um Verkäufe zu trennen. Aber jede Klasse hätte dann ein Los 1.
+025| Und die Ziehungsseite zieht nur Nummern, keine Buchstaben.
+026| Käme die 1, wer gewinnt? Sechs Familien mit derselben Nummer.
+027| Darum eine einzige Nummerierung von 1 bis 1200, in Bereiche aufgeteilt.
+028| Klasse 1 bekommt 1 bis 200, Klasse 2 201 bis 400, und so weiter.
+029| Jede Nummer gibt es nur einmal. Und sie verrät gleich die Klasse.
+030| Liegt ein Los im Pausenhof, wissen Sie, wem Sie es zurückgeben.
+031| In Woche zwei machen wir die Lose, mit einem Design aus dem {n:app_nome}.
+032| Eines heißt Escola, also Schule, mit dem Abschnitt schon an seinem Platz.
+033| Wir nehmen 10 pro Blatt: 120 Blätter statt 240.
+034| Der Titel ist Planetariumstombola, damit jeder weiß, wofür das Geld ist.
+035| Wir tippen Schule, die drei Preise, Ziehungsdatum und Lospreis ein.
+036| Auf das Los kommt nie der Name eines Kindes, auch nicht der des Verkäufers.
+037| Diese Zettel wandern durch die ganze Stadt. Der Schulname genügt.
+038| Wir verwenden das Design und fordern die Nummern 1 bis 1200 an.
+039| Und jetzt der Trick, der einen Nachmittag spart: das Maximum pro Datei.
+040| Wir tippen 200 ein, so viele Lose hat eine Klasse.
+041| Die Übersicht: 1200 Nummern, 6 PDFs und 120 Blatt Papier.
+042| Sechs Klassen, sechs Dateien. Jede hat 20 Blätter.
+043| Name vergeben, Blatt in Ruhe ansehen und auf {t:gerar} klicken.
+044| Hier sind die sechs, und jeder Name nennt seine Nummern.
+045| Sie können jeder Klasse eine schicken oder alles an einem Ort drucken.
+046| Wer auch druckt: unbedingt „Tatsächliche Größe“ oder 100 Prozent.
+047| Es fehlt noch die Liste je Klasse, mit denselben Nummernfeldern.
+048| Wir tippen 1 bis 200, nennen sie Klasse 1 und verlangen dieses Blatt:
+049| {t:web_folha_controlo}.
+050| Heraus kommt eine Liste nur mit diesen Nummern, mit Platz für Name und Kontakt.
+051| Dann 201 bis 400, Klasse 2, und so weiter bis Klasse 6.
+052| Die Lose sind fertig, also ändert sich nur die Liste, sonst nichts.
+053| Jede Klasse bekommt einen Umschlag mit Losen, Liste und einem Regelblatt.
+054| Vier Regeln, die auf eine halbe Seite passen.
+055| Den Käufer beim Verkauf sofort in die Liste schreiben.
+056| Jeden Freitag das Geld im verschlossenen Umschlag abgeben, Betrag außen drauf.
+057| Unverkaufte Lose bis zum Vortag der Ziehung zurückgeben.
+058| Und im Zweifel fragen. Der Kontakt der Organisation steht unten auf dem Blatt.
+059| Die Listen enthalten Kontaktdaten. Schließen Sie sie weg.
+060| Nach der Ziehung und Übergabe der Preise vernichten Sie sie.
+061| Die nächsten zwei Wochen wird verkauft. Ein Plakat am Eingang hilft sehr.
+062| Die Seite macht auch Plakate, mit denselben Preisen und demselben Datum.
+063| Klären Sie mit der Schule, wo verkauft wird: am Tor, beim Fest, beim Elternabend.
+064| Freitags zählt der Verein die Umschläge und aktualisiert eine Tafel.
+065| Die Tafel zeigt, was noch fehlt, nicht, welche Klasse vorne liegt.
+066| Alle sollen ins Planetarium, das ist kein Wettrennen.
+067| Nach der ersten Woche stockt Klasse 3, und Klasse 1 ist ausverkauft.
+068| Lose von einem Umschlag in den anderen? Nein.
+069| Wechseln Nummern die Klasse, weiß keiner, wer für sie geradesteht.
+070| Besser hilft Klasse 1, die Lose der 3 zu verkaufen, auf derselben Liste.
+071| Am Ende der zweiten Woche sind nur noch die letzten Lose übrig.
+072| Am Vortag der Ziehung kommen die Umschläge zurück. Zeit für den Abschluss.
+073| Klasse 1 und 4 haben alles verkauft. Die anderen vier brachten Lose zurück.
+074| Wir notieren die Restnummern in Bereichen und zählen: 150.
+075| Also wurden 1050 verkauft. Mal sehen, ob das Geld dasselbe sagt.
+076| In {t:web_reconciliar_titulo} geben wir Preis, Verkaufte und Kasse ein.
+077| Es stimmt: 1050 Euro. Minus 120 Kosten bleiben 930.
+078| Der Ausflug ist bezahlt, mit 30 Euro Puffer.
+079| Die Liste der unverkauften Lose hängt vor der Ziehung aus.
+080| So kann keiner sagen, eine Nummer sei nachträglich gestrichen worden.
+081| Der Tag ist da. Im Hof: ein Laptop, eine Box und viele Leute.
+082| Wir öffnen die Seite {t:web_sorteio} und geben 1 bis 1200 ein.
+083| Bei {t:web_saltar} stehen die 150, die niemand gekauft hat.
+084| Wir beginnen mit dem dritten Preis und enden mit dem ersten, dem Fahrrad.
+085| Drei Momente, einer pro Preis. Darum schalten wir diese Option ein:
+086| {t:web_sorteio_premios}.
+087| Die Schule hat drei Zeiten angekündigt: vier, zehn nach vier, zwanzig nach vier.
+088| Punkt vier holen wir den Code von drand, einer öffentlichen Quelle.
+089| Niemand an der Schule wählt den Code, und niemand kannte ihn vorher.
+090| Wir ziehen, und die Seite liest die Nummer laut für den ganzen Hof vor.
+091| Um zehn nach vier fügen wir einen Preis hinzu, mit neuem Code.
+092| Die erste Nummer bleibt, und die zweite kommt heraus.
+093| Ein Los, das schon gewonnen hat, wird nicht noch einmal gezogen.
+094| Um zwanzig nach vier dasselbe fürs Fahrrad. Der ganze Hof wird still.
+095| Die Nummer zeigt die Klasse, und deren Liste sagt, wen man anruft.
+096| Öffentlich nur die Nummer nennen. Der Name ist Sache des Gewinners.
+097| Und sagen Sie, bis wann der Preis abgeholt werden kann, wie in den Regeln.
+098| Dann den Link zur Ziehung kopieren und an die Familien schicken.
+099| Wer nicht kommen konnte, wiederholt sie daheim und sieht dieselben Nummern.
+100| Ergänzen Sie die gesammelte Summe. Familien wollen das wissen.
+101| Planen Sie Ihre Schultombola? Fotografieren Sie diesen Kalender.
+102| Woche 1: Erlaubnis, Genehmigung, Preis und wer das Geld hütet.
+103| Woche 2: Lose mit einer Nummerierung und ein Umschlag pro Klasse.
+104| Wochen 3 und 4: verkaufen und jeden Freitag das Geld zählen.
+105| Woche 5: zurückgeben, prüfen, Restnummern aushängen und ziehen.
+106| Der Leitfaden für Schulen mit mehr Tipps steht in der Beschreibung.
+107| Viel Erfolg bei der Tombola und viel Spaß im Planetarium.

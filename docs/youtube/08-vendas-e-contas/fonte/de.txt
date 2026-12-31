@@ -1,0 +1,118 @@
+001| Elf Uhr abends, und der Kassierer zählt das Geld zum dritten Mal.
+002| 801 Euro sollten in der Kasse sein. Es sind 789.
+003| Zwölf Euro fehlen, und im Raum sitzen zwölf Losverkäufer.
+004| Wer hat sich vertan? Das finden wir in unter einer Minute heraus.
+005| Das geht nur, weil vor dem ersten Verkauf vorgearbeitet wurde.
+006| Sie sehen: Listen vorbereiten, Lose verteilen und abrechnen.
+007| Erfunden: Ein Rollschuhverein will Leih-Rollschuhe kaufen.
+008| 600 Lose zu 1,50 Euro und zwölf Verkäufer.
+009| Erst teilen: 600 Lose auf zwölf Personen, also 50 pro Kopf.
+010| Keine Lose wahllos ausgeben, immer fortlaufende Nummern.
+011| So sagt eine Zeile, was jeder bekommen hat.
+012| Der {n:app_nome} teilt das für Sie, mit nur einem Feld.
+013| Bei {t:max_ficheiro} tippen wir 50.
+014| Die Übersicht zeigt nun 12 PDFs. Eine Datei pro Person.
+015| Die erste hat 1 bis 50, die zweite 51 bis 100, bis 600.
+016| Erzeugen, drucken und zwölf Blöcke machen.
+017| Jetzt das wichtigste Blatt, und der Generator macht es.
+018| Bei {t:web_entrega_por_bloco} 50 eintippen und diesen Knopf klicken:
+019| {t:web_folha_entrega}.
+020| Eine Zeile je Block, mit erster und letzter Nummer.
+021| Und Platz für Verkäufer, Datum, verkauft, zurück und Unterschrift.
+022| Wer den Block nimmt, unterschreibt, und Rückgaben werden notiert.
+023| Viel Aufwand für eine Tombola? Um elf Uhr sind Sie dankbar.
+024| Verkauft jemand alles und will mehr? Nicht vom Nachbarblock nehmen.
+025| Jemand, der aufgehört hat, gibt seinen zurück, mit Unterschrift.
+026| So hat jede Nummer immer genau eine verantwortliche Person.
+027| Verkäufer brauchen eine eigene Liste. Der Generator macht sie so:
+028| {t:web_folha_controlo}.
+029| Eine Zeile je Los, mit Platz für Name, Kontakt und Zahlung.
+030| Die ganze Liste hat alle 600 Nummern am Stück.
+031| Für nur einen Block vor dem Klick die Nummern ändern.
+032| Von 1 bis 50 sind es zwei Seiten: 36 Zeilen je Seite.
+033| Dann 51 bis 100, bis zum letzten Block. Zwölfmal.
+034| Am Ende wieder auf 1 bis 600, damit es später keine Fehler gibt.
+035| Jede Liste an ihren Block klammern. Die bleiben zusammen.
+036| Nur das Nötige aufschreiben: Name und Kontakt, sonst nichts.
+037| Verkaufen Sie an einem Stand mit Computer, geht es auch anders.
+038| Der Knopf {c:web_exportar_csv} liefert die Liste für Excel oder Calc.
+039| Eine Zeile je Los, mit leeren Spalten für Name, Kontakt und Zahlung.
+040| Pro Verkauf eine Zeile ausfüllen und bei Zahlung ein x.
+041| Vorteil: der Filter. Zwei Klicks zeigen, wer noch zahlen muss.
+042| Nur eine Methode wählen. Zwei Listen stimmen nie überein.
+043| Eine Person schreibt, die anderen fragen sie.
+044| Vor dem Losgehen das Wechselgeld zählen und notieren.
+045| Das gehört nicht zur Tombola. Vermischt stimmt die Kasse nie.
+046| Beim Verkaufen zählt die Reihenfolge.
+047| Erst das Geld, dann die Zeile, dann erst das Los.
+048| Wer zuerst abreißt, vergisst die Zeile.
+049| Der Abschnitt bleibt im Block, mit derselben Nummer.
+050| Zweiter Beweis: Wird die Liste nass, erzählen die Abschnitte.
+051| Und bei „Ich zahl morgen“? Kommt immer vor.
+052| Namen notieren, Zahlung leer lassen, Los behalten.
+053| Reserviert bis Samstag, danach wieder im Verkauf.
+054| Das Los wechselt nur die Hand, wenn auch das Geld wechselt.
+055| Merken Sie sich den Satz. Um elf Uhr brauchen wir ihn.
+056| Manche verlieren ihr Los oder vergessen die Nummer.
+057| Für die schreibt der Generator eine Nachricht. Der Knopf:
+058| {t:web_msg_comprador_botao}.
+059| Losnummer, Name und Ziehungstermin eintippen.
+060| Darunter erscheint der Text, fertig zum Senden.
+061| Dieser Knopf öffnet WhatsApp mit dem Text: {t:web_msg_comprador_whatsapp}.
+062| Sie wählen die Person und drücken auf Senden.
+063| Der Generator speichert weder Name noch Nummer und sendet nichts selbst.
+064| Erst nach Zahlung senden, denn der Text bestätigt das Los.
+065| Die Abrechnung nicht ans Ende legen. Ein fester Tag pro Woche.
+066| Dann gibt jeder das Geld ab und sagt, wie viele Lose verkauft sind.
+067| Zwei zählen nacheinander, ohne die Summe laut zu sagen.
+068| Kommen beide auf dasselbe, stimmt es.
+069| Gerechnet wird im {t:web_calculadora}, weiter unten auf der Seite.
+070| Der Abschnitt heißt {t:web_reconciliar_titulo}.
+071| Jemand verkauft 20 Lose zu 1,50 Euro und gibt 30 Euro ab.
+072| Die drei Werte eintippen, und die Seite sagt: passt.
+073| Fehlt oder bleibt Geld, sagt die Seite sofort wie viel.
+074| Zu viel ist auch ein Fehler: meist ein nicht notierter Verkauf.
+075| Das Geld in einen Umschlag, außen Datum und Betrag.
+076| So ist kein Fehler älter als sieben Tage.
+077| Eine Woche weiß man noch. Zwei Monate nicht mehr.
+078| Am Vortag der Ziehung kommen alle Blöcke zurück.
+079| Zuerst die unverkauften Lose zählen: 66.
+080| Von 600 bleiben 66, also 534 verkauft.
+081| Die übrigen Nummern notieren, fortlaufende als Bereich.
+082| Auch die beschädigten, die nun ungültig sind.
+083| Und versprochene? Heute bezahlt oder nicht dabei.
+084| Vorher festlegen und den Verkäufern sagen. Nachher wäre unfair.
+085| Diese Liste kommt ins Feld {t:web_saltar} auf der Ziehungsseite.
+086| Vor der Ziehung allen zeigen und danach nicht ändern.
+087| Steht die Liste am Computer, gibt es eine Abkürzung:
+088| {t:web_sorteio_lista}.
+089| Datei öffnen und die Zeilen mit Zahlung auswählen.
+090| Nur bezahlte Lose nehmen teil, Namen bleiben auf Ihrem Gerät.
+091| Zurück zur Kasse: 534 Lose zu je 1,50 Euro.
+092| Im Rechner 534 verkauft und 789 Euro in der Hand eintragen.
+093| Es sollten 801 Euro sein. Die Seite sagt: 12 fehlen.
+094| Zwölf Euro sind acht Lose.
+095| Wir suchen kein Geld mehr, sondern acht Zeilen in einer Liste.
+096| In der letzten Woche hat niemand Block für Block abgerechnet.
+097| Jetzt tun wir es, mit der Ausgabeliste.
+098| Je Block: 50 minus Rückgaben, mal 1,50 Euro.
+099| Stimmt das mit dem Umschlag, weiter zum nächsten.
+100| Elf Blöcke stimmen. Der siebte, 301 bis 350, nicht.
+101| Alle 50 verkauft, also 75 Euro. Abgegeben: 63.
+102| Die Liste: acht Zeilen mit Name und ohne Haken.
+103| Acht Lose von Leuten, die „ich zahl morgen“ sagten.
+104| Niemand hat Geld genommen. Jemand war nett
+105| und gab die Lose vor der Zahlung heraus.
+106| Acht Anrufe, und die Kasse stimmt vor der Ziehung.
+107| Ohne Listen stünden zwölf Leute unter Verdacht.
+108| Mit Listen ist es nur ein Gespräch unter Freunden.
+109| Nach der Preisvergabe ein Abschlussblatt mit vier Zahlen.
+110| Verkaufte Lose, Einnahmen, Kosten und Überschuss.
+111| Das Blatt für alle zeigt nächstes Jahr den Weg.
+112| Die Listen haben Namen und Kontakte. Danach vernichten.
+113| Muss Ihr Verein Unterlagen aufheben? Fragen Sie, wie lange.
+114| Kurz: ein Block und eine Liste pro Person, fortlaufende Nummern.
+115| Erst das Geld, dann die Zeile, dann das Los.
+116| Wöchentlich abrechnen und vor der Ziehung die Restliste.
+117| Die Links zu Generator und Rechner stehen unten.
+118| Guten Verkauf, und möge die Kasse gleich stimmen.

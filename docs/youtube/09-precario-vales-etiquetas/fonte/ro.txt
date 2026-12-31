@@ -1,0 +1,108 @@
+001| Sâmbătă seara, taraba plină și veșnica întrebare: cât e apa?
+002| Cel de la tejghea nu aude, socotește în cap și caută rest.
+003| Între timp, coada stă pe loc.
+004| În videoclip rezolvăm asta cu trei lucruri din hârtie.
+005| O listă de prețuri vizibilă de departe, bonuri numerotate și etichete.
+006| Totul în {n:app_nome}, în browser, fără cont.
+007| Exemplul e inventat: Petrecerea din Piață, făcută de locatari.
+008| Înainte de prețuri, avem o decizie de luat.
+009| Fiecare tarabă ia bani sau o singură casă vinde jetoane?
+010| Cu bani la fiecare tarabă, ai nevoie de rest și încredere peste tot.
+011| Cu jetoane, banii stau într-un loc, la unul sau doi oameni.
+012| Cine servește primește doar bonuri. Nu dă rest și are mâinile curate.
+013| La o petrecere mică, cu o tarabă, banii sunt de ajuns.
+014| La Petrecerea din Piață sunt bar și bucătărie, deci alegem jetoanele.
+015| Dar trebuie o regulă: ce se face cu cele rămase la sfârșit?
+016| Se pot returna la casă până la o oră, de exemplu. Hotărăște și notează.
+017| Cumpărătorul trebuie să știe asta înainte să dea banii, nu după.
+018| Un jeton face 50 de cenți. Așa aproape toate prețurile ies rotund.
+019| Începem de sus, la {t:web_precario_ocasiao}.
+020| Alegi o petrecere și site-ul propune modelul și o primă listă.
+021| Dedesubt e catalogul: băuturi, mâncare, dulciuri și jocuri.
+022| Apăsăm pe ce vindem și scoatem ce nu avem.
+023| În loc să cauți cu ochii, scrie numele în căutare.
+024| Dacă lipsește ceva, scriem numele aici și îl adăugăm.
+025| Fiecare articol are un desen: îl poți schimba sau pune poza ta.
+026| O imagine ajută pe cine nu citește de departe sau nu știe limba.
+027| Nu pune totul. O listă scurtă se citește de la capătul cozii.
+028| La {t:web_precario_combos} punem la un loc ce se vinde împreună.
+029| Al nostru are burger, cartofi prăjiți și suc.
+030| Îi dăm un nume și apăsăm {t:web_precario_combo_juntar}.
+031| Alege ceva rapid la bucătărie, că va fi cel mai cerut.
+032| Un meniu scurtează vorba: un cuvânt în loc de trei.
+033| Prețurile pot fi în moneda țării tale. Noi vrem jetoane.
+034| Activăm {c:web_precario_moeda_inventada} și îi dăm nume.
+035| Acum, în listă, scriem câte jetoane costă fiecare articol.
+036| Apa e 2, sucul 3, cartofii 5, iar burgerul 8.
+037| Adunat, meniul ar face 16 jetoane. Îl vindem cu 14.
+038| Dacă mai multe costă la fel, ai {t:web_precario_preco_categoria}.
+039| Scrii o dată și toată categoria primește acel preț.
+040| Pahare mici și mari? Opțiunea asta dă două prețuri fiecărui articol.
+041| Aici nu ne trebuie, deci o lăsăm oprită.
+042| Nu știi un preț? Lasă gol: apare o linie de completat de mână.
+043| Și nu poate lipsi: cât face un jeton în bani.
+044| Scriem asta în {c:web_precario_campo_rodape}, ca să nu întrebe nimeni.
+045| La titlu scriem Petrecerea din Piață și dedesubt data.
+046| La {t:web_precario_formato}, A4 pentru tejghea și A3 de agățat.
+047| Sunt și cartonașe de masă, patru pe foaie, pentru liste mici.
+048| Poți schimba culorile și adăuga sigla asociației.
+049| În dreapta vezi foaia cum va ieși. Fără surprize la imprimantă.
+050| Scrisul crește la puține articole și trece pe coloane la multe.
+051| Când îți place, apasă {t:web_precario_pdf}.
+052| Mai e și {t:web_precario_imagem}, bun de trimis în grup.
+053| Așa mulți vin la petrecere știind deja ce cer.
+054| Tipărește o foaie, lipește-o pe perete și dă-te trei pași înapoi.
+055| Dacă trebuie să mijești ochii, scoate articole sau treci la A3.
+056| Afară, plastifiază foile. O ploaie strică cerneala.
+057| Câte o copie la fiecare tejghea și una la începutul cozii.
+058| Înainte să vinzi mâncare, vezi și regulile locului petrecerii.
+059| Cu moneda inventată activată, a apărut aici o parte nouă.
+060| Se numește {t:web_vales_titulo}: jetoanele noastre din hârtie.
+061| Scriem numele la singular și câte jetoane face fiecare bon.
+062| Facem bonuri de 5 jetoane, care la casă costă 2 euro și jumătate.
+063| Trebuie și bonuri de 1 jeton, altfel 8 nu se poate plăti.
+064| Întâi pe acestea. Cele de 1 jeton le facem după, la fel.
+065| Schimbă titlul sau culoarea unora, ca să nu le încurci pe întuneric.
+066| Și punem numele petrecerii, să nu vină cu bonuri din altă parte.
+067| Apăsăm {t:web_vales_criar}.
+068| Suntem în generator, cu bonul deja ales ca șablon.
+069| Rândul acesta spune că intră 9 bonuri pe o foaie A4.
+070| Cerem numerele de la 1 la 450, adică fix 50 de coli.
+071| Cu două case, dă fiecăreia seria ei: A și B.
+072| Scrii la {t:web_prefixos}, și fiecare casă are numerele ei.
+073| Noi avem una, așa că lăsăm câmpul gol.
+074| Și alegem {t:modo_unico}, ca să iasă totul într-un fișier.
+075| Dăm nume fișierului și apăsăm {t:gerar}.
+076| Tipărește pe hârtie colorată, dacă poți. Se confundă mai greu.
+077| Taie-le și leagă-le în teancuri de 50, în ordinea numerelor.
+078| La ce e bun numărul de pe bon? La socoteli.
+079| Ține teancurile nevândute lângă bani, niciodată pe tejghea.
+080| Dacă de la 1 s-a ajuns la 312, s-au vândut 312 bonuri.
+081| La 2 euro și jumătate bucata, în casă trebuie să fie 780 de euro.
+082| Mai e a treia piesă, pentru cine plătește într-un loc și ia în altul.
+083| Revenim la lista de prețuri și coborâm la {t:web_etiquetas_titulo}.
+084| Iese o etichetă pe articol, cu imagine, nume și locul ridicării.
+085| La {c:web_etiquetas_zona}: băuturi la bar, mâncare la bucătărie.
+086| Alegem câte vrem din fiecare, iar site-ul spune câte coli ies.
+087| Nu trebuie să nimerești din prima: poți tipări și mai târziu.
+088| Dacă articolul are preț, îl poți arăta pe etichetă sau ascunde.
+089| Un meniu dă câte o etichetă pe articol, fiecare cu locul ei.
+090| Omul ia burgerul de la bucătărie și sucul de la bar.
+091| Etichetele ies grupate pe zone, gata de dat fiecărei echipe.
+092| Le descărcăm, tipărim la dimensiune reală și tăiem pe ghidaje.
+093| Înainte de deschidere, faceți o repetiție: unul cumpără, altul servește.
+094| Să vedem cum merge, cu cineva care vine flămând.
+095| Citește lista în coadă și se hotărăște înainte de casă.
+096| Vrea un meniu, 14 jetoane: două bonuri de 5 și patru de 1.
+097| Schimbă banii în bonuri și le predă pe cele pentru ce vrea să mănânce.
+098| Primește etichetele, merge la bar și la bucătărie, iar coada curge.
+099| Atenție: tăiați sau rupeți fiecare bon folosit, să nu se întoarcă.
+100| La bar și la bucătărie, etichetele primite merg într-o cutie.
+101| La final, numărându-le afli cât s-a vândut din fiecare.
+102| Socoteala asta e aur pentru cumpărăturile de la anul.
+103| Și notează primul și ultimul număr vândut în fiecare tură.
+104| Pe scurt: listă scurtă, bonuri numerotate, etichete cu locul.
+105| Fă-le în ordinea asta: bonurile și etichetele pornesc din listă.
+106| Ghidul listei de prețuri e în descriere, cu linkul de start.
+107| Dacă ai și tombolă, pe canal e un videoclip care o face cap-coadă.
+108| Petrecere frumoasă.

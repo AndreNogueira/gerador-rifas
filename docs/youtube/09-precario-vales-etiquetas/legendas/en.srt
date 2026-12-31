@@ -1,0 +1,536 @@
+1
+00:00:00,000 --> 00:00:05,096
+Saturday night, a busy stall, and the
+usual question: how much is the water?
+
+2
+00:00:05,176 --> 00:00:09,397
+The person serving cannot hear,
+adds it up and looks for change.
+
+3
+00:00:09,477 --> 00:00:12,167
+And the queue does not move.
+
+4
+00:00:12,247 --> 00:00:16,030
+In this video we fix that with
+three things made of paper.
+
+5
+00:00:16,110 --> 00:00:21,643
+A price list you can read from afar,
+numbered vouchers and pick-up labels.
+
+6
+00:00:21,723 --> 00:00:26,163
+We do it all in the Raffle Generator,
+in the browser, with no account.
+
+7
+00:00:26,243 --> 00:00:32,700
+The example is made up:
+a street party run by the neighbours.
+
+8
+00:00:33,200 --> 00:00:36,853
+Before writing prices,
+there is a decision to make.
+
+9
+00:00:36,933 --> 00:00:41,730
+Does every stall take cash,
+or does one cash desk sell tokens?
+
+10
+00:00:41,810 --> 00:00:47,368
+With cash at every stall, you need
+change and trust at every one.
+
+11
+00:00:47,448 --> 00:00:53,006
+With tokens, the money stays in one place,
+looked after by one or two people.
+
+12
+00:00:53,086 --> 00:00:58,110
+Those who serve take only vouchers.
+No change to give, and clean hands.
+
+13
+00:00:58,190 --> 00:01:02,606
+At a small party with a
+single stall, cash works fine.
+
+14
+00:01:02,686 --> 00:01:08,168
+Our party has a bar and a
+kitchen, so we choose tokens.
+
+15
+00:01:08,248 --> 00:01:13,958
+But tokens need a rule: what about the
+ones left over at the end of the night?
+
+16
+00:01:14,038 --> 00:01:19,672
+For example, refunds until a certain
+time. Decide, and write it down.
+
+17
+00:01:19,752 --> 00:01:25,082
+Buyers need to know this before
+they swap their money, not after.
+
+18
+00:01:25,162 --> 00:01:32,300
+Each token is worth 50 cents. That way,
+almost every price works out evenly.
+
+19
+00:01:32,800 --> 00:01:35,664
+We start at the top,
+in “Occasion and theme”.
+
+20
+00:01:35,744 --> 00:01:41,629
+Choose an occasion, and the site suggests
+a design and a first list of items.
+
+21
+00:01:41,709 --> 00:01:46,309
+Below is the catalogue, with
+drinks, food, sweets and games.
+
+22
+00:01:46,389 --> 00:01:50,613
+We click what we are going to sell
+and remove what we do not have.
+
+23
+00:01:50,693 --> 00:01:56,275
+Instead of hunting for an item,
+you can type its name in the search box.
+
+24
+00:01:56,355 --> 00:02:01,409
+If something is missing, we type its
+name here and add it to the list.
+
+25
+00:02:01,489 --> 00:02:07,071
+Each item has a picture. You can swap
+it for another or for your own photo.
+
+26
+00:02:07,151 --> 00:02:12,658
+A picture helps those who cannot read
+from afar, or do not speak the language.
+
+27
+00:02:12,738 --> 00:02:18,018
+Do not include everything. A short list
+can be read from the back of the queue.
+
+28
+00:02:18,098 --> 00:02:23,001
+In “Combos and menus” we put
+together items that sell together.
+
+29
+00:02:23,081 --> 00:02:27,153
+Ours has a hamburger,
+chips and a soft drink.
+
+30
+00:02:27,233 --> 00:02:31,003
+We give it a name and
+click “Add the combo”.
+
+31
+00:02:31,083 --> 00:02:36,288
+Choose one the kitchen can make quickly,
+because it will be the most popular.
+
+32
+00:02:36,368 --> 00:02:42,700
+A menu saves talking: people
+say one word instead of three.
+
+33
+00:02:43,200 --> 00:02:47,592
+Prices can come out in your
+country's currency. We want tokens.
+
+34
+00:02:47,672 --> 00:02:51,212
+We turn on “Made-up currency”
+and type its name.
+
+35
+00:02:51,292 --> 00:02:55,897
+Now we go to the list and type
+how many tokens each item costs.
+
+36
+00:02:55,977 --> 00:03:00,440
+Water is 2, a soft drink 3,
+chips 5 and a hamburger 8.
+
+37
+00:03:00,520 --> 00:03:04,415
+Added up, the menu would be
+16 tokens. We sell it for 14.
+
+38
+00:03:04,495 --> 00:03:09,313
+If several items cost the same,
+there is a shortcut: “Category price”.
+
+39
+00:03:09,393 --> 00:03:14,708
+You type it once, and every drink
+in that category gets that price.
+
+40
+00:03:14,788 --> 00:03:19,819
+Do you sell small and large cups?
+This option gives each item two prices.
+
+41
+00:03:19,899 --> 00:03:23,794
+We do not need it here,
+so we leave it off.
+
+42
+00:03:23,874 --> 00:03:28,976
+Not sure of a price yet? Leave it empty:
+you get a line to fill in by hand.
+
+43
+00:03:29,056 --> 00:03:33,945
+And one line must not be missing:
+what a token is worth in money.
+
+44
+00:03:34,025 --> 00:03:39,500
+We write it in “Footer”,
+so nobody has to ask.
+
+45
+00:03:40,000 --> 00:03:44,214
+As the title we type Street
+Party and, below it, the date.
+
+46
+00:03:44,294 --> 00:03:48,734
+In “Format”, A4 is for the
+counter and A3 is for hanging up.
+
+47
+00:03:48,814 --> 00:03:53,705
+There are also table cards,
+four to a sheet, for short lists.
+
+48
+00:03:53,785 --> 00:03:57,773
+You can change the colours
+and add your group's logo.
+
+49
+00:03:57,853 --> 00:04:03,348
+On the right you always see the
+sheet as it will print. No surprises.
+
+50
+00:04:03,428 --> 00:04:08,998
+The text grows when there are few items.
+With many, it goes into columns.
+
+51
+00:04:09,078 --> 00:04:14,721
+When you like what you see,
+click “Download PDF”.
+
+52
+00:04:15,221 --> 00:04:20,188
+There is also “Download image”,
+which is handy for the group chat.
+
+53
+00:04:20,268 --> 00:04:24,708
+That way, many people arrive already
+knowing what they will order.
+
+54
+00:04:24,788 --> 00:04:29,227
+Print one sheet, put it on the
+wall and take three steps back.
+
+55
+00:04:29,307 --> 00:04:33,973
+If you have to squint,
+remove some items or go up to A3.
+
+56
+00:04:34,053 --> 00:04:39,774
+If the party is outdoors, laminate
+the sheets. One shower ruins the ink.
+
+57
+00:04:39,854 --> 00:04:44,444
+Make a copy for each counter and
+another for the start of the queue.
+
+58
+00:04:44,524 --> 00:04:51,900
+Before selling food, also check the rules
+of the place where you hold the party.
+
+59
+00:04:52,400 --> 00:04:56,944
+With the made-up currency turned on,
+a new part has appeared here.
+
+60
+00:04:57,024 --> 00:05:01,646
+It is called “Numbered vouchers”,
+and these are our tokens on paper.
+
+61
+00:05:01,726 --> 00:05:06,583
+We type the name in the singular and
+how many tokens each slip is worth.
+
+62
+00:05:06,663 --> 00:05:11,442
+We make vouchers worth 5 tokens, which
+cost 2 euros and 50 cents at the desk.
+
+63
+00:05:11,522 --> 00:05:17,791
+We also need 1-token vouchers,
+or nobody could pay a price of 8.
+
+64
+00:05:17,871 --> 00:05:23,433
+We make these first. The 1-token
+ones come later, in the same way.
+
+65
+00:05:23,513 --> 00:05:28,919
+Change the title or colour of one kind,
+so nobody mixes them up in the dark.
+
+66
+00:05:28,999 --> 00:05:34,092
+And we add the name of the party, so they
+are not confused with other vouchers.
+
+67
+00:05:34,172 --> 00:05:38,650
+We click “Create numbered vouchers”.
+
+68
+00:05:40,150 --> 00:05:45,242
+We are in the raffle generator, with
+the voucher already set as the template.
+
+69
+00:05:45,322 --> 00:05:49,161
+This line says that 9
+vouchers fit on each A4 sheet.
+
+70
+00:05:49,241 --> 00:05:53,706
+We ask for numbers 1 to 450,
+which is exactly 50 sheets.
+
+71
+00:05:53,786 --> 00:05:58,722
+If you have two cash desks, give
+each one its own series: A and B.
+
+72
+00:05:58,802 --> 00:06:04,443
+You type it in “Prefix or series”,
+and each desk gets its own numbers.
+
+73
+00:06:04,523 --> 00:06:08,362
+We have only one, so we
+leave the field empty.
+
+74
+00:06:08,442 --> 00:06:13,064
+And we choose “Single PDF”,
+so it all comes out as a single file.
+
+75
+00:06:13,144 --> 00:06:18,954
+We name the file and
+click “Generate PDFs”.
+
+76
+00:06:20,454 --> 00:06:26,330
+Print on coloured paper, if you can.
+It is harder to mistake for anything else.
+
+77
+00:06:26,410 --> 00:06:32,613
+Cut them and hold them together
+in bundles of 50, in number order.
+
+78
+00:06:33,113 --> 00:06:37,421
+What is the number on each
+voucher for? For doing the sums.
+
+79
+00:06:37,501 --> 00:06:42,437
+And keep unsold bundles with
+the money, never on the counter.
+
+80
+00:06:42,517 --> 00:06:47,374
+If the desk started at 1 and ended
+at 312, then 312 vouchers were sold.
+
+81
+00:06:47,454 --> 00:06:53,500
+At 2 euros and 50 cents each,
+there should be 780 euros in the box.
+
+82
+00:06:54,000 --> 00:06:58,568
+Now the third piece, for when people
+pay in one place and collect in another.
+
+83
+00:06:58,648 --> 00:07:03,144
+We go back to the price list and
+scroll down to “Pick-up tickets”.
+
+84
+00:07:03,224 --> 00:07:08,579
+You get a label per item, with the
+picture, the name and where to collect it.
+
+85
+00:07:08,659 --> 00:07:13,155
+In “Where it is picked up” we say:
+drinks at the bar, food in the kitchen.
+
+86
+00:07:13,235 --> 00:07:18,089
+We choose how many of each we want,
+and the site says how many sheets that is.
+
+87
+00:07:18,169 --> 00:07:23,094
+You do not have to get it right first
+time: you can print more during the night.
+
+88
+00:07:23,174 --> 00:07:27,671
+If the item has a price, you can
+show it on the label or hide it.
+
+89
+00:07:27,751 --> 00:07:32,390
+A menu gives one label for each
+item, each with its own place.
+
+90
+00:07:32,470 --> 00:07:36,823
+The person collects the hamburger from
+the kitchen and the drink from the bar.
+
+91
+00:07:36,903 --> 00:07:41,543
+The labels come out grouped by place,
+ready to hand to each team.
+
+92
+00:07:41,623 --> 00:07:48,700
+We download the labels, print them at
+actual size and cut along the guides.
+
+93
+00:07:50,200 --> 00:07:55,427
+Before opening, rehearse with the
+team: one buys, another serves.
+
+94
+00:07:55,507 --> 00:08:00,266
+Let us see how it all works,
+with someone who arrives hungry.
+
+95
+00:08:00,346 --> 00:08:04,793
+They read the price list in the queue
+and decide before reaching the desk.
+
+96
+00:08:04,873 --> 00:08:09,710
+They want a menu, which is 14 tokens:
+two vouchers of 5 and four of 1.
+
+97
+00:08:09,790 --> 00:08:14,549
+They swap money for vouchers and hand
+over the vouchers for what they want.
+
+98
+00:08:14,629 --> 00:08:20,091
+They get the labels, go to the bar and
+the kitchen, and the queue keeps moving.
+
+99
+00:08:20,171 --> 00:08:25,554
+One precaution: cross out or tear each
+used voucher, so it does not come back.
+
+100
+00:08:25,634 --> 00:08:30,471
+At the bar and in the kitchen,
+the labels collected go into a box.
+
+101
+00:08:30,551 --> 00:08:34,608
+At the end, counting them tells you
+how much of each thing was sold.
+
+102
+00:08:34,688 --> 00:08:38,666
+That count is worth gold when
+you do next year's shopping.
+
+103
+00:08:38,746 --> 00:08:44,929
+And write down the first and
+last number sold in each shift.
+
+104
+00:08:45,429 --> 00:08:51,125
+To sum up: a short price list,
+numbered vouchers, labels with the place.
+
+105
+00:08:51,205 --> 00:08:56,900
+Make them in this order, because vouchers
+and labels come from the price list.
+
+106
+00:08:56,980 --> 00:09:01,974
+The price list guide is in the
+description, with the link to get started.
+
+107
+00:09:02,054 --> 00:09:08,140
+If your party has a raffle too, there is
+a video on the channel that covers it all.
+
+108
+00:09:08,220 --> 00:09:10,500
+Have a great party.

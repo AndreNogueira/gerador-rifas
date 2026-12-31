@@ -1,0 +1,163 @@
+# A queue that does not move
+> Table shot: a handwritten list with prices crossed out and a box of mixed coins.
+Saturday night, a busy stall, and the usual question: how much is the water?
+The person serving cannot hear, adds it up and looks for change.
+And the queue does not move.
+> Show the printed price list, a bundle of vouchers and a sheet of labels.
+In this video we fix that with three things made of paper.
+A price list you can read from afar, numbered vouchers and pick-up labels.
+> Open the price list page in the {n:app_nome}.
+We do it all in the {n:app_nome}, in the browser, with no account.
+The example is made up: a street party run by the neighbours.
+~ 2
+# Cash or tokens?
+> Sheet of paper with two columns: "cash" and "tokens".
+Before writing prices, there is a decision to make.
+Does every stall take cash, or does one cash desk sell tokens?
+With cash at every stall, you need change and trust at every one.
+With tokens, the money stays in one place, looked after by one or two people.
+Those who serve take only vouchers. No change to give, and clean hands.
+At a small party with a single stall, cash works fine.
+Our party has a bar and a kitchen, so we choose tokens.
+But tokens need a rule: what about the ones left over at the end of the night?
+For example, refunds until a certain time. Decide, and write it down.
+Buyers need to know this before they swap their money, not after.
+Each token is worth 50 cents. That way, almost every price works out evenly.
+~ 2
+# Choose the items
+> In {t:web_precario_ocasiao}, choose the street festival.
+We start at the top, in {t:web_precario_ocasiao}.
+Choose an occasion, and the site suggests a design and a first list of items.
+> Scroll through the catalogue. Untick the popcorn, tick the soup.
+Below is the catalogue, with drinks, food, sweets and games.
+We click what we are going to sell and remove what we do not have.
+> Type "Neighbour's cake" in {t:web_precario_nome_artigo} and add it.
+Instead of hunting for an item, you can type its name in the search box.
+If something is missing, we type its name here and add it to the list.
+Each item has a picture. You can swap it for another or for your own photo.
+A picture helps those who cannot read from afar, or do not speak the language.
+Do not include everything. A short list can be read from the back of the queue.
+> Section {t:web_precario_combos}: choose hamburger, chips and soft drink.
+In {t:web_precario_combos} we put together items that sell together.
+Ours has a hamburger, chips and a soft drink.
+> Type "Party menu" as the name and click {t:web_precario_combo_juntar}.
+We give it a name and click {t:web_precario_combo_juntar}.
+Choose one the kitchen can make quickly, because it will be the most popular.
+A menu saves talking: people say one word instead of three.
+~ 2
+# Set the prices in tokens
+> Section {t:web_precario_moeda}. Turn on the made-up currency and type "tokens".
+Prices can come out in your country's currency. We want tokens.
+We turn on {c:web_precario_moeda_inventada} and type its name.
+> Go up to the list of prices. Type the price of each item.
+Now we go to the list and type how many tokens each item costs.
+Water is 2, a soft drink 3, chips 5 and a hamburger 8.
+Added up, the menu would be 16 tokens. We sell it for 14.
+> Leave one item without a price and show the dash in the preview.
+If several items cost the same, there is a shortcut: {t:web_precario_preco_categoria}.
+You type it once, and every drink in that category gets that price.
+> Turn on {t:web_precario_tamanhos} and show the two columns. Turn it off again.
+Do you sell small and large cups? This option gives each item two prices.
+We do not need it here, so we leave it off.
+Not sure of a price yet? Leave it empty: you get a line to fill in by hand.
+> Type "1 token = €0.50" in the footer.
+And one line must not be missing: what a token is worth in money.
+We write it in {c:web_precario_campo_rodape}, so nobody has to ask.
+~ 2
+# Make it look good and print
+> Section {t:web_precario_aspeto}: title, subtitle, size.
+As the title we type Street Party and, below it, the date.
+> Switch between A4 and A3 in {t:web_precario_formato}.
+In {t:web_precario_formato}, A4 is for the counter and A3 is for hanging up.
+There are also table cards, four to a sheet, for short lists.
+> Change a colour and add a made-up logo.
+You can change the colours and add your group's logo.
+> Download the PDF. Put the sheet on the wall and move the camera back three metres.
+On the right you always see the sheet as it will print. No surprises.
+The text grows when there are few items. With many, it goes into columns.
+When you like what you see, click {t:web_precario_pdf}.
+~ 2
+> Click {t:web_precario_imagem} and show the picture on a phone.
+There is also {t:web_precario_imagem}, which is handy for the group chat.
+That way, many people arrive already knowing what they will order.
+Print one sheet, put it on the wall and take three steps back.
+If you have to squint, remove some items or go up to A3.
+If the party is outdoors, laminate the sheets. One shower ruins the ink.
+Make a copy for each counter and another for the start of the queue.
+Before selling food, also check the rules of the place where you hold the party.
+~ 2
+# Make the numbered vouchers
+> Back to {t:web_precario_moeda}. Zoom in on the part {t:web_vales_titulo}.
+With the made-up currency turned on, a new part has appeared here.
+It is called {t:web_vales_titulo}, and these are our tokens on paper.
+> Type "token" in {t:web_vales_singular} and 5 in the units.
+We type the name in the singular and how many tokens each slip is worth.
+We make vouchers worth 5 tokens, which cost 2 euros and 50 cents at the desk.
+We also need 1-token vouchers, or nobody could pay a price of 8.
+We make these first. The 1-token ones come later, in the same way.
+Change the title or colour of one kind, so nobody mixes them up in the dark.
+> Type the name of the party in the organisation field.
+And we add the name of the party, so they are not confused with other vouchers.
+> Click {t:web_vales_criar}. The generator opens.
+We click {t:web_vales_criar}.
+~ 3
+We are in the raffle generator, with the voucher already set as the template.
+> Point to the line that says how many fit on a sheet.
+This line says that 9 vouchers fit on each A4 sheet.
+> Step 3: 1 to 450. Choose {t:modo_unico}.
+We ask for numbers 1 to 450, which is exactly 50 sheets.
+If you have two cash desks, give each one its own series: A and B.
+You type it in {t:web_prefixos}, and each desk gets its own numbers.
+We have only one, so we leave the field empty.
+And we choose {t:modo_unico}, so it all comes out as a single file.
+> Type "Party vouchers" as the name, generate and download.
+We name the file and click {t:gerar}.
+~ 3
+Print on coloured paper, if you can. It is harder to mistake for anything else.
+Cut them and hold them together in bundles of 50, in number order.
+~ 2
+What is the number on each voucher for? For doing the sums.
+And keep unsold bundles with the money, never on the counter.
+If the desk started at 1 and ended at 312, then 312 vouchers were sold.
+At 2 euros and 50 cents each, there should be 780 euros in the box.
+~ 2
+# Labels to pick up the order
+> Go back to the price list and scroll down to {t:web_etiquetas_titulo}.
+Now the third piece, for when people pay in one place and collect in another.
+We go back to the price list and scroll down to {t:web_etiquetas_titulo}.
+You get a label per item, with the picture, the name and where to collect it.
+> In {t:web_etiquetas_zona}, type "Bar" for drinks and "Kitchen" for food.
+In {c:web_etiquetas_zona} we say: drinks at the bar, food in the kitchen.
+> Type 20 in {t:web_etiquetas_copias}. Read the line with the total.
+We choose how many of each we want, and the site says how many sheets that is.
+> Click {t:web_etiquetas_ver} and zoom in on one label.
+You do not have to get it right first time: you can print more during the night.
+If the item has a price, you can show it on the label or hide it.
+A menu gives one label for each item, each with its own place.
+The person collects the hamburger from the kitchen and the drink from the bar.
+> Click {t:web_etiquetas_pdf}. Print and cut out one sheet.
+The labels come out grouped by place, ready to hand to each team.
+We download the labels, print them at actual size and cut along the guides.
+~ 3
+# Party night
+> A table with three boxes: unsold vouchers, collected vouchers, labels.
+Before opening, rehearse with the team: one buys, another serves.
+Let us see how it all works, with someone who arrives hungry.
+They read the price list in the queue and decide before reaching the desk.
+They want a menu, which is 14 tokens: two vouchers of 5 and four of 1.
+They swap money for vouchers and hand over the vouchers for what they want.
+They get the labels, go to the bar and the kitchen, and the queue keeps moving.
+> A hand crosses out a used voucher and drops it in the collected box.
+One precaution: cross out or tear each used voucher, so it does not come back.
+At the bar and in the kitchen, the labels collected go into a box.
+At the end, counting them tells you how much of each thing was sold.
+That count is worth gold when you do next year's shopping.
+And write down the first and last number sold in each shift.
+~ 2
+> End screen: the finished price list, with room for the suggested videos.
+To sum up: a short price list, numbered vouchers, labels with the place.
+Make them in this order, because vouchers and labels come from the price list.
+The price list guide is in the description, with the link to get started.
+If your party has a raffle too, there is a video on the channel that covers it all.
+Have a great party.
+~ 8

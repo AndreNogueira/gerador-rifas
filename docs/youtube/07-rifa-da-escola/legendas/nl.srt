@@ -1,0 +1,532 @@
+1
+00:00:00,000 --> 00:00:05,455
+Zes klassen, een dagje planetarium
+en 900 euro die de school niet heeft.
+
+2
+00:00:05,535 --> 00:00:10,678
+De oudervereniging heeft vijf weken om
+dat met een loterij bijeen te halen.
+
+3
+00:00:10,758 --> 00:00:16,291
+De loten zijn niet het lastige. Lastig
+is dat zes klassen tegelijk verkopen,
+
+4
+00:00:16,371 --> 00:00:22,372
+zonder nummers of geld te verliezen en
+zonder kinderen de kas te laten doen.
+
+5
+00:00:22,452 --> 00:00:27,517
+We volgen deze loterij week per week,
+tot de trekking op de speelplaats.
+
+6
+00:00:27,597 --> 00:00:35,020
+De school is verzonnen, maar kopieer
+gerust alles: sommen, data, lijsten.
+
+7
+00:00:35,100 --> 00:00:38,665
+In de eerste week wordt niets
+geprint. Er wordt beslist.
+
+8
+00:00:38,745 --> 00:00:44,279
+Eerst: wie geeft toestemming?
+Praat meteen met de schooldirectie.
+
+9
+00:00:44,359 --> 00:00:48,799
+Dan: de vergunning.
+Vraag het bij de gemeente.
+
+10
+00:00:48,879 --> 00:00:54,340
+De regels hangen af van land en soort
+loterij, en een antwoord kan duren.
+
+11
+00:00:54,420 --> 00:00:58,423
+Komt het antwoord laat, dan wacht
+de verkoop. Nooit omgekeerd.
+
+12
+00:00:58,503 --> 00:01:04,037
+Ten derde: wie verkoopt? Hier alleen
+volwassenen: ouders, grootouders, wie wil.
+
+13
+00:01:04,117 --> 00:01:08,849
+Ten vierde: wie bewaart het geld?
+Twee mensen, nooit één alleen.
+
+14
+00:01:08,929 --> 00:01:13,223
+Dat is geen wantrouwen.
+Het beschermt wie die taak op zich neemt.
+
+15
+00:01:13,303 --> 00:01:18,545
+Ten vijfde: de prijs. We openen de
+“Lotenrekenaar” en proberen 1 euro.
+
+16
+00:01:18,625 --> 00:01:24,305
+De fiets is geschonken door een winkel.
+De andere twee prijzen kosten 80 euro.
+
+17
+00:01:24,385 --> 00:01:29,554
+Papier en inkt: nog 40.
+En 1200 loten, dat is 200 per klas.
+
+18
+00:01:29,634 --> 00:01:36,092
+Veel gezinnen helpen, dus we
+rekenen op 85 procent verkocht.
+
+19
+00:01:36,592 --> 00:01:41,396
+Dat geeft precies 900 euro.
+Genoeg voor de bus en de toegang.
+
+20
+00:01:41,476 --> 00:01:45,989
+Klopte de som niet, dan pasten
+we het hier aan, niet halverwege.
+
+21
+00:01:46,069 --> 00:01:52,020
+En als het tegenvalt? Met 120 verkochte
+loten zijn de kosten al gedekt.
+
+22
+00:01:52,100 --> 00:01:57,735
+Nu een keuze die klein lijkt
+en de trekkingsdag bepaalt.
+
+23
+00:01:57,815 --> 00:02:04,122
+De generator kan series maken:
+een letter per klas, met eigen nummers.
+
+24
+00:02:04,202 --> 00:02:09,920
+Handig om de verkoop te scheiden.
+Maar dan had elke klas een lot 1.
+
+25
+00:02:10,000 --> 00:02:14,542
+En de trekkingspagina trekt
+alleen nummers, geen letters.
+
+26
+00:02:14,622 --> 00:02:20,341
+Viel de 1, wie won er dan?
+Zes gezinnen met hetzelfde nummer.
+
+27
+00:02:20,421 --> 00:02:26,644
+Daarom één nummering van 1
+tot 1200, verdeeld in blokken.
+
+28
+00:02:26,724 --> 00:02:32,275
+Klas 1 krijgt 1 tot 200,
+klas 2 201 tot 400, enzovoort.
+
+29
+00:02:32,355 --> 00:02:37,821
+Elk nummer bestaat maar één keer.
+En het zegt meteen de klas.
+
+30
+00:02:37,901 --> 00:02:45,120
+Ligt er een lot op de speelplaats,
+dan weet je aan wie het moet.
+
+31
+00:02:45,200 --> 00:02:51,278
+In week twee maken we de loten,
+met een ontwerp van de Loterijgenerator.
+
+32
+00:02:51,358 --> 00:02:55,522
+Eén heet Escola, Portugees voor
+school, met de strook al klaar.
+
+33
+00:02:55,602 --> 00:03:00,098
+We kiezen 10 per vel:
+120 vellen in plaats van 240.
+
+34
+00:03:00,178 --> 00:03:06,506
+De titel is Planetariumloterij,
+zo weet iedereen waar het geld voor is.
+
+35
+00:03:06,586 --> 00:03:11,998
+We typen de school, de drie prijzen,
+de trekkingsdatum en de lotprijs.
+
+36
+00:03:12,078 --> 00:03:17,656
+Op het lot komt nooit de naam van
+een kind, ook niet van de verkoper.
+
+37
+00:03:17,736 --> 00:03:22,400
+Die briefjes gaan de hele stad door.
+De naam van de school volstaat.
+
+38
+00:03:22,480 --> 00:03:27,727
+We gebruiken het ontwerp en
+vragen de nummers 1 tot 1200.
+
+39
+00:03:27,807 --> 00:03:32,719
+En nu de truc die een middag scheelt:
+het maximum per bestand.
+
+40
+00:03:32,799 --> 00:03:36,797
+We typen 200, het aantal
+loten van één klas.
+
+41
+00:03:36,877 --> 00:03:41,457
+Het overzicht zegt 1200 nummers,
+6 PDF's en 120 vellen papier.
+
+42
+00:03:41,537 --> 00:03:45,701
+Zes klassen, zes bestanden.
+Elk heeft 20 vellen.
+
+43
+00:03:45,781 --> 00:03:52,856
+We geven een naam, bekijken het vel
+rustig en klikken op “Pdf's maken”.
+
+44
+00:03:55,356 --> 00:03:59,936
+Hier zijn de zes, en elke naam
+zegt welke nummers erin zitten.
+
+45
+00:04:00,016 --> 00:04:04,845
+Je kunt er elke klas een sturen,
+of alles op één plek printen.
+
+46
+00:04:04,925 --> 00:04:12,420
+Wie het ook print:
+‘Werkelijke grootte’ of 100 procent.
+
+47
+00:04:12,500 --> 00:04:17,861
+Nu nog de lijst van elke klas,
+met dezelfde nummervelden.
+
+48
+00:04:17,941 --> 00:04:22,774
+We typen 1 tot 200, noemen
+ze Klas 1 en vragen dit blad:
+
+49
+00:04:22,854 --> 00:04:24,739
+“Controleblad (PDF)”.
+
+50
+00:04:24,819 --> 00:04:30,558
+Er komt een lijst met alleen die nummers,
+met plek voor naam en contact.
+
+51
+00:04:30,638 --> 00:04:35,017
+Dan 201 tot 400, klas 2,
+en zo verder tot klas 6.
+
+52
+00:04:35,097 --> 00:04:41,988
+De loten zijn al klaar,
+dus alleen de lijst verandert.
+
+53
+00:04:42,068 --> 00:04:47,807
+Elke klas krijgt een envelop met loten,
+lijst en een blad met regels.
+
+54
+00:04:47,887 --> 00:04:50,981
+Het zijn vier regels,
+ze passen op een halve pagina.
+
+55
+00:04:51,061 --> 00:04:54,836
+Schrijf de koper meteen
+bij de verkoop op de lijst.
+
+56
+00:04:54,916 --> 00:05:00,806
+Lever elke vrijdag het geld in,
+in een dichte envelop met het bedrag erop.
+
+57
+00:05:00,886 --> 00:05:05,114
+Geef niet verkochte loten terug
+tot de dag voor de trekking.
+
+58
+00:05:05,194 --> 00:05:11,707
+En bij twijfel: vraag. Het contact
+van de organisatie staat onderaan.
+
+59
+00:05:11,787 --> 00:05:15,863
+De lijsten bevatten contactgegevens.
+Berg ze goed op.
+
+60
+00:05:15,943 --> 00:05:21,520
+Na de trekking en de uitreiking
+van de prijzen vernietig je ze.
+
+61
+00:05:21,600 --> 00:05:26,866
+De volgende twee weken wordt verkocht.
+Een affiche aan de ingang helpt veel.
+
+62
+00:05:26,946 --> 00:05:31,830
+De site maakt ook affiches,
+met dezelfde prijzen en datum.
+
+63
+00:05:31,910 --> 00:05:37,558
+Spreek af waar er verkocht mag worden:
+aan de poort, op het feest, ouderavond.
+
+64
+00:05:37,638 --> 00:05:42,217
+Op vrijdag telt de vereniging de
+enveloppen en werkt ze een bord bij.
+
+65
+00:05:42,297 --> 00:05:47,716
+Het bord toont wat nog ontbreekt,
+niet welke klas het meest verkocht.
+
+66
+00:05:47,796 --> 00:05:52,604
+Het doel is dat iedereen naar het
+planetarium gaat, geen wedstrijd.
+
+67
+00:05:52,684 --> 00:05:57,950
+Na de eerste week staat klas 3
+stil, en klas 1 is uitverkocht.
+
+68
+00:05:58,030 --> 00:06:01,922
+Loten van de ene envelop
+naar de andere? Nee.
+
+69
+00:06:02,002 --> 00:06:06,962
+Wisselen nummers van klas,
+dan weet niemand wie ervoor instaat.
+
+70
+00:06:07,042 --> 00:06:12,156
+Beter helpt klas 1 de loten van
+klas 3 verkopen, op dezelfde lijst.
+
+71
+00:06:12,236 --> 00:06:18,620
+Na de tweede week moeten alleen
+de laatste loten nog weg.
+
+72
+00:06:18,700 --> 00:06:23,272
+De dag voor de trekking komen de
+enveloppen terug. Tijd om af te sluiten.
+
+73
+00:06:23,352 --> 00:06:28,457
+Klas 1 en 4 verkochten alles.
+De andere vier brachten loten terug.
+
+74
+00:06:28,537 --> 00:06:33,872
+We noteren de overgebleven
+nummers in blokken en tellen: 150.
+
+75
+00:06:33,952 --> 00:06:38,447
+Er zijn dus 1050 verkocht.
+Eens zien of het geld hetzelfde zegt.
+
+76
+00:06:38,527 --> 00:06:44,014
+Bij “Contante verkoop afstemmen”
+vullen we prijs, verkocht en kas in.
+
+77
+00:06:44,094 --> 00:06:48,666
+Het klopt: 1050 euro.
+Na 120 kosten blijft 930 over.
+
+78
+00:06:48,746 --> 00:06:51,869
+De uitstap is betaald, met 30 euro over.
+
+79
+00:06:51,949 --> 00:06:56,673
+De lijst van niet verkochte
+loten hangt uit vóór de trekking.
+
+80
+00:06:56,753 --> 00:07:02,520
+Zo kan niemand zeggen dat er
+achteraf een nummer uit is gehaald.
+
+81
+00:07:02,600 --> 00:07:08,085
+De dag is er. Op de speelplaats:
+een laptop, een box en veel volk.
+
+82
+00:07:08,165 --> 00:07:12,202
+We openen de pagina “Trekking”
+en typen 1 tot 1200.
+
+83
+00:07:12,282 --> 00:07:16,243
+Bij “Nummers overslaan” zetten
+we de 150 die niemand kocht.
+
+84
+00:07:16,323 --> 00:07:21,503
+We beginnen met de derde prijs en
+eindigen met de eerste, de fiets.
+
+85
+00:07:21,583 --> 00:07:26,611
+Drie momenten, één per prijs.
+Dus zetten we deze optie aan:
+
+86
+00:07:26,691 --> 00:07:29,889
+“Meerdere prijzen,
+elk met een eigen code”.
+
+87
+00:07:29,969 --> 00:07:35,149
+De school koos drie tijdstippen: vier uur,
+tien over vier en tien voor half vijf.
+
+88
+00:07:35,229 --> 00:07:40,486
+Om vier uur stipt halen we de
+code bij drand, een openbare bron.
+
+89
+00:07:40,566 --> 00:07:45,518
+Niemand op school kiest die code,
+en niemand kende hem op voorhand.
+
+90
+00:07:45,598 --> 00:07:52,053
+We trekken, en de site leest het
+nummer hardop voor aan iedereen.
+
+91
+00:07:53,553 --> 00:07:58,123
+Om tien over vier voegen we een
+prijs toe, met een nieuwe code.
+
+92
+00:07:58,203 --> 00:08:02,088
+Het eerste nummer blijft,
+en het tweede komt eruit.
+
+93
+00:08:02,168 --> 00:08:06,870
+Een lot dat al won,
+komt er niet nog eens uit.
+
+94
+00:08:07,370 --> 00:08:13,084
+Om tien voor half vijf hetzelfde
+voor de fiets. Iedereen wordt stil.
+
+95
+00:08:13,164 --> 00:08:17,582
+Aan het nummer zien we de klas,
+en haar lijst zegt wie we moeten bellen.
+
+96
+00:08:17,662 --> 00:08:22,385
+Noem in het openbaar alleen het nummer.
+De naam is aan de winnaar.
+
+97
+00:08:22,465 --> 00:08:27,569
+En zeg tot wanneer de prijs kan
+worden opgehaald, zoals in de regels.
+
+98
+00:08:27,649 --> 00:08:31,914
+Kopieer dan de link naar de trekking
+en stuur hem naar de gezinnen.
+
+99
+00:08:31,994 --> 00:08:36,412
+Wie niet kon komen, herhaalt ze
+thuis en ziet dezelfde nummers.
+
+100
+00:08:36,492 --> 00:08:43,020
+Voeg een regel toe met het opgehaalde
+totaal. Gezinnen weten dat graag.
+
+101
+00:08:43,100 --> 00:08:47,347
+Ga je voor je school een loterij doen?
+Maak een foto van deze kalender.
+
+102
+00:08:47,427 --> 00:08:51,816
+Week 1: toestemming, vergunning,
+prijs en wie het geld bewaart.
+
+103
+00:08:51,896 --> 00:08:56,427
+Week 2: loten met één nummering,
+en een envelop per klas.
+
+104
+00:08:56,507 --> 00:09:00,612
+Week 3 en 4: verkopen,
+en elke vrijdag het geld tellen.
+
+105
+00:09:00,692 --> 00:09:05,010
+Week 5: teruggeven, controleren,
+de rest uithangen en trekken.
+
+106
+00:09:05,090 --> 00:09:09,195
+De gids voor scholen, met meer
+tips, staat in de beschrijving.
+
+107
+00:09:09,275 --> 00:09:13,400
+Veel succes met je loterij,
+en veel plezier in het planetarium.

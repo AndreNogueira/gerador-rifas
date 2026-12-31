@@ -1,0 +1,118 @@
+001| Gece on bir ve sayman parayı üçüncü kez sayıyor.
+002| Kasada 801 euro olmalıydı. 789 var.
+003| On iki euro eksik ve salonda on iki satıcı var.
+004| Kim yanıldı? Bir dakikadan kısa sürede bulacağız.
+005| Bu yalnızca iş ilk satıştan önce yapıldığı için mümkün.
+006| Liste hazırlamayı, bilet dağıtmayı ve kasa kapatmayı göreceksiniz.
+007| Örnek hayali: bir paten kulübü ödünç vermek için paten almak istiyor.
+008| Tanesi 1,50 euroluk 600 bilet ve on iki satıcı var.
+009| Paylaştırmayla başlayın. 600 bilet 12 kişiye: kişi başı 50.
+010| Biletleri rastgele vermeyin. Hep art arda numaralar verin.
+011| Art arda olunca kimin ne aldığını bir satır anlatır.
+012| {n:app_nome} bunu tek bir alanla sizin yerinize böler.
+013| {t:max_ficheiro} alanına 50 yazıyoruz.
+014| Özet artık 12 PDF diyor. Kişi başı bir dosya.
+015| İlki 1-50, ikincisi 51-100 ve böyle 600'e kadar.
+016| Oluşturup basıyor ve on iki koçan yapıyoruz.
+017| Şimdi en önemli kâğıt, onu da oluşturucu hazırlıyor.
+018| {t:web_entrega_por_bloco} alanına 50 yazıp şu düğmeye basın:
+019| {t:web_folha_entrega}.
+020| Koçan başına bir satır çıkar, ilk ve son numarayla.
+021| Satıcı, tarih, satılan, iade edilen ve paraf için yer de var.
+022| Koçanı alan paraf atar, geri getirdiği de yazılır.
+023| Bir çekiliş için çok gibi görünür. Gece on birde teşekkür edersiniz.
+024| Biri hepsini satıp daha isterse? Yandakinin koçanından almayın.
+025| Satmayı bırakandan bir koçan geri alın ve değişikliği imzalayın.
+026| Böylece her numaranın her an tek bir sorumlusu olur.
+027| Satıcıya kendi listesi gerekir. Oluşturucu bunu şu düğmeyle yapar:
+028| {t:web_folha_controlo}.
+029| Bilet başına bir satır: ad, iletişim ve ödeme için yer.
+030| Tüm listeyi isterseniz 600 numaranın hepsi art arda gelir.
+031| Tek bir koçanın listesi için düğmeden önce numaraları değiştirin.
+032| 1'den 50'ye iki sayfa çıkar: her birine 36 satır sığar.
+033| Sonra 51-100, son koçana kadar. On iki kez.
+034| Sonda 1-600'e geri dönün, sonra yanılmayın.
+035| Her listeyi koçanına iliştirin. İkisi hep birlikte gezer.
+036| Yalnız gerekeni yazdırın: bir ad ve bir iletişim, o kadar.
+037| Satış bilgisayarlı bir masada yapılıyorsa başka yol var.
+038| {c:web_exportar_csv} düğmesi aynı listeyi Excel ya da Calc için verir.
+039| Bilet başına satır var; ad, iletişim ve ödeme sütunları boş.
+040| Her satışta bir satır doldurup ödeme sütununa x koyun.
+041| İyi yanı süzme: iki tıkla ödemeyenleri görürsünüz.
+042| Tek bir yol seçin. İki liste hep farklı çıkar.
+043| Bir kişi yazar, öbürleri ona sorar.
+044| Satışa çıkmadan bozuk parayı sayıp tutarı yazın.
+045| O para çekilişin değil. Ayırmazsanız hesap hiç tutmaz.
+046| Satış anında hareketlerin sırası önemli.
+047| Önce para, sonra listedeki satır, en son bilet.
+048| Bileti önce koparan satırı yazmayı unutur.
+049| Koçanda, giden biletle aynı numara kalır.
+050| İkinci kanıt bu: liste ıslanırsa koçanlar anlatır.
+051| Peki biri “yarın öderim” derse? Hep olur.
+052| Adı yazın, ödemeyi boş bırakın ve bileti siz tutun.
+053| Numaranın cumartesiye kadar ayrıldığını, sonra satışa döneceğini söyleyin.
+054| Bilet ancak para el değiştirince el değiştirir.
+055| Bu cümleyi aklınızda tutun. Gece on birde lazım olacak.
+056| Bazı alıcılar bileti kaybeder ya da numarasını unutur.
+057| Onlar için oluşturucu mesaj yazar. Düğmesi şu:
+058| {t:web_msg_comprador_botao}.
+059| Bilet numarasını, adı ve çekiliş zamanını yazın.
+060| Altta gönderilmeye hazır metin çıkar.
+061| Mesaj yazılı WhatsApp'ı açan düğme: {t:web_msg_comprador_whatsapp}.
+062| Kişiyi siz seçer, gönder düğmesine siz basarsınız.
+063| Oluşturucu adı da numarayı da saklamaz, kendiliğinden bir şey göndermez.
+064| Parayı aldıktan sonra gönderin, çünkü metin biletin onaylandığını söyler.
+065| Hesabı sona bırakmayın. Haftada bir gün belirleyin.
+066| O gün herkes parayı getirir, kaç bilet sattığını söyler.
+067| İki kişi sırayla saysın, tutarı yüksek sesle söylemeden.
+068| İkisi aynı sayıyı bulursa sayım tamamdır.
+069| Hesap {t:web_calculadora} sayfasında, biraz aşağıda yapılır.
+070| Bölümün adı {t:web_reconciliar_titulo}.
+071| Diyelim biri 1,50'den 20 bilet sattı ve 30 euro getirdi.
+072| Üç değeri yazıyoruz, sayfa yanıtlıyor: tutuyor.
+073| Para eksik ya da fazlaysa sayfa ne kadar olduğunu hemen söyler.
+074| Fazlalık da hatadır: çoğu zaman yazılmamış bir satıştır.
+075| Para, üstünde tarih ve tutar yazan bir zarfa girer.
+076| Böylece bir hata hiçbir zaman yedi günden eski olmaz.
+077| Yedi günlük hata hatırlanır. İki aylık hata hatırlanmaz.
+078| Çekilişten bir gün önce satılmış satılmamış tüm koçanlar döner.
+079| Önce satılmayan biletleri sayın: kulüpte 66 tane.
+080| 600 vardı, 66 kaldı, demek 534 satıldı.
+081| Kalan numaraları yazın. Art arda olanlar aralık yazılır.
+082| Bozulan biletleri de ekleyin, onlar iptaldir.
+083| Ödeme sözü verilenler? Ya bugün ödenir ya da girmez.
+084| Buna önceden karar verip satıcılara söyleyin. Sonradan karar haksızlık olur.
+085| Bu liste çekiliş sayfasındaki {t:web_saltar} alanına gider.
+086| Çekmeden önce herkese gösterin, sonra ellemeyin.
+087| Listeyi bilgisayarda doldurduysanız kestirme var:
+088| {t:web_sorteio_lista}.
+089| Dosyayı açıp ödemesi dolu satırları seçin.
+090| Çekilişe yalnız ödenen biletler girer, adlar cihazınızda kalır.
+091| Kasaya dönelim. Tanesi 1,50 eurodan 534 bilet.
+092| Hesaplayıcıya 534 satış ve eldeki 789 euroyu yazıyoruz.
+093| 801 euro olmalıydı. Sayfa 12 eksik diyor.
+094| On iki euro sekiz bilet demek.
+095| Artık para aramıyoruz. Bir listede sekiz satır arıyoruz.
+096| Son hafta telaştan kimse koçan koçan hesap yapmadı.
+097| Şimdi teslim çizelgesiyle yapıyoruz.
+098| Her koçanda: 50 eksi iadeler, çarpı 1,50 euro.
+099| Sonuç o kişinin zarfındakiyle aynıysa sıradakine geçilir.
+100| On bir koçan tutuyor. Yedincisi, 301-350, tutmuyor.
+101| 50 biletin hepsi satılmış, 75 euro getirmeliydi. 63 getirmiş.
+102| Listesini açıyoruz: adı olan ama işareti olmayan sekiz satır.
+103| Bunlar “yarın öderim” diyenlerin sekiz bileti.
+104| Kimse para almadı. Biri nazik davranıp
+105| parayı almadan biletleri vermiş.
+106| Sekiz telefon, kasa çekilişten önce denkleşir.
+107| Listeler olmasa on iki kişiye şüphe düşerdi.
+108| Listelerle yalnızca arkadaşça bir konuşma ve gelecek için bir ders.
+109| Ödülleri verdikten sonra dört sayılık bir son kâğıt hazırlayın.
+110| Satılan bilet, alınan para, masraflar ve kalan.
+111| Bu kâğıt herkese gösterilir, seneye de çok yardımcı olur.
+112| Listelerde ise ad ve iletişim var. Gerek kalmayınca yok edin.
+113| Derneğiniz belge saklamak zorundaysa ne kadar süre olduğunu sorun.
+114| Özetle: kişi başı bir koçan ve bir liste, hep art arda numaralar.
+115| Önce para, sonra satır, en son bilet.
+116| Her hafta hesap, çekilişten önce de kalanların listesi.
+117| Oluşturucu ve hesaplayıcı bağlantıları açıklamada.
+118| Bol satışlar, kasanız ilk seferde tutsun.

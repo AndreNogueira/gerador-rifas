@@ -1,0 +1,522 @@
+1
+00:00:00,000 --> 00:00:05,455
+Šest tříd, výlet do planetária
+a 900 eur, které škola nemá.
+
+2
+00:00:05,535 --> 00:00:10,678
+Sdružení rodičů má pět týdnů,
+aby je získalo tombolou.
+
+3
+00:00:10,758 --> 00:00:16,291
+Těžké nejsou losy. Těžké je,
+že prodává šest tříd najednou,
+
+4
+00:00:16,371 --> 00:00:22,372
+a přitom neztratit čísla ani
+peníze a nenechat pokladnu dětem.
+
+5
+00:00:22,452 --> 00:00:27,517
+Projdeme tombolu týden po týdnu
+až k losování na školním dvoře.
+
+6
+00:00:27,597 --> 00:00:35,020
+Škola je vymyšlená, ale můžete opsat
+všechno: počty, termíny i seznamy.
+
+7
+00:00:35,100 --> 00:00:38,665
+První týden se nic netiskne. Rozhoduje se.
+
+8
+00:00:38,745 --> 00:00:44,279
+Zaprvé: kdo to povolí? Hned na
+začátku mluvte s vedením školy.
+
+9
+00:00:44,359 --> 00:00:48,799
+Zadruhé: povolení. Zeptejte se na obci.
+
+10
+00:00:48,879 --> 00:00:54,340
+Pravidla se liší podle země a
+typu tomboly a odpověď může trvat.
+
+11
+00:00:54,420 --> 00:00:58,423
+Když se odpověď zdrží,
+prodej počká. Nikdy naopak.
+
+12
+00:00:58,503 --> 00:01:04,037
+Zatřetí: kdo prodává? Jen dospělí:
+rodiče, prarodiče, kdo chce.
+
+13
+00:01:04,117 --> 00:01:08,849
+Začtvrté: kdo drží peníze?
+Dva lidé, nikdy jeden sám.
+
+14
+00:01:08,929 --> 00:01:13,223
+Není to nedůvěra. Chrání
+to toho, kdo se toho ujme.
+
+15
+00:01:13,303 --> 00:01:18,545
+Zapáté: cena. Otevřeme „Kalkulátor
+tomboly“ a zkusíme 1 euro.
+
+16
+00:01:18,625 --> 00:01:24,305
+Kolo darovala prodejna.
+Další dvě ceny stojí 80 eur.
+
+17
+00:01:24,385 --> 00:01:29,554
+Papír a inkoust dalších 40.
+A 1200 losů, tedy 200 na třídu.
+
+18
+00:01:29,634 --> 00:01:36,092
+Pomáhá hodně rodin,
+tak počítáme s prodejem 85 procent.
+
+19
+00:01:36,592 --> 00:01:41,396
+To dá přesně 900 eur.
+Na autobus i vstupné.
+
+20
+00:01:41,476 --> 00:01:45,989
+Kdyby to nevyšlo, změní se
+to teď, ne uprostřed prodeje.
+
+21
+00:01:46,069 --> 00:01:52,020
+A když to nepůjde? Se 120 prodanými
+losy jsou náklady zaplacené.
+
+22
+00:01:52,100 --> 00:01:57,735
+Teď volba, která vypadá drobně,
+a přitom rozhodne o losování.
+
+23
+00:01:57,815 --> 00:02:04,122
+Generátor umí série: písmeno pro
+každou třídu a vlastní čísla.
+
+24
+00:02:04,202 --> 00:02:09,920
+Skvělé pro oddělení prodeje.
+Ale každá třída by měla los 1.
+
+25
+00:02:10,000 --> 00:02:14,542
+A stránka losování losuje
+jen čísla, ne písmena.
+
+26
+00:02:14,622 --> 00:02:20,341
+Padne-li 1, kdo vyhrál?
+Šest rodin se stejným číslem v ruce.
+
+27
+00:02:20,421 --> 00:02:26,644
+Proto jediné číslování od 1
+do 1200, rozdělené na úseky.
+
+28
+00:02:26,724 --> 00:02:32,275
+Třída 1 má 1 až 200,
+třída 2 201 až 400 a tak dál.
+
+29
+00:02:32,355 --> 00:02:37,821
+Každé číslo existuje jen jednou.
+A hned z něj poznáte třídu.
+
+30
+00:02:37,901 --> 00:02:45,120
+Najde-li se los na dvoře,
+víte, komu ho vrátit.
+
+31
+00:02:45,200 --> 00:02:51,278
+Ve druhém týdnu uděláme losy s návrhem,
+který nabízí Generátor tomboly.
+
+32
+00:02:51,358 --> 00:02:55,522
+Jeden se jmenuje Escola, portugalsky
+škola, a útržek už má na místě.
+
+33
+00:02:55,602 --> 00:03:00,098
+Zvolíme 10 na list: 120 listů místo 240.
+
+34
+00:03:00,178 --> 00:03:06,506
+Název je Tombola na planetárium,
+ať každý ví, na co peníze jsou.
+
+35
+00:03:06,586 --> 00:03:11,998
+Napíšeme školu, tři ceny,
+datum losování a cenu losu.
+
+36
+00:03:12,078 --> 00:03:17,656
+Na los nikdy nepatří
+jméno dítěte ani prodejce.
+
+37
+00:03:17,736 --> 00:03:22,400
+Tyhle papírky kolují po celém
+městě. Stačí jméno školy.
+
+38
+00:03:22,480 --> 00:03:27,727
+Použijeme návrh a zadáme
+čísla od 1 do 1200.
+
+39
+00:03:27,807 --> 00:03:32,719
+A teď trik, který ušetří
+odpoledne: maximum na soubor.
+
+40
+00:03:32,799 --> 00:03:36,797
+Napíšeme 200, tolik losů má jedna třída.
+
+41
+00:03:36,877 --> 00:03:41,457
+Souhrn říká: 1200 čísel,
+6 PDF a 120 listů papíru.
+
+42
+00:03:41,537 --> 00:03:45,701
+Šest tříd, šest souborů.
+Každý má 20 listů.
+
+43
+00:03:45,781 --> 00:03:52,856
+Pojmenujeme je, v klidu zkontrolujeme
+list a klikneme na „Vytvořit PDF“.
+
+44
+00:03:55,356 --> 00:03:59,936
+Tady je všech šest a každý
+název říká, jaká má čísla.
+
+45
+00:04:00,016 --> 00:04:04,845
+Můžete poslat každé třídě jeden,
+nebo vše vytisknout na jednom místě.
+
+46
+00:04:04,925 --> 00:04:12,420
+Ať tiskne kdokoli:
+„Skutečná velikost“ nebo 100 procent.
+
+47
+00:04:12,500 --> 00:04:17,861
+Zbývá seznam pro každou třídu,
+se stejnými poli s čísly.
+
+48
+00:04:17,941 --> 00:04:22,774
+Napíšeme 1 až 200, nazveme ho
+Třída 1 a chceme tento list:
+
+49
+00:04:22,854 --> 00:04:24,739
+„Kontrolní list (PDF)“.
+
+50
+00:04:24,819 --> 00:04:30,558
+Vyjede seznam jen s čísly té třídy,
+s místem na jméno a kontakt.
+
+51
+00:04:30,638 --> 00:04:35,017
+Pak 201 až 400, třída 2,
+a tak dál až po třídu 6.
+
+52
+00:04:35,097 --> 00:04:41,988
+Losy už jsou hotové,
+mění se tedy jen seznam.
+
+53
+00:04:42,068 --> 00:04:47,807
+Každá třída dostane obálku s losy,
+seznamem a listem s pravidly.
+
+54
+00:04:47,887 --> 00:04:50,981
+Pravidla jsou čtyři a
+vejdou se na půl stránky.
+
+55
+00:04:51,061 --> 00:04:54,836
+Kupujícího zapsat do
+seznamu hned při prodeji.
+
+56
+00:04:54,916 --> 00:05:00,806
+Každý pátek odevzdat peníze
+v zalepené obálce s částkou.
+
+57
+00:05:00,886 --> 00:05:05,114
+Neprodané losy vrátit
+nejpozději den před losováním.
+
+58
+00:05:05,194 --> 00:05:11,707
+A když si nejste jistí, ptejte se.
+Kontakt na pořadatele je dole na listu.
+
+59
+00:05:11,787 --> 00:05:15,863
+V seznamech jsou kontakty lidí.
+Mějte je pod zámkem.
+
+60
+00:05:15,943 --> 00:05:21,520
+Po losování a předání cen je zničte.
+
+61
+00:05:21,600 --> 00:05:26,866
+Další dva týdny se prodává.
+Plakát u vchodu hodně pomůže.
+
+62
+00:05:26,946 --> 00:05:31,830
+Web dělá i plakáty,
+se stejnými cenami a datem.
+
+63
+00:05:31,910 --> 00:05:37,558
+Domluvte se se školou, kde se smí
+prodávat: u brány, na akci, na schůzce.
+
+64
+00:05:37,638 --> 00:05:42,217
+V pátek sdružení sečte
+obálky a doplní nástěnku.
+
+65
+00:05:42,297 --> 00:05:47,716
+Nástěnka ukazuje, kolik chybí,
+ne která třída prodala nejvíc.
+
+66
+00:05:47,796 --> 00:05:52,604
+Jde o to, aby jeli všichni, ne o závody.
+
+67
+00:05:52,684 --> 00:05:57,950
+Po prvním týdnu třída 3
+stojí a třída 1 vyprodala.
+
+68
+00:05:58,030 --> 00:06:01,922
+Přesunout losy z jedné
+obálky do druhé? Ne.
+
+69
+00:06:02,002 --> 00:06:06,962
+Když čísla změní třídu,
+nikdo neví, kdo za ně odpovídá.
+
+70
+00:06:07,042 --> 00:06:12,156
+Lépe ať třída 1 pomůže prodávat
+losy trojky, na stejném seznamu.
+
+71
+00:06:12,236 --> 00:06:18,620
+Po druhém týdnu už zbývá
+prodat jen poslední losy.
+
+72
+00:06:18,700 --> 00:06:23,272
+Den před losováním se vrátí
+obálky. Je čas uzavřít.
+
+73
+00:06:23,352 --> 00:06:28,457
+Třídy 1 a 4 prodaly vše.
+Ostatní čtyři vrátily losy.
+
+74
+00:06:28,537 --> 00:06:33,872
+Zbylá čísla zapíšeme po
+úsecích a spočítáme: 150.
+
+75
+00:06:33,952 --> 00:06:38,447
+Prodalo se tedy 1050. Uvidíme,
+jestli peníze říkají totéž.
+
+76
+00:06:38,527 --> 00:06:44,014
+Do „Vyúčtování tržby v hotovosti“
+zadáme cenu, prodané losy a pokladnu.
+
+77
+00:06:44,094 --> 00:06:48,666
+Sedí to: 1050 eur.
+Po 120 nákladech zbývá 930.
+
+78
+00:06:48,746 --> 00:06:51,869
+Výlet je zaplacený a 30 eur zbývá.
+
+79
+00:06:51,949 --> 00:06:56,673
+Seznam neprodaných losů
+visí před losováním.
+
+80
+00:06:56,753 --> 00:07:02,520
+Nikdo pak neřekne, že někdo
+číslo vyřadil dodatečně.
+
+81
+00:07:02,600 --> 00:07:08,085
+Je tu ten den. Na dvoře notebook,
+reproduktor a spousta lidí.
+
+82
+00:07:08,165 --> 00:07:12,202
+Otevřeme stránku „Losování“
+a zadáme od 1 do 1200.
+
+83
+00:07:12,282 --> 00:07:16,243
+Do pole „Přeskočit čísla“ dáme
+150 losů, které nikdo nekoupil.
+
+84
+00:07:16,323 --> 00:07:21,503
+Začneme třetí cenou a
+skončíme první, kolem.
+
+85
+00:07:21,583 --> 00:07:26,611
+Tři chvíle, jedna na každou cenu.
+Proto zapneme tuto volbu:
+
+86
+00:07:26,691 --> 00:07:29,889
+„Více cen, každá s vlastním kódem“.
+
+87
+00:07:29,969 --> 00:07:35,149
+Škola oznámila tři časy: čtyři,
+čtyři deset a čtyři dvacet.
+
+88
+00:07:35,229 --> 00:07:40,486
+Přesně ve čtyři získáme kód
+z drand, veřejného zdroje.
+
+89
+00:07:40,566 --> 00:07:45,518
+Ten kód nikdo ze školy nevybírá
+a předem ho nikdo neznal.
+
+90
+00:07:45,598 --> 00:07:52,053
+Losujeme a web číslo přečte
+nahlas pro celý dvůr.
+
+91
+00:07:53,553 --> 00:07:58,123
+Ve čtyři deset přidáme cenu s novým kódem.
+
+92
+00:07:58,203 --> 00:08:02,088
+První číslo zůstane a padne druhé.
+
+93
+00:08:02,168 --> 00:08:06,870
+Los, který už vyhrál, podruhé nepadne.
+
+94
+00:08:07,370 --> 00:08:13,084
+Ve čtyři dvacet totéž pro
+kolo. Celý dvůr ztichne.
+
+95
+00:08:13,164 --> 00:08:17,582
+Podle čísla známe třídu a
+její seznam řekne, komu volat.
+
+96
+00:08:17,662 --> 00:08:22,385
+Nahlas říkejte jen číslo.
+O jméně rozhodne výherce.
+
+97
+00:08:22,465 --> 00:08:27,569
+A řekněte, do kdy si lze cenu
+vyzvednout, jak stojí v pravidlech.
+
+98
+00:08:27,649 --> 00:08:31,914
+Pak zkopírujte odkaz na
+losování a pošlete ho rodinám.
+
+99
+00:08:31,994 --> 00:08:36,412
+Kdo nemohl přijít, zopakuje si
+ho doma a uvidí stejná čísla.
+
+100
+00:08:36,492 --> 00:08:43,020
+Přidejte řádek s vybranou částkou.
+Rodiny to chtějí vědět.
+
+101
+00:08:43,100 --> 00:08:47,347
+Chystáte tombolu ve své škole?
+Vyfoťte si tento kalendář.
+
+102
+00:08:47,427 --> 00:08:51,816
+Týden 1: souhlas, povolení,
+cena a kdo drží peníze.
+
+103
+00:08:51,896 --> 00:08:56,427
+Týden 2: losy s jedním číslováním
+a obálka pro každou třídu.
+
+104
+00:08:56,507 --> 00:09:00,612
+Týdny 3 a 4: prodávat a
+každý pátek počítat peníze.
+
+105
+00:09:00,692 --> 00:09:05,010
+Týden 5: vrátit, zkontrolovat,
+vyvěsit zbytek a losovat.
+
+106
+00:09:05,090 --> 00:09:09,195
+Návod pro školy s dalšími
+radami je v popisku.
+
+107
+00:09:09,275 --> 00:09:13,400
+Ať se tombola vydaří a
+užijte si planetárium.

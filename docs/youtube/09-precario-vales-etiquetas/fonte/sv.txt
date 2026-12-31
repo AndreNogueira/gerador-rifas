@@ -1,0 +1,108 @@
+001| Lördagskväll, fullt vid ståndet och samma fråga: vad kostar vattnet?
+002| Den som serverar hör inte, räknar i huvudet och letar växel.
+003| Och under tiden står kön still.
+004| I den här videon löser vi det med tre saker av papper.
+005| En prislista som syns på håll, numrerade biljetter och hämtningsetiketter.
+006| Allt i appen {n:app_nome}, i webbläsaren, utan konto.
+007| Exemplet är påhittat: en kvartersfest som grannarna ordnar.
+008| Innan vi skriver priser behöver ett val göras.
+009| Tar varje stånd pengar, eller säljer en kassa marker?
+010| Med pengar i varje stånd behövs växel och tillit överallt.
+011| Med marker ligger pengarna på ett ställe, hos en eller två personer.
+012| Den som serverar tar bara emot biljetter. Ingen växel, rena händer.
+013| På en liten fest med ett enda stånd går det bra med pengar.
+014| Vår fest har bar och kök, så vi väljer marker.
+015| Men marker kräver en regel: vad händer med dem som blir över?
+016| Till exempel: lämna tillbaka i kassan till en viss tid. Bestäm och skriv ner.
+017| Köparen måste veta det innan hen växlar, inte efter.
+018| Varje mark är värd 50 cent. Då går nästan alla priser jämnt ut.
+019| Vi börjar högst upp, i {t:web_precario_ocasiao}.
+020| Välj en fest, så föreslår sidan design och en första lista.
+021| Under finns katalogen med dryck, mat, godis och lekar.
+022| Vi klickar på det vi säljer och tar bort det vi inte har.
+023| I stället för att leta kan du skriva namnet i sökrutan.
+024| Saknas något skriver vi namnet här och lägger till det.
+025| Varje vara har en bild, som du kan byta mot en annan eller ett eget foto.
+026| En bild hjälper den som inte ser bra eller inte kan språket.
+027| Ta inte med allt. En kort lista kan läsas längst bak i kön.
+028| I {t:web_precario_combos} lägger vi ihop saker som säljs tillsammans.
+029| Vår har hamburgare, pommes och läsk.
+030| Vi ger den ett namn och klickar på {t:web_precario_combo_juntar}.
+031| Välj en som går snabbt i köket, för den kommer att beställas mest.
+032| En meny sparar prat: ett ord i stället för tre.
+033| Priserna kan vara i ditt lands valuta. Vi vill ha marker.
+034| Vi slår på {c:web_precario_moeda_inventada} och skriver namnet.
+035| Nu skriver vi i listan hur många marker varje vara kostar.
+036| Vatten 2, läsk 3, pommes 5 och hamburgare 8.
+037| Tillsammans vore menyn 16 marker. Vi säljer den för 14.
+038| Kostar flera varor lika finns en genväg: {t:web_precario_preco_categoria}.
+039| Skriv en gång, så får alla drycker i kategorin det priset.
+040| Små och stora muggar? Det här valet ger varje vara två priser.
+041| Det behöver vi inte här, så vi låter det vara av.
+042| Vet du inte priset än? Lämna tomt: det blir en linje att skriva på.
+043| Och en rad får inte saknas: vad en mark är värd i pengar.
+044| Vi skriver den i {c:web_precario_campo_rodape}, så ingen behöver fråga.
+045| Som titel skriver vi Kvartersfest, och under det datumet.
+046| I {t:web_precario_formato}: A4 till disken, A3 att hänga upp.
+047| Det finns även bordskort, fyra per ark, för korta listor.
+048| Du kan byta färger och lägga till föreningens logotyp.
+049| Till höger ser du alltid arket som det blir. Inga överraskningar.
+050| Få varor ger stor text, många ger spalter.
+051| När du gillar det du ser, klicka på {t:web_precario_pdf}.
+052| Det finns även {t:web_precario_imagem}, bra att skicka till gruppen.
+053| Då vet många redan när de kommer vad de ska beställa.
+054| Skriv ut ett ark, sätt upp det och ta tre steg bakåt.
+055| Måste du kisa, ta bort varor eller gå upp till A3.
+056| Utomhus? Laminera arken. En skur förstör bläcket.
+057| Gör en kopia till varje disk och en till början av kön.
+058| Innan du säljer mat, kolla även reglerna på festplatsen.
+059| Med påhittad valuta påslagen dök en ny del upp här.
+060| Den heter {t:web_vales_titulo}, våra marker på papper.
+061| Vi skriver namnet i singular och hur många marker varje lapp är värd.
+062| Vi gör biljetter om 5 marker, som kostar 2,50 euro i kassan.
+063| Vi behöver även 1:or, annars går ett pris på 8 inte att betala.
+064| Vi gör dessa först. 1:orna görs sedan på samma sätt.
+065| Byt titel eller färg på en sort, så man inte blandar ihop dem i mörkret.
+066| Och skriv festens namn, så ingen tar med biljetter från annat håll.
+067| Vi klickar på {t:web_vales_criar}.
+068| Vi är i lottgeneratorn, med biljetten redan vald som mall.
+069| Raden säger att 9 biljetter får plats på varje A4.
+070| Vi beställer 1 till 450, exakt 50 ark.
+071| Två kassor? Ge varje en egen serie: A och B.
+072| Skriv det i {t:web_prefixos}, så får varje kassa egna nummer.
+073| Vi har bara en, så fältet lämnas tomt.
+074| Och vi väljer {t:modo_unico}, så allt hamnar i en fil.
+075| Vi döper filen och klickar på {t:gerar}.
+076| Skriv gärna ut på färgat papper. Då blandas de inte ihop.
+077| Klipp ut och håll ihop i buntar om 50, i nummerordning.
+078| Vad är numret på varje biljett till för? För att räkna.
+079| Och förvara osålda buntar med pengarna, aldrig på disken.
+080| Började kassan på 1 och slutade på 312 har 312 biljetter sålts.
+081| Med 2,50 euro styck ska det finnas 780 euro i kassan.
+082| Nu det tredje: när man betalar på ett ställe och hämtar på ett annat.
+083| Vi går tillbaka till prislistan och ner till {t:web_etiquetas_titulo}.
+084| En etikett per vara, med bild, namn och var man hämtar.
+085| I {c:web_etiquetas_zona} skriver vi: dryck i baren, mat i köket.
+086| Vi väljer antal av varje, och sidan säger hur många ark det blir.
+087| Det måste inte bli rätt direkt: skriv ut fler mitt i kvällen.
+088| Har varan ett pris kan du visa det på etiketten eller dölja det.
+089| En meny ger en etikett per vara, var och en med sin plats.
+090| Man hämtar hamburgaren i köket och läsken i baren.
+091| Etiketterna kommer grupperade per zon, klara för varje lag.
+092| Vi laddar ner, skriver ut i verklig storlek och klipper längs linjerna.
+093| Öva med teamet före öppning: en köper, en serverar.
+094| Så funkar det, med någon som kommer hungrig.
+095| Hen läser prislistan i kön och bestämmer sig före kassan.
+096| En meny för 14 marker: två 5:or och fyra 1:or.
+097| Hen växlar till biljetter och lämnar dem för maten.
+098| Hen får etiketterna, går till bar och kök, och kön rullar på.
+099| Obs: stryk över eller riv varje använd biljett.
+100| I bar och kök läggs inlämnade etiketter i en låda.
+101| Efteråt räknar man dem och vet hur mycket som såldes av varje.
+102| Den räkningen är guld värd inför nästa års inköp.
+103| Och skriv upp första och sista sålda numret i varje pass.
+104| Kort sagt: kort prislista, numrerade biljetter, etiketter med plats.
+105| I den ordningen, för biljetter och etiketter kommer ur prislistan.
+106| Guiden till prislistan, med startlänk, finns i beskrivningen.
+107| Har festen ett lotteri också? En video på kanalen visar hela vägen.
+108| Ha en bra fest.

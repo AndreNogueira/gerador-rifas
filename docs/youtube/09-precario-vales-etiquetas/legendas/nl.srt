@@ -1,0 +1,535 @@
+1
+00:00:00,000 --> 00:00:05,096
+Zaterdagavond, een volle kraam en altijd
+die vraag: hoeveel kost het water?
+
+2
+00:00:05,176 --> 00:00:09,397
+Wie bedient, hoort niets, rekent
+uit het hoofd en zoekt wisselgeld.
+
+3
+00:00:09,477 --> 00:00:12,167
+En de rij staat nog altijd stil.
+
+4
+00:00:12,247 --> 00:00:16,030
+In deze video lossen we dat
+op met drie dingen van papier.
+
+5
+00:00:16,110 --> 00:00:21,643
+Een prijslijst die je van ver leest,
+genummerde bonnen en afhaaletiketten.
+
+6
+00:00:21,723 --> 00:00:26,163
+Alles in de Loterijgenerator,
+in de browser, zonder account.
+
+7
+00:00:26,243 --> 00:00:32,700
+Ons voorbeeld is verzonnen:
+een buurtfeest van de bewoners.
+
+8
+00:00:33,200 --> 00:00:36,853
+Voor we prijzen schrijven,
+moet er iets beslist worden.
+
+9
+00:00:36,933 --> 00:00:41,730
+Krijgt elke kraam geld,
+of verkoopt één kassa fiches?
+
+10
+00:00:41,810 --> 00:00:47,368
+Met geld aan elke kraam heb je overal
+wisselgeld en vertrouwen nodig.
+
+11
+00:00:47,448 --> 00:00:53,006
+Met fiches blijft het geld op
+één plek, bij een of twee mensen.
+
+12
+00:00:53,086 --> 00:00:58,110
+Wie opdient, krijgt alleen bonnen.
+Geen wisselgeld, schone handen.
+
+13
+00:00:58,190 --> 00:01:02,606
+Op een klein feestje met
+één kraam volstaat geld.
+
+14
+00:01:02,686 --> 00:01:08,168
+Ons feest heeft een bar en een
+keuken, dus kiezen we fiches.
+
+15
+00:01:08,248 --> 00:01:13,958
+Maar fiches vragen een regel:
+wat met de overschotten aan het eind?
+
+16
+00:01:14,038 --> 00:01:19,672
+Bijvoorbeeld: inruilen aan de kassa tot
+een bepaald uur. Beslis en schrijf het op.
+
+17
+00:01:19,752 --> 00:01:25,082
+Kopers moeten dat weten
+voor ze wisselen, niet erna.
+
+18
+00:01:25,162 --> 00:01:32,300
+Elke fiche is 50 cent waard.
+Zo komt bijna elke prijs mooi uit.
+
+19
+00:01:32,800 --> 00:01:35,664
+We beginnen bovenaan,
+bij “Gelegenheid en thema”.
+
+20
+00:01:35,744 --> 00:01:41,629
+Kies een feest en de site stelt een
+ontwerp en een eerste lijst voor.
+
+21
+00:01:41,709 --> 00:01:46,309
+Daaronder staat de catalogus: drank,
+eten, zoetigheden en spelletjes.
+
+22
+00:01:46,389 --> 00:01:50,613
+We klikken aan wat we verkopen
+en halen weg wat we niet hebben.
+
+23
+00:01:50,693 --> 00:01:56,275
+In plaats van te zoeken kun je
+de naam in het zoekvak typen.
+
+24
+00:01:56,355 --> 00:02:01,409
+Ontbreekt er iets, typ de
+naam hier en voeg het toe.
+
+25
+00:02:01,489 --> 00:02:07,071
+Elk artikel heeft een plaatje, dat je
+kunt wisselen of vervangen door een foto.
+
+26
+00:02:07,151 --> 00:02:12,658
+Een plaatje helpt wie slecht
+ziet of onze taal niet spreekt.
+
+27
+00:02:12,738 --> 00:02:18,018
+Zet niet alles erop. Een korte lijst
+lees je van achteraan in de rij.
+
+28
+00:02:18,098 --> 00:02:23,001
+Bij “Combo's en menu's” zetten we
+samen wat samen verkocht wordt.
+
+29
+00:02:23,081 --> 00:02:27,153
+De onze heeft een hamburger,
+frieten en frisdrank.
+
+30
+00:02:27,233 --> 00:02:31,003
+We geven hem een naam en
+klikken op “Combo toevoegen”.
+
+31
+00:02:31,083 --> 00:02:36,288
+Kies er een dat snel uit de keuken komt,
+want het wordt het meest besteld.
+
+32
+00:02:36,368 --> 00:02:42,700
+Een menu scheelt praten:
+één woord in plaats van drie.
+
+33
+00:02:43,200 --> 00:02:47,592
+Prijzen kunnen in de munt van
+je land. Wij willen fiches.
+
+34
+00:02:47,672 --> 00:02:51,212
+We zetten “Verzonnen munt”
+aan en typen de naam.
+
+35
+00:02:51,292 --> 00:02:55,897
+Nu typen we in de lijst hoeveel
+fiches elk artikel kost.
+
+36
+00:02:55,977 --> 00:03:00,440
+Water 2, frisdrank 3,
+frieten 5 en hamburger 8.
+
+37
+00:03:00,520 --> 00:03:04,415
+Samen zou het menu 16 fiches zijn.
+Wij verkopen het voor 14.
+
+38
+00:03:04,495 --> 00:03:09,313
+Kosten meerdere artikelen hetzelfde:
+“Prijs van de categorie”.
+
+39
+00:03:09,393 --> 00:03:14,708
+Eén keer typen, en alle dranken in
+die categorie krijgen die prijs.
+
+40
+00:03:14,788 --> 00:03:19,819
+Kleine en grote bekers? Deze optie
+geeft elk artikel twee prijzen.
+
+41
+00:03:19,899 --> 00:03:23,794
+Die hebben we niet nodig,
+dus blijft ze uit.
+
+42
+00:03:23,874 --> 00:03:28,976
+Weet je een prijs nog niet? Laat leeg:
+je krijgt een lijntje om in te vullen.
+
+43
+00:03:29,056 --> 00:03:33,945
+En één regel mag niet ontbreken:
+wat een fiche in geld waard is.
+
+44
+00:03:34,025 --> 00:03:39,500
+Die zetten we in “Voettekst”,
+zodat niemand moet vragen.
+
+45
+00:03:40,000 --> 00:03:44,214
+Als titel typen we Buurtfeest,
+met eronder de datum.
+
+46
+00:03:44,294 --> 00:03:48,734
+Bij “Formaat”: A4 voor de
+toog, A3 om op te hangen.
+
+47
+00:03:48,814 --> 00:03:53,705
+Er zijn ook tafelkaartjes,
+vier per vel, voor korte lijsten.
+
+48
+00:03:53,785 --> 00:03:57,773
+Je kunt de kleuren veranderen en het
+logo van je vereniging toevoegen.
+
+49
+00:03:57,853 --> 00:04:03,348
+Rechts zie je altijd het vel zoals
+het wordt. Geen verrassingen.
+
+50
+00:04:03,428 --> 00:04:08,998
+Bij weinig artikelen wordt de tekst
+groot, bij veel komen er kolommen.
+
+51
+00:04:09,078 --> 00:04:14,721
+Bevalt het, klik op “PDF downloaden”.
+
+52
+00:04:15,221 --> 00:04:20,188
+Er is ook “Afbeelding downloaden”,
+handig voor de groepschat.
+
+53
+00:04:20,268 --> 00:04:24,708
+Zo weten velen al bij aankomst
+wat ze gaan bestellen.
+
+54
+00:04:24,788 --> 00:04:29,227
+Print een vel, hang het op
+en ga drie stappen achteruit.
+
+55
+00:04:29,307 --> 00:04:33,973
+Moet je turen, haal
+artikelen weg of neem A3.
+
+56
+00:04:34,053 --> 00:04:39,774
+Buiten? Lamineer de vellen.
+Eén bui verpest de inkt.
+
+57
+00:04:39,854 --> 00:04:44,444
+Maak een kopie per toog en
+een voor het begin van de rij.
+
+58
+00:04:44,524 --> 00:04:51,900
+Voor je eten verkoopt, check ook
+de regels van de feestlocatie.
+
+59
+00:04:52,400 --> 00:04:56,944
+Met de verzonnen munt aan
+verscheen hier een nieuw deel.
+
+60
+00:04:57,024 --> 00:05:01,646
+Het heet “Genummerde bonnen”:
+onze fiches op papier.
+
+61
+00:05:01,726 --> 00:05:06,583
+We typen de naam in enkelvoud en
+hoeveel fiches elk briefje waard is.
+
+62
+00:05:06,663 --> 00:05:11,442
+We maken bonnen van 5 fiches,
+die aan de kassa 2,50 euro kosten.
+
+63
+00:05:11,522 --> 00:05:17,791
+We hebben ook bonnen van 1 nodig,
+anders kan niemand 8 betalen.
+
+64
+00:05:17,871 --> 00:05:23,433
+Deze eerst. Die van 1 doen we
+daarna, op dezelfde manier.
+
+65
+00:05:23,513 --> 00:05:28,919
+Geef een soort een andere titel of kleur,
+zodat je ze in het donker niet verwart.
+
+66
+00:05:28,999 --> 00:05:34,092
+En zet de naam van het feest
+erop, tegen bonnen van elders.
+
+67
+00:05:34,172 --> 00:05:38,650
+We klikken op “Genummerde bonnen maken”.
+
+68
+00:05:40,150 --> 00:05:45,242
+Nu zijn we in de lotengenerator,
+met de bon al als sjabloon.
+
+69
+00:05:45,322 --> 00:05:49,161
+Deze regel zegt dat er 9
+bonnen op een A4 passen.
+
+70
+00:05:49,241 --> 00:05:53,706
+We vragen de nummers 1 tot
+450, precies 50 vellen.
+
+71
+00:05:53,786 --> 00:05:58,722
+Twee kassa's? Geef elk
+een eigen serie: A en B.
+
+72
+00:05:58,802 --> 00:06:04,443
+Typ dat in “Voorvoegsel of series”,
+dan heeft elke kassa haar nummers.
+
+73
+00:06:04,523 --> 00:06:08,362
+Wij hebben er één,
+dus laten we het veld leeg.
+
+74
+00:06:08,442 --> 00:06:13,064
+En we kiezen “Eén pdf”,
+zodat alles in één bestand komt.
+
+75
+00:06:13,144 --> 00:06:18,954
+We geven het bestand een naam
+en klikken op “Pdf's maken”.
+
+76
+00:06:20,454 --> 00:06:26,330
+Print liefst op gekleurd papier.
+Dan verwar je ze niet snel.
+
+77
+00:06:26,410 --> 00:06:32,613
+Knip ze uit en houd ze
+samen per 50, op volgorde.
+
+78
+00:06:33,113 --> 00:06:37,421
+Waarvoor dient het nummer op
+elke bon? Om af te rekenen.
+
+79
+00:06:37,501 --> 00:06:42,437
+En bewaar onverkochte bundels
+bij het geld, nooit op de toog.
+
+80
+00:06:42,517 --> 00:06:47,374
+Begon de kassa bij 1 en eindigde
+bij 312, dan zijn er 312 verkocht.
+
+81
+00:06:47,454 --> 00:06:53,500
+À 2,50 euro moet er dan 780
+euro in de kassa zitten.
+
+82
+00:06:54,000 --> 00:06:58,568
+Dan het derde: voor wie ergens
+betaalt en ergens anders ophaalt.
+
+83
+00:06:58,648 --> 00:07:03,144
+We gaan terug naar de prijslijst
+en scrollen tot “Ophaaletiketten”.
+
+84
+00:07:03,224 --> 00:07:08,579
+Je krijgt een etiket per artikel,
+met plaatje, naam en ophaalplek.
+
+85
+00:07:08,659 --> 00:07:13,155
+Bij “Waar het wordt opgehaald” zeggen we:
+drank aan de bar, eten in de keuken.
+
+86
+00:07:13,235 --> 00:07:18,089
+We kiezen hoeveel van elk, en de
+site zegt hoeveel vellen dat zijn.
+
+87
+00:07:18,169 --> 00:07:23,094
+Het moet niet meteen kloppen:
+je kunt halverwege bijprinten.
+
+88
+00:07:23,174 --> 00:07:27,671
+Heeft het artikel een prijs,
+toon die op het etiket of verberg ze.
+
+89
+00:07:27,751 --> 00:07:32,390
+Een menu geeft een etiket per
+artikel, elk met zijn plek.
+
+90
+00:07:32,470 --> 00:07:36,823
+Je haalt de hamburger uit de
+keuken en de frisdrank aan de bar.
+
+91
+00:07:36,903 --> 00:07:41,543
+De etiketten komen per zone,
+klaar om aan elk team te geven.
+
+92
+00:07:41,623 --> 00:07:48,700
+We downloaden, printen op ware
+grootte en knippen langs de lijnen.
+
+93
+00:07:50,200 --> 00:07:55,427
+Oefen vooraf met het team:
+één koopt, één bedient.
+
+94
+00:07:55,507 --> 00:08:00,266
+Zo werkt het, met iemand
+die met honger aankomt.
+
+95
+00:08:00,346 --> 00:08:04,793
+Die leest de prijslijst in de
+rij en kiest voor de kassa.
+
+96
+00:08:04,873 --> 00:08:09,710
+Een menu van 14 fiches:
+twee bonnen van 5 en vier van 1.
+
+97
+00:08:09,790 --> 00:08:14,549
+Geld wisselen voor bonnen en de
+bonnen voor het eten afgeven.
+
+98
+00:08:14,629 --> 00:08:20,091
+Met de etiketten naar bar en keuken,
+en de rij blijft doorlopen.
+
+99
+00:08:20,171 --> 00:08:25,554
+Let op: streep elke gebruikte
+bon door of scheur hem.
+
+100
+00:08:25,634 --> 00:08:30,471
+Aan bar en keuken gaan de
+ingeleverde etiketten in een doos.
+
+101
+00:08:30,551 --> 00:08:34,608
+Na afloop tel je ze en weet je
+hoeveel van alles verkocht is.
+
+102
+00:08:34,688 --> 00:08:38,666
+Die telling is goud waard
+voor de inkopen volgend jaar.
+
+103
+00:08:38,746 --> 00:08:44,929
+En noteer per shift het eerste
+en laatste verkochte nummer.
+
+104
+00:08:45,429 --> 00:08:51,125
+Samengevat: korte prijslijst,
+genummerde bonnen, etiketten met de plek.
+
+105
+00:08:51,205 --> 00:08:56,900
+In die volgorde, want bonnen en
+etiketten komen uit de prijslijst.
+
+106
+00:08:56,980 --> 00:09:01,974
+De gids voor de prijslijst, met de
+startlink, staat in de beschrijving.
+
+107
+00:09:02,054 --> 00:09:08,140
+Heeft je feest ook een loterij?
+Op het kanaal staat een video van a tot z.
+
+108
+00:09:08,220 --> 00:09:10,500
+Veel plezier.

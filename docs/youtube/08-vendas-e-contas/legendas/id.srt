@@ -1,0 +1,561 @@
+1
+00:00:00,000 --> 00:00:05,167
+Pukul sebelas malam, bendahara
+menghitung uang untuk ketiga kalinya.
+
+2
+00:00:05,247 --> 00:00:08,437
+Harusnya 801 euro di kotak. Ada 789.
+
+3
+00:00:08,517 --> 00:00:13,532
+Kurang 12 euro, dan 12 orang
+di ruangan itu menjual tiket.
+
+4
+00:00:13,612 --> 00:00:18,703
+Siapa keliru? Di video ini
+kita cari, kurang dari semenit.
+
+5
+00:00:18,783 --> 00:00:24,026
+Itu bisa karena persiapan dilakukan
+sebelum penjualan pertama.
+
+6
+00:00:24,106 --> 00:00:29,578
+Anda akan lihat cara menyiapkan daftar,
+membagi tiket, dan tutup buku.
+
+7
+00:00:29,658 --> 00:00:35,433
+Kasusnya rekaan: klub sepatu roda
+ingin membeli sepatu pinjaman.
+
+8
+00:00:35,513 --> 00:00:41,420
+Ada 600 tiket 1,50 euro,
+dan 12 orang penjual.
+
+9
+00:00:41,500 --> 00:00:47,065
+Mulai dengan membagi. 600 tiket
+untuk 12 orang: 50 tiap orang.
+
+10
+00:00:47,145 --> 00:00:52,091
+Jangan bagi acak.
+Selalu beri nomor berurutan.
+
+11
+00:00:52,171 --> 00:00:57,426
+Nomor urut: satu baris cukup
+untuk mencatat siapa bawa apa.
+
+12
+00:00:57,506 --> 00:01:02,065
+Pembuat Undian membaginya
+untuk Anda, dengan satu kolom.
+
+13
+00:01:02,145 --> 00:01:05,932
+Di “Maksimum nomor per berkas” ketik 50.
+
+14
+00:01:06,012 --> 00:01:10,803
+Ringkasannya jadi 12 PDF,
+satu berkas tiap orang.
+
+15
+00:01:10,883 --> 00:01:16,216
+Pertama 1 sampai 50, kedua
+51 sampai 100, hingga 600.
+
+16
+00:01:16,296 --> 00:01:21,043
+Buat, cetak, jadikan 12 buku.
+
+17
+00:01:22,543 --> 00:01:27,103
+Sekarang lembar terpenting,
+dibuatkan generator.
+
+18
+00:01:27,183 --> 00:01:31,587
+Di “Tiket per bundel” isi 50, lalu klik:
+
+19
+00:01:31,667 --> 00:01:33,520
+“Lembar serah terima (PDF)”.
+
+20
+00:01:33,600 --> 00:01:38,005
+Satu baris per buku,
+dengan nomor awal dan akhir.
+
+21
+00:01:38,085 --> 00:01:43,650
+Ada ruang penjual, tanggal,
+terjual, kembali, dan paraf.
+
+22
+00:01:43,730 --> 00:01:48,521
+Orangnya paraf saat mengambil,
+yang kembali dicatat.
+
+23
+00:01:48,601 --> 00:01:53,083
+Terasa repot. Anda akan
+bersyukur pukul sebelas malam.
+
+24
+00:01:53,163 --> 00:01:58,264
+Ada yang habis dan minta lagi?
+Jangan ambil jatah orang lain.
+
+25
+00:01:58,344 --> 00:02:03,135
+Minta kembali dari yang berhenti,
+tanda tangani pertukarannya.
+
+26
+00:02:03,215 --> 00:02:09,120
+Jadi setiap saat tiap nomor
+punya satu penanggung jawab.
+
+27
+00:02:09,200 --> 00:02:15,459
+Penjual perlu daftar sendiri.
+Buat dengan tombol ini:
+
+28
+00:02:15,539 --> 00:02:17,656
+“Lembar kontrol (PDF)”.
+
+29
+00:02:17,736 --> 00:02:24,079
+Satu baris per tiket:
+nama, kontak, pembayaran.
+
+30
+00:02:24,159 --> 00:02:28,643
+Kalau minta semua,
+keluar 600 nomor berurutan.
+
+31
+00:02:28,723 --> 00:02:34,897
+Untuk satu buku saja,
+ubah nomor sebelum klik.
+
+32
+00:02:34,977 --> 00:02:39,546
+1 sampai 50 jadi dua halaman,
+36 baris tiap halaman.
+
+33
+00:02:39,626 --> 00:02:44,955
+Lalu 51 sampai 100,
+dan seterusnya. Dua belas kali.
+
+34
+00:02:45,035 --> 00:02:51,279
+Di akhir, kembalikan ke 1 sampai 600.
+
+35
+00:02:51,359 --> 00:02:56,350
+Jepit daftar ke bukunya. Selalu bersama.
+
+36
+00:02:56,430 --> 00:03:04,020
+Minta tulis yang perlu
+saja: nama dan kontak.
+
+37
+00:03:04,100 --> 00:03:08,741
+Kalau jualan di stan
+berkomputer, ada cara lain.
+
+38
+00:03:08,821 --> 00:03:14,072
+Tombol “Ekspor daftar” memberi
+daftar untuk Excel atau Calc.
+
+39
+00:03:14,152 --> 00:03:19,631
+Satu baris per tiket, kolom nama,
+kontak, dan bayar kosong.
+
+40
+00:03:19,711 --> 00:03:24,580
+Isi satu baris per penjualan,
+beri x di kolom bayar.
+
+41
+00:03:24,660 --> 00:03:29,682
+Untungnya filter: dua klik,
+terlihat yang belum bayar.
+
+42
+00:03:29,762 --> 00:03:35,317
+Pilih satu cara. Dua daftar pasti berbeda.
+
+43
+00:03:35,397 --> 00:03:40,320
+Satu orang menulis,
+yang lain bertanya padanya.
+
+44
+00:03:40,400 --> 00:03:45,692
+Sebelum berjualan, hitung
+uang kembalian dan catat.
+
+45
+00:03:45,772 --> 00:03:51,447
+Itu bukan uang undian.
+Kalau campur, tak akan cocok.
+
+46
+00:03:51,527 --> 00:03:54,824
+Saat menjual, urutan langkah penting.
+
+47
+00:03:54,904 --> 00:04:00,042
+Uang dulu, tulis di daftar, baru tiketnya.
+
+48
+00:04:00,122 --> 00:04:04,724
+Merobek tiket dulu bikin lupa menulis.
+
+49
+00:04:04,804 --> 00:04:09,482
+Di buku tinggal sobekan, nomornya sama.
+
+50
+00:04:09,562 --> 00:04:14,777
+Bukti kedua: kalau daftar
+basah, sobekan bercerita.
+
+51
+00:04:14,857 --> 00:04:18,921
+Kalau ada yang bilang
+“besok saya bayar”? Selalu ada.
+
+52
+00:04:19,001 --> 00:04:24,369
+Tulis namanya, bayar kosong,
+tiket Anda simpan.
+
+53
+00:04:24,449 --> 00:04:29,895
+Katakan nomornya ditahan
+sampai Sabtu, lalu dijual lagi.
+
+54
+00:04:29,975 --> 00:04:34,116
+Tiket pindah tangan hanya
+bila uangnya pindah.
+
+55
+00:04:34,196 --> 00:04:40,220
+Ingat kalimat ini.
+Perlu pukul sebelas malam.
+
+56
+00:04:40,300 --> 00:04:45,145
+Ada pembeli kehilangan
+tiket atau lupa nomornya.
+
+57
+00:04:45,225 --> 00:04:49,548
+Untuk mereka, generator
+menulis pesan. Tombolnya:
+
+58
+00:04:49,628 --> 00:04:52,459
+“Pesan untuk pembeli (WhatsApp)”.
+
+59
+00:04:52,539 --> 00:04:56,713
+Ketik nomor tiket, nama,
+dan waktu pengundian.
+
+60
+00:04:56,793 --> 00:05:00,145
+Teksnya muncul di bawah, siap dikirim.
+
+61
+00:05:00,225 --> 00:05:05,444
+Tombol ini membuka WhatsApp
+dengan pesan: “Buka di WhatsApp”.
+
+62
+00:05:05,524 --> 00:05:09,324
+Anda yang memilih orangnya
+dan menekan kirim.
+
+63
+00:05:09,404 --> 00:05:14,324
+Nama dan nomor tak disimpan,
+tak ada kiriman otomatis.
+
+64
+00:05:14,404 --> 00:05:21,720
+Kirim setelah dibayar, karena
+teksnya bilang tiket terkonfirmasi.
+
+65
+00:05:21,800 --> 00:05:26,089
+Jangan tunda hitungan.
+Tetapkan satu hari tiap minggu.
+
+66
+00:05:26,169 --> 00:05:31,608
+Hari itu tiap orang setor
+uang dan jumlah terjual.
+
+67
+00:05:31,688 --> 00:05:37,357
+Dua orang menghitung bergantian,
+tanpa menyebut angka.
+
+68
+00:05:37,437 --> 00:05:41,036
+Kalau angkanya sama, selesai.
+
+69
+00:05:41,116 --> 00:05:45,865
+Hitungannya di “Kalkulator
+undian”, di bawah halaman.
+
+70
+00:05:45,945 --> 00:05:48,854
+Bagiannya bernama
+“Rekonsiliasi penjualan tunai”.
+
+71
+00:05:48,934 --> 00:05:54,373
+Misal terjual 20 tiket
+1,50 euro, disetor 30.
+
+72
+00:05:54,453 --> 00:05:58,972
+Isi tiga nilai, halaman menjawab: cocok.
+
+73
+00:05:59,052 --> 00:06:03,341
+Kurang atau lebih, halaman
+langsung menyebut berapa.
+
+74
+00:06:03,421 --> 00:06:08,936
+Lebih juga salah:
+biasanya penjualan tak tercatat.
+
+75
+00:06:09,016 --> 00:06:13,765
+Uang masuk amplop, tulis
+tanggal dan jumlah di luar.
+
+76
+00:06:13,845 --> 00:06:17,214
+Jadi kesalahan tak pernah
+lebih dari tujuh hari.
+
+77
+00:06:17,294 --> 00:06:23,620
+Salah seminggu masih teringat.
+Dua bulan, tidak.
+
+78
+00:06:23,700 --> 00:06:28,393
+Sehari sebelum pengundian,
+semua buku kembali.
+
+79
+00:06:28,473 --> 00:06:32,358
+Hitung dulu yang tak terjual: 66.
+
+80
+00:06:32,438 --> 00:06:35,589
+Dari 600 sisa 66, berarti terjual 534.
+
+81
+00:06:35,669 --> 00:06:40,802
+Tulis nomor sisa.
+Yang berurutan jadi rentang.
+
+82
+00:06:40,882 --> 00:06:44,914
+Tambahkan juga tiket rusak, dibatalkan.
+
+83
+00:06:44,994 --> 00:06:49,613
+Yang baru berjanji bayar?
+Bayar hari ini, atau tidak ikut.
+
+84
+00:06:49,693 --> 00:06:54,533
+Putuskan sebelumnya dan beri
+tahu penjual. Nanti tak adil.
+
+85
+00:06:54,613 --> 00:06:59,893
+Daftar ini masuk ke “Lewati
+nomor” di halaman pengundian.
+
+86
+00:06:59,973 --> 00:07:06,093
+Tunjukkan ke semua sebelum
+diundi, jangan diubah lagi.
+
+87
+00:07:06,173 --> 00:07:09,690
+Kalau daftar di komputer,
+ada jalan pintas:
+
+88
+00:07:09,770 --> 00:07:12,334
+“Hanya nomor dalam daftar yang ikut”.
+
+89
+00:07:12,414 --> 00:07:16,960
+Buka berkas, pilih baris
+yang sudah dibayar.
+
+90
+00:07:17,040 --> 00:07:23,820
+Hanya tiket dibayar yang ikut,
+nama tetap di perangkat.
+
+91
+00:07:23,900 --> 00:07:28,431
+Kembali ke kotak. 534 tiket, 1,50 euro.
+
+92
+00:07:28,511 --> 00:07:34,468
+Di kalkulator isi 534
+terjual dan 789 di tangan.
+
+93
+00:07:34,968 --> 00:07:38,654
+Harusnya 801. Halaman bilang kurang 12.
+
+94
+00:07:38,734 --> 00:07:40,882
+12 euro itu delapan tiket.
+
+95
+00:07:40,962 --> 00:07:46,339
+Jadi bukan cari uang.
+Cari delapan baris di daftar.
+
+96
+00:07:46,419 --> 00:07:51,564
+Di minggu terakhir, tak ada
+yang menghitung per buku.
+
+97
+00:07:51,644 --> 00:07:55,561
+Kita hitung sekarang,
+dengan lembar serah terima.
+
+98
+00:07:55,641 --> 00:08:00,479
+Tiap buku: 50 dikurangi
+kembali, kali 1,50 euro.
+
+99
+00:08:00,559 --> 00:08:06,243
+Kalau cocok dengan
+amplop orangnya, lanjut.
+
+100
+00:08:06,323 --> 00:08:10,393
+Sebelas buku cocok. Ketujuh,
+301 sampai 350, tidak.
+
+101
+00:08:10,473 --> 00:08:15,541
+Laku 50 tiket, harusnya
+75 euro. Disetor 63.
+
+102
+00:08:15,621 --> 00:08:20,690
+Di daftarnya: delapan baris
+bernama tanpa centang.
+
+103
+00:08:20,770 --> 00:08:24,456
+Delapan tiket milik yang
+bilang “besok saya bayar”.
+
+104
+00:08:24,536 --> 00:08:27,837
+Tak ada yang mengambil uang.
+Seseorang terlalu baik
+
+105
+00:08:27,917 --> 00:08:31,757
+dan menyerahkan tiket sebelum dibayar.
+
+106
+00:08:31,837 --> 00:08:36,368
+Delapan telepon, kotak
+beres sebelum pengundian.
+
+107
+00:08:36,448 --> 00:08:40,287
+Tanpa daftar, dua belas orang dicurigai.
+
+108
+00:08:40,367 --> 00:08:47,400
+Dengan daftar, cukup obrolan
+dan peringatan lain kali.
+
+109
+00:08:47,900 --> 00:08:52,960
+Setelah hadiah diserahkan, buat
+lembar akhir berisi empat angka.
+
+110
+00:08:53,040 --> 00:08:57,377
+Tiket terjual, uang diterima,
+biaya, dan sisa.
+
+111
+00:08:57,457 --> 00:09:02,589
+Untuk ditunjukkan ke semua,
+berguna tahun depan.
+
+112
+00:09:02,669 --> 00:09:07,874
+Daftar berisi nama dan kontak.
+Tak perlu lagi, musnahkan.
+
+113
+00:09:07,954 --> 00:09:13,159
+Kalau perkumpulan wajib
+menyimpan, tanya berapa lama.
+
+114
+00:09:13,239 --> 00:09:18,372
+Ringkas: satu buku dan
+daftar per orang, nomor urut.
+
+115
+00:09:18,452 --> 00:09:22,644
+Uang dulu, lalu catat, baru tiketnya.
+
+116
+00:09:22,724 --> 00:09:27,422
+Hitung tiap minggu, daftar
+sisa sebelum pengundian.
+
+117
+00:09:27,502 --> 00:09:32,272
+Tautan generator dan
+kalkulator ada di deskripsi.
+
+118
+00:09:32,352 --> 00:09:37,400
+Laris, dan semoga kas cocok sekali hitung.

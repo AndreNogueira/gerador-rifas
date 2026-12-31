@@ -1,0 +1,532 @@
+1
+00:00:00,000 --> 00:00:05,455
+Six classes, a trip to the planetarium
+and 900 euros the school does not have.
+
+2
+00:00:05,535 --> 00:00:10,678
+The parents' association has five
+weeks to raise it with a raffle.
+
+3
+00:00:10,758 --> 00:00:16,291
+The tickets are not the hard part.
+It is having six classes selling at once
+
+4
+00:00:16,371 --> 00:00:22,372
+without losing numbers, losing money or
+putting children in charge of the cash.
+
+5
+00:00:22,452 --> 00:00:27,517
+We will follow this raffle week by week,
+up to the draw in the playground.
+
+6
+00:00:27,597 --> 00:00:35,020
+The school is made up, but you can copy
+it all: the sums, the dates, the lists.
+
+7
+00:00:35,100 --> 00:00:38,665
+In the first week, nothing
+gets printed. You decide.
+
+8
+00:00:38,745 --> 00:00:44,279
+First decision: who gives permission.
+Talk to the head of the school early on.
+
+9
+00:00:44,359 --> 00:00:48,799
+Second: the permit. Ask your local
+authority whether you need one.
+
+10
+00:00:48,879 --> 00:00:54,340
+The rules change with the country and the
+type of raffle, and answers take time.
+
+11
+00:00:54,420 --> 00:00:58,423
+If the answer is late, the selling
+waits. Never the other way round.
+
+12
+00:00:58,503 --> 00:01:04,037
+Third: who sells. Here, only adults sell:
+parents, grandparents, anyone willing.
+
+13
+00:01:04,117 --> 00:01:08,849
+Fourth: who keeps the money.
+Two people, and never one alone.
+
+14
+00:01:08,929 --> 00:01:13,223
+It is not a lack of trust.
+It protects whoever takes on the job.
+
+15
+00:01:13,303 --> 00:01:18,545
+Fifth: the price. We open the
+“Raffle Calculator” and try 1 euro.
+
+16
+00:01:18,625 --> 00:01:24,305
+A shop donated the bicycle.
+The other two prizes cost 80 euros.
+
+17
+00:01:24,385 --> 00:01:29,554
+Paper and ink add 40. And we enter
+1200 tickets, which is 200 per class.
+
+18
+00:01:29,634 --> 00:01:36,092
+Many families are helping,
+so we expect to sell 85 per cent.
+
+19
+00:01:36,592 --> 00:01:41,396
+That gives exactly 900 euros. Enough
+for the coach and the entrance tickets.
+
+20
+00:01:41,476 --> 00:01:45,989
+If the sums did not work, we would change
+them here, not halfway through selling.
+
+21
+00:01:46,069 --> 00:01:52,020
+And if it goes badly? With 120 tickets
+sold, the costs are already covered.
+
+22
+00:01:52,100 --> 00:01:57,735
+Now, a choice that looks small
+and decides how the draw will go.
+
+23
+00:01:57,815 --> 00:02:04,122
+The generator can make series: a letter
+for each class, with its own numbers.
+
+24
+00:02:04,202 --> 00:02:09,920
+That is great for keeping sales apart.
+But each class would have a ticket 1.
+
+25
+00:02:10,000 --> 00:02:14,542
+And the draw page only draws numbers,
+it does not draw letters.
+
+26
+00:02:14,622 --> 00:02:20,341
+If 1 came out, who would win?
+Six families would hold the same number.
+
+27
+00:02:20,421 --> 00:02:26,644
+So we use a single numbering, from
+1 to 1200, and split it into ranges.
+
+28
+00:02:26,724 --> 00:02:32,275
+Class 1 gets 1 to 200, class
+2 gets 201 to 400, and so on.
+
+29
+00:02:32,355 --> 00:02:37,821
+Every number exists only once.
+And the number tells you the class.
+
+30
+00:02:37,901 --> 00:02:45,120
+If a lost ticket turns up in the
+playground, you know who to return it to.
+
+31
+00:02:45,200 --> 00:02:51,278
+In week two we make the tickets,
+with a design from the Raffle Generator.
+
+32
+00:02:51,358 --> 00:02:55,522
+There is one called Escola, Portuguese
+for school, with the stub in place.
+
+33
+00:02:55,602 --> 00:03:00,098
+We choose 10 per sheet:
+that is 120 sheets instead of 240.
+
+34
+00:03:00,178 --> 00:03:06,506
+The title is Planetarium Raffle,
+so everyone knows what the money is for.
+
+35
+00:03:06,586 --> 00:03:11,998
+We type the school, the three prizes,
+the date of the draw and the price.
+
+36
+00:03:12,078 --> 00:03:17,656
+A child's name never goes on the ticket,
+and neither does the seller's.
+
+37
+00:03:17,736 --> 00:03:22,400
+These papers travel all over town.
+The name of the school is enough.
+
+38
+00:03:22,480 --> 00:03:27,727
+We use the design and ask for
+the numbers from 1 to 1200.
+
+39
+00:03:27,807 --> 00:03:32,719
+And now the trick that saves an
+afternoon: the maximum per file.
+
+40
+00:03:32,799 --> 00:03:36,797
+We type 200, which is the
+number of tickets for one class.
+
+41
+00:03:36,877 --> 00:03:41,457
+The summary says 1200 numbers,
+6 PDFs and 120 sheets of paper.
+
+42
+00:03:41,537 --> 00:03:45,701
+Six classes, six files.
+Each one has 20 sheets.
+
+43
+00:03:45,781 --> 00:03:52,856
+We name it, check the sheet
+calmly and click “Generate PDFs”.
+
+44
+00:03:55,356 --> 00:03:59,936
+Here are the six, and each name
+tells you the numbers inside.
+
+45
+00:04:00,016 --> 00:04:04,845
+You can send one to each class,
+or print everything in one place.
+
+46
+00:04:04,925 --> 00:04:12,420
+Whoever prints them must use
+"Actual size", or 100 per cent.
+
+47
+00:04:12,500 --> 00:04:17,861
+Each class still needs its list.
+We make it with the same number fields.
+
+48
+00:04:17,941 --> 00:04:22,774
+We enter 1 to 200, name it
+Class 1 and ask for this sheet:
+
+49
+00:04:22,854 --> 00:04:24,739
+“Control sheet (PDF)”.
+
+50
+00:04:24,819 --> 00:04:30,558
+Out comes a list with only that class's
+numbers, with room for name and contact.
+
+51
+00:04:30,638 --> 00:04:35,017
+We change to 201 to 400, class 2,
+and repeat up to class 6.
+
+52
+00:04:35,097 --> 00:04:41,988
+The tickets are already made, so this
+only changes the list and nothing else.
+
+53
+00:04:42,068 --> 00:04:47,807
+Each class gets an envelope with its
+tickets, its list and a sheet of rules.
+
+54
+00:04:47,887 --> 00:04:50,981
+There are four rules,
+and they fit on half a page.
+
+55
+00:04:51,061 --> 00:04:54,836
+Write the buyer on the list
+at the moment of the sale.
+
+56
+00:04:54,916 --> 00:05:00,806
+Hand in the money every Friday, in a
+sealed envelope marked with the amount.
+
+57
+00:05:00,886 --> 00:05:05,114
+Return the unsold tickets
+by the day before the draw.
+
+58
+00:05:05,194 --> 00:05:11,707
+And if in doubt, ask. The organiser's
+contact is at the bottom of the sheet.
+
+59
+00:05:11,787 --> 00:05:15,863
+The lists contain people's contact
+details. Keep them locked away.
+
+60
+00:05:15,943 --> 00:05:21,520
+After the draw, once the prizes
+are handed over, destroy them.
+
+61
+00:05:21,600 --> 00:05:26,866
+For the next two weeks, you sell.
+A poster at the entrance helps a lot.
+
+62
+00:05:26,946 --> 00:05:31,830
+The site makes posters too, with
+the same prizes and the same date.
+
+63
+00:05:31,910 --> 00:05:37,558
+Agree with the school where you can sell:
+at the gate, at events, at meetings.
+
+64
+00:05:37,638 --> 00:05:42,217
+On Fridays, the association adds up
+the envelopes and updates a board.
+
+65
+00:05:42,297 --> 00:05:47,716
+The board shows how much is left to
+raise, not which class sold the most.
+
+66
+00:05:47,796 --> 00:05:52,604
+The idea is for everyone to get to
+the planetarium, not to run a race.
+
+67
+00:05:52,684 --> 00:05:57,950
+After the first week, class 3 is
+stuck, and class 1 has sold out.
+
+68
+00:05:58,030 --> 00:06:01,922
+Do you move tickets from one
+envelope to the other? No.
+
+69
+00:06:02,002 --> 00:06:06,962
+If numbers change class,
+nobody knows who answers for them.
+
+70
+00:06:07,042 --> 00:06:12,156
+It is better for class 1 to help sell
+class 3's tickets, on the same list.
+
+71
+00:06:12,236 --> 00:06:18,620
+By the end of the second week,
+only the last tickets are left to sell.
+
+72
+00:06:18,700 --> 00:06:23,272
+The day before the draw,
+the envelopes come back. Time to close.
+
+73
+00:06:23,352 --> 00:06:28,457
+Classes 1 and 4 sold everything.
+The other four returned some tickets.
+
+74
+00:06:28,537 --> 00:06:33,872
+We write down the leftover numbers,
+as ranges, and count them: 150.
+
+75
+00:06:33,952 --> 00:06:38,447
+So 1050 were sold. Let us
+see whether the money agrees.
+
+76
+00:06:38,527 --> 00:06:44,014
+In “Cash sales reconciliation” we enter
+the price, the sales and the cash.
+
+77
+00:06:44,094 --> 00:06:48,666
+It matches: 1050 euros. Minus the
+120 of costs, that leaves 930.
+
+78
+00:06:48,746 --> 00:06:51,869
+The trip is paid for,
+with 30 euros to spare.
+
+79
+00:06:51,949 --> 00:06:56,673
+The list of unsold tickets goes
+on display before the draw.
+
+80
+00:06:56,753 --> 00:07:02,520
+That way nobody can say a
+number was taken out afterwards.
+
+81
+00:07:02,600 --> 00:07:08,085
+The day is here. In the playground:
+a laptop, a loudspeaker and a crowd.
+
+82
+00:07:08,165 --> 00:07:12,202
+We open the page “Draw”
+and enter 1 to 1200.
+
+83
+00:07:12,282 --> 00:07:16,243
+In “Skip numbers” we put
+the 150 that nobody bought.
+
+84
+00:07:16,323 --> 00:07:21,503
+We will start with the third prize
+and end with the first, the bicycle.
+
+85
+00:07:21,583 --> 00:07:26,611
+We want three moments, one per prize.
+So we turn on this option:
+
+86
+00:07:26,691 --> 00:07:29,889
+“Multiple prizes, each with its own code”.
+
+87
+00:07:29,969 --> 00:07:35,149
+The school announced three times:
+four, ten past four and twenty past four.
+
+88
+00:07:35,229 --> 00:07:40,486
+At four o'clock sharp, we get the
+code from drand, a public source.
+
+89
+00:07:40,566 --> 00:07:45,518
+Nobody at the school chooses that
+code, and nobody knew it before.
+
+90
+00:07:45,598 --> 00:07:52,053
+We draw, and the site reads the
+number aloud for the whole playground.
+
+91
+00:07:53,553 --> 00:07:58,123
+At ten past four, we add
+a prize, with a new code.
+
+92
+00:07:58,203 --> 00:08:02,088
+The first number stays as it was,
+and the second comes out.
+
+93
+00:08:02,168 --> 00:08:06,870
+A ticket that has already
+won cannot come out again.
+
+94
+00:08:07,370 --> 00:08:13,084
+At twenty past, the same for the bicycle.
+The whole playground goes quiet.
+
+95
+00:08:13,164 --> 00:08:17,582
+The number tells us the class,
+and its list tells us who to call.
+
+96
+00:08:17,662 --> 00:08:22,385
+In public, say only the number.
+The name is up to the person who won.
+
+97
+00:08:22,465 --> 00:08:27,569
+And say how long the prize can be
+claimed, as set out in the rules.
+
+98
+00:08:27,649 --> 00:08:31,914
+Then copy the link to the draw
+and send it to the families.
+
+99
+00:08:31,994 --> 00:08:36,412
+Anyone who could not come can repeat
+it at home and see the same numbers.
+
+100
+00:08:36,492 --> 00:08:43,020
+Add one line with the total raised.
+Families like to know.
+
+101
+00:08:43,100 --> 00:08:47,347
+If you are going to run your school's
+raffle, take a photo of this calendar.
+
+102
+00:08:47,427 --> 00:08:51,816
+Week 1: permission, permit,
+price and who keeps the money.
+
+103
+00:08:51,896 --> 00:08:56,427
+Week 2: tickets with a single numbering,
+and one envelope per class.
+
+104
+00:08:56,507 --> 00:09:00,612
+Weeks 3 and 4: sell,
+and count the money every Friday.
+
+105
+00:09:00,692 --> 00:09:05,010
+Week 5: return, check, publish
+what was left over and draw.
+
+106
+00:09:05,090 --> 00:09:09,195
+The guide for schools, with more
+advice, is in the description.
+
+107
+00:09:09,275 --> 00:09:13,400
+Enjoy your raffle,
+and enjoy the planetarium.

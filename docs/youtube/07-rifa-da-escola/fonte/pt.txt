@@ -1,0 +1,170 @@
+# Seis turmas, um planetário
+> Plano da mesa: seis envelopes com «Turma 1» a «Turma 6» e um calendário de parede.
+Seis turmas, uma visita ao planetário e 900 euros que a escola não tem.
+A associação de pais tem cinco semanas para os juntar com uma rifa.
+O difícil não são os bilhetes. É ter seis turmas a vender ao mesmo tempo
+sem perder números, sem perder dinheiro e sem pôr crianças a tratar de contas.
+> Página inicial do site. Voltar ao calendário e pôr um círculo na última semana.
+Vamos seguir esta rifa semana a semana, até ao sorteio no recreio.
+A escola é inventada, mas pode copiar tudo: as contas, os prazos e as listas.
+~ 1.5
+# Semana 1: decidir em reunião
+> Folha de papel com as decisões escritas à mão, uma por linha.
+Na primeira semana não se imprime nada. Decide-se.
+Primeira decisão: quem autoriza. Fale com a direção da escola logo no início.
+Segunda: a licença. Em Portugal, pergunte na câmara municipal.
+As regras mudam conforme o país e o tipo de rifa, e a resposta pode demorar.
+Se a resposta tardar, a venda espera. Nunca o contrário.
+Terceira: quem vende. Aqui, só vendem adultos: pais, avós e quem mais quiser.
+Quarta: quem guarda o dinheiro. Duas pessoas, e nunca uma sozinha.
+Não é desconfiança. É para proteger quem aceita essa tarefa.
+> Calculadora. Escrever 80 em {t:web_calc_custo_premios}, 40 em {t:web_calc_outros_custos}, 1 no preço, 1200 nos bilhetes e 85 na percentagem.
+Quinta: o preço. Abrimos a {t:web_calculadora} e experimentamos 1 euro.
+A bicicleta foi oferecida por uma loja. Os outros dois prémios custam 80 euros.
+Papel e tinta são mais 40. E pomos 1200 bilhetes, que são 200 por turma.
+São muitas famílias a ajudar, por isso contamos vender 85 por cento.
+~ 2
+> Apontar para o lucro a vender 85 %.
+Dá exatamente 900 euros. Chega para o autocarro e para as entradas.
+Se a conta não fechasse, mudava-se aqui, e não a meio da venda.
+E se correr mal? Com 120 bilhetes vendidos, os custos já estão pagos.
+~ 1
+# Semana 1: porque não usamos séries
+> Gerador, passo 3. Apontar para {t:web_prefixos}, vazio.
+Agora, uma escolha que parece pequena e que decide o dia do sorteio.
+O gerador sabe fazer séries: uma letra para cada turma, com os seus números.
+É ótimo para separar as vendas. Mas cada turma teria o seu bilhete 1.
+> Escrever num papel: A-0001, B-0001, C-0001. Fazer um círculo nos três.
+E a página do sorteio só tira números, não tira letras.
+Se saísse o 1, quem ganhava? Seis famílias com o mesmo número na mão.
+> Riscar e escrever: 1 a 200, 201 a 400, 401 a 600, 601 a 800, 801 a 1000, 1001 a 1200.
+Por isso usamos uma só numeração, de 1 a 1200, e repartimos por intervalos.
+A turma 1 fica do 1 ao 200, a turma 2 do 201 ao 400, e por aí fora.
+Cada número existe uma só vez. E pelo número sabe-se logo a turma.
+Se um bilhete aparecer perdido no recreio, já sabe a quem o devolver.
+~ 1.5
+# Semana 2: os bilhetes
+> Abrir {t:web_galeria} e escolher o desenho «Escola».
+Na segunda semana fazemos os bilhetes, com um desenho do {n:app_nome}.
+Há um que se chama Escola, com o talão já no sítio.
+> Escolher 10 em {t:web_galeria_tamanho}. Escrever título, organização, prémios e data.
+Escolhemos 10 por folha: são 120 folhas, em vez de 240.
+O título é Rifa do Planetário, e assim todos sabem para que serve o dinheiro.
+Escrevemos a escola, os três prémios, a data do sorteio e o preço.
+> Mostrar o bilhete de amostra. Passar o rato pelos campos preenchidos.
+No bilhete nunca entra o nome de uma criança, nem o de quem o vende.
+Estes papéis andam pela rua toda. Chega o nome da escola.
+> Carregar em {t:web_galeria_usar}. No passo 3, escrever 1200 em {t:ate}.
+Usamos o desenho e pedimos os números de 1 até 1200.
+~ 1
+> Escrever 200 em {t:max_ficheiro}. Apontar para o resumo.
+E agora o truque que poupa uma tarde: o máximo por ficheiro.
+Escrevemos 200, que são os bilhetes de uma turma.
+O resumo diz 1200 números, 6 PDFs e 120 folhas de papel.
+Seis turmas, seis ficheiros. Cada um tem 20 folhas.
+> Escrever «Rifa do Planetário» em {t:nome_ficheiros}. Carregar em {t:gerar}.
+Damos o nome, vemos a folha com calma e carregamos em {t:gerar}.
+~ 4
+> Abrir o ZIP. Mostrar os seis ficheiros com os intervalos no nome.
+Aqui estão os seis, e cada nome diz os números que leva.
+Pode enviar um a cada turma, ou imprimir tudo num sítio só.
+> Janela de impressão, com «Tamanho real» escolhido.
+Seja quem for a imprimir, tem de ser em «Tamanho real», ou 100 por cento.
+~ 1.5
+# Semana 2: um envelope por turma
+> Gerador: escrever 1 e 200 em {t:de} e {t:ate}. Escrever «Turma 1» no nome. Carregar em {t:web_folha_controlo}.
+Falta a lista de cada turma. Fazemo-la com os mesmos campos dos números.
+Escrevemos de 1 a 200, damos o nome Turma 1 e pedimos esta folha:
+{t:web_folha_controlo}.
+> Abrir a folha de controlo. Mostrar as colunas.
+Sai uma lista só com os números dessa turma, com espaço para nome e contacto.
+> Mudar para 201 e 400, «Turma 2». Repetir. Mostrar seis ficheiros.
+Mudamos para 201 a 400, turma 2, e repetimos até à turma 6.
+Os bilhetes já estão feitos, por isso isto só muda a lista, não muda mais nada.
+~ 1
+> Encher um envelope: bilhetes, lista e uma folha com quatro linhas.
+Cada turma recebe um envelope com os bilhetes, a lista e uma folha de regras.
+São quatro regras, e cabem em meia página.
+Escrever o comprador na lista, no momento da venda.
+Entregar o dinheiro todas as sextas, num envelope fechado, com o valor escrito.
+Devolver os bilhetes por vender até à véspera do sorteio.
+E, na dúvida, perguntar. O contacto de quem organiza está no fim da folha.
+~ 1
+> Fechar o envelope da turma 1 e pôr a data.
+As listas têm contactos de pessoas. Guarde-as fechadas.
+Depois do sorteio e da entrega dos prémios, destrua-as.
+~ 1.5
+# Semanas 3 e 4: vender
+> Cartaz da rifa colado numa porta de vidro. Ao lado, os três prémios desenhados.
+Nas duas semanas seguintes, vende-se. Um cartaz à entrada ajuda muito.
+O site também faz cartazes, com os mesmos prémios e a mesma data.
+Combine com a direção onde se pode vender: ao portão, na festa, na reunião.
+> Um quadro branco com seis linhas, uma por turma, e uma barra a crescer em cada uma.
+À sexta, a associação soma os envelopes e atualiza um quadro.
+O quadro mostra quanto falta para a visita, e não que turma vendeu mais.
+A ideia é chegarem todas ao planetário, não é fazer uma corrida.
+> Lista de uma turma: linhas preenchidas com nomes próprios inventados e linhas em branco.
+Ao fim da primeira semana, a turma 3 está parada, e a turma 1 esgotou.
+Passam-se bilhetes de um envelope para o outro? Não.
+Se os números mudam de turma, ninguém sabe quem responde por eles.
+É melhor a turma 1 ir ajudar a vender os da turma 3, na mesma lista.
+No fim da segunda semana, já só falta vender os últimos bilhetes.
+~ 1.5
+# Semana 5: fechar as contas
+> Seis envelopes devolvidos. Separar bilhetes por vender em seis montes.
+Na véspera do sorteio, voltam os envelopes. É hora de fechar.
+As turmas 1 e 4 venderam tudo. As outras quatro devolveram bilhetes.
+> Escrever num papel os intervalos: 371-400, 561-600, 981-1000, 1141-1200.
+Escrevemos os números que sobraram, em intervalos, e contamos: são 150.
+Então venderam-se 1050. Vamos ver se o dinheiro diz o mesmo.
+> Calculadora, secção {t:web_reconciliar_titulo}. Escrever 1, 1050 e 1050.
+Em {t:web_reconciliar_titulo} pomos o preço, os vendidos e o que está na caixa.
+Bate certo: 1050 euros. Tirando os 120 de custos, sobram 930.
+A visita está paga, com 30 euros de folga.
+> Prender a lista dos números por vender na porta, com fita-cola.
+A lista dos bilhetes por vender fica à vista, antes do sorteio.
+Assim ninguém pode dizer que um número foi tirado depois.
+~ 1.5
+# O sorteio no recreio
+> Portátil numa mesa, no recreio vazio, com a página {t:web_sorteio} aberta.
+Chegou o dia. No recreio há um portátil, uma coluna de som e muita gente.
+Abrimos a página {t:web_sorteio} e escrevemos de 1 até 1200.
+> Escrever 371-400, 561-600, 981-1000, 1141-1200 em {t:web_saltar}.
+Em {t:web_saltar} pomos os 150 que ninguém comprou.
+> Ligar {t:web_sorteio_premios}.
+Vamos começar pelo terceiro prémio e acabar no primeiro, a bicicleta.
+Queremos três momentos, um por prémio. Por isso ligamos esta opção:
+{t:web_sorteio_premios}.
+> Esperar pela hora anunciada. Carregar em {t:web_sorteio_drand}.
+A escola anunciou três horas: quatro, quatro e dez, e quatro e vinte.
+Às quatro em ponto, vamos buscar o código ao drand, uma fonte pública.
+Ninguém na escola escolhe esse código, e ninguém o conhecia antes.
+> Carregar em {t:web_sorteio_sortear} e depois em {t:web_sorteio_ler_voz}.
+Sorteamos, e o site lê o número em voz alta, para todo o recreio.
+~ 3
+> Carregar em {t:web_sorteio_premio_mais}. Pedir outro código. Sortear outra vez.
+Às quatro e dez, acrescentamos um prémio, com um código novo.
+O primeiro número fica como estava, e sai o segundo.
+Um bilhete que já ganhou não volta a sair.
+~ 2
+Às quatro e vinte, o mesmo, para a bicicleta. O recreio inteiro fica calado.
+> Folhear a lista da turma a que pertence o número e pôr o dedo na linha.
+Pelo número sabemos a turma, e a lista dela diz quem ligar.
+Em público, diga só o número. O nome é com a pessoa que ganhou.
+E diga até que dia se pode levantar o prémio, como ficou nas regras.
+> Carregar em {t:web_copiar_ligacao}. Colar a ligação numa mensagem às famílias.
+Depois, copie a ligação do sorteio e envie-a às famílias.
+Quem não pôde vir repete-o em casa, e vê os mesmos números.
+Junte uma linha com o total angariado. As famílias gostam de saber.
+~ 1.5
+# O calendário numa página
+> Calendário de parede com as cinco semanas preenchidas. As frases aparecem escritas.
+Se vai fazer a rifa da sua escola, fotografe este calendário.
+Semana 1: autorização, licença, preço e quem guarda o dinheiro.
+Semana 2: bilhetes com uma só numeração, e um envelope por turma.
+Semanas 3 e 4: vender, e contar o dinheiro todas as sextas.
+Semana 5: devolver, conferir, publicar o que sobrou e sortear.
+> Ecrã final: a página do guia para escolas e espaço para os vídeos sugeridos.
+O guia para escolas, com mais conselhos, está na descrição.
+Boa rifa, e boa visita ao planetário.
+~ 8
