@@ -511,6 +511,7 @@ export function CartaoNumeros({
           rows={3}
           maxLength={MAX_VERSO}
           autoComplete="off"
+          className="texto-verso"
           data-testid="verso"
           {...estado("verso", "dica-verso")}
         />

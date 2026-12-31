@@ -110,8 +110,7 @@ class _Perfis:
 
     def __init__(self, imagem, escala: float):
         self.z = escala
-        branco = Image.new("RGB", imagem.size, (255, 255, 255))
-        self.tinta = _binaria(ImageChops.difference(imagem, branco)).getbbox()
+        self.tinta = _binaria(ImageChops.invert(imagem)).getbbox()
         larg, alt = imagem.size
         # 255 onde a cor muda de um pixel para o seguinte: ao longo de x (linhas verticais) e de y (horizontais)
         self.muda = [_binaria(ImageChops.difference(imagem.crop((0, 0, larg - 1, alt)), imagem.crop((1, 0, larg, alt)))),
@@ -136,8 +135,7 @@ class _Perfis:
 
 
 def _binaria(dif):
-    r, g, b = dif.split()
-    return ImageChops.lighter(ImageChops.lighter(r, g), b).point(lambda v: 255 if v > 10 else 0)
+    return dif.point([0] * 9 + [255] * 247)
 
 
 def _lado(perfis: _Perfis, eixo: int, a: float, b: float, numeros: tuple, desvios: list, primeiro: bool) -> float | None:
@@ -211,7 +209,7 @@ def _sem_talao(zona: tuple, info, perfis: _Perfis) -> tuple:
 
 def partes_do_verso(info, imagem, escala: float) -> tuple:
     """Os retangulos do verso de cada bilhete do modelo (1.o, 2.o...), ja com a folga ate ao corte; () se nao se percebe onde acaba cada um.
-    `imagem`: a pagina do modelo (RGB) a `escala` pixeis por ponto."""
+    `imagem`: a pagina do modelo em cinzentos (modo L) a `escala` pixeis por ponto."""
     perfis = _Perfis(imagem, escala)
     if info.n_campos == 1 and info.celula is not None:
         c, desvios = info.celula, [(0.0, 0.0)]

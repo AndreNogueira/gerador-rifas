@@ -467,7 +467,7 @@
   margin: 0;
   font-weight: 600;
 }
-.passo input[aria-invalid="true"] {
+.passo :is(input, textarea)[aria-invalid="true"] {
   border-color: var(--erro);
 }
 .ajuda {
@@ -615,5 +615,24 @@
     margin: 0;
     font-size: 0.9rem;
     color: var(--suave);
+  }
+}
+
+// o texto do verso do bilhete: o aspeto dos outros campos, com várias linhas
+.texto-verso {
+  width: 100%;
+  min-height: 5.5rem;
+  padding: 8px 12px;
+  border: var(--borda) solid var(--linha);
+  border-radius: var(--raio-c);
+  background: var(--campo);
+  color: var(--texto);
+  box-shadow: var(--campo-anel);
+  resize: vertical;
+
+  &:focus {
+    outline: none;
+    border-color: var(--destaque);
+    box-shadow: var(--campo-anel), var(--campo-anel-foco);
   }
 }

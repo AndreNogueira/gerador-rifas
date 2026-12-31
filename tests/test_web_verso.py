@@ -37,7 +37,7 @@ def test_no_resumo_na_previa_no_pdf_e_na_ficha(c):  # noqa: F811
     assert [p.extract_text().count(SEGREDO) for p in pgs] == [0, 5, 0, 5, 0, 2]                # a ultima folha so tem dois bilhetes
 
 
-@pytest.mark.parametrize("verso, frase", [("Olá 🎉 " + SEGREDO, "«🎉»"), (f"{SEGREDO} " * 60 + "\n" * 59 + "x", "não cabe"), (f"{SEGREDO}\ud800", "")])
+@pytest.mark.parametrize("verso, frase", [("Olá 🎉 " + SEGREDO, "«🎉»"), (SEGREDO + "\nx" * 59, "não cabe"), (f"{SEGREDO}\ud800", "")])
 def test_um_texto_que_nao_serve_avisa_no_campo_e_nao_gera(c, verso, frase):  # noqa: F811
     s = _sessao_pronta(c)
     corpo = json.dumps({**CAMPOS, "verso": verso[:600]})
