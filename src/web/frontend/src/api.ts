@@ -282,6 +282,15 @@ export interface PedidoBingo {
   codigo: string;
 }
 
+/** O corpo de `POST /api/organizacao/{previa.png,pdf}` (`core/organizacao.py`): o que se escreve só entra no ficheiro que se desenha, nada se guarda. */
+export interface PedidoOrganizacao {
+  tipo: "presencas" | "tarefas" | "leva";
+  evento: string;
+  data: string;
+  linhas: string[][];
+  em_branco: boolean;
+}
+
 /** O catálogo do cartaz (`GET /api/cartaz/catalogo`): os desenhos (e as suas três cores), os formatos, os lugares do logótipo e os limites de cada campo. */
 export interface CartazCatalogo {
   desenhos: { id: string; nome: string; cores: string[] }[];
@@ -777,6 +786,10 @@ export const api = {
   bingoPrevia: (p: PedidoBingo, sinal?: AbortSignal) =>
     pedir<Blob>("POST", "/api/bingo/previa.png", { json: p, bruto: true, sinal }),
   bingoPdf: (p: PedidoBingo) => pedir<Blob>("POST", "/api/bingo/pdf", { json: p, bruto: true }),
+  organizacaoPrevia: (p: PedidoOrganizacao, sinal?: AbortSignal) =>
+    pedir<Blob>("POST", "/api/organizacao/previa.png", { json: p, bruto: true, sinal }),
+  organizacaoPdf: (p: PedidoOrganizacao) =>
+    pedir<Blob>("POST", "/api/organizacao/pdf", { json: p, bruto: true }),
   cartelaPrevia: (p: PedidoCartela, sinal?: AbortSignal) =>
     pedir<Blob>("POST", "/api/cartela/previa.png", { json: p, bruto: true, sinal }),
   cartelaPdf: (p: PedidoCartela) => pedir<Blob>("POST", "/api/cartela/pdf", { json: p, bruto: true }),

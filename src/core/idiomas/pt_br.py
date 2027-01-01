@@ -14,6 +14,11 @@ OVERRIDES: dict[str, str] = {
     "web_sorteio_lista_ligacao": "Este link está incompleto ou foi alterado, por isso nenhum resultado é mostrado. Peça-o outra vez, inteiro.",
     "web_sorteio_legal": "Esta página não dá valor legal a uma rifa nem substitui uma autorização. No Brasil, as rifas dependem, em regra, de autorização prévia e, nas autorizadas, a lei federal prevê o sorteio pela Loteria Federal. Confira as regras no site do Ministério da Fazenda antes de vender bilhetes.",
     # #513: no Brasil o cartão de bingo é a «cartela»
+    # #515: as folhas de organização da festa
+    "web_org_ex_banca": "Barraca das rifas",
+    "web_org_ex_licenca": "Conferir as autorizações",
+    "web_org_ex_limpar": "Limpar o local",
+    "web_org_ex_sumos": "Sucos",
     "web_bingo_titulo": "Cartelas de bingo",
     "web_bingo_h1": "Cartelas de bingo para imprimir e sorteador",
     "web_bingo_intro": "Imprima cartelas todas diferentes, com números ou com palavras. No dia da festa, sorteie os números nesta página e mostre tudo em tela cheia, com voz.",

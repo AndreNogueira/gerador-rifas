@@ -72,6 +72,8 @@ TEXTOS = {
                             "Nama hanya keluar dari halaman saat Anda membawanya: dalam berkas atau daftar yang Anda simpan, atau dalam gambar, jika Anda memilih menampilkannya. Hanya nomor yang masuk ke undian. Ini data orang lain: penyelenggara undian bertanggung jawab menyimpannya hanya selama diperlukan dan memperlihatkannya hanya kepada yang berhak."]},
             {"titulo": "Kartu bingo",
              "paragrafos": ["Di halaman “Kartu bingo”, kata-kata dan nama acara dikirim ke server hanya untuk membuat PDF dan tidak disimpan di sana. Hitungan hanya memuat jenis bingo dan kira-kira berapa kartunya (rentang). Pilihan Anda, kata-kata, dan yang sudah keluar tetap ada di browser Anda (penyimpanan lokal), agar permainan tidak hilang, sampai Anda menekan “Mulai ulang” atau menghapus data situs ini."]},
+            {"titulo": "Daftar untuk acara",
+             "paragrafos": ["Pada daftar acara (daftar hadir, tugas, dan siapa membawa apa), yang Anda tulis dikirim ke server hanya untuk membuat PDF dan tidak disimpan. Hitungan hanya mencatat daftar yang dipilih dan apakah kosong."]},
             {"titulo": "Hak Anda",
              "paragrafos": ["Anda berhak atas akses, perbaikan, penghapusan dan keberatan, serta mengajukan pengaduan ke otoritas perlindungan data Anda (di Portugal, "
                             "CNPD, cnpd.pt). Karena kami tidak menyimpan data yang mengidentifikasi Anda, dalam praktiknya hanya sedikit yang dapat diakses atau dihapus; jika ragu, hubungi kami."]},

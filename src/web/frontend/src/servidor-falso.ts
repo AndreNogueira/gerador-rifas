@@ -367,6 +367,54 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_crachas_dica_mesa: "6 marcadores por folha. Corte pelas marcas e dobre ao meio.",
     web_crachas_dica_certificado: "Um certificado por folha A4 deitada, com espaço em branco para assinar.",
     web_crachas_previa: "Pré-visualização da 1.ª folha",
+    web_org_titulo: "Folhas de organização",
+    web_org_h1: "Folhas de presenças, tarefas e quem leva o quê",
+    web_org_intro:
+      "As três listas que se colam na parede numa festa. Preencha no ecrã ou imprima em branco, num PDF em A4.",
+    web_org_privacidade: "O que escrever é enviado ao servidor só para fazer o PDF e não é guardado.",
+    web_org_modelo: "Folha",
+    web_org_presencas: "Presenças",
+    web_org_tarefas: "Tarefas",
+    web_org_leva: "Quem leva o quê",
+    web_org_col_funcao: "Função",
+    web_org_col_nome: "Nome",
+    web_org_col_hora: "Hora",
+    web_org_col_tarefa: "Tarefa",
+    web_org_col_quem: "Quem",
+    web_org_col_quando: "Até quando",
+    web_org_col_feito: "Feito",
+    web_org_col_coisa: "O quê",
+    web_org_col_quantidade: "Quantidade",
+    web_org_col_confirmado: "Confirmado",
+    web_org_doc_festa: "Festa",
+    web_org_linhas: "Linhas",
+    web_org_linha_n: "Linha {n}",
+    web_org_mais: "Acrescentar linha",
+    web_org_tirar: "Tirar a linha {n}",
+    web_org_em_branco: "PDF em branco",
+    web_org_ex_bar: "Bar",
+    web_org_ex_cozinha: "Cozinha",
+    web_org_ex_banca: "Banca das rifas",
+    web_org_ex_entrada: "Entrada",
+    web_org_ex_som: "Som e luz",
+    web_org_ex_licenca: "Pedir a licença à câmara",
+    web_org_ex_reservar_som: "Reservar o som",
+    web_org_ex_bebidas: "Comprar as bebidas",
+    web_org_ex_mesas: "Montar as mesas",
+    web_org_ex_limpar: "Limpar o recinto",
+    web_org_ex_q_mes: "1 mês antes",
+    web_org_ex_q_semanas: "2 semanas antes",
+    web_org_ex_q_vespera: "Na véspera",
+    web_org_ex_q_dia: "No próprio dia",
+    web_org_ex_q_fim: "No fim da festa",
+    web_org_ex_bolo: "Bolo de chocolate",
+    web_org_ex_sumos: "Sumos",
+    web_org_ex_pratos: "Pratos e copos",
+    web_org_ex_salgados: "Salgados",
+    web_org_ex_toalhas: "Toalhas de mesa",
+    err_org_letra:
+      "Há letras que o PDF não sabe desenhar (hindi, árabe, hebraico, emojis…). Linhas: {linhas}.",
+    err_org_texto: "Um dos textos é comprido demais ou tem letras que o PDF não sabe desenhar.",
     web_bingo_titulo: "Cartões de bingo",
     web_bingo_h1: "Cartões de bingo para imprimir e sorteador",
     web_bingo_intro:
@@ -979,6 +1027,8 @@ export class ServidorFalso {
   cartelaErro = "";
   /** Se preenchido, o bingo responde 422 com este texto. */
   bingoErro = "";
+  /** Se preenchido, as folhas de organização respondem 422 com este texto. */
+  organizacaoErro = "";
   /** Se preenchido, os crachás respondem 422 com este texto. */
   crachasErro = "";
   /** Se preenchido, a pré-visualização responde 422 com este texto. */
@@ -1154,6 +1204,10 @@ export class ServidorFalso {
     }
     if (url === "/api/bingo/previa.png" || url === "/api/bingo/pdf") {
       if (this.bingoErro) return this.responder({ detail: this.bingoErro, tipo: "aviso" }, 422);
+      return Promise.resolve(new Response(new Blob(["%PDF-"]), { status: 200 }));
+    }
+    if (url === "/api/organizacao/previa.png" || url === "/api/organizacao/pdf") {
+      if (this.organizacaoErro) return this.responder({ detail: this.organizacaoErro, tipo: "aviso" }, 422);
       return Promise.resolve(new Response(new Blob(["%PDF-"]), { status: 200 }));
     }
     if (url === "/api/crachas/previa.png" || url === "/api/crachas/pdf") {

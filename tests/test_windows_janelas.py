@@ -538,6 +538,28 @@ def test_a_janela_dos_crachas_guarda_o_pdf_da_lista_e_pergunta_antes_de_a_perder
     assert not j.winfo_exists()
 
 
+# ------------------------------------------------------------------ folhas de organização (#515)
+def test_a_janela_das_folhas_guarda_o_pdf_e_a_folha_em_branco(mundo, tmp_path):
+    from core import organizacao
+    mundo.app._abrir_extra("organizacao", mundo.X.Organizacao)
+    j = mundo.app.w_extras["organizacao"]
+    assert j.folha().linhas[0][0] == "Bar"                                            # começa com as linhas de exemplo
+    j.celulas[0][1].set("Nome Inventado")
+    j.protocolos["WM_DELETE_WINDOW"]()
+    assert j.winfo_exists() and len(mundo.perguntas) == 1                             # o que se escreveu não se perde sem perguntar
+    destino = j._guardar_pdf(str(tmp_path / "presencas.pdf"))
+    assert destino.read_bytes() == organizacao.criar_pdf(j.folha(), j.lingua)
+    assert j._guardar_pdf(str(tmp_path / "branco.pdf"), em_branco=True).read_bytes() == organizacao.criar_pdf(j.folha(True), j.lingua)
+    j.v_tipo.set("tarefas")
+    assert j.folha().tipo == "tarefas" and j.folha().linhas[0][0] == "Pedir a licença à câmara"
+    j.v_tipo.set("presencas")
+    assert j.folha().linhas[0][1] == "Nome Inventado"                                  # cada folha guarda o que se lhe escreveu
+    j._acrescentar()
+    j._tirar(0)
+    j.celulas[0][0].set("שלום")
+    assert j._guardar_pdf(str(tmp_path / "nao.pdf")) is None and "שלום" not in j.l_erro.cget("text")
+
+
 # ------------------------------------------------------------------ cartões de bingo (#513)
 def test_a_janela_do_bingo_guarda_o_pdf_com_o_codigo_que_mostra(mundo, monkeypatch, tmp_path):
     from core import bingo

@@ -66,6 +66,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **The draw on your website:** in the [draw](/sorteio), “Put it on my website” gives you the HTML code to show the result, or a blank draw, on your organisation's page. It uses no cookies and stores nothing.
 - **Barcode on the ticket:** the number in Code 128, so a scanner types it for you, on the gallery designs and the numbered labels. It does not replace the verification QR code.
 - **Numbered wristbands:** numbered labels now have a “Paper wristband” size (19 × 256 mm, 10 per A4 sheet), with the glue end left blank and the number in plain view.
+- **[Party sign-up sheets](/folhas-de-organizacao):** fill in on screen, or print blank, attendance, task and “who brings what” lists as an A4 PDF.
 
 ### Improved
 - **Tutorial and Help unified** into one section.

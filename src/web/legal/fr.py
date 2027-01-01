@@ -70,6 +70,8 @@ TEXTOS = {
                             "Les noms ne quittent la page que lorsque vous les emportez : dans le fichier ou la liste que vous enregistrez, ou dans l'image, si vous choisissez de les afficher. Seuls des numéros passent au tirage. Ce sont les données d'autres personnes : il revient à l'organisateur de la tombola de ne les garder que le temps nécessaire et de ne les montrer qu'à qui de droit."]},
             {"titulo": "Cartes de bingo",
              "paragrafos": ["Sur la page « Cartes de bingo », les mots et le nom de la fête sont envoyés au serveur uniquement pour créer le PDF et n'y sont pas conservés. Les comptages ne retiennent que le type de bingo et le nombre de cartes, par tranches. Vos choix, les mots et ce qui est déjà sorti restent dans votre navigateur (stockage local), pour ne pas perdre la partie, jusqu'à ce que vous appuyiez sur « Recommencer » ou effaciez les données de ce site."]},
+            {"titulo": "Feuilles d'organisation",
+             "paragrafos": ["Sur les feuilles d'organisation (présences, tâches et qui apporte quoi), ce que vous écrivez est envoyé au serveur seulement pour créer le PDF et n'est pas conservé. Les comptages ne retiennent que la feuille choisie et si elle était vierge."]},
             {"titulo": "Vos droits",
              "paragrafos": ["Vous avez un droit d'accès, de rectification, d'effacement et d'opposition, et le droit d'introduire une réclamation auprès de votre autorité de protection des données (au Portugal, la CNPD, cnpd.pt). "
                             "Comme nous ne conservons aucune donnée qui vous identifie, il y a en pratique peu à consulter ou à effacer ; en cas de doute, contactez-nous."]},

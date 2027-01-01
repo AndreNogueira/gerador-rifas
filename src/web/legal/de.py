@@ -70,6 +70,8 @@ TEXTOS = {
                             "Die Namen verlassen die Seite nur, wenn Sie sie mitnehmen: in der Datei oder Liste, die Sie speichern, oder im Bild, wenn Sie sie anzeigen lassen. In die Ziehung gehen nur Nummern. Es sind Daten anderer Personen: Wer die Tombola veranstaltet, muss dafür sorgen, dass sie nur so lange wie nötig aufbewahrt und nur den richtigen Personen gezeigt werden."]},
             {"titulo": "Bingokarten",
              "paragrafos": ["Auf der Seite „Bingokarten“ werden die Wörter und der Name des Festes nur zum Erstellen der PDF an den Server gesendet und dort nicht gespeichert. In die Zählungen gehen nur die Bingo-Art und die ungefähre Anzahl der Karten (ein Bereich) ein. Ihre Auswahl, die Wörter und das bereits Gezogene bleiben in Ihrem Browser (lokaler Speicher), damit das Spiel nicht verloren geht, bis Sie „Neu beginnen“ drücken oder die Daten dieser Website löschen."]},
+            {"titulo": "Listen fürs Fest",
+             "paragrafos": ["Bei den Festlisten (Anwesenheit, Aufgaben und wer was bringt) werden Ihre Eingaben nur zum Erstellen der PDF an den Server gesendet und nicht gespeichert. In die Zählungen gehen nur die gewählte Liste und ob sie leer war ein."]},
             {"titulo": "Ihre Rechte",
              "paragrafos": ["Sie haben das Recht auf Auskunft, Berichtigung, Löschung und Widerspruch sowie auf Beschwerde bei Ihrer Datenschutzbehörde (in Portugal die CNPD, cnpd.pt). "
                             "Da wir keine Daten speichern, die Sie identifizieren, gibt es praktisch wenig einzusehen oder zu löschen; bei Fragen sprechen Sie uns an."]},

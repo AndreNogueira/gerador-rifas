@@ -70,6 +70,8 @@ TEXTOS = {
                             "Los nombres solo salen de la página cuando usted los lleva: en el archivo o en la lista que guarde, o en la imagen, si elige mostrarlos. Al sorteo pasan solo números. Son datos de otras personas: corresponde a quien organiza la rifa guardarlos solo mientras los necesite y mostrarlos solo a quien deba verlos."]},
             {"titulo": "Cartones de bingo",
              "paragrafos": ["En la página «Cartones de bingo», las palabras y el nombre de la fiesta se envían al servidor solo para hacer el PDF y no se guardan allí. En los recuentos entra únicamente el tipo de bingo y cuántos cartones fueron, por intervalos. Las opciones, las palabras y lo que ya ha salido quedan en su navegador (almacenamiento local), para que el juego no se pierda, hasta que pulse «Empezar de nuevo» o borre los datos de este sitio."]},
+            {"titulo": "Hojas de organización",
+             "paragrafos": ["En las hojas de organización (asistencia, tareas y quién trae qué), lo que escriba se envía al servidor solo para hacer el PDF y no se guarda. En los recuentos entra solo la hoja elegida y si salió en blanco."]},
             {"titulo": "Sus derechos",
              "paragrafos": ["Tiene derecho de acceso, rectificación, supresión y oposición, y a presentar una reclamación ante su autoridad de protección de datos (en Portugal, la CNPD, cnpd.pt). "
                             "Como no guardamos datos que lo identifiquen, en la práctica hay poco que consultar o borrar; si tiene dudas, hable con nosotros."]},

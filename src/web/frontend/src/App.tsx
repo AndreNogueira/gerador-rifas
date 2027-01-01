@@ -48,6 +48,9 @@ const CalendarioAtividades = preguicoso(() =>
 const Cartaz = preguicoso(() => import("./Cartaz").then((m) => ({ default: m.Cartaz })));
 const Crachas = preguicoso(() => import("./Crachas").then((m) => ({ default: m.Crachas })));
 const Bingo = preguicoso(() => import("./Bingo").then((m) => ({ default: m.Bingo })));
+const FolhasOrganizacao = preguicoso(() =>
+  import("./FolhasOrganizacao").then((m) => ({ default: m.FolhasOrganizacao })),
+);
 const Cartela = preguicoso(() => import("./Cartela").then((m) => ({ default: m.Cartela })));
 const Quadro = preguicoso(() => import("./Quadro").then((m) => ({ default: m.Quadro })));
 const Modelos = preguicoso(() => import("./Modelos").then((m) => ({ default: m.Modelos })));
@@ -166,6 +169,8 @@ function Application() {
               <Crachas />
             ) : caminho === "/cartoes-de-bingo" ? (
               <Bingo />
+            ) : caminho === "/folhas-de-organizacao" ? (
+              <FolhasOrganizacao />
             ) : caminho === "/cartela-de-rifa" ? (
               <Cartela />
             ) : caminho === "/quadro-de-numeros" ? (

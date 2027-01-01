@@ -106,6 +106,10 @@ FUNCIONALIDADES = (
     # com o topico `tut_f_crachas_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados, como a cartela. Ao gravar:
     # Funcionalidade("crachas", PLATAFORMAS, "web_crachas_titulo", ("win_m_extras", "web_crachas_titulo")) - ou so ("web",) enquanto faltar o de
     # Windows -, a cena de docs/PENDENTE.md em e2e/videos.spec.ts e `cena_crachas` em CENAS (app/testes/fazer_videos_windows.py).
+    # #515: as folhas de organizacao (presencas, tarefas, quem leva o que) existem no site (`/folhas-de-organizacao`) e na app Windows (menu «Extras»,
+    # `app/extras.py::Organizacao`), com o topico `tut_f_organizacao_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados, como a
+    # cartela. Ao gravar: Funcionalidade("organizacao", PLATAFORMAS, "web_org_titulo", ("win_m_extras", "web_org_titulo")) - ou so ("web",) enquanto
+    # faltar o de Windows -, a cena de docs/PENDENTE.md em e2e/videos.spec.ts e `cena_organizacao` em CENAS (app/testes/fazer_videos_windows.py).
     # #513: os cartoes de bingo existem no site (`/cartoes-de-bingo`) e na app Windows (menu «Extras», `app/extras.py::Bingo`). O sorteador para projetar e so do
     # site, como o do #501: precisa do ecra inteiro e da voz do browser. Quem imprime na app Windows escreve no site o codigo que vai em cada cartao e confere la
     # quem ganhou. O topico `tut_f_bingo_*` ja esta nas 22 linguas, mas so entra aqui com os videos gravados E publicados, como a cartela. Ao gravar:

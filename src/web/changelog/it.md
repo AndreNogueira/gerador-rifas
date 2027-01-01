@@ -66,6 +66,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **L'estrazione nel tuo sito:** nell'[estrazione](/sorteio), «Metti sul mio sito» dà il codice HTML per mostrare il risultato, o un'estrazione da compilare, nella pagina della tua associazione. Non usa cookie e non salva nulla.
 - **Codice a barre sul biglietto:** il numero in Code 128, che un lettore scrive al posto suo, nei modelli della galleria e nelle etichette numerate. Non sostituisce il QR di verifica.
 - **Braccialetti numerati:** le etichette numerate hanno la misura «Braccialetto di carta» (19 × 256 mm, 10 per foglio A4), con l'estremità della colla bianca e il numero in vista.
+- **[Fogli di organizzazione](/folhas-de-organizacao):** compila a schermo o stampa in bianco le liste di presenze, compiti e «chi porta cosa», in PDF A4.
 
 ### Migliorato
 - **Tutorial e Aiuto unificati** in un’unica sezione.
