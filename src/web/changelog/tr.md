@@ -59,6 +59,7 @@
 - **Boş ve dolu numaralar tablosu:** [tabloda](/quadro-de-numeros) alınmış numaraları işaretleyin, yalnızca numaralı bir görsel paylaşın ve sonunda dolular arasında çekiliş yapın. Adlar cihazınızda kalır.
 - **Biletin arkasında metin:** kuralları, ödül teslimini veya iletişim bilgilerini “Arka yüz metni” alanına yazın; PDF'de her yapraktan sonra çift taraflı baskıya hazır arka yüzü gelir.
 - **Çekiliş görseli:** [çekilişte](/sorteio) sosyal medya için sonucun kare ya da dikey görselini oluşturun. Yaptığınız çekilişler yalnızca bu cihazdaki bir listede kalır.
+- **Görsel olarak bilet belgesi:** alıcı için mesajda çekilişin adı, numara ve çekiliş tarihiyle paylaşabileceğiniz veya indirebileceğiniz bir görsel oluşturun. Alıcı adı ve fiyat içermez, kâğıt biletin yerine geçmediğini belirtir.
 
 ### İyileştirildi
 - **Eğitim ve Yardım birleştirildi** tek bir bölümde.

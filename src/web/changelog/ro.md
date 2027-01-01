@@ -59,6 +59,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Tabla numerelor libere și ocupate:** pe [tablă](/quadro-de-numeros), marcați numerele deja luate, distribuiți o imagine doar cu numere și, la final, extrageți dintre cele ocupate. Numele rămân pe dispozitivul dumneavoastră.
 - **Text pe spatele biletului:** scrieți regulile, ridicarea premiilor sau datele de contact în „Textul de pe verso” și, după fiecare foaie, PDF-ul conține versoul ei, gata de tipărit față-verso.
 - **Imaginea tragerii:** la [tragere](/sorteio), creați o imagine pătrată sau verticală a rezultatului pentru rețelele sociale. Tragerile făcute rămân într-o listă doar pe acest dispozitiv.
+- **Dovada biletului ca imagine:** în mesajul pentru cumpărător, creați o imagine cu numele tombolei, numărul și data tragerii, de partajat sau descărcat. Fără numele cumpărătorului sau preț, cu precizarea că nu înlocuiește biletul pe hârtie.
 
 ### Îmbunătățit
 - **Tutorial și Ajutor unificate** într-o singură secțiune.

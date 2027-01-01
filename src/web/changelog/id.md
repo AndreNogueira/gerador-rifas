@@ -59,6 +59,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Papan nomor tersedia dan terisi:** di [papan](/quadro-de-numeros), tandai nomor yang sudah diambil, bagikan gambar yang hanya berisi nomor dan, di akhir, undi di antara yang terisi. Nama tetap di perangkat Anda.
 - **Teks di balik tiket:** tulis aturan, pengambilan hadiah, atau kontak di “Teks di balik tiket”, dan setelah setiap lembar PDF memuat sisi belakangnya, siap dicetak bolak-balik.
 - **Gambar undian:** di [undian](/sorteio), buat gambar hasil persegi atau vertikal untuk media sosial. Undian yang Anda buat tersimpan dalam daftar hanya di perangkat ini.
+- **Bukti tiket berupa gambar:** di pesan untuk pembeli, buat gambar berisi nama undian, nomor dan tanggal pengundian, untuk dibagikan atau diunduh. Tanpa nama pembeli atau harga, dan menyatakan bahwa ia tidak menggantikan tiket kertas.
 
 ### Ditingkatkan
 - **Tutorial dan Bantuan disatukan** menjadi satu bagian.

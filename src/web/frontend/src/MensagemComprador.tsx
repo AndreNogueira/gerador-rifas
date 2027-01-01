@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Comprovativo } from "./Comprovativo";
 import { useI18n } from "./i18n";
 import { Icone } from "./icones";
 
@@ -7,7 +8,7 @@ import { Icone } from "./icones";
  * papel (número do bilhete, nome, contacto) — só no browser, nada se envia nem se guarda. O botão abre o WhatsApp
  * (`wa.me`) já com o texto escrito, para quem vende escolher o contacto a quem enviar.
  */
-export function MensagemComprador() {
+export function MensagemComprador({ nomeDaRifa = "" }: { nomeDaRifa?: string }) {
   const { t } = useI18n();
   const [numero, setNumero] = useState("");
   const [nome, setNome] = useState("");
@@ -70,6 +71,11 @@ export function MensagemComprador() {
         <Icone nome="whatsapp" />
         {t("web_msg_comprador_whatsapp")}
       </button>
+      <Comprovativo
+        numero={numero.trim()}
+        quando={quando.trim() || t("web_msg_comprador_combinar")}
+        nomeInicial={nomeDaRifa}
+      />
     </div>
   );
 }

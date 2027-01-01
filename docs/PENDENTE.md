@@ -26,6 +26,7 @@ a fase:
 | Vídeos do **texto no verso do bilhete** (#504), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (o tópico `tut_f_verso_*` já está traduzido); a caixa «Texto do verso» de `app/extras.py::Opcoes` falta provar num Windows com ecrã (`teste_extras.py`) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_verso` em `fazer_videos_windows.py` e a do site mais abaixo | #504 |
 | Vídeos de **numerar de 2 em 2 e sufixo** (#503), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (sem ele o tópico, já traduzido, não aparece no tutorial) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_passo` em `fazer_videos_windows.py` e a do site mais abaixo | #503 |
 | Vídeo do **quadro de números** (#502), só do site, e o registo `quadro` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #502 |
+| Vídeo do **comprovativo do bilhete em imagem** (#508), só do site, e o registo `comprovativo` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está no fim deste documento. Na app Windows não existe (a mensagem para o comprador, B11.7, também não) | #508 |
 | Vídeos de **«Os meus guardados»** na app Windows (#266) e `"windows"` no registo `guardados` de `core/tutorial.py` | **bloqueado**: precisa de um Windows com ecrã. A janela (`app/extras.py::Guardados`) e a cena (`cena_guardados` em `fazer_videos_windows.py`) estão feitas |
 | Vídeo do **sorteio em ecrã inteiro** (#501), só do site, e o registo `palco` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #501 |
 | Vídeo da **imagem do sorteio e histórico no aparelho** (#511), só do site, e o registo `sorteio_imagem` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #511 |
@@ -363,6 +364,30 @@ e que a `Funcionalidade("sorteio_imagem", …)` do comentário em `core/tutorial
       await legenda(page, T("Quadrada ou vertical, sem nomes", "Square or vertical, without names"), 2400);
       await ir(page, page.getByTestId("sorteios-feitos"));
       await legenda(page, T("Os sorteios ficam neste aparelho", "Draws stay on this device"), 2400);
+    },
+  },
+```
+
+## Cena do vídeo do comprovativo em imagem (#508), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, depois da `whatsapp`, no mesmo commit que os vídeos `web_comprovativo_pt.mp4`/`web_comprovativo_en.mp4` e que a
+`Funcionalidade("comprovativo", …)` do comentário em `core/tutorial.py`.
+
+```ts
+  {
+    id: "comprovativo",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/criar" : `/${lg}/criar`);
+      await escrever(page, page.getByTestId("nome"), T("Rifa da Turma", "Class raffle"));
+      await clicar(page, page.getByTestId("abrir-mensagem-comprador"));
+      await legenda(page, T("Comprovativo do bilhete em imagem", "Ticket receipt as an image"), 2000);
+      await escrever(page, page.getByTestId("msg-comprador-numero"), "0047");
+      await escrever(page, page.getByTestId("msg-comprador-quando"), T("sábado às 20h", "Saturday at 8pm"));
+      await clicar(page, page.getByTestId("comprovativo-fazer"));
+      await ir(page, page.getByTestId("comprovativo-previa"));
+      await legenda(page, T("Sem o nome do comprador nem preço", "No buyer name and no price"), 2600);
+      await ir(page, page.getByTestId("comprovativo-descarregar"));
+      await legenda(page, T("Partilhe ou descarregue; não substitui o bilhete em papel", "Share or download; it does not replace the paper ticket"), 2800);
     },
   },
 ```

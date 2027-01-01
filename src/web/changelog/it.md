@@ -59,6 +59,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Tabellone dei numeri liberi e occupati:** nel [tabellone](/quadro-de-numeros) segni i numeri già presi, condivida un'immagine con i soli numeri e, alla fine, estragga tra gli occupati. I nomi restano sul suo dispositivo.
 - **Testo sul retro del biglietto:** scriva le regole, il ritiro dei premi o i contatti in «Testo sul retro» e, dopo ogni foglio, il PDF contiene quello del retro, pronto per la stampa fronte-retro.
 - **Immagine dell'estrazione:** nell'[estrazione](/sorteio), crea un'immagine quadrata o verticale del risultato per i social. Le estrazioni fatte restano in un elenco solo su questo dispositivo.
+- **Ricevuta del biglietto come immagine:** nel messaggio per l'acquirente, crei un'immagine con il nome della lotteria, il numero e la data dell'estrazione, da condividere o scaricare. Senza il nome dell'acquirente né il prezzo, e avvisa che non sostituisce il biglietto di carta.
 
 ### Migliorato
 - **Tutorial e Aiuto unificati** in un’unica sezione.

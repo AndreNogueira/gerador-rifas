@@ -59,6 +59,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Tablero de números libres y ocupados:** en el [tablero](/quadro-de-numeros), marque los que ya tienen dueño, comparta una imagen solo con números y, al final, sortee entre los ocupados. Los nombres se quedan en su dispositivo.
 - **Texto en el reverso del boleto:** escriba las reglas, la recogida de premios o los contactos en «Texto del reverso» y, después de cada hoja, el PDF trae la del reverso, lista para imprimir a doble cara.
 - **Imagen del sorteo:** en el [sorteo](/sorteio), haga una imagen cuadrada o vertical del resultado para las redes sociales. Los sorteos que haga quedan en una lista solo en este dispositivo.
+- **Comprobante del boleto en imagen:** en el mensaje para el comprador, cree una imagen con el nombre de la rifa, el número y la fecha del sorteo, para compartir o descargar. Sin el nombre del comprador ni el precio, y avisa de que no sustituye al boleto en papel.
 
 ### Mejorado
 - **Tutorial y Ayuda unificados** en una sola sección.

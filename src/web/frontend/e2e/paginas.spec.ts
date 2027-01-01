@@ -11,6 +11,32 @@ test.describe("páginas, sorteio e PWA", () => {
     await expect(page.locator("body")).not.toContainText(/ficheiro|ecrã|descarregar/i); // e nada de Portugal
   });
 
+  test("o comprovativo do bilhete (#508): a imagem faz-se no browser, descarrega-se e cabe a 320 px em alemão", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 700 });
+    await page.goto("/de/criar");
+    await page.getByTestId("abrir-mensagem-comprador").click();
+    await expect(page.getByTestId("comprovativo-fazer")).toBeDisabled();
+    await page.getByTestId("msg-comprador-numero").fill("0047");
+    await page.getByTestId("msg-comprador-nome").fill("Maria");
+    const pedidos: string[] = [];
+    page.on("request", (r) => {
+      if (/^https?:/.test(r.url())) pedidos.push(r.url());
+    });
+    await page.getByTestId("comprovativo-fazer").click();
+    const img = page.getByTestId("comprovativo-previa");
+    await expect(img).toHaveJSProperty("naturalWidth", 1080);
+    await expect(img).not.toHaveAttribute("alt", /Maria/);
+    expect(pedidos.filter((u) => /0047|Maria/.test(u))).toEqual([]); // nada vai ao servidor
+    const [png] = await Promise.all([
+      page.waitForEvent("download"),
+      page.getByTestId("comprovativo-descarregar").click(),
+    ]);
+    expect(png.suggestedFilename()).toBe("comprovativo-do-bilhete.png");
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(320);
+  });
+
   test("o preçário: escolher a ocasião, escrever preços, ver a pré-visualização e descarregar o PDF e a imagem", async ({
     page,
   }) => {

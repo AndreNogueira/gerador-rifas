@@ -61,6 +61,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Quadro de números livres e ocupados:** no [quadro](/quadro-de-numeros), marque o que já tem dono, partilhe uma imagem só com números e sorteie no fim entre os ocupados. Os nomes ficam no seu aparelho.
 - **Texto no verso do bilhete:** escreva as regras, o levantamento dos prémios ou os contactos em «Texto do verso» e o PDF passa a trazer, depois de cada folha, a do verso, pronta a imprimir dos dois lados.
 - **Imagem do sorteio:** no [sorteio](/sorteio), faça uma imagem quadrada ou vertical do resultado para as redes sociais. Os sorteios que fizer ficam numa lista só neste aparelho.
+- **Comprovativo do bilhete em imagem:** na mensagem para o comprador, faça uma imagem com o nome da rifa, o número e a data do sorteio, para partilhar ou descarregar. Sem o nome do comprador nem preço, e avisa que não substitui o bilhete em papel.
 
 ### Melhorado
 - **Tutorial e Ajuda unificados** numa só secção coerente, mais fácil de navegar.

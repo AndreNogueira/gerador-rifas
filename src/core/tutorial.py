@@ -137,6 +137,10 @@ FUNCIONALIDADES = (
     # ligacao (a lista serve para a reabrir e a imagem leva o endereco onde se confirma), e a imagem e desenhada pelo browser para partilhar dali.
     # O site da os mesmos numeros com os mesmos dados. O topico `tut_f_sorteio_imagem_*` ja esta nas 22 linguas, mas so entra aqui com os videos
     # gravados E publicados, como a cartela. Ao gravar: Funcionalidade("sorteio_imagem", ("web",), "web_sorteio") e a cena de docs/PENDENTE.md.
+    # #508: o comprovativo do bilhete em imagem (junto da mensagem para o comprador, B11.7) e so do site: faz-se no browser, para partilhar a
+    # partir do telemovel, e na app Windows nao existe a mensagem a que se junta (decisao do dono pendente desde 2026-12-19) nem janela de partilha.
+    # O topico `tut_f_comprovativo_*` esta nas 22 linguas, mas so entra aqui com o video gravado E publicado, como a cartela. Ao gravar:
+    # Funcionalidade("comprovativo", ("web",), "web_msg_comprador_botao") e a cena de docs/PENDENTE.md em e2e/videos.spec.ts.
     # docs/PLANO_GUARDADOS.md: guardar e repor o template, os algarismos e as opcoes com nome, sem contas (core/guardados.py).
     # #266: a janela ja existe na app Windows (`app/extras.py::Guardados`), mas a plataforma "windows" so entra aqui com os videos
     # windows_guardados_pt.mp4 e windows_guardados_en.mp4. Ao grava-los: Funcionalidade("guardados", PLATAFORMAS, "web_guardados_titulo",

@@ -59,6 +59,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Tablica wolnych i zajętych numerów:** na [tablicy](/quadro-de-numeros) zaznacz zajęte numery, udostępnij obraz z samymi numerami i na koniec losuj wśród zajętych. Imiona zostają na Twoim urządzeniu.
 - **Tekst na odwrocie losu:** wpisz zasady, odbiór nagród lub dane kontaktowe w polu „Tekst na odwrocie”, a po każdym arkuszu PDF będzie zawierał jego odwrót, gotowy do druku dwustronnego.
 - **Obraz z losowania:** w [losowaniu](/sorteio) utwórz kwadratowy lub pionowy obraz wyniku do mediów społecznościowych. Wykonane losowania są na liście tylko na tym urządzeniu.
+- **Potwierdzenie losu jako obraz:** w wiadomości dla kupującego utwórz obraz z nazwą loterii, numerem i datą losowania do udostępnienia lub pobrania. Bez imienia kupującego i ceny, z informacją, że nie zastępuje losu w wersji papierowej.
 
 ### Ulepszono
 - **Samouczek i Pomoc połączone** w jedną sekcję.

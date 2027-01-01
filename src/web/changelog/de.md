@@ -59,6 +59,7 @@
 - **Tafel der freien und vergebenen Nummern:** Auf der [Tafel](/quadro-de-numeros) markieren Sie vergebene Nummern, teilen ein Bild nur mit Nummern und ziehen am Ende unter den vergebenen. Die Namen bleiben auf Ihrem Gerät.
 - **Text auf der Rückseite des Loses:** Schreiben Sie Regeln, Gewinnabholung oder Kontaktdaten in „Text auf der Rückseite“, und die PDF enthält nach jedem Blatt die Rückseite, fertig für den beidseitigen Druck.
 - **Bild der Ziehung:** Erstellen Sie bei der [Ziehung](/sorteio) ein quadratisches oder hochformatiges Bild des Ergebnisses für soziale Netzwerke. Ihre Ziehungen stehen in einer Liste nur auf diesem Gerät.
+- **Losbestätigung als Bild:** Erstellen Sie in der Nachricht für den Käufer ein Bild mit dem Namen der Tombola, der Nummer und dem Verlosungstermin zum Teilen oder Herunterladen. Ohne Käufernamen und Preis, mit dem Hinweis, dass es das Los aus Papier nicht ersetzt.
 
 ### Verbessert
 - **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.

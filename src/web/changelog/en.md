@@ -59,6 +59,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Board of free and taken numbers:** on the [board](/quadro-de-numeros), mark the numbers already taken, share an image with numbers only and, at the end, draw among the taken ones. Names stay on your device.
 - **Text on the back of the ticket:** type the rules, prize collection or contact details in “Text on the back” and, after each sheet, the PDF now has the one for the back, ready for double-sided printing.
 - **Draw image:** in the [draw](/sorteio), make a square or vertical image of the result for social media. The draws you make are kept in a list on this device only.
+- **Ticket receipt as an image:** in the message for the buyer, make a picture with the raffle name, the number and the draw date, to share or download. No buyer name or price, and it states that it does not replace the paper ticket.
 
 ### Improved
 - **Tutorial and Help unified** into one section.

@@ -59,6 +59,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Tabule volných a obsazených čísel:** na [tabuli](/quadro-de-numeros) označte čísla, která už někdo má, sdílejte obrázek jen s čísly a nakonec losujte z obsazených. Jména zůstávají ve vašem zařízení.
 - **Text na zadní straně losu:** napište pravidla, výdej výher nebo kontakty do pole „Text na zadní straně“ a PDF bude mít po každém listu jeho zadní stranu, připravenou k oboustrannému tisku.
 - **Obrázek losování:** v [losování](/sorteio) vytvořte čtvercový obrázek nebo obrázek výsledku na výšku pro sociální sítě. Provedená losování zůstávají v seznamu jen v tomto zařízení.
+- **Potvrzení o losu jako obrázek:** ve zprávě pro kupujícího vytvořte obrázek s názvem tomboly, číslem a datem losování ke sdílení nebo stažení. Bez jména kupujícího a ceny a s upozorněním, že nenahrazuje papírový los.
 
 ### Vylepšeno
 - **Tutoriál a Nápověda sloučeny** do jedné sekce.

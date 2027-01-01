@@ -420,7 +420,7 @@ function Acoes({
           </button>
           <MeusGuardados campos={campos} repor={repor} />
         </div>
-        {mostrarMsg && <MensagemComprador />}
+        {mostrarMsg && <MensagemComprador nomeDaRifa={campos.nome} />}
       </div>
     </section>
   );
