@@ -62,6 +62,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Lotbevestiging als afbeelding:** maak in het bericht voor de koper een afbeelding met de naam van de loterij, het nummer en de trekkingsdatum, om te delen of te downloaden. Zonder kopersnaam of prijs, en met de vermelding dat ze het papieren lot niet vervangt.
 - **Namen trekken:** plak bij de [trekking](/sorteio) een lijst met namen en draai aan het rad, of zie de namen voorbijkomen als de lijst lang is. U kunt getrokken namen weghalen, en de namen verlaten uw apparaat niet zonder dat u erom vraagt.
 - **[Bingokaarten en trekking](/cartoes-de-bingo):** kaarten met 75 of 90 nummers, of met woorden, allemaal anders en in één pdf. Trek de nummers op volledig scherm, met stem, en controleer de winnende kaart. Zonder geldbedragen.
+- **Voorgeperforeerde vellen:** kies het formaat op maat, druk de testpagina af en corrigeer de afwijking van de printer: elk lot komt op zijn kaartje.
 
 ### Verbeterd
 - **Tutorial en Hulp samengevoegd** tot één sectie.

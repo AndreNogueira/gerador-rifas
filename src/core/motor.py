@@ -943,6 +943,9 @@ class Disposicao:
     celula: Ret                # a rifa, no template (y para baixo)
     origem: str = "pagina"
     marcas: bool = False       # marcas de corte nas margens da folha (ver Documento._ops_marcas)
+    escala: float = 1.0        # a rifa reduzida ou ampliada para caber num cartao ja picotado (core.picotadas)
+    desvio: tuple = (0.0, 0.0)  # (direita, baixo) em pt: a correcao da impressora, igual na frente e no verso
+    formato: str = ""          # o id de `picotadas.FORMATOS`, se a folha e picotada
 
     @property
     def n(self) -> int:
@@ -1153,9 +1156,11 @@ class Documento:
         y para baixo), rodada `rot` graus no sentido anti-horario."""
         cx0, cy0, cx1, cy1 = self.bbox
         cw, ch, alt = cx1 - cx0, cy1 - cy0, self.altura
+        s = self.disp.escala
+        x, y = x + self.disp.desvio[0], y + self.disp.desvio[1]
         if rot == 0:
-            return f"1 0 0 1 {_f(x - cx0)} {_f(alt - y - ch - cy0)}"
-        return f"0 1 -1 0 {_f(x + ch + cy0)} {_f(alt - y - cw - cx0)}"
+            return f"{_f(s)} 0 0 {_f(s)} {_f(x - s * cx0)} {_f(alt - y - s * (ch + cy0))}"
+        return f"0 {_f(s)} {_f(-s)} 0 {_f(x + s * (ch + cy0))} {_f(alt - y - s * (cw + cx0))}"
 
     def _logotipo(self, marca, lugar: tuple) -> str:
         """Embebe o logotipo (uma so vez neste PDF) e devolve os operadores que o desenham no seu lugar (`lugares`), em coordenadas do
@@ -1308,8 +1313,11 @@ class Documento:
                 self.xobjetos[NameObject("/Verso")] = controlo.textos_embebidos(w, v.pdf, v.tamanho)
             x0, y0 = (0.0, 0.0) if self.disp is not None else self.caixa[:2]
             ops = []
+            s, (dx, dy) = (self.disp.escala, self.disp.desvio) if self.disp is not None else (1.0, (0.0, 0.0))
+            x0, y0 = x0 + dx, y0 - dy                      # o desvio depois de espelhar: na pagina do verso vai para o mesmo lado
             for ret, rot in v.lugares[:n]:
                 a, b, c, d, e, f = verso.matriz(ret, rot, self.altura)
+                a, b, c, d = (_f(k * s) for k in (a, b, c, d))
                 ops.append(f"q {a} {b} {c} {d} {_f(e + x0)} {_f(f + y0)} cm /Verso Do Q\n")
             st = DecodedStreamObject()
             st.set_data("".join(ops).encode("latin-1"))
@@ -1448,7 +1456,8 @@ def preparar_verso(prep: Preparado, texto: str) -> VersoPronto | None:
         larg, alt = d.largura, d.altura
         x0, y0, x1, y1 = prep.info.versos[0]
         a0, b0, a1, b1 = x0 - d.celula.x0, y0 - d.celula.y0, x1 - d.celula.x0, y1 - d.celula.y0         # dentro da rifa
-        cw = d.celula.width
+        cw, s = d.celula.width, d.escala
+        a0, b0, a1, b1, cw = a0 * s, b0 * s, a1 * s, b1 * s, cw * s
         frente = [((x + a0, y + b0, x + a1, y + b1) if rot == 0 else (x + b0, y + cw - a1, x + b1, y + cw - a0), (rot0 + rot) % 360)
                   for x, y, rot in d.posicoes]
     lugares_ = [(verso.espelhar(ret, larg, alt), verso.rotacao_espelhada(rot, larg, alt)) for ret, rot in frente]
@@ -1537,7 +1546,7 @@ def gerar(tr: Trabalho, prep: Preparado, log: Log = _sem_log,
     largura = series.largura(tr.digitos, tr.inicio, tr.fim, tr.passo)
     if prep.disp is not None:
         d = prep.disp
-        log(msg("log_folha", papel=d.papel, n=d.n, w=f"{d.celula.width / MM:.0f}", h=f"{d.celula.height / MM:.0f}"))
+        log(msg("log_folha", papel=d.papel, n=d.n, w=f"{d.escala * d.celula.width / MM:.0f}", h=f"{d.escala * d.celula.height / MM:.0f}"))
         if d.n > AVISO_POR_PAGINA:
             log(msg("aviso_muitas", n=d.n))
     verso = preparar_verso(prep, tr.verso)

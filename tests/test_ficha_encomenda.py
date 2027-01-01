@@ -17,7 +17,7 @@ ROTULOS = {
     "cor_sim": "Sim, a cores", "cor_nao": "Não, só a preto",
     "numeracao": "Numeração", "numeracao_valor": "Já incluída no PDF: não voltar a numerar", "picote": "Picotado entre talão e bilhete",
     "sim": "Sim", "nao": "Não", "blocos": "Blocos", "blocos_valor": "Blocos de: ______ bilhetes, agrafados", "acabamento": "Acabamento sugerido",
-    "acabamento_marcas": "Cortar pelas marcas de corte impressas", "acabamento_reto": "Corte reto com guilhotina",
+    "acabamento_marcas": "Cortar pelas marcas de corte impressas", "acabamento_reto": "Corte reto com guilhotina", "acabamento_picotada": "Folha já picotada: não cortar",
 }
 
 

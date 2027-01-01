@@ -67,6 +67,14 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_ordem_pilha: "Por pilha",
     web_ordem_dica: "Por pilha: corte juntas todas as folhas de cada PDF e cada monte sai já por ordem.",
     web_marcas: "Marcas de corte",
+    web_picotada: "Folha já picotada",
+    web_picotada_nenhuma: "Não, vou cortar",
+    web_picotada_formato: "{w} × {h} mm · {n} por folha {papel}",
+    web_picotada_talao: "com talão",
+    web_desvio_x: "Desvio para a direita (mm)",
+    web_desvio_y: "Desvio para baixo (mm)",
+    web_desvio_dica: "Imprima a página de teste e compare-a com a folha picotada.",
+    web_folha_teste: "Página de teste",
     web_sorteio: "Sorteio",
     web_modelos_t: "Modelos de rifa para imprimir, já numerados",
     web_modelos_intro:
@@ -877,6 +885,9 @@ export const CAMPOS_PADRAO: Campos = {
   cor_serie: "",
   por_pilha: "",
   marcas: "",
+  picotada: "",
+  desvio_x: "",
+  desvio_y: "",
   logo_posicao: "",
   logo_tamanho: "25",
   cor_numeros: "",
@@ -932,6 +943,8 @@ export class ServidorFalso {
   cartaoVencedorErro = "";
   /** Se preenchido, a ficha de encomenda (B11.6) responde 422 com este texto. */
   fichaErro = "";
+  /** A recusa da página de teste da folha picotada (#505). */
+  testeErro = "";
   /** Se preenchido, ir buscar os ficheiros da sessão (para «Os meus guardados») responde 429 com este texto. */
   ficheirosErro = "";
   valesErro = "";
@@ -1442,6 +1455,11 @@ export class ServidorFalso {
     if (fm?.[1]) {
       if (!this.sessoes.get(fm[1])) return this.responder({ detail: "Sessão expirada", tipo: "erro" }, 404);
       if (this.fichaErro) return this.responder({ detail: this.fichaErro, tipo: "aviso" }, 422);
+      return Promise.resolve(new Response(new Blob(["%PDF"]), { status: 200 }));
+    }
+
+    if (/^\/api\/sessoes\/[^/?]+\/folha-de-teste\.pdf$/.test(url)) {
+      if (this.testeErro) return this.responder({ detail: this.testeErro, tipo: "aviso" }, 422);
       return Promise.resolve(new Response(new Blob(["%PDF"]), { status: 200 }));
     }
 

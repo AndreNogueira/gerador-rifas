@@ -62,6 +62,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Potwierdzenie losu jako obraz:** w wiadomości dla kupującego utwórz obraz z nazwą loterii, numerem i datą losowania do udostępnienia lub pobrania. Bez imienia kupującego i ceny, z informacją, że nie zastępuje losu w wersji papierowej.
 - **Losowanie imion:** w [losowaniu](/sorteio) wklej listę imion i zakręć kołem, a przy długiej liście zobacz, jak imiona się przesuwają. Możesz usunąć już wylosowanych, a imiona nie opuszczają urządzenia bez Twojej prośby.
 - **[Karty do bingo i losowanie](/cartoes-de-bingo):** karty z 75 lub 90 liczbami albo ze słowami, każda inna, w jednym pliku PDF. W dniu imprezy losuj na pełnym ekranie, z głosem, i sprawdź zwycięską kartę. Bez kwot pieniędzy.
+- **Arkusze z perforacją:** wybierz format według wymiarów, wydrukuj stronę testową i skoryguj przesunięcie drukarki: każdy los trafia na swoją kartę.
 
 ### Ulepszono
 - **Samouczek i Pomoc połączone** w jedną sekcję.

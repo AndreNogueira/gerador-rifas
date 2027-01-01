@@ -62,6 +62,7 @@
 - **Görsel olarak bilet belgesi:** alıcı için mesajda çekilişin adı, numara ve çekiliş tarihiyle paylaşabileceğiniz veya indirebileceğiniz bir görsel oluşturun. Alıcı adı ve fiyat içermez, kâğıt biletin yerine geçmediğini belirtir.
 - **İsim çekilişi:** [çekilişte](/sorteio) bir isim listesi yapıştırıp çarkı çevirin; liste uzunsa isimler ekranda akar. Çıkanları listeden kaldırabilirsiniz ve siz istemedikçe isimler cihazınızdan ayrılmaz.
 - **[Bingo kartları ve çekiliş](/cartoes-de-bingo):** 75 veya 90 sayılı ya da kelimeli, hepsi farklı kartlar tek bir PDF'te. Etkinlik günü sayıları sesli olarak tam ekranda çekin ve kazanan kartı kontrol edin. Para tutarı yoktur.
+- **Hazır perforeli kâğıtlar:** ölçüsüne göre biçimi seçin, test sayfasını yazdırın ve yazıcının kaymasını düzeltin: her bilet kendi kartına denk gelir.
 
 ### İyileştirildi
 - **Eğitim ve Yardım birleştirildi** tek bir bölümde.

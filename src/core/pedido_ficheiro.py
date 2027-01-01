@@ -1,7 +1,7 @@
 """Guardar e abrir o pedido num ficheiro (app Windows 2.6; no site é «Copiar ligação»): os valores do formulário e das opções «Extras», em JSON.
 
 Nunca leva o template, o ficheiro dos algarismos, a pasta de destino nem o logótipo (são caminhos do computador de quem guarda e o template nunca se
-guarda); leva o resto: números, modo, papel, margem, nome dos ficheiros, séries, sufixo, números a saltar, passo, cores, marcas de corte, ordem dos números, texto do verso e canto/tamanho do logótipo.
+guarda); leva o resto: números, modo, papel, margem, nome dos ficheiros, séries, sufixo, números a saltar, passo, cores, marcas de corte, formato de folha picotada (o desvio não: é da impressora), ordem dos números, texto do verso e canto/tamanho do logótipo.
 Ao abrir, o que não se conhece ignora-se e cada valor é validado (tipo, tamanho, forma), de modo que um ficheiro alterado à mão não estraga a app.
 """
 from __future__ import annotations
@@ -9,7 +9,7 @@ from __future__ import annotations
 import json
 import re
 
-from . import lugares, marca, series, verso
+from . import lugares, marca, picotadas, series, verso
 from .i18n import t
 from .motor import PAPEIS, ErroRifas
 from .pedido import inteiro_ou_nada
@@ -54,6 +54,7 @@ CAMPOS = {                       # campo -> validação (True se o valor serve)
     "verso": _texto(verso.MAX_TEXTO),
     "cor_serie": lambda v: isinstance(v, bool),
     "marcas": lambda v: isinstance(v, bool),
+    "picotada": lambda v: v == "" or isinstance(v, str) and v in picotadas.FORMATOS,
     "por_pilha": lambda v: isinstance(v, bool),
     "cor_numeros": lambda v: isinstance(v, str) and (v == "" or bool(_COR.fullmatch(v))),
     "logo_pos": lambda v: v in (*marca.POSICOES, lugares.AUTO),

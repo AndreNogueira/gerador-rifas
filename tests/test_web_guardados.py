@@ -140,7 +140,7 @@ def test_o_guardado_tem_todas_as_opcoes_do_formulario():
     from core import guardados
     from web.modelos import Campos, GuardadoCampos
     nomes = {"nome": "nome_saida", "max_ficheiro": "por_ficheiro"}
-    formulario = {nomes.get(c, c) for c in Campos.model_fields}
+    formulario = {nomes.get(c, c) for c in Campos.model_fields} - {"desvio_x", "desvio_y"}      # o desvio e da impressora deste aparelho, nao da rifa (#505)
     assert formulario == set(guardados.OPCOES + guardados.OPCOES_RECENTES)
     assert formulario - {"verso"} == set(GuardadoCampos.model_fields) - {"nome"}       # o texto do verso fica no aparelho: pode ter contactos (#504)
 

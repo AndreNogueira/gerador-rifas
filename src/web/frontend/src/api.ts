@@ -102,6 +102,11 @@ export interface Campos {
   por_pilha: string;
   /** «1» = marcas de corte nas margens da folha (só templates de uma rifa). */
   marcas: string;
+  /** Um id de `formulario.PICOTADAS`; vazio = folha para cortar. */
+  picotada: string;
+  /** Correção da impressora em mm, para a direita e para baixo (só com folha picotada). */
+  desvio_x: string;
+  desvio_y: string;
   /** Onde fica o logótipo em cada rifa: se | sd | ie | id. */
   logo_posicao: string;
   /** Altura do logótipo em % da rifa (10 a 40). */
@@ -139,6 +144,7 @@ export interface GuardadoCampos {
   nome_saida: string;
   porfolha?: string;
   marcas?: string;
+  picotada?: string;
   logo_posicao?: string;
   logo_tamanho?: string;
   qr?: string;
@@ -719,6 +725,9 @@ export const api = {
   usarEtiquetas: (id: string, p: PedidoNumeradas) => pedir<Sessao>("POST", `${s(id)}/etiquetas`, { json: p }),
   usarEditor: (id: string, desenho: unknown) => pedir<Sessao>("POST", `${s(id)}/editor`, { json: desenho }),
   /** B11.6: a ficha de encomenda para a gráfica (quantidade, páginas, tamanho, cor, acabamento) do pedido na sessão. */
+  /** #505: a página de teste da folha picotada escolhida, com o desvio escrito. */
+  folhaDeTestePdf: (id: string, campos: Campos) =>
+    pedir<Blob>("POST", `${s(id)}/folha-de-teste.pdf`, { json: campos, bruto: true }),
   fichaEncomendaPdf: (id: string, campos: Campos) =>
     pedir<Blob>("POST", `${s(id)}/ficha-encomenda.pdf`, { json: campos, bruto: true }),
   /** A lista de bilhetes em CSV e a folha de controlo em PDF do pedido que está no formulário. */

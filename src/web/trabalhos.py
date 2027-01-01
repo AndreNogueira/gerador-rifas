@@ -79,11 +79,11 @@ def _preparado(pasta: str, tpl_nome: str, alg_nome: str, log=None):
     return prep
 
 
-def _com_folha(prep, papel: str, margem: str, porfolha: str, marcas: bool = False):
+def _com_folha(prep, papel: str, margem: str, porfolha: str, marcas: bool = False, picotada: tuple = ()):
     """Template de uma so rifa: aplica a folha escolhida (recalculada aqui, nao atravessa o pickle)."""
     if not escolha_folha.tem_folha(prep.info):
         return prep
-    esc = escolha_folha.escolher_folha(prep.info, papel, margem, porfolha, marcas)
+    esc = escolha_folha.escolher_folha(prep.info, papel, margem, porfolha, marcas, *picotada)
     return escolha_folha.preparado_com_folha(prep, esc.disp)
 
 
@@ -138,10 +138,10 @@ def previa(pasta: str, tpl_nome: str, alg_nome: str, papel: str, margem: str, po
            inicio: int, fim: int, digitos: int, prefixo: str = "", cor: tuple | None = None, saltar: tuple = (),
            marcas: bool = False, logo_posicao: str = "", logo_tamanho: str = "25", qr: tuple | None = None,
            assinatura: str = "", por_pilha: bool = False, por_ficheiro: int | None = None,
-           passo: int = 1, sufixo: str = "", verso: str = "", prefixos: tuple = ()) -> tuple:
+           passo: int = 1, sufixo: str = "", verso: str = "", picotada: tuple = (), prefixos: tuple = ()) -> tuple:
     """PDF de 1 pagina (2 com texto no `verso`) com os numeros da 1.a folha: ("ok", bytes, por_pagina, o logotipo ou o QR tapa um numero?) | erro. `prefixo`, `cor`, `saltar`, `passo` e `sufixo`: ver core.series."""
     try:
-        prep = _com_folha(_preparado(pasta, tpl_nome, alg_nome), papel, margem, porfolha, marcas)
+        prep = _com_folha(_preparado(pasta, tpl_nome, alg_nome), papel, margem, porfolha, marcas, picotada)
         marca, qr_ = _marca(pasta, logo_posicao, logo_tamanho), _qr(qr)
         return ("ok", core.pdf_da_previa(prep, inicio, digitos, fim, prefixo, cor, saltar, marca, qr_, assinatura, prefixos, por_pilha, por_ficheiro, passo, sufixo, verso),
                 prep.por_pagina, core.lugares.tapa_numero(prep, marca, qr_, prefixos, sufixo))
@@ -313,12 +313,12 @@ def gerar(pasta: str, tpl_nome: str, alg_nome: str, nome: str, inicio: int, fim:
           digitos: int, papel: str, margem: str, porfolha: str, prefixos: tuple = (), saltar: tuple = (),
           cor_por_serie: bool = False, marcas: bool = False, logo_posicao: str = "", logo_tamanho: str = "25",
           cor_numeros: tuple | None = None, qr: tuple | None = None, assinatura: str = "", por_pilha: bool = False,
-          passo: int = 1, sufixo: str = "", verso: str = "") -> tuple:
+          passo: int = 1, sufixo: str = "", verso: str = "", picotada: tuple = ()) -> tuple:
     """Gera os PDFs para `<pasta>/saida`. ("ok", [Resultado]) | ("cancelado",) | erro. O registo vai para `progresso.json`."""
     p = Path(pasta)
     prog = _Progresso(p / PROGRESSO)
     try:
-        prep = _com_folha(_preparado(pasta, tpl_nome, alg_nome), papel, margem, porfolha, marcas)
+        prep = _com_folha(_preparado(pasta, tpl_nome, alg_nome), papel, margem, porfolha, marcas, picotada)
         tr = core.Trabalho(saida=p / "saida", nome=nome, inicio=inicio, fim=fim, por_ficheiro=por_ficheiro, digitos=digitos,
                            prefixos=prefixos, saltar=saltar, cor_por_serie=cor_por_serie, cor_numeros=cor_numeros,
                            marca=_marca(pasta, logo_posicao, logo_tamanho), qr=_qr(qr), assinatura=assinatura, por_pilha=por_pilha,
@@ -334,7 +334,7 @@ def gerar(pasta: str, tpl_nome: str, alg_nome: str, nome: str, inicio: int, fim:
 def tamanho_do_pedido(_pasta: str, _tpl_nome: str, _alg_nome: str, _nome: str, inicio: int, fim: int, por_ficheiro: int | None = None,
                       _digitos: int = 4, _papel: str = "", _margem: str = "", _porfolha: str = "", prefixos: tuple = (), saltar: tuple = (),
                       _cor_por_serie: bool = False, _marcas: bool = False, _logo_posicao: str = "", _logo_tamanho: str = "", _cor_numeros: tuple | None = None,
-                      _qr: tuple | None = None, _assinatura: str = "", _por_pilha: bool = False, passo: int = 1, _sufixo: str = "", _verso: str = "") -> tuple[int, bool]:
+                      _qr: tuple | None = None, _assinatura: str = "", _por_pilha: bool = False, passo: int = 1, _sufixo: str = "", _verso: str = "", _picotada: tuple = ()) -> tuple[int, bool]:
     """(quantos numeros sao, se saem em varios ficheiros) de um pedido com os argumentos de `gerar`. Conta as series, os numeros saltados e o passo com
     `core.series.contar`, a mesma conta do limite de numeros (issue #420). Corre no servidor: nao toca no motor."""
     numeros = core.series.contar(core.Trabalho(saida=Path(), inicio=inicio, fim=fim, prefixos=prefixos, saltar=saltar, passo=passo))

@@ -478,7 +478,7 @@ def calculate_form(id_: str, campos: Campos, serv: Servico = Depends(service), l
 
 _ROTULOS_FICHA = ("titulo", "quantidade", "paginas", "tamanho", "tamanho_modelo", "cor", "cor_sim", "cor_nao",
                    "numeracao", "numeracao_valor", "picote", "sim", "nao", "blocos", "blocos_valor",
-                   "acabamento", "acabamento_marcas", "acabamento_reto")
+                   "acabamento", "acabamento_marcas", "acabamento_reto", "acabamento_picotada")
 
 
 def _rotulos_ficha(lg: str, por_pilha: bool = False, folhas_com_verso: int = 0) -> dict:
@@ -506,6 +506,22 @@ async def order_sheet_pdf(id_: str, campos: Campos, request: Request, serv: Serv
         "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
 
+@router.post("/{id_}/folha-de-teste.pdf", dependencies=[Depends(light)])
+async def test_sheet_pdf(id_: str, campos: Campos, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
+    """#505: a pagina de teste da folha picotada escolhida, com o desvio escrito (e a do verso, se ha texto no verso). Nao usa o motor nem o modelo."""
+    _session(serv, id_)
+
+    def desenhar() -> bytes:
+        try:
+            return core.picotadas.pagina_de_teste(campos.picotada, core.picotadas.ler_desvio(campos.desvio_x),
+                                                  core.picotadas.ler_desvio(campos.desvio_y), lg, bool(campos.verso.strip()))
+        except core.ErroRifas as e:
+            raise ErroApi(422, e.em(lg), "aviso") from None
+    return Response(await serv.desenhar(lg, desenhar), media_type="application/pdf", headers={
+        "Content-Disposition": "attachment; filename=pagina-de-teste.pdf",
+        "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
+
+
 def _order_sheet(s: SessaoEstado, pasta: Path, campos: Campos, lg: str, rodape: str) -> bytes:
     tr = _validate(s, campos, lg, pasta, geracao=False)
     try:
@@ -518,7 +534,7 @@ def _order_sheet(s: SessaoEstado, pasta: Path, campos: Campos, lg: str, rodape: 
     marca = trabalhos._marca(str(pasta), campos.logo_posicao, campos.logo_tamanho) if disp is not None else None
     p = ficha_encomenda.Pedido(quantidade=qtd, paginas=paginas, tamanho=disp.papel if disp is not None else "",
                                 cor=ficha_encomenda.a_cores(info, tr, marca),
-                                marcas=bool(disp is not None and disp.marcas))
+                                marcas=bool(disp is not None and disp.marcas), picotada=bool(disp is not None and disp.formato))
     return ficha_encomenda.gerar(p, {**_rotulos_ficha(lg, tr.por_pilha, paginas // 2 if tr.verso else 0), "rodape": rodape})
 
 
@@ -587,7 +603,8 @@ async def preview(id_: str, campos: Campos, request: Request, serv: Servico = De
     r = await _pedir_ao_motor(serv, lg, trabalhos.previa, str(pasta), s.tpl_nome, s.alg_nome, campos.papel, campos.margem, campos.porfolha,
                                tr.inicio, tr.fim, tr.digitos, tr.prefixos[0] if tr.prefixos else "", core.series.cor_da_serie(tr, 0) or tr.cor_numeros, tr.saltar, campos.marcas == "1",
                                campos.logo_posicao, campos.logo_tamanho, qr, _assinatura_from_fields(campos, request),
-                               tr.por_pilha, tr.por_ficheiro, tr.passo, tr.sufixo, tr.verso, tr.prefixos)
+                               tr.por_pilha, tr.por_ficheiro, tr.passo, tr.sufixo, tr.verso,
+                               (campos.picotada, campos.desvio_x, campos.desvio_y), tr.prefixos)
     if r[0] != "ok":
         serv.metricas.evento("previa", r[0], v1=(time.perf_counter() - t0) * 1000)
         _raise_error(r, lg)
@@ -665,7 +682,8 @@ def generation_arguments(pasta: Path, s: SessaoEstado, campos: Campos, tr: core.
     """Os argumentos de `trabalhos.gerar` (partilhado com a API publica em lote, que nao passa `assinatura`)."""
     return (str(pasta), s.tpl_nome, s.alg_nome, tr.nome, tr.inicio, tr.fim, tr.por_ficheiro, tr.digitos, campos.papel, campos.margem,
             campos.porfolha, tr.prefixos, tr.saltar, tr.cor_por_serie, campos.marcas == "1", campos.logo_posicao, campos.logo_tamanho,
-            tr.cor_numeros, qr, assinatura, tr.por_pilha, tr.passo, tr.sufixo, tr.verso)
+            tr.cor_numeros, qr, assinatura, tr.por_pilha, tr.passo, tr.sufixo, tr.verso,
+            (campos.picotada, campos.desvio_x, campos.desvio_y))
 
 
 @router.post("/{id_}/gerar", response_model=Sessao, status_code=202, dependencies=[Depends(heavy)])

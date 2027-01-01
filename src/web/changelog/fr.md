@@ -62,6 +62,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Reçu du billet en image :** dans le message pour l'acheteur, créez une image avec le nom de la tombola, le numéro et la date du tirage, à partager ou télécharger. Sans le nom de l'acheteur ni le prix, avec la mention qu'elle ne remplace pas le billet papier.
 - **Tirer des noms au sort :** dans le [tirage](/sorteio), collez une liste de noms et lancez la roue, ou regardez les noms défiler si la liste est longue. Vous pouvez retirer les noms déjà sortis, et ils ne quittent pas votre appareil sans votre demande.
 - **[Cartes de bingo et tirage](/cartoes-de-bingo) :** cartes de 75 ou 90 numéros, ou avec des mots, toutes différentes et en un seul PDF. Le jour venu, tirez les numéros en plein écran, avec la voix, et vérifiez la carte gagnante. Sans sommes d'argent.
+- **Feuilles prédécoupées :** choisissez le format par ses dimensions, imprimez la page de test et corrigez le décalage de l’imprimante : chaque billet tombe sur sa carte.
 
 ### Amélioré
 - **Tutoriel et Aide unifiés** en une seule section.
