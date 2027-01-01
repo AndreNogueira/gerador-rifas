@@ -57,6 +57,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Nummeren in stappen van 2 en achtervoegsel:** tel in stappen van 2, 5 of een ander getal en zet een tekst na de cijfers (0001-A). U vindt dit bij ‘Stapgrootte’ en ‘Achtervoegsel’.
 - **[Naambadges, oorkondes en tafelkaartjes](/crachas-e-certificados):** plak een namenlijst en download één A4-pdf; lange namen krimpen en de lijst wordt niet bewaard.
 - **Bord met vrije en bezette nummers:** markeer op het [bord](/quadro-de-numeros) de nummers die al bezet zijn, deel een afbeelding met alleen nummers en trek aan het einde onder de bezette. De namen blijven op uw apparaat.
+- **Tekst op de achterkant van het lot:** schrijf de regels, het ophalen van prijzen of de contactgegevens bij ‘Tekst op de achterkant’ en na elk vel bevat de pdf de achterkant, klaar om dubbelzijdig af te drukken.
 - **Afbeelding van de trekking:** maak bij de [trekking](/sorteio) een vierkante of staande afbeelding van de uitslag voor sociale media. Uw trekkingen staan in een lijst die alleen op dit apparaat blijft.
 
 ### Verbeterd

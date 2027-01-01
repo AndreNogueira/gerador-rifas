@@ -1,0 +1,60 @@
+1
+00:00:00,000 --> 00:00:02,950
+Numéroter 500 tickets de tombola à la main ?
+
+2
+00:00:03,000 --> 00:00:06,950
+Recevez-les déjà numérotés, prêts à imprimer.
+
+3
+00:00:07,000 --> 00:00:10,950
+Un modèle créé sur Canva ? Importez-le.
+
+4
+00:00:11,000 --> 00:00:14,450
+Ajoutez les chiffres 0–9 dans votre police.
+
+5
+00:00:14,500 --> 00:00:17,950
+Combien de tickets ? Par exemple, 500.
+
+6
+00:00:18,000 --> 00:00:20,950
+Nommez vos fichiers.
+
+7
+00:00:21,000 --> 00:00:23,950
+Appuyez sur Générer.
+
+8
+00:00:24,000 --> 00:00:26,450
+Vos PDF sont prêts à imprimer.
+
+9
+00:00:26,500 --> 00:00:30,950
+500 tickets sur 100 feuilles.
+
+10
+00:00:31,000 --> 00:00:35,950
+Pas de modèle ? Choisissez-en un tout prêt.
+
+11
+00:00:36,000 --> 00:00:41,450
+Ajoutez le titre et les lots.
+
+12
+00:00:41,500 --> 00:00:46,450
+Vérifiez l’aperçu avant de l’utiliser.
+
+13
+00:00:46,500 --> 00:00:51,950
+Ensuite, tirez les gagnants avec un code public.
+
+14
+00:00:52,000 --> 00:00:55,950
+Même code, même résultat. Chacun peut vérifier.
+
+15
+00:00:56,000 --> 00:00:59,950
+Sans installation ni compte. Lien sur le profil de la chaîne.
+

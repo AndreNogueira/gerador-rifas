@@ -1,0 +1,60 @@
+1
+00:00:00,000 --> 00:00:02,950
+Numerujesz 500 losów ręcznie?
+
+2
+00:00:03,000 --> 00:00:06,950
+Otrzymaj je już ponumerowane, gotowe do druku.
+
+3
+00:00:07,000 --> 00:00:10,950
+Masz projekt z Canvy? Prześlij go.
+
+4
+00:00:11,000 --> 00:00:14,450
+Dodaj cyfry 0–9 w swojej czcionce.
+
+5
+00:00:14,500 --> 00:00:17,950
+Ile losów? Na przykład 500.
+
+6
+00:00:18,000 --> 00:00:20,950
+Nadaj nazwę plikom.
+
+7
+00:00:21,000 --> 00:00:23,950
+Kliknij Generuj.
+
+8
+00:00:24,000 --> 00:00:26,450
+Pliki PDF są gotowe do druku.
+
+9
+00:00:26,500 --> 00:00:30,950
+500 losów na 100 kartkach.
+
+10
+00:00:31,000 --> 00:00:35,950
+Nie masz projektu? Wybierz gotowy.
+
+11
+00:00:36,000 --> 00:00:41,450
+Wpisz tytuł i nagrody.
+
+12
+00:00:41,500 --> 00:00:46,450
+Sprawdź podgląd przed użyciem.
+
+13
+00:00:46,500 --> 00:00:51,950
+Potem wylosuj zwycięzców z publicznym kodem.
+
+14
+00:00:52,000 --> 00:00:55,950
+Ten sam kod, ten sam wynik. Każdy może sprawdzić.
+
+15
+00:00:56,000 --> 00:00:59,950
+Bez instalacji i bez konta. Link w profilu kanału.
+

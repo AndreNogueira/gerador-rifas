@@ -46,7 +46,8 @@ TEXTOS = {
                             "Statisticile de utilizare sunt doar numere agregate."]},
             {"titulo": "Ce date prelucrăm",
              "paragrafos": ["Fișierele pe care le încărcați (șablon și cifre) sunt prelucrate doar pentru a genera biletele, stau într-un dosar temporar pe server și sunt șterse după {validade} minute "
-                            "fără activitate sau când apăsați „Șterge tot”.",
+                            "fără activitate sau când apăsați „Șterge tot”."
+                            " Textele pe care le scrieți pentru bilete, cum ar fi cel de pe verso, servesc numai la crearea PDF-urilor și sunt șterse odată cu ele; nu intră în statistici sau în jurnale, iar cel de pe verso nu este inclus nici în codul pentru alt dispozitiv.",
                             "Pentru a ști cum este folosit serviciul, înregistrăm contorizări: câte vizite, generări și descărcări, limba și tema alese și tipul de ecran. "
                             "Înregistrăm și țara vizitei (doar codul, de exemplu «PT»), pe care rețeaua găzduirii o deduce din adresa IP; adresa IP în sine nu o păstrăm. Nu înregistrăm niciodată adrese IP, nume de fișiere, conținutul fișierelor și nici identificarea completă a browserului.",
                             "Adresa IP este folosită doar în memorie, pentru câteva clipe, ca să limiteze numărul de cereri pe minut, și nu este păstrată de noi. Furnizorul de găzduire "

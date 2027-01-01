@@ -30,6 +30,7 @@ export interface OpcoesGuardado {
   por_pilha?: string; // falta num guardado antigo, que é «folha a folha»
   passo?: string; // idem: de 1 em 1
   sufixo?: string; // idem: nenhum
+  verso?: string; // idem: sem verso
   // só nos guardados mais recentes: num antigo, sem eles, estes campos do formulário ficam como estão
   porfolha?: string;
   marcas?: string;
@@ -60,6 +61,7 @@ const CAMPO = {
   por_pilha: "por_pilha",
   passo: "passo",
   sufixo: "sufixo",
+  verso: "verso",
   porfolha: "porfolha",
   marcas: "marcas",
   logo_posicao: "logo_posicao",
@@ -191,6 +193,11 @@ export async function apagar(nome: string): Promise<void> {
   await usar("readwrite", (l) => l.delete(nome));
 }
 
+/** O que vai para o servidor num código: tudo menos o texto do verso, que pode ter contactos. */
+export function opcoesDoCodigo({ verso: _, ...resto }: OpcoesGuardado): Omit<OpcoesGuardado, "verso"> {
+  return resto;
+}
+
 /** As opções de `Campos` que um guardado leva consigo (nunca o template/algarismos: esses vêm à parte). */
 export function opcoesDosCampos(c: Campos): OpcoesGuardado {
   return Object.fromEntries(
@@ -209,6 +216,7 @@ export function camposDasOpcoes(o: OpcoesGuardado): Partial<Campos> {
   if (campos.qr !== undefined && campos.qr_id === undefined) campos.qr_id = "";
   campos.passo ??= "1";
   campos.sufixo ??= "";
+  campos.verso ??= "";
   campos.por_pilha ??= ""; // anterior à ordem dos números: folha a folha, esteja o formulário como estiver
   return campos as Partial<Campos>;
 }

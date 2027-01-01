@@ -46,7 +46,8 @@ TEXTOS = {
                             "De gebruiksstatistieken zijn alleen totalen."]},
             {"titulo": "Welke gegevens we verwerken",
              "paragrafos": ["De bestanden die u uploadt (sjabloon en cijfers) worden alleen verwerkt om de loten te maken, staan in een tijdelijke map op de server en worden na {validade} minuten "
-                            "zonder activiteit verwijderd, of als u op ‘Alles wissen’ drukt.",
+                            "zonder activiteit verwijderd, of als u op ‘Alles wissen’ drukt."
+                            " De teksten die u voor de loten schrijft, zoals die op de achterkant, dienen alleen om de pdf's te maken en worden samen daarmee verwijderd; ze komen niet in statistieken of logboeken, en de tekst op de achterkant gaat ook niet mee in de code voor een ander apparaat.",
                             "Om te weten hoe de dienst wordt gebruikt, registreren we tellingen: hoeveel bezoeken, generaties en downloads, de gekozen taal en het gekozen thema en het schermtype. "
                             "We registreren ook het land van het bezoek (alleen de code, bijvoorbeeld «PT»), dat het hostingnetwerk afleidt uit het IP-adres; het IP zelf bewaren we niet. We registreren nooit IP-adressen, bestandsnamen, de inhoud van bestanden of de volledige browseraanduiding.",
                             "Het IP-adres wordt alleen kortstondig in het geheugen gebruikt om het aantal opdrachten per minuut te beperken en wordt door ons niet bewaard. De hostingaanbieder "

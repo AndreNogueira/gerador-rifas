@@ -57,6 +57,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Numerar de 2 en 2 y sufijo:** cuente de 2 en 2, de 5 en 5 o con otro intervalo, y añada un texto después de las cifras (0001-A). Está en «De cuánto en cuánto» y «Sufijo».
 - **[Credenciales, diplomas y tarjetas de mesa](/crachas-e-certificados):** pegue una lista de nombres y descargue un único PDF en A4; los nombres largos se reducen y la lista no se guarda.
 - **Tablero de números libres y ocupados:** en el [tablero](/quadro-de-numeros), marque los que ya tienen dueño, comparta una imagen solo con números y, al final, sortee entre los ocupados. Los nombres se quedan en su dispositivo.
+- **Texto en el reverso del boleto:** escriba las reglas, la recogida de premios o los contactos en «Texto del reverso» y, después de cada hoja, el PDF trae la del reverso, lista para imprimir a doble cara.
 - **Imagen del sorteo:** en el [sorteo](/sorteio), haga una imagen cuadrada o vertical del resultado para las redes sociales. Los sorteos que haga quedan en una lista solo en este dispositivo.
 
 ### Mejorado

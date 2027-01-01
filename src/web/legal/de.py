@@ -46,7 +46,8 @@ TEXTOS = {
                             "Die Nutzungsstatistiken sind nur zusammengefasste Zahlen."]},
             {"titulo": "Welche Daten wir verarbeiten",
              "paragrafos": ["Die Dateien, die Sie hochladen (Vorlage und Ziffern), werden nur zum Erzeugen der Lose verarbeitet, liegen in einem temporären Ordner auf dem Server und werden nach "
-                            "{validade} Minuten ohne Aktivität oder bei „Alles löschen“ gelöscht.",
+                            "{validade} Minuten ohne Aktivität oder bei „Alles löschen“ gelöscht."
+                            " Die Texte, die Sie für die Lose schreiben, etwa der auf der Rückseite, dienen nur zum Erstellen der PDFs und werden mit ihnen gelöscht; sie gelangen weder in Statistiken noch in Protokolle, und der Text der Rückseite ist auch nicht im Code für ein anderes Gerät enthalten.",
                             "Um zu wissen, wie der Dienst genutzt wird, zählen wir: wie viele Besuche, Erzeugungen und Downloads, die gewählte Sprache und das Design sowie den Bildschirmtyp. "
                             "Wir erfassen außerdem das Land des Besuchs (nur den Code, z. B. „PT“), das das Hosting-Netzwerk aus der IP-Adresse ableitet; die IP selbst speichern wir nicht. Wir erfassen nie IP-Adressen, Dateinamen, Dateiinhalte oder die vollständige Browserkennung.",
                             "Die IP-Adresse wird nur kurz im Arbeitsspeicher verwendet, um die Zahl der Aufträge pro Minute zu begrenzen, und von uns nicht gespeichert. Der Hosting-Anbieter "

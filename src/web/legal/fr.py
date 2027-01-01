@@ -46,7 +46,8 @@ TEXTOS = {
                             "Les statistiques d'utilisation ne sont que des chiffres agrégés."]},
             {"titulo": "Quelles données nous traitons",
              "paragrafos": ["Les fichiers que vous envoyez (modèle et chiffres) ne sont traités que pour générer les billets, restent dans un dossier temporaire du serveur et sont effacés après "
-                            "{validade} minutes d'inactivité ou quand vous cliquez sur « Tout effacer ».",
+                            "{validade} minutes d'inactivité ou quand vous cliquez sur « Tout effacer »."
+                            " Les textes que vous écrivez pour les billets, comme celui du verso, servent seulement à créer les PDF et sont supprimés avec eux ; ils n'entrent ni dans les statistiques ni dans les journaux, et celui du verso n'est pas non plus joint au code pour un autre appareil.",
                             "Pour savoir comment le service est utilisé, nous enregistrons des comptages : combien de visites, générations et téléchargements, la langue et le thème choisis et le type d'écran. "
                             "Nous enregistrons aussi le pays de la visite (seulement le code, par exemple « PT »), que le réseau de l'hébergeur déduit de l'adresse IP ; nous ne conservons pas l'IP elle-même. Nous n'enregistrons jamais d'adresses IP, de noms de fichiers, le contenu des fichiers ni l'identification complète du navigateur.",
                             "L'adresse IP n'est utilisée qu'en mémoire, quelques instants, pour limiter le nombre de demandes par minute, et n'est pas conservée par nous. L'hébergeur "
