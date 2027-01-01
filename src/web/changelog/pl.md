@@ -68,6 +68,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Numerowane opaski:** numerowane etykiety mają rozmiar „Papierowa opaska” (19 × 256 mm, 10 na kartce A4), z pustym końcem na klej i dobrze widocznym numerem.
 - **[Listy na imprezę](/folhas-de-organizacao):** wypełnij na ekranie lub wydrukuj puste listy obecności, zadań i „kto co przynosi” jako PDF A4.
 - **Zaproszenie na telefon i kalendarz:** w [plakacie na imprezę](/cartaz) pobierz kwadratowy lub pionowy obrazek i plik do kalendarza Google, Apple lub Outlook.
+- **Nazwisko na każdym losie:** otwórz arkusz w CSV i wybierz kolumnę oraz położenie: każdy wiersz to jeden los. Długie nazwiska się zmniejszają, nadmiar lub brak wierszy jest sygnalizowany, a lista nie jest zapisywana.
 
 ### Ulepszono
 - **Samouczek i Pomoc połączone** w jedną sekcję.

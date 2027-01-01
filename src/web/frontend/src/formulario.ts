@@ -232,6 +232,8 @@ export function useFormulario(
   ativo: boolean,
   aoFalhar: (e: unknown, sid: string) => void,
   aoResponder: (sid: string) => void,
+  /** Quantas linhas tem a lista de textos (#507); 0 = não há lista. */
+  linhas = 0,
 ): Formulario {
   const { lingua } = useI18n();
   const [daLigacao] = useState(daLigacaoDeArranque);
@@ -293,7 +295,7 @@ export function useFormulario(
     const controlo = new AbortController();
     const espera = setTimeout(() => {
       api
-        .calcular(id, campos, controlo.signal)
+        .calcular(id, campos, controlo.signal, linhas)
         .then((c) => {
           setCalculo(c);
           aoResponder(id);
@@ -304,7 +306,7 @@ export function useFormulario(
       clearTimeout(espera);
       controlo.abort();
     };
-  }, [id, campos, gatilho, ativo, aoFalhar, aoResponder]);
+  }, [id, campos, gatilho, ativo, aoFalhar, aoResponder, linhas]);
 
   const mudar = useCallback((campo: keyof Campos, valor: string) => {
     if (porRepor.current) mexidos.current = { ...mexidos.current, [campo]: valor };

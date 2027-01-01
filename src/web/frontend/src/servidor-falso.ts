@@ -59,6 +59,33 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_verso: "Texto do verso",
     web_verso_dica: "Regras, levantamento dos prémios ou contactos, impressos atrás de cada bilhete.",
     web_verso_imprimir: "Imprima dos dois lados e escolha «virar pela margem comprida».",
+    web_textos: "Um texto diferente em cada bilhete",
+    web_textos_dica:
+      "Nomes, mesas ou lugares, de uma folha de cálculo gravada em CSV. Cada linha dá um bilhete.",
+    web_textos_privacidade:
+      "Só a coluna escolhida vai ao servidor, para fazer o PDF, e não fica guardada. Se recarregar a página, abra a lista outra vez.",
+    web_textos_coluna: "Coluna com o texto",
+    web_textos_cabecalho: "A primeira linha tem os títulos",
+    web_textos_x: "Posição, da esquerda para a direita",
+    web_textos_y: "Posição, de cima para baixo",
+    web_textos_tamanho: "Tamanho máximo da letra",
+    web_textos_lidas: "Linhas na lista: {n}",
+    web_textos_sem: "Sem texto nesta coluna: {n}",
+    web_textos_retirar: "Retirar a lista",
+    web_textos_ajustar: "Mudar «Até» para {n}",
+    web_textos_a_mais:
+      "A lista tem mais linhas do que bilhetes. Linhas: {linhas}. Bilhetes: {bilhetes}. Linhas que ficam de fora: {n}.",
+    web_textos_a_menos:
+      "A lista tem menos linhas do que bilhetes. Linhas: {linhas}. Bilhetes: {bilhetes}. Bilhetes que saem sem texto: {n}.",
+    err_textos_muitos: "Com uma lista, no máximo {max} bilhetes de cada vez.",
+    err_textos_letra:
+      "Há textos com carateres que não se conseguem imprimir. Linhas da folha de cálculo: {linhas}. Corrija-os e abra a lista outra vez.",
+    err_textos_comprido:
+      "Há textos que não cabem nesta posição do bilhete, nem com a letra mais pequena. Linhas da folha de cálculo: {linhas}. Encurte-os ou mude a posição.",
+    err_textos_modelo:
+      "Neste modelo não se percebe onde acaba cada bilhete, e os textos podiam ficar fora do sítio. Use um modelo com um só bilhete: a folha enche-se sozinha.",
+    aviso_textos_tapam:
+      "Há textos por cima do número, do logótipo, do QR ou do código de barras. Mude a posição ou diminua a letra.",
     err_passo: "«De quanto em quanto»: escreva um número inteiro de 1 a {max}.",
     web_preco_cada: "Preço de cada bilhete (opcional)",
     web_cor_serie: "Uma cor para cada série",
@@ -1047,6 +1074,8 @@ export class ServidorFalso {
   previaErro = "";
   /** A pré-visualização é recusada por o servidor estar ocupado (503): passa sozinho. */
   previaOcupada = false;
+  /** Se preenchido, a lista de textos (#507) é recusada com este aviso. */
+  textosErro = "";
   /** O texto a confirmar antes de gerar (mais de 24 rifas por folha), conforme os campos de cada cálculo. */
   confirmar: (c: Campos) => string = () => "";
   /** Se preenchidos, o resumo do passo 3 é este aviso, por causa deste campo. */
@@ -1552,6 +1581,19 @@ export class ServidorFalso {
       return Promise.resolve(new Response(new Blob(["%PDF"]), { status: 200 }));
     }
 
+    const tx = /^\/api\/sessoes\/[^/?]+\/textos\/(previa|gerar)$/.exec(url);
+    if (tx) {
+      if (this.textosErro) return this.responder({ detail: this.textosErro, tipo: "aviso" }, 422);
+      if (tx[1] === "previa")
+        return this.responder({
+          n: 0,
+          titulo: "Pré-visualização · com nomes",
+          url: "data:image/png;base64,cG5n",
+          aviso: this.avisoPrevia,
+        });
+      const cabecalhos = { "Content-Disposition": "attachment; filename*=UTF-8''Festa%20-%200001.pdf" };
+      return Promise.resolve(new Response(new Blob(["%PDF"]), { status: 200, headers: cabecalhos }));
+    }
     if (/^\/api\/sessoes\/[^/?]+\/folha-de-teste\.pdf$/.test(url)) {
       if (this.testeErro) return this.responder({ detail: this.testeErro, tipo: "aviso" }, 422);
       return Promise.resolve(new Response(new Blob(["%PDF"]), { status: 200 }));
@@ -1708,8 +1750,13 @@ export class ServidorFalso {
     }
     if (acao === "calcular") {
       const c = corpo as Campos;
+      const linhas = (corpo as { textos_n?: number }).textos_n ?? 0;
+      const falta = linhas > 0 && linhas !== Number(c.fim) - Number(c.inicio) + 1;
       return this.responder({
         folha: null,
+        lista: falta
+          ? { texto: `A lista tem ${linhas} linhas.`, ate: String(Number(c.inicio) + linhas - 1) }
+          : null,
         resumo: {
           texto:
             this.calculoErro ||

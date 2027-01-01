@@ -1,4 +1,5 @@
 import { Fragment, useMemo, useRef } from "react";
+import { MAX_MB, textoDeBytes } from "./csv";
 import { guardarBlob } from "./descarga";
 import { localeDe, useI18n } from "./i18n";
 import {
@@ -8,10 +9,8 @@ import {
   emIntervalos,
   type Leitura,
   legivel,
-  MAX_MB,
   type ProvaDaLista,
   TODAS,
-  textoDeBytes,
 } from "./listaSorteio";
 
 /** O que a pessoa abriu ou colou e o que escolheu na tabela. Vive só na memória da página: a lista pode ter nomes e contactos. */

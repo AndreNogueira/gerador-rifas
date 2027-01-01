@@ -84,6 +84,35 @@ test.describe("o gerador, de ponta a ponta", () => {
     await expect(page.getByTestId("imprimir-verso")).toContainText("margem comprida");
   });
 
+  test("um nome em cada bilhete: a lista vem de um CSV e só vai às rotas que não guardam nada", async ({
+    page,
+  }) => {
+    const comNomes: string[] = [];
+    page.on("request", (r) => {
+      if (/Zulmira/.test(r.postData() ?? "") || /Zulmira/.test(r.url()))
+        comNomes.push(new URL(r.url()).pathname);
+    });
+    await prepararFicheiros(page);
+    await page.getByTestId("abrir-textos").setInputFiles({
+      name: "convidados.csv",
+      mimeType: "text/csv",
+      buffer: Buffer.from("Mesa;Nome\n1;Zulmira Silva\n1;Jo\xe3o\n2;Rui\n", "latin1"), // como o Excel em português grava
+    });
+    await expect(page.getByTestId("textos-coluna")).toHaveValue("1");
+    await expect(page.getByTestId("textos-contagem")).toContainText("Bilhetes que saem sem texto: 997");
+    await page.getByTestId("textos-ajustar").click();
+    await expect(page.getByTestId("ate")).toHaveValue("3");
+    await expect(page.getByTestId("textos-contagem")).toHaveCount(0);
+    await expect(page.getByTestId("visor")).toHaveAttribute("src", /^blob:/, { timeout: 10_000 });
+    const f = await gerarEDescarregar(page, "Convites", "3");
+    expect(f.nome).toBe("Convites - 0001 - 0003.pdf");
+    expect(f.bytes.subarray(0, 5).toString()).toBe("%PDF-");
+    expect(comNomes.length).toBeGreaterThan(1);
+    expect(comNomes.every((c) => /^\/api\/sessoes\/[^/]+\/textos\/(previa|gerar)$/.test(c))).toBe(true);
+    const noBrowser = await page.evaluate(() => JSON.stringify([{ ...localStorage }, { ...sessionStorage }]));
+    expect(noBrowser).not.toContain("Zulmira");
+  });
+
   test("várias séries com saltos dão um ZIP com um PDF por série", async ({ page }) => {
     await prepararFicheiros(page);
     await page.getByTestId("ate").fill("10");

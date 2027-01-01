@@ -18,7 +18,7 @@ from core import escolha_folha, i18n, pedido, saida
 from core.armazenamento import ArmazenamentoLocal
 
 from . import config
-from .modelos import (Calculo, Campos, EntregaInfo, Ficheiro, FolhaInfo, InfoTemplate, PreviaInfo, Receita, Resumo, Sessao, TrabalhoEstado)
+from .modelos import (Calculo, Campos, EntregaInfo, Ficheiro, FolhaInfo, InfoTemplate, ListaInfo, PreviaInfo, Receita, Resumo, Sessao, TrabalhoEstado)
 from .trabalhos import PROGRESSO
 
 A_CORRER = ("a_gerar", "a_cancelar")
@@ -257,7 +257,8 @@ def vista(s: SessaoEstado, lg: str, pasta: Path, desde: int = 0) -> Sessao:
     return Sessao(
         sessao=s.id, template=tpl, algarismos=alg,
         info=InfoTemplate(n_campos=info.n_campos, primeiro=info.primeiro, ultimo=info.ultimo, digitos=len(info.primeiro),
-                          tem_folha=escolha_folha.tem_folha(info), tem_barras=core.lugares.tem_barras(info)) if info is not None else None,
+                          tem_folha=escolha_folha.tem_folha(info), tem_barras=core.lugares.tem_barras(info),
+                          textos=list(core.textos_bilhete.sugestao(info)) if info.versos else []) if info is not None else None,
         pronto=s.analise is not None and s.analise[0] == "ok",
         tem_modelo=tem_modelo, modelo_url=f"/api/sessoes/{s.id}/modelo.pdf" if tem_modelo else "",
         previa=PreviaInfo(n=s.previa_n, titulo=i18n.traduzir(s.previa_titulo[0], lg, **s.previa_titulo[1]),
@@ -282,8 +283,8 @@ def folha_dos_campos(info, c: Campos):
     return esc.disp, esc
 
 
-def calcular(info, c: Campos, lg: str) -> Calculo:
-    """O painel da folha e o resumo do pedido para o que esta escrito (o que a app Windows mostrava a cada tecla)."""
+def calcular(info, c: Campos, lg: str, linhas: int = 0) -> Calculo:
+    """O painel da folha e o resumo do pedido para o que esta escrito (o que a app Windows mostrava a cada tecla). `linhas`: as da lista de textos, se ha uma."""
     folha, disp, tr_ = None, None, None
     receita = Receita(exemplo=pedido.exemplo_de_preco(lg))
     with i18n.com_lingua(lg):
@@ -319,7 +320,15 @@ def calcular(info, c: Campos, lg: str) -> Calculo:
                 receita.texto = pedido.texto_da_receita(tr_, preco, lg)
         except core.ErroRifas as e:
             receita.erro = e.em(lg)
+    lista = None
+    if linhas and tr_ is not None and not resumo.campo:
+        bilhetes = core.series.contar(tr_)
+        if bilhetes > core.textos_bilhete.MAX_BILHETES:
+            resumo = Resumo(texto=i18n.traduzir("err_textos_muitos", lg, max=core.textos_bilhete.MAX_BILHETES), aviso=True, max_ativo=resumo.max_ativo, campo="fim")
+        if (falta := core.textos_bilhete.contagem(bilhetes, linhas)) is not None:
+            lista = ListaInfo(texto=i18n.traduzir(falta[0], lg, **falta[1]), ate=str(core.textos_bilhete.fim_certo(tr_, linhas)))
     confirmar = ""
     if disp is not None and disp.n > core.AVISO_POR_PAGINA:
         confirmar = i18n.traduzir("conf_muitas", lg, n=disp.n, w=f"{disp.celula.width / core.MM:.0f}", h=f"{disp.celula.height / core.MM:.0f}")
-    return Calculo(folha=folha, resumo=resumo, receita=receita, confirmar=confirmar)
+    confirmar = "\n\n".join(x for x in (lista.texto if lista else "", confirmar) if x)
+    return Calculo(folha=folha, resumo=resumo, receita=receita, lista=lista, confirmar=confirmar)

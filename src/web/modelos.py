@@ -8,6 +8,7 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
+from core import textos_bilhete
 from core.guardados import MAX_NOME as _MAX_NOME_GUARDADO
 
 
@@ -40,6 +41,7 @@ class InfoTemplate(BaseModel):
     digitos: int                   # algarismos do desenho (0001 -> 4): o valor sugerido
     tem_folha: bool                # template de uma so rifa: aparece o painel da folha
     tem_barras: bool = False       # o modelo tem um sitio para o codigo de barras (galeria e etiquetas numeradas)
+    textos: list[int] = []         # onde comecar a por o texto de cada bilhete: x e y, em %; vazio se nao se percebe onde acaba cada um
 
 
 class PreviaInfo(BaseModel):
@@ -119,6 +121,19 @@ class Campos(BaseModel):
     preco: str = Field("", max_length=20)          # o preco de cada bilhete, so para a conta do resumo: nao se imprime nem vai para as metricas
 
 
+class CamposCalculo(Campos):
+    """#507: o calculo so precisa de saber quantas linhas tem a lista; os textos nao vem aqui."""
+    textos_n: int = Field(0, ge=0, le=10_000_000)
+
+
+class CamposTextos(Campos):
+    """#507: o pedido com um texto em cada bilhete. Sao dados pessoais: so existem durante o pedido, nunca em disco, registos, metricas nem erros."""
+    textos: list[tuple[int, str]] = Field(min_length=1, max_length=20_000)       # (n.o da linha na folha de calculo, texto)
+    textos_x: float = Field(50, ge=0, le=100, allow_inf_nan=False)
+    textos_y: float = Field(50, ge=0, le=100, allow_inf_nan=False)
+    textos_tamanho: float = Field(textos_bilhete.TAMANHO, ge=textos_bilhete.TAMANHO_MIN, le=textos_bilhete.TAMANHO_MAX, allow_inf_nan=False)
+
+
 class FolhaInfo(BaseModel):
     ativa: bool = True
     texto: str = ""
@@ -142,11 +157,18 @@ class Receita(BaseModel):
     exemplo: str = ""              # um preco como se escreve na lingua do pedido
 
 
+class ListaInfo(BaseModel):
+    """#507: a lista tem mais ou menos linhas do que os bilhetes que se vao imprimir."""
+    texto: str
+    ate: str                       # o «Ate» com que cada linha da um bilhete
+
+
 class Calculo(BaseModel):
     folha: FolhaInfo | None = None   # None: o template nao e de uma so rifa
     resumo: Resumo
     receita: Receita = Receita()
-    confirmar: str = ""            # texto a confirmar antes de gerar (muitas rifas por folha), vazio se nao e preciso
+    lista: ListaInfo | None = None
+    confirmar: str = ""            # texto a confirmar antes de gerar (muitas rifas por folha, linhas a mais ou a menos), vazio se nao e preciso
 
 
 class Desempenho(BaseModel):

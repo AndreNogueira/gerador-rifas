@@ -42,4 +42,9 @@ OVERRIDES: dict[str, str] = {
     "err_bingo_codigo": "Este código não corresponde a estas cartelas. Confira o código, o tipo e, se for com palavras, o tamanho e a lista usada na impressão.",
     "tut_f_bingo_t": "Cartelas de bingo e sorteador",
     "tut_f_bingo_b": "Escolha 75 números, 90 números ou suas palavras e baixe cartelas todas diferentes em um só PDF. Cada uma leva o seu número e um código. No site, sorteie os números em tela cheia, com voz, e digite o número da cartela para conferir quem ganhou. Sem valores em dinheiro. {onde}",
+    # no Brasil uma folha de cálculo é uma planilha (issue #507)
+    "web_textos_dica": "Nomes, mesas ou lugares, de uma planilha salva em CSV. Cada linha gera um bilhete.",
+    "err_textos_letra": "Há textos com caracteres que não podem ser impressos. Linhas da planilha: {linhas}. Corrija-os e abra a lista de novo.",
+    "err_textos_comprido": "Há textos que não cabem nesta posição do bilhete, nem com a menor letra. Linhas da planilha: {linhas}. Encurte-os ou mude a posição.",
+    "tut_f_textos_b": "Vai fazer convites ou ingressos com nome? Salve a planilha em CSV, abra-a em «Um texto diferente em cada bilhete» e escolha a coluna: a primeira linha vai para o primeiro bilhete, a segunda para o segundo, e assim por diante. Diga onde fica o texto e o tamanho máximo da letra, e confira na pré-visualização. Os textos compridos encolhem. Se sobrarem linhas ou bilhetes, ou se um texto não couber ou tiver uma letra que não pode ser impressa, você é avisado antes de gerar. {onde}",
 }

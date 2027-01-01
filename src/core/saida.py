@@ -5,6 +5,7 @@ O ZIP gera-se aos bocados, sem o ter inteiro em memoria nem em disco (a webapp t
 """
 from __future__ import annotations
 
+import io
 import zipfile
 from dataclasses import dataclass
 from pathlib import Path
@@ -89,6 +90,19 @@ def entrega(resultados: list, nome_base: str) -> Entrega:
         return Entrega("pdf", bons[0].name, MEDIA_PDF, bons)
     base = nome_seguro(nome_base) or "rifas"
     return Entrega("zip", f"{base}.zip", MEDIA_ZIP, bons)
+
+
+def entrega_em_memoria(resultados: list, nome_base: str) -> tuple[Entrega, bytes]:
+    """Como `entrega`, com os PDFs que `motor.gerar(..., em_memoria=True)` devolveu: o PDF ou o ZIP inteiro, sem tocar no disco."""
+    e = entrega(resultados, nome_base)
+    bons = [r for r in resultados if r.ok]
+    if e.tipo == "pdf":
+        return e, bons[0].dados
+    dados = io.BytesIO()
+    with zipfile.ZipFile(dados, "w", compression=zipfile.ZIP_STORED) as zf:
+        for r in bons:
+            zf.writestr(r.caminho.name, r.dados)
+    return e, dados.getvalue()
 
 
 def conteudo_da_entrega(e: Entrega) -> Iterator[bytes]:

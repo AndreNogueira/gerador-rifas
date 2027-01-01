@@ -124,6 +124,7 @@ def test_o_dist_real_tem_um_js_principal_um_css_sem_mapas_e_so_as_partes_conheci
         "imagemCanvas",
         "sorteador",
         "ecraInteiro",
+        "csv",
     }
     assert {
         "index",

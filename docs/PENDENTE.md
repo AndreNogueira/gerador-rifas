@@ -28,6 +28,7 @@ a fase:
 | Vídeos das **folhas já picotadas** (#505), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (o tópico `tut_f_picotadas_*` já está traduzido); a lista, o desvio e o botão «Página de teste» na app Windows falta prová-los num Windows com ecrã (`teste_extras.py`) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_picotadas` em `fazer_videos_windows.py` e a do site mais abaixo | #505 |
 | **Prova em papel** das folhas picotadas (#505): imprimir a página de teste e um lote numa folha de cada formato, confirmar o desvio na frente e no verso | **pelo dono**: precisa de impressora e das folhas | #505 |
 | Vídeos do **código de barras no bilhete** (#506), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (o tópico `tut_f_barras_*` já está traduzido); a caixa de «Extras → Opções» e a das etiquetas numeradas na app Windows falta prová-las num Windows com ecrã (`teste_extras.py`) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_barras` em `fazer_videos_windows.py` e a do site mais abaixo | #506 |
+| Vídeos do **nome em cada bilhete** (#507), site e Windows, e o registo `textos` em `core/tutorial.py::FUNCIONALIDADES` (o tópico `tut_f_textos_*` já está traduzido); a caixa de «Extras → Séries, cor e logótipo» na app Windows falta prová-la num Windows com ecrã (`teste_extras.py`) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_textos` em `fazer_videos_windows.py` e a do site mais abaixo | #507 |
 | **Prova com um leitor a sério** do código de barras (#506): imprimir a 100 % um bilhete de cada tamanho da galeria e uma etiqueta 38×20 e lê-los com o leitor da festa ou um telemóvel (a leitura foi provada só sobre o PDF rasterizado) | **pelo dono**: precisa de impressora e leitor | #506 |
 | Vídeos de **numerar de 2 em 2 e sufixo** (#503), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (sem ele o tópico, já traduzido, não aparece no tutorial) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_passo` em `fazer_videos_windows.py` e a do site mais abaixo | #503 |
 | Vídeo do **quadro de números** (#502), só do site, e o registo `quadro` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #502 |
@@ -517,6 +518,30 @@ Entra na lista `CENAS`, no mesmo commit que os vídeos `web_barras_pt.mp4`/`web_
       await legenda(page, T("Um leitor escreve o número por si. Não é o QR", "A scanner types the number for you. Not the QR code"), 2600);
       await clicar(page, page.getByTestId("previa"));
       await legenda(page, T("Imprima a 100 %", "Print at 100%"), 3600);
+    },
+  },
+```
+
+## Cena do vídeo do nome em cada bilhete (#507), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, no mesmo commit que os vídeos `web_textos_pt.mp4`/`web_textos_en.mp4` e que a `Funcionalidade("textos", …)`, pela mesma razão que a da cartela.
+Os nomes são inventados: nunca gravar com uma lista a sério.
+
+```ts
+  {
+    id: "textos",
+    rodar: async (page, T) => {
+      await legenda(page, T("Um nome em cada bilhete", "A name on each ticket"));
+      await clicar(page, page.getByTestId("galeria").locator("summary"));
+      await clicar(page, page.getByTestId("galeria-usar"));
+      await clicar(page, page.getByTestId("dialogo-ok")); // o bilhete de exemplo
+      await escrever(page, page.getByTestId("ate"), "5");
+      const lista = T("Nome;Mesa\nAna Exemplo;1\nRui Modelo;1\nEva Amostra;2\nIvo Ensaio;2\nLia Teste;3\n", "Name;Table\nAnn Example;1\nRay Model;1\nEve Sample;2\nIan Trial;2\nLee Test;3\n");
+      await page.getByTestId("abrir-textos").setInputFiles({ name: T("convidados.csv", "guests.csv"), mimeType: "text/csv", buffer: Buffer.from(lista) });
+      await legenda(page, T("Cada linha da folha de cálculo dá um bilhete", "Each spreadsheet row makes one ticket"), 2600);
+      await page.getByTestId("textos-y").fill("70");
+      await expect(page.getByTestId("visor")).toHaveAttribute("src", /^blob:/);
+      await legenda(page, T("A lista não fica guardada", "The list is not stored"), 3600);
     },
   },
 ```

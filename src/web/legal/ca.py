@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "De moment no hi ha cap contacte públic.",
     "contacto_pagina_com": "Per a dubtes, errors o suggeriments, escriviu a {email}. Representeu una associació, un ajuntament o una impremta? Escriviu-nos també.",
     "contacto_pagina_sem": "De moment no hi ha cap contacte públic. Podeu deixar un comentari al lloc; els comentaris són públics, o sigui que no hi escriviu dades de contacte.",
-    "atualizado": "31 de desembre de 2026",
+    "atualizado": "1 de gener de 2027",
 }
 
 AVISO = ("Versió provisional, pendent de revisar amb suport jurídic. Si alguna cosa d'aquí difereix del que fa el servei, demaneu-nos que ho corregim. "
@@ -49,7 +49,8 @@ TEXTOS = {
             {"titulo": "Quines dades tractem",
              "paragrafos": ["Els fitxers que pugeu (plantilla i xifres) només es tracten per generar les butlletes, es queden en una carpeta temporal del servidor i s'esborren "
                             "passats {validade} minuts sense activitat o quan premeu «Neteja-ho tot»."
-                            " Els textos que escriviu per a les butlletes, com el del revers, només serveixen per fer els PDF i s'esborren amb ells; no entren a les estadístiques ni als registres, i el del revers tampoc no va al codi per a un altre dispositiu.",
+                            " Els textos que escriviu per a les butlletes, com el del revers, només serveixen per fer els PDF i s'esborren amb ells; no entren a les estadístiques ni als registres, i el del revers tampoc no va al codi per a un altre dispositiu."
+                            " Si poseu un text diferent a cada butlleta (noms de convidats, per exemple), la columna triada s'envia al servidor només per fer la previsualització i el PDF. Es tracta en memòria i no es conserva un cop rebuda la resposta: ni al disc, ni als registres, les estadístiques o els missatges d'error.",
                             "Per saber com es fa servir el servei, enregistrem recomptes: quantes visites, generacions i baixades, la llengua i el tema triats i el tipus de pantalla. "
                             "També enregistrem el país de la visita (només el codi, per exemple «PT»), que la xarxa de l'allotjament dedueix de l'adreça IP; la IP en si no la guardem. Mai no enregistrem adreces IP, noms de fitxers, continguts dels fitxers ni la identificació completa del navegador.",
                             "L'adreça IP només es fa servir a la memòria, durant uns instants, per limitar el nombre de sol·licituds per minut, i no la desem. L'empresa d'allotjament "

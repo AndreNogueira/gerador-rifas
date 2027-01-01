@@ -1,11 +1,11 @@
 import { createHash } from "node:crypto";
 import { describe, expect, it } from "vitest";
+import { ErroLista, MAX_MB, textoDeBytes } from "./csv";
 import {
   apurar,
   canonica,
   codificar,
   descodificar,
-  ErroLista,
   emIntervalos,
   fragmentoDaLista,
   impressao,
@@ -15,8 +15,6 @@ import {
   lerProva,
   ligacaoTemLista,
   MAX_LIGACAO,
-  MAX_MB,
-  textoDeBytes,
 } from "./listaSorteio";
 import casos from "./listaSorteio.casos.json";
 import type { Intervalo } from "./sorteador";

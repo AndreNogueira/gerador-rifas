@@ -68,6 +68,7 @@
 - **Numaralı bileklikler:** numaralı etiketlerde artık “Kâğıt bileklik” boyutu var (19 × 256 mm, A4 başına 10), yapıştırma ucu boş, numara görünürde.
 - **[Etkinlik listeleri](/folhas-de-organizacao):** katılım, görev ve “kim ne getiriyor” listelerini ekranda doldurun ya da boş yazdırın, A4 PDF olarak.
 - **Telefon daveti ve takvim:** [şenlik afişinde](/cartaz) kare ya da dikey bir görsel ile Google, Apple veya Outlook takvimi için bir dosya indirin.
+- **Her bilette bir ad:** bir hesap tablosunu CSV olarak açın, sütunu ve konumu seçin: her satır bir bilet olur. Uzun adlar küçülür, fazla veya eksik satırlar bildirilir ve liste saklanmaz.
 
 ### İyileştirildi
 - **Eğitim ve Yardım birleştirildi** tek bir bölümde.

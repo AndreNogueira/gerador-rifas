@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Zatím není k dispozici veřejný kontakt.",
     "contacto_pagina_com": "S dotazy, chybami nebo návrhy pište na {email}. Zastupujete spolek, obecní úřad nebo tiskárnu? Napište nám také.",
     "contacto_pagina_sem": "Zatím není k dispozici veřejný kontakt. Na webu můžete zanechat komentář; komentáře jsou veřejné, takže do nich nepište kontaktní údaje.",
-    "atualizado": "31. prosince 2026",
+    "atualizado": "1. ledna 2027",
 }
 
 AVISO = ("Předběžná verze, kterou je třeba zkontrolovat s právní pomocí. Pokud se zde něco liší od toho, co služba dělá, požádejte nás o opravu. "
@@ -47,7 +47,8 @@ TEXTOS = {
             {"titulo": "Jaké údaje zpracováváme",
              "paragrafos": ["Soubory, které nahrajete (šablona a číslice), se zpracovávají jen k vytvoření losů, leží v dočasné složce na serveru a mažou se po {validade} minutách "
                             "bez aktivity nebo po stisknutí „Vymazat vše“."
-                            " Texty, které píšete na losy, například ten na zadní stranu, slouží jen k vytvoření PDF a mažou se spolu s nimi; nejsou součástí statistik ani záznamů a text na zadní stranu není ani v kódu pro jiné zařízení.",
+                            " Texty, které píšete na losy, například ten na zadní stranu, slouží jen k vytvoření PDF a mažou se spolu s nimi; nejsou součástí statistik ani záznamů a text na zadní stranu není ani v kódu pro jiné zařízení."
+                            " Pokud dáte na každý los jiný text (například jména hostů), vybraný sloupec se posílá na server jen kvůli vytvoření náhledu a PDF. Zpracovává se v paměti a po odeslání odpovědi se neuchovává: ani na disku, ani v záznamech, statistikách či chybových hlášeních.",
                             "Abychom věděli, jak se služba používá, zaznamenáváme počty: kolik návštěv, generování a stažení, zvolený jazyk a motiv a typ obrazovky. "
                             "Zaznamenáváme také zemi návštěvy (jen kód, například «PT»), kterou síť hostingu odvodí z IP adresy; samotnou IP adresu neukládáme. Nikdy nezaznamenáváme IP adresy, názvy souborů, obsah souborů ani úplnou identifikaci prohlížeče.",
                             "IP adresa se používá jen v paměti, na okamžik, k omezení počtu zakázek za minutu a my ji neukládáme. Poskytovatel hostingu "

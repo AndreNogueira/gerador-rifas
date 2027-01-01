@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Er is op dit moment geen openbaar contact.",
     "contacto_pagina_com": "Voor vragen, fouten of suggesties kunt u mailen naar {email}. Vertegenwoordigt u een vereniging, een gemeente of een drukkerij? Schrijf ons ook.",
     "contacto_pagina_sem": "Er is op dit moment geen openbaar contact. U kunt op de site een reactie achterlaten; reacties zijn openbaar, schrijf er dus geen contactgegevens in.",
-    "atualizado": "31 december 2026",
+    "atualizado": "1 januari 2027",
 }
 
 AVISO = ("Voorlopige versie, nog na te kijken met juridische hulp. Wijkt iets hier af van wat de dienst doet, vraag ons dan het te corrigeren. "
@@ -47,7 +47,8 @@ TEXTOS = {
             {"titulo": "Welke gegevens we verwerken",
              "paragrafos": ["De bestanden die u uploadt (sjabloon en cijfers) worden alleen verwerkt om de loten te maken, staan in een tijdelijke map op de server en worden na {validade} minuten "
                             "zonder activiteit verwijderd, of als u op ‘Alles wissen’ drukt."
-                            " De teksten die u voor de loten schrijft, zoals die op de achterkant, dienen alleen om de pdf's te maken en worden samen daarmee verwijderd; ze komen niet in statistieken of logboeken, en de tekst op de achterkant gaat ook niet mee in de code voor een ander apparaat.",
+                            " De teksten die u voor de loten schrijft, zoals die op de achterkant, dienen alleen om de pdf's te maken en worden samen daarmee verwijderd; ze komen niet in statistieken of logboeken, en de tekst op de achterkant gaat ook niet mee in de code voor een ander apparaat."
+                            " Als u op elk lot een andere tekst zet (bijvoorbeeld namen van gasten), gaat de gekozen kolom alleen naar de server om het voorbeeld en de pdf te maken. De kolom wordt in het geheugen verwerkt en na het antwoord niet bewaard: niet op schijf en niet in logboeken, statistieken of foutmeldingen.",
                             "Om te weten hoe de dienst wordt gebruikt, registreren we tellingen: hoeveel bezoeken, generaties en downloads, de gekozen taal en het gekozen thema en het schermtype. "
                             "We registreren ook het land van het bezoek (alleen de code, bijvoorbeeld «PT»), dat het hostingnetwerk afleidt uit het IP-adres; het IP zelf bewaren we niet. We registreren nooit IP-adressen, bestandsnamen, de inhoud van bestanden of de volledige browseraanduiding.",
                             "Het IP-adres wordt alleen kortstondig in het geheugen gebruikt om het aantal opdrachten per minuut te beperken en wordt door ons niet bewaard. De hostingaanbieder "

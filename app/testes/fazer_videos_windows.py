@@ -458,6 +458,20 @@ def cena_barras(a, g, T):
     g.segundos(3.6, T("Um leitor escreve o número por si", "A scanner types the number for you"))
 
 
+def cena_textos(a, g, T):
+    """#507. Falta gravar em Windows com ecrã: só entra em CENAS com o vídeo e com "windows" em `core/tutorial.py`, como a da cartela. Nomes inventados."""
+    g.segundos(1.8, T("Um nome em cada bilhete", "A name on each ticket"))
+    a._abrir_extra("opcoes", extras.Opcoes)
+    a.v_fim.set("5")
+    tabela = core.textos_bilhete.ler_tabela(T("Nome;Mesa\nAna Exemplo;1\nRui Modelo;1\nEva Amostra;2\nIvo Ensaio;2\nLia Teste;3\n",
+                                              "Name;Table\nAnn Example;1\nRay Model;1\nEve Sample;2\nIan Trial;2\nLee Test;3\n"))
+    a.w_extras["opcoes"]._usar_textos((tabela, 0))
+    g.segundos(3.0, T("Cada linha da folha de cálculo dá um bilhete", "Each spreadsheet row makes one ticket"))
+    a._previa()
+    esperar(a, lambda: a.st_titulo[0] == "previa_titulo_n")
+    g.segundos(3.6, T("A lista não fica guardada", "The list is not stored"))
+
+
 def cena_pulseiras(a, g, T):
     """#516. Falta gravar em Windows com ecrã: só entra em CENAS com o vídeo e com "windows" em `core/tutorial.py`, como a da cartela."""
     g.segundos(1.8, T("Pulseiras numeradas", "Numbered wristbands"))
