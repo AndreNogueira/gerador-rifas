@@ -62,6 +62,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Texto no verso do bilhete:** escreva as regras, o levantamento dos prémios ou os contactos em «Texto do verso» e o PDF passa a trazer, depois de cada folha, a do verso, pronta a imprimir dos dois lados.
 - **Imagem do sorteio:** no [sorteio](/sorteio), faça uma imagem quadrada ou vertical do resultado para as redes sociais. Os sorteios que fizer ficam numa lista só neste aparelho.
 - **Comprovativo do bilhete em imagem:** na mensagem para o comprador, faça uma imagem com o nome da rifa, o número e a data do sorteio, para partilhar ou descarregar. Sem o nome do comprador nem preço, e avisa que não substitui o bilhete em papel.
+- **Sortear nomes:** no [sorteio](/sorteio), cole uma lista de nomes e rode a roleta, ou veja os nomes a passar se a lista for longa. Pode tirar quem já saiu, e os nomes não saem do seu aparelho sem o pedir.
 
 ### Melhorado
 - **Tutorial e Ajuda unificados** numa só secção coerente, mais fácil de navegar.

@@ -126,6 +126,22 @@ for (const tema of TEMAS) {
             falhas.push(
               `${caminho} (imagem)  ${f.alvo}  ${f.rácio} < ${f.esperado}  (${f.texto}, ${f.tamanho})`,
             );
+          // sortear nomes (#510): a roleta parada, com o nome, e a página com o aviso dos repetidos e o da ligação
+          await page.goto("/sorteio?nomes");
+          await page.getByTestId("nomes-lista").fill("Ana\nBruno\nCarla\nDiogo\nEva\nFilipe\nana");
+          await page.getByTestId("nomes-codigo").fill("semente-um");
+          await page.getByTestId("nomes-palco").press("Enter"); // sem o rato por cima
+          await page.keyboard.press("Enter"); // revelar já
+          await expect(page.getByTestId("palco-vencedor")).toBeVisible();
+          const roleta = await medirContraste(page, ".palco");
+          await page.keyboard.press("Enter");
+          await expect(page.getByTestId("nomes-aviso")).toBeVisible();
+          const deNomes = await medirContraste(page);
+          medidos += roleta.medidos + deNomes.medidos;
+          for (const f of [...roleta.falhas, ...deNomes.falhas])
+            falhas.push(
+              `${caminho} (nomes)  ${f.alvo}  ${f.rácio} < ${f.esperado}  (${f.texto}, ${f.tamanho})`,
+            );
         }
         if (caminho === "/criar") {
           // o seletor de desenhos aberto: o painel é uma superfície nova do tema (com uma opção ativa e outra escolhida)

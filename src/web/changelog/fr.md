@@ -60,6 +60,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Texte au verso du billet :** écrivez les règles, le retrait des lots ou les contacts dans « Texte au verso » et, après chaque feuille, le PDF contient celle du verso, prête à imprimer en recto verso.
 - **Image du tirage :** dans le [tirage](/sorteio), créez une image carrée ou verticale du résultat pour les réseaux sociaux. Vos tirages sont gardés dans une liste sur cet appareil uniquement.
 - **Reçu du billet en image :** dans le message pour l'acheteur, créez une image avec le nom de la tombola, le numéro et la date du tirage, à partager ou télécharger. Sans le nom de l'acheteur ni le prix, avec la mention qu'elle ne remplace pas le billet papier.
+- **Tirer des noms au sort :** dans le [tirage](/sorteio), collez une liste de noms et lancez la roue, ou regardez les noms défiler si la liste est longue. Vous pouvez retirer les noms déjà sortis, et ils ne quittent pas votre appareil sans votre demande.
 
 ### Amélioré
 - **Tutoriel et Aide unifiés** en une seule section.

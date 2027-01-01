@@ -1,7 +1,8 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "./api";
 import { guardarBlob } from "./descarga";
 import { useDialogos } from "./dialogos";
+import { codigoDoDrand } from "./drand";
 import { DESENHOS } from "./Galeria";
 import { localeDe, useI18n } from "./i18n";
 import {
@@ -17,6 +18,7 @@ import {
   type ProvaDaLista,
   provaEmTexto,
 } from "./listaSorteio";
+import { ligacaoDeNomes } from "./nomesSorteio";
 import { DescarregarNumeros, type ListaAberta, ListaSorteio, Prova, SEM_LISTA } from "./PainelLista";
 import { Partilhar } from "./Partilhar";
 import { Back } from "./paginas";
@@ -25,6 +27,7 @@ import { textoDoErro } from "./rede";
 import { Ligacao } from "./rota";
 import { SeletorDesenho } from "./SeletorDesenho";
 import { SorteioImagem } from "./SorteioImagem";
+import { SorteioNomes } from "./SorteioNomes";
 import { SorteioPalco } from "./SorteioPalco";
 import { SorteiosFeitos } from "./SorteiosFeitos";
 import { SorteioTexto } from "./SorteioTexto";
@@ -159,7 +162,7 @@ function lerOuNada(l: ListaAberta, cabecalho: string): Leitura | null {
  * qualquer pessoa repete o sorteio com a ligação. O sorteio em si faz-se todo no browser, sem nada ir ao servidor; só o cartão do
  * vencedor (B11.4, opcional, depois de haver resultado) pede ao servidor o PDF já pronto, com o QR de verificação se houver evento.
  */
-export function Sorteio({ qr }: { qr: boolean }) {
+function SorteioNumeros({ qr, escolha }: { qr: boolean; escolha: ReactNode }) {
   const { t, lingua } = useI18n();
   const { aviso } = useDialogos();
   const inicial = useRef<Inicial>(null as unknown as Inicial);
@@ -423,11 +426,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
   /** Vai buscar o código ao drand para o campo único ou, com vários prémios, para o do prémio `id`. */
   const usarDrand = async (id?: number) => {
     try {
-      const r = await fetch("https://api.drand.sh/public/latest");
-      const d = (await r.json()) as { round?: number; randomness?: string };
-      if (!r.ok || typeof d.round !== "number" || typeof d.randomness !== "string")
-        throw new Error("resposta inesperada");
-      const codigo = `drand:${d.round}:${d.randomness}`;
+      const codigo = await codigoDoDrand();
       if (id === undefined) mudar("s", codigo);
       else mudarSementePremio(id, codigo);
     } catch {
@@ -502,6 +501,7 @@ export function Sorteio({ qr }: { qr: boolean }) {
       <section className="cartao sorteio">
         <h1>{t("web_sorteio_h1")}</h1>
         <p className="texto-longo">{t("web_sorteio_intro")}</p>
+        {escolha}
         {pedida ? (
           <>
             <p data-testid="sorteio-lista-pedida">
@@ -922,4 +922,40 @@ export function Sorteio({ qr }: { qr: boolean }) {
       <SorteioTexto />
     </div>
   );
+}
+
+/** A página do sorteio: de números (o de sempre) ou de nomes (#510), que abre logo com uma ligação de nomes ou com `/sorteio?nomes`. */
+export function Sorteio({ qr }: { qr: boolean }) {
+  const { t } = useI18n();
+  const [nomes, setNomes] = useState(() => ligacaoDeNomes(window.location.search, window.location.hash));
+
+  // colar outra ligação que só muda depois do «#» não recarrega a página: ficava o sorteio anterior no ecrã
+  useEffect(() => {
+    const mudou = () => ligacaoDeNomes("", window.location.hash) && window.location.reload();
+    window.addEventListener("hashchange", mudou);
+    return () => window.removeEventListener("hashchange", mudou);
+  }, []);
+
+  const escolher = (deNomes: boolean) => {
+    window.history.replaceState(null, "", window.location.pathname); // o endereço era o do outro sorteio
+    setNomes(deNomes);
+  };
+  const escolha = (
+    <fieldset>
+      <legend>{t("web_nomes_escolha")}</legend>
+      {[false, true].map((deNomes) => (
+        <label className="opcao" key={String(deNomes)}>
+          <input
+            type="radio"
+            name="o-que-sortear"
+            checked={nomes === deNomes}
+            onChange={() => escolher(deNomes)}
+            data-testid={deNomes ? "sorteio-de-nomes" : "sorteio-de-numeros"}
+          />
+          {t(deNomes ? "web_nomes_nomes" : "web_nomes_numeros")}
+        </label>
+      ))}
+    </fieldset>
+  );
+  return nomes ? <SorteioNomes escolha={escolha} /> : <SorteioNumeros qr={qr} escolha={escolha} />;
 }

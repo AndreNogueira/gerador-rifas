@@ -141,6 +141,11 @@ FUNCIONALIDADES = (
     # partir do telemovel, e na app Windows nao existe a mensagem a que se junta (decisao do dono pendente desde 2026-12-19) nem janela de partilha.
     # O topico `tut_f_comprovativo_*` esta nas 22 linguas, mas so entra aqui com o video gravado E publicado, como a cartela. Ao gravar:
     # Funcionalidade("comprovativo", ("web",), "web_msg_comprador_botao") e a cena de docs/PENDENTE.md em e2e/videos.spec.ts.
+    # #510: sortear nomes existe no site (`/sorteio`, «Nomes») e na app Windows (menu «Extras», `app/extras.py::SorteioNomes`), com o mesmo resultado
+    # (core/sorteio_nomes.py). A roleta e a ligacao sao so do site: a app Windows nao tem o ecra para projetar (#501) nem faz ligacoes. O topico
+    # `tut_f_nomes_*` ja esta nas 22 linguas, mas so entra aqui com os videos gravados E publicados, como a cartela. Ao gravar:
+    # Funcionalidade("nomes", ("web",), "web_sorteio") e a cena de docs/PENDENTE.md. O topico fala da roleta e da ligacao: para juntar "windows"
+    # (("win_m_extras", "tut_f_nomes_t")) e preciso o video de la e um texto que sirva as duas.
     # docs/PLANO_GUARDADOS.md: guardar e repor o template, os algarismos e as opcoes com nome, sem contas (core/guardados.py).
     # #266: a janela ja existe na app Windows (`app/extras.py::Guardados`), mas a plataforma "windows" so entra aqui com os videos
     # windows_guardados_pt.mp4 e windows_guardados_en.mp4. Ao grava-los: Funcionalidade("guardados", PLATAFORMAS, "web_guardados_titulo",

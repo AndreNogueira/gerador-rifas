@@ -55,7 +55,12 @@ export function SorteiosFeitos({ atual }: { atual: Atual | null }) {
               <p>
                 <strong>{s.titulo || t("web_sorteio")}</strong> <span className="suave">{data}</span>
               </p>
-              <p className="numeros">{s.numeros.join(", ")}</p>
+              <p className="numeros">
+                {/* de um sorteio de nomes (#510) guardam-se as posições, nunca os nomes */}
+                {s.ligacao.startsWith("?nomes=")
+                  ? t("web_nomes_posicoes", { numeros: s.numeros.join(", ") })
+                  : s.numeros.join(", ")}
+              </p>
               <div className="botoes">
                 {/* uma ligação a sério, que recarrega: abre como a de quem a recebe, sem contar como um sorteio novo */}
                 <a

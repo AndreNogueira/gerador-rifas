@@ -1,6 +1,7 @@
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { useI18n } from "./i18n";
+import { MAX_ROLETA, ROLETA_MS, Roleta } from "./Roleta";
 
 /** Quantos segundos conta antes de os números rodarem, e quanto dura cada passo. */
 const CONTAGEM = 3;
@@ -17,6 +18,8 @@ export interface ParaMostrar {
   lista: { numeros: readonly number[] } | null;
   /** a pesquisa do endereço (`?de=…&ate=…`): o intervalo, só para os números de efeito */
   pesquisa: string;
+  /** #510: sorteiam-se nomes. É a lista que entrou, e `numeros` são as posições nela (a partir de 1) */
+  nomes?: readonly string[];
 }
 
 type Fase = "espera" | "contagem" | "rodar" | "revelado" | "todos";
@@ -25,6 +28,8 @@ type Fase = "espera" | "contagem" | "rodar" | "revelado" | "todos";
  * O sorteio em ecrã inteiro, para projetar (#501): título, contagem, números a rodar e o vencedor em letras enormes, um prémio de cada
  * vez. Os números que rodam são só efeito; o que fica é sempre `resultado.numeros[i]`. Há um só botão principal, sempre com o foco: Enter
  * ou Espaço salta a animação, passa ao prémio seguinte e fecha. Com «reduzir movimento» não há contagem nem números a rodar.
+ *
+ * Com nomes (#510) é igual, sem contagem: uma lista curta aparece numa roleta que para no nome já sorteado; numa longa os nomes passam.
  *
  * É um `<dialog>` modal que ocupa a janela toda; quando o browser deixa, o seu conteúdo vai também para ecrã inteiro (o próprio `<dialog>`
  * não pode, e o iPhone não tem). Esc fecha os dois.
@@ -45,11 +50,14 @@ export function SorteioPalco({
   aoFechar: () => void;
 }) {
   const { t } = useI18n();
-  const { numeros } = resultado;
+  const { numeros, nomes } = resultado;
   const total = numeros.length;
+  const roleta = !!nomes && nomes.length <= MAX_ROLETA;
+  const inicio = nomes ? "rodar" : "contagem";
+  const mostra = (n: number | undefined) => (nomes && n ? nomes[n - 1] : n);
   const [semMovimento] = useState(() => !!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
   const [i, setI] = useState(0);
-  const [fase, setFase] = useState<Fase>(semMovimento ? "espera" : "contagem");
+  const [fase, setFase] = useState<Fase>(semMovimento ? "espera" : inicio);
   const [conta, setConta] = useState(CONTAGEM);
   const [efeito, setEfeito] = useState<number | null>(null);
   const dialogo = useRef<HTMLDialogElement>(null);
@@ -59,9 +67,11 @@ export function SorteioPalco({
   fechar.current = aoFechar;
 
   const p = new URLSearchParams(resultado.pesquisa);
-  const [de, ate] = [Number(p.get("de")), Number(p.get("ate"))];
+  const [de, ate] = nomes ? [1, nomes.length] : [Number(p.get("de")), Number(p.get("ate"))];
   // o mais comprido do intervalo e do resultado: o tamanho das letras não salta enquanto os números rodam
-  const algarismos = Math.max(...[de, ate, ...numeros].map((n) => String(n).length));
+  const algarismos = nomes
+    ? Math.min(20, Math.max(4, ...(roleta ? [mostra(numeros[i])] : nomes).map((n) => String(n).length)))
+    : Math.max(...[de, ate, ...numeros].map((n) => String(n).length));
 
   useEffect(() => {
     const d = dialogo.current as HTMLDialogElement;
@@ -109,12 +119,12 @@ export function SorteioPalco({
         : de + Math.floor(Math.random() * (ate - de + 1));
     setEfeito(qualquer());
     const troca = setInterval(() => setEfeito(qualquer()), TROCA_MS);
-    const fim = setTimeout(() => setFase("revelado"), RODAR_MS);
+    const fim = setTimeout(() => setFase("revelado"), roleta ? ROLETA_MS : RODAR_MS);
     return () => {
       clearInterval(troca);
       clearTimeout(fim);
     };
-  }, [fase, de, ate, resultado.lista]);
+  }, [fase, de, ate, resultado.lista, roleta]);
 
   const ultimo = i === total - 1;
   // biome-ignore lint/correctness/useExhaustiveDependencies: só quando o último número aparece
@@ -129,20 +139,26 @@ export function SorteioPalco({
     setI(i + 1);
     setConta(CONTAGEM);
     setEfeito(null);
-    setFase(semMovimento ? "revelado" : "contagem");
+    setFase(semMovimento ? "revelado" : inicio);
   };
 
-  const posicao = total > 1 ? t("web_palco_premio", { n: i + 1, total }) : t("web_palco_vencedor");
-  const anuncio = fase === "revelado" ? `${posicao}: ${numeros[i]}` : "";
+  const posicao =
+    total > 1
+      ? t("web_palco_premio", { n: i + 1, total })
+      : t(nomes ? "web_nomes_vencedor" : "web_palco_vencedor");
+  const anuncio = fase === "revelado" ? `${posicao}: ${mostra(numeros[i])}` : "";
   const acaba = fase === "todos" || (fase === "revelado" && ultimo && total === 1);
   const rotulo = acaba
     ? t("web_guardados_fechar")
     : fase !== "revelado"
       ? t("web_palco_saltar")
       : ultimo
-        ? t("web_palco_todos")
+        ? t(nomes ? "web_nomes_todos" : "web_palco_todos")
         : t("web_palco_seguinte");
-  const lido = fase === "todos" ? `${t("web_sorteio_resultado")}: ${numeros.join(", ")}` : anuncio;
+  const tituloDoResultado = t(nomes ? "web_nomes_resultado" : "web_sorteio_resultado");
+  // quem já saiu num prémio anterior não volta à roleta
+  const naRoleta = nomes?.map((_, j) => j + 1).filter((n) => !numeros.slice(0, i).includes(n)) ?? [];
+  const lido = fase === "todos" ? `${tituloDoResultado}: ${numeros.join(", ")}` : anuncio;
 
   return createPortal(
     <dialog
@@ -166,20 +182,24 @@ export function SorteioPalco({
         }
       }}
     >
-      <div ref={corpo} className="palco-corpo" style={{ "--algarismos": algarismos } as CSSProperties}>
+      <div
+        ref={corpo}
+        className={nomes ? "palco-corpo com-nomes" : "palco-corpo"}
+        style={{ "--algarismos": algarismos } as CSSProperties}
+      >
         <h2 className="palco-titulo" data-testid="palco-titulo">
           {titulo}
         </h2>
         <div className="palco-area">
           {fase === "todos" ? (
             <div className="palco-todos">
-              <h3>{t("web_sorteio_resultado")}</h3>
+              <h3>{tituloDoResultado}</h3>
               <ol data-testid="palco-todos">
                 {numeros.map((n, j) => (
                   // biome-ignore lint/suspicious/noArrayIndexKey: a posição é o que identifica cada prémio
                   <li key={j}>
                     <span>{t("web_palco_premio", { n: j + 1, total })}</span>
-                    <strong>{n}</strong>
+                    <strong translate={nomes && "no"}>{mostra(n)}</strong>
                   </li>
                 ))}
               </ol>
@@ -187,20 +207,28 @@ export function SorteioPalco({
           ) : (
             <div aria-hidden="true" className="palco-um">
               <p className="palco-posicao">{posicao}</p>
+              {roleta && (
+                <Roleta
+                  key={i}
+                  nomes={naRoleta.map((n) => nomes[n - 1] as string)}
+                  sai={naRoleta.indexOf(numeros[i] as number)}
+                  gira={fase === "rodar"}
+                />
+              )}
               {fase === "contagem" && (
                 <p key={conta} className="palco-numero palco-contagem" data-testid="palco-contagem">
                   {conta}
                 </p>
               )}
-              {fase === "rodar" && (
-                <p key={efeito} className="palco-numero palco-rodar" data-testid="palco-rodar">
-                  {efeito}
+              {fase === "rodar" && !roleta && (
+                <p key={efeito} className="palco-numero palco-rodar" data-testid="palco-rodar" translate="no">
+                  {efeito !== null && mostra(efeito)}
                 </p>
               )}
-              {fase === "espera" && <p className="palco-numero">…</p>}
+              {(fase === "espera" || (fase === "rodar" && roleta)) && <p className="palco-numero">…</p>}
               {fase === "revelado" && (
-                <p className="palco-numero palco-vencedor" data-testid="palco-vencedor">
-                  {numeros[i]}
+                <p className="palco-numero palco-vencedor" data-testid="palco-vencedor" translate="no">
+                  {mostra(numeros[i])}
                 </p>
               )}
             </div>

@@ -20,7 +20,7 @@ from PIL import Image
 
 import ambiente          # noqa: F401  (poe ..\src no sys.path)
 import core
-from core import calendario_atividades, cartaz, cartela, crachas, editor, editor_modelo, etiquetas, galeria, guardados, guardados_armazem as armazem, i18n, marca, moeda, precario, precario_catalogo, sorteio, sorteio_lista, vales
+from core import calendario_atividades, cartaz, cartela, crachas, editor, editor_modelo, etiquetas, galeria, guardados, guardados_armazem as armazem, i18n, marca, moeda, precario, precario_catalogo, sorteio, sorteio_lista, sorteio_nomes, vales
 from core.i18n import t
 from core.tema import hex_para_rgb
 from tema import C, FONTE
@@ -704,6 +704,95 @@ class Sorteio(Janela):
             except Exception:
                 self.after(0, lambda: self.winfo_exists() and self.l_estado.configure(text=t("web_sorteio_drand_erro"), text_color=C["aviso"]))
         threading.Thread(target=trabalho, daemon=True).start()
+
+
+class SorteioNomes(Janela):
+    """Sortear nomes (#510): a mesma lista, pela mesma ordem, e o mesmo código dão os nomes que a página do site dá (`core.sorteio_nomes`). Os nomes
+    vivem só nesta janela: não se guardam. A roleta e a ligação são só do site."""
+
+    def __init__(self, app):
+        super().__init__(app, t("tut_f_nomes_t"), 660, 700)
+        self.v_quantos, self.v_semente, self.v_todas = tk.StringVar(value="1"), tk.StringVar(), tk.BooleanVar(value=False)
+        self.lidos: list[str] = []
+        self.numeros: list[str] = []                                                      # os nomes que saíram
+        corpo = ctk.CTkScrollableFrame(self, fg_color="transparent")
+        corpo.pack(fill="both", expand=True)
+        c = self.cartao(pai=corpo)
+        self.etiqueta(c, t("web_nomes_dica"), wraplength=560).pack(fill="x", padx=16, pady=(12, 0))
+        self.etiqueta(c, t("web_nomes_lista")).pack(fill="x", padx=16, pady=(8, 0))
+        self.colar = ctk.CTkTextbox(c, height=150, corner_radius=8, fg_color=C["campo"], text_color=C["texto"], border_width=1, border_color=C["borda"])
+        self.colar.pack(fill="x", padx=16)
+        for evento in ("<KeyRelease>", "<<Paste>>", "<<Cut>>"):
+            self.colar.bind(evento, lambda _: self.after(50, self._colada))
+        self.l_lista = self.etiqueta(c, "", suave=False, wraplength=560)
+        self.l_lista.pack(fill="x", padx=16, pady=(8, 0))
+        self.caixa(c, t("web_nomes_contam"), self.v_todas, command=self._resumir).pack(anchor="w", padx=16, pady=(4, 10))
+        self.etiqueta(c, t("web_nomes_quantos")).pack(fill="x", padx=16)
+        app._entrada(c, self.v_quantos, width=110).pack(anchor="w", padx=16, pady=(0, 8))
+        self.etiqueta(c, t("web_sorteio_semente")).pack(fill="x", padx=16)
+        app._entrada(c, self.v_semente).pack(fill="x", padx=16)
+        self.etiqueta(c, t("web_sorteio_semente_dica"), wraplength=560).pack(fill="x", padx=16, pady=(4, 0))
+        app._botao(c, t("web_sorteio_drand"), self._drand, width=220, height=34).pack(anchor="w", padx=16, pady=(8, 12))
+        self.b_sortear = app._botao(corpo, t("web_sorteio_sortear"), self.sortear, True, height=42)
+        self.b_sortear.pack(fill="x", padx=14, pady=(10, 0))
+        self.l_estado = self.etiqueta(corpo, "", wraplength=590)
+        self.l_estado.pack(fill="x", padx=18, pady=(8, 0))
+        self.etiqueta(corpo, t("web_nomes_resultado"), suave=False).pack(fill="x", padx=18, pady=(8, 2))
+        self.saida = ctk.CTkTextbox(corpo, height=130, corner_radius=8, fg_color=C["cartao"], text_color=C["texto"], border_width=1,
+                                    border_color=C["borda"], font=ctk.CTkFont(FONTE, 14), state="disabled")
+        self.saida.pack(fill="x", padx=14)
+        self.b_tirar = app._botao(corpo, t("web_nomes_tirar"), self.tirar, height=34, state="disabled")
+        self.b_tirar.pack(anchor="w", padx=14, pady=(8, 0))
+        self.etiqueta(corpo, t("web_nomes_como"), wraplength=590).pack(fill="x", padx=18, pady=(8, 0))
+        for v in (self.v_quantos, self.v_semente):
+            v.trace_add("write", lambda *_: self._limpar_resultado())
+
+    _drand = Sorteio._drand
+
+    def _colada(self) -> None:
+        if self.winfo_exists() and (lidos := sorteio_nomes.ler(self.colar.get("1.0", "end-1c"))) != self.lidos:
+            self.lidos = lidos
+            self._resumir()
+
+    def usar_lista(self, texto: str) -> None:
+        self.colar.delete("1.0", "end")
+        self.colar.insert("1.0", texto)
+        self.lidos = sorteio_nomes.ler(texto)
+        self._resumir()
+
+    def _apurados(self) -> sorteio_nomes.Apurados:
+        return sorteio_nomes.apurar(self.lidos, self.v_todas.get())
+
+    def _resumir(self) -> None:
+        self._limpar_resultado()
+        self.l_lista.configure(text="\n".join(sorteio_nomes.resumo(self._apurados())))
+
+    def _limpar_resultado(self) -> None:
+        """Os dados mudaram: o resultado já não lhes corresponde."""
+        if self.numeros:
+            self.numeros = []
+            self._mostrar("")
+
+    def _mostrar(self, texto: str) -> None:
+        Sorteio._mostrar(self, texto)
+        self.b_tirar.configure(state="normal" if texto else "disabled")
+
+    def sortear(self) -> list[str] | None:
+        """Sorteia com o que está escrito; mostra o resultado ou o erro. Devolve os nomes (None se houve erro)."""
+        try:
+            self.numeros = sorteio_nomes.pedido(self._apurados().nomes, self.v_quantos.get(), self.v_semente.get())
+        except core.ErroRifas as e:
+            self.numeros = []
+            self.l_estado.configure(text=str(e), text_color=C["erro"])
+            self._mostrar("")
+            return None
+        self.l_estado.configure(text="", text_color=C["suave"])
+        self._mostrar("\n".join(f"{i}.º  {n}" for i, n in enumerate(self.numeros, 1)))
+        return self.numeros
+
+    def tirar(self) -> None:
+        """Quem já saiu sai da lista, com as repetições, para sortear outra vez."""
+        self.usar_lista("\n".join(sorteio_nomes.tirar(self.lidos, self.numeros)))
 
 
 # ------------------------------------------------------------------ editor de templates

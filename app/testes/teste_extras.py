@@ -462,6 +462,16 @@ s.v_usa_lista.set(False); s._ligar_lista()
 s.v_quantos.set("3")
 ok(s.sortear() == esperado, "sem lista, o sorteio de sempre")
 s.destroy()
+# #510: sortear nomes («lista simples» de nomesSorteio.casos.json: posições 5, 2 e 6)
+a._abrir_extra("nomes", extras.SorteioNomes)
+s = a.w_extras["nomes"]
+s.usar_lista("Ana\nBruno\nCarla\nDiogo\nEva\nFilipe\nGabriela\nHugo\nana")
+s.v_quantos.set("3"); s.v_semente.set("semente-um")
+ok(s.sortear() == ["Eva", "Bruno", "Filipe"] and "(1)" in s.l_lista.cget("text"), "nomes: iguais ao site, com aviso do repetido")
+foto(s, "sorteio_nomes.png")
+s.tirar()
+ok(s.lidos == ["Ana", "Carla", "Diogo", "Gabriela", "Hugo", "ana"] and not s.numeros, "nomes: quem saiu sai da lista")
+s.destroy()
 
 # --- visual: Natal e Premiado trocam as cores; o automatico segue a epoca
 import tema as TM

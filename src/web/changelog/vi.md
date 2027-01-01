@@ -60,6 +60,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Chữ ở mặt sau của vé:** viết quy định, cách nhận giải hoặc thông tin liên hệ vào “Chữ ở mặt sau”, và sau mỗi tờ PDF có mặt sau tương ứng, sẵn sàng để in hai mặt.
 - **Ảnh bốc thăm:** tại [bốc thăm](/sorteio), tạo ảnh kết quả vuông hoặc dọc cho mạng xã hội. Các lần bốc thăm của bạn nằm trong danh sách chỉ trên thiết bị này.
 - **Biên nhận vé dạng ảnh:** trong tin nhắn cho người mua, tạo ảnh có tên đợt xổ số, số vé và ngày quay, để chia sẻ hoặc tải xuống. Không có tên người mua hay giá, và ghi rõ không thay thế vé giấy.
+- **Bốc thăm tên:** tại [bốc thăm](/sorteio), dán danh sách tên rồi quay vòng quay, hoặc xem các tên chạy qua nếu danh sách dài. Bạn có thể bỏ những người đã được bốc, và tên không rời khỏi thiết bị nếu bạn không yêu cầu.
 
 ### Đã cải thiện
 - **Hướng dẫn và Trợ giúp hợp nhất** thành một mục.

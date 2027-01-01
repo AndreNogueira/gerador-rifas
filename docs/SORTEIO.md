@@ -74,6 +74,31 @@ A app Windows não faz ligações: mostra a impressão digital e grava o ficheir
 
 Só no site, tudo no browser. A imagem (`sorteioImagem.ts`, quadrada 1080×1080 ou vertical 1080×1920) só se faz com o resultado à vista; leva o título, os números pela ordem, a data, o domínio e o caminho para confirmar (a ligação completa vai no texto da partilha), a lista abreviada se houver e, só se a pessoa marcar, o prémio. A lista (`sorteiosFeitos.ts`, `localStorage` `rifas.sorteios`, os últimos 20) guarda os sorteios feitos aqui, nunca os que se abrem por uma ligação, e nunca nomes. A data da imagem é a da lista; num sorteio aberto por ligação é a do dia em que se faz a imagem.
 
+Num sorteio de nomes não há imagem, e a lista dos sorteios feitos guarda as posições e a impressão digital, nunca os nomes.
+
+## Sortear nomes (#510)
+
+Em `/sorteio`, «Nomes» (ou `/sorteio?nomes`). O algoritmo é o mesmo: cada nome vale a sua **posição na lista** e sorteiam-se posições de 1 a N, sem saltos (`sortear(1, N, quantos, semente)`). Por isso a **ordem da lista conta** e qualquer pessoa confere o resultado com o sorteio de números. A referência é `core/sorteio_nomes.py`; o browser faz o mesmo em `nomesSorteio.ts`, com os mesmos casos (`nomesSorteio.casos.json`).
+
+- **Leitura:** um nome por linha. Tiram-se as linhas vazias, os espaços a mais e as marcas invisíveis que as apps de mensagens juntam, e o texto passa a NFC. Até 10 000 nomes.
+- **Repetidos:** dois nomes que só mudam em maiúsculas são o mesmo. Avisam-se sempre e entram uma vez, na posição do primeiro; com a caixa marcada entram todas as linhas, e a mesma pessoa pode então sair mais do que uma vez.
+- **Impressão digital:** o SHA-256 dos nomes que entram, em UTF-8, um por linha, cada linha acabada em LF.
+- **Roleta** (até 24 nomes) ou **nomes a passar:** só efeito, no ecrã do #501. O resultado já está calculado quando abrem, e o ângulo onde a roleta para sai dele. As cores das fatias têm luminosidade parecida, para não piscar.
+- **Tirar quem já saiu:** apaga da lista os sorteados, com as repetições. É uma lista nova, com outra impressão digital.
+
+### Os nomes e a ligação
+
+Os nomes vivem na memória da página: não vão ao servidor, não se guardam e não ficam no endereço depois de sortear. Por isso não há cartão do vencedor (faz-se no servidor), imagem nem leitura em voz alta (há browsers que a fazem na nuvem), e as caixas não têm corretor nem tradução automática.
+
+`/sorteio?nomes=<quantos entram>&n=…&s=…#nomes=<impressão digital>.<nomes>.<conferência>`
+
+- Por omissão `<nomes>` vai vazio: quem abre a ligação vê as posições que saíram e, se colar a mesma lista, os nomes. A impressão digital não é segredo: quem já tiver uma lista consegue confirmar se é aquela.
+- Só com a caixa «Pôr os nomes na ligação», ao lado do aviso, vai a lista inteira, em base64url. A caixa abre desligada em cada sorteio e só aparece se a ligação couber em 2000 carateres (cerca de 100 nomes).
+- O que vai depois do `#` nunca chega ao nosso servidor, mas a ligação passa pela app em que se envia.
+- `<conferência>` é como a da lista de números: uma ligação cortada ou mexida não mostra nenhum resultado.
+
+Na app Windows (menu «Extras») dá os mesmos nomes; não tem roleta nem ligações.
+
 ## A semente é o que torna o sorteio honesto
 
 O algoritmo é público, por isso **quem escolhe a semente controla o resultado**. Para ninguém poder escolher uma semente que lhe dê um número favorável, a semente tem de ser algo que:

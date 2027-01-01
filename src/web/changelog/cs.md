@@ -60,6 +60,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Text na zadní straně losu:** napište pravidla, výdej výher nebo kontakty do pole „Text na zadní straně“ a PDF bude mít po každém listu jeho zadní stranu, připravenou k oboustrannému tisku.
 - **Obrázek losování:** v [losování](/sorteio) vytvořte čtvercový obrázek nebo obrázek výsledku na výšku pro sociální sítě. Provedená losování zůstávají v seznamu jen v tomto zařízení.
 - **Potvrzení o losu jako obrázek:** ve zprávě pro kupujícího vytvořte obrázek s názvem tomboly, číslem a datem losování ke sdílení nebo stažení. Bez jména kupujícího a ceny a s upozorněním, že nenahrazuje papírový los.
+- **Losování jmen:** v [losování](/sorteio) vložte seznam jmen a roztočte kolo, u dlouhého seznamu jména běží po obrazovce. Už vylosované můžete odebrat a jména bez vaší žádosti neopustí zařízení.
 
 ### Vylepšeno
 - **Tutoriál a Nápověda sloučeny** do jedné sekce.
