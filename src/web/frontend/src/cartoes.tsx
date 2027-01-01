@@ -215,7 +215,7 @@ export function CartaoTemplate({
       <EtiquetasNumeradas desativado={bloqueado || ocupado !== null} />
       <p className="suave">
         <Ligacao para="/editor" className="editor-ligacao" data-testid="ligacao-editor">
-          {t("web_editor")} →
+          {t("web_editor")} <span className="seta">→</span>
         </Ligacao>
       </p>
       {/* depois das duas vias (o ficheiro próprio e os desenhos prontos): primeiro o que fazer, a seguir o que confirmar */}
@@ -545,7 +545,7 @@ export function CartaoNumeros({
       </p>
       {receita?.texto && (
         <Ligacao para="/calculadora-de-rifa" className="ajuda" data-testid="ligacao-calculadora">
-          {t("web_calculadora")} →
+          {t("web_calculadora")} <span className="seta">→</span>
         </Ligacao>
       )}
     </Cartao>
