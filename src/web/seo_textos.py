@@ -307,6 +307,26 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "이름 목록을 붙여 넣으면 명찰, 상장 또는 테이블 이름표를 A4 PDF 하나로 내려받아 바로 인쇄해 자를 수 있습니다. 무료, 가입 불필요.",
         "hi": "नामों की सूची चिपकाएँ और बैज, प्रमाणपत्र या टेबल नेम कार्ड एक A4 PDF में डाउनलोड करें, छापने और काटने के लिए तैयार। मुफ़्त, बिना खाते के।",
     },
+    "d_organizacao": {
+        "pt": "Imprima folhas de presenças, de tarefas e de quem leva o quê para a festa: preencha no ecrã ou imprima em branco. PDF A4 grátis, sem registo.",
+        "en": "Print attendance, task and “who brings what” sheets for your party: fill them in on screen or print them blank. Free A4 PDF, no sign-up.",
+        "es": "Imprima hojas de asistencia, de tareas y de quién trae qué para la fiesta: rellénelas en pantalla o en blanco. PDF A4 gratis, sin registro.",
+        "fr": "Imprimez des feuilles de présence, de tâches et « qui apporte quoi » pour la fête : à remplir à l'écran ou vierges. PDF A4 gratuit.",
+        "de": "Listen für Anwesenheit, Aufgaben und „Wer bringt was“ fürs Fest: am Bildschirm ausfüllen oder leer drucken. Gratis als A4-PDF.",
+        "it": "Stampa fogli presenze, compiti e «chi porta cosa» per la festa: compilali a schermo o in bianco. PDF A4 gratis, senza registrazione.",
+        "nl": "Print lijsten voor aanwezigheid, taken en ‘wie brengt wat’ voor uw feest: op het scherm ingevuld of leeg. Gratis A4-pdf, zonder account.",
+        "pl": "Drukuj listy obecności, zadań i „kto co przynosi” na imprezę: wypełnione na ekranie lub puste. Darmowy PDF A4, bez rejestracji.",
+        "sv": "Skriv ut listor för närvaro, uppgifter och ”vem tar med vad” till festen: ifyllda på skärmen eller tomma. Gratis A4-pdf, utan registrering.",
+        "cs": "Vytiskněte prezenční listiny, úkoly a „kdo co přinese“ na akci: vyplněné na obrazovce nebo prázdné. PDF A4 zdarma, bez registrace.",
+        "ro": "Tipăriți liste de prezență, de sarcini și „cine ce aduce” pentru petrecere: completate pe ecran sau goale. PDF A4 gratuit, fără cont.",
+        "el": "Τυπώστε λίστες παρουσιών, εργασιών και «ποιος φέρνει τι» για τη γιορτή: συμπληρωμένες στην οθόνη ή κενές. Δωρεάν PDF A4.",
+        "ru": "Распечатайте листы явки, задач и «кто что приносит» для праздника: заполненные на экране или пустые. Бесплатный PDF A4, без регистрации.",
+        "tr": "Etkinlik için katılım, görev ve “kim ne getiriyor” listeleri yazdırın: ekranda doldurun ya da boş alın. Ücretsiz A4 PDF, kayıtsız.",
+        "zh": "为活动打印签到表、任务表和“谁带什么”表：可在屏幕上填写后打印，也可打印空白表手写。生成 A4 格式的 PDF，免费使用，无需注册账号。",
+        "ja": "行事の出欠表・役割分担表・持ち寄り表を印刷。画面で入力するか、手書き用の空欄のままでも。A4 の PDF、無料、会員登録不要。",
+        "ko": "행사용 출석표, 할 일 표, 준비물 분담표를 인쇄하세요. 화면에서 작성하거나 빈 양식으로 뽑을 수 있습니다. 무료 A4 PDF, 가입 불필요.",
+        "hi": "आयोजन के लिए उपस्थिति, काम और “कौन क्या लाएगा” की सूचियाँ छापें: स्क्रीन पर भरकर या खाली। मुफ़्त A4 PDF, बिना पंजीकरण।",
+    },
     "d_bingo": {
         "pt": "Cartões de bingo para imprimir, de 75 ou 90 números ou com palavras, todos diferentes, e um sorteador com voz para projetar na festa. Grátis, sem registo.",
         "en": "Printable bingo cards with 75 or 90 numbers or your own words, all different, plus a number caller with voice for the big screen. Free, no sign-up.",
@@ -970,6 +990,9 @@ CHAVES["d_modelos"]["pt-br"] = (
 )
 CHAVES["d_bingo"]["pt-br"] = (
     "Cartelas de bingo para imprimir, com 75 ou 90 números ou com palavras, todas diferentes, e um sorteador com voz para projetar. Grátis, sem cadastro."
+)
+CHAVES["d_organizacao"]["pt-br"] = (
+    "Imprima listas de presença, de tarefas e de quem leva o quê para a festa: preencha na tela ou imprima em branco. PDF A4 grátis, sem cadastro."
 )
 CHAVES["d_editor"]["pt-br"] = (
     "Crie o modelo da sua rifa sem precisar do Canva: textos, retângulos, linhas e o número 0001, e use o resultado para gerar os bilhetes numerados."

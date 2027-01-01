@@ -340,6 +340,16 @@ def test_crachas_da_janela_windows_o_mesmo_dicionario_do_site():
     assert erro_de(crachas.criar_pdf, crachas.de_dict({**d, "nomes": "Ana\nשלום"}), "pt")[1] == "err_crachas_letra"
 
 
+# ------------------------------------------------------------------ folhas de organização (#515)
+def test_organizacao_da_janela_windows_o_mesmo_dicionario_do_site():
+    """A janela (app/extras.Organizacao) monta o dicionário do site e passa-o a `organizacao.de_dict`/`criar_pdf`."""
+    from core import organizacao
+    d = {"tipo": "leva", "evento": "Festa", "data": "", "linhas": organizacao.exemplos("leva", "pt"), "em_branco": False}
+    x = organizacao.de_dict(d)
+    assert x.linhas[0] == ("Bolo de chocolate", "", "2") and organizacao.criar_pdf(x, "pt").startswith(b"%PDF")
+    assert erro_de(organizacao.criar_pdf, organizacao.de_dict({**d, "linhas": [["שלום", "", ""]]}), "pt")[1] == "err_org_letra"
+
+
 # ------------------------------------------------------------------ cartões de bingo (#513)
 def test_bingo_da_janela_windows_o_mesmo_dicionario_do_site():
     """A janela (app/extras.Bingo) monta o dicionário do site e passa-o a `bingo.de_dict`/`criar_pdf`: o mesmo código dá os mesmos cartões nos dois."""

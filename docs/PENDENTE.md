@@ -542,3 +542,27 @@ Entra na lista `CENAS`, no mesmo commit que os vídeos `web_pulseiras_pt.mp4`/`w
 ## Pulseiras numeradas (#516): falta a prova em papel
 
 As medidas vêm do molde da ID&C (19 × 256 mm; ver o comentário em `core/etiquetas.py`). O dono tem de imprimir uma folha a 100 %, recortar, colar uma pulseira e confirmar que o número se lê com ela posta.
+    },
+  },
+```
+
+## Cena do vídeo das folhas de organização (#515), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, depois da dos cartões de bingo, no mesmo commit que os vídeos `web_organizacao_pt.mp4`/`web_organizacao_en.mp4` e que a
+`Funcionalidade("organizacao", …)` do comentário em `core/tutorial.py`, pela mesma razão que a da cartela. Os nomes do vídeo são inventados.
+
+```ts
+  {
+    id: "organizacao",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/folhas-de-organizacao" : `/${lg}/folhas-de-organizacao`);
+      await legenda(page, T("Presenças, tarefas e quem leva o quê", "Attendance, tasks and who brings what"), 2000);
+      await escrever(page, page.getByTestId("org-evento"), T("Festa da Escola", "School party"));
+      await clicar(page, page.getByTestId("org-tipo-tarefas"));
+      await escrever(page, page.getByTestId("org-celula-0-1"), "Ana");
+      await ir(page, page.getByTestId("org-previa"));
+      await legenda(page, T("Preencha, ou imprima em branco", "Fill it in, or print it blank"), 2400);
+      await ir(page, page.getByTestId("org-pdf"));
+    },
+  },
+```

@@ -439,6 +439,21 @@ ok(j._guardar_pdf(str(SAIDA / "nao.pdf")) is None and "3" in j.l_erro.cget("text
 j.marcar_guardada()
 j.destroy()
 
+# --- folhas de organizacao (#515): previa, PDF, folha em branco e aviso com o numero da linha
+a._abrir_extra("organizacao", extras.Organizacao)
+j = a.w_extras["organizacao"]
+j._desenhar()
+pump(20, lambda: j._foto is not None)
+ok(j._foto is not None and j.l_erro.cget("text") == "", "organizacao: previa desenhada")
+destino = j._guardar_pdf(str(SAIDA / "presencas.pdf"))
+ok(destino is not None and destino.read_bytes() == core.organizacao.criar_pdf(j.folha(), j.lingua), "organizacao: o PDF e o do core")
+destino = j._guardar_pdf(str(SAIDA / "branco.pdf"), em_branco=True)
+ok(destino is not None and destino.read_bytes() == core.organizacao.criar_pdf(j.folha(True), j.lingua), "organizacao: a folha em branco")
+j.celulas[1][1].set("שלום")
+ok(j._guardar_pdf(str(SAIDA / "nao.pdf")) is None and "2" in j.l_erro.cget("text"), "organizacao: nome sem letra da aviso com a linha")
+j.marcar_guardada()
+j.destroy()
+
 # --- cartoes de bingo (#513): previa, PDF, outros cartoes e aviso da quantidade
 a._abrir_extra("bingo", extras.Bingo)
 j = a.w_extras["bingo"]

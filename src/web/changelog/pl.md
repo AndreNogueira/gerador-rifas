@@ -66,6 +66,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Losowanie na Twojej stronie:** w [losowaniu](/sorteio) „Umieść na mojej stronie” daje kod HTML, który pokazuje wynik albo puste losowanie na stronie Twojej organizacji. Bez plików cookie i bez zapisywania czegokolwiek.
 - **Kod kreskowy na losie:** numer w Code 128, który czytnik wpisze za Ciebie, na wzorach z galerii i numerowanych etykietach. Nie zastępuje kodu QR do weryfikacji.
 - **Numerowane opaski:** numerowane etykiety mają rozmiar „Papierowa opaska” (19 × 256 mm, 10 na kartce A4), z pustym końcem na klej i dobrze widocznym numerem.
+- **[Listy na imprezę](/folhas-de-organizacao):** wypełnij na ekranie lub wydrukuj puste listy obecności, zadań i „kto co przynosi” jako PDF A4.
 
 ### Ulepszono
 - **Samouczek i Pomoc połączone** w jedną sekcję.

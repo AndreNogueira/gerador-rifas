@@ -66,6 +66,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **El sorteig al vostre web:** al [sorteig](/sorteio), «Posa'l al meu web» dona el codi HTML per mostrar el resultat, o un sorteig per omplir, a la pàgina de la vostra associació. No fa servir galetes ni desa res.
 - **Codi de barres a la butlleta:** el número en Code 128, perquè un lector l'escrigui per vostè, als dissenys de la galeria i a les etiquetes numerades. No substitueix el QR de verificació.
 - **Polseres numerades:** les etiquetes numerades tenen la mida «Polsera de paper» (19 × 256 mm, 10 per full A4), amb l'extrem de la cola en blanc i el número a la vista.
+- **[Llistes d'organització](/folhas-de-organizacao):** ompliu a la pantalla o imprimiu en blanc les llistes d'assistència, de tasques i «qui porta què», en PDF A4.
 
 ### Millorat
 - **Tutorial i Ajuda unificats** en una sola secció.

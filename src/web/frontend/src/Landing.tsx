@@ -16,6 +16,7 @@ const FERRAMENTAS_DA_FESTA = [
   ["/cartela-de-rifa", "web_cartela_titulo"],
   ["/quadro-de-numeros", "web_quadro_titulo"],
   ["/crachas-e-certificados", "web_crachas_titulo"],
+  ["/folhas-de-organizacao", "web_org_titulo"],
   ["/cartoes-de-bingo", "web_bingo_titulo"],
   ["/calculadora-de-rifa", "web_calculadora"],
   ["/sorteio", "web_sorteio"],

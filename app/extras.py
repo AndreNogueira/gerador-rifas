@@ -21,7 +21,7 @@ from PIL import Image
 
 import ambiente          # noqa: F401  (poe ..\src no sys.path)
 import core
-from core import bingo, calendario_atividades, cartaz, cartela, crachas, editor, editor_modelo, etiquetas, galeria, guardados, guardados_armazem as armazem, i18n, marca, moeda, precario, precario_catalogo, sorteio, sorteio_lista, sorteio_nomes, vales
+from core import bingo, calendario_atividades, cartaz, cartela, crachas, editor, editor_modelo, etiquetas, galeria, guardados, guardados_armazem as armazem, i18n, marca, moeda, organizacao, precario, precario_catalogo, sorteio, sorteio_lista, sorteio_nomes, vales
 from core.i18n import t
 from core.tema import hex_para_rgb
 from tema import C, FONTE
@@ -2792,6 +2792,166 @@ class Crachas(Janela):
             return None
         self.l_erro.configure(text="")
         self.marcar_guardada()
+        return Path(destino)
+
+    def destroy(self) -> None:
+        if self._espera:
+            self.after_cancel(self._espera)
+            self._espera = None
+        self.token += 1
+        super().destroy()
+
+
+# ------------------------------------------------------------------ folhas de organização (issue #515)
+class Organizacao(Janela):
+    """A mesma página do site (`core.organizacao`): presenças, tarefas ou quem leva o quê, numa tabela para preencher, e o PDF (ou a folha em branco).
+    O que se escreve não se guarda em lado nenhum (só o PDF que a pessoa escolher), por isso a janela pergunta antes de se fechar com o que mudou."""
+
+    EDICAO = True
+
+    def __init__(self, app):
+        super().__init__(app, t("web_org_titulo"), 1080, 760)
+        self.lingua = i18n.atual()
+        self.token = 0
+        self._espera = None
+        self._foto = None
+        self.v_tipo = tk.StringVar(value="presencas")
+        self.v_evento, self.v_data = tk.StringVar(), tk.StringVar()
+        # por folha: as linhas como estão nas caixas (começam pelos exemplos)
+        self.linhas = {tipo: organizacao.exemplos(tipo, self.lingua) for tipo in organizacao.TIPOS}
+        self.celulas: list[list[tk.StringVar]] = []
+        self._tipo = "presencas"
+        self.grid_columnconfigure(1, weight=1)
+        self.grid_rowconfigure(0, weight=1)
+        esq = ctk.CTkScrollableFrame(self, fg_color="transparent", width=520)
+        esq.grid(row=0, column=0, sticky="ns", padx=(14, 0), pady=12)
+        self.etiqueta(esq, t("web_org_intro"), wraplength=500).pack(fill="x", pady=(0, 6))
+        for tipo in organizacao.TIPOS:
+            ctk.CTkRadioButton(esq, text=t(f"web_org_{tipo}"), variable=self.v_tipo, value=tipo, text_color=C["texto"], fg_color=C["acento"],
+                               hover_color=C["acento_h"], border_color=C["borda"], font=ctk.CTkFont(FONTE, 13)).pack(anchor="w", pady=2)
+        for var, rotulo in ((self.v_evento, "web_crachas_evento"), (self.v_data, "web_calendario_data")):
+            self.etiqueta(esq, t(rotulo)).pack(fill="x", pady=(6, 0))
+            app._entrada(esq, var).pack(fill="x")
+        self.tabela = ctk.CTkFrame(esq, fg_color="transparent")
+        self.tabela.pack(fill="x", pady=(8, 0))
+        self.tabela.grid_columnconfigure((0, 1, 2), weight=1)
+        app._botao(esq, t("web_org_mais"), self._acrescentar).pack(fill="x", pady=(6, 0))
+        self.b_pdf = app._botao(esq, t("win_precario_pdf"), self._guardar_pdf, True, icone="gerar", height=40)
+        self.b_pdf.pack(fill="x", pady=(10, 4))
+        app._botao(esq, t("web_org_em_branco"), lambda: self._guardar_pdf(em_branco=True)).pack(fill="x")
+        self.l_erro = self.etiqueta(esq, "", wraplength=500)
+        self.l_erro.configure(text_color=C["erro"])
+        self.l_erro.pack(fill="x", pady=(6, 0))
+        self.previa = ctk.CTkLabel(self, text="…", fg_color=C["visor"], corner_radius=12, text_color=C["suave"])
+        self.previa.grid(row=0, column=1, sticky="nsew", padx=14, pady=12)
+        self._montar_linhas()
+        for v in (self.v_evento, self.v_data):
+            v.trace_add("write", lambda *_: self._mudou())
+        self.v_tipo.trace_add("write", lambda *_: self._mudou_a_folha())
+        self.marcar_guardada()
+        self._mudou(0)
+
+    def estado(self):
+        self._recolher()
+        return (self.v_evento.get(), self.v_data.get(), {k: [list(li) for li in v] for k, v in self.linhas.items()})
+
+    def _recolher(self) -> None:
+        self.linhas[self._tipo] = [[v.get() for v in linha] for linha in self.celulas]
+
+    def _montar_linhas(self) -> None:
+        for w in list(self.tabela.winfo_children()):
+            w.destroy()
+        cabecalhos = [chave for chave, _ in organizacao.COLUNAS[self._tipo][:3]]
+        for j, chave in enumerate(cabecalhos):
+            self.etiqueta(self.tabela, t(chave)).grid(row=0, column=j, sticky="ew", padx=2)
+        self.celulas = []
+        for i, linha in enumerate(self.linhas[self._tipo]):
+            variaveis = [tk.StringVar(value=c) for c in linha]
+            self.celulas.append(variaveis)
+            for j, var in enumerate(variaveis):
+                var.trace_add("write", lambda *_: self._mudou())
+                self.app._entrada(self.tabela, var).grid(row=i + 1, column=j, sticky="ew", padx=2, pady=2)
+            self.app._botao(self.tabela, "×", lambda i=i: self._tirar(i), width=36).grid(row=i + 1, column=3, padx=2, pady=2)
+
+    def _mudou_a_folha(self) -> None:
+        self._recolher()
+        self._tipo = self.v_tipo.get()
+        self._montar_linhas()
+        self._mudou()
+
+    def _acrescentar(self) -> None:
+        self._recolher()
+        if len(self.linhas[self._tipo]) < organizacao.MAX_LINHAS:
+            self.linhas[self._tipo].append(["", "", ""])
+            self._montar_linhas()
+            self._mudou()
+
+    def _tirar(self, i: int) -> None:
+        self._recolher()
+        del self.linhas[self._tipo][i]
+        self._montar_linhas()
+        self._mudou()
+
+    def folha(self, em_branco: bool = False) -> "organizacao.Folha":
+        """A `core.organizacao.Folha` do que está na janela (o mesmo dicionário do site)."""
+        self._recolher()
+        return organizacao.de_dict({"tipo": self._tipo, "evento": self.v_evento.get(), "data": self.v_data.get(),
+                                    "linhas": [] if em_branco else self.linhas[self._tipo], "em_branco": em_branco})
+
+    def _mudou(self, atraso: int = 500) -> None:
+        if self._espera:
+            self.after_cancel(self._espera)
+        self._espera = self.after(atraso, self._desenhar)
+
+    def _desenhar(self) -> None:
+        self._espera = None
+        self.token += 1
+        token, lingua, x = self.token, self.lingua, self.folha()
+        gc.collect()                                     # ver App._analisar: o lixo do Tk apanha-se no fio principal
+
+        def trabalho() -> None:
+            if token != self.token:
+                return
+            try:
+                self.app.fila.put(("organizacao", token, core.png_de_pagina(organizacao.criar_pdf(x, lingua, so_primeira=True), 80), None))
+            except Exception as e:                       # noqa: BLE001 - letras que faltam (só os números das linhas)
+                self.app.fila.put(("organizacao", token, None, e))
+        self.app.pool.submit(trabalho)
+
+    def resultado(self, token: int, png: bytes | None, erro: Exception | None) -> None:
+        if token != self.token or not self.winfo_exists():
+            return
+        self.l_erro.configure(text="" if erro is None else (str(erro) if isinstance(erro, core.ErroRifas) else t("erro_inesperado", erro=erro)))
+        if png is None:
+            return
+        import io
+        im = Image.open(io.BytesIO(png))
+        self.update_idletasks()
+        im.thumbnail((max(self.previa.winfo_width() - 20, 200), max(self.previa.winfo_height() - 20, 200)), Image.LANCZOS)
+        self._foto = ctk.CTkImage(light_image=im, dark_image=im, size=im.size)
+        self.previa.configure(image=self._foto, text="")
+
+    def _guardar_pdf(self, destino: str | None = None, em_branco: bool = False) -> Path | None:
+        try:
+            x = self.folha(em_branco)
+            pdf = organizacao.criar_pdf(x, self.lingua)
+        except core.ErroRifas as e:
+            self.l_erro.configure(text=str(e))
+            return None
+        nome = {"presencas": "presencas.pdf", "tarefas": "tarefas.pdf", "leva": "quem-leva-o-que.pdf"}[x.tipo]
+        destino = destino or filedialog.asksaveasfilename(parent=self, title=t("web_org_titulo"), initialdir=self.app._dir_de(self.app.v_saida),
+                                                          initialfile=nome, defaultextension=".pdf",
+                                                          filetypes=[("PDF", "*.pdf"), (t("dlg_tipo_todos"), "*.*")])
+        if not destino:
+            return None
+        try:
+            Path(destino).write_bytes(pdf)
+        except OSError as e:
+            messagebox.showerror(t("app_nome"), t("erro_inesperado", erro=e))
+            return None
+        self.l_erro.configure(text="")
+        if not em_branco:
+            self.marcar_guardada()
         return Path(destino)
 
     def destroy(self) -> None:

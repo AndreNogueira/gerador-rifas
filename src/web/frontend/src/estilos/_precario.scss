@@ -531,6 +531,70 @@
   resize: vertical;
 }
 
+// as linhas das folhas de organização (#515): uma coluna em telemóvel (cada campo com o seu nome); com largura, uma linha da tabela por linha e os
+// nomes das colunas só no topo (continuam a ser lidos pelo leitor de ecrã)
+.org-linhas {
+  container-type: inline-size;
+  min-width: 0;
+  margin: 12px 0 0;
+  padding: 8px 10px 12px;
+  border: var(--borda) solid var(--linha);
+  border-radius: var(--raio-c);
+  > legend {
+    padding: 0 6px;
+    font-weight: 700;
+  }
+  .org-linha {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    min-width: 0;
+    margin: 0 0 8px;
+    padding: 0 0 8px;
+    border: 0;
+    border-bottom: var(--borda) solid var(--linha);
+    label {
+      display: grid;
+      gap: 2px;
+      min-width: 0;
+    }
+    input {
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      min-height: 2.75rem;
+    }
+  }
+  .org-tirar {
+    justify-self: end;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+  }
+  .org-mais {
+    min-height: 2.75rem;
+  }
+  .org-cabeca {
+    display: none;
+  }
+  @container (min-width: 30rem) {
+    .org-linha {
+      grid-template-columns: repeat(3, minmax(0, 1fr)) 2.75rem;
+      align-items: end;
+      border-bottom: 0;
+      margin: 0 0 6px;
+      padding: 0;
+    }
+    .org-cabeca {
+      display: grid;
+      font-weight: 600;
+      overflow-wrap: anywhere;
+    }
+    .org-rotulo {
+      display: none; // o nome de cada campo continua no `aria-label`
+    }
+  }
+}
+
 // o bingo (#513): o último número em grande e o quadro de todos, na página e em ecrã inteiro (`.palco-area`, o do sorteio). Os que já saíram ficam
 // com as cores do texto trocadas: lê-se bem em todos os temas e não depende só da cor
 .bingo {

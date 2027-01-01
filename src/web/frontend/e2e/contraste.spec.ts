@@ -39,6 +39,7 @@ const PAGINAS = [
   "/calculadora-de-rifa",
   "/quadro-de-numeros",
   "/cartoes-de-bingo",
+  "/folhas-de-organizacao",
 ] as const;
 
 async function abrir(page: Page, caminho: string, tema: string, modo: string) {
@@ -86,6 +87,9 @@ for (const tema of TEMAS) {
           await page.getByTestId("reconciliar-entregue").fill("abc");
           await expect(page.getByTestId("calc-aviso")).toBeVisible();
           await expect(page.getByTestId("reconciliar-entregue-erro")).toBeVisible();
+        }
+        if (caminho === "/folhas-de-organizacao") {
+          await expect(page.getByTestId("org-previa")).toBeVisible();
         }
         if (caminho === "/cartoes-de-bingo") {
           // a pré-visualização chega da API depois da página e empurra o sorteador para baixo: só se mede depois de chegar

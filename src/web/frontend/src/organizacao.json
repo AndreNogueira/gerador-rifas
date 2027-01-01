@@ -1,0 +1,23 @@
+{
+  "presencas": [
+    ["web_org_ex_bar", "", "18:00"],
+    ["web_org_ex_cozinha", "", "17:00"],
+    ["web_org_ex_banca", "", "18:00"],
+    ["web_org_ex_entrada", "", "18:00"],
+    ["web_org_ex_som", "", "17:30"]
+  ],
+  "tarefas": [
+    ["web_org_ex_licenca", "", "web_org_ex_q_mes"],
+    ["web_org_ex_reservar_som", "", "web_org_ex_q_semanas"],
+    ["web_org_ex_bebidas", "", "web_org_ex_q_vespera"],
+    ["web_org_ex_mesas", "", "web_org_ex_q_dia"],
+    ["web_org_ex_limpar", "", "web_org_ex_q_fim"]
+  ],
+  "leva": [
+    ["web_org_ex_bolo", "", "2"],
+    ["web_org_ex_sumos", "", "6 L"],
+    ["web_org_ex_pratos", "", "50"],
+    ["web_org_ex_salgados", "", "30"],
+    ["web_org_ex_toalhas", "", "8"]
+  ]
+}

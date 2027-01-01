@@ -72,6 +72,8 @@ TEXTOS = {
                             "The names leave the page only when you take them: in the file or the list you save, or in the image, if you choose to show them. Only numbers go to the draw. They are other people's data: it is up to whoever runs the raffle to keep them only as long as needed and to show them only to those who should see them."]},
             {"titulo": "Bingo cards",
              "paragrafos": ["On the “Bingo cards” page, the words and the event name are sent to the server only to make the PDF and are not stored there. The counts include only the type of bingo and roughly how many cards there were (a range). Your choices, the words and what has been drawn stay in your browser (local storage), so the game is not lost, until you press “Start over” or clear this site's data."]},
+            {"titulo": "Party sign-up sheets",
+             "paragrafos": ["On the party sheets (attendance, tasks and who brings what), what you write is sent to the server only to make the PDF and is not stored. The counts include only the chosen sheet and whether it was blank."]},
             {"titulo": "Your rights",
              "paragrafos": ["You have the right of access, rectification, erasure and objection, and to lodge a complaint with your data protection authority (in Portugal, the "
                             "CNPD, cnpd.pt). As we keep no data that identifies you, in practice there is little to access or erase; if in doubt, talk to us."]},

@@ -72,6 +72,8 @@ TEXTOS = {
                             "Els noms només surten de la pàgina quan us els emporteu: al fitxer o a la llista que deseu, o a la imatge, si trieu mostrar-los. Al sorteig hi passen només números. Són dades d'altres persones: correspon a qui organitza la rifa desar-les només mentre calgui i mostrar-les només a qui les hagi de veure."]},
             {"titulo": "Cartrons de bingo",
              "paragrafos": ["A la pàgina «Cartrons de bingo», les paraules i el nom de la festa s'envien al servidor només per fer el PDF i no s'hi desen. Als recomptes només hi entra el tipus de bingo i quants cartrons van ser, per intervals. Les opcions, les paraules i el que ja ha sortit queden al vostre navegador (emmagatzematge local), perquè el joc no es perdi, fins que premeu «Torna a començar» o esborreu les dades d'aquest lloc."]},
+            {"titulo": "Llistes d'organització",
+             "paragrafos": ["Als fulls d'organització (assistència, tasques i qui porta què), el que escriviu s'envia al servidor només per fer el PDF i no es desa. Als recomptes només hi entra el full triat i si era en blanc."]},
             {"titulo": "Els vostres drets",
              "paragrafos": ["Teniu dret d'accés, rectificació, supressió i oposició, i a presentar una reclamació davant de la vostra autoritat de protecció de dades (a Portugal, la "
                             "CNPD, cnpd.pt). Com que no conservem dades que us identifiquin, a la pràctica hi ha poc per consultar o esborrar; en cas de dubte, parleu amb nosaltres."]},

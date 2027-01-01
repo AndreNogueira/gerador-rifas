@@ -66,6 +66,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Undian di situs Anda:** di [undian](/sorteio), “Pasang di situs saya” memberi kode HTML untuk menampilkan hasil, atau undian kosong, di halaman organisasi Anda. Tanpa cookie dan tanpa menyimpan apa pun.
 - **Kode batang di tiket:** nomor dalam Code 128, diketikkan pemindai untuk Anda, pada desain galeri dan label bernomor. Ini tidak menggantikan kode QR verifikasi.
 - **Gelang bernomor:** label bernomor kini punya ukuran “Gelang kertas” (19 × 256 mm, 10 per lembar A4), dengan ujung lem kosong dan nomor yang mudah dilihat.
+- **[Daftar untuk acara](/folhas-de-organizacao):** isi di layar atau cetak kosong daftar hadir, tugas, dan “siapa membawa apa” sebagai PDF A4.
 
 ### Ditingkatkan
 - **Tutorial dan Bantuan disatukan** menjadi satu bagian.

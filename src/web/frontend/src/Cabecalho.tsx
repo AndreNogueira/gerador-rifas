@@ -42,6 +42,7 @@ const CRIAR: readonly {
   { id: "calendario", para: "/calendario-de-atividades", chave: "web_menu_calendario", icone: "calendario" },
   { id: "cartaz", para: "/cartaz", chave: "web_cartaz_titulo", icone: "cartaz" },
   { id: "crachas", para: "/crachas-e-certificados", chave: "web_crachas_titulo", icone: "cartaz" },
+  { id: "organizacao", para: "/folhas-de-organizacao", chave: "web_org_titulo", icone: "lista" },
   { id: "bingo", para: "/cartoes-de-bingo", chave: "web_bingo_titulo", icone: "grelha" },
 ];
 
@@ -206,6 +207,7 @@ const estaEmCriar = (caminho: string) =>
   caminho === "/cartaz" ||
   caminho === "/cartela-de-rifa" ||
   caminho === "/crachas-e-certificados" ||
+  caminho === "/folhas-de-organizacao" ||
   caminho === "/cartoes-de-bingo";
 
 function ItensDeFerramentas({

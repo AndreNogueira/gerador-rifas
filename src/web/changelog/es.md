@@ -66,6 +66,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **El sorteo en su sitio web:** en el [sorteo](/sorteio), «Ponerlo en mi sitio web» da el código HTML para mostrar el resultado, o un sorteo sin rellenar, en la página de su asociación. No usa cookies ni guarda nada.
 - **Código de barras en el boleto:** el número en Code 128, para que un lector lo escriba por usted, en los diseños de la galería y en las etiquetas numeradas. No sustituye al QR de verificación.
 - **Pulseras numeradas:** las etiquetas numeradas tienen el tamaño «Pulsera de papel» (19 × 256 mm, 10 por hoja A4), con el extremo del pegamento en blanco y el número a la vista.
+- **[Hojas de organización](/folhas-de-organizacao):** rellene en pantalla o imprima en blanco las listas de asistencia, de tareas y de quién trae qué, en PDF A4.
 
 ### Mejorado
 - **Tutorial y Ayuda unificados** en una sola sección.
