@@ -60,6 +60,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Texto en el reverso del boleto:** escriba las reglas, la recogida de premios o los contactos en «Texto del reverso» y, después de cada hoja, el PDF trae la del reverso, lista para imprimir a doble cara.
 - **Imagen del sorteo:** en el [sorteo](/sorteio), haga una imagen cuadrada o vertical del resultado para las redes sociales. Los sorteos que haga quedan en una lista solo en este dispositivo.
 - **Comprobante del boleto en imagen:** en el mensaje para el comprador, cree una imagen con el nombre de la rifa, el número y la fecha del sorteo, para compartir o descargar. Sin el nombre del comprador ni el precio, y avisa de que no sustituye al boleto en papel.
+- **Sortear nombres:** en el [sorteo](/sorteio), pegue una lista de nombres y gire la ruleta, o vea pasar los nombres si la lista es larga. Puede quitar a quien ya ha salido, y los nombres no salen de su dispositivo si no lo pide.
 
 ### Mejorado
 - **Tutorial y Ayuda unificados** en una sola sección.

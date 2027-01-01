@@ -60,6 +60,7 @@
 - **Text på lottens baksida:** skriv reglerna, hämtningen av vinster eller kontaktuppgifterna i ”Text på baksidan”, så har PDF-filen efter varje ark dess baksida, klar för dubbelsidig utskrift.
 - **Bild av dragningen:** gör i [dragningen](/sorteio) en kvadratisk eller stående bild av resultatet för sociala medier. Dina dragningar sparas i en lista bara på den här enheten.
 - **Lottkvitto som bild:** i meddelandet till köparen kan du göra en bild med lotteriets namn, numret och dragningsdatumet att dela eller ladda ned. Utan köparens namn och pris, och med uppgiften att den inte ersätter papperslotten.
+- **Dra namn:** klistra in en namnlista i [dragningen](/sorteio) och snurra hjulet, eller se namnen rulla förbi om listan är lång. Du kan ta bort dem som redan dragits, och namnen lämnar inte enheten om du inte ber om det.
 
 ### Förbättrat
 - **Handledning och Hjälp slogs samman** till ett enda avsnitt.

@@ -101,7 +101,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_sorteio_h1: "Sorteio online de números de rifa",
     web_sorteio_para_t: "Para que serve",
     web_sorteio_para:
-      "Serve para sortear números: os de uma rifa, de uma tombola ou de qualquer lista numerada. Não sorteia nomes nem comentários de redes sociais. Escreva o primeiro e o último número, diga quantos prémios há e o resultado aparece no ecrã. O sorteio faz-se no seu browser, sem conta.",
+      "Serve para sortear números: os de uma rifa, de uma tombola ou de qualquer lista numerada. Escreva o primeiro e o último número, diga quantos prémios há e o resultado aparece no ecrã. O sorteio faz-se no seu browser, sem conta. Também sorteia nomes: escolha «Nomes» e cole a lista, um por linha.",
     web_sorteio_passos_t: "Como fazer em três passos",
     web_sorteio_passo1:
       "Escreva o primeiro e o último número da rifa e quantos quer sortear. Se houver vários prémios, pode dar um código a cada um.",
@@ -149,6 +149,38 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_feitos_abrir: "Abrir",
     web_feitos_apagar_todos: "Apagar todos",
     web_feitos_confirmar: "Apagar todos os sorteios guardados neste aparelho?",
+    web_nomes_escolha: "O que quer sortear",
+    web_nomes_numeros: "Números",
+    web_nomes_nomes: "Nomes",
+    web_nomes_lista: "Nomes, um por linha",
+    web_nomes_dica: "Os nomes ficam neste aparelho: não vão para o nosso servidor nem se guardam.",
+    web_nomes_entram: "Nomes que entram no sorteio: {n}",
+    web_nomes_repetidos:
+      "Nomes repetidos ({n}): {exemplos}. Cada nome entra uma só vez, salvo se marcar a opção abaixo.",
+    web_nomes_contam: "Cada repetição conta como mais uma oportunidade",
+    web_nomes_quantos: "Quantos nomes sortear",
+    web_nomes_erro:
+      "Escreva um nome por linha (até {max}) e escolha quantos sortear: de 1 a {quantos}, sem passar do total de nomes.",
+    web_nomes_resultado: "Nomes sorteados, pela ordem em que saíram",
+    web_nomes_roleta: "Rodar a roleta",
+    web_nomes_vencedor: "Nome sorteado",
+    web_nomes_todos: "Ver todos os nomes",
+    web_nomes_tirar: "Tirar da lista quem já saiu",
+    web_nomes_titulo: "Título (opcional)",
+    web_nomes_ligacao: "Pôr os nomes na ligação",
+    web_nomes_aviso:
+      "Atenção: quem receber a ligação vê todos os nomes da lista e pode passá-los a outros. Ponha-os só se essas pessoas estiverem de acordo.",
+    web_nomes_sem:
+      "Sem os nomes, a ligação mostra só as posições que saíram. Quem a abrir cola a mesma lista para ver os nomes.",
+    web_nomes_nao_cabe: "A lista é grande demais para ir na ligação.",
+    web_nomes_partilhar: "Nomes sorteados: {nomes}. Confirme aqui:",
+    web_nomes_posicoes: "Posições sorteadas na lista: {numeros}",
+    web_nomes_pedida:
+      "Este sorteio usou uma lista de {n} nomes, que não vêm na ligação. Cole aqui a mesma lista, pela mesma ordem, para ver quem saiu.",
+    web_nomes_outra:
+      "Esta não é a lista deste sorteio: a impressão digital é diferente. Confirme os nomes e a ordem.",
+    web_nomes_como:
+      "Cada nome vale a sua posição na lista (1, 2, 3…) e sorteiam-se essas posições como os números de uma rifa. Por isso, a mesma lista, pela mesma ordem, e o mesmo código dão sempre o mesmo resultado.",
     web_palco_abrir: "Mostrar em ecrã inteiro",
     web_palco_titulo: "Título da rifa (opcional)",
     web_palco_premio: "{n}.º prémio de {total}",

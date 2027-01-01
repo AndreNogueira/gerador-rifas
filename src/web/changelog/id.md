@@ -60,6 +60,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Teks di balik tiket:** tulis aturan, pengambilan hadiah, atau kontak di “Teks di balik tiket”, dan setelah setiap lembar PDF memuat sisi belakangnya, siap dicetak bolak-balik.
 - **Gambar undian:** di [undian](/sorteio), buat gambar hasil persegi atau vertikal untuk media sosial. Undian yang Anda buat tersimpan dalam daftar hanya di perangkat ini.
 - **Bukti tiket berupa gambar:** di pesan untuk pembeli, buat gambar berisi nama undian, nomor dan tanggal pengundian, untuk dibagikan atau diunduh. Tanpa nama pembeli atau harga, dan menyatakan bahwa ia tidak menggantikan tiket kertas.
+- **Mengundi nama:** di [undian](/sorteio), tempel daftar nama lalu putar roda, atau lihat nama bergulir jika daftarnya panjang. Nama yang sudah terundi bisa dikeluarkan, dan nama tidak meninggalkan perangkat tanpa permintaan Anda.
 
 ### Ditingkatkan
 - **Tutorial dan Bantuan disatukan** menjadi satu bagian.

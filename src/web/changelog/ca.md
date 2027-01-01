@@ -60,6 +60,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Text al revers de la butlleta:** escriviu les regles, la recollida de premis o els contactes a «Text del revers» i, després de cada full, el PDF porta el del revers, a punt per imprimir a doble cara.
 - **Imatge del sorteig:** al [sorteig](/sorteio), feu una imatge quadrada o vertical del resultat per a les xarxes socials. Els sortejos que feu queden en una llista només en aquest dispositiu.
 - **Comprovant del bitllet en imatge:** al missatge per al comprador, feu una imatge amb el nom de la rifa, el número i la data del sorteig, per compartir o baixar. Sense el nom del comprador ni el preu, i avisa que no substitueix el bitllet en paper.
+- **Sortejar noms:** al [sorteig](/sorteio), enganxeu una llista de noms i feu girar la ruleta, o mireu com passen els noms si la llista és llarga. Podeu treure qui ja ha sortit, i els noms no surten del dispositiu si no ho demaneu.
 
 ### Millorat
 - **Tutorial i Ajuda unificats** en una sola secció.

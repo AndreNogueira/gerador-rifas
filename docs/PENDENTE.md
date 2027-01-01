@@ -30,6 +30,7 @@ a fase:
 | Vídeos de **«Os meus guardados»** na app Windows (#266) e `"windows"` no registo `guardados` de `core/tutorial.py` | **bloqueado**: precisa de um Windows com ecrã. A janela (`app/extras.py::Guardados`) e a cena (`cena_guardados` em `fazer_videos_windows.py`) estão feitas |
 | Vídeo do **sorteio em ecrã inteiro** (#501), só do site, e o registo `palco` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #501 |
 | Vídeo da **imagem do sorteio e histórico no aparelho** (#511), só do site, e o registo `sorteio_imagem` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #511 |
+| Vídeo de **sortear nomes** (#510), site, e o registo `nomes` em `core/tutorial.py::FUNCIONALIDADES`; a janela `app/extras.py::SorteioNomes` falta provar num Windows com ecrã (`teste_extras.py`) e gravar | **bloqueado**: como a cartela, falta a chave do bucket e, para o de Windows, um ecrã. A cena do site está mais abaixo; a de Windows está por escrever | #510 |
 | Paridade na app Windows do **sorteio em ecrã inteiro** (#501) | **por decidir pelo dono**: só no site por agora (não há ecrã para o provar) | #501 |
 | Paridade na app Windows (`app/extras.py` + `app.tutorial.py`) para: ficha de encomenda (B11.6), mensagem WhatsApp (B11.7), reconciliação de vendas em numerário (B11.1), vários prémios no sorteio (B11.5) | **por decidir pelo dono** (decisão de 2026-12-19 registada na tabela de progresso: "ambiente sem ecrã, não verificável aqui") — ou justificação formal de que não faz sentido (ex.: B11.7/B11.1 são só-browser por natureza) | B11.1/.5/.6/.7 |
 | Nomes de rotas internas em inglês (B1): confirmar que nenhuma página nova desde B1 nasceu com nome em português | **contínuo**: cada bloco novo tem de seguir a convenção | B1 |
@@ -388,6 +389,33 @@ Entra na lista `CENAS`, depois da `whatsapp`, no mesmo commit que os vídeos `we
       await legenda(page, T("Sem o nome do comprador nem preço", "No buyer name and no price"), 2600);
       await ir(page, page.getByTestId("comprovativo-descarregar"));
       await legenda(page, T("Partilhe ou descarregue; não substitui o bilhete em papel", "Share or download; it does not replace the paper ticket"), 2800);
+    },
+  },
+```
+
+## Cena do vídeo de sortear nomes (#510), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, depois da da imagem do sorteio, no mesmo commit que os vídeos `web_nomes_pt.mp4`/`web_nomes_en.mp4` e que a
+`Funcionalidade("nomes", …)` do comentário em `core/tutorial.py`.
+
+```ts
+  {
+    id: "nomes",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/sorteio" : `/${lg}/sorteio`);
+      await clicar(page, page.getByTestId("sorteio-de-nomes"));
+      await legenda(page, T("Sortear nomes", "Draw names"), 2000);
+      await page.getByTestId("nomes-lista").fill("Ana\nBruno\nCarla\nDiogo\nEva\nFilipe\nGabriela\nHugo");
+      await legenda(page, T("Cole a lista, um nome por linha", "Paste the list, one name per line"), 2400);
+      await escrever(page, page.getByTestId("nomes-codigo"), "drand:5000000:abcdef");
+      await clicar(page, page.getByTestId("nomes-palco"));
+      await expect(page.getByTestId("palco-vencedor")).toBeVisible({ timeout: 10000 });
+      await legenda(page, T("A roleta para no nome já calculado", "The wheel stops at the name already worked out"), 2400);
+      await clicar(page, page.getByTestId("palco-avancar"));
+      await ir(page, page.getByTestId("nomes-aviso"));
+      await legenda(page, T("Os nomes só vão na ligação se quiser", "Names only go in the link if you want"), 2400);
+      await clicar(page, page.getByTestId("nomes-tirar"));
+      await legenda(page, T("Tire quem já saiu e sorteie outra vez", "Remove who was drawn and draw again"), 2400);
     },
   },
 ```

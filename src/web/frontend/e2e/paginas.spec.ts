@@ -212,6 +212,65 @@ test.describe("páginas, sorteio e PWA", () => {
     await expect(page.getByTestId("sorteio-resultado").locator("li")).toHaveText(["29", "38"]);
   });
 
+  test("sortear nomes: a roleta para no nome já calculado, nada sai do browser e a ligação só leva os nomes a pedido (#510)", async ({
+    page,
+  }) => {
+    const nomes = ["Ana", "Bruno", "Carla", "Diogo", "Eva", "Filipe", "Gabriela", "Hugo"];
+    const pedidos: string[] = [];
+    let ligacao = "";
+    // ler a área de transferência a sério pede uma janela com foco
+    await page.exposeFunction("guardarLigacao", (t: string) => {
+      ligacao = t;
+    });
+    await page.addInitScript(
+      "Object.defineProperty(navigator, 'clipboard', { value: { writeText: (t) => window.guardarLigacao(t) } })",
+    );
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto("/sorteio");
+    await page.getByTestId("sorteio-de-nomes").check();
+    page.on("request", (r) => pedidos.push(`${r.method()} ${r.url()} ${r.postData() ?? ""}`));
+    await page.getByTestId("nomes-lista").fill(nomes.join("\n"));
+    await page.getByTestId("nomes-n").fill("3");
+    await page.getByTestId("nomes-codigo").fill("semente-um");
+    await page.getByTestId("nomes-palco").press("Enter");
+    for (const [i, nome] of ["Eva", "Bruno", "Filipe"].entries()) {
+      await expect(page.getByTestId("palco-vencedor")).toHaveText(nome, { timeout: 10_000 });
+      await expect(page.getByTestId("palco-vencedor")).toBeInViewport({ ratio: 1 });
+      // o nome debaixo do ponteiro, medido no ecrã: o centro do texto cuja fatia está em cima
+      const emCima = await page.getByTestId("roleta").evaluate((r) => {
+        const c = r.getBoundingClientRect();
+        const alto = (t: Element) => {
+          const b = t.getBoundingClientRect();
+          return Math.hypot(b.x + b.width / 2 - (c.x + c.width / 2), b.y + b.height / 2 - c.y);
+        };
+        return [...r.querySelectorAll("text")].sort((a, b) => alto(a) - alto(b))[0]?.textContent;
+      });
+      expect(emCima).toBe(nome);
+      await page.keyboard.press("Enter");
+      if (i < 2) await expect(page.getByTestId("roleta")).toHaveAttribute("data-gira", "true");
+    }
+    await page.keyboard.press("Enter"); // fecha a lista do fim
+    await expect(page.getByTestId("nomes-resultado").locator("li")).toHaveText(["Eva", "Bruno", "Filipe"]);
+    const copiada = async () => {
+      ligacao = "";
+      await page.getByTestId("nomes-copiar").click();
+      await expect.poll(() => ligacao).toContain("#nomes=");
+      await page.getByRole("dialog").getByRole("button").click(); // «Ligação copiada»
+      return ligacao;
+    };
+    const semNomes = await copiada();
+    await page.getByTestId("nomes-na-ligacao").check();
+    const comNomes = await copiada();
+    expect(pedidos.filter((p) => !p.startsWith("GET") || nomes.some((n) => p.includes(n)))).toEqual([]);
+    await page.goto("/");
+    await page.goto(semNomes);
+    await expect(page.getByTestId("nomes-posicoes")).toContainText("5, 2, 6");
+    await expect(page.getByTestId("nomes-resultado")).toHaveCount(0);
+    await page.goto("/");
+    await page.goto(comNomes);
+    await expect(page.getByTestId("nomes-resultado").locator("li")).toHaveText(["Eva", "Bruno", "Filipe"]);
+  });
+
   test("a calculadora de rentabilidade: lucro, ponto de equilíbrio e aviso de prejuízo, tudo ao vivo", async ({
     page,
   }) => {

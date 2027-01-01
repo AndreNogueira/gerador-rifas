@@ -83,6 +83,22 @@ def test_as_outras_janelas_continuam_a_fechar_com_o_esc(mundo):
     assert not j.winfo_exists() and mundo.perguntas == []
 
 
+def test_sortear_nomes_da_o_mesmo_que_o_site_e_tira_quem_saiu(mundo):
+    """#510: «lista simples» de nomesSorteio.casos.json."""
+    mundo.app._abrir_extra("nomes", mundo.X.SorteioNomes)
+    j = mundo.app.w_extras["nomes"]
+    assert j.sortear() is None and j.l_estado.cget("text")                         # sem lista nem código
+    j.usar_lista("Ana\nBruno\nCarla\nDiogo\nEva\nFilipe\nGabriela\nHugo\nana")
+    j.v_quantos.set("3")
+    j.v_semente.set("semente-um")
+    assert "ana" in j.l_lista.cget("text")                                         # o repetido é avisado
+    assert j.sortear() == ["Eva", "Bruno", "Filipe"] and j.b_tirar.cget("state") == "normal"
+    j.tirar()
+    assert j.lidos == ["Ana", "Carla", "Diogo", "Gabriela", "Hugo", "ana"] and j.numeros == [] and j.b_tirar.cget("state") == "disabled"
+    j.v_todas.set(True)
+    assert len(j._apurados().nomes) == 6
+
+
 def test_sair_da_app_pergunta_pelas_janelas_alteradas(mundo):
     mundo.abrir("cartaz")
     j = mundo.abrir("precario")
