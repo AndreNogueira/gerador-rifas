@@ -116,3 +116,17 @@ def test_a_api_da_privacidade_e_o_seo_usam_o_texto_com_anuncios(c, com_anuncios)
     d = c.get("/api/pagina/privacidade", headers={"X-Lingua": "en"}).json()
     assert [s["titulo"] for s in d["seccoes"]].count("Advertising") == 1
     assert "Advertising" in c.get("/en/privacidade").text or "Advertising" in c.get("/en/privacidade", follow_redirects=True).text
+
+
+def test_as_ligacoes_que_levam_nomes_nao_carregam_nada_da_google(c, com_anuncios):
+    """Os nomes vao no proprio endereco (depois do `#`, que o servidor nao ve), e um script de terceiros na pagina podia le-los."""
+    for caminho in ("/sorteio?amigo", "/sorteio?nomes=5&n=1&s=abc", "/en/sorteio?amigo", "/sorteio?nomes"):
+        r = c.get(caminho)
+        assert r.status_code == 200 and GOOGLE not in r.text, caminho
+    assert GOOGLE in c.get("/sorteio?de=1&ate=10").text
+
+
+def test_as_paginas_que_guardam_nomes_no_aparelho_nao_carregam_nada_da_google(c, com_anuncios):
+    for caminho in ("/quadro-de-numeros", "/en/quadro-de-numeros"):
+        r = c.get(caminho)
+        assert r.status_code == 200 and GOOGLE not in r.text, caminho

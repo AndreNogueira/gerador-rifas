@@ -724,6 +724,8 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
             servico.metricas.evento("pagina", rota, c=classe)
             if classe == "robo":
                 servico.metricas.evento("robo_nome", nome_do_robo(ua))
-        return HTMLResponse(seo.renderizar(html_base, pagina, base, lg), headers={**cab, "Content-Language": i18n.bcp47(lg)})
+        # onde ha nomes (no endereco, depois do `#`, ou guardados no aparelho): sem o script da Google, que os podia ler. A mesma lista em `Anuncio.tsx`.
+        com_anuncios = rota not in seo.SEM_ANUNCIOS and not {"amigo", "nomes"} & set(request.query_params)
+        return HTMLResponse(seo.renderizar(html_base, pagina, base, lg, com_anuncios), headers={**cab, "Content-Language": i18n.bcp47(lg)})
 
     return app

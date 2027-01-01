@@ -51,6 +51,8 @@ As laterais ficam sempre a 16 px do conteúdo (`--largura-max`), por isso nunca 
 | `/tutorial`, `/sobre`, `/sorteio`, `/changelog` | **sim**, nas laterais (ou no fim) | páginas de leitura, com texto à volta |
 | `/precario` | **só os laterais**, em ecrãs largos; **nenhum** em ecrãs estreitos | o preçário acaba nos botões de descarregar: o bloco do fim da página ficaria colado a eles (a Google proíbe). Os laterais são fixos e ficam fora do conteúdo: **nunca dentro da pré-visualização** (nem do PDF, gerado no servidor sem publicidade). `PAGINAS_SO_LATERAIS` em `Anuncio.tsx` |
 | `/editor` | não | é uma ferramenta de arrastar: um anúncio ao lado da tela provocava cliques por engano |
+| `/sorteio` numa ligação que leva nomes (`?amigo`, `?nomes`) | **não, nem o script** | os nomes vão no próprio endereço e um script de terceiros podia lê-los |
+| `/quadro-de-numeros`, `/mapa-de-mesas` | **não, nem o script** | guardam nomes no aparelho (`SEM_ANUNCIOS` em `seo.py`, `PAGINAS_SEM_SCRIPT` em `Anuncio.tsx`). Quem lá chega por dentro do site, com o script já carregado, recarrega a página |
 | `/video`, `/termos`, `/privacidade`, `/contacto` | não | pouco conteúdo ou páginas legais |
 | `/admin`, a página do QR (`/v/…`), o 404 | **nunca** | o painel é privado; a verificação e o 404 não têm conteúdo (a Google recusa anúncios assim); o script nem é carregado |
 | PDFs/ZIP gerados, app Windows | **nunca** | os anúncios só existem no site |
