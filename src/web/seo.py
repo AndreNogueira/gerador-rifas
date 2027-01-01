@@ -980,7 +980,7 @@ def _glossary_terms(base: str, lg: str) -> dict:
 ADSENSE_JS = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
 
 
-def header(pagina: Pagina, base: str, lg: str = "pt") -> str:
+def header(pagina: Pagina, base: str, lg: str = "pt", com_anuncios: bool = True) -> str:
     """O bloco do `<head>` desta pagina na lingua `lg` (o canonico e o hreflang apontam para o URL de cada lingua)."""
     url = _url(base, pagina.caminho, lg)
     imagem = f"{base}{_share_image(lg)}"
@@ -1031,7 +1031,7 @@ def header(pagina: Pagina, base: str, lg: str = "pt") -> str:
     if pagina.caminho in _COM_WEBPAGE and pagina.visivel:   # WebPage minimo (ver _pagina_web): liga-as a Organization/WebSite
         linhas.append(f'<script type="application/ld+json">{_json_ld(_pagina_web(pagina, base, lg))}</script>')
     cliente = config.adsense_cliente()
-    if cliente and pagina.visivel:                         # AdSense (so com ADSENSE_CLIENTE): o script traz tambem a mensagem de consentimento do EEE
+    if cliente and pagina.visivel and com_anuncios:        # AdSense (so com ADSENSE_CLIENTE): o script traz tambem a mensagem de consentimento do EEE
         linhas.append(f'<script async src="{ADSENSE_JS}?client={_e(cliente)}" crossorigin="anonymous"></script>')
     if pagina.caminho == "/":
         verificacao = config.google_verificacao()
@@ -1055,9 +1055,9 @@ def _info_nav(lg: str) -> str:
     return f'<nav aria-label="{_e(i18n.traduzir("web_rodape_info", lg))}">{itens}</nav>'
 
 
-def renderizar(html_base: str, pagina: Pagina, base: str, lg: str = "pt") -> str:
+def renderizar(html_base: str, pagina: Pagina, base: str, lg: str = "pt", com_anuncios: bool = True) -> str:
     """O `index.html` compilado com o `<head>` e o corpo estatico desta pagina, na lingua `lg` (tambem o `<html lang>`)."""
-    cab = header(pagina, base, lg)
+    cab = header(pagina, base, lg, com_anuncios)
     corpo = f'<div class="seo-estatico"><main>{pagina.corpo(lg)}</main>{_info_nav(lg)}</div>'
     html_base = re.sub(r'<html lang="[^"]*"', f'<html lang="{i18n.bcp47(lg)}"', html_base, count=1)
     html_base = _NOME_DA_CASCA.sub(lambda m: f"{m[1]}{html.escape(_app_name(lg))}{m[2]}", html_base, count=1)   # o cabeçalho que se vê antes do JS

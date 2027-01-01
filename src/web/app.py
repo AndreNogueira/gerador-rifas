@@ -723,6 +723,8 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
             servico.metricas.evento("pagina", rota, c=classe)
             if classe == "robo":
                 servico.metricas.evento("robo_nome", nome_do_robo(ua))
-        return HTMLResponse(seo.renderizar(html_base, pagina, base, lg), headers={**cab, "Content-Language": i18n.bcp47(lg)})
+        # ligacoes que levam nomes (no `#`, que o servidor nao ve): sem o script da Google, que os podia ler. Ver `Anuncio.tsx` e docs/ADSENSE.md.
+        com_anuncios = not {"amigo", "nomes"} & set(request.query_params)
+        return HTMLResponse(seo.renderizar(html_base, pagina, base, lg, com_anuncios), headers={**cab, "Content-Language": i18n.bcp47(lg)})
 
     return app

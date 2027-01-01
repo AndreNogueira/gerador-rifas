@@ -45,6 +45,16 @@ describe("anúncios (AdSense)", () => {
     expect(window.adsbygoogle).toBeUndefined();
   });
 
+  it("numa ligação que leva nomes no endereço não há bloco", async () => {
+    servidor.anunciosCliente = "ca-pub-1234567890123456";
+    servidor.anunciosSlot = "1234567890";
+    for (const caminho of ["/sorteio?amigo", "/sorteio?nomes"]) {
+      abrir(caminho);
+      await new Promise((r) => setTimeout(r, 50));
+      expect(screen.queryByTestId("anuncio")).toBeNull();
+    }
+  });
+
   it("só o identificador, sem bloco: não mostra nada", async () => {
     servidor.anunciosCliente = "ca-pub-1234567890123456";
     abrir("/");

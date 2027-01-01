@@ -90,7 +90,11 @@ function Bloco({
 export function Anuncio({ publico, caminho }: { publico: Publico; caminho: string }) {
   const laterais = useLaterais();
   const soLaterais = PAGINAS_SO_LATERAIS.includes(caminho);
+  // uma ligação que leva nomes no endereço não tem anúncios: o servidor nem carrega o script nela (`app.py`)
+  const pesquisa = new URLSearchParams(window.location.search);
+  const comNomes = pesquisa.has("amigo") || pesquisa.has("nomes");
   const ativo =
+    !comNomes &&
     !!publico.anuncios_cliente &&
     !!publico.anuncios_slot &&
     (PAGINAS_COM_ANUNCIO.includes(caminho) || soLaterais);
