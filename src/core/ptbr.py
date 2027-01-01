@@ -45,6 +45,7 @@ FRASES = [
     (r"saltam enquanto carregam", "pulam enquanto abrem"),
     (r"quando a ligação regressa", "quando a conexão volta"),
     (r"em portáteis", "em notebooks"),
+    (r"em ecrã inteiro", "em tela cheia"),
     (r"de aldeia ou num arraial", "de comunidade ou numa festa junina"),
     (r"comissões? de festas", "comissão organizadora"),
     (r"próxima época", "próxima temporada"),

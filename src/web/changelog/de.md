@@ -61,6 +61,7 @@
 - **Bild der Ziehung:** Erstellen Sie bei der [Ziehung](/sorteio) ein quadratisches oder hochformatiges Bild des Ergebnisses für soziale Netzwerke. Ihre Ziehungen stehen in einer Liste nur auf diesem Gerät.
 - **Losbestätigung als Bild:** Erstellen Sie in der Nachricht für den Käufer ein Bild mit dem Namen der Tombola, der Nummer und dem Verlosungstermin zum Teilen oder Herunterladen. Ohne Käufernamen und Preis, mit dem Hinweis, dass es das Los aus Papier nicht ersetzt.
 - **Namen ziehen:** Fügen Sie bei der [Ziehung](/sorteio) eine Namensliste ein und drehen Sie das Glücksrad; bei langen Listen laufen die Namen durch. Gezogene Namen lassen sich herausnehmen, und ohne Ihren Wunsch verlassen die Namen Ihr Gerät nicht.
+- **[Bingokarten und Ziehung](/cartoes-de-bingo):** Karten mit 75 oder 90 Zahlen oder mit Wörtern, alle verschieden und in einer PDF. Am Festtag im Vollbild mit Ansage ziehen und die Gewinnkarte prüfen. Ohne Geldbeträge.
 
 ### Verbessert
 - **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.

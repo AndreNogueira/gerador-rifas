@@ -42,6 +42,7 @@ const CRIAR: readonly {
   { id: "calendario", para: "/calendario-de-atividades", chave: "web_menu_calendario", icone: "calendario" },
   { id: "cartaz", para: "/cartaz", chave: "web_cartaz_titulo", icone: "cartaz" },
   { id: "crachas", para: "/crachas-e-certificados", chave: "web_crachas_titulo", icone: "cartaz" },
+  { id: "bingo", para: "/cartoes-de-bingo", chave: "web_bingo_titulo", icone: "grelha" },
 ];
 
 /** O grupo «Ferramentas» (B5c): o quadro de números (#502), o sorteio e a calculadora. */
@@ -204,7 +205,8 @@ const estaEmCriar = (caminho: string) =>
   caminho === "/calendario-de-atividades" ||
   caminho === "/cartaz" ||
   caminho === "/cartela-de-rifa" ||
-  caminho === "/crachas-e-certificados";
+  caminho === "/crachas-e-certificados" ||
+  caminho === "/cartoes-de-bingo";
 
 function ItensDeFerramentas({
   caminho,

@@ -68,6 +68,8 @@ TEXTOS = {
             {"titulo": "Tabellone dei numeri",
              "paragrafos": ["Nella pagina «Tabellone dei numeri», i numeri occupati, i nomi che scrive e il nome della lotteria restano salvati solo nel suo browser (archiviazione locale), finché non preme «Cancella tutto» o cancella i dati di questo sito; alcuni browser li cancellano da soli dopo un po' di tempo senza visite. Non li inviamo al nostro server e non entrano nelle statistiche.",
                             "I nomi escono dalla pagina solo quando li porta con sé: nel file o nell'elenco che salva, o nell'immagine, se sceglie di mostrarli. All'estrazione passano solo numeri. Sono dati di altre persone: spetta a chi organizza la lotteria conservarli solo finché servono e mostrarli solo a chi deve vederli."]},
+            {"titulo": "Cartelle del bingo",
+             "paragrafos": ["Nella pagina «Cartelle del bingo», le parole e il nome della festa vengono inviati al server solo per creare il PDF e non vi vengono conservati. Nei conteggi entrano solo il tipo di bingo e quante cartelle erano, per fasce. Le scelte, le parole e ciò che è già uscito restano nel tuo browser (archiviazione locale), per non perdere il gioco, finché non premi «Ricomincia» o cancelli i dati di questo sito."]},
             {"titulo": "I suoi diritti",
              "paragrafos": ["Ha diritto di accesso, rettifica, cancellazione e opposizione, e di presentare reclamo alla sua autorità per la protezione dei dati (in Portogallo la CNPD, cnpd.pt). "
                             "Poiché non conserviamo dati che la identifichino, in pratica c'è poco da consultare o cancellare; in caso di dubbi, ci contatti."]},

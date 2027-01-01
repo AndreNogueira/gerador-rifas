@@ -516,3 +516,24 @@ def test_a_janela_dos_crachas_guarda_o_pdf_da_lista_e_pergunta_antes_de_a_perder
     mundo.resposta = True
     j.protocolos["WM_DELETE_WINDOW"]()
     assert not j.winfo_exists()
+
+
+# ------------------------------------------------------------------ cartões de bingo (#513)
+def test_a_janela_do_bingo_guarda_o_pdf_com_o_codigo_que_mostra(mundo, monkeypatch, tmp_path):
+    from core import bingo
+    mundo.app._abrir_extra("bingo", mundo.X.Bingo)
+    j = mundo.app.w_extras["bingo"]
+    texto = [""]
+    monkeypatch.setattr(j.palavras, "get", lambda *_: texto[0], raising=False)       # a caixa de várias linhas a fingir não guarda texto
+    antes = j.pedido().codigo
+    destino = j._guardar_pdf(str(tmp_path / "bingo.pdf"))
+    assert destino.read_bytes() == bingo.criar_pdf(j.pedido(), j.lingua) and j.pedido().codigo == antes
+    j._outros()
+    assert j.pedido().codigo != antes
+    j.v_quantos.set("muitos")
+    assert j._guardar_pdf(str(tmp_path / "nao.pdf")) is None and "600" in j.l_erro.cget("text")
+    j.v_quantos.set("2")
+    j.v_tipo.set("palavras")
+    j.v_tamanho.set("3 × 3")
+    texto[0] = "\n".join("abcdefghij")
+    assert j._guardar_pdf(str(tmp_path / "palavras.pdf")).read_bytes().startswith(b"%PDF")

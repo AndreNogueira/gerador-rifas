@@ -10,6 +10,6 @@ from .motor import *  # noqa: F401,F403
 from .motor import (  # noqa: F401  (privados usados pelos testes)
     _abrir_leitor, _arrumar, _espacar, _f, _matriz_texto, _mesma_letra, _origem_pdf, _rot_de, _uv, _xy,
 )
-from . import (armazenamento, autoteste, calendario_atividades, cartaz, cartela, config, controlo, crachas, editor, editor_modelo, entradas, escolha_folha,  # noqa: F401
+from . import (armazenamento, autoteste, bingo, calendario_atividades, cartaz, cartela, config, controlo, crachas, editor, editor_modelo, entradas, escolha_folha,  # noqa: F401
                etiquetas, galeria, guardados, guardados_armazem, i18n, idiomas, lugares, marca, moeda, pdftexto, pedido, pedido_ficheiro, precario, precario_catalogo, qr, vales, verso,
                saida, series, sistema, tema, tutorial)

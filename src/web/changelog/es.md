@@ -61,6 +61,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Imagen del sorteo:** en el [sorteo](/sorteio), haga una imagen cuadrada o vertical del resultado para las redes sociales. Los sorteos que haga quedan en una lista solo en este dispositivo.
 - **Comprobante del boleto en imagen:** en el mensaje para el comprador, cree una imagen con el nombre de la rifa, el número y la fecha del sorteo, para compartir o descargar. Sin el nombre del comprador ni el precio, y avisa de que no sustituye al boleto en papel.
 - **Sortear nombres:** en el [sorteo](/sorteio), pegue una lista de nombres y gire la ruleta, o vea pasar los nombres si la lista es larga. Puede quitar a quien ya ha salido, y los nombres no salen de su dispositivo si no lo pide.
+- **[Cartones de bingo y sorteador](/cartoes-de-bingo):** cartones de 75 o 90 números, o con palabras, todos distintos y en un solo PDF. El día de la fiesta, saque los números a pantalla completa, con voz, y compruebe el cartón ganador. Sin cantidades de dinero.
 
 ### Mejorado
 - **Tutorial y Ayuda unificados** en una sola sección.

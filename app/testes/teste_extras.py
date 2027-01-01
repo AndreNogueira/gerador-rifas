@@ -413,6 +413,19 @@ ok(j._guardar_pdf(str(SAIDA / "nao.pdf")) is None and "3" in j.l_erro.cget("text
 j.marcar_guardada()
 j.destroy()
 
+# --- cartoes de bingo (#513): previa, PDF, outros cartoes e aviso da quantidade
+a._abrir_extra("bingo", extras.Bingo)
+j = a.w_extras["bingo"]
+j._desenhar()
+pump(20, lambda: j._foto is not None)
+ok(j._foto is not None and j.l_erro.cget("text") == "" and j.pedido().codigo in j.l_codigo.cget("text"), "bingo: previa desenhada e codigo a vista")
+destino = j._guardar_pdf(str(SAIDA / "bingo.pdf"))
+ok(destino is not None and destino.read_bytes() == core.bingo.criar_pdf(j.pedido(), j.lingua), "bingo: o PDF e o do core")
+j.v_quantos.set("9999")
+ok(j._guardar_pdf(str(SAIDA / "nao.pdf")) is None and "600" in j.l_erro.cget("text"), "bingo: cartoes a mais da aviso")
+j.marcar_guardada()
+j.destroy()
+
 # --- cartela de 100 numeros (#371): previa, PDF, erro no campo e passagem ao sorteio com o 0 incluido
 a._abrir_extra("cartela", extras.Cartela)
 c = a.w_extras["cartela"]

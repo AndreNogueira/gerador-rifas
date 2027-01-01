@@ -106,6 +106,11 @@ FUNCIONALIDADES = (
     # com o topico `tut_f_crachas_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados, como a cartela. Ao gravar:
     # Funcionalidade("crachas", PLATAFORMAS, "web_crachas_titulo", ("win_m_extras", "web_crachas_titulo")) - ou so ("web",) enquanto faltar o de
     # Windows -, a cena de docs/PENDENTE.md em e2e/videos.spec.ts e `cena_crachas` em CENAS (app/testes/fazer_videos_windows.py).
+    # #513: os cartoes de bingo existem no site (`/cartoes-de-bingo`) e na app Windows (menu «Extras», `app/extras.py::Bingo`). O sorteador para projetar e so do
+    # site, como o do #501: precisa do ecra inteiro e da voz do browser. Quem imprime na app Windows escreve no site o codigo que vai em cada cartao e confere la
+    # quem ganhou. O topico `tut_f_bingo_*` ja esta nas 22 linguas, mas so entra aqui com os videos gravados E publicados, como a cartela. Ao gravar:
+    # Funcionalidade("bingo", PLATAFORMAS, "web_bingo_titulo", ("win_m_extras", "web_bingo_titulo")) - ou so ("web",) enquanto faltar o de Windows -, a
+    # cena de docs/PENDENTE.md em e2e/videos.spec.ts e `cena_bingo` em CENAS (app/testes/fazer_videos_windows.py).
     # #498: numerar por pilha existe no site (passo «Numeros», «Ordem dos numeros») e na app Windows (menu «Extras», `app/extras.py::Opcoes`), com o topico
     # `tut_f_pilha_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados (docs/ASSETS.md: precisa da chave do bucket).
     # Ao gravar: Funcionalidade("pilha", PLATAFORMAS, "web_ordem", ("win_m_extras", "win_opcoes")) - ou so ("web",) enquanto faltar o de

@@ -68,6 +68,8 @@ TEXTOS = {
             {"titulo": "Nummerbord",
              "paragrafos": ["Op de pagina ‘Nummerbord’ worden de bezette nummers, de namen die u schrijft en de naam van de loterij alleen in uw browser bewaard (lokale opslag), tot u op ‘Alles wissen’ drukt of de gegevens van deze site wist; sommige browsers wissen ze vanzelf na een tijd zonder bezoek. We sturen ze niet naar onze server en ze tellen niet mee in de statistieken.",
                             "De namen verlaten de pagina alleen als u ze meeneemt: in het bestand of de lijst die u opslaat, of in de afbeelding als u ervoor kiest ze te tonen. Naar de trekking gaan alleen nummers. Het zijn gegevens van andere mensen: wie de loterij organiseert, moet ze niet langer bewaren dan nodig en alleen tonen aan wie ze mag zien."]},
+            {"titulo": "Bingokaarten",
+             "paragrafos": ["Op de pagina “Bingokaarten” gaan de woorden en de naam van het feest alleen naar de server om de pdf te maken en worden ze daar niet bewaard. In de tellingen komen alleen het soort bingo en ongeveer hoeveel kaarten het waren (een bereik). Uw keuzes, de woorden en wat al getrokken is, blijven in uw browser (lokale opslag), zodat het spel niet verloren gaat, totdat u op “Opnieuw beginnen” drukt of de gegevens van deze site wist."]},
             {"titulo": "Uw rechten",
              "paragrafos": ["U hebt recht op inzage, rectificatie, wissing en bezwaar, en het recht een klacht in te dienen bij uw gegevensbeschermingsautoriteit (in Portugal de CNPD, cnpd.pt). "
                             "Omdat we geen gegevens bewaren die u identificeren, valt er in de praktijk weinig in te zien of te wissen; bij vragen kunt u contact met ons opnemen."]},

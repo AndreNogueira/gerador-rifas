@@ -1,5 +1,6 @@
 import { type CSSProperties, useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useEcraInteiro } from "./ecraInteiro";
 import { useI18n } from "./i18n";
 import { MAX_ROLETA, ROLETA_MS, Roleta } from "./Roleta";
 
@@ -63,8 +64,7 @@ export function SorteioPalco({
   const dialogo = useRef<HTMLDialogElement>(null);
   const corpo = useRef<HTMLDivElement>(null);
   const principal = useRef<HTMLButtonElement>(null);
-  const fechar = useRef(aoFechar);
-  fechar.current = aoFechar;
+  useEcraInteiro(dialogo, corpo, principal, aoFechar);
 
   const p = new URLSearchParams(resultado.pesquisa);
   const [de, ate] = nomes ? [1, nomes.length] : [Number(p.get("de")), Number(p.get("ate"))];
@@ -72,32 +72,6 @@ export function SorteioPalco({
   const algarismos = nomes
     ? Math.min(20, Math.max(4, ...(roleta ? [mostra(numeros[i])] : nomes).map((n) => String(n).length)))
     : Math.max(...[de, ate, ...numeros].map((n) => String(n).length));
-
-  useEffect(() => {
-    const d = dialogo.current as HTMLDialogElement;
-    const c = corpo.current as HTMLDivElement;
-    if (typeof d.showModal !== "function") d.setAttribute("open", "");
-    else if (!d.open) d.showModal();
-    principal.current?.focus();
-    // em ecrã inteiro o Esc só sai do ecrã inteiro, sem chegar à página: é esta saída que fecha o resto
-    let dentro = false;
-    const mudou = () => {
-      if (document.fullscreenElement === c) dentro = true;
-      else if (dentro && !document.fullscreenElement) fechar.current();
-    };
-    document.addEventListener("fullscreenchange", mudou);
-    // recusado, ou sem ecrã inteiro (iPhone): fica a ocupar a janela
-    void Promise.resolve(c.requestFullscreen?.()).then(
-      // fechado antes de o pedido ser atendido
-      () => !c.isConnected && document.fullscreenElement && void document.exitFullscreen(),
-      () => {},
-    );
-    return () => {
-      document.removeEventListener("fullscreenchange", mudou);
-      if (document.fullscreenElement === c) void document.exitFullscreen();
-      window.speechSynthesis?.cancel();
-    };
-  }, []);
 
   useEffect(() => {
     if (fase === "espera") {

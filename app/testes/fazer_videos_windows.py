@@ -487,6 +487,19 @@ def cena_crachas(a, g, T):
     j.destroy()
 
 
+def cena_bingo(a, g, T):
+    """#513. Falta gravar em Windows com ecrã: só entra em CENAS com o vídeo e com "windows" em `core/tutorial.py`, como a da cartela."""
+    g.segundos(1.8, T("Cartões de bingo", "Bingo cards"))
+    g.segundos(1.2, T("Menu «Extras» → «Cartões de bingo…»", "Menu “Extras” → “Bingo cards…”"))
+    j = abrir(a, "bingo", extras.Bingo, "+120+40")
+    j.v_evento.set(T("Festa da Escola", "School party"))
+    esperar(a, lambda: j._foto is not None)
+    g.segundos(3.0, T("Todos diferentes, com número e código", "All different, with a number and a code"))
+    j.v_tipo.set("90")
+    g.segundos(2.4, T("De 75 números, de 90 ou com palavras", "75 numbers, 90 numbers or words"))
+    j.destroy()
+
+
 def cena_entrega(a, g, T):
     """#499. Falta gravar em Windows com ecrã: só entra em CENAS com o vídeo e com "windows" em `core/tutorial.py`, como a da cartela."""
     g.segundos(1.8, T("Folha de entrega aos vendedores", "Handout sheet for sellers"))

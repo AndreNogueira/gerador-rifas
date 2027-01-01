@@ -219,6 +219,14 @@ def crachas_png(pedido: dict, lingua: str, dpi: int = 80) -> tuple:
         return _erro(e)
 
 
+def bingo_png(pedido: dict, lingua: str, dpi: int = 80) -> tuple:
+    """O PNG da 1.a folha de cartoes de bingo (o dicionario de `core.bingo.de_dict`): ("ok", bytes) | erro (palavras a menos, codigo que nao e destes cartoes…)."""
+    try:
+        return ("ok", core.png_de_pagina(core.bingo.criar_pdf(core.bingo.de_dict(pedido), lingua, so_primeira=True), dpi))
+    except Exception as e:  # noqa: BLE001
+        return _erro(e)
+
+
 def vale_png(vale: dict, lingua: str, dpi: int = 110) -> tuple:
     """O PNG de um vale de fichas (o dicionario de `core.vales.de_dict`): ("ok", bytes) | erro (letras que a Vera nao tem, quantidade fora dos limites, algarismos que o motor confundiria)."""
     try:

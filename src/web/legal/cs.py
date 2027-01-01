@@ -68,6 +68,8 @@ TEXTOS = {
             {"titulo": "Tabule čísel",
              "paragrafos": ["Na stránce „Tabule čísel“ se obsazená čísla, jména, která napíšete, a název tomboly ukládají jen do vašeho prohlížeče (místní úložiště), dokud nestisknete „Smazat vše“ nebo nevymažete data tohoto webu; některé prohlížeče je po čase bez návštěvy smažou samy. Na náš server je neposíláme a do statistik nevstupují.",
                             "Jména opustí stránku jen tehdy, když si je odnesete: v souboru nebo seznamu, který si uložíte, nebo na obrázku, pokud je zvolíte zobrazit. Do losování jdou jen čísla. Jsou to údaje jiných lidí: je na pořadateli tomboly, aby je uchovával jen po nezbytnou dobu a ukazoval jen těm, kdo je mají vidět."]},
+            {"titulo": "Bingo karty",
+             "paragrafos": ["Na stránce „Bingo karty“ se slova a název akce posílají na server jen kvůli vytvoření PDF a neukládají se tam. Do počtů vstupuje pouze druh binga a přibližný počet karet (rozmezí). Vaše volby, slova a to, co už bylo vylosováno, zůstávají ve vašem prohlížeči (místní úložiště), aby se hra neztratila, dokud nestisknete „Začít znovu“ nebo nesmažete data tohoto webu."]},
             {"titulo": "Vaše práva",
              "paragrafos": ["Máte právo na přístup, opravu, výmaz a vznesení námitky a právo podat stížnost u svého úřadu pro ochranu údajů (v Portugalsku CNPD, cnpd.pt). "
                             "Protože neukládáme údaje, které by vás identifikovaly, je prakticky málo, k čemu přistupovat nebo co mazat; máte-li otázky, napište nám."]},

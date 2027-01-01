@@ -81,6 +81,8 @@ TEXTOS = {
             {"titulo": "Quadro de números",
              "paragrafos": ["Na página «Quadro de números», os números ocupados, os nomes que escrever e o nome da rifa ficam guardados só no seu browser (armazenamento local), até carregar em «Apagar tudo» ou limpar os dados deste site; alguns browsers apagam-nos sozinhos ao fim de algum tempo sem visitas. Não os enviamos para o nosso servidor nem entram nas estatísticas.",
                             "Os nomes só saem da página quando os levar: no ficheiro ou na lista que guardar, ou na imagem, se escolher mostrá-los. Para o sorteio passam só números. São dados de outras pessoas: cabe a quem organiza a rifa guardá-los só enquanto precisar e mostrá-los só a quem deve."]},
+            {"titulo": "Cartões de bingo",
+             "paragrafos": ["Na página «Cartões de bingo», as palavras e o nome da festa são enviados ao servidor só para fazer o PDF e não são guardados lá. Nas contagens entra apenas o tipo de bingo e quantos cartões foram, por intervalos. As escolhas, as palavras e o que já saiu no sorteio ficam no seu browser (armazenamento local), para o jogo não se perder, até carregar em «Recomeçar» ou limpar os dados deste site."]},
             {"titulo": "Os seus direitos",
              "paragrafos": ["Tem direito de acesso, retificação, apagamento, oposição e de apresentar queixa à Comissão Nacional de Proteção de Dados (cnpd.pt). "
                             "Como não guardamos dados que o identifiquem, na prática há pouco a aceder ou apagar; se tiver dúvidas, fale connosco."]},

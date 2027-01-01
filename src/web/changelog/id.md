@@ -61,6 +61,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Gambar undian:** di [undian](/sorteio), buat gambar hasil persegi atau vertikal untuk media sosial. Undian yang Anda buat tersimpan dalam daftar hanya di perangkat ini.
 - **Bukti tiket berupa gambar:** di pesan untuk pembeli, buat gambar berisi nama undian, nomor dan tanggal pengundian, untuk dibagikan atau diunduh. Tanpa nama pembeli atau harga, dan menyatakan bahwa ia tidak menggantikan tiket kertas.
 - **Mengundi nama:** di [undian](/sorteio), tempel daftar nama lalu putar roda, atau lihat nama bergulir jika daftarnya panjang. Nama yang sudah terundi bisa dikeluarkan, dan nama tidak meninggalkan perangkat tanpa permintaan Anda.
+- **[Kartu bingo dan pengundi](/cartoes-de-bingo):** kartu dengan 75 atau 90 angka, atau kata, semuanya berbeda dalam satu PDF. Pada hari acara, undi nomor di layar penuh, dengan suara, dan periksa kartu pemenang. Tanpa nominal uang.
 
 ### Ditingkatkan
 - **Tutorial dan Bantuan disatukan** menjadi satu bagian.

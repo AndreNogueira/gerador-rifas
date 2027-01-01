@@ -61,6 +61,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Immagine dell'estrazione:** nell'[estrazione](/sorteio), crea un'immagine quadrata o verticale del risultato per i social. Le estrazioni fatte restano in un elenco solo su questo dispositivo.
 - **Ricevuta del biglietto come immagine:** nel messaggio per l'acquirente, crei un'immagine con il nome della lotteria, il numero e la data dell'estrazione, da condividere o scaricare. Senza il nome dell'acquirente né il prezzo, e avvisa che non sostituisce il biglietto di carta.
 - **Estrarre nomi:** nell'[estrazione](/sorteio), incolla un elenco di nomi e gira la ruota, o guarda scorrere i nomi se l'elenco è lungo. Puoi togliere chi è già uscito, e i nomi non lasciano il dispositivo se non lo chiedi.
+- **[Cartelle del bingo ed estrazione](/cartoes-de-bingo):** cartelle da 75 o 90 numeri, o con parole, tutte diverse e in un unico PDF. Il giorno della festa estrai i numeri a schermo intero, con la voce, e controlla la cartella vincente. Senza importi in denaro.
 
 ### Migliorato
 - **Tutorial e Aiuto unificati** in un’unica sezione.

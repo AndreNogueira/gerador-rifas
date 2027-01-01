@@ -344,6 +344,53 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_crachas_dica_mesa: "6 marcadores por folha. Corte pelas marcas e dobre ao meio.",
     web_crachas_dica_certificado: "Um certificado por folha A4 deitada, com espaço em branco para assinar.",
     web_crachas_previa: "Pré-visualização da 1.ª folha",
+    web_bingo_titulo: "Cartões de bingo",
+    web_bingo_h1: "Cartões de bingo para imprimir e sorteador",
+    web_bingo_intro:
+      "Imprima cartões todos diferentes, com números ou com palavras. No dia da festa, tire os números nesta página e mostre-os em ecrã inteiro, com voz.",
+    web_bingo_aviso:
+      "Esta ferramenta não leva valores em dinheiro. Um bingo a dinheiro, ou com cartões pagos, pode precisar de autorização: confirme primeiro junto das autoridades locais.",
+    web_bingo_tipo: "Tipo de bingo",
+    web_bingo_75: "75 números (5 × 5)",
+    web_bingo_90: "90 números (3 × 9)",
+    web_bingo_palavras: "Palavras",
+    web_bingo_lista: "Palavras, uma por linha (até {max})",
+    web_bingo_tamanho: "Tamanho do cartão",
+    web_bingo_quantos: "Quantos cartões",
+    web_bingo_por_folha: "Cartões por folha",
+    web_bingo_codigo: "Código dos cartões",
+    web_bingo_codigo_dica:
+      "Vai impresso em cada cartão. O mesmo código dá sempre os mesmos cartões: se fizer o sorteio noutro aparelho, escreva-o lá para conferir quem ganhou.",
+    web_bingo_codigo_novo: "Fazer cartões diferentes",
+    web_bingo_total: "Cartões: {n} · Páginas: {paginas}",
+    web_bingo_cartao: "Cartão n.º {n}",
+    web_bingo_privacidade:
+      "As palavras e o nome da festa vão ao servidor só para fazer o PDF e não ficam lá guardados.",
+    web_bingo_sorteador: "Sorteador",
+    web_bingo_guardado:
+      "O que já saiu fica guardado neste browser: se a página recarregar, o jogo continua onde estava.",
+    web_bingo_por_guardar:
+      "Este browser não deixou guardar o jogo. Não feche nem recarregue a página até acabar.",
+    web_bingo_tirar: "Tirar o próximo",
+    web_bingo_anular: "Anular o último",
+    web_bingo_novo: "Novo jogo",
+    web_bingo_novo_confirmar:
+      "O que já saiu neste jogo apaga-se e não se pode recuperar. Os cartões continuam a servir. Quer começar outro jogo?",
+    web_bingo_voz: "Dizer em voz alta o que sai",
+    web_bingo_saidos: "Já saíram: {n} de {total}",
+    web_bingo_bloqueado:
+      "Há um jogo a decorrer. Para mudar o tipo, o tamanho ou as palavras, comece um novo jogo.",
+    web_bingo_conferir: "Conferir um cartão",
+    web_bingo_numero: "Número do cartão",
+    web_bingo_completo: "Cartão completo!",
+    web_bingo_linhas: "Linhas completas: {n}",
+    web_bingo_faltam: "Por sair neste cartão: {n}",
+    err_bingo_quantos: "Escreva um número entre 1 e {max}.",
+    err_bingo_palavras: "São no máximo {max} palavras, cada uma com {letras} carateres ou menos.",
+    err_bingo_poucas:
+      "As palavras não chegam para tantos cartões diferentes deste tamanho. Palavras: {n}. Cartões possíveis: {max}. Junte palavras ou escolha um cartão mais pequeno.",
+    err_bingo_codigo:
+      "Este código não corresponde a estes cartões. Confirme o código, o tipo e, se for com palavras, o tamanho e a lista tal como foi impressa.",
     err_cartela_texto:
       "«{car}» não é um texto válido para a cartela (comprido demais ou com uma letra que não sabemos escrever).",
     web_quadro_titulo: "Quadro de números",
@@ -896,6 +943,8 @@ export class ServidorFalso {
   cartazErro = "";
   /** Se preenchido, a cartela responde 422 com este texto. */
   cartelaErro = "";
+  /** Se preenchido, o bingo responde 422 com este texto. */
+  bingoErro = "";
   /** Se preenchido, os crachás respondem 422 com este texto. */
   crachasErro = "";
   /** Se preenchido, a pré-visualização responde 422 com este texto. */
@@ -1065,6 +1114,10 @@ export class ServidorFalso {
     if (url === "/api/calendario/previa.png" || url === "/api/calendario/pdf") {
       if (this.calendarioErro) return this.responder({ detail: this.calendarioErro, tipo: "aviso" }, 422);
       return Promise.resolve(new Response(new Blob([url.endsWith("pdf") ? "%PDF" : "png"]), { status: 200 }));
+    }
+    if (url === "/api/bingo/previa.png" || url === "/api/bingo/pdf") {
+      if (this.bingoErro) return this.responder({ detail: this.bingoErro, tipo: "aviso" }, 422);
+      return Promise.resolve(new Response(new Blob(["%PDF-"]), { status: 200 }));
     }
     if (url === "/api/crachas/previa.png" || url === "/api/crachas/pdf") {
       if (this.crachasErro) return this.responder({ detail: this.crachasErro, tipo: "aviso" }, 422);

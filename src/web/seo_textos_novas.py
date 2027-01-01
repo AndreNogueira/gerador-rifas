@@ -96,6 +96,12 @@ CHAVES: dict[str, dict[str, str]] = {
         "id": "Tempel daftar nama dan unduh tanda nama, sertifikat, atau kartu meja dalam satu PDF A4 yang siap dicetak dan dipotong. Gratis, tanpa daftar.",
         "vi": "Dán danh sách tên và tải thẻ tên, giấy khen hoặc bảng tên để bàn trong một tệp PDF A4, sẵn để in và cắt. Miễn phí, không cần đăng ký.",
     },
+    "d_bingo": {
+        "ca": "Cartrons de bingo per imprimir, de 75 o 90 números o amb paraules, tots diferents, i un sorteig amb veu per projectar. Gratuït, sense registre.",
+        "uk": "Картки бінго для друку: 75 або 90 чисел чи власні слова, усі різні, і розіграш із голосом для великого екрана. Безкоштовно, без реєстрації.",
+        "id": "Kartu bingo siap cetak dengan 75 atau 90 angka atau kata sendiri, semuanya berbeda, plus pengundi bersuara untuk layar besar. Gratis, tanpa daftar.",
+        "vi": "Phiếu bingo để in với 75 hoặc 90 số hoặc từ của bạn, không phiếu nào giống nhau, cùng công cụ bốc số có giọng đọc để chiếu. Miễn phí, không cần đăng ký.",
+    },
     "d_cartaz": {
         "ca": "Feu el cartell d'una festa: títol, data, hora, lloc, programa i un codi QR opcional per a qualsevol enllaç que vulgueu. PDF gratuït, en A4, A3 o A2.",
         "uk": "Складіть афішу свята: назва, дата, час, місце, програма і необов'язковий QR-код на будь-яке посилання. Безкоштовний PDF, у A4, A3 або A2.",

@@ -70,6 +70,8 @@ TEXTOS = {
             {"titulo": "Bảng số",
              "paragrafos": ["Trên trang “Bảng số”, các số đã có người, tên bạn viết và tên buổi bốc thăm chỉ được lưu trong trình duyệt của bạn (bộ nhớ cục bộ), cho đến khi bạn bấm “Xóa hết” hoặc xóa dữ liệu của trang này; một số trình duyệt tự xóa sau một thời gian không truy cập. Chúng tôi không gửi chúng lên máy chủ của mình và không đưa vào thống kê.",
                             "Tên chỉ rời khỏi trang khi chính bạn mang đi: trong tệp hoặc danh sách bạn lưu, hoặc trong hình ảnh nếu bạn chọn hiện tên. Chỉ có số được chuyển sang phần bốc thăm. Đây là dữ liệu của người khác: người tổ chức có trách nhiệm chỉ giữ trong thời gian cần thiết và chỉ cho đúng người xem."]},
+            {"titulo": "Phiếu bingo",
+             "paragrafos": ["Trên trang “Phiếu bingo”, các từ và tên sự kiện chỉ được gửi lên máy chủ để tạo PDF và không lưu lại ở đó. Số liệu thống kê chỉ gồm loại bingo và số phiếu ước chừng (theo khoảng). Lựa chọn của bạn, các từ và những gì đã ra nằm trong trình duyệt của bạn (bộ nhớ cục bộ), để ván chơi không bị mất, cho đến khi bạn nhấn “Làm lại từ đầu” hoặc xóa dữ liệu của trang này."]},
             {"titulo": "Quyền của bạn",
              "paragrafos": ["Bạn có quyền truy cập, chỉnh sửa, xóa và phản đối, cũng như khiếu nại với cơ quan bảo vệ dữ liệu của bạn (ở Bồ Đào Nha là "
                             "CNPD, cnpd.pt). Vì chúng tôi không giữ dữ liệu nhận dạng bạn, trên thực tế có rất ít thứ để truy cập hay xóa; nếu còn băn khoăn, hãy trao đổi với chúng tôi."]},
