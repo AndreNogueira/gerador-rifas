@@ -16,6 +16,7 @@ const ROTAS = [
   "/cartaz",
   "/cartela-de-rifa",
   "/quadro-de-numeros",
+  "/mapa-de-mesas",
   "/crachas-e-certificados",
   "/folhas-de-organizacao",
   "/cartoes-de-bingo",

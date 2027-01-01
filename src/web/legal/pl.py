@@ -73,6 +73,8 @@ TEXTOS = {
              "paragrafos": ["Na stronie „Karty do bingo” słowa i nazwa imprezy są wysyłane na serwer tylko po to, by zrobić PDF, i nie są tam zapisywane. Do statystyk trafia jedynie rodzaj bingo i przybliżona liczba kart (przedział). Wybory, słowa i to, co już wylosowano, zostają w przeglądarce (pamięć lokalna), aby gra nie przepadła, dopóki nie naciśniesz „Zacznij od nowa” lub nie usuniesz danych tej witryny."]},
             {"titulo": "Listy na imprezę",
              "paragrafos": ["Na listach na imprezę (obecność, zadania i kto co przynosi) to, co wpiszesz, trafia na serwer tylko po to, by zrobić PDF, i nie jest zapisywane. Do statystyk liczy się tylko wybrana lista i to, czy była pusta."]},
+            {"titulo": "Plan stołów",
+             "paragrafos": ["Na stronie „Plan stołów” wklejone imiona, nazwa kolacji i stoły są zapisywane tylko w Twojej przeglądarce (pamięć lokalna), dopóki nie naciśniesz „Usuń wszystko” lub nie wyczyścisz danych tej witryny. Nie wysyłamy ich na nasz serwer i nie trafiają do statystyk. Imiona opuszczają przeglądarkę tylko wtedy, gdy je wydrukujesz. To dane innych osób: przechowuj je tylko tak długo, jak to potrzebne."]},
             {"titulo": "Twoje prawa",
              "paragrafos": ["Masz prawo dostępu, sprostowania, usunięcia i sprzeciwu oraz prawo wniesienia skargi do organu ochrony danych (w Portugalii CNPD, cnpd.pt). "
                             "Ponieważ nie przechowujemy danych, które Cię identyfikują, w praktyce jest mało do wglądu lub usunięcia; w razie wątpliwości skontaktuj się z nami."]},

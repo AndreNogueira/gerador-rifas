@@ -73,6 +73,8 @@ TEXTOS = {
              "paragrafos": ["Op de pagina “Bingokaarten” gaan de woorden en de naam van het feest alleen naar de server om de pdf te maken en worden ze daar niet bewaard. In de tellingen komen alleen het soort bingo en ongeveer hoeveel kaarten het waren (een bereik). Uw keuzes, de woorden en wat al getrokken is, blijven in uw browser (lokale opslag), zodat het spel niet verloren gaat, totdat u op “Opnieuw beginnen” drukt of de gegevens van deze site wist."]},
             {"titulo": "Feestlijsten",
              "paragrafos": ["Bij de feestlijsten (aanwezigheid, taken en wie wat brengt) gaat wat u invult alleen naar de server om de pdf te maken en wordt het niet bewaard. In de tellingen komen alleen de gekozen lijst en of ze leeg was."]},
+            {"titulo": "Tafelindeling",
+             "paragrafos": ["Op de pagina ‘Tafelindeling’ worden de geplakte namen, de naam van het diner en de tafels alleen in uw browser bewaard (lokale opslag), tot u op ‘Alles wissen’ drukt of de gegevens van deze site wist. We sturen ze niet naar onze server en ze komen niet in de statistieken. De namen verlaten de browser alleen als u ze afdrukt. Het zijn gegevens van anderen: bewaar ze niet langer dan nodig."]},
             {"titulo": "Uw rechten",
              "paragrafos": ["U hebt recht op inzage, rectificatie, wissing en bezwaar, en het recht een klacht in te dienen bij uw gegevensbeschermingsautoriteit (in Portugal de CNPD, cnpd.pt). "
                             "Omdat we geen gegevens bewaren die u identificeren, valt er in de praktijk weinig in te zien of te wissen; bij vragen kunt u contact met ons opnemen."]},

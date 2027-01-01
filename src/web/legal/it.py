@@ -73,6 +73,8 @@ TEXTOS = {
              "paragrafos": ["Nella pagina «Cartelle del bingo», le parole e il nome della festa vengono inviati al server solo per creare il PDF e non vi vengono conservati. Nei conteggi entrano solo il tipo di bingo e quante cartelle erano, per fasce. Le scelte, le parole e ciò che è già uscito restano nel tuo browser (archiviazione locale), per non perdere il gioco, finché non premi «Ricomincia» o cancelli i dati di questo sito."]},
             {"titulo": "Fogli di organizzazione",
              "paragrafos": ["Nei fogli di organizzazione (presenze, compiti e chi porta cosa), quello che scrivi viene inviato al server solo per creare il PDF e non viene salvato. Nei conteggi entrano solo il foglio scelto e se era in bianco."]},
+            {"titulo": "Piano dei tavoli",
+             "paragrafos": ["Nella pagina «Piano dei tavoli», i nomi che incolli, il nome della cena e i tavoli restano salvati solo nel tuo browser (archivio locale), finché non premi «Cancella tutto» o cancelli i dati di questo sito. Non li inviamo al nostro server e non entrano nelle statistiche. I nomi escono da lì solo se li stampi. Sono dati di altre persone: conservali solo per il tempo necessario."]},
             {"titulo": "I suoi diritti",
              "paragrafos": ["Ha diritto di accesso, rettifica, cancellazione e opposizione, e di presentare reclamo alla sua autorità per la protezione dei dati (in Portogallo la CNPD, cnpd.pt). "
                             "Poiché non conserviamo dati che la identifichino, in pratica c'è poco da consultare o cancellare; in caso di dubbi, ci contatti."]},

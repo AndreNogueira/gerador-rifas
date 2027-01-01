@@ -67,6 +67,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Code-barres sur le billet :** le numéro en Code 128, pour qu'un lecteur le saisisse à votre place, sur les modèles de la galerie et les étiquettes numérotées. Il ne remplace pas le QR de vérification.
 - **Bracelets numérotés :** les étiquettes numérotées proposent la taille « Bracelet en papier » (19 × 256 mm, 10 par feuille A4), avec le bout à coller laissé blanc et le numéro bien visible.
 - **[Feuilles d'organisation](/folhas-de-organizacao) :** remplissez à l'écran ou imprimez vierges les listes de présence, de tâches et « qui apporte quoi », en PDF A4.
+- **Plan de table :** sur le [plan de table](/mapa-de-mesas), collez les noms, répartissez-les aux tables et imprimez le plan et la liste. Il prévient quand il manque des places, et les noms restent sur votre appareil.
 - **Invitation pour le téléphone et agenda :** sur l'[affiche de la fête](/cartaz), téléchargez une image carrée ou verticale et un fichier pour l'agenda Google, Apple ou Outlook.
 - **Un nom sur chaque billet :** ouvrez une feuille de calcul en CSV et choisissez la colonne et la position : chaque ligne donne un billet. Les noms longs rétrécissent, les lignes en trop ou manquantes sont signalées et la liste n'est pas conservée.
 

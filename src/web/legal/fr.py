@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Il n'y a pas de contact public pour le moment.",
     "contacto_pagina_com": "Pour toute question, erreur ou suggestion, écrivez à {email}. Vous représentez une association, une mairie ou une imprimerie ? Écrivez-nous aussi.",
     "contacto_pagina_sem": "Il n'y a pas de contact public pour le moment. Vous pouvez laisser un commentaire sur le site ; les commentaires sont publics, n'y écrivez donc pas vos coordonnées.",
-    "atualizado": "1 janvier 2027",
+    "atualizado": "1er janvier 2027",
 }
 
 AVISO = ("Version provisoire, à revoir avec un appui juridique. Si quelque chose ici diffère de ce que fait le service, demandez-nous de le corriger. "
@@ -73,6 +73,8 @@ TEXTOS = {
              "paragrafos": ["Sur la page « Cartes de bingo », les mots et le nom de la fête sont envoyés au serveur uniquement pour créer le PDF et n'y sont pas conservés. Les comptages ne retiennent que le type de bingo et le nombre de cartes, par tranches. Vos choix, les mots et ce qui est déjà sorti restent dans votre navigateur (stockage local), pour ne pas perdre la partie, jusqu'à ce que vous appuyiez sur « Recommencer » ou effaciez les données de ce site."]},
             {"titulo": "Feuilles d'organisation",
              "paragrafos": ["Sur les feuilles d'organisation (présences, tâches et qui apporte quoi), ce que vous écrivez est envoyé au serveur seulement pour créer le PDF et n'est pas conservé. Les comptages ne retiennent que la feuille choisie et si elle était vierge."]},
+            {"titulo": "Plan de table",
+             "paragrafos": ["Sur la page « Plan de table », les noms que vous collez, le nom du dîner et les tables ne sont enregistrés que dans votre navigateur (stockage local), jusqu'à ce que vous appuyiez sur « Tout effacer » ou effaciez les données de ce site. Nous ne les envoyons pas à notre serveur et ils n'entrent pas dans les statistiques. Les noms n'en sortent que si vous les imprimez. Ce sont les données d'autres personnes : ne les gardez que le temps nécessaire."]},
             {"titulo": "Vos droits",
              "paragrafos": ["Vous avez un droit d'accès, de rectification, d'effacement et d'opposition, et le droit d'introduire une réclamation auprès de votre autorité de protection des données (au Portugal, la CNPD, cnpd.pt). "
                             "Comme nous ne conservons aucune donnée qui vous identifie, il y a en pratique peu à consulter ou à effacer ; en cas de doute, contactez-nous."]},

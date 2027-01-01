@@ -1624,3 +1624,192 @@ body:has(.incorporado)::before {
     min-height: 44px;
   }
 }
+
+// o mapa de mesas (#518): as mesas em grelha; cada pessoa tem o nome (que o rato arrasta), a lista de mesas (teclado e toque) e o tirar
+.mesas {
+  button,
+  input,
+  select {
+    min-height: 44px;
+  }
+  label {
+    display: grid;
+    gap: 4px;
+    min-width: 0;
+  }
+  // o aspeto dos outros campos (o `textarea` não o herda)
+  textarea {
+    width: 100%;
+    box-sizing: border-box;
+    min-height: 8rem;
+    padding: 8px 12px;
+    border: var(--borda) solid var(--linha);
+    border-radius: var(--raio-c);
+    background: var(--campo);
+    color: var(--texto);
+    resize: vertical;
+  }
+  .mesas-numeros {
+    display: grid;
+    gap: 8px 12px;
+    align-items: end;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    max-width: 30rem;
+  }
+  .mesas-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+
+    button {
+      max-width: 100%;
+    }
+  }
+  [aria-disabled="true"] {
+    opacity: 0.45;
+    cursor: default;
+  }
+  // sobre a cor dos campos, como no quadro de números: no cinzento do cartão do tema Janela 98 o aviso não chegava a 4,5:1
+  .cor-aviso {
+    padding: 8px 12px;
+    border: var(--borda) solid var(--linha);
+    border-radius: var(--raio-c);
+    background: var(--campo);
+  }
+  .mesas-zonas {
+    display: grid;
+    align-items: start;
+    gap: 12px;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
+  }
+  .mesas-zona {
+    display: grid;
+    align-content: start;
+    gap: 8px;
+    min-width: 0;
+    padding: 12px;
+    border: var(--borda) solid var(--linha);
+    border-radius: var(--raio-c);
+
+    &.sem-mesa {
+      grid-column: 1 / -1;
+      border-style: dashed;
+
+      ul {
+        grid-template-columns: repeat(auto-fill, minmax(min(100%, 15rem), 1fr));
+      }
+    }
+    &.cheia {
+      border-color: var(--destaque);
+      border-width: 2px;
+    }
+    &.sobre {
+      outline: 3px solid var(--destaque);
+      outline-offset: 2px;
+    }
+    h3 {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0 8px;
+      margin: 0;
+      font-variant-numeric: tabular-nums;
+    }
+    ul {
+      display: grid;
+      gap: 8px 16px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 4px 8px;
+      min-width: 0;
+    }
+    .nome {
+      grid-column: 1 / -1;
+      overflow-wrap: anywhere;
+      cursor: grab;
+    }
+    select {
+      min-width: 0;
+      width: 100%;
+    }
+    li button {
+      min-width: 44px;
+      padding: 0;
+    }
+  }
+}
+
+.mesas-impressao {
+  display: none;
+}
+
+@media print {
+  .pagina.mesas > :not(.mesas-impressao) {
+    display: none !important;
+  }
+  .mesas-impressao {
+    display: block;
+    color: #000;
+    font-size: 11pt;
+
+    h1,
+    h2 {
+      margin: 0 0 6pt;
+      color: #000;
+      break-after: avoid;
+      overflow-wrap: anywhere;
+    }
+    h1 {
+      font-size: 18pt;
+    }
+    h2 {
+      font-size: 13pt;
+    }
+    ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    li {
+      overflow-wrap: anywhere;
+      break-inside: avoid;
+    }
+    .mapa {
+      display: grid;
+      align-items: start;
+      gap: 10pt;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+
+      section {
+        padding: 6pt 8pt;
+        border: 1pt solid #000;
+        border-radius: 6pt;
+        break-inside: avoid;
+      }
+    }
+    .lista {
+      break-before: page;
+
+      ul {
+        columns: 2;
+        column-gap: 18pt;
+      }
+      li {
+        display: flex;
+        justify-content: space-between;
+        gap: 8pt;
+        border-bottom: 0.5pt solid #999;
+        padding: 2pt 0;
+      }
+      strong {
+        white-space: nowrap;
+      }
+    }
+  }
+}

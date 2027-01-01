@@ -75,6 +75,8 @@ TEXTOS = {
              "paragrafos": ["Di halaman “Kartu bingo”, kata-kata dan nama acara dikirim ke server hanya untuk membuat PDF dan tidak disimpan di sana. Hitungan hanya memuat jenis bingo dan kira-kira berapa kartunya (rentang). Pilihan Anda, kata-kata, dan yang sudah keluar tetap ada di browser Anda (penyimpanan lokal), agar permainan tidak hilang, sampai Anda menekan “Mulai ulang” atau menghapus data situs ini."]},
             {"titulo": "Daftar untuk acara",
              "paragrafos": ["Pada daftar acara (daftar hadir, tugas, dan siapa membawa apa), yang Anda tulis dikirim ke server hanya untuk membuat PDF dan tidak disimpan. Hitungan hanya mencatat daftar yang dipilih dan apakah kosong."]},
+            {"titulo": "Denah meja",
+             "paragrafos": ["Di halaman “Denah meja”, nama yang Anda tempel, nama acara, dan meja hanya disimpan di peramban Anda (penyimpanan lokal), sampai Anda menekan “Hapus semua” atau menghapus data situs ini. Kami tidak mengirimnya ke server kami dan tidak memasukkannya ke statistik. Nama hanya keluar dari sana jika Anda mencetaknya. Itu data orang lain: simpan hanya selama diperlukan."]},
             {"titulo": "Hak Anda",
              "paragrafos": ["Anda berhak atas akses, perbaikan, penghapusan dan keberatan, serta mengajukan pengaduan ke otoritas perlindungan data Anda (di Portugal, "
                             "CNPD, cnpd.pt). Karena kami tidak menyimpan data yang mengidentifikasi Anda, dalam praktiknya hanya sedikit yang dapat diakses atau dihapus; jika ragu, hubungi kami."]},

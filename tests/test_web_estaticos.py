@@ -106,6 +106,7 @@ def test_o_dist_real_tem_um_js_principal_um_css_sem_mapas_e_so_as_partes_conheci
         "Cartaz",
         "Cartela",
         "Quadro",
+        "Mesas",
         "Crachas",
         "FolhasOrganizacao",
         "Bingo",
@@ -125,6 +126,7 @@ def test_o_dist_real_tem_um_js_principal_um_css_sem_mapas_e_so_as_partes_conheci
         "sorteador",
         "ecraInteiro",
         "csv",
+        "quadro",
     }
     assert {
         "index",
@@ -138,6 +140,7 @@ def test_o_dist_real_tem_um_js_principal_um_css_sem_mapas_e_so_as_partes_conheci
         "Cartaz",
         "Cartela",
         "Quadro",
+        "Mesas",
         "Crachas",
         "FolhasOrganizacao",
         "Bingo",

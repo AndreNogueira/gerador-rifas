@@ -73,6 +73,8 @@ TEXTOS = {
              "paragrafos": ["“Bingo kartları” sayfasında kelimeler ve etkinliğin adı yalnızca PDF'i oluşturmak için sunucuya gönderilir ve orada saklanmaz. Sayımlara yalnızca bingo türü ve yaklaşık kart sayısı (aralık olarak) girer. Seçimleriniz, kelimeler ve çıkanlar, oyun kaybolmasın diye “Baştan başla” düğmesine basana veya bu sitenin verilerini silene kadar tarayıcınızda (yerel depolama) kalır."]},
             {"titulo": "Etkinlik listeleri",
              "paragrafos": ["Etkinlik listelerinde (katılım, görevler ve kim ne getiriyor) yazdıklarınız yalnızca PDF'i oluşturmak için sunucuya gönderilir ve saklanmaz. Sayımlara yalnızca seçilen liste ve boş olup olmadığı girer."]},
+            {"titulo": "Masa planı",
+             "paragrafos": ["“Masa planı” sayfasında yapıştırdığınız adlar, yemeğin adı ve masalar yalnızca tarayıcınızda (yerel depolama) saklanır; “Hepsini sil” düğmesine basana ya da bu sitenin verilerini silene kadar. Bunları sunucumuza göndermeyiz ve istatistiklere girmez. Adlar oradan yalnızca yazdırırsanız çıkar. Bunlar başkalarının verileridir: yalnızca gerektiği sürece saklayın."]},
             {"titulo": "Haklarınız",
              "paragrafos": ["Erişim, düzeltme, silme ve itiraz hakkınız ile veri koruma otoritenize şikâyet hakkınız vardır (Portekiz'de CNPD, cnpd.pt). "
                             "Sizi tanımlayan veri saklamadığımız için pratikte erişilecek ya da silinecek az şey vardır; sorunuz varsa bize ulaşın."]},

@@ -67,6 +67,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Kod kreskowy na losie:** numer w Code 128, który czytnik wpisze za Ciebie, na wzorach z galerii i numerowanych etykietach. Nie zastępuje kodu QR do weryfikacji.
 - **Numerowane opaski:** numerowane etykiety mają rozmiar „Papierowa opaska” (19 × 256 mm, 10 na kartce A4), z pustym końcem na klej i dobrze widocznym numerem.
 - **[Listy na imprezę](/folhas-de-organizacao):** wypełnij na ekranie lub wydrukuj puste listy obecności, zadań i „kto co przynosi” jako PDF A4.
+- **Plan stołów:** w [planie stołów](/mapa-de-mesas) wklej imiona, rozsadź osoby i wydrukuj plan oraz listę. Ostrzega, gdy brakuje miejsc, a imiona zostają na Twoim urządzeniu.
 - **Zaproszenie na telefon i kalendarz:** w [plakacie na imprezę](/cartaz) pobierz kwadratowy lub pionowy obrazek i plik do kalendarza Google, Apple lub Outlook.
 - **Nazwisko na każdym losie:** otwórz arkusz w CSV i wybierz kolumnę oraz położenie: każdy wiersz to jeden los. Długie nazwiska się zmniejszają, nadmiar lub brak wierszy jest sygnalizowany, a lista nie jest zapisywana.
 

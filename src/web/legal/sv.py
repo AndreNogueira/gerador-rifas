@@ -73,6 +73,8 @@ TEXTOS = {
              "paragrafos": ["På sidan ”Bingobrickor” skickas orden och festens namn till servern bara för att göra pdf-filen och sparas inte där. I räkningarna ingår bara typen av bingo och ungefär hur många brickor det var (ett intervall). Dina val, orden och det som redan dragits stannar i din webbläsare (lokal lagring), så att spelet inte går förlorat, tills du trycker på ”Börja om” eller rensar webbplatsens data."]},
             {"titulo": "Listor för festen",
              "paragrafos": ["På festlistorna (närvaro, uppgifter och vem tar med vad) skickas det du skriver till servern bara för att skapa pdf-filen och sparas inte. I räkningen ingår bara vald lista och om den var tom."]},
+            {"titulo": "Bordsplacering",
+             "paragrafos": ["På sidan ”Bordsplacering” sparas namnen du klistrar in, middagens namn och borden bara i din webbläsare (lokal lagring), tills du trycker på ”Radera allt” eller rensar den här webbplatsens data. Vi skickar dem inte till vår server och de ingår inte i statistiken. Namnen lämnar webbläsaren bara om du skriver ut dem. Det är andras uppgifter: spara dem bara så länge det behövs."]},
             {"titulo": "Dina rättigheter",
              "paragrafos": ["Du har rätt till tillgång, rättelse, radering och invändning, och att klaga hos din dataskyddsmyndighet (i Portugal CNPD, cnpd.pt). "
                             "Eftersom vi inte sparar uppgifter som identifierar dig finns i praktiken lite att få del av eller radera; hör av dig om du undrar något."]},

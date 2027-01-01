@@ -73,6 +73,8 @@ TEXTOS = {
              "paragrafos": ["Pe pagina „Cartonașe de bingo”, cuvintele și numele petrecerii sunt trimise la server doar pentru a face PDF-ul și nu sunt păstrate acolo. În numărători intră doar tipul de bingo și câte cartonașe au fost, pe intervale. Alegerile, cuvintele și ce a ieșit deja rămân în browserul dumneavoastră (stocare locală), ca jocul să nu se piardă, până când apăsați „Reia de la început” sau ștergeți datele acestui site."]},
             {"titulo": "Liste pentru petrecere",
              "paragrafos": ["La listele pentru petrecere (prezență, sarcini și cine ce aduce), ce scrieți este trimis la server doar pentru a face PDF-ul și nu este păstrat. În numărători intră doar lista aleasă și dacă a fost goală."]},
+            {"titulo": "Plan de mese",
+             "paragrafos": ["Pe pagina „Plan de mese”, numele lipite, numele cinei și mesele sunt salvate doar în browserul dumneavoastră (stocare locală), până apăsați „Șterge tot” sau ștergeți datele acestui site. Nu le trimitem la serverul nostru și nu intră în statistici. Numele ies de acolo doar dacă le tipăriți. Sunt datele altor persoane: păstrați-le doar cât aveți nevoie."]},
             {"titulo": "Drepturile dvs.",
              "paragrafos": ["Aveți dreptul de acces, rectificare, ștergere și opoziție și de a depune o plângere la autoritatea dvs. pentru protecția datelor (în Portugalia, CNPD, cnpd.pt). "
                             "Deoarece nu păstrăm date care să vă identifice, în practică este puțin de consultat sau de șters; dacă aveți întrebări, contactați-ne."]},

@@ -86,6 +86,8 @@ TEXTOS = {
              "paragrafos": ["Na página «Cartões de bingo», as palavras e o nome da festa são enviados ao servidor só para fazer o PDF e não são guardados lá. Nas contagens entra apenas o tipo de bingo e quantos cartões foram, por intervalos. As escolhas, as palavras e o que já saiu no sorteio ficam no seu browser (armazenamento local), para o jogo não se perder, até carregar em «Recomeçar» ou limpar os dados deste site."]},
             {"titulo": "Folhas de organização",
              "paragrafos": ["Nas folhas de organização (presenças, tarefas e quem leva o quê), o que escrever é enviado ao servidor só para fazer o PDF e não é guardado. Nas contagens entra apenas a folha escolhida e se saiu em branco."]},
+            {"titulo": "Mapa de mesas",
+             "paragrafos": ["Na página «Mapa de mesas», os nomes que colar, o nome do jantar e as mesas ficam guardados só no seu browser (armazenamento local), até carregar em «Apagar tudo» ou limpar os dados deste site. Não os enviamos para o nosso servidor nem entram nas estatísticas. Os nomes só saem daí se os imprimir. São dados de outras pessoas: guarde-os só enquanto precisar."]},
             {"titulo": "Os seus direitos",
              "paragrafos": ["Tem direito de acesso, retificação, apagamento, oposição e de apresentar queixa à Comissão Nacional de Proteção de Dados (cnpd.pt). "
                             "Como não guardamos dados que o identifiquem, na prática há pouco a aceder ou apagar; se tiver dúvidas, fale connosco."]},

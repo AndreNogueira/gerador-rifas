@@ -73,6 +73,8 @@ TEXTOS = {
              "paragrafos": ["En la página «Cartones de bingo», las palabras y el nombre de la fiesta se envían al servidor solo para hacer el PDF y no se guardan allí. En los recuentos entra únicamente el tipo de bingo y cuántos cartones fueron, por intervalos. Las opciones, las palabras y lo que ya ha salido quedan en su navegador (almacenamiento local), para que el juego no se pierda, hasta que pulse «Empezar de nuevo» o borre los datos de este sitio."]},
             {"titulo": "Hojas de organización",
              "paragrafos": ["En las hojas de organización (asistencia, tareas y quién trae qué), lo que escriba se envía al servidor solo para hacer el PDF y no se guarda. En los recuentos entra solo la hoja elegida y si salió en blanco."]},
+            {"titulo": "Plano de mesas",
+             "paragrafos": ["En la página «Plano de mesas», los nombres que pegue, el nombre de la cena y las mesas se guardan solo en su navegador (almacenamiento local), hasta que pulse «Borrar todo» o borre los datos de este sitio. No los enviamos a nuestro servidor ni entran en las estadísticas. Los nombres solo salen de ahí si los imprime. Son datos de otras personas: guárdelos solo mientras los necesite."]},
             {"titulo": "Sus derechos",
              "paragrafos": ["Tiene derecho de acceso, rectificación, supresión y oposición, y a presentar una reclamación ante su autoridad de protección de datos (en Portugal, la CNPD, cnpd.pt). "
                             "Como no guardamos datos que lo identifiquen, en la práctica hay poco que consultar o borrar; si tiene dudas, hable con nosotros."]},
