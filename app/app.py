@@ -172,6 +172,8 @@ class App(ctk.CTk):
         self.v_digitos, self.v_max = ctk.StringVar(value="4"), ctk.StringVar(value="300")
         self.v_papel, self.v_margem = ctk.StringVar(value="A4"), ctk.StringVar(value=str(core.MARGEM_MM))
         self.v_porfolha = ctk.StringVar(value="")          # vazio = o maximo que couber
+        self.v_picotada = ctk.StringVar()                  # um id de core.picotadas.FORMATOS; «» = folha para cortar
+        self.v_desvio_x, self.v_desvio_y = ctk.StringVar(), ctk.StringVar()      # a correcao desta impressora, em mm
         # opcoes das janelas «Extras» (so da sessao; ver extras.py): series, cor, logotipo e marcas de corte
         self.v_prefixos, self.v_saltar = ctk.StringVar(), ctk.StringVar()
         self.v_cor_serie, self.v_marcas = tk.BooleanVar(value=False), tk.BooleanVar(value=False)
@@ -482,7 +484,15 @@ class App(ctk.CTk):
         self.f_folha = f                     # so aparece quando o template tem uma unica rifa
         ctk.CTkLabel(f, text=t("lay_info"), justify="left", anchor="w", wraplength=470, text_color=C["suave"],
                      font=ctk.CTkFont(FONTE, 12)).pack(fill="x", pady=(0, 6))
+        ctk.CTkLabel(f, text=t("web_picotada"), anchor="w", text_color=C["suave"], font=ctk.CTkFont(FONTE, 12)).pack(fill="x")
+        self.m_picotada = ctk.CTkOptionMenu(
+            f, values=list(self._rotulos_picotadas()), height=36, corner_radius=8, fg_color=C["campo"], button_color=C["borda"],
+            button_hover_color=C["suave"], text_color=C["texto"], dropdown_fg_color=C["cartao"], dropdown_text_color=C["texto"],
+            dropdown_hover_color=C["sel_menu"], font=ctk.CTkFont(FONTE, 13), dropdown_font=ctk.CTkFont(FONTE, 13),
+            command=lambda v: self.v_picotada.set(self._rotulos_picotadas()[v]))
+        self.m_picotada.pack(anchor="w", pady=(0, 6))
         g = ctk.CTkFrame(f, fg_color="transparent")
+        self.g_cortar = g
         g.pack(fill="x")
         rot = ((t("lay_papel"), None), (t("lay_margem"), self.v_margem), (t("lay_por_folha"), self.v_porfolha))
         for i, (txt, var) in enumerate(rot):
@@ -500,17 +510,61 @@ class App(ctk.CTk):
             else:
                 self._entrada(g, var, width=96 if i == 2 else 84).grid(
                     row=1, column=i, sticky="w", padx=(12, 0))
+        d = ctk.CTkFrame(f, fg_color="transparent")
+        self.g_desvio = d
+        for i, (chave, var) in enumerate((("web_desvio_x", self.v_desvio_x), ("web_desvio_y", self.v_desvio_y))):
+            ctk.CTkLabel(d, text=t(chave), text_color=C["suave"], font=ctk.CTkFont(FONTE, 12)).grid(row=0, column=i, sticky="w", padx=(12 * i, 0))
+            self._entrada(d, var, width=96).grid(row=1, column=i, sticky="w", padx=(12 * i, 0))
+        ctk.CTkLabel(d, text=t("web_desvio_dica"), justify="left", anchor="w", wraplength=470, text_color=C["suave"],
+                     font=ctk.CTkFont(FONTE, 12)).grid(row=2, column=0, columnspan=2, sticky="w", pady=(6, 4))
+        self.b_folha_teste = self._botao(d, t("web_folha_teste"), self._folha_de_teste, False, height=36, width=160)
+        self.b_folha_teste.grid(row=3, column=0, columnspan=2, sticky="w")
         self.l_folha = self._etiqueta(f)
         self.l_folha.pack(fill="x", pady=(6, 0))
-        for v in (self.v_margem, self.v_porfolha, self.v_marcas):
+        for v in (self.v_margem, self.v_porfolha, self.v_marcas, self.v_picotada, self.v_desvio_x, self.v_desvio_y):
             v.trace_add("write", lambda *_: self._recalcular_folha())
-        self.b_escolher_folha = [self.m_papel]
+        self.b_escolher_folha = [self.m_papel, self.m_picotada]
+        self._mostrar_picotada()
+
+    def _rotulos_picotadas(self) -> dict:
+        """O texto de cada opcao da lista de folhas picotadas (na lingua em vigor) -> o id do formato («» = para cortar)."""
+        return {t("web_picotada_nenhuma"): ""} | {core.picotadas.rotulo(i): i for i in core.picotadas.FORMATOS}
+
+    def _mostrar_picotada(self) -> None:
+        """Com folha picotada o papel, a margem e o numero por folha nao contam: no lugar deles vem o desvio e a pagina de teste."""
+        picotada = self.v_picotada.get()
+        self.m_picotada.set(next(r for r, i in self._rotulos_picotadas().items() if i == picotada))
+        mostrar, esconder = (self.g_desvio, self.g_cortar) if picotada else (self.g_cortar, self.g_desvio)
+        esconder.pack_forget()
+        if not mostrar.winfo_manager():
+            mostrar.pack(fill="x", after=self.m_picotada)
+
+    def _folha_de_teste(self) -> Path | None:
+        """#505: grava a pagina de teste da folha picotada escolhida (com a do verso, se ha texto no verso). O caminho, ou None."""
+        try:
+            dados = core.picotadas.pagina_de_teste(self.v_picotada.get(), core.picotadas.ler_desvio(self.v_desvio_x.get()),
+                                                   core.picotadas.ler_desvio(self.v_desvio_y.get()), i18n.atual(), bool(self.v_verso.get().strip()))
+        except core.ErroRifas as e:
+            messagebox.showwarning(t("app_nome"), str(e))
+            return None
+        p = filedialog.asksaveasfilename(title=t("win_guardar"), initialdir=self._dir_de(self.v_saida), initialfile="pagina-de-teste.pdf",
+                                         defaultextension=".pdf", filetypes=[(t("dlg_tipo_pdf"), "*.pdf"), (t("dlg_tipo_todos"), "*.*")])
+        if not p:
+            return None
+        try:
+            Path(p).write_bytes(dados)
+        except OSError as e:
+            messagebox.showerror(t("app_nome"), t("erro_inesperado", erro=e))
+            return None
+        self._set_estado("win_guardado", C["ok"], nome=Path(p).name)
+        return Path(p)
 
     def _recalcular_folha(self) -> None:
         """(Re)calcula como a rifa enche a folha com o papel, a margem e o numero por folha escolhidos."""
         info = self.info
         if not (hasattr(self, "f_folha") and self.f_folha.winfo_exists()):
             return
+        self._mostrar_picotada()
         if not core.escolha_folha.tem_folha(info):
             self.disp, self.st_folha = None, None
             self.f_folha.pack_forget()
@@ -519,7 +573,8 @@ class App(ctk.CTk):
         if not self.f_folha.winfo_ismapped():
             self.f_folha.pack(fill="x", padx=16, pady=(0, 11), after=self.l_template)
         try:
-            esc = core.escolha_folha.escolher_folha(info, self.v_papel.get(), self.v_margem.get(), self.v_porfolha.get(), self.v_marcas.get())
+            esc = core.escolha_folha.escolher_folha(info, self.v_papel.get(), self.v_margem.get(), self.v_porfolha.get(), self.v_marcas.get(),
+                                                   self.v_picotada.get(), self.v_desvio_x.get(), self.v_desvio_y.get())
             self.disp = esc.disp
             self.st_folha = ("ok", self.disp, esc.acima)
         except core.ErroRifas as e:
@@ -838,7 +893,7 @@ class App(ctk.CTk):
         pref = core.config.preferencias(self.cfg)
         for chave, var in (("algarismos", self.v_alg), ("saida", self.v_saida), ("inicio", self.v_inicio),
                            ("fim", self.v_fim), ("digitos", self.v_digitos), ("max", self.v_max),
-                           ("margem", self.v_margem)):
+                           ("margem", self.v_margem), ("picotada", self.v_picotada), ("desvio_x", self.v_desvio_x), ("desvio_y", self.v_desvio_y)):
             if chave in pref:
                 var.set(pref[chave])
         if "papel" in pref:
@@ -853,6 +908,7 @@ class App(ctk.CTk):
             lingua=i18n.atual(), tema=self.modo_tema, algarismos=self.v_alg.get(), saida=self.v_saida.get(),
             inicio=self.v_inicio.get(), fim=self.v_fim.get(), digitos=self.v_digitos.get(), max_ficheiro=self.v_max.get(),
             modo=self.modo, papel=self.v_papel.get(), margem=self.v_margem.get(),
+            picotada=self.v_picotada.get(), desvio_x=self.v_desvio_x.get(), desvio_y=self.v_desvio_y.get(),
             visual=self.visual if self.visual != "auto" else ""))
 
     def _fechar(self) -> None:
@@ -1130,7 +1186,7 @@ class App(ctk.CTk):
         return {"inicio": self.v_inicio.get(), "fim": self.v_fim.get(), "digitos": self.v_digitos.get(), "max_ficheiro": self.v_max.get(), "modo": self.modo,
                 "papel": self.v_papel.get(), "margem": self.v_margem.get(), "porfolha": self.v_porfolha.get(), "nome": self.v_nome.get(),
                 "prefixos": self.v_prefixos.get(), "saltar": self.v_saltar.get(), "cor_serie": bool(self.v_cor_serie.get()), "marcas": bool(self.v_marcas.get()),
-                "por_pilha": bool(self.v_por_pilha.get()), "passo": self.v_passo.get(), "sufixo": self.v_sufixo.get(), "verso": self.v_verso.get(),
+                "por_pilha": bool(self.v_por_pilha.get()), "passo": self.v_passo.get(), "sufixo": self.v_sufixo.get(), "verso": self.v_verso.get(), "picotada": self.v_picotada.get(),
                 "cor_numeros": self.v_cor_numeros.get(), "logo_pos": self.v_logo_pos.get(), "logo_tam": self.v_logo_tam.get()}
 
     def _guardar_pedido(self) -> Path | None:
@@ -1183,6 +1239,7 @@ class App(ctk.CTk):
         self.v_passo.set(c.get("passo", "1"))              # idem: de 1 em 1 e sem sufixo
         self.v_sufixo.set(c.get("sufixo", ""))
         self.v_verso.set(c.get("verso", ""))
+        self.v_picotada.set(c.get("picotada", ""))         # um pedido anterior e para cortar; o desvio e desta impressora e nao muda
         if "papel" in c:
             self.v_papel.set(c["papel"])
             if hasattr(self, "m_papel") and self.m_papel.winfo_exists():
@@ -1212,7 +1269,7 @@ class App(ctk.CTk):
     def _usar_guardado(self, g: core.guardados_armazem.GuardadoComCaminhos) -> None:
         """Repoe um guardado: os campos, o modelo e os algarismos dele. A pasta de destino fica; o logotipo sai (nao faz parte do guardado)."""
         # um guardado anterior a estas opcoes e folha a folha, de 1 em 1, sem sufixo e sem verso, esteja a janela como estiver
-        antigas = {"por_pilha": False, "passo": "1", "sufixo": "", "verso": ""}
+        antigas = {"por_pilha": False, "passo": "1", "sufixo": "", "verso": "", "picotada": ""}
         campos, saida = {**self._campos_do_pedido(), **antigas, **core.guardados_armazem.para_pedido(g)}, self.v_saida.get()
         self._limpar_tudo()
         self.v_saida.set(saida)

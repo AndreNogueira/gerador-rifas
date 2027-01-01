@@ -62,6 +62,7 @@
 - **Lottkvitto som bild:** i meddelandet till köparen kan du göra en bild med lotteriets namn, numret och dragningsdatumet att dela eller ladda ned. Utan köparens namn och pris, och med uppgiften att den inte ersätter papperslotten.
 - **Dra namn:** klistra in en namnlista i [dragningen](/sorteio) och snurra hjulet, eller se namnen rulla förbi om listan är lång. Du kan ta bort dem som redan dragits, och namnen lämnar inte enheten om du inte ber om det.
 - **[Bingobrickor och dragning](/cartoes-de-bingo):** brickor med 75 eller 90 nummer, eller med ord, alla olika och i en enda pdf. Dra numren i helskärm, med röst, och kontrollera vinnarens bricka. Inga penningbelopp.
+- **Färdigperforerade ark:** välj format efter mått, skriv ut testsidan och rätta till skrivarens förskjutning: varje lott hamnar på sitt kort.
 
 ### Förbättrat
 - **Handledning och Hjälp slogs samman** till ett enda avsnitt.

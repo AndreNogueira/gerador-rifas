@@ -34,6 +34,7 @@ export interface OpcoesGuardado {
   // só nos guardados mais recentes: num antigo, sem eles, estes campos do formulário ficam como estão
   porfolha?: string;
   marcas?: string;
+  picotada?: string; // falta num guardado antigo, que é «para cortar»
   logo_posicao?: string;
   logo_tamanho?: string;
   qr?: string;
@@ -64,6 +65,7 @@ const CAMPO = {
   verso: "verso",
   porfolha: "porfolha",
   marcas: "marcas",
+  picotada: "picotada",
   logo_posicao: "logo_posicao",
   logo_tamanho: "logo_tamanho",
   qr: "qr",
@@ -217,6 +219,7 @@ export function camposDasOpcoes(o: OpcoesGuardado): Partial<Campos> {
   campos.passo ??= "1";
   campos.sufixo ??= "";
   campos.verso ??= "";
+  campos.picotada ??= "";
   campos.por_pilha ??= ""; // anterior à ordem dos números: folha a folha, esteja o formulário como estiver
   return campos as Partial<Campos>;
 }

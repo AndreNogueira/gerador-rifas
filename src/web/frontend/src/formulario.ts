@@ -7,6 +7,14 @@ import { galeriaNoEndereco, semPrefixo } from "./rota";
 
 export const PAPEIS = ["A4", "A3", "A5", "Letter", "Legal"] as const;
 
+/** As folhas já picotadas (`core.picotadas.FORMATOS`): medidas do cartão em mm e quantos leva a folha. */
+export const PICOTADAS = [
+  { id: "a4-85x54", w: 85, h: 54, n: 10, papel: "A4", talao: false },
+  { id: "a4-148x105", w: 148.5, h: 105, n: 4, papel: "A4", talao: false },
+  { id: "carta-140x43", w: 139.7, h: 43.2, n: 10, papel: "Letter", talao: true },
+  { id: "carta-51x89", w: 50.8, h: 88.9, n: 10, papel: "Letter", talao: false },
+] as const;
+
 /** Carateres do texto do verso (`core.verso.MAX_TEXTO`). */
 export const MAX_VERSO = 600;
 
@@ -29,6 +37,9 @@ export const PADRAO: Campos = {
   cor_serie: "",
   por_pilha: "",
   marcas: "",
+  picotada: "",
+  desvio_x: "",
+  desvio_y: "",
   logo_posicao: "",
   logo_tamanho: "25",
   cor_numeros: "",
@@ -41,7 +52,17 @@ export const PADRAO: Campos = {
 };
 
 // O que se lembra entre visitas. NUNCA o nome dos ficheiros (cada rifa tem o seu) nem os algarismos/folha (vêm do template).
-const LEMBRAR = ["inicio", "fim", "modo", "max_ficheiro", "papel", "margem"] as const;
+const LEMBRAR = [
+  "inicio",
+  "fim",
+  "modo",
+  "max_ficheiro",
+  "papel",
+  "margem",
+  "picotada",
+  "desvio_x",
+  "desvio_y",
+] as const;
 const CHAVE = "rifas.campos";
 
 function lembrados(): Partial<Campos> {
@@ -104,6 +125,7 @@ const NA_LIGACAO = {
   ps: "passo",
   suf: "sufixo",
   mc: "marcas",
+  pc: "picotada",
   cn: "cor_numeros",
   qr: "qr",
   qi: "qr_id",
@@ -151,6 +173,8 @@ export function camposDaLigacao(pesquisa: string, ancora = ""): Partial<Campos> 
   if (p.get("cor") === "1") saida.cor_serie = "1";
   if (p.get("pi") === "1") saida.por_pilha = "1";
   if (p.get("mc") === "1") saida.marcas = "1";
+  const picotada = p.get("pc");
+  if (picotada && PICOTADAS.some((f) => f.id === picotada)) saida.picotada = picotada;
   if (p.get("qr") === "1") {
     saida.qr = "1";
     const qi = p.get("qi"); // a mesma rifa leva o mesmo identificador; uma ligação antiga não o traz e fica sem ele
@@ -300,7 +324,8 @@ export function useFormulario(
     porRepor.current = false;
     aEspera.current = {};
     visto.current = "";
-    setCampos({ ...PADRAO });
+    // o desvio é da impressora deste aparelho (#505): não se apaga com o resto
+    setCampos((c) => ({ ...PADRAO, desvio_x: c.desvio_x, desvio_y: c.desvio_y }));
   }, []);
   return { campos, calculo, mudar, repor, reiniciar };
 }

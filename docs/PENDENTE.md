@@ -24,6 +24,8 @@ a fase:
 | Vídeos da **folha de entrega dos blocos** (#499), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (o tópico `tut_f_entrega_*` já está traduzido); a janela `app/extras.py::FolhaDeEntrega` falta provar num Windows com ecrã (`teste_extras.py`) | **bloqueado**: chave do bucket (`docs/ASSETS.md`) e, no Windows, ecrã. Cenas: `cena_entrega` em `fazer_videos_windows.py` e a do site mais abaixo | #499 |
 | Vídeos de **sortear só os bilhetes vendidos** (#500), site e Windows, e o registo `lista_sorteio` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket e, para o de Windows, um ecrã. A cena do site está mais abaixo; a de Windows está por escrever | #500 |
 | Vídeos do **texto no verso do bilhete** (#504), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (o tópico `tut_f_verso_*` já está traduzido); a caixa «Texto do verso» de `app/extras.py::Opcoes` falta provar num Windows com ecrã (`teste_extras.py`) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_verso` em `fazer_videos_windows.py` e a do site mais abaixo | #504 |
+| Vídeos das **folhas já picotadas** (#505), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (o tópico `tut_f_picotadas_*` já está traduzido); a lista, o desvio e o botão «Página de teste» na app Windows falta prová-los num Windows com ecrã (`teste_extras.py`) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_picotadas` em `fazer_videos_windows.py` e a do site mais abaixo | #505 |
+| **Prova em papel** das folhas picotadas (#505): imprimir a página de teste e um lote numa folha de cada formato, confirmar o desvio na frente e no verso | **pelo dono**: precisa de impressora e das folhas | #505 |
 | Vídeos de **numerar de 2 em 2 e sufixo** (#503), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (sem ele o tópico, já traduzido, não aparece no tutorial) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_passo` em `fazer_videos_windows.py` e a do site mais abaixo | #503 |
 | Vídeo do **quadro de números** (#502), só do site, e o registo `quadro` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #502 |
 | Vídeo do **comprovativo do bilhete em imagem** (#508), só do site, e o registo `comprovativo` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está no fim deste documento. Na app Windows não existe (a mensagem para o comprador, B11.7, também não) | #508 |
@@ -264,6 +266,28 @@ Entra na lista `CENAS`, depois da das séries, no mesmo commit que os vídeos `w
       await clicar(page, page.getByTestId("previa"));
       await expect(page.getByTestId("titulo-visor")).toContainText("0001");
       await legenda(page, T("Depois de cada folha vem a do verso: imprima dos dois lados", "Each sheet is followed by its back: print on both sides"), 3600);
+    },
+  },
+```
+
+## Cena do vídeo das folhas picotadas (#505), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, no mesmo commit que os vídeos `web_picotadas_pt.mp4`/`web_picotadas_en.mp4` e que a
+`Funcionalidade("picotadas", …)`, pela mesma razão que a da cartela.
+
+```ts
+  {
+    id: "picotadas",
+    template: UMA_RIFA,
+    rodar: async (page, T) => {
+      await legenda(page, T("Folhas já picotadas", "Pre-perforated sheets"));
+      await page.getByTestId("picotada").selectOption("a4-85x54");
+      await legenda(page, T("Escolha o formato pelas medidas", "Pick the format by its size"), 2000);
+      await escrever(page, page.getByTestId("desvio_x"), "1,5");
+      await legenda(page, T("Imprima a página de teste e escreva quanto desviar", "Print the test page and type how far to shift"), 2400);
+      await clicar(page, page.getByTestId("previa"));
+      await expect(page.getByTestId("titulo-visor")).toContainText("0001");
+      await legenda(page, T("Cada rifa cai no seu cartão", "Each ticket lands on its card"), 3600);
     },
   },
 ```

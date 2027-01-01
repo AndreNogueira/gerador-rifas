@@ -74,6 +74,7 @@ class Pedido:
     tamanho: str    # formato de papel (p.ex. "A4"), so no modo folha; vazio = conforme o modelo carregado
     cor: bool       # True = o lote e a cores (`a_cores`); False = so a preto
     marcas: bool    # True = a folha tem marcas de corte impressas; False = corte reto pela grelha
+    picotada: bool = False    # True = folha ja picotada (core.picotadas): nao se corta
 
 
 def quantidade_e_paginas(tr: Trabalho, n: int) -> tuple:
@@ -146,7 +147,8 @@ def gerar(p: Pedido, rotulos: dict) -> bytes:
         *(((rotulos["frente_verso"], rotulos["verso"]),) if rotulos.get("verso") else ()),
         (rotulos["picote"], (rotulos["sim"], rotulos["nao"])),
         (rotulos["blocos"], rotulos["blocos_valor"]),
-        (rotulos["acabamento"], rotulos["acabamento_marcas"] if p.marcas else rotulos["acabamento_reto"]),
+        (rotulos["acabamento"], rotulos["acabamento_picotada"] if p.picotada else
+         rotulos["acabamento_marcas"] if p.marcas else rotulos["acabamento_reto"]),
     )
     for rotulo, valor in linhas:
         c.setStrokeColorRGB(*d.destaque)

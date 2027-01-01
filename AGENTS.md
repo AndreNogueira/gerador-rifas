@@ -203,6 +203,8 @@ src/core/    lógica pura, SEM UI nem Windows (usado pela app Windows e pela web
   series.py         M1: prefixos/séries (Helvetica-Bold /FB, só letras e . - /, sem algarismos), sufixo (as mesmas regras, um só para todas as séries), passo («de quanto em quanto»), saltar números, cor por série, planear_partes
   verso.py          #504: texto do verso (regras, contactos): parte de cada bilhete onde se escreve (sem o talão), letra que cabe (6 a 11 pt; nunca corta: err_verso_*), espelho pela margem comprida; desenhado por `motor.Documento._adicionar_verso`
   controlo.py       M2: CSV (UTF-8 com BOM, «;», sem fórmulas) e controlo de vendas e folha de entrega dos blocos aos vendedores (#499, deitada) PDF (Helvetica WinAnsi; letras de core/letras.py para as de fora, p. ex. russo, grego ou chinês; hindi/árabe/hebraico saem em inglês); rotas web/rotas_listas.py
+  picotadas.py      #505: folhas já picotadas (formatos por medidas, cada um do modelo publicado pelo fabricante, URL no código), desvio da impressora
+                    (igual na frente e no verso) e página de teste; a lista do site é `formulario.PICOTADAS` (um teste confere-as)
   escolha_folha.py  papel/margem/rifas por folha; (M3) Disposicao.marcas (margem ≥ 3 mm → err_marcas), espacos=True até ESPACO_MAX_MM, Documento._ops_marcas
   galeria.py        M4: desenhos de rifa com talão (Bosque, Quermesse, Natal, Gala…; lista em `DESENHOS`, contagem conferida no próprio módulo e em tests/test_galeria.py) via reportlab + core/letras.py (Vera/DejaVu/Noto Sans; sem hindi/árabe/hebraico: docs/LETRAS.md)
   editor.py         X1: Desenho (retângulo/linha/texto/número em pt, y para baixo) -> PDF; valida letras, 0001 1x/2x, recusa 0 + ≥2 algarismos (err_editor_digitos); web/rotas_editor.py + Editor.tsx

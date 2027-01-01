@@ -64,6 +64,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Comprovativo do bilhete em imagem:** na mensagem para o comprador, faça uma imagem com o nome da rifa, o número e a data do sorteio, para partilhar ou descarregar. Sem o nome do comprador nem preço, e avisa que não substitui o bilhete em papel.
 - **Sortear nomes:** no [sorteio](/sorteio), cole uma lista de nomes e rode a roleta, ou veja os nomes a passar se a lista for longa. Pode tirar quem já saiu, e os nomes não saem do seu aparelho sem o pedir.
 - **[Cartões de bingo e sorteador](/cartoes-de-bingo):** cartões de 75 ou 90 números, ou com palavras, todos diferentes e num só PDF. No dia, tire os números em ecrã inteiro, com voz, e confira o cartão de quem ganhou. Sem valores em dinheiro.
+- **Folhas já picotadas:** escolha o formato pelas medidas, imprima a página de teste e acerte o desvio da impressora: cada rifa cai no seu cartão.
 
 ### Melhorado
 - **Tutorial e Ajuda unificados** numa só secção coerente, mais fácil de navegar.

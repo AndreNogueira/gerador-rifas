@@ -62,6 +62,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Dovada biletului ca imagine:** în mesajul pentru cumpărător, creați o imagine cu numele tombolei, numărul și data tragerii, de partajat sau descărcat. Fără numele cumpărătorului sau preț, cu precizarea că nu înlocuiește biletul pe hârtie.
 - **Tragere la sorți cu nume:** la [tragere](/sorteio), lipiți o listă de nume și învârtiți roata sau priviți numele trecând, dacă lista este lungă. Puteți scoate numele deja extrase, iar ele nu părăsesc dispozitivul fără cererea dumneavoastră.
 - **[Cartonașe de bingo și extragere](/cartoes-de-bingo):** cartonașe cu 75 sau 90 de numere, ori cu cuvinte, toate diferite, într-un singur PDF. În ziua petrecerii, extrageți numerele pe tot ecranul, cu voce, și verificați cartonașul câștigător. Fără sume de bani.
+- **Foi perforate:** alegeți formatul după dimensiuni, tipăriți pagina de probă și corectați decalajul imprimantei: fiecare bilet cade pe cartonașul lui.
 
 ### Îmbunătățit
 - **Tutorial și Ajutor unificate** într-o singură secțiune.

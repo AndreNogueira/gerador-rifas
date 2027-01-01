@@ -62,6 +62,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Comprovant del bitllet en imatge:** al missatge per al comprador, feu una imatge amb el nom de la rifa, el número i la data del sorteig, per compartir o baixar. Sense el nom del comprador ni el preu, i avisa que no substitueix el bitllet en paper.
 - **Sortejar noms:** al [sorteig](/sorteio), enganxeu una llista de noms i feu girar la ruleta, o mireu com passen els noms si la llista és llarga. Podeu treure qui ja ha sortit, i els noms no surten del dispositiu si no ho demaneu.
 - **[Cartrons de bingo i sorteig](/cartoes-de-bingo):** cartrons de 75 o 90 números, o amb paraules, tots diferents i en un sol PDF. El dia de la festa, traieu els números a pantalla completa, amb veu, i comproveu el cartró guanyador. Sense quantitats de diners.
+- **Fulls precoupats:** trieu el format per les mides, imprimiu la pàgina de prova i corregiu la desviació de la impressora: cada butlleta cau a la seva targeta.
 
 ### Millorat
 - **Tutorial i Ajuda unificats** en una sola secció.

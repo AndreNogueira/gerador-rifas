@@ -52,12 +52,13 @@ class Guardado:
     por_pilha: str | None = None    # a excecao: sem ele, quem o usa repoe «folha a folha» (a ordem de hoje), nunca a que estiver no formulario
     passo: str | None = None        # idem: sem eles, de 1 em 1 e sem sufixo
     sufixo: str | None = None
+    picotada: str | None = None     # um id de core.picotadas.FORMATOS; o desvio nao se guarda (e da impressora)
     verso: str | None = None        # idem: sem ele, sem verso. Nunca vai no codigo do servidor (`web.modelos.GuardadoCampos`): pode ter contactos
     atualizado_em: int = 0          # epoch segundos (UTC); quem chama decide a hora
 
 
 OPCOES = ("inicio", "fim", "digitos", "modo", "por_ficheiro", "papel", "margem", "prefixos", "saltar", "cor_serie", "cor_numeros", "nome_saida")
-OPCOES_RECENTES = ("porfolha", "marcas", "logo_posicao", "logo_tamanho", "qr", "qr_posicao", "qr_tamanho", "qr_id", "assinatura", "preco", "por_pilha", "passo", "sufixo", "verso")      # as que podem ser None
+OPCOES_RECENTES = ("porfolha", "marcas", "logo_posicao", "logo_tamanho", "qr", "qr_posicao", "qr_tamanho", "qr_id", "assinatura", "preco", "por_pilha", "passo", "sufixo", "verso", "picotada")      # as que podem ser None
 
 
 def validar_nome(nome: str) -> str:

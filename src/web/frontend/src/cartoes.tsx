@@ -1,9 +1,19 @@
 import { type ReactNode, type RefObject, useEffect, useRef, useState } from "react";
-import type { Calculo, Campos, Cor, Ficheiro, Sessao } from "./api";
+import {
+  api,
+  type Calculo,
+  type Campos,
+  type Cor,
+  ErroApi,
+  ErroRede,
+  type Ficheiro,
+  type Sessao,
+} from "./api";
+import { guardarBlob } from "./descarga";
 import { EtiquetasNumeradas } from "./EtiquetasNumeradas";
-import { MAX_VERSO, PAPEIS } from "./formulario";
+import { MAX_VERSO, PAPEIS, PICOTADAS } from "./formulario";
 import { Galeria } from "./Galeria";
-import { useI18n } from "./i18n";
+import { localeDe, useI18n } from "./i18n";
 import { Icone, type NomeIcone } from "./icones";
 import { MarcaPropria } from "./MarcaPropria";
 import { Ligacao } from "./rota";
@@ -174,7 +184,7 @@ export function CartaoTemplate({
   mudar: (c: keyof Campos, v: string) => void;
   aoEscolher: (f: File) => void;
 }) {
-  const { t } = useI18n();
+  const { t, lingua } = useI18n();
   const ficheiro = sessao?.template;
   const folha = sessao?.info?.tem_folha ? calculo?.folha : null;
   return (
@@ -225,49 +235,81 @@ export function CartaoTemplate({
       {sessao?.info?.tem_folha && (
         <div className="folha">
           <p className="suave">{t("lay_info")}</p>
-          <div className="linha">
-            <label>
-              {t("lay_papel")}
-              <select
-                value={campos.papel}
-                onChange={(e) => mudar("papel", e.target.value)}
-                data-testid="papel"
-              >
-                {PAPEIS.map((p) => (
-                  <option key={p} value={p}>
-                    {p}
-                  </option>
-                ))}
-              </select>
-            </label>
-            <label>
-              {t("lay_margem")}
-              <input
-                value={campos.margem}
-                onChange={(e) => mudar("margem", e.target.value)}
-                inputMode="numeric"
-                data-testid="margem"
-              />
-            </label>
-            <label>
-              {t("lay_por_folha")}
-              <input
-                value={campos.porfolha}
-                onChange={(e) => mudar("porfolha", e.target.value)}
-                inputMode="numeric"
-                data-testid="porfolha"
-              />
-            </label>
-          </div>
-          <label className="opcao">
-            <input
-              type="checkbox"
-              checked={campos.marcas === "1"}
-              onChange={(e) => mudar("marcas", e.target.checked ? "1" : "")}
-              data-testid="marcas"
-            />
-            {t("web_marcas")}
+          <label>
+            {t("web_picotada")}
+            <select
+              value={campos.picotada}
+              onChange={(e) => mudar("picotada", e.target.value)}
+              data-testid="picotada"
+            >
+              <option value="">{t("web_picotada_nenhuma")}</option>
+              {PICOTADAS.map((f) => (
+                <option key={f.id} value={f.id}>
+                  {t("web_picotada_formato", {
+                    w: f.w.toLocaleString(localeDe(lingua)),
+                    h: f.h.toLocaleString(localeDe(lingua)),
+                    n: f.n,
+                    papel: f.papel,
+                  })}
+                  {f.talao ? ` · ${t("web_picotada_talao")}` : ""}
+                </option>
+              ))}
+            </select>
           </label>
+          {campos.picotada ? (
+            <Desvio
+              id={sessao.sessao}
+              campos={campos}
+              mudar={mudar}
+              bloqueado={bloqueado || Boolean(folha?.erro)}
+            />
+          ) : (
+            <>
+              <div className="linha">
+                <label>
+                  {t("lay_papel")}
+                  <select
+                    value={campos.papel}
+                    onChange={(e) => mudar("papel", e.target.value)}
+                    data-testid="papel"
+                  >
+                    {PAPEIS.map((p) => (
+                      <option key={p} value={p}>
+                        {p}
+                      </option>
+                    ))}
+                  </select>
+                </label>
+                <label>
+                  {t("lay_margem")}
+                  <input
+                    value={campos.margem}
+                    onChange={(e) => mudar("margem", e.target.value)}
+                    inputMode="numeric"
+                    data-testid="margem"
+                  />
+                </label>
+                <label>
+                  {t("lay_por_folha")}
+                  <input
+                    value={campos.porfolha}
+                    onChange={(e) => mudar("porfolha", e.target.value)}
+                    inputMode="numeric"
+                    data-testid="porfolha"
+                  />
+                </label>
+              </div>
+              <label className="opcao">
+                <input
+                  type="checkbox"
+                  checked={campos.marcas === "1"}
+                  onChange={(e) => mudar("marcas", e.target.checked ? "1" : "")}
+                  data-testid="marcas"
+                />
+                {t("web_marcas")}
+              </label>
+            </>
+          )}
           {folha && (
             <Estado cor={folha.erro ? "erro" : folha.aviso ? "aviso" : "suave"} testid="texto-folha">
               {folha.texto}
@@ -276,6 +318,67 @@ export function CartaoTemplate({
         </div>
       )}
     </Cartao>
+  );
+}
+
+/** #505: o desvio da impressora e a página de teste da folha picotada. */
+function Desvio({
+  id,
+  campos,
+  mudar,
+  bloqueado,
+}: {
+  id: string;
+  campos: Campos;
+  mudar: (c: keyof Campos, v: string) => void;
+  bloqueado: boolean;
+}) {
+  const { t } = useI18n();
+  const [erro, setErro] = useState("");
+  const descarregar = async () => {
+    setErro("");
+    try {
+      guardarBlob(await api.folhaDeTestePdf(id, campos), "pagina-de-teste.pdf");
+    } catch (e) {
+      if (e instanceof ErroApi) setErro(e.message);
+      else if (e instanceof ErroRede) setErro(t("web_erro_rede"));
+      else throw e;
+    }
+  };
+  return (
+    <>
+      <div className="linha">
+        {(["desvio_x", "desvio_y"] as const).map((k) => (
+          <label key={k}>
+            {t(`web_${k}`)}
+            {/* sem `inputMode`: o teclado numérico do telemóvel não tem o sinal de menos */}
+            <input
+              value={campos[k]}
+              onChange={(e) => mudar(k, e.target.value)}
+              placeholder="0"
+              maxLength={8}
+              data-testid={k}
+            />
+          </label>
+        ))}
+      </div>
+      <p className="suave dica">{t("web_desvio_dica")}</p>
+      <button
+        type="button"
+        className="texto"
+        disabled={bloqueado}
+        onClick={() => void descarregar()}
+        data-testid="folha-de-teste"
+      >
+        <Icone nome="descarregar" />
+        {t("web_folha_teste")}
+      </button>
+      {erro && (
+        <Estado cor="erro" testid="erro-folha-de-teste">
+          {erro}
+        </Estado>
+      )}
+    </>
   );
 }
 

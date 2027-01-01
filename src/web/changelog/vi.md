@@ -62,6 +62,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Biên nhận vé dạng ảnh:** trong tin nhắn cho người mua, tạo ảnh có tên đợt xổ số, số vé và ngày quay, để chia sẻ hoặc tải xuống. Không có tên người mua hay giá, và ghi rõ không thay thế vé giấy.
 - **Bốc thăm tên:** tại [bốc thăm](/sorteio), dán danh sách tên rồi quay vòng quay, hoặc xem các tên chạy qua nếu danh sách dài. Bạn có thể bỏ những người đã được bốc, và tên không rời khỏi thiết bị nếu bạn không yêu cầu.
 - **[Phiếu bingo và bốc số](/cartoes-de-bingo):** phiếu 75 hoặc 90 số, hoặc với từ, không phiếu nào giống nhau, trong một tệp PDF. Ngày hội, bốc số toàn màn hình, có giọng đọc, và kiểm tra phiếu thắng. Không có số tiền nào.
+- **Giấy đục lỗ sẵn:** chọn định dạng theo kích thước, in trang thử và chỉnh độ lệch của máy in: mỗi vé nằm đúng trên thẻ của nó.
 
 ### Đã cải thiện
 - **Hướng dẫn và Trợ giúp hợp nhất** thành một mục.

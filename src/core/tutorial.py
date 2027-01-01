@@ -130,6 +130,10 @@ FUNCIONALIDADES = (
     # 22 linguas, mas so entra aqui com os videos gravados E publicados (docs/ASSETS.md: precisa da chave do bucket).
     # Ao gravar: Funcionalidade("verso", PLATAFORMAS, "web_verso", ("win_m_extras", "win_opcoes")) - ou so ("web",) enquanto faltar o de
     # Windows -, a cena de docs/PENDENTE.md em e2e/videos.spec.ts e `cena_verso` em CENAS (app/testes/fazer_videos_windows.py).
+    # #505: as folhas ja picotadas existem no site (passo «Template», com um modelo de uma rifa) e na app Windows (no mesmo cartao, `app/app.py`), com o
+    # topico `tut_f_picotadas_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados (docs/ASSETS.md: precisa da chave do bucket).
+    # Ao gravar: Funcionalidade("picotadas", PLATAFORMAS, "web_picotada", ("c1_titulo", "web_picotada")) - ou so ("web",) enquanto faltar o de
+    # Windows -, a cena de docs/PENDENTE.md em e2e/videos.spec.ts e `cena_picotadas` em CENAS (app/testes/fazer_videos_windows.py).
     # #503: contar de N em N e sufixo existem no site (passo «Numeros») e na app Windows (menu «Extras», `app/extras.py::Opcoes`), com o topico
     # `tut_f_passo_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados (docs/ASSETS.md: precisa da chave do bucket).
     # Ao gravar: Funcionalidade("passo", PLATAFORMAS, "web_passo", ("win_m_extras", "win_opcoes")) - ou so ("web",) enquanto faltar o de

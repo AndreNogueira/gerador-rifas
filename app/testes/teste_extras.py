@@ -108,6 +108,13 @@ a.v_inicio.set("1"); a.v_fim.set("20"); a.v_digitos.set("4"); a.v_max.set("300")
 a.v_prefixos.set(""); a.v_saltar.set(""); a.v_cor_serie.set(False); a.v_marcas.set(False); a.v_por_pilha.set(False); a.v_cor_numeros.set(""); a._set_modo("varios")
 a.v_passo.set("1"); a.v_sufixo.set(""); a.v_verso.set("")
 
+# --- folha ja picotada (#505): a lista, o desvio e a pagina de teste
+teste = SAIDA / "teste.pdf"
+filedialog.asksaveasfilename = lambda **k: str(teste)
+a.v_picotada.set("a4-85x54"); a.v_desvio_x.set("1,5")
+ok(a._folha_de_teste() == teste and teste.read_bytes().startswith(b"%PDF"), "«Página de teste» escreve o PDF da folha picotada")
+a.v_picotada.set(""); a.v_desvio_x.set("")
+
 # --- janela das opcoes
 a._abrir_extra("opcoes", extras.Opcoes)
 pump(0.6)

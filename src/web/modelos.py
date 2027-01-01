@@ -103,6 +103,9 @@ class Campos(BaseModel):
     sufixo: str = Field("", max_length=20)         # «-A»: texto depois dos algarismos, o mesmo em todas as series
     verso: str = Field("", max_length=600)         # o texto do verso de cada bilhete (core.verso); e da pessoa: nunca em registos nem metricas
     marcas: str = Field("", max_length=1)          # «1» = marcas de corte nas margens da folha (so templates de uma rifa)
+    picotada: str = Field("", max_length=20)       # um id de core.picotadas.FORMATOS; vazio = folha para cortar
+    desvio_x: str = Field("", max_length=8)        # correcao da impressora em mm (so com folha picotada)
+    desvio_y: str = Field("", max_length=8)
     logo_posicao: str = Field("", max_length=2)    # onde fica o logotipo em cada rifa: se | sd | ie | id; vazio = um sitio livre (core.lugares)
     logo_tamanho: str = Field("25", max_length=3)  # altura do logotipo em % da rifa (10 a 40)
     cor_numeros: str = Field("", max_length=7)     # «#RRGGBB»: a cor dos numeros (vazio = a do template)
@@ -195,6 +198,7 @@ class GuardadoCampos(BaseModel):
     nome_saida: str = Field("", max_length=200)
     porfolha: str | None = Field(None, max_length=20)      # daqui para baixo, None = um guardado antigo, que ainda nao tinha o campo
     marcas: str | None = Field(None, max_length=1)
+    picotada: str | None = Field(None, max_length=20)       # o desvio nao se guarda: e da impressora de cada aparelho
     logo_posicao: str | None = Field(None, max_length=2)
     logo_tamanho: str | None = Field(None, max_length=3)
     qr: str | None = Field(None, max_length=1)

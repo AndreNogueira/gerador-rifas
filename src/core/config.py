@@ -14,6 +14,7 @@ import os
 from pathlib import Path
 
 from .motor import PAPEIS
+from .picotadas import FORMATOS
 from . import tema
 
 ENV_DADOS = "RIFAS_DADOS"            # variavel de ambiente: pasta onde se guarda o config.json
@@ -21,7 +22,7 @@ NOME_CONFIG = "config.json"
 MODOS = ("varios", "unico")
 VISUAIS_CONFIG = ("auto", *tema.VISUAIS)           # o visual da app Windows (ver core.tema)
 # campos de texto guardados tal e qual (chave do config.json == chave devolvida por preferencias())
-CAMPOS_DE_TEXTO = ("algarismos", "saida", "inicio", "fim", "digitos", "max", "margem")
+CAMPOS_DE_TEXTO = ("algarismos", "saida", "inicio", "fim", "digitos", "max", "margem", "desvio_x", "desvio_y")
 
 
 def pasta_de_dados(por_defeito: Path | None = None) -> Path:
@@ -64,6 +65,8 @@ def preferencias(cfg: dict, caminhos: bool = True) -> dict:
         saida["visual"] = cfg["visual"]
     if cfg.get("papel") in tuple(PAPEIS):         # tuplo: num dicionario, uma lista ou um objeto dava TypeError
         saida["papel"] = cfg["papel"]
+    if cfg.get("picotada") in tuple(FORMATOS):
+        saida["picotada"] = cfg["picotada"]
     if cfg.get("modo") in MODOS:
         saida["modo"] = cfg["modo"]
     if saida.get("algarismos") and not Path(saida["algarismos"]).exists():
@@ -75,10 +78,11 @@ def preferencias(cfg: dict, caminhos: bool = True) -> dict:
 
 
 def para_gravar(lingua: str, tema: str, algarismos: str, saida: str, inicio: str, fim: str, digitos: str, max_ficheiro: str,
-                modo: str, papel: str, margem: str, visual: str = "") -> dict:
+                modo: str, papel: str, margem: str, visual: str = "", picotada: str = "", desvio_x: str = "", desvio_y: str = "") -> dict:
     """O que se escreve no config.json (e nada mais: sem template, sem nome dos ficheiros). `visual` so se escreve se tem valor."""
     d = {"lingua": lingua, "tema": tema, "algarismos": algarismos, "saida": saida, "inicio": inicio, "fim": fim,
          "digitos": digitos, "max": max_ficheiro, "modo": modo, "papel": papel, "margem": margem}
     if visual:
         d["visual"] = visual
+    d |= {k: v for k, v in (("picotada", picotada), ("desvio_x", desvio_x), ("desvio_y", desvio_y)) if v}      # o desvio e desta impressora (#505)
     return d

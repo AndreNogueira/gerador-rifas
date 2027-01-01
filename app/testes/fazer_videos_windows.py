@@ -433,6 +433,19 @@ def cena_verso(a, g, T):
     g.segundos(4.2, T("Depois de cada folha vem a do verso: imprima dos dois lados", "Each sheet is followed by its back: print on both sides"))
 
 
+def cena_picotadas(a, g, T):
+    """#505. Falta gravar em Windows com ecrã: só entra em CENAS (com UMA_RIFA) com o vídeo e com "windows" em `core/tutorial.py`, como a da cartela."""
+    g.segundos(1.8, T("Folhas já picotadas", "Pre-perforated sheets"))
+    a.v_picotada.set("a4-85x54")
+    g.segundos(2.4, T("Em «Folha já picotada», escolha o formato pelas medidas", "Under “Pre-perforated sheet”, pick the format by its size"))
+    g.legenda = T("Imprima a página de teste e escreva quanto desviar", "Print the test page and type how far to shift")
+    g.escrever(a.v_desvio_x, "1,5", 1)
+    g.segundos(1.8)
+    a._previa()
+    esperar(a, lambda: a.st_titulo[0] == "previa_titulo_n")
+    g.segundos(3.6, T("Cada rifa cai no seu cartão", "Each ticket lands on its card"))
+
+
 def cena_passo(a, g, T):
     """#503. Falta gravar em Windows com ecrã: só entra em CENAS (com UMA_RIFA) com o vídeo e com "windows" em `core/tutorial.py`, como a da cartela."""
     g.segundos(1.8, T("Numerar de 2 em 2 e sufixo", "Count by 2 and suffix"))

@@ -385,6 +385,26 @@ def test_o_texto_do_verso_escreve_se_na_janela_e_vai_no_pedido_e_nos_guardados(m
     assert "🎉" in app.l_resumo.cget("text") and "912345678" not in app.l_resumo.cget("text")
 
 
+def test_a_folha_picotada_vai_na_config_no_pedido_e_nos_guardados_e_a_pagina_de_teste_grava_se(mundo, tmp_path, monkeypatch):
+    app, f, armazem = mundo.app, tmp_path / "teste.pdf", mundo.A.core.guardados_armazem
+    monkeypatch.setattr(mundo.A.filedialog, "asksaveasfilename", lambda **k: str(f))
+    antigo = armazem.de_pedido("velho", {k: v for k, v in app._campos_do_pedido().items() if k != "picotada"}, "", "", 1)
+    assert app._folha_de_teste() is None and len(mundo.avisos) == 1                      # sem formato escolhido avisa e nao grava
+    app.v_picotada.set("a4-85x54")
+    app.v_desvio_x.set("1,5")
+    assert app._folha_de_teste() == f and f.read_bytes().startswith(b"%PDF")
+    novo = armazem.de_pedido("novo", app._campos_do_pedido(), "", "", 1)
+    app._limpar_tudo()
+    assert app.v_desvio_x.get() == "1,5"                                               # o desvio e da impressora: fica
+    app._usar_guardado(novo)
+    assert app.v_picotada.get() == "a4-85x54" and app.v_desvio_x.get() == "1,5"
+    app._usar_guardado(antigo)
+    assert app.v_picotada.get() == ""
+    app.v_desvio_x.set("99")
+    app.v_picotada.set("a4-85x54")
+    assert app._folha_de_teste() is None and "-10" in mundo.avisos[-1]
+
+
 def test_o_sorteio_da_app_ja_vem_com_o_passo_da_rifa(mundo):
     app = mundo.app
     app.v_fim.set("9"); app.v_passo.set("4")                                           # noqa: E702
