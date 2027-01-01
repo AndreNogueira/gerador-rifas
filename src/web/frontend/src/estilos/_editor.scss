@@ -137,3 +137,8 @@
 .editor-ligacao {
   font-weight: 700;
 }
+
+// A seta não está no subconjunto `latin`: com a letra do site, o browser ia buscar outro ficheiro só por ela (#293).
+.seta {
+  font-family: system-ui, sans-serif;
+}
