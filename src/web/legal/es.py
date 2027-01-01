@@ -57,6 +57,7 @@ TEXTOS = {
              "paragrafos": ["Guardamos en su navegador (almacenamiento local) sus preferencias: el idioma, el tema visual, el modo claro u oscuro y los últimos valores del formulario. "
                             "Para no repetir el trabajo de un año a otro, el archivo de dígitos también puede quedar guardado en su navegador (nunca en nuestro servidor); «Borrar todo» lo elimina. "
                             "No usamos cookies de publicidad ni de seguimiento.",
+                            "Los sorteos que haga en la página del sorteo (fecha, título, números sorteados y enlace) quedan en una lista en su navegador, solo en este dispositivo y sin nombres de compradores; puede borrar cada uno o todos en la propia página.",
                             "Los vídeos del blog están en YouTube, de Google. El reproductor solo se abre cuando hace clic en el vídeo; a partir de ese momento, YouTube recibe su dirección IP y aplica sus propias normas de privacidad."]},
             {"titulo": '«Mis guardados»',
              "paragrafos": ['El botón «Guardar para la próxima vez» guarda la plantilla, los dígitos y las opciones, con el nombre que elija, solo en su propio navegador; nunca llegan a nuestro servidor, y puede eliminarlos en cualquier momento en la misma ventana.',

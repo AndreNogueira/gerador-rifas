@@ -57,6 +57,7 @@ TEXTOS = {
              "paragrafos": ["W Twojej przeglądarce (pamięć lokalna) zapisujemy Twoje preferencje: język, motyw, tryb jasny lub ciemny i ostatnie wartości formularza. "
                             "Aby nie powtarzać pracy z roku na rok, plik z cyframi może też zostać w Twojej przeglądarce (nigdy na naszym serwerze); „Wyczyść wszystko” go usuwa. "
                             "Nie używamy plików cookie reklamowych ani śledzących.",
+                            "Losowania wykonane na stronie losowania (data, tytuł, wylosowane numery i link) są zapisywane na liście w przeglądarce, tylko na tym urządzeniu i bez imion kupujących; na tej stronie można usunąć każde z nich lub wszystkie.",
                             "Filmy na blogu są na YouTube, należącym do Google. Odtwarzacz otwiera się dopiero po kliknięciu w film; od tego momentu YouTube otrzymuje Twój adres IP i stosuje własne zasady prywatności."]},
             {"titulo": '„Moje zapisane”',
              "paragrafos": ['Przycisk „Zapisz na następny raz” zapisuje szablon, cyfry i opcje, pod wybraną nazwą, wyłącznie w pana/pani własnej przeglądarce; nigdy nie trafiają na nasz serwer i można je usunąć w dowolnej chwili w tym samym oknie.',

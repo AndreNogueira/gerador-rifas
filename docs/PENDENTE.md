@@ -28,6 +28,7 @@ a fase:
 | Vídeo do **quadro de números** (#502), só do site, e o registo `quadro` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #502 |
 | Vídeos de **«Os meus guardados»** na app Windows (#266) e `"windows"` no registo `guardados` de `core/tutorial.py` | **bloqueado**: precisa de um Windows com ecrã. A janela (`app/extras.py::Guardados`) e a cena (`cena_guardados` em `fazer_videos_windows.py`) estão feitas |
 | Vídeo do **sorteio em ecrã inteiro** (#501), só do site, e o registo `palco` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #501 |
+| Vídeo da **imagem do sorteio e histórico no aparelho** (#511), só do site, e o registo `sorteio_imagem` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #511 |
 | Paridade na app Windows do **sorteio em ecrã inteiro** (#501) | **por decidir pelo dono**: só no site por agora (não há ecrã para o provar) | #501 |
 | Paridade na app Windows (`app/extras.py` + `app.tutorial.py`) para: ficha de encomenda (B11.6), mensagem WhatsApp (B11.7), reconciliação de vendas em numerário (B11.1), vários prémios no sorteio (B11.5) | **por decidir pelo dono** (decisão de 2026-12-19 registada na tabela de progresso: "ambiente sem ecrã, não verificável aqui") — ou justificação formal de que não faz sentido (ex.: B11.7/B11.1 são só-browser por natureza) | B11.1/.5/.6/.7 |
 | Nomes de rotas internas em inglês (B1): confirmar que nenhuma página nova desde B1 nasceu com nome em português | **contínuo**: cada bloco novo tem de seguir a convenção | B1 |
@@ -337,6 +338,31 @@ Entra na lista `CENAS`, depois da de sortear só os vendidos, no mesmo commit qu
       await clicar(page, page.getByTestId("quadro-sortear"));
       await ir(page, page.getByTestId("sorteio-lista-prova"));
       await legenda(page, T("No fim, sorteie só entre os ocupados", "At the end, draw only among the taken ones"), 2400);
+    },
+  },
+```
+
+## Cena do vídeo da imagem do sorteio (#511), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, depois da do sorteio em ecrã inteiro, no mesmo commit que os vídeos `web_sorteio_imagem_pt.mp4`/`web_sorteio_imagem_en.mp4`
+e que a `Funcionalidade("sorteio_imagem", …)` do comentário em `core/tutorial.py`.
+
+```ts
+  {
+    id: "sorteio_imagem",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/sorteio" : `/${lg}/sorteio`);
+      await expect(page.getByTestId("sorteio-sortear")).toBeVisible();
+      await legenda(page, T("Imagem do resultado para as redes sociais", "A result image for social media"), 2000);
+      await escrever(page, page.getByTestId("sorteio-n"), "3");
+      await escrever(page, page.getByTestId("sorteio-semente"), "drand:5000000:abcdef");
+      await escrever(page, page.getByTestId("sorteio-palco-titulo"), T("Rifa da Turma", "Class raffle"));
+      await clicar(page, page.getByTestId("sorteio-sortear"));
+      await clicar(page, page.getByTestId("sorteio-imagem-fazer"));
+      await ir(page, page.getByTestId("sorteio-imagem-previa"));
+      await legenda(page, T("Quadrada ou vertical, sem nomes", "Square or vertical, without names"), 2400);
+      await ir(page, page.getByTestId("sorteios-feitos"));
+      await legenda(page, T("Os sorteios ficam neste aparelho", "Draws stay on this device"), 2400);
     },
   },
 ```

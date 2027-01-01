@@ -58,6 +58,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **[Badges, diplômes et marque-places](/crachas-e-certificados) :** collez une liste de noms et téléchargez un seul PDF A4 ; les noms longs rétrécissent et la liste n'est pas conservée.
 - **Tableau des numéros libres et pris :** sur le [tableau](/quadro-de-numeros), marquez les numéros déjà pris, partagez une image avec les seuls numéros et, à la fin, tirez parmi les numéros pris. Les noms restent sur votre appareil.
 - **Texte au verso du billet :** écrivez les règles, le retrait des lots ou les contacts dans « Texte au verso » et, après chaque feuille, le PDF contient celle du verso, prête à imprimer en recto verso.
+- **Image du tirage :** dans le [tirage](/sorteio), créez une image carrée ou verticale du résultat pour les réseaux sociaux. Vos tirages sont gardés dans une liste sur cet appareil uniquement.
 
 ### Amélioré
 - **Tutoriel et Aide unifiés** en une seule section.

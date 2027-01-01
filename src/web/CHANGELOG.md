@@ -60,6 +60,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **[Crachás, certificados e marcadores de mesa](/crachas-e-certificados):** cole uma lista de nomes e descarregue um só PDF em A4; os nomes compridos encolhem e a lista não é guardada.
 - **Quadro de números livres e ocupados:** no [quadro](/quadro-de-numeros), marque o que já tem dono, partilhe uma imagem só com números e sorteie no fim entre os ocupados. Os nomes ficam no seu aparelho.
 - **Texto no verso do bilhete:** escreva as regras, o levantamento dos prémios ou os contactos em «Texto do verso» e o PDF passa a trazer, depois de cada folha, a do verso, pronta a imprimir dos dois lados.
+- **Imagem do sorteio:** no [sorteio](/sorteio), faça uma imagem quadrada ou vertical do resultado para as redes sociais. Os sorteios que fizer ficam numa lista só neste aparelho.
 
 ### Melhorado
 - **Tutorial e Ajuda unificados** numa só secção coerente, mais fácil de navegar.

@@ -59,6 +59,7 @@ TEXTOS = {
              "paragrafos": ["We store your preferences in your browser (local storage): the language, the visual theme, light or dark mode and the last form values. So you do not "
                             "repeat the work from one year to the next, the digits file may also be kept in your browser (never on our server); “Clear everything” erases it. "
                             "We use no advertising or tracking cookies.",
+                            "The draws you make on the draw page (date, title, numbers drawn and link) are kept in a list in your browser, on this device only and without buyers’ names; you can delete each one or all of them on that page.",
                             "The blog videos are on YouTube, owned by Google. The player only opens when you click the video; from then on, YouTube receives your IP address and applies its own privacy rules."]},
             {"titulo": '“My saves”',
              "paragrafos": ['The “Save for next time” button saves the template, digits and options, under the name you choose, only in your own browser; they never reach our server, and you can delete them at any time in the same window.',

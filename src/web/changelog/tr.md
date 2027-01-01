@@ -58,6 +58,7 @@
 - **[Yaka kartları, sertifikalar ve masa isimlikleri](/crachas-e-certificados):** isim listesini yapıştırıp tek bir A4 PDF indirin; uzun isimler küçülür ve liste saklanmaz.
 - **Boş ve dolu numaralar tablosu:** [tabloda](/quadro-de-numeros) alınmış numaraları işaretleyin, yalnızca numaralı bir görsel paylaşın ve sonunda dolular arasında çekiliş yapın. Adlar cihazınızda kalır.
 - **Biletin arkasında metin:** kuralları, ödül teslimini veya iletişim bilgilerini “Arka yüz metni” alanına yazın; PDF'de her yapraktan sonra çift taraflı baskıya hazır arka yüzü gelir.
+- **Çekiliş görseli:** [çekilişte](/sorteio) sosyal medya için sonucun kare ya da dikey görselini oluşturun. Yaptığınız çekilişler yalnızca bu cihazdaki bir listede kalır.
 
 ### İyileştirildi
 - **Eğitim ve Yardım birleştirildi** tek bir bölümde.

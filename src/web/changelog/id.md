@@ -58,6 +58,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **[Tanda nama, sertifikat, dan kartu meja](/crachas-e-certificados):** tempel daftar nama dan unduh satu PDF A4; nama panjang mengecil dan daftarnya tidak disimpan.
 - **Papan nomor tersedia dan terisi:** di [papan](/quadro-de-numeros), tandai nomor yang sudah diambil, bagikan gambar yang hanya berisi nomor dan, di akhir, undi di antara yang terisi. Nama tetap di perangkat Anda.
 - **Teks di balik tiket:** tulis aturan, pengambilan hadiah, atau kontak di “Teks di balik tiket”, dan setelah setiap lembar PDF memuat sisi belakangnya, siap dicetak bolak-balik.
+- **Gambar undian:** di [undian](/sorteio), buat gambar hasil persegi atau vertikal untuk media sosial. Undian yang Anda buat tersimpan dalam daftar hanya di perangkat ini.
 
 ### Ditingkatkan
 - **Tutorial dan Bantuan disatukan** menjadi satu bagian.

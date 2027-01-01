@@ -57,6 +57,7 @@ TEXTOS = {
              "paragrafos": ["Wir speichern in Ihrem Browser (lokaler Speicher) Ihre Einstellungen: Sprache, Design, hellen oder dunklen Modus und die letzten Formularwerte. "
                             "Damit Sie die Arbeit von Jahr zu Jahr nicht wiederholen, kann auch die Ziffern-Datei in Ihrem Browser bleiben (nie auf unserem Server); „Alles löschen“ entfernt sie. "
                             "Wir verwenden keine Werbe- oder Tracking-Cookies.",
+                            "Ziehungen, die Sie auf der Ziehungsseite machen (Datum, Titel, gezogene Nummern und Link), stehen in einer Liste in Ihrem Browser, nur auf diesem Gerät und ohne Namen von Käufern; Sie können jede einzeln oder alle auf der Seite löschen.",
                             "Die Videos im Blog sind auf YouTube, einem Dienst von Google. Der Player öffnet sich erst, wenn Sie auf das Video klicken; ab diesem Moment erhält YouTube Ihre IP-Adresse und wendet seine eigenen Datenschutzregeln an."]},
             {"titulo": '„Meine Speicherstände“',
              "paragrafos": ['Die Schaltfläche „Für nächstes Mal speichern“ speichert Vorlage, Ziffern und Optionen unter dem gewählten Namen nur in Ihrem eigenen Browser; sie erreichen nie unseren Server, und Sie können sie jederzeit im selben Fenster löschen.',

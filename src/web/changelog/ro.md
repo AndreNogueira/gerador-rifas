@@ -58,6 +58,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **[Ecusoane, diplome și plăcuțe de masă](/crachas-e-certificados):** lipiți o listă de nume și descărcați un singur PDF A4; numele lungi se micșorează, iar lista nu este păstrată.
 - **Tabla numerelor libere și ocupate:** pe [tablă](/quadro-de-numeros), marcați numerele deja luate, distribuiți o imagine doar cu numere și, la final, extrageți dintre cele ocupate. Numele rămân pe dispozitivul dumneavoastră.
 - **Text pe spatele biletului:** scrieți regulile, ridicarea premiilor sau datele de contact în „Textul de pe verso” și, după fiecare foaie, PDF-ul conține versoul ei, gata de tipărit față-verso.
+- **Imaginea tragerii:** la [tragere](/sorteio), creați o imagine pătrată sau verticală a rezultatului pentru rețelele sociale. Tragerile făcute rămân într-o listă doar pe acest dispozitiv.
 
 ### Îmbunătățit
 - **Tutorial și Ajutor unificate** într-o singură secțiune.

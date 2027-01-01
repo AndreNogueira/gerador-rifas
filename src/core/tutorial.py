@@ -133,6 +133,10 @@ FUNCIONALIDADES = (
     # do telemovel, os dados ficam no proprio browser e a app Windows nao tem janela de partilha. Quem usa o computador ja la tem a lista de
     # bilhetes em CSV e o sorteio so com os vendidos (#500). O topico `tut_f_quadro_*` esta nas 22 linguas, mas so entra aqui com o video gravado
     # E publicado, como a cartela. Ao gravar: Funcionalidade("quadro", ("web",), "web_quadro_titulo") e a cena de docs/PENDENTE.md.
+    # #511: a imagem do resultado e a lista dos sorteios feitos neste aparelho, so no site. Na app Windows nao existem: o sorteio de la nao produz
+    # ligacao (a lista serve para a reabrir e a imagem leva o endereco onde se confirma), e a imagem e desenhada pelo browser para partilhar dali.
+    # O site da os mesmos numeros com os mesmos dados. O topico `tut_f_sorteio_imagem_*` ja esta nas 22 linguas, mas so entra aqui com os videos
+    # gravados E publicados, como a cartela. Ao gravar: Funcionalidade("sorteio_imagem", ("web",), "web_sorteio") e a cena de docs/PENDENTE.md.
     # docs/PLANO_GUARDADOS.md: guardar e repor o template, os algarismos e as opcoes com nome, sem contas (core/guardados.py).
     # #266: a janela ja existe na app Windows (`app/extras.py::Guardados`), mas a plataforma "windows" so entra aqui com os videos
     # windows_guardados_pt.mp4 e windows_guardados_en.mp4. Ao grava-los: Funcionalidade("guardados", PLATAFORMAS, "web_guardados_titulo",

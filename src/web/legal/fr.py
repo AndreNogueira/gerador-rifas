@@ -57,6 +57,7 @@ TEXTOS = {
              "paragrafos": ["Nous conservons dans votre navigateur (stockage local) vos préférences : la langue, le thème visuel, le mode clair ou sombre et les dernières valeurs du formulaire. "
                             "Pour ne pas refaire le travail d'une année à l'autre, le fichier des chiffres peut aussi être gardé dans votre navigateur (jamais sur notre serveur) ; « Tout effacer » le supprime. "
                             "Nous n'utilisons aucun cookie publicitaire ni de suivi.",
+                            "Les tirages que vous faites sur la page du tirage (date, titre, numéros tirés et lien) sont gardés dans une liste dans votre navigateur, sur cet appareil uniquement et sans noms d’acheteurs ; vous pouvez les supprimer un par un ou tous sur la page.",
                             "Les vidéos du blog sont hébergées sur YouTube, qui appartient à Google. Le lecteur vidéo ne s’ouvre que lorsque vous cliquez sur la vidéo ; à partir de là, YouTube reçoit votre adresse IP et applique ses propres règles de confidentialité."]},
             {"titulo": '« Mes sauvegardes »',
              "paragrafos": ["Le bouton « Enregistrer pour la prochaine fois » enregistre le modèle, les chiffres et les options, sous le nom choisi, uniquement dans votre propre navigateur ; ils n'arrivent jamais sur notre serveur, et vous pouvez les supprimer à tout moment dans la même fenêtre.",

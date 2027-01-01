@@ -57,6 +57,7 @@ TEXTOS = {
              "paragrafos": ["Tarayıcınızda (yerel depolama) tercihlerinizi saklarız: dil, görsel tema, açık veya koyu mod ve formun son değerleri. "
                             "Yıldan yıla işi tekrarlamamanız için rakam dosyası da tarayıcınızda kalabilir (asla sunucumuzda değil); «Hepsini temizle» onu siler. "
                             "Reklam ya da izleme çerezleri kullanmayız.",
+                            "Çekiliş sayfasında yaptığınız çekilişler (tarih, başlık, çekilen numaralar ve bağlantı) tarayıcınızda, yalnızca bu cihazda ve alıcı adları olmadan bir listede tutulur; her birini ya da tümünü aynı sayfadan silebilirsiniz.",
                             "Blogdaki videolar Google'a ait YouTube'dadır. Oynatıcı yalnızca videoya tıkladığınızda açılır; o andan itibaren YouTube IP adresinizi alır ve kendi gizlilik kurallarını uygular."]},
             {"titulo": '“Kayıtlarım”',
              "paragrafos": ['“Bir sonraki sefer için kaydet” düğmesi, şablonu, rakamları ve seçenekleri, seçtiğiniz adla, yalnızca kendi tarayıcınızda kaydeder; bunlar hiçbir zaman sunucumuza ulaşmaz ve aynı pencerede istediğiniz an silebilirsiniz.',

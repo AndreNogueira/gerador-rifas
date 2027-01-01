@@ -67,6 +67,7 @@ TEXTOS = {
              "paragrafos": ["Guardamos no seu browser (armazenamento local) as suas preferências: a língua, o tema visual, o modo claro ou escuro e os "
                             "últimos valores do formulário. Para não repetir o trabalho de um ano para o outro, o ficheiro dos algarismos também pode ficar "
                             "guardado no seu browser (nunca no nosso servidor); «Limpar tudo» apaga-o. Não usamos cookies de publicidade nem de seguimento.",
+                            "Os sorteios que fizer na página do sorteio (data, título, números sorteados e ligação) ficam numa lista no seu browser, só neste aparelho e sem nomes de compradores; pode apagar cada um ou todos na própria página.",
                             "Os vídeos do blog estão no YouTube, da Google. O leitor só abre quando carrega no vídeo; a partir daí, o YouTube recebe o seu "
                             "endereço IP e aplica as suas próprias regras de privacidade."]},
             {"titulo": "«Os meus guardados»",

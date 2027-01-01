@@ -58,6 +58,7 @@
 - **[Namensschilder, Urkunden und Tischkärtchen](/crachas-e-certificados):** Namensliste einfügen und eine einzige A4-PDF laden; lange Namen werden kleiner und die Liste wird nicht gespeichert.
 - **Tafel der freien und vergebenen Nummern:** Auf der [Tafel](/quadro-de-numeros) markieren Sie vergebene Nummern, teilen ein Bild nur mit Nummern und ziehen am Ende unter den vergebenen. Die Namen bleiben auf Ihrem Gerät.
 - **Text auf der Rückseite des Loses:** Schreiben Sie Regeln, Gewinnabholung oder Kontaktdaten in „Text auf der Rückseite“, und die PDF enthält nach jedem Blatt die Rückseite, fertig für den beidseitigen Druck.
+- **Bild der Ziehung:** Erstellen Sie bei der [Ziehung](/sorteio) ein quadratisches oder hochformatiges Bild des Ergebnisses für soziale Netzwerke. Ihre Ziehungen stehen in einer Liste nur auf diesem Gerät.
 
 ### Verbessert
 - **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.

@@ -58,6 +58,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **[Naambadges, oorkondes en tafelkaartjes](/crachas-e-certificados):** plak een namenlijst en download één A4-pdf; lange namen krimpen en de lijst wordt niet bewaard.
 - **Bord met vrije en bezette nummers:** markeer op het [bord](/quadro-de-numeros) de nummers die al bezet zijn, deel een afbeelding met alleen nummers en trek aan het einde onder de bezette. De namen blijven op uw apparaat.
 - **Tekst op de achterkant van het lot:** schrijf de regels, het ophalen van prijzen of de contactgegevens bij ‘Tekst op de achterkant’ en na elk vel bevat de pdf de achterkant, klaar om dubbelzijdig af te drukken.
+- **Afbeelding van de trekking:** maak bij de [trekking](/sorteio) een vierkante of staande afbeelding van de uitslag voor sociale media. Uw trekkingen staan in een lijst die alleen op dit apparaat blijft.
 
 ### Verbeterd
 - **Tutorial en Hulp samengevoegd** tot één sectie.

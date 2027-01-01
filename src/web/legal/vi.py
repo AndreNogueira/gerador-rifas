@@ -59,6 +59,7 @@ TEXTOS = {
              "paragrafos": ["Chúng tôi lưu tùy chọn của bạn trong trình duyệt (bộ nhớ cục bộ): ngôn ngữ, giao diện, chế độ sáng hoặc tối và các giá trị biểu mẫu gần nhất. Để bạn không phải "
                             "làm lại từ năm này sang năm khác, tệp chữ số cũng có thể được giữ trong trình duyệt của bạn (không bao giờ trên máy chủ của chúng tôi); “Xóa tất cả” sẽ xóa nó. "
                             "Chúng tôi không dùng cookie quảng cáo hay theo dõi.",
+                            "Các lần bốc thăm bạn thực hiện trên trang bốc thăm (ngày, tiêu đề, các số đã bốc và liên kết) được lưu thành danh sách trong trình duyệt của bạn, chỉ trên thiết bị này và không có tên người mua; bạn có thể xóa từng lần hoặc tất cả ngay trên trang đó.",
                             "Các video trên blog nằm trên YouTube của Google. Trình phát chỉ mở khi bạn nhấp vào video; từ lúc đó, YouTube nhận địa chỉ IP của bạn và áp dụng quy định riêng về quyền riêng tư của họ."]},
             {"titulo": '“Mục đã lưu của tôi”',
              "paragrafos": ['Nút “Lưu cho lần sau” lưu mẫu, chữ số và các tùy chọn, dưới tên bạn chọn, chỉ trong trình duyệt riêng của bạn; chúng không bao giờ đến máy chủ của chúng tôi, và bạn có thể xóa chúng bất cứ lúc nào trong cùng cửa sổ đó.',

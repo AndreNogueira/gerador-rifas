@@ -57,6 +57,7 @@ TEXTOS = {
              "paragrafos": ["Ve vašem prohlížeči (místní úložiště) ukládáme vaše předvolby: jazyk, motiv, světlý nebo tmavý režim a poslední hodnoty formuláře. "
                             "Abyste nemuseli práci opakovat z roku na rok, může ve vašem prohlížeči zůstat i soubor s číslicemi (nikdy na našem serveru); „Vymazat vše“ ho smaže. "
                             "Nepoužíváme reklamní ani sledovací cookies.",
+                            "Losování provedená na stránce losování (datum, název, vylosovaná čísla a odkaz) se ukládají do seznamu ve vašem prohlížeči, jen v tomto zařízení a bez jmen kupujících; na téže stránce můžete smazat jednotlivá i všechna.",
                             "Videa na blogu jsou na YouTube, který patří Googlu. Přehrávač se otevře až po kliknutí na video; od té chvíle YouTube dostane vaši IP adresu a uplatní vlastní pravidla ochrany osobních údajů."]},
             {"titulo": '„Moje uložené“',
              "paragrafos": ['Tlačítko „Uložit pro příště“ uloží šablonu, číslice a nastavení, pod zvoleným názvem, jen ve vašem vlastním prohlížeči; nikdy se nedostanou na náš server a kdykoli je můžete v témže okně smazat.',

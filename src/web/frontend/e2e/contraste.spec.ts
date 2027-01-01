@@ -115,6 +115,17 @@ for (const tema of TEMAS) {
               );
           }
           await page.keyboard.press("Escape");
+          // a imagem do resultado e os sorteios feitos neste aparelho (#511): o resultado já se viu no ecrã, está à vista na página
+          await page.getByTestId("sorteio-imagem-fazer").click();
+          await expect(page.getByTestId("sorteio-imagem-previa")).toBeVisible();
+          await expect(page.getByTestId("sorteios-feitos")).toBeVisible();
+          // a página inteira: estas zonas ficam abaixo da janela, e com `raiz` só se mede o que está à vista
+          const comImagem = await medirContraste(page);
+          medidos += comImagem.medidos;
+          for (const f of comImagem.falhas)
+            falhas.push(
+              `${caminho} (imagem)  ${f.alvo}  ${f.rácio} < ${f.esperado}  (${f.texto}, ${f.tamanho})`,
+            );
         }
         if (caminho === "/criar") {
           // o seletor de desenhos aberto: o painel é uma superfície nova do tema (com uma opção ativa e outra escolhida)
