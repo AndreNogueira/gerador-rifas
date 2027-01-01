@@ -65,6 +65,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Feuilles prédécoupées :** choisissez le format par ses dimensions, imprimez la page de test et corrigez le décalage de l’imprimante : chaque billet tombe sur sa carte.
 - **Le tirage sur votre site :** dans le [tirage](/sorteio), « Mettre sur mon site » donne le code HTML pour afficher le résultat, ou un tirage vierge, sur la page de votre association. Sans cookies et sans rien enregistrer.
 - **Code-barres sur le billet :** le numéro en Code 128, pour qu'un lecteur le saisisse à votre place, sur les modèles de la galerie et les étiquettes numérotées. Il ne remplace pas le QR de vérification.
+- **Bracelets numérotés :** les étiquettes numérotées proposent la taille « Bracelet en papier » (19 × 256 mm, 10 par feuille A4), avec le bout à coller laissé blanc et le numéro bien visible.
 
 ### Amélioré
 - **Tutoriel et Aide unifiés** en une seule section.

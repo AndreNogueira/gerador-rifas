@@ -1,10 +1,13 @@
 """B8: as etiquetas numeradas (`core/etiquetas.py`, no fim). Daqui só sai o template de UMA etiqueta com o 0001 (uma sugestão a partir do tamanho, do estilo
 e dos textos, ou um desenho próprio do editor com os limites das etiquetas); quem numera e enche a folha com o máximo que couber é o motor das rifas."""
+import io
+
 import pytest
+from PIL import Image, ImageOps
 
 import core
 from conftest import erro_de, numeros_pdf
-from core import editor, escolha_folha, etiquetas, i18n
+from core import editor, escolha_folha, etiquetas, i18n, lugares, marca, qr
 from core.etiquetas import FORMATOS_NUMERADAS, Numerada
 from core.motor import MM
 
@@ -86,7 +89,7 @@ def test_as_mensagens_novas_existem_e_levam_os_parametros_em_todas_as_linguas():
 # ------------------------------------------------------------------ quantas cabem (a conta do motor)
 def test_os_formatos_sugeridos_enchem_uma_a4_com_a_margem_por_omissao():
     contas = {f: etiquetas.por_folha(w * MM, h * MM) for f, (w, h) in FORMATOS_NUMERADAS.items()}
-    assert contas == {"38x20": 75, "48x25": 44, "65x35": 24, "90x50": 12, "95x65": 9}
+    assert contas == {"38x20": 75, "48x25": 44, "65x35": 24, "90x50": 12, "95x65": 9, "pulseira": 10}
     assert etiquetas.por_folha(65 * MM, 35 * MM, "A4", 0) == 27                         # sem margem cabem mais (com algumas rodadas)
     assert etiquetas.por_folha(65 * MM, 35 * MM, "A3") > 24
     assert etiquetas.por_folha(300 * MM, 300 * MM) == 0                                 # maior do que a folha
@@ -154,3 +157,43 @@ def test_numeradas_de_dict():
 def test_o_template_e_sempre_o_mesmo_para_o_mesmo_pedido():
     d = etiquetas.desenho_numerada(Numerada(titulo="Festa"))
     assert etiquetas.criar_template_numerada(d) == etiquetas.criar_template_numerada(d)
+
+
+# ------------------------------------------------------------------ a pulseira de papel (#516): medidas da ID&C, a ponta da cola em branco
+PULSEIRAS = [dict(estilo=e, titulo=t, texto=x, barras=b) for e in etiquetas.ESTILOS_NUMERADAS for t, x in (("", ""), ("Festa de Verão", "Bar")) for b in (False, True)]
+
+
+@pytest.mark.parametrize("campos", PULSEIRAS, ids=lambda c: f"{c['estilo']}-{'textos' if c['titulo'] else 'vazia'}-{'barras' if c['barras'] else 'sem'}")
+def test_a_pulseira_so_tem_tinta_na_zona_que_se_ve_posta(campos):
+    d = etiquetas.desenho_numerada(Numerada(formato="pulseira", **campos))
+    assert d.largura == pytest.approx(256 * MM) and d.altura == pytest.approx(19 * MM)
+    png = Image.open(io.BytesIO(core.png_de_pagina(etiquetas.criar_template_numerada(d, amostra=True), 100))).convert("L")
+    tinta = ImageOps.invert(png).point(lambda v: 255 if v > 8 else 0).getbbox()
+    px = png.width / (256 + 2 * etiquetas.FOLGA_PT / MM)
+    folga = etiquetas.FOLGA_PT / MM
+    esquerda, cima, direita, baixo = (v / px - folga for v in tinta)
+    assert 58 - 0.5 <= esquerda and direita <= 158 + 0.5            # nada na ponta da cola (até aos 58 mm) nem na parte que se tapa
+    assert 2 - 0.5 <= cima and baixo <= 17 + 0.5
+
+
+def test_a_pulseira_enche_a_folha_com_dez_e_o_logotipo_e_o_qr_nunca_vao_para_a_cola(tmp_path, algarismos):
+    for titulo in ("", "Festa"):
+        d = etiquetas.desenho_numerada(Numerada(formato="pulseira", titulo=titulo, barras=True))
+        assert etiquetas.por_folha(d.largura, d.altura) == 10
+        prep = core.preparar(_template(tmp_path, d), algarismos)
+        assert lugares.tem_barras(prep.info)
+        prep = prep.com_folha("A4", 5)
+        logo = marca.Marca(b"\0\0\0", None, 1, 1, lugares.AUTO, 60)
+        codigo = qr.Qr("https://example.org", b"k" * 32, posicao=lugares.AUTO, tamanho=70)
+        postos = lugares.lugares(prep.info, prep.caixa_da_rifa, logo, codigo, prefixos=("AB-",))
+        numeros = lugares.caixas_dos_numeros(prep.info, ("AB-",), "", prep.caixa_da_rifa)
+        for r in postos:
+            assert r[0] - prep.caixa_da_rifa[0] >= 58 * MM - 0.5 and not any(lugares.tocam(r, n) for n in numeros)
+        assert not lugares.tocam(*postos)
+        visivel = (prep.caixa_da_rifa[0] + 58 * MM, prep.caixa_da_rifa[0] + 158 * MM)
+        assert all(visivel[0] <= n[0] and n[2] <= visivel[1] for n in numeros)          # com prefixo, o número continua à vista
+
+
+def test_a_pulseira_aceita_codigo_de_barras_e_nao_depende_das_medidas_livres():
+    assert etiquetas.cabem_barras(Numerada(formato="pulseira", titulo="Festa de São João", texto="Entrada e bar"))
+    assert etiquetas.numeradas_de_dict({"formato": "pulseira", "largura_mm": 1, "altura_mm": 1})[0] == "pulseira"

@@ -12,8 +12,10 @@ export const FORMATOS: readonly { id: string; l: number; a: number }[] = [
   { id: "65x35", l: 65, a: 35 },
   { id: "90x50", l: 90, a: 50 },
   { id: "95x65", l: 95, a: 65 },
+  { id: "pulseira", l: 256, a: 19 },
 ];
 const LIVRE = "livre";
+const PULSEIRA = "pulseira";
 const ATRASO_MS = 350;
 
 /** Um número escrito à mão («50», «30,5»); o que não é número vira 0 (o servidor responde com o aviso dos limites). */
@@ -124,10 +126,12 @@ export function EtiquetasNumeradas({
               <select
                 value={formato}
                 onChange={(e) => setFormato(e.target.value)}
+                aria-describedby={formato === PULSEIRA ? "numeradas-pulseira-dica" : undefined}
                 data-testid="numeradas-formato"
               >
                 {FORMATOS.map((f) => (
                   <option key={f.id} value={f.id}>
+                    {f.id === PULSEIRA ? `${t("web_numeradas_pulseira")} · ` : ""}
                     {f.l} × {f.a} mm
                   </option>
                 ))}
@@ -180,6 +184,11 @@ export function EtiquetasNumeradas({
               />
             </label>
           </div>
+          {formato === PULSEIRA && (
+            <p className="suave dica" id="numeradas-pulseira-dica" data-testid="numeradas-pulseira">
+              {t("web_numeradas_pulseira_dica")}
+            </p>
+          )}
           <div className="linha">
             <label>
               {t("web_galeria_titulo")}

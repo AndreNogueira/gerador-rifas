@@ -65,6 +65,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Hojas precortadas:** elija el formato por sus medidas, imprima la página de prueba y corrija el desvío de la impresora: cada boleto cae en su tarjeta.
 - **El sorteo en su sitio web:** en el [sorteo](/sorteio), «Ponerlo en mi sitio web» da el código HTML para mostrar el resultado, o un sorteo sin rellenar, en la página de su asociación. No usa cookies ni guarda nada.
 - **Código de barras en el boleto:** el número en Code 128, para que un lector lo escriba por usted, en los diseños de la galería y en las etiquetas numeradas. No sustituye al QR de verificación.
+- **Pulseras numeradas:** las etiquetas numeradas tienen el tamaño «Pulsera de papel» (19 × 256 mm, 10 por hoja A4), con el extremo del pegamento en blanco y el número a la vista.
 
 ### Mejorado
 - **Tutorial y Ayuda unificados** en una sola sección.

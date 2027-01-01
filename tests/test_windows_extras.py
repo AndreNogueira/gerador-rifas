@@ -231,6 +231,9 @@ def test_etiquetas_numeradas_dos_campos_da_janela():
     d = etiquetas.desenho_numerada(sugerido)
     assert etiquetas.criar_template_numerada(d).startswith(b"%PDF") and etiquetas.por_folha(d.largura, d.altura) == 44
     assert etiquetas.criar_algarismos_numerada().startswith(b"%PDF")
+    pulseira = etiquetas.numerada_de_campos("pulseira", "abc", "", "faixa", "Festa", "", etiquetas.COR_NUMERADA)      # #516: medidas fixas
+    d = etiquetas.desenho_numerada(pulseira)
+    assert etiquetas.por_folha(d.largura, d.altura) == 10
 
 
 # ------------------------------------------------------------------ código de barras (#506): a caixa de «Extras → Opções» e a das etiquetas numeradas

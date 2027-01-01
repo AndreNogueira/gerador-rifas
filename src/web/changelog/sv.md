@@ -65,6 +65,7 @@
 - **Färdigperforerade ark:** välj format efter mått, skriv ut testsidan och rätta till skrivarens förskjutning: varje lott hamnar på sitt kort.
 - **Dragningen på din webbplats:** i [dragningen](/sorteio) ger ”Visa på min webbplats” HTML-koden för att visa resultatet, eller en tom dragning, på föreningens sida. Den använder inga kakor och sparar inget.
 - **Streckkod på lotten:** numret i Code 128, så att en läsare skriver in det åt dig, på gallerimallarna och de numrerade etiketterna. Den ersätter inte QR-koden för äkthetskontroll.
+- **Numrerade armband:** de numrerade etiketterna har nu storleken ”Pappersarmband” (19 × 256 mm, 10 per A4-ark), med tom klisterände och väl synligt nummer.
 
 ### Förbättrat
 - **Handledning och Hjälp slogs samman** till ett enda avsnitt.

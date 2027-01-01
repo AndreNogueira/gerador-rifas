@@ -102,7 +102,7 @@ class VoucherDesign(BaseModel):
 class LabelDesign(BaseModel):
     """Generate the batch's template/digits as numbered labels (`core/etiquetas.py`) instead of uploading `PUT /batches/{id}/template` and
     `/digits`. A suggested size/style only — a custom editor drawing is not available through this API."""
-    format: str = Field(core.etiquetas.FORMATO_PADRAO, max_length=10, description='A suggested format id (e.g. "65x35"), or "livre" with `width_mm`/`height_mm`.')
+    format: str = Field(core.etiquetas.FORMATO_PADRAO, max_length=10, description='A suggested format id (e.g. "65x35"; "pulseira" is a 19 × 256 mm paper wristband), or "livre" with `width_mm`/`height_mm`.')
     width_mm: float = Field(0, ge=0, le=1000)
     height_mm: float = Field(0, ge=0, le=1000)
     style: str = Field("moldura", max_length=10)

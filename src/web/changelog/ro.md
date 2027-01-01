@@ -65,6 +65,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Foi perforate:** alegeți formatul după dimensiuni, tipăriți pagina de probă și corectați decalajul imprimantei: fiecare bilet cade pe cartonașul lui.
 - **Tragerea pe site-ul dumneavoastră:** la [tragere](/sorteio), „Pune pe site-ul meu” dă codul HTML care arată rezultatul sau o tragere necompletată pe pagina asociației. Nu folosește cookie-uri și nu salvează nimic.
 - **Cod de bare pe bilet:** numărul în Code 128, pe care un cititor îl scrie în locul dumneavoastră, la modelele din galerie și la etichetele numerotate. Nu înlocuiește codul QR de verificare.
+- **Brățări numerotate:** etichetele numerotate au mărimea „Brățară de hârtie” (19 × 256 mm, 10 pe o foaie A4), cu capătul de lipit alb și numărul la vedere.
 
 ### Îmbunătățit
 - **Tutorial și Ajutor unificate** într-o singură secțiune.

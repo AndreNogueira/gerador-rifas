@@ -458,6 +458,22 @@ def cena_barras(a, g, T):
     g.segundos(3.6, T("Um leitor escreve o número por si", "A scanner types the number for you"))
 
 
+def cena_pulseiras(a, g, T):
+    """#516. Falta gravar em Windows com ecrã: só entra em CENAS com o vídeo e com "windows" em `core/tutorial.py`, como a da cartela."""
+    g.segundos(1.8, T("Pulseiras numeradas", "Numbered wristbands"))
+    a._abrir_extra("numeradas", extras.EtiquetasNumeradas)
+    janela = a.w_extras["numeradas"]
+    janela._mudar_formato(next(r for r, k in janela.rotulos.items() if k == core.etiquetas.FORMATO_PULSEIRA))
+    janela.m_formato.set(next(r for r, k in janela.rotulos.items() if k == core.etiquetas.FORMATO_PULSEIRA))
+    g.segundos(3.0, T("Escolha «Pulseira de papel»", "Pick “Paper wristband”"))
+    janela._usar()
+    esperar(a, lambda: a.info is not None)
+    a.v_marcas.set(True)
+    a._previa()
+    esperar(a, lambda: a.st_titulo[0] == "previa_titulo_n")
+    g.segundos(3.6, T("Dez por folha, com a cola em branco", "Ten per sheet, glue end blank"))
+
+
 def cena_passo(a, g, T):
     """#503. Falta gravar em Windows com ecrã: só entra em CENAS (com UMA_RIFA) com o vídeo e com "windows" em `core/tutorial.py`, como a da cartela."""
     g.segundos(1.8, T("Numerar de 2 em 2 e sufixo", "Count by 2 and suffix"))

@@ -67,6 +67,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Folhas já picotadas:** escolha o formato pelas medidas, imprima a página de teste e acerte o desvio da impressora: cada rifa cai no seu cartão.
 - **Sorteio no seu site:** no [sorteio](/sorteio), «Pôr no meu site» dá o código HTML para mostrar o resultado, ou um sorteio por preencher, na página da sua associação. Não usa cookies nem guarda nada.
 - **Código de barras no bilhete:** o número em Code 128, para um leitor o escrever por si, nos desenhos da galeria e nas etiquetas numeradas. Não substitui o QR de verificação.
+- **Pulseiras numeradas:** as etiquetas numeradas têm o tamanho «Pulseira de papel» (19 × 256 mm, 10 por folha A4), com a ponta da cola em branco e o número à vista.
 
 ### Melhorado
 - **Tutorial e Ajuda unificados** numa só secção coerente, mais fácil de navegar.

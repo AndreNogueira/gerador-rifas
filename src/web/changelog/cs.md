@@ -65,6 +65,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Předperforované archy:** vyberte formát podle rozměrů, vytiskněte zkušební stránku a opravte posun tiskárny: každý los padne na svou kartu.
 - **Losování na vašem webu:** v [losování](/sorteio) získáte pod „Vložit na můj web“ HTML kód, který ukáže výsledek nebo prázdné losování na stránce vašeho spolku. Nepoužívá cookies a nic neukládá.
 - **Čárový kód na losu:** číslo v Code 128, které čtečka zapíše za vás, na návrzích z galerie a číslovaných štítcích. Nenahrazuje ověřovací QR kód.
+- **Číslované náramky:** číslované štítky mají velikost „Papírový náramek“ (19 × 256 mm, 10 na list A4) s prázdným lepicím koncem a dobře viditelným číslem.
 
 ### Vylepšeno
 - **Tutoriál a Nápověda sloučeny** do jedné sekce.

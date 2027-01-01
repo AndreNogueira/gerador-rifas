@@ -138,6 +138,10 @@ FUNCIONALIDADES = (
     # (menu «Extras», `app/extras.py::Opcoes` e «Etiquetas numeradas»), com o topico `tut_f_barras_*` ja nas 22 linguas, mas so entra aqui com os videos
     # gravados E publicados, como a cartela. Ao gravar: Funcionalidade("barras", PLATAFORMAS, "web_barras", ("win_m_extras", "win_opcoes")) - ou so
     # ("web",) enquanto faltar o de Windows -, a cena de docs/PENDENTE.md em e2e/videos.spec.ts e `cena_barras` em CENAS (app/testes/fazer_videos_windows.py).
+    # #516: a pulseira de papel e um formato das etiquetas numeradas, no site e na app Windows (menu «Extras»), com o topico `tut_f_pulseiras_*` ja
+    # nas 22 linguas, mas so entra aqui com os videos gravados E publicados, como a cartela. Ao gravar: Funcionalidade("pulseiras", PLATAFORMAS,
+    # "web_numeradas_titulo", ("win_m_extras", "web_numeradas_titulo")) - ou so ("web",) enquanto faltar o de Windows -, a cena de docs/PENDENTE.md
+    # em e2e/videos.spec.ts e `cena_pulseiras` em CENAS (app/testes/fazer_videos_windows.py).
     # #503: contar de N em N e sufixo existem no site (passo «Numeros») e na app Windows (menu «Extras», `app/extras.py::Opcoes`), com o topico
     # `tut_f_passo_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados (docs/ASSETS.md: precisa da chave do bucket).
     # Ao gravar: Funcionalidade("passo", PLATAFORMAS, "web_passo", ("win_m_extras", "win_opcoes")) - ou so ("web",) enquanto faltar o de

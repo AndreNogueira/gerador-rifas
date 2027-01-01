@@ -65,6 +65,7 @@
 - **Vorgestanzte Bögen:** Format nach Maßen wählen, Testseite drucken und den Versatz des Druckers ausgleichen: Jedes Los liegt auf seiner Karte.
 - **Die Ziehung auf Ihrer Website:** Bei der [Ziehung](/sorteio) liefert „Auf meiner Website zeigen“ den HTML-Code, um das Ergebnis oder eine leere Ziehung auf der Seite Ihres Vereins zu zeigen. Ohne Cookies und ohne etwas zu speichern.
 - **Strichcode auf dem Los:** die Nummer als Code 128, die ein Scanner für Sie eintippt, auf den Galerie-Vorlagen und den nummerierten Etiketten. Er ersetzt nicht den QR-Code zur Echtheitsprüfung.
+- **Nummerierte Armbänder:** Die nummerierten Etiketten gibt es jetzt in der Größe „Papierarmband“ (19 × 256 mm, 10 pro A4-Blatt), mit freiem Klebeende und gut sichtbarer Nummer.
 
 ### Verbessert
 - **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.

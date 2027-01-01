@@ -79,6 +79,20 @@ describe("as etiquetas numeradas (B8), no passo 1", () => {
     expect(usar.titulo).toBe("Bengaleiro");
   });
 
+  it("a pulseira de papel explica a ponta da cola e vai para a sessão (#516)", async () => {
+    await abrirCaixa();
+    expect(screen.queryByTestId("numeradas-pulseira")).toBeNull();
+    await userEvent.selectOptions(t("numeradas-formato"), "pulseira");
+    expect(t("numeradas-pulseira")).toHaveTextContent("fica em branco, para a cola");
+    expect(t("numeradas-formato")).toHaveAccessibleDescription(/para a cola/);
+    await waitFor(() => expect(ultimoPedido()?.formato).toBe("pulseira"));
+    await screen.findByTestId("numeradas-previa");
+    await userEvent.click(t("numeradas-usar"));
+    await waitFor(() => expect(t("estado-template")).toHaveTextContent("etiqueta"));
+    const usar = servidor.chamadas("POST", /\/sessoes\/[^/]+\/etiquetas$/)[0]?.corpo as PedidoNumeradas;
+    expect(usar.formato).toBe("pulseira");
+  });
+
   it("um aviso do servidor aparece e trava o botão", async () => {
     servidor.numeradasErro = "O texto «Associação» não cabe nesta etiqueta.";
     await abrirCaixa();

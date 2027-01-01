@@ -125,6 +125,15 @@ pump(3.0)
 ok(a.v_barras.get() and a._trabalho().barras, "«Usar estas etiquetas» liga o código de barras no pedido")
 a.v_barras.set(False)
 
+# --- pulseira de papel (#516): a dica aparece com o formato e o pedido usa-o
+a._abrir_extra("numeradas", extras.EtiquetasNumeradas)
+pu = a.w_extras["numeradas"]
+rotulo = next(r for r, k in pu.rotulos.items() if k == "pulseira")
+pu.m_formato.set(rotulo); pu._mudar_formato(rotulo)
+pump(1.5)
+ok(pu.l_pulseira.winfo_ismapped() and pu.numerada().formato == "pulseira", "a pulseira mostra a dica da ponta da cola")
+pu.destroy()
+
 # --- janela das opcoes
 a._abrir_extra("opcoes", extras.Opcoes)
 pump(0.6)
