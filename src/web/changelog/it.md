@@ -63,6 +63,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Estrarre nomi:** nell'[estrazione](/sorteio), incolla un elenco di nomi e gira la ruota, o guarda scorrere i nomi se l'elenco è lungo. Puoi togliere chi è già uscito, e i nomi non lasciano il dispositivo se non lo chiedi.
 - **[Cartelle del bingo ed estrazione](/cartoes-de-bingo):** cartelle da 75 o 90 numeri, o con parole, tutte diverse e in un unico PDF. Il giorno della festa estrai i numeri a schermo intero, con la voce, e controlla la cartella vincente. Senza importi in denaro.
 - **Fogli pretagliati:** scelga il formato dalle misure, stampi la pagina di prova e corregga lo spostamento della stampante: ogni biglietto cade sul suo cartoncino.
+- **L'estrazione nel tuo sito:** nell'[estrazione](/sorteio), «Metti sul mio sito» dà il codice HTML per mostrare il risultato, o un'estrazione da compilare, nella pagina della tua associazione. Non usa cookie e non salva nulla.
 
 ### Migliorato
 - **Tutorial e Aiuto unificati** in un’unica sezione.

@@ -1088,6 +1088,21 @@ ADMIN = Pagina("/admin", "", lambda lg: "<h1>Painel</h1>", indexavel=False, no_m
                titulo_fixo=f"Painel | {NOME}", descricao_fixa="Painel de administração.")
 
 
+# O sorteio reduzido que se poe noutros sites (#512, `SorteioIncorporado.tsx`): fora de `ROTAS` e de `SEM_INDICE` porque tem um so endereco, sem prefixo de lingua.
+INCORPORADO = Pagina("/sorteio-incorporado", "d_sorteio", lambda lg: "", _page_name("web_sorteio"), indexavel=False, no_mapa=False)
+_RAIZ = re.compile(rf'<div id="raiz">.*?{re.escape(MARCADOR_CORPO)}', re.S)
+_SCRIPT_DO_TEMA = re.compile(r"\s*<script>.*?</script>", re.S)               # o que le as preferencias (cookies e armazenamento local)
+_MANIFESTO = re.compile(r'\s*<link rel="manifest"[^>]*>')
+
+
+def renderizar_incorporado(html_base: str, base: str, lg: str) -> str:
+    """O HTML da pagina reduzida: sem o cabecalho do site, sem ligacoes (dentro da `<iframe>` nenhuma outra pagina abre), sem a app instalavel e sem o
+    script que le as preferencias guardadas."""
+    html_base = _SCRIPT_DO_TEMA.sub("", _MANIFESTO.sub("", html_base))
+    html_base = _RAIZ.sub('<div id="raiz"><p aria-busy="true">…</p>', html_base, count=1)
+    return renderizar(html_base, INCORPORADO, base, lg)
+
+
 def _body_404(lg: str) -> str:
     saidas = "".join(f'<p><a href="{_escaped_path(lg, para)}">{html.escape(i18n.traduzir(chave, lg))}</a></p>'
                      for para, chave in (("/", "app_nome"), (guias.INDICE, "web_comofazer_titulo")))

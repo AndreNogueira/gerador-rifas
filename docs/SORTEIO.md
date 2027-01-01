@@ -99,6 +99,22 @@ Os nomes vivem na memória da página: não vão ao servidor, não se guardam e 
 
 Na app Windows (menu «Extras») dá os mesmos nomes; não tem roleta nem ligações.
 
+## Pôr o sorteio noutro site (#512)
+
+«Pôr no meu site» (`PorNoSite.tsx`) dá o código de uma `<iframe>` para `/sorteio-incorporado?lingua=<língua>` (`SorteioIncorporado.tsx`).
+
+- **Com um resultado à vista**, o endereço leva a seguir o mesmo que a ligação do sorteio (`&de=…&s=…#lista=…`) e a página só o mostra: os dados não se mudam, para ninguém tirar dali outro resultado como se fosse o da rifa. Se faltar ou sobrar alguma coisa no endereço, não aparece resultado nenhum. Uma lista que não cabe na ligação também não cabe aqui, e a página diz-o em vez de dar o código.
+- **Sem resultado**, é um sorteio por preencher, que cada visitante usa por si.
+- Um sorteio de nomes não se põe noutro site: era publicar os nomes.
+
+**É a única página que outro site pode mostrar.** O resto leva sempre `X-Frame-Options: SAMEORIGIN`; quem serve esta (`app.frontend_estatico`) marca o pedido e só então o cabeçalho falta. A exceção é por endereço exato, tal como chegou (`raw_path`): com maiúsculas, barras a mais, outra codificação ou prefixo de língua é um 404 bloqueado, e por isso a língua vai em `?lingua=`. Os testes estão em `tests/test_web_cabecalhos.py` e, num browser a sério, em `e2e/paginas.spec.ts`. Regras para quem lhe mexer:
+
+- nada do resto do site se monta nela (`main.tsx` decide ao abrir, uma só vez) e todas as ligações abrem noutro separador;
+- não lê nem escreve cookies nem armazenamento local, não regista o service worker, não tem anúncios e não envia estatísticas nem avisos de erro; o servidor não a conta como página vista;
+- fica fora dos motores de pesquisa (`noindex` na página e no cabeçalho, fora do sitemap e de `seo.ROTAS`), mas não do `robots.txt`: o robô tem de a ler para ver o `noindex`.
+
+O único pedido a terceiros é o do botão do drand, com o aviso ao lado. Na app Windows não existe: um programa instalado não se mostra num site.
+
 ## A semente é o que torna o sorteio honesto
 
 O algoritmo é público, por isso **quem escolhe a semente controla o resultado**. Para ninguém poder escolher uma semente que lhe dê um número favorável, a semente tem de ser algo que:

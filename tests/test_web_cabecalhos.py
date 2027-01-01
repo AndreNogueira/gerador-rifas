@@ -1,13 +1,16 @@
 """Cabeçalhos de segurança em toda a resposta, o `nosniff` sem quebrar nenhum ficheiro (cada um com o seu tipo) e HEAD nas páginas, no sitemap e nos ficheiros."""
+import asyncio
 import gzip
 import mimetypes
 from pathlib import Path
+from urllib.parse import unquote
 
 import pytest
 
 pytest.importorskip("fastapi", reason="a webapp precisa do grupo `web` (uv sync)")
+from core import i18n
 from fastapi.testclient import TestClient
-from web import app as modulo_app
+from web import app as modulo_app, seo
 from web.app import CABECALHOS_SEGURANCA, CSP_RELATORIO, HSTS, criar_app
 
 INDEX = '<!doctype html><html lang="pt"><head><!--seo:cabecalho--></head><body><div id="raiz"><!--seo:corpo--></div></body></html>'
@@ -119,3 +122,96 @@ def test_os_cabecalhos_nao_estragam_a_pagina_de_administracao(c, monkeypatch):
     r = c.get("/admin")
     assert r.headers["cache-control"] == "no-store" and r.headers["x-robots-tag"] == "noindex, nofollow" and r.headers["x-frame-options"] == "SAMEORIGIN"
     assert modulo_app.CABECALHOS_SEGURANCA                                                      # (a política de frames não impede o próprio site de se enquadrar)
+
+
+# ------------------------------------------------------------------ o sorteio que se põe noutros sites (#512): a única exceção ao `X-Frame-Options`
+INCORPORADO = "/sorteio-incorporado"
+
+
+def _pedir_tal_e_qual(app, metodo: str, caminho: str) -> tuple[int, dict[str, str]]:
+    """Um pedido ASGI sem passar por um cliente, que arrumaria o endereço (`..`, `//`, `%2D`) antes de o mandar."""
+    partes = []
+
+    async def receber():
+        return {"type": "http.request", "body": b"", "more_body": False}
+
+    async def enviar(mensagem):
+        partes.append(mensagem)
+    scope = {"type": "http", "asgi": {"version": "3.0"}, "http_version": "1.1", "method": metodo, "scheme": "http", "path": unquote(caminho), "raw_path": caminho.encode(),
+             "root_path": "", "query_string": b"", "headers": [(b"host", b"testserver")], "client": ("testclient", 1), "server": ("testserver", 80)}
+    asyncio.run(app(scope, receber, enviar))
+    return partes[0]["status"], {n.decode().lower(): v.decode() for n, v in partes[0]["headers"]}
+
+
+def test_so_a_pagina_reduzida_do_sorteio_se_pode_mostrar_noutros_sites(c):
+    for r in (c.get(INCORPORADO), c.head(INCORPORADO), c.get(f"{INCORPORADO}?lingua=de&de=1&ate=100&n=3&s=abc")):
+        assert r.status_code == 200 and "x-frame-options" not in r.headers and "content-security-policy" not in r.headers
+        for nome, valor in CABECALHOS_SEGURANCA.items():                                # os outros cabeçalhos ficam todos
+            assert nome == "X-Frame-Options" or r.headers.get(nome) == valor, nome
+        assert r.headers["x-robots-tag"] == "noindex, nofollow" and "set-cookie" not in r.headers
+
+
+@pytest.mark.parametrize("caminho", [
+    *(f"/{p}{INCORPORADO}" for p in ("en", "pt-br", "pt", "EN", "xx", "api", "admin", "assets")),
+    *(f"{INCORPORADO}{fim}" for fim in ("/", "//", "/x", "/admin", "/../admin", "/%2e%2e/admin", "%2F", "%00", "%20", ".html", ";x=1", "%3Flingua=en")),
+    "/Sorteio-Incorporado", "/SORTEIO-INCORPORADO", "/" + INCORPORADO, "/." + INCORPORADO, "/%2e" + INCORPORADO, "/sorteio%2Dincorporado", "/%73orteio-incorporado",
+    "/x/.." + INCORPORADO, "/sorteio-incorporad%6F",
+])
+def test_qualquer_outra_forma_do_endereco_continua_bloqueada(c, caminho):
+    """O pedido vai tal e qual, como o uvicorn o entrega; um redirecionamento também sai bloqueado."""
+    for metodo in ("GET", "HEAD"):
+        estado, cabecalhos = _pedir_tal_e_qual(c.app, metodo, caminho)
+        assert cabecalhos.get("x-frame-options") == "SAMEORIGIN" and estado in (301, 404, 405), (metodo, caminho, estado)
+
+
+def test_o_pedido_tal_e_qual_ao_endereco_certo_e_o_unico_sem_o_bloqueio(c):
+    estado, cabecalhos = _pedir_tal_e_qual(c.app, "GET", INCORPORADO)
+    assert estado == 200 and "x-frame-options" not in cabecalhos
+
+
+def test_todo_o_resto_do_site_continua_bloqueado(c, monkeypatch):
+    monkeypatch.setenv("ADMIN_TOKEN", "palavra-passe-muito-longa-123")
+    fixas = [r.path for r in c.app.routes if getattr(r, "methods", None) and "GET" in r.methods and "{" not in r.path]
+    linguas = [p for p in (*seo.ROTAS, *seo.SEM_INDICE) for p in (p, seo.caminho_na_lingua(p, "en"))]
+    for caminho in (*linguas, *fixas, *("/" + f for f in FICHEIROS), "/admin", "/api/admin/resumo", "/api/v1/docs", "/api/inexistente", "/nao-existe", "/v/abc", "/index.html"):
+        for pedido in (caminho, f"{caminho}?lingua=en&caminho={INCORPORADO}"):
+            r = c.get(pedido, follow_redirects=False)
+            assert r.headers.get("x-frame-options") == "SAMEORIGIN", (pedido, r.status_code)
+    r = c.post(INCORPORADO)
+    assert r.status_code == 405 and r.headers["x-frame-options"] == "SAMEORIGIN"
+
+
+def test_um_erro_na_pagina_reduzida_sai_bloqueado(c, monkeypatch, tmp_path):
+    def rebenta(*_):
+        raise RuntimeError("avaria")
+    monkeypatch.setattr(seo, "renderizar_incorporado", rebenta)
+    r = c.get(INCORPORADO)
+    assert r.status_code == 500 and r.headers["x-frame-options"] == "SAMEORIGIN"
+    r = TestClient(criar_app(frontend=tmp_path / "vazio", armazenamento=tmp_path / "outros")).get(INCORPORADO)       # frontend por compilar
+    assert r.status_code == 503 and r.headers["x-frame-options"] == "SAMEORIGIN"
+
+
+def test_a_pagina_reduzida_nao_le_preferencias_nem_traz_ligacoes_anuncios_ou_indexacao(c, monkeypatch):
+    monkeypatch.setenv("ADSENSE_CLIENTE", "ca-pub-1234567890123456")
+    index = (Path(modulo_app.__file__).parent / "frontend" / "index.html").read_text(encoding="utf-8")
+    assert "document.cookie" in index and "localStorage" in index and 'rel="manifest"' in index
+    h = seo.renderizar_incorporado(index, "https://exemplo.pt", "de")
+    assert '<html lang="de"' in h and "noindex,nofollow" in h and "<title>Ziehung" in h and '<script type="module"' in h
+    for fora in ("cookie", "localStorage", "manifest", "googlesyndication", "canonical", "hreflang", 'class="casca"', "<a ", "<!--seo:"):
+        assert fora not in h, fora
+    assert INCORPORADO not in c.get("/sitemap.xml").text and INCORPORADO not in c.get("/robots.txt").text       # o robô tem de a poder ler para ver o `noindex`
+    assert INCORPORADO not in seo.ROTAS and INCORPORADO not in seo.SEM_INDICE
+    for lingua, esperada in (("en", "en"), ("pt-br", "pt-br"), ("xx", "pt"), ("", "pt"), ('"><script>', "pt")):                # língua desconhecida: português
+        assert c.get(INCORPORADO, params={"lingua": lingua}).headers["content-language"] == i18n.bcp47(esperada)
+
+
+def test_a_pagina_reduzida_nao_conta_como_pagina_vista(c):
+    m = c.app.state.servico.metricas
+    c.get(INCORPORADO)
+    m.descarregar(tudo=True)
+    assert m._consultar("SELECT COUNT(*) FROM eventos WHERE tipo = 'pagina'", atualizar=False)[0][0] == 0
+
+
+def test_o_caminho_da_pagina_reduzida_e_o_mesmo_no_browser():
+    caminhos = (Path(modulo_app.__file__).parent / "frontend" / "src" / "caminhos.ts").read_text(encoding="utf-8")
+    assert f'INCORPORADO = "{seo.INCORPORADO.caminho}"' in caminhos and seo.INCORPORADO.caminho == INCORPORADO

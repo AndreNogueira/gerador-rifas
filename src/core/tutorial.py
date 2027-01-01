@@ -155,6 +155,10 @@ FUNCIONALIDADES = (
     # `tut_f_nomes_*` ja esta nas 22 linguas, mas so entra aqui com os videos gravados E publicados, como a cartela. Ao gravar:
     # Funcionalidade("nomes", ("web",), "web_sorteio") e a cena de docs/PENDENTE.md. O topico fala da roleta e da ligacao: para juntar "windows"
     # (("win_m_extras", "tut_f_nomes_t")) e preciso o video de la e um texto que sirva as duas.
+    # #512: por o sorteio noutro site (`/sorteio`, «Por no meu site», e a pagina `/sorteio-incorporado`) e so do site: o codigo mostra uma pagina web dentro de
+    # outra, e um programa instalado no computador nao se pode mostrar num site nem produz ligacoes. O topico `tut_f_sorteio_site_*` ja esta nas 22 linguas,
+    # mas so entra aqui com os videos gravados E publicados, como a cartela. Ao gravar: Funcionalidade("sorteio_site", ("web",), "web_sorteio") e a cena
+    # de docs/PENDENTE.md em e2e/videos.spec.ts.
     # docs/PLANO_GUARDADOS.md: guardar e repor o template, os algarismos e as opcoes com nome, sem contas (core/guardados.py).
     # #266: a janela ja existe na app Windows (`app/extras.py::Guardados`), mas a plataforma "windows" so entra aqui com os videos
     # windows_guardados_pt.mp4 e windows_guardados_en.mp4. Ao grava-los: Funcionalidade("guardados", PLATAFORMAS, "web_guardados_titulo",

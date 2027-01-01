@@ -1,4 +1,7 @@
+import { createServer } from "node:http";
+import type { AddressInfo } from "node:net";
 import { expect, test } from "@playwright/test";
+import { medirContraste } from "./ajuda-contraste";
 
 test.describe("páginas, sorteio e PWA", () => {
   test("o português do Brasil abre em /pt-br, com o vocabulário de lá, lang pt-BR e o seletor nesse valor", async ({
@@ -470,4 +473,107 @@ test("o calendário de atividades a 1440 px: um dia por linha, campos da mesma a
     .getByTestId("calendario-atividade-0-manha")
     .evaluate((e) => getComputedStyle(e).accentColor);
   expect(cor).not.toBe("auto");
+});
+
+test("o sorteio noutro site: só a página reduzida abre lá dentro, e não guarda nada (#512)", async ({
+  page,
+  context,
+  baseURL,
+}) => {
+  await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: baseURL });
+  await page.goto("/sorteio");
+  await page.getByTestId("sorteio-n").fill("3");
+  await page.getByTestId("sorteio-semente").fill("semente-um");
+  await page.getByTestId("sorteio-sortear").click();
+  await page.getByTestId("sorteio-site").click();
+  await page.getByTestId("sorteio-site-copiar").click();
+  await expect(page.getByTestId("sorteio-site-copiado")).toHaveText("Código HTML copiado.");
+  const codigo = await page.getByTestId("sorteio-site-codigo").inputValue();
+  await context.clearCookies();
+
+  // o site da associação: outro servidor, noutro domínio («localhost» e não «127.0.0.1»), com o código colado e três páginas que não pode mostrar
+  const proibidas = ["/sorteio", "/en/sorteio-incorporado", "/sorteio-incorporado/"];
+  const outro = createServer((_, r) => {
+    r.setHeader("Content-Type", "text/html; charset=utf-8");
+    const outras = proibidas.map((c, i) => `<iframe name="nao${i}" src="${baseURL}${c}"></iframe>`).join("");
+    r.end(`<!doctype html><h1>A minha associação</h1>${codigo}${outras}`);
+  });
+  await new Promise<void>((pronto) => outro.listen(0, "localhost", pronto));
+  try {
+    const visitante = await context.newPage();
+    // qualquer leitura ou escrita no aparelho, em qualquer das molduras, fica anotada
+    await visitante.addInitScript(() => {
+      const w = window as unknown as { usos: string[] };
+      w.usos = [];
+      const vigiar = (alvo: object, nome: string) => {
+        const d = Object.getOwnPropertyDescriptor(alvo, nome);
+        Object.defineProperty(alvo, nome, {
+          configurable: true,
+          get() {
+            w.usos.push(nome);
+            return d?.get?.call(this);
+          },
+          set(v) {
+            w.usos.push(`${nome}=`);
+            d?.set?.call(this, v);
+          },
+        });
+      };
+      for (const n of ["localStorage", "sessionStorage", "indexedDB", "caches"]) vigiar(window, n);
+      vigiar(Document.prototype, "cookie");
+      vigiar(Navigator.prototype, "serviceWorker");
+    });
+    const pedidos: string[] = [];
+    visitante.on("request", (r) => {
+      if (r.frame().url().includes("/sorteio-incorporado?")) pedidos.push(`${r.method()} ${r.url()}`);
+    });
+    await visitante.goto(`http://localhost:${(outro.address() as AddressInfo).port}/`);
+    const dentro = visitante.frameLocator('iframe[title="Sorteio"]');
+    await expect(dentro.getByTestId("incorporado-resultado").locator("li")).toHaveText(["29", "38", "74"]);
+    await visitante.waitForLoadState("networkidle");
+    const moldura = visitante.frames().find((f) => f.url().includes("/sorteio-incorporado?"));
+    expect(await moldura?.evaluate(() => (window as unknown as { usos: string[] }).usos)).toEqual([]);
+    expect(await context.cookies()).toEqual([]);
+    expect(pedidos.filter((p) => !p.startsWith(`GET ${baseURL}/`))).toEqual([]);
+    expect(
+      pedidos.filter((p) => p.includes("/api/")).every((p) => /\/api\/(linguas|textos\/pt)$/.test(p)),
+    ).toBe(true);
+    for (const i of proibidas.keys()) {
+      await expect.poll(() => visitante.frame(`nao${i}`)?.url()).toMatch(/^chrome-error:/); // o browser recusou-a
+      await expect(visitante.frameLocator(`[name=nao${i}]`).locator("#raiz")).toHaveCount(0);
+    }
+    // confirmar abre a página completa, noutro separador
+    const [nova] = await Promise.all([
+      context.waitForEvent("page"),
+      dentro.getByTestId("incorporado-conferir").click(),
+    ]);
+    await expect(nova.getByTestId("sorteio-resultado").locator("li")).toHaveText(["29", "38", "74"]);
+  } finally {
+    outro.close();
+    outro.closeAllConnections();
+  }
+});
+
+test("a página reduzida do sorteio a 320 px, em alemão, russo e grego, cabe e lê-se em claro e em escuro (#512)", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 320, height: 640 });
+  for (const modo of ["light", "dark"] as const) {
+    await page.emulateMedia({ colorScheme: modo, reducedMotion: "reduce" });
+    for (const lingua of ["de", "ru", "el"])
+      for (const resto of ["", `&de=1&ate=100&n=3&s=drand%3A5000000%3A${"ab".repeat(32)}`]) {
+        await page.goto(`/sorteio-incorporado?lingua=${lingua}${resto}`);
+        await expect(page.getByTestId(resto ? "incorporado-resultado" : "incorporado-sortear")).toBeVisible();
+        const caso = `${lingua} ${modo} ${resto}`;
+        const medidas = await page.evaluate(() => ({
+          sobra: document.documentElement.scrollWidth - window.innerWidth,
+          baixos: [...document.querySelectorAll("a, button, input")]
+            .filter((e) => e.getBoundingClientRect().height < 44)
+            .map((e) => e.outerHTML),
+        }));
+        expect(medidas.sobra, caso).toBeLessThanOrEqual(0);
+        expect(medidas.baixos, caso).toEqual([]);
+        expect((await medirContraste(page)).falhas, caso).toEqual([]);
+      }
+  }
 });

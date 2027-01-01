@@ -63,6 +63,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Sortejar noms:** al [sorteig](/sorteio), enganxeu una llista de noms i feu girar la ruleta, o mireu com passen els noms si la llista és llarga. Podeu treure qui ja ha sortit, i els noms no surten del dispositiu si no ho demaneu.
 - **[Cartrons de bingo i sorteig](/cartoes-de-bingo):** cartrons de 75 o 90 números, o amb paraules, tots diferents i en un sol PDF. El dia de la festa, traieu els números a pantalla completa, amb veu, i comproveu el cartró guanyador. Sense quantitats de diners.
 - **Fulls precoupats:** trieu el format per les mides, imprimiu la pàgina de prova i corregiu la desviació de la impressora: cada butlleta cau a la seva targeta.
+- **El sorteig al vostre web:** al [sorteig](/sorteio), «Posa'l al meu web» dona el codi HTML per mostrar el resultat, o un sorteig per omplir, a la pàgina de la vostra associació. No fa servir galetes ni desa res.
 
 ### Millorat
 - **Tutorial i Ajuda unificats** en una sola secció.

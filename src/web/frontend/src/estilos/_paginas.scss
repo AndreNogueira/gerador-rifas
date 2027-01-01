@@ -439,6 +439,36 @@ dialog.palco {
     transform: translateY(-0.2em);
   }
 }
+// o sorteio dentro de outro site (SorteioIncorporado.tsx, #512): só o cartão, sem a faixa de cor do cabeçalho
+body:has(.incorporado)::before {
+  display: none;
+}
+.incorporado {
+  padding: 12px;
+
+  .linha {
+    align-items: end; // uma etiqueta de três linhas não estica os campos ao lado
+  }
+
+  dl {
+    display: grid;
+    gap: 8px;
+    margin: 0;
+  }
+  dt {
+    font-size: 0.88rem;
+    color: var(--suave);
+  }
+  dd {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+}
 // a caixa dos resultados: a do sorteio e as duas da calculadora
 .sorteio .sorteados,
 .calculadora .sorteados {
@@ -510,6 +540,19 @@ dialog.palco {
   }
   .sorteados > button {
     justify-self: start;
+  }
+  // «Pôr no meu site» (#512)
+  .por-no-site {
+    &,
+    > [id] {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 12px;
+    }
+    textarea {
+      font-family: ui-monospace, monospace;
+      overflow-wrap: anywhere;
+    }
   }
   // a imagem do resultado e os sorteios feitos neste aparelho (#511)
   .imagem-sorteio,

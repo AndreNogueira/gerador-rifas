@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { INCORPORADO } from "./caminhos";
 
 /** O nome da app que o servidor pôs na casca do HTML, já na língua da página: lê-se antes de o React a substituir. */
 const NOME = document.querySelector("#raiz .casca .nome")?.textContent || "Gerador de Rifas";
@@ -8,6 +9,8 @@ const NOME = document.querySelector("#raiz .casca .nome")?.textContent || "Gerad
  * conteúdo), para nada piscar entre um e outro. Só classes do cabeçalho a sério (`Cabecalho.tsx`), por isso a altura é a mesma.
  */
 export function Casca({ children }: { children?: ReactNode }) {
+  const conteudo = children ?? <p aria-busy="true">…</p>;
+  if (window.location.pathname === INCORPORADO) return conteudo; // dentro de outro site não há cabeçalho
   return (
     <div className="casca">
       <header className="topo">
@@ -16,7 +19,7 @@ export function Casca({ children }: { children?: ReactNode }) {
           <p className="nome">{NOME}</p>
         </div>
       </header>
-      <div className="conteudo">{children ?? <p aria-busy="true">…</p>}</div>
+      <div className="conteudo">{conteudo}</div>
     </div>
   );
 }

@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 // O site fica leve para quem só gera rifas: o painel do dono, o editor, o preçário, o sorteio e a própria ferramenta ("/criar", desde a issue #225) são ficheiros à parte (`src/preguicoso.ts`) que só se pedem quando se abre a página.
 const PARTES =
-  /\/assets\/(Admin|Editor|Precario|Sorteio|Calculadora|CalendarioAtividades|Cartela|Quadro|Crachas|Bingo|Modelos|Gerador)-[^/]+\.js/;
+  /\/assets\/(Admin|Editor|Precario|Sorteio|SorteioIncorporado|Calculadora|CalendarioAtividades|Cartela|Quadro|Crachas|Bingo|Modelos|Gerador)-[^/]+\.js/;
 
 function partesPedidas(page: import("@playwright/test").Page): string[] {
   const nomes: string[] = [];
@@ -37,6 +37,16 @@ test("o sorteio descarrega só o seu ficheiro e funciona", async ({ page }) => {
   await expect(page.getByTestId("sorteio-n")).toBeVisible(); // só existe na página desenhada (o <h1> do HTML estático de SEO aparece antes de o React montar)
   await page.waitForLoadState("networkidle");
   expect(pedidas).toEqual(["Sorteio"]);
+});
+
+test("o sorteio para pôr noutros sites descarrega só o seu ficheiro, sem o da página do sorteio (#512)", async ({
+  page,
+}) => {
+  const pedidas = partesPedidas(page);
+  await page.goto("/sorteio-incorporado");
+  await expect(page.getByTestId("incorporado-sortear")).toBeVisible(); // só existe na página desenhada
+  await page.waitForLoadState("networkidle");
+  expect(pedidas).toEqual(["SorteioIncorporado"]);
 });
 
 test("o preçário descarrega só o seu ficheiro e funciona", async ({ page }) => {
