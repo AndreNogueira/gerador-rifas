@@ -189,6 +189,18 @@ export const TEXTOS: Record<string, Record<string, string>> = {
       "Esta não é a lista deste sorteio: a impressão digital é diferente. Confirme os nomes e a ordem.",
     web_nomes_como:
       "Cada nome vale a sua posição na lista (1, 2, 3…) e sorteiam-se essas posições como os números de uma rifa. Por isso, a mesma lista, pela mesma ordem, e o mesmo código dão sempre o mesmo resultado.",
+    web_site_botao: "Pôr no meu site",
+    web_site_feito:
+      "Cole este código no seu site. Mostra este sorteio, com os números que saíram e uma ligação para qualquer pessoa o confirmar.",
+    web_site_vazio:
+      "Cole este código no seu site. Mostra um sorteio por preencher, que cada visitante pode usar. Para mostrar o seu resultado, sorteie primeiro e só depois copie o código.",
+    web_site_codigo: "Código HTML para colar",
+    web_site_copiar: "Copiar o código HTML",
+    web_site_copiado: "Código HTML copiado.",
+    web_site_nota: "No seu site, o sorteio não usa cookies nem guarda nada no aparelho de quem o vê.",
+    web_site_nao_cabe:
+      "A lista é grande demais para ir no código. Este sorteio não se pode mostrar noutro site.",
+    web_site_conferir: "Confirmar este sorteio",
     web_palco_abrir: "Mostrar em ecrã inteiro",
     web_palco_titulo: "Título da rifa (opcional)",
     web_palco_premio: "{n}.º prémio de {total}",

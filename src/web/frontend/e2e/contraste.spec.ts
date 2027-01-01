@@ -126,6 +126,8 @@ for (const tema of TEMAS) {
           await page.getByTestId("sorteio-imagem-fazer").click();
           await expect(page.getByTestId("sorteio-imagem-previa")).toBeVisible();
           await expect(page.getByTestId("sorteios-feitos")).toBeVisible();
+          await page.getByTestId("sorteio-site").press("Enter"); // o código para pôr noutro site (#512)
+          await page.mouse.move(0, 0); // o rato tinha ficado onde a página, ao crescer, pôs este botão
           // a página inteira: estas zonas ficam abaixo da janela, e com `raiz` só se mede o que está à vista
           const comImagem = await medirContraste(page);
           medidos += comImagem.medidos;

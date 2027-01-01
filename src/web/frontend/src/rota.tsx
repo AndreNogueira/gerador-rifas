@@ -1,4 +1,5 @@
 import { type AnchorHTMLAttributes, type MouseEvent, useSyncExternalStore } from "react";
+import { INCORPORADO } from "./caminhos";
 
 // Um router mínimo: usa o History API. O FastAPI devolve o index.html para qualquer caminho que não seja da API.
 // A língua vive no URL (SEO por língua, `docs/SEO.md`): o português sem prefixo (`/tutorial`) e as outras 21 com ele (`/en/tutorial`). Para o resto da
@@ -47,13 +48,13 @@ export function semPrefixo(caminho: string): string {
   return resto === "" ? "/" : resto;
 }
 
-/** `/tutorial?p=2` → `/en/tutorial?p=2` (o português e o painel não levam prefixo). */
+/** `/tutorial?p=2` → `/en/tutorial?p=2` (o português, o painel e o sorteio para outros sites não levam prefixo). */
 export function comPrefixo(para: string, lingua: string | null): string {
   const i = para.search(/[?#]/);
   const caminho = i < 0 ? para : para.slice(0, i);
   const cauda = i < 0 ? "" : para.slice(i);
-  if (!lingua || lingua === "pt" || !LINGUAS_COM_PREFIXO.includes(lingua) || caminho.startsWith("/admin"))
-    return para;
+  if (!lingua || lingua === "pt" || !LINGUAS_COM_PREFIXO.includes(lingua)) return para;
+  if (caminho.startsWith("/admin") || caminho === INCORPORADO) return para;
   return `/${lingua}${caminho === "/" ? "" : caminho}${cauda}`;
 }
 

@@ -97,6 +97,9 @@ CABECALHOS_SEGURANCA = {
     "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
     "Content-Security-Policy-Report-Only": CSP_RELATORIO,
 }
+# A UNICA excecao ao `X-Frame-Options` (#512): a pagina reduzida do sorteio, que as associacoes poem no site delas. Quem a serve (`frontend_estatico`) marca o
+# pedido com esta chave, e so depois de confirmar o endereco exato e a lingua: o middleware nunca decide pelo caminho. Sem a marca, o cabecalho vai sempre.
+_NOUTROS_SITES = "rifas_noutros_sites"
 HSTS = "max-age=31536000"
 
 
@@ -592,8 +595,10 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
         resposta.headers["X-Request-ID"] = rid
         if caminho.startswith(("/ajuda/", "/videos/")):
             resposta.headers.setdefault("Cache-Control", "public, max-age=86400")   # capturas e videos: nome fixo, podem ser regravados; 1 dia poupa o pedido sem arriscar ficar preso a uma versao antiga
+        noutros_sites = request.scope.get(_NOUTROS_SITES) is True and resposta.status_code == 200
         for nome, valor in CABECALHOS_SEGURANCA.items():
-            resposta.headers.setdefault(nome, valor)
+            if nome != "X-Frame-Options" or not noutros_sites:
+                resposta.headers.setdefault(nome, valor)
         if request.url.scheme == "https" or request.headers.get("x-forwarded-proto", "").lower() == "https":
             resposta.headers.setdefault("Strict-Transport-Security", HSTS)
         if caminho.startswith(("/api/", "/health")) or config.sem_indexacao():     # `SEM_INDICE` (staging): nada se indexa
@@ -675,6 +680,14 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
             elif alvo.name == "og-imagem.png":                                        # pesada e sem nome com hash: 1 semana (o `ETag` valida o resto se mudar entretanto)
                 cabecalhos = {"Cache-Control": "public, max-age=604800"}
             return _enviar(alvo, request, cabecalhos)
+        # o sorteio para por noutros sites (#512): um so endereco, letra a letra (`raw_path`: nem codificado de outra forma, nem com barras a mais, nem com prefixo
+        # de lingua, que aqui vai em `?lingua=`). Qualquer outra forma segue para baixo e acaba num 404 com todos os cabecalhos. Nao conta como pagina vista.
+        if caminho == seo.INCORPORADO.caminho[1:] and request.scope.get("raw_path") == seo.INCORPORADO.caminho.encode():
+            lg = request.query_params.get("lingua", "pt")
+            lg = lg if lg in i18n.LINGUAS else "pt"
+            request.scope[_NOUTROS_SITES] = True
+            return HTMLResponse(seo.renderizar_incorporado(index.read_text(encoding="utf-8"), seo.url_publica(request), lg),
+                                headers={"Cache-Control": "no-cache", "Content-Language": i18n.bcp47(lg), "X-Robots-Tag": "noindex, nofollow"})
         lg, sem_prefixo = seo.separar_lingua(caminho)
         if lg == "pt-prefixado":                                                    # /pt/tutorial -> /tutorial (um so URL por pagina)
             return RedirectResponse("/" + sem_prefixo.strip("/"), status_code=301)

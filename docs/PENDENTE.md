@@ -33,6 +33,7 @@ a fase:
 | Vídeo do **sorteio em ecrã inteiro** (#501), só do site, e o registo `palco` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #501 |
 | Vídeo da **imagem do sorteio e histórico no aparelho** (#511), só do site, e o registo `sorteio_imagem` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #511 |
 | Vídeo de **sortear nomes** (#510), site, e o registo `nomes` em `core/tutorial.py::FUNCIONALIDADES`; a janela `app/extras.py::SorteioNomes` falta provar num Windows com ecrã (`teste_extras.py`) e gravar | **bloqueado**: como a cartela, falta a chave do bucket e, para o de Windows, um ecrã. A cena do site está mais abaixo; a de Windows está por escrever | #510 |
+| Vídeo de **pôr o sorteio noutro site** (#512), só no site, e o registo `sorteio_site` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo. Não existe na app Windows (a razão está no comentário de `core/tutorial.py`) | #512 |
 | Paridade na app Windows do **sorteio em ecrã inteiro** (#501) | **por decidir pelo dono**: só no site por agora (não há ecrã para o provar) | #501 |
 | Paridade na app Windows (`app/extras.py` + `app.tutorial.py`) para: ficha de encomenda (B11.6), mensagem WhatsApp (B11.7), reconciliação de vendas em numerário (B11.1), vários prémios no sorteio (B11.5) | **por decidir pelo dono** (decisão de 2026-12-19 registada na tabela de progresso: "ambiente sem ecrã, não verificável aqui") — ou justificação formal de que não faz sentido (ex.: B11.7/B11.1 são só-browser por natureza) | B11.1/.5/.6/.7 |
 | Nomes de rotas internas em inglês (B1): confirmar que nenhuma página nova desde B1 nasceu com nome em português | **contínuo**: cada bloco novo tem de seguir a convenção | B1 |
@@ -466,6 +467,33 @@ Entra na lista `CENAS`, depois da dos crachás, no mesmo commit que os vídeos `
       await escrever(page, page.getByTestId("bingo-conferir-n"), "12");
       await legenda(page, T("Escreva o número do cartão para o conferir", "Type the card number to check it"), 2400);
       await clicar(page, page.getByTestId("bingo-palco-fechar"));
+    },
+  },
+```
+
+## Cena do vídeo de pôr o sorteio noutro site (#512), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, depois da de sortear nomes, no mesmo commit que os vídeos `web_sorteio_site_pt.mp4`/`web_sorteio_site_en.mp4` e que a
+`Funcionalidade("sorteio_site", …)` do comentário em `core/tutorial.py`.
+
+```ts
+  {
+    id: "sorteio_site",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/sorteio" : `/${lg}/sorteio`);
+      await legenda(page, T("Pôr o sorteio no seu site", "Put the draw on your website"), 2000);
+      await page.getByTestId("sorteio-n").fill("3");
+      await escrever(page, page.getByTestId("sorteio-semente"), "drand:5000000:abcdef");
+      await clicar(page, page.getByTestId("sorteio-sortear"));
+      await clicar(page, page.getByTestId("sorteio-site"));
+      await legenda(page, T("Copie o código HTML", "Copy the HTML code"), 2400);
+      const codigo = await page.getByTestId("sorteio-site-codigo").inputValue();
+      await clicar(page, page.getByTestId("sorteio-site-copiar"));
+      await page.goto(/src="([^"]+)"/.exec(codigo)?.[1]?.replaceAll("&amp;", "&") ?? "");
+      await expect(page.getByTestId("incorporado-resultado")).toBeVisible();
+      await legenda(page, T("É isto que aparece no seu site", "This is what appears on your website"), 2400);
+      await ir(page, page.getByTestId("incorporado-conferir"));
+      await legenda(page, T("Qualquer pessoa pode confirmar o resultado", "Anyone can check the result"), 2400);
     },
   },
 ```

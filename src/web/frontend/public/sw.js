@@ -4,7 +4,7 @@
 // instala uma cache nova e apaga as antigas. Ficheiro simples e legível de propósito (não passa pelo ofuscador).
 const VERSAO = new URL(self.location.href).searchParams.get("v") || "0";
 const CACHE = `rifas-casca-${VERSAO}`;
-const NUNCA = ["/api", "/health", "/admin", "/ajuda", "/videos", "/sw.js"]; // o caminho ou o que está debaixo dele
+const NUNCA = ["/api", "/health", "/admin", "/ajuda", "/videos", "/sw.js", "/sorteio-incorporado"]; // o caminho ou o que está debaixo dele
 const TEXTOS = /^\/api\/(linguas|textos\/[\w-]+)$/; // com hífen: pt-br
 
 /** As línguas cujos textos se guardam: o português (a casca é a de `/`), a das páginas abertas e as que a cache da versão anterior já tinha. */

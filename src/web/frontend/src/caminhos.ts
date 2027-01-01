@@ -52,3 +52,9 @@ export const KNOWN_PATHS = [
   "/contacto",
   "/admin",
 ];
+
+/**
+ * O sorteio reduzido, para pôr noutros sites (#512). É o único endereço que o servidor deixa mostrar dentro de outro site (`app.py`), sempre escrito
+ * assim: a língua vai em `?lingua=`, nunca num prefixo. Fora de `KNOWN_PATHS`: o resto do site nunca se desenha nele (`main.tsx`).
+ */
+export const INCORPORADO = "/sorteio-incorporado";

@@ -10,6 +10,7 @@ import {
 } from "react";
 import { api, definirLingua, ErroApi, type Lingua } from "./api";
 import { Casca } from "./Casca";
+import { INCORPORADO } from "./caminhos";
 import { guardarPreferencia, lerPreferencia } from "./preferencias";
 import { useTentarDeNovo } from "./rede";
 import { definirLinguaDaRota, LINGUAS_COM_PREFIXO, linguaDoCaminho } from "./rota";
@@ -52,9 +53,14 @@ interface Contexto {
 /**
  * A língua ao abrir: a do URL, ou português. Só o endereço em que a app instalada abre (`/criar?app=1`, o `start_url` do manifesto, um só
  * para todas as línguas) segue a língua guardada: com rede já o servidor redireciona (`preferencias.py`); sem rede decide-se aqui.
+ * O sorteio que se põe noutros sites tem um só endereço e traz a língua em `?lingua=`.
  */
 function linguaInicial(): string {
   const { pathname, search } = window.location;
+  if (pathname === INCORPORADO) {
+    const pedida = new URLSearchParams(search).get("lingua") ?? "";
+    return LINGUAS_COM_PREFIXO.includes(pedida) ? pedida : "pt";
+  }
   const guardada = pathname === "/criar" && search === "?app=1" ? lerPreferencia("lingua") : null;
   const conhecida = guardada !== null && LINGUAS_COM_PREFIXO.includes(guardada);
   return linguaDoCaminho() ?? (conhecida ? guardada : "pt");
