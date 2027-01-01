@@ -61,6 +61,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Obrázek losování:** v [losování](/sorteio) vytvořte čtvercový obrázek nebo obrázek výsledku na výšku pro sociální sítě. Provedená losování zůstávají v seznamu jen v tomto zařízení.
 - **Potvrzení o losu jako obrázek:** ve zprávě pro kupujícího vytvořte obrázek s názvem tomboly, číslem a datem losování ke sdílení nebo stažení. Bez jména kupujícího a ceny a s upozorněním, že nenahrazuje papírový los.
 - **Losování jmen:** v [losování](/sorteio) vložte seznam jmen a roztočte kolo, u dlouhého seznamu jména běží po obrazovce. Už vylosované můžete odebrat a jména bez vaší žádosti neopustí zařízení.
+- **[Bingo karty a losování](/cartoes-de-bingo):** karty se 75 nebo 90 čísly či se slovy, každá jiná, v jednom PDF. V den akce losujte na celé obrazovce, s hlasem, a zkontrolujte výherní kartu. Bez peněžních částek.
 
 ### Vylepšeno
 - **Tutoriál a Nápověda sloučeny** do jedné sekce.

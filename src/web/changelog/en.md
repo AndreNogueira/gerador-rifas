@@ -61,6 +61,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Draw image:** in the [draw](/sorteio), make a square or vertical image of the result for social media. The draws you make are kept in a list on this device only.
 - **Ticket receipt as an image:** in the message for the buyer, make a picture with the raffle name, the number and the draw date, to share or download. No buyer name or price, and it states that it does not replace the paper ticket.
 - **Draw names:** in the [draw](/sorteio), paste a list of names and spin the wheel, or watch the names roll by if the list is long. You can remove those already drawn, and names never leave your device unless you ask.
+- **[Bingo cards and number caller](/cartoes-de-bingo):** cards with 75 or 90 numbers, or words, all different and in a single PDF. On the day, draw the numbers full screen, with voice, and check the winner's card. No money amounts.
 
 ### Improved
 - **Tutorial and Help unified** into one section.

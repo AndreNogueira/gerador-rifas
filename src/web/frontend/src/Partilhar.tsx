@@ -25,6 +25,7 @@ const PAGINAS_PARTILHAVEIS = [
   "/cartela-de-rifa",
   "/quadro-de-numeros",
   "/crachas-e-certificados",
+  "/cartoes-de-bingo",
   "/blog",
   "/como-usar-o-gerador-de-rifas",
   "/desenhar-rifa-sem-programas",

@@ -419,3 +419,29 @@ Entra na lista `CENAS`, depois da da imagem do sorteio, no mesmo commit que os v
     },
   },
 ```
+
+## Cena do vídeo dos cartões de bingo (#513), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, depois da dos crachás, no mesmo commit que os vídeos `web_bingo_pt.mp4`/`web_bingo_en.mp4` e que a
+`Funcionalidade("bingo", …)` do comentário em `core/tutorial.py`, pela mesma razão que a da cartela.
+
+```ts
+  {
+    id: "bingo",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/cartoes-de-bingo" : `/${lg}/cartoes-de-bingo`);
+      await legenda(page, T("Cartões de bingo e sorteador", "Bingo cards and number caller"), 2000);
+      await escrever(page, page.getByTestId("bingo-evento"), T("Festa da Escola", "School party"));
+      await ir(page, page.getByTestId("bingo-previa"));
+      await legenda(page, T("Todos diferentes, com número e código", "All different, with a number and a code"), 2400);
+      await ir(page, page.getByTestId("bingo-abrir-palco"));
+      await clicar(page, page.getByTestId("bingo-abrir-palco"));
+      for (let i = 0; i < 5; i++) await clicar(page, page.getByTestId("bingo-palco-tirar"));
+      await legenda(page, T("Para projetar, com voz", "For the big screen, with voice"), 2400);
+      await clicar(page, page.getByTestId("bingo-palco-conferir"));
+      await escrever(page, page.getByTestId("bingo-conferir-n"), "12");
+      await legenda(page, T("Escreva o número do cartão para o conferir", "Type the card number to check it"), 2400);
+      await clicar(page, page.getByTestId("bingo-palco-fechar"));
+    },
+  },
+```

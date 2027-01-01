@@ -62,7 +62,7 @@ test("depois do JavaScript o título é o servido (pt, pt-br e en) e muda ao nav
       ),
     ),
   ];
-  expect(paginas.length).toBe(46 * 3);
+  expect(paginas.length).toBe(47 * 3);
   const decodificar = (s: string) =>
     s
       .replace(/&#x27;/g, "'")

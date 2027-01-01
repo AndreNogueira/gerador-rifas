@@ -68,6 +68,8 @@ TEXTOS = {
             {"titulo": "Tabla numerelor",
              "paragrafos": ["Pe pagina „Tabla numerelor”, numerele ocupate, numele pe care le scrieți și numele tombolei se păstrează doar în browserul dumneavoastră (stocare locală), până când apăsați „Șterge tot” sau ștergeți datele acestui site; unele browsere le șterg singure după un timp fără vizite. Nu le trimitem la serverul nostru și nu intră în statistici.",
                             "Numele ies din pagină doar când le luați cu dumneavoastră: în fișierul sau lista pe care le salvați ori în imagine, dacă alegeți să le afișați. La tragere trec doar numere. Sunt datele altor persoane: cine organizează tombola trebuie să le păstreze doar cât are nevoie și să le arate doar cui trebuie."]},
+            {"titulo": "Cartonașe de bingo",
+             "paragrafos": ["Pe pagina „Cartonașe de bingo”, cuvintele și numele petrecerii sunt trimise la server doar pentru a face PDF-ul și nu sunt păstrate acolo. În numărători intră doar tipul de bingo și câte cartonașe au fost, pe intervale. Alegerile, cuvintele și ce a ieșit deja rămân în browserul dumneavoastră (stocare locală), ca jocul să nu se piardă, până când apăsați „Reia de la început” sau ștergeți datele acestui site."]},
             {"titulo": "Drepturile dvs.",
              "paragrafos": ["Aveți dreptul de acces, rectificare, ștergere și opoziție și de a depune o plângere la autoritatea dvs. pentru protecția datelor (în Portugalia, CNPD, cnpd.pt). "
                             "Deoarece nu păstrăm date care să vă identifice, în practică este puțin de consultat sau de șters; dacă aveți întrebări, contactați-ne."]},

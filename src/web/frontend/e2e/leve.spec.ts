@@ -2,7 +2,7 @@ import { expect, test } from "@playwright/test";
 
 // O site fica leve para quem só gera rifas: o painel do dono, o editor, o preçário, o sorteio e a própria ferramenta ("/criar", desde a issue #225) são ficheiros à parte (`src/preguicoso.ts`) que só se pedem quando se abre a página.
 const PARTES =
-  /\/assets\/(Admin|Editor|Precario|Sorteio|Calculadora|CalendarioAtividades|Cartela|Quadro|Crachas|Modelos|Gerador)-[^/]+\.js/;
+  /\/assets\/(Admin|Editor|Precario|Sorteio|Calculadora|CalendarioAtividades|Cartela|Quadro|Crachas|Bingo|Modelos|Gerador)-[^/]+\.js/;
 
 function partesPedidas(page: import("@playwright/test").Page): string[] {
   const nomes: string[] = [];
@@ -148,4 +148,24 @@ test("os crachás descarregam só o seu ficheiro e a lista dá um PDF", async ({
   ]);
   expect(ficheiro.suggestedFilename()).toBe("crachas.pdf");
   expect(pedidas).toEqual(["Crachas"]);
+});
+
+test("o bingo descarrega só o seu ficheiro, dá um PDF e não perde o jogo ao recarregar", async ({ page }) => {
+  const pedidas = partesPedidas(page);
+  await page.goto("/cartoes-de-bingo");
+  await expect(page.getByTestId("bingo-previa")).toBeVisible(); // só existe na página desenhada
+  const [ficheiro] = await Promise.all([
+    page.waitForEvent("download"),
+    page.getByTestId("bingo-pdf").click(),
+  ]);
+  expect(ficheiro.suggestedFilename()).toBe("bingo.pdf");
+  expect(pedidas).toEqual(["Bingo"]);
+
+  for (let i = 0; i < 3; i++) await page.getByTestId("bingo-tirar").click();
+  await page.getByTestId("bingo-abrir-palco").click();
+  await page.getByTestId("bingo-palco-tirar").click();
+  const antes = await page.getByTestId("bingo-saidos").locator("li").allTextContents();
+  expect(antes).toHaveLength(4);
+  await page.reload();
+  await expect(page.getByTestId("bingo-saidos").locator("li")).toHaveText(antes);
 });

@@ -77,11 +77,11 @@ export function sha256(dados: Uint8Array): Uint8Array {
   return saida;
 }
 
-const codificador = new TextEncoder();
+export const codificador = new TextEncoder();
 const DOIS64 = 1n << 64n;
 
 /** Um inteiro em [0, m) sem enviesamento, determinista a partir da semente e do contador. */
-function abaixoDe(m: number, semente: Uint8Array, contador: number): number {
+export function abaixoDe(m: number, semente: Uint8Array, contador: number): number {
   const M = BigInt(m);
   const limite = DOIS64 - (DOIS64 % M);
   for (let j = 0; ; j++) {

@@ -779,7 +779,7 @@ class Metricas:
         def painel(*args, **kwargs) -> None:
             paineis.append(novo_painel(*args, **kwargs))
 
-        eventos = agrupado(("previa", "template", "algarismos", "geracao", "descarga", "logotipo", "galeria", "editor", "verificacao", "precario", "precario_moeda", "vales", "precario_partilha", "precario_etiquetas", "etiquetas_numeradas", "calendario", "cartaz", "crachas", "cartela",
+        eventos = agrupado(("previa", "template", "algarismos", "geracao", "descarga", "logotipo", "galeria", "editor", "verificacao", "precario", "precario_moeda", "vales", "precario_partilha", "precario_etiquetas", "etiquetas_numeradas", "calendario", "cartaz", "crachas", "bingo", "cartela",
                             "limite", "api_geracao", "erro_http", "motor_reiniciado", "motor_reciclado", "arranque", "admin", "robo_nome", "ecra", "comentario", "problema", "origem", "desempenho", "csp_violacao", "funil"), "a")
         humanos = agrupado(("pagina",), "CASE WHEN c = 'robo' THEN 'Robôs' ELSE 'Pessoas' END")
         rotas = agrupado(("pagina",), "a", "AND c <> 'robo'")
@@ -850,6 +850,7 @@ class Metricas:
         painel(f, "calendario", "Calendários de atividades", por_chave(eventos, "calendario", topo=4), "Calendários de atividades descarregados (PDF), por disposição (lista ou grelha). Só a disposição, o formato e a classe do número de atividades: nunca nomes, locais nem horas.")
         painel(f, "cartaz", "Cartazes", por_chave(eventos, "cartaz", topo=6), "Cartazes descarregados (PDF ou imagem), por desenho. Só o desenho, o formato e se havia QR, logótipo ou fundo próprio: nunca títulos, datas, locais nem ligações.")
         painel(f, "crachas", "Crachás, certificados e marcadores", por_chave(eventos, "crachas", topo=3), "PDF descarregados, por desenho. Só o desenho e a classe da quantidade: nunca nomes nem textos.")
+        painel(f, "bingo", "Cartões de bingo", por_chave(eventos, "bingo", topo=3), "PDF de cartões de bingo descarregados, por tipo. Só o tipo e a classe da quantidade: nunca palavras nem textos.")
         painel(f, "cartela", "Cartelas de 100 números", por_chave(eventos, "cartela", topo=2), "Cartelas de 100 números descarregadas (PDF), por numeração (0-99 ou 1-100). Só o intervalo: nunca textos nem preços.")
         nomes_editor = {"usar": "Usado", "partilhar": "Partilhado"}
         painel(f, "editor", "Editor de modelos", por_chave(eventos, "editor", topo=5, nome=lambda k: nomes_editor.get(k, k or "?")), "Desenhos do editor usados para gerar e desenhos partilhados por ligação.")

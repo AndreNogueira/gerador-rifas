@@ -38,6 +38,7 @@ const PAGINAS = [
   "/reportar-problema",
   "/calculadora-de-rifa",
   "/quadro-de-numeros",
+  "/cartoes-de-bingo",
 ] as const;
 
 async function abrir(page: Page, caminho: string, tema: string, modo: string) {
@@ -85,6 +86,12 @@ for (const tema of TEMAS) {
           await page.getByTestId("reconciliar-entregue").fill("abc");
           await expect(page.getByTestId("calc-aviso")).toBeVisible();
           await expect(page.getByTestId("reconciliar-entregue-erro")).toBeVisible();
+        }
+        if (caminho === "/cartoes-de-bingo") {
+          // o que já saiu e o que falta, no quadro e num cartão (pelo teclado: o rato parado em cima mediria a cor realçada do botão)
+          for (let i = 0; i < 5; i++) await page.getByTestId("bingo-tirar").press("Enter");
+          await page.getByTestId("bingo-conferir-n").fill("1");
+          await expect(page.getByTestId("bingo-cartao")).toBeVisible();
         }
         if (caminho === "/quadro-de-numeros") {
           // livres, ocupados, o escolhido e o aviso dos nomes na imagem

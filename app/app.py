@@ -654,6 +654,7 @@ class App(ctk.CTk):
         m.add_command(label=t("web_cartaz_titulo") + "…", command=lambda: self._abrir_extra("cartaz", extras.Cartaz), state=livre)
         m.add_command(label=t("web_cartela_titulo") + "…", command=lambda: self._abrir_extra("cartela", extras.Cartela), state=livre)
         m.add_command(label=t("web_crachas_titulo") + "…", command=lambda: self._abrir_extra("crachas", extras.Crachas), state=livre)
+        m.add_command(label=t("web_bingo_titulo") + "…", command=lambda: self._abrir_extra("bingo", extras.Bingo), state=livre)
         m.add_command(label=t("web_sorteio") + "…", command=lambda: self._abrir_extra("sorteio", extras.Sorteio))
         m.add_command(label=t("tut_f_nomes_t") + "…", command=lambda: self._abrir_extra("nomes", extras.SorteioNomes))
         m.add_separator()
@@ -1282,6 +1283,11 @@ class App(ctk.CTk):
 
     def _ev_crachas(self, token: int, png: bytes | None, erro: Exception | None) -> None:
         j = self.w_extras.get("crachas")
+        if j is not None and j.winfo_exists():
+            j.resultado(token, png, erro)
+
+    def _ev_bingo(self, token: int, png: bytes | None, erro: Exception | None) -> None:
+        j = self.w_extras.get("bingo")
         if j is not None and j.winfo_exists():
             j.resultado(token, png, erro)
 

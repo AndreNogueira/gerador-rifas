@@ -319,3 +319,13 @@ def test_crachas_da_janela_windows_o_mesmo_dicionario_do_site():
     x = crachas.de_dict(d)
     assert x == crachas.Lista(tipo="mesa", nomes="Ana\n\nRui", evento="Festa") and crachas.criar_pdf(x, "pt").startswith(b"%PDF")
     assert erro_de(crachas.criar_pdf, crachas.de_dict({**d, "nomes": "Ana\nשלום"}), "pt")[1] == "err_crachas_letra"
+
+
+# ------------------------------------------------------------------ cartões de bingo (#513)
+def test_bingo_da_janela_windows_o_mesmo_dicionario_do_site():
+    """A janela (app/extras.Bingo) monta o dicionário do site e passa-o a `bingo.de_dict`/`criar_pdf`: o mesmo código dá os mesmos cartões nos dois."""
+    from core import bingo
+    d = {"tipo": "90", "palavras": "", "tamanho": 5, "quantos": 3, "por_folha": 4, "evento": "Festa", "codigo": bingo.codigo_de("90", 5, [], "234567")}
+    x = bingo.de_dict(d)
+    assert x == bingo.Bingo("90", "", 5, 3, 4, "Festa", d["codigo"]) and bingo.criar_pdf(x, "pt").startswith(b"%PDF")
+    assert erro_de(bingo.criar_pdf, bingo.de_dict({**d, "tipo": "75"}), "pt")[1] == "err_bingo_codigo"

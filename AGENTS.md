@@ -211,6 +211,7 @@ src/core/    lógica pura, SEM UI nem Windows (usado pela app Windows e pela web
   qr.py             M6: QR por bilhete sem BD (base32(evento|serie|numero).HMAC-SHA256 80 bits, URL …/V/<codigo> maiúsculas, segno mask fixa); GET /v|V/{codigo} (sem JS, noindex, no-store)
   tutorial.py       8 tópicos base + FUNCIONALIDADES por plataforma; idiomas/tutoriais.py em todas as línguas
   crachas.py        #514: crachás (10/A4), certificados e marcadores de mesa dobráveis a partir de uma lista de nomes, um só PDF; os nomes nunca se guardam nem saem nos erros (só o n.º da linha); web/rotas_crachas.py + Crachas.tsx + extras.Crachas
+  bingo.py          #513: cartões de bingo (75, 90 ou palavras) sem repetidos, feitos só a partir do código impresso em cada um; espelhado em web/frontend/src/bingo.ts com os mesmos casos (bingo.casos.json); o sorteador é só do browser; web/rotas_bingo.py + Bingo.tsx + extras.Bingo; docs/BINGO.md
   sorteio.py        M7: sorteio verificável em Python (espelhado em web/frontend/src/sorteador.ts com mesmos vetores nos testes); SHA-256(semente:contador:j) com rejeição; docs/SORTEIO.md
   sorteio_lista.py  #500: lê a lista de vendidos (CSV ou coluna de números) sem apanhar outros algarismos, e a impressão digital (SHA-256); espelhado em web/frontend/src/listaSorteio.ts com os mesmos casos (listaSorteio.casos.json); docs/SORTEIO.md
   sorteio_nomes.py  #510: sortear nomes (cada nome vale a sua posição na lista); espelhado em web/frontend/src/nomesSorteio.ts com os mesmos casos (nomesSorteio.casos.json); os nomes não saem do browser

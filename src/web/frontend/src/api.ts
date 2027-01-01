@@ -256,6 +256,17 @@ export interface PedidoCrachas {
   data: string;
 }
 
+/** O corpo de `POST /api/bingo/{previa.png,pdf}` (`core/bingo.py`). Os cartões saem só do `codigo`; nada se guarda no servidor. */
+export interface PedidoBingo {
+  tipo: "75" | "90" | "palavras";
+  palavras: string;
+  tamanho: number;
+  quantos: number;
+  por_folha: number;
+  evento: string;
+  codigo: string;
+}
+
 /** O catálogo do cartaz (`GET /api/cartaz/catalogo`): os desenhos (e as suas três cores), os formatos, os lugares do logótipo e os limites de cada campo. */
 export interface CartazCatalogo {
   desenhos: { id: string; nome: string; cores: string[] }[];
@@ -743,6 +754,9 @@ export const api = {
   crachasPrevia: (p: PedidoCrachas, sinal?: AbortSignal) =>
     pedir<Blob>("POST", "/api/crachas/previa.png", { json: p, bruto: true, sinal }),
   crachasPdf: (p: PedidoCrachas) => pedir<Blob>("POST", "/api/crachas/pdf", { json: p, bruto: true }),
+  bingoPrevia: (p: PedidoBingo, sinal?: AbortSignal) =>
+    pedir<Blob>("POST", "/api/bingo/previa.png", { json: p, bruto: true, sinal }),
+  bingoPdf: (p: PedidoBingo) => pedir<Blob>("POST", "/api/bingo/pdf", { json: p, bruto: true }),
   cartelaPrevia: (p: PedidoCartela, sinal?: AbortSignal) =>
     pedir<Blob>("POST", "/api/cartela/previa.png", { json: p, bruto: true, sinal }),
   cartelaPdf: (p: PedidoCartela) => pedir<Blob>("POST", "/api/cartela/pdf", { json: p, bruto: true }),

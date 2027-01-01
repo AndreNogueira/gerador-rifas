@@ -28,6 +28,7 @@ export const KNOWN_PATHS = [
   "/cartela-de-rifa",
   "/quadro-de-numeros",
   "/crachas-e-certificados",
+  "/cartoes-de-bingo",
   "/modelos-de-rifa",
   "/como-fazer",
   "/glossario-de-rifas",

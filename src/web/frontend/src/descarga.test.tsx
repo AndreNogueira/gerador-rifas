@@ -50,6 +50,7 @@ const CASOS: [string, string, RegExp, string][] = [
   ["/cartaz", "cartaz-pdf", /cartaz\/pdf$/, "cartaz.pdf"],
   ["/cartela-de-rifa", "cartela-pdf", /cartela\/pdf$/, "cartela.pdf"],
   ["/crachas-e-certificados", "crachas-pdf", /crachas\/pdf$/, "crachas.pdf"],
+  ["/cartoes-de-bingo", "bingo-pdf", /bingo\/pdf$/, "bingo.pdf"],
   ["/calendario-de-atividades", "calendario-pdf", /calendario\/pdf$/, "calendario.pdf"],
   ["/criar", "exportar-csv", /lista\.csv$/, "rifas.csv"],
   ["/criar", "exportar-controlo", /controlo\.pdf$/, "Controlo - rifas.pdf"],

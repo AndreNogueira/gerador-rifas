@@ -68,6 +68,8 @@ TEXTOS = {
             {"titulo": "Nummertavla",
              "paragrafos": ["På sidan ”Nummertavla” sparas de upptagna numren, namnen du skriver och lotteriets namn bara i din webbläsare (lokal lagring), tills du trycker på ”Radera allt” eller rensar webbplatsens data; vissa webbläsare raderar dem själva efter en tid utan besök. Vi skickar dem inte till vår server och de ingår inte i statistiken.",
                             "Namnen lämnar sidan bara när du tar med dem: i filen eller listan som du sparar, eller på bilden om du väljer att visa dem. Till dragningen går bara nummer. Det är andra personers uppgifter: den som ordnar lotteriet ansvarar för att bara spara dem så länge de behövs och bara visa dem för dem som ska se dem."]},
+            {"titulo": "Bingobrickor",
+             "paragrafos": ["På sidan ”Bingobrickor” skickas orden och festens namn till servern bara för att göra pdf-filen och sparas inte där. I räkningarna ingår bara typen av bingo och ungefär hur många brickor det var (ett intervall). Dina val, orden och det som redan dragits stannar i din webbläsare (lokal lagring), så att spelet inte går förlorat, tills du trycker på ”Börja om” eller rensar webbplatsens data."]},
             {"titulo": "Dina rättigheter",
              "paragrafos": ["Du har rätt till tillgång, rättelse, radering och invändning, och att klaga hos din dataskyddsmyndighet (i Portugal CNPD, cnpd.pt). "
                             "Eftersom vi inte sparar uppgifter som identifierar dig finns i praktiken lite att få del av eller radera; hör av dig om du undrar något."]},

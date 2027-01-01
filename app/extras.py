@@ -20,7 +20,7 @@ from PIL import Image
 
 import ambiente          # noqa: F401  (poe ..\src no sys.path)
 import core
-from core import calendario_atividades, cartaz, cartela, crachas, editor, editor_modelo, etiquetas, galeria, guardados, guardados_armazem as armazem, i18n, marca, moeda, precario, precario_catalogo, sorteio, sorteio_lista, sorteio_nomes, vales
+from core import bingo, calendario_atividades, cartaz, cartela, crachas, editor, editor_modelo, etiquetas, galeria, guardados, guardados_armazem as armazem, i18n, marca, moeda, precario, precario_catalogo, sorteio, sorteio_lista, sorteio_nomes, vales
 from core.i18n import t
 from core.tema import hex_para_rgb
 from tema import C, FONTE
@@ -2758,6 +2758,151 @@ class Crachas(Janela):
         nome = {"cracha": "crachas.pdf", "certificado": "certificados.pdf", "mesa": "marcadores.pdf"}[x.tipo]
         destino = destino or filedialog.asksaveasfilename(parent=self, title=t("web_crachas_titulo"), initialdir=self.app._dir_de(self.app.v_saida),
                                                           initialfile=nome, defaultextension=".pdf",
+                                                          filetypes=[("PDF", "*.pdf"), (t("dlg_tipo_todos"), "*.*")])
+        if not destino:
+            return None
+        try:
+            Path(destino).write_bytes(pdf)
+        except OSError as e:
+            messagebox.showerror(t("app_nome"), t("erro_inesperado", erro=e))
+            return None
+        self.l_erro.configure(text="")
+        self.marcar_guardada()
+        return Path(destino)
+
+    def destroy(self) -> None:
+        if self._espera:
+            self.after_cancel(self._espera)
+            self._espera = None
+        self.token += 1
+        super().destroy()
+
+
+# ------------------------------------------------------------------ cartões de bingo (issue #513)
+class Bingo(Janela):
+    """Os cartões de bingo do site (`core.bingo`), num só PDF. O sorteador para projetar, com voz, é só do site: o código que vai em cada cartão
+    escreve-se lá para conferir quem ganhou (ver o comentário em `core/tutorial.py`)."""
+
+    EDICAO = True
+
+    def __init__(self, app):
+        super().__init__(app, t("web_bingo_titulo"), 980, 760)
+        self.lingua = i18n.atual()
+        self.token = 0
+        self._espera = None
+        self._foto = None
+        self.semente = bingo.novo_codigo("75", 5, []).replace("-", "")[:6]
+        self.v_tipo = tk.StringVar(value="75")
+        self.v_tamanho = tk.StringVar(value="5 × 5")
+        self.v_por_folha = tk.StringVar(value="2")
+        self.v_quantos = tk.StringVar(value="30")
+        self.v_evento = tk.StringVar()
+        self.grid_columnconfigure(1, weight=1)
+        self.grid_rowconfigure(0, weight=1)
+        esq = ctk.CTkScrollableFrame(self, fg_color="transparent", width=360)
+        esq.grid(row=0, column=0, sticky="ns", padx=(14, 0), pady=12)
+        self.etiqueta(esq, t("web_bingo_aviso"), wraplength=340).pack(fill="x", pady=(0, 6))
+        self.etiqueta(esq, t("web_bingo_tipo")).pack(fill="x")
+        for tipo in bingo.TIPOS:
+            ctk.CTkRadioButton(esq, text=t(f"web_bingo_{tipo}"), variable=self.v_tipo, value=tipo, text_color=C["texto"], fg_color=C["acento"],
+                               hover_color=C["acento_h"], border_color=C["borda"], font=ctk.CTkFont(FONTE, 13)).pack(anchor="w", pady=2)
+        self.etiqueta(esq, t("web_bingo_lista", max=bingo.MAX_PALAVRAS)).pack(fill="x", pady=(6, 0))
+        self.palavras = ctk.CTkTextbox(esq, height=140, corner_radius=8, fg_color=C["campo"], text_color=C["texto"], border_width=1,
+                                       border_color=C["borda"])
+        self.palavras.pack(fill="x")
+        for rotulo, var, valores in (("web_bingo_tamanho", self.v_tamanho, [f"{n} × {n}" for n in bingo.TAMANHOS]),
+                                     ("web_bingo_por_folha", self.v_por_folha, [str(n) for n in bingo.POR_FOLHA])):
+            self.etiqueta(esq, t(rotulo)).pack(fill="x", pady=(6, 0))
+            ctk.CTkOptionMenu(esq, variable=var, values=valores, fg_color=C["campo"], text_color=C["texto"], button_color=C["acento"],
+                              button_hover_color=C["acento_h"]).pack(fill="x")
+        for rotulo, var in (("web_bingo_quantos", self.v_quantos), ("web_crachas_evento", self.v_evento)):
+            self.etiqueta(esq, t(rotulo)).pack(fill="x", pady=(6, 0))
+            app._entrada(esq, var).pack(fill="x")
+        self.l_codigo = self.etiqueta(esq, "")
+        self.l_codigo.pack(fill="x", pady=(6, 0))
+        self.b_outros = app._botao(esq, t("web_bingo_codigo_novo"), self._outros, False)
+        self.b_outros.pack(fill="x", pady=(2, 0))
+        self.b_pdf = app._botao(esq, t("win_precario_pdf"), self._guardar_pdf, True, icone="gerar", height=40)
+        self.b_pdf.pack(fill="x", pady=(10, 4))
+        self.l_erro = self.etiqueta(esq, "", wraplength=340)
+        self.l_erro.configure(text_color=C["erro"])
+        self.l_erro.pack(fill="x", pady=(6, 0))
+        self.previa = ctk.CTkLabel(self, text="…", fg_color=C["visor"], corner_radius=12, text_color=C["suave"])
+        self.previa.grid(row=0, column=1, sticky="nsew", padx=14, pady=12)
+        for v in (self.v_tipo, self.v_tamanho, self.v_por_folha, self.v_quantos, self.v_evento):
+            v.trace_add("write", lambda *_: self._mudou())
+        self.palavras.bind("<<Modified>>", self._lista_mudou)
+        self.marcar_guardada()
+        self._mudou(0)
+
+    def estado(self):
+        return self.pedido()
+
+    def pedido(self) -> "bingo.Bingo":
+        """O `core.bingo.Bingo` do que está na janela (o mesmo dicionário do site)."""
+        tipo, tamanho, palavras = self.v_tipo.get(), int(self.v_tamanho.get()[0]), self.palavras.get("1.0", "end-1c")
+        quantos = self.v_quantos.get().strip()
+        lista = bingo.ler_palavras(palavras) if tipo == "palavras" else []
+        return bingo.de_dict({"tipo": tipo, "palavras": palavras, "tamanho": tamanho, "quantos": int(quantos) if quantos.isdecimal() else 0,
+                              "por_folha": int(self.v_por_folha.get()), "evento": self.v_evento.get(),
+                              "codigo": bingo.codigo_de(tipo, tamanho, lista, self.semente)})
+
+    def _outros(self) -> None:
+        self.semente = bingo.novo_codigo("75", 5, []).replace("-", "")[:6]
+        self._mudou(0)
+
+    def _lista_mudou(self, _evento=None) -> None:
+        if self.palavras.edit_modified():
+            self.palavras.edit_modified(False)
+            self._mudou()
+
+    def _mudou(self, atraso: int = 500) -> None:
+        if self._espera:
+            self.after_cancel(self._espera)
+        self._espera = self.after(atraso, self._desenhar)
+
+    def _desenhar(self) -> None:
+        self._espera = None
+        self.token += 1
+        token, lingua, x = self.token, self.lingua, self.pedido()
+        self.l_codigo.configure(text=f"{t('web_bingo_codigo')}: {x.codigo}")
+        if x.tipo == "palavras" and not x.palavras.strip():      # sem palavras ainda não há o que mostrar nem que avisar
+            self.l_erro.configure(text="")
+            self._foto = None
+            self.previa.configure(image=None, text="…")
+            return
+        gc.collect()                                     # ver App._analisar: o lixo do Tk apanha-se no fio principal
+
+        def trabalho() -> None:
+            if token != self.token:
+                return
+            try:
+                self.app.fila.put(("bingo", token, core.png_de_pagina(bingo.criar_pdf(x, lingua, so_primeira=True), 80), None))
+            except Exception as e:                       # noqa: BLE001 - palavras a menos ou com letras que faltam, quantidade fora dos limites
+                self.app.fila.put(("bingo", token, None, e))
+        self.app.pool.submit(trabalho)
+
+    def resultado(self, token: int, png: bytes | None, erro: Exception | None) -> None:
+        if token != self.token or not self.winfo_exists():
+            return
+        self.l_erro.configure(text="" if erro is None else (str(erro) if isinstance(erro, core.ErroRifas) else t("erro_inesperado", erro=erro)))
+        if png is None:
+            return
+        import io
+        im = Image.open(io.BytesIO(png))
+        self.update_idletasks()
+        im.thumbnail((max(self.previa.winfo_width() - 20, 200), max(self.previa.winfo_height() - 20, 200)), Image.LANCZOS)
+        self._foto = ctk.CTkImage(light_image=im, dark_image=im, size=im.size)
+        self.previa.configure(image=self._foto, text="")
+
+    def _guardar_pdf(self, destino: str | None = None) -> Path | None:
+        try:
+            pdf = bingo.criar_pdf(self.pedido(), self.lingua)
+        except core.ErroRifas as e:
+            self.l_erro.configure(text=str(e))
+            return None
+        destino = destino or filedialog.asksaveasfilename(parent=self, title=t("web_bingo_titulo"), initialdir=self.app._dir_de(self.app.v_saida),
+                                                          initialfile="bingo.pdf", defaultextension=".pdf",
                                                           filetypes=[("PDF", "*.pdf"), (t("dlg_tipo_todos"), "*.*")])
         if not destino:
             return None

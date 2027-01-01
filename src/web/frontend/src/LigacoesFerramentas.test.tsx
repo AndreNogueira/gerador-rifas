@@ -57,6 +57,7 @@ describe("as ferramentas ligam ao gerador (#281)", () => {
       "/cartela-de-rifa",
       "/quadro-de-numeros",
       "/crachas-e-certificados",
+      "/cartoes-de-bingo",
       "/calculadora-de-rifa",
       "/sorteio",
     ]);

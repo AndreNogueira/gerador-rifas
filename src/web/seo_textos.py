@@ -307,6 +307,26 @@ CHAVES: dict[str, dict[str, str]] = {
         "ko": "이름 목록을 붙여 넣으면 명찰, 상장 또는 테이블 이름표를 A4 PDF 하나로 내려받아 바로 인쇄해 자를 수 있습니다. 무료, 가입 불필요.",
         "hi": "नामों की सूची चिपकाएँ और बैज, प्रमाणपत्र या टेबल नेम कार्ड एक A4 PDF में डाउनलोड करें, छापने और काटने के लिए तैयार। मुफ़्त, बिना खाते के।",
     },
+    "d_bingo": {
+        "pt": "Cartões de bingo para imprimir, de 75 ou 90 números ou com palavras, todos diferentes, e um sorteador com voz para projetar na festa. Grátis, sem registo.",
+        "en": "Printable bingo cards with 75 or 90 numbers or your own words, all different, plus a number caller with voice for the big screen. Free, no sign-up.",
+        "es": "Cartones de bingo para imprimir, de 75 o 90 números o con palabras, todos distintos, y un sorteador con voz para proyectar. Gratis, sin registro.",
+        "fr": "Cartes de bingo à imprimer, 75 ou 90 numéros ou vos mots, toutes différentes, et un tirage avec voix à projeter. Gratuit, sans inscription.",
+        "de": "Bingokarten zum Drucken mit 75 oder 90 Zahlen oder Wörtern, alle verschieden, dazu eine Ziehung mit Ansage für die Leinwand. Gratis, ohne Anmeldung.",
+        "it": "Cartelle del bingo da stampare, da 75 o 90 numeri o con parole, tutte diverse, e un'estrazione con voce da proiettare. Gratis, senza registrazione.",
+        "nl": "Bingokaarten om te printen met 75 of 90 nummers of eigen woorden, allemaal anders, plus een trekking met stem voor het grote scherm. Gratis, zonder account.",
+        "pl": "Karty do bingo do druku z 75 lub 90 liczbami albo słowami, każda inna, oraz losowanie z głosem na duży ekran. Za darmo, bez rejestracji.",
+        "sv": "Bingobrickor att skriva ut med 75 eller 90 nummer eller egna ord, alla olika, och en dragning med röst för storskärm. Gratis, utan registrering.",
+        "cs": "Bingo karty k tisku se 75 nebo 90 čísly či se slovy, každá jiná, a losování s hlasem pro promítání. Zdarma, bez registrace.",
+        "ro": "Cartonașe de bingo de tipărit, cu 75 sau 90 de numere ori cu cuvinte, toate diferite, și extragere cu voce pentru proiector. Gratuit, fără cont.",
+        "el": "Κάρτες μπίνγκο για εκτύπωση με 75 ή 90 αριθμούς ή λέξεις, όλες διαφορετικές, και κλήρωση με φωνή για προβολή. Δωρεάν, χωρίς εγγραφή.",
+        "ru": "Карточки бинго для печати: 75 или 90 чисел или свои слова, все разные, и розыгрыш с голосом для большого экрана. Бесплатно, без регистрации.",
+        "tr": "75 veya 90 sayılı ya da kelimeli, hepsi farklı yazdırılabilir bingo kartları ve perdeye yansıtmak için sesli çekiliş. Ücretsiz, kayıtsız.",
+        "zh": "可打印的宾果卡：75 个或 90 个数字，或自选词语，每张都不同；还有带语音播报的抽号器，适合活动现场投影。免费使用，无需注册。",
+        "ja": "75 個か 90 個の数字、または好きな言葉のビンゴカードを、すべて違う内容で印刷できます。会場に映せる音声付きの抽選機も。無料、登録不要。",
+        "ko": "숫자 75개나 90개 또는 원하는 단어로 만드는 인쇄용 빙고 카드, 모두 다릅니다. 행사장 화면에 띄울 음성 추첨기도 있습니다. 무료, 가입 불필요.",
+        "hi": "छापने के लिए बिंगो कार्ड, 75 या 90 नंबर या अपने शब्दों के साथ, हर कार्ड अलग, और बड़ी स्क्रीन के लिए आवाज़ वाला ड्रॉ। मुफ़्त, बिना खाते के।",
+    },
     "d_cartaz": {
         "pt": "Faça o cartaz de uma festa: título, data, hora, local, programa e um QR opcional para a ligação que quiser. PDF grátis, em A4, A3 ou A2.",
         "en": "Make the poster of a party: title, date, time, place, programme and an optional QR code for any link you like. Free PDF, in A4, A3 or A2.",
@@ -947,6 +967,9 @@ CHAVES["d_sorteio"]["pt-br"] = (
 )
 CHAVES["d_modelos"]["pt-br"] = (
     "Escolha entre 25 modelos de rifa com canhoto, escreva o nome, os prêmios e a data e baixe o PDF numerado. Grátis, sem cadastro e sem Canva."
+)
+CHAVES["d_bingo"]["pt-br"] = (
+    "Cartelas de bingo para imprimir, com 75 ou 90 números ou com palavras, todas diferentes, e um sorteador com voz para projetar. Grátis, sem cadastro."
 )
 CHAVES["d_editor"]["pt-br"] = (
     "Crie o modelo da sua rifa sem precisar do Canva: textos, retângulos, linhas e o número 0001, e use o resultado para gerar os bilhetes numerados."
