@@ -693,6 +693,8 @@ T = {
     "web_numeradas_simples": "Senzill",
     "web_numeradas_texto": "Línia inferior",
     "web_numeradas_por_folha": "En caben {n} per full A4 (marge de 5 mm).",
+    "web_numeradas_pulseira": "Polsera de paper",
+    "web_numeradas_pulseira_dica": "L'extrem esquerre queda en blanc, per a la cola. El número queda a la part que es veu amb la polsera posada. Imprimiu al 100 %, activeu les marques de tall, retalleu i enganxeu. Amb títol o línia inferior, el logotip i el QR van a la part que es tapa en tancar-la.",
     "web_numeradas_usar": "Fes servir aquestes etiquetes",
     "tut_f_numeradas_t": "Etiquetes numerades",
     "tut_f_numeradas_b": "Necessiteu etiquetes amb un número diferent a cadascuna (inventari, torns, guarda-roba, adhesius)? Trieu una mida suggerida o escriviu la vostra en mil·límetres, l'estil (marc, franja o senzill), un títol i una línia inferior: el número queda al centre, tan gran com hi càpiga. En fer-les servir, el generador les numera com les butlletes (sèries, números a saltar, QR) i omple cada full amb tantes etiquetes com hi càpiguen. També podeu carregar una plantilla vostra amb el 0001 una vegada. {onde}",
@@ -1093,4 +1095,6 @@ T = {
     "err_barras_nao_cabe": "El codi de barres no cap en aquesta butlleta. Feu servir una butlleta més gran, un prefix més curt, un altre cantó per al logotip o el QR, o desactiveu-lo.",
     "tut_f_barras_t": "Codi de barres a la butlleta",
     "tut_f_barras_b": "Teniu un lector a l'entrada o a la barra? Activeu «Codi de barres amb el número» i el lector escriurà el número de la butlleta per vosaltres. Hi és als dissenys de la galeria i a les etiquetes numerades (marqueu-lo en crear l'etiqueta). El QR és una altra cosa: obre una pàgina que confirma que la butlleta ha sortit d'aquest servei. Imprimiu al 100 %. {onde}",
+    "tut_f_pulseiras_t": "Polseres numerades",
+    "tut_f_pulseiras_b": "Per a l'entrada i la barra: a «Etiquetes numerades», trieu la mida «Polsera de paper». L'extrem de la cola queda en blanc i el número es veu amb la polsera posada. Imprimiu al 100 % amb les marques de tall, retalleu i enganxeu. {onde}",
 }

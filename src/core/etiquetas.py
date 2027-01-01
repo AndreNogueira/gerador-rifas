@@ -260,7 +260,21 @@ FORMATOS_NUMERADAS = {             # id -> (largura, altura) em mm; feitos para 
     "65x35": (65.0, 35.0),
     "90x50": (90.0, 50.0),
     "95x65": (95.0, 65.0),
+    "pulseira": (256.0, 19.0),     # 10 por folha A4, deitada (ver `_desenho_pulseira`)
 }
+FORMATO_PULSEIRA = "pulseira"
+# As medidas da pulseira (#516) são as da ID&C (fabricante), lidas em 2027-01-01:
+#   https://www.idcband.com/en-us/tyvek-black-print/                                 -> pulseira de 19 mm × 256 mm
+#   https://www.idcband.com/en-us/pub/media/PDF-USA/tyvek-black-print/3-4_Inch.pdf   -> o molde (desenho vetorial à escala 1:1)
+# No molde, a contar da ponta da cola: a aba adesiva tem 38 mm, não se imprime até aos 58 mm, e dos 58 aos 158 mm (15 mm de altura) é a zona
+# segura, a que se vê com a pulseira posta; dos 158 aos 226 mm imprime-se mas fica tapada ao fechar, e a ponta que sobra não se imprime.
+# (O mesmo PDF escreve «19x220mm» no corpo, sem a aba; 220 + 38 dá os 256-258 mm do produto.)
+PULSEIRA_VISIVEL_MM = (58.0, 158.0)
+PULSEIRA_TAPADA_MM = (158.0, 226.0)
+PULSEIRA_BORDA_MM = 2.0            # (19 - 15) / 2: em cima e em baixo
+_PULSEIRA_NUMERO_MM = 34.0         # a coluna do número (a caixa de `lugares.caixa_do_numero` mede 92 pt: um prefixo de série encolhe até caber nela)
+_PULSEIRA_BARRAS_MM = 32.0
+_PULSEIRA_LUGAR_MM = 15.0          # o quadrado do logótipo ou do QR
 FORMATO_LIVRE = "livre"
 FORMATO_PADRAO = "65x35"
 NUMERADA_MIN_MM = (20.0, 12.0)     # (largura, altura): mais pequeno, o número já não se lê
@@ -315,6 +329,8 @@ def validar_numerada(e: Numerada) -> None:
     for texto, maximo, campo in ((e.titulo, MAX_TITULO_NUMERADA, "titulo"), (e.texto, MAX_TEXTO_NUMERADA, "texto")):
         if not isinstance(texto, str) or len(texto) > maximo or "\n" in texto or "\r" in texto:
             raise ErroRifas("err_editor_limite", campo=campo)
+    if e.formato == FORMATO_PULSEIRA:                      # medidas fixas, mais compridas do que o tamanho livre permite
+        return
     w, h = e.tamanho_mm()
     _medida(w, "largura", *(NUMERADA_MIN_MM[0], NUMERADA_MAX_MM[0]))
     _medida(h, "altura", *(NUMERADA_MIN_MM[1], NUMERADA_MAX_MM[1]))
@@ -337,6 +353,8 @@ def desenho_numerada(e: Numerada) -> editor.Desenho:
     """O desenho (do editor) da etiqueta sugerida, já validado pelas regras do editor (letras que existem, nenhum «0» seguido de 2 algarismos
     nos textos, o número 0001 uma só vez). Coordenadas do editor: pt, y para baixo, textos ancorados na linha de base."""
     validar_numerada(e)
+    if e.formato == FORMATO_PULSEIRA:
+        return _desenho_pulseira(e)
     wm, hm = e.tamanho_mm()
     W, H = float(wm) * MM, float(hm) * MM
     folga = max(3.0, min(12.0, min(W, H) * 0.08))
@@ -393,6 +411,54 @@ def desenho_numerada(e: Numerada) -> editor.Desenho:
             y += altura_barras + 1.0
     d = editor.de_dict(dict(largura=W, altura=H, fundo="#ffffff", elementos=elementos), LIMITES_PT)
     return replace(d, barras=zona_barras)
+
+
+def _desenho_pulseira(e: Numerada) -> editor.Desenho:
+    """A pulseira de papel: nada se escreve na ponta da cola (à esquerda) e tudo o que se lê fica na zona que se vê com a pulseira posta, em
+    três colunas: título e linha de baixo, número e (se pedido) código de barras. O logótipo e o QR vão para a primeira coluna quando não há
+    textos e, senão, para a parte que se tapa ao fechar (`lugares`): nunca para a ponta da cola."""
+    W, H = (v * MM for v in FORMATOS_NUMERADAS[FORMATO_PULSEIRA])
+    x0, x1 = (v * MM for v in PULSEIRA_VISIVEL_MM)
+    y0, y1 = PULSEIRA_BORDA_MM * MM, H - PULSEIRA_BORDA_MM * MM
+    titulo, texto = " ".join(e.titulo.split()), " ".join(e.texto.split())
+    elementos: list[dict] = []
+    if e.estilo == "moldura":
+        elementos.append(dict(tipo="retangulo", x=x0 + 0.5, y=y0 + 0.5, w=x1 - x0 - 1.0, h=y1 - y0 - 1.0, contorno=e.cor, espessura=1.0, raio=2 * MM))
+        x0, x1, y0, y1 = x0 + 1.5 * MM, x1 - 1.5 * MM, y0 + 1.0 * MM, y1 - 1.0 * MM
+    alt = y1 - y0
+    com_textos = bool(titulo or texto)
+    coluna_n = _PULSEIRA_NUMERO_MM * MM
+    coluna_b = _PULSEIRA_BARRAS_MM * MM if e.barras else 0.0
+    if e.barras:
+        centro_n = x1 - coluna_b - 1 * MM - coluna_n / 2
+    else:
+        centro_n = x1 - coluna_n / 2 if com_textos else (x0 + x1) / 2
+    fim_esq = centro_n - coluna_n / 2 - 1 * MM                     # onde acaba a primeira coluna
+    ini_esq, cor_titulo, cor_texto = x0, e.cor, "#444444"
+    if e.estilo == "faixa":                                        # um bloco da cor de destaque: à volta dos textos, ou só um traço grosso sem eles
+        elementos.append(dict(tipo="retangulo", x=x0, y=y0, w=fim_esq - x0 if com_textos else 4 * MM, h=alt, cor=e.cor))
+        cor_titulo = cor_texto = "#1f1f1f" if _luminancia_hex(e.cor) >= 0.58 else "#ffffff"
+        ini_esq = x0 + (1.5 if com_textos else 5) * MM
+    linhas = [(v, negrito, peso, cor) for v, negrito, peso, cor in ((titulo, True, 0.55, cor_titulo), (texto, False, 0.4, cor_texto)) if v]
+    if linhas:
+        largura = fim_esq - ini_esq - (1.5 * MM if e.estilo == "faixa" else 0.0)
+        tamanhos = [_tamanho_que_cabe(v, negrito, alt * peso / _ALTURA_LINHA, largura) for v, negrito, peso, _ in linhas]
+        y = y0 + (alt - sum(t * _ALTURA_LINHA for t in tamanhos)) / 2
+        for (v, negrito, _, cor), tam in zip(linhas, tamanhos, strict=True):
+            elementos.append(dict(tipo="texto", x=ini_esq, y=y + tam * (_ALTURA_LINHA / 2 + 0.36), texto=v, tamanho=tam, negrito=negrito, cor=cor, alinhamento="e"))
+            y += tam * _ALTURA_LINHA
+    tam = _tamanho_que_cabe(editor.NUMERO, True, alt / _ALTURA_LINHA * 1.1, coluna_n * 0.9)
+    elementos.append(dict(tipo="numero", x=centro_n, y=(y0 + y1) / 2 + 0.36 * tam, tamanho=tam, cor="#111111", alinhamento="c"))
+    d = editor.de_dict(dict(largura=W, altura=H, fundo="#ffffff", elementos=elementos), ((LIMITES_PT[0][0], W), LIMITES_PT[1]))
+    zona_barras = None
+    if e.barras:
+        alt_b = min(codigo_de_barras.ALTURA_MAX, alt)
+        meio = (y0 + y1) / 2
+        zona_barras = (x1 - coluna_b, meio - alt_b / 2, x1, meio + alt_b / 2)
+    lado = _PULSEIRA_LUGAR_MM * MM
+    xs = ([] if com_textos else [ini_esq]) + [(PULSEIRA_TAPADA_MM[0] + d_mm) * MM for d_mm in (2, 19)]
+    zonas = tuple((quem, (x, (H - lado) / 2, x + lado, (H + lado) / 2)) for quem in ("logo", "qr") for x in xs)
+    return replace(d, barras=zona_barras, zonas=zonas)
 
 
 def desenho_proprio(d: dict) -> editor.Desenho:

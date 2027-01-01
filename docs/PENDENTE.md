@@ -519,3 +519,26 @@ Entra na lista `CENAS`, no mesmo commit que os vídeos `web_barras_pt.mp4`/`web_
     },
   },
 ```
+
+## Cena do vídeo das pulseiras numeradas (#516), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, no mesmo commit que os vídeos `web_pulseiras_pt.mp4`/`web_pulseiras_en.mp4` e que a `Funcionalidade("pulseiras", …)`, pela mesma razão que a da cartela.
+
+```ts
+  {
+    id: "pulseiras",
+    rodar: async (page, T) => {
+      await legenda(page, T("Pulseiras numeradas", "Numbered wristbands"));
+      await clicar(page, page.getByTestId("numeradas").locator("summary"));
+      await page.getByTestId("numeradas-formato").selectOption("pulseira");
+      await legenda(page, T("Escolha «Pulseira de papel»: a ponta da cola fica em branco", "Pick “Paper wristband”: the glue end stays blank"), 3000);
+      await clicar(page, page.getByTestId("numeradas-usar"));
+      await clicar(page, page.getByTestId("previa"));
+      await legenda(page, T("Imprima a 100 %, recorte e cole", "Print at 100%, cut out and glue"), 3600);
+    },
+  },
+```
+
+## Pulseiras numeradas (#516): falta a prova em papel
+
+As medidas vêm do molde da ID&C (19 × 256 mm; ver o comentário em `core/etiquetas.py`). O dono tem de imprimir uma folha a 100 %, recortar, colar uma pulseira e confirmar que o número se lê com ela posta.

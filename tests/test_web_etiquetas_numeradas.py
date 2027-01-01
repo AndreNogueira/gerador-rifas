@@ -114,6 +114,6 @@ def test_os_formatos_do_frontend_sao_os_do_core():
 
     from core import etiquetas
     tsx = (Path(__file__).resolve().parent.parent / "src" / "web" / "frontend" / "src" / "EtiquetasNumeradas.tsx").read_text(encoding="utf-8")
-    no_frontend = {i: (float(l), float(a)) for i, l, a in re.findall(r'\{ id: "([0-9x]+)", l: (\d+), a: (\d+) \}', tsx)}
+    no_frontend = {i: (float(l), float(a)) for i, l, a in re.findall(r'\{ id: "([0-9a-z]+)", l: (\d+), a: (\d+) \}', tsx)}
     assert no_frontend == etiquetas.FORMATOS_NUMERADAS
     assert f'useState("{etiquetas.FORMATO_PADRAO}")' in tsx and f'useState("{etiquetas.COR_NUMERADA}")' in tsx

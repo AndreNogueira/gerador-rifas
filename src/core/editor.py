@@ -64,6 +64,7 @@ class Desenho:
     fundo: str
     elementos: tuple
     barras: tuple | None = None      # (x0, y0, x1, y1) reservados ao código de barras (etiquetas numeradas): não vem de `de_dict`
+    zonas: tuple = ()                # (("logo" | "qr", (x0, y0, x1, y1)), …) onde o motor põe o logótipo e o QR (pulseiras): também não vem de `de_dict`
 
 
 def _num(v, nome: str, minimo: float, maximo: float) -> float:
@@ -243,12 +244,15 @@ def criar_template(d: Desenho, folga: float = 0.0, amostra: bool = False) -> byt
             else:
                 c.drawString(0, 0, e.texto)
         c.restoreState()
+    zonas = list(d.zonas)
     if d.barras:
         x0, y0, x1, y1 = d.barras
         if amostra:
             modulo = min(codigo_de_barras.MODULO_MAX, (x1 - x0) / codigo_de_barras.n_modulos(NUMERO))
             c._code.append(codigo_de_barras.ops_pdf(NUMERO, (x0, H - y1, x1, H - y0), modulo))
-        c.setKeywords(lugares.texto_das_zonas([("barras", (x0 + folga, H - y1 + folga, x1 + folga, H - y0 + folga))]))
+        zonas.append(("barras", d.barras))
+    if zonas:
+        c.setKeywords(lugares.texto_das_zonas([(quem, (x0 + folga, H - y1 + folga, x1 + folga, H - y0 + folga)) for quem, (x0, y0, x1, y1) in zonas]))
     c.save()
     return saida.getvalue()
 

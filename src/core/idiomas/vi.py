@@ -693,6 +693,8 @@ T = {
     "web_numeradas_simples": "Đơn giản",
     "web_numeradas_texto": "Dòng dưới",
     "web_numeradas_por_folha": "Vừa {n} nhãn trên một tờ A4 (lề 5 mm).",
+    "web_numeradas_pulseira": "Vòng tay giấy",
+    "web_numeradas_pulseira_dica": "Đầu bên trái để trống để dán keo. Số nằm ở phần nhìn thấy khi đeo vòng. In ở 100%, bật dấu cắt, cắt ra và dán. Khi có tiêu đề hoặc dòng dưới, logo và mã QR nằm ở phần bị che khi cài vòng.",
     "web_numeradas_usar": "Dùng các nhãn này",
     "tut_f_numeradas_t": "Nhãn đánh số",
     "tut_f_numeradas_b": "Bạn cần nhãn có số khác nhau trên mỗi nhãn (kiểm kê, số thứ tự, gửi đồ, nhãn dán)? Chọn một kích thước gợi ý hoặc nhập kích thước của bạn theo milimét, kiểu (khung, dải màu hoặc đơn giản), tiêu đề và dòng dưới: số nằm ở giữa, lớn nhất có thể. Khi dùng, trình tạo đánh số như vé (sê-ri, số bỏ qua, QR) và xếp mỗi trang nhiều nhãn nhất có thể. Bạn cũng có thể tải lên mẫu riêng có 0001 một lần. {onde}",
@@ -1093,4 +1095,6 @@ T = {
     "err_barras_nao_cabe": "Mã vạch không vừa vé này. Hãy dùng vé lớn hơn, tiền tố ngắn hơn, góc khác cho logo hoặc mã QR, hoặc tắt mã vạch.",
     "tut_f_barras_t": "Mã vạch trên vé",
     "tut_f_barras_b": "Bạn có máy quét ở cửa vào hoặc quầy bar? Bật “Mã vạch kèm số” và máy quét sẽ gõ số vé giúp bạn. Có ở các mẫu trong thư viện và nhãn đánh số (đánh dấu khi tạo nhãn). Mã QR thì khác: nó mở một trang xác nhận vé do dịch vụ này tạo ra. In ở 100%. {onde}",
+    "tut_f_pulseiras_t": "Vòng tay đánh số",
+    "tut_f_pulseiras_b": "Dùng ở cửa vào và quầy bar: trong “Nhãn đánh số”, chọn cỡ “Vòng tay giấy”. Đầu dán keo để trống và số vẫn thấy được khi đeo. In ở 100% kèm dấu cắt, cắt ra và dán. {onde}",
 }

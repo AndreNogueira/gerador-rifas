@@ -65,6 +65,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Voorgeperforeerde vellen:** kies het formaat op maat, druk de testpagina af en corrigeer de afwijking van de printer: elk lot komt op zijn kaartje.
 - **De trekking op uw website:** bij de [trekking](/sorteio) geeft ‘Op mijn website zetten’ de HTML-code om het resultaat, of een lege trekking, op de pagina van uw vereniging te tonen. Zonder cookies en zonder iets te bewaren.
 - **Streepjescode op het lot:** het nummer als Code 128, zodat een scanner het voor je intypt, op de galerijontwerpen en de genummerde etiketten. Hij vervangt de controle-QR niet.
+- **Genummerde polsbandjes:** de genummerde etiketten hebben nu het formaat ‘Papieren polsbandje’ (19 × 256 mm, 10 per A4-vel), met een leeg plakuiteinde en het nummer goed in zicht.
 
 ### Verbeterd
 - **Tutorial en Hulp samengevoegd** tot één sectie.

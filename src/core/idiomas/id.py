@@ -693,6 +693,8 @@ T = {
     "web_numeradas_simples": "Polos",
     "web_numeradas_texto": "Baris bawah",
     "web_numeradas_por_folha": "Muat {n} per lembar A4 (margin 5 mm).",
+    "web_numeradas_pulseira": "Gelang kertas",
+    "web_numeradas_pulseira_dica": "Ujung kiri dibiarkan kosong untuk lem. Nomor ada di bagian yang terlihat saat gelang dipakai. Cetak 100%, aktifkan tanda potong, gunting, lalu rekatkan. Jika ada judul atau baris bawah, logo dan kode QR masuk ke bagian yang tertutup saat gelang dikancingkan.",
     "web_numeradas_usar": "Gunakan label ini",
     "tut_f_numeradas_t": "Label bernomor",
     "tut_f_numeradas_b": "Perlu label dengan nomor berbeda di masing-masing (inventaris, nomor antrean, penitipan, stiker)? Pilih ukuran yang disarankan atau ketik ukuran Anda sendiri dalam milimeter, gaya (bingkai, pita, atau polos), judul, dan baris bawah: nomor ada di tengah, sebesar yang muat. Saat digunakan, generator menomorinya seperti tiket (seri, nomor yang dilewati, QR) dan mengisi tiap lembar dengan label sebanyak yang muat. Anda juga bisa mengunggah template sendiri dengan 0001 sekali. {onde}",
@@ -1093,4 +1095,6 @@ T = {
     "err_barras_nao_cabe": "Kode batang tidak muat di tiket ini. Pakai tiket lebih besar, awalan lebih pendek, sudut lain untuk logo atau QR, atau matikan.",
     "tut_f_barras_t": "Kode batang di tiket",
     "tut_f_barras_b": "Punya pemindai di pintu masuk atau bar? Nyalakan “Kode batang berisi nomor” dan pemindai mengetikkan nomor tiket untuk Anda. Tersedia pada desain galeri dan label bernomor (centang saat membuat label). Kode QR berbeda: ia membuka halaman yang memastikan tiket dibuat oleh layanan ini. Cetak 100%. {onde}",
+    "tut_f_pulseiras_t": "Gelang bernomor",
+    "tut_f_pulseiras_b": "Untuk pintu masuk dan bar: di “Label bernomor”, pilih ukuran “Gelang kertas”. Ujung lem kosong dan nomor terlihat saat gelang dipakai. Cetak 100% dengan tanda potong, gunting, lalu rekatkan. {onde}",
 }

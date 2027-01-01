@@ -539,6 +539,9 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_numeradas_simples: "Simples",
     web_numeradas_texto: "Linha de baixo",
     web_numeradas_por_folha: "Cabem {n} por folha A4 (margem de 5 mm).",
+    web_numeradas_pulseira: "Pulseira de papel",
+    web_numeradas_pulseira_dica:
+      "A ponta da esquerda fica em branco, para a cola. O número fica na parte que se vê com a pulseira posta. Imprima a 100 %, ligue as marcas de corte, recorte e cole. Com título ou linha de baixo, o logótipo e o QR ficam na parte que se tapa ao fechar.",
     web_numeradas_usar: "Usar estas etiquetas",
     web_precario_inventada_antes: "Escrever antes do número",
     web_precario_inventada_casas: "Casas decimais",

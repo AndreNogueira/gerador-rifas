@@ -65,6 +65,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Fulls precoupats:** trieu el format per les mides, imprimiu la pàgina de prova i corregiu la desviació de la impressora: cada butlleta cau a la seva targeta.
 - **El sorteig al vostre web:** al [sorteig](/sorteio), «Posa'l al meu web» dona el codi HTML per mostrar el resultat, o un sorteig per omplir, a la pàgina de la vostra associació. No fa servir galetes ni desa res.
 - **Codi de barres a la butlleta:** el número en Code 128, perquè un lector l'escrigui per vostè, als dissenys de la galeria i a les etiquetes numerades. No substitueix el QR de verificació.
+- **Polseres numerades:** les etiquetes numerades tenen la mida «Polsera de paper» (19 × 256 mm, 10 per full A4), amb l'extrem de la cola en blanc i el número a la vista.
 
 ### Millorat
 - **Tutorial i Ajuda unificats** en una sola secció.

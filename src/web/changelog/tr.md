@@ -65,6 +65,7 @@
 - **Hazır perforeli kâğıtlar:** ölçüsüne göre biçimi seçin, test sayfasını yazdırın ve yazıcının kaymasını düzeltin: her bilet kendi kartına denk gelir.
 - **Çekiliş web sitenizde:** [çekilişte](/sorteio) “Web siteme ekle”, sonucu veya boş bir çekilişi derneğinizin sayfasında göstermek için HTML kodunu verir. Çerez kullanmaz ve hiçbir şey kaydetmez.
 - **Bilette barkod:** numara Code 128 olarak basılır, okuyucu sizin yerinize yazar; galeri tasarımlarında ve numaralı etiketlerde. Doğrulama QR kodunun yerini tutmaz.
+- **Numaralı bileklikler:** numaralı etiketlerde artık “Kâğıt bileklik” boyutu var (19 × 256 mm, A4 başına 10), yapıştırma ucu boş, numara görünürde.
 
 ### İyileştirildi
 - **Eğitim ve Yardım birleştirildi** tek bir bölümde.

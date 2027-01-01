@@ -2008,7 +2008,8 @@ class EtiquetasNumeradas(Janela):
         self.token = 0
         self._espera = None
         self._foto = None
-        self.rotulos = {f"{w:g} × {h:g} mm": k for k, (w, h) in etiquetas.FORMATOS_NUMERADAS.items()}
+        self.rotulos = {(f"{t('web_numeradas_pulseira')} · " if k == etiquetas.FORMATO_PULSEIRA else "") + f"{w:g} × {h:g} mm": k
+                        for k, (w, h) in etiquetas.FORMATOS_NUMERADAS.items()}
         self.rotulos[t("web_numeradas_outro")] = etiquetas.FORMATO_LIVRE
         self.estilos = {t(f"web_numeradas_{e}"): e for e in etiquetas.ESTILOS_NUMERADAS}
         self.v = {k: tk.StringVar() for k in ("largura", "altura", "titulo", "texto")}
@@ -2026,6 +2027,7 @@ class EtiquetasNumeradas(Janela):
         self.m_formato = self._menu(esq, list(self.rotulos), self._mudar_formato)
         self.m_formato.set(rotulo_padrao)
         self.m_formato.pack(fill="x", pady=(0, 6))
+        self.l_pulseira = self.etiqueta(esq, t("web_numeradas_pulseira_dica"), wraplength=330)     # só com a pulseira escolhida
         self.f_livre = ctk.CTkFrame(esq, fg_color="transparent")
         for chave, rotulo in (("largura", t("web_numeradas_largura")), ("altura", t("web_numeradas_altura"))):
             self.etiqueta(self.f_livre, rotulo).pack(fill="x")
@@ -2066,6 +2068,9 @@ class EtiquetasNumeradas(Janela):
     def _mudar_formato(self, rotulo: str) -> None:
         self.formato = self.rotulos[rotulo]
         self.f_livre.pack_forget()
+        self.l_pulseira.pack_forget()
+        if self.formato == etiquetas.FORMATO_PULSEIRA:
+            self.l_pulseira.pack(fill="x", pady=(0, 6), before=self.f_resto)
         if self.formato == etiquetas.FORMATO_LIVRE:                # as medidas só aparecem com «Outro tamanho»
             self.f_livre.pack(fill="x", before=self.f_resto)
         self._agendar(0)
