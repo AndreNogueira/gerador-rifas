@@ -19,6 +19,7 @@ a fase:
 | Reverter a nota temporária do `AGENTS.md` §6 ("Fase 4.0 em curso") e abrir o PR final `release/4.0.0` → `main` | **por decidir pelo dono**: esta sessão (2026-12-19) escreveu os changelogs e fez a auditoria (B13/B14) mas foi explicitamente instruída a **não fazer merge para `main`** — o dono quer continuar a acrescentar funcionalidades/correções antes de fechar a fase | B13 |
 | Vídeo Windows (`fazer_videos_windows.py`) + `teste_extras.py` + entrada "windows" em `core/tutorial.py::FUNCIONALIDADES` para o **calendário de atividades** (B7) e as **etiquetas numeradas** (B8) | **local**: precisa de Windows com ecrã; não verificável numa sessão na nuvem | B7-local, B8-local |
 | Idem para o **cartaz da festa** (B10): janela "Cartaz da festa" já existe na app Windows, falta só o vídeo/`teste_extras.py` | **local** | B10-local |
+| Vídeos do **convite em imagem e agenda** (#517), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (tópico `tut_f_agenda_*` já traduzido); provar o `.ics` em agendas a sério (Google, Apple, Outlook) | **bloqueado** como o da cartela (chave do bucket; o de Windows também precisa de ecrã); a cena do site está mais abaixo | #517 |
 | Vídeos da **cartela de 100 números** (#371), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (sem ele o tópico, já traduzido, não aparece no tutorial) | **bloqueado**: gravar e publicar o `.zip` precisa da chave do bucket (`docs/ASSETS.md`); o de Windows precisa também de ecrã. As cenas estão escritas: `cena_cartela` em `fazer_videos_windows.py` e a do site mais abaixo | #371 |
 | Vídeos de **numerar por pilha** (#498), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (sem ele o tópico, já traduzido, não aparece no tutorial) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_pilha` em `fazer_videos_windows.py` e a do site mais abaixo | #498 |
 | Vídeos da **folha de entrega dos blocos** (#499), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (o tópico `tut_f_entrega_*` já está traduzido); a janela `app/extras.py::FolhaDeEntrega` falta provar num Windows com ecrã (`teste_extras.py`) | **bloqueado**: chave do bucket (`docs/ASSETS.md`) e, no Windows, ecrã. Cenas: `cena_entrega` em `fazer_videos_windows.py` e a do site mais abaixo | #499 |
@@ -563,6 +564,29 @@ Entra na lista `CENAS`, depois da dos cartões de bingo, no mesmo commit que os 
       await ir(page, page.getByTestId("org-previa"));
       await legenda(page, T("Preencha, ou imprima em branco", "Fill it in, or print it blank"), 2400);
       await ir(page, page.getByTestId("org-pdf"));
+    },
+  },
+```
+
+## Cena do vídeo do convite e agenda (#517), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, depois da do cartaz, no mesmo commit que os vídeos `web_agenda_pt.mp4`/`web_agenda_en.mp4` e que a
+`Funcionalidade("agenda", ("web",), "web_cartaz_titulo")`, pela mesma razão que a da cartela.
+
+```ts
+  {
+    id: "agenda",
+    caminho: "/cartaz",
+    rodar: async (page, T) => {
+      await legenda(page, T("Imagem para o telemóvel e agenda", "Phone image and calendar"));
+      await escrever(page, page.getByTestId("cartaz-titulo"), T("Festa de Verão", "Summer party"));
+      await clicar(page, page.getByTestId("cartaz-data"));
+      await clicar(page, page.getByTestId("cartaz-data-hoje"));
+      await escrever(page, page.getByTestId("cartaz-hora-inicio"), "19:00");
+      await legenda(page, T("Imagem quadrada ou vertical, com o desenho do cartaz", "Square or vertical image, with the poster's design"), 2400);
+      await clicar(page, page.getByTestId("cartaz-quadrada"));
+      await legenda(page, T("O ficheiro abre na agenda do telemóvel ou do computador", "The file opens in your phone or computer calendar"), 3000);
+      await clicar(page, page.getByTestId("cartaz-agenda"));
     },
   },
 ```

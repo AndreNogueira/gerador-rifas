@@ -23,8 +23,8 @@ import json
 from dataclasses import dataclass, replace
 from urllib.parse import urlsplit
 
-from . import galeria, letras, marca, precario, qr as mod_qr
-from .motor import ErroRifas
+from . import agenda, galeria, letras, marca, precario, qr as mod_qr
+from .motor import ErroRifas, png_de_pagina
 
 DESENHOS = galeria.DESENHOS
 POR_ID = galeria.POR_ID
@@ -35,6 +35,10 @@ MAX_TITULO, MAX_SUBTITULO, MAX_DATA_HORA, MAX_LOCAL = 60, 80, 80, 80
 MAX_LINHA, MAX_LINHAS = 60, 4
 MAX_HORA, MAX_ATIVIDADE, MAX_PROGRAMA = 12, 60, 8
 MAX_LEGENDA_LINK, MAX_LINK = 40, 300
+MAX_DATA, MAX_HORA_AGENDA = 10, 5                             # «AAAA-MM-DD» e «HH:MM» (#517)
+# #517: as imagens para o telemóvel (píxeis): a mesma composição numa página quadrada ou em 9:16. O PDF tem metade, a 144 ppp dá os píxeis certos.
+IMAGENS = {"quadrada": (1080, 1080), "vertical": (1080, 1920)}
+DPI_IMAGEM = 144
 ESCALA_MAX, ESCALA_MIN, PASSO_ESCALA = 1.2, 0.6, 0.05
 TITULO_MAX, TITULO_MIN = 44.0, 16.0                          # a letra do título (pt, no A4)
 TITULO_UMA_LINHA, TITULO_DUAS_LINHAS = 30.0, 36.0            # abaixo do 1.º tenta-se em duas linhas; o 2.º é o máximo que duas linhas ocupam na faixa do topo
@@ -64,6 +68,9 @@ class Cartaz:
     fundo: bytes = b""                 # a imagem de fundo própria (PNG ou JPG já reduzidos por `precario.fundo_de_bytes`); nunca se guarda, como o logótipo
     link: str = ""                     # uma URL `https://` para o QR; vazio = sem QR
     link_legenda: str = ""
+    data: str = ""                     # #517, só para a agenda (não se desenha; no cartaz vai o texto `data_hora`): «AAAA-MM-DD»
+    hora_inicio: str = ""              # «HH:MM»; vazio = o dia inteiro
+    hora_fim: str = ""                 # «HH:MM»; vazio = 3 horas
 
     def ou_exemplo(self) -> "Cartaz":
         """Sem nada escrito (nem no programa nem nas linhas livres), os textos de exemplo (a mesma festa inventada dos outros módulos), com o formato, as cores, as
@@ -311,20 +318,22 @@ def _desenhar_fundo(cv, dados: bytes, larg: float, alt: float) -> None:
     cv.restoreState()
 
 
-def criar_pdf(c: Cartaz) -> bytes:
-    """O PDF do cartaz (1 página). Sem nada escrito, a festa de exemplo (`ou_exemplo`). Levanta `ErroRifas` se algo não serve (ver `validar`).
+def criar_pdf(c: Cartaz, imagem: str = "") -> bytes:
+    """O PDF do cartaz (1 página). Com `imagem` (um de `IMAGENS`), a página tem a forma da imagem para o telemóvel em vez da do papel. Sem nada escrito, a festa de exemplo (`ou_exemplo`). Levanta `ErroRifas` se algo não serve (ver `validar`).
     A disposição faz-se sempre nas medidas do A4; no A3 e no A2 amplia-se a página inteira, por isso a composição é a mesma em todos os formatos."""
     c = c.ou_exemplo()
     validar(c)
     from reportlab.pdfgen import canvas
     d = _desenho(c)
-    larg_papel, alt_papel = FORMATOS[c.formato]
+    if imagem and imagem not in IMAGENS:
+        raise ErroRifas("err_cartaz_texto", car="?")
+    larg_papel, alt_papel = (x * 72 / DPI_IMAGEM for x in IMAGENS[imagem]) if imagem else FORMATOS[c.formato]
     ampliacao = larg_papel / precario.FORMATOS["A4"][0]
     larg, alt = larg_papel / ampliacao, alt_papel / ampliacao
     saida = io.BytesIO()
     cv = canvas.Canvas(saida, pagesize=(larg_papel, alt_papel), pageCompression=1, invariant=1)
     cv.setTitle(c.titulo.strip() or "Cartaz")
-    if c.formato != "A4":
+    if ampliacao != 1:
         cv.scale(ampliacao, ampliacao)
 
     # fundo cheio (sangria, sem margem branca à volta: é o que distingue o cartaz do preçário/calendário): a cor do tema, ou a imagem própria
@@ -408,6 +417,29 @@ def criar_pdf(c: Cartaz) -> bytes:
     return saida.getvalue()
 
 
+def criar_imagem(c: Cartaz, forma: str) -> bytes:
+    """O PNG de `IMAGENS[forma]` píxeis com o desenho do cartaz, para enviar pelo telemóvel (#517)."""
+    return png_de_pagina(criar_pdf(c, forma), DPI_IMAGEM)
+
+
+# ------------------------------------------------------------------ o ficheiro para a agenda (#517)
+def criar_ics(c: Cartaz, desvio_inicio: int = 0, desvio_fim: int = 0, agora=None) -> bytes:
+    """O `.ics` da festa (`core.agenda`): o título, o dia e as horas, o local e, na descrição, o resto do cartaz. Não usa os textos de exemplo nem as
+    regras das letras do PDF: a agenda aceita qualquer escrita. `err_cartaz_titulo`, `err_agenda_data`, `err_agenda_hora` ou `err_cartaz_link`."""
+    if not c.titulo.strip():
+        raise ErroRifas("err_cartaz_titulo")
+    link = c.link.strip()
+    if link:
+        validar_link(link)
+    descricao = [c.subtitulo, c.data_hora]
+    descricao += [f"{i.hora.strip()} {i.atividade.strip()}" for i in c.programa]
+    descricao += list(c.linhas)
+    if link:
+        descricao.append(f"{c.link_legenda.strip()} {link}")
+    return agenda.criar(c.titulo, c.data, c.hora_inicio, c.hora_fim, c.local, "\n".join(x.strip() for x in descricao if x.strip()), link,
+                        desvio_inicio, desvio_fim, agora)
+
+
 # ------------------------------------------------------------------ de e para dicionários (a API e o ficheiro `.cartaz` da app Windows)
 def _texto(valor, padrao: str = "") -> str:
     if valor is None:
@@ -448,7 +480,7 @@ def _linhas(valor) -> tuple:
 
 def de_dict(d: dict) -> Cartaz:
     """O `Cartaz` de um dicionário (JSON): `titulo`, `subtitulo`, `data_hora`, `local`, `programa` ([{hora, atividade}]), `linhas` ([texto]),
-    `desenho`, `formato`, `cores` (3 `#RRGGBB`), `logotipo` (um `data:image/…`) com `logo_lugar`, `fundo` (um `data:image/…`, a imagem de fundo
+    `data` (AAAA-MM-DD), `hora_inicio`/`hora_fim` (HH:MM, só para a agenda), `desenho`, `formato`, `cores` (3 `#RRGGBB`), `logotipo` (um `data:image/…`) com `logo_lugar`, `fundo` (um `data:image/…`, a imagem de fundo
     própria), `link`, `link_legenda`. As linhas do programa e as linhas livres vazias ignoram-se.
     Tipos errados e valores impossíveis dão `ErroRifas` (a validação completa é a de `validar`, que `criar_pdf` chama)."""
     if not isinstance(d, dict):
@@ -459,7 +491,9 @@ def de_dict(d: dict) -> Cartaz:
         formato=_texto(d.get("formato"), "A4") or "A4", cores=_cores(d.get("cores")),
         logo=precario.logo_de_dados(d["logotipo"]) if d.get("logotipo") else b"", logo_lugar=_texto(d.get("logo_lugar"), "cabecalho") or "cabecalho",
         fundo=precario.fundo_de_dados(d["fundo"]) if d.get("fundo") else b"",
-        link=_texto(d.get("link")), link_legenda=_texto(d.get("link_legenda")))
+        link=_texto(d.get("link")), link_legenda=_texto(d.get("link_legenda")),
+        data=_texto(d.get("data"))[:MAX_DATA], hora_inicio=_texto(d.get("hora_inicio"))[:MAX_HORA_AGENDA],
+        hora_fim=_texto(d.get("hora_fim"))[:MAX_HORA_AGENDA])
 
 
 def para_dict(c: Cartaz) -> dict:
@@ -467,7 +501,7 @@ def para_dict(c: Cartaz) -> dict:
     return {"titulo": c.titulo, "subtitulo": c.subtitulo, "data_hora": c.data_hora, "local": c.local,
             "programa": [{"hora": i.hora, "atividade": i.atividade} for i in c.programa], "linhas": list(c.linhas),
             "desenho": c.desenho, "formato": c.formato, "cores": list(c.cores), "logo_lugar": c.logo_lugar,
-            "link": c.link, "link_legenda": c.link_legenda}
+            "link": c.link, "link_legenda": c.link_legenda, "data": c.data, "hora_inicio": c.hora_inicio, "hora_fim": c.hora_fim}
 
 
 # ------------------------------------------------------------------ o ficheiro `.cartaz` (app Windows): só os campos, nunca o logótipo

@@ -67,6 +67,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Streepjescode op het lot:** het nummer als Code 128, zodat een scanner het voor je intypt, op de galerijontwerpen en de genummerde etiketten. Hij vervangt de controle-QR niet.
 - **Genummerde polsbandjes:** de genummerde etiketten hebben nu het formaat ‘Papieren polsbandje’ (19 × 256 mm, 10 per A4-vel), met een leeg plakuiteinde en het nummer goed in zicht.
 - **[Feestlijsten](/folhas-de-organizacao):** vul op het scherm in, of print leeg, de lijsten voor aanwezigheid, taken en ‘wie brengt wat’ als A4-pdf.
+- **Uitnodiging voor de telefoon en agenda:** download bij de [feestposter](/cartaz) een vierkante of staande afbeelding en een bestand voor de agenda van Google, Apple of Outlook.
 
 ### Verbeterd
 - **Tutorial en Hulp samengevoegd** tot één sectie.

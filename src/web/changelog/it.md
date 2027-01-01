@@ -67,6 +67,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Codice a barre sul biglietto:** il numero in Code 128, che un lettore scrive al posto suo, nei modelli della galleria e nelle etichette numerate. Non sostituisce il QR di verifica.
 - **Braccialetti numerati:** le etichette numerate hanno la misura «Braccialetto di carta» (19 × 256 mm, 10 per foglio A4), con l'estremità della colla bianca e il numero in vista.
 - **[Fogli di organizzazione](/folhas-de-organizacao):** compila a schermo o stampa in bianco le liste di presenze, compiti e «chi porta cosa», in PDF A4.
+- **Invito per il telefono e calendario:** nel [cartellone della festa](/cartaz), scarica un'immagine quadrata o verticale e un file per il calendario di Google, Apple o Outlook.
 
 ### Migliorato
 - **Tutorial e Aiuto unificati** in un’unica sezione.

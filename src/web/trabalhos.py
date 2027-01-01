@@ -189,12 +189,15 @@ def calendario_png(pedido: dict, lingua: str, dpi: int = 110) -> tuple:
         return _erro(e)
 
 
-def cartaz_png(pedido: dict, lingua: str, dpi: int = 110) -> tuple:
+def cartaz_png(pedido: dict, lingua: str, imagem: str = "", dpi: int = 110) -> tuple:
     """O PNG do cartaz da festa (o dicionario de `core.cartaz.de_dict`): (\"ok\", bytes) | erro (titulo em falta ou comprido demais, link que nao e
     https://, letras que o PDF nao tem, programa ou linhas livres a mais)."""
     try:
         with core.i18n.com_lingua(lingua):
-            pdf = core.cartaz.criar_pdf(core.cartaz.de_dict(pedido))
+            c = core.cartaz.de_dict(pedido)
+            if imagem:                                   # #517: a imagem para o telemovel tem os pixeis certos, nao os ppp do papel
+                return ("ok", core.cartaz.criar_imagem(c, imagem))
+            pdf = core.cartaz.criar_pdf(c)
         return ("ok", core.png_de_pagina(pdf, dpi))
     except Exception as e:  # noqa: BLE001
         return _erro(e)

@@ -454,6 +454,24 @@ ok(j._guardar_pdf(str(SAIDA / "nao.pdf")) is None and "2" in j.l_erro.cget("text
 j.marcar_guardada()
 j.destroy()
 
+# --- cartaz: imagens para o telemovel e ficheiro para a agenda (#517)
+a._abrir_extra("cartaz", extras.Cartaz)
+j = a.w_extras["cartaz"]
+pump(20, lambda: j._foto is not None)
+for forma, medidas in (("quadrada", (1080, 1080)), ("vertical", (1080, 1920))):
+    destino = j._guardar_telemovel(forma, str(SAIDA / f"{forma}.png"))
+    pump(30, lambda: destino.exists() and str(j.b_imagem.cget("state")) == "normal")
+    with Image.open(destino) as im:
+        ok(im.size == medidas, f"cartaz: imagem {forma} com {im.size}")
+ok(j._guardar_agenda(str(SAIDA / "sem-dia.ics")) is None and "Dia da festa" in j.l_erro.cget("text"), "cartaz: sem dia, a agenda diz o que falta")
+j.v_data.set("2027-07-10")
+j.v_hora_inicio.set("19:00")
+destino = j._guardar_agenda(str(SAIDA / "festa.ics"))
+ok(destino is not None and b"BEGIN:VEVENT" in destino.read_bytes(), "cartaz: ficheiro .ics guardado")
+foto(j, "cartaz.png")
+j.marcar_guardada()
+j.destroy()
+
 # --- cartoes de bingo (#513): previa, PDF, outros cartoes e aviso da quantidade
 a._abrir_extra("bingo", extras.Bingo)
 j = a.w_extras["bingo"]

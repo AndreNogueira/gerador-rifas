@@ -40,6 +40,7 @@ const PAGINAS = [
   "/quadro-de-numeros",
   "/cartoes-de-bingo",
   "/folhas-de-organizacao",
+  "/cartaz",
 ] as const;
 
 async function abrir(page: Page, caminho: string, tema: string, modo: string) {
@@ -87,6 +88,12 @@ for (const tema of TEMAS) {
           await page.getByTestId("reconciliar-entregue").fill("abc");
           await expect(page.getByTestId("calc-aviso")).toBeVisible();
           await expect(page.getByTestId("reconciliar-entregue-erro")).toBeVisible();
+        }
+        if (caminho === "/cartaz") {
+          // o aviso do que falta para a agenda (#517), com a pré-visualização já no sítio
+          await expect(page.getByTestId("cartaz-previa")).toBeVisible();
+          await page.getByTestId("cartaz-agenda").press("Enter"); // pelo teclado: o rato parado em cima mediria a cor realçada do botão
+          await expect(page.getByTestId("cartaz-agenda-falta")).toBeVisible();
         }
         if (caminho === "/folhas-de-organizacao") {
           await expect(page.getByTestId("org-previa")).toBeVisible();

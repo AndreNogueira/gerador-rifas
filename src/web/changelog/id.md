@@ -67,6 +67,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Kode batang di tiket:** nomor dalam Code 128, diketikkan pemindai untuk Anda, pada desain galeri dan label bernomor. Ini tidak menggantikan kode QR verifikasi.
 - **Gelang bernomor:** label bernomor kini punya ukuran “Gelang kertas” (19 × 256 mm, 10 per lembar A4), dengan ujung lem kosong dan nomor yang mudah dilihat.
 - **[Daftar untuk acara](/folhas-de-organizacao):** isi di layar atau cetak kosong daftar hadir, tugas, dan “siapa membawa apa” sebagai PDF A4.
+- **Undangan ponsel dan kalender:** di [poster acara](/cartaz), unduh gambar persegi atau vertikal serta berkas untuk kalender Google, Apple, atau Outlook.
 
 ### Ditingkatkan
 - **Tutorial dan Bantuan disatukan** menjadi satu bagian.

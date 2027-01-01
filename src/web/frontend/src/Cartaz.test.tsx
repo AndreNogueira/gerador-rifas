@@ -1,8 +1,8 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
-import type { PedidoCartaz } from "./api";
+import type { PedidoAgenda, PedidoCartaz } from "./api";
 import { CHAVE_LIGACAO_PRECARIO } from "./Cartaz";
 import { MAX_ORIGINAL_MB } from "./foto";
 import { ProvedorI18n } from "./i18n";
@@ -10,6 +10,16 @@ import { MAX_ORIGINAL_MB as MAX_NO_EDITOR } from "./imagem";
 import { ServidorFalso } from "./servidor-falso";
 
 let servidor: ServidorFalso;
+const rascunho = {
+  titulo: "Festa",
+  desenho: "quermesse",
+  formato: "A4",
+  programa: [],
+  linhas: [],
+  cores: ["", "", ""],
+  link: "",
+  link_legenda: "",
+};
 const previas = () => servidor.pedidos.filter((p) => p.url === "/api/cartaz/previa.png");
 const ultimo = () => previas().at(-1)?.corpo as PedidoCartaz;
 
@@ -198,5 +208,62 @@ describe("o cartaz da festa", () => {
     await waitFor(() => expect(ultimo().titulo).toBe(""));
     await u.click(screen.getByTestId("cartaz-recomecar")); // nada a perder: não pergunta
     expect(screen.queryByTestId("dialogo-texto")).toBeNull();
+  });
+});
+
+describe("imagem para o telemóvel e agenda (#517)", () => {
+  const pedido = (url: string) =>
+    servidor.pedidos.find((p) => p.url === url)?.corpo as PedidoAgenda | undefined;
+
+  it("os dois botões pedem a imagem quadrada e a vertical", async () => {
+    montar();
+    const u = userEvent.setup();
+    await screen.findByTestId("cartaz-previa");
+    await u.type(screen.getByTestId("cartaz-titulo"), "Festa");
+    await u.click(screen.getByTestId("cartaz-quadrada"));
+    await u.click(screen.getByTestId("cartaz-vertical"));
+    await waitFor(() => expect(pedido("/api/cartaz/png?forma=vertical")).toBeDefined());
+    expect(pedido("/api/cartaz/png?forma=quadrada")).toMatchObject({ titulo: "Festa" });
+  });
+
+  it("sem dia, o botão da agenda diz o que falta e leva o foco ao campo, sem ir ao servidor", async () => {
+    montar();
+    const u = userEvent.setup();
+    await screen.findByTestId("cartaz-previa");
+    await u.click(screen.getByTestId("cartaz-agenda"));
+    expect(screen.getByTestId("cartaz-agenda-falta")).toHaveTextContent("Escreva o título do cartaz.");
+    await u.type(screen.getByTestId("cartaz-titulo"), "Festa");
+    await u.click(screen.getByTestId("cartaz-agenda"));
+    expect(screen.getByTestId("cartaz-agenda-falta")).toHaveTextContent("Falta o dia da festa");
+    expect(screen.getByTestId("cartaz-data")).toHaveFocus();
+    expect(pedido("/api/cartaz/agenda.ics")).toBeUndefined();
+  });
+
+  it("com o dia e as horas, pede o .ics com o fuso desse dia e sem as imagens", async () => {
+    const antes = process.env.TZ;
+    process.env.TZ = "Europe/Lisbon";
+    try {
+      localStorage.setItem("rifas.cartaz", JSON.stringify({ ...rascunho, data: "2027-07-10" }));
+      montar();
+      const u = userEvent.setup();
+      await screen.findByTestId("cartaz-previa");
+      fireEvent.change(screen.getByTestId("cartaz-hora-fim"), { target: { value: "02:00" } });
+      await u.click(screen.getByTestId("cartaz-agenda"));
+      expect(screen.getByTestId("cartaz-agenda-falta")).toHaveTextContent("Escreva a hora de início");
+      fireEvent.change(screen.getByTestId("cartaz-hora-inicio"), { target: { value: "19:00" } });
+      await u.click(screen.getByTestId("cartaz-agenda"));
+      await waitFor(() => expect(pedido("/api/cartaz/agenda.ics")).toBeDefined());
+      expect(pedido("/api/cartaz/agenda.ics")).toMatchObject({
+        data: "2027-07-10",
+        hora_inicio: "19:00",
+        hora_fim: "02:00",
+        desvio_inicio: 60,
+        desvio_fim: 60,
+      });
+      expect(pedido("/api/cartaz/agenda.ics")?.logotipo).toBe("");
+      expect(screen.queryByTestId("cartaz-agenda-falta")).not.toBeInTheDocument();
+    } finally {
+      process.env.TZ = antes;
+    }
   });
 });

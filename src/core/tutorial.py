@@ -98,6 +98,8 @@ FUNCIONALIDADES = (
     # B10: o cartaz da festa. A app Windows ja o tem (menu «Extras», `app/extras.py::Cartaz`), mas a plataforma "windows" so entra aqui
     # com o video `windows_cartaz_<lg>.mp4` gravado (`fazer_videos_windows.py`, so em Windows: sub-bloco B10-local)
     Funcionalidade("cartaz", ("web",), "web_cartaz_titulo"),
+    # #517: as imagens para o telemovel e o ficheiro para a agenda, no cartaz (site e app Windows). O topico `tut_f_agenda_*` ja esta traduzido; a
+    # linha `Funcionalidade("agenda", ("web",), "web_cartaz_titulo")` so entra com os videos `web_agenda_<lg>.mp4` (cena em `docs/PENDENTE.md`)
     # #371: a cartela de 100 numeros existe no site (`/cartela-de-rifa`) e na app Windows (menu «Extras», `app/extras.py::Cartela`), com o topico
     # `tut_f_cartela_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados (docs/ASSETS.md: precisa da chave do bucket).
     # Ao gravar: Funcionalidade("cartela", PLATAFORMAS, "web_cartela_titulo", ("win_m_extras", "web_cartela_titulo")) - ou so ("web",) enquanto

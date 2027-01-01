@@ -438,3 +438,30 @@ def test_um_texto_que_o_pdf_nao_escreve_da_err_cartaz_texto():
 def test_o_pdf_e_o_mesmo_para_o_mesmo_pedido():
     c = Cartaz().ou_exemplo()
     assert cz.criar_pdf(c) == cz.criar_pdf(c)
+
+
+# ------------------------------------------------------------------ as imagens para o telemóvel (#517)
+@pytest.mark.parametrize("forma, medidas", [("quadrada", (1080, 1080)), ("vertical", (1080, 1920))])
+def test_imagem_para_o_telemovel_com_os_pixeis_certos_e_o_desenho_do_cartaz(forma, medidas):
+    from PIL import Image
+    c = Cartaz(titulo="Festa", subtitulo="Clube", data_hora="Sábado", local="Largo", desenho="natal", formato="A2", link="https://exemplo.pt",
+               programa=tuple(ItemPrograma("20h", "Atividade " + "x" * 40) for _ in range(cz.MAX_PROGRAMA)), linhas=("y" * cz.MAX_LINHA,) * cz.MAX_LINHAS)
+    im = Image.open(io.BytesIO(cz.criar_imagem(c, forma))).convert("RGB")
+    assert im.size == medidas                                                  # o formato do papel não conta
+    principal = tuple(round(v * 255) for v in cz._desenho(c).principal)
+    assert im.getpixel((5, medidas[1] // 2)) == principal                      # o fundo cheio do tema
+    texto = texto_do_pdf(cz.criar_pdf(c, forma))
+    assert all(x in texto for x in ("Festa", "Clube", "Sábado", "Largo", "Atividade", "yyyy"))
+    assert paginas(cz.criar_pdf(c, forma)) == 1
+
+
+def test_uma_forma_de_imagem_que_nao_ha():
+    with pytest.raises(ErroRifas):
+        cz.criar_pdf(Cartaz(titulo="Festa"), "redonda")
+
+
+def test_o_dia_e_as_horas_guardam_se_no_cartaz_mas_nao_se_desenham():
+    c = Cartaz(titulo="Festa", data="2027-07-10", hora_inicio="19:00", hora_fim="23:00")
+    assert cz.de_bytes(cz.para_bytes(c)) == c
+    assert "2027" not in texto_do_pdf(cz.criar_pdf(c))
+    assert cz.de_dict({"titulo": "Festa"}).data == ""                          # um ficheiro antigo continua a abrir

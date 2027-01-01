@@ -67,6 +67,7 @@
 - **Strichcode auf dem Los:** die Nummer als Code 128, die ein Scanner für Sie eintippt, auf den Galerie-Vorlagen und den nummerierten Etiketten. Er ersetzt nicht den QR-Code zur Echtheitsprüfung.
 - **Nummerierte Armbänder:** Die nummerierten Etiketten gibt es jetzt in der Größe „Papierarmband“ (19 × 256 mm, 10 pro A4-Blatt), mit freiem Klebeende und gut sichtbarer Nummer.
 - **[Listen fürs Fest](/folhas-de-organizacao):** Listen für Anwesenheit, Aufgaben und „Wer bringt was“ am Bildschirm ausfüllen oder leer als A4-PDF drucken.
+- **Einladung fürs Handy und Kalender:** Beim [Festplakat](/cartaz) laden Sie ein quadratisches oder hochformatiges Bild und eine Datei für den Google-, Apple- oder Outlook-Kalender herunter.
 
 ### Verbessert
 - **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.

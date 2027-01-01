@@ -540,6 +540,18 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_cartaz_link_legenda: "Legenda da ligação",
     web_cartaz_usar_precario: "Usar a ligação do meu preçário",
     web_cartaz_previa: "Pré-visualização do cartaz",
+    web_agenda_titulo: "Agenda",
+    web_agenda_data: "Dia da festa",
+    web_agenda_inicio: "Hora de início",
+    web_agenda_fim: "Hora de fim",
+    web_agenda_dica:
+      "Só para o ficheiro da agenda: no cartaz sai o texto de «Data e hora». Sem hora de início, fica o dia inteiro; sem hora de fim, 3 horas.",
+    web_agenda_botao: "Adicionar à agenda",
+    err_agenda_data: "Falta o dia da festa: escolha-o em «Dia da festa» para criar o ficheiro da agenda.",
+    err_agenda_hora: "Escreva a hora de início, ou apague a hora de fim.",
+    web_imagem_telemovel: "Imagem para o telemóvel",
+    web_imagem_quadrada: "Imagem quadrada",
+    web_imagem_vertical: "Imagem vertical",
     web_cartaz_exemplo_aviso:
       "Ainda não escreveu os dados da sua festa. Se continuar, o cartaz sai com um título, uma data e um local de exemplo.",
     web_cartaz_exemplo_nota: "Texto de exemplo: escreva o seu nos campos do cartaz.",
@@ -1218,7 +1230,11 @@ export class ServidorFalso {
       if (this.cartelaErro) return this.responder({ detail: this.cartelaErro, tipo: "aviso" }, 422);
       return Promise.resolve(new Response(new Blob(["%PDF-"]), { status: 200 }));
     }
-    if (url === "/api/cartaz/previa.png" || url === "/api/cartaz/pdf" || url === "/api/cartaz/png") {
+    if (url === "/api/cartaz/agenda.ics") {
+      if (this.cartazErro) return this.responder({ detail: this.cartazErro, tipo: "aviso" }, 422);
+      return Promise.resolve(new Response(new Blob(["BEGIN:VCALENDAR"]), { status: 200 }));
+    }
+    if (url === "/api/cartaz/previa.png" || url === "/api/cartaz/pdf" || url.startsWith("/api/cartaz/png")) {
       if (this.cartazErro) return this.responder({ detail: this.cartazErro, tipo: "aviso" }, 422);
       return Promise.resolve(new Response(new Blob([url.endsWith("pdf") ? "%PDF" : "png"]), { status: 200 }));
     }

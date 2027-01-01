@@ -213,6 +213,7 @@ src/core/    lógica pura, SEM UI nem Windows (usado pela app Windows e pela web
   lugares.py        onde ficam o logótipo e o QR em cada rifa: canto escolhido ou automático (zonas livres que `galeria.py` escreve no `/Keywords` do PDF; noutros modelos, um canto sem números) e aviso `aviso_tapa_numero`
   qr.py             M6: QR por bilhete sem BD (base32(evento|serie|numero).HMAC-SHA256 80 bits, URL …/V/<codigo> maiúsculas, segno mask fixa); GET /v|V/{codigo} (sem JS, noindex, no-store)
   tutorial.py       8 tópicos base + FUNCIONALIDADES por plataforma; idiomas/tutoriais.py em todas as línguas
+  agenda.py         #517: o `.ics` (RFC 5545) de um evento, em UTC com o desvio que quem chama indica; usado por `cartaz.criar_ics` (web e app Windows)
   crachas.py        #514: crachás (10/A4), certificados e marcadores de mesa dobráveis a partir de uma lista de nomes, um só PDF; os nomes nunca se guardam nem saem nos erros (só o n.º da linha); web/rotas_crachas.py + Crachas.tsx + extras.Crachas
   bingo.py          #513: cartões de bingo (75, 90 ou palavras) sem repetidos, feitos só a partir do código impresso em cada um; espelhado em web/frontend/src/bingo.ts com os mesmos casos (bingo.casos.json); o sorteador é só do browser; web/rotas_bingo.py + Bingo.tsx + extras.Bingo; docs/BINGO.md
   organizacao.py    #515: folhas A4 de presenças, tarefas e quem leva o quê (tabela com linhas de exemplo ou em branco; o texto quebra, nunca se corta); nada se guarda; web/rotas_organizacao.py + FolhasOrganizacao.tsx (exemplos em organizacao.json) + extras.Organizacao

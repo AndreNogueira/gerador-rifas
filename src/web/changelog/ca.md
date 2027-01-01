@@ -67,6 +67,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Codi de barres a la butlleta:** el número en Code 128, perquè un lector l'escrigui per vostè, als dissenys de la galeria i a les etiquetes numerades. No substitueix el QR de verificació.
 - **Polseres numerades:** les etiquetes numerades tenen la mida «Polsera de paper» (19 × 256 mm, 10 per full A4), amb l'extrem de la cola en blanc i el número a la vista.
 - **[Llistes d'organització](/folhas-de-organizacao):** ompliu a la pantalla o imprimiu en blanc les llistes d'assistència, de tasques i «qui porta què», en PDF A4.
+- **Invitació per al mòbil i agenda:** al [cartell de la festa](/cartaz), baixeu una imatge quadrada o vertical i un fitxer per a l'agenda de Google, Apple o Outlook.
 
 ### Millorat
 - **Tutorial i Ajuda unificats** en una sola secció.

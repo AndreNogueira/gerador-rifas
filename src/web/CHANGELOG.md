@@ -69,6 +69,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Código de barras no bilhete:** o número em Code 128, para um leitor o escrever por si, nos desenhos da galeria e nas etiquetas numeradas. Não substitui o QR de verificação.
 - **Pulseiras numeradas:** as etiquetas numeradas têm o tamanho «Pulseira de papel» (19 × 256 mm, 10 por folha A4), com a ponta da cola em branco e o número à vista.
 - **[Folhas de organização](/folhas-de-organizacao):** preencha no ecrã ou imprima em branco as listas de presenças, de tarefas e de quem leva o quê, num PDF em A4.
+- **Convite para o telemóvel e agenda:** no [cartaz da festa](/cartaz), descarregue uma imagem quadrada ou vertical e um ficheiro para a agenda do Google, da Apple ou do Outlook.
 
 ### Melhorado
 - **Tutorial e Ajuda unificados** numa só secção coerente, mais fácil de navegar.
