@@ -784,3 +784,60 @@
     }
   }
 }
+
+// Cartaz (#517): a data da agenda com o aspeto dos outros campos (o `SeletorData` por omissão é um botão de ação) e o grupo das imagens para o telemóvel
+.cartaz {
+  .cartaz-agenda > label,
+  .cartaz-dia {
+    display: grid;
+    gap: 4px;
+    margin: 8px 0;
+  }
+  .cartaz-dia > span {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--suave);
+  }
+  .cartaz-dia .seletor-botao {
+    width: 100%;
+    min-height: 44px;
+    justify-content: flex-start;
+    gap: 10px;
+    text-align: left;
+    font-weight: 600;
+    background: var(--campo);
+    color: var(--texto);
+    text-shadow: none;
+    box-shadow: var(--campo-anel);
+
+    &:hover:not(:disabled) {
+      transform: none;
+      filter: none;
+      background: var(--campo);
+      box-shadow: var(--campo-anel);
+      border-color: color-mix(in srgb, var(--destaque) 45%, var(--linha));
+    }
+    &:focus-visible {
+      outline: none;
+      border-color: var(--destaque);
+      box-shadow: var(--campo-anel), var(--campo-anel-foco);
+    }
+    .sem-data {
+      color: var(--suave);
+      font-weight: 500;
+    }
+    > :last-child {
+      margin-left: auto;
+    }
+  }
+  legend.precario-sub {
+    padding: 0;
+  }
+  // sobre a cor dos campos: no cinzento do cartão do tema Janela 98 o aviso não chegava a 4,5:1
+  .cor-aviso {
+    padding: 8px 12px;
+    border: var(--borda) solid var(--linha);
+    border-radius: var(--raio-c);
+    background: var(--campo);
+  }
+}

@@ -67,6 +67,7 @@
 - **Streckkod på lotten:** numret i Code 128, så att en läsare skriver in det åt dig, på gallerimallarna och de numrerade etiketterna. Den ersätter inte QR-koden för äkthetskontroll.
 - **Numrerade armband:** de numrerade etiketterna har nu storleken ”Pappersarmband” (19 × 256 mm, 10 per A4-ark), med tom klisterände och väl synligt nummer.
 - **[Listor för festen](/folhas-de-organizacao):** fyll i på skärmen, eller skriv ut tomma, listor för närvaro, uppgifter och ”vem tar med vad” som A4-pdf.
+- **Inbjudan för mobilen och kalender:** i [festaffischen](/cartaz) kan du ladda ner en kvadratisk eller stående bild och en fil för Googles, Apples eller Outlooks kalender.
 
 ### Förbättrat
 - **Handledning och Hjälp slogs samman** till ett enda avsnitt.

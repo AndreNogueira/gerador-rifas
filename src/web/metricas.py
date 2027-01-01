@@ -848,7 +848,7 @@ class Metricas:
         painel(f, "etiquetas_numeradas", "Etiquetas numeradas", por_chave(eventos, "etiquetas_numeradas", topo=6),
                "Etiquetas numeradas usadas («Usar estas etiquetas»), por formato (65x35…, «livre» ou «proprio» se veio do editor). Só o formato: nunca títulos nem textos.")
         painel(f, "calendario", "Calendários de atividades", por_chave(eventos, "calendario", topo=4), "Calendários de atividades descarregados (PDF), por disposição (lista ou grelha). Só a disposição, o formato e a classe do número de atividades: nunca nomes, locais nem horas.")
-        painel(f, "cartaz", "Cartazes", por_chave(eventos, "cartaz", topo=6), "Cartazes descarregados (PDF ou imagem), por desenho. Só o desenho, o formato e se havia QR, logótipo ou fundo próprio: nunca títulos, datas, locais nem ligações.")
+        painel(f, "cartaz", "Cartazes", por_chave(eventos, "cartaz", topo=6), "Cartazes descarregados (PDF, imagem ou ficheiro para a agenda), por desenho. Só o desenho, o formato e se havia QR, logótipo, fundo próprio ou hora: nunca títulos, datas, locais nem ligações.")
         painel(f, "crachas", "Crachás, certificados e marcadores", por_chave(eventos, "crachas", topo=3), "PDF descarregados, por desenho. Só o desenho e a classe da quantidade: nunca nomes nem textos.")
         painel(f, "bingo", "Cartões de bingo", por_chave(eventos, "bingo", topo=3), "PDF de cartões de bingo descarregados, por tipo. Só o tipo e a classe da quantidade: nunca palavras nem textos.")
         painel(f, "organizacao", "Folhas de organização", por_chave(eventos, "organizacao", topo=3), "PDF descarregados, por folha (presenças, tarefas, quem leva o quê). Só a folha e se saiu em branco: nunca nomes nem textos.")

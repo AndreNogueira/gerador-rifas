@@ -315,7 +315,7 @@ export interface ItemProgramaCartaz {
   hora: string;
   atividade: string;
 }
-/** O corpo de `POST /api/cartaz/{previa.png,pdf,png}` (B10, `core/cartaz.py`): nada se guarda, os textos só entram no ficheiro que se desenha. */
+/** O corpo de `POST /api/cartaz/{previa.png,pdf,png,agenda.ics}` (B10, `core/cartaz.py`): nada se guarda, os textos só entram no ficheiro que se desenha. */
 export interface PedidoCartaz {
   titulo: string;
   subtitulo: string;
@@ -334,6 +334,15 @@ export interface PedidoCartaz {
   link_legenda: string;
   /** A imagem de fundo própria (`data:image/…`, já reduzida): como o logótipo, nunca se guarda, só vai no pedido. */
   fundo?: string;
+  /** Só para o ficheiro da agenda (#517): AAAA-MM-DD e HH:MM. Não se desenham no cartaz. */
+  data?: string;
+  hora_inicio?: string;
+  hora_fim?: string;
+}
+/** O pedido do `.ics`: o cartaz e os minutos a leste de UTC no começo e no fim (`agenda.ts`). */
+export interface PedidoAgenda extends PedidoCartaz {
+  desvio_inicio: number;
+  desvio_fim: number;
 }
 
 export interface DadosGaleria {
@@ -797,7 +806,12 @@ export const api = {
   cartazPrevia: (p: PedidoCartaz, sinal?: AbortSignal) =>
     pedir<Blob>("POST", "/api/cartaz/previa.png", { json: p, bruto: true, sinal }),
   cartazPdf: (p: PedidoCartaz) => pedir<Blob>("POST", "/api/cartaz/pdf", { json: p, bruto: true }),
-  cartazPng: (p: PedidoCartaz) => pedir<Blob>("POST", "/api/cartaz/png", { json: p, bruto: true }),
+  cartazPng: (p: PedidoCartaz, forma?: "quadrada" | "vertical") =>
+    pedir<Blob>("POST", forma ? `/api/cartaz/png?forma=${forma}` : "/api/cartaz/png", {
+      json: p,
+      bruto: true,
+    }),
+  cartazAgenda: (p: PedidoAgenda) => pedir<Blob>("POST", "/api/cartaz/agenda.ics", { json: p, bruto: true }),
   publico: () => pedir<Publico>("GET", "/api/publico"),
   comentarios: (antes = "") =>
     pedir<ListaComentarios>("GET", `/api/comentarios${antes ? `?antes=${encodeURIComponent(antes)}` : ""}`),

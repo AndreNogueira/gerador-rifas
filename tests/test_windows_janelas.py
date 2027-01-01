@@ -1,8 +1,11 @@
 """As janelas da app Windows com um Tkinter a fingir (`janelas_falsas.py`): o que fecham, o que perguntam e o que não se perde.
 Com o Tk a sério corre app/testes/teste_extras.py, que precisa de ecrã."""
+import io
 import threading
 
 import pytest
+
+import core
 
 import janelas_falsas
 
@@ -579,3 +582,20 @@ def test_a_janela_do_bingo_guarda_o_pdf_com_o_codigo_que_mostra(mundo, monkeypat
     j.v_tamanho.set("3 × 3")
     texto[0] = "\n".join("abcdefghij")
     assert j._guardar_pdf(str(tmp_path / "palavras.pdf")).read_bytes().startswith(b"%PDF")
+
+
+# ------------------------------------------------------------------ o cartaz: imagens para o telemóvel e agenda (#517)
+def test_o_cartaz_da_janela_guarda_a_imagem_e_o_ics(mundo, tmp_path, monkeypatch):
+    from PIL import Image
+    j = mundo.abrir("cartaz")
+    assert j._guardar_agenda(str(tmp_path / "sem.ics")) is None and not (tmp_path / "sem.ics").exists()     # falta o dia
+    j.v_data.set("2027-07-10")
+    j.v_hora_inicio.set("19:00")
+    assert j._guardar_agenda(str(tmp_path / "festa.ics")) == tmp_path / "festa.ics"
+    assert b"BEGIN:VEVENT" in (tmp_path / "festa.ics").read_bytes() and j.dicionario()["data"] == "2027-07-10"
+    pedidos = []
+    monkeypatch.setattr(j, "_desenhar_png", lambda nome, onde, pdf, dpi=150: pedidos.append((pdf, dpi)))
+    for forma, medidas in (("quadrada", (1080, 1080)), ("vertical", (1080, 1920))):
+        j._guardar_telemovel(forma, str(tmp_path / f"{forma}.png"))
+        pdf, dpi = pedidos[-1]
+        assert Image.open(io.BytesIO(core.png_de_pagina(pdf, dpi))).size == medidas

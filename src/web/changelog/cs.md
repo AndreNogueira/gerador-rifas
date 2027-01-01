@@ -67,6 +67,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Čárový kód na losu:** číslo v Code 128, které čtečka zapíše za vás, na návrzích z galerie a číslovaných štítcích. Nenahrazuje ověřovací QR kód.
 - **Číslované náramky:** číslované štítky mají velikost „Papírový náramek“ (19 × 256 mm, 10 na list A4) s prázdným lepicím koncem a dobře viditelným číslem.
 - **[Seznamy na akci](/folhas-de-organizacao):** vyplňte na obrazovce, nebo vytiskněte prázdné, seznamy prezence, úkolů a „kdo co přinese“ jako PDF A4.
+- **Pozvánka do mobilu a kalendář:** u [plakátu na oslavu](/cartaz) si stáhněte čtvercový obrázek nebo obrázek na výšku a soubor do kalendáře Google, Apple nebo Outlook.
 
 ### Vylepšeno
 - **Tutoriál a Nápověda sloučeny** do jedné sekce.

@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { desvios } from "./agenda";
 import { api, type CartazCatalogo, type ItemProgramaCartaz, type PedidoCartaz } from "./api";
 import { CoresELogo } from "./CoresELogo";
 import { guardarBlob, useUmPedidoPorBotao } from "./descarga";
@@ -7,6 +8,7 @@ import { FUNDO_LADO, MAX_ORIGINAL_MB, prepararFoto } from "./foto";
 import { useI18n } from "./i18n";
 import { Back, LigacaoParaRifas } from "./paginas";
 import { erroDeConteudo, textoDoErro, useTentarDeNovo } from "./rede";
+import { SeletorData } from "./SeletorData";
 
 const CHAVE = "rifas.cartaz"; // o rascunho fica só neste browser (nunca no servidor)
 /** A última ligação partilhada do preçário (`Precario.tsx`): o atalho «usar a ligação do meu preçário» lê-a daqui. */
@@ -43,6 +45,9 @@ function inicial(): PedidoCartaz {
     logo_lugar: "cabecalho",
     link: "",
     link_legenda: "",
+    data: "",
+    hora_inicio: "",
+    hora_fim: "",
   };
 }
 
@@ -95,6 +100,9 @@ export function Cartaz() {
   const [tentativa] = useTentarDeNovo(semRede);
   const [aDesenhar, setADesenhar] = useState(false);
   const contador = useRef(0);
+  const [faltaAgenda, setFaltaAgenda] = useState(""); // o que falta para o ficheiro da agenda (a chave do aviso)
+  const campoData = useRef<HTMLDivElement>(null);
+  const campoInicio = useRef<HTMLInputElement>(null);
   const ficheiroFundo = useRef<HTMLInputElement>(null);
   const chave = JSON.stringify(p);
   const vazio = semTexto(p);
@@ -163,7 +171,10 @@ export function Cartaz() {
     };
   }, [chave, logo, fundo, lingua, tentativa]);
 
-  const mudar = (m: Partial<PedidoCartaz>) => setP((x) => ({ ...x, ...m }));
+  const mudar = (m: Partial<PedidoCartaz>) => {
+    setFaltaAgenda("");
+    setP((x) => ({ ...x, ...m }));
+  };
   const mudarItem = (i: number, m: Partial<ItemProgramaCartaz>) =>
     setP((x) => ({ ...x, programa: x.programa.map((item, k) => (k === i ? { ...item, ...m } : item)) }));
   const mudarLinha = (i: number, v: string) =>
@@ -181,10 +192,38 @@ export function Cartaz() {
     });
   };
 
+  // sem título, dia ou (havendo hora de fim) hora de início não há evento: diz-se o que falta e leva-se a pessoa ao campo
+  const agendar = async () => {
+    const data = p.data ?? "";
+    const inicio = p.hora_inicio ?? "";
+    const falta = !p.titulo.trim()
+      ? "err_cartaz_titulo"
+      : !data
+        ? "err_agenda_data"
+        : p.hora_fim && !inicio
+          ? "err_agenda_hora"
+          : "";
+    setFaltaAgenda(falta);
+    if (falta) {
+      if (falta === "err_agenda_data") campoData.current?.querySelector("button")?.focus();
+      else if (falta === "err_agenda_hora") campoInicio.current?.focus();
+      return;
+    }
+    await correr("cartaz.ics", async () => {
+      try {
+        const pedido = { ...p, ...desvios(data, inicio, p.hora_fim ?? "") }; // sem as imagens: a agenda não as leva
+        guardarBlob(await api.cartazAgenda(pedido), "cartaz.ics");
+      } catch (x) {
+        aviso(textoDoErro(x, t));
+      }
+    });
+  };
+
   const recomecar = async () => {
     const mexido = chave !== JSON.stringify(inicial()) || !!logo || !!fundo;
     if (mexido && !(await confirmar(t("web_confirmar_apagar"), t("web_precario_recomecar")))) return;
     setP(inicial()); // o rascunho guardado segue-o
+    setFaltaAgenda("");
     setLogo("");
     setFundo("");
   };
@@ -257,6 +296,42 @@ export function Cartaz() {
                 maxLength={limites.local}
                 value={p.local}
                 onChange={(ev) => mudar({ local: ev.target.value })}
+              />
+            </label>
+          </section>
+
+          <section className="cartao texto-pagina cartaz-agenda">
+            <h2>{t("web_agenda_titulo")}</h2>
+            <p className="suave" id="cartaz-agenda-dica">
+              {t("web_agenda_dica")}
+            </p>
+            {/* o calendário do site (na língua escolhida), não o do browser */}
+            <div className="cartaz-dia" ref={campoData}>
+              <span>{t("web_agenda_data")}</span>
+              <SeletorData
+                testid="cartaz-data"
+                rotulo={t("web_agenda_data")}
+                valor={p.data ?? ""}
+                aoMudar={(data) => mudar({ data })}
+              />
+            </div>
+            <label>
+              {t("web_agenda_inicio")}
+              <input
+                ref={campoInicio}
+                type="time"
+                data-testid="cartaz-hora-inicio"
+                value={p.hora_inicio ?? ""}
+                onChange={(ev) => mudar({ hora_inicio: ev.target.value })}
+              />
+            </label>
+            <label>
+              {t("web_agenda_fim")}
+              <input
+                type="time"
+                data-testid="cartaz-hora-fim"
+                value={p.hora_fim ?? ""}
+                onChange={(ev) => mudar({ hora_fim: ev.target.value })}
               />
             </label>
           </section>
@@ -493,6 +568,27 @@ export function Cartaz() {
               {faltaTitulo ? t("err_cartaz_titulo") : erro}
             </p>
           )}
+          {faltaAgenda && (
+            <p role="alert" className="cor-aviso" data-testid="cartaz-agenda-falta">
+              {t(faltaAgenda)}
+            </p>
+          )}
+          <fieldset className="precario-acoes">
+            <legend className="precario-sub">{t("web_imagem_telemovel")}</legend>
+            {(["quadrada", "vertical"] as const).map((forma) => (
+              <button
+                key={forma}
+                type="button"
+                className="botao secundario"
+                data-testid={`cartaz-${forma}`}
+                disabled={(!!erro && !semRede) || faltaTitulo}
+                {...estado(`cartaz-${forma}.png`)}
+                onClick={() => void descarregar((x) => api.cartazPng(x, forma), `cartaz-${forma}.png`)}
+              >
+                {t(`web_imagem_${forma}`)}
+              </button>
+            ))}
+          </fieldset>
           <div className="precario-acoes">
             <button
               type="button"
@@ -513,6 +609,15 @@ export function Cartaz() {
               onClick={() => void descarregar(api.cartazPng, "cartaz.png")}
             >
               {t("web_precario_imagem")}
+            </button>
+            <button
+              type="button"
+              className="botao secundario"
+              data-testid="cartaz-agenda"
+              {...estado("cartaz.ics")}
+              onClick={() => void agendar()}
+            >
+              {t("web_agenda_botao")}
             </button>
             <button
               type="button"

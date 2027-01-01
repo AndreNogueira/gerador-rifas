@@ -119,6 +119,13 @@ além de confirmar que o cartaz não guarda nada (como o preçário).
 
 **Ordem de valor:** 1–3 dão o motor e o aspeto (o que mais decide se vale a pena); 4–5 põem-no nas duas plataformas; 6 traz visitas.
 
+## Imagens para o telemóvel e agenda (#517, feito)
+
+- `core.cartaz.criar_imagem(c, "quadrada"|"vertical")`: a mesma composição numa página 1:1 ou 9:16, em PNG de 1080×1080 e 1080×1920. `POST /api/cartaz/png?forma=…`.
+- `core.cartaz.criar_ics` + `core/agenda.py` (RFC 5545), `POST /api/cartaz/agenda.ics`. Os campos `data` (AAAA-MM-DD), `hora_inicio` e `hora_fim` não se desenham: o
+  texto «Data e hora» continua livre. A hora vai em UTC, com o desvio que o aparelho de quem cria o ficheiro tem nesse dia; sem hora, o dia inteiro; sem fim, 3 horas.
+- Por provar em agendas a sério: Google (a app Android não abre `.ics`; no computador importa-se em calendar.google.com), Apple e Outlook.
+
 ## 7. Riscos
 
 - **Aspeto.** Como no preçário: mostro o PDF de **um** tema antes de estender aos 24.

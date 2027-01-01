@@ -21,7 +21,7 @@ from PIL import Image
 
 import ambiente          # noqa: F401  (poe ..\src no sys.path)
 import core
-from core import bingo, calendario_atividades, cartaz, cartela, crachas, editor, editor_modelo, etiquetas, galeria, guardados, guardados_armazem as armazem, i18n, marca, moeda, organizacao, precario, precario_catalogo, sorteio, sorteio_lista, sorteio_nomes, vales
+from core import agenda, bingo, calendario_atividades, cartaz, cartela, crachas, editor, editor_modelo, etiquetas, galeria, guardados, guardados_armazem as armazem, i18n, marca, moeda, organizacao, precario, precario_catalogo, sorteio, sorteio_lista, sorteio_nomes, vales
 from core.i18n import t
 from core.tema import hex_para_rgb
 from tema import C, FONTE
@@ -73,7 +73,7 @@ class Janela(ctk.CTkToplevel):
         if self.pode_fechar():
             self.destroy()
 
-    def _desenhar_png(self, nome: str, destino: str, pdf: bytes) -> None:
+    def _desenhar_png(self, nome: str, destino: str, pdf: bytes, dpi: int = 150) -> None:
         """Desenha a 1.ª página do `pdf` no worker da app (o PDFium só corre lá, #448) e grava-a em `destino` quando chegar, por `App._ev_imagem`:
         durante uma geração só no fim dela. Até lá o botão fica desligado."""
         self.b_imagem.configure(state="disabled")
@@ -82,7 +82,7 @@ class Janela(ctk.CTkToplevel):
 
         def trabalho() -> None:
             try:
-                fila.put(("imagem", nome, destino, core.png_de_pagina(pdf, 150), None))
+                fila.put(("imagem", nome, destino, core.png_de_pagina(pdf, dpi), None))
             except Exception as e:                       # noqa: BLE001 - mostra-se na janela
                 fila.put(("imagem", nome, destino, None, e))
         self.app.pool.submit(trabalho)
@@ -3152,6 +3152,10 @@ class Cartaz(Janela):
         for v, maximo in ((self.v_titulo, cartaz.MAX_TITULO), (self.v_subtitulo, cartaz.MAX_SUBTITULO), (self.v_data_hora, cartaz.MAX_DATA_HORA),
                           (self.v_local, cartaz.MAX_LOCAL), (self.v_link_legenda, cartaz.MAX_LEGENDA_LINK)):
             _limitar(v, maximo)
+        self.v_data, self.v_hora_inicio, self.v_hora_fim = tk.StringVar(), tk.StringVar(), tk.StringVar()       # #517, só para a agenda
+        _limitar(self.v_data, cartaz.MAX_DATA)
+        _limitar(self.v_hora_inicio, cartaz.MAX_HORA_AGENDA)
+        _limitar(self.v_hora_fim, cartaz.MAX_HORA_AGENDA)
         self.grid_columnconfigure(1, weight=1)
         self.grid_rowconfigure(0, weight=1)
         esq = ctk.CTkScrollableFrame(self, fg_color="transparent", width=460)
@@ -3201,6 +3205,16 @@ class Cartaz(Janela):
         self.b_pdf.pack(fill="x", pady=(10, 4))
         self.b_imagem = app._botao(esq, t("win_precario_imagem"), self._guardar_imagem, height=34)
         self.b_imagem.pack(fill="x", pady=2)
+        self.etiqueta(esq, t("web_imagem_telemovel"), suave=False).pack(fill="x", pady=(8, 0))     # #517
+        for forma in cartaz.IMAGENS:
+            app._botao(esq, t(f"web_imagem_{forma}"), lambda f=forma: self._guardar_telemovel(f), height=34).pack(fill="x", pady=2)
+        self.etiqueta(esq, t("web_agenda_titulo"), suave=False).pack(fill="x", pady=(8, 0))
+        self.etiqueta(esq, t("web_agenda_dica"), wraplength=440).pack(fill="x")
+        for var, rotulo, exemplo in ((self.v_data, "web_agenda_data", "2027-07-10"), (self.v_hora_inicio, "web_agenda_inicio", "19:00"),
+                                     (self.v_hora_fim, "web_agenda_fim", "23:00")):
+            self.etiqueta(esq, t(rotulo)).pack(fill="x")
+            app._entrada(esq, var, placeholder_text=exemplo).pack(fill="x", pady=(0, 2))
+        app._botao(esq, t("web_agenda_botao"), self._guardar_agenda, height=34).pack(fill="x", pady=2)
         app._botao(esq, t("win_cartaz_guardar"), self._guardar_ficheiro, height=34).pack(fill="x", pady=2)
         app._botao(esq, t("win_cartaz_abrir"), self._abrir_ficheiro, height=34).pack(fill="x", pady=2)
         self.l_erro = self.etiqueta(esq, "", wraplength=440)
@@ -3368,7 +3382,9 @@ class Cartaz(Janela):
                              data_hora=self.v_data_hora.get().strip()[:cartaz.MAX_DATA_HORA], local=self.v_local.get().strip()[:cartaz.MAX_LOCAL],
                              programa=programa, linhas=linhas, desenho=self.v_desenho.get() or "quermesse", formato=self.v_formato.get() or "A4",
                              cores=tuple(self.cores), logo=self.logo, logo_lugar=next((k for k, v in self._logo_lugares.items() if v == self.v_logo_lugar.get()), "cabecalho"),
-                             fundo=self.fundo, link=self.v_link.get().strip(), link_legenda=self.v_link_legenda.get().strip()[:cartaz.MAX_LEGENDA_LINK])
+                             fundo=self.fundo, link=self.v_link.get().strip(), link_legenda=self.v_link_legenda.get().strip()[:cartaz.MAX_LEGENDA_LINK],
+                             data=self.v_data.get().strip()[:cartaz.MAX_DATA], hora_inicio=self.v_hora_inicio.get().strip()[:cartaz.MAX_HORA_AGENDA],
+                             hora_fim=self.v_hora_fim.get().strip()[:cartaz.MAX_HORA_AGENDA])
 
     def dicionario(self) -> dict:
         return cartaz.para_dict(self.cartaz())
@@ -3390,6 +3406,9 @@ class Cartaz(Janela):
             self.v_logo_lugar.set(self._logo_lugares.get(c.logo_lugar, self._logo_lugares["cabecalho"]))
             self.v_link.set(c.link)
             self.v_link_legenda.set(c.link_legenda)
+            self.v_data.set(c.data)
+            self.v_hora_inicio.set(c.hora_inicio)
+            self.v_hora_fim.set(c.hora_fim)
             self.programa = [self._nova_linha_programa(i.hora, i.atividade) for i in c.programa]
             self.linhas = [self._var_linha(x) for x in c.linhas]
             self._atualizar_cores()
@@ -3399,7 +3418,8 @@ class Cartaz(Janela):
         self.marcar_guardada()
 
     def estado(self) -> tuple:
-        campos = (self.v_titulo, self.v_subtitulo, self.v_data_hora, self.v_local, self.v_desenho, self.v_formato, self.v_logo_lugar, self.v_link, self.v_link_legenda)
+        campos = (self.v_titulo, self.v_subtitulo, self.v_data_hora, self.v_local, self.v_desenho, self.v_formato, self.v_logo_lugar, self.v_link, self.v_link_legenda,
+                  self.v_data, self.v_hora_inicio, self.v_hora_fim)
         return ([v.get() for v in campos], [(i["hora"].get(), i["atividade"].get()) for i in self.programa], [v.get() for v in self.linhas],
                 list(self.cores), self.logo, self.fundo)
 
@@ -3480,6 +3500,20 @@ class Cartaz(Janela):
         """O caminho onde a imagem vai ficar: grava-se quando o worker a tiver desenhado."""
         return self._guardar(t("win_precario_imagem"), ".png", "PNG", lambda c: _com_lingua(self.lingua, cartaz.criar_pdf, c), destino,
                              lambda onde, pdf: self._desenhar_png("cartaz", onde, pdf))
+
+    def _guardar_telemovel(self, forma: str, destino: str | None = None) -> Path | None:
+        """A imagem quadrada ou vertical (#517): como «Guardar imagem», na forma do telemóvel."""
+        return self._guardar(t(f"web_imagem_{forma}"), ".png", "PNG", lambda c: _com_lingua(self.lingua, cartaz.criar_pdf, c, forma), destino,
+                             lambda onde, pdf: self._desenhar_png("cartaz", onde, pdf, cartaz.DPI_IMAGEM))
+
+    def _guardar_agenda(self, destino: str | None = None) -> Path | None:
+        """O ficheiro `.ics` (#517), com o fuso deste computador no dia da festa."""
+        def ics(c):
+            comeco, fim = agenda.momentos(c.data, c.hora_inicio, c.hora_fim)
+            if not c.hora_inicio.strip():
+                return cartaz.criar_ics(c)
+            return cartaz.criar_ics(c, agenda.desvio_local(comeco), agenda.desvio_local(fim or comeco))
+        return self._guardar(t("web_agenda_botao"), ".ics", "iCalendar", ics, destino)
 
     def _guardar_ficheiro(self, destino: str | None = None) -> Path | None:
         f = self._guardar(t("win_cartaz_guardar"), cartaz.EXTENSAO, "Cartaz", cartaz.para_bytes, destino)

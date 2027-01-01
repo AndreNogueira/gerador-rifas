@@ -132,3 +132,40 @@ def _imagem_base64(largura: int = 300, altura: int = 120) -> str:
     b = _io.BytesIO()
     Image.new("RGB", (largura, altura), (20, 60, 160)).save(b, "PNG")
     return base64.b64encode(b.getvalue()).decode()
+
+
+# ------------------------------------------------------------------ imagens para o telemóvel e agenda (#517)
+@pytest.mark.parametrize("forma, medidas", [("quadrada", (1080, 1080)), ("vertical", (1080, 1920))])
+def test_imagem_para_o_telemovel_descarrega_se(c, forma, medidas):
+    from PIL import Image
+    r = c.post(f"/api/cartaz/png?forma={forma}", json=CARTAZ)
+    assert r.status_code == 200 and Image.open(io.BytesIO(r.content)).size == medidas
+    assert f"cartaz-{forma}.png" in r.headers["content-disposition"] and r.headers["cache-control"] == "no-store"
+    assert c.post("/api/cartaz/png?forma=redonda", json=CARTAZ).status_code == 422
+
+
+def test_o_ics_descarrega_se_com_a_hora_em_utc(c):
+    r = c.post("/api/cartaz/agenda.ics", json={**CARTAZ, "data": "2027-07-10", "hora_inicio": "19:00", "desvio_inicio": 60, "desvio_fim": 60,
+                                               "logotipo": "isto não se descodifica"})
+    assert r.status_code == 200 and r.headers["content-type"] == "text/calendar; charset=utf-8"
+    assert "cartaz.ics" in r.headers["content-disposition"] and r.headers["cache-control"] == "no-store" and r.headers["x-content-type-options"] == "nosniff"
+    assert "DTSTART:20270710T180000Z" in r.text and "SUMMARY:Festa de Verão" in r.text
+
+
+def test_sem_dia_o_ics_diz_o_que_falta_na_lingua(c):
+    r = c.post("/api/cartaz/agenda.ics", json=CARTAZ, headers={"X-Lingua": "en"})
+    assert r.status_code == 422 and "Party day" in r.json()["detail"]
+    assert c.post("/api/cartaz/agenda.ics", json={**CARTAZ, "data": "2027-07-10", "desvio_inicio": 9999}).status_code == 422
+
+
+def test_as_metricas_da_agenda_e_das_imagens_so_levam_agregados(c):
+    segredos = {**CARTAZ, "titulo": "Segredo", "local": "Cave Oculta", "data": "2031-07-10", "hora_inicio": "19:37"}
+    assert c.post("/api/cartaz/agenda.ics", json=segredos).status_code == 200
+    assert c.post("/api/cartaz/png?forma=vertical", json=segredos).status_code == 200
+    serv = c.app.state.servico
+    serv.metricas.descarregar(tudo=True)
+    linhas = serv.metricas._consultar("SELECT tipo, a, b, c FROM eventos WHERE tipo='cartaz'")
+    assert sorted(linhas) == [("cartaz", "quermesse", "ics", "hora"), ("cartaz", "quermesse", "vertical", "nada")]
+    tudo = json.dumps(serv.metricas._consultar("SELECT * FROM eventos"), ensure_ascii=False).lower()
+    for segredo in ("segredo", "oculta", "2031", "19:37"):
+        assert segredo not in tudo

@@ -1,13 +1,14 @@
-"""O cartaz da festa na webapp (`docs/PLANO_PROXIMA_VERSAO.md`, bloco B10): a pré-visualização em PNG e o descarregar (PDF e PNG). **Sem sessão**: tudo
+"""O cartaz da festa na webapp (`docs/PLANO_PROXIMA_VERSAO.md`, bloco B10): a pré-visualização em PNG, o descarregar (PDF e PNG), as imagens para o
+telemóvel e o ficheiro `.ics` para a agenda (#517). **Sem sessão**: tudo
 sai do corpo do pedido, como o preçário (`rotas_precario.py`); os textos, o logótipo e a ligação do QR só entram no ficheiro que se desenha e nunca se
 guardam. A pré-visualização desenha-se no processo do motor; o PDF faz-se no próprio servidor (só o reportlab). Métricas só agregadas: o tema, o
 formato e se há QR/logótipo (nunca o título, a data, o local nem a ligação)."""
 from __future__ import annotations
 
 import urllib.parse
-from typing import Annotated
+from typing import Annotated, Literal
 
-from core import ErroRifas, cartaz, i18n, precario
+from core import ErroRifas, agenda, cartaz, i18n, precario
 from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel, Field, StringConstraints
 
@@ -38,6 +39,14 @@ class PedidoCartaz(BaseModel):
     fundo: str = Field("", max_length=11_000_000)             # a imagem de fundo própria, já reduzida pelo browser: também nunca se guarda
     link: str = Field("", max_length=cartaz.MAX_LINK)
     link_legenda: str = Field("", max_length=cartaz.MAX_LEGENDA_LINK)
+    data: str = Field("", max_length=cartaz.MAX_DATA)                   # #517: só para a agenda
+    hora_inicio: str = Field("", max_length=cartaz.MAX_HORA_AGENDA)
+    hora_fim: str = Field("", max_length=cartaz.MAX_HORA_AGENDA)
+
+
+class PedidoAgenda(PedidoCartaz):
+    desvio_inicio: int = Field(0, ge=-agenda.DESVIO_MAX, le=agenda.DESVIO_MAX)      # minutos a leste de UTC no começo, no aparelho de quem pede
+    desvio_fim: int = Field(0, ge=-agenda.DESVIO_MAX, le=agenda.DESVIO_MAX)
 
 
 @router.get("/catalogo")
@@ -56,11 +65,11 @@ def catalog(resposta: Response, lg: str = Depends(language)) -> dict:
     }
 
 
-def _track_event(serv: Servico, p: PedidoCartaz) -> None:
+def _track_event(serv: Servico, p: PedidoCartaz, forma: str = "") -> None:
     """Só agregados (nunca o título, a data, o local nem a ligação): o tema, o formato e se há QR/logótipo/fundo próprio, combinados numa só etiqueta
     curta (até 8 combinações: baixa cardinalidade, como as outras métricas do projeto)."""
     partes = [s for s, tem in (("qr", p.link.strip()), ("logo", p.logotipo.strip()), ("fundo", p.fundo.strip())) if tem]
-    serv.metricas.evento("cartaz", p.desenho, p.formato, "_".join(partes) or "nada")
+    serv.metricas.evento("cartaz", p.desenho, forma or p.formato, "_".join(partes) or "nada")
 
 
 def _attachment(dados: bytes, tipo: str, nome: str) -> Response:
@@ -68,8 +77,8 @@ def _attachment(dados: bytes, tipo: str, nome: str) -> Response:
                                                       "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff"})
 
 
-async def _png(pedido: PedidoCartaz, serv: Servico, lg: str, dpi: int) -> bytes:
-    r = await pedir_imagem(serv, lg, trabalhos.cartaz_png, pedido.model_dump(), lg, dpi)
+async def _png(pedido: PedidoCartaz, serv: Servico, lg: str, dpi: int, imagem: str = "") -> bytes:
+    r = await pedir_imagem(serv, lg, trabalhos.cartaz_png, pedido.model_dump(), lg, imagem, dpi)
     return r[1]
 
 
@@ -80,11 +89,30 @@ async def preview(pedido: PedidoCartaz, serv: Servico = Depends(service), lg: st
 
 
 @router.post("/png", dependencies=[Depends(heavy)])
-async def image(pedido: PedidoCartaz, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
-    """O PNG do cartaz (para partilhar no WhatsApp ou nas redes), descarregado."""
-    dados = await _png(pedido, serv, lg, 150)
-    _track_event(serv, pedido)
-    return _attachment(dados, "image/png", "cartaz.png")
+async def image(pedido: PedidoCartaz, forma: Literal["", "quadrada", "vertical"] = "", serv: Servico = Depends(service),
+                lg: str = Depends(language)) -> Response:
+    """O PNG do cartaz (para partilhar no WhatsApp ou nas redes), descarregado: na forma do papel, ou (#517) na do telemóvel."""
+    dados = await _png(pedido, serv, lg, 150, forma)
+    _track_event(serv, pedido, forma)
+    return _attachment(dados, "image/png", f"cartaz-{forma}.png" if forma else "cartaz.png")
+
+
+def _build_ics(d: dict, lg: str) -> bytes:
+    with i18n.com_lingua(lg):
+        # a agenda não leva imagens: nem se descodificam
+        c = cartaz.de_dict({**d, "logotipo": "", "fundo": ""})
+        return cartaz.criar_ics(c, d["desvio_inicio"], d["desvio_fim"])
+
+
+@router.post("/agenda.ics", dependencies=[Depends(heavy)])
+async def calendar_file(pedido: PedidoAgenda, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
+    """O `.ics` da festa (#517), descarregado. Nada se guarda."""
+    try:
+        dados = await serv.desenhar(lg, _build_ics, pedido.model_dump(), lg)
+    except ErroRifas as e:
+        raise ErroApi(422, e.em(lg), "aviso") from None
+    serv.metricas.evento("cartaz", pedido.desenho, "ics", "hora" if pedido.hora_inicio.strip() else "dia")
+    return _attachment(dados, "text/calendar; charset=utf-8", "cartaz.ics")
 
 
 def _build_pdf(d: dict, lg: str) -> bytes:

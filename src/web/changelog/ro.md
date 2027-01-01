@@ -67,6 +67,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Cod de bare pe bilet:** numărul în Code 128, pe care un cititor îl scrie în locul dumneavoastră, la modelele din galerie și la etichetele numerotate. Nu înlocuiește codul QR de verificare.
 - **Brățări numerotate:** etichetele numerotate au mărimea „Brățară de hârtie” (19 × 256 mm, 10 pe o foaie A4), cu capătul de lipit alb și numărul la vedere.
 - **[Liste pentru petrecere](/folhas-de-organizacao):** completați pe ecran sau tipăriți goale listele de prezență, de sarcini și „cine ce aduce”, în PDF A4.
+- **Invitație pentru telefon și calendar:** la [afișul de petrecere](/cartaz), descărcați o imagine pătrată sau verticală și un fișier pentru calendarul Google, Apple sau Outlook.
 
 ### Îmbunătățit
 - **Tutorial și Ajutor unificate** într-o singură secțiune.
