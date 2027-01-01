@@ -88,6 +88,8 @@ for (const tema of TEMAS) {
           await expect(page.getByTestId("reconciliar-entregue-erro")).toBeVisible();
         }
         if (caminho === "/cartoes-de-bingo") {
+          // a pré-visualização chega da API depois da página e empurra o sorteador para baixo: só se mede depois de chegar
+          await expect(page.getByTestId("bingo-previa")).toBeVisible();
           // o que já saiu e o que falta, no quadro e num cartão (pelo teclado: o rato parado em cima mediria a cor realçada do botão)
           for (let i = 0; i < 5; i++) await page.getByTestId("bingo-tirar").press("Enter");
           await page.getByTestId("bingo-conferir-n").fill("1");
