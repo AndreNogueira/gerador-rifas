@@ -29,6 +29,7 @@ class PedidoNumeradas(BaseModel):
     titulo: str = Field("", max_length=etiquetas.MAX_TITULO_NUMERADA + 10)      # o limite a sério (e a mensagem) é o de `core.etiquetas`
     texto: str = Field("", max_length=etiquetas.MAX_TEXTO_NUMERADA + 10)
     cor: str = Field(etiquetas.COR_NUMERADA, max_length=7)
+    barras: bool = False
     desenho: PedidoEditor | None = None                                          # o template próprio (um desenho do editor); com ele, o resto não conta
 
     def pedido(self) -> dict:
@@ -40,10 +41,13 @@ class PedidoNumeradas(BaseModel):
 
 @router.post("/etiquetas/previa.png", dependencies=[Depends(light)])
 async def preview(pedido: PedidoNumeradas, serv: Servico = Depends(service), lg: str = Depends(language)) -> Response:
-    """O PNG da etiqueta (só se desenha, nada se guarda) e, no cabeçalho `X-Por-Folha`, quantas cabem numa A4 com a margem por omissão."""
+    """O PNG da etiqueta (só se desenha, nada se guarda) e, nos cabeçalhos, quantas cabem numa A4 com a margem por omissão (`X-Por-Folha`) e, se houver
+    sítio para o código de barras, `X-Barras: 1`."""
     r = await pedir_imagem(serv, lg, trabalhos.etiqueta_numerada_png, pedido.pedido(), lg)
-    return Response(r[1], media_type="image/png",
-                    headers={"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "X-Por-Folha": str(int(r[2]))})
+    cabecalhos = {"Cache-Control": "no-store", "X-Content-Type-Options": "nosniff", "X-Por-Folha": str(int(r[2]))}
+    if r[3:] == (True,):
+        cabecalhos["X-Barras"] = "1"
+    return Response(r[1], media_type="image/png", headers=cabecalhos)
 
 
 def _build_files(d: dict, lg: str) -> tuple[str, int, bytes, bytes]:

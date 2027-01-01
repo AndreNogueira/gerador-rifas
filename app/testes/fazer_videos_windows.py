@@ -446,6 +446,18 @@ def cena_picotadas(a, g, T):
     g.segundos(3.6, T("Cada rifa cai no seu cartão", "Each ticket lands on its card"))
 
 
+def cena_barras(a, g, T):
+    """#506. Falta gravar em Windows com ecrã: só entra em CENAS (com o desenho da galeria) com o vídeo e com "windows" em `core/tutorial.py`, como a da cartela."""
+    g.segundos(1.8, T("Código de barras no bilhete", "Barcode on the ticket"))
+    a.usar_galeria("bosque", core.galeria.criar_template("bosque", core.galeria.Textos()), core.galeria.criar_algarismos())
+    esperar(a, lambda: a.info is not None)
+    a.v_barras.set(True)
+    g.segundos(2.6, T("Em «Opções», ligue «Código de barras com o número»", "Under “Options”, turn on “Barcode with the number”"))
+    a._previa()
+    esperar(a, lambda: a.st_titulo[0] == "previa_titulo_n")
+    g.segundos(3.6, T("Um leitor escreve o número por si", "A scanner types the number for you"))
+
+
 def cena_passo(a, g, T):
     """#503. Falta gravar em Windows com ecrã: só entra em CENAS (com UMA_RIFA) com o vídeo e com "windows" em `core/tutorial.py`, como a da cartela."""
     g.segundos(1.8, T("Numerar de 2 em 2 e sufixo", "Count by 2 and suffix"))

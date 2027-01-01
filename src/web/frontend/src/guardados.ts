@@ -41,6 +41,7 @@ export interface OpcoesGuardado {
   qr_posicao?: string;
   qr_tamanho?: string;
   qr_id?: string;
+  barras?: string;
   assinatura?: string;
   preco?: string;
 }
@@ -72,6 +73,7 @@ const CAMPO = {
   qr_posicao: "qr_posicao",
   qr_tamanho: "qr_tamanho",
   qr_id: "qr_id",
+  barras: "barras",
   assinatura: "assinatura",
   preco: "preco",
 } as const satisfies Record<keyof OpcoesGuardado, keyof Campos>;

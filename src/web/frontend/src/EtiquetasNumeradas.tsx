@@ -27,7 +27,14 @@ export function lerMm(texto: string): number {
  * título e uma linha de baixo opcionais. «Usar estas etiquetas» põe o template e os algarismos na sessão: daí em diante é o gerador que numera
  * (séries, saltos, QR) e enche cada folha com o máximo que couber. A pré-visualização só se pede com a caixa aberta.
  */
-export function EtiquetasNumeradas({ desativado }: { desativado: boolean }) {
+export function EtiquetasNumeradas({
+  desativado,
+  aoUsar,
+}: {
+  desativado: boolean;
+  /** Ao usar as etiquetas: se levam código de barras. */
+  aoUsar: (barras: boolean) => void;
+}) {
   const { t, lingua } = useI18n();
   const s = useSessao();
   const [aberto, setAberto] = useState(false);
@@ -38,6 +45,8 @@ export function EtiquetasNumeradas({ desativado }: { desativado: boolean }) {
   const [titulo, setTitulo] = useState("");
   const [texto, setTexto] = useState("");
   const [cor, setCor] = useState("#1f6fb2");
+  const [barras, setBarras] = useState(false);
+  const [cabemBarras, setCabemBarras] = useState(false);
   const [imagem, setImagem] = useState("");
   const [porFolha, setPorFolha] = useState(0);
   const [erro, setErro] = useState("");
@@ -55,6 +64,7 @@ export function EtiquetasNumeradas({ desativado }: { desativado: boolean }) {
     titulo,
     texto,
     cor,
+    ...(barras ? { barras: true } : {}),
   };
   const chave = JSON.stringify(pedido);
 
@@ -71,6 +81,7 @@ export function EtiquetasNumeradas({ desativado }: { desativado: boolean }) {
           anterior.current = url;
           setImagem(url);
           setPorFolha(r.porFolha);
+          setCabemBarras(r.cabemBarras);
           setErro("");
         })
         .catch((e: unknown) => {
@@ -189,6 +200,24 @@ export function EtiquetasNumeradas({ desativado }: { desativado: boolean }) {
               />
             </label>
           </div>
+          {/* só se oferece onde cabe: o servidor diz, a cada pré-visualização */}
+          {cabemBarras && !erro && (
+            <>
+              <label className="opcao">
+                <input
+                  type="checkbox"
+                  checked={barras}
+                  onChange={(e) => setBarras(e.target.checked)}
+                  aria-describedby="numeradas-barras-dica"
+                  data-testid="numeradas-barras"
+                />
+                {t("web_barras")}
+              </label>
+              <p className="suave dica" id="numeradas-barras-dica">
+                {t("web_barras_dica")}
+              </p>
+            </>
+          )}
           {erro ? (
             <p role="alert" className="cor-aviso" data-testid="numeradas-erro">
               {erro}
@@ -215,7 +244,11 @@ export function EtiquetasNumeradas({ desativado }: { desativado: boolean }) {
           <button
             type="button"
             disabled={desativado || !!erro || !imagem}
-            onClick={() => void s.usarEtiquetas(pedido)}
+            onClick={() => {
+              const comBarras = barras && cabemBarras;
+              aoUsar(comBarras);
+              void s.usarEtiquetas({ ...pedido, barras: comBarras || undefined });
+            }}
             data-testid="numeradas-usar"
           >
             {t("web_numeradas_usar")}

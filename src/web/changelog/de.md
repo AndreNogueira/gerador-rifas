@@ -64,6 +64,7 @@
 - **[Bingokarten und Ziehung](/cartoes-de-bingo):** Karten mit 75 oder 90 Zahlen oder mit Wörtern, alle verschieden und in einer PDF. Am Festtag im Vollbild mit Ansage ziehen und die Gewinnkarte prüfen. Ohne Geldbeträge.
 - **Vorgestanzte Bögen:** Format nach Maßen wählen, Testseite drucken und den Versatz des Druckers ausgleichen: Jedes Los liegt auf seiner Karte.
 - **Die Ziehung auf Ihrer Website:** Bei der [Ziehung](/sorteio) liefert „Auf meiner Website zeigen“ den HTML-Code, um das Ergebnis oder eine leere Ziehung auf der Seite Ihres Vereins zu zeigen. Ohne Cookies und ohne etwas zu speichern.
+- **Strichcode auf dem Los:** die Nummer als Code 128, die ein Scanner für Sie eintippt, auf den Galerie-Vorlagen und den nummerierten Etiketten. Er ersetzt nicht den QR-Code zur Echtheitsprüfung.
 
 ### Verbessert
 - **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.

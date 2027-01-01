@@ -48,6 +48,7 @@ class Guardado:
     qr_tamanho: str | None = None
     qr_id: str | None = None        # sem ele, um guardado com QR e de uma rifa sem identificador
     assinatura: str | None = None
+    barras: str | None = None
     preco: str | None = None
     por_pilha: str | None = None    # a excecao: sem ele, quem o usa repoe «folha a folha» (a ordem de hoje), nunca a que estiver no formulario
     passo: str | None = None        # idem: sem eles, de 1 em 1 e sem sufixo
@@ -58,7 +59,7 @@ class Guardado:
 
 
 OPCOES = ("inicio", "fim", "digitos", "modo", "por_ficheiro", "papel", "margem", "prefixos", "saltar", "cor_serie", "cor_numeros", "nome_saida")
-OPCOES_RECENTES = ("porfolha", "marcas", "logo_posicao", "logo_tamanho", "qr", "qr_posicao", "qr_tamanho", "qr_id", "assinatura", "preco", "por_pilha", "passo", "sufixo", "verso", "picotada")      # as que podem ser None
+OPCOES_RECENTES = ("porfolha", "marcas", "logo_posicao", "logo_tamanho", "qr", "qr_posicao", "qr_tamanho", "qr_id", "barras", "assinatura", "preco", "por_pilha", "passo", "sufixo", "verso", "picotada")      # as que podem ser None
 
 
 def validar_nome(nome: str) -> str:

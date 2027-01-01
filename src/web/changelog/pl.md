@@ -64,6 +64,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **[Karty do bingo i losowanie](/cartoes-de-bingo):** karty z 75 lub 90 liczbami albo ze słowami, każda inna, w jednym pliku PDF. W dniu imprezy losuj na pełnym ekranie, z głosem, i sprawdź zwycięską kartę. Bez kwot pieniędzy.
 - **Arkusze z perforacją:** wybierz format według wymiarów, wydrukuj stronę testową i skoryguj przesunięcie drukarki: każdy los trafia na swoją kartę.
 - **Losowanie na Twojej stronie:** w [losowaniu](/sorteio) „Umieść na mojej stronie” daje kod HTML, który pokazuje wynik albo puste losowanie na stronie Twojej organizacji. Bez plików cookie i bez zapisywania czegokolwiek.
+- **Kod kreskowy na losie:** numer w Code 128, który czytnik wpisze za Ciebie, na wzorach z galerii i numerowanych etykietach. Nie zastępuje kodu QR do weryfikacji.
 
 ### Ulepszono
 - **Samouczek i Pomoc połączone** w jedną sekcję.

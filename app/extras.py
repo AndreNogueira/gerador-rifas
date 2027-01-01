@@ -11,6 +11,7 @@ import itertools
 import json
 import threading
 import urllib.request
+from dataclasses import replace
 from tkinter import colorchooser, filedialog, messagebox
 import tkinter as tk
 from pathlib import Path
@@ -193,6 +194,10 @@ class Opcoes(Janela):
 
         c = self.cartao(pai=corpo)
         self.caixa(c, t("web_marcas"), a.v_marcas).pack(anchor="w", padx=16, pady=(12, 12))
+        if a.info is not None and core.lugares.tem_barras(a.info):          # so nos desenhos da galeria e nas etiquetas numeradas
+            c = self.cartao(pai=corpo)
+            self.caixa(c, t("web_barras"), a.v_barras).pack(anchor="w", padx=16, pady=(12, 4))
+            self.etiqueta(c, t("web_barras_dica"), wraplength=500).pack(fill="x", padx=16, pady=(0, 12))
         a._botao(self, t("win_fechar"), self.destroy, True, width=140, height=38).pack(pady=14)
 
     def _verso_escrito(self) -> None:
@@ -1915,7 +1920,6 @@ class Etiquetas(Janela):
 
     def etiquetas(self) -> "etiquetas.Etiquetas":
         """As etiquetas com o que está nas caixas e no preçário de origem (as cópias que não são um número ficam 0: o `core` recusa-as com a mensagem certa)."""
-        from dataclasses import replace
         try:
             copias = int(self.v_copias.get().strip())
         except ValueError:
@@ -2011,6 +2015,7 @@ class EtiquetasNumeradas(Janela):
         self.v["largura"].set("50")
         self.v["altura"].set("30")
         self.formato, self.estilo, self.cor = etiquetas.FORMATO_PADRAO, etiquetas.ESTILOS_NUMERADAS[0], etiquetas.COR_NUMERADA
+        self.v_barras = tk.BooleanVar(value=False)
         self.grid_columnconfigure(1, weight=1)
         self.grid_rowconfigure(0, weight=1)
         esq = ctk.CTkScrollableFrame(self, fg_color="transparent", width=340)
@@ -2036,6 +2041,10 @@ class EtiquetasNumeradas(Janela):
             app._entrada(self.f_resto, self.v[chave]).pack(fill="x", pady=(0, 6))
         self.b_cor = app._botao(self.f_resto, t("web_editor_cor") + "…", self._escolher_cor, height=32)
         self.b_cor.pack(fill="x", pady=(2, 6))
+        self.f_barras = ctk.CTkFrame(self.f_resto, fg_color="transparent")          # so aparece quando o codigo cabe nesta etiqueta
+        self.f_barras.pack(fill="x")
+        self.cb_barras = self.caixa(self.f_barras, t("web_barras"), self.v_barras, command=lambda: self._agendar(0))
+        self.l_barras = self.etiqueta(self.f_barras, t("web_barras_dica"), wraplength=330)
         self.l_por_folha = self.etiqueta(self.f_resto, "", wraplength=330)
         self.l_por_folha.pack(fill="x")
         self.b_usar = app._botao(self.f_resto, t("web_numeradas_usar"), self._usar, True, icone="gerar", height=42)
@@ -2074,7 +2083,7 @@ class EtiquetasNumeradas(Janela):
     def numerada(self) -> "etiquetas.Numerada":
         """A etiqueta com o que está nas caixas (as medidas que não são número ficam 0: o `core` recusa-as com a mensagem certa)."""
         return etiquetas.numerada_de_campos(self.formato, self.v["largura"].get(), self.v["altura"].get(), self.estilo,
-                                            self.v["titulo"].get(), self.v["texto"].get(), self.cor)
+                                            self.v["titulo"].get(), self.v["texto"].get(), self.cor, bool(self.v_barras.get()))
 
     def _agendar(self, atraso: int = 350) -> None:
         if self._espera:
@@ -2092,9 +2101,10 @@ class EtiquetasNumeradas(Janela):
                 return
             try:
                 with i18n.com_lingua(lingua):
-                    d = etiquetas.desenho_numerada(e)
-                    png = core.png_de_pagina(etiquetas.criar_template_numerada(d), 150)
-                self.app.fila.put(("numeradas", token, (png, etiquetas.por_folha(d.largura, d.altura)), None))
+                    cabem = etiquetas.cabem_barras(e)
+                    d = etiquetas.desenho_numerada(e if cabem else replace(e, barras=False))
+                    png = core.png_de_pagina(etiquetas.criar_template_numerada(d, amostra=True), 150)
+                self.app.fila.put(("numeradas", token, (png, etiquetas.por_folha(d.largura, d.altura), cabem), None))
             except Exception as erro:                    # noqa: BLE001 - tamanho fora dos limites, texto que não cabe, letras que faltam
                 self.app.fila.put(("numeradas", token, None, erro))
         self.app.pool.submit(trabalho)
@@ -2106,8 +2116,14 @@ class EtiquetasNumeradas(Janela):
         if png_n is None:
             self.l_por_folha.configure(text="")
             return
-        png, n = png_n
+        png, n, cabem = png_n
         self.l_por_folha.configure(text=t("web_numeradas_por_folha", n=n) if n else "")
+        if cabem:
+            self.cb_barras.pack(anchor="w", pady=(2, 2))
+            self.l_barras.pack(fill="x", pady=(0, 6))
+        else:
+            self.cb_barras.pack_forget()
+            self.l_barras.pack_forget()
         import io
         im = Image.open(io.BytesIO(png))
         self.update_idletasks()
@@ -2119,11 +2135,14 @@ class EtiquetasNumeradas(Janela):
         try:
             with i18n.com_lingua(i18n.atual()):
                 e = self.numerada()
+                if e.barras and not etiquetas.cabem_barras(e):          # a caixa ficou marcada de um tamanho onde cabia
+                    e = replace(e, barras=False)
                 modelo = etiquetas.criar_template_numerada(etiquetas.desenho_numerada(e))
                 digitos = etiquetas.criar_algarismos_numerada()
         except core.ErroRifas as erro:
             self.l_erro.configure(text=str(erro))
             return
+        self.app.v_barras.set(e.barras)
         self.app.usar_galeria(f"etiquetas-{e.formato}", modelo, digitos)
         self.destroy()
 

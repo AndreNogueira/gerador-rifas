@@ -64,6 +64,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **[Bingokaarten en trekking](/cartoes-de-bingo):** kaarten met 75 of 90 nummers, of met woorden, allemaal anders en in één pdf. Trek de nummers op volledig scherm, met stem, en controleer de winnende kaart. Zonder geldbedragen.
 - **Voorgeperforeerde vellen:** kies het formaat op maat, druk de testpagina af en corrigeer de afwijking van de printer: elk lot komt op zijn kaartje.
 - **De trekking op uw website:** bij de [trekking](/sorteio) geeft ‘Op mijn website zetten’ de HTML-code om het resultaat, of een lege trekking, op de pagina van uw vereniging te tonen. Zonder cookies en zonder iets te bewaren.
+- **Streepjescode op het lot:** het nummer als Code 128, zodat een scanner het voor je intypt, op de galerijontwerpen en de genummerde etiketten. Hij vervangt de controle-QR niet.
 
 ### Verbeterd
 - **Tutorial en Hulp samengevoegd** tot één sectie.

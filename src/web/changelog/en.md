@@ -64,6 +64,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **[Bingo cards and number caller](/cartoes-de-bingo):** cards with 75 or 90 numbers, or words, all different and in a single PDF. On the day, draw the numbers full screen, with voice, and check the winner's card. No money amounts.
 - **Pre-perforated sheets:** pick the format by its size, print the test page and correct your printer’s offset: each ticket lands on its card.
 - **The draw on your website:** in the [draw](/sorteio), “Put it on my website” gives you the HTML code to show the result, or a blank draw, on your organisation's page. It uses no cookies and stores nothing.
+- **Barcode on the ticket:** the number in Code 128, so a scanner types it for you, on the gallery designs and the numbered labels. It does not replace the verification QR code.
 
 ### Improved
 - **Tutorial and Help unified** into one section.

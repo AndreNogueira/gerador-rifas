@@ -39,6 +39,7 @@ class InfoTemplate(BaseModel):
     ultimo: str
     digitos: int                   # algarismos do desenho (0001 -> 4): o valor sugerido
     tem_folha: bool                # template de uma so rifa: aparece o painel da folha
+    tem_barras: bool = False       # o modelo tem um sitio para o codigo de barras (galeria e etiquetas numeradas)
 
 
 class PreviaInfo(BaseModel):
@@ -113,6 +114,7 @@ class Campos(BaseModel):
     qr_posicao: str = Field("", max_length=2)      # como `logo_posicao`
     qr_tamanho: str = Field("28", max_length=3)    # lado do QR em % da altura da rifa (20 a 40)
     qr_id: str = Field("", max_length=20)          # o identificador da rifa que vai no codigo do QR («K7QM-2XWP»); vazio = sem identificador
+    barras: str = Field("", max_length=1)          # «1» = um codigo de barras com o numero (so modelos com sitio para ele: `InfoTemplate.tem_barras`)
     assinatura: str = Field("", max_length=1)      # «1» = o endereco do site no rodape de cada rifa (so em modo folha)
     preco: str = Field("", max_length=20)          # o preco de cada bilhete, so para a conta do resumo: nao se imprime nem vai para as metricas
 
@@ -205,6 +207,7 @@ class GuardadoCampos(BaseModel):
     qr_posicao: str | None = Field(None, max_length=2)
     qr_tamanho: str | None = Field(None, max_length=3)
     qr_id: str | None = Field(None, max_length=20)
+    barras: str | None = Field(None, max_length=1)
     assinatura: str | None = Field(None, max_length=1)
     preco: str | None = Field(None, max_length=20)
     por_pilha: str | None = Field(None, max_length=1)      # sem ele, folha a folha (`guardados.ts`)

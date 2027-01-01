@@ -233,6 +233,22 @@ def test_etiquetas_numeradas_dos_campos_da_janela():
     assert etiquetas.criar_algarismos_numerada().startswith(b"%PDF")
 
 
+# ------------------------------------------------------------------ código de barras (#506): a caixa de «Extras → Opções» e a das etiquetas numeradas
+def test_codigo_de_barras_no_pedido_nos_guardados_e_na_previa():
+    from core import entradas, etiquetas, guardados_armazem, lugares, pedido_ficheiro
+    campos = {"inicio": "1", "fim": "50", "digitos": "4", "max_ficheiro": "300", "modo": "varios", "papel": "A4", "margem": "5", "barras": True}
+    assert pedido_ficheiro.de_bytes(pedido_ficheiro.para_bytes(campos))["barras"] is True
+    g = guardados_armazem.de_pedido("festa", campos, "t.pdf", "a.pdf", 1)
+    assert g.guardado.barras == "1" and guardados_armazem.para_pedido(g)["barras"] is True
+    e = etiquetas.numerada_de_campos("65x35", "", "", "moldura", "", "", "#000000", True)
+    assert e.barras and etiquetas.cabem_barras(e)
+    prep = entradas.preparar_de_bytes(etiquetas.criar_template_numerada(etiquetas.desenho_numerada(e)), etiquetas.criar_algarismos_numerada())
+    assert lugares.tem_barras(prep.info)
+    prep = prep.com_folha("A4", 5)
+    com, sem = (pedido.previa_png(prep, _tr(digitos=4, barras=b), dpi=72) for b in (True, False))
+    assert com != sem
+
+
 # ------------------------------------------------------------------ calendário de atividades (B7)
 def test_calendario_da_janela_windows_o_mesmo_dicionario_do_site():
     """A janela «Calendário de atividades» (app/extras.Calendario) monta o mesmo dicionário do site e passa-o a `calendario_atividades.de_dict`:

@@ -115,6 +115,16 @@ a.v_picotada.set("a4-85x54"); a.v_desvio_x.set("1,5")
 ok(a._folha_de_teste() == teste and teste.read_bytes().startswith(b"%PDF"), "«Página de teste» escreve o PDF da folha picotada")
 a.v_picotada.set(""); a.v_desvio_x.set("")
 
+# --- codigo de barras (#506): a caixa das etiquetas numeradas so aparece onde cabe, e o pedido leva-o
+a._abrir_extra("numeradas", extras.EtiquetasNumeradas)
+pump(2.0)
+en = a.w_extras["numeradas"]
+ok(en.cb_barras.winfo_ismapped(), "nas etiquetas onde cabe oferece-se o código de barras")
+en.v_barras.set(True); en._usar()
+pump(3.0)
+ok(a.v_barras.get() and a._trabalho().barras, "«Usar estas etiquetas» liga o código de barras no pedido")
+a.v_barras.set(False)
+
 # --- janela das opcoes
 a._abrir_extra("opcoes", extras.Opcoes)
 pump(0.6)

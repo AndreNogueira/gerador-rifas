@@ -64,6 +64,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **[Cartonașe de bingo și extragere](/cartoes-de-bingo):** cartonașe cu 75 sau 90 de numere, ori cu cuvinte, toate diferite, într-un singur PDF. În ziua petrecerii, extrageți numerele pe tot ecranul, cu voce, și verificați cartonașul câștigător. Fără sume de bani.
 - **Foi perforate:** alegeți formatul după dimensiuni, tipăriți pagina de probă și corectați decalajul imprimantei: fiecare bilet cade pe cartonașul lui.
 - **Tragerea pe site-ul dumneavoastră:** la [tragere](/sorteio), „Pune pe site-ul meu” dă codul HTML care arată rezultatul sau o tragere necompletată pe pagina asociației. Nu folosește cookie-uri și nu salvează nimic.
+- **Cod de bare pe bilet:** numărul în Code 128, pe care un cititor îl scrie în locul dumneavoastră, la modelele din galerie și la etichetele numerotate. Nu înlocuiește codul QR de verificare.
 
 ### Îmbunătățit
 - **Tutorial și Ajutor unificate** într-o singură secțiune.

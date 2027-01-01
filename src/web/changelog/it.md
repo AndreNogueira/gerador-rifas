@@ -64,6 +64,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **[Cartelle del bingo ed estrazione](/cartoes-de-bingo):** cartelle da 75 o 90 numeri, o con parole, tutte diverse e in un unico PDF. Il giorno della festa estrai i numeri a schermo intero, con la voce, e controlla la cartella vincente. Senza importi in denaro.
 - **Fogli pretagliati:** scelga il formato dalle misure, stampi la pagina di prova e corregga lo spostamento della stampante: ogni biglietto cade sul suo cartoncino.
 - **L'estrazione nel tuo sito:** nell'[estrazione](/sorteio), «Metti sul mio sito» dà il codice HTML per mostrare il risultato, o un'estrazione da compilare, nella pagina della tua associazione. Non usa cookie e non salva nulla.
+- **Codice a barre sul biglietto:** il numero in Code 128, che un lettore scrive al posto suo, nei modelli della galleria e nelle etichette numerate. Non sostituisce il QR di verifica.
 
 ### Migliorato
 - **Tutorial e Aiuto unificati** in un’unica sezione.

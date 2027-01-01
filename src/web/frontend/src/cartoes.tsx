@@ -222,7 +222,10 @@ export function CartaoTemplate({
         aoAlternar={aoAlternarGaleria}
         pedido={desenhoPedido}
       />
-      <EtiquetasNumeradas desativado={bloqueado || ocupado !== null} />
+      <EtiquetasNumeradas
+        desativado={bloqueado || ocupado !== null}
+        aoUsar={(barras) => mudar("barras", barras ? "1" : "")}
+      />
       <p className="suave">
         <Ligacao para="/editor" className="editor-ligacao" data-testid="ligacao-editor">
           {t("web_editor")} <span className="seta">→</span>

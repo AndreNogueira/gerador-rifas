@@ -162,4 +162,4 @@ def previa_png(prep, tr: Trabalho, dpi: int = 200) -> bytes:
     from .motor import pagina_previa
     return pagina_previa(prep, tr.inicio, tr.digitos, tr.fim, dpi, tr.prefixos[0] if tr.prefixos else "",
                          series.cor_da_serie(tr, 0) or tr.cor_numeros, tr.saltar, tr.marca, tr.assinatura, tr.prefixos,
-                         tr.por_pilha, tr.por_ficheiro, tr.passo, tr.sufixo, tr.verso)
+                         tr.por_pilha, tr.por_ficheiro, tr.passo, tr.sufixo, tr.verso, tr.barras)

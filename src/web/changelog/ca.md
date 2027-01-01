@@ -64,6 +64,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **[Cartrons de bingo i sorteig](/cartoes-de-bingo):** cartrons de 75 o 90 números, o amb paraules, tots diferents i en un sol PDF. El dia de la festa, traieu els números a pantalla completa, amb veu, i comproveu el cartró guanyador. Sense quantitats de diners.
 - **Fulls precoupats:** trieu el format per les mides, imprimiu la pàgina de prova i corregiu la desviació de la impressora: cada butlleta cau a la seva targeta.
 - **El sorteig al vostre web:** al [sorteig](/sorteio), «Posa'l al meu web» dona el codi HTML per mostrar el resultat, o un sorteig per omplir, a la pàgina de la vostra associació. No fa servir galetes ni desa res.
+- **Codi de barres a la butlleta:** el número en Code 128, perquè un lector l'escrigui per vostè, als dissenys de la galeria i a les etiquetes numerades. No substitueix el QR de verificació.
 
 ### Millorat
 - **Tutorial i Ajuda unificats** en una sola secció.
