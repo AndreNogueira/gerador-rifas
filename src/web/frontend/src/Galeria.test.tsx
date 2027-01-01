@@ -142,10 +142,10 @@ describe("galeria de templates (M4)", () => {
   });
 
   it("a data escolhe-se no calendário e depois escolhe-se como aparece na rifa", async () => {
+    vi.useFakeTimers({ toFake: ["Date"] }); // «hoje» fixo, já antes de desenhar: o calendário abre em novembro de 2026
+    vi.setSystemTime(new Date("2026-11-15T12:00:00Z"));
     abrir();
     await userEvent.click((await screen.findByTestId("galeria")).querySelector("summary") as Element);
-    vi.useFakeTimers({ toFake: ["Date"] }); // «hoje» fixo: o calendário abre em novembro de 2026
-    vi.setSystemTime(new Date("2026-11-15T12:00:00Z"));
     expect(t("galeria-data")).toHaveTextContent("Escolher a data"); // o calendário é do site (traduzido), não o «dd/mm/aaaa» do browser
     await userEvent.click(t("galeria-data"));
     await userEvent.click(t("galeria-data-seguinte"));
