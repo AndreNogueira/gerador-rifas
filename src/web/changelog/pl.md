@@ -57,6 +57,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Numerowanie co 2 i sufiks:** numeruj co 2, co 5 lub z innym krokiem i dodaj tekst po cyfrach (0001-A). Znajdziesz to w polach „Co ile numerować” i „Sufiks”.
 - **[Identyfikatory, dyplomy i wizytówki](/crachas-e-certificados):** wklej listę nazwisk i pobierz jeden PDF A4; długie nazwiska się zmniejszają, a lista nie jest zapisywana.
 - **Tablica wolnych i zajętych numerów:** na [tablicy](/quadro-de-numeros) zaznacz zajęte numery, udostępnij obraz z samymi numerami i na koniec losuj wśród zajętych. Imiona zostają na Twoim urządzeniu.
+- **Tekst na odwrocie losu:** wpisz zasady, odbiór nagród lub dane kontaktowe w polu „Tekst na odwrocie”, a po każdym arkuszu PDF będzie zawierał jego odwrót, gotowy do druku dwustronnego.
 
 ### Ulepszono
 - **Samouczek i Pomoc połączone** w jedną sekcję.

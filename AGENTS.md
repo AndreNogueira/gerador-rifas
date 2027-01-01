@@ -201,6 +201,7 @@ src/core/    lógica pura, SEM UI nem Windows (usado pela app Windows e pela web
   pdftexto.py       interpretador próprio de content streams PDF
   i18n.py + idiomas/ textos das 22 línguas escritas (18 primeiras repartidas por <lg>.py, ui_<lg>.py e ficheiros lado a lado; ca, uk, id, vi num ficheiro só cada; docs/LINGUAS.md); pt-br derivado por ptbr.py
   series.py         M1: prefixos/séries (Helvetica-Bold /FB, só letras e . - /, sem algarismos), sufixo (as mesmas regras, um só para todas as séries), passo («de quanto em quanto»), saltar números, cor por série, planear_partes
+  verso.py          #504: texto do verso (regras, contactos): parte de cada bilhete onde se escreve (sem o talão), letra que cabe (6 a 11 pt; nunca corta: err_verso_*), espelho pela margem comprida; desenhado por `motor.Documento._adicionar_verso`
   controlo.py       M2: CSV (UTF-8 com BOM, «;», sem fórmulas) e controlo de vendas e folha de entrega dos blocos aos vendedores (#499, deitada) PDF (Helvetica WinAnsi; letras de core/letras.py para as de fora, p. ex. russo, grego ou chinês; hindi/árabe/hebraico saem em inglês); rotas web/rotas_listas.py
   escolha_folha.py  papel/margem/rifas por folha; (M3) Disposicao.marcas (margem ≥ 3 mm → err_marcas), espacos=True até ESPACO_MAX_MM, Documento._ops_marcas
   galeria.py        M4: desenhos de rifa com talão (Bosque, Quermesse, Natal, Gala…; lista em `DESENHOS`, contagem conferida no próprio módulo e em tests/test_galeria.py) via reportlab + core/letras.py (Vera/DejaVu/Noto Sans; sem hindi/árabe/hebraico: docs/LETRAS.md)
@@ -250,6 +251,7 @@ docs/        análise, planos e guias técnicos
 - Nomes privados (`core._arrumar`, `_f`, …) estão reexportados em `core/__init__.py` só porque os testes os usam; funções de imagem (`_segmentar`, …) acedem-se por `core.motor`.
 - **Ordem dos números (`motor.em_linhas`):** folha a folha (por omissão) ou por pilha (`Trabalho.por_pilha`), sempre **por ficheiro**: cada posição da folha leva números seguidos e só a última folha fica incompleta. Listas, CSV e folha de controlo não mudam (crescentes).
 - **Que números existem:** só `series.numeros`/`quantos`/`numero_na_ordem`/`largura` sabem (passo e saltos; as últimas três só com contas). Nunca `fim - inicio + 1`: com passo ou saltos dá bilhetes que não se imprimem.
+- **Páginas ≠ folhas:** com `Trabalho.verso` cada folha dá duas páginas (`Trabalho.faces`), a do verso logo a seguir e espelhada; numa folha deitada o texto fica de cabeça para baixo no PDF de propósito. O texto do verso é da pessoa: nunca em registos, métricas, erros nem no código de guardados do servidor; na ligação partilhada vai depois do `#`.
 - API baseada em `Path`; `entradas.preparar_de_bytes(...)` adapta para bytes/temporários e `core.pdf_da_previa(prep, inicio, digitos)` gera a pré-visualização. Cancelamento usa `.is_set()` (compatível com `multiprocessing.Event`).
 
 ### Webapp (`src/web`)

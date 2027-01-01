@@ -159,6 +159,7 @@ class InfoTemplate:
     n_numeros: dict = field(default_factory=dict)   # campo -> quantas vezes o numero aparece (talao + principal = 2)
     zonas: tuple = ()     # so nos desenhos da galeria: os espacos livres para o logotipo e o QR (ver `lugares.ler_zonas`)
     direita: bool = True  # False = a pagina vinha rodada ou recortada e o motor endireita-a (`_pagina_direita`)
+    versos: tuple = ()    # a parte de cada bilhete do modelo onde se escreve o verso (y para baixo); () = nao se percebe (ver `verso.partes_do_verso`)
     tem_cor: bool = True  # o modelo sem numeros tem cor (so a analise da webapp o mede; em duvida, sim): a ficha de encomenda
 
 
@@ -305,7 +306,26 @@ def analisar_template(caminho: Path) -> InfoTemplate:
             info.celula, info.celula_origem = Ret(0.0, 0.0, info.largura, info.altura), "trim"
         if direita is None:
             info.zonas = _zonas_livres(rd, caixa)
+    info.versos = _partes_do_verso(info, origem)
     return info
+
+
+def _partes_do_verso(info: InfoTemplate, origem) -> tuple:
+    from . import verso
+    try:
+        doc = _abrir_pdfium(origem)
+        try:
+            pg = doc[0]
+            pw, ph = pg.get_size()
+            if abs(pw - info.largura) > 1.0 or abs(ph - info.altura) > 1.0:        # o PDFium desenha outra caixa: nao medir
+                return ()
+            z = min(2.0, 1700 / max(info.largura, info.altura))
+            im = pg.render(scale=z, grayscale=True).to_pil().convert("L")
+        finally:
+            doc.close()
+        return verso.partes_do_verso(info, im, z)
+    except Exception:              # so faz falta a quem pedir o verso, que recebe `err_verso_modelo`
+        return ()
 
 
 def _zonas_livres(rd: PdfReader, caixa: tuple) -> tuple:
@@ -420,6 +440,27 @@ def png_de_pagina(pdf, dpi: int, indice: int = 0) -> bytes:
 
 
 # ------------------------------------------------------------------ algarismos como letra (vetorial)
+def png_das_paginas(pdf, dpi: int) -> bytes:
+    """As paginas de um PDF (a pre-visualizacao: a frente e, se ha, o verso) num so PNG, umas por baixo das outras."""
+    doc = _abrir_pdfium(pdf)
+    try:
+        n = len(doc)
+    finally:
+        doc.close()
+    if n == 1:
+        return png_de_pagina(pdf, dpi)
+    paginas = [Image.open(io.BytesIO(png_de_pagina(pdf, dpi, i))).convert("RGB") for i in range(n)]
+    entre = max(4, dpi // 10)
+    folha = Image.new("RGB", (max(p.width for p in paginas), sum(p.height for p in paginas) + entre * (n - 1)), (128, 128, 128))
+    y = 0
+    for p in paginas:
+        folha.paste(p, (0, y))
+        y += p.height + entre
+    buf = io.BytesIO()
+    folha.save(buf, "PNG")
+    return buf.getvalue()
+
+
 def _f(v: float) -> str:
     return f"{v:.4f}".rstrip("0").rstrip(".") if v else "0"
 
@@ -1069,8 +1110,10 @@ class Documento:
     """Um PDF de saida: o fundo (template sem numeros) e guardado uma so vez como Form XObject e cada
     pagina so tem a referencia a ele + os numeros."""
 
-    def __init__(self, prep: Preparado, marca=None, qr=None, assinatura: str = "", prefixos: tuple = (), sufixo: str = ""):
+    def __init__(self, prep: Preparado, marca=None, qr=None, assinatura: str = "", prefixos: tuple = (), sufixo: str = "", verso=None):
         self.sufixo = sufixo                # o mesmo em todos os bilhetes (series.py)
+        self.verso = verso                  # `VersoPronto` ou None
+        self._versos: dict = {}             # bilhetes na folha -> o conteudo do verso dela, igual em todas as folhas cheias
         self.info = prep.info
         self.caixa = prep.info.caixa
         self.disp = prep.disp
@@ -1253,6 +1296,29 @@ class Documento:
         st.set_data(conteudo.encode("latin-1"))
         pg[NameObject("/Contents")] = w._add_object(st.flate_encode())
         pg[NameObject("/Resources")] = self.recursos
+        if self.verso is not None:
+            self._adicionar_verso(len(linha))
+
+    def _adicionar_verso(self, n: int) -> None:
+        """A pagina do verso da folha que se acabou de juntar, com `n` bilhetes: o texto no sitio de cada um, sem marcas de corte (cortam-se pela frente)."""
+        from . import controlo, verso
+        w, v = self.w, self.verso
+        if n not in self._versos:
+            if "/Verso" not in self.xobjetos:
+                self.xobjetos[NameObject("/Verso")] = controlo.textos_embebidos(w, v.pdf, v.tamanho)
+            x0, y0 = (0.0, 0.0) if self.disp is not None else self.caixa[:2]
+            ops = []
+            for ret, rot in v.lugares[:n]:
+                a, b, c, d, e, f = verso.matriz(ret, rot, self.altura)
+                ops.append(f"q {a} {b} {c} {d} {_f(e + x0)} {_f(f + y0)} cm /Verso Do Q\n")
+            st = DecodedStreamObject()
+            st.set_data("".join(ops).encode("latin-1"))
+            self._versos[n] = w._add_object(st.flate_encode())
+        pg = w.add_blank_page(width=self.largura, height=self.altura)
+        if self.disp is None:
+            pg.mediabox = RectangleObject(self.caixa)
+        pg[NameObject("/Contents")] = self._versos[n]
+        pg[NameObject("/Resources")] = self.recursos
 
     def gravar(self, destino) -> None:
         if isinstance(destino, (io.BytesIO,)):
@@ -1282,6 +1348,12 @@ class Trabalho:
     qr: object | None = None            # core.qr.Qr: um QR de verificacao em cada rifa (so em modo folha)
     assinatura: str = ""                # endereco do site no rodape de cada rifa, se nao vazio (so em modo folha; M.crescimento)
     por_pilha: bool = False             # ordem dos numeros: False = folha a folha; True = cada posicao da folha desce por todas as folhas do ficheiro
+    verso: str = ""                     # texto do verso de cada bilhete (`verso.limpo`): depois de cada folha vem a do verso. Conteudo da pessoa: nunca em registos
+
+    @property
+    def faces(self) -> int:
+        """Paginas de PDF por folha de papel."""
+        return 2 if self.verso else 1
 
 
 @dataclass
@@ -1353,10 +1425,40 @@ def linhas_de_numeros(a: int, b: int, n_campos: int, largura: int, por_pilha: bo
     return em_linhas([f"{i:0{largura}d}" for i in range(a, b + 1)], n_campos, por_pilha)
 
 
+@dataclass(frozen=True)
+class VersoPronto:
+    """O verso, igual em todos os ficheiros do pedido: o texto desenhado e o sitio de cada bilhete na folha."""
+    pdf: bytes                 # so o texto, numa pagina do tamanho da caixa
+    tamanho: tuple             # (largura, altura) da caixa, no sentido em que se le
+    lugares: list              # [((x0, y0, x1, y1), rot)] na folha do verso, y para baixo, pela ordem dos bilhetes da folha
+
+
+def preparar_verso(prep: Preparado, texto: str) -> VersoPronto | None:
+    """None sem texto. Levanta os erros de `verso.verificar`."""
+    if not texto:
+        return None
+    from . import controlo, verso
+    tamanho = verso.caixa_do_texto(prep.info)
+    rot0 = verso.leitura(prep.info)
+    if prep.disp is None:
+        larg, alt = prep.info.largura, prep.info.altura
+        frente = [(ret, rot0) for ret in prep.info.versos]
+    else:
+        d = prep.disp
+        larg, alt = d.largura, d.altura
+        x0, y0, x1, y1 = prep.info.versos[0]
+        a0, b0, a1, b1 = x0 - d.celula.x0, y0 - d.celula.y0, x1 - d.celula.x0, y1 - d.celula.y0         # dentro da rifa
+        cw = d.celula.width
+        frente = [((x + a0, y + b0, x + a1, y + b1) if rot == 0 else (x + b0, y + cw - a1, x + b1, y + cw - a0), (rot0 + rot) % 360)
+                  for x, y, rot in d.posicoes]
+    lugares_ = [(verso.espelhar(ret, larg, alt), verso.rotacao_espelhada(rot, larg, alt)) for ret, rot in frente]
+    return VersoPronto(controlo.pdf_dos_textos(verso.textos_do_arranjo(verso.arranjar(texto, *tamanho)), tamanho), tamanho, lugares_)
+
+
 def _montar(linhas: list, prep: Preparado, progresso: Callable[[], None] | None = None,
             cancelar: threading.Event | None = None, prefixo: str = "", cor: tuple | None = None, marca=None, qr=None,
-            assinatura: str = "", prefixos: tuple = (), sufixo: str = "") -> Documento:
-    doc = Documento(prep, marca, qr, assinatura, prefixos or (prefixo,), sufixo)
+            assinatura: str = "", prefixos: tuple = (), sufixo: str = "", verso: VersoPronto | None = None) -> Documento:
+    doc = Documento(prep, marca, qr, assinatura, prefixos or (prefixo,), sufixo, verso)
     for row in linhas:
         if cancelar is not None and cancelar.is_set():
             raise Cancelado()
@@ -1374,10 +1476,23 @@ def _texto_pagina(pagina) -> str:
         tp.close()
 
 
-def verificar(destino: Path, linhas: list, prep: Preparado, largura: int) -> list:
+def _verso_mal(doc, n_folhas: int, linhas: list) -> int | None:
+    """O indice da 1.a pagina do verso que nao tem um texto por bilhete, ou None. As folhas cheias partilham o mesmo conteudo: veem-se a 1.a e a ultima."""
+    for f in {0, n_folhas - 1}:
+        pg = doc[2 * f + 1]
+        try:
+            if sum(1 for _ in pg.get_objects(max_depth=1)) != len(linhas[f]):
+                return 2 * f + 1
+        finally:
+            pg.close()
+    return None
+
+
+def verificar(destino: Path, linhas: list, prep: Preparado, largura: int, faces: int = 1) -> list:
     """Cada pagina tem de ter os numeros da sua linha (`em_linhas`, na ordem escolhida), 2x cada (talao + principal),
     alem dos numeros fixos do template (ex.: o ano na data do sorteio; numa folha com varias copias da mesma
-    rifa, uma vez por copia)."""
+    rifa, uma vez por copia). Com `faces` = 2, a seguir a cada uma vem a do verso, onde nao ha numeros de bilhetes: um numero escrito pela pessoa no
+    texto do verso nao se confunde com eles, porque essas paginas nao se leem."""
     erros = []
     padrao = re.compile(rf"(?<!\d)\d{{{largura},}}(?!\d)")
     bg = _abrir_pdfium(prep.fundo)
@@ -1388,10 +1503,12 @@ def verificar(destino: Path, linhas: list, prep: Preparado, largura: int) -> lis
     mult, repetida = prep.info.n_numeros, prep.disp is not None
     doc = _abrir_pdfium(destino)
     try:
-        if len(doc) != len(linhas):
-            erros.append(msg("ver_paginas", tem=len(doc), esperado=len(linhas)))
-        for i in range(min(len(doc), len(linhas))):
-            pg = doc[i]
+        if len(doc) != len(linhas) * faces:
+            erros.append(msg("ver_paginas", tem=len(doc), esperado=len(linhas) * faces))
+        elif faces == 2 and linhas and (mal := _verso_mal(doc, len(linhas), linhas)) is not None:
+            erros.append(msg("ver_pagina", i=mal + 1, esperado=[], achado=[]))
+        for i in range(min(len(doc) // faces, len(linhas))):
+            pg = doc[i * faces]
             achados = sorted(padrao.findall(_texto_pagina(pg)))
             pg.close()
             c_esp = Counter()
@@ -1403,7 +1520,7 @@ def verificar(destino: Path, linhas: list, prep: Preparado, largura: int) -> lis
             # template (o PDFium nem sempre extrai o texto de formularios aninhados, por isso tambem pode faltar)
             if (any(c_ach[k] < v for k, v in c_esp.items())
                     or any(c_ach[k] - c_esp.get(k, 0) > c_fix.get(k, 0) for k in c_ach)):
-                erros.append(msg("ver_pagina", i=i + 1, esperado=sorted(c_esp.elements()), achado=achados))
+                erros.append(msg("ver_pagina", i=i * faces + 1, esperado=sorted(c_esp.elements()), achado=achados))
     finally:
         doc.close()
     return erros
@@ -1423,6 +1540,7 @@ def gerar(tr: Trabalho, prep: Preparado, log: Log = _sem_log,
         log(msg("log_folha", papel=d.papel, n=d.n, w=f"{d.celula.width / MM:.0f}", h=f"{d.celula.height / MM:.0f}"))
         if d.n > AVISO_POR_PAGINA:
             log(msg("aviso_muitas", n=d.n))
+    verso = preparar_verso(prep, tr.verso)
     if largura > len(info.primeiro):
         log(msg("aviso_algarismos", exemplo=len(info.primeiro), largura=largura,
               pct=round(100 * len(info.primeiro) / largura)))
@@ -1436,12 +1554,12 @@ def gerar(tr: Trabalho, prep: Preparado, log: Log = _sem_log,
 
     if lugares.tapa_numero(prep, tr.marca, tr.qr, tr.prefixos, tr.sufixo):
         log(msg("aviso_tapa_numero"))
-    total = sum(-(-len(p.numeros) // por_pagina) for p in partes)
+    total = sum(-(-len(p.numeros) // por_pagina) for p in partes) * tr.faces
     feitas = 0
 
     def passo():
         nonlocal feitas
-        feitas += 1
+        feitas += tr.faces
         if progresso:
             progresso(feitas, total)
 
@@ -1450,41 +1568,43 @@ def gerar(tr: Trabalho, prep: Preparado, log: Log = _sem_log,
         destino = parte.destino
         nums = [f"{i:0{largura}d}" for i in parte.numeros]
         linhas = em_linhas(nums, por_pagina, tr.por_pilha)
-        log(msg("log_a_gerar", nome=destino.name, paginas=len(linhas)))
-        doc = _montar(linhas, prep, passo, cancelar, parte.prefixo, parte.cor, tr.marca, tr.qr, tr.assinatura, tr.prefixos, tr.sufixo)
+        paginas = len(linhas) * tr.faces
+        log(msg("log_a_gerar", nome=destino.name, paginas=paginas))
+        doc = _montar(linhas, prep, passo, cancelar, parte.prefixo, parte.cor, tr.marca, tr.qr, tr.assinatura, tr.prefixos, tr.sufixo, verso)
         try:
             doc.gravar(destino)
         except Exception as e:
             raise ErroRifas("err_gravar", nome=destino.name, erro=str(e)) from e
         finally:
             del doc
-        erros = verificar(destino, linhas, prep, largura)
-        r = Resultado(destino, len(linhas), erros)
+        erros = verificar(destino, linhas, prep, largura, tr.faces)
+        r = Resultado(destino, paginas, erros)
         resultados.append(r)
         mb = destino.stat().st_size / 1e6                                  # a casa decimal escreve-se na lingua (core.i18n)
         if r.ok:
-            log(msg("log_pronto_ok", nome=destino.name, paginas=len(linhas), mb=mb))
+            log(msg("log_pronto_ok", nome=destino.name, paginas=paginas, mb=mb))
         else:
-            log(msg("log_pronto_erro", nome=destino.name, paginas=len(linhas), mb=mb, n=len(erros), primeiro=erros[0]))
+            log(msg("log_pronto_erro", nome=destino.name, paginas=paginas, mb=mb, n=len(erros), primeiro=erros[0]))
     return resultados
 
 
 def pagina_previa(prep: Preparado, inicio: int, digitos: int, fim: int | None = None, dpi: int = 160, prefixo: str = "",
                   cor: tuple | None = None, saltar: tuple = (), marca=None, assinatura: str = "", prefixos: tuple = (),
-                  por_pilha: bool = False, por_ficheiro: int | None = None, passo: int = 1, sufixo: str = "") -> bytes:
-    """PNG da 1.a pagina, com os numeros dela (e, como `pdf_da_previa`, prefixo, sufixo, cor, saltos, passo, logotipo e ordem)."""
-    return png_de_pagina(pdf_da_previa(prep, inicio, digitos, fim, prefixo, cor, saltar, marca, assinatura=assinatura, prefixos=prefixos,
-                                       por_pilha=por_pilha, por_ficheiro=por_ficheiro, passo=passo, sufixo=sufixo), dpi)
+                  por_pilha: bool = False, por_ficheiro: int | None = None, passo: int = 1, sufixo: str = "", verso: str = "") -> bytes:
+    """PNG da 1.a pagina, com os numeros dela (e, como `pdf_da_previa`, prefixo, sufixo, cor, saltos, passo, logotipo e ordem). Com texto no verso,
+    a folha do verso vai por baixo."""
+    return png_das_paginas(pdf_da_previa(prep, inicio, digitos, fim, prefixo, cor, saltar, marca, assinatura=assinatura, prefixos=prefixos,
+                                       por_pilha=por_pilha, por_ficheiro=por_ficheiro, passo=passo, sufixo=sufixo, verso=verso), dpi)
 
 
 def pdf_da_previa(prep: Preparado, inicio: int, digitos: int, fim: int | None = None, prefixo: str = "",
                   cor: tuple | None = None, saltar: tuple = (), marca=None, qr=None, assinatura: str = "", prefixos: tuple = (),
-                  por_pilha: bool = False, por_ficheiro: int | None = None, passo: int = 1, sufixo: str = "") -> bytes:
-    """PDF de 1 pagina (bytes) com os numeros da 1.a folha (`numeros_da_previa`): o que `pagina_previa` desenha, mas ainda vetorial
+                  por_pilha: bool = False, por_ficheiro: int | None = None, passo: int = 1, sufixo: str = "", verso: str = "") -> bytes:
+    """PDF de 1 pagina, ou 2 com texto no `verso` (bytes) com os numeros da 1.a folha (`numeros_da_previa`): o que `pagina_previa` desenha, mas ainda vetorial
     (a webapp mostra-o no browser com PDF.js). `prefixo`, `cor`, `saltar`, `passo` e `sufixo`: como num pedido com series (ver series.py);
     `prefixos`: os de todas as series, para o logotipo e o QR ficarem onde ficam nos PDFs gerados."""
     linhas = [numeros_da_previa(prep.por_pagina, inicio, digitos, fim, saltar, por_pilha, por_ficheiro, passo)]
-    doc = _montar(linhas, prep, prefixo=prefixo, cor=cor, marca=marca, qr=qr, assinatura=assinatura, prefixos=prefixos, sufixo=sufixo)
+    doc = _montar(linhas, prep, prefixo=prefixo, cor=cor, marca=marca, qr=qr, assinatura=assinatura, prefixos=prefixos, sufixo=sufixo, verso=preparar_verso(prep, verso))
     buf = io.BytesIO()
     doc.gravar(buf)
     return buf.getvalue()

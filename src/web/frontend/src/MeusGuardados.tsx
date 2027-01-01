@@ -101,7 +101,7 @@ export function MeusGuardados({ campos, repor }: { campos: Campos; repor: Formul
     const g = await guardados.obter(nome);
     if (!g) return;
     try {
-      const { codigo } = await api.criarCodigoGuardado({ nome, ...g.opcoes });
+      const { codigo } = await api.criarCodigoGuardado({ nome, ...guardados.opcoesDoCodigo(g.opcoes) });
       aviso(t("web_guardados_codigo_gerado", { codigo }), "aviso");
     } catch (e) {
       aviso(erroDe(e), "erro");

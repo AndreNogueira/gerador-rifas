@@ -81,7 +81,7 @@ algarismos e as opções.
   `no-store`), porque a página pode ter sido recarregada ou o template ter vindo da galeria, do editor, dos vales ou das
   etiquetas (#328). O servidor não guarda nada a mais: acabada a sessão, acabam os ficheiros. O logótipo não fica no guardado
   (só a posição e o tamanho dele).
-- Uma opção nova em `Campos` entra também em `core.guardados` (`OPCOES_RECENTES`), `GuardadoCampos` e `guardados.ts`
+- Uma opção nova em `Campos` entra também em `core.guardados` (`OPCOES_RECENTES`), `GuardadoCampos` e `guardados.ts` (exceção: `verso`, que pode ter contactos e não vai no `GuardadoCampos`)
   (`tests/test_web_guardados.py` verifica-o nos dois primeiros); um guardado antigo, sem ela, deixa o formulário como está.
 - Risco a avisar no texto da funcionalidade: o Safari/iOS pode apagar o IndexedDB sozinho se o telemóvel ficar com pouco
   espaço — isto não é um backup garantido.

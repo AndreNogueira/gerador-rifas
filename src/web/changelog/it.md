@@ -57,6 +57,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Numerare di 2 in 2 e suffisso:** conti di 2 in 2, di 5 in 5 o con un altro passo e aggiunga un testo dopo le cifre (0001-A). Si trova in «Passo della numerazione» e «Suffisso».
 - **[Badge, attestati e segnaposto](/crachas-e-certificados):** incolla un elenco di nomi e scarica un unico PDF A4; i nomi lunghi si rimpiccioliscono e l'elenco non viene conservato.
 - **Tabellone dei numeri liberi e occupati:** nel [tabellone](/quadro-de-numeros) segni i numeri già presi, condivida un'immagine con i soli numeri e, alla fine, estragga tra gli occupati. I nomi restano sul suo dispositivo.
+- **Testo sul retro del biglietto:** scriva le regole, il ritiro dei premi o i contatti in «Testo sul retro» e, dopo ogni foglio, il PDF contiene quello del retro, pronto per la stampa fronte-retro.
 
 ### Migliorato
 - **Tutorial e Aiuto unificati** in un’unica sezione.

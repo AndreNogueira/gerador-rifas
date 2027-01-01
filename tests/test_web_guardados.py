@@ -141,7 +141,15 @@ def test_o_guardado_tem_todas_as_opcoes_do_formulario():
     from web.modelos import Campos, GuardadoCampos
     nomes = {"nome": "nome_saida", "max_ficheiro": "por_ficheiro"}
     formulario = {nomes.get(c, c) for c in Campos.model_fields}
-    assert formulario == set(guardados.OPCOES + guardados.OPCOES_RECENTES) == set(GuardadoCampos.model_fields) - {"nome"}
+    assert formulario == set(guardados.OPCOES + guardados.OPCOES_RECENTES)
+    assert formulario - {"verso"} == set(GuardadoCampos.model_fields) - {"nome"}       # o texto do verso fica no aparelho: pode ter contactos (#504)
+
+
+def test_o_texto_do_verso_nao_fica_no_servidor_mesmo_que_o_mandem(cliente, tmp_path):
+    codigo = cliente.post("/api/guardados/codigo", json=_campos(verso="Contacto 912345678")).json()["codigo"]
+    r = cliente.get(f"/api/guardados/codigo/{codigo}")
+    assert r.status_code == 200 and "verso" not in r.json()["opcoes"]
+    assert not any(b"912345678" in f.read_bytes() for f in tmp_path.rglob("*") if f.is_file())
 
 
 # ------------------------------------------------------------------ a base de dados em baixo (#421)

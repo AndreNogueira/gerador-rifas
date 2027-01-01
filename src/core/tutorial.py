@@ -121,6 +121,10 @@ FUNCIONALIDADES = (
     # #501: o sorteio em ecra inteiro, para projetar na festa, so no site por agora (docs/PENDENTE.md: a paridade na app Windows esta por decidir e
     # aqui nao ha ecra para a provar). O topico `tut_f_palco_*` ja esta nas 22 linguas, mas so entra aqui com os videos gravados E publicados, como a
     # cartela. Ao gravar: Funcionalidade("palco", ("web",), "web_sorteio") e a cena de docs/PENDENTE.md em e2e/videos.spec.ts.
+    # #504: o texto do verso existe no site (passo «Numeros») e na app Windows (menu «Extras», `app/extras.py::Opcoes`), com o topico `tut_f_verso_*` ja nas
+    # 22 linguas, mas so entra aqui com os videos gravados E publicados (docs/ASSETS.md: precisa da chave do bucket).
+    # Ao gravar: Funcionalidade("verso", PLATAFORMAS, "web_verso", ("win_m_extras", "win_opcoes")) - ou so ("web",) enquanto faltar o de
+    # Windows -, a cena de docs/PENDENTE.md em e2e/videos.spec.ts e `cena_verso` em CENAS (app/testes/fazer_videos_windows.py).
     # #503: contar de N em N e sufixo existem no site (passo «Numeros») e na app Windows (menu «Extras», `app/extras.py::Opcoes`), com o topico
     # `tut_f_passo_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados (docs/ASSETS.md: precisa da chave do bucket).
     # Ao gravar: Funcionalidade("passo", PLATAFORMAS, "web_passo", ("win_m_extras", "win_opcoes")) - ou so ("web",) enquanto faltar o de

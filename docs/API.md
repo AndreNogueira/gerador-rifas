@@ -63,6 +63,8 @@ Ordem dos números de cada item (`order`): `"sheet"` (por omissão, seguidos ao 
 um PDF, cada monte sai por ordem; é por ficheiro, ver `per_file`). As listas e a contagem não mudam.
 Contar de N em N (`step`, de 1 a 1000, 1 por omissão): `first` 1, `last` 1000 e `step` 2 dão 1, 3, 5… 999. `numbers` e a quota contam só os que existem, e
 `skip` não desloca os seguintes. Texto depois dos algarismos (`suffix`, até 6 caracteres, os mesmos dos prefixos): igual em todas as séries e fora do nome dos ficheiros.
+Texto do verso (`back_text`, até 600 caracteres, com mudanças de linha): depois de cada folha vem a do verso, para imprimir dos dois lados a virar pela margem
+comprida; `total` e `done` contam as páginas do PDF, que passam ao dobro. Se o texto não couber no bilhete, o `start` responde 422 e diz porquê.
 Fica de fora, por agora: logótipo e QR de verificação por item (só no site e na app Windows).
 
 ## Erros

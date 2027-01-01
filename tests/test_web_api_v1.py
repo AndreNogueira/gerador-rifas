@@ -407,6 +407,22 @@ def test_step_e_suffix_contam_so_os_numeros_que_existem(cliente, tmp_path):
         assert cliente.post("/api/v1/batches", json={"items": [corpo["items"][0] | mau]}, headers=cliente.h).status_code == 422, mau
 
 
+def test_back_text_da_uma_folha_do_verso_por_folha(cliente):
+    corpo = _itens((1, 12))
+    corpo["items"][0] |= {"back_text": "Prizes until 31/1\nCall 912 345 678", "per_file": None}
+    id_ = _preparar(cliente, corpo)
+    assert cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h).status_code == 202
+    d = _esperar(cliente, id_)
+    assert d["state"] == "done" and d["items"][0]["total"] == d["items"][0]["done"] == 6
+    paginas = PdfReader(io.BytesIO(cliente.get(f"/api/v1/batches/{id_}/items/0/download", headers=cliente.h).content)).pages
+    assert [("912" in p.extract_text()) for p in paginas] == [False, True] * 3
+    corpo["items"][0]["back_text"] = "Olá 🎉 912345678"
+    id_ = _preparar(cliente, corpo)
+    r = cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h)
+    assert r.status_code == 422 and "[items/0]" in r.text and "912345678" not in r.text
+    assert cliente.post("/api/v1/batches", json={"items": [corpo["items"][0] | {"back_text": "x" * 601}]}, headers=cliente.h).status_code == 422
+
+
 def test_lote_de_ponta_a_ponta(cliente):
     id_ = _preparar(cliente, _itens((1, 20), (101, 125)))
     r = cliente.post(f"/api/v1/batches/{id_}/start", headers=cliente.h)
