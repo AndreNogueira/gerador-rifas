@@ -978,6 +978,7 @@ def _glossary_terms(base: str, lg: str) -> dict:
 
 
 ADSENSE_JS = "https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"
+SEM_ANUNCIOS = ("/quadro-de-numeros", "/mapa-de-mesas")     # guardam nomes no aparelho (#502, #518): o script nem se carrega
 
 
 def header(pagina: Pagina, base: str, lg: str = "pt", com_anuncios: bool = True) -> str:

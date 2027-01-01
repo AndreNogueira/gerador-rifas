@@ -1,7 +1,8 @@
 import { render, screen, waitFor } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { CONSULTA_LATERAIS } from "./Anuncio";
+import { Anuncio, CONSULTA_LATERAIS } from "./Anuncio";
 import { App } from "./App";
+import type { Publico } from "./api";
 import { ProvedorI18n } from "./i18n";
 import { ServidorFalso } from "./servidor-falso";
 
@@ -52,6 +53,41 @@ describe("anúncios (AdSense)", () => {
       abrir(caminho);
       await new Promise((r) => setTimeout(r, 50));
       expect(screen.queryByTestId("anuncio")).toBeNull();
+    }
+  });
+
+  it("onde há nomes, quem chega com o script já carregado recarrega a página, e só então", async () => {
+    const reload = vi.fn();
+    const original = window.location;
+    Object.defineProperty(window, "location", {
+      configurable: true,
+      value: Object.assign(new URL("http://localhost/quadro-de-numeros"), { reload }),
+    });
+    try {
+      window.adsbygoogle = [];
+      render(
+        <ProvedorI18n>
+          <Anuncio
+            publico={{ anuncios_cliente: "", anuncios_slot: "" } as Publico}
+            caminho="/quadro-de-numeros"
+          />
+        </ProvedorI18n>,
+      );
+      await new Promise((r) => setTimeout(r, 50)); // os textos chegam depois, e só então o componente se monta
+      expect(reload).not.toHaveBeenCalled();
+      window.adsbygoogle = Object.assign([], { loaded: true });
+      render(
+        <ProvedorI18n>
+          <Anuncio
+            publico={{ anuncios_cliente: "", anuncios_slot: "" } as Publico}
+            caminho="/quadro-de-numeros"
+          />
+        </ProvedorI18n>,
+      );
+      await waitFor(() => expect(reload).toHaveBeenCalled());
+    } finally {
+      Object.defineProperty(window, "location", { configurable: true, value: original });
+      window.adsbygoogle = undefined;
     }
   });
 

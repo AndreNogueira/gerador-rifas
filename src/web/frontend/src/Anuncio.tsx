@@ -26,6 +26,9 @@ export const PAGINAS_COM_ANUNCIO: readonly string[] = [
  */
 export const PAGINAS_SO_LATERAIS: readonly string[] = ["/precario"];
 
+/** Onde há nomes guardados no aparelho: nem o script da Google se carrega (a mesma lista em `seo.SEM_ANUNCIOS`). */
+export const PAGINAS_SEM_SCRIPT: readonly string[] = ["/quadro-de-numeros", "/mapa-de-mesas"];
+
 /**
  * Há espaço para os anúncios laterais? O conteúdo tem no mínimo 1280 px (`--largura-max`) e cada lateral pede 160 px + 16 px de folga:
  * a partir de 1640 px de largura sobra essa margem de cada lado. Em altura, o anúncio vertical tem 600 px e começa a 290 px do topo (por baixo da faixa do cabeçalho).
@@ -92,7 +95,13 @@ export function Anuncio({ publico, caminho }: { publico: Publico; caminho: strin
   const soLaterais = PAGINAS_SO_LATERAIS.includes(caminho);
   // uma ligação que leva nomes no endereço não tem anúncios: o servidor nem carrega o script nela (`app.py`)
   const pesquisa = new URLSearchParams(window.location.search);
-  const comNomes = pesquisa.has("amigo") || pesquisa.has("nomes");
+  const comNomes = PAGINAS_SEM_SCRIPT.includes(caminho) || pesquisa.has("amigo") || pesquisa.has("nomes");
+  // quem chegou aqui por dentro do site traz o script da página anterior: recarrega-se, e o servidor já não o põe. Só se o script
+  // correu mesmo (`loaded`): sem rede ou bloqueado não há nada a ler e recarregar não teria fim.
+  useEffect(() => {
+    if (comNomes && (window.adsbygoogle as { loaded?: boolean } | undefined)?.loaded)
+      window.location.reload();
+  }, [comNomes]);
   const ativo =
     !comNomes &&
     !!publico.anuncios_cliente &&
