@@ -68,6 +68,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Bracelets numérotés :** les étiquettes numérotées proposent la taille « Bracelet en papier » (19 × 256 mm, 10 par feuille A4), avec le bout à coller laissé blanc et le numéro bien visible.
 - **[Feuilles d'organisation](/folhas-de-organizacao) :** remplissez à l'écran ou imprimez vierges les listes de présence, de tâches et « qui apporte quoi », en PDF A4.
 - **Invitation pour le téléphone et agenda :** sur l'[affiche de la fête](/cartaz), téléchargez une image carrée ou verticale et un fichier pour l'agenda Google, Apple ou Outlook.
+- **Un nom sur chaque billet :** ouvrez une feuille de calcul en CSV et choisissez la colonne et la position : chaque ligne donne un billet. Les noms longs rétrécissent, les lignes en trop ou manquantes sont signalées et la liste n'est pas conservée.
 
 ### Amélioré
 - **Tutoriel et Aide unifiés** en une seule section.

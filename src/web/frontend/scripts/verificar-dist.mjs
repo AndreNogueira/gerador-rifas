@@ -18,9 +18,9 @@ const PARTES = ["Admin", "Editor", "Precario", "Sorteio", "SorteioIncorporado", 
 // os pedaços que o principal e as partes partilham (o runtime do JSX, e por vezes outro módulo pequeno que o empacotador decida
 // separar, como o i18n, quando há páginas preguiçosas a mais) ou que duas ou mais partes partilham entre si (p. ex. `Galeria`
 // e `SeletorData`, entre o Sorteio e o Calendário de Atividades; `descarga`, entre o Gerador e as outras ferramentas que também
-// descarregam ficheiros; `RascunhoAnterior`, entre o Editor e o Preçário; `rentabilidade`, entre a Calculadora e o painel; `listaSorteio`, entre o Sorteio e o Quadro; `sorteioLigacao`, entre o Sorteio e o que se põe noutros sites; `imagemCanvas`, entre o Quadro e o Gerador; `sorteador` e `ecraInteiro`, entre o Sorteio e o Bingo — nenhum deles entra no principal desde que o Gerador passou a carregar-se à parte, issue #225): ficam
+// descarregam ficheiros; `RascunhoAnterior`, entre o Editor e o Preçário; `rentabilidade`, entre a Calculadora e o painel; `listaSorteio`, entre o Sorteio e o Quadro; `sorteioLigacao`, entre o Sorteio e o que se põe noutros sites; `imagemCanvas`, entre o Quadro e o Gerador; `sorteador` e `ecraInteiro`, entre o Sorteio e o Bingo; `csv`, entre o Gerador e o Sorteio — nenhum deles entra no principal desde que o Gerador passou a carregar-se à parte, issue #225): ficam
 // à parte e, se o principal precisar deles, só pode ligá-los no index.html com `modulepreload` (única ligação permitida)
-const COMUNS = ["jsx-runtime", "i18n", "rolldown-runtime", "Galeria", "SeletorData", "descarga", "RascunhoAnterior", "rentabilidade", "listaSorteio", "sorteioLigacao", "imagemCanvas", "sorteador", "ecraInteiro"];
+const COMUNS = ["jsx-runtime", "i18n", "rolldown-runtime", "Galeria", "SeletorData", "descarga", "RascunhoAnterior", "rentabilidade", "listaSorteio", "sorteioLigacao", "imagemCanvas", "sorteador", "ecraInteiro", "csv"];
 const css = ficheiros.filter((f) => f.endsWith(".css"));
 const todosJs = ficheiros.filter((f) => f.endsWith(".js"));
 const comuns = todosJs.filter((f) => COMUNS.some((p) => f.startsWith(`${p}-`)));

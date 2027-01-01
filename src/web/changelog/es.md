@@ -68,6 +68,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Pulseras numeradas:** las etiquetas numeradas tienen el tamaño «Pulsera de papel» (19 × 256 mm, 10 por hoja A4), con el extremo del pegamento en blanco y el número a la vista.
 - **[Hojas de organización](/folhas-de-organizacao):** rellene en pantalla o imprima en blanco las listas de asistencia, de tareas y de quién trae qué, en PDF A4.
 - **Invitación para el móvil y calendario:** en el [cartel de la fiesta](/cartaz), descargue una imagen cuadrada o vertical y un archivo para el calendario de Google, Apple u Outlook.
+- **Un nombre en cada boleto:** abra una hoja de cálculo en CSV y elija la columna y la posición: cada fila da un boleto. Los nombres largos se encogen, se avisa de las filas de más o de menos y la lista no se guarda.
 
 ### Mejorado
 - **Tutorial y Ayuda unificados** en una sola sección.

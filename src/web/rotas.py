@@ -32,7 +32,7 @@ from .alertas import EstadoAlertas
 from .copia import EstadoCopia
 from .indexnow import EstadoIndexNow
 from .relatorio import EstadoRelatorio
-from .modelos import Calculo, Campos, Desempenho, Ecra, ErroApi, ErroCliente, Sessao, TrabalhoEstado
+from .modelos import Calculo, Campos, CamposCalculo, Desempenho, Ecra, ErroApi, ErroCliente, Sessao, TrabalhoEstado
 from .sessoes import (Geracao, SessaoEstado, Sessoes, calcular, folha_dos_campos, ler_progresso, texto_de_erro,
                       trabalho_dos_campos, vista, _trabalho)
 from .sistema import Observador
@@ -470,10 +470,10 @@ async def preview_png(id_: str, serv: Servico = Depends(service), lg: str = Depe
 
 # ------------------------------------------------------------------ formulario
 @router.post("/{id_}/calcular", response_model=Calculo, dependencies=[Depends(light)])
-def calculate_form(id_: str, campos: Campos, serv: Servico = Depends(service), lg: str = Depends(language)) -> Calculo:
+def calculate_form(id_: str, campos: CamposCalculo, serv: Servico = Depends(service), lg: str = Depends(language)) -> Calculo:
     """O painel da folha e o resumo do pedido (o que a app Windows recalculava a cada tecla)."""
     s, _ = _session(serv, id_)
-    return calcular(s.info, campos, lg)
+    return calcular(s.info, campos, lg, campos.textos_n)
 
 
 _ROTULOS_FICHA = ("titulo", "quantidade", "paginas", "tamanho", "tamanho_modelo", "cor", "cor_sim", "cor_nao",

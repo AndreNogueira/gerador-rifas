@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Il n'y a pas de contact public pour le moment.",
     "contacto_pagina_com": "Pour toute question, erreur ou suggestion, écrivez à {email}. Vous représentez une association, une mairie ou une imprimerie ? Écrivez-nous aussi.",
     "contacto_pagina_sem": "Il n'y a pas de contact public pour le moment. Vous pouvez laisser un commentaire sur le site ; les commentaires sont publics, n'y écrivez donc pas vos coordonnées.",
-    "atualizado": "31 décembre 2026",
+    "atualizado": "1 janvier 2027",
 }
 
 AVISO = ("Version provisoire, à revoir avec un appui juridique. Si quelque chose ici diffère de ce que fait le service, demandez-nous de le corriger. "
@@ -47,7 +47,8 @@ TEXTOS = {
             {"titulo": "Quelles données nous traitons",
              "paragrafos": ["Les fichiers que vous envoyez (modèle et chiffres) ne sont traités que pour générer les billets, restent dans un dossier temporaire du serveur et sont effacés après "
                             "{validade} minutes d'inactivité ou quand vous cliquez sur « Tout effacer »."
-                            " Les textes que vous écrivez pour les billets, comme celui du verso, servent seulement à créer les PDF et sont supprimés avec eux ; ils n'entrent ni dans les statistiques ni dans les journaux, et celui du verso n'est pas non plus joint au code pour un autre appareil.",
+                            " Les textes que vous écrivez pour les billets, comme celui du verso, servent seulement à créer les PDF et sont supprimés avec eux ; ils n'entrent ni dans les statistiques ni dans les journaux, et celui du verso n'est pas non plus joint au code pour un autre appareil."
+                            " Si vous mettez un texte différent sur chaque billet (des noms d'invités, par exemple), la colonne choisie est envoyée au serveur uniquement pour créer l'aperçu et le PDF. Elle est traitée en mémoire et n'est pas conservée une fois la réponse reçue : ni sur disque, ni dans les journaux, les statistiques ou les messages d'erreur.",
                             "Pour savoir comment le service est utilisé, nous enregistrons des comptages : combien de visites, générations et téléchargements, la langue et le thème choisis et le type d'écran. "
                             "Nous enregistrons aussi le pays de la visite (seulement le code, par exemple « PT »), que le réseau de l'hébergeur déduit de l'adresse IP ; nous ne conservons pas l'IP elle-même. Nous n'enregistrons jamais d'adresses IP, de noms de fichiers, le contenu des fichiers ni l'identification complète du navigateur.",
                             "L'adresse IP n'est utilisée qu'en mémoire, quelques instants, pour limiter le nombre de demandes par minute, et n'est pas conservée par nous. L'hébergeur "

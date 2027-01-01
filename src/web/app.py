@@ -20,7 +20,7 @@ from fastapi.responses import FileResponse, HTMLResponse, JSONResponse, PlainTex
 from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
-from . import VERSAO, admin, api_v1, blog, changelog, config, entradas_http, faq, glossario, guias, observabilidade, rotas, rotas_ajuda, rotas_bingo, rotas_calendario, rotas_cartao_vencedor, rotas_cartaz, rotas_cartela, rotas_crachas, rotas_editor, rotas_etiquetas, rotas_galeria, rotas_guardados, rotas_listas, rotas_opiniao, rotas_organizacao, rotas_precario, rotas_vales, rotas_verificar, seo, textos_legais
+from . import VERSAO, admin, api_v1, blog, changelog, config, entradas_http, faq, glossario, guias, observabilidade, rotas, rotas_ajuda, rotas_bingo, rotas_calendario, rotas_cartao_vencedor, rotas_cartaz, rotas_cartela, rotas_crachas, rotas_editor, rotas_etiquetas, rotas_galeria, rotas_guardados, rotas_listas, rotas_opiniao, rotas_organizacao, rotas_precario, rotas_textos, rotas_vales, rotas_verificar, seo, textos_legais
 from .chaves_api import Chaves
 from .corpo import TetoDoCorpo
 from .guardados_codigo import GuardadosCodigo
@@ -548,6 +548,7 @@ def criar_app(frontend: Path | None = None, armazenamento: Path | None = None, m
     app.include_router(rotas.router_client_error)
     app.include_router(rotas.router_csp)
     app.include_router(rotas_listas.router)
+    app.include_router(rotas_textos.router)
     app.include_router(rotas_galeria.router)
     app.include_router(rotas_precario.router)
     app.include_router(rotas_vales.router)

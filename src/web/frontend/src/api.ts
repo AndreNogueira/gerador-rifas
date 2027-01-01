@@ -33,6 +33,8 @@ export interface InfoTemplate {
   tem_folha: boolean;
   /** O modelo tem um sítio para o código de barras (desenhos da galeria e etiquetas numeradas). */
   tem_barras?: boolean;
+  /** Onde começar a pôr o texto de cada bilhete (x e y, em %); vazio = não se percebe onde acaba cada bilhete. */
+  textos?: number[];
 }
 export interface PreviaInfo {
   n: number;
@@ -180,7 +182,18 @@ export interface Calculo {
   resumo: { texto: string; aviso: boolean; max_ativo: boolean; campo: keyof Campos | "" };
   /** Quanto se angaria se todos os bilhetes forem vendidos (`texto`), porque não se percebeu o preço (`erro`), e um preço de `exemplo`. */
   receita: { texto: string; erro: string; exemplo: string };
+  /** #507: a lista tem mais ou menos linhas do que os bilhetes; `ate` = o «Até» com que cada linha dá um bilhete. */
+  lista?: { texto: string; ate: string } | null;
   confirmar: string;
+}
+
+/** #507: um texto em cada bilhete. São nomes de pessoas: nunca vão em `Campos` (que se guarda e se partilha) nem ficam no browser depois de recarregar. */
+export interface PedidoTextos {
+  /** O número da linha na folha de cálculo e o texto. */
+  textos: [number, string][];
+  textos_x: number;
+  textos_y: number;
+  textos_tamanho: number;
 }
 
 /** O vale de fichas (`core/vales.py`): o desenho da galeria, os textos, o nome da moeda (singular e plural) e quantas unidades vale cada vale. */
@@ -653,14 +666,16 @@ async function pedir<T>(metodo: string, url: string, opcoes: Opcoes = {}): Promi
   }
 }
 
+const nomeDaDescarga = (r: Response): string =>
+  decodeURIComponent(/filename\*=UTF-8''([^;]+)/.exec(r.headers.get("Content-Disposition") ?? "")?.[1] ?? "");
+
 /** O template ou os algarismos que a sessão tem, com o nome que lá têm; `null` se ela não tem nenhum que sirva. */
 async function ficheiroDaSessao(id: string, qual: "template" | "algarismos"): Promise<File | null> {
   let nome = qual as string;
   const b = await pedir<Blob | undefined>("GET", `${s(id)}/ficheiro/${qual}`, {
     bruto: true,
     aoResponder: (r) => {
-      const codificado = /filename\*=UTF-8''([^;]+)/.exec(r.headers.get("Content-Disposition") ?? "")?.[1];
-      if (codificado) nome = decodeURIComponent(codificado);
+      nome = nomeDaDescarga(r) || nome;
     },
   });
   return b ? new File([await b.arrayBuffer()], nome, { type: b.type }) : null;
@@ -838,10 +853,32 @@ export const api = {
   apagarSessao: (id: string) => pedir<void>("DELETE", s(id)),
   template: (id: string, ficheiro: File) => pedir<Sessao>("PUT", `${s(id)}/template`, { ficheiro }),
   algarismos: (id: string, ficheiro: File) => pedir<Sessao>("PUT", `${s(id)}/algarismos`, { ficheiro }),
-  calcular: (id: string, campos: Campos, sinal?: AbortSignal) =>
-    pedir<Calculo>("POST", `${s(id)}/calcular`, { json: campos, sinal }),
+  /** `linhas`: quantas tem a lista de textos (#507), se há uma; os textos não vão. */
+  calcular: (id: string, campos: Campos, sinal?: AbortSignal, linhas = 0) =>
+    pedir<Calculo>("POST", `${s(id)}/calcular`, {
+      json: linhas ? { ...campos, textos_n: linhas } : campos,
+      sinal,
+    }),
   previa: (id: string, campos: Campos) => pedir<Sessao>("POST", `${s(id)}/previa`, { json: campos }),
   gerar: (id: string, campos: Campos) => pedir<Sessao>("POST", `${s(id)}/gerar`, { json: campos }),
+  /** #507: a pré-visualização e os PDFs com um texto em cada bilhete vêm na própria resposta: o servidor não guarda nada. */
+  previaTextos: async (id: string, campos: Campos, p: PedidoTextos): Promise<PreviaInfo> => {
+    const r = await pedir<PreviaInfo>("POST", `${s(id)}/textos/previa`, { json: { ...campos, ...p } });
+    const bytes = Uint8Array.from(atob(r.url.slice(r.url.indexOf(",") + 1)), (c) => c.charCodeAt(0));
+    return { ...r, url: URL.createObjectURL(new Blob([bytes], { type: "image/png" })) };
+  },
+  gerarTextos: async (id: string, campos: Campos, p: PedidoTextos): Promise<EntregaInfo> => {
+    let nome = "";
+    const b = await pedir<Blob>("POST", `${s(id)}/textos/gerar`, {
+      json: { ...campos, ...p },
+      bruto: true,
+      aoResponder: (r) => {
+        nome = nomeDaDescarga(r);
+      },
+    });
+    const tipo = nome.endsWith(".zip") ? "zip" : "pdf";
+    return { tipo, nome, ficheiros: [nome], total: 1, url: URL.createObjectURL(b) };
+  },
   ficheiroDaSessao,
   trabalho: (id: string, desde: number) => pedir<Trabalho>("GET", `${s(id)}/trabalho?desde=${desde}`),
   cancelar: (id: string) => pedir<Trabalho>("POST", `${s(id)}/cancelar`),

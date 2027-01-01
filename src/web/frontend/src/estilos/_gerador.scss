@@ -639,6 +639,52 @@
     border: 1px solid var(--linha);
   }
 }
+// um texto diferente em cada bilhete (#507): a lista, a coluna e a posição
+.nomes-bilhetes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+
+  legend {
+    padding: 0;
+    margin-bottom: 4px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--suave);
+  }
+  p {
+    margin: 0;
+    overflow-wrap: anywhere; // o nome do ficheiro pode ser comprido
+  }
+  .botoes button,
+  > button {
+    white-space: normal;
+  }
+  > button {
+    justify-self: start;
+  }
+  input[type="range"] {
+    box-sizing: border-box;
+    min-height: 44px;
+    margin: 0;
+  }
+  label.opcao {
+    min-height: 44px;
+  }
+  output {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    color: var(--texto);
+  }
+}
+.posicao-textos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
+}
 
 // o texto do verso do bilhete: o aspeto dos outros campos, com várias linhas
 .texto-verso {

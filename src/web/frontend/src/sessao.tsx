@@ -12,10 +12,13 @@ import {
   api,
   type Campos,
   type DadosGaleria,
+  type EntregaInfo,
   ErroApi,
   ErroRede,
   type PedidoNumeradas,
+  type PedidoTextos,
   type PedidoVale,
+  type PreviaInfo,
   type Sessao,
 } from "./api";
 import { useDialogos } from "./dialogos";
@@ -24,6 +27,7 @@ import { esquecerAlgarismos, guardarAlgarismos, lerAlgarismos } from "./memoria"
 import { erroDeConteudo, textoDoErro } from "./rede";
 import { useLocalizacao } from "./rota";
 import { esquecerSessao, guardarSessao, lerSessao, reservarSessao } from "./sessaoGuardada";
+import type { ListaDeTextos } from "./textosBilhete";
 
 export type Ocupado = "template" | "algarismos" | "logotipo" | "previa" | "gerar" | null;
 const A_CORRER = ["a_gerar", "a_cancelar"];
@@ -36,10 +40,11 @@ const FOLGA_EXPIRA_S = 90; // o servidor apaga as sessões fora de prazo de minu
 
 /**
  * Os campos que mudam a página final: o nome do ficheiro e o preço (que só serve para a conta) não contam. O tamanho máximo de cada ficheiro só conta
- * por pilha: os números da 1.ª folha dependem de quantas folhas tem o ficheiro.
+ * por pilha: os números da 1.ª folha dependem de quantas folhas tem o ficheiro. Com uma lista de textos conta também a versão dela.
  */
-export const chaveDaPrevia = (c: Campos): string =>
-  JSON.stringify({ ...c, nome: "", max_ficheiro: c.por_pilha === "1" ? c.max_ficheiro : "", preco: "" });
+export const chaveDaPrevia = (c: Campos, lista?: ListaDeTextos | null): string =>
+  JSON.stringify({ ...c, nome: "", max_ficheiro: c.por_pilha === "1" ? c.max_ficheiro : "", preco: "" }) +
+  (lista?.versao ?? "");
 
 export const aCorrer = (s: Sessao | null): boolean => !!s && A_CORRER.includes(s.trabalho.estado);
 
@@ -76,6 +81,12 @@ interface Contexto {
    */
   /** Devolve se há uma pré-visualização nova. */
   pedirPrevia: (c: Campos, automatico?: boolean) => Promise<boolean>;
+  /** #507: a lista com o texto de cada bilhete. Só na memória da página: nunca se guarda nem se partilha. */
+  lista: ListaDeTextos | null;
+  definirLista: (l: ListaDeTextos | null) => void;
+  /** A pré-visualização e os ficheiros a mostrar: os da sessão ou, com uma lista, os que só esta página tem. */
+  previa: PreviaInfo | null;
+  entrega: EntregaInfo | null;
   /** Porque falhou a última pré-visualização automática ("" = nada a mostrar). */
   erroPrevia: string;
   /** Essa falha passa sozinha (sem rede, servidor ocupado): vale a pena voltar a tentar sem ninguém mudar nada. */
@@ -115,6 +126,9 @@ interface Contexto {
 
 const Ctx = createContext<Contexto | null>(null);
 
+/** Solta um ficheiro que só existia nesta página. */
+const soltar = (x: { url: string } | null) => x && URL.revokeObjectURL(x.url);
+
 /** Há aqui trabalho que se perde com a sessão (um ficheiro recusado não conta). */
 const temFicheiros = (s: Sessao): boolean =>
   s.template.estado === "ok" || (s.algarismos.nome !== "" && s.algarismos.estado !== "erro") || !!s.logotipo;
@@ -128,6 +142,11 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
   const [erroPrevia, setErroPrevia] = useState("");
   const [previaPassageira, setPreviaPassageira] = useState(false); // a última falha não foi do que se pediu
   const [previaDe, setPreviaDe] = useState("");
+  const [lista, setLista] = useState<ListaDeTextos | null>(null);
+  const [previaTextos, setPreviaTextos] = useState<PreviaInfo | null>(null);
+  const [entregaTextos, setEntregaTextos] = useState<EntregaInfo | null>(null);
+  useEffect(() => () => void soltar(previaTextos), [previaTextos]);
+  useEffect(() => () => void soltar(entregaTextos), [entregaTextos]);
   const [semLigacao, setSemLigacao] = useState(false);
   const [perdeuFicheiros, setPerdeuFicheiros] = useState(false);
   const [erroAoAbrir, setErroAoAbrir] = useState("");
@@ -213,6 +232,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
     setRegisto([]);
     setErroPrevia("");
     setPreviaDe("");
+    setPreviaTextos(null);
     return true;
   }, []);
 
@@ -407,6 +427,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
         }
         if (id.current !== sid) return false; // entretanto a sessão foi apagada: esta resposta já não interessa
         aplicar(s);
+        if (que !== "previa" && que !== "gerar") setPreviaTextos(null); // mudou o template, os algarismos ou o logótipo
         depois?.(s);
         return true;
       } catch (e) {
@@ -453,8 +474,27 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
     });
   }, [sessao, ocupado, executar]);
 
-  const valor = useMemo<Contexto>(
-    () => ({
+  const definirLista = useCallback((l: ListaDeTextos | null) => {
+    setLista(l);
+    if (!l) {
+      setPreviaTextos(null);
+      setEntregaTextos(null);
+      setErroPrevia("");
+    }
+  }, []);
+
+  const valor = useMemo<Contexto>(() => {
+    const pedidoDaLista = (l: ListaDeTextos): PedidoTextos => ({
+      textos: l.textos,
+      textos_x: l.x ?? sessao?.info?.textos?.[0] ?? 50,
+      textos_y: l.y ?? sessao?.info?.textos?.[1] ?? 50,
+      textos_tamanho: l.tamanho,
+    });
+    return {
+      lista,
+      definirLista,
+      previa: (lista && previaTextos) || (sessao?.previa ?? null),
+      entrega: lista ? entregaTextos : (sessao?.trabalho.entrega ?? null),
       sessao,
       registo,
       ocupado,
@@ -525,8 +565,8 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
       pedirPrevia: async (c, automatico = false) => {
         const sid = id.current;
         if (!sid) return false;
-        const chave = chaveDaPrevia(c);
-        if (!automatico)
+        const chave = chaveDaPrevia(c, lista);
+        if (!automatico && !lista)
           return tentar(
             "previa",
             (atual) => api.previa(atual, c),
@@ -534,13 +574,22 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
           );
         setOcupado("previa");
         try {
-          const s = await api.previa(sid, c);
-          if (id.current !== sid) return false;
-          aplicar(s);
+          if (lista) {
+            const p = await api.previaTextos(sid, c, pedidoDaLista(lista));
+            if (id.current !== sid) return false;
+            setPreviaTextos(p);
+            setErroPrevia("");
+            sessaoRenovada(sid);
+          } else {
+            const s = await api.previa(sid, c);
+            if (id.current !== sid) return false;
+            aplicar(s);
+          }
           setPreviaDe(chave);
           return true;
         } catch (e) {
-          if (sessaoPerdida(e)) falharEmFundo(e, sid);
+          if (!automatico) await falhar(e, sid);
+          else if (sessaoPerdida(e)) falharEmFundo(e, sid);
           else if (id.current === sid) {
             setErroPrevia(textoDoErro(e, t));
             // um 500 é o motor a falhar (ou a esgotar o tempo) com este template: repetir só o voltava a ocupar
@@ -557,7 +606,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
         let confirmacao: string;
         setOcupado("gerar");
         try {
-          confirmacao = (await api.calcular(sid, c)).confirmar; // o cálculo que está no ecrã pode ainda ser o do campo anterior (issue #444)
+          confirmacao = (await api.calcular(sid, c, undefined, lista?.textos.length)).confirmar; // o cálculo que está no ecrã pode ainda ser o do campo anterior (issue #444)
         } catch (e) {
           await falhar(e, sid);
           return false;
@@ -566,7 +615,21 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
         }
         if (id.current !== sid) return false;
         if (confirmacao && !(await confirmar(confirmacao, t("gerar")))) return false;
-        return tentar("gerar", (atual) => api.gerar(atual, c));
+        if (!lista) return tentar("gerar", (atual) => api.gerar(atual, c));
+        setEntregaTextos(null);
+        setOcupado("gerar");
+        try {
+          const e = await api.gerarTextos(sid, c, pedidoDaLista(lista));
+          if (id.current !== sid) return false;
+          setEntregaTextos(e);
+          sessaoRenovada(sid);
+          return true;
+        } catch (e) {
+          await falhar(e, sid);
+          return false;
+        } finally {
+          setOcupado(null);
+        }
       },
       cancelar: async () => {
         const sid = id.current;
@@ -586,6 +649,7 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
             largarSessao(antigo);
           }
           await esquecerAlgarismos(); // «Limpar tudo» apaga também o que ficou neste browser
+          definirLista(null);
           setLembrado(null);
           setPerdeuFicheiros(false);
           await garantirSessao();
@@ -635,33 +699,36 @@ export function ProvedorSessao({ children }: { children: ReactNode }) {
             depois(s);
           },
         ),
-    }),
-    [
-      sessao,
-      registo,
-      ocupado,
-      erroPrevia,
-      previaPassageira,
-      previaDe,
-      lembrado,
-      tentar,
-      executar,
-      aplicar,
-      mostrarErrosDeFicheiros,
-      confirmar,
-      t,
-      falhar,
-      falharEmFundo,
-      sessaoRenovada,
-      perdeuFicheiros,
-      erroAoAbrir,
-      semLigacao,
-      garantirSessao,
-      largarSessao,
-      expiraEmBreve,
-      renovarSessao,
-    ],
-  );
+    };
+  }, [
+    lista,
+    definirLista,
+    previaTextos,
+    entregaTextos,
+    sessao,
+    registo,
+    ocupado,
+    erroPrevia,
+    previaPassageira,
+    previaDe,
+    lembrado,
+    tentar,
+    executar,
+    aplicar,
+    mostrarErrosDeFicheiros,
+    confirmar,
+    t,
+    falhar,
+    falharEmFundo,
+    sessaoRenovada,
+    perdeuFicheiros,
+    erroAoAbrir,
+    semLigacao,
+    garantirSessao,
+    largarSessao,
+    expiraEmBreve,
+    renovarSessao,
+  ]);
 
   return <Ctx.Provider value={valor}>{children}</Ctx.Provider>;
 }

@@ -68,6 +68,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Číslované náramky:** číslované štítky mají velikost „Papírový náramek“ (19 × 256 mm, 10 na list A4) s prázdným lepicím koncem a dobře viditelným číslem.
 - **[Seznamy na akci](/folhas-de-organizacao):** vyplňte na obrazovce, nebo vytiskněte prázdné, seznamy prezence, úkolů a „kdo co přinese“ jako PDF A4.
 - **Pozvánka do mobilu a kalendář:** u [plakátu na oslavu](/cartaz) si stáhněte čtvercový obrázek nebo obrázek na výšku a soubor do kalendáře Google, Apple nebo Outlook.
+- **Jméno na každém losu:** otevřete tabulku v CSV a vyberte sloupec a umístění: každý řádek je jeden los. Dlouhá jména se zmenší, na přebývající nebo chybějící řádky vás upozorníme a seznam se neukládá.
 
 ### Vylepšeno
 - **Tutoriál a Nápověda sloučeny** do jedné sekce.

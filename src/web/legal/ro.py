@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Momentan nu există un contact public.",
     "contacto_pagina_com": "Pentru întrebări, erori sau sugestii, scrieți la {email}. Reprezentați o asociație, o primărie sau o tipografie? Scrieți-ne și dumneavoastră.",
     "contacto_pagina_sem": "Momentan nu există un contact public. Puteți lăsa un comentariu pe site; comentariile sunt publice, așa că nu scrieți acolo date de contact.",
-    "atualizado": "31 decembrie 2026",
+    "atualizado": "1 ianuarie 2027",
 }
 
 AVISO = ("Versiune provizorie, de revizuit cu sprijin juridic. Dacă ceva de aici diferă de ceea ce face serviciul, cereți-ne să corectăm. "
@@ -47,7 +47,8 @@ TEXTOS = {
             {"titulo": "Ce date prelucrăm",
              "paragrafos": ["Fișierele pe care le încărcați (șablon și cifre) sunt prelucrate doar pentru a genera biletele, stau într-un dosar temporar pe server și sunt șterse după {validade} minute "
                             "fără activitate sau când apăsați „Șterge tot”."
-                            " Textele pe care le scrieți pentru bilete, cum ar fi cel de pe verso, servesc numai la crearea PDF-urilor și sunt șterse odată cu ele; nu intră în statistici sau în jurnale, iar cel de pe verso nu este inclus nici în codul pentru alt dispozitiv.",
+                            " Textele pe care le scrieți pentru bilete, cum ar fi cel de pe verso, servesc numai la crearea PDF-urilor și sunt șterse odată cu ele; nu intră în statistici sau în jurnale, iar cel de pe verso nu este inclus nici în codul pentru alt dispozitiv."
+                            " Dacă puneți un text diferit pe fiecare bilet (nume de invitați, de exemplu), coloana aleasă este trimisă la server doar pentru a face previzualizarea și PDF-ul. Este prelucrată în memorie și nu se păstrează după primirea răspunsului: nici pe disc, nici în jurnale, statistici sau mesaje de eroare.",
                             "Pentru a ști cum este folosit serviciul, înregistrăm contorizări: câte vizite, generări și descărcări, limba și tema alese și tipul de ecran. "
                             "Înregistrăm și țara vizitei (doar codul, de exemplu «PT»), pe care rețeaua găzduirii o deduce din adresa IP; adresa IP în sine nu o păstrăm. Nu înregistrăm niciodată adrese IP, nume de fișiere, conținutul fișierelor și nici identificarea completă a browserului.",
                             "Adresa IP este folosită doar în memorie, pentru câteva clipe, ca să limiteze numărul de cereri pe minut, și nu este păstrată de noi. Furnizorul de găzduire "

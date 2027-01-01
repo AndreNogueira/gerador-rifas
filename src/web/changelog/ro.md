@@ -68,6 +68,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Brățări numerotate:** etichetele numerotate au mărimea „Brățară de hârtie” (19 × 256 mm, 10 pe o foaie A4), cu capătul de lipit alb și numărul la vedere.
 - **[Liste pentru petrecere](/folhas-de-organizacao):** completați pe ecran sau tipăriți goale listele de prezență, de sarcini și „cine ce aduce”, în PDF A4.
 - **Invitație pentru telefon și calendar:** la [afișul de petrecere](/cartaz), descărcați o imagine pătrată sau verticală și un fișier pentru calendarul Google, Apple sau Outlook.
+- **Un nume pe fiecare bilet:** deschideți o foaie de calcul în CSV și alegeți coloana și poziția: fiecare rând înseamnă un bilet. Numele lungi se micșorează, rândurile în plus sau în minus sunt semnalate, iar lista nu se păstrează.
 
 ### Îmbunătățit
 - **Tutorial și Ajutor unificate** într-o singură secțiune.

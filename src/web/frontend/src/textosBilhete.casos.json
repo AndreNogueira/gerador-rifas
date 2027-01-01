@@ -1,0 +1,74 @@
+[
+  {
+    "nome": "duas colunas com títulos, como o Excel português grava",
+    "texto": "\ufeffNome;Mesa\r\nAna Silva;1\r\n\r\nRui  Costa;2\r\n;3\r\n",
+    "cabecalho": null,
+    "espera": {
+      "cabecalho": true,
+      "colunas": [["Nome", "Ana Silva"], ["Mesa", "1"]],
+      "coluna": 0,
+      "linhas": [[2, "Ana Silva"], [4, "Rui Costa"], [5, ""]]
+    }
+  },
+  {
+    "nome": "uma coluna só: a primeira linha também é um bilhete",
+    "texto": "Ana Silva\nRui Costa",
+    "cabecalho": null,
+    "espera": {
+      "cabecalho": false,
+      "colunas": [["", "Ana Silva"]],
+      "coluna": 0,
+      "linhas": [[1, "Ana Silva"], [2, "Rui Costa"]]
+    }
+  },
+  {
+    "nome": "uma coluna só, com título",
+    "texto": "Nome\nAna Silva\nRui Costa",
+    "cabecalho": true,
+    "espera": {
+      "cabecalho": true,
+      "colunas": [["Nome", "Ana Silva"]],
+      "coluna": 0,
+      "linhas": [[2, "Ana Silva"], [3, "Rui Costa"]]
+    }
+  },
+  {
+    "nome": "vírgulas, aspas e uma mudança de linha dentro da célula",
+    "texto": "Mesa,Nome\n1,\"Silva, Ana\"\n2,\"Rui \"\"Ruca\"\"\nCosta\"\n3",
+    "cabecalho": null,
+    "espera": {
+      "cabecalho": true,
+      "colunas": [["Mesa", "1"], ["Nome", "Silva, Ana"]],
+      "coluna": 1,
+      "linhas": [[2, "Silva, Ana"], [3, "Rui \"Ruca\" Costa"], [4, ""]]
+    }
+  },
+  {
+    "nome": "sem títulos, com tabulações e colunas vazias no fim",
+    "texto": "Ana\tA1\t\t\nRui\tB2\t\t\n\t\t\t\n",
+    "cabecalho": false,
+    "espera": {
+      "cabecalho": false,
+      "colunas": [["", "Ana"], ["", "A1"]],
+      "coluna": 1,
+      "linhas": [[1, "A1"], [2, "B2"]]
+    }
+  },
+  {
+    "nome": "letras compostas e carateres invisíveis",
+    "texto": "Jose\u0301\u200b  Conceic\u0327a\u0303o",
+    "cabecalho": null,
+    "espera": {
+      "cabecalho": false,
+      "colunas": [["", "Jose\u0301\u200b  Conceic\u0327a\u0303o"]],
+      "coluna": 0,
+      "linhas": [[1, "José Conceição"]]
+    }
+  },
+  {
+    "nome": "vazia",
+    "texto": "\n\n",
+    "cabecalho": null,
+    "espera": { "cabecalho": false, "colunas": [], "coluna": 0, "linhas": [] }
+  }
+]

@@ -16,6 +16,7 @@ import { Galeria } from "./Galeria";
 import { localeDe, useI18n } from "./i18n";
 import { Icone, type NomeIcone } from "./icones";
 import { MarcaPropria } from "./MarcaPropria";
+import { NomesBilhetes } from "./NomesBilhetes";
 import { Ligacao } from "./rota";
 import type { Ocupado } from "./sessao";
 
@@ -627,6 +628,7 @@ export function CartaoNumeros({
         {t("web_verso_dica")}
         {campos.verso.trim() && ` ${t("web_verso_imprimir")}`}
       </p>
+      <NomesBilhetes calculo={calculo} mudarFim={(ate) => mudar("fim", ate)} />
       <MarcaPropria campos={campos} mudar={mudar} />
       <Estado cor={resumo?.aviso ? "aviso" : "suave"} testid="resumo" id="resumo-numeros" anunciar>
         {resumo?.texto ?? ""}

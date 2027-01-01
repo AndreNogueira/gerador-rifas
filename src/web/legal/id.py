@@ -6,7 +6,7 @@ FRASES = {
     "contacto_sem": "Saat ini belum ada kontak publik.",
     "contacto_pagina_com": "Untuk pertanyaan, kesalahan atau saran, tulis ke {email}. Anda mewakili perkumpulan, pemerintah daerah, atau percetakan? Silakan tulis kepada kami juga.",
     "contacto_pagina_sem": "Saat ini belum ada kontak publik. Anda bisa meninggalkan komentar di situs; komentar bersifat publik, jadi jangan menulis data kontak di sana.",
-    "atualizado": "31 Desember 2026",
+    "atualizado": "1 Januari 2027",
 }
 
 AVISO = ("Versi sementara, yang masih perlu ditinjau dengan dukungan hukum. Jika ada yang di sini berbeda dari yang dilakukan layanan, mohon beri tahu kami agar kami perbaiki. "
@@ -49,7 +49,8 @@ TEXTOS = {
             {"titulo": "Data apa yang kami proses",
              "paragrafos": ["Berkas yang Anda unggah (templat dan angka) hanya diproses untuk membuat tiket, berada di folder sementara di server dan dihapus "
                             "setelah {validade} menit tanpa aktivitas atau saat Anda menekan “Bersihkan semua”."
-                            " Teks yang Anda tulis untuk tiket, seperti yang di baliknya, hanya dipakai untuk membuat PDF dan dihapus bersamanya; teks itu tidak masuk statistik atau log, dan teks di balik tiket juga tidak ikut dalam kode untuk perangkat lain.",
+                            " Teks yang Anda tulis untuk tiket, seperti yang di baliknya, hanya dipakai untuk membuat PDF dan dihapus bersamanya; teks itu tidak masuk statistik atau log, dan teks di balik tiket juga tidak ikut dalam kode untuk perangkat lain."
+                            " Jika Anda menaruh teks berbeda di setiap tiket (misalnya nama tamu), kolom yang dipilih dikirim ke server hanya untuk membuat pratinjau dan PDF. Kolom itu diproses di memori dan tidak disimpan setelah Anda menerima hasilnya: tidak di disk, log, statistik, maupun pesan kesalahan.",
                             "Untuk mengetahui bagaimana layanan dipakai, kami mencatat hitungan: berapa kunjungan, pembuatan dan unduhan, bahasa dan tema yang dipilih serta jenis layar. "
                             "Kami juga mencatat negara kunjungan (hanya kodenya, misalnya «PT»), yang disimpulkan jaringan hosting dari alamat IP; IP itu sendiri tidak kami simpan. Kami tidak pernah mencatat alamat IP, nama berkas, isi berkas atau identitas lengkap browser.",
                             "Alamat IP hanya dipakai di memori, sesaat, untuk membatasi jumlah permintaan per menit, dan tidak kami simpan. Penyedia hosting "

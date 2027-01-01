@@ -180,6 +180,9 @@ class App(ctk.CTk):
         self.v_barras = tk.BooleanVar(value=False)         # um codigo de barras com o numero (so modelos com sitio para ele)
         self.v_passo, self.v_sufixo = ctk.StringVar(value="1"), ctk.StringVar()      # de quanto em quanto se conta; texto depois dos algarismos
         self.v_verso = ctk.StringVar()                     # o texto do verso de cada bilhete («» = sem verso)
+        # #507: a lista com o texto de cada bilhete (Tabela, coluna) e onde fica. Sao nomes de pessoas: nunca vao para a config, os pedidos nem os guardados
+        self.textos: tuple | None = None
+        self.v_textos_x, self.v_textos_y, self.v_textos_tam = ctk.StringVar(), ctk.StringVar(), ctk.StringVar()
         self.v_por_pilha = tk.BooleanVar(value=False)      # a ordem dos numeros: folha a folha ou por pilha
         self.v_cor_numeros, self.v_logo = ctk.StringVar(), ctk.StringVar()
         self.v_logo_pos, self.v_logo_tam = ctk.StringVar(value=core.lugares.AUTO), ctk.StringVar(value=str(core.marca.TAMANHO_PADRAO))
@@ -414,7 +417,7 @@ class App(ctk.CTk):
         self.e_max.pack(side="left", padx=10)
         self.l_resumo = self._etiqueta(c)
         self.l_resumo.pack(fill="x", padx=16, pady=(5, 11))
-        for v in (self.v_inicio, self.v_fim, self.v_digitos, self.v_max, self.v_prefixos, self.v_saltar, self.v_passo, self.v_sufixo, self.v_verso, self.v_barras):
+        for v in (self.v_inicio, self.v_fim, self.v_digitos, self.v_max, self.v_prefixos, self.v_saltar, self.v_passo, self.v_sufixo, self.v_verso, self.v_barras, self.v_textos_x, self.v_textos_y, self.v_textos_tam):
             v.trace_add("write", lambda *_: self._resumo())
 
         # 4. destino
@@ -969,6 +972,9 @@ class App(ctk.CTk):
             self.v_digitos.get(), self.modo, self.v_prefixos.get(), self.v_saltar.get(), self.v_cor_serie.get(), self.v_cor_numeros.get(),
             self.v_por_pilha.get(), self.v_passo.get(), self.v_sufixo.get(), self.v_verso.get())
         tr.barras = bool(self.v_barras.get()) and self.info is not None and core.lugares.tem_barras(self.info)
+        if self.textos is not None:
+            tabela, coluna = self.textos
+            tr.textos = core.textos_bilhete.de_campos(tabela.coluna(coluna), self.v_textos_x.get(), self.v_textos_y.get(), self.v_textos_tam.get(), self.info)
         if com_logotipo and self.v_logo.get():
             tam = core.pedido.inteiro_ou_nada(self.v_logo_tam.get().strip())
             tr.marca = core.marca.ler_ficheiro(self.v_logo.get(), self.v_logo_pos.get(),
@@ -984,9 +990,17 @@ class App(ctk.CTk):
             core.verso.verificar(tr.verso, self.info)              # um texto que nao cabe avisa-se logo
             if tr.barras and not core.lugares.barras_cabem(self.info, tr):
                 raise core.ErroRifas("err_barras_nao_cabe")
+            if (falta := self._contagem_dos_textos(tr)):
+                txt, aviso = falta, True
             self.l_resumo.configure(text=txt, text_color=C["aviso"] if aviso else C["suave"])
         except core.ErroRifas as e:
             self.l_resumo.configure(text=str(e), text_color=C["aviso"])
+
+    @staticmethod
+    def _contagem_dos_textos(tr: core.Trabalho) -> str:
+        """«» ou o aviso de que a lista de textos tem linhas a mais ou a menos (#507)."""
+        falta = core.textos_bilhete.contagem(core.series.contar(tr), len(tr.textos.linhas)) if tr.textos is not None else None
+        return t(falta[0], **falta[1]) if falta else ""
 
     # -- analise do template + algarismos (worker)
     def _analisar(self) -> None:
@@ -1059,6 +1073,9 @@ class App(ctk.CTk):
                 self.fila.put(("previa", png, tr, prep.por_pagina))
                 if core.lugares.tapa_numero(prep, tr.marca, tr.qr, tr.prefixos, tr.sufixo):
                     self.fila.put(("log", core.msg("aviso_tapa_numero")))
+                if tr.textos is not None and core.motor.textos_tapam(prep, tr, core.textos_bilhete.arranjar(tr.textos, prep.info), tr.qr,
+                                                                     core.series.largura(tr.digitos, tr.inicio, tr.fim, tr.passo)):
+                    self.fila.put(("log", core.msg("aviso_textos_tapam")))
             except Exception as e:
                 self.fila.put(("previa_erro", e))
         self.pool.submit(trabalho)
@@ -1088,8 +1105,12 @@ class App(ctk.CTk):
         try:
             plano = core.series.planear_partes(tr, prep.por_pagina)
             core.verso.verificar(tr.verso, prep.info)
+            if tr.textos is not None:
+                core.textos_bilhete.arranjar(tr.textos, prep.info)                 # um texto que nao serve avisa-se antes de comecar
         except core.ErroRifas as e:
             messagebox.showwarning(t("app_nome"), str(e))
+            return
+        if (falta := self._contagem_dos_textos(tr)) and not messagebox.askyesno(t("app_nome"), falta):
             return
         d = prep.disp
         if d is not None and d.n > core.AVISO_POR_PAGINA and not messagebox.askyesno(
@@ -1503,6 +1524,11 @@ class App(ctk.CTk):
                          (self.v_por_pilha, False), (self.v_passo, "1"), (self.v_sufixo, ""), (self.v_verso, ""), (self.v_cor_numeros, ""), (self.v_logo, ""), (self.v_logo_pos, core.lugares.AUTO),
                          (self.v_logo_tam, str(core.marca.TAMANHO_PADRAO))):
             v.set(valor)
+        self.textos = None
+        for v in (self.v_textos_x, self.v_textos_y, self.v_textos_tam):
+            v.set("")
+        if (j := self.w_extras.get("opcoes")) is not None and j.winfo_exists():
+            j.mostrar_textos()
         self._apagar_pasta_galeria()
         self.e_nome.delete(0, "end")
         self.e_nome.configure(border_color=C["borda"])

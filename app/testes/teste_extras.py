@@ -108,6 +108,21 @@ a.v_inicio.set("1"); a.v_fim.set("20"); a.v_digitos.set("4"); a.v_max.set("300")
 a.v_prefixos.set(""); a.v_saltar.set(""); a.v_cor_serie.set(False); a.v_marcas.set(False); a.v_por_pilha.set(False); a.v_cor_numeros.set(""); a._set_modo("varios")
 a.v_passo.set("1"); a.v_sufixo.set(""); a.v_verso.set("")
 
+# --- um texto em cada bilhete (#507): abrir o CSV, mudar de coluna e de cabecalho, limpar
+convidados = SAIDA / "convidados.csv"
+convidados.write_bytes("Mesa;Nome\n1;Ana Exemplo\n2;João Modelo\n".encode("cp1252"))
+a._abrir_extra("opcoes", extras.Opcoes)
+j = a.w_extras["opcoes"]
+a.v_inicio.set("1"); a.v_fim.set("2")
+j._abrir_textos(str(convidados)); a.update()
+ok(a.textos[1] == 1 and j.m_textos.get() == "Nome" and [x for _, x in a._trabalho().textos.linhas] == ["Ana Exemplo", "João Modelo"], "a lista abre-se na coluna dos nomes")
+j.v_cabecalho.set(False); j._cabecalho_dos_textos(); a.update()
+ok(len(a._trabalho().textos.linhas) == 3 and "3" in a.l_resumo.cget("text"), "sem cabeçalho ha mais uma linha, e o resumo avisa")
+j._retirar_textos(); a.update()
+ok(a._trabalho().textos is None and j.l_textos.cget("text") == "—", "retirar a lista")
+j.destroy()
+a.v_fim.set("20")
+
 # --- folha ja picotada (#505): a lista, o desvio e a pagina de teste
 teste = SAIDA / "teste.pdf"
 filedialog.asksaveasfilename = lambda **k: str(teste)

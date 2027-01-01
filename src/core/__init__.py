@@ -12,4 +12,4 @@ from .motor import (  # noqa: F401  (privados usados pelos testes)
 )
 from . import (armazenamento, autoteste, organizacao, barras, bingo, calendario_atividades, cartaz, cartela, config, controlo, crachas, editor, editor_modelo, entradas, escolha_folha,  # noqa: F401
                etiquetas, galeria, guardados, guardados_armazem, i18n, idiomas, lugares, marca, moeda, pdftexto, pedido, pedido_ficheiro, picotadas, precario, precario_catalogo, qr, vales, verso,
-               saida, series, sistema, tema, tutorial)
+               saida, series, sistema, tema, textos_bilhete, tutorial)

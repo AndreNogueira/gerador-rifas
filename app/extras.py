@@ -21,7 +21,7 @@ from PIL import Image
 
 import ambiente          # noqa: F401  (poe ..\src no sys.path)
 import core
-from core import agenda, bingo, calendario_atividades, cartaz, cartela, crachas, editor, editor_modelo, etiquetas, galeria, guardados, guardados_armazem as armazem, i18n, marca, moeda, organizacao, precario, precario_catalogo, sorteio, sorteio_lista, sorteio_nomes, vales
+from core import agenda, bingo, calendario_atividades, cartaz, cartela, crachas, editor, editor_modelo, etiquetas, galeria, guardados, guardados_armazem as armazem, i18n, marca, moeda, organizacao, precario, precario_catalogo, sorteio, sorteio_lista, sorteio_nomes, textos_bilhete, vales
 from core.i18n import t
 from core.tema import hex_para_rgb
 from tema import C, FONTE
@@ -158,6 +158,7 @@ class Opcoes(Janela):
         self._tr_verso = a.v_verso.trace_add("write", lambda *_: self._mostrar_verso())
         self.etiqueta(c, t("web_verso_dica"), wraplength=500).pack(fill="x", padx=16, pady=(4, 0))
         self.etiqueta(c, t("web_verso_imprimir"), wraplength=500).pack(fill="x", padx=16, pady=(4, 12))
+        self._cartao_dos_textos(corpo)
 
         c = self.cartao(t("web_cor_numeros"), corpo)
         linha = ctk.CTkFrame(c, fg_color="transparent")
@@ -199,6 +200,85 @@ class Opcoes(Janela):
             self.caixa(c, t("web_barras"), a.v_barras).pack(anchor="w", padx=16, pady=(12, 4))
             self.etiqueta(c, t("web_barras_dica"), wraplength=500).pack(fill="x", padx=16, pady=(0, 12))
         a._botao(self, t("win_fechar"), self.destroy, True, width=140, height=38).pack(pady=14)
+
+    # -- um texto diferente em cada bilhete (#507): a lista fica em `App.textos`, so enquanto a app esta aberta
+    def _cartao_dos_textos(self, corpo) -> None:
+        a = self.app
+        c = self.cartao(t("web_textos"), corpo)
+        self.etiqueta(c, t("web_textos_dica"), wraplength=500).pack(fill="x", padx=16)
+        linha = ctk.CTkFrame(c, fg_color="transparent")
+        linha.pack(fill="x", padx=16, pady=(8, 0))
+        a._botao(linha, t("web_sorteio_lista_abrir"), self._abrir_textos, True, icone="pasta", width=220, height=36).pack(side="left")
+        a._botao(linha, "", self._retirar_textos, icone="fechar", width=44, height=36).pack(side="left", padx=(6, 0))
+        self.l_textos = self.etiqueta(c, "", suave=False, wraplength=500)
+        self.l_textos.pack(fill="x", padx=16, pady=(6, 0))
+        self.etiqueta(c, t("web_textos_coluna")).pack(fill="x", padx=16, pady=(4, 0))
+        self.m_textos = ctk.CTkOptionMenu(
+            c, values=[""], width=270, height=32, corner_radius=8, fg_color=C["campo"], button_color=C["borda"], button_hover_color=C["acento_suave"],
+            text_color=C["texto"], dropdown_fg_color=C["cartao"], dropdown_text_color=C["texto"], dropdown_hover_color=C["acento_suave"],
+            font=ctk.CTkFont(FONTE, 13), command=self._coluna_dos_textos)
+        self.m_textos.pack(anchor="w", padx=16)
+        self.v_cabecalho = tk.BooleanVar(value=False)
+        self.caixa(c, t("web_textos_cabecalho"), self.v_cabecalho, command=self._cabecalho_dos_textos).pack(anchor="w", padx=16, pady=(8, 0))
+        for i, (nome, var, sinal) in enumerate((("web_textos_x", a.v_textos_x, " (%)"), ("web_textos_y", a.v_textos_y, " (%)"), ("web_textos_tamanho", a.v_textos_tam, " (pt)"))):
+            linha = ctk.CTkFrame(c, fg_color="transparent")
+            linha.pack(fill="x", padx=16, pady=(8, 12 if i == 2 else 0))
+            a._entrada(linha, var, width=64).pack(side="right")
+            self.etiqueta(linha, t(nome) + sinal, suave=False, wraplength=400).pack(side="left", fill="x", expand=True)
+        self.mostrar_textos()
+
+    def _abrir_textos(self, ficheiro: str | None = None) -> None:
+        ficheiro = ficheiro or filedialog.askopenfilename(parent=self, title=t("web_sorteio_lista_abrir"),
+                                                          filetypes=[("CSV / TXT", "*.csv *.txt *.tsv"), (t("dlg_tipo_todos"), "*.*")])
+        if not ficheiro:
+            return
+        try:
+            with open(ficheiro, "rb") as f:
+                tabela = textos_bilhete.ler_tabela(sorteio_lista.texto_de_bytes(f.read(sorteio_lista.MAX_MB * 1_000_000 + 1)))
+        except (OSError, sorteio_lista.ErroLista):
+            tabela = None
+        coluna = tabela.primeira_com_letras() if tabela else 0
+        if tabela is None or not any(texto for _, texto in tabela.coluna(coluna)):
+            messagebox.showwarning(t("app_nome"), t("web_sorteio_lista_formato", max=sorteio_lista.MAX_MB), parent=self)
+        elif len(tabela.dados) > textos_bilhete.MAX_BILHETES:
+            messagebox.showwarning(t("app_nome"), t("err_textos_muitos", max=textos_bilhete.MAX_BILHETES), parent=self)
+        else:
+            self._usar_textos((tabela, coluna))
+
+    def _usar_textos(self, textos: tuple | None) -> None:
+        self.app.textos = textos
+        self.mostrar_textos()
+        self.app._resumo()
+
+    def _retirar_textos(self) -> None:
+        self._usar_textos(None)
+
+    def _coluna_dos_textos(self, nome: str) -> None:
+        if self.app.textos is not None:
+            tabela, _ = self.app.textos
+            self._usar_textos((tabela, tabela.nomes_das_colunas().get(nome, 0)))
+
+    def _cabecalho_dos_textos(self) -> None:
+        if self.app.textos is not None:
+            tabela, coluna = self.app.textos
+            self._usar_textos((textos_bilhete.Tabela(tabela.linhas, bool(self.v_cabecalho.get())), coluna))
+
+    def mostrar_textos(self) -> None:
+        """A lista que esta em `App.textos` (tambem depois de «Limpar tudo» com a janela aberta)."""
+        if not self.l_textos.winfo_exists():
+            return
+        if self.app.textos is None:
+            self.l_textos.configure(text="—")
+            self.m_textos.configure(values=[""], state="disabled")
+            self.m_textos.set("")
+            return
+        tabela, coluna = self.app.textos
+        linhas, nomes = tabela.coluna(coluna), tabela.nomes_das_colunas()
+        sem = sum(1 for _, texto in linhas if not texto)
+        self.l_textos.configure(text=t("web_textos_lidas", n=len(linhas)) + (f" · {t('web_textos_sem', n=sem)}" if sem else ""))
+        self.m_textos.configure(values=list(nomes), state="normal")
+        self.m_textos.set(next(nome for nome, i in nomes.items() if i == coluna))
+        self.v_cabecalho.set(tabela.cabecalho)
 
     def _verso_escrito(self) -> None:
         if self.verso.winfo_exists() and (texto := self.verso.get("1.0", "end-1c")) != self.app.v_verso.get():

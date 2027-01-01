@@ -1,18 +1,15 @@
 // Sortear só entre os números de uma lista (#500): lê-se aqui, no browser, sem nada ir ao servidor. A leitura é a de
 // `src/core/sorteio_lista.py` (a referência, que a app Windows usa), com os mesmos casos de teste (`listaSorteio.casos.json`); a segunda metade,
 // a lista dentro da ligação, só existe no site. As regras e o formato estão em docs/SORTEIO.md.
+import { aparar, celulas, ErroLista, separador } from "./csv";
 import { foraDosSaltos, type Intervalo, MAX_NUMEROS, sha256Hex } from "./sorteador";
 
-export const MAX_MB = 8;
 const MAX_COLUNAS = 30; // as que se podem escolher numa tabela
 const MAX_CELULAS_TABELA = 10; // uma só linha com mais células do que isto é uma lista com algum erro, não um registo
 const MAX_EXEMPLOS = 5;
 const MAX_TEXTO = 20; // carateres de cada exemplo
 /** «Todas as colunas»: só se oferece quando todas as células são números. */
 export const TODAS = -1;
-
-/** Não se consegue ler: não é texto, é grande demais ou tem aspas por fechar. */
-export class ErroLista extends Error {}
 
 /** Uma escolha de linhas da tabela: todas (`id` vazio), as que têm algo na `coluna` («2») ou as que lá têm esse `valor` («4=sim»). */
 export interface Linhas {
@@ -52,25 +49,6 @@ export interface Apurada {
   ilegiveis: Aviso;
 }
 
-/** O texto de um ficheiro: UTF-8, UTF-16 (com BOM) ou Windows-1252, como o Excel grava. */
-export function textoDeBytes(dados: Uint8Array): string {
-  if (dados.length > MAX_MB * 1_000_000) throw new ErroLista("grande demais");
-  const bom =
-    dados[0] === 0xff && dados[1] === 0xfe ? "le" : dados[0] === 0xfe && dados[1] === 0xff ? "be" : "";
-  let texto: string;
-  if (bom) texto = new TextDecoder(`utf-16${bom}`).decode(dados);
-  else
-    try {
-      texto = new TextDecoder("utf-8", { fatal: true }).decode(dados);
-    } catch {
-      texto = new TextDecoder("windows-1252").decode(dados);
-    }
-  if (texto.includes("\0") || texto.startsWith("%PDF-")) throw new ErroLista("não é texto");
-  return texto;
-}
-
-const aparar = (s: string) => s.replace(/^[ \t\r\n\u00a0\ufeff]+|[ \t\r\n\u00a0\ufeff]+$/g, "");
-
 /**
  * Prefixo e número de uma célula, ou null. O apóstrofo é o que a nossa lista põe antes de um prefixo que começa por «-»: sem ele, «-5» é um
  * número negativo. Um prefixo nosso nunca acaba em espaço: «Rua 5» não é uma rifa.
@@ -98,61 +76,6 @@ function lerIntervalo(celula: string): Intervalo | null {
 }
 
 const soNumeros = (celula: string) => /^[0-9]{1,9}$/.test(celula) || lerIntervalo(celula) !== null;
-
-/** O separador que aparece em mais linhas (em caso de empate, por esta ordem); «» se não há nenhum. */
-function separador(linhas: string[]): string {
-  let melhor = "";
-  let max = 0;
-  for (const s of ["\t", ";", ","]) {
-    const n = linhas.filter((l) => l.includes(s)).length;
-    if (n > max) [melhor, max] = [s, n];
-  }
-  return melhor;
-}
-
-/** As linhas do CSV, cada uma com as suas células. Umas aspas por fechar escondiam linhas inteiras: são um erro. */
-function celulas(texto: string, sep: string): string[][] {
-  if (!texto.includes('"'))
-    return texto.split(/\r\n|\r|\n/).map((l) => (sep ? l.split(sep).map(aparar) : [aparar(l)]));
-  const fimDeCelula = new RegExp(`[${sep}\r\n]`, "g");
-  const linhas: string[][] = [];
-  let linha: string[] = [];
-  let i = 0;
-  for (;;) {
-    let j = i;
-    while (j < texto.length && " \u00a0\ufeff".includes(texto.charAt(j))) j++;
-    let celula = "";
-    if (texto[j] === '"') {
-      i = j + 1;
-      for (;;) {
-        const f = texto.indexOf('"', i);
-        if (f < 0) throw new ErroLista("aspas por fechar");
-        celula += texto.slice(i, f);
-        i = f + 1;
-        if (texto[i] !== '"') break;
-        celula += '"';
-        i++;
-      }
-      while (texto[i] === " " || texto[i] === "\u00a0") i++;
-      if (i < texto.length && !["\r", "\n", sep].includes(texto.charAt(i)))
-        throw new ErroLista("texto depois das aspas");
-    } else {
-      fimDeCelula.lastIndex = i;
-      const f = fimDeCelula.exec(texto)?.index ?? texto.length;
-      celula = texto.slice(i, f);
-      i = f;
-    }
-    linha.push(aparar(celula));
-    if (i < texto.length && texto[i] === sep) {
-      i++;
-      continue;
-    }
-    linhas.push(linha);
-    linha = [];
-    if (i >= texto.length) return linhas;
-    i += texto.startsWith("\r\n", i) ? 2 : 1;
-  }
-}
 
 const VAZIA: Leitura = {
   colunas: [],

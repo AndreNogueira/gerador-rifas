@@ -35,6 +35,7 @@ class Ocupado(Exception):
 PROGRESSO = "progresso.json"
 CANCELAR = "cancelar"
 TEMPO_CURTO_S = 120                                   # quanto pode demorar um pedido curto (analisar, pre-visualizar)
+MAX_EM_MEMORIA_MB = 64                                # os PDFs de um pedido com nomes, que nao passam pelo disco
 _CACHE: dict = {"chave": None, "prep": None}          # SO existe dentro do processo de trabalho
 
 
@@ -145,6 +146,23 @@ def previa(pasta: str, tpl_nome: str, alg_nome: str, papel: str, margem: str, po
         marca, qr_ = _marca(pasta, logo_posicao, logo_tamanho), _qr(qr)
         return ("ok", core.pdf_da_previa(prep, inicio, digitos, fim, prefixo, cor, saltar, marca, qr_, assinatura, prefixos, por_pilha, por_ficheiro, passo, sufixo, verso, barras),
                 prep.por_pagina, core.lugares.tapa_numero(prep, marca, qr_, prefixos, sufixo))
+    except Exception as e:  # noqa: BLE001
+        return _erro(e)
+
+
+def previa_com_textos(pasta: str, tpl_nome: str, alg_nome: str, campos: tuple, textos: tuple, qr: tuple | None, assinatura: str) -> tuple:
+    """#507: a 1.a folha com o texto de cada bilhete, em PNG e so em memoria: ("ok", bytes, por_pagina, o logotipo ou o QR tapa um numero?, um texto tapa alguma coisa?).
+    `campos`: (folha, pedido) como em `rotas_textos`; `textos`: os argumentos de `core.textos_bilhete.Textos`."""
+    try:
+        folha, pedido, logotipo = campos
+        prep = _com_folha(_preparado(pasta, tpl_nome, alg_nome), *folha)
+        tr = core.Trabalho(saida=Path(), marca=_marca(pasta, *logotipo), qr=_qr(qr), assinatura=assinatura, textos=core.textos_bilhete.Textos(*textos), **pedido)
+        cor = core.series.cor_da_serie(tr, 0) or tr.cor_numeros
+        pdf = core.pdf_da_previa(prep, tr.inicio, tr.digitos, tr.fim, tr.prefixos[0] if tr.prefixos else "", cor, tr.saltar, tr.marca, tr.qr, assinatura, tr.prefixos,
+                                 tr.por_pilha, tr.por_ficheiro, tr.passo, tr.sufixo, tr.verso, tr.barras, tr.textos)
+        casas = core.series.largura(tr.digitos, tr.inicio, tr.fim, tr.passo)
+        return ("ok", core.motor.png_das_paginas(pdf, 150), prep.por_pagina, core.lugares.tapa_numero(prep, tr.marca, tr.qr, tr.prefixos, tr.sufixo),
+                core.motor.textos_tapam(prep, tr, core.textos_bilhete.arranjar(tr.textos, prep.info), tr.qr, casas))
     except Exception as e:  # noqa: BLE001
         return _erro(e)
 
@@ -320,21 +338,37 @@ class _Progresso:
         self._escrever()
 
 
+class _SemProgresso:
+    """O `_Progresso` de um pedido com nomes: nao escreve nada."""
+
+    def passo(self, feitas: int, total: int) -> None:
+        pass
+
+    def log(self, m) -> None:
+        pass
+
+    def fechar(self) -> None:
+        pass
+
+
 def gerar(pasta: str, tpl_nome: str, alg_nome: str, nome: str, inicio: int, fim: int, por_ficheiro: int | None,
           digitos: int, papel: str, margem: str, porfolha: str, prefixos: tuple = (), saltar: tuple = (),
           cor_por_serie: bool = False, marcas: bool = False, logo_posicao: str = "", logo_tamanho: str = "25",
           cor_numeros: tuple | None = None, qr: tuple | None = None, assinatura: str = "", por_pilha: bool = False,
-          passo: int = 1, sufixo: str = "", verso: str = "", picotada: tuple = (), barras: bool = False) -> tuple:
-    """Gera os PDFs para `<pasta>/saida`. ("ok", [Resultado]) | ("cancelado",) | erro. O registo vai para `progresso.json`."""
+          passo: int = 1, sufixo: str = "", verso: str = "", picotada: tuple = (), barras: bool = False, textos: tuple | None = None) -> tuple:
+    """Gera os PDFs para `<pasta>/saida`. ("ok", [Resultado]) | ("cancelado",) | erro. O registo vai para `progresso.json`.
+    Com `textos` (#507: os argumentos de `core.textos_bilhete.Textos`, dados pessoais) nada se escreve em disco: os PDFs vem em `Resultado.dados`."""
     p = Path(pasta)
-    prog = _Progresso(p / PROGRESSO)
+    prog = _Progresso(p / PROGRESSO) if textos is None else _SemProgresso()
     try:
         prep = _com_folha(_preparado(pasta, tpl_nome, alg_nome), papel, margem, porfolha, marcas, picotada)
         tr = core.Trabalho(saida=p / "saida", nome=nome, inicio=inicio, fim=fim, por_ficheiro=por_ficheiro, digitos=digitos,
                            prefixos=prefixos, saltar=saltar, cor_por_serie=cor_por_serie, cor_numeros=cor_numeros,
                            marca=_marca(pasta, logo_posicao, logo_tamanho), qr=_qr(qr), assinatura=assinatura, por_pilha=por_pilha,
-                           passo=passo, sufixo=sufixo, verso=verso, barras=barras)
-        res = core.gerar(tr, prep, prog.log, prog.passo, Bandeira(p / CANCELAR))
+                           passo=passo, sufixo=sufixo, verso=verso, barras=barras, textos=core.textos_bilhete.Textos(*textos) if textos else None)
+        if textos and len(core.series.planear_partes(tr, prep.por_pagina)) * len(prep.fundo) > MAX_EM_MEMORIA_MB * 1024 * 1024:       # cada ficheiro leva o seu modelo
+            raise core.ErroRifas("web_demasiado_grande", mb=MAX_EM_MEMORIA_MB)
+        res = core.gerar(tr, prep, prog.log, prog.passo, Bandeira(p / CANCELAR), em_memoria=textos is not None)
         return ("ok", res)
     except Exception as e:  # noqa: BLE001
         return _erro(e)
@@ -345,7 +379,8 @@ def gerar(pasta: str, tpl_nome: str, alg_nome: str, nome: str, inicio: int, fim:
 def tamanho_do_pedido(_pasta: str, _tpl_nome: str, _alg_nome: str, _nome: str, inicio: int, fim: int, por_ficheiro: int | None = None,
                       _digitos: int = 4, _papel: str = "", _margem: str = "", _porfolha: str = "", prefixos: tuple = (), saltar: tuple = (),
                       _cor_por_serie: bool = False, _marcas: bool = False, _logo_posicao: str = "", _logo_tamanho: str = "", _cor_numeros: tuple | None = None,
-                      _qr: tuple | None = None, _assinatura: str = "", _por_pilha: bool = False, passo: int = 1, _sufixo: str = "", _verso: str = "", _picotada: tuple = (), _barras: bool = False) -> tuple[int, bool]:
+                      _qr: tuple | None = None, _assinatura: str = "", _por_pilha: bool = False, passo: int = 1, _sufixo: str = "", _verso: str = "", _picotada: tuple = (), _barras: bool = False,
+                      _textos: tuple | None = None) -> tuple[int, bool]:
     """(quantos numeros sao, se saem em varios ficheiros) de um pedido com os argumentos de `gerar`. Conta as series, os numeros saltados e o passo com
     `core.series.contar`, a mesma conta do limite de numeros (issue #420). Corre no servidor: nao toca no motor."""
     numeros = core.series.contar(core.Trabalho(saida=Path(), inicio=inicio, fim=fim, prefixos=prefixos, saltar=saltar, passo=passo))

@@ -388,6 +388,43 @@ def test_o_texto_do_verso_escreve_se_na_janela_e_vai_no_pedido_e_nos_guardados(m
     assert "🎉" in app.l_resumo.cget("text") and "912345678" not in app.l_resumo.cget("text")
 
 
+# ------------------------------------------------------------------ um texto diferente em cada bilhete (#507)
+def test_a_lista_de_nomes_vai_no_trabalho_avisa_e_nunca_se_guarda(mundo, tmp_path, monkeypatch):
+    app, f = mundo.app, tmp_path / "x.rifas"
+    monkeypatch.setattr(mundo.A.filedialog, "asksaveasfilename", lambda **k: str(f))
+    lista = tmp_path / "convidados.csv"
+    lista.write_bytes("Mesa;Nome\n1;Zulmira\n2;João\n3;\n".encode("cp1252"))                # como o Excel grava
+    app._abrir_extra("opcoes", mundo.X.Opcoes)
+    j = app.w_extras["opcoes"]
+    app.v_fim.set("3")
+    j._abrir_textos(str(lista))
+    tx = app._trabalho().textos
+    assert tx.linhas == ((2, "Zulmira"), (3, "João"), (4, "")) and (tx.x, tx.y, tx.tamanho) == (50, 50, 14)
+    assert "3" in j.l_textos.cget("text") and "Sem texto" in j.l_textos.cget("text") and "Linhas:" not in app.l_resumo.cget("text")
+    app.v_fim.set("10")
+    assert "Bilhetes que saem sem texto: 7." in app.l_resumo.cget("text")
+    app.v_textos_x.set("80"); app.v_textos_tam.set("9")                               # noqa: E702
+    assert (app._trabalho().textos.x, app._trabalho().textos.tamanho) == (80, 9)
+    app.v_textos_y.set("x")
+    assert "de cima para baixo" in app.l_resumo.cget("text")
+    app.v_textos_y.set("")
+    j._coluna_dos_textos("Mesa")
+    assert app._trabalho().textos.linhas[0] == (2, "1")
+    j.v_cabecalho.set(False)
+    j._cabecalho_dos_textos()
+    assert app._trabalho().textos.linhas[0] == (1, "Mesa")
+    j._coluna_dos_textos("Coluna 2: Nome")
+    app._guardar_config()
+    assert app._guardar_pedido() == f
+    escrito = "".join(x.read_text(encoding="utf-8", errors="replace") for x in tmp_path.rglob("*") if x.is_file() and x != lista)
+    assert escrito and "Zulmira" not in escrito and "convidados" not in escrito and "textos" not in escrito
+    (tmp_path / "mau.csv").write_bytes(b'a;b\n"x')
+    j._abrir_textos(str(tmp_path / "mau.csv"))
+    assert len(mundo.avisos) == 1 and app.textos is not None                            # uma lista estragada nao tira a que la estava
+    app._limpar_tudo()
+    assert app.textos is None and app._trabalho().textos is None and app.v_textos_x.get() == "" and j.l_textos.cget("text") == "—"
+
+
 def test_a_folha_picotada_vai_na_config_no_pedido_e_nos_guardados_e_a_pagina_de_teste_grava_se(mundo, tmp_path, monkeypatch):
     app, f, armazem = mundo.app, tmp_path / "teste.pdf", mundo.A.core.guardados_armazem
     monkeypatch.setattr(mundo.A.filedialog, "asksaveasfilename", lambda **k: str(f))

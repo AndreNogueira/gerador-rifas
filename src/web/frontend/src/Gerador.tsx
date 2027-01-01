@@ -1,5 +1,5 @@
 import { type RefObject, useEffect, useRef, useState } from "react";
-import type { Calculo, Campos, Sessao } from "./api";
+import type { Calculo, Campos, PreviaInfo, Sessao } from "./api";
 import { api, ErroApi, ErroRede } from "./api";
 import { ConviteComentario, jaConvidou } from "./Convite";
 import { CartaoAlgarismos, CartaoDestino, CartaoNumeros, CartaoTemplate } from "./cartoes";
@@ -51,7 +51,7 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
     tocou();
     if (await s.pedirPrevia(campos)) setPreviasPedidas((n) => n + 1);
   };
-  const tituloDaPrevia = s.sessao?.previa?.titulo ?? "";
+  const tituloDaPrevia = s.previa?.titulo ?? "";
   // biome-ignore lint/correctness/useExhaustiveDependencies: só quando a pessoa a pediu, nunca quando a página a refaz sozinha
   useEffect(() => {
     if (previasPedidas) mostrar(visor.current, tituloDaPrevia);
@@ -70,10 +70,10 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
 
   // A pré-visualização refaz-se sozinha quando muda algo que altera a página final (o template, os algarismos, o logótipo ou qualquer campo
   // da folha e dos números): ninguém tem de carregar em «Pré-visualizar» para ver como fica. Não corre a gerar nem com outro pedido em curso.
-  const { sessao, ocupado, pedirPrevia, previaDe } = s;
+  const { sessao, ocupado, pedirPrevia, previaDe, previa, lista } = s;
   const livre = !!sessao?.pronto && !a_gerar && ocupado === null;
-  const chaveCampos = chaveDaPrevia(campos);
-  const precisa = !!sessao && (sessao.previa === null || chaveCampos !== previaDe); // o que se vê já não é o que se pede
+  const chaveCampos = chaveDaPrevia(campos, lista);
+  const precisa = !!sessao && (previa === null || chaveCampos !== previaDe); // o que se vê já não é o que se pede
   const [vez] = useTentarDeNovo(s.erroPreviaPassageiro);
   const tentativa = JSON.stringify([
     vez,
@@ -83,7 +83,7 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
     sessao?.algarismos,
     sessao?.info,
     sessao?.logotipo,
-    sessao?.previa === null,
+    previa === null,
   ]);
   const ultimaTentativa = useRef("");
   // biome-ignore lint/correctness/useExhaustiveDependencies: `tentativa` resume os campos e a sessão; `campos` muda de identidade a cada render
@@ -153,6 +153,7 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
         <Visor
           seccao={visor}
           sessao={s.sessao}
+          previa={s.previa}
           erro={s.erroPrevia}
           expandido={expandido}
           aoAlternar={() => {
@@ -232,8 +233,13 @@ function Acoes({
   /** «Limpar tudo» só pergunta quando há alguma coisa a perder: um ficheiro, um trabalho ou um campo mudado. */
   const limparTudo = async () => {
     const mexido =
-      !!(sessao?.template.nome || sessao?.algarismos.nome || sessao?.logotipo || s.algarismosLembrados) ||
-      (Object.keys(PADRAO) as (keyof Campos)[]).some((k) => campos[k] !== PADRAO[k]);
+      !!(
+        sessao?.template.nome ||
+        sessao?.algarismos.nome ||
+        sessao?.logotipo ||
+        s.algarismosLembrados ||
+        s.lista
+      ) || (Object.keys(PADRAO) as (keyof Campos)[]).some((k) => campos[k] !== PADRAO[k]);
     if (mexido && !(await confirmar(t("web_confirmar_apagar"), t("limpar")))) return;
     await aoLimpar();
   };
@@ -273,6 +279,9 @@ function Acoes({
   const livre = !!sessao?.pronto && !a_gerar && s.ocupado === null;
   const tr = sessao?.trabalho;
   const progresso = tr?.total ? tr.feitas / tr.total : 0;
+  const comLista = s.lista !== null; // os PDFs vêm na resposta: não há trabalho no servidor a acompanhar
+  const aFazer = comLista && s.ocupado === "gerar";
+  const entrega = a_gerar ? null : s.entrega;
 
   return (
     <section className="cartao acoes" aria-label={t("gerar")}>
@@ -311,19 +320,22 @@ function Acoes({
       {a_gerar && (
         <progress ref={barra} value={progresso} max={1} data-testid="progresso" aria-label={t("gerar")} />
       )}
-      <p className={`estado cor-${tr?.cor ?? "suave"}`} data-testid="estado" role="status">
-        {tr?.texto ?? ""}
+      {aFazer && <progress data-testid="progresso" aria-label={t("gerar")} />}
+      <p
+        className={`estado cor-${comLista ? "suave" : (tr?.cor ?? "suave")}`}
+        data-testid="estado"
+        role="status"
+      >
+        {comLista && !a_gerar ? (aFazer ? t("est_a_gerar") : "") : (tr?.texto ?? "")}
       </p>
       {s.semLigacao && (
         <p role="alert" className="cor-aviso" data-testid="estado-rede">
           {t("web_erro_rede")}
         </p>
       )}
-      {tr?.entrega && !a_gerar && (
-        <Entrega caixa={entregaEl} entrega={tr.entrega} verso={campos.verso.trim() !== ""} />
-      )}
-      {tr?.entrega && !a_gerar && <Donativo url={donativoUrl} variante="cartao" />}
-      {tr?.entrega && !a_gerar && <Partilhar variante="cartao" />}
+      {entrega && <Entrega caixa={entregaEl} entrega={entrega} verso={campos.verso.trim() !== ""} />}
+      {entrega && <Donativo url={donativoUrl} variante="cartao" />}
+      {entrega && <Partilhar variante="cartao" />}
       {(s.registo.length > 0 || (sessao?.avisos.length ?? 0) > 0) && (
         <pre ref={registoEl} className="registo" data-testid="registo">
           {[...(sessao?.avisos ?? []), ...s.registo].join("\n")}
@@ -481,24 +493,22 @@ function sem_visor_de_pdf(): boolean {
 function Visor({
   seccao,
   sessao,
+  previa,
   erro,
   expandido,
   aoAlternar,
 }: {
   seccao: RefObject<HTMLElement | null>;
   sessao: Sessao | null;
+  previa: PreviaInfo | null;
   erro: string;
   expandido: boolean;
   aoAlternar: () => void;
 }) {
   const { t } = useI18n();
   // a pré-visualização se já a há; senão o template que se carregou; senão nada
-  const url = sessao?.previa?.url ?? (sessao?.tem_modelo ? sessao.modelo_url : "");
-  const titulo = sessao?.previa
-    ? sessao.previa.titulo
-    : sessao?.tem_modelo
-      ? t("template_titulo")
-      : t("previa_titulo");
+  const url = previa?.url ?? (sessao?.tem_modelo ? sessao.modelo_url : "");
+  const titulo = previa ? previa.titulo : sessao?.tem_modelo ? t("template_titulo") : t("previa_titulo");
   return (
     <section className="visor" aria-label={titulo} ref={seccao} tabIndex={-1}>
       <div className="visor-topo">
@@ -524,13 +534,14 @@ function Visor({
           {erro}
         </p>
       )}
-      {!erro && sessao?.previa?.aviso && (
+      {!erro && previa?.aviso && (
         <p role="status" className="suave" data-testid="previa-aviso">
-          {sessao.previa.aviso}
+          {previa.aviso}
         </p>
       )}
       {url ? (
-        sem_visor_de_pdf() ? (
+        sem_visor_de_pdf() || url.startsWith("blob:") ? (
+          // com uma lista de textos (#507) a pré-visualização já é uma imagem, que só esta página tem
           // browsers sem visor de PDF (Chrome do Android): uma imagem da 1.ª página; «Abrir noutra janela» continua a abrir o PDF
           <img
             key={url}
