@@ -64,6 +64,7 @@
 - **[Bingo kartları ve çekiliş](/cartoes-de-bingo):** 75 veya 90 sayılı ya da kelimeli, hepsi farklı kartlar tek bir PDF'te. Etkinlik günü sayıları sesli olarak tam ekranda çekin ve kazanan kartı kontrol edin. Para tutarı yoktur.
 - **Hazır perforeli kâğıtlar:** ölçüsüne göre biçimi seçin, test sayfasını yazdırın ve yazıcının kaymasını düzeltin: her bilet kendi kartına denk gelir.
 - **Çekiliş web sitenizde:** [çekilişte](/sorteio) “Web siteme ekle”, sonucu veya boş bir çekilişi derneğinizin sayfasında göstermek için HTML kodunu verir. Çerez kullanmaz ve hiçbir şey kaydetmez.
+- **Bilette barkod:** numara Code 128 olarak basılır, okuyucu sizin yerinize yazar; galeri tasarımlarında ve numaralı etiketlerde. Doğrulama QR kodunun yerini tutmaz.
 
 ### İyileştirildi
 - **Eğitim ve Yardım birleştirildi** tek bir bölümde.

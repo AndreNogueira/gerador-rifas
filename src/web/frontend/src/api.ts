@@ -31,6 +31,8 @@ export interface InfoTemplate {
   ultimo: string;
   digitos: number;
   tem_folha: boolean;
+  /** O modelo tem um sítio para o código de barras (desenhos da galeria e etiquetas numeradas). */
+  tem_barras?: boolean;
 }
 export interface PreviaInfo {
   n: number;
@@ -119,6 +121,8 @@ export interface Campos {
   qr_tamanho: string;
   /** O identificador da rifa que vai no código do QR («K7QM-2XWP», `identificador.ts`); vazio = sem identificador. */
   qr_id: string;
+  /** «1» = um código de barras Code 128 com o número (só modelos com sítio para ele: `InfoTemplate.tem_barras`). */
+  barras: string;
   /** «1» = o endereço do site no rodapé de cada rifa (só templates de uma rifa). */
   assinatura: string;
   /** O preço de cada bilhete, como a pessoa o escreveu: só para a conta do resumo. */
@@ -151,6 +155,7 @@ export interface GuardadoCampos {
   qr_posicao?: string;
   qr_tamanho?: string;
   qr_id?: string;
+  barras?: string;
   assinatura?: string;
   preco?: string;
 }
@@ -199,12 +204,16 @@ export interface PedidoNumeradas {
   titulo: string;
   texto: string;
   cor: string;
+  /** Deixar por baixo do número o sítio do código de barras. */
+  barras?: boolean;
 }
 
 /** A pré-visualização de uma etiqueta numerada e quantas cabem numa A4 (cabeçalho `X-Por-Folha`). */
 export interface PreviaNumeradas {
   imagem: Blob;
   porFolha: number;
+  /** Há sítio para o código de barras nesta etiqueta (cabeçalho `X-Barras`). */
+  cabemBarras: boolean;
 }
 
 /** Um dia do calendário de atividades (`core/calendario_atividades.py`): um dia da semana (0 = segunda … 6 = domingo) ou uma data `aaaa-mm-dd`.
@@ -711,15 +720,17 @@ export const api = {
   usarVales: (id: string, p: PedidoVale) => pedir<Sessao>("POST", `${s(id)}/vales`, { json: p }),
   etiquetasPrevia: async (p: PedidoNumeradas, sinal?: AbortSignal): Promise<PreviaNumeradas> => {
     let porFolha = 0;
+    let cabemBarras = false;
     const imagem = await pedir<Blob>("POST", "/api/etiquetas/previa.png", {
       json: p,
       bruto: true,
       sinal,
       aoResponder: (r) => {
         porFolha = Number.parseInt(r.headers.get("X-Por-Folha") ?? "0", 10) || 0;
+        cabemBarras = r.headers.get("X-Barras") === "1";
       },
     });
-    return { imagem, porFolha };
+    return { imagem, porFolha, cabemBarras };
   },
   /** «Usar estas etiquetas»: o servidor desenha o template da etiqueta e os algarismos na sessão. */
   usarEtiquetas: (id: string, p: PedidoNumeradas) => pedir<Sessao>("POST", `${s(id)}/etiquetas`, { json: p }),

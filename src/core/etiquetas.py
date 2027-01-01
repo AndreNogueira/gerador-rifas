@@ -20,6 +20,7 @@ import io
 from dataclasses import dataclass, field, replace
 from pathlib import Path
 
+from . import barras as codigo_de_barras
 from . import editor, galeria, letras, moeda as mod_moeda, precario, precario_catalogo as cat
 from .motor import MARGEM_MM, MM, PAPEIS, ErroRifas, InfoTemplate, Ret, disposicao_da_folha
 
@@ -284,6 +285,7 @@ class Numerada:
     titulo: str = ""
     texto: str = ""
     cor: str = COR_NUMERADA
+    barras: bool = False          # deixar por baixo do número o sítio do código de barras (`core/barras.py`)
 
     def tamanho_mm(self) -> tuple[float, float]:
         """(largura, altura) em mm: as do formato escolhido, ou as escritas quando é «livre»."""
@@ -359,6 +361,12 @@ def desenho_numerada(e: Numerada) -> editor.Desenho:
         topo = folga
     pilha = [(k, v) for k, v in (("titulo", titulo), ("numero", editor.NUMERO), ("texto", texto)) if v]
     disponivel = H - topo - folga
+    altura_barras = 0.0
+    if e.barras:                                                    # o código leva a sua altura antes de os textos repartirem o resto
+        altura_barras = max(codigo_de_barras.ALTURA_MIN + 1.0, min(codigo_de_barras.ALTURA_MAX, disponivel * 0.3))
+        if not codigo_de_barras.cabe(W - 2 * folga, altura_barras, codigo_de_barras.n_modulos(editor.NUMERO)) or altura_barras > disponivel / 2:
+            raise ErroRifas("err_barras_nao_cabe")
+        disponivel -= altura_barras + 1.0
     soma = sum(_PESOS[k] for k, _ in pilha)
     largura_util = W - 2 * folga
     tamanhos = []
@@ -370,6 +378,7 @@ def desenho_numerada(e: Numerada) -> editor.Desenho:
             tamanhos.append(_tamanho_que_cabe(v, k == "titulo", desejado, largura_util))
     total = sum(t * _ALTURA_LINHA for t in tamanhos)
     y = topo + (disponivel - total) / 2
+    zona_barras = None
     cores = {"titulo": cor_titulo, "numero": "#111111", "texto": "#444444"}
     for (k, v), tam in zip(pilha, tamanhos):
         linha = tam * _ALTURA_LINHA
@@ -379,7 +388,11 @@ def desenho_numerada(e: Numerada) -> editor.Desenho:
         else:
             elementos.append(dict(tipo="texto", x=W / 2, y=base, texto=v, tamanho=tam, negrito=k == "titulo", cor=cores[k], alinhamento="c"))
         y += linha
-    return editor.de_dict(dict(largura=W, altura=H, fundo="#ffffff", elementos=elementos), LIMITES_PT)
+        if k == "numero" and altura_barras:
+            zona_barras = (folga, y + 0.5, W - folga, y + 0.5 + altura_barras)
+            y += altura_barras + 1.0
+    d = editor.de_dict(dict(largura=W, altura=H, fundo="#ffffff", elementos=elementos), LIMITES_PT)
+    return replace(d, barras=zona_barras)
 
 
 def desenho_proprio(d: dict) -> editor.Desenho:
@@ -387,10 +400,19 @@ def desenho_proprio(d: dict) -> editor.Desenho:
     return editor.de_dict(d, LIMITES_PT)
 
 
-def criar_template_numerada(desenho: editor.Desenho) -> bytes:
+def cabem_barras(e: Numerada) -> bool:
+    """Há sítio para o código de barras nesta etiqueta, com estes textos? (a opção só se oferece se houver)"""
+    try:
+        desenho_numerada(replace(e, barras=True))
+    except ErroRifas:
+        return False
+    return True
+
+
+def criar_template_numerada(desenho: editor.Desenho, amostra: bool = False) -> bytes:
     """O PDF do template: a etiqueta com o número 0001, marcada pela TrimBox numa página com `FOLGA_PT` a mais à volta, para o motor das rifas
     a arrumar com o tamanho escolhido (e não só com o da tinta: num estilo «simples» a tinta não chega aos cantos) e encher a folha."""
-    return editor.criar_template(desenho, FOLGA_PT)
+    return editor.criar_template(desenho, FOLGA_PT, amostra)
 
 
 def criar_algarismos_numerada() -> bytes:
@@ -418,6 +440,20 @@ def numeradas_de_dict(d: dict) -> tuple[str, editor.Desenho]:
         raise ErroRifas("err_editor_limite", campo="etiqueta")
     if d.get("desenho") is not None:
         return "proprio", desenho_proprio(d["desenho"])
+    e = _numerada_de_dict(d)
+    return (e.formato if e.formato in FORMATOS_NUMERADAS else FORMATO_LIVRE), desenho_numerada(e)
+
+
+def previa_numerada(d: dict) -> tuple[editor.Desenho, bool]:
+    """(desenho, há sítio para o código de barras?) para a pré-visualização: sem sítio, desenha-se sem ele em vez de dar erro (a opção é que não se oferece)."""
+    if not isinstance(d, dict) or d.get("desenho") is not None:
+        return numeradas_de_dict(d)[1], False
+    e = _numerada_de_dict(d)
+    cabem = cabem_barras(e)
+    return desenho_numerada(e if cabem else replace(e, barras=False)), cabem
+
+
+def _numerada_de_dict(d: dict) -> Numerada:
     campos = {}
     for k in ("formato", "estilo", "titulo", "texto", "cor"):
         if k in d:
@@ -429,8 +465,11 @@ def numeradas_de_dict(d: dict) -> tuple[str, editor.Desenho]:
             if isinstance(d[k], bool) or not isinstance(d[k], (int, float)):
                 raise ErroRifas("err_editor_limite", campo=k)
             campos[k] = float(d[k])
-    e = Numerada(**campos)
-    return (e.formato if e.formato in FORMATOS_NUMERADAS else FORMATO_LIVRE), desenho_numerada(e)
+    if "barras" in d:
+        if not isinstance(d["barras"], bool):
+            raise ErroRifas("err_editor_limite", campo="barras")
+        campos["barras"] = d["barras"]
+    return Numerada(**campos)
 
 
 def ler_mm(texto: str) -> float:
@@ -441,7 +480,7 @@ def ler_mm(texto: str) -> float:
         return 0.0
 
 
-def numerada_de_campos(formato: str, largura: str, altura: str, estilo: str, titulo: str, texto: str, cor: str) -> Numerada:
+def numerada_de_campos(formato: str, largura: str, altura: str, estilo: str, titulo: str, texto: str, cor: str, barras: bool = False) -> Numerada:
     """A etiqueta dos campos de texto da app Windows (os mesmos do site): só com o formato «livre» contam a largura e a altura."""
     livre = formato == FORMATO_LIVRE
-    return Numerada(formato, ler_mm(largura) if livre else 0.0, ler_mm(altura) if livre else 0.0, estilo, titulo, texto, (cor or "").lower())
+    return Numerada(formato, ler_mm(largura) if livre else 0.0, ler_mm(altura) if livre else 0.0, estilo, titulo, texto, (cor or "").lower(), barras)

@@ -134,6 +134,10 @@ FUNCIONALIDADES = (
     # topico `tut_f_picotadas_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados (docs/ASSETS.md: precisa da chave do bucket).
     # Ao gravar: Funcionalidade("picotadas", PLATAFORMAS, "web_picotada", ("c1_titulo", "web_picotada")) - ou so ("web",) enquanto faltar o de
     # Windows -, a cena de docs/PENDENTE.md em e2e/videos.spec.ts e `cena_picotadas` em CENAS (app/testes/fazer_videos_windows.py).
+    # #506: o codigo de barras Code 128 existe no site (passo «Template»/opcoes, so com um desenho da galeria ou etiquetas numeradas) e na app Windows
+    # (menu «Extras», `app/extras.py::Opcoes` e «Etiquetas numeradas»), com o topico `tut_f_barras_*` ja nas 22 linguas, mas so entra aqui com os videos
+    # gravados E publicados, como a cartela. Ao gravar: Funcionalidade("barras", PLATAFORMAS, "web_barras", ("win_m_extras", "win_opcoes")) - ou so
+    # ("web",) enquanto faltar o de Windows -, a cena de docs/PENDENTE.md em e2e/videos.spec.ts e `cena_barras` em CENAS (app/testes/fazer_videos_windows.py).
     # #503: contar de N em N e sufixo existem no site (passo «Numeros») e na app Windows (menu «Extras», `app/extras.py::Opcoes`), com o topico
     # `tut_f_passo_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados (docs/ASSETS.md: precisa da chave do bucket).
     # Ao gravar: Funcionalidade("passo", PLATAFORMAS, "web_passo", ("win_m_extras", "win_opcoes")) - ou so ("web",) enquanto faltar o de

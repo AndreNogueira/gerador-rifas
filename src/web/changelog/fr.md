@@ -64,6 +64,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **[Cartes de bingo et tirage](/cartoes-de-bingo) :** cartes de 75 ou 90 numéros, ou avec des mots, toutes différentes et en un seul PDF. Le jour venu, tirez les numéros en plein écran, avec la voix, et vérifiez la carte gagnante. Sans sommes d'argent.
 - **Feuilles prédécoupées :** choisissez le format par ses dimensions, imprimez la page de test et corrigez le décalage de l’imprimante : chaque billet tombe sur sa carte.
 - **Le tirage sur votre site :** dans le [tirage](/sorteio), « Mettre sur mon site » donne le code HTML pour afficher le résultat, ou un tirage vierge, sur la page de votre association. Sans cookies et sans rien enregistrer.
+- **Code-barres sur le billet :** le numéro en Code 128, pour qu'un lecteur le saisisse à votre place, sur les modèles de la galerie et les étiquettes numérotées. Il ne remplace pas le QR de vérification.
 
 ### Amélioré
 - **Tutoriel et Aide unifiés** en une seule section.

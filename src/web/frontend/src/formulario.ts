@@ -47,6 +47,7 @@ export const PADRAO: Campos = {
   qr_posicao: "",
   qr_tamanho: "28",
   qr_id: "",
+  barras: "",
   assinatura: "",
   preco: "",
 };
@@ -129,6 +130,7 @@ const NA_LIGACAO = {
   cn: "cor_numeros",
   qr: "qr",
   qi: "qr_id",
+  cb: "barras",
 } as const satisfies Record<string, keyof Campos>;
 
 /** A ligação (`/?de=1&ate=100&…`) que repõe estes valores noutro browser. `base` = o endereço do site, com barra final. */
@@ -180,6 +182,7 @@ export function camposDaLigacao(pesquisa: string, ancora = ""): Partial<Campos> 
     const qi = p.get("qi"); // a mesma rifa leva o mesmo identificador; uma ligação antiga não o traz e fica sem ele
     if (qi && identificadorValido(qi)) saida.qr_id = qi;
   }
+  if (p.get("cb") === "1") saida.barras = "1";
   const cn = p.get("cn");
   if (cn && /^#[0-9A-Fa-f]{6}$/.test(cn)) saida.cor_numeros = cn.toUpperCase();
   const nome = p.get("nome");

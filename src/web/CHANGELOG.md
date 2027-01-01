@@ -66,6 +66,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **[Cartões de bingo e sorteador](/cartoes-de-bingo):** cartões de 75 ou 90 números, ou com palavras, todos diferentes e num só PDF. No dia, tire os números em ecrã inteiro, com voz, e confira o cartão de quem ganhou. Sem valores em dinheiro.
 - **Folhas já picotadas:** escolha o formato pelas medidas, imprima a página de teste e acerte o desvio da impressora: cada rifa cai no seu cartão.
 - **Sorteio no seu site:** no [sorteio](/sorteio), «Pôr no meu site» dá o código HTML para mostrar o resultado, ou um sorteio por preencher, na página da sua associação. Não usa cookies nem guarda nada.
+- **Código de barras no bilhete:** o número em Code 128, para um leitor o escrever por si, nos desenhos da galeria e nas etiquetas numeradas. Não substitui o QR de verificação.
 
 ### Melhorado
 - **Tutorial e Ajuda unificados** numa só secção coerente, mais fácil de navegar.

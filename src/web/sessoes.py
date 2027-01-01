@@ -257,7 +257,7 @@ def vista(s: SessaoEstado, lg: str, pasta: Path, desde: int = 0) -> Sessao:
     return Sessao(
         sessao=s.id, template=tpl, algarismos=alg,
         info=InfoTemplate(n_campos=info.n_campos, primeiro=info.primeiro, ultimo=info.ultimo, digitos=len(info.primeiro),
-                          tem_folha=escolha_folha.tem_folha(info)) if info is not None else None,
+                          tem_folha=escolha_folha.tem_folha(info), tem_barras=core.lugares.tem_barras(info)) if info is not None else None,
         pronto=s.analise is not None and s.analise[0] == "ok",
         tem_modelo=tem_modelo, modelo_url=f"/api/sessoes/{s.id}/modelo.pdf" if tem_modelo else "",
         previa=PreviaInfo(n=s.previa_n, titulo=i18n.traduzir(s.previa_titulo[0], lg, **s.previa_titulo[1]),
@@ -306,6 +306,8 @@ def calcular(info, c: Campos, lg: str) -> Calculo:
                 texto, aviso, campo = i18n.traduzir("web_demasiados", lg, max=config.max_numeros()), True, "fim"
             else:
                 core.verso.verificar(tr_.verso, info)                   # um texto que nao cabe ou sem letra avisa-se logo
+                if c.barras == "1" and info is not None and core.lugares.tem_barras(info) and not core.lugares.barras_cabem(info, tr_):
+                    texto, aviso, campo = i18n.traduzir("err_barras_nao_cabe", lg), True, "barras"
             if not campo and com_qr and core.series.contar(tr_) > config.max_numeros_qr():
                 texto, aviso, campo = i18n.traduzir("web_demasiados", lg, max=config.max_numeros_qr()), True, "fim"
             resumo = Resumo(texto=texto, aviso=aviso, max_ativo=c.modo == "varios", campo=campo)

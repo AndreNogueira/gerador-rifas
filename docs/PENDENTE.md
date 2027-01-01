@@ -26,6 +26,8 @@ a fase:
 | Vídeos do **texto no verso do bilhete** (#504), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (o tópico `tut_f_verso_*` já está traduzido); a caixa «Texto do verso» de `app/extras.py::Opcoes` falta provar num Windows com ecrã (`teste_extras.py`) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_verso` em `fazer_videos_windows.py` e a do site mais abaixo | #504 |
 | Vídeos das **folhas já picotadas** (#505), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (o tópico `tut_f_picotadas_*` já está traduzido); a lista, o desvio e o botão «Página de teste» na app Windows falta prová-los num Windows com ecrã (`teste_extras.py`) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_picotadas` em `fazer_videos_windows.py` e a do site mais abaixo | #505 |
 | **Prova em papel** das folhas picotadas (#505): imprimir a página de teste e um lote numa folha de cada formato, confirmar o desvio na frente e no verso | **pelo dono**: precisa de impressora e das folhas | #505 |
+| Vídeos do **código de barras no bilhete** (#506), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (o tópico `tut_f_barras_*` já está traduzido); a caixa de «Extras → Opções» e a das etiquetas numeradas na app Windows falta prová-las num Windows com ecrã (`teste_extras.py`) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_barras` em `fazer_videos_windows.py` e a do site mais abaixo | #506 |
+| **Prova com um leitor a sério** do código de barras (#506): imprimir a 100 % um bilhete de cada tamanho da galeria e uma etiqueta 38×20 e lê-los com o leitor da festa ou um telemóvel (a leitura foi provada só sobre o PDF rasterizado) | **pelo dono**: precisa de impressora e leitor | #506 |
 | Vídeos de **numerar de 2 em 2 e sufixo** (#503), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (sem ele o tópico, já traduzido, não aparece no tutorial) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_passo` em `fazer_videos_windows.py` e a do site mais abaixo | #503 |
 | Vídeo do **quadro de números** (#502), só do site, e o registo `quadro` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #502 |
 | Vídeo do **comprovativo do bilhete em imagem** (#508), só do site, e o registo `comprovativo` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está no fim deste documento. Na app Windows não existe (a mensagem para o comprador, B11.7, também não) | #508 |
@@ -494,6 +496,26 @@ Entra na lista `CENAS`, depois da de sortear nomes, no mesmo commit que os víde
       await legenda(page, T("É isto que aparece no seu site", "This is what appears on your website"), 2400);
       await ir(page, page.getByTestId("incorporado-conferir"));
       await legenda(page, T("Qualquer pessoa pode confirmar o resultado", "Anyone can check the result"), 2400);
+    },
+  },
+```
+
+## Cena do vídeo do código de barras (#506), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS`, no mesmo commit que os vídeos `web_barras_pt.mp4`/`web_barras_en.mp4` e que a `Funcionalidade("barras", …)`, pela mesma razão que a da cartela.
+
+```ts
+  {
+    id: "barras",
+    rodar: async (page, T) => {
+      await legenda(page, T("Código de barras no bilhete", "Barcode on the ticket"));
+      await clicar(page, page.getByTestId("galeria").locator("summary"));
+      await clicar(page, page.getByTestId("galeria-usar"));
+      await expect(page.getByTestId("barras")).toBeVisible();
+      await clicar(page, page.getByTestId("barras"));
+      await legenda(page, T("Um leitor escreve o número por si. Não é o QR", "A scanner types the number for you. Not the QR code"), 2600);
+      await clicar(page, page.getByTestId("previa"));
+      await legenda(page, T("Imprima a 100 %", "Print at 100%"), 3600);
     },
   },
 ```

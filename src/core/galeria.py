@@ -13,6 +13,7 @@ import unicodedata
 from dataclasses import dataclass
 from pathlib import Path
 
+from . import barras as codigo_de_barras
 from . import galeria_enfeites, galeria_textos, i18n, letras, lugares, pdftexto
 from .motor import PADRAO_EXEMPLO, ErroRifas
 
@@ -431,15 +432,18 @@ def _rifa(c, d: Desenho, x: float, yb: float, w: float, h: float, textos: Textos
     c.setFillColorRGB(0.15, 0.15, 0.15)
     premios = [p for p in textos.premios if p.strip()]
     tam, dispostos = _dispor_premios(premios, w - 148 - 12 - bx + x)   # a largura que ha para os premios
+    direita = bx                                                       # ate onde vai o texto, para saber o que fica livre (codigo de barras)
     for linha, f, dx, dy in dispostos:
         c.setFont(f, tam)
         c.drawString(bx + dx, yb + dy, linha)
+        direita = max(direita, bx + dx + _largura(linha, f, tam))
     if textos.data.strip():
         f = letras.fonte(textos.data, True)
         tam = _ajustar(textos.data, f, 10.5, w - 148 - 12 - bx + x, 7)
         c.setFillColorRGB(*d.principal)
         c.setFont(f, tam)
         c.drawString(bx, yb + 14, textos.data)
+        direita = max(direita, bx + _largura(textos.data, f, tam))
     # o numero na parte principal (caixa) e os campos a preencher
     ex = x + w - 148
     c.setFillColorRGB(0.35, 0.35, 0.35)
@@ -466,7 +470,17 @@ def _rifa(c, d: Desenho, x: float, yb: float, w: float, h: float, textos: Textos
     zonas = [_zona_do_talao(x, yb, h, TALAO)]
     if not textos.preco.strip() and not textos.autorizacao.strip():          # o canto de baixo a direita esta vazio, por baixo de «Tel.:»
         zonas += [("logo", (ex - 6, yb + 10, ex + 122, yb + h - 103)), ("qr", (ex - 6, yb + 10, ex + 36, yb + h - 103))]
+    # o codigo de barras: a direita dos premios e da data (livre com premios curtos) ou, sem preco nem autorizacao, por baixo de «Tel.:»
+    zonas += _zonas_de_barras((direita + 10, yb + 14, ex - 10, yb + 58))
+    if not textos.preco.strip() and not textos.autorizacao.strip():
+        zonas += _zonas_de_barras((ex - 6, yb + 12, ex + 122, yb + 47))
     return [*zonas, _zona_do_icone(bx, yb, h, 42, yb + max((dy for *_, dy in dispostos), default=0.0) + tam * 0.78)]
+
+
+def _zonas_de_barras(ret: tuple) -> list:
+    """A zona do codigo de barras, so se la couber o de um numero curto («0001»): senao nao se oferece."""
+    x0, y0, x1, y1 = ret
+    return [("barras", ret)] if codigo_de_barras.cabe(x1 - x0, y1 - y0, codigo_de_barras.n_modulos("0001")) else []
 
 
 def _nao_cabe() -> ErroRifas:
@@ -603,13 +617,17 @@ def _rifa_estreita(c, d: Desenho, x: float, yb: float, w: float, h: float, texto
     if tam < LETRA_MIN:
         raise _nao_cabe()
     c.setFillColorRGB(0.15, 0.15, 0.15)
+    direita = bx
     for linha, f, dx, py in dispostos:
         c.setFont(f, tam)
         c.drawString(bx + dx, py, linha)
+        direita = max(direita, bx + dx + _largura(linha, f, tam))
     c.restoreState()
     zonas = [_zona_do_talao(x, yb, h, TALAO_ESTREITO)]
     if not textos.preco.strip():                                       # ao lado do numero, onde iria o preco
         zonas.append(("logo", (bx + 118, y - 1, bx + largura, y + alto + 1)))
+        zonas += _zonas_de_barras((bx + 118, y - 1, bx + largura, y + alto + 1))          # ao lado do numero
+    zonas += _zonas_de_barras((direita + 8, y + alto + 4, bx + largura, premios_cima))    # ou a direita dos premios
     return [*zonas, _zona_do_icone(bx, yb, h, 40.5, premios_cima + tam * 0.78)]
 
 

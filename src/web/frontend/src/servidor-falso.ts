@@ -261,6 +261,9 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_qr_tamanho: "Tamanho do QR",
     web_qr_id: "Identificador da rifa",
     web_qr_id_novo: "Criar outro",
+    web_barras: "Código de barras com o número",
+    web_barras_dica:
+      "Um leitor escreve o número do bilhete por si. Não é o QR: não leva endereço nem prova que o bilhete é verdadeiro.",
     web_qr_id_dica:
       "Distingue a sua rifa de outras com o mesmo nome. Aparece na página que o QR abre: divulgue-o, para quem compra o poder comparar. Guarde-o: para reimprimir a mesma rifa tem de usar o mesmo. Se já imprimiu a rifa sem identificador, deixe este campo vazio.",
     web_assinatura: "Mostrar o endereço do site no rodapé do bilhete",
@@ -907,6 +910,7 @@ export const CAMPOS_PADRAO: Campos = {
   qr_posicao: "",
   qr_tamanho: "28",
   qr_id: "",
+  barras: "",
   assinatura: "",
   preco: "",
 };
@@ -962,6 +966,8 @@ export class ServidorFalso {
   valesErro = "";
   /** Se preenchido, as etiquetas numeradas respondem 422 com este texto (pré-visualização e «usar»). */
   numeradasErro = "";
+  /** A etiqueta em pré-visualização tem sítio para o código de barras (`X-Barras`). */
+  cabemBarras = false;
   /** Se preenchido, o calendário de atividades responde 422 com este texto (pré-visualização e PDF). */
   calendarioErro = "";
   /** Se preenchido, o cartaz responde 422 com este texto (pré-visualização, PDF e PNG). */
@@ -1133,7 +1139,10 @@ export class ServidorFalso {
     if (url === "/api/etiquetas/previa.png") {
       if (this.numeradasErro) return this.responder({ detail: this.numeradasErro, tipo: "aviso" }, 422);
       return Promise.resolve(
-        new Response(new Blob(["png"]), { status: 200, headers: { "X-Por-Folha": "24" } }),
+        new Response(new Blob(["png"]), {
+          status: 200,
+          headers: { "X-Por-Folha": "24", "X-Barras": this.cabemBarras ? "1" : "0" },
+        }),
       );
     }
     if (url === "/api/calendario/previa.png" || url === "/api/calendario/pdf") {
@@ -1588,7 +1597,14 @@ export class ServidorFalso {
           texto: "✔ letra Vera",
           detalhe: "",
         },
-        info: { n_campos: 1, primeiro: "0001", ultimo: "0001", digitos: 4, tem_folha: true },
+        info: {
+          n_campos: 1,
+          primeiro: "0001",
+          ultimo: "0001",
+          digitos: 4,
+          tem_folha: true,
+          tem_barras: (corpo as { barras?: boolean } | undefined)?.barras === true,
+        },
       };
       this.sessoes.set(id, novo);
       return this.responder(novo);

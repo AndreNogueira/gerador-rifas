@@ -1088,4 +1088,9 @@ T = {
     "web_site_conferir": "Periksa undian ini",
     "tut_f_sorteio_site_t": "Memasang undian di situs Anda",
     "tut_f_sorteio_site_b": "Di undian, buka “Pasang di situs saya”, salin kode HTML, lalu tempel di halaman situs Anda. Jika undian sudah dilakukan, nomor yang keluar dan tautan untuk memeriksanya akan tampil di sana. Jika belum, yang tampil adalah undian kosong yang bisa dipakai setiap pengunjung. Tidak memakai cookie dan tidak menyimpan apa pun di perangkat pengunjung. {onde}",
+    "web_barras": "Kode batang berisi nomor",
+    "web_barras_dica": "Pemindai mengetikkan nomor tiket untuk Anda. Ini bukan kode QR: tidak berisi alamat dan tidak membuktikan tiket asli.",
+    "err_barras_nao_cabe": "Kode batang tidak muat di tiket ini. Pakai tiket lebih besar, awalan lebih pendek, sudut lain untuk logo atau QR, atau matikan.",
+    "tut_f_barras_t": "Kode batang di tiket",
+    "tut_f_barras_b": "Punya pemindai di pintu masuk atau bar? Nyalakan “Kode batang berisi nomor” dan pemindai mengetikkan nomor tiket untuk Anda. Tersedia pada desain galeri dan label bernomor (centang saat membuat label). Kode QR berbeda: ia membuka halaman yang memastikan tiket dibuat oleh layanan ini. Cetak 100%. {onde}",
 }

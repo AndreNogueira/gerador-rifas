@@ -127,6 +127,23 @@ export function MarcaPropria({
             />
             {t("web_assinatura")}
           </label>
+          {sessao.info.tem_barras && (
+            <>
+              <label className="opcao">
+                <input
+                  type="checkbox"
+                  checked={campos.barras === "1"}
+                  onChange={(e) => mudar("barras", e.target.checked ? "1" : "")}
+                  aria-describedby="barras-dica"
+                  data-testid="barras"
+                />
+                {t("web_barras")}
+              </label>
+              <p className="suave dica" id="barras-dica">
+                {t("web_barras_dica")}
+              </p>
+            </>
+          )}
           {temQr && (
             <>
               <label className="opcao">

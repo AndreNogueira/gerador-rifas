@@ -64,6 +64,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **[Cartones de bingo y sorteador](/cartoes-de-bingo):** cartones de 75 o 90 números, o con palabras, todos distintos y en un solo PDF. El día de la fiesta, saque los números a pantalla completa, con voz, y compruebe el cartón ganador. Sin cantidades de dinero.
 - **Hojas precortadas:** elija el formato por sus medidas, imprima la página de prueba y corrija el desvío de la impresora: cada boleto cae en su tarjeta.
 - **El sorteo en su sitio web:** en el [sorteo](/sorteio), «Ponerlo en mi sitio web» da el código HTML para mostrar el resultado, o un sorteo sin rellenar, en la página de su asociación. No usa cookies ni guarda nada.
+- **Código de barras en el boleto:** el número en Code 128, para que un lector lo escriba por usted, en los diseños de la galería y en las etiquetas numeradas. No sustituye al QR de verificación.
 
 ### Mejorado
 - **Tutorial y Ayuda unificados** en una sola sección.

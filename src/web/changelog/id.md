@@ -64,6 +64,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **[Kartu bingo dan pengundi](/cartoes-de-bingo):** kartu dengan 75 atau 90 angka, atau kata, semuanya berbeda dalam satu PDF. Pada hari acara, undi nomor di layar penuh, dengan suara, dan periksa kartu pemenang. Tanpa nominal uang.
 - **Kertas perforasi:** pilih format menurut ukurannya, cetak halaman uji, lalu koreksi geseran printer: setiap tiket jatuh di kartunya.
 - **Undian di situs Anda:** di [undian](/sorteio), “Pasang di situs saya” memberi kode HTML untuk menampilkan hasil, atau undian kosong, di halaman organisasi Anda. Tanpa cookie dan tanpa menyimpan apa pun.
+- **Kode batang di tiket:** nomor dalam Code 128, diketikkan pemindai untuk Anda, pada desain galeri dan label bernomor. Ini tidak menggantikan kode QR verifikasi.
 
 ### Ditingkatkan
 - **Tutorial dan Bantuan disatukan** menjadi satu bagian.

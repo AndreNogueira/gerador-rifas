@@ -1088,4 +1088,9 @@ T = {
     "web_site_conferir": "Comprova aquest sorteig",
     "tut_f_sorteio_site_t": "Posar el sorteig al vostre web",
     "tut_f_sorteio_site_b": "Al sorteig, obriu «Posa'l al meu web», copieu el codi HTML i enganxeu-lo en una pàgina del vostre web. Si ja heu sortejat, hi surten els números i un enllaç per comprovar-los. Si no, hi surt un sorteig per omplir, que cada visitant pot fer servir. No fa servir galetes ni desa res al dispositiu de qui el veu. {onde}",
+    "web_barras": "Codi de barres amb el número",
+    "web_barras_dica": "Un lector escriu el número de la butlleta per vostè. No és el QR: no porta cap adreça ni prova que la butlleta sigui autèntica.",
+    "err_barras_nao_cabe": "El codi de barres no cap en aquesta butlleta. Feu servir una butlleta més gran, un prefix més curt, un altre cantó per al logotip o el QR, o desactiveu-lo.",
+    "tut_f_barras_t": "Codi de barres a la butlleta",
+    "tut_f_barras_b": "Teniu un lector a l'entrada o a la barra? Activeu «Codi de barres amb el número» i el lector escriurà el número de la butlleta per vosaltres. Hi és als dissenys de la galeria i a les etiquetes numerades (marqueu-lo en crear l'etiqueta). El QR és una altra cosa: obre una pàgina que confirma que la butlleta ha sortit d'aquest servei. Imprimiu al 100 %. {onde}",
 }

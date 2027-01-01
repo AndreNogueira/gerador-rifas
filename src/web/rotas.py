@@ -555,6 +555,11 @@ def _qr_from_fields(c: Campos, request: Request, lg: str) -> tuple | None:
     return (seo.url_publica(request), chave, core.qr.evento_limpo(c.nome), posicao, tamanho, identificador)
 
 
+def _com_barras(s: SessaoEstado, c: Campos) -> bool:
+    """O codigo de barras so se faz se foi pedido e o modelo tem sitio para ele: um «1» que ficou de outro modelo ignora-se."""
+    return c.barras == "1" and s.info is not None and core.lugares.tem_barras(s.info)
+
+
 def _assinatura_from_fields(c: Campos, request: Request) -> str:
     """O endereco do site para o rodape do bilhete (so quando o utilizador liga a caixa; docs/CRESCIMENTO.md)."""
     if c.assinatura != "1":
@@ -576,6 +581,8 @@ def _validate(s: SessaoEstado, c: Campos, lg: str, pasta: Path, geracao: bool) -
                 core.series.validar_extras(tr)                   # p. ex. os saltos comem o intervalo todo: nao ha nada a desenhar
             disp, _ = folha_dos_campos(s.info, c)
             core.verso.verificar(tr.verso, s.info)
+            if _com_barras(s, c) and not core.lugares.barras_cabem(s.info, tr):
+                raise core.ErroRifas("err_barras_nao_cabe")
             if geracao:
                 if not tr.nome:
                     raise core.ErroRifas("err_nome")
@@ -604,7 +611,7 @@ async def preview(id_: str, campos: Campos, request: Request, serv: Servico = De
                                tr.inicio, tr.fim, tr.digitos, tr.prefixos[0] if tr.prefixos else "", core.series.cor_da_serie(tr, 0) or tr.cor_numeros, tr.saltar, campos.marcas == "1",
                                campos.logo_posicao, campos.logo_tamanho, qr, _assinatura_from_fields(campos, request),
                                tr.por_pilha, tr.por_ficheiro, tr.passo, tr.sufixo, tr.verso,
-                               (campos.picotada, campos.desvio_x, campos.desvio_y), tr.prefixos)
+                               (campos.picotada, campos.desvio_x, campos.desvio_y), _com_barras(s, campos), tr.prefixos)
     if r[0] != "ok":
         serv.metricas.evento("previa", r[0], v1=(time.perf_counter() - t0) * 1000)
         _raise_error(r, lg)
@@ -683,7 +690,7 @@ def generation_arguments(pasta: Path, s: SessaoEstado, campos: Campos, tr: core.
     return (str(pasta), s.tpl_nome, s.alg_nome, tr.nome, tr.inicio, tr.fim, tr.por_ficheiro, tr.digitos, campos.papel, campos.margem,
             campos.porfolha, tr.prefixos, tr.saltar, tr.cor_por_serie, campos.marcas == "1", campos.logo_posicao, campos.logo_tamanho,
             tr.cor_numeros, qr, assinatura, tr.por_pilha, tr.passo, tr.sufixo, tr.verso,
-            (campos.picotada, campos.desvio_x, campos.desvio_y))
+            (campos.picotada, campos.desvio_x, campos.desvio_y), _com_barras(s, campos))
 
 
 @router.post("/{id_}/gerar", response_model=Sessao, status_code=202, dependencies=[Depends(heavy)])

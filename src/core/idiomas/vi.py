@@ -1088,4 +1088,9 @@ T = {
     "web_site_conferir": "Kiểm tra lần bốc thăm này",
     "tut_f_sorteio_site_t": "Đưa bốc thăm lên trang web của bạn",
     "tut_f_sorteio_site_b": "Trong phần bốc thăm, mở “Đưa lên trang web của tôi”, sao chép mã HTML rồi dán vào một trang trên trang web của bạn. Nếu đã bốc thăm, ở đó sẽ hiện các số trúng và liên kết để kiểm tra. Nếu chưa, sẽ hiện một lần bốc thăm trống mà mỗi khách truy cập đều dùng được. Không dùng cookie và không lưu gì trên thiết bị của người xem. {onde}",
+    "web_barras": "Mã vạch kèm số",
+    "web_barras_dica": "Máy quét sẽ gõ số vé giúp bạn. Đây không phải mã QR: không chứa địa chỉ và không chứng minh vé là thật.",
+    "err_barras_nao_cabe": "Mã vạch không vừa vé này. Hãy dùng vé lớn hơn, tiền tố ngắn hơn, góc khác cho logo hoặc mã QR, hoặc tắt mã vạch.",
+    "tut_f_barras_t": "Mã vạch trên vé",
+    "tut_f_barras_b": "Bạn có máy quét ở cửa vào hoặc quầy bar? Bật “Mã vạch kèm số” và máy quét sẽ gõ số vé giúp bạn. Có ở các mẫu trong thư viện và nhãn đánh số (đánh dấu khi tạo nhãn). Mã QR thì khác: nó mở một trang xác nhận vé do dịch vụ này tạo ra. In ở 100%. {onde}",
 }

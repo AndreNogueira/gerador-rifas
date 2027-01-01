@@ -64,6 +64,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **[Bingo karty a losování](/cartoes-de-bingo):** karty se 75 nebo 90 čísly či se slovy, každá jiná, v jednom PDF. V den akce losujte na celé obrazovce, s hlasem, a zkontrolujte výherní kartu. Bez peněžních částek.
 - **Předperforované archy:** vyberte formát podle rozměrů, vytiskněte zkušební stránku a opravte posun tiskárny: každý los padne na svou kartu.
 - **Losování na vašem webu:** v [losování](/sorteio) získáte pod „Vložit na můj web“ HTML kód, který ukáže výsledek nebo prázdné losování na stránce vašeho spolku. Nepoužívá cookies a nic neukládá.
+- **Čárový kód na losu:** číslo v Code 128, které čtečka zapíše za vás, na návrzích z galerie a číslovaných štítcích. Nenahrazuje ověřovací QR kód.
 
 ### Vylepšeno
 - **Tutoriál a Nápověda sloučeny** do jedné sekce.

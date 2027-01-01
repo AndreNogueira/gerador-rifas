@@ -34,6 +34,7 @@ from pypdf import PdfReader, PdfWriter
 from pypdf.generic import (ArrayObject, DecodedStreamObject, DictionaryObject, FloatObject,
                            IndirectObject, NameObject, NumberObject, RectangleObject)
 
+from . import barras as codigo_de_barras
 from . import lugares, pdftexto
 from .i18n import msg, t, traduzir
 
@@ -1113,7 +1114,7 @@ class Documento:
     """Um PDF de saida: o fundo (template sem numeros) e guardado uma so vez como Form XObject e cada
     pagina so tem a referencia a ele + os numeros."""
 
-    def __init__(self, prep: Preparado, marca=None, qr=None, assinatura: str = "", prefixos: tuple = (), sufixo: str = "", verso=None):
+    def __init__(self, prep: Preparado, marca=None, qr=None, assinatura: str = "", prefixos: tuple = (), sufixo: str = "", verso=None, barras: int = 0):
         self.sufixo = sufixo                # o mesmo em todos os bilhetes (series.py)
         self.verso = verso                  # `VersoPronto` ou None
         self._versos: dict = {}             # bilhetes na folha -> o conteudo do verso dela, igual em todas as folhas cheias
@@ -1147,7 +1148,13 @@ class Documento:
         self.marcas = self._ops_marcas()
         self.qr = qr if self.disp is not None else None
         marca = marca if self.disp is not None else None
-        lugar_logo, self.lugar_qr = lugares.lugares(self.info, bbox, marca, self.qr, prefixos, sufixo)
+        # `barras` e o numero de modulos do codigo mais comprido do pedido (`barras.modulos_do_pedido`); 0 = sem codigo de barras
+        self.lugar_barras = None
+        if barras:
+            if self.disp is None or (lugar := lugares.lugar_barras(self.info, bbox, barras, marca, self.qr, prefixos, sufixo)) is None:
+                raise ErroRifas("err_barras_nao_cabe")
+            self.lugar_barras, self.modulo_barras = lugar, (lugar[2] - lugar[0]) / barras
+        lugar_logo, self.lugar_qr = lugares.lugares(self.info, bbox, marca, self.qr, prefixos, sufixo, self.lugar_barras)
         self.logo = self._logotipo(marca, lugar_logo) if marca is not None else ""
         self.assinatura_ops = self._assinatura(assinatura) if self.disp is not None and assinatura else ""
 
@@ -1200,6 +1207,10 @@ class Documento:
         from . import qr as modulo_qr
         x, y, x1, _y1 = self.lugar_qr
         return modulo_qr.ops_pdf(modulo_qr.modulos(modulo_qr.url(self.qr, prefixo.strip(), num + self.sufixo)), x, y, x1 - x)
+
+    def _ops_barras(self, prefixo: str, num: str) -> str:
+        """O codigo de barras deste bilhete, com o numero tal como vai impresso, no sitio reservado (coordenadas do template, dentro do q...Q da rifa)."""
+        return codigo_de_barras.ops_pdf(prefixo + num + self.sufixo, self.lugar_barras, self.modulo_barras)
 
     def _ops_marcas(self) -> str:
         """Marcas de corte (tracos curtos pretos) a prolongar cada linha de corte: nas margens da folha (como sempre)
@@ -1285,7 +1296,8 @@ class Documento:
                 x, y, rot = self.disp.posicoes[i]
                 ops = "".join(self._escrever(s, num, prefixo, cor) for s in slots1)
                 qr = self._ops_qr(prefixo, num) if self.qr is not None else ""
-                partes.append(f"q {self._matriz_rifa(x, y, rot)} cm /Bg Do\n{self.logo}{qr}{ops}{self.assinatura_ops}Q\n")
+                barras = self._ops_barras(prefixo, num) if self.lugar_barras is not None else ""
+                partes.append(f"q {self._matriz_rifa(x, y, rot)} cm /Bg Do\n{self.logo}{qr}{barras}{ops}{self.assinatura_ops}Q\n")
             conteudo = "".join(partes) + self.marcas
         else:
             ops = []
@@ -1357,6 +1369,7 @@ class Trabalho:
     assinatura: str = ""                # endereco do site no rodape de cada rifa, se nao vazio (so em modo folha; M.crescimento)
     por_pilha: bool = False             # ordem dos numeros: False = folha a folha; True = cada posicao da folha desce por todas as folhas do ficheiro
     verso: str = ""                     # texto do verso de cada bilhete (`verso.limpo`): depois de cada folha vem a do verso. Conteudo da pessoa: nunca em registos
+    barras: bool = False                # um codigo de barras Code 128 com o numero (so modelos com sitio reservado: `lugares.tem_barras`; ver `barras`)
 
     @property
     def faces(self) -> int:
@@ -1466,8 +1479,8 @@ def preparar_verso(prep: Preparado, texto: str) -> VersoPronto | None:
 
 def _montar(linhas: list, prep: Preparado, progresso: Callable[[], None] | None = None,
             cancelar: threading.Event | None = None, prefixo: str = "", cor: tuple | None = None, marca=None, qr=None,
-            assinatura: str = "", prefixos: tuple = (), sufixo: str = "", verso: VersoPronto | None = None) -> Documento:
-    doc = Documento(prep, marca, qr, assinatura, prefixos or (prefixo,), sufixo, verso)
+            assinatura: str = "", prefixos: tuple = (), sufixo: str = "", verso: VersoPronto | None = None, barras: int = 0) -> Documento:
+    doc = Documento(prep, marca, qr, assinatura, prefixos or (prefixo,), sufixo, verso, barras)
     for row in linhas:
         if cancelar is not None and cancelar.is_set():
             raise Cancelado()
@@ -1565,6 +1578,7 @@ def gerar(tr: Trabalho, prep: Preparado, log: Log = _sem_log,
         log(msg("aviso_tapa_numero"))
     total = sum(-(-len(p.numeros) // por_pagina) for p in partes) * tr.faces
     feitas = 0
+    barras = codigo_de_barras.modulos_do_pedido(tr.prefixos, largura, tr.sufixo) if tr.barras else 0
 
     def passo():
         nonlocal feitas
@@ -1579,7 +1593,7 @@ def gerar(tr: Trabalho, prep: Preparado, log: Log = _sem_log,
         linhas = em_linhas(nums, por_pagina, tr.por_pilha)
         paginas = len(linhas) * tr.faces
         log(msg("log_a_gerar", nome=destino.name, paginas=paginas))
-        doc = _montar(linhas, prep, passo, cancelar, parte.prefixo, parte.cor, tr.marca, tr.qr, tr.assinatura, tr.prefixos, tr.sufixo, verso)
+        doc = _montar(linhas, prep, passo, cancelar, parte.prefixo, parte.cor, tr.marca, tr.qr, tr.assinatura, tr.prefixos, tr.sufixo, verso, barras)
         try:
             doc.gravar(destino)
         except Exception as e:
@@ -1599,21 +1613,25 @@ def gerar(tr: Trabalho, prep: Preparado, log: Log = _sem_log,
 
 def pagina_previa(prep: Preparado, inicio: int, digitos: int, fim: int | None = None, dpi: int = 160, prefixo: str = "",
                   cor: tuple | None = None, saltar: tuple = (), marca=None, assinatura: str = "", prefixos: tuple = (),
-                  por_pilha: bool = False, por_ficheiro: int | None = None, passo: int = 1, sufixo: str = "", verso: str = "") -> bytes:
+                  por_pilha: bool = False, por_ficheiro: int | None = None, passo: int = 1, sufixo: str = "", verso: str = "",
+                  barras: bool = False) -> bytes:
     """PNG da 1.a pagina, com os numeros dela (e, como `pdf_da_previa`, prefixo, sufixo, cor, saltos, passo, logotipo e ordem). Com texto no verso,
     a folha do verso vai por baixo."""
     return png_das_paginas(pdf_da_previa(prep, inicio, digitos, fim, prefixo, cor, saltar, marca, assinatura=assinatura, prefixos=prefixos,
-                                       por_pilha=por_pilha, por_ficheiro=por_ficheiro, passo=passo, sufixo=sufixo, verso=verso), dpi)
+                                       por_pilha=por_pilha, por_ficheiro=por_ficheiro, passo=passo, sufixo=sufixo, verso=verso, barras=barras), dpi)
 
 
 def pdf_da_previa(prep: Preparado, inicio: int, digitos: int, fim: int | None = None, prefixo: str = "",
                   cor: tuple | None = None, saltar: tuple = (), marca=None, qr=None, assinatura: str = "", prefixos: tuple = (),
-                  por_pilha: bool = False, por_ficheiro: int | None = None, passo: int = 1, sufixo: str = "", verso: str = "") -> bytes:
+                  por_pilha: bool = False, por_ficheiro: int | None = None, passo: int = 1, sufixo: str = "", verso: str = "",
+                  barras: bool = False) -> bytes:
     """PDF de 1 pagina, ou 2 com texto no `verso` (bytes) com os numeros da 1.a folha (`numeros_da_previa`): o que `pagina_previa` desenha, mas ainda vetorial
     (a webapp mostra-o no browser com PDF.js). `prefixo`, `cor`, `saltar`, `passo` e `sufixo`: como num pedido com series (ver series.py);
     `prefixos`: os de todas as series, para o logotipo e o QR ficarem onde ficam nos PDFs gerados."""
     linhas = [numeros_da_previa(prep.por_pagina, inicio, digitos, fim, saltar, por_pilha, por_ficheiro, passo)]
-    doc = _montar(linhas, prep, prefixo=prefixo, cor=cor, marca=marca, qr=qr, assinatura=assinatura, prefixos=prefixos, sufixo=sufixo, verso=preparar_verso(prep, verso))
+    modulos = codigo_de_barras.modulos_do_pedido(prefixos or (prefixo,), len(linhas[0][0]), sufixo) if barras and linhas[0] else 0
+    doc = _montar(linhas, prep, prefixo=prefixo, cor=cor, marca=marca, qr=qr, assinatura=assinatura, prefixos=prefixos, sufixo=sufixo, verso=preparar_verso(prep, verso),
+                  barras=modulos)
     buf = io.BytesIO()
     doc.gravar(buf)
     return buf.getvalue()

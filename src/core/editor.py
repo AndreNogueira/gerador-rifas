@@ -18,7 +18,8 @@ import math
 import re
 from dataclasses import dataclass
 
-from . import galeria, letras
+from . import barras as codigo_de_barras
+from . import galeria, letras, lugares
 from .motor import PADRAO_EXEMPLO, ErroRifas
 
 LARGURA_MIN, LARGURA_MAX = 120.0, 800.0
@@ -62,6 +63,7 @@ class Desenho:
     altura: float
     fundo: str
     elementos: tuple
+    barras: tuple | None = None      # (x0, y0, x1, y1) reservados ao código de barras (etiquetas numeradas): não vem de `de_dict`
 
 
 def _num(v, nome: str, minimo: float, maximo: float) -> float:
@@ -187,10 +189,11 @@ def _rgb(hexa: str) -> tuple:
     return tuple(int(hexa[i:i + 2], 16) / 255 for i in (1, 3, 5))
 
 
-def criar_template(d: Desenho, folga: float = 0.0) -> bytes:
+def criar_template(d: Desenho, folga: float = 0.0, amostra: bool = False) -> bytes:
     """O PDF do template: uma página do tamanho do desenho, com os elementos pela ordem dada (o último fica por cima).
     `folga` (pt) > 0: a página cresce essa folga a toda a volta e a TrimBox marca o desenho, para o motor usar EXATAMENTE o tamanho do
-    desenho mesmo quando a tinta não chega aos cantos (sem TrimBox mede a tinta: `motor._celula_da_rifa`). As etiquetas numeradas usam-na."""
+    desenho mesmo quando a tinta não chega aos cantos (sem TrimBox mede a tinta: `motor._celula_da_rifa`). As etiquetas numeradas usam-na.
+    Com `d.barras`, o PDF diz ao motor onde vai o código de barras; com `amostra`, desenha-se lá o de «0001» (só para a pré-visualização: quem o faz a sério é o motor)."""
     galeria._registar()
     from reportlab.pdfgen import canvas
     saida = io.BytesIO()
@@ -240,6 +243,12 @@ def criar_template(d: Desenho, folga: float = 0.0) -> bytes:
             else:
                 c.drawString(0, 0, e.texto)
         c.restoreState()
+    if d.barras:
+        x0, y0, x1, y1 = d.barras
+        if amostra:
+            modulo = min(codigo_de_barras.MODULO_MAX, (x1 - x0) / codigo_de_barras.n_modulos(NUMERO))
+            c._code.append(codigo_de_barras.ops_pdf(NUMERO, (x0, H - y1, x1, H - y0), modulo))
+        c.setKeywords(lugares.texto_das_zonas([("barras", (x0 + folga, H - y1 + folga, x1 + folga, H - y0 + folga))]))
     c.save()
     return saida.getvalue()
 

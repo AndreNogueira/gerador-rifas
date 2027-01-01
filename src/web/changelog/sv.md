@@ -64,6 +64,7 @@
 - **[Bingobrickor och dragning](/cartoes-de-bingo):** brickor med 75 eller 90 nummer, eller med ord, alla olika och i en enda pdf. Dra numren i helskärm, med röst, och kontrollera vinnarens bricka. Inga penningbelopp.
 - **Färdigperforerade ark:** välj format efter mått, skriv ut testsidan och rätta till skrivarens förskjutning: varje lott hamnar på sitt kort.
 - **Dragningen på din webbplats:** i [dragningen](/sorteio) ger ”Visa på min webbplats” HTML-koden för att visa resultatet, eller en tom dragning, på föreningens sida. Den använder inga kakor och sparar inget.
+- **Streckkod på lotten:** numret i Code 128, så att en läsare skriver in det åt dig, på gallerimallarna och de numrerade etiketterna. Den ersätter inte QR-koden för äkthetskontroll.
 
 ### Förbättrat
 - **Handledning och Hjälp slogs samman** till ett enda avsnitt.

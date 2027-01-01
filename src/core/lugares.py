@@ -12,18 +12,20 @@ from __future__ import annotations
 import math
 import re
 
+from . import barras as codigo_de_barras
+
 AUTO = ""
 CANTOS_LOGO, CANTOS_QR = ("sd", "se", "id", "ie"), ("ie", "id", "se", "sd")        # por ordem de preferencia (o primeiro e o do costume)
 FOLGA_LOGO, FOLGA_QR = 8.0, 5.0            # do bordo da rifa (pt)
 FOLGA_BORDO = 4.0                          # o que o sufixo deixa livre ate ao bordo, nos modelos que nao sao da galeria
 LARGURA_MAX = 0.45                         # um logotipo muito largo (ou o QR) nunca passa de 45 % da rifa
 _MARCA = "rifas-zonas"
-_ZONA = re.compile(r"(logo|qr)=(-?[\d.]{1,8}),(-?[\d.]{1,8}),(-?[\d.]{1,8}),(-?[\d.]{1,8})")
+_ZONA = re.compile(r"(logo|qr|barras)=(-?[\d.]{1,8}),(-?[\d.]{1,8}),(-?[\d.]{1,8}),(-?[\d.]{1,8})")
 _MAX_ZONAS, _MIN_ZONA = 8, 12.0
 
 
 def texto_das_zonas(zonas: list[tuple[str, tuple]]) -> str:
-    """[("logo" | "qr", retangulo)] -> o que se escreve no PDF do modelo."""
+    """[("logo" | "qr" | "barras", retangulo)] -> o que se escreve no PDF do modelo."""
     return " ".join([_MARCA, *(f"{quem}=" + ",".join(f"{v:.1f}" for v in r) for quem, r in zonas)])
 
 
@@ -163,8 +165,38 @@ def _escolher(quem: str, posicao: str, larg: float, alt: float, info, bbox: tupl
     return hipoteses[0]
 
 
-def lugares(info, bbox: tuple, marca=None, qr=None, prefixos: tuple = (), sufixo: str = "") -> tuple[tuple | None, tuple | None]:
-    """(retangulo do logotipo, retangulo do QR) na rifa `bbox`; None para o que nao ha. O que tem o canto escolhido pela pessoa fica primeiro."""
+def tem_barras(info) -> bool:
+    """O modelo tem um sitio reservado para o codigo de barras (desenhos da galeria e etiquetas numeradas)?"""
+    return any(quem == "barras" for quem, _ in info.zonas)
+
+
+def barras_cabem(info, tr) -> bool:
+    """O codigo de barras deste pedido (`motor.Trabalho`) cabe no sitio reservado do modelo, com o numero mais comprido? (sem contar com o logotipo e o QR)"""
+    from . import series
+    modulos = codigo_de_barras.modulos_do_pedido(tr.prefixos, series.largura(tr.digitos, tr.inicio, tr.fim, tr.passo), tr.sufixo)
+    return lugar_barras(info, info.caixa, modulos, prefixos=tr.prefixos, sufixo=tr.sufixo) is not None
+
+
+def lugar_barras(info, bbox: tuple, modulos: int, marca=None, qr=None, prefixos: tuple = (), sufixo: str = "") -> tuple | None:
+    """Onde fica o codigo de barras (x0, y0, x1, y1), com um codigo de `modulos` modulos (o mais comprido do pedido, `barras.modulos_do_pedido`): a zona reservada onde
+    a barra mais fina fica maior, sem tapar numeros nem o logotipo ou o QR a quem a pessoa escolheu o canto. None se nao cabe em nenhuma (nunca se encolhe mais)."""
+    manuais = [r for r in lugares(info, bbox, marca if marca is not None and marca.posicao != AUTO else None,
+                                  qr if qr is not None and qr.posicao != AUTO else None, prefixos, sufixo) if r is not None]
+    evitar = (*manuais, *caixas_dos_numeros(info, prefixos, sufixo, bbox))
+    melhores = []
+    for quem, (x0, y0, x1, y1) in info.zonas:
+        if quem != "barras" or any(tocam((x0, y0, x1, y1), o) for o in evitar) or not codigo_de_barras.cabe(x1 - x0, y1 - y0, modulos):
+            continue
+        modulo = min(codigo_de_barras.MODULO_MAX, (x1 - x0) / modulos)
+        larg, alt = modulos * modulo, min(codigo_de_barras.ALTURA_MAX, y1 - y0)
+        x, y = (x0 + x1 - larg) / 2, (y0 + y1 - alt) / 2
+        melhores.append((round(modulo, 3), (x, y, x + larg, y + alt)))
+    return max(melhores, key=lambda m: m[0])[1] if melhores else None          # iguais: a primeira zona
+
+
+def lugares(info, bbox: tuple, marca=None, qr=None, prefixos: tuple = (), sufixo: str = "", reservado: tuple | None = None) -> tuple[tuple | None, tuple | None]:
+    """(retangulo do logotipo, retangulo do QR) na rifa `bbox`; None para o que nao ha. O que tem o canto escolhido pela pessoa fica primeiro.
+    `reservado`: o sitio do codigo de barras (`lugar_barras`), que o que tem posicao automatica nao tapa."""
     larg_rifa, alt_rifa = bbox[2] - bbox[0], bbox[3] - bbox[1]
     numeros = caixas_dos_numeros(info, prefixos, sufixo, bbox)
     pedidos = []
@@ -180,7 +212,8 @@ def lugares(info, bbox: tuple, marca=None, qr=None, prefixos: tuple = (), sufixo
         pedidos.append(("qr", qr.posicao, lado, lado, CANTOS_QR, FOLGA_QR))
     feitos: dict = {}
     for quem, posicao, lar, alt, cantos, folga in sorted(pedidos, key=lambda p: p[1] == AUTO):
-        feitos[quem] = _escolher(quem, posicao, lar, alt, info, bbox, cantos, folga, list(feitos.values()), numeros)
+        ocupado = [*feitos.values(), *([reservado] if reservado else [])]
+        feitos[quem] = _escolher(quem, posicao, lar, alt, info, bbox, cantos, folga, ocupado, numeros)
     return feitos.get("logo"), feitos.get("qr")
 
 
