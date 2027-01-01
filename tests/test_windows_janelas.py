@@ -346,6 +346,29 @@ def test_o_passo_e_o_sufixo_vao_no_pedido_no_resumo_e_nos_ficheiros_antigos_nao_
     assert (app.v_passo.get(), app.v_sufixo.get()) == ("2", "-A")
 
 
+def test_o_texto_do_verso_escreve_se_na_janela_e_vai_no_pedido_e_nos_guardados(mundo, tmp_path, monkeypatch):
+    app, f, armazem = mundo.app, tmp_path / "x.rifas", mundo.A.core.guardados_armazem
+    monkeypatch.setattr(mundo.A.filedialog, "asksaveasfilename", lambda **k: str(f))
+    app._abrir_extra("opcoes", mundo.X.Opcoes)
+    j = app.w_extras["opcoes"]
+    antigo = armazem.de_pedido("velho", {k: v for k, v in app._campos_do_pedido().items() if k != "verso"}, "", "", 1)
+    escrito = "Prémios até 31/1\nContacto: 912 345 678"
+    j.verso.get = lambda *a: escrito                                                   # como a CTkTextbox (o Tk falso nao tem texto)
+    j._verso_escrito()
+    assert app._trabalho().verso == escrito and "frente e verso" in app.l_resumo.cget("text")
+    assert app._guardar_pedido() == f
+    novo = armazem.de_pedido("novo", app._campos_do_pedido(), "", "", 1)
+    app._limpar_tudo()
+    assert app.v_verso.get() == ""
+    assert app._abrir_pedido(str(f)) and app.v_verso.get() == escrito
+    app._usar_guardado(antigo)
+    assert app.v_verso.get() == ""
+    app._usar_guardado(novo)
+    assert app.v_verso.get() == escrito
+    app.v_verso.set("Olá 🎉 912345678")
+    assert "🎉" in app.l_resumo.cget("text") and "912345678" not in app.l_resumo.cget("text")
+
+
 def test_o_sorteio_da_app_ja_vem_com_o_passo_da_rifa(mundo):
     app = mundo.app
     app.v_fim.set("9"); app.v_passo.set("4")                                           # noqa: E702

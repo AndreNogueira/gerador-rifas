@@ -48,7 +48,8 @@ TEXTOS = {
                             "Les estadístiques d'ús són només xifres agregades."]},
             {"titulo": "Quines dades tractem",
              "paragrafos": ["Els fitxers que pugeu (plantilla i xifres) només es tracten per generar les butlletes, es queden en una carpeta temporal del servidor i s'esborren "
-                            "passats {validade} minuts sense activitat o quan premeu «Neteja-ho tot».",
+                            "passats {validade} minuts sense activitat o quan premeu «Neteja-ho tot»."
+                            " Els textos que escriviu per a les butlletes, com el del revers, només serveixen per fer els PDF i s'esborren amb ells; no entren a les estadístiques ni als registres, i el del revers tampoc no va al codi per a un altre dispositiu.",
                             "Per saber com es fa servir el servei, enregistrem recomptes: quantes visites, generacions i baixades, la llengua i el tema triats i el tipus de pantalla. "
                             "També enregistrem el país de la visita (només el codi, per exemple «PT»), que la xarxa de l'allotjament dedueix de l'adreça IP; la IP en si no la guardem. Mai no enregistrem adreces IP, noms de fitxers, continguts dels fitxers ni la identificació completa del navegador.",
                             "L'adreça IP només es fa servir a la memòria, durant uns instants, per limitar el nombre de sol·licituds per minut, i no la desem. L'empresa d'allotjament "
@@ -58,6 +59,7 @@ TEXTOS = {
              "paragrafos": ["Desem les vostres preferències al navegador (emmagatzematge local): la llengua, el tema visual, el mode clar o fosc i els últims valors del formulari. Perquè no "
                             "hàgiu de repetir la feina d'un any a l'altre, el fitxer de xifres també es pot conservar al navegador (mai al nostre servidor); «Neteja-ho tot» l'esborra. "
                             "No fem servir galetes de publicitat ni de seguiment.",
+                            "Els sortejos que feu a la pàgina del sorteig (data, títol, números sortejats i enllaç) queden en una llista al vostre navegador, només en aquest dispositiu i sense noms de compradors; podeu esborrar-los un per un o tots a la mateixa pàgina.",
                             "Els vídeos del blog són a YouTube, de Google. El reproductor només s’obre quan fa clic al vídeo; a partir d’aleshores, YouTube rep la seva adreça IP i aplica les seves pròpies normes de privadesa."]},
             {"titulo": '«Els meus desats»',
              "paragrafos": ['«Desa per a la pròxima vegada» desa la plantilla, els dígits i les opcions, amb el nom que trieu, només al vostre propi navegador; mai arriben al nostre servidor, i podeu esborrar-los en qualsevol moment a la mateixa finestra.',

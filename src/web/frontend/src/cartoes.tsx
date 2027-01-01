@@ -1,7 +1,7 @@
 import { type ReactNode, type RefObject, useEffect, useRef, useState } from "react";
 import type { Calculo, Campos, Cor, Ficheiro, Sessao } from "./api";
 import { EtiquetasNumeradas } from "./EtiquetasNumeradas";
-import { PAPEIS } from "./formulario";
+import { MAX_VERSO, PAPEIS } from "./formulario";
 import { Galeria } from "./Galeria";
 import { useI18n } from "./i18n";
 import { Icone, type NomeIcone } from "./icones";
@@ -502,6 +502,24 @@ export function CartaoNumeros({
       </fieldset>
       <p className="suave dica" id="dica-ordem">
         {t("web_ordem_dica")}
+      </p>
+      <label>
+        {t("web_verso")}
+        <textarea
+          value={campos.verso}
+          onChange={(e) => mudar("verso", e.target.value)}
+          rows={3}
+          maxLength={MAX_VERSO}
+          autoComplete="off"
+          className="texto-verso"
+          data-testid="verso"
+          {...estado("verso", "dica-verso")}
+        />
+      </label>
+      {erroDe("verso")}
+      <p className="suave dica" id="dica-verso">
+        {t("web_verso_dica")}
+        {campos.verso.trim() && ` ${t("web_verso_imprimir")}`}
       </p>
       <MarcaPropria campos={campos} mudar={mudar} />
       <Estado cor={resumo?.aviso ? "aviso" : "suave"} testid="resumo" id="resumo-numeros" anunciar>

@@ -57,6 +57,8 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Numerar de 2 en 2 i sufix:** compteu de 2 en 2, de 5 en 5 o amb un altre interval, i afegiu un text després de les xifres (0001-A). És a «De quant en quant» i «Sufix».
 - **[Acreditacions, diplomes i targetes de taula](/crachas-e-certificados):** enganxeu una llista de noms i baixeu un sol PDF A4; els noms llargs s'encongeixen i la llista no es desa.
 - **Tauler de números lliures i ocupats:** al [tauler](/quadro-de-numeros), marqueu els que ja tenen amo, compartiu una imatge només amb números i, al final, sortegeu entre els ocupats. Els noms es queden al vostre dispositiu.
+- **Text al revers de la butlleta:** escriviu les regles, la recollida de premis o els contactes a «Text del revers» i, després de cada full, el PDF porta el del revers, a punt per imprimir a doble cara.
+- **Imatge del sorteig:** al [sorteig](/sorteio), feu una imatge quadrada o vertical del resultat per a les xarxes socials. Els sortejos que feu queden en una llista només en aquest dispositiu.
 - **Comprovant del bitllet en imatge:** al missatge per al comprador, feu una imatge amb el nom de la rifa, el número i la data del sorteig, per compartir o baixar. Sense el nom del comprador ni el preu, i avisa que no substitueix el bitllet en paper.
 
 ### Millorat

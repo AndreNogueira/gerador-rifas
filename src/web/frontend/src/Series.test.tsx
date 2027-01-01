@@ -4,7 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { App } from "./App";
 import type { Campos } from "./api";
 import { camposDaLigacao, ligacaoDosCampos, PADRAO } from "./formulario";
-import { camposDasOpcoes, opcoesDosCampos } from "./guardados";
+import { camposDasOpcoes, opcoesDoCodigo, opcoesDosCampos } from "./guardados";
 import { ProvedorI18n } from "./i18n";
 import { ServidorFalso } from "./servidor-falso";
 import { chaveDaPrevia } from "./sessao";
@@ -125,6 +125,47 @@ describe("contar de N em N e sufixo (#503)", () => {
     delete o.passo;
     delete o.sufixo;
     expect(camposDasOpcoes(o)).toMatchObject({ passo: "1", sufixo: "" });
+  });
+});
+
+describe("texto do verso (#504)", () => {
+  const TEXTO = "Prémios até 31/1 & mais\nTel. +351 912 345 678 #1";
+
+  it("vai no pedido, diz como se imprime e o erro do servidor fica junto do campo", async () => {
+    abrir();
+    await userEvent.upload(await screen.findByTestId("upload-template"), ficheiro("Rifa.pdf"));
+    await userEvent.upload(t("upload-algarismos"), ficheiro("d.png", "image/png"));
+    await waitFor(() => expect(t("estado-algarismos")).toHaveTextContent("d.png"));
+    const caixa = screen.getByLabelText("Texto do verso");
+    expect(caixa).toHaveAccessibleDescription(/impressos atrás de cada bilhete\.\s*$/);
+    await userEvent.type(caixa, "Regras{enter}Contacto");
+    expect(caixa).toHaveAccessibleDescription(/margem comprida/);
+    await userEvent.click(t("previa"));
+    await waitFor(() => expect(servidor.chamadas("POST", /\/previa$/)).toHaveLength(1));
+    expect(servidor.chamadas("POST", /\/previa$/)[0]?.corpo).toMatchObject({ verso: "Regras\nContacto" });
+    servidor.calculoErro = "O texto do verso não cabe no bilhete.";
+    servidor.calculoCampo = "verso";
+    await userEvent.type(caixa, "!");
+    await waitFor(() => expect(caixa).toHaveAttribute("aria-invalid", "true"));
+    expect(caixa).toHaveAccessibleDescription(/não cabe no bilhete/);
+  });
+
+  it("na ligação partilhada vai depois do «#», que nunca chega ao servidor", () => {
+    const ligacao = new URL(ligacaoDosCampos({ ...PADRAO, verso: TEXTO }, "https://rifas.exemplo/"));
+    expect(decodeURIComponent(ligacao.search)).not.toContain("912");
+    expect(camposDaLigacao(ligacao.search, ligacao.hash)).toMatchObject({ verso: TEXTO });
+    expect(ligacaoDosCampos(PADRAO, "https://x/")).not.toContain("#");
+    for (const mau of ["#v=", "#v=%20", "#v=%07", `#v=${"x".repeat(601)}`, "#outra"])
+      expect(camposDaLigacao("", mau)).toEqual({});
+  });
+
+  it("fica num guardado deste browser, mas não vai no código do servidor; um guardado antigo repõe sem verso", () => {
+    const o = opcoesDosCampos({ ...PADRAO, verso: TEXTO });
+    expect(camposDasOpcoes(o)).toMatchObject({ verso: TEXTO });
+    expect(opcoesDoCodigo(o)).not.toHaveProperty("verso");
+    expect(opcoesDoCodigo(o)).toHaveProperty("sufixo", "");
+    delete o.verso;
+    expect(camposDasOpcoes(o)).toMatchObject({ verso: "" });
   });
 });
 

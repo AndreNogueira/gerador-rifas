@@ -46,7 +46,8 @@ TEXTOS = {
                             "Kullanım istatistikleri yalnızca toplu sayılardır."]},
             {"titulo": "Hangi verileri işleriz",
              "paragrafos": ["Yüklediğiniz dosyalar (şablon ve rakamlar) yalnızca biletleri üretmek için işlenir, sunucuda geçici bir klasörde durur ve {validade} dakika etkinlik olmazsa "
-                            "ya da «Hepsini temizle»ye bastığınızda silinir.",
+                            "ya da «Hepsini temizle»ye bastığınızda silinir."
+                            " Biletler için yazdığınız metinler, örneğin arka yüzdeki, yalnızca PDF'leri oluşturmak için kullanılır ve onlarla birlikte silinir; istatistiklere veya kayıtlara girmez, arka yüz metni başka bir cihaz için verilen koda da eklenmez.",
                             "Hizmetin nasıl kullanıldığını bilmek için sayımlar kaydederiz: kaç ziyaret, üretim ve indirme, seçilen dil ve tema ile ekran türü. "
                             "Ziyaretin ülkesini de kaydederiz (yalnızca kodu, örneğin «PT»); bunu barındırma ağı IP adresinden çıkarır, IP'nin kendisini saklamayız. IP adreslerini, dosya adlarını, dosya içeriğini ve tarayıcının tam kimliğini asla kaydetmeyiz.",
                             "IP adresi yalnızca bellekte, bir an için, dakikadaki istek sayısını sınırlamak amacıyla kullanılır ve bizce saklanmaz. Barındırma sağlayıcısı "
@@ -56,6 +57,7 @@ TEXTOS = {
              "paragrafos": ["Tarayıcınızda (yerel depolama) tercihlerinizi saklarız: dil, görsel tema, açık veya koyu mod ve formun son değerleri. "
                             "Yıldan yıla işi tekrarlamamanız için rakam dosyası da tarayıcınızda kalabilir (asla sunucumuzda değil); «Hepsini temizle» onu siler. "
                             "Reklam ya da izleme çerezleri kullanmayız.",
+                            "Çekiliş sayfasında yaptığınız çekilişler (tarih, başlık, çekilen numaralar ve bağlantı) tarayıcınızda, yalnızca bu cihazda ve alıcı adları olmadan bir listede tutulur; her birini ya da tümünü aynı sayfadan silebilirsiniz.",
                             "Blogdaki videolar Google'a ait YouTube'dadır. Oynatıcı yalnızca videoya tıkladığınızda açılır; o andan itibaren YouTube IP adresinizi alır ve kendi gizlilik kurallarını uygular."]},
             {"titulo": '“Kayıtlarım”',
              "paragrafos": ['“Bir sonraki sefer için kaydet” düğmesi, şablonu, rakamları ve seçenekleri, seçtiğiniz adla, yalnızca kendi tarayıcınızda kaydeder; bunlar hiçbir zaman sunucumuza ulaşmaz ve aynı pencerede istediğiniz an silebilirsiniz.',

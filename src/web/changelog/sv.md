@@ -57,6 +57,8 @@
 - **Numrera i steg om 2 och suffix:** räkna i steg om 2, 5 eller något annat tal och lägg till en text efter siffrorna (0001-A). Finns under ”Steg mellan numren” och ”Suffix”.
 - **[Namnbrickor, diplom och bordskort](/crachas-e-certificados):** klistra in en namnlista och ladda ner en enda A4-pdf; långa namn krymper och listan sparas inte.
 - **Tavla med lediga och upptagna nummer:** på [tavlan](/quadro-de-numeros) markerar du nummer som är tagna, delar en bild med bara nummer och drar till sist bland de upptagna. Namnen stannar på din enhet.
+- **Text på lottens baksida:** skriv reglerna, hämtningen av vinster eller kontaktuppgifterna i ”Text på baksidan”, så har PDF-filen efter varje ark dess baksida, klar för dubbelsidig utskrift.
+- **Bild av dragningen:** gör i [dragningen](/sorteio) en kvadratisk eller stående bild av resultatet för sociala medier. Dina dragningar sparas i en lista bara på den här enheten.
 - **Lottkvitto som bild:** i meddelandet till köparen kan du göra en bild med lotteriets namn, numret och dragningsdatumet att dela eller ladda ned. Utan köparens namn och pris, och med uppgiften att den inte ersätter papperslotten.
 
 ### Förbättrat

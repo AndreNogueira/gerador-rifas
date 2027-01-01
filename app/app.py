@@ -176,6 +176,7 @@ class App(ctk.CTk):
         self.v_prefixos, self.v_saltar = ctk.StringVar(), ctk.StringVar()
         self.v_cor_serie, self.v_marcas = tk.BooleanVar(value=False), tk.BooleanVar(value=False)
         self.v_passo, self.v_sufixo = ctk.StringVar(value="1"), ctk.StringVar()      # de quanto em quanto se conta; texto depois dos algarismos
+        self.v_verso = ctk.StringVar()                     # o texto do verso de cada bilhete («» = sem verso)
         self.v_por_pilha = tk.BooleanVar(value=False)      # a ordem dos numeros: folha a folha ou por pilha
         self.v_cor_numeros, self.v_logo = ctk.StringVar(), ctk.StringVar()
         self.v_logo_pos, self.v_logo_tam = ctk.StringVar(value=core.lugares.AUTO), ctk.StringVar(value=str(core.marca.TAMANHO_PADRAO))
@@ -410,7 +411,7 @@ class App(ctk.CTk):
         self.e_max.pack(side="left", padx=10)
         self.l_resumo = self._etiqueta(c)
         self.l_resumo.pack(fill="x", padx=16, pady=(5, 11))
-        for v in (self.v_inicio, self.v_fim, self.v_digitos, self.v_max, self.v_prefixos, self.v_saltar, self.v_passo, self.v_sufixo):
+        for v in (self.v_inicio, self.v_fim, self.v_digitos, self.v_max, self.v_prefixos, self.v_saltar, self.v_passo, self.v_sufixo, self.v_verso):
             v.trace_add("write", lambda *_: self._resumo())
 
         # 4. destino
@@ -906,7 +907,7 @@ class App(ctk.CTk):
         tr = core.pedido.trabalho_de_campos(
             self.v_saida.get(), self.v_nome.get(), self.v_inicio.get(), self.v_fim.get(), self.v_max.get(),
             self.v_digitos.get(), self.modo, self.v_prefixos.get(), self.v_saltar.get(), self.v_cor_serie.get(), self.v_cor_numeros.get(),
-            self.v_por_pilha.get(), self.v_passo.get(), self.v_sufixo.get())
+            self.v_por_pilha.get(), self.v_passo.get(), self.v_sufixo.get(), self.v_verso.get())
         if com_logotipo and self.v_logo.get():
             tam = core.pedido.inteiro_ou_nada(self.v_logo_tam.get().strip())
             tr.marca = core.marca.ler_ficheiro(self.v_logo.get(), self.v_logo_pos.get(),
@@ -919,6 +920,7 @@ class App(ctk.CTk):
             n = core.pedido.rifas_por_pagina(self.disp, self.info)
             txt, aviso = core.pedido.resumo_do_pedido(tr, n, tem_template=self.info is not None,
                                                        papel=self.disp.papel if self.disp is not None else "")
+            core.verso.verificar(tr.verso, self.info)              # um texto que nao cabe avisa-se logo
             self.l_resumo.configure(text=txt, text_color=C["aviso"] if aviso else C["suave"])
         except core.ErroRifas as e:
             self.l_resumo.configure(text=str(e), text_color=C["aviso"])
@@ -979,6 +981,7 @@ class App(ctk.CTk):
             if not 0 <= tr.inicio <= tr.fim or not 1 <= tr.digitos <= core.MAX_DIGITOS:
                 raise core.ErroRifas("conf_numeros")
             core.series.validar_extras(tr)
+            core.verso.verificar(tr.verso, self.info)
         except core.ErroRifas as e:
             messagebox.showwarning(t("app_nome"), str(e))
             return
@@ -1021,6 +1024,7 @@ class App(ctk.CTk):
             return
         try:
             plano = core.series.planear_partes(tr, prep.por_pagina)
+            core.verso.verificar(tr.verso, prep.info)
         except core.ErroRifas as e:
             messagebox.showwarning(t("app_nome"), str(e))
             return
@@ -1124,7 +1128,7 @@ class App(ctk.CTk):
         return {"inicio": self.v_inicio.get(), "fim": self.v_fim.get(), "digitos": self.v_digitos.get(), "max_ficheiro": self.v_max.get(), "modo": self.modo,
                 "papel": self.v_papel.get(), "margem": self.v_margem.get(), "porfolha": self.v_porfolha.get(), "nome": self.v_nome.get(),
                 "prefixos": self.v_prefixos.get(), "saltar": self.v_saltar.get(), "cor_serie": bool(self.v_cor_serie.get()), "marcas": bool(self.v_marcas.get()),
-                "por_pilha": bool(self.v_por_pilha.get()), "passo": self.v_passo.get(), "sufixo": self.v_sufixo.get(),
+                "por_pilha": bool(self.v_por_pilha.get()), "passo": self.v_passo.get(), "sufixo": self.v_sufixo.get(), "verso": self.v_verso.get(),
                 "cor_numeros": self.v_cor_numeros.get(), "logo_pos": self.v_logo_pos.get(), "logo_tam": self.v_logo_tam.get()}
 
     def _guardar_pedido(self) -> Path | None:
@@ -1176,6 +1180,7 @@ class App(ctk.CTk):
         self.v_por_pilha.set(c.get("por_pilha", False))    # um pedido anterior a esta opcao e folha a folha, esteja a janela como estiver
         self.v_passo.set(c.get("passo", "1"))              # idem: de 1 em 1 e sem sufixo
         self.v_sufixo.set(c.get("sufixo", ""))
+        self.v_verso.set(c.get("verso", ""))
         if "papel" in c:
             self.v_papel.set(c["papel"])
             if hasattr(self, "m_papel") and self.m_papel.winfo_exists():
@@ -1204,8 +1209,8 @@ class App(ctk.CTk):
 
     def _usar_guardado(self, g: core.guardados_armazem.GuardadoComCaminhos) -> None:
         """Repoe um guardado: os campos, o modelo e os algarismos dele. A pasta de destino fica; o logotipo sai (nao faz parte do guardado)."""
-        # um guardado anterior a estas opcoes e folha a folha, de 1 em 1 e sem sufixo, esteja a janela como estiver
-        antigas = {"por_pilha": False, "passo": "1", "sufixo": ""}
+        # um guardado anterior a estas opcoes e folha a folha, de 1 em 1, sem sufixo e sem verso, esteja a janela como estiver
+        antigas = {"por_pilha": False, "passo": "1", "sufixo": "", "verso": ""}
         campos, saida = {**self._campos_do_pedido(), **antigas, **core.guardados_armazem.para_pedido(g)}, self.v_saida.get()
         self._limpar_tudo()
         self.v_saida.set(saida)
@@ -1420,7 +1425,7 @@ class App(ctk.CTk):
                          (self.v_porfolha, "")):
             v.set(valor)
         for v, valor in ((self.v_prefixos, ""), (self.v_saltar, ""), (self.v_cor_serie, False), (self.v_marcas, False),
-                         (self.v_por_pilha, False), (self.v_passo, "1"), (self.v_sufixo, ""), (self.v_cor_numeros, ""), (self.v_logo, ""), (self.v_logo_pos, core.lugares.AUTO),
+                         (self.v_por_pilha, False), (self.v_passo, "1"), (self.v_sufixo, ""), (self.v_verso, ""), (self.v_cor_numeros, ""), (self.v_logo, ""), (self.v_logo_pos, core.lugares.AUTO),
                          (self.v_logo_tam, str(core.marca.TAMANHO_PADRAO))):
             v.set(valor)
         self._apagar_pasta_galeria()

@@ -1,0 +1,60 @@
+1
+00:00:00,000 --> 00:00:02,950
+¿Vas a numerar 500 rifas a mano?
+
+2
+00:00:03,000 --> 00:00:06,950
+Recíbelas ya numeradas y listas para imprimir.
+
+3
+00:00:07,000 --> 00:00:10,950
+¿Tienes un diseño de Canva? Súbelo.
+
+4
+00:00:11,000 --> 00:00:14,450
+Añade las cifras 0–9 en tu tipografía.
+
+5
+00:00:14,500 --> 00:00:17,950
+¿Cuántas rifas? Por ejemplo, 500.
+
+6
+00:00:18,000 --> 00:00:20,950
+Ponle nombre a los archivos.
+
+7
+00:00:21,000 --> 00:00:23,950
+Pulsa Generar.
+
+8
+00:00:24,000 --> 00:00:26,450
+Los PDF están listos para imprimir.
+
+9
+00:00:26,500 --> 00:00:30,950
+500 rifas en 100 hojas.
+
+10
+00:00:31,000 --> 00:00:35,950
+¿No tienes diseño? Elige uno ya hecho.
+
+11
+00:00:36,000 --> 00:00:41,450
+Escribe el título y los premios.
+
+12
+00:00:41,500 --> 00:00:46,450
+Revisa la vista previa antes de usarlo.
+
+13
+00:00:46,500 --> 00:00:51,950
+Después sortea los ganadores con un código público.
+
+14
+00:00:52,000 --> 00:00:55,950
+Mismo código, mismo resultado. Cualquiera puede comprobarlo.
+
+15
+00:00:56,000 --> 00:00:59,950
+Sin instalar y sin cuenta. Enlace en el perfil del canal.
+

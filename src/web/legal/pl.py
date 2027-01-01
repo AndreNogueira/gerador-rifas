@@ -46,7 +46,8 @@ TEXTOS = {
                             "Statystyki użycia to tylko zbiorcze liczby."]},
             {"titulo": "Jakie dane przetwarzamy",
              "paragrafos": ["Pliki, które wgrywasz (szablon i cyfry), są przetwarzane tylko do wygenerowania losów, leżą w tymczasowym folderze na serwerze i są usuwane po {validade} minutach "
-                            "bez aktywności lub po kliknięciu „Wyczyść wszystko”.",
+                            "bez aktywności lub po kliknięciu „Wyczyść wszystko”."
+                            " Teksty wpisywane na losach, np. ten na odwrocie, służą tylko do utworzenia plików PDF i są usuwane razem z nimi; nie trafiają do statystyk ani do dzienników, a tekst z odwrotu nie jest też zawarty w kodzie dla innego urządzenia.",
                             "Aby wiedzieć, jak serwis jest używany, zapisujemy liczniki: ile wizyt, generowań i pobrań, wybrany język i motyw oraz typ ekranu. "
                             "Zapisujemy też kraj wizyty (tylko kod, np. «PT»), który sieć hostingu ustala na podstawie adresu IP; samego IP nie przechowujemy. Nigdy nie zapisujemy adresów IP, nazw plików, zawartości plików ani pełnego identyfikatora przeglądarki.",
                             "Adres IP jest używany tylko w pamięci, przez chwilę, do ograniczenia liczby zamówień na minutę i nie jest przez nas przechowywany. Dostawca hostingu "
@@ -56,6 +57,7 @@ TEXTOS = {
              "paragrafos": ["W Twojej przeglądarce (pamięć lokalna) zapisujemy Twoje preferencje: język, motyw, tryb jasny lub ciemny i ostatnie wartości formularza. "
                             "Aby nie powtarzać pracy z roku na rok, plik z cyframi może też zostać w Twojej przeglądarce (nigdy na naszym serwerze); „Wyczyść wszystko” go usuwa. "
                             "Nie używamy plików cookie reklamowych ani śledzących.",
+                            "Losowania wykonane na stronie losowania (data, tytuł, wylosowane numery i link) są zapisywane na liście w przeglądarce, tylko na tym urządzeniu i bez imion kupujących; na tej stronie można usunąć każde z nich lub wszystkie.",
                             "Filmy na blogu są na YouTube, należącym do Google. Odtwarzacz otwiera się dopiero po kliknięciu w film; od tego momentu YouTube otrzymuje Twój adres IP i stosuje własne zasady prywatności."]},
             {"titulo": '„Moje zapisane”',
              "paragrafos": ['Przycisk „Zapisz na następny raz” zapisuje szablon, cyfry i opcje, pod wybraną nazwą, wyłącznie w pana/pani własnej przeglądarce; nigdy nie trafiają na nasz serwer i można je usunąć w dowolnej chwili w tym samym oknie.',

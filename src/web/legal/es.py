@@ -46,7 +46,8 @@ TEXTOS = {
                             "Las estadísticas de uso son solo números agregados."]},
             {"titulo": "Qué datos tratamos",
              "paragrafos": ["Los archivos que sube (plantilla y dígitos) se tratan solo para generar las rifas, quedan en una carpeta temporal del servidor y se borran pasados {validade} minutos "
-                            "sin actividad o al pulsar «Borrar todo».",
+                            "sin actividad o al pulsar «Borrar todo»."
+                            " Los textos que escribe para los boletos, como el del reverso, solo sirven para hacer los PDF y se borran con ellos; no entran en las estadísticas ni en los registros, y el del reverso tampoco va en el código para otro dispositivo.",
                             "Para saber cómo se usa el servicio registramos recuentos: cuántas visitas, generaciones y descargas, el idioma y el tema elegidos y el tipo de pantalla. "
                             "También registramos el país de la visita (solo el código, por ejemplo «PT»), que la red del alojamiento deduce de la dirección IP; la propia IP no la guardamos. Nunca registramos direcciones IP, nombres de archivos, el contenido de los archivos ni la identificación completa del navegador.",
                             "La dirección IP se usa solo en memoria, unos instantes, para limitar el número de pedidos por minuto, y no la guardamos. El proveedor de alojamiento "
@@ -56,6 +57,7 @@ TEXTOS = {
              "paragrafos": ["Guardamos en su navegador (almacenamiento local) sus preferencias: el idioma, el tema visual, el modo claro u oscuro y los últimos valores del formulario. "
                             "Para no repetir el trabajo de un año a otro, el archivo de dígitos también puede quedar guardado en su navegador (nunca en nuestro servidor); «Borrar todo» lo elimina. "
                             "No usamos cookies de publicidad ni de seguimiento.",
+                            "Los sorteos que haga en la página del sorteo (fecha, título, números sorteados y enlace) quedan en una lista en su navegador, solo en este dispositivo y sin nombres de compradores; puede borrar cada uno o todos en la propia página.",
                             "Los vídeos del blog están en YouTube, de Google. El reproductor solo se abre cuando hace clic en el vídeo; a partir de ese momento, YouTube recibe su dirección IP y aplica sus propias normas de privacidad."]},
             {"titulo": '«Mis guardados»',
              "paragrafos": ['El botón «Guardar para la próxima vez» guarda la plantilla, los dígitos y las opciones, con el nombre que elija, solo en su propio navegador; nunca llegan a nuestro servidor, y puede eliminarlos en cualquier momento en la misma ventana.',

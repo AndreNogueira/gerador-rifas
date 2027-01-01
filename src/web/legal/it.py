@@ -46,7 +46,8 @@ TEXTOS = {
                             "Le statistiche d'uso sono solo numeri aggregati."]},
             {"titulo": "Quali dati trattiamo",
              "paragrafos": ["I file che carica (modello e cifre) sono trattati solo per generare i biglietti, restano in una cartella temporanea del server e vengono cancellati dopo {validade} minuti "
-                            "di inattività o quando preme «Cancella tutto».",
+                            "di inattività o quando preme «Cancella tutto»."
+                            " I testi che scrive per i biglietti, come quello del retro, servono solo a creare i PDF e vengono cancellati con essi; non entrano nelle statistiche né nei registri, e quello del retro non è incluso nemmeno nel codice per un altro dispositivo.",
                             "Per sapere come viene usato il servizio registriamo conteggi: quante visite, generazioni e download, la lingua e il tema scelti e il tipo di schermo. "
                             "Registriamo anche il paese della visita (solo il codice, per esempio «PT»), che la rete dell'hosting ricava dall'indirizzo IP; l'IP in sé non lo conserviamo. Non registriamo mai indirizzi IP, nomi di file, contenuto dei file né l'identificazione completa del browser.",
                             "L'indirizzo IP è usato solo in memoria, per istanti, per limitare il numero di richieste al minuto, e non viene conservato da noi. Il fornitore di hosting "
@@ -56,6 +57,7 @@ TEXTOS = {
              "paragrafos": ["Conserviamo nel suo browser (archiviazione locale) le sue preferenze: la lingua, il tema visivo, la modalità chiara o scura e gli ultimi valori del modulo. "
                             "Per non ripetere il lavoro da un anno all'altro, anche il file delle cifre può restare nel suo browser (mai sul nostro server); «Cancella tutto» lo elimina. "
                             "Non usiamo cookie pubblicitari né di tracciamento.",
+                            "Le estrazioni che fa nella pagina dell’estrazione (data, titolo, numeri estratti e link) restano in un elenco nel suo browser, solo su questo dispositivo e senza nomi degli acquirenti; può eliminarle una per una o tutte nella pagina stessa.",
                             "I video del blog sono su YouTube, di Google. Il lettore video si apre solo quando fa clic sul video; da quel momento YouTube riceve il suo indirizzo IP e applica le proprie regole sulla privacy."]},
             {"titulo": '«I miei salvataggi»',
              "paragrafos": ['Il pulsante «Salva per la prossima volta» salva il modello, le cifre e le opzioni, con il nome scelto, solo nel suo proprio browser; non arrivano mai al nostro server e può eliminarli in qualsiasi momento nella stessa finestra.',

@@ -46,7 +46,8 @@ TEXTOS = {
                             "Användningsstatistiken är bara sammanlagda tal."]},
             {"titulo": "Vilka uppgifter vi behandlar",
              "paragrafos": ["Filerna du laddar upp (mall och siffror) behandlas bara för att skapa lotterna, ligger i en tillfällig mapp på servern och raderas efter {validade} minuter "
-                            "utan aktivitet eller när du trycker på ”Rensa allt”.",
+                            "utan aktivitet eller när du trycker på ”Rensa allt”."
+                            " Texterna du skriver för lotterna, till exempel den på baksidan, används bara för att skapa PDF-filerna och raderas tillsammans med dem; de tas inte med i statistik eller loggar, och texten på baksidan följer inte heller med i koden till en annan enhet.",
                             "För att veta hur tjänsten används registrerar vi räkningar: hur många besök, skapanden och nedladdningar, valt språk och tema samt skärmtyp. "
                             "Vi registrerar också besökets land (bara koden, till exempel «PT»), som värdnätverket härleder från IP-adressen; själva IP-adressen sparar vi inte. Vi registrerar aldrig IP-adresser, filnamn, filernas innehåll eller webbläsarens fullständiga identifiering.",
                             "IP-adressen används bara i minnet, ett ögonblick, för att begränsa antalet beställningar per minut, och sparas inte av oss. Värdleverantören "
@@ -56,6 +57,7 @@ TEXTOS = {
              "paragrafos": ["Vi sparar dina inställningar i din webbläsare (lokal lagring): språk, tema, ljust eller mörkt läge och formulärets senaste värden. "
                             "För att du inte ska upprepa arbetet från år till år kan även siffrofilen finnas kvar i din webbläsare (aldrig på vår server); ”Rensa allt” tar bort den. "
                             "Vi använder inga reklam- eller spårningskakor.",
+                            "Dragningar som du gör på dragningssidan (datum, titel, dragna nummer och länk) sparas i en lista i webbläsaren, bara på den här enheten och utan köparnas namn; du kan radera dem en i taget eller alla på sidan.",
                             "Bloggens videor ligger på YouTube, som ägs av Google. Spelaren öppnas först när du klickar på videon; från och med då får YouTube din IP-adress och tillämpar sina egna integritetsregler."]},
             {"titulo": '”Mina sparade”',
              "paragrafos": ['Knappen ”Spara till nästa gång” sparar mallen, siffrorna och inställningarna, under det namn du väljer, bara i din egen webbläsare; de når aldrig vår server, och du kan radera dem när som helst i samma fönster.',

@@ -56,7 +56,8 @@ TEXTOS = {
                             "{validade} minutos. As estatísticas de utilização são só números agregados."]},
             {"titulo": "Que dados tratamos",
              "paragrafos": ["Os ficheiros que carrega (modelo e algarismos) são tratados só para gerar as rifas, ficam numa pasta temporária do servidor e "
-                            "são apagados passados {validade} minutos sem atividade ou quando carrega em «Limpar tudo».",
+                            "são apagados passados {validade} minutos sem atividade ou quando carrega em «Limpar tudo»."
+                            " Os textos que escreve para os bilhetes, como o do verso, servem só para fazer os PDFs e são apagados com eles; não entram nas estatísticas nem nos registos, e o do verso também não segue no código para outro aparelho.",
                             "Para saber como o serviço é usado, registamos contagens: quantas visitas, gerações e descargas, a língua e o tema escolhidos e o "
                             "tipo de ecrã. Registamos também o país da visita (só o código, por exemplo «PT»), que a rede do alojamento deduz do endereço IP; o IP em si não o guardamos. Nunca registamos endereços IP, nomes de ficheiros, o conteúdo dos ficheiros nem o programa de navegação completo.",
                             "O endereço IP é usado apenas em memória, durante instantes, para limitar o número de pedidos por minuto, e não é guardado por nós. "
@@ -66,6 +67,7 @@ TEXTOS = {
              "paragrafos": ["Guardamos no seu browser (armazenamento local) as suas preferências: a língua, o tema visual, o modo claro ou escuro e os "
                             "últimos valores do formulário. Para não repetir o trabalho de um ano para o outro, o ficheiro dos algarismos também pode ficar "
                             "guardado no seu browser (nunca no nosso servidor); «Limpar tudo» apaga-o. Não usamos cookies de publicidade nem de seguimento.",
+                            "Os sorteios que fizer na página do sorteio (data, título, números sorteados e ligação) ficam numa lista no seu browser, só neste aparelho e sem nomes de compradores; pode apagar cada um ou todos na própria página.",
                             "Os vídeos do blog estão no YouTube, da Google. O leitor só abre quando carrega no vídeo; a partir daí, o YouTube recebe o seu "
                             "endereço IP e aplica as suas próprias regras de privacidade."]},
             {"titulo": "«Os meus guardados»",

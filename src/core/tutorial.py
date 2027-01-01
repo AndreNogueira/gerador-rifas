@@ -121,6 +121,10 @@ FUNCIONALIDADES = (
     # #501: o sorteio em ecra inteiro, para projetar na festa, so no site por agora (docs/PENDENTE.md: a paridade na app Windows esta por decidir e
     # aqui nao ha ecra para a provar). O topico `tut_f_palco_*` ja esta nas 22 linguas, mas so entra aqui com os videos gravados E publicados, como a
     # cartela. Ao gravar: Funcionalidade("palco", ("web",), "web_sorteio") e a cena de docs/PENDENTE.md em e2e/videos.spec.ts.
+    # #504: o texto do verso existe no site (passo «Numeros») e na app Windows (menu «Extras», `app/extras.py::Opcoes`), com o topico `tut_f_verso_*` ja nas
+    # 22 linguas, mas so entra aqui com os videos gravados E publicados (docs/ASSETS.md: precisa da chave do bucket).
+    # Ao gravar: Funcionalidade("verso", PLATAFORMAS, "web_verso", ("win_m_extras", "win_opcoes")) - ou so ("web",) enquanto faltar o de
+    # Windows -, a cena de docs/PENDENTE.md em e2e/videos.spec.ts e `cena_verso` em CENAS (app/testes/fazer_videos_windows.py).
     # #503: contar de N em N e sufixo existem no site (passo «Numeros») e na app Windows (menu «Extras», `app/extras.py::Opcoes`), com o topico
     # `tut_f_passo_*` ja nas 22 linguas, mas so entra aqui com os videos gravados E publicados (docs/ASSETS.md: precisa da chave do bucket).
     # Ao gravar: Funcionalidade("passo", PLATAFORMAS, "web_passo", ("win_m_extras", "win_opcoes")) - ou so ("web",) enquanto faltar o de
@@ -129,6 +133,10 @@ FUNCIONALIDADES = (
     # do telemovel, os dados ficam no proprio browser e a app Windows nao tem janela de partilha. Quem usa o computador ja la tem a lista de
     # bilhetes em CSV e o sorteio so com os vendidos (#500). O topico `tut_f_quadro_*` esta nas 22 linguas, mas so entra aqui com o video gravado
     # E publicado, como a cartela. Ao gravar: Funcionalidade("quadro", ("web",), "web_quadro_titulo") e a cena de docs/PENDENTE.md.
+    # #511: a imagem do resultado e a lista dos sorteios feitos neste aparelho, so no site. Na app Windows nao existem: o sorteio de la nao produz
+    # ligacao (a lista serve para a reabrir e a imagem leva o endereco onde se confirma), e a imagem e desenhada pelo browser para partilhar dali.
+    # O site da os mesmos numeros com os mesmos dados. O topico `tut_f_sorteio_imagem_*` ja esta nas 22 linguas, mas so entra aqui com os videos
+    # gravados E publicados, como a cartela. Ao gravar: Funcionalidade("sorteio_imagem", ("web",), "web_sorteio") e a cena de docs/PENDENTE.md.
     # #508: o comprovativo do bilhete em imagem (junto da mensagem para o comprador, B11.7) e so do site: faz-se no browser, para partilhar a
     # partir do telemovel, e na app Windows nao existe a mensagem a que se junta (decisao do dono pendente desde 2026-12-19) nem janela de partilha.
     # O topico `tut_f_comprovativo_*` esta nas 22 linguas, mas so entra aqui com o video gravado E publicado, como a cartela. Ao gravar:

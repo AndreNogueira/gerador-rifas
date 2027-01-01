@@ -46,7 +46,8 @@ TEXTOS = {
                             "Statistiky používání jsou jen souhrnná čísla."]},
             {"titulo": "Jaké údaje zpracováváme",
              "paragrafos": ["Soubory, které nahrajete (šablona a číslice), se zpracovávají jen k vytvoření losů, leží v dočasné složce na serveru a mažou se po {validade} minutách "
-                            "bez aktivity nebo po stisknutí „Vymazat vše“.",
+                            "bez aktivity nebo po stisknutí „Vymazat vše“."
+                            " Texty, které píšete na losy, například ten na zadní stranu, slouží jen k vytvoření PDF a mažou se spolu s nimi; nejsou součástí statistik ani záznamů a text na zadní stranu není ani v kódu pro jiné zařízení.",
                             "Abychom věděli, jak se služba používá, zaznamenáváme počty: kolik návštěv, generování a stažení, zvolený jazyk a motiv a typ obrazovky. "
                             "Zaznamenáváme také zemi návštěvy (jen kód, například «PT»), kterou síť hostingu odvodí z IP adresy; samotnou IP adresu neukládáme. Nikdy nezaznamenáváme IP adresy, názvy souborů, obsah souborů ani úplnou identifikaci prohlížeče.",
                             "IP adresa se používá jen v paměti, na okamžik, k omezení počtu zakázek za minutu a my ji neukládáme. Poskytovatel hostingu "
@@ -56,6 +57,7 @@ TEXTOS = {
              "paragrafos": ["Ve vašem prohlížeči (místní úložiště) ukládáme vaše předvolby: jazyk, motiv, světlý nebo tmavý režim a poslední hodnoty formuláře. "
                             "Abyste nemuseli práci opakovat z roku na rok, může ve vašem prohlížeči zůstat i soubor s číslicemi (nikdy na našem serveru); „Vymazat vše“ ho smaže. "
                             "Nepoužíváme reklamní ani sledovací cookies.",
+                            "Losování provedená na stránce losování (datum, název, vylosovaná čísla a odkaz) se ukládají do seznamu ve vašem prohlížeči, jen v tomto zařízení a bez jmen kupujících; na téže stránce můžete smazat jednotlivá i všechna.",
                             "Videa na blogu jsou na YouTube, který patří Googlu. Přehrávač se otevře až po kliknutí na video; od té chvíle YouTube dostane vaši IP adresu a uplatní vlastní pravidla ochrany osobních údajů."]},
             {"titulo": '„Moje uložené“',
              "paragrafos": ['Tlačítko „Uložit pro příště“ uloží šablonu, číslice a nastavení, pod zvoleným názvem, jen ve vašem vlastním prohlížeči; nikdy se nedostanou na náš server a kdykoli je můžete v témže okně smazat.',

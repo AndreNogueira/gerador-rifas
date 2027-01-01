@@ -46,7 +46,8 @@ TEXTOS = {
                             "De gebruiksstatistieken zijn alleen totalen."]},
             {"titulo": "Welke gegevens we verwerken",
              "paragrafos": ["De bestanden die u uploadt (sjabloon en cijfers) worden alleen verwerkt om de loten te maken, staan in een tijdelijke map op de server en worden na {validade} minuten "
-                            "zonder activiteit verwijderd, of als u op ‘Alles wissen’ drukt.",
+                            "zonder activiteit verwijderd, of als u op ‘Alles wissen’ drukt."
+                            " De teksten die u voor de loten schrijft, zoals die op de achterkant, dienen alleen om de pdf's te maken en worden samen daarmee verwijderd; ze komen niet in statistieken of logboeken, en de tekst op de achterkant gaat ook niet mee in de code voor een ander apparaat.",
                             "Om te weten hoe de dienst wordt gebruikt, registreren we tellingen: hoeveel bezoeken, generaties en downloads, de gekozen taal en het gekozen thema en het schermtype. "
                             "We registreren ook het land van het bezoek (alleen de code, bijvoorbeeld «PT»), dat het hostingnetwerk afleidt uit het IP-adres; het IP zelf bewaren we niet. We registreren nooit IP-adressen, bestandsnamen, de inhoud van bestanden of de volledige browseraanduiding.",
                             "Het IP-adres wordt alleen kortstondig in het geheugen gebruikt om het aantal opdrachten per minuut te beperken en wordt door ons niet bewaard. De hostingaanbieder "
@@ -56,6 +57,7 @@ TEXTOS = {
              "paragrafos": ["We bewaren in uw browser (lokale opslag) uw voorkeuren: de taal, het thema, de lichte of donkere modus en de laatste formulierwaarden. "
                             "Om het werk van jaar tot jaar niet te herhalen kan ook het cijferbestand in uw browser blijven (nooit op onze server); ‘Alles wissen’ verwijdert het. "
                             "We gebruiken geen advertentie- of volgcookies.",
+                            "Trekkingen die u op de trekkingspagina doet (datum, titel, getrokken nummers en link) staan in een lijst in uw browser, alleen op dit apparaat en zonder namen van kopers; u kunt ze daar afzonderlijk of allemaal wissen.",
                             "De video’s op de blog staan op YouTube, van Google. De speler opent pas wanneer u op de video klikt; vanaf dat moment ontvangt YouTube uw IP-adres en gelden de eigen privacyregels van YouTube."]},
             {"titulo": '‘Mijn opgeslagen instellingen’',
              "paragrafos": ['De knop ‘Opslaan voor de volgende keer’ slaat de sjabloon, de cijfers en de opties op, onder de naam die u kiest, uitsluitend in uw eigen browser; ze bereiken onze server nooit, en u kunt ze op elk moment in hetzelfde venster verwijderen.',

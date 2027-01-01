@@ -420,6 +420,19 @@ def cena_pilha(a, g, T):
     g.segundos(4.2, T("Corte juntas as folhas do PDF: cada monte sai por ordem", "Cut the PDF's sheets together: every pile comes out in order"))
 
 
+def cena_verso(a, g, T):
+    """#504. Falta gravar em Windows com ecrã: só entra em CENAS (com UMA_RIFA) com o vídeo e com "windows" em `core/tutorial.py`, como a da cartela."""
+    g.segundos(1.8, T("Texto no verso do bilhete", "Text on the back of the ticket"))
+    j = abrir(a, "opcoes", extras.Opcoes, "+660+60")
+    g.segundos(1.4, T("Menu «Extras» → «Séries, cor e logótipo…» → «Texto do verso»", "Menu “Extras” → “Series, color and logo…” → “Text on the back”"))
+    a.v_verso.set(T("Os prémios levantam-se até 31 de janeiro na sede.\nContacto: geral@exemplo.pt", "Collect prizes by January 31 at the club.\nContact: info@example.com"))
+    g.segundos(2.0, T("Escreva as regras ou os contactos", "Type the rules or the contact details"))
+    j.destroy()
+    a._previa()
+    esperar(a, lambda: a.st_titulo[0] == "previa_titulo_n")
+    g.segundos(4.2, T("Depois de cada folha vem a do verso: imprima dos dois lados", "Each sheet is followed by its back: print on both sides"))
+
+
 def cena_passo(a, g, T):
     """#503. Falta gravar em Windows com ecrã: só entra em CENAS (com UMA_RIFA) com o vídeo e com "windows" em `core/tutorial.py`, como a da cartela."""
     g.segundos(1.8, T("Numerar de 2 em 2 e sufixo", "Count by 2 and suffix"))

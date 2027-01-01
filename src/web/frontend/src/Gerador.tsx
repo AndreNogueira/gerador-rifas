@@ -319,7 +319,9 @@ function Acoes({
           {t("web_erro_rede")}
         </p>
       )}
-      {tr?.entrega && !a_gerar && <Entrega caixa={entregaEl} entrega={tr.entrega} />}
+      {tr?.entrega && !a_gerar && (
+        <Entrega caixa={entregaEl} entrega={tr.entrega} verso={campos.verso.trim() !== ""} />
+      )}
       {tr?.entrega && !a_gerar && <Donativo url={donativoUrl} variante="cartao" />}
       {tr?.entrega && !a_gerar && <Partilhar variante="cartao" />}
       {(s.registo.length > 0 || (sessao?.avisos.length ?? 0) > 0) && (
@@ -427,8 +429,11 @@ function Acoes({
 function Entrega({
   entrega,
   caixa,
+  verso,
 }: {
   entrega: NonNullable<Sessao["trabalho"]["entrega"]>;
+  /** Há texto no verso: diz-se também para que lado se vira a folha. */
+  verso: boolean;
   caixa: RefObject<HTMLDivElement | null>;
 }) {
   const [convidar, setConvidar] = useState(false);
@@ -458,6 +463,11 @@ function Entrega({
       <p className="dica" data-testid="imprimir-100">
         {t("web_imprimir_100")}
       </p>
+      {verso && (
+        <p className="dica" data-testid="imprimir-verso">
+          {t("web_verso_imprimir")}
+        </p>
+      )}
       {convidar && <ConviteComentario />}
     </div>
   );

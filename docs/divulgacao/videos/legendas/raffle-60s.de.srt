@@ -1,0 +1,60 @@
+1
+00:00:00,000 --> 00:00:02,950
+500 Lose von Hand nummerieren?
+
+2
+00:00:03,000 --> 00:00:06,950
+Erhalte sie fertig nummeriert und druckbereit.
+
+3
+00:00:07,000 --> 00:00:10,950
+Du hast ein Design aus Canva? Lade es hoch.
+
+4
+00:00:11,000 --> 00:00:14,450
+Füge die Ziffern 0–9 in deiner Schrift hinzu.
+
+5
+00:00:14,500 --> 00:00:17,950
+Wie viele Lose? Zum Beispiel 500.
+
+6
+00:00:18,000 --> 00:00:20,950
+Gib den Dateien einen Namen.
+
+7
+00:00:21,000 --> 00:00:23,950
+Tippe auf „Erzeugen“.
+
+8
+00:00:24,000 --> 00:00:26,450
+Deine PDFs sind druckbereit.
+
+9
+00:00:26,500 --> 00:00:30,950
+500 Lose auf 100 Blättern.
+
+10
+00:00:31,000 --> 00:00:35,950
+Kein Design? Wähle eine fertige Vorlage.
+
+11
+00:00:36,000 --> 00:00:41,450
+Trage Titel und Preise ein.
+
+12
+00:00:41,500 --> 00:00:46,450
+Prüfe die Vorschau, bevor du sie verwendest.
+
+13
+00:00:46,500 --> 00:00:51,950
+Dann ziehe die Gewinner mit einem öffentlichen Code.
+
+14
+00:00:52,000 --> 00:00:55,950
+Gleicher Code, gleiches Ergebnis. Jeder kann es prüfen.
+
+15
+00:00:56,000 --> 00:00:59,950
+Ohne Installation, ohne Konto. Link im Kanalprofil.
+

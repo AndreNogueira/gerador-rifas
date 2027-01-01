@@ -7,6 +7,9 @@ import { galeriaNoEndereco, semPrefixo } from "./rota";
 
 export const PAPEIS = ["A4", "A3", "A5", "Letter", "Legal"] as const;
 
+/** Carateres do texto do verso (`core.verso.MAX_TEXTO`). */
+export const MAX_VERSO = 600;
+
 /** Os valores iniciais são os da app Windows. */
 export const PADRAO: Campos = {
   nome: "",
@@ -22,6 +25,7 @@ export const PADRAO: Campos = {
   saltar: "",
   passo: "1",
   sufixo: "",
+  verso: "",
   cor_serie: "",
   por_pilha: "",
   marcas: "",
@@ -113,11 +117,13 @@ export function ligacaoDosCampos(campos: Campos, base: string): string {
     const deSempre = campo === "passo" && v.trim() === "1";
     if (v !== "" && !deSempre && (campo !== "qr_id" || campos.qr === "1")) p.set(curto, v);
   }
-  return `${base}?${p.toString()}`;
+  // o texto do verso pode ter contactos: vai depois do «#», que o browser não envia ao servidor
+  const verso = campos.verso.trim() ? `#v=${encodeURIComponent(campos.verso)}` : "";
+  return `${base}?${p.toString()}${verso}`;
 }
 
 /** Lê uma ligação partilhada: só valores que o formulário aceitaria; tudo o resto ignora-se (o servidor valida outra vez). */
-export function camposDaLigacao(pesquisa: string): Partial<Campos> {
+export function camposDaLigacao(pesquisa: string, ancora = ""): Partial<Campos> {
   const p = new URLSearchParams(pesquisa);
   const saida: Partial<Campos> = {};
   const numero = (v: string | null, max: number) =>
@@ -155,6 +161,9 @@ export function camposDaLigacao(pesquisa: string): Partial<Campos> {
   const nome = p.get("nome");
   if (nome && nome.length <= 80 && [...nome].every((c) => c >= " " && c !== "<" && c !== ">"))
     saida.nome = nome; // sem controlo nem HTML
+  const verso = new URLSearchParams(ancora.replace(/^#/, "")).get("v");
+  if (verso?.trim() && verso.length <= MAX_VERSO && [...verso].every((c) => c >= " " || c === "\n"))
+    saida.verso = verso;
   return saida;
 }
 
@@ -162,7 +171,7 @@ export function camposDaLigacao(pesquisa: string): Partial<Campos> {
 function daLigacaoDeArranque(): Partial<Campos> {
   try {
     if (semPrefixo(window.location.pathname) !== "/criar" || !window.location.search) return {};
-    const campos = camposDaLigacao(window.location.search);
+    const campos = camposDaLigacao(window.location.search, window.location.hash);
     // o desenho pedido fica: é o gerador, que só se carrega a seguir, quem o lê e apaga
     const galeria = galeriaNoEndereco();
     const resto = galeria ? `?${new URLSearchParams({ galeria })}` : "";

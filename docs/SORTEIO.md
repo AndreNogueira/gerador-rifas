@@ -70,6 +70,10 @@ Sem `n`, `s` nem `p`, a ligação abre com a lista posta e **por sortear**: é a
 
 A app Windows não faz ligações: mostra a impressão digital e grava o ficheiro «só números», que se abre no site com o mesmo intervalo e o mesmo código.
 
+## Imagem do resultado e sorteios feitos no aparelho (#511)
+
+Só no site, tudo no browser. A imagem (`sorteioImagem.ts`, quadrada 1080×1080 ou vertical 1080×1920) só se faz com o resultado à vista; leva o título, os números pela ordem, a data, o domínio e o caminho para confirmar (a ligação completa vai no texto da partilha), a lista abreviada se houver e, só se a pessoa marcar, o prémio. A lista (`sorteiosFeitos.ts`, `localStorage` `rifas.sorteios`, os últimos 20) guarda os sorteios feitos aqui, nunca os que se abrem por uma ligação, e nunca nomes. A data da imagem é a da lista; num sorteio aberto por ligação é a do dia em que se faz a imagem.
+
 ## A semente é o que torna o sorteio honesto
 
 O algoritmo é público, por isso **quem escolhe a semente controla o resultado**. Para ninguém poder escolher uma semente que lhe dê um número favorável, a semente tem de ser algo que:
