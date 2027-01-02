@@ -264,8 +264,29 @@ describe("partilhar por ligação", () => {
   it("uma ligação que não existe mostra o aviso e não estraga a página", async () => {
     servidor.partilhaEditor = true;
     abrir("/precario?p=naoexiste1");
-    expect(await screen.findByTestId("precario-erro")).toHaveTextContent("já não existe");
-    expect(screen.getByTestId("precario-preco-agua")).toBeInTheDocument();
+    expect(await screen.findByTestId("precario-ligacao-aviso")).toHaveTextContent("já não existe");
+    // a pré-visualização que chega a seguir não o apaga; mexer no preçário, sim (#529)
+    await screen.findByTestId("precario-previa-img", {}, { timeout: 5000 });
+    expect(screen.getByTestId("precario-ligacao-aviso")).toBeInTheDocument();
+    await userEvent.type(screen.getByTestId("precario-preco-agua"), "1");
+    expect(screen.queryByTestId("precario-ligacao-aviso")).toBeNull();
+  });
+
+  it("a ligação copiada some quando o preçário muda, e «Recomeçar» limpa o preço da categoria (#529)", async () => {
+    servidor.partilhaEditor = true;
+    abrir();
+    const categoria = await screen.findByTestId("precario-preco-categoria-bebidas");
+    await userEvent.type(categoria, "abc");
+    expect(categoria).toHaveAttribute("aria-invalid", "true");
+    await userEvent.clear(categoria);
+    await userEvent.type(categoria, "2");
+    await userEvent.click(screen.getByTestId("precario-partilhar"));
+    expect(await screen.findByTestId("precario-ligacao")).toBeInTheDocument();
+    await userEvent.type(screen.getByTestId("precario-preco-agua"), "5");
+    expect(screen.queryByTestId("precario-ligacao")).toBeNull();
+    await userEvent.click(screen.getByTestId("precario-recomecar"));
+    await userEvent.click(await screen.findByTestId("dialogo-ok"));
+    expect(screen.getByTestId("precario-preco-categoria-bebidas")).toHaveValue("");
   });
 });
 

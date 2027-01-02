@@ -134,7 +134,8 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
   });
   const setD = (alterar: (x: Desenho) => Desenho, chave?: string) => definir(alterar, chave);
   const [aviso, setAviso] = useState("");
-  const [ligacao, setLigacao] = useState("");
+  // a ligação copiada só se mostra enquanto for a do desenho que está no ecrã (#529)
+  const [ligacao, setLigacao] = useState({ url: "", desenho: "" });
   const ficheiro = useRef<HTMLInputElement>(null);
   const [sel, setSel] = useState<string | null>(null);
   const svg = useRef<SVGSVGElement>(null);
@@ -273,7 +274,7 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
     try {
       const r = await api.partilharEditor(paraEnviar(semImagens(d)));
       const url = enderecoPublico(`/editor?d=${r.id}`);
-      setLigacao(url);
+      setLigacao({ url, desenho: JSON.stringify(paraEnviar(semImagens(d))) });
       setAviso("");
       await navigator.clipboard?.writeText(url).catch(() => undefined);
     } catch (e) {
@@ -739,9 +740,9 @@ export function Editor({ partilha = false }: { partilha?: boolean }) {
             {aviso}
           </p>
         )}
-        {ligacao && (
+        {ligacao.url && ligacao.desenho === JSON.stringify(paraEnviar(semImagens(d))) && (
           <p role="status" data-testid="editor-ligacao">
-            {t("web_editor_partilha_ok")} <code>{ligacao}</code>
+            {t("web_editor_partilha_ok")} <code>{ligacao.url}</code>
           </p>
         )}
         {p.numero && (

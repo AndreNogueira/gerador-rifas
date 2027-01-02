@@ -399,7 +399,12 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
   const [erroDoCatalogo, setErroDoCatalogo] = useState("");
   const [tentativaDoCatalogo] = useTentarDeNovo(!!erroDoCatalogo);
   const [aDesenhar, setADesenhar] = useState(false);
-  const [ligacao, setLigacao] = useState("");
+  // a ligação copiada só se mostra enquanto for a do que está no ecrã (#529)
+  const [ligacao, setLigacao] = useState({ url: "", pedido: "" });
+  // o aviso de uma ligação que não abriu fica até a pessoa mexer em alguma coisa (a pré-visualização não o apaga)
+  const [semLigacao, setSemLigacao] = useState({ texto: "", visto: "" });
+  // o que se escreveu em «preço da categoria»: vai para todos os artigos dela
+  const [precosDeCategoria, setPrecosDeCategoria] = useState<Record<string, string>>({});
   const [iconesAbertos, setIconesAbertos] = useState(""); // a chave da linha cujas imagens estão à vista
   const contador = useRef(0);
 
@@ -454,10 +459,12 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
             assinatura(aberto),
           );
           setE(aberto);
-        } else setErro(t("web_precario_ligacao_invalida"));
+        } else setSemLigacao({ texto: t("web_precario_ligacao_invalida"), visto: assinatura(meu) });
         window.history.replaceState({}, "", window.location.pathname);
       })
-      .catch((x: unknown) => setErro(textoDoErro(x, t)));
+      .catch((x: unknown) =>
+        setSemLigacao({ texto: textoDoErro(x, t), visto: assinatura(eAtual.current ?? e) }),
+      );
   }, [cat, e]);
 
   const artigos = useMemo(() => {
@@ -557,7 +564,10 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
       </div>
     );
 
-  const ocasiaoAtual = (id: string) => setE(trocarOcasiao(cat, e, id));
+  const ocasiaoAtual = (id: string) => {
+    setPrecosDeCategoria({});
+    setE(trocarOcasiao(cat, e, id));
+  };
   const alternar = (id: string) => {
     const ja = e.linhas.some((l) => l.artigo === id);
     mudar({
@@ -604,12 +614,14 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
   };
   const mudarPreco2 = (chave: string, preco2: string) =>
     mudar({ linhas: e.linhas.map((l) => (l.chave === chave ? { ...l, preco2 } : l)) });
-  const precoDaCategoria = (id: string, preco: string) =>
+  const precoDaCategoria = (id: string, preco: string) => {
+    setPrecosDeCategoria((antes) => ({ ...antes, [id]: preco }));
     mudar({
       linhas: e.linhas.map((l) =>
         (l.artigo ? artigos.get(l.artigo)?.categoria : l.categoria) === id ? { ...l, preco } : l,
       ),
     });
+  };
   const nomeDe = (l: Linha) =>
     l.nome ||
     (l.combo ? l.combo.map((a) => artigos.get(a)?.nome ?? a).join(" + ") : artigos.get(l.artigo)?.nome) ||
@@ -659,6 +671,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
     // só pergunta se já mexeu no que abriu
     const mexido = assinatura(e) !== anterior.aberto && temTrabalho(cat, mes, e);
     if (mexido && !(await confirmar(t("web_confirmar_apagar"), t("web_partilha_voltar")))) return;
+    setPrecosDeCategoria({});
     setE(estadoInicial(cat, mes, anterior.meu));
     anterior.largar();
   };
@@ -667,6 +680,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
     const rotulo = t("web_precario_recomecar");
     if (temTrabalho(cat, mes, e) && !(await confirmar(t("web_confirmar_apagar"), rotulo))) return;
     setE(base(cat, mes)); // o rascunho guardado segue-o
+    setPrecosDeCategoria({});
     setPesquisa("");
   };
 
@@ -675,7 +689,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
     try {
       const r = await api.partilharPrecario(pedido);
       const url = enderecoPublico(`/precario?p=${r.id}`);
-      setLigacao(url);
+      setLigacao({ url, pedido: chavePedido });
       setErro("");
       try {
         localStorage.setItem(CHAVE_LIGACAO_PRECARIO, url); // o atalho do cartaz (B10) lê esta ligação
@@ -838,6 +852,8 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
                       data-testid={`precario-preco-categoria-${c.id}`}
                       placeholder={t("web_precario_preco")}
                       maxLength={24}
+                      value={precosDeCategoria[c.id] ?? ""}
+                      aria-invalid={precoInvalido(precosDeCategoria[c.id] ?? "")}
                       onChange={(ev) => precoDaCategoria(c.id, ev.target.value)}
                     />
                   </label>
@@ -1196,14 +1212,19 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
           ) : (
             !precoMau && <p aria-busy="true">{t("web_precario_a_desenhar")}</p>
           )}
+          {semLigacao.texto && semLigacao.visto === assinatura(e) && (
+            <p role="alert" className="cor-aviso" data-testid="precario-ligacao-aviso">
+              {semLigacao.texto}
+            </p>
+          )}
           {(precoMau || erro) && (
             <p role="alert" data-testid="precario-erro">
               {precoMau ? t("err_precario_preco", { car: precoMau }) : erro}
             </p>
           )}
-          {ligacao && (
+          {ligacao.url && ligacao.pedido === chavePedido && (
             <p role="status" data-testid="precario-ligacao">
-              {t("web_precario_partilha_ok")} <code>{ligacao}</code>
+              {t("web_precario_partilha_ok")} <code>{ligacao.url}</code>
             </p>
           )}
           <div className="precario-acoes">
