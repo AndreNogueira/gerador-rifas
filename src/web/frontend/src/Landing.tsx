@@ -8,20 +8,29 @@ import { Ligacao, N_LINGUAS } from "./rota";
 
 // as mesmas de `guias.PARA_PUBLICOS` (src/web/guias/__init__.py): os guias por público, para os cartões de "casos de uso".
 // O valor é o desenho da galeria que ilustra cada um (`public/landing/bilhete-<id>-<lg>.webp`, `scripts/gerar_imagens_landing.py`).
-// «Para o resto da festa» (#281): as mesmas ligações que `seo._party_tools_html`
+// «Para o resto da festa» (#281, #561): as mesmas ligações e descrições que `seo._party_tools_html`
 const FERRAMENTAS_DA_FESTA = [
-  ["/precario", "web_precario_titulo"],
-  ["/cartaz", "web_cartaz_titulo"],
-  ["/calendario-de-atividades", "web_calendario_titulo"],
-  ["/cartela-de-rifa", "web_cartela_titulo"],
-  ["/quadro-de-numeros", "web_quadro_titulo"],
-  ["/mapa-de-mesas", "web_mesas_titulo"],
-  ["/crachas-e-certificados", "web_crachas_titulo"],
-  ["/folhas-de-organizacao", "web_org_titulo"],
-  ["/cartoes-de-bingo", "web_bingo_titulo"],
-  ["/calculadora-de-rifa", "web_calculadora"],
-  ["/sorteio", "web_sorteio"],
+  ["/precario", "web_precario_titulo", "precario"],
+  ["/cartaz", "web_cartaz_titulo", "cartaz"],
+  ["/calendario-de-atividades", "web_calendario_titulo", "calendario"],
+  ["/cartela-de-rifa", "web_cartela_titulo", "cartela"],
+  ["/quadro-de-numeros", "web_quadro_titulo", "quadro"],
+  ["/mapa-de-mesas", "web_mesas_titulo", "mesas"],
+  ["/crachas-e-certificados", "web_crachas_titulo", "crachas"],
+  ["/folhas-de-organizacao", "web_org_titulo", "org"],
+  ["/cartoes-de-bingo", "web_bingo_titulo", "bingo"],
+  ["/calculadora-de-rifa", "web_calculadora", "calculadora"],
+  ["/sorteio", "web_sorteio", "sorteio"],
 ] as const;
+
+// «Tudo o que precisa» (#561): os quatro cartões, como em `seo._body_landing`
+const CARTOES_DA_RIFA = [
+  ["criar", "/criar"],
+  ["vendas", "/quadro-de-numeros"],
+  ["sorteio", "/sorteio"],
+  ["impressao", "/criar"],
+] as const;
+const VANTAGENS = ["gratis", "registo", "marca", "linguas", "privacidade"] as const;
 
 const CASOS_DE_USO: Record<string, string> = {
   escolas: "escola",
@@ -86,7 +95,7 @@ function usePerguntasTeaser(): PerguntaFrequente[] | null {
 /**
  * `/`: a página inicial (desde o B5b uma landing explicativa com uma chamada a `/criar`, a ferramenta; ver `Gerador.tsx`,
  * agora em "/criar"). Reforçada nas issues #223/#228 a partir da pesquisa de palavras-chave e da maqueta aprovada: hero,
- * «como funciona» em 3 passos, destaques, casos de uso (ligados aos guias reais de `guias.PARA_PUBLICOS`, não a uma lista
+ * «como funciona» em 3 passos, o que se faz com a rifa e as vantagens (#561), casos de uso (ligados aos guias reais de `guias.PARA_PUBLICOS`, não a uma lista
  * genérica) e um resumo da FAQ. As imagens (`public/landing/`, `scripts/gerar_imagens_landing.py`) são do próprio produto: a
  * folha numerada no topo, um recorte da ferramenta por passo e desenhos da galeria, tudo por língua. O título vem de
  * `/api/textos` (`web_lp_nome`), como as outras páginas (`App.tsx`). O servidor já manda o mesmo conteúdo no HTML estático
@@ -176,17 +185,23 @@ export function Landing() {
           </p>
         </section>
 
-        <section className="landing-seccao landing-destaques">
+        <section className="landing-seccao" data-testid="landing-funcionalidades">
           <div className="landing-titulo-seccao">
             <h2>{t("web_lp_destaques_titulo")}</h2>
-            <p>{t("web_lp_destaques_subtitulo")}</p>
           </div>
           <ul className="landing-grelha landing-grelha-4">
-            {(["sorteio", "series", "linguas", "semconta"] as const).map((nome) => (
-              <li key={nome}>
-                <h3>{t(`web_lp_destaque_${nome}_t`, { n_linguas: N_LINGUAS })}</h3>
-                <p>{t(`web_lp_destaque_${nome}_b`)}</p>
+            {CARTOES_DA_RIFA.map(([nome, para]) => (
+              <li key={nome} className="landing-cartao-ligacao">
+                <h3>
+                  <Ligacao para={para}>{t(`web_lp_fazer_${nome}_t`)}</Ligacao>
+                </h3>
+                <p>{t(`web_lp_fazer_${nome}_b`)}</p>
               </li>
+            ))}
+          </ul>
+          <ul className="landing-vantagens" data-testid="landing-vantagens">
+            {VANTAGENS.map((nome) => (
+              <li key={nome}>{t(`web_lp_vant_${nome}`, { n_linguas: N_LINGUAS })}</li>
             ))}
           </ul>
         </section>
@@ -225,13 +240,16 @@ export function Landing() {
           <div className="landing-titulo-seccao">
             <h2>{t("web_lp_ferramentas_titulo")}</h2>
           </div>
-          <p className="guia-ligacoes">
-            {FERRAMENTAS_DA_FESTA.map(([para, chave]) => (
-              <Ligacao key={para} para={para} className="botao secundario">
-                {t(chave)}
-              </Ligacao>
+          <ul className="landing-grelha landing-grelha-3">
+            {FERRAMENTAS_DA_FESTA.map(([para, chave, nome]) => (
+              <li key={para} className="landing-cartao-ligacao">
+                <h3>
+                  <Ligacao para={para}>{t(chave)}</Ligacao>
+                </h3>
+                <p>{t(`web_lp_ferr_${nome}`)}</p>
+              </li>
             ))}
-          </p>
+          </ul>
         </section>
 
         <section className="landing-seccao" data-testid="landing-guias">

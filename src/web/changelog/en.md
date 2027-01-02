@@ -121,6 +121,8 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Owner's panel:** goals being typed no longer get lost, and a short database failure no longer leaves gaps in the statistics.
 - **Simpler raffle creation:** only the essentials show; the rest is under “More options” and “Lists and sharing”, which open by themselves when needed. Each finished step gets a check mark, you are told what is missing before generating and, after downloading, the control sheet and the draw are suggested.
 - **Less clutter at the top:** comments and problem reports moved to the menu, and the footer now links to the licences.
+- The home page now shows what you can do in four cards, lists the advantages separately and describes each tool.
+- The titles and descriptions shown by search engines now put the raffle generator first and Canva less.
 
 ### Fixed
 - **Gallery tickets in the chosen language**: "No.", "Name:", "Tel.:" and the sample text always came out in Portuguese. The letters "Đ", "Ď" and "ď" no longer print as a square. The thumbnails in the design picker follow the language too.

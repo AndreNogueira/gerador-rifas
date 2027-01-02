@@ -121,6 +121,8 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Panel właściciela:** cele, które się wpisuje, już się nie gubią, a krótka awaria bazy danych nie zostawia dziur w statystykach.
 - **Łatwiejsze tworzenie losów:** widać to, co najważniejsze; reszta jest w „Więcej opcji” i „Listy i udostępnianie”, które otwierają się same, gdy trzeba. Ukończony krok ma ptaszek, widać, czego brakuje do wygenerowania, a po pobraniu podpowiadane są arkusz kontrolny i losowanie.
 - **Mniej zamieszania u góry:** komentarze i zgłoszenia problemów są w menu, a stopka prowadzi do licencji.
+- Strona główna pokazuje w czterech kartach, co można zrobić, osobno zalety oraz opis każdego narzędzia.
+- Tytuły i opisy w wyszukiwarkach mówią najpierw o generatorze losów, a mniej o Canvie.
 
 ### Naprawione
 - **Losy z galerii w wybranym języku**: „Nr”, „Imię:”, „Tel.:” i tekst przykładowy były zawsze po portugalsku. Litery „Đ”, „Ď” i „ď” nie drukują się już jako kwadrat. Miniatury w wyborze wzorów też zmieniają się wraz z językiem.

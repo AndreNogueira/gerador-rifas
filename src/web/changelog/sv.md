@@ -121,6 +121,8 @@
 - **Ägarens panel:** målen som håller på att skrivas går inte längre förlorade, och ett kort databasavbrott lämnar inga hål i statistiken.
 - **Enklare att skapa lotter:** det viktigaste syns; resten finns under ”Fler alternativ” och ”Listor och delning”, som öppnas av sig själva vid behov. Varje klart steg bockas av, du ser vad som saknas och efter nedladdningen föreslås kontrollblad och dragning.
 - **Lugnare högst upp:** kommentarer och felrapporter finns i menyn och sidfoten länkar till licenserna.
+- Startsidan visar nu i fyra kort vad du kan göra, fördelarna för sig och en beskrivning av varje verktyg.
+- Titlarna och beskrivningarna i sökmotorer sätter nu lottgeneratorn först och nämner Canva mindre.
 
 ### Åtgärdat
 - **Galleriets lotter på det valda språket**: ”Nr”, ”Namn:”, ”Tel.:” och exempeltexten kom alltid på portugisiska. Bokstäverna ”Đ”, ”Ď” och ”ď” skrivs inte längre ut som en ruta. Miniatyrerna i designväljaren följer också språket.

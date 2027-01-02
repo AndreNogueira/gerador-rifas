@@ -196,12 +196,28 @@ def _share_image(lg: str) -> str:
 
 
 # «Para o resto da festa» na página inicial (#281): as mesmas ligações que `Landing.tsx`
-_PARTY_TOOLS = (("/precario", "web_precario_titulo"), ("/cartaz", "web_cartaz_titulo"), ("/calendario-de-atividades", "web_calendario_titulo"),
-                ("/cartela-de-rifa", "web_cartela_titulo"), ("/quadro-de-numeros", "web_quadro_titulo"), ("/mapa-de-mesas", "web_mesas_titulo"), ("/crachas-e-certificados", "web_crachas_titulo"), ("/folhas-de-organizacao", "web_org_titulo"), ("/cartoes-de-bingo", "web_bingo_titulo"), ("/calculadora-de-rifa", "web_calculadora"), ("/sorteio", "web_sorteio"))
+_PARTY_TOOLS = (
+    ("/precario", "web_precario_titulo", "precario"),
+    ("/cartaz", "web_cartaz_titulo", "cartaz"),
+    ("/calendario-de-atividades", "web_calendario_titulo", "calendario"),
+    ("/cartela-de-rifa", "web_cartela_titulo", "cartela"),
+    ("/quadro-de-numeros", "web_quadro_titulo", "quadro"),
+    ("/mapa-de-mesas", "web_mesas_titulo", "mesas"),
+    ("/crachas-e-certificados", "web_crachas_titulo", "crachas"),
+    ("/folhas-de-organizacao", "web_org_titulo", "org"),
+    ("/cartoes-de-bingo", "web_bingo_titulo", "bingo"),
+    ("/calculadora-de-rifa", "web_calculadora", "calculadora"),
+    ("/sorteio", "web_sorteio", "sorteio"),
+)
 
 
-def _party_tools_html(lg: str) -> str:
-    itens = "".join(f'<li><a href="{_escaped_path(lg, c)}">{html.escape(_page_name(chave)(lg))}</a></li>' for c, chave in _PARTY_TOOLS)
+def _party_tools_html(lg: str, descricoes: bool = False) -> str:
+    # na página inicial cada ferramenta leva uma descrição curta (#561), como em `Landing.tsx`
+    itens = "".join(
+        f'<li><a href="{_escaped_path(lg, c)}">{html.escape(_page_name(chave)(lg))}</a>'
+        + (f": {html.escape(i18n.traduzir(f'web_lp_ferr_{nome}', lg))}" if descricoes else "") + "</li>"
+        for c, chave, nome in _PARTY_TOOLS
+    )
     return f"<section><h2>{html.escape(i18n.traduzir('web_lp_ferramentas_titulo', lg))}</h2><ul>{itens}</ul></section>"
 
 
@@ -212,16 +228,19 @@ def _raffle_link(lg: str, chave: str = "web_festa_rifa") -> str:
 
 def _body_landing(lg: str) -> str:
     """O corpo de `/` (B5b, reforçado nas issues #223/#228): a página inicial explicativa — introdução, «como funciona»
-    em 3 passos, destaques, casos de uso (ligados aos guias reais de `guias.PARA_PUBLICOS`), um resumo da FAQ e um
+    em 3 passos, o que se faz com a rifa e as vantagens (#561), casos de uso (ligados aos guias reais de `guias.PARA_PUBLICOS`), um resumo da FAQ e um
     convite final — com o mesmo conteúdo que `Landing.tsx`, para quem não corre JavaScript. A semente do rastreio das
     línguas fica aqui (`_linguas_html`; vivia em `_body_home` antes de a ferramenta se mudar para `/criar`)."""
     def _t(chave: str, **params) -> str:
         return html.escape(i18n.traduzir(chave, lg, **params))
 
     passos = "".join(f"<li><strong>{_t(f'web_lp_passo{i}_t')}:</strong> {_t(f'web_lp_passo{i}_b')}</li>" for i in (1, 2, 3))
-    destaques = "".join(
-        f"<li><strong>{_t(f'web_lp_destaque_{nome}_t', n_linguas=len(i18n.LINGUAS))}:</strong> {_t(f'web_lp_destaque_{nome}_b')}</li>"
-        for nome in ("sorteio", "series", "linguas", "semconta")
+    funcionalidades = "".join(
+        f'<li><a href="{_escaped_path(lg, caminho)}">{_t(f"web_lp_fazer_{nome}_t")}</a>: {_t(f"web_lp_fazer_{nome}_b")}</li>'
+        for nome, caminho in (("criar", "/criar"), ("vendas", "/quadro-de-numeros"), ("sorteio", "/sorteio"), ("impressao", "/criar"))
+    )
+    vantagens = "".join(
+        f"<li>{_t(f'web_lp_vant_{nome}', n_linguas=len(i18n.LINGUAS))}</li>" for nome in ("gratis", "registo", "marca", "linguas", "privacidade")
     )
     casos = "".join(
         f'<li><a href="{_escaped_path(lg, guias.CAMINHOS[nome])}">{html.escape(guias.guia(nome, lg)["titulo"])}</a>: '
@@ -237,10 +256,10 @@ def _body_landing(lg: str) -> str:
         f'<p><img src="/landing/folha-{lg}.webp" alt="{_t("web_lp_img_folha")}" width="640" height="906" fetchpriority="high"></p>'
         f"<section><h2>{_t('web_lp_como_titulo')}</h2><p>{_t('web_lp_como_subtitulo')}</p><ol>{passos}</ol></section>"
         f"<section><h2>{_t('web_lp_galeria_titulo')}</h2><p>{_t('web_lp_galeria_texto')}</p>{_templates_link(lg)}</section>"
-        f"<section><h2>{_t('web_lp_destaques_titulo')}</h2><p>{_t('web_lp_destaques_subtitulo')}</p><ul>{destaques}</ul></section>"
+        f"<section><h2>{_t('web_lp_destaques_titulo')}</h2><ul>{funcionalidades}</ul><ul>{vantagens}</ul></section>"
         f"<section><h2>{_t('web_lp_casos_titulo')}</h2><p>{_t('web_lp_casos_subtitulo')}</p><ul>{casos}</ul></section>"
         f"<section><h2>{_t('web_graficas_t')}</h2><p>{_t('web_graficas_b')}</p>{_print_shops_link(lg)}</section>"
-        f"{_party_tools_html(lg)}{_guias_html(lg, (*guias.PARA_PUBLICOS, 'graficas'))}"
+        f"{_party_tools_html(lg, descricoes=True)}{_guias_html(lg, (*guias.PARA_PUBLICOS, 'graficas'))}"
         f'<section><h2>{_t("web_faq")}</h2><ul>{faq_itens}</ul>'
         f'<p><a href="{_escaped_path(lg, "/perguntas-frequentes")}">{_t("web_lp_faq_ver_todas")}</a></p></section>'
         f"<section><h2>{_t('web_lp_cta_final_titulo')}</h2><p>{_t('web_lp_cta_final_texto')}</p>{cta}</section>"
@@ -705,7 +724,7 @@ def _faq_page(base: str, lg: str) -> dict:
     }
 
 
-_TITULO_SEM_APP = ("/", "/sorteio", "/cartaz", "/cartela-de-rifa", "/quadro-de-numeros", "/mapa-de-mesas", "/crachas-e-certificados", "/folhas-de-organizacao", "/cartoes-de-bingo", "/modelos-de-rifa", *blog.CAMINHOS.values())   # títulos já descritivos: perdem o nome da app em vez de serem cortados
+_TITULO_SEM_APP = ("/sorteio", "/cartaz", "/cartela-de-rifa", "/quadro-de-numeros", "/mapa-de-mesas", "/crachas-e-certificados", "/folhas-de-organizacao", "/cartoes-de-bingo", "/modelos-de-rifa", *blog.CAMINHOS.values())   # títulos já descritivos: perdem o nome da app em vez de serem cortados
 
 
 @dataclass(frozen=True)
@@ -735,6 +754,8 @@ class Pagina:
             return self.titulo_fixo
         if self.nome is None:
             return texto("t_inicio", lg, app=_app_name(lg))
+        if self.caminho == "/":                          # o título da inicial já diz o que a app é (#562): nunca leva o nome a seguir
+            return self.nome(lg)
         titulo = f"{self.nome(lg)} | {_app_name(lg)}"
         # a inicial aparecia cortada no Google em varias linguas: sem o nome da app quando passa das 60 letras (igual em App.tsx)
         # os artigos do blog contam a largura (CJK a dobrar): o nome da app em japonês já ocupa meio título
@@ -748,7 +769,7 @@ class Pagina:
 
 
 ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
-    Pagina("/", "d_landing", _body_landing, _page_name("web_lp_nome")),
+    Pagina("/", "d_landing", _body_landing, lambda lg: texto("t_landing", lg)),
     Pagina("/criar", "d_inicio", _body_home),
     Pagina("/tutorial", "d_tutorial", _body_tutorial, _tutorial_name),
     Pagina("/video", "d_video", _body_video, _video_name),

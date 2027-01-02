@@ -218,11 +218,11 @@ def test_llms_txt(publico):
 @pytest.mark.parametrize("lg", list(i18n.LINGUAS))
 def test_uma_so_contagem_de_linguas_na_pagina_inicial_no_sobre_e_na_faq(publico, lg):
     """#283: o numero sai sempre de `i18n.LINGUAS` (o portugues do Brasil conta), e o de desenhos nunca se escreve no /sobre."""
-    for chave in ("web_lp_destaque_linguas_t", "web_sobre_corpo"):
+    for chave in ("web_lp_vant_linguas", "web_sobre_corpo"):
         assert "{n_linguas}" in i18n.TEXTOS[lg][chave] and "22" not in i18n.TEXTOS[lg][chave], chave
     assert "24" not in i18n.TEXTOS[lg]["web_sobre_corpo"]
     total = str(len(i18n.LINGUAS))
-    assert i18n.traduzir("web_lp_destaque_linguas_t", lg, n_linguas=total) in publico.get(seo.caminho_na_lingua("/", lg)).text
+    assert i18n.traduzir("web_lp_vant_linguas", lg, n_linguas=total) in publico.get(seo.caminho_na_lingua("/", lg)).text
     for caminho in ("/sobre", "/perguntas-frequentes"):
         corpo = publico.get(seo.caminho_na_lingua(caminho, lg)).text.split('<div class="seo-estatico">')[1]
         assert re.search(rf"(?<!\d){total}(?!\d)", corpo) and "{n_linguas}" not in corpo, caminho

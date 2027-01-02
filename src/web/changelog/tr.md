@@ -121,6 +121,8 @@
 - **Sahip paneli:** yazılmakta olan hedefler artık kaybolmaz; veritabanındaki kısa bir kesinti istatistiklerde boşluk bırakmaz.
 - **Daha kolay bilet oluşturma:** yalnızca gerekli olanlar görünür; gerisi «Diğer seçenekler» ve «Listeler ve paylaşım» altında, gerektiğinde kendiliğinden açılır. Tamamlanan adımlar işaretlenir, üretmek için neyin eksik olduğu söylenir ve indirdikten sonra kontrol çizelgesi ile çekiliş önerilir.
 - **Üstte daha az kalabalık:** yorumlar ve sorun bildirme menüye taşındı; alt bilgide lisans bağlantısı var.
+- Ana sayfa artık yapılabilecekleri dört kartta, avantajları ayrı olarak gösteriyor ve her aracı açıklıyor.
+- Arama motorlarındaki başlık ve açıklamalar artık önce çekiliş oluşturucudan, daha az Canva’dan söz ediyor.
 
 ### Düzeltildi
 - **Galeri biletleri seçilen dilde**: "No", "Ad:", "Tel.:" ve örnek metin hep Portekizce çıkıyordu. "Đ", "Ď" ve "ď" harfleri artık kare olarak basılmıyor. Tasarım seçicideki küçük resimler de dile göre değişir.

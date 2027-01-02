@@ -121,6 +121,8 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Bảng điều khiển chủ sở hữu:** các mục tiêu đang soạn không còn bị mất, và một lần gián đoạn ngắn của cơ sở dữ liệu không để lại khoảng trống trong thống kê.
 - **Tạo vé đơn giản hơn:** chỉ hiện phần cần thiết; phần còn lại nằm trong «Thêm tùy chọn» và «Danh sách và chia sẻ», tự mở khi cần. Mỗi bước hoàn tất có dấu tích, trang cho biết còn thiếu gì để tạo và sau khi tải về sẽ gợi ý bảng đối soát và bốc thăm.
 - **Phần đầu trang gọn hơn:** bình luận và báo lỗi chuyển vào menu, chân trang có liên kết giấy phép.
+- Trang chủ nay cho thấy trong bốn thẻ bạn làm được gì, liệt kê riêng các ưu điểm và mô tả từng công cụ.
+- Tiêu đề và mô tả trên công cụ tìm kiếm nay nói trước về trình tạo vé số và ít nhắc Canva hơn.
 
 ### Đã sửa
 - **Vé trong thư viện theo ngôn ngữ đã chọn**: "Số", "Tên:", "ĐT:" và văn bản mẫu trước đây luôn bằng tiếng Bồ Đào Nha. Các chữ "Đ", "Ď" và "ď" không còn in thành ô vuông. Hình thu nhỏ trong phần chọn mẫu cũng thay đổi theo ngôn ngữ.

@@ -654,12 +654,21 @@ describe("páginas", () => {
     expect(window.location.pathname).toBe("/criar");
   });
 
-  it("a landing mostra «como funciona», destaques, casos de uso ligados aos guias reais e um resumo da FAQ (issues #223/#228)", async () => {
+  it("a landing mostra «como funciona», funcionalidades, vantagens, casos de uso ligados aos guias reais e um resumo da FAQ (issues #223/#228, #561)", async () => {
     window.history.pushState(null, "", "/");
     abrir();
     await screen.findByTestId("landing");
     expect(screen.getByText("Como funciona")).toBeInTheDocument();
-    expect(screen.getByText("Sorteio verificável")).toBeInTheDocument();
+    expect(screen.getByText("Tudo o que precisa para organizar a sua rifa")).toBeInTheDocument();
+    const cartoes = within(t("landing-funcionalidades"));
+    expect(cartoes.getByRole("link", { name: "Organizar as vendas" })).toHaveAttribute(
+      "href",
+      "/quadro-de-numeros",
+    );
+    expect(t("landing-vantagens")).toHaveTextContent("Sem marca de água");
+    expect(t("landing-ferramentas")).toHaveTextContent(
+      "Cartões todos diferentes e um sorteador para projetar.",
+    );
     await waitFor(() => expect(t("landing-caso-escolas")).toBeInTheDocument());
     expect(t("landing-caso-escolas")).toHaveTextContent("Como fazer uma rifa para a escola");
     expect(t("landing-caso-escolas")).toHaveTextContent("Para a visita de estudo");

@@ -121,6 +121,8 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Panel del dueño:** las metas que se están escribiendo ya no se pierden, y una caída breve de la base de datos ya no deja huecos en las estadísticas.
 - **Crear rifas, más fácil:** solo se ve lo esencial; el resto está en «Más opciones» y «Listas y compartir», que se abren solos cuando hace falta. Cada paso completado lleva una marca, se indica lo que falta para generar y, tras descargar, se sugieren la hoja de control y el sorteo.
 - **Menos ruido arriba:** los comentarios y el informe de problemas pasan al menú, y el pie enlaza las licencias.
+- La página de inicio muestra en cuatro tarjetas lo que puede hacer, las ventajas aparte y una descripción de cada herramienta.
+- Los títulos y descripciones de los buscadores hablan primero del generador de rifas y menos de Canva.
 
 ### Corregido
 - **Boletos de la galería en el idioma elegido**: «N.º», «Nombre:», «Tel.:» y el texto de ejemplo salían siempre en portugués. Las letras «Đ», «Ď» y «ď» ya no salen como un cuadrado. Las miniaturas del selector de diseños también cambian con el idioma.

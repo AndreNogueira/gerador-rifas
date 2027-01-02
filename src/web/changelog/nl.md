@@ -121,6 +121,8 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Paneel van de eigenaar:** de doelen die worden ingevoerd gaan niet meer verloren, en een korte storing van de database laat geen gaten meer in de statistieken achter.
 - **Loten maken, eenvoudiger:** alleen het belangrijkste is zichtbaar; de rest staat onder ‘Meer opties’ en ‘Lijsten en delen’, die vanzelf opengaan als dat nodig is. Elke voltooide stap krijgt een vinkje, u ziet wat nog ontbreekt en na het downloaden worden het controleblad en de trekking voorgesteld.
 - **Minder drukte bovenaan:** reacties en probleemmeldingen staan in het menu, en de voettekst verwijst naar de licenties.
+- De startpagina toont in vier kaarten wat u kunt doen, de voordelen apart en een beschrijving bij elk hulpmiddel.
+- De titels en beschrijvingen in zoekmachines noemen nu eerst de lotengenerator en minder Canva.
 
 ### Opgelost
 - **Loten uit de galerij in de gekozen taal**: "Nr.", "Naam:", "Tel.:" en de voorbeeldtekst stonden altijd in het Portugees. De letters "Đ", "Ď" en "ď" worden niet meer als vierkantje afgedrukt. Ook de miniaturen in de ontwerpkiezer volgen de taal.
