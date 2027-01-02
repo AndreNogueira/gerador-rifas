@@ -94,7 +94,7 @@ describe("um texto diferente em cada bilhete", () => {
     });
     fireEvent.change(t("textos-x"), { target: { value: "80" } });
     await waitFor(() => expect(ultimo("previa")?.textos_x).toBe(80), ESPERA);
-    expect(soltos.length).toBeGreaterThan(0); // a imagem anterior não fica na memória
+    await waitFor(() => expect(soltos.length).toBeGreaterThan(0), ESPERA); // a imagem anterior não fica na memória
 
     await userEvent.type(t("nome"), "Festa");
     servidor.confirmar = () => "";
