@@ -119,6 +119,8 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Bốc thăm và giấy phép:** hướng dẫn và câu hỏi thường gặp giải thích drand, và nhắc rằng ở Bồ Đào Nha cần thống nhất phương pháp với chính quyền thành phố trước khi bán.
 - **Thẻ người thắng:** nhận mã định danh của đợt bốc thăm, và chú thích dễ đọc ở mọi ngôn ngữ.
 - **Bảng điều khiển chủ sở hữu:** các mục tiêu đang soạn không còn bị mất, và một lần gián đoạn ngắn của cơ sở dữ liệu không để lại khoảng trống trong thống kê.
+- **Tạo vé đơn giản hơn:** chỉ hiện phần cần thiết; phần còn lại nằm trong «Thêm tùy chọn» và «Danh sách và chia sẻ», tự mở khi cần. Mỗi bước hoàn tất có dấu tích, trang cho biết còn thiếu gì để tạo và sau khi tải về sẽ gợi ý bảng đối soát và bốc thăm.
+- **Phần đầu trang gọn hơn:** bình luận và báo lỗi chuyển vào menu, chân trang có liên kết giấy phép.
 
 ### Đã sửa
 - **Vé trong thư viện theo ngôn ngữ đã chọn**: "Số", "Tên:", "ĐT:" và văn bản mẫu trước đây luôn bằng tiếng Bồ Đào Nha. Các chữ "Đ", "Ď" và "ď" không còn in thành ô vuông. Hình thu nhỏ trong phần chọn mẫu cũng thay đổi theo ngôn ngữ.

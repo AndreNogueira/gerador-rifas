@@ -119,6 +119,8 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Losování a povolení:** průvodce a časté dotazy vysvětlují drand a připomínají, že v Portugalsku je třeba metodu před prodejem odsouhlasit s obecním úřadem.
 - **Karta vítěze:** přijímá identifikátor tomboly a popisky se dobře čtou ve všech jazycích.
 - **Panel vlastníka:** cíle, které se právě zapisují, se už neztrácejí, a krátký výpadek databáze ve statistikách nezanechá díry.
+- **Jednodušší tvorba losů:** vidět je to hlavní; zbytek je pod „Další možnosti“ a „Seznamy a sdílení“, které se v případě potřeby samy otevřou. Hotový krok má fajfku, uvidíte, co chybí k vytvoření, a po stažení se nabídne kontrolní list a losování.
+- **Méně ruchu nahoře:** komentáře a hlášení problémů jsou v nabídce a zápatí odkazuje na licence.
 
 ### Opraveno
 - **Losy z galerie ve zvoleném jazyce**: „Č.“, „Jméno:“, „Tel.:“ a ukázkový text byly vždy v portugalštině. Písmena „Đ“, „Ď“ a „ď“ se už netisknou jako čtvereček. Jazyku se přizpůsobují i náhledy ve výběru návrhů.

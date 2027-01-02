@@ -119,6 +119,8 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Estrazione e licenza:** la guida e le domande frequenti spiegano drand e ricordano che, in Portogallo, il metodo va concordato con il comune prima di vendere.
 - **Scheda del vincitore:** accetta l’identificativo della lotteria, e le didascalie si leggono bene in tutte le lingue.
 - **Pannello del proprietario:** gli obiettivi in fase di scrittura non si perdono più, e una breve interruzione del database non lascia più buchi nelle statistiche.
+- **Creare una lotteria, più semplice:** si vede l’essenziale; il resto è in «Altre opzioni» e «Liste e condivisione», che si aprono da soli quando serve. Ogni passo completato ha una spunta, si dice cosa manca per generare e, dopo il download, si suggeriscono il foglio di controllo e l’estrazione.
+- **Meno rumore in alto:** commenti e segnalazioni passano nel menu, e il piè di pagina rimanda alle licenze.
 
 ### Corretto
 - **Biglietti della galleria nella lingua scelta**: «N°», «Nome:», «Tel.:» e il testo di esempio uscivano sempre in portoghese. Le lettere «Đ», «Ď» e «ď» non escono più come un quadrato. Anche le miniature del selettore dei disegni seguono la lingua.
