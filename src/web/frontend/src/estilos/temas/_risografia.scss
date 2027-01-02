@@ -63,6 +63,7 @@
   --botao-1: var(--t-rosa);
   --botao-2: var(--t-rosa);
   --botao-texto: light-dark(#1b2a52, #17171d);
+  --botao-realce: brightness(1.04); // letra escura: clarear ajuda
   --botao-borda-cor: var(--t-tinta);
   --botao-sombra: 3px 3px 0 var(--t-azul);
   --botao-sombra-hover: 5px 5px 0 var(--t-azul);

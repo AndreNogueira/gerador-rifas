@@ -268,7 +268,7 @@ button,
 
   &:hover:not(:disabled) {
     transform: var(--botao-hover);
-    filter: saturate(1.15) brightness(1.04);
+    filter: var(--botao-realce);
     box-shadow: var(--botao-anel), var(--botao-sombra-hover);
   }
   &:active:not(:disabled) {
@@ -304,7 +304,8 @@ button.secundario,
   box-shadow: var(--botao-anel), var(--botao-sec-sombra);
 
   &:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--destaque) 10%, var(--cartao));
+    filter: none; // o realce é o fundo: um filtro mexia também no contraste do texto
+    background: color-mix(in srgb, var(--destaque) 7%, var(--cartao));
     box-shadow: var(--botao-anel), var(--botao-sec-sombra);
   }
 }
@@ -316,7 +317,8 @@ button.texto {
   box-shadow: none;
 
   &:hover:not(:disabled) {
-    background: color-mix(in srgb, var(--destaque) 12%, transparent);
+    filter: none;
+    background: color-mix(in srgb, var(--destaque) 7%, transparent);
     box-shadow: none;
   }
 }

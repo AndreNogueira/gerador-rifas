@@ -80,6 +80,8 @@
   --botao-1: #6a35f5;
   --botao-2: #d62b8f;
   --botao-texto: #ffffff;
+  // com o rato em cima o botão principal escurece um pouco: clarear deixava o texto branco abaixo de 4,5 (#583). Um tema de letra escura clareia
+  --botao-realce: brightness(0.95);
   --botao-anel: 0 0 0 0 transparent; // contorno e relevo (box-shadow)
   --botao-borda-cor: transparent;
   --botao-sec-sombra: 0 0 0 0 transparent;
