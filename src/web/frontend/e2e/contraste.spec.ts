@@ -358,9 +358,9 @@ for (const tema of TEMAS) {
       });
       const medir = async (estado: string) => {
         const m = await medirContraste(page, "#prova-contraste");
-        if (process.env.FOTO) await page.screenshot({ path: `${process.env.FOTO}/${tema}-${modo}.png` });
         expect(m.medidos).toBeGreaterThanOrEqual(7);
-        for (const f of m.falhas) falhas.push(`(${estado})  ${f.alvo}  ${f.rácio} < ${f.esperado}  (${f.texto})`);
+        for (const f of m.falhas)
+          falhas.push(`(${estado})  ${f.alvo}  ${f.rácio} < ${f.esperado}  (${f.texto})`);
       };
       await medir("parado");
       for (const nome of ["Principal", "Secundário", "Texto"]) {
