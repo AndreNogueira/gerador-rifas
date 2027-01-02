@@ -88,6 +88,8 @@ export function Gerador({ campos, calculo, mudar, repor, reiniciar, donativoUrl 
   const ultimaTentativa = useRef("");
   // biome-ignore lint/correctness/useExhaustiveDependencies: `tentativa` resume os campos e a sessão; `campos` muda de identidade a cada render
   useEffect(() => {
+    // o que se vê está em dia: um pedido igual a um já feito (recarregar um modelo com o mesmo nome) volta a contar (#593)
+    if (!precisa) ultimaTentativa.current = "";
     if (!livre || !precisa || ultimaTentativa.current === tentativa) return;
     const espera = setTimeout(() => {
       ultimaTentativa.current = tentativa; // se falhar, não se repete até algo mudar (ou, numa falha passageira, até `vez`)

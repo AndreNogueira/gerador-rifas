@@ -409,6 +409,18 @@ describe("pré-visualizar e gerar", () => {
     fora.mockRestore();
   });
 
+  it("recarregar um modelo com o mesmo nome refaz a pré-visualização sozinha (#593)", async () => {
+    abrir();
+    await screen.findByRole("heading", { name: "Gerador de Rifas" });
+    await waitFor(() => expect(t("upload-template")).toBeInTheDocument());
+    await carregarTemplateEAlgarismos();
+    const pedidas = () => servidor.chamadas("POST", /previa$/).length;
+    await waitFor(() => expect(pedidas()).toBe(1), { timeout: 5000 });
+    await waitFor(() => expect(t("visor").getAttribute("src")).toContain("previa.pdf"), { timeout: 5000 });
+    await userEvent.upload(t("upload-template"), ficheiro("Rifa Natal.pdf"));
+    await waitFor(() => expect(pedidas()).toBe(2), { timeout: 5000 });
+  });
+
   it("a pré-visualização aparece no visor com o título do servidor", async () => {
     abrir();
     await screen.findByRole("heading", { name: "Gerador de Rifas" });
