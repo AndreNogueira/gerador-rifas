@@ -6,6 +6,7 @@ Coordenadas em pt, origem em cima à esquerda, como em `core.editor`; um texto a
 """
 from __future__ import annotations
 
+import math
 import base64
 import copy
 import io
@@ -88,6 +89,13 @@ def modelo_com_talao(lingua: str | None = None) -> dict:
         _el("numero", x=412, y=56, tamanho=20, cor="#c2410c", negrito=True, texto=editor.NUMERO).para_dict(),
         _el("numero", x=42, y=112, tamanho=19, cor="#c2410c", negrito=True, texto=editor.NUMERO, rot=90).para_dict(),
     ]}
+
+
+def _limites(tipo: str) -> dict:
+    """Os limites de cada medida de um elemento, os mesmos que `editor.de_dict` exige."""
+    lados = ((1.0, 1200.0), (1.0, 800.0)) if tipo == "imagem" else ((-1200.0, 1200.0), (-800.0, 800.0))
+    return {"x": (-200.0, 1200.0), "y": (-200.0, 800.0), "w": lados[0], "h": lados[1],
+            "tamanho": (editor.TAMANHO_MIN, editor.TAMANHO_MAX), "espessura": (0.0, 20.0), "raio": (0.0, 100.0)}
 
 
 class Modelo:
@@ -228,8 +236,13 @@ class Modelo:
         e = self.por_id(id_)
         if e is None or any(k not in El.__dataclass_fields__ or k in ("id", "tipo") for k in campos):
             return False
+        limites = _limites(e.tipo)
+        if any(k in limites and not math.isfinite(v) for k, v in campos.items()):      # «nan» e «inf» não são medidas (#544)
+            return False
         self._antes(f"{id_}:{','.join(sorted(campos))}")
         for k, v in campos.items():
+            if k in limites:                                                           # fora dos limites de `editor`: fica no limite
+                v = min(max(v, limites[k][0]), limites[k][1])
             setattr(e, k, v)
         return True
 
@@ -242,6 +255,8 @@ class Modelo:
         return True
 
     def pagina(self, largura: float | None = None, altura: float | None = None, fundo: str | None = None) -> None:
+        if any(v is not None and not math.isfinite(v) for v in (largura, altura)):
+            return
         self._antes("pagina")
         if largura is not None:
             self.largura = min(max(largura, editor.LARGURA_MIN), editor.LARGURA_MAX)

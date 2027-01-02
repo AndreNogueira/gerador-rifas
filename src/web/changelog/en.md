@@ -184,6 +184,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Downloaded files:** the name comes out in the site's language.
 - **Price list, schedule and editor:** nothing overlaps with two sizes any more, times and labels are easier to read, the pages open without errors in Hindi, a new activity starts on a day that counts, each tab keeps its own price list, an old link is no longer shown after changes, and you can type the width, height and font size in the editor.
 - **Texts:** fixed button names in Ukrainian, German and Swedish, Brazilian Portuguese without leftovers from Portugal, Chinese messages no longer call a raffle ticket a state lottery ticket, “1 item” in the singular and guides with prefixes the generator accepts.
+- Windows app: in the editor, an impossible measurement is corrected straight away instead of freezing the design; in the calendar, a new activity starts on the first day that counts and the “Does not count” label is shown in full.
 
 ## 3.104.0 — 2026-12-04
 

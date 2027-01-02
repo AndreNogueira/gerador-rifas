@@ -184,6 +184,7 @@
 - **Nedladdade filer:** namnet är på webbplatsens språk.
 - **Prislista, kalender och redigerare:** med två storlekar överlappar inget längre, tider och etiketter är lättare att läsa, på hindi öppnas sidorna utan fel, en ny aktivitet börjar på en dag som räknas, varje flik behåller sin prislista, den gamla länken försvinner efter ändringar och i redigeraren kan du skriva bredd, höjd och textstorlek.
 - **Texter:** knappnamn rättade på ukrainska, tyska och svenska, brasiliansk portugisiska utan rester från Portugal, kinesiska meddelanden utan ”statligt lotteri”, ”1 artikel” i singular och guider med prefix som generatorn godtar.
+- Windows-appen: i redigeraren rättas ett omöjligt mått direkt i stället för att layouten fryser; i kalendern börjar en ny aktivitet den första dagen som räknas och etiketten ”Räknas inte” syns i sin helhet.
 
 ## 3.104.0 — 2026-12-04
 
