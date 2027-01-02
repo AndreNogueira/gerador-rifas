@@ -107,7 +107,7 @@ ARTIGOS = {
                 "The licence number is optional and printed small. The site does not check it: ask whoever issues the licence what your ticket has to carry.",
             ]},
             {"titulo": "How many tickets per sheet", "paragrafos": [
-                "{t:web_galeria_tamanho} offers three choices. With 5 per A4 sheet each ticket is about 189 by 54 mm, comfortable for writing a name on the stub. With 8 they are close to 98 by 70 mm and with 10 close to 98 by 56 mm, which saves paper.",
+                "{t:web_galeria_tamanho} offers three choices. With 5 per A4 sheet each ticket is about 189 by 54 mm, comfortable for writing a name and phone number on the ticket. With 8 they are close to 98 by 70 mm and with 10 close to 98 by 56 mm, which saves paper.",
                 "For 500 tickets that means 100 sheets at 5 per sheet, 63 sheets at 8 and 50 sheets at 10. For a small raffle the difference hardly matters; for a large one it is worth a thought.",
                 "One detail if you choose 8 per sheet: the maximum number per file must be a multiple of 8, and the usual value, 300, is not. The site warns you and suggests 296.",
             ]},

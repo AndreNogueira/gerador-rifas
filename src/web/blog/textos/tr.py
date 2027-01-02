@@ -107,7 +107,7 @@ ARTIGOS = {
                 "İzin numarası isteğe bağlıdır ve küçük yazılır. Site bunu doğrulamaz: izni veren kurumdan biletin neyi göstermesi gerektiğini sorun.",
             ]},
             {"titulo": "Sayfa başına kaç bilet", "paragrafos": [
-                "{t:web_galeria_tamanho} üç seçenek sunar. A4 sayfa başına 5 bilet olursa her bilet yaklaşık 189 x 54 mm olur; koçana bir isim yazmak için rahattır. 8 olursa yaklaşık 98 x 70 mm, 10 olursa yaklaşık 98 x 56 mm olur ve kağıttan tasarruf edersiniz.",
+                "{t:web_galeria_tamanho} üç seçenek sunar. A4 sayfa başına 5 bilet olursa her bilet yaklaşık 189 x 54 mm olur; bilete bir isim ve telefon yazmak için rahattır. 8 olursa yaklaşık 98 x 70 mm, 10 olursa yaklaşık 98 x 56 mm olur ve kağıttan tasarruf edersiniz.",
                 "500 bilet için hesap: sayfada 5 ise 100 sayfa, 8 ise 63, 10 ise 50. Küçük çekilişte fark azdır; büyük olanda düşünmeye değer.",
                 "8 bilet seçerseniz bir ayrıntı var: dosya başına en fazla numara 8’in katı olmalıdır, alışılmış değer olan 300 ise katı değildir. Site uyarır ve 296 önerir.",
             ]},

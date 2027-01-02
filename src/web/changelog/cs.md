@@ -183,6 +183,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Generátor a QR:** chybové zprávy uvádějí správný limit, upozorní vás, když název tomboly na stránce QR přijde o písmena, pozměněný kód už nevypadá potvrzeně, galerie řekne, kolik PDF vznikne, a náhled se obnoví po novém nahrání šablony.
 - **Stažené soubory:** název je v jazyce webu.
 - **Ceník, kalendář a editor:** při dvou velikostech se už nic nepřekrývá, časy a popisky jsou čitelnější, v hindštině se stránky otevřou bez chyby, nová aktivita začíná v den, který se počítá, každá karta si drží svůj ceník, starý odkaz po změně zmizí a v editoru lze napsat šířku, výšku i velikost písma.
+- **Texty:** opravené názvy tlačítek v ukrajinštině, němčině a švédštině, brazilská portugalština bez zbytků z Portugalska, čínské zprávy bez „státní loterie“, správné tvary u počtu položek a návody s předponami, které generátor přijme.
 
 ## 3.104.0 — 2026-12-04
 

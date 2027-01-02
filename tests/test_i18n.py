@@ -262,3 +262,15 @@ def test_nenhum_texto_tem_plurais_entre_parenteses():
     chaves = ("err_sequencia", "est_erros", "existem", "web_etiquetas_total")
     assert not [(lg, k) for lg in i18n.LINGUAS if lg != "ko" for k in chaves       # em coreano, «이(가)» e uma particula, nao um plural
                 if re.search(r"\w\([^\W\d_]{1,4}\)|vez/veces|volta/e|foglio/i", i18n.TEXTOS[lg][k])]
+
+
+def test_um_so_par_de_aspas_e_um_artigo_no_singular():
+    """#532: sem «» misturado com “” no turco, hindi, indonésio e vietnamita, e nunca «1 artigos»."""
+    for lg in ("tr", "hi", "id", "vi"):
+        assert not [k for k, v in i18n.TEXTOS[lg].items() if "«" in v or "»" in v], lg
+    assert i18n.traduzir("web_precario_escolhidos", "pt", n=1) == "Preços (1 artigo)"
+    assert i18n.traduzir("web_precario_escolhidos", "pt", n=3) == "Preços (3 artigos)"
+
+
+def test_o_chines_nao_chama_lotaria_do_estado_a_um_bilhete_de_rifa():
+    assert not [k for k, v in i18n.TEXTOS["zh"].items() if "彩票" in v]

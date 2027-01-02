@@ -21,4 +21,8 @@ _UI = {"pt": ui_pt, "en": ui_en, "es": ui_es, "fr": ui_fr, "de": ui_de, "it": ui
 NOMES = {c: _MODULOS[c].NOME for c in ORDEM}
 TEXTOS = {c: {**_MODULOS[c].T, **(_UI[c].T if c in _UI else {}), **web_extra.para(c), **textos_novos.para(c), **tutoriais.para(c)} for c in _BASE}
 TEXTOS["pt-br"] = {**ptbr.derivar_tudo(TEXTOS["pt"]), **pt_br.OVERRIDES}
+# um só par de aspas por língua (#532): em turco, hindi, indonésio e vietnamita metade dos textos usava «…» e a outra metade “…”
+_ASPAS = str.maketrans({"«": "“", "»": "”"})
+for _c in ("tr", "hi", "id", "vi"):
+    TEXTOS[_c] = {k: v.translate(_ASPAS) for k, v in TEXTOS[_c].items()}
 TEXTOS = {c: TEXTOS[c] for c in ORDEM}

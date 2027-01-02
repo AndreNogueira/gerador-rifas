@@ -107,7 +107,7 @@ ARTIGOS = {
                 "Het nummer van de vergunning is optioneel en wordt klein afgedrukt. De site controleert het niet: vraag de lokale overheid wat het lot moet vermelden.",
             ]},
             {"titulo": "Hoeveel loten per vel", "paragrafos": [
-                "Bij {t:web_galeria_tamanho} zijn er drie keuzes. Met 5 per A4-vel is elk lot ongeveer 189 bij 54 mm, ruim genoeg om een naam op de strook te schrijven. Met 8 zijn ze ongeveer 98 bij 70 mm en met 10 ongeveer 98 bij 56 mm, wat papier bespaart.",
+                "Bij {t:web_galeria_tamanho} zijn er drie keuzes. Met 5 per A4-vel is elk lot ongeveer 189 bij 54 mm, ruim genoeg om een naam en telefoonnummer op het lot te schrijven. Met 8 zijn ze ongeveer 98 bij 70 mm en met 10 ongeveer 98 bij 56 mm, wat papier bespaart.",
                 "Voor 500 loten betekent dat: 100 vellen bij 5 per vel, 63 bij 8 en 50 bij 10. Bij een kleine loterij maakt het weinig uit; bij een grote is het de moeite van het nadenken waard.",
                 "Een detail als je 8 per vel kiest: het maximale aantal nummers per bestand moet een veelvoud van 8 zijn, en de gebruikelijke waarde, 300, is dat niet. De site waarschuwt daarvoor en stelt 296 voor.",
             ]},

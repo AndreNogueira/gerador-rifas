@@ -109,7 +109,7 @@ ARTIGOS = {
                 "El número de la licencia es opcional y sale en letra pequeña. El sitio no lo comprueba: pregunte a la autoridad local qué debe llevar el boleto.",
             ]},
             {"titulo": "Cuántos boletos por hoja", "paragrafos": [
-                "En {t:web_galeria_tamanho} hay tres opciones. Con 5 por hoja A4, cada boleto mide unos 189 por 54 mm, cómodo para escribir el nombre en el talón. Con 8 quedan cerca de 98 por 70 mm y con 10 cerca de 98 por 56 mm, lo que ahorra papel.",
+                "En {t:web_galeria_tamanho} hay tres opciones. Con 5 por hoja A4, cada boleto mide unos 189 por 54 mm, cómodo para escribir el nombre y el teléfono en el boleto. Con 8 quedan cerca de 98 por 70 mm y con 10 cerca de 98 por 56 mm, lo que ahorra papel.",
                 "Haciendo cuentas para 500 boletos: a 5 por hoja son 100 hojas, a 8 son 63 y a 10 son 50. En una rifa pequeña la diferencia es poca; en una grande, merece la pena pensarlo.",
                 "Un detalle si elige 8 por hoja. El máximo de números por archivo tiene que ser múltiplo de 8, y el valor habitual, 300, no lo es. El sitio lo avisa y sugiere 296.",
             ]},

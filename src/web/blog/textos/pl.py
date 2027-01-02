@@ -107,7 +107,7 @@ ARTIGOS = {
                 "Numer licencji jest opcjonalny i drukuje się małą czcionką. Strona go nie sprawdza: zapytaj lokalnego urzędu, co los musi zawierać.",
             ]},
             {"titulo": "Ile losów na arkusz", "paragrafos": [
-                "W {t:web_galeria_tamanho} są trzy możliwości. Przy 5 na arkusz A4 każdy los ma około 189 × 54 mm, wygodnie na imię w odcinku. Przy 8 mają około 98 × 70 mm, a przy 10 około 98 × 56 mm, co oszczędza papier.",
+                "W {t:web_galeria_tamanho} są trzy możliwości. Przy 5 na arkusz A4 każdy los ma około 189 × 54 mm, wygodnie na imię i telefon na losie. Przy 8 mają około 98 × 70 mm, a przy 10 około 98 × 56 mm, co oszczędza papier.",
                 "Dla 500 losów: przy 5 na arkusz to 100 arkuszy, przy 8 to 63, a przy 10 to 50. Przy małej loterii różnica jest niewielka; przy dużej warto się nad tym zastanowić.",
                 "Jeden szczegół przy 8 na arkusz: maksymalna liczba numerów w pliku musi być wielokrotnością 8, a zwykła wartość, 300, nią nie jest. Strona ostrzega i podpowiada 296.",
             ]},

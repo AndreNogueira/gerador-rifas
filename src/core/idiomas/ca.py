@@ -630,7 +630,7 @@ T = {
     "web_precario_pesquisar": "Cerca articles…",
     "web_precario_meu_artigo": "Afegeix un article meu",
     "web_precario_nome_artigo": "Nom de l'article",
-    "web_precario_escolhidos": "Preus ({n} articles)",
+    "web_precario_escolhidos": "Preus ({n} {n:article|articles})",
     "web_precario_preco": "Preu",
     "web_precario_tirar": "Treu",
     "web_precario_dica_preco": "Sense preu, queda una ratlla per escriure'l a mà.",

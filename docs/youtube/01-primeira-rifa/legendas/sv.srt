@@ -84,7 +84,7 @@ och här behöver du inte gissa.
 18
 00:01:22,788 --> 00:01:28,304
 Sajten har en sida som heter
-”Lottokalkylator”, som räknar ut allt.
+”Lottkalkylator”, som räknar ut allt.
 
 19
 00:01:28,384 --> 00:01:34,057

@@ -183,6 +183,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Generator și QR:** mesajele de eroare indică limita corectă, sunteți avertizat când numele tombolei pierde litere pe pagina QR, un cod modificat nu mai pare confirmat, galeria spune câte PDF-uri ies, iar previzualizarea se reface când reîncărcați un model.
 - **Fișiere descărcate:** numele este în limba site-ului.
 - **Lista de prețuri, calendarul și editorul:** cu două mărimi nu se mai suprapune nimic, orele și etichetele se citesc mai bine, în hindi paginile se deschid fără eroare, o activitate nouă începe într-o zi care contează, fiecare filă își păstrează lista, linkul vechi nu mai apare după modificări, iar în editor puteți tasta lățimea, înălțimea și mărimea textului.
+- **Texte:** nume de butoane corectate în ucraineană, germană și suedeză, portugheza din Brazilia fără resturi din Portugalia, mesaje în chineză fără «loterie», «1 articol» la singular și ghiduri cu prefixe pe care generatorul le acceptă.
 
 ## 3.104.0 — 2026-12-04
 

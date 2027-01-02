@@ -46,6 +46,7 @@ FRASES = [
     (r"quando a ligação regressa", "quando a conexão volta"),
     (r"em portáteis", "em notebooks"),
     (r"em ecrã inteiro", "em tela cheia"),
+    (r"ecrã inteiro", "tela inteira"),                                # «tela» é feminino: o adjetivo concorda (#554)
     (r"de aldeia ou num arraial", "de comunidade ou numa festa junina"),
     (r"comissões? de festas", "comissão organizadora"),
     (r"próxima época", "próxima temporada"),
@@ -90,6 +91,8 @@ _DEMONSTRATIVOS = {"esta", "estas", "essa", "essas", "aquela", "uma", "umas"}   
 _GENERO = [
     ("ligação", "link", "links", "m"), ("ligações", "link", "links", "m"),
     ("descarga", "download", "downloads", "m"), ("descargas", "download", "downloads", "m"),
+    ("donativo", "doação", "doações", "f"), ("donativos", "doação", "doações", "f"),
+    ("aplicação", "aplicativo", "aplicativos", "m"), ("aplicações", "aplicativo", "aplicativos", "m"),
     ("ecrã", "tela", "telas", "f"), ("ecrãs", "tela", "telas", "f"),
     ("separador", "aba", "abas", "f"), ("separadores", "aba", "abas", "f"),
     ("preçário", "lista de preços", "listas de preços", "f"), ("preçários", "lista de preços", "listas de preços", "f"),
@@ -174,11 +177,13 @@ PALAVRAS = {
     "agrafar": "grampear", "agrafados": "grampeados", "picotado": "picote",
     "rapariga": "garota", "miúdos": "crianças", "casa de banho": "banheiro", "cartão de crédito": "cartão de crédito",
     "pré-visualizar": "pré-visualizar", "ecrã": "tela", "ecrãs": "telas",
+    "carateres": "caracteres", "percebemos": "entendemos",
 }
 _PALAVRAS_RE = re.compile(r"\b(" + "|".join(sorted((re.escape(p) for p in PALAVRAS), key=len, reverse=True)) + r")\b", re.I)
 
 
 def _soltas(texto: str) -> str:
+    texto = re.sub(r"(?<=\w)ámos\b", "amos", texto)                    # o passado em Portugal («reutilizámos») não leva acento no Brasil
     return _PALAVRAS_RE.sub(lambda m: _caso(m.group(0), PALAVRAS[m.group(0).lower()]), texto)
 
 
@@ -222,5 +227,5 @@ def derivar_tudo(o):
 LISTA_NEGRA = (
     "ficheiro", "ecrã", "utilizador", "descarreg", "telemóvel", "palavra-passe", "separador", "grelha", "facto", "equipa", "rato", "talão", "talões", "lotaria",
     "câmara municipal", "ligação", "ligações", "contacto", "controlo", "registo", "registar", "guardar", "apelido", "aceder", "carregue em", "carregar em", "quotas",
-    "aspeto", "deteta", "prémio", "secção", "polaco", "checo", "freguesia", "escuteiros", "connosco", "sítio", "rgpd", "cnpd",
+    "aspeto", "deteta", "carateres", "percebemos", "donativo", "aplicação", "aplicações", "ámos", "tela inteiro", "prémio", "secção", "polaco", "checo", "freguesia", "escuteiros", "connosco", "sítio", "rgpd", "cnpd",
 )

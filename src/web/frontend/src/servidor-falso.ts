@@ -706,7 +706,7 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_precario_pesquisar: "Procurar artigos…",
     web_precario_meu_artigo: "Acrescentar um artigo meu",
     web_precario_nome_artigo: "Nome do artigo",
-    web_precario_escolhidos: "Preços ({n} artigos)",
+    web_precario_escolhidos: "Preços ({n} {n:artigo|artigos})",
     web_precario_preco: "Preço",
     err_precario_preco: "«{car}» não é um preço válido. Escreva, por exemplo, 1,50.",
     web_precario_tirar: "Tirar",
