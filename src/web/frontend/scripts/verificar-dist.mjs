@@ -29,6 +29,8 @@ const js = todosJs.filter((f) => !partes.includes(f) && !comuns.includes(f)); //
 if (css.length !== 1) erros.push(`esperava 1 .css em dist/assets e há ${css.length}: ${css.join(", ") || "nenhum"}`);
 if (js.length !== 1) erros.push(`esperava 1 .js principal em dist/assets e há ${js.length}: ${js.join(", ") || "nenhum"} (partes permitidas: ${PARTES.join(", ")})`);
 for (const p of PARTES) if (partes.filter((f) => f.startsWith(`${p}-`)).length !== 1) erros.push(`falta o ficheiro da página preguiçosa ${p} (ou há mais do que um)`);
+for (const f of css)
+  if (readFileSync(join(assets, f), "utf8").includes("data:font")) erros.push(`${f} tem letras embutidas (data:font): cada uma deve ser um ficheiro (#585)`);
 const mapas = [...ficheiros, ...readdirSync(dist)].filter((f) => f.endsWith(".map"));
 if (mapas.length) erros.push(`não pode haver mapas (.map): ${mapas.join(", ")}`);
 

@@ -164,7 +164,7 @@ for (const tema of TEMAS) {
           await page.getByTestId("nomes-lista").fill("Ana\nBruno\nCarla\nDiogo\nEva\nFilipe\nana");
           await page.getByTestId("nomes-codigo").fill("semente-um");
           await page.getByTestId("nomes-palco").press("Enter"); // sem o rato por cima
-          await page.keyboard.press("Enter"); // revelar já
+          // com «reduzir movimento» o nome revela-se sozinho: um segundo Enter, se chegasse depois, fechava o ecrã (#588)
           await expect(page.getByTestId("palco-vencedor")).toBeVisible();
           const roleta = await medirContraste(page, ".palco");
           await page.keyboard.press("Enter");
