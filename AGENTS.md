@@ -221,6 +221,7 @@ src/core/    lógica pura, SEM UI nem Windows (usado pela app Windows e pela web
   sorteio.py        M7: sorteio verificável em Python (espelhado em web/frontend/src/sorteador.ts com mesmos vetores nos testes); SHA-256(semente:contador:j) com rejeição; docs/SORTEIO.md
   sorteio_lista.py  #500: lê a lista de vendidos (CSV ou coluna de números) sem apanhar outros algarismos, e a impressão digital (SHA-256); espelhado em web/frontend/src/listaSorteio.ts com os mesmos casos (listaSorteio.casos.json); docs/SORTEIO.md
   sorteio_nomes.py  #510: sortear nomes (cada nome vale a sua posição na lista); espelhado em web/frontend/src/nomesSorteio.ts com os mesmos casos (nomesSorteio.casos.json); os nomes não saem do browser
+  grupos.py         #519: equipas, pares e amigo secreto (ao acaso, sem código público; regras impossíveis explicadas); espelhado em web/frontend/src/grupos.ts com os mesmos casos (grupos.casos.json); os nomes não saem do browser e cada pessoa recebe o par no fragmento da sua ligação; web/Grupos.tsx + extras.Grupos; docs/SORTEIO.md
   pedido.py         campos de texto -> Trabalho e resumo
   config.py         preferências (config.json) e pasta de dados
   autoteste.py      exemplos do --selftest

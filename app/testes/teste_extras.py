@@ -549,6 +549,17 @@ s.v_usa_lista.set(False); s._ligar_lista()
 s.v_quantos.set("3")
 ok(s.sortear() == esperado, "sem lista, o sorteio de sempre")
 s.destroy()
+# #519: equipas, pares e amigo secreto
+a._abrir_extra("grupos", extras.Grupos)
+g = a.w_extras["grupos"]
+g.usar_lista("Ana\nBruno\nCarla\nDiogo")
+g.v_modo.set("amigo")
+g.sortear()
+ok(len(g.pares) == 4 and all(q != x for q, x in g.pares), "grupos: ninguém calha a si próprio")
+g.ver()
+foto(g, "grupos.png")
+g.destroy()
+
 # #510: sortear nomes («lista simples» de nomesSorteio.casos.json: posições 5, 2 e 6)
 a._abrir_extra("nomes", extras.SorteioNomes)
 s = a.w_extras["nomes"]

@@ -129,3 +129,20 @@ O site já **não recomenda a lotaria** como semente (decisão do dono, 2026-12-
 ## O que isto não é
 
 É uma ferramenta de transparência, **não** um sorteio com valor legal: as regras de uma rifa (licença da câmara municipal, regras para associações) são da responsabilidade de quem a organiza (ver os Termos do site e `docs/PLANO_PRODUTO.md` §5).
+
+## Equipas, pares e amigo secreto (#519)
+
+Em `/sorteio`, «Equipas, pares e amigo secreto» (ou `/sorteio?grupos`). A referência é `core/grupos.py`; o browser faz o mesmo em `grupos.ts`, com os mesmos casos (`grupos.casos.json`, com um acaso fixo só para os testes). A lista lê-se como a dos nomes e cada nome entra uma só vez.
+
+**Não é um sorteio verificável:** é ao acaso (`crypto.getRandomValues` no site, `secrets` na app), sem código público e sem ligação que o repita. No amigo secreto, quem tivesse o código e a lista descobria todos os pares. Para prémios de uma rifa usa-se o sorteio de números ou de nomes.
+
+- **Equipas:** baralha e distribui à vez; os tamanhos diferem no máximo em 1. **Pares:** com um número ímpar, o último grupo fica com três.
+- **Amigo secreto:** de 3 a 200 pessoas. Baralha até sair um sorteio em que ninguém calha a si próprio nem a quem não pode (cada sorteio possível com a mesma probabilidade); com regras tão apertadas que não saia em 200 tentativas, constrói um (emparelhamento). Antes disso confirma se há solução e, se não houver, diz quem fica sem ninguém (teorema de Hall).
+
+### Como cada pessoa recebe o seu par
+
+Não há servidor: quem organiza vê só os nomes e, em cada um, «Copiar ligação» e «Partilhar». A ligação é `/sorteio?amigo#amigo=<quem e a quem, em base64url>.<conferência>`. Ao servidor só chega `?amigo`; o que vai depois do `#` nunca sai do browser. Quem a abre vê o seu nome e só depois de carregar vê quem lhe calhou.
+
+- O base64url **não é cifra**: só evita que quem organiza leia o par ao copiar a ligação. Quem abrir a ligação de outra pessoa vê o resultado dela, e a página avisa.
+- Nada se guarda: fechar ou recarregar a página perde o sorteio, e a página pede para enviar as ligações antes.
+- Na app Windows não há ligações: «Passe o computador a Ana», mostra, esconde, e segue para a pessoa seguinte.

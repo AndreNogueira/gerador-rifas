@@ -94,7 +94,7 @@ def selftest(destino: Path) -> int:
                 tut.update()
             tut.destroy()
         app._mudar_lingua(i18n.LINGUAS["pt"])
-        for classe in (extras.Opcoes, extras.Galeria, extras.Precario, extras.EditorTemplates, extras.EtiquetasNumeradas, extras.Sorteio, extras.SorteioNomes, extras.Calendario, extras.Guardados):       # as janelas «Extras» abrem
+        for classe in (extras.Opcoes, extras.Galeria, extras.Precario, extras.EditorTemplates, extras.EtiquetasNumeradas, extras.Sorteio, extras.SorteioNomes, extras.Grupos, extras.Calendario, extras.Guardados):       # as janelas «Extras» abrem
             j = classe(app)
             j.update()
             j.destroy()
@@ -717,6 +717,7 @@ class App(ctk.CTk):
         m.add_command(label=t("web_bingo_titulo") + "…", command=lambda: self._abrir_extra("bingo", extras.Bingo), state=livre)
         m.add_command(label=t("web_sorteio") + "…", command=lambda: self._abrir_extra("sorteio", extras.Sorteio))
         m.add_command(label=t("tut_f_nomes_t") + "…", command=lambda: self._abrir_extra("nomes", extras.SorteioNomes))
+        m.add_command(label=t("web_grupos_opcao") + "…", command=lambda: self._abrir_extra("grupos", extras.Grupos))
         m.add_separator()
         m.add_command(label=t("web_exportar_csv") + "…", command=self._exportar_csv)
         m.add_command(label=t("web_folha_controlo"), command=self._exportar_folha)

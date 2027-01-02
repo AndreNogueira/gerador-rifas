@@ -68,6 +68,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Vòng tay đánh số:** nhãn đánh số có thêm cỡ “Vòng tay giấy” (19 × 256 mm, 10 vòng mỗi tờ A4), đầu dán keo để trống và số dễ nhìn.
 - **[Bảng tổ chức](/folhas-de-organizacao):** điền trên màn hình hoặc in trống các bảng điểm danh, phân việc và “ai mang gì” dạng PDF A4.
 - **Sơ đồ bàn tiệc:** trong [sơ đồ bàn](/mapa-de-mesas), dán tên, chia vào các bàn rồi in sơ đồ và danh sách. Trang báo khi thiếu ghế, và tên nằm trên thiết bị của bạn.
+- **Chia đội, ghép cặp và Secret Santa:** trong [bốc thăm](/sorteio), dán danh sách tên để chia đội, ghép cặp hoặc chơi Secret Santa với quy tắc ai không được bốc trúng ai. Mỗi người nhận liên kết riêng và tên không được gửi lên máy chủ của chúng tôi.
 - **Thiệp mời trên điện thoại và lịch:** ở [áp phích lễ hội](/cartaz), tải ảnh vuông hoặc ảnh dọc và tệp cho lịch Google, Apple hoặc Outlook.
 - **Tên trên từng vé:** mở bảng tính dạng CSV rồi chọn cột và vị trí: mỗi dòng là một vé. Tên dài tự thu nhỏ, bạn được báo khi thừa hoặc thiếu dòng, và danh sách không được lưu lại.
 

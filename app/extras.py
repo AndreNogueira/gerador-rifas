@@ -21,7 +21,7 @@ from PIL import Image
 
 import ambiente          # noqa: F401  (poe ..\src no sys.path)
 import core
-from core import agenda, bingo, calendario_atividades, cartaz, cartela, crachas, editor, editor_modelo, etiquetas, galeria, guardados, guardados_armazem as armazem, i18n, marca, moeda, organizacao, precario, precario_catalogo, sorteio, sorteio_lista, sorteio_nomes, textos_bilhete, vales
+from core import agenda, bingo, calendario_atividades, cartaz, cartela, crachas, editor, editor_modelo, etiquetas, galeria, guardados, guardados_armazem as armazem, i18n, marca, moeda, organizacao, precario, precario_catalogo, sorteio, sorteio_lista, sorteio_nomes, textos_bilhete, vales, grupos
 from core.i18n import t
 from core.tema import hex_para_rgb
 from tema import C, FONTE
@@ -878,6 +878,164 @@ class SorteioNomes(Janela):
     def tirar(self) -> None:
         """Quem já saiu sai da lista, com as repetições, para sortear outra vez."""
         self.usar_lista("\n".join(sorteio_nomes.tirar(self.lidos, self.numeros)))
+
+
+class Grupos(Janela):
+    """Equipas, pares e amigo secreto (#519), com as regras de `core.grupos`. A app não faz ligações: no amigo secreto passa-se o computador e cada
+    pessoa vê só o seu. Os nomes e o sorteio vivem só nesta janela."""
+
+    def __init__(self, app):
+        super().__init__(app, t("web_grupos_opcao"), 660, 720)
+        self.v_modo, self.v_quantas = tk.StringVar(value="equipas"), tk.StringVar(value="2")
+        self.v_quem, self.v_nao, self.v_ambos = tk.StringVar(), tk.StringVar(), tk.BooleanVar(value=True)
+        self.lidos: list[str] = []
+        self.regras: list[tuple] = []                                    # (quem, a quem não pode calhar, também ao contrário)
+        self.pares: list[tuple] = []                                     # o amigo secreto: (quem, a quem), pela ordem da lista
+        self.vez, self.a_ver = 0, False
+        corpo = ctk.CTkScrollableFrame(self, fg_color="transparent")
+        corpo.pack(fill="both", expand=True)
+        c = self.cartao(pai=corpo)
+        self.etiqueta(c, t("web_nomes_dica"), wraplength=560).pack(fill="x", padx=16, pady=(12, 0))
+        self.etiqueta(c, t("web_nomes_lista")).pack(fill="x", padx=16, pady=(8, 0))
+        self.colar = ctk.CTkTextbox(c, height=130, corner_radius=8, fg_color=C["campo"], text_color=C["texto"], border_width=1, border_color=C["borda"])
+        self.colar.pack(fill="x", padx=16)
+        for evento in ("<KeyRelease>", "<<Paste>>", "<<Cut>>"):
+            self.colar.bind(evento, lambda _: self.after(50, self._colada))
+        self.l_lista = self.etiqueta(c, "", suave=False, wraplength=560)
+        self.l_lista.pack(fill="x", padx=16, pady=(8, 0))
+        for modo in ("equipas", "pares", "amigo"):
+            ctk.CTkRadioButton(c, text=t(f"web_grupos_{modo}"), variable=self.v_modo, value=modo, command=self._limpar_resultado,
+                               text_color=C["texto"], fg_color=C["acento"], hover_color=C["acento_h"]).pack(anchor="w", padx=16, pady=3)
+        self.etiqueta(c, t("web_grupos_quantas")).pack(fill="x", padx=16, pady=(6, 0))
+        app._entrada(c, self.v_quantas, width=110).pack(anchor="w", padx=16, pady=(0, 10))
+        r = self.cartao(t("web_grupos_regras"), corpo)
+        self.menus = {}
+        for chave, var in (("web_grupos_quem", self.v_quem), ("web_grupos_nao", self.v_nao)):
+            self.etiqueta(r, t(chave)).pack(fill="x", padx=16)
+            self.menus[chave] = ctk.CTkOptionMenu(r, values=[""], variable=var, corner_radius=8, height=32, fg_color=C["campo"],
+                                                  button_color=C["borda"], button_hover_color=C["acento_suave"], text_color=C["texto"],
+                                                  dropdown_fg_color=C["cartao"], dropdown_text_color=C["texto"], dropdown_hover_color=C["acento_suave"])
+            self.menus[chave].pack(fill="x", padx=16, pady=(0, 6))
+        self.caixa(r, t("web_grupos_ambos"), self.v_ambos).pack(anchor="w", padx=16, pady=(0, 6))
+        linha = ctk.CTkFrame(r, fg_color="transparent")
+        linha.pack(fill="x", padx=16)
+        app._botao(linha, t("web_grupos_juntar_regra"), self.juntar_regra, height=34).pack(side="left")
+        app._botao(linha, t("limpar"), self.limpar_regras, height=34).pack(side="left", padx=(8, 0))
+        self.l_regras = self.etiqueta(r, "", suave=False, wraplength=560)
+        self.l_regras.pack(fill="x", padx=16, pady=(6, 10))
+        app._botao(corpo, t("web_sorteio_sortear"), self.sortear, True, height=42).pack(fill="x", padx=14, pady=(10, 0))
+        self.l_estado = self.etiqueta(corpo, "", wraplength=590)
+        self.l_estado.pack(fill="x", padx=18, pady=(8, 0))
+        self.saida = ctk.CTkTextbox(corpo, height=150, corner_radius=8, fg_color=C["cartao"], text_color=C["texto"], border_width=1,
+                                    border_color=C["borda"], font=ctk.CTkFont(FONTE, 14), state="disabled")
+        self.saida.pack(fill="x", padx=14)
+        linha = ctk.CTkFrame(corpo, fg_color="transparent")
+        linha.pack(fill="x", padx=14, pady=(8, 10))
+        self.b_ver = app._botao(linha, t("web_grupos_ver"), self.ver, height=34, state="disabled")
+        self.b_ver.pack(side="left")
+        self.b_seguinte = app._botao(linha, t("web_grupos_seguinte"), self.seguinte, height=34, state="disabled")
+        self.b_seguinte.pack(side="left", padx=(8, 0))
+        self.v_quantas.trace_add("write", lambda *_: self._limpar_resultado())
+
+    _mostrar = Sorteio._mostrar
+
+    def _colada(self) -> None:
+        if self.winfo_exists() and (lidos := sorteio_nomes.ler(self.colar.get("1.0", "end-1c"))) != self.lidos:
+            self._lista(lidos)
+
+    def usar_lista(self, texto: str) -> None:
+        self.colar.delete("1.0", "end")
+        self.colar.insert("1.0", texto)
+        self._lista(sorteio_nomes.ler(texto))
+
+    def _lista(self, lidos) -> None:
+        self.lidos = lidos
+        a = sorteio_nomes.apurar(lidos)
+        frases = [t("web_nomes_entram", n=len(a.nomes))] if a.nomes else []
+        if a.repetidos:
+            frases.append(t("web_grupos_repetidos", n=a.repetidos, exemplos=", ".join(a.exemplos)))
+        self.l_lista.configure(text="\n".join(frases))
+        for menu in self.menus.values():
+            menu.configure(values=list(a.nomes) or [""])
+        for var in (self.v_quem, self.v_nao):
+            if var.get() not in a.nomes:
+                var.set("")
+        self.regras = [r for r in self.regras if r[0] in a.nomes and r[1] in a.nomes]
+        self._regras_no_ecra()
+
+    def juntar_regra(self) -> None:
+        quem, nao = self.v_quem.get(), self.v_nao.get()
+        if quem and nao and quem != nao:
+            self.regras = [r for r in self.regras if r[:2] != (quem, nao)] + [(quem, nao, bool(self.v_ambos.get()))]
+            self.v_quem.set("")
+            self.v_nao.set("")
+            self._regras_no_ecra()
+
+    def limpar_regras(self) -> None:
+        self.regras = []
+        self._regras_no_ecra()
+
+    def _regras_no_ecra(self) -> None:
+        self.l_regras.configure(text="\n".join(t("web_grupos_regra_ambos" if ambos else "web_grupos_regra", a=a, b=b) for a, b, ambos in self.regras))
+        self._limpar_resultado()
+
+    def _limpar_resultado(self) -> None:
+        """Os dados mudaram: o resultado já não lhes corresponde."""
+        self.pares, self.vez, self.a_ver = [], 0, False
+        self.l_estado.configure(text="", text_color=C["suave"])
+        self._mostrar("")
+        self.b_ver.configure(state="disabled", text=t("web_grupos_ver"))
+        self.b_seguinte.configure(state="disabled")
+
+    def _erro(self, texto: str) -> None:
+        self.l_estado.configure(text=texto, text_color=C["erro"])
+
+    def sortear(self) -> None:
+        self._limpar_resultado()
+        nomes, modo = sorteio_nomes.apurar(self.lidos).nomes, self.v_modo.get()
+        minimo = grupos.MIN_AMIGO if modo == "amigo" else grupos.MIN_EQUIPAS
+        if len(nomes) < minimo:
+            return self._erro(t("web_grupos_poucos", n=minimo))
+        if modo == "amigo":
+            if len(nomes) > grupos.MAX_AMIGO:
+                return self._erro(t("web_grupos_muitos", max=grupos.MAX_AMIGO))
+            posicao = {n: i for i, n in enumerate(nomes)}
+            proibidos = {(posicao[a], posicao[b]) for a, b, _ in self.regras} | {(posicao[b], posicao[a]) for a, b, ambos in self.regras if ambos}
+            calha = grupos.amigo_secreto(len(nomes), proibidos)
+            if isinstance(calha, grupos.Impossivel):
+                return self._erro(grupos.explicar(calha, nomes))
+            self.pares = [(n, nomes[calha[i]]) for i, n in enumerate(nomes)]
+            return self._passar()
+        try:
+            saem = grupos.pares(nomes) if modo == "pares" else grupos.equipas(nomes, int(self.v_quantas.get().strip()))
+        except ValueError:
+            return self._erro(t("web_grupos_erro_equipas", max=len(nomes)))
+        titulo = "web_grupos_par" if modo == "pares" else "web_grupos_equipa"
+        self._mostrar("\n".join(f"{t(titulo, n=i)}: {', '.join(g)}" for i, g in enumerate(saem, 1)))
+
+    def _passar(self) -> None:
+        """O ecrã de passagem: pede o computador para a pessoa da vez, sem mostrar quem lhe calhou."""
+        self.a_ver = False
+        self._mostrar(t("web_grupos_passar", nome=self.pares[self.vez][0]))
+        self.b_ver.configure(state="normal", text=t("web_grupos_ver"))
+        self.b_seguinte.configure(state="disabled")
+
+    def ver(self) -> None:
+        if not self.pares:
+            return
+        if self.a_ver:
+            return self._passar()
+        self.a_ver = True
+        self._mostrar(f"{t('web_grupos_calhou')}\n{self.pares[self.vez][1]}")
+        self.b_ver.configure(text=t("web_grupos_esconder"))
+        self.b_seguinte.configure(state="normal")
+
+    def seguinte(self) -> None:
+        self.vez += 1
+        if self.vez < len(self.pares):
+            return self._passar()
+        self._limpar_resultado()
+        self._mostrar(t("web_grupos_fim"))
 
 
 # ------------------------------------------------------------------ editor de templates

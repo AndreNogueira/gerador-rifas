@@ -4,6 +4,8 @@ import { guardarBlob } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { codigoDoDrand } from "./drand";
 import { DESENHOS } from "./Galeria";
+import { AmigoSecreto, Grupos } from "./Grupos";
+import { ligacaoDeAmigo } from "./grupos";
 import { localeDe, useI18n } from "./i18n";
 import {
   apurar,
@@ -825,38 +827,62 @@ function SorteioNumeros({ qr, escolha }: { qr: boolean; escolha: ReactNode }) {
   );
 }
 
-/** A página do sorteio: de números (o de sempre) ou de nomes (#510), que abre logo com uma ligação de nomes ou com `/sorteio?nomes`. */
+type Que = "numeros" | "nomes" | "grupos";
+const OPCOES = {
+  numeros: "web_nomes_numeros",
+  nomes: "web_nomes_nomes",
+  grupos: "web_grupos_opcao",
+} as const;
+
+function queAbrir(): Que {
+  const { search, hash } = window.location;
+  const p = new URLSearchParams(search);
+  if (ligacaoDeAmigo(hash) || p.has("amigo") || p.has("grupos")) return "grupos";
+  return ligacaoDeNomes(search, hash) ? "nomes" : "numeros";
+}
+
+/**
+ * A página do sorteio: de números (o de sempre), de nomes (#510, também com uma ligação de nomes ou `/sorteio?nomes`) ou equipas, pares e amigo
+ * secreto (#519, `/sorteio?grupos`). A ligação de uma pessoa do amigo secreto mostra só o dela.
+ */
 export function Sorteio({ qr }: { qr: boolean }) {
   const { t } = useI18n();
-  const [nomes, setNomes] = useState(() => ligacaoDeNomes(window.location.search, window.location.hash));
+  const [que, setQue] = useState(queAbrir);
+  const [recebido, setRecebido] = useState(() => ligacaoDeAmigo(window.location.hash));
 
   // colar outra ligação que só muda depois do «#» não recarrega a página: ficava o sorteio anterior no ecrã
   useEffect(() => {
-    const mudou = () => ligacaoDeNomes("", window.location.hash) && window.location.reload();
+    const mudou = () => {
+      const { hash } = window.location;
+      if (ligacaoDeNomes("", hash) || ligacaoDeAmigo(hash)) window.location.reload();
+    };
     window.addEventListener("hashchange", mudou);
     return () => window.removeEventListener("hashchange", mudou);
   }, []);
 
-  const escolher = (deNomes: boolean) => {
+  const escolher = (novo: Que) => {
     window.history.replaceState(null, "", window.location.pathname); // o endereço era o do outro sorteio
-    setNomes(deNomes);
+    setRecebido(false);
+    setQue(novo);
   };
   const escolha = (
     <fieldset>
       <legend>{t("web_nomes_escolha")}</legend>
-      {[false, true].map((deNomes) => (
-        <label className="opcao" key={String(deNomes)}>
+      {(Object.keys(OPCOES) as Que[]).map((q) => (
+        <label className="opcao" key={q}>
           <input
             type="radio"
             name="o-que-sortear"
-            checked={nomes === deNomes}
-            onChange={() => escolher(deNomes)}
-            data-testid={deNomes ? "sorteio-de-nomes" : "sorteio-de-numeros"}
+            checked={que === q}
+            onChange={() => escolher(q)}
+            data-testid={`sorteio-de-${q}`}
           />
-          {t(deNomes ? "web_nomes_nomes" : "web_nomes_numeros")}
+          {t(OPCOES[q])}
         </label>
       ))}
     </fieldset>
   );
-  return nomes ? <SorteioNomes escolha={escolha} /> : <SorteioNumeros qr={qr} escolha={escolha} />;
+  if (recebido) return <AmigoSecreto aoOrganizar={() => escolher("grupos")} />;
+  if (que === "grupos") return <Grupos escolha={escolha} />;
+  return que === "nomes" ? <SorteioNomes escolha={escolha} /> : <SorteioNumeros qr={qr} escolha={escolha} />;
 }
