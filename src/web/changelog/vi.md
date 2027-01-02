@@ -186,6 +186,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Tệp tải về:** tên theo ngôn ngữ của trang.
 - **Bảng giá, lịch và trình sửa:** với hai cỡ không còn gì chồng lên nhau, giờ và nhãn dễ đọc hơn, trang tiếng Hindi mở ra không báo lỗi, hoạt động mới bắt đầu vào ngày được tính, mỗi thẻ giữ bảng giá riêng, liên kết cũ không còn hiện sau khi sửa và có thể gõ chiều rộng, chiều cao, cỡ chữ trong trình sửa.
 - **Văn bản:** sửa tên nút trong tiếng Ukraina, Đức và Thụy Điển, tiếng Bồ Đào Nha Brazil không còn sót cách nói của Bồ Đào Nha, tin nhắn tiếng Trung không còn gọi vé là xổ số nhà nước và các hướng dẫn dùng tiền tố mà trình tạo chấp nhận.
+- Ứng dụng Windows: trong trình chỉnh sửa, số đo không hợp lệ được sửa ngay thay vì làm đứng bản thiết kế; trong lịch, hoạt động mới bắt đầu từ ngày đầu tiên được tính và nhãn “Không tính” hiện đầy đủ.
 
 ## 3.104.0 — 2026-12-04
 

@@ -186,6 +186,7 @@
 - **Heruntergeladene Dateien:** Der Name ist in der Sprache der Website.
 - **Preisliste, Kalender und Editor:** Bei zwei Größen überlappt nichts mehr, Uhrzeiten und Beschriftungen sind besser lesbar, auf Hindi öffnen sich die Seiten ohne Fehler, eine neue Aktivität beginnt an einem Tag, der zählt, jeder Tab behält seine Preisliste, der alte Link verschwindet nach Änderungen und im Editor lassen sich Breite, Höhe und Schriftgröße eintippen.
 - **Texte:** Schaltflächennamen auf Ukrainisch, Deutsch und Schwedisch korrigiert, brasilianisches Portugiesisch ohne Reste aus Portugal, chinesische Nachrichten ohne „Lotterie“, „1 Artikel“ im Singular und Anleitungen mit Präfixen, die der Generator annimmt.
+- Windows-App: Im Editor wird ein unmögliches Maß sofort korrigiert, statt den Entwurf einzufrieren; im Kalender beginnt eine neue Aktivität am ersten zählenden Tag, und die Beschriftung „Zählt nicht“ ist vollständig lesbar.
 
 ## 3.104.0 — 2026-12-04
 

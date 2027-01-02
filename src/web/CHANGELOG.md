@@ -188,6 +188,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Ficheiros descarregados:** o nome sai na língua do site.
 - **Preçário, calendário e editor:** com dois tamanhos já nada se sobrepõe, as horas e os rótulos leem-se melhor, em hindi as páginas abrem sem erro, uma atividade nova começa num dia que conta, cada separador guarda o seu preçário, a ligação antiga deixa de aparecer depois de mudar e no editor já se escreve a largura, a altura e o tamanho da letra.
 - **Textos:** nomes de botões corrigidos em ucraniano, alemão e sueco, português do Brasil sem restos de Portugal, chinês sem «lotaria» nas mensagens, «1 artigo» no singular e guias com prefixos que o gerador aceita.
+- App Windows: no editor, uma medida impossível é corrigida na altura em vez de parar o desenho; no calendário, uma atividade nova começa no primeiro dia que conta e o rótulo «Não conta» lê-se por inteiro.
 
 ## 3.104.0 — 2026-12-04
 

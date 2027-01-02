@@ -621,6 +621,16 @@ ed._a_desfazer()
 ok(ed.m.por_id(titulo.id).x == x_antes and ed.m.pode_refazer(), "desfazer repõe o sítio de antes do arrasto (o arrasto todo é um só passo)")
 ed._a_refazer()
 ok(ed.m.por_id(titulo.id).x == x_depois, "refazer volta a pô-lo onde estava")
+# #544: medidas impossíveis escritas na caixa ficam no limite ou voltam ao que estava
+forma = next(e for e in ed.m.elementos if e.tipo == "retangulo")
+w_antes = forma.w
+ed.sel = forma.id
+ed._definir(w=float("nan"))
+ok(ed.m.por_id(forma.id).w == w_antes, "«nan» não muda a largura")
+ed._definir(w=99999.0)
+ok(ed.m.por_id(forma.id).w == 1200 and str(ed.b_usar.cget("state")) == "normal", "99999 fica no limite e o desenho continua a servir")
+ed._a_desfazer()
+ed.sel = titulo.id
 # as setas e o teclado
 ed.tela.focus_force()
 ed.update()
@@ -717,6 +727,11 @@ ok(ca.l_erro.cget("text") == "", "os 7 dias desenham-se")
 foto(ca, "calendario.png")
 ca.dias[0]["data"].set("2027-07-10")
 ok(str(ca.b_mais_dia.cget("state")) == "normal", "com datas pode ter mais dias")
+# #544: a atividade nova começa no primeiro dia que conta
+ca.dias[0]["conta"].set(False)
+ca._mudar_conta(0)
+ca._mais_atividade()
+ok([v.get() for v in ca.atividades[-1]["dias"]][:2] == [False, True], "a atividade nova não fica presa a um dia que não conta")
 ca.destroy()
 
 # --- mudar o tema, a língua ou o modo não fecha as janelas de edição nem perde o que lá está; o Esc não as fecha e o X pergunta (#446)

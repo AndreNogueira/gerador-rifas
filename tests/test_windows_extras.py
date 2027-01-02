@@ -358,3 +358,23 @@ def test_bingo_da_janela_windows_o_mesmo_dicionario_do_site():
     x = bingo.de_dict(d)
     assert x == bingo.Bingo("90", "", 5, 3, 4, "Festa", d["codigo"]) and bingo.criar_pdf(x, "pt").startswith(b"%PDF")
     assert erro_de(bingo.criar_pdf, bingo.de_dict({**d, "tipo": "75"}), "pt")[1] == "err_bingo_codigo"
+
+
+def test_o_editor_da_janela_windows_nao_aceita_medidas_impossiveis():
+    """#544: «99999» deixava o desenho por atualizar e «nan» dava um erro interno."""
+    from core import editor_modelo
+    m = editor_modelo.Modelo()
+    m.pagina(largura=float("nan"), altura=float("inf"))
+    assert (m.largura, m.altura) == (535.0, 152.0)
+    ret = next(e for e in m.elementos if e.tipo == "retangulo")
+    assert m.definir(ret.id, w=99999.0) and ret.w == 1200
+    assert not m.definir(ret.id, w=float("nan")) and ret.w == 1200
+    assert m.definir(ret.id, x=-5000.0) and ret.x == -200
+    m.desenho()                                                              # o desenho continua a servir
+
+
+def test_uma_atividade_nova_comeca_no_primeiro_dia_que_conta():
+    from core import calendario_atividades as ca
+    assert ca.primeiro_dia_que_conta([False, True, True]) == (1,)
+    assert ca.primeiro_dia_que_conta([True, True]) == (0,)
+    assert ca.primeiro_dia_que_conta([False, False]) == ()

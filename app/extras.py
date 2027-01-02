@@ -9,6 +9,7 @@ from __future__ import annotations
 import gc
 import itertools
 import json
+import math
 import threading
 import urllib.request
 from dataclasses import replace
@@ -1128,6 +1129,8 @@ class EditorTemplates(Janela):
             try:
                 v = float(var.get().replace(",", "."))
             except ValueError:
+                v = float("nan")
+            if not math.isfinite(v):
                 var.set(f"{valor:g}")
                 return
             if v != valor:
@@ -2623,7 +2626,9 @@ class Calendario(Janela):
         return {"semana": self._var(tk.StringVar, self._semanas[semana % 7]), "data": self._var(tk.StringVar, data),
                 "conta": self._var(tk.BooleanVar, conta)}
 
-    def _nova_atividade(self, nome="", inicio="", fim="", local="", dias=(0,), destaque=False, periodo="") -> dict:
+    def _nova_atividade(self, nome="", inicio="", fim="", local="", dias=None, destaque=False, periodo="") -> dict:
+        if dias is None:                                                   # uma atividade nova: o primeiro dia que conta (#544)
+            dias = calendario_atividades.primeiro_dia_que_conta([d["conta"].get() for d in self.dias])
         rotulo_periodo = next((k for k, v in self._periodos.items() if v == periodo), t("web_calendario_hora_exata"))
         return {"nome": self._var(tk.StringVar, nome), "inicio": self._var(tk.StringVar, inicio), "fim": self._var(tk.StringVar, fim),
                 "local": self._var(tk.StringVar, local), "destaque": self._var(tk.BooleanVar, destaque),
@@ -2695,8 +2700,9 @@ class Calendario(Janela):
             self._menu(ln, self._semanas, d["semana"], 150).pack(side="left")
             self.app._entrada(ln, d["data"], width=130, placeholder_text="2026-07-12").pack(side="left", padx=(6, 0))
             self.app._botao(ln, "×", lambda i=i: self._tirar_dia(i), width=32, height=32).pack(side="left", padx=(6, 0))
-            self.caixa(ln, t("web_calendario_nao_conta"), d["conta"], onvalue=False, offvalue=True,
-                      command=lambda i=i: self._mudar_conta(i)).pack(side="left", padx=(8, 0))
+            # na sua linha: ao lado dos outros campos o rótulo saía cortado (#544)
+            self.caixa(self.f_dias, t("web_calendario_nao_conta"), d["conta"], onvalue=False, offvalue=True,
+                      command=lambda i=i: self._mudar_conta(i)).pack(anchor="w", padx=(30, 0), pady=(2, 4))
         for i, a in enumerate(self.atividades):
             caixa = ctk.CTkFrame(self.f_atividades, fg_color=C["cartao"], corner_radius=8)
             caixa.pack(fill="x", pady=3)

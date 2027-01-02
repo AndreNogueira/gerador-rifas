@@ -186,6 +186,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Berkas unduhan:** namanya dalam bahasa situs.
 - **Daftar harga, jadwal, dan editor:** dengan dua ukuran tidak ada lagi yang tumpang tindih, jam dan label lebih mudah dibaca, dalam bahasa Hindi halaman terbuka tanpa galat, kegiatan baru dimulai pada hari yang dihitung, tiap tab menyimpan daftarnya sendiri, tautan lama tidak ditampilkan setelah ada perubahan, dan lebar, tinggi, serta ukuran huruf bisa diketik di editor.
 - **Teks:** nama tombol diperbaiki dalam bahasa Ukraina, Jerman, dan Swedia, bahasa Portugis Brasil tanpa sisa dari Portugal, pesan berbahasa Mandarin tidak lagi menyebut lotre negara, dan panduan memakai awalan yang diterima generator.
+- Aplikasi Windows: di editor, ukuran yang mustahil langsung diperbaiki tanpa membekukan desain; di kalender, kegiatan baru dimulai pada hari pertama yang dihitung dan label “Tidak dihitung” terbaca utuh.
 
 ## 3.104.0 — 2026-12-04
 

@@ -186,6 +186,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Pobierane pliki:** nazwa jest w języku strony.
 - **Cennik, kalendarz i edytor:** przy dwóch rozmiarach nic się już nie nakłada, godziny i etykiety są czytelniejsze, w hindi strony otwierają się bez błędu, nowe zajęcia zaczynają się w dniu, który się liczy, każda karta zachowuje swój cennik, stary link znika po zmianach, a w edytorze można wpisać szerokość, wysokość i rozmiar tekstu.
 - **Teksty:** poprawione nazwy przycisków po ukraińsku, niemiecku i szwedzku, portugalski z Brazylii bez pozostałości z Portugalii, chińskie wiadomości bez „loterii państwowej”, poprawna liczba artykułów i poradniki z prefiksami, które generator przyjmuje.
+- Aplikacja Windows: w edytorze niemożliwy wymiar jest od razu poprawiany, zamiast zatrzymywać projekt; w kalendarzu nowa aktywność zaczyna się w pierwszym dniu, który się liczy, a etykieta „Nie liczy się” jest widoczna w całości.
 
 ## 3.104.0 — 2026-12-04
 

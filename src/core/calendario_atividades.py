@@ -236,6 +236,11 @@ def faixas(atividades: list[Atividade]) -> list[tuple[int, int]]:
     return [(faixa_de[k], total_de[k]) for k in range(len(atividades))]
 
 
+def primeiro_dia_que_conta(contam) -> tuple:
+    """Os dias com que uma atividade nova começa: o primeiro que conta (um feriado não tem atividades, #544); nenhum, se nenhum conta."""
+    return next(((i,) for i, conta in enumerate(contam) if conta), ())
+
+
 def sobreposicoes(c: Calendario) -> list[tuple[int, str, str]]:
     """As atividades que se cruzam no mesmo dia **e no mesmo local** (escrito igual, sem contar maiúsculas): [(índice do dia, nome, nome)]. Sem local não conta
     (duas coisas ao mesmo tempo em sítios diferentes é normal numa festa)."""
