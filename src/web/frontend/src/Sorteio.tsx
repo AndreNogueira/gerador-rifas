@@ -3,6 +3,7 @@ import { api } from "./api";
 import { guardarBlob } from "./descarga";
 import { useDialogos } from "./dialogos";
 import { codigoDoDrand } from "./drand";
+import { removerSemPerderFoco } from "./focoAoRemover";
 import { DESENHOS } from "./Galeria";
 import { AmigoSecreto, Grupos } from "./Grupos";
 import { ligacaoDeAmigo } from "./grupos";
@@ -537,7 +538,15 @@ function SorteioNumeros({ qr, escolha }: { qr: boolean; escolha: ReactNode }) {
                       <button
                         type="button"
                         className="secundario"
-                        onClick={() => removerPremio(id)}
+                        onClick={(ev) =>
+                          removerSemPerderFoco(
+                            ev,
+                            () => removerPremio(id),
+                            '[data-testid^="sorteio-premio-"][data-testid$="-remover"]',
+                            i,
+                            '[data-testid="sorteio-premio-mais"]',
+                          )
+                        }
                         data-testid={`sorteio-premio-${i}-remover`}
                       >
                         {t("web_calendario_remover")}

@@ -101,6 +101,8 @@ export function SeletorDesenho({
         type="button"
         ref={menu.refBotao}
         role="combobox"
+        // o `combobox` não usa o texto de dentro como nome: dizem-se a lista e o desenho escolhido (#528)
+        aria-label={atual ? `${nomeDaLista}: ${atual.nome}` : nomeDaLista}
         className="seletor-botao"
         aria-haspopup="listbox"
         aria-expanded={aberto}
