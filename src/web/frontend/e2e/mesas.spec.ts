@@ -112,7 +112,9 @@ for (const [lingua, largura] of [
     const sobra = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
     expect(sobra).toBeLessThanOrEqual(0);
     for (const alvo of await page.locator(".mesas :is(button, select, input)").all()) {
-      if (await alvo.isVisible()) expect((await alvo.boundingBox())?.height).toBeGreaterThanOrEqual(44);
+      // arredondado: o browser mede 43,99998 num alvo de 44 px (frações do desenho)
+      if (await alvo.isVisible())
+        expect(Math.round((await alvo.boundingBox())?.height ?? 0)).toBeGreaterThanOrEqual(44);
     }
     const axe = await new AxeBuilder({ page }).include(".mesas").analyze();
     expect(axe.violations).toEqual([]);
