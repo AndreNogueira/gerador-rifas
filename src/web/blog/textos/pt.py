@@ -109,7 +109,7 @@ ARTIGOS = {
                 "O número da autorização é opcional e sai em letra pequena. O site não o verifica: pergunte a quem passa a licença o que o bilhete tem de trazer. Em Portugal é a câmara municipal.",
             ]},
             {"titulo": "Quantos bilhetes por folha", "paragrafos": [
-                "Em {t:web_galeria_tamanho} há três escolhas. Com 5 por folha A4 cada bilhete mede cerca de 189 por 54 mm, confortável para escrever o nome no talão. Com 8 ficam perto de 98 por 70 mm e com 10 perto de 98 por 56 mm, o que poupa papel.",
+                "Em {t:web_galeria_tamanho} há três escolhas. Com 5 por folha A4 cada bilhete mede cerca de 189 por 54 mm, confortável para escrever o nome e o telefone no bilhete. Com 8 ficam perto de 98 por 70 mm e com 10 perto de 98 por 56 mm, o que poupa papel.",
                 "Fazendo contas para 500 bilhetes: a 5 por folha são 100 folhas, a 8 são 63 e a 10 são 50. Numa rifa pequena a diferença é pouca; numa grande, vale a pena pensar nisso.",
                 "Há um pormenor quando escolhe 8 por folha. O máximo de números por ficheiro tem de ser múltiplo de 8, e o valor habitual, 300, não é. O site avisa e sugere 296.",
             ]},

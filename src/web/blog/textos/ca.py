@@ -107,7 +107,7 @@ ARTIGOS = {
                 "El número de la llicència és opcional i surt en lletra petita. El web no el comprova: pregunti a l'autoritat local què ha de dur la butlleta.",
             ]},
             {"titulo": "Quantes butlletes per full", "paragrafos": [
-                "A {t:web_galeria_tamanho} hi ha tres opcions. Amb 5 per full A4, cada butlleta fa uns 189 per 54 mm, còmode per escriure el nom a la matriu. Amb 8 fan uns 98 per 70 mm i amb 10 uns 98 per 56 mm, cosa que estalvia paper.",
+                "A {t:web_galeria_tamanho} hi ha tres opcions. Amb 5 per full A4, cada butlleta fa uns 189 per 54 mm, còmode per escriure-hi el nom i el telèfon. Amb 8 fan uns 98 per 70 mm i amb 10 uns 98 per 56 mm, cosa que estalvia paper.",
                 "Fent comptes per a 500 butlletes: a 5 per full són 100 fulls, a 8 són 63 i a 10 són 50. En una rifa petita la diferència és poca; en una de gran, val la pena pensar-hi.",
                 "Un detall si tria 8 per full. El màxim de números per fitxer ha de ser múltiple de 8, i el valor habitual, 300, no ho és. El web ho avisa i suggereix 296.",
             ]},

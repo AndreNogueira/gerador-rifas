@@ -107,7 +107,7 @@ ARTIGOS = {
                 "Číslo povolení je nepovinné a tiskne se malým písmem. Web jej neověřuje: zeptejte se místního úřadu, co los musí obsahovat.",
             ]},
             {"titulo": "Kolik losů na list", "paragrafos": [
-                "V {t:web_galeria_tamanho} jsou tři volby. Při 5 losech na list A4 má každý los přibližně 189 × 54 mm, pohodlně na jméno na útržku. Při 8 jsou kolem 98 × 70 mm a při 10 kolem 98 × 56 mm, což šetří papír.",
+                "V {t:web_galeria_tamanho} jsou tři volby. Při 5 losech na list A4 má každý los přibližně 189 × 54 mm, pohodlně na jméno a telefon na losu. Při 8 jsou kolem 98 × 70 mm a při 10 kolem 98 × 56 mm, což šetří papír.",
                 "Pro 500 losů: při 5 na list je to 100 listů, při 8 jich je 63 a při 10 jich je 50. U malé tomboly je rozdíl malý; u velké za to stojí přemýšlet.",
                 "Jeden detail při 8 na list: maximální počet čísel v souboru musí být násobkem 8 a obvyklá hodnota 300 jím není. Web upozorní a navrhne 296.",
             ]},

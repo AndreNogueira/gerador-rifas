@@ -183,6 +183,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Generatore e QR:** i messaggi di errore indicano il limite giusto, un avviso segnala quando il nome della lotteria perde lettere nella pagina del QR, un codice alterato non sembra più confermato, la galleria dice quanti PDF usciranno e l’anteprima si rifà quando si ricarica un modello.
 - **File scaricati:** il nome è nella lingua del sito.
 - **Listino, calendario ed editor:** con due formati non si sovrappone più nulla, orari ed etichette si leggono meglio, in hindi le pagine si aprono senza errori, una nuova attività parte da un giorno che conta, ogni scheda conserva il suo listino, il vecchio link non compare più dopo una modifica e nell’editor si possono digitare larghezza, altezza e dimensione del testo.
+- **Testi:** corretti nomi di pulsanti in ucraino, tedesco e svedese, portoghese del Brasile senza residui del Portogallo, messaggi in cinese senza «lotteria», «1 articolo» al singolare e guide con prefissi che il generatore accetta.
 
 ## 3.104.0 — 2026-12-04
 

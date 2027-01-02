@@ -107,7 +107,7 @@ ARTIGOS = {
                 "Numărul autorizației este opțional și se tipărește cu litere mici. Site-ul nu îl verifică: întrebați autoritatea locală ce trebuie să conțină biletul.",
             ]},
             {"titulo": "Câte bilete pe foaie", "paragrafos": [
-                "În {t:web_galeria_tamanho} există trei variante. Cu 5 bilete pe foaie A4, fiecare bilet are aproximativ 189 pe 54 mm, suficient de mare ca să scrieți un nume pe talon. Cu 8, au aproximativ 98 pe 70 mm, iar cu 10, aproximativ 98 pe 56 mm, ceea ce economisește hârtie.",
+                "În {t:web_galeria_tamanho} există trei variante. Cu 5 bilete pe foaie A4, fiecare bilet are aproximativ 189 pe 54 mm, suficient de mare ca să scrieți un nume și un telefon pe bilet. Cu 8, au aproximativ 98 pe 70 mm, iar cu 10, aproximativ 98 pe 56 mm, ceea ce economisește hârtie.",
                 "Pentru 500 de bilete: la 5 pe foaie sunt 100 de foi, la 8 sunt 63, iar la 10 sunt 50. Pentru o tombolă mică diferența este mică; pentru una mare merită gândit.",
                 "Un detaliu la 8 pe foaie: numărul maxim pe fișier trebuie să fie multiplu de 8, iar valoarea obișnuită, 300, nu este. Site-ul avertizează și sugerează 296.",
             ]},

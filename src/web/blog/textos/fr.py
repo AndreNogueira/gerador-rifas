@@ -107,7 +107,7 @@ ARTIGOS = {
                 "Le numéro d'autorisation est facultatif et s'imprime en petits caractères. Le site ne le vérifie pas : demandez à l'autorité locale ce que le billet doit mentionner.",
             ]},
             {"titulo": "Combien de billets par feuille", "paragrafos": [
-                "{t:web_galeria_tamanho} propose trois choix. Avec 5 par feuille A4, chaque billet mesure environ 189 × 54 mm, assez grand pour écrire un nom sur le talon. Avec 8, ils font environ 98 × 70 mm, et avec 10 environ 98 × 56 mm, ce qui économise du papier.",
+                "{t:web_galeria_tamanho} propose trois choix. Avec 5 par feuille A4, chaque billet mesure environ 189 × 54 mm, assez grand pour écrire un nom et un téléphone sur le billet. Avec 8, ils font environ 98 × 70 mm, et avec 10 environ 98 × 56 mm, ce qui économise du papier.",
                 "Pour 500 billets : 100 feuilles à 5 par feuille, 63 à 8 et 50 à 10. Pour une petite tombola, la différence est faible ; pour une grande, elle mérite réflexion.",
                 "Un détail si vous choisissez 8 par feuille : le maximum de numéros par fichier doit être un multiple de 8, et la valeur habituelle, 300, n'en est pas un. Le site le signale et propose 296.",
             ]},

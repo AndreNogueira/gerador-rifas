@@ -107,7 +107,7 @@ ARTIGOS = {
                 "Die Nummer der Genehmigung ist optional und wird klein gedruckt. Die Website prüft sie nicht: Fragen Sie bei der örtlichen Behörde nach, was das Los angeben muss.",
             ]},
             {"titulo": "Wie viele Lose pro Bogen", "paragrafos": [
-                "Bei {t:web_galeria_tamanho} stehen drei Möglichkeiten zur Wahl. Bei 5 pro DIN-A4-Bogen misst jedes Los etwa 189 × 54 mm, groß genug, um einen Namen auf den Abschnitt zu schreiben. Bei 8 sind es etwa 98 × 70 mm und bei 10 etwa 98 × 56 mm, was Papier spart.",
+                "Bei {t:web_galeria_tamanho} stehen drei Möglichkeiten zur Wahl. Bei 5 pro DIN-A4-Bogen misst jedes Los etwa 189 × 54 mm, groß genug, um Name und Telefon auf das Los zu schreiben. Bei 8 sind es etwa 98 × 70 mm und bei 10 etwa 98 × 56 mm, was Papier spart.",
                 "Für 500 Lose ergibt das: bei 5 pro Bogen 100 Bögen, bei 8 sind es 63 und bei 10 sind es 50. Bei einer kleinen Tombola macht der Unterschied wenig aus, bei einer großen lohnt es sich, darüber nachzudenken.",
                 "Ein Detail, wenn Sie 8 pro Bogen wählen: Die höchstens zulässige Nummernanzahl pro Datei muss ein Vielfaches von 8 sein, und der übliche Wert 300 ist keines. Die Website warnt davor und schlägt 296 vor.",
             ]},

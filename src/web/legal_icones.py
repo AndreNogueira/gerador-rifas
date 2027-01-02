@@ -13,8 +13,8 @@ TEXTOS: dict[str, dict] = {
     "en": {"titulo": "Price list images", "paragrafos": [
         "The pictures you can choose for price list items come from free icon libraries: Noto Emoji (Google) and Fluent Emoji (Microsoft), Tabler Icons, Lucide, Material Symbols, which don't require credit, and Twemoji and OpenMoji, which do. That credit appears here and, when you use one of those pictures, in the footer of the generated PDF: Twemoji (CC BY 4.0) and OpenMoji (openmoji.org, CC BY-SA 4.0).",
     ]},
-    "es": {"titulo": "Imágenes del preçario", "paragrafos": [
-        "Las imágenes a elegir para los artículos del preçario vienen de bibliotecas de iconos libres: Noto Emoji (Google) y Fluent Emoji (Microsoft), Tabler Icons, Lucide, Material Symbols, que no exigen crédito, y Twemoji y OpenMoji, que sí. Ese crédito aparece aquí y, cuando usa una de esas imágenes, en el pie del PDF generado: Twemoji (CC BY 4.0) y OpenMoji (openmoji.org, CC BY-SA 4.0).",
+    "es": {"titulo": "Imágenes de la lista de precios", "paragrafos": [
+        "Las imágenes a elegir para los artículos de la lista de precios vienen de bibliotecas de iconos libres: Noto Emoji (Google) y Fluent Emoji (Microsoft), Tabler Icons, Lucide, Material Symbols, que no exigen crédito, y Twemoji y OpenMoji, que sí. Ese crédito aparece aquí y, cuando usa una de esas imágenes, en el pie del PDF generado: Twemoji (CC BY 4.0) y OpenMoji (openmoji.org, CC BY-SA 4.0).",
     ]},
     "fr": {"titulo": "Images du tarif", "paragrafos": [
         "Les images au choix pour les articles du tarif proviennent de bibliothèques d'icônes libres : Noto Emoji (Google) et Fluent Emoji (Microsoft), Tabler Icons, Lucide, Material Symbols, qui n'exigent pas de crédit, et Twemoji et OpenMoji, qui l'exigent. Ce crédit apparaît ici et, lorsque vous utilisez l'une de ces images, dans le pied de page du PDF généré : Twemoji (CC BY 4.0) et OpenMoji (openmoji.org, CC BY-SA 4.0).",
@@ -61,8 +61,8 @@ TEXTOS: dict[str, dict] = {
     "hi": {"titulo": "प्राइस-लिस्ट की तस्वीरें", "paragrafos": [
         "प्राइस-लिस्ट की वस्तुओं के लिए चुनी जा सकने वाली तस्वीरें मुफ़्त आइकन लाइब्रेरी से आती हैं: Noto Emoji (Google) और Fluent Emoji (Microsoft), Tabler Icons, Lucide, Material Symbols, जिन्हें श्रेय देना ज़रूरी नहीं है, और Twemoji और OpenMoji, जिन्हें ज़रूरी है। यह श्रेय यहाँ और, जब आप इनमें से कोई तस्वीर इस्तेमाल करते हैं, तो बने हुए PDF के फ़ुटर में भी दिखता है: Twemoji (CC BY 4.0) और OpenMoji (openmoji.org, CC BY-SA 4.0)।",
     ]},
-    "ca": {"titulo": "Imatges del preçari", "paragrafos": [
-        "Les imatges a triar per als articles del preçari vénen de biblioteques d'icones lliures: Noto Emoji (Google) i Fluent Emoji (Microsoft), Tabler Icons, Lucide, Material Symbols, que no exigeixen crèdit, i Twemoji i OpenMoji, que sí. Aquest crèdit apareix aquí i, quan useu una d'aquestes imatges, al peu del PDF generat: Twemoji (CC BY 4.0) i OpenMoji (openmoji.org, CC BY-SA 4.0).",
+    "ca": {"titulo": "Imatges de la llista de preus", "paragrafos": [
+        "Les imatges a triar per als articles de la llista de preus vénen de biblioteques d'icones lliures: Noto Emoji (Google) i Fluent Emoji (Microsoft), Tabler Icons, Lucide, Material Symbols, que no exigeixen crèdit, i Twemoji i OpenMoji, que sí. Aquest crèdit apareix aquí i, quan useu una d'aquestes imatges, al peu del PDF generat: Twemoji (CC BY 4.0) i OpenMoji (openmoji.org, CC BY-SA 4.0).",
     ]},
     "uk": {"titulo": "Зображення прайс-листа", "paragrafos": [
         "Зображення на вибір для позицій прайс-листа походять із вільних бібліотек значків: Noto Emoji (Google) і Fluent Emoji (Microsoft), Tabler Icons, Lucide, Material Symbols, які не вимагають зазначення авторства, та Twemoji і OpenMoji, які вимагають. Це зазначення з'являється тут і, коли ви використовуєте одне з цих зображень, у нижньому колонтитулі створеного PDF: Twemoji (CC BY 4.0) та OpenMoji (openmoji.org, CC BY-SA 4.0).",

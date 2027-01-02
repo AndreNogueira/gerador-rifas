@@ -183,6 +183,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Générateur et QR :** les messages d’erreur indiquent la bonne limite, un avertissement signale quand le nom de la tombola perd des lettres sur la page du QR, un code modifié ne paraît plus confirmé, la galerie dit combien de PDF sortiront et l’aperçu se refait quand on recharge un modèle.
 - **Fichiers téléchargés :** le nom est dans la langue du site.
 - **Liste de prix, calendrier et éditeur :** avec deux tailles plus rien ne se chevauche, les heures et les libellés se lisent mieux, les pages s’ouvrent sans erreur en hindi, une nouvelle activité commence un jour qui compte, chaque onglet garde sa liste, l’ancien lien disparaît après un changement et on peut saisir la largeur, la hauteur et la taille du texte dans l’éditeur.
+- **Textes :** noms de boutons corrigés en ukrainien, allemand et suédois, portugais du Brésil sans restes du Portugal, messages en chinois sans « loterie », « 1 article » au singulier et guides avec des préfixes acceptés par le générateur.
 
 ## 3.104.0 — 2026-12-04
 

@@ -107,7 +107,7 @@ ARTIGOS = {
                 "Tillståndsnumret är frivilligt och skrivs med liten text. Webbplatsen kontrollerar det inte: fråga den som utfärdar tillståndet vad lotten måste innehålla.",
             ]},
             {"titulo": "Hur många lotter per ark", "paragrafos": [
-                "I {t:web_galeria_tamanho} finns tre val. Med 5 per A4-ark är varje lott cirka 189 × 54 mm, bra utrymme för ett namn på talongen. Med 8 blir de cirka 98 × 70 mm och med 10 cirka 98 × 56 mm, vilket sparar papper.",
+                "I {t:web_galeria_tamanho} finns tre val. Med 5 per A4-ark är varje lott cirka 189 × 54 mm, bra utrymme för namn och telefonnummer på lotten. Med 8 blir de cirka 98 × 70 mm och med 10 cirka 98 × 56 mm, vilket sparar papper.",
                 "För 500 lotter innebär det 100 ark med 5 per ark, 63 ark med 8 och 50 ark med 10. För ett litet lotteri är skillnaden liten; för ett stort är det värt att fundera på.",
                 "En detalj vid 8 per ark: det högsta antalet nummer per fil måste vara jämnt delbart med 8, och det vanliga värdet 300 är det inte. Webbplatsen varnar och föreslår 296.",
             ]},
