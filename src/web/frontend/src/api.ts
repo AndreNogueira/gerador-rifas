@@ -460,7 +460,17 @@ export interface PrecarioCatalogo {
   }[];
   /** Os artigos que a língua não oferece: não se escolhem, mas um combo que já os tem continua. */
   fora?: { id: string; nome: string; emoji: string; categoria: string }[];
-  ocasioes: { id: string; nome: string; desenho: string; artigos: string[]; meses: number[] }[];
+  ocasioes: {
+    id: string;
+    nome: string;
+    /** o nome com que o PDF o consegue escrever (em hindi, o inglês) */
+    titulo?: string;
+    desenho: string;
+    artigos: string[];
+    meses: number[];
+  }[];
+  /** os textos com que o calendário de atividades abre, com letra para o PDF */
+  textos_pdf?: Record<string, string>;
   sugerida: string;
   /** Os desenhos e as suas três cores (principal, destaque, papel) como `#rrggbb`. */
   desenhos: { id: string; nome: string; cores: string[] }[];

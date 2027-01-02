@@ -5,7 +5,7 @@ import pypdfium2 as pdfium
 import pypdfium2.raw as pdfium_c
 import pytest
 
-from core import calendario_atividades, moeda, precario
+from core import calendario_atividades, i18n, letras, moeda, precario
 from core import precario_catalogo as cat
 
 
@@ -98,3 +98,15 @@ def test_o_calendario_le_se_em_todos_os_desenhos(desenho, disposicao):
     c = calendario_atividades.Calendario(titulo="Semana", dias=tuple(calendario_atividades.Dia(semana=i) for i in range(5)), atividades=atividades,
                                          desenho=desenho, disposicao=disposicao, mostrar_local=True)
     assert _fracos(calendario_atividades.criar_pdf(c)) == []
+
+
+# ------------------------------------------------------------------ #526: o que a página traz de partida tem letra para o PDF, em todas as línguas
+@pytest.mark.parametrize("lg", i18n.LINGUAS)
+def test_os_textos_de_partida_do_precario_e_do_calendario_dao_um_pdf(lg):
+    for o in cat.catalogo(lg)["ocasioes"]:
+        assert not letras.em_falta(o["titulo"]), o
+        assert precario.criar_pdf(precario.de_ocasiao(o["id"], lg, titulo=o["titulo"])).startswith(b"%PDF")
+    titulo, atividade = (cat.texto_imprimivel(k, lg) for k in ("web_calendario_titulo", "web_calendario_atividade"))
+    c = calendario_atividades.Calendario(titulo=titulo, dias=(calendario_atividades.Dia(semana=5),),
+                                         atividades=(calendario_atividades.Atividade(nome=atividade, inicio="10:00", fim="12:00"),), lingua=lg)
+    assert calendario_atividades.criar_pdf(c).startswith(b"%PDF")

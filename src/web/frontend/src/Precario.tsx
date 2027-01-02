@@ -238,7 +238,7 @@ function base(cat: PrecarioCatalogo, mes: number, ocasiao = ""): Estado {
     cat.ocasioes.find((o) => o.id === cat.sugerida) ??
     cat.ocasioes.find((o) => o.meses.includes(mes)) ??
     cat.ocasioes[0];
-  const nome = oc?.nome ?? "";
+  const nome = oc?.titulo ?? oc?.nome ?? "";
   return {
     ocasiao: oc?.id ?? "",
     desenho: oc?.desenho ?? "quermesse",
@@ -284,7 +284,8 @@ const assinatura = (e: Estado) =>
 
 /** O título que uma ocasião traz neste catálogo; `undefined` se ele não a tem. */
 function nomeDaOcasiao(cat: PrecarioCatalogo, id?: string): string | undefined {
-  return cat.ocasioes.find((o) => o.id === id)?.nome.slice(0, cat.limites.titulo);
+  const o = cat.ocasioes.find((x) => x.id === id);
+  return o && (o.titulo ?? o.nome).slice(0, cat.limites.titulo);
 }
 
 /** O preçário quando o catálogo muda de língua: o que ninguém mexeu passa todo para a nova; no resto, só o título que ainda era o da ocasião. */
@@ -321,14 +322,14 @@ export function trocarOcasiao(cat: PrecarioCatalogo, e: Estado, id: string): Est
   const sugeridas = o.artigos
     .filter((a) => comTrabalho(anteriores.get(a)) || espaco-- > 0)
     .map((a) => anteriores.get(a) ?? { chave: a, artigo: a, nome: "", categoria: "", emoji: "", preco: "" });
-  const nomeAntigo = cat.ocasioes.find((x) => x.id === e.ocasiao)?.nome ?? "";
+  const nomeAntigo = nomeDaOcasiao(cat, e.ocasiao) ?? "";
   return {
     ...e,
     ocasiao: id,
     desenho: o.desenho,
     cores: ["", "", ""],
     linhas: [...sugeridas, ...mantidas],
-    titulo: !e.titulo.trim() || e.titulo === nomeAntigo ? o.nome.slice(0, cat.limites.titulo) : e.titulo,
+    titulo: !e.titulo.trim() || e.titulo === nomeAntigo ? (nomeDaOcasiao(cat, id) ?? e.titulo) : e.titulo,
   };
 }
 
