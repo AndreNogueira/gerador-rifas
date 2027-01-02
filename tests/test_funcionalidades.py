@@ -23,7 +23,7 @@ IDS = [f.id for f in tutorial.FUNCIONALIDADES]
 def test_ids_unicos_e_plataformas_validas():
     assert len(set(IDS)) == len(IDS)
     for f in tutorial.FUNCIONALIDADES:
-        assert f.plataformas and set(f.plataformas) <= set(tutorial.PLATAFORMAS) and re.fullmatch(r"[a-z]+", f.id)
+        assert f.plataformas and set(f.plataformas) <= set(tutorial.PLATAFORMAS) and re.fullmatch(r"[a-z]+(_[a-z]+)*", f.id)
 
 
 @pytest.mark.parametrize("f", tutorial.FUNCIONALIDADES, ids=IDS)
@@ -63,8 +63,8 @@ def test_cada_funcionalidade_tem_a_sua_cena_nos_scripts_que_gravam_os_videos(f):
 
 @sem_scripts
 def test_o_registo_e_as_cenas_nao_tem_funcionalidades_a_mais():
-    assert set(re.findall(r'^\s+id: "([a-z]+)",', SPEC_WEB, re.M)) == {f.id for f in tutorial.funcionalidades("web")}
-    assert set(re.findall(r'"([a-z]+)": \((?:VARIAS|UMA_RIFA|None)', SCRIPT_WINDOWS)) == {f.id for f in tutorial.funcionalidades("windows")}
+    assert set(re.findall(r'^\s+id: "([a-z_]+)",', SPEC_WEB, re.M)) == {f.id for f in tutorial.funcionalidades("web")}
+    assert set(re.findall(r'"([a-z_]+)": \((?:VARIAS|UMA_RIFA|None)', SCRIPT_WINDOWS)) == {f.id for f in tutorial.funcionalidades("windows")}
 
 
 # ------------------------------------------------------------------ os tópicos
