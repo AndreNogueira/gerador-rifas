@@ -14,49 +14,49 @@ T = {
     "tut_b0": ("Acest program preia desenul tombolei făcut în Canva și creează PDF-uri gata de tipărit, cu numerele "
                "dorite.\n\n"
                "Sunt doar 4 pași, în ordinea afișată în stânga:\n\n"
-               "• 1 – alege șablonul (PDF-ul din Canva);\n"
-               "• 2 – alege fișierul cu cifrele de la 0 la 9;\n"
-               "• 3 – spune de la ce număr până la ce număr și dacă vrei mai multe PDF-uri sau unul singur;\n"
-               "• 4 – alege folderul și scrie numele fișierelor.\n\n"
-               "Apoi apasă „{previa}” ca să vezi o pagină și „{gerar}”. "
+               "• 1 – alegeți șablonul (PDF-ul din Canva);\n"
+               "• 2 – alegeți fișierul cu cifrele de la 0 la 9;\n"
+               "• 3 – spuneți de la ce număr până la ce număr și dacă doriți mai multe PDF-uri sau unul singur;\n"
+               "• 4 – alegeți folderul și scrieți numele fișierelor.\n\n"
+               "Apoi apăsați „{previa}” ca să vedeți o pagină și „{gerar}”. "
                "La final, fiecare PDF este verificat automat."),
-    "tut_b1": ("În Canva, desenează tombola și scrie pe fiecare bilet numerele exemplu 0001, 0002, 0003, … "
+    "tut_b1": ("În Canva, desenați tombola și scrieți pe fiecare bilet numerele exemplu 0001, 0002, 0003, … "
                "(câte unul pe bilet). Fiecare număr apare de 2 ori: o dată pe taloane și o dată pe partea "
-               "principală a biletului (vezi imaginea).\n\n"
-               "Descarcă-l ca PDF și alege acel fișier la pasul 1.\n\n"
+               "principală a biletului (vedeți imaginea).\n\n"
+               "Descărcați-l ca PDF și alegeți acel fișier la pasul 1.\n\n"
                "• Programul detectează singur câte bilete sunt pe pagină și orientarea textului de pe talon.\n"
                "• Numerele trebuie să fie text, nu imagine.\n"
                "• Alte numere din desen (an, telefon…) rămân neschimbate.\n"
                "• Se folosește doar prima pagină a PDF-ului."),
     "tut_b3": ("• {de} / {ate}: primul și ultimul număr de generat (de exemplu de la 1 la 1000).\n"
                "• {algarismos}: câte cifre să se scrie (4 → 0001). Implicit este cel din șablon; "
-               "dacă ceri mai multe, numerele se micșorează ca să încapă.\n"
+               "dacă cereți mai multe, numerele se micșorează ca să încapă.\n"
                "• {varios}: împarte în fișiere cu cel mult numărul de numere indicat (multiplu al biletelor pe pagină).\n"
                "• {unico}: totul într-un singur fișier.\n\n"
-               "Jos vezi rezumatul: câte numere, fișiere și pagini vor fi create."),
-    "tut_b4": ("Alege folderul în care se salvează PDF-urile și scrie numele fișierelor (obligatoriu; programul nu "
+               "Jos vedeți rezumatul: câte numere, fișiere și pagini vor fi create."),
+    "tut_b4": ("Alegeți folderul în care se salvează PDF-urile și scrieți numele fișierelor (obligatoriu; programul nu "
                "propune niciodată unul). Fișierele se numesc „NUME - 0001 - 0300.pdf”, „NUME - 0301 - 0600.pdf”, … "
                "sau doar „NUME - 0001 - 1000.pdf” la un singur PDF.\n\n"
                "Dacă există deja fișiere cu aceste nume, programul întreabă înainte să le înlocuiască."),
     "tut_t5": "Previzualizare și generare",
-    "tut_b5": ("„{previa}” arată prima pagină cu numere reale, ca să verifici fontul, mărimea și poziția înainte de "
+    "tut_b5": ("„{previa}” arată prima pagină cu numere reale, ca să verificați fontul, mărimea și poziția înainte de "
                "a genera totul.\n\n"
                "În vizualizator:\n"
                "• − / + sau Ctrl + rotița mouse-ului: zoom;\n"
-               "• trage pentru a muta; dublu clic sau „{ajustar}”: vezi toată foaia;\n"
-               "• butonul de extindere dă toată fereastra previzualizării; apasă din nou pentru a reveni;\n"
+               "• trageți pentru a muta; dublu clic sau „{ajustar}”: vedeți toată foaia;\n"
+               "• butonul de extindere dă toată fereastra previzualizării; apăsați din nou pentru a reveni;\n"
                "• și separatorul dintre setări și vizualizator poate fi tras.\n\n"
-               "Apasă „{gerar}”. Bara arată progresul (poți anula). La final, fiecare PDF este verificat automat "
+               "Apăsați „{gerar}”. Bara arată progresul (puteți anula). La final, fiecare PDF este verificat automat "
                "(pagini și numere) și apare butonul „{pasta}”."),
     "tut_t6": "Sfaturi și probleme",
     "tut_b6": ("• „Nu am găsit numerele exemplu”: în Canva numerele trebuie să fie text, în formatul 0001, 0002, … "
                "(fiecare de 2 ori).\n"
                "• Numerele ies cu alt font: fișierul cu cifre trebuie să folosească exact același font ca șablonul. "
-               "Verifică în previzualizare.\n"
-               "• Numere prea mici sau ciudate: la PNG/JPG folosește o imagine mare (≥ 100 px înălțime); PDF este mereu mai bun.\n"
+               "Verificați în previzualizare.\n"
+               "• Numere prea mici sau ciudate: la PNG/JPG folosiți o imagine mare (≥ 100 px înălțime); PDF este mereu mai bun.\n"
                "• „Nu am putut salva”: închide PDF-ul dacă este deschis în alt program.\n"
                "• Mai multe cifre decât desenul: mărimea se reduce automat (avertisment în jurnal).\n"
-               "• Poți schimba limba și tema (luminoasă/întunecată) din meniuri; culorile urmează Windows."),
+               "• Puteți schimba limba și tema (luminoasă/întunecată) din meniuri; culorile urmează Windows."),
     'err_folha_varias': 'Pe foaie se poate repeta doar un șablon cu un singur bilet.',
     'err_rifa_grande': 'Biletul ({w} × {h} mm) nu încape pe o foaie {papel} cu margini de {margem} mm.\n\nAlegeți o hârtie mai mare, micșorați marginea sau desenați un bilet mai mic.',
     'log_folha': 'Foaie {papel}: bilete pe foaie: {n} ({w} × {h} mm fiecare).',
@@ -90,8 +90,8 @@ T.update({
     'web_ficheiros_gerados': 'PDF-uri generate',
     'web_nova_janela': 'Deschide într-o fereastră nouă',
     'web_tema_auto': 'Automat',
-    'web_sessao_expirada': 'Sesiunea a expirat (sau serverul a fost repornit). Încarcă din nou fișierele.',
-    'web_erro_rede': 'Nu s-a putut contacta serverul. Verifică conexiunea și încearcă din nou.',
+    'web_sessao_expirada': 'Sesiunea a expirat (sau serverul a fost repornit). Încărcați din nou fișierele.',
+    'web_erro_rede': 'Nu s-a putut contacta serverul. Verificați conexiunea și încercați din nou.',
     'web_visual': 'Stil',
 })
 T.update({'web_demasiados': 'Cel mult {max} de numere per cerere.'})

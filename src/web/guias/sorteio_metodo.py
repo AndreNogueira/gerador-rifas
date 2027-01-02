@@ -97,8 +97,8 @@ METODO = {
     },
     "it": {
         "titulo": "Che cosa consegnare al comune",
-        "intro": "Se l'estrazione si fa al computer, chi rilascia l'autorizzazione può chiedere la descrizione del metodo. Il Comune di Lisbona, in Portogallo, per esempio, chiede il linguaggio di programmazione, l'algoritmo e, in caso di dubbi, una simulazione. Abbiamo confermato questa richiesta solo a Lisbona: chieda al suo comune che cosa deve consegnare. Questo foglio descrive il metodo, non garantisce l'autorizzazione. Può stamparlo dal browser.",
-        "dados": "Aggiunga i dati della sua estrazione: il primo e l'ultimo numero, i numeri saltati, quanti premi ci sono e l'ora in cui otterrà da drand il codice pubblico dell'estrazione.",
+        "intro": "Se l'estrazione si fa al computer, chi rilascia l'autorizzazione può chiedere la descrizione del metodo. Il Comune di Lisbona, in Portogallo, per esempio, chiede il linguaggio di programmazione, l'algoritmo e, in caso di dubbi, una simulazione. Abbiamo confermato questa richiesta solo a Lisbona: chiedi al tuo comune che cosa devi consegnare. Questo foglio descrive il metodo, non garantisce l'autorizzazione. Puoi stamparlo dal browser.",
+        "dados": "Aggiungi i dati della tua estrazione: il primo e l'ultimo numero, i numeri saltati, quanti premi ci sono e l'ora in cui otterrai da drand il codice pubblico dell'estrazione.",
         "linguagem": "Linguaggio di programmazione: TypeScript, eseguito nel browser di chi fa l'estrazione. Lo stesso algoritmo è riportato più sotto in Python e dà gli stessi numeri.",
         "passos": [
             "Si scrivono in ordine tutti i numeri, dal primo all'ultimo, senza quelli saltati. N è la quantità di numeri della lista.",

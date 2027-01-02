@@ -81,8 +81,8 @@ TEXTOS: dict[str, dict] = {
             "titulo": "Pubblicità",
             "paragrafos": [
                 "Questo sito mostra annunci di Google (AdSense) per finanziarsi. Google e i suoi partner possono usare cookie e identificatori per mostrare annunci, personalizzati o no, e misurarne i risultati; noi non riceviamo questi dati né li colleghiamo a nessuno dei suoi file.",
-                "Gli annunci compaiono solo dopo la sua scelta nel messaggio di consenso che Google mostra all'apertura del sito (obbligatorio nello Spazio economico europeo e nel Regno Unito); la base giuridica dei cookie pubblicitari è il suo consenso (GDPR, articolo 6, paragrafo 1, lettera a), e può rivedere la scelta nelle opzioni sulla privacy di quel messaggio. Gli annunci non compaiono mai nei file generati, nel pannello né nell'app Windows.",
-                "Veda come Google usa i dati su policies.google.com/technologies/partner-sites e gestisca gli annunci personalizzati su adssettings.google.com.",
+                "Gli annunci compaiono solo dopo la tua scelta nel messaggio di consenso che Google mostra all'apertura del sito (obbligatorio nello Spazio economico europeo e nel Regno Unito); la base giuridica dei cookie pubblicitari è il tuo consenso (GDPR, articolo 6, paragrafo 1, lettera a), e può rivedere la scelta nelle opzioni sulla privacy di quel messaggio. Gli annunci non compaiono mai nei file generati, nel pannello né nell'app Windows.",
+                "Vedi come Google usa i dati su policies.google.com/technologies/partner-sites e gestisci gli annunci personalizzati su adssettings.google.com.",
             ],
         },
     },
@@ -136,7 +136,7 @@ TEXTOS: dict[str, dict] = {
     },
     "ro": {
         "resumo": "Nu există conturi. Site-ul afișează reclame Google (AdSense), care pot folosi cookie-uri; în rest, nu folosim instrumente de urmărire ale terților.",
-        "cookies": "Singurele cookie-uri publicitare sunt cele ale reclamelor (vezi „Publicitate”).",
+        "cookies": "Singurele cookie-uri publicitare sunt cele ale reclamelor (vedeți „Publicitate”).",
         "seccao": {
             "titulo": "Publicitate",
             "paragrafos": [

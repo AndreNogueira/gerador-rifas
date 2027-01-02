@@ -11,12 +11,12 @@ T = {
     "tip_tema": "Wisselen tussen licht en donker thema",
     "tut_titulo": "Handleiding", "tut_ant": "Vorige", "tut_seg": "Volgende",
     "tut_t0": "Overzicht",
-    "tut_b0": ("Dit programma neemt jouw lotenontwerp uit Canva en maakt afdrukklare PDF’s met de nummers die je "
+    "tut_b0": ("Dit programma neemt uw lotenontwerp uit Canva en maakt afdrukklare PDF’s met de nummers die u "
                "wilt.\n\n"
                "Het zijn maar 4 stappen, in de volgorde links:\n\n"
                "• 1 – kies het sjabloon (de PDF uit Canva);\n"
                "• 2 – kies het bestand met de cijfers 0 tot 9;\n"
-               "• 3 – geef aan van welk nummer tot welk nummer, en of je meerdere PDF’s of één wilt;\n"
+               "• 3 – geef aan van welk nummer tot welk nummer, en of u meerdere PDF’s of één wilt;\n"
                "• 4 – kies de map en typ de naam van de bestanden.\n\n"
                "Klik daarna op “{previa}” om een pagina te zien en op “{gerar}”. "
                "Aan het eind wordt elke PDF automatisch gecontroleerd."),
@@ -30,23 +30,23 @@ T = {
                "• Alleen de 1e pagina van de PDF wordt gebruikt."),
     "tut_b3": ("• {de} / {ate}: het eerste en laatste nummer dat wordt gemaakt (bijvoorbeeld 1 tot 1000).\n"
                "• {algarismos}: met hoeveel cijfers wordt geschreven (4 → 0001). Standaard is dat het aantal uit het "
-               "sjabloon; vraag je meer, dan worden de nummers kleiner zodat ze passen.\n"
+               "sjabloon; vraagt u meer, dan worden de nummers kleiner zodat ze passen.\n"
                "• {varios}: splitst in bestanden met hooguit het aantal opgegeven nummers (een veelvoud van het "
                "aantal loten per pagina).\n"
                "• {unico}: alles in één bestand.\n\n"
-               "Onderaan zie je de samenvatting: hoeveel nummers, bestanden en pagina’s er komen."),
+               "Onderaan ziet u de samenvatting: hoeveel nummers, bestanden en pagina’s er komen."),
     "tut_b4": ("Kies de map waarin de PDF’s worden opgeslagen en typ de naam van de bestanden (verplicht; het "
                "programma stelt nooit een naam voor). De bestanden heten “NAAM - 0001 - 0300.pdf”, "
                "“NAAM - 0301 - 0600.pdf”, … of alleen “NAAM - 0001 - 1000.pdf” bij één PDF.\n\n"
                "Bestaan er al bestanden met die namen, dan vraagt het programma eerst of ze vervangen mogen worden."),
     "tut_t5": "Voorbeeld en maken",
-    "tut_b5": ("“{previa}” toont de 1e pagina met echte nummers, zodat je lettertype, grootte en positie kunt "
+    "tut_b5": ("“{previa}” toont de 1e pagina met echte nummers, zodat u lettertype, grootte en positie kunt "
                "controleren voordat alles wordt gemaakt.\n\n"
                "In de viewer:\n"
                "• − / + of Ctrl + muiswiel: zoomen;\n"
                "• sleep om te verschuiven; dubbelklik of “{ajustar}”: het hele vel zien;\n"
                "• de uitbreidknop geeft het hele venster aan het voorbeeld; klik nogmaals om terug te gaan;\n"
-               "• ook de scheidingslijn tussen instellingen en viewer kun je slepen.\n\n"
+               "• ook de scheidingslijn tussen instellingen en viewer kunt u slepen.\n\n"
                "Klik op “{gerar}”. De balk toont de voortgang (annuleren kan). Aan het eind wordt elke PDF "
                "automatisch gecontroleerd (pagina’s en nummers) en verschijnt de knop “{pasta}”."),
     "tut_t6": "Tips en problemen",
@@ -57,7 +57,7 @@ T = {
                "• Nummers te klein of vreemd: gebruik bij PNG/JPG een grote afbeelding (≥ 100 px hoog); PDF is altijd beter.\n"
                "• “Opslaan mislukt”: sluit de PDF als die in een ander programma openstaat.\n"
                "• Meer cijfers dan het ontwerp: de grootte wordt automatisch verkleind (melding in het logboek).\n"
-               "• Taal en thema (licht/donker) wijzig je in de menu’s; de kleuren volgen Windows."),
+               "• Taal en thema (licht/donker) wijzigt u in de menu’s; de kleuren volgen Windows."),
     'err_folha_varias': 'Alleen een sjabloon met één los kan op het vel worden herhaald.',
     'err_rifa_grande': 'Het lot ({w} × {h} mm) past niet op een {papel}-vel met {margem} mm marge.\n\nKies groter papier, verklein de marge of ontwerp een kleiner lot.',
     'log_folha': '{papel}-vel: {n} {n:lot|loten} per vel (elk {w} × {h} mm).',
@@ -91,8 +91,8 @@ T.update({
     'web_ficheiros_gerados': "Gegenereerde pdf's",
     'web_nova_janela': 'Openen in een nieuw venster',
     'web_tema_auto': 'Automatisch',
-    'web_sessao_expirada': 'De sessie is verlopen (of de server is opnieuw gestart). Upload je bestanden opnieuw.',
-    'web_erro_rede': 'De server is niet bereikbaar. Controleer je verbinding en probeer het opnieuw.',
+    'web_sessao_expirada': 'De sessie is verlopen (of de server is opnieuw gestart). Upload uw bestanden opnieuw.',
+    'web_erro_rede': 'De server is niet bereikbaar. Controleer uw verbinding en probeer het opnieuw.',
     'web_visual': 'Stijl',
 })
 T.update({'web_demasiados': 'Maximaal {max} nummers per opdracht.'})

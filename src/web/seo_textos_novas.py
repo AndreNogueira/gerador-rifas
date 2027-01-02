@@ -205,7 +205,7 @@ CHAVES: dict[str, dict[str, str]] = {
         "vi": "Cách làm bảng giá cho sự kiện: danh sách món, giá, tiền tệ riêng bằng xu, chủ đề, khổ giấy và cách in.",
     },
     "d_comofazer": {
-        "ca": "Guies pas a pas per organitzar la teva rifa: butlletes numerades, impressió, control de vendes i sorteig, per a escoles, entitats, clubs i festes.",
+        "ca": "Guies pas a pas per organitzar la vostra rifa: butlletes numerades, impressió, control de vendes i sorteig, per a escoles, entitats, clubs i festes.",
         "uk": "Покрокові посібники з лотереї: нумеровані квитки, друк, облік продажів і розіграш, для шкіл, асоціацій, клубів і свят.",
         "id": "Panduan langkah demi langkah untuk undian Anda: tiket bernomor, cetak, kontrol penjualan, dan pengundian, untuk sekolah, perkumpulan, klub, dan pesta warga.",
         "vi": "Hướng dẫn từng bước cho buổi bốc thăm: vé đánh số, in, kiểm soát doanh số và bốc thăm, cho trường học, hội nhóm, câu lạc bộ và lễ hội.",

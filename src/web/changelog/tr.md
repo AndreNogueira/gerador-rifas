@@ -187,6 +187,7 @@
 - **Fiyat listesi, takvim ve düzenleyici:** iki boyutta artık hiçbir şey üst üste binmiyor, saatler ve etiketler daha okunaklı, Hintçede sayfalar hatasız açılıyor, yeni etkinlik sayılan bir günde başlıyor, her sekme kendi listesini tutuyor, değişiklikten sonra eski bağlantı görünmüyor ve düzenleyicide genişlik, yükseklik ve yazı boyutu yazılabiliyor.
 - **Metinler:** Ukraynaca, Almanca ve İsveççede düğme adları düzeltildi, Brezilya Portekizcesinde Portekiz'den kalanlar temizlendi, Çince iletiler artık devlet piyangosundan söz etmiyor, «1 ürün» tekil yazılıyor ve kılavuzlardaki önekleri oluşturucu kabul ediyor.
 - Windows uygulaması: düzenleyicide imkânsız bir ölçü, tasarımı dondurmak yerine hemen düzeltilir; takvimde yeni bir etkinlik sayılan ilk günde başlar ve “Sayılmaz” etiketi tam olarak okunur.
+- Felemenkçe, İtalyanca, Rumence ve Katalancada metin artık arayüzde, eğitimlerde ve yardım sayfalarında okura her yerde aynı biçimde hitap ediyor.
 
 ## 3.104.0 — 2026-12-04
 

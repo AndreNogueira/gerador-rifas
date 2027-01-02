@@ -187,6 +187,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Lista de prețuri, calendarul și editorul:** cu două mărimi nu se mai suprapune nimic, orele și etichetele se citesc mai bine, în hindi paginile se deschid fără eroare, o activitate nouă începe într-o zi care contează, fiecare filă își păstrează lista, linkul vechi nu mai apare după modificări, iar în editor puteți tasta lățimea, înălțimea și mărimea textului.
 - **Texte:** nume de butoane corectate în ucraineană, germană și suedeză, portugheza din Brazilia fără resturi din Portugalia, mesaje în chineză fără «loterie», «1 articol» la singular și ghiduri cu prefixe pe care generatorul le acceptă.
 - Aplicația Windows: în editor, o măsură imposibilă este corectată pe loc, în loc să blocheze desenul; în calendar, o activitate nouă începe în prima zi care contează, iar eticheta „Nu contează” se citește integral.
+- În neerlandeză, italiană, română și catalană, textul se adresează acum cititorului la fel peste tot: în interfață, în tutoriale și în paginile de ajutor.
 
 ## 3.104.0 — 2026-12-04
 

@@ -102,8 +102,8 @@ DADOS = {
         ],
         "dicas": [
             "Prima di decidere il prezzo, provate alcuni valori nel calcolatore di redditività: passare da 2 a 2,50 euro cambia parecchio quanti biglietti dovete vendere.",
-            "Date a ogni classe o venditore la propria serie e il proprio intervallo di numeri: è chiaro chi ha venduto cosa, senza mescolare i blocchi.",
-            "Conservate il foglio di controllo di questa edizione: la prossima volta saprete quale percentuale avete venduto e potrete decidere la tiratura con quel numero.",
+            "Dai a ogni classe o venditore la propria serie e il proprio intervallo di numeri: è chiaro chi ha venduto cosa, senza mescolare i blocchi.",
+            "Conserva il foglio di controllo di questa edizione: la prossima volta saprete quale percentuale avete venduto e potrete decidere la tiratura con quel numero.",
         ],
         "fim": "Alla fine sono entrati 860 euro. Pagati i 100 euro di premi, ne sono rimasti 760 per il viaggio, meno carta e inchiostro: più dei 700 che servivano. Il servizio è gratuito, non richiede registrazione e non conserva i vostri file.",
     },
