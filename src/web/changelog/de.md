@@ -183,6 +183,7 @@
 - **Generator und QR:** Fehlermeldungen nennen die richtige Grenze, eine Warnung erscheint, wenn dem Namen der Tombola auf der QR-Seite Buchstaben fehlen, ein veränderter Code wirkt nicht mehr bestätigt, die Galerie sagt, wie viele PDFs entstehen, und die Vorschau wird beim erneuten Laden einer Vorlage neu erstellt.
 - **Heruntergeladene Dateien:** Der Name ist in der Sprache der Website.
 - **Preisliste, Kalender und Editor:** Bei zwei Größen überlappt nichts mehr, Uhrzeiten und Beschriftungen sind besser lesbar, auf Hindi öffnen sich die Seiten ohne Fehler, eine neue Aktivität beginnt an einem Tag, der zählt, jeder Tab behält seine Preisliste, der alte Link verschwindet nach Änderungen und im Editor lassen sich Breite, Höhe und Schriftgröße eintippen.
+- **Texte:** Schaltflächennamen auf Ukrainisch, Deutsch und Schwedisch korrigiert, brasilianisches Portugiesisch ohne Reste aus Portugal, chinesische Nachrichten ohne „Lotterie“, „1 Artikel“ im Singular und Anleitungen mit Präfixen, die der Generator annimmt.
 
 ## 3.104.0 — 2026-12-04
 

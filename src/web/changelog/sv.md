@@ -183,6 +183,7 @@
 - **Generator och QR:** felmeddelandena anger rätt gräns, du varnas när lotteriets namn tappar bokstäver på QR-sidan, en ändrad kod ser inte längre bekräftad ut, galleriet säger hur många PDF-filer det blir och förhandsvisningen uppdateras när du laddar om en mall.
 - **Nedladdade filer:** namnet är på webbplatsens språk.
 - **Prislista, kalender och redigerare:** med två storlekar överlappar inget längre, tider och etiketter är lättare att läsa, på hindi öppnas sidorna utan fel, en ny aktivitet börjar på en dag som räknas, varje flik behåller sin prislista, den gamla länken försvinner efter ändringar och i redigeraren kan du skriva bredd, höjd och textstorlek.
+- **Texter:** knappnamn rättade på ukrainska, tyska och svenska, brasiliansk portugisiska utan rester från Portugal, kinesiska meddelanden utan ”statligt lotteri”, ”1 artikel” i singular och guider med prefix som generatorn godtar.
 
 ## 3.104.0 — 2026-12-04
 

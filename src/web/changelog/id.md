@@ -183,6 +183,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Generator dan QR:** pesan galat menyebut batas yang benar, ada peringatan saat nama undian kehilangan huruf di halaman QR, kode yang diubah tidak lagi tampak terkonfirmasi, galeri menyebut berapa PDF yang dihasilkan, dan pratinjau diperbarui saat templat dimuat ulang.
 - **Berkas unduhan:** namanya dalam bahasa situs.
 - **Daftar harga, jadwal, dan editor:** dengan dua ukuran tidak ada lagi yang tumpang tindih, jam dan label lebih mudah dibaca, dalam bahasa Hindi halaman terbuka tanpa galat, kegiatan baru dimulai pada hari yang dihitung, tiap tab menyimpan daftarnya sendiri, tautan lama tidak ditampilkan setelah ada perubahan, dan lebar, tinggi, serta ukuran huruf bisa diketik di editor.
+- **Teks:** nama tombol diperbaiki dalam bahasa Ukraina, Jerman, dan Swedia, bahasa Portugis Brasil tanpa sisa dari Portugal, pesan berbahasa Mandarin tidak lagi menyebut lotre negara, dan panduan memakai awalan yang diterima generator.
 
 ## 3.104.0 — 2026-12-04
 
