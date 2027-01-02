@@ -180,6 +180,8 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Bảng giá trong ứng dụng Windows (phiên bản tới):** mở file hoặc chọn dịp khác không còn xóa công việc mà không hỏi.
 - **Văn bản:** đã sửa tiếng Bồ Đào Nha Brazil, nhãn nhận hàng bằng tiếng Nga, Ba Lan và Ukraina, và phần hướng dẫn nói về tràn lề.
 - **Trợ năng và giao diện:** tương phản tốt hơn ở một số chủ đề, các lựa chọn dễ chạm hơn trên điện thoại, hỗ trợ trình đọc màn hình và bàn phím tốt hơn, và trang không còn trượt ngang vì tên dài trong bình luận hay trên Safari.
+- **Trình tạo và QR:** thông báo lỗi nêu đúng giới hạn, có cảnh báo khi tên buổi xổ số mất chữ trên trang QR, mã bị sửa không còn trông như đã xác nhận, thư viện mẫu cho biết sẽ có bao nhiêu PDF và bản xem trước được làm lại khi tải lại mẫu.
+- **Tệp tải về:** tên theo ngôn ngữ của trang.
 
 ## 3.104.0 — 2026-12-04
 

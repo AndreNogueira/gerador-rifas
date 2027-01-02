@@ -180,6 +180,8 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Daftar harga di aplikasi Windows (versi berikutnya):** membuka berkas atau memilih acara lain tidak lagi menghapus pekerjaan tanpa bertanya.
 - **Teks:** bahasa Portugis Brasil, label pengambilan dalam bahasa Rusia, Polandia, dan Ukraina, serta penjelasan tutorial tentang bleed telah diperbaiki.
 - **Aksesibilitas dan tampilan:** kontras lebih baik di beberapa tema, pilihan lebih mudah diketuk di ponsel, dukungan pembaca layar dan keyboard lebih baik, dan halaman tidak lagi bergeser ke samping karena nama panjang di komentar atau di Safari.
+- **Generator dan QR:** pesan galat menyebut batas yang benar, ada peringatan saat nama undian kehilangan huruf di halaman QR, kode yang diubah tidak lagi tampak terkonfirmasi, galeri menyebut berapa PDF yang dihasilkan, dan pratinjau diperbarui saat templat dimuat ulang.
+- **Berkas unduhan:** namanya dalam bahasa situs.
 
 ## 3.104.0 — 2026-12-04
 

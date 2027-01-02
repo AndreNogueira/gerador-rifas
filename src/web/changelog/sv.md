@@ -180,6 +180,8 @@
 - **Prislistan i Windows-appen (nästa version):** att öppna en fil eller välja ett annat tillfälle raderar inte längre ditt arbete utan att fråga.
 - **Texter:** rättade är brasiliansk portugisiska, hämtningsetiketterna på ryska, polska och ukrainska och det guiden säger om utfall.
 - **Tillgänglighet och utseende:** bättre kontrast i vissa teman, val som är lättare att trycka på i mobilen, bättre stöd för skärmläsare och tangentbord, och sidan glider inte längre i sidled med långa namn i kommentarerna eller i Safari.
+- **Generator och QR:** felmeddelandena anger rätt gräns, du varnas när lotteriets namn tappar bokstäver på QR-sidan, en ändrad kod ser inte längre bekräftad ut, galleriet säger hur många PDF-filer det blir och förhandsvisningen uppdateras när du laddar om en mall.
+- **Nedladdade filer:** namnet är på webbplatsens språk.
 
 ## 3.104.0 — 2026-12-04
 

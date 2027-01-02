@@ -180,6 +180,8 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Cennik w aplikacji Windows (następna wersja):** otwarcie pliku lub wybór innej okazji nie kasuje już pracy bez pytania.
 - **Teksty:** poprawiono brazylijski portugalski, etykiety odbioru po rosyjsku, polsku i ukraińsku oraz to, co samouczek mówi o spadach.
 - **Dostępność i wygląd:** lepszy kontrast w niektórych motywach, łatwiejsze do dotknięcia opcje na telefonie, lepsza obsługa czytnika ekranu i klawiatury, a strona nie przesuwa się już w bok przy długich nazwach w komentarzach ani w Safari.
+- **Generator i QR:** komunikaty o błędach podają właściwy limit, pojawia się ostrzeżenie, gdy nazwa loterii traci litery na stronie QR, zmieniony kod nie wygląda już na potwierdzony, galeria mówi, ile powstanie plików PDF, a podgląd odświeża się po ponownym wczytaniu szablonu.
+- **Pobierane pliki:** nazwa jest w języku strony.
 
 ## 3.104.0 — 2026-12-04
 

@@ -180,6 +180,8 @@
 - **Preisliste in der Windows-App (nächste Version):** Eine Datei öffnen oder einen anderen Anlass wählen löscht Ihre Arbeit nicht mehr ohne Nachfrage.
 - **Texte:** Korrigiert wurden das brasilianische Portugiesisch, die Abholetiketten auf Russisch, Polnisch und Ukrainisch und die Aussage der Anleitung zum Beschnitt.
 - **Barrierefreiheit und Aussehen:** besserer Kontrast in einigen Themen, auf dem Handy leichter antippbare Optionen, bessere Unterstützung für Screenreader und Tastatur, und die Seite verschiebt sich nicht mehr seitlich bei langen Namen in den Kommentaren oder in Safari.
+- **Generator und QR:** Fehlermeldungen nennen die richtige Grenze, eine Warnung erscheint, wenn dem Namen der Tombola auf der QR-Seite Buchstaben fehlen, ein veränderter Code wirkt nicht mehr bestätigt, die Galerie sagt, wie viele PDFs entstehen, und die Vorschau wird beim erneuten Laden einer Vorlage neu erstellt.
+- **Heruntergeladene Dateien:** Der Name ist in der Sprache der Website.
 
 ## 3.104.0 — 2026-12-04
 

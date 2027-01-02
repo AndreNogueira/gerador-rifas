@@ -180,6 +180,8 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Lista de prețuri în aplicația Windows (versiunea următoare):** deschiderea unui fișier sau alegerea altei ocazii nu mai șterge munca fără să întrebe.
 - **Texte:** corectate portugheza braziliană, etichetele de ridicare în rusă, poloneză și ucraineană și ce spune tutorialul despre marginile de tăiere (bleed).
 - **Accesibilitate și aspect:** contrast mai bun în unele teme, opțiuni mai ușor de atins pe telefon, suport mai bun pentru cititorul de ecran și tastatură, iar pagina nu se mai deplasează lateral cu nume lungi în comentarii sau în Safari.
+- **Generator și QR:** mesajele de eroare indică limita corectă, sunteți avertizat când numele tombolei pierde litere pe pagina QR, un cod modificat nu mai pare confirmat, galeria spune câte PDF-uri ies, iar previzualizarea se reface când reîncărcați un model.
+- **Fișiere descărcate:** numele este în limba site-ului.
 
 ## 3.104.0 — 2026-12-04
 
