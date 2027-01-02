@@ -36,6 +36,7 @@ FORMATOS = {"A5": (419.53, 595.28), "A4": (595.28, 841.89), "A3": (841.89, 1190.
 ORIENTACOES = ("vertical", "horizontal")
 MAX_LINHAS, MAX_TITULO, MAX_SUBTITULO, MAX_RODAPE, MAX_NOME = 80, 40, 70, 120, 40
 ESCALA_MAX, ESCALA_MIN, PASSO_ESCALA, MAX_PAGINAS = 1.5, 0.55, 0.05, 5
+PARTE_DOS_PRECOS = 0.6                # com dois preços, o máximo da largura de uma coluna que os dois juntos podem levar
 PASTA_ICONES = Path(__file__).resolve().parent / "icones_precario"
 
 
@@ -536,27 +537,50 @@ def _item(c, p: Precario, d, ln: Linha, x: float, y_topo: float, largura: float,
         c.setLineCap(0)
 
 
-def _largura_coluna(p: Precario, f: float, sf: float) -> float:
-    """A largura de uma coluna de preços (com os dois tamanhos): a do preço mais largo de todo o preçário, para as colunas ficarem alinhadas em todas as linhas e categorias."""
+def _colunas_de_preco(p: Precario, largura: float, f: float, sf: float) -> tuple[float, float]:
+    """(tamanho da letra dos preços, largura de cada uma das duas colunas). A largura é a do preço mais largo de todo o preçário, para as colunas ficarem
+    alinhadas em todas as linhas e categorias; numa coluna estreita os preços encolhem para nunca levarem mais de `PARTE_DOS_PRECOS` dela."""
     tam = 13.5 * f * sf
     mais = 46 * f * sf
     for ln in p.linhas:
         for v in (ln.preco, ln.preco2):
             if v is not None:
                 mais = max(mais, letras.largura(mod_moeda.formatar(v, p.moeda, p.lingua), True, tam))
-    return mais
+    k = min(1.0, PARTE_DOS_PRECOS * largura / (2 * mais))
+    return tam * k, mais * k
+
+
+def _recuo(p: Precario, ln: Linha, f: float, s: float, sf: float) -> float:
+    """Quanto a imagem (ou a fotografia, ou as imagens de um combo) empurra o nome para a direita."""
+    if not p.imagens:
+        return 0.0
+    linha_h = 31 * f * s
+    lado = linha_h * 0.92
+    if ln.combo and not ln.foto:
+        lado *= 0.75
+        return lado + (len(ln.combo) - 1) * min(lado * 0.72, (linha_h * 0.92 * 2.1 - lado) / (len(ln.combo) - 1)) + 8 * f * sf
+    return lado + 8 * f * sf
+
+
+def _dois_precos_cabem(p: Precario, largura: float, f: float, s: float) -> bool:
+    """Numa coluna desta largura, com os dois preços, os nomes dos artigos e das secções cabem inteiros sem a letra ficar minúscula (#524)."""
+    sf = min(s, 1.2)
+    _, col = _colunas_de_preco(p, largura, f, sf)
+    ocupado = 2 * col + 10 * f * sf
+    nomes = all(letras.largura(_nome_da_linha(ln, p.lingua), False, 7.5 * f) <= largura - _recuo(p, ln, f, s, sf) - ocupado - 22 * f * sf for ln in p.linhas)
+    seccoes = {("menus" if ln.combo else cat.ARTIGOS[ln.artigo].categoria if ln.artigo else ln.categoria) or "extras" for ln in p.linhas}
+    return nomes and all(letras.largura(cat.nome_imprimivel(cat.CATEGORIAS[c], p.lingua), True, 8 * f) <= largura - ocupado - 10 * f for c in seccoes)
 
 
 def _x_coluna(p: Precario, x: float, largura: float, f: float, sf: float, i: int) -> float:
     """O fim (o lado direito) da coluna `i` (0 = o primeiro tamanho) dos preços."""
-    col = _largura_coluna(p, f, sf)
+    _, col = _colunas_de_preco(p, largura, f, sf)
     return x + largura - (1 - i) * (col + 10 * f * sf)
 
 
 def _precos_em_colunas(c, p: Precario, d, x: float, x_texto: float, base: float, largura: float, f: float, s: float, sf: float, nome: str, negro, ln: Linha) -> None:
     """Uma linha com dois preços (os dois tamanhos): o nome, os pontos e duas colunas de preços alinhadas à direita; um preço em branco é um traço."""
-    tam_preco = 13.5 * f * sf
-    col = _largura_coluna(p, f, sf)
+    tam_preco, col = _colunas_de_preco(p, largura, f, sf)
     ocupado = 2 * col + 10 * f * sf
     cabe = largura - (x_texto - x) - ocupado - 22 * f * sf
     nome_t, tam_nome = _ajustado(nome, False, 13 * f * sf, max(cabe, 20), 7 * f)
@@ -590,14 +614,16 @@ def _precos_em_colunas(c, p: Precario, d, x: float, x_texto: float, base: float,
 def _categoria(c, p: Precario, d, categoria: str, x: float, y_topo: float, largura: float, f: float, s: float) -> None:
     nome = cat.nome_imprimivel(cat.CATEGORIAS[categoria], p.lingua)
     sf = min(s, 1.2)
-    t, tam = _ajustado(nome, True, 14.5 * f * sf, largura - 10 * f, 8 * f)
+    col = _colunas_de_preco(p, largura, f, sf)[1] if p.tamanhos else 0.0
+    sobra = largura - 10 * f - ((2 * col + 10 * f * sf) if p.tamanhos else 0.0)       # com dois preços os rótulos ficam à direita do nome
+    t, tam = _ajustado(nome, True, 14.5 * f * sf, sobra, 8 * f)
     c.setFillColorRGB(*_cor_realce(d))
     c.setFont(letras.fonte(t, True), tam)
     c.drawString(x, y_topo - 15.5 * f * s, t)
     if p.tamanhos:                                                          # os rótulos das duas colunas de preços, por cima delas
         c.setFillColorRGB(*_cor_suave(d))
         for i, r in enumerate(p.rotulos):
-            rt, tr = _ajustado(r.strip(), True, 10 * f * sf, _largura_coluna(p, f, sf), 6 * f)
+            rt, tr = _ajustado(r.strip(), True, 10 * f * sf, col, 6 * f)
             c.setFont(letras.fonte(rt, True), tr)
             c.drawRightString(_x_coluna(p, x, largura, f, sf, i), y_topo - 15.5 * f * s, rt)
     c.setStrokeColorRGB(*d.destaque)
@@ -646,12 +672,14 @@ def criar_pdf(p: Precario) -> bytes:
     alturas = [util(altura_cab1), util(altura_cab2)]
 
     def encaixar(n_colunas: int, escala_min: float, max_paginas: int):
-        """(escala, páginas) com a maior letra que cabe em menos páginas, ou None."""
+        """(escala, páginas) com a maior letra que cabe em menos páginas, ou None. Com dois preços por artigo, também não serve uma escala em que os nomes
+        não caibam na coluna (#524); com uma só coluna usa-se sempre."""
         for n_paginas in range(1, max_paginas + 1):
             esc = ESCALA_MAX if n_colunas < 3 else 1.3
             while esc >= escala_min - 1e-9:
                 paginas_ = _paginar(_blocos(p, esc, f), n_colunas, alturas)
-                if len(paginas_) <= n_paginas:
+                estreita = p.tamanhos and n_colunas > 1 and not _dois_precos_cabem(p, (util_larg - gap * (n_colunas - 1)) / n_colunas, f, esc)
+                if len(paginas_) <= n_paginas and not estreita:
                     return esc, paginas_
                 esc = round(esc - PASSO_ESCALA, 4)
         return None
@@ -667,6 +695,12 @@ def criar_pdf(p: Precario) -> bytes:
     else:
         ncol = min(p.colunas, max_col)
         escolhido = encaixar(ncol, ESCALA_MIN, max_paginas)
+    if escolhido is None and p.tamanhos:                                      # as colunas pedidas são estreitas demais para dois preços: menos colunas (#524)
+        for n in range(ncol - 1, 0, -1):
+            escolhido = encaixar(n, ESCALA_MIN, max_paginas)
+            if escolhido:
+                ncol = n
+                break
     if escolhido is None:
         raise ErroRifas("err_precario_linhas", max=MAX_CARTOES if cartoes else MAX_LINHAS)
     s, paginas = escolhido
