@@ -54,9 +54,10 @@ def verify_ticket(codigo: str, request: Request, serv: Servico = Depends(service
         return _page(lg, "indisponivel", [i18n.traduzir("err_qr_indisponivel", lg)], "", promocao)
     r = qr.ler(chave.encode(), codigo)
     serv.metricas.evento("verificacao", "ok" if r else "invalido")
-    aviso = i18n.traduzir("web_qr_aviso", lg)
     if r is None:
-        return _page(lg, "invalido", [i18n.traduzir("web_qr_invalido", lg)], aviso, promocao)
+        # sem o aviso «confirma que este código foi emitido»: diria o contrário do que está por cima (#538)
+        return _page(lg, "invalido", [i18n.traduzir("web_qr_invalido", lg)], "", promocao)
+    aviso = i18n.traduzir("web_qr_aviso", lg)
     evento, serie, numero, identificador = r
     linhas = [i18n.traduzir("web_qr_valido", lg), i18n.traduzir("web_qr_bilhete", lg, numero=f"{serie}{numero}")]
     if evento:

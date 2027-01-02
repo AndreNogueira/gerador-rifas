@@ -10,7 +10,7 @@ import pytest
 from pypdf import PdfReader
 
 pytest.importorskip("fastapi", reason="a webapp precisa do grupo `web` (uv sync)")
-from core import qr
+from core import i18n, qr
 from fastapi.testclient import TestClient
 from web.app import criar_app
 from web.trabalhos import Motor
@@ -109,6 +109,7 @@ def test_um_codigo_invalido_ou_alterado_nao_valida(c, monkeypatch, codigo):
     monkeypatch.setenv("VERIFICACAO_CHAVE", CHAVE)
     r = c.get(f"/V/{codigo}" if codigo else "/V/x", headers={"Accept-Language": "pt"})
     assert r.status_code == 404 and "Código inválido ou alterado" in r.text and "Código válido" not in r.text
+    assert html.escape(i18n.traduzir("web_qr_aviso", "pt")) not in r.text                                # «foi emitido» só num código válido (#538)
     assert "Feito com o Gerador de Rifas" in r.text                                                     # a ligação aparece mesmo com código inválido
     alterado = _codigo()[:-1] + ("A" if _codigo()[-1] != "A" else "B")
     assert c.get(f"/V/{alterado}").status_code == 404
