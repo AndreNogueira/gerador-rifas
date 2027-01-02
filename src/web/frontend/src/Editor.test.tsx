@@ -87,6 +87,20 @@ describe("página do editor", () => {
     expect(screen.getByTestId("editor-usar")).toBeDisabled();
   });
 
+  it("escrever a largura tecla a tecla dá o que se escreveu; fora dos limites só se corrige ao sair (#525)", async () => {
+    abrir();
+    await screen.findByTestId("editor-tela");
+    const largura = screen.getByLabelText("W") as HTMLInputElement;
+    await userEvent.clear(largura);
+    await userEvent.type(largura, "300");
+    expect(largura).toHaveValue(300);
+    await userEvent.clear(largura);
+    await userEvent.type(largura, "5000");
+    expect(largura).toHaveValue(5000); // ainda a escrever
+    await userEvent.tab();
+    expect(largura).toHaveValue(800);
+  });
+
   it("um texto com algo que parece o número é recusado já no ecrã", async () => {
     abrir();
     await userEvent.click(await screen.findByTestId("add-texto"));

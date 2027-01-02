@@ -85,16 +85,30 @@ function Numero({
   max?: number;
   passo?: number;
 }) {
+  // o que se está a escrever: os limites só se aplicam ao sair do campo ou com Enter, senão «300» passava por 120 e acabava em 800 (#525)
+  const [escrito, setEscrito] = useState<string | null>(null);
+  const cabe = (v: number) => (min === undefined || v >= min) && (max === undefined || v <= max);
+  const fechar = () => {
+    if (escrito === null) return;
+    if (escrito.trim() && Number.isFinite(Number(escrito))) aoMudar(Number(escrito)); // quem recebe aplica os limites
+    setEscrito(null);
+  };
   return (
     <label>
       {rotulo}
       <input
         type="number"
-        value={Number.isFinite(valor) ? valor : 0}
+        value={escrito ?? (Number.isFinite(valor) ? valor : 0)}
         min={min}
         max={max}
         step={passo}
-        onChange={(ev) => aoMudar(Number(ev.target.value))}
+        onChange={(ev) => {
+          const texto = ev.target.value;
+          setEscrito(texto);
+          if (texto.trim() && cabe(Number(texto))) aoMudar(Number(texto));
+        }}
+        onBlur={fechar}
+        onKeyDown={(ev) => ev.key === "Enter" && fechar()}
       />
     </label>
   );
