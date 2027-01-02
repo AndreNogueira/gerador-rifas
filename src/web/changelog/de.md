@@ -121,6 +121,8 @@
 - **Besitzerbereich:** Die Ziele, die gerade eingetragen werden, gehen nicht mehr verloren, und ein kurzer Datenbankausfall hinterlässt keine Lücken mehr in der Statistik.
 - **Lose einfacher erstellen:** Sichtbar ist das Wesentliche; der Rest steckt unter „Weitere Optionen“ und „Listen und Teilen“ und öffnet sich bei Bedarf selbst. Erledigte Schritte bekommen ein Häkchen, es wird angezeigt, was zum Erzeugen fehlt, und nach dem Herunterladen werden Kontrollblatt und Ziehung vorgeschlagen.
 - **Weniger Unruhe oben:** Kommentare und Fehlermeldung sind im Menü, und die Fußzeile verlinkt die Lizenzen.
+- Die Startseite zeigt in vier Karten, was man tun kann, die Vorteile getrennt und eine Beschreibung zu jedem Werkzeug.
+- Titel und Beschreibungen in Suchmaschinen stellen jetzt den Losgenerator in den Vordergrund und weniger Canva.
 
 ### Behoben
 - **Lose der Galerie in der gewählten Sprache**: „Nr.“, „Name:“, „Tel.:“ und der Beispieltext erschienen immer auf Portugiesisch. Die Buchstaben „Đ“, „Ď“ und „ď“ werden nicht mehr als Kästchen gedruckt. Auch die Miniaturbilder der Designauswahl folgen der Sprache.

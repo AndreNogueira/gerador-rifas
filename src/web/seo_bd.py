@@ -53,7 +53,7 @@ def catalogo() -> list[Campo]:
             campos.append(Campo(f"titulo:{p.caminho}", "titulo", f"Título de {p.caminho} (inteiro, com «| nome»)"))
         if p.indexavel and p.descricao_chave:
             campos.append(Campo(p.descricao_chave, "descricao", f"Descrição de {p.caminho}"))
-    campos += [Campo(c, "texto", f"Texto de apoio «{c}»") for c in seo_textos.CHAVES if c != "t_inicio" and not c.startswith("d_")]
+    campos += [Campo(c, "texto", f"Texto de apoio «{c}»") for c in seo_textos.CHAVES if c not in ("t_inicio", "t_landing") and not c.startswith("d_")]
     for nome in guias.NOMES:
         for c in guias.chaves_editaveis(nome):
             tipo = "titulo" if c.endswith(".titulo") and ".passo" not in c else "texto"

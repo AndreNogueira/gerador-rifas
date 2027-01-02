@@ -121,6 +121,8 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Panel pemilik:** target yang sedang ditulis tidak lagi hilang, dan gangguan singkat pada basis data tidak lagi meninggalkan celah di statistik.
 - **Membuat undian lebih mudah:** hanya yang penting yang tampak; sisanya ada di «Opsi lainnya» dan «Daftar dan berbagi», yang terbuka sendiri bila perlu. Tiap langkah selesai diberi tanda centang, ditunjukkan apa yang masih kurang, dan setelah mengunduh disarankan lembar kontrol dan undian.
 - **Bagian atas lebih lega:** komentar dan laporan masalah pindah ke menu, dan kaki halaman menautkan lisensi.
+- Beranda kini menampilkan dalam empat kartu apa yang bisa dilakukan, keunggulannya secara terpisah, dan deskripsi tiap alat.
+- Judul dan deskripsi di mesin pencari kini mengutamakan pembuat undian dan lebih sedikit menyebut Canva.
 
 ### Diperbaiki
 - **Tiket galeri dalam bahasa yang dipilih**: "No.", "Nama:", "Telp.:" dan teks contoh selalu muncul dalam bahasa Portugis. Huruf "Đ", "Ď" dan "ď" tidak lagi tercetak sebagai kotak. Gambar kecil di pemilih desain juga mengikuti bahasa.

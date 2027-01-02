@@ -151,12 +151,12 @@ test.describe("imagens da página inicial", () => {
             el(
               "span",
               "background:#ffd84d;color:#2a1065;border-radius:99px;padding:10px 24px",
-              (textos.web_lp_destaque_linguas_t ?? "").replace("{n_linguas}", String(nLinguas)),
+              (textos.web_lp_vant_linguas ?? "").replace("{n_linguas}", String(nLinguas)),
             ),
             el(
               "span",
               "background:#4a1470;border-radius:99px;padding:10px 24px",
-              textos.web_lp_destaque_semconta_t,
+              `${textos.web_lp_vant_registo} · ${textos.web_lp_vant_marca}`,
             ),
           );
           lado.append(pilulas);

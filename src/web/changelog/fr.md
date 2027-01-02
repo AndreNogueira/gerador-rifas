@@ -121,6 +121,8 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Tableau du propriétaire :** les objectifs en cours de saisie ne se perdent plus, et une courte panne de base de données ne laisse plus de trous dans les statistiques.
 - **Créer une tombola, plus simple :** l’essentiel est visible ; le reste est dans « Plus d’options » et « Listes et partage », qui s’ouvrent seuls au besoin. Chaque étape terminée est cochée, on indique ce qui manque pour générer et, après le téléchargement, la feuille de suivi et le tirage sont proposés.
 - **Moins d’encombrement en haut :** les commentaires et le signalement de problèmes passent dans le menu, et le pied de page renvoie aux licences.
+- La page d’accueil présente en quatre cartes ce que l’on peut faire, les avantages à part et une description de chaque outil.
+- Les titres et descriptions des moteurs de recherche mettent d’abord le générateur de tombola, et moins Canva.
 
 ### Corrigé
 - **Tickets de la galerie dans la langue choisie** : « N° », « Nom : », « Tél. : » et le texte d'exemple sortaient toujours en portugais. Les lettres « Đ », « Ď » et « ď » ne s'impriment plus sous forme de carré. Les miniatures du sélecteur de modèles suivent aussi la langue.

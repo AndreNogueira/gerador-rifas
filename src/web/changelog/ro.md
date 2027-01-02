@@ -121,6 +121,8 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Panoul proprietarului:** obiectivele care se scriu acum nu se mai pierd, iar o scurtă cădere a bazei de date nu mai lasă goluri în statistici.
 - **Creare mai simplă a biletelor:** se vede esențialul; restul este la «Mai multe opțiuni» și «Liste și partajare», care se deschid singure când e nevoie. Fiecare pas încheiat are o bifă, vedeți ce lipsește pentru generare, iar după descărcare se propun foaia de control și tragerea.
 - **Mai puțină aglomerație sus:** comentariile și raportarea problemelor sunt în meniu, iar subsolul trimite la licențe.
+- Pagina principală arată în patru cartonașe ce se poate face, avantajele separat și o descriere pentru fiecare instrument.
+- Titlurile și descrierile din motoarele de căutare vorbesc întâi despre generatorul de tombolă și mai puțin despre Canva.
 
 ### Corectat
 - **Biletele din galerie în limba aleasă**: „Nr.”, „Nume:”, „Tel.:” și textul de exemplu apăreau mereu în portugheză. Literele „Đ”, „Ď” și „ď” nu mai apar ca un pătrat. Și miniaturile din selectorul de modele urmează limba.

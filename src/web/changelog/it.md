@@ -121,6 +121,8 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Pannello del proprietario:** gli obiettivi in fase di scrittura non si perdono più, e una breve interruzione del database non lascia più buchi nelle statistiche.
 - **Creare una lotteria, più semplice:** si vede l’essenziale; il resto è in «Altre opzioni» e «Liste e condivisione», che si aprono da soli quando serve. Ogni passo completato ha una spunta, si dice cosa manca per generare e, dopo il download, si suggeriscono il foglio di controllo e l’estrazione.
 - **Meno rumore in alto:** commenti e segnalazioni passano nel menu, e il piè di pagina rimanda alle licenze.
+- La pagina iniziale mostra in quattro schede cosa puoi fare, i vantaggi a parte e una descrizione di ogni strumento.
+- I titoli e le descrizioni nei motori di ricerca parlano prima del generatore di lotterie e meno di Canva.
 
 ### Corretto
 - **Biglietti della galleria nella lingua scelta**: «N°», «Nome:», «Tel.:» e il testo di esempio uscivano sempre in portoghese. Le lettere «Đ», «Ď» e «ď» non escono più come un quadrato. Anche le miniature del selettore dei disegni seguono la lingua.

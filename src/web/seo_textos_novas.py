@@ -7,22 +7,28 @@ LOCALE_OG = {"ca": "ca_ES", "uk": "uk_UA", "id": "id_ID", "vi": "vi_VN"}
 
 CHAVES: dict[str, dict[str, str]] = {
     "t_inicio": {
-        "ca": "{app}: rifes numerades en PDF des de Canva",
-        "uk": "{app}: пронумеровані квитки в PDF із Canva",
-        "id": "{app}: tiket undian bernomor PDF dari Canva",
-        "vi": "{app}: vé số đánh số dạng PDF từ Canva",
+        "ca": "{app}: rifes numerades en PDF per imprimir",
+        "uk": "{app}: пронумеровані квитки в PDF для друку",
+        "id": "{app}: tiket bernomor dalam PDF siap cetak",
+        "vi": "{app}: vé đánh số dạng PDF sẵn sàng in",
     },
     "d_inicio": {
-        "ca": "Rifes numerades en PDF a partir d'una plantilla de Canva: trieu els números, mireu la previsualització i baixeu-les. Gratis i sense registre.",
-        "uk": "Пронумеровані лотерейні квитки в PDF із шаблону Canva: виберіть номери, перегляньте та завантажте. Безкоштовно й без реєстрації.",
-        "id": "Tiket undian bernomor dalam PDF dari templat Canva: pilih nomor, lihat pratinjau, lalu unduh. Gratis dan tanpa pendaftaran.",
-        "vi": "Vé số đánh số dạng PDF từ mẫu Canva: chọn số, xem trước rồi tải về. Miễn phí, không cần đăng ký. Tải về PDF hoặc ZIP.",
+        "ca": "Creeu butlletes numerades amb un disseny preparat o amb la vostra plantilla: trieu els números, reviseu-les i baixeu-les. Gratis.",
+        "uk": "Створюйте пронумеровані квитки з готового дизайну або свого шаблону: виберіть номери, перегляньте та завантажте. Безкоштовно.",
+        "id": "Buat tiket undian bernomor dengan desain siap pakai atau templat sendiri: pilih nomor, lihat pratinjau, lalu unduh. Gratis.",
+        "vi": "Tạo vé số đánh số từ mẫu có sẵn hoặc mẫu của riêng bạn: chọn số, xem trước rồi tải về. Miễn phí, không cần đăng ký.",
+    },
+    "t_landing": {
+        "ca": "Generador de rifes gratis | Butlletes numerades en línia",
+        "uk": "Безкоштовний генератор лотерей | Квитки з номерами",
+        "id": "Pembuat Tiket Undian Gratis | Tiket Bernomor Online",
+        "vi": "Tạo vé số miễn phí | Vé đánh số để in trực tuyến",
     },
     "d_landing": {
-        "ca": "Bitllets de rifa numerats en PDF, des de la vostra plantilla de Canva o d'un disseny preparat. Gratis, sense compte, per a associacions, escoles i impremtes.",
-        "uk": "Пронумеровані лотерейні квитки в PDF із шаблону Canva або готового дизайну. Безкоштовно, без акаунта, для асоціацій, шкіл і друкарень.",
-        "id": "Tiket undian bernomor dalam PDF, dari templat Canva Anda atau desain siap pakai. Gratis, tanpa akun, untuk asosiasi, sekolah, dan percetakan.",
-        "vi": "Vé số đánh số dạng PDF, từ mẫu Canva của bạn hoặc thiết kế có sẵn. Miễn phí, không cần tài khoản, cho hội nhóm, trường học và nhà in.",
+        "ca": "Trieu un model, personalitzeu les butlletes, afegiu numeració automàtica i baixeu el PDF llest per imprimir. Sense registre.",
+        "uk": "Виберіть шаблон, налаштуйте квитки, додайте автоматичну нумерацію та завантажте PDF, готовий до друку. Без реєстрації.",
+        "id": "Pilih desain, sesuaikan tiket, tambahkan penomoran otomatis, lalu unduh PDF siap cetak. Gratis, tanpa pendaftaran.",
+        "vi": "Chọn mẫu, chỉnh vé theo ý bạn, tự động đánh số rồi tải tệp PDF sẵn sàng để in. Miễn phí, không cần đăng ký.",
     },
     "d_tutorial": {
         "ca": "Pas a pas: prepareu la plantilla a Canva, creeu el fitxer de xifres, trieu els números i genereu els PDF de la rifa.",

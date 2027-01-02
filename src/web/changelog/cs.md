@@ -121,6 +121,8 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Panel vlastníka:** cíle, které se právě zapisují, se už neztrácejí, a krátký výpadek databáze ve statistikách nezanechá díry.
 - **Jednodušší tvorba losů:** vidět je to hlavní; zbytek je pod „Další možnosti“ a „Seznamy a sdílení“, které se v případě potřeby samy otevřou. Hotový krok má fajfku, uvidíte, co chybí k vytvoření, a po stažení se nabídne kontrolní list a losování.
 - **Méně ruchu nahoře:** komentáře a hlášení problémů jsou v nabídce a zápatí odkazuje na licence.
+- Úvodní stránka ukazuje ve čtyřech kartách, co lze dělat, zvlášť výhody a u každého nástroje popis.
+- Titulky a popisy ve vyhledávačích nyní mluví hlavně o generátoru tomboly a méně o Canvě.
 
 ### Opraveno
 - **Losy z galerie ve zvoleném jazyce**: „Č.“, „Jméno:“, „Tel.:“ a ukázkový text byly vždy v portugalštině. Písmena „Đ“, „Ď“ a „ď“ se už netisknou jako čtvereček. Jazyku se přizpůsobují i náhledy ve výběru návrhů.

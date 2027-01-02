@@ -123,6 +123,8 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Painel do dono:** as metas que se estão a escrever já não se perdem, e uma falha curta da base de dados já não deixa buracos nas estatísticas.
 - **Criar rifas, mais simples:** à vista fica o essencial; o resto está em «Mais opções» e «Listas e partilha», que abrem sozinhos quando é preciso. Cada passo concluído leva um visto, diz-se o que falta para gerar e, depois de descarregar, sugere-se a folha de controlo e o sorteio.
 - **Menos ruído no topo:** comentários e reportar um problema passam para o menu, e há uma página de licenças no rodapé.
+- A página inicial mostra em quatro cartões o que se faz com a rifa, as vantagens à parte e uma descrição em cada ferramenta.
+- Os títulos e as descrições que aparecem nos motores de pesquisa falam primeiro do gerador de rifas e menos do Canva.
 
 ### Corrigido
 - **Bilhetes da galeria na língua escolhida**: «Nº», «Nome:», «Tel.:» e o texto de exemplo saíam sempre em português. As letras «Đ», «Ď» e «ď» deixam de sair como um quadrado. As miniaturas do seletor de desenhos também mudam com a língua.

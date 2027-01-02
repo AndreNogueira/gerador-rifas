@@ -1123,6 +1123,40 @@ body:has(.incorporado)::before {
 .landing-grelha-3 {
   grid-template-columns: repeat(3, 1fr);
 }
+// o cartão todo abre a ligação do título (alvo de toque grande no telemóvel)
+.landing-grelha li.landing-cartao-ligacao {
+  position: relative;
+
+  h3 a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+  &:hover,
+  &:focus-within {
+    border-color: var(--botao-1);
+  }
+  p {
+    margin: 0;
+  }
+}
+.landing-vantagens {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    border: var(--borda) solid var(--linha);
+    border-radius: var(--raio-c);
+    padding: 6px 12px;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+}
 .landing-faq-ver-todas {
   margin: 6px 0 0;
 }
