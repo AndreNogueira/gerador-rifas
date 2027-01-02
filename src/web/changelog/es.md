@@ -67,6 +67,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Código de barras en el boleto:** el número en Code 128, para que un lector lo escriba por usted, en los diseños de la galería y en las etiquetas numeradas. No sustituye al QR de verificación.
 - **Pulseras numeradas:** las etiquetas numeradas tienen el tamaño «Pulsera de papel» (19 × 256 mm, 10 por hoja A4), con el extremo del pegamento en blanco y el número a la vista.
 - **[Hojas de organización](/folhas-de-organizacao):** rellene en pantalla o imprima en blanco las listas de asistencia, de tareas y de quién trae qué, en PDF A4.
+- **Plano de mesas:** en el [plano de mesas](/mapa-de-mesas), pegue los nombres, repártalos en mesas e imprima el plano y la lista. Avisa cuando faltan asientos, y los nombres se quedan en su dispositivo.
 - **Invitación para el móvil y calendario:** en el [cartel de la fiesta](/cartaz), descargue una imagen cuadrada o vertical y un archivo para el calendario de Google, Apple u Outlook.
 - **Un nombre en cada boleto:** abra una hoja de cálculo en CSV y elija la columna y la posición: cada fila da un boleto. Los nombres largos se encogen, se avisa de las filas de más o de menos y la lista no se guarda.
 

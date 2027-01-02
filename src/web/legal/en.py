@@ -75,6 +75,8 @@ TEXTOS = {
              "paragrafos": ["On the “Bingo cards” page, the words and the event name are sent to the server only to make the PDF and are not stored there. The counts include only the type of bingo and roughly how many cards there were (a range). Your choices, the words and what has been drawn stay in your browser (local storage), so the game is not lost, until you press “Start over” or clear this site's data."]},
             {"titulo": "Party sign-up sheets",
              "paragrafos": ["On the party sheets (attendance, tasks and who brings what), what you write is sent to the server only to make the PDF and is not stored. The counts include only the chosen sheet and whether it was blank."]},
+            {"titulo": "Table plan",
+             "paragrafos": ["On the “Table plan” page, the names you paste, the name of the dinner and the tables are stored only in your browser (local storage), until you press “Delete everything” or clear this site's data. We do not send them to our server and they are not part of any statistics. The names only leave it if you print them. They are other people's data: keep them only as long as you need."]},
             {"titulo": "Your rights",
              "paragrafos": ["You have the right of access, rectification, erasure and objection, and to lodge a complaint with your data protection authority (in Portugal, the "
                             "CNPD, cnpd.pt). As we keep no data that identifies you, in practice there is little to access or erase; if in doubt, talk to us."]},

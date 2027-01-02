@@ -33,6 +33,7 @@ a fase:
 | Vídeos de **numerar de 2 em 2 e sufixo** (#503), site e Windows, e o registo em `core/tutorial.py::FUNCIONALIDADES` (sem ele o tópico, já traduzido, não aparece no tutorial) | **bloqueado**, como a cartela: a chave do bucket e, para o de Windows, um ecrã. As cenas estão escritas: `cena_passo` em `fazer_videos_windows.py` e a do site mais abaixo | #503 |
 | Vídeo do **quadro de números** (#502), só do site, e o registo `quadro` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #502 |
 | Vídeo do **comprovativo do bilhete em imagem** (#508), só do site, e o registo `comprovativo` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está no fim deste documento. Na app Windows não existe (a mensagem para o comprador, B11.7, também não) | #508 |
+| Vídeo do **mapa de mesas** (#518), só do site, e o registo `mesas` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #518 |
 | Vídeos de **«Os meus guardados»** na app Windows (#266) e `"windows"` no registo `guardados` de `core/tutorial.py` | **bloqueado**: precisa de um Windows com ecrã. A janela (`app/extras.py::Guardados`) e a cena (`cena_guardados` em `fazer_videos_windows.py`) estão feitas |
 | Vídeo do **sorteio em ecrã inteiro** (#501), só do site, e o registo `palco` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #501 |
 | Vídeo da **imagem do sorteio e histórico no aparelho** (#511), só do site, e o registo `sorteio_imagem` em `core/tutorial.py::FUNCIONALIDADES` | **bloqueado**: como a cartela, falta a chave do bucket. A cena está mais abaixo | #511 |
@@ -612,6 +613,32 @@ Entra na lista `CENAS`, depois da do cartaz, no mesmo commit que os vídeos `web
       await clicar(page, page.getByTestId("cartaz-quadrada"));
       await legenda(page, T("O ficheiro abre na agenda do telemóvel ou do computador", "The file opens in your phone or computer calendar"), 3000);
       await clicar(page, page.getByTestId("cartaz-agenda"));
+    },
+  },
+```
+
+## Cena do vídeo do mapa de mesas (#518), a pôr em `e2e/videos.spec.ts`
+
+Entra na lista `CENAS` no mesmo commit que os vídeos `web_mesas_pt.mp4`/`web_mesas_en.mp4` e que a `Funcionalidade("mesas", …)` do comentário
+em `core/tutorial.py`.
+
+```ts
+  {
+    id: "mesas",
+    rodar: async (page, T, lg) => {
+      await page.goto(lg === "pt" ? "/mapa-de-mesas" : `/${lg}/mapa-de-mesas`);
+      await legenda(page, T("Mapa de mesas para o jantar", "Table plan for your dinner"), 2000);
+      await escrever(page, page.getByTestId("mesas-nomes"), "Ana\nRui\nEva\nJoão\nMarta\nPedro");
+      await clicar(page, page.getByTestId("mesas-juntar"));
+      await escrever(page, page.getByTestId("mesas-quantas"), "2");
+      await escrever(page, page.getByTestId("mesas-lugares"), "4");
+      await legenda(page, T("Os nomes ficam só no seu aparelho", "Names stay only on your device"), 2200);
+      await clicar(page, page.getByTestId("mesas-sentar"));
+      await ir(page, page.getByTestId("mesas-zonas"));
+      await page.getByRole("combobox", { name: /Ana/ }).selectOption("2");
+      await legenda(page, T("Mude alguém de mesa quando quiser", "Move anyone to another table"), 2400);
+      await ir(page, page.getByTestId("mesas-imprimir"));
+      await legenda(page, T("No fim, imprima o mapa e a lista", "Then print the plan and the list"), 2400);
     },
   },
 ```

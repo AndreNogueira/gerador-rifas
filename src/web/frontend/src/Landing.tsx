@@ -15,6 +15,7 @@ const FERRAMENTAS_DA_FESTA = [
   ["/calendario-de-atividades", "web_calendario_titulo"],
   ["/cartela-de-rifa", "web_cartela_titulo"],
   ["/quadro-de-numeros", "web_quadro_titulo"],
+  ["/mapa-de-mesas", "web_mesas_titulo"],
   ["/crachas-e-certificados", "web_crachas_titulo"],
   ["/folhas-de-organizacao", "web_org_titulo"],
   ["/cartoes-de-bingo", "web_bingo_titulo"],

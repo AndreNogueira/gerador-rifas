@@ -168,9 +168,9 @@ def test_sitemap_so_tem_as_paginas_publicas(publico):
     assert r.status_code == 200 and r.headers["content-type"].startswith("application/xml")
     ns = {"s": "http://www.sitemaps.org/schemas/sitemap/0.9"}
     urls = [e.text for e in ElementTree.fromstring(r.text).findall("s:url/s:loc", ns)]
-    paginas = ["/", "/criar", "/tutorial", "/video", "/sobre", "/api-publica", "/sorteio", "/editor", "/modelos-de-rifa", "/calculadora-de-rifa", "/calendario-de-atividades", "/cartaz", "/cartela-de-rifa", "/quadro-de-numeros", "/crachas-e-certificados", "/folhas-de-organizacao", "/cartoes-de-bingo", "/como-fazer", "/rifas-para-escolas", "/rifas-para-associacoes", "/rifas-para-clubes", "/rifas-para-bombeiros", "/rifas-para-festas", "/rifas-para-igrejas", "/precario", "/como-fazer-o-precario-de-uma-festa", "/como-numerar-bilhetes-de-rifa", "/sorteio-de-rifa-verificavel", "/quantos-bilhetes-de-rifa-fazer", "/exemplo-de-rifa-resolvido", "/rifa-ou-outra-forma-de-angariar-fundos", "/rifas-para-graficas", "/glossario-de-rifas", "/perguntas-frequentes", "/termos", "/privacidade", "/contacto", "/changelog", "/blog", "/como-usar-o-gerador-de-rifas", "/desenhar-rifa-sem-programas", "/modelos-de-rifa-sem-canva", "/numerar-milhares-de-rifas", "/rifas-com-logotipo-e-cores", "/calcular-o-preco-da-rifa", "/rifas-com-codigo-qr", "/sorteio-de-rifa-sem-suspeitas", "/gerador-de-rifas-sem-conta"]
+    paginas = ["/", "/criar", "/tutorial", "/video", "/sobre", "/api-publica", "/sorteio", "/editor", "/modelos-de-rifa", "/calculadora-de-rifa", "/calendario-de-atividades", "/cartaz", "/cartela-de-rifa", "/quadro-de-numeros", "/mapa-de-mesas", "/crachas-e-certificados", "/folhas-de-organizacao", "/cartoes-de-bingo", "/como-fazer", "/rifas-para-escolas", "/rifas-para-associacoes", "/rifas-para-clubes", "/rifas-para-bombeiros", "/rifas-para-festas", "/rifas-para-igrejas", "/precario", "/como-fazer-o-precario-de-uma-festa", "/como-numerar-bilhetes-de-rifa", "/sorteio-de-rifa-verificavel", "/quantos-bilhetes-de-rifa-fazer", "/exemplo-de-rifa-resolvido", "/rifa-ou-outra-forma-de-angariar-fundos", "/rifas-para-graficas", "/glossario-de-rifas", "/perguntas-frequentes", "/termos", "/privacidade", "/contacto", "/changelog", "/blog", "/como-usar-o-gerador-de-rifas", "/desenhar-rifa-sem-programas", "/modelos-de-rifa-sem-canva", "/numerar-milhares-de-rifas", "/rifas-com-logotipo-e-cores", "/calcular-o-preco-da-rifa", "/rifas-com-codigo-qr", "/sorteio-de-rifa-sem-suspeitas", "/gerador-de-rifas-sem-conta"]
     assert urls[::len(i18n.LINGUAS)] == [f"{URL}{c}" for c in paginas]                    # por pagina: primeiro o portugues (sem prefixo), depois as outras com prefixo (ver test_web_seo_linguas.py)
-    assert len(urls) == 48 * len(i18n.LINGUAS) and len(set(urls)) == len(urls)  # issue #515: +1, /folhas-de-organizacao; issue #513: +1, /cartoes-de-bingo; issue #502: +1, /quadro-de-numeros; issue #514: +1, /crachas-e-certificados; issue #356: +1, /rifas-para-graficas; issue #371: +1, /cartela-de-rifa; issue #242: +1, /api-publica; #313: +1, /modelos-de-rifa; #198: +10, o blog e os seus artigos
+    assert len(urls) == 49 * len(i18n.LINGUAS) and len(set(urls)) == len(urls)  # issue #518: +1, /mapa-de-mesas; issue #515: +1, /folhas-de-organizacao; issue #513: +1, /cartoes-de-bingo; issue #502: +1, /quadro-de-numeros; issue #514: +1, /crachas-e-certificados; issue #356: +1, /rifas-para-graficas; issue #371: +1, /cartela-de-rifa; issue #242: +1, /api-publica; #313: +1, /modelos-de-rifa; #198: +10, o blog e os seus artigos
 
 
 def test_sitemap_tem_lastmod_da_versao_atual(publico):
@@ -206,7 +206,7 @@ def test_llms_txt(publico):
     r = publico.get("/llms.txt")
     assert r.status_code == 200 and r.headers["content-type"].startswith("text/plain")
     assert f"{URL}/como-fazer" in r.text and f"{URL}/api/v1/docs" in r.text
-    for caminho in ("/sorteio", "/editor", "/precario", "/calculadora-de-rifa", "/calendario-de-atividades", "/cartela-de-rifa", "/quadro-de-numeros", "/cartoes-de-bingo"):
+    for caminho in ("/sorteio", "/editor", "/precario", "/calculadora-de-rifa", "/calendario-de-atividades", "/cartela-de-rifa", "/quadro-de-numeros", "/mapa-de-mesas", "/cartoes-de-bingo"):
         assert f"{URL}{caminho}" in r.text
     for caminho in ("/criar)", "/cartaz", "/modelos-de-rifa", "/perguntas-frequentes", "/glossario-de-rifas"):          # issue #283
         assert f"{URL}{caminho}" in r.text
@@ -846,11 +846,11 @@ def test_o_quadro_de_numeros_tem_titulo_e_descricao_que_cabem_no_google_e_liga_a
 def test_as_ferramentas_ligam_ao_gerador_no_html_inicial(lg):
     """#281."""
     criar = f'<a href="{seo.caminho_na_lingua("/criar", lg)}">'
-    for caminho in ("/sorteio", "/precario", "/calendario-de-atividades", "/cartaz", "/cartela-de-rifa", "/quadro-de-numeros", "/crachas-e-certificados", "/folhas-de-organizacao", "/cartoes-de-bingo", "/calculadora-de-rifa"):
+    for caminho in ("/sorteio", "/precario", "/calendario-de-atividades", "/cartaz", "/cartela-de-rifa", "/quadro-de-numeros", "/mapa-de-mesas", "/crachas-e-certificados", "/folhas-de-organizacao", "/cartoes-de-bingo", "/calculadora-de-rifa"):
         assert criar in seo.ROTAS[caminho].corpo(lg), caminho
     inicial = seo.ROTAS["/"].corpo(lg)
     assert html.escape(i18n.traduzir("web_lp_ferramentas_titulo", lg)) in inicial
-    for caminho in ("/precario", "/cartaz", "/calendario-de-atividades", "/cartela-de-rifa", "/quadro-de-numeros", "/crachas-e-certificados", "/folhas-de-organizacao", "/cartoes-de-bingo", "/calculadora-de-rifa", "/sorteio"):
+    for caminho in ("/precario", "/cartaz", "/calendario-de-atividades", "/cartela-de-rifa", "/quadro-de-numeros", "/mapa-de-mesas", "/crachas-e-certificados", "/folhas-de-organizacao", "/cartoes-de-bingo", "/calculadora-de-rifa", "/sorteio"):
         assert f'<a href="{seo.caminho_na_lingua(caminho, lg)}">' in inicial, caminho
     for guia in ("quantos", "exemplo"):
         corpo = seo.ROTAS[guias.CAMINHOS[guia]].corpo(lg)
@@ -883,3 +883,11 @@ def test_os_guias_ficam_na_pagina_inicial_e_o_gerador_so_liga_ao_indice(lg):
     indice = f'href="{seo.caminho_na_lingua(guias.INDICE, lg)}"'
     assert inicial.count(indice) == 1 and criar.count(indice) == 1
     assert inicial.index(indice) < inicial.index(f'href="{seo.caminho_na_lingua("/perguntas-frequentes", lg)}"')
+
+
+@pytest.mark.parametrize("lg", list(i18n.LINGUAS))
+def test_o_mapa_de_mesas_tem_titulo_e_descricao_que_cabem_no_google(lg):
+    """#518."""
+    p = seo.ROTAS["/mapa-de-mesas"]
+    assert len(p.titulo(lg)) <= 60 and 60 <= len(p.descricao(lg)) <= 160
+    assert html.escape(i18n.traduzir("web_mesas_privado", lg)) in p.corpo(lg)                  # onde ficam os nomes diz-se logo no HTML inicial

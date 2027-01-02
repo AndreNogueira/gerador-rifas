@@ -38,6 +38,7 @@ const PAGINAS = [
   "/reportar-problema",
   "/calculadora-de-rifa",
   "/quadro-de-numeros",
+  "/mapa-de-mesas",
   "/cartoes-de-bingo",
   "/folhas-de-organizacao",
   "/cartaz",
@@ -105,6 +106,16 @@ for (const tema of TEMAS) {
           for (let i = 0; i < 5; i++) await page.getByTestId("bingo-tirar").press("Enter");
           await page.getByTestId("bingo-conferir-n").fill("1");
           await expect(page.getByTestId("bingo-cartao")).toBeVisible();
+        }
+        if (caminho === "/mapa-de-mesas") {
+          // uma mesa com gente a mais, alguém sem mesa e o aviso dos lugares que faltam (pelo teclado: o rato mediria a cor realçada do botão)
+          await page.getByTestId("mesas-quantas").fill("1");
+          await page.getByTestId("mesas-lugares").fill("1");
+          await page.getByTestId("mesas-nomes").fill("Ana\nRui\nEva");
+          await page.getByTestId("mesas-juntar").press("Enter");
+          await page.getByTestId("mesas-sentar").press("Enter");
+          await page.getByRole("combobox", { name: /Rui/ }).selectOption("1");
+          await expect(page.getByTestId("mesas-faltam")).toBeVisible();
         }
         if (caminho === "/quadro-de-numeros") {
           // livres, ocupados, o escolhido e o aviso dos nomes na imagem

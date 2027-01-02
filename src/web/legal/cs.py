@@ -73,6 +73,8 @@ TEXTOS = {
              "paragrafos": ["Na stránce „Bingo karty“ se slova a název akce posílají na server jen kvůli vytvoření PDF a neukládají se tam. Do počtů vstupuje pouze druh binga a přibližný počet karet (rozmezí). Vaše volby, slova a to, co už bylo vylosováno, zůstávají ve vašem prohlížeči (místní úložiště), aby se hra neztratila, dokud nestisknete „Začít znovu“ nebo nesmažete data tohoto webu."]},
             {"titulo": "Seznamy na akci",
              "paragrafos": ["U seznamů na akci (prezence, úkoly a kdo co přinese) se to, co napíšete, posílá na server jen kvůli vytvoření PDF a neukládá se. Do statistik se počítá jen zvolený seznam a zda byl prázdný."]},
+            {"titulo": "Zasedací pořádek",
+             "paragrafos": ["Na stránce „Zasedací pořádek“ se vložená jména, název večeře a stoly ukládají jen ve vašem prohlížeči (místní úložiště), dokud nestisknete „Smazat vše“ nebo nesmažete data tohoto webu. Na náš server je neposíláme a nevstupují do statistik. Jména prohlížeč opustí, jen když je vytisknete. Jsou to údaje jiných lidí: uchovávejte je jen po nezbytnou dobu."]},
             {"titulo": "Vaše práva",
              "paragrafos": ["Máte právo na přístup, opravu, výmaz a vznesení námitky a právo podat stížnost u svého úřadu pro ochranu údajů (v Portugalsku CNPD, cnpd.pt). "
                             "Protože neukládáme údaje, které by vás identifikovaly, je prakticky málo, k čemu přistupovat nebo co mazat; máte-li otázky, napište nám."]},

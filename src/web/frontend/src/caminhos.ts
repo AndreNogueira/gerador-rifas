@@ -30,6 +30,7 @@ export const KNOWN_PATHS = [
   "/crachas-e-certificados",
   "/folhas-de-organizacao",
   "/cartoes-de-bingo",
+  "/mapa-de-mesas",
   "/modelos-de-rifa",
   "/como-fazer",
   "/glossario-de-rifas",

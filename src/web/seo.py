@@ -197,7 +197,7 @@ def _share_image(lg: str) -> str:
 
 # «Para o resto da festa» na página inicial (#281): as mesmas ligações que `Landing.tsx`
 _PARTY_TOOLS = (("/precario", "web_precario_titulo"), ("/cartaz", "web_cartaz_titulo"), ("/calendario-de-atividades", "web_calendario_titulo"),
-                ("/cartela-de-rifa", "web_cartela_titulo"), ("/quadro-de-numeros", "web_quadro_titulo"), ("/crachas-e-certificados", "web_crachas_titulo"), ("/folhas-de-organizacao", "web_org_titulo"), ("/cartoes-de-bingo", "web_bingo_titulo"), ("/calculadora-de-rifa", "web_calculadora"), ("/sorteio", "web_sorteio"))
+                ("/cartela-de-rifa", "web_cartela_titulo"), ("/quadro-de-numeros", "web_quadro_titulo"), ("/mapa-de-mesas", "web_mesas_titulo"), ("/crachas-e-certificados", "web_crachas_titulo"), ("/folhas-de-organizacao", "web_org_titulo"), ("/cartoes-de-bingo", "web_bingo_titulo"), ("/calculadora-de-rifa", "web_calculadora"), ("/sorteio", "web_sorteio"))
 
 
 def _party_tools_html(lg: str) -> str:
@@ -421,6 +421,13 @@ def _body_quadro(lg: str) -> str:
     return (f"<h1>{html.escape(_page_name('web_quadro_h1')(lg))}</h1><p>{html.escape(i18n.traduzir('web_quadro_intro', lg))}</p>"
             f"<p>{html.escape(texto('d_quadro', lg))}</p><p>{html.escape(i18n.traduzir('web_quadro_privado', lg))}</p>"
             f"{_draw_link(lg, '/sorteio', sorteio)}{_raffle_link(lg, 'web_lp_cta')}{_back_link(lg)}")
+
+
+def _body_mesas(lg: str) -> str:
+    """O mapa de mesas (`/mapa-de-mesas`, #518): o que a página faz e onde ficam os nomes (o resto desenha-o o React)."""
+    return (f"<h1>{html.escape(_page_name('web_mesas_h1')(lg))}</h1><p>{html.escape(i18n.traduzir('web_mesas_intro', lg))}</p>"
+            f"<p>{html.escape(texto('d_mesas', lg))}</p><p>{html.escape(i18n.traduzir('web_mesas_privado', lg))}</p>"
+            f"{_raffle_link(lg, 'web_lp_cta')}{_back_link(lg)}")
 
 
 def _body_crachas(lg: str) -> str:
@@ -698,7 +705,7 @@ def _faq_page(base: str, lg: str) -> dict:
     }
 
 
-_TITULO_SEM_APP = ("/", "/sorteio", "/cartaz", "/cartela-de-rifa", "/quadro-de-numeros", "/crachas-e-certificados", "/folhas-de-organizacao", "/cartoes-de-bingo", "/modelos-de-rifa", *blog.CAMINHOS.values())   # títulos já descritivos: perdem o nome da app em vez de serem cortados
+_TITULO_SEM_APP = ("/", "/sorteio", "/cartaz", "/cartela-de-rifa", "/quadro-de-numeros", "/mapa-de-mesas", "/crachas-e-certificados", "/folhas-de-organizacao", "/cartoes-de-bingo", "/modelos-de-rifa", *blog.CAMINHOS.values())   # títulos já descritivos: perdem o nome da app em vez de serem cortados
 
 
 @dataclass(frozen=True)
@@ -755,6 +762,7 @@ ROTAS: dict[str, Pagina] = {p.caminho: p for p in (
     Pagina("/cartaz", "d_cartaz", _body_cartaz, _ptbr_nome(_page_name("web_cartaz_h1"), "Cartaz de evento para imprimir")),
     Pagina("/cartela-de-rifa", "d_cartela", _body_cartela, _ptbr_nome(_page_name("web_cartela_h1"), "Cartela de rifa com 100 números para imprimir")),
     Pagina("/quadro-de-numeros", "d_quadro", _body_quadro, _page_name("web_quadro_h1")),
+    Pagina("/mapa-de-mesas", "d_mesas", _body_mesas, _page_name("web_mesas_h1")),
     Pagina("/crachas-e-certificados", "d_crachas", _body_crachas, _ptbr_nome(_page_name("web_crachas_h1"), "Crachás e certificados para imprimir")),
     Pagina("/folhas-de-organizacao", "d_organizacao", _body_organizacao, _ptbr_nome(_page_name("web_org_h1"), "Lista de presença e de tarefas para imprimir")),
     Pagina("/cartoes-de-bingo", "d_bingo", _body_bingo, _page_name("web_bingo_h1")),
@@ -1220,6 +1228,7 @@ def llms(base: str) -> str:
         f"- [Raffle poster maker]({base}/cartaz): make a poster PDF announcing the raffle, the prizes and the draw date.\n"
         f"- [100-number raffle sheet]({base}/cartela-de-rifa): printable A4 sheet with 100 squares (00-99 or 1-100) to write names on by hand.\n"
         f"- [Raffle number board]({base}/quadro-de-numeros): mark free and taken numbers and share an image of the board; names stay in the browser.\n"
+        f"- [Dinner table plan]({base}/mapa-de-mesas): paste a guest list, seat people at tables and print the plan and an alphabetical list; names stay in the browser.\n"
         f"- [Name badges and certificates]({base}/crachas-e-certificados): paste a list of names and get badges, certificates or folding place cards in one A4 PDF.\n"
         f"- [Party sign-up sheets]({base}/folhas-de-organizacao): printable A4 attendance, task and who-brings-what sheets, filled in on screen or blank.\n"
         f"- [Bingo cards and number caller]({base}/cartoes-de-bingo): print unique bingo cards (75 or 90 numbers, or your own words) and draw the numbers on a big screen, with voice; no money involved.\n"

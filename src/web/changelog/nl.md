@@ -67,6 +67,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Streepjescode op het lot:** het nummer als Code 128, zodat een scanner het voor je intypt, op de galerijontwerpen en de genummerde etiketten. Hij vervangt de controle-QR niet.
 - **Genummerde polsbandjes:** de genummerde etiketten hebben nu het formaat ‘Papieren polsbandje’ (19 × 256 mm, 10 per A4-vel), met een leeg plakuiteinde en het nummer goed in zicht.
 - **[Feestlijsten](/folhas-de-organizacao):** vul op het scherm in, of print leeg, de lijsten voor aanwezigheid, taken en ‘wie brengt wat’ als A4-pdf.
+- **Tafelindeling:** plak in de [tafelindeling](/mapa-de-mesas) de namen, verdeel ze over de tafels en druk indeling en lijst af. Ze waarschuwt als er plaatsen tekort zijn, en de namen blijven op uw apparaat.
 - **Uitnodiging voor de telefoon en agenda:** download bij de [feestposter](/cartaz) een vierkante of staande afbeelding en een bestand voor de agenda van Google, Apple of Outlook.
 - **Een naam op elk lot:** open een spreadsheet als CSV en kies de kolom en de positie: elke rij wordt één lot. Lange namen worden kleiner, rijen te veel of te weinig worden gemeld en de lijst wordt niet bewaard.
 

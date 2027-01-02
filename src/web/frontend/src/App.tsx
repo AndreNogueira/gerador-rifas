@@ -53,6 +53,7 @@ const FolhasOrganizacao = preguicoso(() =>
 );
 const Cartela = preguicoso(() => import("./Cartela").then((m) => ({ default: m.Cartela })));
 const Quadro = preguicoso(() => import("./Quadro").then((m) => ({ default: m.Quadro })));
+const Mesas = preguicoso(() => import("./Mesas").then((m) => ({ default: m.Mesas })));
 const Modelos = preguicoso(() => import("./Modelos").then((m) => ({ default: m.Modelos })));
 
 function Application() {
@@ -181,6 +182,8 @@ function Application() {
               <Cartela />
             ) : caminho === "/quadro-de-numeros" ? (
               <Quadro />
+            ) : caminho === "/mapa-de-mesas" ? (
+              <Mesas />
             ) : caminho === "/modelos-de-rifa" ? (
               <Modelos />
             ) : caminho === "/como-fazer" ? (
