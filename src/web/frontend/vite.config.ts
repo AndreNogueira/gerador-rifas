@@ -35,6 +35,8 @@ export default defineConfig({
     outDir: "dist",
     sourcemap: false, // um mapa publicado desfaria a ofuscação (e pesa mais de 1 MB)
     cssCodeSplit: false, // UM só CSS
+    // as letras nunca vão embutidas no CSS (#585): o browser só descarrega as do tema em uso; as outras imagens pequenas seguem a regra do Vite
+    assetsInlineLimit: (ficheiro) => (/\.woff2?$/.test(ficheiro) ? false : undefined),
     // as partes preguiçosas (Admin, Editor, Sorteio) são ficheiros à parte e partilham com o principal um pedaço pequeno (o runtime do JSX): o Vite liga-o no
     // index.html com `modulepreload` para o browser o pedir JÁ, em paralelo com o principal (senão só o descobria depois de o carregar: uma viagem a mais à rede)
     modulePreload: { polyfill: false },
