@@ -179,6 +179,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Obrázky na plakátu a v editoru:** zpráva o odmítnutém obrázku uvádí správný limit a editor nikdy nepřekročí 5 obrázků.
 - **Ceník v aplikaci pro Windows (příští verze):** otevření souboru nebo volba jiné příležitosti už nesmaže práci bez zeptání.
 - **Texty:** opravena brazilská portugalština, štítky k vyzvednutí v ruštině, polštině a ukrajinštině a to, co návod říká o spadávce.
+- **Přístupnost a vzhled:** lepší kontrast v některých motivech, volby, na které se na telefonu snáz klepne, lepší podpora čtečky obrazovky a klávesnice a stránka se už neposouvá do strany u dlouhých jmen v komentářích ani v Safari.
 
 ## 3.104.0 — 2026-12-04
 

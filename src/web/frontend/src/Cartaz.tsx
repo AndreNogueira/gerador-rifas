@@ -4,6 +4,7 @@ import { api, type CartazCatalogo, type ItemProgramaCartaz, type PedidoCartaz } 
 import { CoresELogo } from "./CoresELogo";
 import { guardarBlob, useUmPedidoPorBotao } from "./descarga";
 import { useDialogos } from "./dialogos";
+import { removerSemPerderFoco } from "./focoAoRemover";
 import { FUNDO_LADO, MAX_ORIGINAL_MB, prepararFoto } from "./foto";
 import { useI18n } from "./i18n";
 import { Back, LigacaoParaRifas } from "./paginas";
@@ -365,7 +366,15 @@ export function Cartaz() {
                     type="button"
                     className="botao secundario"
                     data-testid={`cartaz-programa-${i}-remover`}
-                    onClick={() => setP((x) => ({ ...x, programa: x.programa.filter((_, k) => k !== i) }))}
+                    onClick={(ev) =>
+                      removerSemPerderFoco(
+                        ev,
+                        () => setP((x) => ({ ...x, programa: x.programa.filter((_, k) => k !== i) })),
+                        '[data-testid^="cartaz-programa-"][data-testid$="-remover"]',
+                        i,
+                        '[data-testid="cartaz-mais-item"]',
+                      )
+                    }
                   >
                     {t("web_calendario_remover")}
                   </button>
@@ -391,6 +400,7 @@ export function Cartaz() {
                 <li key={i} className="calendario-linha" data-testid={`cartaz-linha-${i}`}>
                   <input
                     data-testid={`cartaz-linha-${i}-texto`}
+                    aria-label={`${t("web_cartaz_linhas_livres")} ${i + 1}`}
                     maxLength={limites.linha}
                     value={linha}
                     onChange={(ev) => mudarLinha(i, ev.target.value)}
@@ -399,7 +409,15 @@ export function Cartaz() {
                     type="button"
                     className="botao secundario"
                     data-testid={`cartaz-linha-${i}-remover`}
-                    onClick={() => setP((x) => ({ ...x, linhas: x.linhas.filter((_, k) => k !== i) }))}
+                    onClick={(ev) =>
+                      removerSemPerderFoco(
+                        ev,
+                        () => setP((x) => ({ ...x, linhas: x.linhas.filter((_, k) => k !== i) })),
+                        '[data-testid^="cartaz-linha-"][data-testid$="-remover"]',
+                        i,
+                        '[data-testid="cartaz-mais-linha"]',
+                      )
+                    }
                   >
                     {t("web_calendario_remover")}
                   </button>

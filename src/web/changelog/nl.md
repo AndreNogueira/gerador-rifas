@@ -179,6 +179,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Afbeeldingen in het affiche en de editor:** de melding bij een geweigerde afbeelding noemt de juiste limiet, en de editor komt nooit boven 5 afbeeldingen.
 - **Prijslijst in de Windows-app (volgende versie):** een bestand openen of een andere gelegenheid kiezen wist uw werk niet meer zonder te vragen.
 - **Teksten:** verbeterd zijn het Braziliaans-Portugees, de ophaaletiketten in het Russisch, Pools en Oekraïens en wat de handleiding over afloop zegt.
+- **Toegankelijkheid en uiterlijk:** beter contrast in sommige thema's, opties die op de telefoon makkelijker aan te tikken zijn, betere ondersteuning voor schermlezer en toetsenbord, en de pagina schuift niet meer opzij bij lange namen in de reacties of in Safari.
 
 ## 3.104.0 — 2026-12-04
 

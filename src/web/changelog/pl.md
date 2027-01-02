@@ -179,6 +179,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Obrazy na plakacie i w edytorze:** komunikat o odrzuconym obrazie podaje właściwy limit, a edytor nigdy nie przekracza 5 obrazów.
 - **Cennik w aplikacji Windows (następna wersja):** otwarcie pliku lub wybór innej okazji nie kasuje już pracy bez pytania.
 - **Teksty:** poprawiono brazylijski portugalski, etykiety odbioru po rosyjsku, polsku i ukraińsku oraz to, co samouczek mówi o spadach.
+- **Dostępność i wygląd:** lepszy kontrast w niektórych motywach, łatwiejsze do dotknięcia opcje na telefonie, lepsza obsługa czytnika ekranu i klawiatury, a strona nie przesuwa się już w bok przy długich nazwach w komentarzach ani w Safari.
 
 ## 3.104.0 — 2026-12-04
 

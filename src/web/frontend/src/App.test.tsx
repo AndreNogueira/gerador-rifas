@@ -557,7 +557,10 @@ describe("pré-visualizar e gerar", () => {
     await userEvent.click(t("gerar"));
     await waitFor(() => expect(servidor.chamadas("POST", /cancelar$/)).toHaveLength(1));
     await waitFor(() => expect(t("estado")).toHaveTextContent("A cancelar…"));
-    expect(t("gerar")).toBeDisabled();
+    // não se desativa (perdia o foco), mas diz que não faz nada e um segundo clique não pede outra vez (#543)
+    expect(t("gerar")).toHaveAttribute("aria-disabled", "true");
+    await userEvent.click(t("gerar"));
+    expect(servidor.chamadas("POST", /cancelar$/)).toHaveLength(1);
   });
 
   it("uma geração que falha mostra o erro num diálogo", async () => {

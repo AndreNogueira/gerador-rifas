@@ -1399,6 +1399,7 @@ body:has(.incorporado)::before {
 }
 .comentario {
   display: grid;
+  min-width: 0; // um nome comprido sem espaços não alarga a página (#540)
   gap: 6px;
   padding: 14px 16px;
   border: var(--borda) solid var(--linha);
@@ -1406,6 +1407,7 @@ body:has(.incorporado)::before {
   background: var(--campo);
 
   .comentario-autor {
+    overflow-wrap: anywhere;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;

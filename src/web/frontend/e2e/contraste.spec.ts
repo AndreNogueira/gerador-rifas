@@ -42,6 +42,7 @@ const PAGINAS = [
   "/cartoes-de-bingo",
   "/folhas-de-organizacao",
   "/cartaz",
+  "/nao-existe", // uma página curta: o rodapé fica sobre o fundo do topo (#596)
 ] as const;
 
 async function abrir(page: Page, caminho: string, tema: string, modo: string) {
@@ -334,6 +335,38 @@ for (const tema of TEMAS) {
         if (r < 3) falhas.push(`${seletor}  ${r.toFixed(2)} < 3`);
       }
       expect(medidos).toBeGreaterThanOrEqual(6);
+      expect(falhas, falhas.join("\n")).toEqual([]);
+    });
+  }
+}
+
+// o que o percurso de cima não apanha: os botões com o rato em cima (#583) e um texto de cada cor de estado dentro de um cartão (#565)
+for (const tema of TEMAS) {
+  for (const modo of MODOS) {
+    test(`contraste com o rato em cima e nos avisos: ${tema} (${modo})`, async ({ page }) => {
+      await abrir(page, "/sorteio", tema, modo);
+      const falhas: string[] = [];
+      await page.evaluate(() => {
+        const zona = document.createElement("div");
+        zona.className = "cartao texto-pagina"; // como os cartões das páginas
+        zona.id = "prova-contraste";
+        zona.style.padding = "2rem"; // longe das molduras do cartão, que passariam por cima do texto
+        zona.innerHTML = `${["aviso", "erro", "ok", "suave"].map((c) => `<p class="cor-${c}">Texto de ${c}</p>`).join("")}
+          <p><button type="button">Principal</button> <button type="button" class="secundario">Secundário</button>
+          <button type="button" class="texto">Texto</button></p>`;
+        document.querySelector("main")?.prepend(zona);
+      });
+      const medir = async (estado: string) => {
+        const m = await medirContraste(page, "#prova-contraste");
+        expect(m.medidos).toBeGreaterThanOrEqual(7);
+        for (const f of m.falhas)
+          falhas.push(`(${estado})  ${f.alvo}  ${f.rácio} < ${f.esperado}  (${f.texto})`);
+      };
+      await medir("parado");
+      for (const nome of ["Principal", "Secundário", "Texto"]) {
+        await page.locator("#prova-contraste").getByRole("button", { name: nome }).hover();
+        await medir(`rato em ${nome}`);
+      }
       expect(falhas, falhas.join("\n")).toEqual([]);
     });
   }

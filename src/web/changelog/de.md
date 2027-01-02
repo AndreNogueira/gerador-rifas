@@ -179,6 +179,7 @@
 - **Bilder im Plakat und im Editor:** Die Meldung zu einem abgelehnten Bild nennt die richtige Grenze, und der Editor überschreitet nie 5 Bilder.
 - **Preisliste in der Windows-App (nächste Version):** Eine Datei öffnen oder einen anderen Anlass wählen löscht Ihre Arbeit nicht mehr ohne Nachfrage.
 - **Texte:** Korrigiert wurden das brasilianische Portugiesisch, die Abholetiketten auf Russisch, Polnisch und Ukrainisch und die Aussage der Anleitung zum Beschnitt.
+- **Barrierefreiheit und Aussehen:** besserer Kontrast in einigen Themen, auf dem Handy leichter antippbare Optionen, bessere Unterstützung für Screenreader und Tastatur, und die Seite verschiebt sich nicht mehr seitlich bei langen Namen in den Kommentaren oder in Safari.
 
 ## 3.104.0 — 2026-12-04
 

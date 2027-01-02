@@ -285,6 +285,9 @@ function Acoes({
   const progresso = tr?.total ? tr.feitas / tr.total : 0;
   const comLista = s.lista !== null; // os PDFs vêm na resposta: não há trabalho no servidor a acompanhar
   const aFazer = comLista && s.ocupado === "gerar";
+  // enquanto o pedido parte (ou o cancelamento), o botão não se desativa: perdia o foco do teclado (#543)
+  const aPedir = !a_gerar && s.ocupado === "gerar";
+  const aCancelar = a_gerar && tr?.estado === "a_cancelar";
   const entrega = a_gerar ? null : s.entrega;
 
   return (
@@ -302,8 +305,13 @@ function Acoes({
         </button>
         <button
           type="button"
-          disabled={a_gerar ? tr?.estado === "a_cancelar" : !livre}
-          onClick={() => (a_gerar ? void s.cancelar() : void gerar())}
+          disabled={!a_gerar && !livre && !aPedir}
+          aria-disabled={aPedir || aCancelar || undefined}
+          aria-busy={aPedir || undefined}
+          onClick={() => {
+            if (aPedir || aCancelar) return;
+            void (a_gerar ? s.cancelar() : gerar());
+          }}
           data-testid="gerar"
         >
           <Icone nome={a_gerar ? "fechar" : "faiscas"} />

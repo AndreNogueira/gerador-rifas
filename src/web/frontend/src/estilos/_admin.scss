@@ -343,6 +343,12 @@
   th[scope="row"] {
     font-weight: 500;
   }
+  // um comentário lê-se inteiro, sem deslocar a tabela (#542)
+  td.texto-longo {
+    white-space: pre-line;
+    min-width: 16rem;
+    text-align: left;
+  }
 }
 .paginacao {
   justify-content: center;
