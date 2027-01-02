@@ -71,6 +71,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Equips, parelles i amic invisible:** al [sorteig](/sorteio), enganxeu els noms i formeu equips o parelles, o feu l’amic invisible amb regles sobre a qui no li pot tocar qui. Cadascú rep el seu enllaç i els noms no van al nostre servidor.
 - **Invitació per al mòbil i agenda:** al [cartell de la festa](/cartaz), baixeu una imatge quadrada o vertical i un fitxer per a l'agenda de Google, Apple o Outlook.
 - **Un nom a cada butlleta:** obriu un full de càlcul en CSV i trieu la columna i la posició: cada fila dona una butlleta. Els noms llargs s'encongeixen, s'avisa de les files de més o de menys i la llista no es desa.
+- Al sorteig, ara podeu demanar exactament l’hora o la ronda de drand anunciada, i el resultat mostra la ronda i l’hora.
 
 ### Millorat
 - **Tutorial i Ajuda unificats** en una sola secció.

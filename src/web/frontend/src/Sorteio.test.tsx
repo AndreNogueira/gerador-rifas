@@ -174,6 +174,33 @@ describe("página do sorteio (M7)", () => {
     expect(botao).toHaveClass("secundario");
   });
 
+  it("com uma ronda anunciada pede essa, e o resultado diz a ronda e a hora (#615)", async () => {
+    const pedidos: string[] = [];
+    abrir("/sorteio");
+    const botao = await screen.findByTestId("sorteio-drand");
+    const real = window.fetch;
+    vi.stubGlobal("fetch", async (url: string, init?: RequestInit) => {
+      if (!String(url).startsWith("https://api.drand.sh")) return real(url, init);
+      pedidos.push(String(url));
+      return new Response(JSON.stringify({ round: 12345, randomness: "abc" }));
+    });
+    await userEvent.type(t("drand-ronda"), "12345");
+    await userEvent.click(botao);
+    await waitFor(() => expect(t("sorteio-semente")).toHaveValue("drand:12345:abc"));
+    expect(pedidos).toEqual(["https://api.drand.sh/public/12345"]);
+    await userEvent.click(t("sorteio-sortear"));
+    expect(await screen.findByTestId("sorteio-ronda")).toHaveTextContent("Ronda 12345 do drand, publicada a");
+  });
+
+  it("uma ronda que ainda não saiu não se pede, e diz-se quando voltar (#615)", async () => {
+    abrir("/sorteio");
+    const botao = await screen.findByTestId("sorteio-drand");
+    await userEvent.type(t("drand-ronda"), "999999999");
+    await userEvent.click(botao);
+    expect(await screen.findByTestId("dialogo-texto")).toHaveTextContent("ainda não saiu");
+    expect(t("sorteio-semente")).toHaveValue("");
+  });
+
   it("junto ao botão do drand avisa-se que liga a um serviço externo, que recebe o IP (#382)", async () => {
     abrir("/sorteio");
     const botao = await screen.findByTestId("sorteio-drand");

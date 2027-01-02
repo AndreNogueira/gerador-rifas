@@ -71,6 +71,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Teams, duo’s en lootjes trekken:** plak bij de [trekking](/sorteio) de namen en maak teams of duo’s, of trek lootjes met regels over wie wie niet mag trekken. Ieder krijgt een eigen link en de namen gaan niet naar onze server.
 - **Uitnodiging voor de telefoon en agenda:** download bij de [feestposter](/cartaz) een vierkante of staande afbeelding en een bestand voor de agenda van Google, Apple of Outlook.
 - **Een naam op elk lot:** open een spreadsheet als CSV en kies de kolom en de positie: elke rij wordt één lot. Lange namen worden kleiner, rijen te veel of te weinig worden gemeld en de lijst wordt niet bewaard.
+- Bij de trekking kunt u nu precies het aangekondigde drand-tijdstip of de ronde opvragen, en de uitslag toont de ronde en de tijd.
 
 ### Verbeterd
 - **Tutorial en Hulp samengevoegd** tot één sectie.

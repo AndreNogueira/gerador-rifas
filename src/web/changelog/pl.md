@@ -71,6 +71,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Drużyny, pary i tajemniczy Mikołaj:** w [losowaniu](/sorteio) wklej imiona i utwórz drużyny lub pary albo zrób losowanie prezentów z regułami, kto kogo nie może wylosować. Każdy dostaje własny link, a imiona nie trafiają na nasz serwer.
 - **Zaproszenie na telefon i kalendarz:** w [plakacie na imprezę](/cartaz) pobierz kwadratowy lub pionowy obrazek i plik do kalendarza Google, Apple lub Outlook.
 - **Nazwisko na każdym losie:** otwórz arkusz w CSV i wybierz kolumnę oraz położenie: każdy wiersz to jeden los. Długie nazwiska się zmniejszają, nadmiar lub brak wierszy jest sygnalizowany, a lista nie jest zapisywana.
+- W losowaniu można teraz pobrać dokładnie zapowiedzianą godzinę lub rundę drand, a wynik pokazuje rundę i czas.
 
 ### Ulepszono
 - **Samouczek i Pomoc połączone** w jedną sekcję.

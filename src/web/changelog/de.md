@@ -71,6 +71,7 @@
 - **Teams, Paare und Wichteln:** Bei der [Ziehung](/sorteio) Namen einfügen und Teams oder Paare bilden oder wichteln, mit Regeln, wer wen nicht ziehen darf. Jede Person bekommt ihren Link, und die Namen gehen nicht an unseren Server.
 - **Einladung fürs Handy und Kalender:** Beim [Festplakat](/cartaz) laden Sie ein quadratisches oder hochformatiges Bild und eine Datei für den Google-, Apple- oder Outlook-Kalender herunter.
 - **Ein Name auf jedem Los:** Öffnen Sie eine Tabelle als CSV und wählen Sie Spalte und Position: Jede Zeile ergibt ein Los. Lange Namen werden kleiner, überzählige oder fehlende Zeilen werden gemeldet, und die Liste wird nicht gespeichert.
+- Bei der Ziehung lässt sich jetzt genau die angekündigte drand-Uhrzeit oder -Runde abrufen, und das Ergebnis zeigt Runde und Zeit.
 
 ### Verbessert
 - **Tutorial und Hilfe vereinheitlicht** zu einem einzigen Bereich.

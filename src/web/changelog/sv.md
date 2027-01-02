@@ -71,6 +71,7 @@
 - **Lag, par och hemlig julklapp:** klistra in namnen i [lottningen](/sorteio) och bilda lag eller par, eller lotta hemlig julklapp med regler för vem som inte får dra vem. Var och en får sin länk och namnen skickas inte till vår server.
 - **Inbjudan för mobilen och kalender:** i [festaffischen](/cartaz) kan du ladda ner en kvadratisk eller stående bild och en fil för Googles, Apples eller Outlooks kalender.
 - **Ett namn på varje lott:** öppna ett kalkylblad som CSV och välj kolumn och läge: varje rad blir en lott. Långa namn krymper, du får veta om det är för många eller för få rader och listan sparas inte.
+- Vid dragningen kan du nu hämta exakt den tid eller runda i drand som du meddelat, och resultatet visar runda och tid.
 
 ### Förbättrat
 - **Handledning och Hjälp slogs samman** till ett enda avsnitt.

@@ -164,6 +164,13 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_sorteio_sortear: "Sortear",
     web_sorteio_resultado: "Números sorteados, pela ordem em que saíram",
     web_sorteio_drand: "Obter o código do drand",
+    web_drand_anunciado: "Anunciei uma hora ou uma ronda",
+    web_drand_hora: "Data e hora anunciadas",
+    web_drand_ronda: "Ou o número da ronda",
+    web_drand_dica: "Com a hora, usa-se a primeira ronda que sai a partir dela.",
+    web_drand_ainda: "Essa ronda ainda não saiu. Volte a carregar no botão depois de {quando}.",
+    web_drand_invalida: "Escreva uma hora ou um número de ronda válidos.",
+    web_drand_feito: "Ronda {ronda} do drand, publicada a {quando}.",
     web_sorteio_drand_aviso:
       "O botão do drand liga o seu browser a api.drand.sh, um serviço externo, que recebe o seu endereço IP.",
     web_sorteio_drand_erro: "Não foi possível obter o código do drand. Tente outra vez ou escreva um à mão.",

@@ -1,8 +1,8 @@
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
 import { api } from "./api";
+import { AvisoDrand, RondasDoCodigo, useDrandAnunciado } from "./DrandAnunciado";
 import { guardarBlob } from "./descarga";
 import { useDialogos } from "./dialogos";
-import { codigoDoDrand } from "./drand";
 import { removerSemPerderFoco } from "./focoAoRemover";
 import { DESENHOS } from "./Galeria";
 import { AmigoSecreto, Grupos } from "./Grupos";
@@ -326,14 +326,15 @@ function SorteioNumeros({ qr, escolha }: { qr: boolean; escolha: ReactNode }) {
     setC((x) => ({ ...x, [k]: v }));
   };
 
+  const drand = useDrandAnunciado();
   /** Vai buscar o código ao drand para o campo único ou, com vários prémios, para o do prémio `id`. */
   const usarDrand = async (id?: number) => {
     try {
-      const codigo = await codigoDoDrand();
+      const codigo = await drand.obter();
       if (id === undefined) mudar("s", codigo);
       else mudarSementePremio(id, codigo);
-    } catch {
-      aviso(t("web_sorteio_drand_erro"), "aviso");
+    } catch (x) {
+      aviso(x instanceof AvisoDrand ? x.message : t("web_sorteio_drand_erro"), "aviso");
     }
   };
 
@@ -518,6 +519,7 @@ function SorteioNumeros({ qr, escolha }: { qr: boolean; escolha: ReactNode }) {
             <p className="suave dica" id="dica-drand" data-testid="sorteio-drand-aviso">
               {t("web_sorteio_drand_aviso")}
             </p>
+            {drand.campos}
             {modoPremios ? (
               <div className="premios-independentes">
                 {premios.map(({ id, semente }, i) => (
@@ -670,6 +672,7 @@ function SorteioNumeros({ qr, escolha }: { qr: boolean; escolha: ReactNode }) {
                     <li key={i}>{n}</li>
                   ))}
                 </ol>
+                <RondasDoCodigo codigos={codigos} />
               </div>
             )}
           </div>

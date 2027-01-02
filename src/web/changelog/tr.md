@@ -71,6 +71,7 @@
 - **Takımlar, eşler ve yılbaşı çekilişi:** [çekilişte](/sorteio) adları yapıştırıp takım veya eş oluşturun ya da kime kimin çıkmayacağına kural koyarak yılbaşı çekilişi yapın. Herkes kendi bağlantısını alır ve adlar sunucumuza gönderilmez.
 - **Telefon daveti ve takvim:** [şenlik afişinde](/cartaz) kare ya da dikey bir görsel ile Google, Apple veya Outlook takvimi için bir dosya indirin.
 - **Her bilette bir ad:** bir hesap tablosunu CSV olarak açın, sütunu ve konumu seçin: her satır bir bilet olur. Uzun adlar küçülür, fazla veya eksik satırlar bildirilir ve liste saklanmaz.
+- Çekilişte duyurduğunuz drand saatini ya da turunu artık aynen isteyebilirsiniz; sonuç turu ve saati gösterir.
 
 ### İyileştirildi
 - **Eğitim ve Yardım birleştirildi** tek bir bölümde.

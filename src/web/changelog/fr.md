@@ -71,6 +71,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Équipes, binômes et Père Noël secret :** dans le [tirage](/sorteio), collez les noms et formez des équipes ou des binômes, ou lancez le Père Noël secret avec des règles sur qui ne doit pas tomber sur qui. Chacun reçoit son lien et les noms ne vont pas sur notre serveur.
 - **Invitation pour le téléphone et agenda :** sur l'[affiche de la fête](/cartaz), téléchargez une image carrée ou verticale et un fichier pour l'agenda Google, Apple ou Outlook.
 - **Un nom sur chaque billet :** ouvrez une feuille de calcul en CSV et choisissez la colonne et la position : chaque ligne donne un billet. Les noms longs rétrécissent, les lignes en trop ou manquantes sont signalées et la liste n'est pas conservée.
+- Au tirage, si vous avez annoncé une heure ou un tour drand, vous pouvez demander précisément celui-là, et le résultat affiche le tour et l’heure.
 
 ### Amélioré
 - **Tutoriel et Aide unifiés** en une seule section.

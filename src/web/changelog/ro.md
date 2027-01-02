@@ -71,6 +71,7 @@ Rezumat tradus al `../CHANGELOG.md`: aceleași versiuni, secțiuni și puncte, m
 - **Echipe, perechi și Moș Crăciun secret:** la [tragere](/sorteio), lipiți numele și formați echipe sau perechi, ori faceți Moș Crăciun secret cu reguli despre cine pe cine nu poate trage. Fiecare primește linkul său, iar numele nu ajung pe serverul nostru.
 - **Invitație pentru telefon și calendar:** la [afișul de petrecere](/cartaz), descărcați o imagine pătrată sau verticală și un fișier pentru calendarul Google, Apple sau Outlook.
 - **Un nume pe fiecare bilet:** deschideți o foaie de calcul în CSV și alegeți coloana și poziția: fiecare rând înseamnă un bilet. Numele lungi se micșorează, rândurile în plus sau în minus sunt semnalate, iar lista nu se păstrează.
+- La tragere puteți cere acum exact ora sau runda drand anunțată, iar rezultatul arată runda și ora.
 
 ### Îmbunătățit
 - **Tutorial și Ajutor unificate** într-o singură secțiune.

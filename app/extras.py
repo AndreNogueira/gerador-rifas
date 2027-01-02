@@ -11,6 +11,7 @@ import itertools
 import json
 import math
 import threading
+import time
 import urllib.request
 from dataclasses import replace
 from tkinter import colorchooser, filedialog, messagebox
@@ -595,6 +596,7 @@ class Sorteio(Janela):
         self.v_quantos, self.v_saltar = tk.StringVar(value="1"), tk.StringVar(value=app.v_saltar.get())
         self.v_passo = tk.StringVar(value=app.v_passo.get())         # numa rifa numerada de 2 em 2 só entram os que existem (#503); com lista, manda a lista
         self.v_semente = tk.StringVar()
+        self.v_anunciado = tk.StringVar()                             # #615: a ronda ou a hora anunciada (vazio: a mais recente)
         self.v_usa_lista = tk.BooleanVar(value=False)
         self.texto_lista, self.coluna, self.linhas = "", None, None
         self.leitura: sorteio_lista.Leitura | None = None
@@ -621,6 +623,7 @@ class Sorteio(Janela):
         self._depois_da_lista.pack(fill="x", padx=16)
         app._entrada(c, self.v_semente).pack(fill="x", padx=16)
         self.etiqueta(c, t("web_sorteio_semente_dica"), wraplength=560).pack(fill="x", padx=16, pady=(4, 0))
+        self._campo_anunciado(c)
         app._botao(c, t("web_sorteio_drand"), self._drand, width=220, height=34).pack(anchor="w", padx=16, pady=(8, 12))
         linha = ctk.CTkFrame(corpo, fg_color="transparent")
         linha.pack(fill="x", padx=14, pady=(10, 0))
@@ -779,12 +782,30 @@ class Sorteio(Janela):
         self.saida.insert("1.0", texto)
         self.saida.configure(state="disabled")
 
+    def _campo_anunciado(self, pai) -> None:
+        """#615: a ronda ou a hora que se anunciou, num só campo, antes do botão do drand."""
+        self.etiqueta(pai, t("web_drand_anunciado")).pack(fill="x", padx=16, pady=(8, 0))
+        self.app._entrada(pai, self.v_anunciado, placeholder_text="2027-01-02 21:00", width=220).pack(anchor="w", padx=16)
+        self.etiqueta(pai, t("web_drand_dica"), wraplength=560).pack(fill="x", padx=16, pady=(4, 0))
+
     def _drand(self) -> None:
         """A aleatoriedade pública do drand (a mesma que o site vai buscar): numa thread, para não prender a janela."""
+        try:
+            ronda = sorteio.ronda_anunciada(self.v_anunciado.get())
+        except (ValueError, OverflowError, OSError):
+            self.l_estado.configure(text=t("web_drand_invalida"), text_color=C["aviso"])
+            return
+        if ronda is not None and sorteio.hora_da_ronda(ronda) > time.time():
+            quando = time.strftime("%Y-%m-%d %H:%M:%S %Z", time.localtime(sorteio.hora_da_ronda(ronda)))
+            self.l_estado.configure(text=t("web_drand_ainda", quando=quando), text_color=C["aviso"])
+            return
+
         def trabalho() -> None:
             try:
-                with urllib.request.urlopen("https://api.drand.sh/public/latest", timeout=8) as r:  # noqa: S310
+                with urllib.request.urlopen(f"https://api.drand.sh/public/{ronda or 'latest'}", timeout=8) as r:  # noqa: S310
                     d = json.loads(r.read(4096))
+                if ronda and int(d["round"]) != ronda:
+                    raise ValueError
                 semente = f"drand:{int(d['round'])}:{str(d['randomness'])[:64]}"
                 self.after(0, lambda: self.winfo_exists() and self.v_semente.set(semente))
             except Exception:
@@ -799,6 +820,7 @@ class SorteioNomes(Janela):
     def __init__(self, app):
         super().__init__(app, t("tut_f_nomes_t"), 660, 700)
         self.v_quantos, self.v_semente, self.v_todas = tk.StringVar(value="1"), tk.StringVar(), tk.BooleanVar(value=False)
+        self.v_anunciado = tk.StringVar()
         self.lidos: list[str] = []
         self.numeros: list[str] = []                                                      # os nomes que saíram
         corpo = ctk.CTkScrollableFrame(self, fg_color="transparent")
@@ -818,6 +840,7 @@ class SorteioNomes(Janela):
         self.etiqueta(c, t("web_sorteio_semente")).pack(fill="x", padx=16)
         app._entrada(c, self.v_semente).pack(fill="x", padx=16)
         self.etiqueta(c, t("web_sorteio_semente_dica"), wraplength=560).pack(fill="x", padx=16, pady=(4, 0))
+        self._campo_anunciado(c)
         app._botao(c, t("web_sorteio_drand"), self._drand, width=220, height=34).pack(anchor="w", padx=16, pady=(8, 12))
         self.b_sortear = app._botao(corpo, t("web_sorteio_sortear"), self.sortear, True, height=42)
         self.b_sortear.pack(fill="x", padx=14, pady=(10, 0))
@@ -833,7 +856,7 @@ class SorteioNomes(Janela):
         for v in (self.v_quantos, self.v_semente):
             v.trace_add("write", lambda *_: self._limpar_resultado())
 
-    _drand = Sorteio._drand
+    _drand, _campo_anunciado = Sorteio._drand, Sorteio._campo_anunciado
 
     def _colada(self) -> None:
         if self.winfo_exists() and (lidos := sorteio_nomes.ler(self.colar.get("1.0", "end-1c"))) != self.lidos:

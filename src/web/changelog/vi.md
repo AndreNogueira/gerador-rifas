@@ -71,6 +71,7 @@ Bản tóm tắt đã dịch của `../CHANGELOG.md`: cùng các phiên bản, m
 - **Chia đội, ghép cặp và Secret Santa:** trong [bốc thăm](/sorteio), dán danh sách tên để chia đội, ghép cặp hoặc chơi Secret Santa với quy tắc ai không được bốc trúng ai. Mỗi người nhận liên kết riêng và tên không được gửi lên máy chủ của chúng tôi.
 - **Thiệp mời trên điện thoại và lịch:** ở [áp phích lễ hội](/cartaz), tải ảnh vuông hoặc ảnh dọc và tệp cho lịch Google, Apple hoặc Outlook.
 - **Tên trên từng vé:** mở bảng tính dạng CSV rồi chọn cột và vị trí: mỗi dòng là một vé. Tên dài tự thu nhỏ, bạn được báo khi thừa hoặc thiếu dòng, và danh sách không được lưu lại.
+- Khi quay thưởng, nay bạn có thể lấy đúng giờ hoặc vòng drand đã công bố, và kết quả hiện vòng cùng thời gian.
 
 ### Đã cải thiện
 - **Hướng dẫn và Trợ giúp hợp nhất** thành một mục.

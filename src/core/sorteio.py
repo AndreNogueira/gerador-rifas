@@ -14,12 +14,36 @@ A honestidade do sorteio depende da semente: tem de ser uma coisa que ninguem co
 from __future__ import annotations
 
 import hashlib
+from datetime import datetime
 
 MAX_NUMEROS = 1_000_000
 MAX_QUANTOS = 100
 MAX_SEMENTE = 200
 MAX_PREMIOS = 20
 _DOIS64 = 1 << 64
+# a cadeia por omissao do drand (`/public/latest`): ronda 1 em DRAND_GENESE e uma a cada DRAND_PERIODO segundos (espelhado em drand.ts)
+DRAND_GENESE = 1_595_431_050
+DRAND_PERIODO = 30
+
+
+def ronda_do_drand(momento: float) -> int:
+    """A primeira ronda publicada a partir de `momento` (segundos Unix): antes da hora anunciada ninguem a podia conhecer."""
+    return max(1, -int(-(momento - DRAND_GENESE) // DRAND_PERIODO) + 1)
+
+
+def hora_da_ronda(ronda: int) -> int:
+    return DRAND_GENESE + (ronda - 1) * DRAND_PERIODO
+
+
+def ronda_anunciada(anunciado: str) -> int | None:
+    """#615: o que a pessoa anunciou, num so campo: um numero de ronda ou «AAAA-MM-DD HH:MM» (hora deste computador). Vazio: None
+    (a ronda mais recente). ValueError se nao for nenhum dos dois."""
+    texto = anunciado.strip()
+    if not texto:
+        return None
+    if texto.isdigit() and len(texto) <= 12 and int(texto) > 0:
+        return int(texto)
+    return ronda_do_drand(datetime.strptime(texto, "%Y-%m-%d %H:%M").timestamp())
 
 
 def _abaixo_de(m: int, semente: bytes, contador: int) -> int:

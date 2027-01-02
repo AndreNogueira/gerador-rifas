@@ -71,6 +71,7 @@ Resumen traducido de `../CHANGELOG.md`: mismas versiones, secciones y puntos, m�
 - **Equipos, parejas y amigo invisible:** en el [sorteo](/sorteio), pegue los nombres y forme equipos o parejas, o haga el amigo invisible con reglas sobre a quién no le puede tocar quién. Cada persona recibe su enlace y los nombres no van a nuestro servidor.
 - **Invitación para el móvil y calendario:** en el [cartel de la fiesta](/cartaz), descargue una imagen cuadrada o vertical y un archivo para el calendario de Google, Apple u Outlook.
 - **Un nombre en cada boleto:** abra una hoja de cálculo en CSV y elija la columna y la posición: cada fila da un boleto. Los nombres largos se encogen, se avisa de las filas de más o de menos y la lista no se guarda.
+- En el sorteo, quien anunció una hora o una ronda de drand ya puede pedir exactamente esa, y el resultado muestra la ronda y la hora.
 
 ### Mejorado
 - **Tutorial y Ayuda unificados** en una sola sección.
