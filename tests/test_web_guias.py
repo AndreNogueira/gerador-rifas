@@ -2,6 +2,7 @@
 import html
 import io
 import re
+from pathlib import Path
 
 import pytest
 
@@ -258,3 +259,9 @@ def test_o_que_o_guia_das_graficas_afirma_e_o_que_o_gerador_faz():
     passos = [p["texto"] for p in guias.guia("graficas", "pt")["passos"]]
     assert config.max_numeros() == 30_000 and "30 000" in passos[0]
     assert ", ".join(["A4", "A3", "A5", "Letter"]) + " ou Legal" in passos[3] and set(core.motor.PAPEIS) == {"A4", "A3", "A5", "Letter", "Legal"}
+
+
+def test_os_guias_nao_ensinam_prefixos_com_algarismos():
+    """#536: o gerador recusa algarismos no prefixo; um exemplo como «5A-» bloqueava quem seguisse o guia."""
+    for ficheiro in Path(__file__).resolve().parent.parent.joinpath("src/web/guias").glob("*.py"):
+        assert not re.findall(r"(?<![A-Za-z0-9])\d+[A-Z]-", ficheiro.read_text(encoding="utf-8")), ficheiro.name

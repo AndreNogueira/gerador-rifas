@@ -107,7 +107,7 @@ ARTIGOS = {
                 "Il numero della licenza è facoltativo e viene stampato in piccolo. Il sito non lo verifica: chiedi all'autorità locale che cosa deve riportare il biglietto.",
             ]},
             {"titulo": "Quanti biglietti per foglio", "paragrafos": [
-                "In {t:web_galeria_tamanho} ci sono tre scelte. Con 5 per foglio A4 ogni biglietto misura circa 189 per 54 mm, comodo per scrivere il nome sulla matrice. Con 8 sono circa 98 per 70 mm e con 10 circa 98 per 56 mm, il che fa risparmiare carta.",
+                "In {t:web_galeria_tamanho} ci sono tre scelte. Con 5 per foglio A4 ogni biglietto misura circa 189 per 54 mm, comodo per scrivere nome e telefono sul biglietto. Con 8 sono circa 98 per 70 mm e con 10 circa 98 per 56 mm, il che fa risparmiare carta.",
                 "Per 500 biglietti: a 5 per foglio sono 100 fogli, a 8 sono 63 e a 10 sono 50. In una lotteria piccola la differenza è poca; in una grande vale la pena pensarci.",
                 "Un dettaglio se scegli 8 per foglio: il massimo di numeri per file deve essere un multiplo di 8, e il valore abituale, 300, non lo è. Il sito lo segnala e propone 296.",
             ]},

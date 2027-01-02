@@ -107,7 +107,7 @@ ARTIGOS = {
                 "Số giấy phép là tùy chọn và được in nhỏ. Trang web không kiểm tra số đó: hãy hỏi người cấp giấy phép xem vé phải ghi những gì.",
             ]},
             {"titulo": "Số vé trên mỗi tờ", "paragrafos": [
-                "{t:web_galeria_tamanho} có ba lựa chọn. Với 5 vé trên một tờ A4, mỗi vé khoảng 189 x 54 mm, đủ thoải mái để viết tên lên cuống. Với 8 vé, khoảng 98 x 70 mm, và với 10 vé, khoảng 98 x 56 mm, giúp tiết kiệm giấy hơn.",
+                "{t:web_galeria_tamanho} có ba lựa chọn. Với 5 vé trên một tờ A4, mỗi vé khoảng 189 x 54 mm, đủ thoải mái để viết tên và số điện thoại lên vé. Với 8 vé, khoảng 98 x 70 mm, và với 10 vé, khoảng 98 x 56 mm, giúp tiết kiệm giấy hơn.",
                 "Tính cho 500 vé: 5 vé mỗi tờ thì 100 tờ, 8 vé thì 63 tờ, và 10 vé thì 50 tờ. Với đợt bốc thăm nhỏ, chênh lệch không đáng kể; với đợt lớn, bạn nên cân nhắc.",
                 "Một chi tiết khi chọn 8 vé mỗi tờ: số tối đa trong mỗi tệp phải là bội số của 8, còn giá trị thường dùng là 300 thì không phải. Trang web sẽ cảnh báo và gợi ý 296.",
             ]},

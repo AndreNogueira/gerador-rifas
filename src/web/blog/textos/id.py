@@ -107,7 +107,7 @@ ARTIGOS = {
                 "Nomor izin bersifat opsional dan dicetak kecil. Situs tidak memeriksanya: tanyakan kepada pemerintah setempat apa yang harus tercantum pada tiket.",
             ]},
             {"titulo": "Berapa tiket per lembar", "paragrafos": [
-                "Di {t:web_galeria_tamanho} ada tiga pilihan. Dengan 5 per lembar A4, setiap tiket berukuran sekitar 189 × 54 mm, cukup lega untuk menulis nama di potongan. Dengan 8, ukurannya sekitar 98 × 70 mm, dan dengan 10 sekitar 98 × 56 mm, sehingga lebih hemat kertas.",
+                "Di {t:web_galeria_tamanho} ada tiga pilihan. Dengan 5 per lembar A4, setiap tiket berukuran sekitar 189 × 54 mm, cukup lega untuk menulis nama dan nomor telepon di tiket. Dengan 8, ukurannya sekitar 98 × 70 mm, dan dengan 10 sekitar 98 × 56 mm, sehingga lebih hemat kertas.",
                 "Untuk 500 tiket: 5 per lembar menghasilkan 100 lembar, 8 per lembar 63 lembar, dan 10 per lembar 50 lembar. Untuk undian kecil, perbedaannya tidak terlalu berarti; untuk undian besar, perlu dipertimbangkan.",
                 "Satu hal jika Anda memilih 8 per lembar: jumlah nomor maksimum per berkas harus kelipatan 8, dan nilai yang biasa dipakai, 300, bukan kelipatan 8. Situs akan memperingatkan dan menyarankan 296.",
             ]},
