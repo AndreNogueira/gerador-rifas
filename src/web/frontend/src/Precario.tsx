@@ -422,7 +422,8 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
         setErroDoCatalogo("");
         let guardado: unknown = null;
         try {
-          guardado = JSON.parse(localStorage.getItem(CHAVE) ?? "null");
+          // primeiro o deste separador: outro separador aberto não troca o que aqui se escreveu (#535)
+          guardado = JSON.parse(sessionStorage.getItem(CHAVE) ?? localStorage.getItem(CHAVE) ?? "null");
         } catch {
           /* sem armazenamento ou rascunho estragado */
         }
@@ -491,7 +492,9 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
   useEffect(() => {
     if (!e || !catalogo.current) return;
     try {
-      localStorage.setItem(CHAVE, JSON.stringify(paraGuardar(catalogo.current, e)));
+      const rascunho = JSON.stringify(paraGuardar(catalogo.current, e));
+      sessionStorage.setItem(CHAVE, rascunho); // o deste separador
+      localStorage.setItem(CHAVE, rascunho); // e o último, para a próxima visita
     } catch {
       /* sem armazenamento */
     }

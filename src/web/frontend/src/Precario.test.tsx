@@ -272,6 +272,20 @@ describe("partilhar por ligação", () => {
     expect(screen.queryByTestId("precario-ligacao-aviso")).toBeNull();
   });
 
+  it("o que outro separador grava não troca o deste ao recarregar (#535)", async () => {
+    abrir();
+    await userEvent.type(await screen.findByTestId("precario-preco-agua"), "7");
+    await waitFor(() => expect(localStorage.getItem("rifas.precario")).toContain('"7"'));
+    // o outro separador grava por cima, na chave partilhada
+    localStorage.setItem(
+      "rifas.precario",
+      (localStorage.getItem("rifas.precario") as string).replace('"7"', '"1"'),
+    );
+    cleanup();
+    abrir();
+    await waitFor(() => expect(screen.getByTestId("precario-preco-agua")).toHaveValue("7"));
+  });
+
   it("a ligação copiada some quando o preçário muda, e «Recomeçar» limpa o preço da categoria (#529)", async () => {
     servidor.partilhaEditor = true;
     abrir();
