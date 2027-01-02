@@ -120,14 +120,15 @@ describe("o menu «hambúrguer» no cabeçalho", () => {
     const botao = await screen.findByTestId("nav-burger");
     expect(botao).toHaveAttribute("aria-label", "Menu");
     expect(botao).toHaveAttribute("aria-expanded", "false");
-    expect(screen.getByTestId("nav-criar")).toBeInTheDocument(); // «Criar» é dos últimos a sair
+    // «Criar» e «Partilhar» são dos últimos a sair
+    expect(screen.getByTestId("nav-criar")).toBeInTheDocument();
+    expect(screen.getByTestId("partilhar-abrir-topo")).toBeInTheDocument();
     for (const id of [
       "nav-comentarios",
       "nav-reportar-problema",
       "nav-aprender",
       "nav-ferramentas",
       "nav-sobre",
-      "partilhar-abrir-topo",
       "lingua",
       "visual",
       "tema",
