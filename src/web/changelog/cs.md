@@ -71,6 +71,7 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Týmy, dvojice a tajný Ježíšek:** v [losování](/sorteio) vložte jména a vytvořte týmy nebo dvojice, nebo uspořádejte tajného Ježíška s pravidly, kdo si koho nesmí vylosovat. Každý dostane svůj odkaz a jména nejdou na náš server.
 - **Pozvánka do mobilu a kalendář:** u [plakátu na oslavu](/cartaz) si stáhněte čtvercový obrázek nebo obrázek na výšku a soubor do kalendáře Google, Apple nebo Outlook.
 - **Jméno na každém losu:** otevřete tabulku v CSV a vyberte sloupec a umístění: každý řádek je jeden los. Dlouhá jména se zmenší, na přebývající nebo chybějící řádky vás upozorníme a seznam se neukládá.
+- Při losování lze nyní vyžádat přesně oznámený čas nebo kolo drand a výsledek ukáže kolo i čas.
 
 ### Vylepšeno
 - **Tutoriál a Nápověda sloučeny** do jedné sekce.

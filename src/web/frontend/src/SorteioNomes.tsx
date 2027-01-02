@@ -1,6 +1,6 @@
 import { type ReactNode, useEffect, useMemo, useRef, useState } from "react";
+import { AvisoDrand, RondasDoCodigo, useDrandAnunciado } from "./DrandAnunciado";
 import { useDialogos } from "./dialogos";
-import { codigoDoDrand } from "./drand";
 import { localeDe, useI18n } from "./i18n";
 import { legivel, type ProvaDaLista } from "./listaSorteio";
 import {
@@ -184,13 +184,14 @@ export function SorteioNomes({ escolha }: { escolha: ReactNode }) {
     window.history.replaceState(null, "", window.location.pathname);
   };
 
+  const drand = useDrandAnunciado();
   const usarDrand = async () => {
     try {
-      const novo = await codigoDoDrand();
+      const novo = await drand.obter();
       limpar();
       setCodigo(novo);
-    } catch {
-      aviso(t("web_sorteio_drand_erro"), "aviso");
+    } catch (x) {
+      aviso(x instanceof AvisoDrand ? x.message : t("web_sorteio_drand_erro"), "aviso");
     }
   };
 
@@ -317,6 +318,7 @@ export function SorteioNomes({ escolha }: { escolha: ReactNode }) {
             <p className="suave dica" id="dica-drand">
               {t("web_sorteio_drand_aviso")}
             </p>
+            {drand.campos}
             <div className="botoes">
               <button
                 type="button"
@@ -414,6 +416,7 @@ export function SorteioNomes({ escolha }: { escolha: ReactNode }) {
                     <li key={i}>{nome}</li>
                   ))}
                 </ol>
+                <RondasDoCodigo codigos={[codigo]} />
               </div>
             )}
           </div>

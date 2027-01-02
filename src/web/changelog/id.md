@@ -71,6 +71,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Tim, pasangan, dan Secret Santa:** di [undian](/sorteio), tempel nama lalu bentuk tim atau pasangan, atau adakan Secret Santa dengan aturan siapa tidak boleh mendapat siapa. Tiap orang menerima tautannya sendiri dan nama tidak dikirim ke server kami.
 - **Undangan ponsel dan kalender:** di [poster acara](/cartaz), unduh gambar persegi atau vertikal serta berkas untuk kalender Google, Apple, atau Outlook.
 - **Nama di setiap tiket:** buka lembar kerja dalam format CSV, lalu pilih kolom dan posisinya: setiap baris menjadi satu tiket. Nama panjang mengecil, baris yang lebih atau kurang diberitahukan, dan daftarnya tidak disimpan.
+- Dalam undian, kini Anda bisa meminta tepat waktu atau ronde drand yang diumumkan, dan hasilnya menampilkan ronde serta waktunya.
 
 ### Ditingkatkan
 - **Tutorial dan Bantuan disatukan** menjadi satu bagian.

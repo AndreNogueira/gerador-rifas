@@ -530,6 +530,12 @@ ok(s.sortear() == esperado and 13 not in esperado, f"sorteio igual a referencia 
 foto(s, "sorteio.png")
 s.v_semente.set("")
 ok(s.sortear() is None and "200" in s.l_estado.cget("text"), "sem semente mostra o erro")
+# #615: a ronda ou a hora anunciada: o que está mal ou ainda não saiu diz-se na janela, sem ir à rede
+for anunciado, chave in (("amanhã", "web_drand_invalida"), ("2099-01-01 10:00", "web_drand_ainda")):
+    s.v_anunciado.set(anunciado)
+    s._drand()
+    ok(s.l_estado.cget("text").startswith(i18n.t(chave, quando="")[:20]) and s.v_semente.get() == "", f"drand anunciado «{anunciado}»")
+s.v_anunciado.set("")
 # #500: só entre os números de uma lista
 from core import sorteio_lista
 s.v_semente.set("lotaria-2026-12-22"); s.v_quantos.set("2")

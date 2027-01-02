@@ -71,6 +71,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Teams, pairs and Secret Santa:** in the [draw](/sorteio), paste the names and make teams or pairs, or run a Secret Santa with rules about who must not draw whom. Each person gets their own link, and the names are not sent to our server.
 - **Phone invitation and calendar:** on the [party poster](/cartaz), download a square or vertical image and a file for Google, Apple or Outlook calendars.
 - **A name on each ticket:** open a spreadsheet as CSV and choose the column and the position: each row makes one ticket. Long names shrink, you are told about rows left over or missing, and the list is not stored.
+- In the draw, if you announced a drand time or round you can now request exactly that one, and the result shows the round and time.
 
 ### Improved
 - **Tutorial and Help unified** into one section.

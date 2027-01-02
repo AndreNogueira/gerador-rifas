@@ -71,6 +71,7 @@ Riassunto tradotto di `../CHANGELOG.md`: stesse versioni, sezioni e punti, più 
 - **Squadre, coppie e Babbo Natale segreto:** nel [sorteggio](/sorteio), incolla i nomi e forma squadre o coppie, oppure fai il Babbo Natale segreto con regole su chi non deve capitare a chi. Ognuno riceve il suo link e i nomi non vanno sul nostro server.
 - **Invito per il telefono e calendario:** nel [cartellone della festa](/cartaz), scarica un'immagine quadrata o verticale e un file per il calendario di Google, Apple o Outlook.
 - **Un nome su ogni biglietto:** apra un foglio di calcolo in CSV e scelga la colonna e la posizione: ogni riga dà un biglietto. I nomi lunghi si rimpiccioliscono, le righe in più o in meno vengono segnalate e l'elenco non viene conservato.
+- Nell’estrazione, chi ha annunciato un orario o un round di drand può ora chiedere proprio quello, e il risultato mostra round e ora.
 
 ### Migliorato
 - **Tutorial e Aiuto unificati** in un’unica sezione.

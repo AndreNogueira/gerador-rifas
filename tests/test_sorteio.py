@@ -1,6 +1,7 @@
 """M7: o sorteio verificavel (referencia em Python; o do browser tem os mesmos vetores em src/sorteio.test.ts)."""
 import hashlib
 from collections import Counter
+from datetime import datetime
 
 import pytest
 
@@ -107,3 +108,20 @@ def test_sortear_premios_o_segundo_premio_exclui_o_primeiro():
 def test_sortear_premios_dados_que_nao_servem_sao_um_erro(args):
     with pytest.raises(ValueError):
         sorteio.sortear_premios(*args)
+
+
+# #615: a ronda anunciada (os mesmos casos em src/web/frontend/src/drand.test.ts)
+@pytest.mark.parametrize("momento,ronda", [(1595431050, 1), (1595431051, 2), (1595431080, 2), (1595431081, 3), (1798923600, 6783086), (0, 1)])
+def test_ronda_do_drand_e_a_primeira_publicada_a_partir_da_hora(momento, ronda):
+    assert sorteio.ronda_do_drand(momento) == ronda
+    assert sorteio.hora_da_ronda(ronda) >= momento
+
+
+def test_ronda_anunciada_aceita_numero_ou_data_e_hora():
+    assert sorteio.ronda_anunciada("  ") is None
+    assert sorteio.ronda_anunciada("12345") == 12345
+    local = datetime(2027, 1, 2, 21, 0).timestamp()
+    assert sorteio.ronda_anunciada("2027-01-02 21:00") == sorteio.ronda_do_drand(local)
+    for mau in ("0", "amanhã", "2027-13-01 10:00"):
+        with pytest.raises(ValueError):
+            sorteio.ronda_anunciada(mau)

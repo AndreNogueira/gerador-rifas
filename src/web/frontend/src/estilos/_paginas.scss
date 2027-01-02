@@ -1926,3 +1926,14 @@ body:has(.incorporado)::before {
     }
   }
 }
+
+// #615: a hora ou a ronda anunciada, junto do botão do drand
+.drand-anunciado {
+  margin-bottom: 10px;
+
+  summary {
+    cursor: pointer;
+    padding: 10px 0; // alvo de toque no telemóvel
+    font-weight: 600;
+  }
+}

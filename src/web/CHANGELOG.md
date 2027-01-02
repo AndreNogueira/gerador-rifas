@@ -73,6 +73,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Equipas, pares e amigo secreto:** no [sorteio](/sorteio), cole os nomes e forme equipas ou pares, ou faça o amigo secreto com regras de quem não pode calhar a quem. Cada pessoa recebe a sua ligação, e os nomes não vão para o nosso servidor.
 - **Convite para o telemóvel e agenda:** no [cartaz da festa](/cartaz), descarregue uma imagem quadrada ou vertical e um ficheiro para a agenda do Google, da Apple ou do Outlook.
 - **Um nome em cada bilhete:** abra uma folha de cálculo em CSV e escolha a coluna e a posição: cada linha dá um bilhete. Os nomes compridos encolhem, as linhas a mais ou a menos são avisadas e a lista não é guardada.
+- No sorteio, quem anunciou uma hora ou uma ronda do drand pode agora pedir exatamente essa, e o resultado mostra a ronda e a hora.
 
 ### Melhorado
 - **Tutorial e Ajuda unificados** numa só secção coerente, mais fácil de navegar.
