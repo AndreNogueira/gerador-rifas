@@ -637,7 +637,13 @@ export function Admin() {
                 />
               </Grafico>
             </div>
-            <div className="tabela-rolavel">
+            <section
+              className="tabela-rolavel"
+              // com o teclado também se desloca (#542): o Safari não dá foco sozinho a uma zona rolável
+              // biome-ignore lint/a11y/noNoninteractiveTabindex: zona rolável
+              tabIndex={0}
+              aria-label="Pedidos por tipo"
+            >
               <table data-testid="admin-tabela-pedidos">
                 <caption className="so-leitores">Pedidos por tipo</caption>
                 <thead>
@@ -675,7 +681,7 @@ export function Admin() {
                   )}
                 </tbody>
               </table>
-            </div>
+            </section>
             <p className="explica">
               Os tempos são aproximados (agrupados em escalões: 5, 10, 25, 50, 100, 250 ms… 10 s). «Típico» é
               o p50 e «Pior» o mais lento medido.
