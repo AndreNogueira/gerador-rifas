@@ -280,6 +280,11 @@ button,
     box-shadow: none;
   }
 }
+// não faz nada agora, mas continua a poder ter o foco do teclado (#543)
+button[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
 // o pedido deste botão está a correr (`useUmPedidoPorBotao`): uma barra em baixo, por cima do botão, para a largura não mudar
 button[aria-busy="true"] {
   position: relative;
