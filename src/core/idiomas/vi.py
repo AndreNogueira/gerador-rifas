@@ -186,6 +186,7 @@ T = {
     "err_prefixo": "Tiền tố chỉ được chứa chữ cái, dấu cách, dấu chấm, dấu gạch ngang hoặc dấu gạch chéo (tối đa {max} ký tự, không có chữ số). Với nhiều sê-ri, hãy ngăn cách bằng dấu phẩy (tối đa {series}). Các sê-ri phải khác nhau (A và a được tính là một).",
     "err_sufixo": "Hậu tố chỉ được chứa chữ cái, dấu cách, dấu chấm, dấu gạch ngang hoặc dấu gạch chéo (tối đa {max} ký tự, không có chữ số).",
     "err_passo": "“Bước số”: nhập một số nguyên từ 1 đến {max}.",
+    "err_calendario_incompleta": 'Hoạt động {n} cần có tên và ít nhất một ngày được tính.',
     "err_saltar": "“Bỏ qua”: viết các số hoặc khoảng số ngăn cách bằng dấu phẩy, ví dụ 13, 100-110 (tối đa 50).",
     "err_template_pagina": "Trang mẫu bị xoay hoặc cắt xén theo cách chúng tôi không dùng được, hoặc phần cắt xén che mất các số mẫu. Hãy xuất lại PDF không xoay, không cắt xén (trong Canva: “PDF bản in”, không có dấu xén).",
     "web_prefixos": "Tiền tố hoặc sê-ri",

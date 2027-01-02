@@ -329,11 +329,12 @@ def validar(c: Calendario) -> None:
         precario._texto_ok(t, m)
     if not isinstance(c.atividades, tuple) or not 1 <= len(c.atividades) <= MAX_ATIVIDADES:
         raise ErroRifas("err_calendario_atividades", max=MAX_ATIVIDADES)
-    for a in c.atividades:
+    for n, a in enumerate(c.atividades, 1):
+        if isinstance(a, Atividade) and isinstance(a.nome, str) and isinstance(a.dias, tuple) and (
+                not a.nome.strip() or not a.dias or any(isinstance(i, int) and 0 <= i < len(c.dias) and not c.dias[i].conta for i in a.dias)):
+            raise ErroRifas("err_calendario_incompleta", n=n)                # diz qual está por completar (#527)
         if (not isinstance(a, Atividade) or not isinstance(a.nome, str) or not a.nome.strip() or not isinstance(a.dias, tuple) or not a.dias
                 or len(set(a.dias)) != len(a.dias) or any(isinstance(i, bool) or not isinstance(i, int) or not 0 <= i < len(c.dias) for i in a.dias)):
-            raise ErroRifas("err_calendario_atividades", max=MAX_ATIVIDADES)
-        if any(not c.dias[i].conta for i in a.dias):                        # um dia que não conta (feriado) não tem atividades
             raise ErroRifas("err_calendario_atividades", max=MAX_ATIVIDADES)
         precario._texto_ok(a.nome, MAX_NOME)
         precario._texto_ok(a.local, MAX_LOCAL)

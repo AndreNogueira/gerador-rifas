@@ -186,6 +186,7 @@ T = {
     "err_prefixo": "El prefix només pot tenir lletres, espais, punt, guionet o barra (fins a {max} caràcters, sense xifres). Per a diverses sèries, separeu-les amb comes (com a màxim {series}). Les sèries han de ser diferents entre elles (A i a compten com la mateixa).",
     "err_sufixo": "El sufix només pot tenir lletres, espais, punt, guionet o barra (fins a {max} caràcters, sense xifres).",
     "err_passo": "«De quant en quant»: escriviu un nombre enter de l'1 al {max}.",
+    "err_calendario_incompleta": 'L’activitat {n} necessita un nom i almenys un dia que compti.',
     "err_saltar": "«Omet»: escriviu números o intervals separats per comes, per exemple 13, 100-110 (com a màxim 50).",
     "err_template_pagina": "La pàgina de la plantilla està girada o retallada d'una manera que no podem fer servir, o el retall amaga números d'exemple. Torneu a exportar el PDF sense rotació ni retall (al Canva: «PDF per imprimir», sense marques de tall).",
     "web_prefixos": "Prefix o sèries",

@@ -156,7 +156,8 @@ export function CalendarioAtividades() {
           inicio: "",
           fim: "",
           local: "",
-          dias: [0],
+          // o primeiro dia que conta: num feriado ficava marcada e sem se poder desmarcar (#527)
+          dias: x.dias.some((d) => d.conta) ? [x.dias.findIndex((d) => d.conta)] : [],
           destaque: false,
           periodo: "",
         },
@@ -396,7 +397,7 @@ export function CalendarioAtividades() {
                           type="checkbox"
                           data-testid={`calendario-atividade-${i}-dia-${k}`}
                           checked={a.dias.includes(k)}
-                          disabled={!d.conta}
+                          disabled={!d.conta && !a.dias.includes(k)}
                           onChange={(ev) =>
                             mudarAtividade(i, {
                               dias: ev.target.checked

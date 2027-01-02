@@ -271,7 +271,7 @@ def test_calendario_da_janela_windows_o_mesmo_dicionario_do_site():
     d["atividades"].append({"nome": "Sem dia", "inicio": "10:00", "fim": "", "local": "", "dias": [], "destaque": False})
     with pytest.raises(core.ErroRifas) as e:
         ca.validar(ca.de_dict(d, "pt"))
-    assert e.value.chave == "err_calendario_atividades"
+    assert e.value.chave == "err_calendario_incompleta" and e.value.params["n"] == len(d["atividades"])          # diz qual é (#527)
 
 
 def test_calendario_da_janela_windows_tem_periodo_e_dia_que_nao_conta():
