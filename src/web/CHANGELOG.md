@@ -181,6 +181,7 @@ Formato (para quem o edita): `## <versão> — <data>`, depois secções `### No
 - **Imagens no cartaz e no editor:** a mensagem de uma imagem recusada diz o limite certo, e o editor nunca passa das 5 imagens.
 - **Preçário na app Windows (próxima versão):** abrir um ficheiro ou escolher outra ocasião já não apaga o trabalho sem perguntar.
 - **Textos:** corrigidos o português do Brasil, as senhas de levantamento em russo, polaco e ucraniano e o que o tutorial diz da sangria.
+- **Acessibilidade e aspeto:** melhor contraste em alguns temas, opções mais fáceis de tocar no telemóvel, leitor de ecrã e teclado mais bem tratados, e a página já não anda para o lado com nomes compridos nos comentários nem no Safari.
 
 ## 3.104.0 — 2026-12-04
 

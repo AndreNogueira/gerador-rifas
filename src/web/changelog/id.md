@@ -179,6 +179,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Gambar di poster dan editor:** pesan untuk gambar yang ditolak menyebutkan batas yang benar, dan editor tidak pernah melebihi 5 gambar.
 - **Daftar harga di aplikasi Windows (versi berikutnya):** membuka berkas atau memilih acara lain tidak lagi menghapus pekerjaan tanpa bertanya.
 - **Teks:** bahasa Portugis Brasil, label pengambilan dalam bahasa Rusia, Polandia, dan Ukraina, serta penjelasan tutorial tentang bleed telah diperbaiki.
+- **Aksesibilitas dan tampilan:** kontras lebih baik di beberapa tema, pilihan lebih mudah diketuk di ponsel, dukungan pembaca layar dan keyboard lebih baik, dan halaman tidak lagi bergeser ke samping karena nama panjang di komentar atau di Safari.
 
 ## 3.104.0 — 2026-12-04
 

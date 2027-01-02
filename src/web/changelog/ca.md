@@ -179,6 +179,7 @@ Resum traduït de `../CHANGELOG.md`: les mateixes versions, seccions i punts, m�
 - **Imatges al cartell i a l’editor:** el missatge d’una imatge rebutjada diu el límit correcte, i l’editor no passa mai de 5 imatges.
 - **Llista de preus a l’app de Windows (pròxima versió):** obrir un fitxer o triar una altra ocasió ja no esborra la feina sense preguntar.
 - **Textos:** corregits el portuguès del Brasil, les etiquetes de recollida en rus, polonès i ucraïnès i el que diu el tutorial sobre el sagnat.
+- **Accessibilitat i aspecte:** més contrast en alguns temes, opcions més fàcils de tocar al mòbil, millor ús amb lector de pantalla i teclat, i la pàgina ja no es desplaça de costat amb noms llargs als comentaris ni al Safari.
 
 ## 3.104.0 — 2026-12-04
 
