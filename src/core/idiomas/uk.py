@@ -629,7 +629,7 @@ T = {
     "web_precario_pesquisar": "Шукати позиції…",
     "web_precario_meu_artigo": "Додати свою позицію",
     "web_precario_nome_artigo": "Назва позиції",
-    "web_precario_escolhidos": "Ціни ({n} позицій)",
+    "web_precario_escolhidos": "Ціни (позицій: {n})",
     "web_precario_preco": "Ціна",
     "web_precario_tirar": "Прибрати",
     "web_precario_dica_preco": "Без ціни лишається риска, щоб вписати від руки.",
