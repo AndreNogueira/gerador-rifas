@@ -182,6 +182,7 @@ Vertaalde samenvatting van `../CHANGELOG.md`: dezelfde versies, onderdelen en pu
 - **Toegankelijkheid en uiterlijk:** beter contrast in sommige thema's, opties die op de telefoon makkelijker aan te tikken zijn, betere ondersteuning voor schermlezer en toetsenbord, en de pagina schuift niet meer opzij bij lange namen in de reacties of in Safari.
 - **Generator en QR:** foutmeldingen noemen de juiste grens, u wordt gewaarschuwd als de naam van de loterij letters verliest op de QR-pagina, een aangepaste code lijkt niet meer bevestigd, de galerij zegt hoeveel pdf's u krijgt en het voorbeeld wordt vernieuwd als u een sjabloon opnieuw laadt.
 - **Gedownloade bestanden:** de naam is in de taal van de site.
+- **Prijslijst, kalender en editor:** met twee maten overlapt niets meer, tijden en labels zijn beter leesbaar, in het Hindi openen de pagina's zonder fout, een nieuwe activiteit begint op een dag die meetelt, elk tabblad bewaart zijn eigen prijslijst, de oude link verdwijnt na een wijziging en in de editor kunt u breedte, hoogte en tekengrootte intypen.
 
 ## 3.104.0 — 2026-12-04
 

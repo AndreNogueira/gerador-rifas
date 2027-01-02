@@ -182,6 +182,7 @@ Ringkasan terjemahan dari `../CHANGELOG.md`: versi, bagian dan butir yang sama, 
 - **Aksesibilitas dan tampilan:** kontras lebih baik di beberapa tema, pilihan lebih mudah diketuk di ponsel, dukungan pembaca layar dan keyboard lebih baik, dan halaman tidak lagi bergeser ke samping karena nama panjang di komentar atau di Safari.
 - **Generator dan QR:** pesan galat menyebut batas yang benar, ada peringatan saat nama undian kehilangan huruf di halaman QR, kode yang diubah tidak lagi tampak terkonfirmasi, galeri menyebut berapa PDF yang dihasilkan, dan pratinjau diperbarui saat templat dimuat ulang.
 - **Berkas unduhan:** namanya dalam bahasa situs.
+- **Daftar harga, jadwal, dan editor:** dengan dua ukuran tidak ada lagi yang tumpang tindih, jam dan label lebih mudah dibaca, dalam bahasa Hindi halaman terbuka tanpa galat, kegiatan baru dimulai pada hari yang dihitung, tiap tab menyimpan daftarnya sendiri, tautan lama tidak ditampilkan setelah ada perubahan, dan lebar, tinggi, serta ukuran huruf bisa diketik di editor.
 
 ## 3.104.0 — 2026-12-04
 

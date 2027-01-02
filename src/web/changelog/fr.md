@@ -182,6 +182,7 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Accessibilité et apparence :** meilleur contraste dans certains thèmes, options plus faciles à toucher sur téléphone, meilleure prise en charge du lecteur d’écran et du clavier, et la page ne défile plus de côté avec de longs noms dans les commentaires ni dans Safari.
 - **Générateur et QR :** les messages d’erreur indiquent la bonne limite, un avertissement signale quand le nom de la tombola perd des lettres sur la page du QR, un code modifié ne paraît plus confirmé, la galerie dit combien de PDF sortiront et l’aperçu se refait quand on recharge un modèle.
 - **Fichiers téléchargés :** le nom est dans la langue du site.
+- **Liste de prix, calendrier et éditeur :** avec deux tailles plus rien ne se chevauche, les heures et les libellés se lisent mieux, les pages s’ouvrent sans erreur en hindi, une nouvelle activité commence un jour qui compte, chaque onglet garde sa liste, l’ancien lien disparaît après un changement et on peut saisir la largeur, la hauteur et la taille du texte dans l’éditeur.
 
 ## 3.104.0 — 2026-12-04
 

@@ -186,6 +186,7 @@ T = {
     "err_prefixo": "Tiền tố chỉ được chứa chữ cái, dấu cách, dấu chấm, dấu gạch ngang hoặc dấu gạch chéo (tối đa {max} ký tự, không có chữ số). Với nhiều sê-ri, hãy ngăn cách bằng dấu phẩy (tối đa {series}). Các sê-ri phải khác nhau (A và a được tính là một).",
     "err_sufixo": "Hậu tố chỉ được chứa chữ cái, dấu cách, dấu chấm, dấu gạch ngang hoặc dấu gạch chéo (tối đa {max} ký tự, không có chữ số).",
     "err_passo": "“Bước số”: nhập một số nguyên từ 1 đến {max}.",
+    "err_calendario_incompleta": 'Hoạt động {n} cần có tên và ít nhất một ngày được tính.',
     "web_fich_entrega": 'Giao vé - {nome}',
     "web_fich_controlo": 'Đối soát - {nome}',
     "web_fich_ficha": 'Phiếu đặt in - {nome}',

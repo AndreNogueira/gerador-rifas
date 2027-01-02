@@ -186,6 +186,7 @@ T = {
     "err_prefixo": "Awalan hanya boleh berisi huruf, spasi, titik, tanda hubung atau garis miring (hingga {max} karakter, tanpa angka). Untuk beberapa seri, pisahkan dengan koma (paling banyak {series}). Setiap seri harus berbeda (A dan a dianggap sama).",
     "err_sufixo": "Akhiran hanya boleh berisi huruf, spasi, titik, tanda hubung atau garis miring (hingga {max} karakter, tanpa angka).",
     "err_passo": "“Selisih nomor”: tulis bilangan bulat dari 1 sampai {max}.",
+    "err_calendario_incompleta": 'Kegiatan {n} memerlukan nama dan setidaknya satu hari yang dihitung.',
     "web_fich_entrega": 'Serah terima - {nome}',
     "web_fich_controlo": 'Kontrol - {nome}',
     "web_fich_ficha": 'Pesanan cetak - {nome}',
