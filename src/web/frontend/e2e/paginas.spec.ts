@@ -349,9 +349,9 @@ test.describe("páginas, sorteio e PWA", () => {
     request,
   }) => {
     await page.goto("/");
-    await expect(page.getByTestId("nav-comentarios")).toBeVisible();
-    await expect(page.getByTestId("nav-reportar-problema")).toBeVisible();
-    await page.getByTestId("nav-comentarios").click();
+    await page.getByTestId("nav-burger").click();
+    await expect(page.getByTestId("burger-reportar")).toBeVisible();
+    await page.getByTestId("burger-comentarios").click();
     await page.getByTestId("comentarios-escrever").click();
     await page.getByTestId("opiniao-texto").fill("Comentário do teste e2e, muito útil.");
     await page.getByTestId("opiniao-enviar").click();

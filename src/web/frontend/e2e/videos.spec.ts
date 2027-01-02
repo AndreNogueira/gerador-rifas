@@ -1154,7 +1154,8 @@ const CENAS: Cena[] = [
     rodar: async (page, T, lg) => {
       await page.goto(lg === "pt" ? "/" : `/${lg}`);
       await legenda(page, T("Diga o que acha do gerador", "Tell us what you think of the generator"), 2200);
-      await clicar(page, page.getByTestId("nav-comentarios"));
+      await clicar(page, page.getByTestId("nav-burger"));
+      await clicar(page, page.getByTestId("burger-comentarios"));
       await expect(page.getByTestId("pagina-comentarios")).toBeVisible();
       await legenda(
         page,
@@ -1213,7 +1214,8 @@ const CENAS: Cena[] = [
       );
       await page.goto(lg === "pt" ? "/" : `/${lg}`);
       await legenda(page, T("Encontrou um erro?", "Found a bug?"), 2000);
-      await clicar(page, page.getByTestId("nav-reportar-problema"));
+      await clicar(page, page.getByTestId("nav-burger"));
+      await clicar(page, page.getByTestId("burger-reportar"));
       await expect(page.getByTestId("pagina-problema")).toBeVisible();
       await escrever(
         page,

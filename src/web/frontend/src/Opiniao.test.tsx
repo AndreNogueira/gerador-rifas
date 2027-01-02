@@ -37,10 +37,11 @@ describe("as páginas aparecem bem à vista", () => {
     );
   });
 
-  it("o cabeçalho tem os botões «Comentários» e «Reportar problema»", async () => {
+  it("o menu do cabeçalho tem «Comentários» e «Reportar problema» (#573)", async () => {
     abrir("/");
-    expect(await screen.findByTestId("nav-comentarios")).toHaveAttribute("href", "/comentarios");
-    expect(screen.getByTestId("nav-reportar-problema")).toHaveAttribute("href", "/reportar-problema");
+    await userEvent.click(await screen.findByTestId("nav-burger"));
+    expect(screen.getByTestId("burger-comentarios")).toHaveAttribute("href", "/comentarios");
+    expect(screen.getByTestId("burger-reportar")).toHaveAttribute("href", "/reportar-problema");
   });
 
   it("o título do separador segue a página", async () => {
@@ -237,7 +238,8 @@ describe("a página «Reportar problema»", () => {
 
   it("um relato de quem vinha de outra página do site indica essa página, sem parâmetros (#312)", async () => {
     abrir("/cartaz?x=1");
-    await userEvent.click(await screen.findByTestId("nav-reportar-problema"));
+    await userEvent.click(await screen.findByTestId("nav-burger"));
+    await userEvent.click(screen.getByTestId("burger-reportar"));
     await preencher();
     await userEvent.click(screen.getByTestId("problema-abrir"));
     await screen.findByTestId("problema-registado");

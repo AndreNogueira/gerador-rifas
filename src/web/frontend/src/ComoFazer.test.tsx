@@ -27,14 +27,12 @@ describe("o menu «Aprender» no cabeçalho (tutorial, vídeo e «como fazer» n
     expect(botao).toHaveTextContent("Aprender");
     expect(botao).toHaveAttribute("aria-expanded", "false");
     const nav = botao.closest("nav") as HTMLElement;
-    // o cabeçalho só tem os três grupos e as páginas soltas (com os comentários e o reportar problema)
+    // o cabeçalho só tem os três grupos e o «Acerca de»
     expect([...nav.querySelectorAll("a, button")].map((e) => e.getAttribute("data-testid"))).toEqual([
       "nav-criar",
       "nav-aprender",
       "nav-ferramentas",
       "nav-sobre",
-      "nav-comentarios",
-      "nav-reportar-problema",
     ]);
     expect(screen.queryByTestId("guia-rifas-para-escolas")).toBeNull();
     await userEvent.click(botao);

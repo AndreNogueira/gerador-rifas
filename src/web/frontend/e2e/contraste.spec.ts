@@ -311,7 +311,6 @@ async function contrasteDoFoco(page: Page, seletor: string) {
 const SOBRE_A_FAIXA = [
   ".topo .marca",
   "[data-testid=nav-aprender]",
-  "[data-testid=nav-comentarios]",
   "[data-testid=partilhar-abrir-topo]",
   "[data-testid=lingua]",
   "[data-testid=nav-burger]",

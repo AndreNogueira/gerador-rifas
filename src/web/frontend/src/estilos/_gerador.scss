@@ -132,6 +132,17 @@
     font-variant-numeric: tabular-nums;
   }
 }
+// as etiquetas numeradas são outra tarefa: fechadas, têm o aspeto de uma ligação, sem caixa (#573)
+.galeria.numeradas:not([open]) {
+  border-color: transparent;
+  background: transparent;
+  padding: 0;
+
+  > summary {
+    color: var(--destaque);
+    text-decoration: underline;
+  }
+}
 .galeria {
   // a mesma caixa (traço, raio, fundo) de «.carregar»: a galeria é uma alternativa com o MESMO peso visual ao PDF do Canva,
   // não um link secundário por baixo dele (ver `CartaoTemplate` em cartoes.tsx)
