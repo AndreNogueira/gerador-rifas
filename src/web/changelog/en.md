@@ -180,6 +180,8 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Price list in the Windows app (next version):** opening a file or choosing another occasion no longer erases your work without asking.
 - **Texts:** corrected the Brazilian Portuguese, the pick-up tickets in Russian, Polish and Ukrainian, and what the tutorial says about bleed.
 - **Accessibility and appearance:** better contrast in some themes, options that are easier to tap on phones, better screen reader and keyboard support, and the page no longer scrolls sideways with long names in comments or in Safari.
+- **Generator and QR:** error messages state the right limit, you are warned when the raffle name loses letters on the QR page, an altered code no longer looks confirmed, the gallery says how many PDFs you get and the preview refreshes when you reload a template.
+- **Downloaded files:** the name comes out in the site's language.
 
 ## 3.104.0 — 2026-12-04
 

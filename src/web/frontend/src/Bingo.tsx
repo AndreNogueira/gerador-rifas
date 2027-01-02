@@ -406,7 +406,7 @@ export function Bingo() {
     correr("pdf", async () => {
       try {
         mudar((e) => e); // guarda o código, mesmo que não se tenha mexido em nada: é o que confere estes cartões
-        guardarBlob(await api.bingoPdf(corpo), "bingo.pdf");
+        guardarBlob(await api.bingoPdf(corpo), `${t("web_fich_bingo")}.pdf`);
       } catch (x) {
         aviso(textoDoErro(x, t));
       }

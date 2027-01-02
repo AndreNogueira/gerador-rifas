@@ -11,7 +11,7 @@ from pathlib import Path
 
 from .i18n import t, traduzir
 from . import marca, moeda, series, verso as modulo_verso
-from .motor import ErroRifas, InfoTemplate, Trabalho, numeros_da_previa
+from .motor import ErroRifas, InfoTemplate, Trabalho, numeros_da_previa, MAX_DIGITOS
 
 
 @contextmanager
@@ -81,7 +81,7 @@ def rifas_por_pagina(disp, info: InfoTemplate | None) -> int:
 
 def resumo_do_pedido(tr: Trabalho, n: int, tem_template: bool, papel: str = "") -> tuple:
     """(texto, aviso) do resumo. `aviso` = True se o texto e um aviso (a interface pinta-o de outra cor).
-    Levanta ErroRifas (err_intervalo, err_max) - a interface mostra o erro como aviso.
+    Levanta ErroRifas (err_intervalo, err_saltar_tudo, err_digitos, err_max) - a interface mostra o erro como aviso.
     Nao chama core.validar (por isso, p.ex., inicio < 0 nao e recusado aqui).
     Sem contar de 1 em 1, diz tambem que numeros sao (`series.amostra`): o ultimo pode nao ser o que se escreveu em «Ate».
     `papel` (p.ex. "A4"): quando se conhece o formato de papel da folha (modo sem template), o resumo diz logo
@@ -93,7 +93,10 @@ def resumo_do_pedido(tr: Trabalho, n: int, tem_template: bool, papel: str = "") 
     por_serie = series.quantos(tr.inicio, tr.fim, tr.saltar, tr.passo)
     if por_serie < 1:
         with _no_campo("saltar"):
-            raise ErroRifas("err_intervalo")                           # os numeros a saltar comem o intervalo todo
+            raise ErroRifas("err_saltar_tudo")                         # os numeros a saltar comem o intervalo todo
+    if not 1 <= tr.digitos <= MAX_DIGITOS:
+        with _no_campo("digitos"):
+            raise ErroRifas("err_digitos", max=MAX_DIGITOS)            # avisa-se no resumo, e nao so ao gerar
     n_series = max(1, len(tr.prefixos))
     qtd = por_serie * n_series
     folhas = math.ceil(por_serie / n) * n_series

@@ -180,6 +180,8 @@ Résumé traduit de `../CHANGELOG.md` : mêmes versions, sections et points, plu
 - **Liste de prix dans l’application Windows (prochaine version) :** ouvrir un fichier ou choisir une autre occasion n’efface plus votre travail sans demander.
 - **Textes :** corrigés le portugais du Brésil, les étiquettes de retrait en russe, polonais et ukrainien, et ce que dit le tutoriel sur le fond perdu.
 - **Accessibilité et apparence :** meilleur contraste dans certains thèmes, options plus faciles à toucher sur téléphone, meilleure prise en charge du lecteur d’écran et du clavier, et la page ne défile plus de côté avec de longs noms dans les commentaires ni dans Safari.
+- **Générateur et QR :** les messages d’erreur indiquent la bonne limite, un avertissement signale quand le nom de la tombola perd des lettres sur la page du QR, un code modifié ne paraît plus confirmé, la galerie dit combien de PDF sortiront et l’aperçu se refait quand on recharge un modèle.
+- **Fichiers téléchargés :** le nom est dans la langue du site.
 
 ## 3.104.0 — 2026-12-04
 

@@ -303,6 +303,30 @@ export const TEXTOS: Record<string, Record<string, string>> = {
     web_galeria_tamanho: "Bilhetes por folha A4",
     resumo_unico_papel:
       "{qtd} {qtd:número|números} · 1 PDF com {paginas} {paginas:folha|folhas} de papel {papel}",
+    web_fich_controlo: "Controlo - {nome}",
+    web_fich_ficha: "Ficha de encomenda - {nome}",
+    web_fich_precario: "precario",
+    web_fich_calendario: "calendario",
+    web_fich_cartela: "cartela",
+    web_fich_cartaz: "cartaz",
+    web_fich_quadrada: "quadrada",
+    web_fich_vertical: "vertical",
+    web_fich_vencedor: "cartao-vencedor",
+    web_fich_etiquetas: "etiquetas",
+    web_fich_bingo: "bingo",
+    web_fich_crachas: "crachas",
+    web_fich_certificados: "certificados",
+    web_fich_marcadores: "marcadores",
+    web_fich_presencas: "presencas",
+    web_fich_tarefas: "tarefas",
+    web_fich_quem_leva: "quem-leva-o-que",
+    web_fich_numeros: "numeros",
+    web_fich_quadro: "quadro-de-numeros",
+    web_fich_teste: "pagina-de-teste",
+    web_cartaz_hora_ex: "21h",
+    web_fich_entrega: "Entrega - {nome}",
+    resumo_varios_papel:
+      "{qtd} {qtd:número|números} · {ficheiros} {ficheiros:PDF|PDFs} · {paginas} {paginas:folha|folhas} de papel {papel} no total",
     web_galeria_exemplo_aviso:
       "Ainda não escreveu os dados da sua rifa. Se continuar, os bilhetes saem com um título, prémios e uma data de exemplo.",
     web_galeria_exemplo_usar: "Usar o exemplo",
@@ -1714,6 +1738,7 @@ export class ServidorFalso {
         : {
             ...s,
             tem_modelo: true,
+            previa: null, // como o servidor a sério: um modelo novo deita fora a pré-visualização
             modelo_url: `/api/sessoes/${id}/modelo.pdf`,
             template: { nome, estado: "ok" as const, texto: `✔ 5 bilhetes\n${nome}`, detalhe: "" },
             algarismos: s.algarismos.nome

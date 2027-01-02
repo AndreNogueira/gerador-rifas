@@ -90,7 +90,7 @@ export function Cartela() {
   const descarregar = () =>
     correr("pdf", async () => {
       try {
-        guardarBlob(await api.cartelaPdf(p), "cartela.pdf");
+        guardarBlob(await api.cartelaPdf(p), `${t("web_fich_cartela")}.pdf`);
       } catch (x) {
         aviso(textoDoErro(x, t));
       }

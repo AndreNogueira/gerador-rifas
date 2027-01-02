@@ -67,7 +67,7 @@ def test_o_sufixo_tem_as_regras_do_prefixo():
     for mau in ("A1", "-A, -B", "ABCDEFG", "Ç", "(A)", "A\nB"):
         assert erro_de(series.ler_sufixo, mau)[1] == "err_sufixo", mau
     assert erro_de(core.validar, _t(sufixo="A1"), 5)[1] == "err_sufixo" and erro_de(core.validar, _t(passo=0), 5)[1] == "err_passo"
-    assert erro_de(series.planear_partes, _t(fim=9, passo=4, saltar=((1, 1), (5, 5), (9, 9))), 5)[1] == "err_intervalo"        # os saltos comem os que ha
+    assert erro_de(series.planear_partes, _t(fim=9, passo=4, saltar=((1, 1), (5, 5), (9, 9))), 5)[1] == "err_saltar_tudo"      # os saltos comem os que ha
 
 
 # ------------------------------------------------------------------ o ultimo que existe: ficheiros, resumo, titulo, preco, ficha

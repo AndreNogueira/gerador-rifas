@@ -371,7 +371,7 @@ function SorteioNumeros({ qr, escolha }: { qr: boolean; escolha: ReactNode }) {
         evento,
         identificador,
       });
-      guardarBlob(blob, "cartao-vencedor.pdf");
+      guardarBlob(blob, `${t("web_fich_vencedor")}.pdf`);
     } catch (x) {
       setErroCartao(textoDoErro(x, t));
     }

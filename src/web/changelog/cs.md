@@ -180,6 +180,8 @@ Přeložené shrnutí `../CHANGELOG.md`: stejné verze, oddíly a body, kratší
 - **Ceník v aplikaci pro Windows (příští verze):** otevření souboru nebo volba jiné příležitosti už nesmaže práci bez zeptání.
 - **Texty:** opravena brazilská portugalština, štítky k vyzvednutí v ruštině, polštině a ukrajinštině a to, co návod říká o spadávce.
 - **Přístupnost a vzhled:** lepší kontrast v některých motivech, volby, na které se na telefonu snáz klepne, lepší podpora čtečky obrazovky a klávesnice a stránka se už neposouvá do strany u dlouhých jmen v komentářích ani v Safari.
+- **Generátor a QR:** chybové zprávy uvádějí správný limit, upozorní vás, když název tomboly na stránce QR přijde o písmena, pozměněný kód už nevypadá potvrzeně, galerie řekne, kolik PDF vznikne, a náhled se obnoví po novém nahrání šablony.
+- **Stažené soubory:** název je v jazyce webu.
 
 ## 3.104.0 — 2026-12-04
 

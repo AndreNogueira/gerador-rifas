@@ -51,6 +51,12 @@ def test_evento_limpo_deixa_so_ascii_seguro_ate_ao_limite():
     assert qr.evento_limpo("  a   b  ") == "a b" and qr.evento_limpo("日本語") == ""
 
 
+def test_perde_letras_so_quando_o_qr_deixa_de_fora_parte_do_nome():
+    assert qr.perde_letras("Праздник хора") and qr.perde_letras("Festa 日本") and qr.perde_letras("Κλήρωση")
+    for nome in ("", "Festa de São João", "Straße 2026!", "x" * 500, "Natal 🎄", "a - b"):
+        assert not qr.perde_letras(nome), nome
+
+
 @pytest.mark.parametrize("nome, limpo", [
     ("Festa de São João", "Festa de Sao Joao"), ("Sa\u0303o Joa\u0303o", "Sao Joao"), ("São João", "Sao Joao"),       # o acento junto ou à parte
     ("Straße", "Strasse"), ("Łódź", "Lodz"), ("Smørrebrød", "Smorrebrod"), ("Đà Nẵng", "Da Nang"), ("Ægir œuvre", "AEgir oeuvre"),

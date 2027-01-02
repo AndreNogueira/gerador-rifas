@@ -291,6 +291,8 @@ export function CartaoTemplate({
                     onChange={(e) => mudar("margem", e.target.value)}
                     inputMode="numeric"
                     data-testid="margem"
+                    aria-invalid={folha?.erro === true && folha.campo === "margem"}
+                    aria-describedby={folha?.erro && folha.campo === "margem" ? "texto-folha" : undefined}
                   />
                 </label>
                 <label>
@@ -300,6 +302,8 @@ export function CartaoTemplate({
                     onChange={(e) => mudar("porfolha", e.target.value)}
                     inputMode="numeric"
                     data-testid="porfolha"
+                    aria-invalid={folha?.erro === true && folha.campo === "porfolha"}
+                    aria-describedby={folha?.erro && folha.campo === "porfolha" ? "texto-folha" : undefined}
                   />
                 </label>
               </div>
@@ -315,7 +319,11 @@ export function CartaoTemplate({
             </>
           )}
           {folha && (
-            <Estado cor={folha.erro ? "erro" : folha.aviso ? "aviso" : "suave"} testid="texto-folha">
+            <Estado
+              cor={folha.erro ? "erro" : folha.aviso ? "aviso" : "suave"}
+              testid="texto-folha"
+              id="texto-folha"
+            >
               {folha.texto}
             </Estado>
           )}
@@ -342,7 +350,7 @@ function Desvio({
   const descarregar = async () => {
     setErro("");
     try {
-      guardarBlob(await api.folhaDeTestePdf(id, campos), "pagina-de-teste.pdf");
+      guardarBlob(await api.folhaDeTestePdf(id, campos), `${t("web_fich_teste")}.pdf`);
     } catch (e) {
       if (e instanceof ErroApi) setErro(e.message);
       else if (e instanceof ErroRede) setErro(t("web_erro_rede"));
@@ -629,7 +637,7 @@ export function CartaoNumeros({
         {campos.verso.trim() && ` ${t("web_verso_imprimir")}`}
       </p>
       <NomesBilhetes calculo={calculo} mudarFim={(ate) => mudar("fim", ate)} />
-      <MarcaPropria campos={campos} mudar={mudar} />
+      <MarcaPropria campos={campos} mudar={mudar} qrAviso={calculo?.qr_aviso} />
       <Estado cor={resumo?.aviso ? "aviso" : "suave"} testid="resumo" id="resumo-numeros" anunciar>
         {resumo?.texto ?? ""}
       </Estado>
