@@ -8556,8 +8556,8 @@ CHAVES: dict[str, dict[str, str]] = {
     # ------------------------------------------------------- calculadora de rentabilidade da rifa (so do site, aritmetica pura no browser)
     "web_calculadora": {
         "pt": "Calculadora de rifa", "en": "Raffle Calculator", "es": "Calculadora de rifa", "fr": "Calculateur de tombola",
-        "de": "Rifa-Rechner", "it": "Calcolatrice della lotteria", "nl": "Lotenrekenaar", "pl": "Kalkulator losów",
-        "sv": "Lottokalkylator", "cs": "Kalkulátor tomboly", "ro": "Calculator de tombolă", "el": "Υπολογιστής λαχειοφόρου",
+        "de": "Tombola-Rechner", "it": "Calcolatrice della lotteria", "nl": "Lotenrekenaar", "pl": "Kalkulator losów",
+        "sv": "Lottkalkylator", "cs": "Kalkulátor tomboly", "ro": "Calculator de tombolă", "el": "Υπολογιστής λαχειοφόρου",
         "ru": "Калькулятор лотереи", "tr": "Çekiliş hesaplayıcı", "zh": "抽奖计算器", "ja": "くじ計算機", "ko": "추첨 계산기",
         "hi": "रैफ़ल कैलकुलेटर",
     },

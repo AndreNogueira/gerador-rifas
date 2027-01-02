@@ -70,7 +70,7 @@ den som tar på sig uppgiften.
 15
 00:01:13,303 --> 00:01:18,545
 Femte: priset. Vi öppnar
-”Lottokalkylator” och testar 1 euro.
+”Lottkalkylator” och testar 1 euro.
 
 16
 00:01:18,625 --> 00:01:24,305

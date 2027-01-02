@@ -71,7 +71,7 @@ Es schützt die, die das übernehmen.
 15
 00:01:13,303 --> 00:01:18,545
 Fünftens: der Preis. Wir öffnen den
-„Rifa-Rechner“ und probieren 1 Euro.
+„Tombola-Rechner“ und probieren 1 Euro.
 
 16
 00:01:18,625 --> 00:01:24,305

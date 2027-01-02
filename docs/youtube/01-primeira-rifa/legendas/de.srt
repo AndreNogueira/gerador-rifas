@@ -84,7 +84,7 @@ und hier muss man nicht raten.
 18
 00:01:22,788 --> 00:01:28,304
 Die Website hat eine Seite namens
-„Rifa-Rechner“, die alles ausrechnet.
+„Tombola-Rechner“, die alles ausrechnet.
 
 19
 00:01:28,384 --> 00:01:34,057
