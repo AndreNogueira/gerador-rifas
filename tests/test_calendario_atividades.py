@@ -120,9 +120,9 @@ def test_o_exemplo_e_valido_e_nao_tem_sobreposicoes():
     ({"dias": (Dia(7),)}, "err_calendario_dias"),
     ({"atividades": ()}, "err_calendario_atividades"),
     ({"atividades": (Atividade("Zumba", "18:00", dias=(5,)),)}, "err_calendario_atividades"),   # um dia que não existe
-    ({"atividades": (Atividade("Zumba", "18:00", dias=()),)}, "err_calendario_atividades"),
+    ({"atividades": (Atividade("Zumba", "18:00", dias=()),)}, "err_calendario_incompleta"),
     ({"atividades": (Atividade("Zumba", "18:00", dias=(0, 0)),)}, "err_calendario_atividades"),
-    ({"atividades": (Atividade("   ", "18:00", dias=(0,)),)}, "err_calendario_atividades"),
+    ({"atividades": (Atividade("   ", "18:00", dias=(0,)),)}, "err_calendario_incompleta"),
     ({"atividades": (Atividade("Zumba", "25:00", dias=(0,)),)}, "err_calendario_hora"),
     ({"atividades": (Atividade("Zumba", "18:00", "18:00", dias=(0,)),)}, "err_calendario_hora"),   # zero minutos
     ({"atividades": (Atividade("Zumba", "18:00", local="x" * (ca.MAX_LOCAL + 1), dias=(0,)),)}, "err_precario_texto"),
@@ -260,7 +260,7 @@ def test_dia_que_nao_conta_fica_em_branco_sem_traco_nem_atividades():
 
 
 def test_atividade_num_dia_que_nao_conta_da_erro():
-    assert erro(semana(Atividade("A", "09:00", dias=(1,)), dias=(Dia(0), Dia(2, conta=False)))) == "err_calendario_atividades"
+    assert erro(semana(Atividade("A", "09:00", dias=(1,)), dias=(Dia(0), Dia(2, conta=False)))) == "err_calendario_incompleta"
 
 
 def test_de_dict_le_periodo_e_conta_com_omissao_antiga():

@@ -238,7 +238,7 @@ function base(cat: PrecarioCatalogo, mes: number, ocasiao = ""): Estado {
     cat.ocasioes.find((o) => o.id === cat.sugerida) ??
     cat.ocasioes.find((o) => o.meses.includes(mes)) ??
     cat.ocasioes[0];
-  const nome = oc?.nome ?? "";
+  const nome = oc?.titulo ?? oc?.nome ?? "";
   return {
     ocasiao: oc?.id ?? "",
     desenho: oc?.desenho ?? "quermesse",
@@ -284,7 +284,8 @@ const assinatura = (e: Estado) =>
 
 /** O título que uma ocasião traz neste catálogo; `undefined` se ele não a tem. */
 function nomeDaOcasiao(cat: PrecarioCatalogo, id?: string): string | undefined {
-  return cat.ocasioes.find((o) => o.id === id)?.nome.slice(0, cat.limites.titulo);
+  const o = cat.ocasioes.find((x) => x.id === id);
+  return o && (o.titulo ?? o.nome).slice(0, cat.limites.titulo);
 }
 
 /** O preçário quando o catálogo muda de língua: o que ninguém mexeu passa todo para a nova; no resto, só o título que ainda era o da ocasião. */
@@ -321,14 +322,14 @@ export function trocarOcasiao(cat: PrecarioCatalogo, e: Estado, id: string): Est
   const sugeridas = o.artigos
     .filter((a) => comTrabalho(anteriores.get(a)) || espaco-- > 0)
     .map((a) => anteriores.get(a) ?? { chave: a, artigo: a, nome: "", categoria: "", emoji: "", preco: "" });
-  const nomeAntigo = cat.ocasioes.find((x) => x.id === e.ocasiao)?.nome ?? "";
+  const nomeAntigo = nomeDaOcasiao(cat, e.ocasiao) ?? "";
   return {
     ...e,
     ocasiao: id,
     desenho: o.desenho,
     cores: ["", "", ""],
     linhas: [...sugeridas, ...mantidas],
-    titulo: !e.titulo.trim() || e.titulo === nomeAntigo ? o.nome.slice(0, cat.limites.titulo) : e.titulo,
+    titulo: !e.titulo.trim() || e.titulo === nomeAntigo ? (nomeDaOcasiao(cat, id) ?? e.titulo) : e.titulo,
   };
 }
 
@@ -398,7 +399,12 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
   const [erroDoCatalogo, setErroDoCatalogo] = useState("");
   const [tentativaDoCatalogo] = useTentarDeNovo(!!erroDoCatalogo);
   const [aDesenhar, setADesenhar] = useState(false);
-  const [ligacao, setLigacao] = useState("");
+  // a ligação copiada só se mostra enquanto for a do que está no ecrã (#529)
+  const [ligacao, setLigacao] = useState({ url: "", pedido: "" });
+  // o aviso de uma ligação que não abriu fica até a pessoa mexer em alguma coisa (a pré-visualização não o apaga)
+  const [semLigacao, setSemLigacao] = useState({ texto: "", visto: "" });
+  // o que se escreveu em «preço da categoria»: vai para todos os artigos dela
+  const [precosDeCategoria, setPrecosDeCategoria] = useState<Record<string, string>>({});
   const [iconesAbertos, setIconesAbertos] = useState(""); // a chave da linha cujas imagens estão à vista
   const contador = useRef(0);
 
@@ -416,7 +422,8 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
         setErroDoCatalogo("");
         let guardado: unknown = null;
         try {
-          guardado = JSON.parse(localStorage.getItem(CHAVE) ?? "null");
+          // primeiro o deste separador: outro separador aberto não troca o que aqui se escreveu (#535)
+          guardado = JSON.parse(sessionStorage.getItem(CHAVE) ?? localStorage.getItem(CHAVE) ?? "null");
         } catch {
           /* sem armazenamento ou rascunho estragado */
         }
@@ -453,10 +460,12 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
             assinatura(aberto),
           );
           setE(aberto);
-        } else setErro(t("web_precario_ligacao_invalida"));
+        } else setSemLigacao({ texto: t("web_precario_ligacao_invalida"), visto: assinatura(meu) });
         window.history.replaceState({}, "", window.location.pathname);
       })
-      .catch((x: unknown) => setErro(textoDoErro(x, t)));
+      .catch((x: unknown) =>
+        setSemLigacao({ texto: textoDoErro(x, t), visto: assinatura(eAtual.current ?? e) }),
+      );
   }, [cat, e]);
 
   const artigos = useMemo(() => {
@@ -483,7 +492,9 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
   useEffect(() => {
     if (!e || !catalogo.current) return;
     try {
-      localStorage.setItem(CHAVE, JSON.stringify(paraGuardar(catalogo.current, e)));
+      const rascunho = JSON.stringify(paraGuardar(catalogo.current, e));
+      sessionStorage.setItem(CHAVE, rascunho); // o deste separador
+      localStorage.setItem(CHAVE, rascunho); // e o último, para a próxima visita
     } catch {
       /* sem armazenamento */
     }
@@ -556,7 +567,10 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
       </div>
     );
 
-  const ocasiaoAtual = (id: string) => setE(trocarOcasiao(cat, e, id));
+  const ocasiaoAtual = (id: string) => {
+    setPrecosDeCategoria({});
+    setE(trocarOcasiao(cat, e, id));
+  };
   const alternar = (id: string) => {
     const ja = e.linhas.some((l) => l.artigo === id);
     mudar({
@@ -603,12 +617,14 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
   };
   const mudarPreco2 = (chave: string, preco2: string) =>
     mudar({ linhas: e.linhas.map((l) => (l.chave === chave ? { ...l, preco2 } : l)) });
-  const precoDaCategoria = (id: string, preco: string) =>
+  const precoDaCategoria = (id: string, preco: string) => {
+    setPrecosDeCategoria((antes) => ({ ...antes, [id]: preco }));
     mudar({
       linhas: e.linhas.map((l) =>
         (l.artigo ? artigos.get(l.artigo)?.categoria : l.categoria) === id ? { ...l, preco } : l,
       ),
     });
+  };
   const nomeDe = (l: Linha) =>
     l.nome ||
     (l.combo ? l.combo.map((a) => artigos.get(a)?.nome ?? a).join(" + ") : artigos.get(l.artigo)?.nome) ||
@@ -658,6 +674,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
     // só pergunta se já mexeu no que abriu
     const mexido = assinatura(e) !== anterior.aberto && temTrabalho(cat, mes, e);
     if (mexido && !(await confirmar(t("web_confirmar_apagar"), t("web_partilha_voltar")))) return;
+    setPrecosDeCategoria({});
     setE(estadoInicial(cat, mes, anterior.meu));
     anterior.largar();
   };
@@ -666,6 +683,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
     const rotulo = t("web_precario_recomecar");
     if (temTrabalho(cat, mes, e) && !(await confirmar(t("web_confirmar_apagar"), rotulo))) return;
     setE(base(cat, mes)); // o rascunho guardado segue-o
+    setPrecosDeCategoria({});
     setPesquisa("");
   };
 
@@ -674,7 +692,7 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
     try {
       const r = await api.partilharPrecario(pedido);
       const url = enderecoPublico(`/precario?p=${r.id}`);
-      setLigacao(url);
+      setLigacao({ url, pedido: chavePedido });
       setErro("");
       try {
         localStorage.setItem(CHAVE_LIGACAO_PRECARIO, url); // o atalho do cartaz (B10) lê esta ligação
@@ -837,6 +855,8 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
                       data-testid={`precario-preco-categoria-${c.id}`}
                       placeholder={t("web_precario_preco")}
                       maxLength={24}
+                      value={precosDeCategoria[c.id] ?? ""}
+                      aria-invalid={precoInvalido(precosDeCategoria[c.id] ?? "")}
                       onChange={(ev) => precoDaCategoria(c.id, ev.target.value)}
                     />
                   </label>
@@ -1195,14 +1215,19 @@ export function Precario({ partilha = false }: { partilha?: boolean }) {
           ) : (
             !precoMau && <p aria-busy="true">{t("web_precario_a_desenhar")}</p>
           )}
+          {semLigacao.texto && semLigacao.visto === assinatura(e) && (
+            <p role="alert" className="cor-aviso" data-testid="precario-ligacao-aviso">
+              {semLigacao.texto}
+            </p>
+          )}
           {(precoMau || erro) && (
             <p role="alert" data-testid="precario-erro">
               {precoMau ? t("err_precario_preco", { car: precoMau }) : erro}
             </p>
           )}
-          {ligacao && (
+          {ligacao.url && ligacao.pedido === chavePedido && (
             <p role="status" data-testid="precario-ligacao">
-              {t("web_precario_partilha_ok")} <code>{ligacao}</code>
+              {t("web_precario_partilha_ok")} <code>{ligacao.url}</code>
             </p>
           )}
           <div className="precario-acoes">

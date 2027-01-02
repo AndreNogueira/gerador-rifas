@@ -182,6 +182,7 @@ Przetłumaczone streszczenie `../CHANGELOG.md`: te same wersje, sekcje i punkty,
 - **Dostępność i wygląd:** lepszy kontrast w niektórych motywach, łatwiejsze do dotknięcia opcje na telefonie, lepsza obsługa czytnika ekranu i klawiatury, a strona nie przesuwa się już w bok przy długich nazwach w komentarzach ani w Safari.
 - **Generator i QR:** komunikaty o błędach podają właściwy limit, pojawia się ostrzeżenie, gdy nazwa loterii traci litery na stronie QR, zmieniony kod nie wygląda już na potwierdzony, galeria mówi, ile powstanie plików PDF, a podgląd odświeża się po ponownym wczytaniu szablonu.
 - **Pobierane pliki:** nazwa jest w języku strony.
+- **Cennik, kalendarz i edytor:** przy dwóch rozmiarach nic się już nie nakłada, godziny i etykiety są czytelniejsze, w hindi strony otwierają się bez błędu, nowe zajęcia zaczynają się w dniu, który się liczy, każda karta zachowuje swój cennik, stary link znika po zmianach, a w edytorze można wpisać szerokość, wysokość i rozmiar tekstu.
 
 ## 3.104.0 — 2026-12-04
 

@@ -182,6 +182,7 @@ Translated summary of `../CHANGELOG.md`: same versions, sections and items, shor
 - **Accessibility and appearance:** better contrast in some themes, options that are easier to tap on phones, better screen reader and keyboard support, and the page no longer scrolls sideways with long names in comments or in Safari.
 - **Generator and QR:** error messages state the right limit, you are warned when the raffle name loses letters on the QR page, an altered code no longer looks confirmed, the gallery says how many PDFs you get and the preview refreshes when you reload a template.
 - **Downloaded files:** the name comes out in the site's language.
+- **Price list, schedule and editor:** nothing overlaps with two sizes any more, times and labels are easier to read, the pages open without errors in Hindi, a new activity starts on a day that counts, each tab keeps its own price list, an old link is no longer shown after changes, and you can type the width, height and font size in the editor.
 
 ## 3.104.0 — 2026-12-04
 

@@ -4,6 +4,26 @@ Mesmo formato de `web_extra.py` (um teste verifica que todas as chaves têm as 1
 Para acrescentar uma chave: um bloco novo em CHAVES e subir as contagens em tests/test_i18n.py e tests/test_web_api.py.
 """
 CHAVES: dict[str, dict[str, str]] = {
+    "err_calendario_incompleta": {
+        "pt": 'A atividade {n} precisa de um nome e de pelo menos um dia que conte.',
+        "en": 'Activity {n} needs a name and at least one day that counts.',
+        "es": 'La actividad {n} necesita un nombre y al menos un día que cuente.',
+        "fr": 'L’activité {n} a besoin d’un nom et d’au moins un jour qui compte.',
+        "de": 'Aktivität {n} braucht einen Namen und mindestens einen Tag, der zählt.',
+        "it": 'L’attività {n} ha bisogno di un nome e di almeno un giorno che conti.',
+        "nl": 'Activiteit {n} heeft een naam en minstens één dag die meetelt nodig.',
+        "pl": 'Zajęcia {n} wymagają nazwy i co najmniej jednego liczącego się dnia.',
+        "sv": 'Aktivitet {n} behöver ett namn och minst en dag som räknas.',
+        "cs": 'Aktivita {n} potřebuje název a alespoň jeden den, který se počítá.',
+        "ro": 'Activitatea {n} are nevoie de un nume și de cel puțin o zi care contează.',
+        "el": 'Η δραστηριότητα {n} χρειάζεται όνομα και τουλάχιστον μία ημέρα που μετράει.',
+        "ru": 'Занятию {n} нужны название и хотя бы один день, который учитывается.',
+        "tr": '{n}. etkinlik için bir ad ve sayılan en az bir gün gerekir.',
+        "zh": '活动 {n} 需要一个名称和至少一个计入的日期。',
+        "ja": '活動{n}には名前と、数える日が少なくとも1日必要です。',
+        "ko": '{n}번 활동에는 이름과 셈에 포함되는 날이 하루 이상 필요합니다.',
+        "hi": 'गतिविधि {n} को एक नाम और कम से कम एक गिना जाने वाला दिन चाहिए।',
+    },
     "web_fich_entrega": {
         "pt": 'Entrega - {nome}',
         "en": 'Handout - {nome}',

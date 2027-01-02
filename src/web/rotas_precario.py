@@ -89,6 +89,8 @@ def catalog(resposta: Response, mes: int | None = Query(None, ge=1, le=12), lg: 
         "moedas": [{"codigo": m.codigo, "simbolo": m.simbolo, "decimais": m.decimais} for m in moeda.MOEDAS.values()],
         "paises": moeda.PAIS_MOEDA,
         "pais": pais, "moeda": moeda.moeda_por_omissao(lg).codigo,
+        # com que o calendário de atividades abre: vai para o PDF, por isso tem de haver letra para ele
+        "textos_pdf": {chave: precario_catalogo.texto_imprimivel(chave, lg) for chave in ("web_calendario_titulo", "web_calendario_atividade")},
         "limites": {"linhas": precario.MAX_LINHAS, "titulo": precario.MAX_TITULO, "subtitulo": precario.MAX_SUBTITULO, "rodape": precario.MAX_RODAPE, "nome": precario.MAX_NOME,
                     "moeda_inventada": moeda.MAX_NOME_INVENTADA},
         "formatos": list(precario.FORMATOS),

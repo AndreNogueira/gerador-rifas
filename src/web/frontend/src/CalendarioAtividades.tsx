@@ -38,6 +38,7 @@ export function CalendarioAtividades() {
   const { aviso, confirmar } = useDialogos();
   const { correr, estado } = useUmPedidoPorBotao();
   const [cat, setCat] = useState<PrecarioCatalogo | null>(null);
+  const [linguaDoCatalogo, setLinguaDoCatalogo] = useState(""); // a língua do catálogo que já respondeu (ou falhou)
   const [p, setP] = useState<PedidoCalendario>(() => {
     try {
       const g: unknown = JSON.parse(localStorage.getItem(CHAVE) ?? "null");
@@ -66,37 +67,48 @@ export function CalendarioAtividades() {
     let ativo = true;
     api
       .precarioCatalogo(new Date().getMonth() + 1)
-      .then((c) => ativo && setCat(c))
-      .catch(() => undefined); // sem catálogo só não se escolhe o desenho (fica o de omissão)
+      .then((c) => {
+        if (!ativo) return;
+        setCat(c);
+        setLinguaDoCatalogo(lingua);
+      })
+      // sem catálogo só não se escolhe o desenho (fica o de omissão)
+      .catch(() => ativo && setLinguaDoCatalogo(lingua));
     return () => {
       ativo = false;
     };
   }, [lingua, tentativa]);
 
-  // outra língua: o título e a atividade com que a página abre, se ninguém lhes mexeu, passam a estar nela
-  const tAnterior = useRef(t);
+  // o título e a atividade com que a página abre: na língua do site, ou em inglês quando o PDF não tem letra para ela (#526)
+  const doCatalogo = linguaDoCatalogo === lingua ? cat?.textos_pdf : undefined;
+  const tituloInicial = doCatalogo?.web_calendario_titulo ?? t("web_calendario_titulo");
+  const atividadeInicial = doCatalogo?.web_calendario_atividade ?? t("web_calendario_atividade");
+  // outra língua (ou chegou o catálogo): o que ninguém mexeu passa a estar nela
+  const anteriores = useRef({ titulo: t("web_calendario_titulo"), atividade: t("web_calendario_atividade") });
   useEffect(() => {
-    const antes = tAnterior.current;
-    if (antes === t) return;
-    tAnterior.current = t;
-    const trocar = (v: string, id: string) => (v === antes(id) ? t(id) : v);
+    const antes = anteriores.current;
+    if (antes.titulo === tituloInicial && antes.atividade === atividadeInicial) return;
+    anteriores.current = { titulo: tituloInicial, atividade: atividadeInicial };
     setP((x) => ({
       ...x,
-      titulo: trocar(x.titulo, "web_calendario_titulo"),
-      atividades: x.atividades.map((a) => ({ ...a, nome: trocar(a.nome, "web_calendario_atividade") })),
+      titulo: x.titulo === antes.titulo ? tituloInicial : x.titulo,
+      atividades: x.atividades.map((a) =>
+        a.nome === antes.atividade ? { ...a, nome: atividadeInicial } : a,
+      ),
     }));
-  }, [t]);
+  }, [tituloInicial, atividadeInicial]);
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: `chave` resume o pedido inteiro
   useEffect(() => {
     try {
       // o ponto de partida não se guarda: ao voltar, abre na língua em que o site estiver
-      if (chave === JSON.stringify(inicial(t("web_calendario_titulo"), t("web_calendario_atividade"))))
-        localStorage.removeItem(CHAVE);
+      if (chave === JSON.stringify(inicial(tituloInicial, atividadeInicial))) localStorage.removeItem(CHAVE);
       else localStorage.setItem(CHAVE, chave);
     } catch {
       /* sem armazenamento */
     }
+    // sem saber com que textos a página abre, o pedido podia levar letras que o PDF não tem
+    if (linguaDoCatalogo !== lingua) return;
     const ctl = new AbortController();
     const eu = ++contador.current;
     setADesenhar(true);
@@ -124,7 +136,7 @@ export function CalendarioAtividades() {
       clearTimeout(espera);
       ctl.abort();
     };
-  }, [chave, lingua, tentativa]);
+  }, [chave, lingua, linguaDoCatalogo, tentativa]);
 
   const mudar = (m: Partial<PedidoCalendario>) => setP((x) => ({ ...x, ...m }));
   const mudarDia = (i: number, m: Partial<PedidoCalendario["dias"][number]>) =>
@@ -139,7 +151,16 @@ export function CalendarioAtividades() {
       ...x,
       atividades: [
         ...x.atividades,
-        { nome: "", inicio: "", fim: "", local: "", dias: [0], destaque: false, periodo: "" },
+        {
+          nome: "",
+          inicio: "",
+          fim: "",
+          local: "",
+          // o primeiro dia que conta: num feriado ficava marcada e sem se poder desmarcar (#527)
+          dias: x.dias.some((d) => d.conta) ? [x.dias.findIndex((d) => d.conta)] : [],
+          destaque: false,
+          periodo: "",
+        },
       ],
     }));
 
@@ -152,7 +173,7 @@ export function CalendarioAtividades() {
   };
 
   const recomecar = async () => {
-    const novo = inicial(t("web_calendario_titulo"), t("web_calendario_atividade"));
+    const novo = inicial(tituloInicial, atividadeInicial);
     const mexido = chave !== JSON.stringify(novo);
     if (mexido && !(await confirmar(t("web_confirmar_apagar"), t("web_precario_recomecar")))) return;
     setP(novo); // o rascunho guardado segue-o
@@ -376,7 +397,7 @@ export function CalendarioAtividades() {
                           type="checkbox"
                           data-testid={`calendario-atividade-${i}-dia-${k}`}
                           checked={a.dias.includes(k)}
-                          disabled={!d.conta}
+                          disabled={!d.conta && !a.dias.includes(k)}
                           onChange={(ev) =>
                             mudarAtividade(i, {
                               dias: ev.target.checked
