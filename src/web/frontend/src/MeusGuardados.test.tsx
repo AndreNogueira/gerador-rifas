@@ -272,6 +272,8 @@ describe('"Os meus guardados"', () => {
     await waitFor(() => expect(t("dialogo-texto")).toHaveTextContent("repostas"));
     await userEvent.click(t("dialogo-ok"));
     await userEvent.upload(t("upload-template"), ficheiro("Rifa.pdf"));
+    // primeiro o template: o código já tinha escrito «2» e «6», e conferi-los antes de ele chegar não provava nada (#604)
+    await waitFor(() => expect(t("estado-template")).toHaveTextContent("1 bilhete"));
     await waitFor(() => expect(t("porfolha")).toHaveValue("2"));
     expect(t("algarismos")).toHaveValue("6");
   });
